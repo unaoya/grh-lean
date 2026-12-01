@@ -1,0 +1,1434 @@
+宣言名	いまのモジュール	計画のモジュール	A(a) と A(b) のどちらが使うか
+New.Data.GluingClasses	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	両方
+New.Data.IsChainDatum.expandedChainDatum_spec	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	両方
+New.Data.IsChainDatum.gluedTensor_eq_sum_translates	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	両方
+New.Data.IsChainDatum.isInvariant_plainTensor	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	Ab だけ
+New.Data.IsChainDatum.isWeakChainDatum	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	Ab だけ
+New.Data.TameChar.M_mul_normQ_notMem_of_N_mem	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	両方
+New.Data.TameChar.normQ_notMem_of_N_mem	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	両方
+New.Data.add_mem_admissibleTranslations_mul_N	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	両方
+New.Data.card_gluingClasses_le	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	両方
+New.Data.eq_zero_of_poleColumn_mem_integralBox	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	Ab だけ
+New.Data.expandedChainDatum	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	両方
+New.Data.gluedDoubleLiftDatum_translateDatum	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	両方
+New.Data.gluedVacuum_eq_sum_translates	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	両方
+New.Data.gluingClassCoeffs	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	両方
+New.Data.gluingClassCoeffs_spec	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	両方
+New.Data.gluingTuple	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	両方
+New.Data.gluingTuple_mem_supportedTranslations	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	両方
+New.Data.gluingTuple_two_mul	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	両方
+New.Data.gluingTuple_two_mul_add_one	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	両方
+New.Data.heisenbergFinPart_translateDatum_of_disjoint	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	両方
+New.Data.isJointlyInvariant_of_plainTensor	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	両方
+New.Data.plainTensor_eq_sum_ungluedVacuum	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	両方
+New.Data.ungluedVacuum	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	両方
+New.Data.vacuumProjFinPart_gluedDoubleLiftDatum	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	Ab だけ
+New.Data.vacuumProjFinPart_translateDatum	New.UpperBound.Divisibility.ChainDatumExpansion	New.UpperBound.Divisibility.ChainDatumExpansion	Ab だけ
+New.Data.GaugeLe.restrictToY	New.UpperBound.Divisibility.ChainValuationBounds	New.UpperBound.Divisibility.ChainValuation	Ab だけ
+New.Data.GaugeLe.restrictToY_of_diag	New.UpperBound.Divisibility.ChainValuationBounds	New.UpperBound.Divisibility.ChainValuation	Ab だけ
+New.Data.IsWeakChainDatum.gaugeLe_chain	New.UpperBound.Divisibility.ChainValuationBounds	New.UpperBound.Divisibility.ChainValuation	Ab だけ
+New.Data.IsWeakChainDatum.translateDatum_mem_standardData	New.UpperBound.Divisibility.ChainValuationBounds	New.UpperBound.Divisibility.ChainValuation	Ab だけ
+New.Data.chainCombination_eq_sum	New.UpperBound.Divisibility.ChainValuationBounds	New.UpperBound.Divisibility.ChainValuation	両方
+New.Data.gaugeLe_chainCombination	New.UpperBound.Divisibility.ChainValuationBounds	New.UpperBound.Divisibility.ChainValuation	Ab だけ
+New.Data.mem_integralAfter_of_mem_admissibleTranslations	New.UpperBound.Divisibility.ChainValuationBounds	New.UpperBound.Divisibility.ChainValuation	両方
+New.Data.natCast_notMem_and_star_notMem_piNPlaces_of_ne	New.UpperBound.Divisibility.ChainValuationBounds	New.UpperBound.Divisibility.ChainValuation	Ab だけ
+New.Data.projOn_translateDatum	New.UpperBound.Divisibility.ChainValuationBounds	New.UpperBound.Divisibility.ChainValuation	Ab だけ
+New.Data.restrictTranslation	New.UpperBound.Divisibility.ChainValuationBounds	New.UpperBound.Divisibility.ChainValuation	両方
+New.Data.restrictTranslation_spec	New.UpperBound.Divisibility.ChainValuationBounds	New.UpperBound.Divisibility.ChainValuation	両方
+New.Data.weylNormSq_restrictToY_le	New.UpperBound.Divisibility.ChainValuationBounds	New.UpperBound.Divisibility.ChainValuation	Aa だけ
+New.Data.charUnramifiedAt_rankTwist_of_N_mem	New.UpperBound.Divisibility.CharactersAtLevel	New.UpperBound.Divisibility.CharactersAtLevel	両方
+New.Data.doubleLiftChain_eq_zero_of_ramified	New.UpperBound.Divisibility.CharactersAtLevel	New.UpperBound.Divisibility.CharactersAtLevel	両方
+New.Data.liftKernel_omega_scaling	New.UpperBound.Divisibility.CharactersAtLevel	New.UpperBound.Divisibility.CharactersAtLevel	両方
+New.Data.spaceChar_rankTwist	New.UpperBound.Divisibility.CharactersAtLevel	New.UpperBound.Divisibility.CharactersAtLevel	Ab だけ
+New.Data.tensorChainLift_eq_zero_of_ramified	New.UpperBound.Divisibility.CharactersAtLevel	New.UpperBound.Divisibility.CharactersAtLevel	両方
+New.Data.tensorChainLift_sub_scaling_eq_zero	New.UpperBound.Divisibility.CharactersAtLevel	New.UpperBound.Divisibility.CharactersAtLevel	両方
+New.Data.colengthDvd_comap_upOperator_pow	New.UpperBound.Divisibility.ColengthAtLevel	New.UpperBound.Divisibility.ColengthAtLevel	Ab だけ
+New.Data.colengthDvd_integralFormAt_diagPointN	New.UpperBound.Divisibility.ColengthAtLevel	New.UpperBound.Divisibility.ColengthAtLevel	Ab だけ
+New.Data.exists_mul_dualPointN_mem_integralAbove	New.UpperBound.Divisibility.ColengthAtLevel	New.UpperBound.Divisibility.ColengthAtLevel	Ab だけ
+New.Data.integralFormAt_one_le	New.UpperBound.Divisibility.ColengthAtLevel	New.UpperBound.Divisibility.ColengthAtLevel	Ab だけ
+New.Data.mul_sumDegreeOf_le	New.UpperBound.Divisibility.ColengthAtLevel	New.UpperBound.Divisibility.ColengthAtLevel	Ab だけ
+New.Data.sumDegreeOf	New.UpperBound.Divisibility.ColengthAtLevel	New.UpperBound.Divisibility.ColengthAtLevel	Ab だけ
+New.Data.sumDegreeOf_eq	New.UpperBound.Divisibility.ColengthAtLevel	New.UpperBound.Divisibility.ColengthAtLevel	Ab だけ
+New.Data.upIntegralExponent	New.UpperBound.Divisibility.ColengthAtLevel	New.UpperBound.Divisibility.ColengthAtLevel	Ab だけ
+New.Data.upIntegralExponent_spec	New.UpperBound.Divisibility.ColengthAtLevel	New.UpperBound.Divisibility.ColengthAtLevel	Ab だけ
+New.Data.upOperator_mem_integralFormAt	New.UpperBound.Divisibility.ColengthAtLevel	New.UpperBound.Divisibility.ColengthAtLevel	Ab だけ
+New.Data.weylNormSq_compositeLift_le	New.UpperBound.Divisibility.CompositeLiftSize	New.UpperBound.Divisibility.CompositeLiftSize	Aa だけ
+New.Data.weylNormSq_restrictedChain_le	New.UpperBound.Divisibility.CompositeLiftSize	New.UpperBound.Divisibility.CompositeLiftSize	Aa だけ
+New.Columns.ClassEdges	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.HeckeEdges.ctorIdx	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	どちらも使わない
+New.Columns.HeckeEdges.embFin_rationalPart	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.HeckeEdges.eq_of_origin_eq_of_mem_parahoric	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.HeckeEdges.heckeSplit_apply_rep	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.HeckeEdges.levelPart	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.HeckeEdges.localGL_rationalPart_mem_localIntGL	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.HeckeEdges.mk_rep	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.HeckeEdges.numbering	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.HeckeEdges.origin	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.HeckeEdges.originBasisChange	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.HeckeEdges.rationalPart	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.HeckeEdges.rationalPart_eq	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.HeckeEdges.rationalPart_inv	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.HeckeEdges.rep	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.HeckeEdges.rep_mem_integralAbove	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.HeckeEdges.rep_mul_edgeStep_eq	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.atPlace_embFin	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.atPlace_mem_localIntGL_of_isLevel	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.blockScaling	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.blockScaling_mem_basicDoubleCoset	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.coe_blockScaling	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.coe_blockScaling_inv	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.columnIntegralSchur	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.columnIntegralSchur_spec	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.columnLocalMatrix	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.columnWeightOneRow	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.columnWeylEquiv	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.columnWeylEquiv_spec	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.columnWeylRank	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.conj_blockScaling_mem_localIntGL_iff	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.conj_mem_localIntGL_of_transposeGL_mem_parahoric	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.edgeStep	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.edgeStep_inv_mul_mem_localIntGL_iff	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.edgeStep_mem_basicDoubleCoset	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.exists_edgeStep_eq_of_localIntegral	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.kroneckerPi_symPowMatrix_eq_letterRep	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.latticeGL	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.latticeGL_apply	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	どちらも使わない
+New.Columns.localGL	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.localGL_latticeGL_mem_localIntGL	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.localGL_mem_localIntGL_iff	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.localGL_mem_localIntGL_iff_mem_range	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.mem_parahoric_twoBlock_iff	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.natCast_mem_of_valuation_eq	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.nonempty_heckeEdges	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.range_sourceFormOfValues	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.schurMonomialEquiv	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.schurMonomialEquiv_spec	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.smul_transpose_map_eq_letterMatrix	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.sourceFormOfValues	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.sourceFormOfValues_apply_rep	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.valuationRingAt	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Columns.weightRep_column_apply	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+_private.New.UpperBound.Divisibility.HeckeEdges.0.New.Columns.conj_blockScaling_mem_of_reduceGL_eq_one	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+_private.New.UpperBound.Divisibility.HeckeEdges.0.New.Columns.edgeLocalIntegers	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+_private.New.UpperBound.Divisibility.HeckeEdges.0.New.Columns.edgeLocalResidue_surjective	New.UpperBound.Divisibility.HeckeEdges	New.UpperBound.Divisibility.HeckeEdges	Ab だけ
+New.Data.IsCollision.ne_and_odd_and_dvd	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.boxes_eq_aPlaces_add_low	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.boxes_sub_boxes_eraseHeightOne	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.collisionSum_le	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.divisibilityBound	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.gammaPrime_mul_lowColumns_le	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.heightOneColumns_eraseHeightOne	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.k_mem_range_n_succ	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.le_divisibilityBound	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.le_loss	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.localPrimeSum_add_le_mul_tsum_partnerTerm_add	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.longRow	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.lowBoxCount_eraseHeightOne	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.lowBoxes	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.lowBoxes_le	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.lowColumnCount_eraseHeightOne	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.lowColumns	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.lowColumns_le	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.min_longRow_add_lowColumns_add_min_lowBoxes_le	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.mul_collisionSum_le_loss	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.mul_posPart_weight_le	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.mul_weight_le_lowBoxes	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.one_add_logb_boxes_le	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.partnerTerm	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.placeOfInt_mul_mem_aPlaces_iff	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.posPart_sub_weight_le_posPart_longRow	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.sub_le_predictedDivisibility	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.summable_partnerTerm	New.UpperBound.Divisibility.JetExponent	New.UpperBound.Divisibility.JetExponent	Ab だけ
+New.Data.IsChainDatum.gaugeLe_compositeLift_of_isFullMark	New.UpperBound.Divisibility.LocalDivisibility	New.UpperBound.Divisibility.LocalDivisibility	Ab だけ
+New.Data.IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow	New.UpperBound.Divisibility.LocalDivisibility	New.UpperBound.Divisibility.LocalDivisibility	Ab だけ
+New.Data.IsMarked.mul_sum_heckeScalingExponent_le_loss	New.UpperBound.Divisibility.LocalDivisibility	New.UpperBound.Divisibility.LocalDivisibility	Ab だけ
+New.Data.IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul	New.UpperBound.Divisibility.LocalDivisibility	New.UpperBound.Divisibility.LocalDivisibility	Ab だけ
+New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum	New.UpperBound.Divisibility.LocalDivisibility	New.UpperBound.Divisibility.LocalDivisibility	Ab だけ
+New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark	New.UpperBound.Divisibility.LocalDivisibility	New.UpperBound.Divisibility.LocalDivisibility	Ab だけ
+New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_of_mem_raises	New.UpperBound.Divisibility.LocalDivisibility	New.UpperBound.Divisibility.LocalDivisibility	Ab だけ
+New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_one	New.UpperBound.Divisibility.LocalDivisibility	New.UpperBound.Divisibility.LocalDivisibility	Ab だけ
+New.Data.chiK_eq_one_or_le_of_notMem_smallNonsplitPrimes	New.UpperBound.Divisibility.LocalDivisibility	New.UpperBound.Divisibility.LocalDivisibility	Ab だけ
+New.Data.localSourceExponent	New.UpperBound.Divisibility.LocalDivisibility	New.UpperBound.Divisibility.LocalDivisibility	Ab だけ
+New.Data.localSourceModule	New.UpperBound.Divisibility.LocalDivisibility	New.UpperBound.Divisibility.LocalDivisibility	Ab だけ
+New.Data.localSourceModule_spec	New.UpperBound.Divisibility.LocalDivisibility	New.UpperBound.Divisibility.LocalDivisibility	Ab だけ
+New.Data.mem_smallNonsplitPrimes_iff_isSmallNonsplit	New.UpperBound.Divisibility.LocalDivisibility	New.UpperBound.Divisibility.LocalDivisibility	Ab だけ
+New.GaugeLe.add	New.UpperBound.Divisibility.LocalDivisibility	New.UpperBound.Divisibility.LocalDivisibility	Ab だけ
+New.GaugeLe.rpow_mono	New.UpperBound.Divisibility.LocalDivisibility	New.UpperBound.Divisibility.LocalDivisibility	Ab だけ
+New.GaugeLe.smul	New.UpperBound.Divisibility.LocalDivisibility	New.UpperBound.Divisibility.LocalDivisibility	Ab だけ
+New.GaugeLe.zpow_neg_smul	New.UpperBound.Divisibility.LocalDivisibility	New.UpperBound.Divisibility.LocalDivisibility	Ab だけ
+_private.New.UpperBound.Divisibility.LocalDivisibility.0.New.Data.localSourceModule.match_1.splitter	New.UpperBound.Divisibility.LocalDivisibility	New.UpperBound.Divisibility.LocalDivisibility	どちらも使わない
+New.Data.IsExceptional.card_residueField	New.UpperBound.Divisibility.MarkOperator	New.UpperBound.Divisibility.MarkOperator	Ab だけ
+New.Data.IsMarked.isOntoUpToColength_scaledHeckeOperator	New.UpperBound.Divisibility.MarkOperator	New.UpperBound.Divisibility.MarkOperator	Ab だけ
+New.Data.IsMarked.markedFrobeniusCycle	New.UpperBound.Divisibility.MarkOperator	New.UpperBound.Divisibility.MarkOperator	Ab だけ
+New.Data.IsMarked.markedFrobeniusCycle_spec	New.UpperBound.Divisibility.MarkOperator	New.UpperBound.Divisibility.MarkOperator	Ab だけ
+New.Data.aPlaceOrbit	New.UpperBound.Divisibility.MarkOperator	New.UpperBound.Divisibility.MarkOperator	Ab だけ
+New.Data.aPlaceOrbit_spec	New.UpperBound.Divisibility.MarkOperator	New.UpperBound.Divisibility.MarkOperator	Ab だけ
+New.Data.coe_letterEmbedding	New.UpperBound.Divisibility.MarkOperator	New.UpperBound.Divisibility.MarkOperator	Ab だけ
+New.Data.complexSqrtPrime_sq	New.UpperBound.Divisibility.MarkOperator	New.UpperBound.Divisibility.MarkOperator	Ab だけ
+New.Data.dvd_letterEmbedding_sub_pow	New.UpperBound.Divisibility.MarkOperator	New.UpperBound.Divisibility.MarkOperator	Ab だけ
+New.Data.embeddingToward	New.UpperBound.Divisibility.MarkOperator	New.UpperBound.Divisibility.MarkOperator	Ab だけ
+New.Data.embeddingToward_mem_embValRing	New.UpperBound.Divisibility.MarkOperator	New.UpperBound.Divisibility.MarkOperator	Ab だけ
+New.Data.integralSqrtPrime	New.UpperBound.Divisibility.MarkOperator	New.UpperBound.Divisibility.MarkOperator	Ab だけ
+New.Data.isLargeDegree_of_le_card	New.UpperBound.Divisibility.MarkOperator	New.UpperBound.Divisibility.MarkOperator	Ab だけ
+New.Data.letterEmbedding	New.UpperBound.Divisibility.MarkOperator	New.UpperBound.Divisibility.MarkOperator	Ab だけ
+New.Data.not_isUnit_natCast_embValRing	New.UpperBound.Divisibility.MarkOperator	New.UpperBound.Divisibility.MarkOperator	Ab だけ
+New.Data.placeOfEmb_embeddingToward	New.UpperBound.Divisibility.MarkOperator	New.UpperBound.Divisibility.MarkOperator	Ab だけ
+New.Data.three_mul_divisorConstant_le	New.UpperBound.Divisibility.MarkOperator	New.UpperBound.Divisibility.MarkOperator	Ab だけ
+New.Data.HasExceptionalOrbits	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.HasExceptionalOrbits.ceilLogLifts_le_l₀	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	どちらも使わない
+New.Data.HasExceptionalOrbits.eq_or_star_iff	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	どちらも使わない
+New.Data.HasExceptionalOrbits.inducedPlace_neg_pow_mul	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	どちらも使わない
+New.Data.HasExceptionalOrbits.m_dvd_orderOf	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.HasExceptionalOrbits.odd_o₀	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.HasExceptionalOrbits.o₀_le_ceilLogLifts	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.HasExceptionalOrbits.q_inducedPlace	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	どちらも使わない
+New.Data.HasExceptionalOrbits.star_ne	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	どちらも使わない
+New.Data.IntegralSourceForm	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	両方
+New.Data.IsExceptional.chiK_eq_neg_one	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsExceptional.hasExceptionalOrbits	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsExceptional.m_dvd_orderOf	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsExceptional.odd_o₀	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsExceptional.q_eq_pow_orderOf	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsExceptional.star_ne	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsFullMark	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsFullMark.collisionSum_placesInducing_eq_zero	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsFullMark.mem_or_star_mem	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsFullMark.toIsMarked	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.card_le	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.card_mul_transferExponent_add_sum_lowColumns_le	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.cast_weight_eq	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.inducedPlace_placeOfInt_neg_mul	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.inducingAPlace_spec	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.isExceptional	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.isSmallNonsplit	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.isSplit	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.maxCompactAt_le_levelX	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.natCast_mem_asIdeal	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.neg_pow_mul_mem_placesInducingConj_iff	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.neg_pow_mul_mem_placesInducing_iff	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.notMem_bPlaces	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.not_dvd_M_mul_N	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.scaledHeckeOperator	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.star_notMem	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.subset_inducedPlaces	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.sum_inducedPlace_eq_sum_star	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.sum_inducedPlace_sub_star_eq_zero	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.sum_placesInducing_eq_sum_placesInducingConj	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsMarked.valuation_natCast_eq_exp_neg_one	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.IsSmallNonsplit.not_dvd_M_mul_N	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.ceilLogLifts_le_l₀	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.ceilLogLifts_le_towerExp	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.fullMark	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.fullMark_spec	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.heckeScalingExponent	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.inducedPlace	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.inducedPlace_eq_or_star_iff	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.inducedPlace_mem_orderedInducedPrimes	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.inducedPlace_mul	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.inducedPlace_neg_pow_mul_of_odd	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.inducingAPlace	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.instHasLogUpperCastRealCeilLogLiftsLogLogX₁	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.orderedInducedPrimes	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.p_mem_inducedPlace	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.placesInducing	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.placesInducingConj	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.sum_heckeScalingExponent	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.two_pow_dvd_right_of_dvd_mul	New.UpperBound.Divisibility.MarkedPrimeBounds	New.UpperBound.Divisibility.MarkedPrimes	Ab だけ
+New.Data.divisibilityError	New.Reduction.RamifiedSources	New.UpperBound.Divisibility.RamifiedSources	両方
+New.Data.divisibilityError_eq_zero	New.Reduction.RamifiedSources	New.UpperBound.Divisibility.RamifiedSources	Ab だけ
+New.Data.divisibilityError_nonneg	New.Reduction.RamifiedSources	New.UpperBound.Divisibility.RamifiedSources	Ab だけ
+New.Data.finrank_sourceForm_le_two_mul	New.Reduction.RamifiedSources	New.UpperBound.Divisibility.RamifiedSources	Ab だけ
+New.Data.gainExponent	New.Reduction.RamifiedSources	New.UpperBound.Divisibility.RamifiedSources	両方
+New.Data.integralRamified	New.Reduction.RamifiedSources	New.UpperBound.Divisibility.RamifiedSources	両方
+New.Data.invGainFactor	New.Reduction.RamifiedSources	New.UpperBound.Divisibility.RamifiedSources	両方
+New.Data.invGainFactor_pos	New.Reduction.RamifiedSources	New.UpperBound.Divisibility.RamifiedSources	Aa だけ
+New.Data.localRamifiedSourceModule	New.Reduction.RamifiedSources	New.UpperBound.Divisibility.RamifiedSources	Ab だけ
+New.Data.localRamifiedSourceModule_spec	New.Reduction.RamifiedSources	New.UpperBound.Divisibility.RamifiedSources	Ab だけ
+New.Data.log_invGainFactor_le	New.Reduction.RamifiedSources	New.UpperBound.Divisibility.RamifiedSources	Aa だけ
+New.Data.norm_invGainFactor	New.Reduction.RamifiedSources	New.UpperBound.Divisibility.RamifiedSources	Ab だけ
+New.Data.prime_of_mem_smallNonsplitPrimes_union	New.Reduction.RamifiedSources	New.UpperBound.Divisibility.RamifiedSources	両方
+New.Data.sum_divisibilityError_mul_log_le	New.Reduction.RamifiedSources	New.UpperBound.Divisibility.RamifiedSources	両方
+New.Data.sum_log_smallNonsplitPrimes_union_le	New.Reduction.RamifiedSources	New.UpperBound.Divisibility.RamifiedSources	Aa だけ
+New.Data.UpIntegralForm	New.UpperBound.Divisibility.SetupAtLevel	New.UpperBound.Divisibility.SetupAtLevel	Ab だけ
+New.Data.atPlaces_conj_mem_mirabolic	New.UpperBound.Divisibility.SetupAtLevel	New.UpperBound.Divisibility.SetupAtLevel	Ab だけ
+New.Data.conjEmbedGL	New.UpperBound.Divisibility.SetupAtLevel	New.UpperBound.Divisibility.SetupAtLevel	Ab だけ
+New.Data.conjEmbedGL_mem_levelX	New.UpperBound.Divisibility.SetupAtLevel	New.UpperBound.Divisibility.SetupAtLevel	Ab だけ
+New.Data.conjEmbedGL_mem_supportedOn	New.UpperBound.Divisibility.SetupAtLevel	New.UpperBound.Divisibility.SetupAtLevel	Ab だけ
+New.Data.diagPoint	New.UpperBound.Divisibility.SetupAtLevel	New.UpperBound.Divisibility.SetupAtLevel	Ab だけ
+New.Data.diagPointN	New.UpperBound.Divisibility.SetupAtLevel	New.UpperBound.Divisibility.SetupAtLevel	Ab だけ
+New.Data.directDatum_conj_ne_zero_iff	New.UpperBound.Divisibility.SetupAtLevel	New.UpperBound.Divisibility.SetupAtLevel	Ab だけ
+New.Data.directDatum_ne_zero_iff	New.UpperBound.Divisibility.SetupAtLevel	New.UpperBound.Divisibility.SetupAtLevel	Ab だけ
+New.Data.dualPointN	New.UpperBound.Divisibility.SetupAtLevel	New.UpperBound.Divisibility.SetupAtLevel	Ab だけ
+New.Data.formRepAtN	New.UpperBound.Divisibility.SetupAtLevel	New.UpperBound.Divisibility.SetupAtLevel	Ab だけ
+New.Data.isSplitLevel_nonInducedPlaces	New.UpperBound.Divisibility.SetupAtLevel	New.UpperBound.Divisibility.SetupAtLevel	Ab だけ
+New.Data.map_adeleExtension_diagPoint	New.UpperBound.Divisibility.SetupAtLevel	New.UpperBound.Divisibility.SetupAtLevel	Ab だけ
+New.Data.mem_levelX_of_mem_mirabolic	New.UpperBound.Divisibility.SetupAtLevel	New.UpperBound.Divisibility.SetupAtLevel	Ab だけ
+New.Data.mem_ramified_of_mem_ramifiedSourceForm	New.UpperBound.Divisibility.SetupAtLevel	New.UpperBound.Divisibility.SetupAtLevel	Ab だけ
+New.Data.natCast_mem_of_mem_nonInducedPlaces	New.UpperBound.Divisibility.SetupAtLevel	New.UpperBound.Divisibility.SetupAtLevel	Ab だけ
+New.Data.nonInducedPlaces	New.UpperBound.Divisibility.SetupAtLevel	New.UpperBound.Divisibility.SetupAtLevel	Ab だけ
+New.Data.star_inducedPlace_mem_nonInducedPlaces	New.UpperBound.Divisibility.SetupAtLevel	New.UpperBound.Divisibility.SetupAtLevel	Ab だけ
+New.Data.upOperator_mem_sourceForm	New.UpperBound.Divisibility.SetupAtLevel	New.UpperBound.Divisibility.SetupAtLevel	Ab だけ
+New.Data.gaugeLe_compositeLift_at_N	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.gluedDoubleLiftChainFactor	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.gluedDoubleLiftChainFactor_spec	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.gluedFactor	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.inducedBetaDifference	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.inducedBetaDifference_spec	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.inducedBetaRepresentative	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.liftAtN	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.liftAtN_apply	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.liftCharAtN	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.liftInPairs_gluedDoubleLiftDatum	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.liftLaw_liftAtN	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.lift_schrodingerOpAt_comp	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.norm_detCharAt_diagN_le	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.norm_gluedFactor_le	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.omega_schrodingerOpAtN_directDatum	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.projOn_translateDatum_mem_standardData	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.schrodingerOpAtN	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.schrodingerOpAtN_directDatum_mem_raises	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.schrodingerOpAt_directDatum_mem_raises	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.smulCommClass_formX	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.upCommutationFactor	New.UpperBound.Divisibility.ValuationAtLevel	New.UpperBound.Divisibility.ValuationAtLevel	Ab だけ
+New.Data.IsMarked.chainTransferCoeff	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsMarked.charUnramifiedAt_rankTwist	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsMarked.datumTransfer	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsMarked.datumTransferAt	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsMarked.exists_eq_mul_neighborDiagonal_mul	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsMarked.heckeTransferCoeff	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsMarked.liftHeckePolynomial	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsMarked.liftTransferCoeff	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsMarked.map_ofSplitPlaces_neighborDiagonal	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsMarked.markedHalfDegree_spec	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsMarked.neighborCharge_ne_zero_or_partner	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsMarked.norm_baseChange_atUniformizer	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsMarked.notMem_asIdeal	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsMarked.scaledLiftTransferCoeff	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsMarked.sum_neighborExponent_add_neighborCharge_le	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsMarked.sum_neighborExponent_mul_lastEntry_eq_zero	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsMarked.ω_heckeSplit_mem_raises	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsMarked.ω_ofSplitPlaces_mem_raises	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsWeakChainDatum.chainTransferCoeff_spec	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsWeakChainDatum.datumTransfer_spec	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsWeakChainDatum.heckeTransferCoeff_spec	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsWeakChainDatum.liftHeckePolynomial_spec	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsWeakChainDatum.liftKernel_omega_translateDatum_of_mem_maxCompactAt	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsWeakChainDatum.liftTransferCoeff_spec	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsWeakChainDatum.projOn_translateDatum_eq_self	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.IsWeakChainDatum.scaledLiftTransferCoeff_spec	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.card_neighborPrefix	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.heckeInverseCoeff	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.heckePolyOp_mul_apply	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.heckeTransferQuotient	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.liftKernel_lift_heckeSplit	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.liftKernel_omega_heckeSplit	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.liftLoss	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.liftTargetRep	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.markedHalfDegree	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.markedIndices	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.mem_raises_neg_divisibilityBound	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.mul_le_transferExponent	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.neighborCharge	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.neighborDiagonal	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.neighborExponent	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.neighborPrefix	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.pow_mul_pow_choose_two_dvd	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.Data.sum_card_boxes_le	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+_private.New.UpperBound.Divisibility.ValuationAtNonSplitPrimes.0.New.Data.IsMarked.chainTransferCoeff.match_1.splitter	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	New.UpperBound.Divisibility.ValuationAtNonSplitPrimes	Ab だけ
+New.FrobeniusCycle.abs_weight_div_sub_defect_le	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.FrobeniusCycle.average_degree_lt	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.FrobeniusCycle.conjSubst_contractOtherCopies_one	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.FrobeniusCycle.contractOtherCopies	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.FrobeniusCycle.contractOtherCopies_one_mem_restrictTotalDegree	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.FrobeniusCycle.defectAverage	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.FrobeniusCycle.defectAverage_spec	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.FrobeniusCycle.frobContraction	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.FrobeniusCycle.frobContraction_evalAtOne	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.FrobeniusCycle.letterRep_mul_frobContraction	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.FrobeniusCycle.lt_weight_and_lt_defect_of_not_dvd_coeff_contractOtherCopies	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.FrobeniusCycle.map_contractOtherCopies	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.FrobeniusCycle.map_contractOtherCopies_one	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.FrobeniusCycle.partialAverage	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.FrobeniusCycle.partialAverage_empty	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.FrobeniusCycle.partialAverage_univ_mulVec_mem_defectConditions	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.FrobeniusCycle.pow_dvd_pairing_partialAverage_insert_sub	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.blockExponentKey	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.blockExponentKey_injective	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.dvd_map_of_forall_monomial	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.exceptionalExponents	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.exceptionalExponents_nonempty	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.exceptionalExponents_spec	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.firstExceptionalExponent	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.firstExceptionalExponent_spec	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.map_eq_sum_coeff_mul	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.map_tensorDualExcept	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.tensorDual	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.tensorDualExcept	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.tensorDualExcept_mem_restrictTotalDegree	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.tensorDual_eq_sum	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.tensorDual_evalAtOne	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.tensorDual_monomial	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.tensorDual_prod_rename	New.UpperBound.ElementaryDivisors.AveragingMap	New.UpperBound.ElementaryDivisors.AveragingMap	Ab だけ
+New.FrobeniusCycle.coeff_polyAction_of_mem_parahoric	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.convex_defectCone_inter_degreeSlab	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.defectCone	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.defectConeShift	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.defectConeShift_spec	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.defectOrderWeight	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.defectShiftInteger	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.defectSlabDegrees	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.defectSlabDegrees_spec	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.defectWeight_dotProduct_permStep	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.div_mem_defectCone_inter_degreeSlab	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.embedding_pow_q_pow	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.exists_coeff_ne_zero_weight_defectWeight_nonpos	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.finrank_defectConditions_mul_pow_le	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.firstPackingTerm	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.firstPackingTerm_spec	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.index_mul_finrank_defectConditions_le	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.index_mul_relIndex_le	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.minimumDefectMonomialHeight	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.packingTerms	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.packingTerms_nonempty	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.permStep_mem_defectCone_iff	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.polyAction_X_sub_mem_gaussFiltration	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.polyAction_commute_expand	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.polyAction_powerPacking	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.prod_mul_volume_defectCone_inter_degreeSlab	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.smul_add_mem_defectCone_inter_degreeSlab	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.sum_eq_of_coeff_polyAction_monomial	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.sum_mem_Icc_of_coeff_polyAction_powerPacking	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.weight_defectWeight_le_of_coeff_polyAction_powerPacking	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.coeff_powerPacking	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.expand_polyOfCoeffs	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.index_borel_le	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.instFiniteIndexGeneralLinearGroupFinParahoricOfFiniteResidueField_new	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.packingKey	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.packingKey_injective	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.packingRemainder	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.pow_div_factorial_le_card_monomials	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.powerPacking	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.powerPacking_apply	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.residueExponent	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.residueExponent_mod	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.sum_residueExponent_mem_Icc	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.volume_degreeSlab_le	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.volume_sum_mem_Icc_le	New.UpperBound.ElementaryDivisors.DefectCount	New.UpperBound.ElementaryDivisors.DefectCount	Ab だけ
+New.FrobeniusCycle.deepExponent	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.deepFormMaxWeight	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.deepFormWeight	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.deepIndicator_eq_zero_or_eq_one	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.deepOrder	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.deepPowerPolynomial	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.deepPowerPolynomial_spec	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.divisorConstant	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.divisorConstant_map	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	どちらも使わない
+New.FrobeniusCycle.entryCoeff	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.entryCol	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.entryDotPolynomial	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.entryDotPolynomial_spec	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.entryFormValue	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.entryFormValue_injective	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.entryFormValue_pow	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.entryRow	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.entryRow_val	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	どちらも使わない
+New.FrobeniusCycle.eval_comp_specializeShallow	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.evenLetterOffset	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.evenLetterOffset_spec	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.interpolationGraph	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.interpolationMatrix	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.le_deepFormMaxWeight_of_mem_deepForms	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.letterRep_mulVec_eq_zero_of_mem_deepForms	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.map_polyOfCoeffs_mem_pow_of_mem_deepForms	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.nonzeroColumnPolynomial	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.nonzeroColumnPolynomial_spec	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.power_mem_interpolationGraph	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.prod_deepOrder_le	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.residue_eq_of_embedding_eq	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.shallowTranslation	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.sourceMonomials	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.sourceMonomials_nonempty	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.specializeShallow	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.specializeShallow_C	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.specializeShallow_X_of_deep	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.specializeShallow_X_of_shallow	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.specializeShallow_injective	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.specializeShallow_monomial	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.specializeShallow_polyAction_X_eq_sub	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.specializeShallow_polyOfCoeffs_mem_vanishingIdeal_pow	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.specializeShallow_polyOfCoeffs_ne_zero	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.sum_deepIndicator	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.sum_deepIndicator_div_le	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.sum_finrank_deepForms_le	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.zeroColumnPolynomial	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.FrobeniusCycle.zeroColumnPolynomial_spec	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.det_X_pow_ne_zero	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.finrank_le_card_of_forall_exists_ne_zero	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.mul_sum_exponentOf	New.UpperBound.ElementaryDivisors.Depth	New.UpperBound.ElementaryDivisors.DivisorDepth	Ab だけ
+New.EdgeFactorizationOps	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.EdgeFactorizationOps.ctorIdx	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	どちらも使わない
+New.EdgeFactorizationOps.mul_quot	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.EdgeFactorizationOps.ofValuationSubring	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.EdgeFactorizationOps.quot	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.EdgeFactorizationOps.split	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.IsEdgePairing	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.IsEdgePairing.adjoint	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.IsEdgePairing.dotProduct_letterRep_mulVec	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.IsEdgePairing.mul_eq_pow	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.IsEdgePairing.pairing_mul_eq_pow_mul_dotProduct	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.IsEdgePairing.pow_dvd_pairing_letterRep	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.allEdgesForms	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.allEdgesForms_le_defectConditions	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.apply_mem_allEdgesForms	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.commute_depthScaling_letterRep	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.depthScaling	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.depthScalingAdjustment	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.depthScalingAdjustment_spec	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.depthScalingLetter_dvd	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.depthScaling_eq_kroneckerPi	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.depthScaling_mulVec_apply	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.dvd_depthScaling_mulVec_of_dvd_edgeRestriction	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.dvd_of_forall_dvd_mul_inv_apply	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.edgePairingWeights	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.edgePairingWeights_spec	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.edgeRestriction	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.edgeRestriction_mulVec_apply	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.exists_depthScaling_mul_letterRep_eq	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.exists_originFunctions_factorization_det_dvd	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.letterMatrix_eq_zero_of_mem_levi	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.mem_translatesIn_iff	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.mulVec_mulVec_eq_self_of_mem_originFunctions	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.multinomialExponent	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.originFunctions	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.pow_add_dvd_of_le_defect	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.pow_dvd_letterRep_mulVec_of_mem_allEdgesForms	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.residue_mem_translatesIn	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.FrobeniusCycle.transpose_edgeRestriction_mulVec	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.ParahoricCosets	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.card_le_mul_finrank_of_dual_rows	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.exists_mul_inv_eq_mul_diagonal	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.pow_sub_dvd_of_pow_dvd_pow_mul	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.prod_dvd_pow_sum_card	New.UpperBound.ElementaryDivisors.Edges	New.UpperBound.ElementaryDivisors.Edges	Ab だけ
+New.EdgeCoordinates	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.EdgeCoordinates.ctorIdx	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	どちらも使わない
+New.EdgeCoordinates.eq_of_origin_eq	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.EdgeCoordinates.mk_terminusBasisChange_inv	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.EdgeCoordinates.origin	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.EdgeCoordinates.originBasisChange	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.EdgeCoordinates.surjective_origin_originBasisChange	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.EdgeCoordinates.terminusBasisChange	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.EdgeCoordinates.transition	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsEdgeCondition	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsEdgeCondition.allEdgesForms_le	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsEdgeCondition.average_mem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsEdgeCondition.exists_finset_smul_top_le_range_sup_span	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsEdgeCondition.index_mul_finrank_le	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsEdgeCondition.pow_dvd_mul_sub_smul_one	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsEdgeCondition.pow_dvd_pairing_average	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsEdgeCondition.pow_smul_mem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	どちらも使わない
+New.FrobeniusCycle.IsEdgeCondition.residue_mem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsEdgePairing.edgeHeckeOperator_regroup	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsEdgePairing.pairingMap_mul_nearInverse_one	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsEdgePairing.transpose_mul_diagonal_mul	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsLargeDegree	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsLargeDegree.block_pos	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsLargeDegree.degree_lt_q	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsLargeDegree.degree_pow_le	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsLargeDegree.exists_basis_det_dvd	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsLargeDegree.four_le_mul	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsLargeDegree.le_degree	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsLargeDegree.mul_defectThreshold_le_mul_degree	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsLargeDegree.mul_degree_add_lt_P_pow	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsLargeDegree.mul_log_le_div	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsLargeDegree.mul_log_pow_mul_le	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsLargeDegree.mul_multinomialExponent_le_divisorConstant	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsLargeDegree.mul_pow_le_degree	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsLargeDegree.multinomialExponent_mul_le_degree	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsLargeDegree.one_lt_degree	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsLargeDegree.proportion_le_one	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsLargeDegree.proportion_pos	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsLargeDegree.twenty_seven_le_log_q	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsLargeDegree.two_le_rank	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.IsLargeDegree.two_mul_block_le	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.card_isEven_add_self	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.charP_residueField	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.colengthDvd_range_pairingMap_mul_edgeRestriction	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.congruencePrecision	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.congruencePrecision_le_mul_log	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.depthPower	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.divisorConstant_nonneg	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.edgeAveragingMatrix	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.edgeConditionData_spec	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.edgeHeckeOperator	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.edgeHeckeOperator_apply	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.edgeIntegralConditions	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.edgeLeftIndex	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.edgePairingColengthExponent	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.edgeResidueConditions	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.edgeRightIndex	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.elementary_divisors	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.elementary_divisors_length	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	どちらも使わない
+New.FrobeniusCycle.mem_translatesIn_of_pow_smul_mem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.multinomialExponent_le_mul_log	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.sqrtPrime_mem_maximalIdeal	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.two_le_card_letters	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.two_le_mul_multinomialExponent	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.card_add_card_le_mul_finrank	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.colengthDvd_mul_mul_of_smul_top_le	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.edgewise	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.edgewise_mul	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.edgewise_mulVec	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.exists_elementary_divisors_mod_summand	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.exists_finset_card_le_smul_top_le_sup_span	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.mem_valuedIn	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.nearInverse	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.pairingMap	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.pairingMap_mul_nearInverse_apply	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.regroup	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.regroup_apply	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	どちらも使わない
+New.regroup_surjective	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.smithSupplementGenerators	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.smul_top_le_of_le_sup_smul_top	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.valuedIn	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem	Ab だけ
+New.FrobeniusCycle.X_mem_gaussFiltration	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.abs_defect_sub_copyWeight_le	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.abs_defect_sub_mul_le_one	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.abs_entryWeight_le	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.abs_indexWeight_le	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.abs_scaledIndexWeight_le	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.abs_scaledIndexWeight_sub_scaledIndexWeight_sub_entryWeight_le	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.conjFrobGenericMatrix	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.conjFrobGenericMatrix_mem_gaussFiltration	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.conjFrobGenericMatrix_one	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.copyWeight	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.degree_le_of_coeff_substitutionOperator	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.entryWeight	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.frobGenericMatrix	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.indexWeight	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.letterConj	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.letterConj_apply	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.letterConj_mem_gaussFiltration	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.letterConj_one_apply	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.letterMatrix_inv_apply_eq_zero	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.letterMatrix_mul_parityCofactor_letterConj_mul	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.mul_defectWeight_eq_indexWeight_mul	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.p_dvd_letterConj_pow_sub	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.parityCofactor	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.parityCofactor_map	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.parityCofactor_mem	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.parityCofactor_one	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.scaledIndexWeight	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.scaledIndexWeight_add	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.scaledIndexWeight_period	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.substitutionLetterMatrix	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.substitutionLetterMatrix_map	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.substitutionOperator	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.substitutionOperator_conj_mem_gaussFiltration	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.substitutionOperator_frobeniusCycle_map	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.substitutionOperator_map_eq_conj	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.substitutionOperator_mem	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.substitutionOperator_one	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.sum_scaledIndexWeight	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.FrobeniusCycle.weight_entryWeight	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.adjugate_transpose_mem	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.le_weight_of_mem_gaussFiltration_zero	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.mem_gaussFiltration_adicFiltration_iff	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.mul_adjugate_conj_mul	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.reverse_prod_map_range_mem	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.rootVector	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.symPowMatrix_mem	New.UpperBound.ElementaryDivisors.FrobeniusFactors	New.UpperBound.ElementaryDivisors.FrobeniusFactors	Ab だけ
+New.Average.IsAdjointWeight	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.IsAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.IsAverage.map_conjSubst	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.IsAverage.map_monomial_eq_zero	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.IsAverage.sub_evalAtOne_mem	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.adjointWeight	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.adjointWeight_spec	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.apply_monomial_eq_zero_of_weight_ne	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.averagePart	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.averagePart_apply	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.averagePart_conjSubst	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.averagePart_monomial_eq_zero_of_lt	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.cast_choose_dvd_pow	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.cast_multinomial_dvd_pow	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.coe_largeWeightRep_apply	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.coeff_linSubst_monomial_eq_zero	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.conjSubst	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.conjSubst_diagGL_X	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.conjSubst_diagGL_zpow_monomial	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.dualOperator	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.dualOperator_apply	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.dualOperator_conjSubst	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.dualOperator_monomial	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.dualOperator_monomial_mulVec_single_eq_zero	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.dualOperator_mulVec_mem_smul	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.dualOperator_mulVec_single_mem_smul	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.eq_top_of_eval_monomial	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.eq_top_of_forall_linearMap_residueField_eq_zero	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.eq_top_of_schurMap_eq_leviMonomialValues	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.evalAtOne	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.evalAtOne_apply	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.evalAtOne_conjSubst	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.finite_largeWeightSubmodule	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.free_largeWeightSubmodule	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.invariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.invariantAverage_spec	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.isHomogeneous_det_leviGeneric	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.isHomogeneous_leviTensor	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.ite_inv_mul_eq_of_mem_levi	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.largeWeightRep	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.largeWeightSubmodule	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.largeWeightSubmodule_le_of_forall_leviMonomialValues	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.largeWeightTrace	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.largeWeightTrace_apply	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.largeWeightTrace_mem	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.leviGeneric	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.leviGeneric_map_eval	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.leviGeneric_map_linSubst_transpose	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.leviMonomialValues	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.leviTensor	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.leviTensor_apply	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.map_C_mul_mul_C	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.prod_factorial_mul_coeff_linSubst	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.prod_zpow_eq_zpow_sum	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.range_dualOperator_monomial_le	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.scaledCoeff	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.scaledCoeff_apply	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.schurMap	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.schurMap_aeval	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.schurMap_apply_monomial	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.schurMap_leviMonomialValues	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.schurMap_leviMonomialValues_inv_mul	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.schurMap_leviMonomialValues_mul	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.schurMap_mem_largeWeightSubmodule	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.schurMap_mulVec_single_mem_largeWeightSubmodule	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.sum_trace_dualOperator	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.tensorOrbit	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.tensorOrbit_apply	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	どちらも使わない
+New.Average.trace_dualOperator_monomial	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.trace_leviTensor	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.trace_mem_of_forall_mem_smul_top	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.Average.weight_eq_of_coeff_leviTensor_ne_zero	New.UpperBound.ElementaryDivisors.InvariantAverage	New.UpperBound.ElementaryDivisors.InvariantAverage	Ab だけ
+New.degreeSlab	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.detOneSubPerm	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.det_interlacing_indicator	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.det_one_sub_comp_comm	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.det_permStep_ne_zero	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.isBounded_degreeSlab	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.isBounded_inter_degreeSlab	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.permStep	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.permStepDetFactor	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.permStepDetFactor_def	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.permStepDetFactor_spec	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.permStep_apply	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.pieriCone	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.positiveStepSet	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.prod_mul_volume_real_inter_degreeSlab	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.signedStepShift	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.signedStepShift_apply	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.sum_comp_prod_ofFn	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.sum_indicator_positiveStepSet	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.sum_sign_indicator_pos_eq_indicator_pieriCone	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.triangularStep	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.volume_positiveStepSet	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.volume_real_degreeSlab_one_pos	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.volume_real_inter_degreeSlab_eq_signed_sum	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.volume_real_pieriCone_inter_degreeSlab_one	New.UpperBound.ElementaryDivisors.PieriCone	New.UpperBound.ElementaryDivisors.PieriCone	Ab だけ
+New.C_mem_gaussFiltration	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.C_monomial_mul_X_mem_iteratedGaussFiltration	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.HasBoundedIncrements	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.HasBoundedIncrements.add_le_sub_zeroOrder_mul_slope_add_two	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.HasBoundedIncrements.aeval_mem_and_sub_mem_iteratedGaussFiltration	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.HasBoundedIncrements.frobPower_mul_slope_le	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.HasBoundedIncrements.shiftCoeff_aeval_mem	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.HasBoundedIncrements.slope_pos	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.HasBoundedIncrements.subst_swapVar_mem_iteratedGaussFiltration	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.HasBoundedIncrements.two_le_card_mul_frobPower_mul_slope	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.HasBoundedIncrements.weight_zeroOrder_mul_card_le	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.IsFixed	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.IsFixed.crossSign_eq_zero	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.IsFixed.merge_eq	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.IsFixed.ne_varX	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.IsFixed.ne_varY	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.IsFixed.poleOrder_eq_zero	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.IsFixed.sign_eq_zero	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.IsFixed.swapVar_eq	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.IsFixed.swapVar_merge_eq_self_and_weights_eq_zero	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.IsFixed.zeroOrder_eq_zero	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.algebraMap_mem_iteratedGaussFiltration	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.card	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.card_mul_slope	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.cast_card_pos	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.coeff_mergedCoeff_aeval_mainSubst	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.crossSign	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.crossSign_varX	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.crossSign_varY	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.crossSubst	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.ctorIdx	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	どちらも使わない
+New.FrobeniusCycle.RootAt.defectWeight_eq	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.eq_of_mapDomain_merge_eq	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.frobPower	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.frobPower_letter	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.frobeniusError_mul_X_mem	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.fst	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.letter	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.mainSubst	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.merge	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.merge_varX	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.merge_varY	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.mergedCoeff	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.mergedCoeff_add	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.mergedCoeff_shiftCoeff	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.mergedCoeff_sub	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.moveSign	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.ne	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.poleOrder	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.poleOrder_varX	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.poleOrder_varY	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.polyAction_swapTransvection_X	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.pow_dvd_coeff_mergedCoeff	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.shiftCoeff_aeval_swapTransvection_X	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.sign	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.sign_varX	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.sign_varY_eq_one_or_neg_one	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.sign_varY_letter	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.slope	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.snd	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.swapTransvection	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.swapTransvection_mem_rootSL	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.swapVar	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.swapVar_snd	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	どちらも使わない
+New.FrobeniusCycle.RootAt.swapVar_varX	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.swapVar_varY	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.varX	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.varX_ne_varY	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.varX_snd	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	どちらも使わない
+New.FrobeniusCycle.RootAt.varY	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.varY_inj	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.varY_ne_varX	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.varY_snd	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.var_cases	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.zeroOrder	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.zeroOrder_varX	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.RootAt.zeroOrder_varY	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.defect_nonpos_of_extreme_term	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.frobeniusError	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.iteratedGaussFiltration	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.mem_gaussFiltration_sub_defect_div_three	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.totalDegree_polyAction_le	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.weight_defectWeight_nonpos_of_least	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.FrobeniusCycle.weight_sub_defectWeight_div_three	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.IsRealFiltration	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.IsRealFiltration.antitone	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.IsRealFiltration.toGradedMonoid	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.adicFiltration	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.algHom_sub_mem_of_mem_gaussFiltration	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.gaussFiltration	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.instIsRealFiltrationAdicFiltration	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.instIsRealFiltrationMvPolynomialGaussFiltration	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.mem_adicFiltration_iff	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.mem_adicFiltration_of_nonpos	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.mem_gaussFiltration_iff	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.monomial_mem_gaussFiltration	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.rootSL	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.rootSL_le_levi	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.shiftCoeff	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.stepanov_count	New.UpperBound.ElementaryDivisors.RootLemma	New.UpperBound.ElementaryDivisors.RootLemma	Ab だけ
+New.Exponents	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.P	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.abs_weight_defectWeight_le	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.card_residueField	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.ctorIdx	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	どちらも使わない
+New.FrobeniusCycle.deepForms	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.deepIndicator	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.defectConditions	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.defectWeight	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.defectWeight_sub_mem_Icc	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.depth	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.diagonal_pow_depth	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.embedding	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.finite_residueField	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.five_le_P	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.five_le_q	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.five_mul_P_pow_le_q	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.frobExp	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.frobenius_congr	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.frobenius_pow_congr	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.isEven	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.isEven_succ	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.letterMatrix	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.letterMatrix_apply	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.letterMatrix_entry_of_isEven	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.letterMatrix_entry_of_not_isEven	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.letterRep	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.letterRep_apply	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.letterRep_map	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.map	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.map_embedding	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	どちらも使わない
+New.FrobeniusCycle.map_isEven	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	どちらも使わない
+New.FrobeniusCycle.map_sqrtPrime	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	どちらも使わない
+New.FrobeniusCycle.one_add_val_sub_one_sub	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.one_lt_P	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.one_lt_q	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.p	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.p_dvd_embedding_of_mem_maximalIdeal	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.p_dvd_letterMatrix_of_mem_parahoric	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.p_dvd_letterMatrix_of_mem_parahoric_of_isEven	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.p_dvd_letterMatrix_of_mem_parahoric_of_not_isEven	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.polyAction	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.polyAction_X	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.polyAction_polyOfCoeffs	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.prime	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.q	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.rootVar	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.rootVar_fst	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	どちらも使わない
+New.FrobeniusCycle.rootVar_snd	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.sqrtPrime	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.sqrtPrime_ne_zero	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.sqrtPrime_sq	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.sum_P_pow_le	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.FrobeniusCycle.translatesIn	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.defectThreshold	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.three_mul_le_defectThreshold	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.twoBlock	New.UpperBound.ElementaryDivisors.TwistingData	New.UpperBound.ElementaryDivisors.TwistingData	Ab だけ
+New.Data.exists_lowerChain_poincare_eq	New.Reduction.NormalizedPoincare	New.UpperBound.NormalizedPoincare	両方
+New.Data.normSqAt_normalizedPoincare	New.Reduction.NormalizedPoincare	New.UpperBound.NormalizedPoincare	Aa だけ
+New.Data.normalizedPoincare	New.Reduction.NormalizedPoincare	New.UpperBound.NormalizedPoincare	両方
+New.Data.projectedPoincare	New.Reduction.NormalizedPoincare	New.UpperBound.NormalizedPoincare	両方
+New.Data.range_normalizedPoincare	New.Reduction.NormalizedPoincare	New.UpperBound.NormalizedPoincare	どちらも使わない
+New.Data.scaledInclusion	New.Reduction.NormalizedPoincare	New.UpperBound.NormalizedPoincare	両方
+New.Data.seesawConst	New.Reduction.NormalizedPoincare	New.UpperBound.NormalizedPoincare	両方
+New.Grading.conjTranspose_gradeZeroRows	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Grading.gradeZeroRows	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Grading.isIntMatrix_gradeZeroRows	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.LiftsNeighbours	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.MatchesDenominators	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.conjTranspose_iFin_mulVec_mem	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.conjTranspose_latticeLift_mulVec_mem	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.conjTranspose_latticeLift_mulVec_stackedStringMapFin	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.evalAt_liftVector_eq_zero	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.evalAt_neighbourLift_eq_zero	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.evaluationScale	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.finEvalVacuumPhase	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.finEvalVacuumPhase_spec	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.isIntMatrix_latticeLift	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.isotropicCoeff	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.latticeLift	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.latticeLift_eq_latticeUnitary_add_isotropic	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.latticeUnitary_mulVec_conjTranspose_latticeLift_mulVec	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.liftVector	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.neighbourLift	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.neighbourVacuumSum	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.planeCoeff	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.vacuumProjectionScale	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.vacuumProjectionScale_spec	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.DoubleLiftData.zeroTermLattice_splitting_eq	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.coe_flipScale	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.flipScale	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.inv_xFin_flipSum	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.inv_xFin_flipSum_mulVec_mem_iff	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.inv_xFin_mulVec_mem_of_spansLattice	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.isAdmissibleEval_finEval	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.lastScaling	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.liftsNeighbours_lastDoubleLift	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.liftsNeighbours_middleDoubleLift	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.matchesDenominators_lastDoubleLift	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Seesaw.matchesDenominators_middleDoubleLift	New.UpperBound.Seesaw.AdmissibleEvaluation	New.UpperBound.Seesaw.AdmissibleEvaluation	両方
+New.Data.doubleLiftEvalY	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Data.evaluatedDatum	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Data.lastGrading	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Data.lastPairData	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Data.lastPairPoint	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Data.middlePairData	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Data.middlePairPoint	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Data.pairAmbientNumber	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Data.residueMatrixCount	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Data.translatedPointDatumY	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Data.xCoordinateNumber	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Data.yCoordinateNumber	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.DoubleLiftData	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.DoubleLiftData.arrowTensor_finEval	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.DoubleLiftData.ctorIdx	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	どちらも使わない
+New.Seesaw.DoubleLiftData.det_embX	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.DoubleLiftData.embX	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.DoubleLiftData.evaluationPoint	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.DoubleLiftData.evaluationPoint_isAdapted	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.DoubleLiftData.even_card_add	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.DoubleLiftData.even_gradeOf	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.DoubleLiftData.even_length_middle	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.DoubleLiftData.finEval	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.DoubleLiftData.finEval_arrowProduct_equivariant	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.DoubleLiftData.gradeOne	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.DoubleLiftData.homZeroPart	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.DoubleLiftData.intertwines	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.DoubleLiftData.splitting	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.DoubleLiftData.stackedStringMap_apply	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.DoubleLiftData.toHasConsecutiveStrings	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.DoubleLiftData.zeroPart	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.DoubleLiftData.zeroTerm_splitting_tripleWeil	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.GradeZeroPart	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.GradeZeroPart.J_eq_zero_of_add_ne_zero	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.GradeZeroPart.card_pos_eq_card_neg	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.GradeZeroPart.ctorIdx	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	どちらも使わない
+New.Seesaw.GradeZeroPart.grade_add_eq_zero	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.GradeZeroPart.gram_incl	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.GradeZeroPart.hom	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.GradeZeroPart.incl	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.GradeZeroPart.incl_eq_zero	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.GradeZeroPart.index	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.GradeZeroPart.inv_J_apply_eq_zero_of_pos	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.GradeZeroPart.mem_range_index	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.GradeZeroPart.proj_pos_mul_J	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.GradeZeroPart.splitting	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.GradeZeroPart.zeroTerm_hom_omega	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.HasConsecutiveStrings	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.HasConsecutiveStrings.c_eq	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.HasConsecutiveStrings.length_last	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.HasConsecutiveStrings.length_middle	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.HasConsecutiveStrings.odd_length	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.adaptedFrame_card_eq	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.adaptedFrame_negCount_eq	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.adaptedZeroTermCorrection	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.conjTranspose_isotropicBasisFin_iFin_mulVec_finFrameVector	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.conjTranspose_mulVec_iFin_add_isotropicBasisFin	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.eq_iFin_add_isotropicBasisFin_of_mulVec_eq_zero	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.finFrameVector_zero	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.finHeisenbergOp_add_vacElem_spec	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.finHeisenbergOp_zeroTermFin_vacElem	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.inclX_mul_stringMap_mul_inclX_inv	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.isIntMatrix_iFin_mul_add_adaptedZeroTermCorrection	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.lastDoubleLift	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.map_stdLattice_le_zeroTermLattice	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.mem_map_stdLattice_iff_selfDualAddChar	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.mem_zeroTermLattice_iff	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.mem_zeroTermLattice_iff_selfDualAddChar	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.middleDoubleLift	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.omegaVacuumScale	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.omegaVacuumScale_spec	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.orderedZeroTermPoint	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.orderedZeroTermPoint_isAdapted	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.productIndexNumber	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.ratCoordMatrix_sum	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.relIndex_map_stdLattice_ne_zero	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.stackedStringMap	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.stackedStringMapFin	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.sumIndexNumber	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.vacuumShiftPhase	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.zeroTermAt_rho_integrated_eq	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.zeroTermFinAt	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.zeroTermFinAtLatticeComponent_spec	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.zeroTermFinAt_eq	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.zeroTermFinAt_finHeisenbergOp_finFrameVector	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.zeroTermFinAt_mem_finitePart	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.zeroTermFinAt_omega_vacElem_ne_zero	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.zeroTermFinLatticeComponent	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.zeroTermFinVacuumComponents	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.zeroTermFinVacuumComponents_spec	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.zeroTermFinVacuumPhase	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.zeroTermFinVacuumPhase_spec	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.zeroTermFin_finHeisenbergOp_add_spec	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.zeroTermFin_vacElem_ne_zero	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.zeroTermLattice	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.zeroTermLattice_eq_map_of_intFrame	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.zeroTermLattice_eq_map_of_le	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.zeroTermRealFactor	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.zeroTermVacuumScale	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Seesaw.zeroTermVacuumScale_spec	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Space.Splitting.iFin	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Space.Splitting.isotropicBasisFin	New.UpperBound.Seesaw.EdgePairBounds	New.UpperBound.Seesaw.EdgePairEvaluation	両方
+New.Grading.IsGraded.mulVec_mem_of_homogeneous	New.UpperBound.Seesaw.Frequency	New.UpperBound.Seesaw.Frequency	両方
+New.Grading.exists_mapsTo_lattice_hasDegreeGe_sub_smul_stringMap	New.UpperBound.Seesaw.Frequency	New.UpperBound.Seesaw.Frequency	両方
+New.Grading.hasDegreeGe_zero_mul_mul_sub	New.UpperBound.Seesaw.Frequency	New.UpperBound.Seesaw.Frequency	両方
+New.Grading.hasDegreeGe_zero_ratCoordMatrixFin	New.UpperBound.Seesaw.Frequency	New.UpperBound.Seesaw.Frequency	両方
+New.Grading.smul_map_stringMapFin_latticePlus_le	New.UpperBound.Seesaw.Frequency	New.UpperBound.Seesaw.Frequency	両方
+New.Grading.stringMapFin_stringProj	New.UpperBound.Seesaw.Frequency	New.UpperBound.Seesaw.Frequency	両方
+New.Grading.stringMapLatticeMatrix	New.UpperBound.Seesaw.Frequency	New.UpperBound.Seesaw.Frequency	両方
+New.Grading.stringMap_eq_zero_of_gradeOf_ne	New.UpperBound.Seesaw.Frequency	New.UpperBound.Seesaw.Frequency	両方
+New.Grading.stringProj_stringMapFin	New.UpperBound.Seesaw.Frequency	New.UpperBound.Seesaw.Frequency	両方
+New.Grading.xFin_mulVec_finCoord_homAtPoint_sub	New.UpperBound.Seesaw.Frequency	New.UpperBound.Seesaw.Frequency	両方
+New.Grading.zeroTermFinAt_finHeisenbergOp_stringMap_ne_zero	New.UpperBound.Seesaw.Frequency	New.UpperBound.Seesaw.Frequency	両方
+New.Space.Splitting.conjTranspose_isotropicBasisFin	New.UpperBound.Seesaw.Frequency	New.UpperBound.Seesaw.Frequency	両方
+New.Grading.gluedFrameRows	New.UpperBound.Seesaw.GluedLevel	New.UpperBound.Seesaw.GluedLevel	両方
+New.Grading.gluedFrameRows_spec	New.UpperBound.Seesaw.GluedLevel	New.UpperBound.Seesaw.GluedLevel	両方
+New.Grading.inclXFin_mem_levelOf	New.UpperBound.Seesaw.GluedLevel	New.UpperBound.Seesaw.GluedLevel	両方
+New.Grading.inclXFin_mem_stdLevel	New.UpperBound.Seesaw.GluedLevel	New.UpperBound.Seesaw.GluedLevel	両方
+New.mem_levelOf_bot	New.UpperBound.Seesaw.GluedLevel	New.UpperBound.Seesaw.GluedLevel	両方
+New.Data.absNorm_pow_mul_card_dvd_residueMatrixCount_pow	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Data.chosenRatio	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Data.chosenRatio_apply_of_N_mem	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Data.chosenRatio_mul_star	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Data.edgeVacuumScale	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Data.evaluatedDatumScale	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Data.evaluatedDatumScale_spec	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Data.flipScale_mul_divStar_ideleA	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Data.gluedVacuumScale	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Data.gluedVacuumScale_spec	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Data.isAdmissibleCombination_arrowProduct_translatedPointDatumY	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Data.isAdmissibleCombination_pointDatumY	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Data.isAdmissibleCombination_translatedPointDatumY	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Data.isAdmissibleEval_doubleLiftEvalY	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Data.isScalingAtM_lastScaling	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Data.isScalingAtM_of_eq_one_or_eq	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Data.isScalingAtM_one	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Data.latticeScale_two_mul	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Data.piM_mul_normQ_mem_ideal	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Data.v_piM_eq_one_of_N_mem	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Data.v_star_piM_mul_chosenRatio	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Seesaw.arrowTranslation	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Seesaw.arrowTranslationPhase	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Seesaw.arrowTranslation_spec	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Seesaw.isAdmissibleCombination_weil_of_mem_localLevel	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Seesaw.mem_translations_of_mem_stdLattice	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+New.Seesaw.mulVec_mem_translations	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	両方
+_private.New.UpperBound.Seesaw.GoodDatum.0.New.Seesaw.arrowTranslation.match_1.splitter	New.UpperBound.Seesaw.GoodDatum	New.UpperBound.Seesaw.GoodDatum	どちらも使わない
+New.Grading.cutHaar	New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	両方
+New.Grading.cutIntegral	New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	両方
+New.Grading.cutIntegral_spec	New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	両方
+New.Seesaw.coverCut	New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	両方
+New.Seesaw.coverCutSet	New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	両方
+New.Seesaw.coverCutSet_finite	New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	両方
+New.Seesaw.coverCut_spec	New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	両方
+New.Seesaw.coverMultiplicity	New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	両方
+New.Seesaw.coverMultiplicity_eq_index_stabilizer	New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	両方
+New.Seesaw.coverMultiplicity_smul	New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	両方
+New.Seesaw.divisorPowerExponent	New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	両方
+New.Seesaw.divisorPowerExponent_spec	New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	両方
+New.Seesaw.index_dvd_explicit_pow_of_pow_mem	New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	両方
+New.Seesaw.integral_indicator_smul_quotient	New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	両方
+New.Seesaw.integral_quotMeasure_eq_integral_withDensity	New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	両方
+New.Seesaw.integral_withDensity_mul_eq_mul	New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	両方
+New.Seesaw.lintegral_besselGroup_cutoff_mul	New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	両方
+New.Seesaw.lintegral_indicator_inv_coverMultiplicity	New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	両方
+New.Seesaw.measure_union_cosets	New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	両方
+New.Seesaw.stabilizerIndex_dvd_explicit_pow	New.UpperBound.Seesaw.IntegralAsCosetSum	New.UpperBound.Seesaw.IntegralAsCosetSum	両方
+New.Data.absNorm_piM	New.UpperBound.Seesaw.ChosenIdeleLattices	New.UpperBound.Seesaw.LevelIdeles	両方
+New.Data.spansLattice_gradingY	New.UpperBound.Seesaw.ChosenIdeleLattices	New.UpperBound.Seesaw.LevelIdeles	両方
+New.Data.v_alpha_mul_star_eq_ideleA_norm_mul_M	New.UpperBound.Seesaw.ChosenIdeleLattices	New.UpperBound.Seesaw.LevelIdeles	両方
+New.Data.v_chosenIdele	New.UpperBound.Seesaw.ChosenIdeleLattices	New.UpperBound.Seesaw.LevelIdeles	両方
+New.Data.v_gradingY_genericConst_eq_ideleA_mul_star	New.UpperBound.Seesaw.ChosenIdeleLattices	New.UpperBound.Seesaw.LevelIdeles	両方
+New.Seesaw.AwayLatticeQuotient	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsNeighbourVector	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsNeighbourVector.mem_of_ne	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsNeighbourVector.mul_coeff	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsNeighbourVector.star_mul_mem	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsNeighbourVector.sub_source_mem	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsNeighbourVector.sub_target_mem	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsScalingAtM	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsScalingAtM.apply_eq_one	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsScalingAtM.apply_mul_star_eq_one	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsScalingAtM.eq_one_or_eq	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsScalingAtM.idem_mul	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsScalingAtM.idem_mul_apply	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsScalingAtM.mul_star_self_eq_one	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsScalingAtM.selfOrConj_mul_mem	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsScalingAtM.star_idem_mul	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsScalingAtM.star_idem_mul_apply	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsScalingAtM.star_mul_mem	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsScalingAtM.v_eq_one	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsSplitSquarefree.isConjDisjoint	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsSplitSquarefree.mem_integralAdeles	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsSplitSquarefree.natCast_eq_mul_star	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsSplitSquarefree.one_sub_idem_mul_inv_mem	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsSplitSquarefree.star_mem_integralAdeles	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.PairIndex	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.PairIndex.lastSource	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.PairIndex.lastTarget	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.awayLattice	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.awayLattice_le_weightedTranslations	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.awayRemainderClass	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.awayRemainder_mem	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.card_awayLatticeQuotient_dvd	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.coe_kroneckerOne	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.coe_latticeUnitary	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.coe_neighbourUnitary	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.commute_neighbourMatrix_diagonal	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.conjTranspose_mulVec_mem_weightedTranslations	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.conjTranspose_mul_one_add_smul_vecMulVec	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.idem_conjClosure_mul_neighbourCoeff	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.idem_conjClosure_smul_neighbourTranslation	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.idem_mul_neighbour_add_translation_mem	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.instFintypeAwayLatticeQuotient	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.isNeighbourVector_col_neighbourMatrix	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.kroneckerOne	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.kroneckerOne_scalingUnitary_smul	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.kroneckerOne_smul	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.latticeUnitary	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.latticeUnitary_smul	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.latticeUnitary_smul_of_mem_vanishingAbove	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.mem_neighbourLattice_iff_of_mem_vanishingAbove	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.mem_vanishingAbove	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.mem_weightedTranslations	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.mulVec_mem_vanishingAbove	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.mul_neighbourCoeff	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourAxis	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourAxis_mem	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourCoeff	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourCoeff_apply_of_notMem	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourCoeff_sub_lastSource	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourCosetRep	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourCosetRep_mem_neighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourCosetRep_spec	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourMatrix	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourMatrix_apply	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourMatrix_apply_of_notMem	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourMatrix_mulVec	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourResidues	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourResidues_spec	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourScale	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourScale_apply_of_notMem	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourTranslation	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourTranslationResidue	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourTranslationResidue_spec	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourTranslation_mem_neighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.neighbourUnitary	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.normNegOne_mem	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.scalingUnitary	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.selfOrConj	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.starResidueClass	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.starResidueClass_spec	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.star_idem_mul_neighbour_add_translation	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.star_idem_mul_self	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.star_idem_mul_star_residueOverN	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.star_idem_smul_neighbourTranslation	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.star_mem_weightedTranslations	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.star_mul_neighbourScale_mem	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.star_mul_star_inv	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.star_neighbourAxis_dotProduct	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.star_neighbourAxis_dotProduct_self	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.star_normNegOne_mul_neighbourCoeff_sub_lastTarget	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.star_one_add_neighbourScale_mul	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.sub_idem_smul_mem_vanishingAbove	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.vanishingAbove	New.UpperBound.Seesaw.NeighbourLattice	New.UpperBound.Seesaw.NeighbourLattice	両方
+New.Seesaw.IsAdmissibleEval	New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	両方
+New.Seesaw.arrowTensor_doubleLiftGluing	New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	両方
+New.Seesaw.arrowTensor_tmul	New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	両方
+New.Seesaw.finHeisenbergOp_comm_neighbourTranslation	New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	両方
+New.Seesaw.finHeisenbergOp_neighbourTranslation_add	New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	両方
+New.Seesaw.finHeisenbergOp_vacElem_eq_smul_arrowTensor	New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	両方
+New.Seesaw.gluedTranslate	New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	両方
+New.Seesaw.isAdmissibleCombination_finHeisenbergOp_sum_neighbourCosetRep	New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	両方
+New.Seesaw.neighbourFirstTranslation	New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	両方
+New.Seesaw.neighbourSecondTranslation	New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	両方
+New.Seesaw.neighbourTranslationPhase	New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	両方
+New.Seesaw.neighbourTranslationPhase_spec	New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	両方
+New.Seesaw.semichar_eq_one_of_smul_eq	New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	両方
+New.Seesaw.star_neighbourTranslation_dotProduct_eq_zero	New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	両方
+New.Seesaw.stdPairSpace	New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	両方
+New.Seesaw.translationAtPlaces	New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	両方
+New.Seesaw.translationAway	New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	両方
+New.Seesaw.translationAwayPhase	New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	両方
+New.Seesaw.translationAway_spec	New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	両方
+New.Seesaw.v_selfOrConj_eq_one	New.UpperBound.Seesaw.NeighbourVacuum	New.UpperBound.Seesaw.NeighbourVacuum	両方
+New.Grading.HasBoundedOrbit.of_forall	New.UpperBound.Seesaw.Sandwich	New.UpperBound.Seesaw.Sandwich	両方
+New.Grading.LatticeSplitsAt	New.UpperBound.Seesaw.Sandwich	New.UpperBound.Seesaw.Sandwich	両方
+New.Grading.LatticeSplitsAt.conj	New.UpperBound.Seesaw.Sandwich	New.UpperBound.Seesaw.Sandwich	両方
+New.Grading.LatticeSplitsAt.conj_scalarFin_mem	New.UpperBound.Seesaw.Sandwich	New.UpperBound.Seesaw.Sandwich	両方
+New.Grading.LatticeSplitsAt.idem_smul_sub_stringProj_mem	New.UpperBound.Seesaw.Sandwich	New.UpperBound.Seesaw.Sandwich	両方
+New.Grading.SpansLattice.hasBoundedOrbit_zero	New.UpperBound.Seesaw.Sandwich	New.UpperBound.Seesaw.Sandwich	両方
+New.Grading.SpansLattice.hasLatticeBounds_or_latticeSplitsAt	New.UpperBound.Seesaw.Sandwich	New.UpperBound.Seesaw.Sandwich	両方
+New.Grading.inclXFin_scalarFin_map_evalAt	New.UpperBound.Seesaw.Sandwich	New.UpperBound.Seesaw.Sandwich	両方
+New.Grading.inclXFin_scalarFin_mulVec	New.UpperBound.Seesaw.Sandwich	New.UpperBound.Seesaw.Sandwich	両方
+New.Grading.latticeSplitsAt_of_generates	New.UpperBound.Seesaw.Sandwich	New.UpperBound.Seesaw.Sandwich	両方
+New.Grading.smul_latticeMinus_le_of_map_latticePlus	New.UpperBound.Seesaw.Sandwich	New.UpperBound.Seesaw.Sandwich	両方
+New.Data.IsStageCut	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.IsStageCut.integral	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.IsStageCut.mem_iff_smul_mem	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.IsStageCut.multiplicity_dvd_explicit_pow	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.IsStageCut.ne_zero_of_hasBoundedOrbit	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.card_le_residueMatrixCount	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.conjCongruenceExponent	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.conjPow_mem_stdLevel	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.cutMultiplicity	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.cutMultiplicity_dvd_explicit_pow	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.cutMultiplicity_smul	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.cutPoints	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.cutSum	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.cutSumAt	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.cutSumAt_smul	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.cutSum_comp_smul	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.exists_conj_localCongruence_le	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.exists_isStageCut	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.inclXFin_gradingY_mem_besselFin	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.isAdmissibleCombination_cutSum	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.isAdmissibleCombination_cutSumAt	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.isStageCut_cutPoints	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.lt_m_of_le	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.map_cutSum	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.mem_localLevel_of_mem_cutPoints	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.mk_mem_cutPoints_zero	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.smul_mem_cutPoints_iff	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+_private.New.UpperBound.Seesaw.Cut.0.New.Data.cutPoints.match_1.splitter	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	どちらも使わない
+_private.New.UpperBound.Seesaw.Cut.0.New.Data.cutSum.match_1.splitter	New.UpperBound.Seesaw.Cut	New.UpperBound.Seesaw.SeesawCut	両方
+New.Data.ConjFormY	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.evaluatedTensor	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.evaluatedTensor_mk	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.exists_lowerChainUpTo_poincareAt_eq	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.gluedVacuumScale_seesawDatum_spec	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.hasLevel_transposedLiftY	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.integrable_unfoldStage_mul	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.integral_eq_mul_inner_restrictToFormY	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.integral_mul_liftY	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.integral_mul_liftY_poincareAt	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.integral_unfoldStageOn_mul_transposedLiftY	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.isInvariant_seesawDatum	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.isRapid_conjFormY	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.lowerChainCutScale	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.lowerChainCutScale_spec	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.lowerChainPoincareScale	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.lowerChain_eq_of_lowerChainUpTo_eq	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.restrictToFormY	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.seesawDatum	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.seesawDatumNormalization	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.seesaw_identity	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.seesaw_identity_atCutScale	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.stageCutoffs_exist	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.sum_quotient_chosenLevel_eq_sum_cutPoints	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.topRestrictionCoefficient	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.transposedLiftY	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.transposedLiftY_apply	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.twistedPairWeil_datumY_of_mem_levelY	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Data.unfoldedPeriod	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+_private.New.UpperBound.Seesaw.SeesawIdentity.0.New.Data.cutPoints.match_1.splitter	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	どちらも使わない
+_private.New.UpperBound.Seesaw.SeesawIdentity.0.New.Data.lowerChainCutScale.match_1.splitter	New.UpperBound.Seesaw.SeesawIdentity	New.UpperBound.Seesaw.SeesawIdentity	両方
+New.Grading.SpansLattice.gradedBasisCoords_spec	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.Grading.SpansLattice.isGraded	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.Grading.SpansLattice.localPoleQuotient	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.Grading.SpansLattice.localPoleQuotient_spec	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.Grading.SpansLattice.map_stringMapFin_latticePlus	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.Grading.SpansLattice.mem_latticeMinus_iff	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.Grading.SpansLattice.mem_latticePlus_iff	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.Grading.SpansLattice.mem_lattice_iff	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.Grading.SpansLattice.mem_stringPoles	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.Grading.SpansLattice.odd_and_exists_place_of_notMem_latticeMinus	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.Grading.SpansLattice.odd_of_notMem_latticeMinus	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	どちらも使わない
+New.Grading.SpansLattice.stringLineValue	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.Grading.SpansLattice.stringPoles	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.Grading.SpansLattice.stringPoles_nonempty	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.Grading.SpansLattice.stringSum_mem_latticeMinus_iff	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.Grading.SpansLattice.stringSum_mem_latticePlus_iff	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.Grading.lineIdele_inv_mul_stringSum_mem_iff	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.Seesaw.IsSplitSquarefree.algebraMap_mem_Ô	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.Seesaw.IsSplitSquarefree.v_algebraMap	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.eq_of_eq_rev	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.eq_rev_iff	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.gradedBasisCoords	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.gradedBasisCoords_eq_of_mulVec	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.gradedLatticeBasis_mulVec_apply_inl	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.gradedLatticeBasis_mulVec_apply_inr	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.lineIdele	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.lineIdele_divStar_pow	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.odd_of_eq_rev	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.powerIdele	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.powerIdele_eq_mul	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.powerIdele_mul_zpow	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+New.toUnits_divStar_pow	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	両方
+_private.New.UpperBound.Seesaw.StandardLines.0.New.gradedBasisCoords.match_1.splitter	New.UpperBound.Seesaw.StandardLines	New.UpperBound.Seesaw.StandardLines	どちらも使わない
+New.Data.constTermAtStringMap_movedDatum	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.continuous_unfoldStage	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.doubleLiftEvalY_inclXFin	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.doubleLiftRealFactor	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.evaluatedDatum_out	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.exists_unfoldStageOn_even_eq_sourceFn	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.exists_unfoldStage_eq_algFormCoeff	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.exists_unfoldStage_eq_algFormCoeff_of_sourceFn	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.finHeisenbergOp_generator_smul_pointDatumY	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.fixesLeft_ratBessel_unfoldStage	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.hasLatticeBounds_of_unfoldStage_ne_zero	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.inclXFin_mem_chosenLevel	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.integral_unfoldStageOn	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.isEquivariant_unfoldStageOn	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.liftWeilFin_pointDatumY	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.liftWeilFin_translatedPointDatumY	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.map_evaluatedDatum_of_conj_mem	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.map_stringMapFin_latticePlus_gradingY	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.movedDatum	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.notMem_Q_of_mem_piNPlaces	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.twistIdele	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.twistedPairWeil_movedDatum	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.unfoldStage	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.unfoldStageOn	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.unfoldStageOn_succ	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.unfoldStageOn_update	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.unfoldStage_eq_zero_of_latticeSplitsAt	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.unfoldStage_eq_zero_of_scalingGenerator	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.unfoldStage_update	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.valued_twistIdele	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.zeroTerm_eq_integrated	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Seesaw.DoubleLiftData.constTerm_mul_constTerm_eq_inv_mul_zeroTerm	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Seesaw.DoubleLiftData.doubleBesselMeanFactor_spec	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Seesaw.DoubleLiftData.stackedDifference	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Seesaw.DoubleLiftData.stackedPositiveCoords	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Seesaw.DoubleLiftData.stackedPositiveCoords_spec	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Seesaw.DoubleLiftData.zeroTerm_stackedStringMap_planes	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Seesaw.arrowProduct_integrated_polyVector	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Seesaw.constTermAtStringMap_unipotent_mul_left	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Seesaw.constTermAtStringMap_unipotent_mul_right	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Seesaw.doubleBesselMeanFactor	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Seesaw.formAdjoint_fromRows	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Seesaw.formAdjoint_stackedStringMap_mul_stackedStringMap	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Seesaw.integrable_algFormCoeff_mul_theta_tripleWeil	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Seesaw.integral_theta_tripleWeil_eq_lift_comp	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Seesaw.mul_constTermAtStringMap_unipotent_mul	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+_private.New.UpperBound.Seesaw.UnfoldingStages.0.New.Data.unfoldStageOn.match_1.splitter	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+_private.New.UpperBound.Seesaw.UnfoldingStages.0.New.Data.unfoldStage_eq_doubleIntegral_of_sourceFn	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+_private.New.UpperBound.Seesaw.UnfoldingStages.0.New.Data.unfoldStage_eq_zero_of_liftInPairs_eq_zero	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+_private.New.UpperBound.Seesaw.UnfoldingStages.0.New.Seesaw.integral_theta_tripleWeil_closed_property	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+_private.New.UpperBound.Seesaw.UnfoldingStages.0.New.Seesaw.integral_theta_tripleWeil_eq_zero_of_lift_comp_eq_zero	New.UpperBound.Seesaw.UnfoldingStages	New.UpperBound.Seesaw.UnfoldingStages	両方
+New.Data.card_aPlaces_mul_excess_le	New.UpperBound.Size.ArchimedeanBounds	New.UpperBound.Size.ArchimedeanSize	Aa だけ
+New.Data.chainSize	New.UpperBound.Size.ArchimedeanBounds	New.UpperBound.Size.ArchimedeanSize	Aa だけ
+New.Data.chainSize_sub_le	New.UpperBound.Size.ArchimedeanBounds	New.UpperBound.Size.ArchimedeanSize	Aa だけ
+New.Data.jetSize_sub_mainPrimeSum_le	New.UpperBound.Size.ArchimedeanBounds	New.UpperBound.Size.ArchimedeanSize	Aa だけ
+New.Data.jetSize_zero	New.UpperBound.Size.ArchimedeanBounds	New.UpperBound.Size.ArchimedeanSize	Aa だけ
+New.Data.mainAmount_sub_add_two_mul_sum_gain	New.UpperBound.Size.ArchimedeanBounds	New.UpperBound.Size.ArchimedeanSize	Aa だけ
+New.Data.mul_jetSize_sub_mainPrimeSum_sub_le	New.UpperBound.Size.ArchimedeanBounds	New.UpperBound.Size.ArchimedeanSize	Aa だけ
+New.Data.rowMainLength_add_rowSlack_le	New.UpperBound.Size.ArchimedeanBounds	New.UpperBound.Size.ArchimedeanSize	Aa だけ
+New.Data.rowSizeSum	New.UpperBound.Size.ArchimedeanBounds	New.UpperBound.Size.ArchimedeanSize	Aa だけ
+New.Data.sqrt_weylNormSq_jetMap_le	New.UpperBound.Size.ArchimedeanBounds	New.UpperBound.Size.ArchimedeanSize	Aa だけ
+New.Data.sum_range_jetSize_add_eq	New.UpperBound.Size.ArchimedeanBounds	New.UpperBound.Size.ArchimedeanSize	Aa だけ
+New.Data.sum_rowSizeSum_le	New.UpperBound.Size.ArchimedeanBounds	New.UpperBound.Size.ArchimedeanSize	Aa だけ
+New.Data.two_mul_sum_gain_mul_log	New.UpperBound.Size.ArchimedeanBounds	New.UpperBound.Size.ArchimedeanSize	Aa だけ
+New.Data.allowedLoss	New.UpperBound.Size.SizeEstimatesBounds	New.UpperBound.Size.Estimates	両方
+New.Data.allowedLoss_nonneg	New.UpperBound.Size.SizeEstimatesBounds	New.UpperBound.Size.Estimates	Ab だけ
+New.Data.diagramWeight_le_rowMainLength_add_rowSlack	New.UpperBound.Size.SizeEstimatesBounds	New.UpperBound.Size.Estimates	Aa だけ
+New.Data.gain_eq_zero	New.UpperBound.Size.SizeEstimatesBounds	New.UpperBound.Size.Estimates	両方
+New.Data.liftQuotient	New.UpperBound.Size.SizeEstimatesBounds	New.UpperBound.Size.Estimates	両方
+New.Data.liftQuotient_spec	New.UpperBound.Size.SizeEstimatesBounds	New.UpperBound.Size.Estimates	両方
+New.Data.localPrimeSum_eq_zero	New.UpperBound.Size.SizeEstimatesBounds	New.UpperBound.Size.Estimates	両方
+New.Data.rowMainLength	New.UpperBound.Size.SizeEstimatesBounds	New.UpperBound.Size.Estimates	Aa だけ
+New.Data.rowSlack	New.UpperBound.Size.SizeEstimatesBounds	New.UpperBound.Size.Estimates	Aa だけ
+New.Data.smallNonsplitPrimes	New.UpperBound.Size.SizeEstimatesBounds	New.UpperBound.Size.Estimates	両方
+New.Data.sum_allowedLoss_mul_log_le	New.UpperBound.Size.SizeEstimatesBounds	New.UpperBound.Size.Estimates	両方
+New.Data.IsCollision	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	Ab だけ
+New.Data.IsExceptional	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	Ab だけ
+New.Data.IsPlusMinusOneModLifts	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	両方
+New.Data.IsSmallNonsplit	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	Ab だけ
+New.Data.ceilLogLifts	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	Ab だけ
+New.Data.collisionExponent	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	Ab だけ
+New.Data.collisionSum	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	Ab だけ
+New.Data.gain	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	両方
+New.Data.isShort_ramifyingOp	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	Aa だけ
+New.Data.loss	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	両方
+New.Data.o₀	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	Ab だけ
+New.Data.scalingPrimitive	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	両方
+New.Data.scalingPrimitive_iff	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	両方
+New.Data.scalingPrimitive_spec	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	両方
+New.Data.span_isShort_eq_top	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	Aa だけ
+New.Data.span_isShort_ramifiedSourceForm_eq_top	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	Aa だけ
+New.Data.sum_height_mul_columnCount_le	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	両方
+New.Data.transferExponent	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	Ab だけ
+New.IsShort.sub_translate	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	Aa だけ
+New.orbitPartialSums	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	両方
+New.orbitPrimitive	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	両方
+New.orbitPrimitive_spec	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	両方
+New.span_setOf_mem_eq_top_of_eq_range	New.UpperBound.Size.ShortColumnBounds	New.UpperBound.Size.ShortColumns	Aa だけ
+New.Data.indexLe_normalizedPoincare	New.Reduction.TheoremA	New.UpperBound.TheoremA	Ab だけ
+New.Data.indexLe_of_mem_image_normalizedPoincare	New.Reduction.TheoremA	New.UpperBound.TheoremA	Ab だけ
+New.Data.normalizedPoincare_mem_integralVectors	New.Reduction.TheoremA	New.UpperBound.TheoremA	Ab だけ
+New.Data.span_short_integralRamified_eq_top	New.Reduction.TheoremA	New.UpperBound.TheoremA	Aa だけ
