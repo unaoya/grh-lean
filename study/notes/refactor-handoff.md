@@ -641,7 +641,11 @@ lemma weylNormSq_chainCombination_le_chainSize … :
 - `Divisibility/LevelPrime/`：レベルの素数 N（`CharactersAtLevel` の残り、`SetupAtLevel`、`ColengthAtLevel`、`ValuationAtLevel`）。
 - **例外と N が互いに読まないように、4 宣言を移す**：`inducedPlace`、`inducedPlace_mul`、`p_mem_inducedPlace`（いま `MarkedPrimes`。埋め込みが誘導する素点の定義で、例外的な素数に固有ではない。N の側 3 ファイルと `ChainValuation` が使う）を、直下の通常の側か NumberTheory へ。`spaceChar_rankTwist`（いま `CharactersAtLevel`。`ValuationAtNonSplitPrimes` が使う）を、直下の通常の側か ThetaLift へ。行き先は、レーンが決めてよい。
 - できあがりの依存：例外 → 直下、N → 直下、まとめ → 全部。例外と N の間は 0。いま、話の間の宣言の依存は、例外 → 通常 11、N → 通常 2、N → 例外 3、通常 → 例外 2、例外 → N 1 で、後ろの三つが上の 4 宣言である。
-- `MarkedPrimes` の 61 宣言のうち 55 は Setting か NumberTheory までで書けるが、A(b) にしか使われない概念なので、下ろさずに `ExceptionalPrimes` に置く。
+- **素点と素数だけの話は、NumberTheory へ下ろす**（2026-12-02、人が決めた。先の「A(b) にしか使われない概念なので下ろさない」という案は取り消す）。
+  - `MarkedPrimes` の 61 宣言のうち、Setting か NumberTheory までで書ける 56 宣言（表 `layout-ab.tsv` の「下ろせる一番下の層」が Setting・NumberTheory・Lib だけ のもの）：`inducedPlace` と補題、`HasExceptionalOrbits` と補題、`IsMarked`・`IsFullMark`・`fullMark`・`fullMark_spec`、`heckeScalingExponent`、`placesInducing`、`orderedInducedPrimes`、`ceilLogLifts` の評価、など。NumberTheory の中の一つのファイル（例外的な素数と、印を付けた素点の集合）にする。上の「4 宣言を移す」のうち `inducedPlace` の 3 つは、これに含まれる。
+  - `Divisibility/CollisionParameters` の 8 つの定義（`IsCollision`、`IsExceptional`、`IsSmallNonsplit`、`ceilLogLifts`、`collisionExponent`、`collisionSum`、`o₀`、`transferExponent`）も、どれも Setting までで書けるので、同じく NumberTheory へ（`IsMarked` が `IsExceptional`・`IsSmallNonsplit` を使うので、一緒に下ろす必要がある。候補 90 の 5 番で Divisibility へ動かしたものを、さらに下ろすことになる。90-11 の残りの `IsSmallNonsplit` は、これと同じ）。
+  - `ExceptionalPrimes/MarkedPrimes` に残るのは、保型形式や持ち上げが出てくる 4 宣言：`IsMarked.maxCompactAt_le_levelX`、`IsMarked.scaledHeckeOperator`（正規化したヘッケ作用素）、`IsFullMark.collisionSum_placesInducing_eq_zero`、`IsMarked.card_mul_transferExponent_add_sum_lowColumns_le`（`IntegralSourceForm` は、候補 90 でもう AutomorphicForm へ移っている）。4 宣言だけなら、隣のファイル（`MarkOperator` か `ValuationAtNonSplitPrimes`）に入れてよい。
+  - 同じ考えで、`JetExponent`、`ChainValuation`、`LevelPrime` の中にも、Setting・NumberTheory までで書ける宣言がある（表では `JetExponent` 5、`MarkOperator` 13、`ValuationAtNonSplitPrimes` 18、`SetupAtLevel` 4 など）。これらは、**素点と素数だけの主張であるものに限って**下ろす（層が低いだけで、主張に持ち上げの量が出てくるものは動かさない）。どれを下ろしたかを、記録に書く。
 - 使っていない import（`ChainValuation`・`CharactersAtLevel`・`SetupAtLevel` ← `MarkedPrimes`・`JetExponent` など。一覧は `study/data/grh-snapshot/import-use-unused.tsv`）は、この機会に消す。
 
 **確かめていないこと**：ビルド。候補 90・91 の後の姿（ファイル名は、E が付けたものに読み替える）。
