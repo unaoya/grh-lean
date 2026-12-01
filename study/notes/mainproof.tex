@@ -1549,6 +1549,46 @@ main は等式で消えるのではなく、手順 3 の上界と手順 5 の下
 
 \textbf{文献}（Lean の注釈による。\src{New/Reduction/MainInequality.lean}）：素数の和を、大きさと整除性の比較で抑える先行の議論として、Pritsker（2005、ゲルフォント--シュニレルマンの方法）、Granville--Stark（2000）、Bombieri（1973、Sém.\ Bourbaki 430）、van Frankenhuijsen（2008）が挙げられている。
 
+\subsection{主不等式が、直接引いているもの}\label{sec:stardirect}
+
+主不等式（定理~\ref{thm:star1}。Lean の \lean{star_inequality}）の証明が、\textbf{直接}引いている宣言を並べる（印 \texttt{snap-20261201-1} の依存のデータで、\lean{star_inequality} の一歩先を数えた。自動生成の補題は親に寄せてある）。
+
+\textbf{定理として引いているのは、四つだけである。}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+定理 & Lean の宣言 & 場所 \\
+\midrule
+A(a)（定理~\ref{ub:thm:Aa}）：短い保型形式で張られる & \lean{span_short_integralRamified_eq_top} & \src{New/Reduction/ShortAndEnough.lean} \\
+A(b)（定理~\ref{ub:thm:Ab}）：指数の上界 & \lean{indexLe_normalizedPoincare} & 同じ \\
+B（定理~\ref{ub:thm:B}）：十分な保型形式 & \lean{enough_forms} & 同じ \\
+C（定理~\ref{thm:C}）：整な保型形式の族は、短すぎない & \lean{integral_forms_long} & \src{New/Determinant/Twist/LongForms.lean} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{ほかに直接引いているのは、主張を述べるための対象と、数の間の不等式だけである。}
+\begin{itemize}[leftmargin=*]
+\item \textbf{対象の定義}：
+  \begin{itemize}[nosep]
+  \item 目標の格子 $\mathsf{L}_{\mathcal{T}}$ と、下の反復持ち上げ $\Theta_\psi$（\lean{targetLattice}、\lean{Data.Θ}）。
+  \item 保型形式の空間：目標の $\mathcal{T}$ とその次元 $d_T$（\lean{targetForms}、\lean{targetDim}）、源と、分岐した源（\lean{SourceForm}、\lean{ramifiedSourceForms}、\lean{integralRamified}）。
+  \item 正規化したポアンカレ写像の平行移動 $s\mathfrak{p}$（\lean{normalizedPoincare}。定義~\ref{goal:def:normpoincare}）。
+  \item 格子の言葉：指数、余体積、共役でのノルムの二乗（\lean{TwistedLattice.IndexLe}、\lean{TwistedLattice.CovolumeLe}、\lean{TwistedLattice.normSqAt}）。
+  \item 主要な量：$\mathrm{main}$、$\mathrm{rem}$、誤差の単位 $fa(\log b)^3$（\lean{mainAmount}、\lean{totalRemainder}、\lean{errorUnit}）。
+  \item 許容されるデータ $D$ の成分（$a$、$b$、$m$、$f$、$t$ など）と、空間・重さ・ひねりの型。
+  \end{itemize}
+\item \textbf{数の評価}：データの数の間の不等式（\lean{le_of_hasLogBound}、\lean{scale_inequalities}、\lean{le_constantBound} と、その型クラスの補題）、指数の単調性（\lean{IndexLe.mono}）、余体積を共役でのノルムから出す補題（\lean{covolumeLe_of_normSqAt_le}、\lean{normSqAt_targetLattice}）、$\mathrm{main} \ge 0$（\lean{mainAmount_nonneg}）。
+\end{itemize}
+
+\textbf{読み取れること。}
+\begin{itemize}[leftmargin=*]
+\item 最後の組み立ては、「A(a)・A(b)・B・C の四つを、格子の言葉（指数と余体積）でつなぐ」だけである。jet も、$L$ 値も、テータ持ち上げの中身も、直接には出てこない。それらは、四つの定理の中にある。
+\item 四つの定理の主張は、どれも、同じ対象（目標の格子 $\mathsf{L}_{\mathcal{T}}$、空間 $\mathcal{T}$、写像 $s\mathfrak{p}$）についての、指数・余体積・次元の主張である。だから、つなぐことができる。
+\item Lean では、A(a)・A(b)・B の三つの主張は、一つのファイル（\src{New/Reduction/ShortAndEnough.lean}）にまとめて置いてある。証明の中身は、それぞれ \textsf{UpperBound}、\textsf{Spanning} のフォルダにある。
+\end{itemize}
+組み立ての手順（四つを、どの順に、どうつなぐか）は、前の小節（\ref{sec:assemble}）にある。
+
 \subsection{主不等式の後}\label{sec:afterstar}
 
 \interp 主不等式は、どの許容されるデータ $D$ でも成り立つ。だから、$m$ は条件の許す範囲で自由に選べる。データの条件では $m$ は $\sqrt x$ 程度まで取れるので、$m \approx \sqrt x$ と選ぶ。すると、主不等式の右辺の誤差 $fa(\log b)^5$ を $m$ で割ることになり、これが節約 $x^{-1/2}$ になる。誤差項について言っている中身は、およそ
