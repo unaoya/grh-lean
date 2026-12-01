@@ -1633,24 +1633,74 @@ $B \in \mathbb{R}$ とする。標準の定値空間の上の代数的保型形�
 
 \subsection{ヤング図形と、重さ}\label{young:sec:weight}
 
+まず、ヤング図形一つについての言葉を定める（素点も、体も出てこない）。その後で、無限素点ごとにヤング図形を一つ与えた「重さ」を定める。
+
+\begin{definition}[ヤング図形、行の長さ]\label{young:def:diagram}
+\leanhead{\lean{diagramWeight}}{Lib/Adelic/Hecke/WeightsAndPolynomials.lean:87}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{ヤング図形}とは、写像 $\kappa : \mathbb{N} \to \mathbb{N}$ のことである。$\kappa(h)$ を、\textbf{高さ $h$ の列の本数}と読む。
+\item $n$ を自然数（\textbf{階数}）とする。ヤング図形 $\kappa$ を階数 $n$ で読んだときの、\textbf{第 $i$ 行の長さ}（$i = 0, 1, \dots, n-1$。$0$ から数える）を
+\[
+  \ell_i \;=\; \sum_{i < h < n}\kappa(h)
+\]
+とする。高さが $i$ より大きく、$n$ より小さい列の本数である。
+\end{enumerate}
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=6mm, y=6mm, font=\footnotesize, >=stealth]
+% column of height 4 (= n): hatched
+\foreach \r in {0,1,2,3} \draw[fill=black!22] (0,-\r) rectangle (1,-\r-1);
+% two columns of height 2
+\foreach \c in {1,2} \foreach \r in {0,1} \draw[fill=blue!10] (\c,-\r) rectangle (\c+1,-\r-1);
+% three columns of height 1
+\foreach \c in {3,4,5} \draw[fill=red!12] (\c,0) rectangle (\c+1,-1);
+% labels: column counts
+\draw[decorate, decoration={brace, amplitude=3pt}] (0,0.25) -- (1,0.25) node[midway, above=3pt] {$\kappa(4) = 1$};
+\draw[decorate, decoration={brace, amplitude=3pt}] (1,0.25) -- (3,0.25) node[midway, above=3pt] {$\kappa(2) = 2$};
+\draw[decorate, decoration={brace, amplitude=3pt}] (3,0.25) -- (6,0.25) node[midway, above=3pt] {$\kappa(1) = 3$};
+% row labels
+\node[anchor=east] at (-0.3,-0.5) {第 $0$ 行};
+\node[anchor=east] at (-0.3,-1.5) {第 $1$ 行};
+\node[anchor=east] at (-0.3,-2.5) {第 $2$ 行};
+\node[anchor=east] at (-0.3,-3.5) {第 $3$ 行};
+% row lengths for n = 4
+\node[anchor=west] at (6.6,-0.5) {$\ell_0 = \kappa(1) + \kappa(2) + \kappa(3) = 5$};
+\node[anchor=west] at (6.6,-1.5) {$\ell_1 = \kappa(2) + \kappa(3) = 2$};
+\node[anchor=west] at (6.6,-2.5) {$\ell_2 = \kappa(3) = 0$};
+\node[anchor=west] at (6.6,-3.5) {$\ell_3 = 0$};
+\draw[<-] (0.5,-4.15) -- (0.5,-4.9) node[below, align=center] {高さ $n = 4$ の列。\\行の長さには数えない};
+\end{tikzpicture}
+\caption{ヤング図形の例：$\kappa(1) = 3$、$\kappa(2) = 2$、$\kappa(4) = 1$、ほかは $0$。列を、高いものから左に並べて描く。右は、階数 $n = 4$ で読んだ行の長さ。行の長さは、灰色の列（高さ $n$）を除いた箱の数である。}\label{fig:diagramexample}
+\end{figure}
+\begin{itemize}[leftmargin=*]
+\item \textbf{列の本数で与える。}ふつうは、ヤング図形を行の長さ $\ell_0 \ge \ell_1 \ge \cdots$ で与える。ここでは、列の本数 $\kappa(h)$ で与え、行の長さは、そこから計算する。行の長さは、$i$ について単調に減る：$\ell_0 \ge \ell_1 \ge \cdots \ge \ell_{n-1} = 0$。隣り合う行の長さの差は $\ell_{i-1} - \ell_i = \kappa(i)$（$1 \le i < n$）である。
+\item \textbf{階数 $n$ では、高さ $n$ 以上の列は見えない。}行の長さの式は、高さ $n$ 未満の列しか数えない（図~\ref{fig:diagramexample} の灰色の列）。高さ $n$ ちょうどの列は、$n$ 行すべてに箱を一つずつ足すだけなので、表現としては行列式を一回掛けるのと同じ働きをする。その分は、次の定義の「行列式のべき」$e$ が受け持つ。この約束が、後でテータ持ち上げの規則になる（定義~\ref{def:liftweight}）。
+\item \textbf{行の長さは、どの階数で読むかによる。}同じ $\kappa$ でも、階数 $n$ を大きくすると、見える列が増える。図の例を階数 $5$ で読むと、高さ $4$ の列も数えるので、$\ell_0 = 6$、$\ell_1 = 3$、$\ell_2 = \ell_3 = 1$、$\ell_4 = 0$ になる。階数を明示したいときは、その場で断る。
+\item Lean の定義 \lean{diagramWeight} は、$\kappa$ を任意の写像 $\mathbb{N} \to \mathbb{N}$ として取る。列が有限本であること、$\kappa(0) = 0$ であることは、求めていない（階数 $n$ で読むかぎり、高さ $1$ 以上 $n$ 未満の列しか効かない）。
+\end{itemize}
+
 \begin{definition}[重さ]\label{def:weight}
 \leanhead{\lean{Weight}、\lean{diagramWeight}}{Lib/Adelic/Hecke/WeightsAndPolynomials.lean:108, 90}
 $E$ を CM 体、$\Phi$ をその無限素点の集合とする。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item \textbf{ヤング図形}（の族）とは、写像 $\kappa : \Phi \times \mathbb{N} \to \mathbb{N}$、$(\tau, h) \mapsto \kappa_\tau(h)$ のことである。$\kappa_\tau(h)$ を、素点 $\tau$ のヤング図形の、\textbf{高さ $h$ の列の本数}と読む。無限素点ごとに、ヤング図形が一つある。
-\item \textbf{重さ}とは、ヤング図形 $\kappa$ と、写像 $e : \Phi \to \mathbb{Z}$（\textbf{行列式のべき}）の組 $(\kappa, e)$ である（\lean{Weight}）。
-\item 階数 $n$ で読んだときの、素点 $\tau$ の\textbf{第 $i$ 行の長さ}（$i = 0, 1, \dots$。$0$ から数える）を、高さが $i$ より大きく $n$ より小さい列の本数
-\[
-  \ell_{\tau, i} = \sum_{i < h < n}\kappa_\tau(h)
-\]
-とする（\lean{diagramWeight}。Lean では階数を素点ごとの自然数 $n_\tau$ で与える）。
-\item 階数 $n$ の\textbf{最高ウェイト}を、$\mu_i(\tau) = e_\tau + \ell_{\tau, i}$（$i = 0, \dots, n-1$）とする。
+\item \textbf{ヤング図形の族}とは、無限素点 $\tau \in \Phi$ ごとにヤング図形 $\kappa_\tau$ を一つ与えたもの $\kappa = (\kappa_\tau)_{\tau \in \Phi}$ である。写像 $\Phi \times \mathbb{N} \to \mathbb{N}$、$(\tau, h) \mapsto \kappa_\tau(h)$ と同じものである。この文書では、族のことも、単にヤング図形と呼ぶ。
+\item \textbf{重さ}とは、ヤング図形の族 $\kappa$ と、写像 $e : \Phi \to \mathbb{Z}$（\textbf{行列式のべき}）の組 $(\kappa, e)$ である（\lean{Weight}）。
+\item 階数 $n$ で読んだときの、素点 $\tau$ の第 $i$ 行の長さを、$\ell_{\tau, i} = \sum_{i < h < n}\kappa_\tau(h)$ と書く（定義~\ref{young:def:diagram} を $\kappa_\tau$ に当てたもの。Lean の \lean{diagramWeight} は、階数を素点ごとの自然数 $n_\tau$ で与える）。
 \end{enumerate}
 \end{definition}
+
+\begin{definition}[最高ウェイト]\label{young:def:highest}
+$(\kappa, e)$ を重さ、$n$ を階数とする。素点 $\tau$ ごとの、整数の列
+\[
+  \mu(\tau) = \bigl(\mu_0(\tau), \dots, \mu_{n-1}(\tau)\bigr),\qquad \mu_i(\tau) = e_\tau + \ell_{\tau, i}
+\]
+を、重さ $(\kappa, e)$ の、階数 $n$ での\textbf{最高ウェイト}という。$\mu_0(\tau) \ge \mu_1(\tau) \ge \cdots \ge \mu_{n-1}(\tau) = e_\tau$ である。
+\end{definition}
 \begin{itemize}[leftmargin=*]
-\item 階数 $n$ の空間では、高さ $n$ 以上の列は見えない。高さ $n$ ちょうどの列は、$n$ 行すべてに箱を一つずつ足すので、行列式のべきと同じ働きをする。だから、階数 $n$ では「高さ $n$ 未満の列の本数」と「行列式のべき $e$」で重さが決まる。この約束が、後でテータ持ち上げの規則になる（定義~\ref{def:liftweight}）。
-\item 第 $i$ 行の長さは、どの階数で読むかによる。階数を明示したいときは、その場で断る。上の列のヤング図形 $\kappa_X$ を $j$ 本目の持ち上げで読むときは、階数 $n_{j+1}$ で読む（\ref{sec:youngc}）。
-\item 最高ウェイト $\mu_i(\tau)$ には、Lean で名前の付いた定義が無い。\lean{hcParameter}、\lean{jumps} の式と注釈の中に、この形で現れる。
+\item \textbf{Lean には、最高ウェイトに名前の付いた定義が無い。}\lean{hcParameter}、\lean{jumps} の式と注釈の中に、$e_\tau + \ell_{\tau,i}$ の形で現れる。
+\item \textbf{最高ウェイトは、表現を決める。}整数の減少列 $\mu(\tau)$ は、$\mathrm{GL}_n$ の既約な有理表現（最高ウェイトが $\mu(\tau)$ のもの）を決める。行の長さ $(\ell_{\tau,0}, \dots, \ell_{\tau,n-1})$ が多項式表現の部分、$e_\tau$ が行列式のべきである。
 \item 重さ $(\kappa, e)$ は、群 $\prod_\tau \mathrm{GL}_n$ の既約な表現（最高ウェイトが $\mu(\tau)$ のもの）を決める。Lean では、その表現の空間（\textbf{ワイル加群}）の基底の添字の集合が \lean{WeylIndex}（ヤング図形の列への、標準の詰め方）で、群の作用の行列が \lean{weylRep}（シューア行列 $S_\kappa(g)$ に $\prod_\tau\det(g_\tau)^{e_\tau}$ を掛けたもの）である。値の空間 $V_{\kappa, e}$ と、その上の作用 $\mathrm{rep}_{\kappa,e}$ は、\ref{sec:algforms} で定めた。既知の理論で、Lib にある。文献は、Lean の注釈によれば De Concini--Eisenbud--Procesi（1980）、Akin--Buchsbaum--Weyman（1982）（\src{Lib/GLn/SchurModule/MinorBasis.lean}）。
 \end{itemize}
 
