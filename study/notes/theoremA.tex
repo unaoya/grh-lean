@@ -276,9 +276,10 @@ $\|\xi\|_{\iota,g}$ & ベクトルの $p$ 進の大きさ（ゲージ） & 座�
 \item $\displaystyle 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p \;=\; m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau) + m\,k\sum_{\tau \in \Phi}s_{\mathrm{fin}}\bigl(w(\tau), \tau\bigr)$。
 \item $\displaystyle \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p \;=\; m\Bigl(\#\Phi_a\cdot s_{\mathrm{main}} + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr)$。
 \item $\displaystyle m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr) - a\log N \;\le\; 32\,a\log b$。したがって
-\[
-  m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) - \#\Phi_a\,a\log N \;\le\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + 32fa\log b .
-\]
+\begin{align*}
+  & m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) - \#\Phi_a\,a\log N \\
+  &\qquad\le\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + 32fa\log b .
+\end{align*}
 \end{enumerate}
 \end{lemma}
 \begin{itemize}[leftmargin=*]
