@@ -28,8 +28,9 @@ combinations of translates.
   denominators away from `q`. They index the translates that may occur in a combination.
 * `New.Seesaw.isUnimodular_gradedLatticeBasis_gram`: if `N = π π̄`, the Gram matrix of
   `New.gradedLatticeBasis` is hermitian and invertible over every subring.
-* `New.Seesaw.exists_conjTranspose_mul_gradedGram_mul_eq_signMatrix`: for `N > 0` the form is
-  congruent over `ℂ` to a diagonal of signs, `(s + 1) / 2` of them negative.
+* `New.Seesaw.gradedGramFrame_spec`: for `N > 0` and an enumeration of `X`, the frame matrix `y`
+  puts the Gram matrix `J` in the prescribed form `yᴴ J y = diag(ε)` with `(s + 1) / 2` negative
+  signs. If `N = 1`, then `yᴴ y = 1`.
 * `New.Seesaw.IsAdmissibleCombination.bind`: substitution; denominators and sizes multiply. The
   rules for scalars, bilinear maps and pure tensors follow from it.
 * `New.Seesaw.isAdmissibleCombination_weil_vacElem`,
@@ -410,8 +411,7 @@ def gradedGramIndexOrder (orderX : X ≃ Fin (card X)) :
   (((orderX.sumCongr finOneEquiv.symm).trans finSumFinEquiv).sumCongr
     (Equiv.refl (Fin s))).trans finSumFinEquiv
 
-/-- Match the signs of the positive block and string to the target signs in the supplied order.
-Rewritten from `New.Seesaw.exists_conjTranspose_mul_gradedGram_mul_eq_signMatrix`. -/
+/-- Match the signs of the positive block and string to the target signs in the supplied order. -/
 def gradedGramSignMatching (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) (orderX : X ≃ Fin (card X))
     {ε : ι → ℤˣ} (hε : negCount ε = (s + 1) / 2) : ι ≃ (X ⊕ Unit) ⊕ Fin s :=
   let order := gradedGramIndexOrder (s := s) orderX
@@ -433,8 +433,7 @@ lemma gradedGramSignMatching_spec (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) (orderX : 
   exact equivOfNegCountEq_spec (card_congr e.symm) (hε.trans gradedGramSign_negCount.symm)
 
 /-- The graded frame is the identity on the positive block and the explicit string frame on the
-string, reindexed by the ordered sign matching.
-Rewritten from `New.Seesaw.exists_conjTranspose_mul_gradedGram_mul_eq_signMatrix`. -/
+string, reindexed by the ordered sign matching. -/
 def gradedGramFrame (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) (orderX : X ≃ Fin (card X)) (N : ℕ)
     {ε : ι → ℤˣ} (hε : negCount ε = (s + 1) / 2) : Matrix ι ι ℂ :=
   gradedBlocks e (gradedGramSignMatching e orderX hε).symm 1 (stringFrame s N)
@@ -458,17 +457,6 @@ lemma gradedGramFrame_spec (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) (orderX : X ≃ F
   · intro hN1
     simp [hN1, fromBlocks_conjTranspose, fromBlocks_multiply,
       conjTranspose_stringFrame_one_mul_self]
-
-/-- Let `e` index `X ⊕ Unit` and a string of `s` vectors by `ι`, and let `N` be a positive integer.
-Let `J` be the image under `φ` of `New.gradedGram e N`. If exactly `⌊(s + 1) / 2⌋` of the signs
-`ε i` are `-1`, then `yᴴ J y = diag(ε)` for some complex matrix `y`, which is unitary if `N = 1`.
-HANDOFF: use `gradedGramFrame` and `gradedGramFrame_spec` with an enumeration of `X`. -/
-lemma exists_conjTranspose_mul_gradedGram_mul_eq_signMatrix (e : (X ⊕ Unit) ⊕ Fin s ≃ ι)
-    (φ : R →+* ℂ) (hN : 0 < N) {ε : ι → ℤˣ} (hε : negCount ε = (s + 1) / 2) :
-    ∃ y : Matrix ι ι ℂ, yᴴ * (gradedGram e (N : R)).map φ * y = signMatrix ε ∧
-      (N = 1 → yᴴ * y = 1) :=
-  Trunc.induction_on (Fintype.truncEquivFin X) fun orderX ↦
-    ⟨gradedGramFrame e orderX N hε, gradedGramFrame_spec e orderX φ hN hε⟩
 
 end New.Seesaw
 
@@ -544,7 +532,7 @@ namespace New.Seesaw.IsAdmissibleCombination
 variable {v} {A : Set α} {A' : Set α'} {n d : ℕ} {p : Prop} {B : ℝ} {z : Z}
 
 open scoped Classical in
-/-- Coefficients of a finite sum. Rewritten from `IsAdmissibleCombination.of_sum`. -/
+/-- Coefficients of a finite sum. -/
 lemma sumCoeffs_spec {s : Finset α} {c : α → ℂ} (hc : ∀ i ∈ s, (d : ℂ) * c i ∈ integralAway n)
     (hB : p → ∀ σ : ℂ ≃+* ℂ, ∑ i ∈ s, ‖σ (c i)‖ ≤ B) :
     let r := indicator s fun i _ ↦ c i
@@ -564,7 +552,7 @@ lemma of_sum {s : Finset α} {c : α → ℂ} (hc : ∀ i ∈ s, (d : ℂ) * c i
     IsAdmissibleCombination v s n d p B (∑ i ∈ s, c i • v i) := by
   exact ⟨_, sumCoeffs_spec hc hB⟩
 
-/-- Coefficients of a single term. Rewritten from `IsAdmissibleCombination.smul_single`. -/
+/-- Coefficients of a single term. -/
 lemma singleCoeffs_spec {c : ℂ} {x : α} (hx : x ∈ A) (hc_int : (d : ℂ) * c ∈ integralAway n)
     (hc_size : p → ∀ σ : ℂ ≃+* ℂ, ‖σ c‖ ≤ 1) :
     IsAdmissibleCoeffs A n d p 1 (Finsupp.single x c) ∧
@@ -585,13 +573,11 @@ denominator `d`. -/
 lemma single (x : α) (hx : x ∈ A) : IsAdmissibleCombination v A n d p 1 (v x) := by
   simpa using smul_single (v := v) (c := 1) hx (by simp) (by simp)
 
-/-- Coefficients after substituting one finite linear combination into another.
-Rewritten from `IsAdmissibleCombination.bind`. -/
+/-- Coefficients after substituting one finite linear combination into another. -/
 noncomputable def bindCoeffs (c : α →₀ ℂ) (r : α → α' →₀ ℂ) : α' →₀ ℂ :=
   ∑ x ∈ c.support, c x • r x
 
-/-- Admissibility and evaluation of the substituted coefficients.
-Rewritten from `IsAdmissibleCombination.bind`. -/
+/-- Admissibility and evaluation of the substituted coefficients. -/
 lemma bindCoeffs_spec {v' : α' → Z} {e : ℕ} {B' C : ℝ} {d' : ℕ} {c : α →₀ ℂ}
     {r : α → α' →₀ ℂ} (hc : IsAdmissibleCoeffs A n d p B c)
     (hr : ∀ x ∈ c.support, IsAdmissibleCoeffs A' n d' p B' (r x))

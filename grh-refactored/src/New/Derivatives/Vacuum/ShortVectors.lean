@@ -89,14 +89,14 @@ lemma IsTightFrame.join_family {v : I → J → E} {L : I → ℕ}
     simpa using (hv i).sum_mul_conj σ τ
   simp [Fintype.sum_prod_type, h_sum]
 
-/-- New frame length after adding a cross term. Rewritten from `IsTightFrame.replace_pairs`. -/
+/-- New frame length after adding a cross term. -/
 def pairedFrameLength (M : ℕ) (t : ℤ) := ((M : ℤ) + t).toNat
 
 /-- Let `w` be a tight frame of length `M` with multiplicities `1`, meaning each member is taken
 once. Let `pair` select disjoint pairs of members, indexed by `J`. Suppose the cross terms of all
 pairs add up to `t` times the identity matrix for an integer `t`. Then `M + t` is a natural number
 `L`, and the unpaired members together with the sums of the pairs are a tight frame of length
-`L`. Rewritten from `IsTightFrame.replace_pairs`. -/
+`L`. -/
 lemma IsTightFrame.pairedFrameLength_spec {w : I → E} {M : ℕ} [DecidableEq I] (hw : IsTightFrame w 1 M)
     (pair : J ⊕ J ↪ I) {t : ℤ}
     (h_cross : ∀ σ τ : InfinitePlace E,
@@ -135,13 +135,12 @@ lemma IsTightFrame.pairedFrameLength_spec {w : I → E} {M : ℕ} [DecidableEq I
 
 end Families
 
-/-- Rational part of an imaginary quadratic number, as half its field trace.
-Rewritten from `QuadField.exists_algebraMap_eq_of_star_eq`. -/
+/-- Rational part of an imaginary quadratic number, as half its field trace. -/
 noncomputable def QuadField.rationalPart {d : ℕ} [PrimeSevenModEight d] (a : QuadField d) : ℚ :=
   Algebra.trace ℚ (QuadField d) a / 2
 
 /-- Let `d` be a prime with `d ≡ 7 mod 8`. An element of `K = ℚ(√-d)` fixed by complex conjugation
-equals its rational part. Rewritten from `QuadField.exists_algebraMap_eq_of_star_eq`. -/
+equals its rational part. -/
 lemma QuadField.rationalPart_spec {d : ℕ} [PrimeSevenModEight d] {a : QuadField d}
     (ha : star a = a) : algebraMap ℚ (QuadField d) (QuadField.rationalPart a) = a := by
   -- The maximal real subfield of the quadratic field `K` does not contain `√-d`, so it is `ℚ`.
@@ -159,11 +158,11 @@ lemma QuadField.rationalPart_spec {d : ℕ} [PrimeSevenModEight d] {a : QuadFiel
     rw [Algebra.trace_algebraMap, QuadField.finrank_eq_two, two_nsmul, show (q + q) / 2 = q by ring]
   · exact absurd (h_top.ge IntermediateField.mem_top) h_sqrt
 
-/-- Extract the integer coordinate along the real axis. Rewritten from `exists_eq_intCast_of_mem_quadInt_of_conj_eq`. -/
+/-- Extract the integer coordinate along the real axis. -/
 noncomputable def realIntegerCoord (z : ℂ) : ℤ := ⌊z.re⌋
 
 /-- Let `d` be a prime with `d ≡ 7 mod 8`. If a complex number `z` lies in `quadInt d`, the ring of
-integers of `K = ℚ(√-d)` as a subring of `ℂ`, and is real, then `z` is a rational integer. Rewritten from `exists_eq_intCast_of_mem_quadInt_of_conj_eq`. -/
+integers of `K = ℚ(√-d)` as a subring of `ℂ`, and is real, then `z` is a rational integer. -/
 lemma realIntegerCoord_spec {d : ℕ} [PrimeSevenModEight d] {z : ℂ}
     (hz : z ∈ quadInt d) (h_real : conj z = z) : z = realIntegerCoord z := by
   obtain ⟨a, rfl⟩ : ∃ a : 𝓞 (QuadField d), ((a : QuadField d) : ℂ) = z := RingHom.mem_range.1 hz
@@ -228,14 +227,14 @@ lemma finiteImage_galOfPlace_mem (τ : P.Φ s) {y : P.E s} (hy : finiteImage id 
 lemma phi_betaKInE (τ : P.Φ s) : Φ τ (P.betaKInE s : P.E s) = quadGen P.d :=
   P.phi_algebraMap s τ _
 
-/-- Integer length computed from all infinite places. Rewritten from `exists_natCast_eq_sum_norm_sq`. -/
+/-- Integer length computed from all infinite places. -/
 noncomputable def orbitSquaredLength (y : P.E s) : ℕ :=
   ⌊∑ τ : InfinitePlace (P.E s), ‖Φ τ y‖ ^ 2⌋₊
 
 /-- Take `y` in the lattice `𝔞₀ = E ∩ α Ô`, with `α` the idele of the Weil data and `Ô` the integral
 finite adeles; that is, `finiteImage id y = α⁻¹ y` lies in `Ô E`. Then the sum of `‖Φ τ y‖ ^ 2` over
 the infinite places `τ` of `E`, with `Φ` the CM type, is a natural number: it is an integer of `K`,
-real and nonnegative. Rewritten from `exists_natCast_eq_sum_norm_sq`. -/
+real and nonnegative. -/
 lemma orbitSquaredLength_spec {y : P.E s} (hy : finiteImage id y ∈ Ô (P.E s)) :
     (orbitSquaredLength y : ℝ) = ∑ τ : InfinitePlace (P.E s), ‖Φ τ y‖ ^ 2 := by
   have h_real : conj (∑ τ, Φ τ y * conj (Φ τ y)) = ∑ τ, Φ τ y * conj (Φ τ y) := by
@@ -451,11 +450,12 @@ lemma isCoprime_of_pow_add_conj_pow_eq {t : ℤ} {j : ℕ} (hj : j ≠ 0)
   have h_dvd : (p : 𝓞 P.K) ∣ t := mod_cast Int.cast_dvd_cast _ _ (Int.natCast_dvd.2 hpt)
   simp [Ideal.Quotient.eq_zero_iff_mem.2 (𝔭.mem_of_dvd h_dvd hp𝔭)] at h_one
 
-/-- Integer trace of a generator power. Rewritten from `exists_pow_add_conj_pow_eq_intCast`. -/
+/-- Integer trace of a generator power. -/
 noncomputable def generatorPowerTrace (d j : ℕ) : ℤ :=
   realIntegerCoord (quadGen d ^ j + conj (quadGen d) ^ j)
 
-/-- Rewritten from `exists_pow_add_conj_pow_eq_intCast`. -/
+/-- The trace `quadGen P.d ^ j + conj (quadGen P.d) ^ j` equals the integer
+`generatorPowerTrace P.d j`. -/
 lemma generatorPowerTrace_spec (j : ℕ) :
     quadGen P.d ^ j + conj (quadGen P.d) ^ j = generatorPowerTrace P.d j :=
   realIntegerCoord_spec (add_mem (pow_mem CMLattice.quadGen_mem_quadInt j)
@@ -466,8 +466,8 @@ lemma one_lt_q₁ : 1 < P.q₁ s :=
 
 /-- The complex number `q₁ (1 + ∑ (e i)† (e i)) + β ^ j + conj β ^ j`. Here `e i` is `dualVector`,
 for `i` below `φ(q₁)`, `y† y = ∑ |τ(y)| ^ 2` is a sum over the CM type, `β = (1 + √-d) / 2` is
-`quadGen` and `j` is `ceilLogQ₁`. It is a natural number, the length of the tight frame of
-`exists_isTightFrame_coprime`. -/
+`quadGen` and `j` is `ceilLogQ₁`. It is a natural number, the length of the tight frame in
+`pairedOrbitLength_spec`. -/
 noncomputable def dualResolutionFactor (P : Parameters) (s : ℕ) : ℂ :=
   P.q₁ s * (1 + ∑ i : Fin (P.q₁ s).totient, ∑ τ : P.Φ s, ‖Φ τ (P.dualVector s i)‖ ^ 2 : ℝ) +
     (quadGen P.d ^ P.ceilLogQ₁ s + conj (quadGen P.d) ^ P.ceilLogQ₁ s)
@@ -487,37 +487,40 @@ lemma isTightFrame_sumElim_inv_pow_orbit {ν : Fin (P.q₁ s).totient → ℕ}
   simpa only [Sum.elim_one_one, ← mul_sum, mul_one_add] using
     (isTightFrame_pow isPrimitiveRoot_zeta.inv).sumElim (.join_family h_orbit)
 
-/-- Rewritten from `exists_isTightFrame_factor_eq_add`. -/
+/-- The index set `Fin q₁ ⊕ (Fin (φ q₁) × Fin q₁ × Φ)` for the cyclotomic powers and dual-vector
+orbits. -/
 abbrev orbitFrameIndex (P : Parameters) (s : ℕ) :=
   Fin (P.q₁ s) ⊕ Fin (P.q₁ s).totient × Fin (P.q₁ s) × P.Φ s
 
-/-- Rewritten from `exists_isTightFrame_factor_eq_add`. -/
+/-- The frame vector at `Sum.inl i` is `ζ⁻¹ ^ i`, and at `Sum.inr (i, k, τ)` it is
+`orbit (dualVector i) (k, τ)`. -/
 noncomputable def orbitFrameVector (P : Parameters) (s : ℕ) : P.orbitFrameIndex s → P.E s :=
   Sum.elim (fun i : Fin (P.q₁ s) ↦ (P.ζ s)⁻¹ ^ i.val) fun (i, x) ↦ orbit (P.dualVector s i) x
 
-/-- Rewritten from `exists_isTightFrame_factor_eq_add`. -/
+/-- The embedding of the paired indices `Sum.inl i` and `Sum.inr (i, 0, 1)` into the orbit frame. -/
 noncomputable def orbitFramePair (P : Parameters) (s : ℕ) :
     Fin (P.q₁ s).totient ⊕ Fin (P.q₁ s).totient ↪ P.orbitFrameIndex s :=
   (Fin.castLEEmb (P.q₁ s).totient_le).sumMap (Function.Embedding.sectL _ (0, 1))
 
-/-- Rewritten from `exists_isTightFrame_factor_eq_add`. -/
+/-- The index set for the unpaired vectors and one sum for each of the `φ(q₁)` pairs. -/
 abbrev pairedOrbitIndex (P : Parameters) (s : ℕ) :=
   ↥(univ.map (P.orbitFramePair s))ᶜ ⊕ Fin (P.q₁ s).totient
 
-/-- Rewritten from `exists_isTightFrame_factor_eq_add`. -/
+/-- At a pair index `Sum.inr j` the vector is the sum of the two paired orbit vectors, and
+at `Sum.inl i` it is the unpaired vector at `i`. -/
 noncomputable def pairedOrbitVector (P : Parameters) (s : ℕ) : P.pairedOrbitIndex s → P.E s :=
   Sum.elim (fun i ↦ P.orbitFrameVector s i.val) (fun j ↦
     P.orbitFrameVector s (P.orbitFramePair s (.inl j)) + P.orbitFrameVector s (P.orbitFramePair s (.inr j)))
 
-/-- Rewritten from `exists_isTightFrame_factor_eq_add`. -/
+/-- The orbit index `Sum.inr (φ(q₁) - 1, 1, 1)` for the last dual vector multiplied by `ζ`. -/
 noncomputable def lastOrbitIndex (P : Parameters) (s : ℕ) : P.orbitFrameIndex s :=
   .inr (⟨(P.q₁ s).totient - 1, Nat.sub_one_lt (Nat.totient_pos.2 (NeZero.pos _)).ne'⟩, ⟨1, one_lt_q₁⟩, 1)
 
-/-- Rewritten from `exists_isTightFrame_factor_eq_add`. -/
+/-- The index `lastOrbitIndex` lies in the complement of the image of `orbitFramePair`. -/
 lemma lastOrbitIndex_mem (P : Parameters) (s : ℕ) : P.lastOrbitIndex s ∈ (univ.map (P.orbitFramePair s))ᶜ := by
   simp [lastOrbitIndex, orbitFramePair, Fin.ext_iff]
 
-/-- Rewritten from `exists_isTightFrame_factor_eq_add`. -/
+/-- The index `Sum.inl ⟨lastOrbitIndex, _⟩` of the unpaired vector `ζ * dualVector (φ(q₁) - 1)`. -/
 noncomputable def lastPairedOrbitIndex (P : Parameters) (s : ℕ) : P.pairedOrbitIndex s :=
   .inl ⟨P.lastOrbitIndex s, P.lastOrbitIndex_mem s⟩
 
@@ -527,7 +530,7 @@ basis of `E/K` dual to the powers of `ζ` under the trace. Let the natural numbe
 `|τ(e i)| ^ 2` over the CM type and let the integer `t` be `β ^ j + conj β ^ j`. There is a tight
 frame `v` of length `h = q₁ (1 + ∑ ν i) + t` that contains the vector `ζ e (f - 1)`: the `v i` lie
 in the lattice `𝔞₀ = E ∩ α Ô`, with `α` the idele of the Weil data and `Ô` the integral finite
-adeles, and `∑ i, σ(v i) conj (τ(v i)) = h δ(σ, τ)` for `σ`, `τ` in the CM type. Rewritten from `exists_isTightFrame_factor_eq_add`. -/
+adeles, and `∑ i, σ(v i) conj (τ(v i)) = h δ(σ, τ)` for `σ`, `τ` in the CM type. -/
 lemma pairedOrbitVector_spec {ν : Fin (P.q₁ s).totient → ℕ}
     (hν : ∀ i : Fin (P.q₁ s).totient, (ν i : ℝ) = ∑ τ : P.Φ s, ‖Φ τ (P.dualVector s i)‖ ^ 2)
     {t : ℤ} (ht : quadGen P.d ^ P.ceilLogQ₁ s + conj (quadGen P.d) ^ P.ceilLogQ₁ s = t) :
@@ -553,7 +556,7 @@ lemma pairedOrbitVector_spec {ν : Fin (P.q₁ s).totient → ℕ}
   refine ⟨h_frame, by rw [h_length, Nat.cast_mul (P.q₁ s)], ?_⟩
   simp [pairedOrbitVector, lastPairedOrbitIndex, lastOrbitIndex, orbitFrameVector, orbit]
 
-/-- Length of the paired orbit frame. Rewritten from `exists_isTightFrame_coprime`. -/
+/-- Length of the paired orbit frame. -/
 noncomputable def pairedOrbitLength (P : Parameters) (s : ℕ) : ℕ :=
   pairedFrameLength (P.q₁ s * (1 + ∑ i : Fin (P.q₁ s).totient, orbitSquaredLength (P.dualVector s i)))
     (generatorPowerTrace P.d (P.ceilLogQ₁ s))
@@ -565,7 +568,7 @@ powers of `ζ` under the trace. A tight frame of length `h` is a finite family `
 `𝔞₀ = E ∩ α Ô`, with `α` the idele of the Weil data, such that
 `∑ i, σ(v i) conj (τ(v i)) = h δ(σ, τ)` on the CM type. There is such a frame whose length `h` is
 `dualResolutionFactor = q₁ (1 + ∑ i, ∑ τ, |τ(e i)| ^ 2) + β ^ j + conj β ^ j`, is prime to `q₁`, and
-which contains the vector `ζ e (φ(q₁) - 1)`. Rewritten from `exists_isTightFrame_coprime`. -/
+which contains the vector `ζ e (φ(q₁) - 1)`. -/
 lemma pairedOrbitLength_spec (P : Parameters) (s : ℕ) :
     let h := P.pairedOrbitLength s
     IsTightFrame (P.pairedOrbitVector s) 1 h ∧
@@ -611,14 +614,14 @@ def HasUnitLinearForm (P : Parameters) (s p : ℕ) [Fact p.Prime] [PadicPlace p]
     Prop :=
   ∀ τ : InfinitePlace (P.E s), ‖(ιₚ (P.periodFactor s * conj (Φ τ y)) : ℂ_[p])‖ = 1
 
-/-- Pick the unit vector at the specified embedding. Rewritten from `exists_hasUnitLinearForm`. -/
+/-- Pick the unit vector at the specified embedding. -/
 noncomputable def unitLinearVector (P : Parameters) (s p : ℕ) [Fact p.Prime] [PadicPlace p] : P.E s :=
   if 1 ≤ ‖(ιₚ (conj (quadGen P.d)) : ℂ_[p])‖ then 1 else P.ζ s * P.dualVector s ((P.q₁ s).totient - 1)
 
 /-- Put `f = φ(q₁)` and `β = (1 + √-d) / 2`, and let `j` be the least integer with `2 ^ j ≥ q₁`. The
 vector `e = dualVector (f - 1)` is `conj β ^ j / P'(ζ)`. For every prime `p` and embedding
 `ιₚ : ℂ →+* ℂ_[p]`, one of the vectors `y = 1` and `y = ζ e` has the property that
-`periodFactor * conj (τ(y))` has absolute value 1 at `ιₚ` for all `τ` in the CM type. Rewritten from `exists_hasUnitLinearForm`. -/
+`periodFactor * conj (τ(y))` has absolute value 1 at `ιₚ` for all `τ` in the CM type. -/
 lemma unitLinearVector_spec (P : Parameters) (s p : ℕ) [Fact p.Prime] [PadicPlace p] :
     let y := P.unitLinearVector s p
     (y = 1 ∨ y = P.ζ s * P.dualVector s ((P.q₁ s).totient - 1)) ∧
@@ -646,24 +649,24 @@ lemma unitLinearVector_spec (P : Parameters) (s p : ℕ) [Fact p.Prime] [PadicPl
     rw [map_mul, norm_mul, ← h_emb, h_factor, norm_map_zeta_mul_dualVector hβ_mem,
       mul_one_div_cancel (by simp)]
 
-/-- Residual frame length after reserving the minimum multiplicities. Rewritten from `exists_isTightFrame_of_coprime`. -/
+/-- Residual frame length after reserving the minimum multiplicities. -/
 def frameRemainder (q h m R : ℕ) : ℕ := m - R * (q + h)
 
-/-- Largest feasible number of additional cyclotomic blocks. Rewritten from `exists_isTightFrame_of_coprime`. -/
+/-- Largest feasible number of additional cyclotomic blocks. -/
 def cyclotomicBlockCount (q h k : ℕ) : ℕ :=
   ((range (k + 1)).filter fun a ↦ a * q ≤ k ∧ h ∣ k - a * q).sup id
 
-/-- Additional blocks of the given frame. Rewritten from `exists_isTightFrame_of_coprime`. -/
+/-- Additional blocks of the given frame. -/
 def orbitBlockCount (q h k : ℕ) : ℕ := (k - cyclotomicBlockCount q h k * q) / h
 
-/-- Multiplicities on the two summands. Rewritten from `exists_isTightFrame_of_coprime`. -/
+/-- Multiplicities on the two summands. -/
 def frameCopies {I : Type} (q h m R : ℕ) : Fin q ⊕ I → ℕ :=
   let k := frameRemainder q h m R
   Sum.elim (fun _ ↦ cyclotomicBlockCount q h k + R) (fun _ ↦ orbitBlockCount q h k + R)
 
 /-- Let `v` be a tight frame with multiplicities 1 of a length `h` prime to `q₁`. For every
 `m ≥ q₁ h + R (q₁ + h)`, the powers `ζ ^ i`, `i < q₁`, and the members of `v` form a tight frame of
-length `m` with suitable multiplicities, all at least `R`. Rewritten from `exists_isTightFrame_of_coprime`. -/
+length `m` with suitable multiplicities, all at least `R`. -/
 lemma frameCopies_spec {h : ℕ} {I : Type} [Fintype I] {v : I → P.E s}
     (hv : IsTightFrame v 1 h) (h_coprime : h.Coprime (P.q₁ s)) {m R : ℕ}
     (h_large : P.q₁ s * h + R * (P.q₁ s + h) ≤ m) :
@@ -821,8 +824,8 @@ lemma hasLogUpper_pow_ceilLogQ₁ :
 `E = P.E s = K(ζ)` for `s = D.towerExp`. The vectors `e i = dualVector i`, `i < φ(q₁)`, are
 `conj β ^ j` times the basis of `E/K` dual to the powers of `ζ` under the trace. A natural number
 `h` equal to the complex number `dualResolutionFactor = q₁ (1 + ∑ i, ∑ τ, |τ(e i)| ^ 2) + β ^
-j + conj β ^ j` is at most `b`. This number is the length of the tight frame of
-`Parameters.exists_isTightFrame_coprime`. -/
+j + conj β ^
+j` is at most `b`. This number is the length of the tight frame in `pairedOrbitLength_spec`. -/
 lemma le_b_of_eq_dualResolutionFactor {h : ℕ}
     (h_length : (h : ℂ) = P.dualResolutionFactor D.towerExp) : (h : ℝ) ≤ D.b := by
   -- After `h_sum` the bound is a polynomial in `q₁`, `D.f`, `2 ^ q₀` and `d ^ j`. The last step
@@ -850,7 +853,7 @@ lemma le_b_of_eq_dualResolutionFactor {h : ℕ}
 with multiplicities 1. That is, the `v i` lie in the lattice `𝔞₀ = E ∩ α Ô`, and
 `∑ i, σ(v i) conj (τ(v i)) = h δ(σ, τ)` on the CM type. Moreover, for every prime `p` and embedding
 `ιₚ : ℂ →+* ℂ_[p]`, some `y` among the powers of `ζ` and the `v i` makes
-`periodFactor * conj (τ(y))` a unit at `ιₚ` for all `τ` in the CM type. Rewritten from `exists_short_isTightFrame_coprime`. -/
+`periodFactor * conj (τ(y))` a unit at `ιₚ` for all `τ` in the CM type. -/
 theorem shortPairedOrbit_spec :
     let h := P.pairedOrbitLength D.towerExp
     let v := P.pairedOrbitVector D.towerExp
@@ -872,18 +875,18 @@ theorem shortPairedOrbit_spec :
   obtain ⟨hy_eq, hy_unit⟩ := P.unitLinearVector_spec D.towerExp p
   exact ⟨hy_eq.imp Eq.symm (fun hy ↦ hi₀.trans hy.symm), hy_unit⟩
 
-/-- Index set of the frame at the full level. Rewritten from `exists_isTightFrame`. -/
+/-- Index set of the frame at the full level. -/
 abbrev levelFrameIndex := Fin D.q₁ ⊕ P.pairedOrbitIndex D.towerExp
 
-/-- Cyclotomic powers followed by the paired orbit frame. Rewritten from `exists_isTightFrame`. -/
+/-- Cyclotomic powers followed by the paired orbit frame. -/
 noncomputable def levelFrameVector : D.levelFrameIndex → D.E :=
   Sum.elim (fun i : Fin D.q₁ ↦ P.ζ D.towerExp ^ i.val) (P.pairedOrbitVector D.towerExp)
 
-/-- Multiplicities giving the level length. Rewritten from `exists_isTightFrame`. -/
+/-- Multiplicities giving the level length. -/
 noncomputable def levelFrameCopies : D.levelFrameIndex → ℕ :=
   frameCopies D.q₁ (P.pairedOrbitLength D.towerExp) D.M ⌈6 * D.f * D.b⌉₊
 
-/-- The index with a unit linear form at this embedding. Rewritten from `exists_isTightFrame`. -/
+/-- The index with a unit linear form at this embedding. -/
 noncomputable def levelUnitIndex (p : ℕ) [Fact p.Prime] [PadicPlace p] : D.levelFrameIndex :=
   if 1 ≤ ‖(ιₚ (conj (quadGen P.d)) : ℂ_[p])‖ then .inl 0 else .inr (P.lastPairedOrbitIndex D.towerExp)
 
@@ -893,7 +896,7 @@ principal level `M = D.M` is the product of the two distinct primes `D.levelPrim
 `D.levelPrime 1` of the data, which lie in `[b ^ 10, b ^ 11]`. There is a tight frame `v` of length
 `M` with multiplicities `c i ≥ 6 f b`. Moreover, for every prime `p` and embedding
 `ιₚ : ℂ →+* ℂ_[p]`, some `y = v i` makes `periodFactor * conj (τ(y))` a unit at `ιₚ` for all `τ` in
-the CM type. Rewritten from `exists_isTightFrame`. -/
+the CM type. -/
 theorem levelFrame_spec :
     IsTightFrame D.levelFrameVector D.levelFrameCopies D.M ∧
       (∀ i : D.levelFrameIndex, 6 * D.f * D.b ≤ D.levelFrameCopies i) ∧

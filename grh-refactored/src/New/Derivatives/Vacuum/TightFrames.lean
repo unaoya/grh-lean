@@ -142,15 +142,13 @@ lemma IsTightFrame.mul_left {E I : Type} [Field E] [CMType E] [WeilData E] [Fint
 
 namespace Parameters
 
-/-- The rational representative of `α⁻¹` at modulus `p N`, with `N α` integral.
-Rewritten from `New.Parameters.exists_norm_adeleExtension_alpha_mul_eq_one`. -/
+/-- The rational representative of `α⁻¹` at modulus `p N`, with `N α` integral. -/
 noncomputable def vacuumRootRepresentative (P : Parameters) (s p : ℕ) {k : ℕ}
     (basis : Module.Basis (Fin k) ℤ (𝓞 (P.E s))) : P.E s :=
   let N := minimumCommonDenominator (fun _ : Unit ↦ (P.α s).val)
   finAdeleRepresentativeModulo basis (p * N) (P.α s)⁻¹.val
 
-/-- After multiplication by `α`, the representative is integral and is a unit above `p`.
-Rewritten from `New.Parameters.exists_norm_adeleExtension_alpha_mul_eq_one`. -/
+/-- After multiplication by `α`, the representative is integral and is a unit above `p`. -/
 lemma vacuumRootRepresentative_spec {P : Parameters} {s p k : ℕ} [Fact p.Prime]
     (basis : Module.Basis (Fin k) ℤ (𝓞 (P.E s))) (φ : P.E s →+* ℂ_[p]) :
     let y := P.vacuumRootRepresentative s p basis
@@ -208,7 +206,7 @@ lemma finiteImage_id_eq_inv_alpha_mul (x : P.E s) :
     finiteImage id x = (P.α s)⁻¹.val * algebraMap (P.E s) (𝔸f (P.E s)) x := rfl
 
 /-- If `z P'(ζ)` is integral, where `P'(ζ) = relDifferentGen` generates the different of `E / K`,
-then the trace of `z` from `E` to `K` is an integer of `K`. Rewritten from `exists_coe_eq_trace_of_isIntegral`. -/
+then the trace of `z` from `E` to `K` is an integer of `K`. -/
 lemma isIntegral_relativeTrace {z : P.E s}
     (hz : IsIntegral ℤ (z * (P.relDifferentGen s).val)) :
     IsIntegral ℤ (Algebra.trace P.K (P.E s) z) := by
@@ -226,7 +224,7 @@ lemma isIntegral_relativeTrace {z : P.E s}
     ((differentialIdeal_le_iff (K := P.K) (L := P.E s) h_bot).1 h_le ⟨z, h_mem, rfl⟩)
   exact hc ▸ c.isIntegral_coe
 
-/-- The trace as an integer of the base field. Rewritten from `exists_coe_eq_trace_of_isIntegral`. -/
+/-- The trace as an integer of the base field. -/
 noncomputable def integralRelativeTrace {z : P.E s} (hz : IsIntegral ℤ (z * (P.relDifferentGen s).val)) :
     𝓞 P.K := ⟨Algebra.trace P.K (P.E s) z, isIntegral_relativeTrace hz⟩
 
@@ -840,8 +838,7 @@ lemma normalizedShift_prod_comp_of_mem_lattice
 
 end FrameProduct
 
-/-- Reconstruct the product using the two representative systems at the same period.
-Rewritten from `New.Parameters.exists_isResolutionProduct_of_isTightFrame`. -/
+/-- Reconstruct the product using the two representative systems at the same period. -/
 lemma exists_isResolutionProduct_of_fourierRepresentatives (V : Space (P.E s) n ε) [hV : V.IsStd] {M N : ℕ}
     {I : Type} [Fintype I] {w : I → P.E s} {m : I → ℕ} (δ : 𝓞 P.K) (hN_ne : N ≠ 0)
     (hN : δ * conj (δ : ℂ) = N) (hw : IsTightFrame w m M) (x : I × n → ℕ × ℕ × ℕ)

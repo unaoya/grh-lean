@@ -34,7 +34,7 @@ KEYS = {
             ("③ 標準データの jet", "Parameters.norm_jet_minorProd_jetSeries_le"),
             ("③ の勘定", "Parameters.norm_jet_minorProd_le_of_hasNormalForm"),
             ("③′ 持ち上げ一本", "Parameters.mem_raises_predictedDivisibility"),
-            ("④ 鋭さ", "exists_rpow_neg_localPrimeSumTotal_le_norm_coeff"),
+            ("④ 鋭さ", "sharpnessVacuumScale_spec"),
             ("定理「衝突だけが失う」", "Data.le_divisibilityBound"),
             ("合成持ち上げの整除性", "New.Data.exists_err_gaugeLe_compositeLift"),
             ("合成持ち上げの大きさ", "Data.weylNormSq_compositeLift_le"),

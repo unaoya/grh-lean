@@ -327,11 +327,11 @@ lemma allowedLoss_nonneg (p : ℕ) : 0 ≤ D.allowedLoss p := by
   unfold allowedLoss loss
   positivity
 
-/-- Quotient at a prime congruent to either sign. Rewritten from `exists_mul_sub_one_eq_or_mul_add_one_eq`. -/
+/-- Quotient at a prime congruent to either sign. -/
 def liftQuotient (p : ℕ) : ℕ := (p + 1) / D.m
 
 /-- If `p ≥ 2` satisfies `D.IsPlusMinusOneModLifts p`, that is `p ≡ ±1` modulo the number `m = D.m`
-of lifts, then `p = m c ± 1` for some `c` with `1 ≤ c ≤ p` and `m ≤ 2 p / c`. Rewritten from `exists_mul_sub_one_eq_or_mul_add_one_eq`. -/
+of lifts, then `p = m c ± 1` for some `c` with `1 ≤ c ≤ p` and `m ≤ 2 p / c`. -/
 lemma liftQuotient_spec {p : ℕ} (hp : 2 ≤ p)
     (hp_mod : D.IsPlusMinusOneModLifts p) :
     let c := D.liftQuotient p

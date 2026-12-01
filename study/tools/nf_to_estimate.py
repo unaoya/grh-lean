@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 CFG = {
     "grh": ("Parameters.hasNormalForm_atRoot", ["HasNormalForm"],
             [("3", "③ jet の付値 ≥ s_fin", "Parameters.norm_jet_minorProd_jetSeries_le"),
-             ("4", "④ 付値 ≤ s_fin（鋭さ）", "exists_rpow_neg_localPrimeSumTotal_le_norm_coeff")]),
+             ("4", "④ 付値 ≤ s_fin（鋭さ）", "sharpnessVacuumScale_spec")]),
     "grh-compact": ("Parameters.thetaProducts_normal_form", ["IsIntegralOnNullCone"],
                     [("3", "③′ 持ち上げ一本の付値 ≥ s_fin", "Data.IsGoodDatum.mem_raises"),
                      ("4", "④ 付値 ≤ s_fin（鋭さ）", "Data.depth_indicator_jet")]),

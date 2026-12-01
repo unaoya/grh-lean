@@ -195,7 +195,8 @@ lemma wittTransport_spec {X Y : Matrix n m E} (z : E) (hz : IsUnit (z - star z))
 /-- Witt's theorem. Let `J` be the matrix of `V`, and let `X` and `Y` be left invertible `n × m`
 matrices over `E` with `Xᴴ J X = Yᴴ J Y`. Then `g X = Y` for some `g` in the unitary group of `J`
 over `E`.
-HANDOFF: use `Space.wittTransport` with supplied left inverses, column order and skew element. -/
+For supplied left inverses, a column order and a skew element, `Space.wittTransport` gives the
+transport. -/
 protected lemma witt {X Y : Matrix n m E} (hX : HasLeftInv X) (hY : HasLeftInv Y)
     (h_gram : Xᴴ * V.J * X = Yᴴ * V.J * Y) :
     ∃ g : U V.J, (g : Matrix n n E) * X = Y :=

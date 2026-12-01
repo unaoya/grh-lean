@@ -511,8 +511,7 @@ lemma mem_range_seriesToCp_of_rescale_eq {π : ℂ_[p]} (hπ₀ : π ≠ 0) (hπ
     exact ⟨mem_integralBelow.1 ih, mem_integralBelow.1 h_rest (n + 2) (by omega)⟩
 
 -- Define the remainder coefficient by coefficient.
-/-- Integral remainder of the rescaled series beyond degree `1 + m`.
-Rewritten from `New.exists_rescale_eq_smul_X_sub_X_pow`. -/
+/-- Integral remainder of the rescaled series beyond degree `1 + m`. -/
 noncomputable def rescaleRemainder (m : ℕ) (π : valRingCp p) (g : (valRingCp p)⟦X⟧)
     (b₁ : (valRingCp p)ˣ) : (valRingCp p)⟦X⟧ :=
   mk fun n : ℕ ↦ if 1 + m < n then
@@ -521,8 +520,7 @@ noncomputable def rescaleRemainder (m : ℕ) (π : valRingCp p) (g : (valRingCp 
 /-- Let `m ≠ 0` and let `π ≠ 0` lie in the valuation ring `𝔬` of `ℂ_[p]`. Let
 `g = π z + b₁ z ^ (1 + m) + ∑_{i ≥ 2} bᵢ z ^ (1 + i m)` have coefficients in `𝔬`, with `b₁` a unit,
 and let `ϖ ^ m = -π / b₁`. Then `g(ϖ z) = ϖ π (z - z ^ (1 + m) + π E)` for an integral series `E`
-of order at least two.
-Rewritten from `New.exists_rescale_eq_smul_X_sub_X_pow`. -/
+of order at least two. -/
 lemma rescaleRemainder_spec {m : ℕ} (hm : m ≠ 0) {π : valRingCp p} (hπ₀ : π ≠ 0)
     {g : (valRingCp p)⟦X⟧} (h_degree : ∀ n : ℕ, coeff n g ≠ 0 → ∃ i : ℕ, n = 1 + i * m)
     (hg₁ : coeff 1 g = π) {b₁ : (valRingCp p)ˣ} (hb₁ : coeff (1 + m) g = b₁) {ϖ : ℂ_[p]}
@@ -594,8 +592,7 @@ lemma mem_range_seriesToCp_of_rescale_eq_X_sub_X_pow {π : valRingCp p} (hπ₀ 
     exact (hE.mul_left _).sub (pow_dvd_pow X hq)
   exact mem_range_seriesToCp_of_rescale_eq (mod_cast hπ₀) hπ hY₀ hY₁ h_order h_rescale
 
-/-- Read a series known to have integral coefficients over the valuation ring.
-Rewritten from `New.exists_seriesToCp_eq_of_rescale_eq` and `New.CMLattice.exists_rescale_theta_eq_mul_expSubst`. -/
+/-- Read a series known to have integral coefficients over the valuation ring. -/
 noncomputable def integralCoefficients {p : ℕ} [Fact p.Prime] (f : ℂ_[p]⟦X⟧)
     (hf : f ∈ seriesToCp.range) : (valRingCp p)⟦X⟧ :=
   PowerSeries.mk fun n ↦ ⟨coeff n f, mem_range_seriesToCp.1 hf n⟩
@@ -607,8 +604,7 @@ lemma integralCoefficients_spec {p : ℕ} [Fact p.Prime] (f : ℂ_[p]⟦X⟧) (h
 
 /-- Let `0 < |π| < 1`, `q > 1` and let `E` be integral of order at least two. A series `Y = z + ⋯`
 with `Y(π z) / π = Y - Y ^ q + π E(Y)` comes from an integral series `S`, and `S - S ^ q ≡ z`
-modulo `π`.
-Rewritten from `New.exists_seriesToCp_eq_of_rescale_eq`. -/
+modulo `π`. -/
 lemma C_dvd_integralCoefficients_sub_pow_sub_X {π : valRingCp p} (hπ₀ : π ≠ 0) (hπ : ‖(π : ℂ_[p])‖ < 1)
     {q : ℕ} (hq : 1 < q) {E : (valRingCp p)⟦X⟧} (hE : X ^ 2 ∣ E) {Y : ℂ_[p]⟦X⟧}
     (hY₀ : constantCoeff Y = 0) (hY₁ : coeff 1 Y = 1)

@@ -392,7 +392,7 @@ lemma liftLocalFamily_spec [Finite ι] [IsConjApart w] (order : List ι) (h_orde
 /-- For finitely many distinct places w_i, none conjugate to a w_j, every family s of matrices in
 GL_n(k_{w_i}) is the reduction of some k in K₀ with component 1 away from the w_i and their
 conjugates.
-HANDOFF: use `liftLocalFamily` with the supplied local lifts and place order. -/
+With local lifts and a place order, `liftLocalFamily` computes a simultaneous lift. -/
 lemma exists_reduceFamily_eq [Finite ι] [IsConjApart w] (s : ∀ i : ι, GL n (ResField (w i))) :
     ∃ k : stdLevel E n, k.val ∈ supportedOn n (Set.range w) ∧ reduceFamily w k = s := by
   classical

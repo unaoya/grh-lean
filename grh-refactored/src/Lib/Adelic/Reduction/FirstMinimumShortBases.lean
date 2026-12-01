@@ -849,14 +849,6 @@ lemma exists_archApproximation {d : 𝓞 E} (hd : d ≠ 0) (h_diff : d ∈ diffe
   simpa [IsArchApproximation, Λ, ← mem_toAddSubgroup, finrank_real_of_complex] using
     weak_transference_covering_radius Λ V.firstMinimum_pos h_dual u
 
-/-- A rational lattice vector meets the covering bound at the given point.
-HANDOFF: use `firstArchApproximation` when the finite candidates are available. -/
-lemma exists_norm_sub_archCoords_le {d : 𝓞 E} (hd : d ≠ 0) (h_diff : d ∈ differentIdeal ℤ (𝓞 E))
-    (u : EuclideanSpace ℂ (InfinitePlace E × n)) :
-    ∃ a ∈ V.baseLattice, ‖u - V.archCoords ((2 / d.val) • a)‖ ≤
-      (2 * (Core.numInfPlaces E * Fintype.card n)) ^ 2 / V.firstMinimum :=
-  V.exists_archApproximation hd h_diff u
-
 /-- A list covering all adequate rational vectors contains a valid candidate. -/
 lemma exists_archApproximationCandidate {m : ℕ} {d : 𝓞 E} (hd : d ≠ 0)
     (h_diff : d ∈ differentIdeal ℤ (𝓞 E)) (u : EuclideanSpace ℂ (InfinitePlace E × n))
@@ -940,8 +932,7 @@ columns of `Y`, whose vectors `y` have length `‖V.archCoords y‖` at most `6 
 in the bound means `Fintype.card n`, `f` is the number of infinite places and `λ` the first minimum
 of `V`, cut off at `1`. The constant `shortBasisConst E n N` is `N / 2` times the transference bound
 `3 (2 f n)²` in real dimension `2 f n`.
-
-HANDOFF: Use `span_latticeBall_shortBasis` and `basisColumnGL` when a basis is supplied. -/
+The short vectors span the ambient space by `span_latticeBall_shortBasis`. -/
 lemma exists_short_basis (h_diff : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E)) :
     ∃ Y : GL n E, ∀ j : n,
       Y.val.col j ∈ V.latticeBall (shortBasisConst E n N / V.firstMinimum) := by

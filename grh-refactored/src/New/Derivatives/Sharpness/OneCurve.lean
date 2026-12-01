@@ -55,16 +55,14 @@ lemma boundedMonomials_nonempty (I : Type) [Finite I] (n : ℕ) :
     (boundedMonomials I n).Nonempty :=
   ⟨0, by simp⟩
 
-/-- Take the greatest coefficient norm among the monomials of degree at most `|α|`.
-Rewritten from `New.exists_monomial_max_norm_coeff`. -/
+/-- Take the greatest coefficient norm among the monomials of degree at most `|α|`. -/
 noncomputable def monomialCoeffMax [Fintype I] (f : I → MvPowerSeries X ℂ_[p])
     (s : MvPowerSeries X ℂ_[p]) (α : X →₀ ℕ) : ℝ :=
   (boundedMonomials I α.degree).sup' (boundedMonomials_nonempty I α.degree) fun m ↦
     ‖coeff α ((∏ i : I, f i ^ m i) * s)‖
 
 omit [Fintype X] in
-/-- A uniform upper bound over the bounded monomials bounds their coefficient maximum.
-Rewritten from `New.exists_monomialCoeffMax_eq`. -/
+/-- A uniform upper bound over the bounded monomials bounds their coefficient maximum. -/
 lemma monomialCoeffMax_le [Fintype I] (f : I → MvPowerSeries X ℂ_[p])
     (s : MvPowerSeries X ℂ_[p]) (α : X →₀ ℕ) {B : ℝ}
     (h : ∀ m : I →₀ ℕ, m.degree ≤ α.degree →
@@ -73,16 +71,14 @@ lemma monomialCoeffMax_le [Fintype I] (f : I → MvPowerSeries X ℂ_[p])
   Finset.sup'_le _ _ fun m hm ↦ h m (mem_boundedMonomials.1 hm)
 
 /-- Take the first maximizing monomial among the entries of the supplied order
-with degree at most `α.degree`.
-Rewritten from `New.exists_monomialCoeffMax_eq`. -/
+with degree at most `α.degree`. -/
 noncomputable def monomialCoeffMaximizer [Fintype I] (order : List (I →₀ ℕ))
     (f : I → MvPowerSeries X ℂ_[p]) (s : MvPowerSeries X ℂ_[p]) (α : X →₀ ℕ) : I →₀ ℕ :=
   ((order.filter fun m ↦ decide (m.degree ≤ α.degree)).argmax fun m ↦
     ‖coeff α ((∏ i : I, f i ^ m i) * s)‖).getD 0
 
 omit [Fintype X] in
-/-- A complete order yields a bounded exponent that attains the maximum.
-Rewritten from `New.exists_monomialCoeffMax_eq`. -/
+/-- A complete order yields a bounded exponent that attains the maximum. -/
 lemma monomialCoeffMaximizer_spec [Fintype I] (order : List (I →₀ ℕ))
     (f : I → MvPowerSeries X ℂ_[p]) (s : MvPowerSeries X ℂ_[p]) (α : X →₀ ℕ)
     (h_cover : ∀ m : I →₀ ℕ, m.degree ≤ α.degree → m ∈ order) :
@@ -113,8 +109,7 @@ lemma monomialCoeffMaximizer_spec [Fintype I] (order : List (I →₀ ℕ))
     exact List.le_of_mem_argmax (h_mem m hm) h_e
 
 /-- For integral coefficients, substitution into series with zero constant coefficient is bounded
-at `α` by the maximum over the contributing monomials.
-Rewritten from `New.exists_monomial_max_norm_coeff`. -/
+at `α` by the maximum over the contributing monomials. -/
 lemma norm_coeff_subst_mul_le_monomialCoeffMax [Fintype I] {f : I → MvPowerSeries X ℂ_[p]}
     (hf : HasSubst f) (s : MvPowerSeries X ℂ_[p]) (α : X →₀ ℕ)
     (G : MvPowerSeries I (valRingCp p)) :
@@ -233,14 +228,12 @@ noncomputable def maxDerivNorm (n : ℕ) : ℝ :=
   sSup ((fun g : ℂ_[p]⟦X⟧ ↦ ‖n ! * coeff n g‖) '' C.integralSeriesRing)
 
 /-- The least exponent `i ∈ {0, …, n}` maximizing `‖coeff n ((taylorVia ιₚ C.translatedY) ^ i)‖`,
-the norm of the coefficient of degree `n` in the `i`th power of the translated coordinate.
-Rewritten from `New.CMLattice.exists_isGreatest_norm_deriv`. -/
+the norm of the coefficient of degree `n` in the `i`th power of the translated coordinate. -/
 noncomputable def maxDerivPower (n : ℕ) : ℕ :=
   ((List.range (n + 1)).argmax
     (fun i ↦ ‖coeff n ((taylorVia ιₚ C.translatedY : ℂ_[p]⟦X⟧) ^ i)‖)).getD 0
 
-/-- This power of the translated coordinate attains the greatest derivative norm.
-Rewritten from `New.CMLattice.exists_isGreatest_norm_deriv`. -/
+/-- This power of the translated coordinate attains the greatest derivative norm. -/
 lemma maxDerivPower_spec (n : ℕ) : IsGreatest
     ((fun g : ℂ_[p]⟦X⟧ ↦ ‖n ! * coeff n g‖) '' C.integralSeriesRing)
     ‖n ! * coeff n (taylorVia ιₚ C.translatedY ^ C.maxDerivPower (p := p) n)‖ := by
@@ -275,8 +268,7 @@ lemma maxDerivPower_spec (n : ℕ) : IsGreatest
         simpa [a, PowerSeries.coeff] using h_max (e ()) he_le
   simpa [a, norm_mul] using mul_le_mul_of_nonneg_left h_g (norm_nonneg _)
 
-/-- The maximum derivative is the derivative of the explicitly chosen power.
-Rewritten from `New.CMLattice.exists_norm_deriv_eq_maxDerivNorm`. -/
+/-- The maximum derivative is the derivative of the explicitly chosen power. -/
 lemma norm_deriv_maxDerivPower (n : ℕ) :
     ‖n ! * coeff n (taylorVia ιₚ C.translatedY ^ C.maxDerivPower (p := p) n)‖ =
       C.maxDerivNorm n :=
@@ -319,8 +311,7 @@ lemma maxDerivNorm_zero : C.maxDerivNorm (p := p) 0 = 1 :=
   (C.maxDerivNorm_le_one 0).antisymm (by simpa using norm_deriv_le_maxDerivNorm (one_mem _) 0)
 
 omit [PrimeSevenModEight d] in
-/-- For integral series in `y(μ_i z)`, the coefficient at `α` is bounded by the finite maximum.
-Rewritten from `New.CMLattice.exists_norm_coeff_le_norm_coeff_prod_pow`. -/
+/-- For integral series in `y(μ_i z)`, the coefficient at `α` is bounded by the finite maximum. -/
 lemma norm_coeff_le_multiSeriesMonomialCoeffMax {I σ : Type} [Fintype I] [Fintype σ]
     (μ : I → σ → ℂ_[p]) (α : σ →₀ ℕ) {g : MvPowerSeries σ ℂ_[p]} (hg : g ∈ C.multiSeriesRing μ) :
     ‖MvPowerSeries.coeff α g‖ ≤ monomialCoeffMax
@@ -330,8 +321,7 @@ lemma norm_coeff_le_multiSeriesMonomialCoeffMax {I σ : Type} [Fintype I] [Finty
     norm_coeff_subst_mul_le_monomialCoeffMax (C.hasSubst_translatedY_subst μ) 1 α G
 
 /-- The derivative obtained by substituting `z₀ + z₁` is bounded by the product of the
-one-variable derivative maxima.
-Rewritten from `New.CMLattice.exists_norm_coeff_subst_add_le`. -/
+one-variable derivative maxima. -/
 lemma norm_factorial_coeff_subst_add_le (j m n : ℕ) :
     ‖(m ! * n ! : ℂ_[p])‖ * ‖MvPowerSeries.coeff (.single 0 m + .single 1 n)
       ((taylorVia ιₚ C.translatedY ^ j).subst (linearSeries ![(1 : ℂ_[p]), 1]))‖ ≤
@@ -430,8 +420,7 @@ lemma pow_le_maxDerivNorm_of_eq_primeNorm_pow {n j : ℕ} (hn : n + 1 = primeNor
 holds for all series.
 
 For every `n` there is `f` in `C.integralSeriesRing`, the power series in `y` over the valuation
-ring of `ℂ_p`, whose derivative `f⁽ⁿ⁾(0) = n! · coeff n f` has norm at least `p ^ (-n γ_p)`.
-Rewritten from `New.CMLattice.katz_divisibility_limit`. -/
+ring of `ℂ_p`, whose derivative `f⁽ⁿ⁾(0) = n! · coeff n f` has norm at least `p ^ (-n γ_p)`. -/
 lemma katz_divisibility_bound (n : ℕ) :
     ((p : ℝ) ^ (-gammaPrime d p)) ^ n ≤
       ‖n ! * coeff n (taylorVia ιₚ C.translatedY ^ C.maxDerivPower (p := p) n)‖ := by

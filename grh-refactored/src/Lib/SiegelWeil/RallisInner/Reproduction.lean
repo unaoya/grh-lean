@@ -435,7 +435,8 @@ lemma reproducing_formula_modKernel (ho : IsPosFirstOrder s O) {E : Type} [Field
   have integrable (ψ : rapidOfLevel S N) :
       Integrable fun h : GInf E s ↦ holMinorsPi s u h * ψ.1 (x * (h, 1)) := by
     obtain ⟨⟨⟨h_cont, -⟩, h_decay⟩, -⟩ := ψ.2
-    exact (IsBoundedMeasurable.of_continuous h_decay.bounded h_cont).integrable_mul_comp h_int _
+    exact IsBoundedMeasurable.integrable_mul_comp
+      (.of_continuous ⟨_, h_decay.norm_le_formSupNorm⟩ h_cont) h_int _
   let ℓ : rapidOfLevel S N →ₗ[ℂ] ℂ :=
     { toFun ψ := realConv (holMinorsPi s u) ψ.1 x
       map_add' ψ ψ' := by simp [realConv, mul_add, integral_add, integrable]

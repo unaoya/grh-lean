@@ -282,7 +282,8 @@ theorem IsSharp.petersson_lift_eq_integral {S₀ : Set (FinPlace E)} {F : 𝒮 (
     inner_product_formula h_rank a b (hF.clean v) hy hy'
   obtain ⟨y_aut : S.IsAutomorphic y, y_rapid : S.IsRapid y⟩ := hy
   obtain ⟨y'_aut : S.IsAutomorphic y', y'_rapid : S.IsRapid y'⟩ := hy'
-  have y_bdd : IsBoundedMeasurable y := .of_continuous y_rapid.bounded y_aut.continuous
+  have y_bdd : IsBoundedMeasurable y :=
+    .of_continuous ⟨_, y_rapid.norm_le_formSupNorm⟩ y_aut.continuous
   have y'_int : Integrable y' S.quotMeasure := y'_rapid.integrable y'_aut.continuous
   have h_level (x : GInf E s) (k : Gf E n) (hk : k ∈ J) (g : Gf E n) : P (x, g * k) = P (x, g) := by
     have h_split : ((x, g * k) : G E s) = (x, g) * (1, k) := by simp
@@ -320,7 +321,8 @@ lemma realConv_eq_zero_of_lift_eq_zero (hF : IsSharp b S₀ F J c) [b.HasWeight 
   let y₁ : G E s → ℂ := realConv κ y
   let z : G E s → ℂ := rallisSeries (card m) b S₀ᶜ y₁
   have ⟨y_aut, y_rapid⟩ : S.IsAutomorphic y ∧ S.IsRapid y := hy
-  have y_bdd : IsBoundedMeasurable y := .of_continuous y_rapid.bounded y_aut.continuous
+  have y_bdd : IsBoundedMeasurable y :=
+    .of_continuous ⟨_, y_rapid.norm_le_formSupNorm⟩ y_aut.continuous
   obtain ⟨K, hK⟩ := y_aut.exists_level
   obtain ⟨y₁_aut, y₁_bdd⟩ : S.IsAutomorphic y₁ ∧ IsBoundedMeasurable y₁ :=
     isAutomorphic_realConv K y_bdd y_aut.rat_mul hK h_int
@@ -340,7 +342,8 @@ lemma realConv_eq_zero_of_lift_eq_zero (hF : IsSharp b S₀ F J c) [b.HasWeight 
   -- to every rapidly decreasing `y'`.
   have h_orth {y' : G E s → ℂ} (hy' : y' ∈ S.RapidAutomorphicForm) : S.petersson y' z = 0 := by
     obtain ⟨-, h_formula⟩ := hF.petersson_lift_eq_integral h_rank a γ v hy hy' hJ
-    have y'_bdd : IsBoundedMeasurable y' := .of_continuous hy'.2.bounded hy'.1.continuous
+    have y'_bdd : IsBoundedMeasurable y' :=
+      .of_continuous ⟨_, hy'.2.norm_le_formSupNorm⟩ hy'.1.continuous
     rw [← petersson_realConv_right (series_bdd y_aut y_bdd) h_int y'_bdd,
       realConv_rallisSeries h_rank b S₀ᶜ y_bdd h_int, h_lift] at h_formula
     simpa [petersson, hF.mass_ne_zero, measureReal_univ_ne_zero, z, y₁] using h_formula

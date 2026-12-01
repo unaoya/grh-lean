@@ -367,8 +367,7 @@ values of `Ψ` are integral away from `q`, and the points `g`, `h` and the coeff
 integral at a prime `p` coprime to `q`, then `c` times the kernel is integral at `p`. If `L`, `N`
 have at most `D.gap` elements, `d ≤ D.M`, `𝔪` contains `D.M ^ 2`, `A` bounds the conjugates of the
 values of `Ψ` and `B` bounds `σ ∘ Q` on the polydisc `‖σ (z i)‖ ≤ D.M ^ 4`, then the `σ`-conjugate
-of `c` times the kernel has norm at most `exp D.x₁ * A * B`.
-Rewritten using the explicit construction. -/
+of `c` times the kernel has norm at most `exp D.x₁ * A * B`. -/
 lemma modKernelScale_spec (L N : Type) [Fintype L] [DecidableEq L] [Fintype N]
     [DecidableEq N] {P : Parameters} (D : Data P) (d : ℕ) :
     (modKernelScale L N D d) ≠ 0 ∧ IsModKernelScale L N D d (modKernelScale L N D d) :=

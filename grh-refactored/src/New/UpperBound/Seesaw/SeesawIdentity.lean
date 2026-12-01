@@ -84,8 +84,7 @@ lemma lowerChain_eq_of_lowerChainUpTo_eq (hM : D.m = M) {ϑ : D.TameChar}
   exact (toAlgForm _ D.isHCParam_paramY).eq_symm_apply.1 h_lift
 
 /-- The coefficient of the top restriction period, including the normalization of the Weyl
-inner product and the branching power of the CM generator.
-Rewritten from `New.Data.exists_integral_eq_mul_inner_restrictToFormY`. -/
+inner product and the branching power of the CM generator. -/
 noncomputable def topRestrictionCoefficient (hM : D.m = M) :
     ((WeylIndex (D.X M) D.columnCount → ℂ) →ₗ[ℂ] ℂ) → ℂ :=
   hM ▸ fun t ↦
@@ -102,8 +101,7 @@ identifies `Y_m` with the standard definite space on `D.InitIndex M`, the `n_m -
 `X_m` other than the last, and `inclX` is the resulting map of unitary groups. Suppose that at the
 image of `k` under `inclX` the value of `F` is the coefficient `t (ψ (diag (k, 1)))`. Then the
 integral of `F` times the conjugate of `x` over `[G_m]` is `C` times `⟨x, res ψ⟩`, where `res` is
-`restrictToFormY`.
-Rewritten from `New.Data.exists_integral_eq_mul_inner_restrictToFormY`. -/
+`restrictToFormY`. -/
 lemma integral_eq_mul_inner_restrictToFormY (hM : D.m = M)
     (t : (WeylIndex (D.X M) D.columnCount → ℂ) →ₗ[ℂ] ℂ) :
     ∀ (x : D.FormY M) {ψ : D.FormX M} {F : New.G D.E (D.signsY M) → ℂ}
@@ -446,8 +444,8 @@ lemma stageCutoffs_exist (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) :
     · simpa only [update_self] using hb
     · simpa only [update_of_ne hn] using hβ i (by omega)
 
-/-- Iterate the archimedean integrals of the outer variables, using one supplied cutoff per stage.
-Rewritten from `exists_integral_mul_lowerChainUpTo_eq_cutSum`. -/
+/-- Iterate the archimedean integrals of the outer variables, using one supplied cutoff per
+stage. -/
 noncomputable def lowerChainCutScale (β : ∀ i, New.G D.E (D.signsY i) → ENNReal)
     (g : GInf D.E (D.signsY 0)) :
     (k : ℕ) → k ≤ 2 * D.ϱ + 1 → ((∀ i, GInf D.E (D.signsY i)) → ℂ) → ℂ
@@ -467,7 +465,7 @@ integral of `z` times the function on `U(Y_{k+1})` left by `k + 1` steps of unfo
 where `m = 2 ϱ + 2`. Then the pairing of `z` with the image of the Poincaré series
 `D.poincareAt g t φ` under the first `k + 1` lifts is `c` times `cutSum`: the sum of `S` over
 `Ω_0 × ⋯ × Ω_k`, where `Ω_j = cutPoints ϑ j`, each term divided by the multiplicities
-`cutMultiplicity` of its classes. Rewritten from `exists_integral_mul_lowerChainUpTo_eq_cutSum`. -/
+`cutMultiplicity` of its classes. -/
 lemma lowerChainCutScale_spec
     (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ)
     (g : GInf D.E (D.signsY 0)) (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) {X : Type} [Fintype X]
@@ -596,8 +594,7 @@ lemma isInvariant_seesawDatum (ϑ : D.TameChar) : (seesawDatum ϑ).IsInvariant �
     exact DoubleLiftData.finEval_arrowProduct_equivariant _ _
       (DoubleLiftData.evaluationPoint_isAdapted _ _ _ _ _ _) _ _ (map_one _) _ _
 
-/-- Integrate the supplied top coefficients against the supplied cutoffs.
-Rewritten from `New.Data.exists_lowerChainUpTo_poincareAt_eq`. -/
+/-- Integrate the supplied top coefficients against the supplied cutoffs. -/
 noncomputable def lowerChainPoincareScale (β : ∀ i, New.G D.E (D.signsY i) → ENNReal)
     (g : GInf D.E (D.signsY 0))
     (l : (∀ i, GInf D.E (D.signsY i)) →
@@ -664,7 +661,7 @@ a tuple of finite adelic matrices, one for each lift, and `D.gluedVacuum x` is t
 integral vacuum data translated by `x`. Then `φ_ξ` is a finite sum `∑ r x • C • D.gluedVacuum x`,
 with coefficients `r x`, over `x` in `admissibleTranslations q`. Each `B ^ (2 m) * r x` is integral
 at the primes not dividing `q`. If `ϑ.Q = ∅`, then `∑ ‖σ (r x)‖ ≤ B ^ (2 ϱ + 2)` for every
-automorphism `σ` of `ℂ`. Rewritten from `exists_isAdmissibleCombination_seesawDatum`. -/
+automorphism `σ` of `ℂ`. -/
 lemma gluedVacuumScale_seesawDatum_spec (D : Data P) :
     let C := D.gluedVacuumScale
     ∀ ϑ : D.TameChar,
@@ -689,13 +686,11 @@ lemma gluedVacuumScale_seesawDatum_spec (D : Data P) :
 end Unfolding
 
 /-- Normalize the chain datum by the integrated coefficient, the vacuum scale, and its
-common denominator.
-Rewritten from `New.Data.seesaw_identity`. -/
+common denominator. -/
 noncomputable def seesawDatumNormalization {P : Parameters} (D : Data P) (c₀ : ℂ) : ℂˣ :=
   normUnit (c₀ * D.gluedVacuumScale / (D.residueMatrixCount ^ (2 * D.m) : ℕ))
 
-/-- The seesaw identity with a supplied coefficient for the lower chain.
-Rewritten from `New.Data.seesaw_identity`. -/
+/-- The seesaw identity with a supplied coefficient for the lower chain. -/
 theorem seesaw_identity_atCutScale {P : Parameters} {D : Data P}
     (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (g : GInf D.E (D.signsY 0))
     (c₀ : ℂ)
@@ -752,8 +747,7 @@ for each lift of the upper chain; its glued tensor is the sum of `Ψ x` times th
 translated by `x`, and `compositeLift ϑ Ψ` is the upper chain from `X_0` to `X_m` with this tensor
 as data, restricted to `Y_m`. That `Ψ` is a chain datum (`IsChainDatum`) means that its support is
 admissible and supported at the level, its values are integral away from the modulus of `ϑ` and
-bounded if this is empty, and its glued tensor is invariant under the levels of the `X_j`.
-Rewritten using the restriction of translations to the primes dividing the modulus. -/
+bounded if this is empty, and its glued tensor is invariant under the levels of the `X_j`. -/
 theorem seesaw_identity {P : Parameters} {D : Data P}
     (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (g : GInf D.E (D.signsY 0)) :
     ∃ c : ℂˣ, ∀ ϑ : D.Twist, ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ ∧

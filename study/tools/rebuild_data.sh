@@ -45,7 +45,7 @@ fi
 
 A1=New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination
 A2=New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize
-A4=New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff
+A4=New.Data.sharpnessVacuumScale_spec
 UP=New.Data.span_short_integralRamified_eq_top,New.Data.indexLe_normalizedPoincare,New.Data.enough_forms
 LO=New.Data.integral_forms_long
 

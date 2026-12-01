@@ -448,19 +448,18 @@ lemma coe_algFormCentralRep_apply {J : Subgroup (Gf E n)} {χ : J →* ℂ} (z :
     (algFormCentralRep z φ).val = algFormRep κ e (scalarFin n z) φ.val :=
   rfl
 
-/-- Sum of the first `r` geometric sums in the operator.
-Rewritten from `sum_pow_apply_eq_zero_iff_exists_eq_sub`. -/
+/-- Sum of the first `r` geometric sums in the operator. -/
 noncomputable def orbitPartialSums {V : Type*} [AddCommGroup V] [Module ℂ V]
     (T : Module.End ℂ V) (r : ℕ) : Module.End ℂ V :=
   ∑ i ∈ range r, ∑ k ∈ range i, T ^ k
 
-/-- A primitive for the cyclic difference `1 - T` on mean-zero vectors.
-Rewritten from `sum_pow_apply_eq_zero_iff_exists_eq_sub`. -/
+/-- A primitive for the cyclic difference `1 - T` on mean-zero vectors. -/
 noncomputable def orbitPrimitive {V : Type*} [AddCommGroup V] [Module ℂ V]
     (T : Module.End ℂ V) (r : ℕ) (φ : V) : V := (r : ℂ)⁻¹ • orbitPartialSums T r φ
 
 /-- Let `T` be an endomorphism of a complex vector space with `T ^ r = 1`, where `r ≠ 0`. The
-vectors `T ^ i φ`, `0 ≤ i < r`, have sum `0` if and only if `φ = ψ - T ψ` for the explicit primitive `ψ`. Rewritten from `sum_pow_apply_eq_zero_iff_exists_eq_sub`. -/
+vectors `T ^ i φ`, `0 ≤ i < r`, have sum `0` if and only if `φ = ψ - T ψ` for the explicit
+primitive `ψ`. -/
 lemma orbitPrimitive_spec {V : Type*} [AddCommGroup V] [Module ℂ V]
     {T : Module.End ℂ V} {r : ℕ} (hr : (r : ℂ) ≠ 0) (hT : T ^ r = 1) (φ : V) :
     ∑ i ∈ range r, (T ^ i) φ = 0 ↔ φ = orbitPrimitive T r φ - T (orbitPrimitive T r φ) := by
@@ -619,9 +618,9 @@ off `w` and its conjugate. -/
 def IsScalingAt {P : Parameters} (D : Data P) (w : D.piNPlaces) (z : unitary (𝔸f D.E)) : Prop :=
   z.val ∈ Ô D.E ∧ ∀ u : FinPlace D.E, u ≠ w.val → star u ≠ w.val → z.val u = 1
 
-/-- The scaling at a split prime, together with its valuation law. Rewritten to lift the least
-positive residue of full multiplicative order as a rational integer and divide its idele by
-its conjugate. -/
+/-- The scaling `z` at a split prime `w` with `v (z.val w ^ i - 1) < 1 ↔ D.N - 1 ∣ i`.
+It is formed by lifting the least positive residue of full multiplicative order to a rational
+integer and dividing the resulting idele by its conjugate. -/
 def scalingGeneratorWithSpec {P : Parameters} (D : Data P) (w : D.piNPlaces) :
     {z : unitary (𝔸f D.E) // D.IsScalingAt w z ∧
       ∀ i : ℕ, v (z.val w ^ i - 1) < 1 ↔ D.N - 1 ∣ i} := by
@@ -667,7 +666,7 @@ def scalingGeneratorWithSpec {P : Parameters} (D : Data P) (w : D.piNPlaces) :
 
 /-- A chosen scaling `z_w` at a prime `w` dividing `π`: it is integral, it is `1` off `w` and its
 conjugate, and its component at `w` has order `N - 1` modulo `w`, so it reduces to a generator of
-the units of the residue field. Rewritten using the least generator. -/
+the units of the residue field. -/
 def scalingGenerator {P : Parameters} (D : Data P) (w : D.piNPlaces) : unitary (𝔸f D.E) :=
   (D.scalingGeneratorWithSpec w).val
 
@@ -677,8 +676,7 @@ lemma isScalingAt_scalingGenerator {P : Parameters} (D : Data P) (w : D.piNPlace
   (D.scalingGeneratorWithSpec w).property.1
 
 /-- The `i`-th power of the component at `w` of the chosen scaling `z_w = D.scalingGenerator w` is
-congruent to `1` modulo `w` if and only if `N - 1` divides `i`. Rewritten using the order
-of the least generator. -/
+congruent to `1` modulo `w` if and only if `N - 1` divides `i`. -/
 lemma valuation_scalingGenerator_pow_sub_one_lt_one_iff {P : Parameters} (D : Data P)
     (w : D.piNPlaces) (i : ℕ) :
     v ((D.scalingGenerator w).val w ^ i - 1) < 1 ↔ D.N - 1 ∣ i :=
@@ -798,8 +796,7 @@ lemma ramifiedSourceForm_eq_range {P : Parameters} (D : Data P) :
   iInf_ker_sum_pow_eq_range D.centralRep D.scalingGenerator D.cast_N_sub_one_ne_zero
     D.centralRep_scalingGenerator_pow_eq_one
 
-/-- Cyclic primitive of a form at the chosen scaling generator.
-Rewritten from `exists_eq_sub_scalingGenerator`. -/
+/-- Cyclic primitive of a form at the chosen scaling generator. -/
 noncomputable def scalingPrimitive {P : Parameters} (D : Data P) {j : ℕ} (w : D.piNPlaces)
     (φ : D.LevelFormX j) :
     D.LevelFormX j :=
@@ -813,7 +810,7 @@ at each infinite place `τ` has `D.columnCount τ h` columns of height `h` and l
 finite idele `z_w = D.scalingGenerator w` is `1` off `w` and its conjugate, has order `N - 1` modulo
 `w`, and acts through its scalar matrix (`scalarFin`). The translates of `φ` by `z_w ^ i`,
 `0 ≤ i < N - 1`, have sum `0` if and only if `φ = ψ - z_w ψ` for a form `ψ` of the same weight and
-level. Rewritten from `sum_scalingGenerator_pow_eq_zero_iff_exists_eq_sub`. -/
+level. -/
 theorem scalingPrimitive_iff {P : Parameters} (D : Data P) {j : ℕ}
     (w : D.piNPlaces) (φ : D.LevelFormX j) :
     ∑ i ∈ range (D.N - 1), algFormRep D.columnCount (D.lastEntry j)
@@ -833,7 +830,7 @@ The source forms `D.SourceForm` are the algebraic forms on the unitary group of 
 of `X_0`, fixed by the level `D.levelX 0`. For a prime `u` dividing `π` the chosen scaling
 `z_u = D.scalingGenerator u` acts on them by right translation by its scalar matrix. Let `φ` be a
 ramified source form: for each `u` its translates by `z_u ^ i`, `0 ≤ i < N - 1`, have sum `0`. Then
-for each prime `w` dividing `π` there is a source form `ψ` with `φ = ψ - z_w ψ`. Rewritten from `exists_eq_sub_scalingGenerator`. -/
+for each prime `w` dividing `π` there is a source form `ψ` with `φ = ψ - z_w ψ`. -/
 lemma scalingPrimitive_spec {P : Parameters} (D : Data P) (w : D.piNPlaces)
     {φ : D.SourceForm} (hφ : φ ∈ D.RamifiedSourceForm) :
     φ.val = (D.scalingPrimitive w φ).val - algFormRep D.columnCount (D.lastEntry 0)
@@ -853,7 +850,7 @@ lemma sum_height_mul_columnCount_le {P : Parameters} (D : Data P) (τ : D.Φ) :
   -- The rank is `k`, and below height `k` only columns of height `1` occur, at most `a` of them.
   have h_zero (h : ℕ) (h_lt : h ∈ range D.k) (h_ne : h ≠ 1) : h * D.columnCount τ h = 0 := by
     grind [columnCount]
-  rw [card_X, n, zero_mul, add_zero, sum_eq_ite 1 h_zero]
+  rw [card_X, Data.n_apply_zero, sum_eq_ite 1 h_zero]
   grind [columnCount]
 
 /-- If a level `K` contains the scalar matrix of the chosen scaling `z_w = D.scalingGenerator w`,
@@ -1027,11 +1024,11 @@ lemma span_isShort_eq_top {P : Parameters} (D : Data P) :
   -- `D.q₁ * P.d`, which lies in the different of `E`; `D.errorUnit` bounds its logarithm.
   have h_const : (shortBasisConst D.E (D.X 0) (D.q₁ * P.d) : ℝ) =
       6 * (D.q₁ * P.d) * (D.f * D.k) ^ 2 := by
-    simp [n]
+    simp
   have h_bound : 4 ^ D.f * (6 * (D.q₁ * P.d) * (D.f * D.k) ^ 2 : ℝ) ^
       (6 * (D.k * D.f + D.f * D.a)) ≤ D.errorUnit.exp :=
     Real.le_exp_of_log_le D.le_of_hasLogBound
-  have h_rank : Fintype.card (D.X 0) = D.k := by rw [card_X, n, zero_mul, add_zero]
+  have h_rank : Fintype.card (D.X 0) = D.k := by rw [card_X, Data.n_apply_zero]
   refine New.span_isShort_eq_top D.classAut_levelX_zero_eq_bot P.conductor_mem_differentIdeal
     (Nat.add_le_add_left h_boxes _) ?_
   rw [le_div_iff₀' (by positivity), h_const, h_rank]

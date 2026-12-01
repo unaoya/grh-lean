@@ -8,7 +8,7 @@
 <h2 id="sec:laterwords"><span class="secno" data-lv="1">1.13</span> あとの章で使う言葉：高さ、値が短い保型形式</h2>
 <p><span class="anchor"></span></p>
 <p>四つの定理の主張には現れないが、その証明（下界の章、上界の章）で使う言葉を、二つ定義しておく。ひねり付きの格子、余体積、指数は <a class="ref" href="sec-ubprep.html#sec:ubprep">1.5</a> にある。</p>
-<h3 id="zztok1038zz-高さ"><span class="secno" data-lv="2">1.13.1</span> 高さ</h3>
+<h3 id="zztok1035zz-高さ"><span class="secno" data-lv="2">1.13.1</span> 高さ</h3>
 <p><span class="anchor" id="sec:height"></span></p>
 <p>下界の章（<a class="ref" href="ch-lower.html#ch:lower">12</a> 章）の評価は、どれも<strong>高さ</strong>の言葉で述べる。ここで定義しておく。「<span class="math inline">\(\iota\)</span> で整」「<span class="math inline">\(\iota\)</span> で割り切れる」は、付値 <span class="math inline">\(v_\iota\)</span>（定義 <a class="ref" href="sec-ubprep.html#goal:def:primeiso">1.7</a>）についての話である。</p>
 <div class="env def" data-num="1.53" id="def:height"><p class="env-head"><span class="env-name">定義 1.53</span><span class="env-title">（高さ）</span></p>
@@ -34,18 +34,18 @@
 </div>
 <p>主張を読んだ。証明は、<span class="math inline">\(\mathbb{Q}\)</span> の積公式（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Lattices/Heights.lean#L55"><code>log_product_formula</code></a>）を、族 <span class="math inline">\(1 = z^{-1}\cdot z\)</span> に使うものである（注釈による）。</p>
 <p><strong>解釈</strong>（推測を含む）：素数ごとの局所的な整の構造と、各共役でのエルミート計量を並べたもので、数の整数環の上の、計量付きの格子にあたる。<strong>文献</strong>（Lean の注釈による）：関連する文献に Gaudron（2006、アデール的ベクトル束の傾き）、Bombieri–Gubler（2006、高さの第 1 章）が挙げられている。Lean での場所は New（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Lattices/Heights.lean"><span class="src">New/Reduction/Lattices/Heights.lean</span></a>）。</p>
-<h3 id="zztok1053zz-値が短い保型形式"><span class="secno" data-lv="2">1.13.2</span> 値が短い保型形式</h3>
+<h3 id="zztok1050zz-値が短い保型形式"><span class="secno" data-lv="2">1.13.2</span> 値が短い保型形式</h3>
 <p>Lean には「短い」にあたるものが二つあり、別の物である。四つの定理の主張に出るのは「短い源の保型形式」（定義 <a class="ref" href="sec-ubprep.html#goal:def:short">1.15</a>）で、もう一つが次のものである。</p>
 <div class="env def" data-num="1.55" id="goal:def:Bshort"><p class="env-head"><span class="env-name">定義 1.55</span><span class="env-title">（値が <span class="math inline">\(B\)</span>-短い保型形式）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ShortColumns.lean#L157"><code>IsShort</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ShortColumns.lean#L157"><span class="src">New/UpperBound/Size/ShortColumns.lean:157</span></a></p>
 <p><span class="math inline">\(B \in \mathbb{R}\)</span> とする。標準の定値空間の上の代数的保型形式 <span class="math inline">\(\varphi\)</span> が<strong>値が <span class="math inline">\(B\)</span>-短い</strong>とは、次の二つが成り立つこと（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ShortColumns.lean#L157"><code>IsShort</code></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ShortColumns.lean#L159"><span class="src">New/UpperBound/Size/ShortColumns.lean:159</span></a>）。</p>
 <ol class="ol-arabicparen">
-<li><p>すべての素数 <span class="math inline">\(p\)</span> と <span class="math inline">\(p\)</span> 進の素点 <span class="math inline">\(\mathbb{C} \to \mathbb{C}_p\)</span> で整（値の <span class="math inline">\(p\)</span> 進の大きさ <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean#L174"><code>GaugeLe</code></a> が <span class="math inline">\(1\)</span> 以下）。</p></li>
+<li><p>すべての素数 <span class="math inline">\(p\)</span> と <span class="math inline">\(p\)</span> 進の素点 <span class="math inline">\(\mathbb{C} \to \mathbb{C}_p\)</span> で整（値の <span class="math inline">\(p\)</span> 進の大きさ <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean#L175"><code>GaugeLe</code></a> が <span class="math inline">\(1\)</span> 以下）。</p></li>
 <li><p>すべての <span class="math inline">\(\sigma \in \mathrm{Aut}\,\mathbb{C}\)</span> と <span class="math inline">\(g \in G_f\)</span> で、<span class="math inline">\(\mathrm{weylNormSq}(\sigma\varphi(g)) \le B\)</span>。</p></li>
 </ol>
 </div>
 <p>これは、<span class="math inline">\(\varphi\)</span> そのものの値についての条件である。短い源の保型形式（定義 <a class="ref" href="sec-ubprep.html#goal:def:short">1.15</a>）のほうは、<span class="math inline">\(\varphi\)</span> の像の、反復持ち上げのノルムについての条件だった。</p>
-<p><strong>二つの関係</strong>（定理 A(a) の証明の本文を読んだ）：<span class="math inline">\(\mathcal{A}_X^{\mathrm{ram}}\)</span> は、値が <span class="math inline">\(\exp(fa(\log b)^3)\)</span>-短い元で張られ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ShortColumns.lean#L1040"><code>span_isShort_ramifiedSourceForm_eq_top</code></a>）、値が <span class="math inline">\(\exp(fa(\log b)^3)\)</span>-短い元は、短い源の保型形式である（シーソー恒等式と合成持ち上げの大きさの評価を通す）。定理 A(a) は、この二つを合わせたものである。</p>
+<p><strong>二つの関係</strong>（定理 A(a) の証明の本文を読んだ）：<span class="math inline">\(\mathcal{A}_X^{\mathrm{ram}}\)</span> は、値が <span class="math inline">\(\exp(fa(\log b)^3)\)</span>-短い元で張られ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ShortColumns.lean#L1037"><code>span_isShort_ramifiedSourceForm_eq_top</code></a>）、値が <span class="math inline">\(\exp(fa(\log b)^3)\)</span>-短い元は、短い源の保型形式である（シーソー恒等式と合成持ち上げの大きさの評価を通す）。定理 A(a) は、この二つを合わせたものである。</p>
 
 <div class="pager"><span><a href="sec-rem.html">← 1.12 誤差項 rem はどこから来るか</a></span><span><a href="s-1-14.html">1.14 章の案内 →</a></span></div></main></div></body></html>

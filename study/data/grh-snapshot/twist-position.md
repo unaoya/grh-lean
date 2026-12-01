@@ -44,7 +44,7 @@
 | `TameChar.Q` | Foundation.Fields.LevelAndTwists:268 | def | 187 |  |
 | `TameChar.normQ` | Foundation.Fields.LevelAndTwists:280 | def | 159 | The product of the norms of the places in the finite set Q of the tame character ϑ. |
 | `gridModulus` | Determinant.Chain.PathData:68 | def | 153 | The modulus `ϖ^{natB} Q` of the twist `ϑ`: the product of the chosen places to the power `D.natB`, times the product of the places of `ϑ`. |
-| `descentPair` | UpperBound.Objects.Rows:377 | def | 149 | The j-th descent pair (`New.DescentPair`) for ϑ: W = W_j of rank r, V = I_{r+t}, the character μ_j⁰ϑ of weight −w_j, and the places `New.Data.levelPlaces`. |
+| `descentPair` | UpperBound.Objects.Rows:369 | def | 149 | The j-th descent pair (`New.DescentPair`) for ϑ: W = W_j of rank r, V = I_{r+t}, the character μ_j⁰ϑ of weight −w_j, and the places `New.Data.levelPlaces`. |
 | `levelPlaces` | UpperBound.Objects.Rows:92 | def | 147 | The system of places (`New.LevelPlaces`) formed by the chosen places above p₀, p₁ and the places of the modulus Q of ϑ. |
 | `MFoldTwist.toTwist` | Foundation.Fields.LevelAndTwists:376 | def | 140 |  |
 | `TameChar.toAutChar` | Foundation.Fields.LevelAndTwists:266 | def | 108 |  |
@@ -55,10 +55,10 @@
 | `instOneMFoldTwist` | Foundation.Fields.LevelAndTwists:384 | def | 81 | The trivial twist is an m-fold twist, since its set Q is empty. |
 | `TameChar.one` | Foundation.Fields.LevelAndTwists:304 | def | 76 | The trivial character, as a tame character with empty set Q and trivial tame part. |
 | `triangleModulus` | Determinant.Chain.PathData:94 | def | 61 | The modulus at the nodes `(0, b)` of grid `z` (the triangle of that grid), used for the transposed lifts `New.Data.pointTransposedLift` between them: `𝔪₀ = ϖ Q`, with `Q` the product of the places of `ϑ`, if `z` is false, and `𝔟 = ϖ ^ D.nat |
-| `levelY` | UpperBound.Objects.Rows:432 | def | 58 | The subgroup of the lattice stabiliser K₀ for Y_j of elements reducing to 1 at every level place: the chosen places and the places of the modulus Q of ϑ. |
+| `levelY` | UpperBound.Objects.Rows:424 | def | 58 | The subgroup of the lattice stabiliser K₀ for Y_j of elements reducing to 1 at every level place: the chosen places and the places of the modulus Q of ϑ. |
 | `TameChar.pow` | Foundation.Fields.LevelAndTwists:363 | def | 57 | For a tame character ϑ and a natural number n, the tame character ϑⁿ, with the same set Q and tame part `ϑ.tamePart ^ n`. |
 | `gridChar` | Determinant.Chain.PathData:180 | def | 55 | The character of U(1)(𝔸) of an edge of index `l` at an end of index type `n`. |
-| `liftKernel` | UpperBound.Objects.Columns:879 | def | 55 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
+| `liftKernel` | UpperBound.Objects.Columns:877 | def | 55 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
 | `liftTamePart` | Foundation.Fields.LevelAndTwists:338 | def | 54 | The family of residue field characters ω_w^j ψ_w, with ω = `D.chiMLocal` and ψ = `ϑ.tamePart`; it is the tame part of μ_j⁰ϑ. |
 | `chainChar` | Foundation.Fields.LevelAndTwists:380 | def | 54 | For a tame character ϑ and a natural number j, the character μ_j⁰ϑ^j of U(1)(𝔸), used for lift j of a chain. |
 | `Selmer.IsLiftSetting` | Congruences.GaloisRepresentations.SelmerHypotheses:638 | inductive | 51 | The descent pair `O` with the labels `c` is a lift setting for the twist `ϑ`. |
@@ -80,7 +80,7 @@
 | `OneLift.ComparisonOperator` | 404 | 143 | 35 |
 | `UpperBound.Seesaw` | 487 | 88 | 18 |
 | `UpperBound.Divisibility` | 327 | 71 | 22 |
-| `UpperBound.Objects` | 259 | 58 | 22 |
+| `UpperBound.Objects` | 258 | 58 | 22 |
 | `OneLift.HeckeValues` | 177 | 48 | 27 |
 | `Congruences.GaloisRepresentations` | 199 | 46 | 23 |
 | `Determinant.Twist` | 42 | 35 | 83 |
@@ -95,7 +95,7 @@
 | `Determinant.Multiplicities` | 76 | 13 | 17 |
 | `Congruences.FitTwistsExist` | 20 | 9 | 45 |
 | `UpperBound.Size` | 127 | 4 | 3 |
-| `Reduction.Data` | 367 | 0 | 0 |
+| `Reduction.Data` | 369 | 0 | 0 |
 | `Spanning.Frames` | 639 | 0 | 0 |
 | `Derivatives.Divisibility` | 86 | 0 | 0 |
 | `Derivatives.Vacuum` | 243 | 0 | 0 |
@@ -103,7 +103,7 @@
 | `UpperBound.ElementaryDivisors` | 558 | 0 | 0 |
 | `Spanning.RemainingTerms` | 669 | 0 | 0 |
 | `Spanning.MainTerm` | 318 | 0 | 0 |
-| `Derivatives.Sharpness` | 213 | 0 | 0 |
+| `Derivatives.Sharpness` | 212 | 0 | 0 |
 | `Determinant.Exchange` | 380 | 0 | 0 |
 | `Reduction.Lattices` | 84 | 0 | 0 |
 | `Foundation.Objects` | 441 | 0 | 0 |
@@ -141,5 +141,5 @@
 | ② 大きさ ＝ L 値 | `exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize` |  |  | ○ | 16 |
 | ⓪ 正規形（多変数） | `hasNormalForm_atRoot` |  |  |  | 0 |
 | ③ 付値の下界 | `norm_jet_minorProd_jetSeries_le` |  |  |  | 0 |
-| ④ 鋭さ | `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` |  |  |  | 0 |
+| ④ 鋭さ | `sharpnessVacuumScale_spec` |  |  |  | 0 |
 

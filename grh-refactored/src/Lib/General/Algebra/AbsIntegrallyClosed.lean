@@ -104,7 +104,8 @@ lemma powerRootPolynomial_spec (n : ℕ) (a x : A) :
   simp [Polynomial.IsRoot, powerRootPolynomial, sub_eq_zero]
 
 /-- In an absolutely integrally closed ring, every element has an `n`-th root for `n ≠ 0`.
-HANDOFF: use `powerRootPolynomial_spec` when a root is supplied. -/
+For a supplied root, `powerRootPolynomial_spec` relates the power equation to the mapped
+polynomial. -/
 lemma exists_pow_eq [hA : IsAbsIntegrallyClosed A] (n : ℕ) [hn : NeZero n] (a : A) :
     ∃ x : A, x ^ n = a := by
   by_cases ha : a = 0
@@ -200,7 +201,7 @@ lemma exists_orderedMonicFactors [hA : IsAbsIntegrallyClosed A] {P : A[X]} (hP :
 /-- Let `A` be absolutely integrally closed, `f : A →+* B` a ring map to a domain, and `P` a monic
 polynomial over `A`. Every root `x` in `B` of the image of `P` is `f a` for some root `a` of `P`
 in `A`.
-HANDOFF: use `firstMatchingRoot` with a supplied ordered factorization. -/
+A supplied ordered factorization yields a matching root through `firstMatchingRoot`. -/
 lemma exists_root_map_eq [hA : IsAbsIntegrallyClosed A] {f : A →+* B} [IsDomain B] {x : B}
     {P : A[X]} (hP : Monic P) (hx : P.eval₂ f x = 0) : ∃ a : A, P.IsRoot a ∧ f a = x := by
   obtain ⟨_, roots, h_factors⟩ := exists_orderedMonicFactors hP

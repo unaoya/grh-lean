@@ -61,9 +61,7 @@ open Real NeZero Space CMLattice Finset Submodule MvPowerSeries Fintype Set Nota
 the translate of its sigma function by a point of order two, normalised to `θ 0 = 1`. The twisted
 translate `twistedTranslate 1 u θ`, of degree one, is `z ↦ exp (-π (z ū + |u|² / 2) / A) θ (z + u)`,
 with `A` the area of the lattice. For the torsion points `u = x Ω₀`, `x ∈ K`, the conjugates over
-`K` of its values at `z = 0` are bounded.
-Rewritten from `New.Parameters.exists_norm_gal_torsion_value_le` and
-`New.CMLattice.exists_finAdele_taylorVia_twistedTranslate_theta`. -/
+`K` of its values at `z = 0` are bounded. -/
 lemma norm_gal_torsion_value_le (P : Parameters) (σ : Gal(ℂ/K P)) (x : K P) :
     ‖σ (P.cmCurve.twistedTranslate 1 (x * P.cmPeriod) P.cmCurve.θ 0)‖ ≤
       normTwistedThetaBound P.d := by
@@ -79,14 +77,12 @@ lemma norm_gal_torsion_value_le (P : Parameters) (σ : Gal(ℂ/K P)) (x : K P) :
   exact normTwistedThetaBound_spec _ _
 
 open scoped Classical in
-/-- Search the supplied order for the first nonzero Fourier coefficient.
-Rewritten from `New.Parameters.exists_smul_vac_eq_sum`. -/
+/-- Search the supplied order for the first nonzero Fourier coefficient. -/
 noncomputable def firstNonzeroFourierIndex {Y : Type} [Fintype Y]
     (order : Fin (card Y) ≃ Y) (c : Y → ℂ) : Option Y :=
   (List.ofFn order).find? fun i ↦ decide (c i ≠ 0)
 
-/-- Expand the vacuum with representatives already used for the theta product.
-Rewritten from `New.Parameters.exists_smul_vac_eq_sum`. -/
+/-- Expand the vacuum with representatives already used for the theta product. -/
 lemma exists_smul_vac_eq_sum_of_fourierRepresentatives {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n]
     [DecidableEq n] {ε : n → ℤˣ} {V : Space E n ε} [V.IsStd] {δ : E} {N : ℕ}
     (hδ : ↑δ ∈ Ô E) (hN_ne : N ≠ 0) (hN : δ * star δ = N) {F : 𝒮 V}
@@ -202,8 +198,7 @@ lemma IsThetaProduct.theta_eq_one [DecidableEq n] {V : Space (P.E s) n ε} {C : 
     {Ω : ℂˣ} {e : ℕ+} {F : 𝒮 V} (hF : IsThetaProduct V C Ω e F) : V.θ F = 1 := by
   simpa [zetaCoordThetaTranslate, zetaCoord] using hF.theta_translate 0
 
-/-- Use the given period representatives when constructing the theta product.
-Rewritten from `New.Parameters.exists_isThetaProduct`. -/
+/-- Use the given period representatives when constructing the theta product. -/
 lemma exists_isThetaProduct_of_fourierRepresentatives [DecidableEq n] (V : Space (P.E s) n ε) [V.IsStd] {C : CMLattice P.d}
     {Ω : ℂˣ} {e : ℕ+} (he : Ω.val * e ∈ C.Λ) (h_area : C.area = ‖Ω.val‖ ^ 2 * √P.d / 2)
     {Y Γ : Type} [Fintype Y] [Fintype Γ] {points : Y → n → P.E s} {periods : Γ → n → P.E s}
@@ -270,8 +265,7 @@ lemma IsThetaProduct.exists_smul_vacElem_eq_sum [DecidableEq n] {V : Space (P.E 
     (ne (P.q₁ s ^ 2)) (by simp [sq]) hF.isThetaFunction hF.theta_eq_one
 
 /-- The rank-one normalization and the conjugation argument can use the same period
-representatives for the CM theta product and its vacuum expansion.
-Rewritten from `New.Parameters.IsThetaProduct.exists_smul_vacElem_eq_sum`. -/
+representatives for the CM theta product and its vacuum expansion. -/
 private lemma exists_isThetaProduct_cmCurve_and_vacuumExpansion [DecidableEq n]
     (V : Space (P.E s) n ε) [V.IsStd] :
     ∃ F : 𝒮 V, IsThetaProduct V P.cmCurve P.cmPeriod 1 F ∧
@@ -314,12 +308,10 @@ The rewritten vacuum bound uses this fixed real number. -/
 def torsionValueBound (P : Parameters) : ℝ :=
   ⨆ (σ : Gal(ℂ/K P)) (x : K P), ‖σ (P.cmCurve.twistedTranslate 1 (x * P.cmPeriod) P.cmCurve.θ 0)‖
 
-/-- The constant in the integral vacuum estimate. Rewritten as the ceiling of the
-torsion-value supremum plus two. -/
+/-- The constant `⌈P.torsionValueBound⌉₊ + 2` in the integral vacuum estimate. -/
 def vacuumBoundConst (P : Parameters) : ℕ := ⌈P.torsionValueBound⌉₊ + 2
 
-/-- A supplied Fourier expansion proves integrality and the conjugate bound for its scale.
-Rewritten from `New.Parameters.vacuumBoundConst_spec`. -/
+/-- A supplied Fourier expansion proves integrality and the conjugate bound for its scale. -/
 lemma vacuumBounds_of_fourierExpansion (P : Parameters) (s : ℕ)
     {F : 𝒮 (stdSpace (P.E s) Unit)}
     (hF : IsThetaProduct (stdSpace (P.E s) Unit) P.cmCurve P.cmPeriod 1 F)
@@ -416,7 +408,7 @@ structure IsVacuumScale (P : Parameters) (s : ℕ) (c : ℂ) : Prop where
       Real.exp (P.vacuumBoundConst * P.q₁ s ^ 2)
 
 /-- The nonzero number by which the vacuum of rank one is multiplied to have integral values with
-bounded conjugates. Rewritten to select only the scale for the fixed supremum bound. -/
+bounded conjugates. -/
 def vacuumScale (P : Parameters) (s : ℕ) : ℂ :=
   (P.vacuumBoundConst_spec s).choose
 
@@ -491,23 +483,21 @@ lemma norm_gal_intVacuum_le {x : n → 𝔸f (P.E s)} (σ : Gal(ℂ/K P)) :
   exact (P.isVacuumScale_vacuumScale s).norm_gal_le σ _
 
 open NumberField InfinitePlace in
-/-- On the imaginary quadratic base either the embedding or its conjugate fixes every element.
-Rewritten from `exists_algEquiv_norm_eq`. -/
+/-- On the imaginary quadratic base either the embedding or its conjugate fixes every element. -/
 lemma conjugateRestriction_eq (P : Parameters) (σ : ℂ ≃+* ℂ)
     (h : RingHom.domRestrict (σ : ℂ →+* ℂ) P.K ≠ P.K.subtype) :
     ComplexEmbedding.conjugate (RingHom.domRestrict (σ : ℂ →+* ℂ) P.K) = P.K.subtype :=
   (mk_eq_iff.1 (Subsingleton.elim _ _)).resolve_left h
 
 open scoped Classical in
-/-- Correct an automorphism by complex conjugation on the target when needed.
-Rewritten from `exists_algEquiv_norm_eq`. -/
+/-- Correct an automorphism by complex conjugation on the target when needed. -/
 noncomputable def normPreservingAut (P : Parameters) (σ : ℂ ≃+* ℂ) : Gal(ℂ/P.K) :=
   if h : RingHom.domRestrict (σ : ℂ →+* ℂ) P.K = P.K.subtype then
     .ofRingEquiv (f := σ) (RingHom.congr_fun h)
   else .ofRingEquiv (f := σ.trans starRingAut) (RingHom.congr_fun (P.conjugateRestriction_eq σ h))
 
 /-- Every automorphism of `ℂ` has the same absolute values as some automorphism over the
-imaginary quadratic field `K`. Rewritten from `exists_algEquiv_norm_eq`. -/
+imaginary quadratic field `K`. -/
 lemma normPreservingAut_spec (P : Parameters) (σ : ℂ ≃+* ℂ) :
     ∀ z : ℂ, ‖σ z‖ = ‖P.normPreservingAut σ z‖ := by
   unfold normPreservingAut
@@ -706,8 +696,7 @@ lemma IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq {V : Space (P.E s) n 
 
 end FixedSpace
 
-/-- The conjugate jet scale at a supplied CM period.
-Rewritten from `New.Parameters.exists_isJetConjugate_translates`. -/
+/-- The conjugate jet scale at a supplied CM period. -/
 noncomputable def conjugateJetScale (P : Parameters) (s : ℕ) (σ : Gal(ℂ/K P)) (Ω : ℂˣ) : ℂ :=
   σ (P.periodFactor s) / Ω * P.areaScale
 

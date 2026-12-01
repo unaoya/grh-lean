@@ -805,7 +805,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 </section>
 
 <section id="e4proof"><h2>④ の証明の構造：鋭さ</h2>
-<p class="lead">④（付値 ≤ s_fin、鋭さ）の頂点の証明を部品に分けて測った {TAG['der']}。頂点は <code>exists_rpow_neg_localPrimeSumTotal_le_norm_coeff</code>（<code>Derivatives/Sharpness/BoundAttained.lean:371</code>）。</p>
+<p class="lead">④（付値 ≤ s_fin、鋭さ）の頂点の証明を部品に分けて測った {TAG['der']}。頂点は <code>sharpnessVacuumScale_spec</code>（<code>Derivatives/Sharpness/BoundAttained.lean:371</code>）。</p>
 <ul class="how">
 <li><b>主張</b>（grh）：重さ κ ≤ l ≤ κ + x<sup>42</sup> の次数 l について、共役がすべて exp(f m b / k) 以下の 0 でない数 t があって、すべての素数 p と ι<sub>p</sub> について、指標のデータ <code>indicatorDatum</code> のテイラー級数の次数 l のある係数 × 真空の尺度<sup>12</sup> × Π l! の付値が S_p + v(t) 以下（S_p = <code>localPrimeSumTotal</code>）。③ の「付値 ≥」に対する「付値 ≤」で、ある係数で下界が達成されることを言う。</li>
 <li><b>部品</b>：(1) <b>タイトなフレームの存在</b> <code>exists_isTightFrame</code>。(2) <b>曲線への帰着</b> <code>exists_le_norm_coeff_indicatorDatum</code>：テータ積 × 整な級数 の積の係数を、整な値のベクトル（フーリエ反転で真空の平行移動に展開）のテイラー係数に直す。(3) <b>一つの曲線での鋭さ</b> <code>leastValLE_twelve</code>（閉包の大部分、New 570）：素数が分解する場合・小さい場合・それ以外に分けて（<code>Sharpness/Cases</code>）、形式群（Lib <code>CM.FormalGroup</code>）で最小の付値を数える。(4) <b>t の共役の大きさ</b> <code>norm_map_mul_intVacuum_le</code>。</li>
@@ -1063,7 +1063,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 </section>
 
 <section id="nfto4"><h2>正規形から ④（付値 ≤ s_fin、鋭さ）へ</h2>
-<p class="lead">④（<code>exists_rpow_neg_localPrimeSumTotal_le_norm_coeff</code>）の証明の依存を、前の節と同じく、正規形にたどり着く議論とそれ以外の入力に分けた {TAG['der']}（<code>study/tools/nf_to_estimate.py</code>）。</p>
+<p class="lead">④（<code>sharpnessVacuumScale_spec</code>）の証明の依存を、前の節と同じく、正規形にたどり着く議論とそれ以外の入力に分けた {TAG['der']}（<code>study/tools/nf_to_estimate.py</code>）。</p>
 <div class="md">{md_block(c['nfto4_md'].split(chr(10), 2)[-1])}</div>
 </section>
 

@@ -45,16 +45,14 @@ noncomputable def New.integralDirectionQuotient {p : ℕ} [Fact p.Prime]
     (a b : valRingCp p) : valRingCp p :=
   if h : (a : ℂ_[p]) / b ∈ valRingCp p then ⟨_, h⟩ else 0
 
-/-- Eliminate the values of a single form, with the first largest pivot in row order.
-Rewritten from `New.exists_det_dvd_and_dvd_mulVec`. -/
+/-- Eliminate the values of a single form, with the first largest pivot in row order. -/
 noncomputable def New.directionRowOperation {p : ℕ} [Fact p.Prime] {m : ℕ}
     (a : Fin m → valRingCp p) (α : valRingCp p) : Matrix (Fin m) (Fin m) (valRingCp p) :=
   match (List.finRange m).argmax fun k ↦ ‖(a k : ℂ_[p])‖ with
   | none => 1
   | some k₀ => updateCol 1 k₀ fun k ↦ if k = k₀ then α else -integralDirectionQuotient (a k) (a k₀)
 
-/-- The row operation has determinant dividing the modulus and imposes divisibility on the form.
-Rewritten from `New.exists_det_dvd_and_dvd_mulVec`. -/
+/-- The row operation has determinant dividing the modulus and imposes divisibility on the form. -/
 lemma New.directionRowOperation_spec {p : ℕ} [Fact p.Prime] {m : ℕ} (a : Fin m → valRingCp p)
     (α : valRingCp p) :
     let u := directionRowOperation a α
@@ -106,15 +104,13 @@ lemma New.directionRowOperation_spec {p : ℕ} [Fact p.Prime] {m : ℕ} (a : Fin
     · simp [h_value, b]
     · simp [h_value, b, hk, hc k, mul_comm]
 
-/-- Impose the congruences on a supplied list of forms by composing the row operations.
-Rewritten from `New.exists_det_dvd_prod_and_dvd_mulVec`. -/
+/-- Impose the congruences on a supplied list of forms by composing the row operations. -/
 noncomputable def New.directionRowOperations {p : ℕ} [Fact p.Prime] {ι : Type*} {m : ℕ}
     (indices : List ι) (A : ι → Fin m → valRingCp p) (α : ι → valRingCp p) :
     Matrix (Fin m) (Fin m) (valRingCp p) :=
   indices.foldr (fun i g ↦ directionRowOperation (g *ᵥ A i) (α i) * g) 1
 
-/-- The composed operations impose every congruence on the list.
-Rewritten from `New.exists_det_dvd_prod_and_dvd_mulVec`. -/
+/-- The composed operations impose every congruence on the list. -/
 lemma New.directionRowOperations_spec {p : ℕ} [Fact p.Prime] {ι : Type*} {m : ℕ}
     (indices : List ι) (A : ι → Fin m → valRingCp p) (α : ι → valRingCp p) :
     let g := directionRowOperations indices A α
@@ -272,8 +268,7 @@ on its pairing with direction `0` at the other place, one on each entry, or both
 number of congruences on all columns with those at `σ` weighted by `1 / p ^ e`, equals
 `deductionTerm`. Each pair of heights `h` at `σ` and `h'` at `σ'` that is not exempt is covered
 (`Covers`): there are congruences on the entries of one of the two rows, or on the pairing of one of
-them and the other height is one.
-Rewritten from `exists_congruenceChoice_cost_eq_and_covers` to give the value explicitly. -/
+them and the other height is one. -/
 noncomputable def New.coveringCongruenceChoice {Φ : Type*} [DecidableEq Φ] (p : ℕ)
     (κ : Φ → ℕ → ℕ) (N : ℕ) (marked : Finset Φ) (σ σ' : Φ) (e : ℕ) : CongruenceChoice :=
   let oneCols (τ : Φ) : ℕ := ∑ h ∈ range N, if h = 1 ∧ τ ∉ marked then κ τ h else 0
@@ -286,7 +281,8 @@ noncomputable def New.coveringCongruenceChoice {Φ : Type*} [DecidableEq Φ] (p 
     partnerEntries h := decide (h ≠ 1 ∧ ¬neOneAtSource)
     partnerPairing h := decide (¬oneAtSource ∧ (h = 1 → σ' ∉ marked)) }
 
-/-- Specification of the expression from `exists_congruenceChoice_cost_eq_and_covers`. -/
+/-- The cost of `coveringCongruenceChoice` equals `deductionTerm`, and the chosen congruences
+cover every pair of heights that is not exempt. -/
 lemma New.coveringCongruenceChoice_spec {Φ : Type*} [DecidableEq Φ] (p : ℕ)
     (κ : Φ → ℕ → ℕ) (N : ℕ) (marked : Finset Φ) (σ σ' : Φ) (e : ℕ) :
     let c := New.coveringCongruenceChoice p κ N marked σ σ' e
@@ -427,8 +423,7 @@ noncomputable def New.directionCongruenceForm {p : ℕ} [Fact p.Prime] {Φ n : T
   | (e, σ, .partner, none) => fun k ↦ ∑ a : n, y σ a 0 ^ p ^ (e : ℕ) * y τ a k
   | (_, _, _, some l) => Pi.single l 1
 
-/-- The matrices of the new directions, given roots and an order of the congruences.
-Rewritten from `New.exists_newDirection_dvd`. -/
+/-- The matrices of the new directions, given roots and an order of the congruences. -/
 noncomputable def New.congruenceDirectionMatrices {p : ℕ} [Fact p.Prime] {Φ n : Type}
     [DecidableEq Φ] [Fintype n] (π : valRingCp p) (pr : ℕ → Φ → Φ) (S : Finset ℕ) (N : ℕ)
     (κ : Φ → ℕ → ℕ) (marked : Finset Φ) (y : Φ → n → ℕ → valRingCp p)
@@ -446,8 +441,7 @@ h, g τ h k k' * y τ a k'` have two properties. First, for `e ∈ S`, the pairi
 `∑ a, β a ^ p ^ e * β' a` of a new direction `β` of height `h` at `τ` with a new direction `β'` of
 height `h'` at the partner `pr e τ` is divisible by `π`, unless the pair of heights is exempt.
 Second, the determinants of the `g τ h`, one for each of the `κ τ h` columns of height `h < N`, have
-total valuation at most `v(π)` times the sum of `deductionTerm` over `e ∈ S` and places `τ`.
-Rewritten from `New.exists_newDirection_dvd`. -/
+total valuation at most `v(π)` times the sum of `deductionTerm` over `e ∈ S` and places `τ`. -/
 lemma New.exists_congruenceDirectionInputs {p : ℕ} [Fact p.Prime] {Φ n : Type} [Fintype Φ] [DecidableEq Φ]
     [Fintype n] {π : valRingCp p} (hπ : π ∣ p) (pr : ℕ → Φ → Φ) (S : Finset ℕ) (N : ℕ)
     (κ : Φ → ℕ → ℕ) (marked : Finset Φ) (y : Φ → n → ℕ → valRingCp p) :

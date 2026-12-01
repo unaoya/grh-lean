@@ -631,8 +631,7 @@ of `E ^ n`, ordered by length, with `|det z| * ∏ j, ‖y j‖ ^ (2 f) ≤ (2 f
 `‖ξ‖ = frameLength z ξ` is the Euclidean norm of `z⁻¹ ξ` at all infinite places together, `f` is
 the number of infinite places, `n` stands for `card n`, `rd` is the root discriminant and
 `|det z|` the adelic absolute value. Only the upper bound of the theorem is proved.
-
-HANDOFF: Use `successiveMinima_product_bound` with a family of successive minima. -/
+For supplied successive minima, `successiveMinima_product_bound` bounds their product. -/
 theorem minkowski_second_theorem (z : GL n (𝔸 E)) :
     ∃ y : Fin (Fintype.card n) → n → E,
       LinearIndependent E y ∧

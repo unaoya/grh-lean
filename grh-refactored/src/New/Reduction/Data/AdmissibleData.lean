@@ -72,8 +72,7 @@ def New.Parameters.logLevelMin (P : Parameters) (s m : ℕ) (κ : P.Φ s → ℕ
   m * ((∑ τ : P.Φ s, log (κ τ)) / Core.numInfPlaces (P.E s)) +
     (m - 1) * log (M * rootDiscr (P.E s) / (2 * Real.pi)) - 15 / 2 * logB
 
-/-- Predecessor of the base-`b` exponent of an exact positive power.
-Rewritten from `Data.exists_m_eq_two_pow` and `Data.exists_r_eq_three_pow`. -/
+/-- Predecessor of the base-`b` exponent of an exact positive power. -/
 def New.rankPowerIndex (b r : ℕ) : ℕ := (Nat.log b r).pred
 
 /-- The data for the parameters `P`: scales `x`, `x₁`, `b`, the number `m` of lifts, the rank `r`,
@@ -122,9 +121,9 @@ structure New.Data (P : Parameters) where
   m_mem : (m : ℝ) ∈ Icc (exp (logX / 2)) (2 * exp (logX / 2))
   /-- `r` lies in `[x⁵, 3 x⁵]`. -/
   r_mem : (r : ℝ) ∈ Icc (exp (5 * logX)) (3 * exp (5 * logX))
-  /-- `m` is a power of `2` with positive exponent, and `2 ^ s = m ^ 22`. Rewritten from `exists_m_eq_two_pow`. -/
+  /-- `m` is a power of `2` with positive exponent, and `2 ^ s = m ^ 22`. -/
   binaryPowerIndex_spec : m = 2 ^ (rankPowerIndex 2 m + 1) ∧ towerExp = (rankPowerIndex 2 m + 1) * 22
-  /-- `r` is a power of `3` with positive exponent. Rewritten from `exists_r_eq_three_pow`. -/
+  /-- `r` is a power of `3` with positive exponent. -/
   ternaryPowerIndex_spec : r = 3 ^ (rankPowerIndex 3 r + 1)
   /-- `s ≤ 32 log x`. -/
   towerExp_le : towerExp ≤ 32 * logX
@@ -231,6 +230,13 @@ abbrev placeOfInt (j : ℤ) : D.Φ := P.placeOfInt D.towerExp j
 
 /-- The ranks `n_j = k + j (t + 1)`. -/
 def n (j : ℕ) : ℕ := D.k + j * (D.t + 1)
+
+/-- The rank in stage zero is `k`. -/
+@[simp]
+lemma n_apply_zero : D.n 0 = D.k := by simp [n]
+
+/-- In stage `j` the rank is `k + j * (t + 1)`. -/
+lemma n_apply (j : ℕ) : D.n j = D.k + j * (D.t + 1) := rfl
 
 /-- The number `k + j - 1`. In the `j`-th step, `1 ≤ j ≤ m`, of the chain of theta lifts it is the
 number of plus signs of the diagonal hermitian space `W_j = New.Data.spaceW` of rank `r` over `E`,

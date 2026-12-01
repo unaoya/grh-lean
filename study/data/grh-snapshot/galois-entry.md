@@ -10,7 +10,7 @@
 | ③ 標準データの jet | `norm_jet_minorProd_jetSeries_le` | 67 | 120 | 0 | 0 | 76 |
 | ③ の勘定 | `norm_jet_minorProd_le_of_hasNormalForm` | 0 | 2 | 0 | 0 | 0 |
 | ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility` | 72 | 120 | 0 | 0 | 76 |
-| ④ 鋭さ | `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` | 67 | 120 | 0 | 0 | 76 |
+| ④ 鋭さ | `sharpnessVacuumScale_spec` | 67 | 120 | 0 | 0 | 76 |
 | 定理「衝突だけが失う」 | `le_divisibilityBound` | 0 | 2 | 0 | 0 | 0 |
 | 合成持ち上げの整除性 | `localSourceModule_spec` | 72 | 120 | 0 | 0 | 78 |
 | 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | 72 | 120 | 0 | 0 | 76 |
@@ -30,7 +30,7 @@
 - `Selmer.clearingBound`：The clearing bound `β_ℓ = loc_ℓ + (1 + 2 t) e'_ℓ + e_ℓ + v_ℓ(N)` per unit of rank of a main summand at `ℓ`, where `N = D.chosenGroupOrder`.
 - `exists_isRegularFamily`：**Twists with few congruences.** All data `D` have a regular family of `m`-fold twists `θ κ`, one for each pair `κ` of a prime `ℓ` and an isomorphism `ℂ ≃ ℚ̄_ℓ`.
 
-閉包が一番大きい入口 `exists_isRegularFamily`（閉包 17722）への C からの道：`integral_forms_long` → `exists_hasSmallRatios_heightLe_liftDeterminant_div` → `exists_isRegularFamily`
+閉包が一番大きい入口 `exists_isRegularFamily`（閉包 17720）への C からの道：`integral_forms_long` → `exists_hasSmallRatios_heightLe_liftDeterminant_div` → `exists_isRegularFamily`
 
 合同・セルマーの New のフォルダ（C の閉包の中）：`Congruences.FirstOrder`（526）、`Congruences.Selmer`（525）、`Congruences.Lifting`（465）、`Congruences.GaloisRepresentations`（194）、`Congruences.LocalLoss`（108）、`Congruences.FitTwistsExist`（20）、`Congruences.Auxiliary`（1）
 

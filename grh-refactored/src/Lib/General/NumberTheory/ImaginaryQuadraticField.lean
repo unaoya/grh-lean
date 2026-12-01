@@ -32,7 +32,7 @@ consequences of lifting the exponent at `2` for integers, which do not involve `
 * `New.QuadField.q_eq_iff_chiK_ne_neg_one`: for `d` a prime `≡ 7 mod 8`
   (`New.PrimeSevenModEight`), `w` has degree one iff the Legendre symbol `(p / d)` is not `-1`.
 * `New.QuadField.span_eq_or_exists_span_eq_mul`: `p` is inert in `K`, or it is the product of two
-  places of degree one; `New.QuadField.prime_inert_or_eq_mul` also lists the places above `p`.
+  places of degree one; `New.QuadField.cofactorPlace_spec` describes all the places above `p`.
 -/
 
 @[expose] public section
@@ -317,7 +317,7 @@ lemma firstOverPrime_spec {m : ℕ} (places : Fin m → FinPlace F)
   Fin.find_spec h
 
 /-- Every rational prime `p` lies in some finite place of the number field `F`.
-HANDOFF: use `firstOverPrime` when an enumeration of candidate places is supplied. -/
+An enumeration of candidate places allows the computation `firstOverPrime`. -/
 lemma exists_natCast_mem : ∃ w : FinPlace F, (p : 𝓞 F) ∈ w.asIdeal := by
   obtain ⟨P, hP, ⟨h_over⟩⟩ : Nonempty (primesOver (span {(p : ℤ)}) (𝓞 F)) :=
     nonempty_primesOver _
@@ -661,19 +661,6 @@ lemma cofactorPlace_spec (hw : (p : 𝓞 (QuadField d)) ∈ w.asIdeal) :
       exact primeCofactorIdeal_eq w h_span
     rw [h_place]
     exact ⟨w.mem_asIdeal_iff_of_span_eq_mul h_span, .inr ⟨norm_w, norm_J, h_span⟩⟩
-
-/-- Let `d ≡ 3 mod 4` and let `w` be a place of `K = ℚ(√-d)` over the prime `p`. Write `u.q` for
-the absolute norm of a place `u`. There is a place `J` such that
-(a) the places over `p` are exactly `w` and `J`;
-(b) either `J = w` has norm `p ^ 2` (the inert case), or `w` and `J` both have norm `p` and
-`(p) = w J` (here `J = w` is allowed: the ramified case).
-HANDOFF: use `cofactorPlace` and `cofactorPlace_spec`. -/
-lemma prime_inert_or_eq_mul (hw : (p : 𝓞 (QuadField d)) ∈ w.asIdeal) :
-    ∃ J : FinPlace (QuadField d),
-      (∀ u : FinPlace (QuadField d), (p : 𝓞 (QuadField d)) ∈ u.asIdeal ↔ u = w ∨ u = J) ∧
-      (w = J ∧ w.q = p ^ 2 ∨
-        w.q = p ∧ J.q = p ∧ span {(p : 𝓞 (QuadField d))} = w.asIdeal * J.asIdeal) := by
-  exact ⟨cofactorPlace w hw, cofactorPlace_spec w hw⟩
 
 end New.QuadField
 

@@ -6,18 +6,18 @@
 
 | 頂点 | 側 | 閉包 |
 |---|---|---:|
-| `Data.span_short_integralRamified_eq_top` | 上界 | 9712 |
-| `Data.indexLe_normalizedPoincare` | 上界 | 11239 |
-| `Data.enough_forms` | 上界 | 12931 |
-| `Data.integral_forms_long` | 下界 | 24966 |
+| `Data.span_short_integralRamified_eq_top` | 上界 | 9711 |
+| `Data.indexLe_normalizedPoincare` | 上界 | 11238 |
+| `Data.enough_forms` | 上界 | 12930 |
+| `Data.integral_forms_long` | 下界 | 24969 |
 
-上界の合併 15010、下界の合併 24966、上界だけ 2516、下界だけ 12472、共通 12494。
+上界の合併 15009、下界の合併 24969、上界だけ 2516、下界だけ 12476、共通 12493。
 
 ## 2. フォルダごと
 
 | フォルダ | `span_short_integralRamified_eq_top` | `indexLe_normalizedPoincare` | `enough_forms` | `integral_forms_long` | 上界だけ | 下界だけ | 共通 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Lib.Adelic | 1229 | 1286 | 1887 | 2131 | 17 | 177 | 1954 |
+| Lib.Adelic | 1225 | 1282 | 1883 | 2131 | 17 | 181 | 1950 |
 | Lib.Analytic | 3 | 3 | 6 | 10 | 0 | 4 | 6 |
 | Lib.Base | 1 | 1 | 1 | 1 | 0 | 0 | 1 |
 | Lib.CM | 434 | 610 | 418 | 636 | 0 | 14 | 622 |
@@ -28,7 +28,7 @@
 | Lib.GLn | 324 | 329 | 315 | 433 | 9 | 103 | 330 |
 | Lib.GaloisRep | 72 | 72 | 72 | 817 | 0 | 745 | 72 |
 | Lib.General | 928 | 1037 | 1047 | 2076 | 28 | 936 | 1140 |
-| Lib.LocalGL | 205 | 205 | 205 | 416 | 0 | 211 | 205 |
+| Lib.LocalGL | 206 | 206 | 206 | 417 | 0 | 211 | 206 |
 | Lib.PadicComparison | 0 | 0 | 0 | 565 | 0 | 565 | 0 |
 | Lib.PadicHodge | 0 | 0 | 0 | 1036 | 0 | 1036 | 0 |
 | Lib.Shimura | 108 | 108 | 116 | 1405 | 0 | 1289 | 116 |
@@ -41,7 +41,7 @@
 | New.Determinant | 5 | 9 | 37 | 1242 | 1 | 1200 | 42 |
 | New.Foundation | 446 | 500 | 407 | 573 | 113 | 157 | 416 |
 | New.OneLift | 0 | 0 | 0 | 869 | 0 | 869 | 0 |
-| New.Reduction | 249 | 282 | 232 | 291 | 56 | 39 | 252 |
+| New.Reduction | 251 | 284 | 234 | 293 | 56 | 39 | 254 |
 | New.Spanning | 843 | 843 | 3220 | 2780 | 441 | 1 | 2779 |
 | New.UpperBound | 891 | 1643 | 712 | 282 | 1501 | 50 | 232 |
 

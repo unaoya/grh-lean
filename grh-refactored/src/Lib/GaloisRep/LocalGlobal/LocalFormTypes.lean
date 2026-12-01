@@ -366,7 +366,7 @@ lemma HasParahoricType.hasProductLabel {f : Gf E n → M → ℂ} {hw : w.IsSpli
   have h_term (p : parabolic b) :
       (star (∏ i, (Ξ i).evalGL (blockHom b i p)) • A (p * 1) f) g m = Φ (π p) := by
     simp [Φ, π, Ξ, a, h_A, h_ev, prod_univ_succ, mul_assoc, star_apply', h_det_ne,
-      inv_apply_eq_inv', prod_ne_zero_iff, ← evalGL_labelChar_mul_det hc]
+      inv_apply_eq_inv', prod_ne_zero_iff, ← evalGL_labelChar_mul_det hc, -Hall.evalGL_apply]
   have h_par_sum : ∑ᶠ p, Φ (π p) = 0 := by
     simpa [finsum_eq_sum_of_fintype, ← h_term, Finset.sum_apply] using congrFun₂ h_sum g m
   -- The projection `π` to the block `0` is onto, so the two averages agree.

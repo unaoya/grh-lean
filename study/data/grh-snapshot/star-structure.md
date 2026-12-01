@@ -4,7 +4,7 @@
 
 ## 1. 規模
 
-- `New.star_inequality` から New の中だけをたどって届く New の宣言：10998
+- `New.star_inequality` から New の中だけをたどって届く New の宣言：11000
 - New の葉（New の宣言を一つも使わず、Lib と Mathlib だけを使う）：1261
 - Lib を直接使う New の宣言：8827（80%）。Lib との境は下の端ではなく、全体に広がっている
 - New の中での高さ（New の葉まで下る最長の段数）：`New.star_inequality` が 67
@@ -17,10 +17,10 @@
 
 | 枝の頂点 | 役割 | 頂点 | 中の辺 | New へ（辺／相手） | Lib へ（辺／相手） | 深さ | 主な概念 | 主な Lib のフォルダ（辺） |
 |---|---|---:|---:|---:|---:|---:|---|---|
-| `New.Data.integral_forms_long` | C：整な形式は長い | 4403 | 25440 | 25137／602 | 68593／3359 | 66 |  | Adelic 17351、General 15579、PadicHodge 11267、ClassField 10225 |
-| `New.Data.indexLe_normalizedPoincare` | A：短い形式（指数） | 1005 | 4816 | 5139／423 | 4665／506 | 59 |  | General 1766、Adelic 1614、Weil 539、GLn 487 |
-| `New.Data.seesaw_identity` | シーソー恒等式 | 493 | 1993 | 3669／209 | 7938／731 | 52 |  | Adelic 2983、Weil 2863、General 1961、GLn 58 |
-| `New.Data.enough_forms` | B：十分な形式 | 448 | 1157 | 3422／472 | 7205／477 | 59 |  | General 4245、Adelic 2075、DiscreteSeries 429、SiegelWeil 389 |
+| `New.Data.integral_forms_long` | C：整な形式は長い | 4403 | 25440 | 25165／603 | 68592／3359 | 66 |  | Adelic 17351、General 15579、PadicHodge 11267、ClassField 10225 |
+| `New.Data.indexLe_normalizedPoincare` | A：短い形式（指数） | 1005 | 4816 | 5139／424 | 4665／506 | 59 |  | General 1766、Adelic 1614、Weil 539、GLn 487 |
+| `New.Data.seesaw_identity` | シーソー恒等式 | 493 | 1993 | 3675／211 | 7938／731 | 52 |  | Adelic 2983、Weil 2863、General 1961、GLn 58 |
+| `New.Data.enough_forms` | B：十分な形式 | 448 | 1157 | 3424／474 | 7205／477 | 59 |  | General 4245、Adelic 2075、DiscreteSeries 429、SiegelWeil 389 |
 | `New.Filling.enorm_amplitudeSum_mul_le` |  | 368 | 1142 | 1533／238 | 5065／310 | 40 |  | General 3877、DiscreteSeries 1020、Adelic 168 |
 | `New.Filling.sum_termSize_mul_le` |  | 197 | 424 | 1320／192 | 2557／195 | 40 |  | General 1968、Adelic 551、DiscreteSeries 36、SiegelWeil 2 |
 | `New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective` |  | 195 | 410 | 166／36 | 629／111 | 19 |  | General 433、DiscreteSeries 187、Adelic 9 |
@@ -32,8 +32,8 @@
 | `New.DiscreteSeries.IsSteep.stationaryMatrices_spec` |  | 52 | 141 | 76／18 | 34／12 | 8 |  | General 21、DiscreteSeries 13 |
 | `New.Filling.sqrt_secondMoment_compl_besselS_le` |  | 48 | 56 | 546／162 | 696／87 | 43 |  | General 611、Adelic 57、DiscreteSeries 28 |
 | `New.Floors.Gauge.lintegral_le_of_shells` |  | 47 | 86 | 408／112 | 876／111 | 23 |  | General 725、DiscreteSeries 150、Base 1 |
-| `New.Data.isNearIsometry_e₀_comp_scaledPoincare` |  | 43 | 61 | 658／208 | 685／146 | 51 |  | General 424、Adelic 188、LocalGL 23、DiscreteSeries 20 |
-| `New.Data.span_short_integralRamified_eq_top` | A：短い形式（張る） | 40 | 56 | 1051／251 | 261／108 | 58 |  | Adelic 116、General 74、GLn 46、Weil 24 |
+| `New.Data.isNearIsometry_e₀_comp_scaledPoincare` |  | 43 | 61 | 660／210 | 687／148 | 51 |  | General 424、Adelic 188、LocalGL 25、DiscreteSeries 20 |
+| `New.Data.span_short_integralRamified_eq_top` | A：短い形式（張る） | 40 | 56 | 1051／252 | 261／108 | 58 |  | Adelic 116、General 74、GLn 46、Weil 24 |
 | `New.Filling.lintegral_classCutoff_eq_unipotentCovolume` |  | 38 | 103 | 244／48 | 686／105 | 30 |  | General 553、DiscreteSeries 50、Adelic 50、Shimura 31 |
 | `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` |  | 36 | 72 | 297／60 | 390／114 | 40 |  | Weil 148、General 111、Adelic 82、CM 45 |
 | `New.Data.besselAveragePoint_spec` |  | 32 | 45 | 299／131 | 573／129 | 37 |  | General 366、DiscreteSeries 154、Weil 25、Adelic 21 |
@@ -63,7 +63,7 @@
 
 **`New.Data.indexLe_normalizedPoincare`**（New.Reduction.ShortAndEnough）：**Theorem A (b).** A finite family `y` of target forms `s 𝔭 φ = D.normalizedPoincare s φ`, with `s` in a set `t` of translates and `φ` in the source `src = D.RamifiedSourceForm` integral at every `ι`, has logarithmic index at most `δ = #t · dim src · 2 f a log³ b` in the target lattice.
 
-**`New.Data.seesaw_identity`**（New.UpperBound.Seesaw.SeesawIdentity）：**Seesaw identity**. Let `D` be admissible data, with field `E = D.E`, number of lifts `m = D.m`, and hermitian spaces `X_j` (upper chain) and `Y_j` over `E`. Let `t` be a linear form on the values of forms on `X_0` and `g` an archimedean point of `U(Y_0)`. Then there is a number `c ≠ 0` such that every twist `ϑ` has a chain datum `Ψ` with `lowerChain ϑ (𝒫 φ) = c • compositeLift ϑ Ψ φ` for all ramified source forms `φ` on `X_0`, where `𝒫 = D.poincareAt g t` is the Poincaré map from forms on `X_0` to forms on `Y_0`. The datum `Ψ` is a finitely supported function on `D.Translations`, the tuples of finite adelic matrices, one for each lift of the upper chain; its glued tensor is the sum of `Ψ x` times the vacuum data translated by `x`, and `compositeLift ϑ Ψ` is the upper chain from `X_0` to `X_m` with this tensor as data, restricted to `Y_m`. That `Ψ` is a chain datum (`IsChainDatum`) means that its support is admissible and supported at the level, its values are integral away from the modulus of `ϑ` and bounded if this is empty, and its glued tensor is invariant under the levels of the `X_j`. Rewritten using the restriction of translations to the primes dividing the modulus.
+**`New.Data.seesaw_identity`**（New.UpperBound.Seesaw.SeesawIdentity）：**Seesaw identity**. Let `D` be admissible data, with field `E = D.E`, number of lifts `m = D.m`, and hermitian spaces `X_j` (upper chain) and `Y_j` over `E`. Let `t` be a linear form on the values of forms on `X_0` and `g` an archimedean point of `U(Y_0)`. Then there is a number `c ≠ 0` such that every twist `ϑ` has a chain datum `Ψ` with `lowerChain ϑ (𝒫 φ) = c • compositeLift ϑ Ψ φ` for all ramified source forms `φ` on `X_0`, where `𝒫 = D.poincareAt g t` is the Poincaré map from forms on `X_0` to forms on `Y_0`. The datum `Ψ` is a finitely supported function on `D.Translations`, the tuples of finite adelic matrices, one for each lift of the upper chain; its glued tensor is the sum of `Ψ x` times the vacuum data translated by `x`, and `compositeLift ϑ Ψ` is the upper chain from `X_0` to `X_m` with this tensor as data, restricted to `Y_m`. That `Ψ` is a chain datum (`IsChainDatum`) means that its support is admissible and supported at the level, its values are integral away from the modulus of `ϑ` and bounded if this is empty, and its glued tensor is invariant under the levels of the `X_j`.
 
 **`New.Data.enough_forms`**（New.Reduction.ShortAndEnough）：**Theorem B**, the bound on the dimension spanned by few translates. The target has dimension `d_T = D.targetDim ≥ 1`, and there is a set `t` of elements of the finite group `D.chosenGL` with `#t · dim src ≤ 5 d_T log (1 + 2 b²)` such that the spaces `s 𝔭 src`, `s ∈ t`, span at least `(1 - 4 / b²) d_T` dimensions. Here `b = D.b = exp D.logB` is the weight at the `b`-places, `src` is the space of ramified source forms and `s 𝔭` is `D.normalizedPoincare s`.
 
@@ -79,7 +79,7 @@
 
 **`New.Filling.nonempty_linkSplitting`**（New.Spanning.RemainingTerms.Cut）：**The splitting.** Let `γ` be a term of cell rank `j` over the classes `c`, `c'` with reduction `s`, where `s` is compatible with the unipotent character (`S.Agrees s`). Let `x` be a natural number that is at most the norm `S.meetNorm s` of the product of the places with `S.MeetsAt s`, and that is `1` unless `j = ϱ + 1` and the links of `γ` and `γ'` are equal. Then there is a `LinkSplitting`, which consists of the following. Its `complCols` are a basis of a complement of the intersection of the two links in the link of `γ`, of rank `S.linkCorank γ γ'`, the codimension of the intersection. Its `complLattice` is a lattice in the complement whose basis vectors have integral lifts modulo the intersection. The part `S.commonPart c c' γ γ'` of the lattice `L_γ` of the term that is common to the two links is a full lattice in `commonLink γ γ'`. Finally `(t * d * x) ^ 2 * D ≤ 𝗀* ^ 2`. Here `t` is the torsion index `S.torsionIndex` of the matrix of `γ` in the bases of the lattices of `c` and `c'`, `d` is the discriminant of the common part, `D` is the squared discriminant of the lattice in the complement, and the gauge `𝗀* = S.levelGauge j c c' γ` is a power of the congruence level `M` times `S.minorGauge j c c' γ / (S.N ^ f * S.minorNorm j γ)` times the larger of `S.termDiscNorm γ` and `S.N ^ f * S.minorNorm j γ`, with `f` the number of infinite places.
 
-**`New.Parameters.hasNormalForm_atRoot`**（New.Derivatives.FormalGroup.ThetaProducts）：Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be the product of `τ` with the class of `-p ^ e` in the group `Gal(E/K) = (ℤ/q₁)ˣ` of places. At a given formal parameter scale root `ϖ`, the coefficients `λ_{e j}` are given by `exponentCouplingCoefficient`. The `λ_{e 0}` for odd `e` are units if `p` is inert. Take any resolution of the identity by vectors `u_j` of `Eⁿ`, taken `m_j` times and integral above `p`. Then the product `∏ θ(u_j† z) ^ m_j` times an integral series in the `y(u_j† z)` has the normal form. Rewritten from `New.Parameters.exists_hasNormalForm`.
+**`New.Parameters.hasNormalForm_atRoot`**（New.Derivatives.FormalGroup.ThetaProducts）：Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be the product of `τ` with the class of `-p ^ e` in the group `Gal(E/K) = (ℤ/q₁)ˣ` of places. At a given formal parameter scale root `ϖ`, the coefficients `λ_{e j}` are given by `exponentCouplingCoefficient`. The `λ_{e 0}` for odd `e` are units if `p` is inert. Take any resolution of the identity by vectors `u_j` of `Eⁿ`, taken `m_j` times and integral above `p`. Then the product `∏ θ(u_j† z) ^ m_j` times an integral series in the `y(u_j† z)` has the normal form.
 
 **`New.Data.instIsAdmissibleEFilling`**（New.Spanning.Unfolding.FillingAdmissible）：The filling data of `D` satisfy the standing hypotheses `New.Filling.IsAdmissible`: the level is the preimage of the principal level, reduction is onto, and the size inequalities hold.
 
@@ -95,7 +95,7 @@
 
 **`New.Filling.lintegral_classCutoff_eq_unipotentCovolume`**（New.Spanning.Unfolding.CutoffIntegral）：Let `E` contain a primitive 5040th root of unity and let `S` be admissible. For every class `c` and archimedean point `y`, the integral of the cutoff `u ↦ S.classCutoff c (u y)` over the real unipotent group 𝖴_∞, for the product of the Haar measures `New.Shape.besselHaar`, is the number `S.unipotentCovolume`, which depends neither on `c` nor on `y`. A case of the covolume computation for Heisenberg radicals, with a fixed product Haar measure in place of Tate's self-dual measures.
 
-**`New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`**（New.Derivatives.Vacuum.StandardDataProducts）：Let `f` be standard data of level `δ ≠ 0` on a standard space `V`, that is, an integral combination of images of the integral vacuum under the finite Heisenberg operators of points that `δ` makes integral above `p`, and let `N = δ δ̄`. There are vectors `u j` with multiplicities `m j` forming a resolution of the identity (`IsResolution u m`), with each `finiteImage (u j)` integral at the places above `p`. For these, the Taylor series of the theta function of `f` at `δ̄ (areaScale / cmPeriod) z`, read in `ℂ_p` through `ιₚ`, is `(∏ θ(u_j† z) ^ m j) ^ N` times an integral series in the parameters of the curve at the forms `u_j† z`. Rewritten using `heisenbergTranslationPhase`, `finHeisenbergOp_rho_eq_smul`.
+**`New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`**（New.Derivatives.Vacuum.StandardDataProducts）：Let `f` be standard data of level `δ ≠ 0` on a standard space `V`, that is, an integral combination of images of the integral vacuum under the finite Heisenberg operators of points that `δ` makes integral above `p`, and let `N = δ δ̄`. There are vectors `u j` with multiplicities `m j` forming a resolution of the identity (`IsResolution u m`), with each `finiteImage (u j)` integral at the places above `p`. For these, the Taylor series of the theta function of `f` at `δ̄ (areaScale / cmPeriod) z`, read in `ℂ_p` through `ιₚ`, is `(∏ θ(u_j† z) ^ m j) ^ N` times an integral series in the parameters of the curve at the forms `u_j† z`.
 
 **`New.Data.besselAveragePoint_spec`**（New.Spanning.Unfolding.FillingData）：（docstring なし）
 
@@ -111,7 +111,7 @@
 
 **`New.Filling.exists_isFillingData`**（New.Spanning.MainTerm.FillingLevel）：Let `ϱ = 𝔰.ϱ` be the number of hyperbolic planes, `k = 𝔰.k` the dimension of the definite summand `X₀`, and `S.latticeMiddle` the Gram matrix of `X₀ ⊕ E z` in the lattice basis. The product of the completions at a conjugation-stable finite set `T` is a finite place `P` with a place datum `F`, with 3ϱ + 6 further hyperbolic pairs and an orthonormal part of size `k - (6ϱ + 13)`, that satisfies `New.Filling.IsFillingData`.
 
-**`New.Parameters.pairedOrbitLength_spec`**（New.Derivatives.Vacuum.ShortVectors）：Let `E = P.E s = K(ζ)`, where `K = ℚ(√-d)` and `ζ = P.ζ s` is a primitive root of unity of order `q₁ = P.q₁ s`. Put `β = (1 + √-d) / 2` and let `j` be the least integer with `2 ^ j ≥ q₁`. The vectors `e i = dualVector i`, `i < φ(q₁)`, are `conj β ^ j` times the basis of `E/K` dual to the powers of `ζ` under the trace. A tight frame of length `h` is a finite family `v` in the lattice `𝔞₀ = E ∩ α Ô`, with `α` the idele of the Weil data, such that `∑ i, σ(v i) conj (τ(v i)) = h δ(σ, τ)` on the CM type. There is such a frame whose length `h` is `dualResolutionFactor = q₁ (1 + ∑ i, ∑ τ, ｜τ(e i)｜ ^ 2) + β ^ j + conj β ^ j`, is prime to `q₁`, and which contains the vector `ζ e (φ(q₁) - 1)`. Rewritten from `exists_isTightFrame_coprime`.
+**`New.Parameters.pairedOrbitLength_spec`**（New.Derivatives.Vacuum.ShortVectors）：Let `E = P.E s = K(ζ)`, where `K = ℚ(√-d)` and `ζ = P.ζ s` is a primitive root of unity of order `q₁ = P.q₁ s`. Put `β = (1 + √-d) / 2` and let `j` be the least integer with `2 ^ j ≥ q₁`. The vectors `e i = dualVector i`, `i < φ(q₁)`, are `conj β ^ j` times the basis of `E/K` dual to the powers of `ζ` under the trace. A tight frame of length `h` is a finite family `v` in the lattice `𝔞₀ = E ∩ α Ô`, with `α` the idele of the Weil data, such that `∑ i, σ(v i) conj (τ(v i)) = h δ(σ, τ)` on the CM type. There is such a frame whose length `h` is `dualResolutionFactor = q₁ (1 + ∑ i, ∑ τ, ｜τ(e i)｜ ^ 2) + β ^ j + conj β ^ j`, is prime to `q₁`, and which contains the vector `ζ e (φ(q₁) - 1)`.
 
 **`New.Parameters.norm_jet_le_of_isVacuumCombination`**（New.UpperBound.Kernels.JetConjugatesAndBounds）：Size of jets. Let `f = ∑ r x • (translate by x of the integral vacuum)` be a finite combination, on the space of maps between the standard hermitian spaces of ranks `n` and `n'` over `P.E s`, with `∑ ‖τ (r x)‖ ≤ B` for every automorphism `τ` of `ℂ`. Move it by the points `g` and `h` of the finite adelic unitary groups under the Weil representation `pairWeil` of the dual pair, twisted by automorphic characters `a` and `b`, and take the Taylor series of its theta function at scale `c * P.jetScale s`. The jet along `Q` is `Q(∂)` of this series at `0`. If `0 ≤ A`, `‖σ c‖ ^ 2 / P.bigOmega s ≤ T`, and `‖σ Q(z)‖ ≤ A * exp (w + L R)` whenever `∑ ‖σ z_i‖ ^ 2 ≤ T (2 L + 2) R`, then the conjugate by `σ` of the jet has norm at most `P.jetSizeBound s n n' B L w * A`.
 
@@ -119,7 +119,7 @@
 
 **`New.Filling.isBoxPartitionOfUnity_reducedIndicator`**（New.Spanning.Unfolding.Packing）：The indicator of the reduced points for the chosen set of representatives is a partition of unity in boxes (`IsBoxPartitionOfUnity`) for every class `c`.
 
-**`New.Data.IsChainDatum.expandedChainDatum_spec`**（New.UpperBound.Divisibility.ChainDatumExpansion）：Every chain datum `Ψ` has a weak chain datum `Ψ'`, obtained by expanding the gluing, such that on every source form `φ` (a form on `X_0` of level `D.levelX 0`) the two composite lifts agree: `compositeLift ϑ Ψ φ`, which lifts `φ` through the double lifts with the glued tensor of `Ψ` as data and restricts the result from `X_m` to its subspace `Y_m`, equals `restrictedChain ϑ Ψ' φ`, the combination `Ψ'` of chains of `m` single lifts, restricted in the same way. Rewritten from `IsChainDatum.exists_isWeakChainDatum_compositeLift_eq`.
+**`New.Data.IsChainDatum.expandedChainDatum_spec`**（New.UpperBound.Divisibility.ChainDatumExpansion）：Every chain datum `Ψ` has a weak chain datum `Ψ'`, obtained by expanding the gluing, such that on every source form `φ` (a form on `X_0` of level `D.levelX 0`) the two composite lifts agree: `compositeLift ϑ Ψ φ`, which lifts `φ` through the double lifts with the glued tensor of `Ψ` as data and restricts the result from `X_m` to its subspace `Y_m`, equals `restrictedChain ϑ Ψ' φ`, the combination `Ψ'` of chains of `m` single lifts, restricted in the same way.
 
 **`New.Floors.Gauge.lintegral_mul_invDepthWeight_le`**（New.Spanning.Frames.Depth）：Let the head p of length j ≤ ϱ be adapted, x a position and j ≤ b. Let Φ be measurable, left invariant under `partialUnitriangularGroup b` and zero off the points near at b. Integrate Φ(g) times the inverse weight at `weylElem j p * g` against the convolution of the Heisenberg measures of the floors below j with a measure ρ. The result is at most the product over a < j of the `F.floorModulus a (p a)⁻¹`, times `Γ.floorsConst`, times the integral of Φ against ρ.
 
@@ -143,20 +143,20 @@
 
 ## 3. 共有の部分
 
-どの枝にも支配されない New の宣言 2758（小さい枝を含む）。二つ以上の枝から使われる。どの枝の組から届くかで分ける。
+どの枝にも支配されない New の宣言 2760（小さい枝を含む）。二つ以上の枝から使われる。どの枝の組から届くかで分ける。
 
 | 届く枝の組 | 宣言 | 主な概念 | 主な Lib のフォルダ |
 |---|---:|---|---|
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る） | 109 |  | Adelic 202、Weil 182、General 121 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・A：短い形式（張る）・ | 100 |  | Adelic 87、General 74、ClassField 42 |
 | C：整な形式は長い・B：十分な形式・ | 95 |  | General 973、Adelic 303、DiscreteSeries 121 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・・A：短い形式（張る）・・・ | 77 |  | General 20 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・・A：短い形式（張る）・・・ | 78 |  | General 20 |
 | A：短い形式（指数）・A：短い形式（張る） | 73 |  | General 187、Adelic 119、Weil 18 |
 | C：整な形式は長い・B：十分な形式・・・・・・ | 73 |  | General 395、Adelic 134 |
 | C：整な形式は長い・B：十分な形式・・・・・・・・ | 63 |  | General 547、Adelic 39、DiscreteSeries 3 |
 | C：整な形式は長い・B：十分な形式・・・・ | 62 |  | General 860、DiscreteSeries 134、Adelic 121 |
 | C：整な形式は長い・A：短い形式（指数） | 61 |  | Adelic 214、General 173、Weil 86 |
-| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・A：短い形式（張る）・ | 58 |  | General 90、Adelic 36 |
+| C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・A：短い形式（張る）・ | 59 |  | General 90、Adelic 36 |
 | C：整な形式は長い・B：十分な形式・・・ | 53 |  | General 649、Adelic 52、DiscreteSeries 35 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・・A：短い形式（張る）・ | 51 |  | General 12、Adelic 8、DiscreteSeries 6 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・B：十分な形式・・・・・A：短い形式（張る）・・ | 49 |  | General 5 |
@@ -331,10 +331,10 @@
 
 | 枝 | 共有の部分への辺 | 他の枝の頂点への辺 |
 |---|---:|---:|
-| C：整な形式は長い | 25127 | 10 |
+| C：整な形式は長い | 25155 | 10 |
 | A：短い形式（指数） | 5135 | 4 |
-| シーソー恒等式 | 3669 | 0 |
-| B：十分な形式 | 3412 | 10 |
+| シーソー恒等式 | 3675 | 0 |
+| B：十分な形式 | 3414 | 10 |
 |  | 1531 | 2 |
 |  | 1320 | 0 |
 |  | 166 | 0 |
@@ -346,7 +346,7 @@
 |  | 76 | 0 |
 |  | 544 | 2 |
 |  | 408 | 0 |
-|  | 655 | 3 |
+|  | 657 | 3 |
 | A：短い形式（張る） | 1050 | 1 |
 |  | 244 | 0 |
 |  | 296 | 1 |
@@ -470,12 +470,12 @@
 
 | 段 | 宣言 | 支配 | モジュール | 主張（docstring の先頭） |
 |---:|---|---:|---|---|
-| 1 | `New.Data.seesaw_identity_atCutScale` | 189 | UpperBound.Seesaw.SeesawIdentity | The seesaw identity with a supplied coefficient for the lower chain. Rewritten from `New.Data.seesaw_identity`. |
+| 1 | `New.Data.seesaw_identity_atCutScale` | 189 | UpperBound.Seesaw.SeesawIdentity | The seesaw identity with a supplied coefficient for the lower chain. |
 | 2 | `New.Data.gluedVacuumScale_seesawDatum_spec` | 172 | UpperBound.Seesaw.SeesawIdentity | The tensor `φ_ξ = seesawDatum ϑ` of data for the upper chain is a combination of translated vacuum data, with bounds. There is one number `C` as follows for every tame character `ϑ`. Let `ϑ.Q` be its modulus, a finite se… |
 | 2 | `New.Data.isInvariant_seesawDatum` | 12 | UpperBound.Seesaw.SeesawIdentity | The tensor `φ_ξ = seesawDatum ϑ` of finite data for the chain of lifts `X_0 → ⋯ → X_m`, where `ϑ` is a tame character and `m = 2 ϱ + 2`, is jointly invariant for `ϑ` (`IsInvariant`): it is fixed by every tuple `b` with `… |
 | 1 | `New.Data.exists_lowerChainUpTo_poincareAt_eq` | 146 | UpperBound.Seesaw.SeesawIdentity | Fix an archimedean point `g` of `U(Y_0)` and a linear form `t`, and let `m = 2 ϱ + 2`. There is a number `c₀` such that, for every tame character `ϑ` and every ramified source form `φ` on `X_0`, the `m` lifts along `Y_0,… |
 | 2 | `New.Data.lowerChainCutScale_spec` | 104 | UpperBound.Seesaw.SeesawIdentity | The outer integrals of the seesaw, one at a time. Let `t` be a linear form on the values of forms on `X_0`, `g` an archimedean point of `U(Y_0)`, `k ≤ 2 ϱ + 1`, `Y` a grading of `Y_{k+1}` with a string of `s = 2 ϱ + 1 - … |
-| 2 | `_private.New.UpperBound.Seesaw.UnfoldingStages.0.New.Data.unfoldStage_eq_doubleIntegral_of_sourceFn` | 16 | UpperBound.Seesaw.UnfoldingStages | The even unfolding step is the double integral of the given source coefficient. Rewritten from `New.Data.exists_unfoldStage_eq_algFormCoeff_of_sourceFn`. |
+| 2 | `_private.New.UpperBound.Seesaw.UnfoldingStages.0.New.Data.unfoldStage_eq_doubleIntegral_of_sourceFn` | 16 | UpperBound.Seesaw.UnfoldingStages | The even unfolding step is the double integral of the given source coefficient. |
 | 1 | `New.Data.exists_isStageCut` | 12 | UpperBound.Seesaw.Cut | For every `j ≤ 2 D.ϱ + 1` there is a finite set `T` of classes of `Gf D.E (D.Y j)` modulo `levelY ϑ j` with `IsStageCut ϑ j hj T`. Let `R_j` be the finite Bessel subgroup `(D.gradingY j hj).besselFin`, and let `stdLevel`… |
 
 頂点の直下のうち、支配する宣言が 10 未満のもの：122 個（計 145 宣言）。

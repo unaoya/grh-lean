@@ -715,8 +715,7 @@ lemma differentiable_ite_deriv_div_deriv {f g : ℂ → ℂ} (hf : Differentiabl
     filter_upwards [(hg z).continuousAt.eventually_ne hz] with w hw using ite_eq_right hw
 
 open scoped Classical in
-/-- The quotient of two sections, with the derivative ratio at a simple zero of the denominator.
-Rewritten from `New.CMLattice.exists_mul_eq_of_mem_sections`. -/
+/-- The quotient of two sections, with the derivative ratio at a simple zero of the denominator. -/
 noncomputable def sectionQuotient (f g : ℂ → ℂ) (z : ℂ) : ℂ :=
   if g z = 0 then deriv f z / deriv g z else f z / g z
 
@@ -725,8 +724,7 @@ noncomputable def sectionQuotient (f g : ℂ → ℂ) (z : ℂ) : ℂ :=
 of degree m + k that vanishes at every zero of g is c·g for a section c of degree k. This is stated
 with c in any subspace S that contains the sections of degree k, so that a known bound on these
 (`New.CMLattice.sections_zero_le_const`, or `New.CMLattice.sections_le_span_monomialSection` in its
-induction) can be passed directly.
-Rewritten from `New.CMLattice.exists_mul_eq_of_mem_sections`. -/
+induction) can be passed directly. -/
 lemma sectionQuotient_spec {e : ℕ} (D : CMLattice e) (u : ℂ) {m k : ℕ}
     {S : Submodule ℂ (ℂ → ℂ)} {f g : ℂ → ℂ} {a : ℂ} (hS : C.sections k ≤ S) (hg : g ∈ C.sections m)
     (hf : f ∈ C.sections (m + k)) (ha : a ≠ 0)

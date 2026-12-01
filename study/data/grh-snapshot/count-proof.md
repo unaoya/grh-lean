@@ -1,6 +1,6 @@
 ## grh-snapshot：勘定（正規形 ⇒ jet の付値）
 
-根 `New.Parameters.norm_jet_minorProd_le_of_hasNormalForm`（New.Derivatives.Divisibility.Count:695）。閉包：New の宣言 127（定理 67、行数の合計 1410）、Lib の宣言 156、New のモジュール：`Derivatives.Divisibility.Count`、`Derivatives.Divisibility.NullFrames`、`Derivatives.FormalGroup.NormalForm`、`Derivatives.FormalGroup.ThetaProducts`、`Reduction.Data.FieldsAndPlaces`。
+根 `New.Parameters.norm_jet_minorProd_le_of_hasNormalForm`（New.Derivatives.Divisibility.Count:695）。閉包：New の宣言 127（定理 67、行数の合計 1402）、Lib の宣言 156、New のモジュール：`Derivatives.Divisibility.Count`、`Derivatives.Divisibility.NullFrames`、`Derivatives.FormalGroup.NormalForm`、`Derivatives.FormalGroup.ThetaProducts`、`Reduction.Data.FieldsAndPlaces`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -76,14 +76,14 @@ flowchart TD
 | `norm_jet_minorProd_le_of_isChargeExponent` | Derivatives.Divisibility.Count:572 | thm | 77 | The count with charges, with the deduction cut at `⌊log_p B⌋`. |
 | `norm_jet_minorProd_le_of_charges` | Derivatives.Divisibility.Count:650 | thm | 44 | **The count with charges.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`, and `κ τ h` is the number of columns |
 | `norm_jet_minorProd_le_of_hasNormalForm` | Derivatives.Divisibility.Count:695 | thm | 28 | **The count.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, and the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`. |
-| `directionRowOperation_spec` | Derivatives.Divisibility.NullFrames:56 | thm | 52 | The row operation has determinant dividing the modulus and imposes divisibility on the form. |
-| `directionRowOperations_spec` | Derivatives.Divisibility.NullFrames:116 | thm | 22 | The composed operations impose every congruence on the list. |
-| `coveringCongruenceChoice_spec` | Derivatives.Divisibility.NullFrames:289 | thm | 52 | Specification of the expression from `exists_congruenceChoice_cost_eq_and_covers`. |
-| `norm_rpow_sum_cost_eq_prod_congruenceModulus` | Derivatives.Divisibility.NullFrames:354 | thm | 60 | Let `c e σ` be a choice of congruences for each exponent `e ∈ S`, place `σ` and partner `pr e σ`, let `κ τ h` be the number of columns of height `h` at the place `τ`, and let `root e` be a `p ^ e`-th root of `π`. |
-| `exists_congruenceDirectionInputs` | Derivatives.Divisibility.NullFrames:442 | thm | 100 | **Changing the directions.** Let `π` divide `p` in the integers `valRingCp p` of `ℂ_p`, and let `y τ a k'` be coordinate `a` of direction `k'` at the place `τ`. |
-| `HasNormalForm.substFactor_spec` | Derivatives.FormalGroup.NormalForm:199 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
-| `dvd_coeff_subst_couplingSum` | Derivatives.FormalGroup.NormalForm:254 | thm | 19 | Let `Ξ = couplingSum S pr l` be the series `∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`. |
-| `HasNormalForm.norm_coeff_subst_le_one` | Derivatives.FormalGroup.NormalForm:274 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)`. |
+| `directionRowOperation_spec` | Derivatives.Divisibility.NullFrames:55 | thm | 51 | The row operation has determinant dividing the modulus and imposes divisibility on the form. |
+| `directionRowOperations_spec` | Derivatives.Divisibility.NullFrames:113 | thm | 21 | The composed operations impose every congruence on the list. |
+| `coveringCongruenceChoice_spec` | Derivatives.Divisibility.NullFrames:284 | thm | 53 | The cost of `coveringCongruenceChoice` equals `deductionTerm`, and the chosen congruences cover every pair of heights that is not exempt. |
+| `norm_rpow_sum_cost_eq_prod_congruenceModulus` | Derivatives.Divisibility.NullFrames:350 | thm | 60 | Let `c e σ` be a choice of congruences for each exponent `e ∈ S`, place `σ` and partner `pr e σ`, let `κ τ h` be the number of columns of height `h` at the place `τ`, and let `root e` be a `p ^ e`-th root of `π`. |
+| `exists_congruenceDirectionInputs` | Derivatives.Divisibility.NullFrames:437 | thm | 99 | **Changing the directions.** Let `π` divide `p` in the integers `valRingCp p` of `ℂ_p`, and let `y τ a k'` be coordinate `a` of direction `k'` at the place `τ`. |
+| `HasNormalForm.substFactor_spec` | Derivatives.FormalGroup.NormalForm:197 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
+| `dvd_coeff_subst_couplingSum` | Derivatives.FormalGroup.NormalForm:252 | thm | 19 | Let `Ξ = couplingSum S pr l` be the series `∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`. |
+| `HasNormalForm.norm_coeff_subst_le_one` | Derivatives.FormalGroup.NormalForm:272 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)`. |
 | `norm_pow_succ_div_mul_piPrimeInt` | Derivatives.FormalGroup.ThetaProducts:115 | thm | 21 | Let `p` be non-split in `K = ℚ(√-d)` (`χ_K(p) ≠ 1`) and let `ϖ` have valuation `ρ_p = varpiValuation P.d p`, which is `1 / (p² - 1)` if `p` is inert and `1 / (2 p - 2)` if `p = d`. |
 
 Lib の入り口：New の宣言が直接使う Lib の宣言 76。フォルダごと：`Lib.General.Algebra`（28）、`Lib.CM.FormalGroup`（18）、`Lib.General.NumberTheory`（15）、`Lib.ClassField.Places`（7）、`Lib.ClassField.GaloisActions`（4）、`Lib.GLn.SchurModule`（3）、`Lib.Weil.ThetaExpansions`（1）
@@ -93,16 +93,16 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 76。フォルダ�
 | `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 3 |
 | `dvd_sum_pow_sub_sum` | Lib.General.Algebra.SeriesCongruences:250 | 2 |
 | `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:100 | 2 |
-| `norm_piPrimeInt` | Lib.CM.FormalGroup.PrimeNotation:343 | 2 |
+| `norm_piPrimeInt` | Lib.CM.FormalGroup.PrimeNotation:341 | 2 |
 | `norm_p_eq_inv` | Lib.General.Algebra.AdicCompletion:126 | 2 |
 | `summable_smul_pow_pow` | Lib.General.Algebra.SeriesCongruences:311 | 1 |
 | `jet_monomial` | Lib.General.Algebra.FockPolynomialOperations:44 | 1 |
 | `C_dvd_iff_forall_dvd_coeff` | Lib.General.Algebra.SeriesCongruences:260 | 1 |
 | `dvd_of_hasSum` | Lib.General.Algebra.SeriesCongruences:342 | 1 |
 | `chiK_eq_legendreSym` | Lib.General.NumberTheory.ImaginaryQuadraticField:66 | 1 |
-| `piPrimeValuation_pos` | Lib.CM.FormalGroup.PrimeNotation:98 | 1 |
-| `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:347 | 1 |
-| `varpiValuation_self` | Lib.CM.FormalGroup.PrimeNotation:131 | 1 |
-| `piPrimeValuation_self` | Lib.CM.FormalGroup.PrimeNotation:94 | 1 |
+| `piPrimeValuation_pos` | Lib.CM.FormalGroup.PrimeNotation:96 | 1 |
+| `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:345 | 1 |
+| `varpiValuation_self` | Lib.CM.FormalGroup.PrimeNotation:129 | 1 |
+| `piPrimeValuation_self` | Lib.CM.FormalGroup.PrimeNotation:92 | 1 |
 | `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:462 | 1 |
 

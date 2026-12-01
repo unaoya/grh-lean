@@ -13,7 +13,7 @@ between the theta integrals of the pairs `(X, V' ⊕ W₁)` and `(X, V')`, where
   `v`.
 * `New.Exchange.exists_contDiff_witt`: a local form of Witt's theorem for spans: frames near a
   nondegenerate frame `x` lie in the span of a unitary image of `x` that depends smoothly on them.
-* `New.Exchange.exists_rowColExchangeIdentity_sum`: two vectors, one with a prescribed slice at
+* `New.Exchange.exists_standardExchangeAt_sum_of_realSlice`: two vectors, one with a prescribed slice at
   zero, and a real weight that gives the coefficient of the standard exchange.
 
 Notions from other files:
@@ -1078,7 +1078,7 @@ For all integral `z` the theta
 integral of `Φ` and the row datum of `z` is `c` times that of `Λ` and the column datum of `z`. With
 `χ` the character of `𝔠` at its ramified places, these data are `x ↦ χ⁻¹ (det)` of the matrix with
 the rows of `z` and `x` ordered by `e`, and `x ↦ χ⁻¹ (det (z * x))`. -/
-theorem exists_rowColExchangeIdentity_sum (D : X.Splitting W₁ b) [IsBaseAdapted D] {t : a → ℤˣ}
+theorem exists_standardExchangeAt_sum_of_realSlice (D : X.Splitting W₁ b) [IsBaseAdapted D] {t : a → ℤˣ}
     {t' : b → ℤˣ} {W : Space E a t} (D₁ : W₁.Splitting W Unit) [IsBaseAdapted D₁]
     (V' : Space E b t') (e : b ⊕ b ⊕ n ≃ m) (hn : 2 ∣ Fintype.card n) (μ : InfinitePlace E → ℤ)
     {v : PairFock E s t'} {v₁ : PairFock E s s} (hv : IsSchwartzVector v)
@@ -1095,7 +1095,7 @@ theorem exists_rowColExchangeIdentity_sum (D : X.Splitting W₁ b) [IsBaseAdapte
         StandardExchangeAt X (V'.sum W₁) V' 𝔠 e Φ Λ c := by
   -- A smooth unitary `k y` moves the span of `x₀ = fromRows 1 0` onto that of a nearby frame `y`.
   -- The vectors have bump functions as slices, the one for `V' ⊕ W₁` twisted by `k`, and
-  -- `rowColExchangeIdentity_of_periods` compares periods.
+  -- `norm_sq_and_standardExchangeAt_of_periodIdentity` compares periods.
   obtain ⟨halfRank, hj⟩ : ∃ halfRank : ℕ, Fintype.card n = 2 * halfRank := exists_eq_mul_right_of_dvd hn
   obtain ⟨gramInverse, k, bump, hW⟩ := exists_contDiff_witt_and_bump (ι := InfinitePlace E)
     (J := signMatrix (t' ⊕ᵥ s)) (x₀ := fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ)) isHermitian
@@ -1128,7 +1128,7 @@ theorem exists_rowColExchangeIdentity_sum (D : X.Splitting W₁ b) [IsBaseAdapte
     lift μ to InfinitePlace E → ℕ using fun w ↦ (𝔠.weight_pos w).le
     exact hW.isPeriodIdentity D D₁ V' hj 𝔠 hv₁ Φ_slice Λ_slice
   obtain ⟨hρ_int, hρ_inv⟩ := hW.integrable_and_invariant_periodWeight
-  exact ⟨Φ, Λ, ρ, Λ_zero, hΦ, hΛ, rowColExchangeIdentity_of_periods X D D₁ V' _ hn (fun _ ↦ hW.bump_nonneg _)
+  exact ⟨Φ, Λ, ρ, Λ_zero, hΦ, hΛ, norm_sq_and_standardExchangeAt_of_periodIdentity X D D₁ V' _ hn (fun _ ↦ hW.bump_nonneg _)
     hW.eventually_bump_frameProjection_ne_zero hρ_int hρ_inv hΦ hΛ h_period (.inl h_vanish)⟩
 
 end New.Exchange

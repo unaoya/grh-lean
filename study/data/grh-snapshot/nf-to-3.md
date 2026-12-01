@@ -1,6 +1,6 @@
 ## grh-snapshot：正規形から ③ jet の付値 ≥ s_fin
 
-評価の頂点 `New.Parameters.norm_jet_minorProd_jetSeries_le`（New.Derivatives.Vacuum.Divisibility:212）。閉包（New の部分。正規形の存在定理と定義は箱）：402 宣言。そのうち**正規形の側** 12（箱を含む）、**ほかの入力** 390。正規形の側が直接使うほかの入力（入口）64。
+評価の頂点 `New.Parameters.norm_jet_minorProd_jetSeries_le`（New.Derivatives.Vacuum.Divisibility:211）。閉包（New の部分。正規形の存在定理と定義は箱）：402 宣言。そのうち**正規形の側** 12（箱を含む）、**ほかの入力** 390。正規形の側が直接使うほかの入力（入口）64。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -83,14 +83,14 @@ flowchart TD
 | `norm_jet_minorProd_le_of_charges` | Derivatives.Divisibility.Count:650 | 性質（定義だけ） | 44 | **The count with charges.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`, and `κ τ h` is the number of columns |
 | `norm_jet_minorProd_le_of_hasNormalForm` | Derivatives.Divisibility.Count:695 | 性質（定義だけ） | 28 | **The count.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, and the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`. |
 | `HasNormalForm` | Derivatives.FormalGroup.NormalForm:50 | 箱 | 8 | `F` has the normal form with the given numbers `ϖ` and `λ_{e j} = l e j`: `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral and `c_ϖ = ϖ ^ (p + 1) / p`. |
-| `HasNormalForm.prefactor_integral` | Derivatives.FormalGroup.NormalForm:186 | 性質（定義だけ） | 5 |  |
-| `HasNormalForm.substFactor` | Derivatives.FormalGroup.NormalForm:192 | 性質（定義だけ） | 6 | The integral factor after substituting the series `Z`. |
-| `HasNormalForm.substFactor_spec` | Derivatives.FormalGroup.NormalForm:199 | 性質（定義だけ） | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
-| `HasNormalForm.rescale` | Derivatives.FormalGroup.NormalForm:225 | 性質（定義だけ） | 15 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
-| `HasNormalForm.norm_coeff_subst_le_one` | Derivatives.FormalGroup.NormalForm:274 | 性質（定義だけ） | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)`. |
-| `hasNormalForm_atRoot` | Derivatives.FormalGroup.ThetaProducts:443 | 箱 | 45 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
-| `hasNormalForm_jetSeries_atRoot` | Derivatives.Vacuum.Divisibility:168 | 存在定理を使う | 40 | **Normal form at a non-split prime.** Let `V` be a standard hermitian space over the cyclotomic extension `E = P.E s` of `ℚ(√-d)` (`IsStd`: all signs are `+1` and the adelic point is the identity matrix), and let `p` be non-split: the chara |
-| `norm_jet_minorProd_jetSeries_le` | Derivatives.Vacuum.Divisibility:212 | 評価の頂点 | 30 | **Divisibility at non-split primes.** Let `f` be standard data of level one on the space of `n' × n` matrices (`hom` of the spaces `stdSpace`, whose forms are sums of norms of coordinates). |
+| `HasNormalForm.prefactor_integral` | Derivatives.FormalGroup.NormalForm:185 | 性質（定義だけ） | 5 |  |
+| `HasNormalForm.substFactor` | Derivatives.FormalGroup.NormalForm:191 | 性質（定義だけ） | 5 | The integral factor after substituting the series `Z`. |
+| `HasNormalForm.substFactor_spec` | Derivatives.FormalGroup.NormalForm:197 | 性質（定義だけ） | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
+| `HasNormalForm.rescale` | Derivatives.FormalGroup.NormalForm:223 | 性質（定義だけ） | 15 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
+| `HasNormalForm.norm_coeff_subst_le_one` | Derivatives.FormalGroup.NormalForm:272 | 性質（定義だけ） | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)`. |
+| `hasNormalForm_atRoot` | Derivatives.FormalGroup.ThetaProducts:443 | 箱 | 44 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
+| `hasNormalForm_jetSeries_atRoot` | Derivatives.Vacuum.Divisibility:168 | 存在定理を使う | 39 | **Normal form at a non-split prime.** Let `V` be a standard hermitian space over the cyclotomic extension `E = P.E s` of `ℚ(√-d)` (`IsStd`: all signs are `+1` and the adelic point is the identity matrix), and let `p` be non-split: the chara |
+| `norm_jet_minorProd_jetSeries_le` | Derivatives.Vacuum.Divisibility:211 | 評価の頂点 | 30 | **Divisibility at non-split primes.** Let `f` be standard data of level one on the space of `n' × n` matrices (`hom` of the spaces `stdSpace`, whose forms are sums of norms of coordinates). |
 
 ### ほかの入力の入口（モジュール順）
 
@@ -114,37 +114,37 @@ flowchart TD
 | `norm_jet_columnDetProd_subst` | Derivatives.Divisibility.Count:365 | thm | 9 | norm_jet_minorProd_le_of_isChargeExponent |
 | `norm_jet_le_of_isHomogeneous` | Derivatives.Divisibility.Count:96 | thm | 2 | norm_jet_minorProd_le_of_isChargeExponent |
 | `predictedDivisibility` | Derivatives.Divisibility.Count:420 | def | 4 | norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm |
-| `IsExemptPair` | Derivatives.Divisibility.NullFrames:175 | def | 1 | norm_jet_minorProd_le_of_isChargeExponent |
-| `PairingSide` | Derivatives.Divisibility.NullFrames:192 | inductive | 2 | norm_jet_minorProd_le_of_isChargeExponent |
-| `congruenceDirectionMatrices` | Derivatives.Divisibility.NullFrames:430 | def | 17 | norm_jet_minorProd_le_of_isChargeExponent |
-| `deductionTerm` | Derivatives.Divisibility.NullFrames:162 | def | 1 | norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_isChargeExponent |
-| `exists_congruenceDirectionInputs` | Derivatives.Divisibility.NullFrames:442 | thm | 38 | norm_jet_minorProd_le_of_isChargeExponent |
-| `newDirection` | Derivatives.Divisibility.NullFrames:415 | def | 1 | norm_jet_minorProd_le_of_isChargeExponent |
+| `IsExemptPair` | Derivatives.Divisibility.NullFrames:171 | def | 1 | norm_jet_minorProd_le_of_isChargeExponent |
+| `PairingSide` | Derivatives.Divisibility.NullFrames:188 | inductive | 2 | norm_jet_minorProd_le_of_isChargeExponent |
+| `congruenceDirectionMatrices` | Derivatives.Divisibility.NullFrames:426 | def | 17 | norm_jet_minorProd_le_of_isChargeExponent |
+| `deductionTerm` | Derivatives.Divisibility.NullFrames:158 | def | 1 | norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_isChargeExponent |
+| `exists_congruenceDirectionInputs` | Derivatives.Divisibility.NullFrames:437 | thm | 38 | norm_jet_minorProd_le_of_isChargeExponent |
+| `newDirection` | Derivatives.Divisibility.NullFrames:411 | def | 1 | norm_jet_minorProd_le_of_isChargeExponent |
 | `cmCurve` | Derivatives.FormalGroup.CMCurve:21 | def | 7 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le |
 | `cmPeriod` | Derivatives.FormalGroup.CMCurve:26 | def | 7 | hasNormalForm_jetSeries_atRoot |
-| `exponentCouplingCoefficient` | Derivatives.FormalGroup.Exponent:846 | def | 25 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le |
-| `HasNormalForm.prefactor_eq` | Derivatives.FormalGroup.NormalForm:175 | thm | 7 | HasNormalForm.prefactor_integral、HasNormalForm.substFactor_spec |
+| `exponentCouplingCoefficient` | Derivatives.FormalGroup.Exponent:836 | def | 25 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le |
+| `HasNormalForm.prefactor_eq` | Derivatives.FormalGroup.NormalForm:174 | thm | 7 | HasNormalForm.prefactor_integral、HasNormalForm.substFactor_spec |
 | `constantCoeff_couplingSum` | Derivatives.FormalGroup.NormalForm:98 | thm | 5 | HasNormalForm.norm_coeff_subst_le_one、HasNormalForm.substFactor_spec |
 | `coupling` | Derivatives.FormalGroup.NormalForm:39 | def | 1 | HasNormalForm.norm_coeff_subst_le_one |
 | `couplingSum` | Derivatives.FormalGroup.NormalForm:44 | def | 2 | HasNormalForm、HasNormalForm.norm_coeff_subst_le_one、HasNormalForm.prefactor_integral、HasNormalForm.rescale、HasNormalForm.substFactor_spec、hasNormalForm_atRoot |
-| `dvd_coeff_subst_couplingSum` | Derivatives.FormalGroup.NormalForm:254 | thm | 7 | HasNormalForm.norm_coeff_subst_le_one |
+| `dvd_coeff_subst_couplingSum` | Derivatives.FormalGroup.NormalForm:252 | thm | 7 | HasNormalForm.norm_coeff_subst_le_one |
 | `norm_coeff_expSubst_smul_le_one` | Derivatives.FormalGroup.NormalForm:131 | thm | 1 | HasNormalForm.norm_coeff_subst_le_one |
 | `normalPrefactor` | Derivatives.FormalGroup.NormalForm:169 | def | 3 | HasNormalForm.prefactor_integral、HasNormalForm.substFactor、HasNormalForm.substFactor_spec |
 | `rescale_couplingSum` | Derivatives.FormalGroup.NormalForm:117 | thm | 8 | HasNormalForm.rescale |
 | `subst_expSubst` | Derivatives.FormalGroup.NormalForm:62 | thm | 1 | HasNormalForm.substFactor_spec |
-| `thetaProd` | Derivatives.FormalGroup.Resolution:162 | def | 1 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot |
+| `thetaProd` | Derivatives.FormalGroup.Resolution:158 | def | 1 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot |
 | `IsIntegralAbove` | Derivatives.FormalGroup.Resolution:68 | def | 1 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot |
 | `IsResolution` | Derivatives.FormalGroup.Resolution:59 | def | 2 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot |
-| `Space.jetSeries_mul_eq_rescale` | Derivatives.FormalGroup.Resolution:203 | thm | 1 | hasNormalForm_jetSeries_atRoot |
-| `daggerForms` | Derivatives.FormalGroup.Resolution:140 | def | 2 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot |
-| `map_rescale` | Derivatives.FormalGroup.Resolution:194 | thm | 1 | hasNormalForm_jetSeries_atRoot |
+| `Space.jetSeries_mul_eq_rescale` | Derivatives.FormalGroup.Resolution:199 | thm | 1 | hasNormalForm_jetSeries_atRoot |
+| `daggerForms` | Derivatives.FormalGroup.Resolution:136 | def | 2 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot |
+| `map_rescale` | Derivatives.FormalGroup.Resolution:190 | thm | 1 | hasNormalForm_jetSeries_atRoot |
 | `norm_pow_succ_div_mul_piPrimeInt` | Derivatives.FormalGroup.ThetaProducts:115 | thm | 7 | hasNormalForm_atRoot、norm_jet_minorProd_le_of_isChargeExponent |
 | `partner` | Derivatives.FormalGroup.ThetaProducts:107 | def | 33 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le、norm_jet_minorProd_le_of_charges、norm_jet_minorProd_le_of_hasNormalForm、norm_jet_minorProd_le_of_isChargeExponent |
 | `isIntegralAbove_of_finiteImage_mem` | Derivatives.Vacuum.Divisibility:139 | thm | 89 | hasNormalForm_jetSeries_atRoot |
 | `jetCouplingScale` | Derivatives.Vacuum.Divisibility:160 | def | 106 | hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le |
-| `integralAfter` | Derivatives.Vacuum.IntegralVacuum:435 | def | 11 | hasNormalForm_jetSeries_atRoot |
-| `standardData` | Derivatives.Vacuum.IntegralVacuum:445 | def | 154 | hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le |
-| `exists_jetSeries_map_eq_thetaProd_pow_mul` | Derivatives.Vacuum.StandardDataProducts:558 | thm | 257 | hasNormalForm_jetSeries_atRoot |
+| `integralAfter` | Derivatives.Vacuum.IntegralVacuum:427 | def | 11 | hasNormalForm_jetSeries_atRoot |
+| `standardData` | Derivatives.Vacuum.IntegralVacuum:437 | def | 154 | hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le |
+| `exists_jetSeries_map_eq_thetaProd_pow_mul` | Derivatives.Vacuum.StandardDataProducts:548 | thm | 257 | hasNormalForm_jetSeries_atRoot |
 | `areaScale` | Derivatives.Vacuum.TightFrames:104 | def | 7 | hasNormalForm_jetSeries_atRoot |
 | `jetScale` | Derivatives.Vacuum.TightFrames:114 | def | 92 | hasNormalForm_jetSeries_atRoot、norm_jet_minorProd_jetSeries_le |
 | `periodFactor` | Derivatives.Vacuum.TightFrames:107 | def | 89 | hasNormalForm_jetSeries_atRoot |

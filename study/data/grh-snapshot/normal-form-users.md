@@ -2,21 +2,21 @@
 
 | 宣言 | 場所 | 種類 | 使う評価 |
 |---|---:|---:|---:|
-| `CMLattice.coeff_two_mul_taylorVia_translatedX_pow` | Derivatives.FormalGroup.FrobeniusCongruence:387 | thm | ⓪③③′④ |
-| `CMLattice.derivative_derivative_taylorVia_translatedX` | Derivatives.FormalGroup.FrobeniusCongruence:328 | thm | ⓪③③′④ |
-| `CMLattice.derivative_pow_mul_derivative_taylorVia_translatedX` | Derivatives.FormalGroup.FrobeniusCongruence:341 | thm | ⓪③③′④ |
-| `CMLattice.derivative_taylorVia_translatedX_sq` | Derivatives.FormalGroup.FrobeniusCongruence:320 | thm | ⓪③③′④ |
-| `CMLattice.negLogThetaFrobeniusQuotient` | Derivatives.FormalGroup.FrobeniusCongruence:270 | def | ⓪③③′④ |
-| `CMLattice.negLogThetaFrobeniusQuotient_spec` | Derivatives.FormalGroup.FrobeniusCongruence:276 | thm | ⓪③③′④ |
-| `CMLattice.norm_coeff_pow_taylorVia_translatedX_lt_one` | Derivatives.FormalGroup.FrobeniusCongruence:397 | thm | ⓪③③′④ |
-| `CMLattice.norm_coeff_pow_taylorVia_translatedX_recursion_lt_one` | Derivatives.FormalGroup.FrobeniusCongruence:364 | thm | ⓪③③′④ |
-| `CMLattice.norm_coeff_smul_negLogTheta_sub_rescale_le` | Derivatives.FormalGroup.FrobeniusCongruence:207 | thm | ⓪③③′④ |
-| `CMLattice.norm_coeff_taylorVia_translatedX_eq_one` | Derivatives.FormalGroup.FrobeniusCongruence:434 | thm | ⓪③③′④ |
-| `CMLattice.norm_piPrime_mul_coeff_negLogTheta_le_one` | Derivatives.FormalGroup.FrobeniusCongruence:178 | thm | ⓪③③′④ |
+| `CMLattice.coeff_two_mul_taylorVia_translatedX_pow` | Derivatives.FormalGroup.FrobeniusCongruence:384 | thm | ⓪③③′④ |
+| `CMLattice.derivative_derivative_taylorVia_translatedX` | Derivatives.FormalGroup.FrobeniusCongruence:325 | thm | ⓪③③′④ |
+| `CMLattice.derivative_pow_mul_derivative_taylorVia_translatedX` | Derivatives.FormalGroup.FrobeniusCongruence:338 | thm | ⓪③③′④ |
+| `CMLattice.derivative_taylorVia_translatedX_sq` | Derivatives.FormalGroup.FrobeniusCongruence:317 | thm | ⓪③③′④ |
+| `CMLattice.negLogThetaFrobeniusQuotient` | Derivatives.FormalGroup.FrobeniusCongruence:268 | def | ⓪③③′④ |
+| `CMLattice.negLogThetaFrobeniusQuotient_spec` | Derivatives.FormalGroup.FrobeniusCongruence:273 | thm | ⓪③③′④ |
+| `CMLattice.norm_coeff_pow_taylorVia_translatedX_lt_one` | Derivatives.FormalGroup.FrobeniusCongruence:394 | thm | ⓪③③′④ |
+| `CMLattice.norm_coeff_pow_taylorVia_translatedX_recursion_lt_one` | Derivatives.FormalGroup.FrobeniusCongruence:361 | thm | ⓪③③′④ |
+| `CMLattice.norm_coeff_smul_negLogTheta_sub_rescale_le` | Derivatives.FormalGroup.FrobeniusCongruence:206 | thm | ⓪③③′④ |
+| `CMLattice.norm_coeff_taylorVia_translatedX_eq_one` | Derivatives.FormalGroup.FrobeniusCongruence:431 | thm | ⓪③③′④ |
+| `CMLattice.norm_piPrime_mul_coeff_negLogTheta_le_one` | Derivatives.FormalGroup.FrobeniusCongruence:177 | thm | ⓪③③′④ |
 | `CMLattice.rescaledThetaPolynomial` | Derivatives.FormalGroup.FrobeniusCongruence:146 | def | ⓪③③′④ |
-| `CMLattice.rescaledThetaPolynomial_spec` | Derivatives.FormalGroup.FrobeniusCongruence:152 | thm | ⓪③③′④ |
-| `CMLattice.thetaFrobeniusRemainder` | Derivatives.FormalGroup.FrobeniusCongruence:231 | def | ⓪③③′④ |
-| `CMLattice.thetaFrobeniusRemainder_spec` | Derivatives.FormalGroup.FrobeniusCongruence:237 | thm | ⓪③③′④ |
+| `CMLattice.rescaledThetaPolynomial_spec` | Derivatives.FormalGroup.FrobeniusCongruence:151 | thm | ⓪③③′④ |
+| `CMLattice.thetaFrobeniusRemainder` | Derivatives.FormalGroup.FrobeniusCongruence:230 | def | ⓪③③′④ |
+| `CMLattice.thetaFrobeniusRemainder_spec` | Derivatives.FormalGroup.FrobeniusCongruence:235 | thm | ⓪③③′④ |
 | `lt_primeNorm_of_chiK_eq_neg_one` | Derivatives.FormalGroup.FrobeniusCongruence:68 | thm | ⓪③③′④ |
 | `ne_two_of_chiK_ne_one` | Derivatives.FormalGroup.FrobeniusCongruence:55 | thm | ⓪③③′④ |
 | `norm_piPrime_le_norm_mul_succ` | Derivatives.FormalGroup.FrobeniusCongruence:129 | thm | ⓪③③′④ |
@@ -51,5 +51,5 @@
 | ② | 476 | 65 | New.Reduction.Data（43）、New.Foundation.Fields（21）、New.Derivatives.FormalGroup（1） |
 | ③ | 490 | 188 | New.Derivatives.FormalGroup（123）、New.Reduction.Data（43）、New.Foundation.Fields（22） |
 | ③′ | 510 | 188 | New.Derivatives.FormalGroup（123）、New.Reduction.Data（43）、New.Foundation.Fields（22） |
-| ④ | 771 | 188 | New.Derivatives.FormalGroup（123）、New.Reduction.Data（43）、New.Foundation.Fields（22） |
+| ④ | 766 | 188 | New.Derivatives.FormalGroup（123）、New.Reduction.Data（43）、New.Foundation.Fields（22） |
 

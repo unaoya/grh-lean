@@ -9,10 +9,10 @@ public import New.Derivatives.Sharpness.Cases
   coefficient of degree `l` of an indicator datum, times the factor `vacuumScale ^ 12` of the
   integral vacuum, has valuation at most `val₁₂(l) + v(M ^ (12 f) c₀)`, where `c₀` is a value of the
   integral vacuum.
-* `New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`: for degrees `l` between the weights
-  `κ` and `κ + x ^ 42`, with `x = D.x`, there is one number `t ≠ 0` with small conjugates such that
-  at every prime some Taylor coefficient of degree `l` of an indicator datum, times `∏ l!` and the
-  factor `vacuumScale ^ 12` of the integral vacuum, has valuation at most `S_p + v(t)`.
+* `New.Data.sharpnessVacuumScale_spec`: for `κ ≤ l ≤ κ + x ^ 42`, a point `y` with nonzero integral
+  vacuum gives a scalar `t = D.sharpnessVacuumScale l y` with small conjugates. At every prime some
+  Taylor coefficient of degree `l` of an indicator datum, times `∏ l!` and `vacuumScale ^ 12`, has
+  valuation at most `S_p + v(t)`.
 
 The theta product times monomials in the function `y` along the forms of a tight frame is the Taylor
 series of a vector with integral values, and Fourier inversion expands that vector in translates of
@@ -155,8 +155,7 @@ noncomputable abbrev indicatorDatum {P : Parameters} (D : Data P) (𝔪 : Modulu
     (y₀ : Matrix (Fin 12) Unit 𝔪.ResidueRing) : 𝒮 D.twelveSpace :=
   modDatum (stdSpace D.E Unit) (stdSpace D.E (Fin 12)) 𝔪 (Pi.single y₀ 1) Fock.vacVector
 
-/-- Maximum norm of the evaluation of a linear form on the residue-class indicators.
-Rewritten from `New.Data.exists_norm_le_norm_indicatorDatum`. -/
+/-- Maximum norm of the evaluation of a linear form on the residue-class indicators. -/
 noncomputable def indicatorDatumNormMax {P : Parameters} {p : ℕ} [Fact p.Prime] [PadicPlace p]
     (D : Data P) (𝔪 : Modulus D.E) (L : 𝒮 D.twelveSpace →ₗ[ℂ] ℂ) : ℝ :=
   (univ : Finset (Matrix (Fin 12) Unit 𝔪.ResidueRing)).sup' univ_nonempty fun y₀ ↦
@@ -169,15 +168,13 @@ lemma norm_le_indicatorDatumNormMax {P : Parameters} {p : ℕ} [Fact p.Prime] [P
   unfold indicatorDatumNormMax
   exact Finset.le_sup' (fun y ↦ ‖(ιₚ (L (D.indicatorDatum 𝔪 y)) : ℂ_[p])‖) (mem_univ y₀)
 
-/-- Use the first maximizing residue class in the supplied order.
-Rewritten from `New.Data.exists_indicatorDatumNormMax_eq`. -/
+/-- Use the first maximizing residue class in the supplied order. -/
 noncomputable def indicatorDatumMaximizer {P : Parameters} {p : ℕ} [Fact p.Prime] [PadicPlace p]
     (D : Data P) {𝔪 : Modulus D.E} (L : 𝒮 D.twelveSpace →ₗ[ℂ] ℂ)
     (order : List (Matrix (Fin 12) Unit 𝔪.ResidueRing)) : Matrix (Fin 12) Unit 𝔪.ResidueRing :=
   (order.argmax fun y₀ ↦ ‖(ιₚ (L (D.indicatorDatum 𝔪 y₀)) : ℂ_[p])‖).getD 0
 
-/-- An order containing all residue classes gives a maximizer.
-Rewritten from `New.Data.exists_indicatorDatumNormMax_eq`. -/
+/-- An order containing all residue classes gives a maximizer. -/
 lemma indicatorDatumMaximizer_spec {P : Parameters} {p : ℕ} [Fact p.Prime] [PadicPlace p]
     (D : Data P) {𝔪 : Modulus D.E} (L : 𝒮 D.twelveSpace →ₗ[ℂ] ℂ)
     (order : List (Matrix (Fin 12) Unit 𝔪.ResidueRing)) (h_order : ∀ y, y ∈ order) :
@@ -200,8 +197,7 @@ lemma indicatorDatumMaximizer_spec {P : Parameters} {p : ℕ} [Fact p.Prime] [Pa
     change v y ≤ v j
     exact List.le_of_mem_argmax (h_order y) h_j
 
-/-- Degrees of the monomial section `θ^(c - 3e) (y θ^3)^e` in each copy.
-Rewritten from `New.Data.exists_integral_isThetaFunction_twelveTaylor_eq`. -/
+/-- Degrees of the monomial section `θ^(c - 3e) (y θ^3)^e` in each copy. -/
 def twelveMonomialDegrees {J : Type} (c : J → ℕ) (e : Fin 12 → J → ℕ)
     (x : J × Fin 12 × Unit) : ℕ × ℕ × ℕ :=
   (c x.1 - e x.2.1 x.1 * 3, 0, e x.2.1 x.1)
@@ -273,8 +269,7 @@ finite adeles `𝔸f E` and `α` the finite idele of the Weil data of `E`. Let i
 fixed by the signed translations along `π_M 𝔞₀¹²`. Let `𝔪 = (π_M)`. For every linear form `L` and
 every vector `y` over `𝔸f E` there is a class `y₀` modulo `𝔪` such that the valuation of
 `L (indicatorDatum 𝔪 y₀)` is at most that of `M ^ (12 f) L(F)` times the value of the vacuum at
-`finVec y`. The upper bound on the norm is the maximum over all residue classes.
-Rewritten from `New.Data.exists_norm_le_norm_indicatorDatum`. -/
+`finVec y`. The upper bound on the norm is the maximum over all residue classes. -/
 lemma norm_le_norm_indicatorDatumMax {P : Parameters} {p : ℕ} [Fact p.Prime] [PadicPlace p]
     (D : Data P) {F : 𝒮 D.twelveSpace}
     (hF_int : ∀ x : Fin 12 × Unit → 𝔸f D.E, ‖(ιₚ (F (finVec x)) : ℂ_[p])‖ ≤ 1)
@@ -340,7 +335,6 @@ valuation at most `r`, where `Θ = ∏ θ(μ_i z) ^ c i` and each `H` is an inte
 `y₀` modulo `𝔪 = (π_M)`, `π_M = D.piM`, some coefficient of degree `l` of the rescaled Taylor series
 (`twelveTaylor`) of the theta function of `indicatorDatum 𝔪 y₀`, times `vacuumScale ^ 12`, has
 valuation at most `r + v(M ^ (12 f) c₀)`.
-Rewritten from `New.Data.exists_le_norm_coeff_indicatorDatum` using the finite residue-class maximum.
 
 The vacuum is the Gaussian times the twisted indicator of the standard lattice, on the adelic
 `12 × 1` matrices over `E` (`twelveSpace`); `indicatorDatum 𝔪 y₀` is the vacuum with its part at the
@@ -436,8 +430,7 @@ lemma norm_map_mul_intVacuum_le {P : Parameters} (D : Data P) {l : D.Φ → ℕ}
 
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.univ in
-/-- The scalar used in the sharpness bound at a specified finite vacuum point.
-Rewritten from `New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff`. -/
+/-- The scalar used in the sharpness bound at a specified finite vacuum point. -/
 noncomputable def sharpnessVacuumScale {P : Parameters} (D : Data P) (l : D.Φ → ℕ)
     (y : Fin 12 × Unit → 𝔸f D.E) : ℂ :=
   (D.M ^ (D.f * 12) * ∏ τ : D.Φ, D.lossProduct (l τ) ^ 2 : ℕ) *
@@ -523,21 +516,6 @@ theorem sharpnessVacuumScale_spec {P : Parameters} (D : Data P) (l : D.Φ → �
         rw [← h_normLoss, ← h_normFactorial, h_factor]
         simp only [map_mul, map_div₀, map_pow, norm_mul, norm_div, norm_pow]
         ring
-
-/-- The sharpness scale at some finite point with nonzero integral vacuum.
-HANDOFF: use `sharpnessVacuumScale` and `sharpnessVacuumScale_spec` with the vacuum point. -/
-theorem exists_rpow_neg_localPrimeSumTotal_le_norm_coeff {P : Parameters} (D : Data P) (l : D.Φ → ℕ)
-    (hl : ∀ τ : D.Φ, (D.weight τ : ℝ) ≤ l τ ∧ l τ ≤ (D.weight τ : ℝ) + D.x ^ 42) :
-    ∃ t : ℂ, t ≠ 0 ∧
-      (∀ σ : ℂ ≃+* ℂ, ‖σ t‖ ≤ exp (D.f * D.m / D.k * D.b)) ∧
-      ∀ 𝔪 : Modulus D.E, 𝔪.ideal = .span {D.piM} → ∀ (p : ℕ) [Fact p.Prime] [PadicPlace p],
-        ∃ (γ : D.Φ × Fin 12 × Unit →₀ ℕ) (y₀ : Matrix (Fin 12) Unit 𝔪.ResidueRing),
-          (∀ τ : D.Φ, ∑ b : Fin 12, γ (τ, b, ()) = l τ) ∧
-          p ^ (-D.localPrimeSumTotal p) ≤ ‖ιₚ
-            (P.vacuumScale D.towerExp ^ 12 / t * (∏ τ : D.Φ, (l τ)!) *
-            coeff γ (D.twelveTaylor (D.indicatorDatum 𝔪 y₀)))‖ := by
-  obtain ⟨y, hy⟩ := exists_intVacuum_ne_zero (V := D.twelveSpace)
-  exact ⟨D.sharpnessVacuumScale l y, D.sharpnessVacuumScale_spec l hl y hy⟩
 
 end Data
 

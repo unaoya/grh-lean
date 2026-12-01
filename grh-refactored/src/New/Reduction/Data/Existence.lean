@@ -78,8 +78,7 @@ lemma eq_of_add_mul_eq_of_sum_sq_eq {ι : Type*} [Fintype ι] {α α' : ℕ} {u 
   have h_eq : u = v := funext fun l ↦ by nlinarith [h_coord l]
   exact ⟨h_eq, h_eq.symm⟩
 
-/-- Largest index in a bounded search, returning zero if no index matches.
-Rewritten from `exists_three_term_free`. -/
+/-- Largest index in a bounded search, returning zero if no index matches. -/
 def lastIndex (N : ℕ) (P : ℕ → Prop) [DecidablePred P] : ℕ :=
   ((range (N + 1)).filter P).sup id
 
@@ -93,19 +92,17 @@ private lemma lastIndex_spec {N : ℕ} {P : ℕ → Prop} [DecidablePred P]
   exact (mem_filter.1 hm).2
 
 open scoped Classical in
-/-- Squared radius of a sufficiently large sphere in the digit box.
-Rewritten from `exists_three_term_free`. -/
+/-- Squared radius of a sufficiently large sphere in the digit box. -/
 noncomputable def behrendRadius (n H : ℕ) : ℕ :=
   lastIndex (n * (H - 1) ^ 2) fun k ↦ (H ^ n / (n * H ^ 2) : ℝ) ≤ #(sphere n H k)
 
-/-- Integers whose digits lie on the specified sphere.
-Rewritten from `exists_three_term_free`. -/
+/-- Integers whose digits lie on the specified sphere. -/
 noncomputable def behrendExponents (n H L : ℕ) : Finset ℕ :=
   (sphere n H (behrendRadius n H)).image (map (L * H))
 
 /-- **Behrend's sets.** If `0 < L` and `(L H) ^ n ≤ o`, there is a set `S` of at least
 `H ^ n / (n H ^ 2)` integers in `[0, o)` such that a congruence `(α + α') e₂ ≡ α e₁ + α' e₃`
-modulo `o`, with `e₁, e₂, e₃ ∈ S`, `α, α' > 0` and `α + α' ≤ L`, forces `e₁ = e₂ = e₃`. Rewritten from `exists_three_term_free`. -/
+modulo `o`, with `e₁, e₂, e₃ ∈ S`, `α, α' > 0` and `α + α' ≤ L`, forces `e₁ = e₂ = e₃`. -/
 lemma behrendExponents_spec {n H L o : ℕ} (hL : 0 < L) (ho : (L * H) ^ n ≤ o) :
     let S := behrendExponents n H L
     (∀ e ∈ S, e < o) ∧
@@ -155,13 +152,13 @@ lemma behrendExponents_spec {n H L o : ℕ} (hL : 0 < L) (ho : (L * H) ^ n ≤ o
   exact (eq_of_add_mul_eq_of_sum_sq_eq hα hα' (fun l ↦ mod_cast congrFun h_mean l)
     (hu_sq.trans hv_sq.symm) (hv_sq.trans hw_sq.symm)).imp (congrArg _) (congrArg _)
 
-/-- Two-adic exponent of the base conductor. Rewritten from `Parameters.exists_orderOf_placeClass_eq`. -/
+/-- Two-adic exponent of the base conductor. -/
 def Parameters.baseTwoExponent (P : Parameters) : ℕ := P.q₀.factorization 2
 
 /-- The infinite places `P.Φ s` of `E = P.E s` form the group `(ℤ/q₁)ˣ`, `q₁ = P.q₁ s`;
 `P.placeOfInt s ν` is the place of the residue of an integer `ν` prime to `q₁`, and `P.placeClass`
 reduces a place modulo a divisor of `q₁`. The place of `g = 1 + 3 l₀ q₀`, where `q₀ = P.q₀` and
-`l₀ = 3 ^ (⌊log₃ s⌋ + 4)`, has order `2 ^ s` modulo some power `2 ^ (s + v)` that divides `q₁`. Rewritten from `Parameters.exists_orderOf_placeClass_eq`. -/
+`l₀ = 3 ^ (⌊log₃ s⌋ + 4)`, has order `2 ^ s` modulo some power `2 ^ (s + v)` that divides `q₁`. -/
 lemma Parameters.baseTwoExponent_spec (P : Parameters) (s : ℕ) :
     let v := P.baseTwoExponent
     (2 ^ (s + v) ∣ P.q₁ s) ∧ ∀ hv : 2 ^ (s + v) ∣ P.q₁ s,
@@ -212,8 +209,7 @@ lemma modEq_orderOf_of_div_pow_eq {G : Type*} [CommGroup G] {g : G} {e₁ e₂ e
         simpa only [← pow_mul, ← pow_add, mul_comm e₂] using h_eq
     _ = g ^ (a * e₁ + b * e₃ + e₁ * b) := by ring_nf
 
-/-- Places obtained by applying the Behrend exponents to the chosen generator.
-Rewritten from `Parameters.exists_large_isSparse`. -/
+/-- Places obtained by applying the Behrend exponents to the chosen generator. -/
 noncomputable def Parameters.behrendPlaces (P : Parameters) (s n H : ℕ) : Finset (P.Φ s) :=
   let g := P.placeOfInt s (3 * l₀ s * P.q₀ + 1 : ℕ)
   (behrendExponents n H (2 * l₀ s)).image fun e ↦ P.placeOfInt s (-1) * g ^ e
@@ -221,7 +217,7 @@ noncomputable def Parameters.behrendPlaces (P : Parameters) (s n H : ℕ) : Fins
 /-- If `(2 l₀ H) ^ n ≤ 2 ^ s` and `2 l₀ (L + 1) < 2 ^ s`, there is a set of at least
 `H ^ n / (n H ^ 2)` places of class `-1` modulo `q₀` that is sparse for the primes `ℓ ≤ L`: it has
 no places `σ, τ, ρ` with `τ / σ ≡ ± ℓ ^ i` and `ρ / σ ≡ ± ℓ ^ j`, `0 < i < j < l₀`, modulo the part
-of `q₁` prime to `ℓ`. Rewritten from `Parameters.exists_large_isSparse`. -/
+of `q₁` prime to `ℓ`. -/
 lemma Parameters.behrendPlaces_spec (P : Parameters) {s n H L : ℕ}
     (h_room : (2 * l₀ s * H) ^ n ≤ 2 ^ s) (hL : 2 * l₀ s * (L + 1) < 2 ^ s) :
     let T := P.behrendPlaces s n H
@@ -299,12 +295,11 @@ lemma Parameters.behrendPlaces_spec (P : Parameters) {s n H L : ℕ}
     nlinarith only [h_order, h_small, hL]
 
 open scoped Classical in
-/-- Dyadic exponent setting the side length of the digit box.
-Rewritten from `Parameters.exists_isSparse`. -/
+/-- Dyadic exponent setting the side length of the digit box. -/
 noncomputable def sparseBoxExponent (s n : ℕ) (W : ℝ) : ℕ :=
   lastIndex s fun k ↦ (2 ^ n : ℝ) ^ k ≤ 2 ^ s / W ∧ 2 ^ s / W < (2 ^ n : ℝ) ^ (k + 1)
 
-/-- Sparse set at the specified weight scale. Rewritten from `Parameters.exists_isSparse`. -/
+/-- Sparse set at the specified weight scale. -/
 noncomputable def Parameters.sparsePlaces (P : Parameters) (s n : ℕ) (W : ℝ) : Finset (P.Φ s) :=
   P.behrendPlaces s n (2 ^ sparseBoxExponent s n W)
 
@@ -312,7 +307,7 @@ noncomputable def Parameters.sparsePlaces (P : Parameters) (s n : ℕ) (W : ℝ)
 `(ℤ/q₁)ˣ`. Let `0 < n`, `1 ≤ W ≤ 2 ^ s ≤ W ^ n`, `(2 l₀) ^ n ≤ W`, `3 l₀ n 2 ^ n ≤ W ^ 3` and
 `2 l₀ (L + 1) < 2 ^ s`. There is a set of at least `towerDeg s / W ^ 6` places of class `-1` modulo
 `q₀` that is sparse for the primes `ℓ ≤ L`: it has no places `σ, τ, ρ` with `τ / σ ≡ ± ℓ ^ i` and
-`ρ / σ ≡ ± ℓ ^ j`, `0 < i < j < l₀`, modulo the part of `q₁` prime to `ℓ`. Rewritten from `Parameters.exists_isSparse`. -/
+`ρ / σ ≡ ± ℓ ^ j`, `0 < i < j < l₀`, modulo the part of `q₁` prime to `ℓ`. -/
 lemma Parameters.sparsePlaces_spec (P : Parameters) {s n L : ℕ} {W : ℝ} (hn : 0 < n) (hW : 1 ≤ W)
     (h_lower : W ≤ 2 ^ s) (h_upper : 2 ^ s ≤ W ^ n) (h_room : (2 * l₀ s) ^ n ≤ W)
     (h_count : 3 * l₀ s * n * 2 ^ n ≤ W ^ 3) (hL : 2 * l₀ s * (L + 1) < 2 ^ s) :
@@ -359,8 +354,7 @@ def primePlacePairs (h : ℕ) : List (Fin (h + 1) × Fin (h + 1)) :=
   (List.finRange (h + 1)).flatMap fun i ↦ (List.finRange (h + 1)).map fun j ↦ (i, j)
 
 open scoped Classical in
-/-- The first pair of distinct indices whose prime ideals have the same ideal class.
-Rewritten from `New.exists_ne_isPrincipal_mul`. -/
+/-- The first pair of distinct indices whose prime ideals have the same ideal class. -/
 noncomputable def firstRepeatedPrimeClass {K : Type*} [Field K] [NumberField K]
     (I : Fin (classNumber K + 1) → FinPlace K) : Fin (classNumber K + 1) × Fin (classNumber K + 1) :=
   ((primePlacePairs (classNumber K)).find? fun ij ↦
@@ -415,8 +409,7 @@ lemma Parameters.IsPrincipalLevelPrime.mul_mem_Icc {P : Parameters} {s p₀ p₁
     by grw [Nat.cast_mul, hp₀.mem_Icc.2, hp₁.mem_Icc.2, ← pow_add]⟩
 
 open scoped Classical in
-/-- The first prime in the specified logarithmic window and congruence class.
-Rewritten from `New.Parameters.exists_prime_log_mem_Icc_mul_star_eq`. -/
+/-- The first prime in the specified logarithmic window and congruence class. -/
 noncomputable def firstPrimeInLogWindow (m : ℕ) (L U : ℝ) : ℕ :=
   ((List.range (⌊exp U⌋₊ + 1)).find? fun n ↦
     decide (n.Prime ∧ n ≡ 1 [MOD m] ∧ L ≤ log n ∧ log n ≤ U)).getD 0
@@ -477,21 +470,18 @@ private lemma betaKNorm_spec (d : ℕ) [PrimeSevenModEight d] (a b : ℤ) :
     Int.cast_mul, Int.cast_natCast]
   linear_combination ((b : 𝓞 (QuadField d)) ^ 2) * betaK_mul_one_sub d
 
-/-- Candidate coordinates in increasing order, with an integral bound on either coordinate.
-Rewritten from `New.Parameters.exists_prime_pair_norm`. -/
+/-- Candidate coordinates in increasing order, with an integral bound on either coordinate. -/
 def primePairNormCandidates (N : ℕ) : List (ℤ × ℤ) :=
   let B := 2 * N + 1
   let coords := (List.range (2 * B + 1)).map (fun j : ℕ ↦ (j : ℤ) - B)
   coords.flatMap fun a ↦ coords.map fun b ↦ (a, b)
 
-/-- Read the first integral solution to the binary quadratic norm equation.
-Rewritten from `New.Parameters.exists_prime_pair_norm`. -/
+/-- Read the first integral solution to the binary quadratic norm equation. -/
 noncomputable def primePairNormElement (d : ℕ) [PrimeSevenModEight d] (N : ℕ) : 𝓞 (QuadField d) :=
   let ab := ((primePairNormCandidates N).find? fun ab ↦ betaKNorm d ab.1 ab.2 == (N : ℤ)).getD (0, 0)
   (ab.1 : 𝓞 (QuadField d)) + ab.2 * betaK d
 
-/-- Any solution of the norm equation guarantees that the bounded search succeeds.
-Rewritten from `New.Parameters.exists_prime_pair_norm`. -/
+/-- Any solution of the norm equation guarantees that the bounded search succeeds. -/
 lemma primePairNormElement_spec (d : ℕ) [PrimeSevenModEight d] {N : ℕ}
     (h : ∃ α : 𝓞 (QuadField d), α * star α = N) :
     primePairNormElement d N * star (primePairNormElement d N) = N := by
@@ -606,17 +596,14 @@ lemma Parameters.exists_prime_pair_norm (P : Parameters) (s : ℕ) {W L : ℝ} (
   exact ⟨p ij.1, p ij.2, primePairNormElement P.d N, h_inj.ne hij,
     h_level ij.1, h_level ij.2, by simpa [N] using primePairNormElement_spec P.d h_norm⟩
 
-/-- First coordinate of a two-square representation, in increasing order.
-Rewritten from `Parameters.exists_mul_star_eq_prime`. -/
+/-- First coordinate of a two-square representation, in increasing order. -/
 def firstSquareCoordinate (N : ℕ) : ℕ :=
   ((List.range (N.sqrt + 1)).find? fun a ↦ a ^ 2 + (N - a ^ 2).sqrt ^ 2 == N).getD 0
 
-/-- The remaining coordinate is the square root of the remainder.
-Rewritten from `Parameters.exists_mul_star_eq_prime`. -/
+/-- The remaining coordinate is the square root of the remainder. -/
 def secondSquareCoordinate (N : ℕ) : ℕ := (N - firstSquareCoordinate N ^ 2).sqrt
 
-/-- Fermat's theorem ensures the bounded search succeeds.
-Rewritten from `Parameters.exists_mul_star_eq_prime`. -/
+/-- Fermat's theorem ensures the bounded search succeeds. -/
 lemma squareCoordinates_spec {N : ℕ} (hN : N.Prime) (h_mod : N ≡ 1 [MOD 4]) :
     firstSquareCoordinate N ^ 2 + secondSquareCoordinate N ^ 2 = N := by
   have : Fact N.Prime := ⟨hN⟩
@@ -633,13 +620,11 @@ lemma squareCoordinates_spec {N : ℕ} (hN : N.Prime) (h_mod : N ≡ 1 [MOD 4]) 
     have hfirst : firstSquareCoordinate N = k := congrArg (fun o ↦ o.getD 0) he
     simpa [secondSquareCoordinate, hfirst] using (beq_iff_eq.mp hk)
 
-/-- Gaussian integer of norm N, using the explicit tower root.
-Rewritten from `Parameters.exists_mul_star_eq_prime`. -/
+/-- Gaussian integer of norm N, using the explicit tower root. -/
 noncomputable def Parameters.primeNormElement (P : Parameters) (s N : ℕ) :
     𝓞 (P.E s) := firstSquareCoordinate N + secondSquareCoordinate N * HasPrimitiveRoot5040.fourthRoot (P.towerRoot5040_spec s).toInteger
 
-/-- The product with the conjugate is the given prime.
-Rewritten from `Parameters.exists_mul_star_eq_prime`. -/
+/-- The product with the conjugate is the given prime. -/
 lemma Parameters.primeNormElement_spec (P : Parameters) (s : ℕ) {N : ℕ}
     (hN : N.Prime) (h_mod : N ≡ 1 [MOD 4]) :
     P.primeNormElement s N * star (P.primeNormElement s N) = N := by
@@ -650,12 +635,11 @@ lemma Parameters.primeNormElement_spec (P : Parameters) (s : ℕ) {N : ℕ}
   linear_combination hab - (secondSquareCoordinate N : 𝓞 (P.E s)) ^ 2 * hi_sq
 
 /-- Exponent just below the first power of `q` reaching `z`, computed by the ceiling
-logarithm of the integer ceiling. Extracted from the least-power estimate.
-Rewritten to give the construction explicitly. -/
+logarithm of the integer ceiling. Extracted from the least-power estimate. -/
 noncomputable def lowerPowerExponent (q : ℕ) (z : ℝ) : ℕ := (Nat.clog q ⌈z⌉₊).pred
 
 /-- The next power is the least power reaching the threshold, while the preceding power is below
-it. Rewritten using the ceiling logarithm. -/
+it. -/
 lemma lowerPowerExponent_spec {q : ℕ} {z : ℝ} (hq : 1 < q) (hz : 1 < z) :
     let e := lowerPowerExponent q z
     IsLeast {n : ℕ | (∃ j : ℕ, n = q ^ j) ∧ z ≤ n} (q ^ (e + 1)) ∧ (q : ℝ) ^ e < z := by
@@ -668,20 +652,21 @@ lemma lowerPowerExponent_spec {q : ℕ} {z : ℝ} (hq : 1 < q) (hz : 1 < z) :
     exact Nat.pow_le_pow_right hq.le ((Nat.clog_le_iff_le_pow hq).2 (Nat.ceil_le.mpr hj))
   · exact_mod_cast Nat.lt_ceil.mp (Nat.pow_pred_clog_lt_self hq hceil)
 
-/-- The first reduction rank, split from `reductionRanks` (originally `exists_isLeast_two_pow_three_pow`). -/
+/-- The least power of `2` at least `exp (y / 2)`. -/
 noncomputable def reductionBinaryRank (y : ℝ) : ℕ :=
   2 ^ (lowerPowerExponent 2 (exp (y / 2)) + 1)
 
-/-- The second reduction rank, split from `reductionRanks` (originally `exists_isLeast_two_pow_three_pow`). -/
+/-- The least power of `3` at least `exp (5 * y)`. -/
 noncomputable def reductionTernaryRank (y : ℝ) : ℕ :=
   3 ^ (lowerPowerExponent 3 (exp (5 * y)) + 1)
 
-/-- The tower exponent, split from `reductionRanks` (originally `exists_isLeast_two_pow_three_pow`). -/
+/-- The tower exponent, which is `22` times the exponent in `reductionBinaryRank y`. -/
 noncomputable def reductionTowerExponent (y : ℝ) : ℕ :=
   (lowerPowerExponent 2 (exp (y / 2)) + 1) * 22
 
-/-- Minimality and size bounds for the three expressions formerly bundled by `reductionRanks` in the rewrite of `exists_isLeast_two_pow_three_pow`.
-Their power and exponent formulas hold by definition. -/
+/-- For `y ≥ 2`, the binary and ternary ranks are the least powers above their thresholds and
+are at most `2 * exp (y / 2)` and `3 * exp (5 * y)`, respectively. The tower exponent is at
+most `32 * y`. -/
 lemma reductionRanks_spec {y : ℝ} (hy : 2 ≤ y) :
     IsLeast {n : ℕ | (∃ j : ℕ, n = 2 ^ j) ∧ exp (y / 2) ≤ n} (reductionBinaryRank y) ∧
     IsLeast {n : ℕ | (∃ j : ℕ, n = 3 ^ j) ∧ exp (5 * y) ≤ n} (reductionTernaryRank y) ∧
@@ -742,12 +727,10 @@ lemma log_floor_exp_mem_Icc {W : ℝ} (hW : 0 ≤ W) : log ⌊exp W⌋₊ ∈ Se
   -- `exp W ≤ ⌊exp W⌋ e`, since `exp W < ⌊exp W⌋ + 1 ≤ 2 ⌊exp W⌋` and `2 ≤ e`
   exact ⟨by nlinarith [Nat.lt_floor_add_one (exp W), add_one_le_exp 1], Nat.floor_le (exp_pos W).le⟩
 
-/-- First multiple of `q` strictly above `exp U`. Extracted from the scale construction.
-Rewritten to give the construction explicitly. -/
+/-- First multiple of `q` strictly above `exp U`. Extracted from the scale construction. -/
 noncomputable def firstMultipleAboveExp (q : ℕ) (U : ℝ) : ℕ := q * (⌊exp U / q⌋₊ + 1)
 
-/-- The least multiple of `q` that exceeds `exp U` has logarithm in `[U, U + 1]` if `q ≤ exp U`.
-Rewritten using the explicit construction. -/
+/-- The least multiple of `q` that exceeds `exp U` has logarithm in `[U, U + 1]` if `q ≤ exp U`. -/
 lemma firstMultipleAboveExp_spec {q : ℕ} {U : ℝ} (hq : 0 < q) (h_le : q ≤ exp U) :
     let b := firstMultipleAboveExp q U
     IsLeast {b : ℕ | q ∣ b ∧ exp U < b} b ∧ log b ∈ Set.Icc U (U + 1) := by
@@ -773,8 +756,7 @@ lemma pow_mul_exp_le_exp_pow_six {n : ℕ} {W : ℝ} (hW : 1 ≤ W) (hn : n + 1 
     _ ≤ exp (W ^ 6) := by grw [hn, ← sq, pow_le_pow_right₀ hW (by norm_num : 2 ≤ 6)]
 
 /-- The scale `b`, the least multiple of `q x₁` above `exp (W ^ 6)`, where `x₁ = ⌊exp W⌋` and
-`q ≤ W ^ n`: `log b` lies in `[W ^ 6, W ^ 6 + 1]`, and `log log b` in `[6 log W, 6 log W + 1]`.
-Rewritten using the explicit construction. -/
+`q ≤ W ^ n`: `log b` lies in `[W ^ 6, W ^ 6 + 1]`, and `log log b` in `[6 log W, 6 log W + 1]`. -/
 lemma firstMultiple_log_log_bounds {q n : ℕ} {W : ℝ} (hq : 0 < q) (hW : 1 ≤ W)
     (hn : n + 1 ≤ W) (hq_le : q ≤ W ^ n) :
     let b := firstMultipleAboveExp (q * ⌊exp W⌋₊) (W ^ 6)
@@ -796,7 +778,7 @@ lemma firstMultiple_log_log_bounds {q n : ℕ} {W : ℝ} (hq : 0 < q) (hW : 1 �
 `towerDeg s / W ^ 6` places of class `-1` modulo `q₀` form a set that is sparse for the primes
 `ℓ ≤ k t`, where `k = r + 1 - m` and `t = 5 r`: it has no places `σ, τ, ρ` with `τ / σ ≡ ± ℓ ^ i`
 and `ρ / σ ≡ ± ℓ ^ j`, `0 < i < j < l₀`, modulo the part of `q₁` prime to `ℓ`
-(`Parameters.IsSparse`). Rewritten from `Parameters.exists_isSparse_of_ranks`. -/
+(`Parameters.IsSparse`). -/
 lemma Parameters.sparsePlaces_ranks_spec (P : Parameters) {m r s n : ℕ} {y W : ℝ} (hy : 2 ≤ y)
     (hn : 0 < n) (hm : exp (y / 2) ≤ m) (hr : r ≤ 3 * exp (5 * y)) (h_pow : 2 ^ s = m ^ 22)
     (hs : s ≤ 32 * y) (hW : W ≤ exp (y / 2)) (h_upper : 2 ^ s ≤ W ^ n) (h_large : 1e6 * y ≤ W)
@@ -822,8 +804,8 @@ lemma Parameters.sparsePlaces_ranks_spec (P : Parameters) {m r s n : ℕ} {y W :
 `b = exp L` with `7 ≤ L` and `W ^ 2 ≤ L`, let `2 ≤ m`, let the weights `κ τ` at the infinite places
 `τ` of `E` lie in `[1, b]` and `M` in `[b ^ 20, b ^ 22]`, and let `q₁ d ≤ b`. Let each window
 `[U, U + W]` with `m L ≤ U ≤ 24 m L` hold the logarithm of a prime `≡ 1` modulo `q₂²`. There is such
-a prime `N` with `log N₋ ≤ log N ≤ log N₋ + √L` and `N = y ȳ` for the explicit integer `primeNormElement`.
-Rewritten from `New.Parameters.exists_prime_log_mem_Icc_mul_star_eq`. -/
+a prime `N` with `log N₋ ≤ log N ≤ log N₋ + √L` and `N = y ȳ` for the explicit integer
+`primeNormElement`. -/
 lemma Parameters.levelPrimeInLogWindow_spec (P : Parameters) {s m M : ℕ} {κ : P.Φ s → ℕ}
     {W L : ℝ} (hm_two : 2 ≤ m) (hL_seven : 7 ≤ L) (hW_sq : W ^ 2 ≤ L)
     (hκ_mem : ∀ τ : P.Φ s, (κ τ : ℝ) ∈ Set.Icc 1 (exp L))
@@ -957,8 +939,7 @@ structure Parameters.IsLargeScale (P : Parameters) (n : ℕ) (y W : ℝ) : Prop 
   /-- The loss in the size of that set. -/
   mul_two_pow_le : 7776 * y * n * 2 ^ n ≤ W
 
-/-- First positive integer strictly larger than the scale threshold.
-Rewritten from `Parameters.exists_eventually_isLargeScale`. -/
+/-- First positive integer strictly larger than the scale threshold. -/
 noncomputable def Parameters.largeScaleRank (P : Parameters) (ε : ℝ) : ℕ :=
   ⌊99 * (P.q₀ : ℝ) * P.d / (ε / 6)⌋₊ + 1
 
@@ -966,7 +947,7 @@ noncomputable def Parameters.largeScaleRank (P : Parameters) (ε : ℝ) : ℕ :=
 `y = log x` with exponent `n` at every large integer `x`: `0 < n`, `100 (6 log W + 1) ≤ y`,
 `99 q₀ d y ≤ n log W`, and `W` is at least `2 · 10⁶ y`, `(5184 y) ^ n`, `7776 y n 2 ^ n`, `n + 1`,
 `2 h + 2` with `h` the class number of `K = P.K`, and `exp (10¹² c)`, where `c = P.constantBound`
-bounds the constants that depend on `q₀ = P.q₀` and `d = P.d` only. Rewritten from `Parameters.exists_eventually_isLargeScale`. -/
+bounds the constants that depend on `q₀ = P.q₀` and `d = P.d` only. -/
 lemma Parameters.largeScaleRank_spec (P : Parameters) {ε : ℝ} (hε : 0 < ε)
     (hε_lt : ε < 1 / 100) :
     ∀ᶠ x : ℕ in atTop, P.IsLargeScale (P.largeScaleRank ε) (log x) ((x : ℝ) ^ (ε / 6)) := by
@@ -1036,8 +1017,7 @@ lemma q₁_mul_d_le_exp (h_scale : P.IsLargeScale n y W) (hs : s ≤ 32 * y) {L 
 /-- Let the real `W` be a large scale for the real `y`, and let `s` be a natural number with
 `s ≤ 32 y`. The least multiple `b` of `P.q₁ s * ⌊exp W⌋` above `exp (W ^ 6)` is positive, in the
 form `exp (log b) = b`; it has `log b` in `[W ^ 6, W ^ 6 + 1]` and `log log b` in
-`[6 log W, 6 log W + 1]`.
-Rewritten using the explicit construction. -/
+`[6 log W, 6 log W + 1]`. -/
 lemma firstMultiple_log_log_bounds (h_scale : P.IsLargeScale n y W) (hs : s ≤ 32 * y) :
     let b := firstMultipleAboveExp (P.q₁ s * ⌊exp W⌋₊) (W ^ 6)
     IsLeast {c : ℕ | P.q₁ s * ⌊exp W⌋₊ ∣ c ∧ exp (W ^ 6) < c} b ∧
@@ -1077,8 +1057,7 @@ structure AdmissibleFieldBounds (P : Parameters) (x m r s b : ℕ) (W : ℝ) : P
 `D : Data P` bundles such objects and scales `x`, `x₁` with the inequalities `(log b) ^ 100 ≤ x`,
 `x ^ 10⁶ ≤ x₁`, `x₁ ^ 10⁶ ≤ b`, `(log x₁) ^ 6 ≤ log b`, `10¹² P.constantBound ≤ log log b`,
 `m ∈ [√x, 2 √x]` and `r ∈ [x⁵, 3 x⁵]`. There is a `D` whose fields equal the given objects, with
-`x₁ = ⌊exp W⌋` (`Data.HasFields`). Moreover `W - 1 ≤ log x₁` and `W ^ 6 ≤ log b ≤ W ^ 6 + 1`.
-Rewritten from `Parameters.IsAdmissibleData.exists_hasFields` to give the value explicitly. -/
+`x₁ = ⌊exp W⌋` (`Data.HasFields`). Moreover `W - 1 ≤ log x₁` and `W ^ 6 ≤ log b ≤ W ^ 6 + 1`. -/
 lemma Parameters.IsAdmissibleData.toData_bounds {P : Parameters} {x n m r s b N : ℕ} {W : ℝ}
     {T : Finset (P.Φ s)} {g : Fin 2 → ℕ} {α : 𝓞 P.K} {β : 𝓞 (P.E s)}
     (h_adm : P.IsAdmissibleData x W m r s b T g α N β) (h_scale : P.IsLargeScale n (log x) W) :
@@ -1086,7 +1065,7 @@ lemma Parameters.IsAdmissibleData.toData_bounds {P : Parameters} {x n m r s b N 
   have hW_one : 1 ≤ W := h_scale.one_le
   have hy : 100 ≤ log x := h_scale.hundred_le
   have hx_pos : (0 : ℝ) < x := by linarith [log_le_self x.cast_nonneg]
-  -- The ranks are those of `reductionRanks`, and `b` is that of
+  -- Use the rank bounds from `reductionRanks_spec` and the bound on `b` from
   -- `firstMultiple_log_log_bounds`.
   obtain ⟨hm, hr, hm_upper, hr_upper, hs⟩ := reductionRanks_spec (y := log x) (by linarith)
   have hm_eq : m = reductionBinaryRank (log x) :=
@@ -1132,7 +1111,7 @@ lemma Parameters.IsAdmissibleData.toData_bounds {P : Parameters} {x n m r s b N 
     hx₁_lower,
     h_log_b⟩
 
-/-- The specified fields of the reduction datum from `Parameters.IsAdmissibleData.exists_hasFields`. -/
+/-- The reduction data `D : Data P` with the given ranks, scales, levels, and defining integers. -/
 
 noncomputable def Parameters.IsAdmissibleData.toData {P : Parameters} {x n m r s b N : ℕ} {W : ℝ}
     {T : Finset (P.Φ s)} {g : Fin 2 → ℕ} {α : 𝓞 P.K} {β : 𝓞 (P.E s)}
@@ -1169,7 +1148,8 @@ noncomputable def Parameters.IsAdmissibleData.toData {P : Parameters} {x n m r s
     levelPrime_mem i := by simpa only [bounds.exp_logB] using h_adm.levelPrime_mem i
     piMBar_mul_star := h_adm.α_mul_star, piN_mul_star := h_adm.β_mul_star }
 
-/-- Specification of the expression from `Parameters.IsAdmissibleData.exists_hasFields`. -/
+/-- The data `D = h_adm.toData h_scale` have the specified fields and satisfy `W - 1 ≤ D.logX₁`
+and `D.logB ∈ [W ^ 6, W ^ 6 + 1]`. -/
 lemma Parameters.IsAdmissibleData.toData_spec {P : Parameters} {x n m r s b N : ℕ} {W : ℝ}
     {T : Finset (P.Φ s)} {g : Fin 2 → ℕ} {α : 𝓞 P.K} {β : 𝓞 (P.E s)}
     (h_adm : P.IsAdmissibleData x W m r s b T g α N β) (h_scale : P.IsLargeScale n (log x) W) :
@@ -1183,8 +1163,7 @@ lemma Parameters.IsAdmissibleData.toData_spec {P : Parameters} {x n m r s b N : 
 /-- **Admissible data are fields of the data.** Let `0 < ε < 1 / 100`. For every large enough
 integer `x`, any admissible data (`Parameters.IsAdmissibleData`) at `x` and `W = x ^ (ε / 6)` are
 the fields of some `D : Data P` (`Data.HasFields`). This `D` has `x ^ (ε / 6) - 1 ≤ D.logX₁`, and
-`D.logB` lies in `[x ^ ε, x ^ ε + 1]`.
-Rewritten using `toData`. -/
+`D.logB` lies in `[x ^ ε, x ^ ε + 1]`. -/
 theorem eventually_exists_data_of_isAdmissibleData (P : Parameters) {ε : ℝ} (hε : 0 < ε)
     (hε_lt : ε < 1 / 100) :
     ∀ᶠ x : ℕ in atTop, ∀ (m r s b : ℕ) (T : Finset (P.Φ s)) (g : Fin 2 → ℕ) (α : 𝓞 P.K) (N : ℕ)
@@ -1207,8 +1186,7 @@ theorem eventually_exists_data_of_isAdmissibleData (P : Parameters) {ε : ℝ} (
 set `T` of at least `towerDeg s / log b` infinite places of `E = P.E s` of class `-1` modulo `q₀`;
 distinct primes `g 0`, `g 1` in `[b¹⁰, b¹¹]` and a prime `N` with `log N` in the interval of length
 `√(log b)` that starts at `P.logLevelMin`, all `≡ 1` modulo `(q₀ d) ^ (2 (s + 6))`; and integers `α`
-of `K = P.K = ℚ(√-d)` and `β` of `E` with `α ᾱ = g 0 * g 1` and `β β̄ = N`.
-Rewritten using `reductionRanks`, `firstMultipleAboveExp`, `firstMultiple_log_log_bounds`. -/
+of `K = P.K = ℚ(√-d)` and `β` of `E` with `α ᾱ = g 0 * g 1` and `β β̄ = N`. -/
 lemma Parameters.IsLargeScale.exists_isAdmissibleData {P : Parameters} {x n : ℕ} {W : ℝ}
     (h_scale : P.IsLargeScale n (log x) W)
     (h_window : ∀ k : ℕ, 1 < k → ((P.q₀ * P.d : ℕ) : ℝ) ^ k ≤ W ^ (n + 7) →

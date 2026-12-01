@@ -119,8 +119,7 @@ lemma arrowProduct_integrated_polyVector (P : MvPolynomial (NumberField.Infinite
   rfl
 
 /-- A closed property of the families of composite-lift coefficients holds for the
-double integral. Only the polynomial step uses coefficient forms.
-Rewritten from `New.Seesaw.integral_theta_tripleWeil_eq_lift_comp`. -/
+double integral. Only the polynomial step uses coefficient forms. -/
 private lemma integral_theta_tripleWeil_closed_property {κ : NumberField.InfinitePlace E → ℕ → ℕ}
     {e e' e'' : NumberField.InfinitePlace E → ℤ} {O : Type*}
     {k : O → ↥((stdSpace E X).hom (stdSpace E X')).finitePart →ₗ[ℂ]
@@ -285,8 +284,7 @@ lemma integral_theta_tripleWeil_eq_lift_comp {κ : NumberField.InfinitePlace E �
   obtain ⟨t'', ht''⟩ := h_mem
   exact ⟨t'', fun o y φ g ↦ (congrFun (congrFun (congrFun (congrFun ht'' o) y) φ) g).symm⟩
 
-/-- The double integral vanishes when the composite lift annihilates its input.
-Rewritten from `New.Seesaw.integral_theta_tripleWeil_eq_lift_comp`. -/
+/-- The double integral vanishes when the composite lift annihilates its input. -/
 private lemma integral_theta_tripleWeil_eq_zero_of_lift_comp_eq_zero {κ : NumberField.InfinitePlace E → ℕ → ℕ}
     {e e' e'' : NumberField.InfinitePlace E → ℤ} {O : Type*}
     {k : O → ↥((stdSpace E X).hom (stdSpace E X')).finitePart →ₗ[ℂ]
@@ -383,8 +381,7 @@ lemma formAdjoint_fromRows (A : Matrix ι ι' (𝔸 E)) (B : Matrix ι'' ι' (�
       (-V'.formAdjoint V A).fromCols (V'.formAdjoint V'' B) := by
   simp [formAdjoint, flipSpace, ← Matrix.ext_iff, Matrix.mul_apply]
 
-/-- Difference of the stacked map and its component on the removed planes.
-Rewritten from `DoubleLiftData.exists_add_eq_homAtPoint_stackedStringMap`. -/
+/-- Difference of the stacked map and its component on the removed planes. -/
 noncomputable def DoubleLiftData.stackedDifference (D : DoubleLiftData X'' q Y Y' Y'') (n : G E ε') :
     (ι ⊕ ι'') × ι' → 𝔸 E :=
   let σ := D.homZeroPart.splitting
@@ -395,7 +392,7 @@ noncomputable def DoubleLiftData.stackedDifference (D : DoubleLiftData X'' q Y Y
       planes.kAdelic *ᵥ fun p : q × X' ↦
         ↑Y'.genericConst * (V'.ratCoordMatrix n - 1) (D.gradeOne p.1) (Y'.indexEquiv (.inl p.2))
 
-/-- Positive-degree coordinates of the difference. Rewritten from `DoubleLiftData.exists_add_eq_homAtPoint_stackedStringMap`. -/
+/-- Positive-degree coordinates of the difference. -/
 noncomputable def DoubleLiftData.stackedPositiveCoords (D : DoubleLiftData X'' q Y Y' Y'') (n : G E ε') :
     { i : (ι ⊕ ι'') × ι' // 0 < (Y.gradeOf ⊕ᵥ Y''.gradeOf) i.1 - Y'.gradeOf i.2 } → 𝔸 E :=
   D.stackedDifference n ∘ val
@@ -408,7 +405,7 @@ between consecutive strings. As a vector of `Hom(V', V⁻ ⊕ V'')` in adelic co
 with entries `y`. The second is a map of degree zero that sends `X'` into an isotropic half of the
 hyperbolic planes indexed by `q`. Its matrix is `Y'.genericConst`, the constant of the grading,
 times the block of `n - 1` whose rows are the basis vectors `D.gradeOne` of grade one and whose
-columns are `X'`. Rewritten from `DoubleLiftData.exists_add_eq_homAtPoint_stackedStringMap`. -/
+columns are `X'`. -/
 lemma DoubleLiftData.stackedPositiveCoords_spec (D : DoubleLiftData X'' q Y Y' Y'')
     {n : G E ε'} (hn : n ∈ Y'.unipotent) :
     let y := D.stackedPositiveCoords n
@@ -547,8 +544,7 @@ lemma DoubleLiftData.zeroTerm_stackedStringMap_planes (D : DoubleLiftData X'' q 
     ← homHeisenbergOp_arrowProduct, formAdjoint_ratCoordMatrix_mul, GradeZeroPart.splitting]
 
 /-- The two Bessel descents multiply their quotient-measure factors and divide by the
-phase of the joining map.
-Rewritten from `New.Seesaw.DoubleLiftData.exists_integral_constTermAtStringMap_mul_eq`. -/
+phase of the joining map. -/
 noncomputable def doubleBesselMeanFactor (Y : Grading V N X s) (Y' : Grading V' N X' s') : ℂ :=
   (Y.besselMeasureMeanFactor : ℂ) * (Y'.besselMeasureMeanFactor : ℂ) * (arrowProductPhase V V')⁻¹
 
@@ -817,8 +813,7 @@ lemma integral_unfoldStageOn (ϑ : D.TameChar)
       (isEquivariant_unfoldStageOn ϑ t φ ξ y k hk) hz_aut hz_rapid
 
 set_option synthInstance.maxSize 512 in
-/-- The real Fock factor in the zero term of the two moved edge data.
-Rewritten from `New.Data.exists_zeroTerm_eq_integrated`. -/
+/-- The real Fock factor in the zero term of the two moved edge data. -/
 noncomputable def doubleLiftRealFactor (ξ : ∀ k : ℕ, GInf D.E (D.signsY k))
     (i : ℕ) (hi : 2 * i < 2 * D.ϱ + 1) {X q : Type} {s : ℕ}
     [Fintype X] [DecidableEq X] [Fintype q] [DecidableEq q]
@@ -849,8 +844,7 @@ by the map `stackedStringMap` along the strings, and cut down to
 `Hom(X_{2i+1}, X_{2i}⁻ ⊕ X_{2i+2})` by the mean over the isotropic part of `R.splitting`
 (`zeroTerm`). The result is a pure tensor (`integrated`) of a vector `v` of the Fock space,
 given by `doubleLiftRealFactor` independently of `ϑ` and `y`, and of `evaluatedDatum ϑ y i`,
-carried to this space by `arrowTensor`.
-Rewritten from `New.Data.exists_zeroTerm_eq_integrated`. -/
+carried to this space by `arrowTensor`. -/
 lemma zeroTerm_eq_integrated (ξ : ∀ k : ℕ, GInf D.E (D.signsY k))
     (i : ℕ) (hi : 2 * i < 2 * D.ϱ + 1) {X q : Type} {s : ℕ}
     [Fintype X] [DecidableEq X] [Fintype q] [DecidableEq q]
@@ -884,8 +878,7 @@ lemma zeroTerm_eq_integrated (ξ : ∀ k : ℕ, GInf D.E (D.signsY k))
 
 set_option synthInstance.maxSize 512 in
 seal Finset.univ in
-/-- The even unfolding step is the double integral of the given source coefficient.
-Rewritten from `New.Data.exists_unfoldStage_eq_algFormCoeff_of_sourceFn`. -/
+/-- The even unfolding step is the double integral of the given source coefficient. -/
 private lemma unfoldStage_eq_doubleIntegral_of_sourceFn (ξ : ∀ k : ℕ, GInf D.E (D.signsY k))
     (i : ℕ) (hi : 2 * i < 2 * D.ϱ + 1)
     {X q : Type} {s : ℕ} [Fintype X] [DecidableEq X] [Fintype q] [DecidableEq q]
@@ -975,8 +968,7 @@ lemma exists_unfoldStage_eq_algFormCoeff_of_sourceFn (ξ : ∀ k : ℕ, GInf D.E
 
 set_option synthInstance.maxSize 512 in
 seal Finset.univ in
-/-- The even unfolding step vanishes for a source form annihilated by the pair of lifts.
-Rewritten from `New.Data.exists_unfoldStage_eq_algFormCoeff_of_sourceFn`. -/
+/-- The even unfolding step vanishes for a source form annihilated by the pair of lifts. -/
 private lemma unfoldStage_eq_zero_of_liftInPairs_eq_zero (ξ : ∀ k : ℕ, GInf D.E (D.signsY k))
     (i : ℕ) (hi : 2 * i < 2 * D.ϱ + 1)
     {X q : Type} {s : ℕ} [Fintype X] [DecidableEq X] [Fintype q] [DecidableEq q]

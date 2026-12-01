@@ -243,7 +243,8 @@ private lemma exists_firstCols_iff_of_hermite
 `O`-multiples of `(1 - ε) u + ε v` for an idempotent `ε` of `O`), then an `n × b` matrix `y` is the
 block of the columns `b` of an element of `GL n O` exactly when `y` has entries in `O` and a left
 inverse over `O`.
-HANDOFF: use `ValuationPairOps.exists_firstCols_iff` when splitting operations are available. -/
+With explicit splitting operations, `ValuationPairOps.exists_firstCols_iff` gives the same
+characterization. -/
 lemma _root_.New.IsValuationPair.exists_firstCols_iff (hO : IsValuationPair O) :
     (∃ k ∈ intGL n O, y = firstCols e k) ↔ IsPrimitiveMatrix O y :=
   exists_firstCols_iff_of_hermite e (hO.hermite (Embedding.inl.trans e.toEmbedding) y)

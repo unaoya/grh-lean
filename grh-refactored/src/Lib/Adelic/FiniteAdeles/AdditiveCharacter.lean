@@ -48,9 +48,9 @@ noncomputable section
 /-!
 ## A fundamental domain for a fractional ideal and its volume
 
-`New.exists_fundDomain_prod` builds a fundamental domain `F ×ˢ O` for a number field `I` acting by
-translations on `V × W` (in the applications: infinite part times finite part of adeles), with `F` a
-fundamental parallelotope of a fractional ideal, and gives the volume of `F`.
+`New.fractionalProductDomain` is the fractional ideal's fundamental parallelotope. Its
+product with the integral finite adeles is a fundamental domain for rational translations
+by `New.fractionalProductDomain_spec`.
 -/
 
 section FundamentalDomain
@@ -104,30 +104,6 @@ lemma New.fractionalProductDomain_spec {I V W : Type*} [NormedAddCommGroup V] [N
     -- the translate sought is `c - a`
     refine (Equiv.subRight a).existsUnique_congr_right.1 ?_
     simpa [add_comm_sub, add_mem_cancel_right ha, hO] using h_unique
-
-open scoped Classical in
-/-- Let `j : I →+ V × W` be additive on the number field `I`. Assume that the second component of
-`j` lies in the subgroup `O` exactly on the fractional ideal `J`, and that `W` is the sum of the
-second components and `O`. Assume also that the first component is the Minkowski embedding followed
-by a measure-preserving linear isomorphism `e`. Then there is a bounded measurable set `F` in `V`
-such that (a) `F` has volume `N(J) 2^(-r₂) √|disc I|`, with `r₂` the number of complex places, and
-(b) for each `x` exactly one `a : I` has `j a + x ∈ F ×ˢ O`.
-HANDOFF: use `New.fractionalProductDomain` with the fractional ideal and Minkowski map. -/
-lemma New.exists_fundDomain_prod {I V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    [MeasureSpace V] [BorelSpace V] [AddCommGroup W] [Field I] [NumberField I] (j : I →+ V × W)
-    (O : AddSubgroup W) (J : (FractionalIdeal (𝓞 I)⁰ I)ˣ) (hO : ∀ a : I, (j a).2 ∈ O ↔ a ∈ J.val)
-    (h_approx : ∀ w : W, ∃ a : I, w - (j a).2 ∈ O)
-    (e : mixedSpace I ≃ₗ[ℝ] V) (he : MeasurePreserving e)
-    (h_emb : ∀ a : I, e (mixedEmbedding I a) = (j a).1) :
-    ∃ F : Set V,
-      MeasurableSet F ∧
-      Bornology.IsBounded F ∧
-      -- (a)
-      volume F =
-        ENNReal.ofReal J.val.absNorm * (2⁻¹ ^ InfinitePlace.nrComplexPlaces I * ‖discr I‖₊.sqrt) ∧
-      -- (b)
-      ∀ x : V × W, ∃! a : I, j a + x ∈ F ×ˢ O := by
-  exact ⟨fractionalProductDomain J e, fractionalProductDomain_spec j O J hO h_approx e he h_emb⟩
 
 end FundamentalDomain
 
@@ -476,38 +452,12 @@ lemma adelicDomain_spec {K V : Type*} [NormedRing V] [NormedSpace ℝ V] [Proper
   simp [← ENNReal.toReal_eq_one_iff, volÔ, field, discr_ne_zero]
 
 open scoped Classical in
-/-- Let `K` be a number field and `φ : K → V` a ring homomorphism. Let `e` be a volume-preserving
-ℝ-linear isomorphism from the Minkowski space of `K` to `V` that turns the Minkowski embedding into
-`φ`. Then for some `R > 0` the closed ball of radius `R` in `V` times the integral finite adeles
-`Ô K` is compact and contains a fundamental domain of volume one (`New.HasFundDomain`) for the map
-`K → V × 𝔸f K` given by `φ` and the diagonal embedding into the finite adeles.
-HANDOFF: use `adelicDomainRadius` and `adelicDomain_spec`. -/
-lemma exists_hasFundDomain {K V : Type*} [NormedRing V] [NormedSpace ℝ V] [ProperSpace V]
-    [MeasureSpace V] [BorelSpace V] [Field K] [NumberField K] (φ : K →+* V)
-    (e : mixedEmbedding.mixedSpace K ≃ₗ[ℝ] V) (he : MeasurePreserving e)
-    (h_emb : ∀ a : K, e (mixedEmbedding K a) = φ a) :
-    ∃ R > (0 : ℝ), HasFundDomain (φ.prod (algebraMap K (𝔸f K))).toAddMonoidHom
-      (closedBall (0 : V) R ×ˢ Ô K) := by
-  exact ⟨adelicDomainRadius e, adelicDomainRadius_pos e, adelicDomain_spec φ e he h_emb⟩
-
-open scoped Classical in
 /-- The fundamental domain of the diagonal adele embedding at the specified radius. -/
 lemma adelicDomain_toAdele_spec :
     HasFundDomain (toAdele : E →+* 𝔸 E).toAddMonoidHom
       (closedBall (0 : InfinitePlace E → ℂ) (adelicDomainRadius (mixedEquiv (E := E))) ×ˢ Ô E) := by
   obtain ⟨he, h_emb⟩ := mixedEquiv_spec (E := E)
   exact adelicDomain_spec (RingHom.pi Φ : E →+* (InfinitePlace E → ℂ)) _ he h_emb
-
-open scoped Classical in
-/-- Let `E` be a totally complex number field with chosen embeddings at the infinite places. For
-some `R > 0`, the closed ball of radius `R` in the infinite part `InfinitePlace E → ℂ` times the
-integral finite adeles `Ô E` is compact and contains a fundamental domain of volume one
-(`HasFundDomain`) for `E` acting on its adeles through the diagonal embedding `toAdele`.
-HANDOFF: use `adelicDomain_toAdele_spec` at the radius `adelicDomainRadius mixedEquiv`. -/
-lemma exists_hasFundDomain_toAdele :
-    ∃ R > (0 : ℝ), HasFundDomain (toAdele : E →+* 𝔸 E).toAddMonoidHom
-      (closedBall (0 : InfinitePlace E → ℂ) R ×ˢ Ô E) :=
-  ⟨_, adelicDomainRadius_pos _, adelicDomain_toAdele_spec⟩
 
 /-- For totally complex `E` the rational points `New.ratAdeles E` form a lattice of covolume one in
 the adeles of `E`: a discrete subgroup whose compact quotient has measure one. -/

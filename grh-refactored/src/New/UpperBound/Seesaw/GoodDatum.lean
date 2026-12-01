@@ -155,8 +155,7 @@ lemma latticeScale_two_mul {i : ℕ} (hi : i ≤ D.ϱ) :
   have h_exp : (D.m - 2 * i + 1) / 2 = (D.m - (2 * i + 2) + 1) / 2 + 1 := by lia
   rw [latticeScale, latticeScale, h_exp, pow_succ']
 
-/-- Scalar from the middle or terminal splitting of the pair of consecutive lifts.
-Rewritten from `exists_isAdmissibleCombination_evaluatedDatum`. -/
+/-- Scalar from the middle or terminal splitting of the pair of consecutive lifts. -/
 noncomputable def evaluatedDatumScale (i : ℕ) : ℂ :=
   if hi : i < D.ϱ then
     (D.middlePairData i hi).evaluationScale (D.middlePairPoint i hi)
@@ -281,19 +280,19 @@ lemma isAdmissibleCombination_weil_of_mem_localLevel {s : n → ℤˣ} (V : Spac
 `Hom(V', V⁻ ⊕ V'')`, where `V⁻ ⊕ V''` is `flipSum V V''`. If `star β` times each of the two
 translations is integral away from `q`, then the joined translation `z` becomes integral away from
 `q` after multiplication by `β` on the block of `V⁻` and by `star β` on the block of `V''`
-(`selfOrConj β`).
-Rewritten from `exists_arrowProduct_eq_smul_finHeisenbergOp` by separating the two translation blocks. -/
+(`selfOrConj β`). -/
 noncomputable def arrowTranslation {ι ι' ι'' : Type} (t₁ : ι' × ι → 𝔸f E) (t₂ : ι'' × ι' → 𝔸f E) :
     (ι ⊕ ι'') × ι' → 𝔸f E
   | (.inl a, l) => -(normNegOne (E := E) : 𝔸f E) * star (t₁ (l, a))
   | (.inr b, l) => t₂ (b, l)
 
-/-- The phase in `exists_arrowProduct_eq_smul_finHeisenbergOp` from the first translation block. -/
+/-- The inverse square of the semicharacter of the first translation block of `z`. -/
 noncomputable def arrowTranslationPhase {ι ι' ι'' : Type} [Fintype ι] [Fintype ι']
     (z : (ι ⊕ ι'') × ι' → 𝔸f E) : ℂ :=
   (stdLattice.semichar (fun i : ι' × ι ↦ z (.inl i.2, i.1)) ^ 2)⁻¹
 
-/-- The factorisation of `exists_arrowProduct_eq_smul_finHeisenbergOp` for the given shift and phase. -/
+/-- The product of the translated vacua is `ζ` times the vacuum translated by
+`z = arrowTranslation t₁ t₂`, where `ζ = arrowTranslationPhase z` is a root of unity. -/
 lemma arrowTranslation_spec {ι ι' ι'' : Type} [Fintype ι] [DecidableEq ι]
     [Fintype ι'] [DecidableEq ι'] [Fintype ι''] [DecidableEq ι'']
     {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {ε'' : ι'' → ℤˣ}
@@ -487,8 +486,7 @@ combination of translates of the vacuum by matrices that become integral away fr
 multiplication by `D.piM` on the rows of `Y k` and by its conjugate on those of `Y (k + 2)`. The
 coefficients become integral away from `q` after multiplication by the numbers of matrices modulo
 `D.piM` of the two shapes, and if `ϑ.Q` is empty the absolute sum of their images under any
-automorphism of `ℂ` is at most `1`.
-Rewritten using `arrowTranslation`. -/
+automorphism of `ℂ` is at most `1`. -/
 lemma isAdmissibleCombination_arrowProduct_translatedPointDatumY (ϑ : D.TameChar)
     {y : ∀ k : ℕ, Gf D.E (D.Y k)}
     (hy : ∀ k : ℕ, y k ∈ localLevel (D.Y k) {w : FinPlace D.E | ↑ϑ.normQ ∉ w.asIdeal}) (k : ℕ) :
@@ -524,7 +522,7 @@ Here `gluedTranslate` is the sum over simple poles at the places `D.piNPlaces` a
 (`doubleLiftGluing`) applied to the tensor of the two vacua translated by `t₁` and `t₂`. The
 coefficients times `D.residueMatrixCount ^ 4`, a power of the norm of `D.piM`, are integral away
 from `q`, and if `ϑ.Q` is empty the absolute sum of their images under any automorphism of `ℂ` is at
-most `1`. Rewritten from `exists_isAdmissibleCombination_evaluatedDatum`. -/
+most `1`. -/
 lemma evaluatedDatumScale_spec {i : ℕ} (hi : i ≤ D.ϱ) :
     let C := D.evaluatedDatumScale i
     ∀ (ϑ : D.TameChar) (y : ∀ k : ℕ, Gf D.E (D.Y k)),
@@ -559,13 +557,11 @@ lemma evaluatedDatumScale_spec {i : ℕ} (hi : i ≤ D.ϱ) :
     (D.absNorm_pow_mul_card_dvd_residueMatrixCount_pow hi)
     fun _ ↦ by simp
 
-/-- Integral vacuum scale on one edge of the upper chain.
-Rewritten from `exists_isAdmissibleCombination_gluedVacuum`. -/
+/-- Integral vacuum scale on one edge of the upper chain. -/
 noncomputable def edgeVacuumScale (j : ℕ) : ℂ :=
   P.vacuumScale D.towerExp ^ Fintype.card (D.X (j + 1) × D.X j)
 
-/-- Product of pairwise evaluation scales relative to the integral vacua.
-Rewritten from `exists_isAdmissibleCombination_gluedVacuum`. -/
+/-- Product of pairwise evaluation scales relative to the integral vacua. -/
 noncomputable def gluedVacuumScale : ℂ :=
   ∏ i ∈ range (D.ϱ + 1), D.evaluatedDatumScale i / (D.edgeVacuumScale (2 * i) * D.edgeVacuumScale (2 * i + 1))
 
@@ -577,7 +573,7 @@ vectors `evaluatedDatum ϑ y i` for `i ≤ D.ϱ` is a finite combination of the 
 `C • D.gluedVacuum t`, where `t` is a tuple of matrices with denominator `star D.piM` away from `q`.
 The coefficients times `D.residueMatrixCount ^ (2 * D.m)`, a power of the norm of `D.piM`, are
 integral away from `q`, and if `ϑ.Q` is empty the absolute sum of their images under any
-automorphism of `ℂ` is at most `1`. Rewritten from `exists_isAdmissibleCombination_gluedVacuum`. -/
+automorphism of `ℂ` is at most `1`. -/
 lemma gluedVacuumScale_spec :
     let C := D.gluedVacuumScale
     ∀ (ϑ : D.TameChar) (y : ∀ k : ℕ, Gf D.E (D.Y k)),

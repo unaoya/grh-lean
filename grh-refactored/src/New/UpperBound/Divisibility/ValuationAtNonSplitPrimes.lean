@@ -176,8 +176,7 @@ lemma IsMarked.neighborCharge_ne_zero_or_partner (hΛ : D.IsMarked Λ) {ι : Typ
     · exact .inl (h_marked hτ hb 1)
     · exact .inr (h_unmarked h_partner (by rwa [h_same (.inr hτ)]))
 
-/-- The first `i` indices in the supplied numbering for a neighbouring lattice.
-Rewritten from `New.Data.IsMarked.exists_eq_mul_neighborDiagonal_mul`. -/
+/-- The first `i` indices in the supplied numbering for a neighbouring lattice. -/
 def neighborPrefix {ι : Type} [Fintype ι] (order : ι ≃ Fin (Fintype.card ι))
     (i : ℕ) (hi : i ≤ Fintype.card ι) : Finset ι :=
   univ.map ((Fin.castLEEmb hi).trans order.symm.toEmbedding)
@@ -473,11 +472,11 @@ lemma IsMarked.norm_baseChange_atUniformizer (hΛ : D.IsMarked Λ) {l : FinPlace
     norm_inv, h_unif, h_unif]
   split_ifs <;> simp_all [norm_p_eq_inv, NeZero.ne]
 
-/-- Half the Frobenius order for a marked prime. Rewritten from `IsMarked.exists_q_eq_sq`. -/
+/-- Half the Frobenius order for a marked prime. -/
 noncomputable def markedHalfDegree (p : ℕ) : ℕ := orderOf (D.placeOfInt (-p)) / 2
 
 /-- A marked prime has norm `p ^ (2 h)` with `2 h ≤ f`, for `f = D.f` the number of infinite places
-of `D.E`: the exponent is the order of `D.placeOfInt (-p)`, which is even. Rewritten from `IsMarked.exists_q_eq_sq`. -/
+of `D.E`: the exponent is the order of `D.placeOfInt (-p)`, which is even. -/
 lemma IsMarked.markedHalfDegree_spec (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ) :
     l.q = (p ^ D.markedHalfDegree p) ^ 2 ∧ 2 * D.markedHalfDegree p ≤ D.f := by
   obtain ⟨h, h_order⟩ : 2 ∣ orderOf (D.placeOfInt (-p)) :=
@@ -497,8 +496,7 @@ the Hecke polynomial `heckePolyOp`. Let `Θ` be the theta lift from forms on `X_
 `X_{e+1}` with datum `D.translateDatum x e`, for `x` in the support of `Ψ`. There is a polynomial
 `R`, independent of `x`, with `R(0) = 1` and coefficients `p`-integral (in `embValRing`, the complex
 numbers integral at the `p`-adic place), such that `Θ` takes each form `φ` spherical at `l` to a
-form spherical at `l`, and `T(U) (Θ φ) = R(U) • Θ (T(z ^ (t + 1) U) φ)` for all complex `U`.
-Rewritten from `IsWeakChainDatum.exists_heckePolyOp_lift` to give the value explicitly. -/
+form spherical at `l`, and `T(U) (Θ φ) = R(U) • Θ (T(z ^ (t + 1) U) φ)` for all complex `U`. -/
 noncomputable def IsMarked.liftHeckePolynomial {p : ℕ} [hp : Fact p.Prime] [PadicPlace p]
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ)
     (ϑ : D.Twist) (z e : ℕ) : embValRing[X] :=
@@ -506,7 +504,9 @@ noncomputable def IsMarked.liftHeckePolynomial {p : ℕ} [hp : Fact p.Prime] [Pa
     (hΛ.norm_baseChange_atUniformizer hl ϑ.toTameChar (e + 1)).le⟩
   ∏ k ∈ range (D.t + 1), (1 - C (l.q ^ k * z ^ D.n e * χ) * .X)
 
-/-- Specification of the expression from `IsWeakChainDatum.exists_heckePolyOp_lift`. -/
+/-- The polynomial `R = liftHeckePolynomial` has constant term `1` and describes the action of
+the Hecke polynomial on the spherical lift after rescaling the source argument by
+`z ^ (D.t + 1)`. -/
 lemma IsWeakChainDatum.liftHeckePolynomial_spec (H : IsWeakChainDatum ϑ Ψ)
     {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] (hQ : p.Coprime ϑ.normQ)
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ)
@@ -569,12 +569,11 @@ lemma heckePolyOp_mul_apply {l : FinPlace D.E} (hl_split : star l ≠ l) (e : �
   simp only [heckePolyOp, heckePolyEval, card_X, LinearMap.sum_apply, LinearMap.smul_apply,
     smul_smul, ← neg_mul, mul_pow, mul_comm (U ^ _), mul_right_comm]
 
-/-- Coefficient of the inverse Hecke series times a monomial.
-Rewritten from `IsWeakChainDatum.exists_sum_heckeSplit_lift_eq_smul`. -/
+/-- Coefficient of the inverse Hecke series times a monomial. -/
 noncomputable def heckeInverseCoeff (R : embValRing[X]) (i j : ℕ) : embValRing :=
   PowerSeries.coeff i ((R : PowerSeries embValRing).invOfUnit 1 * .X ^ j)
 
-/-- Signed transfer coefficient. Rewritten from `IsWeakChainDatum.exists_sum_heckeSplit_lift_eq_smul`. -/
+/-- Signed transfer coefficient. -/
 noncomputable def IsMarked.liftTransferCoeff {p : ℕ} [Fact p.Prime] [PadicPlace p]
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ)
     (ϑ : D.Twist) (z e i j : ℕ) : embValRing :=
@@ -594,8 +593,7 @@ for `x` in the support of `Ψ`; `T_i = heckeSplit … i` is the Hecke operator o
 `diag(ϖ 1_i, 1)` at the split prime `l`. On forms spherical at `l`, the values of `Θ` are spherical,
 and for `i ≤ n_e` the number `z ^ ((t + 1) i) * q ^ i.choose 2`, with `t = D.t`, times `Θ T_i` is a
 combination of the `T_{i'} Θ` with `i' ≤ i` and coefficients that are independent of `x` and
-`p`-integral.
-Rewritten using `liftHeckePolynomial`. Rewritten from `IsWeakChainDatum.exists_sum_heckeSplit_lift_eq_smul`. -/
+`p`-integral. -/
 lemma IsWeakChainDatum.liftTransferCoeff_spec (H : IsWeakChainDatum ϑ Ψ)
     {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] (hQ : p.Coprime ϑ.normQ)
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ)
@@ -673,12 +671,12 @@ lemma pow_mul_pow_choose_two_dvd {h i r : ℕ} (h_le_f : 2 * h ≤ D.f) (hi : i 
     _ = 2 * h * r * D.t := by ring
     _ ≤ D.f * r * D.t := by gcongr
 
-/-- Multiplier clearing the local power in a lift. Rewritten from `IsWeakChainDatum.exists_sum_heckeSplit_lift_eq_pow_smul`. -/
+/-- Multiplier clearing the local power in a lift. -/
 noncomputable def heckeTransferQuotient (p : ℕ) (l : FinPlace D.E) (i : ℕ) : ℕ :=
   p ^ (D.f * D.ceilLogLifts p * D.t) /
     ((p ^ D.markedHalfDegree p) ^ ((D.t + 1) * i) * l.q ^ i.choose 2)
 
-/-- Coefficient at a nonsplit prime. Rewritten from `IsWeakChainDatum.exists_sum_heckeSplit_lift_eq_pow_smul`. -/
+/-- Coefficient at a nonsplit prime. -/
 noncomputable def IsMarked.scaledLiftTransferCoeff {p : ℕ} [Fact p.Prime] [PadicPlace p]
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ)
     (ϑ : D.Twist) (e i j : ℕ) : embValRing :=
@@ -694,7 +692,7 @@ forms on `X_e` to forms on `X_{e+1}` with datum `D.translateDatum x e`, for `x` 
 `Ψ`; `T_i = heckeSplit … i` is the Hecke operator of the double coset of `diag(ϖ 1_i, 1)` at the
 split prime `l`. On forms spherical at `l`, the values of `Θ` are spherical, and for `i ≤ 𝔯` the
 operator `p ^ (f 𝔯 t) Θ T_i` is a combination of the `T_{i'} Θ` with `i' ≤ i` and coefficients that
-are independent of `x` and `p`-integral. Rewritten using the natural-number quotient for each multiplier. Rewritten from `IsWeakChainDatum.exists_sum_heckeSplit_lift_eq_pow_smul`. -/
+are independent of `x` and `p`-integral. -/
 lemma IsWeakChainDatum.scaledLiftTransferCoeff_spec (H : IsWeakChainDatum ϑ Ψ)
     {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] (hQ : p.Coprime ϑ.normQ)
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ)
@@ -733,8 +731,7 @@ lemma IsWeakChainDatum.scaledLiftTransferCoeff_spec (H : IsWeakChainDatum ϑ Ψ)
   rw [h_power, mul_smul, ← h_lift i (hi.trans (h_le_k.trans (D.k_le_n e))), smul_sum]
   simp [mul_smul, c, halfDeg]
 
-/-- Iterated transfer coefficients, convolved one stage at a time.
-Rewritten from `IsWeakChainDatum.exists_sum_heckeSplit_chain_eq_pow_smul`. -/
+/-- Iterated transfer coefficients, convolved one stage at a time. -/
 noncomputable def IsMarked.chainTransferCoeff {p : ℕ} [Fact p.Prime] [PadicPlace p]
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ)
     (ϑ : D.Twist) : ℕ → ℕ → embValRing
@@ -752,7 +749,7 @@ places of `E` and the rank grows by `t + 1` at each lift, `t = D.t`. Let `F` be 
 `Ψ`; `T_i = heckeSplit … i` is the Hecke operator of the double coset of `diag(ϖ 1_i, 1)` at the
 split prime `l`. On forms spherical at `l`, the values of `F` are spherical, and
 `p ^ (e f 𝔯 t) F T_𝔯` is a combination of the `T_i F` with `i ≤ 𝔯` and coefficients that are
-independent of `x` and `p`-integral. Rewritten from `IsWeakChainDatum.exists_sum_heckeSplit_chain_eq_pow_smul`. -/
+independent of `x` and `p`-integral. -/
 lemma IsWeakChainDatum.chainTransferCoeff_spec (H : IsWeakChainDatum ϑ Ψ)
     {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] (hQ : p.Coprime ϑ.normQ)
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ)
@@ -838,8 +835,7 @@ lemma IsWeakChainDatum.liftKernel_omega_translateDatum_of_mem_maxCompactAt
     (H.projOn_translateDatum_eq_self hQ hΛ hl hx j) (one_mem _) hb).trans ?_
   simp [h_unram.det_maxCompactAt_eq_one (hΛ.isSplit hl) hb, Prod.mk_one_one]
 
-/-- The coefficient transferring the Hecke action through the first `j + 1` lifts.
-Rewritten from `IsWeakChainDatum.exists_hecke_transfer`. -/
+/-- The coefficient transferring the Hecke action through the first `j + 1` lifts. -/
 noncomputable def IsMarked.heckeTransferCoeff {p : ℕ} [Fact p.Prime] [PadicPlace p]
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ)
     (ϑ : D.Twist) (j i : ℕ) : ℂ :=
@@ -857,7 +853,7 @@ operator of the double coset of `diag(ϖ 1_i, 1)` at the split prime `l`.
   action `ω`.
 * There are numbers `c i`, independent of `x` and `p`-integral if `j < m`, such that on forms
   spherical at `l` the operator `∑ i ≤ 𝔯, c i • T_i` after the composite `chain` of the first
-  `j + 1` lifts is `p ^ D.transferExponent p` times the chain after `T_𝔯`. Rewritten from `IsWeakChainDatum.exists_hecke_transfer`. -/
+  `j + 1` lifts is `p ^ D.transferExponent p` times the chain after `T_𝔯`. -/
 lemma IsWeakChainDatum.heckeTransferCoeff_spec (H : IsWeakChainDatum ϑ Ψ) {p : ℕ} [hp : Fact p.Prime]
     [PadicPlace p] (hQ : p.Coprime ϑ.normQ) {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ)
     (l : FinPlace D.E) (hl : l ∈ Λ) (hl_split : star l ≠ l) (j : ℕ) :
@@ -958,7 +954,7 @@ lemma IsMarked.ω_heckeSplit_mem_raises (hΛ : D.IsMarked Λ) (ϑ : D.TameChar) 
   simpa [hu_mem, h_join] using h_raises u.out hu_mem
 
 open scoped Classical in
-/-- Scaled transfer operator at one marked prime. Rewritten from `IsWeakChainDatum.exists_lift_eq_chain_scaledHeckeOperator`. -/
+/-- Scaled transfer operator at one marked prime. -/
 noncomputable def IsMarked.datumTransferAt {p : ℕ} [Fact p.Prime] [PadicPlace p]
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) (ϑ : D.Twist) (j : ℕ) (l : Λ) :
     Module.End ℂ (D.homX j).finitePart :=
@@ -966,8 +962,7 @@ noncomputable def IsMarked.datumTransferAt {p : ℕ} [Fact p.Prime] [PadicPlace 
   ∑ i ≤ D.ceilLogLifts p, (hΛ.heckeTransferCoeff l.2 ϑ j i * s) •
     heckeSplit (liftTargetRep ϑ.toTameChar j) (hΛ.isSplit l.2) i
 
-/-- Product of datum transfer operators in the prescribed order.
-Rewritten from `IsWeakChainDatum.exists_lift_eq_chain_scaledHeckeOperator`. -/
+/-- Product of datum transfer operators in the prescribed order. -/
 noncomputable def IsMarked.datumTransfer {p : ℕ} [Fact p.Prime] [PadicPlace p]
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) (ϑ : D.Twist) (j : ℕ) (L : List Λ) :
     Module.End ℂ (D.homX j).finitePart :=
@@ -993,7 +988,7 @@ the data with three properties for every `x` in the support of `Ψ`, where
   `diag(ϖ 1_i, 1)`, `i ≤ 𝔯`, at the other primes of `Λ`, then the kernel of `ω (1, g) newDatum`
   multiplies `p`-adic gauges by at most `p ^ β` (`Kernel.raises`), where `β` is the sum of `∑ l ∈ L,
   (D.transferExponent p - heckeScalingExponent l)`, `∑ l ∈ Λ, heckeScalingExponent l` and
-  `liftLoss Λ j`. Rewritten from `IsWeakChainDatum.exists_lift_eq_chain_scaledHeckeOperator`. -/
+  `liftLoss Λ j`. -/
 lemma IsWeakChainDatum.datumTransfer_spec (H : IsWeakChainDatum ϑ Ψ)
     {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] (hQ : p.Coprime ϑ.normQ)
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) (j : ℕ) {L : List Λ} (hL : L.Nodup) :

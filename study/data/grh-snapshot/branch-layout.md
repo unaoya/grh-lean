@@ -476,16 +476,16 @@
   - `New.Exchange.exchange_identity` ［281］ ｛Determinant.Exchange.TheoremForPartners｝
     - `New.Exchange.exchange_theorem` ［276］ ｛Determinant.Exchange.TheoremForPartners｝
       - `New.Exchange.exchange_of_matches` ［86］ ｛Determinant.Exchange.TheoremForPartners｝
-        - `New.Exchange.exists_rowColExchangeIdentity_of_even_rank` ［77］ ｛Determinant.Exchange.TheoremForPartners｝
-          - `New.Exchange.exists_rowColExchangeIdentity_sum` ［58］ ｛Determinant.Exchange.RealVectors｝
+        - `New.Exchange.exists_standardExchangeAt_of_even_rank` ［77］ ｛Determinant.Exchange.TheoremForPartners｝
+          - `New.Exchange.exists_standardExchangeAt_sum_of_realSlice` ［58］ ｛Determinant.Exchange.RealVectors｝
             - `New.Exchange.IsWittBump.isPeriodIdentity` ［7］ ｛Determinant.Exchange.RealVectors｝
               - （小さい子 6、計 6 宣言）
-            - `New.Exchange.rowColExchangeIdentity_of_periods` ［6］ ｛Determinant.Exchange.LargeTriple｝
+            - `New.Exchange.norm_sq_and_standardExchangeAt_of_periodIdentity` ［6］ ｛Determinant.Exchange.LargeTriple｝
               - （小さい子 2、計 5 宣言）
             - `New.Exchange.exists_contDiff_witt_and_bump` ［6］ ｛Determinant.Exchange.RealVectors｝
               - （小さい子 5、計 5 宣言）
             - （小さい子 32、計 38 宣言）
-          - `New.Exchange.exists_rowColExchangeIdentity_removing_planes` → `New.Exchange.exists_rowColExchangeIdentity_removing_plane` → `New.Exchange.removePlaneVector_spec` → `New.Exchange.StandardExchangeAt.of_planeConstantTerm_eq` ［11］ ｛Determinant.Exchange.RemovingPlanes ×4｝
+          - `New.Exchange.exists_standardExchangeAt_removePlanes` → `New.Exchange.exists_standardExchangeAt_removePlane` → `New.Exchange.removePlaneVector_spec` → `New.Exchange.StandardExchangeAt.of_planeConstantTerm_eq` ［11］ ｛Determinant.Exchange.RemovingPlanes ×4｝
             - （小さい子 1、計 4 宣言）
           - （小さい子 7、計 7 宣言）
         - （小さい子 4、計 8 宣言）
@@ -1466,7 +1466,7 @@
 | `OneLift.HeckeValues.TwistedValueHeights` | 33 | 100% | C | 33 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `OneLift.TestedForms` | 39 | 100% | C | 39 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `OneLift.TwistRatios.TwistedRatio` | 26 | 100% | C | 26 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Reduction.Data.AdmissibleData` | 84 | 63% | 骨格より上 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 30 | 53 |
+| `Reduction.Data.AdmissibleData` | 86 | 62% | 骨格より上 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 32 | 53 |
 | `Reduction.Data.Existence` | 123 | 100% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 123 |
 | `Reduction.Data.FieldsAndPlaces` | 67 | 82% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 12 | 55 |
 | `Reduction.Data.Magnitudes` | 86 | 52% | 共有 | 1 |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 45 | 38 |
@@ -1640,7 +1640,7 @@
 | `OneLift` | 869 | 869 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `Foundation` | 686 | 157 | 78 | 2 |  |  |  |  |  |  |  |  | 2 |  |  |  | 2 | 78 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  | 424 | 20 |
 | `Derivatives` | 682 | 250 | 86 |  |  |  |  |  |  |  |  | 55 |  |  |  |  |  | 86 |  | 36 |  |  |  |  |  |  |  |  | 20 | 18 |  |  |  | 10 |  |  |  |  | 11 |  |  |  | 192 | 4 |
-| `Reduction` | 516 | 30 | 35 |  | 7 |  |  |  |  |  |  |  | 2 |  |  |  |  | 35 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 132 | 310 |
+| `Reduction` | 518 | 30 | 35 |  | 7 |  |  |  |  |  |  |  | 2 |  |  |  |  | 35 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 134 | 310 |
 | `Appendix` | 317 | 12 |  |  |  |  |  | 195 |  |  |  |  |  | 52 |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 56 |  |
 
 ## 4. 枝ごとの、ファイルとフォルダの広がり

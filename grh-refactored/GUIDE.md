@@ -2,7 +2,7 @@
 
 This guide describes the refactored edition at the snapshot named in `REFACTORED.md`. It was written for the readable edition (`../grh`) and then brought up to date: the names, files and sizes below were checked against the sources of this snapshot. The mathematics and the order of the argument are those of the readable edition. Many existence statements of that edition are now a definition together with a lemma whose name ends in `_spec`; the docstring of such a declaration names the statement it came from ("Rewritten from …").
 
-Names below omit the prefix `New.`. Throughout, `P : Parameters` and `D : Data P`. So `D.targetForms` is the space of target forms of the data `D`.
+Names below omit the prefix `New.`. Throughout, `P : Parameters` and `D : Data P`. So `D.TargetForm` is the space of target forms of the data `D`.
 
 ## 1. Where to start
 
@@ -34,7 +34,7 @@ The folders of `New` follow the order of the argument. The background results th
 
 ## 2. Glossary
 
-The parameters are a multiple q₀ of 18480 and a prime d ≡ q₀/2 − 1 mod q₀. E = `D.E` is K(ζ) with K = ℚ(√−d) and ζ of order q₁; χ_K is the quadratic character of K. X_j (rank `D.n j`) and V_j (rank r + t) are definite hermitian spaces over E. Y_j = `D.spaceY j` has rank r + jt. W_j = `D.spaceW j` has rank r and m − j minus signs. It differs from Y₀ only in the signs at the real places, and each eigensystem of the Hecke operators at split places away from M has the same multiplicity in the good forms on both (`D.finrank_goodForms_inf_eigenPart_eq`). Y_m ⊂ X_m is definite, of rank n_m − 1.
+The parameters are a multiple q₀ of 18480 and a prime d ≡ q₀/2 − 1 mod q₀. E = `D.E` is K(ζ) with K = ℚ(√−d) and ζ of order q₁; χ_K is the quadratic character of K. X_j (rank `D.n j`) and V_j (rank r + t) are definite hermitian spaces over E. Y_j = `D.spaceY j` has rank r + jt. W_j = `D.spaceW j` has rank r and m − j minus signs. It differs from Y₀ only in the signs at the real places, and each eigensystem of the Hecke operators at split places away from M has the same multiplicity in the good forms on both (`D.finrank_goodForm_inf_eigenPart_eq`). Y_m ⊂ X_m is definite, of rank n_m − 1.
 
 | Word | Lean | Meaning, standard counterpart |
 |---|---|---|
@@ -48,10 +48,10 @@ The parameters are a multiple q₀ of 18480 and a prime d ≡ q₀/2 − 1 mod q
 | main amount, remainder | `D.mainAmount`, `D.totalRemainder` | m·k times the cost `D.directionAmount` of one direction; the prime sums at the a-places less their expected value |
 | prime sum, gain | `D.primeSum`, `D.localPrimeSum`, `D.gain` | the sum of Λ(ν)(1 − χ_K(ν))·(y/ν − κ(−νσ))₊ over 1 ≤ ν ≤ a, at an order y and a place σ; its part at p divided by 2 log p, and the exponent of p asked to divide the composite lift |
 | error unit, budget | `D.errorUnit`, `D.denominatorBudget`, `Selmer.clearingBound` | unit f·a·(log b)³ of the errors; that unit divided by m·k, which bounds the sum over ℓ of the numbers β_ℓ, where a determinant of ℓ-adic size at least exp(−dim·r·β_ℓ) clears the denominators of one lift (`D.ClearsProjection`); the share of one ℓ, as an exponent of ℓ |
-| source form | `D.SourceForm`, `D.ramifiedSourceForms` | algebraic modular form on U(X₀), of weight (a, 0, …, 0) at the a-places and 0 elsewhere, of level principal at the chosen places with last row ≡ (0, …, 0, 1) mod π_N (`D.levelX`); ramified if its mean under the scalings at each prime dividing `D.piN` is 0 |
-| target form | `D.targetForms` | good form on U(Y₀): parameter `D.targetParameter` at infinity, level principal at the chosen places only, so no level at N or at the twist (`D.principalForms`) |
+| source form | `D.SourceForm`, `D.RamifiedSourceForm` | algebraic modular form on U(X₀), of weight (a, 0, …, 0) at the a-places and 0 elsewhere, of level principal at the chosen places with last row ≡ (0, …, 0, 1) mod π_N (`D.levelX`); ramified if its mean under the scalings at each prime dividing `D.piN` is 0 |
+| target form | `D.TargetForm` | good form on U(Y₀): parameter `D.targetParameter` at infinity, level principal at the chosen places only, so no level at N or at the twist (`D.PrincipalForm`) |
 | label | `IsLabel`, `labelIdem` | monic squarefree polynomial of degree r over a residue field, nonzero at 0, naming one of Green's characters of GL_r and its idempotent |
-| good form | `D.goodForms`, `D.e₀` | image of the sum of the idempotents of good families of labels (`D.goodTupleFamilies`) in the forms of principal level. Good: no label has a root in its residue field that is a q₂-th root of unity, and above each of p₀, p₁ at least one label is primitive (`IsPrimitivePolynomial`: irreducible, with a root that generates the units of the extension of degree r) |
+| good form | `D.GoodForm`, `D.e₀` | image of the sum of the idempotents of good families of labels (`D.goodTupleFamilies`) in the forms of principal level. Good: no label has a root in its residue field that is a q₂-th root of unity, and above each of p₀, p₁ at least one label is primitive (`IsPrimitivePolynomial`: irreducible, with a root that generates the units of the extension of degree r) |
 | setting of a lift | `Selmer.IsLiftSetting` | labels at the chosen places of a `DescentPair` to which the Selmer bounds of `New/Congruences` apply |
 | cut | `Floors.PlaceData.IsCut` | truncated Bessel function |
 | lift | `Space.lift`, `Kernel.lift`, `D.lowerChain`, `D.goodLift` | theta lift: adelic, by class sums, the chain Y₀ → Y_m, and W_j → V_j. The folder `New/Congruences/Lifting` is p-adic Hodge theory, and the predicate `Lift` is Shintani lifting |

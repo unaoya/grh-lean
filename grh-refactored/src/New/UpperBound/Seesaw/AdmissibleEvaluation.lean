@@ -505,8 +505,7 @@ lemma conjTranspose_iFin_mulVec_mem (hP : IsSplitLevel P N) (hπ : IsSplitSquare
   exact D.conjTranspose_latticeLift_mulVec_mem hP hκ h_match h_int hy j w hw
 
 /-- The phase for evaluating a finite vacuum translate on the two edges. The first factor
-is from composing the input translations and the second from the zero term along the splitting.
-Rewritten from `New.Seesaw.DoubleLiftData.exists_finEval_finHeisenbergOp_vacElem`. -/
+is from composing the input translations and the second from the zero term along the splitting. -/
 noncomputable def finEvalVacuumPhase (gₐ : G E (homSigns ε' (-ε ⊕ᵥ ε'')))
     (u : unitary (𝔸f E))
     (hπ : IsSplitSquarefree P (N : E) π) (hκ : IsScalingAtM N β δ κ)
@@ -551,16 +550,14 @@ lemma finEvalVacuumPhase_spec (gₐ : G E (homSigns ε' (-ε ⊕ᵥ ε'')))
   all_goals rfl
 
 open scoped Classical in
-/-- Sum of the vacuum translates over the split residue and away coordinates.
-Rewritten from `exists_isAdmissibleCombination_evaluatedDatum`. -/
+/-- Sum of the vacuum translates over the split residue and away coordinates. -/
 noncomputable def neighbourVacuumSum (hπ : IsSplitSquarefree P (N : E) π)
     (hκ : IsScalingAtM N β δ κ) : 𝒮 (stdPairSpace E X (X' ⊕ Unit) X'') :=
   let Z := stdPairSpace E X (X' ⊕ Unit) X''
   ∑ r : (X' ⊕ Unit → P → ZMod N) × AwayLatticeQuotient (X' ⊕ Unit) hπ hκ,
     Z.finHeisenbergOp (neighbourCosetRep r) Z.vacElem
 
-/-- Coefficient of the zero term along the sum of vacuum translates, determined by pairing.
-Rewritten from `exists_isAdmissibleCombination_evaluatedDatum`. -/
+/-- Coefficient of the zero term along the sum of vacuum translates, determined by pairing. -/
 noncomputable def vacuumProjectionScale (gₐ : G E (homSigns ε' (-ε ⊕ᵥ ε'')))
     (hπ : IsSplitSquarefree P (N : E) π)
     (hκ : IsScalingAtM N β δ κ) : ℂ :=
@@ -583,8 +580,7 @@ Then the finite constant term `zeroTermFinAt`, along the splitting of `D`, of th
 points. Here `r` consists of residues at `P`, which give the vector `neighbourTranslation` (rows
 `η ȳ / N` and `-ȳ / N` at the two last indices for residues `y`, `η = normNegOne`), and a class
 modulo integral points of vectors of `neighbourLattice` that vanish above `N`
-(`AwayLatticeQuotient`); the representative is the sum of that vector and a member of the class.
-Rewritten from `New.Seesaw.DoubleLiftData.exists_zeroTermFin_splitting_vacElem_eq_sum`. -/
+(`AwayLatticeQuotient`); the representative is the sum of that vector and a member of the class. -/
 lemma vacuumProjectionScale_spec (gₐ : G E (homSigns ε' (-ε ⊕ᵥ ε'')))
     (hgₐ : D.splitting.IsAdapted gₐ 1) (hP : IsSplitLevel P N)
     (hπ : IsSplitSquarefree P (N : E) π) (hκ : IsScalingAtM N β δ κ) {u' : unitary (𝔸f E)}
@@ -614,8 +610,7 @@ lemma vacuumProjectionScale_spec (gₐ : G E (homSigns ε' (-ε ⊕ᵥ ε'')))
   rw [h_scale]
   exact ⟨hc_ne, hc⟩
 
-/-- The evaluation coefficient includes the size of the quotient away from the level.
-Rewritten from `exists_isAdmissibleCombination_evaluatedDatum`. -/
+/-- The evaluation coefficient includes the size of the quotient away from the level. -/
 noncomputable def evaluationScale (gₐ : G E (homSigns ε' (-ε ⊕ᵥ ε'')))
     (hπ : IsSplitSquarefree P (N : E) π)
     (hκ : IsScalingAtM N β δ κ) : ℂ :=

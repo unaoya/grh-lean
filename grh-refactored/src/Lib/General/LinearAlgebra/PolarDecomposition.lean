@@ -21,8 +21,8 @@ The last gives a condition under which a Hermitian form takes the value `1` on a
 * `New.exists_polar`: `g = k * z` with `k` unitary and `z` positive definite and an exponential.
 * `New.isAccretive_blockDiagPart_inv_mul`: the block diagonal part of `g` is invertible and
   `(blockDiagPart ε g)⁻¹ * g` is accretive.
-* `New.exists_mem_dotProduct_mulVec_eq_one`: a Hermitian form on `ℂ^m` that is not negative
-  semidefinite on a subspace takes the value `1` on that subspace.
+* `New.normalizeHermitianVector_spec`: a vector of positive Hermitian value can be normalized
+  to have value `1`.
 
 Notions from other files:
 * `New.signMatrix ε`: the diagonal matrix of the signs `ε`; `New.USign ε` is its unitary group, the
@@ -90,7 +90,7 @@ lemma New.orderedOrthonormalMultiplier_spec {n k α : Type*} [Fintype n] [Fintyp
 /-- Gram–Schmidt: if the complex n × k matrix X has a left inverse and wt is a weight on its
 columns with values in a linear order, then there is an invertible matrix b, block upper triangular
 for wt, such that the columns of X b are orthonormal.
-HANDOFF: use `New.orderedOrthonormalMultiplier` and its `_spec` with an order refining `wt`. -/
+An order refining the weights gives the multiplier `orderedOrthonormalMultiplier`. -/
 lemma New.exists_orthonormal_mul {n k α : Type*} [Fintype n] [Fintype k] [DecidableEq k]
     [LinearOrder α] (wt : k → α) {X : Matrix n k ℂ} (hX : HasLeftInv X) :
     ∃ b : GL k ℂ, b.val.BlockTriangular wt ∧ (X * b.val)ᴴ * (X * b.val) = 1 := by
@@ -238,17 +238,5 @@ lemma New.normalizeHermitianVector_spec {m : Type*} [Fintype m] {β : Matrix m m
   change ((√c)⁻¹ : ℂ) • v ∈ S ∧ _
   refine ⟨S.smul_mem _ hv, ?_⟩
   simp [normalizeHermitianVector, Complex.ext_iff, h_real, mulVec_smul, ← hc, h_scale]
-
-/-- If the form `v ↦ star v ⬝ᵥ β *ᵥ v` of a Hermitian matrix `β` is not negative semidefinite on a
-subspace `S`, then it takes the value `1` on `S`.
-HANDOFF: use `New.normalizeHermitianVector` with a supplied vector of positive value. -/
-lemma New.exists_mem_dotProduct_mulVec_eq_one {m : Type*} [Fintype m] {β : Matrix m m ℂ}
-    (hβ : β.IsHermitian) (S : Submodule ℂ (m → ℂ)) (hS : ¬∀ v ∈ S, star v ⬝ᵥ β *ᵥ v ≤ 0) :
-    ∃ v ∈ S, star v ⬝ᵥ β *ᵥ v = 1 := by
-  -- Some `v` has a real, positive value `c`; rescale it by `(√c)⁻¹`.
-  obtain ⟨v, hv, h_not_le⟩ := not_forall₂.1 hS
-  have h_real : (star v ⬝ᵥ β *ᵥ v).im = 0 := hβ.im_star_dotProduct_mulVec_self v
-  have h_pos : 0 < (star v ⬝ᵥ β *ᵥ v).re := by simpa [Complex.le_def, h_real] using h_not_le
-  exact ⟨normalizeHermitianVector β v, normalizeHermitianVector_spec hβ S hv h_pos⟩
 
 end HermitianRepresentsOne

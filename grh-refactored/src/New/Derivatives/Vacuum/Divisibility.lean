@@ -178,8 +178,7 @@ has coefficients in the valuation ring `valRingCp p` of `ℂ_[p]`, as are all `l
 over `partnerExponents P.d p` (`e` odd, or any `e` if `p = d`), the coupling `Γ_e` is the sum of all
 `z_(τ,i) ^ p ^ e * z_(τ',i)` with `τ' = P.partner s p e τ` the place `τ` moved by the class of
 `-p ^ e`, and `ϖ` has valuation `varpiValuation P.d p`, which is `1 / (p² - 1)` if `p` is inert and
-`1 / (2 p - 2)` if `p = d`.
-Rewritten from `New.Parameters.exists_hasNormalForm_jetSeries`. -/
+`1 / (2 p - 2)` if `p = d`. -/
 theorem hasNormalForm_jetSeries_atRoot [Fintype n] [DecidableEq n] {ε : n → ℤˣ}
     {V : Space (E P s) n ε} [V.IsStd] [PadicPlace p] (hp_nonsplit : chiK P.d p ≠ 1) {f : 𝒮 V}
     (hf : f ∈ standardData V 1) {c : ℂ} (hc : ‖ιₚ c‖ ≤ 1) {ϖ : ℂ_[p]}

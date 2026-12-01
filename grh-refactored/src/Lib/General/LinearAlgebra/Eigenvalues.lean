@@ -788,8 +788,7 @@ lemma signMatchingPerm_spec (order : Fin (Fintype.card n) ≃ n) (s t : n → �
 /-- Sylvester's law of inertia: if hᴴ diag(s) h = diag(t) for families of signs s, t and a complex
 square matrix h, then some permutation τ has s_{τ(j)} = t_j for all j. Here `signMatrix s` is the
 diagonal matrix diag(s).
-HANDOFF: use `signMatchingPerm` with an order and the fibre cardinalities from
-`card_sign_fibres_eq_of_conjTranspose_mul`. -/
+With an order and equal sign-fiber cardinalities, `signMatchingPerm` constructs the permutation. -/
 lemma sylvester_law_of_inertia {s t : n → ℤˣ} (h_form : hᴴ * signMatrix s * h = signMatrix t) :
     ∃ τ : Perm n, ∀ j : n, s (τ j) = t j := by
   -- With `S`, `T` the sign matrices, `hᴴ h + 1 = hᴴ (h + S h T)` is positive definite. The entry

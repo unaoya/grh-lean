@@ -776,7 +776,7 @@ lemma isFiniteTypeAt_and_polyKillsAt_of_mem_conjClosure [DecidableEq n] [Nonempt
       HasProductLabel f.val h_split T (card Empty) 1 ![1, (ϑ.tamePart (O.twistPlace i))⁻¹] t := by
     have h_idem : (1 : Representation ℂ _ _).asAlgebraHom
         (labelIdem (k := ResField (O.twistPlace i)) Empty 1) f.val ≠ 0 := by
-      simp [he.1, labelIdem, IsLabel, asAlgebraHom_eq_sum, Hall.evalGL]
+      simp [he.1, labelIdem, IsLabel, asAlgebraHom_eq_sum]
     have h_lab := (h_type i).hasProductLabel 1 Function.injective_id h_idem
       (by simp [h_tamePart, ϑ.tamePart_ne_one, hw]) (by simp)
     exact ⟨_, by simpa only [scaleRoots_one, map_one, Units.val_one, h_tamePart] using h_lab⟩

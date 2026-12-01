@@ -122,8 +122,7 @@ lemma coeff_linSubst_monomial_eq_zero {O σ : Type} [CommRing O] [Fintype σ] (B
     (⟨δ, by simp⟩ : Monomials σ (∑ i : σ, δ i))).coeff_eq_zero (by rwa [degree_eq_sum])
 
 /-- In the allowed degrees, divide the prime power by the multinomial by removing its
-`p`-part from the exponent and inverting its prime-to-`p` part. Use zero in higher degrees.
-Rewritten as a formula in the coefficient ring. -/
+`p`-part from the exponent and inverting its prime-to-`p` part. Use zero in higher degrees. -/
 noncomputable def adjointWeight (O : Type) [CommRing O] {σ : Type} [Fintype σ] (p f : ℕ)
     (γ : σ → ℕ) : O :=
   if ∑ i, γ i < p ^ f then
@@ -135,8 +134,7 @@ noncomputable def adjointWeight (O : Type) [CommRing O] {σ : Type} [Fintype σ]
 are weights `η γ ∈ O` of the monomials in the variables `σ`, with
 `p ^ (#σ * f) = multinomial γ * η γ` in degree `< p ^ f`, such that the symmetric bilinear form with
 the diagonal values `η γ` is invariant in the sense that linear substitutions by a matrix and by its
-transpose are adjoint for it (`IsAdjointWeight`).
-Rewritten using the explicit multinomial weights. -/
+transpose are adjoint for it (`IsAdjointWeight`). -/
 lemma adjointWeight_spec {O : Type} (σ : Type) [CommRing O] [Fintype σ] [IsDomain O]
     [CharZero O] [ValuationRing O] {p : ℕ} (hp_prime : p.Prime) (hp : ¬IsUnit (p : O)) (f : ℕ) :
     let η : (σ →₀ ℕ) → O := fun γ ↦ adjointWeight O p f γ
@@ -969,8 +967,7 @@ lemma sum_trace_dualOperator {k : ℕ} {O : Type} [CommRing O] (τ : Fin k → �
   simp only [map_sum, map_smul, trace_sum, trace_smul, sum_comm (s := univ), ← Finset.smul_sum]
   exact sum_congr rfl fun α hα ↦ by rw [h_monomial α ((le_totalDegree hα).trans h_deg)]
 
-/-- The sum of the homogeneous averaging functionals, with explicit multinomial weights.
-Rewritten as one functional on polynomials of all degrees. -/
+/-- The sum of the homogeneous averaging functionals, with explicit multinomial weights. -/
 noncomputable def invariantAverage {k : ℕ} {W O : Type} [CommRing W] [IsLocalRing W] [CommRing O]
     (τ : Fin k → ℕ) (ι : W →+* O) (p f : ℕ) {D : ℕ} (hW : D + k ≤ Nat.card (ResidueField W))
     (ρ : Fin k → ℤ) (t : ℤ) : Dual O (MvPolynomial (Fin k × Fin k) O) :=
@@ -983,8 +980,7 @@ on polynomials in the entries of a `k × k` matrix `X` by the conjugation `X ↦
 For all weights `ρ` of the indices and every threshold `t` there is a linear form `I` on these
 polynomials that is invariant under conjugation, vanishes on the monomials `α` of row weight
 `∑ α (i, j) • ρ i > t`, and agrees modulo an ideal `J` with `p ^ (k² f) ψ(1)` on every `ψ` of degree
-at most `D` whose conjugates have the coefficients of such monomials in `J` (`IsAverage`).
-Rewritten using the explicit multinomial weights. -/
+at most `D` whose conjugates have the coefficients of such monomials in `J` (`IsAverage`). -/
 theorem invariantAverage_spec {k : ℕ} {W O : Type} [CommRing W] [IsLocalRing W] [CommRing O]
     (τ : Fin k → ℕ) (ι : W →+* O) [IsDomain O] [CharZero O] [ValuationRing O] {p : ℕ}
     (hp_prime : p.Prime) (hp : ¬IsUnit (p : O)) (f : ℕ) {D : ℕ} (hD : D < p ^ f)

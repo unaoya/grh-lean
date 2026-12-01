@@ -102,7 +102,8 @@ lemma LValueData.normalizedCentralOp_kernelForm (z g : Gf D.E Unit) :
   simpa [χ, kernelValue, ← mul_apply_eq_comp, ← map_mul, eq_inv_smul_iff₀, smul_mulVec] using
     congrArg (fun f ↦ Y.kernelValue 1 f.val (g * z) k) h_datum
 
-/-- The normalized central translations fix the lift of the constant function. -/
+/-- The normalized central translations fix `Y.pairLift`, the class-sum normalization of
+the theta lift of the constant function `1`. -/
 lemma LValueData.normalizedCentralOp_pairLift (z : Gf D.E Unit) :
     Y.normalizedCentralOp z Y.pairLift = Y.pairLift :=
   calc Y.normalizedCentralOp z Y.pairLift

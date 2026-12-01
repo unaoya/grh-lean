@@ -55,18 +55,16 @@ namespace New
 noncomputable def piPrime (d p : ℕ) : ℂ := if p = d then .I * √d else p
 
 /-- The residue degree in the formula for `primeNorm d p`: two at inert primes and one
-otherwise. Rewritten from `New.exists_primeNorm_eq_pow`. -/
+otherwise. -/
 def primeNormExponent (d p : ℕ) [Fact d.Prime] : ℕ :=
   if chiK d p = -1 then 2 else 1
 
-/-- The exponent in the prime norm formula is nonzero.
-Rewritten from `New.exists_primeNorm_eq_pow`. -/
+/-- The exponent in the prime norm formula is nonzero. -/
 lemma primeNormExponent_ne_zero (d p : ℕ) [Fact d.Prime] : primeNormExponent d p ≠ 0 := by
   unfold primeNormExponent
   split <;> decide
 
-/-- The prime norm is `p` raised to the residue degree.
-Rewritten from `New.exists_primeNorm_eq_pow`. -/
+/-- The prime norm is `p` raised to the residue degree. -/
 lemma primeNorm_eq_pow (d p : ℕ) [Fact d.Prime] : primeNorm d p = p ^ primeNormExponent d p := by
   by_cases h : chiK d p = -1 <;> simp [primeNorm, primeNormExponent, h]
 

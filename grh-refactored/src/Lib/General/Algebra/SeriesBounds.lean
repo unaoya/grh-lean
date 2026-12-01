@@ -209,7 +209,7 @@ lemma New.valuationNormalizedPolynomial_spec {K σ : Type*} [Field K]
 
 /-- Over an algebraically closed valued field there is an integral point at which each of finitely
 many polynomials takes a value at least as large as all its coefficients.
-HANDOFF: use `New.integralEvalPointOfGrid` and its specification when integral grid points are supplied. -/
+For supplied integral grid points, `integralEvalPointOfGrid_spec` gives the evaluation bound. -/
 lemma New.exists_val_coeff_le_val_eval {K σ : Type*} {n : ℕ} [Field K] [IsAlgClosed K]
     (v : Valuation K NNReal) (f : Fin n → MvPolynomial σ K) :
     ∃ y : σ → v.valuationSubring,

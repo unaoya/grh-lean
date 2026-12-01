@@ -64,7 +64,7 @@ structure IsMarked where
   star_notMem : ∀ l ∈ Λ, star l ∉ Λ
   /-- `p` is exceptional. -/
   isExceptional : D.IsExceptional p
-  /-- Each marked prime belongs to the image of the a-places. Rewritten from `IsMarked.induced_by_aPlace`. -/
+  /-- Each marked prime belongs to the image of the a-places. -/
   subset_inducedPlaces : Λ ⊆ D.aPlaces.image (inducedPlace (p := p))
   /-- `p` is below `x₁` and `χ_K(p) ≠ 1`. -/
   isSmallNonsplit : D.IsSmallNonsplit p
@@ -235,26 +235,26 @@ noncomputable def cyclotomicPlaceOrder : LinearOrder D.Φ :=
   LinearOrder.lift' (fun τ : D.Φ ↦ (e τ).val.val)
     ((ZMod.val_injective _).comp (Units.val_injective.comp e.injective))
 
-/-- The primes used in `exists_isFullMark`, listed in order of the cyclotomic labels
+/-- The primes induced by a-places, listed in order of the cyclotomic labels
 of the inducing a-places. A prime can occur more than once. -/
 def orderedInducedPrimes : List (FinPlace D.E) :=
   letI := D.cyclotomicPlaceOrder
   (D.aPlaces.sort).map (inducedPlace (p := p))
 
-/-- A prime induced by an a-place occurs in the list used by `exists_isFullMark`. -/
+/-- `inducedPlace τ` belongs to `orderedInducedPrimes` whenever `τ ∈ aPlaces`. -/
 lemma inducedPlace_mem_orderedInducedPrimes {τ : D.Φ} (hτ : τ ∈ D.aPlaces) :
     inducedPlace τ ∈ D.orderedInducedPrimes (p := p) := by
   unfold orderedInducedPrimes
   exact List.mem_map.mpr ⟨τ, (Finset.mem_sort _).2 hτ, rfl⟩
 
 open scoped Classical in
-/-- For each conjugate pair, retain the prime that occurs first in the list of a-places.
-Rewritten from `exists_isFullMark` to specify the mark without choosing an order on all primes. -/
+/-- For each conjugate pair, retain the prime that occurs first in the list of a-places. -/
 def fullMark : Finset (FinPlace D.E) :=
   let places := D.orderedInducedPrimes (p := p)
   {l ∈ D.aPlaces.image inducedPlace | places.idxOf l < places.idxOf (star l)}
 
-/-- Disjointness and coverage of the set constructed in `exists_isFullMark`. -/
+/-- For an exceptional prime `p < D.x₁`, `D.fullMark` is disjoint from its conjugate and covers
+the conjugate pairs induced by the a-places. -/
 lemma fullMark_spec (hp_lt : p < D.x₁) (h_exceptional : D.IsExceptional p) :
     D.IsFullMark (D.fullMark (p := p)) := by
   classical
@@ -348,15 +348,14 @@ theorem IsExceptional.hasExceptionalOrbits (h : D.IsExceptional p) :
 /-! ### Properties of marked sets -/
 
 open scoped Classical in
-/-- The a-place of least cyclotomic label inducing a given prime, with default one for an empty fibre.
-Rewritten from `IsMarked.induced_by_aPlace`. -/
+/-- The a-place of least cyclotomic label inducing a given prime, with default one for an empty
+fibre. -/
 noncomputable def inducingAPlace (l : FinPlace D.E) : D.Φ :=
   letI := D.cyclotomicPlaceOrder
   let S := D.aPlaces.filter fun τ ↦ inducedPlace (p := p) τ = l
   if h : S.Nonempty then S.min' h else 1
 
-/-- The selected preimage is an a-place above the marked prime.
-Rewritten from `IsMarked.induced_by_aPlace`. -/
+/-- The selected preimage is an a-place above the marked prime. -/
 lemma IsMarked.inducingAPlace_spec (h : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ) :
     inducingAPlace (p := p) l ∈ D.aPlaces ∧ inducedPlace (inducingAPlace (p := p) l) = l := by
   classical

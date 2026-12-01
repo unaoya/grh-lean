@@ -56,7 +56,7 @@ variable {Y X Z : Type*} [MeasurableSpace Y] [NormedAddCommGroup X] [NormedSpace
 with the map `x ↦ ∫ y, F y x ∂μ`, this is that operator (`New.strongIntegral_apply_of_exists`;
 `invFun (⇑)` picks a preimage under the coercion from operators to functions); otherwise it is an
 unspecified operator. The first case holds when every `y ↦ F y x` is integrable and the spaces are
-complete (`New.exists_continuousLinearMap_apply_eq_integral`, `New.strongIntegral_apply`). -/
+complete (`New.integratedOperator_apply`, `New.strongIntegral_apply`). -/
 noncomputable def New.strongIntegral : X →L[ℂ] Z := invFun (⇑) fun x ↦ ∫ y : Y, F y x ∂μ
 
 lemma New.rep_apply_apply {G : Type*} [Monoid G] (ρ : G →* X →L[ℂ] X) (g h : G) (v : X) :
@@ -106,14 +106,6 @@ lemma New.integratedOperator_apply [CompleteSpace X] [CompleteSpace Z]
     integratedOperator μ F h_int v = ∫ y : Y, F y v ∂μ := by
   change L1.integralCLM' ℂ ((h_int v).toL1) = ∫ y : Y, F y v ∂μ
   rw [integral_eq _ (h_int v), L1.integral_eq' ℂ]
-
-/-- For Banach spaces `X`, `Z` and a family `F` of bounded operators such that `y ↦ F y x` is
-integrable for every `x`, the map `x ↦ ∫ y, F y x ∂μ` is a bounded operator.
-HANDOFF: use `New.integratedOperator` and `New.integratedOperator_apply`. -/
-lemma New.exists_continuousLinearMap_apply_eq_integral [CompleteSpace X] [CompleteSpace Z]
-    (h_int : ∀ x : X, Integrable (fun y : Y ↦ F y x) μ) :
-    ∃ A : X →L[ℂ] Z, ∀ x : X, A x = ∫ y : Y, F y x ∂μ :=
-  ⟨integratedOperator μ F h_int, integratedOperator_apply μ F h_int⟩
 
 /-- For Banach spaces `X`, `Z` and a family `F` of bounded operators such that `y ↦ F y x` is
 integrable for every `x`, the strong integral sends `x` to `∫ y, F y x ∂μ`. -/

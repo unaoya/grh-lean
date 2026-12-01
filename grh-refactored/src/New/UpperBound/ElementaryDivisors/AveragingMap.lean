@@ -159,7 +159,7 @@ lemma map_tensorDualExcept [Fintype σ] (l : ι → Dual R (MvPolynomial σ R)) 
 
 open scoped Classical in
 /-- Monomials surviving the contractions outside block `j`, with the specified block and
-coefficient not divisible by `z`. Rewritten from `exists_of_not_dvd_coeff_tensorDualExcept`. -/
+coefficient not divisible by `z`. -/
 noncomputable def exceptionalExponents (l : ι → Dual R (MvPolynomial σ R)) (j : ι)
     (f : MvPolynomial (ι × σ) R) (z : R) (α : σ →₀ ℕ) : Finset (ι × σ →₀ ℕ) :=
   f.support.filter fun ν ↦ ν.curry j = α ∧ ¬z ∣ f.coeff ν ∧
@@ -172,8 +172,7 @@ lemma exceptionalExponents_spec {l : ι → Dual R (MvPolynomial σ R)} {j : ι}
   classical
   exact (Finset.mem_filter.1 hν).2
 
-/-- If the contraction fails divisibility, the exceptional support is nonempty.
-Rewritten from `exists_of_not_dvd_coeff_tensorDualExcept`. -/
+/-- If the contraction fails divisibility, the exceptional support is nonempty. -/
 lemma exceptionalExponents_nonempty {l : ι → Dual R (MvPolynomial σ R)} {j : ι}
     {f : MvPolynomial (ι × σ) R} {z : R} {α : σ →₀ ℕ}
     (h_coeff : ¬z ∣ (tensorDualExcept l j f).coeff α) :
@@ -194,8 +193,7 @@ lemma exceptionalExponents_nonempty {l : ι → Dual R (MvPolynomial σ R)} {j :
       simp
   · simp [h_part]
 
-/-- Read block exponents in letter, row and column order.
-Rewritten from `exists_of_not_dvd_coeff_tensorDualExcept`. -/
+/-- Read block exponents in letter, row and column order. -/
 def blockExponentKey {N k : ℕ} [NeZero N] (ν : ZMod N × Fin k × Fin k →₀ ℕ) :
     List (List (List ℕ)) :=
   List.ofFn fun s : Fin N ↦ List.ofFn fun i : Fin k ↦ List.ofFn fun j : Fin k ↦
@@ -209,8 +207,7 @@ lemma blockExponentKey_injective {N k : ℕ} [NeZero N] :
   exact congrFun (List.ofFn_injective (congrFun (List.ofFn_injective
     (congrFun (List.ofFn_injective h) s)) i)) j
 
-/-- The first exceptional exponent in the lexicographic order of its coefficient table.
-Rewritten from `exists_of_not_dvd_coeff_tensorDualExcept`. -/
+/-- The first exceptional exponent in the lexicographic order of its coefficient table. -/
 noncomputable def firstExceptionalExponent {N k : ℕ} [NeZero N]
     {l : ZMod N → Dual R (MvPolynomial (Fin k × Fin k) R)} {j : ZMod N}
     {f : MvPolynomial (ZMod N × Fin k × Fin k) R} {z : R} {α : Fin k × Fin k →₀ ℕ}
@@ -218,8 +215,7 @@ noncomputable def firstExceptionalExponent {N k : ℕ} [NeZero N]
   letI := LinearOrder.lift' blockExponentKey (blockExponentKey_injective (N := N) (k := k))
   (exceptionalExponents l j f z α).min' (exceptionalExponents_nonempty h)
 
-/-- The selected block exponent supplies the original nondivisibility witness.
-Rewritten from `exists_of_not_dvd_coeff_tensorDualExcept`. -/
+/-- The selected block exponent supplies the original nondivisibility witness. -/
 lemma firstExceptionalExponent_spec {N k : ℕ} [NeZero N]
     {l : ZMod N → Dual R (MvPolynomial (Fin k × Fin k) R)} {j : ZMod N}
     {f : MvPolynomial (ZMod N × Fin k × Fin k) R} {z : R} {α : Fin k × Fin k →₀ ℕ}
@@ -649,8 +645,7 @@ of `N` groups of `k` variables, on which `GL_k(W)` acts by `T.letterRep n`. Let 
   divides the coefficient in `g Av h` of each monomial with defect above `3 c*` at some letter `i`;
   the defect is the weighted degree for the weights `T.defectWeight i a r`.
 * `⟨Av h, h'⟩ ≡ p ^ (N c₀) ⟨h, h'⟩` modulo `w ^ c` for all `h` and all
-  `h' ∈ T.allEdgesForms k n r`.
-Rewritten using the explicit invariant average at each letter. -/
+  `h' ∈ T.allEdgesForms k n r`. -/
 theorem defectAverage_spec [IsDomain O] [CharZero O] {a r : Fin k}
     [ValuationRing O] (hp : ¬IsUnit (T.p : O)) (ha : a + 1 = r.val) {ℓ : ℕ}
     (hℓ : ℓ + ℓ = N) (h_size : N * k * (ℓ + 2) * n + n + k < T.P ^ ℓ)

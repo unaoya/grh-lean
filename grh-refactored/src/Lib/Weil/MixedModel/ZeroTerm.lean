@@ -340,7 +340,7 @@ omit [WeilData E] in
 @[local simp]
 lemma smul_finFrameVector (c : 𝔸f E) :
     c • D.finFrameVector g t a w b = D.finFrameVector g t (c • a) (c • w) (c • b) := by
-  simp [finFrameVector, frameAt, G.adeleMatrix, fromCols_map, mulVec_smul]
+  simp [finFrameVector, frameAt, fromCols_map, mulVec_smul]
 
 omit [WeilData E] in
 /-- The adjoint of the frame recovers the three parts, with those along `l` and `k` exchanged. -/

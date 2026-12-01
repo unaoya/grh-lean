@@ -22,7 +22,7 @@ HEADS = {
             ("②", "New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize", "大きさ = s_∞（L 値）"),
             ("③", "New.Parameters.norm_jet_minorProd_jetSeries_le", "jet の付値 ≥ s_fin"),
             ("③′", "New.Parameters.mem_raises_predictedDivisibility", "持ち上げ一本の付値 ≥ s_fin"),
-            ("④", "exists_rpow_neg_localPrimeSumTotal_le_norm_coeff", "付値 ≤ s_fin（鋭さ）")],
+            ("④", "sharpnessVacuumScale_spec", "付値 ≤ s_fin（鋭さ）")],
     "grh-compact": [("⓪", "thetaProducts_normal_form", "準備：正規形"),
                     ("①", "norm_jet_le_of_isAdmissibleComb", "大きさ ≤ s_∞"),
                     ("②", "Data.Pair.log_norm_map_norm_sq_trivialLift", "大きさ = s_∞（L 値）"),

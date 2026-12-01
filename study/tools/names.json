@@ -113,8 +113,12 @@
  },
  "e4": {
   "label": "④ 鋭さ",
-  "name": "New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff",
-  "group": "jet の評価"
+  "name": "New.Data.sharpnessVacuumScale_spec",
+  "group": "jet の評価",
+  "editions": {
+   "grh": "New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff"
+  },
+  "note": "印 snap-20261201-3 で、存在の形の定理（exists_rpow_neg_localPrimeSumTotal_le_norm_coeff。誰にも使われていなかった）が消え、t を式で置いた形（sharpnessVacuumScale_spec）だけが残った"
  },
  "nf": {
   "label": "⓪ 正規形（多変数）",

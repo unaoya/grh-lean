@@ -168,8 +168,7 @@ lemma theta_eq_of_latticeModule_eq (h : C.latticeModule = D.latticeModule) : C.�
 def twistedThetaNorms (d : ℕ) : Set ℝ :=
   {r | ∃ (C : CMLattice d) (u : ℂ), r = ‖C.twistedTranslate 1 u C.θ 0‖}
 
-/-- The supremum of the norms of the degree-one theta translates.
-Rewritten from `New.CMLattice.exists_norm_twistedTranslate_theta_le`. -/
+/-- The supremum of the norms of the degree-one theta translates. -/
 noncomputable def normTwistedThetaBound (d : ℕ) : ℝ := sSup (twistedThetaNorms d)
 
 variable (d) in
@@ -195,8 +194,7 @@ private lemma bddAbove_twistedThetaNorms : BddAbove (twistedThetaNorms d) := by
   apply hM (Set.mem_iUnion.2 ⟨⟨C.latticeModule, C, rfl⟩, ?_⟩)
   exact (h_congr _ C (hB _)).ge ⟨u, rfl⟩
 
-/-- Every degree-one theta translate has norm at most the uniform bound.
-Rewritten from `New.CMLattice.exists_norm_twistedTranslate_theta_le`. -/
+/-- Every degree-one theta translate has norm at most the uniform bound. -/
 lemma normTwistedThetaBound_spec (C : CMLattice d) (u : ℂ) :
     ‖C.twistedTranslate 1 u C.θ 0‖ ≤ normTwistedThetaBound d :=
   le_csSup (bddAbove_twistedThetaNorms d) ⟨C, u, rfl⟩

@@ -129,7 +129,7 @@ lemma sum_evalGL_prod_eq_zero_iff [Finite k]
 
 @[simp]
 lemma evalGL_detChar (χ : MulChar k ℂ) (g : GL n k) : (detChar χ).evalGL g = χ g.val.det := by
-  simp [Hall.evalGL, detChar, det_eq_sign_charpoly_coeff]
+  simp [detChar, det_eq_sign_charpoly_coeff]
 
 end New
 
@@ -441,7 +441,7 @@ private lemma lift_brauerLift_pow_of_forall_eq_one [Algebra k' k']
       (isClassFunction_evalGL (F := brauerLift k' η) (n := Fin m))
     exact h_crit fun χ _ ↦ ⟨_, rfl⟩
   refine hasCommonLift_of_gal_trivial h_gal h_span fun g ↦ ?_
-  simp [Hall.evalGL, charpoly_map, h_roots]
+  simp [charpoly_map, h_roots]
 
 /-- In the situation of `lift_brauerLift_pow_of_forall_eq_one`, let the structure map of `k'` over
 itself also keep irreducible polynomials irreducible (`h_irr`). Then for every label `c` over `k'`
@@ -535,7 +535,7 @@ lemma lift_detChar [IsScalarTower k k' K] {χ : MulChar k ℂ} {χ' : MulChar k'
     DescendsTo.iff_comp_inl_eq_evalGL.mpr (funext fun g ↦ ?_)⟩
   · -- over `σ` with fixed field `k`, `ϑ` descends to `θ_x ∘ det`, which is `χ ∘ det` on `GL m k`
     simp +contextual [DescendsOnCoset, hϑ_lifts σ hσ _, ν, RingHom.map_det, ← thetaChar_charName T,
-      algebraMap_apply k k' K]
+      algebraMap_apply k k' K, -Hall.evalGL_apply]
   · -- on `GL m k'`: `θ_x` for `#k` at the norm of `z` is `θ_x` for `#k'` at `z`
     set x : K := algebraMap k K (charName T χ)
     set z : K := algebraMap k' K g.val.det
@@ -551,7 +551,8 @@ lemma lift_detChar [IsScalarTower k k' K] {χ : MulChar k ℂ} {χ' : MulChar k'
           (algebraMap_pow_card_pred_eq_one (charName T χ)) one_lt_card natCard_eq_pow_finrank
           (pow_one _) (algebraMap_pow_card_pred_eq_one g.det)).symm
       _ = (detChar χ').evalGL g := by
-        simp [← thetaChar_charName T χ', h_name, ← IsScalarTower.algebraMap_apply, x, z]
+        simp [← thetaChar_charName T χ', h_name, ← IsScalarTower.algebraMap_apply, x, z,
+          -Hall.evalGL_apply]
 
 /-- Let `P` be a label of degree `m` over `k` with `P(1) ≠ 0`, and suppose that `Ξ_P` is `(-1) ^ m`
 times the rank-`m` part of `greenCuspidal k θ`. Then the inner product in rank `m` of
@@ -713,7 +714,7 @@ private lemma lift_labelChar_of_not_isRoot_one {P : k[X]} {m : ℕ} [NeZero m] (
   -- `Ψ` is `Y'` on `GL m k'`, and `Φ`, which descends to `Y` (`hΦ_down`), over the `σ ≠ 1`.
   have h_on_cosets : DescendsTo Ψ Y := by
     simpa +contextual [Ψ, DescendsTo, DescendsOnCoset, hasFixedField_iff_ne_one hp] using hΦ_down
-  exact .rankPart_of_hasCommonLift ⟨Ψ, h_irr.left.mem_virtualChars, h_on_cosets, by simp [Ψ, Y']⟩
+  exact .rankPart_of_hasCommonLift ⟨Ψ, h_irr.left.mem_virtualChars, h_on_cosets, by simp [Ψ, Y', -Hall.evalGL_apply]⟩
 
 /-- Shintani lifting: let `k'/k` be an extension of finite fields of prime degree (`hp`), `T`
 injective (`IsFaithfulMulChar`) and `c` a label over `k` (`IsLabel`: monic, squarefree,

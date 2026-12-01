@@ -162,12 +162,9 @@ lemma det_permStep_ne_zero (v : Fin (m + 1) → Bool) (hP : 1 < P)
       _ ≤ ‖ν‖ := (congrArg norm h_eq).trans_le (pi_norm_comp_le ν _)
   nlinarith [norm_pos_iff.2 h_ne]
 
-/-- Let `P > 1`. The step map `permStep v P σ` takes `ν` to the vector with entries
-`± (P * ν (b, j + 1) - ν (σ j b, j))`, with `+` where `v j` is true, `-` where it is false, and
-`j + 1` taken in `Fin (m + 1)`. Up to a constant that does not depend on `σ`, its determinant is
-`detOneSubPerm (P ^ (m + 1)) σ̄ = det (1 - σ̄ / P ^ (m + 1))`, where `σ̄ = (ofFn σ).prod` is the
-product `σ 0 * ⋯ * σ m`, acting by permuting coordinates.
-Rewritten from `exists_det_permStep_eq`: the first determinant is that of the signed shift. -/
+/-- The signed shift sends `ν` to the array with entries `± ν (b, j + 1)`, with sign determined
+by `v j` and `j + 1` taken in `Fin (m + 1)`. Its determinant contributes to the factor
+`permStepDetFactor` in the determinant formula for `permStep`. -/
 noncomputable def signedStepShift (v : Fin (m + 1) → Bool) : Module.End ℝ (Fin k × Fin (m + 1) → ℝ) :=
   permStep v 1 1 - permStep v 0 1
 
@@ -178,11 +175,11 @@ lemma signedStepShift_apply (v : Fin (m + 1) → Bool) (ν : Fin k × Fin (m + 1
     signedStepShift v ν (b, j) = (if v j then 1 else -1) * ν (b, j + 1) := by
   cases hv : v j <;> simp [signedStepShift, hv]
 
-/-- The triangular factor in `exists_det_permStep_eq`, before taking its determinant. -/
+/-- The triangular map `ν_j ↦ P * ν_j - ν_(j-1)` with `ν_(-1) = 0`. -/
 noncomputable def triangularStep : Module.End ℝ (Fin k × Fin (m + 1) → ℝ) :=
   P • 1 - .pi fun x : Fin k × Fin (m + 1) ↦ Fin.cases 0 (fun j : Fin m ↦ proj (x.1, j.castSucc)) x.2
 
-/-- The constant from `exists_det_permStep_eq`, rewritten as the product of two determinants. -/
+/-- The scalar `det(signedStepShift) * det(triangularStep)` in the determinant of `permStep`. -/
 noncomputable def permStepDetFactor (k : ℕ) (v : Fin (m + 1) → Bool) : ℝ :=
   (signedStepShift (k := k) v).det * (triangularStep (k := k) (m := m) P).det
 
@@ -192,7 +189,8 @@ lemma permStepDetFactor_def (k : ℕ) (v : Fin (m + 1) → Bool) :
     permStepDetFactor P k v = (signedStepShift (k := k) v).det *
       (triangularStep (k := k) (m := m) P).det := rfl
 
-/-- Determinant factorisation from `exists_det_permStep_eq` for the specified constant. -/
+/-- The determinant of `permStep v P σ` is `permStepDetFactor P k v` times the determinant
+`detOneSubPerm (P ^ (m + 1)) (ofFn σ).prod`. -/
 lemma permStepDetFactor_spec (v : Fin (m + 1) → Bool) (hP : 1 < P) (σ : Fin (m + 1) → Equiv.Perm (Fin k)) :
     (permStep v P σ).det = permStepDetFactor P k v * detOneSubPerm (P ^ (m + 1)) (ofFn σ).prod := by
   -- Factor the step map. `E` is the signed shift `ν_j ↦ ± ν_(j+1)` and `N` the triangular map
@@ -391,8 +389,7 @@ lemma sum_comp_prod_ofFn (f : Perm (Fin k) → ℝ) :
 /-- Let `P > 1` and `q = P ^ (m + 1)`. Let `Ω` be a set whose preimage under the step map is the
 cone. Then `Ω` fills the fraction `|det (1 - id / q)| / k ! * ∑ τ, sign τ / |det (1 - τ / q)|` of
 the volume of the slab `degreeSlab k D` of vectors `β ≥ 0` with `∑ b, β (b, j)` in `[D j - 1, D j]`
-for all `j`.
-Rewritten using `permStepDetFactor`. -/
+for all `j`. -/
 lemma volume_real_inter_degreeSlab_eq_signed_sum {v : Fin (m + 1) → Bool} (hP : 1 < P)
     (D : Fin (m + 1) → ℝ) {Ω : Set (Fin k × Fin (m + 1) → ℝ)}
     (hΩ : ∀ ν : Fin k × Fin (m + 1) → ℝ, permStep v P 1 ν ∈ Ω ↔ ν ∈ pieriCone v P) :

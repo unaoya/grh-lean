@@ -1,8 +1,8 @@
 ## grh-snapshot：下界 C から ①（アルキメデス的な jet の大きさ）へ
 
-根（上界の不等式）：`integral_forms_long`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（UpperBound.Kernels.JetConjugatesAndBounds:894）。
+根（上界の不等式）：`integral_forms_long`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（UpperBound.Kernels.JetConjugatesAndBounds:893）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 8780。そのうち**橋**（根から目標への道の上）14（行数 782）。目標に届く根：`integral_forms_long`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 8782。そのうち**橋**（根から目標への道の上）14（行数 782）。目標に届く根：`integral_forms_long`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -56,24 +56,24 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `OneLift.ComparisonHeights` | 10 | 5178 | integral_forms_long |
-| `Congruences.FitTwistsExist` | 1 | 3430 | integral_forms_long |
-| `Determinant.AuxiliaryForms` | 48 | 2285 | integral_forms_long |
-| `Determinant.Twist` | 26 | 1487 | integral_forms_long |
-| `OneLift.HeckeValues` | 46 | 1176 | integral_forms_long |
+| `OneLift.ComparisonHeights` | 10 | 5180 | integral_forms_long |
+| `Congruences.FitTwistsExist` | 1 | 3432 | integral_forms_long |
+| `Determinant.AuxiliaryForms` | 48 | 2287 | integral_forms_long |
+| `Determinant.Twist` | 26 | 1489 | integral_forms_long |
+| `OneLift.HeckeValues` | 46 | 1177 | integral_forms_long |
 | `Derivatives.Sharpness` | 5 | 766 | integral_forms_long |
-| `OneLift.TwistRatios` | 7 | 743 | integral_forms_long |
-| `Determinant.Chain` | 26 | 733 | integral_forms_long |
-| `UpperBound.Size` | 6 | 658 | integral_forms_long |
-| `UpperBound.Objects` | 19 | 563 | integral_forms_long |
-| `Determinant.Multiplicities` | 1 | 404 | integral_forms_long |
-| `Foundation.Objects` | 42 | 304 | integral_forms_long |
+| `OneLift.TwistRatios` | 7 | 744 | integral_forms_long |
+| `Determinant.Chain` | 26 | 735 | integral_forms_long |
+| `UpperBound.Size` | 6 | 660 | integral_forms_long |
+| `UpperBound.Objects` | 19 | 565 | integral_forms_long |
+| `Determinant.Multiplicities` | 1 | 405 | integral_forms_long |
+| `Foundation.Objects` | 42 | 306 | integral_forms_long |
 | `Foundation.Fields` | 38 | 292 | integral_forms_long |
 | `OneLift.ComparisonOperator` | 1 | 290 | integral_forms_long |
 | `UpperBound.Kernels` | 6 | 188 | integral_forms_long |
 | `OneLift.ExchangeData` | 3 | 176 | integral_forms_long |
 | `Derivatives.Vacuum` | 4 | 162 | integral_forms_long |
-| `Reduction.Data` | 80 | 155 | integral_forms_long |
+| `Reduction.Data` | 80 | 156 | integral_forms_long |
 | `Reduction.Lattices` | 16 | 55 | integral_forms_long |
 | `OneLift.TestedForms` | 1 | 42 | integral_forms_long |
 

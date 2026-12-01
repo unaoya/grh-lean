@@ -233,8 +233,7 @@ For a tight frame `w` of length `M = D.M` with multiplicities `c`, the theta pro
 the series `W` in the variables `z_τ` and the numbers `λ_(e j) = lam e j` are integral,
 `c_ϖ = ϖ ^ (p + 1) / p`, and `Γ_e` is the coupling `∑ z_τ ^ p ^ e * z_(-p ^ e * τ)` of the places
 `τ` with their partners, for `e` in `partnerExponents P.d p`, the set of odd numbers. Moreover `ϖ`
-has valuation `ρ_p = varpiValuation P.d p = 1 / (p² - 1)`, and `λ_(e 0)` is a unit for odd `e`.
-Rewritten from `New.Data.exists_hasNormalForm_resolutionForms`. -/
+has valuation `ρ_p = varpiValuation P.d p = 1 / (p² - 1)`, and `λ_(e 0)` is a unit for odd `e`. -/
 lemma hasNormalForm_resolutionForms_atRoot (D : Data P) {w : J → D.E} {c : J → ℕ}
     (hw : IsTightFrame w c D.M) (h_inert : chiK P.d p = -1) {ϖ : ℂ_[p]}
     (h_root : ϖ ^ (primeNorm P.d p - 1) = (piPrimeInt P.d * -P.cmCurve.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
@@ -612,8 +611,7 @@ lemma leastValLE_six_of_isNearPair (D : Data P) {p : ℕ} [Fact p.Prime] [PadicP
 `τ ∈ D.Φ`, and `p ≤ k = D.k` a prime that does not split in `ℚ(√-d)`, `d = P.d`, with `ℂ` read in
 `ℂ_p` by the homomorphism `ιₚ` of `PadicPlace p`. Let `w` be a tight frame of length `M = D.M` with
 multiplicities `c` such that the form of `w i₀` has unit coefficients, and `l` a degree between the
-weights `κ(τ) = D.weight τ` and `κ(τ) + x ^ 42`. Then `v(l!) + val₁₂(l) ≤ S_p + ∑ v(B_τ)`.
-Rewritten using the least near exponent in its finite range. -/
+weights `κ(τ) = D.weight τ` and `κ(τ) + x ^ 42`. Then `v(l!) + val₁₂(l) ≤ S_p + ∑ v(B_τ)`. -/
 lemma leastValLE_twelve_localPrimeSumTotal_of_le (D : Data P) {p : ℕ} [hp : Fact p.Prime]
     {l : D.Φ × Unit →₀ ℕ}
     (hl : D.IsNearWeights l) [PadicPlace p] {J : Type} [Fintype J] {w : J → D.E} {c : J → ℕ}

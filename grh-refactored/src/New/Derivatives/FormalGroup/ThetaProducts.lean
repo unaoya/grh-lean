@@ -447,8 +447,7 @@ the group `Gal(E/K) = (ℤ/q₁)ˣ` of places. At a given formal parameter scale
 coefficients `λ_{e j}` are given by `exponentCouplingCoefficient`. The `λ_{e 0}` for odd `e` are
 units if `p` is inert. Take any resolution of the identity by vectors `u_j` of `Eⁿ`, taken `m_j`
 times and integral above `p`. Then the product `∏ θ(u_j† z) ^ m_j` times an integral series in
-the `y(u_j† z)` has the normal form.
-Rewritten from `New.Parameters.exists_hasNormalForm`. -/
+the `y(u_j† z)` has the normal form. -/
 lemma hasNormalForm_atRoot (P : Parameters) (s : ℕ) [PadicPlace p] {ϖ : ℂ_[p]}
     (hp : chiK P.d p ≠ 1)
     (h_root : ϖ ^ (primeNorm P.d p - 1) = (piPrimeInt P.d * -P.cmCurve.piPrimeLeadingUnit⁻¹ : valRingCp p)) :

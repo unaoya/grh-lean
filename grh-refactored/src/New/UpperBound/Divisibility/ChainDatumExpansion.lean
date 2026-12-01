@@ -258,8 +258,7 @@ lemma add_mem_admissibleTranslations_mul_N {q : ℕ} {t z : D.Translations}
   simpa [hz j k w hw.right] using ht j k w hw.left
 
 open scoped Classical in
-/-- Coefficients obtained by translating the gluing classes.
-Rewritten from `isAdmissibleCombination_sum_ungluedVacuum`. -/
+/-- Coefficients obtained by translating the gluing classes. -/
 noncomputable def gluingClassCoeffs (t : D.Translations) : D.Translations →₀ ℂ :=
   IsAdmissibleCombination.bindCoeffs
     (Finsupp.indicator (Finset.univ : Finset D.GluingClasses) fun _ _ ↦ (1 : ℂ))
@@ -275,7 +274,7 @@ Let the tuple `t` be admissible for `q`: each `t j`, times the conjugate of `D.p
 the places prime to `q`. Then the sum of `D.ungluedVacuum (t + gluingTuple y)` over all classes `y`
 equals `∑ x, r x • D.ungluedVacuum x` with `r` supported on tuples admissible for `q N`. The values
 of `r` are integral away from `q` with denominator `1`, and all conjugates of `r` have `ℓ¹`-norm at
-most `N ^ (f m n_m)`. The norm bound is only asked when `boundRequired` holds. Rewritten from `isAdmissibleCombination_sum_ungluedVacuum`. -/
+most `N ^ (f m n_m)`. The norm bound is only asked when `boundRequired` holds. -/
 lemma gluingClassCoeffs_spec {q : ℕ} {t : D.Translations}
     (ht : t ∈ D.admissibleTranslations q) (boundRequired : Prop) :
     IsAdmissibleCoeffs (D.admissibleTranslations (q * D.N)) q 1 boundRequired
@@ -367,8 +366,7 @@ lemma IsChainDatum.gluedTensor_eq_sum_translates {ϑ : D.Twist} {Ψ : D.Translat
   rw [D.gluedVacuum_eq_sum_translates fun j k w hw ↦
     hx_zero j k w (ϑ.M_mul_normQ_notMem_of_N_mem hw)]
 
-/-- Expansion of a glued chain datum into its unglued translations.
-Rewritten from `IsChainDatum.exists_isWeakChainDatum_compositeLift_eq`. -/
+/-- Expansion of a glued chain datum into its unglued translations. -/
 noncomputable def expandedChainDatum (Ψ : D.Translations →₀ ℂ) : D.Translations →₀ ℂ :=
   IsAdmissibleCombination.bindCoeffs Ψ D.gluingClassCoeffs
 
@@ -376,7 +374,7 @@ noncomputable def expandedChainDatum (Ψ : D.Translations →₀ ℂ) : D.Transl
 on every source form `φ` (a form on `X_0` of level `D.levelX 0`) the two composite lifts agree:
 `compositeLift ϑ Ψ φ`, which lifts `φ` through the double lifts with the glued tensor of `Ψ` as data
 and restricts the result from `X_m` to its subspace `Y_m`, equals `restrictedChain ϑ Ψ' φ`, the
-combination `Ψ'` of chains of `m` single lifts, restricted in the same way. Rewritten from `IsChainDatum.exists_isWeakChainDatum_compositeLift_eq`. -/
+combination `Ψ'` of chains of `m` single lifts, restricted in the same way. -/
 lemma IsChainDatum.expandedChainDatum_spec {ϑ : D.Twist}
     {Ψ : D.Translations →₀ ℂ} (hΨ : IsChainDatum ϑ Ψ) :
     let Ψ' := expandedChainDatum Ψ

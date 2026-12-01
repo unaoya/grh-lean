@@ -67,11 +67,10 @@ open Fintype
 
 variable {P : Parameters} {D : Data P} {p : D.CriticalPair} {n : Type} [Fintype n] [DecidableEq n]
 
-/-- The unscaled lift `(lValueData H ϑ).pairLift` of a tame character `ϑ` is the algebraic form
-on the definite unitary group `U(n)` obtained from `ν ϑ` on U(1) as the sum of the theta kernels
-over the classes of U(1). There is a constant `C ≠ 0` such that, for every `ϑ` of modulus `Q`, the
-square of the norm of this lift is `C` times the `L`-value of `(ν ϑ)⁻¹` at `z`, away from the chosen
-places, `Q` and their conjugates, times `N(Q) ^ (card n - 1)`. -/
+/-- The twist-independent factor in the squared norm of the unscaled pair lift. It is the product
+of the quotient volumes of U(1) and U(n), divided by the Euler product of `placeSign` at
+`card n / 2`, times the product of `q - 1` at the chosen places, the hook number, and the Weyl
+dimension of the weight of the pair. -/
 noncomputable def pairLiftNormFactor (H : p.HasLiftRank n) : ℂ :=
   let κ : NumberField.InfinitePlace D.E → ℕ → ℕ := (lValueData H .one).descentPair.columnCount
   let mass : ℂ := (stdSpace D.E n).quotMeasure.real ⊤ * (stdSpace D.E Unit).quotMeasure.real ⊤ /

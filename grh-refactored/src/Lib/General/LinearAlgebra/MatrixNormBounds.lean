@@ -68,7 +68,7 @@ field, and let `a ↦ φ (ℓ a v)` be continuous for every `v`. Then there are 
 basis `z` such that the coordinates of `z` are the forms `ℓ (S k)` and `‖φ (ℓ a (z k))‖ ≤ 1` for
 all `a`, `k`. The result depends on the basis `b` only through its index type `ι`. The topology
 `topA` of `A` is implicit: it is found from the continuity hypothesis.
-HANDOFF: use `New.dualFrameOfEvaluations` with a supplied determinant-maximizing family. -/
+A determinant-maximizing family gives its dual frame through `dualFrameOfEvaluations`. -/
 lemma New.exists_auerbach {K U A L ι : Type*} [Field K] [AddCommGroup U] [Module K U]
     [Module.Finite K U] [Fintype ι] {topA : TopologicalSpace A} [CompactSpace A] [NormedField L]
     (b : Basis ι K U) (ℓ : A → Dual K U) (h_sep : ∀ v : U, (∀ a : A, ℓ a v = 0) → v = 0)

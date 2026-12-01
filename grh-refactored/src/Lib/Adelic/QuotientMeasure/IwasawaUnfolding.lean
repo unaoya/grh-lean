@@ -22,9 +22,9 @@ under a closed subgroup `N` are then written in Iwasawa coordinates `G = N · i(
   stabiliser of a point.
 * `New.lintegral_iwasawa`: `dn dm dk` in the coordinates `i m * n * k` is a multiple of Haar
   measure.
-* `New.integral_quotMeasure_iwasawa`: the integral over `Γ \ G` of a function `F` invariant under
-  `N` and `Γ` is a nonzero constant times the integral of `w m * F (i m * k)`, where conjugation by
-  `i m` scales the Haar measure of `N` by `w m`.
+* `New.integral_quotMeasure_iwasawa_of_scale`: given a measure scale, the integral over `Γ \ G`
+  of an `N`- and `Γ`-invariant function `F` is a nonzero multiple of the integral of
+  `w m * F (i m * k)`, where conjugation by `i m` scales the Haar measure of `N` by `w m`.
 
 ## Relation to the literature
 
@@ -696,37 +696,4 @@ lemma New.integral_quotMeasure_iwasawa_of_scale [PolishSpace M] [LocallyCompactS
   rw [h_law.integral_eq, integral_smul_measure,
     integral_withDensity_eq_integral_toReal_smul hw_meas (by simp)]
   simp [σ, hw_pos, le_of_lt]
-/-- Unfolding in Iwasawa coordinates. Let `μ`, `ν`, `κ`, `lam` be Haar measures on the unimodular
-group `G`, the unimodular group `M`, the compact subgroup `K` and the closed subgroup `N`, and let
-`i` and `w` be continuous. Suppose that `G = N · i(M) · K`, that conjugation by `i m` multiplies
-integrals over `N` by `w m > 0`, and that `i a` lies in `N` only for `a = 1`. Let `δ` be injective,
-and let `Γ` be discrete, contain every `i (δ d)` and lie in the union of the `N · i (δ d)⁻¹`, with
-`Γ ∩ N` cocompact in `N` (`IsCocompact`: every element of `N` has a left translate by `Γ ∩ N` in a
-fixed compact set). Let `α` be a measure on `M` that unfolds to `ν` along `δ`. There is `c ≠ 0` such
-that for measurable `F`, left invariant under `N` and `Γ` (`FixesLeft`): if
-`(m, k) ↦ w m * F (i m * k)` is integrable for `α × κ`, then `F` is integrable over `Γ \ G` (against
-`Γ.quotMeasure μ`), and its integral is `c` times the integral of `w m * F (i m * k)`.
-HANDOFF: use `integral_quotMeasure_iwasawa_of_scale` with a supplied Iwasawa measure scale. -/
-lemma New.integral_quotMeasure_iwasawa [PolishSpace M] [LocallyCompactSpace M]
-    (hN : IsClosed (N : Set G)) (hw : Continuous w) (hw_pos : ∀ m : M, 0 < w m) (hi : Continuous i)
-    (h_dec : ∀ g : G, ∃ᵉ (n : N) (m : M) (k : K), g = n * i m * k)
-    (h_conj : ∀ (m : M) (f : G → ℝ≥0∞), Measurable f →
-      ∫⁻ n : N, f (i m * n * (i m)⁻¹) ∂lam = ENNReal.ofReal (w m) * ∫⁻ n : N, f n ∂lam)
-    (h_triv : ∀ a : M, i a ∈ N → a = 1) {D : Type*}
-    [Countable D] {δ : D → M} (hδ : δ.Injective) (α : Measure M) [SFinite α]
-    (hα : ∀ f : M → ℝ≥0∞, Measurable f → ∫⁻ m : M, f m ∂ν = ∫⁻ m : M, ∑' d : D, f (δ d * m) ∂α)
-    (hδ_mem : ∀ d : D, i (δ d) ∈ Γ) (hΓ : ∀ g ∈ Γ, ∃ d : D, g * i (δ d) ∈ N) [DiscreteTopology Γ]
-    (h_cocpt : (Γ.subgroupOf N).IsCocompact) :
-    ∃ c ≠ (0 : ℝ), ∀ F : G → ℂ, Measurable F → N.FixesLeft F → Γ.FixesLeft F →
-      Integrable (fun p : M × K ↦ (w p.1 : ℂ) * F (i p.1 * p.2)) (α.prod κ) →
-      Integrable F (Γ.quotMeasure μ) ∧
-      ∫ g : G, F g ∂Γ.quotMeasure μ =
-        c * ∫ p : M × K, (w p.1 : ℂ) * F (i p.1 * p.2) ∂α.prod κ := by
-  let lam' : Measure N := (Γ.subgroupOf N).quotMeasure lam
-  have h_finite : IsFiniteMeasure lam' := isFiniteMeasure_quotMeasure_of_cocompact lam h_cocpt
-  have : lam.IsMulRightInvariant := isMulRightInvariant_of_finite_covolume h_finite
-  obtain ⟨r, h_iwa⟩ := lintegral_iwasawa (lam := lam) w μ ν κ i hN hw hw_pos hi h_dec h_conj
-  exact ⟨_, integral_quotMeasure_iwasawa_of_scale w μ ν κ i hN hw hw_pos hi h_conj h_iwa
-    h_triv hδ α hα hδ_mem hΓ h_cocpt⟩
-
 end IwasawaIntegration

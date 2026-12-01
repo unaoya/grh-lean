@@ -867,7 +867,7 @@ lemma weylEval_permArray_eq_zero_of_le (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n 
     apply det_eq_zero_of_row_eq_zero s
     intro b
     have h_ne : (e τ ((i τ).val k j s) : ℕ) ≠ b := by omega
-    simp [permArray, h_ne]
+    simp [h_ne]
   simp only [weylEval, nablaBasis, tableauPoly, map_prod]
   exact prod_eq_zero (mem_univ τ) (prod_eq_zero (mem_univ k) (prod_eq_zero (mem_univ j) h_minor))
 

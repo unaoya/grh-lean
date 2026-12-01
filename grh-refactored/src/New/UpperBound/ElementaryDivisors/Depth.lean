@@ -76,12 +76,12 @@ theorem sum_deepIndicator [NeZero N]
   simp only [sum_add_distrib, h_shift] at h_twice
   lia
 
-/-- The even letter in the pair of offsets. Rewritten from `exists_div_two_eq_and_isEven_sub`. -/
+/-- The even letter in the pair of offsets. -/
 def evenLetterOffset (i : ZMod N) (b : ℕ) : ℕ :=
   if T.isEven (i - (2 * b : ℕ)) then 2 * b else 2 * b + 1
 
 /-- Even and odd letters alternate, so for every `b` the letter `i - j` is even for one of
-`j = 2 b` and `j = 2 b + 1`. Rewritten from `exists_div_two_eq_and_isEven_sub`. -/
+`j = 2 b` and `j = 2 b + 1`. -/
 theorem evenLetterOffset_spec (i : ZMod N) (b : ℕ) :
     T.evenLetterOffset i b / 2 = b ∧ T.isEven (i - T.evenLetterOffset i b) := by
   have h_succ : T.isEven (i - (2 * b : ℕ)) = !T.isEven (i - (2 * b + 1 : ℕ)) := by
@@ -244,8 +244,7 @@ noncomputable def deepExponent (r : ℕ) {n : ℕ} (β : Exponents N k n) :
   classical
   exact Finsupp.indicator {v | T.deepIndicator r v ≠ 0} fun v _ ↦ exponentOf β v
 
-/-- The finite set of monomials with nonzero input coefficient and the given deep exponent.
-Rewritten from `New.FrobeniusCycle.exists_eq_of_mem_support_specializeShallow`. -/
+/-- The finite set of monomials with nonzero input coefficient and the given deep exponent. -/
 noncomputable def sourceMonomials {n : ℕ} (r : ℕ) (F : Exponents N k n → K)
     (α : Fin k × ZMod N →₀ ℕ) : Finset (Exponents N k n) := by
   classical
@@ -371,8 +370,7 @@ lemma entryFormValue_pow {r m : ℕ} (hm : 2 * r + m = k) {L : Type} [Field L]
   simp [dotProduct, pow_mul, mul_pow, h_frob]
 
 /-- Unipotent change of variables for shallow specialization. The lifted entries occupy
-disjoint row and column blocks, so negating them gives the inverse.
-Rewritten to give the construction explicitly. -/
+disjoint row and column blocks, so negating them gives the inverse. -/
 noncomputable def shallowTranslation {r m k : ℕ} (hm : 2 * r + m = k)
     {W : Type} [CommRing W] [IsLocalRing W] (y : Fin r × Fin (m + 1) → ResidueField W) :
     GL (Fin k) W := by
@@ -398,8 +396,7 @@ substitution `T.polyAction g`, which sends `X (b, s)` to `∑ c, g_s c b * X (c,
 For `k = 2 r + m`, a pair `t = (a, l)` in `Fin r × Fin (m + 1)` names the position of a `k × k`
 matrix in the row `a` and the column `a + r` if `l = 0` and `k - l` otherwise. For residues `y t` of
 `W` with lifts `(y t).out`, the point `z = T.entryFormValue hm x y` has the coordinate
-`x (∑ t, C (ι_s (y t).out) * T.entryCoeff hm v t)` at `v = (b, s)`.
-Rewritten using the explicit construction. -/
+`x (∑ t, C (ι_s (y t).out) * T.entryCoeff hm v t)` at `v = (b, s)`. -/
 lemma specializeShallow_polyAction_X_eq_sub [NeZero N]
     {r m : ℕ} (hm : 2 * r + m = k) {L : Type} [Field L]
     {x : MvPolynomial (Fin k × ZMod N) K →+* L} (y : Fin r × Fin (m + 1) → ResidueField W) :
@@ -447,8 +444,7 @@ section Weight
 
 variable {N k : ℕ} {W K : Type} [CommRing W] [IsLocalRing W] [Field K] (T : FrobeniusCycle N W K)
 
-/-- Graph of the low-cost polynomials that represent a dot product at every entry point.
-Rewritten from `exists_eval_eq_dotProduct_of_mem_span`. -/
+/-- Graph of the low-cost polynomials that represent a dot product at every entry point. -/
 noncomputable def interpolationGraph {r m : ℕ} (hm : 2 * r + m = k) {L : Type} [Field L]
     (x : MvPolynomial (Fin k × ZMod N) K →+* L) (i : ZMod N) :
     Submodule L (MvPolynomial (Fin k × ZMod N) L × (Fin r × Fin (m + 1) → L)) where
@@ -471,14 +467,12 @@ lemma power_mem_interpolationGraph [CharP K T.p] {r m : ℕ} (hm : 2 * r + m = k
     simpa [weight_single, div_eq_mul_inv] using (div_lt_one (lt_of_le_of_lt (Nat.cast_nonneg _) hc)).2 hc
   · simpa [hi] using T.entryFormValue_pow (x := x) hm y v j
 
-/-- Matrix of the even-letter equations for a nonzero entry column.
-Rewritten from `exists_eval_entryFormValue_eq_dotProduct`. -/
+/-- Matrix of the even-letter equations for a nonzero entry column. -/
 noncomputable def interpolationMatrix {r m : ℕ} (hm : 2 * r + m = k) (i : ZMod N)
     (l : Fin (m + 1)) : Matrix (Fin r) (Fin r) (MvPolynomial (Fin k × ZMod N) K) :=
   of fun u b ↦ X (entryRow hm (b, l), i - T.evenLetterOffset i u) ^ T.P ^ T.evenLetterOffset i u
 
-/-- Polynomial reading one matrix entry in a nonzero column.
-Rewritten from `exists_eval_entryFormValue_eq_dotProduct`. -/
+/-- Polynomial reading one matrix entry in a nonzero column. -/
 noncomputable def nonzeroColumnPolynomial {r m : ℕ} (hm : 2 * r + m = k) {L : Type} [Field L]
     (x : MvPolynomial (Fin k × ZMod N) K →+* L) (i : ZMod N) (b : Fin r) (l : Fin (m + 1)) :
     MvPolynomial (Fin k × ZMod N) L :=
@@ -536,8 +530,7 @@ lemma nonzeroColumnPolynomial_spec [CharP K T.p] {r m : ℕ} (hm : 2 * r + m = k
     (Submodule.sum_mem (T.interpolationGraph hm x i) fun u (_ : u ∈ univ) ↦
       Submodule.smul_mem _ (μ u) (row_mem u))
 
-/-- Read the diagonal column after subtracting all the other entries of its pivot row.
-Rewritten from `exists_eval_entryFormValue_eq_dotProduct`. -/
+/-- Read the diagonal column after subtracting all the other entries of its pivot row. -/
 noncomputable def zeroColumnPolynomial {r m : ℕ} (hm : 2 * r + m = k) {L : Type} [Field L]
     (x : MvPolynomial (Fin k × ZMod N) K →+* L) (i : ZMod N) (b : Fin r) :
     MvPolynomial (Fin k × ZMod N) L :=
@@ -577,8 +570,7 @@ lemma zeroColumnPolynomial_spec [CharP K T.p] {r m : ℕ} (hm : 2 * r + m = k) {
   simpa only [Prod.smul_mk, ← prod_mk_sum, Prod.mk_sub_mk, ← h_solve,
     inv_smul_smul₀ h_pivot] using h
 
-/-- Interpolating polynomial for a row vector, in the explicit entry coordinates.
-Rewritten from `exists_eval_entryFormValue_eq_dotProduct`. -/
+/-- Interpolating polynomial for a row vector, in the explicit entry coordinates. -/
 noncomputable def entryDotPolynomial {r m : ℕ} (hm : 2 * r + m = k) {L : Type} [Field L]
     (x : MvPolynomial (Fin k × ZMod N) K →+* L) (i : ZMod N) (u : Fin r × Fin (m + 1) → L) :
     MvPolynomial (Fin k × ZMod N) L :=
@@ -596,7 +588,7 @@ The Frobenius cycle `T` gives a power `P = T.P` of the prime `p = T.p`, ring map
 For `k = 2 r + m`, a pair `t = (a, l)` in `Fin r × Fin (m + 1)` names the position of a `k × k`
 matrix in the row `a` and the column `a + r` if `l = 0` and `k - l` otherwise. For residues `y t` of
 `W` with lifts `(y t).out`, the point `z = T.entryFormValue hm x y` has the coordinate
-`x (∑ t, C (ι_s (y t).out) * T.entryCoeff hm v t)` at `v = (b, s)`. Rewritten from `exists_eval_entryFormValue_eq_dotProduct`. -/
+`x (∑ t, C (ι_s (y t).out) * T.entryCoeff hm v t)` at `v = (b, s)`. -/
 lemma entryDotPolynomial_spec [CharP K T.p] {r m : ℕ} (hm : 2 * r + m = k)
     {L : Type} [Field L] [CharP L T.p] {x : MvPolynomial (Fin k × ZMod N) K →+* L}
     (hx : Function.Injective x) (i : ZMod N) (u : Fin r × Fin (m + 1) → L) :
@@ -617,8 +609,7 @@ lemma entryDotPolynomial_spec [CharP K T.p] {r m : ℕ} (hm : 2 * r + m = k)
   simp only [Prod.smul_mk, ← prod_mk_sum, ← pi_eq_sum_univ' u] at h
   exact ⟨h.1, h.2⟩
 
-/-- Substitute the Frobenius power of the coefficient row into the entry polynomial.
-Rewritten from `exists_eval_entryFormValue_eq_pow_deepOrder`. -/
+/-- Substitute the Frobenius power of the coefficient row into the entry polynomial. -/
 noncomputable def deepPowerPolynomial {r m : ℕ} (hm : 2 * r + m = k) {L : Type} [Field L]
     (x : MvPolynomial (Fin k × ZMod N) K →+* L) (v : Fin k × ZMod N) : MvPolynomial (Fin k × ZMod N) L :=
   let j := T.deepIndicator r v * if 2 * r ≤ v.1 then 2 * r else 1
@@ -636,7 +627,7 @@ The Frobenius cycle `T` gives a power `P = T.P` of the prime `p = T.p`, ring map
 For `k = 2 r + m`, a pair `t = (a, l)` in `Fin r × Fin (m + 1)` names the position of a `k × k`
 matrix in the row `a` and the column `a + r` if `l = 0` and `k - l` otherwise. For residues `y t` of
 `W` with lifts `(y t).out`, the point `z = T.entryFormValue hm x y` has the coordinate
-`x (∑ t, C (ι_s (y t).out) * T.entryCoeff hm v t)` at `v = (b, s)`. Rewritten from `exists_eval_entryFormValue_eq_pow_deepOrder`. -/
+`x (∑ t, C (ι_s (y t).out) * T.entryCoeff hm v t)` at `v = (b, s)`. -/
 lemma deepPowerPolynomial_spec [CharP K T.p] {r m : ℕ} (hm : 2 * r + m = k)
     {L : Type} [Field L] [CharP L T.p] {x : MvPolynomial (Fin k × ZMod N) K →+* L}
     (hx : Function.Injective x) (v : Fin k × ZMod N) :
@@ -701,8 +692,7 @@ matrix in the row `a` and the column `c`, where `c = a + r` if `l = 0` and `c = 
 The polynomial `T.entryCoeff hm v t` is `X (a, s)` if `v = (c, s)` with `s` even, `-X (c, s)` if
 `v = (a, s)` with `s` odd, and `0` otherwise. For residues `y t` of `W` with lifts `(y t).out`, the
 point `z = T.entryFormValue hm x y` has the coordinate
-`x (∑ t, C (ι_s (y t).out) * T.entryCoeff hm v t)` at `v = (b, s)`.
-Rewritten using `shallowTranslation`, `specializeShallow_polyAction_X_eq_sub`. -/
+`x (∑ t, C (ι_s (y t).out) * T.entryCoeff hm v t)` at `v = (b, s)`. -/
 lemma specializeShallow_polyOfCoeffs_mem_vanishingIdeal_pow {n r m τ : ℕ} (hm : 2 * r + m = k)
     {L : Type} [Field L] (x : MvPolynomial (Fin k × ZMod N) K →+* L)
     {F : Exponents N k n → K} (hF : F ∈ T.deepForms k n r τ)
@@ -721,8 +711,7 @@ noncomputable def deepFormWeight (r : ℕ) {n : ℕ} (β : Exponents N k n) : �
     (T.deepIndicator r v / T.P ^ (if 2 * r ≤ v.1 then 2 * r else 1) : ℝ)
 
 open scoped Classical in
-/-- Maximum weight among the nonzero coefficients of a deep form.
-Rewritten from `New.FrobeniusCycle.exists_le_weight_of_mem_deepForms`. -/
+/-- Maximum weight among the nonzero coefficients of a deep form. -/
 noncomputable def deepFormMaxWeight {n : ℕ} (r : ℕ) {F : Exponents N k n → K} (hF : F ≠ 0) : ℝ :=
   (univ.filter (fun β ↦ F β ≠ 0)).sup'
     (by obtain ⟨β, hβ⟩ := Function.ne_iff.1 hF; exact ⟨β, mem_filter.2 ⟨mem_univ β, hβ⟩⟩)

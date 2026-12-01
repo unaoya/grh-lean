@@ -161,7 +161,8 @@ lemma New.Selmer.firstCyclicImageGenerator_spec {Γ A : Type*} [Group Γ] [Group
 1 + 4ℤ_ℓ (for odd ℓ this is no condition, as 4 is a unit of ℤ_ℓ; for ℓ = 2 it keeps κ away from
 −1). Then κ has procyclic image: for some γ, every open subgroup S that contains γ and ker κ is all
 of Γ.
-HANDOFF: use `finiteCyclotomicReduction` when a single finite level suffices. -/
+For a single residue level, `finiteCyclotomicReduction` records the reduction without specifying a
+global generator. -/
 lemma New.Selmer.exists_procyclic_generator {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
     [TopologicalSpace Γ] [CompactSpace Γ] [ContinuousMul Γ] (κ : Γ →* ℤ_[ℓ]ˣ) (hκ : Continuous κ)
     (hκ_four : ∀ g : Γ, 4 ∣ (κ g).val - 1) :
@@ -252,7 +253,7 @@ lemma MonoidHom.finiteKernelComponent_spec {Γ A : Type*} [Group Γ] [Group A] [
 
 /-- Let γ generate the compact group Γ modulo the closed kernel of κ. Then every g is a product
 h q with h in ker κ and q in the closure of the powers of γ.
-HANDOFF: use `finiteKernelComponent_spec` when the target quotient is finite. -/
+For a finite target quotient, `finiteKernelComponent_spec` verifies the kernel component. -/
 lemma MonoidHom.IsGeneratorModKer.exists_mul_eq {Γ A : Type*} [Group Γ] [TopologicalSpace Γ]
     [IsTopologicalGroup Γ] [CompactSpace Γ] [Group A] {κ : Γ →* A} {γ : Γ}
     (hγ : κ.IsGeneratorModKer γ) (h_ker : IsClosed (κ.ker : Set Γ)) (g : Γ) :
@@ -306,7 +307,7 @@ lemma New.Selmer.cyclotomicPowerDifferenceIdeal_spec {ℓ : ℕ} {Γ : Type*}
 
 /-- A profinite group has a generator modulo the kernel of a continuous character with values in
 1 + 4ℤ_ℓ.
-HANDOFF: use `cyclotomicPowerDifferenceIdeal` for statements about power differences alone. -/
+Statements about power differences alone can use `cyclotomicPowerDifferenceIdeal`. -/
 lemma New.Selmer.exists_isGeneratorModKer {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
     [TopologicalSpace Γ] [IsTopologicalGroup Γ] [CompactSpace Γ] [TotallyDisconnectedSpace Γ]
     {κ : Γ →* ℤ_[ℓ]ˣ} (hκ : Continuous κ) (hκ_four : ∀ g : Γ, 4 ∣ (κ g).val - 1) :

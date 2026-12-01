@@ -145,18 +145,6 @@ lemma exists_columnCompletionPositions :
     (Equiv.Set.sumCompl (Set.range ι))
   exact ⟨_, positions, fun _ ↦ rfl⟩
 
-/-- A matrix b over a field with linearly independent columns extends to an invertible matrix u:
-column ι(j) of u is column j of b.
-HANDOFF: use `orderedColumnCompletion` when the coordinate order and complement positions are given. -/
-lemma exists_GL_mul_inclMatrix {k : Type*} [Field k] {b : Matrix n r k}
-    (h : Function.Injective b.mulVecLin) :
-    ∃ u : GL n k, u.val * inclMatrix k ι = b := by
-  classical
-  obtain ⟨order⟩ := Fintype.truncEquivFin n
-  obtain ⟨_, positions, h_pos⟩ := exists_columnCompletionPositions ι
-  exact ⟨orderedColumnCompletion order.symm positions h,
-    orderedColumnCompletion_spec ι order.symm positions h h_pos⟩
-
 end New
 
 end ExtendColumns

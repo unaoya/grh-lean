@@ -223,8 +223,7 @@ lemma rescale_piPrime_formalParam_mem :
     (C.rescale_translatedY_mem_of_mem_quadInt (piPrime_mem_quadInt d))
     C.isSeriesGenerator_formalParam.generator_mem
 
-/-- Multiplication by `π` expressed as an integral series in the formal parameter.
-Rewritten from `New.CMLattice.exists_rescale_piPrime_formalParam_eq`. -/
+/-- Multiplication by `π` expressed as an integral series in the formal parameter. -/
 noncomputable def piPrimeFormalSeries : (valRingCp p)⟦X⟧ :=
   integralCoefficients (subst C.inverseFormalParameter (rescale (ιₚ (piPrime d p)) C.formalParam))
     (C.subst_inverseFormalParameter_mem_range C.rescale_piPrime_formalParam_mem)
@@ -234,8 +233,7 @@ noncomputable def piPrimeFormalSeries : (valRingCp p)⟦X⟧ :=
 `ιₚ π` in the valuation ring of `ℂ_[p]`), and `T = C.formalParam` the part in degrees `≡ 1` mod
 `q - 1` of the `p`-adic Taylor series of `C.translatedY`. Then `T(π z) = g(T)` for an integral
 series `g = π z + b₁ z ^ q + ∑_{i ≥ 2} bᵢ z ^ (1 + i (q - 1))` (`seriesToCp g` as a series over
-`ℂ_[p]`) with `b₁` a unit.
-Rewritten from `New.CMLattice.exists_rescale_piPrime_formalParam_eq`. -/
+`ℂ_[p]`) with `b₁` a unit. -/
 lemma piPrimeFormalSeries_spec :
     let g : (valRingCp p)⟦X⟧ := C.piPrimeFormalSeries
     rescale (ιₚ (piPrime d p)) C.formalParam = subst C.formalParam (seriesToCp g) ∧
@@ -271,8 +269,8 @@ lemma piPrimeFormalSeries_spec :
     exact ((Nat.modEq_iff_exists_eq_add h_pos).1 h_mod.symm).imp fun i hi ↦ by simp [hi, mul_comm]
   exact ⟨hg, h_degree, hg₁, C.isUnit_coeff_primeNorm_of_rescale_formalParam_eq hg h_degree hg₁⟩
 
-/-- The coefficient in degree `q` of multiplication by `π`, with its inverse in the valuation ring.
-Rewritten from `New.CMLattice.exists_scaled_formalParam`. -/
+/-- The coefficient in degree `q` of multiplication by `π`, with its inverse in the valuation
+ring. -/
 noncomputable def piPrimeLeadingUnit : (valRingCp p)ˣ :=
   let a := coeff (primeNorm d p) (C.piPrimeFormalSeries : (valRingCp p)⟦X⟧)
   have ha : ‖(a : ℂ_[p])‖ = 1 :=
@@ -283,19 +281,16 @@ noncomputable def piPrimeLeadingUnit : (valRingCp p)ˣ :=
   ⟨a, ⟨(a : ℂ_[p])⁻¹, by change ‖(a : ℂ_[p])⁻¹‖ ≤ 1; simp [norm_inv, ha]⟩,
     Subtype.ext (mul_inv_cancel₀ hne), Subtype.ext (inv_mul_cancel₀ hne)⟩
 
-/-- The scale is a root of degree `q - 1` in the algebraically closed field.
-Rewritten from `New.CMLattice.exists_scaled_formalParam`. -/
+/-- The scale is a root of degree `q - 1` in the algebraically closed field. -/
 lemma exists_formalParamScale :
     ∃ ϖ : ℂ_[p], ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : valRingCp p) :=
   IsAlgClosed.exists_pow_nat_eq _ (NeZero.pos (primeNorm d p - 1))
 
-/-- The formal parameter after rescaling, normalized to have linear coefficient one.
-Rewritten from `New.CMLattice.exists_scaled_formalParam`. -/
+/-- The formal parameter after rescaling, normalized to have linear coefficient one. -/
 noncomputable def normalizedFormalSeries (ϖ : ℂ_[p]) : ℂ_[p]⟦X⟧ :=
   ϖ⁻¹ • rescale ϖ C.formalParam
 
-/-- The normalized series satisfies the integral functional equation at any such root.
-Rewritten from `New.CMLattice.exists_scaled_formalParam`. -/
+/-- The normalized series satisfies the integral functional equation at any such root. -/
 lemma normalizedFormalSeries_integral {ϖ : ℂ_[p]}
     (hϖ : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
     (C.normalizedFormalSeries ϖ ∈ seriesToCp.range) ∧
@@ -344,16 +339,14 @@ lemma normalizedFormalSeries_integral {ϖ : ℂ_[p]}
     fun _ ↦ C_dvd_integralCoefficients_sub_pow_sub_X hπ₀ hπ_norm (one_lt_primeNorm d p)
       hE hY'₀ hY'₁ h_eq⟩
 
-/-- Pack the coefficients after rescaling into the valuation ring.
-Rewritten from `New.CMLattice.exists_scaled_formalParam`. -/
+/-- Pack the coefficients after rescaling into the valuation ring. -/
 noncomputable def scaledFormalSeries (ϖ : ℂ_[p])
     (hϖ : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
     (valRingCp p)⟦X⟧ :=
   integralCoefficients (C.normalizedFormalSeries ϖ) (C.normalizedFormalSeries_integral hϖ).1
 
 open scoped Classical in
-/-- The norm and congruences of the scaled parameter follow from the root equation.
-Rewritten from `New.CMLattice.exists_scaled_formalParam`. -/
+/-- The norm and congruences of the scaled parameter follow from the root equation. -/
 lemma scaledFormalSeries_spec {ϖ : ℂ_[p]}
     (hϖ : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
     let Y := C.scaledFormalSeries ϖ hϖ

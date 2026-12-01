@@ -260,8 +260,7 @@ open Complex NumberField Real FractionalIdeal Finset Prod QuadField ClassGroup I
 variable {d : ℕ} [PrimeSevenModEight d]
 
 /-- An integral ideal representing a square root of the class of the CM lattice, together with
-a principal generator for the resulting ideal ratio.
-Rewritten from `New.CMLattice.exists_latticeModule_eq_scaledIdeal_sq`. -/
+a principal generator for the resulting ideal ratio. -/
 lemma CMLattice.exists_squareIdealGenerator (D : CMLattice d) :
     ∃ (𝔠 : nonZeroDivisors (Ideal (𝓞 (QuadField d)))) (γ : (QuadField d)ˣ),
       toPrincipalIdeal (𝓞 (QuadField d)) (QuadField d) γ =
@@ -273,13 +272,11 @@ lemma CMLattice.exists_squareIdealGenerator (D : CMLattice d) :
     rw [map_div, map_pow, ClassGroup.mk_mk0, h𝔠, div_self']
   exact ⟨𝔠, exists_principalGenerator_of_mk_eq_one h_class⟩
 
-/-- The scale of the square of the supplied integral ideal.
-Rewritten from `New.CMLattice.exists_latticeModule_eq_scaledIdeal_sq`. -/
+/-- The scale of the square of the supplied integral ideal. -/
 noncomputable def CMLattice.squareIdealScale (D : CMLattice d) (γ : (QuadField d)ˣ) : ℂˣ :=
   principalInverseScale γ * D.latticeScaleAndIdeal.1
 
-/-- Scaling the square ideal recovers the lattice of the CM curve.
-Rewritten from `New.CMLattice.exists_latticeModule_eq_scaledIdeal_sq`. -/
+/-- Scaling the square ideal recovers the lattice of the CM curve. -/
 lemma CMLattice.squareIdealScale_spec (D : CMLattice d)
     {𝔠 : nonZeroDivisors (Ideal (𝓞 (QuadField d)))} {γ : (QuadField d)ˣ}
     (hγ : toPrincipalIdeal (𝓞 (QuadField d)) (QuadField d) γ =
@@ -379,8 +376,7 @@ structure CMLattice.IsComplexMultiplicationData (C : CMLattice d) (σ : Gal(ℂ/
         taylorVia σ (C.twistedTranslate 1 (x * Ω₀) C.θ) =
           taylorAtZero ((C.galConjugate σ).twistedTranslate 1 (x' * Ω) (C.galConjugate σ).θ)
 
-/-- The period of the conjugate lattice, computed from a square ideal and its ratio generator.
-Rewritten from `New.CMLattice.complex_multiplication_theta`. -/
+/-- The period of the conjugate lattice, computed from a square ideal and its ratio generator. -/
 noncomputable def CMLattice.squareIdealPeriod (D : CMLattice d)
     (𝔠 : nonZeroDivisors (Ideal (𝓞 (QuadField d)))) (γ : (QuadField d)ˣ) : ℂˣ :=
   D.squareIdealScale γ * Units.mk0 ((𝔠.val.absNorm : ℕ) : ℂ)
@@ -395,8 +391,7 @@ that for each `x ∈ K` and each `x' ∈ K` close enough to `β x` in the finite
 Taylor series of the translate of `θ` by `x Ω₀` to that of the translate by `x' Ω` of the theta
 function of the conjugate curve. A case of the main theorem of complex multiplication (Shimura,
 Introduction to the arithmetic theory of automorphic functions, 1971, Theorem 5.4), without the
-reciprocity law.
-Rewritten from `New.CMLattice.complex_multiplication_theta`. -/
+reciprocity law. -/
 lemma CMLattice.exists_complexMultiplicationData (C : CMLattice d) (σ : Gal(ℂ/QuadField d)) {Ω₀ : ℂˣ}
     (h₀ : C.latticeModule = scaledIdeal d (Ω₀, 1)) :
     ∃ (𝔠 : nonZeroDivisors (Ideal (𝓞 (QuadField d)))) (γ : (QuadField d)ˣ) (β : 𝔸f (QuadField d)),

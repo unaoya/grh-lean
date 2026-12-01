@@ -99,7 +99,7 @@ open scoped Classical in
 `Σ_N` in `S` and `1` at the other places of `Σ_N`. For an infinite place `τ`, the map
 `adeleExtension (weightEmbedding ιₚ τ)` reads an adele in `ℂ_[N]` through its component at the
 conjugate `w̄` of the place `w = inducedPlace τ`. It sends the point to `diag (1, …, 1, N)` if `w̄`
-lies in `S`, and to `1` otherwise. Rewritten using the existing local extension map. -/
+lies in `S`, and to `1` otherwise. -/
 lemma map_adeleExtension_diagPoint (j : ℕ) (S : Finset (FinPlace D.E)) (τ : D.Φ) :
     GeneralLinearGroup.map (adeleExtension (weightEmbedding ιₚ τ)) (D.diagPoint j S).val =
       diagGL fun i : D.X j ↦ if i.isLeft then 1 else
@@ -230,7 +230,7 @@ hermitian space `X_j` (basis `D.X j`). Suppose that `g` is `1` at every place ou
 conjugates (`supportedOn`), and that the components of `δ_j⁻¹ g δ_j` at `Σ_N` lie in `mirabolic`:
 they are integral and invertible, with last column that of `1` modulo `N`. Then `g` lies in
 `D.levelX j`, the elements of the integral subgroup `D.chosenLevel` with last row that of `1`
-modulo `π`. Rewritten by projecting the local integrality and row conditions. -/
+modulo `π`. -/
 lemma mem_levelX_of_mem_mirabolic {j : ℕ} {g : Gf D.E (D.X j)}
     (h_supp : g ∈ supportedOn (D.X j) D.nonInducedPlaces)
     (h_mir : atPlaces D.nonInducedPlaces ((D.diagPointN j)⁻¹ * g * D.diagPointN j) ∈ mirabolic) :
@@ -257,8 +257,7 @@ conjugation by `D.diagPointN 0`. Let `φ` be a source form, one fixed by the lev
 `D.levelX 0`, and let it be ramified: at each prime `u` dividing `π = D.piN` (where `π π̄ = N`), its
 mean over the powers of the scaling `D.scalingGenerator u` is `0`. Then `φ` is a ramified vector of
 `ρ`: for each `w` in `Σ_N` it has the form `ψ - ρ x ψ`, with `x` an integral unit scalar matrix that
-is `1` modulo `N` at the other places of `Σ_N`.
-Rewritten using `splitScalarUnit`. -/
+is `1` modulo `N` at the other places of `Σ_N`. -/
 lemma mem_ramified_of_mem_ramifiedSourceForm {φ : D.SourceForm} (hφ : φ ∈ D.RamifiedSourceForm) :
     φ.val ∈ ramified (D.formRepAtN 0) := by
   intro w

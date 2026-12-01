@@ -22,14 +22,12 @@ lemma withNumberedIntegralBasis {Q : Prop}
   exact Trunc.induction_on (Fintype.truncEquivFin I) fun order ↦
     h _ ((RingOfIntegers.basis E).reindex order)
 
-/-- Scale an integral residue representative to the specified integer modulus.
-Rewritten from `New.Parameters.exists_norm_adeleExtension_alpha_mul_eq_one`. -/
+/-- Scale an integral residue representative to the specified integer modulus. -/
 noncomputable def finAdeleRepresentativeModulo {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
     (N : ℕ) (x : 𝔸f E) : E :=
   N * finAdeleResidueRepresentative basis (algebraMap E (𝔸f E) ((N : E)⁻¹) * x)
 
-/-- The integral error of the scaled residue representative.
-Rewritten from `New.Parameters.exists_norm_adeleExtension_alpha_mul_eq_one`. -/
+/-- The integral error of the scaled residue representative. -/
 noncomputable def finAdeleRepresentativeError {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
     (N : ℕ) (x : 𝔸f E) : 𝔸f E :=
   let z := algebraMap E (𝔸f E) ((N : E)⁻¹) * x
@@ -54,9 +52,7 @@ lemma finAdeleRepresentativeModulo_spec {k N : ℕ} (basis : Module.Basis (Fin k
   · change algebraMap E (𝔸f E) ((N : E) * a) - x = (N : 𝔸f E) * (algebraMap E (𝔸f E) a - z)
     rw [mul_sub, h_scale, map_mul, map_natCast]
 
-/-- Use the least integer modulus whose translated integral multiples stay in the neighborhood.
-Rewritten from `New.Parameters.exists_rational_translate_eq` and
-`New.Parameters.exists_rho_finiteImage_eq_and_mem_integralAfter`. -/
+/-- Use the least integer modulus whose translated integral multiples stay in the neighborhood. -/
 noncomputable def finAdeleVectorRepresentative {k : ℕ} {n : Type*}
     (basis : Module.Basis (Fin k) ℤ (𝓞 E)) (x : n → 𝔸f E) {U : Set (n → 𝔸f E)}
     (hU : U ∈ nhds x) : n → E :=

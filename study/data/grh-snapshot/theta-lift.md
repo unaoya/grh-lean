@@ -33,8 +33,8 @@
 | `LValueData.liftKernel` | OneLift.HeckeValues.CharacterLift:231 | The theta kernel `New.thetaKernel` between the standard spaces of ranks `1` and `card n`, for the weight and the characters of `X`, with derivatives scaled by `1`. |
 | `liftAtN` | UpperBound.Divisibility.ValuationAtLevel:314 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
 | `Kernel.raises` | UpperBound.Kernels.ThetaLiftGauge:73 | The data `Φ` whose kernel multiplies the `p`-adic gauge by at most `c`: for all `g`, `h` and `ξ`, the gauge at `h * d'` of `jetMap (ω (g, h) Φ) ξ` is at most `max c 0` times the gauge at `g * d` of `ξ`. |
-| `chainOfTensor` | UpperBound.Objects.Columns:1021 | The chain of double lifts of a form on `X_0`, as a linear function of the tensor of data. |
-| `liftKernel` | UpperBound.Objects.Columns:879 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
+| `chainOfTensor` | UpperBound.Objects.Columns:1019 | The chain of double lifts of a form on `X_0`, as a linear function of the tensor of data. |
+| `liftKernel` | UpperBound.Objects.Columns:877 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
 
 ### 2. 中心に依存する New の宣言（推移的）：240（New 全体 11419 の 2%）
 
@@ -44,7 +44,7 @@
 | `UpperBound.Divisibility` | 50 | 327 | 15% |
 | `Determinant.AuxiliaryForms` | 23 | 371 | 6% |
 | `Reduction.ShortAndEnough` | 14 | 32 | 44% |
-| `UpperBound.Objects` | 14 | 259 | 5% |
+| `UpperBound.Objects` | 14 | 258 | 5% |
 | `Foundation.Objects` | 14 | 441 | 3% |
 | `UpperBound.Seesaw` | 13 | 487 | 3% |
 | `Determinant.Twist` | 12 | 42 | 29% |
@@ -63,10 +63,10 @@
 
 | 持ち上げ | 宣言 | 場所 | 直接使う New | 推移的に依存する New | 依存する主な部品 |
 |---|---:|---:|---:|---:|---:|
-| 上界の鎖の核 | `liftKernel` | UpperBound.Objects.Columns:879 | 55 | 101 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、B、主不等式 |
+| 上界の鎖の核 | `liftKernel` | UpperBound.Objects.Columns:877 | 55 | 101 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、B、主不等式 |
 | 鎖 | `chain` | Foundation.Objects.LiftChains:67 | 16 | 59 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
 | 核の積 | `kernelProduct` | Foundation.Objects.LiftChains:194 | 7 | 39 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
-| 合成持ち上げ | `compositeLift` | UpperBound.Objects.Columns:1026 | 13 | 31 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、B、主不等式 |
+| 合成持ち上げ | `compositeLift` | UpperBound.Objects.Columns:1024 | 13 | 31 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、B、主不等式 |
 | 下の鎖 | `lowerChain` | UpperBound.Objects.RowChain:179 | 21 | 61 | A(a)、A(b)、B、下界 C、主不等式 |
 | ② の階数 1 の核 | `LValueData.liftKernel` | OneLift.HeckeValues.CharacterLift:231 | 2 | 99 | ② 大きさ＝L 値、下界 C、主不等式 |
 | ② の持ち上げ | `LValueData.pairLift` | OneLift.HeckeValues.CharacterLift:287 | 31 | 87 | ② 大きさ＝L 値、下界 C、主不等式 |
@@ -82,7 +82,7 @@
 | ③ 標準データの jet | `norm_jet_minorProd_jetSeries_le` | — | 0 |
 | ③ の勘定 | `norm_jet_minorProd_le_of_hasNormalForm` | — | 0 |
 | ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility` | ○ | 16 |
-| ④ 鋭さ | `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` | — | 0 |
+| ④ 鋭さ | `sharpnessVacuumScale_spec` | — | 0 |
 | 定理「衝突だけが失う」 | `le_divisibilityBound` | — | 0 |
 | 合成持ち上げの整除性 | `localSourceModule_spec` | ○ | 25 |
 | 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | ○ | 21 |
@@ -98,7 +98,7 @@ Let `(κ, e)` go up from rank `n > 0` to rank `n' > 0` along `eb`, let `a o n` a
 
 これに依存する New の宣言：33。フォルダ：`Reduction.ShortAndEnough`（13）、`UpperBound.Seesaw`（10）、`Main`（5）、`Reduction.OneSidedBound`（4）、`Reduction.MainInequality`（1）
 
-直接使う New の宣言：`exists_unfoldStage_eq_algFormCoeff_of_sourceFn`（UpperBound.Seesaw.UnfoldingStages:928）、`_private.New.UpperBound.Seesaw.UnfoldingStages.0.New.Data.unfoldStage_eq_zero_of_liftInPairs_eq_zero`（UpperBound.Seesaw.UnfoldingStages:978）
+直接使う New の宣言：`exists_unfoldStage_eq_algFormCoeff_of_sourceFn`（UpperBound.Seesaw.UnfoldingStages:921）、`_private.New.UpperBound.Seesaw.UnfoldingStages.0.New.Data.unfoldStage_eq_zero_of_liftInPairs_eq_zero`（UpperBound.Seesaw.UnfoldingStages:971）
 
 主な部品のうち依存するもの：A(a)、A(b)、B、主不等式
 

@@ -215,8 +215,7 @@ lemma reduction_eq_iff_idem_mul_mem {x : O (F := LocProd P)} {c : P → ZMod N} 
 (`IsSplitLevel P N`), and let `w` be in `P`. Let `ν` be an integral finite adele of norm one that
 is `1` away from `w` and `w̄`. Then there is a unit `x` of the integers at `P`, with reduction `1`
 modulo `N` at the places of `P` other than `w`, such that the scalar matrix `ν` is the unitary
-element `embedGL` supported above `N` whose component at `P` is the scalar matrix `x`.
-Rewritten from `exists_embedGL_scalar_eq_scalarFin` to give the value explicitly. -/
+element `embedGL` supported above `N` whose component at `P` is the scalar matrix `x`. -/
 noncomputable def splitScalarUnit (P : Finset (FinPlace E)) {ν : unitary (𝔸f E)} (h_int : ν.1 ∈ Ô E) :
     (O (F := LocProd P))ˣ :=
   have h_inv : evalPlaces P ν.1 * evalPlaces P (star ν.1) = 1 := by
@@ -224,7 +223,9 @@ noncomputable def splitScalarUnit (P : Finset (FinPlace E)) {ν : unitary (𝔸f
   .mkOfMulEqOne ⟨_, evalPlaces_mem_O _ h_int⟩ ⟨_, evalPlaces_mem_O _ (star_mem_Ô h_int)⟩
       (Subtype.ext h_inv)
 
-/-- Specification of the expression from `exists_embedGL_scalar_eq_scalarFin`. -/
+/-- For a scaling `ν` supported at `w` and its conjugate, the integral scalar unit `x` reduces to
+`1`
+away from `w` in `P` and satisfies `embedGL (inclGL (scalar n x)) = scalarFin n ν`. -/
 lemma splitScalarUnit_spec {ν : unitary (𝔸f E)} (w : P)
     (h_int : ν.1 ∈ Ô E) (h_supp : ∀ v : FinPlace E, v ≠ w.1 → star v ≠ w.1 → ν.1 v = 1) :
     let x := splitScalarUnit P h_int
@@ -388,16 +389,18 @@ lemma diagN_eq_sdiff_mul (S : Finset (FinPlace E)) : h.diagN n P = diagN n (P \ 
   simp +contextual [diagN, ← map_mul, Pi.mul_def]
 
 open scoped Classical in
-/-- The integral component of `N z` used in `exists_sub_residueOverN_mem_iff`, with zero fallback. -/
+/-- The component `evalPlaces P (N * z)` if it is integral, and `0` otherwise. -/
 noncomputable def integralResidueInput (P : Finset (FinPlace E)) (N : ℕ) (z : 𝔸f E) :
     O (F := LocProd P) :=
   if hz : evalPlaces P (N * z) ∈ O then ⟨_, hz⟩ else 0
 
-/-- Rewritten from `exists_sub_residueOverN_mem_iff` by reducing the integral component. -/
+/-- The residue class of `N * z` at the places in `P`, taken to be zero when it is not integral
+there. -/
 noncomputable def residueTranslation (z : 𝔸f E) : P → ZMod N :=
   h.reduction (integralResidueInput P N z)
 
-/-- The residue criterion of `exists_sub_residueOverN_mem_iff` for the specified translation. -/
+/-- `z - residueOverN y` is integral at `P` exactly when `N * z` is integral there and
+`residueTranslation z = y`. -/
 lemma residueTranslation_spec (z : 𝔸f E) (y : P → ZMod N) :
     idem P * (z - residueOverN y) ∈ Ô E ↔
       idem P * ((N : 𝔸f E) * z) ∈ Ô E ∧ h.residueTranslation z = y := by
@@ -435,19 +438,15 @@ lemma idem_add_star_eq [hP : IsSplitLevel P N] (hS : IsSplitLevel S N) :
   grind [hP.star_notMem w, hS.star_notMem w, hP.natCast_mem_iff w, hS.natCast_mem_iff w]
 
 omit [WeilData E] in
-/-- Let `P` and `S` each hold one place of every conjugate pair above the prime `N`, all unramified
-of degree one (`IsSplitLevel`). Let `y / N = residueOverN y` run over the classes with simple poles
-at `S`. Let `p` be `N` at `S` and `1` elsewhere, so that `N + 1 - p` is `1` at `S` and `N`
-elsewhere. If `t p` and `(N + 1 - p) s` are integral at `P`, then `t - y / N` and `s - ȳ / N` are
-both integral at `P` for exactly one class `y`; otherwise for none.
-Rewritten using `residueTranslation`.
-Rewritten from `exists_sub_mem_and_sub_star_mem_iff` using the residue of the glued entries. -/
+/-- The residue class of the glued adele `idem P * t + star (idem P * s)` at the split places `S`.
+The class is computed by `residueTranslation`. -/
 noncomputable def gluedResidueClass (P : Finset (FinPlace E)) (hS : IsSplitLevel S N)
     (t s : 𝔸f E) : S → ZMod N :=
   hS.residueTranslation (idem P * t + star (idem P * s))
 
 omit [WeilData E] in
-/-- Integrality criterion from `exists_sub_mem_and_sub_star_mem_iff`. -/
+/-- The shifted adeles `t - y / N` and `s - ȳ / N` are integral at `P` exactly when `t * p` and
+`(N + 1 - p) * s` are integral there and `gluedResidueClass P hS t s = y`. -/
 lemma gluedResidueClass_spec [hP : IsSplitLevel P N] (hS : IsSplitLevel S N)
     {p : 𝔸f E} (hp : p = 1 + idem S * ((N : 𝔸f E) - 1)) (t s : 𝔸f E) :
     let b := gluedResidueClass P hS t s
@@ -731,7 +730,7 @@ def tallColumnBoxBound : ℕ := ∑ _ : D.Φ, D.n D.m * (D.n D.m * D.gap)
 /-- The weight on `Y_m` has `D.columnsY τ u` columns of height `u` at the infinite place `τ`. There
 is a number `l` that bounds the boxes in the columns of height at least `k` and less than
 `n_m - 1`, summed over `τ`, and satisfies `((l ^ l) ^ 3) ^ 2 ≤ exp (x ^ 70)`, with `x = D.x` the
-length of the prime sum. Rewritten with the explicit box bound. -/
+length of the prime sum. -/
 lemma tallColumnBoxBound_spec :
     let l := D.tallColumnBoxBound
     (∑ τ : D.Φ, ∑ u ∈ Ico D.k (card (D.Y D.m)), u * D.columnsY τ u ≤ l) ∧
@@ -754,14 +753,13 @@ lemma branchingColumnSplit :
     (D.columnCount - fun _ ↦ D.keptColumns) + (fun _ ↦ D.keptColumns) = D.columnCount :=
   tsub_add_cancel_of_le fun τ u ↦ D.keptColumns_le_columnCount τ u
 
-/-- The integral branching map from the Weyl module of `μ(X_m)` to that of `μ(Y_m)`.
-Rewritten from `New.Data.exists_isBranchingMap`. -/
+/-- The integral branching map from the Weyl module of `μ(X_m)` to that of `μ(Y_m)`. -/
 def branching : Matrix (WeylIndex (D.Y D.m) D.columnsY) (WeylIndex (D.X D.m) D.columnCount) ℤ :=
   branchingMatrix (fun _ : D.Φ ↦ D.lastIndexEquiv.sumCongr (.refl Unit))
     D.columnsY D.k D.branchingColumnSplit
 
 /-- The branching map is equivariant for block matrices, satisfies the norm bound, and spans
-the unitary intertwiners. Rewritten from `New.Data.exists_isBranchingMap`. -/
+the unitary intertwiners. -/
 lemma isBranchingMap_branching : D.IsBranchingMap D.branching := by
   -- The weights interlace: the columns counted by `keptColumns` keep their height, the others lose
   -- a box. As `keptColumns` vanishes below height `k`, the norm bound omits the heights below `k`.

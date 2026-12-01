@@ -80,7 +80,7 @@ lemma New.basisColumnGL_col {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
 
 /-- If a set `s` spans `n → K` over a field `K`, then some invertible matrix has all its columns
 in `s`.
-HANDOFF: use `New.basisColumnGL` when the coordinate basis is supplied. -/
+A supplied basis from the eligible columns gives the matrix `basisColumnGL`. -/
 lemma New.exists_GL_col_mem_of_span {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
     (s : Set (n → K)) (h_span : ⊤ ≤ span K s) :
     ∃ U : GL n K, ∀ i : n, U.val.col i ∈ s := by
@@ -397,7 +397,8 @@ private lemma inv_distribHaarChar_GL_eq_genIndex_det_of_smith (hO_open : IsOpen 
 `New.IsValuationPair` (any `a b : R` are `O`-multiples of `(1 - e) a + e b` for an idempotent `e`
 of `O`). Then `g : GL n R` scales Haar measure on `n → R` by the same factor as
 `det g` scales Haar measure on `R`; the inverse of the latter factor is `genIndex (det g)`.
-HANDOFF: use `inv_distribHaarChar_GL_eq_genIndex_det_of_ops` with supplied valuation pair operations. -/
+With supplied valuation-pair operations, `inv_distribHaarChar_GL_eq_genIndex_det_of_ops` computes
+the same modulus. -/
 lemma inv_distribHaarChar_GL_eq_genIndex_det (hO_open : IsOpen (O : Set R))
     (hO_compact : IsCompact (O : Set R)) (hO_val : IsValuationPair O) (g : GL n R) :
     (distribHaarChar (n → R) g : ℝ)⁻¹ = genIndex g.val.det := by

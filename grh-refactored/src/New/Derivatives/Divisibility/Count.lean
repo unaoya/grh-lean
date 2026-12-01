@@ -730,8 +730,7 @@ variable {p : ℕ} [Fact p.Prime] {Φ n n' R : Type} [Fintype Φ] [DecidableEq �
   [DecidableEq n] [Fintype n'] [DecidableEq n'] [CommRing R] {κ : Φ → ℕ → ℕ}
 
 /-- A uniform weighted upper bound on evaluations also bounds every coefficient in a
-family that stays linearly independent after reduction.
-Rewritten from `New.exists_norm_le_norm_sum_mul_eval`. -/
+family that stays linearly independent after reduction. -/
 lemma mul_norm_le_of_norm_sum_mul_eval_le {ι σ : Type} [Fintype ι]
     {b : ι → MvPolynomial σ (valRingCp p)}
     (hb : LinearIndependent (IsLocalRing.ResidueField (valRingCp p))
@@ -802,8 +801,7 @@ lemma minorProd_eq_sum (hκ : FitsRanks (fun _ : Φ ↦ n) (fun _ : Φ ↦ n') �
       rw [smul_eval, ← map_nablaBasis C, ← map_detPow C, ← map_mul, ← map_eval, smul_eq_C_mul,
         mul_comm]
 
-/-- A uniform bound for jets along products of minors bounds each weighted Schur entry.
-Rewritten from `New.exists_norm_schurJet_le_norm_jet_minorProd`. -/
+/-- A uniform bound for jets along products of minors bounds each weighted Schur entry. -/
 lemma mul_norm_schurJet_le_of_minorProd_bound
     (hκ : FitsRanks (fun _ : Φ ↦ n) (fun _ : Φ ↦ n') κ)
     (F : MvPowerSeries (Φ × n' × n) ℂ_[p]) (i' : WeylIndex n' κ) (i : WeylIndex n κ)

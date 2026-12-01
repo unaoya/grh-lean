@@ -4,12 +4,12 @@
 
 | モジュール | 宣言 | 行数 |
 |---|---:|---:|
-| `Derivatives.FormalGroup.Exponent` | 49 | 536 |
-| `Derivatives.FormalGroup.ThetaProducts` | 17 | 368 |
-| `Derivatives.FormalGroup.FrobeniusCongruence` | 15 | 217 |
+| `Derivatives.FormalGroup.Exponent` | 49 | 526 |
+| `Derivatives.FormalGroup.ThetaProducts` | 17 | 367 |
+| `Derivatives.FormalGroup.FrobeniusCongruence` | 15 | 214 |
 | `Reduction.Data.FieldsAndPlaces` | 43 | 212 |
 | `Foundation.Fields.PrimeDecomposition` | 22 | 171 |
-| `Derivatives.FormalGroup.Resolution` | 12 | 104 |
+| `Derivatives.FormalGroup.Resolution` | 12 | 100 |
 | `Derivatives.FormalGroup.NormalForm` | 9 | 79 |
 | `Derivatives.FormalGroup.CMCurve` | 1 | 4 |
 

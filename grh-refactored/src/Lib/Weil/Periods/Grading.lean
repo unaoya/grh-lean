@@ -546,7 +546,7 @@ def besselProj : Y.besselGroup →* G E (1 : X → ℤˣ) :=
       ((V.ratCoordMatrix r).submatrix (Y.indexEquiv ∘ Sum.inl) (Y.indexEquiv ∘ Sum.inl))
       (Y.submatrix_inl_ratCoordMatrix_unitary r.property))
     fun a b ↦ (stdSpace E X).isEmbedding_ratCoordMatrix.injective <| by
-      simpa [G.adeleMatrix] using Y.submatrix_inl_ratCoordMatrix_mul a.property b.property
+      simpa [← G.toUnitary_val_val] using Y.submatrix_inl_ratCoordMatrix_mul a.property b.property
 
 /-- The matrix of `Y.besselProj r` is the X-block of the matrix of `r` in rational coordinates. -/
 lemma adeleMatrix_besselProj (r : Y.besselGroup) :

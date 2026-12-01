@@ -74,7 +74,7 @@ namespace New.Exchange
 
 `New.Exchange.exchange_of_matches` compares the theta integrals to U(W) from two spaces V and V' of
 complementary ranks. The identity at the top of the tower descends by removing planes
-(`exists_rowColExchangeIdentity_of_even_rank`), passes from standard data to all matched functions
+(`exists_standardExchangeAt_of_even_rank`), passes from standard data to all matched functions
 (`ramifiedThetaIntegral_eq_smul_of_areMatched`), and is translated from `(W, V'⁻)` back to `(V', W)`
 (`adjointIntegralPhase_spec`).
 -/
@@ -302,7 +302,7 @@ where `I(z)` is the theta integral of `(W₀, W₀)` at `z` and `χ⁻¹(det)`, 
 On the standard functions `stdRowDatum σ χ`, `stdColDatum χ` of each integral matrix (`χ⁻¹` of the
 determinant that it completes), `ramifiedThetaIntegral` over `[U(V)]` at `v` is `c` times `conjugateRamifiedThetaIntegral` over
 `[U(V')]` at `y`. -/
-lemma exists_rowColExchangeIdentity_of_even_rank (W : Space E n s) (V' : Space E b u)
+lemma exists_standardExchangeAt_of_even_rank (W : Space E n s) (V' : Space E b u)
     (μ : InfinitePlace E → ℤ) (V : Space E r t) (σ : b ⊕ r ≃ n)
     {z : PairFock E (hyperbolicSigns Unit ⊕ᵥ s) (hyperbolicSigns Unit ⊕ᵥ s)} {y : PairFock E s u}
     (hz : IsSchwartzVector z) (hy : IsSchwartzVector y)
@@ -322,7 +322,7 @@ lemma exists_rowColExchangeIdentity_of_even_rank (W : Space E n s) (V' : Space E
   let W₀ : Space E ((Unit ⊕ Unit) ⊕ n) (hyperbolicSigns Unit ⊕ᵥ s) := hyperbolicSum Unit W
   let σ' := (Equiv.sumAssoc b b ((Unit ⊕ Unit) ⊕ n)).symm
   obtain ⟨x, x', ρ, hx'_zero, hx, hx', hK, h_top⟩ :=
-    exists_rowColExchangeIdentity_sum (removePlanes b W₀) A V' σ' h_even₀ μ hw hz
+    exists_standardExchangeAt_sum_of_realSlice (removePlanes b W₀) A V' σ' h_even₀ μ hw hz
   -- Remove the `rk V' + 1` planes; zero terms are taken in stages.
   have h_signs₀ : negCount (u ⊕ᵥ (hyperbolicSigns Unit ⊕ᵥ s)) = card (b ⊕ Unit) + negCount t := by
     simpa +arith [negCount_sumElim, negCount_one_and_neg_one] using h_signs
@@ -331,7 +331,7 @@ lemma exists_rowColExchangeIdentity_of_even_rank (W : Space E n s) (V' : Space E
   rw [← h_zero_term]
   let K := periodExchangeScale (removePlanes b W₀) V' ρ
   obtain ⟨v, scale, hscale, hv, hy', h_bottom⟩ :=
-    exists_rowColExchangeIdentity_removing_planes V' (V'.sum W₀) ((removePlanes b W₀).symm.comp A)
+    exists_standardExchangeAt_removePlanes V' (V'.sum W₀) ((removePlanes b W₀).symm.comp A)
       (denominator := K⁻¹ ^ 2)
       (ℓ := fun 𝔠 ↦ normalizedEqualRankPeriod W₀ 𝔠 z)
       V σ h_signs₀ h_even hx hx' (fun 𝔠 ↦ ⟨_, h_top 𝔠⟩)
@@ -409,7 +409,7 @@ lemma exchange_of_matches (W : Space E n s) (V : Space E r t) (V' : Space E b u)
   have h_signs_flip : negCount (-u) + negCount s = card b + negCount t := by
     linarith [negCount_neg_add u]
   obtain ⟨v, C, hC, hv, -, h_std⟩ :=
-    exists_rowColExchangeIdentity_of_even_rank W (flipSpace V') μ V σ hz hy.adjointFockVector h_signs_flip
+    exists_standardExchangeAt_of_even_rank W (flipSpace V') μ V σ hz hy.adjointFockVector h_signs_flip
       h_even
   refine ⟨C, hC, v, hv, fun 𝔠 ↦ ?_⟩
   obtain ⟨c, hc, h_std_data⟩ := h_std 𝔠

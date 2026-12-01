@@ -18,20 +18,20 @@ group.
 
 * `New.genIndex_det_conj_of_isIntMatrix`: the size of a determinant does not change under an
   integral base change with integral inverse.
-* `New.exists_isPrimitiveMatrix_mul_fromBlocks`, `New.exists_preimageLattice_eq_colLattice`: a left
-  invertible matrix becomes primitive after multiplication by an invertible (block triangular)
-  matrix.
+* `New.primitiveFromBlocks_of_ops` computes a primitive block normalization from explicit
+  valuation-pair operations. `New.exists_preimageLattice_eq_colLattice` relates a primitive
+  normalization to the preimage lattice.
 * `New.exists_mulVec_eq_of_orthogonal`: for `J` hermitian and invertible, if the left invertible `F`
   and `n` have orthogonal columns, as many in all as `J` has rows, the orthogonal complement of `n`
   lies in the span of `F`.
 * `New.genIndex_det_orthogonal_mul_submoduleIndex_sq`: Jacobi's identity between a lattice and its
   orthogonal complement; `New.Filling.jacobi_perp_discriminant` joins it with the previous result.
-* `New.exists_fundamental_domain_classLattice`: the covolume of a lattice in `(E ⊗ ℝ)ⁿ` cut out by a
+* `New.classLatticeDomain_spec`: the covolume of a lattice in `(E ⊗ ℝ)ⁿ` cut out by a
   finite adelic matrix and rescaled at the infinite places.
 * `New.Filling.existsUnique_mul_mem_box`: suppose a group `Γ` shifts the coordinates of `G` in a
   triangular way by additive submonoids. Then the box over strict fundamental domains of these
   submonoids meets each coset `xΓ` exactly once.
-* `New.Filling.exists_fundamental_domain_im_skew`: the covolume of the group
+* `New.Filling.imSkewDomain_spec`: the covolume of the group
   `New.Filling.imSkewLattice` of rescaled purely imaginary integers of `E`, if `E` contains a
   primitive 5040th root of unity.
 
@@ -207,19 +207,6 @@ lemma primitiveFromBlocks_of_ops (split : ValuationPairOps R) (rows : List π) (
   simpa only [primitiveBlocks, fromBlocks_upperBlockUnits] using
     (split.primitiveMultiplier_spec rows cols hr hc hn m L hL (0 ⊕ᵥ 1)).2
 
-omit [IsTopologicalRing A] [LocallyCompactSpace A] in
-/-- A left invertible matrix whose columns fall into two blocks becomes primitive after
-multiplication by a block upper triangular matrix with invertible diagonal blocks.
-HANDOFF: use `primitiveBlocks` and `primitiveFromBlocks_of_ops` with explicit Hermite operations. -/
-lemma exists_isPrimitiveMatrix_mul_fromBlocks (m : Matrix π (σ ⊕ τ) A) (hm : HasLeftInv m) :
-    ∃ᵉ (a : GL σ A) (e : GL τ A) (z : Matrix σ τ A),
-      IsPrimitiveMatrix R (m * fromBlocks a.val z 0 e.val) := by
-  -- Some `b`, block triangular for the weight 0 on `σ` and 1 on `τ`, makes `m * b` primitive.
-  obtain ⟨b, hb_tri, hb_prim⟩ := ad.isValuationPair.exists_isPrimitiveMatrix_mul hm (0 ⊕ᵥ 1)
-  have h_lower : b.1.toBlocks₂₁ = 0 := Matrix.ext fun i j ↦ hb_tri zero_lt_one
-  let d := upperBlockUnits b h_lower
-  exact ⟨d.1, d.2, b.val.toBlocks₁₂, by simpa only [d, fromBlocks_upperBlockUnits] using hb_prim⟩
-
 omit [DecidableEq π] [StarRing A] [TopologicalSpace A] [IsTopologicalRing A] [LocallyCompactSpace A] ad in
 /-- A primitive normalization identifies the preimage lattice with its column lattice. -/
 lemma preimageLattice_eq_colLattice_of_primitive (a : GL σ A)
@@ -244,7 +231,8 @@ lemma primitivePreimageLattice_spec (split : ValuationPairOps R) (rows : List π
 omit [IsTopologicalRing A] [LocallyCompactSpace A] in
 /-- For an adelic pair `R ⊆ A` and a left invertible matrix `m` over `A`, there is an invertible
 `a` whose columns span `{y | m y integral}` over `R`, with `m * a` primitive over `R`.
-HANDOFF: use `ValuationPairOps.primitiveMultiplier` and `primitivePreimageLattice_spec`. -/
+For a supplied Hermite reduction order, `primitivePreimageLattice_spec` describes the preimage
+lattice. -/
 lemma exists_preimageLattice_eq_colLattice (hm : HasLeftInv m)
     (ops : Option (ValuationPairOps R) := none) :
     ∃ a : GL σ A, preimageLattice R m = colLattice R a.val ∧ IsPrimitiveMatrix R (m * a.val) := by
@@ -571,24 +559,6 @@ lemma quotientBasisRepresentatives_spec {J : Matrix π π A} (hJ : IsUnimodular 
     basis_orthogonal := hB_orth
     exists_eq_add := ⟨l.toRows₁, fun i k ↦ hl_int (inl i) k, h_decomp⟩ }
 
-/-- Let `R` be an adelic ring and `Λ = R ^ π` unimodular for `J`. Let the columns of `ι₀` span an
-isotropic space `I`, and let those of `(ι₀ | y)` be a basis of `I^⊥`: they have a left inverse, are
-orthogonal to `I` and are as many as the rank of `I^⊥`. Then for some invertible `a` the columns of
-`ι₀ a` lie in `Λ`, and the quotient `(Λ ∩ I^⊥)/(Λ ∩ I)` has a basis `B` with coordinates `q`.
-
-HANDOFF: Lane 2 (LinkLattice) can use `quotientBasisRepresentatives_spec` with supplied blocks. -/
-lemma exists_isQuotientBasis [TopologicalSpace A] [IsTopologicalRing A] [LocallyCompactSpace A]
-    [PolishSpace A] [IsAdelic R] {J : Matrix π π A} (hJ : IsUnimodular R J) {ι₀ : Matrix π σ A}
-    {y : Matrix π μ A} (h_inv : HasLeftInv (fromCols ι₀ y)) (h_orth : ι₀ᴴ * J * fromCols ι₀ y = 0)
-    (h_card : card π = card (σ ⊕ μ) + card σ) :
-    ∃ (a : GL σ A) (B : Matrix π μ A) (q : Matrix μ π A),
-      IsIntMatrix R (ι₀ * a.val) ∧ IsQuotientBasis R J (ι₀ * a.val) B q := by
-  -- A block triangular change of basis makes `(ι₀ | y)` a basis `(ι | B)` of `Λ ∩ I^⊥`.
-  obtain ⟨a, e, z, h_int, l, hl_int, hl⟩ :=
-    exists_isPrimitiveMatrix_mul_fromBlocks (R := R) _ h_inv
-  exact ⟨a, quotientBasisRepresentatives ι₀ y z e, l.toRows₂,
-    quotientBasisRepresentatives_spec hJ h_orth h_card a e z h_int l hl_int hl⟩
-
 end Quotient
 
 /-!
@@ -710,29 +680,6 @@ lemma classLatticeDomain_spec [DecidableEq n] (t : RealVectors E n) (ht : IsUnit
   rw [← GeneralLinearGroup.val_det_apply, genIndex_eq_inv_finIdeleAbs m.det]
   simpa [a, field, Core.ideleAbs_det_mkAdelicGL] using h_real
 
-/-- Let `t ∈ (E ⊗ ℝ)ⁿ` (here `RealVectors E n`) and the finite adelic matrix `m` be invertible. The
-vectors `(t j v * Φ v (x j))`, for `x ∈ Eⁿ` with `m x` integral (`Φ` is the CM type), form the group
-`classLattice m⁻¹ ⊥ _` (`⊥`: the class of `m x` in `(𝔸_f/Ô)ⁿ` is to be zero; the last argument is
-multiplication by `t`). It has a measurable strict fundamental domain `F` of volume
-`(∏ w, ‖∏ j, t j w‖ ^ 2) / genIndex (det m) / volÔ E ^ n`, where `genIndex` is the inverse Haar
-modulus and `volÔ E = 2 ^ r₂ / √|disc E|`.
-
-HANDOFF: Lane 2 (CutoffIntegral) can use `classLatticeDomain_spec` with a supplied lattice basis. -/
-lemma exists_fundamental_domain_classLattice [DecidableEq n] (t : RealVectors E n) (ht : IsUnit t)
-    (m : GL n (𝔸f E)) :
-    ∃ F : Set (RealVectors E n),
-      MeasurableSet F ∧
-      -- (a) the volume of `F`
-      volume.real F =
-        (∏ w : InfinitePlace E, ‖∏ j : n, t j w‖ ^ 2) / genIndex m.val.det /
-          volÔ E ^ Fintype.card n ∧
-      -- (b) `F` is a fundamental domain of the lattice
-      ∀ x : RealVectors E n, ∃! l : classLattice m⁻¹ ⊥ (ContinuousLinearEquiv.smulLeft ht.unit),
-        l.val + x ∈ F := by
-  let L : Submodule ℤ (RealVectors E n) := classLattice m⁻¹ ⊥ (.smulLeft ht.unit)
-  let b : Module.Basis _ ℝ (RealVectors E n) := (Module.finBasis ℤ L).ofZLatticeBasis ℝ
-  exact ⟨classLatticeDomain b, classLatticeDomain_spec t ht m b (Module.Basis.ofZLatticeBasis_span ..)⟩
-
 /-- Translate each coordinate into its domain in the supplied order. -/
 def Filling.boxTranslation {G ι : Type*} [Group G] {V : ι → Type*}
     [∀ i : ι, AddGroup (V i)] (c : G → ∀ i : ι, V i) {Γ : Subgroup G}
@@ -784,7 +731,8 @@ is coordinate `i` of some `γ ∈ Γ` whose other coordinates of degree `≤ deg
 (`h_onto`); if the coordinates of `γ ∈ Γ` of degree `< deg i` are those of `1`, then `c γ i ∈ L i`
 (`h_mem`) and right multiplication by `γ` adds `c γ i` on the left to coordinate `i` (`h_transl`).
 Then for every `x` exactly one `γ ∈ Γ` has `c (x γ)` in the box over the `F i`.
-HANDOFF: use `Filling.boxTranslation` with an ordered list, translations, and their lifts. -/
+The construction `Filling.boxTranslation` describes the translate for supplied coordinates and
+lifts. -/
 lemma Filling.existsUnique_mul_mem_box {G ι : Type*} [Group G] [Fintype ι] {V : ι → Type*}
     [∀ i : ι, AddGroup (V i)] (deg : ι → ℕ) (c : G → ∀ i : ι, V i) (h_inj : c.Injective)
     (Γ : Subgroup G) (L : ∀ i : ι, AddSubmonoid (V i)) (F : ∀ i : ι, Set (V i))
@@ -940,26 +888,6 @@ lemma Filling.imSkewDomain_spec [HasPrimitiveRoot5040 E] (t : InfinitePlace E �
     exact (Equiv.subtypeEquivRight h_lattice).existsUnique_congr_right.1
       (exist_unique_vadd_mem_fundamentalDomain b x)
 
-/-- Let the CM field `E` contain a primitive 5040th root of unity (`New.HasPrimitiveRoot5040`) and
-let all `t v` be nonzero. Then the group `imSkewLattice t` of rescaled imaginary parts of the
-integers `s` of `E` with `star s = -s` has a measurable strict fundamental domain, whose volume is
-`∏ |t v| * √√|disc E|`.
-
-HANDOFF: Lane 2 (CutoffIntegral) can use `Filling.imSkewDomain_spec` with a supplied imaginary unit. -/
-lemma Filling.exists_fundamental_domain_im_skew [HasPrimitiveRoot5040 E] (t : InfinitePlace E → ℝ)
-    (ht : ∀ v : InfinitePlace E, t v ≠ 0) :
-    ∃ F : Set (InfinitePlace E → ℝ),
-      MeasurableSet F ∧
-      -- (a) the volume of `F`
-      volume.real F = (∏ v : InfinitePlace E, |t v|) * √√|NumberField.discr E| ∧
-      -- (b) `F` is a fundamental domain of the lattice
-      ∀ x : InfinitePlace E → ℝ, ∃! l : imSkewLattice t, l.val + x ∈ F := by
-  obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
-  let ι := HasPrimitiveRoot5040.fourthRoot hζ.toInteger
-  obtain ⟨hι_sq, hι_star⟩ : ι * ι = -1 ∧ star ι = -ι :=
-    HasPrimitiveRoot5040.fourthRoot_spec hζ.toInteger_isPrimitiveRoot
-  exact ⟨imSkewDomain t ι hι_sq ht, imSkewDomain_spec t ι hι_sq hι_star ht⟩
-
 end FundamentalDomains
 
 /-! ## Lattices with an integral Gram matrix -/
@@ -1023,23 +951,6 @@ lemma integralLatticeDomain_spec {V σ : Type*} [NormedAddCommGroup V]
     ZLattice.isAddFundamentalDomain b μ, ?_, (fundamentalDomain_isBounded _).measure_lt_top.ne⟩
   rw [measure_fundamentalDomain _ μ e, he, mul_one, Basis.det_apply]
   exact ENNReal.one_le_ofReal.2 ((one_le_sq_iff_one_le_abs _).1 h_one_le)
-
-/-- Let `L` be a lattice in a real vector space with a basis `e` whose fundamental domain has
-measure `1`. If the euclidean product in the coordinates of `e` is integral on `L`, then `L` has a
-fundamental domain of finite measure at least `1`.
-HANDOFF: use `integralLatticeDomain` and `integralLatticeDomain_spec` with a supplied basis. -/
-lemma exists_isAddFundamentalDomain_of_integral {V σ : Type*} [NormedAddCommGroup V]
-    [NormedSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] (μ : Measure V)
-    [μ.IsAddHaarMeasure] [Fintype σ] (e : Basis σ ℝ V) (he : μ (fundamentalDomain e) = 1)
-    (L : Submodule ℤ V) [DiscreteTopology L] [IsZLattice ℝ L]
-    (h_int : ∀ x ∈ L, ∀ y ∈ L, ∃ n : ℤ, ∑ s : σ, e.repr x s * e.repr y s = n) :
-    ∃ D : Set V, MeasurableSet D ∧ IsAddFundamentalDomain L D μ ∧ 1 ≤ μ D ∧ μ D ≠ ⊤ := by
-  classical
-  have := ZLattice.module_finite ℝ L
-  have := ZLattice.module_free ℝ L
-  let b : Basis σ ℤ L := (Free.chooseBasis ℤ L).reindex <| equivOfCardEq <| by
-    rw [← finrank_eq_card_chooseBasisIndex, ZLattice.rank ℝ L, finrank_eq_card_basis e]
-  exact ⟨_, integralLatticeDomain_spec μ e he L b h_int⟩
 
 end IntegralLattice
 

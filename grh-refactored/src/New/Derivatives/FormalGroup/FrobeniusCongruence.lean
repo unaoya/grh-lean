@@ -144,8 +144,7 @@ namespace CMLattice
 variable (C : CMLattice d)
 
 /-- The polynomial in the translated Weierstrass coordinate obtained by expanding the
-theta section rescaled by the prime element.
-Rewritten from `New.CMLattice.exists_rescale_theta_eq_pow_mul_aeval`. -/
+theta section rescaled by the prime element. -/
 noncomputable def rescaledThetaPolynomial : Polynomial ℂ_[p] :=
   ((C.sectionPolynomials (primeNorm d p) (fun z ↦ C.θ (piPrime d p * z))).1).map ιₚ
 
@@ -229,8 +228,7 @@ lemma norm_coeff_smul_negLogTheta_sub_rescale_le (hp : chiK d p ≠ 1) {n : ℕ}
       _ ≤ ‖π‖ := mul_le_of_le_one_right (norm_nonneg π) h_bound
 
 /-- The correction term in the theta Frobenius congruence, obtained by subtracting one
-from the polynomial evaluation and dividing by the prime element.
-Rewritten from `New.CMLattice.exists_rescale_theta_eq_pow_mul_one_add_smul`. -/
+from the polynomial evaluation and dividing by the prime element. -/
 noncomputable def thetaFrobeniusRemainder : ℂ_[p]⟦X⟧ :=
   (ιₚ (piPrime d p))⁻¹ • (C.rescaledThetaPolynomial - 1).aeval (taylorVia ιₚ C.translatedX)
 
@@ -267,8 +265,7 @@ lemma thetaFrobeniusRemainder_spec (hp : chiK d p ≠ 1) :
   · rw [smul_inv_smul₀ ((map_ne_zero ιₚ).2 (piPrime_ne_zero d)), map_sub, map_one, add_sub_cancel,
       hR]
 
-/-- The difference of the negative logarithm and its rescaling, divided by the prime element.
-Rewritten from `New.CMLattice.exists_negLogTheta_frobenius_congruence`. -/
+/-- The difference of the negative logarithm and its rescaling, divided by the prime element. -/
 noncomputable def negLogThetaFrobeniusQuotient : ℂ_[p]⟦X⟧ :=
   (ιₚ (piPrime d p))⁻¹ • ((primeNorm d p : ℂ_[p]) • C.negLogTheta -
     rescale (ιₚ (piPrime d p)) C.negLogTheta)

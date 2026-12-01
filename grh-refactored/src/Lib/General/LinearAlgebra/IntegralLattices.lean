@@ -102,7 +102,7 @@ lemma New.generalizedInverseOfFactors_spec [Fintype m] {r : Type*} [Fintype r] [
 
 /-- Let `f` be a linear map between vector spaces over a field. Then `f` has a generalised inverse:
 a linear map `s` with f(s(f x)) = f x for all x.
-HANDOFF: use `generalizedInverseFromRange` with a supplied section and retraction. -/
+A section and a retraction give a generalized inverse via `generalizedInverseFromRange`. -/
 lemma New.exists_generalized_inverse {M N : Type*} [AddCommGroup M] [AddCommGroup N] [Module k M]
     [Module k N] (f : M →ₗ[k] N) :
     ∃ s : N →ₗ[k] M, ∀ x : M, f (s (f x)) = f x := by
@@ -129,14 +129,6 @@ lemma New.Filling.columnPreimages_spec {y : Matrix m l k}
   change x *ᵥ solve (y.col j) = y.col j
   rw [← hv, h_solve]
 
-/-- Let `x` and `y` be matrices over a field. If every column of `y` lies in the column space of
-`x`, then y = x * s for some matrix s.
-HANDOFF: use `Filling.columnPreimages` with a supplied generalized inverse. -/
-lemma New.Filling.exists_mul_eq_of_col_mem_range {y : Matrix m l k}
-    (h_col : ∀ b : l, y.col b ∈ x.mulVecLin.range) : ∃ s : Matrix n l k, x * s = y := by
-  obtain ⟨solve, h_solve⟩ := exists_generalized_inverse x.mulVecLin
-  exact ⟨columnPreimages solve y, columnPreimages_spec solve h_solve h_col⟩
-
 /-- Lift the projection onto the kernel through the column space of the other matrix. -/
 def New.kernelComplementFactor [Fintype m] [DecidableEq m] [DecidableEq n]
     (x : Matrix m n k) (b : (m → k) →ₗ[k] n → k) (s : (n → k) →ₗ[k] l → k) :
@@ -159,7 +151,7 @@ lemma New.kernelComplementFactor_spec [Fintype l] [Fintype m] [DecidableEq m] [D
 
 /-- Let `x` and `y` be matrices over a field. If the kernel of `x` lies in the column space of `y`,
 then `y * e + b * x = 1` for some matrices `e` and `b`.
-HANDOFF: use `kernelComplementFactor` with supplied generalized inverses. -/
+With supplied generalized inverses, `kernelComplementFactor` constructs the complementary factor. -/
 lemma New.exists_mul_add_mul_eq_one [Fintype l] [Fintype m] [DecidableEq n] {y : Matrix n l k}
     (h_range : x.mulVecLin.ker ≤ y.mulVecLin.range) :
     ∃ (e : Matrix l n k) (b : Matrix n m k), y * e + b * x = 1 := by
@@ -376,7 +368,8 @@ lemma transposeSmithFactorOfOrder_spec (split : ValuationPairOps O) {m : ℕ}
 
 /-- If `O ⊆ R` satisfies `New.IsValuationPair`, the transpose `invTransposeGL g⁻¹` of any
 `g ∈ GL n R` is `(kᵀ)⁻¹ * g * k` for some `k` in the subgroup `intGL n O` of integral points.
-HANDOFF: use `transposeSmithFactorOfOrder` with supplied valuation pair operations and an order. -/
+The factor `transposeSmithFactorOfOrder` is computed from supplied valuation-pair operations and a
+column order. -/
 lemma exists_invTransposeGL_inv_eq (hO : IsValuationPair O) (g : GL n R) :
     ∃ k ∈ intGL n O, invTransposeGL g⁻¹ = invTransposeGL k * g * k := by
   obtain ⟨k, hk, l, hl, d, h_smith⟩ := hO.smith_normal_form g.val

@@ -1,6 +1,6 @@
 ## grh-snapshot：辞書（標準データのテータ級数 = θ の積 × 整な級数）
 
-根 `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.Derivatives.Vacuum.StandardDataProducts:558）。閉包：New の宣言 257（定理 172、行数の合計 2578）、Lib の宣言 2760、New のモジュール：`Derivatives.FormalGroup.CMCurve`、`Derivatives.FormalGroup.Resolution`、`Derivatives.Vacuum.AdelicRepresentatives`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.JetIntegrality`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.StandardDataProducts`、`Derivatives.Vacuum.TightFrames`、`Foundation.Fields.PrimeDecomposition`、`Foundation.Fields.WeilData`、`Reduction.Data.FieldsAndPlaces`。
+根 `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.Derivatives.Vacuum.StandardDataProducts:548）。閉包：New の宣言 257（定理 172、行数の合計 2554）、Lib の宣言 2760、New のモジュール：`Derivatives.FormalGroup.CMCurve`、`Derivatives.FormalGroup.Resolution`、`Derivatives.Vacuum.AdelicRepresentatives`、`Derivatives.Vacuum.IntegralVacuum`、`Derivatives.Vacuum.JetIntegrality`、`Derivatives.Vacuum.ShortVectors`、`Derivatives.Vacuum.StandardDataProducts`、`Derivatives.Vacuum.TightFrames`、`Foundation.Fields.PrimeDecomposition`、`Foundation.Fields.WeilData`、`Reduction.Data.FieldsAndPlaces`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -100,32 +100,32 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
-| `finiteAdeleCoprimeDenominator_spec` | Derivatives.FormalGroup.Resolution:83 | thm | 27 | The prime-to-`p` denominator clears a family that is integral above `p`. |
-| `exists_smul_vac_eq_sum_of_fourierRepresentatives` | Derivatives.Vacuum.IntegralVacuum:88 | thm | 35 | Expand the vacuum with representatives already used for the theta product. |
-| `exists_isThetaProduct_of_fourierRepresentatives` | Derivatives.Vacuum.IntegralVacuum:205 | thm | 30 | Use the given period representatives when constructing the theta product. |
-| `vacuumBounds_of_fourierExpansion` | Derivatives.Vacuum.IntegralVacuum:321 | thm | 57 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
+| `finiteAdeleCoprimeDenominator_spec` | Derivatives.FormalGroup.Resolution:82 | thm | 26 | The prime-to-`p` denominator clears a family that is integral above `p`. |
+| `exists_smul_vac_eq_sum_of_fourierRepresentatives` | Derivatives.Vacuum.IntegralVacuum:85 | thm | 34 | Expand the vacuum with representatives already used for the theta product. |
+| `exists_isThetaProduct_of_fourierRepresentatives` | Derivatives.Vacuum.IntegralVacuum:201 | thm | 29 | Use the given period representatives when constructing the theta product. |
+| `vacuumBounds_of_fourierExpansion` | Derivatives.Vacuum.IntegralVacuum:314 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
 | `IsTightFrame.pairedFrameLength_spec` | Derivatives.Vacuum.ShortVectors:95 | thm | 40 | Let `w` be a tight frame of length `M` with multiplicities `1`, meaning each member is taken once. |
-| `isTightFrame_orbit` | Derivatives.Vacuum.ShortVectors:258 | thm | 26 | Let `y` lie in the lattice `𝔞₀ = E ∩ α Ô`, that is `finiteImage id y ∈ Ô E`, and let the natural number `ν` be the sum of the `｜τ(y)｜ ^ 2` over the CM type. |
-| `trace_coeff_cyclotomicQuotient_div_mul_pow` | Derivatives.Vacuum.ShortVectors:315 | thm | 27 | Euler's formula. |
-| `sum_dualVector_mul_conj` | Derivatives.Vacuum.ShortVectors:343 | thm | 28 | The vectors `e i = dualVector i` are `conj β ^ j` times the basis of `E/K` dual to the powers of `ζ` under the trace. |
-| `finiteImage_dualVector_mem` | Derivatives.Vacuum.ShortVectors:394 | thm | 29 | Let `β = betaKInE = (1 + √-d) / 2`, let `P'(ζ) = relDifferentGen` be the value at `ζ` of the derivative of the cyclotomic polynomial of order `q₁`, and let `j = ceilLogQ₁` be the least integer with `2 ^ j ≥ q₁`. |
-| `isCoprime_of_pow_add_conj_pow_eq` | Derivatives.Vacuum.ShortVectors:424 | thm | 29 | Let `P` be the parameters, with prime `d = P.d`, and `s` a natural number. |
-| `pairedOrbitVector_spec` | Derivatives.Vacuum.ShortVectors:524 | thm | 31 | Put `f = φ(q₁)` and `β = quadGen d = (1 + √-d) / 2`, and let `j = ceilLogQ₁` be the least integer with `2 ^ j ≥ q₁`. |
-| `pairedOrbitLength_spec` | Derivatives.Vacuum.ShortVectors:561 | thm | 27 | Let `E = P.E s = K(ζ)`, where `K = ℚ(√-d)` and `ζ = P.ζ s` is a primitive root of unity of order `q₁ = P.q₁ s`. |
-| `twistedTranslateThetaProdQuotient_spec` | Derivatives.Vacuum.StandardDataProducts:115 | thm | 30 | Let `d` be a prime congruent to `7` modulo `8`, `C` a lattice with complex multiplication by the integers of `ℚ(√-d)`, and `δ ≠ 0` such an integer, of norm `N`. |
-| `exists_rho_finiteImage_eq_and_mem_integralAfter` | Derivatives.Vacuum.StandardDataProducts:196 | thm | 27 | Rational approximation preserves the translate of `F` and integrality after multiplication by `δ` above `p`. |
-| `exists_intVacuum_eq_sum_of_fourierRepresentatives` | Derivatives.Vacuum.StandardDataProducts:378 | thm | 52 | The vacuum expansion uses the same representative systems as the theta product. |
-| `exists_isVacuumExpansion` | Derivatives.Vacuum.StandardDataProducts:434 | thm | 55 | The integral vacuum `intVacuum V` of a standard space `V` has an expansion along a tight frame, `IsVacuumExpansion p V b w F y a`. |
-| `mem_thetaMultiples_of_jetSeries_eq_prod` | Derivatives.Vacuum.StandardDataProducts:528 | thm | 29 | Let `δ ≠ 0` have norm `N`. |
-| `exists_jetSeries_map_eq_thetaProd_pow_mul` | Derivatives.Vacuum.StandardDataProducts:558 | thm | 72 | Let `f` be standard data of level `δ ≠ 0` on a standard space `V`, that is, an integral combination of images of the integral vacuum under the finite Heisenberg operators of points that `δ` makes integral above `p`, and let `N = δ δ̄`. |
-| `sum_mul_conj_mem_quadInt` | Derivatives.Vacuum.TightFrames:233 | thm | 27 | Let `x`, `y` in the CM field `E = P.E s` lie in `𝔞₀ = E ∩ α Ô`: the finite adeles `finiteImage id x = α⁻¹ x` and `finiteImage id y = α⁻¹ y`, with `α = P.α s`, lie in the ring `Ô E` of integral adeles. |
-| `Space.iteratedDeriv_integral_exp_mul_realVac` | Derivatives.Vacuum.TightFrames:451 | thm | 34 | Differentiation under the integral: for `f` in the Schwartz space `𝒮 V` of the hermitian space `V : Space E n 1` over the CM field `E` and a continuous conjugate-linear form `L`, the `k`-th derivative at `0` of `t ↦ ∫ exp (t * L w) * g w` i |
-| `Space.taylor_line_eq_subst_jetSeries` | Derivatives.Vacuum.TightFrames:488 | thm | 37 | Let `V` be a hermitian space with all signs `1` and let `f` lie in `V.finitePart`, the span of the translates of the vacuum under the finite Heisenberg operators. |
-| `Space.jetSeries_eq_prod_of_entireTheta_smul` | Derivatives.Vacuum.TightFrames:577 | thm | 36 | Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. |
-| `IsResolutionProduct.jetSeries_translate` | Derivatives.Vacuum.TightFrames:714 | thm | 25 | Let `V` be a standard space, `C` a lattice in `ℂ` with complex multiplication by the integers of `K`, and `F` the resolution product of the entire functions `f i`: for every rational vector `γ`, the function `entireTheta F'` of the translat |
-| `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:740 | thm | 42 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
-| `sum_pullForm_resolutionLinearForm_apply` | Derivatives.Vacuum.TightFrames:786 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
-| `exists_isResolutionProduct_of_fourierRepresentatives` | Derivatives.Vacuum.TightFrames:843 | thm | 80 | Reconstruct the product using the two representative systems at the same period. |
+| `isTightFrame_orbit` | Derivatives.Vacuum.ShortVectors:257 | thm | 26 | Let `y` lie in the lattice `𝔞₀ = E ∩ α Ô`, that is `finiteImage id y ∈ Ô E`, and let the natural number `ν` be the sum of the `｜τ(y)｜ ^ 2` over the CM type. |
+| `trace_coeff_cyclotomicQuotient_div_mul_pow` | Derivatives.Vacuum.ShortVectors:314 | thm | 27 | Euler's formula. |
+| `sum_dualVector_mul_conj` | Derivatives.Vacuum.ShortVectors:342 | thm | 28 | The vectors `e i = dualVector i` are `conj β ^ j` times the basis of `E/K` dual to the powers of `ζ` under the trace. |
+| `finiteImage_dualVector_mem` | Derivatives.Vacuum.ShortVectors:393 | thm | 29 | Let `β = betaKInE = (1 + √-d) / 2`, let `P'(ζ) = relDifferentGen` be the value at `ζ` of the derivative of the cyclotomic polynomial of order `q₁`, and let `j = ceilLogQ₁` be the least integer with `2 ^ j ≥ q₁`. |
+| `isCoprime_of_pow_add_conj_pow_eq` | Derivatives.Vacuum.ShortVectors:423 | thm | 29 | Let `P` be the parameters, with prime `d = P.d`, and `s` a natural number. |
+| `pairedOrbitVector_spec` | Derivatives.Vacuum.ShortVectors:527 | thm | 31 | Put `f = φ(q₁)` and `β = quadGen d = (1 + √-d) / 2`, and let `j = ceilLogQ₁` be the least integer with `2 ^ j ≥ q₁`. |
+| `pairedOrbitLength_spec` | Derivatives.Vacuum.ShortVectors:564 | thm | 27 | Let `E = P.E s = K(ζ)`, where `K = ℚ(√-d)` and `ζ = P.ζ s` is a primitive root of unity of order `q₁ = P.q₁ s`. |
+| `twistedTranslateThetaProdQuotient_spec` | Derivatives.Vacuum.StandardDataProducts:114 | thm | 29 | Let `d` be a prime congruent to `7` modulo `8`, `C` a lattice with complex multiplication by the integers of `ℚ(√-d)`, and `δ ≠ 0` such an integer, of norm `N`. |
+| `exists_rho_finiteImage_eq_and_mem_integralAfter` | Derivatives.Vacuum.StandardDataProducts:193 | thm | 26 | Rational approximation preserves the translate of `F` and integrality after multiplication by `δ` above `p`. |
+| `exists_intVacuum_eq_sum_of_fourierRepresentatives` | Derivatives.Vacuum.StandardDataProducts:369 | thm | 51 | The vacuum expansion uses the same representative systems as the theta product. |
+| `exists_isVacuumExpansion` | Derivatives.Vacuum.StandardDataProducts:424 | thm | 55 | The integral vacuum `intVacuum V` of a standard space `V` has an expansion along a tight frame, `IsVacuumExpansion p V b w F y a`. |
+| `mem_thetaMultiples_of_jetSeries_eq_prod` | Derivatives.Vacuum.StandardDataProducts:518 | thm | 29 | Let `δ ≠ 0` have norm `N`. |
+| `exists_jetSeries_map_eq_thetaProd_pow_mul` | Derivatives.Vacuum.StandardDataProducts:548 | thm | 71 | Let `f` be standard data of level `δ ≠ 0` on a standard space `V`, that is, an integral combination of images of the integral vacuum under the finite Heisenberg operators of points that `δ` makes integral above `p`, and let `N = δ δ̄`. |
+| `sum_mul_conj_mem_quadInt` | Derivatives.Vacuum.TightFrames:231 | thm | 27 | Let `x`, `y` in the CM field `E = P.E s` lie in `𝔞₀ = E ∩ α Ô`: the finite adeles `finiteImage id x = α⁻¹ x` and `finiteImage id y = α⁻¹ y`, with `α = P.α s`, lie in the ring `Ô E` of integral adeles. |
+| `Space.iteratedDeriv_integral_exp_mul_realVac` | Derivatives.Vacuum.TightFrames:449 | thm | 34 | Differentiation under the integral: for `f` in the Schwartz space `𝒮 V` of the hermitian space `V : Space E n 1` over the CM field `E` and a continuous conjugate-linear form `L`, the `k`-th derivative at `0` of `t ↦ ∫ exp (t * L w) * g w` i |
+| `Space.taylor_line_eq_subst_jetSeries` | Derivatives.Vacuum.TightFrames:486 | thm | 37 | Let `V` be a hermitian space with all signs `1` and let `f` lie in `V.finitePart`, the span of the translates of the vacuum under the finite Heisenberg operators. |
+| `Space.jetSeries_eq_prod_of_entireTheta_smul` | Derivatives.Vacuum.TightFrames:575 | thm | 36 | Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. |
+| `IsResolutionProduct.jetSeries_translate` | Derivatives.Vacuum.TightFrames:712 | thm | 25 | Let `V` be a standard space, `C` a lattice in `ℂ` with complex multiplication by the integers of `K`, and `F` the resolution product of the entire functions `f i`: for every rational vector `γ`, the function `entireTheta F'` of the translat |
+| `IsResolutionProduct.norm_iota_apply_le_one` | Derivatives.Vacuum.TightFrames:738 | thm | 42 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
+| `sum_pullForm_resolutionLinearForm_apply` | Derivatives.Vacuum.TightFrames:784 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
+| `exists_isResolutionProduct_of_fourierRepresentatives` | Derivatives.Vacuum.TightFrames:841 | thm | 79 | Reconstruct the product using the two representative systems at the same period. |
 | `map_differentIdeal_adjoin_eq_span` | Foundation.Fields.PrimeDecomposition:172 | thm | 25 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
 | `zetaCorrectionUnit_spec` | Foundation.Fields.WeilData:393 | thm | 29 | For parameters `P` and a level `s`, every root of unity of the CM field `E = P.E s = K(ζ)`, with `K = ℚ(√-d)`, is `δ / δ̄` for a unit `δ` of norm `1` over `K`. |
 

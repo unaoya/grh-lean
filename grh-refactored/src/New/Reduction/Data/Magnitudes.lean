@@ -516,7 +516,7 @@ instance {S : Finset D.Φ} [D.HasLogUpper D.f l] : D.HasLogUpper #S l :=
 
 /-- The last rank `n m = k + m (t + 1)` lies between `x^{5.5}` and `e^{12} x^{5.5}`. -/
 instance : HasLogBound D u (D.n D.m) (5.5 * D.logX + (if u then 12 else 0)) := by
-  rw [n]
+  rw [Data.n_apply]
   exact .of_lower_of_upper (by cases u <;> grind [D.scale_inequalities])
 
 /-- The primes `p₀`, `p₁` lie between `b¹⁰` and `b¹¹`. -/

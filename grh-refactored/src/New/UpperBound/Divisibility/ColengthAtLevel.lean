@@ -75,7 +75,7 @@ lemma mul_sumDegreeOf_le (u : D.X 0) :
     simp [J, finrank_levelSpace_smoothFormRep, classAut_levelX_zero_eq_bot, -Fintype.card_pi,
       -MonoidHom.coe_range]
   calc D.k * D.sumDegreeOf u
-      = ∑ c : D.X 0, D.sumDegreeOf c := by simp [D.sumDegreeOf_eq _ u, D.card_X, n]
+      = ∑ c : D.X 0, D.sumDegreeOf c := by simp [D.sumDegreeOf_eq _ u, D.card_X]
     _ = ∑ i : J, ∑ τ : D.Φ, ∑ c : D.X 0, tableauWeight i.2 τ c := sum_comm_cycle.symm
     -- At each place a basis vector has total degree at most `D.a` in all variables together.
     _ ≤ ∑ _i : J, ∑ _τ : D.Φ, D.a := sum_le_sum fun i _ ↦ sum_le_sum fun τ _ ↦
@@ -233,8 +233,7 @@ lemma colengthDvd_comap_upOperator_pow (i : ℕ) :
     refine ih.trans (D.colengthDvd_integralFormAt_diagPointN.comap _ (fun φ hφ ↦ ?_) fun _ _ h ↦ h)
     simpa [pow_succ'] using D.upOperator_mem_integralFormAt hφ
 
-/-- Exponent obtained by iterating the upward operator through the tower.
-Rewritten to give the construction explicitly. -/
+/-- Exponent obtained by iterating the upward operator through the tower. -/
 def upIntegralExponent := D.sumDegreeOf (.inr ()) * (D.ϱ + 1 + 1)
 
 /-- **The prime `N`, colength.** Let `𝒜_ι` be the module of source forms with `N`-integral values
@@ -244,8 +243,7 @@ for the standard lattice, and `𝒜' = D.UpIntegralForm` the module of forms `φ
 is carried into `𝒜'` by a square matrix whose determinant divides `N ^ e`. Here `m = D.m` is the
 number of theta lifts from `X_0` to `X_m`, `f = D.f` the number of infinite places of `E`, `b = D.b`
 the value of `D.weight` on the set `D.bPlaces` of infinite places, and `D_X` the dimension of the
-space of source forms.
-Rewritten using the explicit construction. -/
+space of source forms. -/
 lemma upIntegralExponent_spec :
     let e := D.upIntegralExponent
     e ≤ D.m * D.f * D.b * Module.finrank ℂ D.SourceForm ∧

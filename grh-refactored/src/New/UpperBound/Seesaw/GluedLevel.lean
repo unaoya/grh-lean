@@ -43,8 +43,7 @@ variable {E X ι : Type _} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [F
   [DecidableEq X] {ε : ι → ℤˣ} {s : ℕ} {N : E} {V : Space E ι ε} (Y : Grading V N (X ⊕ Unit) s)
   {a π : (𝔸f E)ˣ}
 
-/-- Rows of the frame in glued lattice coordinates corresponding to the definite block.
-Rewritten from `Grading.exists_inclXFin_sub_one_eq`. -/
+/-- Rows of the frame in glued lattice coordinates corresponding to the definite block. -/
 noncomputable def Grading.gluedFrameRows (a π : (𝔸f E)ˣ) (u : unitary (𝔸f E)) :
     Matrix (X ⊕ Unit) ι (𝔸f E) :=
   ((gradedLatticeBasis Y.indexEquiv a π u)⁻¹ * V.xFin.val).submatrix (Y.indexEquiv ∘ Sum.inl) id
@@ -59,7 +58,7 @@ unitary adele `u` as parameters (`SpansLattice`).
 Then there is an integral matrix `R` such that the image of every `h` is the matrix `1 + Rᴴ M R`.
 Here `M = h - 1` if `s` is even; if `s` is odd, the last row (index `Sum.inr ()`) of `h - 1` is
 divided by `π` and its last column by `star π` (`scaleAt p o` is the diagonal matrix with `p` at
-`o` and `1` elsewhere). Rewritten from `Grading.exists_inclXFin_sub_one_eq`. -/
+`o` and `1` elsewhere). -/
 lemma Grading.gluedFrameRows_spec {u : unitary (𝔸f E)} (hL : Y.SpansLattice a π u) :
     let R := Y.gluedFrameRows a π u
     IsIntMatrix (Ô E) R ∧ ∀ h : Gf E (X ⊕ Unit),

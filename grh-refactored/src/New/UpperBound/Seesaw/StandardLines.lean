@@ -197,8 +197,8 @@ lemma gradedLatticeBasis_mulVec_apply_inr (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) (c
   simp [gradedLatticeBasis, lineIdele, mulVec, dotProduct, ← e.sum_comp, diagonal_apply,
     apply_ite Units.val]
 
-/-- Coordinates in the graded lattice basis from `SpansLattice.exists_gradedLatticeBasis_mulVec_eq`.
-The string coordinates divide by the corresponding idele; only the middle entry needs a correction. -/
+/-- The coordinates of `y` in the graded lattice basis. The string coordinates divide by the
+corresponding idele, with a correction at the middle entry. -/
 def gradedBasisCoords (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) (a π : (𝔸f E)ˣ) (u : unitary (𝔸f E))
     (y : ι → 𝔸f E) (i : ι) : 𝔸f E :=
   let y₀ := y (e (.inl (.inr ())))
@@ -208,8 +208,7 @@ def gradedBasisCoords (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) (a π : (𝔸f E)ˣ) (
   | .inr b => (lineIdele a u b)⁻¹.val * y (e (.inr b)) - (if b = b.rev then π⁻¹.val * y₀ else 0)
 
 omit [DecidableEq ι] in
-/-- The coordinate calculation in `SpansLattice.exists_gradedLatticeBasis_mulVec_eq`
-depends only on the basis equation. -/
+/-- If `gradedLatticeBasis e a π u *ᵥ c = y`, then `gradedBasisCoords e a π u y = c`. -/
 lemma gradedBasisCoords_eq_of_mulVec (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) {y c : ι → 𝔸f E}
     (hc : gradedLatticeBasis e a π u *ᵥ c = y) : gradedBasisCoords e a π u y = c := by
   set y₀ : 𝔸f E := y (e (.inl (.inr ()))) with hy₀
@@ -247,7 +246,7 @@ omit [Fintype X] in
 /-- Suppose `hL : Y.SpansLattice a π u`, that is, the lattice `V.lattice 1` is spanned over `Ô E` by
 the columns of `gradedLatticeBasis Y.indexEquiv a π u`. Then every vector `y : ι → 𝔸f E` has
 coordinates `c` in this basis. Moreover, `y` lies in `V.lattice 1` if and only if every `c i` lies
-in `Ô E`. Rewritten from `exists_gradedLatticeBasis_mulVec_eq`. -/
+in `Ô E`. -/
 lemma gradedBasisCoords_spec (hL : Y.SpansLattice a π u) (y : ι → 𝔸f E) :
     let c := gradedBasisCoords Y.indexEquiv a π u y
     gradedLatticeBasis Y.indexEquiv a π u *ᵥ c = y ∧
@@ -472,15 +471,13 @@ lemma map_stringMapFin_latticePlus (hL : Y.SpansLattice a π (divStar a ^ ((s + 
       exact Finset.sum_congr rfl fun i hi ↦ by simp only [t', ite_eq_left (Finset.mem_range.1 hi)]
     exact ⟨Y.stringSum t', h_mem, h_shift⟩
 
-/-- Coordinate on a string line after division by its integral generator.
-Rewritten from `exists_pole_of_notMem_latticeMinus`. -/
+/-- Coordinate on a string line after division by its integral generator. -/
 noncomputable def stringLineValue (Y : Grading V N (X ⊕ Unit) s) (a : (𝔸f E)ˣ)
     (u : unitary (𝔸f E)) (y : ι → 𝔸f E) (m : Fin s) : 𝔸f E :=
   (lineIdele a u m)⁻¹.val * y (Y.indexEquiv (.inr m))
 
 open scoped Classical in
-/-- All middle indices and places above the level where the string coordinate has a pole.
-Rewritten from `exists_pole_of_notMem_latticeMinus`. -/
+/-- All middle indices and places above the level where the string coordinate has a pole. -/
 noncomputable def stringPoles (Y : Grading V N (X ⊕ Unit) s) (a : (𝔸f E)ˣ)
     (u : unitary (𝔸f E)) (P : Finset (FinPlace E)) (y : ι → 𝔸f E) : Finset (Fin s × FinPlace E) :=
   (Finset.univ ×ˢ (P ∪ P.image star)).filter fun p ↦
@@ -506,7 +503,7 @@ projection to the span of the string of the lattice with standard basis `gradedL
 `lineIdele a u b`. Let `N = π π̄` be split and squarefree. For `y` in `Λ⁺` outside `Λ⁻`, the string
 has a middle index `m = m.rev`, and the coordinate of `y` there, divided by `lineIdele a u m`, which
 generates `Λ⁻` on this line, has a pole at a place `w` above `N`: a place of `P` or a conjugate of
-one. Rewritten from `exists_pole_of_notMem_latticeMinus`. -/
+one. -/
 lemma stringPoles_nonempty {y : ι → 𝔸f E} (hL : Y.SpansLattice a π u)
     (hπ : IsSplitSquarefree P N π) (hy : y ∈ Y.latticePlus 1) (hy_notMem : y ∉ Y.latticeMinus 1) :
     (stringPoles Y a u P y).Nonempty := by
@@ -538,8 +535,7 @@ lemma odd_of_notMem_latticeMinus {y : ι → 𝔸f E} (hL : Y.SpansLattice a π 
   exact odd_of_eq_rev (mem_stringPoles.1 h).1
 
 /-- At a pole of `y`, divide the middle coordinate of `z` by the corresponding
-coordinate of `y` and set the remaining components to zero.
-Rewritten from `exists_place_generates_of_notMem_latticeMinus`. -/
+coordinate of `y` and set the remaining components to zero. -/
 noncomputable def localPoleQuotient (Y : Grading V N (X ⊕ Unit) s) (a : (𝔸f E)ˣ)
     (u : unitary (𝔸f E)) (m : Fin s) (w : FinPlace E) (z y : ι → 𝔸f E) : 𝔸f E :=
   singleAdele w (stringLineValue Y a u z m w / stringLineValue Y a u y m w)
@@ -550,7 +546,7 @@ omit [Fintype X] in
 `Λ⁺ = Y.latticePlus 1` be its intersection with and its projection to the span of the string. Let
 `N = π π̄` be split and squarefree. A vector `y` of `Λ⁺` outside `Λ⁻` generates `Λ⁺` over `Λ⁻` at
 some place `w` above `N`: every `z` in `Λ⁺` differs from a multiple `c • y` with `c ∈ Ô E` by a
-vector whose component at `w` lies in `Λ⁻`. Rewritten from `exists_place_generates_of_notMem_latticeMinus`. -/
+vector whose component at `w` lies in `Λ⁻`. -/
 lemma localPoleQuotient_spec {y : ι → 𝔸f E} (hL : Y.SpansLattice a π u)
     (hπ : IsSplitSquarefree P N π) (hy : y ∈ Y.latticePlus 1)
     {m : Fin s} {w : FinPlace E} (hp : (m, w) ∈ stringPoles Y a u P y)

@@ -378,7 +378,8 @@ lemma gaussEvalPointOfCandidates_spec [Fintype ι] [DecidableEq (ResidueField (i
 /-- Generic points: for finitely many polynomials over `ℤ̄_ℓ = intQpBar ℓ` there is one point `y`
 with `v(y) ≥ ρ` at which `v(g(y)) = v_ρ(g)` for all of them; here `v = ellVal`, and
 `v_ρ = gaussVal ρ` is the Gauss valuation of radius `ρ`.
-HANDOFF: use `gaussEvalPointOfCandidates` and its `_spec` with supplied candidates. -/
+When a finite covering family is supplied, `gaussEvalPointOfCandidates_spec` verifies the
+evaluation point. -/
 lemma exists_forall_ellVal_eval_eq_gaussVal [Finite ι] (ρ : ℚ≥0) (g : ι → (intQpBar ℓ)[X]) :
     ∃ y : intQpBar ℓ,
       (ρ : ℝ≥0) ≤ ellVal y.1 ∧
@@ -565,7 +566,7 @@ lemma highestValuationRoot_spec {m j : ℕ} (hj : j ∈ Set.Icc 1 m) {x : intQpB
 /-- Let `x` be integral with `v(x) ≥ ρ`, for the valuation `v` = `ellVal`, and let `1 ≤ j ≤ m`.
 Then some integral `x'` with `(1 + x') ^ j = 1 + x` has `v(x') ≥ ρ / m`: the `j` solutions have
 the product `± x`.
-HANDOFF: use `highestValuationRoot` with a supplied ordered list of the roots. -/
+An ordered list of roots gives a highest-valuation choice through `highestValuationRoot`. -/
 lemma exists_one_add_pow_eq {m j : ℕ} (hj : j ∈ Set.Icc 1 m) {x : intQpBar ℓ}
     (hx : (ρ : ℝ≥0) ≤ ellVal x.1) :
     ∃ x' : intQpBar ℓ, (1 + x') ^ j - 1 = x ∧ (↑(ρ / m) : ℝ≥0) ≤ ellVal x'.1 := by

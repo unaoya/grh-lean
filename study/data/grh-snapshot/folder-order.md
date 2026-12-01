@@ -6,7 +6,7 @@
 
 - フォルダ 18、ファイル 587
 - 並び（土台 → 上）：`General` < `Adelic` < `ClassField` < `Weil` < `Cohomology` < `PadicHodge` < `GLn` < `LocalGL` < `Shimura` < `GaloisRep` < `DiscreteSeries` < `Analytic` < `Base` < `CM` < `Cyclotomic` < `PadicComparison` < `SiegelWeil` < `Speed`
-- フォルダの間の宣言の辺の重み 246095、うち逆向き 5361（2.2%）
+- フォルダの間の宣言の辺の重み 246045、うち逆向き 5346（2.2%）
 - 逆向きの辺を持つファイル：97 / 587
 
 逆向きの辺の多いフォルダの組（使う側 → 使われる側。並びでは使われる側が上）：
@@ -14,17 +14,17 @@
 | 使う側 | 使われる側 | 宣言の辺 |
 |---|---|---:|
 | `Lib.Cohomology` | `Lib.PadicComparison` | 1194 |
-| `Lib.Adelic` | `Lib.GLn` | 921 |
+| `Lib.Adelic` | `Lib.GLn` | 919 |
 | `Lib.ClassField` | `Lib.Weil` | 496 |
 | `Lib.Cohomology` | `Lib.PadicHodge` | 380 |
-| `Lib.Adelic` | `Lib.DiscreteSeries` | 372 |
+| `Lib.Adelic` | `Lib.DiscreteSeries` | 370 |
 | `Lib.Weil` | `Lib.GLn` | 354 |
 | `Lib.Weil` | `Lib.DiscreteSeries` | 321 |
 | `Lib.ClassField` | `Lib.PadicHodge` | 286 |
 | `Lib.Adelic` | `Lib.Weil` | 275 |
 | `Lib.PadicHodge` | `Lib.GaloisRep` | 188 |
 | `Lib.Adelic` | `Lib.ClassField` | 102 |
-| `Lib.Adelic` | `Lib.Shimura` | 93 |
+| `Lib.Weil` | `Lib.Shimura` | 92 |
 
 逆向きの辺の多いファイル（上位 12）：
 
@@ -33,7 +33,7 @@
 | `Lib.Cohomology.PointClass.ProjectiveNonvanishing` | 673 |
 | `Lib.Cohomology.ProjectiveLine.PerfectLine` | 573 |
 | `Lib.Adelic.AutomorphicForms.PAdicGauge` | 265 |
-| `Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms` | 248 |
+| `Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms` | 244 |
 | `Lib.ClassField.LocalDuality.CrystallineDuality` | 233 |
 | `Lib.Adelic.AutomorphicForms.LevelForms` | 231 |
 | `Lib.ClassField.HeckeCharacter.TameModulus` | 231 |
@@ -47,7 +47,7 @@
 
 - フォルダ 10、ファイル 328
 - 並び（土台 → 上）：`Reduction` < `Foundation` < `UpperBound` < `Determinant` < `OneLift` < `Appendix` < `Derivatives` < `Spanning` < `Congruences` < `Main`
-- フォルダの間の宣言の辺の重み 132940、うち逆向き 1424（1.1%）
+- フォルダの間の宣言の辺の重み 132956、うち逆向き 1424（1.1%）
 - 逆向きの辺を持つファイル：38 / 328
 
 逆向きの辺の多いフォルダの組（使う側 → 使われる側。並びでは使われる側が上）：

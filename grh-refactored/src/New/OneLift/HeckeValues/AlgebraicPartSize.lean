@@ -358,16 +358,15 @@ lemma New.Data.CriticalPair.exists_norm_map_inner_jetScaledPairLift_eq_mul {P : 
   simp only [h_inner p H, norm_mul, norm_star, norm_pow, ht, ht', Circle.norm_coe]
   ring
 
-/-- The logarithmic error for the squared norm, given by the Weyl dimension and the local L-value. -/
+/-- The logarithmic error in the squared norm of the pair lift. It is the logarithm of the Weyl
+dimension plus the logarithm of the absolute partial Hecke L-value at `k`. -/
 noncomputable def pairLiftLogError {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] (Y : LValueData E n) (k : ℕ) : ℝ :=
   log (Fintype.card (WeylIndex n Y.descentPair.columnCount)) + log ‖Y.u1Char⁻¹.L Y.places k‖
 
-/-- Size of the squared norm of a lift without twist. Let `S` be level places of `D.E` without twist
-places. There is a constant `c` such that for all data `Y` on `S` of a theta lift from `U(1)` to
-`U(n)`, with `card n = 2 k ≥ 4`, the lift `φ = Y.pairLift` has `⟪φ, φ⟫ ≠ 0` and
-`log ‖⟪φ, φ⟫‖ = c + r + ∑ τ, log (Y.rowLength τ)!` with `-4 f ≤ r`, and `r ≤ 4 f` if all row lengths
-vanish. Here `f` is the number of infinite places `τ`. -/
+/-- The volume factor in the squared norm of an unnormalized pair lift from `U(1)` to `U(n)`.
+It is the product of the two quotient volumes on the standard spaces, divided by the Euler product
+of `placeSign` evaluated at `card n / 2`. -/
 noncomputable def New.Data.pairLiftVolumeFactor {P : Parameters} (D : Data P)
     (n : Type) [Fintype n] [DecidableEq n] : ℂ :=
   (stdSpace D.E n).quotMeasure.real ⊤ * (stdSpace D.E Unit).quotMeasure.real ⊤ /
@@ -378,7 +377,10 @@ noncomputable def New.Data.pairLiftLogConstant {P : Parameters} (D : Data P)
     (n : Type) [Fintype n] [DecidableEq n] (S : LevelPlaces D.E) : ℝ :=
   log ‖D.pairLiftVolumeFactor n‖ + log (∏ i : S.ChosenIndex, ((S.chosenPlace i).q - 1) : ℕ)
 
-/-- For an untwisted pair lift, the logarithmic norm is the sum of the constant, error, and factorial terms. -/
+/-- The squared norm of an untwisted pair lift of rank `2 * k` with `2 ≤ k` is nonzero.
+Its logarithm is the constant term for the rank and level places, plus the error
+`pairLiftLogError` and the sum of the logarithms of the row-length factorials. The error
+is at least `-4 * D.f` and at most `4 * D.f` when every row length is zero. -/
 lemma New.Data.pairLiftLogConstant_spec {P : Parameters} (D : Data P) (n : Type)
     [Fintype n] [DecidableEq n] (S : LevelPlaces D.E) (hS : IsEmpty S.TwistIndex) :
     ∀ (Y : LValueData D.E n) (k : ℕ), Y.toLevelPlaces = S → card n = 2 * k → 2 ≤ k →
@@ -561,9 +563,9 @@ lemma CriticalPair.IsMainPair.negWeight_sub_z_mem_Icc {p : D.CriticalPair} {j : 
       (D.liftWeight_le_weight_add (by linarith [hp.j_mem.2]) τ)⟩
 
 /-- Let `p = (ν, z)` be a main pair for `j`, with `m = D.m` the number of lifts, `r = D.r` the rank
-of the target and `t = 5 r`. Take the squared norm `‖φ‖²` of the untwisted lift of `ν` to `U(2 z)`
-as a constant family, indexed by the primes `l` with an isomorphism `ℂ ≃ ℚ̄_l`. Then it has height
-(`New.HeightLe`) at most `denominatorBudget - ∑ τ, jetSize (κ τ)`. Here
+of the target and `t = 5 r`. Take the squared norm `‖φ‖²` of the normalized, untwisted lift of `ν`
+to `U(2 z)` as a constant family, indexed by the primes `l` with an isomorphism `ℂ ≃ ℚ̄_l`. Then it has
+height (`New.HeightLe`) at most `denominatorBudget - ∑ τ, jetSize (κ τ)`. Here
 `denominatorBudget = f a log³ b / (m k)`, with `f` the number of infinite places `τ`, `b = D.b` the
 weight scale, `a = x b` for the length `x` of the prime sum and `k = r + 1 - m`; further
 `κ τ = D.weight τ`, and `jetSize i = log i! + i log (M / Ω)` is the size of a derivative of order

@@ -1,6 +1,6 @@
 ## grh-snapshot：一変数から多変数へ（定理 5）
 
-根 `New.Parameters.hasNormalForm_atRoot`（New.Derivatives.FormalGroup.ThetaProducts:443）。閉包：New の宣言 169（定理 113、行数の合計 1737）、Lib の宣言 878、New のモジュール：`Derivatives.FormalGroup.CMCurve`、`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.FrobeniusCongruence`、`Derivatives.FormalGroup.NormalForm`、`Derivatives.FormalGroup.Resolution`、`Derivatives.FormalGroup.ThetaProducts`、`Foundation.Fields.PrimeDecomposition`、`Reduction.Data.FieldsAndPlaces`。
+根 `New.Parameters.hasNormalForm_atRoot`（New.Derivatives.FormalGroup.ThetaProducts:443）。閉包：New の宣言 169（定理 113、行数の合計 1718）、Lib の宣言 878、New のモジュール：`Derivatives.FormalGroup.CMCurve`、`Derivatives.FormalGroup.Exponent`、`Derivatives.FormalGroup.FrobeniusCongruence`、`Derivatives.FormalGroup.NormalForm`、`Derivatives.FormalGroup.Resolution`、`Derivatives.FormalGroup.ThetaProducts`、`Foundation.Fields.PrimeDecomposition`、`Reduction.Data.FieldsAndPlaces`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。箱として扱い中に入らない宣言：`New.CMLattice.exponentAtRoot_spec`。）
 
@@ -272,43 +272,43 @@ flowchart TD
 | `cmCurve` | Derivatives.FormalGroup.CMCurve:21 | def | 4 | The curve `𝓔 = ℂ / Ω₀ 𝓞_K`: a chosen CM lattice that is a complex multiple of `𝓞_K`. |
 | `leastFlatDegree` | Derivatives.FormalGroup.Exponent:54 | def | 3 | The least positive degree `i₀ ≡ p + 1` mod `q_p - 1` at a non-split prime: `2` if `p = d`, and `p + 1` if `p` is inert. |
 | `congruenceTail` | Derivatives.FormalGroup.Exponent:61 | def | 4 | The tail of the residue-class part of a power series after removing its term at degree `i` and shifting down by `i + m`. |
-| `congruencePart_eq_smul_X_pow_add` | Derivatives.FormalGroup.Exponent:66 | thm | 23 | Let `G` be a series over the ring of integers `𝒪 = valRingCp p` of `ℂ_p`, read over `ℂ_p` by `seriesToCp`, and let `i < m`. |
-| `integralCoeffSeries` | Derivatives.FormalGroup.Exponent:96 | def | 5 | The coefficientwise integral series in `exists_seriesToCp_eq_and_C_dvd_sub`. |
-| `norm_piPrime_mul_pow_leastFlatDegree_div` | Derivatives.FormalGroup.Exponent:159 | thm | 20 | Let `d ≡ 7` mod `8` be a prime and `p` a prime with Legendre symbol `chiK d p = (p / d) ≠ 1`. |
-| `norm_piPrime_pow_div_le` | Derivatives.FormalGroup.Exponent:184 | thm | 17 | Let `d ≡ 7` mod `8` be a prime and `p` a prime that is non-split in `ℚ(√-d)`. |
-| `negLogThetaPart` | Derivatives.FormalGroup.Exponent:209 | def | 5 | The series `g^♭`: the part of `g = -log θ` (`C.negLogTheta`) in the degrees `≡ p + 1` mod `q_p - 1`, where `q_p = primeNorm d p` and `θ` is the theta function of `C`, a lattice with complex multiplication by the ring of integers of `ℚ(√-d)` |
-| `exponentSeries` | Derivatives.FormalGroup.Exponent:215 | def | 4 | The exponent `Ξ₁ = -g^♭(ϖ z) / c_ϖ`, where `g^♭ = C.negLogThetaPart` and `c_ϖ = ϖ ^ (p + 1) / p`. |
-| `expSubst_negLogThetaPart_sub_mem` | Derivatives.FormalGroup.Exponent:224 | thm | 26 | Let `g = -log θ` and let `g^♭` be its part in the degrees `≡ p + 1` mod `q_p - 1`. |
-| `integralThetaFactor` | Derivatives.FormalGroup.Exponent:257 | def | 5 | Integral factor in the rescaled theta series. |
-| `inParameter` | Derivatives.FormalGroup.Exponent:282 | def | 4 | The coefficients in the formal parameter, before splitting by congruence class. |
-| `classLeadingCoeff` | Derivatives.FormalGroup.Exponent:287 | def | 4 | Leading coefficient in the congruence class of `i`. |
-| `classRemainder` | Derivatives.FormalGroup.Exponent:292 | def | 4 | The rest of the congruence class after removing the leading power of the parameter. |
-| `classRemainder_spec` | Derivatives.FormalGroup.Exponent:297 | thm | 23 | Let `T = C.formalParam` be the formal parameter, the part in the degrees `≡ 1` mod `q_p - 1` of the Taylor series of `C.translatedY`, so that `C.integralSeriesRing = 𝒪[[T]]`. |
-| `exponentLeadingCoeff` | Derivatives.FormalGroup.Exponent:321 | def | 3 | The leading coefficient of the congruence-class component of the Frobenius quotient. |
-| `exponentFrobeniusTail` | Derivatives.FormalGroup.Exponent:325 | def | 3 | The tail of the same component, expressed in the formal parameter. |
-| `exponentFrobeniusTail_spec` | Derivatives.FormalGroup.Exponent:329 | thm | 38 | The Frobenius congruence for `g^♭ = C.negLogThetaPart`, the part of `g = -log θ` in the degrees `≡ p + 1` mod `q_p - 1`. |
-| `scaledExponentFrobeniusTail` | Derivatives.FormalGroup.Exponent:368 | def | 6 | Rescale the Frobenius tail and read its coefficients in the valuation ring. |
-| `scaledExponentFrobeniusTail_spec` | Derivatives.FormalGroup.Exponent:375 | thm | 39 | The Frobenius congruence for `f(z) = g^♭(ϖ z)`. |
-| `exponentCongruenceCoeff` | Derivatives.FormalGroup.Exponent:415 | def | 10 | The integral leading coefficient after normalization in the exponent's functional equation. |
-| `exponentCongruenceCoeff_spec` | Derivatives.FormalGroup.Exponent:426 | thm | 45 | The functional equation, modulo `π_p`, for the exponent `Ξ₁`. |
-| `norm_coeff_exponentSeries_sub_le_of_inert` | Derivatives.FormalGroup.Exponent:501 | thm | 18 | Let `p` be inert in `ℚ(√-d)`, that is, `chiK d p = (p / d) = -1`, so that `π_p = piPrimeInt d` is `p`, `q_p = primeNorm d p` is `p²` and `ρ_p = varpiValuation d p` is `1 / (p² - 1)`. |
-| `integralExponentOfInert` | Derivatives.FormalGroup.Exponent:520 | def | 7 | The exponent series read over the valuation ring at an inert prime. |
-| `norm_coeff_exponentSeries_sub_le_of_ramified` | Derivatives.FormalGroup.Exponent:538 | thm | 45 | Let `p = d`, so that `π_p = piPrimeInt d` is `√-d`, `q_p = primeNorm d p` is `p` and `ρ_p = varpiValuation d p` is `1 / (2 p - 2)`. |
-| `integralExponentOfRamified` | Derivatives.FormalGroup.Exponent:584 | def | 9 | The exponent series read over the valuation ring at the ramified prime. |
-| `reducePiPrime` | Derivatives.FormalGroup.Exponent:611 | def | 4 | The reduction map `𝒪 → 𝒪 / π_p`, where `𝒪 = valRingCp p` and `π_p = piPrimeInt d`. |
-| `integralHalfOfOddPrime` | Derivatives.FormalGroup.Exponent:820 | def | 6 | The inverse of two in the valuation ring at an odd prime. |
-| `integralExponentAtRoot` | Derivatives.FormalGroup.Exponent:834 | def | 11 | The integral exponent at a given scale root, computed in the ramified or inert case. |
-| `exponentCouplingCoefficient` | Derivatives.FormalGroup.Exponent:846 | def | 8 | The coefficients of the coupling terms in the reduction of the integral exponent. |
-| `exponentAtRoot_spec` | Derivatives.FormalGroup.Exponent:855 | thm | 46 | At the chosen scale root, theta factors into an integral series times the exponential of the integral exponent. |
+| `congruencePart_eq_smul_X_pow_add` | Derivatives.FormalGroup.Exponent:66 | thm | 22 | Let `G` be a series over the ring of integers `𝒪 = valRingCp p` of `ℂ_p`, read over `ℂ_p` by `seriesToCp`, and let `i < m`. |
+| `integralCoeffSeries` | Derivatives.FormalGroup.Exponent:95 | def | 5 | The coefficientwise integral series in `exists_seriesToCp_eq_and_C_dvd_sub`. |
+| `norm_piPrime_mul_pow_leastFlatDegree_div` | Derivatives.FormalGroup.Exponent:158 | thm | 20 | Let `d ≡ 7` mod `8` be a prime and `p` a prime with Legendre symbol `chiK d p = (p / d) ≠ 1`. |
+| `norm_piPrime_pow_div_le` | Derivatives.FormalGroup.Exponent:183 | thm | 17 | Let `d ≡ 7` mod `8` be a prime and `p` a prime that is non-split in `ℚ(√-d)`. |
+| `negLogThetaPart` | Derivatives.FormalGroup.Exponent:208 | def | 5 | The series `g^♭`: the part of `g = -log θ` (`C.negLogTheta`) in the degrees `≡ p + 1` mod `q_p - 1`, where `q_p = primeNorm d p` and `θ` is the theta function of `C`, a lattice with complex multiplication by the ring of integers of `ℚ(√-d)` |
+| `exponentSeries` | Derivatives.FormalGroup.Exponent:214 | def | 4 | The exponent `Ξ₁ = -g^♭(ϖ z) / c_ϖ`, where `g^♭ = C.negLogThetaPart` and `c_ϖ = ϖ ^ (p + 1) / p`. |
+| `expSubst_negLogThetaPart_sub_mem` | Derivatives.FormalGroup.Exponent:223 | thm | 26 | Let `g = -log θ` and let `g^♭` be its part in the degrees `≡ p + 1` mod `q_p - 1`. |
+| `integralThetaFactor` | Derivatives.FormalGroup.Exponent:256 | def | 4 | Integral factor in the rescaled theta series. |
+| `inParameter` | Derivatives.FormalGroup.Exponent:280 | def | 3 | The coefficients in the formal parameter, before splitting by congruence class. |
+| `classLeadingCoeff` | Derivatives.FormalGroup.Exponent:284 | def | 3 | Leading coefficient in the congruence class of `i`. |
+| `classRemainder` | Derivatives.FormalGroup.Exponent:288 | def | 3 | The rest of the congruence class after removing the leading power of the parameter. |
+| `classRemainder_spec` | Derivatives.FormalGroup.Exponent:292 | thm | 22 | Let `T = C.formalParam` be the formal parameter, the part in the degrees `≡ 1` mod `q_p - 1` of the Taylor series of `C.translatedY`, so that `C.integralSeriesRing = 𝒪[[T]]`. |
+| `exponentLeadingCoeff` | Derivatives.FormalGroup.Exponent:315 | def | 3 | The leading coefficient of the congruence-class component of the Frobenius quotient. |
+| `exponentFrobeniusTail` | Derivatives.FormalGroup.Exponent:319 | def | 3 | The tail of the same component, expressed in the formal parameter. |
+| `exponentFrobeniusTail_spec` | Derivatives.FormalGroup.Exponent:323 | thm | 38 | The Frobenius congruence for `g^♭ = C.negLogThetaPart`, the part of `g = -log θ` in the degrees `≡ p + 1` mod `q_p - 1`. |
+| `scaledExponentFrobeniusTail` | Derivatives.FormalGroup.Exponent:362 | def | 6 | Rescale the Frobenius tail and read its coefficients in the valuation ring. |
+| `scaledExponentFrobeniusTail_spec` | Derivatives.FormalGroup.Exponent:369 | thm | 39 | The Frobenius congruence for `f(z) = g^♭(ϖ z)`. |
+| `exponentCongruenceCoeff` | Derivatives.FormalGroup.Exponent:409 | def | 9 | The integral leading coefficient after normalization in the exponent's functional equation. |
+| `exponentCongruenceCoeff_spec` | Derivatives.FormalGroup.Exponent:419 | thm | 45 | The functional equation, modulo `π_p`, for the exponent `Ξ₁`. |
+| `norm_coeff_exponentSeries_sub_le_of_inert` | Derivatives.FormalGroup.Exponent:494 | thm | 18 | Let `p` be inert in `ℚ(√-d)`, that is, `chiK d p = (p / d) = -1`, so that `π_p = piPrimeInt d` is `p`, `q_p = primeNorm d p` is `p²` and `ρ_p = varpiValuation d p` is `1 / (p² - 1)`. |
+| `integralExponentOfInert` | Derivatives.FormalGroup.Exponent:513 | def | 6 | The exponent series read over the valuation ring at an inert prime. |
+| `norm_coeff_exponentSeries_sub_le_of_ramified` | Derivatives.FormalGroup.Exponent:530 | thm | 45 | Let `p = d`, so that `π_p = piPrimeInt d` is `√-d`, `q_p = primeNorm d p` is `p` and `ρ_p = varpiValuation d p` is `1 / (2 p - 2)`. |
+| `integralExponentOfRamified` | Derivatives.FormalGroup.Exponent:576 | def | 8 | The exponent series read over the valuation ring at the ramified prime. |
+| `reducePiPrime` | Derivatives.FormalGroup.Exponent:602 | def | 4 | The reduction map `𝒪 → 𝒪 / π_p`, where `𝒪 = valRingCp p` and `π_p = piPrimeInt d`. |
+| `integralHalfOfOddPrime` | Derivatives.FormalGroup.Exponent:811 | def | 6 | The inverse of two in the valuation ring at an odd prime. |
+| `integralExponentAtRoot` | Derivatives.FormalGroup.Exponent:825 | def | 10 | The integral exponent at a given scale root, computed in the ramified or inert case. |
+| `exponentCouplingCoefficient` | Derivatives.FormalGroup.Exponent:836 | def | 8 | The coefficients of the coupling terms in the reduction of the integral exponent. |
+| `exponentAtRoot_spec` | Derivatives.FormalGroup.Exponent:845 | thm | 45 | At the chosen scale root, theta factors into an integral series times the exponential of the integral exponent. |
 | `norm_piPrime_le_norm_natCast` | Derivatives.FormalGroup.FrobeniusCongruence:108 | thm | 20 | Let `d ≡ 7` modulo `8` and `p` be primes. |
-| `rescaledThetaPolynomial` | Derivatives.FormalGroup.FrobeniusCongruence:146 | def | 5 | The polynomial in the translated Weierstrass coordinate obtained by expanding the theta section rescaled by the prime element. |
-| `rescaledThetaPolynomial_spec` | Derivatives.FormalGroup.FrobeniusCongruence:152 | thm | 25 | At a non-split prime, the polynomial has degree less than half the prime norm and gives the rescaled theta series after multiplication by the original series to that power. |
-| `norm_piPrime_mul_coeff_negLogTheta_le_one` | Derivatives.FormalGroup.FrobeniusCongruence:178 | thm | 28 | Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. |
-| `norm_coeff_smul_negLogTheta_sub_rescale_le` | Derivatives.FormalGroup.FrobeniusCongruence:207 | thm | 23 | Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. |
-| `thetaFrobeniusRemainder` | Derivatives.FormalGroup.FrobeniusCongruence:231 | def | 5 | The correction term in the theta Frobenius congruence, obtained by subtracting one from the polynomial evaluation and dividing by the prime element. |
-| `thetaFrobeniusRemainder_spec` | Derivatives.FormalGroup.FrobeniusCongruence:237 | thm | 32 | At a non-split prime the correction term is integral and gives the Frobenius congruence. |
-| `negLogThetaFrobeniusQuotient` | Derivatives.FormalGroup.FrobeniusCongruence:270 | def | 5 | The difference of the negative logarithm and its rescaling, divided by the prime element. |
-| `negLogThetaFrobeniusQuotient_spec` | Derivatives.FormalGroup.FrobeniusCongruence:276 | thm | 20 | The logarithmic Frobenius quotient at a non-split prime is integral and recovers the difference by multiplication by the prime element. |
+| `rescaledThetaPolynomial` | Derivatives.FormalGroup.FrobeniusCongruence:146 | def | 4 | The polynomial in the translated Weierstrass coordinate obtained by expanding the theta section rescaled by the prime element. |
+| `rescaledThetaPolynomial_spec` | Derivatives.FormalGroup.FrobeniusCongruence:151 | thm | 25 | At a non-split prime, the polynomial has degree less than half the prime norm and gives the rescaled theta series after multiplication by the original series to that power. |
+| `norm_piPrime_mul_coeff_negLogTheta_le_one` | Derivatives.FormalGroup.FrobeniusCongruence:177 | thm | 28 | Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. |
+| `norm_coeff_smul_negLogTheta_sub_rescale_le` | Derivatives.FormalGroup.FrobeniusCongruence:206 | thm | 23 | Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. |
+| `thetaFrobeniusRemainder` | Derivatives.FormalGroup.FrobeniusCongruence:230 | def | 4 | The correction term in the theta Frobenius congruence, obtained by subtracting one from the polynomial evaluation and dividing by the prime element. |
+| `thetaFrobeniusRemainder_spec` | Derivatives.FormalGroup.FrobeniusCongruence:235 | thm | 32 | At a non-split prime the correction term is integral and gives the Frobenius congruence. |
+| `negLogThetaFrobeniusQuotient` | Derivatives.FormalGroup.FrobeniusCongruence:268 | def | 4 | The difference of the negative logarithm and its rescaling, divided by the prime element. |
+| `negLogThetaFrobeniusQuotient_spec` | Derivatives.FormalGroup.FrobeniusCongruence:273 | thm | 20 | The logarithmic Frobenius quotient at a non-split prime is integral and recovers the difference by multiplication by the prime element. |
 | `coupling` | Derivatives.FormalGroup.NormalForm:39 | def | 4 | The coupling `Γ_e = ∑ z_(τ,i) ^ p ^ e * z_(τ',i)`, summed over all `(τ, i) : Φ × c`, where `τ' = pr e τ` is the partner of `τ`. |
 | `couplingSum` | Derivatives.FormalGroup.NormalForm:44 | def | 5 | The series `Ξ = ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`, where `λ_{e j} = l e j` and `Γ_e` is the coupling for the partner rule `pr`. |
 | `HasNormalForm` | Derivatives.FormalGroup.NormalForm:50 | def | 8 | `F` has the normal form with the given numbers `ϖ` and `λ_{e j} = l e j`: `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral and `c_ϖ = ϖ ^ (p + 1) / p`. |
@@ -316,12 +316,12 @@ flowchart TD
 | `dagger` | Derivatives.FormalGroup.Resolution:54 | def | 4 | The coefficient at the coordinate `x = (w, c)` of the linear form `y† z = ∑ conj (Φ w (y c)) z (w, c)`, where `Φ w` is the embedding of the CM type at the infinite place `w` and the sum is over all pairs `(w, c)`. |
 | `IsResolution` | Derivatives.FormalGroup.Resolution:59 | def | 8 | The vectors `u j` of `Eⁿ`, taken `m j` times, are a resolution of the identity: `z = ∑ m j (u j† z) u j` for all complex vectors `z` indexed by the pairs `(w, c)`, written in coordinates. |
 | `IsIntegralAbove` | Derivatives.FormalGroup.Resolution:68 | def | 5 | The element `y` of the number field `E` is integral at all places above `p`. |
-| `finiteAdeleCoprimeDenominator` | Derivatives.FormalGroup.Resolution:76 | def | 6 | Remove the entire `p`-part of a common denominator of a finite family of finite adeles. |
-| `finiteAdeleCoprimeDenominator_spec` | Derivatives.FormalGroup.Resolution:83 | thm | 27 | The prime-to-`p` denominator clears a family that is integral above `p`. |
-| `IsIntegralAbove.coprimeDenominator` | Derivatives.FormalGroup.Resolution:111 | def | 4 | The prime-to-`p` denominator of a number field element. |
-| `daggerForms` | Derivatives.FormalGroup.Resolution:140 | def | 4 | The coefficients of the linear forms `u_j† z` of a family of vectors, read in `ℂ_p` by `ιₚ`. |
-| `IsResolution.sum_smul_linearSeries` | Derivatives.FormalGroup.Resolution:145 | thm | 16 | Let `∑ m_j u_j u_j† = 1` (`IsResolution u m`), where `u j` in `Eⁿ` is read as the complex vector with coordinates `Φ w (u j c)`, and fix `x = (w, c)`. |
-| `thetaProd` | Derivatives.FormalGroup.Resolution:162 | def | 9 | The product `∏ θ(μ_j z) ^ m j` of copies of the theta function `C.θ` along linear forms `μ_j`, as a power series with coefficients in `ℂ_p`. |
+| `finiteAdeleCoprimeDenominator` | Derivatives.FormalGroup.Resolution:76 | def | 5 | Remove the entire `p`-part of a common denominator of a finite family of finite adeles. |
+| `finiteAdeleCoprimeDenominator_spec` | Derivatives.FormalGroup.Resolution:82 | thm | 26 | The prime-to-`p` denominator clears a family that is integral above `p`. |
+| `IsIntegralAbove.coprimeDenominator` | Derivatives.FormalGroup.Resolution:109 | def | 3 | The prime-to-`p` denominator of a number field element. |
+| `daggerForms` | Derivatives.FormalGroup.Resolution:136 | def | 4 | The coefficients of the linear forms `u_j† z` of a family of vectors, read in `ℂ_p` by `ιₚ`. |
+| `IsResolution.sum_smul_linearSeries` | Derivatives.FormalGroup.Resolution:141 | thm | 16 | Let `∑ m_j u_j u_j† = 1` (`IsResolution u m`), where `u j` in `Eⁿ` is read as the complex vector with coordinates `Φ w (u j c)`, and fix `x = (w, c)`. |
+| `thetaProd` | Derivatives.FormalGroup.Resolution:158 | def | 9 | The product `∏ θ(μ_j z) ^ m j` of copies of the theta function `C.θ` along linear forms `μ_j`, as a power series with coefficients in `ℂ_p`. |
 | `coeff_subst_linearSeries` | Derivatives.FormalGroup.ThetaProducts:57 | thm | 17 | The coefficient of `z ^ D` in `g(∑ c_x z_x)` is `c ^ D g⁽ⁿ⁾(0) / D!` with `n = ｜D｜`, where `c ^ D = ∏ c_x ^ D_x`, `D! = ∏ D_x!` and `g⁽ⁿ⁾(0)` is `n!` times the `n`-th coefficient of `g`. |
 | `partner` | Derivatives.FormalGroup.ThetaProducts:107 | def | 7 | The partner `-p ^ e τ` of an infinite place `τ` of `E`. |
 | `norm_pow_succ_div_mul_piPrimeInt` | Derivatives.FormalGroup.ThetaProducts:115 | thm | 21 | Let `p` be non-split in `K = ℚ(√-d)` (`χ_K(p) ≠ 1`) and let `ϖ` have valuation `ρ_p = varpiValuation P.d p`, which is `1 / (p² - 1)` if `p` is inert and `1 / (2 p - 2)` if `p = d`. |
@@ -332,7 +332,7 @@ flowchart TD
 | `dvd_sum_subst_sub_couplingSum` | Derivatives.FormalGroup.ThetaProducts:302 | thm | 53 | Let `π ∣ p`, let `Ξ` be a series in one variable congruent to `∑ λ_{e j} (z ^ p ^ e * z) ^ p ^ j` modulo `π`, the sum over `e ∈ S` and `j` with `λ_{e j} = l e j`, and let `partner e` be a self-map of the set `Φ` of places, with `Γ_e = coupl |
 | `rescale_mem_range_of_mem_multiSeriesRing` | Derivatives.FormalGroup.ThetaProducts:381 | thm | 26 | Let `d ≡ 7 mod 8` be prime, `C` a lattice with complex multiplication by the integers of `ℚ(√-d)` and a point `t` of order two with `a₁² = 12 ℘(t)`, and `y` the Taylor series at `0`, read in `ℂ_p` by `ιₚ`, of `C.translatedY z = (℘'(z + t) - |
 | `rescale_thetaProd_eq_mul_expSubst` | Derivatives.FormalGroup.ThetaProducts:408 | thm | 30 | Let `C` be a lattice with complex multiplication by the integers of `ℚ(√-d)` and a point of order two, and `θ = taylorVia ιₚ C.θ` the Taylor series of its theta function, read in `ℂ_p` by the embedding `ιₚ` of `ℂ`. |
-| `hasNormalForm_atRoot` | Derivatives.FormalGroup.ThetaProducts:443 | thm | 45 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
+| `hasNormalForm_atRoot` | Derivatives.FormalGroup.ThetaProducts:443 | thm | 44 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
 | `zetaInt` | Foundation.Fields.PrimeDecomposition:87 | def | 3 | The chosen primitive `q₁`-th root of unity as an element of `𝓞 E`. |
 | `betaKInE` | Foundation.Fields.PrimeDecomposition:97 | def | 2 | The number `β_K = (1 + √-d) / 2` as an integer of `E`. |
 | `sqrtNegDInE` | Foundation.Fields.PrimeDecomposition:100 | def | 3 | The integer `√-d = 2 β_K - 1` of `K`, as an element of `𝓞 E`. |
@@ -367,19 +367,19 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 194。フォルダ
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
-| `norm_piPrime_lt_one` | Lib.CM.FormalGroup.PrimeNotation:315 | 6 |
+| `norm_piPrime_lt_one` | Lib.CM.FormalGroup.PrimeNotation:313 | 6 |
 | `Nat.Coprime.norm_natCast_eq_one` | Lib.General.Algebra.AdicCompletion:162 | 6 |
 | `constantCoeff_negLogTheta` | Lib.CM.Integrality.LogTheta:164 | 6 |
-| `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:347 | 4 |
+| `piPrimeInt_dvd_natCast` | Lib.CM.FormalGroup.PrimeNotation:345 | 4 |
 | `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:462 | 4 |
 | `isSeriesGenerator_translatedY` | Lib.CM.Integrality.IntegralParameter:256 | 4 |
-| `rescale_mem_range_seriesToCp` | Lib.CM.FormalGroup.FormalParameter:384 | 4 |
+| `rescale_mem_range_seriesToCp` | Lib.CM.FormalGroup.FormalParameter:377 | 4 |
 | `constantCoeff_linearSeries` | Lib.General.Algebra.IntegralPowerSeries:102 | 3 |
 | `expSubst_sum` | Lib.General.Algebra.IntegralPowerSeries:230 | 3 |
 | `map_I_mul_sqrt_sq` | Lib.General.NumberTheory.PadicLimitsValuation:170 | 3 |
 | `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:100 | 3 |
 | `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 3 |
 | `map_star_complex` | Lib.General.NumberTheory.NumberFieldEmbeddings:104 | 3 |
-| `scaledFormalSeries_spec` | Lib.CM.FormalGroup.FormalParameter:355 | 3 |
+| `scaledFormalSeries_spec` | Lib.CM.FormalGroup.FormalParameter:349 | 3 |
 | `summable_smul_pow_pow` | Lib.General.Algebra.SeriesCongruences:311 | 2 |
 

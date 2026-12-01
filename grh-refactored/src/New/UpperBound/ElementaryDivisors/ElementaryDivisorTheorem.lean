@@ -26,7 +26,7 @@ multiplied by the pairing `b`, `A` is the composite `M ⊆ M_all ⊆ M_edge → 
 (`New.FrobeniusCycle.IsEdgePairing.edgeHeckeOperator_regroup`), and the image of `Add` contains
 `p ^ (N c₀) 𝒩` (`New.FrobeniusCycle.IsEdgePairing.pairingMap_mul_nearInverse_one`). At each edge
 there are conditions modulo `w ^ c`, with the precision `c = T.congruencePrecision k`
-(`New.FrobeniusCycle.edgeConditionData`).
+(`New.FrobeniusCycle.edgeConditionData_spec`).
 
 1. The functions that satisfy the conditions have nearly the full image: `Add` has a near inverse
    `Inv` (`New.nearInverse`, `New.FrobeniusCycle.IsEdgeCondition.pow_dvd_mul_sub_smul_one`) whose
@@ -64,8 +64,7 @@ open Matrix IsLocalRing Function Module Finset Kronecker Pointwise Submodule
 is a direct summand of `O ^ K`, and let `A` be a matrix of the same shape as `Q`. There are an
 invertible matrix `U` and scalars `t j` such that the images of `Q` and `A` span the same module as
 the image of `Q` and the vectors `t j • U.col j`, and `R` kills the columns of `U` with
-`t j ≠ 0`.
-Rewritten from `New.exists_elementary_divisors_mod_summand`. -/
+`t j ≠ 0`. -/
 lemma exists_elementary_divisors_mod_summand {O E : Type*} [CommRing O] [IsDomain O]
     [ValuationRing O] [Fintype E] [DecidableEq E] {K : Type*} [Fintype K] [DecidableEq K]
     {Q : Matrix K E O} {R : Matrix E K O} (hR : R * Q = 1) (A : Matrix K E O)
@@ -162,8 +161,8 @@ lemma smul_top_le_of_le_sup_smul_top {a u w : O} {G : Submodule O (E → O)}
     (maximalIdeal_le_jacobson ⊥) (h_le.trans (sup_le_sup_left h_small G))
 
 open scoped Classical in
-/-- The additional image generators obtained from the nonzero Smith entries dividing the threshold.
-Rewritten from `New.exists_finset_card_le_smul_top_le_sup_span`. -/
+/-- The additional image generators obtained from the nonzero Smith entries dividing the
+threshold. -/
 noncomputable def smithSupplementGenerators {E K O : Type*} [Fintype K] [CommRing O]
     [DecidableEq K] (A : Matrix E K O) (U : GL K O) (t : K → O) (u : O) : Finset (E → O) :=
   (univ.filter fun j ↦ t j ∣ u ∧ t j ≠ 0).image fun j ↦ A *ᵥ U.val.col j
@@ -705,37 +704,36 @@ from a lattice. Then there are
   modulo `w ^ c`,
 * a space `S` over the residue field of `O` that contains the reductions of the `h` with
   `w ^ (c - 1) • h ∈ C`, such that `dim S` times the index in `GL_k(W)` of the parahoric subgroup
-  with blocks `r` and `k - r` is at most `1 + θ` times the number of monomials.
-Rewritten from `exists_isEdgeCondition` with separate indices, modules and matrix. -/
+  with blocks `r` and `k - r` is at most `1 + θ` times the number of monomials. -/
 noncomputable def edgeRightIndex {r : ℕ} {θ : ℝ} (h_large : T.IsLargeDegree k n r θ) :
     Fin k :=
   ⟨r, by have := h_large.block_pos; have := h_large.two_mul_block_le; lia⟩
 
-/-- edgeLeftIndex from `exists_isEdgeCondition`. -/
+/-- The last index `r - 1` of the left block. -/
 noncomputable def edgeLeftIndex {r : ℕ} {θ : ℝ} (h_large : T.IsLargeDegree k n r θ) :
     Fin k :=
   ⟨r - 1, by have := (T.edgeRightIndex h_large).isLt; dsimp [edgeRightIndex] at this; lia⟩
 
-/-- edgeIntegralConditions from `exists_isEdgeCondition`. -/
+/-- The integral defect conditions at `r - 1` and `r`, modulo `T.sqrtPrime ^ c`. -/
 noncomputable def edgeIntegralConditions {r : ℕ} {θ : ℝ} (h_large : T.IsLargeDegree k n r θ) :
     Submodule O (Exponents N k n → O) :=
   let c := T.congruencePrecision k
   T.defectConditions n (T.edgeLeftIndex h_large) (T.edgeRightIndex h_large) (span {T.sqrtPrime ^ c})
     (3 * defectThreshold k c)
 
-/-- edgeResidueConditions from `exists_isEdgeCondition`. -/
+/-- The defect conditions at `r - 1` and `r` over the residue field of `O`. -/
 noncomputable def edgeResidueConditions {r : ℕ} {θ : ℝ} (h_large : T.IsLargeDegree k n r θ) :
     Submodule (ResidueField O) (Exponents N k n → ResidueField O) :=
   (T.map (residue O)).defectConditions n (T.edgeLeftIndex h_large) (T.edgeRightIndex h_large) ⊥
     (3 * defectThreshold k (T.congruencePrecision k))
 
-/-- edgeAveragingMatrix from `exists_isEdgeCondition`. -/
+/-- The matrix of the defect average at `r - 1` and `r` with precision `T.congruencePrecision k`. -/
 noncomputable def edgeAveragingMatrix {r : ℕ} {θ : ℝ} (h_large : T.IsLargeDegree k n r θ) :
     Matrix (Exponents N k n) (Exponents N k n) O :=
   T.defectAverage (T.edgeLeftIndex h_large) (T.edgeRightIndex h_large) T.card_isEven_add_self
     (h_large.mul_degree_add_lt_P_pow T.card_isEven_add_self) (T.congruencePrecision k)
 
-/-- The edge condition from `exists_isEdgeCondition` for the explicit modules and average. -/
+/-- `IsEdgeCondition` holds for the integral and residue defect modules and the defect average. -/
 lemma edgeConditionData_spec (hp : ¬IsUnit (T.p : O)) {r : ℕ} {θ : ℝ}
     (h_large : T.IsLargeDegree k n r θ) {b b' : Exponents N k n → O} (hb : T.IsEdgePairing b b') :
     T.IsEdgeCondition r (T.congruencePrecision k) θ b (T.edgeIntegralConditions h_large)
@@ -934,8 +932,7 @@ pair of a point of `X` and a coset of the parahoric subgroup of `GL_k(W)` with b
 `k - r` is `(src e, (g e)⁻¹)` for some `e`. The functions on edges that depend only on the origin
 (`T.originFunctions`) are the image of a matrix `Q` with a left inverse, so its columns are a basis,
 and the inclusion `T.edgeRestriction` of the integral functions on origins is `Q * d`, where `det d`
-divides `w ^ l` and `l` is at most `c_div = T.divisorConstant k n r` times the rank.
-Rewritten from `New.FrobeniusCycle.IsLargeDegree.exists_basis_det_dvd`. -/
+divides `w ^ l` and `l` is at most `c_div = T.divisorConstant k n r` times the rank. -/
 lemma IsLargeDegree.exists_basis_det_dvd {r : ℕ} {θ : ℝ} (h_large : T.IsLargeDegree k n r θ)
     (hp : ¬IsUnit (T.p : O)) {X E : Type*} [Fintype X] [DecidableEq X] [Fintype E] [DecidableEq E]
     {src : E → X} {g : E → GL (Fin k) W}
@@ -1061,8 +1058,7 @@ characteristic zero and `T` a Frobenius cycle with `N` letters for `W` and `O`, 
 
 The matrix `pairingMap u b Q' * Q` pairs the columns of `Q` with those of `Q'`, by `u e` on `O ^ H`
 at the edge `e` and by `b` on forms. Then `p ^ (2 N c₀) O ^ (V × exponents)` lies in the span of its
-image and of at most `θ |V × exponents|` further vectors.
-Rewritten from `New.FrobeniusCycle.IsEdgeCondition.exists_finset_smul_top_le_range_sup_span`. -/
+image and of at most `θ |V × exponents|` further vectors. -/
 lemma IsEdgeCondition.exists_finset_smul_top_le_range_sup_span {N k n : ℕ} {W O : Type} [NeZero N]
     [CommRing W] [IsLocalRing W] [CommRing O] [IsDomain O] [ValuationRing O] [CharZero O]
     {T : FrobeniusCycle N W O} (hp : ¬IsUnit (T.p : O)) {r : ℕ} {θ : ℝ}
@@ -1119,8 +1115,7 @@ lemma IsEdgeCondition.exists_finset_smul_top_le_range_sup_span {N k n : ℕ} {W 
   -- `dim S` times the index is at most `1 + θ` times the number of monomials.
   linarith [mul_le_mul_of_nonneg_left hC.index_mul_finrank_le (Fintype.card V).cast_nonneg]
 
-/-- The integer exponent of the colength bound is the floor of the real bound.
-Rewritten from `New.FrobeniusCycle.exists_colengthDvd_range_pairingMap_mul_edgeRestriction`. -/
+/-- The integer exponent of the colength bound is the floor of the real bound. -/
 noncomputable def edgePairingColengthExponent (divisorBound θ : ℝ) (m sites monomials : ℕ) : ℕ :=
   ⌊(3 * divisorBound + θ * m) * (sites * monomials)⌋₊
 
@@ -1137,8 +1132,7 @@ weights `b` pair forms, with `b * b' = p ^ (N c₀)` for `c₀ = T.multinomialEx
 `u` assigns to each edge an invertible matrix on `O ^ H`. Let `A` be the restriction to edges,
 followed by the pairing with the functions restricted to the dual edges. Then the image of `A` plus
 `p ^ m O ^ (V × exponents)` has colength dividing `p ^ l` (`New.ColengthDvd`) with `l` at most
-`3 c_div + θ m` times `|V × exponents|`, where `c_div = T.divisorConstant k n r`.
-Rewritten using `edgeConditionData`. -/
+`3 c_div + θ m` times `|V × exponents|`, where `c_div = T.divisorConstant k n r`. -/
 lemma colengthDvd_range_pairingMap_mul_edgeRestriction {N k n : ℕ} {W O : Type} [NeZero N]
     [CommRing W] [IsLocalRing W] [CommRing O] [IsDomain O] [ValuationRing O] [CharZero O]
     (T : FrobeniusCycle N W O) (hp : ¬IsUnit (T.p : O)) {r : ℕ} {θ : ℝ}
@@ -1237,8 +1231,7 @@ and let `J` split the index set `I` into exponents and `H`. Let `p` be a non-uni
 `Y ∘ f = f ∘ A` for the edge Hecke operator `A` of the edges `𝓔` between the representatives `X`.
 Let `0 < r ≤ k / 2`, `0 < θ ≤ 1`, `q ≥ n ^ 4` and `n ≥ (N k log q / θ) ^ 5 P ^ (3 r)`. Then `Y`
 keeps the image `L` of `f`, and for every `m` the colength of `Y L + p ^ m L` in `L` divides `p ^ l`
-for some `l ≤ (3 c_div + θ m) |X| |I|`, with `c_div = T.divisorConstant k n r`.
-Rewritten using the two products defining the edge pairing weights. -/
+for some `l ≤ (3 c_div + θ m) |X| |I|`, with `c_div = T.divisorConstant k n r`. -/
 theorem elementary_divisors {N k n : ℕ} {W O : Type} [NeZero N] [CommRing W] [IsLocalRing W]
     [CommRing O] [IsDomain O] [ValuationRing O] [CharZero O] (T : FrobeniusCycle N W O)
     {X : Type*} [Fintype X] (hp : ¬IsUnit (T.p : O)) {r : ℕ} {θ : ℝ}

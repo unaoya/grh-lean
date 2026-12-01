@@ -721,7 +721,7 @@ private lemma New.exists_reindexGL_apply_eq_smul_of_finsum_ne_zero {F : Type*} [
     simp only [y, Finset.smul_sum, smul_smul, map_sum, map_smul]
     refine .symm (sum_equiv (.mulLeft ⟨intGL.map (residue 𝒪[F]) g, hg⟩⁻¹) _ _ fun p ↦ ?_)
     rw [h_act _ _ (p * g₀) (by simp [h_lift, mul_assoc])]
-    simp [inv_apply', evalGL_detChar, star_apply', Finset.prod_mul_distrib]
+    simp [inv_apply', evalGL_detChar, star_apply', Finset.prod_mul_distrib, -Hall.evalGL_apply]
 
 /-- Let `g` be a matrix of `GL (Fin N)` of the valuation ring whose entry `(i, j)` has valuation
 less than `1` whenever `c (e⁻¹ j) < c (e⁻¹ i)`. Then `g`, read as a matrix indexed by `n` and

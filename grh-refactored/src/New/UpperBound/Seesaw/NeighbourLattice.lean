@@ -652,17 +652,13 @@ lemma star_idem_mul_neighbour_add_translation (hπ : IsSplitSquarefree P (N : E)
     simp only [neighbourAxis, star_mul', Sum.elim_inl, Sum.elim_inr, Pi.zero_apply]
     grind
 
-/-- Let the prime `N` be split as `P` and its conjugate, let `π` be split squarefree for `N` at `P`,
-let `η = normNegOne` have norm `-1` and, for residues `y` modulo `N` at the places of `P`, let
-`residueOverN y` be the adele `y / N` at `P` and `0` elsewhere. Multiplication by the conjugate of
-`idem P` keeps only the places conjugate to `P`. If `t` is integral there, then `π̄⁻¹ t + η ȳ / N`
-is integral there for exactly one family of residues `y`, and otherwise for none.
-Rewritten using `residueTranslation`.
-Rewritten from `exists_class_star_idem_mul_mem_iff` as the residue of a twisted conjugate. -/
+/-- The residue class of the twisted conjugate `normNegOne * π⁻¹ * star t` at the places `P`.
+The class is computed by `residueTranslation`. -/
 noncomputable def starResidueClass [Fact N.Prime] (hP : IsSplitLevel P N) (π : (𝔸f E)ˣ) (t : 𝔸f E) : P → ZMod N :=
   hP.residueTranslation ((normNegOne (E := E) : 𝔸f E) * ↑π⁻¹ * star t)
 
-/-- The integrality criterion in `exists_class_star_idem_mul_mem_iff`. -/
+/-- `π̄⁻¹ t + normNegOne * ȳ / N` is integral at the conjugates of `P` exactly when `t` is
+integral there and `starResidueClass hP π t = y`. -/
 lemma starResidueClass_spec [Fact N.Prime] (hP : IsSplitLevel P N)
     (hπ : IsSplitSquarefree P (N : E) π) (t : 𝔸f E) :
     let y₀ := starResidueClass hP π t
@@ -708,13 +704,13 @@ lemma starResidueClass_spec [Fact N.Prime] (hP : IsSplitLevel P N)
 `kroneckerOne` lets the unitary `γ` act on each column. Let `η = normNegOne` have norm `-1`. For
 residues `y` modulo `N` at `P`, `n y = neighbourTranslation X X'' y` has row `η ȳ / N` at `e`, row
 `-ȳ / N` at `e''` and zero elsewhere. At the places conjugate to `P`, `γ x + n y` is integral for
-exactly one `y` if `x` is integral there, and for none otherwise.
-Rewritten from `exists_add_neighbourTranslation_mem_iff` by reading the last source entry in each column. -/
+exactly one `y` if `x` is integral there, and for none otherwise. -/
 noncomputable def neighbourResidues [Fact N.Prime] (hP : IsSplitLevel P N) (π : (𝔸f E)ˣ)
     (x : PairIndex X X'' × X' → 𝔸f E) : X' → P → ZMod N :=
   fun a ↦ starResidueClass hP π (x (lastSource, a))
 
-/-- The support identity in `exists_add_neighbourTranslation_mem_iff`. -/
+/-- The translated matrix is integral at the conjugates of `P` exactly when `x` is integral there
+and `neighbourResidues hP π x = y`. -/
 lemma neighbourResidues_spec [Fact N.Prime] (hP : IsSplitLevel P N)
     (hπ : IsSplitSquarefree P (N : E) π) (x : PairIndex X X'' × X' → 𝔸f E) :
     let y₀ := neighbourResidues hP π x
@@ -946,8 +942,7 @@ lemma idem_mul_neighbour_add_translation_mem {π : (𝔸f E)ˣ} [DecidableEq X] 
   exact add_mem (hz i) (mul_mem (mul_mem (sub_mem hπ.mem_integralAdeles (one_mem _))
     (add_mem (hz _) (mul_mem normNegOne_mem (hz _)))) (neighbourAxis_mem i.1))
 
-/-- Residue of a lattice vector, read after applying the inverse lattice unitary.
-Rewritten from `existsUnique_add_neighbourTranslation_mem`. -/
+/-- Residue of a lattice vector, read after applying the inverse lattice unitary. -/
 noncomputable def neighbourTranslationResidue {π : (𝔸f E)ˣ} {β : Ô E} {δ : 𝔸f E}
     {κ : PairIndex X X'' → 𝔸f E} [DecidableEq X] [DecidableEq X''] [Fact N.Prime]
     (hP : IsSplitLevel P N) (hπ : IsSplitSquarefree P (N : E) π) (hκ : IsScalingAtM N β δ κ)
@@ -958,7 +953,7 @@ noncomputable def neighbourTranslationResidue {π : (𝔸f E)ˣ} {β : Ô E} {δ
 `P` and a unit elsewhere, and let `κ` be row factors that are `1` above `N` (`IsScalingAtM`). Above
 `N` the translations `n y` represent `neighbourLattice` modulo its integral points: for each element
 `x` there is exactly one family `y` of residues modulo `N` at `P` such that `x + n y` is integral at
-`P` and its conjugate, the places above `N`. Rewritten from `existsUnique_add_neighbourTranslation_mem`. -/
+`P` and its conjugate, the places above `N`. -/
 lemma neighbourTranslationResidue_spec {π : (𝔸f E)ˣ} {β : Ô E} {δ : 𝔸f E}
     {κ : PairIndex X X'' → 𝔸f E} [DecidableEq X] [DecidableEq X''] [Fact N.Prime]
     (hP : IsSplitLevel P N) (hπ : IsSplitSquarefree P (N : E) π) (hκ : IsScalingAtM N β δ κ)
@@ -1021,8 +1016,7 @@ lemma neighbourCosetRep_mem_neighbourLattice {π : (𝔸f E)ˣ} {β : Ô E} {δ 
       neighbourCosetRep a ∈ neighbourLattice X' hπ hκ :=
   add_mem (neighbourTranslation_mem_neighbourLattice hP hπ hκ a.1) a.2.out.property.1
 
-/-- Subtracting the part above the level gives an element of the away lattice.
-Rewritten from `existsUnique_sub_neighbourCosetRep_mem`. -/
+/-- Subtracting the part above the level gives an element of the away lattice. -/
 lemma awayRemainder_mem {π : (𝔸f E)ˣ} {β : Ô E} {δ : 𝔸f E}
     {κ : PairIndex X X'' → 𝔸f E} [DecidableEq X] [DecidableEq X''] [Fact N.Prime]
     (hπ : IsSplitSquarefree P (N : E) π) (hκ : IsScalingAtM N β δ κ)
@@ -1034,8 +1028,7 @@ lemma awayRemainder_mem {π : (𝔸f E)ˣ} {β : Ô E} {δ : 𝔸f E}
     exact ⟨e • x, smul_mem_stdLattice (idem_mem_Ô _) hx, mulVec_smul ..⟩
   exact AddSubgroup.mem_inf.2 ⟨sub_mem hz h_above, sub_idem_smul_mem_vanishingAbove z⟩
 
-/-- The quotient class of the part of a lattice vector away from the level.
-Rewritten from `existsUnique_sub_neighbourCosetRep_mem`. -/
+/-- The quotient class of the part of a lattice vector away from the level. -/
 noncomputable def awayRemainderClass {π : (𝔸f E)ˣ} {β : Ô E} {δ : 𝔸f E}
     {κ : PairIndex X X'' → 𝔸f E} [DecidableEq X] [DecidableEq X''] [Fact N.Prime]
     (hπ : IsSplitSquarefree P (N : E) π) (hκ : IsScalingAtM N β δ κ)
@@ -1050,7 +1043,7 @@ each `z` in `neighbourLattice` differs by a matrix with integral entries (`stdLa
 `neighbourCosetRep (y, q)` for exactly one pair `(y, q)`. Here `y` is a family of residues modulo
 `N` at `P`, `q` is a class of lattice elements vanishing above `N` modulo integral ones, and
 `neighbourCosetRep (y, q)` is `neighbourTranslation X X'' y` plus the chosen representative of
-`q`. Rewritten from `existsUnique_sub_neighbourCosetRep_mem`. -/
+`q`. -/
 lemma neighbourCosetRep_spec {π : (𝔸f E)ˣ} {β : Ô E} {δ : 𝔸f E}
     {κ : PairIndex X X'' → 𝔸f E} [DecidableEq X] [DecidableEq X''] [Fact N.Prime]
     (hP : IsSplitLevel P N) (hπ : IsSplitSquarefree P (N : E) π) (hκ : IsScalingAtM N β δ κ)

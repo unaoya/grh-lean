@@ -139,7 +139,7 @@ every bounded automorphic function is then a form of type e. The forms of parame
 type e_λ = `New.typeKernel l s`, with l = 2λ. -/
 structure IsForm extends V.IsAutomorphic F where
   /-- `F` is bounded.
-  HANDOFF: use `IsForm.norm_le_formSupNorm` for the explicit bound. -/
+  The pointwise bound can be taken to be `formSupNorm F` by `IsForm.norm_le_formSupNorm`. -/
   bounded : ∃ C : ℝ, ∀ g : G E s, ‖F g‖ ≤ C
   /-- If `e` is integrable, right convolution with `e` over the real points fixes `F`. -/
   realConv_eq : Integrable e → realConv e F = F
@@ -379,11 +379,6 @@ theorem exists_mul_height_pow_le (hK : IsCompact K) (C : ℝ) :
 lemma IsRapid.norm_le_formSupNorm (hF : V.IsRapid F) (g : G E s) : ‖F g‖ ≤ formSupNorm F :=
   norm_le_formSupNorm_of_bounded (by simpa using hF 0) g
 
-/-- A rapidly decreasing function is bounded.
-HANDOFF: use `IsRapid.norm_le_formSupNorm` for the explicit bound. -/
-theorem IsRapid.bounded (hF : V.IsRapid F) : ∃ C : ℝ, ∀ g : G E s, ‖F g‖ ≤ C :=
-  ⟨_, hF.norm_le_formSupNorm⟩
-
 /-- The product of a function M of moderate growth (|M| ≤ C·ht^b for some C and b) and a function F
 of rapid decay (|F|·ht^B bounded for every B) has rapid decay. Here ht is the height of V. -/
 lemma IsRapid.mul (hF : V.IsRapid F) (hM : V.IsModerate M) : V.IsRapid (M * F) := by
@@ -418,7 +413,7 @@ theorem IsRapid.comp_mul_right (hF : V.IsRapid F) {x : G E s} :
 Γ\G. -/
 theorem IsRapid.integrable (hF : V.IsRapid F) (h_cont : Continuous F) :
     MeasureTheory.Integrable F V.quotMeasure :=
-  (IsBoundedMeasurable.of_continuous hF.bounded h_cont).memLp_top.integrable le_top
+  (IsBoundedMeasurable.of_continuous ⟨_, hF.norm_le_formSupNorm⟩ h_cont).memLp_top.integrable le_top
 
 /-- A linear combination aF + bF' of two functions of rapid decay (|F|·ht^B bounded for every B,
 with ht the height of V) has rapid decay. -/

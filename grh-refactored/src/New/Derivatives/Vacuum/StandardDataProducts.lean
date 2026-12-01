@@ -104,8 +104,7 @@ lemma Parameters.isResolution_resolutionVectors_zeta_pow (P : Parameters) (s : �
   simpa only [mul_one] using (P.isTightFrame_zeta_pow s (P.q₁ s)).repeat_vectors.isResolution
     (NeZero.ne (P.q₁ s)) one_ne_zero
 
-/-- Multiply the integral theta quotients after substituting the given linear forms.
-Rewritten from `New.CMLattice.exists_prod_twistedTranslate_eq_thetaProd_mul`. -/
+/-- Multiply the integral theta quotients after substituting the given linear forms. -/
 noncomputable def CMLattice.twistedTranslateThetaProdQuotient {d : ℕ} [PrimeSevenModEight d]
     (C : CMLattice d) {p : ℕ} [Fact p.Prime] [PadicPlace p] {I X : Type} [Fintype I] [Fintype X]
     (μ : I → X → ℂ_[p]) (δ : ℂ) (N : ℕ) (y : I → ℂ) : MvPowerSeries X ℂ_[p] :=
@@ -117,8 +116,7 @@ integers of `ℚ(√-d)`, and `δ ≠ 0` such an integer, of norm `N`. Write `T_
 translation `C.twistedTranslate 1 y`, whose degree `1` is that of the theta function `θ` of `C`. If
 `δ y_i` is a period of `C` for every `i`, the product of the `(T_{y_i} θ)(δ̄ z_i)` along linear
 forms `z_i = μ_i z` is `∏ θ(z_i) ^ N` times an integral series in the parameters at the `z_i`, an
-element of `C.multiSeriesRing μ`.
-Rewritten from `New.CMLattice.exists_prod_twistedTranslate_eq_thetaProd_mul`. -/
+element of `C.multiSeriesRing μ`. -/
 lemma CMLattice.twistedTranslateThetaProdQuotient_spec {d : ℕ} [PrimeSevenModEight d]
     (C : CMLattice d) {p : ℕ} [Fact p.Prime] [PadicPlace p] {I X : Type} [Fintype I] [Fintype X]
     (μ : I → X → ℂ_[p])
@@ -184,8 +182,7 @@ lemma finiteImage_resolutionVectors_mem [DecidableEq n] {I : Type} {w : I → P.
 variable [Fintype n]
 
 /-- A finite adelic vector that is integral above `p` becomes integral everywhere after
-multiplication by its prime-to-`p` denominator.
-Rewritten from `New.Parameters.exists_coprime_mul_mem_of_mem_integralAfter`. -/
+multiplication by its prime-to-`p` denominator. -/
 lemma coprimeDenominator_of_mem_integralAfter_spec {x : n → 𝔸f (P.E s)}
     (hx : x ∈ integralAfter (1 : 𝓞 P.K) fun u : FinPlace (P.E s) ↦ ↑p ∈ u.asIdeal) :
     let m := finiteAdeleCoprimeDenominator p x
@@ -194,8 +191,7 @@ lemma coprimeDenominator_of_mem_integralAfter_spec {x : n → 𝔸f (P.E s)}
 
 omit [Fact (Nat.Prime p)] in
 /-- Rational approximation preserves the translate of `F` and integrality after multiplication
-by `δ` above `p`.
-Rewritten from `New.Parameters.exists_rho_finiteImage_eq_and_coprime_mul_mem`. -/
+by `δ` above `p`. -/
 lemma exists_rho_finiteImage_eq_and_mem_integralAfter [DecidableEq n]
     {ε : n → ℤˣ} {V : Space (E P s) n ε} [V.IsStd] {F : 𝒮 V} (hF : F ∈ V.finitePart) {δ : 𝓞 P.K}
     {x : n → 𝔸f (P.E s)} (hx : x ∈ integralAfter δ fun u : FinPlace (P.E s) ↦ ↑p ∈ u.asIdeal) :
@@ -222,8 +218,7 @@ lemma exists_rho_finiteImage_eq_and_mem_integralAfter [DecidableEq n]
   simpa only [sub_add_cancel] using add_mem (integralAfter.stdLattice_le hγ) hx
 
 /-- With a rational translate supplied, its denominator is the prime-to-`p` denominator
-of the finite image after scaling by `δ`.
-Rewritten from `New.Parameters.exists_rho_finiteImage_eq_and_coprime_mul_mem`. -/
+of the finite image after scaling by `δ`. -/
 lemma rationalTranslationDenominator_spec {δ : 𝓞 P.K} {γ : n → P.E s}
     (hγ : finiteImage γ ∈ integralAfter δ fun u : FinPlace (P.E s) ↦ ↑p ∈ u.asIdeal) :
     let m := finiteAdeleCoprimeDenominator p
@@ -237,12 +232,12 @@ lemma rationalTranslationDenominator_spec {δ : 𝓞 P.K} {γ : n → P.E s}
 
 end RationalTranslates
 
-/-- Base length of the repeated frame. Rewritten from `exists_coprime_isTightFrame_sq`. -/
+/-- Base length of the repeated frame. -/
 noncomputable def squareFrameBase (P : Parameters) (s : ℕ) : Bool → ℕ
   | true => P.pairedOrbitLength s
   | false => P.q₁ s
 
-/-- One index for each copy of a base vector. Rewritten from `exists_coprime_isTightFrame_sq`. -/
+/-- One index for each copy of a base vector. -/
 abbrev squareFrameIndex (P : Parameters) (s : ℕ) : Bool → Type
   | true => Σ _ : P.pairedOrbitIndex s, Fin (P.pairedOrbitLength s * 1)
   | false => Σ _ : Fin (P.q₁ s), Fin (P.q₁ s * 1)
@@ -252,14 +247,13 @@ noncomputable instance (P : Parameters) (s : ℕ) (b : Bool) : Fintype (squareFr
   | true => inferInstanceAs (Fintype (Σ _ : P.pairedOrbitIndex s, Fin (P.pairedOrbitLength s * 1)))
   | false => inferInstanceAs (Fintype (Σ _ : Fin (P.q₁ s), Fin (P.q₁ s * 1)))
 
-/-- The repeated orbit or cyclotomic vector. Rewritten from `exists_coprime_isTightFrame_sq`. -/
+/-- The repeated orbit or cyclotomic vector. -/
 noncomputable def squareFrameVector (P : Parameters) (s : ℕ) :
     (b : Bool) → squareFrameIndex P s b → P.E s
   | true, x => P.pairedOrbitVector s x.1
   | false, x => P.ζ s ^ x.1.val
 
-/-- Repeating the prime-to-`p` frame gives the specified square length.
-Rewritten from `exists_coprime_isTightFrame_sq`. -/
+/-- Repeating the prime-to-`p` frame gives the specified square length. -/
 lemma squareFrameVector_spec (P : Parameters) (s p : ℕ) [Fact p.Prime] :
     let b := decide (p ∣ P.q₁ s)
     p.Coprime (squareFrameBase P s b) ∧ IsTightFrame (squareFrameVector P s b) 1
@@ -316,8 +310,7 @@ lemma intVacuum_eq_sum_smul_vacElem {V : Space (E P s) n ε} {Y : Type} [Fintype
 variable {V : Space (E P s) n ε} [V.IsStd] [PadicPlace p]
 
 /-- The integral phase of the finite Heisenberg operator on a translate.
-Extracted by evaluating the additive character on the quadratic correction.
-Rewritten to give the construction explicitly. -/
+Extracted by evaluating the additive character on the quadratic correction. -/
 noncomputable def heisenbergTranslationPhase (x y : n → 𝔸f (P.E s)) : embValRing (p := p) :=
   let z : 𝔸f (P.E s) :=
     stdLattice.traceOneAdele * stdLattice.half * star x ⬝ᵥ x + stdLattice.half * star y ⬝ᵥ x
@@ -327,8 +320,7 @@ omit [V.IsStd] in
 /-- Let `V` be a hermitian space over `E = P.E s` with signs `ε`, and `F` a vector of its Weil model
 `𝒮 V`. The operator `V.finHeisenbergOp x` takes the translate of `F` by `y` to a multiple of the
 translate of `F` by `x + y`, and the scalar lies in the valuation ring `embValRing` of the embedding
-`ιₚ` of `ℂ` in `ℂ_p`.
-Rewritten using the explicit construction. -/
+`ιₚ` of `ℂ` in `ℂ_p`. -/
 lemma finHeisenbergOp_rho_eq_smul (x y : n → 𝔸f (P.E s)) (F : 𝒮 V) :
     V.finHeisenbergOp x (V.ϱ (finVec y) F) =
       heisenbergTranslationPhase (p := p) x y • V.ϱ (finVec (x + y)) F := by
@@ -369,14 +361,12 @@ structure IsVacuumExpansion (b : ℕ) {I : Type} [Fintype I] (w : I → P.E s) (
         P.cmCurve.θ)).subst (linearSeries (c • dagger (resolutionVectors w b i)))
 
 /-- The weight of a Fourier point is the value of the integral vacuum divided by the index of
-the period lattice.
-Rewritten from `New.Parameters.exists_intVacuum_eq_sum_of_isThetaFunction`. -/
+the period lattice. -/
 noncomputable def vacuumExpansionWeight (V : Space (P.E s) n ε) (b : ℕ) (pt : n → P.E s) : ℂ :=
   (((b * b : ℕ) : ℂ) ^ card (InfinitePlace (P.E s) × n))⁻¹ * intVacuum V (finVec (finiteImage pt))
 
 open scoped Pointwise in
-/-- The vacuum expansion uses the same representative systems as the theta product.
-Rewritten from `New.Parameters.exists_intVacuum_eq_sum_of_isThetaFunction`. -/
+/-- The vacuum expansion uses the same representative systems as the theta product. -/
 lemma exists_intVacuum_eq_sum_of_fourierRepresentatives {b : ℕ} (hb : p.Coprime b) {F : 𝒮 V}
     (hF_value : V.θ F = 1)
     (hF_theta : IsThetaFunction ((b : P.E s) • idealLattice (P.E s) n) (entireTheta F))
@@ -561,8 +551,7 @@ combination of images of the integral vacuum under the finite Heisenberg operato
 forming a resolution of the identity (`IsResolution u m`), with each `finiteImage (u j)` integral at
 the places above `p`. For these, the Taylor series of the theta function of `f` at
 `δ̄ (areaScale / cmPeriod) z`, read in `ℂ_p` through `ιₚ`, is `(∏ θ(u_j† z) ^ m j) ^ N` times an
-integral series in the parameters of the curve at the forms `u_j† z`.
-Rewritten using `heisenbergTranslationPhase`, `finHeisenbergOp_rho_eq_smul`. -/
+integral series in the parameters of the curve at the forms `u_j† z`. -/
 lemma exists_jetSeries_map_eq_thetaProd_pow_mul {δ : 𝓞 P.K} {N : ℕ} (hδ_ne : δ ≠ 0)
     (hN : δ * conj (δ : ℂ) = N) {f : 𝒮 V} (hf : f ∈ standardData V δ) :
     ∃ (J : Type) (_ : Fintype J) (u : J → n → P.E s) (m : J → ℕ),

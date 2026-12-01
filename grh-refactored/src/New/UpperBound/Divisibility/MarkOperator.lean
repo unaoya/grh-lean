@@ -147,13 +147,12 @@ theorem three_mul_divisorConstant_le {P : Parameters} (D : Data P) {N ℓ : ℕ}
 (`chiK P.d p = -1`), let `o₀` be odd, let `τ` be an a-place and let `N` be the order of the `o₀`-th
 power of the place named by `-p`. Then some injective family `t` of places, indexed modulo `N`, goes
 from each member to the next by multiplication with the place named by `-p ^ o₀` and consists of
-exactly the a-places that induce the same prime as `τ` or its conjugate prime.
-Rewritten from `exists_orbit_of_mem_aPlaces` as powers of the Frobenius step. -/
+exactly the a-places that induce the same prime as `τ` or its conjugate prime. -/
 noncomputable def aPlaceOrbit {P : Parameters} (D : Data P) (p : ℕ) (τ : D.Φ)
     (i : ZMod (orderOf (D.placeOfInt (-p) ^ D.o₀ p))) : D.Φ :=
   (D.placeOfInt (-p) ^ D.o₀ p) ^ i.val * τ
 
-/-- Orbit properties from `exists_orbit_of_mem_aPlaces`. -/
+/-- The orbit `aPlaceOrbit p τ` is injective and enumerates the a-places over the conjugate pair. -/
 theorem aPlaceOrbit_spec {P : Parameters} {p : ℕ} (D : Data P) [Fact p.Prime]
     [PadicPlace p]
     (h_inert : chiK P.d p = -1) (ho₀_odd : Odd (D.o₀ p)) {τ : D.Φ} (hτ : τ ∈ D.aPlaces)
@@ -310,12 +309,11 @@ lemma IsExceptional.card_residueField (h_served : D.IsExceptional p)
       q_eq_pow_lcm_of_inert hpl h_served.chiK_eq_neg_one
     _ = p ^ orderOf (D.placeOfInt (-p)) := by rw [Nat.lcm_eq_left h_even]
 
-/-- Square of the positive real root embedded in the complex numbers.
-Rewritten from `IsMarked.exists_frobeniusCycle`. -/
+/-- Square of the positive real root embedded in the complex numbers. -/
 lemma complexSqrtPrime_sq (p : ℕ) : ((Real.sqrt p : ℂ) ^ 2) = p := by
   exact_mod_cast Real.sq_sqrt (Nat.cast_nonneg p : 0 ≤ (p : ℝ))
 
-/-- The integral square root used in the Frobenius cycle. Rewritten from `IsMarked.exists_frobeniusCycle`. -/
+/-- The integral square root used in the Frobenius cycle. -/
 noncomputable def integralSqrtPrime (p : ℕ) [Fact p.Prime] [PadicPlace p] : embValRing :=
   ⟨(Real.sqrt p : ℂ), by
     have h := natCast_mem embValRing p
@@ -330,7 +328,7 @@ named by `-p ^ o₀` times `t i`. Then the maps `New.Data.letterEmbedding (t i)`
 ring of `l` to the ring `embValRing` of `p`-integral complex numbers form a Frobenius cycle for the
 prime `p` and the exponent `o₀`: each is congruent modulo `p` to the `p ^ o₀`-th power of the one
 before, and a letter `i` is flagged as even (`isEven`) exactly if `t i` induces `l`, so parities
-alternate. Rewritten from `IsMarked.exists_frobeniusCycle`. -/
+alternate. -/
 noncomputable def IsMarked.markedFrobeniusCycle {P : Parameters} {D : Data P} {p : ℕ} [Fact p.Prime]
     [PadicPlace p] {l : FinPlace D.E} {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) (hl : l ∈ Λ)
     {N : ℕ} (h_order : orderOf (D.placeOfInt (-p)) = D.o₀ p * N) {t : ZMod N → D.Φ}
@@ -356,7 +354,7 @@ noncomputable def IsMarked.markedFrobeniusCycle {P : Parameters} {D : Data P} {p
     rw [hΛ.isExceptional.card_residueField (hΛ.natCast_mem_asIdeal hl), h_order, pow_mul]
 
 open scoped Classical in
-/-- Values of the marked cycle fields. Rewritten from `IsMarked.exists_frobeniusCycle`. -/
+/-- Values of the marked cycle fields. -/
 theorem IsMarked.markedFrobeniusCycle_spec {P : Parameters} {D : Data P} {p : ℕ} [Fact p.Prime]
     [PadicPlace p] {l : FinPlace D.E} {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) (hl : l ∈ Λ)
     {N : ℕ} (h_order : orderOf (D.placeOfInt (-p)) = D.o₀ p * N) {t : ZMod N → D.Φ}

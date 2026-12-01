@@ -93,7 +93,8 @@ variable (p) in
 /-- Weak approximation above `p`: for finite adelic points `g`, `d` there is a rational point `γ` of
 the definite space `V` (by default the standard one), embedded by `V.embFin`, such that `γ g` and
 `d (γ g) d⁻¹` are integral at all primes above `p`.
-HANDOFF: use `weylGauge_le_one_of_translated_integralAbove` when a translate is supplied. -/
+For an integral translate above `p`, `weylGauge_le_one_of_translated_integralAbove` controls the
+gauge. -/
 lemma exists_mul_mem_integralAbove (V : Space E n 1 := stdSpace E n) :
     ∃ γ : U V.J,
       V.embFin γ * g ∈ integralAbove n p ∧
@@ -258,7 +259,7 @@ lemma translateStdClasses_spec (r : StdClasses K → Gf E n)
 
 /-- The classes at level `K` have a system of representatives `r` whose members are all integral
 at the primes above `p`.
-HANDOFF: use `translateStdClasses` with supplied representatives and rational translations. -/
+The map `translateStdClasses` transports supplied representatives by rational points. -/
 lemma exists_reps_integralAbove (p : ℕ) [Fact p.Prime] :
     ∃ r : StdClasses K → Gf E n,
       (∀ c : StdClasses K, DoubleCoset.mk (stdSpace E n).Γf K (r c) = c) ∧

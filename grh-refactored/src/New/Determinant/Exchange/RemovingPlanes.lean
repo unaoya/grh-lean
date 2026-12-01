@@ -18,7 +18,7 @@ any number of planes there is a space with an adapted splitting over a given spa
   splittings, to the cone integral of the real vector, if `rk W` is even and `rk V ≥ rk W / 2`;
   `removePlaneVector` uses the dual cone in the case `rk V < rk W / 2`, on the other side of
   Poisson's formula.
-* `New.Exchange.exists_rowColExchangeIdentity_removing_planes`: the identity descends along the
+* `New.Exchange.exists_standardExchangeAt_removePlanes`: the identity descends along the
   planes of an adapted splitting, if `rk W` is even and `V'` has as many more negative signs than
   `V` as planes.
 
@@ -609,7 +609,7 @@ plane `H` that is adapted, let `V'` have one negative sign more than `V`, and le
 `rk U + rk V' = rk W'`. The identity for `(W', V', U)` at `x`, `y` gives the identity for
 `(W, V, U)`, with the same `ℓ`, at some `x₀` and the zero term of `y`, its value at `0` in the mixed
 model of `A`. -/
-lemma exists_rowColExchangeIdentity_removing_plane (U : Space E b u) (V' : Space E r' t')
+lemma exists_standardExchangeAt_removePlane (U : Space E b u) (V' : Space E r' t')
     (A : W'.Splitting W Unit) [IsBaseAdapted A] {μ : NumberField.InfinitePlace E → ℤ}
     {ℓ : SplitTameChar E μ → ℝ} {denominator : ℝ} (V : Space E r t) (σ : b ⊕ r ≃ n) {σ' : b ⊕ r' ≃ n'}
     (h_negCount : negCount t' = 1 + negCount t) (hn_even : 2 ∣ card n) {x : PairFock E s' t'}
@@ -649,7 +649,7 @@ bijections `σ`, `σ'`, which order the rows of the data, say that `rk U + rk V 
 `rk U + rk V' = rk W'`. The identity for `(W', V', U)` at `x`, `y` gives the identity for
 `(W, V, U)`, with the same `ℓ`, at some `x₀` and the zero term `realSlice A U 0 y` of `y`, its value
 at `0` in the mixed model of `A`. -/
-lemma exists_rowColExchangeIdentity_removing_planes (U : Space E b u) (V' : Space E r' t')
+lemma exists_standardExchangeAt_removePlanes (U : Space E b u) (V' : Space E r' t')
     (A : W'.Splitting W p) [IsBaseAdapted A] [Nonempty p] {μ : NumberField.InfinitePlace E → ℤ}
     {ℓ : SplitTameChar E μ → ℝ} {denominator : ℝ} (V : Space E r t) (σ : b ⊕ r ≃ n) {σ' : b ⊕ r' ≃ n'}
     (h_negCount : negCount t' = card p + negCount t) (hn_even : 2 ∣ card n) {x : PairFock E s' t'}
@@ -672,7 +672,7 @@ lemma exists_rowColExchangeIdentity_removing_planes (U : Space E b u) (V' : Spac
     have ⟨hB, hBA⟩ := singlePlaneSplitting_spec A e
     let _ : IsBaseAdapted B := hB
     rw [realSlice_zero_congr U A hBA]
-    exact exists_rowColExchangeIdentity_removing_plane U V' B V σ (by simp [h_negCount, hd]) hn_even
+    exact exists_standardExchangeAt_removePlane U V' B V σ (by simp [h_negCount, hd]) hn_even
       hx hy h_rel
   · -- `B` removes `d + 1` planes, down to `W` plus one plane; `removePlanes` removes the last one.
     let e : Fin (d + 1) ⊕ Fin 1 ≃ p := finSumFinEquiv.trans (equivFinOfCardEq hd).symm

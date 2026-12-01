@@ -298,8 +298,7 @@ lemma FrobeniusCycle.polyAction_powerPacking (T : FrobeniusCycle N W K) {n m j :
   simp only [powerPacking_apply, map_sum, map_mul, h_comm, polyAction_polyOfCoeffs,
     expand_polyOfCoeffs (m := m) (G := T.letterRep n g *ᵥ _), Finset.sum_mul]
 
-/-- Encode the residue table and the exponent table in letter and row order.
-Rewritten from `FrobeniusCycle.exists_eq_add_of_coeff_polyAction_powerPacking`. -/
+/-- Encode the residue table and the exponent table in letter and row order. -/
 def packingKey {n m : ℕ} (p : (Fin k × ZMod N → Fin m) × Exponents N k n) :
     List (List (List ℕ)) :=
   List.ofFn fun i : Fin N ↦ List.ofFn fun b : Fin k ↦
@@ -321,8 +320,7 @@ lemma packingKey_injective {n m : ℕ} :
     exact (List.cons.inj (List.cons.inj (h' i b)).2).1
 
 open scoped Classical in
-/-- Pairs that contribute to the coefficient of the packed translate.
-Rewritten from `FrobeniusCycle.exists_eq_add_of_coeff_polyAction_powerPacking`. -/
+/-- Pairs that contribute to the coefficient of the packed translate. -/
 noncomputable def FrobeniusCycle.packingTerms (T : FrobeniusCycle N W K) {n m : ℕ} (a : Fin k)
     (g : GL (Fin k) W) (F : (Fin k × ZMod N → Fin m) → Exponents N k n → K)
     (α : Fin k × ZMod N →₀ ℕ) : Finset ((Fin k × ZMod N → Fin m) × Exponents N k n) :=
@@ -342,8 +340,7 @@ lemma FrobeniusCycle.packingTerms_nonempty (T : FrobeniusCycle N W K)
     by_contra fun hn ↦ h ⟨(u, δ), mem_filter.2 ⟨mem_univ _, hn⟩⟩
   simp [T.polyAction_powerPacking hm, hz] at hα
 
-/-- The first contributing table and exponent, ordered by their common coordinate encoding.
-Rewritten from `FrobeniusCycle.exists_eq_add_of_coeff_polyAction_powerPacking`. -/
+/-- The first contributing table and exponent, ordered by their common coordinate encoding. -/
 noncomputable def FrobeniusCycle.firstPackingTerm (T : FrobeniusCycle N W K) {n m : ℕ}
     {a : Fin k} {g : GL (Fin k) W} {F : (Fin k × ZMod N → Fin m) → Exponents N k n → K}
     {α : Fin k × ZMod N →₀ ℕ} (h : (T.packingTerms a g F α).Nonempty) :
@@ -351,13 +348,11 @@ noncomputable def FrobeniusCycle.firstPackingTerm (T : FrobeniusCycle N W K) {n 
   letI := LinearOrder.lift' packingKey (packingKey_injective (N := N) (k := k) (m := m) (n := n))
   (T.packingTerms a g F α).min' h
 
-/-- Residual exponent after removing the packed multiple.
-Rewritten from `FrobeniusCycle.exists_eq_add_of_coeff_polyAction_powerPacking`. -/
+/-- Residual exponent after removing the packed multiple. -/
 noncomputable def packingRemainder {n : ℕ} (m : ℕ) (δ : Exponents N k n) (α : Fin k × ZMod N →₀ ℕ) :
     Fin k × ZMod N →₀ ℕ := α - m • exponentOf δ
 
-/-- Support and degree of the first contributing term in a packed translate.
-Rewritten from `FrobeniusCycle.exists_eq_add_of_coeff_polyAction_powerPacking`. -/
+/-- Support and degree of the first contributing term in a packed translate. -/
 lemma FrobeniusCycle.firstPackingTerm_spec (T : FrobeniusCycle N W K)
     {n m : ℕ} {a : Fin k} {g : GL (Fin k) W} {α : Fin k × ZMod N →₀ ℕ}
     {F : (Fin k × ZMod N → Fin m) → Exponents N k n → K} (h : (T.packingTerms a g F α).Nonempty) :
@@ -524,8 +519,7 @@ lemma FrobeniusCycle.coeff_polyAction_of_mem_parahoric (T : FrobeniusCycle N W K
 def FrobeniusCycle.defectOrderWeight (T : FrobeniusCycle N W K) (y : Fin k × ZMod N) : ℝ :=
   if T.isEven y.2 then y.1 else -y.1
 
-/-- The minimum height among the monomials in a finite orbit support.
-Rewritten from `New.FrobeniusCycle.exists_coeff_ne_zero_weight_defectWeight_nonpos`. -/
+/-- The minimum height among the monomials in a finite orbit support. -/
 noncomputable def FrobeniusCycle.minimumDefectMonomialHeight (T : FrobeniusCycle N W K)
     (S : Finset (Fin k × ZMod N →₀ ℕ)) (hS : S.Nonempty) : ℝ :=
   S.inf' hS (weight T.defectOrderWeight)
@@ -617,8 +611,7 @@ lemma FrobeniusCycle.defectWeight_dotProduct_permStep (T : FrobeniusCycle N W K)
 
 /-- There is an integral vector `σ ≥ 0` of degree `∑ b, σ (b, s)` at most `P ^ (2 (a + 1)) - 1` in
 each letter `s` that lies in `T.defectCone a (-1)`: its defect, at every letter, is at most `-1`
-along `(a, a + 1)` and at most `0` along the other simple roots `(b, b + 1)`.
-Rewritten from `FrobeniusCycle.exists_mem_defectCone_sum_le` to give the value explicitly. -/
+along `(a, a + 1)` and at most `0` along the other simple roots `(b, b + 1)`. -/
 noncomputable def FrobeniusCycle.defectShiftInteger (T : FrobeniusCycle N W K) (a : Fin k) (x : Fin k × ZMod N) : ℤ :=
   if T.isEven x.2 ∧ x.1 ≤ a then (T.P ^ 2 - 1) * (T.P ^ 2) ^ (a.val - x.1) else 0
 
@@ -629,7 +622,9 @@ noncomputable def FrobeniusCycle.defectConeShift (T : FrobeniusCycle N W K) (a :
   let ν (x : Fin k × ZMod N) : ℝ := (if T.isEven x.2 then 1 else T.P : ℝ) * μ x.1
   permStep T.isEven T.P 1 ν
 
-/-- Specification of the expression from `FrobeniusCycle.exists_mem_defectCone_sum_le`. -/
+/-- The shift `σ = T.defectConeShift a` is nonnegative and integral and lies in
+`T.defectCone a (-1)`.
+Its sum at each letter is at most `T.P ^ (2 * (a.val + 1)) - 1`. -/
 lemma FrobeniusCycle.defectConeShift_spec (T : FrobeniusCycle N W K) (a : Fin k) :
     let σ := T.defectConeShift a
     σ ∈ T.defectCone a (-1) ∧
@@ -857,12 +852,12 @@ defect above `3 t` along `(a, a')` at some letter. There are degrees `D s` in
 lower Iwahori subgroup `parahoric W Fin.val` of matrices that are lower triangular modulo the
 maximal ideal, times the volume of the cone `T.defectCone a 0` of Pieri's inequalities (defect at
 most `0` along all simple roots `(b, b + 1)` at all letters) cut by the slab of vectors `β ≥ 0` with
-degrees in `[D s - 1, D s]`.
-Rewritten from `FrobeniusCycle.exists_finrank_defectConditions_le_volume` to give the value explicitly. -/
+degrees in `[D s - 1, D s]`. -/
 noncomputable def FrobeniusCycle.defectSlabDegrees (T : FrobeniusCycle N W K) (a : Fin k) (n t : ℕ) (s : ZMod N) : ℝ :=
   n + k + 1 + ∑ b : Fin k, ((4 * t : ℝ) • T.defectConeShift a) (b, s)
 
-/-- Specification of the expression from `FrobeniusCycle.exists_finrank_defectConditions_le_volume`. -/
+/-- The dimension of the residue defect conditions is bounded by the parahoric index times
+the volume of `T.defectCone a 0 ∩ degreeSlab k (T.defectSlabDegrees a n t)`. -/
 lemma FrobeniusCycle.defectSlabDegrees_spec (T : FrobeniusCycle N W K)
     [CharP K T.p] {a a' : Fin k} (ha : a.val + 1 = a') (n : ℕ) {t : ℕ} (ht : 2 * (k + 1) ≤ t) :
     let D := T.defectSlabDegrees a n t
@@ -1055,8 +1050,7 @@ letter whose translates by `L` have coefficient in the ideal `⊥`, that is `0`,
 defect above `3 t` along `(a, a')` at some letter. Let `θ ≤ 1`, and let `n > 0` satisfy
 `8 N k t P ^ (2 a') ≤ θ n`. Then the index in `GL_k(W)` of the parahoric subgroup of these blocks
 (upper right block in the maximal ideal) times `dim S` is at most `1 + θ` times the number of
-`N`-tuples of monomials of degree `n` in `k` variables.
-Rewritten using `defectSlabDegrees`. -/
+`N`-tuples of monomials of degree `n` in `k` variables. -/
 lemma FrobeniusCycle.index_mul_finrank_defectConditions_le (T : FrobeniusCycle N W K) {a a' : Fin k}
     [CharP K T.p] (ha : a.val + 1 = a') {n t : ℕ} {θ : ℝ} (hn : 0 < n) (ht : 2 * (k + 1) ≤ t)
     (hθ : θ ≤ 1) (h_large : 8 * N * k * t * T.P ^ (2 * a'.val) ≤ θ * n) :

@@ -23,7 +23,7 @@ The heads of these files give an overview of a theory: `Lib/ClassField/Global/Ar
 **The data**
 
 - `New/Reduction/Data/FieldsAndPlaces` (283): The parameters q₀ and d, the field E = K(ζ), its infinite places and its roots of unity
-- `New/Reduction/Data/AdmissibleData` (165): Admissible data
+- `New/Reduction/Data/AdmissibleData` (168): Admissible data
 - `New/Reduction/Data/Magnitudes` (351): Logarithmic bounds for the sizes of the data
 - `New/Reduction/Data/Existence` (958): Admissible data exist at every large x
 
@@ -100,7 +100,7 @@ These files were moved here from `New/Derivatives` and `New/UpperBound/Objects` 
 - `New/Derivatives/Sharpness/Couplings` (446): Least valuations along couplings
 - `New/Derivatives/Sharpness/NearPairs` (277): Near pairs of `b`-places and the losses in the sharpness bound
 - `New/Derivatives/Sharpness/Cases` (449): The valuation bound `v(l!) + val₁₂(l) ≤ S_p + 2 ∑ v(B_τ)` for every prime
-- `New/Derivatives/Sharpness/BoundAttained` (357): Sharpness of the valuation bound
+- `New/Derivatives/Sharpness/BoundAttained` (345): Sharpness of the valuation bound
 
 ### Upper bound: a composite lift
 
@@ -120,7 +120,7 @@ These files were moved here from `New/Derivatives` and `New/UpperBound/Objects` 
 - `New/UpperBound/Objects/Weights` (2): Weights along the upper-bound lift chain
 - `New/UpperBound/Objects/LiftChains` (2): Chains of theta lifts
 - `New/UpperBound/Objects/Parameters` (2): Parameters for the upper bound
-- `New/UpperBound/Objects/AdmissibleCombinations` (587): Graded lattices, integrality away from q and admissible combinations of translates
+- `New/UpperBound/Objects/AdmissibleCombinations` (581): Graded lattices, integrality away from q and admissible combinations of translates
 - `New/UpperBound/Objects/Columns` (593): Levels of the chain, chain data, and the composite lift
 - `New/UpperBound/Objects/Rows` (601): Spaces Y_j and W_j, the forms on them, and the target parameter
 - `New/UpperBound/Objects/RowChain` (301): The chain of theta lifts ι_μ along the spaces Y_j: level, character and 𝖦-equivariance
@@ -522,11 +522,11 @@ These files were moved here from `New/Derivatives` and `New/UpperBound/Objects` 
 
 **AutomorphicForms**: Automorphic, cuspidal and algebraic forms
 
-- `Lib/Adelic/AutomorphicForms/Basic` (269): Automorphic forms on adelic unitary groups, the Petersson product and rapid decay
+- `Lib/Adelic/AutomorphicForms/Basic` (267): Automorphic forms on adelic unitary groups, the Petersson product and rapid decay
 - `Lib/Adelic/AutomorphicForms/RealConvolution` (370): Convolution over real points, cusp kernels, the Petersson product and Poincaré series
 - `Lib/Adelic/AutomorphicForms/UnipotentRadical` (304): The mean along a unipotent radical vanishes; reduction in the radical
 - `Lib/Adelic/AutomorphicForms/Cuspidality` (623): Cuspidality bounds, unipotent reduction, rapid decay and finite dimension of forms
-- `Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms` (304): Algebraic forms on definite unitary groups, their pairing and Harish-Chandra parameters
+- `Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms` (295): Algebraic forms on definite unitary groups, their pairing and Harish-Chandra parameters
 - `Lib/Adelic/AutomorphicForms/AutomorphicAsAlgebraic` (250): Automorphic forms on standard definite spaces as algebraic forms
 - `Lib/Adelic/AutomorphicForms/HeckePolynomials` (18): Hecke polynomials of spherical functions on the adelic unitary group
 - `Lib/Adelic/AutomorphicForms/HeckeEigenforms` (268): Algebraic modular forms: delta forms, unitary translation and spanning by Hecke eigenforms
@@ -539,7 +539,7 @@ These files were moved here from `New/Derivatives` and `New/UpperBound/Objects` 
 
 - `Lib/Adelic/Hecke/Basic` (221): Level spaces, Hecke operators, stabilisers and class sums
 - `Lib/Adelic/Hecke/ClassSums` (484): Class sums as integrals over Γ\G, orbit unfolding and means over compact subgroups
-- `Lib/Adelic/Hecke/WeightsAndPolynomials` (51): Weights at infinite places and Hecke polynomials
+- `Lib/Adelic/Hecke/WeightsAndPolynomials` (59): Weights at infinite places and Hecke polynomials
 - `Lib/Adelic/Hecke/SpanProducts` (17): Support of products in a group algebra
 - `Lib/Adelic/Hecke/HeckePolynomialCoefficients` (23): Hecke polynomial coefficients and jumps of weights at complex embeddings
 - `Lib/Adelic/Hecke/IntegralLatticeFunctions` (97): Hecke functions of the integral linear group
@@ -548,18 +548,18 @@ These files were moved here from `New/Derivatives` and `New/UpperBound/Objects` 
 **QuotientMeasure**: Measures on quotients and unfolding
 
 - `Lib/Adelic/QuotientMeasure/Basic` (520): Quotient measures via cutoffs: unfolding, covolume, unimodularity, periodic means
-- `Lib/Adelic/QuotientMeasure/IwasawaUnfolding` (522): Unfolding over orbits and integration in Iwasawa coordinates
+- `Lib/Adelic/QuotientMeasure/IwasawaUnfolding` (501): Unfolding over orbits and integration in Iwasawa coordinates
 - `Lib/Adelic/QuotientMeasure/MovingTheQuotient` (60): Moving a quotient from one variable to another
 - `Lib/Adelic/QuotientMeasure/UnfoldingInStages` (304): Pushing forward quotient measures, unfolding in stages and vanishing criteria
 - `Lib/Adelic/QuotientMeasure/PeriodicFourier` (131): Fourier inversion on compact quotients
 
 **Reduction**: Reduction theory for adelic unitary groups
 
-- `Lib/Adelic/Reduction/FirstMinimumShortBases` (649): Transference, first minima and short bases of lattices of hermitian spaces
+- `Lib/Adelic/Reduction/FirstMinimumShortBases` (644): Transference, first minima and short bases of lattices of hermitian spaces
 - `Lib/Adelic/Reduction/MinkowskiTheorems` (547): Adelic Minkowski theorems and counts of rational points in boxes
 - `Lib/Adelic/Reduction/FiniteVolume` (497): Adelic reduction theory, Mahler's criterion and finite volume of the arithmetic quotient
-- `Lib/Adelic/Reduction/DefiniteClassSums` (241): Mahler's criterion for hermitian spaces and class sums for definite spaces
-- `Lib/Adelic/Reduction/LatticeCovolumes` (732): Lattice indices, primitive matrices, Jacobi's identity and covolumes of fundamental domains
+- `Lib/Adelic/Reduction/DefiniteClassSums` (237): Mahler's criterion for hermitian spaces and class sums for definite spaces
+- `Lib/Adelic/Reduction/LatticeCovolumes` (679): Lattice indices, primitive matrices, Jacobi's identity and covolumes of fundamental domains
 
 **TraceFormula**: Trace formula for unitary groups of hermitian spaces
 
@@ -585,7 +585,7 @@ These files were moved here from `New/Derivatives` and `New/UpperBound/Objects` 
 
 **Unitary**: Adelic unitary groups and hermitian spaces
 
-- `Lib/Adelic/Unitary/Defs` (357): Adelic unitary groups over a CM field: levels, hermitian spaces, lattices and mass
+- `Lib/Adelic/Unitary/Defs` (358): Adelic unitary groups over a CM field: levels, hermitian spaces, lattices and mass
 - `Lib/Adelic/Unitary/StrongApproximation` (443): Standard character, self-duality, strong approximation and one-sided Poisson summation
 - `Lib/Adelic/Unitary/GramMatrix` (74): The Gram matrix of a space is invertible and hermitian; group elements from isometries
 - `Lib/Adelic/Unitary/GramAtPoint` (13): Gram matrices at adelic points
@@ -604,8 +604,8 @@ These files were moved here from `New/Derivatives` and `New/UpperBound/Objects` 
 
 **FiniteAdeles**: Finite adeles, their norm and the additive character
 
-- `Lib/Adelic/FiniteAdeles/AdditiveCharacter` (337): The additive character, Haar measures and the rational lattice in the adeles
-- `Lib/Adelic/FiniteAdeles/Basic` (739): Finite adeles of number fields: topology, idempotents, functoriality and base change
+- `Lib/Adelic/FiniteAdeles/AdditiveCharacter` (310): The additive character, Haar measures and the rational lattice in the adeles
+- `Lib/Adelic/FiniteAdeles/Basic` (736): Finite adeles of number fields: topology, idempotents, functoriality and base change
 - `Lib/Adelic/FiniteAdeles/IdeleMaps` (19): Maps of ideles and total positivity
 - `Lib/Adelic/FiniteAdeles/LocalIdeleComponents` (18): Local components of ideles
 - `Lib/Adelic/FiniteAdeles/Norm` (12): Algebra norm of finite adeles
@@ -1028,7 +1028,7 @@ These files were moved here from `New/Derivatives` and `New/UpperBound/Objects` 
 - `Lib/General/Algebra/PolynomialOperators` (22): Polynomial pairings, substitutions and indexed matrix sizes
 - `Lib/General/Algebra/FockPolynomialOperations` (41): The Fock pairing and changes of coefficients
 - `Lib/General/Algebra/IntegralPowerSeries` (188): Integral power series over ℂ_p: jets, the chain rule and the exponential
-- `Lib/General/Algebra/FittingIdealsAndLengths` (600): Relations, relative lengths and Fitting ideals for Selmer group estimates
+- `Lib/General/Algebra/FittingIdealsAndLengths` (589): Relations, relative lengths and Fitting ideals for Selmer group estimates
 - `Lib/General/Algebra/BlockFittingBound` (152): A matrix of relations with small block determinant valuation
 - `Lib/General/Algebra/SeriesBounds` (346): Integrality of exponentials, logarithms and roots of power series
 - `Lib/General/Algebra/SharpMinors` (213): Maximal minors and lengths
@@ -1044,7 +1044,7 @@ These files were moved here from `New/Derivatives` and `New/UpperBound/Objects` 
 
 - `Lib/General/Analysis/FiniteFourier` (181): Orthogonality, Fourier inversion and matrix Gauss sums over a finite ring
 - `Lib/General/Analysis/FourierTransforms` (81): Decay of Fourier transforms by integration by parts
-- `Lib/General/Analysis/HolomorphicIntegrals` (465): Strong operator integrals, analyticity of parameter integrals, and Hua's integral bound
+- `Lib/General/Analysis/HolomorphicIntegrals` (461): Strong operator integrals, analyticity of parameter integrals, and Hua's integral bound
 - `Lib/General/Analysis/PackingAndSobolev` (175): Packing bounds for separated points and Sobolev trace inequalities
 - `Lib/General/Analysis/MeanValueAndTaylor` (157): Circle means, Taylor series at zero, a power bound, and smooth matrix operations
 - `Lib/General/Analysis/RealComplexForms` (6): Continuous real-complex forms
@@ -1079,7 +1079,7 @@ These files were moved here from `New/Derivatives` and `New/UpperBound/Objects` 
 - `Lib/General/LinearAlgebra/TensorChains` (199): Chains of linear maps, tensor products of their data, and separation by forms
 - `Lib/General/LinearAlgebra/Eigenvalues` (537): Eigenvalues: traces of powers, common eigenvectors, Amitsur's theorem, Sylvester's law
 - `Lib/General/LinearAlgebra/HermitianMatrices` (306): Determinants of positive semidefinite matrices, principal minors and hermitian involutions
-- `Lib/General/LinearAlgebra/IntegralLattices` (447): Integral matrices over subrings: Smith normal form, Gelfand's condition and lattices
+- `Lib/General/LinearAlgebra/IntegralLattices` (443): Integral matrices over subrings: Smith normal form, Gelfand's condition and lattices
 - `Lib/General/LinearAlgebra/MatricesNearIdentity` (264): Matrices near the identity: Jacobi's formula and norm estimates
 - `Lib/General/LinearAlgebra/MatrixPolynomials` (128): Minors, polynomials of matrices and twisted norms
 - `Lib/General/LinearAlgebra/IdempotentRadical` (125): The unipotent radical attached to an idempotent matrix
@@ -1087,8 +1087,8 @@ These files were moved here from `New/Derivatives` and `New/UpperBound/Objects` 
 - `Lib/General/LinearAlgebra/MatrixNormBounds` (71): Auerbach's lemma and ultrametric matrix bounds
 - `Lib/General/LinearAlgebra/PartnerAlgebra` (217): Rows and columns of integral matrices, primitive matrices and the law of partners
 - `Lib/General/LinearAlgebra/ComplexUnitaryMatrices` (37): Complex unitary matrices and their topology
-- `Lib/General/LinearAlgebra/PolarDecomposition` (152): Gram–Schmidt, tight frames, polar decomposition in U(p,q), forms representing one
-- `Lib/General/LinearAlgebra/BlockEmbeddings` (323): Extending columns, block matrices and block embeddings
+- `Lib/General/LinearAlgebra/PolarDecomposition` (145): Gram–Schmidt, tight frames, polar decomposition in U(p,q), forms representing one
+- `Lib/General/LinearAlgebra/BlockEmbeddings` (315): Extending columns, block matrices and block embeddings
 - `Lib/General/LinearAlgebra/ValuationPairBasics` (21): Valuation pairs and valuation subrings
 - `Lib/General/LinearAlgebra/PairSplit` (96): Pair splitting with explicit coefficients
 - `Lib/General/LinearAlgebra/RowElimination` (96): Elementary row operations and an ordered column sweep
@@ -1113,7 +1113,7 @@ These files were moved here from `New/Derivatives` and `New/UpperBound/Objects` 
 - `Lib/General/NumberTheory/FinitePlaces` (33): Finite places of number fields
 - `Lib/General/NumberTheory/FrobeniusOrbits` (156): Frobenius orbits of roots over finite fields and residue fields at self-conjugate places
 - `Lib/General/NumberTheory/EmbeddingsAndDifferent` (169): Embeddings, differents and the maximal real subfield of a CM field
-- `Lib/General/NumberTheory/ImaginaryQuadraticField` (410): The imaginary quadratic field ℚ(√−d): characters, Frobenius and splitting of primes
+- `Lib/General/NumberTheory/ImaginaryQuadraticField` (404): The imaginary quadratic field ℚ(√−d): characters, Frobenius and splitting of primes
 - `Lib/General/NumberTheory/CoefficientRings` (121): Coefficient rings of ℓ-adic lattices, and length versus cardinality of modules
 - `Lib/General/NumberTheory/PadicAlgebraicClosure` (36): The algebraic closure of the p-adic field and its valuation
 - `Lib/General/NumberTheory/CountableEmbeddings` (53): Extensions of embeddings of countable rings
@@ -1141,7 +1141,7 @@ These files were moved here from `New/Derivatives` and `New/UpperBound/Objects` 
 
 **Green**: Green's characters of general linear groups over finite fields
 
-- `Lib/LocalGL/Green/HallAlgebra` (661): Hall algebra of class functions: induction product, Mackey formula, Frobenius reciprocity
+- `Lib/LocalGL/Green/HallAlgebra` (664): Hall algebra of class functions: induction product, Mackey formula, Frobenius reciprocity
 - `Lib/LocalGL/Green/CuspidalFunctions` (475): Cuspidal class functions on GL_n over a finite field: μ, supports, values, inner products
 - `Lib/LocalGL/Green/TauFunctions` (472): Green's characters of GL_n over a finite field: θ_x, τ_P, labels and their degrees
 
@@ -1158,7 +1158,7 @@ These files were moved here from `New/Derivatives` and `New/UpperBound/Objects` 
 - `Lib/LocalGL/Shintani/CosetRootChoice` (353): Root choices in a coset, induction, and extension of invariant characters
 - `Lib/LocalGL/Shintani/CosetDescent` (527): Descent of class functions along a coset and lifts from GL_n(k') ⋊ Gal(k'/k)
 - `Lib/LocalGL/Shintani/LabelCharacters` (396): Label characters Ξ_c: orthonormality, central idempotents and twisting by χ∘det
-- `Lib/LocalGL/Shintani/LiftingGreenCharacters` (501): Shintani lifting of Green's characters along extensions of prime degree
+- `Lib/LocalGL/Shintani/LiftingGreenCharacters` (502): Shintani lifting of Green's characters along extensions of prime degree
 
 ### PadicComparison: p-adic comparison theorems
 
@@ -1350,8 +1350,8 @@ These files were moved here from `New/Derivatives` and `New/UpperBound/Objects` 
 - `Lib/SiegelWeil/UnramifiedSeries/VacuumCoefficients` (451): Vacuum coefficients, coset representatives and the weight of steps through neighbours
 - `Lib/SiegelWeil/UnramifiedSeries/RallisSeries` (428): The series of translates weighted by the coefficients of the vacuum
 - `Lib/SiegelWeil/RallisInner/Doubling` (445): Doubling: clean data, the doubling identity and the inner product formula
-- `Lib/SiegelWeil/RallisInner/SharpData` (594): Rallis' inner product formula for sharp data and injectivity of the theta lift
-- `Lib/SiegelWeil/RallisInner/Reproduction` (291): Holomorphic Fock vectors and a reproducing formula by theta lifts
+- `Lib/SiegelWeil/RallisInner/SharpData` (597): Rallis' inner product formula for sharp data and injectivity of the theta lift
+- `Lib/SiegelWeil/RallisInner/Reproduction` (292): Holomorphic Fock vectors and a reproducing formula by theta lifts
 
 **Formula**: The Siegel–Weil formula for split hermitian spaces
 
@@ -1461,7 +1461,7 @@ These files were moved here from `New/Derivatives` and `New/UpperBound/Objects` 
 - `Lib/Weil/Periods/Equivariant` (253): The character `ψ_U` and the function `𝒲_φ`
 - `Lib/Weil/Periods/ConstantTerm` (576): Constant terms of Weil functions along maps of positive degree
 - `Lib/Weil/Periods/RealAndFinitePoints` (139): Real and finite points of the Bessel group
-- `Lib/Weil/Periods/DescentVanishing` (659): Vanishing theta descents for unitary groups: Fourier coefficients and periods
+- `Lib/Weil/Periods/DescentVanishing` (660): Vanishing theta descents for unitary groups: Fourier coefficients and periods
 - `Lib/Weil/Periods/Unfolding` (411): One step of the seesaw unfolding of the theta integral over the Bessel group
 
 **Unramified**: Hecke operators at unramified places and theta lifts

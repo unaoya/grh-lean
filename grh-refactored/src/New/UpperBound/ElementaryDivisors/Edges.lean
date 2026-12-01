@@ -78,8 +78,7 @@ structure EdgeFactorizationOps (O : Type*) [CommRing O] where
   /-- The specified quotient multiplies back to the numerator. -/
   mul_quot : ∀ a b : O, (h : b ∣ a) → b * quot a b h = a
 
-/-- A valuation subring of a field can divide via the ambient field.
-Rewritten from `New.FrobeniusCycle.exists_depthScaling_mul_letterRep_eq`. -/
+/-- A valuation subring of a field can divide via the ambient field. -/
 def EdgeFactorizationOps.ofValuationSubring {F : Type*} [Field F] (O : ValuationSubring F) :
     EdgeFactorizationOps O :=
   { quot := fun a b hab ↦ ⟨(a : F) / b, by
@@ -92,8 +91,7 @@ def EdgeFactorizationOps.ofValuationSubring {F : Type*} [Field F] (O : Valuation
       by_cases hb : (b : F) = 0 <;> simp [hb, mul_comm]) }
 
 open scoped Classical in
-/-- The same division operation gives the pair splits used by Hermite and Smith.
-Rewritten from `New.exists_mul_inv_eq_mul_diagonal`. -/
+/-- The same division operation gives the pair splits used by Hermite and Smith. -/
 noncomputable def EdgeFactorizationOps.split {O : Type*} [CommRing O] [IsDomain O]
     [ValuationRing O] (ops : EdgeFactorizationOps O) : ValuationPairOps (⊤ : Subring O) :=
   ValuationPairOps.ofValuationRing
@@ -103,8 +101,7 @@ noncomputable def EdgeFactorizationOps.split {O : Type*} [CommRing O] [IsDomain 
 /-- Elementary divisors of a matrix `J` over a valuation domain with at least as many rows as
 columns, as witnessed by an embedding `ι` of the column indices in the row indices: there are an
 invertible `P` and a matrix `Q` with a left inverse `R` such that column `i` of `J * P⁻¹` is `t i`
-times column `i` of `Q`.
-Rewritten from `New.exists_mul_inv_eq_mul_diagonal`. -/
+times column `i` of `Q`. -/
 lemma exists_mul_inv_eq_mul_diagonal {O I I' : Type*} [CommRing O] [IsDomain O] [ValuationRing O]
     [Fintype I] [DecidableEq I] [Fintype I'] [DecidableEq I'] (ι : I ↪ I') (J : Matrix I' I O)
     (ops : Option (EdgeFactorizationOps O) := none) :
@@ -226,8 +223,7 @@ lemma depthScaling_eq_kroneckerPi (r : ℕ) :
       symPowMatrix n (diagonal fun b : Fin k ↦ T.sqrtPrime ^ T.deepIndicator r (b, s)) :=
   T.diagonal_pow_depth T.sqrtPrime
 
-/-- Each scaled letter entry is divisible by the depth factor of its column.
-Rewritten from `New.FrobeniusCycle.exists_depthScaling_mul_letterRep_eq`. -/
+/-- Each scaled letter entry is divisible by the depth factor of its column. -/
 lemma depthScalingLetter_dvd {r : ℕ} {u : GL (Fin k) W} (hu : u ∈ parahoric W (twoBlock k r))
     (s : ZMod N) (i j : Fin k) : T.sqrtPrime ^ T.deepIndicator r (j, s) ∣
       T.sqrtPrime ^ T.deepIndicator r (i, s) * T.letterMatrix s u i j := by
@@ -243,15 +239,13 @@ lemma depthScalingLetter_dvd {r : ℕ} {u : GL (Fin k) W} (hu : u ∈ parahoric 
       exact T.p_dvd_letterMatrix_of_mem_parahoric s hu i j h_even h_odd
     exact ((pow_dvd_pow T.sqrtPrime (by grind [deepIndicator])).trans hp).mul_left _
 
-/-- Compute the depth adjustment by dividing in each letter before taking symmetric powers.
-Rewritten from `New.FrobeniusCycle.exists_depthScaling_mul_letterRep_eq`. -/
+/-- Compute the depth adjustment by dividing in each letter before taking symmetric powers. -/
 def depthScalingAdjustment {r : ℕ} {u : GL (Fin k) W} (arithmetic : EdgeFactorizationOps O)
     (hu : u ∈ parahoric W (twoBlock k r)) : Matrix (Exponents N k n) (Exponents N k n) O :=
   kroneckerPi fun s : ZMod N ↦ symPowMatrix n <| Matrix.of fun i j ↦
     arithmetic.quot _ _ (T.depthScalingLetter_dvd hu s i j)
 
-/-- The adjustment describes the same action in depth-scaled coordinates.
-Rewritten from `New.FrobeniusCycle.exists_depthScaling_mul_letterRep_eq`. -/
+/-- The adjustment describes the same action in depth-scaled coordinates. -/
 lemma depthScalingAdjustment_spec {r : ℕ} {u : GL (Fin k) W} (arithmetic : EdgeFactorizationOps O)
     (hu : u ∈ parahoric W (twoBlock k r)) :
     T.depthScaling k n r * T.letterRep n u = T.depthScalingAdjustment arithmetic hu * T.depthScaling k n r := by
@@ -268,8 +262,7 @@ lemma depthScalingAdjustment_spec {r : ℕ} {u : GL (Fin k) W} (arithmetic : Edg
 /-- The stabilizer of the edge preserves its halfway lattice, spanned by the monomials
 `w ^ (-depth β) z ^ β`. The diagonal matrix `Δ = T.depthScaling k n r` has entries `w ^ depth β`. If
 `u` lies in the parahoric subgroup for the blocks of sizes `r` and `k - r`, which stabilizes the
-edge, then `Δ ρ(u) = A Δ` for a matrix `A` over `O`.
-Rewritten from `New.FrobeniusCycle.exists_depthScaling_mul_letterRep_eq`. -/
+edge, then `Δ ρ(u) = A Δ` for a matrix `A` over `O`. -/
 lemma exists_depthScaling_mul_letterRep_eq {r : ℕ} {u : GL (Fin k) W}
     (hu : u ∈ parahoric W (twoBlock k r))
     (ops : Option (EdgeFactorizationOps O) := none) :
@@ -395,8 +388,7 @@ noncomputable def edgePairingWeights (k n : ℕ) :
 
 /-- For a Frobenius cycle `T` over a valuation domain `O` of characteristic zero, a pairing of an
 edge with the edge of dual lattices exists if `p = T.p` is not a unit in `O` and the degree `n` in
-each letter is less than `q = T.q`, the number of elements of the residue field of `W`.
-Rewritten using the explicit multinomial weights. -/
+each letter is less than `q = T.q`, the number of elements of the residue field of `W`. -/
 lemma edgePairingWeights_spec [IsDomain O] [ValuationRing O] [CharZero O] (hp : ¬IsUnit (T.p : O))
     (hn : n < T.q) : T.IsEdgePairing (T.edgePairingWeights k n).1 (T.edgePairingWeights k n).2 := by
   -- In one letter, `b₀ γ` is `p ^ (k log_p q)` divided by a multinomial coefficient, and with these
@@ -553,8 +545,7 @@ are at most `x`. Then there are matrices `Q` and `R` with `R * Q = 1`, such that
 `originFunctions` for every `φ`. Moreover `Q * d = edgeRestriction` for a `d` whose determinant
 divides `w ^ l`. Here `l` is `|X|` times the sum over `1 ≤ δ ≤ x` of the dimensions of the spaces
 `deepForms`. These are the forms over the residue field of `O` all of whose translates have only
-monomials of depth at least `δ`.
-Rewritten from `New.FrobeniusCycle.exists_originFunctions_factorization_det_dvd`. -/
+monomials of depth at least `δ`. -/
 lemma exists_originFunctions_factorization_det_dvd [Fintype E] [DecidableEq E] {r : ℕ} {src : E → X}
     {g : E → GL (Fin k) W} [IsDomain O] [ValuationRing O]
     (h_surj : Surjective fun e : E ↦ ((src e, ↑(g e)⁻¹) : X × ParahoricCosets W k r))

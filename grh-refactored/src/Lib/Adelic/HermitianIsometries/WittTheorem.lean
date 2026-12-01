@@ -186,7 +186,8 @@ lemma Filling.columnBasisLeftInverse_spec (L : Submodule R (n → R)) {d : ℕ}
 
 /-- A subspace `L` of `n → R` has a basis written as the columns of an `n × d` matrix `x`, where `d`
 is the dimension of `L`: `x` has a left inverse and its column space is `L`.
-HANDOFF: use `Filling.columnBasisMatrix` and `Filling.columnBasisMatrix_spec` with a supplied basis. -/
+For a supplied basis, `Filling.columnBasisMatrix` and `Filling.columnBasisMatrix_spec` give a
+matrix with that column space. -/
 lemma Filling.exists_hasLeftInv_colSpan_eq (L : Submodule R (n → R)) :
     ∃ x : Matrix n (Fin (Module.finrank R L)) R, HasLeftInv x ∧ colSpan x = L := by
   let e : (Fin (Module.finrank R L) → R) ≃ₗ[R] L := .ofFinrankEq _ _ (by simp)
@@ -431,7 +432,8 @@ invertible hermitian J and a subgroup H of the unitary group U(J) containing all
 x ↦ x − v σ⁻¹ vᴴJx, left invertible X, Y with XᴴJX = YᴴJY satisfy gX = Y for some g in H.
 
 A variant of Witt's extension theorem for nondegenerate hermitian forms.
-HANDOFF: use `wittTransportOrdered` with a column order, two left inverses and a skew element. -/
+With a column order, left inverses and a skew element, `wittTransportOrdered` constructs an
+isometry. -/
 lemma witt_of_quasiReflection_mem (hz : ∃ z : R, IsUnit (z - star z)) {J : Matrix n n R}
     (hJ : Jᴴ = J) (hJ' : IsUnit J) (hX : HasLeftInv X) (hY : HasLeftInv Y)
     (h_gram : Xᴴ * J * X = Yᴴ * J * Y) (H : Subgroup (U J))
@@ -462,7 +464,8 @@ be an invertible hermitian matrix. Left invertible `X`, `Y` with `Xᴴ * J * X =
 `g * X = Y` for some `g` in the unitary group `U J` of the `g` with `gᴴ * J * g = J`.
 
 Known result: Witt's extension theorem for hermitian forms.
-HANDOFF: use `wittTransportOrdered` and `wittTransportOrdered_mul` with supplied data. -/
+For ordered columns with supplied left inverses and a skew element, `wittTransportOrdered_mul`
+describes the computed transport. -/
 lemma witt (hz : ∃ z : R, IsUnit (z - star z)) {J : Matrix n n R} (hJ : Jᴴ = J) (hJ' : IsUnit J)
     (hX : HasLeftInv X) (hY : HasLeftInv Y) (h_gram : Xᴴ * J * X = Yᴴ * J * Y) :
     ∃ g : U J, (g : Matrix n n R) * X = Y :=
@@ -561,7 +564,7 @@ of integral finite adeles. A hermitian matrix `b` with entries in the finite ade
 
 An adelic variant, over all finite places at once, of the local fact that unimodular hermitian
 lattices in the unramified case have orthonormal bases (Kirschmer).
-HANDOFF: use `orthonormalFrameGL` with a supplied frame. -/
+For a supplied orthonormal frame, `orthonormalFrameGL` gives its integral invertible matrix. -/
 lemma New.exists_orthonormal_Ô [DecidableEq n] {b : Matrix n n (𝔸f E)}
     (hb : IsUnimodular (Ô E) b) : ∃ k ∈ intGL n (Ô E), k.valᴴ * b * k.val = 1 := by
   -- `b` comes from an invertible hermitian matrix `B` over the ring `Ô E`, where
@@ -591,7 +594,7 @@ conjugation-invariant finite adele `u` of `E` that is a local unit at every fini
 
 Units are norms in unramified extensions of local fields (cf. Jacobowitz, Kirschmer). This is the
 quadratic case of conjugation on `E`, at all finite places at once, split places included.
-HANDOFF: use `normUnitOfNormalizer` if a normalizing scalar is supplied. -/
+A scalar normalizing the form gives a norm unit by `normUnitOfNormalizer`. -/
 lemma New.exists_unit_star_mul_self_eq {u : 𝔸f E} (hu_star : star u = u)
     (hu_val : ∀ w : IsDedekindDomain.HeightOneSpectrum (𝓞 E), Valued.v (u w) = 1) :
     ∃ x : (Ô E)ˣ, star (x : 𝔸f E) * x = u := by
@@ -792,7 +795,7 @@ inverses over `Ô E` and `Xᴴ X = Yᴴ Y` satisfy `g X = Y` for some `g` in `st
 
 An integral variant of Witt's extension theorem for hermitian forms. It treats only the standard
 form, not a general invertible hermitian matrix.
-HANDOFF: use `adelicWittTransport` with the corrected matrix and a supplied orthonormal frame. -/
+The construction `adelicWittTransport` takes a corrected matrix and an orthonormal frame. -/
 lemma witt_Ô [HasPrimitiveRoot5040 E] {X Y : Matrix n k (𝔸f E)}
     (hX : IsPrimitiveMatrix (Ô E) X) (hY : IsPrimitiveMatrix (Ô E) Y) (h_gram : Xᴴ * X = Yᴴ * Y) :
     ∃ g ∈ stdLevel E n, (g : Matrix n n (𝔸f E)) * X = Y := by
@@ -817,7 +820,7 @@ field `E` that contains a primitive root of unity of order 5040: if the matrices
 the finite adeles `𝔸f E` have entries in `Ô E` and Gram matrix `1` for the hermitian form with
 matrix `1`, then `g * X = Y` for some `g` in `stdLevel E n`, the group of `g` in `GL_n(Ô E)` with
 `gᴴ g = 1`.
-HANDOFF: use `adelicWittTransport` with the corrected matrix and a supplied orthonormal frame. -/
+With a corrected matrix and an orthonormal frame, `adelicWittTransport` gives the transport. -/
 lemma witt_Ô_of_orthonormal [HasPrimitiveRoot5040 E] {X Y : Matrix n k (𝔸f E)}
     (hX_gram : Xᴴ * (1 : Matrix n n (𝔸f E)) * X = 1)
     (hY_gram : Yᴴ * (1 : Matrix n n (𝔸f E)) * Y = 1)

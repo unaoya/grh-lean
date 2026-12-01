@@ -23,13 +23,13 @@
 | 定義 | 場所 | docstring の最初の文 |
 |---|---:|---:|
 | `columnsY` | Foundation.Objects.Weights:83 | The number of columns of height `h` at `τ` of the weight on `Y_m`, for `h < n_m - 1` (see `weightY_eq`): the kept columns of height `h`, and the columns of height `h + 1` of the weight on `X_m` that are not kept. |
-| `bestGoodTranslateSubset` | Reduction.ShortAndEnough:412 | Among the affordable subsets in the supplied order, take one with largest span. |
-| `integralRamified` | Reduction.ShortAndEnough:211 | The ramified source forms that are integral at every `ι`, where `ι` runs over the pairs of a prime `l` and an `l`-adic place of `ℂ` (`PrimePadicIso`). |
+| `bestGoodTranslateSubset` | Reduction.ShortAndEnough:411 | Among the affordable subsets in the supplied order, take one with largest span. |
+| `integralRamified` | Reduction.ShortAndEnough:210 | The ramified source forms that are integral at every `ι`, where `ι` runs over the pairs of a prime `l` and an `l`-adic place of `ℂ` (`PrimePadicIso`). |
 | `localRamifiedSourceModule` | Reduction.ShortAndEnough:69 | Integral ramified forms in the local source module. |
-| `normalizedPoincare` | Reduction.ShortAndEnough:206 | The map `φ ↦ c_B y`, with `y = #Ḡ · e₀ s c_ss⁻¹ 𝒫 φ`. |
-| `projectedPoincare` | Reduction.ShortAndEnough:200 | The map `φ ↦ y = #Ḡ · e₀ s z`, with `z = c_ss⁻¹ 𝒫 φ`, from the source to the target. |
-| `scaledInclusion` | Reduction.ShortAndEnough:195 | The inclusion of the ramified source forms, times the number `c_ss⁻¹` of the seesaw identity. |
-| `seesawConst` | Reduction.ShortAndEnough:191 | A non-zero constant `c_ss` for which the seesaw identity `New.Data.seesaw_identity` holds with the linear form `D.besselForm` and the archimedean point `D.besselPoint`. |
+| `normalizedPoincare` | Reduction.ShortAndEnough:205 | The map `φ ↦ c_B y`, with `y = #Ḡ · e₀ s c_ss⁻¹ 𝒫 φ`. |
+| `projectedPoincare` | Reduction.ShortAndEnough:199 | The map `φ ↦ y = #Ḡ · e₀ s z`, with `z = c_ss⁻¹ 𝒫 φ`, from the source to the target. |
+| `scaledInclusion` | Reduction.ShortAndEnough:194 | The inclusion of the ramified source forms, times the number `c_ss⁻¹` of the seesaw identity. |
+| `seesawConst` | Reduction.ShortAndEnough:190 | A non-zero constant `c_ss` for which the seesaw identity `New.Data.seesaw_identity` holds with the linear form `D.besselForm` and the archimedean point `D.besselPoint`. |
 | `goodPoincare` | Spanning.SecondMoment.SpanningTheorem:125 | The map `#Ḡ · e₀ s P` from all source forms to the target forms. |
 | `scaledPoincare` | Spanning.SecondMoment.SpanningTheorem:159 | The Poincaré map times `D.poincareScale`, in the coordinates `D.sourceFormCoords` of the source forms, whose standard inner product serves as the inner product of the source. |
 | `sourceFormCoords` | Spanning.Unfolding.FillingAdmissible:110 | The isomorphism that applies the central translation by `D.latticeScale 0` to a source form on X₀ and takes its values at the class representatives, in the coordinates of the Bessel systems. |
@@ -41,48 +41,48 @@
 | `besselPoint` | Spanning.Unfolding.SeriesPeriod:783 | The tuple of local Bessel points expressed in the real coordinates of the graded space. |
 | `poincare` | Spanning.Unfolding.SeriesPeriod:830 | The Poincaré map at the chosen point `besselPoint` and linear form `besselForm`: it sends a source form to the form on `Y₀` that represents its Bessel period, which for this choice is the Poincaré series of the Bessel function. |
 | `sumDegreeOf` | UpperBound.Divisibility.ColengthAtLevel:44 | The degree in the variable `a`, summed over all pairs of a class and a basis vector of the values of source forms. |
-| `Columns.columnIntegralSchur` | UpperBound.Divisibility.HeckeEdges:778 | The integral Schur matrix on the chosen places is the untwisted Weyl representation of their integral matrices. |
-| `Columns.columnWeylEquiv` | UpperBound.Divisibility.HeckeEdges:723 | Split the Weyl indices into monomials at the places numbered by `t` and Weyl indices at the remaining places. |
-| `Columns.schurMonomialEquiv` | UpperBound.Divisibility.HeckeEdges:704 | The one-row weight at `τ` identifies its Weyl indices with degree-`b` monomials in the numbering `q`. |
-| `Columns.sourceFormOfValues` | UpperBound.Divisibility.HeckeEdges:836 | The source form with given values in `embValRing`, the `p`-integral complex numbers, at the representatives `ρ x` of the classes. |
+| `Columns.columnIntegralSchur` | UpperBound.Divisibility.HeckeEdges:772 | The integral Schur matrix on the chosen places is the untwisted Weyl representation of their integral matrices. |
+| `Columns.columnWeylEquiv` | UpperBound.Divisibility.HeckeEdges:718 | Split the Weyl indices into monomials at the places numbered by `t` and Weyl indices at the remaining places. |
+| `Columns.schurMonomialEquiv` | UpperBound.Divisibility.HeckeEdges:700 | The one-row weight at `τ` identifies its Weyl indices with degree-`b` monomials in the numbering `q`. |
+| `Columns.sourceFormOfValues` | UpperBound.Divisibility.HeckeEdges:829 | The source form with given values in `embValRing`, the `p`-integral complex numbers, at the representatives `ρ x` of the classes. |
 | `divisibilityBound` | UpperBound.Divisibility.JetExponent:55 | The divisibility bound at `p` of stage `j`, for a set `ev` of places. |
 | `lowBoxes` | UpperBound.Divisibility.JetExponent:50 | The number of boxes in the columns counted by `New.Data.lowColumns` j τ: the sum of h·`columnCount τ h` over h < n_{j+1}, h ≠ 1. |
 | `lowColumns` | UpperBound.Divisibility.JetExponent:45 | The number of columns at τ of height below n_{j+1} and different from 1: the sum of `columnCount τ h` over h < n_{j+1}, h ≠ 1. |
 | `localSourceExponent` | UpperBound.Divisibility.LocalDivisibility:402 | Exponent in the local source module bound. |
 | `localSourceModule` | UpperBound.Divisibility.LocalDivisibility:409 | The local source module, using the full mark at exceptional primes and the Up operator at the level. |
 | `IntegralSourceForm` | UpperBound.Divisibility.MarkedPrimes:78 | The module of integral source forms: the elements of `D.SourceForm` of gauge at most `1`. |
-| `IsMarked.scaledHeckeOperator` | UpperBound.Divisibility.MarkedPrimes:531 | The operator `p ^ A_𝔩 • T_{𝔩,𝔯}` on `D.SourceForm`, as an endomorphism over `embValRing`; here `T_{𝔩,𝔯}` is the Hecke operator at the marked prime `𝔩` of index `𝔯 = D.ceilLogLifts p`, which preserves `D.SourceForm`. |
-| `UpIntegralForm` | UpperBound.Divisibility.SetupAtLevel:333 | The module `𝒜'` of the forms `φ` on `X_0` such that `Up ^ (ϱ + 1) φ` is a source form with values integral for `L_0`, over the ring `embValRing` of complex numbers that `ιₚ` sends to `N`-adic integers. |
+| `IsMarked.scaledHeckeOperator` | UpperBound.Divisibility.MarkedPrimes:530 | The operator `p ^ A_𝔩 • T_{𝔩,𝔯}` on `D.SourceForm`, as an endomorphism over `embValRing`; here `T_{𝔩,𝔯}` is the Hecke operator at the marked prime `𝔩` of index `𝔯 = D.ceilLogLifts p`, which preserves `D.SourceForm`. |
+| `UpIntegralForm` | UpperBound.Divisibility.SetupAtLevel:332 | The module `𝒜'` of the forms `φ` on `X_0` such that `Up ^ (ϱ + 1) φ` is a source form with values integral for `L_0`, over the ring `embValRing` of complex numbers that `ιₚ` sends to `N`-adic integers. |
 | `formRepAtN` | UpperBound.Divisibility.SetupAtLevel:93 | Forms on `X_j` as a representation of `GL` at `Σ_N`, in a basis of `L_j`. |
 | `liftAtN` | UpperBound.Divisibility.ValuationAtLevel:314 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
 | `schrodingerOpAtN` | UpperBound.Divisibility.ValuationAtLevel:303 | Put a function `Ψ` of matrices at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, on a finite datum. |
-| `liftTargetRep` | UpperBound.Divisibility.ValuationAtNonSplitPrimes:894 | The action `b ↦ ω (1, b)` of the finite unitary group of `X_{j+1}` on the data of the lift from `X_j` to `X_{j+1}`. |
-| `ChainTensor.IsInvariant` | UpperBound.Objects.Columns:966 | A tensor is jointly invariant if the levels of `X_0, …, X_{m-1}` fix it under the Weil actions for `ϑ`, with the identity on `X_m`. |
-| `FormX` | UpperBound.Objects.Columns:793 | Smooth algebraic forms on `X_j` of weight (`D.columnCount`, `D.lastEntry j`). |
-| `LevelFormX` | UpperBound.Objects.Columns:797 | Algebraic forms on `X_j` of weight (`D.columnCount`, `D.lastEntry j`) fixed by `D.levelX j`. |
-| `SourceForm` | UpperBound.Objects.Columns:801 | The source forms on `X₀`, fixed by the initial level `D.levelX 0`. |
-| `branching` | UpperBound.Objects.Columns:757 | The integral branching map from the Weyl module of `μ(X_m)` to that of `μ(Y_m)`. |
-| `chainCombination` | UpperBound.Objects.Columns:910 | The linear map ∑_x Ψ(x)·C_x from algebraic forms of stage 0 to stage j, where C_x is the chain (`New.chain`) of j theta lifts with data Φ x. |
-| `chainOfTensor` | UpperBound.Objects.Columns:1021 | The chain of double lifts of a form on `X_0`, as a linear function of the tensor of data. |
-| `compositeLift` | UpperBound.Objects.Columns:1026 | The composite lift: the chain of double lifts with the glued tensor of `Ψ` as data, followed by the restriction of forms from `X_m` to `Y_m`. |
-| `liftKernel` | UpperBound.Objects.Columns:879 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
-| `restrictToY` | UpperBound.Objects.Columns:814 | The restriction of algebraic forms from X_m to Y_m: restrict to points diag(h,1), apply the branching matrix, and multiply by ∏_τ τ(π̄)^{−n_τ}, τ read as its embedding in the CM type. |
-| `restrictToYOfEq` | UpperBound.Objects.Columns:1009 | The restriction map `restrictToY` on forms on `X_l`, for a number `l` equal to `m`. |
-| `restrictedChain` | UpperBound.Objects.Columns:916 | The combination `Ψ` of the chains of `m` lifts whose data are translates of the integral vacuum, followed by the restriction to `Y_m`. |
+| `liftTargetRep` | UpperBound.Divisibility.ValuationAtNonSplitPrimes:890 | The action `b ↦ ω (1, b)` of the finite unitary group of `X_{j+1}` on the data of the lift from `X_j` to `X_{j+1}`. |
+| `ChainTensor.IsInvariant` | UpperBound.Objects.Columns:964 | A tensor is jointly invariant if the levels of `X_0, …, X_{m-1}` fix it under the Weil actions for `ϑ`, with the identity on `X_m`. |
+| `FormX` | UpperBound.Objects.Columns:791 | Smooth algebraic forms on `X_j` of weight (`D.columnCount`, `D.lastEntry j`). |
+| `LevelFormX` | UpperBound.Objects.Columns:795 | Algebraic forms on `X_j` of weight (`D.columnCount`, `D.lastEntry j`) fixed by `D.levelX j`. |
+| `SourceForm` | UpperBound.Objects.Columns:799 | The source forms on `X₀`, fixed by the initial level `D.levelX 0`. |
+| `branching` | UpperBound.Objects.Columns:756 | The integral branching map from the Weyl module of `μ(X_m)` to that of `μ(Y_m)`. |
+| `chainCombination` | UpperBound.Objects.Columns:908 | The linear map ∑_x Ψ(x)·C_x from algebraic forms of stage 0 to stage j, where C_x is the chain (`New.chain`) of j theta lifts with data Φ x. |
+| `chainOfTensor` | UpperBound.Objects.Columns:1019 | The chain of double lifts of a form on `X_0`, as a linear function of the tensor of data. |
+| `compositeLift` | UpperBound.Objects.Columns:1024 | The composite lift: the chain of double lifts with the glued tensor of `Ψ` as data, followed by the restriction of forms from `X_m` to `Y_m`. |
+| `liftKernel` | UpperBound.Objects.Columns:877 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
+| `restrictToY` | UpperBound.Objects.Columns:812 | The restriction of algebraic forms from X_m to Y_m: restrict to points diag(h,1), apply the branching matrix, and multiply by ∏_τ τ(π̄)^{−n_τ}, τ read as its embedding in the CM type. |
+| `restrictToYOfEq` | UpperBound.Objects.Columns:1007 | The restriction map `restrictToY` on forms on `X_l`, for a number `l` equal to `m`. |
+| `restrictedChain` | UpperBound.Objects.Columns:914 | The combination `Ψ` of the chains of `m` lifts whose data are translates of the integral vacuum, followed by the restriction to `Y_m`. |
 | `besselPeriod` | UpperBound.Seesaw.PoincareMap:49 | The Bessel period `∫_{[R₀]} 𝒲_φ (r) conj (y (r g)) dr`, linear in the source form `φ` and conjugate linear in the form `y` on `Y₀`. |
 | `poincareAt` | UpperBound.Seesaw.PoincareMap:81 | The Poincaré map `𝒫 : 𝒜(X₀) → 𝒜(Y₀)` for an archimedean point `g` of `G₀` and a linear form `t`: the form `𝒫 φ` represents the Bessel period of `φ`. |
-| `lowerChainPoincareScale` | UpperBound.Seesaw.SeesawIdentity:599 | Integrate the supplied top coefficients against the supplied cutoffs. |
+| `lowerChainPoincareScale` | UpperBound.Seesaw.SeesawIdentity:597 | Integrate the supplied top coefficients against the supplied cutoffs. |
 | `restrictToFormY` | UpperBound.Seesaw.SeesawIdentity:68 | The restriction from the forms `D.FormX M` on `X_m` to the forms `D.FormY M` of the lower chain on `Y_m`: it is `D.restrictToY`, read in automorphic forms. |
 | `topRestrictionCoefficient` | UpperBound.Seesaw.SeesawIdentity:86 | The coefficient of the top restriction period, including the normalization of the Weyl inner product and the branching power of the CM generator. |
-| `unfoldedPeriod` | UpperBound.Seesaw.SeesawIdentity:293 | The integral `Ξ_{k+1}` of the product `𝒲_{k+1} z` over `R_{k+1}(F) \ G_{k+1}(𝔸)`, where `𝒲_{k+1} = unfoldStage ϑ t φ ξ y k hk Y` is the function on `G_{k+1}` left by the first `k + 1` steps of unfolding for the source form `φ`, the linear f |
-| `unfoldStage` | UpperBound.Seesaw.UnfoldingStages:734 | The function `𝒲_{k+1}` on `U(Y_{k+1})` that the first `k + 1` unfolding steps leave. |
-| `unfoldStageOn` | UpperBound.Seesaw.UnfoldingStages:725 | The function on `R_k` that enters step `k + 1` of the unfolding: `𝒲_φ` for `k = 0`, and `γ ↦ 𝒲_k (γ g_k)` with `g_k = (ξ k, y k)` for `k > 0`. |
+| `unfoldedPeriod` | UpperBound.Seesaw.SeesawIdentity:291 | The integral `Ξ_{k+1}` of the product `𝒲_{k+1} z` over `R_{k+1}(F) \ G_{k+1}(𝔸)`, where `𝒲_{k+1} = unfoldStage ϑ t φ ξ y k hk Y` is the function on `G_{k+1}` left by the first `k + 1` steps of unfolding for the source form `φ`, the linear f |
+| `unfoldStage` | UpperBound.Seesaw.UnfoldingStages:730 | The function `𝒲_{k+1}` on `U(Y_{k+1})` that the first `k + 1` unfolding steps leave. |
+| `unfoldStageOn` | UpperBound.Seesaw.UnfoldingStages:721 | The function on `R_k` that enters step `k + 1` of the unfolding: `𝒲_φ` for `k = 0`, and `γ ↦ 𝒲_k (γ g_k)` with `g_k = (ξ k, y k)` for `k > 0`. |
 | `rowSizeSum` | UpperBound.Size.ArchimedeanSize:190 | The sum of `s_∞ = D.jetSize` over the lengths of the first `n_j = D.n j` rows, at all infinite places `τ`, of the Young diagrams of the weight of the lift from `X_j` to `X_{j+1}`. |
 | `rowMainLength` | UpperBound.Size.Estimates:177 | The main length of row `i` of a lift diagram at the place `τ`: the number `D.columnCount τ 1` of columns of height `1` for the first row (`i = 0`), the weight `κ(τ) = D.weight τ` for the next `k - 1` rows, and `0` for the others. |
-| `RamifiedSourceForm` | UpperBound.Size.ShortColumns:777 | The ramified source forms: those for which, at each `w ∣ π`, the translates by the powers `z_w ^ i`, `0 ≤ i < N - 1`, of the chosen scaling `z_w = D.scalingGenerator w` have sum `0`. |
-| `centralRep` | UpperBound.Size.ShortColumns:743 | The representation of the norm-one finite adeles U(1)(𝔸_f) on source forms, by right translation by scalar matrices. |
-| `ramifyingOp` | UpperBound.Size.ShortColumns:785 | The product over `w ∈ s` of the operators `1 - z_w` on source forms, where `z_w = D.scalingGenerator w` acts through `D.centralRep`. |
-| `scalingPrimitive` | UpperBound.Size.ShortColumns:801 | Cyclic primitive of a form at the chosen scaling generator. |
+| `RamifiedSourceForm` | UpperBound.Size.ShortColumns:775 | The ramified source forms: those for which, at each `w ∣ π`, the translates by the powers `z_w ^ i`, `0 ≤ i < N - 1`, of the chosen scaling `z_w = D.scalingGenerator w` have sum `0`. |
+| `centralRep` | UpperBound.Size.ShortColumns:741 | The representation of the norm-one finite adeles U(1)(𝔸_f) on source forms, by right translation by scalar matrices. |
+| `ramifyingOp` | UpperBound.Size.ShortColumns:783 | The product over `w ∈ s` of the operators `1 - z_w` on source forms, where `z_w = D.scalingGenerator w` acts through `D.centralRep`. |
+| `scalingPrimitive` | UpperBound.Size.ShortColumns:799 | Cyclic primitive of a form at the chosen scaling generator. |
 
 ### 2. 図形に依存する宣言（推移的）：380（New 380、New 全体 11419 の 3%）
 
@@ -91,7 +91,7 @@
 | `UpperBound.Divisibility` | 112 | 327 | 34% |
 | `Spanning.Unfolding` | 50 | 964 | 5% |
 | `UpperBound.Seesaw` | 39 | 487 | 8% |
-| `UpperBound.Objects` | 38 | 259 | 15% |
+| `UpperBound.Objects` | 38 | 258 | 15% |
 | `UpperBound.Size` | 30 | 127 | 24% |
 | `Reduction.ShortAndEnough` | 20 | 32 | 62% |
 | `Spanning.SecondMoment` | 20 | 121 | 17% |
@@ -115,7 +115,7 @@
 | ③ 標準データの jet | `norm_jet_minorProd_jetSeries_le` | — | ○ | 7 |
 | ③ の勘定 | `norm_jet_minorProd_le_of_hasNormalForm` | — | ○ | 7 |
 | ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility` | — | ○ | 97 |
-| ④ 鋭さ | `exists_rpow_neg_localPrimeSumTotal_le_norm_coeff` | — | — | 0 |
+| ④ 鋭さ | `sharpnessVacuumScale_spec` | — | — | 0 |
 | 定理「衝突だけが失う」 | `le_divisibilityBound` | ○ | — | 0 |
 | 合成持ち上げの整除性 | `localSourceModule_spec` | ○ | ○ | 249 |
 | 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | ○ | ○ | 234 |

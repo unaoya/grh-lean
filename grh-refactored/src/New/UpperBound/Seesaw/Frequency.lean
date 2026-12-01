@@ -172,8 +172,7 @@ is the theta value on `V₀` of the zero term. Let `t` be a vector of the real F
 in the Weil representation twisted by the characters `μ ι`, `μ ι'` of `[U(1)]`. If the constant term
 of this translate at `sh`, `Y.constTermAtStringMap Y' μ (t ⊗ f) x x'`, is nonzero, then
 `zeroTermFinAt D gₐ` does not kill the translate of `f` by the finite part of `(x, x')` and then by the
-finite Heisenberg operator of `sh`.
-Rewritten from `New.Grading.zeroTermFin_finHeisenbergOp_stringMap_ne_zero`. -/
+finite Heisenberg operator of `sh`. -/
 lemma zeroTermFinAt_finHeisenbergOp_stringMap_ne_zero {μ : (n : Type) → [Fintype n] → AutChar E}
     {t : Heisenberg.IsVacuum.Model (Fock.realHeisenberg (realSigns E (homSigns ε ε')))}
     {f : 𝒮 (V.hom V')} {x : G E ε} {x' : G E ε'}
@@ -203,8 +202,7 @@ lemma zeroTermFinAt_finHeisenbergOp_stringMap_ne_zero {μ : (n : Type) → [Fint
   simp [h_theta, pairWeil_apply, h_zeroTerm, y]
 
 /-- Read the finite zero-term lattice component in the rational coordinates of the two
-adelic frames.
-Rewritten from `New.Grading.exists_mapsTo_lattice_hasDegreeGe_sub_smul_stringMap`. -/
+adelic frames. -/
 def stringMapLatticeMatrix (x : G E ε) (x' : G E ε') (l : ι' × ι → 𝔸f E) :
     Matrix ι' ι (𝔸f E) :=
   (V'.xFin * x'.2.val).val * vecToMatrix l * (V.xFin * x.2.val)⁻¹.val

@@ -49,15 +49,13 @@ lemma exists_conj_localCongruence_le {j : ℕ} (x : Gf D.E (D.Y j)) :
     (((isOpen_localIntGL w).preimage (continuous_conj (x.atPlace w))).mem_nhds (by simp))).exists
 
 open scoped Classical in
-/-- The least local congruence level at all places of `Q` that stays integral after conjugation.
-Rewritten from `New.Data.exists_conj_pow_mem_stdLevel`. -/
+/-- The least local congruence level at all places of `Q` that stays integral after conjugation. -/
 def conjCongruenceExponent {j : ℕ} (x : Gf D.E (D.Y j)) : ℕ :=
   Nat.find (exists_conj_localCongruence_le ϑ x)
 
 open scoped Classical in
 /-- If `x` is integral outside `Q ∪ Q̄`, the specified power of a conjugate of an element in
-`levelY ϑ j` lies in the lattice stabiliser.
-Rewritten from `New.Data.exists_conj_pow_mem_stdLevel`. -/
+`levelY ϑ j` lies in the lattice stabiliser. -/
 lemma conjPow_mem_stdLevel {j : ℕ} {x : Gf D.E (D.Y j)}
     (hx : ∀ w : FinPlace D.E, ¬(w ∈ ϑ.Q ∨ star w ∈ ϑ.Q) → x.atPlace w ∈ localIntGL (D.Y j) w) :
     ∀ u ∈ levelY ϑ j, (x * u * x⁻¹) ^ ϑ.normQ ^ conjCongruenceExponent ϑ x ∈
@@ -94,7 +92,7 @@ structure IsStageCut (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) (T : Finset (Gf D.E (D.
   /-- The points over `T` are integral at the places that do not divide `ϑ.normQ`. -/
   integral : ∀ x : Gf D.E (D.Y j), ↑x ∈ T →
     x ∈ localLevel (D.Y j) {w : FinPlace D.E | ↑ϑ.normQ ∉ w.asIdeal}
-  /-- On `T` the multiplicity divides a specified power of `ϑ.normQ`. Rewritten from `IsStageCut.multiplicity_dvd_pow`. -/
+  /-- On `T` the multiplicity divides a specified power of `ϑ.normQ`. -/
   multiplicity_dvd_explicit_pow : ∀ x : Gf D.E (D.Y j), ↑x ∈ T →
     let m := coverMultiplicity (D.gradingY j hj).besselFin (stdLevel D.E (D.Y j)) T x
     m ∣ ϑ.normQ ^ Seesaw.divisorPowerExponent m
@@ -184,7 +182,7 @@ lemma mem_localLevel_of_mem_cutPoints {j : ℕ} {hj : j ≤ 2 * D.ϱ + 1} {x : G
   | succ k => exact (isStageCut_cutPoints ϑ k hj).integral x hx
 
 /-- If the class of a point `x` lies in `cutPoints ϑ j`, then its multiplicity
-`cutMultiplicity ϑ j hj x` divides some power `ϑ.normQ ^ n` of `ϑ.normQ`. Rewritten from `exists_cutMultiplicity_dvd`. -/
+`cutMultiplicity ϑ j hj x` divides some power `ϑ.normQ ^ n` of `ϑ.normQ`. -/
 lemma cutMultiplicity_dvd_explicit_pow {j : ℕ} {hj : j ≤ 2 * D.ϱ + 1} {x : Gf D.E (D.Y j)}
     (hx : ↑x ∈ cutPoints ϑ j hj) : let m := cutMultiplicity ϑ j hj x
     m ∣ ϑ.normQ ^ Seesaw.divisorPowerExponent m := by

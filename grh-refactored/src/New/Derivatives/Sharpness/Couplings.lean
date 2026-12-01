@@ -105,8 +105,7 @@ open IsLocalRing
 
 variable {p : ℕ} [Fact p.Prime] {X Y : Type}
 
-/-- The constant coefficient of a unit series, with inverse in the valuation ring.
-Rewritten from `exists_pderiv_mul_expSubst`. -/
+/-- The constant coefficient of a unit series, with inverse in the valuation ring. -/
 noncomputable def constantUnit {W : MvPowerSeries X (valRingCp p)} (hW : IsUnit W) :
     (valRingCp p)ˣ :=
   let a := W.constantCoeff
@@ -114,15 +113,14 @@ noncomputable def constantUnit {W : MvPowerSeries X (valRingCp p)} (hW : IsUnit 
   .mkOfMulEqOne a ⟨(a : ℂ_[p])⁻¹, (norm_inv _).trans_le (by simp [ha])⟩
     (Subtype.ext (mul_inv_cancel₀ (norm_ne_zero_iff.1 (ha.trans_ne one_ne_zero))))
 
-/-- The integral logarithmic derivative of the unit factor.
-Rewritten from `exists_pderiv_mul_expSubst`. -/
+/-- The integral logarithmic derivative of the unit factor. -/
 noncomputable def logDerivative {W : MvPowerSeries X (valRingCp p)} (hW : IsUnit W) (x : X) :=
   pderiv x W * W.invOfUnit (constantUnit hW)
 
 /-- For integral series `W`, `Ξ` with `W` a unit and `Ξ(0) = 0`, and for any scalar `κ ∈ ℂ_[p]`, the
 logarithmic derivative of `W exp (κ Ξ)` in the variable `x` is `κ ∂Ξ + B` with `B = ∂W / W`
 integral. Here `expSubst a` is the series `exp a` and `seriesToCp` views an integral series as a
-series over `ℂ_[p]`. Rewritten from `exists_pderiv_mul_expSubst`. -/
+series over `ℂ_[p]`. -/
 lemma logDerivative_spec {W Ξ : MvPowerSeries X (valRingCp p)} (hW : IsUnit W)
     (hΞ : Ξ.constantCoeff = 0) (κ : ℂ_[p]) (x : X) :
     pderiv x (seriesToCp W * expSubst (κ • seriesToCp Ξ)) =
@@ -147,8 +145,7 @@ noncomputable def integralDerivStep {κ : ℂ_[p]} (hκ : 1 < ‖κ‖) (y : Y)
 
 /-- Let `κ ∈ ℂ_[p]` have norm greater than `1`, and let `∂` be the derivative in the variable `y`.
 If `∂G = (κ A + B) G` with `A`, `B` integral, then for integral `g` we have `∂(g G) = κ g' G` with
-`g'` integral and congruent to `g A` modulo the maximal ideal.
-Rewritten with the coefficient `integralDerivStep`. -/
+`g'` integral and congruent to `g A` modulo the maximal ideal. -/
 lemma integralDerivStep_spec {κ : ℂ_[p]} (hκ : 1 < ‖κ‖) {G : MvPowerSeries Y ℂ_[p]}
     {A B : MvPowerSeries Y (valRingCp p)} {y : Y}
     (hG : pderiv y G = (κ • seriesToCp A + seriesToCp B) * G)
@@ -166,8 +163,7 @@ lemma integralDerivStep_spec {κ : ℂ_[p]} (hκ : 1 < ‖κ‖) {G : MvPowerSer
   linear_combination
     -(pderiv y (seriesToCp g) + seriesToCp g * seriesToCp B) * G * h_cancel
 
-/-- Apply the integral derivative step once per index in the given order.
-Rewritten from `exists_jet_mul_prod_X`. -/
+/-- Apply the integral derivative step once per index in the given order. -/
 noncomputable def iteratedDeriv {ι : Type} {κ : ℂ_[p]} (hκ : 1 < ‖κ‖) (t : ι → Y)
     (A B : ι → MvPowerSeries Y (valRingCp p)) (L : List ι) : MvPowerSeries Y (valRingCp p) :=
   L.foldr (fun i g ↦ integralDerivStep hκ (t i) (A i) (B i) g) 1
@@ -175,7 +171,7 @@ noncomputable def iteratedDeriv {ι : Type} {κ : ℂ_[p]} (hκ : 1 < ‖κ‖) 
 /-- Let `κ ∈ ℂ_[p]` have norm greater than `1`. If `∂_(t i) G = (κ A_i + B_i) G` with `A_i`, `B_i`
 integral, then `(∏_(i ∈ T) ∂_(t i)) G = κ ^ #T g G` with `g` integral and congruent to `∏ A_i`
 modulo the maximal ideal. The identity is stated after applying each differential operator `f(∂)`
-and evaluating at `0`: `jet ℂ_[p] f G` is `f(∂) G (0)`. Rewritten from `exists_jet_mul_prod_X`. -/
+and evaluating at `0`: `jet ℂ_[p] f G` is `f(∂) G (0)`. -/
 lemma iteratedDeriv_spec {κ : ℂ_[p]} (hκ : 1 < ‖κ‖) {G : MvPowerSeries Y ℂ_[p]} {ι : Type}
     {t : ι → Y} {A B : ι → MvPowerSeries Y (valRingCp p)}
     (hG : ∀ i, pderiv (t i) G = (κ • seriesToCp (A i) + seriesToCp (B i)) * G)
@@ -354,8 +350,7 @@ lemma monomial_mul_prod_X_partner {R : Type} [CommRing R] (pr : ℕ → Φ → �
   simp [pairExponent, partnerDegree, prod_sigma, MvPolynomial.X_pow_eq_monomial,
     Finsupp.mapDomain_finsetSum, ← MvPolynomial.monomial_sum_one]
 
-/-- The iterated derivative coefficient for the product of copies.
-Rewritten from `exists_jet_prod_copySubst_couplingSubst`. -/
+/-- The iterated derivative coefficient for the product of copies. -/
 noncomputable def copyDeriv {X ι : Type} [Fintype X] {κ : ℂ_[p]} (hκ : 1 < ‖κ‖)
     {W : MvPowerSeries X (valRingCp p)} (hW : IsUnit W) (Ξ : MvPowerSeries X (valRingCp p))
     (t : ι → X) (L : List ι) :=
@@ -365,7 +360,7 @@ noncomputable def copyDeriv {X ι : Type} [Fintype X] {κ : ℂ_[p]} (hκ : 1 < 
 /-- Let `κ ∈ ℂ_[p]` have norm greater than `1`, let `F = W exp (κ Ξ)` with `W`, `Ξ` integral, `W` a
 unit and `Ξ(0) = 0`, let `δ 0 = 1` and let `G = F(z' + z'') ∏_(c ≠ 0) F(δ_c z')` in two copies `z'`,
 `z''` of the variables. Differentiating `G` in the variables `z''_(t i)`, `i ∈ T`, gives
-`κ ^ #T g G` with `g` integral and `g(z', 0) ≡ ∏ ∂_(t i) Ξ` modulo the maximal ideal. Rewritten from `exists_jet_prod_copySubst_couplingSubst`. -/
+`κ ^ #T g G` with `g` integral and `g(z', 0) ≡ ∏ ∂_(t i) Ξ` modulo the maximal ideal. -/
 lemma copyDeriv_spec {X ι : Type} [Fintype X] {κ : ℂ_[p]} (hκ : 1 < ‖κ‖)
     {W Ξ : MvPowerSeries X (valRingCp p)} (hW : IsUnit W) (hΞ : Ξ.constantCoeff = 0)
     {F : MvPowerSeries X ℂ_[p]} (hF : F = seriesToCp W * expSubst (κ • seriesToCp Ξ))
@@ -508,8 +503,7 @@ lemma isUnit_of_rescale_thetaProd_eq [PadicPlace p] {J X : Type} [Fintype J] [Fi
   rw [isUnit_iff_constantCoeff, isUnit_integer_iff_norm_eq_one, h_const, norm_one]
 
 /-- The product of the scaled copies has integral coefficients when the squares of the
-scales sum to zero and the additional rescaling satisfies the valuation bound.
-Rewritten from `New.CMLattice.exists_prod_rescale_rescale_thetaProd_eq`. -/
+scales sum to zero and the additional rescaling satisfies the valuation bound. -/
 lemma rescale_scaledThetaProd_mem_range [PadicPlace p] {J X : Type} [Fintype J] [Fintype X]
     {μ : J → X → ℂ_[p]} (m : J → ℕ) {δ : Fin 6 → ℤ_[p]} {ϖ : ℂ_[p]}
     (hδ : ∑ c : Fin 6, δ c ^ 2 = 0)
@@ -522,8 +516,7 @@ lemma norm_coeff_le_one_of_mem_seriesToCp_range {X : Type} {F : MvPowerSeries X 
   obtain ⟨G, rfl⟩ := hF
   exact (coeff a G).property
 
-/-- Read the coefficients of the rescaled product in the valuation ring.
-Rewritten from `New.CMLattice.exists_prod_rescale_rescale_thetaProd_eq`. -/
+/-- Read the coefficients of the rescaled product in the valuation ring. -/
 noncomputable def integralScaledThetaProd [PadicPlace p] {J X : Type} [Fintype J] [Fintype X]
     (μ : J → X → ℂ_[p]) (m : J → ℕ) (δ : Fin 6 → ℤ_[p]) (ϖ : ℂ_[p])
     (h : (C.scaledThetaProd μ m δ).rescale (fun _ : X ↦ ϖ) ∈ seriesToCp.range) :

@@ -1,5 +1,5 @@
 # grh-snapshot：左 ['New.Data.weylNormSq_compositeLift_le', 'New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum']／右 ['New.Data.heightLe_inv_ratio']
-閉包 左 5182、右 8416、共通 4720、極大 73（表示 50）
+閉包 左 5185、右 8413、共通 4723、極大 74（表示 51）
 | 宣言 | モジュール | 種類 | 左からの距離 | 右からの距離 | 閉包 |
 |---|---|---|---:|---:|---:|
 | `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | New.UpperBound.Kernels.JetConjugatesAndBounds | thm | 3 | 4 | 3468 |
@@ -8,9 +8,9 @@
 | `New.Parameters.norm_iota_periodFactor_eq_one` | New.Derivatives.Vacuum.TightFrames | thm | 5 | 7 | 1827 |
 | `New.Data.hasWeight_liftChar` | New.Foundation.Fields.LevelAndTwists | thm | 2 | 5 | 1595 |
 | `New.Parameters.hasNormalForm_atRoot` | New.Derivatives.FormalGroup.ThetaProducts | thm | 5 | 6 | 1087 |
-| `New.Data.card_stdClasses_le_exp` | New.UpperBound.Size.Estimates | thm | 2 | 4 | 974 |
+| `New.Data.card_stdClasses_le_exp` | New.UpperBound.Size.Estimates | thm | 2 | 4 | 975 |
 | `New.Space.jetSeries_mul_eq_rescale` | New.Derivatives.FormalGroup.Resolution | thm | 5 | 9 | 946 |
-| `New.Data.classAut_eq_bot_of_le_chosenLevel` | New.Foundation.Objects.LiftChains | thm | 3 | 2 | 671 |
+| `New.Data.classAut_eq_bot_of_le_chosenLevel` | New.Foundation.Objects.LiftChains | thm | 3 | 2 | 672 |
 | `New.Data.principalLevel_le_chosenLevel` | New.Foundation.Objects.LiftChains | thm | 3 | 4 | 458 |
 | `New.Data.jetSize_le_add` | New.UpperBound.Size.Estimates | thm | 3 | 2 | 458 |
 | `New.Data.TameChar.pow` | New.Foundation.Fields.LevelAndTwists | def | 2 | 2 | 454 |
@@ -38,10 +38,11 @@
 | `New.Data.weight_le_liftWeight_sub` | New.Foundation.Fields.LevelAndTwists | thm | 5 | 8 | 350 |
 | `New.Data.ne_d_of_placeClass_eq` | New.Derivatives.Sharpness.NearPairs | thm | 4 | 9 | 349 |
 | `New.Data.errorUnit` | New.Reduction.Data.AdmissibleData | def | 1 | 1 | 348 |
+| `New.Data.n_apply_zero` | New.Reduction.Data.AdmissibleData | thm | 5 | 5 | 345 |
 | `New.Data.norm_map_star_piMBar_sq` | New.UpperBound.Size.Estimates | thm | 3 | 4 | 345 |
 | `New.Data.t_odd` | New.Reduction.Data.Magnitudes | thm | 5 | 5 | 344 |
 | `New.Data.norm_star_piMBar_le_one` | New.UpperBound.Divisibility.ChainValuation | thm | 2 | 6 | 344 |
-| `New.Data.r_add_six_le_t` | New.Reduction.Data.Magnitudes | thm | 4 | 7 | 343 |
+| `New.Data.r_add_six_le_t` | New.Reduction.Data.Magnitudes | thm | 4 | 8 | 343 |
 | `New.Data.placeClass_of_mem_bPlaces` | New.Reduction.Data.AdmissibleData | thm | 4 | 9 | 342 |
 | `New.HasNormalForm.rescale` | New.Derivatives.FormalGroup.NormalForm | thm | 5 | 6 | 25 |
 | `New.diagonalWeight_one` | New.UpperBound.Kernels.ThetaLiftGauge | thm | 3 | 8 | 24 |

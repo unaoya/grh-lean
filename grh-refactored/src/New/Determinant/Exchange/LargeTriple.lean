@@ -38,7 +38,7 @@ when `W₁` splits off a hyperbolic plane.
   with a specified coefficient.
 * `New.Exchange.IsPeriodIdentity`: the identity of periods over `[U W₁]` between real slices.
 * `New.Exchange.standardExchangeAt_of_periodIdentity`,
-  `New.Exchange.rowColExchangeIdentity_of_periods`: the identity for `V = V' ⊕ W₁`, where `X` is
+  `New.Exchange.norm_sq_and_standardExchangeAt_of_periodIdentity`: the identity for `V = V' ⊕ W₁`, where `X` is
   `W₁` plus a hyperbolic space, follows from an identity of periods over `[U W₁]`, for one character
   and for all characters, when `W₁` splits off a hyperbolic plane.
 
@@ -1250,7 +1250,7 @@ the standard exchange has coefficient `periodExchangeCoefficient D V' 𝔠 σ' �
 The squared norm divided by the square of that scale is
 `L_*(rk V - rk X / 2) * (‖period 𝔠‖ ^ 2 / L_*(rk W₁ / 2))`.
 Here `L_*(e) = lValueProdInt 𝔠 e`, the product of squared absolute L-values and residue powers. -/
-lemma rowColExchangeIdentity_of_periods [IsBaseAdapted D₁] {σ' : b ⊕ b ⊕ n ≃ m}
+lemma norm_sq_and_standardExchangeAt_of_periodIdentity [IsBaseAdapted D₁] {σ' : b ⊕ b ⊕ n ≃ m}
     {v : PairFock E r (t' ⊕ᵥ s)} {v' : PairFock E r t'} (period : SplitTameChar E μ → ℂ)
     (hn : 2 ∣ card n) {ρ : GInf E (t' ⊕ᵥ s) → ℝ} (hρ₀ : 0 ≤ ρ)
     (hρ_ne_near_one : ∀ᶠ h : GInf E (t' ⊕ᵥ s) in nhds 1, ρ h ≠ 0)

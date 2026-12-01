@@ -182,8 +182,7 @@ def indexEquivY : ∀ j < D.m, D.X j ⊕ Fin (2 * D.ϱ + 1 - j) ≃ D.Y j
 /-- There is a hermitian space with the signs of `Y_j` that is standard for `D.m ≤ j` and that, for
 `j < D.m`, has the Gram matrix `gradedGram` (identity on `X_j`, antidiagonal on the string) and, up
 to an integral change of basis that is trivial at the chosen places, the lattice basis
-`gradedLatticeBasis`. The lattice basis of `V` is the finite part `V.xFin` of its point.
-Rewritten from `New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` using an explicit complex frame. -/
+`gradedLatticeBasis`. The lattice basis of `V` is the finite part `V.xFin` of its point. -/
 lemma exists_space_isStd_of_le_and_gram_eq_of_lt :
     ∃ V : Space D.E (D.Y j) (D.signsY j),
       -- (a) for `D.m ≤ j` the space is standard
@@ -247,28 +246,25 @@ lemma exists_space_isStd_of_le_and_gram_eq_of_lt :
 
 /-- The hermitian space `Y_j` with its lattice `𝖬_j`, chosen as in
 `exists_space_isStd_of_le_and_gram_eq_of_lt`. Its properties are `isStd_spaceY_of_le`,
-`spaceY_gram_eq` and `spaceYFiniteChange_spec`.
-Rewritten using the signed standard space directly for `m ≤ j`. -/
+`spaceY_gram_eq` and `spaceYFiniteChange_spec`. -/
 def spaceY : Space D.E (D.Y j) (D.signsY j) :=
   if D.m ≤ j then signedSpace D.E (D.signsY j)
   else (D.exists_space_isStd_of_le_and_gram_eq_of_lt j).choose
 
-/-- For `D.m ≤ j` the space `Y_j` is standard: all its signs are `1` and its point is `1`.
-Rewritten using the standard branch. -/
+/-- For `D.m ≤ j` the space `Y_j` is standard: all its signs are `1` and its point is `1`. -/
 lemma isStd_spaceY_of_le (hj : D.m ≤ j) : (D.spaceY j).IsStd := by
   rw [spaceY, ite_eq_left hj]
   exact isStd_signedSpace (D.gridSigns_eq_one hj)
 
 /-- For `j < D.m` the Gram matrix of `Y_j` is `gradedGram`: the identity on `X_j` and antidiagonal
 on a string of `2 ϱ + 1 - j` further vectors, with entries `1` except for `-N` at the middle vector
-if there is one. Rewritten using the lower branch. -/
+if there is one. -/
 lemma spaceY_gram_eq (hj : j < D.m) :
     (D.spaceY j).J = gradedGram (D.indexEquivY j hj) (D.N : D.E) := by
   rw [spaceY, ite_eq_right hj.not_ge]
   exact ((D.exists_space_isStd_of_le_and_gram_eq_of_lt j).choose_spec.right hj).left
 
-/-- The explicit graded lattice basis is invertible.
-Rewritten from `New.Data.exists_spaceY_xFin_eq`. -/
+/-- The explicit graded lattice basis is invertible. -/
 lemma isUnit_gradedLatticeBasis (hj : j < D.m) :
     IsUnit (gradedLatticeBasis (D.indexEquivY j hj) D.ideleA D.piNIdele (D.latticeScale j)) := by
   have h := ((D.exists_space_isStd_of_le_and_gram_eq_of_lt j).choose_spec.right hj).right
@@ -277,15 +273,13 @@ lemma isUnit_gradedLatticeBasis (hj : j < D.m) :
   rw [← hk]
   exact Units.isUnit _
 
-/-- The finite change from the graded lattice basis to the basis of the chosen space.
-Rewritten from `New.Data.exists_spaceY_xFin_eq`. -/
+/-- The finite change from the graded lattice basis to the basis of the chosen space. -/
 noncomputable def spaceYFiniteChange (hj : j < D.m) : GL (D.Y j) (𝔸f D.E) :=
   (Matrix.GeneralLinearGroup.mk''
     (gradedLatticeBasis (D.indexEquivY j hj) D.ideleA D.piNIdele (D.latticeScale j))
     ((Matrix.isUnit_iff_isUnit_det _).mp (D.isUnit_gradedLatticeBasis j hj)))⁻¹ * (D.spaceY j).xFin
 
-/-- Multiplying by the computed change gives the finite basis of the chosen space.
-Rewritten from `New.Data.exists_spaceY_xFin_eq`. -/
+/-- Multiplying by the computed change gives the finite basis of the chosen space. -/
 lemma spaceY_xFin_eq (hj : j < D.m) :
     (D.spaceY j).xFin.val =
       gradedLatticeBasis (D.indexEquivY j hj) D.ideleA D.piNIdele (D.latticeScale j) *
@@ -306,8 +300,7 @@ private lemma spaceYFiniteChange_eq_of_xFin_eq (hj : j < D.m) {k : GL (D.Y j) (�
   change L⁻¹ * (D.spaceY j).xFin = k
   rw [heq, inv_mul_cancel_left]
 
-/-- The computed change of basis is integral.
-Rewritten from `New.Data.exists_spaceY_xFin_eq`. -/
+/-- The computed change of basis is integral. -/
 lemma spaceYFiniteChange_mem (hj : j < D.m) :
     D.spaceYFiniteChange j hj ∈ intGL (D.Y j) (Ô D.E) := by
   have h : ∃ k : intGL (D.Y j) (Ô D.E), (D.spaceY j).xFin.val =
@@ -318,8 +311,7 @@ lemma spaceYFiniteChange_mem (hj : j < D.m) :
   obtain ⟨k, hk⟩ := h
   exact (D.spaceYFiniteChange_eq_of_xFin_eq j hj hk).symm ▸ k.property
 
-/-- At each chosen place the computed change of basis reduces to the identity.
-Rewritten from `New.Data.exists_spaceY_xFin_eq`. -/
+/-- At each chosen place the computed change of basis reduces to the identity. -/
 lemma spaceYFiniteChange_spec (hj : j < D.m) (x : Σ i : Fin 2, D.ChosenPlace i) :
     intGL.map (reduceAt (D.chosenPlace x)) ⟨_, D.spaceYFiniteChange_mem j hj⟩ = 1 := by
   have h : ∃ k : intGL (D.Y j) (Ô D.E),

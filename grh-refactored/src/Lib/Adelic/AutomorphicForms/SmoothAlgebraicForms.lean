@@ -23,7 +23,7 @@ and the power `e τ` of the determinant.
 * `New.smoothPairing`, `New.smoothPairing_formTranslation`: a pairing B of coefficient vectors
   invariant under `New.Space.weightRep` gives a pairing of forms, by integration over Γ\G_f,
   invariant under G_f.
-* `New.IsHCParam.eq_hcParameter`, `New.IsHCParam.exists_decreasingPosition_eq`: the entries of a
+* `New.IsHCParam.eq_hcParameter`, `New.IsHCParam.image_eq`: the entries of a
   parameter `l` are those of `New.hcParameter`, in the decreasing order of `l`;
   `New.IsHCParam.lowestKType_eq`: the highest weight that `l` determines.
 * `New.highestVector_cyclic`: for injective `l w` and signs all 1, the highest vector
@@ -478,28 +478,14 @@ lemma IsHCParam.decreasingPositionIndex_spec (h : IsHCParam κ e l) (w : Φ)
   exact ⟨hi, (h.eq_hcParameter w i).trans (congrArg _ hi), fun x hx ↦
     hi ▸ decreasingPosition_lt_card_of_lt hx⟩
 
-/-- For a parameter `l` of `(κ, e)`, every position q < |n| is taken: some index i is at position q
-in the decreasing order of `l w`, its entry is entry q of the parameter, and for each x below that
-entry more than q entries of `l w` exceed x.
-HANDOFF: use `decreasingPositionIndex` and `IsHCParam.decreasingPositionIndex_spec`. -/
-lemma IsHCParam.exists_decreasingPosition_eq (h : IsHCParam κ e l) (w : Φ) {q : ℕ}
-    (hq : q < Fintype.card n) :
-    ∃ i : n,
-      decreasingPosition (l w) i = q ∧
-      l w i = hcParameter κ e (Fintype.card n) w q ∧
-      ∀ x : ℤ, x < l w i → q < #{k : n | x < l w k} := by
-  classical
-  obtain ⟨order⟩ := Fintype.truncEquivFin n
-  exact ⟨_, h.decreasingPositionIndex_spec w order.symm ⟨q, hq⟩⟩
-
 /-- The entries of `l w` are the first `card n` entries of the decreasing parameter. -/
 lemma IsHCParam.image_eq (h : IsHCParam κ e l) (w : Φ) :
     univ.image (l w) = (range (Fintype.card n)).image (hcParameter κ e (Fintype.card n) w) := by
   ext y
   simp only [mem_image, mem_univ, true_and, mem_range]
   refine ⟨fun ⟨i, hi⟩ ↦ by simpa only [← hi, eq_comm] using (h w).2 i, fun ⟨p, hp, hy⟩ ↦ ?_⟩
-  obtain ⟨i, -, hi, -⟩ := h.exists_decreasingPosition_eq w hp
-  exact ⟨i, hi.trans hy⟩
+  obtain ⟨i, hi⟩ := exists_decreasingPosition_eq_of_injective (h.injective w) hp
+  exact ⟨i, (h.eq_hcParameter w i).trans ((congrArg _ hi).trans hy)⟩
 
 /-- For a parameter `l` of `(κ, e)` and every natural number `c`, the vector `l w` satisfies
 `New.HCParam.HasGap c`: its entries are distinct and of the parity of `card n - 1`, and the gap

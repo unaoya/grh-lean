@@ -248,8 +248,7 @@ lemma edgeStep_inv_mul_mem_localIntGL_iff (q : n ≃ Fin k) (hp : l.valuation E 
   rw [← conj_blockScaling_mem_localIntGL_iff q hp]
   simp [edgeStep, mul_assoc]
 
-/-- The rational local integers map to the integers of the completion.
-Rewritten from `New.Columns.exists_edgeStep_eq`. -/
+/-- The rational local integers map to the integers of the completion. -/
 private def edgeLocalIntegers (l : FinPlace E) : valuationRingAt l →+* LocInt l :=
   ((algebraMap E (LocField l)).comp (valuationRingAt l).subtype).codRestrict (LocInt l).toSubring
     fun a ↦ by
@@ -257,8 +256,7 @@ private def edgeLocalIntegers (l : FinPlace E) : valuationRingAt l →+* LocInt 
       rw [v_algebraMap_eq_valuation]
       exact a.property
 
-/-- Rational local integers lift any residue, already via the global integers.
-Rewritten from `New.Columns.exists_edgeStep_eq`. -/
+/-- Rational local integers lift any residue, already via the global integers. -/
 private lemma edgeLocalResidue_surjective :
     Function.Surjective ((IsLocalRing.residue (LocInt l)).comp (edgeLocalIntegers l)) := by
   intro x
@@ -269,8 +267,7 @@ private lemma edgeLocalResidue_surjective :
     exact l.intValuation_le_one a⟩
   exact ⟨b, ha⟩
 
-/-- Conjugation by the depth-one diagonal keeps the kernel of reduction integral.
-Rewritten from `New.Columns.exists_edgeStep_eq`. -/
+/-- Conjugation by the depth-one diagonal keeps the kernel of reduction integral. -/
 private lemma conj_blockScaling_mem_of_reduceGL_eq_one (q : n ≃ Fin k)
     (hp : l.valuation E p = exp (-1)) (u : localIntGL n l)
     (hu : reduceGL u = 1) :
@@ -315,8 +312,7 @@ private lemma conj_blockScaling_mem_of_reduceGL_eq_one (q : n ≃ Fin k)
   rw [hu, inv_one]
 
 /-- Every right coset in the depth-one Hecke double coset has an edge representative.
-Only the residue of the local integral matrix is needed.
-Rewritten from `New.Columns.exists_edgeStep_eq`. -/
+Only the residue of the local integral matrix is needed. -/
 lemma exists_edgeStep_eq_of_localIntegral (q : n ≃ Fin k) (hp : l.valuation E p = exp (-1))
     (hr : r < k) {g : Gf E n} (hg : g.atPlace l ∈ localIntGL n l) {z : GL n (LocField l)}
     (hz : z ∈ basicDoubleCoset n l r) :
@@ -685,7 +681,7 @@ end Variables
 
 /-- The number of coordinates of the first definite space exceeds one. -/
 lemma columnWeylRank {P : Parameters} (D : Data P) : 1 < Fintype.card (D.X 0) := by
-  have h_card : Fintype.card (D.X 0) = D.k := by simp [D.card_X 0, Data.n]
+  have h_card : Fintype.card (D.X 0) = D.k := by simp [D.card_X 0]
   exact D.one_lt_k.trans_eq h_card.symm
 
 /-- The positive column heights below the rank of the first definite space are confined to one. -/
@@ -693,7 +689,7 @@ lemma columnWeightOneRow {P : Parameters} {D : Data P} {τ : D.Φ} {b : ℕ}
     (hb : (if τ ∈ D.aPlaces then D.a else 0) = b) :
     ∀ i > 0, i < Fintype.card (D.X 0) → D.columnCount τ i = if i = 1 then b else 0 := by
   intro i _ hi
-  have h_card : Fintype.card (D.X 0) = D.k := by simp [D.card_X 0, Data.n]
+  have h_card : Fintype.card (D.X 0) = D.k := by simp [D.card_X 0]
   rw [h_card] at hi
   by_cases hn : i = 1
   · rw [ite_eq_left hn, hn, D.columnCount_one]
@@ -702,8 +698,7 @@ lemma columnWeightOneRow {P : Parameters} {D : Data P} {τ : D.Φ} {b : ℕ}
     exact D.columnCount_eq_zero_of_lt_k τ hn hi
 
 /-- The one-row weight at `τ` identifies its Weyl indices with degree-`b` monomials
-in the numbering `q`.
-Rewritten from `New.Columns.exists_schur_eq_symPowMatrix`. -/
+in the numbering `q`. -/
 noncomputable def schurMonomialEquiv {P : Parameters} {D : Data P} (q : D.X 0 ≃ Fin D.k)
     {τ : D.Φ} {b : ℕ} (hb : (if τ ∈ D.aPlaces then D.a else 0) = b) :
     WeylIndex (D.X 0) (fun _ : Unit ↦ D.columnCount τ) ≃ Monomials (Fin D.k) b :=
@@ -721,8 +716,7 @@ lemma schurMonomialEquiv_spec {P : Parameters} {D : Data P} (q : D.X 0 ≃ Fin D
   exact oneRowMonomialEquiv_spec q.symm (columnWeylRank D) (columnWeightOneRow hb) c z i j
 
 /-- Split the Weyl indices into monomials at the places numbered by `t` and Weyl indices
-at the remaining places.
-Rewritten from `New.Columns.exists_weylIndex_equiv`. -/
+at the remaining places. -/
 noncomputable def columnWeylEquiv {P : Parameters} {D : Data P} {N : ℕ} [NeZero N]
     {Q : D.Φ → Prop} [DecidablePred Q] (q : D.X 0 ≃ Fin D.k) (t : ZMod N ≃ Subtype Q)
     (h_aPlace : ∀ s : ZMod N, (t s).val ∈ D.aPlaces) :
@@ -776,8 +770,7 @@ noncomputable def columnLocalMatrix {P : Parameters} {D : Data P} {p : ℕ} [Fac
   else 1
 
 /-- The integral Schur matrix on the chosen places is the untwisted Weyl representation
-of their integral matrices.
-Rewritten from `New.Columns.exists_schur_eq_map`. -/
+of their integral matrices. -/
 noncomputable def columnIntegralSchur {P : Parameters} {D : Data P} {p : ℕ} [Fact p.Prime] [PadicPlace p]
     {S : D.Φ → Prop} [DecidablePred S] {γ : GL (D.X 0) D.E}
     (hγ : ∀ τ ∈ D.aPlaces, S τ →
@@ -801,7 +794,7 @@ lemma columnIntegralSchur_spec {P : Parameters} {D : Data P} {p : ℕ} [Fact p.P
     · rw [columnLocalMatrix, dite_eq_left hτ]
       rfl
     · rw [columnLocalMatrix, dite_eq_right hτ]
-      have q : D.X 0 ≃ Fin D.k := Fintype.equivFinOfCardEq (by simp [D.card_X 0, Data.n])
+      have q : D.X 0 ≃ Fin D.k := Fintype.equivFinOfCardEq (by simp [D.card_X 0])
       let ψ := schurMonomialEquiv q (b := 0) (ite_eq_right hτ)
       have hψ := schurMonomialEquiv_spec q (b := 0) (ite_eq_right hτ)
       have h_const (z : Matrix (D.X 0) (D.X 0) ℂ)
@@ -925,7 +918,7 @@ lemma isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle {P : Parameters} 
   have : Fintype (ParahoricCosets (valuationRingAt l) D.k r) := .ofFinite _
   -- The edges, the splitting `J` of the weight space, and the integral matrices `m e` by which the
   -- rational parts of the edges act outside `Q`.
-  have q : D.X 0 ≃ Fin D.k := Fintype.equivFinOfCardEq (by simp [D.card_X 0, Data.n])
+  have q : D.X 0 ≃ Fin D.k := Fintype.equivFinOfCardEq (by simp [D.card_X 0])
   obtain ⟨C⟩ : Nonempty (HeckeEdges D.k p r (D.levelX 0) hl) :=
     nonempty_heckeEdges r (D.levelX 0) hl q (hΛ.natCast_mem_asIdeal hlΛ)
   have h_aPlace (i : ZMod N) : (t i).val ∈ D.aPlaces := ((hQ (t i)).1 (t i).2).1

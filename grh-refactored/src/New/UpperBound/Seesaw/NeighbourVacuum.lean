@@ -161,16 +161,15 @@ lemma v_selfOrConj_eq_one (hκ : IsScalingAtM N β δ κ) {ι ι' : Type} (b : �
   split_ifs
   exacts [hκ.v_eq_one w hw, (v_star_apply ..).trans (hκ.v_eq_one (star w) (by simpa using hw))]
 
-/-- The component supported over the conjugate closure of the chosen places.
-Rewritten from `exists_finHeisenbergOp_vacElem_eq_of_coprime`. -/
+/-- The component supported over the conjugate closure of the chosen places. -/
 noncomputable def translationAtPlaces {I : Type} (P : Finset (FinPlace E)) (y : I → 𝔸f E) : I → 𝔸f E :=
   (idem (P : Set (FinPlace E)).conjClosure : 𝔸f E) • y
 
-/-- The complementary translation. Rewritten from `exists_finHeisenbergOp_vacElem_eq_of_coprime`. -/
+/-- The complementary translation. -/
 noncomputable def translationAway {I : Type} (P : Finset (FinPlace E)) (y : I → 𝔸f E) : I → 𝔸f E :=
   y - translationAtPlaces P y
 
-/-- Phase for removing the component over the chosen places. Rewritten from `exists_finHeisenbergOp_vacElem_eq_of_coprime`. -/
+/-- Phase for removing the component over the chosen places. -/
 noncomputable def translationAwayPhase {I : Type} [Fintype I] (P : Finset (FinPlace E)) (y : I → 𝔸f E) : ℂ :=
   vacuumShiftPhase y (-translationAtPlaces P y)
 
@@ -179,8 +178,7 @@ omit [Fintype X] [DecidableEq X] [Fintype X''] [DecidableEq X''] in
 `N` and `n` prime to `N`. Let `W` be a hermitian space on the entries of a matrix with two blocks of
 rows. If the rows of `y` have denominator at most `β` in the first block and `β̄` in the second
 (`selfOrConj β`) away from `n`, the translate of the vacuum of `W` by `y` is a root of unity times
-the translate by a matrix `y'` that has the same denominators and vanishes above `N`.
-Rewritten using the explicit lattice-shift phase. Rewritten from `exists_finHeisenbergOp_vacElem_eq_of_coprime`. -/
+the translate by a matrix `y'` that has the same denominators and vanishes above `N`. -/
 lemma translationAway_spec (hP : IsSplitLevel P N)
     (hκ : IsScalingAtM N β δ κ)
     {ι ι' ι'' : Type} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι'] [Fintype ι'']
@@ -295,8 +293,7 @@ In `stdPairSpace`, the space `Hom(X', (X ⊕ Unit)⁻ ⊕ (X'' ⊕ Unit))`, add 
 `N` at `P` the translates, by `neighbourTranslation X X'' y`, of the translate of the vacuum by `z`.
 The sum is a root of unity times the image under `arrowTensor` of `gluedTranslate N P (t₁, t₂)`, the
 glued tensor of the translates by `t₁`, `t₂` of the vacua of the two edges, for some `t₁`, `t₂` with
-`β̄ t₁`, `β̄ t₂` integral away from `n`.
-Rewritten from the neighbour translation identity by specifying both edge translations. -/
+`β̄ t₁`, `β̄ t₂` integral away from `n`. -/
 noncomputable def neighbourFirstTranslation (z : PairIndex X X'' × X' → 𝔸f E) (i : X' × (X ⊕ Unit)) : 𝔸f E :=
   (normNegOne (E := E) : 𝔸f E) * star (z (Sum.inl i.2, i.1))
 
@@ -350,8 +347,7 @@ these representatives, and read the result on the two edges `Hom(X ⊕ Unit, X')
 vacua of the edges and `β̄ t₁`, `β̄ t₂` are integral away from `n`. Its coefficients, times the
 number of integral matrices modulo `β`, are integral away from `n`. The proposition `boundHyp` is
 arbitrary; if it holds, the absolute sum of the coefficients is at most `1` under every automorphism
-of `ℂ`.
-Rewritten using `neighbourTranslationPhase`. -/
+of `ℂ`. -/
 theorem isAdmissibleCombination_finHeisenbergOp_sum_neighbourCosetRep
     (hπ : IsSplitSquarefree P (N : E) π) (hκ : IsScalingAtM N β δ κ) {n : ℕ} (boundHyp : Prop)
     {x : PairIndex X X'' × X' → 𝔸f E}

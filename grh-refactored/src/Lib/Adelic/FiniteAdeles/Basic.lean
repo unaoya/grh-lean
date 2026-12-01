@@ -562,7 +562,7 @@ variable (E) in
 /-- Let M be a module over the finite adeles of E with a topology making scalar multiplication
 continuous. For K compact and U a neighbourhood of 0 in M, some nonzero natural number N has
 Nx in U for all x in K.
-HANDOFF: use `minimumCompactMultiplier` and its specification. -/
+The least positive multiplier is `minimumCompactMultiplier`. -/
 lemma exists_natCast_smul_mem_of_isCompact {M : Type*} [AddCommMonoid M] [Module (𝔸f E) M]
     [TopologicalSpace M] [ContinuousSMul (𝔸f E) M] {K U : Set M} (hK : IsCompact K)
     (hU : U ∈ nhds 0) : ∃ N : ℕ, N ≠ 0 ∧ ∀ x ∈ K, (N : 𝔸f E) • x ∈ U := by
@@ -604,7 +604,7 @@ lemma mem_nhds_zero_finAdele_iff {U : Set (𝔸f E)} :
   exact Filter.mem_of_superset h_nhds (forall_mem_image.2 hU)
 
 /-- Finitely many finite adeles are carried into Ô E by one nonzero natural number.
-HANDOFF: use `minimumCommonDenominator` and its specification. -/
+The least positive common denominator is `minimumCommonDenominator`. -/
 lemma exists_forall_mul_mem_Ô {ι : Sort*} [Finite ι] (x : ι → 𝔸f E) :
     ∃ N : ℕ, N ≠ 0 ∧ ∀ i : ι, (N : 𝔸f E) * x i ∈ Ô E := by
   simpa using exists_natCast_smul_mem_of_isCompact E (finite_range x).isCompact
@@ -817,13 +817,6 @@ open scoped Classical in
 lemma finAdeleResidueRepresentative_spec {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
     (x : 𝔸f E) : x - algebraMap E (𝔸f E) (finAdeleResidueRepresentative basis x) ∈ Ô E :=
   Fin.find_spec (finAdeleResidueCandidate_exists basis x)
-
-/-- Every finite adele is the sum of an element of `E` and an integral finite adele.
-HANDOFF: use `finAdeleResidueRepresentative` with a supplied integral basis, or use
-`exists_finAdeleResidueNumerator` and `finAdeleResidueOfNumerator` for the CRT argument. -/
-lemma exists_sub_mem_Ô (x : 𝔸f E) : ∃ a : E, x - a ∈ Ô E :=
-  let ⟨b, hb⟩ := exists_finAdeleResidueNumerator x
-  ⟨finAdeleResidueOfNumerator x b, hb⟩
 
 attribute [local instance] rightUniformSpace isUniformAddGroup_of_addCommGroup
   completeSpace_of_weaklyLocallyCompactSpace in

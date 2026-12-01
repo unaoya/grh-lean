@@ -73,15 +73,13 @@ def IsIntegralAbove (p : ℕ) (y : E) : Prop :=
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- Remove the entire `p`-part of a common denominator of a finite family of finite adeles.
-Rewritten from `New.Parameters.exists_coprime_mul_mem_of_mem_integralAfter`. -/
+/-- Remove the entire `p`-part of a common denominator of a finite family of finite adeles. -/
 noncomputable def finiteAdeleCoprimeDenominator {I : Type*} [Finite I] (p : ℕ)
     (x : I → 𝔸f E) : ℕ :=
   let D := minimumCommonDenominator x
   D / p ^ padicValNat p D
 
-/-- The prime-to-`p` denominator clears a family that is integral above `p`.
-Rewritten from `New.Parameters.exists_coprime_mul_mem_of_mem_integralAfter`. -/
+/-- The prime-to-`p` denominator clears a family that is integral above `p`. -/
 lemma finiteAdeleCoprimeDenominator_spec {I : Type*} [Finite I] {x : I → 𝔸f E}
     (hx : ∀ i (w : FinPlace E), ↑p ∈ w.asIdeal → Valued.v (x i w) ≤ 1) :
     let N := finiteAdeleCoprimeDenominator p x
@@ -108,13 +106,11 @@ lemma finiteAdeleCoprimeDenominator_spec {I : Type*} [Finite I] {x : I → 𝔸f
     rw [← h_factor, Nat.cast_mul, Nat.cast_pow] at h_clear
     simpa [h_unit] using h_clear
 
-/-- The prime-to-`p` denominator of a number field element.
-Rewritten from `New.IsIntegralAbove.exists_mul_eq`. -/
+/-- The prime-to-`p` denominator of a number field element. -/
 noncomputable def IsIntegralAbove.coprimeDenominator (p : ℕ) (y : E) : ℕ :=
   finiteAdeleCoprimeDenominator p (fun _ : Unit ↦ algebraMap E (𝔸f E) y)
 
-/-- For an element integral above `p`, the denominator prime to `p` clears all denominators.
-Rewritten from `New.IsIntegralAbove.exists_mul_eq`. -/
+/-- For an element integral above `p`, the denominator prime to `p` clears all denominators. -/
 lemma IsIntegralAbove.coprimeDenominator_spec {y : E} (hy : IsIntegralAbove p y) :
     let N := IsIntegralAbove.coprimeDenominator p y
     p.Coprime N ∧ IsIntegral ℤ ((N : E) * y) := by

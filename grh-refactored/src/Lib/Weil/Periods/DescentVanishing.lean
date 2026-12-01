@@ -553,8 +553,9 @@ continuous in `h`. -/
 lemma continuous_blockPeriod {Y : G E (1 : n → ℤˣ) → ℂ} (hY_cont : Continuous Y)
     (hY_inv : (stdSpace E n).Γ.FixesLeft Y) (h₁ : G E (1 : n₁ → ℤˣ)) :
     Continuous (blockPeriod o hs Y h₁) := by
-  obtain ⟨C, hC⟩ :=
-    (isRapid_of_isCocompact hY_cont hY_inv (stdSpace E n).isCocompact_Gamma).bounded
+  let C := formSupNorm Y
+  have hC :=
+    (isRapid_of_isCocompact hY_cont hY_inv (stdSpace E n).isCocompact_Gamma).norm_le_formSupNorm
   exact continuous_of_dominated (by fun_prop) (fun h ↦ .of_forall fun h₂ ↦ hC _)
     (integrable_const C) (.of_forall (by fun_prop))
 

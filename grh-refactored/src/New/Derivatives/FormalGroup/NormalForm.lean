@@ -166,8 +166,7 @@ lemma HasNormalForm.of_dvd_sub {π : valRingCp p}
       ← map_add, hG, sub_add_cancel]
   exact ⟨W * V, by rw [hF, h_exp, map_mul seriesToCp W V, mul_assoc]⟩
 
-/-- Remove the exponential of the coupling sum from the rescaled series.
-Rewritten from `HasNormalForm.exists_subst_eq_mul_expSubst`. -/
+/-- Remove the exponential of the coupling sum from the rescaled series. -/
 noncomputable def normalPrefactor (S : Set ℕ) (pr : ℕ → Φ → Φ) (ϖ : ℂ_[p])
     (l : ℕ → ℕ → valRingCp p) (F : MvPowerSeries (Φ × c) ℂ_[p]) :=
   F.rescale (fun _ ↦ ϖ) * expSubst (-((ϖ ^ (p + 1) / p) • seriesToCp (couplingSum S pr l)))
@@ -189,8 +188,7 @@ lemma HasNormalForm.prefactor_integral (hF : HasNormalForm S pr ϖ l F) (n : Φ 
   rw [HasNormalForm.prefactor_eq hW]
   exact (coeff n W).property
 
-/-- The integral factor after substituting the series `Z`.
-Rewritten from `HasNormalForm.exists_subst_eq_mul_expSubst`. -/
+/-- The integral factor after substituting the series `Z`. -/
 noncomputable def HasNormalForm.substFactor (hF : HasNormalForm S pr ϖ l F) {τ : Type}
     (Z : Φ × c → MvPowerSeries τ (valRingCp p)) : MvPowerSeries τ (valRingCp p) :=
   let W : MvPowerSeries (Φ × c) (valRingCp p) := fun n ↦ ⟨_, hF.prefactor_integral n⟩
@@ -198,7 +196,7 @@ noncomputable def HasNormalForm.substFactor (hF : HasNormalForm S pr ϖ l F) {τ
 
 /-- Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W`
 integral. If the series `Z_x` are integral without constant term, then `F(ϖ Z)` is an integral
-series times `exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e(Z) ^ p ^ j)`. Rewritten from `HasNormalForm.exists_subst_eq_mul_expSubst`. -/
+series times `exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e(Z) ^ p ^ j)`. -/
 lemma HasNormalForm.substFactor_spec (hF : HasNormalForm S pr ϖ l F) {τ : Type}
     {Z : Φ × c → MvPowerSeries τ (valRingCp p)} (hZ : ∀ x : Φ × c, constantCoeff (Z x) = 0) :
     F.subst (fun x : Φ × c ↦ ϖ • seriesToCp (Z x)) =
@@ -335,8 +333,7 @@ lemma coeff_partnerPowerSum_self (e : ℕ) (x : Φ × c) :
   simp [partnerPowerSum, coeff_X_pow,
     Finsupp.single_left_inj (pow_ne_zero e (Fact.out : p.Prime).ne_zero)]
 
-/-- A nonzero coefficient of a partner power sum has singleton support, which gives its variable.
-Rewritten from `New.exists_single_of_coeff_partnerPowerSum_ne_zero`. -/
+/-- A nonzero coefficient of a partner power sum has singleton support, which gives its variable. -/
 lemma support_of_coeff_partnerPowerSum_ne_zero {e : ℕ} {y : Φ × c} {d : Φ × c →₀ ℕ}
     (h_ne : coeff d (partnerPowerSum (p := p) pr e y) ≠ 0) :
     d.support.Nonempty ∧
@@ -429,8 +426,7 @@ lemma residue_coeff_pderiv_couplingSum (hS : 0 ∉ S) {e : ℕ} (he : e ∈ S) (
 
 /-- Let `Ξ = couplingSum S pr l` be the series `∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`. If `0 ∉ S`, then
 modulo the maximal ideal of `𝒪 = valRingCp p` the series `∂Ξ / ∂z_y` has only monomials
-`z_x ^ p ^ e` with `e ∈ S` and `y = (pr e τ, i)` the partner of `x = (τ, i)` for `e`.
-Rewritten from `New.exists_eq_single_of_residue_coeff_pderiv_ne_zero`. -/
+`z_x ^ p ^ e` with `e ∈ S` and `y = (pr e τ, i)` the partner of `x = (τ, i)` for `e`. -/
 lemma support_of_residue_coeff_pderiv_ne_zero (hS : 0 ∉ S) {y : Φ × c} {d : Φ × c →₀ ℕ}
     (h_ne : residue (valRingCp p) (coeff d (pderiv y (couplingSum S pr l))) ≠ 0) :
     let e := Nat.log p d.degree

@@ -155,7 +155,8 @@ lemma normalizeUnitaryFamily_spec {J : Matrix m m ℂ} {r : (m → ℂ) → U J}
 /-- Let `x₀ ≠ 0` be isotropic for the form of `signMatrix ε`, the diagonal matrix of the signs `ε`.
 There are elements `k x` of its unitary group `USign ε`, smooth in `x`, that carry `x₀` to `x` for
 all isotropic `x` near `x₀`.
-HANDOFF: use `normalizeUnitaryFamily` when the local reflection family is provided. -/
+For a supplied local reflection family, `normalizeUnitaryFamily` gives the normalized family of
+isometries. -/
 lemma exists_contDiff_eventually_mulVec_eq {ε : m → ℤˣ} {x₀ : m → ℂ} (h_ne : x₀ ≠ 0)
     (h_iso : star x₀ ⬝ᵥ signMatrix ε *ᵥ x₀ = 0) :
     ∃ k : (m → ℂ) → USign ε, ContDiff ℝ ∞ (fun x : m → ℂ ↦ (k x : Matrix m m ℂ)) ∧

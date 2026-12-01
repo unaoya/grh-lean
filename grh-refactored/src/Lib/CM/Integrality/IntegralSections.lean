@@ -310,8 +310,8 @@ private lemma translatedX_halvingNode_injective :
 
 /-- The two polynomials of a section of degree `m`, interpolated at the abscissae
 `translatedX (t / 2 ^ (i + 1))` for `0 ≤ i ≤ m`. The odd part of `f / θ ^ m`
-divided by `2 y + a₁ x`, the derivative of `translatedX`, gives the values of the second polynomial.
-Rewritten from `New.CMLattice.exists_eq_theta_pow_mul_eval`. -/
+divided by `2 y + a₁ x`, the derivative of `translatedX`, gives the values of the second
+polynomial. -/
 noncomputable def sectionPolynomials (m : ℕ) (f : ℂ → ℂ) : Polynomial ℂ × Polynomial ℂ :=
   let z (i : ℕ) := C.halvingPoint (i + 1)
   let x (i : ℕ) := C.translatedX (z i)
@@ -372,7 +372,7 @@ private lemma sectionPolynomials_eq_of_representation {P₀ P₁ : Polynomial �
       (fun i _ ↦ (h_odd i).symm)).symm
 
 /-- The explicitly interpolated polynomials have the pole order bounds and recover the section
-off the lattice translate. Rewritten from `New.CMLattice.exists_eq_theta_pow_mul_eval`. -/
+off the lattice translate. -/
 lemma sectionPolynomials_spec (hf : f ∈ C.sections m) :
     (∀ i : ℕ, (C.sectionPolynomials m f).1.coeff i ≠ 0 → 2 * i ≤ m) ∧
     (∀ i : ℕ, (C.sectionPolynomials m f).2.coeff i ≠ 0 → 2 * i + 3 ≤ m) ∧
@@ -383,8 +383,7 @@ lemma sectionPolynomials_spec (hf : f ∈ C.sections m) :
   rw [C.sectionPolynomials_eq_of_representation h₀ h₁ h_eq]
   exact ⟨h₀, h₁, h_eq⟩
 
-/-- For an even section, the first interpolated polynomial gives the expansion in `translatedX`.
-Rewritten from `New.CMLattice.exists_eq_theta_pow_mul_eval_of_even`. -/
+/-- For an even section, the first interpolated polynomial gives the expansion in `translatedX`. -/
 lemma sectionPolynomials_even_spec (hf : f ∈ C.sections m) (hf_even : f.Even) :
     (∀ i : ℕ, (C.sectionPolynomials m f).1.coeff i ≠ 0 → 2 * i ≤ m) ∧
     ∀ z : ℂ, z + C.t ∉ C.Λ → f z = C.θ z ^ m *
@@ -607,8 +606,7 @@ a `p`-adic place. Let `f` be an even section of degree `m` (a theta function for
 form `m H` and multiplier `χ ^ m`) whose torsion values all have `ιₚ`-norm at most `1`. Then
 `f = ∑ Rᵢ θ ^ (m - 2 i) σ ^ (2 i)` for a polynomial `R` with `ιₚ`-integral coefficients and degree
 at most `m / 2`, and the Taylor series of `f` at `0` is that of `θ ^ m R(x)`, where
-`x(z) = ℘(z + t) - ℘(t)` is `translatedX`; these are the clauses of `IsIntegralEvenExpansion`.
-Rewritten from `New.CMLattice.exists_polynomial_of_even`. -/
+`x(z) = ℘(z + t) - ℘(t)` is `translatedX`; these are the clauses of `IsIntegralEvenExpansion`. -/
 lemma sectionPolynomials_integralEvenExpansion {f : ℂ → ℂ} {m : ℕ} (hf : f ∈ C.sections m)
     (h_int : C.HasIntegralValues m f) (hf_even : f.Even) :
     C.IsIntegralEvenExpansion m f (C.sectionPolynomials m f).1 := by
@@ -660,8 +658,7 @@ lemma exists_taylorVia_eq_theta_pow_mul_of_mem_span {s : Set (ℕ × ℕ × ℕ)
       taylorAtZero_mul analyticAt_const hg, taylorAtZero_const, map_mul, map_C, smul_eq_C_mul]
 
 /-- Divide the Taylor series of a section by the corresponding power of theta, whose constant
-coefficient is one.
-Rewritten from `New.CMLattice.exists_taylorVia_eq_theta_pow_mul`. -/
+coefficient is one. -/
 noncomputable def thetaTaylorQuotient (m : ℕ) (f : ℂ → ℂ) : ℂ_[p]⟦X⟧ :=
   taylorVia ιₚ f * (taylorVia ιₚ C.θ ^ m).invOfUnit 1
 
@@ -671,8 +668,7 @@ points `u` satisfy `‖ιₚ f[u]‖ ≤ 1`. Then the Taylor series of `f` at `0
 coefficients, is the `m`-th power of that of the degree-one theta function `θ` times an element of
 `integralSeriesRing`, the ring `𝒪[[y]]` of integral power series in the series of
 `y(z) = ½(℘′(z + t) − a₁ x(z))` (`translatedY`), where `x(z) = ℘(z + t) − ℘(t)` and `t` is the
-chosen point of order two.
-Rewritten from `New.CMLattice.exists_taylorVia_eq_theta_pow_mul`. -/
+chosen point of order two. -/
 lemma thetaTaylorQuotient_spec (hf : f ∈ C.sections m) (h_int : C.HasIntegralValues m f) :
     C.thetaTaylorQuotient m f ∈ C.integralSeriesRing ∧
       taylorVia ιₚ f = taylorVia ιₚ C.θ ^ m * C.thetaTaylorQuotient m f := by

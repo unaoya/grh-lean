@@ -65,8 +65,7 @@ noncomputable def congruenceTail {R : Type*} [Semiring R] (m i : ℕ) (G : R⟦X
 
 /-- Let `G` be a series over the ring of integers `𝒪 = valRingCp p` of `ℂ_p`, read over `ℂ_p` by
 `seriesToCp`, and let `i < m`. The part `congruencePart m i` of `G` in the degrees `≡ i` mod `m` is
-`l X ^ i + X ^ (i + m) H` with `l ∈ 𝒪` and `H ∈ 𝒪[[X]]`.
-Rewritten using the initial coefficient and shifted tail. -/
+`l X ^ i + X ^ (i + m) H` with `l ∈ 𝒪` and `H ∈ 𝒪[[X]]`. -/
 lemma congruencePart_eq_smul_X_pow_add {p : ℕ} [Fact p.Prime] {m i : ℕ} (hi : i < m)
     (G : (valRingCp p)⟦X⟧) :
     congruencePart m i (seriesToCp G) = (coeff i G).val • X ^ i +
@@ -254,8 +253,7 @@ lemma smul_exponentSeries {ϖ : ℂ_[p]} (hϖ0 : ϖ ≠ 0) :
     (ϖ ^ (p + 1) / p) • C.exponentSeries ϖ = -rescale ϖ C.negLogThetaPart := by
   simp [exponentSeries, smul_smul, hϖ0, (Fact.out : p.Prime).ne_zero]
 
-/-- Integral factor in the rescaled theta series.
-Rewritten from `exists_rescale_theta_eq_mul_expSubst`. -/
+/-- Integral factor in the rescaled theta series. -/
 noncomputable def integralThetaFactor {ϖ : ℂ_[p]} (hϖ : ‖ϖ‖ ≤ p ^ (-varpiValuation d p)) :
     (valRingCp p)⟦X⟧ :=
   integralCoefficients _ (C.rescale_mem_range_seriesToCp hϖ C.expSubst_negLogThetaPart_sub_mem)
@@ -263,7 +261,7 @@ noncomputable def integralThetaFactor {ϖ : ℂ_[p]} (hϖ : ‖ϖ‖ ≤ p ^ (-v
 /-- Let `θ` be the Taylor series of `C.θ`, the twisted translate of the sigma function of `C` by the
 point `C.t` of order two, normalised to `θ(0) = 1` and read in `ℂ_p` by the embedding `ιₚ`. Let
 `ϖ ≠ 0` have valuation at least `ρ_p = v(π_p) / (q_p - 1)`. Then `θ(ϖ z) = W exp (c_ϖ Ξ₁)` for a
-series `W` over the integers of `ℂ_p`. Rewritten from `exists_rescale_theta_eq_mul_expSubst`. -/
+series `W` over the integers of `ℂ_p`. -/
 lemma integralThetaFactor_spec {ϖ : ℂ_[p]} (hϖ0 : ϖ ≠ 0)
     (hϖ : ‖ϖ‖ ≤ p ^ (-varpiValuation d p)) :
     rescale ϖ (taylorVia ιₚ C.θ) =
@@ -279,26 +277,22 @@ lemma integralThetaFactor_spec {ϖ : ℂ_[p]} (hϖ0 : ϖ ≠ 0)
 
 /-! ## Step 2: the functional equation -/
 
-/-- The coefficients in the formal parameter, before splitting by congruence class.
-Rewritten from `exists_congruencePart_eq_smul_formalParam_pow_add`. -/
+/-- The coefficients in the formal parameter, before splitting by congruence class. -/
 noncomputable def inParameter {H : ℂ_[p]⟦X⟧} (hH : H ∈ C.integralSeriesRing) : (valRingCp p)⟦X⟧ :=
   integralCoefficients _ (C.subst_inverseFormalParameter_mem_range hH)
 
-/-- Leading coefficient in the congruence class of `i`.
-Rewritten from `exists_congruencePart_eq_smul_formalParam_pow_add`. -/
+/-- Leading coefficient in the congruence class of `i`. -/
 noncomputable def classLeadingCoeff {H : ℂ_[p]⟦X⟧} (hH : H ∈ C.integralSeriesRing) (i : ℕ) :=
   coeff i (C.inParameter hH)
 
-/-- The rest of the congruence class after removing the leading power of the parameter.
-Rewritten from `exists_congruencePart_eq_smul_formalParam_pow_add`. -/
+/-- The rest of the congruence class after removing the leading power of the parameter. -/
 noncomputable def classRemainder {H : ℂ_[p]⟦X⟧} (hH : H ∈ C.integralSeriesRing) (i : ℕ) :=
   subst C.formalParam (seriesToCp (congruenceTail (primeNorm d p - 1) i (C.inParameter hH)))
 
 /-- Let `T = C.formalParam` be the formal parameter, the part in the degrees `≡ 1` mod `q_p - 1` of
 the Taylor series of `C.translatedY`, so that `C.integralSeriesRing = 𝒪[[T]]`. Let `i < q_p - 1`.
 For `H ∈ 𝒪[[T]]` the part of `H` in the degrees `≡ i` mod `q_p - 1` has the form
-`l T ^ i + T ^ (i + q_p - 1) H'` with `l ∈ 𝒪` and `H' ∈ 𝒪[[T]]`.
-Rewritten using the explicit coefficient and tail before substitution. Rewritten from `exists_congruencePart_eq_smul_formalParam_pow_add`. -/
+`l T ^ i + T ^ (i + q_p - 1) H'` with `l ∈ 𝒪` and `H' ∈ 𝒪[[T]]`. -/
 lemma classRemainder_spec {i : ℕ} (hi : i < primeNorm d p - 1)
     {H : ℂ_[p]⟦X⟧} (hH : H ∈ C.integralSeriesRing) :
     C.classRemainder hH i ∈ C.integralSeriesRing ∧
@@ -412,8 +406,7 @@ lemma scaledExponentFrobeniusTail_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
       simp only [map_mul, map_pow, smul_pow, smul_mul_assoc]
       module
 
-/-- The integral leading coefficient after normalization in the exponent's functional equation.
-Rewritten from `New.CMLattice.exists_functional_equation_exponentSeries`. -/
+/-- The integral leading coefficient after normalization in the exponent's functional equation. -/
 noncomputable def exponentCongruenceCoeff {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1)
     (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p)) : valRingCp p :=
   let u : ℂ_[p] := -(ιₚ (piPrime d p) * ϖ ^ leastFlatDegree d p /
@@ -517,8 +510,7 @@ lemma norm_coeff_exponentSeries_sub_le_of_inert {ϖ : ℂ_[p]} {Y : (valRingCp p
   exact C.norm_coeff_exponentSeries_sub_le hp (by omega)
     (by simpa only [h_degree, coeff_smul, smul_eq_mul] using hl n)
 
-/-- The exponent series read over the valuation ring at an inert prime.
-Rewritten from `New.CMLattice.exists_seriesToCp_eq_exponentSeries_of_inert`. -/
+/-- The exponent series read over the valuation ring at an inert prime. -/
 noncomputable def integralExponentOfInert {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
     (h_inert : chiK d p = -1) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
     (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y) : (valRingCp p)⟦X⟧ :=
@@ -581,8 +573,7 @@ lemma norm_coeff_exponentSeries_sub_le_of_ramified {ϖ : ℂ_[p]} {Y : (valRingC
   · rw [ite_eq_right hn, mul_zero, sub_zero]
     exact C.norm_coeff_exponentSeries_sub_le hp (by omega) (hl n)
 
-/-- The exponent series read over the valuation ring at the ramified prime.
-Rewritten from `New.CMLattice.exists_seriesToCp_eq_exponentSeries_of_ramified`. -/
+/-- The exponent series read over the valuation ring at the ramified prime. -/
 noncomputable def integralExponentOfRamified {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
     (hd : p = d) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
     (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y)
@@ -831,8 +822,7 @@ lemma two_mul_integralHalfOfOddPrime (hp : p ≠ 2) : 2 * integralHalfOfOddPrime
   change 2 * (2 : ℂ_[p])⁻¹ = 1
   exact mul_inv_cancel₀ (by norm_num)
 
-/-- The integral exponent at a given scale root, computed in the ramified or inert case.
-Rewritten from `New.CMLattice.exists_exponent_tsum`. -/
+/-- The integral exponent at a given scale root, computed in the ramified or inert case. -/
 noncomputable def CMLattice.integralExponentAtRoot {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1)
     (h_root : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
     (valRingCp p)⟦X⟧ :=
@@ -853,8 +843,7 @@ noncomputable def CMLattice.exponentCouplingCoefficient {ϖ : ℂ_[p]} (hp : chi
   else l
 
 /-- At the chosen scale root, theta factors into an integral series times the exponential of
-the integral exponent. Its reduction has the specified coupling coefficients.
-Rewritten from `New.CMLattice.exists_exponent_tsum`. -/
+the integral exponent. Its reduction has the specified coupling coefficients. -/
 theorem CMLattice.exponentAtRoot_spec {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1)
     (h_root : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
     let hϖ := (C.scaledFormalSeries_spec h_root).1

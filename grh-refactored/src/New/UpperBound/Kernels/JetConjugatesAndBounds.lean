@@ -158,8 +158,7 @@ noncomputable def New.Parameters.conjugatedJet {P : Parameters} {s : ℕ} {n : T
     map_add' := by simp
     map_smul' := by simp [smul_eq_C_mul] }
 
-/-- Use the left inverse of the renamed jets to return conjugated jets to the finite part.
-Rewritten from `New.Parameters.exists_isJetConjugation`. -/
+/-- Use the left inverse of the renamed jets to return conjugated jets to the finite part. -/
 noncomputable def New.Parameters.jetConjugationToFinitePart {P : Parameters} {s : ℕ} {n : Type}
     [Fintype n] [DecidableEq n] {ε : n → ℤˣ} (V : Space (E P s) n ε)
     (σ : Gal(ℂ/K P)) (t : ℂ) : 𝒮 V →ₛₗ[(σ : ℂ →+* ℂ)] V.finitePart :=
@@ -324,7 +323,7 @@ lemma New.Parameters.norm_vacuumFn_vecAtPoint_le {P : Parameters} {s : ℕ} {n :
   rw [vacuumFn, h_exponent, norm_mul, Complex.norm_real, norm_of_nonneg (exp_nonneg _)]
   exact mul_le_of_le_one_right (exp_nonneg _) (by split_ifs <;> simp [Circle.norm_coe])
 
-/-- Integer coordinate of the squared archimedean length. Rewritten from `exists_intCast_eq_norm_archCoords_sq`. -/
+/-- Integer coordinate of the squared archimedean length. -/
 noncomputable def New.Parameters.archSquaredLength {P : Parameters} {s : ℕ} {n : Type}
     [Fintype n] [DecidableEq n] (W : Space (E P s) n 1) (γ : n → P.E s) : ℤ :=
   ⌊‖W.archCoords γ‖ ^ 2⌋
@@ -335,7 +334,7 @@ and a point `x ∈ GL_n(𝔸)` with `xᴴ J x = 1`. For `γ ∈ E^n`, `W.vecAtPo
 Suppose that the finite parts of the coordinates of `x⁻¹ γ`, divided by the idele `α`, lie in the
 ring `Ô` of finite adeles integral at every finite place. Then the squared length of
 `W.archCoords γ` is an integer. Here `α = P.α s` is the inverse of a generator of the different of
-`E / K` at the places dividing `(1 + √-d) / 2`, and `1` at the other finite places. Rewritten from `exists_intCast_eq_norm_archCoords_sq`. -/
+`E / K` at the places dividing `(1 + √-d) / 2`, and `1` at the other finite places. -/
 lemma New.Parameters.archSquaredLength_spec {P : Parameters} {s : ℕ} {n : Type}
     [Fintype n] [DecidableEq n] (W : Space (E P s) n 1) {γ : n → P.E s}
     (hγ : ∀ i : n, finCoord (W.vecAtPoint γ) i ∈ Ô (P.E s)) :

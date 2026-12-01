@@ -245,7 +245,8 @@ lemma smoothCutoff_spec {Y : Type*} [HasContDiffBump X] [NormedAddCommGroup Y]
 
 /-- A map from a finite-dimensional real normed space to a real normed space that is of class
 `C^ω` at `x` (analytic, if the target is complete) agrees near `x` with a globally smooth map.
-HANDOFF: use `smoothCutoff` with bump radii contained in the analytic neighborhood. -/
+For two bump radii inside the neighborhood of smoothness, `smoothCutoff` agrees with the function
+near the center. -/
 lemma exists_contDiff_eventuallyEq {Y : Type*} [FiniteDimensional ℝ X] [NormedAddCommGroup Y]
     [NormedSpace ℝ Y] {f : X → Y} {x : X} (hf : ContDiffAt ℝ ω f x) :
     ∃ g : X → Y, ContDiff ℝ ∞ g ∧ g =ᶠ[nhds x] f := by

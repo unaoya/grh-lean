@@ -29,10 +29,10 @@
 | 318 | `·CovolumeLe.sumElim` | ★ | `·covolumeLe_of_normSqAt_le`、`·posDef_gramMatrix` |  |
 | 353 | `·volume_ne_zero` | ★ |  |  |
 | 360 | `·norm_det_mul_det_gram_le_one` | ★ | `·norm_inner_le_one` |  |
-| 383 | `·eliminationMatrix_spec` | ★ | `·mem_integralVectors` |  |
+| 382 | `·eliminationMatrix_spec` | ★ | `·mem_integralVectors` |  |
 | 403 | `·norm_pow_mul_det_gram_le` | ★ | `·eliminationMatrix_spec`、`·norm_det_mul_det_gram_le_one` |  |
-| 444 | `·heightLe_pow_mul_det_gram` | ★ | `·norm_pow_mul_det_gram_le` |  |
-| 467 | `·covolume_add_index_nonneg` | ★ | `·CovolumeLe.norm_map_det_gram_le`、`·CovolumeLe.sumElim`、`·heightLe_pow_mul_det_gram`、`·volume_ne_zero` | `Data.integral_forms_long` |
+| 443 | `·heightLe_pow_mul_det_gram` | ★ | `·norm_pow_mul_det_gram_le` |  |
+| 466 | `·covolume_add_index_nonneg` | ★ | `·CovolumeLe.norm_map_det_gram_le`、`·CovolumeLe.sumElim`、`·heightLe_pow_mul_det_gram`、`·volume_ne_zero` | `Data.integral_forms_long` |
 
 ## 3. 名前空間の外で、主張に指定の定義が現れる宣言
 
@@ -49,7 +49,7 @@
 
 | 宣言 | 閉包 | うち New |
 |---|---:|---:|
-| `star_inequality` | 27498 | 11003 |
-| `Data.integral_forms_long` | 24966 | 8789 |
-| `Data.span_short_integralRamified_eq_top` | 9712 | 2837 |
+| `star_inequality` | 27501 | 11005 |
+| `Data.integral_forms_long` | 24969 | 8791 |
+| `Data.span_short_integralRamified_eq_top` | 9711 | 2839 |
 

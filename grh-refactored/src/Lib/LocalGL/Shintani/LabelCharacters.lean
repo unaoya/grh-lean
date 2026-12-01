@@ -313,7 +313,7 @@ lemma IsLabel.isChar_labelChar (hc : IsLabel r c) : IsChar ((labelChar T c).eval
   · have h_zero : (labelChar T c).evalGL (n := n) = 0 := by
       rw [← rankPart_labelChar T hc]
       funext g
-      simp [Hall.evalGL, h_card_ne]
+      simp [h_card_ne]
     simpa [h_zero] using isChar_of_mem_virtualChars (zero_mem _)
 
 /-- Green's function with label `c` lifts to itself over `ℕ` along the trivial extension `k/k`. This
@@ -385,14 +385,14 @@ lemma labelIdem_orthogonal : OrthogonalIdempotents (labelIdem (k := k) n) := by
         if d = c then Ξ c 1 / Fintype.card (GL n k) * Ξ c x⁻¹ else 0 by
     simpa [hc, hd, apply_ite (coeff · x), eq_comm (a := c),
       ← hc_isChar.apply_inv, mul_mul_mul_comm _ _ (_ / _), ← mul_sum, labelIdem,
-      coeff_mul_apply_right, Finsupp.sum_fintype] using h_coeff
+      coeff_mul_apply_right, Finsupp.sum_fintype, -Hall.evalGL_apply] using h_coeff
   grind
 
 /-- The coefficients of `e_c = New.labelIdem n c` form a class function on `GL_n(k)`: they are
 constant on conjugacy classes. -/
 lemma isClassFunction_labelIdem_coeff (c : Polynomial k) :
     IsClassFunction (labelIdem n c).coeff := by
-  aesop (add simp [labelIdem, isClassFunction_evalGL])
+  aesop (add simp [labelIdem, isClassFunction_evalGL]) (erase simp Hall.evalGL_apply)
 
 /-- Let χ be a multiplicative character of k whose name x_χ ∈ kˣ (`New.charName`) is not a root of
 the polynomial c, and let l be a nonzero vector. Here e_c = `labelIdem n c` is ∑ (Ξ_c(1)/|G|)·conj
@@ -481,10 +481,10 @@ lemma hyperplaneSum_mul_labelIdem {c : Polynomial k} {χ : MulChar k ℂ}
   have h_sum_zero : ∑ g : {g : GL n k // ∃ u : n → k, (g : Matrix n n k) = 1 + vecMulVec u l},
       (labelChar (faithfulChar k) c).evalGL (g.val * x⁻¹) * χ⁻¹ g.val.val.det = 0 := by
     change ∑ g : N, Ξ (g.val * x⁻¹) * χ⁻¹ (g : GL n k).val.det = 0
-    simpa [ρ, asAlgebraHom_eq_sum, LinearMap.ext_ring_iff] using
+    simpa [ρ, asAlgebraHom_eq_sum, LinearMap.ext_ring_iff, -Hall.evalGL_apply] using
       h_isChar.asAlgebraHom_groupAlgElem_eq_zero N.subtype x⁻¹ h_orth
   simp [hc, sum_ite, ← sum_subtype_eq_sum_filter, ← h_isChar.apply_inv, mul_assoc, ← mul_sum,
-    labelIdem, hyperplaneSum, coeff_mul_apply_right, Finsupp.sum_fintype, h_sum_zero]
+    labelIdem, hyperplaneSum, coeff_mul_apply_right, Finsupp.sum_fintype, h_sum_zero, -Hall.evalGL_apply]
 
 variable {k : ι → Type _} [∀ w : ι, Field (k w)] [∀ w : ι, Finite (k w)]
   (c : ∀ w : ι, Polynomial (k w))
@@ -661,7 +661,7 @@ lemma evalGL_labelChar_mul_det [Algebra k K]
     simp only [mul_scaleRoots_of_noZeroDivisors, map_mul, ih, mul_simClassOf, finsum_mul]
     refine finsum_congr fun W ↦ ?_
     rw [h_scale_irred hP_monic hP_irred hP_coeff hy, h_w_mul W, mul_mul_mul_comm]
-  simp [h_det_eq, h_scaleRoots_eq, a, Hall.evalGL]
+  simp [h_det_eq, h_scaleRoots_eq, a]
 
 end LabelTwist
 

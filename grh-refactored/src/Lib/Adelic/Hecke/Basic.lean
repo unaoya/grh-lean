@@ -130,7 +130,7 @@ lemma doubleCosetRightFactor_spec (e : Δ →* G) (K : Subgroup G)
 
 /-- If `r` is a system of representatives of the double cosets `e(Δ) \ G / K`, every `g` is
 `e γ * r c * k` with `γ ∈ Δ`, `c` a double coset and `k ∈ K`.
-HANDOFF: use `doubleCosetRightFactor` and `doubleCosetRightFactor_spec` once the left factor is supplied. -/
+For a supplied left factor, `doubleCosetRightFactor` computes the corresponding right factor. -/
 lemma exists_eq_map_mul_rep_mul (e : Δ →* G) (K : Subgroup G)
     {r : DoubleCoset.Quotient (e.range : Set G) K → G}
     (hr : ∀ c : DoubleCoset.Quotient (e.range : Set G) (K : Set G),

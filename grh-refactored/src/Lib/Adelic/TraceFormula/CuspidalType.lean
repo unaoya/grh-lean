@@ -110,7 +110,7 @@ lemma finMean_labelChar_radicalHom {c : k[X]} (hc_monic : c.Monic) (hc_irr : Irr
   have hW : Module.finrank k W ≠ 0 := by
     simpa [W, Nat.sub_eq_zero_iff_le, card_lt_iff_ne_univ] using hT_univ
   calc _ = finMean fun Z : Matrix n n k ↦ f (upperRightBlock T Z) := by
-        simp [f, χ, labelChar_eq_greenTau _ hc_irr hc_monic, Hall.evalGL, simClassOf_radicalHom]
+        simp [f, χ, labelChar_eq_greenTau _ hc_irr hc_monic, simClassOf_radicalHom]
     _ = χ.blockAverage (simClassOf (1 : Module.End k V)) (simClassOf (1 : Module.End k W)) :=
       (finMean_comp_upperRightBlock T f).trans (Hall.blockAverage_simClassOf χ 1 1).symm
     _ = 0 := by apply isCuspidal_greenTau <;> rwa [dim_simClassOf]
@@ -152,7 +152,7 @@ lemma sum_coeff_labelIdem_radicalHom {c : k[X]} (hc : IsLabel (Fintype.card n) c
     have h_conj : χ (y * (u * z)) = χ (u * (z * y)) := by
       rw [show y * (u * z) = y * (u * (z * y)) * y⁻¹ by group]
       exact isClassFunction_evalGL _ y
-    simp [← h_conj, labelIdem, hc, χ, groupAlgElem]
+    simp [← h_conj, labelIdem, hc, χ, groupAlgElem, -Hall.evalGL_apply]
   calc ∑ᶠ Z : Matrix n n k, (labelIdem n c).coeff (y * (U (ofAdd Z) * z))
       = χ 1 / Nat.card (GL n k) *
           starRingEnd ℂ (∑ Z : Matrix n n k, χ (U (ofAdd Z) * (z * y))) := by

@@ -399,15 +399,15 @@ lemma IsChainDatum.gaugeLe_compositeLift_of_isFullMark (hΨ : IsChainDatum ϑ Ψ
 end FixedPrime
 
 open scoped Classical in
-/-- Exponent in the local source module bound. Rewritten from `exists_colengthDvd_gaugeLe_compositeLift`. -/
+/-- Exponent in the local source module bound. -/
 noncomputable def localSourceExponent {P : Parameters} (D : Data P) (p : ℕ) : ℕ :=
   if p ∈ D.smallNonsplitPrimes then
     if D.IsExceptional p then ⌊D.loss p * finrank ℂ D.SourceForm⌋₊ else 0
   else if p = D.N then D.upIntegralExponent else 0
 
 open scoped Classical Pointwise in
-/-- The local source module, using the full mark at exceptional primes and the Up operator at the level.
-Rewritten from `exists_colengthDvd_gaugeLe_compositeLift`. -/
+/-- The local source module, using the full mark at exceptional primes and the Up operator at the
+level. -/
 noncomputable def localSourceModule {P : Parameters} (D : Data P) (p : ℕ) [hp : Fact p.Prime]
     [pl : PadicPlace p] : Submodule embValRing D.SourceForm :=
   if hm : p ∈ D.smallNonsplitPrimes then
@@ -426,8 +426,7 @@ noncomputable def localSourceModule {P : Parameters} (D : Data P) (p : ℕ) [hp 
 is the dimension of the space of source forms, and a module `S` of source forms whose integral
 members have index dividing `p ^ l` in the integral source forms (`New.ColengthDvd`), such that for
 every twist `ϑ` of level prime to `p` and every chain datum `Ψ` (`New.Data.IsChainDatum`) the
-composite lift of a ramified source form in `S` has valuation at least `gain p - allowedLoss p`.
-Rewritten from `exists_colengthDvd_gaugeLe_compositeLift`. -/
+composite lift of a ramified source form in `S` has valuation at least `gain p - allowedLoss p`. -/
 theorem localSourceModule_spec {P : Parameters} {D : Data P} {p : ℕ}
     [hp : Fact p.Prime] [PadicPlace p] :
     let l := D.localSourceExponent p

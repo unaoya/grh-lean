@@ -62,11 +62,11 @@ lemma coverMultiplicity_smul (p : S) (t : H ⧸ J) :
     ← image_smul_comm _ _ _ (by simp)]
   simp [← preimage_smul, mul_smul]
 
-/-- One copy of the base per prime factor suffices; the zero divisor requires a positive exponent.
-Rewritten from `exists_index_dvd_pow_of_pow_mem`. -/
+/-- One copy of the base per prime factor suffices; the zero divisor requires a positive
+exponent. -/
 def divisorPowerExponent (m : ℕ) : ℕ := max 1 m.primeFactorsList.length
 
-/-- A uniform exponent for divisors of powers. Rewritten from `exists_index_dvd_pow_of_pow_mem`. -/
+/-- A uniform exponent for divisors of powers. -/
 lemma divisorPowerExponent_spec {m q j : ℕ} (h : m ∣ q ^ j) : m ∣ q ^ divisorPowerExponent m := by
   by_cases hm : m = 0
   · subst m
@@ -87,7 +87,7 @@ lemma divisorPowerExponent_spec {m q j : ℕ} (h : m ∣ q ^ j) : m ∣ q ^ divi
 
 /-- If the `q ^ n`-th power of every element lies in a subgroup `K` of finite index, then the index
 of `K` divides a power of `q`: in the finite quotient by the normal core of `K`, the order of every
-element divides `q ^ n`. Rewritten from `exists_index_dvd_pow_of_pow_mem`. -/
+element divides `q ^ n`. -/
 lemma index_dvd_explicit_pow_of_pow_mem {G : Type*} [Group G] {K : Subgroup G} [K.FiniteIndex]
     {q n : ℕ} (h_pow : ∀ g : G, g ^ q ^ n ∈ K) :
     K.index ∣ q ^ divisorPowerExponent K.index := by
@@ -149,7 +149,7 @@ variable {E ι : Type*} [Field E] [CMType E] [Fintype ι] [DecidableEq ι]
 
 /-- Let `S`, `A` and `J ≤ A` be subgroups of the finite adelic unitary group `Gf E ι` with `A` a
 level, and suppose `(x * u * x⁻¹) ^ q ^ n ∈ A` for all `u ∈ J`. Then the index of `Z ⊓ A` in the
-stabiliser `Z` in `S` of the coset `x J` divides a power of `q`. Rewritten from `exists_index_stabilizer_dvd_pow`. -/
+stabiliser `Z` in `S` of the coset `x J` divides a power of `q`. -/
 lemma stabilizerIndex_dvd_explicit_pow {S A J : Subgroup (Gf E ι)} [hA : IsLevel A] (hJA : J ≤ A)
     {x : Gf E ι} {q n : ℕ} (hx : ∀ u ∈ J, (x * u * x⁻¹) ^ q ^ n ∈ A) :
     let m := ((A.subgroupOf S).subgroupOf (stabilizer S (x : Gf E ι ⧸ J))).index
@@ -189,8 +189,7 @@ lemma coverCutSet_finite {S A J : Subgroup (Gf E ι)} [hA : IsLevel A] [hJ : IsL
   obtain ⟨d, hd, hd_eq⟩ := hC hpt
   exact ⟨p * d, mul_mem_mul hp hd, eq_inv_smul_iff.1 hd_eq⟩
 
-/-- The finite cut obtained from the supplied orbit representatives.
-Rewritten from `New.Seesaw.exists_finset_coverMultiplicity_dvd_pow`. -/
+/-- The finite cut obtained from the supplied orbit representatives. -/
 noncomputable def coverCut {S A J : Subgroup (Gf E ι)} [IsLevel A] [IsLevel J]
     {D : Set (Gf E ι)} (hD : IsCompact D) {C : Set (Gf E ι ⧸ J)} (hC : C ⊆ mk '' D) :
     Finset (Gf E ι ⧸ J) :=
@@ -198,8 +197,7 @@ noncomputable def coverCut {S A J : Subgroup (Gf E ι)} [IsLevel A] [IsLevel J]
 
 /-- If `C` represents the orbits meeting the compact set `D`, the cut from `C` is stable under
 `S ⊓ A`, lies over `B`, and has multiplicities dividing powers of `q` on the cut or on any orbit
-meeting `D` by the condition `W`.
-Rewritten from `New.Seesaw.exists_finset_coverMultiplicity_dvd_pow`. -/
+meeting `D` by the condition `W`. -/
 lemma coverCut_spec {S A J : Subgroup (Gf E ι)} [IsLevel A] [IsLevel J]
     (hJA : J ≤ A) {D : Set (Gf E ι)} {q : ℕ} {B : Subgroup (Gf E ι)} (hD_compact : IsCompact D)
     {C : Set (Gf E ι ⧸ J)} (hC : C ⊆ mk '' D)
@@ -388,15 +386,13 @@ lemma integral_withDensity_mul_eq_mul {α : GInf E ε → ENNReal} (hα : Measur
   rw [volume_eq_prod, ← prod_withDensity hα hψ.coe_nnreal_ennreal, integral_prod_mul,
     integral_withDensity_eq_integral_smul hψ]
 
-/-- The Haar measure for which the finite Bessel subgroup meeting `A` has mass one.
-Rewritten from `Grading.exists_integral_eq_sum_over_cut`. -/
+/-- The Haar measure for which the finite Bessel subgroup meeting `A` has mass one. -/
 noncomputable def _root_.New.Grading.cutHaar (Y : Grading V N X s) (A : Subgroup (Gf E ι))
     [hA : IsLevel A] : Measure Y.besselFin :=
   haarMeasure (⟨⟨A.subgroupOf Y.besselFin, hA.isCompact.preimage_val⟩,
     ⟨1, hA.isOpen.preimage_val.interior_eq.ge A.one_mem⟩⟩ : TopologicalSpace.PositiveCompacts Y.besselFin)
 
-/-- Real-place integral after integrating the supplied cutoff in the finite Bessel coordinates.
-Rewritten from `Grading.exists_integral_eq_sum_over_cut`. -/
+/-- Real-place integral after integrating the supplied cutoff in the finite Bessel coordinates. -/
 noncomputable def _root_.New.Grading.cutIntegral (Y : Grading V N X s) (A : Subgroup (Gf E ι))
     [IsLevel A] (β : G E ε → ENNReal) (a : GInf E ε → ℂ) : ℂ :=
   ∫ g, a g ∂volume.withDensity (fun g ↦ ∫⁻ u : Y.besselFin, β (g, u) ∂Y.cutHaar A)
@@ -414,7 +410,7 @@ function `a` on `GInf E ε`, there is a constant `κ` with the following propert
 * `hf_supp`: `m ≠ 0` at the finite part of each point where `f ≠ 0`;
 * `h_period`: at each `t` with finite part in `T`, the integral of `r ↦ f (r * t)` over
   `Y.besselGroup` modulo `Y.ratBessel` is the index `stdLevelIndex J` of `J` in `stdLevel E ι` times
-  `a t.1 * b t.2`. Rewritten from `Grading.exists_integral_eq_sum_over_cut`. -/
+  `a t.1 * b t.2`. -/
 lemma _root_.New.Grading.cutIntegral_spec (A : Subgroup (Gf E ι)) [hA : IsLevel A]
     (β : G E ε → ENNReal) (hβ_cut : IsCutoff (haar : Measure Y.besselGroup) β) (a : GInf E ε → ℂ) :
     ∀ {J : Subgroup (Gf E ι)} [IsLevel J] {T : Finset (Gf E ι ⧸ J)} {f : G E ε → ℂ}

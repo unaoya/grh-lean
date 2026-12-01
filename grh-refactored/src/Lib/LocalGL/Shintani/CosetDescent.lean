@@ -181,7 +181,7 @@ private lemma evalGL_moebius_add_one_sub_constOne_pow_mul {m : ℕ} (γ : GL (Fi
   have h_zero : ((1 - constOne) ^ (m + 1) * -moebius : Hall k₀) (simClassOf γ.val.toLin') = 0 :=
     mul_apply_eq_zero_of_dim_lt (n := 0) (one_sub_constOne_pow_apply_eq_zero (m + 1)) (by simp) _
       (by simp [dim_simClassOf])
-  rw [evalGL, evalGL, Hall.add_apply, h_zero, add_zero]
+  rw [Hall.evalGL_apply, Hall.evalGL_apply, Hall.add_apply, h_zero, add_zero]
 
 /-- One step `J ↦ J - (constOne * J - 1)` of the iteration that approaches `moebius` takes
 `moebius + (1 - constOne) ^ N * -moebius` to the same expression with exponent `N + 1`. -/
@@ -237,7 +237,7 @@ lemma DescendsTo.iff_comp_inl_eq_evalGL :
     intro h_eq σ hσ s γ hs hγ
     obtain rfl : σ = 1 := σ.ext fun x ↦ hσ.le ⟨x, rfl⟩
     have hs_eq : s = inl (γ.map (algebraMap k' k')) := by simpa using hγ
-    simp [hs_eq, ← h_eq]
+    simpa [hs_eq] using congrFun h_eq γ
 
 /-- If in every rank some Z-combination of characters descends to F, then F lifts to some class
 function G over k'. -/
@@ -253,7 +253,7 @@ lemma Lift.exists_lift_of_descendsTo [Finite k']
   refine ⟨fun c ↦ X c.dim c, fun m ↦ ⟨Φ m, h_virt m, h_desc m, ?_⟩⟩
   rw [DescendsTo.iff_comp_inl_eq_evalGL, hX m]
   funext g
-  simp [evalGL, dim_simClassOf]
+  simp [dim_simClassOf]
 
 /-- Suppose Gal(k'/k) is trivial, F' on GL_n(k') is a Z-combination of characters, and F' agrees
 with F on GL_n(k). Then some Z-combination of characters of GL_n(k') ⋊ Gal(k'/k) descends
@@ -279,15 +279,15 @@ lemma Lift.rankPart_of_hasCommonLift {m : ℕ} (h : HasCommonLift Z F F' (Fin m)
   intro n
   obtain rfl | hn := eq_or_ne n m
   · -- In dimension `n` the two parts are `F` and `F'` themselves.
-    simpa [HasCommonLift, DescendsTo, DescendsOnCoset, evalGL]
+    simpa [HasCommonLift, DescendsTo, DescendsOnCoset]
   · -- Both parts vanish in dimension `n`, and so does the zero function.
-    refine ⟨0, zero_mem _, ?_, ?_⟩ <;> simp [hn, DescendsTo, DescendsOnCoset, evalGL]
+    refine ⟨0, zero_mem _, ?_, ?_⟩ <;> simp [hn, DescendsTo, DescendsOnCoset]
 
 /-- The constant function 1 lifts to itself, through the trivial character. -/
 lemma Lift.lift_constOne : Lift Z (constOne : Hall k) (constOne : Hall k') := by
   intro m
   -- The trivial character takes the value `1` everywhere.
-  refine ⟨1, one_mem _, ?_, ?_⟩ <;> simp [DescendsTo, DescendsOnCoset, evalGL]
+  refine ⟨1, one_mem _, ?_, ?_⟩ <;> simp [DescendsTo, DescendsOnCoset]
 
 /-- The unit of the product, the dimension 0 part of the constant function, lifts to itself. -/
 @[simp]
@@ -378,7 +378,7 @@ lemma sum_evalGL_prod_rankPart {m : ℕ} (γ : GL (Fin m) k) :
   -- contributes, and then the quotient has dimension `m - a`.
   -- (`mul_ite` and `not_lt` are erased: without that this simp runs out of steps)
   simp +contextual [mul_simClassOf, -not_lt, -mul_ite, -Nat.not_lt, sum_comm,
-    card_fin_lt_of_le ∘ mem_Iic.mp, finrank_quotient, (finrank_le _).trans, evalGL,
+    card_fin_lt_of_le ∘ mem_Iic.mp, finrank_quotient, (finrank_le _).trans,
     finsum_eq_sum_of_fintype]
 
 /-- `F` lifts to `F'` over `Z` (`New.Lift`) when, for every `m`, one `Z`-combination of characters
@@ -649,7 +649,7 @@ private lemma descendsTo_induceClassFn_greenCuspidal_mulMoebius [Finite k] (hran
   rw [classInner_evalGL, Fintype.card_fin, h_rank_eq,
     rankInner_greenCuspidal_mulMoebius θ ((AlgHom.liftEquiv k k' L K).symm φ) Y]
   -- the matrix of `z` in `b` has the class of multiplication by `z`
-  simp [ι, classInner, evalGL, simClassOf_leftMulMatrix]
+  simp [ι, classInner, simClassOf_leftMulMatrix]
 
 omit [IsAlgClosed K] [Algebra k K] [IsScalarTower k k' K] in
 /-- Descent over `k'` in `exists_torus_induced_descendsTo`. Let `B` be a `k'`-basis of `k' ⊗[k] L`,
@@ -706,7 +706,7 @@ private lemma descendsTo_induceClassFn_of_rankInner_eq (φ : k' ⊗[k] L →ₐ[
     aesop (add simp [hϑ_eq_prod, hβ_val, map_prod])
   rw [classInner_evalGL, Fintype.card_fin, hX Y]
   -- the matrix of `t` in `B` has the class of multiplication by `t`
-  simp [classInner, evalGL, simClassOf_leftMulMatrix, h_summand]
+  simp [classInner, simClassOf_leftMulMatrix, h_summand]
 
 variable [Finite k]
 
@@ -777,7 +777,7 @@ lemma exists_lift_brauerLift : ∃ B : Hall k', Lift ℤ (brauerLift k θ) B := 
     rintro (_ | m)
     · -- in dimension `0` the function `greenCuspidal k θ` vanishes, and `0` descends to it
       exact ⟨0, zero_mem _,
-        by simp [greenCuspidal_eq_zero_of_dim_lt_one, DescendsTo, DescendsOnCoset, evalGL]⟩
+        by simp [greenCuspidal_eq_zero_of_dim_lt_one, DescendsTo, DescendsOnCoset]⟩
     · -- in dimension `m + 1`, use the extension of `k` of degree `m + 1`
       obtain ⟨Φ, hΦ_char, hΦ_descends, -⟩ := exists_torus_induced_descendsTo k k' θ
         (finrank_extension k (ringChar k) (m + 1)) (AlgHom.liftEquiv k k' _ K IsAlgClosed.lift)
@@ -821,7 +821,7 @@ lemma exists_lift_brauerLift : ∃ B : Hall k', Lift ℤ (brauerLift k θ) B := 
         greenCuspidal k θ (simClassOf (Matrix.toLin' γ.val)) +
           J (simClassOf (Matrix.toLin' γ.val)) = 0 :=
       hJ_vanish _ (by simp)
-    rw [Hall.evalGL, Hall.evalGL, Hall.neg_apply]
+    rw [Hall.evalGL_apply, Hall.evalGL_apply, Hall.neg_apply]
     linear_combination h_sum_zero
   -- `brauerLift k θ = -greenCuspidal k θ * constOne`
   have h_brauer : brauerLift k θ = -greenCuspidal k θ * constOne := by

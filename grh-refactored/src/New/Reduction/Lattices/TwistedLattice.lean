@@ -374,13 +374,13 @@ lemma norm_det_mul_det_gram_le_one {ι : PrimePadicIso} {ξ : T} (hξ : L.IsAllo
 /-- Let `L` be a twisted lattice with maps `Θ_ξ = L.lift ξ`, let `ι ∣ l`, and let the twist `ξ` be
 allowed at `l`. Let `u` take `y` into `L.integralVectors ι`, and let the vectors `γ Θ_ξ z_i` be
 integral at `ι`. Then a matrix `v` with `det v = det u · γ ^ n'` takes
-`Θ_ξ y_1, …, Θ_ξ y_n, Θ_ξ z_1, …, Θ_ξ z_n'` to vectors integral at `ι`.
-Rewritten from `exists_matrix_elim_mem_lattice` to give the value explicitly. -/
+`Θ_ξ y_1, …, Θ_ξ y_n, Θ_ξ z_1, …, Θ_ξ z_n'` to vectors integral at `ι`. -/
 noncomputable def eliminationMatrix {n : ℕ} (n' : ℕ) {ι : PrimePadicIso}
     (u : Matrix (Fin n) (Fin n) ι.integers) (γ : ℂ) : Matrix (Fin n ⊕ Fin n') (Fin n ⊕ Fin n') ℂ :=
   fromBlocks (u.map (↑)) 0 0 (γ • 1)
 
-/-- Specification of the expression from `exists_matrix_elim_mem_lattice`. -/
+/-- The block elimination matrix `v` has determinant `u.det * γ ^ n′`, and its rows send
+the lifted vectors into `L.lattice ξ ι`. -/
 lemma eliminationMatrix_spec {n n' : ℕ} {y : Fin n → V} {z : Fin n' → V}
     {ι : PrimePadicIso} {ξ : T} (hξ : L.IsAllowed ι.prime ξ) {u : Matrix (Fin n) (Fin n) ι.integers}
     (hu : ∀ i : Fin n, ∑ k : Fin n, u i k • y k ∈ L.integralVectors ι) {γ : ℂ}
@@ -405,8 +405,7 @@ lemma eliminationMatrix_spec {n n' : ℕ} {y : Fin n → V} {z : Fin n' → V}
 `ῑ z = ι z̄`. Let `ξ` be allowed at `l`, let `u` carry `y` into the vectors integral at `ι` and `u'`
 carry `y` into those integral at `ῑ`, both with loss `a`, and let the vectors `γ Θ_ξ z_i` be
 integral both at `ι` and at `ῑ`. Then `‖ι (|γ| ^ (2 n') Gram(ξ))‖ ≤ l ^ (2 a)`, where `Gram(ξ)` is
-the Gram determinant of the images of `y_1, …, y_n, z_1, …, z_n'` under `Θ_ξ`.
-Rewritten using `eliminationMatrix`. -/
+the Gram determinant of the images of `y_1, …, y_n, z_1, …, z_n'` under `Θ_ξ`. -/
 lemma norm_pow_mul_det_gram_le {n n' : ℕ} {y : Fin n → V}
     {z : Fin n' → V} {ι : PrimePadicIso} {ξ : T} (hξ : L.IsAllowed ι.prime ξ) {a : ℝ}
     {u : Matrix (Fin n) (Fin n) ι.integers} {u' : Matrix (Fin n) (Fin n) ι.conj.integers}

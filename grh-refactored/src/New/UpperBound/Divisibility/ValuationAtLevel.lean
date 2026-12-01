@@ -98,18 +98,18 @@ lemma norm_detCharAt_diagN_le {i : ℕ} (hi : i ≤ 2 * D.m) (k j : ℕ) (S : Fi
   exact prod_le_prod₀ (by simp) fun τ _ ↦ by simpa using h_place τ
 
 open scoped Classical in
-/-- Least nonnegative representative of beta at the induced prime. Rewritten from `exists_mem_inducedPlace_one_le_norm`. -/
+/-- Least nonnegative representative of beta at the induced prime. -/
 noncomputable def inducedBetaRepresentative : ℕ :=
   let q : 𝓞 P.K →+* 𝓞 D.E ⧸ (D.inducedPlace 1).asIdeal := algebraMap _ _
   ∑ i ∈ Finset.range D.N, if (i : 𝓞 D.E ⧸ (D.inducedPlace 1).asIdeal) = q (betaK P.d) then i else 0
 
-/-- Difference from the integer representative. Rewritten from `exists_mem_inducedPlace_one_le_norm`. -/
+/-- Difference from the integer representative. -/
 noncomputable def inducedBetaDifference : 𝓞 P.K := betaK P.d - D.inducedBetaRepresentative
 
 /-- Let `K = ℚ(√(-d))` with `d = P.d`, let `E ⊇ K` be the CM field and `N` the level prime of the
 admissible data `D` for `P`, and let `ιₚ : ℂ →+* ℂ_[N]` be the chosen embedding. There is an
 integer `δ` of `K` with `1 ≤ ‖ιₚ (δ̄ d)‖` that lies in every prime `D.inducedPlace σ` of `E`, the
-prime above `N` induced by `ιₚ` and the infinite place `σ : D.Φ` of `E`. Rewritten from `exists_mem_inducedPlace_one_le_norm`. -/
+prime above `N` induced by `ιₚ` and the infinite place `σ : D.Φ` of `E`. -/
 lemma inducedBetaDifference_spec :
     let δ := D.inducedBetaDifference
     1 ≤ ‖ιₚ (star ↑δ * P.d)‖ ∧
@@ -449,14 +449,14 @@ infinite places of `E` and `b` the weight of the data `D`. There is a scalar `c`
 `Hom (X_j, X_{j+1})` and all forms `φ` on `X_0` of level `levelX 0` that are ramified. The composite
 `doubleLiftChain` of the `ϱ + 1` double lifts, whose data are glued from the projections of the
 `v j` on the vacuum above `N`, sends `φ` to `c` times the image of `Up ^ (ϱ + 1) φ` under the
-composite `chain` of the `m` direct lifts.
-Rewritten from `doubleLiftChain_gluedDoubleLiftDatum_eq_smul_chain` to give the value explicitly. -/
+composite `chain` of the `m` direct lifts. -/
 noncomputable def gluedDoubleLiftChainFactor : ℂ :=
   ∏ i ∈ range (D.ϱ + 1), D.gluedFactor ϑ i *
     #(primitiveVectors (P := D.nonInducedPlaces) (N := D.N) (D.X (2 * i + 1))) •
       ∏ l ∈ range (2 * i + 2), (D.upCommutationFactor ϑ l : ℂ)
 
-/-- Specification of the expression from `doubleLiftChain_gluedDoubleLiftDatum_eq_smul_chain`. -/
+/-- The glued chain equals `c` times the chain of direct lifts after the Up operator, where
+`c = gluedDoubleLiftChainFactor` satisfies `‖ιₚ c‖ ≤ D.N ^ (D.m * D.f * D.b)`. -/
 lemma gluedDoubleLiftChainFactor_spec :
     let c := D.gluedDoubleLiftChainFactor ϑ
     ‖ιₚ c‖ ≤ D.N ^ (D.m * D.f * D.b) ∧
@@ -562,8 +562,7 @@ tensor is fixed by the levels of `X_0, …, X_{m-1}`. Let `φ` be a ramified sou
 `UpIntegralForm`: `Up ^ (m / 2) φ`, for the operator `Up = upOperator`, is a source form with
 values integral for the lattice `L_0`. The composite lift of `φ` is the chain of double lifts by the
 glued tensor of `Ψ`, restricted from `X_m` to `Y_m`. Then at every point `g` its value, moved by
-`g⁻¹`, has coordinates of `N`-adic absolute value at most `N ^ (2 m f b)`.
-Rewritten using `gluedDoubleLiftChainFactor`. -/
+`g⁻¹`, has coordinates of `N`-adic absolute value at most `N ^ (2 m f b)`. -/
 lemma gaugeLe_compositeLift_at_N {ϑ : D.Twist} {Ψ : D.Translations →₀ ℂ} (hΨ : IsChainDatum ϑ Ψ)
     {φ : D.SourceForm} (hφ_ramified : φ ∈ D.RamifiedSourceForm)
     (hφ_integral : φ.val ∈ D.UpIntegralForm) :

@@ -117,7 +117,7 @@ namespace Data
 
 variable {P : Parameters} (D : Data P)
 
-lemma n_zero : D.n 0 = D.k := by simp [n]
+lemma n_zero : D.n 0 = D.k := by simp
 
 lemma n_succ (j : ℕ) : D.n (j + 1) = D.n j + (D.t + 1) := by grind [n]
 
@@ -260,7 +260,7 @@ lemma columnCount_eq_zero_of_lt_k (τ : D.Φ) {u : ℕ} (h_one : u ≠ 1) (hu : 
 /-- A height `u` strictly between `n_j` and `n_{j+1}` is none of the ranks `n_i`: the step
 `t + 1` of the ranks does not divide `u - k`. -/
 lemma not_dvd_sub_k (j : ℕ) {u : ℕ} (hu : u ∈ Ioo (D.n j) (D.n (j + 1))) : ¬D.t + 1 ∣ u - D.k := by
-  rw [mem_Ioo, n, n, mul_comm j, mul_comm (j + 1)] at hu
+  rw [mem_Ioo, Data.n_apply, Data.n_apply, mul_comm j, mul_comm (j + 1)] at hu
   exact Nat.not_dvd_of_lt_of_lt_mul_succ (k := j) (by omega) (by omega)
 
 /-- No column has a height strictly between the ranks `n_j` and `n_{j+1}`. -/
@@ -350,7 +350,7 @@ lemma weightX_eq (j : ℕ) (τ : D.Φ) {p : ℕ} (hp : p < D.n j) :
   | zero =>
     rw [n_zero] at hp ⊢
     have h_double : 2 * D.weightX 0 τ p = 2 * if p = 0 then (D.firstRowExcess τ : ℤ) else 0 := by
-      simp [two_mul_weightX, paramX, n_zero, hp]
+      simp [two_mul_weightX, paramX, hp]
     rw [cast_sum_columnCount_Ioo_k, lastEntry, ite_eq_left rfl, zero_add]
     omega
   | succ j =>
@@ -417,7 +417,7 @@ lemma sortedParamY_n_sub_one (j : ℕ) (τ : D.Φ) :
     D.sortedParamY τ (D.n j - 1) = 2 * D.targetParameter τ (D.k - 1 + j) := by
   have hk : 0 < D.k := D.k_pos
   have h_index : D.n j - 1 + 1 - D.k = (D.t + 1) * j := by
-    rw [n, mul_comm]
+    rw [Data.n_apply, mul_comm]
     omega
   have h_not_lt : ¬D.n j - 1 + 1 < D.k := by grind [D.k_le_n j]
   rw [sortedParamY, ite_eq_right h_not_lt, h_index, ite_eq_left (dvd_mul_right _ _),
@@ -429,7 +429,7 @@ are doubled. -/
 lemma sortedParamY_block (j : ℕ) (τ : D.Φ) {b : ℕ} (hb : b < D.t) :
     D.sortedParamY τ (D.n j + b) = twiceBlockEntry D.t b - 2 * D.liftWeight (j + 1) τ := by
   have h_index : D.n j + b + 1 - D.k = b + 1 + (D.t + 1) * j := by
-    rw [n, mul_comm]
+    rw [Data.n_apply, mul_comm]
     omega
   have h_not_lt : ¬D.n j + b + 1 < D.k := by grind [D.k_le_n j]
   have h_lt : b + 1 < D.t + 1 := Nat.succ_lt_succ hb
@@ -576,7 +576,7 @@ lemma sum_paramX (j : ℕ) (τ : D.Φ) :
     have h_head (p : ℕ) (hp : p ∈ range D.k) : D.paramX τ p =
         twiceBlockEntry D.k p + if p = 0 then 2 * (D.firstRowExcess τ : ℤ) else 0 :=
       ite_eq_left (mem_range.1 hp)
-    simp [n_zero, sum_congr rfl h_head, sum_add_distrib, sum_twiceBlockEntry, D.k_pos]
+    simp [sum_congr rfl h_head, sum_add_distrib, sum_twiceBlockEntry, D.k_pos]
   | succ j ih =>
     have h_block : ∑ b ∈ range (D.t + 1), D.paramX τ (D.n j + b) =
         -2 * (D.t + 1) * D.liftWeight (j + 1) τ := by
@@ -601,7 +601,7 @@ lemma sum_sortedParamY (j : ℕ) (τ : D.Φ) :
         D.sortedParamY τ p = twiceBlockEntry (D.k - 1) p := by
       have hp_lt : p + 1 < D.k := Nat.add_lt_of_lt_sub (mem_range.1 hp)
       rw [sortedParamY, ite_eq_left hp_lt, D.two_mul_targetParameter_of_lt τ hp_lt]
-    simp [n_zero, sum_congr rfl h_head, sum_twiceBlockEntry]
+    simp [sum_congr rfl h_head, sum_twiceBlockEntry]
   | succ j ih =>
     have h_rank : D.n (j + 1) - 1 = D.n j + D.t := by rw [n_succ, ← add_assoc, Nat.add_sub_cancel]
     have h_first : ∑ p ∈ range (D.n j), D.sortedParamY τ p =

@@ -117,7 +117,7 @@ def restrictTranslation (q : ℕ) (x : D.Translations) : D.Translations :=
 
 /-- If `x` lies in `D.admissibleTranslations q`, then some `x'` in `D.admissibleTranslations q` that
 vanishes at all places prime to `D.M * q` (where `D.M = p₀ p₁`) has the same data:
-`D.translateDatum x = D.translateDatum x'`. Rewritten for the explicit restriction. -/
+`D.translateDatum x = D.translateDatum x'`. -/
 lemma restrictTranslation_spec {q : ℕ} {x : D.Translations}
     (hx : x ∈ D.admissibleTranslations q) :
     D.restrictTranslation q x ∈ D.admissibleTranslations q ∩ D.supportedTranslations (D.M * q) ∧

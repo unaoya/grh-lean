@@ -2,8 +2,8 @@
 
 生成：`study/tools/graph_new.py`。ノードは自動生成の宣言を親に寄せた宣言、辺は「型か値が使う」。New.grh の閉包だけ。機械の集計。
 
-- 閉包のノード：27813。うち New（と Main・Statements）：11176
-- New → New の辺：113062。New → Lib の辺：140068
+- 閉包のノード：27816。うち New（と Main・Statements）：11178
+- New → New の辺：113123。New → Lib の辺：140069
 - 輪（2 つ以上のノードの強連結成分）：48
     - 17 ノード：`New.Exchange.IntegralFrame`、`New.Exchange.IntegralFrame.BlockRelations`、`New.Exchange.IntegralFrame.BlockRelations.dualK_mul_L`、`New.Exchange.IntegralFrame.BlockRelations.dualL_mul_L`、`New.Exchange.IntegralFrame.BlockRelations.isIntMatrix_L`、`New.Exchange.IntegralFrame.BlockRelations.isIntMatrix_dualK` …
     - 13 ノード：`New.Heisenberg.IsVacuum`、`New.Heisenberg.IsVacuum.Model`、`New.Heisenberg.IsVacuum.apply_neg`、`New.Heisenberg.IsVacuum.apply_zero`、`New.Heisenberg.IsVacuum.conj_apply`、`New.Heisenberg.IsVacuum.cont` …
@@ -20,13 +20,13 @@
 
 行が使う側、列が使われる側。数は宣言の間の辺の本数。対角（同じフォルダの中）は除く。フォルダは、宣言の高さ（2 節）の中央値の大きい順（上ほど議論の上の段）。対角より左下の数は「上の段が下の段を使う」順向きの辺、右上の数は逆向きの辺。
 
-順向きの辺 27855、逆向きの辺 20901（42.9%）。
+順向きの辺 27880、逆向きの辺 20928（42.9%）。
 
 | フォルダ | 宣言 | 高さの中央値 |
 |---|---:|---:|
 | Determinant | 1243 | 56 |
 | OneLift | 869 | 51 |
-| Reduction | 516 | 40 |
+| Reduction | 518 | 40 |
 | Congruences | 1839 | 33 |
 | UpperBound | 1801 | 30 |
 | Foundation | 686 | 29 |
@@ -37,13 +37,13 @@
 
 | 使う側 \ 使われる側 | Determinant | OneLift | Reduction | Congruences | UpperBound | Foundation | Spanning | Derivatives | Appendix | Statements |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Determinant** |  | 39 | 5246 | 2 | 596 | 4753 |  | 11 | 2 |  |
-| **OneLift** | 141 |  | 4828 |  | 454 | 5108 | 1 | 48 |  |  |
+| **Determinant** |  | 39 | 5253 | 2 | 596 | 4753 |  | 11 | 2 |  |
+| **OneLift** | 141 |  | 4846 |  | 454 | 5108 | 1 | 48 |  |  |
 | **Reduction** | 11 |  |  |  | 207 | 244 | 25 | 2 |  | 2 |
-| **Congruences** | 59 | 104 | 3691 |  | 81 | 1834 | 1 |  |  |  |
-| **UpperBound** | 1 |  | 8205 |  |  | 4148 |  | 159 |  |  |
-| **Foundation** |  |  | 3581 |  |  |  |  | 2 |  |  |
-| **Spanning** | 11 |  | 1616 |  | 227 | 594 |  | 14 | 48 |  |
+| **Congruences** | 59 | 104 | 3693 |  | 81 | 1834 | 1 |  |  |  |
+| **UpperBound** | 1 |  | 8218 |  |  | 4148 |  | 159 |  |  |
+| **Foundation** |  |  | 3588 |  |  |  |  | 2 |  |  |
+| **Spanning** | 11 |  | 1621 |  | 227 | 594 |  | 14 | 48 |  |
 | **Derivatives** |  |  | 2380 |  | 12 | 234 |  |  |  |  |
 | **Appendix** |  |  |  |  |  | 34 |  |  |  |  |
 | **Statements** |  |  |  |  |  |  |  |  |  |  |
@@ -109,7 +109,7 @@
 | 42 | 162 |
 | 43 | 176 |
 | 44 | 154 |
-| 45 | 144 |
+| 45 | 146 |
 | 46 | 144 |
 | 47 | 143 |
 | 48 | 156 |
@@ -207,11 +207,11 @@
 v が w を支配する ＝ New.grh から w への依存の道は、どれも v を通る。数は v が支配する New の宣言の数（v を含む）。支配される宣言は、v の証明のためだけにある。New の宣言だけを残して描き、支配する数が 15 以上のものを出す。
 
 ```
-New.grh  [11176]  (Reduction.OneSidedBound)
-  New.eventually_primeRemainder_le_rpow  [11154]  (Reduction.OneSidedBound)
-    New.eventually_primeRemainder_natCast_le  [11138]  (Reduction.OneSidedBound)
-      New.Data.primeRemainder_le  [10898]  (Reduction.OneSidedBound)
-        New.star_inequality  [10827]  (Reduction.MainInequality)
+New.grh  [11178]  (Reduction.OneSidedBound)
+  New.eventually_primeRemainder_le_rpow  [11156]  (Reduction.OneSidedBound)
+    New.eventually_primeRemainder_natCast_le  [11140]  (Reduction.OneSidedBound)
+      New.Data.primeRemainder_le  [10900]  (Reduction.OneSidedBound)
+        New.star_inequality  [10829]  (Reduction.MainInequality)
           New.Data.integral_forms_long  [4407]  (Determinant.Twist.LongForms)
             New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div  [3090]  (Determinant.Twist.LongForms)
               New.exists_isRegularFamily  [1883]  (Congruences.FitTwistsExist)
@@ -359,8 +359,8 @@ New.grh  [11176]  (Reduction.OneSidedBound)
             New.Exchange.exchange_identity  [281]  (Determinant.Exchange.TheoremForPartners)
               New.Exchange.exchange_theorem  [276]  (Determinant.Exchange.TheoremForPartners)
                 New.Exchange.exchange_of_matches  [86]  (Determinant.Exchange.TheoremForPartners)
-                  New.Exchange.exists_rowColExchangeIdentity_of_even_rank  [77]  (Determinant.Exchange.TheoremForPartners)
-                    New.Exchange.exists_rowColExchangeIdentity_sum  [58]  (Determinant.Exchange.RealVectors)
+                  New.Exchange.exists_standardExchangeAt_of_even_rank  [77]  (Determinant.Exchange.TheoremForPartners)
+                    New.Exchange.exists_standardExchangeAt_sum_of_realSlice  [58]  (Determinant.Exchange.RealVectors)
                 New.Exchange.standardExchangeAt_of_periodIdentity  [56]  (Determinant.Exchange.LargeTriple)
                   New.Exchange.centreCoeff_eq_mul_of_isPeriodIdentity  [45]  (Determinant.Exchange.LargeTriple)
                     New.Exchange.centreCoeff_eq_zero_of_not_representedBy  [19]  (Determinant.Exchange.NegativeIndices)
@@ -596,7 +596,7 @@ New の宣言のうち、New のどの宣言にも支配されない（根の直
 
 ### `New.star_inequality` の枝の中身
 
-`New.star_inequality` が支配する New の宣言 10827（自身を含む）のうち、宣言 10 以上の枝 41 本に属するもの 8243、それ以外（小さい枝と、`New.star_inequality` が直接支配する共有の宣言）2583。共有の宣言は、二つ以上の枝から使われるので、どの枝にも支配されない。
+`New.star_inequality` が支配する New の宣言 10829（自身を含む）のうち、宣言 10 以上の枝 41 本に属するもの 8243、それ以外（小さい枝と、`New.star_inequality` が直接支配する共有の宣言）2585。共有の宣言は、二つ以上の枝から使われるので、どの枝にも支配されない。
 
 | 枝 | 宣言 | 主なフォルダ（宣言の数） |
 |---|---:|---|
@@ -641,7 +641,7 @@ New の宣言のうち、New のどの宣言にも支配されない（根の直
 | `New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads` | 10 | Spanning 10 |
 | `New.Data.trace_heckeOnGood_eq` | 10 | Determinant 9、Foundation 1 |
 | `New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` | 10 | Spanning 10 |
-| （共有） | 2176 | Spanning 1176、Foundation 348、UpperBound 294、Derivatives 151、Reduction 127、Appendix 50 |
+| （共有） | 2178 | Spanning 1176、Foundation 348、UpperBound 294、Derivatives 151、Reduction 129、Appendix 50 |
 
 ## 4. ハブ
 
@@ -649,8 +649,8 @@ New の中で多く使われる宣言（New の何個の宣言から直接使わ
 
 | 宣言 | 種類 | 使う New の宣言 | モジュール |
 |---|---|---:|---|
-| `New.Parameters` | inductive | 3310 | New.Reduction.Data.FieldsAndPlaces |
-| `New.Data` | inductive | 2800 | New.Reduction.Data.AdmissibleData |
+| `New.Parameters` | inductive | 3312 | New.Reduction.Data.FieldsAndPlaces |
+| `New.Data` | inductive | 2802 | New.Reduction.Data.AdmissibleData |
 | `New.Parameters.instFieldE` | def | 2413 | New.Reduction.Data.FieldsAndPlaces |
 | `New.Data.towerExp` | def | 2128 | New.Reduction.Data.AdmissibleData |
 | `New.Data.E` | def | 2016 | New.Reduction.Data.AdmissibleData |
@@ -660,7 +660,7 @@ New の中で多く使われる宣言（New の何個の宣言から直接使わ
 | `New.Data.instIsCMFieldE` | thm | 1076 | New.Reduction.Data.AdmissibleData |
 | `New.Data.Φ` | def | 857 | New.Reduction.Data.AdmissibleData |
 | `New.Data.m` | def | 834 | New.Reduction.Data.AdmissibleData |
-| `New.Data.t` | def | 787 | New.Reduction.Data.AdmissibleData |
+| `New.Data.t` | def | 782 | New.Reduction.Data.AdmissibleData |
 | `New.Filling.G` | def | 710 | New.Spanning.Unfolding.Setup |
 | `New.Data.RowIndex` | def | 696 | New.Foundation.Objects.LabelsAndIndexTypes |
 | `New.Data.instFintypeRowIndex` | def | 677 | New.Foundation.Objects.LabelsAndIndexTypes |
@@ -668,7 +668,7 @@ New の中で多く使われる宣言（New の何個の宣言から直接使わ
 | `New.Data.instDecidableEqRowIndex` | def | 627 | New.Foundation.Objects.LabelsAndIndexTypes |
 | `New.Parameters.instWeilDataE` | def | 608 | New.Foundation.Fields.WeilData |
 | `New.Parameters.d` | def | 548 | New.Reduction.Data.FieldsAndPlaces |
-| `New.Data.n` | def | 535 | New.Reduction.Data.AdmissibleData |
+| `New.Data.n` | def | 537 | New.Reduction.Data.AdmissibleData |
 | `New.DescentPair.toLevelPlaces` | def | 502 | New.Foundation.Objects.AuxiliaryPair |
 | `New.Floors.PlaceData` | inductive | 491 | New.Spanning.Frames.Levels |
 | `New.Filling.Classes` | def | 483 | New.Spanning.Unfolding.Setup |
@@ -695,8 +695,8 @@ New の中で多く使われる宣言（New の何個の宣言から直接使わ
 | `New.Data.norm_lastPathPeriod_le` | 101 | 34 | New.Determinant.AuxiliaryForms.SpanningForms |
 | `New.Data.IsChainDatum.expandedChainDatum_spec` | 100 | 20 | New.UpperBound.Divisibility.ChainDatumExpansion |
 | `New.Data.exists_mul_thirdExchangeLeftSide_eq_choiceFn` | 100 | 46 | New.OneLift.ComparisonOperator.ThreeExchanges |
+| `New.Rows.M_pow_denominatorExponent_sq_mul_le_exp` | 99 | 22 | New.OneLift.ComparisonOperator.GluingMaps |
 | `New.Data.poincareAt_besselPoint_besselForm` | 99 | 64 | New.Spanning.Unfolding.SeriesPeriod |
-| `New.Rows.M_pow_denominatorExponent_sq_mul_le_exp` | 98 | 22 | New.OneLift.ComparisonOperator.GluingMaps |
 | `New.Data.localSourceModule_spec` | 96 | 15 | New.UpperBound.Divisibility.LocalDivisibility |
 | `New.Data.weylNormSq_restrictedChain_le` | 95 | 26 | New.UpperBound.Divisibility.CompositeLiftSize |
 | `New.Data.filling` | 93 | 28 | New.Spanning.Unfolding.FillingData |
@@ -707,7 +707,7 @@ New の中で多く使われる宣言（New の何個の宣言から直接使わ
 
 ## 5. New から直接使われる Lib の宣言（出口）
 
-出口の宣言：4982（Lib の閉包 16637 のうち）
+出口の宣言：4982（Lib の閉包 16638 のうち）
 
 | Lib のフォルダ | 出口の宣言 |
 |---|---:|

@@ -558,8 +558,8 @@ lemma integral_lineStabilizer_of_test {f₀ : G E t' → ENNReal} (hf₀ : Measu
         Integrable F ((lineStabilizer X).quotMeasure volume) ∧
         ∫ h : G E t', F h ∂(lineStabilizer X).quotMeasure volume = c * integral ν Θ := by
   intro c
-  -- Check the hypotheses of `integral_quotMeasure_iwasawa` for the radical, the Levi factor and
-  -- its rational points `δ d`.
+  -- Check the hypotheses of `integral_quotMeasure_iwasawa_of_scale` for the radical, the Levi
+  -- factor and its rational points `δ d`.
   let δ : principalAdeleUnits E × V.Γ → (𝔸 E)ˣ × G E t :=
     Prod.map (principalAdeleUnits E).subtype V.Γ.subtype
   have h_iwasawa (g : G E t') :

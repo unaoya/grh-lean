@@ -179,7 +179,7 @@ theorem pairLift_mem_range_typeProjection (hp : p.IsMainPair j) :
   -- The idempotent is the mean over the group, which fixes `Y.pairLift`.
   have h_fixed : typeProjection Y.descentPair (fun _ ↦ X - 1) Y.pairLift = Y.pairLift := by
     simp_all [asAlgebraHom_eq_sum, tupleIdem, labelIdem, Y.formAction_pairLift,
-      ← Nat.cast_smul_eq_nsmul ℂ, smul_smul, prod_ne_zero_iff]
+      ← Nat.cast_smul_eq_nsmul ℂ, smul_smul, prod_ne_zero_iff, -Hall.evalGL_apply]
   exact ⟨Y.pairLift, h_fixed⟩
 
 end AptInstances

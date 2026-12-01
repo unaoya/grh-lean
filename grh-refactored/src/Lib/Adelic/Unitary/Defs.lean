@@ -451,6 +451,9 @@ def G.toUnitary : G E s ≃* U (stdForm E s) where
 @[local simp]
 def G.adeleMatrix : Matrix n n (𝔸 E) := g.toUnitary.val.val
 
+/-- The underlying matrix of `g.toUnitary` is `g.adeleMatrix`. -/
+lemma G.toUnitary_val_val : g.toUnitary.val.val = g.adeleMatrix := rfl
+
 /-- At an infinite place, the entries of the adelic matrix `g.adeleMatrix` of an element `g` of
 G = G_∞ × G_f are those of the component of `g` there. -/
 @[simp]
@@ -633,8 +636,8 @@ end OrderedSkewElement
 
 /-- A CM field `E` has an element `z` with `z - star z` invertible, as complex conjugation is not
 the identity.
-HANDOFF: with an ordered rational basis, use `New.fieldSkewElement` and
-`New.fieldSkewElement_spec`. -/
+An ordered rational basis gives a skew element through `fieldSkewElement` and
+`fieldSkewElement_spec`. -/
 lemma exists_isUnit_sub_star [h : NumberField.IsCMField E] : ∃ z : E, IsUnit (z - star z) := by
   obtain ⟨z, hz⟩ : ∃ z : E, NumberField.IsCMField.complexConj E z ≠ z :=
     DFunLike.ne_iff.mp h.complexConj_ne_one

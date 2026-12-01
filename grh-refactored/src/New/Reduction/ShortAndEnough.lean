@@ -66,8 +66,7 @@ lemma sum_divisibilityError_mul_log_le (U : Finset ℕ) :
     ∑ l ∈ U, D.divisibilityError l * log l ≤ D.errorUnit :=
   D.sum_allowedLoss_mul_log_le U
 
-/-- Integral ramified forms in the local source module.
-Rewritten from `exists_colengthDvd_gaugeLe_divisibilityError`. -/
+/-- Integral ramified forms in the local source module. -/
 noncomputable def localRamifiedSourceModule (l : ℕ) [Fact l.Prime] [PadicPlace l] :
     Submodule embValRing D.SourceForm :=
   (D.IntegralSourceForm ⊓ D.RamifiedSourceForm.restrictScalars embValRing) ⊓ D.localSourceModule l
@@ -85,7 +84,7 @@ and an `𝒪`-module `S` of source forms with two properties.
 Here `ϑ` runs over the twists whose level `ϑ.normQ` is prime to `l`, and `Ψ` over their chain data
 (`IsChainDatum`), which are finitely supported coefficient functions on `D.Translations`, the tuples
 of translations that define a chain of lifts. The proof now intersects the submodule from the
-single-prime estimate with the integral ramified forms. Rewritten from `exists_colengthDvd_gaugeLe_divisibilityError`. -/
+single-prime estimate with the integral ramified forms. -/
 lemma localRamifiedSourceModule_spec (l : ℕ) [Fact l.Prime] [PadicPlace l] :
     let j := D.localSourceExponent l
     let S := D.localRamifiedSourceModule l
@@ -409,8 +408,7 @@ lemma five_halves_mul_one_add_log_le :
 lemma targetDim_pos : 0 < D.targetDim := D.finrank_targetForm_ne_zero.pos
 
 open scoped Classical in
-/-- Among the affordable subsets in the supplied order, take one with largest span.
-Rewritten from `New.Data.exists_le_finrank_iSup_range_normalizedPoincare`. -/
+/-- Among the affordable subsets in the supplied order, take one with largest span. -/
 noncomputable def bestGoodTranslateSubset (D : Data P) (budget : ℝ)
     (order : List (Finset D.chosenGL)) : Finset D.chosenGL :=
   ((order.filter fun t ↦ decide (#t * finrank ℂ D.SourceForm ≤ budget)).argmax

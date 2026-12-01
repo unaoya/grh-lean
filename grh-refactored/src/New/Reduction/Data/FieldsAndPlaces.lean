@@ -486,13 +486,12 @@ namespace New.Parameters
 variable {P : Parameters} {s : ℕ}
 
 open scoped Classical in
-/-- Largest matching exponent below the conductor (zero on an empty set).
-Rewritten from `exists_zeta_pow_eq`. -/
+/-- Largest matching exponent below the conductor (zero on an empty set). -/
 noncomputable def zetaExponent (P : Parameters) (s : ℕ) (y : P.E s) : ℕ :=
   ((Finset.range (P.q₁ s)).filter fun k ↦ P.ζ s ^ k = y).sup id
 
 /-- For parameters `P : Parameters` and a level `s` (both implicit), every root of unity `y`
-(element of finite order) of the field `P.E s` is a power `ζ P s ^ k` with `k < P.q₁ s`. Rewritten from `exists_zeta_pow_eq`. -/
+(element of finite order) of the field `P.E s` is a power `ζ P s ^ k` with `k < P.q₁ s`. -/
 lemma zetaExponent_spec {y : P.E s} (hy : IsOfFinOrder y) :
     P.zetaExponent s y < P.q₁ s ∧ P.ζ s ^ P.zetaExponent s y = y := by
   classical

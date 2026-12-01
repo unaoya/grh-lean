@@ -249,7 +249,7 @@ lemma padicInt_sum_four_squares {p : ℕ} [Fact p.Prime] (x : ℤ_[p]) :
   exact ⟨![a, b, c, e], by simp [Fin.sum_univ_four, ← h_sum]⟩
 
 /-- For the argument `-1`, four squares can be produced by Hensel lifting a finite residue
-solution. Rewritten from `New.padicInt_sum_four_squares`. -/
+solution. -/
 lemma padicInt_neg_one_sum_four_squares {p : ℕ} [Fact p.Prime] :
     ∃ a : Fin 4 → ℤ_[p], ∑ i : Fin 4, a i ^ 2 = -1 := by
   by_cases hp : p = 2
@@ -311,8 +311,7 @@ lemma padicInt_neg_one_sum_four_squares {p : ℕ} [Fact p.Prime] :
     push_cast at h_x
     linear_combination h_x
 
-/-- Pad four square summands with an initial one and a final zero.
-Rewritten from `New.CMLattice.exists_scaledThetaProd_mem_mul_eq_one`. -/
+/-- Pad four square summands with an initial one and a final zero. -/
 noncomputable def sixSquareScales {p : ℕ} [Fact p.Prime] (a : Fin 4 → ℤ_[p]) : Fin 6 → ℤ_[p] :=
   ![1, a 0, a 1, a 2, a 3, 0]
 
@@ -444,8 +443,7 @@ lemma leastValLE_of_rescale {C : CMLattice d} {μ : J → X → ℂ_[p]} {m : J 
 of degree `ν` in some product `∏ (H_c Θ)(z_c)` over `n` copies `z_c` of the variables, for some
 `H_c ∈ C.multiSeriesRing μ`, has `p`-adic valuation at most `r`. Then the same holds with each `H_c`
 a monomial `∏ y(μ_j z) ^ e c j` of degree at most `|ν|`; the coefficient is the product of the
-coefficients of `z ^ α c` in `H_c Θ`, and `linearSeries (μ j)` is the form `μ_j z`.
-Rewritten from `New.CMLattice.LeastValLE.exists_monomial` using finite coefficient maxima. -/
+coefficients of `z ^ α c` in `H_c Θ`, and `linearSeries (μ j)` is the form `μ_j z`. -/
 lemma LeastValLE.exists_monomial {C : CMLattice d} {μ : J → X → ℂ_[p]} {m : J → ℕ} {n : ℕ}
     {ν : X →₀ ℕ} {r : ℝ} (hν : C.LeastValLE μ m n ν r) :
     ∃ (α : Fin n → X →₀ ℕ) (e : Fin n → J →₀ ℕ),

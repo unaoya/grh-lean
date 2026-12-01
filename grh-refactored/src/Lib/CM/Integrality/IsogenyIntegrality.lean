@@ -144,8 +144,7 @@ lattice `Λ` to itself, and let `δ v ∈ Λ`. Let `T_v θ = C.twistedTranslate 
 `z ↦ exp(-π (z v̄ + |v|²/2) / A) θ(z + v)` with `A` the area of `Λ`. Then the series of
 `(T_v θ)(δ̄ z)` (Taylor series at `0`, mapped to `ℂ_[p]` by `ιₚ`) is the `N`-th power of that of
 `θ` times an element of `C.integralSeriesRing`, the ring of integral power series in the series of
-`y_Λ = C.translatedY`.
-Rewritten from `New.CMLattice.exists_rescale_twistedTranslate_eq_theta_pow_mul`. -/
+`y_Λ = C.translatedY`. -/
 lemma rescale_twistedTranslate_thetaTaylorQuotient_spec {δ v : ℂ} {N : ℕ}
     (h_isog : C.IsIsogeny C.periodPair (conj δ) N) (hδ₀ : δ ≠ 0) (hv : δ * v ∈ C.Λ) :
     let R : ℂ_[p]⟦X⟧ := C.thetaTaylorQuotient N (fun z ↦ C.twistedTranslate 1 v C.θ (conj δ * z))

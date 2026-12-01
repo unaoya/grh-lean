@@ -156,8 +156,7 @@ lemma colengthDvd_inf_comap_span [IsDomain O] [ValuationRing O] (M : Submodule O
   rw [h_comb]
   split_ifs <;> simp [Ideal.mem_span_singleton, hc i, mul_comm]
 
-/-- Apply the colength bound to a matrix with supplied diagonal factors.
-Rewritten from `New.ColengthDvd.of_det_dvd`. -/
+/-- Apply the colength bound to a matrix with supplied diagonal factors. -/
 private lemma ColengthDvd.of_det_dvd_of_factors [IsDomain O] [ValuationRing O] [Fintype ι]
     [DecidableEq ι] (g g' : GL ι O) (d : ι → O) {L : Submodule O (ι → O)}
     (h_dvd : (g.val * diagonal d * g'.val).det ∣ z)
@@ -196,8 +195,7 @@ lemma ColengthDvd.of_det_dvd [IsDomain O] [ValuationRing O] [Fintype ι] [Decida
   obtain ⟨g, -, g', -, d, rfl⟩ := isValuationPair_top.smith_normal_form A
   exact of_det_dvd_of_factors g g' d h_dvd h_le
 
-/-- The colength of a diagonal image divides the product of its entries.
-Rewritten from `New.ColengthDvd.of_det_dvd`. -/
+/-- The colength of a diagonal image divides the product of its entries. -/
 lemma ColengthDvd.of_diagonal [IsDomain O] [ValuationRing O] [Fintype ι] [DecidableEq ι]
     (d : ι → O) : ColengthDvd (⊤ : Submodule O (ι → O))
       (LinearMap.range (diagonal d).mulVecLin) (∏ j, d j) := by
@@ -263,8 +261,7 @@ lemma ColengthDvd.relLength_le [IsDomain O] [IsDiscreteValuationRing O]
     _ ≤ IsDiscreteValuationRing.addVal O z := IsDiscreteValuationRing.addVal_le_iff_dvd.2 hm_det
     _ = length O (O ⧸ Ideal.span {z}) := length_quot_span_eq_addVal.symm
 
-/-- Largest natural exponent allowed by a real colength bound.
-Rewritten from `IsOntoUpToColength.exists_relLength_le`. -/
+/-- Largest natural exponent allowed by a real colength bound. -/
 noncomputable def colengthExponent (c : ℝ) : ℕ := ⌊c⌋₊
 
 /-- Let `M` be a finitely generated submodule of `V` over a discrete valuation ring `O`, and let
@@ -272,7 +269,7 @@ noncomputable def colengthExponent (c : ℝ) : ℕ := ⌊c⌋₊
 `l ≤ c`, every finite family in `M` is carried into `y (M) + p ^ n • M` by a square matrix whose
 determinant divides `p ^ l`. Then, for some natural number `l ≤ c`, the length
 `relLength M (y (M) + p ^ n • M)` of `M / (y (M) + p ^ n • M)` is at most `l` times the length of
-`O / p`. Rewritten from `IsOntoUpToColength.exists_relLength_le`. -/
+`O / p`. -/
 lemma IsOntoUpToColength.colengthExponent_spec [IsDomain O] [IsDiscreteValuationRing O] {p : O}
     {n : ℕ} {y : End O V} {c : ℝ} (h_onto : IsOntoUpToColength p M n y c) (hM : M.FG) :
     (colengthExponent c : ℝ) ≤ c ∧ relLength M (M.map y ⊔ p ^ n • M) ≤ colengthExponent c * length O (O ⧸ Ideal.span {p}) := by

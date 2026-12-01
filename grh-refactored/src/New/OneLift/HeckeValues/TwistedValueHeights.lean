@@ -444,11 +444,11 @@ the point forms at the block diagonal points `diag (1, h₂, h₃, h₁)` of `U(
 places. Let their integer vector `c` be fixed by `weylRep`, the representation of weight
 `columnCount` twisted by the powers `detExp` of the determinant, at every family `g` over the
 infinite places `D.Φ`, over a field of characteristic zero, whose columns in the first block are
-those of the identity. Then their class sum `normalizedPairLiftClassSum` over `h₁`, weighted by the values
-of the untwisted lift of `q`, is a test form (`IsTestForm`): integral above `l` and orthogonal to
-the false lifts, the forms in the kernel of the descent to `U(1)`, in the image of the mean over the
-residue units at the chosen places, that the Hecke polynomial of a split place `w` at
-`liftHeckeRoot w` kills. -/
+those of the identity. Then their class sum `normalizedPairLiftClassSum` over `h₁`, weighted by the
+values of the normalized, untwisted lift of `q`, is integral above `l` and orthogonal to the false
+lifts, so it is a test form (`IsTestForm`). These lie in the kernel of the descent to `U(1)` and the image of
+the mean over the residue units at the chosen places, and are killed by the Hecke polynomial
+of a split place `w` at `liftHeckeRoot w`. -/
 theorem isTestForm_normalizedPairLiftClassSum_pointForm {l : ℕ} [Fact l.Prime]
     (hq : q.HasEmptyRow (Fin (2 * p.z - 20))) {j : ℕ} (hp : p.IsMainPair j) (ϑ : D.Twist)
     (x₀ : Matrix (Fin 12) Unit ((lValueData hp.hasLiftRank ϑ).levelModulus 1 false).ResidueRing)

@@ -106,7 +106,7 @@ lemma exists_isPrimitive_apply_eq_of_surjective [CommRing F] {O : Subring F} {π
 /-- `New.exists_isPrimitive_apply_eq_of_surjective` with its two conditions on `π` joined in
 one hypothesis `hπ`: `π` is surjective, and its kernel is `{x | g * x ∈ O}`. Then `π x ↦ ψ (g * x)`
 is a well-defined primitive character of `R`.
-HANDOFF: use `residueAddCharOfSection` and `residueAddCharOfSection_spec` when a section is available. -/
+A section of reduction gives the character `residueAddCharOfSection` with the stated properties. -/
 lemma exists_primitive_residue_addChar [CommRing F] {O : Subring F} {π : O →+* R} {g : F}
     {ψ : AddChar F ℂ} (hπ : Surjective π ∧ ∀ x : O, π x = 0 ↔ g * x.val ∈ O)
     (hψ : ∀ t : F, (∀ s ∈ O, ψ (t * s) = 1) ↔ t ∈ O) :

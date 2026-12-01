@@ -143,6 +143,11 @@ by a finite type n, the value of F at the class of the endomorphism of `n → k`
 def Hall.evalGL {n : Type*} [Fintype n] [DecidableEq n] (g : GL n k) :
     ℂ := F (simClassOf g.val.toLin')
 
+/-- Evaluation on `g` reads the Hall function at the similarity class of its linear map. -/
+@[simp]
+lemma Hall.evalGL_apply {n : Type*} [Fintype n] [DecidableEq n] (g : GL n k) :
+    F.evalGL g = F (simClassOf g.val.toLin') := rfl
+
 end HallDefs
 
 /-!

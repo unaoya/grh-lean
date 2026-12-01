@@ -75,18 +75,6 @@ lemma exists_differentShortBasis (g : G E s) : ∃ Y : GL n E, ∀ j : n,
     Y.val.col j ∈ (V.move g).latticeBall (differentShortBasisConst E n * V.height g) :=
   (V.move g).exists_short_basis (Ideal.absNorm_mem (differentIdeal ℤ (𝓞 E)))
 
-/-- For a hermitian space `V` with a point, there is a constant `c` such that for every `g` in
-`G E s` some basis of `Eⁿ`, the columns of `Y`, lies in `(V.move g).latticeBall (c * V.height g)`.
-That is, each column is a vector of the base lattice of the moved space `V.move g` (the same form
-with the point `V.x * g`) whose length `‖archCoords y‖` in that space is at most `c * V.height g`.
-Here `V.height g = 1 / λ`, where `λ` is the first minimum of `V.move g` cut off at `1`.
-
-HANDOFF: Use `differentShortBasisConst` and `exists_differentShortBasis` at a specified point. -/
-lemma exists_short_basis_matrix :
-    ∃ c : ℕ, ∀ g : G E s, ∃ Y : GL n E, ∀ j : n,
-      Y.val.col j ∈ (V.move g).latticeBall (c * V.height g) :=
-  ⟨differentShortBasisConst E n, V.exists_differentShortBasis⟩
-
 /-- Points with a bounded rational frame from `H` are compact modulo the rational isometries in `H`:
 for a compact set `C` of adelic matrices and a subgroup `H` of `GL n E` there is a compact
 `K ⊆ G E s` such that, whenever `x g⁻¹ x⁻¹ r ∈ C` for some `r ∈ H` (`x` the point of `V`,

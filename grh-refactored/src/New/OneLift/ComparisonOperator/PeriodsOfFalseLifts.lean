@@ -476,7 +476,7 @@ lemma coeff_labelIdem_X_sub_one {k : Type} [Field k] [Finite k] (g : GL Unit k) 
     simpa using labelChar_X_sub_C (faithfulChar k) (1 : MulChar k ℂ)
   have h_value (s : GL Unit k) :
       (labelChar (faithfulChar k) (Polynomial.X - 1 : Polynomial k)).evalGL s = 1 := by
-    simpa [h_char, Hall.evalGL, Hall.rankPart, detChar, -Matrix.det_unique,
+    simpa [h_char, Hall.rankPart, detChar, -Matrix.det_unique,
       Matrix.det_eq_sign_charpoly_coeff] using MulChar.one_apply (R' := ℂ) s.det_ne_zero.isUnit
   simp only [labelIdem, ite_eq_left h_label, h_value]
   simp [groupAlgElem]

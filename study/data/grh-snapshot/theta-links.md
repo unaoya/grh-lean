@@ -2,16 +2,16 @@
 
 | 宣言 | 名前 | 場所 | ① の閉包 | ③ の閉包 |
 |---|---:|---:|---:|---:|
-| ① 第 4 段：平行移動の共役 | `exists_isJetConjugate_translates` | Derivatives.Vacuum.IntegralVacuum:714 | ○ | — |
+| ① 第 4 段：平行移動の共役 | `exists_isJetConjugate_translates` | Derivatives.Vacuum.IntegralVacuum:703 | ○ | — |
 | ③ 正規形を持つこと | `hasNormalForm_jetSeries_atRoot` | Derivatives.Vacuum.Divisibility:168 | — | ○ |
-| ③ 辞書：(A) = (B)^N × 整な級数（ℂ_p で） | `exists_jetSeries_map_eq_thetaProd_pow_mul` | Derivatives.Vacuum.StandardDataProducts:558 | — | ○ |
+| ③ 辞書：(A) = (B)^N × 整な級数（ℂ_p で） | `exists_jetSeries_map_eq_thetaProd_pow_mul` | Derivatives.Vacuum.StandardDataProducts:548 | — | ○ |
 | ③ 多変数の正規形 | `hasNormalForm_atRoot` | Derivatives.FormalGroup.ThetaProducts:443 | — | ○ |
-| ③ 真空の展開 | `exists_isVacuumExpansion` | Derivatives.Vacuum.StandardDataProducts:434 | — | ○ |
-| ① テータ積のベクトルがある：(A) = (B)（ℂ で、一つのベクトル） | `exists_isThetaProduct` | Derivatives.Vacuum.IntegralVacuum:236 | ○ | — |
-| θ° の尺度（choose） | `vacuumBoundConst_spec` | Derivatives.Vacuum.IntegralVacuum:379 | 定義を通る道だけ | 定義を通る道だけ |
-| CM の主定理（Lib） | `exists_complexMultiplicationData` | CM.ChowlaSelberg:389 | ○ | — |
-| フレームから積の分解 | `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:924 | — | — |
-| テータ関数が積なら jet の級数も積 | `jetSeries_eq_prod_of_entireTheta_smul` | Derivatives.Vacuum.TightFrames:577 | ○ | ○ |
+| ③ 真空の展開 | `exists_isVacuumExpansion` | Derivatives.Vacuum.StandardDataProducts:424 | — | ○ |
+| ① テータ積のベクトルがある：(A) = (B)（ℂ で、一つのベクトル） | `exists_isThetaProduct` | Derivatives.Vacuum.IntegralVacuum:231 | ○ | — |
+| θ° の尺度（choose） | `vacuumBoundConst_spec` | Derivatives.Vacuum.IntegralVacuum:371 | 定義を通る道だけ | 定義を通る道だけ |
+| CM の主定理（Lib） | `exists_complexMultiplicationData` | CM.ChowlaSelberg:385 | ○ | — |
+| フレームから積の分解 | `exists_isResolutionProduct_of_isTightFrame` | Derivatives.Vacuum.TightFrames:921 | — | — |
+| テータ関数が積なら jet の級数も積 | `jetSeries_eq_prod_of_entireTheta_smul` | Derivatives.Vacuum.TightFrames:575 | ○ | ○ |
 
 「定義を通る道だけ」：整な真空 θ° の尺度を choose する存在定理 `vacuumBoundConst_spec` を通る道でしか届かない（θ° の定義から入るだけで、証明では使わない）。
 
