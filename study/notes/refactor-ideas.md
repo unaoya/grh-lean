@@ -646,3 +646,16 @@ Lean の側：`trivialLiftLogConstant_spec` の証明は、まさにこの形（
 30. **体積の等式の C と e は、存在から取られている**（c は `exists_inner_chain_eq` の存在から）。`lastLevelIndexExponent` などから、式で与えられる可能性がある。`exists_span_isAuxiliaryForm_eq_top` の e′ と γ も存在形。
 
 文書の側で残った問題（利用者に確かめる）：一本の持ち上げの体積の記号が、4 章（`liftDeterminant(ψ, j)` を Z_j(ψ) と書く）と 12 章（Z_j(ψ^j)）でずれている。4 章の `thm:mainpaircount` で、分岐した組の比に符号が無い（Lean は ratio_{q_b}(ψ^{s_b})）。budget と Γ_j の定義が、使う所より後ろにある。12 章の後半の ρ = ratio_{𝗊_2} が ρ_ij とぶつかる。高さも「… 以下」という関係で定義されている（指数・余体積と同じ扱いにするか）。
+
+### 2026-12-01 の追記：章「ヤング図形」を書き直して出た候補（エージェントの報告による）
+
+機械的なもの：
+
+31. **最高ウェイト μ_i = e + Σ_{i<h<n} κ(h) に、名前の付いた定義が無い。**`hcParameter` は `diagramWeight` を通して書いてあるのに、`jumps` は同じ和を直接書いて作り直している。`highestWeight` を定義して両方から使える。`jumps` は `hcParameter` から書ける（u = (hc + n − 1)/2）。
+32. **変数名の重なり。**`jumps` の埋め込み E → ℂ の変数が σ（ほかでは Aut ℂ の元）。`HasGap` の隔たりの変数 h が、ヤング図形の高さ h と同じ所で使われる。
+33. **`columnCount` の h = 1 の場合を `firstRowExcess` で書けば、`columnCount_one` は rfl になる。**`columnCount_le` は、高さ 1 の数を任意の a に取り替える、読みにくい形。
+
+数学の中身に踏み込むもの：
+
+34. **`weylNormSq_schur_le` の ∃ρ は、z^*z の固有値を並べたものとして式で与えられる**（証明はそれを選んでいる）。定義にすれば「あって」を消せる。
+35. **`SphericalCompat` は、定理の主張を Prop として定義し、`sphericalCompat_std` で示している。**主張を直接、定理として書く形にもできる。
