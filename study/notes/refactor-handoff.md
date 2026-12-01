@@ -830,6 +830,43 @@ theorem span_setOf_normSqAt_projectedPoincare_le_eq_top :   -- 名前は主張�
 
 **効き目**：大きさと割り切れ方の「交換」が、一つのファイルに見える。定理 A(a) のファイルが c_B の定義を読まない。**受け入れ**：`star_inequality` の主張と公理は不変。1 と 2 が名前の付いた宣言になっている。`TheoremASpanning` と局所の補題のファイルに `invGainFactor` が出てこない。できない所があれば、理由を付けて戻す。
 
+### 依頼：シーソーのフォルダの整理（候補 101。2026-12-02、人が決めた。三段で進める）
+
+対象は `New/UpperBound/Seesaw`（6 ファイル、3,544 行、出口は `seesaw_identity` 一つ）。行番号は snap-20261202-3。**Lib には上げない**（人の指示。固定データ D に依らない一般論でも、New の中に置く）。`ThetaLift/EdgePairs` の置き場所は、今回は変えない。ファイル間の依存は、一直線でなくてよい：多くの所から使われるものは基礎の概念としてまとめ、一か所からしか使われないものは使う所のそばに置く。置き場所は、主張に出てくる対象で決める。
+
+**第一段：外へ出す**（主張がシーソーに固有でないもの）
+- `LevelIdeles.lean` は解体する。`absNorm_piM` → `NumberTheory/Fields/ChosenPlaces/ChosenPlaceIdeal`。`v_chosenIdele`、`v_alpha_mul_star_eq_ideleA_norm_mul_M` → `NumberTheory/Fields/ChosenIdeles`。`v_gradingY_genericConst_eq_ideleA_mul_star`、`spansLattice_gradingY` → `AutomorphicForm/Spaces/LiftTowerGrading`（`gradingY` の隣）。
+- `GoodDatum.lean`：c/c̄ の補題（`chosenRatio`〜`v_star_piM_mul_chosenRatio`、`flipScale_mul_divStar_ideleA`）→ `ChosenIdeles`（import の向きを確かめる）。`latticeScale_two_mul` → `AutomorphicForm/Spaces/GradedLiftSpaces`。`namespace New.Seesaw` の四つ（305〜402 行。`mulVec_mem_translations`、`mem_translations_of_mem_stdLattice`、`isAdmissibleCombination_weil_of_mem_localLevel`、`arrowTranslation_spec` と定義二つ。D に依らない）→ `ThetaLift/AdmissibleTranslateCombinations`。`piM_mul_normQ_mem_ideal` → `AutomorphicForm/Levels/TwistLevels`。`pointDatumY` の補題（444、478 行）→ `ThetaLift`（`RowLiftData` の側）。
+- `UnfoldingStages.lean`：138〜382 行（二つのテータ持ち上げの合成＝二重テータ積分。D に依らない）と 384〜722 行（ベッセル群で定数項の積を二度降ろす公式。`DoubleLiftData` だけに依る）→ `ThetaLift/EdgePairs` の新しいファイル（二つに分けてよい）。1123〜1274 行は散らす：`liftWeilFin_pointDatumY`、`finHeisenbergOp_generator_smul_pointDatumY` → `RowLiftData` の側。`doubleLiftEvalY_inclXFin`、`liftWeilFin_translatedPointDatumY`、`map_evaluatedDatum_of_conj_mem`、`evaluatedDatum_out` → `EdgePairEvaluation`。`twistIdele`、`valued_twistIdele`、`notMem_Q_of_mem_piNPlaces` → 数論かレベルの側（import の向きで決める）。`map_stringMapFin_latticePlus_gradingY` → `spansLattice_gradingY` の隣。`inclXFin_mem_chosenLevel` → `AutomorphicForm/Levels/ChosenLevel`。
+- `WeightedLevelClasses.lean`：`exists_conj_localCongruence_le`、`conjCongruenceExponent`、`conjPow_mem_stdLevel` → `AutomorphicForm/Levels`。`sum_quotient_chosenLevel_eq_sum_cutPoints`（中身は群論）、`inclXFin_gradingY_mem_besselFin` は、主張に合う New の中の所へ。
+- `SeesawIdentity.lean`：転置の持ち上げの段（195〜290 行。`transposedLiftY`、`integral_mul_liftY`、`twistedPairWeil_datumY_of_mem_levelY`、`hasLevel_transposedLiftY`、`isRapid_conjFormY`）→ `ThetaLift/RowChain`。頂上での制限（62〜190 行。`restrictToFormY`、`topRestrictionCoefficient`、`integral_eq_mul_inner_restrictToFormY`）→ `ThetaLift`（`restrictToY` の近く）。
+- `EdgePairEvaluation.lean` のうち、`lastGrading` → `LiftTowerGrading`、`translatedPointDatumY` → `RowLiftData` の側。残り（i 番の組のデータ、評価の点、`doubleLiftEvalY`、`evaluatedDatum`）は、シーソーの基礎として残す。
+- import：`GoodDatum`（81 行）と `UnfoldingStages`（69 行）は、`RowChain` の 48 行と `EdgePairs/Evaluation` の 21 行の並びをそのまま含んでいる。実際に要る分だけにする。同じ並びが `ColumnLiftData`、`RowLiftData`、`NeighbourLattice` にも見える、との報告。
+
+**第二段：畳む**（確度が高いと見たもの。ビルドでは試していない）
+- `unfoldStage_eq_zero_of_liftInPairs_eq_zero`（1033 行、private）は、`exists_unfoldStage_eq_algFormCoeff_of_sourceFn` の結論から直接出る。消すと `integral_theta_tripleWeil_eq_zero_of_lift_comp_eq_zero`（349 行）も不要になり、`integral_theta_tripleWeil_closed_property`（184 行）を `…_eq_lift_comp`（309 行）に畳める。三回繰り返している塊（196〜212、321〜337、361〜376 行）が一回になる。
+- `stackedDifference`（446 行）と、`stackedPositiveCoords_spec` の中の同じ式（484〜489 行）の重複。
+- `stageCutoffs_exist`（430 行）の帰納法は不要（各段を独立に選べる。使うのは k = 2ϱ+1 の一回。β_0 は使われていない）。
+- 一度しか使われない薄い定義・補題：`lowerChainPoincareScale`、`lowerChain_eq_of_lowerChainUpTo_eq`、`seesawDatumNormalization`、`integrable_unfoldStage_mul`、`isStageCut_cutPoints`。
+- `chosenRatio` は `divStar D.chosenIdele`（Lib に既にある）。定義をやめる。
+- `gluedVacuumScale_spec` の中の `let κ` は `edgeVacuumScale` と同じ式。`arrowTranslation_spec` の証明の中の `let` も定義の重複。`let C := …; ∀ …` の形の主張（603、654 行）は、定義を直接書く。
+- `conjCongruenceExponent` の `Nat.find`（最小であることは使われていない）。
+- `seesaw_identity_atCutScale` は、ポアンカレ写像を使わない代数的な補題。名前を主張に合わせるか、`seesaw_identity` に畳む。
+- `twistedPairWeil_datumY_of_mem_levelY` と `liftWeilFin_pointDatumY` の重複（確度は中）。
+
+**第三段：残ったものを、議論の段で切り直す**
+残るのは、(i) 鎖 Y への当てはめ（基礎。みなが使う）、(ii) unfolding の関数と、二段ごとに持ち上げの合成になること、台の補題、(iii) 重み付きの類の和、(iv) 評価したデータが真空の平行移動の許される一次結合であること、(v) 組み立て。ファイル名は中身で付ける（`GoodDatum` は中身を表していない）。
+
+**後に回すもの**（今回は入れない）：unfolding の反復・重み付きの類の和の一般化、名前の付け直し（cut／stage／…Scale、EdgePair／DoubleLift／Pair の混在）、`hM : D.m = M` の運搬、EdgePairs の置き場所。
+
+**受け入れ**：`seesaw_identity` の主張と公理は不変。Lib に変更なし。段ごとに印を打ってよい。できない所は、理由を付けて戻す。
+
+### 依頼：`IsChainDatum` と、上界の側の主張を、ひねりでなく一般の指標（`TameChar`）で述べる（候補 102。2026-12-02、人が決めた。「外せるなら外したい」）
+
+**分かったこと**（snap-20261202-3 の依存のデータと grep）：`Twist` が `TameChar` に足している条件 `tamePart_ne_one` を、型か値で（推移的にも）使っている宣言は、`GoodTwists`、`LowerBound`、`OneSidedBound`、`MainInequality`、`Main` にしか無い。`UpperBound`、`ThetaLift`、`AutomorphicForm` の宣言は、一つも使っていない（依存のデータは private な宣言を落としているが、grep でも、これらのフォルダに `tamePart_ne_one` は出てこない）。一方、`Twist` を型に含む宣言は `UpperBound` に 49、`ThetaLift` に 21、`AutomorphicForm` に 2 ある。`IsChainDatum`（`ThetaLift/ColumnLiftData`）が `variable (ϑ : D.Twist)` の中で定義されていて、欄は `ϑ.normQ`、`ϑ.Q`、`IsInvariant ϑ`（`TameChar` の版）しか使っていないのが、もとである。
+
+**目標**：`IsChainDatum` を `TameChar` で定義し、`UpperBound`・`ThetaLift`・`AutomorphicForm` の中の `ϑ : D.Twist` を `ϑ : D.TameChar` にする（`seesaw_identity` は「すべての `TameChar` について」になる）。`MFoldTwist` から渡す所（`TheoremAIndex` など）は、`toTameChar` で渡す。`LowerBound`・`GoodTwists` は触らない。**受け入れ**：主定理の主張と公理は不変。本当に条件を使っている所が見つかったら、その宣言だけ `Twist` のまま残し、どこで使うかを報告する。候補 101 と同じファイルに触るので、順序は任せる。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。

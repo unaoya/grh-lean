@@ -952,3 +952,11 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 人の指摘：c_B は、写像の定義だけなら何でもよい数で、具体的な形が要るのは、定理 A(a) の最後の計算と、ほかの話（A(b)）との結び付けだけ。Lean を見ると、その通り：`normalizedPoincare s = c_B • projectedPoincare s`。c_B について使うのは、(1) 正の有理数（`invGainFactor_pos`、`range_normalizedPoincare`、`normSqAt_normalizedPoincare`）、(2) `log_invGainFactor_le`（A(a) の最後の一行、`TheoremASpanning.lean:72`）、(3) `norm_invGainFactor`（A(b)、`TheoremAIndex.lean:48`）の三つ。A(a) の証明の途中の `h_target` が、c_B を掛ける前の上界 ‖Θ₁(projectedPoincare s φ)‖² ≤ exp(x^99 + errorUnit + main − m·rem + 2Σ gain·log l + errorUnit) で、これが中身。
 案：A(a) と A(b) を、`projectedPoincare` についての主張（大きさは exp(main − m·rem + 2Σ gain log l + …) 以下、割り切れ方は l^{g_l} で割れる）として、名前の付いた定理にする。`normalizedPoincare` と c_B は、二つを合わせる所（主不等式の手前）でだけ出す。効き目：A(a) のファイルが c_B の定義（`PrimeLossBounds` の後半）を読まなくなる。大きさと割り切れ方の「交換」が、一か所に見える。候補 97（ノルムの含意の補題）とは、97 の補題の結論を c_B の前で止める形で両立する。
 - 2026-12-02（同じ日）：人が決めた。使う側（`MainInequality`）も読んだ：`IndexLe` は整な行列で運ぶ形（e l ≥ 0）なので、族は c_B を掛けた後でないと述べられない。だから、A(a) の定理と A(b) の局所の補題を掛ける前の形にし、c_B と今の出口は一か所で系として出す形で依頼した（主不等式の主張は変えない）。c_B を主不等式の中まで遅らせるには、`IndexLe` と定理 C を符号つきにする必要があり、今回はしない。
+
+## 2026-12-02 の追記：候補 101（シーソーのフォルダの整理）、候補 102（ひねりの条件を外す）
+
+シーソーの 6 ファイルを、三本の調査で読んだ（宣言の一覧、依存、一般論か当てはめか、簡略化）。分かったこと：出口は `seesaw_identity` 一つ。等式と、定数が φ・ψ によらないことは、頂上の制限と unfolding から。係数の組の条件（台・分母・大きさ・不変性）は、重み付きの類の和と、許される一次結合から。φ の分岐は、有限個の類に落とすための台の評価にだけ使う。D に依らない一般論は、`UnfoldingStages` の前半 約 600 行、`ThetaLift/EdgePairs` の 4 ファイル（約 3,500 行。使うのはシーソーだけ）、`IntegralAsCosetSum`、`Sandwich`、`GoodDatum` の 4 補題。仮定を緩めれば一般に述べられるのは、unfolding の反復の定義と基本性質、重み付きの類の和、スケーリングの補題、ずらしたデータの補題。
+- 人が決めた：進め方は三段（外へ出す → 畳む → 段で切り直す）。Lib には上げない。EdgePairs の置き場所は、もう一度考える（今回は変えない）。ひねりの条件は、外せるなら外す。c_B を主不等式の中まで遅らせる整理（`IndexLe` を符号つきに）は、別途検討。
+- 候補 102 の根拠：`tamePart_ne_one` を（推移的にも）使う宣言は `GoodTwists`・`LowerBound`・`OneSidedBound`・`MainInequality`・`Main` にしか無い。`UpperBound`・`ThetaLift`・`AutomorphicForm` には無い。
+- 後に回した候補：unfolding の反復と類の和の一般化、名前（cut／stage／…Scale、EdgePair／DoubleLift／Pair）、`hM : D.m = M` の運搬、EdgePairs の置き場所。
+
