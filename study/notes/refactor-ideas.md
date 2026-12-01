@@ -749,3 +749,14 @@ Lean の側：`trivialLiftLogConstant_spec` の証明は、まさにこの形（
 
 依頼は、共通の型（と代数の模型）が入った後に出す。出す前に、表の行き先を抜き取りで確かめる。ファイル名はすべて仮。
 
+**2026-12-01 の追加（表の独立な確認の後。人が決めた）**
+
+5. Exchange の置き場所は、今の案のまま（JetEstimates のすぐ上）。UpperBound の上・Spanning の上でも逆向きの辺は 0 だが、基礎概念の並びの最後に置く。
+6. CM 曲線と周期の定義・定数は、Setting に置く（`Setting/CMConstants`）。
+
+**70　C_P から CM 曲線の定数を外す。**`constantBound`（C_P）の材料に CM 曲線の定数（`vacuumBoundConst` など）が入っているため、CM 曲線の定義を Setting に下ろすことになった。C_P からこれを外せば、CM 曲線は ThetaFunction に置ける。数学の中身に踏み込む（定数の束ね方の書き換え）。
+
+**71　名前空間とまとまりの食い違い。**名前空間 `New.Exchange` の宣言がまとまり Exchange の外に 24 個（YoungDiagram 11、LowerBound 13）、まとまり Exchange の中に `Rows.*` が 18 個（確認の報告による）。組み替えの後に、名前空間をまとまりに合わせる候補。機械的。
+
+依頼のときに一緒に直す細かい点（確認の報告 `layout-split-review.md`）：`ChosenPlaceFacts`（50 個）を三つに分ける／1 個だけのファイル 4 つを使い手のファイルに入れる／`IsSplitLevel` の剰余の算術を一まとめに NumberTheory へ／同じファイル名 `EqualMultiplicities` が二つのまとまりにできるのを避ける。
+
