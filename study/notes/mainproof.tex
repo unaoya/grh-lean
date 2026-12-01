@@ -399,19 +399,24 @@ $E$ を CM 体、$U(1)$ をそのノルム $1$ の群とする。
 
 \begin{definition}[ひねり付きの格子]\label{def:TL}
 \leanhead{\lean{TwistedLattice}}{New/Reduction/Lattices/TwistedLattice.lean:113}
-$V$ を複素線形空間、$T$ を、自明なひねり $1$ を含む集合（ひねりの集合）とする。$V$ の上の\textbf{ひねり付きの格子} $\mathsf{L}$ とは、次のものの組である。
+$V$ を複素線形空間、$T$ を集合、$1 \in T$ をその元とする。$V$ の上の、$T$ で添字づけた\textbf{ひねり付きの格子} $\mathsf{L}$ とは、次の (1)〜(4) の組で、条件 (i)、(ii) を満たすものである。
 \begin{enumerate}[label=(\arabic*),nosep]
-  \item $\psi \in T$ ごとに、内積空間 $H_\psi$ と、線形写像 $\Theta_\psi : V \to H_\psi$（\textbf{持ち上げ}。\texttt{lift}）。
-  \item $\psi \in T$ と $\iota \in \mathcal{I}$ ごとに、$\mathcal{O}_\iota$ 部分加群 $\Lambda_{\psi,\iota} \subset H_\psi$（\textbf{$\iota$ で整なベクトル}。\texttt{lattice}）。
-  \item 素数 $p$ と $\psi \in T$ の間の関係「$\psi$ は $p$ で\textbf{許される}」（\texttt{IsAllowed}）。
-  \item 有限集合 $C$（座標の添字）、線形写像 $\mathrm{coord} : H_1 \to \mathbb{C}^C$、有理数の正定値行列 $G \in M_C(\mathbb{Q})$（\texttt{Coord}、\texttt{coord}、\texttt{gramMatrix}）。
+  \item $\psi \in T$ ごとに、複素内積空間 $H_\psi$（正定値のエルミート内積 $\langle\cdot,\cdot\rangle$ を持つ複素線形空間。第一の変数について共役線形）と、複素線形写像 $\Theta_\psi : V \to H_\psi$（\textbf{持ち上げ}。\texttt{lift}）。
+  \item $\psi \in T$ と $\iota \in \mathcal{I}$ ごとに、$\mathcal{O}_\iota$ 部分加群 $\Lambda_{\psi,\iota} \subset H_\psi$（\textbf{$\iota$ で整なベクトル}。\texttt{lattice}）。$\mathcal{O}_\iota = \{x \in \mathbb{C} : |\iota(x)|_p \le 1\}$ は、定義~\ref{goal:def:primeiso} の環。
+  \item 素数 $p$ と $\psi \in T$ の間の関係 $\mathrm{Allowed}(p, \psi)$（「$\psi$ は $p$ で\textbf{許される}」。\texttt{IsAllowed}）。一般の定義では、関係を一つ与えるだけで、中身は決めない。目標の格子での中身は、定義~\ref{def:target}。
+  \item 有限集合 $C$（座標の添字）、複素線形写像 $\mathrm{coord} : H_1 \to \mathbb{C}^C$、有理数を成分とする行列 $G \in M_C(\mathbb{Q})$ で、複素行列として正定値のエルミート行列であるもの（\texttt{Coord}、\texttt{coord}、\texttt{gramMatrix}）。
 \end{enumerate}
-で、次の二つの条件を満たすもの。
 \begin{enumerate}[label=(\roman*),nosep]
-  \item \textbf{整の両立}：$\psi$ が $\iota$ の素数で許されるなら、すべての $u \in \Lambda_{\psi,\bar\iota}$、$u' \in \Lambda_{\psi,\iota}$ で $\langle u, u'\rangle \in \mathcal{O}_\iota$。
+  \item \textbf{整の両立}：$\iota \in \mathcal{I}$（素数 $p$）と $\psi \in T$ が $\mathrm{Allowed}(p, \psi)$ を満たすなら、すべての $u \in \Lambda_{\psi,\bar\iota}$、$u' \in \Lambda_{\psi,\iota}$ で $\langle u, u'\rangle \in \mathcal{O}_\iota$。
   \item \textbf{有理の座標}：すべての $u, u' \in H_1$ で $\langle u, u'\rangle = \mathrm{coord}(u)^*\,G\,\mathrm{coord}(u')$。
 \end{enumerate}
 \end{definition}
+\begin{itemize}[leftmargin=*]
+\item \textbf{一般の定義には、CM 体もひねりも入っていない。}$T$ は、元 $1$ を一つ決めた集合であればよい（Lean では、\texttt{One} を持つ型）。「ひねり」と呼ぶのは、目標の格子（定義~\ref{def:target}）で、$T$ を、データ $D$ の CM 体 $E$ の $m$ 重のひねりの集合（定義~\ref{def:twist}）に取るからである。
+\item \textbf{(1) と (2) は、$\psi$ ごとに別々の空間と格子である。}$H_\psi$ は $\psi$ ごとに違ってよい。有限次元とは仮定していない（$H_1$ だけは、(ii) から有限次元になる）。
+\item \textbf{(ii) の意味。}$\mathrm{coord}$ は、$H_1$ を、エルミート形式 $G$ を持つ $\mathbb{C}^C$ に、内積を保って埋め込む。$G$ が正定値なので、$\mathrm{coord}$ は単射で、$\dim H_1 \le \#C$ である。全射とは仮定していない。全射なら、$\mathrm{coord}$ は $H_1$ の基底を一つ決めていて、(ii) は「その基底での内積の行列が、有理数成分である」という主張になる。一般には、「$H_1$ が、有理数成分のエルミート形式を持つ空間の部分空間である」という主張である。使うのは、共役のノルムを定義する所である（下）：$G$ が有理数成分なので、座標に $\sigma \in \mathrm{Aut}\,\mathbb{C}$ を当てても、同じ $G$ で正定値の形式が決まる。
+\item \textbf{(i) の意味。}内積は第一の変数について共役線形なので、$\langle u, u'\rangle$ には $u$ の複素共役が入る。$\bar\iota(x) = \iota(\bar x)$ だから、「$u$ が $\bar\iota$ で整」は、「$u$ の複素共役が $\iota$ で整」にあたる。(i) は、そういう $u$ と、$\iota$ で整な $u'$ の内積が $\iota$ で整であることを求める。条件 $\mathrm{Allowed}(p, \psi)$ は、(3) の関係そのもので、一般の定義では、(i) をどの $(p, \psi)$ について求めるかを決める役だけをする。
+\end{itemize}
 定義から決まる量を、二つ置く。
 \begin{itemize}[leftmargin=*]
 \item \textbf{$\iota$ で整な元}（\lean{TwistedLattice.integralVectors}）：$\iota$ の素数を $p$ として
@@ -448,15 +453,20 @@ $\mathsf{L}$ を $V$ の上のひねり付きの格子、$S$ を有限集合、$
 
 \begin{definition}[目標の格子]\label{def:target}
 \leanhead{\lean{targetLattice}}{New/Determinant/Twist/TargetLattice.lean:68}
-\textbf{目標の格子} $\mathsf{L}_{\mathcal{T}}$ とは、目標の保型形式の空間 $\mathcal{T}$（定義~\ref{def:targetforms}）の上の、次のひねり付きの格子である。ひねりの集合 $T$ は、$m$ 重のひねりの集合（定義~\ref{def:twist} の (4)）。
+\textbf{目標の格子} $\mathsf{L}_{\mathcal{T}}$ とは、目標の保型形式の空間 $\mathcal{T}$（定義~\ref{def:targetforms}）の上の、次のひねり付きの格子である。添字の集合 $T$ は、データ $D$ の CM 体 $E$ の、$m$ 重のひねりの集合（定義~\ref{def:twist} の (4)）で、$1 \in T$ は自明なひねり。
 \begin{itemize}[nosep]
   \item 持ち上げは、下の反復持ち上げ $\Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m, \kappa_Y)^{J_\psi, \chi_\psi}$（\lean{Data.Θ}。\ref{sec:threekinds}）。行き先は、定値の空間 $Y_m$ の上の、重さ $\kappa_Y$、ひねり $\psi$ のレベル $J_\psi$ と指標 $\chi_\psi$ の、代数的保型形式の空間（記号は定義~\ref{def:formspace}。Lean の \lean{LevelPlaces.LevelForm}）。
-  \item $\psi$ が $p$ で許される $\iff$ $\gcd(p, N(Q_\psi)) = 1$（$N(Q_\psi)$ は $\psi$ のモジュラスのノルム。定義~\ref{def:twist} の (2)）。
+  \item $\mathrm{Allowed}(p, \psi) \iff \gcd(p, N(Q_\psi)) = 1$（$N(Q_\psi)$ は $\psi$ のモジュラスのノルム。定義~\ref{def:twist} の (2)）。
   \item $\Lambda_{\psi,\iota}$：値が $\iota$ で整な保型形式（\lean{IntegralForm}）。定義の形は $\psi$ によらない。
   \item 座標：類 $c \in \Gamma\backslash G_f/J_1$ の代表元 $g_c$ での値 $\varphi(g_c)$ の、ワイル加群の標準の基底での成分。$G$ はワイル加群の内積の行列（有理数。\lean{valueMetric}）。
 \end{itemize}
 \end{definition}
 $\iota$ で整な元は、$\gcd(p, N(Q_\psi)) = 1$ となるすべての $m$ 重のひねり $\psi$ で $\Theta_\psi y$ が $\iota$ で整な $y$ である（\lean{mem_integralVectors_targetLattice}）。共役のノルムは、$\varphi = \Theta_1 y$ について $\|\Theta_1 y\|_\sigma^2 = \sum_c \mathrm{weylNormSq}(\sigma\varphi(g_c))$ で、ペテルソン内積の有限版である（\lean{normSqAt_targetLattice}。レベルが十分小さく、類の固定群が自明なので、類ごとの重みは $1$。\ref{sec:finitesum}）。
+\begin{itemize}[leftmargin=*]
+\item \textbf{整の両立 (i) は、目標の格子では、どのひねりでも成り立つ}（定義の中の証明の本文を読んだ）。内積は、類の代表元での値の内積の和で、類の固定群が自明なので分母が出ない（\lean{norm_nsmul_inner_le_one}、\lean{classAut_lastResidueLevel_eq_bot}）。証明は、条件 $\gcd(p, N(Q_\psi)) = 1$ を使っていない。
+\item \textbf{だから、条件 $\mathrm{Allowed}$ が効くのは、「$\iota$ で整な元」の定義だけ}である：$p$ と素でないモジュラスを持つひねりでは、$\Theta_\psi y$ が整であることを求めない。
+\item \textbf{座標の集合 $C$} は、類とワイル加群の標準の基底の添字の組の集合（\lean{ValueIndex}）で、$\#C = (\text{類の数})\times\dim V_{\kappa_Y}$。$\mathrm{coord}$ は、形式を、類の代表元での値の成分の組に移す（\lean{valueCoord}）。単射である。\interp 類の固定群が自明なので、代表元での値は自由に選べるはずで、そうなら $\mathrm{coord}$ は全単射、つまり $H_1$ の基底の座標である。全射であることは、Lean の定義は求めておらず、補題としても確かめていない。
+\end{itemize}
 
 \begin{remark}[余体積と指数の読み方]
 どちらも、族についての上界で、対数で測ってある。

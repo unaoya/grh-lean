@@ -774,3 +774,8 @@ Lean の側：`trivialLiftLogConstant_spec` の証明は、まさにこの形（
 **76　`ThreeExchanges` の補題の変数 `m`（階数）**が、データの `m`（持ち上げの本数）とぶつかる。**`IsJetConjugate`** は Lib のファイルにあるのに名前空間が `New.Space`。
 **道具の側**：depgraph で、名前空間の節点（`New.Exchange.IntegralFrame`）が「使う側」として数えられ、外から使われる数が見かけで増える。`direct_inputs.py` の目印 e4 が、消えた宣言を指している（印 snap-20261201-3 の取り込みで直す）。
 
+### 2026-12-01 の追記：ひねり付きの格子の定義を読み直して出た候補（文書の `def:TL`、`def:target`）
+
+**77　目標の格子の「整の両立」は、条件 `IsAllowed` を使っていない。**`targetLattice` の `norm_inner_le_one` の証明は、仮定 `l.Coprime ϑ.normQ` を `_` で捨てている（類の固定群が自明なので、内積に分母が出ない）。つまり、構造体 `TwistedLattice` のフィールド `norm_inner_le_one` は、`IsAllowed` を仮定に取らない形（すべての ξ、ι について）でも、目標の格子では満たされる。`IsAllowed` が効くのは `integralVectors` の定義だけ。構造体の条件を強い形にできるか（ほかに `TwistedLattice` を作っている所があるか、使う側が仮定つきの形で足りているか）は、確かめていない。数学の中身に少し踏み込む。
+**78　座標 `coord` の全射。**`TwistedLattice` は `coord` の単射（`inner_eq` と正定値性から出る）だけを持つ。目標の格子では、類の固定群が自明なので全単射のはず（確かめていない）。全単射と分かれば、「内積の行列が有理数成分」と素直に言える。
+
