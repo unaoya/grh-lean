@@ -10,14 +10,16 @@
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/ShortForms.lean"><span class="src">New/AutomorphicForm/ShortForms.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/RamifiedShortSpanning.lean"><span class="src">New/AutomorphicForm/RamifiedShortSpanning.lean</span></a>。</p>
 <div class="env def" data-num="3.1" id="def:valueshort"><p class="env-head"><span class="env-name">定義 3.1</span><span class="env-title">（値が小さい形式）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/ShortForms.lean#L24"><code>IsShort</code></a></p>
-<p><span class="math display">\[\mathcal{A}_X^{\mathrm{small}} \;=\; \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} \;:\; \|\varphi\|_{\infty,\sigma}^2 \le \exp\bigl(fa(\log b)^3\bigr)\ \ (\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})\bigr\} .\]</span></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/ShortForms.lean#L24"><code>IsShort</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/ShortForms.lean#L24"><span class="src">New/AutomorphicForm/ShortForms.lean:24</span></a></p>
+<p>実数 <span class="math inline">\(B\)</span> について、<span class="math inline">\(\varphi \in \mathcal{A}(X_0)\)</span> が<strong>値が <span class="math inline">\(B\)</span> 以下</strong>とは <span class="math display">\[\|\varphi(g)\|_{\iota,g} \le 1\ \ (\forall\,p,\ \forall\,\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p,\ \forall\,g \in G_0)\quad\text{かつ}\quad \|\sigma(\varphi(g))\|^2 \le B\ \ (\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C},\ \forall\,g \in G_0)\]</span> が成り立つこと。</p>
 </div>
 <div class="env thm" data-num="3.2" id="thm:span"><p class="env-head"><span class="env-name">定理 3.2</span><span class="env-title">（値が小さい形式が張る）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/RamifiedShortSpanning.lean#L105"><code>span_isShort_ramifiedSourceForm_eq_top</code></a></p>
-<p><span class="math display">\[\mathrm{span}_{\mathbb{C}}\,\mathcal{A}_X^{\mathrm{small}} \;=\; \mathcal{A}_X^{\mathrm{ram}} .\]</span></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/RamifiedShortSpanning.lean#L105"><code>span_isShort_ramifiedSourceForm_eq_top</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/RamifiedShortSpanning.lean#L105"><span class="src">New/AutomorphicForm/RamifiedShortSpanning.lean:105</span></a></p>
+<p><span class="math display">\[\mathrm{span}_{\mathbb{C}}\bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram}} : \varphi \text{ は値が } \exp\bigl(fa(\log b)^3\bigr) \text{ 以下}\bigr\} \;=\; \mathcal{A}_X^{\mathrm{ram}} .\]</span></p>
 </div>
-<p>源の側だけの主張で、持ち上げは出てこない。Lean でも、保型形式のまとまり（<span class="sans-serif">AutomorphicForm</span>）に置いてある。</p>
+<div class="env ex" data-num="3.3"><p class="env-head"><span class="env-name">解釈 3.3</span><span class="env-title">（値が小さい形式の集合）</span></p>
+<p>定理 <a class="ref" href="#thm:span">3.2</a> の左辺の集合を <span class="math inline">\(\mathcal{A}_X^{\mathrm{small}}\)</span> と書く： <span class="math display">\[\mathcal{A}_X^{\mathrm{small}} \;=\; \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} \;:\; \|\varphi\|_{\infty,\sigma}^2 \le \exp\bigl(fa(\log b)^3\bigr)\ \ (\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})\bigr\} .\]</span> Lean の述語は、しきい値 <span class="math inline">\(B\)</span> を引数に取る。この文書で使うのは、<span class="math inline">\(B = \exp(fa(\log b)^3)\)</span> の場合だけである。 源の側だけの主張で、持ち上げは出てこない。Lean でも、保型形式のまとまり（<span class="sans-serif">AutomorphicForm</span>）に置いてある。</p>
+</div>
 
 <div class="pager"><span><a href="sec-connect.html">← 3 サブゴールから定理 A(a) へ</a></span><span><a href="sec-step-seesaw.html">3.2 部品 5：シーソー恒等式 →</a></span></div></main></div></body></html>

@@ -29,9 +29,9 @@ import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-THM = {"definition": "定義", "example": "例", "remark": "注意", "question": "問い", "observation": "観察",
+THM = {"definition": "定義", "example": "例", "remark": "注意", "question": "問い", "observation": "観察", "interpretation": "解釈",
        "exercise": "演習", "theorem": "定理", "proposition": "命題", "lemma": "補題", "corollary": "系", "proposition*": "命題"}
-KIND_CLASS = {"definition": "def", "example": "ex", "remark": "ex", "question": "ex", "observation": "ex",
+KIND_CLASS = {"definition": "def", "example": "ex", "remark": "ex", "question": "ex", "observation": "ex", "interpretation": "ex",
               "exercise": "ex", "theorem": "thm", "proposition": "thm", "lemma": "thm", "corollary": "thm", "proposition*": "thm"}
 
 
