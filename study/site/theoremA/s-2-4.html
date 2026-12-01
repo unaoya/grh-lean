@@ -3,8 +3,8 @@
 <title>2.4 サブゴールまでに要るもの — 定理 A(a)：短い保型形式 上界の証明の骨組み（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">定理 A(a)：短い保型形式 上界の証明の骨組み（grh-lean の grh 版）</a><ol><li><a href="sec-goal.html" class=""><span class="no">1</span>目標の定理</a></li><li><a href="sec-subgoal.html" class=""><span class="no">2</span>サブゴール：合成持ち上げの大きさ</a><ol><li><a href="s-2-1.html" class=""><span class="no">2.1</span>舞台</a></li><li><a href="s-2-2.html" class=""><span class="no">2.2</span>サブゴールの定理</a></li><li><a href="s-2-3.html" class=""><span class="no">2.3</span>証明：四つの部品と、一本の計算</a></li><li><a href="s-2-4.html" class="cur"><span class="no">2.4</span>サブゴールまでに要るもの</a></li></ol></li><li><a href="sec-plan.html" class=""><span class="no">3</span>定理 A(a) の証明の方針</a></li><li><a href="s-4.html" class=""><span class="no">4</span>これから書くこと</a></li></ol></nav>
-<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-subgoal.html">2 サブゴール：合成持ち上げの大きさ</a></div>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">定理 A(a)：短い保型形式 上界の証明の骨組み（grh-lean の grh 版）</a><ol><li><a href="sec-goal.html" class=""><span class="no">1</span>目標の定理</a></li><li><a href="sec-subgoal.html" class=""><span class="no">2</span>サブゴール：上の列の反復持ち上げの大きさ</a><ol><li><a href="s-2-1.html" class=""><span class="no">2.1</span>舞台</a></li><li><a href="s-2-2.html" class=""><span class="no">2.2</span>サブゴールの定理</a></li><li><a href="s-2-3.html" class=""><span class="no">2.3</span>証明：三つの部品</a></li><li><a href="s-2-4.html" class="cur"><span class="no">2.4</span>サブゴールまでに要るもの</a></li></ol></li><li><a href="sec-connect.html" class=""><span class="no">3</span>サブゴールの後：<span class="math inline">\(Y\)</span> の側とのつなぎ</a></li><li><a href="sec-plan.html" class=""><span class="no">4</span>定理 A(a) の証明の方針</a></li><li><a href="s-5.html" class=""><span class="no">5</span>これから書くこと</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-subgoal.html">2 サブゴール：上の列の反復持ち上げの大きさ</a></div>
 <h2 id="s-2-4"><span class="secno" data-lv="1">2.4</span> サブゴールまでに要るもの</h2>
 <div class="center">
 <div class="tablewrap"><table style="width:50%;">
@@ -32,36 +32,20 @@
 <td style="text-align: right;">3,869</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">3 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/ChainValuationBounds.lean#L363"><code>weylNormSq_restrictToY_le</code></a></td>
-<td style="text-align: left;">分岐の行列が整数成分で、大きさが小さいこと。<span class="math inline">\(|\tau(\bar\pi_N)|^2 = N\)</span></td>
-<td style="text-align: right;">979</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">4 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ArchimedeanBounds.lean#L237"><code>sum_rowSizeSum_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ArchimedeanBounds.lean#L283"><code>chainSize_sub_le</code></a></td>
-<td style="text-align: left;">ヤング図形の行の長さ。レベル <span class="math inline">\(N\)</span> と素数の和</td>
-<td style="text-align: right;">571、536</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">サブゴール（定理 <a class="ref" href="s-2-2.html#sub:thm:goal">2.4</a>）</td>
-<td style="text-align: left;"></td>
-<td style="text-align: right;">4,413</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">糊付けした形（定理 <a class="ref" href="s-2-2.html#sub:thm:glued">2.5</a>）</td>
-<td style="text-align: left;">糊付けの展開 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/ChainDatumExpansion.lean#L373"><code>expandedChainDatum_spec</code></a>（4,064）</td>
-<td style="text-align: right;">4,489</td>
+<td style="text-align: left;">3 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ArchimedeanBounds.lean#L237"><code>sum_rowSizeSum_le</code></a></td>
+<td style="text-align: left;">ヤング図形の行の長さ</td>
+<td style="text-align: right;">571</td>
 </tr>
 </tbody>
 </table></div>
 </div>
-<p>「下にある宣言」は、その定理が（推移的に）使う宣言の数で、<span class="sans-serif">Lib</span> を含む（印 <code>snap-20261201-4</code> の依存のグラフ）。定理 A(a) の全体は 9,586 なので、サブゴールは、その半分弱である。残りの大部分は、シーソー恒等式とポアンカレ写像である。</p>
+<p>「下にある宣言」は、その定理が（推移的に）使う宣言の数で、<span class="sans-serif">Lib</span> を含む（印 <code>snap-20261201-4</code> の依存のグラフ）。定理 A(a) の全体は 9,586 である。</p>
 <p><strong>読む順の案。</strong></p>
 <ol class="ol-plain">
 <li><p>定値の群の上の代数的保型形式と、ワイル加群（定義 <a class="ref" href="s-2-1.html#sub:def:forms">2.1</a> の中身。ヤング図形 <span class="math inline">\(\kappa_X\)</span>）。</p></li>
 <li><p>定値の群の上のテータ持ち上げと、jet の行列（定義 <a class="ref" href="s-2-1.html#sub:def:chain">2.2</a> (1) と、部品 1）。</p></li>
 <li><p>jet の大きさの評価 ①（部品 2）。</p></li>
-<li><p>行の長さの勘定と、レベル <span class="math inline">\(N\)</span>（部品 4）。</p></li>
-<li><p>制限（部品 3）。</p></li>
+<li><p>行の長さの勘定（部品 3）。</p></li>
 </ol>
 
-<div class="pager"><span><a href="s-2-3.html">← 2.3 証明：四つの部品と、一本の計算</a></span><span><a href="sec-plan.html">3 定理 A(a) の証明の方針 →</a></span></div></main></div></body></html>
+<div class="pager"><span><a href="s-2-3.html">← 2.3 証明：三つの部品</a></span><span><a href="sec-connect.html">3 サブゴールの後：\(Y\) の側とのつなぎ →</a></span></div></main></div></body></html>
