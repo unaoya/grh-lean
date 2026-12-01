@@ -8,11 +8,37 @@
   "ThetaFunction",
   "ThetaLift",
   "JetEstimates",
+  "Exchange",
+  "PoincareMap",
   "UpperBound",
   "Spanning",
   "GoodTwists",
   "LowerBound",
   "Main"
+ ],
+ "independent": [
+  [
+   "UpperBound"
+  ],
+  [
+   "Spanning"
+  ],
+  [
+   "GoodTwists",
+   "LowerBound"
+  ]
+ ],
+ "assume_removed": [
+  [
+   "Data.exists_le_finrank_iSup_range_normalizedPoincare",
+   "Data.normalizedPoincare",
+   "候補 81：定理 B（Spanning の出口）を、定数を掛ける前の写像 goodPoincare の、分岐した源の像で述べる。正規化の定数（seesawConst、invGainFactor）で像は変わらないことは、定理 A の側（range_normalizedPoincare）で使う"
+  ],
+  [
+   "Data.exists_le_finrank_iSup_range_normalizedPoincare",
+   "Data.range_normalizedPoincare",
+   "候補 81：定理 B（Spanning の出口）を、定数を掛ける前の写像 goodPoincare の、分岐した源の像で述べる。正規化の定数（seesawConst、invGainFactor）で像は変わらないことは、定理 A の側（range_normalizedPoincare）で使う"
+  ]
  ],
  "rules": [
   [
@@ -22,6 +48,10 @@
   [
    "^Foundation\\.Fields\\.Sizes",
    "Setting"
+  ],
+  [
+   "^Reduction\\.Zeros\\.Criterion$",
+   "Main"
   ],
   [
    "^Reduction\\.Zeros\\.",
@@ -104,11 +134,19 @@
    "JetEstimates"
   ],
   [
+   "^UpperBound\\.Seesaw\\.PoincareMap$",
+   "PoincareMap"
+  ],
+  [
    "^UpperBound\\.",
    "UpperBound"
   ],
   [
-   "^(Spanning|Appendix)\\.",
+   "^Appendix\\.",
+   "PoincareMap"
+  ],
+  [
+   "^Spanning\\.",
    "Spanning"
   ],
   [
@@ -118,6 +156,14 @@
   [
    "^(Determinant|OneLift)\\.",
    "LowerBound"
+  ],
+  [
+   "^Main$",
+   "Main"
+  ],
+  [
+   "^Reduction\\.(MainInequality|OneSidedBound)$",
+   "Main"
   ],
   [
    "^Reduction\\.",

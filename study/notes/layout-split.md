@@ -1,147 +1,219 @@
-# ファイルを宣言の単位で分ける案（候補 61 の続き）
+# New の組み替えの案：宣言の単位の表（三つの定理のまとまりを独立に）
 
-版：grh-snapshot（印 snap-20261201-2 のデータ `study/data/grh-snapshot/`）。案の規則は `layout-plan.json`、分け方の表は `layout-split.tsv`（1759 行、49 ファイル）。この文書はその説明。Lean のファイルは書き換えていない。
+> 文章はすべて Claude が作成した。人間は全部は理解していない。
 
-## 1. 結果
+版：grh-snapshot（印 snap-20261201-3。データ `study/data/grh-snapshot/`）。案の規則は `layout-plan.json`、宣言の単位の表は `layout-split.tsv`（5,663 行、今のファイル 164）。この文書はその説明。Lean のファイルは書き換えていない。決定の記録は `refactor-ideas.md` の末尾（「2026-12-01 の追記：New の組み替え（第一段）」から最後まで）。前の版の表（1,758 行）の説明は、この文書の前の版（git の履歴）にある。
+
+## 0. 要点
+
+- **形**：New の直下は 3 ファイル（`MainInequality`、`OneSidedBound`、`Main`）。その下に、互いに独立な三つの定理のまとまり UpperBound（定理 A）、Spanning（定理 B の「t がある」の部分）、GoodTwists + LowerBound（定理 C）。その下に基礎のまとまり（下から）Setting、NumberTheory、Lattice、YoungDiagram、AutomorphicForm、ThetaFunction、ThetaLift、JetEstimates、Exchange、**PoincareMap（新設。仮の名）**。
+- **検査**（`--drop-shared-proofs`）：順の違反（逆向きの辺）0、独立の違反 0、分けた後のファイルの間の輪 0。ただし候補 81 の書き換え（定理 B を正規化の定数の無い形で述べる）を**仮定**して、辺 2 本を数えていない。仮定しなければ、独立の違反が 2 本（Spanning → UpperBound）残る。輪は仮定しなくても 0。
+- **PoincareMap** は 3,219 宣言。ポアンカレ写像・ほぼ等長・dim 𝒯 > 0 の閉包（Spanning/Appendix の 3,082）に、Appendix の残り 15、閉包の外だが一緒にした 115（ファイルを割らないための 92、SieveSystem の残り 21、`goodPoincare` と `poincareScale_pos`）、ベッセル周期と `poincareAt` のファイル 6、`targetDim_pos` 1 を足したもの。**Spanning** は 380 宣言（閉包だけで切れば 519。§6 の 1）。
+- 三つの定理のまとまりの間にあった辺（31 宣言ぶん）は、共通の対象を基礎のまとまりへ下ろして解消した（§4.3）。
+- 表は前の版の 1,758 行をすべて含む。そのうち行き先を変えたのは 144 行。新しく載せたのは 3,905 行（Spanning/Appendix の全部、ShortColumns などの残り）。
+
+## 1. 検査の結果
 
 ```
 PYTHONHASHSEED=0 python3 -P -s study/tools/layout_check.py grh-snapshot study/notes/layout-plan.json \
-    --split study/notes/layout-split.tsv --group Exchange=JetEstimates [--drop-shared-proofs]
+    --split study/notes/layout-split.tsv --drop-shared-proofs [--decls]
 ```
 
-| | 分ける前 | 分けた後 |
+（前の使い方どおり `--group Exchange=JetEstimates` を付けても動く。Exchange はもう案の順に入っているので、何もしない。）
+
+| 検査 | `--drop-shared-proofs` あり | なし |
 |---|---:|---:|
-| 逆向きの辺（ファイルと、使われる側のファイルの対の数） | 126（見かけの 1 本を除くと 125） | 1 |
-| 同上、`--drop-shared-proofs` | 124 | **0** |
-| 分けた後のファイルの間の輪 | — | 1（`--drop-shared-proofs` で 0） |
+| 順の違反（逆向きの辺。ファイルと、使われる側のファイルの対の数） | **0** | 4 |
+| 独立の違反（三つの定理のまとまりの間の辺。向きによらない） | **0** | 0 |
+| 分けた後のファイルの間の輪 | **0** | 2 |
+| 書き換えを仮定して数えなかった辺（候補 81） | 2 | 2 |
+| 見かけの辺（import で届かない。いつも数えない） | 1 | 1 |
 
-- 残る 1 本（と、それが作る輪 1 つ）は見かけ：`Data.isTameFor_of_hasWeight` → `Data.shortRows`。`isTameFor_of_hasWeight` の証明の中身は `shortRows` を使っておらず、Lean が使い回す補助の証明 `Data.shortRows._proof_N` を経由しているだけ（`Graph(..., drop_shared_proofs=True)` では辺が消える。ソースは `OneLift/ExchangeData.lean:650` 付近で、証明は法の素点と穏やかな部分の比べ）。ファイルを分ければ、Lean は補助の証明を作り直すので、import は要らない。
-- もう 1 本、分ける前から数えていない見かけの辺がある：`blockNumber`（`UpperBound/Objects/RowChain`）→ `Determinant/Chain/TriangleNorms` の match の補題。`blockNumber.eq_1` が後のファイル（TriangleNorms）で作られ、データが親の `blockNumber` に寄せたためにできたもの。道具は、使う側から import で届かないモジュールへの辺を「見かけ」として別に出す。
-- まとまりごとの宣言の数（分けた後）：Setting 247、NumberTheory 508、Lattice 106、YoungDiagram 236、AutomorphicForm 121、ThetaFunction 369、ThetaLift 586、JetEstimates 438、**Exchange 356（新）**、UpperBound 1481、Spanning 3601、GoodTwists 1906、LowerBound 1438、Main 17。
-- まとまりかファイルが変わる宣言：852。中身が全部出ていって空になる今のファイル：21（`Determinant/Exchange/` の 11、`FitTwists`、`TestedForms`、`HeckeEigensystems`、`AlgebraicPartIntegrality`、`PeriodAtOne`、`DeterminantProducts`、`ExplicitMatching`、`Reduction/Data/Existence`、`LiftChainIdeals`、`UpperBound/Size/ClassCount`）。
+- `--drop-shared-proofs` なしで残る 4 対と輪 2 つは、すべて Lean が使い回す補助の証明 `P._proof_N` を通る見かけの辺：`IsSpread._proof_N`（PoincareMap の `hilbertSchmidtNorm` などから。`IsSpread` は Spanning へ出る）、`Seesaw.poleRow._proof_N`（NumberTheory の `IsSplitLevel.residueTranslation` などから）、`Data.shortRows._proof_N`（`Data.isTameFor_of_hasWeight` から。前の版から知られているもの）。ファイルを分ければ Lean は補助の証明を作り直すので、import は要らない。
+- 見かけの辺 1 本は前の版と同じ（`blockNumber` → `TriangleNorms` の match の補題。`blockNumber.eq_1` が後のファイルで作られたもの）。
+- 道具の注意（同じファイル名が二つ以上のまとまりにある）は 6 つ残る：`Basic`、`Count`、`Cut`、`Depth`、`Setup`、`SteepParameters`。どれも今のソースにもう二つずつある名前で、表が作ったものではない（§6 の 9）。
+- 仮定しない場合（`assume_removed` を空にした案）：順の違反 0、**独立の違反 2**、輪 0。残る 2 本は §5 の 1。
+- PoincareMap と Spanning の中の下のフォルダの順（Abstract < BesselFunctions < LocalDensities < Terms < PoincareSeries < RemainingTerms < MainTerm < SecondMoment < 直下の出口、かつ PoincareMap の全部 < Spanning の全部）も、宣言の辺で逆向きが 0 であることを、その場の一回限りの台本で確かめた（道具には入れていない）。
 
-表の列：今のファイル、宣言名（New. を除く。自動生成の補題は親に寄せた名前）、種類（ソースの見出しの語。`構造体の欄` は構造体の欄の射影、`自動生成` は match の補題）、行き先のまとまり、行き先のファイル名の案、理由。対象のファイルは全部の宣言を載せた（動かさない宣言は「残る（…）」と、今のファイルのまま）。
+## 2. 新しい形の全体
 
-## 2. 新しいまとまりと新しいファイル
+### 2.1 まとまりごとの宣言の数（自動生成の補題は親に寄せた数）
 
-**新しいまとまり Exchange**（JetEstimates のすぐ上。§5 の 1 で、置き場所を決めてもらう）。交換の等式の道具 332 宣言と、周期 `detPeriod` の 10、最初の交換 1。
+| まとまり | 宣言 | 前の版 | 中身 |
+|---|---:|---:|---|
+| Setting | 252 | 251 | データ、尺度、CM 曲線の定数 |
+| NumberTheory | 538 | 510 | 体、素点、素数の和、許容データの存在 |
+| Lattice | 107 | 105 | ひねり付きの格子、高さ、次数付きの格子、整な行列の尺度 |
+| YoungDiagram | 238 | 236 | 重さ、パラメータ、ヤング図形の恒等式 |
+| AutomorphicForm | 166 | 124 | 空間と形式の空間、レベル、分岐した源の形式、短い形式 |
+| ThetaFunction | 368 | 368 | |
+| ThetaLift | 569 | 586 | 降下のデータ、反復持ち上げ Θ、目標の格子 |
+| JetEstimates | 436 | 437 | |
+| Exchange | 356 | 356 | |
+| **PoincareMap** | **3,219** | — | ポアンカレ写像の構成、ほぼ等長、dim 𝒯 > 0 |
+| UpperBound | 1,433 | 1,478 | 定理 A |
+| Spanning | 380 | 3,601 | 定理 B（少ない平行移動で張る） |
+| GoodTwists | 1,906 | 1,906 | |
+| LowerBound | 1,428 | 1,435 | 定理 C |
+| Main | 14 | 17 | 直下の 3 ファイル |
 
-新しいファイル（行き先のまとまりの中の名前は案）：
+### 2.2 直下の 3 ファイル（Main）
 
-| まとまり | ファイル | 宣言 | 元 |
-|---|---|---:|---|
-| Setting | `Setting/CMConstants` | 4 | CMCurve 2、IntegralVacuum 2 |
-| NumberTheory | `NumberTheory/Fields/FieldSizes` | 6 | Sizes |
-| NumberTheory | `NumberTheory/Fields/DataExistence` | 129 | Existence 全部、AdmissibleData 1 |
-| NumberTheory | `NumberTheory/Fields/ChosenPlaceFacts` | 50 | LiftChains 21、Rows 7、Columns 7、LiftLawsModuloN 5、AdmissibleCombinations 4、ほか 6 |
-| NumberTheory | `NumberTheory/LValues/TwistRatio` | 11 | TwistedRatio 10、FitTwists 1 |
-| Lattice | `Lattice/GradedLattices` | 22 | AdmissibleCombinations |
-| YoungDiagram | `YoungDiagram/RegularParameters` | 12 | RegularParameters |
-| YoungDiagram | `YoungDiagram/SteepNumbering` | 3 | DeepLevelPoincarePeriod |
-| YoungDiagram | `YoungDiagram/TargetParameter` | 3 | Rows |
-| AutomorphicForm | `AutomorphicForm/Spaces` | 16 | Rows |
-| AutomorphicForm | `AutomorphicForm/Levels` | 18 | Rows 5、LiftChains 5、Columns 4、ExchangeData 3、FirstFactors 1 |
-| AutomorphicForm | `AutomorphicForm/Forms` | 8 | Rows |
-| AutomorphicForm | `AutomorphicForm/SourceForms` | 3 | Columns |
-| AutomorphicForm | `AutomorphicForm/HeckeEigensystems` | 46 | HeckeEigensystems 全部 |
-| AutomorphicForm | `AutomorphicForm/EqualMultiplicities` | 10 | EqualMultiplicities |
-| AutomorphicForm | `AutomorphicForm/ClassCounts` | 7 | ClassCount 全部、Estimates 2 |
-| ThetaLift | `ThetaLift/Descent/PointForms` | 18 | TestedForms 前半 |
-| ThetaLift | `ThetaLift/Descent/FalseLifts` | 23 | TestedForms 後半 |
-| ThetaLift | `ThetaLift/Descent/ChosenGLRep` | 4 | BottomOfTower |
-| ThetaLift | `ThetaLift/GoodLifts` | 5 | NormOfChain 3、FitTwists 1、LiftHeckePolynomials 1 |
-| ThetaLift | `ThetaLift/PairLifts/AlgebraicPart` | 16 | TwistedRatio |
-| JetEstimates | `JetEstimates/AlgebraicPartIntegrality` | 18 | AlgebraicPartIntegrality 全部 |
-| Exchange | `Exchange/…`（今の名前のまま 13 ファイル、と `FirstExchange`、`PeriodAtOne`） | 367 | Determinant/Exchange 11 ファイル、DeterminantProducts、ExplicitMatching、PeriodAtOne、OneExchange 1、ThreeExchanges 1、ExchangeData 1 |
-| UpperBound | `UpperBound/Divisibility/RamifiedSources` | 15 | ShortAndEnough |
-| Spanning | `Spanning/NormalizedPoincare`、`Spanning/EnoughForms` | 6、6 | ShortAndEnough |
-| GoodTwists | `GoodTwists/Statement` | 18 | FitTwists |
-| LowerBound | `OneLift/HeckeValues/LiftHeights` | 5 | AlgebraicPartSize |
+| ファイル | 宣言 | 元 |
+|---|---:|---|
+| `MainInequality.lean` | 2 | `star_inequality`（今の `Reduction/MainInequality`）と、`enough_forms`（§5 の 1。書き換えの後は無くなる） |
+| `OneSidedBound.lean` | 10 | `Reduction/OneSidedBound` の 9 と `Reduction/Zeros/Criterion` の 1 |
+| `Main.lean` | 2 | 今の `New/Main.lean` のまま |
 
-既存のファイルへ足すもの：`Foundation/Fields/LevelAndTwists`（自明なひねりの rfl の補題 4）、`UpperBound/Size/PrimeSums`（NumberTheory。素数の和 4）、`Derivatives/Vacuum/IntegralVacuum`（1）、`OneLift/HeckeValues/CentralAction`（1）、`OneLift/HeckeValues/AlgebraicPartSize`（1）、`Foundation/Objects/LabelsAndIndexTypes`（3）。
+`src/` 直下の `Main.lean`、`Statements.lean` は New の外なので表に載せない（今のまま）。
 
-## 3. ファイルごとの分け方
+### 2.3 三つの定理のまとまりの出口
 
-数は「行き先：宣言の数」。理由の詳しいものは表の「理由」の列。
+| まとまり | 出口のファイル | ゴール |
+|---|---|---|
+| UpperBound | `UpperBound/TheoremA`（4）、`UpperBound/NormalizedPoincare`（7） | A(a) `span_short_integralRamified_eq_top`、A(b) `indexLe_normalizedPoincare`。正規化したポアンカレ写像 s𝔭（`normalizedPoincare`、`projectedPoincare`、`scaledInclusion`、`seesawConst`、`exists_lowerChain_poincare_eq`、`range_normalizedPoincare`、`normSqAt_normalizedPoincare`） |
+| Spanning | `Spanning/EnoughForms`（4） | `exists_le_finrank_iSup_range_normalizedPoincare`（定理 B の「t がある」の部分。§5 の 1 の書き換えの後の形を仮定）と、t を選ぶ部品 |
+| GoodTwists + LowerBound | 今のまま | 定理 C `integral_forms_long` |
+| PoincareMap（基礎） | `PoincareMap/NearIsometry`（16） | `isNearIsometry_e₀_comp_scaledPoincare`、`finrank_targetForm_ne_zero`、`targetDim_pos`、`goodPoincare`（#Ḡ・e₀ s 𝒫） |
 
-### 3.1 下の段（Setting、NumberTheory、ThetaFunction）
+## 3. PoincareMap と Spanning の中の下のフォルダ
 
-- **`Foundation/Fields/Sizes`（13）**：尺度と次数の大きさ（Setting のまま 7）と、体の大きさ（類数、根判別式、Ω、素数 p_i。NumberTheory の体のインスタンスを使う 6 → `NumberTheory/Fields/FieldSizes`）が混ざっていた。Setting のほうは Setting の中で閉じる。
-- **`Reduction/Data/Existence`（128）**：許容データの存在の証明。素数の分解（PrimeDecomposition）を使うので、全部を NumberTheory へ（`DataExistence`）。分けても、最後の `eventually_exists_data` が全部を使うので、分けずにファイルごと動かした。`AdmissibleData` の `logLevelMin_mem_Icc`（使うのは存在の証明だけ）も一緒に。
-- **`Reduction/Data/AdmissibleData`（85）**：データの定義（残る 82）と、素数の和 `primeSum`、`directionAmount`（Λ_K を使う。素数の和のまとまり `UpperBound/Size/PrimeSums` へ 2）。
-- **`Derivatives/FormalGroup/CMCurve`（3）と `Derivatives/Vacuum/IntegralVacuum`（52）**：Setting の定数 C_P（`constantBound`）が、真空の上界の定数 `vacuumBoundConst` を足している。`vacuumBoundConst` は、K だけで決まる CM 曲線 `cmCurve`・周期 `cmPeriod` と `torsionValueBound` から作る。この 4 つは P だけに依る、一度だけ選ぶ定数なので、Setting の新しいファイル `Setting/CMConstants` へ。これで Setting → ThetaFunction の 2 本、NumberTheory → ThetaFunction の 2 本が消える。
-- **`Derivatives/Vacuum/JetIntegrality`（19）**：`integralAfter.stdLattice_le` だけを、定義 `integralAfter` のある IntegralVacuum へ下ろす（ThetaFunction → JetEstimates の 1 本）。
+`spanning-survey.md` §6.2 の切り方を、二つのまとまりに割り振った。ファイルの名前は今の名前のまま（変えたものは注記）。数は宣言の数。
 
-### 3.2 空間と形式の空間（AutomorphicForm への切り出し）
+### 3.1 PoincareMap（3,219）
 
-境目の決まり（空間・形式の空間 → AutomorphicForm、降下のデータ → ThetaLift）を当てると、空間 Y_j の構成が、数論の事実と次数付きの格子を引きずる。それを下へ配った。
+| 下のフォルダ | ファイル（宣言の数） |
+|---|---|
+| `Abstract`（48） | `HilbertSchmidt` 23（今の FewTranslates の前半：HS ノルム、直交射影、ほぼ等長）、`SieveSystem` 25（篩の系の公理。ファイルごと） |
+| `BesselFunctions`（235） | `Basic` 115（＋ FrameDiscriminant の 1）、`Average` 19、`LargeFunction` 54、`CutTailBound` 28、`SchurBound` 12、`Orthonormality` 7 |
+| `BesselFunctions/Periods`（320） | 今の `Appendix/DiscreteSeries` の 9 ファイル全部 |
+| `LocalDensities/Places`（393） | Frames の一般の 11 ファイル（`Levels` は `PlaceData` に改名） |
+| `LocalDensities/FinitePlaces`（158） | `StandardLevel` 60（＋ `isUnimodular_latticeMiddleGram`）、`BesselVector` 41、`FiniteDepth` 27（＋ `finHeadWeight`）、`FiniteShells` 30 |
+| `LocalDensities/RealPlace`（145） | Archimedean の 3 ファイル |
+| `Terms/Setting`（295） | `Setup` 152、`AdelicMatrices` 4、`BesselLevelStructure` 81、`Box` 16（＋ RemainingTerms/Box の 1）、**`FillingLevel` 42**（今の MainTerm/FillingLevel の 32 と、FixedLines 5・GlobalToLocal 3・GlobalSieve 2 の PoincareMap の部分） |
+| `Terms/Cells`（186） | `Terms` 60、`Link` 78、`BorderedDeterminant` 48 |
+| `Terms/Cutoffs`（128） | `ReducedPoints` 31、`Packing` 16、`CutoffIntegral` 43、`AmplitudeSums` 38 |
+| `Terms/Contributing`（176） | `Climbing` 76、`TermStructure` 72、`ReducedGroups` 28 |
+| `PoincareSeries`（226） | `PoincareSeries` 68、`BesselFormula` 27、`SeriesPeriod` 44、`FillingData` 34、`FillingAdmissible` 27、`FrameMass` 20、**`BesselPeriod` 6**（今の `UpperBound/Seesaw/PoincareMap`：ベッセル周期と `poincareAt`） |
+| `RemainingTerms`（848） | `Lattices`（Discriminants、SiegelLemma）、`Data`（Data、OrbitSize）、`OpenCell`（今の Bessel の GramSection、MeanValue、SobolevBound、OpenCellBound、OpenCellPairing）、`Links`（LinkVectors、OrthogonalLifts、LinkLattice、Cut、Gain）、`Count`（FrameCount、FrameParts、FramesOverLattice、LatticesOfCorank、ColumnLattice、Count）、`Schur`（SchurTest、OneRealPlace、SchurOrbit、Size ＋ MomentBounds の 2）、直下に `Sum`、`SquareExpansion` |
+| `SecondMoment`（45） | `Moments` 39（材料 2 だけの 3 つを除く）、`BadTypes` 6 |
+| 直下（16） | **`NearIsometry`**（今の SpanningTheorem の前半 15 と `targetDim_pos`。出口） |
 
-- **`UpperBound/Objects/Rows`（63）**：
-  - 空間 Y_j・W_j の構成と性質 16 → `AutomorphicForm/Spaces`
-  - 形式の空間（`PrincipalForm`、`principalRep`、`GoodForm`、`TargetForm`、`targetDim`、有限次元性とカスプ核）8 → `AutomorphicForm/Forms`
-  - レベル（`levelPlaces`、`twistModulus`、`levelY` ほか）5 → `AutomorphicForm/Levels`
-  - イデール（`chosenIdele`、`ideleA`、`piNIdele`）と Q の素点の事実 7 → NumberTheory
-  - ς の隙間と ϱ の大きさ 3 → `YoungDiagram/TargetParameter`
-  - 残る 24（ThetaLift）：降下の組 `descentPair`、点のデータ、テータ核、降下の組のパラメータの対応（`fitsParams_descentPair` など）、`inclY`、`card_Y_le`、`isHCParam_paramY`。
-- **`UpperBound/Objects/Columns`（92）**：X_j のレベル 4 → `Levels`、X_j の形式と源の形式 3 → `SourceForms`、N の素点 7 → NumberTheory、`m = 2ϱ + 2` と `card_X` 2 → LabelsAndIndexTypes。残る 76：N での貼り合わせ（シュレーディンガー模型）、核、平行移動、持ち上げの列のデータ、分岐（ThetaLift）。
-- **`Foundation/Objects/LiftChains`（43）**：ファイルの後半（「Chosen places, the chosen group order and free levels」）は、反復持ち上げと関係が無い。選んだ素点・N の素点・GL の位数・剰余の指標 21 → NumberTheory、主レベル `chosenLevel` とレベルが自由であること 5 → `Levels`。前半の反復持ち上げ 17 は残る。
-- **`Foundation/Objects/LiftLawsModuloN`（88）**：述語 `IsSplitLevel` とその直接の性質 5 → NumberTheory。残る 83。
-- **`Foundation/Objects/LabelsAndIndexTypes`（39）**：`chosenPlace` と `instFintypeChosenPlace` 2 → NumberTheory（素点の事実が使う）。
-- **`UpperBound/Objects/AdmissibleCombinations`（59）**：New の何も使わない道具箱。次数付きの格子の基底とグラム行列 22 → `Lattice/GradedLattices`、`IsSplitSquarefree` 4 → NumberTheory。許される組合せ 33 は残る。
-- **`Determinant/Multiplicities/HeckeEigensystems`（46）**：全部が主レベルの形式の上のヘッケ環・固有空間で、分ける所が無い。ファイルごと `AutomorphicForm/HeckeEigensystems` へ。
-- **`Determinant/Multiplicities/EqualMultiplicities`（28）**：跡公式の比較による跡と重複度の一致 10 → `AutomorphicForm/EqualMultiplicities`（B と良いひねりが使う）。ラリス級数の作用素の部分 18（テータの随伴を使う）は LowerBound に残る。
-- **`UpperBound/Size/ClassCount`（5）と `UpperBound/Size/Estimates`（20）**：標準の空間の類の数の上界 7 → `AutomorphicForm/ClassCounts`（② が使う）。`norm_map_star_piMBar_sq` 1 → NumberTheory。
-- **`UpperBound/Divisibility/ChainValuation`、`UpperBound/Objects/LiftChainIdeals`**：素点の補題 1 ずつ → NumberTheory。
+残りの項（RemainingTerms）がほぼ全部 PoincareMap に入るのは、材料 1（ほぼ等長）の証明が `‖P*P − 1‖ ≤ b⁻¹² D_X` のために平方の展開と残りの項の評価を使うから（`spanning-survey.md` §3 段 3）。
 
-### 3.3 良いひねりと ② が使う、下界の側の定義（LowerBound からの切り出し）
+### 3.2 Spanning（380）
 
-- **`Determinant/Twist/FitTwists`（25）**：四つが混ざっていた。
-  - 自明なひねりの rfl の補題 4 → `LevelAndTwists`、L 値の比 `ratio` 1 → `NumberTheory/LValues/TwistRatio`
-  - `IsMainPair.isRamified` 1 → NumberTheory（剰余の指標の事実だけを使う）
-  - `goodLift` 1 → `ThetaLift/GoodLifts`
-  - 良いひねりの主張を作る定義（`ClearsProjection`、`HasDenominatorsLe`、`IsDenominatorBound`、`IsNegligible`、`HasSmallRatios`、`regularDenominatorBound`、`IsRegularFamily`、`denominatorBudget`）18 → `GoodTwists/Statement`（§5 の 2）。
-  - ファイルは空になる。
-- **`OneLift/TestedForms`（41）**：ThetaLift しか使わない。節の境で二つに分ける：点の形式と降下 18 → `ThetaLift/Descent/PointForms`、ヘッケ多項式の随伴・偽の持ち上げ・試験形式・`DenominatorLe` 23 → `ThetaLift/Descent/FalseLifts`。中心の作用（CentralAction、ThetaLift）が使っていた 7 本も、これで消える。
-- **`OneLift/TwistRatios/TwistedRatio`（27）**：L 値だけの比の性質 10 → `NumberTheory/LValues/TwistRatio`、持ち上げの代数的な部分と比の関係 16 → `ThetaLift/PairLifts/AlgebraicPart`、正則な族の高さ 1 は残る。
-- **`OneLift/HeckeValues/AlgebraicPartIntegrality`（18）**：代数的な部分の整性。jet の整性（JetIntegrality、ThetaLiftGauge）を使い、② と良いひねりが使うので、ファイルごと JetEstimates へ（§5 の 5）。
-- **`OneLift/HeckeValues/AlgebraicPartSize`（20）**：② の本体 15 は JetEstimates に残る。空の行を持つ組と、主な組の高さの定理 5 → LowerBound の新しいファイル `LiftHeights`。`CharacterLift` の `map_pairLift`（持ち上げのガロア共役。jet の共役を使い、② だけが使う）を、ここへ上げる。
-- **`UpperBound/Size/ShortColumns`（65）**：局所の素数の和 2 → `PrimeSums`（④ が使う）、`algFormCentralRep` 1 → CentralAction。
-- **`Determinant/Chain/NormOfChain`（28）、`Determinant/Multiplicities/LiftHeckePolynomials`（2）**：goodLift の像がヘッケの固有空間・冪等元の像に入ること、持ち上げのヘッケ多項式 4 → `ThetaLift/GoodLifts`。
-- **`OneLift/FalseLifts/BottomOfTower`（119）**：選んだ素点での GL の表現が三角行列で変わらないこと（と行列の補題 3）4 → `ThetaLift/Descent/ChosenGLRep`。
-- **`OneLift/ExchangeData`（62）**：ひねりの法の素点と tame であること 3 → `Levels`、`rowIndexOfNumber` 1 → LabelsAndIndexTypes、`stackedDet` 1 → Exchange。残る 57。
-- **`OneLift/ComparisonOperator/FirstFactors`（23）**：`normQ_mul_M_pow_mem_modulus` 1 → `Levels`。
-- **`Determinant/AuxiliaryForms/RegularParameters`（13）**：正則なパラメータから重さを作る組合せ 12 → `YoungDiagram/RegularParameters`（Spanning と良いひねりが使う）。箱の数の上界 1（jet の補題を使う）は残る。
-- **`Determinant/AuxiliaryForms/DeepLevelPoincarePeriod`（29）**：急なパラメータの番号付け 3 → `YoungDiagram/SteepNumbering`（B の FillingData が使う）。
+| 下のフォルダ | ファイル（宣言の数） |
+|---|---|
+| `Abstract`（18） | `FewTranslates` 10（今の FewTranslates の後半：広がる族 `IsSpread`、第二モーメントから広がりへ、少ない平行移動で張る）、`PositiveType` 8 |
+| `LocalDensities/FinitePlaces`（90） | `TopCorrelation` 33、`TopFloor` 38、`FiberMeasures` 19（最後の成分の密度。主項だけが使う） |
+| `MainTerm`（245） | `CosetAmplitude` 12（今の FillingLevel の残り：軌道の和 `cosetAmplitude`、`entrySet`、`integralOffPlaces` など）、`GlobalToLocal` 38、`KloostermanSum` 13、`FixedLines` 40、`SiegelTopBound` 31、`GlobalSieve` 63、`Frequencies` 22、`FiniteSieveSystem` 9、`EnergyEstimate` 17 |
+| `SecondMoment`（23） | `MomentBounds` 17（＋ Moments の材料 2 の 3）、`SpanningTheorem` 6（目標の次元の上界 `targetDim_le_card_mul_besselDegree_mul_mass`、`finrank_principalForm_spaceW`、広がり `isSpread_goodPoincare` など） |
+| 直下（4） | `EnoughForms`（出口） |
 
-### 3.4 Exchange（新しいまとまり）
+## 4. ファイルごとの分け方
 
-良いひねりの証明の `Data.CriticalPair.detPeriodComparisonConstant_spec`（`Congruences/Selmer/ClassSums.lean:180`）が、ThreeExchanges の「最初の交換」`Rows.exists_mul_stdClassSum_modKernelStdSpace_eq_one`（L 値の積を、周期の逆数の二乗ノルムで書く）を使う。これは `exists_classSum_eq_thetaIntegral_up_to_scale` を通して、交換の等式の道具 332 宣言（`Determinant/Exchange/` の 11 ファイルと、`DeterminantProducts`、`ExplicitMatching` のほぼ全部）を引きずる。この 332 は、LowerBound の外では JetEstimates の `twoSidedSubst`（`UpperBound/Kernels/Substitutions`）しか使わない。そこで、これらと周期 `detPeriod`（`PeriodAtOne` 全部）、最初の交換を、新しいまとまり Exchange にまとめた。ほぼ全部が入るファイルは、残りの数個（使う先は Exchange の中だけ）も含めてファイルごと移した。`OneExchange` と `ThreeExchanges` と `ExchangeData` からは 1 つずつ。
+表の列は前の版と同じ（今のファイル、宣言名、種類、行き先のまとまり、行き先のファイル名の案、理由）。今のファイルが表に載っているときは、そのファイルの宣言を全部載せた（動かないものは理由が「残る（…）」）。新しく載せた行の「種類」は、ソースの見出しの語を機械的に読んだもの。
 
-### 3.5 `Reduction/ShortAndEnough`（32）
+数：表の 5,663 行のうち、ファイルが変わるもの 4,312（Spanning/Appendix の 3,589 が新しいフォルダの名前へ移るのが大部分）。まとまりがファイル単位の規則と違うもの 3,838（PoincareMap への 3,219 が大部分）。二つ以上の行き先に分かれる今のファイルは 42（そのうち二つ以上のまとまりに分かれるもの 41）。中身が全部出ていって空になる今のファイルは 123（Spanning/Appendix の全ファイルを含む）。
 
-- 割り切れの誤差、利得の因子、整な分岐した源、源の次元 15 → `UpperBound/Divisibility/RamifiedSources`
-- 正規化したポアンカレ写像（シーソーの定数、尺度付きの包含、良い部分への射影）6 → `Spanning/NormalizedPoincare`
-- B の最後の段 6 → `Spanning/EnoughForms`
-- A の最後の段（短い持ち上げ、小さい指数）5 は Main に残る。
+### 4.1 PoincareMap と Spanning の切り分け（機械的に決めた後、読んで直した）
 
-## 4. 残る辺
+1. **閉包で決める**：`isNearIsometry_e₀_comp_scaledPoincare`、`finrank_targetForm_ne_zero`、`targetDim_pos`、`poincare` の閉包に入る Spanning/Appendix の宣言 3,082 を PoincareMap に。
+2. **ファイルを割らない**：PoincareMap の宣言が多数のファイル（Bessel、Frames、Archimedean、Unfolding、RemainingTerms の 29 ファイル）では、閉包の外の宣言も、PoincareMap の中だけを使うなら一緒に PoincareMap に置いた（92 個。ほとんどが使われていない補題、`ctorIdx`、`_apply` の補題、主項や MomentBounds だけが使う定義）。Appendix は全部 PoincareMap（閉包の外の 15 個は停留点の周期 `IsSteep.stationaryPeriodPoint` まわりで、下界 `DeepLevelVanishing` が使う）。
+3. **読んで直したもの**：
+   - `SecondMoment/FewTranslates`（33）：前半（HS ノルム、`orthoProj`、`IsNearIsometry`）23 → `PoincareMap/Abstract/HilbertSchmidt`、後半（`IsSpread`、`isSpread_of_second_moment`、`exists_few_le_finrank_iSup_range`、`finrank_biSup_*`）10 → `Spanning/Abstract/FewTranslates`。後半の 4 つ（`IsSpread` など）は機械的には PoincareMap に置けるが、定理 B の線形代数なので Spanning に残した。
+   - `SecondMoment/SpanningTheorem`（22）：ほぼ等長・悪い型・dim 𝒯 > 0・`scaledPoincare`・`goodPoincare` の 15 → `PoincareMap/NearIsometry`（出口）。目標の次元の上界と広がり 6 → `Spanning/SecondMoment/SpanningTheorem`（`finrank_principalForm_spaceW` は機械的には下ろせるが、唯一の使い手の上界と一緒に）。`decreasingPosition_paramW` → ThetaLift の `UpperBound/Objects/Rows`（`paramW_lt_iff`・`card_filter_basisNumber` の隣。使うのは良いひねりだけ）。
+   - `goodPoincare`（#Ḡ・e₀ s 𝒫）：定理 A の `projectedPoincare` と定理 B が共に使うので、PoincareMap の出口へ。
+   - `SecondMoment/Moments`（42）：材料 2 だけが使う 3 つ（`hilbertSchmidtNorm_sq_eq_secondMoment`、`hilbertSchmidtNorm_adjoint_comp_sq_le`、`sum_hilbertSchmidtNorm_sq_le`）→ `Spanning/SecondMoment/MomentBounds`。2 つ目は機械的には下ろせるが、3 つを一緒にした。
+   - `SecondMoment/MomentBounds`（16）：`secondMoment_singleton`、`secondMoment_eq_sum_secondMoment_singleton`（閉包に入る。`secondMoment` の定義の直接の補題）→ 定義の所 `PoincareMap/RemainingTerms/Schur/Size`。
+   - `MainTerm/SieveSystem`（25）：構造体 `SieveSystem` と `dampedPower`、`headWeight` が閉包に入る（ベッセル系の欄 `HasLocalBounds` が使う）。ファイルは Lib だけを使う公理の束なので、残りの 21 も含めてファイルごと `PoincareMap/Abstract/SieveSystem`。
+   - `MainTerm/FillingLevel`（44）：有限素点の充填の局所データ（`IsIntegralOff`、`IsFillingData`、`exists_isFillingData`、スキューのハール測度など）32 は閉包に入る（材料 1 の良い形式の残り `sum_norm_reducedCharMean_sq_le` が使う）→ `PoincareMap/Terms/Setting/FillingLevel`。主項の軌道の和 `cosetAmplitude` とそれを数える集合 12 → `Spanning/MainTerm/CosetAmplitude`（機械的には 5 つは下ろせるが、主項の概念なので Spanning に）。FillingLevel は Setup と BesselLevelStructure（Terms/Setting）を使うので、LocalDensities ではなく Terms/Setting に置いた。
+   - `MainTerm/FixedLines`・`GlobalToLocal`・`GlobalSieve`：閉包に入る 5・3・2（`chosenPlacesAndConj`、`IsFillingData.reduction_eq_iff`、`charOnPlaces` など）を、同じ `PoincareMap/Terms/Setting/FillingLevel` へ。残り 40・38・63 は Spanning/MainTerm。
+   - `Unfolding/BesselLevelStructure`：`finHeadWeight` → `PoincareMap/LocalDensities/FinitePlaces/FiniteDepth`、`isUnimodular_latticeMiddleGram` → `.../StandardLevel`（`spanning-survey.md` §6.2。LocalDensities → Terms の逆向きを消す）。
+   - 1 個だけのファイル：`RemainingTerms/Box` の `measurableSet_boxedPoints` → 箱の定義の所 `Terms/Setting/Box`、`Bessel/FrameDiscriminant` の 1 個 → 判別式の定義の所 `BesselFunctions/Basic`。
+   - `UpperBound/Seesaw/PoincareMap`（6。ベッセル周期、`poincareAt`）：規則で PoincareMap。ファイル名をまとまりの名前と重ならないように `PoincareMap/PoincareSeries/BesselPeriod` に。
+   - `Frames/Levels` → `PoincareMap/LocalDensities/Places/PlaceData`（AutomorphicForm/Levels と同じ名前を避けた）。
 
-- `--drop-shared-proofs` を付けると 0。付けないと 1（§1 の補助の証明の見かけ）。定義の向きが本当に逆の辺は残っていない。
-- ただし 0 にできたのは、新しいまとまり Exchange を足したから。足さない（表の Exchange の行を LowerBound・今のファイルに戻す）と、GoodTwists → LowerBound が 6 本（宣言の対で 11）残る：`detPeriodComparisonConstant_spec` → 最初の交換の 1 本と、`ClassSums` の 5 つの宣言 → 周期 `detPeriod`・`detKernel` とその補題。周期の定義 `detPeriod`、`detKernel` は New の何も使わないので ThetaLift へ下ろせるが、その補題（`detKernel_stdEmbFin_mul` など）が交換の道具を使う。これは定義の置き場所ではなく、**良いひねりの証明が下界の交換の定理を使う**という、証明の向きそのもの。まとまりの順を見直すか、交換の道具を独立させるかの判断（§5 の 1）。
+### 4.2 `Reduction/ShortAndEnough`（32）
 
-## 5. 決めてもらうこと
+| 行き先 | 宣言 |
+|---|---|
+| `UpperBound/Divisibility/RamifiedSources`（15。前の案のまま） | 割り切れの誤差 `divisibilityError`、利得 `gainExponent`・`invGainFactor`、整な分岐した源 `integralRamified`、局所の加群、`finrank_sourceForm_le_two_mul` ほか |
+| `UpperBound/NormalizedPoincare`（7） | `seesawConst`、`scaledInclusion`、`projectedPoincare`、`normalizedPoincare`、`exists_lowerChain_poincare_eq`、`range_normalizedPoincare`、`normSqAt_normalizedPoincare` |
+| `UpperBound/TheoremA`（4） | A(a) `span_short_integralRamified_eq_top`、A(b) `indexLe_normalizedPoincare`、`indexLe_of_mem_image_normalizedPoincare`、`normalizedPoincare_mem_integralVectors` |
+| `PoincareMap/NearIsometry`（1） | `targetDim_pos` |
+| `Spanning/EnoughForms`（4） | `exists_le_finrank_iSup_range_normalizedPoincare`、`five_halves_mul_one_add_log_le`、`bestGoodTranslateSubset`（＋ spec） |
+| `MainInequality`（1） | `enough_forms` |
 
-1. **Exchange を新しいまとまりにしてよいか、どこに置くか。**いまは JetEstimates のすぐ上（使うのは JetEstimates の `twoSidedSubst` だけ）。`twoSidedSubst`（核の置き換えの定義）を ThetaLift へ下ろせば、ThetaLift のすぐ上にも置ける。交換の等式は定理 C の中心なので、LowerBound から抜くことになる。代わりの道は二つ：(a) GoodTwists と LowerBound の間に置く（順は変わらず、LowerBound から交換だけが下へ出る）、(b) 最初の交換だけを別の証明にして、良いひねりが交換の道具を使わないようにする（Lean の書き換え）。
-2. **良いひねりの主張の定義を `GoodTwists/Statement` に置いたこと。**利用者の決めた行き先（ThetaLift、NumberTheory など）ではなく、GoodTwists の一番下にした。`regularDenominatorBound` が GoodTwists の `Selmer.clearingBound` を使うので、`IsRegularFamily` は GoodTwists より下に置けない。`clearingBound` も下ろせば、`HasSmallRatios`（高さ、Lattice）や `HasDenominatorsLe`（試験形式、ThetaLift）は ThetaLift に置ける。主張は GoodTwists が証明し LowerBound が使うので、主張のファイルは GoodTwists にあるのが読みやすい、というのがこちらの判断。
-3. **許容データの存在（`Reduction/Data/Existence`）を NumberTheory へ動かしたこと。**内容（ベーレンドの集合、素数の組、素点の選び方）は数論。組み立て（Main）に置く手もある。
-4. **CM 曲線と周期を Setting に下ろしたこと。**定数 C_P の材料なので Setting にした。代わりに C_P の定義から `vacuumBoundConst` を外す（Lean の書き換え）道もある。
-5. **代数的な部分の整性を JetEstimates に入れたこと。**JetEstimates は「jet の四つの評価」のまとまりで、整性は ③ の評価を使う定理。① 〜 ④ の外のものが一つ入る。JetEstimates の下に別のフォルダを切るか。
-6. **ShortAndEnough の A の最後の段は Main に残した。**「A の最後の段 → UpperBound」はできない：下の反復持ち上げ `Θ` と目標の格子 `targetLattice`（いまは LowerBound の NormOfChain、TargetLattice）と、正規化したポアンカレ写像（Spanning の `goodPoincare`、`besselForm` を使う）を使う。`Θ`、`chainDeterminant`、`targetLattice` は ThetaLift まで下ろせる（使うのは ThetaLift まで）が、それでも A は Spanning より上。また、正規化したポアンカレ写像は、境目の決まりでは AutomorphicForm だが、Spanning の `goodPoincare` と `besselForm` を使うので、Spanning に置いた。Spanning の中のポアンカレ写像・ベッセル周期を AutomorphicForm へ下ろすかは、この表の外（Spanning のファイルを見ていない）。
-7. **辺の解消に要らないが、意味で動かしたもの。**`levelY`、`levelY_le_chosenLevel`（Y_j の上のレベル）、X_j のレベルと形式（Columns の 7）、ShortAndEnough の全部。動かさなくても逆向きの辺は出ない。
-8. **ファイル名の案。**`NumberTheory/Fields/ChosenPlaceFacts`（選んだ素点の事実、50）は大きいので、素点・イデール・GL の位数に分けてもよい。名前はどれも仮。
+### 4.3 三つの定理のまとまりの間の辺を消した移動（共通の対象を基礎へ）
 
-## 6. Lean として成り立つか
+| 宣言 | 今の場所 | 行き先 | 誰が使っていたか |
+|---|---|---|---|
+| `gradingY` | UpperBound/Seesaw/EdgePairEvaluation | AutomorphicForm/Spaces | 上界 52、PoincareMap 17、B 1 |
+| 分岐した源の形式の一続き 30（`RamifiedSourceForm`、`centralRep`、尺度の生成元 `scalingGenerator`、`ramifyingOp`、`le_finrank_ramifiedSourceForm`、`f_div_N_sub_one_le` ほか）＋ `algFormCentralRep`（と rfl の補題）、`scalarFin_atPlace` | UpperBound/Size/ShortColumns の 488〜992 行、OneLift/HeckeValues/CentralAction、UpperBound/Objects/Columns | **AutomorphicForm/RamifiedSourceForms**（33） | 上界、B、PoincareMap、主不等式 |
+| 短い形式 `IsShort`、`span_isShort_eq_top` と部品 5 | ShortColumns の 157〜366 行 | **AutomorphicForm/ShortForms**（7） | 上界、下界（SpanningForms） |
+| `FitsRanks.sum_diagramWeight_eq_boxes`（ヤング図形の恒等式） | UpperBound/Kernels/JetConjugatesAndBounds（JetEstimates） | YoungDiagram/RegularParameters | 短い形式が使うので下へ |
+| `Filling.isIntMatrix_scaleAt_*` 2（ファイルごと） | UpperBound/Seesaw/IntegralMatrixScaling | Lattice/IntegralMatrixScaling | PoincareMap（Climbing）、上界 |
+| 下の反復持ち上げ `Θ` | Determinant/Chain/NormOfChain | ThetaLift（UpperBound/Objects/RowChain、`lowerChainAtLevel` の隣） | A の主張、C の主張 |
+| 目標の格子 `targetLattice`、`mem_integralVectors_targetLattice`、`normSqAt_targetLattice` と補題 2 | Determinant/Twist/TargetLattice | **ThetaLift/TargetLattice**（5） | A(b)、C、主不等式 |
+| 良い部分の平行移動の持ち上げ 3（`goodProjTranslate_mem_integralForm`、`normSqAt_goodProjTranslate_le` ほか） | UpperBound/Size/ArchimedeanSize | ThetaLift/GoodProjectionLifts | A、下界（LongForms） |
+| `chosenLevel_inf_trivialOn_le` | UpperBound/Seesaw/LevelIdeles | AutomorphicForm/Levels | 上界、下界 |
+| 局所の素数の和の 4（`sum_localPrimeSumTotal_mul_log_le` ほか） | UpperBound/Size/Estimates | NumberTheory（UpperBound/Size/PrimeSums） | 下界（TwistedValueHeights） |
+| `jetSize_le_add` | UpperBound/Size/Estimates | NumberTheory/Fields/FieldSizes | 下界（LiftHeights） |
+| `cyclotomicPlaceOrder` | UpperBound/Divisibility/MarkedPrimes | Setting（Reduction/Data/AdmissibleData） | 良いひねり（SelmerHypotheses） |
+| `IsSteep.stationaryPeriodPoint`（＋ spec） | Appendix/DiscreteSeries/PositionGroup | PoincareMap（Appendix は全部） | 下界（DeepLevelVanishing） |
+| `decreasingPosition_paramW` | SecondMoment/SpanningTheorem | ThetaLift（UpperBound/Objects/Rows） | 良いひねり |
+| `finrank_targetForm_ne_zero`、`targetDim_pos` | SpanningTheorem、ShortAndEnough | PoincareMap/NearIsometry | 下界（GluingMaps）、主不等式 |
+| s𝔭 の定義と `exists_lowerChain_poincare_eq` | ShortAndEnough | UpperBound/NormalizedPoincare | A（B は §5 の 1 の書き換えの後は使わない） |
 
-- 道具の検査は、宣言の依存（型と値）だけを見ている。分けた後のファイルの間に輪は無く（`--drop-shared-proofs`）、各宣言は自分のまとまり以下のものしか使わない。
-- 見ていないこと：`private` な宣言（`spaceYFiniteChange_eq_of_xFin_eq` など）は、使う宣言と同じファイルに入れたが、`open … in`、`variable`、`section` の構造、インスタンスの見つかり方、`@[simp]` の集合が分かれ目で変わることは確かめていない。名前空間（`New.Data`、`New.Rows` など）は変えない前提。
-- 実際に分けるときは、空になる 21 ファイルを消し、新しいファイルの import を、表の行き先から作る。
+目標の格子のファイルのうち、余体積 `volume_targetLattice`（鎖の行列式を使う）と `injective_lift_targetLattice` の 2 つは定理 C だけが使い、下界の宣言を使うので LowerBound に残し、ファイル名を `Determinant/Twist/TargetLatticeVolume` に変えた（ThetaLift/TargetLattice と同じ名前を避ける）。
+
+### 4.4 前の確認（`layout-split-review.md`）の細かい点で、直したもの
+
+- **寄せ集めの `NumberTheory/Fields/ChosenPlaceFacts`（50）を三つに**：(a) `NumberTheory/Fields/ChosenPlaces` 24（選んだ素点、GL の位数、剰余の指標、π_M）、(b) `NumberTheory/Fields/SplitLevel` 43（N の上の素点 π_N、`IsSplitLevel`、`IsSplitSquarefree` 20 と、次の剰余の算術 24）、(c) `NumberTheory/Fields/ChosenIdeles` 6（`chosenIdele`、`ideleA`、`piNIdele`）。
+- **`IsSplitLevel` の剰余の算術を一まとめに**（(b) へ 24）：LiftLawsModuloN の `residueOverN`、`idem_mul_residueOverN`、`diagN`、`diagNInv`、`residueEquiv`、`reduction`（と `_eq_iff`、`_surjective`、`_eq_zero_iff`、`_eq_one_iff`、局所準同型のインスタンス）、`inclGL`、`reductionGL`、`liftGL`、`reductionGL_liftGL`。Columns の `isConjDisjoint`、`integralResidueInput`、`reduction_eq_iff_idem_mul_mem`、`residueTranslation`（＋ spec）、`star_residueOverN_mul_self`、`idem_add_star_eq`、`gluedResidueClass`（＋ spec）。持ち上げの法則（`LiftLaw`、`upOperator`、データ `lastRowDatum` など）とシュレーディンガー模型は ThetaLift に残した。境目は判断（§6 の 6）。
+- **1 個だけのファイルを使い手へ**：`Exchange.boxes_le_card_mul_of_isHCParam` → YoungDiagram/RegularParameters（使う恒等式も同じ所へ下ろした）、`IsRegularFamily.heightLe_of_eq_zpow_mul` → OneLift/HeckeValues/TwistedValueHeights。`Parameters.latticeModule_cmCurve`、`heckePolyOnForms_liftHeckeRoot_singleLift_eq_zero` は前の版ですでに直してあった。`Exchange/FirstExchange` は、名前の付いた定理なので 1 個のまま（確認の勧めのとおり）。
+- **同じファイル名が二つのまとまりにできるのを避ける**：`AutomorphicForm/EqualMultiplicities` → `AutomorphicForm/GoodFormMultiplicities`、`UpperBound/Objects/PoincareMap`（AutomorphicForm。リースの写像とレベルの跡）→ `AutomorphicForm/LevelTrace`、ほか §4.1 と §4.3 の改名。道具に、この検査を足した（§7）。
+
+### 4.5 前の版の表から変えたもの（144 行）
+
+§4.2〜§4.4 のほか、前の版で CentralAction に置いた `algFormCentralRep`、`coe_algFormCentralRep_apply` を AutomorphicForm へ（分岐した源の形式と一緒に）。それ以外の前の版の行（1,614 行）は、行き先も理由も変えていない。
+
+## 5. Lean の主張の書き換えが要る点
+
+1. **候補 81（仮定して置いた）**：定理 B を正規化の定数の無い形で述べる。今の `exists_le_finrank_iSup_range_normalizedPoincare` は主張が `normalizedPoincare` で書いてあり（主張の辺）、証明の最後に `range_normalizedPoincare` を使う（証明の辺）。`normalizedPoincare` は `seesawConst`（`seesaw_identity` から取る）と `invGainFactor` を含むので、そのままだと Spanning が UpperBound に依存する。書き換えの後の形：結論を `(1 − 4/b²) d_T ≤ dim ⨆_{s∈t} (goodPoincare s)(分岐した源)` にする（今の証明の `calc` の最後の行がこの形）。`range_normalizedPoincare` で `normalizedPoincare` の像に言い換えるのは、主不等式（または定理 A の側）で行う。表ではこの形を仮定して、`exists_le_…` を Spanning の出口に置き、2 本の辺を `layout-plan.json` の `assume_removed` に書いた。**仮定しなければ残る辺：独立の違反 2 本**（`exists_le_finrank_iSup_range_normalizedPoincare` → `normalizedPoincare`（主張）、→ `range_normalizedPoincare`（証明））。順の違反と輪は増えない（UpperBound は Spanning を使わないので）。
+2. **`enough_forms` を二つに分ける**（人の決定。候補 82 の代わり）：dim 𝒯 > 0（`targetDim_pos`、PoincareMap の出口）と t の部分（Spanning の出口）。今のままでも、`enough_forms` を `MainInequality.lean` に置けば違反は出ない（そう置いた）。書き換えの後は `star_inequality` が二つを直接使い、`enough_forms` は消える。
+3. ほかに、違反を消すために要る主張の書き換えは見つからなかった。残りはすべて置き場所の移動で解けた。
+4. 書き換えではないが、Lean として分けるときに要ること：補助の証明 `_proof_N` を通る見かけの辺（§1）。名前空間とまとまりの食い違いが増える（候補 71 と同じ種類）：`New.Filling.isIntMatrix_scaleAt_*`（Lattice）、`Exchange.boxes_le_card_mul_of_isHCParam` と `FitsRanks.sum_diagramWeight_eq_boxes`（YoungDiagram）、`Seesaw.IsSplitSquarefree`（NumberTheory）など。機械的。
+5. 候補（要らないが、読みやすくなる）：定理 B の出口を、分岐した源でなく全部の源の形式 `SourceForm` の上で述べ、分岐した源への制限の損（`le_finrank_ramifiedSourceForm`、`f_div_N_sub_one_le`）は主不等式の側で払う。今の証明はまず全部の源で t を取り、最後に制限の損を引いているので、二段に分けられる。そうすれば Spanning は分岐した源の形式を使わなくなる。数学の中身は変わらない。確かめていない。
+
+## 6. 判断に迷った所（決めてもらうこと）
+
+1. **閉包の外だが PoincareMap に入れた 115 個**（ファイルを割らないための 92、SieveSystem の残り 21、`goodPoincare` など 2。§4.1）。閉包だけで切れば PoincareMap 3,082（＋ Appendix の残り 15）、Spanning 519 になり、Spanning/Appendix の 40 ファイルが割れる（いまは 9）。いまはファイルのまとまりを優先した。中には主項や MomentBounds だけが使う定義もある：Climbing の `fixer`、`vectorFixer`、`IsOpenElement`、`FrameVector`（項の分類の言葉）、StandardLevel の `vectorOfLastEntry`（最後の成分の密度が 23 か所で使う）、FiniteDepth・FiniteShells の `formMajorantGaugeScale` など 18。
+2. **`FillingLevel` の置き場所**：PoincareMap の部分（42）を `Terms/Setting` に置いた（`IsFillingData` は項の設定の一部として）。`spanning-survey.md` は MainTerm に置いていた。PoincareMap に MainTerm のフォルダを作らないための判断。
+3. **分岐した源の形式を AutomorphicForm へ**：依存の上で、中心の作用 `algFormCentralRep`（前の版で ThetaLift の CentralAction へ動かしたもの）と `scalarFin_atPlace`（Columns）も一緒に下ろす必要があった。代わりに ThetaLift に置けば、この二つは動かさずに済む。
+4. **短い形式を AutomorphicForm へ**：ヤング図形の恒等式 `sum_diagramWeight_eq_boxes` を JetEstimates から YoungDiagram へ下ろすことが条件。下ろさなければ、短い形式は JetEstimates 以上にしか置けない。
+5. **`goodPoincare` を PoincareMap の出口に**：定理 A の s𝔭 は `goodPoincare ∘ scaledInclusion` のスカラー倍なので、A と B の共通の部品。
+6. **`IsSplitLevel` の剰余の算術の境目**（§4.4）：依存の上では、持ち上げの法則 `LiftLaw` やシュレーディンガー作用素 `schrodingerOpAt` の多くも NumberTheory に置ける（ψ_N `psiN` を使うものだけが置けない）。内容で、剰余と還元と剰余体の GL までにした。
+7. **`cyclotomicPlaceOrder` を Setting（データの定義の所）へ**：ラベル `placeMulEquiv` の隣（FieldsAndPlaces）はデータより下なので、輪ができて置けなかった。
+8. **`enough_forms` を MainInequality に**：書き換えの前の暫定の置き場所。
+9. **残る同じファイル名**：`Basic`（PoincareMap と GoodTwists）、`Count`（JetEstimates、PoincareMap、GoodTwists）、`Cut`、`Depth`（PoincareMap と UpperBound）、`Setup`（Exchange と PoincareMap）、`SteepParameters`（YoungDiagram と PoincareMap）。今のソースにもうある名前なので、表では変えていない。組み替えのときに揃えて改名するか。
+10. **前の決定 3（A の最後の段は Main に残す、正規化したポアンカレ写像は Spanning）は、新しい決定で上書きした**：A は UpperBound の出口、s𝔭 は UpperBound。
+11. **まとまりの名前 PoincareMap**（仮の名のまま）。中身の 4 分の 1 は残りの項の評価（ほぼ等長の証明が使う）なので、「ポアンカレ写像の構成とほぼ等長」と分かる名前のほうがよいかもしれない。
+
+## 7. 道具の変え方（`study/tools/layout_check.py`）
+
+- 案の JSON に二つの鍵を足せるようにした（どちらも任意。まとまりの名前は決め打ちしない）：
+  - `"independent": [["UpperBound"], ["Spanning"], ["GoodTwists", "LowerBound"]]`：違う組に属するまとまりの間の辺を、向きによらず「独立の違反」として、まとまりの対とファイルごとに出す（`--decls` で宣言の対ごと）。同じ組の中の辺は数えない。逆向きの辺は、順の違反としても別に数える。
+  - `"assume_removed": [[使う宣言, 使われる宣言, 注記], …]`：Lean の主張の書き換えで消える辺。順・独立・輪の検査から外し、「書き換えを仮定して数えなかった辺」として、仮定しなければどの検査の違反になるか（順／独立／輪の材料）と注記を出す。データに無い辺は注意を出す。
+- `--group 新=旧` で、「新」が案にもう「旧」のすぐ上にあるときは、止まらずにそのまま進む（前の使い方 `--group Exchange=JetEstimates` がそのまま動く）。
+- `--split` のとき、同じファイル名（最後の部分）が二つ以上のまとまりにある所を注意として出す。
+- 前の使い方（引数なし、`--split`、`--group`、`--decls`、`--drop-shared-proofs`）は、出力の形も含めてそのまま。`README.md` の行を更新した。
+
+## 8. 確かめていない所
+
+- 表の行き先は依存の辺（主張・証明・定義の値）と、ソースの見出し・注釈・一部の本文を読んで決めた。Lean として分けた後に通るか（`open … in`、`variable`、`section`、インスタンスの見つかり方、`@[simp]` の集合、`private`）は確かめていない。ビルドもしていない。
+- 読んだ本文：`ShortAndEnough.lean` の後半、`SpanningTheorem.lean` の前半、`IntegralMatrixScaling.lean`、`BesselLevelStructure.lean` の `finHeadWeight` まわり、`Columns.lean` の剰余の算術まわり、`LiftLawsModuloN.lean` の見出し。Spanning の多くのファイルは `spanning-survey.md` の要約と宣言の名前・使われ方で判断した。
+- 「ファイルを割らない」で動かした 92 個の一つずつの中身は読んでいない（使われ方だけ見た）。
+- 候補 81 の書き換えの後の主張は、今の証明の最後の行から読み取ったもので、書いて通したものではない。
