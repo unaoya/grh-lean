@@ -9,11 +9,11 @@
 <p><span class="anchor"></span></p>
 <p>Alpöge の証明の中心の道具であるテータ持ち上げを、Lean の定義に沿って述べる。上界も下界も、中心の対象はテータ持ち上げである。</p>
 <ul>
-<li><p>目標の保型形式の「長さ」と「整」は、テータ持ち上げの鎖で移した先で測る（<a class="ref" href="ch-goal.html#ch:goal">1</a> 章）。</p></li>
-<li><p>上界は、別の鎖（定値の空間 <span class="math inline">\(X_0 \to X_1 \to \cdots \to X_m\)</span>）の持ち上げの値を評価する（<a class="ref" href="ch-upper.html#ch:upper">11</a> 章）。</p></li>
+<li><p>目標の保型形式の「長さ」と「整」は、反復持ち上げで移した先で測る（<a class="ref" href="ch-goal.html#ch:goal">1</a> 章）。</p></li>
+<li><p>上界は、別の列（定値の空間 <span class="math inline">\(X_0 \to X_1 \to \cdots \to X_m\)</span>）の持ち上げの値を評価する（<a class="ref" href="ch-upper.html#ch:upper">11</a> 章）。</p></li>
 <li><p>下界は、持ち上げを線形写像と見たときの体積の比と、組の持ち上げのノルム（<span class="math inline">\(L\)</span> 値）を使う（<a class="ref" href="ch-lower.html#ch:lower">12</a> 章）。</p></li>
 </ul>
 <p>どの持ち上げも、この章で述べる同じ種類の核から作る。定義は Lib の <a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/CompactLift/ThetaKernelDefs.lean"><span class="src">Lib/Weil/CompactLift/ThetaKernelDefs.lean</span></a> と <a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Adelic/Unitary/Defs.lean"><span class="src">Lib/Adelic/Unitary/Defs.lean</span></a>、上界で使う具体的な核は New の <a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Objects/Columns.lean"><span class="src">New/UpperBound/Objects/Columns.lean</span></a> にある。</p>
-<p>この章は一般論である。CM 体 <span class="math inline">\(E\)</span>、階数、ヤング図形、尺度を一般にしたまま述べられること：テータ持ち上げとは何か、定値の場合にそれがどう有限和と jet で書けるか、定値でない場合の周期の移り方。Lean では、ほとんどが Lib にある。一般のテータ核に、Alpöge の証明で何を入れるか（データと尺度）も、ここに書く（<a class="ref" href="sec-general.html#sec:intdata">7.1.7</a>）。体とデータ、ひねり、鎖の空間、組と <span class="math inline">\(L\)</span> 値は <a class="ref" href="ch-goal.html#ch:goal">1</a> 章に、重さとヤング図形は <a class="ref" href="ch-young.html#ch:young">2</a> 章に、持ち上げの系列とその関係（シーソー恒等式、三角形）は <a class="ref" href="ch-relations.html#ch:relations">4</a> 章にある。</p>
+<p>この章は一般論である。CM 体 <span class="math inline">\(E\)</span>、階数、ヤング図形、尺度を一般にしたまま述べられること：テータ持ち上げとは何か、定値の場合にそれがどう有限和と jet で書けるか、定値でない場合の周期の移り方。Lean では、ほとんどが Lib にある。一般のテータ核に、Alpöge の証明で何を入れるか（シュワルツ関数と尺度）も、ここに書く（<a class="ref" href="sec-general.html#sec:intdata">7.1.7</a>）。体とデータ、ひねり、持ち上げの列の空間、組と <span class="math inline">\(L\)</span> 値は <a class="ref" href="ch-goal.html#ch:goal">1</a> 章に、重さとヤング図形は <a class="ref" href="ch-young.html#ch:young">2</a> 章に、持ち上げの系列とその関係（シーソー恒等式、三角形）は <a class="ref" href="ch-relations.html#ch:relations">4</a> 章にある。</p>
 <div class="toc"><h3>この章のセクション</h3><ol><li><a href="sec-general.html">7.1　一般論</a></li></ol></div>
 <div class="pager"><span><a href="s-6-5.html">← 6.5 まだ考えていないこと</a></span><span><a href="sec-general.html">7.1 一般論 →</a></span></div></main></div></body></html>

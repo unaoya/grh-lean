@@ -29,13 +29,13 @@
 <td style="text-align: left;"></td>
 <td style="text-align: left;">列の高さは <span class="math inline">\(1\)</span>、<span class="math inline">\(k\)</span>、<span class="math inline">\(n_1\)</span>、<span class="math inline">\(n_2\)</span>、… だけ（<span class="math inline">\(n_j\)</span> と <span class="math inline">\(n_{j+1}\)</span> の間の高さの列が無い）</td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Weights.lean#L266"><code>columnCount_eq_zero_of_mem_Ioo</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Objects/Columns.lean#L859"><code>isLiftWeight_columnCount</code></a></td>
-<td style="text-align: left;"><strong>持ち上げが存在すること。</strong>テータ核を作る条件（定義 <a class="ref" href="sec-youngtheta.html#def:liftweight">2.4</a>）そのもの。鎖の <span class="math inline">\(m\)</span> 本の持ち上げすべてで、同じヤング図形が使える</td>
+<td style="text-align: left;"><strong>持ち上げが存在すること。</strong>テータ核を作る条件（定義 <a class="ref" href="sec-youngtheta.html#def:liftweight">2.4</a>）そのもの。列の <span class="math inline">\(m\)</span> 本の持ち上げすべてで、同じヤング図形が使える</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">高さ <span class="math inline">\(n_j\)</span> の列の本数が、行列式のべきと指標の重さの差に合っている</td>
 <td style="text-align: left;">同じ補題の等式の部分、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Weights.lean#L344"><code>weightX_eq</code></a></td>
-<td style="text-align: left;">持ち上げた先の重さが、また同じヤング図形 <span class="math inline">\(\kappa_X\)</span> で書けること。鎖が閉じる</td>
+<td style="text-align: left;">持ち上げた先の重さが、また同じヤング図形 <span class="math inline">\(\kappa_X\)</span> で書けること。列が閉じる</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
@@ -71,14 +71,14 @@
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><span class="math inline">\(X_m\)</span> から <span class="math inline">\(Y_m\)</span> への制限で、高さを保つ列と、一つ下がる列に分かれる</td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Weights.lean#L497"><code>keptColumns_le_columnCount</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/Weights.lean#L83"><code>columnsY</code></a></td>
-<td style="text-align: left;">上の鎖の値を <span class="math inline">\(Y_m\)</span> に制限した先の重さが決まる。シーソー恒等式の両側が同じ重さになる</td>
+<td style="text-align: left;">上の反復持ち上げの値を <span class="math inline">\(Y_m\)</span> に制限した先の重さが決まる。シーソー恒等式の両側が同じ重さになる</td>
 </tr>
 </tbody>
 </table></div>
 </div>
 <p>性質は、二種類に分かれる。</p>
 <ul>
-<li><p><strong>持ち上げが成り立つための性質</strong>（1、2、8）：列の<strong>高さ</strong>についての条件である。高さが、鎖の空間の階数にちょうど合っていること。これが無いと、テータ核が定義できず、鎖が閉じない。ヤング図形を選ぶ自由は、ここでほとんど無くなる。</p></li>
+<li><p><strong>持ち上げが成り立つための性質</strong>（1、2、8）：列の<strong>高さ</strong>についての条件である。高さが、列の空間の階数にちょうど合っていること。これが無いと、テータ核が定義できず、列が閉じない。ヤング図形を選ぶ自由は、ここでほとんど無くなる。</p></li>
 <li><p><strong>評価が合うための性質</strong>（3〜7）：列の<strong>本数</strong>についての条件である。長い行が a-place にだけあること、短い行の長さが重さ <span class="math inline">\(w(\tau)\)</span> であること、残りが小さいこと。main と rem の定義（短い行に <span class="math inline">\(s_\infty(w(\tau))\)</span> と <span class="math inline">\(s_{\mathrm{fin}}(w(\tau), \tau)\)</span>、長い行に <span class="math inline">\(s_\infty(a)\)</span> と <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span>）は、この本数に合わせて作ってある。</p></li>
 </ul>
 <p>評価のための性質は、大きさの側と整除性の側で、対になって効く。</p>

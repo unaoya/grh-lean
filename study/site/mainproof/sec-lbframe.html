@@ -7,7 +7,7 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="ch-lower.html">12 下界</a></div>
 <h2 id="sec:lbframe"><span class="secno" data-lv="1">12.2</span> 証明の形：積公式と、素数ごとのひねり</h2>
 <p><span class="anchor"></span></p>
-<p><strong>何を測るか。</strong>登場するものを、先に並べる。<span class="math inline">\(\mathcal{T}\)</span> は目標の保型形式の空間、<span class="math inline">\(\Theta_\psi : \mathcal{T} \to H_\psi\)</span> はひねり <span class="math inline">\(\psi\)</span> の持ち上げ（下の鎖）、<span class="math inline">\(H_\psi = \mathcal{A}(Y_m, \kappa_Y)^{J_\psi, \chi_\psi}\)</span> はその行き先の内積空間である。</p>
+<p><strong>何を測るか。</strong>登場するものを、先に並べる。<span class="math inline">\(\mathcal{T}\)</span> は目標の保型形式の空間、<span class="math inline">\(\Theta_\psi : \mathcal{T} \to H_\psi\)</span> はひねり <span class="math inline">\(\psi\)</span> の持ち上げ（下の反復持ち上げ）、<span class="math inline">\(H_\psi = \mathcal{A}(Y_m, \kappa_Y)^{J_\psi, \chi_\psi}\)</span> はその行き先の内積空間である。</p>
 <ul>
 <li><p><strong>グラム行列式 <span class="math inline">\(\mathrm{Gram}(\psi)\)</span></strong>：<span class="math inline">\(\mathcal{T}\)</span> の基底 <span class="math inline">\(v_1, \dots, v_{d_T}\)</span> を一つ決めたとき、持ち上げた先のベクトルの内積を並べた行列の行列式 <span class="math display">\[\mathrm{Gram}(\psi) = \det\bigl(\langle\Theta_\psi v_i, \Theta_\psi v_k\rangle\bigr)_{i,k}.\]</span> 内積は、行き先 <span class="math inline">\(H_\psi\)</span> の内積（保型形式のペテルソン内積の有限版）である。基底は、族 <span class="math inline">\(y_1, \dots, y_n\)</span> に補助の保型形式 <span class="math inline">\(z_1, \dots, z_{n&#39;}\)</span> を足したものを取る（<span class="math inline">\(n + n&#39; = d_T\)</span>）。</p></li>
 <li><p><strong>体積 <span class="math inline">\(Z(\psi)\)</span></strong>：<span class="math inline">\(Z(\psi) = \det(\Theta_\psi^*\Theta_\psi)\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Reduction/Lattices/TwistedLattice.lean#L347"><code>volume</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Chain/NormOfChain.lean#L104"><code>chainDeterminant</code></a>）。<span class="math inline">\(\mathcal{T}\)</span> の正規直交基底を持ち上げたもののグラム行列式で、線形写像 <span class="math inline">\(\Theta_\psi\)</span> が体積を何倍にするか（の二乗）を表す。基底によらない、持ち上げだけで決まる数である。</p></li>
@@ -74,7 +74,7 @@
 <tr class="odd">
 <td style="text-align: left;">(III)</td>
 <td style="text-align: left;">体積の比（補題 <a class="ref" href="sec-common.html#lem:volratio">12.4</a>）</td>
-<td style="text-align: left;">鎖の体積の比 <span class="math inline">\(Z(1)/Z(\psi_\iota)\)</span> の高さ</td>
+<td style="text-align: left;">反復持ち上げの体積の比 <span class="math inline">\(Z(1)/Z(\psi_\iota)\)</span> の高さ</td>
 <td style="text-align: left;">(d) の後半、<span class="math inline">\(b_{\mathrm{volume}}\)</span></td>
 </tr>
 <tr class="even">
@@ -103,9 +103,9 @@
 <div class="env thm" data-num="12.3" id="br:thm:inj"><p class="env-head"><span class="env-name">定理 12.3</span><span class="env-title">（持ち上げの単射性）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Twist/TargetLattice.lean#L115"><code>injective_lift_targetLattice</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Twist/TargetLattice.lean#L117"><span class="src">New/Determinant/Twist/TargetLattice.lean:117</span></a></p>
-<p>すべての <span class="math inline">\(m\)</span> 重のひねり <span class="math inline">\(\psi\)</span> について、目標の格子の持ち上げ <span class="math inline">\(\Theta_\psi : V \to H_\psi\)</span>（下の鎖を、目標の保型形式に制限したもの）は単射である。</p>
+<p>すべての <span class="math inline">\(m\)</span> 重のひねり <span class="math inline">\(\psi\)</span> について、目標の格子の持ち上げ <span class="math inline">\(\Theta_\psi : V \to H_\psi\)</span>（下の反復持ち上げを、目標の保型形式に制限したもの）は単射である。</p>
 </div>
-<p>下の鎖そのものの単射性（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Chain/ChainNorms.lean#L879"><code>lowerChainAtLevel_injective</code></a>）を、目標の保型形式に制限しただけである。補題 <a class="ref" href="#lem:covol">12.2</a> では、<span class="math inline">\(\mathrm{Gram}(1) \ne 0\)</span> と <span class="math inline">\(Z(\psi_\iota) \ne 0\)</span> に使う。</p>
+<p>下の反復持ち上げそのものの単射性（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Chain/ChainNorms.lean#L879"><code>lowerChainAtLevel_injective</code></a>）を、目標の保型形式に制限しただけである。補題 <a class="ref" href="#lem:covol">12.2</a> では、<span class="math inline">\(\mathrm{Gram}(1) \ne 0\)</span> と <span class="math inline">\(Z(\psi_\iota) \ne 0\)</span> に使う。</p>
 <p>五つのうち、jet の評価 ②・④ と、数論の理論（良いひねりの存在）が入るのは (II) だけである。① は (II) と (IV) の二つから入る。(III) は、(II) の結果を<strong>仮定として受け取る</strong>形の補題で、(III) 自身の証明は jet の評価を使わない。入力ごとの依存の大きさは <a class="ref" href="sec-Cinputs.html#sec:Cinputs">12.8</a> にまとめる。(III) と、(II) の下の定理は <a class="ref" href="sec-common.html#sec:common">12.4</a> で、上から順に述べる。(IV) の下の定理は <a class="ref" href="sec-CtoE1.html#sec:CtoE1">12.7</a> で述べる。</p>
 
 <div class="pager"><span><a href="sec-lattice.html">← 12.1 ゴール</a></span><span><a href="sec-bridgehow.html">12.3 依存の形：定理 C から jet の評価への道 →</a></span></div></main></div></body></html>

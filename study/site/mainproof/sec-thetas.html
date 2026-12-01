@@ -13,7 +13,7 @@
 <li><p><strong>(B) CM 楕円曲線の側</strong>：一変数の、CM 楕円曲線のテータ関数 <span class="math inline">\(\theta_C\)</span> と、それを一次形式に沿って並べた積。一変数なので、ガロア共役（CM の主定理）と <span class="math inline">\(p\)</span> 進の展開（フロベニウス合同）が分かる。</p></li>
 </ul>
 <p><strong>評価したいのは、いつも (A) の jet である。</strong>(B) は、(A) について何かを計算するための道具として現れる。</p>
-<h3 id="zztok2159zz-a-ヴェイユ表現の側のテータ関数"><span class="secno" data-lv="2">8.2.1</span> (A) ヴェイユ表現の側のテータ関数</h3>
+<h3 id="zztok2164zz-a-ヴェイユ表現の側のテータ関数"><span class="secno" data-lv="2">8.2.1</span> (A) ヴェイユ表現の側のテータ関数</h3>
 <p><span class="math inline">\(V\)</span> を標準の定値空間（この章では、ほとんど <span class="math inline">\(V = \mathrm{Hom}(X, X&#39;)\)</span>、つまり <span class="math inline">\(n&#39; \times n\)</span> 行列の空間）とする。<span class="math inline">\(f \in \mathcal{S}(V)\)</span> について、</p>
 <ul>
 <li><p>テータ関数：アデールのベクトル <span class="math inline">\(x\)</span> の関数 <span class="math inline">\(x \mapsto \theta_V(\varrho(x)f)\)</span>。</p></li>
@@ -53,19 +53,19 @@
 </tr>
 <tr class="odd">
 <td style="text-align: left;">(A2)</td>
-<td style="text-align: left;">標準データ</td>
+<td style="text-align: left;">標準のシュワルツ関数</td>
 <td style="text-align: left;"><span class="math inline">\(p\)</span> の上で整な点による <span class="math inline">\(\theta^\circ\)</span> の平行移動の、<span class="math inline">\(p\)</span> で整な係数の一次結合（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/IntegralVacuum.lean#L445"><code>standardData</code></a>）</td>
 <td style="text-align: left;">③、③′</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">(A3)</td>
-<td style="text-align: left;">ブロックのデータ</td>
-<td style="text-align: left;">階数 <span class="math inline">\(1\)</span> の空間から <span class="math inline">\(V\)</span> への <span class="math inline">\(\mathrm{Hom}\)</span> の上で、レベルの素点ではブロックのデータ、ほかの有限素点では真空（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/AuxiliaryPair.lean#L344"><code>blockDatum</code></a>）</td>
+<td style="text-align: left;">ブロックのシュワルツ関数</td>
+<td style="text-align: left;">階数 <span class="math inline">\(1\)</span> の空間から <span class="math inline">\(V\)</span> への <span class="math inline">\(\mathrm{Hom}\)</span> の上で、レベルの素点ではブロックのシュワルツ関数、ほかの有限素点では真空（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Objects/AuxiliaryPair.lean#L344"><code>blockDatum</code></a>）</td>
 <td style="text-align: left;">②</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">(A4)</td>
-<td style="text-align: left;">指示関数のデータ</td>
+<td style="text-align: left;">指示関数のシュワルツ関数</td>
 <td style="text-align: left;"><span class="math inline">\(\mathrm{Hom}(E, E^{12})\)</span> の上で、無限素点ではガウス関数、<span class="math inline">\(\pi_M\)</span> を割る素点では剰余類の指示関数、ほかの有限素点では真空（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Sharpness/BoundAttained.lean#L150"><code>indicatorDatum</code></a>）</td>
 <td style="text-align: left;">④</td>
 </tr>
@@ -78,15 +78,15 @@
 </tbody>
 </table></div>
 </div>
-<p>上界の鎖の核に入るデータ（整な真空を有限アデールの行列で平行移動したもの。例 <a class="ref" href="sec-general.html#ex:liftkernel">7.12</a>）は、(A1) でも (A2) でもある。同じデータのテータ関数の jet を、① は無限素点で、③ は有限素点で測る。</p>
-<h3 id="zztok2171zz-b-cm-楕円曲線の側のテータ関数"><span class="secno" data-lv="2">8.2.2</span> (B) CM 楕円曲線の側のテータ関数</h3>
+<p>上界の列の核に入るシュワルツ関数（整な真空を有限アデールの行列で平行移動したもの。例 <a class="ref" href="sec-general.html#ex:liftkernel">7.12</a>）は、(A1) でも (A2) でもある。同じシュワルツ関数のテータ関数の jet を、① は無限素点で、③ は有限素点で測る。</p>
+<h3 id="zztok2176zz-b-cm-楕円曲線の側のテータ関数"><span class="secno" data-lv="2">8.2.2</span> (B) CM 楕円曲線の側のテータ関数</h3>
 <ul>
 <li><p><strong>曲線</strong>：<span class="math inline">\(\mathcal{E} = \mathbb{C}/\Omega_0\mathcal{O}_K\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/CMCurve.lean#L21"><code>cmCurve</code></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/CMCurve.lean#L23"><span class="src">New/Derivatives/FormalGroup/CMCurve.lean:23</span></a>）。<span class="math inline">\(K\)</span> の整数環 <span class="math inline">\(\mathcal{O}_K\)</span> の複素数倍を周期の格子とする、CM を持つ楕円曲線。<span class="math inline">\(\Omega_0\)</span> はその周期。</p></li>
 <li><p><strong>一変数のテータ関数</strong> <span class="math inline">\(\theta_C\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/CM/Sigma/Basic.lean#L727"><code>CMLattice.θ</code></a>、Lib <a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/CM/Sigma/Basic.lean#L729"><span class="src">Lib/CM/Sigma/Basic.lean:729</span></a>）：格子 <span class="math inline">\(\Lambda\)</span> のワイエルシュトラスのシグマ関数 <span class="math inline">\(\sigma_\Lambda\)</span> を、2 等分点 <span class="math inline">\(t\)</span> でひねって平行移動し、<span class="math inline">\(0\)</span> での値が <span class="math inline">\(1\)</span> になるように割ったもの <span class="math display">\[\theta_C(z) = \frac{(T_t\sigma_\Lambda)(z)}{(T_t\sigma_\Lambda)(0)}\qquad(z \in \mathbb{C}).\]</span> 楕円曲線の上の直線束の切断である。</p></li>
 <li><p><strong>恒等の分解</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/Resolution.lean#L59"><code>IsResolution</code></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/Resolution.lean#L64"><span class="src">New/Derivatives/FormalGroup/Resolution.lean:64</span></a>）：<span class="math inline">\(E^n\)</span> のベクトル <span class="math inline">\(u_j\)</span> と重複度 <span class="math inline">\(m_j \in \mathbb{N}\)</span> の組で、すべての <span class="math inline">\(z \in \mathbb{C}^{\Phi \times n}\)</span> について <span class="math inline">\(z = \sum_j m_j\,(u_j^\dagger z)\,u_j\)</span> となるもの。<span class="math inline">\(u^\dagger z = \sum_{(\tau, c)}\overline{\tau(u_c)}\,z_{(\tau, c)}\)</span> は <span class="math inline">\(z\)</span> の一次形式。</p></li>
 <li><p><strong>テータ積</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/FormalGroup/Resolution.lean#L162"><code>CMLattice.thetaProd</code></a>）：恒等の分解 <span class="math inline">\((u_j, m_j)\)</span> について <span class="math display">\[\Theta(z) = \prod_j \theta_C\bigl(u_j^\dagger z\bigr)^{m_j}\qquad(z \in \mathbb{C}^{\Phi \times n}).\]</span> 一変数の <span class="math inline">\(\theta_C\)</span> を、一次形式 <span class="math inline">\(u_j^\dagger z\)</span> に合成して掛けた、多変数の関数。</p></li>
 </ul>
-<h3 id="zztok2179zz-二つの側の関係"><span class="secno" data-lv="2">8.2.3</span> 二つの側の関係</h3>
+<h3 id="zztok2184zz-二つの側の関係"><span class="secno" data-lv="2">8.2.3</span> 二つの側の関係</h3>
 <dl>
 <dt>関係 1：テータ積のベクトル（(A) の一つが、ちょうど (B) になる）</dt>
 <dd>
@@ -101,17 +101,17 @@
 <li><p><strong>整な真空の定義</strong>：真空を定数倍して、値がすべての素数で整になり、共役の大きさが抑えられるようにできること（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/IntegralVacuum.lean#L379"><code>vacuumBoundConst_spec</code></a>）の証明に使う。定数 <span class="math inline">\(c_P\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/IntegralVacuum.lean#L418"><code>vacuumScale</code></a>）は、この存在定理から choose する。だから (A0) の定義を通して、四つの評価の全部がこの関係に依存する。</p></li>
 </ul>
 </dd>
-<dt>関係 2：辞書（任意の標準データを、<span class="math inline">\(p\)</span> 進で、(B) <span class="math inline">\(\times\)</span> 整な級数 に書く）</dt>
+<dt>関係 2：辞書（任意の標準のシュワルツ関数を、<span class="math inline">\(p\)</span> 進で、(B) <span class="math inline">\(\times\)</span> 整な級数 に書く）</dt>
 <dd>
 <ul>
-<li><p>標準データ (A2) の <span class="math inline">\(f\)</span>（レベル <span class="math inline">\(\delta\)</span>、<span class="math inline">\(N = \delta\bar\delta\)</span>）について、恒等の分解 <span class="math inline">\((u_j, m_j)\)</span> があって、<span class="math inline">\(f\)</span> のテータ関数のテイラー級数は、<span class="math inline">\(\iota_p : \mathbb{C} \to \mathbb{C}_p\)</span> で読むと <span class="math display">\[\Bigl(\prod_j \theta_C(u_j^\dagger z)^{m_j}\Bigr)^N \times (\text{整な級数})\]</span> と書ける（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/StandardDataProducts.lean#L558"><code>exists_jetSeries_map_eq_thetaProd_pow_mul</code></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/StandardDataProducts.lean#L566"><span class="src">New/Derivatives/Vacuum/StandardDataProducts.lean:566</span></a>）。</p></li>
-<li><p>関係 1 と違って、<strong>任意の</strong>標準データについての主張で、等式は <span class="math inline">\(p\)</span> 進の世界でのもの、余りの因子（整な級数）が付く。</p></li>
+<li><p>標準のシュワルツ関数 (A2) の <span class="math inline">\(f\)</span>（レベル <span class="math inline">\(\delta\)</span>、<span class="math inline">\(N = \delta\bar\delta\)</span>）について、恒等の分解 <span class="math inline">\((u_j, m_j)\)</span> があって、<span class="math inline">\(f\)</span> のテータ関数のテイラー級数は、<span class="math inline">\(\iota_p : \mathbb{C} \to \mathbb{C}_p\)</span> で読むと <span class="math display">\[\Bigl(\prod_j \theta_C(u_j^\dagger z)^{m_j}\Bigr)^N \times (\text{整な級数})\]</span> と書ける（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/StandardDataProducts.lean#L558"><code>exists_jetSeries_map_eq_thetaProd_pow_mul</code></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/StandardDataProducts.lean#L566"><span class="src">New/Derivatives/Vacuum/StandardDataProducts.lean:566</span></a>）。</p></li>
+<li><p>関係 1 と違って、<strong>任意の</strong>標準のシュワルツ関数についての主張で、等式は <span class="math inline">\(p\)</span> 進の世界でのもの、余りの因子（整な級数）が付く。</p></li>
 <li><p>使うのは ③ だけ。テータ積の部分に正規形（関係 4）を当てて、付値を数える。</p></li>
 </ul>
 </dd>
 <dt>関係 3：曲線への帰着（④ のためのもの）</dt>
 <dd>
-<p>指示関数のデータ (A4) のテイラー係数の付値を、テータ積 <span class="math inline">\(\times\)</span> 整な級数の係数の付値に直す（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Sharpness/BoundAttained.lean#L332"><code>exists_le_norm_coeff_indicatorDatum</code></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Sharpness/BoundAttained.lean#L349"><span class="src">New/Derivatives/Sharpness/BoundAttained.lean:349</span></a>）。辞書に似た形だが、別の宣言で、辞書も真空の展開も使わない。</p>
+<p>指示関数のシュワルツ関数 (A4) のテイラー係数の付値を、テータ積 <span class="math inline">\(\times\)</span> 整な級数の係数の付値に直す（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Sharpness/BoundAttained.lean#L332"><code>exists_le_norm_coeff_indicatorDatum</code></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Sharpness/BoundAttained.lean#L349"><span class="src">New/Derivatives/Sharpness/BoundAttained.lean:349</span></a>）。辞書に似た形だが、別の宣言で、辞書も真空の展開も使わない。</p>
 </dd>
 <dt>関係 4：正規形（(B) だけについての、<span class="math inline">\(p\)</span> 進の主張。⓪）</dt>
 <dd>
@@ -123,12 +123,12 @@
 <li><p>タイトなフレームから、恒等の分解を作ること（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/TightFrames.lean#L924"><code>exists_isResolutionProduct_of_isTightFrame</code></a>）。</p></li>
 <li><p>「テータ関数が積なら、jet の級数も積」（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Vacuum/TightFrames.lean#L577"><code>Space.jetSeries_eq_prod_of_entireTheta_smul</code></a>）。</p></li>
 </ul>
-<h3 id="zztok2194zz-まとめの図"><span class="secno" data-lv="2">8.2.4</span> まとめの図</h3>
+<h3 id="zztok2199zz-まとめの図"><span class="secno" data-lv="2">8.2.4</span> まとめの図</h3>
 <div class="center">
-<p><div class="figure"><img src="fig-2568c98e69b5.svg" alt="図"></div></p>
+<p><div class="figure"><img src="fig-7bcb7644c05a.svg" alt="図"></div></p>
 </div>
 <p>関係 1 はテータ積のベクトル（共役の計算）、関係 2 は辞書、関係 3 は曲線への帰着、関係 4 は正規形。実線は「評価そのものを (B) の側で行う」、破線は「共役の計算にだけ (B) を使い、評価は (A) の側で行う」を表す。</p>
-<h3 id="zztok2196zz-四つの評価"><span class="secno" data-lv="2">8.2.5</span> 四つの評価</h3>
+<h3 id="zztok2201zz-四つの評価"><span class="secno" data-lv="2">8.2.5</span> 四つの評価</h3>
 <div class="center">
 <div class="tablewrap"><table style="width:78%;">
 <colgroup>
@@ -184,6 +184,6 @@
 <li><p>下界（<a class="ref" href="ch-lower.html#ch:lower">12</a> 章）は ② と ④ を使う：逆向きの情報、つまり大きさが小さすぎないこと（②）と、思ったより多くは割り切れないこと（④）が要る。</p></li>
 <li><p>⓪（正規形）は不等式ではなく、③ と ④ の土台。① と ② は ⓪ を使わない。</p></li>
 </ul>
-<p>四つの評価どうしの比較（① と ③ は同じ jet を二つの側から測ること、評価の三つの段）と、後の章での使われ方は、章の最後の <a class="ref" href="sec-jetsummary.html#sec:jetsummary">8.1</a> にまとめる。② と ④ の対象 (A3)、(A4) は <a class="ref" href="sec-e2.html#sec:e2">8.4</a>、<a class="ref" href="sec-e4.html#sec:e4">8.7</a> で述べる。② の持ち上げと ④ の指示関数のデータは、下界の中で「試験形式との対」を通して結びつく（<a class="ref" href="sec-e4.html#sec:e4">8.7</a> の最後）。</p>
+<p>四つの評価どうしの比較（① と ③ は同じ jet を二つの側から測ること、評価の三つの段）と、後の章での使われ方は、章の最後の <a class="ref" href="sec-jetsummary.html#sec:jetsummary">8.1</a> にまとめる。② と ④ の対象 (A3)、(A4) は <a class="ref" href="sec-e2.html#sec:e2">8.4</a>、<a class="ref" href="sec-e4.html#sec:e4">8.7</a> で述べる。② の持ち上げと ④ の指示関数のシュワルツ関数は、下界の中で「試験形式との対」を通して結びつく（<a class="ref" href="sec-e4.html#sec:e4">8.7</a> の最後）。</p>
 
 <div class="pager"><span><a href="sec-jetsummary.html">← 8.1 ゴールと、四つの評価のまとめ</a></span><span><a href="sec-e1.html">8.3 無限素点：① 大きさの上界 →</a></span></div></main></div></body></html>

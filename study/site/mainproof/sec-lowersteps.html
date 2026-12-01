@@ -8,10 +8,10 @@
 <h2 id="sec:lowersteps"><span class="secno" data-lv="1">3.9</span> 下界は、段ごと・組ごとに分かれる</h2>
 <p><span class="anchor"></span></p>
 <p>上界は足し算で組み上がった（<a class="ref" href="sec-perliftsize.html#sec:perliftsize">3.4</a>、<a class="ref" href="sec-perliftdiv.html#sec:perliftdiv">3.5</a>）。下界は、積（高さの足し算）で組み上がる。三段ある。</p>
-<div class="env thm" data-num="3.18" id="thm:chainfactor"><p class="env-head"><span class="env-name">定理 3.18</span><span class="env-title">（鎖 <span class="math inline">\(\to\)</span> 段：鎖のグラム行列式の比は、段ごとの比の積）</span></p>
+<div class="env thm" data-num="3.18" id="thm:chainfactor"><p class="env-head"><span class="env-name">定理 3.18</span><span class="env-title">（反復持ち上げ <span class="math inline">\(\to\)</span> 段：反復持ち上げのグラム行列式の比は、段ごとの比の積）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Twist/LongForms.lean#L158"><code>exists_chainDeterminant_one_div_eq</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Twist/LongForms.lean#L166"><span class="src">New/Determinant/Twist/LongForms.lean:166</span></a></p>
-<p><span class="math inline">\(m\)</span> 重のひねり <span class="math inline">\(\psi\)</span> によらない整数 <span class="math inline">\(e\)</span> があって、すべての <span class="math inline">\(\psi\)</span> について <span class="math display">\[\frac{Z(1)}{Z(\psi)} \;=\; \Bigl(N(Q_\psi)^{e/2}\prod_{1 \le i &lt; j \le m}\rho_{ij}(\psi)\Bigr)^{-d}\ \prod_{j=1}^{m}\frac{Z_j(1)}{Z_j(\psi)} .\]</span> ここで <span class="math inline">\(Z(\psi)\)</span> は鎖全体の持ち上げのグラム行列式（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Chain/NormOfChain.lean#L104"><code>chainDeterminant</code></a>）、<span class="math inline">\(Z_j(\psi)\)</span> は <span class="math inline">\(j\)</span> 本目の持ち上げ一本のグラム行列式（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Chain/NormOfChain.lean#L75"><code>liftDeterminant</code></a>）、<span class="math inline">\(d\)</span> は目標の保型形式の空間の次元、<span class="math inline">\(N(Q_\psi)\)</span> は <span class="math inline">\(\psi\)</span> の法のノルム、<span class="math inline">\(\rho_{ij}(\psi)\)</span> は、<span class="math inline">\(t\)</span> 個のヘッケ <span class="math inline">\(L\)</span> 値の比の積（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Chain/Moduli.lean#L333"><code>quotientRatio</code></a>）である。</p>
+<p><span class="math inline">\(m\)</span> 重のひねり <span class="math inline">\(\psi\)</span> によらない整数 <span class="math inline">\(e\)</span> があって、すべての <span class="math inline">\(\psi\)</span> について <span class="math display">\[\frac{Z(1)}{Z(\psi)} \;=\; \Bigl(N(Q_\psi)^{e/2}\prod_{1 \le i &lt; j \le m}\rho_{ij}(\psi)\Bigr)^{-d}\ \prod_{j=1}^{m}\frac{Z_j(1)}{Z_j(\psi)} .\]</span> ここで <span class="math inline">\(Z(\psi)\)</span> は反復持ち上げ全体のグラム行列式（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Chain/NormOfChain.lean#L104"><code>chainDeterminant</code></a>）、<span class="math inline">\(Z_j(\psi)\)</span> は <span class="math inline">\(j\)</span> 本目の持ち上げ一本のグラム行列式（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Chain/NormOfChain.lean#L75"><code>liftDeterminant</code></a>）、<span class="math inline">\(d\)</span> は目標の保型形式の空間の次元、<span class="math inline">\(N(Q_\psi)\)</span> は <span class="math inline">\(\psi\)</span> の法のノルム、<span class="math inline">\(\rho_{ij}(\psi)\)</span> は、<span class="math inline">\(t\)</span> 個のヘッケ <span class="math inline">\(L\)</span> 値の比の積（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Determinant/Chain/Moduli.lean#L333"><code>quotientRatio</code></a>）である。</p>
 </div>
 <p>残りの二段は、<a class="ref" href="ch-lower.html#ch:lower">12</a> 章の定理である。</p>
 <ul>
@@ -50,7 +50,7 @@
 <tr class="odd">
 <td style="text-align: left;">ヤング図形</td>
 <td style="text-align: left;"><span class="math inline">\(\kappa_X\)</span> 一つ</td>
-<td style="text-align: left;">組ごとに行一本。鎖の段ごとに、混ざった重さ</td>
+<td style="text-align: left;">組ごとに行一本。列の段ごとに、混ざった重さ</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">長い行</td>
@@ -59,8 +59,8 @@
 </tr>
 <tr class="odd">
 <td style="text-align: left;">組み上げ方</td>
-<td style="text-align: left;">行 <span class="math inline">\(\to\)</span> 持ち上げ一本 <span class="math inline">\(\to\)</span> 鎖（足し算）</td>
-<td style="text-align: left;">行（組）<span class="math inline">\(\to\)</span> 段 <span class="math inline">\(\to\)</span> 鎖（積。高さの足し算）</td>
+<td style="text-align: left;">行 <span class="math inline">\(\to\)</span> 持ち上げ一本 <span class="math inline">\(\to\)</span> 反復持ち上げ（足し算）</td>
+<td style="text-align: left;">行（組）<span class="math inline">\(\to\)</span> 段 <span class="math inline">\(\to\)</span> 反復持ち上げ（積。高さの足し算）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(s_\infty\)</span> の入り方</td>
