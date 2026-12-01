@@ -739,28 +739,32 @@ $E_0 = fa(\log b)^3$ と書く（$B_0 = e^{E_0}$）。定理~\ref{thm:span} に�
 \[
   \|\varphi\|_{\infty,\sigma}^2 \le e^{E_0}\quad\Longrightarrow\quad \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \le \exp\bigl(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}\bigr) .
 \]
-以下、そういう $\varphi$、$s$、$\sigma$ を取る。
+以下、そういう $\varphi$、$s$、$\sigma$ を取り、$z = c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi \in \mathcal{A}^{\mathrm{pr}}(Y_0)$ と置く。
 \begin{enumerate}[leftmargin=*]
-\item \textbf{シーソー。}$z = c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi \in \mathcal{A}^{\mathrm{pr}}(Y_0)$ と置くと、$\Theta_1(z) = \mathrm{L}_{1,\mathbf{c}_1}(\varphi)$（部品 5）。
-\item \textbf{合成持ち上げの大きさ。}定理~\ref{sub:thm:glued} を $B = E_0$ で当てる：
-\[
-  \bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma}^2 \le \exp(E_0 + \beta) .
-\]
-\item \textbf{$e_0\,s$。}補題~\ref{lem:goodproj}：$\bigl\|\Theta_1(\#\bar{\mathsf G}\,e_0\,s\,z)\bigr\|_{2,\sigma}^2 \le \exp(x^{99} + E_0 + \beta)$。
-\item \textbf{$c_B$ を掛ける。}$s\mathfrak{p}\,\varphi = c_B\cdot\bigl(\#\bar{\mathsf G}\,e_0\,s\,z\bigr)$ で、$c_B \in \mathbb{Q}_{>0}$ なので $\sigma(c_B) = c_B$。$\Theta_1$ は線形だから
+\item \textbf{$c_B$ を外に出す。}$s\mathfrak{p}$ の定義から $s\mathfrak{p}\,\varphi = c_B\cdot\bigl(\#\bar{\mathsf G}\,e_0\,s\,z\bigr)$。$\Theta_1$ は線形で、$c_B \in \mathbb{Q}_{>0}$ なので $\sigma(c_B) = c_B$。だから
 \[
   \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \;=\; c_B^2\cdot\bigl\|\Theta_1(\#\bar{\mathsf G}\,e_0\,s\,z)\bigr\|_{2,\sigma}^2 .
 \]
-$c_B$ の大きさは、定義（定義~\ref{def:maps} (5)）を開いて計算する。$g_p > \mathrm{gain}_p - \mathrm{err}_p - 1$、$\mathrm{gain}_N = 0$、$\sum_p\mathrm{err}_p\log p \le E_0$、$\sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}\log p \le b$ から
+残りは、右辺の二つの因子を、別々に抑えることである。
+\item \textbf{$\#\bar{\mathsf G}\,e_0\,s$ を外す。}補題~\ref{lem:goodproj} により、$\Theta_1(z)$ の上限ノルムを抑えればよい：
+\[
+  \bigl\|\Theta_1(\#\bar{\mathsf G}\,e_0\,s\,z)\bigr\|_{2,\sigma}^2 \;\le\; \exp(x^{99})\cdot\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma}^2 .
+\]
+\item \textbf{シーソーで、上の列に移す。}定義~\ref{def:css} により $\Theta_1(z) = \mathrm{L}_{1,\mathbf{c}_1}(\varphi)$、$\mathbf{c}_1 \in \mathrm{Ch}_1$。
+\item \textbf{合成持ち上げの大きさ。}定理~\ref{sub:thm:glued} を $B = E_0$ で当てる（仮定 $\|\varphi\|_{\infty,\sigma}^2 \le e^{E_0}$ を、ここで使う）：
+\[
+  \bigl\|\mathrm{L}_{1,\mathbf{c}_1}(\varphi)\bigr\|_{\infty,\sigma}^2 \;\le\; \exp(E_0 + \beta),\qquad \beta = \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + E_0 .
+\]
+\item \textbf{$c_B$ の大きさ。}定義（定義~\ref{def:maps} (5)）を開いて計算する。$g_p > \mathrm{gain}_p - \mathrm{err}_p - 1$、$\mathrm{gain}_N = 0$、$\sum_p\mathrm{err}_p\log p \le E_0$、$\sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}\log p \le b$ から
 \[
   \log c_B \;=\; \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}(-g_p)\log p \;\le\; -\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + E_0 + b
 \]
-（\lean{log_invGainFactor_le}。数の計算で、保型形式は出てこない）。合わせて
+（\lean{log_invGainFactor_le}。数の計算で、保型形式は出てこない）。
+\item \textbf{合わせる。}1〜5 から
 \[
   \log\bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \;\le\; 2\log c_B + x^{99} + E_0 + \beta \;\le\; \mathrm{main} - m\cdot\mathrm{rem} + x^{99} + 4E_0 + 2b .
 \]
-$\beta$ の中の $2\sum_p\mathrm{gain}_p\log p$ と、$2\log c_B$ の中の $-2\sum_p\mathrm{gain}_p\log p$ が、打ち消す。
-\item \textbf{誤差。}$x^{99} + 4E_0 + 2b \le fa(\log b)^4 = \mathrm{loss}$（尺度の大小関係）。\qedhere
+$\beta$ の中の $2\sum_p\mathrm{gain}_p\log p$ と、$2\log c_B$ の中の $-2\sum_p\mathrm{gain}_p\log p$ が、打ち消す。最後に、$x^{99} + 4E_0 + 2b \le fa(\log b)^4 = \mathrm{loss}$（尺度の大小関係）。\qedhere
 \end{enumerate}
 \end{proof}
 
