@@ -1,9 +1,9 @@
 module
 
 public import New.Lattice.Colength
-public import New.UpperBound.ElementaryDivisors.AveragingMap
-public import New.UpperBound.ElementaryDivisors.DefectCount
-public import New.UpperBound.ElementaryDivisors.DeepForms
+public import New.ElementaryDivisors.AveragingMap
+public import New.ElementaryDivisors.DefectCount
+public import New.ElementaryDivisors.DeepForms
 
 /-!
 # Elementary divisors of the edge Hecke operator

@@ -4,8 +4,8 @@ public import Lib.General.LinearAlgebra.HermiteForm
 public import Lib.General.LinearAlgebra.HermiteAlgorithm
 public import Lib.General.LinearAlgebra.SmithAlgorithm
 public import Lib.LocalGL.Green.HallAlgebra
-public import New.UpperBound.ElementaryDivisors.InvariantAverage
-public import New.UpperBound.ElementaryDivisors.RootLemma
+public import New.ElementaryDivisors.InvariantAverage
+public import New.ElementaryDivisors.RootLemma
 
 /-!
 # Edges, halfway lattices and duality

@@ -1,5 +1,6 @@
 module
 
+public import Lib.General.Algebra.AdicCompletion
 public import Mathlib.NumberTheory.Harmonic.Bounds
 public import New.NumberTheory.Size.PrimeSumBounds
 
@@ -26,6 +27,10 @@ section
 
 variable (p : ℕ)
 
+/-- The natural number p satisfies p < x₁ and χ_K(p) ≠ 1; for prime p, this says that p is below
+x₁ and inert or ramified in the quadratic field of the character χ_K = `New.chiK`. -/
+abbrev IsSmallNonsplit : Prop := p < D.x₁ ∧ chiK P.d p ≠ 1
+
 /-- The divisibility asked of the chain of m lifts at p: gain(p) = m(∑_τ s_p(a, τ) + k F(p)). The
 sum runs over the a-places τ (`New.Data.aPlaces`, the infinite places of class 1 modulo q₀), s_p is
 `New.Data.localPrimeSum` p and F(p) is `New.Data.localPrimeSumTotal` p. -/
@@ -40,11 +45,109 @@ open scoped Classical in
 m. -/
 def loss : ℝ := D.f * D.logB ^ 2 * (D.a / p * (if D.IsPlusMinusOneModLifts p then D.m else 1))
 
+/-- The least natural number 𝔯 with m ≤ p^𝔯 (for p > 1). -/
+def ceilLogLifts : ℕ := p.clog D.m
+
+/-- The natural number ν_p = 𝔯f(n_m + 𝔯), with 𝔯 = `New.Data.ceilLogLifts` p and f the number of
+infinite places of E. Here n_j = k + j(t + 1) (`New.Data.n`) is the rank of the space X_j of stage
+j, and m is the number of lifts. -/
+def transferExponent : ℕ := D.ceilLogLifts p * D.f * (D.n D.m + D.ceilLogLifts p)
+
+/-- The natural number j_p = ⌈2mfa/p⌉, with f the number of infinite places of E. -/
+def collisionExponent : ℕ := ⌈(D.m * (2 * D.f * D.a / p) : ℝ)⌉₊
+
+/-- The order o₀ in (ℤ/q₀)^× of the class of the infinite place named by −p
+(`New.Data.placeOfInt`). The places form the group (ℤ/q₁)^×, where q₁ = q₀ · `New.towerDeg` s and
+s = `D.towerExp`, and `New.Parameters.placeClass` reduces modulo the divisor q₀ of q₁. For p prime
+to q₀, o₀ is the order of −p in (ℤ/q₀)^×. -/
+def o₀ : ℕ := orderOf (P.placeClass ⟨towerDeg D.towerExp, rfl⟩ (D.placeOfInt (-p)))
+
+/-- p is exceptional if χ_K(p) = −1, p is not ±1 modulo the number m of lifts, and the order
+o₀ = `New.Data.o₀` p is odd and at most 𝔯 = `New.Data.ceilLogLifts` p. Then, for e = o₀, the
+infinite place named by −p^e is an a-place. -/
+def IsExceptional : Prop :=
+  chiK P.d p = -1 ∧ ¬D.IsPlusMinusOneModLifts p ∧ Odd (D.o₀ p) ∧ D.o₀ p ≤ D.ceilLogLifts p
+
+/-- A collision outside ev: e lies in I_p = `New.positivePartnerExponents`, and both τ and its
+product with the place named by −p^e are a-places not in ev. -/
+def IsCollision (ev : Finset D.Φ) (τ : D.Φ) (e : ℕ) : Prop :=
+  e ∈ positivePartnerExponents P.d p ∧ τ ∈ D.aPlaces \ ev ∧
+    D.placeOfInt (-p ^ e) * τ ∈ D.aPlaces \ ev
+
+open scoped Classical in
+/-- The sum of a/p^e over all pairs (τ, e) that are collisions outside ev
+(`New.Data.IsCollision`). -/
+def collisionSum (ev : Finset D.Φ) : ℝ :=
+  ∑ τ : D.Φ, ∑' e : ℕ, if D.IsCollision p ev τ e then (D.a / p ^ e : ℝ) else 0
+
+end
+
+section
+
+variable {D} {p : ℕ} [q : Fact p.Prime]
+
+variable (D) in
+/-- The loss `D.loss p` is at least `f * logB ^ 2 * (a / p)`: for `p ≡ ±1` modulo `m` it carries
+the additional factor `m ≥ 1`. -/
+lemma le_loss (p : ℕ) : D.f * D.logB ^ 2 * (D.a / p) ≤ D.loss p := by
+  unfold loss
+  bound [D.ten_thousand_le_m]
+
+variable (D) in
+/-- For odd `e` and an `a`-place `τ`, the place `D.placeOfInt (-p ^ e) * τ` is an `a`-place if and
+only if `D.o₀ p` divides `e`. -/
+lemma placeOfInt_mul_mem_aPlaces_iff {p e : ℕ} (he : Odd e) (τ : D.Φ) (hτ : τ ∈ D.aPlaces) :
+    D.placeOfInt (-p ^ e) * τ ∈ D.aPlaces ↔ D.o₀ p ∣ e := by
+  simp_all [← he.neg_pow, ← Parameters.placeOfInt_pow, o₀, aPlaces, orderOf_dvd_iff_pow_eq_one]
+
+/-- Let `p` be a prime and `S` a set of infinite places of `E` (`D.Φ` is the type of these places,
+`f` their number). If every collision has `e ≥ o`, then `collisionSum p S`, the sum of `a / p ^ e`
+over the collisions, is at most `2 f a / p ^ o`; here `a = D.a` is the length of a long row. -/
+lemma collisionSum_le {S : Finset D.Φ} {o : ℕ}
+    (h_le : ∀ {τ : D.Φ} {e : ℕ}, D.IsCollision p S τ e → o ≤ e) :
+    D.collisionSum p S ≤ 2 * D.f * D.a / p ^ o := by
+  classical
+  -- At each of the `f` places the series starts at `e = o`, and as `p ≥ 2` its terms are at most
+  -- those of the geometric series with first term `a / p ^ o` and ratio `1 / 2`.
+  have h_place (τ : D.Φ) :
+      ∑' e : ℕ, ite (D.IsCollision p S τ e) (D.a / p ^ e : ℝ) 0 ≤ D.a / p ^ o * 2 := by
+    set t : ℕ → ℝ := fun e ↦ ite (D.IsCollision p S τ e) (D.a / p ^ e : ℝ) 0
+    have h_support : Function.support t ⊆ Set.range (o + ·) :=
+      fun e he ↦ le.dest (by grind)
+    have h_bound (e : ℕ) : ‖t (o + e)‖ ≤ D.a / p ^ o * 2 / 2 / 2 ^ e :=
+      calc ‖t (o + e)‖ ≤ (D.a / p ^ o / p ^ e : ℝ) := by
+            unfold t
+            split <;> simp [pow_add, ← div_div]; positivity
+        _ ≤ D.a / p ^ o / 2 ^ e := by gcongr; exact mod_cast q.1.two_le
+        _ = _ := by ring
+    grw [← (add_right_injective o).tsum_eq h_support, le_norm_self (tsum _)]
+    exact tsum_of_norm_bounded (hasSum_geometric_two' _) h_bound
+  grw [collisionSum, h_place]
+  simp [field]
+
 end
 
 /-- The set of primes `p < x₁` with Legendre symbol `(p / d) ≠ 1`, that is the primes below `x₁`
 that do not split in `K = ℚ(√-d)`. -/
 abbrev smallNonsplitPrimes : Finset ℕ := {p ∈ range ⌈D.x₁⌉₊ | Nat.Prime p ∧ chiK P.d p ≠ 1}
+
+section
+
+variable {D} {p : ℕ} [hp : Fact p.Prime]
+
+/-- A prime `p` lies in `D.smallNonsplitPrimes` if and only if `p < x₁` and `χ_K(p) ≠ 1`. -/
+lemma mem_smallNonsplitPrimes_iff_isSmallNonsplit :
+    p ∈ D.smallNonsplitPrimes ↔ D.IsSmallNonsplit p := by
+  simp [Nat.lt_ceil, hp.1]
+
+/-- A prime `p` outside `D.smallNonsplitPrimes` splits in `K`, that is `χ_K(p) = 1`, or is at least
+`x₁`. -/
+lemma chiK_eq_one_or_le_of_notMem_smallNonsplitPrimes (h_notMem : p ∉ D.smallNonsplitPrimes) :
+    chiK P.d p = 1 ∨ D.x₁ ≤ p := by
+  rwa [mem_smallNonsplitPrimes_iff_isSmallNonsplit, not_and_or, not_lt, not_ne_iff, or_comm]
+    at h_notMem
+
+end
 
 /-- For a natural number `p ≥ x₁` and `y ≤ a` the local term `D.localPrimeSum p y σ` vanishes,
 since every weight is at least `a / x₁`. -/
@@ -255,6 +358,23 @@ lemma log_invGainFactor_le :
         simp only [h_gain, add_mul, neg_mul, one_mul, sum_add_distrib, sum_neg_distrib]
     _ ≤ -∑ l ∈ D.smallNonsplitPrimes, D.gain l * log l + D.errorUnit + D.b := by
         grw [sum_divisibilityError_mul_log_le, sum_log_smallNonsplitPrimes_union_le]
+
+/-- For a prime `l`, the absolute value in `ℂ_l` of `c_B = D.invGainFactor` is that of
+`l ^ (-g_l)`. -/
+lemma norm_invGainFactor (l : ℕ) [hl : Fact l.Prime] :
+    ‖(D.invGainFactor : ℂ_[l])‖ = ‖(l : ℂ_[l])‖ ^ (-D.gainExponent l) := by
+  push_cast [invGainFactor]
+  rw [norm_prod, prod_eq_single l, norm_zpow]
+  · intro p hp hpl
+    have h_coprime : l.Coprime p :=
+      (Nat.coprime_primes hl.out (D.prime_of_mem_smallNonsplitPrimes_union hp)).2 hpl.symm
+    rw [norm_zpow, h_coprime.norm_natCast_eq_one, one_zpow]
+  · -- If `l` is not in the product, then `g_l = 0`.
+    rw [notMem_union, notMem_singleton]
+    rintro ⟨h_notMem, hN⟩
+    have h_cases : chiK P.d l = 1 ∨ D.x₁ ≤ l :=
+      chiK_eq_one_or_le_of_notMem_smallNonsplitPrimes h_notMem
+    simp [gainExponent, D.gain_eq_zero h_cases, D.divisibilityError_eq_zero hN h_cases]
 
 end New.Data
 

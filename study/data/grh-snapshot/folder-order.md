@@ -45,10 +45,10 @@
 
 ## New
 
-- フォルダ 18、ファイル 410
-- 並び（土台 → 上）：`Setting` < `NumberTheory` < `YoungDiagram` < `AutomorphicForm` < `ThetaFunction` < `Lattice` < `ThetaLift` < `PoincareMap` < `JetEstimates` < `Exchange` < `GoodTwists` < `UpperBound` < `Criterion` < `LowerBound` < `Spanning` < `MainInequality` < `Main` < `OneSidedBound`
-- フォルダの間の宣言の辺の重み 142675、うち逆向き 39（0.0%）
-- 逆向きの辺を持つファイル：2 / 410
+- フォルダ 19、ファイル 414
+- 並び（土台 → 上）：`Setting` < `NumberTheory` < `YoungDiagram` < `AutomorphicForm` < `ThetaFunction` < `Lattice` < `ThetaLift` < `PoincareMap` < `JetEstimates` < `Exchange` < `ElementaryDivisors` < `GoodTwists` < `UpperBound` < `Criterion` < `LowerBound` < `Spanning` < `MainInequality` < `Main` < `OneSidedBound`
+- フォルダの間の宣言の辺の重み 143733、うち逆向き 39（0.0%）
+- 逆向きの辺を持つファイル：2 / 414
 
 逆向きの辺の多いフォルダの組（使う側 → 使われる側。並びでは使われる側が上）：
 

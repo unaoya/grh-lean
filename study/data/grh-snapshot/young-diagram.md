@@ -64,23 +64,23 @@
 | `restrictToY` | ThetaLift.ColumnLiftData:610 | The restriction of algebraic forms from X_m to Y_m: restrict to points diag(h,1), apply the branching matrix, and multiply by ∏_τ τ(π̄)^{−n_τ}, τ read as its embedding in the CM type. |
 | `restrictToYOfEq` | ThetaLift.ColumnLiftData:803 | The restriction map `restrictToY` on forms on `X_l`, for a number `l` equal to `m`. |
 | `restrictedChain` | ThetaLift.ColumnLiftData:724 | The combination `Ψ` of the chains of `m` lifts whose data are translates of the integral vacuum, followed by the restriction to `Y_m`. |
-| `sumDegreeOf` | UpperBound.Divisibility.ColengthAtLevel:92 | The degree in the variable `a`, summed over all pairs of a class and a basis vector of the values of source forms. |
-| `Columns.columnIntegralSchur` | UpperBound.Divisibility.HeckeEdges:774 | The integral Schur matrix on the chosen places is the untwisted Weyl representation of their integral matrices. |
-| `Columns.columnWeylEquiv` | UpperBound.Divisibility.HeckeEdges:720 | Split the Weyl indices into monomials at the places numbered by `t` and Weyl indices at the remaining places. |
-| `Columns.schurMonomialEquiv` | UpperBound.Divisibility.HeckeEdges:702 | The one-row weight at `τ` identifies its Weyl indices with degree-`b` monomials in the numbering `q`. |
-| `Columns.sourceFormOfValues` | UpperBound.Divisibility.HeckeEdges:831 | The source form with given values in `embValRing`, the `p`-integral complex numbers, at the representatives `ρ x` of the classes. |
+| `Columns.columnIntegralSchur` | UpperBound.Divisibility.ExceptionalPrimes.HeckeEdges:150 | The integral Schur matrix on the chosen places is the untwisted Weyl representation of their integral matrices. |
+| `Columns.columnWeylEquiv` | UpperBound.Divisibility.ExceptionalPrimes.HeckeEdges:96 | Split the Weyl indices into monomials at the places numbered by `t` and Weyl indices at the remaining places. |
+| `Columns.schurMonomialEquiv` | UpperBound.Divisibility.ExceptionalPrimes.HeckeEdges:78 | The one-row weight at `τ` identifies its Weyl indices with degree-`b` monomials in the numbering `q`. |
+| `Columns.sourceFormOfValues` | UpperBound.Divisibility.ExceptionalPrimes.HeckeEdges:207 | The source form with given values in `embValRing`, the `p`-integral complex numbers, at the representatives `ρ x` of the classes. |
+| `IsMarked.scaledHeckeOperator` | UpperBound.Divisibility.ExceptionalPrimes.MarkedPrimes:48 | The operator `p ^ A_𝔩 • T_{𝔩,𝔯}` on `D.SourceForm`, as an endomorphism over `embValRing`; here `T_{𝔩,𝔯}` is the Hecke operator at the marked prime `𝔩` of index `𝔯 = D.ceilLogLifts p`, which preserves `D.SourceForm`. |
+| `liftTargetRep` | UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes:862 | The action `b ↦ ω (1, b)` of the finite unitary group of `X_{j+1}` on the data of the lift from `X_j` to `X_{j+1}`. |
 | `divisibilityBound` | UpperBound.Divisibility.JetExponent:56 | The divisibility bound at `p` of stage `j`, for a set `ev` of places. |
 | `lowBoxes` | UpperBound.Divisibility.JetExponent:51 | The number of boxes in the columns counted by `New.Data.lowColumns` j τ: the sum of h·`columnCount τ h` over h < n_{j+1}, h ≠ 1. |
 | `lowColumns` | UpperBound.Divisibility.JetExponent:46 | The number of columns at τ of height below n_{j+1} and different from 1: the sum of `columnCount τ h` over h < n_{j+1}, h ≠ 1. |
-| `localSourceExponent` | UpperBound.Divisibility.LocalDivisibility:407 | Exponent in the local source module bound. |
-| `localSourceModule` | UpperBound.Divisibility.LocalDivisibility:414 | The local source module, using the full mark at exceptional primes and the Up operator at the level. |
-| `IsMarked.scaledHeckeOperator` | UpperBound.Divisibility.MarkedPrimes:522 | The operator `p ^ A_𝔩 • T_{𝔩,𝔯}` on `D.SourceForm`, as an endomorphism over `embValRing`; here `T_{𝔩,𝔯}` is the Hecke operator at the marked prime `𝔩` of index `𝔯 = D.ceilLogLifts p`, which preserves `D.SourceForm`. |
-| `localRamifiedSourceModule` | UpperBound.Divisibility.RamifiedSources:75 | Integral ramified forms in the local source module. |
-| `UpIntegralForm` | UpperBound.Divisibility.SetupAtLevel:338 | The module `𝒜'` of the forms `φ` on `X_0` such that `Up ^ (ϱ + 1) φ` is a source form with values integral for `L_0`, over the ring `embValRing` of complex numbers that `ιₚ` sends to `N`-adic integers. |
-| `formRepAtN` | UpperBound.Divisibility.SetupAtLevel:97 | Forms on `X_j` as a representation of `GL` at `Σ_N`, in a basis of `L_j`. |
-| `liftAtN` | UpperBound.Divisibility.ValuationAtLevel:317 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
-| `schrodingerOpAtN` | UpperBound.Divisibility.ValuationAtLevel:306 | Put a function `Ψ` of matrices at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, on a finite datum. |
-| `liftTargetRep` | UpperBound.Divisibility.ValuationAtNonSplitPrimes:895 | The action `b ↦ ω (1, b)` of the finite unitary group of `X_{j+1}` on the data of the lift from `X_j` to `X_{j+1}`. |
+| `sumDegreeOf` | UpperBound.Divisibility.LevelPrime.ColengthAtLevel:57 | The degree in the variable `a`, summed over all pairs of a class and a basis vector of the values of source forms. |
+| `UpIntegralForm` | UpperBound.Divisibility.LevelPrime.SetupAtLevel:299 | The module `𝒜'` of the forms `φ` on `X_0` such that `Up ^ (ϱ + 1) φ` is a source form with values integral for `L_0`, over the ring `embValRing` of complex numbers that `ιₚ` sends to `N`-adic integers. |
+| `formRepAtN` | UpperBound.Divisibility.LevelPrime.SetupAtLevel:58 | Forms on `X_j` as a representation of `GL` at `Σ_N`, in a basis of `L_j`. |
+| `liftAtN` | UpperBound.Divisibility.LevelPrime.ValuationAtLevel:250 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
+| `schrodingerOpAtN` | UpperBound.Divisibility.LevelPrime.ValuationAtLevel:239 | Put a function `Ψ` of matrices at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, on a finite datum. |
+| `localSourceExponent` | UpperBound.Divisibility.LocalDivisibility:349 | Exponent in the local source module bound. |
+| `localSourceModule` | UpperBound.Divisibility.LocalDivisibility:356 | The local source module, using the full mark at exceptional primes and the Up operator at the level. |
+| `localRamifiedSourceModule` | UpperBound.Divisibility.RamifiedSources:33 | Integral ramified forms in the local source module. |
 | `normalizedPoincare` | UpperBound.NormalizedPoincare:41 | The map `φ ↦ c_B y`, with `y = #Ḡ · e₀ s c_ss⁻¹ 𝒫 φ`. |
 | `projectedPoincare` | UpperBound.NormalizedPoincare:35 | The map `φ ↦ y = #Ḡ · e₀ s z`, with `z = c_ss⁻¹ 𝒫 φ`, from the source to the target. |
 | `scaledInclusion` | UpperBound.NormalizedPoincare:30 | The inclusion of the ramified source forms, times the number `c_ss⁻¹` of the seesaw identity. |
@@ -99,9 +99,9 @@
 
 | フォルダ（New） | 図形に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
-| `UpperBound.Divisibility` | 101 | 298 | 34% |
+| `UpperBound.Divisibility` | 101 | 158 | 64% |
 | `PoincareMap.PoincareSeries` | 56 | 226 | 25% |
-| `UpperBound.Seesaw` | 33 | 477 | 7% |
+| `UpperBound.Seesaw` | 33 | 156 | 21% |
 | `ThetaLift.ColumnLiftData` | 28 | 67 | 42% |
 | `AutomorphicForm.RamifiedSourceForms` | 22 | 48 | 46% |
 | `YoungDiagram.Weights` | 18 | 61 | 30% |
@@ -149,26 +149,26 @@
 
 | フォルダ | 数 |
 |---|---:|
-| `UpperBound.ElementaryDivisors` | 137 |
 | `LowerBound.ComparisonOperator` | 98 |
-| `UpperBound.Divisibility` | 68 |
+| `UpperBound.Divisibility` | 66 |
 | `LowerBound.AuxiliaryForms` | 56 |
 | `GoodTwists.FirstOrder` | 51 |
 | `PoincareMap.PoincareSeries` | 47 |
 | `ThetaLift.HeckeValues` | 35 |
+| `ElementaryDivisors.InvariantAverage` | 34 |
 | `UpperBound.Seesaw` | 34 |
 | `ThetaLift.Norms` | 30 |
 | `GoodTwists.GaloisRepresentations` | 29 |
+| `ElementaryDivisors.Edges` | 27 |
 | `AutomorphicForm.RamifiedSourceForms` | 25 |
 | `ThetaLift.AuxiliaryPair` | 21 |
+| `ElementaryDivisors.ElementaryDivisorTheorem` | 17 |
 | `ThetaLift.ColumnLiftData` | 16 |
 | `LowerBound.ComparisonHeights` | 15 |
 | `JetEstimates.Kernels` | 15 |
+| `ElementaryDivisors.DefectCount` | 15 |
 | `ThetaLift.Descent` | 14 |
 | `JetEstimates.Divisibility` | 14 |
-| `ThetaLift.LiftChains` | 13 |
-| `LowerBound.FalseLifts` | 11 |
-| `LowerBound.HeckeValues` | 9 |
 
 よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（1750）、`SchurOrthogonality`（191）、`SchurMatrix`（125）、`GramMatrix`（122）、`WeylKernel`（48）、`WeightRepresentation`（47）、`SchurNorm`（19）、`TensorModel`（17）、`Polarisation`（4）
 

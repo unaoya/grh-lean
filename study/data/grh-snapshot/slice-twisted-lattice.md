@@ -51,5 +51,5 @@
 |---|---:|---:|
 | `star_inequality` | 27512 | 11012 |
 | `Data.integral_forms_long` | 24970 | 8790 |
-| `Data.span_short_integralRamified_eq_top` | 9616 | 2786 |
+| `Data.span_short_integralRamified_eq_top` | 9618 | 2788 |
 

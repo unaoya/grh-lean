@@ -4,7 +4,7 @@
 #   例： study/tools/snapshot_make.sh grh-par-merge 7f10136 snap-20261129-2 snap-20261129-1 85a140c
 # すること：grh-export/ を、写す元の指定のコミットの写し（.lake つき）に置き換える → lake build →
 # 公理の検査 → 宣言の表（study/private/snapshots/decls-<印>.tsv）→ 起点の表との差分
-# （grh-export/snapshots/<印>/ と grh-edit/snapshots/<印>/）→ タグ（写す元、grh-export、grh-edit）。
+# （grh-export/snapshots/<印>/）→ タグ（写す元、grh-export）。
 # 検査に落ちたら、タグを付けずに止まる。SNAPSHOTS.md は、出てきた summary.txt を見て人（監視）が書く。
 # study/private/par/remote.conf があれば、ビルドと Lean の道具は借りた機械で回す（par_remote.sh）。手元では
 # ビルドしないので、grh-export/ の .lake/build は消しておく（古い成果物を読まないように）。手元の成果物が
@@ -50,11 +50,9 @@ python3 -I study/tools/snapshot_diff.py $SNAP/decls-$BASETAG.tsv $SNAP/decls-$TA
 grep -q '違う、または無い' $SNAP/$TAG/summary.txt && { echo "主定理の型が違う"; exit 4; }
 grep -q 'Statements の宣言 5 個のうち、型か値が変わったもの: 0 ' $SNAP/$TAG/summary.txt || { echo "Statements が変わった"; exit 4; }
 echo "残りの存在定理: $(wc -l < $SNAP/exists-$TAG.tsv)" | tee -a $SNAP/$TAG/summary.txt
-rm -rf grh-export.new/snapshots grh-edit/snapshots; mkdir -p grh-export.new/snapshots grh-edit/snapshots
-cp -R $SNAP/$TAG grh-export.new/snapshots/; cp -R $SNAP/$TAG grh-edit/snapshots/
+rm -rf grh-export.new/snapshots; mkdir -p grh-export.new/snapshots
+cp -R $SNAP/$TAG grh-export.new/snapshots/
 [[ -n $TABLES ]] && cp -R $TABLES grh-export.new/snapshots/$TAG/tables
 git -C $SRC tag -f $TAG $COMMIT; git -C grh-export.new tag -f $TAG $COMMIT
-git -C grh-edit fetch -q $ROOT/$SRC $COMMIT 2>/dev/null || git -C grh-edit fetch -q $ROOT/$SRC
-git -C grh-edit tag -f $TAG $COMMIT
 rm -rf grh-export && mv grh-export.new grh-export
 echo "印 $TAG を $COMMIT に付けた。grh-export/ を置き換えた。"

@@ -18,8 +18,8 @@
 | 枝の頂点 | 役割 | 頂点 | 中の辺 | New へ（辺／相手） | Lib へ（辺／相手） | 深さ | 主な概念 | 主な Lib のフォルダ（辺） |
 |---|---|---:|---:|---:|---:|---:|---|---|
 | `New.Data.integral_forms_long` | C：整な形式は長い | 4403 | 25440 | 25300／601 | 68155／3361 | 66 |  | Adelic 17125、General 15470、PadicHodge 11269、ClassField 10225 |
-| `New.Data.indexLe_normalizedPoincare` | A：短い形式（指数） | 1064 | 5503 | 5139／388 | 4764／511 | 62 |  | General 1889、Adelic 1592、Weil 544、GLn 474 |
-| `New.Data.seesaw_identity` | シーソー恒等式 | 493 | 1997 | 3663／211 | 7916／732 | 55 |  | Adelic 2970、Weil 2863、General 1955、GLn 55 |
+| `New.Data.indexLe_normalizedPoincare` | A：短い形式（指数） | 1062 | 5467 | 5168／390 | 4762／511 | 62 |  | General 1887、Adelic 1592、Weil 544、GLn 474 |
+| `New.Data.seesaw_identity` | シーソー恒等式 | 493 | 1992 | 3663／211 | 7916／732 | 55 |  | Adelic 2970、Weil 2863、General 1955、GLn 55 |
 | `New.Data.exists_le_finrank_iSup_map_goodPoincare` |  | 446 | 1176 | 3317／466 | 7176／477 | 54 |  | General 4235、Adelic 2062、DiscreteSeries 429、SiegelWeil 389 |
 | `New.Filling.enorm_amplitudeSum_mul_le` |  | 368 | 1142 | 1533／238 | 5065／310 | 40 |  | General 3877、DiscreteSeries 1020、Adelic 168 |
 | `New.Filling.sum_termSize_mul_le` |  | 197 | 424 | 1320／192 | 2557／195 | 40 |  | General 1968、Adelic 551、DiscreteSeries 36、SiegelWeil 2 |
@@ -33,7 +33,7 @@
 | `New.Filling.sqrt_secondMoment_compl_besselS_le` |  | 48 | 56 | 546／162 | 696／87 | 43 |  | General 611、Adelic 57、DiscreteSeries 28 |
 | `New.Floors.Gauge.lintegral_le_of_shells` |  | 47 | 86 | 408／112 | 876／111 | 23 |  | General 725、DiscreteSeries 150、Base 1 |
 | `New.Data.isNearIsometry_e₀_comp_scaledPoincare` |  | 43 | 61 | 658／209 | 687／148 | 51 |  | General 424、Adelic 188、LocalGL 25、DiscreteSeries 20 |
-| `New.Data.span_short_integralRamified_eq_top` | A：短い形式（張る） | 41 | 58 | 1077／251 | 249／104 | 61 |  | Adelic 106、General 72、GLn 46、Weil 24 |
+| `New.Data.span_short_integralRamified_eq_top` | A：短い形式（張る） | 41 | 58 | 1079／252 | 249／104 | 61 |  | Adelic 106、General 72、GLn 46、Weil 24 |
 | `New.Filling.lintegral_classCutoff_eq_unipotentCovolume` |  | 38 | 103 | 244／48 | 686／105 | 30 |  | General 553、DiscreteSeries 50、Adelic 50、Shimura 31 |
 | `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` |  | 36 | 72 | 297／59 | 390／114 | 40 |  | Weil 148、General 111、Adelic 82、CM 45 |
 | `New.Data.besselAveragePoint_spec` |  | 32 | 45 | 299／131 | 573／129 | 37 |  | General 366、DiscreteSeries 154、Weil 25、Adelic 21 |
@@ -143,7 +143,7 @@
 
 ## 3. 共有の部分
 
-どの枝にも支配されない New の宣言 2709（小さい枝を含む）。二つ以上の枝から使われる。どの枝の組から届くかで分ける。
+どの枝にも支配されない New の宣言 2711（小さい枝を含む）。二つ以上の枝から使われる。どの枝の組から届くかで分ける。
 
 | 届く枝の組 | 宣言 | 主な概念 | 主な Lib のフォルダ |
 |---|---:|---|---|
@@ -181,9 +181,9 @@
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・・・・・・・A：短い形式（張る）・・・・・・・・ | 34 |  | General 36、ClassField 21 |
 | C：整な形式は長い・A：短い形式（指数）・・・・・・A：短い形式（張る）・ | 30 |  | General 113、GLn 59、DiscreteSeries 37 |
 | C：整な形式は長い・A：短い形式（指数）・・・・・A：短い形式（張る） | 29 |  | General 273、Adelic 116、DiscreteSeries 56 |
+| A：短い形式（指数）・A：短い形式（張る） | 29 |  | Adelic 44、General 25、Weil 13 |
 | C：整な形式は長い・・・・・・・・ | 28 |  | General 272、Adelic 28、DiscreteSeries 1 |
 | C：整な形式は長い・・・・・・・・ | 27 |  | General 312、Adelic 5 |
-| A：短い形式（指数）・A：短い形式（張る） | 27 |  | Adelic 44、General 24、Weil 13 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・・・・・A：短い形式（張る）・・・・・・ | 25 |  | General 65、Adelic 25、ClassField 16 |
 | A：短い形式（指数）・シーソー恒等式・・A：短い形式（張る） | 24 |  | Adelic 114、General 49、Weil 9 |
 | C：整な形式は長い・・・ | 24 |  | General 379、Adelic 158、SiegelWeil 54 |
@@ -336,7 +336,7 @@
 | 枝 | 共有の部分への辺 | 他の枝の頂点への辺 |
 |---|---:|---:|
 | C：整な形式は長い | 25290 | 10 |
-| A：短い形式（指数） | 5135 | 4 |
+| A：短い形式（指数） | 5164 | 4 |
 | シーソー恒等式 | 3663 | 0 |
 |  | 3307 | 10 |
 |  | 1531 | 2 |
@@ -351,7 +351,7 @@
 |  | 544 | 2 |
 |  | 408 | 0 |
 |  | 655 | 3 |
-| A：短い形式（張る） | 1076 | 1 |
+| A：短い形式（張る） | 1078 | 1 |
 |  | 244 | 0 |
 |  | 296 | 1 |
 |  | 298 | 1 |
@@ -461,11 +461,11 @@
 
 頂点の直下のうち、支配する宣言が 10 未満のもの：210 個（計 248 宣言）。
 
-### A：短い形式（指数）：`New.Data.indexLe_normalizedPoincare`（1064）
+### A：短い形式（指数）：`New.Data.indexLe_normalizedPoincare`（1062）
 
 | 段 | 宣言 | 支配 | モジュール | 主張（docstring の先頭） |
 |---:|---|---:|---|---|
-| 1 | `New.Data.indexLe_of_mem_image_normalizedPoincare` | 1059 | UpperBound.TheoremAIndex | Fix `s` in the finite group `D.chosenGL`. A finite family `y` of target forms `s 𝔭 φ = D.normalizedPoincare s φ`, with each `φ` a ramified source form integral at every `ι`, has logarithmic index at most `δ = dim src · 2… |
+| 1 | `New.Data.indexLe_of_mem_image_normalizedPoincare` | 1057 | UpperBound.TheoremAIndex | Fix `s` in the finite group `D.chosenGL`. A finite family `y` of target forms `s 𝔭 φ = D.normalizedPoincare s φ`, with each `φ` a ramified source form integral at every `ι`, has logarithmic index at most `δ = dim src · 2… |
 | 2 | `New.Data.localRamifiedSourceModule_spec` | 980 | UpperBound.Divisibility.RamifiedSources | Fix a prime `l` and an `l`-adic place of `ℂ`, with valuation ring `𝒪 = embValRing`. Let `gain_l = D.gain l` be the divisibility asked of the chain of lifts at `l`, and `err_l = D.divisibilityError l` the error allowed in… |
 
 頂点の直下のうち、支配する宣言が 10 未満のもの：1 個（計 4 宣言）。

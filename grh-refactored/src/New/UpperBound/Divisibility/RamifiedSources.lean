@@ -1,56 +1,14 @@
 module
 
 public import New.AutomorphicForm.RamifiedSourceForms.Integrality
-public import New.Lattice.TwistedLattice
 public import New.UpperBound.Divisibility.LocalDivisibility
-public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
-public import New.NumberTheory.Size.LocalPrimeSums
-public import New.AutomorphicForm.ShortForms
-public import New.AutomorphicForm.Levels.SourceLevelMembership
 public import New.AutomorphicForm.RamifiedSourceForms.RamificationProjection
 public import New.NumberTheory.Size.PrimeLossBounds
-public import Lib.CM.FormalGroup.PrimeNotation
-public import Lib.GLn.Dual
-public import New.YoungDiagram.RegularParameters.CompatibleDiagramBoxes
-public import New.JetEstimates.Kernels.GaloisJetBounds
-public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
-public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import Lib.Weil.DualPair.GaloisLaw
-public import New.ThetaFunction.Vacuum.ShortVectors
-public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
-public import New.Lattice.GradedLattices
-public import New.ThetaLift.AdmissibleTranslateCombinations
-public import Lib.Weil.Periods.Grading
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
-public import Lib.Adelic.Unitary.NegativeSignCounts
-public import Lib.ClassField.HeckeCharacter.AlgebraicValues
-public import Lib.General.LinearAlgebra.TensorChains
-public import Lib.Weil.DualPair.WeilAction
-public import New.ThetaFunction.Vacuum.IntegralVacuum
 public import New.YoungDiagram.LiftIndicesAndLabels
-public import New.ThetaLift.LiftLawsModuloN
-public import New.NumberTheory.Fields.SplitLevel.Residues
-public import New.YoungDiagram.LiftRanks
-public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.SourceForms
-public import New.AutomorphicForm.RamifiedSourceForms.ScalarFinAtPlace
 public import New.ThetaLift.ColumnLiftData
-public import Lib.ClassField.Avatar.HeckeBaseChange
-public import Lib.ClassField.HeckeCharacter.TameModulus
-public import Lib.GLn.Branching.IntegralMap
-public import Lib.Weil.DualPair.LevelModulus
-public import New.AutomorphicForm.Levels.ChosenLevel
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
-public import New.Setting.ResidueCharacterOrder
-public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
-public import New.ThetaLift.LiftChains
-public import Lib.General.LinearAlgebra.BlockEmbeddings
-public import Lib.Shimura.HeckeTower.HeckeData
-public import New.Setting.ScaleAndTowerBounds
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
-public import Lib.LocalGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
 public import New.YoungDiagram.Weights
 
 /-!
@@ -111,23 +69,6 @@ lemma localRamifiedSourceModule_spec (l : ℕ) [Fact l.Prime] [PadicPlace l] :
   exact h_gauge ϑ Ψ hΨ hQ φ hφ_S h_ram
 
 /-! ### The map from source forms to target forms -/
-
-/-- For a prime `l`, the absolute value in `ℂ_l` of `c_B = D.invGainFactor` is that of
-`l ^ (-g_l)`. -/
-lemma norm_invGainFactor (l : ℕ) [hl : Fact l.Prime] :
-    ‖(D.invGainFactor : ℂ_[l])‖ = ‖(l : ℂ_[l])‖ ^ (-D.gainExponent l) := by
-  push_cast [invGainFactor]
-  rw [norm_prod, prod_eq_single l, norm_zpow]
-  · intro p hp hpl
-    have h_coprime : l.Coprime p :=
-      (Nat.coprime_primes hl.out (D.prime_of_mem_smallNonsplitPrimes_union hp)).2 hpl.symm
-    rw [norm_zpow, h_coprime.norm_natCast_eq_one, one_zpow]
-  · -- If `l` is not in the product, then `g_l = 0`.
-    rw [notMem_union, notMem_singleton]
-    rintro ⟨h_notMem, hN⟩
-    have h_cases : chiK P.d l = 1 ∨ D.x₁ ≤ l :=
-      chiK_eq_one_or_le_of_notMem_smallNonsplitPrimes h_notMem
-    simp [gainExponent, D.gain_eq_zero h_cases, D.divisibilityError_eq_zero hN h_cases]
 
 /-- The ramified source forms `D.RamifiedSourceForm` have at least half the dimension over `ℂ` of
 all source forms `D.SourceForm`: `finrank ℂ D.SourceForm ≤ 2 * finrank ℂ D.RamifiedSourceForm`. -/

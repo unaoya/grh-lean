@@ -1,9 +1,8 @@
 module
 
+public import New.NumberTheory.Fields.LevelPrimePlaces
 public import New.ThetaLift.TranslationSupport
-public import New.Setting.CyclotomicPlaceOrder
-public import New.UpperBound.Divisibility.MarkedPrimes
-public import New.UpperBound.Divisibility.JetExponent
+public import New.NumberTheory.Fields.MarkedPlaces
 public import New.JetEstimates.Kernels.ThetaLiftGauge
 public import New.ThetaLift.ColumnLiftData
 
@@ -63,15 +62,6 @@ section StandardData
 open Finset Parameters Space
 
 variable {P : Parameters} (D : Data P) {p : ℕ} [Fact p.Prime]
-
-/-- A place of E above a prime p ≠ N does not lie above N, and its conjugate does not divide π. -/
-lemma natCast_notMem_and_star_notMem_piNPlaces_of_ne (hp : p ≠ D.N) {w : FinPlace D.E}
-    (hw : ↑p ∈ w.asIdeal) :
-    ↑D.N ∉ w.asIdeal ∧ star w ∉ D.piNPlaces := by
-  -- A place of `piNPlaces` contains `N`, and `N` is fixed by conjugation.
-  suffices hN : ↑D.N ∉ w.asIdeal from
-    ⟨hN, fun h ↦ hN (by simpa using D.isSplitLevel_piNPlaces.natCast_level_mem _ h)⟩
-  simp [w.natCast_mem_iff_dvd hw, Nat.prime_dvd_prime_iff_eq, Fact.out, hp]
 
 variable {D} {ϑ : D.Twist} {Ψ : D.Translations →₀ ℂ}
 

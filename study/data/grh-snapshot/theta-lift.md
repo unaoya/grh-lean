@@ -37,19 +37,19 @@
 | `kernelProduct` | ThetaLift.LiftChains:181 | The product of the first `m` kernels, applied to the value of `φ` at `g 0`. |
 | `tensorChainEvaluation` | ThetaLift.LiftChains:149 | Fix `φ` and `g`. |
 | `twoKernelAction` | ThetaLift.LiftChains:142 | For a_j in `Gf E (n j)`, the operator ω(a_{2i}, a_{2i+1}) ⊗ ω(a_{2i+1}, a_{2i+2}) on the space S_{2i} ⊗ S_{2i+1}. |
-| `liftAtN` | UpperBound.Divisibility.ValuationAtLevel:317 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
+| `liftAtN` | UpperBound.Divisibility.LevelPrime.ValuationAtLevel:250 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
 
 ### 2. 中心に依存する New の宣言（推移的）：240（New 全体 11429 の 2%）
 
 | フォルダ（New） | 中心に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
-| `UpperBound.Divisibility` | 39 | 298 | 13% |
+| `UpperBound.Divisibility` | 39 | 158 | 25% |
 | `ThetaLift.HeckeValues` | 25 | 93 | 27% |
 | `LowerBound.AuxiliaryForms` | 23 | 354 | 6% |
 | `ThetaLift.ColumnLiftData` | 15 | 67 | 22% |
 | `LowerBound.HeckeValues` | 14 | 40 | 35% |
 | `ThetaLift.LiftChains` | 14 | 18 | 78% |
-| `UpperBound.Seesaw` | 13 | 477 | 3% |
+| `UpperBound.Seesaw` | 13 | 156 | 8% |
 | `JetEstimates.AlgebraicPartIntegrality` | 10 | 18 | 56% |
 | `ThetaLift.PairLifts` | 10 | 16 | 62% |
 | `GoodTwists.Statement` | 9 | 18 | 50% |

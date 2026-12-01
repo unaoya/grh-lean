@@ -22,16 +22,16 @@ jet の評価の頂点：⓪ `hasNormalForm_atRoot`（準備：正規形（フ�
 | 宣言 | 場所 | 種類 | 行数 | 届く評価 | ほかの材料（New の定理、直接） | 使う根 |
 |---|---:|---:|---:|---:|---:|---:|
 | `norm_schurJet_jetSeries_le_of_charges` | New.JetEstimates.Vacuum.Divisibility:243 | thm | 45 | ⓪ | 4 | indexLe_normalizedPoincare |
-| `IsChainDatum.gaugeLe_compositeLift_of_isFullMark` | New.UpperBound.Divisibility.LocalDivisibility:378 | thm | 25 | ⓪③③′ | 8 | indexLe_normalizedPoincare |
-| `IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul` | New.UpperBound.Divisibility.LocalDivisibility:224 | thm | 25 | ⓪③③′ | 5 | indexLe_normalizedPoincare |
-| `IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum` | New.UpperBound.Divisibility.LocalDivisibility:189 | thm | 34 | ⓪③③′ | 11 | indexLe_normalizedPoincare |
-| `IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark` | New.UpperBound.Divisibility.LocalDivisibility:250 | thm | 40 | ⓪ | 14 | indexLe_normalizedPoincare |
-| `localSourceModule_spec` | New.UpperBound.Divisibility.LocalDivisibility:430 | thm | 79 | ⓪③③′ | 31 | indexLe_normalizedPoincare |
-| `localRamifiedSourceModule_spec` | New.UpperBound.Divisibility.RamifiedSources:80 | thm | 32 | ⓪③③′ | 3 | indexLe_normalizedPoincare |
-| `IsMarked.ω_ofSplitPlaces_mem_raises` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:317 | thm | 68 | ⓪ | 14 | indexLe_normalizedPoincare |
-| `IsWeakChainDatum.datumTransfer_spec` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:977 | thm | 117 | ⓪ | 14 | indexLe_normalizedPoincare |
-| `IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:1095 | thm | 56 | ⓪ | 8 | indexLe_normalizedPoincare |
-| `mem_raises_neg_divisibilityBound` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:71 | thm | 13 | ⓪③③′ | 7 | indexLe_normalizedPoincare |
+| `IsMarked.ω_ofSplitPlaces_mem_raises` | New.UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes:319 | thm | 68 | ⓪ | 14 | indexLe_normalizedPoincare |
+| `IsWeakChainDatum.datumTransfer_spec` | New.UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes:944 | thm | 117 | ⓪ | 14 | indexLe_normalizedPoincare |
+| `IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow` | New.UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes:1062 | thm | 56 | ⓪ | 8 | indexLe_normalizedPoincare |
+| `mem_raises_neg_divisibilityBound` | New.UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes:73 | thm | 13 | ⓪③③′ | 7 | indexLe_normalizedPoincare |
+| `IsChainDatum.gaugeLe_compositeLift_of_isFullMark` | New.UpperBound.Divisibility.LocalDivisibility:320 | thm | 25 | ⓪③③′ | 8 | indexLe_normalizedPoincare |
+| `IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul` | New.UpperBound.Divisibility.LocalDivisibility:219 | thm | 25 | ⓪③③′ | 5 | indexLe_normalizedPoincare |
+| `IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum` | New.UpperBound.Divisibility.LocalDivisibility:184 | thm | 34 | ⓪③③′ | 11 | indexLe_normalizedPoincare |
+| `IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark` | New.UpperBound.Divisibility.LocalDivisibility:245 | thm | 40 | ⓪ | 14 | indexLe_normalizedPoincare |
+| `localSourceModule_spec` | New.UpperBound.Divisibility.LocalDivisibility:372 | thm | 79 | ⓪③③′ | 31 | indexLe_normalizedPoincare |
+| `localRamifiedSourceModule_spec` | New.UpperBound.Divisibility.RamifiedSources:38 | thm | 32 | ⓪③③′ | 3 | indexLe_normalizedPoincare |
 | `sqrt_weylNormSq_jetMap_le` | New.UpperBound.Size.ChainSize:99 | thm | 42 | ① | 32 | span_short_integralRamified_eq_top |
 | `weylNormSq_chainCombination_le` | New.UpperBound.Size.ChainSize:211 | thm | 56 | ① | 12 | span_short_integralRamified_eq_top |
 | `weylNormSq_compositeLift_le` | New.UpperBound.Size.CompositeLiftSize:269 | thm | 20 | ① | 3 | span_short_integralRamified_eq_top |

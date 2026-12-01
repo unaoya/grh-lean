@@ -2,8 +2,8 @@ module
 
 public import Lib.General.Measure.IntegralOperators
 public import Lib.LocalGL.Green.CuspidalFunctions
-public import New.UpperBound.ElementaryDivisors.PieriCone
-public import New.UpperBound.ElementaryDivisors.RootLemma
+public import New.ElementaryDivisors.PieriCone
+public import New.ElementaryDivisors.RootLemma
 
 /-!
 # The dimension of the forms of bounded defect

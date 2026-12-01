@@ -1,15 +1,10 @@
 module
 
-public import New.UpperBound.Divisibility.ColengthAtLevel
-public import New.UpperBound.Divisibility.MarkOperator
-public import New.UpperBound.Divisibility.ValuationAtLevel
-public import New.UpperBound.Divisibility.ValuationAtNonSplitPrimes
-public import New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm
-public import New.NumberTheory.Fields.FieldSizes.JetSizeBound
-public import New.NumberTheory.Size.PrimeSumBounds
-public import New.AutomorphicForm.ClassCounts.ClassNumberBounds
+public import New.UpperBound.Divisibility.LevelPrime.ColengthAtLevel
+public import New.UpperBound.Divisibility.ExceptionalPrimes.MarkOperator
+public import New.UpperBound.Divisibility.LevelPrime.ValuationAtLevel
+public import New.UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes
 public import New.NumberTheory.Size.PrimeLossBounds
-public import New.AutomorphicForm.ClassCounts.ClassCount
 
 /-!
 # The divisibility of the composite lift at each prime
@@ -290,45 +285,6 @@ theorem IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark (hΨ : IsWeakChai
 
 /-! ## The index of the image of the scaled Hecke operators -/
 
-/-- Let `Λ` be a marked set of primes of `E` above the exceptional non-split prime `p < x₁`: it is
-disjoint from its conjugate and each of its primes is induced by an a-place. Let
-`A_l = heckeScalingExponent l`, which is `a` times the number of a-places that induce `l`,
-`j_p = collisionExponent p = ⌈2 m f a / p⌉`, `m` the number of lifts and `f` the number of infinite
-places of `E`. Then `m` times the sum over `l ∈ Λ` of `12 A_l / (m p) + j_p / (m ^ 2 f)`, the
-colength exponent per dimension of the scaled Hecke operator at `l`, is at most `loss p`, which is
-`f a (log b)² / p`, times `m` if `p ≡ ±1` modulo `m`. -/
-lemma IsMarked.mul_sum_heckeScalingExponent_le_loss (hΛ : D.IsMarked Λ) :
-    D.m * ∑ l ∈ Λ, (12 * D.heckeScalingExponent l / (D.m * p) +
-      1 / (D.m ^ 2 * D.f) * D.collisionExponent p : ℝ) ≤ D.loss p := by
-  have hp_pos : (0 : ℝ) < p := mod_cast hp.1.pos
-  have hm_pos : (0 : ℝ) < D.m := HasLogBound.pos D
-  have hf_pos : (0 : ℝ) < D.f := HasLogBound.pos D
-  -- Each a-place induces one prime, so the `A_l` add up to at most `a f`.
-  have h_sum : ∑ l ∈ Λ, heckeScalingExponent l ≤ D.a * D.f :=
-    (sum_heckeScalingExponent Λ).trans_le (Nat.mul_le_mul_left _ (card_le_univ _))
-  have h_exponent : (D.collisionExponent p : ℝ) ≤ 2 * D.m * D.f * D.a / p + 1 := by
-    rw [collisionExponent]
-    exact (Nat.ceil_lt_add_one (by positivity)).le.trans_eq (by ring)
-  have h_size : (14 * D.f * D.a + p / D.m : ℝ) ≤ D.f * D.logB ^ 2 * D.a := by
-    -- The size of `p < x₁`, as an instance for `D.le_of_hasLogBound`.
-    have hp_size : D.HasLogUpper p D.logX₁ :=
-      D.hasLogUpper_of_le_of_nonneg hΛ.isSmallNonsplit.1.le p.cast_nonneg
-    exact D.le_of_hasLogBound
-  calc D.m * ∑ l ∈ Λ, (12 * D.heckeScalingExponent l / (D.m * p) +
-          1 / (D.m ^ 2 * D.f) * D.collisionExponent p : ℝ)
-      = D.m * (12 * (∑ l ∈ Λ, heckeScalingExponent l : ℕ) / (D.m * p) +
-          #Λ * (1 / (D.m ^ 2 * D.f) * D.collisionExponent p)) := by
-        rw [sum_add_distrib, ← sum_div, ← mul_sum, sum_const, nsmul_eq_mul, Nat.cast_sum]
-    _ ≤ D.m * (12 * (D.a * D.f : ℕ) / (D.m * p) +
-          D.f * (1 / (D.m ^ 2 * D.f) * (2 * D.m * D.f * D.a / p + 1))) := by
-        gcongr
-        exact hΛ.card_le
-    _ = (14 * D.f * D.a + p / D.m) / p := by
-        push_cast
-        field
-    _ ≤ D.f * D.logB ^ 2 * D.a / p := div_le_div_of_nonneg_right h_size hp_pos.le
-    _ ≤ D.loss p := (mul_div_assoc _ _ _).trans_le (D.le_loss p)
-
 /-- **Colength.** Let `Λ` be a marked set of primes above the exceptional non-split prime `p < x₁`,
 `Y` the product over `l ∈ Λ` of the Hecke operators at `l` scaled by `p ^ heckeScalingExponent l`,
 and `M` the module of integral source forms. Then `Y ^ m`, with `m` the number of lifts, keeps `M`,
@@ -359,20 +315,6 @@ theorem IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow (hΛ : D.IsMark
   exact ⟨h_stable, c, hc.trans
     (mul_le_mul_of_nonneg_right hΛ.mul_sum_heckeScalingExponent_le_loss (Nat.cast_nonneg _)),
       h_index⟩
-
-omit [PadicPlace p] in
-/-- A prime `p` lies in `D.smallNonsplitPrimes` if and only if `p < x₁` and `χ_K(p) ≠ 1`. -/
-lemma mem_smallNonsplitPrimes_iff_isSmallNonsplit :
-    p ∈ D.smallNonsplitPrimes ↔ D.IsSmallNonsplit p := by
-  simp [Nat.lt_ceil, hp.1]
-
-omit [PadicPlace p] in
-/-- A prime `p` outside `D.smallNonsplitPrimes` splits in `K`, that is `χ_K(p) = 1`, or is at least
-`x₁`. -/
-lemma chiK_eq_one_or_le_of_notMem_smallNonsplitPrimes (h_notMem : p ∉ D.smallNonsplitPrimes) :
-    chiK P.d p = 1 ∨ D.x₁ ≤ p := by
-  rwa [mem_smallNonsplitPrimes_iff_isSmallNonsplit, not_and_or, not_lt, not_ne_iff, or_comm]
-    at h_notMem
 
 open scoped Pointwise in
 /-- Let `Ψ` be a chain datum for the twist `ϑ`, with `p` prime to the norm of the level of `ϑ`. Let

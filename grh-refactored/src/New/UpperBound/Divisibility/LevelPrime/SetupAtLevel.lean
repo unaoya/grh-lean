@@ -1,9 +1,7 @@
 module
 
 public import New.AutomorphicForm.RamifiedSourceForms.ScalingPrimitives
-public import New.Setting.CyclotomicPlaceOrder
-public import New.UpperBound.Divisibility.MarkedPrimes
-public import New.UpperBound.Divisibility.JetExponent
+public import New.NumberTheory.Fields.LevelPrimePlaces
 public import New.ThetaLift.ColumnLiftData
 
 /-!
@@ -36,43 +34,6 @@ open Matrix Finset Valued WithZero New IsSplitLevel Gf
 namespace New.Data
 
 variable {P : Parameters} (D : Data P) [PadicPlace D.N]
-
-open scoped Classical in
-/-- The set `Σ_N` of the conjugates of the places above `N` that `ιₚ` induces. -/
-def nonInducedPlaces : Finset (FinPlace D.E) :=
-  univ.image fun τ : D.Φ ↦ star (D.inducedPlace τ)
-
-lemma star_inducedPlace_mem_nonInducedPlaces (τ : D.Φ) :
-    star (D.inducedPlace τ) ∈ D.nonInducedPlaces := by
-  classical exact mem_image_of_mem _ (mem_univ τ)
-
-/-- The places of `Σ_N = D.nonInducedPlaces` lie above `N`. -/
-lemma natCast_mem_of_mem_nonInducedPlaces {w : FinPlace D.E} (hw : w ∈ D.nonInducedPlaces) :
-    ↑D.N ∈ w.asIdeal := by
-  grind [p_mem_inducedPlace, mem_star_place, star_natCast, nonInducedPlaces]
-
-/-- The set `Σ_N = D.nonInducedPlaces` is a split level for `N`: it contains exactly one place of
-each pair `w, w̄` above `N`, and these places are unramified of degree one. -/
-instance isSplitLevel_nonInducedPlaces : IsSplitLevel D.nonInducedPlaces D.N where
-  star_notMem := by
-    -- The induced places form one orbit of `Φ`, which contains no conjugate pair as `N` splits.
-    have h_ne (τ σ : D.Φ) : (σ / τ) • D.inducedPlace τ ≠ star (D.inducedPlace τ) :=
-      P.smul_ne_star D.N_modEq_one (D.p_mem_inducedPlace τ)
-    simpa [nonInducedPlaces, ← inducedPlace_mul] using h_ne
-  q_eq w hw := P.q_eq_of_modEq_one D.N_modEq_one (D.natCast_mem_of_mem_nonInducedPlaces hw)
-  v_natCast w hw := D.v_N_eq_exp_neg_one (D.natCast_mem_of_mem_nonInducedPlaces hw)
-  natCast_mem_iff w := by
-    refine ⟨fun hw ↦ ?_, ?_⟩
-    · -- Every place above `N` is an induced place or the conjugate of one.
-      classical
-      let := Fintype.ofFinite Gal(D.E/ℚ)
-      obtain ⟨order, -, h_order⟩ := ValuationPairOps.exists_fullOrder Gal(D.E/ℚ)
-      let τ := Parameters.primeOrbitPlace order (D.inducedPlace 1) w
-      have hτ : τ • D.inducedPlace 1 = w ∨ star (τ • D.inducedPlace 1) = w :=
-        Parameters.primeOrbitPlace_spec order h_order (D.p_mem_inducedPlace 1) hw
-      rw [← inducedPlace_mul, one_mul] at hτ
-      rcases hτ with hτ | hτ <;> rw [← hτ] <;> simp [D.star_inducedPlace_mem_nonInducedPlaces τ]
-    · rintro (hw | hw) <;> simpa using D.natCast_mem_of_mem_nonInducedPlaces hw
 
 /-- The point supported above `N` that is `diag (1, …, 1, N)` at the places of `Σ_N` in `S`, and `1`
 at the other places of `Σ_N`. -/

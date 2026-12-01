@@ -2,7 +2,6 @@ module
 
 public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
 public import New.Lattice.GradedLattices
-public import New.ThetaLift.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.Adelic.Unitary.NegativeSignCounts

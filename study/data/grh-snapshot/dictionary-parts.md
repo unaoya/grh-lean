@@ -62,13 +62,13 @@ A と B を両方外すと：New 10、Lib 313 減る（主な Lib：Lib.Weil.Mix
 | New.UpperBound.Divisibility.LocalDivisibility | 6 |
 | New.JetEstimates.Vacuum.Divisibility | 5 |
 | Main | 5 |
-| New.UpperBound.Divisibility.ValuationAtNonSplitPrimes | 4 |
+| New.UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes | 4 |
 | New.LowerBound.AuxiliaryForms.SpanningForms | 4 |
 | New.GoodTwists.Selmer.ClassSums | 4 |
 | New.OneSidedBound | 4 |
 | New.GoodTwists.FitTwistsExist | 3 |
 | New.LowerBound.Twist.LongForms | 3 |
-| New.UpperBound.Divisibility.ValuationAtLevel | 3 |
+| New.UpperBound.Divisibility.LevelPrime.ValuationAtLevel | 3 |
 | New.JetEstimates.Kernels.ThetaLiftGauge | 3 |
 
 直接の利用者を使う宣言：

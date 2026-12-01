@@ -2,7 +2,7 @@ module
 
 public import New.JetEstimates.Divisibility.MinorJetDivisibility
 public import New.JetEstimates.Sharpness.NearPairs
-public import New.UpperBound.Divisibility.CollisionParameters
+public import New.NumberTheory.Size.PrimeLossBounds
 
 /-!
 # A lower bound for the divisibility bound by the gain
@@ -118,20 +118,6 @@ lemma lowBoxCount_eraseHeightOne (j : ℕ) (S : Finset D.Φ) (τ : D.Φ) :
     lowBoxCount (eraseHeightOne D.columnCount S) (D.n (j + 1)) τ = D.lowBoxes j τ :=
   sum_congr rfl fun h _ ↦ by simp +contextual [eraseHeightOne]
 
-variable (D) in
-/-- The loss `D.loss p` is at least `f * logB ^ 2 * (a / p)`: for `p ≡ ±1` modulo `m` it carries
-the additional factor `m ≥ 1`. -/
-lemma le_loss (p : ℕ) : D.f * D.logB ^ 2 * (D.a / p) ≤ D.loss p := by
-  unfold loss
-  bound [D.ten_thousand_le_m]
-
-variable (D) in
-/-- For odd `e` and an `a`-place `τ`, the place `D.placeOfInt (-p ^ e) * τ` is an `a`-place if and
-only if `D.o₀ p` divides `e`. -/
-lemma placeOfInt_mul_mem_aPlaces_iff {p e : ℕ} (he : Odd e) (τ : D.Φ) (hτ : τ ∈ D.aPlaces) :
-    D.placeOfInt (-p ^ e) * τ ∈ D.aPlaces ↔ D.o₀ p ∣ e := by
-  simp_all [← he.neg_pow, ← Parameters.placeOfInt_pow, o₀, aPlaces, orderOf_dvd_iff_pow_eq_one]
-
 /-- If `(τ, e)` is a collision at `p` outside `S`, that is, `τ` and `placeOfInt (-p ^ e) * τ` are
 `a`-places outside `S` and `e ∈ I_p` (it is odd, or `p = d`), then `p ≠ d`, and `e` is odd and
 divisible by the order `o₀ p` of `-p` modulo `q₀`. -/
@@ -139,31 +125,6 @@ lemma IsCollision.ne_and_odd_and_dvd {p : ℕ} {S : Finset D.Φ} {τ : D.Φ} {e 
     (h : D.IsCollision p S τ e) : p ≠ P.d ∧ Odd e ∧ D.o₀ p ∣ e := by
   grind [IsCollision, mem_positivePartnerExponents, mem_partnerExponents, aPlaces,
     ne_d_of_placeClass_eq, placeOfInt_mul_mem_aPlaces_iff]
-
-/-- Let `p` be a prime and `S` a set of infinite places of `E` (`D.Φ` is the type of these places,
-`f` their number). If every collision has `e ≥ o`, then `collisionSum p S`, the sum of `a / p ^ e`
-over the collisions, is at most `2 f a / p ^ o`; here `a = D.a` is the length of a long row. -/
-lemma collisionSum_le {S : Finset D.Φ} {o : ℕ}
-    (h_le : ∀ {τ : D.Φ} {e : ℕ}, D.IsCollision p S τ e → o ≤ e) :
-    D.collisionSum p S ≤ 2 * D.f * D.a / p ^ o := by
-  classical
-  -- At each of the `f` places the series starts at `e = o`, and as `p ≥ 2` its terms are at most
-  -- those of the geometric series with first term `a / p ^ o` and ratio `1 / 2`.
-  have h_place (τ : D.Φ) :
-      ∑' e : ℕ, ite (D.IsCollision p S τ e) (D.a / p ^ e : ℝ) 0 ≤ D.a / p ^ o * 2 := by
-    set t : ℕ → ℝ := fun e ↦ ite (D.IsCollision p S τ e) (D.a / p ^ e : ℝ) 0
-    have h_support : Function.support t ⊆ Set.range (o + ·) :=
-      fun e he ↦ le.dest (by grind)
-    have h_bound (e : ℕ) : ‖t (o + e)‖ ≤ D.a / p ^ o * 2 / 2 / 2 ^ e :=
-      calc ‖t (o + e)‖ ≤ (D.a / p ^ o / p ^ e : ℝ) := by
-            unfold t
-            split <;> simp [pow_add, ← div_div]; positivity
-        _ ≤ D.a / p ^ o / 2 ^ e := by gcongr; exact mod_cast q.1.two_le
-        _ = _ := by ring
-    grw [← (add_right_injective o).tsum_eq h_support, le_norm_self (tsum _)]
-    exact tsum_of_norm_bounded (hasSum_geometric_two' _) h_bound
-  grw [collisionSum, h_place]
-  simp [field]
 
 /-- Let the prime `p` be below the cut-off `x₁`, non-split in `K = ℚ(√-d)` and not exceptional. Then
 `m * collisionSum p ∅ ≤ loss p`, where `loss p` is `m f a (log b)² / p` if `p ≡ ±1` modulo `m` and

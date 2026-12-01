@@ -1,6 +1,6 @@
 ## grh-snapshot：上界での大きさの側（①）と整除性の側（③）
 
-大きさの側：`weylNormSq_compositeLift_le`（UpperBound.Size.CompositeLiftSize:269）。整除性の側：`localSourceModule_spec`（UpperBound.Divisibility.LocalDivisibility:430）。それぞれの閉包の New の宣言から、jet の評価の閉包とデータの設定を除いて比べた。
+大きさの側：`weylNormSq_compositeLift_le`（UpperBound.Size.CompositeLiftSize:269）。整除性の側：`localSourceModule_spec`（UpperBound.Divisibility.LocalDivisibility:372）。それぞれの閉包の New の宣言から、jet の評価の閉包とデータの設定を除いて比べた。
 
 |  | 宣言の数 |
 |---|---:|
@@ -22,7 +22,7 @@
 
 大きさの側だけのモジュール：`UpperBound.Size.ChainSize`（11）、`NumberTheory.Fields.PrimeDecomposition`（10）、`YoungDiagram.Weights`（9）、`UpperBound.Size.CompositeLiftSize`（9）、`Setting.Magnitudes`（6）、`NumberTheory.Fields.ChosenPlaces`（5）、`AutomorphicForm.ClassCounts.ClassCount`（5）、`Setting.FieldsAndPlaces`（4）
 
-整除性の側だけのモジュール：`UpperBound.ElementaryDivisors.RootLemma`（98）、`UpperBound.ElementaryDivisors.ElementaryDivisorTheorem`（77）、`UpperBound.ElementaryDivisors.InvariantAverage`（71）、`ThetaLift.LiftLawsModuloN`（66）、`UpperBound.Divisibility.HeckeEdges`（57）、`UpperBound.Divisibility.MarkedPrimes`（55）、`UpperBound.ElementaryDivisors.TwistingData`（53）、`UpperBound.ElementaryDivisors.DeepForms`（49）、`UpperBound.ElementaryDivisors.FrobeniusFactors`（47）、`UpperBound.Divisibility.ValuationAtNonSplitPrimes`（46）、`UpperBound.ElementaryDivisors.DefectCount`（45）、`UpperBound.ElementaryDivisors.Edges`（43）
+整除性の側だけのモジュール：`ElementaryDivisors.RootLemma`（98）、`ElementaryDivisors.ElementaryDivisorTheorem`（77）、`ElementaryDivisors.InvariantAverage`（71）、`NumberTheory.Fields.MarkedPlaces`（67）、`ThetaLift.LiftLawsModuloN`（66）、`ElementaryDivisors.TwistingData`（53）、`ElementaryDivisors.DeepForms`（49）、`ElementaryDivisors.FrobeniusFactors`（47）、`ElementaryDivisors.DefectCount`（45）、`UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes`（43）、`ElementaryDivisors.HeckeEdges`（43）、`ElementaryDivisors.Edges`（43）
 
 ### 合流点と、根がどちらの側を使うか
 

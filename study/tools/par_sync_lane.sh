@@ -9,7 +9,7 @@
 # 取り込みの後、自分のまだ検査されていないコミットで変えたモジュールは、作り直しになる。
 set -u
 ROOT=${0:A:h:h:h}; D=$(git rev-parse --show-toplevel) || exit 1; V=$ROOT/grh-par-verified
-typeset -A TERR=(grh-par-a 1 grh-par-b 2 grh-edit 3 grh-par-e 4 grh-par-c 5)
+typeset -A TERR=(grh-par-a 1 grh-par-b 2 grh-par-d 3 grh-par-e 4 grh-par-c 5)
 K=${TERR[${D:t}]:-}; [[ -n $K ]] || { echo "このフォルダは、どの持ち場でもない: $D"; exit 1; }
 [[ -z $(git -C $D status --short | grep -v '^??') ]] || { echo "作業ツリーに未コミットの変更がある。コミットしてから呼ぶ。"; exit 2; }
 [[ -d $V ]] || { echo "検査済みの写しが、まだ無い。そのまま作業を続けてよい。"; exit 0; }

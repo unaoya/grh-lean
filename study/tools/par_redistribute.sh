@@ -1,6 +1,6 @@
 #!/bin/zsh
 # 並列の作業の配り直し。まとめ用の写し grh-par-merge（ビルド済み）の状態を、四つの作業場
-# （grh-par-a/b/c のブランチ par-*、grh-edit の main）に、ビルドの成果物ごと写す。監視のチャットの道具。
+# （grh-par-a〜e のブランチ par-a〜e）に、ビルドの成果物ごと写す。監視のチャットの道具。
 #   study/tools/par_redistribute.sh
 # 前提：par_merge.sh が通っていること。四つの作業場に未コミットの変更が無く、どの作業場のコミットも
 # すでに merge に入っていること（そうでなければ止まる）。作業場のフォルダ自体は置き換えない
@@ -9,7 +9,7 @@ set -eu
 ROOT=${0:A:h:h:h}; cd $ROOT
 M=$(git -C grh-par-merge rev-parse merge)
 [[ -z $(git -C grh-par-merge status --short | grep -v '^??') ]] || { echo "grh-par-merge に未コミットの変更がある"; exit 1; }
-typeset -A DIR=(a grh-par-a b grh-par-b c grh-par-c d grh-edit e grh-par-e)
+typeset -A DIR=(a grh-par-a b grh-par-b c grh-par-c d grh-par-d e grh-par-e)
 for k in a b c d e; do
   d=${DIR[$k]}
   [[ -z $(git -C $d status --short | grep -v '^??') ]] || { echo "$d に未コミットの変更がある"; exit 2; }

@@ -18,11 +18,11 @@
 | `LowerBound.Chain` | 159 | 152 |
 | `LowerBound.ComparisonOperator` | 96 | 75 |
 | `UpperBound.Seesaw` | 83 | 83 |
-| `UpperBound.Divisibility` | 54 | 54 |
+| `UpperBound.Divisibility` | 52 | 52 |
 | `GoodTwists.GaloisRepresentations` | 46 | 44 |
 | `GoodTwists.Selmer` | 32 | 29 |
 | `GoodTwists.FirstOrder` | 29 | 29 |
-| `NumberTheory.Fields` | 27 | 27 |
+| `NumberTheory.Fields` | 28 | 28 |
 | `LowerBound.ComparisonHeights` | 27 | 25 |
 | `ThetaLift.RowChain` | 23 | 23 |
 | `ThetaLift.Norms` | 20 | 20 |
@@ -53,6 +53,7 @@
 | `MainInequality` | 1 | 0 |
 | `UpperBound.TheoremASpanning` | 1 | 1 |
 | `LowerBound.TwistRatios` | 1 | 1 |
+| `ThetaLift.RankTwistSpaceCharacter` | 1 | 1 |
 | `ThetaLift.Chain` | 1 | 1 |
 
 ### 3. ひねりを引数や値に持つ定義：247（使う宣言が多い順に 30 個）
@@ -97,12 +98,12 @@
 | `LowerBound.AuxiliaryForms` | 354 | 196 | 55 |
 | `LowerBound.Chain` | 336 | 164 | 49 |
 | `LowerBound.ComparisonOperator` | 351 | 142 | 40 |
-| `UpperBound.Seesaw` | 477 | 87 | 18 |
-| `UpperBound.Divisibility` | 298 | 55 | 18 |
+| `UpperBound.Seesaw` | 156 | 87 | 56 |
+| `UpperBound.Divisibility` | 158 | 53 | 34 |
 | `GoodTwists.GaloisRepresentations` | 199 | 46 | 23 |
 | `LowerBound.ComparisonHeights` | 39 | 33 | 85 |
 | `GoodTwists.Selmer` | 539 | 32 | 6 |
-| `NumberTheory.Fields` | 459 | 29 | 6 |
+| `NumberTheory.Fields` | 539 | 30 | 6 |
 | `GoodTwists.FirstOrder` | 534 | 29 | 5 |
 | `LowerBound.ComparisonData` | 55 | 25 | 45 |
 | `ThetaLift.Norms` | 69 | 24 | 35 |
@@ -110,24 +111,27 @@
 | `LowerBound.HeckeValues` | 40 | 19 | 48 |
 | `ThetaLift.ColumnLiftData` | 67 | 15 | 22 |
 | `ThetaLift.RowLiftData` | 24 | 13 | 54 |
-| `AutomorphicForm.Levels` | 22 | 11 | 50 |
+| `AutomorphicForm.Levels` | 42 | 11 | 26 |
 | `ThetaLift.ChainDatumExpansion` | 25 | 9 | 36 |
 | `GoodTwists.FitTwistsExist` | 20 | 9 | 45 |
 | `UpperBound.Size` | 21 | 5 | 24 |
 | `ThetaLift.HeckeValues` | 93 | 5 | 5 |
 | `PoincareMap.LocalDensities` | 696 | 0 | 0 |
+| `ThetaLift.EdgePairs` | 232 | 0 | 0 |
 | `JetEstimates.Divisibility` | 86 | 0 | 0 |
 | `ThetaFunction.Vacuum` | 216 | 0 | 0 |
 | `PoincareMap.Terms` | 785 | 0 | 0 |
-| `UpperBound.ElementaryDivisors` | 558 | 0 | 0 |
+| `ElementaryDivisors.FrobeniusFactors` | 47 | 0 | 0 |
 | `PoincareMap.RemainingTerms` | 848 | 0 | 0 |
 | `Spanning.MainTerm` | 245 | 0 | 0 |
 | `JetEstimates.Sharpness` | 212 | 0 | 0 |
 | `Exchange.MatchingPartners` | 35 | 0 | 0 |
 | `PoincareMap.PoincareSeries` | 226 | 0 | 0 |
 | `Lattice.TwistedLattice` | 49 | 0 | 0 |
+| `ElementaryDivisors.TwistingData` | 58 | 0 | 0 |
 | `ThetaLift.AuxiliaryPair` | 93 | 0 | 0 |
 | `JetEstimates.Kernels` | 79 | 0 | 0 |
+| `ElementaryDivisors.InvariantAverage` | 72 | 0 | 0 |
 | `YoungDiagram.Weights` | 61 | 0 | 0 |
 | `GoodTwists.Lifting` | 479 | 0 | 0 |
 | `Setting.FieldsAndPlaces` | 68 | 0 | 0 |
@@ -136,7 +140,9 @@
 | `PoincareMap.BesselFunctions` | 555 | 0 | 0 |
 | `Lattice.GradedLattices` | 21 | 0 | 0 |
 | `Exchange.LargeTriple` | 50 | 0 | 0 |
-| `NumberTheory.Size` | 49 | 0 | 0 |
+| `NumberTheory.Size` | 63 | 0 | 0 |
+| `ElementaryDivisors.Edges` | 44 | 0 | 0 |
+| `ElementaryDivisors.DeepForms` | 51 | 0 | 0 |
 | `PoincareMap.Abstract` | 48 | 0 | 0 |
 | `ThetaFunction.FormalGroup` | 152 | 0 | 0 |
 | `Exchange.RealVectors` | 56 | 0 | 0 |
@@ -145,10 +151,12 @@
 | `NumberTheory.Zeros` | 35 | 0 | 0 |
 | `Spanning.SecondMoment` | 23 | 0 | 0 |
 | `Setting.Magnitudes` | 86 | 0 | 0 |
+| `Lattice.StandardLines` | 33 | 0 | 0 |
 | `YoungDiagram.LiftIndicesAndLabels` | 37 | 0 | 0 |
 | `Exchange.StableSpacesStandardData` | 24 | 0 | 0 |
 | `LowerBound.Exchange` | 87 | 0 | 0 |
 | `YoungDiagram.Parameters` | 70 | 0 | 0 |
+| `ElementaryDivisors.DefectCount` | 45 | 0 | 0 |
 | `ThetaLift.AdmissibleTranslateCombinations` | 33 | 0 | 0 |
 | `Exchange.ExplicitMatching` | 41 | 0 | 0 |
 | `Spanning.LocalDensities` | 90 | 0 | 0 |
@@ -157,10 +165,15 @@
 | `Setting.AdmissibleData` | 84 | 0 | 0 |
 | `Exchange.ConeImage` | 25 | 0 | 0 |
 | `ThetaLift.LiftLawsModuloN` | 67 | 0 | 0 |
+| `ElementaryDivisors.ElementaryDivisorTheorem` | 81 | 0 | 0 |
 | `YoungDiagram.InsertBlock` | 41 | 0 | 0 |
+| `ElementaryDivisors.RootLemma` | 101 | 0 | 0 |
 | `LowerBound.FalseLifts` | 134 | 0 | 0 |
 | `AutomorphicForm.HeckeEigensystems` | 46 | 0 | 0 |
+| `ElementaryDivisors.HeckeEdges` | 45 | 0 | 0 |
+| `ElementaryDivisors.AveragingMap` | 34 | 0 | 0 |
 | `JetEstimates.Vacuum` | 25 | 0 | 0 |
+| `ElementaryDivisors.PieriCone` | 25 | 0 | 0 |
 
 ### 5. 主な部品とひねり
 

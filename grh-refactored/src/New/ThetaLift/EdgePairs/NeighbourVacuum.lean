@@ -1,6 +1,6 @@
 module
 
-public import New.UpperBound.Seesaw.NeighbourLattice
+public import New.ThetaLift.EdgePairs.NeighbourLattice
 
 /-!
 # The vacuum of the neighbour lattice

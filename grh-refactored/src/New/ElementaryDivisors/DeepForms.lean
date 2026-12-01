@@ -1,7 +1,7 @@
 module
 
 public import Lib.General.Algebra.MultivariatePolynomials
-public import New.UpperBound.ElementaryDivisors.TwistingData
+public import New.ElementaryDivisors.TwistingData
 
 /-!
 # Few forms have only deep translates

@@ -17,7 +17,7 @@
 |---|---:|---:|---:|---:|
 | s_p(y, τ) | `localPrimeSum` | NumberTheory.Size.LocalPrimeSums:26 | 素数 p ごとの素数の和。s_fin(y, τ) = Σ_p 2·s_p(y, τ)·log p | 16 |
 | F(p) = S_p | `localPrimeSumTotal` | NumberTheory.Size.LocalPrimeSums:36 | Σ_τ s_p(w(τ), τ)。素数 p で、短い行の jet に予測される整除性。④ の主張に現れる | 14 |
-| gain_p | `gain` | NumberTheory.Size.PrimeLossBounds:29 | m·( Σ_{τ∈Φ_a} s_p(a, τ) + k·F(p) )。鎖 m 本に素数 p で求める整除性。③ の側の主張に現れる | 19 |
+| gain_p | `gain` | NumberTheory.Size.PrimeLossBounds:34 | m·( Σ_{τ∈Φ_a} s_p(a, τ) + k·F(p) )。鎖 m 本に素数 p で求める整除性。③ の側の主張に現れる | 19 |
 | chainSize | `chainSize` | UpperBound.Size.ChainSize:93 | m·( #Φ_a·s_∞(a) + k·Σ_τ s_∞(w(τ)) )。鎖 m 本の大きさの主要部 | 4 |
 | rowSizeSum_j | `rowSizeSum` | UpperBound.Size.ChainSize:86 | j 本目の持ち上げの図形の、行の長さについての s_∞ の和。① を一本の核に当てたときの指数 | 5 |
 | R_q(y) | `primeRemainder` | NumberTheory.Zeros.PrimeError:64 | Σ_{n≤y} λ(n)(1/n − 1/y) − log y/φ(q) − c_q。算術級数の素数の和の誤差。rem はこれで書ける | 21 |

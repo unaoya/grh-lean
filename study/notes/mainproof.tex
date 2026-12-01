@@ -78,7 +78,7 @@
 \noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、筆者は判断していない。
 
 \medskip
-主不等式（\lean{New.star_inequality}）の証明を、テータ持ち上げを中心に据えて整理する。証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。もとにしたのは grh 版（\src{grh/src}、コミット \lean{72fead1}）である。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \lean{snap-20261202-2}（コミット \lean{9721527}）の時点に合わせてある。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。五つの主定理の型と公理は、grh 版と同じであることが確かめられている。主不等式からリーマン予想までは、別の文書「主不等式からリーマン予想まで」にある。
+主不等式（\lean{New.star_inequality}）の証明を、テータ持ち上げを中心に据えて整理する。証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。もとにしたのは grh 版（\src{grh/src}、コミット \lean{72fead1}）である。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \lean{snap-20261202-3}（コミット \lean{9721527}）の時点に合わせてある。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。五つの主定理の型と公理は、grh 版と同じであることが確かめられている。主不等式からリーマン予想までは、別の文書「主不等式からリーマン予想まで」にある。
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{書き方}：本文は数学の言葉で流れが読めるように書き、定理・定義の見出しに、対応する Lean の宣言の名前を添え、その下に場所を書く。Lean のコードそのものは載せていない（証明の要の数行を引いた所が二か所だけある）。長い証明の流れは付録に回す。「\interp」の所は筆者の理解で、確かめていない。
@@ -512,7 +512,7 @@ $\iota$ で整な元は、$\gcd(p, N(Q_\psi)) = 1$ となるすべての $m$ 重
 \end{itemize}
 
 \begin{definition}[正規化したポアンカレ写像の平行移動]\label{goal:def:normpoincare}
-\leanhead{\lean{normalizedPoincare}、\lean{projectedPoincare}、\lean{goodPoincare}、\lean{scaledInclusion}、\lean{invGainFactor}、\lean{seesawConst}}{New/UpperBound/NormalizedPoincare.lean:38、New/UpperBound/NormalizedPoincare.lean:32、New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean:31、New/UpperBound/NormalizedPoincare.lean:28、New/NumberTheory/Size/PrimeLossBounds.lean:197、New/UpperBound/NormalizedPoincare.lean:28}
+\leanhead{\lean{normalizedPoincare}、\lean{projectedPoincare}、\lean{goodPoincare}、\lean{scaledInclusion}、\lean{invGainFactor}、\lean{seesawConst}}{New/UpperBound/NormalizedPoincare.lean:38、New/UpperBound/NormalizedPoincare.lean:32、New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean:31、New/UpperBound/NormalizedPoincare.lean:28、New/NumberTheory/Size/PrimeLossBounds.lean:300、New/UpperBound/NormalizedPoincare.lean:28}
 $\mathcal{P} : \mathcal{A}_X \to \mathcal{A}(Y_0, \varsigma)^{J_M}$ をポアンカレ写像（\lean{poincare}）とする。$s \in \bar{\mathsf G}$ について、線形写像
 \[
   s\mathfrak{p} : \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T},\qquad
@@ -653,7 +653,7 @@ $\mathsf{L}$ を $V$ の上のひねり付きの格子、$n$ を自然数、$h$ 
 \]
 なら、族 $z = (z_1, \dots, z_n)$ について $\mathrm{covol}_{\mathsf{L}}(z) \le nh$ である。
 \end{lemma}
-ハダマールの不等式（グラム行列式は、対角成分の積以下）そのものである（既知）。Lean の補題は New にあり、中身は Lib の \lean{norm_det_formGram_le}（\src{Lib/General/LinearAlgebra/GramDeterminant.lean}）である。主不等式の証明では、$\mathsf{L} = \mathsf{L}_{\mathcal{T}}$ に使う。
+ハダマールの不等式（グラム行列式は、対角成分の積以下）そのものである（既知）。Lean の補題は New にあり、中身は Lib の \lean{norm_det_formGram_le}（\src{Lib/General/MatrixMinors/GramDeterminant.lean}）である。主不等式の証明では、$\mathsf{L} = \mathsf{L}_{\mathcal{T}}$ に使う。
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{$\mathrm{main} \ge 0$}（\lean{mainAmount_nonneg}）。$\mathrm{main} \ge x^4fa$（\lean{le_mainAmount}）から出ていて、その元は、素点ごとの $s_\infty - s_{\mathrm{fin}}$ の評価（\lean{jetSize_sub_primeSum_mem_Icc}）である。\textbf{四つの定理の外から、jet と素数の和の評価が入ってくるのは、この経路だけである。}
@@ -1278,7 +1278,7 @@ $D_p(\kappa, n')$ は\textbf{ヤング図形全体}の列の数と箱の数で�
 
 主張 3 には、新しい言葉が三つ出てくる：衝突、衝突の和、整除性の下界。先に定義する。
 \begin{definition}[衝突、衝突の和、整除性の下界]\label{def:collision}\label{ub:def:divb}
-\leanhead{\lean{IsCollision}、\lean{collisionSum}、\lean{divisibilityBound}}{New/UpperBound/Divisibility/CollisionParameters.lean:48, 55、New/UpperBound/Divisibility/JetExponent.lean:61}
+\leanhead{\lean{IsCollision}、\lean{collisionSum}、\lean{divisibilityBound}}{New/NumberTheory/Size/PrimeLossBounds.lean:73, 80、New/UpperBound/Divisibility/JetExponent.lean:61}
 $p$ を素数、$S \subset \Phi$ を無限素点の集合とする（$S$ は、長い行を別に扱う素点の集合。ふつうは空集合）。
 \begin{enumerate}[label=(\arabic*)]
 \item 素点 $\tau$ と自然数 $e$ の組 $(\tau, e)$ が、$p$ での、\textbf{$S$ の外の衝突}であるとは、
@@ -1301,7 +1301,7 @@ $p$ を素数、$S \subset \Phi$ を無限素点の集合とする（$S$ は、�
 \end{definition}
 
 \begin{theorem}[主張 3：ヤング図形 $\kappa_X$ の予測は、素数ごとの素数の和以上]\label{thm:claim3}\label{ub:thm:only}
-\leanhead{\lean{le_divisibilityBound}、\lean{two_mul_sum_gain_mul_log}}{New/UpperBound/Divisibility/JetExponent.lean:489、New/UpperBound/Size/CompositeLiftSize.lean:111}
+\leanhead{\lean{le_divisibilityBound}、\lean{two_mul_sum_gain_mul_log}}{New/UpperBound/Divisibility/JetExponent.lean:450、New/UpperBound/Size/CompositeLiftSize.lean:111}
 $p < x_1$ を $K$ で分解しない素数、$j < m$ とする。ヤング図形 $\kappa_X$ を高さ $n_{j+1}$ 未満で読んだもの（上の列の持ち上げ $X_j \to X_{j+1}$（$j+1$ 本目）のヤング図形にあたる）の予測される整除性から誤差を引いた数 $\mathrm{divisibilityBound}(p, j, S)$（定義~\ref{def:collision}）は
 \begin{align*}
   &\mathrm{divisibilityBound}(p, j, S)\\
@@ -2625,7 +2625,7 @@ $\tau \in \Phi$ と $j$ について
 整除性の側も、持ち上げ一本ごとの主張があり、それを $m$ 本について足して反復持ち上げの整除性になる。$s_p(y, \tau)$ は、長さ $y$ の行一本と素点 $\tau$ についての量、$\mathrm{gain}_p$ は反復持ち上げ全体の量である（定義~\ref{def:localsum}）。
 
 \begin{theorem}[持ち上げ一本の整除性]\label{thm:oneliftdiv}
-\leanhead{\lean{mem_raises_neg_divisibilityBound}}{New/UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean:75}
+\leanhead{\lean{mem_raises_neg_divisibilityBound}}{New/UpperBound/Divisibility/ExceptionalPrimes/ValuationAtNonSplitPrimes.lean:77}
 $p$ を $K$ で分解しない素数（$\chi_K(p) \ne 1$）、$\psi$ をひねり、$j$ を段、$\phi \in \mathcal{S}_f(\mathrm{Hom}(X_j, X_{j+1}))$ を、レベル $1$ の標準のシュワルツ関数（\lean{standardData}）とする。このとき、ひねり $\psi$ の持ち上げ $X_j \to X_{j+1}$ の核に $\phi$ を入れたものは、$p$ 進のゲージを高々
 \[
   p^{-\mathrm{divisibilityBound}(p,\, j,\, \emptyset)}
@@ -2657,7 +2657,7 @@ $\mathrm{col}^{(j)}_\tau$ を\textbf{低い列の数}、$\mathrm{box}^{(j)}_\tau
 \end{itemize}
 
 \begin{theorem}[低い列の本数と箱の数は、重さで決まる]\label{thm:lowbounds}
-\leanhead{\lean{mul_weight_le_lowBoxes}、\lean{lowBoxes_le}、\lean{lowColumns_le}}{New/UpperBound/Divisibility/JetExponent.lean:198, 226, 212}
+\leanhead{\lean{mul_weight_le_lowBoxes}、\lean{lowBoxes_le}、\lean{lowColumns_le}}{New/UpperBound/Divisibility/JetExponent.lean:159, 187, 173}
 $j < m$、$\tau \in \Phi$ について、$w = w(\tau)$ として
 \[
   k\,w \;\le\; \mathrm{box}^{(j)}_\tau \;\le\; k\,w + x^{60},\qquad \mathrm{col}^{(j)}_\tau \;\le\; w + x^{60} .
@@ -2672,7 +2672,7 @@ $j < m$、$\tau \in \Phi$ について、$w = w(\tau)$ として
 が、一本あたりの整除性である。
 
 \begin{theorem}[$m$ 本の和は、反復持ち上げの整除性]\label{thm:sumdiv}
-\leanhead{\lean{IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum}、\lean{IsWeakChainDatum.gaugeLe_restrictedChain_of_mem_raises}}{New/UpperBound/Divisibility/LocalDivisibility.lean:189、New/UpperBound/Divisibility/LocalDivisibility.lean:144}
+\leanhead{\lean{IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum}、\lean{IsWeakChainDatum.gaugeLe_restrictedChain_of_mem_raises}}{New/UpperBound/Divisibility/LocalDivisibility.lean:184、New/UpperBound/Divisibility/LocalDivisibility.lean:139}
 $\psi$ をひねり、$\mathbf{c}$ をひねり $\psi$ の弱い反復持ち上げの係数（\lean{IsWeakChainDatum}）、$\mathrm{restrictedChain}_{\psi, \mathbf{c}}$ を、係数 $\mathbf{c}$ で組み合わせて $Y_m$ に制限した反復持ち上げ、$v$ を整な源の保型形式（\lean{IntegralSourceForm}）とする。$p$ を、$N(Q_\psi)$ と素な素数とする。
 \begin{enumerate}[label=(\alph*)]
 \item（一般の形）$p \ne N$ とする。実数 $r_j$（$j \ge 0$）について、$\mathbf{c}$ の台のすべての平行移動の組 $\mathbf{x} \in \mathcal{X}$ とすべての $j$ で、$j$ 本目の核に $\mathbf{x}$ のシュワルツ関数を入れたものがゲージを高々 $p^{r_j}$ 倍にするなら、$\mathrm{restrictedChain}_{\psi, \mathbf{c}}\,v$ のゲージは、高々 $p^{\sum_{j < m} r_j}$ である。
@@ -3215,7 +3215,7 @@ $R_q(y)$ は、法 $q$ の算術級数の素数の和の誤差（\lean{primeRema
 \end{theorem}
 つまり、$Y_m$ へ制限すると、a-place の長い行の $a$ 個の箱が無くなり（$Y_m$ の重さには高さ $1$ の列が無い）、無くなった箱一つにつき $\bar\pi_N$ で一回割る。$|\bar\pi_N|^2 = N$ なので、(b) の指数は $-(\#\Phi_a\,a - fm\Delta/2)\log N$ になる。その $-\#\Phi_a\,a\log N$ の部分が「制限による得」である。残りの $fm\,(\Delta/2)\log N$ は、上界の章で、ほかの誤差と合わせて $\mathrm{errorUnit}/2$ 以下に抑えられる（定理~\ref{ub:thm:chainsize} の証明。\lean{le_of_hasLogBound}）。
 
-$\bar\pi_N$ で割っても整であること（素数 $N$ での分母）は、別に確かめてある：$N$ 以外の素数ではゲージは変わらず（\lean{GaugeLe.restrictToY}）、$N$ では、反復持ち上げ全体で失う $N$ のべきが高々 $2\,m\,f\,b$（\textsf{ValuationAtLevel.lean} の冒頭の注釈）。この $2\,m\,f\,b$ は、丸めた値である：直接の持ち上げ一本の本当の指数は $2\,f\,n_{j+1}\,n_j$ で、証明の最後に $2\,f\,n_{j+1}\,n_j \le f\,b$ として $f\,b$ に直している（\src{New/UpperBound/Divisibility/ValuationAtLevel.lean:255}。印 \texttt{snap-20261201-2} で確かめた）。段ごとに $N^{fb} \to N^{2fb} \to N^{mfb} \to N^{2mfb}$ と積み上がる。\interp 長い行の箱は、素数 $N$ で「ちょうど割り切れる」分として取り出されている。分解しない素数での整除性（③。予測の式）とは別の仕組みで、分解する素数 $N = \pi_N\bar\pi_N$ 一つを使った、正確な整除性である。
+$\bar\pi_N$ で割っても整であること（素数 $N$ での分母）は、別に確かめてある：$N$ 以外の素数ではゲージは変わらず（\lean{GaugeLe.restrictToY}）、$N$ では、反復持ち上げ全体で失う $N$ のべきが高々 $2\,m\,f\,b$（\textsf{ValuationAtLevel.lean} の冒頭の注釈）。この $2\,m\,f\,b$ は、丸めた値である：直接の持ち上げ一本の本当の指数は $2\,f\,n_{j+1}\,n_j$ で、証明の最後に $2\,f\,n_{j+1}\,n_j \le f\,b$ として $f\,b$ に直している（\src{New/UpperBound/Divisibility/LevelPrime/ValuationAtLevel.lean:134}。印 \texttt{snap-20261201-2} で確かめた）。段ごとに $N^{fb} \to N^{2fb} \to N^{mfb} \to N^{2mfb}$ と積み上がる。\interp 長い行の箱は、素数 $N$ で「ちょうど割り切れる」分として取り出されている。分解しない素数での整除性（③。予測の式）とは別の仕組みで、分解する素数 $N = \pi_N\bar\pi_N$ 一つを使った、正確な整除性である。
 
 \textbf{期待値 $s_{\mathrm{main}}$ の中身。}
 \begin{theorem}[長い行の素数の和の、a-place についての和]\label{thm:smain}
@@ -4828,7 +4828,7 @@ $L$ 値 $\to$ 組の持ち上げのノルム & 出番なし（Rallis の内積�
 
 読んだのは、主張、定義、証明の中の注釈と、補題をつなぐ行である。ブロックの行列式の組が対応することの証明、$\mathrm{nextDatum}$ の式が出てくる計算、$b_\psi$ の大きさが $\rho$ になる所は、読んでいない。
 
-\textbf{フォルダの外との関係}（印 \texttt{snap-20261201-2} の依存のグラフで数え直した。数は印 \texttt{snap-20261201-1} と同じ）。このフォルダは、\textsf{New} のほかのフォルダの宣言を、一つも使わない。使うのは、Lib（ヴェイユ表現と双対対、アデールとユニタリ群、ヘッケ指標、定数項とテイトの積分）と Mathlib だけである。データ $D$ を使わない、一般の CM 体についての定理である。フォルダの外から使われる宣言は $28$ 個で、定理として外へ出るのは、主定理と出口 1 の二つ（出口 2 の定理は、使う側のフォルダにある）。残りは、四角形の法則についての、有限環の上の行列の道具（\textsf{SquareLaw.lean} の $22$ 個）、行列式から作る対応する組（定義~\ref{def:ex-blockdet}。$3$ 個）、範囲の条件（$1$ 個）である。依存のグラフでは、ほかに \textsf{StableSpacesStandardData} の補題 $5$ 個が、Lib の \textsf{TameGaussSum} から使われているように見えるが、これは Lib の構造体 \lean{Exchange.IntegralFrame} の名前空間に付いた補題の見かけで（使うのは同じファイルの中だけ）、数に入れない。印 \texttt{snap-20261201-1} より前の印では $31$ 個だった。たまたまここにあった一般の事実 $3$ 個（符号を反転した空間についての $2$ 個、次元 $0$ の空間の体積 $1$ 個）は、印 \texttt{snap-20261201-1} で Lib へ移った（\src{Lib/Adelic/Unitary/RationalPoints.lean}、\src{Lib/Adelic/AutomorphicForms/OppositeSigns.lean}、\src{Lib/Adelic/Reduction/DefiniteClassSums.lean}）。ほかに、依存のグラフには、Lib の定義 \lean{realCoord} の、自動で作られる展開の補題が一つ、このフォルダの宣言として出る（Lean が、その補題を、最初に要ったファイルで作るため。定義そのものは Lib にあり、置き場所の問題ではない。監視に確かめた）。
+\textbf{フォルダの外との関係}（印 \texttt{snap-20261201-2} の依存のグラフで数え直した。数は印 \texttt{snap-20261201-1} と同じ）。このフォルダは、\textsf{New} のほかのフォルダの宣言を、一つも使わない。使うのは、Lib（ヴェイユ表現と双対対、アデールとユニタリ群、ヘッケ指標、定数項とテイトの積分）と Mathlib だけである。データ $D$ を使わない、一般の CM 体についての定理である。フォルダの外から使われる宣言は $28$ 個で、定理として外へ出るのは、主定理と出口 1 の二つ（出口 2 の定理は、使う側のフォルダにある）。残りは、四角形の法則についての、有限環の上の行列の道具（\textsf{SquareLaw.lean} の $22$ 個）、行列式から作る対応する組（定義~\ref{def:ex-blockdet}。$3$ 個）、範囲の条件（$1$ 個）である。依存のグラフでは、ほかに \textsf{StableSpacesStandardData} の補題 $5$ 個が、Lib の \textsf{TameGaussSum} から使われているように見えるが、これは Lib の構造体 \lean{Exchange.IntegralFrame} の名前空間に付いた補題の見かけで（使うのは同じファイルの中だけ）、数に入れない。印 \texttt{snap-20261201-1} より前の印では $31$ 個だった。たまたまここにあった一般の事実 $3$ 個（符号を反転した空間についての $2$ 個、次元 $0$ の空間の体積 $1$ 個）は、印 \texttt{snap-20261201-1} で Lib へ移った（\src{Lib/Adelic/UnitaryArithmetic/RationalPoints.lean}、\src{Lib/Adelic/AutomorphicForms/OppositeSigns.lean}、\src{Lib/Adelic/Reduction/DefiniteClassSums.lean}）。ほかに、依存のグラフには、Lib の定義 \lean{realCoord} の、自動で作られる展開の補題が一つ、このフォルダの宣言として出る（Lean が、その補題を、最初に要ったファイルで作るため。定義そのものは Lib にあり、置き場所の問題ではない。監視に確かめた）。
 
 \subsection{証明の段：段ごとの定理}\label{sec:ex-proof}
 
@@ -6293,7 +6293,7 @@ $\sigma \in \mathrm{Gal}(\mathbb{C}/K)$ とし、素点の集合 $S$（ひねり
   \item $b_\sigma = z_\sigma\,x$（$x$ は $\hat{\mathcal{O}}$ の単数）と分ける（\lean{exists_eq_unitary_mul_unit}。$z_\sigma$ は、ノルム $1$ の有限アデール。分け方は、$\bar x x = \bar b_\sigma b_\sigma$ となる単数 $x$ を一つ選ぶと、式で決まる）。\textbf{もう一つ、ここで選んでいる}。
   \item $u_\sigma = z_\sigma^{-1}$、$l_\sigma$ は、$\omega(z_\sigma)^{-1}\circ\Lambda_\sigma$ が真空を移す先の、真空の係数（定義 \lean{schrodingerVacuumCoeff}）。$l_\sigma \ne 0$ は、$\Lambda_\sigma$ が単射であることから。
   \end{enumerate}
-  \textbf{「選ぶ」の中身}（\src{Lib/CM/ChowlaSelberg.lean}、\src{Lib/CM/ConjugateCurve.lean}、\src{Lib/Adelic/Witt/WittTheorem.lean} の主張と証明の骨組みを読んだ）。どれも、外から渡すパラメータではなく、「存在が証明されているものを、一つ取る」である。ただし、性質が三通りある。
+  \textbf{「選ぶ」の中身}（\src{Lib/CM/ChowlaSelberg.lean}、\src{Lib/CM/ConjugateCurve.lean}、\src{Lib/Adelic/HermitianIsometries/WittTheorem.lean} の主張と証明の骨組みを読んだ）。どれも、外から渡すパラメータではなく、「存在が証明されているものを、一つ取る」である。ただし、性質が三通りある。
   \begin{itemize}[nosep]
   \item \emph{共役な曲線の格子 $\Lambda^\sigma$}：不変量が $\sigma(g_2)$、$\sigma(g_3)$ である格子。Lean では、すでに、存在から取った定義である（\lean{CMLattice.galConjugate}）。
   \item \emph{$(\mathfrak{c}_\sigma, \gamma_\sigma)$：格子の書き方の選び方。}$\Lambda^\sigma$ は $\mathcal{O}_K$ の作用で閉じた格子なので、$\Lambda^\sigma = \Omega_\sigma\cdot\mathfrak{c}^2/N(\mathfrak{c})$ と書ける（\lean{exists_squareIdealGenerator}）。この書き方は一通りではない（$\mathfrak{c}$ はイデアル類の代表の選び方、$\Omega_\sigma$ はそれに応じて、絶対値 $1$ の数だけ動く）。$|\Omega_\sigma|$ は、格子の面積で決まるので、選び方によらない。基底を選ぶのと同じ種類の選び方である。
@@ -7332,7 +7332,7 @@ $\bar{\mathsf G}$ の有限部分集合 $t$ で、次の二つを満たすもの
 \subsection{記号と定義}
 
 \begin{definition}[平行移動したポアンカレ写像、正規化したもの]\label{thmB:def:normalized}
-\leanhead{\lean{goodPoincare}、\lean{normalizedPoincare}、\lean{seesawConst}、\lean{invGainFactor}}{New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean:31、New/UpperBound/NormalizedPoincare.lean:43、New/UpperBound/NormalizedPoincare.lean:28、New/NumberTheory/Size/PrimeLossBounds.lean:201}
+\leanhead{\lean{goodPoincare}、\lean{normalizedPoincare}、\lean{seesawConst}、\lean{invGainFactor}}{New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean:31、New/UpperBound/NormalizedPoincare.lean:43、New/UpperBound/NormalizedPoincare.lean:28、New/NumberTheory/Size/PrimeLossBounds.lean:304}
 $s \in \bar{\mathsf G}$ について、
 \begin{align*}
   \mathrm{good}_s &: \mathcal{A}_X \to \mathcal{T}, & \mathrm{good}_s &= \#\bar{\mathsf G}\cdot e_0\,s\,\mathcal{P}, \\
@@ -7876,14 +7876,14 @@ $\mathcal{A}_X^{\mathrm{int},p} \subset \mathcal{A}(X_0, \kappa_X)^{K_X}$ を、
 \textbf{ゲージと付値。}素数 $p$、埋め込み $\iota_p$、実数 $r$ と、定値の空間の上の代数的保型形式 $F$ について、$v_{\iota_p}(F) \ge r$ とは、すべての点 $g$ で、値 $F(g)$ の $g$ での $p$ 進のゲージが $p^{-r}$ 以下であることとする（\lean{GaugeLe}~$1$~$(p^{-r})$）。数 $v_{\iota_p}(F)$ が定義されているのではなく、「$\ge r$」という関係が定義されている。
 
 \begin{definition}[小さく分解しない素数]\label{ub:def:smallnonsplit}
-\leanhead{\lean{IsSmallNonsplit}、\lean{smallNonsplitPrimes}}{New/UpperBound/Divisibility/CollisionParameters.lean:19、New/NumberTheory/Size/PrimeLossBounds.lean:45}
+\leanhead{\lean{IsSmallNonsplit}、\lean{smallNonsplitPrimes}}{New/NumberTheory/Size/PrimeLossBounds.lean:30、New/NumberTheory/Size/PrimeLossBounds.lean:130}
 素数 $p$ で $p < x_1$、$\chi_K(p) \ne 1$ となるものの集合を $\mathcal{P}_{\mathrm{ns}}$ と置く。$p \in \mathcal{P}_{\mathrm{ns}}$ のとき、$p$ は $K$ で惰性か、$p = d$ である。レベル $N$ は $x_1$ 以上なので、$N \notin \mathcal{P}_{\mathrm{ns}}$。
 \end{definition}
 
 平行移動の組 $\mathbf{x} \in \mathcal{X}$ と、$\psi$ の反復持ち上げの係数・弱い係数 $\mathbf{c}$（定義~\ref{ub:def:coeff}）、制限した反復持ち上げ $\mathrm{restrictedChain}_{\psi,\mathbf{c}}$ と合成持ち上げ $\mathrm{compositeLift}_{\psi,\mathbf{c}}$（定義~\ref{ub:def:chains}）は、\ref{sec:seesaw} で定義したものを使う。この章では、上の反復持ち上げ $\mathrm{chain}_\psi(\phi_{\mathbf{x}})$ を $\mathrm{chain}(\phi_{\mathbf{x}})_m$ とも書く（\ref{sec:finitesum} の書き方）。
 
 \begin{definition}[許される損失と、素数ごとの源の部分加群]\label{ub:def:loss}
-\leanhead{\lean{loss}、\lean{allowedLoss}、\lean{divisibilityError}、\lean{collisionExponent}、\lean{fullMark}、\lean{localSourceExponent}、\lean{localSourceModule}}{New/NumberTheory/Size/PrimeLossBounds.lean:36、New/NumberTheory/Size/PrimeLossBounds.lean:69、New/Spanning/EnoughForms.lean、New/UpperBound/Divisibility/CollisionParameters.lean:29、New/UpperBound/Divisibility/MarkedPrimes.lean:237、New/UpperBound/Divisibility/LocalDivisibility.lean:407、New/UpperBound/Divisibility/LocalDivisibility.lean:414}
+\leanhead{\lean{loss}、\lean{allowedLoss}、\lean{divisibilityError}、\lean{collisionExponent}、\lean{fullMark}、\lean{localSourceExponent}、\lean{localSourceModule}}{New/NumberTheory/Size/PrimeLossBounds.lean:41、New/NumberTheory/Size/PrimeLossBounds.lean:172、New/Spanning/EnoughForms.lean、New/NumberTheory/Size/PrimeLossBounds.lean:54、New/NumberTheory/Fields/MarkedPlaces.lean:214、New/UpperBound/Divisibility/LocalDivisibility.lean:349、New/UpperBound/Divisibility/LocalDivisibility.lean:356}
 $p$ を素数とする。
 \begin{itemize}[leftmargin=*]
 \item $\mathrm{loss}_p = fa(\log b)^2/p$。ただし $p \equiv \pm 1 \pmod m$ のときは、その $m$ 倍（\lean{loss}）。
@@ -7907,13 +7907,13 @@ $p = N$ & $U^{-m/2}\bigl(\mathcal{A}^{L_0}_N\bigr)$（\lean{UpIntegralForm}） &
 \bottomrule
 \end{tabular}
 \end{center}
-$p = N$ の行の $U$ は、$\Sigma_N$ での $U$ 作用素（\lean{upOperator}）、$\mathcal{A}^{L_0}_N$ は、値が $\Sigma_N$ で格子 $L_0$ について整な源の保型形式の加群で、$U^{-m/2}(\cdot)$ は $U^{m/2}$ による逆像である（\src{New/UpperBound/Divisibility/ColengthAtLevel.lean} の注釈による）。$e^{\mathrm{loc}}_N$ は式で与えられた自然数（\lean{upIntegralExponent}）。
+$p = N$ の行の $U$ は、$\Sigma_N$ での $U$ 作用素（\lean{upOperator}）、$\mathcal{A}^{L_0}_N$ は、値が $\Sigma_N$ で格子 $L_0$ について整な源の保型形式の加群で、$U^{-m/2}(\cdot)$ は $U^{m/2}$ による逆像である（\src{New/UpperBound/Divisibility/LevelPrime/ColengthAtLevel.lean} の注釈による）。$e^{\mathrm{loc}}_N$ は式で与えられた自然数（\lean{upIntegralExponent}）。
 \end{itemize}
 \end{definition}
 $\mathcal{A}^{\mathrm{loc}}_p$ と $e^{\mathrm{loc}}_p$ は、どの素数でも式で与えられている。印 \texttt{snap-20261129-4} で、存在の主張（\lean{exists_colengthDvd_gaugeLe_compositeLift}）から、この形に書き換わった。全部の印 $\Lambda_p$ も、存在からではなく、上の規則で一つに決まる（\lean{fullMark}。条件を満たすこと（\lean{IsFullMark}）は \lean{fullMark_spec}）。
 
 \begin{definition}[正規化の定数 $c_B$]\label{ub:def:cB}
-\leanhead{\lean{gainExponent}、\lean{invGainFactor}、\lean{normalizedPoincare}}{New/NumberTheory/Size/PrimeLossBounds.lean:197、New/NumberTheory/Size/PrimeLossBounds.lean:197、New/UpperBound/NormalizedPoincare.lean:38}
+\leanhead{\lean{gainExponent}、\lean{invGainFactor}、\lean{normalizedPoincare}}{New/NumberTheory/Size/PrimeLossBounds.lean:300、New/NumberTheory/Size/PrimeLossBounds.lean:300、New/UpperBound/NormalizedPoincare.lean:38}
 素数 $p$ について $g_p = \lfloor \mathrm{gain}_p - \mathrm{err}_p\rfloor \in \mathbb{Z}$（\lean{gainExponent}）とし、
 \[
   c_B = \prod_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}} p^{-g_p} \;\in\; \mathbb{Q}_{>0}
@@ -8121,7 +8121,7 @@ $o_0(p)$ & \lean{o₀} & $22$ & 衝突の条件、例外的な素数、印の付
 まとめたものが、次の定理である。
 
 \begin{theorem}[合成持ち上げの整除性]\label{ub:thm:err}
-\leanhead{\lean{localSourceModule_spec}}{New/UpperBound/Divisibility/LocalDivisibility.lean:435}
+\leanhead{\lean{localSourceModule_spec}}{New/UpperBound/Divisibility/LocalDivisibility.lean:377}
 $p$ を素数、$\iota_p : \mathbb{C} \to \mathbb{C}_p$ を埋め込みとし、$\mathcal{A}^{\mathrm{loc}}_p$、$e^{\mathrm{loc}}_p$、$\mathrm{err}_p$ を定義~\ref{ub:def:loss} のものとする。次の三つが成り立つ。
 \begin{enumerate}[label=(\roman*),nosep]
 \item $e^{\mathrm{loc}}_p \le \mathrm{err}_p\cdot D_X$。
@@ -8141,7 +8141,7 @@ $p$ を素数、$\iota_p : \mathbb{C} \to \mathbb{C}_p$ を埋め込みとし、
 \end{enumerate}
 
 \begin{lemma}[例外的な素数：ヘッケ作用素の像での付値と、その余長]\label{ub:lem:exceptional}
-\leanhead{\lean{IsChainDatum.gaugeLe_compositeLift_of_isFullMark}、\lean{IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow}}{New/UpperBound/Divisibility/LocalDivisibility.lean:378、New/UpperBound/Divisibility/LocalDivisibility.lean:332}
+\leanhead{\lean{IsChainDatum.gaugeLe_compositeLift_of_isFullMark}、\lean{IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow}}{New/UpperBound/Divisibility/LocalDivisibility.lean:320、New/UpperBound/Divisibility/LocalDivisibility.lean:288}
 $p \in \mathcal{P}_{\mathrm{ns}}$ を例外的な素数とし、$\Lambda_p$、$\mathcal{H}_p$、$j_p$ を定義~\ref{ub:def:loss} のものとする。
 \begin{enumerate}[label=(\alph*),nosep]
 \item $p \nmid N(Q)$ となるひねり $\psi$ と、$\psi$ の反復持ち上げの係数 $\mathbf{c}$、$\varphi \in \mathcal{H}_p^{\,m}(\mathcal{A}_X^{\mathrm{int},p}) + p^{j_p}\mathcal{A}_X^{\mathrm{int},p}$ について、$v_{\iota_p}\bigl(\mathrm{compositeLift}_{\psi, \mathbf{c}}(\varphi)\bigr) \ge \mathrm{gain}_p - 2\,\mathrm{loss}_p$。
@@ -8151,7 +8151,7 @@ $p \in \mathcal{P}_{\mathrm{ns}}$ を例外的な素数とし、$\Lambda_p$、$\
 (a) の証明（本文を読んだ）は、和を二つに分ける。$\mathcal{H}_p^{\,m}$ の像の項では、全部の印 $\Lambda_p$ が誘導する素点の集合を $S$ として、$S$ の外の衝突が無くなり（\lean{IsFullMark.collisionSum_placesInducing_eq_zero}）、長い行を除いた評価（定理~\ref{ub:thm:only} の $S$ の形）で出る余り $a/x_1$ と $\mathrm{loss}_p/m$ が、低い列と $p^{\mathrm{transferExponent}}$ の分を払い（\lean{IsMarked.card_mul_transferExponent_add_sum_lowColumns_le}）、$\mathrm{gain}_p - 2\,\mathrm{loss}_p$ が出る（\lean{IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark}。主張だけ読んだ部品 \lean{IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow} を使う）。$p^{j_p}$ 倍の項では、$m\cdot\mathrm{collisionSum}_p(\emptyset) \le j_p$ なので、$p^{j_p}$ が衝突の分を払う（\lean{IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul}）。(b) は、ヘッケ作用素一つごとの余長の評価（\lean{IsMarked.isOntoUpToColength_scaledHeckeOperator}。主張だけ読んだ）を、$m\#\Lambda_p$ 個について足したもの。
 
 \begin{lemma}[レベル $N$：$U$ 作用素についての整な形式]\label{ub:lem:atN}
-\leanhead{\lean{gaugeLe_compositeLift_at_N}、\lean{upIntegralExponent_spec}}{New/UpperBound/Divisibility/ValuationAtLevel.lean:558、New/UpperBound/Divisibility/ColengthAtLevel.lean:288}
+\leanhead{\lean{gaugeLe_compositeLift_at_N}、\lean{upIntegralExponent_spec}}{New/UpperBound/Divisibility/LevelPrime/ValuationAtLevel.lean:503、New/UpperBound/Divisibility/LevelPrime/ColengthAtLevel.lean:251}
 \begin{enumerate}[label=(\alph*),nosep]
 \item ひねり $\psi$、$\psi$ の反復持ち上げの係数 $\mathbf{c}$、$\varphi \in \mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}^{\mathrm{loc}}_N$ について、$v_{\iota_N}\bigl(\mathrm{compositeLift}_{\psi, \mathbf{c}}(\varphi)\bigr) \ge -2mfb$。
 \item $e^{\mathrm{loc}}_N \le mfb\,D_X$ で、$\mathcal{A}^{\mathrm{loc}}_N$ の、値が整な源の保型形式の中での余長は $N^{e^{\mathrm{loc}}_N}$ を割る。
@@ -8166,7 +8166,7 @@ $\mathrm{err}_p$ について、次の二つと、その後の補題（和の評
 \end{itemize}
 (a)、(b) は定義~\ref{ub:def:loss} の式から直ちに出る。和の評価だけは、定理として立てる。
 \begin{lemma}[許される損失の和]\label{ub:lem:errsum}
-\leanhead{\lean{sum_divisibilityError_mul_log_le}、\lean{sum_allowedLoss_mul_log_le}}{New/NumberTheory/Size/PrimeLossBounds.lean:181、New/NumberTheory/Size/PrimeLossBounds.lean:106}
+\leanhead{\lean{sum_divisibilityError_mul_log_le}、\lean{sum_allowedLoss_mul_log_le}}{New/NumberTheory/Size/PrimeLossBounds.lean:284、New/NumberTheory/Size/PrimeLossBounds.lean:209}
 自然数の有限集合 $U$ について、$\sum_{p \in U}\mathrm{err}_p\log p \le \mathrm{errorUnit} = fa(\log b)^3$。
 \end{lemma}
 以下、(a)、(b)、補題~\ref{ub:lem:errsum} を合わせて「$\mathrm{err}_p$ の性質」と呼ぶ。定理~\ref{ub:thm:err} と違い、どれも ③ を使わない。
@@ -8176,7 +8176,7 @@ $\mathrm{err}_p$ について、次の二つと、その後の補題（和の評
 大きさの側の結論（定理~\ref{ub:thm:compsize}）と、整除性の側の結論（定理~\ref{ub:thm:err}）を、正規化の定数 $c_B$（定義~\ref{ub:def:cB}）を通して合わせる。合成持ち上げを $c_B$ で割っても整で（定理 A(b)）、大きさの二乗の対数は $2\sum_p g_p\log p$ だけ減る（定理 A(a)）。まず、$c_B$ の二つの性質を述べる。
 
 \begin{lemma}[$c_B$ の大きさ]\label{ub:lem:cBsize}
-\leanhead{\lean{log_invGainFactor_le}}{New/NumberTheory/Size/PrimeLossBounds.lean:235}
+\leanhead{\lean{log_invGainFactor_le}}{New/NumberTheory/Size/PrimeLossBounds.lean:338}
 \[
   \log c_B \;\le\; -\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + \mathrm{errorUnit} + b .
 \]
@@ -8326,7 +8326,7 @@ $m$ 本の合計 & 長い行（a-place $\tau$ ごと） & 短い行（素点 $\t
 
 前の章に置いたものは、ここでは引くだけにする：下界の側のヤング図形と、「反復持ち上げ $\to$ 段 $\to$ 組」の分かれ方は \ref{ch:rows} 章（\ref{sec:lowerdiagrams}、\ref{sec:lowersteps}、\ref{sec:steptoL}）、下の反復持ち上げと補助の持ち上げの関係（三角形）は \ref{ch:relations} 章、良いひねりの族の定義と存在は \ref{ch:goodtwists} 章（定義~\ref{def:regular}、定理~\ref{thm:regular}）にある。
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の前半（\ref{sec:lattice} から \ref{sec:mainpair} と、主項の数え方まで）で読んだ範囲。}定理・補題・定義の主張は、すべて Lean の本文を読んで照らした。証明の本文まで読んだのは、定理 C、素数ごとのひねり、持ち上げの単射性、体積の比と、そのもとの等式、良いひねりでの一本の持ち上げ、一本の持ち上げの費用、$L$ 値の積の比、主な組の比（最後の式変形の確かめの部分を除く）。その下の定理（反復持ち上げのノルム、比較の作用素の性質、試験形式、②、④、良いひねりの族の存在）は、主張だけを引く。データの数の間の不等式（$m^2tx_1 \le b$ など）は、Lean がデータの対数の上界の補題から取り出しているのを見ただけで、数値は確かめていない。ファイルは \src{New/LowerBound}、\src{New/Exchange}、\src{New/LowerBound}、\src{New/ThetaLift}、\src{New/Lattice}（New）と、\src{Lib/General/LinearAlgebra/GramDeterminant.lean}、\src{Lib/SiegelWeil/Tower/FiniteTateIntegral.lean}（Lib）。}}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の前半（\ref{sec:lattice} から \ref{sec:mainpair} と、主項の数え方まで）で読んだ範囲。}定理・補題・定義の主張は、すべて Lean の本文を読んで照らした。証明の本文まで読んだのは、定理 C、素数ごとのひねり、持ち上げの単射性、体積の比と、そのもとの等式、良いひねりでの一本の持ち上げ、一本の持ち上げの費用、$L$ 値の積の比、主な組の比（最後の式変形の確かめの部分を除く）。その下の定理（反復持ち上げのノルム、比較の作用素の性質、試験形式、②、④、良いひねりの族の存在）は、主張だけを引く。データの数の間の不等式（$m^2tx_1 \le b$ など）は、Lean がデータの対数の上界の補題から取り出しているのを見ただけで、数値は確かめていない。ファイルは \src{New/LowerBound}、\src{New/Exchange}、\src{New/LowerBound}、\src{New/ThetaLift}、\src{New/Lattice}（New）と、\src{Lib/General/MatrixMinors/GramDeterminant.lean}、\src{Lib/SiegelWeil/Tower/FiniteTateIntegral.lean}（Lib）。}}
 
 \subsection{ゴール}\label{sec:lattice}
 

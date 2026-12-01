@@ -1,5 +1,5 @@
 #!/bin/zsh
-# 並列の作業（grh-par-a/b/c のブランチ par-*、grh-edit の main）を、まとめ用の写し grh-par-merge の
+# 並列の作業（grh-par-a〜e のブランチ par-a〜e）を、まとめ用の写し grh-par-merge の
 # ブランチ merge に合わせ、全体のビルド、公理の検査、残りの存在定理の数を出す。監視のチャットの道具。
 #   study/tools/par_merge.sh            合わせてビルドする
 #   study/tools/par_merge.sh --status   各担当の新しいコミットを見るだけ
@@ -9,7 +9,7 @@
 set -u
 ROOT=${0:A:h:h:h}
 cd $ROOT/grh-par-merge || exit 1
-typeset -A BR=(a par-a b par-b c par-c d main e par-e)
+typeset -A BR=(a par-a b par-b c par-c d par-d e par-e)
 # 担当の外の編集を調べる起点：最後に配り直したコミット（study/private/par/base に書く）
 BASE=$(cat $ROOT/study/private/par/base 2>/dev/null || echo dbc2ad6)
 git fetch -q --all

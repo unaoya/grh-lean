@@ -1,42 +1,19 @@
 module
 
-public import New.AutomorphicForm.RamifiedSourceForms.Integrality
-public import New.UpperBound.Divisibility.JetExponent
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
+public import New.NumberTheory.Fields.PrimeDecomposition
+public import New.NumberTheory.Size.PrimeLossBounds
 public import New.Setting.CyclotomicPlaceOrder
+public import New.Setting.ScaleAndTowerBounds
 
 /-!
-# Marked primes above `p`, full marks and the scaled Hecke operator
+# Marked sets of finite places and exceptional primes
 
-Fix a prime `p` and an embedding `ι : ℂ → ℂ_[p]`. Each infinite place of `E` then induces a prime
-above `p`. A finite set `Λ` of such primes is marked if it is disjoint from its conjugate and each
-member is induced by an a-place; the definition also asks that `p` be exceptional and below `x₁`.
-A *full mark* is a marked set that contains, for each a-place, the prime it induces or the
-conjugate of that prime.
-This file shows that a full mark exists and defines, with `A_𝔩` the number
-`New.Data.heckeScalingExponent` of a prime `𝔩`, a scaled Hecke operator on the space
-`D.SourceForm` of source forms.
-
-## Main definitions and results
-
-* `New.Data.IsFullMark`: a marked set that meets each pair of a prime induced by an a-place and its
-  conjugate.
-* `New.Data.fullMark_spec`: a full mark exists for every exceptional `p < x₁`.
-* `New.Data.IsMarked.scaledHeckeOperator`: the operator `p ^ A_𝔩 • T_{𝔩,𝔯}` at a marked prime, on
-  the space of source forms.
-
-Notions from other files:
-* `New.Data.aPlaces`: The `a`-places: the infinite places of `E` whose class in `(ℤ/q₁)ˣ` is `1`
-  modulo `q₀`.
-* `New.Data.IsExceptional`, `New.Data.ceilLogLifts`: A condition on `p` alone: `(p/d) = -1`,
-  `p ≢ ±1` modulo `m`, and the order `o₀` of `-p` modulo `q₀` is odd and at most `𝔯`, the least
-  natural number with `m ≤ p^𝔯`.
-* `New.placeOfEmb`: The prime of `E` induced by an embedding `σ : E →+* F` into an ultrametric
-  normed field over `ℚ_p`: the centre on the integers of `E` of the valuation ring
-  `{x : E | ‖σ x‖ ≤ 1}`.
-* `New.Data.placeOfInt`: The infinite place of E named by the class of the integer ν modulo q₁ if ν
-  is prime to q₁, and the identity place otherwise.
-* `New.Data.lowColumns`: the number of columns at `τ` of height below `n_{j+1}` and different
-  from `1`.
+A choice of p-adic embedding sends each infinite place to a prime above p.
+A marked set is disjoint from its conjugate and consists of primes induced by
+a-places, for an exceptional prime below the cutoff. A full mark meets each
+conjugate pair of primes induced by an a-place.
 -/
 
 @[expose] public section
@@ -498,117 +475,276 @@ an a-place) is split (`l.IsSplit`): `l` differs from its complex conjugate. -/
 lemma IsMarked.isSplit (h : D.IsMarked Λ) (hl : l ∈ Λ) : l.IsSplit :=
   fun h_eq : star l = l ↦ h.star_notMem l hl (by rwa [h_eq])
 
-/-- Let `Λ` be a marked set of primes of `E` above `p` and `l ∈ Λ`. In the finite adelic unitary
-group with basis indexed by `D.X 0`, the group `maxCompactAt (D.X 0) l` of elements of the standard
-maximal compact subgroup that are trivial away from `l` and `star l` lies in `D.levelX 0`, the level
-that fixes the forms of `D.SourceForm`. -/
-lemma IsMarked.maxCompactAt_le_levelX (h : D.IsMarked Λ) (hl : l ∈ Λ) :
-    maxCompactAt (D.X 0) l ≤ D.levelX 0 := by
-  -- Neither `l` nor its conjugate contains `piM * piN`, whose norm `M * N` is prime to `p`.
-  have h_notMem (v : FinPlace D.E) (hv : ↑p ∈ v.asIdeal) : D.piM * D.piN ∉ v.asIdeal := by
-    intro h_mem
-    have h_norm : ((D.M * D.N : ℕ) : NumberField.RingOfIntegers D.E) ∈ v.asIdeal := by
-      rw [Nat.cast_mul, ← piM_mul_star, ← piN_mul_star, mul_mul_mul_comm]
-      exact v.asIdeal.mul_mem_right _ h_mem
-    obtain ⟨-, -, h_ndvd⟩ := h.not_dvd_M_mul_N
-    exact h_ndvd ((v.natCast_mem_iff_dvd hv).1 h_norm)
-  have h_le : maxCompactAt (D.X 0) l ≤ principalLevel (D.X 0) (D.piM * D.piN) := by
-    refine inf_supportedOn_le_principalLevel fun w hw ↦ ?_
-    obtain rfl : w = l := hw
-    exact ⟨h_notMem w (h.natCast_mem_asIdeal hl),
-      h_notMem (star w) (by simpa [mem_star_place] using h.natCast_mem_asIdeal hl)⟩
-  exact h_le.trans (D.principalLevel_le_levelX 0)
-
-/-- The operator `p ^ A_𝔩 • T_{𝔩,𝔯}` on `D.SourceForm`, as an endomorphism over `embValRing`; here
-`T_{𝔩,𝔯}` is the Hecke operator at the marked prime `𝔩` of index `𝔯 = D.ceilLogLifts p`, which
-preserves `D.SourceForm`. -/
-noncomputable def IsMarked.scaledHeckeOperator (h : D.IsMarked Λ) (l : Λ) :
-    Module.End embValRing D.SourceForm :=
-  LinearMap.restrictScalars embValRing <|
-    (p : ℂ) ^ heckeScalingExponent l.1 •
-      (heckeSplit (algFormRep D.columnCount (D.lastEntry 0)) (h.isSplit l.2)
-        (D.ceilLogLifts p)).restrict
-        fun _ hv ↦
-          -- a vector of level `D.levelX 0` is spherical at `l`, by
-          -- `maxCompactAt_le_levelX`
-          heckeSplit_mem_levelSpace _ (D.ceilLogLifts p)
-            (levelSpace_anti (h.maxCompactAt_le_levelX l.2) hv) IsLevel.le hv
-
-/-! ### Collisions and full marks -/
-
-/-- Let `Λ` be a full mark: a marked set that contains, for each a-place, the induced prime or its
-conjugate. A collision outside `placesInducing Λ` is a pair `(τ, e)` with `e` odd such that `τ` and
-its product with the place `D.placeOfInt (-p ^ e)` are a-places that induce no prime of `Λ`. Then
-`collisionSum`, the sum of `D.a / p ^ e` over these collisions, is zero. -/
-lemma IsFullMark.collisionSum_placesInducing_eq_zero (h : D.IsFullMark Λ) :
-    D.collisionSum p (placesInducing Λ) = 0 := by
-  -- In a collision `(τ, e)` the a-place `τ` induces no prime of `Λ`, so it induces the conjugate of
-  -- one. As `e` is odd, the partner `-p ^ e τ` then induces a prime of `Λ`: there is no collision.
-  have h_none (τ : D.Φ) (e : ℕ) : ¬D.IsCollision p (placesInducing Λ) τ e := by
-    intro hc
-    obtain ⟨-, h_odd, -⟩ := hc.ne_and_odd_and_dvd
-    obtain ⟨-, hτ, h_partner⟩ := hc
-    obtain ⟨h_aPlace, h_notMem⟩ : τ ∈ D.aPlaces ∧ τ ∉ placesInducing Λ := mem_sdiff.1 hτ
-    have h_conj : τ ∈ placesInducingConj Λ := by
-      simpa using (h.mem_or_star_mem τ h_aPlace).resolve_left (by simpa using h_notMem)
-    exact notMem_sdiff_of_mem_right
-      ((h.toIsMarked.neg_pow_mul_mem_placesInducing_iff h_odd τ).2 h_conj) h_partner
-  simp [collisionSum, h_none]
-
 end MarkedPrimes
 
-/-! ## The cost of the low columns at the places inducing `Λ` -/
+section PlaceOrbit
 
-section LowColumns
+open ZMod Nat Parameters
 
-open Finset Real Nat
+/-- Let `p` be inert in the imaginary quadratic field of discriminant datum `P.d`
+(`chiK P.d p = -1`), let `o₀` be odd, let `τ` be an a-place and let `N` be the order of the `o₀`-th
+power of the place named by `-p`. Then some injective family `t` of places, indexed modulo `N`, goes
+from each member to the next by multiplication with the place named by `-p ^ o₀` and consists of
+exactly the a-places that induce the same prime as `τ` or its conjugate prime. -/
+noncomputable def aPlaceOrbit {P : Parameters} (D : Data P) (p : ℕ) (τ : D.Φ)
+    (i : ZMod (orderOf (D.placeOfInt (-p) ^ D.o₀ p))) : D.Φ :=
+  (D.placeOfInt (-p) ^ D.o₀ p) ^ i.val * τ
 
-variable {P : Parameters} {D : Data P} {p : ℕ} [q : Fact p.Prime] {j : ℕ}
+/-- The orbit `aPlaceOrbit p τ` is injective and enumerates the a-places over the conjugate pair. -/
+theorem aPlaceOrbit_spec {P : Parameters} {p : ℕ} (D : Data P) [Fact p.Prime]
+    [PadicPlace p]
+    (h_inert : chiK P.d p = -1) (ho₀_odd : Odd (D.o₀ p)) {τ : D.Φ} (hτ : τ ∈ D.aPlaces)
+    [NeZero (orderOf (D.placeOfInt (-p) ^ D.o₀ p))] :
+    let t := D.aPlaceOrbit p τ
+    t.Injective ∧
+      (∀ i : ZMod (orderOf (D.placeOfInt (-p) ^ D.o₀ p)),
+        t (i + 1) = D.placeOfInt (-p ^ D.o₀ p) * t i) ∧
+      ∀ σ : D.Φ,
+        σ ∈ Set.range t ↔
+          σ ∈ D.aPlaces ∧
+          (inducedPlace σ = inducedPlace τ ∨ inducedPlace σ = star (inducedPlace τ)) := by
+  set o : ℕ := D.o₀ p
+  let c : D.Φ := D.placeOfInt (-p) ^ o
+  change
+    let t := fun i : ZMod (orderOf c) ↦ c ^ i.val * τ
+    t.Injective ∧
+      (∀ i : ZMod (orderOf c),
+        t (i + 1) = D.placeOfInt (-p ^ o) * t i) ∧
+      ∀ σ : D.Φ,
+        σ ∈ Set.range t ↔
+          σ ∈ D.aPlaces ∧
+          (inducedPlace σ = inducedPlace τ ∨ inducedPlace σ = star (inducedPlace τ))
+  dsimp only
+  refine ⟨fun _ _ ↦ ?_, fun i ↦ ?_, fun σ ↦ ?_⟩
+  · simp [c, pow_inj_mod, ← natCast_eq_natCast_iff']
+  · simp [← ho₀_odd.neg_pow, ← placeOfInt_pow, c, _root_.pow_succ', val_add, val_one_eq_one_mod,
+      mul_assoc]
+  · -- The places inducing `inducedPlace τ` or its conjugate are the `placeOfInt (-p) ^ i * τ`, and
+    -- such a place is an a-place exactly if `o ∣ i`.
+    have h_aPlace_iff (i : ℕ) : D.placeOfInt (-p) ^ i * τ ∈ D.aPlaces ↔ o ∣ i := by
+      simp_all [o, aPlaces, o₀, orderOf_dvd_iff_pow_eq_one]
+    have h_range : σ ∈ Set.range (fun i : ZMod (orderOf c) ↦ c ^ i.val * τ) ↔
+        ∃ k : ℕ, D.placeOfInt (-p) ^ (o * k) * τ = σ := by
+      simp [natCast_zmod_surjective.exists, c, pow_mul]
+    rw [h_range, inducedPlace_eq_or_star_iff h_inert]
+    constructor
+    · rintro ⟨k, rfl⟩
+      exact ⟨(h_aPlace_iff _).2 (dvd_mul_right o k), o * k, rfl⟩
+    · rintro ⟨h_mem, i, rfl⟩
+      obtain ⟨k, rfl⟩ := (h_aPlace_iff i).1 h_mem
+      exact ⟨k, rfl⟩
 
-/-- Let `j < m`, the number of lifts, and let the set `Λ` of primes of `E` be marked: it is disjoint
-from its conjugate, its primes are induced by a-places, and `p < x₁` is exceptional. Let `L` be the
-number of low columns, those of height below the rank `n_{j+1}` and other than `1`, in the diagrams
-`D.columnCount` at the places that induce a prime of `Λ`. Let `r = ceilLogLifts p` be least with
-`m ≤ p ^ r`, and `ν_p = transferExponent p = r f (n_m + r)`, where `f` is the number of infinite
-places and `n_i = D.n i`. Then `#Λ ν_p + r L` is at most `loss p / m`, plus `a / x₁` for each
-a-place inducing a prime of `Λ`. Here `a = x b` is the product of two scales of the data, and
-`loss p` is `f a (log b)² / p`, times `m` if `p ≡ ±1` modulo `m`. -/
-lemma IsMarked.card_mul_transferExponent_add_sum_lowColumns_le (hj : j < D.m) [PadicPlace p]
-    {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) :
-    #Λ * D.transferExponent p + D.ceilLogLifts p * ∑ σ ∈ placesInducing Λ, D.lowColumns j σ ≤
-      D.loss p / D.m + #(D.aPlaces ∩ placesInducing Λ) * (D.a / D.x₁) := by
-  -- The size of `p < x₁`, as an instance for `D.le_of_hasLogBound`.
-  have hp_size : D.HasLogUpper p D.logX₁ :=
-    D.hasLogUpper_of_le_of_nonneg hΛ.isSmallNonsplit.1.le p.cast_nonneg
-  have hp : 0 < p := q.1.pos
-  have h_place (σ : D.Φ) (hσ : σ ∈ placesInducing Λ) :
-      D.ceilLogLifts p * (D.lowColumns j σ : ℝ) ≤ D.a / p / D.m + ite (σ ∈ D.aPlaces) (D.a / D.x₁)
-        0 := by
-    obtain ⟨h_inert, -, h_odd, h_order⟩ := hΛ.isExceptional
-    -- A place inducing a prime of `Λ` is not a b-place, so it has about `a / x₁` low columns.
-    grw [lowColumns_le hj σ, hΛ.cast_weight_eq σ (.inl (by simpa using hσ))]
-    obtain hpm | hmp := le_total p D.m
-    · grw [hpm]
-      split <;> simpa using D.le_of_hasLogBound
-    · -- Here `ceilLogLifts p = 1`, so the odd number `o₀ p ≤ ceilLogLifts p` is `1`: the orbit of
-      -- the a-place that induces `inducedPlace σ` under `-p` consists of a-places, and `σ` lies on
-      -- it.
-      have h_one : D.ceilLogLifts p = 1 := clog_eq_one D.nat_le_of_hasLogBound hmp
-      have h_aPlace : σ ∈ D.aPlaces := by
-        have h_induced : inducedPlace σ ∈ Λ := by simpa using hσ
-        have ⟨ha, hind⟩ := hΛ.inducingAPlace_spec h_induced
-        grind [inducedPlace_eq_or_star_iff, aPlaces, one_pow, o₀,
-          orderOf_eq_one_iff]
-      grw [h_one, ite_eq_left h_aPlace, add_comm]
-      simpa using D.le_of_hasLogBound
-  grw [cast_sum, mul_sum, sum_le_sum h_place, ← le_loss, hΛ.card_le, transferExponent]
-  -- What remains once the sums over the a-places cancel holds by orders of magnitude.
-  suffices (D.f ^ 2 * D.ceilLogLifts p * (D.n D.m + D.ceilLogLifts p) * p +
-      #(placesInducing Λ) * D.a / D.m : ℝ) ≤ D.f * D.a * D.logB ^ 2 / D.m by
-    simpa [inter_comm, ← add_assoc, sum_add_distrib, field]
-  exact D.le_of_hasLogBound
+end PlaceOrbit
 
-end LowColumns
+section Ring
+
+open Finset ZMod Nat Parameters RingHom Module Real IsLocalization AtPrime NumberField
+  ComplexConjugate
+
+variable {P : Parameters} {D : Data P} {p : ℕ} [Fact p.Prime] [PadicPlace p] {l : FinPlace D.E}
+
+open scoped Classical in
+/-- The embedding at the infinite place `σ`, composed with conjugation if `σ` does not induce the
+prime `l`. -/
+noncomputable def embeddingToward (l : FinPlace D.E) (σ : D.Φ) : D.E →+* ℂ :=
+  if inducedPlace σ = l then Φ σ else (Φ σ).comp conj
+
+/-- If `σ` induces `l` or its conjugate, then `embeddingToward l σ` induces `l`. -/
+lemma placeOfEmb_embeddingToward {σ : D.Φ} (hσ : inducedPlace σ = l ∨ inducedPlace σ = star l) :
+    placeOfEmb (ιₚ.comp (embeddingToward l σ)) = l := by
+  rw [embeddingToward]
+  split_ifs with h
+  · exact h
+  · rw [← comp_assoc, placeOfEmb_comp_star]
+    exact star_eq_iff_star_eq.1 (hσ.resolve_left h).symm
+
+/-- If `σ` induces `l` or its conjugate, then `embeddingToward l σ` maps the valuation ring of `l`
+into `embValRing`. -/
+lemma embeddingToward_mem_embValRing {σ : D.Φ} (hσ : inducedPlace σ = l ∨ inducedPlace σ = star l)
+    {x : D.E} (hx : x ∈ l.valuationSubringAtPrime D.E) : embeddingToward l σ x ∈ embValRing := by
+  rw [l.valuationSubringAtPrime_eq_valuationSubring, Valuation.mem_valuationSubring_iff,
+    ← placeOfEmb_embeddingToward hσ] at hx
+  exact (isEquiv_placeOfEmb (ιₚ.comp (embeddingToward l σ))).le_one_iff_le_one.2 hx
+
+/-- For an infinite place `σ` that induces `l` or its conjugate, `embeddingToward l σ` as a map
+from the valuation ring of `l` to `embValRing`. -/
+noncomputable def letterEmbedding (σ : D.Φ) (hσ : inducedPlace σ = l ∨ inducedPlace σ = star l) :
+    l.valuationSubringAtPrime D.E →+* embValRing :=
+  (embeddingToward l σ).restrict _ _ fun _ ↦ embeddingToward_mem_embValRing hσ
+
+lemma coe_letterEmbedding (σ : D.Φ) (hσ : inducedPlace σ = l ∨ inducedPlace σ = star l)
+    (x : l.valuationSubringAtPrime D.E) : (letterEmbedding σ hσ x : ℂ) = embeddingToward l σ x :=
+  rfl
+
+lemma not_isUnit_natCast_embValRing : ¬IsUnit (p : embValRing) := by
+  rw [← mem_nonunits_iff, ← IsLocalRing.mem_maximalIdeal, Valuation.mem_maximalIdeal_iff]
+  change ‖ιₚ (p : ℂ)‖ < 1
+  simpa using norm_p_lt_one
+
+/-- Let `D` be data for the parameters `P`, let `p` be inert in the imaginary quadratic field, let
+`l` be a split finite place of `D.E` and let `e` be odd. The infinite places form a group `(ℤ/q₁)ˣ`,
+in which an integer prime to `q₁` names its class; let `σ'` be the product of `σ` and the place
+named by `-p ^ e`, and let the primes induced by both through `ιₚ : ℂ → ℂ_p` be `l` or its
+conjugate. For every `x` in the valuation ring of `l`, the image of `x` under `letterEmbedding σ'`
+is congruent modulo `p` to the `p ^ e`-th power of its image under `letterEmbedding σ`. -/
+lemma dvd_letterEmbedding_sub_pow {P : Parameters} {D : Data P} {p : ℕ} [Fact p.Prime]
+    [PadicPlace p] {l : FinPlace D.E} (h_inert : chiK P.d p = -1) (hl : l.IsSplit) {e : ℕ}
+    (he : Odd e) {σ σ' : D.Φ} (h_next : σ' = D.placeOfInt (-p ^ e) * σ)
+    (hσ : inducedPlace σ = l ∨ inducedPlace σ = star l)
+    (hσ' : inducedPlace σ' = l ∨ inducedPlace σ' = star l) (x : l.valuationSubringAtPrime D.E) :
+    (p : embValRing) ∣ letterEmbedding σ' hσ' x - letterEmbedding σ hσ x ^ p ^ e := by
+  -- Reduce modulo `p`. It is enough to compare the two ring maps on the integers of `E`. There
+  -- the automorphism `g` named by `-p ^ e` satisfies `g a ≡ (star a) ^ p ^ e`.
+  have : CharP (embValRing ⧸ Ideal.span {(p : embValRing)}) p :=
+    CharP.quotient _ p not_isUnit_natCast_embValRing
+  let red : embValRing →+* embValRing ⧸ Ideal.span {(p : embValRing)} := Ideal.Quotient.mk _
+  let j : 𝓞 D.E →+* l.valuationSubringAtPrime D.E := algebraMap _ _
+  let ψ : 𝓞 D.E →+* embValRing ⧸ Ideal.span {(p : embValRing)} :=
+    (red.comp (letterEmbedding σ hσ)).comp j
+  let g : 𝓞 D.E →+* 𝓞 D.E := galOfPlaceInt (P.placeOfInt D.towerExp (-p ^ e))
+  have h_frob (a : 𝓞 D.E) : ψ (g a) = ψ (star a) ^ p ^ e := by
+    have h_dvd : ψ p ∣ ψ (star a ^ p ^ e - g (star (star a))) :=
+      map_dvd ψ (natCast_dvd_pow_sub_galOfPlaceInt_star h_inert he (star a))
+    have hp_zero : ψ p = 0 := (map_natCast ψ p).trans (CharP.cast_eq_zero _ p)
+    rwa [hp_zero, zero_dvd_iff, map_sub, map_pow, star_star, sub_eq_zero, eq_comm] at h_dvd
+  -- Exactly one of `σ` and `σ'` induces `l`, so exactly one embedding is conjugated.
+  have h_shift (a : 𝓞 D.E) :
+      letterEmbedding σ' hσ' (j (star a)) = letterEmbedding σ hσ (j (g a)) := by
+    have hl_ne : star l ≠ l := hl
+    have h_conj : inducedPlace σ' = star (inducedPlace σ) := by
+      rw [h_next, D.inducedPlace_neg_pow_mul_of_odd h_inert he]
+    have h_emb : Φ σ (g a : D.E) = Φ σ' a := by
+      rw [h_next, mul_comm _ σ, phi_mul]
+      rfl
+    ext
+    rw [coe_letterEmbedding, coe_letterEmbedding, embeddingToward, embeddingToward, h_conj]
+    obtain h | h := hσ
+    · rw [h, ite_eq_right hl_ne, ite_eq_left rfl]
+      change Φ σ' (star (star (a : D.E))) = Φ σ (g a : D.E)
+      rw [star_star, h_emb]
+    · rw [h, star_star, ite_eq_left rfl, ite_eq_right hl_ne]
+      change Φ σ' (star (a : D.E)) = Φ σ (star (g a : D.E))
+      rw [map_star_complex, map_star_complex, h_emb]
+  have h_hom : red.comp (letterEmbedding σ' hσ') =
+      (iterateFrobenius _ p e).comp (red.comp (letterEmbedding σ hσ)) := by
+    refine ringHom_ext l.asIdeal.primeCompl (RingHom.ext fun a ↦ ?_)
+    obtain ⟨b, rfl⟩ : ∃ b : 𝓞 D.E, star b = a := star_involutive.surjective a
+    change red (letterEmbedding σ' hσ' (j (star b))) = ψ (star b) ^ p ^ e
+    rw [h_shift, ← h_frob b]
+    rfl
+  exact Ideal.mk_span_eq_iff_dvd_sub.1 (RingHom.congr_fun h_hom x)
+
+omit [PadicPlace p] in
+/-- Let `p` be exceptional: inert in the imaginary quadratic field, not `±1` modulo the number `D.m`
+of lifts, and with `D.o₀ p` odd and at most `D.ceilLogLifts p`. Then the residue field of a prime
+`l` of `D.E` above `p` has `p ^ o` elements, where `o = orderOf (D.placeOfInt (-p))` is the order of
+the infinite place named by `-p`. -/
+lemma IsExceptional.card_residueField (h_served : D.IsExceptional p)
+    (hpl : (p : 𝓞 D.E) ∈ l.asIdeal) :
+    Nat.card (IsLocalRing.ResidueField (l.valuationSubringAtPrime D.E)) =
+      p ^ orderOf (D.placeOfInt (-p)) := by
+  have h_even : 2 ∣ orderOf (D.placeOfInt (-p)) := D.m_even.two_dvd.trans h_served.m_dvd_orderOf
+  calc Nat.card (IsLocalRing.ResidueField (l.valuationSubringAtPrime D.E))
+      = l.q := (Nat.card_congr (equivQuotMaximalIdeal l.asIdeal _).toEquiv).symm
+    _ = p ^ (orderOf (D.placeOfInt (-p))).lcm 2 :=
+      q_eq_pow_lcm_of_inert hpl h_served.chiK_eq_neg_one
+    _ = p ^ orderOf (D.placeOfInt (-p)) := by rw [Nat.lcm_eq_left h_even]
+
+/-- Square of the positive real root embedded in the complex numbers. -/
+lemma complexSqrtPrime_sq (p : ℕ) : ((Real.sqrt p : ℂ) ^ 2) = p := by
+  exact_mod_cast Real.sq_sqrt (Nat.cast_nonneg p : 0 ≤ (p : ℝ))
+
+/-- The integral square root used in the Frobenius cycle. -/
+noncomputable def integralSqrtPrime (p : ℕ) [Fact p.Prime] [PadicPlace p] : embValRing :=
+  ⟨(Real.sqrt p : ℂ), by
+    have h := natCast_mem embValRing p
+    rw [← complexSqrtPrime_sq p] at h
+    simpa [pow_le_one_iff] using h⟩
+
+end Ring
+
+section MarkedPrimeBounds
+
+open Fact Finset Real Parameters
+
+variable {P : Parameters} {D : Data P} {ϑ : D.Twist}
+  {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] {Λ : Finset (FinPlace D.E)}
+
+/-- Let `p` be coprime to the level `ϑ.normQ` of the twist. A prime of a marked set `Λ` above
+`p` contains none of this level, the element `D.piMBar` of norm `D.M`, its conjugate `D.piM`
+and the prime `D.N`: it contains `p`, which is prime to `ϑ.normQ` and to `D.M * D.N`. -/
+lemma IsMarked.notMem_asIdeal (hQ : p.Coprime ϑ.normQ) {Λ : Finset (FinPlace D.E)}
+    (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ) :
+    ↑ϑ.normQ ∉ l.asIdeal ∧
+    D.piM ∉ l.asIdeal ∧
+    algebraMap (NumberField.RingOfIntegers P.K) (NumberField.RingOfIntegers D.E) D.piMBar ∉
+      l.asIdeal ∧
+    ↑D.N ∉ l.asIdeal := by
+  obtain ⟨-, -, hp_notDvd⟩ : ¬p ∣ D.M ∧ p ≠ D.N ∧ ¬p ∣ D.M * D.N := hΛ.not_dvd_M_mul_N
+  have h_level : ↑ϑ.normQ ∉ l.asIdeal := l.isPrime.notMem_of_isCoprime_of_mem hQ.cast
+    (hΛ.natCast_mem_asIdeal hl)
+  -- In the prime `l` above `p` the product `D.M * D.N = D.piM * star D.piM * D.N` is not contained.
+  have h_MN : ↑(D.M * D.N) ∉ l.asIdeal := by rwa [l.natCast_mem_iff_dvd (hΛ.natCast_mem_asIdeal hl)]
+  rw [Nat.cast_mul, ← piM_mul_star, l.isPrime.mul_mem_iff_mem_or_mem,
+    l.isPrime.mul_mem_iff_mem_or_mem, not_or, not_or] at h_MN
+  obtain ⟨⟨h_piM, h_piMBar⟩, h_N⟩ := h_MN
+  refine ⟨h_level, h_piM, ?_, h_N⟩
+  simpa using h_piMBar
+
+/-- Half the Frobenius order for a marked prime. -/
+noncomputable def markedHalfDegree (p : ℕ) : ℕ := orderOf (D.placeOfInt (-p)) / 2
+
+/-- A marked prime has norm `p ^ (2 h)` with `2 h ≤ f`, for `f = D.f` the number of infinite places
+of `D.E`: the exponent is the order of `D.placeOfInt (-p)`, which is even. -/
+lemma IsMarked.markedHalfDegree_spec (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ) :
+    l.q = (p ^ D.markedHalfDegree p) ^ 2 ∧ 2 * D.markedHalfDegree p ≤ D.f := by
+  obtain ⟨h, h_order⟩ : 2 ∣ orderOf (D.placeOfInt (-p)) :=
+    D.m_even.two_dvd.trans hΛ.isExceptional.m_dvd_orderOf
+  have hh : D.markedHalfDegree p = h := by simp [markedHalfDegree, h_order]
+  rw [hh]
+  refine ⟨?_, h_order.ge.trans orderOf_le_card_univ⟩
+  simp [q_eq_pow_lcm_of_inert (hΛ.natCast_mem_asIdeal hl) hΛ.isExceptional.1, h_order, pow_mul']
+
+/-- Let `Λ` be a marked set of primes of `E` above the exceptional non-split prime `p < x₁`: it is
+disjoint from its conjugate and each of its primes is induced by an a-place. Let
+`A_l = heckeScalingExponent l`, which is `a` times the number of a-places that induce `l`,
+`j_p = collisionExponent p = ⌈2 m f a / p⌉`, `m` the number of lifts and `f` the number of infinite
+places of `E`. Then `m` times the sum over `l ∈ Λ` of `12 A_l / (m p) + j_p / (m ^ 2 f)`, the
+colength exponent per dimension of the scaled Hecke operator at `l`, is at most `loss p`, which is
+`f a (log b)² / p`, times `m` if `p ≡ ±1` modulo `m`. -/
+lemma IsMarked.mul_sum_heckeScalingExponent_le_loss (hΛ : D.IsMarked Λ) :
+    D.m * ∑ l ∈ Λ, (12 * D.heckeScalingExponent l / (D.m * p) +
+      1 / (D.m ^ 2 * D.f) * D.collisionExponent p : ℝ) ≤ D.loss p := by
+  have hp_pos : (0 : ℝ) < p := mod_cast hp.1.pos
+  have hm_pos : (0 : ℝ) < D.m := HasLogBound.pos D
+  have hf_pos : (0 : ℝ) < D.f := HasLogBound.pos D
+  -- Each a-place induces one prime, so the `A_l` add up to at most `a f`.
+  have h_sum : ∑ l ∈ Λ, heckeScalingExponent l ≤ D.a * D.f :=
+    (sum_heckeScalingExponent Λ).trans_le (Nat.mul_le_mul_left _ (card_le_univ _))
+  have h_exponent : (D.collisionExponent p : ℝ) ≤ 2 * D.m * D.f * D.a / p + 1 := by
+    rw [collisionExponent]
+    exact (Nat.ceil_lt_add_one (by positivity)).le.trans_eq (by ring)
+  have h_size : (14 * D.f * D.a + p / D.m : ℝ) ≤ D.f * D.logB ^ 2 * D.a := by
+    -- The size of `p < x₁`, as an instance for `D.le_of_hasLogBound`.
+    have hp_size : D.HasLogUpper p D.logX₁ :=
+      D.hasLogUpper_of_le_of_nonneg hΛ.isSmallNonsplit.1.le p.cast_nonneg
+    exact D.le_of_hasLogBound
+  calc D.m * ∑ l ∈ Λ, (12 * D.heckeScalingExponent l / (D.m * p) +
+          1 / (D.m ^ 2 * D.f) * D.collisionExponent p : ℝ)
+      = D.m * (12 * (∑ l ∈ Λ, heckeScalingExponent l : ℕ) / (D.m * p) +
+          #Λ * (1 / (D.m ^ 2 * D.f) * D.collisionExponent p)) := by
+        rw [sum_add_distrib, ← sum_div, ← mul_sum, sum_const, nsmul_eq_mul, Nat.cast_sum]
+    _ ≤ D.m * (12 * (D.a * D.f : ℕ) / (D.m * p) +
+          D.f * (1 / (D.m ^ 2 * D.f) * (2 * D.m * D.f * D.a / p + 1))) := by
+        gcongr
+        exact hΛ.card_le
+    _ = (14 * D.f * D.a + p / D.m) / p := by
+        push_cast
+        field
+    _ ≤ D.f * D.logB ^ 2 * D.a / p := div_le_div_of_nonneg_right h_size hp_pos.le
+    _ ≤ D.loss p := (mul_div_assoc _ _ _).trans_le (D.le_loss p)
+
+end MarkedPrimeBounds
 
 end New.Data
 

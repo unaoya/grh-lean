@@ -1,6 +1,6 @@
 module
 
-public import New.UpperBound.ElementaryDivisors.RootLemma
+public import New.ElementaryDivisors.RootLemma
 
 /-!
 # The substitution by Frobenius powers of generic matrices; weight and defect

@@ -9,7 +9,7 @@ public import New.ThetaFunction.Vacuum.IntegralVacuum
 public import Lib.CM.FiniteLattices
 public import Lib.Weil.ThetaFunctionals.CanonicalTheta
 public import New.ThetaFunction.Vacuum.TightFrames
-public import New.UpperBound.Seesaw.AdmissibleEvaluation
+public import New.ThetaLift.EdgePairs.AdmissibleEvaluation
 public import New.AutomorphicForm.Levels.TwistLevelContainment
 public import New.UpperBound.Seesaw.LevelIdeles
 public import New.Exchange.DeterminantProducts.StackedDeterminant

@@ -1,12 +1,14 @@
 module
 
+public import New.AutomorphicForm.RamifiedSourceForms.Integrality
+public import Lib.Weil.Unramified.HeckeTransfer
+public import New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces
 public import New.NumberTheory.Fields.ChosenPlaces.PadicGeneratorNorm
 public import New.UpperBound.Divisibility.ChainValuation
-public import New.Setting.CyclotomicPlaceOrder
-public import New.UpperBound.Divisibility.MarkedPrimes
+public import New.UpperBound.Divisibility.ExceptionalPrimes.MarkedPrimes
 public import New.UpperBound.Divisibility.JetExponent
 public import New.JetEstimates.Kernels.ThetaLiftGauge
-public import New.UpperBound.Divisibility.CharactersAtLevel
+public import New.ThetaLift.RankTwistSpaceCharacter
 
 /-!
 # Valuations of lifts at non-split primes
@@ -385,27 +387,6 @@ lemma IsMarked.ω_ofSplitPlaces_mem_raises (hΛ : D.IsMarked Λ) (ϑ : D.Twist) 
 
 /-! ## Hecke transfer along the chain of lifts -/
 
-/-- Let `p` be coprime to the level `ϑ.normQ` of the twist. A prime of a marked set `Λ` above
-`p` contains none of this level, the element `D.piMBar` of norm `D.M`, its conjugate `D.piM`
-and the prime `D.N`: it contains `p`, which is prime to `ϑ.normQ` and to `D.M * D.N`. -/
-lemma IsMarked.notMem_asIdeal (hQ : p.Coprime ϑ.normQ) {Λ : Finset (FinPlace D.E)}
-    (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ) :
-    ↑ϑ.normQ ∉ l.asIdeal ∧
-    D.piM ∉ l.asIdeal ∧
-    algebraMap (NumberField.RingOfIntegers P.K) (NumberField.RingOfIntegers D.E) D.piMBar ∉
-      l.asIdeal ∧
-    ↑D.N ∉ l.asIdeal := by
-  obtain ⟨-, -, hp_notDvd⟩ : ¬p ∣ D.M ∧ p ≠ D.N ∧ ¬p ∣ D.M * D.N := hΛ.not_dvd_M_mul_N
-  have h_level : ↑ϑ.normQ ∉ l.asIdeal := l.isPrime.notMem_of_isCoprime_of_mem hQ.cast
-    (hΛ.natCast_mem_asIdeal hl)
-  -- In the prime `l` above `p` the product `D.M * D.N = D.piM * star D.piM * D.N` is not contained.
-  have h_MN : ↑(D.M * D.N) ∉ l.asIdeal := by rwa [l.natCast_mem_iff_dvd (hΛ.natCast_mem_asIdeal hl)]
-  rw [Nat.cast_mul, ← piM_mul_star, l.isPrime.mul_mem_iff_mem_or_mem,
-    l.isPrime.mul_mem_iff_mem_or_mem, not_or, not_or] at h_MN
-  obtain ⟨⟨h_piM, h_piMBar⟩, h_N⟩ := h_MN
-  refine ⟨h_level, h_piM, ?_, h_N⟩
-  simpa using h_piMBar
-
 /-- Let `Λ` be a marked set of primes above a prime `p` coprime to the level of `ϑ`. At `l ∈ Λ` the
 base change `x ↦ ν(x/x̄)` of the twist `ν = rankTwist` of the character of each lift of the chain,
 by a power of the splitting character fixed by the rank, is unramified. -/
@@ -476,20 +457,6 @@ lemma IsMarked.norm_baseChange_atUniformizer (hΛ : D.IsMarked Λ) {l : FinPlace
   rw [map_mul, adeleExtension_star, inducedPlace, ← placeOfEmb_comp_star, map_units_inv, norm_mul,
     norm_inv, h_unif, h_unif]
   split_ifs <;> simp_all [norm_p_eq_inv, NeZero.ne]
-
-/-- Half the Frobenius order for a marked prime. -/
-noncomputable def markedHalfDegree (p : ℕ) : ℕ := orderOf (D.placeOfInt (-p)) / 2
-
-/-- A marked prime has norm `p ^ (2 h)` with `2 h ≤ f`, for `f = D.f` the number of infinite places
-of `D.E`: the exponent is the order of `D.placeOfInt (-p)`, which is even. -/
-lemma IsMarked.markedHalfDegree_spec (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ) :
-    l.q = (p ^ D.markedHalfDegree p) ^ 2 ∧ 2 * D.markedHalfDegree p ≤ D.f := by
-  obtain ⟨h, h_order⟩ : 2 ∣ orderOf (D.placeOfInt (-p)) :=
-    D.m_even.two_dvd.trans hΛ.isExceptional.m_dvd_orderOf
-  have hh : D.markedHalfDegree p = h := by simp [markedHalfDegree, h_order]
-  rw [hh]
-  refine ⟨?_, h_order.ge.trans orderOf_le_card_univ⟩
-  simp [q_eq_pow_lcm_of_inert (hΛ.natCast_mem_asIdeal hl) hΛ.isExceptional.1, h_order, pow_mul']
 
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.univ in

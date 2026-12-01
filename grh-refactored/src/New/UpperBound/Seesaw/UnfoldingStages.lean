@@ -4,8 +4,8 @@ public import Lib.Weil.CompactLift.DefiniteThetaLift
 public import Lib.Weil.Periods.Unfolding
 public import New.ThetaLift.RamifiedLiftVanishing
 public import New.ThetaLift.RowChain
-public import New.UpperBound.Seesaw.Frequency
-public import New.UpperBound.Seesaw.GluedLevel
+public import New.Lattice.Frequency
+public import New.Lattice.GluedLevel
 public import New.AutomorphicForm.Levels.TwistLevelContainment
 public import New.UpperBound.Seesaw.LevelIdeles
 public import New.Exchange.DeterminantProducts.StackedDeterminant
@@ -68,7 +68,7 @@ public import Lib.General.LinearAlgebra.HermiteAlgorithm
 public import Lib.Weil.DualPair.TwoEdges
 public import Lib.Weil.DualPairIntegrals.AdaptedSplitting
 public import Lib.Weil.Periods.ConstantTerm
-public import New.UpperBound.Seesaw.Sandwich
+public import New.Lattice.Sandwich
 
 /-!
 # Unfolding the chain of lifts: double lifts and the functions of the unfolding

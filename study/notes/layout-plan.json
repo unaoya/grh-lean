@@ -3,6 +3,7 @@
   "Setting",
   "NumberTheory",
   "Lattice",
+  "ElementaryDivisors",
   "YoungDiagram",
   "AutomorphicForm",
   "ThetaFunction",
@@ -89,6 +90,10 @@
   [
    "^LowerBound\\.",
    "LowerBound"
+  ],
+  [
+   "^ElementaryDivisors\\.",
+   "ElementaryDivisors"
   ]
  ]
 }

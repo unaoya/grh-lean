@@ -1,7 +1,7 @@
 module
 
 public import Lib.Weil.Periods.LatticeBounds
-public import New.UpperBound.Seesaw.IntegralAsCosetSum
+public import New.AutomorphicForm.Levels.IntegralAsCosetSum
 public import New.UpperBound.Seesaw.UnfoldingStages
 
 /-!

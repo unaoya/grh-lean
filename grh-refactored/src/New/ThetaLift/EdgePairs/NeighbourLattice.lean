@@ -1,7 +1,7 @@
 module
 
 public import New.AutomorphicForm.Spaces.LiftTowerGrading
-public import New.UpperBound.Seesaw.EdgePairEvaluation
+public import New.ThetaLift.EdgePairs.Evaluation
 public import Lib.Adelic.Adeles.AdelicPairSplitCore
 public import Lib.General.LinearAlgebra.HermiteAlgorithm
 public import Lib.Weil.DualPair.TwoEdges
