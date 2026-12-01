@@ -9,9 +9,9 @@
 <p>どちらの側も、同じヤング図形 <span class="math inline">\(\kappa_X\)</span>（の、<span class="math inline">\(j\)</span> 本目が読む部分）から計算される。違いは、ヤング図形の読み方にある。</p>
 <ul>
 <li><p><strong>大きさ</strong>は、行一本ずつに <span class="math inline">\(s_\infty\)</span> を当てて足す（定義 <a class="ref" href="sec-perliftsize.html#def:rowsizesum">3.3</a>）。<span class="math inline">\(s_\infty(\ell) = \log \ell! + \ell\log(M/\Omega)\)</span> は、<span class="math inline">\(\ell\)</span> について線型でないので、行ごとに分けて数える必要がある。</p></li>
-<li><p><strong>整除性</strong>は、短い行については、箱の総数 <span class="math inline">\(\mathrm{box}^{(j)}_\tau\)</span> と列の本数 <span class="math inline">\(\mathrm{col}^{(j)}_\tau\)</span> しか見ない（定義 <a class="ref" href="sec-sfinjet.html#ub:def:D">1.14</a>）。行一本ずつの長さは使わない。</p></li>
+<li><p><strong>整除性</strong>は、短い行については、箱の総数 <span class="math inline">\(\mathrm{box}^{(j)}_\tau\)</span> と列の本数 <span class="math inline">\(\mathrm{col}^{(j)}_\tau\)</span> しか見ない（定義 <a class="ref" href="sec-sfinjet.html#ub:def:D">1.44</a>）。行一本ずつの長さは使わない。</p></li>
 </ul>
-<p><strong>予測の式が、何から何を引いたものか。</strong>予測の式（定義 <a class="ref" href="sec-sfinjet.html#ub:def:D">1.14</a>）は、次の等式で、「箱の数に比例する得」から「控除」を引いたものだと分かる。</p>
+<p><strong>予測の式が、何から何を引いたものか。</strong>予測の式（定義 <a class="ref" href="sec-sfinjet.html#ub:def:D">1.44</a>）は、次の等式で、「箱の数に比例する得」から「控除」を引いたものだと分かる。</p>
 <div class="env def" data-num="3.16"><p class="env-head"><span class="env-name">定義 3.16</span><span class="env-title">（控除）</span></p>
 <p><span class="anchor" id="rows:def:deduction"></span></p>
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Divisibility/Count.lean#L439"><code>deductionAt</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Divisibility/NullFrames.lean#L162"><code>deductionTerm</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Divisibility/Count.lean#L439"><span class="src">New/Derivatives/Divisibility/Count.lean:439</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Derivatives/Divisibility/NullFrames.lean#L162"><span class="src">New/Derivatives/Divisibility/NullFrames.lean:162</span></a></p>
