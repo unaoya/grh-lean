@@ -328,7 +328,7 @@ $\mathcal{A}_X^{\mathrm{ram},\mathrm{short}}$ & 短い源の保型形式 & 定�
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{空間 $X_0$、$Y_0$、$Y_m$}：CM 体 $E$ 上のエルミート空間。$X_0 = E^k$ は階数 $k$ の標準の定値空間、$Y_0$ は階数 $r$ の定値でない空間、$Y_m$ は標準の定値空間（\ref{sec:spaces}）。
 \item \textbf{下の反復持ち上げ} $\Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m, \kappa_Y)^{J_\psi,\chi_\psi}$：ひねり $\psi$ ごとの線形写像。テータ持ち上げを $m$ 回合成したもの（\ref{sec:threekinds}）。
-\item \textbf{ポアンカレ写像} $\mathcal{P} : \mathcal{A}_X \to \mathcal{A}(Y_0, \varsigma)^{J_M}$：線形写像（\ref{sec:besselrole}、\ref{ch:thmB} 章）。
+\item \textbf{ポアンカレ写像} $\mathcal{P} : \mathcal{A}_X \to \mathcal{A}(Y_0, \varsigma)^{J_M}$：線形写像（\ref{sec:besselrole}、\ref{ch:poincare} 章）。
 \item 保型形式の空間の記号 $\mathcal{A}(V, \kappa)^{K,\chi}$（定義~\ref{def:formspace}）、重さ $\varsigma$、$\kappa_X$、$\kappa_Y$（\ref{ch:young} 章）。
 \end{itemize}
 記号を並べる。$D$ は許容されるデータ、$m$ は持ち上げの本数、$k$ は源の階数、$r$ は目標の階数、$f$ は $E$ の無限素点の数、$a = xb$ は長い行の長さ（\ref{sec:setting}）。$\mathrm{main}$ と $\mathrm{rem}$ は、定義~\ref{def:mainrem} のものである。大きさは、すべて対数で測る。
@@ -581,7 +581,7 @@ $\dim\mathcal{T} \ge 1$。
 \end{theorem}
 \begin{itemize}[leftmargin=*]
 \item \textbf{使われる所は二つ}：主不等式の組み立ての最後（手順 6 で、族が空でないこと）と、定理 C の証明の中（一本の持ち上げの体積の比で、ひねりの因子が $0$ でないこと。\lean{Rows.twistFactor_ne_zero}。依存のグラフと、その証明の本文で確かめた）。定理 A(a)、A(b) は使わない。
-\item \textbf{基本的な事実だが、証明は重い。}Lean の証明は、「ポアンカレ写像 $e_0\mathcal{P}$ は、ほぼ等長である。だから単射で、像は $0$ でない」による（定理~\ref{thm:Bnonzero}、\ref{thm:nearisom}）。使う宣言は、定理 B のフォルダ（\textsf{Spanning} と \textsf{Appendix}）の $3{,}601$ 個のうち $3{,}082$ 個である（印 \texttt{snap-20261201-3} の依存のグラフ）：ベッセル関数の構成、ポアンカレ級数の展開、残りの項の評価。使わない $519$ 個は、主項の評価と、第二モーメントからの線形代数で、定理 B だけが使う。
+\item \textbf{基本的な事実だが、証明は重い。}Lean の証明は、「ポアンカレ写像 $e_0\mathcal{P}$ は、ほぼ等長である。源の空間は $0$ でない。だから像は $0$ でない」による（\ref{ch:poincare} 章。定理~\ref{thm:Bnonzero}、\ref{thm:nearisom}）。ほぼ等長から単射は出ない（出るのは、核の次元が小さいこと）。使う宣言は、定理 B のフォルダ（\textsf{Spanning} と \textsf{Appendix}）の約 $3{,}600$ 個のうち約 $3{,}080$ 個である（印 \texttt{snap-20261201-3} の依存のグラフ）：ベッセル関数の構成、ポアンカレ級数の展開、残りの項の評価。残りの約 $520$ 個は、ほとんどが、定理 B（張ること）だけが使うもの（主項の評価と、第二モーメントからの線形代数）である。
 \item \textbf{Lean では}、この定理は、定理 B と一つの宣言 \lean{enough_forms} に並べて述べてある。この文書では、分けて書く：この定理は「目標の空間とポアンカレ写像」の基礎の性質で、定理 B は、その上の、張ることの主張である。
 \end{itemize}
 
@@ -1604,7 +1604,8 @@ $B \in \mathbb{R}$ とする。標準の定値空間の上の代数的保型形�
 \item \textbf{\ref{ch:estimates} 章　検討：不等式の議論と、パラメータの整理}：誤差の出どころ（側ごと）、途中の主張から具体的な誤差の値を外せるか、パラメータの相互の関係を数学として整理できるか。論点を書いた章。
 \item \textbf{\ref{ch:theta} 章　テータ持ち上げ}：一般論（エルミート空間、ヴェイユ表現、テータ核、持ち上げ、定値の場合の有限和、周期の移り方、階数 $1$ からの持ち上げ＝組の持ち上げの作り方と Lean の宣言）と、Alpöge の証明で核に入れるシュワルツ関数。
 \item \textbf{\ref{ch:jets} 章　jet の評価}：登場するテータ関数の整理と、四つの評価 ①〜④ とその土台の正規形 ⓪ の、証明の構造。
-\item \textbf{\ref{ch:thmB} 章　定理 B：十分な保型形式}：ゴール（二つの主張）、材料（ほぼ等長、第二モーメント）、組み立て。
+\item \textbf{\ref{ch:poincare} 章　ポアンカレ写像は、ほぼ等長}：ポアンカレ写像の三つの使われ方、源の空間は $0$ でないこと、目標の空間は $0$ でないこと（$\dim\mathcal{T} \ge 1$）、ほぼ等長の証明の骨組み（ベッセル関数、展開、残りの項）。
+\item \textbf{\ref{ch:thmB} 章　定理 B：少ない平行移動が、目標のほとんどを張る}：ゴール、第二モーメント、目標の次元の上界、広がりと少ない平行移動、組み立て、主項。
 \item \textbf{\ref{ch:goodtwists} 章　良いひねりの存在}：ゴール、一つの素数についての定理、三つの段（主成分、ひねりの定理、射影の分母）と依存の形、なぜガロア表現か。
 \item \textbf{\ref{ch:upper} 章　上界}：定理 A(a)・A(b) の証明の形。一本の核の評価（\ref{ch:rows} 章）を、反復持ち上げ全体の定理に組み上げる所。衝突の処理と、rem の出どころの段ごとの道筋。
 \item \textbf{\ref{ch:lower} 章　下界}：定理 C の証明の形（積公式、素数ごとのひねり）、定理 C から jet の評価 ②・④・① への道、入力。
@@ -1866,7 +1867,7 @@ $\tau \in \Phi$ と $h \in \mathbb{N}$ について
 \end{center}
 同じ性質が、一方では\textbf{行}の長さについての和（$s_\infty$）として、もう一方では\textbf{ヤング図形の列}と箱の数についての式（予測 $D_p$）として読まれる。① が行の言葉、③ が列の言葉で書かれている、という違いに対応する。
 
-定理 B の側にも、入口が一つある。ヤング図形 $\kappa_X$ から決まるデータが、空間 $Y_0$ に「合う」ことを述べる定理（\lean{filling_fits}）で、これを使う宣言は、すべて定理 B のフォルダ（\src{New/Spanning}）にある。中身は読んでいない。
+ポアンカレ写像の定義（\ref{ch:poincare} 章）と定理 B の側にも、入口が一つある。ヤング図形 $\kappa_X$ から決まるデータが、空間 $Y_0$ に「合う」ことを述べる定理（\lean{filling_fits}）で、これを使う宣言は、すべて、ポアンカレ写像と定理 B のフォルダ（\src{New/Spanning}）にある。中身は読んでいない。
 
 \subsection{保型形式の重さ：定値の場合と、定値でない場合}\label{young:sec:formweight}
 
@@ -3068,13 +3069,13 @@ $g$ と $t$ を決める。線形写像 $\mathcal{P}_{g,t} : \mathcal{A}_X \to \
 \[
   \langle y,\ \mathcal{P}_{g,t}\,\varphi\rangle \;=\; \mathrm{B}_{g,t}(\varphi, y) .
 \]
-決まった点 $g_{\mathrm{B}}$（\lean{besselPoint}）と線形形式 $t_{\mathrm{B}}$（\lean{besselForm}）については、$\mathcal{P} = \mathcal{P}_{g_{\mathrm{B}}, t_{\mathrm{B}}}$ は、ポアンカレ級数を取る写像に等しい：$\mathcal{P} = \mathrm{poincareMap}\circ\mathrm{coord}$（\lean{Filling.Fits.poincareMap} は、ポアンカレ級数を取る写像で、尺度は付けない。$\mathrm{coord}$ は \ref{ch:thmB} 章の記号で、同じ章の $\mathcal{P}_{\mathrm{sc}}$ は、$\mathcal{P}\circ\mathrm{coord}^{-1}$ の $c_{\mathcal{P}}$ 倍）。
+決まった点 $g_{\mathrm{B}}$（\lean{besselPoint}）と線形形式 $t_{\mathrm{B}}$（\lean{besselForm}）については、$\mathcal{P} = \mathcal{P}_{g_{\mathrm{B}}, t_{\mathrm{B}}}$ は、ポアンカレ級数を取る写像に等しい：$\mathcal{P} = \mathrm{poincareMap}\circ\mathrm{coord}$（\lean{Filling.Fits.poincareMap} は、ポアンカレ級数を取る写像で、尺度は付けない。$\mathrm{coord}$ は \ref{ch:poincare} 章の記号で、同じ章の $\mathcal{P}_{\mathrm{sc}}$ は、$\mathcal{P}\circ\mathrm{coord}^{-1}$ の $c_{\mathcal{P}}$ 倍）。
 \end{theorem}
 前半は定義で（Lean では、リースの表現定理 \lean{rieszMap} で定義する。級数を書いて定義するのではない）、内積の式は定義からすぐ出る（\lean{inner_poincareAt}。主張を読んだ）。後半（\lean{poincare_eq_poincareMap_comp}）は、「ポアンカレ級数との内積も、同じベッセル周期になる」ことから出る（証明の冒頭の注釈による）。ポアンカレ級数は、無限素点のベッセル関数を、有理点について足し上げたものである。
 
 \interp 古典の「ポアンカレ級数 $P_n$ は、$n$ 番目のフーリエ係数を表す（$\langle f, P_n\rangle$ が $a_n(f)$ の定数倍）」と同じ形である。
 
-\textbf{(2) 定理 B。}定理 B（定理~\ref{ub:thm:B}）は、$\mathcal{P}\varphi$ の平行移動が、目標の空間 $\mathcal{T}$ のほぼ全次元を張る、という主張である。\interp 古典の「ポアンカレ級数は、尖点形式の空間を張る」にあたる。張らないとすると、すべての $\varphi$ についてベッセル周期が $0$ になる形式が、たくさんあることになる。それを、第二モーメント（クルースターマン和と、ベッセル関数）で否定する（\ref{ch:thmB} 章）。
+\textbf{(2) ほぼ等長と、定理 B。}$e_0\mathcal{P}$ がほぼ等長であること（そこから $\dim\mathcal{T} \ge 1$）は \ref{ch:poincare} 章にある。定理 B（定理~\ref{ub:thm:B}）は、$\mathcal{P}\varphi$ の平行移動が、目標の空間 $\mathcal{T}$ のほぼ全次元を張る、という主張である。\interp 古典の「ポアンカレ級数は、尖点形式の空間を張る」にあたる。張らないとすると、すべての $\varphi$ についてベッセル周期が $0$ になる形式が、たくさんあることになる。それを、第二モーメント（クルースターマン和と、ベッセル関数）で否定する（\ref{ch:thmB} 章）。
 
 \textbf{(3) シーソー恒等式。}シーソー恒等式（定理~\ref{thm:seesaw}）の証明は、ベッセル周期を、下の列に沿って一段ずつ運ぶ（\src{SeesawIdentity.lean} の冒頭の注釈による）。一段の道具は、Lib の次の補題である。
 \begin{lemma}[一段の展開]\label{rel:lem:unfold}
@@ -6219,50 +6220,254 @@ $t$ の三つの因子の出どころは、$M^{12f}$ がフーリエ反転（補
 \end{remark}
 
 
-\section{定理 B：十分な保型形式}\label{ch:thmB}
+\section{ポアンカレ写像は、ほぼ等長。目標の空間は $0$ でない}\label{ch:poincare}
 
-主不等式は、三つの定理 A、B、C を組み合わせて出る（\ref{sec:ubgoal}）。この章は、定理 B を扱う。上界の反復持ち上げとも下界の反復持ち上げとも別の議論で、Lean ではフォルダ \textsf{New/Spanning} と \textsf{New/Appendix} にあたる（New。ただし、質量 \lean{mass} は Lib の \src{Lib/Adelic/Unitary/Defs.lean} にある）。
+この章と次の章は、ポアンカレ写像 $\mathcal{P}$ を扱う。$\mathcal{P}$ は、源の保型形式の空間 $\mathcal{A}_X$ と目標の保型形式の空間 $\mathcal{T}$ を結ぶ、証明の中心の対象である（定義は \ref{sec:besselrole}）。この章は、$\mathcal{P}$ に $e_0$ を合成したものが\textbf{ほぼ等長}であることと、その帰結の $\dim\mathcal{T} \ge 1$ を扱う。次の章（\ref{ch:thmB} 章）は、その上で、$\mathcal{P}$ の平行移動の像が $\mathcal{T}$ のほとんどを張ること（定理 B）を扱う。上界の反復持ち上げとも下界の反復持ち上げとも別の議論で、Lean ではフォルダ \textsf{New/Spanning} と \textsf{New/Appendix} にあたる（すべて New）。
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章で読んだ範囲。}定義と、定理・補題の主張は、Lean の本文を読んだ（\src{New/Reduction/ShortAndEnough.lean}、\src{New/Spanning/SecondMoment/SpanningTheorem.lean}、\src{New/Spanning/SecondMoment/FewTranslates.lean}）。ゴールの定理 (b)（定理~\ref{thm:Bgoal}）、(a)（定理~\ref{thm:Bnonzero}）、データについての広がり（定理~\ref{thm:spread}）、目標の次元の上界（定理~\ref{thm:dimupper}）、補題~\ref{lem:rangepos} は、証明の本文も読んだ。材料 1・材料 2（定理~\ref{thm:nearisom}、\ref{thm:secondmoment}）は、それぞれ一般の定理を当てる最後の一段だけを読み、一般の定理（ポアンカレ級数の展開、主な項と残りの項）は読んでいない。抽象的な二つの定理（定理~\ref{thm:spreadabs}、\ref{thm:fewspan}）は、主張と、証明の冒頭の注釈だけを読んだ。\ref{sec:thmB} は、ファイルの注釈による。}}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章で読んだ範囲。}ゴールの定理（定理~\ref{thm:Bnonzero}）、補題~\ref{lem:rangepos}、ほぼ等長の定理（定理~\ref{thm:nearisom}）と悪い型の定理（定理~\ref{thm:badtypes}）は、証明の本文を読んだ（\src{New/Spanning/SecondMoment/SpanningTheorem.lean}、\src{New/Spanning/SecondMoment/FewTranslates.lean}）。ほぼ等長の一般の定理（\lean{HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}）とその一つ下の段（\ref{poincare:sec:skeleton} の段 2〜5）は、証明の本文を読んだ（\src{New/Spanning/SecondMoment/Moments.lean}）。その下の段（ペーターソンの内積の展開、平方の展開、残りの項、誘導された指標の平均、悪い型の割合）は、主張だけを読んだ。\ref{poincare:sec:contents} は、ファイルの注釈と、宣言の依存のグラフ（印 \texttt{snap-20261201-3}）による。源の空間が $0$ でないこと（\ref{poincare:sec:source}）は、定義と、型クラスの宣言を読んで確かめた。}}
 
-\subsection{記号と定義}
+\subsection{ゴールの定理と、その一つ上の定理}
 
-$D$ を、パラメータ $P$ の許容されるデータとする。保型形式の空間の記号は、定義~\ref{def:formspace} とその後の表のものを使う。
+記号は 1 章のもの：源の保型形式の空間 $\mathcal{A}_X$（次元 $D_X$）、目標の保型形式の空間 $\mathcal{T} = e_0\,\mathcal{A}(Y_0, \varsigma)^{J_M}$（定義~\ref{def:targetforms}）、有限群 $\bar{\mathsf G}$ と、その群環の中心的な冪等元 $e_0$（\ref{sec:finitegroup}）。$\bar{\mathsf G}$ は $\mathcal{A}(Y_0, \varsigma)^{J_M}$ にユニタリに作用し（\lean{principalRep}）、$e_0$ は、$\mathcal{T}$ への直交射影として作用する。ポアンカレ写像は $\mathcal{P} : \mathcal{A}_X \to \mathcal{A}(Y_0, \varsigma)^{J_M}$（\lean{poincare}。定理~\ref{rel:thm:poincarebessel}）。
 
-\begin{itemize}[leftmargin=*]
-\item \textbf{源の保型形式の空間} $\mathcal{A}_X = \mathcal{A}(X_0, \kappa_X)^{K_X}$（定義~\ref{def:targetforms}、\lean{SourceForm}）。その次元を $D_X = \dim_{\mathbb{C}}\mathcal{A}_X$ と書く。
-\item \textbf{目標の保型形式の空間} $\mathcal{T} = e_0\,\mathcal{A}(Y_0, \varsigma)^{J_M}$（定義~\ref{def:targetforms}、\lean{TargetForm}）。その次元は $\dim\mathcal{T}$（$\mathbb{C}$ の上の次元。\lean{targetDim}）。
-\item \textbf{有限群} $\bar{\mathsf G} = \prod_w GL_r(\mathbb{F}_w)$（\lean{chosenGL}。\ref{sec:finitegroup}）。積は、二つのレベルの素数 $p_0$、$p_1$ の上の選んだ素点 $w$ について取り、$\mathbb{F}_w$ は剰余体。$\bar{\mathsf G}$ は $\mathcal{A}(Y_0, \varsigma)^{J_M}$ にユニタリに作用し（\lean{principalRep}）、$e_0$ は、その群環の中心的な冪等元で、$\mathcal{T}$ への直交射影として作用する。
-\item \textbf{ポアンカレ写像} $\mathcal{P} : \mathcal{A}_X \to \mathcal{A}(Y_0, \varsigma)^{J_M}$（\lean{poincare}。\ref{sec:seesaw}）。
-\end{itemize}
-
-\textbf{分岐した源の保型形式の空間} $\mathcal{A}_X^{\mathrm{ram}} \subset \mathcal{A}_X$ は、定義~\ref{goal:def:ramified} のものである（\lean{RamifiedSourceForm}）：$\pi_N$ を割る各素点 $w$ で、決まった中心の元 $z_w$ の作用 $\rho(z_w)$（\lean{centralRep}）の冪の和 $\sum_{i=0}^{N-2}\rho(z_w)^i$ の核に入るものの全体。次元は $\dim\mathcal{A}_X^{\mathrm{ram}} \ge \bigl(1 - \frac{f}{N-1}\bigr)D_X$、$\frac{f}{N-1} \le b^{-8}$ である（定義~\ref{goal:def:ramified} の後）。
-
-\begin{definition}[平行移動したポアンカレ写像、正規化したもの]\label{thmB:def:normalized}
-\leanhead{\lean{goodPoincare}、\lean{normalizedPoincare}、\lean{seesawConst}、\lean{invGainFactor}}{New/Spanning/SecondMoment/SpanningTheorem.lean:125、New/Reduction/ShortAndEnough.lean:205、New/Reduction/ShortAndEnough.lean:190、New/Reduction/ShortAndEnough.lean:113}
-$s \in \bar{\mathsf G}$ について、
-\begin{align*}
-  \mathrm{good}_s &: \mathcal{A}_X \to \mathcal{T}, & \mathrm{good}_s &= \#\bar{\mathsf G}\cdot e_0\,s\,\mathcal{P}, \\
-  s\mathfrak{p} &: \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T}, & s\mathfrak{p} &= c_B\,c_{\mathrm{ss}}^{-1}\cdot\mathrm{good}_s|_{\mathcal{A}_X^{\mathrm{ram}}}
-\end{align*}
-と置く。$c_{\mathrm{ss}} \in \mathbb{C}^\times$ はシーソー恒等式の定数、$c_B \in \mathbb{Q}_{>0}$ は整除性の分だけ割る定数である（\ref{sec:ubshape}）。
-\end{definition}
-\begin{itemize}[leftmargin=*]
-\item $c_B$ は式で与えられる（$c_B = \prod_p p^{-g_p}$。\ref{sec:ubshape}）。$c_{\mathrm{ss}}$ は、シーソー恒等式の存在の主張から選んだ数である（\lean{seesawConst} は \texttt{choose} で定義されている。定義を読んだ）。
-\item 定理 B では、定数は効かない。$c_B c_{\mathrm{ss}}^{-1} \ne 0$ なので、$s\mathfrak{p}$ の像は $\mathrm{good}_s(\mathcal{A}_X^{\mathrm{ram}})$ に等しい（\lean{range_normalizedPoincare}。証明の本文を読んだ）。
-\end{itemize}
-
-\subsection{ゴールの定理}
-
-Lean の定理 B（\lean{enough_forms}）は、次の二つの主張を並べたものである。分けて述べる。1 章の定理~\ref{ub:thm:B} は、二つを合わせて短く書いたものである。
-
-\begin{theorem}[定理 B (a)：目標の保型形式の空間は、$0$ でない]\label{thm:Bnonzero}
+\begin{theorem}[目標の保型形式の空間は、$0$ でない]\label{thm:Bnonzero}
 \leanhead{\lean{finrank_targetForm_ne_zero}、\lean{targetDim_pos}}{New/Spanning/SecondMoment/SpanningTheorem.lean:315、New/Reduction/ShortAndEnough.lean:408}
 $\dim\mathcal{T} \ge 1$。
 \end{theorem}
+\begin{itemize}[leftmargin=*]
+\item 1 章の定理~\ref{goal:thm:nonzero} の再掲である。Lean では、定理 B と一つの宣言 \lean{enough_forms} に並べて述べてある（今までこの文書は、定理 B (a) と呼んでいた）。この文書では、$\mathcal{T}$ とポアンカレ写像についての基礎の事実として、この章に分けて置く。
+\item \textbf{使われる所}（依存のグラフと、使う側の証明の本文で確かめた）：主不等式の組み立ての最後（\lean{enough_forms} を通して）、定理 C の証明の中（ひねりの因子が $0$ でないこと。\lean{Rows.twistFactor_ne_zero}、\src{New/OneLift/ComparisonOperator/GluingMaps.lean:1078}）、定理 B の証明（抽象的な定理~\ref{thm:fewspan} の仮定。\ref{ch:thmB} 章）。定理 A(a)・A(b) は使わない。
+\end{itemize}
 
-\begin{theorem}[定理 B (b)：少ない平行移動が、目標のほとんどを張る]\label{thm:Bgoal}
-\leanhead{\lean{exists_le_finrank_iSup_range_normalizedPoincare}}{New/Reduction/ShortAndEnough.lean:444}
+その一つ上の定理は、「$e_0\mathcal{P}$ は、ほぼ等長である」である。述べるために、二つの言葉を置く。$H$、$H'$ を、内積を持つ有限次元の複素線形空間とする（Lean の \texttt{S}、\texttt{T}）。
+
+\begin{definition}[ヒルベルト＝シュミットのノルム、ほぼ等長]\label{def:nearisom}
+\leanhead{\lean{hilbertSchmidtNorm}、\lean{IsNearIsometry}}{New/Spanning/SecondMoment/FewTranslates.lean:69、New/Spanning/SecondMoment/FewTranslates.lean:155}
+\begin{itemize}[leftmargin=*]
+\item 複素線形写像 $A : H \to H'$ の\textbf{ヒルベルト＝シュミットのノルム}を $\|A\|_{\mathrm{HS}}$ と書く。$\|A\|_{\mathrm{HS}}^2 = \mathrm{tr}(A^*A)$。
+\item $\varepsilon \in \mathbb{R}$ とする。$A : H \to H'$ が、誤差 $\varepsilon$ で\textbf{ほぼ等長}（二乗平均で、下から）とは、$H$ のすべての部分空間 $U$ について
+\[
+  \|A\circ\mathrm{pr}_U\|_{\mathrm{HS}}^2 \;\ge\; \dim U - \varepsilon\dim H
+\]
+となること（$\mathrm{pr}_U : H \to H$ は $U$ への直交射影）。本当の等長写像なら、左辺は $\dim U$ である。
+\end{itemize}
+\end{definition}
+ほぼ等長な写像は、単射とは限らない。核 $U$ に条件を当てると $\dim U \le \varepsilon\dim H$ が出るだけである（書き手の計算。Lean はこの形では使っていない）。
+
+\begin{definition}[尺度を付けたポアンカレ写像]\label{def:scaledpoincare}
+\leanhead{\lean{scaledPoincare}、\lean{poincareScale}、\lean{sourceFormCoords}、\lean{Filling.sourceDim}}{New/Spanning/SecondMoment/SpanningTheorem.lean:161、New/Spanning/SecondMoment/SpanningTheorem.lean:151、New/Spanning/Unfolding/FillingAdmissible.lean:112、New/Spanning/Unfolding/Setup.lean:490}
+\begin{itemize}[leftmargin=*]
+\item $\mathrm{Cl}$ を類の集合（$U(X_0)$ の有理点と、源のレベルによる両側剰余類。\lean{Filling.Classes}）、$\mathrm{Bes} = \prod_\tau \mathrm{Bes}_\tau$ をベッセル関数の座標の添字の集合（無限素点 $\tau$ ごとのベッセル系の、値の空間の基底の添字の積。\lean{Filling.BesselCoord}）とする。$\mathcal{A}_X$ の座標を、複素線形な同型
+\[
+  \mathrm{coord} : \mathcal{A}_X \xrightarrow{\ \sim\ } \mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}}
+\]
+と書く（\lean{sourceFormCoords}：中心の元による平行移動の後、類の代表元での値を、ベッセル系の座標で読む）。$\mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}}$ には標準の内積を入れる。$D_X = \#\mathrm{Cl}\cdot\#\mathrm{Bes}$（\lean{sourceDim}）。
+\item \textbf{尺度を付けたポアンカレ写像}を
+\[
+  \mathcal{P}_{\mathrm{sc}} : \mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}} \to \mathcal{A}(Y_0, \varsigma)^{J_M},\qquad
+  \mathcal{P}_{\mathrm{sc}} = c_{\mathcal{P}}\cdot\mathcal{P}\circ\mathrm{coord}^{-1},\qquad
+  c_{\mathcal{P}} = \bigl(\mathrm{vol}(J_M)\cdot\nu\bigr)^{-1/2}
+\]
+と置く。$\nu > 0$ は、$J_M$ のべき単な有理点の余体積（\lean{unipotentCovolume}。すべての類で同じ数）。
+\end{itemize}
+\end{definition}
+$c_{\mathcal{P}}$ は式で与えられている。この尺度は、ポアンカレ級数の内積の展開（段 1）で出る数 $\mathrm{vol}(J_M)$ を、$\nu^{-1}$ に取り替えるように選んである（\lean{hasAmplitudeBlocks_smul_of_inner_eq}。主張と証明を読んだ）。
+
+\begin{theorem}[$e_0\mathcal{P}_{\mathrm{sc}}$ は、ほぼ等長]\label{thm:nearisom}
+\leanhead{\lean{isNearIsometry_e₀_comp_scaledPoincare}}{New/Spanning/SecondMoment/SpanningTheorem.lean:265}
+$e_0\,\mathcal{P}_{\mathrm{sc}} : \mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}} \to \mathcal{A}(Y_0, \varsigma)^{J_M}$ は、誤差 $5\,b^{-4}$ でほぼ等長である。すなわち、$\mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}}$ のすべての部分空間 $U$ について
+\[
+  \|e_0\,\mathcal{P}_{\mathrm{sc}}\,\mathrm{pr}_U\|_{\mathrm{HS}}^2 \;\ge\; \dim U - 5\,b^{-4}D_X .
+\]
+\end{theorem}
+次の章では、この定理を「材料 1」として使う。
+
+\subsection{証明の方針}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{$\dim\mathcal{T} \ge 1$ は、定理~\ref{thm:nearisom} から一行で出る}（\ref{sec:Bnonzero}）：$\mathcal{T} = 0$ なら $e_0 = 0$ で、$U$ を全体に取ったほぼ等長の条件が $(1 - 5b^{-4})D_X \le 0$ になり、$D_X > 0$ に反する。$D_X > 0$（源の空間が $0$ でないこと）は軽い（\ref{poincare:sec:source}）。
+\item \textbf{重いのは、ほぼ等長である。}骨組みは五段である（\ref{poincare:sec:skeleton}）。$\mathcal{P}_{\mathrm{sc}}^*\,s\,\mathcal{P}_{\mathrm{sc}}$ の行列成分を、ポアンカレ級数の内積の展開で、有理点 $\gamma$（項）の和に書く（段 1）。単位元に近い項（ベッセル部分群の項）が主で、残りの項が小さいことから、$\mathcal{P}_{\mathrm{sc}}^*\mathcal{P}_{\mathrm{sc}}$ は恒等写像に近い（段 2、段 3）。$e_0$ が消す部分（悪い型）が小さいことから、$e_0$ を合成しても、ほとんど失わない（段 4、段 5）。
+\item 第二モーメントの主項（篩、ジーゲルの公式、クルースターマン和）は、\textbf{使わない}（依存のグラフで確かめた）。主項は、次の章の定理 B だけが使う。
+\end{enumerate}
+
+\subsection{この章の位置：ポアンカレ写像の三つの使われ方}\label{poincare:sec:role}
+
+ポアンカレ写像は、三つの仕方で使われる。
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}@{}}
+\toprule
+使われ方 & 使う定理 & 使う宣言（\textsf{Spanning} と \textsf{Appendix}） \\
+\midrule
+(i) 定義だけ & 定理 A(a)・A(b)（$s\mathfrak{p}$ の像についての主張） & $1{,}132$（$\mathcal{P}$ を定義するのに要るもの） \\
+(ii) ほぼ等長であること & $\dim\mathcal{T} \ge 1$（定理 C の中と、主不等式の最後） & (i) に加えて $1{,}948$（計 $3{,}082$） \\
+(iii) 平行移動の像がどれだけ張るか & 定理 B（\ref{ch:thmB} 章） & (ii) の全部に加えて、残りのうち約 $440$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+数は、印 \texttt{snap-20261201-3} の依存のグラフで、自動生成の補題を親に寄せて数えた。\textsf{Spanning} と \textsf{Appendix} の宣言は全部で $3{,}601$ 個で、関わるファイルは約 $6$ 万行である。フォルダごとの内訳は次のとおり。
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+フォルダ & (i) $\mathcal{P}$ の定義 & (ii) ほぼ等長の証明 & $\dim\mathcal{T} \ge 1$ が使わないもの \\
+\midrule
+\textsf{Appendix} & $305$ & -- & -- \\
+\textsf{Archimedean} & $141$ & -- & -- \\
+\textsf{Bessel} & $186$ & $216$ & -- \\
+\textsf{Frames} & $378$ & $136$ & $125$ \\
+\textsf{Unfolding} & $118$ & $814$ & $32$ \\
+\textsf{RemainingTerms} & -- & $659$ & -- \\
+\textsf{SecondMoment} & -- & $75$ & $44$ \\
+\textsf{MainTerm} & $4$ & $48$ & $266$ \\
+ほか & -- & -- & $52$ \\
+\midrule
+計 & $1{,}132$ & $1{,}948$ & $519$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*]
+\item \textbf{(i) が大きいのは}、$\mathcal{P}$ の定義に、無限素点のベッセル系（\lean{besselSystem}。定理~\ref{thm:besselsystem}）と、ベッセル周期を取る点 $g_{\mathrm{B}}$（\lean{besselPoint}。停留点 \lean{besselAveragePoint} の像）が入るからである。停留点は式で作られているが、その定義が正値性などの補題の証明を引数に取るので、ラプラスの方法（\textsf{Appendix}）の証明まで依存に入る（定義を読んだ）。ベッセル系の構造体は局所の上界を欄に持つので、\textsf{Frames}、\textsf{Archimedean} も入る。
+\item \textbf{(ii) の中身}は、ポアンカレ級数の展開（\textsf{Unfolding}）、残りの項の評価（\textsf{RemainingTerms}）、有限素点の局所の理論（\textsf{Frames} の有限素点の部分と \textsf{MainTerm/FillingLevel}。誘導された指標の平均に使う）、悪い型の割合（\textsf{MainTerm/BadTypes}）である。\textsf{MainTerm} の $48$ 個は、主項の評価ではない。
+\item \textbf{$\dim\mathcal{T} \ge 1$ が使わない $519$ 個}のうち、定理 B が使うのは約 $440$ 個（主項の評価、第二モーメントの分け方、線形代数）で、残りの $60$ 個余りは、定理 B も使わない（下界から使われる \lean{IsSteep.stationaryPeriodPoint} など。数え方で十数個ずれる）。
+\item \interp コードの配置も、この区別に合わせて、「基礎：ポアンカレ写像の構成、ほぼ等長、$\dim\mathcal{T} \ge 1$」と「定理 B：張ること」に分ける案がある（まだ案）。
+\end{itemize}
+
+\subsection{源の空間は、$0$ でない}\label{poincare:sec:source}
+
+補題~\ref{lem:rangepos} を当てるには、ほぼ等長な写像の定義域 $\mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}}$ が $0$ でないこと、つまり $\mathrm{Cl}$ と $\mathrm{Bes}$ が空でないことが要る。Lean では型クラス \texttt{Nontrivial} として自動で入る。出どころを確かめた（定義と、型クラスの宣言を読んだ。依存のデータで、\lean{finrank_targetForm_ne_zero} が下の二つの宣言を直接使うことも確かめた）。
+\begin{itemize}[leftmargin=*]
+\item \textbf{類は空でない}：\lean{Filling.Classes} は両側剰余類の集合として定義され、\texttt{deriving Nonempty} で空でないことが付いている（\lean{Filling.instNonemptyClasses}、\src{New/Spanning/Unfolding/Setup.lean:193}。単位元の類がある）。
+\item \textbf{ベッセル関数の座標は空でない}：$\mathrm{Bes} = \prod_\tau\mathrm{Bes}_\tau$ で、各 $\mathrm{Bes}_\tau$ は、ベッセル系の構造体 \lean{BesselSystem} の欄 \texttt{Index}。空でないことは、その構造体の欄 \texttt{nonempty}（\lean{BesselSystem.nonempty}、\src{New/Spanning/Bessel/Basic.lean:1099}。注釈は「値の空間 $\pi$ は $0$ でない」）として、定義に入っている。データのベッセル系（\lean{besselSystem}）では、\texttt{Index} はワイル加群の基底の添字の集合 \lean{WeylIndex} で、空でないことは Lib の型クラスの宣言（\src{Lib/GLn/SchurModule/SchurOrthogonality.lean:153}。長さ $1$ のベクトルの座標の添字であることから）による。
+\item あとは、Mathlib の型クラス（添字が空でないユークリッド空間は自明でない）で、$\mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}} \ne 0$ になる。
+\end{itemize}
+定理 B では、同じことを源の保型形式の空間について使う：$\mathcal{A}_X \ne 0$（\lean{sourceFormCoords} の同型で移す。\lean{exists_le_finrank_iSup_range_normalizedPoincare} の証明の一行目）。
+
+\subsection{$\dim\mathcal{T} \ge 1$ の証明}\label{sec:Bnonzero}
+
+\textbf{方針。}ほぼ等長な写像は、消えない像を持つ。これを定理~\ref{thm:nearisom} に当てる。
+
+\begin{lemma}[ほぼ等長な写像の行き先は、$0$ でない]\label{lem:rangepos}
+\leanhead{\lean{IsNearIsometry.finrank_range_pos}}{New/Spanning/SecondMoment/FewTranslates.lean:200}
+$H \ne 0$ とし、$\mathrm{pr}_0 : H' \to H'$、$B : H \to H'$ を複素線形写像とする。$\mathrm{pr}_0B$ が誤差 $\varepsilon < 1$ でほぼ等長なら、$\dim\mathrm{im}\,\mathrm{pr}_0 \ge 1$。
+\end{lemma}
+\noindent\textit{証明}（Lean の証明を読んだ）：$\mathrm{im}\,\mathrm{pr}_0 = 0$ なら $\mathrm{pr}_0 = 0$ で、$U = H$ についてのほぼ等長の条件は $\dim H - \varepsilon\dim H \le 0$ となる。$\dim H > 0$、$\varepsilon < 1$ に反する。\qed
+
+\noindent\textit{定理~\ref{thm:Bnonzero} の証明}（Lean の証明を読んだ）：補題~\ref{lem:rangepos} を、$H = \mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}}$（$0$ でない。\ref{poincare:sec:source}）、$\mathrm{pr}_0 = e_0$、$B = \mathcal{P}_{\mathrm{sc}}$、$\varepsilon = 5b^{-4}$ に当てる。$5b^{-4} < 1$ は、データの数の不等式から取り出している（\lean{lt_of_hasLogBound}。数値は確かめていない）。Lean の \lean{TargetForm} は $e_0$ の作用の像として定義されている（\lean{GoodForm}）ので、$\dim\mathcal{T} \ge 1$ である。\qed
+
+つまり、$\dim\mathcal{T} \ge 1$ の中身は「ポアンカレ写像が、目標の空間に、消えない像を持つ」ことで、その根拠は定理~\ref{thm:nearisom} である。使うのは、$U$ を全体に取った場合だけ（$\|e_0\mathcal{P}_{\mathrm{sc}}\|_{\mathrm{HS}}^2 \ge (1 - 5b^{-4})D_X$）である。ほぼ等長を使わずに示す道（たとえば、目標の空間の次元を直接数える）があるかどうかは、分からない。
+
+\subsection{ほぼ等長の証明の骨組み}\label{poincare:sec:skeleton}
+
+記号を置く。$\mathcal{P}_{\mathrm{sc}}$ の定義域 $\mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}}$ の標準の基底を $e_x$（$x = (c, i) \in \mathrm{Cl} \times \mathrm{Bes}$）と書き、$s \in \bar{\mathsf G}$ について
+\[
+  \mathcal{P}_s = \mathcal{P}_{\mathrm{sc}}^*\,s\,\mathcal{P}_{\mathrm{sc}} : \mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}} \to \mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}}
+\]
+と置く（Lean の注釈の $P_s$）。Lean は、この段では $\bar{\mathsf G}$ を、選んだ素点を下の素数ごとに並べ直した群 \lean{Filling.ResidueGL} として扱う（\lean{levelRepresentation}。同じ群で、添字の付け方だけが違う）。$R_0 \subset U(Y_0)(\mathbb{A})$ をベッセル群（定義~\ref{rel:def:besselgroup}）、$\bar R_0 \subset \bar{\mathsf G}$ を、その整な元の簡約の像（\lean{reducedImage}）、$\mathrm{M}_{\mathrm{id}} = \#\bar R_0\cdot D_X$（\lean{identitySecondMoment}）とする。$b$ は大きさのパラメータ。
+
+\textbf{段 0：定義}（定義を読んだ）。$\mathcal{P} = \mathcal{P}_{g_{\mathrm{B}}, t_{\mathrm{B}}}$（\lean{poincare}、\src{New/Spanning/Unfolding/SeriesPeriod.lean:833}）で、点 $g_{\mathrm{B}}$ と線形形式 $t_{\mathrm{B}}$ は、各無限素点 $\tau$ のベッセル系 $W_\tau$（\lean{besselSystem}。定理~\ref{thm:besselsystem}）から作る。ベッセル系は、離散系列の係数をベッセル部分群で平均したもの $W$（\texttt{full}）と、それを切ったもの $W^\flat$（\texttt{cut}）の組である。
+
+\textbf{段 1：ポアンカレ級数の内積の展開}（\lean{hasAmplitudeBlocks_scaledPoincare}、\src{SpanningTheorem.lean:176}。本文を読んだ）。$x = (c, i)$、$y = (c', i')$ について
+\[
+  \langle s\,\mathcal{P}_{\mathrm{sc}}e_y,\ \mathcal{P}_{\mathrm{sc}}e_x\rangle \;=\; \nu^{-1}A(c, s, c')_{(i, i')} .
+\]
+ここで $A(c, s, c') \in \mathbb{C}^{\mathrm{Bes} \times \mathrm{Bes}}$ は\textbf{振幅の和}（\lean{amplitudeSum}、\src{New/Spanning/Unfolding/Setup.lean:706}）：
+\[
+  A(c, s, c') \;=\; \sum_{\gamma \in \Gamma(c, s, c')}\int_{G_\infty}\beta_c(y)\,\beta_{c'}(\gamma^{-1}y)\,W(y)\otimes\overline{W(\gamma^{-1}y)}\,dy .
+\]
+$\Gamma(c, s, c')$ は、有理点 $\gamma$ で、$h_c^{-1}\gamma h_{c'}$ が整で簡約が $s$ のものの集合（\textbf{項}。\lean{termsOver}。$h_c$ は類 $c$ の代表元）、$\beta_c$ は類の切り落としの関数（\lean{classCutoff}）。Lean の形は、この等式がすべての $s, x, y$ で成り立つという条件 \lean{HasAmplitudeBlocks}（\src{Moments.lean:96}）である。入力は二つ（主張を読んだ）：$\mathcal{P}$ がベッセル関数のポアンカレ級数に等しいこと（\lean{poincare_eq_poincareMap_comp}、\src{SeriesPeriod.lean:839}）と、ポアンカレ級数のペーターソン内積が $\mathrm{vol}(J_M)$ 倍の振幅の和であること（\lean{Filling.Fits.petersson_poincare}、\src{New/Spanning/Unfolding/PoincareSeries.lean:733}）。
+
+\textbf{段 2：$\mathcal{P}_{\mathrm{sc}}^*\mathcal{P}_{\mathrm{sc}}$ は恒等写像に近い}（\lean{HasAmplitudeBlocks.hilbertSchmidtNorm_sub_one_sq_le}、\src{Moments.lean:493}。本文を読んだ）。
+\[
+  \|\mathcal{P}_{\mathrm{sc}}^*\mathcal{P}_{\mathrm{sc}} - 1\|_{\mathrm{HS}}^2 \;\le\; b^{-12}D_X .
+\]
+ベッセル部分群の中の項だけで作った作用素を $r(s) : \mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}} \to \mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}}$ と書く（\lean{besselTranslate}。Lean の注釈の $r_\psi(s)$。$\psi$ はひねりではなく生成的な指標 $\psi_U$）。$s \notin \bar R_0$ なら $r(s) = 0$、$s \in \bar R_0$ なら $r(s)$ は指標でひねった平行移動で、ヒルベルト＝シュミットのノルムを保つ。$s \in \bar R_0$ では $\mathcal{P}_s = \mathcal{P}_{\mathrm{sc}}^*\mathcal{P}_{\mathrm{sc}}\circ r(s)$（\lean{HasAmplitudeBlocks.adjoint_comp_rep_mul_right}）なので $\|\mathcal{P}_s - r(s)\|_{\mathrm{HS}} = \|\mathcal{P}_{\mathrm{sc}}^*\mathcal{P}_{\mathrm{sc}} - 1\|_{\mathrm{HS}}$ で、$s \in \bar R_0$ について足すと
+\[
+  \#\bar R_0\cdot\|\mathcal{P}_{\mathrm{sc}}^*\mathcal{P}_{\mathrm{sc}} - 1\|_{\mathrm{HS}}^2 \;\le\; \sum_{s \in \Omega_1}\|\mathcal{P}_s - r(s)\|_{\mathrm{HS}}^2 \;\le\; b^{-12}\mathrm{M}_{\mathrm{id}} .
+\]
+$\Omega_i \subset \bar{\mathsf G}$ は、$p_i$ の上の選んだ素点で $\bar R_0$ の元と一致する $s$ の集合。右の不等式が\textbf{ベッセル部分群の近くの第二モーメント}（\lean{secondMoment_compl_besselS_le}、\src{New/Spanning/RemainingTerms/SquareExpansion.lean:674}。本文を読んだ）で、その証明は三つを合わせる（主張を読んだ）。
+\begin{itemize}[leftmargin=*,nosep]
+\item 平方の展開（\lean{sqrt_secondMoment_compl_besselS_le}、\src{SquareExpansion.lean:589}）：$\Omega$ がスカラーの剰余類を避けるなら、ベッセル部分群の外の項の第二モーメントは、残りの項 $\Gamma^*$（\lean{remainingTerms}）の第二モーメントで抑えられ、平方根で $\sqrt{C} + b^{-15}\sqrt{\mathrm{M}_{\mathrm{id}}}$ 以下。ここで $C\nu^2$ は、同じリンクの項をまとめた和の二乗の和（\lean{linkSecondMoment}）の上界。
+\item 残りの項（\lean{secondMoment_remainingTerms_le}、\src{New/Spanning/RemainingTerms/Sum.lean:686}）と、リンクごとの和の評価（\lean{linkSecondMoment_le_of_le_meetNorm}、\src{Sum.lean:763}）：$\Omega$ のどの $s$ も、出会う素点のノルムが $z$ 以上なら、リンクごとの和は $(b^{2f}/z)^k\,\mathrm{M}_2\,\nu^2$ 以下（$\mathrm{M}_2 = D_X^2/(\deg\cdot\mathrm{mass}_r)$ は次の章の定義~\ref{thmB:def:mainmoment} の数、$k = \dim X_0$、$f$ は無限素点の数）。
+\item $\Omega_i$ の $s$ は、$p_i$ の上の選んだ素点すべてで出会うので、$z \ge (M/b)^f$（$M$ は二つのレベルの素数の積）。データの仮定 $\mathrm{M}_2 \le (M/b^6)^{kf}\mathrm{M}_{\mathrm{id}}$（標準仮定 \lean{IsAdmissible} の欄 \texttt{mainSecondMoment\_le}）と合わせて、リンクの分は $b^{-3kf}\mathrm{M}_{\mathrm{id}} \le b^{-30}\mathrm{M}_{\mathrm{id}}$。
+\end{itemize}
+ここで $\mathrm{M}_2$ は比べるための数として現れるだけで、主項の評価（\lean{linkSecondMoment_isOpenElement_le}）は使わない。
+
+\textbf{段 3：$\mathcal{P}_{\mathrm{sc}}$ は、ほぼ等長}（\lean{isNearIsometry_of_hilbertSchmidtNorm_le}、\src{FewTranslates.lean:161}。主張を読んだ）。一般に $\|A^*A - 1\|_{\mathrm{HS}}^2 \le \varepsilon^2\dim H$ なら $A$ は誤差 $\varepsilon$ でほぼ等長である。段 2 の $b^{-12} \le b^{-8}$ から、$\mathcal{P}_{\mathrm{sc}}$ は誤差 $b^{-4}$ でほぼ等長：
+\[
+  \|\mathcal{P}_{\mathrm{sc}}\,\mathrm{pr}_U\|_{\mathrm{HS}}^2 \;\ge\; \dim U - b^{-4}D_X .
+\]
+
+\textbf{段 4：$e_0$ が消す部分は小さい}（\lean{HasAmplitudeBlocks.hilbertSchmidtNorm_one_sub_piTensorElem_comp_sq_le}、\src{Moments.lean:1233}。本文を読んだ）。
+\[
+  \|(1 - e_0)\,\mathcal{P}_{\mathrm{sc}}\|_{\mathrm{HS}}^2 \;\le\; 4\,b^{-4}D_X .
+\]
+入力は、悪い型の定理である。
+\begin{theorem}[悪い型はまれ]\label{thm:badtypes}
+\leanhead{\lean{bad_types_rare}、\lean{goodIdempotentAbove}}{New/Spanning/SecondMoment/SpanningTheorem.lean:252、New/Spanning/SecondMoment/SpanningTheorem.lean:192}
+レベルの素数 $p_i$（$i = 0, 1$）の上の選んだ素点についての群環の元 $e_{p_i}$（\lean{goodIdempotentAbove}。良い型の冪等元の和として、式で与えられている）について、次が成り立つ。
+\begin{enumerate}[label=(\roman*),nosep]
+\item $e_{p_0}$、$e_{p_1}$ は、中心的な冪等元である。
+\item その積 $e_{p_0}\otimes e_{p_1}$ は、$\mathcal{A}(Y_0, \varsigma)^{J_M}$ の上で $e_0$ として作用する。
+\item $1 - e_{p_i}$ の、単位元での係数の実部は、$b^{-8}/2$ 以下である。
+\end{enumerate}
+\end{theorem}
+(iii) は、悪い型（$e_{p_i}$ が消す型）の割合が小さい、という主張である（\lean{re_coeff_one_sub_sum_tupleIdem_le}、\src{New/Spanning/MainTerm/BadTypes.lean:232}。主張を読んだ）。\textbf{この定理を使うのは、この章のほぼ等長の証明だけ}である（依存のグラフで確かめた：\lean{bad_types_rare} を使う宣言は \lean{isNearIsometry_e₀_comp_scaledPoincare} だけ。定理 B は、ほぼ等長を通してだけ使う）。
+
+段 4 の証明（本文を読んだ）：中心的な冪等元 $x$ で $\mathrm{Re}\,x(1) \le b^{-8}/2$ のもの（$x = 1 - e_{p_i}$）について、$\|x\,\mathcal{P}_{\mathrm{sc}}\|_{\mathrm{HS}}^2 \le 2\,b^{-4}D_X$ を示し（\lean{HasAmplitudeBlocks.hilbertSchmidtNorm_asAlgebraHom_comp_sq_le}、\src{Moments.lean:1153}）、二つの素数を $\|(1 - e_{p_0}e_{p_1})A\|_{\mathrm{HS}}^2 \le \|(1 - e_{p_0})A\|_{\mathrm{HS}}^2 + \|(1 - e_{p_1})A\|_{\mathrm{HS}}^2$（\lean{hilbertSchmidtNorm_one_sub_mul_comp_sq_le}）で合わせる。一つの素数の評価は、$x$ が自己共役な冪等元なので $\|x\mathcal{P}_{\mathrm{sc}}\|_{\mathrm{HS}}^2 = \mathrm{Re}\,\mathrm{tr}(\mathcal{P}_{\mathrm{sc}}^*x\mathcal{P}_{\mathrm{sc}})$ で、これを二つに分ける。
+\begin{itemize}[leftmargin=*,nosep]
+\item ベッセル部分群の項 $\mathrm{Re}\,\mathrm{tr}\sum_t x(t)\,r(t)$：$\mathrm{tr}\,r(t) = D_X\,\psi_U(t)$ で、$x$ が類関数なので $\psi_U$ を共役についての平均 $\psi_U^\natural$（\lean{reducedCharMean}）に替えてよい。コーシー＝シュワルツと $\sum_t|x(t)|^2 = \mathrm{Re}\,x(1) \le b^{-8}/2$、$\sum_t|\psi_U^\natural(t)|^2 \le 2$（\lean{sum_norm_reducedCharMean_sq_le}、\src{Moments.lean:1037}。主張を読んだ）から、$b^{-4}D_X$ 以下（\lean{re_sum_coeff_mul_trace_besselTranslate_le}、\src{Moments.lean:1079}）。
+\item 残り $\mathrm{Re}\,\mathrm{tr}\sum_t x(t)\bigl(\mathcal{P}_t - r(t)\bigr)$：$\|1\|_{\mathrm{HS}}\cdot\|\sum_t x(t)(\mathcal{P}_t - r(t))\|_{\mathrm{HS}} \le \sqrt{D_X}\cdot\sqrt{b^{-12}D_X} \le b^{-4}D_X$（\lean{HasAmplitudeBlocks.hilbertSchmidtNorm_sum_smul_sub_besselTranslate_sq_le}、\src{Moments.lean:620}。主張を読んだ）。
+\end{itemize}
+
+\textbf{段 5：$e_0\mathcal{P}_{\mathrm{sc}}$ は、ほぼ等長}（\lean{HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}、\src{Moments.lean:1276}、\lean{IsNearIsometry.proj_comp}、\src{FewTranslates.lean:243}。本文を読んだ）。$A$ が誤差 $\varepsilon$ でほぼ等長、$\mathrm{pr}$ が直交射影で $\|(1 - \mathrm{pr})A\|_{\mathrm{HS}}^2 \le \delta\dim H$ なら、$\mathrm{pr}A$ は誤差 $\varepsilon + \delta$ でほぼ等長（$\|A\,\mathrm{pr}_U\|^2 = \|\mathrm{pr}A\,\mathrm{pr}_U\|^2 + \|(1 - \mathrm{pr})A\,\mathrm{pr}_U\|^2$ による）。段 3 と段 4 から、誤差 $b^{-4} + 4b^{-4} = 5b^{-4}$：
+\[
+  \|e_0\,\mathcal{P}_{\mathrm{sc}}\,\mathrm{pr}_U\|_{\mathrm{HS}}^2 \;\ge\; \dim U - 5\,b^{-4}D_X .
+\]
+これが定理~\ref{thm:nearisom} である。データへの当てはめ（\lean{isNearIsometry_e₀_comp_scaledPoincare}）は、段 1 と定理~\ref{thm:badtypes} をこの一般の定理に入れるだけである（本文を読んだ）。
+
+\subsection{骨組みの下：ベッセル関数、展開、残りの項（ファイルの注釈から）}\label{poincare:sec:contents}
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small この節は、証明を読んでおらず、ファイル冒頭の注釈とファイルの題による。「どの部分を使うか」は、宣言の依存のグラフ（印 \texttt{snap-20261201-3}）で確かめた。振幅の定義（\lean{amplitude}）は、Lean の本文を読んだ。}}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{ベッセル関数の構成}（\src{New/Spanning/Bessel}、\src{New/Spanning/Unfolding/FillingData.lean}、\src{New/Appendix/DiscreteSeries}）：実素点ごとに、離散系列の係数をベッセル部分群で平均して $W$ を作り、周期が大きい点（停留点）を、ラプラスの方法による周期の下界（\textsf{Appendix}）で取る。減衰と切り落とし（\src{Bessel/CutTailBound.lean}）、シューアの評価、局所の上界（\src{New/Spanning/Archimedean}、\textsf{Frames} の一部）。これは段 0 の、$\mathcal{P}$ の定義そのものに入る（\ref{poincare:sec:role} の (i)）。
+\item \textbf{ポアンカレ級数の展開}（\src{New/Spanning/Unfolding}）：段 1。ポアンカレ級数の内積を、ユニタリ群の有理点 $\gamma$（項）の和にほどく。項はブロック $(c, s, c')$ ごとにまとまる。各項の\textbf{振幅}（\lean{amplitude}）は、無限素点の群の上の積分で、被積分関数は、類ごとの切り落としの関数とベッセル関数のテンソルである。有限素点の条件は、振幅ではなく、「どの項がブロック $(c, s, c')$ に入るか」の側にある。項の分類（\src{Unfolding/Climbing.lean}、\src{Unfolding/TermStructure.lean}）もここにある。\interp 相対跡公式（Kuznetsov 型）の幾何側。
+\item \textbf{残りの項}（\src{New/Spanning/RemainingTerms}）：段 2。近い項の数え上げ。共通の格子とその判別式（得）、ジーゲルの補題、余階数ごとの格子の和、シューア・テスト、開胞の評価（\src{Bessel/OpenCellBound.lean} ほか）。このフォルダの宣言は、\textsf{Frames} の宣言を一つも使わない（依存のグラフで確かめた）。
+\item \textbf{誘導された指標の平均と、悪い型}：段 4。$\sum|\psi_U^\natural|^2 \le 2$ は、有限素点の局所の理論（\src{New/Spanning/MainTerm/FillingLevel.lean}、\src{New/Spanning/Frames} の \src{StandardLevel}、\src{BesselVector}、\src{FiniteShells}、\src{FiniteDepth}）を使う。悪い型の割合は、$\mathrm{GL}_r(\mathbb{F}_q)$ の型の数え上げ（\src{MainTerm/BadTypes.lean}）。フォルダ \textsf{MainTerm} にあるが、主項の評価ではない。
+\end{enumerate}
+\interp 知られた言葉では、段 1〜3 は「ポアンカレ級数のグラム行列は、ほぼ単位行列」（ペーターソンの公式の対角項が主で、非対角項が小さい）にあたる。
+
+\textbf{文献}（Lean の注釈による。形式化が文献の主張と一致するかは、確かめていない。Lean での場所はどれも New）：
+\begin{itemize}[leftmargin=*,nosep]
+\item 実素点のベッセル関数（ペーターソンの J-ベッセル核の代わり）：Petersson（1932）、DLMF §10.22、Baruch（2001--2004）、Comtat ほか（2025）（\src{New/Spanning/Unfolding/FillingData.lean}）。減衰：Muić（2015）、Miličić（1977）、Wallach（1992）（\src{New/Spanning/Bessel/CutTailBound.lean}）。
+\item 周期の下界（ラプラスの方法）：Nelson--Venkatesh（2021）、H. He（2017）、B. Sun（2007）（\src{New/Appendix/DiscreteSeries/Periods.lean}）。
+\item ベッセル部分群に沿うポアンカレ級数と、その展開は既知とされている（\src{New/Spanning/Unfolding/PoincareSeries.lean}）。
+\item 残りの項（小さい胞と非対角項を合同と数え上げで捨てること）：Michel--Ramakrishnan--Yang（2023）、Kowalski--Saha--Tsimerman（2012）、Blomer（2023）（\src{New/Spanning/RemainingTerms/Sum.lean}）。数体上のジーゲルの補題：Bombieri--Vaaler（1983）（\src{New/Spanning/RemainingTerms/SiegelLemma.lean}）。
+\item 悪い型の割合：Green（1955）、Dudko（2008）、Lidl--Niederreiter（1983）（\src{New/Spanning/MainTerm/BadTypes.lean}）。
+\end{itemize}
+
+\begin{remark}[確かめていない所]\leavevmode
+\begin{itemize}[leftmargin=*,nosep]
+\item 段 1 の入力（ペーターソンの内積の展開 \lean{Filling.Fits.petersson_poincare}、ポアンカレ級数との一致 \lean{poincare_eq_poincareMap_comp}）の証明。
+\item 段 2 の入力（平方の展開、残りの項、リンクごとの和の評価）の証明。データの仮定 $\mathrm{M}_2 \le (M/b^6)^{kf}\mathrm{M}_{\mathrm{id}}$ の中身。
+\item 段 4 の入力（誘導された指標の平均 $\sum|\psi_U^\natural|^2 \le 2$、残りの項の和 $\|\sum_t x(t)(\mathcal{P}_t - r(t))\|^2 \le b^{-12}D_X$）の証明と、悪い型はまれ（定理~\ref{thm:badtypes}）の (iii) の評価の中身。
+\item ベッセル関数の構成（\ref{poincare:sec:contents} の 1）。
+\item データの数の不等式（$5b^{-4} < 1$ など）の数値。
+\end{itemize}
+\end{remark}
+
+
+\section{定理 B：少ない平行移動が、目標のほとんどを張る}\label{ch:thmB}
+
+主不等式は、四つの定理 A(a)、A(b)、B、C を組み合わせて出る（\ref{sec:ubgoal}）。この章は、定理 B を扱う。前の章（\ref{ch:poincare} 章）の、ポアンカレ写像がほぼ等長であることの上に立つ。Lean ではフォルダ \textsf{New/Spanning} の、主に \src{New/Spanning/SecondMoment} と \src{New/Spanning/MainTerm} と、\src{New/Reduction/ShortAndEnough.lean} にあたる（New。ただし、質量 \lean{mass} は Lib の \src{Lib/Adelic/Unitary/Defs.lean} にある）。
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章で読んだ範囲。}定義と、定理・補題の主張は、Lean の本文を読んだ（\src{New/Reduction/ShortAndEnough.lean}、\src{New/Spanning/SecondMoment/SpanningTheorem.lean}、\src{New/Spanning/SecondMoment/FewTranslates.lean}）。ゴールの定理（定理~\ref{thm:Bgoal}）、データについての広がり（定理~\ref{thm:spread}）、目標の次元の上界（定理~\ref{thm:dimupper}）、像が定数によらないこと（\lean{range_normalizedPoincare}）は、証明の本文も読んだ。材料 2（定理~\ref{thm:secondmoment}）は、データへの当てはめと、一般の定理（\lean{HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le}）の証明の本文を読み、その下（\lean{sum_secondMoment_le} 以下）は主張だけを読んだ。抽象的な二つの定理（定理~\ref{thm:spreadabs}、\ref{thm:fewspan}）は、主張と、証明の冒頭の注釈だけを読んだ。\ref{sec:thmB} は、ファイルの注釈と、調査 \texttt{spanning-survey.md} による。}}
+
+\subsection{ゴールの定理}
+
+\textbf{分岐した源の保型形式の空間} $\mathcal{A}_X^{\mathrm{ram}} \subset \mathcal{A}_X$ は、定義~\ref{goal:def:ramified} のものである（\lean{RamifiedSourceForm}）：$\pi_N$ を割る各素点 $w$ で、決まった中心の元 $z_w$ の作用 $\rho(z_w)$（\lean{centralRep}）の冪の和 $\sum_{i=0}^{N-2}\rho(z_w)^i$ の核に入るものの全体。次元は $\dim\mathcal{A}_X^{\mathrm{ram}} \ge \bigl(1 - \frac{f}{N-1}\bigr)D_X$、$\frac{f}{N-1} \le b^{-8}$ である（定義~\ref{goal:def:ramified} の後）。$s\mathfrak{p} : \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T}$ は、正規化したポアンカレ写像の平行移動（定義~\ref{goal:def:normpoincare}。この章では定義~\ref{thmB:def:normalized} で思い出す）。
+
+\begin{theorem}[定理 B]\label{thm:Bgoal}
+\leanhead{\lean{exists_le_finrank_iSup_range_normalizedPoincare}、\lean{enough_forms}}{New/Reduction/ShortAndEnough.lean:449、New/Reduction/ShortAndEnough.lean:499}
 $\bar{\mathsf G}$ の有限部分集合 $t$ で、次の二つを満たすものがある。
 \[
   \#t\cdot\dim\mathcal{A}_X^{\mathrm{ram}} \;\le\; 5\,\dim\mathcal{T}\cdot \log\bigl(1 + 2b^2\bigr),
@@ -6271,107 +6476,87 @@ $\bar{\mathsf G}$ の有限部分集合 $t$ で、次の二つを満たすもの
 \]
 \end{theorem}
 \begin{itemize}[leftmargin=*]
+\item 1 章の定理~\ref{ub:thm:B} の再掲である。Lean の \lean{enough_forms} は、$\dim\mathcal{T} \ge 1$（定理~\ref{thm:Bnonzero}。前の章）と、この定理（\lean{exists_le_finrank_iSup_range_normalizedPoincare}）を並べたものである。今までこの文書は、この定理を定理 B (b) と呼んでいた。
 \item \textbf{源は、分岐した源の保型形式の空間 $\mathcal{A}_X^{\mathrm{ram}}$ である。}源の保型形式の空間 $\mathcal{A}_X$ 全体ではない。定理 A(a)・A(b) の源も同じ $\mathcal{A}_X^{\mathrm{ram}}$ である（\lean{span_short_integralRamified_eq_top}、\lean{indexLe_normalizedPoincare} の主張を読んだ）。
 \item 二つ目の式が「十分ある」の中身である。$s\mathfrak{p}$ の像を $s \in t$ について合わせると、$\mathcal{T}$ の、次元にして $1 - 4/b^2$ 倍以上を張る。
-\item 一つ目の式は「少ない個数で済む」ことを言う。使う源の保型形式の総数（$\#t \times \dim\mathcal{A}_X^{\mathrm{ram}}$）が、目標の次元の $5\log(1 + 2b^2)$ 倍以下である。主不等式では、これが指数（整な格子からのずれ）の評価に効く（定理~\ref{ub:thm:Ab}）。
-\item \textbf{$t$ は存在から取る。}証明は、抽象的な定理（定理~\ref{thm:fewspan}）が渡す集合を、$\bar{\mathsf G}$ の部分集合を並べた列（その存在から取る）の中で、個数の条件 $\#t\cdot D_X \le \frac52\bigl(1 + \log(b^2/2)\bigr)\dim\mathcal{T}$ を満たすもののうち、$\sum_{s \in t}\mathrm{good}_s(\mathcal{A}_X)$ の次元が最大のものに取り替えている（\lean{bestGoodTranslateSubset}）。比べる像は源の全体 $\mathcal{A}_X$ の像で、予算の $D_X$ も源の全体の次元である（$\mathcal{A}_X^{\mathrm{ram}}$ に移るのは、その後）。並べ方が存在から取られるので、$t$ は一通りには決まらない。
+\item 一つ目の式は「少ない個数で済む」ことを言う。使う源の保型形式の総数（$\#t \times \dim\mathcal{A}_X^{\mathrm{ram}}$）が、目標の次元の $5\log(1 + 2b^2)$ 倍以下である。主不等式では、これが指数の評価に効く（定理~\ref{ub:thm:Ab}）。
+\item \textbf{$t$ の選び方。}証明は、抽象的な定理（定理~\ref{thm:fewspan}）が渡す集合を、$\bar{\mathsf G}$ の部分集合を並べた列（その存在から取る。\lean{Finset.exists_list_nodup_eq}）の中で、個数の条件 $\#t\cdot D_X \le \frac52\bigl(1 + \log(b^2/2)\bigr)\dim\mathcal{T}$ を満たすもののうち、$\sum_{s \in t}\mathrm{good}_s(\mathcal{A}_X)$ の次元が最大のものに取り替えている（\lean{bestGoodTranslateSubset}）。比べる像は源の全体 $\mathcal{A}_X$ の像で、予算の $D_X$ も源の全体の次元である（$\mathcal{A}_X^{\mathrm{ram}}$ に移るのは、その後）。並べ方が存在から取られるので、$t$ は一通りには決まらない。
 \end{itemize}
 
-\subsection{二つの主張の関係と、証明の方針}
+\textbf{正規化の定数について。}定理 B の主張は $s\mathfrak{p}$ で書いてあるが、言っているのは像の次元だけである。$s\mathfrak{p}$ は $\mathrm{good}_s$ に $0$ でない定数 $c_B\,c_{\mathrm{ss}}^{-1}$（整除性の定数 $c_B$ と、シーソー恒等式の定数 $c_{\mathrm{ss}}$）を掛けて $\mathcal{A}_X^{\mathrm{ram}}$ に制限したものなので、像は定数によらない：
+\[
+  s\mathfrak{p}\bigl(\mathcal{A}_X^{\mathrm{ram}}\bigr) \;=\; \mathrm{good}_s\bigl(\mathcal{A}_X^{\mathrm{ram}}\bigr)
+\]
+（\lean{range_normalizedPoincare}、\src{New/Reduction/ShortAndEnough.lean:391}。主張と証明を読んだ：\lean{invGainFactor_pos} で $c_B \ne 0$、$c_{\mathrm{ss}}$ は $\mathbb{C}^\times$ の元なので、\texttt{simp} で閉じている）。だから定理 B は、数学としては、上界の定数（$c_B$ の式も、シーソー恒等式から選んだ $c_{\mathrm{ss}}$ も）によらない。$\mathrm{good}_s$ で述べた形が、この章の議論の中身である。
 
-(a) と (b) は、独立ではない。Lean の宣言の依存を調べた（印 \texttt{snap-20261201-2}）。
-\begin{itemize}[leftmargin=*]
-\item \textbf{(b) の証明は、(a) を使う。}(b) の最後の段（定理~\ref{thm:fewspan}）が、行き先の空間が $0$ でないことを仮定に取るからである。
-\item \textbf{(a) は、(b) の証明の前半からの副産物である。}(a) は、材料 1（ポアンカレ写像は、ほぼ等長）から、一行で出る（\ref{sec:Bnonzero}）。
-\item 数で見ると、(a) の証明が使う \textsf{New} の宣言は $3{,}617$ 個、(b) は $4{,}988$ 個で（印 \texttt{snap-20261201-2} で数えた）、(a) が使うものは全部 (b) も使う。(a) は軽そうに見えるが、定理 B の理論のほとんど（\textsf{Spanning} の $2{,}779$ 個、\textsf{Appendix} の $305$ 個）を使って示されている。
-\item (b) だけが使う $1{,}371$ 個のうち、$632$ 個は上界のフォルダ（\textsf{New/UpperBound}）の宣言である（印 \texttt{snap-20261201-2}）。これは、$s\mathfrak{p}$ の定義がシーソー恒等式の定数 $c_{\mathrm{ss}}$ を含むためで、定理 B の議論そのもの（材料 1、材料 2、広がり）は、シーソー恒等式を使っていない。像は定数によらないので、$\mathrm{good}_s$ で述べれば、この依存は消える（コードの整理の候補）。
+\textbf{前の章から使うもの。}
+\begin{itemize}[leftmargin=*,nosep]
+\item 材料 1：$e_0\mathcal{P}_{\mathrm{sc}}$ は誤差 $5b^{-4}$ でほぼ等長（定理~\ref{thm:nearisom}）。
+\item $\dim\mathcal{T} \ge 1$（定理~\ref{thm:Bnonzero}）と、$\mathcal{A}_X \ne 0$（\ref{poincare:sec:source}）：抽象的な定理~\ref{thm:fewspan} の仮定。
+\item ポアンカレ級数の内積の展開（\ref{poincare:sec:skeleton} の段 1、\lean{hasAmplitudeBlocks_scaledPoincare}）と、$\|\mathcal{P}_{\mathrm{sc}}^*\mathcal{P}_{\mathrm{sc}} - 1\|_{\mathrm{HS}}^2 \le b^{-12}D_X$（段 2）：材料 2 の証明の入口。
 \end{itemize}
 
-\textbf{証明の方針。}(b) は、材料 1（定理~\ref{thm:nearisom}）と材料 2（定理~\ref{thm:secondmoment}、\ref{thm:dimupper}）から、定理~\ref{thm:spreadabs} で広がり（定理~\ref{thm:spread}）を出し、それと (a) を定理~\ref{thm:fewspan} に入れて出る。
+\subsection{証明の方針}
+
+定理 B は、材料 1（定理~\ref{thm:nearisom}。前の章）と材料 2（定理~\ref{thm:secondmoment}、\ref{thm:dimupper}）から、定理~\ref{thm:spreadabs} で広がり（定理~\ref{thm:spread}）を出し、それと $\dim\mathcal{T} \ge 1$ を定理~\ref{thm:fewspan} に入れて出る。
 \begin{enumerate}[leftmargin=*]
-\item \textbf{材料 1}：尺度を付けたポアンカレ写像に $e_0$ を合成したものは、ほぼ等長である。
+\item \textbf{材料 1}：尺度を付けたポアンカレ写像に $e_0$ を合成したものは、ほぼ等長である（前の章）。
 \item \textbf{材料 2}：$\bar{\mathsf G}$ の平行移動についての第二モーメントが、コーシー＝シュワルツの下限に近い。
 \item 二つから、線形代数だけで、族 $(\mathrm{good}_s)_{s \in \bar{\mathsf G}}$ が\textbf{広がる}ことが出る。広がる族は、少ない個数の像で、行き先のほとんどを張る。
 \item 最後に、源を $\mathcal{A}_X$ から $\mathcal{A}_X^{\mathrm{ram}}$ に制限し、その損を数える（\ref{thmB:sec:assemble}）。
 \end{enumerate}
+この章だけが使う宣言は、材料 2 の中身（主項の評価と、第二モーメントの分け方）と線形代数である（\ref{poincare:sec:role} の表）。
 
-\subsection{材料：線形代数の言葉}
+\subsection{記号と定義}
 
-$H$、$H'$ を、内積を持つ有限次元の複素線形空間とする（Lean の \texttt{S}、\texttt{T}）。
-\begin{definition}[ヒルベルト＝シュミットのノルム、ほぼ等長、広がる]\label{def:nearisom}
-\leanhead{\lean{hilbertSchmidtNorm}、\lean{IsNearIsometry}、\lean{IsSpread}}{New/Spanning/SecondMoment/FewTranslates.lean:68、New/Spanning/SecondMoment/FewTranslates.lean:153、New/Spanning/SecondMoment/FewTranslates.lean:42}
+\begin{definition}[平行移動したポアンカレ写像、正規化したもの]\label{thmB:def:normalized}
+\leanhead{\lean{goodPoincare}、\lean{normalizedPoincare}、\lean{seesawConst}、\lean{invGainFactor}}{New/Spanning/SecondMoment/SpanningTheorem.lean:128、New/Reduction/ShortAndEnough.lean:207、New/Reduction/ShortAndEnough.lean:192、New/Reduction/ShortAndEnough.lean:115}
+$s \in \bar{\mathsf G}$ について、
+\begin{align*}
+  \mathrm{good}_s &: \mathcal{A}_X \to \mathcal{T}, & \mathrm{good}_s &= \#\bar{\mathsf G}\cdot e_0\,s\,\mathcal{P}, \\
+  s\mathfrak{p} &: \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T}, & s\mathfrak{p} &= c_B\,c_{\mathrm{ss}}^{-1}\cdot\mathrm{good}_s|_{\mathcal{A}_X^{\mathrm{ram}}}
+\end{align*}
+と置く。$c_{\mathrm{ss}} \in \mathbb{C}^\times$ はシーソー恒等式の定数、$c_B \in \mathbb{Q}_{>0}$ は整除性の分だけ割る定数である（\ref{sec:ubshape}）。
+\end{definition}
 \begin{itemize}[leftmargin=*]
-\item 線形写像 $A : H \to H'$ の\textbf{ヒルベルト＝シュミットのノルム}を $\|A\|_{\mathrm{HS}}$ と書く。$\|A\|_{\mathrm{HS}}^2 = \mathrm{tr}(A^*A)$。
-\item $\varepsilon \in \mathbb{R}$ とする。$A : H \to H'$ が、誤差 $\varepsilon$ で\textbf{ほぼ等長}（二乗平均で、下から）とは、$H$ のすべての部分空間 $U$ について
-\[
-  \|A\circ\mathrm{pr}_U\|_{\mathrm{HS}}^2 \;\ge\; \dim U - \varepsilon\dim H
-\]
-となること（$\mathrm{pr}_U : H \to H$ は $U$ への直交射影）。本当の等長写像なら、左辺は $\dim U$ である。
-\item $V$、$W$ を有限次元の複素線形空間、$\Sigma$ を集合、$\eta \in \mathbb{R}$ とする。線形写像の族 $(B_s : V \to W)_{s \in \Sigma}$ が、誤差 $\eta$ で\textbf{広がる}とは、$W$ のすべての部分空間 $F$ について、$\alpha_F = \dim F/\dim W$ として（$W = 0$ なら $\alpha_F = 0$）、ある $s \in \Sigma$ で
+\item $s\mathfrak{p}$ は、1 章の定義~\ref{goal:def:normpoincare} と同じものである。
+\item $c_B$ は式で与えられる（$c_B = \prod_p p^{-g_p}$。\ref{sec:ubshape}）。$c_{\mathrm{ss}}$ は、シーソー恒等式の存在の主張から選んだ数である（\lean{seesawConst} は \texttt{choose} で定義されている。定義を読んだ）。上の注意のとおり、定理 B では、どちらも効かない。
+\item $e_0\,s\,\mathcal{P}_{\mathrm{sc}}$ と $\mathrm{good}_s\circ\mathrm{coord}^{-1}$ は、$0$ でない定数倍（$c_{\mathcal{P}}$ と $\#\bar{\mathsf G}$）しか違わない（\lean{comap_scaledPoincare_eq_comap_goodPoincare}。本文を読んだ）。
+\end{itemize}
+
+ヒルベルト＝シュミットのノルムは、定義~\ref{def:nearisom} のもの。
+\begin{definition}[広がる]\label{thmB:def:spread}
+\leanhead{\lean{IsSpread}}{New/Spanning/SecondMoment/FewTranslates.lean:45}
+$V$、$W$ を有限次元の複素線形空間、$\Sigma$ を集合、$\eta \in \mathbb{R}$ とする。複素線形写像の族 $(B_s : V \to W)_{s \in \Sigma}$ が、誤差 $\eta$ で\textbf{広がる}とは、$W$ のすべての部分空間 $F$ について、$\alpha_F = \dim F/\dim W$ として（$W = 0$ なら $\alpha_F = 0$）、ある $s \in \Sigma$ で
 \[
   \dim B_s^{-1}(F) \;\le\; \Bigl(\frac{1 + \alpha_F}{2} + \eta\Bigr)\dim V
 \]
 となること。
-\end{itemize}
 \end{definition}
 \begin{itemize}[leftmargin=*]
 \item 「広がる」は、どの部分空間 $F$ も、どれかの $B_s$ では逆像が小さい、という条件である。
 \item 添字の集合を、Lean は $\Theta$ と書く。反復持ち上げ $\Theta_\psi$ と重なるので、この文書では $\Sigma$ と書く。
 \end{itemize}
 
-データ $D$ については、次のものを使う。
-\begin{definition}[尺度を付けたポアンカレ写像、主要な第二モーメント]\label{def:scaledpoincare}
-\leanhead{\lean{scaledPoincare}、\lean{poincareScale}、\lean{Filling.sourceDim}、\lean{Filling.besselDegree}、\lean{Filling.mainSecondMoment}}{New/Spanning/SecondMoment/SpanningTheorem.lean:159、New/Spanning/SecondMoment/SpanningTheorem.lean:149、New/Spanning/Unfolding/Setup.lean:488、New/Spanning/Unfolding/Setup.lean:492、New/Spanning/Unfolding/Setup.lean:498}
+\begin{definition}[主要な第二モーメント]\label{thmB:def:mainmoment}
+\leanhead{\lean{Filling.besselDegree}、\lean{mass}、\lean{Filling.mainSecondMoment}}{New/Spanning/Unfolding/Setup.lean:493、Lib/Adelic/Unitary/Defs.lean:573、New/Spanning/Unfolding/Setup.lean:500}
 \begin{itemize}[leftmargin=*]
-\item $\mathrm{Cl}$ を類の集合、$\mathrm{Bes}$ をベッセル関数の座標の添字の集合とし、$\mathcal{A}_X$ の座標を $\mathrm{coord} : \mathcal{A}_X \xrightarrow{\ \sim\ } \mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}}$ と書く（\lean{sourceFormCoords}）。$\mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}}$ には標準の内積を入れる。$D_X = \#\mathrm{Cl}\cdot\#\mathrm{Bes}$（\lean{sourceDim}）。
-\item \textbf{尺度を付けたポアンカレ写像}を
-\[
-  \mathcal{P}_{\mathrm{sc}} : \mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}} \to \mathcal{A}(Y_0, \varsigma)^{J_M},\qquad
-  \mathcal{P}_{\mathrm{sc}} = c_{\mathcal{P}}\cdot\mathcal{P}\circ\mathrm{coord}^{-1},\quad
-  c_{\mathcal{P}} = \bigl(\mathrm{vol}(J_M)\cdot\nu\bigr)^{-1/2}
-\]
-と置く。$\nu$ は、$J_M$ のべき単な有理点の余体積（\lean{unipotentCovolume}）。
-\item $\deg$：各無限素点のベッセル系の次数（離散系列の形式的次数）の積（\lean{besselDegree}）。
+\item $\deg$：各無限素点のベッセル系の次数（離散系列の形式的次数）の積（\lean{besselDegree}）。正の実数。
 \item $\mathrm{mass}_r$：階数 $r$ の標準の格子の種の質量（\lean{mass}）。
 \item \textbf{主要な第二モーメント}：$\mathrm{M}_2 = D_X^2/(\deg\cdot\mathrm{mass}_r)$（\lean{mainSecondMoment}）。
 \end{itemize}
 \end{definition}
 
-\subsection{材料 1：ポアンカレ写像は、ほぼ等長}
-
-\begin{theorem}[材料 1：$e_0\mathcal{P}_{\mathrm{sc}}$ は、ほぼ等長]\label{thm:nearisom}
-\leanhead{\lean{isNearIsometry_e₀_comp_scaledPoincare}}{New/Spanning/SecondMoment/SpanningTheorem.lean:260}
-$e_0\,\mathcal{P}_{\mathrm{sc}} : \mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}} \to \mathcal{A}(Y_0, \varsigma)^{J_M}$ は、誤差 $5\,b^{-4}$ でほぼ等長である。すなわち、$\mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}}$ のすべての部分空間 $U$ について
-\[
-  \|e_0\,\mathcal{P}_{\mathrm{sc}}\,\mathrm{pr}_U\|_{\mathrm{HS}}^2 \;\ge\; \dim U - 5\,b^{-4}D_X .
-\]
-\end{theorem}
-この定理の証明が、定理 B の理論の大部分である（ベッセル関数の存在、ポアンカレ級数の内積の展開、残りの項の評価）。主項の評価（篩、ジーゲルの公式、クルースターマン和）は、この定理には使われず、材料 2 だけが使う（依存のグラフで確かめた。\ref{sec:thmB}）。Lean の証明の本文は、次の二つを、一般の定理（\lean{HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}。読んでいない）に入れるだけである（読んだ）。
-\begin{itemize}[leftmargin=*]
-\item ポアンカレ級数の内積が、振幅の和のブロックに分かれること（\lean{hasAmplitudeBlocks_scaledPoincare}）。
-\item 悪い型がまれであること（次の定理）。
-\end{itemize}
-\begin{theorem}[悪い型はまれ]\label{thm:badtypes}
-\leanhead{\lean{bad_types_rare}、\lean{goodIdempotentAbove}}{New/Spanning/SecondMoment/SpanningTheorem.lean:247、New/Spanning/SecondMoment/SpanningTheorem.lean:192}
-レベルの素数 $p_i$（$i = 0, 1$）の上の選んだ素点についての群環の元 $e_{p_i}$（\lean{goodIdempotentAbove}。良い型の冪等元の和）について、次が成り立つ。
-\begin{enumerate}[label=(\roman*),nosep]
-\item $e_{p_0}$、$e_{p_1}$ は、中心的な冪等元である。
-\item その積 $e_{p_0}\otimes e_{p_1}$ は、$\mathcal{A}(Y_0, \varsigma)^{J_M}$ の上で $e_0$ として作用する。
-\item $1 - e_{p_i}$ の、単位元での係数の実部は、$b^{-8}/2$ 以下である。
-\end{enumerate}
-\end{theorem}
-(iii) は、悪い型（$e_{p_i}$ が消す型）の割合が小さい、という主張である。
-
 \subsection{材料 2：第二モーメント}
 
 \begin{theorem}[材料 2：第二モーメントの評価]\label{thm:secondmoment}
-\leanhead{\lean{sum_hilbertSchmidtNorm_scaledPoincare_sq_le}}{New/Spanning/SecondMoment/SpanningTheorem.lean:274}
+\leanhead{\lean{sum_hilbertSchmidtNorm_scaledPoincare_sq_le}}{New/Spanning/SecondMoment/SpanningTheorem.lean:278}
 \[
   \sum_{s \in \bar{\mathsf G}}\bigl\|\mathcal{P}_{\mathrm{sc}}^*\,s\,\mathcal{P}_{\mathrm{sc}}\bigr\|_{\mathrm{HS}}^2 \;\le\; \Bigl(1 + \frac{9}{b^4}\Bigr)\mathrm{M}_2 .
 \]
 \end{theorem}
 \begin{theorem}[目標の次元の上界]\label{thm:dimupper}
-\leanhead{\lean{targetDim_le_card_mul_besselDegree_mul_mass}、\lean{targetDim_mul_sum_hilbertSchmidtNorm_sq_le}}{New/Spanning/SecondMoment/SpanningTheorem.lean:96、New/Spanning/SecondMoment/SpanningTheorem.lean:291}
+\leanhead{\lean{targetDim_le_card_mul_besselDegree_mul_mass}、\lean{targetDim_mul_sum_hilbertSchmidtNorm_sq_le}}{New/Spanning/SecondMoment/SpanningTheorem.lean:99、New/Spanning/SecondMoment/SpanningTheorem.lean:296}
 \[
   \dim\mathcal{T} \;\le\; \#\bar{\mathsf G}\cdot\deg\cdot\mathrm{mass}_r .
 \]
@@ -6382,15 +6567,16 @@ $e_0\,\mathcal{P}_{\mathrm{sc}} : \mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}} \
 \end{theorem}
 \begin{itemize}[leftmargin=*]
 \item 二つを掛けると、$\mathrm{M}_2$ の分母 $\deg\cdot\mathrm{mass}_r$ が打ち消す。残る式は、「$\dim\mathcal{T} \times$（$\|\mathcal{P}_{\mathrm{sc}}^*s\mathcal{P}_{\mathrm{sc}}\|_{\mathrm{HS}}^2$ の平均）$\le (1 + \varepsilon)D_X^2$」という形で、次の抽象的な定理の仮定 (ii) そのものである。
-\item 目標の次元の上界の証明（本文を読んだ）：$\dim\mathcal{T}$ は、補助の空間 $W_m$ の上の良い形式の空間 $e_0\mathcal{A}(W_m, \varsigma)^{J_M}$ の次元に等しい（\lean{targetDim_eq_finrank_goodForm_spaceW}。\ref{ch:relations} 章の定理~\ref{thm:rallisdet} (b)）。それは $\mathcal{A}(W_m, \varsigma)^{J_M}$ の次元以下で、$W_m$ は定値なので、この次元は、類の数と値の空間の次元の積として数えられ、$\#\bar{\mathsf G}\cdot\mathrm{mass}_r\cdot\deg$ になる（\lean{finrank_principalForm_spaceW}。値の空間の次元は、ワイルの次元公式で形式的次数の積に等しい）。
+\item 目標の次元の上界の証明（本文を読んだ）：$\dim\mathcal{T}$ は、補助の空間 $W_m$ の上の良い形式の空間 $e_0\mathcal{A}(W_m, \varsigma)^{J_M}$ の次元に等しい（\lean{targetDim_eq_finrank_goodForm_spaceW}。\ref{ch:relations} 章の定理~\ref{thm:rallisdet} (b)）。それは $\mathcal{A}(W_m, \varsigma)^{J_M}$ の次元以下で、$W_m$ は定値なので、この次元は、類の数と値の空間の次元の積として数えられ、$\#\bar{\mathsf G}\cdot\mathrm{mass}_r\cdot\deg$ になる（\lean{finrank_principalForm_spaceW}。値の空間の次元は、ワイルの次元公式で形式的次数の積に等しい）。この上界は、下界のフォルダ（\textsf{New/Determinant}）の宣言を使う。
+\item 材料 2 の証明の入口（本文を読んだ。\lean{HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le}、\src{New/Spanning/SecondMoment/Moments.lean:580}）：段 1 の展開から、$\|\mathcal{P}_s\|_{\mathrm{HS}}^2$ は $s$ での振幅の和の第二モーメント（\lean{secondMoment}）に等しく、$s \mapsto \|\mathcal{P}_s\|_{\mathrm{HS}}^2$ は正型の関数である（$\|\mathcal{P}_{a^{-1}b}\|^2 = \langle u_a, u_b\rangle$ となるベクトル $u_a$ がある）。また段 2 から $\|\mathcal{P}_1\|_{\mathrm{HS}}^2 = \|\mathcal{P}_{\mathrm{sc}}^*\mathcal{P}_{\mathrm{sc}}\|_{\mathrm{HS}}^2 \le 2D_X$（\lean{HasAmplitudeBlocks.hilbertSchmidtNorm_adjoint_comp_sq_le}）。この二つを仮定に取る一般の定理 \lean{sum_secondMoment_le}（\src{New/Spanning/SecondMoment/MomentBounds.lean:445}。主張を読んだ）が、$\sum_s\|\mathcal{P}_s\|^2 \le (1 + 9b^{-4})\mathrm{M}_2$ を渡す。その中身は \ref{sec:thmB}。
 \end{itemize}
 
 \subsection{広がりと、少ない平行移動}
 
-ここから先の二つの定理は、データによらない、線形代数の主張である。
+ここから先の二つの定理は、データによらない、線形代数の主張である。$H$、$H'$ は、内積を持つ有限次元の複素線形空間とする。
 \begin{theorem}[ほぼ等長と第二モーメントから、広がりが出る]\label{thm:spreadabs}
-\leanhead{\lean{isSpread_of_second_moment}}{New/Spanning/SecondMoment/FewTranslates.lean:318}
-有限群 $\mathsf{G}$ が $H'$ にユニタリに作用し、$\mathrm{pr}_0 : H' \to H'$ を、部分空間 $H'_0$ への直交射影で、$\mathsf{G}$ の作用と可換なものとする。$B : H \to H'$ を線形写像、$\varepsilon \ge 0$ とし、
+\leanhead{\lean{isSpread_of_second_moment}}{New/Spanning/SecondMoment/FewTranslates.lean:324}
+有限群 $\mathsf{G}$ が $H'$ にユニタリに作用し、$\mathrm{pr}_0 : H' \to H'$ を、部分空間 $H'_0$ への直交射影で、$\mathsf{G}$ の作用と可換なものとする。$B : H \to H'$ を複素線形写像、$\varepsilon \ge 0$ とし、
 \begin{enumerate}[label=(\roman*),nosep]
 \item $\mathrm{pr}_0B$ は、誤差 $\varepsilon$ でほぼ等長、
 \item $\dim H'_0\cdot\sum_{s \in \mathsf{G}}\|B^*\,s\,B\|_{\mathrm{HS}}^2 \le \#\mathsf{G}\,(1 + \varepsilon)(\dim H)^2$
@@ -6400,8 +6586,8 @@ $e_0\,\mathcal{P}_{\mathrm{sc}} : \mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}} \
 証明の形（証明の冒頭の注釈による）：$F \subset H'_0$ について、$\|\mathrm{pr}_F\,s\,B\|_{\mathrm{HS}}^2$ の $s$ についての平均を、(ii) とコーシー＝シュワルツで抑え、平均以下の $s$ を一つ取る。その $s$ で、逆像 $B_s^{-1}(F)$ に (i) を当てると、逆像の次元が抑えられる。
 
 \begin{theorem}[広がる族は、少ない個数で、ほとんどを張る]\label{thm:fewspan}
-\leanhead{\lean{IsSpread.exists_few_le_finrank_iSup_range}}{New/Spanning/SecondMoment/FewTranslates.lean:479}
-$V \ne 0$、$W \ne 0$ を有限次元の空間、$0 < \varepsilon < \frac1{16}$ とし、族 $(B_s : V \to W)_{s \in \Sigma}$ が誤差 $\frac32\varepsilon$ で広がるとする。このとき、$\Sigma$ の有限部分集合 $t$ で
+\leanhead{\lean{IsSpread.exists_few_le_finrank_iSup_range}}{New/Spanning/SecondMoment/FewTranslates.lean:483}
+$V \ne 0$、$W \ne 0$ を有限次元の複素線形空間、$0 < \varepsilon < \frac1{16}$ とし、族 $(B_s : V \to W)_{s \in \Sigma}$ が誤差 $\frac32\varepsilon$ で広がるとする。このとき、$\Sigma$ の有限部分集合 $t$ で
 \[
   \#t\cdot\dim V \;\le\; \tfrac52\Bigl(1 + \log\frac{1}{16\varepsilon}\Bigr)\dim W,
   \qquad
@@ -6409,69 +6595,61 @@ $V \ne 0$、$W \ne 0$ を有限次元の空間、$0 < \varepsilon < \frac1{16}$ 
 \]
 を満たすものがある。
 \end{theorem}
-証明の形（証明の冒頭の注釈による）：貪欲に一つずつ選ぶ。足りない割合が $16\varepsilon$ より大きい間は、一歩ごとに、足りない割合が $1 - \frac{2\dim V}{5\dim W}$ 倍以下になる。約 $\log\frac{1}{16\varepsilon}$ を、その一歩の率で割った数の歩で済む。
+証明の形（証明の冒頭の注釈による）：貪欲に一つずつ選ぶ。足りない割合が $16\varepsilon$ より大きい間は、一歩ごとに、足りない割合が $1 - \frac{2\dim V}{5\dim W}$ 倍以下になる。約 $\log\frac{1}{16\varepsilon}$ を、その一歩の率で割った数の歩で済む。仮定 $W \ne 0$ に $\dim\mathcal{T} \ge 1$（定理~\ref{thm:Bnonzero}）を、$V \ne 0$ に $\mathcal{A}_X \ne 0$（\ref{poincare:sec:source}）を使う。
 
 \begin{theorem}[データについて：平行移動は、広がる]\label{thm:spread}
-\leanhead{\lean{isSpread_goodPoincare}}{New/Spanning/SecondMoment/SpanningTheorem.lean:340}
+\leanhead{\lean{isSpread_goodPoincare}}{New/Spanning/SecondMoment/SpanningTheorem.lean:347}
 $\varepsilon_0 = \dfrac{1}{8b^2}$ とする。族 $(\mathrm{good}_s : \mathcal{A}_X \to \mathcal{T})_{s \in \bar{\mathsf G}}$ は、誤差 $\frac32\varepsilon_0$ で広がる。
 \end{theorem}
 証明（本文を読んだ）：定理~\ref{thm:spreadabs} を、$\mathsf{G} = \bar{\mathsf G}$、$H = \mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}}$、$H' = \mathcal{A}(Y_0, \varsigma)^{J_M}$、$\mathrm{pr}_0 = e_0$（$H'_0 = \mathcal{T}$）、$B = \mathcal{P}_{\mathrm{sc}}$、$\varepsilon = \varepsilon_0$ で使う。二つの誤差 $5b^{-4}$（材料 1）、$9b^{-4}$（材料 2）は、どちらも $\varepsilon_0$ 以下なので（\lean{le_of_hasLogBound}）、$\varepsilon_0$ にそろえる。$e_0\,s\,\mathcal{P}_{\mathrm{sc}}$ と $\mathrm{good}_s\circ\mathrm{coord}^{-1}$ は $0$ でない定数倍しか違わないので、部分空間の逆像の次元は同じである（\lean{comap_scaledPoincare_eq_comap_goodPoincare}）。
 
-\subsection{(a) の証明}\label{sec:Bnonzero}
-
-\textbf{方針。}ほぼ等長な写像は、消えない像を持つ。これを材料 1 に当てる。
-
-\begin{lemma}[ほぼ等長な写像の行き先は、$0$ でない]\label{lem:rangepos}
-\leanhead{\lean{IsNearIsometry.finrank_range_pos}}{New/Spanning/SecondMoment/FewTranslates.lean:198}
-$H \ne 0$ とし、$\mathrm{pr}_0 : H' \to H'$、$B : H \to H'$ を線形写像とする。$\mathrm{pr}_0B$ が誤差 $\varepsilon < 1$ でほぼ等長なら、$\dim\mathrm{im}\,\mathrm{pr}_0 \ge 1$。
-\end{lemma}
-\noindent\textit{証明}（Lean の証明を読んだ）：$\mathrm{im}\,\mathrm{pr}_0 = 0$ なら $\mathrm{pr}_0 = 0$ で、$U = H$ についてのほぼ等長の条件は $\dim H - \varepsilon\dim H \le 0$ となる。$\dim H > 0$、$\varepsilon < 1$ に反する。\qed
-
-これを、$\mathrm{pr}_0 = e_0$、$B = \mathcal{P}_{\mathrm{sc}}$、$\varepsilon = 5b^{-4} < 1$ に当てる（\lean{finrank_targetForm_ne_zero}。本文を読んだ）。源 $\mathbb{C}^{\mathrm{Cl} \times \mathrm{Bes}}$ は $0$ でない。$e_0$ の像が $\mathcal{T}$ なので、$\dim\mathcal{T} \ge 1$ である。
-
-つまり、(a) の中身は「ポアンカレ写像が、目標の空間に、消えない像を持つ」ことで、その根拠は材料 1 である。材料 1 を使わずに (a) を示す道（たとえば、目標の空間の次元を直接数える）があるかどうかは、分からない。
-
-\subsection{(b) の組み立て}\label{thmB:sec:assemble}
+\subsection{組み立て}\label{thmB:sec:assemble}
 
 Lean の証明（\lean{exists_le_finrank_iSup_range_normalizedPoincare}）を読んだ。数の出どころは、次のとおりである。
 \begin{enumerate}[leftmargin=*]
-\item 定理~\ref{thm:spread}（広がる）と (a) を、定理~\ref{thm:fewspan} に $\varepsilon = \varepsilon_0 = 1/(8b^2)$ で入れる（$16\varepsilon_0 = 2/b^2$）。$\bar{\mathsf G}$ の有限部分集合 $t$ で
+\item 定理~\ref{thm:spread}（広がる）を、$\dim\mathcal{T} \ge 1$ とともに、定理~\ref{thm:fewspan} に $\varepsilon = \varepsilon_0 = 1/(8b^2)$ で入れる（$16\varepsilon_0 = 2/b^2$）。$\bar{\mathsf G}$ の有限部分集合 $t$ で
 \[
   \#t\cdot D_X \le \tfrac52\Bigl(1 + \log\frac{b^2}{2}\Bigr)\dim\mathcal{T},\qquad
   \dim\Bigl(\sum_{s \in t}\mathrm{good}_s(\mathcal{A}_X)\Bigr) \ge \Bigl(1 - \frac{2}{b^2}\Bigr)\dim\mathcal{T}
 \]
-を満たすものが取れる。
-\item 個数の式：$\frac52(1 + \log\frac{b^2}{2}) \le 5\log(1 + 2b^2)$（\lean{five_halves_mul_one_add_log_le}）。$D_X$ を $\dim\mathcal{A}_X^{\mathrm{ram}}$（それ以下）に替えると、(b) の一つ目の式になる。
-\item 源を $\mathcal{A}_X$ から $\mathcal{A}_X^{\mathrm{ram}}$ に制限する。余次元は $D_X - \dim\mathcal{A}_X^{\mathrm{ram}} \le \frac{f}{N-1}D_X \le b^{-8}D_X$（定義~\ref{goal:def:ramified} の後の評価）。平行移動一つにつき、像の次元がこの分だけ減りうる。$\#t$ 個で、合わせて高々
+を満たすものが取れる（定理~\ref{thm:Bgoal} の後の注意のとおり、\lean{bestGoodTranslateSubset} で取り替える）。
+\item 個数の式：$\frac52(1 + \log\frac{b^2}{2}) \le 5\log(1 + 2b^2)$（\lean{five_halves_mul_one_add_log_le}）。$D_X$ を $\dim\mathcal{A}_X^{\mathrm{ram}}$（それ以下）に替えると、定理 B の一つ目の式になる。
+\item 源を $\mathcal{A}_X$ から $\mathcal{A}_X^{\mathrm{ram}}$ に制限する。余次元は $D_X - \dim\mathcal{A}_X^{\mathrm{ram}} \le \frac{f}{N-1}D_X \le b^{-8}D_X$（定義~\ref{goal:def:ramified} の後の評価）。平行移動一つにつき、像の次元がこの分だけ減りうる（\lean{finrank_biSup_range_le}）。$\#t$ 個で、合わせて高々
 \[
   \#t\cdot b^{-8}D_X \;\le\; b^{-8}\cdot 5\,\dim\mathcal{T}\cdot \log(1 + 2b^2) \;\le\; \frac{2}{b^2}\,\dim\mathcal{T} .
 \]
-\item 1 の $1 - 2/b^2$ から、3 の $2/b^2$ を引いて、$1 - 4/b^2$。最後に、$s\mathfrak{p}$ の像が $\mathrm{good}_s(\mathcal{A}_X^{\mathrm{ram}})$ に等しいこと（\lean{range_normalizedPoincare}）を使う。これが (b) の二つ目の式である。
+\item 1 の $1 - 2/b^2$ から、3 の $2/b^2$ を引いて、$1 - 4/b^2$。最後に、$s\mathfrak{p}$ の像が $\mathrm{good}_s(\mathcal{A}_X^{\mathrm{ram}})$ に等しいこと（\lean{range_normalizedPoincare}）を使う。これが定理 B の二つ目の式である。
 \end{enumerate}
-つまり、(b) の $4/b^2$ は、「広がりから出る $2/b^2$」と「分岐した形式に制限する損 $2/b^2$」の和である。$5\log(1 + 2b^2)$ は、抽象的な定理の $\frac52(1 + \log\frac{1}{16\varepsilon})$ を、$\varepsilon = 1/(8b^2)$ で丸めたものである。
+つまり、定理 B の $4/b^2$ は、「広がりから出る $2/b^2$」と「分岐した形式に制限する損 $2/b^2$」の和である。$5\log(1 + 2b^2)$ は、抽象的な定理の $\frac52(1 + \log\frac{1}{16\varepsilon})$ を、$\varepsilon = 1/(8b^2)$ で丸めたものである。
 
-\subsection{材料の証明の中身（ファイルの注釈から）}\label{sec:thmB}
+\textbf{依存の数}（印 \texttt{snap-20261201-3} の依存のグラフ。自動生成の補題を親に寄せて数えた）。\textsf{New} の宣言で、定理 B（\lean{exists_le_finrank_iSup_range_normalizedPoincare}）の証明が使うのは $4{,}981$ 個、$\dim\mathcal{T} \ge 1$ が使うのは $3{,}614$ 個で、後者は全部前者に入る。定理 B だけが使う $1{,}367$ 個のうち、$633$ 個は上界のフォルダ（\textsf{New/UpperBound}）、$443$ 個が \textsf{Spanning} である。上界のフォルダの宣言の大部分は、$s\mathfrak{p}$ の定義がシーソー恒等式の定数 $c_{\mathrm{ss}}$ を含むために入る（\lean{seesawConst} だけで、$\dim\mathcal{T} \ge 1$ の閉包の外の $851$ 個。うち \textsf{UpperBound} $607$）。定理 B の議論そのもの（材料 1、材料 2、広がり）は、シーソー恒等式を使っていない。$\mathrm{good}_s$ で述べた広がり（定理~\ref{thm:spread}）が $\dim\mathcal{T} \ge 1$ の外で使うのは、$475$ 個だけである。
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small この節は、証明を読んでおらず、ファイル冒頭の注釈とファイルの題による。「どの材料が、どの部分を使うか」は、宣言の依存のグラフ（印 \texttt{snap-20261201-2}）で確かめた。振幅の定義（\lean{amplitude}）は、Lean の本文を読んだ。}}
+\subsection{第二モーメントの証明の中身（ファイルの注釈から）}\label{sec:thmB}
 
+\noindent\fbox{\parbox{0.96\linewidth}{\small この節は、証明を読んでおらず、ファイル冒頭の注釈とファイルの題、主張と、調査 \texttt{spanning-survey.md} による。「どの部分を使うか」は、宣言の依存のグラフ（印 \texttt{snap-20261201-3}）で確かめた。}}
+
+材料 2 の一般の定理 \lean{sum_secondMoment_le}（\src{New/Spanning/SecondMoment/MomentBounds.lean:445}）は、$\beta(s) = \|\mathcal{P}_s\|_{\mathrm{HS}}^2$ が正型で $\beta(1) \le 2D_X$ なら $\sum_s\beta(s) \le (1 + 9b^{-4})\mathrm{M}_2$、という主張である（主張を読んだ）。中身は次のとおり。
 \begin{enumerate}[leftmargin=*]
-\item \textbf{抽象的な補題}（定理~\ref{thm:spreadabs}、\ref{thm:fewspan}）：線形代数（Welch の評価、貪欲法）。
-\item \textbf{第二モーメントの展開}（\src{New/Spanning/Unfolding}）：ポアンカレ級数を展開すると、第二モーメントはユニタリ群の有理点 $\gamma$（\textbf{項}）の和になる。項はブロック $(c, s, c')$（二つの類と、剰余体の上の群の元）ごとにまとまる。各項の\textbf{振幅}（\lean{amplitude}）は、無限素点の群の上の積分で、被積分関数は、類ごとの切り落としの関数と、ベッセル関数（離散系列の係数をベッセル部分群で積分したもの）のテンソルである。有限素点の条件は、振幅ではなく、「どの項がブロック $(c, s, c')$ に入るか」の側にある。クルースターマン和（\src{New/Spanning/MainTerm/KloostermanSum}）は、展開の段階では現れず、主項で、開胞の項を両側剰余類ごとにまとめたときに初めて現れる（\lean{cosetAmplitude_eq_kloostermanSum_smul}。注釈と、依存のグラフによる）。\interp 相対跡公式（Kuznetsov 型）の幾何側。
-\item \textbf{主項}（\src{New/Spanning/MainTerm}、\src{New/Spanning/Frames}）：開胞（big cell）の項。ジーゲルの質量公式による上界、片側のポアソン和、篩。局所の評価は、項ごとの枠（frame）、二次曲面の上のプランシュレル、ハール測度、殻ごとの積分。\textbf{主項の評価を使うのは、材料 2 だけ}である（材料 1 が使う宣言には、主項の評価 \lean{linkSecondMoment_isOpenElement_le} も、クルースターマン和も入らない）。主項の大きさは $\mathrm{M}_2 = D_X^2/(\deg\cdot\mathrm{mass}_r)$。
-\item \textbf{残りの項}（\src{New/Spanning/RemainingTerms}）：近い項の数え上げ。共通の格子、その判別式、ジーゲルの補題、余階数ごとの格子の和、Schur テスト。材料 1 も材料 2 も使う。このフォルダの宣言は、\src{New/Spanning/Frames} の宣言を一つも使わない（依存のグラフで確かめた）。
-\item \textbf{付録}（\src{New/Appendix/DiscreteSeries}）：離散系列の係数の周期の下界を、ラプラスの方法で。
+\item \textbf{群の分け方}（\src{MomentBounds.lean}、\src{PositiveType.lean}）：$p_0$ の上の選んだ素点の集合と、各素点で固定する枠のベクトルを、固定する部分群の上の和に重みを付けたものが最大になるように選ぶ（存在から取る）。開いた元（\lean{IsOpenElement}）の上の和は $(1 + 4b^{-4})$ 倍の主項で抑え（\lean{secondMoment_fixer_isOpenElement_le}。主張を読んだ）、開いていない元とスカラーの剰余類は数が少ないことで抑える（正型の関数を加法指標で数える）。最後に $\mathrm{M} \le (1 + 4x)C + x\mathrm{M}$ から $\mathrm{M} \le (1 + 9x)C$（\lean{le_one_add_nine_mul_of_le_add}）。
+\item \textbf{平方の展開}（\src{New/Spanning/RemainingTerms/SquareExpansion.lean}）と\textbf{残りの項}（\src{New/Spanning/RemainingTerms}）：前の章の段 2 と同じ道具を、開いた元の上で使う。
+\item \textbf{主項}（\src{New/Spanning/MainTerm}、\src{New/Spanning/Frames}、\src{New/Spanning/Archimedean} の一部）：開胞（big cell）の項。主項の評価 \lean{linkSecondMoment_isOpenElement_le}（\src{New/Spanning/MainTerm/EnergyEstimate.lean}）は、四つの段からなる。同じリンクの類の和を、ブリュア分解のビッグセルの軌道の和に分ける（\src{GlobalToLocal.lean}）。軌道の和は、有限個の素点でのクルースターマン和と、無限素点の軌道積分の積になる（\lean{cosetAmplitude_eq_kloostermanSum_smul}、\src{KloostermanSum.lean}）。最後の成分の和を、上界としてのジーゲルの公式で球の上の積分に替える（\src{SiegelTopBound.lean}）。片側のポアソン和を成分ごとに当てる篩（\lean{sieve}、\src{GlobalSieve.lean}）。局所の系は、無限素点ではベッセル系の局所の上界、有限素点では \src{FiniteSieveSystem.lean}、\src{FixedLines.lean}、\textsf{Frames} の有限素点の部分から作る。主項の大きさは $\mathrm{M}_2 = D_X^2/(\deg\cdot\mathrm{mass}_r)$。
 \end{enumerate}
-表現論（実素点の離散系列、有限素点の $\mathrm{GL}_r$ の Green の指標と良い射影 $e_0$）は対象と規格化を与える。評価の大部分は、局所の積分の評価と格子の数え上げである。
+\textbf{主項の評価を使うのは、材料 2 だけ}である（材料 1 と $\dim\mathcal{T} \ge 1$ が使う宣言には、主項の評価 \lean{linkSecondMoment_isOpenElement_le} も、篩 \lean{sieve} も、クルースターマン和も入らない。依存のグラフで確かめた）。クルースターマン和は、ポアンカレ級数の展開の段階では現れず、主項で、開胞の項を両側剰余類ごとにまとめたときに初めて現れる。表現論（実素点の離散系列、有限素点の $\mathrm{GL}_r$ の Green の指標と良い射影 $e_0$）は対象と規格化を与える。評価の大部分は、局所の積分の評価と格子の数え上げである。\interp 知られた言葉では、大きな篩型の「対角＋非対角」の評価と、相対跡公式（Jacquet、Y. Liu の型）の主項にあたる。
 
-\textbf{文献}（Lean の注釈による。形式化が文献の主張と一致するかは、確かめていない）：ポアンカレ級数で張ること、最小の第二モーメントとタイトなフレームの関係は既知とされ、Petersson（1932）、Benedetto--Fickus（2003）、Muić（2010）が挙げられている（\src{New/Spanning/SecondMoment/SpanningTheorem.lean}）。第二モーメントからの階数の評価は Welch（1974）、対数の損を伴う貪欲な被覆は Wolsey（1982）が挙げられている（\src{New/Spanning/SecondMoment/FewTranslates.lean}）。どれも、Lean での場所は New である。
+\textbf{文献}（Lean の注釈による。形式化が文献の主張と一致するかは、確かめていない。Lean での場所はどれも New）：
+\begin{itemize}[leftmargin=*,nosep]
+\item ポアンカレ級数で張ること、最小の第二モーメントとタイトなフレームの関係は既知とされ、Petersson（1932）、Benedetto--Fickus（2003）、Muić（2010）が挙げられている（\src{New/Spanning/SecondMoment/SpanningTheorem.lean}）。
+\item 第二モーメントからの階数の評価は Welch（1974）、対数の損を伴う貪欲な被覆は Wolsey（1982）（\src{New/Spanning/SecondMoment/FewTranslates.lean}）。
+\item 平行移動についての第二モーメント（と、悪い型の部分が小さいこと）：Herman（2011）、Iwaniec--Li（2007）、Michel--Ramakrishnan--Yang（2023）（\src{New/Spanning/SecondMoment/Moments.lean}。このファイルは前の章のほぼ等長の一般の定理も含む）。
+\item 主項（クルースターマン和を局所の軌道積分として、ベッセルの両側剰余類の標準形、ジーゲルの公式）：Jacquet--Ye（1999）、Y. Liu（2014）、Siegel（1935）（\src{New/Spanning/MainTerm/EnergyEstimate.lean}）。篩：Jacquet（2003、2004）、Blomer--Buttcane（2015）、Deshouillers--Iwaniec（1982）（\src{New/Spanning/MainTerm/GlobalSieve.lean}）。
+\end{itemize}
 
 \begin{remark}[確かめていない所]\leavevmode
 \begin{itemize}[leftmargin=*,nosep]
-\item 材料 1 の証明の中身：ベッセル関数、ポアンカレ級数の内積の展開（振幅の和）、項の分類、残りの項の評価（\lean{HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp} 以下）。
-\item 材料 2 の証明の中身：同じ展開に、主項の評価を加えたもの（\lean{HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le} 以下）。
-\item 悪い型はまれ（定理~\ref{thm:badtypes}）の (iii) の評価の中身。
+\item 材料 2 の証明の中身：一般の定理 \lean{sum_secondMoment_le} 以下（群の分け方、平方の展開、主項の評価）。
 \item 抽象的な二つの定理（定理~\ref{thm:spreadabs}、\ref{thm:fewspan}）の証明の細部（コーシー＝シュワルツと、貪欲な選び方。冒頭の注釈だけ読んだ）。
 \item 分岐した源の保型形式の次元の評価（\lean{le_finrank_ramifiedSourceForm}）の証明。
+\item データの数の不等式（$9b^{-4} \le \varepsilon_0$、$b^{-8}\cdot 5\log(1 + 2b^2) \le 2/b^2$ など）の数値。
 \end{itemize}
 \end{remark}
 \section{良いひねりの存在}\label{ch:goodtwists}
@@ -8272,14 +8450,19 @@ $\gamma_{\mathrm{tr}}$、$\beta_0$ を、定理~\ref{br:thm:shortspan} の写し
 \item ④（\ref{sec:e4}）：一つの曲線での鋭さ（定理~\ref{e4:thm:curve}）の三つの場合の証明の中身（場合分けの骨組みだけ読んだ）。補題~\ref{e4:lem:realize}、\ref{e4:lem:fourier} の証明の中身。試験形式との対が、なぜ最初のブロックの微分の和になるか。ブロックの大きさがなぜ $12$ か（$6 + 6$ に分けて使うことは、注釈から分かる）。指示関数のシュワルツ関数が有限部分に入るかどうか。
 \end{itemize}
 （出どころ：各節の冒頭の枠と、注意「確かめていない所」。）
+\subsection{ポアンカレ写像は、ほぼ等長（\ref{ch:poincare} 章）}
+\begin{itemize}[leftmargin=*,nosep]
+\item ほぼ等長（定理~\ref{thm:nearisom}）の証明は、骨組みの段 2〜5 の本文を読んだ（\ref{poincare:sec:skeleton}）。読んでいないのは、その入力：ポアンカレ級数の内積の展開（ペーターソンの公式の幾何側）、平方の展開、残りの項の評価、ベッセル関数の構成、誘導された指標の平均の評価。
+\item 悪い型はまれ（定理~\ref{thm:badtypes}）の (iii) の評価の中身。
+\item \ref{poincare:sec:contents} は、ファイルの注釈による。
+\end{itemize}
+（出どころ：章の冒頭の枠、章の最後の注意「確かめていない所」。）
 \subsection{定理 B（\ref{ch:thmB} 章）}
 \begin{itemize}[leftmargin=*,nosep]
-\item 材料 1（定理~\ref{thm:nearisom}）の一般の定理の証明：ベッセル関数、ポアンカレ級数の内積の展開（振幅の和）、項の分類、残りの項の評価（\lean{HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp} 以下）。読んだのは、一般の定理を当てる最後の一段だけ。
-\item 材料 2（定理~\ref{thm:secondmoment}）の一般の定理の証明：同じ展開に、主項の評価を加えたもの（\lean{HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le} 以下）。
-\item 悪い型はまれ（定理~\ref{thm:badtypes}）の (iii) の評価の中身。
+\item 第二モーメントの評価（定理~\ref{thm:secondmoment}）の一般の定理の証明：展開に、主項の評価を加えたもの（\lean{HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le} 以下）。
 \item 抽象的な二つの定理（定理~\ref{thm:spreadabs}、\ref{thm:fewspan}）の証明（コーシー＝シュワルツと、貪欲な選び方）。主張と、冒頭の注釈だけ読んだ。
 \item 分岐した源の保型形式の次元の評価（\lean{le_finrank_ramifiedSourceForm}）の証明。
-\item \ref{sec:thmB} は、ファイルの注釈による。
+\item \ref{sec:thmB}（主項の中身）は、ファイルの注釈による。
 \end{itemize}
 （出どころ：章の冒頭の枠、章の最後の注意「確かめていない所」。）
 \subsection{良いひねりの存在（\ref{ch:goodtwists} 章）}

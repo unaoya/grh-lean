@@ -842,3 +842,9 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 - Lean の書き換え：`enough_forms`（dim > 0 と t の存在を並べた定理）を二つに分ける。候補 81（定理 B の主張から、シーソーの定数と整除性の定数を外す）は、引き続き要る。
 - 文書：1 章に、定理「目標の保型形式の空間は 0 でない」（`goal:thm:nonzero`）を四つの定理の前に置き、定理 B は張ることだけにした。
 
+### 2026-12-01 の追記：定理 B の章を二つに分けて出た候補（エージェントの報告による。文書の `ch:poincare`、`ch:thmB`）
+
+**83　置き場所のずれ。**`Spanning/MainTerm/BadTypes` と `MainTerm/FillingLevel` の大部分は、主項ではなく、ほぼ等長（`isNearIsometry_e₀_comp_scaledPoincare`）が使う（`bad_types_rare` を使うのは、この定理だけ）。`SecondMoment/Moments.lean` は、ほぼ等長の一般の定理と、第二モーメントの一般の定理を一緒に持っているので、二つに割れる。組み替えで、前者は PoincareMap、後者は Spanning。
+**84　「源の空間は 0 でない」を、名前の付いた補題にする。**いまは instance（`Filling.instNonemptyClasses`、`BesselSystem.nonempty`）と `sourceFormCoords.nontrivial` の中に埋もれている。
+**81 への補足**：`seesawConst` 一つで 851 個（うち UpperBound 607）を引き込む。定理 B を `goodPoincare` を `RamifiedSourceForm` に制限したものの像で述べれば、定理 B の閉包からこれが落ちる。`range_normalizedPoincare`（`(normalizedPoincare s).range = RamifiedSourceForm.map (goodPoincare s)`）が、すでにその言い換え。
+
