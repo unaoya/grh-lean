@@ -590,6 +590,9 @@ lemma weylNormSq_chainCombination_le_chainSize … :
 6. **`Divisibility/CompositeLiftSize` を Size へ**（大きさの定理のファイル）。
 7. **使っていない import を消す**：`SeesawIdentity` ← `MarkedPrimes`・`JetExponent`、`GoodDatum` ← `ShortColumns`、ほかに 1〜6 の後で要らなくなるもの。
 
+8. **`TheoremA` を、A(a) と A(b) の二つのファイルに分ける**（2026-12-02、人が決めた。ゴールを一つずつにする）。A(a) のファイルは `span_short_integralRamified_eq_top` だけ、A(b) のファイルは `normalizedPoincare_mem_integralVectors`、`indexLe_of_mem_image_normalizedPoincare`、`indexLe_normalizedPoincare`。二つの定理は、互いを使っていない（依存のデータで確かめた）。import も、それぞれが使う分だけに分ける。
+9. **`NormalizedPoincare` の、使っていない import を消す**。import 20 行のうち 13 行は、その先の宣言を直接使っていない（`PoincareMap/SecondMoment/BadTypes`・`Moments`、`PoincareMap/Abstract/HilbertSchmidt`、`PoincareMap/RemainingTerms/…` の二つ、`ThetaLift/GoodLifts/…` の二つ、`Lib/Adelic/TraceFormula/…` の二つ、`Lib/Shimura/Uniformisation/HolomorphicFamilies` など）。実際に使うのは、`PoincareMap` では `poincare`・`besselForm`・`besselPoint`（`PoincareSeries/SeriesPeriod`）、`poincareAt`（`BesselPeriod`）、`goodPoincare`（`NearIsometry/…`）だけ。一覧は `study/data/grh-snapshot/import-use-unused.tsv`（道具 `study/tools/import_use.py`）。
+
 **できあがり**：UpperBound の中で、Seesaw・Size・Divisibility が互いに import しない（ElementaryDivisors は、いまも Lattice だけを読む）。`Size/ShortColumns` に残るのは、A(a) だけが使う「値が短い形式が張る」の宣言（`span_isShort_ramifiedSourceForm_eq_top` など 5 つ）。直下の `NormalizedPoincare` と `TheoremA` は、いまのまま全部を読む。
 
 **確かめたこと**：1〜4 の 26 宣言はどれも、UpperBound のほかの宣言を使っておらず、行き先の層か、それより下の宣言だけで書ける（宣言の依存の推移的な閉包で確かめた）。**確かめていないこと**：ビルド。import を消せるかは、宣言の依存から見ただけ（記法・属性・simp の集合だけを使う import は見えない）。行き先のファイル名は決めていない（レーンが決めてよい）。A(b) の側（Divisibility と ElementaryDivisors の中）の構成は、後で考えるので、5 のほかは触らなくてよい。
