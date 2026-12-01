@@ -896,3 +896,4 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
   - (c) 本当に共通の量：`gain`、`loss`、`allowedLoss` と補題、`smallNonsplitPrimes`、`IsPlusMinusOneModLifts`、`gain_eq_zero`、`sum_allowedLoss_mul_log_le`、`sum_height_mul_columnCount_le`。A(a) は、`chainSize_sub_le` と定数 c_B（`invGainFactor`）を通して使う。→ 共通の場所へ（UpperBound の中の共通のフォルダか、`localPrimeSum` のある NumberTheory/Size）。
 - できあがり：Seesaw、Size、Divisibility が互いに読まない。共通の宣言は約 25。`ShortColumns` に残るのは A(a) だけの「値が短い形式が張る」5 宣言。
 - 確かめていないこと：ビルド。import を消せるかは、宣言の依存から見ただけ（記法や属性だけを使う import は見えない）。
+- 2026-12-02：人が決めた。共通の宣言（数え直すと 26）は、UpperBound の中の共通のフォルダでなく、基礎のまとまり（NumberTheory、YoungDiagram、AutomorphicForm、ThetaLift）へ下ろす。26 宣言とも、UpperBound のほかの宣言を使わず、行き先の層で書けることを依存のデータで確かめた。依頼を出した（`refactor-handoff.md`）。

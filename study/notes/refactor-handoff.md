@@ -568,6 +568,32 @@ lemma weylNormSq_chainCombination_le_chainSize … :
 
 **確かめたこと**：`weylNormSq_restrictedChain_le` と `weylNormSq_compositeLift_le` の証明の本文、`chainCombination_eq_sum` の主張を、印 snap-20261201-4 で読んだ。**確かめていないこと**：下書きがビルドを通るか。`D.X D.m` の点の型と `borderU` の値の型（`InitIndex m ⊕ Unit` の上の U）が、補題の引数でそのまま合うか。
 
+### 依頼：UpperBound の中の Seesaw・Size・Divisibility を、互いに読まない形に（候補 90。2026-12-02、人が決めた）
+
+**目的**：いまの UpperBound は、Seesaw が Divisibility と Size を import し、Divisibility が Size を import している。原因は、少数の宣言の置き場所である。共通の宣言を基礎のまとまりへ下ろし、置き場所の違うものを移して、三つのフォルダが互いに読まない形にする。候補 89（サブゴールのファイル。上の依頼）と一緒に進めてよい。宣言の名前・主張・証明は変えない（移動と import の付け替えだけ）。
+
+**調べたこと**（印 snap-20261201-5。import の行と宣言の依存。詳しくは `refactor-ideas.md` の候補 90）
+
+- Seesaw → Divisibility：import 4 行。使う宣言は 3 つ（`restrictTranslation`、`restrictTranslation_spec`、`doubleLiftChain_eq_zero_of_ramified`）。`SeesawIdentity` ← `MarkedPrimes`、`JetExponent` は、宣言を何も使っていない。
+- Seesaw → Size：import 1 行（`GoodDatum` ← `ShortColumns`）。直接使う宣言は無い。
+- Divisibility → Size：import 5 行、使う宣言 24。
+
+**すること**
+
+1. **共通の量を NumberTheory へ**（素数の和の定義 `localPrimeSum` の隣。いまの `NumberTheory/Size`）。11 宣言：`smallNonsplitPrimes`、`gain`、`gain_eq_zero`、`localPrimeSum_eq_zero`、`IsPlusMinusOneModLifts`、`loss`、`allowedLoss`、`allowedLoss_nonneg`、`liftQuotient`、`liftQuotient_spec`、`sum_allowedLoss_mul_log_le`。どれも、Setting と NumberTheory の宣言だけで書ける（依存のデータで確かめた）。
+2. **`sum_height_mul_columnCount_le` を YoungDiagram へ**（列の箱の数の補題）。
+3. **「分岐した形式では、持ち上げが消える」の 11 宣言を下ろす。**
+   - AutomorphicForm（`RamifiedSourceForms` の隣）へ 6 つ：`orbitPartialSums`、`orbitPrimitive`、`orbitPrimitive_spec`、`scalingPrimitive`、`scalingPrimitive_iff`、`scalingPrimitive_spec`。
+   - ThetaLift へ 5 つ：`charUnramifiedAt_rankTwist_of_N_mem`、`liftKernel_omega_scaling`、`tensorChainLift_sub_scaling_eq_zero`、`tensorChainLift_eq_zero_of_ramified`、`doubleLiftChain_eq_zero_of_ramified`。新しいファイル一つにまとめるのがよい（いまの `Divisibility/CharactersAtLevel` の 6 宣言のうちの 5 つ）。
+4. **平行移動の 3 宣言を ThetaLift へ**（定義 `Translations`、`translateDatum` のある `ColumnLiftData` の隣）：`restrictTranslation`、`restrictTranslation_spec`、`mem_integralAfter_of_mem_admissibleTranslations`。候補 89 の `chainCombination_eq_sum` も同じ所へ行く。
+5. **A(b) だけが使う定義 8 つを、`Size/ShortColumns` から Divisibility へ**：`IsCollision`、`IsExceptional`、`IsSmallNonsplit`、`ceilLogLifts`、`collisionExponent`、`collisionSum`、`o₀`、`transferExponent`。
+6. **`Divisibility/CompositeLiftSize` を Size へ**（大きさの定理のファイル）。
+7. **使っていない import を消す**：`SeesawIdentity` ← `MarkedPrimes`・`JetExponent`、`GoodDatum` ← `ShortColumns`、ほかに 1〜6 の後で要らなくなるもの。
+
+**できあがり**：UpperBound の中で、Seesaw・Size・Divisibility が互いに import しない（ElementaryDivisors は、いまも Lattice だけを読む）。`Size/ShortColumns` に残るのは、A(a) だけが使う「値が短い形式が張る」の宣言（`span_isShort_ramifiedSourceForm_eq_top` など 5 つ）。直下の `NormalizedPoincare` と `TheoremA` は、いまのまま全部を読む。
+
+**確かめたこと**：1〜4 の 26 宣言はどれも、UpperBound のほかの宣言を使っておらず、行き先の層か、それより下の宣言だけで書ける（宣言の依存の推移的な閉包で確かめた）。**確かめていないこと**：ビルド。import を消せるかは、宣言の依存から見ただけ（記法・属性・simp の集合だけを使う import は見えない）。行き先のファイル名は決めていない（レーンが決めてよい）。A(b) の側（Divisibility と ElementaryDivisors の中）の構成は、後で考えるので、5 のほかは触らなくてよい。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
