@@ -3,7 +3,7 @@
 <title>11.3 証明の方針：jet の積の和を、二つの物差しで測る — 主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</a><ol><li><a href="ch-goal.html" class=""><span class="no">1</span>目標と全体の形</a></li><li><a href="ch-young.html" class=""><span class="no">2</span>ヤング図形</a></li><li><a href="ch-rows.html" class=""><span class="no">3</span>長い行と短い行</a></li><li><a href="ch-relations.html" class=""><span class="no">4</span>テータ持ち上げたちの関係：シーソーと、三角形</a></li><li><a href="ch-exchange.html" class=""><span class="no">5</span>交換の恒等式</a></li><li><a href="ch-estimates.html" class=""><span class="no">6</span>検討：不等式の議論と、パラメータの整理</a></li><li><a href="ch-theta.html" class=""><span class="no">7</span>テータ持ち上げ</a></li><li><a href="ch-jets.html" class=""><span class="no">8</span>jet の評価</a></li><li><a href="ch-thmB.html" class=""><span class="no">9</span>定理 B：十分な保型形式</a></li><li><a href="ch-goodtwists.html" class=""><span class="no">10</span>良いひねりの存在</a></li><li><a href="ch-upper.html" class=""><span class="no">11</span>上界</a><ol><li><a href="ub-sec-notation.html" class=""><span class="no">11.1</span>記号と定義</a></li><li><a href="s-11-2.html" class=""><span class="no">11.2</span>ゴール</a></li><li><a href="sec-ubframe.html" class="cur"><span class="no">11.3</span>証明の方針：jet の積の和を、二つの物差しで測る</a></li><li><a href="ub-sec-expand.html" class=""><span class="no">11.4</span>段 0・段 1：対象は一つ。jet の積の和に展開する</a></li><li><a href="ub-sec-bridge1.html" class=""><span class="no">11.5</span>段 2：一本の核を測る（<a href="#ch:rows" data-reference-type="ref" data-reference="ch:rows">[ch:rows]</a> 章の定理）</a></li><li><a href="ub-sec-combine.html" class=""><span class="no">11.6</span>段 3・段 4：<span class="math inline">\(m\)</span> 本を合わせ、<span class="math inline">\(Y_m\)</span> に制限する</a></li><li><a href="ub-sec-finish.html" class=""><span class="no">11.7</span>段 5：仕上げ：反復持ち上げ全体の定理（ここが二つの側で違う）</a></li><li><a href="sec-ubshape.html" class=""><span class="no">11.8</span>段 6：二つを合わせる。正規化の定数 <span class="math inline">\(c_B\)</span> と、定理 A(a)・A(b)</a></li><li><a href="sec-ubdeps.html" class=""><span class="no">11.9</span>上界が使う既知の理論</a></li><li><a href="s-11-10.html" class=""><span class="no">11.10</span>まだ書いていない所</a></li></ol></li><li><a href="ch-lower.html" class=""><span class="no">12</span>下界</a></li><li><a href="ch-unread.html" class=""><span class="no">13</span>まだ読んでいない所</a></li><li><a href="s-A.html" class=""><span class="no">A</span>付録：長い証明の流れ</a></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 テータ持ち上げを中心に（grh-lean の grh 版）</a><ol><li><a href="ch-goal.html" class=""><span class="no">1</span>目標と全体の形</a></li><li><a href="ch-young.html" class=""><span class="no">2</span>ヤング図形</a></li><li><a href="ch-rows.html" class=""><span class="no">3</span>長い行と短い行</a></li><li><a href="ch-relations.html" class=""><span class="no">4</span>テータ持ち上げたちの関係：シーソーと、三角形</a></li><li><a href="ch-exchange.html" class=""><span class="no">5</span>交換の恒等式</a></li><li><a href="ch-estimates.html" class=""><span class="no">6</span>検討：不等式の議論と、パラメータの整理</a></li><li><a href="ch-theta.html" class=""><span class="no">7</span>テータ持ち上げ</a></li><li><a href="ch-jets.html" class=""><span class="no">8</span>jet の評価</a></li><li><a href="ch-thmB.html" class=""><span class="no">9</span>定理 B：十分な保型形式</a></li><li><a href="ch-goodtwists.html" class=""><span class="no">10</span>良いひねりの存在</a></li><li><a href="ch-upper.html" class=""><span class="no">11</span>上界</a><ol><li><a href="ub-sec-notation.html" class=""><span class="no">11.1</span>記号と定義</a></li><li><a href="s-11-2.html" class=""><span class="no">11.2</span>ゴール</a></li><li><a href="sec-ubframe.html" class="cur"><span class="no">11.3</span>証明の方針：jet の積の和を、二つの物差しで測る</a></li><li><a href="ub-sec-expand.html" class=""><span class="no">11.4</span>段 0・段 1：対象は一つ。jet の積の和に展開する</a></li><li><a href="ub-sec-bridge1.html" class=""><span class="no">11.5</span>段 2：一本の核を測る（<a href="#ch:rows" data-reference-type="ref" data-reference="ch:rows">[ch:rows]</a> 章の定理）</a></li><li><a href="ub-sec-combine.html" class=""><span class="no">11.6</span>段 3・段 4：<span class="math inline">\(m\)</span> 本を合わせ、<span class="math inline">\(Y_m\)</span> に制限する</a></li><li><a href="ub-sec-finish.html" class=""><span class="no">11.7</span>段 5：仕上げ：反復持ち上げ全体の定理（ここが二つの側で違う）</a></li><li><a href="sec-ubshape.html" class=""><span class="no">11.8</span>段 6：二つを合わせる。正規化の定数 <span class="math inline">\(c_B\)</span> と、定理 A(a)・A(b)</a></li><li><a href="ub-sec-rem.html" class=""><span class="no">11.9</span>rem の出どころ：長い行を、大きさ、整除性、差し引きの順にたどる</a></li><li><a href="sec-ubdeps.html" class=""><span class="no">11.10</span>上界が使う既知の理論</a></li><li><a href="s-11-11.html" class=""><span class="no">11.11</span>まだ書いていない所</a></li></ol></li><li><a href="ch-lower.html" class=""><span class="no">12</span>下界</a></li><li><a href="ch-unread.html" class=""><span class="no">13</span>まだ読んでいない所</a></li><li><a href="s-A.html" class=""><span class="no">A</span>付録：長い証明の流れ</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="ch-upper.html">11 上界</a></div>
 <h2 id="sec:ubframe"><span class="secno" data-lv="1">11.3</span> 証明の方針：jet の積の和を、二つの物差しで測る</h2>
 <p><span class="anchor"></span></p>
@@ -41,7 +41,7 @@
 <td style="text-align: left;">2</td>
 <td style="text-align: left;">一本の核を測る（<a class="ref" href="ch-rows.html#ch:rows">3</a> 章）</td>
 <td style="text-align: left;">定理 <a class="ref" href="sec-perliftsize.html#ub:thm:onekernel">3.5</a>（① を当てる）</td>
-<td style="text-align: left;">定理 <a class="ref" href="sec-perliftdiv.html#thm:oneliftdiv">3.9</a>（③′）と、定理 <a class="ref" href="sec-sfinjet.html#ub:thm:only">1.49</a>（衝突だけが失う）</td>
+<td style="text-align: left;">定理 <a class="ref" href="sec-perliftdiv.html#thm:oneliftdiv">3.9</a>（③′）と、定理 <a class="ref" href="sec-sfinjet.html#ub:thm:only">1.42</a>（衝突だけが失う）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">3</td>
@@ -52,14 +52,14 @@
 <tr class="odd">
 <td style="text-align: left;">4</td>
 <td style="text-align: left;"><span class="math inline">\(Y_m\)</span> に制限する</td>
-<td style="text-align: left;">レベル <span class="math inline">\(N\)</span> で得をする（定理 <a class="ref" href="sec-whya.html#thm:branchexp">3.34</a>）</td>
+<td style="text-align: left;">レベル <span class="math inline">\(N\)</span> で得をする（定理 <a class="ref" href="sec-whya.html#thm:branchexp">3.38</a>）</td>
 <td style="text-align: left;"><span class="math inline">\(p \ne N\)</span> ではゲージは変わらない</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">5</td>
 <td style="text-align: left;">仕上げ</td>
-<td style="text-align: left;">数の帳簿付け。定理 <a class="ref" href="ub-sec-finish.html#ub:thm:chainsize">11.11</a>、<a class="ref" href="ub-sec-finish.html#ub:thm:compsize">11.12</a></td>
-<td style="text-align: left;">衝突の処理。定理 <a class="ref" href="ub-sec-finish.html#ub:thm:err">11.13</a></td>
+<td style="text-align: left;">数の帳簿付け。定理 <a class="ref" href="ub-sec-finish.html#ub:thm:chainsize">11.9</a>、<a class="ref" href="ub-sec-finish.html#ub:thm:compsize">11.10</a></td>
+<td style="text-align: left;">衝突の処理。定理 <a class="ref" href="ub-sec-finish.html#ub:thm:err">11.11</a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">6</td>
@@ -70,7 +70,7 @@
 </tbody>
 </table></div>
 </div>
-<p>大きさの側は一本道で、大部分は数の帳簿付けである（素数の分布は使わない）。整除性の側の議論は、すべて定理 <a class="ref" href="ub-sec-finish.html#ub:thm:err">11.13</a>（合成持ち上げの整除性）に集まり、その要は定理 <a class="ref" href="sec-sfinjet.html#ub:thm:only">1.49</a>（衝突だけが失う）と、例外的な素数でのヘッケ作用素の議論である。一本の核の評価（段 2）は <a class="ref" href="ch-rows.html#ch:rows">3</a> 章で述べたので、この章の本体は段 3 から先である。</p>
+<p>大きさの側は一本道で、大部分は数の帳簿付けである（素数の分布は使わない）。整除性の側の議論は、すべて定理 <a class="ref" href="ub-sec-finish.html#ub:thm:err">11.11</a>（合成持ち上げの整除性）に集まり、その要は定理 <a class="ref" href="sec-sfinjet.html#ub:thm:only">1.42</a>（衝突だけが失う）と、例外的な素数でのヘッケ作用素の議論である。一本の核の評価（段 2）は <a class="ref" href="ch-rows.html#ch:rows">3</a> 章で述べたので、この章の本体は段 3 から先である。</p>
 <p>最後の合わせ方（段 6）は、次の形をしている。<strong>解釈</strong>（推測を含む）：同じ因子 <span class="math inline">\(c_B\)</span> を掛けて、無限素点では小さく（A(a)）、有限素点では整（A(b)）になる、という積公式の形。</p>
 <ul>
 <li><p>大きさの側の結論：合成持ち上げの共役のノルムの二乗は、<span class="math inline">\(\exp\bigl(\mathrm{main} - m\,\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + \cdots\bigr)\)</span> 以下。</p></li>

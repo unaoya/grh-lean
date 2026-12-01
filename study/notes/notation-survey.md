@@ -110,3 +110,11 @@
 - 良いひねり：𝒞（払う作用素）、𝔥（ヘッケ固有値の系）、g_w、n_GL、cris_p、defect_p、Z_{j,ψ}、R_{j,𝔥}、t_O・r_O・n_O、𝓕。
 - 上界：𝐜、𝐱 ∈ 𝒳、𝒫_ns、𝒪_p、𝒜^loc_p、e^loc_p、𝓗_p、v_{ι_p}(F) ≥ r。
 - 下界：Θ_{j,ψ}、C_Z、A_𝗊(ψ)、η_𝗉、t_♯、𝒞（類の指標の群。良いひねりの 𝒞 と重なる）、A_mean、C_𝗊、k_𝗊、Per(Ψ, y)、γ_tr、β_0、s_int、turn_ij。
+
+## 2026-12-01 の追加
+
+- 済：指数・余体積・高さ。`def:covol`・`def:height` で covol、idx、ht を式で定義し、「保留」の断りを消した。
+- 済：目標の空間の次元は dim 𝒯（d_T は使わない）。h_short は廃止。
+- 済（点検 `doc-consistency-review.md` と、直しの表 `doc-consistency-fixes.json`、`doc-reorg-fixes.json`）：c_P/C_P、π_M、分岐した源、C′/C_Z、ρ/ratio、Ξ、S_p、e_a/e_b、ρ_{τ,i}/η_{τ,i}、J_s/J_r。
+- 残り（文字の選び方が決まっていない）：𝒳 の二つの意味、𝒮_v と 𝒮(V)、t（Ḡ の部分集合と 5r）、μ、B、box_τ と box_{n′}、Θ(1) と Θ_1、交換の章の外の Ψ、c_0、S、𝗊_b と 𝗊_2、def:Lvalue の符号 s、など（点検の報告の「判断が要るもの」1）。
+

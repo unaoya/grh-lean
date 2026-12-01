@@ -8,12 +8,12 @@
 <h2 id="s-9-3"><span class="secno" data-lv="1">9.3</span> 二つの主張の関係と、証明の方針</h2>
 <p>(a) と (b) は、独立ではない。Lean の宣言の依存を調べた（印 <code>snap-20261201-2</code>）。</p>
 <ul>
-<li><p><strong>(b) の証明は、(a) を使う。</strong>(b) の最後の段（定理 <a class="ref" href="s-9-7.html#thm:fewspan">9.12</a>）が、行き先の空間が <span class="math inline">\(0\)</span> でないことを仮定に取るからである。</p></li>
+<li><p><strong>(b) の証明は、(a) を使う。</strong>(b) の最後の段（定理 <a class="ref" href="s-9-7.html#thm:fewspan">9.11</a>）が、行き先の空間が <span class="math inline">\(0\)</span> でないことを仮定に取るからである。</p></li>
 <li><p><strong>(a) は、(b) の証明の前半からの副産物である。</strong>(a) は、材料 1（ポアンカレ写像は、ほぼ等長）から、一行で出る（<a class="ref" href="sec-Bnonzero.html#sec:Bnonzero">9.8</a>）。</p></li>
 <li><p>数で見ると、(a) の証明が使う <span class="sans-serif">New</span> の宣言は <span class="math inline">\(3{,}617\)</span> 個、(b) は <span class="math inline">\(4{,}988\)</span> 個で（印 <code>snap-20261201-2</code> で数えた）、(a) が使うものは全部 (b) も使う。(a) は軽そうに見えるが、定理 B の理論のほとんど（<span class="sans-serif">Spanning</span> の <span class="math inline">\(2{,}779\)</span> 個、<span class="sans-serif">Appendix</span> の <span class="math inline">\(305\)</span> 個）を使って示されている。</p></li>
 <li><p>(b) だけが使う <span class="math inline">\(1{,}371\)</span> 個のうち、<span class="math inline">\(632\)</span> 個は上界のフォルダ（<span class="sans-serif">New/UpperBound</span>）の宣言である（印 <code>snap-20261201-2</code>）。これは、<span class="math inline">\(s\mathfrak{p}\)</span> の定義がシーソー恒等式の定数 <span class="math inline">\(c_{\mathrm{ss}}\)</span> を含むためで、定理 B の議論そのもの（材料 1、材料 2、広がり）は、シーソー恒等式を使っていない。像は定数によらないので、<span class="math inline">\(\mathrm{good}_s\)</span> で述べれば、この依存は消える（コードの整理の候補）。</p></li>
 </ul>
-<p><strong>証明の方針。</strong>(b) は、材料 1（定理 <a class="ref" href="s-9-5.html#thm:nearisom">9.7</a>）と材料 2（定理 <a class="ref" href="s-9-6.html#thm:secondmoment">9.9</a>、<a class="ref" href="s-9-6.html#thm:dimupper">9.10</a>）から、定理 <a class="ref" href="s-9-7.html#thm:spreadabs">9.11</a> で広がり（定理 <a class="ref" href="s-9-7.html#thm:spread">9.13</a>）を出し、それと (a) を定理 <a class="ref" href="s-9-7.html#thm:fewspan">9.12</a> に入れて出る。</p>
+<p><strong>証明の方針。</strong>(b) は、材料 1（定理 <a class="ref" href="s-9-5.html#thm:nearisom">9.6</a>）と材料 2（定理 <a class="ref" href="s-9-6.html#thm:secondmoment">9.8</a>、<a class="ref" href="s-9-6.html#thm:dimupper">9.9</a>）から、定理 <a class="ref" href="s-9-7.html#thm:spreadabs">9.10</a> で広がり（定理 <a class="ref" href="s-9-7.html#thm:spread">9.12</a>）を出し、それと (a) を定理 <a class="ref" href="s-9-7.html#thm:fewspan">9.11</a> に入れて出る。</p>
 <ol class="ol-plain">
 <li><p><strong>材料 1</strong>：尺度を付けたポアンカレ写像に <span class="math inline">\(e_0\)</span> を合成したものは、ほぼ等長である。</p></li>
 <li><p><strong>材料 2</strong>：<span class="math inline">\(\bar{\mathsf G}\)</span> の平行移動についての第二モーメントが、コーシー＝シュワルツの下限に近い。</p></li>

@@ -31,12 +31,12 @@
 <tr class="even">
 <td style="text-align: left;">三角形</td>
 <td style="text-align: left;">節点 <span class="math inline">\((i, n)\)</span>（<span class="math inline">\(i + n \le m\)</span>）に「幹 <span class="math inline">\(Y_0\)</span> に、塊 <span class="math inline">\(i+1, \dots, i+n\)</span> を足した空間」を置いたもの。横の矢印は、塊を一つ足す持ち上げ <span class="math inline">\(a\)</span>、斜めの矢印は、最初の塊を取り除く降下 <span class="math inline">\(d\)</span></td>
-<td style="text-align: left;">下界。定理 <a class="ref" href="s-4-7.html#thm:triangle">4.21</a></td>
+<td style="text-align: left;">下界。定理 <a class="ref" href="s-4-7.html#thm:triangle">4.22</a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">三角形の中の四角形</td>
 <td style="text-align: left;">三角形の一ます。<span class="math inline">\(a\circ d\)</span> と <span class="math inline">\(d\circ a\)</span> を比べる所</td>
-<td style="text-align: left;">定義 <a class="ref" href="s-4-7.html#rel:def:istriangle">4.20</a> の (T1)（定理 <a class="ref" href="s-4-7.html#thm:triangle">4.21</a> (a)）</td>
+<td style="text-align: left;">定義 <a class="ref" href="s-4-7.html#rel:def:istriangle">4.21</a> の (T1)（定理 <a class="ref" href="s-4-7.html#thm:triangle">4.22</a> (a)）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">グリッド</td>
@@ -53,8 +53,8 @@
 </div>
 <ul>
 <li><p><strong>シーソーの四角形は、一つだけ</strong>で、上界の側のものである。三角形とグリッドは、下界の側のもので、小さい四角形が、たくさん並ぶ。</p></li>
-<li><p><strong>三角形の役割</strong>：反復持ち上げのノルムを、一段ずつほどく。長さ <span class="math inline">\(n + 1\)</span> の反復持ち上げ（第 <span class="math inline">\(i\)</span> 行）のグラム形式を、長さ <span class="math inline">\(n\)</span> の反復持ち上げ（第 <span class="math inline">\(i + 1\)</span> 行）のグラム形式に直す（定理 <a class="ref" href="s-4-7.html#thm:chainstep">4.22</a>）。小さい四角形の可換性が、途中の空間 <span class="math inline">\(Y_{j-1}\)</span> の上の話を、幹 <span class="math inline">\(Y_0\)</span> の上の話に引き戻す。</p></li>
-<li><p><strong>四角形の可換性の定数の絶対値は、定数倍とノルムのべきを除いて、<span class="math inline">\(L\)</span> 値の比 <span class="math inline">\(\rho_{ij}\)</span> である</strong>（<span class="math inline">\(|\beta_{i,n}| \simeq \rho_{i+1,\,i+n+2}\)</span>。定義 <a class="ref" href="sec-chainrallis.html#rel:def:absupto">4.16</a>、定理 <a class="ref" href="s-4-7.html#thm:triangle">4.21</a>）。だから、図式をたどることが、体積を <span class="math inline">\(L\)</span> 値に直す計算になる。</p></li>
+<li><p><strong>三角形の役割</strong>：反復持ち上げのノルムを、一段ずつほどく。長さ <span class="math inline">\(n + 1\)</span> の反復持ち上げ（第 <span class="math inline">\(i\)</span> 行）のグラム形式を、長さ <span class="math inline">\(n\)</span> の反復持ち上げ（第 <span class="math inline">\(i + 1\)</span> 行）のグラム形式に直す（定理 <a class="ref" href="s-4-7.html#thm:chainstep">4.23</a>）。小さい四角形の可換性が、途中の空間 <span class="math inline">\(Y_{j-1}\)</span> の上の話を、幹 <span class="math inline">\(Y_0\)</span> の上の話に引き戻す。</p></li>
+<li><p><strong>四角形の可換性の定数の絶対値は、定数倍とノルムのべきを除いて、<span class="math inline">\(L\)</span> 値の比 <span class="math inline">\(\rho_{ij}\)</span> である</strong>（<span class="math inline">\(|\beta_{i,n}| \simeq \rho_{i+1,\,i+n+2}\)</span>。定義 <a class="ref" href="sec-chainrallis.html#rel:def:absupto">4.17</a>、定理 <a class="ref" href="s-4-7.html#thm:triangle">4.22</a>）。だから、図式をたどることが、体積を <span class="math inline">\(L\)</span> 値に直す計算になる。</p></li>
 <li><p><strong>交換の恒等式（<a class="ref" href="ch-exchange.html#ch:exchange">5</a> 章）の出口 1 は、小さい四角形一ますの可換性を証明する道具</strong>である。出口 1 が「四角形の法則」を渡し、三角形の定理が、それを使う（<a class="ref" href="sec-ex-usage.html#sec:ex-usage">5.4</a>）。出口 2 は、比較の作用素と、良いひねりの存在（<span class="math inline">\(z = 1\)</span> の組の <span class="math inline">\(L\)</span> 値の比を補間する所。<a class="ref" href="sec-gt-stage2.html#gt:sec:measure">10.6.1</a>）で使う。</p></li>
 </ul>
 <p><strong>解釈</strong>（推測を含む）：テータ持ち上げは、「空間を足す」操作である。足す順番を変えると、同じ所へ行く二つの道ができ、それを比べる図が、四角形である。四角形を並べたものが、三角形やグリッドである。</p>
