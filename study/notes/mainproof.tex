@@ -1996,33 +1996,68 @@ Lean には、テータ持ち上げが二種類ある。ヤング図形の入り
 
 \textbf{$\tau$ の変数。}階数 $n$ と $n'$ の二つのエルミート空間の間の持ち上げを考える。テータ関数は、$E$ 上の $n' \times n$ 行列の空間 $V = \mathrm{Hom}$ に付く（\ref{sec:weil}）。$E$ は CM 体なので $V \otimes_{\mathbb{Q}}\mathbb{R} \cong \prod_{\tau \in \Phi} M_{n' \times n}(\mathbb{C})$ で、$V$ のアデールの点の無限素点の成分は、\textbf{無限素点 $\tau$ ごとに、複素数の $n' \times n$ 行列 $z_\tau$ を一つ}並べたものになる。行列 $z_\tau$ の成分を $z_{\tau, \beta, \alpha}$（$1 \le \beta \le n'$、$1 \le \alpha \le n$）と書く。シュワルツ関数 $\phi$ のテータ関数を、有限部分を $0$ にして無限素点の成分の関数と見て、ガウス因子を掛けると、変数 $z = (z_{\tau, \beta, \alpha})$ の整関数になる（\lean{entireTheta}）。「$\tau$ の変数」とは、行列 $z_\tau$ の $n'n$ 個の成分のことである。
 
-\begin{definition}[テイラー級数と jet]\label{def:jets}
-\leanhead{\lean{Space.jetSeries}、\lean{jet}、\lean{schurJet}}{Lib/Weil/ThetaExpansions/ThetaJets.lean:81、Lib/General/Algebra/PolynomialOperators.lean:42、Lib/Weil/ThetaExpansions/ThetaJets.lean:115}
+三つの言葉 jet、テイラー級数（jetSeries）、シューア jet を、この順に定める。最後に、核の成分 $\mathrm{jetMap}$ が、この三つの合成であることを書く。
+\[
+  \phi\ (\text{シュワルツ関数})\ \xrightarrow{\ \mathrm{jetSeries}(c)\ }\ F\ (\text{べき級数})\ \xrightarrow{\ \mathrm{schurJet}_\kappa\ }\ \bigl(\mathrm{jet}(P_{i'i}, F)\bigr)_{i',i}\ (\text{行列})
+\]
+
+\begin{definition}[jet、テイラー級数、シューア jet]\label{def:jets}
+\leanhead{\lean{jet}、\lean{Space.jetSeries}、\lean{schurJet}}{Lib/General/Algebra/PolynomialOperators.lean:42、Lib/Weil/ThetaExpansions/ThetaJets.lean:81、Lib/Weil/ThetaExpansions/ThetaJets.lean:115}
 \leavevmode
-\begin{itemize}[leftmargin=*]
-\item \textbf{テータ関数のテイラー級数}（\lean{Space.jetSeries}）：$V$ を階数 $n$ のエルミート空間とする。複素数 $c$（\textbf{尺度}）について、線形写像
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item \textbf{jet}（\lean{jet}）：変数 $z = (z_1, \dots, z_N)$ の多項式 $Q$ と、べき級数 $G$ について、数
+\[
+  \mathrm{jet}(Q, G) = \sum_d d!\;\mathrm{coeff}_d(Q)\,\mathrm{coeff}_d(G)
+\]
+を定める。和は多重指数 $d$ にわたり、$\mathrm{coeff}_d$ は単項式 $z^d$ の係数、$d! = \prod_i d_i!$。これは、$Q$ を微分作用素として $G$ に当て、$0$ での値を取ったもの $Q(\partial)G\,|_{z=0}$ に等しい。
+\item \textbf{テータ関数のテイラー級数}（\lean{Space.jetSeries}）：$V$ を階数 $n$ のエルミート空間、$c$ を複素数（\textbf{尺度}）とする。線形写像
 \[
   \mathrm{jetSeries}_V(c) : \mathcal{S}(V) \to \mathbb{C}[[z_{\tau, \beta}]]_{(\tau, \beta) \in \Phi \times \{1, \dots, n\}}
 \]
-を、多重指数 $d$ の単項式 $z^d$ の係数が $c^{|d|}/d!\cdot\theta_V(v_d \otimes \phi)$ となるものとする（$v_d$ は単項式 $z^d$ のフォック模型のベクトル）。
-\item \textbf{jet}（\lean{jet}）：多項式 $Q$ と冪級数 $G$ について
-\[
-  \mathrm{jet}(Q, G) = \sum_d d!\;\mathrm{coeff}_d(Q)\,\mathrm{coeff}_d(G).
-\]
-\item \textbf{シューア jet}（\lean{schurJet}）：自然数 $n$、$n'$ とヤング図形 $\kappa$ について、線形写像
+を、単項式 $z^d$ の係数が $\dfrac{c^{|d|}}{d!}\cdot\theta_V(v_d \otimes \phi)$ となるものとする（$v_d$ は、単項式 $z^d$ のフォック模型のベクトル）。$V$ の符号がすべて $+1$ で、$\phi$ が有限部分（\ref{sec:weil}）に入るとき、これは、整関数 $z \mapsto \Theta_\phi(cz)$ の、$0$ でのテイラー級数である（\lean{Space.taylor_line_eq_subst_jetSeries}。原点を通る直線ごとの主張）。
+\item \textbf{シューア jet}（\lean{schurJet}）：自然数 $n \le n'$ とヤング図形 $\kappa$ について、線形写像
 \[
   \mathrm{schurJet}_\kappa : \mathbb{C}[[z_{\tau, \beta, \alpha}]] \to M_{W' \times W}(\mathbb{C}),\qquad
   \mathrm{schurJet}_\kappa(F)_{i'i} = \mathrm{jet}(P_{i'i}, F)
 \]
-とする。$P_{i'i}$ は、変数の行列の族 $z = (z_\tau)$ のシューア行列 $S_\kappa(z)$（\lean{schur}）の $(i', i)$ 成分の多項式、$W'$、$W$ は階数 $n'$、$n$ の側の値の空間の座標の集合（\lean{WeylIndex}）である。
-\end{itemize}
+を定める。$P_{i'i}$ は、変数の行列の族 $z = (z_\tau)$ のシューア行列 $S_\kappa(z)$（\lean{schur}）の $(i', i)$ 成分の多項式、$W'$、$W$ は階数 $n'$、$n$ の側の値の空間の座標の集合（\lean{WeylIndex}）である。つまり、シューア行列の成分を、一つずつ微分作用素として $F$ に当てた行列である。
+\end{enumerate}
 \end{definition}
 \begin{itemize}[leftmargin=*]
-\item $\mathrm{jet}(Q, G)$ は、多項式 $Q$ を微分作用素として $G$ に当て、$0$ での値を取ったもの $Q(\partial)G|_0$ である。
-\item $V$ の符号がすべて $+1$ で、$\phi$ が有限部分（\ref{sec:weil}）に入るとき、$\mathrm{jetSeries}_V(c)\,\phi$ は、$z \mapsto \Theta_\phi(cz)$ の $0$ でのテイラー級数になる（Lean の注釈による。原点を通る直線ごとに \lean{Space.taylor_line_eq_subst_jetSeries} で示してある）。
-\item シューア jet には、空間は現れない（\ref{sec:groups} の場合 (A)。Lean では $n$、$n'$ は添字の有限集合）。使う所では、$F$ は $\mathrm{Hom}(X, X')$ の上のテータ関数のテイラー級数である。
-\item jet 一般には、ヤング図形は入っていない。入るのは、$Q$ として、ヤング図形から決まる多項式（シューア行列の成分、列ごとの小行列式の積）を取る所である。
+\item \textbf{核の成分}：テータ核の、シュワルツ関数 $\phi$ での行列は、$\mathrm{jetMap}(\phi) = \mathrm{schurJet}_\kappa\bigl(\mathrm{jetSeries}(c)\,\phi\bigr)$ である（定理~\ref{thm:rowjet} (a)）。
+\item jet 一般には、ヤング図形は入っていない。入るのは、$Q$ として、ヤング図形から決まる多項式（シューア行列の成分）を取る所である。シューア jet には、空間は現れない（\ref{sec:groups} の場合 (A)。Lean では $n$、$n'$ は添字の有限集合）。使う所では、$F$ は $\mathrm{Hom}(X, X')$ の上のテータ関数のテイラー級数である。
+\item Lean の \lean{jetSeries} は、微分ではなく、「無限素点の成分を単項式に取り替えたテータ汎関数の値」で定義してある。それがテイラー係数であることが、(2) の後半の補題である（\ref{sec:whyjet}）。
 \end{itemize}
+
+\textbf{例}（定義から、この文書の書き手が計算したもの）。
+\begin{itemize}[leftmargin=*]
+\item \textbf{jet、一変数。}$G = g_0 + g_1z + g_2z^2 + g_3z^3 + \cdots$ とする。
+\[
+  \mathrm{jet}(1, G) = g_0 = G(0),\qquad \mathrm{jet}(z, G) = g_1 = G'(0),\qquad \mathrm{jet}(z^2, G) = 2g_2 = G''(0),\qquad \mathrm{jet}(z^3 + 5z, G) = 6g_3 + 5g_1 .
+\]
+$d!$ が掛かるので、係数 $g_d$ ではなく、微分 $G^{(d)}(0) = d!\,g_d$ が出る。
+\item \textbf{jet、二変数。}$G = e^{z_1 + 2z_2}$ とする。$\partial_1 G = G$、$\partial_2 G = 2G$ なので
+\[
+  \mathrm{jet}(z_1^2, G) = 1,\qquad \mathrm{jet}(z_1z_2, G) = 2,\qquad \mathrm{jet}(z_2^2, G) = 4 .
+\]
+一般に、$G = e^{\lambda\cdot z}$（$\lambda\cdot z = \sum_i\lambda_iz_i$）なら $\mathrm{jet}(Q, G) = Q(\lambda)$ である：指数関数に $Q(\partial)$ を当てると、$Q$ の $\lambda$ での値が出る。
+\item \textbf{テイラー級数。}テータ関数の代わりに、指数関数の有限和 $\Theta(z) = \sum_{\lambda \in \Lambda}a_\lambda e^{\lambda\cdot z}$（$\Lambda$ は有限集合、$a_\lambda$ は数）を考える。尺度 $c$ のテイラー級数 $F$ は、$z \mapsto \Theta(cz)$ の展開で、$z^d$ の係数は $\dfrac{c^{|d|}}{d!}\sum_\lambda a_\lambda\lambda^d$。上の項目から
+\[
+  \mathrm{jet}(Q, F) = \sum_{\lambda \in \Lambda}a_\lambda\,Q(c\lambda) .
+\]
+つまり、この模型では、jet は「多項式 $Q$ を、点 $c\lambda$ で値を取って、重み $a_\lambda$ で足したもの」である。尺度 $c$ は、点を $c$ 倍する。
+\item \textbf{シューア jet。}同じ模型で、変数を $n' \times n$ 行列 $z$ に取ると（$\lambda$ も $n' \times n$ 行列）
+\[
+  \mathrm{schurJet}_\kappa(F) = \sum_{\lambda \in \Lambda}a_\lambda\,S_\kappa(c\lambda) .
+\]
+シューア jet は、\textbf{シューア行列を、点 $c\lambda$ で値を取って、重み付きで足した行列}になる。次の節の例 1（$\kappa(1) = 2$、$n = 1$、$n' = 2$）なら、$\lambda = \binom{\lambda_1}{\lambda_2}$ として
+\[
+  \mathrm{schurJet}_\kappa(F) = c^2\sum_\lambda a_\lambda\begin{pmatrix}\lambda_1^2 \\ \lambda_1\lambda_2 \\ \lambda_2^2\end{pmatrix}
+  = \begin{pmatrix}\partial_1^2F \\ \partial_1\partial_2F \\ \partial_2^2F\end{pmatrix}\Bigg|_{z = 0} .
+\]
+$c$ のべきは、箱の数（ここでは $2$）である（定理~\ref{thm:rowjet} (b)）。
+\end{itemize}
+\interp 本物のテータ関数は、指数関数の有限和ではなく、格子の点についての、ガウス関数を伴う無限和である。上の模型は、定義の働き方を見るためのもので、テータ関数についての主張ではない。ただ、形は同じである：テータ核の成分は、「格子の点での、シューア行列の成分の値」を、テータ関数の重みで足し合わせたものにあたる。
 
 \textbf{行の長さは、微分の階数である。}
 \begin{theorem}[テータ核の成分は jet で、微分の階数は行の長さ]\label{thm:rowjet}
