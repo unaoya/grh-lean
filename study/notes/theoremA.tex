@@ -244,8 +244,12 @@ $\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ が\textbf{短い}とは
 \leanhead{\lean{liftKernel}、\lean{Translations}、\lean{translateDatum}、\lean{chainCombination}}{New/ThetaLift/ColumnLiftData.lean:663、New/ThetaLift/ColumnLiftData.lean:690、New/ThetaLift/ColumnLiftData.lean:690、New/ThetaLift/ColumnLiftData.lean:694}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{一本の持ち上げ。}$j < m$ とする。$\mathrm{Hom}(X_j, X_{j+1})$ の有限アデールの点の上のシュワルツ関数 $\phi$ ごとに、線形写像 $\theta_j(\phi) : \mathcal{A}(X_j) \to \mathcal{A}(X_{j+1})$ が決まる（ひねらないテータ持ち上げ。核は \lean{liftKernel}）。
-\item \textbf{平行移動の組}は、$\mathbf{x} = (x_j)_j$、$x_j$ は $n_{j+1} \times n_j$ の有限アデールの行列。$\phi_{\mathbf{x},j}$ を、整な真空（決まったシュワルツ関数）を、$x_j$ の有限ハイゼンベルク作用素で平行移動したものとする。
-\item \textbf{反復持ち上げ。}$\Psi$ を、平行移動の組の上の、有限個を除いて $0$ の複素数値の関数（係数）とする。
+\item \textbf{平行移動の組の集合}：
+\[
+  \mathrm{Tr} \;=\; \prod_{j < m}M_{n_{j+1} \times n_j}(\mathbb{A}_{E,f}),\qquad \mathbf{x} = (x_j)_{j < m} \in \mathrm{Tr} .
+\]
+$\mathbb{A}_{E,f}$ は $E$ の有限アデールの環。$\mathbf{x} \in \mathrm{Tr}$ と $j < m$ について、$\phi_{\mathbf{x},j} = T(x_j)\,\phi^{\circ}_j$ と置く：$\phi^{\circ}_j$ は $\mathrm{Hom}(X_j, X_{j+1})$ の整な真空（決まったシュワルツ関数）、$T(x_j)$ は $x_j$ による有限ハイゼンベルク作用素（平行移動）。\textbf{係数}の空間は $\mathbb{C}^{(\mathrm{Tr})} = \{\Psi : \mathrm{Tr} \to \mathbb{C} : \Psi(\mathbf{x}) \ne 0 \text{ となる } \mathbf{x} \text{ は有限個}\}$。
+\item \textbf{反復持ち上げ。}$\Psi \in \mathbb{C}^{(\mathrm{Tr})}$ について
 \[
   \Theta^X_\Psi \;=\; \sum_{\mathbf{x}}\Psi(\mathbf{x})\;\theta_{m-1}(\phi_{\mathbf{x},m-1})\circ\cdots\circ\theta_0(\phi_{\mathbf{x},0}) \;:\; \mathcal{A}(X_0) \to \mathcal{A}(X_m) .
 \]
@@ -371,32 +375,107 @@ $\ell^{(j)}_{\tau,i}$ は、$\kappa_X$ を階数 $n_{j+1}$ で読んだときの
 
 \subsection{値が小さい形式で張る}\label{sec:step-span}
 
+\begin{definition}[値が短い形式]\label{def:valueshort}
+\leanhead{\lean{IsShort}}{New/AutomorphicForm/ShortForms.lean:24}
+実数 $B > 0$ について
+\[
+  \mathcal{A}_X^{\le B} \;=\; \Bigl\{\varphi \in \mathcal{A}_X \;:\;
+  \begin{array}{l}
+  \|\varphi(g)\|_{\iota, g} \le 1\quad(\forall\,p \text{ 素数},\ \forall\,\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p,\ \forall\,g \in G_0), \\[2pt]
+  \|\sigma(\varphi(g))\|^2 \le B\quad(\forall\,g \in G_0,\ \forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})
+  \end{array}\Bigr\} .
+\]
+$G_0$ は $X_0$ のユニタリ群の有限アデールの点の群、$\varphi(g) \in V_0$（定義~\ref{sub:def:forms}）。$\|v\|_{\iota,g}$ は、$v \in V_0$ の、点 $g$ での $\iota$ 進のゲージ（\lean{weylGauge}。座標に $\iota$ を当て、$g$ の成分で移したベクトルの、$p$ 進の絶対値の最大。式は、ここでは書いていない）。一行目が「整」、二行目が「すべての共役が小さい」。
+\end{definition}
+
 \begin{theorem}[値が短い形式が張る]\label{thm:span}
-\leanhead{\lean{span_isShort_ramifiedSourceForm_eq_top}}{New/AutomorphicForm/RamifiedShortSpanning.lean:108}
-$\mathcal{A}_X^{\mathrm{ram}}$ は、\textbf{値が $\exp\bigl(fa(\log b)^3\bigr)$-短い}形式で張られる。ここで、$\varphi$ の値が $B$-短いとは、$\varphi$ が整で、すべての点 $g$ とすべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で、$\varphi(g)$ に $\sigma$ を当てたベクトルのノルムの二乗が $B$ 以下であること。
+\leanhead{\lean{span_isShort_ramifiedSourceForm_eq_top}}{New/AutomorphicForm/RamifiedShortSpanning.lean:105}
+$B_0 = \exp\bigl(fa(\log b)^3\bigr)$ について
+\[
+  \mathrm{span}_{\mathbb{C}}\bigl(\mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}_X^{\le B_0}\bigr) \;=\; \mathcal{A}_X^{\mathrm{ram}} .
+\]
 \end{theorem}
-これは、源の側だけの話で、持ち上げは出てこない。定値の群の上の保型形式の空間が、整で、すべての共役が小さい基底を持つ、という主張である（主張を読んだ。証明は読んでいない）。以下は、こういう $\varphi$ を一つ取って、それが定理の意味で短いことを示す。
+これは、源の側だけの話で、持ち上げは出てこない（主張を読んだ。証明は読んでいない）。以下は、$\varphi \in \mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}_X^{\le B_0}$ を一つ取って、それが定理 A(a) の意味で短いことを示す。
 
 \subsection{シーソー恒等式で、上の列に置き換える}\label{sec:step-seesaw}
 
-\begin{theorem}[シーソー恒等式]\label{thm:seesaw}
-\leanhead{\lean{seesaw_identity}、\lean{exists_lowerChain_poincare_eq}}{New/UpperBound/Seesaw/SeesawIdentity.lean:742、New/UpperBound/NormalizedPoincare.lean:43}
-定数 $c_{\mathrm{ss}} \in \mathbb{C}^\times$ があって、次が成り立つ。ひねり $\psi$ ごとに、有限個の「平行移動の組」$\mathbf{x}$ についての係数 $\mathbf{c}(\mathbf{x}) \in \mathbb{C}$ があり、すべての $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ について
+\begin{definition}[ひねり]\label{def:twists}
+\leanhead{\lean{Data.Twist}、\lean{Data.TameChar}}{New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean:284、New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean:262}
+$\mathrm{Tw} = \{(\psi, Q) : \text{(a)〜(c)}\}$。
+\begin{itemize}[nosep]
+\item[(a)] $\psi$ は $U(1)(\mathbb{A})$ の保型指標で、重さ $0$。
+\item[(b)] $Q$ は $E$ の有限素点の有限集合で、$Q \cap \bar{Q} = \emptyset$、$\gcd\bigl(MN, \prod_{w \in Q}\mathrm{N}w\bigr) = 1$。
+\item[(c)] $\psi$ の従順な部分 $\psi_w$（素点 $w$ の剰余体の乗法群の指標）は、$w \in Q$ で $\psi_w \ne 1$、$w \notin Q$ で $\psi_w = 1$。
+\end{itemize}
+$\psi$ と書いて $(\psi, Q)$ を表し、$q_\psi = \prod_{w \in Q}\mathrm{N}w$ と置く。$1 = (1, \emptyset) \in \mathrm{Tw}$。$\psi \in \mathrm{Tw}$ ごとに、ひねった持ち上げ $\theta_{\psi,j}(\phi) : \mathcal{A}(X_j) \to \mathcal{A}(X_{j+1})$（$j < m$）と、下の反復持ち上げ $\Theta_\psi : \mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)$ が決まる（$\mathcal{A}^{\mathrm{pr}}(Y_0)$ は、$Y_0$ の上の、主レベルの保型形式の空間。$\psi = 1$ のとき、定義~\ref{sub:def:chain} の $\theta_j$ と、定義~\ref{def:maps} の $\Theta_1$）。
+\end{definition}
+
+\begin{definition}[糊付け、制限、合成持ち上げ]\label{def:composite}
+\leanhead{\lean{Seesaw.doubleLiftGluing}、\lean{gluedTensor}、\lean{Data.restrictToY}、\lean{compositeLift}、\lean{IsChainDatum}}{New/ThetaLift/ColumnLiftData.lean:103、New/ThetaLift/ColumnLiftData.lean:776、New/ThetaLift/ColumnLiftData.lean:610、New/ThetaLift/ColumnLiftData.lean:820、New/ThetaLift/ColumnLiftData.lean:784}
+$m = 2\varrho + 2$ と書く。$P$ を、$\pi_N$ を割る $E$ の素点の集合とする。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{糊付け。}$i \le \varrho$ について、二本の持ち上げ $X_{2i} \to X_{2i+1} \to X_{2i+2}$ のシュワルツ関数の組に働く作用素
 \[
-  \Theta_\psi\bigl(\mathcal{P}\varphi\bigr) \;=\; c_{\mathrm{ss}}\cdot\mathrm{compositeLift}_{\psi,\mathbf{c}}(\varphi) .
+  \mathrm{Gl}_i(\phi \otimes \phi') \;=\; \sum_{y \in (\mathbb{Z}/N)^{n_{2i+1} \times P}} T\bigl(\mathrm{col}(-y/N)\bigr)\phi \;\otimes\; T\bigl(\mathrm{row}(-\bar{y}/N)\bigr)\phi' .
 \]
-右辺の $\mathrm{compositeLift}_{\psi,\mathbf{c}}(\varphi)$ は、$\varphi$ を上の列 $X_0 \to \cdots \to X_m$ で持ち上げ（各段のシュワルツ関数は、$\mathbf{x}$ で決まる真空の平行移動。それを係数 $\mathbf{c}(\mathbf{x})$ で足す）、$Y_m$ に制限したものである。
+$\mathrm{col}(-y/N)$ は、最後の列が $-y/N$（$P$ の素点で）、ほかは $0$ の $n_{2i+1} \times n_{2i}$ 行列。$\mathrm{row}(-\bar{y}/N)$ は、最後の行が $-\bar{y}/N$（$\bar{P}$ の素点で）、ほかは $0$ の $n_{2i+2} \times n_{2i+1}$ 行列。
+\item \textbf{糊付けした反復持ち上げ。}$\psi \in \mathrm{Tw}$、$\mathbf{c} \in \mathbb{C}^{(\mathrm{Tr})}$ について
+\[
+  \Theta^{X,\mathrm{gl}}_{\psi,\mathbf{c}} \;=\; \sum_{\mathbf{x} \in \mathrm{Tr}}\mathbf{c}(\mathbf{x})\;\theta_\psi\Bigl(\bigotimes_{i \le \varrho}\mathrm{Gl}_i\bigl(\phi_{\mathbf{x},2i} \otimes \phi_{\mathbf{x},2i+1}\bigr)\Bigr) \;:\; \mathcal{A}(X_0) \to \mathcal{A}(X_m) .
+\]
+$\theta_\psi(\phi_0 \otimes \cdots \otimes \phi_{m-1}) = \theta_{\psi,m-1}(\phi_{m-1})\circ\cdots\circ\theta_{\psi,0}(\phi_0)$ を、テンソルについて線形に延ばしたもの。
+\item \textbf{制限。}$\mathrm{res} : \mathcal{A}(X_m) \to \mathcal{A}(Y_m)$、
+\[
+  (\mathrm{res}\,F)(h) \;=\; \prod_{\tau \in \Phi}\tau(\bar\pi_N)^{-n_\tau}\cdot \mathsf{B}\,F\bigl(\mathrm{diag}(h, 1)\bigr)\qquad(h \in G(Y_m)) .
+\]
+$Y_m$ は $X_m$ の最後の基底を除いた定値の空間、$\mathsf{B}$ は整数成分の行列（分岐の行列。$X_m$ の重さのワイル加群から、$Y_m$ の重さのワイル加群へ）、$\pi_N\bar\pi_N = N$、$\sum_\tau n_\tau = \#\Phi_a\cdot a - fm\Delta/2$。
+\item \textbf{合成持ち上げ}：
+\[
+  \mathrm{L}_{\psi,\mathbf{c}} \;=\; \mathrm{res}\circ\Theta^{X,\mathrm{gl}}_{\psi,\mathbf{c}}\big|_{\mathcal{A}_X} \;:\; \mathcal{A}_X \to \mathcal{A}(Y_m) .
+\]
+\item \textbf{許される係数}の集合：$\mathrm{Ch}_\psi = \{\mathbf{c} \in \mathbb{C}^{(\mathrm{Tr})} : \text{(a)〜(d)}\}$。
+\begin{itemize}[nosep]
+\item[(a)] $\mathbf{c}(\mathbf{x}) \ne 0$ なら、すべての $j < m$ で、$\bar\pi_M x_j$ は $q_\psi$ と素な素点で整、$x_j$ は $Mq_\psi$ と素な素点で $0$。
+\item[(b)] $|\iota(\mathbf{c}(\mathbf{x}))|_p \le 1\quad(\forall\,\mathbf{x} \in \mathrm{Tr},\ \forall\,p \nmid q_\psi,\ \forall\,\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p)$。
+\item[(c)] $Q = \emptyset$ なら $\sum_{\mathbf{x} \in \mathrm{Tr}}|\sigma(\mathbf{c}(\mathbf{x}))| \le M^{3fmn_m^2}\quad(\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})$。
+\item[(d)] $\sum_{\mathbf{x}}\mathbf{c}(\mathbf{x})\bigotimes_{i \le \varrho}\mathrm{Gl}_i(\phi_{\mathbf{x},2i} \otimes \phi_{\mathbf{x},2i+1})$ は、$X_0, \dots, X_{m-1}$ のレベルの作用で不変。
+\end{itemize}
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[ポアンカレ写像]\label{def:poincare}
+\leanhead{\lean{poincareAt}、\lean{Data.poincare}、\lean{besselPoint}、\lean{besselForm}}{New/PoincareMap/PoincareSeries/BesselPeriod.lean:134、New/PoincareMap/PoincareSeries/SeriesPeriod.lean:830、New/PoincareMap/PoincareSeries/SeriesPeriod.lean:783、New/PoincareMap/PoincareSeries/SeriesPeriod.lean:786}
+$g \in G_\infty(Y_0)$（$Y_0$ のユニタリ群の実の点）と、線形形式 $t \in V_0^{\vee} = \mathrm{Hom}_{\mathbb{C}}(V_0, \mathbb{C})$ について、線形写像
+\[
+  \mathcal{P}_{g,t} \;:\; \mathcal{A}_X \to \mathcal{A}^{\mathrm{pr}}(Y_0)
+\]
+が決まる（ポアンカレ級数。構成は、この文書では書かない）。決まった組 $(g_{\mathrm{B}}, t_{\mathrm{B}})$（ベッセル周期から決まる点と線形形式）について $\mathcal{P} = \mathcal{P}_{g_{\mathrm{B}}, t_{\mathrm{B}}}$ と書く。定義~\ref{def:maps} の $\mathcal{P}$ は、これである。
+\end{definition}
+
+\begin{theorem}[シーソー恒等式]\label{thm:seesaw}
+\leanhead{\lean{seesaw_identity}、\lean{exists_lowerChain_poincare_eq}}{New/UpperBound/Seesaw/SeesawIdentity.lean:742、New/UpperBound/NormalizedPoincare.lean:46}
+$g \in G_\infty(Y_0)$、$t \in V_0^{\vee}$ とする。定数 $c \in \mathbb{C}^\times$ があって、すべての $\psi \in \mathrm{Tw}$ について、$\mathbf{c} \in \mathrm{Ch}_\psi$ があって、すべての $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ について
+\[
+  \Theta_\psi\bigl(\mathcal{P}_{g,t}\,\varphi\bigr) \;=\; c\cdot\mathrm{L}_{\psi,\mathbf{c}}(\varphi) .
+\]
 \end{theorem}
+\begin{definition}[シーソーの定数]\label{def:css}
+\leanhead{\lean{seesawConst}}{New/UpperBound/NormalizedPoincare.lean:26}
+$c_{\mathrm{ss}} \in \mathbb{C}^\times$ を、$(g, t) = (g_{\mathrm{B}}, t_{\mathrm{B}})$ について定理~\ref{thm:seesaw} が成り立つ定数 $c$ の一つとする（存在から取り出す）。$\psi \in \mathrm{Tw}$ ごとに、$\mathbf{c}_\psi \in \mathrm{Ch}_\psi$ があって
+\[
+  \Theta_\psi\bigl(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi\bigr) \;=\; \mathrm{L}_{\psi,\mathbf{c}_\psi}(\varphi)\qquad(\forall\,\varphi \in \mathcal{A}_X^{\mathrm{ram}}) .
+\]
+\end{definition}
 \begin{itemize}[leftmargin=*]
 \item 定理 A(a) で使うのは、$\psi = 1$ の場合だけである。
-\item $s\mathfrak{p}$ の定義の $c_{\mathrm{ss}}^{-1}$ は、この定数を消すためのものである：$\Theta_1(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi) = \mathrm{compositeLift}_{1,\mathbf{c}}(\varphi)$。
-\item $c_{\mathrm{ss}}$ と $\mathbf{c}$ は、存在の主張から取り出したもので、式では与えられていない。
+\item $s\mathfrak{p}$ の定義の $c_{\mathrm{ss}}^{-1}$ は、この定数を消すためのものである：$\Theta_1(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi) = \mathrm{L}_{1,\mathbf{c}_1}(\varphi)$。
+\item $c_{\mathrm{ss}}$ と $\mathbf{c}_\psi$ は、存在の主張から取り出したもので、式では与えられていない。定数 $c$ は、$\varphi$ にも $\psi$ にもよらない（定理の量化子の順）。
 \item 証明は、$Y_j = X_j \oplus$（反対角の部分）という分解と、ベッセル周期を、下の列に沿って一段ずつ運ぶ議論による（注釈による。本文は読んでいない）。
 \end{itemize}
 
 \subsection{$Y_m$ への制限と、レベル $N$}\label{sec:step-restrict}
 
-\textbf{$Y_m$ への制限。}$Y_m$ は、$X_m$ の最後の基底を除いた定値の空間。制限 $\mathrm{res} : \mathcal{A}(X_m) \to \mathcal{A}(Y_m)$ は、点 $\mathrm{diag}(h, 1)$ での値を取り、整数成分の行列（分岐の行列）で $Y_m$ の重さのワイル加群へ移し、数 $\prod_\tau\tau(\bar\pi_N)^{-n_\tau}$ を掛ける写像である（$\pi_N\bar\pi_N = N$、$\sum_\tau n_\tau = \#\Phi_a\cdot a - fm\Delta/2$。\lean{Data.restrictToY}）。
+制限 $\mathrm{res}$ は、定義~\ref{def:composite} (3) のとおり。
 
 \begin{theorem}[制限の大きさ]\label{sub:thm:restrict}
 \leanhead{\lean{weylNormSq_restrictToY_le}、\lean{sum_branchExponent}}{New/UpperBound/Size/CompositeLiftSize.lean:180、New/YoungDiagram/Weights.lean:651}
@@ -430,9 +509,9 @@ $p$ は、$x_1$ より小さく、$K$ で分解しない素数を動く。$2\sum
 \textbf{糊付け。}
 \begin{theorem}[糊付けした形]\label{sub:thm:glued}
 \leanhead{\lean{weylNormSq_compositeLift_le}、\lean{IsChainDatum.expandedChainDatum_spec}}{New/UpperBound/Size/CompositeLiftSize.lean:279、New/ThetaLift/ChainDatumExpansion.lean:371}
-シーソー恒等式が渡す係数 $\mathbf{c}$（\lean{IsChainDatum}）と、合成持ち上げ $\mathrm{compositeLift}_{1,\mathbf{c}}$ について、定理~\ref{sub:thm:goal2} と同じ不等式が成り立つ。
+$\mathbf{c} \in \mathrm{Ch}_1$ と、合成持ち上げ $\mathrm{L}_{1,\mathbf{c}}$（定義~\ref{def:composite}）について、定理~\ref{sub:thm:goal2} と同じ不等式が成り立つ。
 \end{theorem}
-合成持ち上げは、反復持ち上げと同じ形だが、シュワルツ関数を、二本ずつ「糊付け」したもの（$N$ の上の素点で平行移動して足したもの）に取り替えてある。糊付けを展開すると、弱い係数 $\Psi'$ があって $\mathrm{compositeLift}_{1,\mathbf{c}} = \mathrm{res}\circ\Theta^X_{\Psi'}$ となる（\lean{expandedChainDatum_spec}。主張を読んだ）。定理 A(a) が直接引くのは、この形である。
+合成持ち上げは、反復持ち上げと同じ形だが、シュワルツ関数を、二本ずつ「糊付け」したもの（$N$ の上の素点で平行移動して足したもの）に取り替えてある。糊付けを展開すると、弱い係数 $\Psi'$ があって $\mathrm{L}_{1,\mathbf{c}} = \mathrm{res}\circ\Theta^X_{\Psi'}$ となる（\lean{expandedChainDatum_spec}。主張を読んだ）。定理 A(a) が直接引くのは、この形である。
 
 \subsection{定数 $c_B$ が、割り切れ方の分を消す}\label{sec:step-cB}
 
