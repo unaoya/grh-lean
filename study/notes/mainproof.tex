@@ -2100,81 +2100,141 @@ $c$ のべきは、箱の数（ここでは $2$）である（定理~\ref{thm:ro
 
 定理~\ref{thm:rowjet} の中身（ヤング図形が表現を決め、シューア行列の成分の多項式が微分を決め、行の長さが微分の階数になる）を、小さいヤング図形で見る。素点は一つとし、添字 $\tau$ は省く。
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節について。}例は、この文書の書き手が、定義（定義~\ref{young:def:diagram}、\ref{th:def:weight}、\ref{def:jets}）から手で計算したもので、Lean の中にこの形の例があるわけではない。Lean のワイル加群は、行列の成分の多項式（小行列式の積）の空間として実現してあり（\lean{schur} の注釈）、下の例は、その実現に沿っている。基底の並べ方、転置や共役の約束までは、Lean と合わせていない。}}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節について。}作り方は、Lean の定義（\src{Lib/GLn/SchurModule/Basic.lean} の \lean{minor}、\lean{tableauPoly}、\lean{nablaBasis}、\lean{rowSubst}、\lean{schur}）を読んで書いた。例は、そこから、この文書の書き手が手で計算したもので、Lean の中にこの形の例があるわけではない。基底の並べ方、転置や共役の約束までは、Lean と合わせていない。}}
 
-\textbf{設定。}階数 $n \le n'$ とし、$z$ を $n' \times n$ 行列（成分 $z_{ac}$、$a = 1, \dots, n'$、$c = 1, \dots, n$）とする。ワイル加群は、行列 $y$ の成分の多項式の空間として実現する：高さ $h$ の列一本に、$y$ の最初の $h$ 列の $h \times h$ 小行列式一つを対応させ、列ごとの小行列式を掛け合わせたものが基底になる。シューア行列 $S_\kappa(z)$ は、変数の取り替え $y \mapsto zy$ が、階数 $n'$ の側の基底を、階数 $n$ の側の基底でどう書くか、の係数の行列である。
+\subsubsection{登場するもの}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[x=6mm, y=6mm, font=\footnotesize]
-% example 1: one row of length 2
-\begin{scope}
-\foreach \c in {0,1} \draw[fill=red!12] (\c,0) rectangle (\c+1,-1);
-\node at (1,-2.0) {例 1：$\kappa(1) = 2$};
-\node at (1,-2.8) {行の長さ $\ell_0 = 2$};
-\end{scope}
-% example 2: one column of height 2
-\begin{scope}[xshift=48mm]
-\foreach \r in {0,1} \draw[fill=blue!10] (0,-\r) rectangle (1,-\r-1);
-\node at (0.5,-2.9) {例 2：$\kappa(2) = 1$};
-\node at (0.5,-3.7) {$\ell_0 = \ell_1 = 1$};
-\end{scope}
-% example 3: hook (2,1)
-\begin{scope}[xshift=92mm]
-\foreach \r in {0,1} \draw[fill=blue!10] (0,-\r) rectangle (1,-\r-1);
-\draw[fill=red!12] (1,0) rectangle (2,-1);
-\node at (1,-2.9) {例 3：$\kappa(1) = \kappa(2) = 1$};
-\node at (1,-3.7) {$\ell_0 = 2,\ \ell_1 = 1$};
-\end{scope}
-\end{tikzpicture}
-\caption{三つの小さいヤング図形。行の長さは、例 1 は階数 $2$、例 2・例 3 は階数 $3$ で読んだもの。}\label{fig:smallexamples}
-\end{figure}
-
-\textbf{例 1：行が一本（長さ $2$）。}$\kappa(1) = 2$、$n = 1$、$n' = 2$。
 \begin{itemize}[leftmargin=*]
-\item \textbf{表現}：高さ $1$ の列一本は、$y$ の第 $1$ 列の成分一つ。それを二本掛けるので、階数 $2$ の側は、$y_{11}, y_{21}$ の $2$ 次の単項式の空間 $\mathrm{Sym}^2(\mathbb{C}^2)$（基底は $y_{11}^2$、$y_{11}y_{21}$、$y_{21}^2$。$3$ 次元）。階数 $1$ の側は $y_{11}^2$ だけ（$1$ 次元）。
-\item \textbf{シューア行列}：$z = \binom{z_1}{z_2}$ で $y \mapsto zy$ とすると、$y_{a1} \mapsto z_a y_{11}$。だから
+\item \textbf{ヤング図形 $\kappa$ と、階数 $n$。}この二つを決めると、群 $\mathrm{GL}_n$ の表現（ワイル加群）が一つ決まる。ヤング図形は、階数とは独立に選ぶ。階数 $n$ で読むときに使うのは、$\kappa$ の全部ではなく、\textbf{高さが $n$ 未満の列だけ}である（高さ $n$ の列は行列式のべきになり、$n$ より高い列は無視する。定義~\ref{young:def:diagram} の後）。
+\item \textbf{変数の表 $y$。}表現の空間を作るための、補助の変数である。行が $n$ 本、列が $1, 2, 3, \dots$ と右に続く表 $y = (y_{a,i})$（$a = 1, \dots, n$、$i = 1, 2, \dots$）。実際に使うのは、左から、いちばん高い列の高さの本数までである。
+\item \textbf{行列 $z$。}テータ関数の変数で、$n' \times n$ 行列（$n \le n'$）。$y$ とは別物である。$z$ は、$y$ に左から掛けるものとして登場する。$n' = n$ で $z$ が可逆なら、$z$ は $\mathrm{GL}_n$ の元で、下のシューア行列は表現の行列になる。一般の $z$ は、その長方形版で、階数 $n$ の表現と階数 $n'$ の表現の\textbf{間}の写像を与える。
+\end{itemize}
+
+\subsubsection{ワイル加群の作り方：詰め方と、小行列式の積}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{詰め方。}ヤング図形（高さ $n$ 未満の列）の箱に、$1$ から $n$ までの番号を書き込む。番号は、表 $y$ の\textbf{行}の番号である。
+\item \textbf{詰め方から、多項式を作る。}高さ $h$ の列一本につき、その列に書いた $h$ 個の番号 $a_1, \dots, a_h$ を行として取り、$y$ の\textbf{左から $h$ 列}と合わせて、$h \times h$ の小行列式
+\[
+  \det\bigl(y_{a_s, i}\bigr)_{1 \le s, i \le h}
+\]
+を作る（\lean{minor}）。ヤング図形のすべての列について、これを掛け合わせる（\lean{tableauPoly}）。
+\item \textbf{「左から $h$ 列」は、どの列でも同じ。}高さ $1$ の列が何本あっても、どれも $y$ の第 $1$ 列を使う。高さ $2$ の列は、どれも $y$ の第 $1$・$2$ 列を使う。違うのは、どの行を取るか（箱に書いた番号）だけである。
+\item \textbf{表現の空間。}こうして作った多項式が張る空間を $\nabla_\kappa$ と書く。$\mathrm{GL}_n$ は、$y$ に左から掛けること（$y$ の行の一次結合を取ること）で、この空間に働く。
+\item \textbf{基底になる詰め方。}次の二つを満たす詰め方（\textbf{標準的な詰め方}）の多項式が、$\nabla_\kappa$ の基底になる（既知の結果）。
+  \begin{itemize}[nosep]
+  \item 縦（一本の列の中）は、上から下へ、真に増える。同じ番号を二度書くと、小行列式の二つの行が同じになって $0$ である。順番を入れ替えると、符号が変わるだけである。
+  \item 横（一本の行の中）は、左から右へ、減らない。同じ番号は、重複してよい。
+  \end{itemize}
+ルールを満たさない詰め方の多項式は、満たすものの一次結合で書ける（例 3）。
+\end{enumerate}
+Lean は、「縦は真に増え、横は減らない」という条件を、そのままの形では書いていない。「小行列式の積の空間の基底になり、指標の公式を満たす詰め方の集合」（\lean{IsTableauBasis}）を一組\textbf{選んで}、基底にしている（\lean{nablaBasis}。存在は示してあり、どの集合かは式で与えていない）。その添字の集合が \lean{WeylIndex} である。ワイル加群 $V_\kappa$ は、Lean では、この空間の双対を、双対基底の座標で書いたものである（\src{Basic.lean} の冒頭の注釈）。
+
+\subsubsection{三つの例}
+
+\textbf{例 1：高さ $1$ の列が二本}（$\kappa(1) = 2$。行が一本、長さ $2$）。階数 $2$。
+\begin{center}
+\begin{tikzpicture}[x=6mm, y=6mm, font=\footnotesize]
+\begin{scope}\draw (0,0) rectangle ++(1,-1); \node at (0.5,-0.5) {$1$};\draw (1,0) rectangle ++(1,-1); \node at (1.5,-0.5) {$1$};\node at (1,-1.7) {$y_{11}^2$};\end{scope}
+\begin{scope}[xshift=30mm]\draw (0,0) rectangle ++(1,-1); \node at (0.5,-0.5) {$1$};\draw (1,0) rectangle ++(1,-1); \node at (1.5,-0.5) {$2$};\node at (1,-1.7) {$y_{11}y_{21}$};\end{scope}
+\begin{scope}[xshift=60mm]\draw (0,0) rectangle ++(1,-1); \node at (0.5,-0.5) {$2$};\draw (1,0) rectangle ++(1,-1); \node at (1.5,-0.5) {$2$};\node at (1,-1.7) {$y_{21}^2$};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}[leftmargin=*]
+\item 高さ $1$ の列一本は、$1 \times 1$ の小行列式、つまり $y$ の第 $1$ 列の成分一つ。番号 $a$ を書いた箱は $y_{a1}$。二本を掛けるので、詰め方 $(a, b)$ の多項式は $y_{a1}y_{b1}$。
+\item 標準的な詰め方は $(1,1)$、$(1,2)$、$(2,2)$ の三通り（$(2,1)$ は、$(1,2)$ と同じ多項式）。空間は、$y_{11}$、$y_{21}$ の $2$ 次式の空間 $\mathrm{Sym}^2(\mathbb{C}^2)$ で、$3$ 次元である。$y$ の第 $2$ 列以降は使わない。
+\end{itemize}
+
+\textbf{例 2：高さ $2$ の列が一本}（$\kappa(2) = 1$）。階数 $3$。
+\begin{center}
+\begin{tikzpicture}[x=6mm, y=6mm, font=\footnotesize]
+\begin{scope}\draw (0,0) rectangle ++(1,-1); \node at (0.5,-0.5) {$1$};\draw (0,-1) rectangle ++(1,-1); \node at (0.5,-1.5) {$2$};\node at (0.5,-2.7) {$m_{12}(y)$};\end{scope}
+\begin{scope}[xshift=30mm]\draw (0,0) rectangle ++(1,-1); \node at (0.5,-0.5) {$1$};\draw (0,-1) rectangle ++(1,-1); \node at (0.5,-1.5) {$3$};\node at (0.5,-2.7) {$m_{13}(y)$};\end{scope}
+\begin{scope}[xshift=60mm]\draw (0,0) rectangle ++(1,-1); \node at (0.5,-0.5) {$2$};\draw (0,-1) rectangle ++(1,-1); \node at (0.5,-1.5) {$3$};\node at (0.5,-2.7) {$m_{23}(y)$};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}[leftmargin=*]
+\item 縦に並んだ二つの箱に、番号 $a < b$ を書く。多項式は、$y$ の $a$ 行目・$b$ 行目と、第 $1$・$2$ 列の $2 \times 2$ 小行列式
+\[
+  m_{ab}(y) = y_{a1}y_{b2} - y_{a2}y_{b1} .
+\]
+\item 標準的な詰め方は三通りで、空間は $3$ 次元（$\Lambda^2\mathbb{C}^3$）である。
+\end{itemize}
+
+\textbf{例 3：鉤の形}（$\kappa(1) = 1$、$\kappa(2) = 1$。行の長さは $2$ と $1$）。階数 $3$。
+\begin{center}
+\begin{tikzpicture}[x=5.2mm, y=5.2mm, font=\footnotesize]
+\foreach \a/\b/\c/\x in {1/2/1/0, 1/2/2/1, 1/2/3/2, 1/3/1/3, 1/3/2/4, 1/3/3/5, 2/3/2/6, 2/3/3/7} {
+  \begin{scope}[xshift=\x*17mm]\draw (0,0) rectangle ++(1,-1); \node at (0.5,-0.5) {$\a$};\draw (1,0) rectangle ++(1,-1); \node at (1.5,-0.5) {$\c$};\draw (0,-1) rectangle ++(1,-1); \node at (0.5,-1.5) {$\b$};\end{scope}
+}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}[leftmargin=*]
+\item 高さ $2$ の列（左）に、上から $a$、$b$。高さ $1$ の列（右）に $c$ を書く。多項式は $m_{ab}(y)\cdot y_{c1}$。
+\item ルールは、縦が $a < b$、横が $a \le c$。標準的な詰め方は、上の図の $8$ 通りで、空間は $8$ 次元である：$(a, b) = (1, 2)$ と $(1, 3)$ には $c = 1, 2, 3$、$(a, b) = (2, 3)$ には $c = 2, 3$。
+\item ルールを満たさない $(a, b; c) = (2, 3; 1)$ の多項式は、満たすものの一次結合である：
+\[
+  y_{11}\,m_{23}(y) = y_{21}\,m_{13}(y) - y_{31}\,m_{12}(y) .
+\]
+（$y$ の第 $1$ 列、第 $1$ 列、第 $2$ 列を並べた $3 \times 3$ 行列式は $0$ である。それを、最初の列で展開した式。）ルールは、一次独立なものだけを残すための決まりである。
+\end{itemize}
+
+\subsubsection{$z$ を入れる：シューア行列}
+
+$z$ を $n' \times n$ 行列とする。階数 $n'$ の側の多項式は、行が $n'$ 本の表 $y'$ の多項式、階数 $n$ の側は、行が $n$ 本の表 $y$ の多項式である。$y' = zy$ と置くと（$n' \times n$ 行列を、$n$ 行の表に左から掛けると、$n'$ 行の表になる）、階数 $n'$ の側の多項式 $f(y')$ が、階数 $n$ の側の多項式 $f(zy)$ になる（\lean{rowSubst}）。
+\begin{enumerate}[leftmargin=*]
+\item 階数 $n'$ の側の基底の多項式 $b'_i$ に、$y' = zy$ を入れる。
+\item 結果は、階数 $n$ の側の基底 $b_j$ の一次結合になる。ただし、高さがちょうど $n$ の列があれば、その分は $\det(y \text{ の左から } n \text{ 列})$ のべきとして、外に出る（階数 $n$ の側では、高さ $n$ の列は行列式のべき）：
+\[
+  b'_i(zy) = \det(y)^{\kappa(n)}\sum_j S_\kappa(z)_{ij}\,b_j(y) .
+\]
+\item 係数を並べた行列 $S_\kappa(z)$ が、\textbf{シューア行列}である（\lean{schur}）。成分は、$z$ の成分の多項式になる。
+\end{enumerate}
+この作り方ができるための条件が、「高さが $n$ と $n'$ の間（$n < h < n'$）にある列が無い」（定義~\ref{def:liftweight} の \lean{FitsRanks}）である。三つの例は、どれも、これを満たす。
+
+\textbf{例 1：階数 $1 \to 2$。}$z = \binom{z_1}{z_2}$、階数 $1$ の側の $y$ は、行が一本の表。$y' = zy$ の第 $1$ 列は $\binom{z_1y_{11}}{z_2y_{11}}$ なので
+\[
+  y'^{\,2}_{11} \mapsto z_1^2\cdot y_{11}^2,\qquad
+  y'_{11}y'_{21} \mapsto z_1z_2\cdot y_{11}^2,\qquad
+  y'^{\,2}_{21} \mapsto z_2^2\cdot y_{11}^2 .
+\]
+階数 $1$ の側は、高さ $1$ の列が階数と同じなので、$\det(y)^2 = y_{11}^2$ が外に出て、残る基底は一つ（定数 $1$）。だから
 \[
   S_\kappa(z) = \begin{pmatrix} z_1^2 \\ z_1z_2 \\ z_2^2 \end{pmatrix} .
 \]
-成分は、$z$ の $2$ 次の単項式である。
-\item \textbf{微分}：核の成分は、テータ関数のテイラー級数 $F$ に、この多項式を微分作用素として当てたもの：
+\textbf{微分}：核の成分は、テータ関数のテイラー級数 $F$ に、この多項式を微分作用素として当てたもの：
 \[
   \frac{\partial^2 F}{\partial z_1^2}\Big|_0,\qquad \frac{\partial^2 F}{\partial z_1\partial z_2}\Big|_0,\qquad \frac{\partial^2 F}{\partial z_2^2}\Big|_0 .
 \]
 \textbf{行の長さ $2$ が、微分の階数 $2$} である。一般に、長さ $\ell$ の行一本なら $\mathrm{Sym}^\ell$ で、$\ell$ 階の微分が並ぶ。下界の組の持ち上げが、この形である。
-\end{itemize}
 
-\textbf{例 2：列が一本（高さ $2$）。}$\kappa(2) = 1$、$n = 2$、$n' = 3$。
-\begin{itemize}[leftmargin=*]
-\item \textbf{表現}：高さ $2$ の列一本は、$y$ の最初の $2$ 列の $2 \times 2$ 小行列式一つ。階数 $3$ の側は、行の選び方 $\{1,2\}$、$\{1,3\}$、$\{2,3\}$ の三つの小行列式の空間（$\Lambda^2\mathbb{C}^3$。$3$ 次元）。階数 $2$ の側は、行列式 $\det y$ だけ（$1$ 次元。高さが階数と同じ列は、行列式のべきになる）。
-\item \textbf{シューア行列}：$zy$ の小行列式は、コーシー＝ビネの公式で（$z$ の小行列式）$\times \det y$ になる。$m_{ab}(z) = z_{a1}z_{b2} - z_{a2}z_{b1}$ と書くと
+\textbf{例 2：階数 $2 \to 3$。}$z$ は $3 \times 2$ 行列。$y' = zy$ の小行列式は、コーシー＝ビネの公式で、（$z$ の小行列式）$\times$（$y$ の小行列式）になる：$m_{ab}(zy) = m_{ab}(z)\cdot\det y$。ここで $m_{ab}(z) = z_{a1}z_{b2} - z_{a2}z_{b1}$、$\det y$ は $y$（$2$ 行）の左から $2$ 列の行列式。高さ $2$ の列が階数と同じなので、$\det y$ が外に出て
 \[
   S_\kappa(z) = \begin{pmatrix} m_{12}(z) \\ m_{13}(z) \\ m_{23}(z) \end{pmatrix} .
 \]
-\item \textbf{微分}：核の成分は $\bigl(\partial_{a1}\partial_{b2} - \partial_{a2}\partial_{b1}\bigr)F\big|_0$。$z$ の第 $1$ 列の方向に $1$ 階、第 $2$ 列の方向に $1$ 階である。行の長さは $\ell_0 = 1$、$\ell_1 = 1$ で、\textbf{第 $i$ 行の長さが、$z$ の第 $i$ 列の方向の微分の階数}になっている。
-\end{itemize}
+\textbf{微分}：核の成分は $\bigl(\partial_{a1}\partial_{b2} - \partial_{a2}\partial_{b1}\bigr)F\big|_0$。$z$ の第 $1$ 列の方向に $1$ 階、第 $2$ 列の方向に $1$ 階である。階数 $3$ で読んだ行の長さは $\ell_0 = 1$、$\ell_1 = 1$ で、\textbf{第 $i$ 行の長さが、$z$ の第 $i$ 列の方向の微分の階数}になっている。
 
-\textbf{例 3：鉤の形。}$\kappa(1) = 1$、$\kappa(2) = 1$、$n = 2$、$n' = 3$。
-\begin{itemize}[leftmargin=*]
-\item \textbf{表現}：基底は「$y$ の第 $1$ 列の成分一つ $\times$ $2 \times 2$ 小行列式一つ」の形の多項式から取る。階数 $3$ の側は $8$ 次元（最高ウェイト $(2, 1, 0)$）、階数 $2$ の側は $2$ 次元（最高ウェイト $(2, 1)$。基底は $y_{11}\det y$、$y_{21}\det y$）。
-\item \textbf{シューア行列}：$8 \times 2$ 行列で、成分は「$z$ の成分一つ $\times$ $z$ の $2 \times 2$ 小行列式一つ」の一次結合。たとえば、階数 $3$ の側の $y_{a1}\cdot(\text{行 } \{b, c\} \text{ の小行列式})$ は、$zy$ を入れると
+\textbf{例 3：階数 $2 \to 3$。}階数 $2$ の側は、高さ $2$ の列が $\det y$ として外に出て、残るのは高さ $1$ の列一本。基底は $y_{11}$、$y_{21}$ の二つ（$2$ 次元）。階数 $3$ の側の $m_{ab}(y')\,y'_{c1}$ に $y' = zy$ を入れると
 \[
-  \bigl(z_{a1}y_{11} + z_{a2}y_{21}\bigr)\cdot m_{bc}(z)\det y
+  m_{ab}(zy)\,(zy)_{c1} = \det y\cdot m_{ab}(z)\bigl(z_{c1}y_{11} + z_{c2}y_{21}\bigr) .
 \]
-になるので、対応する行は $\bigl(z_{a1}m_{bc}(z),\ z_{a2}m_{bc}(z)\bigr)$ である。
-\item \textbf{次数}：どの成分も $3$ 次（箱の数 $3$）。$z$ の第 $1$ 列・第 $2$ 列についての次数は、第一の成分が $(2, 1)$、第二の成分が $(1, 2)$ である。大きいほうの $(2, 1)$ が、行の長さ $(\ell_0, \ell_1)$ である。
-\end{itemize}
+だから、$S_\kappa(z)$ は $8 \times 2$ 行列で、詰め方 $(a, b; c)$ の行は
+\[
+  \bigl(m_{ab}(z)\,z_{c1},\quad m_{ab}(z)\,z_{c2}\bigr)
+\]
+である。どの成分も $3$ 次（箱の数 $3$）。$z$ の第 $1$ 列・第 $2$ 列についての次数は、第一の成分が $(2, 1)$、第二の成分が $(1, 2)$ である。大きいほうの $(2, 1)$ が、行の長さ $(\ell_0, \ell_1)$ である。
 
-\textbf{「行ごとに次数を持つ」とは。}例 3 のように、行が二本以上あると、成分ごとの次数は一通りではない。正確には、次のことである。
+\subsubsection{「行ごとに次数を持つ」とは}
+
+例 3 のように、行が二本以上あると、成分ごとの次数は一通りではない。正確には、次のことである。
 \begin{itemize}[leftmargin=*]
-\item $z$ の列を $t = (t_0, \dots, t_{n-1})$ 倍すると（$z \mapsto z\,\mathrm{diag}(t)$）、$S_\kappa(z)$ は、右から、階数 $n$ の側の表現での $\mathrm{diag}(t)$ の作用を受ける：$S_\kappa(z\,\mathrm{diag}(t)) = S_\kappa(z)\,\rho(\mathrm{diag}(t))$（定数倍の $\det$ のべきを除いて。\lean{schur_mul_right}）。$\rho(\mathrm{diag}(t))$ は対角で、固有値は $\prod_i t_i^{\,\lambda_i}$（$\lambda$ はその表現のウェイト）。例 3 では $t_0^2t_1$ と $t_0t_1^2$。
-\item $t_0 \ge t_1 \ge \cdots \ge 0$ のとき、固有値のうち最大のものは、最高ウェイトの $\prod_i t_i^{\,\ell_i}$ である。
+\item $z$ の列を $t = (t_0, \dots, t_{n-1})$ 倍すると（$z \mapsto z\,\mathrm{diag}(t)$）、$S_\kappa(z)$ は、右から、階数 $n$ の側の表現での $\mathrm{diag}(t)$ の作用を受ける：$S_\kappa(z\,\mathrm{diag}(t)) = \det(\mathrm{diag}(t))^{\kappa(n)}\cdot S_\kappa(z)\,S_\kappa(\mathrm{diag}(t))$（\lean{schur_mul_right}。主張を読んだ）。$S_\kappa(\mathrm{diag}(t))$ は対角で、対角成分は $t$ のべきである。例 3 では、$\det$ のべきと合わせて $t_0^2t_1$ と $t_0t_1^2$。
+\item $t_0 \ge t_1 \ge \cdots \ge 0$ のとき、そのうち最大のものは、最高ウェイトの $\prod_i t_i^{\,\ell_i}$ である。
 \item 一般の $z$ は、特異値分解で $z = u\,\mathrm{diag}(\sqrt{\eta_0}, \sqrt{\eta_1}, \dots)\,v$（$u$、$v$ はユニタリ、$\eta_i$ は $z^*z$ の固有値）と書ける。ユニタリ行列のシューア行列はノルムを保つので、$S_\kappa(z)$ のノルムは、対角の部分で決まり、
 \[
   \mathrm{weylNormSq}\bigl(S_\kappa(z)\,\xi\bigr) \;\le\; \prod_i\eta_i^{\;\ell_i}\cdot\mathrm{weylNormSq}(\xi)
 \]
-となる。これが、定理~\ref{thm:rowjet} の (c) である（この三項目は、(c) の主張と、証明の冒頭（$\eta$ の取り方）からの、書き手の読み。証明の本文は追っていない）。
+となる。これが、定理~\ref{thm:rowjet} の (c) である（後の二項目は、(c) の主張と、証明の冒頭（$\eta$ の取り方）からの、書き手の読み。証明の本文は追っていない）。
 \end{itemize}
 つまり、「第 $i$ 行の長さ $\ell_i$ が、第 $i$ 方向の次数」とは、$S_\kappa(z)$ の大きさが、$z$ の $i$ 番目に大きい特異値の $\ell_i$ 乗の積で抑えられる、ということである。行が一本（例 1）なら、文字どおり、どの成分も $\ell$ 次である。
 
