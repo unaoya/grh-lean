@@ -117,73 +117,9 @@
   \item 二段目：残るのは、上の列にだけある、長い行（長さ $a$）の分である。長い行でも、無限素点の側の大きさ $s_\infty(a)$ と、素数の和の期待値は、ほぼ等しい。無限素点の側の定数（CM 楕円曲線の周期 $\Omega$）と、素数の和の主要部の定数が、同じ $L'/L(1, \chi_K)$ で書けるからである（チョウラ--セルバーグの公式。\ref{sec:sinfjet}）。それを引いた残りが、実際の素数の分布と、期待値のずれ、つまり $\mathrm{rem}$ である。
   \end{itemize}
   無限素点の側を別に計算して引く、というより、無限素点の側の大きさと、有限素点の側の割り切れ方の期待値が、もともと釣り合うようにできていて、釣り合わない分だけが残る。
-\item \textbf{得られるのは、誤差項を上から抑える不等式である。}これを、パラメータを動かしてたくさん作り、$L$ 関数の零点についての主張に直す（\ref{sec:afterstar}）。
+\item \textbf{得られるのは、誤差項を上から抑える不等式である。}これを、パラメータを動かしてたくさん作り、$L$ 関数の零点についての主張に直す（別の文書「主不等式からリーマン予想まで」）。
 \end{itemize}
 この節は、この文書の 1 章（とくに \ref{sec:whycancel}）に書いた理解をまとめたもので、新しい主張は無い。二段目の「釣り合い」の説明は、Lean の補題の主張（無限素点の側の定数と、素数の和の主要部の差が有界であること）と注釈からの読みである。長い行だけが残る理由（下界の側には、長い行が無い）は、\ref{sec:nolongrow} に書いた。
-
-\subsection{階乗はどこに出るか}\label{sec:factorial}
-
-証明の主な量 $s_\infty(j) = \log j! + j\log(M/\Omega)$ には、階乗 $j!$ が入っている。階乗は、一つの源から出て、四つの評価のそれぞれに、別の顔で現れる。この小節は、その地図である（Lean の定義と主張を読んで書いた。証明の中の計算は追っていない所が多い）。
-
-\textbf{源：微分の対。}多項式 $P$ と、冪級数（または多項式）$F$ について、$\langle P, F\rangle = (P(\partial)F)(0)$ と置く（Lib の \lean{fockPairing}、冪級数に対しては \lean{jet}）。単項式では
-\[
-  \langle X^\alpha, F\rangle \;=\; \alpha!\cdot\mathrm{coeff}_\alpha(F)
-\]
-である（\lean{fockPairing_monomial}。$\mathrm{coeff}_\alpha(F)$ は $F$ の $X^\alpha$ の係数）。階乗は、$j$ 回微分すると $x^j$ が $j!$ になる、という所から出る。これが、次の三つの言葉を結ぶ。
-\begin{itemize}[leftmargin=*]
-\item \textbf{微分（jet）。}jet は、テイラー係数に階乗を掛けたもの、つまり、上の対である。
-\item \textbf{ヤング図形（重さ）。}重さ $\kappa$ のフック数は、最高ウェイトの多項式 $f$（主小行列式の冪の積）の、自分自身との対 $\langle f, f\rangle$ と定義されている（\lean{hookNumber}）。行が一本で長さ $\ell_\tau$ なら、$f = \prod_\tau x_\tau^{\ell_\tau}$ で、フック数は $\prod_\tau\ell_\tau!$（\lean{hookNumber_one_row}）。行の長さ $\ell_\tau$ が、微分の階数である。
-\item \textbf{テータ持ち上げ。}持ち上げの核の、無限素点の成分は、フォック模型の多項式で、形式の値は、テータ関数の jet の有限和である。重さ（ヤング図形）は、どの多項式で微分するかを決める。
-\end{itemize}
-
-\textbf{四つの評価での現れ方。}
-\begin{center}\small
-\begin{tabular}{@{}llp{0.56\linewidth}@{}}
-\toprule
-評価 & 階乗の顔 & 出どころ \\
-\midrule
-① 大きさ $\le$ & $\log j!$ の上界 & 指数関数の級数：$x^j/j! \le e^{x}$。jet（係数 $\times\ j!$）の大きさを、関数の大きさで抑えると、$j!$ が残る（\src{New/UpperBound/Kernels/JetConjugatesAndBounds.lean} の主張に $\log(\ell!)$ がある） \\
-② 大きさ $=$ & $\log j!$ の等式 & Rallis の内積公式のフック数 $\mathrm{hook}(\ell) = \prod_\tau\ell_\tau!$（定理~\ref{thm:pairrallis}） \\
-③ 付値 $\ge$ & $v_p(j!)$ の下界 & ルジャンドルの公式：整な級数の $j$ 階の jet は、$j!$ の分だけ $p$ で割り切れる。付値は $j/(p-1)$ ほど（\lean{norm_jet_le_of_isHomogeneous}） \\
-④ 付値 $\le$ & $v_p(j!)$ の上界 & ③ が鋭いこと（それ以上は割り切れない） \\
-\bottomrule
-\end{tabular}
-\end{center}
-つまり、無限素点の側（①②）は、階乗の\textbf{大きさ} $\log j!$ を、有限素点の側（③④）は、階乗の\textbf{素因数分解} $v_p(j!)$ を見ている。
-
-\interp 一つの整数 $j!$ について、大きさと素因数分解は、$\log j! = \sum_p v_p(j!)\log p = \sum_{\nu}\Lambda(\nu)\lfloor j/\nu\rfloor$ で結ばれている（チェビシェフの恒等式）。主な量 $\mathrm{main}$ が $s_\infty - s_{\mathrm{fin}}$ の形で、素数の和 $s_{\mathrm{fin}}(y, \tau) = \sum_\nu\Lambda_K(\nu)(y/\nu - w(-\nu\tau))_+$ が $\sum_\nu\Lambda(\nu)\,y/\nu$ の形をしているのは、この恒等式の両辺を、別々の道（無限素点での大きさ、有限素点での整除性）で測って、比べているからである。違いは二つ：$\Lambda$ が $\Lambda_K = \Lambda\cdot(1 - \chi_K)$ に変わること（$K$ で分解する素数は数えない）と、切り捨て $\lfloor\cdot\rfloor$ が、行の長さによる打ち切り $(\cdot - w)_+$ に変わること。素数の分布についての情報は、この差から出る（\ref{sec:sfinjet}、\ref{sec:rem}）。
-
-\begin{remark}[局所の評価と、大域の考え]\label{rem:localglobal}
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この注意は、全体が解釈である。}これまでに読んだ主張と注釈からの読みで、Lean の注釈にこう書いてあるわけではなく、証明で確かめたものでもない。とくに、「保型性は、積公式の、群での言い換えにあたる」は、書き手（Claude）の見方である。}}
-
-\medskip
-\interp 四つの評価 ①〜④ は、それぞれ、一つの素点での評価である。足し合わせるだけでは、不等式は出ない。不等式が出るには、「いろいろな素点で測っているのは、同じ一つのものだ」という事実が要る。これが、大域の中身で、入る所は四つある。
-\begin{enumerate}[leftmargin=*]
-\item \textbf{積公式}（「$0$ でない整数は、$1$ 以上」）。一つの代数的数について、すべての素点での大きさが結ばれている。下界（定理 C）の「整な保型形式の族は、短すぎることができない」がこれで、不等式の向きは、ここで決まる。局所の評価は、この一本の不等式に入れる材料である。
-\item \textbf{値が代数的数であること。}積公式を使うには、測るものが数体の元でなければならない。持ち上げた形式の値は、テータ関数の jet で、周期で割ると代数的数になる。無限素点の側で「ガロア共役の大きさ」を測るには、共役が何になるかが要り、これは CM の主定理と、ガロア共役の定理（定理~\ref{thm:e2conj}）が与える。
-\item \textbf{テータ持ち上げ。}局所のものと、大域のものが、ここで合わさる。
-  \begin{itemize}[nosep]
-  \item 局所：ヴェイユ表現、核の関数、フォック模型の多項式、jet。素点ごとのテンソル積でできている。階乗（フック数、ルジャンドルの公式）が出るのは、ここである（\ref{sec:factorial}）。
-  \item 大域：テータ関数そのもの。有理点の上の和 $\theta(\phi) = \sum_{x \in V(F)} \phi(x)$ で、これが有理点の群で不変であること（保型性）は、ポアソンの和公式から出る。
-  \end{itemize}
-  テータ持ち上げは、局所のシュワルツ関数の積を、大域の一つの保型形式にする装置である。だから、持ち上げた形式の値は、局所の量（jet）で書けて、しかも、一つの大域の対象の成分になる。保型形式が有理点の群で不変であることは、積公式（数が $F$ の元であること）の、群での言い換えにあたる。持ち上げについての恒等式（シーソー、交換の恒等式、Rallis の内積公式）は、どれも大域の恒等式で、体積やノルムという大域の量を、局所の因子の積（フック数、$q_w - 1$、オイラー積としての $L$ 値）にほどく。
-\item \textbf{素数についての和。}③④ の付値を、すべての素数について足すと、素数の和 $s_{\mathrm{fin}}$ になる。足すこと自体が、積公式の「すべての素点」の部分である。$L$ 関数は、解析的には使われない。使われるのは $s = 1$ の所だけで、周期 $\Omega$ と $L'/L(1, \chi_K)$ を結ぶチョウラ--セルバーグの公式（二段目の打ち消し）である。
-\end{enumerate}
-\begin{center}\small
-\begin{tabular}{@{}ll@{}}
-\toprule
-何をするか & 局所か、大域か \\
-\midrule
-jet の大きさ、付値を評価する（①〜④） & 局所（階乗は、ここ） \\
-jet が、一つの保型形式の値になる & 大域（テータ関数、保型性） \\
-値が代数的数で、共役が分かる & 大域（CM の理論） \\
-体積やノルムを、局所の因子の積に直す & 大域の恒等式（シーソー、交換、内積公式） \\
-すべての素点を合わせて、不等式にする & 大域（積公式） \\
-\bottomrule
-\end{tabular}
-\end{center}
-一言で言えば、\textbf{評価は局所、評価されるものが一つであることと、合わせ方が大域}である。テータ持ち上げは、「一つであること」を作る道具で、保型形式は、その結果としての対象である。下界で誤差を抑える仕組み（良いひねり：合同、ガロア表現、セルマー群）も大域の数論だが、主項ではなく、誤差の話である。
-\end{remark}
 
 \subsection{設定：パラメータと、許容されるデータ}\label{sec:setting}
 
@@ -284,7 +220,7 @@ $C_{\mathrm{vac}}$ は整な真空の共役の上界の定数（\lean{vacuumBoun
 
 \subsection{主不等式：主要な量 main、rem と、主張}\label{sec:quantities}\label{sec:claim}
 
-\textbf{この節のゴール}は、この文書の目標である主不等式（定理~\ref{thm:star1}）を述べることである：許容されるデータ $D$ について $m\cdot\mathrm{rem} \le fa(\log b)^5$。そのために、左辺の誤差項 rem と、証明の中で打ち消し合う主項 main を定義する。rem を、算術級数の中の素数の和の誤差 $R_q$ で書き直す式は、主不等式を述べるのには要らないので、\ref{sec:afterstar} に置く。
+\textbf{この節のゴール}は、この文書の目標である主不等式（定理~\ref{thm:star1}）を述べることである：許容されるデータ $D$ について $m\cdot\mathrm{rem} \le fa(\log b)^5$。そのために、左辺の誤差項 rem と、証明の中で打ち消し合う主項 main を定義する。rem を、算術級数の中の素数の和の誤差 $R_q$ で書き直す式は、主不等式を述べるのには要らないので、rem の出どころの節（\ref{sec:afterstar}）に置く。
 
 \begin{definition}[主項 main と誤差項 rem]\label{def:mainrem}
 \leanhead{\lean{mainAmount}、\lean{totalRemainder}}{New/UpperBound/Size/PrimeSums.lean:66、New/UpperBound/Size/PrimeSums.lean:72}
@@ -361,7 +297,7 @@ $s_\infty$ を「jet の大きさ」と呼ぶ理由、$\Omega$ の出どころ�
 \item \textbf{左辺も右辺も、データ $D$ に依存する数である。}$m_D$、$f_D$、$a_D$、$b_D$ は $D$ の成分で、$\mathrm{rem}(D)$ は $D$ から決まる実数である。以下、$D$ を一つ固定して話をするときは、$D$ への依存を省いて $m$、$f$、$a$、$b$、$\mathrm{rem}$、$\mathrm{main}$ と書く。
 \item \textbf{主項 main は、主張には現れない。}main は、上界と下界の両方に同じ形で現れ、比べるときに消える量である。
 \item \textbf{証明}は \ref{sec:fourtostar} にある（四つの定理と、その組み立て）。Lean での場所は New（\src{New/Reduction/MainInequality.lean}）。文献も、そこに書く。
-\item \textbf{この不等式が何を言っているか}（rem を、素数の和の誤差 $R_q$ で書く式。そこから一般リーマン予想へ）は、\ref{sec:afterstar} にまとめる。
+\item \textbf{この不等式が何を言っているか}：rem を、素数の和の誤差 $R_q$ で書く式は \ref{sec:afterstar} にある。そこから一般リーマン予想への議論は、別の文書「主不等式からリーマン予想まで」にあり、この文書では扱わない。
 \end{itemize}
 
 \subsection{四つの定理を述べるための言葉}\label{sec:ubprep}
@@ -736,7 +672,7 @@ main は等式で消えるのではなく、手順 3 の上界と手順 5 の下
 \begin{itemize}[leftmargin=*]
 \item \textbf{式の上では}、両側に同じ量 main が現れるように、上界と下界の主張がそろえてある。だから引き算は正確にできる。
 \item \textbf{中身としては}、上界は「短い行の寄与は高々 main」、下界は「少なくとも main」と、別々の不等式で示している。二つが食い違う分は、すべて誤差の項（loss と ipd）に入れてある。
-\item \textbf{結論が意味を持つのは}、この誤差が rem の大きさに比べて小さいから。誤差は $fa(\log b)^5$ 程度で、これを $m$ で割ったものが rem の評価になる（\ref{sec:afterstar}）。
+\item \textbf{結論が意味を持つのは}、この誤差が rem の大きさに比べて小さいから。誤差は $fa(\log b)^5$ 程度で、これを $m$ で割ったものが rem の評価になる。
 \end{itemize}
 \end{remark}
 
@@ -759,53 +695,6 @@ main は等式で消えるのではなく、手順 3 の上界と手順 5 の下
 \end{itemize}
 
 \textbf{文献}（Lean の注釈による。\src{New/Reduction/MainInequality.lean}）：素数の和を、大きさと整除性の比較で抑える先行の議論として、Pritsker（2005、ゲルフォント--シュニレルマンの方法）、Granville--Stark（2000）、Bombieri（1973、Sém.\ Bourbaki 430）、van Frankenhuijsen（2008）が挙げられている。
-
-\subsection{主不等式の後：誤差項の評価と、リーマン予想へ}\label{sec:afterstar}
-
-主不等式（定理~\ref{thm:star1}）が、素数の和について何を言っているかを書く。ここから先の議論は、別の文書「主不等式からリーマン予想まで」にあり、この文書では扱わない。
-
-先に、素数の和の誤差を定義する。これはデータ $D$ によらない、$d$ と法 $q$ だけで決まる量である。
-
-\begin{definition}[算術級数の中の素数の和の、重みと誤差]\label{def:primerem}
-\leanhead{\lean{lambdaKResidueClass}、\lean{logDerivMean}、\lean{primeRemainder}}{New/Reduction/Zeros/PrimeError.lean:47、New/Reduction/Zeros/PrimeError.lean:56、New/Reduction/Zeros/PrimeError.lean:64}
-$d$ を素数、$\chi_K = (\cdot/d)$、$q \ge 1$ を整数とする。
-\begin{enumerate}[label=(\arabic*)]
-\item \textbf{重み} $\lambda_q : \mathbb{N} \to \mathbb{R}$：$n \equiv 1 \pmod q$ なら $\lambda_q(n) = \Lambda(n)\bigl(1 - \chi_K(n)\bigr)$、ほかで $0$。$\lambda_1 = \Lambda_K$ と書く。
-\item \textbf{対数微分の平均} $G_q : \mathbb{C} \to \mathbb{C}$：
-\[
-  G_q(s) = \frac{1}{\varphi(q)}\Bigl(\sum_{\psi}\Bigl(\frac{\widetilde L'}{\widetilde L}(s, \psi\chi_K) - \frac{\widetilde L'}{\widetilde L}(s, \psi)\Bigr) - 1\Bigr) .
-\]
-和は法 $q$ のディリクレ指標 $\psi$ にわたり、$\widetilde L(s, \psi)$ は、$\psi$ が主指標なら $(s-1)L(s, \psi)$、ほかで $L(s, \psi)$（\lean{entireL}）。$d$ が奇数で $q$ と素なら、$\mathrm{Re}\,s > 1$ で $G_q(s) = \sum_n\lambda_q(n)n^{-s} - s/(\varphi(q)(s-1))$ である（\lean{LSeries_lambdaKResidueClass_eq_add_logDerivMean}）。
-\item \textbf{誤差} $R_q : \mathbb{R} \to \mathbb{R}$：$c_q = \mathrm{Re}\,G_q(1)$ と置いて
-\[
-  R_q(z) = \sum_{1 \le n \le z}\lambda_q(n)\Bigl(\frac1n - \frac1z\Bigr) - \frac{\log z}{\varphi(q)} - c_q .
-\]
-\end{enumerate}
-\end{definition}
-$R_q(z)$ は、法 $q$ で $1$ の類の、$K$ で分解しない素数べきについての重みつきの和の、主要部 $\log z/\varphi(q) + c_q$ からのずれである。$d$ が奇数で $q$ と素なら、$z \to \infty$ で $R_q(z) \to 0$（\lean{tendsto_primeRemainder}。主張を読んだ）。文献（Lean の注釈による）：指標の直交性と部分和による計算で、Davenport, \emph{Multiplicative Number Theory} を引く。Lean での場所は New で、定義の場所は \src{New/Reduction/Zeros/PrimeError.lean}、極限の定理の場所は \src{New/Reduction/Zeros/PrimeNumberTheorem.lean} である。
-
-\textbf{rem は、算術級数の中の素数の和の誤差である。}$\mathrm{rem}(D)$ は、算術級数の中の、ある種の素数（虚二次体 $K$ で分解しないもの）の和の\textbf{誤差項}を組み合わせた量である。
-\begin{proposition}[誤差項を、素数の和の誤差で書く]\label{prop:remformula}
-\leanhead{\lean{totalRemainder_eq}}{New/UpperBound/Size/PrimeSums.lean:179}
-許容されるデータ $D$ について
-\[
-  \mathrm{rem}(D) = a\Bigl(\#\Phi_b\cdot\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a\cdot R_1(x_1)\Bigr) .
-\]
-$R_q$ は定義~\ref{def:primerem} の誤差である。
-\end{proposition}
-\begin{itemize}[leftmargin=*]
-\item \textbf{証明}は、$\mathrm{rem}$ の定義の和を、相手の素点が b-place かどうかで分けて並べ替えるだけである（証明の本文を読んだ。\ref{sec:rem} の「どの素数が数えられるか」）。
-\item \textbf{$D$ への依存。}$R_q$ は $D$ によらない一変数の関数なので、$\mathrm{rem}(D)$ が $D$ に依存するのは、尺度 $x$、$x_1$、$b$（$a = xb$）と、a-place・b-place の個数を通してだけである。
-\item \textbf{$x$ ごとの不等式になる。}主不等式は、すべての許容されるデータについての主張なので、尺度 $x$ を動かすと、関数 $R_{q_0}(x)$ についての、$x$ ごとの不等式になる。$m$ を大きく取れるほど、誤差項についての強い評価になる。
-\end{itemize}
-
-\textbf{$m$ の選び方と、節約}（\interp）。主不等式は、どの許容されるデータ $D$ でも成り立つ。だから、$m$ は条件の許す範囲で自由に選べる。データの条件では $m$ は $\sqrt x$ 程度まで取れるので、$m \approx \sqrt x$ と選ぶ。すると、主不等式の右辺の誤差 $fa(\log b)^5$ を $m$ で割ることになり、これが節約 $x^{-1/2}$ になる。誤差項について言っている中身は、およそ
-\[
-  R_{q_0}(x) \;\lesssim\; \frac{(\log b)^6}{m} + \varepsilon_{x_1}
-\]
-である。$\varepsilon_{x_1}$ は、遠い点 $x_1$ から来る項をまとめて書いたもので、ここでは式を与えない。
-
-\textbf{リーマン予想へ。}ここから GRH へは、データの選び方と、誤差項 $R_q$ の評価から零点の位置を出す議論で進む。別の文書「主不等式からリーマン予想まで」にまとめてある。命題~\ref{prop:remformula} は、そこで使う。パラメータの大きさの関係のうち、どれがどの不等式に要るかは、まだ整理していない（\ref{ch:estimates} 章の論点）。
 
 \subsection{四つの定理の証明の形：道具と、なぜ main が消えて rem が残るか}\label{sec:tools}
 
@@ -1645,6 +1534,70 @@ $t$ は、$\ell$ と点 $y$ から式で決まる、素数によらない一つ�
 \item 「長さ $y$ の行の jet の付値は、ちょうど $s_p(y, \tau)$」という、行一本・素点一つについての等式は、Lean には無く、証明も使っていない。$s_{\mathrm{fin}}(y, \tau)$ を「長さ $y$ の行の jet の整除性」と呼ぶのは、主張 3 の右辺が行ごとの和の形をしていることと、主張 4 が短い行でその和を達成することからの、\textbf{呼び名}である。
 \end{itemize}
 
+\subsection{階乗はどこに出るか}\label{sec:factorial}
+
+証明の主な量 $s_\infty(j) = \log j! + j\log(M/\Omega)$ には、階乗 $j!$ が入っている。階乗は、一つの源から出て、四つの評価のそれぞれに、別の顔で現れる。この小節は、その地図である（Lean の定義と主張を読んで書いた。証明の中の計算は追っていない所が多い）。
+
+\textbf{源：微分の対。}多項式 $P$ と、冪級数（または多項式）$F$ について、$\langle P, F\rangle = (P(\partial)F)(0)$ と置く（Lib の \lean{fockPairing}、冪級数に対しては \lean{jet}）。単項式では
+\[
+  \langle X^\alpha, F\rangle \;=\; \alpha!\cdot\mathrm{coeff}_\alpha(F)
+\]
+である（\lean{fockPairing_monomial}。$\mathrm{coeff}_\alpha(F)$ は $F$ の $X^\alpha$ の係数）。階乗は、$j$ 回微分すると $x^j$ が $j!$ になる、という所から出る。これが、次の三つの言葉を結ぶ。
+\begin{itemize}[leftmargin=*]
+\item \textbf{微分（jet）。}jet は、テイラー係数に階乗を掛けたもの、つまり、上の対である。
+\item \textbf{ヤング図形（重さ）。}重さ $\kappa$ のフック数は、最高ウェイトの多項式 $f$（主小行列式の冪の積）の、自分自身との対 $\langle f, f\rangle$ と定義されている（\lean{hookNumber}）。行が一本で長さ $\ell_\tau$ なら、$f = \prod_\tau x_\tau^{\ell_\tau}$ で、フック数は $\prod_\tau\ell_\tau!$（\lean{hookNumber_one_row}）。行の長さ $\ell_\tau$ が、微分の階数である。
+\item \textbf{テータ持ち上げ。}持ち上げの核の、無限素点の成分は、フォック模型の多項式で、形式の値は、テータ関数の jet の有限和である。重さ（ヤング図形）は、どの多項式で微分するかを決める。
+\end{itemize}
+
+\textbf{四つの評価での現れ方。}
+\begin{center}\small
+\begin{tabular}{@{}llp{0.56\linewidth}@{}}
+\toprule
+評価 & 階乗の顔 & 出どころ \\
+\midrule
+① 大きさ $\le$ & $\log j!$ の上界 & 指数関数の級数：$x^j/j! \le e^{x}$。jet（係数 $\times\ j!$）の大きさを、関数の大きさで抑えると、$j!$ が残る（\src{New/UpperBound/Kernels/JetConjugatesAndBounds.lean} の主張に $\log(\ell!)$ がある） \\
+② 大きさ $=$ & $\log j!$ の等式 & Rallis の内積公式のフック数 $\mathrm{hook}(\ell) = \prod_\tau\ell_\tau!$（定理~\ref{thm:pairrallis}） \\
+③ 付値 $\ge$ & $v_p(j!)$ の下界 & ルジャンドルの公式：整な級数の $j$ 階の jet は、$j!$ の分だけ $p$ で割り切れる。付値は $j/(p-1)$ ほど（\lean{norm_jet_le_of_isHomogeneous}） \\
+④ 付値 $\le$ & $v_p(j!)$ の上界 & ③ が鋭いこと（それ以上は割り切れない） \\
+\bottomrule
+\end{tabular}
+\end{center}
+つまり、無限素点の側（①②）は、階乗の\textbf{大きさ} $\log j!$ を、有限素点の側（③④）は、階乗の\textbf{素因数分解} $v_p(j!)$ を見ている。
+
+\interp 一つの整数 $j!$ について、大きさと素因数分解は、$\log j! = \sum_p v_p(j!)\log p = \sum_{\nu}\Lambda(\nu)\lfloor j/\nu\rfloor$ で結ばれている（チェビシェフの恒等式）。主な量 $\mathrm{main}$ が $s_\infty - s_{\mathrm{fin}}$ の形で、素数の和 $s_{\mathrm{fin}}(y, \tau) = \sum_\nu\Lambda_K(\nu)(y/\nu - w(-\nu\tau))_+$ が $\sum_\nu\Lambda(\nu)\,y/\nu$ の形をしているのは、この恒等式の両辺を、別々の道（無限素点での大きさ、有限素点での整除性）で測って、比べているからである。違いは二つ：$\Lambda$ が $\Lambda_K = \Lambda\cdot(1 - \chi_K)$ に変わること（$K$ で分解する素数は数えない）と、切り捨て $\lfloor\cdot\rfloor$ が、行の長さによる打ち切り $(\cdot - w)_+$ に変わること。素数の分布についての情報は、この差から出る（\ref{sec:sfinjet}、\ref{sec:rem}）。
+
+\begin{remark}[局所の評価と、大域の考え]\label{rem:localglobal}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この注意は、全体が解釈である。}これまでに読んだ主張と注釈からの読みで、Lean の注釈にこう書いてあるわけではなく、証明で確かめたものでもない。とくに、「保型性は、積公式の、群での言い換えにあたる」は、書き手（Claude）の見方である。}}
+
+\medskip
+\interp 四つの評価 ①〜④ は、それぞれ、一つの素点での評価である。足し合わせるだけでは、不等式は出ない。不等式が出るには、「いろいろな素点で測っているのは、同じ一つのものだ」という事実が要る。これが、大域の中身で、入る所は四つある。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{積公式}（「$0$ でない整数は、$1$ 以上」）。一つの代数的数について、すべての素点での大きさが結ばれている。下界（定理 C）の「整な保型形式の族は、短すぎることができない」がこれで、不等式の向きは、ここで決まる。局所の評価は、この一本の不等式に入れる材料である。
+\item \textbf{値が代数的数であること。}積公式を使うには、測るものが数体の元でなければならない。持ち上げた形式の値は、テータ関数の jet で、周期で割ると代数的数になる。無限素点の側で「ガロア共役の大きさ」を測るには、共役が何になるかが要り、これは CM の主定理と、ガロア共役の定理（定理~\ref{thm:e2conj}）が与える。
+\item \textbf{テータ持ち上げ。}局所のものと、大域のものが、ここで合わさる。
+  \begin{itemize}[nosep]
+  \item 局所：ヴェイユ表現、核の関数、フォック模型の多項式、jet。素点ごとのテンソル積でできている。階乗（フック数、ルジャンドルの公式）が出るのは、ここである（\ref{sec:factorial}）。
+  \item 大域：テータ関数そのもの。有理点の上の和 $\theta(\phi) = \sum_{x \in V(F)} \phi(x)$ で、これが有理点の群で不変であること（保型性）は、ポアソンの和公式から出る。
+  \end{itemize}
+  テータ持ち上げは、局所のシュワルツ関数の積を、大域の一つの保型形式にする装置である。だから、持ち上げた形式の値は、局所の量（jet）で書けて、しかも、一つの大域の対象の成分になる。保型形式が有理点の群で不変であることは、積公式（数が $F$ の元であること）の、群での言い換えにあたる。持ち上げについての恒等式（シーソー、交換の恒等式、Rallis の内積公式）は、どれも大域の恒等式で、体積やノルムという大域の量を、局所の因子の積（フック数、$q_w - 1$、オイラー積としての $L$ 値）にほどく。
+\item \textbf{素数についての和。}③④ の付値を、すべての素数について足すと、素数の和 $s_{\mathrm{fin}}$ になる。足すこと自体が、積公式の「すべての素点」の部分である。$L$ 関数は、解析的には使われない。使われるのは $s = 1$ の所だけで、周期 $\Omega$ と $L'/L(1, \chi_K)$ を結ぶチョウラ--セルバーグの公式（二段目の打ち消し）である。
+\end{enumerate}
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+何をするか & 局所か、大域か \\
+\midrule
+jet の大きさ、付値を評価する（①〜④） & 局所（階乗は、ここ） \\
+jet が、一つの保型形式の値になる & 大域（テータ関数、保型性） \\
+値が代数的数で、共役が分かる & 大域（CM の理論） \\
+体積やノルムを、局所の因子の積に直す & 大域の恒等式（シーソー、交換、内積公式） \\
+すべての素点を合わせて、不等式にする & 大域（積公式） \\
+\bottomrule
+\end{tabular}
+\end{center}
+一言で言えば、\textbf{評価は局所、評価されるものが一つであることと、合わせ方が大域}である。テータ持ち上げは、「一つであること」を作る道具で、保型形式は、その結果としての対象である。下界で誤差を抑える仕組み（良いひねり：合同、ガロア表現、セルマー群）も大域の数論だが、主項ではなく、誤差の話である。
+\end{remark}
+
 \subsection{誤差項 rem はどこから来るか}\label{sec:rem}
 
 Alpöge の証明の要点の一つは、\textbf{上の反復持ち上げの評価の中に、誤差項 rem が現れる}ことである。rem は、a-place の長い行（図~\ref{fig:young}）からだけ出る。上界の骨組み（\ref{sec:ubframe}）の各段の中から、rem に関わる所だけを取り出して、一続きに並べる。以下「段 1」「段 2」…は、その骨組みの段を指す。
@@ -1693,18 +1646,46 @@ Alpöge の証明の要点の一つは、\textbf{上の反復持ち上げの評�
 つまり rem は、\textbf{整除性の側で長い行の実際の整除性 $s_{\mathrm{fin}}(a, \tau)$ の分だけ割り、大きさの側では期待値 $s_{\mathrm{main}}$ の分しか払っていない}、その差である。rem の数値は、大きさの評価と $c_B$ の算数（定理 A(a)）に現れる。その数値で割ってよいこと、つまり保型形式が格子の中に残ることを保証するのが、整除性（定理 A(b)、jet の評価 ③）である。
 \end{description}
 
-\subsubsection{どの素数が数えられるか：rem は素数の和の誤差項}
+\subsubsection{どの素数が数えられるか：rem は素数の和の誤差項}\label{sec:afterstar}
 
 長い行は a-place（類が $1 \bmod q_0$）にだけある。整除性の式で失う分 $w(-\nu\tau)$ は、相手の素点の重さで決まる。
 \begin{itemize}[leftmargin=*]
 \item 相手 $-\nu\tau$ が b-place（類が $-1$。重さ $b = a/x$）なら、$\tau$ が a-place であることと $\nu \equiv 1 \pmod{q_0}$ は同値である（\lean{mem_aPlaces_iff_of_mul_mem_bPlaces}）。だから、$\nu \equiv 1 \pmod{q_0}$ なら、相手が b-place になる a-place $\tau$ は、ちょうど $\#\Phi_b$ 個あり、$\nu \not\equiv 1$ なら一つも無い（\lean{card_filter_mem_bPlaces}）。相手が b-place のときの項は $(a/\nu - a/x)_+ = a(1/\nu - 1/x)_+$。
 \item 相手が b-place でなければ、重さは $a/x_1$ で、項は $(a/\nu - a/x_1)_+$。
 \end{itemize}
-したがって、$s_{\mathrm{fin}}(a, \tau)$ を a-place について足すと、「法 $q_0$ で $1$ の類の、分解しない素数べき $\nu \le x$ についての、重み $(1/\nu - 1/x)$ の和」が取り出される。これは、算術級数の中の素数の和の誤差 $R_q(z)$（定義~\ref{def:primerem}）の定義の、和の部分 $\sum_{n \le z}\lambda_q(n)(1/n - 1/z)$ の形である（$q = q_0$、$z = x$）。主要部 $\log z/\varphi(q) + c_q$ の分は、ちょうど $\#\Phi_a\,s_{\mathrm{main}}$ になり（\lean{card_aPlaces_mul_mainPrimeSum}）、差として
+したがって、$s_{\mathrm{fin}}(a, \tau)$ を a-place について足すと、「法 $q_0$ で $1$ の類の、分解しない素数べき $\nu \le x$ についての、重み $(1/\nu - 1/x)$ の和」が取り出される。これは、次の定義の誤差 $R_q(z)$ の、和の部分 $\sum_{n \le z}\lambda_q(n)(1/n - 1/z)$ の形である（$q = q_0$、$z = x$）。主要部 $\log z/\varphi(q) + c_q$ の分は、ちょうど $\#\Phi_a\,s_{\mathrm{main}}$ になる（\lean{card_aPlaces_mul_mainPrimeSum}）。その差が rem である。誤差 $R_q$ を定義して、式で書く。
+
+\begin{definition}[算術級数の中の素数の和の、重みと誤差]\label{def:primerem}
+\leanhead{\lean{lambdaKResidueClass}、\lean{logDerivMean}、\lean{primeRemainder}}{New/Reduction/Zeros/PrimeError.lean:47、New/Reduction/Zeros/PrimeError.lean:56、New/Reduction/Zeros/PrimeError.lean:64}
+$d$ を素数、$\chi_K = (\cdot/d)$、$q \ge 1$ を整数とする。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{重み} $\lambda_q : \mathbb{N} \to \mathbb{R}$：$n \equiv 1 \pmod q$ なら $\lambda_q(n) = \Lambda(n)\bigl(1 - \chi_K(n)\bigr)$、ほかで $0$。$\lambda_1 = \Lambda_K$ と書く。
+\item \textbf{対数微分の平均} $G_q : \mathbb{C} \to \mathbb{C}$：
 \[
-  \mathrm{rem} = a\Bigl(\#\Phi_b\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a\,R_1(x_1)\Bigr)
+  G_q(s) = \frac{1}{\varphi(q)}\Bigl(\sum_{\psi}\Bigl(\frac{\widetilde L'}{\widetilde L}(s, \psi\chi_K) - \frac{\widetilde L'}{\widetilde L}(s, \psi)\Bigr) - 1\Bigr) .
 \]
-が出る（命題~\ref{prop:remformula}）。この言い換えは主不等式の証明の中では使わず、主不等式の後で使う（文書「主不等式からリーマン予想まで」）。
+和は法 $q$ のディリクレ指標 $\psi$ にわたり、$\widetilde L(s, \psi)$ は、$\psi$ が主指標なら $(s-1)L(s, \psi)$、ほかで $L(s, \psi)$（\lean{entireL}）。$d$ が奇数で $q$ と素なら、$\mathrm{Re}\,s > 1$ で $G_q(s) = \sum_n\lambda_q(n)n^{-s} - s/(\varphi(q)(s-1))$ である（\lean{LSeries_lambdaKResidueClass_eq_add_logDerivMean}）。
+\item \textbf{誤差} $R_q : \mathbb{R} \to \mathbb{R}$：$c_q = \mathrm{Re}\,G_q(1)$ と置いて
+\[
+  R_q(z) = \sum_{1 \le n \le z}\lambda_q(n)\Bigl(\frac1n - \frac1z\Bigr) - \frac{\log z}{\varphi(q)} - c_q .
+\]
+\end{enumerate}
+\end{definition}
+$R_q(z)$ は、法 $q$ で $1$ の類の、$K$ で分解しない素数べきについての重みつきの和の、主要部 $\log z/\varphi(q) + c_q$ からのずれである。$d$ が奇数で $q$ と素なら、$z \to \infty$ で $R_q(z) \to 0$（\lean{tendsto_primeRemainder}。主張を読んだ）。文献（Lean の注釈による）：指標の直交性と部分和による計算で、Davenport, \emph{Multiplicative Number Theory} を引く。Lean での場所は New で、定義の場所は \src{New/Reduction/Zeros/PrimeError.lean}、極限の定理の場所は \src{New/Reduction/Zeros/PrimeNumberTheorem.lean} である。
+
+\begin{proposition}[誤差項を、素数の和の誤差で書く]\label{prop:remformula}
+\leanhead{\lean{totalRemainder_eq}}{New/UpperBound/Size/PrimeSums.lean:179}
+許容されるデータ $D$ について
+\[
+  \mathrm{rem}(D) = a\Bigl(\#\Phi_b\cdot\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a\cdot R_1(x_1)\Bigr) .
+\]
+$R_q$ は定義~\ref{def:primerem} の誤差である。
+\end{proposition}
+\begin{itemize}[leftmargin=*]
+\item \textbf{証明}は、$\mathrm{rem}$ の定義の和を、相手の素点が b-place かどうかで分けて並べ替えるだけである（証明の本文を読んだ）。
+\item \textbf{$D$ への依存。}$R_q$ は $D$ によらない一変数の関数なので、$\mathrm{rem}(D)$ が $D$ に依存するのは、尺度 $x$、$x_1$、$b$（$a = xb$）と、a-place・b-place の個数を通してだけである。
+\item \textbf{主不等式の後。}この言い換えは、主不等式の証明の中では使わない。主不等式は、すべての許容されるデータについての主張なので、尺度 $x$ を動かすと、関数 $R_{q_0}(x)$ についての、$x$ ごとの不等式になる。そこから一般リーマン予想までの議論（$m \approx \sqrt x$ と選ぶことによる節約、零点の位置）は、別の文書「主不等式からリーマン予想まで」にある。
+\end{itemize}
 
 \interp 測りたい誤差 $R_{q_0}(x)$ が整除性の勘定にちょうど現れるように、データが選ばれている。
 \begin{itemize}[leftmargin=*,nosep]
@@ -1786,7 +1767,7 @@ $B \in \mathbb{R}$ とする。標準の定値空間の上の代数的保型形�
 \begin{itemize}[leftmargin=*]
 \item \textbf{この章}は、三つの部分からなる。
   \begin{itemize}[nosep]
-  \item \textbf{主張と、最後の組み立て}（\ref{sec:setting}〜\ref{sec:afterstar}）：設定（パラメータ、許容されるデータ）、主要な量 main、rem と主不等式の主張、四つの定理（A(a)・A(b)・B・C）を述べるための言葉（目標の保型形式の空間 $\mathcal{T}$、分岐した源の保型形式の空間 $\mathcal{A}_X^{\mathrm{ram}}$、ひねり、ひねり付きの格子・余体積と指数、目標の格子 $\mathsf{L}_{\mathcal{T}}$、正規化したポアンカレ写像 $s\mathfrak{p}$、短い源の保型形式）、四つの定理から主不等式を出す組み立て、主不等式の後。
+  \item \textbf{主張と、最後の組み立て}（\ref{sec:setting}〜\ref{sec:fourtostar}）：設定（パラメータ、許容されるデータ）、主要な量 main、rem と主不等式の主張、四つの定理（A(a)・A(b)・B・C）を述べるための言葉（目標の保型形式の空間 $\mathcal{T}$、分岐した源の保型形式の空間 $\mathcal{A}_X^{\mathrm{ram}}$、ひねり、ひねり付きの格子・余体積と指数、目標の格子 $\mathsf{L}_{\mathcal{T}}$、正規化したポアンカレ写像 $s\mathfrak{p}$、短い源の保型形式）、四つの定理から主不等式を出す組み立て、主不等式の後。
   \item \textbf{四つの定理の証明の形}（\ref{sec:tools}〜\ref{sec:rem}）：全体像（原型、テータ持ち上げと jet、上界と下界の並び、なぜ main が消えて rem が残るか、持ち上げの列の空間、ひねり）、組と $L$ 値、jet の大きさと評価 ①・②、素数の和と評価 ③・④（衝突を含む）、rem の出どころ。
   \item \textbf{あとの章で使う言葉}（\ref{sec:laterwords}）：高さ、値が短い保型形式。
   \end{itemize}
