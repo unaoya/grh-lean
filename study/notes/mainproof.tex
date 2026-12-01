@@ -574,6 +574,17 @@ $\mathrm{loss} = fa(\log b)^4$ と置く。分岐した源の保型形式 $\varp
 \item 誤差の大きさ：$\mathrm{loss} = fa(\log b)^4$。短い源の保型形式（定義~\ref{goal:def:short}）は、$\|\Theta_1(s\mathfrak{p}\,\varphi)\|_\sigma^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})$ を満たす、整な $\varphi$ である。
 \end{itemize}
 
+四つの定理の前に、目標の空間そのものについての、基礎の事実を一つ置く。
+\begin{theorem}[目標の保型形式の空間は、$0$ でない]\label{goal:thm:nonzero}
+\leanhead{\lean{finrank_targetForm_ne_zero}、\lean{targetDim_pos}}{New/Spanning/SecondMoment/SpanningTheorem.lean:313、New/Reduction/ShortAndEnough.lean:408}
+$\dim\mathcal{T} \ge 1$。
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item \textbf{使われる所は二つ}：主不等式の組み立ての最後（手順 6 で、族が空でないこと）と、定理 C の証明の中（一本の持ち上げの体積の比で、ひねりの因子が $0$ でないこと。\lean{Rows.twistFactor_ne_zero}。依存のグラフと、その証明の本文で確かめた）。定理 A(a)、A(b) は使わない。
+\item \textbf{基本的な事実だが、証明は重い。}Lean の証明は、「ポアンカレ写像 $e_0\mathcal{P}$ は、ほぼ等長である。だから単射で、像は $0$ でない」による（定理~\ref{thm:Bnonzero}、\ref{thm:nearisom}）。使う宣言は、定理 B のフォルダ（\textsf{Spanning} と \textsf{Appendix}）の $3{,}601$ 個のうち $3{,}082$ 個である（印 \texttt{snap-20261201-3} の依存のグラフ）：ベッセル関数の構成、ポアンカレ級数の展開、残りの項の評価。使わない $519$ 個は、主項の評価と、第二モーメントからの線形代数で、定理 B だけが使う。
+\item \textbf{Lean では}、この定理は、定理 B と一つの宣言 \lean{enough_forms} に並べて述べてある。この文書では、分けて書く：この定理は「目標の空間とポアンカレ写像」の基礎の性質で、定理 B は、その上の、張ることの主張である。
+\end{itemize}
+
 \begin{theorem}[A(a)：短い保型形式]\label{ub:thm:Aa}
 \leanhead{\lean{span_short_integralRamified_eq_top}}{New/Reduction/ShortAndEnough.lean:246}
 短い源の保型形式は、$\mathcal{A}_X^{\mathrm{ram}}$ を張る：
@@ -593,15 +604,12 @@ $t \subset \bar{\mathsf G}$ を有限集合、$y_1, \dots, y_n \in \mathcal{T}$ 
 
 \begin{theorem}[B：十分な保型形式]\label{ub:thm:B}
 \leanhead{\lean{enough_forms}}{New/Reduction/ShortAndEnough.lean:494}
-\begin{enumerate}[label=(\alph*),nosep]
-\item \textbf{目標の空間は $0$ でない}：$\dim\mathcal{T} \ge 1$。
-\item \textbf{少ない平行移動で、ほとんどを張る}：$\bar{\mathsf G}$ の有限部分集合 $t$ で
+$\bar{\mathsf G}$ の有限部分集合 $t$ で
 \[
   \#t\cdot\dim\mathcal{A}_X^{\mathrm{ram}} \le 5\,\dim\mathcal{T}\cdot \log(1 + 2b^2),\qquad
   \dim\sum_{s \in t}s\mathfrak{p}(\mathcal{A}_X^{\mathrm{ram}}) \ge \Bigl(1 - \frac{4}{b^2}\Bigr)\dim\mathcal{T}
 \]
 を満たすものがある。
-\end{enumerate}
 \end{theorem}
 
 \begin{theorem}[C：整な保型形式の族は、短すぎない]\label{thm:C}
@@ -627,7 +635,7 @@ C & $\mathcal{T}$ の一次独立な族一般 & 余体積と指数の関係 & �
 \end{center}
 \begin{itemize}[leftmargin=*]
 \item \textbf{A(a) と A(b)} は、同じ一つの対象（源の保型形式の、ポアンカレ写像と反復持ち上げによる像）を、無限素点と有限素点で測る。議論は \ref{sec:ubframe} で、大きさの側と整除性の側を並べて述べる。誤差項 rem が入るのは A(a) の「短い」の定義の上界 $\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$ で、その出どころは \ref{sec:rem}。
-\item \textbf{B} は別の議論（ポアンカレ級数、ベッセル関数、第二モーメント）で、jet の評価は使わない（\ref{ch:thmB} 章）。Lean の \lean{enough_forms} は、$\dim\mathcal{T} \ge 1$（定理~\ref{thm:Bnonzero}）と、$t$ の存在（定理~\ref{thm:Bgoal}）を並べたものである。$t$ は、存在定理の中で、式で選ばれている（\lean{bestGoodTranslateSubset}）：$\bar{\mathsf G}$ の部分集合を並べた列の中で、個数の条件 $\#t\cdot D_X \le \frac52\bigl(1 + \log(b^2/2)\bigr)\dim\mathcal{T}$ を満たすもののうち、$\sum_{s \in t}\#\bar{\mathsf G}\,e_0\,s\,\mathcal{P}(\mathcal{A}_X)$ の次元が最大のもの（比べる像は源の全体 $\mathcal{A}_X$ の像で、$D_X = \dim\mathcal{A}_X$）。ただし、部分集合を並べる列は、存在（\lean{Finset.exists_list_nodup_eq}）から取っているので、$t$ は一通りには決まらない（\ref{ch:thmB} 章の注意と同じ）。この条件を満たす候補があることそのものも、存在定理から取っている。
+\item \textbf{B} は別の議論（ポアンカレ級数、ベッセル関数、第二モーメント）で、jet の評価は使わない（\ref{ch:thmB} 章）。Lean の \lean{enough_forms} は、$\dim\mathcal{T} \ge 1$（定理~\ref{goal:thm:nonzero}）と、$t$ の存在（定理~\ref{thm:Bgoal}）を並べたものである。$t$ は、存在定理の中で、式で選ばれている（\lean{bestGoodTranslateSubset}）：$\bar{\mathsf G}$ の部分集合を並べた列の中で、個数の条件 $\#t\cdot D_X \le \frac52\bigl(1 + \log(b^2/2)\bigr)\dim\mathcal{T}$ を満たすもののうち、$\sum_{s \in t}\#\bar{\mathsf G}\,e_0\,s\,\mathcal{P}(\mathcal{A}_X)$ の次元が最大のもの（比べる像は源の全体 $\mathcal{A}_X$ の像で、$D_X = \dim\mathcal{A}_X$）。ただし、部分集合を並べる列は、存在（\lean{Finset.exists_list_nodup_eq}）から取っているので、$t$ は一通りには決まらない（\ref{ch:thmB} 章の注意と同じ）。この条件を満たす候補があることそのものも、存在定理から取っている。
 \item \textbf{C} は、$s\mathfrak{p}$ によらない。上界が「短い保型形式を、ほぼ全次元ぶん作る」構成の主張なのに対して、C は、どの族についても成り立つ主張で、実質的に、格子 $\mathsf{L}_{\mathcal{T}}$ そのものの余体積の下界である。証明は \ref{ch:lower} 章（定理~\ref{thm:Cgoal} として再掲）。
 \item \textbf{かみ合わせ}：A(a) はノルムの上界で、C の仮定は余体積の上界である。この二つは、ハダマールの不等式（補題~\ref{lem:hadamard}）でつながる。A(b) の指数は、そのまま C の仮定の $\delta$ になる。B の次元の下界は、C の仮定 $n \ge (1 - 4/b^2)\dim\mathcal{T}$ になる。
 \end{itemize}
@@ -662,12 +670,12 @@ $\mathsf{L}$ を $V$ の上のひねり付きの格子、$n$ を自然数、$h$ 
 と置く（Lean の証明の中の局所的な定義 \texttt{indexPerDim}。$\mathrm{loss}$ は \texttt{loss}。上界 $\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$ は \texttt{logNormSq}）。
 
 \begin{enumerate}[leftmargin=*]
-\item \textbf{集合 $t$ を取る}（B）。定理~\ref{ub:thm:B} の (b) を使うと、$\bar{\mathsf G}$ の有限部分集合 $t$ で、次の二つの不等式を満たすものが取れる：
+\item \textbf{集合 $t$ を取る}（B）。定理~\ref{ub:thm:B} を使うと、$\bar{\mathsf G}$ の有限部分集合 $t$ で、次の二つの不等式を満たすものが取れる：
 \[
   \#t\cdot\dim\mathcal{A}_X^{\mathrm{ram}} \;\le\; 5\,\dim\mathcal{T}\cdot \log(1 + 2b^2),\qquad
   \dim\sum_{s \in t}s\mathfrak{p}(\mathcal{A}_X^{\mathrm{ram}}) \;\ge\; \Bigl(1 - \frac{4}{b^2}\Bigr)\dim\mathcal{T} .
 \]
-一つ目は、平行移動の個数が少ないこと（手順 4 で指数の上界に使う）。二つ目は、像の和が $\mathcal{T}$ のほとんどを張ること（手順 2 で族の本数の下界に使う）。同じ定理の (a) から、$\dim\mathcal{T} \ge 1$（手順 6 で使う）。
+一つ目は、平行移動の個数が少ないこと（手順 4 で指数の上界に使う）。二つ目は、像の和が $\mathcal{T}$ のほとんどを張ること（手順 2 で族の本数の下界に使う）。定理~\ref{goal:thm:nonzero} から、$\dim\mathcal{T} \ge 1$（手順 6 で使う）。
 \item \textbf{族を作る}（A(a)、B）。定理~\ref{ub:thm:Aa} により $\mathrm{span}_{\mathbb{C}}\mathcal{A}_X^{\mathrm{ram},\mathrm{short}} = \mathcal{A}_X^{\mathrm{ram}}$ なので、
 \[
   \mathrm{span}_{\mathbb{C}}\bigcup_{s \in t}s\mathfrak{p}\bigl(\mathcal{A}_X^{\mathrm{ram},\mathrm{short}}\bigr) = \sum_{s \in t}s\mathfrak{p}(\mathcal{A}_X^{\mathrm{ram}}).
@@ -711,7 +719,7 @@ $\mathrm{main} \ge 0$（\lean{mainAmount_nonneg}）が要るのは、ここで�
 \[
   n \;\ge\; \Bigl(1 - \frac{4}{b^2}\Bigr)\dim\mathcal{T} \;\ge\; \frac{\dim\mathcal{T}}{2},\qquad\text{つまり}\quad \dim\mathcal{T} \le 2n .
 \]
-定理 B (a) の $\dim\mathcal{T} \ge 1$ から、$n \ge \dim\mathcal{T}/2 > 0$。だから $n$ で割れて
+定理~\ref{goal:thm:nonzero} の $\dim\mathcal{T} \ge 1$ から、$n \ge \dim\mathcal{T}/2 > 0$。だから $n$ で割れて
 \[
   m\cdot\mathrm{rem} \;\le\; \frac{\dim\mathcal{T}}{n}\,(4\,\mathrm{loss} + 2\,\mathrm{ipd}) \;\le\; 8\,\mathrm{loss} + 4\,\mathrm{ipd} \;\le\; fa(\log b)^5 .
 \]
@@ -721,8 +729,8 @@ $\mathrm{main} \ge 0$（\lean{mainAmount_nonneg}）が要るのは、ここで�
 上の手順 1〜6 が、Lean の証明（\lean{star_inequality}）の全体である。Lean は、(ii) の右辺の $4\,\mathrm{loss} + 2\,\mathrm{ipd}$ に局所的な名前 \texttt{err} を付け、(iii) を絶対値 $|2\,\mathrm{err}| \le fa(\log b)^5$ の形で使う。\texttt{err} は、この証明の中だけの名前で、ほかでは使われない。
 
 \begin{itemize}[leftmargin=*]
-\item \textbf{$\dim\mathcal{T} \ge 1$ が要る所}：(iii) で $n > 0$ を言うためである。$\dim\mathcal{T} = 0$ なら、族は空で $n = 0$ になり、手順 5 の不等式は $0 \le 0$ で、何も言わない。定理 B (a) は、目標の保型形式が実際に存在することを保証している。
-\item \textbf{$4/b^2 \le 1/2$ とは}：$b$ が大きい（$b^2 \ge 8$）という、データの大きさの条件の一つ。定理 B (b) の「ほとんどを張る」$(1 - 4/b^2)$ を、「半分以上を張る」に弱めて使うためのものである。(iii) では、$\dim\mathcal{T}/n \le 2$ という粗い形しか使わない。$(1 - 4/b^2)$ という細かい形が効くのは、定理 C の仮定の側（補助の保型形式で補う本数が少ないこと）である。
+\item \textbf{$\dim\mathcal{T} \ge 1$ が要る所}：(iii) で $n > 0$ を言うためである。$\dim\mathcal{T} = 0$ なら、族は空で $n = 0$ になり、手順 5 の不等式は $0 \le 0$ で、何も言わない。定理~\ref{goal:thm:nonzero} は、目標の保型形式が実際に存在することを保証している。
+\item \textbf{$4/b^2 \le 1/2$ とは}：$b$ が大きい（$b^2 \ge 8$）という、データの大きさの条件の一つ。定理 B の「ほとんどを張る」$(1 - 4/b^2)$ を、「半分以上を張る」に弱めて使うためのものである。(iii) では、$\dim\mathcal{T}/n \le 2$ という粗い形しか使わない。$(1 - 4/b^2)$ という細かい形が効くのは、定理 C の仮定の側（補助の保型形式で補う本数が少ないこと）である。
 \end{itemize}
 
 

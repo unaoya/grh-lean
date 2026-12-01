@@ -835,3 +835,10 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 
 **配置で解けるもの**：PoincareMap（ポアンカレ写像の構成。約 1,130 個。Appendix の残り 15 個もここ）を上界の下へ。分岐した源・`centralRep`・`gradingY`・`poincareAt`・行列の整性は AutomorphicForm／PoincareMap へ。`targetLattice`・`Θ` は ThetaLift（と格子）へ。`IsShort` などの小さな補題は、対象の隣へ。s𝔭 の定義と `exists_lowerChain_poincare_eq` は UpperBound（定理 A の出口）へ。
 
+**2026-12-01 の修正（人が決めた）：dim 𝒯 > 0 は、定理 B から外して、基礎の定理にする。候補 82 は不要になった。**
+- 人の考え：𝒯 は証明の中心の空間で、その次元が 0 でないことは、上界・下界が共通に使う基本の事実。定理 B にまとめるのは違う。「不等式の方だけ」を定理 B にする。
+- 確かめたこと（印 snap-20261201-3 の依存のグラフ）：`finrank_targetForm_ne_zero` の証明（`isNearIsometry_e₀_comp_scaledPoincare.finrank_range_pos`。ポアンカレ写像がほぼ等長なので、像の次元が正）は、Spanning + Appendix の 3,601 個のうち 3,082 個を使う（うち `D.poincare` の定義だけで要るのが 1,132 個）。使わない 519 個（MainTerm 266、Frames 125、SecondMoment 44、Unfolding 32、Appendix 15、`ShortAndEnough` の 12、Bessel 11、RemainingTerms 10、Archimedean 4）が、定理 B（張ること）だけのもの。この証明は、UpperBound からは対象の定義 9 個だけ、LowerBound・GoodTwists からは 0 個を使う。
+- **形**：基礎のまとまり（仮の名 PoincareMap。約 3,080 個）＝ポアンカレ写像の構成、ほぼ等長であること、dim 𝒯 > 0。Spanning（約 520 個）＝定理 B（少ない平行移動でほとんどを張る）だけ。上界は基礎から 𝒫 の定義を、下界は dim 𝒯 > 0 を、定理 B は全部を使う。三つの定理のまとまりは独立になり、下界にも定理 C にも仮定を足さない。
+- Lean の書き換え：`enough_forms`（dim > 0 と t の存在を並べた定理）を二つに分ける。候補 81（定理 B の主張から、シーソーの定数と整除性の定数を外す）は、引き続き要る。
+- 文書：1 章に、定理「目標の保型形式の空間は 0 でない」（`goal:thm:nonzero`）を四つの定理の前に置き、定理 B は張ることだけにした。
+
