@@ -78,7 +78,7 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 \item \textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではない。この文書は、その Lean のコードを読んで整理した記録である。
 \item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261201-4}）のもの。
 \item \textbf{確かさ。}定理と定義は、Lean の主張と照らしてある（別の文書「主不等式の証明」で確かめたものを、ここに写した）。証明の説明は、どこまで Lean の本文を読んだかを、その場に書く。「\interp」の所は、書き手の理解で、Lean で確かめたものではない。
-\item \textbf{いまの範囲。}この版は、定義、定理の主張、証明の方針までである。方針の各段の中身は、これから書き足す。
+\item \textbf{いまの範囲。}この版は、定義、定理の主張、サブゴール（\ref{sec:subgoal} 節。上の列だけの定理と、その証明の骨組み）、定理 A(a) の証明の方針までである。部品の中身は、これから書き足す。
 \end{itemize}
 
 \tableofcontents
@@ -188,7 +188,188 @@ $\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ が\textbf{短い}とは
 \item \textbf{測るのは、$\varphi$ そのものではない。}$\varphi$ を $s\mathfrak{p}$ で目標の側へ送り、下の列で $Y_m$ まで持ち上げたものの、すべての共役のノルムである（図~\ref{fig:square} の、下へ行ってから右へ行く道）。
 \end{itemize}
 
-\section{証明の方針}\label{sec:plan}
+\section{サブゴール：合成持ち上げの大きさ}\label{sec:subgoal}
+
+定理 A(a) の前に、まず目指す定理を一つ決める。\textbf{上の列だけ}で述べられ、上の列だけで証明される定理である。下の列も、ポアンカレ写像も、シーソー恒等式も出てこない。
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の確かさ。}定義と定理の主張は Lean と照らした。定理~\ref{sub:thm:goal} と定理~\ref{sub:thm:glued} の証明は、Lean の証明の本文（\src{New/UpperBound/Divisibility/CompositeLiftSize.lean}）を読んで書いた。そこで引く四つの定理（定理~\ref{sub:thm:sum}、\ref{sub:thm:onekernel}、\ref{sub:thm:restrict}、\ref{sub:thm:level}）は、主張だけを読んだ。}}
+
+\subsection{舞台}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth]
+\node (x0) at (0,0) {$X_0$};
+\node (x1) at (26,0) {$X_1$};
+\node (x2) at (52,0) {$X_2$};
+\node (d) at (72,0) {$\cdots$};
+\node (xm) at (92,0) {$X_m$};
+\node (ym) at (92,-20) {$Y_m$};
+\draw[->] (x0) -- node[above] {$\theta_0$} (x1);
+\draw[->] (x1) -- node[above] {$\theta_1$} (x2);
+\draw[->] (x2) -- (d);
+\draw[->] (d) -- node[above] {$\theta_{m-1}$} (xm);
+\draw[->] (xm) -- node[right] {制限} (ym);
+\node[anchor=north] at (0,-3) {階数 $k$};
+\node[anchor=north] at (26,-3) {$k + (t+1)$};
+\node[anchor=north] at (52,-3) {$k + 2(t+1)$};
+\node[anchor=east] at (88,-20) {階数 $n_m - 1$};
+\end{tikzpicture}
+\caption{サブゴールの舞台。どの空間も定値である。}\label{fig:upper}
+\end{figure}
+
+\begin{definition}[上の列の保型形式]\label{sub:def:forms}
+\leanhead{\lean{Data.X}、\lean{FormX}、\lean{SourceForm}、\lean{columnCount}、\lean{weylNormSq}}{New/Foundation/Objects/LabelsAndIndexTypesCore.lean:229、New/UpperBound/Objects/SourceForms.lean:25、New/UpperBound/Objects/SourceForms.lean:33、New/Foundation/Objects/Weights.lean:52、Lib/GLn/SchurModule/GramMatrix.lean:287}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $X_j = E^{n_j}$ を、標準の定値エルミート形式を入れた空間とする（$n_j = k + j(t + 1)$、$0 \le j \le m$）。$G_j$ を、そのユニタリ群の有限アデールの点の群とする。
+\item $V_j$ を、ヤング図形 $\kappa_X$ を階数 $n_j$ で読んだワイル加群とする。有限次元の複素ベクトル空間で、座標（基底）と、有理数成分のグラム行列が決まっている。$\xi \in V_j$ のノルムの二乗 $\|\xi\|^2$ は、このグラム行列で測る。$\sigma \in \mathrm{Aut}\,\mathbb{C}$ について、$\sigma\xi$ は、座標ごとに $\sigma$ を当てたベクトル。
+\item \textbf{$X_j$ の上の代数的保型形式}は、関数 $F : G_j \to V_j$ で、ある開部分群で右不変で、大域の点 $\gamma$ について $F(\gamma g) = \rho_j(\gamma)F(g)$ を満たすもの（$\rho_j$ は、重さで決まる有限次元の表現）。その空間を $\mathcal{A}(X_j)$ と書く。
+\item \textbf{源の保型形式}の空間 $\mathcal{A}_X \subset \mathcal{A}(X_0)$ は、決まったレベルのもの。分岐したもの $\mathcal{A}_X^{\mathrm{ram}}$ は、その部分空間である。サブゴールは、$\mathcal{A}_X$ の全体について成り立つ。
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[一本の持ち上げ、反復持ち上げ、制限]\label{sub:def:chain}
+\leanhead{\lean{liftKernel}、\lean{Translations}、\lean{translateDatum}、\lean{chainCombination}、\lean{Data.restrictToY}、\lean{restrictedChain}}{New/UpperBound/Objects/ColumnLiftData.lean:640、New/UpperBound/Objects/ColumnLiftData.lean:662、New/UpperBound/Objects/ColumnLiftData.lean:666、New/UpperBound/Objects/ColumnLiftData.lean:671、New/UpperBound/Objects/ColumnLiftData.lean:677}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{一本の持ち上げ。}$j < m$ とする。$\mathrm{Hom}(X_j, X_{j+1})$ の有限アデールの点の上のシュワルツ関数 $\phi$ ごとに、線形写像 $\theta_j(\phi) : \mathcal{A}(X_j) \to \mathcal{A}(X_{j+1})$ が決まる（ひねらないテータ持ち上げ。核は \lean{liftKernel}）。
+\item \textbf{平行移動の組}は、$\mathbf{x} = (x_j)_j$、$x_j$ は $n_{j+1} \times n_j$ の有限アデールの行列。$\phi_{\mathbf{x},j}$ を、整な真空（決まったシュワルツ関数）を、$x_j$ の有限ハイゼンベルク作用素で平行移動したものとする。
+\item \textbf{反復持ち上げ。}$\Psi$ を、平行移動の組の上の、有限個を除いて $0$ の複素数値の関数（係数）とする。
+\[
+  C_\Psi \;=\; \sum_{\mathbf{x}}\Psi(\mathbf{x})\;\theta_{m-1}(\phi_{\mathbf{x},m-1})\circ\cdots\circ\theta_0(\phi_{\mathbf{x},0}) \;:\; \mathcal{A}(X_0) \to \mathcal{A}(X_m) .
+\]
+\item \textbf{制限} $\mathrm{res} : \mathcal{A}(X_m) \to \mathcal{A}(Y_m)$。$Y_m$ は $X_m$ の最後の基底を除いた定値の空間。$\mathrm{res}$ は、点 $\mathrm{diag}(h, 1)$ での値を取り、整数成分の行列（分岐の行列）で $Y_m$ の重さのワイル加群へ移し、数 $\prod_\tau\tau(\bar\pi_N)^{-n_\tau}$ を掛ける（$\pi_N\bar\pi_N = N$、$\sum_\tau n_\tau = \#\Phi_a\cdot a - fm\Delta/2$）。
+\item \textbf{制限した反復持ち上げ}：$R_\Psi = \mathrm{res}\circ C_\Psi : \mathcal{A}_X \to \mathcal{A}(Y_m)$。
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[弱い係数]\label{sub:def:weak}
+\leanhead{\lean{IsWeakChainDatum}}{New/UpperBound/Objects/ColumnLiftData.lean:779}
+係数 $\Psi$ が（ひねり $1$ の）\textbf{弱い係数}とは、次を満たすこと。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{平行移動の整さ}：$\Psi(\mathbf{x}) \ne 0$ となる $\mathbf{x}$ は、$\bar\pi_M$ を掛けると、$N$ と素な素点で整になる。
+\item \textbf{係数の整さ}：$\Psi$ の値は、すべての素数で整（分母が $1$）。
+\item \textbf{係数の大きさ}：すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について $\sum_{\mathbf{x}}|\sigma\Psi(\mathbf{x})| \le \exp(x^{60})$。
+\item \textbf{不変性}：$\sum_{\mathbf{x}}\Psi(\mathbf{x})\,\phi_{\mathbf{x},0}\otimes\cdots\otimes\phi_{\mathbf{x},m-1}$ が、$X_0, \dots, X_{m-1}$ のレベルの作用（ヴェイユ表現）で不変。
+\end{enumerate}
+\end{definition}
+サブゴールで使うのは、(3) と (4) だけである。(1) と (2) は、割り切れ方の側（定理 A(b)）で使う。
+
+\subsection{サブゴールの定理}
+
+\begin{theorem}[サブゴール：制限した反復持ち上げの大きさ]\label{sub:thm:goal}
+\leanhead{\lean{weylNormSq_restrictedChain_le}}{New/UpperBound/Divisibility/CompositeLiftSize.lean:25}
+$\Psi$ を弱い係数、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$、$B$ を実数とする。すべての $g \in G_0$ で $\|\sigma\varphi(g)\|^2 \le e^B$ なら、すべての $y \in G(Y_m)$ で
+\[
+  \bigl\|\sigma\bigl(R_\Psi\varphi(y)\bigr)\bigr\|^2 \;\le\; \exp\Bigl(B + \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p}\mathrm{gain}_p\log p + fa(\log b)^3\Bigr) .
+\]
+$p$ は、$x_1$ より小さく、$K$ で分解しない素数を動く。$\mathrm{gain}_p$ は、素数 $p$ での割り切れ方の目安（$2\sum_p\mathrm{gain}_p\log p = m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau) + m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$）。
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item \textbf{言っていること}：値が小さい保型形式を、上の列で $m$ 回持ち上げて $Y_m$ に制限すると、値の大きさ（の二乗の対数）は、高々、右辺の指数だけ増える。
+\item 右辺の指数は、main の定義を入れると、\textbf{割り切れ方の出てこない形}に書ける：
+\[
+  \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p \;=\; m\Bigl(\#\Phi_a\cdot s_{\mathrm{main}} + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr)
+\]
+（\lean{mainAmount_sub_add_two_mul_sum_gain}）。短い行の大きさ $s_\infty(w(\tau))$ を、持ち上げ $m$ 本、各素点 $k$ 本ぶん足したものと、長い行の分 $m\,s_{\mathrm{main}}$（a-place ごと）である。サブゴールは、純粋に大きさの主張である。左辺の形に書いてあるのは、定理 A(a) の右辺と比べやすくするため。
+\end{itemize}
+
+\begin{theorem}[糊付けした形]\label{sub:thm:glued}
+\leanhead{\lean{weylNormSq_compositeLift_le}、\lean{IsChainDatum.expandedChainDatum_spec}}{New/UpperBound/Divisibility/CompositeLiftSize.lean:104、New/UpperBound/Divisibility/ChainDatumExpansion.lean:373}
+シーソー恒等式が渡す係数 $\mathbf{c}$（\lean{IsChainDatum}）と、合成持ち上げ $\mathrm{compositeLift}_{1,\mathbf{c}}$ について、定理~\ref{sub:thm:goal} と同じ仮定で、同じ不等式が成り立つ。
+\end{theorem}
+合成持ち上げは、反復持ち上げと同じ形だが、シュワルツ関数を、二本ずつ「糊付け」したもの（$N$ の上の素点で平行移動して足したもの）に取り替えてある。糊付けを展開すると、弱い係数 $\Psi'$ があって $\mathrm{compositeLift}_{1,\mathbf{c}} = R_{\Psi'}$ となる（\lean{expandedChainDatum_spec}。主張を読んだ）。だから、定理~\ref{sub:thm:goal} から出る（証明は二行）。定理 A(a) が直接引くのは、こちらの形である。
+
+\subsection{証明：四つの部品と、一本の計算}
+
+\begin{theorem}[部品 1：値は、行列の積の有限和]\label{sub:thm:sum}
+\leanhead{\lean{chainCombination_eq_sum}、\lean{kernelProduct}}{New/UpperBound/Divisibility/ChainValuationBounds.lean:159、New/Foundation/Objects/LiftChainsCore.lean:181}
+$\Psi$ が不変性（定義~\ref{sub:def:weak} (4)）を満たすなら、$g_m \in G_m$ について
+\[
+  C_\Psi\varphi(g_m) \;=\; \sum_{c}\;\sum_{\mathbf{x}}\Psi(\mathbf{x})\cdot J_{m-1}\cdots J_1 J_0\,\varphi(g_0) .
+\]
+$c = (c_0, \dots, c_{m-1})$ は、各 $X_j$（$j < m$）の類（有限集合 $\mathrm{Cl}_j$）の組を動く。$g_j \in G_j$ は $c_j$ の代表、$J_j = \mathrm{jetMap}_j\bigl(\omega(g_j, g_{j+1})\phi_{\mathbf{x},j}\bigr) : V_j \to V_{j+1}$ は、シュワルツ関数のテータ関数の jet を成分とする行列である。
+\end{theorem}
+
+\begin{theorem}[部品 2：行列一つの大きさ（jet の評価 ①）]\label{sub:thm:onekernel}
+\leanhead{\lean{sqrt_weylNormSq_jetMap_le}、\lean{rowSizeSum}}{New/UpperBound/Size/ArchimedeanBounds.lean:171、New/UpperBound/Size/ArchimedeanBounds.lean:158}
+上の $J_j$ は、すべての $\sigma$、$\xi \in V_j$ について
+\[
+  \|\sigma(J_j\xi)\| \;\le\; \exp\bigl(x^{50} + \tfrac12\,\mathrm{rowSizeSum}(j)\bigr)\cdot\|\sigma\xi\|,\qquad
+  \mathrm{rowSizeSum}(j) = \sum_{\tau \in \Phi}\sum_{i < n_j}s_\infty\bigl(\ell^{(j)}_{\tau,i}\bigr) .
+\]
+$\ell^{(j)}_{\tau,i}$ は、$\kappa_X$ を階数 $n_{j+1}$ で読んだときの、素点 $\tau$ の第 $i$ 行の長さ。
+\end{theorem}
+
+\begin{theorem}[部品 3：制限]\label{sub:thm:restrict}
+\leanhead{\lean{weylNormSq_restrictToY_le}、\lean{sum_branchExponent}}{New/UpperBound/Divisibility/ChainValuationBounds.lean:363、New/Foundation/Objects/Weights.lean:651}
+$F \in \mathcal{A}(X_m)$、$y \in G(Y_m)$ について
+\[
+  \bigl\|\sigma\bigl(\mathrm{res}\,F(y)\bigr)\bigr\|^2 \;\le\; \exp\Bigl(x^{70} - \bigl(\#\Phi_a\cdot a - fm\Delta/2\bigr)\log N\Bigr)\cdot\bigl\|\sigma F(\mathrm{diag}(y, 1))\bigr\|^2 .
+\]
+\end{theorem}
+
+\begin{theorem}[部品 4：行の和と、主な量]\label{sub:thm:level}
+\leanhead{\lean{sum_rowSizeSum_le}、\lean{chainSize_sub_le}、\lean{chainSize}}{New/UpperBound/Size/ArchimedeanBounds.lean:237、New/UpperBound/Size/ArchimedeanBounds.lean:283、New/UpperBound/Size/ArchimedeanBounds.lean:165}
+$\mathrm{chainSize} = m\bigl(\#\Phi_a\,s_\infty(a) + k\sum_{\tau}s_\infty(w(\tau))\bigr)$ とする。
+\begin{align*}
+  \sum_{j < m}\mathrm{rowSizeSum}(j) &\;\le\; \mathrm{chainSize} + \tfrac12 fa(\log b)^3, \\
+  \mathrm{chainSize} - \#\Phi_a\,a\log N &\;\le\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + 32fa\log b .
+\end{align*}
+\end{theorem}
+一つ目は、ヤング図形の行の長さを数える話（長い行一本と短い行 $k$ 本が主で、残りは余り）。二つ目は、レベル $N$ の選び方の話（$m\,s_\infty(a) - a\log N$ が、期待値 $m\,s_{\mathrm{main}}$ にほぼ等しい）。
+
+\begin{proof}[定理~\ref{sub:thm:goal} の証明（Lean の本文を読んだ）]
+$F = C_\Psi\varphi \in \mathcal{A}(X_m)$、$g_m = \mathrm{diag}(y, 1)$ と置く。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{項一つ。}部品 1 の和の項 $J_{m-1}\cdots J_0\,\varphi(g_0)$ に、部品 2 を $m$ 回当てる。仮定 $\|\sigma\varphi(g_0)\| \le e^{B/2}$ と合わせて
+\[
+  \bigl\|\sigma\bigl(J_{m-1}\cdots J_0\,\varphi(g_0)\bigr)\bigr\| \;\le\; \exp\Bigl(m\,x^{50} + \tfrac12\sum_{j < m}\mathrm{rowSizeSum}(j) + \tfrac12 B\Bigr) .
+\]
+\item \textbf{項の数と係数。}類の組 $c$ の数は $\prod_j\#\mathrm{Cl}_j \le \exp(m\,x^{30})$（\lean{card_stdClasses_le_exp}）。係数は $\sum_{\mathbf{x}}|\sigma\Psi(\mathbf{x})| \le \exp(x^{60})$（弱い係数の条件 (3)）。三角不等式で
+\[
+  \|\sigma F(g_m)\| \;\le\; \exp\Bigl(m\,x^{30} + x^{60} + m\,x^{50} + \tfrac12\sum_{j < m}\mathrm{rowSizeSum}(j) + \tfrac12 B\Bigr) .
+\]
+\item \textbf{制限。}部品 3 で
+\[
+  \log\bigl\|\sigma\bigl(R_\Psi\varphi(y)\bigr)\bigr\|^2 \;\le\; B + \sum_{j < m}\mathrm{rowSizeSum}(j) - \#\Phi_a\,a\log N + \underbrace{x^{70} + \tfrac12 fm\Delta\log N + 2\bigl(m\,x^{30} + x^{60} + m\,x^{50}\bigr)}_{\text{小さい項}} .
+\]
+\item \textbf{主な量へ。}部品 4 の二つの不等式を足して
+\[
+  \sum_{j < m}\mathrm{rowSizeSum}(j) - \#\Phi_a\,a\log N \;\le\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + \tfrac12 fa(\log b)^3 + 32fa\log b .
+\]
+\item \textbf{誤差。}小さい項と $32fa\log b$ の和は、$\tfrac12 fa(\log b)^3$ 以下である（尺度の大小関係。$a = xb$ は $x$ のどのべきよりも大きい）。合わせて、誤差は $fa(\log b)^3$。\qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{サブゴールまでに要るもの}
+
+\begin{center}\small
+\begin{tabular}{@{}lp{0.5\linewidth}r@{}}
+\toprule
+部品 & 中身 & 下にある宣言 \\
+\midrule
+1 \lean{chainCombination_eq_sum} & 定値の群の上のテータ持ち上げが、類についての有限和で、核の値が jet の行列であること & 3,467 \\
+2 \lean{sqrt_weylNormSq_jetMap_le} & jet の大きさの評価 ①（テータ関数の微分の、すべての共役の大きさ） & 3,869 \\
+3 \lean{weylNormSq_restrictToY_le} & 分岐の行列が整数成分で、大きさが小さいこと。$|\tau(\bar\pi_N)|^2 = N$ & 979 \\
+4 \lean{sum_rowSizeSum_le}、\lean{chainSize_sub_le} & ヤング図形の行の長さ。レベル $N$ と素数の和 & 571、536 \\
+\midrule
+サブゴール（定理~\ref{sub:thm:goal}） & & 4,413 \\
+糊付けした形（定理~\ref{sub:thm:glued}） & 糊付けの展開 \lean{expandedChainDatum_spec}（4,064） & 4,489 \\
+\bottomrule
+\end{tabular}
+\end{center}
+「下にある宣言」は、その定理が（推移的に）使う宣言の数で、\textsf{Lib} を含む（印 \texttt{snap-20261201-4} の依存のグラフ）。定理 A(a) の全体は 9,586 なので、サブゴールは、その半分弱である。残りの大部分は、シーソー恒等式とポアンカレ写像である。
+
+\textbf{読む順の案。}
+\begin{enumerate}[leftmargin=*,nosep]
+\item 定値の群の上の代数的保型形式と、ワイル加群（定義~\ref{sub:def:forms} の中身。ヤング図形 $\kappa_X$）。
+\item 定値の群の上のテータ持ち上げと、jet の行列（定義~\ref{sub:def:chain} (1) と、部品 1）。
+\item jet の大きさの評価 ①（部品 2）。
+\item 行の長さの勘定と、レベル $N$（部品 4）。
+\item 制限（部品 3）。
+\end{enumerate}
+
+\section{定理 A(a) の証明の方針}\label{sec:plan}
 
 \noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の確かさ。}定理 A(a) の証明（\lean{span_short_integralRamified_eq_top}、\src{New/Reduction/ShortAndEnough.lean}）は、Lean の証明の本文を読んだ。下の段 1〜7 は、その証明が引く定理を、順に並べたものである。それぞれの定理の主張は Lean と照らしてあるが、証明の中身は、読んだ所と読んでいない所がある（各段に書く）。}}
 
@@ -293,7 +474,7 @@ $Y_m$ の重さには、高さ $1$ の列が無い。つまり、\textbf{長い�
 
 \subsection{段 6：掛け合わせる}\label{sec:step-combine}
 
-段 3〜5 を合わせると、$\mathrm{compositeLift}_{1,\mathbf{c}}(\varphi)$ のノルムの二乗の対数は
+段 3〜6 は、サブゴール（\ref{sec:subgoal} 節。定理~\ref{sub:thm:goal}、\ref{sub:thm:glued}）の中身で、計算はそこに書いた。ここでは、流れだけを述べる。段 3〜5 を合わせると、$\mathrm{compositeLift}_{1,\mathbf{c}}(\varphi)$ のノルムの二乗の対数は
 \[
   (\varphi \text{ の値の大きさ}) \;+\; m\Bigl(\#\Phi_a\,s_\infty(a) + k\sum_\tau s_\infty\bigl(w(\tau)\bigr)\Bigr) \;-\; \#\Phi_a\,a\log N \;+\; (\text{誤差})
 \]
