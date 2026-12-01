@@ -2986,6 +2986,87 @@ a-place と b-place の類で、算術級数を選ぶ & \lean{aPlaces}、\lean{t
 \end{itemize}
 \interp テータ持ち上げは、「空間を足す」操作である。足す順番を変えると、同じ所へ行く二つの道ができ、それを比べる図が、四角形である。四角形を並べたものが、三角形やグリッドである。
 
+\subsection{ベッセル周期：上の列と下の列を結ぶもの}\label{sec:besselrole}
+
+上の列 $X_0 \to X_1 \to \cdots$ と、下の列 $Y_0 \to Y_1 \to \cdots$ が、同じ番号 $j$ で対になっているのは、\textbf{ベッセル周期}を通してである。この小節は、その定義と、証明の中の三つの役割をまとめる。
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この小節で読んだ範囲。}Lean の定義と主張、ファイルの冒頭の注釈を読んだ（\src{Lib/Weil/Periods/Grading.lean}、\src{Lib/Weil/Periods/Equivariant.lean}、\src{Lib/Weil/Periods/Unfolding.lean}、\src{New/UpperBound/Seesaw/PoincareMap.lean}、\src{New/UpperBound/Seesaw/SeesawIdentity.lean}、\src{New/Spanning/Unfolding/SeriesPeriod.lean}）。証明の中身は読んでいない。「三つの役割」の言い方と、古典との類似は、主張と注釈からの読みである。}}
+
+\subsubsection{定義}
+
+$X$ を有限集合、$s \ge 0$ とし、$V = X \oplus J_s$ を、次の形のエルミート空間とする（\lean{Grading}。Lib）：$X$ の上では正規直交基底を持ち、$J_s$ は、$s$ 本のベクトル（\textbf{ひも}）で、グラム行列が反対角のもの。基底の添字に、\textbf{次数}を、$X$ の上で $0$、ひもの $i$ 番目（$0 \le i < s$）で $s - 1 - 2i$ と付ける（\lean{Grading.gradeOf}）。
+
+\begin{definition}[ベッセル群と、生成的な指標]\label{rel:def:besselgroup}
+\leanhead{\lean{Grading.unipotent}、\lean{Grading.inclX}、\lean{Grading.besselGroup}、\lean{Grading.unipotentChar}}{Lib/Weil/Periods/Grading.lean:129、Lib/Weil/Periods/Grading.lean:134、Lib/Weil/Periods/Grading.lean:152、Lib/Weil/Periods/Equivariant.lean:215}
+$G = U(V)(\mathbb{A})$ の中に、次の部分群を取る。条件は、有理的な座標での行列についてのもの。
+\begin{itemize}[nosep]
+\item $U \subset G$：行列から $1$ を引いたものが、次数を真に上げる元の全体（べき単な部分群）。
+\item $U(X)(\mathbb{A}) \hookrightarrow G$：$X$ に働き、ひもを動かさない元（埋め込み \lean{inclX}）。
+\item \textbf{ベッセル群} $R \subset G$：次数が $0$ 以上の、ひものベクトルを、「自分自身 $+$ 次数の高いベクトルの一次結合」に移す元の全体。$R$ から $U(X)(\mathbb{A})$ への射影（\lean{leviPart}）があり、核は $U$ である。
+\end{itemize}
+\textbf{生成的な指標}は、$\psi_U : G \to \mathbb{C}$、$\psi_U(u) = \mathbf{e}\bigl(\tfrac12\,\jmath\cdot\mathrm{tr}(\mathfrak{e}\,u)\bigr)$。$\mathfrak{e}$ は、ひもに沿った「ずらし」（\lean{Grading.shift}）、$\mathbf{e}$ は加法指標、$\jmath$ はヴェイユのデータの元。$\psi_U$ は、$U$ のうち次数を $2$ 以上上げる元の部分 $U^{\ge 2}$ の上で、指標になる。
+\end{definition}
+Lean の注釈は、$R$ を「Bessel (Fourier--Jacobi) subgroup」と呼ぶ。$s$ が奇数の場合がベッセル、偶数の場合がフーリエ--ヤコビにあたり、Lean は二つを一緒に扱う。
+
+\begin{definition}[源の関数と、ベッセル周期]\label{rel:def:besselperiod}
+\leanhead{\lean{Grading.sourceFn}、\lean{Grading.IsEquivariant}、\lean{Data.besselPeriod}、\lean{Data.besselPeriod_apply}}{Lib/Weil/Periods/Equivariant.lean:287、Lib/Weil/Periods/Equivariant.lean:272、New/UpperBound/Seesaw/PoincareMap.lean:49、New/UpperBound/Seesaw/PoincareMap.lean:70}
+\begin{itemize}[nosep]
+\item $\varphi$ を、定値の群 $U(X)$ の上の代数的保型形式（値はワイル加群 $V_{\kappa, e}$）、$t : V_{\kappa, e} \to \mathbb{C}$ を線形形式とする。\textbf{源の関数} $\mathcal{W}_\varphi : R \to \mathbb{C}$ を
+\[
+  \mathcal{W}_\varphi(u\,h) \;=\; \psi_U(u)\cdot t\bigl(\mathrm{rep}_{\kappa,e}(h_\infty)^{-1}\varphi(h_f)\bigr)
+  \qquad(u \in U,\ h \in U(X)(\mathbb{A}))
+\]
+と定める（\lean{sourceFn}。Lib）。$\mathcal{W}_\varphi$ は、連続で、$R$ の有理点で左不変で、$U^{\ge 2}$ の元については $\psi_U$ で変換する（\lean{IsEquivariant}）。
+\item $V = Y_0 = X_0 \oplus J_{2\varrho+1}$（\ref{sec:spaces}）とし、$R_0$ をそのベッセル群とする。$g \in G_\infty(Y_0)$ を無限素点の点、$\varphi \in \mathcal{A}_X$ を源の保型形式、$y \in \mathcal{A}(Y_0, \varsigma)^{J_M}$ とする。\textbf{ベッセル周期}を
+\[
+  \mathrm{B}_{g,t}(\varphi, y) \;=\; \int_{[R_0]}\mathcal{W}_\varphi(r)\cdot\overline{y(r\,g)}\,dr
+\]
+と定める（\lean{besselPeriod}。New）。$[R_0]$ は、$R_0$ を有理点で割った商。$\varphi$ について線形、$y$ について共役線形である。
+\end{itemize}
+\end{definition}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Lean での場所。}次数付け、ベッセル群、源の関数、同変な関数は、一般の $V = X \oplus J_s$ について、Lib にある。周期そのものの定義は、$Y_0$ についてだけ、New にある。
+\item \textbf{古典との類似}（\interp）：$y$ の「フーリエ係数」を、整数 $n$ の代わりに、小さい群 $U(X_0)$ の上の形式 $\varphi$ を添字にして取ったものである。
+\end{itemize}
+
+\subsubsection{三つの役割}
+
+\textbf{(1) ポアンカレ写像の定義。}
+\begin{theorem}[ポアンカレ写像は、ベッセル周期を表す]\label{rel:thm:poincarebessel}
+\leanhead{\lean{Data.poincareAt}、\lean{Data.inner_poincareAt}、\lean{Data.poincare_eq_poincareMap_comp}}{New/UpperBound/Seesaw/PoincareMap.lean:81、New/UpperBound/Seesaw/PoincareMap.lean:89、New/Spanning/Unfolding/SeriesPeriod.lean:844}
+$g$ と $t$ を決める。線形写像 $\mathcal{P}_{g,t} : \mathcal{A}_X \to \mathcal{A}(Y_0, \varsigma)^{J_M}$ を、ベッセル周期を内積で表す元として定める（リースの表現）。つまり、すべての $\varphi$、$y$ について
+\[
+  \langle y,\ \mathcal{P}_{g,t}\,\varphi\rangle \;=\; \mathrm{B}_{g,t}(\varphi, y) .
+\]
+決まった点 $g_{\mathrm{B}}$（\lean{besselPoint}）と線形形式 $t_{\mathrm{B}}$（\lean{besselForm}）については、$\mathcal{P} = \mathcal{P}_{g_{\mathrm{B}}, t_{\mathrm{B}}}$ は、ポアンカレ級数を取る写像に等しい：$\mathcal{P} = \mathcal{P}_{\mathrm{sc}}\circ\mathrm{coord}$（\ref{ch:thmB} 章の記号）。
+\end{theorem}
+前半は定義で、内積の式は定義からすぐ出る（\lean{inner_poincareAt}。主張を読んだ）。後半（\lean{poincare_eq_poincareMap_comp}）は、「ポアンカレ級数との内積も、同じベッセル周期になる」ことから出る（証明の冒頭の注釈による）。ポアンカレ級数は、無限素点のベッセル関数を、有理点について足し上げたものである。
+
+\interp 古典の「ポアンカレ級数 $P_n$ は、$n$ 番目のフーリエ係数を表す（$\langle f, P_n\rangle$ が $a_n(f)$ の定数倍）」と同じ形である。
+
+\textbf{(2) 定理 B。}定理 B（定理~\ref{ub:thm:B}）は、$\mathcal{P}\varphi$ の平行移動が、目標の空間 $\mathcal{T}$ のほぼ全次元を張る、という主張である。\interp 古典の「ポアンカレ級数は、尖点形式の空間を張る」にあたる。張らないとすると、すべての $\varphi$ についてベッセル周期が $0$ になる形式が、たくさんあることになる。それを、第二モーメント（クルースターマン和と、ベッセル関数）で否定する（\ref{ch:thmB} 章）。
+
+\textbf{(3) シーソー恒等式。}シーソー恒等式（定理~\ref{thm:seesaw}）の証明は、ベッセル周期を、下の列に沿って一段ずつ運ぶ（\src{SeesawIdentity.lean} の冒頭の注釈による）。一段の道具は、Lib の次の補題である。
+\begin{lemma}[一段の展開]\label{rel:lem:unfold}
+\leanhead{\lean{Grading.integral_besselGroup_unfold}}{Lib/Weil/Periods/Unfolding.lean:516}
+$V = X \oplus J_s$、$V' = X' \oplus J_{s-1}$ とし、$R$、$R'$ をそれぞれのベッセル群とする。$W : R \to \mathbb{C}$ を、$\psi_U$ について同変な関数（\lean{IsEquivariant}）、$y$ を、$U(V')(\mathbb{A})$ の上の、急減少の保型的な関数、$\phi$ をシュワルツ関数とする。このとき
+\[
+  \int_{[R]}W(r)\int_{[U(V')]}\theta\bigl(\omega(r, h)\phi\bigr)\,y(h)\,dh\,dr
+  \;=\; \int_{R'(E)\backslash U(V')(\mathbb{A})}\mathrm{unfoldStep}(W)(h)\cdot y(h)\,dh .
+\]
+右辺の $\mathrm{unfoldStep}(W)$ は、$W$ と、テータ核の定数項を、$[R]$ の上で積分したもの（\lean{unfoldStep}）。右辺の関数は可積分である。
+\end{lemma}
+左辺は、「$y$ のテータ持ち上げ」の、$W$ についての周期である。補題は、それを、相手の空間 $V'$ の上の、\textbf{ひもが一本短い}ベッセル群についての積分にほどく（主張を読んだ）。
+
+これを $j = 0, 1, 2, \dots$ と繰り返すと、空間は $Y_j = X_j \oplus J_{2\varrho+1-j}$ と進む（\ref{sec:spaces}）。ひもが一本ずつ短くなり、定値の部分 $X_j$ が一段ずつ大きくなる。この $X_j$ の列が、上の列である。ひもが無くなった所が、定値の空間 $Y_m$ である。
+
+\interp だから、上の列と下の列は、別々に用意した二本ではなく、下の列の空間 $Y_j$ の「定値の部分」と「ひも」への分解から、一緒に出てくる。源の保型形式（$X_0$ の上）と、目標の保型形式（$Y_0$ の上）を結ぶ対がベッセル周期で、それを表す元がポアンカレ写像、それを下の列に沿って運んだものがシーソー恒等式、その対が退化していないことが定理 B である。
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{文献}（Lean の注釈による。形式化が文献の主張と一致するかは、確かめていない）：一回のテータ持ち上げでの、ベッセル周期・フーリエ--ヤコビ周期の移り方は既知とされ、B. Wang（2025。冪零軌道に付く周期の、大域のテータ持ち上げ）、Gomez--Zhu（2014。局所）、Furusawa--Morimoto（2025。ユニタリ群の鉤）、Gan--Ichino（2016。グロス--プラサド予想と局所テータ対応）が挙げられている。一段の展開は Lib、ポアンカレ写像とシーソー恒等式は New。
+\item \textbf{確かめていない所}：一段の展開、シーソー恒等式、ポアンカレ級数との一致の、証明の中身。ひもの長さが $j$ とともに $2\varrho + 1 - j$ と減ることは、空間の定義（\ref{sec:spaces}）から読んだ。最後の段（ひもが無くなる所）で何が起きるかは、読んでいない。
+\end{itemize}
+
 \subsection{四つの系列}\label{sec:threekinds}
 
 \begin{center}
@@ -4686,8 +4767,8 @@ $X$ が定値で、$\varphi \in \mathcal{A}(E^{\dim X}, (\kappa, e))$、$t : V_{
 \[
   \mathcal{W}_\varphi(r) = \psi_U\bigl(r\cdot\mathrm{inclX}(\mathrm{leviPart}(r))^{-1}\bigr)\cdot t_\varphi\bigl(\mathrm{leviPart}(r)\bigr)
 \]
-で定める（\lean{Grading.sourceFn}、\src{Lib/Weil/Periods/Equivariant.lean:291}。$\psi_U$ はべき単な部分の生成的な指標 \lean{Grading.unipotentChar}、$t_\varphi$ は定理~\ref{thm:istheta} のもの）。連続で、有理点について左不変で、べき単な部分については $\psi_U$ で変換する（\lean{Grading.IsEquivariant}）。
-\item $U(V)$ の上の保型形式 $y$ の\textbf{ベッセル周期}：$\int_{[R]}\mathcal{W}_\varphi(r)\,\overline{y(rg)}\,dr$。\interp $y$ の、$\varphi$ に沿った「フーリエ係数」にあたる量である。
+で定める（\lean{Grading.sourceFn}、\src{Lib/Weil/Periods/Equivariant.lean:291}。$\psi_U$ はべき単な部分の生成的な指標 \lean{Grading.unipotentChar}、$t_\varphi$ は定理~\ref{thm:istheta} のもの）。連続で、有理点について左不変で、べき単な部分のうち次数を $2$ 以上上げる元（$U^{\ge 2}$）については $\psi_U$ で変換する（\lean{Grading.IsEquivariant}）。
+\item $U(V)$ の上の保型形式 $y$ の\textbf{ベッセル周期}：$\int_{[R]}\mathcal{W}_\varphi(r)\,\overline{y(rg)}\,dr$。Lean では、この積分は、一般の $V$ についてではなく、$V = Y_0$ について定義されている（\lean{Data.besselPeriod}。\src{New/UpperBound/Seesaw/PoincareMap.lean}）。一般の $V$ について Lib にあるのは、関数 $\mathcal{W}_\varphi$、同変性、一段の展開（補題~\ref{rel:lem:unfold}）である。定義の全体と、証明の中の役割は、\ref{sec:besselrole} にまとめた。\interp $y$ の、$\varphi$ に沿った「フーリエ係数」にあたる量である。
 \end{itemize}
 \end{definition}
 

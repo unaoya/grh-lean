@@ -17,12 +17,12 @@
 <ul>
 <li><p><span class="math inline">\(U(1)(\mathbb{A})\)</span> の保型指標 <span class="math inline">\(\psi\)</span> で、重さが <span class="math inline">\(0\)</span>（無限素点で自明）のもの。</p></li>
 <li><p><span class="math inline">\(E\)</span> の有限素点の有限集合 <span class="math inline">\(Q\)</span>（<strong>モジュラス</strong>）。</p></li>
-<li><p>各有限素点 <span class="math inline">\(w\)</span> での、剰余体の指標 <span class="math inline">\(\psi^{\flat}_w : \mathbb{F}_w^\times \to \mathbb{C}^\times\)</span>（<strong>分岐の部分</strong>。<span class="math inline">\(\psi\)</span> の <span class="math inline">\(w\)</span> での単数への制限が、<span class="math inline">\(\psi^{\flat}_w\)</span> を通る）。</p></li>
+<li><p>各有限素点 <span class="math inline">\(w\)</span> での、剰余体の指標 <span class="math inline">\(\psi^{\flat}_w : \mathbb{F}_w^\times \to \mathbb{C}^\times\)</span>（<strong>穏やかな部分</strong>。<span class="math inline">\(\psi\)</span> の <span class="math inline">\(w\)</span> での単数への制限が、<span class="math inline">\(\psi^{\flat}_w\)</span> を通る）。</p></li>
 </ul>
 <p>条件は三つ：<span class="math inline">\(w \notin Q\)</span> では <span class="math inline">\(\psi^{\flat}_w = 1\)</span>。<span class="math inline">\(Q\)</span> は複素共役 <span class="math inline">\(\bar Q\)</span> と交わらない。<span class="math inline">\(Q\)</span> の素点のノルムは <span class="math inline">\(M\cdot N\)</span> と素（<span class="math inline">\(M\)</span> はデータの数、<span class="math inline">\(N\)</span> はレベル）。</p></li>
 <li><p><strong>モジュラスのノルム</strong>は <span class="math inline">\(N(Q) = \prod_{w \in Q} q_w\)</span>（<span class="math inline">\(q_w\)</span> は剰余体の元の数。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Fields/LevelAndTwists.lean#L280"><code>TameChar.normQ</code></a>）。</p></li>
 <li><p><strong>ひねり</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Fields/LevelAndTwists.lean#L283"><code>Twist</code></a>）とは、(1) のうち、<span class="math inline">\(Q\)</span> のすべての素点で <span class="math inline">\(\psi^{\flat}_w \ne 1\)</span> のもの。つまり、<span class="math inline">\(Q\)</span> はちょうど <span class="math inline">\(\psi\)</span> が分岐する素点の集合である。</p></li>
-<li><p><strong><span class="math inline">\(m\)</span> 重のひねり</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Fields/LevelAndTwists.lean#L374"><code>MFoldTwist</code></a>）とは、ひねりのうち、<span class="math inline">\(1 \le n \le m\)</span> と <span class="math inline">\(w \in Q\)</span> のすべてで <span class="math inline">\((\psi^{\flat}_w)^{n} \ne 1\)</span> のもの。このとき、冪 <span class="math inline">\(\psi^n\)</span>（<span class="math inline">\(1 \le n \le m\)</span>。モジュラスは同じ <span class="math inline">\(Q\)</span>、分岐の部分は <span class="math inline">\((\psi^{\flat}_w)^{n}\)</span>）もひねりになる（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Fields/LevelAndTwists.lean#L390"><code>MFoldTwist.powTwist</code></a>）。</p></li>
+<li><p><strong><span class="math inline">\(m\)</span> 重のひねり</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Fields/LevelAndTwists.lean#L374"><code>MFoldTwist</code></a>）とは、ひねりのうち、<span class="math inline">\(1 \le n \le m\)</span> と <span class="math inline">\(w \in Q\)</span> のすべてで <span class="math inline">\((\psi^{\flat}_w)^{n} \ne 1\)</span> のもの。このとき、冪 <span class="math inline">\(\psi^n\)</span>（<span class="math inline">\(1 \le n \le m\)</span>。モジュラスは同じ <span class="math inline">\(Q\)</span>、穏やかな部分は <span class="math inline">\((\psi^{\flat}_w)^{n}\)</span>）もひねりになる（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Foundation/Fields/LevelAndTwists.lean#L390"><code>MFoldTwist.powTwist</code></a>）。</p></li>
 <li><p><strong>自明なひねり</strong> <span class="math inline">\(1\)</span> は、自明な指標で、<span class="math inline">\(Q = \emptyset\)</span>。</p></li>
 </ol>
 </div>
@@ -58,7 +58,7 @@
 </tr>
 <tr class="odd">
 <td style="text-align: left;">シーソー恒等式</td>
-<td style="text-align: left;">ひねりごとに成り立つ（定理 <a class="ref" href="sec-seesaw.html#thm:seesaw">4.4</a>）</td>
+<td style="text-align: left;">ひねりごとに成り立つ（定理 <a class="ref" href="sec-seesaw.html#thm:seesaw">4.8</a>）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">下界 C</td>

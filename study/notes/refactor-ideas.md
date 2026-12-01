@@ -691,3 +691,9 @@ Lean の側：`trivialLiftLogConstant_spec` の証明は、まさにこの形（
 54. 変数名・記号の重なり：IsSpread の添字の型 `Θ`、`IsMainSummandLike` の `t`（Data.t = 5r と同じ名前）、`JetConjugatesAndBounds` の `L`（写像と自然数）、TriangleNorms の `κ`（二つの定数）、TwistedLattice のひねり `ξ`（ほかは ϑ）、素数の `l`、注釈の重さ `κ(τ)`（文書は w）、注釈の Ξ（周期と試験形式）、`PrimePadicIso` を `κ` と書く docstring。短い名前が同じで中身が違う宣言（`exists_inner_weightedChain_eq` が二つ）。
 55. 古い docstring：`lift_ofAlgForm_eq_smul`（「There is a number β」のまま。主張は式）、DefiniteThetaLift の冒頭、`algebraicPartMean_spec`（「Some geometric mean」）、定数を κ と呼ぶが変数は c。「flat pair」と `HasEmptyRow`。Kernel などが核の入力を data／datum と呼ぶ。
 56. `IsSchwartzVector` は、`IsRapidDecay` のような名前にすると、シュワルツ関数（datum）と紛れない（文書は「急減少のベクトル」にした）。
+
+### 2026-12-01 の追記：ベッセル周期（文書の `sec:besselrole`）と、検証から出た候補
+
+57. **ベッセル周期の定義を、Lib の一般の形に置く。**いまは `Data.besselPeriod`（`New/UpperBound/Seesaw/PoincareMap.lean`）が、Y_0 についてだけ定義している。次数付け、ベッセル群、源の関数、同変な関数、一段の展開（`integral_besselGroup_unfold`）は、一般の V = X ⊕ J_s について Lib にある。周期の定義も Lib の一般の形にすれば、定義と道具が同じ所に揃う。`poincareAt`（リースの表現で周期を表す元）も、同じく一般にできるかもしれない。まだ依頼にしていない。
+58. **A(a) を、格子の側のノルム（または余体積）の言葉で述べる。**いまの A(a) は、保型形式の側の共役でのノルムの上界で、主不等式の証明の中で `normSqAt_targetLattice` で読み替えてから、ハダマールの不等式で余体積にしている。格子の言葉で述べれば、四つの定理（A(a)・A(b)・B・C）が、文字どおり同じ対象についての主張になり、読み替えが要らない。A(a) の主張に格子が入るので、読みやすさとの兼ね合い。
+59. **main ≥ 0（`mainAmount_nonneg`）を、主不等式の入力の一つとして表に並べる。**これは、四つの定理の外から、jet の大きさと素数の和の評価（`jetSize_sub_primeSum_mem_Icc`）が主不等式に入る、ただ一つの経路。Lean の注釈（`MainInequality.lean`）は、すでに入力の一つに数えている。C の結論を、main + loss ≥ 0 を使わない形にする手もある。
