@@ -814,3 +814,24 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 - `Main.lean`：今の `New/Main.lean`（69 行。臨界線、リーマンのゼータ）を、**そのまま**残す。リーマン予想の所だけが見えるファイル。
 （`src/` 直下の `Main.lean`、`Statements.lean` もそのまま。）
 
+### 2026-12-01 の追記：三つの定理のまとまりを、互いに独立にする（人が決めた方針）
+
+**方針（人）**：UpperBound（ゴール A(a)・A(b)）、Spanning（ゴール B）、GoodTwists + LowerBound（ゴール C）の三つを、互いに依存しない状態にする。その上に、主不等式のファイル、リーマン予想までのファイル、ゴールのファイル（Main）。
+
+**いまの行き来**（印 snap-20261201-3。`layout-split.tsv` の割り振り + A(a)(b) を UpperBound + `D.poincare` の閉包を PoincareMap、として数えた。使われる宣言の数）
+
+| 向き | 数 | 中身 |
+|---|---|---|
+| U → S | 4 | `normalizedPoincare`、`projectedPoincare`、`scaledInclusion`、`exists_lowerChain_poincare_eq`（s𝔭 の定義と、下の列の持ち上げとの一致） |
+| S → U | 12 | `RamifiedSourceForm`・`centralRep`・次元の補題 2、`gradingY`、`poincareAt`・`inner_poincareAt`、行列の整性 2、`invGainFactor`(+pos)、`seesaw_identity` |
+| U → L | 3 | `targetLattice`、`mem_integralVectors_targetLattice`、`Θ` |
+| L → U | 8 | `IsShort`・`span_isShort_eq_top`、`jetSize_le_add`、`sum_localPrimeSumTotal_mul_log_le`、`goodProjTranslate_…` 2、`cyclotomicPlaceOrder`、`chosenLevel_inf_trivialOn_le` |
+| L → S | 4 | `finrank_targetForm_ne_zero`、`decreasingPosition_paramW`、`IsSteep.stationaryPeriodPoint`(+spec) |
+
+ほとんどは、対象の定義とその基本の性質で、下のまとまりへ下ろせば済む（閉包は軽い：`goodProjTranslate_…` が UpperBound/Objects の 85 個を引くのが最大）。**配置だけでは解けないものが二つある。**
+
+**81　定理 B を、正規化の定数の無い形で述べる。**B（`enough_forms`）の主張は s𝔭 = `normalizedPoincare` で書いてあり、その定義はシーソーの定数 `seesawConst`（`seesaw_identity` から取る。UpperBound の 509 個を引く）と整除性の定数 `invGainFactor` を含む。B が言うのは像の次元だけで、0 でない定数倍で像は変わらない（`range_normalizedPoincare` が、いまその言い換えをしている）。B を「`goodPoincare` を分岐した源に制限したもの」の像で述べ、定数倍で像が変わらないことは、定理 A の側か主不等式のファイルで使う。主張の書き換え（数学の中身は同じ）。
+**82　下界が使う「dim 𝒯 ≠ 0」を、仮定にする。**`Rows.twistFactor_ne_zero`（`OneLift/ComparisonOperator/GluingMaps.lean`）が `finrank_targetForm_ne_zero`（＝定理 B (a)。閉包は Spanning のほぼ全部）を使う。下界の中では `0 < dim 𝒯` を仮定として受け取り、定理 C の出口で場合分けする（dim 𝒯 = 0 なら、族は空で、C の結論は 0 ≤ c + 2δ となり自明に成り立つはず。確かめていない）か、C の仮定に足して主不等式のファイルで B (a) を渡す。主張の書き換え。
+
+**配置で解けるもの**：PoincareMap（ポアンカレ写像の構成。約 1,130 個。Appendix の残り 15 個もここ）を上界の下へ。分岐した源・`centralRep`・`gradingY`・`poincareAt`・行列の整性は AutomorphicForm／PoincareMap へ。`targetLattice`・`Θ` は ThetaLift（と格子）へ。`IsShort` などの小さな補題は、対象の隣へ。s𝔭 の定義と `exists_lowerChain_poincare_eq` は UpperBound（定理 A の出口）へ。
+
