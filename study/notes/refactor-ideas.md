@@ -880,3 +880,19 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 - **案**：`h_chain` を、任意の点 g_m ∈ G_m についての補題に取り出す。主張は「弱い係数 Ψ、‖σφ‖² ≤ e^B なら、‖σ(C_Ψφ)(g_m)‖² ≤ exp(B + Σ_j rowSizeSum(j) + 2(m x^30 + x^60 + m x^50))」（または `sum_rowSizeSum_le` まで入れて chainSize の形）。`weylNormSq_restrictedChain_le` は、これと制限・`chainSize_sub_le` を合わせるだけになる。
 - **確かめたこと**：証明の本文を読んだ。`h_chain` は、g を `Pi.mulSingle m (borderU y)` に取っているが、使っているのは `chainCombination_eq_sum` と項ごとの評価だけで、点が diag(y,1) であることは使っていない（と読める。ビルドでは確かめていない）。
 - 2026-12-01：依頼を出した（`refactor-handoff.md`「上の列の反復持ち上げの大きさを、一つの補題に」。段 M の後でよい、とした）。整除性の側には、対応する独立の補題 `gaugeLe_chainCombination` がもうある。
+
+## 2026-12-02 の追記：候補 90（UpperBound の中の Seesaw・Size・Divisibility を互いに読まない形に）
+
+印 snap-20261201-5 で調べた（import の行と、宣言の依存）。依頼はまだ出していない。
+
+- **Seesaw → Divisibility**（import 4 行、使う宣言 3）
+  - `SeesawIdentity` ← `ChainValuation`：使うのは `restrictTranslation`、`restrictTranslation_spec`（と補題 `mem_integralAfter_of_mem_admissibleTranslations`）。UpperBound のほかの宣言を使わない。→ 平行移動の定義の側（ThetaLift）か Seesaw へ。
+  - `SeesawIdentity` ← `MarkedPrimes`、`JetExponent`：宣言は何も使っていない。→ import を消す。
+  - `UnfoldingStages` ← `CharactersAtLevel`：使うのは `doubleLiftChain_eq_zero_of_ramified`。それが `CharactersAtLevel` の 4 宣言と、`Size/ShortColumns` の `scalingPrimitive`・`orbitPrimitive` の 6 宣言を使う。→ この 11 宣言（「分岐した形式では、二重の持ち上げが消える」）を、Seesaw より下の共通の場所へ。
+- **Seesaw → Size**（import 1 行、`GoodDatum` ← `ShortColumns`）：直接使う宣言は無い。→ import を消す。
+- **Divisibility → Size**（import 5 行、使う宣言 24）。三種類ある。
+  - (a) `CompositeLiftSize` は大きさのファイルなのに Divisibility にある（`ArchimedeanSize` の 5 宣言を使う）。→ ファイルごと Size へ。
+  - (b) `ShortColumns` に、A(b) だけが使う定義が 8 つある：`IsCollision`、`IsExceptional`、`IsSmallNonsplit`、`ceilLogLifts`、`collisionExponent`、`collisionSum`、`o₀`、`transferExponent`。→ Divisibility へ。
+  - (c) 本当に共通の量：`gain`、`loss`、`allowedLoss` と補題、`smallNonsplitPrimes`、`IsPlusMinusOneModLifts`、`gain_eq_zero`、`sum_allowedLoss_mul_log_le`、`sum_height_mul_columnCount_le`。A(a) は、`chainSize_sub_le` と定数 c_B（`invGainFactor`）を通して使う。→ 共通の場所へ（UpperBound の中の共通のフォルダか、`localPrimeSum` のある NumberTheory/Size）。
+- できあがり：Seesaw、Size、Divisibility が互いに読まない。共通の宣言は約 25。`ShortColumns` に残るのは A(a) だけの「値が短い形式が張る」5 宣言。
+- 確かめていないこと：ビルド。import を消せるかは、宣言の依存から見ただけ（記法や属性だけを使う import は見えない）。
