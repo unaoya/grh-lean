@@ -1701,145 +1701,24 @@ $(\kappa, e)$ を重さ、$n$ を階数とする。素点 $\tau$ ごとの、整
 \begin{itemize}[leftmargin=*]
 \item \textbf{Lean には、最高ウェイトに名前の付いた定義が無い。}\lean{hcParameter}、\lean{jumps} の式と注釈の中に、$e_\tau + \ell_{\tau,i}$ の形で現れる。
 \item \textbf{最高ウェイトは、表現を決める。}整数の減少列 $\mu(\tau)$ は、$\mathrm{GL}_n$ の既約な有理表現（最高ウェイトが $\mu(\tau)$ のもの）を決める。行の長さ $(\ell_{\tau,0}, \dots, \ell_{\tau,n-1})$ が多項式表現の部分、$e_\tau$ が行列式のべきである。
-\item 重さ $(\kappa, e)$ は、群 $\prod_\tau \mathrm{GL}_n$ の既約な表現（最高ウェイトが $\mu(\tau)$ のもの）を決める。Lean では、その表現の空間（\textbf{ワイル加群}）の基底の添字の集合が \lean{WeylIndex}（ヤング図形の列への、標準の詰め方）で、群の作用の行列が \lean{weylRep}（シューア行列 $S_\kappa(g)$ に $\prod_\tau\det(g_\tau)^{e_\tau}$ を掛けたもの）である。値の空間 $V_{\kappa, e}$ と、その上の作用 $\mathrm{rep}_{\kappa,e}$ は、\ref{sec:algforms} で定めた。既知の理論で、Lib にある。文献は、Lean の注釈によれば De Concini--Eisenbud--Procesi（1980）、Akin--Buchsbaum--Weyman（1982）（\src{Lib/GLn/SchurModule/MinorBasis.lean}）。
 \end{itemize}
 
-\subsection{保型形式の重さ：定値の場合と、定値でない場合}\label{young:sec:formweight}
+\textbf{重さは、表現（値の空間）を決める。}
 
-ユニタリ群の上の保型形式は、無限素点での振る舞い（重さ）を決めて考える。その決め方が、空間が定値かどうかで違う。
-
-\textbf{定値の空間。}階数 $n$ の標準の定値空間の上の、重さ $(\kappa, e)$ の代数的保型形式（\ref{sec:algforms}。\lean{AlgForm}）は、関数 $\varphi : G_f \to V_{\kappa, e}$ で、値がワイル加群に入る。ヤング図形は、\textbf{値の空間}として直接現れる。
-
-\textbf{定値でない空間。}符号が混ざった空間（Alpöge の証明の $Y_j$、$W_j$ など）では、無限素点の群がコンパクトでないので、重さは、離散系列の表現を一つ選ぶことで決める。Lean では、無限素点ごとのハリシュ=チャンドラのパラメータ（の $2$ 倍の整数のベクトル $\mathrm{hc}$）を与え、それから決まる $G_\infty$ の上の関数（離散系列の行列係数から作る核。\lean{typeKernel}）で、保型形式の重さを指定する（\lean{Space.Form}）。ここには、ヤング図形は直接は現れない。
-
-\begin{definition}[ヤング図形から決まるハリシュ=チャンドラのパラメータ]\label{def:hcparam}
-\leanhead{\lean{hcParameter}、\lean{IsHCParam}}{Lib/Adelic/Hecke/MatrixWeightsAndSubstitutions.lean:57、Lib/GLn/SchurModule/SchurOrthogonality.lean:93}
-重さ $(\kappa, e)$ と階数 $n$ について、整数
-\[
-  \mathrm{hc}_{\kappa,e}(\tau, i) = 2\mu_i(\tau) + n - 1 - 2i\qquad(\tau \in \Phi,\ i = 0, \dots, n-1)
-\]
-を置く（\lean{hcParameter}。$\mu_i(\tau)$ は定義~\ref{def:weight} の最高ウェイト）。$I$ を元の個数が $n$ の有限集合とする。整数の族 $\mathrm{hc} = (\mathrm{hc}_{\tau, j})_{\tau \in \Phi,\ j \in I}$ が\textbf{重さ $(\kappa, e)$ のパラメータ}であるとは、各素点 $\tau$ で、$j \mapsto \mathrm{hc}_{\tau, j}$ が単射で、どの $j \in I$ についても、ある $i < n$ で $\mathrm{hc}_{\tau, j} = \mathrm{hc}_{\kappa,e}(\tau, i)$ となることである（\lean{IsHCParam}）。
-\end{definition}
+\begin{definition}[重さと、値の空間]\label{th:def:weight}
+\leanhead{\lean{conjWeylRep}、\lean{Space.weightRep}、\lean{weylNormSq}}{Lib/GLn/SchurModule/SchurOrthogonality.lean:77、Lib/GLn/SchurModule/WeightRepresentation.lean:24、Lib/GLn/SchurModule/GramMatrix.lean:287}
 \begin{itemize}[leftmargin=*]
-\item $\tfrac12\mathrm{hc}_{\kappa,e}(\tau, i) = \mu_i(\tau) + \tfrac{n-1}{2} - i$ は、最高ウェイト $\mu$ に、正のルートの和の半分 $(\tfrac{n-1}{2}, \tfrac{n-3}{2}, \dots, \tfrac{1-n}{2})$ を足したもの（ハリシュ=チャンドラのパラメータ）である。$i$ について狭義に減るので、$\mathrm{hc}_{\tau, j}$ の大きさの順位が、$i$ を一通りに決める（Lean の注釈による）。
-\item \textbf{記号。}Lean は、パラメータを $2$ 倍した整数のベクトルで持つ（変数名 \texttt{l}、型 \lean{HCParam}）。この文書では、それを $\mathrm{hc}$ と書き（Lean の $l$ にあたる）、パラメータそのもの（半整数）が要る所は $\mathrm{hc}/2$ と書く。行の長さ $\ell$ とも、保型形式の空間の記号 $\mathcal{A}(S, \lambda)$ の $\lambda$（重さ一般）とも紛れないようにするためである。
-\end{itemize}
-定値の空間の代数的保型形式 $\varphi$ は、パラメータ $\mathrm{hc}$ の最高ウェイトベクトル $v^+$（\lean{highestVector}）を使って、アデールの群の上の関数 $F_\varphi(g) = \langle v^+, \rho(g_\infty^{-1})\varphi(g_f)\rangle$ に直せる（\lean{ofAlgForm}。$\langle\cdot,\cdot\rangle$ はグラム行列による内積）。こうして、ヤング図形で書いた重さと、パラメータで書いた重さが、同じ保型形式の二つの書き方になる（同型であることは \lean{Space.toAlgForm}。定義~\ref{def:formspace} の後の注意）。
-
-\begin{definition}[隔たりの条件]\label{def:hasgap}
-\leanhead{\lean{HCParam.HasGap}}{Lib/DiscreteSeries/HarishChandra/Parameters.lean:122}
-$I$ を元の個数が $n$ の有限集合、$\gamma$ を自然数、$s : I \to \{\pm 1\}$ を符号、$\mathrm{hc} : I \to \mathbb{Z}$ とする。$\mathrm{hc}$ が符号 $s$ について\textbf{隔たり $\gamma$ を持つ}とは、次の三つを満たすことである。
-\begin{enumerate}[label=(\roman*),nosep]
-\item $j \mapsto \mathrm{hc}_j$ は単射（正則）。
-\item すべての $j \in I$ で $\mathrm{hc}_j + n - 1$ は偶数（$\mathrm{hc}_j/2 \in \tfrac{n-1}{2} + \mathbb{Z}$）。
-\item $s_j \ne s_{j'}$ となるすべての $j, j' \in I$ で $|\mathrm{hc}_j - \mathrm{hc}_{j'}| \ge 2\gamma$（$\mathrm{hc}/2$ で、差が $\gamma$ 以上）。
-\end{enumerate}
-\end{definition}
-\begin{itemize}[leftmargin=*]
-\item 空間は現れない（\ref{sec:groups} の場合 (A)）。符号 $s$ は (iii) にだけ使う。Lean でも整数 $l = \mathrm{hc}$ で書き、符号の変数名は $\varepsilon$、隔たりの変数名は $h$ である。
-\item (iii) は、パラメータが、コンパクトでないルートの壁から $\gamma$ 以上離れていることを言う。Alpöge の証明では、これが、保型形式の重さを与える核が良い性質（\lean{IsCuspKernel}）を持つこと、したがって、その重さの保型形式の空間が\textbf{有限次元}であること（\lean{isCuspKernel_typeKernel_paramW} と、それに続く有限次元性。New）の仮定になる。データ $D$ の間隔 $\Delta = 2r^8$ は、$\gamma = \Delta$ としてこの隔たりを与えるためにある（\ref{sec:younggap}）。
-\item 離散系列の理論は既知で、Lib にある。Lean の注釈が挙げる関連の結果は、Flensted-Jensen の関数と最低の $K$ 型など（\src{Lib/DiscreteSeries/HarishChandra/Parameters.lean} の冒頭）。
-\end{itemize}
-
-\subsection{テータ持ち上げと、重さ}\label{sec:youngtheta}
-
-Lean には、テータ持ち上げが二種類ある。ヤング図形の入り方が違う。
-\begin{itemize}[leftmargin=*]
-\item \textbf{定値の場合の持ち上げ}（核による、有限和の持ち上げ。\ref{sec:kernel}、\ref{sec:lift}）：ヤング図形は、\textbf{必ず入力である。}核の型 \lean{Kernel} は、二つの階数 $n$、$n'$、ヤング図形 $\kappa$、二つの行列式のべき $e$、$e_1$、レベル $K$、核の空間 $S$ を引数に持ち、持ち上げは、重さ $(\kappa, e)$ の代数的保型形式を、重さ $(\kappa, e_1)$ の代数的保型形式に送る（\lean{Kernel.lift}）。両側で\textbf{同じヤング図形} $\kappa$ を使う。
-\item \textbf{一般の（解析的な）持ち上げ}（\lean{Space.lift}）：核の空間の元 $\phi$ と、群の上の関数 $y : G \to \mathbb{C}$ から、関数 $h \mapsto \int_{\Gamma\backslash G}\theta(\omega(g, h)\phi)\,y(g)\,dg$ を作る。引数にヤング図形は無い。定値でない空間の保型形式の重さは、パラメータ（定義~\ref{def:hcparam}）で与える。
-\end{itemize}
-二つは、定理~\ref{thm:istheta}（代数的な持ち上げは、解析的なテータ持ち上げを計算している）でつながる。
-
-\begin{definition}[持ち上げの重さの条件]\label{def:liftweight}
-\leanhead{\lean{IsLiftWeight}、\lean{FitsRanks}}{Lib/Weil/CompactLift/ThetaKernelDefs.lean:82、Lib/Adelic/Hecke/MatrixWeightsAndSubstitutions.lean:34}
-自然数 $n$、$n'$、重さ $(\kappa, e)$、写像 $e_2 : \Phi \to \mathbb{Z}$ について、重さ $(\kappa, e)$ が、指数 $e_2$ に沿って階数 $n$ から階数 $n'$ に\textbf{上がる}とは、次の三つを満たすことである（\lean{IsLiftWeight}。Lean では、階数を有限集合 $n$、$n'$ で与え、その元の個数だけを使う）。
-\begin{enumerate}[label=(\roman*),nosep]
-\item $n < n'$。
-\item すべての $\tau \in \Phi$ と、$n < h < n'$ となるすべての $h$ で、$\kappa_\tau(h) = 0$。
-\item すべての $\tau \in \Phi$ で $e_\tau = e_2(\tau) + \kappa_\tau(n)$。
-\end{enumerate}
-(ii) と $n \le n'$ を合わせたものが \lean{FitsRanks} である。
-\end{definition}
-このとき、テータ核（例~\ref{ex:thetakernel}）は、階数 $n$ の側の重さ $(\kappa, e)$ の保型形式を、階数 $n'$ の側の重さ $(\kappa, e_1)$ の保型形式に送る。$e_1$、$e_2$ は、核を作る二つの保型指標 $\mu_1$、$\mu_2$ の重さである（例~\ref{ex:thetakernel}）。
-
-(iii) が、持ち上げで重さが動く規則である。階数 $n$ の側では、高さ $n$ の列は行列式のべきにすぎない。持ち上げた先の階数 $n'$ の側では、それが本物の、高さ $n$ の列になる。つまり、\textbf{持ち上げると、行列式のべきと指標の重さの差 $e_\tau - e_2(\tau)$ が、高さ $n$ の列の本数になる。}
-
-同じ規則は、ガロア表現の理論の中の持ち上げにも出てくる（\lean{exists_theta_lift_heckePoly}。主張を読んだ）：階数 $n \ge 1$、重さ $(\kappa, e)$ の $0$ でない保型形式と、重さ $c \le e$ で穏やかな部分が自明な $U(1)$ の指標と、$s > n$ について、階数 $n + s$、重さ $(\kappa', 0)$ の $0$ でない保型形式があって、球的な素点を引き継ぐ。分解する球的な素点でのヘッケ多項式は、根を指標の値でずらすと、元の多項式に、指標から来る $s$ 個の一次式を掛けたものになる。ここで
+\item $(\kappa, e)$ を重さ（定義~\ref{def:weight}）とする。群の記号 $G_\infty$（無限素点の成分）、$\Gamma$（有理点）は、\ref{sec:groups} のもの。
+\item 重さ $(\kappa, e)$ は、$G_\infty$ の有限次元の既約な表現 $V_{\kappa, e}$ を決める：無限素点 $\tau$ ごとに、ヤング図形 $\kappa_\tau$ のワイル加群に行列式の $e(\tau)$ 乗を掛けた表現を取り、$\tau$ について掛け合わせたもの。Lean では $V_{\kappa, e}$ を座標のベクトルの空間（\texttt{WeylIndex n κ → ℂ}。添字 \lean{WeylIndex} はヤング図形の標準的な詰め方）として持ち、表現は \lean{conjWeylRep}（成分ごとに共役を取った行列で働く）。
+\item 有理点の群 $\Gamma$ の $V_{\kappa, e}$ の上の表現
 \[
-  \kappa'_\tau(h) = \begin{cases}\kappa_\tau(h) & (h < n)\\ e_\tau - c_\tau & (h = n)\\ 0 & (h > n)\end{cases}
+  \mathrm{rep}_{\kappa, e} : \Gamma \longrightarrow GL(V_{\kappa, e})
 \]
-である。既知の結果で、Lib にある。文献は、Lean の注釈によれば Blasius--Rogawski（1993）、Shin（2011）、Harris--Soudry--Taylor（1993）（\src{Lib/GaloisRep/Main/ThetaLift.lean}）。
-
-\subsection{jet：ヤング図形で決まる微分}\label{sec:youngjet}
-
-（テータ関数、真空、ヴェイユ表現の定義は \ref{sec:weil} にある。）
-
-\textbf{$\tau$ の変数。}階数 $n$ と $n'$ の二つのエルミート空間の間の持ち上げを考える。テータ関数は、$E$ 上の $n' \times n$ 行列の空間 $V = \mathrm{Hom}$ に付く（\ref{sec:weil}）。$E$ は CM 体なので $V \otimes_{\mathbb{Q}}\mathbb{R} \cong \prod_{\tau \in \Phi} M_{n' \times n}(\mathbb{C})$ で、$V$ のアデールの点の無限素点の成分は、\textbf{無限素点 $\tau$ ごとに、複素数の $n' \times n$ 行列 $z_\tau$ を一つ}並べたものになる。行列 $z_\tau$ の成分を $z_{\tau, \beta, \alpha}$（$1 \le \beta \le n'$、$1 \le \alpha \le n$）と書く。シュワルツ関数 $\phi$ のテータ関数を、有限部分を $0$ にして無限素点の成分の関数と見て、ガウス因子を掛けると、変数 $z = (z_{\tau, \beta, \alpha})$ の整関数になる（\lean{entireTheta}）。「$\tau$ の変数」とは、行列 $z_\tau$ の $n'n$ 個の成分のことである。
-
-\begin{definition}[テイラー級数と jet]\label{def:jets}
-\leanhead{\lean{Space.jetSeries}、\lean{jet}、\lean{schurJet}}{Lib/Weil/ThetaExpansions/ThetaJets.lean:81、Lib/General/Algebra/PolynomialOperators.lean:42、Lib/Weil/ThetaExpansions/ThetaJets.lean:115}
-\leavevmode
-\begin{itemize}[leftmargin=*]
-\item \textbf{テータ関数のテイラー級数}（\lean{Space.jetSeries}）：$V$ を階数 $n$ のエルミート空間とする。複素数 $c$（\textbf{尺度}）について、線形写像
-\[
-  \mathrm{jetSeries}_V(c) : \mathcal{S}(V) \to \mathbb{C}[[z_{\tau, \beta}]]_{(\tau, \beta) \in \Phi \times \{1, \dots, n\}}
-\]
-を、多重指数 $d$ の単項式 $z^d$ の係数が $c^{|d|}/d!\cdot\theta_V(v_d \otimes \phi)$ となるものとする（$v_d$ は単項式 $z^d$ のフォック模型のベクトル）。
-\item \textbf{jet}（\lean{jet}）：多項式 $Q$ と冪級数 $G$ について
-\[
-  \mathrm{jet}(Q, G) = \sum_d d!\;\mathrm{coeff}_d(Q)\,\mathrm{coeff}_d(G).
-\]
-\item \textbf{シューア jet}（\lean{schurJet}）：自然数 $n$、$n'$ とヤング図形 $\kappa$ について、線形写像
-\[
-  \mathrm{schurJet}_\kappa : \mathbb{C}[[z_{\tau, \beta, \alpha}]] \to M_{W' \times W}(\mathbb{C}),\qquad
-  \mathrm{schurJet}_\kappa(F)_{i'i} = \mathrm{jet}(P_{i'i}, F)
-\]
-とする。$P_{i'i}$ は、変数の行列の族 $z = (z_\tau)$ のシューア行列 $S_\kappa(z)$（\lean{schur}）の $(i', i)$ 成分の多項式、$W'$、$W$ は階数 $n'$、$n$ の側の値の空間の座標の集合（\lean{WeylIndex}）である。
+を、$\Gamma \to G \to G_\infty$（無限素点の成分）と \lean{conjWeylRep} の合成で定める（\lean{Space.weightRep}）。
+\item 値の空間には、正定値で成分が整数のグラム行列 $\mathrm{Gram}_\kappa$（\lean{weylGram}）による内積があり、$\xi \in V_{\kappa, e}$ のノルムの二乗を $\mathrm{weylNormSq}(\xi) = \mathrm{Re}(\xi^* \mathrm{Gram}_\kappa\,\xi)$ と書く（\lean{weylNormSq}）。
 \end{itemize}
 \end{definition}
-\begin{itemize}[leftmargin=*]
-\item $\mathrm{jet}(Q, G)$ は、多項式 $Q$ を微分作用素として $G$ に当て、$0$ での値を取ったもの $Q(\partial)G|_0$ である。
-\item $V$ の符号がすべて $+1$ で、$\phi$ が有限部分（\ref{sec:weil}）に入るとき、$\mathrm{jetSeries}_V(c)\,\phi$ は、$z \mapsto \Theta_\phi(cz)$ の $0$ でのテイラー級数になる（Lean の注釈による。原点を通る直線ごとに \lean{Space.taylor_line_eq_subst_jetSeries} で示してある）。
-\item シューア jet には、空間は現れない（\ref{sec:groups} の場合 (A)。Lean では $n$、$n'$ は添字の有限集合）。使う所では、$F$ は $\mathrm{Hom}(X, X')$ の上のテータ関数のテイラー級数である。
-\item jet 一般には、ヤング図形は入っていない。入るのは、$Q$ として、ヤング図形から決まる多項式（シューア行列の成分、列ごとの小行列式の積）を取る所である。
-\end{itemize}
-
-\textbf{行の長さは、微分の階数である。}
-\begin{theorem}[テータ核の成分は jet で、微分の階数は行の長さ]\label{thm:rowjet}
-\leanhead{\lean{thetaKernel}、\lean{aeval_smul_X_schur}、\lean{weylNormSq_schur_le}}{Lib/Weil/CompactLift/ThetaKernelDefs.lean:360, 294、Lib/GLn/SchurModule/SchurNorm.lean:212}
-自然数 $n$、$n'$ とヤング図形 $\kappa$ が \lean{FitsRanks}（定義~\ref{def:liftweight} の (ii) と $n \le n'$）を満たすとする。$\ell_{\tau, i}$ を、階数 $n'$ で読んだ第 $i$ 行の長さ（定義~\ref{def:weight}）とし、$P_{i'i}$ を定義~\ref{def:jets} のものとする。
-\begin{enumerate}[label=(\alph*)]
-\item \textbf{核の成分は jet}（テータ核の定義。\lean{thetaKernel}）：重さが定義~\ref{def:liftweight} の条件を満たすとき、尺度 $c$ のテータ核の、シュワルツ関数 $\phi$ での行列は
-\[
-  \mathrm{jetMap}(\phi) = \mathrm{schurJet}_\kappa\bigl(\mathrm{jetSeries}(c)\,\phi\bigr),\qquad
-  \mathrm{jetMap}(\phi)_{i'i} = P_{i'i}(\partial)\,\mathrm{jetSeries}(c)\,\phi\,\big|_{z = 0} .
-\]
-\item \textbf{微分の階数の合計は、箱の数}（\lean{aeval_smul_X_schur}）：すべての $t \in \mathbb{C}$ で $P_{i'i}(tz) = t^{\mathrm{box}_{n'}(\kappa)}P_{i'i}(z)$。ここで $\mathrm{box}_{n'}(\kappa) = \sum_{\tau}\sum_{h < n'}h\,\kappa_\tau(h) = \sum_\tau\sum_{i < n}\ell_{\tau, i}$ は、高さ $n'$ 未満の列の箱の総数である（\lean{boxes}）。
-\item \textbf{行ごとの階数は、行の長さ}（\lean{weylNormSq_schur_le}）：複素行列の族 $z = (z_\tau)$、$z_\tau \in M_{n' \times n}(\mathbb{C})$ について、実数 $\eta_{\tau, i} \ge 0$（$\tau \in \Phi$、$i < n$）があって、すべての $\tau$ で
-\[
-  \sum_{i < n}\eta_{\tau, i} \le \sum_{\beta, \alpha}|z_{\tau, \beta, \alpha}|^2
-\]
-で、値の空間のすべてのベクトル $\xi$ について
-\[
-  \mathrm{weylNormSq}\bigl(S_\kappa(z)\,\xi\bigr) \;\le\; \prod_{\tau \in \Phi}\prod_{i < n}\eta_{\tau, i}^{\;\ell_{\tau, i}}\cdot\mathrm{weylNormSq}(\xi) .
-\]
-\end{enumerate}
-\end{theorem}
-\begin{itemize}[leftmargin=*]
-\item \textbf{(c) の $\eta_{\tau,i}$ は「あって」のまま}である。証明では、$z_\tau^*z_\tau$ の固有値（$z_\tau$ の特異値の二乗）を並べたものを取る（証明の冒頭を読んだ。並べ方は \lean{exists_enum_prod_le} が与える）。
-\item (c) は、$S_\kappa(z)$ が、$z_\tau$ の $i$ 番目の方向について、次数 $\ell_{\tau, i}$ の多項式として振る舞うことを言っている。だから、(a) の微分は、\textbf{素点 $\tau$ の変数 $z_\tau$ について、第 $i$ 行の長さ $\ell_{\tau, i}$ の階数}の微分である。これが「行の長さが、微分の階数になる」の中身である。
-\item 一番分かりやすいのは、行が一本の場合である。素点 $\tau$ のヤング図形が長さ $\ell_\tau$ の行一本なら、ワイル加群は対称冪 $\mathrm{Sym}^{\ell_\tau}$ で、$S_\kappa(z)$ の成分は $z_\tau$ の成分の $\ell_\tau$ 次の単項式の一次結合になる。核の成分は、テータ関数を $z_\tau$ について合わせて $\ell_\tau$ 階微分したものである。下界の組の持ち上げがこの場合で、Lean の \lean{LValueData.rowLength} の注釈は「素点 $\tau$ での重さの一本の行の長さ。取る微分の階数」と書いている。
-\item 上の列のヤング図形 $\kappa_X$ では、a-place の第 $0$ 行が長い（長さ $a$ の部分を持つ）ので、a-place の変数について $a$ 階という高い階数の微分が現れる（\ref{sec:youngc}）。
-\item (a) は定義、(b)(c) は Lib の定理で、Alpöge の証明に固有の主張ではない（ワイル加群とシューア行列についての一般論）。(c) の文献は、Lean の注釈によれば Jantzen（2003）、Goodman--Wallach（2009）5 章、Howe（1995）（\src{Lib/GLn/SchurModule/SchurNorm.lean}）。核がこの形であること自体が、解析的なテータ持ち上げを計算していること（定理~\ref{thm:istheta}）の内容で、その文献は、Lean の注釈によれば Gross（1999）、Kashiwara--Vergne（1978）、Howe（1989）（\src{Lib/Weil/CompactLift/DefiniteThetaLift.lean}）。
-\item \interp ヴェイユ表現の無限素点の部分をフォック模型（多項式の空間）で書くと、重さ $\kappa$ の成分を取り出すことが、$\kappa$ のシューア行列の成分の多項式で微分することになる。
-\end{itemize}
-
-\begin{remark}[なぜ jet（微分）が出てくるか]\leavevmode
-\begin{itemize}[leftmargin=*]
-\item \textbf{微分が出てくるのは、保型形式が重さを持つから。}定理~\ref{thm:rowjet} (a) のとおり、$\mathrm{jetMap}(\phi)$ の成分は、テイラー級数に、シューア行列の成分の多項式を微分作用素として当てたものである。$S_\kappa(z)$ は、行列 $z$ がワイル加群の間に引き起こす写像の行列（\lean{schur} の注釈）なので、重さ $\kappa$ が、どの多項式で微分するかを決める。
-\item \textbf{ヤング図形の二つの役割。}ヤング図形は、保型形式の重さ（値の空間のワイル加群）として現れ、同時に、jet の方向と階数（どの多項式で、何階微分するか）として現れる。二つは同じヤング図形である。
-\end{itemize}
-\end{remark}
+既知の理論で、Lib にある。文献は、Lean の注釈によれば De Concini--Eisenbud--Procesi（1980）、Akin--Buchsbaum--Weyman（1982）（\src{Lib/GLn/SchurModule/MinorBasis.lean}）。
 
 \subsection{Alpöge の証明のヤング図形}\label{sec:youngc}
 
@@ -1943,45 +1822,6 @@ $\tau \in \Phi$ と $h \in \mathbb{N}$ について
   e_0 = 0,\qquad e_j(\tau) = \Bigl\lfloor\frac{n_{j-1}}{2}\Bigr\rfloor - w_j(\tau)\quad(j \ge 1)
 \]
 である（\lean{lastEntry}）。
-\begin{theorem}[ヤング図形 $\kappa_X$ は、上の列の各持ち上げで上がる]\label{thm:cliftweight}
-\leanhead{\lean{isLiftWeight_columnCount}、\lean{weightX_eq}}{New/UpperBound/Objects/Columns.lean:863、New/Foundation/Objects/Weights.lean:347}
-\begin{enumerate}[label=(\alph*)]
-\item すべての $j \ge 0$ について、重さ $(\kappa_X, e_j)$ は、階数 $n_j$ から階数 $n_{j+1}$ へ、指数 $\tau \mapsto \lfloor n_{j+1}/2\rfloor - w_{j+1}(\tau)$ に沿って上がる（定義~\ref{def:liftweight}）。すなわち、$n_j < n_{j+1}$ で、$n_j < h < n_{j+1}$ なら $\kappa_{X,\tau}(h) = 0$ で、
-\[
-  e_j(\tau) = \Bigl\lfloor\frac{n_{j+1}}{2}\Bigr\rfloor - w_{j+1}(\tau) + \kappa_{X,\tau}(n_j) .
-\]
-\item $X_j$ の上の保型形式の重さの最高ウェイトは、$i < n_j$ について $\mu^{(j)}_i(\tau) = e_j(\tau) + \sum_{i < h < n_j}\kappa_{X,\tau}(h)$ である（\lean{weightX_eq}。Lean は、$X_j$ のハリシュ=チャンドラのパラメータ \lean{paramX} から最高ウェイト \lean{weightX} を定義し、それがこの形になることを示している）。
-\end{enumerate}
-\end{theorem}
-証明は、二つとも読んだ。(a) は \lean{columnCount_eq_zero_of_mem_Ioo} と、$e_j$ の式の書き換え（\lean{lastEntry_eq}）。(b) は $j = 0$ と $j \ge 1$ の場合分けである。$j = 0$ は \lean{paramX} の定義から、$j \ge 1$ は \lean{weightX_succ} と \lean{liftDiagram_eq_sum_columnCount} による。後者が $j$ についての帰納法で、持ち上げのヤング図形の漸化式 \lean{liftDiagram_succ} を使う。
-
-(a) の等式を $\kappa_{X,\tau}(n_j)$ について解くと、高さ $n_j$ の列の本数が出る。
-\begin{itemize}[leftmargin=*]
-\item $j = 0$（高さ $n_0 = k$）：$e_0 = 0$ なので $\kappa_{X,\tau}(k) = w_1(\tau) - \lfloor(k + t + 1)/2\rfloor$。高さ $k$ の列の本数は、\textbf{最初の持ち上げの指標の重さの符号を変えたもの} $w_1(\tau)$ から、階数の半分を引いたものである。これが短い行の長さになる。$\Delta$ は $w(\tau)$ に比べて小さいので、およそ素点の重さ $w(\tau)$ である。
-\item $j \ge 1$（高さ $n_j$）：
-\begin{align*}
-  \kappa_{X,\tau}(n_j) &= e_j(\tau) - \Bigl(\Bigl\lfloor\frac{n_{j+1}}{2}\Bigr\rfloor - w_{j+1}(\tau)\Bigr) \\
-  &= \bigl(w_{j+1}(\tau) - w_j(\tau)\bigr) - \Bigl(\Bigl\lfloor\frac{n_{j+1}}{2}\Bigr\rfloor - \Bigl\lfloor\frac{n_{j-1}}{2}\Bigr\rfloor\Bigr) \\
-  &= \Delta - (t + 1).
-\end{align*}
-指標の重さ（の符号を変えたもの $w_j$）が一つの持ち上げごとに $\Delta$ 増え、階数が一つごとに $t + 1$ 増えるので、高さ $n_j$ の列は $\Delta - (t+1)$ 本になる（\lean{liftDiagram_succ}、\lean{cast_columnCount_n_succ}）。
-\item 高さ $1$ の列：源の空間 $X_0$（階数 $k$）の保型形式の重さそのものである。$X_0$ では高さ $k$ 未満の列しか見えないので、源の保型形式の重さは、a-place で「長さ $a$ の行一本」（$a$ 次の対称冪）、ほかの素点で自明である。
-\end{itemize}
-まとめると：
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}}
-\toprule
-ヤング図形 $\kappa_X$ の部分 & 本数 & 何から決まるか \\
-\midrule
-高さ $1$ の列（長い行） & a-place で $a$、ほかで $0$ & 源の保型形式の重さ（データ $D$ が決める） \\
-高さ $k$ の列（短い行） & $w_1(\tau) - \lfloor(k+t+1)/2\rfloor \approx w(\tau)$ & 最初の持ち上げの指標の重さ（の符号を変えたもの $w_1$） \\
-高さ $n_1, n_2, \dots$ の列 & 各 $\Delta - (t+1)$ & $w_j$（指標の重さの符号を変えたもの）が持ち上げごとに $\Delta$ 増えること \\
-\bottomrule
-\end{tabular}
-\end{center}
-つまり、\textbf{素点の重さ $w(\tau)$ は、持ち上げに使う指標の重さ（の符号を変えたもの）}であり、短い行は、その指標の重さが、持ち上げの規則でヤング図形の列になったものである。短い行が $k$ 本あるのは、その列の高さが源の階数 $k$ だからである。
-
 \subsection{ヤング図形 $\kappa_X$ の性質は、どこに効くか}\label{sec:youngprops}
 
 図~\ref{fig:young} で見える性質が、それぞれ、後のどの議論の仮定になるかを並べる。下の対応は、補題の主張と、それを使う宣言の名前と場所から読んだもので、証明の中での使われ方までは追っていない。$j < m$ とし、$\ell^{\mathrm{main}}$、$\ell^{\mathrm{slack}}$ は \ref{sec:youngc} のものとする。
@@ -2027,6 +1867,198 @@ $\tau \in \Phi$ と $h \in \mathbb{N}$ について
 同じ性質が、一方では\textbf{行}の長さについての和（$s_\infty$）として、もう一方では\textbf{ヤング図形の列}と箱の数についての式（予測 $D_p$）として読まれる。① が行の言葉、③ が列の言葉で書かれている、という違いに対応する。
 
 定理 B の側にも、入口が一つある。ヤング図形 $\kappa_X$ から決まるデータが、空間 $Y_0$ に「合う」ことを述べる定理（\lean{filling_fits}）で、これを使う宣言は、すべて定理 B のフォルダ（\src{New/Spanning}）にある。中身は読んでいない。
+
+\subsection{保型形式の重さ：定値の場合と、定値でない場合}\label{young:sec:formweight}
+
+ユニタリ群の上の保型形式は、無限素点での振る舞い（重さ）を決めて考える。その決め方が、空間が定値かどうかで違う。
+
+\begin{definition}[代数的保型形式]\label{th:def:algform}
+\leanhead{\lean{AlgForm}}{Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:110}
+自然数 $n$ と重さ $(\kappa, e)$ について、階数 $n$ の標準の定値空間 $E^n$（標準の空間についての定義である。注意~\ref{th:rem:abc} の場合 (C)）の上の、重さ $(\kappa, e)$ の\textbf{代数的保型形式}とは、関数
+\[
+  \varphi : G_f \to V_{\kappa, e}
+\]
+で、次の二つを満たすものである。
+\begin{enumerate}[label=(\roman*)]
+\item 有理点 $\gamma \in \Gamma$ について $\varphi(\gamma g) = \mathrm{rep}_{\kappa, e}(\gamma)\,\varphi(g)$。
+\item $\varphi$ を右からの平行移動で動かさない元の全体が、$G_f$ の開部分群を含む。
+\end{enumerate}
+その全体を $\mathcal{A}(E^n, (\kappa, e))$ と書く（定義~\ref{def:formspace} の記号）。
+\end{definition}
+
+空間が定値なので、$\Gamma \backslash G_f / K$（$K$ は開部分群）は有限集合になる。保型形式は、その有限個の代表点での値で決まる。つまり、定値の群の上の代数的保型形式は、有限集合の上の、ワイル加群に値を取る関数である（Gross の意味の代数的保型形式）。値が有限個なので、「値が整」という整の構造と、有限和による内積が素朴に定義できる。
+
+\textbf{定値の空間。}階数 $n$ の標準の定値空間の上の、重さ $(\kappa, e)$ の代数的保型形式（\ref{sec:algforms}。\lean{AlgForm}）は、関数 $\varphi : G_f \to V_{\kappa, e}$ で、値がワイル加群に入る。ヤング図形は、\textbf{値の空間}として直接現れる。
+
+\textbf{定値でない空間。}符号が混ざった空間（Alpöge の証明の $Y_j$、$W_j$ など）では、無限素点の群がコンパクトでないので、重さは、離散系列の表現を一つ選ぶことで決める。Lean では、無限素点ごとのハリシュ=チャンドラのパラメータ（の $2$ 倍の整数のベクトル $\mathrm{hc}$）を与え、それから決まる $G_\infty$ の上の関数（離散系列の行列係数から作る核。\lean{typeKernel}）で、保型形式の重さを指定する（\lean{Space.Form}）。ここには、ヤング図形は直接は現れない。
+
+\begin{definition}[ヤング図形から決まるハリシュ=チャンドラのパラメータ]\label{def:hcparam}
+\leanhead{\lean{hcParameter}、\lean{IsHCParam}}{Lib/Adelic/Hecke/MatrixWeightsAndSubstitutions.lean:57、Lib/GLn/SchurModule/SchurOrthogonality.lean:93}
+重さ $(\kappa, e)$ と階数 $n$ について、整数
+\[
+  \mathrm{hc}_{\kappa,e}(\tau, i) = 2\mu_i(\tau) + n - 1 - 2i\qquad(\tau \in \Phi,\ i = 0, \dots, n-1)
+\]
+を置く（\lean{hcParameter}。$\mu_i(\tau)$ は定義~\ref{def:weight} の最高ウェイト）。$I$ を元の個数が $n$ の有限集合とする。整数の族 $\mathrm{hc} = (\mathrm{hc}_{\tau, j})_{\tau \in \Phi,\ j \in I}$ が\textbf{重さ $(\kappa, e)$ のパラメータ}であるとは、各素点 $\tau$ で、$j \mapsto \mathrm{hc}_{\tau, j}$ が単射で、どの $j \in I$ についても、ある $i < n$ で $\mathrm{hc}_{\tau, j} = \mathrm{hc}_{\kappa,e}(\tau, i)$ となることである（\lean{IsHCParam}）。
+\end{definition}
+\begin{itemize}[leftmargin=*]
+\item $\tfrac12\mathrm{hc}_{\kappa,e}(\tau, i) = \mu_i(\tau) + \tfrac{n-1}{2} - i$ は、最高ウェイト $\mu$ に、正のルートの和の半分 $(\tfrac{n-1}{2}, \tfrac{n-3}{2}, \dots, \tfrac{1-n}{2})$ を足したもの（ハリシュ=チャンドラのパラメータ）である。$i$ について狭義に減るので、$\mathrm{hc}_{\tau, j}$ の大きさの順位が、$i$ を一通りに決める（Lean の注釈による）。
+\item \textbf{記号。}Lean は、パラメータを $2$ 倍した整数のベクトルで持つ（変数名 \texttt{l}、型 \lean{HCParam}）。この文書では、それを $\mathrm{hc}$ と書き（Lean の $l$ にあたる）、パラメータそのもの（半整数）が要る所は $\mathrm{hc}/2$ と書く。行の長さ $\ell$ とも、保型形式の空間の記号 $\mathcal{A}(S, \lambda)$ の $\lambda$（重さ一般）とも紛れないようにするためである。
+\end{itemize}
+定値の空間の代数的保型形式 $\varphi$ は、パラメータ $\mathrm{hc}$ の最高ウェイトベクトル $v^+$（\lean{highestVector}）を使って、アデールの群の上の関数 $F_\varphi(g) = \langle v^+, \rho(g_\infty^{-1})\varphi(g_f)\rangle$ に直せる（\lean{ofAlgForm}。$\langle\cdot,\cdot\rangle$ はグラム行列による内積）。こうして、ヤング図形で書いた重さと、パラメータで書いた重さが、同じ保型形式の二つの書き方になる（同型であることは \lean{Space.toAlgForm}。定義~\ref{def:formspace} の後の注意）。
+
+\begin{definition}[隔たりの条件]\label{def:hasgap}
+\leanhead{\lean{HCParam.HasGap}}{Lib/DiscreteSeries/HarishChandra/Parameters.lean:122}
+$I$ を元の個数が $n$ の有限集合、$\gamma$ を自然数、$s : I \to \{\pm 1\}$ を符号、$\mathrm{hc} : I \to \mathbb{Z}$ とする。$\mathrm{hc}$ が符号 $s$ について\textbf{隔たり $\gamma$ を持つ}とは、次の三つを満たすことである。
+\begin{enumerate}[label=(\roman*),nosep]
+\item $j \mapsto \mathrm{hc}_j$ は単射（正則）。
+\item すべての $j \in I$ で $\mathrm{hc}_j + n - 1$ は偶数（$\mathrm{hc}_j/2 \in \tfrac{n-1}{2} + \mathbb{Z}$）。
+\item $s_j \ne s_{j'}$ となるすべての $j, j' \in I$ で $|\mathrm{hc}_j - \mathrm{hc}_{j'}| \ge 2\gamma$（$\mathrm{hc}/2$ で、差が $\gamma$ 以上）。
+\end{enumerate}
+\end{definition}
+\begin{itemize}[leftmargin=*]
+\item 空間は現れない（\ref{sec:groups} の場合 (A)）。符号 $s$ は (iii) にだけ使う。Lean でも整数 $l = \mathrm{hc}$ で書き、符号の変数名は $\varepsilon$、隔たりの変数名は $h$ である。
+\item (iii) は、パラメータが、コンパクトでないルートの壁から $\gamma$ 以上離れていることを言う。Alpöge の証明では、これが、保型形式の重さを与える核が良い性質（\lean{IsCuspKernel}）を持つこと、したがって、その重さの保型形式の空間が\textbf{有限次元}であること（\lean{isCuspKernel_typeKernel_paramW} と、それに続く有限次元性。New）の仮定になる。データ $D$ の間隔 $\Delta = 2r^8$ は、$\gamma = \Delta$ としてこの隔たりを与えるためにある（\ref{sec:younggap}）。
+\item 離散系列の理論は既知で、Lib にある。Lean の注釈が挙げる関連の結果は、Flensted-Jensen の関数と最低の $K$ 型など（\src{Lib/DiscreteSeries/HarishChandra/Parameters.lean} の冒頭）。
+\end{itemize}
+
+\subsection{テータ持ち上げと、重さ}\label{sec:youngtheta}
+
+Lean には、テータ持ち上げが二種類ある。ヤング図形の入り方が違う。
+\begin{itemize}[leftmargin=*]
+\item \textbf{定値の場合の持ち上げ}（核による、有限和の持ち上げ。\ref{sec:kernel}、\ref{sec:lift}）：ヤング図形は、\textbf{必ず入力である。}核の型 \lean{Kernel} は、二つの階数 $n$、$n'$、ヤング図形 $\kappa$、二つの行列式のべき $e$、$e_1$、レベル $K$、核の空間 $S$ を引数に持ち、持ち上げは、重さ $(\kappa, e)$ の代数的保型形式を、重さ $(\kappa, e_1)$ の代数的保型形式に送る（\lean{Kernel.lift}）。両側で\textbf{同じヤング図形} $\kappa$ を使う。
+\item \textbf{一般の（解析的な）持ち上げ}（\lean{Space.lift}）：核の空間の元 $\phi$ と、群の上の関数 $y : G \to \mathbb{C}$ から、関数 $h \mapsto \int_{\Gamma\backslash G}\theta(\omega(g, h)\phi)\,y(g)\,dg$ を作る。引数にヤング図形は無い。定値でない空間の保型形式の重さは、パラメータ（定義~\ref{def:hcparam}）で与える。
+\end{itemize}
+二つは、定理~\ref{thm:istheta}（代数的な持ち上げは、解析的なテータ持ち上げを計算している）でつながる。
+
+\begin{definition}[持ち上げの重さの条件]\label{def:liftweight}
+\leanhead{\lean{IsLiftWeight}、\lean{FitsRanks}}{Lib/Weil/CompactLift/ThetaKernelDefs.lean:82、Lib/Adelic/Hecke/MatrixWeightsAndSubstitutions.lean:34}
+自然数 $n$、$n'$、重さ $(\kappa, e)$、写像 $e_2 : \Phi \to \mathbb{Z}$ について、重さ $(\kappa, e)$ が、指数 $e_2$ に沿って階数 $n$ から階数 $n'$ に\textbf{上がる}とは、次の三つを満たすことである（\lean{IsLiftWeight}。Lean では、階数を有限集合 $n$、$n'$ で与え、その元の個数だけを使う）。
+\begin{enumerate}[label=(\roman*),nosep]
+\item $n < n'$。
+\item すべての $\tau \in \Phi$ と、$n < h < n'$ となるすべての $h$ で、$\kappa_\tau(h) = 0$。
+\item すべての $\tau \in \Phi$ で $e_\tau = e_2(\tau) + \kappa_\tau(n)$。
+\end{enumerate}
+(ii) と $n \le n'$ を合わせたものが \lean{FitsRanks} である。
+\end{definition}
+このとき、テータ核（例~\ref{ex:thetakernel}）は、階数 $n$ の側の重さ $(\kappa, e)$ の保型形式を、階数 $n'$ の側の重さ $(\kappa, e_1)$ の保型形式に送る。$e_1$、$e_2$ は、核を作る二つの保型指標 $\mu_1$、$\mu_2$ の重さである（例~\ref{ex:thetakernel}）。
+
+(iii) が、持ち上げで重さが動く規則である。階数 $n$ の側では、高さ $n$ の列は行列式のべきにすぎない。持ち上げた先の階数 $n'$ の側では、それが本物の、高さ $n$ の列になる。つまり、\textbf{持ち上げると、行列式のべきと指標の重さの差 $e_\tau - e_2(\tau)$ が、高さ $n$ の列の本数になる。}
+
+同じ規則は、ガロア表現の理論の中の持ち上げにも出てくる（\lean{exists_theta_lift_heckePoly}。主張を読んだ）：階数 $n \ge 1$、重さ $(\kappa, e)$ の $0$ でない保型形式と、重さ $c \le e$ で穏やかな部分が自明な $U(1)$ の指標と、$s > n$ について、階数 $n + s$、重さ $(\kappa', 0)$ の $0$ でない保型形式があって、球的な素点を引き継ぐ。分解する球的な素点でのヘッケ多項式は、根を指標の値でずらすと、元の多項式に、指標から来る $s$ 個の一次式を掛けたものになる。ここで
+\[
+  \kappa'_\tau(h) = \begin{cases}\kappa_\tau(h) & (h < n)\\ e_\tau - c_\tau & (h = n)\\ 0 & (h > n)\end{cases}
+\]
+である。既知の結果で、Lib にある。文献は、Lean の注釈によれば Blasius--Rogawski（1993）、Shin（2011）、Harris--Soudry--Taylor（1993）（\src{Lib/GaloisRep/Main/ThetaLift.lean}）。
+
+\begin{theorem}[ヤング図形 $\kappa_X$ は、上の列の各持ち上げで上がる]\label{thm:cliftweight}
+\leanhead{\lean{isLiftWeight_columnCount}、\lean{weightX_eq}}{New/UpperBound/Objects/Columns.lean:863、New/Foundation/Objects/Weights.lean:347}
+\begin{enumerate}[label=(\alph*)]
+\item すべての $j \ge 0$ について、重さ $(\kappa_X, e_j)$ は、階数 $n_j$ から階数 $n_{j+1}$ へ、指数 $\tau \mapsto \lfloor n_{j+1}/2\rfloor - w_{j+1}(\tau)$ に沿って上がる（定義~\ref{def:liftweight}）。すなわち、$n_j < n_{j+1}$ で、$n_j < h < n_{j+1}$ なら $\kappa_{X,\tau}(h) = 0$ で、
+\[
+  e_j(\tau) = \Bigl\lfloor\frac{n_{j+1}}{2}\Bigr\rfloor - w_{j+1}(\tau) + \kappa_{X,\tau}(n_j) .
+\]
+\item $X_j$ の上の保型形式の重さの最高ウェイトは、$i < n_j$ について $\mu^{(j)}_i(\tau) = e_j(\tau) + \sum_{i < h < n_j}\kappa_{X,\tau}(h)$ である（\lean{weightX_eq}。Lean は、$X_j$ のハリシュ=チャンドラのパラメータ \lean{paramX} から最高ウェイト \lean{weightX} を定義し、それがこの形になることを示している）。
+\end{enumerate}
+\end{theorem}
+証明は、二つとも読んだ。(a) は \lean{columnCount_eq_zero_of_mem_Ioo} と、$e_j$ の式の書き換え（\lean{lastEntry_eq}）。(b) は $j = 0$ と $j \ge 1$ の場合分けである。$j = 0$ は \lean{paramX} の定義から、$j \ge 1$ は \lean{weightX_succ} と \lean{liftDiagram_eq_sum_columnCount} による。後者が $j$ についての帰納法で、持ち上げのヤング図形の漸化式 \lean{liftDiagram_succ} を使う。
+
+(a) の等式を $\kappa_{X,\tau}(n_j)$ について解くと、高さ $n_j$ の列の本数が出る。
+\begin{itemize}[leftmargin=*]
+\item $j = 0$（高さ $n_0 = k$）：$e_0 = 0$ なので $\kappa_{X,\tau}(k) = w_1(\tau) - \lfloor(k + t + 1)/2\rfloor$。高さ $k$ の列の本数は、\textbf{最初の持ち上げの指標の重さの符号を変えたもの} $w_1(\tau)$ から、階数の半分を引いたものである。これが短い行の長さになる。$\Delta$ は $w(\tau)$ に比べて小さいので、およそ素点の重さ $w(\tau)$ である。
+\item $j \ge 1$（高さ $n_j$）：
+\begin{align*}
+  \kappa_{X,\tau}(n_j) &= e_j(\tau) - \Bigl(\Bigl\lfloor\frac{n_{j+1}}{2}\Bigr\rfloor - w_{j+1}(\tau)\Bigr) \\
+  &= \bigl(w_{j+1}(\tau) - w_j(\tau)\bigr) - \Bigl(\Bigl\lfloor\frac{n_{j+1}}{2}\Bigr\rfloor - \Bigl\lfloor\frac{n_{j-1}}{2}\Bigr\rfloor\Bigr) \\
+  &= \Delta - (t + 1).
+\end{align*}
+指標の重さ（の符号を変えたもの $w_j$）が一つの持ち上げごとに $\Delta$ 増え、階数が一つごとに $t + 1$ 増えるので、高さ $n_j$ の列は $\Delta - (t+1)$ 本になる（\lean{liftDiagram_succ}、\lean{cast_columnCount_n_succ}）。
+\item 高さ $1$ の列：源の空間 $X_0$（階数 $k$）の保型形式の重さそのものである。$X_0$ では高さ $k$ 未満の列しか見えないので、源の保型形式の重さは、a-place で「長さ $a$ の行一本」（$a$ 次の対称冪）、ほかの素点で自明である。
+\end{itemize}
+まとめると：
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}}
+\toprule
+ヤング図形 $\kappa_X$ の部分 & 本数 & 何から決まるか \\
+\midrule
+高さ $1$ の列（長い行） & a-place で $a$、ほかで $0$ & 源の保型形式の重さ（データ $D$ が決める） \\
+高さ $k$ の列（短い行） & $w_1(\tau) - \lfloor(k+t+1)/2\rfloor \approx w(\tau)$ & 最初の持ち上げの指標の重さ（の符号を変えたもの $w_1$） \\
+高さ $n_1, n_2, \dots$ の列 & 各 $\Delta - (t+1)$ & $w_j$（指標の重さの符号を変えたもの）が持ち上げごとに $\Delta$ 増えること \\
+\bottomrule
+\end{tabular}
+\end{center}
+つまり、\textbf{素点の重さ $w(\tau)$ は、持ち上げに使う指標の重さ（の符号を変えたもの）}であり、短い行は、その指標の重さが、持ち上げの規則でヤング図形の列になったものである。短い行が $k$ 本あるのは、その列の高さが源の階数 $k$ だからである。
+
+\subsection{jet：ヤング図形で決まる微分}\label{sec:youngjet}
+
+（テータ関数、真空、ヴェイユ表現の定義は \ref{sec:weil} にある。）
+
+\textbf{$\tau$ の変数。}階数 $n$ と $n'$ の二つのエルミート空間の間の持ち上げを考える。テータ関数は、$E$ 上の $n' \times n$ 行列の空間 $V = \mathrm{Hom}$ に付く（\ref{sec:weil}）。$E$ は CM 体なので $V \otimes_{\mathbb{Q}}\mathbb{R} \cong \prod_{\tau \in \Phi} M_{n' \times n}(\mathbb{C})$ で、$V$ のアデールの点の無限素点の成分は、\textbf{無限素点 $\tau$ ごとに、複素数の $n' \times n$ 行列 $z_\tau$ を一つ}並べたものになる。行列 $z_\tau$ の成分を $z_{\tau, \beta, \alpha}$（$1 \le \beta \le n'$、$1 \le \alpha \le n$）と書く。シュワルツ関数 $\phi$ のテータ関数を、有限部分を $0$ にして無限素点の成分の関数と見て、ガウス因子を掛けると、変数 $z = (z_{\tau, \beta, \alpha})$ の整関数になる（\lean{entireTheta}）。「$\tau$ の変数」とは、行列 $z_\tau$ の $n'n$ 個の成分のことである。
+
+\begin{definition}[テイラー級数と jet]\label{def:jets}
+\leanhead{\lean{Space.jetSeries}、\lean{jet}、\lean{schurJet}}{Lib/Weil/ThetaExpansions/ThetaJets.lean:81、Lib/General/Algebra/PolynomialOperators.lean:42、Lib/Weil/ThetaExpansions/ThetaJets.lean:115}
+\leavevmode
+\begin{itemize}[leftmargin=*]
+\item \textbf{テータ関数のテイラー級数}（\lean{Space.jetSeries}）：$V$ を階数 $n$ のエルミート空間とする。複素数 $c$（\textbf{尺度}）について、線形写像
+\[
+  \mathrm{jetSeries}_V(c) : \mathcal{S}(V) \to \mathbb{C}[[z_{\tau, \beta}]]_{(\tau, \beta) \in \Phi \times \{1, \dots, n\}}
+\]
+を、多重指数 $d$ の単項式 $z^d$ の係数が $c^{|d|}/d!\cdot\theta_V(v_d \otimes \phi)$ となるものとする（$v_d$ は単項式 $z^d$ のフォック模型のベクトル）。
+\item \textbf{jet}（\lean{jet}）：多項式 $Q$ と冪級数 $G$ について
+\[
+  \mathrm{jet}(Q, G) = \sum_d d!\;\mathrm{coeff}_d(Q)\,\mathrm{coeff}_d(G).
+\]
+\item \textbf{シューア jet}（\lean{schurJet}）：自然数 $n$、$n'$ とヤング図形 $\kappa$ について、線形写像
+\[
+  \mathrm{schurJet}_\kappa : \mathbb{C}[[z_{\tau, \beta, \alpha}]] \to M_{W' \times W}(\mathbb{C}),\qquad
+  \mathrm{schurJet}_\kappa(F)_{i'i} = \mathrm{jet}(P_{i'i}, F)
+\]
+とする。$P_{i'i}$ は、変数の行列の族 $z = (z_\tau)$ のシューア行列 $S_\kappa(z)$（\lean{schur}）の $(i', i)$ 成分の多項式、$W'$、$W$ は階数 $n'$、$n$ の側の値の空間の座標の集合（\lean{WeylIndex}）である。
+\end{itemize}
+\end{definition}
+\begin{itemize}[leftmargin=*]
+\item $\mathrm{jet}(Q, G)$ は、多項式 $Q$ を微分作用素として $G$ に当て、$0$ での値を取ったもの $Q(\partial)G|_0$ である。
+\item $V$ の符号がすべて $+1$ で、$\phi$ が有限部分（\ref{sec:weil}）に入るとき、$\mathrm{jetSeries}_V(c)\,\phi$ は、$z \mapsto \Theta_\phi(cz)$ の $0$ でのテイラー級数になる（Lean の注釈による。原点を通る直線ごとに \lean{Space.taylor_line_eq_subst_jetSeries} で示してある）。
+\item シューア jet には、空間は現れない（\ref{sec:groups} の場合 (A)。Lean では $n$、$n'$ は添字の有限集合）。使う所では、$F$ は $\mathrm{Hom}(X, X')$ の上のテータ関数のテイラー級数である。
+\item jet 一般には、ヤング図形は入っていない。入るのは、$Q$ として、ヤング図形から決まる多項式（シューア行列の成分、列ごとの小行列式の積）を取る所である。
+\end{itemize}
+
+\textbf{行の長さは、微分の階数である。}
+\begin{theorem}[テータ核の成分は jet で、微分の階数は行の長さ]\label{thm:rowjet}
+\leanhead{\lean{thetaKernel}、\lean{aeval_smul_X_schur}、\lean{weylNormSq_schur_le}}{Lib/Weil/CompactLift/ThetaKernelDefs.lean:360, 294、Lib/GLn/SchurModule/SchurNorm.lean:212}
+自然数 $n$、$n'$ とヤング図形 $\kappa$ が \lean{FitsRanks}（定義~\ref{def:liftweight} の (ii) と $n \le n'$）を満たすとする。$\ell_{\tau, i}$ を、階数 $n'$ で読んだ第 $i$ 行の長さ（定義~\ref{def:weight}）とし、$P_{i'i}$ を定義~\ref{def:jets} のものとする。
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{核の成分は jet}（テータ核の定義。\lean{thetaKernel}）：重さが定義~\ref{def:liftweight} の条件を満たすとき、尺度 $c$ のテータ核の、シュワルツ関数 $\phi$ での行列は
+\[
+  \mathrm{jetMap}(\phi) = \mathrm{schurJet}_\kappa\bigl(\mathrm{jetSeries}(c)\,\phi\bigr),\qquad
+  \mathrm{jetMap}(\phi)_{i'i} = P_{i'i}(\partial)\,\mathrm{jetSeries}(c)\,\phi\,\big|_{z = 0} .
+\]
+\item \textbf{微分の階数の合計は、箱の数}（\lean{aeval_smul_X_schur}）：すべての $t \in \mathbb{C}$ で $P_{i'i}(tz) = t^{\mathrm{box}_{n'}(\kappa)}P_{i'i}(z)$。ここで $\mathrm{box}_{n'}(\kappa) = \sum_{\tau}\sum_{h < n'}h\,\kappa_\tau(h) = \sum_\tau\sum_{i < n}\ell_{\tau, i}$ は、高さ $n'$ 未満の列の箱の総数である（\lean{boxes}）。
+\item \textbf{行ごとの階数は、行の長さ}（\lean{weylNormSq_schur_le}）：複素行列の族 $z = (z_\tau)$、$z_\tau \in M_{n' \times n}(\mathbb{C})$ について、実数 $\eta_{\tau, i} \ge 0$（$\tau \in \Phi$、$i < n$）があって、すべての $\tau$ で
+\[
+  \sum_{i < n}\eta_{\tau, i} \le \sum_{\beta, \alpha}|z_{\tau, \beta, \alpha}|^2
+\]
+で、値の空間のすべてのベクトル $\xi$ について
+\[
+  \mathrm{weylNormSq}\bigl(S_\kappa(z)\,\xi\bigr) \;\le\; \prod_{\tau \in \Phi}\prod_{i < n}\eta_{\tau, i}^{\;\ell_{\tau, i}}\cdot\mathrm{weylNormSq}(\xi) .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{itemize}[leftmargin=*]
+\item \textbf{(c) の $\eta_{\tau,i}$ は「あって」のまま}である。証明では、$z_\tau^*z_\tau$ の固有値（$z_\tau$ の特異値の二乗）を並べたものを取る（証明の冒頭を読んだ。並べ方は \lean{exists_enum_prod_le} が与える）。
+\item (c) は、$S_\kappa(z)$ が、$z_\tau$ の $i$ 番目の方向について、次数 $\ell_{\tau, i}$ の多項式として振る舞うことを言っている。だから、(a) の微分は、\textbf{素点 $\tau$ の変数 $z_\tau$ について、第 $i$ 行の長さ $\ell_{\tau, i}$ の階数}の微分である。これが「行の長さが、微分の階数になる」の中身である。
+\item 一番分かりやすいのは、行が一本の場合である。素点 $\tau$ のヤング図形が長さ $\ell_\tau$ の行一本なら、ワイル加群は対称冪 $\mathrm{Sym}^{\ell_\tau}$ で、$S_\kappa(z)$ の成分は $z_\tau$ の成分の $\ell_\tau$ 次の単項式の一次結合になる。核の成分は、テータ関数を $z_\tau$ について合わせて $\ell_\tau$ 階微分したものである。下界の組の持ち上げがこの場合で、Lean の \lean{LValueData.rowLength} の注釈は「素点 $\tau$ での重さの一本の行の長さ。取る微分の階数」と書いている。
+\item 上の列のヤング図形 $\kappa_X$ では、a-place の第 $0$ 行が長い（長さ $a$ の部分を持つ）ので、a-place の変数について $a$ 階という高い階数の微分が現れる（\ref{sec:youngc}）。
+\item (a) は定義、(b)(c) は Lib の定理で、Alpöge の証明に固有の主張ではない（ワイル加群とシューア行列についての一般論）。(c) の文献は、Lean の注釈によれば Jantzen（2003）、Goodman--Wallach（2009）5 章、Howe（1995）（\src{Lib/GLn/SchurModule/SchurNorm.lean}）。核がこの形であること自体が、解析的なテータ持ち上げを計算していること（定理~\ref{thm:istheta}）の内容で、その文献は、Lean の注釈によれば Gross（1999）、Kashiwara--Vergne（1978）、Howe（1989）（\src{Lib/Weil/CompactLift/DefiniteThetaLift.lean}）。
+\item \interp ヴェイユ表現の無限素点の部分をフォック模型（多項式の空間）で書くと、重さ $\kappa$ の成分を取り出すことが、$\kappa$ のシューア行列の成分の多項式で微分することになる。
+\end{itemize}
+
+\begin{remark}[なぜ jet（微分）が出てくるか]\leavevmode
+\begin{itemize}[leftmargin=*]
+\item \textbf{微分が出てくるのは、保型形式が重さを持つから。}定理~\ref{thm:rowjet} (a) のとおり、$\mathrm{jetMap}(\phi)$ の成分は、テイラー級数に、シューア行列の成分の多項式を微分作用素として当てたものである。$S_\kappa(z)$ は、行列 $z$ がワイル加群の間に引き起こす写像の行列（\lean{schur} の注釈）なので、重さ $\kappa$ が、どの多項式で微分するかを決める。
+\item \textbf{ヤング図形の二つの役割。}ヤング図形は、保型形式の重さ（値の空間のワイル加群）として現れ、同時に、jet の方向と階数（どの多項式で、何階微分するか）として現れる。二つは同じヤング図形である。
+\end{itemize}
+\end{remark}
 
 \subsection{間隔 $\Delta$ は何のためにあるか}\label{sec:younggap}
 
@@ -4379,35 +4411,7 @@ $G$ は、点 $x$ を通して（$g \mapsto xgx^{-1}$、\lean{Space.toRatCoords}
 
 \subsubsection{代数的保型形式}\label{sec:algforms}
 
-\begin{definition}[重さと、値の空間]\label{th:def:weight}
-\leanhead{\lean{conjWeylRep}、\lean{Space.weightRep}、\lean{weylNormSq}}{Lib/GLn/SchurModule/SchurOrthogonality.lean:77、Lib/GLn/SchurModule/WeightRepresentation.lean:24、Lib/GLn/SchurModule/GramMatrix.lean:287}
-\begin{itemize}[leftmargin=*]
-\item $\kappa$ は、無限素点 $\tau$ ごとのヤング図形を、高さ $h$ の列の本数 $\kappa_\tau(h)$ で与えたもの。$e : \Phi \to \mathbb{Z}$ は無限素点ごとの整数。組 $(\kappa, e)$ を\textbf{重さ}という。
-\item 重さ $(\kappa, e)$ は、$G_\infty$ の有限次元の既約な表現 $V_{\kappa, e}$ を決める：無限素点 $\tau$ ごとに、ヤング図形 $\kappa_\tau$ のワイル加群に行列式の $e(\tau)$ 乗を掛けた表現を取り、$\tau$ について掛け合わせたもの。Lean では $V_{\kappa, e}$ を座標のベクトルの空間（\texttt{WeylIndex n κ → ℂ}。添字 \lean{WeylIndex} はヤング図形の標準的な詰め方）として持ち、表現は \lean{conjWeylRep}（成分ごとに共役を取った行列で働く）。
-\item 有理点の群 $\Gamma$ の $V_{\kappa, e}$ の上の表現
-\[
-  \mathrm{rep}_{\kappa, e} : \Gamma \longrightarrow GL(V_{\kappa, e})
-\]
-を、$\Gamma \to G \to G_\infty$（無限素点の成分）と \lean{conjWeylRep} の合成で定める（\lean{Space.weightRep}）。
-\item 値の空間には、正定値で成分が整数のグラム行列 $\mathrm{Gram}_\kappa$（\lean{weylGram}）による内積があり、$\xi \in V_{\kappa, e}$ のノルムの二乗を $\mathrm{weylNormSq}(\xi) = \mathrm{Re}(\xi^* \mathrm{Gram}_\kappa\,\xi)$ と書く（\lean{weylNormSq}）。
-\end{itemize}
-\end{definition}
-
-\begin{definition}[代数的保型形式]\label{th:def:algform}
-\leanhead{\lean{AlgForm}}{Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:110}
-自然数 $n$ と重さ $(\kappa, e)$ について、階数 $n$ の標準の定値空間 $E^n$（標準の空間についての定義である。注意~\ref{th:rem:abc} の場合 (C)）の上の、重さ $(\kappa, e)$ の\textbf{代数的保型形式}とは、関数
-\[
-  \varphi : G_f \to V_{\kappa, e}
-\]
-で、次の二つを満たすものである。
-\begin{enumerate}[label=(\roman*)]
-\item 有理点 $\gamma \in \Gamma$ について $\varphi(\gamma g) = \mathrm{rep}_{\kappa, e}(\gamma)\,\varphi(g)$。
-\item $\varphi$ を右からの平行移動で動かさない元の全体が、$G_f$ の開部分群を含む。
-\end{enumerate}
-その全体を $\mathcal{A}(E^n, (\kappa, e))$ と書く（定義~\ref{def:formspace} の記号）。
-\end{definition}
-
-空間が定値なので、$\Gamma \backslash G_f / K$（$K$ は開部分群）は有限集合になる。保型形式は、その有限個の代表点での値で決まる。つまり、定値の群の上の代数的保型形式は、有限集合の上の、ワイル加群に値を取る関数である（Gross の意味の代数的保型形式）。値が有限個なので、「値が整」という整の構造と、有限和による内積が素朴に定義できる。
+重さと値の空間（定義~\ref{th:def:weight}）、代数的保型形式（定義~\ref{th:def:algform}）の定義は、ヤング図形の章（\ref{young:sec:weight}、\ref{young:sec:formweight}）に置いた。定値の群の上の代数的保型形式は、有限集合 $\Gamma\backslash G_f/K$ の上の、ワイル加群に値を取る関数である。
 
 以下、代数的保型形式を、単に保型形式と書く。
 
