@@ -529,7 +529,7 @@ $\mathcal{P} : \mathcal{A}_X \to \mathcal{A}(Y_0, \varsigma)^{J_M}$ をポアン
 
 \subsection{四つの定理から、主不等式へ}\label{sec:fourtostar}
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節で読んだ範囲。}主不等式の証明（\lean{star_inequality}、\src{New/Reduction/MainInequality.lean}）は、証明の本文を読んだ。四つの定理の主張は、Lean の本文を読んで照らした。定理 A(a)、A(b)、B は、証明の本文も読んだ（\src{New/Reduction/ShortAndEnough.lean}。その下の定理は、主張だけ）。定理 C は、主張と、証明の冒頭（補助の保型形式で基底に延ばす所まで）を読んだ（\src{New/Determinant/Twist/LongForms.lean}）。データの数の間の不等式（$4/b^2 \le 1/2$、$|2\,\mathrm{err}| \le fa(\log b)^5$ など）は、Lean がデータの対数の上界の補題（\lean{le_of_hasLogBound}）から取り出しているのを見ただけで、数値は確かめていない。すべて New。}}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節で読んだ範囲。}主不等式の証明（\lean{star_inequality}、\src{New/Reduction/MainInequality.lean}）は、証明の本文を読んだ。四つの定理の主張は、Lean の本文を読んで照らした。定理 A(a)、A(b)、B は、証明の本文も読んだ（\src{New/Reduction/ShortAndEnough.lean}。その下の定理は、主張だけ）。定理 C は、主張と、証明の冒頭（補助の保型形式で基底に延ばす所まで）を読んだ（\src{New/Determinant/Twist/LongForms.lean}）。データの数の間の不等式（$4/b^2 \le 1/2$、$8\,\mathrm{loss} + 4\,\mathrm{ipd} \le fa(\log b)^5$ など）は、Lean がデータの対数の上界の補題（\lean{le_of_hasLogBound}）から取り出しているのを見ただけで、数値は確かめていない。すべて New。}}
 
 \textbf{この節のゴール}は、主不等式（定理~\ref{thm:star1}）である：許容されるデータ $D$ について
 \[
@@ -574,12 +574,15 @@ $t \subset \bar{\mathsf G}$ を有限集合、$y_1, \dots, y_n \in \mathcal{T}$ 
 
 \begin{theorem}[B：十分な保型形式]\label{ub:thm:B}
 \leanhead{\lean{enough_forms}}{New/Reduction/ShortAndEnough.lean:494}
-$d_T \ge 1$ で、$\bar{\mathsf G}$ の有限部分集合 $t$ で
+\begin{enumerate}[label=(\alph*),nosep]
+\item \textbf{目標の空間は $0$ でない}：$d_T \ge 1$。
+\item \textbf{少ない平行移動で、ほとんどを張る}：$\bar{\mathsf G}$ の有限部分集合 $t$ で
 \[
   \#t\cdot\dim\mathcal{A}_X^{\mathrm{ram}} \le 5\,d_T\log(1 + 2b^2),\qquad
   \dim\sum_{s \in t}s\mathfrak{p}(\mathcal{A}_X^{\mathrm{ram}}) \ge \Bigl(1 - \frac{4}{b^2}\Bigr)d_T
 \]
 を満たすものがある。
+\end{enumerate}
 \end{theorem}
 
 \begin{theorem}[C：整な保型形式の族は、短すぎない]\label{thm:C}
@@ -628,7 +631,7 @@ $\mathsf{L}$ を $V$ の上のひねり付きの格子、$n$ を自然数、$h$ 
 \item \textbf{$\mathrm{main} \ge 0$}（\lean{mainAmount_nonneg}）。$\mathrm{main} \ge x^4fa$（\lean{le_mainAmount}）から出ていて、その元は、素点ごとの $s_\infty - s_{\mathrm{fin}}$ の評価（\lean{jetSize_sub_primeSum_mem_Icc}）である。\textbf{四つの定理の外から、jet と素数の和の評価が入ってくるのは、この経路だけである。}
 \item \textbf{格子についての補題}：格子の側のノルムと保型形式の側のノルムが同じであること（\lean{normSqAt_targetLattice}。等式）、指数の単調性（\lean{IndexLe.mono}）。
 \item \textbf{線形代数}（Mathlib）：張る空間の次元だけの一次独立な族を取る（\lean{exists_fun_fin_finrank_span_eq}）、一次独立な族の本数は次元以下（\lean{LinearIndependent.fintype_card_le_finrank}）。
-\item \textbf{データの数の間の不等式}：$4/b^2 \le 1/2$、$|2\,\mathrm{err}| \le fa(\log b)^5$、$\mathrm{loss} > 0$（\lean{le_of_hasLogBound}、\lean{HasLogBound.pos}）。
+\item \textbf{データの数の間の不等式}：$4/b^2 \le 1/2$、$8\,\mathrm{loss} + 4\,\mathrm{ipd} \le fa(\log b)^5$、$\mathrm{loss} > 0$（\lean{le_of_hasLogBound}、\lean{HasLogBound.pos}）。
 \end{itemize}
 
 \subsubsection{組み立て}\label{sec:assemble}
@@ -640,7 +643,12 @@ $\mathsf{L}$ を $V$ の上のひねり付きの格子、$n$ を自然数、$h$ 
 と置く（Lean の証明の中の局所的な定義 \texttt{indexPerDim}。$\mathrm{loss}$ は \texttt{loss}、$h_{\mathrm{short}}$ は \texttt{logNormSq}）。
 
 \begin{enumerate}[leftmargin=*]
-\item \textbf{集合 $t$ を取る}（B）。定理~\ref{ub:thm:B} の、$\bar{\mathsf G}$ の有限部分集合 $t$ を取る。
+\item \textbf{集合 $t$ を取る}（B）。定理~\ref{ub:thm:B} の (b) を使うと、$\bar{\mathsf G}$ の有限部分集合 $t$ で、次の二つの不等式を満たすものが取れる：
+\[
+  \#t\cdot\dim\mathcal{A}_X^{\mathrm{ram}} \;\le\; 5\,d_T\log(1 + 2b^2),\qquad
+  \dim\sum_{s \in t}s\mathfrak{p}(\mathcal{A}_X^{\mathrm{ram}}) \;\ge\; \Bigl(1 - \frac{4}{b^2}\Bigr)d_T .
+\]
+一つ目は、平行移動の個数が少ないこと（手順 4 で指数の上界に使う）。二つ目は、像の和が $\mathcal{T}$ のほとんどを張ること（手順 2 で族の本数の下界に使う）。同じ定理の (a) から、$d_T \ge 1$（手順 6 で使う）。
 \item \textbf{族を作る}（A(a)、B）。定理~\ref{ub:thm:Aa} により $\mathrm{span}_{\mathbb{C}}\mathcal{A}_X^{\mathrm{ram},\mathrm{short}} = \mathcal{A}_X^{\mathrm{ram}}$ なので、
 \[
   \mathrm{span}_{\mathbb{C}}\bigcup_{s \in t}s\mathfrak{p}\bigl(\mathcal{A}_X^{\mathrm{ram},\mathrm{short}}\bigr) = \sum_{s \in t}s\mathfrak{p}(\mathcal{A}_X^{\mathrm{ram}}).
@@ -664,13 +672,41 @@ $\mathsf{L}$ を $V$ の上のひねり付きの格子、$n$ を自然数、$h$ 
   d_T\,(\mathrm{main} - 3\,\mathrm{loss}) \;\le\; n\,(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}) + 2\,d_T\cdot\mathrm{ipd}.
 \]
 左辺は、データ $D$ だけで決まり（$d_T$、main、loss）、族によらない。
-\item \textbf{main を消す。}$n \le d_T$ と $\mathrm{main} + \mathrm{loss} \ge 0$ から $n(\mathrm{main} + \mathrm{loss}) \le d_T(\mathrm{main} + \mathrm{loss})$。これを手順 5 の式に入れると、\textbf{主項 main が両辺で消え}
+\item \textbf{計算。}残りは、手順 5 の不等式からの計算で、三歩である。
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{$m\cdot\mathrm{rem}$ の項を左辺に、ほかを右辺に移す。}$n\cdot m\cdot\mathrm{rem}$ を左辺へ、$d_T(\mathrm{main} - 3\,\mathrm{loss})$ を右辺へ移し、$\mathrm{main} + \mathrm{loss}$ でまとめると
 \[
-  n\cdot m\cdot\mathrm{rem} \;\le\; d_T\cdot\mathrm{err},\qquad \mathrm{err} = 4\,\mathrm{loss} + 2\,\mathrm{ipd}
+  n\cdot m\cdot\mathrm{rem} \;\le\; -\,(d_T - n)\,(\mathrm{main} + \mathrm{loss}) \;+\; d_T\,(4\,\mathrm{loss} + 2\,\mathrm{ipd}) .
 \]
-が残る。$4/b^2 \le 1/2$ から $n \ge d_T/2 > 0$ なので、$n$ で割って、$m\cdot\mathrm{rem} \le 2\,|\mathrm{err}| \le fa(\log b)^5$。
+（確かめ：右辺を開くと $n\,\mathrm{main} + n\,\mathrm{loss} - d_T\,\mathrm{main} + 3d_T\,\mathrm{loss} + 2d_T\,\mathrm{ipd}$ で、手順 5 の式を移したものと同じ。）
+\item \textbf{main を捨てる。}main の係数は、左辺（下界）が $d_T$、右辺（上界）が $n$ で、そろっていない。だから main は、ちょうどは消えず、$-(d_T - n)(\mathrm{main} + \mathrm{loss})$ が残る。ここで
+\[
+  d_T - n \ge 0\quad(\text{一次独立な族の本数は、次元以下}),\qquad \mathrm{main} + \mathrm{loss} \ge 0\quad(\mathrm{main} \ge 0\text{、}\mathrm{loss} > 0)
+\]
+なので、この項は $0$ 以下で、捨ててよい：
+\[
+  n\cdot m\cdot\mathrm{rem} \;\le\; d_T\,(4\,\mathrm{loss} + 2\,\mathrm{ipd}) .
+\]
+$\mathrm{main} \ge 0$（\lean{mainAmount_nonneg}）が要るのは、ここである。
+\item \textbf{$n$ で割る。}$n$ と $d_T$ を比べる。手順 2 の $n \ge (1 - 4/b^2)\,d_T$ と、データの数の間の不等式 $4/b^2 \le 1/2$（$b$ は大きい）から
+\[
+  n \;\ge\; \Bigl(1 - \frac{4}{b^2}\Bigr)d_T \;\ge\; \frac{d_T}{2},\qquad\text{つまり}\quad d_T \le 2n .
+\]
+定理 B (a) の $d_T \ge 1$ から、$n \ge d_T/2 > 0$。だから $n$ で割れて
+\[
+  m\cdot\mathrm{rem} \;\le\; \frac{d_T}{n}\,(4\,\mathrm{loss} + 2\,\mathrm{ipd}) \;\le\; 8\,\mathrm{loss} + 4\,\mathrm{ipd} \;\le\; fa(\log b)^5 .
+\]
+最後の不等式は、データの数の間の不等式である：$\mathrm{loss} = fa(\log b)^4$、$\mathrm{ipd} = 10\log(1 + 2b^2)\cdot fa(\log b)^3$ は、どちらも $fa(\log b)^5$ より $\log b$ の一乗分だけ小さい。
 \end{enumerate}
-上の手順 1〜6 が、Lean の証明（\lean{star_inequality}）の全体である。
+\end{enumerate}
+上の手順 1〜6 が、Lean の証明（\lean{star_inequality}）の全体である。Lean は、(ii) の右辺の $4\,\mathrm{loss} + 2\,\mathrm{ipd}$ に局所的な名前 \texttt{err} を付け、(iii) を絶対値 $|2\,\mathrm{err}| \le fa(\log b)^5$ の形で使う。\texttt{err} は、この証明の中だけの名前で、ほかでは使われない。
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{$d_T \ge 1$ が要る所}：(iii) で $n > 0$ を言うためである。$d_T = 0$ なら、族は空で $n = 0$ になり、手順 5 の不等式は $0 \le 0$ で、何も言わない。定理 B (a) は、目標の保型形式が実際に存在することを保証している。
+\item \textbf{$4/b^2 \le 1/2$ とは}：$b$ が大きい（$b^2 \ge 8$）という、データの大きさの条件の一つ。定理 B (b) の「ほとんどを張る」$(1 - 4/b^2)$ を、「半分以上を張る」に弱めて使うためのものである。(iii) では、$d_T/n \le 2$ という粗い形しか使わない。$(1 - 4/b^2)$ という細かい形が効くのは、定理 C の仮定の側（補助の保型形式で補う本数が少ないこと）である。
+\end{itemize}
+
+
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{要は、$c$ に $-m\cdot\mathrm{rem}$ が入っていること}である。作った保型形式は、素数の和が期待値より大きい（$\mathrm{rem} > 0$）ほど短い。短くなりすぎると、定理 C の結論に反する。
