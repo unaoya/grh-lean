@@ -256,14 +256,12 @@ $\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ が\textbf{短い}とは
 \leanhead{\lean{weylNormSq_restrictedChain_le}（の証明の中）、\lean{chainSize}}{New/UpperBound/Divisibility/CompositeLiftSize.lean:25、New/UpperBound/Size/ArchimedeanBounds.lean:165}
 $\Psi$ を弱い係数、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$、$B$ を実数とする。すべての $g \in G_0$ で $\|\sigma\varphi(g)\|^2 \le e^B$ なら、すべての $g_m \in G_m$ で
 \[
-  \bigl\|\sigma\bigl(C_\Psi\varphi(g_m)\bigr)\bigr\|^2 \;\le\; \exp\Bigl(B + \mathrm{chainSize} + fa(\log b)^3\Bigr),
-  \qquad
-  \mathrm{chainSize} = m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) .
+  \bigl\|\sigma\bigl(C_\Psi\varphi(g_m)\bigr)\bigr\|^2 \;\le\; \exp\biggl(B + m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) + fa(\log b)^3\biggr) .
 \]
 \end{theorem}
 \begin{itemize}[leftmargin=*]
-\item \textbf{言っていること}：値が小さい保型形式を、上の列で $m$ 回持ち上げると、値の大きさ（の二乗の対数）は、高々 $\mathrm{chainSize} +$ 誤差だけ増える。
-\item \textbf{$\mathrm{chainSize}$ は、行の大きさの和}である。持ち上げ一本につき、a-place ごとに長い行一本（$s_\infty(a)$）と、素点ごとに短い行 $k$ 本（$s_\infty(w(\tau))$）。$s_\infty(\ell) = \log\ell! + \ell\log(M/\Omega)$ は、$\ell$ 階の微分の大きさである。
+\item \textbf{言っていること}：値が小さい保型形式を、上の列で $m$ 回持ち上げると、値の大きさ（の二乗の対数）は、高々、指数の真ん中の項 $+$ 誤差だけ増える。
+\item \textbf{真ん中の項は、行の大きさの和}である。持ち上げ一本につき、a-place ごとに長い行一本（$s_\infty(a)$）と、素点ごとに短い行 $k$ 本（$s_\infty(w(\tau))$）。$s_\infty(\ell) = \log\ell! + \ell\log(M/\Omega)$ は、$\ell$ 階の微分の大きさである。
 \item main も rem も、レベル $N$ も、割り切れ方も出てこない。純粋に、無限素点での大きさの主張である。
 \end{itemize}
 
@@ -282,8 +280,7 @@ $c = (c_0, \dots, c_{m-1})$ は、各 $X_j$（$j < m$）の類（有限集合 $\
 \leanhead{\lean{sqrt_weylNormSq_jetMap_le}、\lean{rowSizeSum}}{New/UpperBound/Size/ArchimedeanBounds.lean:171、New/UpperBound/Size/ArchimedeanBounds.lean:158}
 上の $J_j$ は、すべての $\sigma$、$\xi \in V_j$ について
 \[
-  \|\sigma(J_j\xi)\| \;\le\; \exp\bigl(x^{50} + \tfrac12\,\mathrm{rowSizeSum}(j)\bigr)\cdot\|\sigma\xi\|,\qquad
-  \mathrm{rowSizeSum}(j) = \sum_{\tau \in \Phi}\sum_{i < n_j}s_\infty\bigl(\ell^{(j)}_{\tau,i}\bigr) .
+  \|\sigma(J_j\xi)\| \;\le\; \exp\Bigl(x^{50} + \tfrac12\sum_{\tau \in \Phi}\sum_{i < n_j}s_\infty\bigl(\ell^{(j)}_{\tau,i}\bigr)\Bigr)\cdot\|\sigma\xi\| .
 \]
 $\ell^{(j)}_{\tau,i}$ は、$\kappa_X$ を階数 $n_{j+1}$ で読んだときの、素点 $\tau$ の第 $i$ 行の長さ。
 \end{theorem}
@@ -291,7 +288,7 @@ $\ell^{(j)}_{\tau,i}$ は、$\kappa_X$ を階数 $n_{j+1}$ で読んだときの
 \begin{theorem}[部品 3：行の長さの勘定]\label{sub:thm:rows}
 \leanhead{\lean{sum_rowSizeSum_le}}{New/UpperBound/Size/ArchimedeanBounds.lean:237}
 \[
-  \sum_{j < m}\mathrm{rowSizeSum}(j) \;\le\; \mathrm{chainSize} + \tfrac12 fa(\log b)^3 .
+  \sum_{j < m}\sum_{\tau \in \Phi}\sum_{i < n_j}s_\infty\bigl(\ell^{(j)}_{\tau,i}\bigr) \;\le\; m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) + \tfrac12 fa(\log b)^3 .
 \]
 \end{theorem}
 ヤング図形 $\kappa_X$ の行の長さを数える話である。主なのは、長い行一本と短い行 $k$ 本で、残り（ほかの行と、行の余り）は、誤差に入る。
@@ -300,11 +297,11 @@ $\ell^{(j)}_{\tau,i}$ は、$\kappa_X$ を階数 $n_{j+1}$ で読んだときの
 \begin{enumerate}[leftmargin=*]
 \item \textbf{項一つ。}部品 1 の和の項 $J_{m-1}\cdots J_0\,\varphi(g_0)$ に、部品 2 を $m$ 回当てる。仮定 $\|\sigma\varphi(g_0)\| \le e^{B/2}$ と合わせて
 \[
-  \bigl\|\sigma\bigl(J_{m-1}\cdots J_0\,\varphi(g_0)\bigr)\bigr\| \;\le\; \exp\Bigl(m\,x^{50} + \tfrac12\sum_{j < m}\mathrm{rowSizeSum}(j) + \tfrac12 B\Bigr) .
+  \bigl\|\sigma\bigl(J_{m-1}\cdots J_0\,\varphi(g_0)\bigr)\bigr\| \;\le\; \exp\Bigl(m\,x^{50} + \tfrac12\sum_{j < m}\sum_{\tau \in \Phi}\sum_{i < n_j}s_\infty\bigl(\ell^{(j)}_{\tau,i}\bigr) + \tfrac12 B\Bigr) .
 \]
 \item \textbf{項の数と係数。}類の組 $c$ の数は $\prod_j\#\mathrm{Cl}_j \le \exp(m\,x^{30})$（\lean{card_stdClasses_le_exp}）。係数は $\sum_{\mathbf{x}}|\sigma\Psi(\mathbf{x})| \le \exp(x^{60})$（弱い係数の条件 (3)）。三角不等式で
 \[
-  \log\bigl\|\sigma\bigl(C_\Psi\varphi(g_m)\bigr)\bigr\|^2 \;\le\; B + \sum_{j < m}\mathrm{rowSizeSum}(j) + 2\bigl(m\,x^{30} + x^{60} + m\,x^{50}\bigr) .
+  \log\bigl\|\sigma\bigl(C_\Psi\varphi(g_m)\bigr)\bigr\|^2 \;\le\; B + \sum_{j < m}\sum_{\tau \in \Phi}\sum_{i < n_j}s_\infty\bigl(\ell^{(j)}_{\tau,i}\bigr) + 2\bigl(m\,x^{30} + x^{60} + m\,x^{50}\bigr) .
 \]
 \item \textbf{行の勘定。}部品 3 を入れる。$2(m\,x^{30} + x^{60} + m\,x^{50})$ は $\tfrac12 fa(\log b)^3$ 以下である（尺度の大小関係。$a = xb$ は、$x$ のどのべきよりも大きい）。\qedhere
 \end{enumerate}
@@ -335,7 +332,7 @@ $\ell^{(j)}_{\tau,i}$ は、$\kappa_X$ を階数 $n_{j+1}$ で読んだときの
 
 \section{サブゴールの後：$Y$ の側とのつなぎ}\label{sec:connect}
 
-サブゴールは、$X_m$ の上の値の大きさを $\mathrm{chainSize}$ で抑える。定理 A(a) の右辺 $\mathrm{main} - m\cdot\mathrm{rem}$ にするには、あと三つ要る。ここでは、主張だけを並べる（どれも Lean と照らした。証明は、定理~\ref{sub:thm:goal2} の本文だけを読んだ）。
+サブゴールは、$X_m$ の上の値の大きさを、行の大きさの和 $m\bigl(\#\Phi_a\,s_\infty(a) + k\sum_\tau s_\infty(w(\tau))\bigr)$ で抑える。定理 A(a) の右辺 $\mathrm{main} - m\cdot\mathrm{rem}$ にするには、あと三つ要る。ここでは、主張だけを並べる（どれも Lean と照らした。証明は、定理~\ref{sub:thm:goal2} の本文だけを読んだ）。
 
 \textbf{(1) $Y_m$ への制限。}$Y_m$ は、$X_m$ の最後の基底を除いた定値の空間。制限 $\mathrm{res} : \mathcal{A}(X_m) \to \mathcal{A}(Y_m)$ は、点 $\mathrm{diag}(h, 1)$ での値を取り、整数成分の行列（分岐の行列）で $Y_m$ の重さのワイル加群へ移し、数 $\prod_\tau\tau(\bar\pi_N)^{-n_\tau}$ を掛ける写像である（$\pi_N\bar\pi_N = N$、$\sum_\tau n_\tau = \#\Phi_a\cdot a - fm\Delta/2$。\lean{Data.restrictToY}）。
 
@@ -351,11 +348,11 @@ $F \in \mathcal{A}(X_m)$、$y \in G(Y_m)$ について
 \begin{theorem}[主な量への書き直し]\label{sub:thm:level}
 \leanhead{\lean{chainSize_sub_le}}{New/UpperBound/Size/ArchimedeanBounds.lean:283}
 \[
-  \mathrm{chainSize} - \#\Phi_a\,a\log N \;\le\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + 32fa\log b .
+  m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) - \#\Phi_a\,a\log N \;\le\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + 32fa\log b .
 \]
 $p$ は、$x_1$ より小さく、$K$ で分解しない素数を動く。$2\sum_p\mathrm{gain}_p\log p = m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau) + m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$。
 \end{theorem}
-サブゴールの $\mathrm{chainSize}$ の中の、長い行の大きさ $m\,s_\infty(a)$ は、とても大きい。制限で $N^a$ で割ると、$m\,s_\infty(a) - a\log N$ が、素数の和の期待値 $m\,s_{\mathrm{main}}$ とほぼ等しくなる。そうなるように、$N$ が選んである。rem が出てくるのは、ここである。
+サブゴールの右辺の中の、長い行の大きさ $m\,s_\infty(a)$ は、とても大きい。制限で $N^a$ で割ると、$m\,s_\infty(a) - a\log N$ が、素数の和の期待値 $m\,s_{\mathrm{main}}$ とほぼ等しくなる。そうなるように、$N$ が選んである。rem が出てくるのは、ここである。
 
 \begin{theorem}[制限した反復持ち上げの大きさ]\label{sub:thm:goal2}
 \leanhead{\lean{weylNormSq_restrictedChain_le}、\lean{restrictedChain}}{New/UpperBound/Divisibility/CompositeLiftSize.lean:25、New/UpperBound/Objects/ColumnLiftData.lean:677}
