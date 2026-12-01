@@ -907,3 +907,11 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 - ファイルごとの上限：Frequency・IntegralAsCosetSum は Lib だけ。StandardLines・Sandwich・GluedLevel は Lattice。EdgePairEvaluation（一般の部分）・NeighbourLattice・NeighbourVacuum・AdmissibleEvaluation は ThetaLift。
 - D に依る 5 ファイル（LevelIdeles、UnfoldingStages、WeightedLevelClasses、GoodDatum、SeesawIdentity）も、層としては ThetaLift まで（SeesawIdentity の 5 宣言だけ PoincareMap）。Seesaw の外の UpperBound への依存は、候補 90 で下ろす宣言だけ。
 - 案：次数付きの格子の 4 ファイルを Lattice へ（`Lattice/GradedLattices` がもうある）、IntegralAsCosetSum を AutomorphicForm へ、辺の対と隣の格子の 4 ファイル（EdgePairEvaluation は D に依らない部分）を ThetaLift へ。Seesaw に残るのは D に依る 5 ファイルと、EdgePairEvaluation の 12 宣言。第二段では、Lib だけで書ける 215 宣言を Lib に入れるかを考える。
+
+## 2026-12-02 の追記：候補 92・93（ElementaryDivisors と Divisibility）
+
+印 snap-20261202-1 で、宣言の単位で、推移的に調べた（表は `study/notes/layout-ab.tsv`。調べ方は候補 91 と同じ）。依頼はまだ出していない。
+
+**92　ElementaryDivisors を UpperBound から出す。**10 ファイル、554 宣言。データ D に依る宣言は 0。550 宣言は Lib だけで書け、4 宣言（`ElementaryDivisorTheorem` の中）が Lattice（colength）を使う。フォルダの外から使うのは `Divisibility/HeckeEdges` と `MarkOperator` だけ。`HeckeEdges` の 55 宣言のうち 41 も D に依らず（名前空間 `Columns`、`Columns.HeckeEdges`）、うち 24 が ElementaryDivisors を使う。案：ElementaryDivisors を、基礎のまとまりの一つとして独立させる（Lattice のすぐ上）。`HeckeEdges` の D に依らない 41 宣言も、一緒に出す。第二段で、Lib（`Lib/LocalGL`）に入れるかを考える。
+
+**93　Divisibility を、話ごとに分ける。**候補 90 の後の Divisibility は、四つの話からなる：通常の素数（`JetExponent`、`ChainValuation`、`CollisionParameters`）、例外的な素数（`MarkedPrimes`、`HeckeEdges` の残り、`MarkOperator`、`ValuationAtNonSplitPrimes`）、レベルの素数 N（`CharactersAtLevel` の残り、`SetupAtLevel`、`ColengthAtLevel`、`ValuationAtLevel`）、まとめ（`LocalDivisibility`、`RamifiedSources`）。話の間の宣言の依存：例外 → 通常が 11 宣言（p 進の評価の一般の補題と、衝突の勘定）、N → 通常が 2、N → 例外が 3（`inducedPlace` と補題二つ。素点の定義で、例外的な素数に固有ではない）、例外 → N が 1（`spaceChar_rankTwist`）、通常 → 例外が 2（同じ `inducedPlace`）。`inducedPlace` の 3 宣言と `spaceChar_rankTwist` を共通の所へ移せば、通常 ← 例外、通常 ← N の一方向だけになり、例外と N は互いに読まない。`MarkedPrimes` の 61 宣言のうち 55 は Setting か NumberTheory までで書ける（素点と素数についての定義）。

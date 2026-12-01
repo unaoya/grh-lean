@@ -1,0 +1,888 @@
+宣言名	フォルダ	ファイル	種類	下ろせる一番下の層（推移的な依存から）	データ D に（推移的に）依るか	依る UpperBound のほかのフォルダ
+New.tensorDual_prod_rename	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.map_eq_sum_coeff_mul	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.tensorDual_evalAtOne	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.tensorDual_monomial	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.FrobeniusCycle.map_contractOtherCopies_one	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.blockExponentKey	ElementaryDivisors	AveragingMap	def	Lib だけ		
+New.FrobeniusCycle.abs_weight_div_sub_defect_le	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.FrobeniusCycle.map_contractOtherCopies	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.tensorDualExcept_mem_restrictTotalDegree	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.FrobeniusCycle.lt_weight_and_lt_defect_of_not_dvd_coeff_contractOtherCopies	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.FrobeniusCycle.partialAverage	ElementaryDivisors	AveragingMap	def	Lib だけ		
+New.dvd_map_of_forall_monomial	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.FrobeniusCycle.defectAverage	ElementaryDivisors	AveragingMap	def	Lib だけ		
+New.firstExceptionalExponent	ElementaryDivisors	AveragingMap	def	Lib だけ		
+New.tensorDual_eq_sum	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.FrobeniusCycle.defectAverage_spec	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.FrobeniusCycle.conjSubst_contractOtherCopies_one	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.FrobeniusCycle.partialAverage_univ_mulVec_mem_defectConditions	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.FrobeniusCycle.frobContraction	ElementaryDivisors	AveragingMap	def	Lib だけ		
+New.exceptionalExponents_spec	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.FrobeniusCycle.average_degree_lt	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.FrobeniusCycle.frobContraction_evalAtOne	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.firstExceptionalExponent_spec	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.exceptionalExponents	ElementaryDivisors	AveragingMap	def	Lib だけ		
+New.FrobeniusCycle.pow_dvd_pairing_partialAverage_insert_sub	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.exceptionalExponents_nonempty	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.FrobeniusCycle.letterRep_mul_frobContraction	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.FrobeniusCycle.contractOtherCopies	ElementaryDivisors	AveragingMap	def	Lib だけ		
+New.map_tensorDualExcept	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.tensorDual	ElementaryDivisors	AveragingMap	def	Lib だけ		
+New.blockExponentKey_injective	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.tensorDualExcept	ElementaryDivisors	AveragingMap	def	Lib だけ		
+New.FrobeniusCycle.contractOtherCopies_one_mem_restrictTotalDegree	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.FrobeniusCycle.partialAverage_empty	ElementaryDivisors	AveragingMap	thm	Lib だけ		
+New.FrobeniusCycle.deepIndicator_eq_zero_or_eq_one	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.map_polyOfCoeffs_mem_pow_of_mem_deepForms	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.nonzeroColumnPolynomial_spec	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.zeroColumnPolynomial_spec	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.specializeShallow_polyOfCoeffs_mem_vanishingIdeal_pow	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.entryRow	ElementaryDivisors	DeepForms	def	Lib だけ		
+New.FrobeniusCycle.interpolationMatrix	ElementaryDivisors	DeepForms	def	Lib だけ		
+New.FrobeniusCycle.specializeShallow_monomial	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.residue_eq_of_embedding_eq	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.specializeShallow_polyAction_X_eq_sub	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.nonzeroColumnPolynomial	ElementaryDivisors	DeepForms	def	Lib だけ		
+New.FrobeniusCycle.deepPowerPolynomial	ElementaryDivisors	DeepForms	def	Lib だけ		
+New.FrobeniusCycle.entryRow_val	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.entryCol	ElementaryDivisors	DeepForms	def	Lib だけ		
+New.FrobeniusCycle.entryFormValue_injective	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.sourceMonomials_nonempty	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.deepExponent	ElementaryDivisors	DeepForms	def	Lib だけ		
+New.FrobeniusCycle.interpolationGraph	ElementaryDivisors	DeepForms	def	Lib だけ		
+New.FrobeniusCycle.deepFormMaxWeight	ElementaryDivisors	DeepForms	def	Lib だけ		
+New.FrobeniusCycle.entryDotPolynomial	ElementaryDivisors	DeepForms	def	Lib だけ		
+New.FrobeniusCycle.specializeShallow_X_of_deep	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.sum_deepIndicator	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.letterRep_mulVec_eq_zero_of_mem_deepForms	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.sum_deepIndicator_div_le	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.evenLetterOffset_spec	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.specializeShallow_X_of_shallow	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.entryCoeff	ElementaryDivisors	DeepForms	def	Lib だけ		
+New.FrobeniusCycle.divisorConstant	ElementaryDivisors	DeepForms	def	Lib だけ		
+New.FrobeniusCycle.entryFormValue_pow	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.deepFormWeight	ElementaryDivisors	DeepForms	def	Lib だけ		
+New.FrobeniusCycle.prod_deepOrder_le	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.specializeShallow	ElementaryDivisors	DeepForms	def	Lib だけ		
+New.FrobeniusCycle.zeroColumnPolynomial	ElementaryDivisors	DeepForms	def	Lib だけ		
+New.finrank_le_card_of_forall_exists_ne_zero	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.evenLetterOffset	ElementaryDivisors	DeepForms	def	Lib だけ		
+New.FrobeniusCycle.specializeShallow_C	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.entryFormValue	ElementaryDivisors	DeepForms	def	Lib だけ		
+New.FrobeniusCycle.sourceMonomials	ElementaryDivisors	DeepForms	def	Lib だけ		
+New.FrobeniusCycle.divisorConstant_map	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.entryDotPolynomial_spec	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.le_deepFormMaxWeight_of_mem_deepForms	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.specializeShallow_polyOfCoeffs_ne_zero	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.deepPowerPolynomial_spec	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.det_X_pow_ne_zero	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.eval_comp_specializeShallow	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.power_mem_interpolationGraph	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.deepOrder	ElementaryDivisors	DeepForms	def	Lib だけ		
+New.FrobeniusCycle.specializeShallow_injective	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.mul_sum_exponentOf	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.sum_finrank_deepForms_le	ElementaryDivisors	DeepForms	thm	Lib だけ		
+New.FrobeniusCycle.shallowTranslation	ElementaryDivisors	DeepForms	def	Lib だけ		
+New.FrobeniusCycle.defectConeShift	ElementaryDivisors	DefectCount	def	Lib だけ		
+New.FrobeniusCycle.sum_eq_of_coeff_polyAction_monomial	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.defectConeShift_spec	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.index_mul_finrank_defectConditions_le	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.packingTerms_nonempty	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.packingTerms	ElementaryDivisors	DefectCount	def	Lib だけ		
+New.FrobeniusCycle.defectShiftInteger	ElementaryDivisors	DefectCount	def	Lib だけ		
+New.FrobeniusCycle.finrank_defectConditions_mul_pow_le	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.packingKey	ElementaryDivisors	DefectCount	def	Lib だけ		
+New.packingKey_injective	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.defectOrderWeight	ElementaryDivisors	DefectCount	def	Lib だけ		
+New.FrobeniusCycle.smul_add_mem_defectCone_inter_degreeSlab	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.defectSlabDegrees	ElementaryDivisors	DefectCount	def	Lib だけ		
+New.sum_residueExponent_mem_Icc	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.polyAction_X_sub_mem_gaussFiltration	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.convex_defectCone_inter_degreeSlab	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.defectWeight_dotProduct_permStep	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.defectSlabDegrees_spec	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.prod_mul_volume_defectCone_inter_degreeSlab	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.firstPackingTerm	ElementaryDivisors	DefectCount	def	Lib だけ		
+New.packingRemainder	ElementaryDivisors	DefectCount	def	Lib だけ		
+New.FrobeniusCycle.index_mul_relIndex_le	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.div_mem_defectCone_inter_degreeSlab	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.minimumDefectMonomialHeight	ElementaryDivisors	DefectCount	def	Lib だけ		
+New.residueExponent_mod	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.embedding_pow_q_pow	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.powerPacking	ElementaryDivisors	DefectCount	def	Lib だけ		
+New.FrobeniusCycle.polyAction_powerPacking	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.index_borel_le	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.firstPackingTerm_spec	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.pow_div_factorial_le_card_monomials	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.volume_degreeSlab_le	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.exists_coeff_ne_zero_weight_defectWeight_nonpos	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.coeff_polyAction_of_mem_parahoric	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.instFiniteIndexGeneralLinearGroupFinParahoricOfFiniteResidueField_new	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.residueExponent	ElementaryDivisors	DefectCount	def	Lib だけ		
+New.FrobeniusCycle.defectCone	ElementaryDivisors	DefectCount	def	Lib だけ		
+New.FrobeniusCycle.permStep_mem_defectCone_iff	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.volume_sum_mem_Icc_le	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.expand_polyOfCoeffs	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.weight_defectWeight_le_of_coeff_polyAction_powerPacking	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.polyAction_commute_expand	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.sum_mem_Icc_of_coeff_polyAction_powerPacking	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.coeff_powerPacking	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.powerPacking_apply	ElementaryDivisors	DefectCount	thm	Lib だけ		
+New.FrobeniusCycle.dvd_of_forall_dvd_mul_inv_apply	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.depthScalingAdjustment_spec	ElementaryDivisors	Edges	thm	Lib だけ		
+New.card_le_mul_finrank_of_dual_rows	ElementaryDivisors	Edges	thm	Lib だけ		
+New.EdgeFactorizationOps.ofValuationSubring	ElementaryDivisors	Edges	def	Lib だけ		
+New.FrobeniusCycle.dvd_depthScaling_mulVec_of_dvd_edgeRestriction	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.apply_mem_allEdgesForms	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.depthScaling_mulVec_apply	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.IsEdgePairing.pairing_mul_eq_pow_mul_dotProduct	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.IsEdgePairing.pow_dvd_pairing_letterRep	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.mulVec_mulVec_eq_self_of_mem_originFunctions	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.IsEdgePairing.adjoint	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.residue_mem_translatesIn	ElementaryDivisors	Edges	thm	Lib だけ		
+New.EdgeFactorizationOps.mul_quot	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.transpose_edgeRestriction_mulVec	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.depthScalingAdjustment	ElementaryDivisors	Edges	def	Lib だけ		
+New.ParahoricCosets	ElementaryDivisors	Edges	def	Lib だけ		
+New.FrobeniusCycle.multinomialExponent	ElementaryDivisors	Edges	def	Lib だけ		
+New.EdgeFactorizationOps	ElementaryDivisors	Edges	inductive	Lib だけ		
+New.FrobeniusCycle.edgePairingWeights_spec	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.depthScalingLetter_dvd	ElementaryDivisors	Edges	thm	Lib だけ		
+New.EdgeFactorizationOps.quot	ElementaryDivisors	Edges	def	Lib だけ		
+New.FrobeniusCycle.edgeRestriction_mulVec_apply	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.IsEdgePairing	ElementaryDivisors	Edges	inductive	Lib だけ		
+New.EdgeFactorizationOps.split	ElementaryDivisors	Edges	def	Lib だけ		
+New.FrobeniusCycle.allEdgesForms_le_defectConditions	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.IsEdgePairing.mul_eq_pow	ElementaryDivisors	Edges	thm	Lib だけ		
+New.exists_mul_inv_eq_mul_diagonal	ElementaryDivisors	Edges	thm	Lib だけ		
+New.pow_sub_dvd_of_pow_dvd_pow_mul	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.allEdgesForms	ElementaryDivisors	Edges	def	Lib だけ		
+New.FrobeniusCycle.depthScaling	ElementaryDivisors	Edges	def	Lib だけ		
+New.FrobeniusCycle.mem_translatesIn_iff	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.letterMatrix_eq_zero_of_mem_levi	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.IsEdgePairing.dotProduct_letterRep_mulVec	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.edgePairingWeights	ElementaryDivisors	Edges	def	Lib だけ		
+New.FrobeniusCycle.edgeRestriction	ElementaryDivisors	Edges	def	Lib だけ		
+New.FrobeniusCycle.pow_add_dvd_of_le_defect	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.originFunctions	ElementaryDivisors	Edges	def	Lib だけ		
+New.FrobeniusCycle.commute_depthScaling_letterRep	ElementaryDivisors	Edges	thm	Lib だけ		
+New.prod_dvd_pow_sum_card	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.pow_dvd_letterRep_mulVec_of_mem_allEdgesForms	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.exists_depthScaling_mul_letterRep_eq	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.depthScaling_eq_kroneckerPi	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.exists_originFunctions_factorization_det_dvd	ElementaryDivisors	Edges	thm	Lib だけ		
+New.FrobeniusCycle.edgeAveragingMatrix	ElementaryDivisors	ElementaryDivisorTheorem	def	Lib だけ		
+New.EdgeCoordinates.eq_of_origin_eq	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsLargeDegree.multinomialExponent_mul_le_degree	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.edgewise	ElementaryDivisors	ElementaryDivisorTheorem	def	Lib だけ		
+New.FrobeniusCycle.congruencePrecision_le_mul_log	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.EdgeCoordinates.terminusBasisChange	ElementaryDivisors	ElementaryDivisorTheorem	def	Lib だけ		
+New.EdgeCoordinates.transition	ElementaryDivisors	ElementaryDivisorTheorem	def	Lib だけ		
+New.FrobeniusCycle.IsEdgeCondition.exists_finset_smul_top_le_range_sup_span	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsLargeDegree.one_lt_degree	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsLargeDegree.mul_defectThreshold_le_mul_degree	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsLargeDegree.twenty_seven_le_log_q	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.colengthDvd_mul_mul_of_smul_top_le	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lattice		
+New.FrobeniusCycle.IsLargeDegree.exists_basis_det_dvd	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.card_isEven_add_self	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsLargeDegree.two_mul_block_le	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsEdgeCondition.residue_mem	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.edgeRightIndex	ElementaryDivisors	ElementaryDivisorTheorem	def	Lib だけ		
+New.FrobeniusCycle.IsEdgeCondition.average_mem	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.edgeIntegralConditions	ElementaryDivisors	ElementaryDivisorTheorem	def	Lib だけ		
+New.EdgeCoordinates.origin	ElementaryDivisors	ElementaryDivisorTheorem	def	Lib だけ		
+New.FrobeniusCycle.two_le_mul_multinomialExponent	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.valuedIn	ElementaryDivisors	ElementaryDivisorTheorem	def	Lib だけ		
+New.FrobeniusCycle.edgeLeftIndex	ElementaryDivisors	ElementaryDivisorTheorem	def	Lib だけ		
+New.FrobeniusCycle.IsLargeDegree.block_pos	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.sqrtPrime_mem_maximalIdeal	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsLargeDegree.mul_pow_le_degree	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.pairingMap	ElementaryDivisors	ElementaryDivisorTheorem	def	Lib だけ		
+New.edgewise_mul	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsEdgeCondition.pow_dvd_pairing_average	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.elementary_divisors_length	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lattice		
+New.FrobeniusCycle.edgeConditionData_spec	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsLargeDegree.mul_log_pow_mul_le	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsLargeDegree.le_degree	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsLargeDegree.four_le_mul	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.edgeHeckeOperator_apply	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsEdgeCondition.allEdgesForms_le	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.multinomialExponent_le_mul_log	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsLargeDegree.mul_degree_add_lt_P_pow	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.regroup_apply	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsEdgePairing.pairingMap_mul_nearInverse_one	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.elementary_divisors	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lattice		
+New.FrobeniusCycle.edgeHeckeOperator	ElementaryDivisors	ElementaryDivisorTheorem	def	Lib だけ		
+New.FrobeniusCycle.edgePairingColengthExponent	ElementaryDivisors	ElementaryDivisorTheorem	def	Lib だけ		
+New.FrobeniusCycle.two_le_card_letters	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.smul_top_le_of_le_sup_smul_top	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.depthPower	ElementaryDivisors	ElementaryDivisorTheorem	def	Lib だけ		
+New.card_add_card_le_mul_finrank	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.edgeResidueConditions	ElementaryDivisors	ElementaryDivisorTheorem	def	Lib だけ		
+New.FrobeniusCycle.IsEdgePairing.edgeHeckeOperator_regroup	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.regroup	ElementaryDivisors	ElementaryDivisorTheorem	def	Lib だけ		
+New.edgewise_mulVec	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.divisorConstant_nonneg	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.exists_elementary_divisors_mod_summand	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsLargeDegree.mul_log_le_div	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsLargeDegree.proportion_pos	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.congruencePrecision	ElementaryDivisors	ElementaryDivisorTheorem	def	Lib だけ		
+New.FrobeniusCycle.IsLargeDegree	ElementaryDivisors	ElementaryDivisorTheorem	inductive	Lib だけ		
+New.EdgeCoordinates.surjective_origin_originBasisChange	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.regroup_surjective	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.mem_valuedIn	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.EdgeCoordinates.mk_terminusBasisChange_inv	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsLargeDegree.degree_lt_q	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.exists_finset_card_le_smul_top_le_sup_span	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsLargeDegree.degree_pow_le	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.nearInverse	ElementaryDivisors	ElementaryDivisorTheorem	def	Lib だけ		
+New.FrobeniusCycle.IsEdgeCondition.index_mul_finrank_le	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsEdgePairing.transpose_mul_diagonal_mul	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsLargeDegree.proportion_le_one	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.EdgeCoordinates	ElementaryDivisors	ElementaryDivisorTheorem	inductive	Lib だけ		
+New.FrobeniusCycle.IsLargeDegree.two_le_rank	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.EdgeCoordinates.originBasisChange	ElementaryDivisors	ElementaryDivisorTheorem	def	Lib だけ		
+New.FrobeniusCycle.IsEdgeCondition.pow_dvd_mul_sub_smul_one	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsEdgeCondition.pow_smul_mem	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.charP_residueField	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsLargeDegree.mul_multinomialExponent_le_divisorConstant	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.smithSupplementGenerators	ElementaryDivisors	ElementaryDivisorTheorem	def	Lib だけ		
+New.FrobeniusCycle.mem_translatesIn_of_pow_smul_mem	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.colengthDvd_range_pairingMap_mul_edgeRestriction	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lattice		
+New.pairingMap_mul_nearInverse_apply	ElementaryDivisors	ElementaryDivisorTheorem	thm	Lib だけ		
+New.FrobeniusCycle.IsEdgeCondition	ElementaryDivisors	ElementaryDivisorTheorem	inductive	Lib だけ		
+New.FrobeniusCycle.conjFrobGenericMatrix_one	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.substitutionOperator_mem	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.substitutionOperator_conj_mem_gaussFiltration	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.letterConj	ElementaryDivisors	FrobeniusFactors	def	Lib だけ		
+New.symPowMatrix_mem	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.scaledIndexWeight	ElementaryDivisors	FrobeniusFactors	def	Lib だけ		
+New.FrobeniusCycle.substitutionOperator_frobeniusCycle_map	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.parityCofactor_one	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.p_dvd_letterConj_pow_sub	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.rootVector	ElementaryDivisors	FrobeniusFactors	def	Lib だけ		
+New.FrobeniusCycle.degree_le_of_coeff_substitutionOperator	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.copyWeight	ElementaryDivisors	FrobeniusFactors	def	Lib だけ		
+New.FrobeniusCycle.substitutionOperator_map_eq_conj	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.entryWeight	ElementaryDivisors	FrobeniusFactors	def	Lib だけ		
+New.FrobeniusCycle.abs_scaledIndexWeight_sub_scaledIndexWeight_sub_entryWeight_le	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.adjugate_transpose_mem	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.letterConj_mem_gaussFiltration	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.conjFrobGenericMatrix_mem_gaussFiltration	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.abs_entryWeight_le	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.scaledIndexWeight_add	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.abs_scaledIndexWeight_le	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.parityCofactor	ElementaryDivisors	FrobeniusFactors	def	Lib だけ		
+New.FrobeniusCycle.substitutionOperator_one	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.parityCofactor_map	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.mul_defectWeight_eq_indexWeight_mul	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.mem_gaussFiltration_adicFiltration_iff	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.scaledIndexWeight_period	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.sum_scaledIndexWeight	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.letterConj_one_apply	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.letterMatrix_inv_apply_eq_zero	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.abs_defect_sub_mul_le_one	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.le_weight_of_mem_gaussFiltration_zero	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.indexWeight	ElementaryDivisors	FrobeniusFactors	def	Lib だけ		
+New.FrobeniusCycle.substitutionOperator	ElementaryDivisors	FrobeniusFactors	def	Lib だけ		
+New.FrobeniusCycle.substitutionLetterMatrix_map	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.weight_entryWeight	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.mul_adjugate_conj_mul	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.letterConj_apply	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.parityCofactor_mem	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.abs_defect_sub_copyWeight_le	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.X_mem_gaussFiltration	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.conjFrobGenericMatrix	ElementaryDivisors	FrobeniusFactors	def	Lib だけ		
+New.FrobeniusCycle.letterMatrix_mul_parityCofactor_letterConj_mul	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.abs_indexWeight_le	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.FrobeniusCycle.frobGenericMatrix	ElementaryDivisors	FrobeniusFactors	def	Lib だけ		
+New.FrobeniusCycle.substitutionLetterMatrix	ElementaryDivisors	FrobeniusFactors	def	Lib だけ		
+New.reverse_prod_map_range_mem	ElementaryDivisors	FrobeniusFactors	thm	Lib だけ		
+New.Average.averagePart_apply	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.largeWeightTrace_mem	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.dualOperator_conjSubst	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.leviGeneric	ElementaryDivisors	InvariantAverage	def	Lib だけ		
+New.Average.finite_largeWeightSubmodule	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.ite_inv_mul_eq_of_mem_levi	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.coeff_linSubst_monomial_eq_zero	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.IsAverage	ElementaryDivisors	InvariantAverage	inductive	Lib だけ		
+New.Average.evalAtOne	ElementaryDivisors	InvariantAverage	def	Lib だけ		
+New.Average.evalAtOne_conjSubst	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.scaledCoeff	ElementaryDivisors	InvariantAverage	def	Lib だけ		
+New.Average.leviMonomialValues	ElementaryDivisors	InvariantAverage	def	Lib だけ		
+New.Average.conjSubst_diagGL_X	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.sum_trace_dualOperator	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.leviGeneric_map_linSubst_transpose	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.tensorOrbit_apply	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.tensorOrbit	ElementaryDivisors	InvariantAverage	def	Lib だけ		
+New.Average.trace_leviTensor	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.averagePart_monomial_eq_zero_of_lt	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.invariantAverage	ElementaryDivisors	InvariantAverage	def	Lib だけ		
+New.Average.schurMap_leviMonomialValues_mul	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.adjointWeight_spec	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.conjSubst	ElementaryDivisors	InvariantAverage	def	Lib だけ		
+New.Average.dualOperator	ElementaryDivisors	InvariantAverage	def	Lib だけ		
+New.Average.cast_choose_dvd_pow	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.largeWeightSubmodule	ElementaryDivisors	InvariantAverage	def	Lib だけ		
+New.Average.scaledCoeff_apply	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.eq_top_of_schurMap_eq_leviMonomialValues	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.averagePart	ElementaryDivisors	InvariantAverage	def	Lib だけ		
+New.Average.adjointWeight	ElementaryDivisors	InvariantAverage	def	Lib だけ		
+New.Average.dualOperator_mulVec_mem_smul	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.averagePart_conjSubst	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.cast_multinomial_dvd_pow	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.prod_zpow_eq_zpow_sum	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.dualOperator_monomial_mulVec_single_eq_zero	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.schurMap_aeval	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.dualOperator_mulVec_single_mem_smul	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.coe_largeWeightRep_apply	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.schurMap_leviMonomialValues	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.invariantAverage_spec	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.eq_top_of_eval_monomial	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.largeWeightTrace	ElementaryDivisors	InvariantAverage	def	Lib だけ		
+New.Average.weight_eq_of_coeff_leviTensor_ne_zero	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.isHomogeneous_leviTensor	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.leviTensor_apply	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.IsAverage.sub_evalAtOne_mem	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.leviTensor	ElementaryDivisors	InvariantAverage	def	Lib だけ		
+New.Average.schurMap_apply_monomial	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.largeWeightSubmodule_le_of_forall_leviMonomialValues	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.largeWeightRep	ElementaryDivisors	InvariantAverage	def	Lib だけ		
+New.Average.IsAdjointWeight	ElementaryDivisors	InvariantAverage	def	Lib だけ		
+New.Average.trace_dualOperator_monomial	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.isHomogeneous_det_leviGeneric	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.dualOperator_apply	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.schurMap	ElementaryDivisors	InvariantAverage	def	Lib だけ		
+New.Average.evalAtOne_apply	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.schurMap_mem_largeWeightSubmodule	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.apply_monomial_eq_zero_of_weight_ne	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.free_largeWeightSubmodule	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.IsAverage.map_conjSubst	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.map_C_mul_mul_C	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.range_dualOperator_monomial_le	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.eq_top_of_forall_linearMap_residueField_eq_zero	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.trace_mem_of_forall_mem_smul_top	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.conjSubst_diagGL_zpow_monomial	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.IsAverage.map_monomial_eq_zero	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.prod_factorial_mul_coeff_linSubst	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.dualOperator_monomial	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.schurMap_leviMonomialValues_inv_mul	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.schurMap_mulVec_single_mem_largeWeightSubmodule	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.leviGeneric_map_eval	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.Average.largeWeightTrace_apply	ElementaryDivisors	InvariantAverage	thm	Lib だけ		
+New.sum_sign_indicator_pos_eq_indicator_pieriCone	ElementaryDivisors	PieriCone	thm	Lib だけ		
+New.permStepDetFactor_spec	ElementaryDivisors	PieriCone	thm	Lib だけ		
+New.det_interlacing_indicator	ElementaryDivisors	PieriCone	thm	Lib だけ		
+New.permStep_apply	ElementaryDivisors	PieriCone	thm	Lib だけ		
+New.isBounded_degreeSlab	ElementaryDivisors	PieriCone	thm	Lib だけ		
+New.volume_real_degreeSlab_one_pos	ElementaryDivisors	PieriCone	thm	Lib だけ		
+New.permStepDetFactor	ElementaryDivisors	PieriCone	def	Lib だけ		
+New.det_one_sub_comp_comm	ElementaryDivisors	PieriCone	thm	Lib だけ		
+New.sum_indicator_positiveStepSet	ElementaryDivisors	PieriCone	thm	Lib だけ		
+New.detOneSubPerm	ElementaryDivisors	PieriCone	def	Lib だけ		
+New.volume_positiveStepSet	ElementaryDivisors	PieriCone	thm	Lib だけ		
+New.signedStepShift	ElementaryDivisors	PieriCone	def	Lib だけ		
+New.det_permStep_ne_zero	ElementaryDivisors	PieriCone	thm	Lib だけ		
+New.permStepDetFactor_def	ElementaryDivisors	PieriCone	thm	Lib だけ		
+New.positiveStepSet	ElementaryDivisors	PieriCone	def	Lib だけ		
+New.signedStepShift_apply	ElementaryDivisors	PieriCone	thm	Lib だけ		
+New.sum_comp_prod_ofFn	ElementaryDivisors	PieriCone	thm	Lib だけ		
+New.prod_mul_volume_real_inter_degreeSlab	ElementaryDivisors	PieriCone	thm	Lib だけ		
+New.volume_real_inter_degreeSlab_eq_signed_sum	ElementaryDivisors	PieriCone	thm	Lib だけ		
+New.volume_real_pieriCone_inter_degreeSlab_one	ElementaryDivisors	PieriCone	thm	Lib だけ		
+New.degreeSlab	ElementaryDivisors	PieriCone	def	Lib だけ		
+New.triangularStep	ElementaryDivisors	PieriCone	def	Lib だけ		
+New.isBounded_inter_degreeSlab	ElementaryDivisors	PieriCone	thm	Lib だけ		
+New.permStep	ElementaryDivisors	PieriCone	def	Lib だけ		
+New.pieriCone	ElementaryDivisors	PieriCone	def	Lib だけ		
+New.mem_adicFiltration_of_nonpos	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.ne	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.swapTransvection_mem_rootSL	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.mem_gaussFiltration_iff	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.sign_varY_eq_one_or_neg_one	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.HasBoundedIncrements.shiftCoeff_aeval_mem	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.varX_ne_varY	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.HasBoundedIncrements	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt	ElementaryDivisors	RootLemma	inductive	Lib だけ		
+New.FrobeniusCycle.RootAt.snd	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.frobPower	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.rootSL_le_levi	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.algHom_sub_mem_of_mem_gaussFiltration	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.IsFixed.sign_eq_zero	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.polyAction_swapTransvection_X	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.varX	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.IsFixed.ne_varX	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.eq_of_mapDomain_merge_eq	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.swapVar_snd	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.weight_defectWeight_nonpos_of_least	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.IsFixed.crossSign_eq_zero	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.mem_gaussFiltration_sub_defect_div_three	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.poleOrder_varY	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.pow_dvd_coeff_mergedCoeff	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.IsFixed.poleOrder_eq_zero	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.instIsRealFiltrationAdicFiltration	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.mergedCoeff	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.IsFixed.zeroOrder_eq_zero	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.defect_nonpos_of_extreme_term	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.crossSign_varY	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.varY	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.swapTransvection	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.swapVar	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.coeff_mergedCoeff_aeval_mainSubst	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.rootSL	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.crossSubst	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.IsFixed.swapVar_merge_eq_self_and_weights_eq_zero	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.defectWeight_eq	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.HasBoundedIncrements.slope_pos	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.varX_snd	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.crossSign	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.swapVar_varX	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.varY_snd	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.HasBoundedIncrements.aeval_mem_and_sub_mem_iteratedGaussFiltration	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.shiftCoeff	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.HasBoundedIncrements.add_le_sub_zeroOrder_mul_slope_add_two	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.mergedCoeff_add	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.instIsRealFiltrationMvPolynomialGaussFiltration	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.zeroOrder_varY	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.totalDegree_polyAction_le	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.zeroOrder_varX	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.sign_varX	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.C_mem_gaussFiltration	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.mergedCoeff_sub	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.IsFixed.swapVar_eq	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.algebraMap_mem_iteratedGaussFiltration	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.frobeniusError	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.IsFixed.merge_eq	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.card_mul_slope	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.weight_sub_defectWeight_div_three	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.HasBoundedIncrements.two_le_card_mul_frobPower_mul_slope	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.mergedCoeff_shiftCoeff	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.card	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.moveSign	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.varY_inj	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.cast_card_pos	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.slope	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.adicFiltration	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.swapVar_varY	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.var_cases	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.HasBoundedIncrements.weight_zeroOrder_mul_card_le	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.frobeniusError_mul_X_mem	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.shiftCoeff_aeval_swapTransvection_X	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.merge	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.IsFixed	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.iteratedGaussFiltration	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.IsFixed.ne_varY	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.mainSubst	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.sign_varY_letter	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.letter	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.poleOrder_varX	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.mem_adicFiltration_iff	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.frobPower_letter	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.gaussFiltration	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.merge_varX	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.HasBoundedIncrements.subst_swapVar_mem_iteratedGaussFiltration	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.zeroOrder	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.poleOrder	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.IsRealFiltration.toGradedMonoid	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.varY_ne_varX	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.IsRealFiltration	ElementaryDivisors	RootLemma	inductive	Lib だけ		
+New.stepanov_count	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.C_monomial_mul_X_mem_iteratedGaussFiltration	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.fst	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.FrobeniusCycle.RootAt.sign	ElementaryDivisors	RootLemma	def	Lib だけ		
+New.IsRealFiltration.antitone	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.merge_varY	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.monomial_mem_gaussFiltration	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.HasBoundedIncrements.frobPower_mul_slope_le	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.RootAt.crossSign_varX	ElementaryDivisors	RootLemma	thm	Lib だけ		
+New.FrobeniusCycle.embedding	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.FrobeniusCycle.defectWeight	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.FrobeniusCycle.letterRep_apply	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.frobExp	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.FrobeniusCycle.frobenius_pow_congr	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.sqrtPrime_ne_zero	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.five_mul_P_pow_le_q	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.five_le_P	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.map_sqrtPrime	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.prime	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.defectThreshold	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.three_mul_le_defectThreshold	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.letterRep_map	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.rootVar_snd	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.letterMatrix_apply	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.polyAction_X	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.frobenius_congr	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.deepForms	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.FrobeniusCycle.defectConditions	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.FrobeniusCycle.one_add_val_sub_one_sub	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.map	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.FrobeniusCycle.p	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.FrobeniusCycle.q	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.FrobeniusCycle.P	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.FrobeniusCycle.rootVar	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.FrobeniusCycle.polyAction_polyOfCoeffs	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.sum_P_pow_le	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.card_residueField	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.finite_residueField	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.translatesIn	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.FrobeniusCycle.defectWeight_sub_mem_Icc	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.one_lt_P	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.p_dvd_letterMatrix_of_mem_parahoric_of_isEven	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.map_embedding	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.p_dvd_embedding_of_mem_maximalIdeal	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.rootVar_fst	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.deepIndicator	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.FrobeniusCycle.sqrtPrime	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.Exponents	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.FrobeniusCycle.polyAction	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.FrobeniusCycle.letterRep	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.FrobeniusCycle	ElementaryDivisors	TwistingData	inductive	Lib だけ		
+New.FrobeniusCycle.five_le_q	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.twoBlock	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.FrobeniusCycle.abs_weight_defectWeight_le	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.depth	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.FrobeniusCycle.p_dvd_letterMatrix_of_mem_parahoric_of_not_isEven	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.letterMatrix	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.FrobeniusCycle.letterMatrix_entry_of_isEven	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.p_dvd_letterMatrix_of_mem_parahoric	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.map_isEven	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.letterMatrix_entry_of_not_isEven	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.isEven	ElementaryDivisors	TwistingData	def	Lib だけ		
+New.FrobeniusCycle.isEven_succ	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.one_lt_q	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.diagonal_pow_depth	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.FrobeniusCycle.sqrtPrime_sq	ElementaryDivisors	TwistingData	thm	Lib だけ		
+New.Data.isJointlyInvariant_of_plainTensor	Divisibility	ChainDatumExpansion	thm	ThetaLift	依る	
+New.Data.IsChainDatum.expandedChainDatum_spec	Divisibility	ChainDatumExpansion	thm	ThetaLift	依る	
+New.Data.IsChainDatum.isInvariant_plainTensor	Divisibility	ChainDatumExpansion	thm	ThetaLift	依る	
+New.Data.gluingTuple_two_mul_add_one	Divisibility	ChainDatumExpansion	thm	ThetaLift	依る	
+New.Data.TameChar.M_mul_normQ_notMem_of_N_mem	Divisibility	ChainDatumExpansion	thm	AutomorphicForm	依る	
+New.Data.gluingTuple	Divisibility	ChainDatumExpansion	def	ThetaLift	依る	
+New.Data.IsChainDatum.isWeakChainDatum	Divisibility	ChainDatumExpansion	thm	ThetaLift	依る	
+New.Data.gluedDoubleLiftDatum_translateDatum	Divisibility	ChainDatumExpansion	thm	ThetaLift	依る	
+New.Data.add_mem_admissibleTranslations_mul_N	Divisibility	ChainDatumExpansion	thm	ThetaLift	依る	
+New.Data.gluingClassCoeffs	Divisibility	ChainDatumExpansion	def	ThetaLift	依る	
+New.Data.expandedChainDatum	Divisibility	ChainDatumExpansion	def	ThetaLift	依る	
+New.Data.eq_zero_of_poleColumn_mem_integralBox	Divisibility	ChainDatumExpansion	thm	ThetaLift	依る	
+New.Data.plainTensor_eq_sum_ungluedVacuum	Divisibility	ChainDatumExpansion	thm	ThetaLift	依る	
+New.Data.vacuumProjFinPart_gluedDoubleLiftDatum	Divisibility	ChainDatumExpansion	thm	ThetaLift	依る	
+New.Data.IsChainDatum.gluedTensor_eq_sum_translates	Divisibility	ChainDatumExpansion	thm	ThetaLift	依る	
+New.Data.gluingTuple_two_mul	Divisibility	ChainDatumExpansion	thm	ThetaLift	依る	
+New.Data.gluingClassCoeffs_spec	Divisibility	ChainDatumExpansion	thm	ThetaLift	依る	
+New.Data.card_gluingClasses_le	Divisibility	ChainDatumExpansion	thm	YoungDiagram	依る	
+New.Data.ungluedVacuum	Divisibility	ChainDatumExpansion	def	ThetaLift	依る	
+New.Data.gluedVacuum_eq_sum_translates	Divisibility	ChainDatumExpansion	thm	ThetaLift	依る	
+New.Data.vacuumProjFinPart_translateDatum	Divisibility	ChainDatumExpansion	thm	ThetaLift	依る	
+New.Data.gluingTuple_mem_supportedTranslations	Divisibility	ChainDatumExpansion	thm	ThetaLift	依る	
+New.Data.GluingClasses	Divisibility	ChainDatumExpansion	def	YoungDiagram	依る	
+New.Data.heisenbergFinPart_translateDatum_of_disjoint	Divisibility	ChainDatumExpansion	thm	ThetaLift	依る	
+New.Data.TameChar.normQ_notMem_of_N_mem	Divisibility	ChainDatumExpansion	thm	NumberTheory	依る	
+New.Data.weylNormSq_restrictToY_le	Divisibility	ChainValuation	thm	ThetaLift	依る	
+New.Data.restrictTranslation	Divisibility	ChainValuation	def	ThetaLift	依る	
+New.Data.IsWeakChainDatum.translateDatum_mem_standardData	Divisibility	ChainValuation	thm	ThetaLift	依る	
+New.Data.projOn_translateDatum	Divisibility	ChainValuation	thm	ThetaLift	依る	
+New.Data.IsWeakChainDatum.gaugeLe_chain	Divisibility	ChainValuation	thm	JetEstimates	依る	
+New.Data.natCast_notMem_and_star_notMem_piNPlaces_of_ne	Divisibility	ChainValuation	thm	NumberTheory	依る	
+New.Data.mem_integralAfter_of_mem_admissibleTranslations	Divisibility	ChainValuation	thm	ThetaLift	依る	
+New.Data.GaugeLe.restrictToY	Divisibility	ChainValuation	thm	ThetaLift	依る	
+New.Data.restrictTranslation_spec	Divisibility	ChainValuation	thm	ThetaLift	依る	
+New.Data.gaugeLe_chainCombination	Divisibility	ChainValuation	thm	JetEstimates	依る	
+New.Data.GaugeLe.restrictToY_of_diag	Divisibility	ChainValuation	thm	ThetaLift	依る	
+New.Data.spaceChar_rankTwist	Divisibility	CharactersAtLevel	thm	YoungDiagram	依る	
+New.Data.tensorChainLift_eq_zero_of_ramified	Divisibility	CharactersAtLevel	thm	ThetaLift	依る	Size
+New.Data.liftKernel_omega_scaling	Divisibility	CharactersAtLevel	thm	ThetaLift	依る	
+New.Data.tensorChainLift_sub_scaling_eq_zero	Divisibility	CharactersAtLevel	thm	ThetaLift	依る	
+New.Data.charUnramifiedAt_rankTwist_of_N_mem	Divisibility	CharactersAtLevel	thm	AutomorphicForm	依る	
+New.Data.doubleLiftChain_eq_zero_of_ramified	Divisibility	CharactersAtLevel	thm	ThetaLift	依る	Size
+New.Data.upIntegralExponent_spec	Divisibility	ColengthAtLevel	thm	ThetaLift	依る	Size
+New.Data.integralFormAt_one_le	Divisibility	ColengthAtLevel	thm	ThetaLift	依る	
+New.Data.sumDegreeOf	Divisibility	ColengthAtLevel	def	AutomorphicForm	依る	
+New.Data.upIntegralExponent	Divisibility	ColengthAtLevel	def	AutomorphicForm	依る	
+New.Data.upOperator_mem_integralFormAt	Divisibility	ColengthAtLevel	thm	ThetaLift	依る	
+New.Data.exists_mul_dualPointN_mem_integralAbove	Divisibility	ColengthAtLevel	thm	ThetaLift	依る	
+New.Data.mul_sumDegreeOf_le	Divisibility	ColengthAtLevel	thm	AutomorphicForm	依る	Size
+New.Data.sumDegreeOf_eq	Divisibility	ColengthAtLevel	thm	AutomorphicForm	依る	
+New.Data.colengthDvd_integralFormAt_diagPointN	Divisibility	ColengthAtLevel	thm	ThetaLift	依る	
+New.Data.colengthDvd_comap_upOperator_pow	Divisibility	ColengthAtLevel	thm	ThetaLift	依る	
+New.Data.weylNormSq_compositeLift_le	Divisibility	CompositeLiftSize	thm	JetEstimates	依る	Size
+New.Data.weylNormSq_restrictedChain_le	Divisibility	CompositeLiftSize	thm	JetEstimates	依る	Size
+New.Columns.exists_edgeStep_eq_of_localIntegral	Divisibility	HeckeEdges	thm	Lib だけ		
+New.Columns.edgeStep_inv_mul_mem_localIntGL_iff	Divisibility	HeckeEdges	thm	Lib だけ		ElementaryDivisors
+New.Columns.HeckeEdges.rep_mul_edgeStep_eq	Divisibility	HeckeEdges	thm	Lib だけ		ElementaryDivisors
+New.Columns.columnWeylEquiv	Divisibility	HeckeEdges	def	YoungDiagram	依る	ElementaryDivisors
+New.Columns.valuationRingAt	Divisibility	HeckeEdges	def	Lib だけ		
+New.Columns.columnWeylEquiv_spec	Divisibility	HeckeEdges	thm	YoungDiagram	依る	ElementaryDivisors
+New.Columns.columnWeightOneRow	Divisibility	HeckeEdges	thm	YoungDiagram	依る	
+New.Columns.localGL	Divisibility	HeckeEdges	def	Lib だけ		
+New.Columns.mem_parahoric_twoBlock_iff	Divisibility	HeckeEdges	thm	Lib だけ		ElementaryDivisors
+New.Columns.nonempty_heckeEdges	Divisibility	HeckeEdges	thm	Lib だけ		ElementaryDivisors
+New.Columns.columnWeylRank	Divisibility	HeckeEdges	thm	YoungDiagram	依る	
+New.Columns.columnLocalMatrix	Divisibility	HeckeEdges	def	YoungDiagram	依る	
+New.Columns.localGL_mem_localIntGL_iff	Divisibility	HeckeEdges	thm	Lib だけ		
+New.Columns.sourceFormOfValues	Divisibility	HeckeEdges	def	AutomorphicForm	依る	
+New.Columns.HeckeEdges	Divisibility	HeckeEdges	inductive	Lib だけ		ElementaryDivisors
+New.Columns.edgeStep_mem_basicDoubleCoset	Divisibility	HeckeEdges	thm	Lib だけ		
+New.Columns.localGL_latticeGL_mem_localIntGL	Divisibility	HeckeEdges	thm	Lib だけ		
+New.Columns.HeckeEdges.origin	Divisibility	HeckeEdges	def	Lib だけ		ElementaryDivisors
+New.Columns.HeckeEdges.localGL_rationalPart_mem_localIntGL	Divisibility	HeckeEdges	thm	Lib だけ		ElementaryDivisors
+New.Columns.coe_blockScaling_inv	Divisibility	HeckeEdges	thm	Lib だけ		
+New.Columns.smul_transpose_map_eq_letterMatrix	Divisibility	HeckeEdges	thm	Lib だけ		ElementaryDivisors
+New.Columns.HeckeEdges.rep_mem_integralAbove	Divisibility	HeckeEdges	thm	Lib だけ		ElementaryDivisors
+New.Columns.blockScaling	Divisibility	HeckeEdges	def	Lib だけ		
+New.Columns.HeckeEdges.rationalPart_eq	Divisibility	HeckeEdges	thm	Lib だけ		ElementaryDivisors
+New.Columns.conj_mem_localIntGL_of_transposeGL_mem_parahoric	Divisibility	HeckeEdges	thm	Lib だけ		ElementaryDivisors
+New.Columns.HeckeEdges.heckeSplit_apply_rep	Divisibility	HeckeEdges	thm	Lib だけ		ElementaryDivisors
+New.Columns.HeckeEdges.levelPart	Divisibility	HeckeEdges	def	Lib だけ		ElementaryDivisors
+New.Columns.HeckeEdges.eq_of_origin_eq_of_mem_parahoric	Divisibility	HeckeEdges	thm	Lib だけ		ElementaryDivisors
+New.Columns.latticeGL_apply	Divisibility	HeckeEdges	thm	Lib だけ		
+New.Columns.HeckeEdges.originBasisChange	Divisibility	HeckeEdges	def	Lib だけ		ElementaryDivisors
+New.Columns.atPlace_mem_localIntGL_of_isLevel	Divisibility	HeckeEdges	thm	Lib だけ		
+New.Columns.blockScaling_mem_basicDoubleCoset	Divisibility	HeckeEdges	thm	Lib だけ		
+New.Columns.localGL_mem_localIntGL_iff_mem_range	Divisibility	HeckeEdges	thm	Lib だけ		
+New.Columns.columnIntegralSchur	Divisibility	HeckeEdges	def	YoungDiagram	依る	
+New.Columns.HeckeEdges.numbering	Divisibility	HeckeEdges	def	Lib だけ		ElementaryDivisors
+New.Columns.HeckeEdges.rationalPart_inv	Divisibility	HeckeEdges	thm	Lib だけ		ElementaryDivisors
+New.Columns.columnIntegralSchur_spec	Divisibility	HeckeEdges	thm	YoungDiagram	依る	
+New.Columns.atPlace_embFin	Divisibility	HeckeEdges	thm	Lib だけ		
+New.Columns.latticeGL	Divisibility	HeckeEdges	def	Lib だけ		
+New.Columns.isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle	Divisibility	HeckeEdges	thm	AutomorphicForm	依る	ElementaryDivisors Size
+New.Columns.HeckeEdges.embFin_rationalPart	Divisibility	HeckeEdges	thm	Lib だけ		ElementaryDivisors
+New.Columns.kroneckerPi_symPowMatrix_eq_letterRep	Divisibility	HeckeEdges	thm	Lib だけ		ElementaryDivisors
+New.Columns.natCast_mem_of_valuation_eq	Divisibility	HeckeEdges	thm	Lib だけ		
+New.Columns.weightRep_column_apply	Divisibility	HeckeEdges	thm	YoungDiagram	依る	
+New.Columns.sourceFormOfValues_apply_rep	Divisibility	HeckeEdges	thm	AutomorphicForm	依る	
+New.Columns.ClassEdges	Divisibility	HeckeEdges	def	Lib だけ		ElementaryDivisors
+New.Columns.HeckeEdges.rationalPart	Divisibility	HeckeEdges	def	Lib だけ		ElementaryDivisors
+New.Columns.HeckeEdges.mk_rep	Divisibility	HeckeEdges	thm	Lib だけ		ElementaryDivisors
+New.Columns.schurMonomialEquiv_spec	Divisibility	HeckeEdges	thm	YoungDiagram	依る	
+New.Columns.coe_blockScaling	Divisibility	HeckeEdges	thm	Lib だけ		
+New.Columns.HeckeEdges.rep	Divisibility	HeckeEdges	def	Lib だけ		ElementaryDivisors
+New.Columns.range_sourceFormOfValues	Divisibility	HeckeEdges	thm	AutomorphicForm	依る	
+New.Columns.schurMonomialEquiv	Divisibility	HeckeEdges	def	YoungDiagram	依る	
+New.Columns.edgeStep	Divisibility	HeckeEdges	def	Lib だけ		
+New.Columns.conj_blockScaling_mem_localIntGL_iff	Divisibility	HeckeEdges	thm	Lib だけ		ElementaryDivisors
+New.Data.le_loss	Divisibility	JetExponent	thm	Setting	依る	Size
+New.Data.k_mem_range_n_succ	Divisibility	JetExponent	thm	Setting	依る	
+New.Data.sub_le_predictedDivisibility	Divisibility	JetExponent	thm	JetEstimates	依る	
+New.Data.placeOfInt_mul_mem_aPlaces_iff	Divisibility	JetExponent	thm	Setting	依る	Size
+New.Data.lowColumns	Divisibility	JetExponent	def	YoungDiagram	依る	
+New.Data.lowColumns_le	Divisibility	JetExponent	thm	YoungDiagram	依る	
+New.Data.boxes_eq_aPlaces_add_low	Divisibility	JetExponent	thm	YoungDiagram	依る	
+New.Data.mul_posPart_weight_le	Divisibility	JetExponent	thm	YoungDiagram	依る	
+New.Data.lowBoxes	Divisibility	JetExponent	def	YoungDiagram	依る	
+New.Data.divisibilityBound	Divisibility	JetExponent	def	JetEstimates	依る	
+New.Data.one_add_logb_boxes_le	Divisibility	JetExponent	thm	YoungDiagram	依る	
+New.Data.summable_partnerTerm	Divisibility	JetExponent	thm	ThetaFunction	依る	
+New.Data.collisionSum_le	Divisibility	JetExponent	thm	Setting	依る	Size
+New.Data.heightOneColumns_eraseHeightOne	Divisibility	JetExponent	thm	JetEstimates	依る	
+New.Data.lowBoxes_le	Divisibility	JetExponent	thm	YoungDiagram	依る	
+New.Data.localPrimeSum_add_le_mul_tsum_partnerTerm_add	Divisibility	JetExponent	thm	JetEstimates	依る	Size
+New.Data.mul_collisionSum_le_loss	Divisibility	JetExponent	thm	JetEstimates	依る	Size
+New.Data.lowBoxCount_eraseHeightOne	Divisibility	JetExponent	thm	JetEstimates	依る	
+New.Data.boxes_sub_boxes_eraseHeightOne	Divisibility	JetExponent	thm	JetEstimates	依る	
+New.Data.le_divisibilityBound	Divisibility	JetExponent	thm	JetEstimates	依る	Size
+New.Data.lowColumnCount_eraseHeightOne	Divisibility	JetExponent	thm	JetEstimates	依る	
+New.Data.posPart_sub_weight_le_posPart_longRow	Divisibility	JetExponent	thm	YoungDiagram	依る	Size
+New.Data.mul_weight_le_lowBoxes	Divisibility	JetExponent	thm	YoungDiagram	依る	
+New.Data.partnerTerm	Divisibility	JetExponent	def	ThetaFunction	依る	
+New.Data.gammaPrime_mul_lowColumns_le	Divisibility	JetExponent	thm	YoungDiagram	依る	
+New.Data.IsCollision.ne_and_odd_and_dvd	Divisibility	JetExponent	thm	JetEstimates	依る	Size
+New.Data.min_longRow_add_lowColumns_add_min_lowBoxes_le	Divisibility	JetExponent	thm	JetEstimates	依る	
+New.Data.longRow	Divisibility	JetExponent	def	Setting	依る	
+New.Data.localSourceModule	Divisibility	LocalDivisibility	def	ThetaLift	依る	Size
+New.Data.localSourceExponent	Divisibility	LocalDivisibility	def	AutomorphicForm	依る	Size
+New.GaugeLe.rpow_mono	Divisibility	LocalDivisibility	thm	Lib だけ		
+New.Data.IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow	Divisibility	LocalDivisibility	thm	AutomorphicForm	依る	ElementaryDivisors Size
+New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_one	Divisibility	LocalDivisibility	thm	JetEstimates	依る	
+New.GaugeLe.add	Divisibility	LocalDivisibility	thm	Lib だけ		
+New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum	Divisibility	LocalDivisibility	thm	JetEstimates	依る	Size
+New.Data.IsChainDatum.gaugeLe_compositeLift_of_isFullMark	Divisibility	LocalDivisibility	thm	JetEstimates	依る	Size
+New.Data.IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul	Divisibility	LocalDivisibility	thm	JetEstimates	依る	Size
+New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_of_mem_raises	Divisibility	LocalDivisibility	thm	JetEstimates	依る	
+New.Data.localSourceModule_spec	Divisibility	LocalDivisibility	thm	JetEstimates	依る	ElementaryDivisors Size
+New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark	Divisibility	LocalDivisibility	thm	JetEstimates	依る	Size
+New.Data.chiK_eq_one_or_le_of_notMem_smallNonsplitPrimes	Divisibility	LocalDivisibility	thm	Setting	依る	Size
+New.GaugeLe.smul	Divisibility	LocalDivisibility	thm	Lib だけ		
+New.Data.mem_smallNonsplitPrimes_iff_isSmallNonsplit	Divisibility	LocalDivisibility	thm	Setting	依る	Size
+New.GaugeLe.zpow_neg_smul	Divisibility	LocalDivisibility	thm	Lib だけ		
+New.Data.IsMarked.mul_sum_heckeScalingExponent_le_loss	Divisibility	LocalDivisibility	thm	Setting	依る	Size
+New.Data.IsExceptional.card_residueField	Divisibility	MarkOperator	thm	NumberTheory	依る	Size
+New.Data.IsMarked.markedFrobeniusCycle	Divisibility	MarkOperator	def	NumberTheory	依る	ElementaryDivisors Size
+New.Data.integralSqrtPrime	Divisibility	MarkOperator	def	Lib だけ		
+New.Data.not_isUnit_natCast_embValRing	Divisibility	MarkOperator	thm	Lib だけ		
+New.Data.letterEmbedding	Divisibility	MarkOperator	def	Setting	依る	
+New.Data.embeddingToward_mem_embValRing	Divisibility	MarkOperator	thm	Setting	依る	
+New.Data.IsMarked.isOntoUpToColength_scaledHeckeOperator	Divisibility	MarkOperator	thm	AutomorphicForm	依る	ElementaryDivisors Size
+New.Data.coe_letterEmbedding	Divisibility	MarkOperator	thm	Setting	依る	
+New.Data.three_mul_divisorConstant_le	Divisibility	MarkOperator	thm	Setting	依る	ElementaryDivisors Size
+New.Data.aPlaceOrbit	Divisibility	MarkOperator	def	Setting	依る	Size
+New.Data.isLargeDegree_of_le_card	Divisibility	MarkOperator	thm	Setting	依る	ElementaryDivisors Size
+New.Data.embeddingToward	Divisibility	MarkOperator	def	Setting	依る	
+New.Data.aPlaceOrbit_spec	Divisibility	MarkOperator	thm	NumberTheory	依る	Size
+New.Data.IsMarked.markedFrobeniusCycle_spec	Divisibility	MarkOperator	thm	NumberTheory	依る	ElementaryDivisors Size
+New.Data.dvd_letterEmbedding_sub_pow	Divisibility	MarkOperator	thm	NumberTheory	依る	
+New.Data.placeOfEmb_embeddingToward	Divisibility	MarkOperator	thm	Setting	依る	
+New.Data.complexSqrtPrime_sq	Divisibility	MarkOperator	thm	Lib だけ		
+New.Data.IntegralSourceForm	Divisibility	MarkedPrimes	def	AutomorphicForm	依る	
+New.Data.IsMarked.not_dvd_M_mul_N	Divisibility	MarkedPrimes	thm	NumberTheory	依る	Size
+New.Data.IsMarked.subset_inducedPlaces	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.inducedPlace_neg_pow_mul_of_odd	Divisibility	MarkedPrimes	thm	NumberTheory	依る	
+New.Data.IsMarked.sum_inducedPlace_sub_star_eq_zero	Divisibility	MarkedPrimes	thm	NumberTheory	依る	Size
+New.Data.HasExceptionalOrbits	Divisibility	MarkedPrimes	inductive	Setting	依る	Size
+New.Data.IsMarked.notMem_bPlaces	Divisibility	MarkedPrimes	thm	NumberTheory	依る	Size
+New.Data.placesInducing	Divisibility	MarkedPrimes	def	Setting	依る	
+New.Data.IsMarked.star_notMem	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.ceilLogLifts_le_l₀	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.heckeScalingExponent	Divisibility	MarkedPrimes	def	Setting	依る	
+New.Data.IsSmallNonsplit.not_dvd_M_mul_N	Divisibility	MarkedPrimes	thm	NumberTheory	依る	Size
+New.Data.IsMarked.sum_inducedPlace_eq_sum_star	Divisibility	MarkedPrimes	thm	NumberTheory	依る	Size
+New.Data.IsMarked	Divisibility	MarkedPrimes	inductive	Setting	依る	Size
+New.Data.IsMarked.neg_pow_mul_mem_placesInducing_iff	Divisibility	MarkedPrimes	thm	NumberTheory	依る	Size
+New.Data.IsMarked.isExceptional	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.fullMark	Divisibility	MarkedPrimes	def	Setting	依る	
+New.Data.HasExceptionalOrbits.q_inducedPlace	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.IsMarked.maxCompactAt_le_levelX	Divisibility	MarkedPrimes	thm	AutomorphicForm	依る	Size
+New.Data.IsMarked.scaledHeckeOperator	Divisibility	MarkedPrimes	def	AutomorphicForm	依る	Size
+New.Data.instHasLogUpperCastRealCeilLogLiftsLogLogX₁	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.IsFullMark.mem_or_star_mem	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.IsMarked.cast_weight_eq	Divisibility	MarkedPrimes	thm	NumberTheory	依る	Size
+New.Data.IsMarked.isSplit	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.inducedPlace_mem_orderedInducedPrimes	Divisibility	MarkedPrimes	thm	Setting	依る	
+New.Data.IsExceptional.q_eq_pow_orderOf	Divisibility	MarkedPrimes	thm	NumberTheory	依る	Size
+New.Data.IsMarked.inducedPlace_placeOfInt_neg_mul	Divisibility	MarkedPrimes	thm	NumberTheory	依る	Size
+New.Data.HasExceptionalOrbits.ceilLogLifts_le_l₀	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.IsExceptional.chiK_eq_neg_one	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.IsFullMark	Divisibility	MarkedPrimes	inductive	Setting	依る	Size
+New.Data.inducedPlace	Divisibility	MarkedPrimes	def	Setting	依る	
+New.Data.IsExceptional.odd_o₀	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.HasExceptionalOrbits.eq_or_star_iff	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.inducedPlace_eq_or_star_iff	Divisibility	MarkedPrimes	thm	NumberTheory	依る	
+New.Data.HasExceptionalOrbits.star_ne	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.HasExceptionalOrbits.m_dvd_orderOf	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.HasExceptionalOrbits.o₀_le_ceilLogLifts	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.HasExceptionalOrbits.odd_o₀	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.IsExceptional.m_dvd_orderOf	Divisibility	MarkedPrimes	thm	NumberTheory	依る	Size
+New.Data.IsExceptional.star_ne	Divisibility	MarkedPrimes	thm	NumberTheory	依る	Size
+New.Data.HasExceptionalOrbits.inducedPlace_neg_pow_mul	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.p_mem_inducedPlace	Divisibility	MarkedPrimes	thm	Setting	依る	
+New.Data.IsFullMark.collisionSum_placesInducing_eq_zero	Divisibility	MarkedPrimes	thm	JetEstimates	依る	Size
+New.Data.ceilLogLifts_le_towerExp	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.placesInducingConj	Divisibility	MarkedPrimes	def	Setting	依る	
+New.Data.IsMarked.sum_placesInducing_eq_sum_placesInducingConj	Divisibility	MarkedPrimes	thm	NumberTheory	依る	Size
+New.Data.fullMark_spec	Divisibility	MarkedPrimes	thm	NumberTheory	依る	Size
+New.Data.orderedInducedPrimes	Divisibility	MarkedPrimes	def	Setting	依る	
+New.Data.IsMarked.inducingAPlace_spec	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.IsMarked.card_le	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.IsMarked.card_mul_transferExponent_add_sum_lowColumns_le	Divisibility	MarkedPrimes	thm	YoungDiagram	依る	Size
+New.Data.IsMarked.valuation_natCast_eq_exp_neg_one	Divisibility	MarkedPrimes	thm	NumberTheory	依る	Size
+New.Data.sum_heckeScalingExponent	Divisibility	MarkedPrimes	thm	Setting	依る	
+New.Data.IsFullMark.toIsMarked	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.two_pow_dvd_right_of_dvd_mul	Divisibility	MarkedPrimes	thm	Lib だけ		
+New.Data.inducedPlace_mul	Divisibility	MarkedPrimes	thm	NumberTheory	依る	
+New.Data.inducingAPlace	Divisibility	MarkedPrimes	def	Setting	依る	
+New.Data.IsMarked.neg_pow_mul_mem_placesInducingConj_iff	Divisibility	MarkedPrimes	thm	NumberTheory	依る	Size
+New.Data.IsMarked.natCast_mem_asIdeal	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.IsMarked.isSmallNonsplit	Divisibility	MarkedPrimes	thm	Setting	依る	Size
+New.Data.IsExceptional.hasExceptionalOrbits	Divisibility	MarkedPrimes	thm	NumberTheory	依る	Size
+New.Data.divisibilityError_nonneg	Divisibility	RamifiedSources	thm	Setting	依る	Size
+New.Data.gainExponent	Divisibility	RamifiedSources	def	NumberTheory	依る	Size
+New.Data.divisibilityError	Divisibility	RamifiedSources	def	Setting	依る	Size
+New.Data.norm_invGainFactor	Divisibility	RamifiedSources	thm	NumberTheory	依る	Size
+New.Data.finrank_sourceForm_le_two_mul	Divisibility	RamifiedSources	thm	AutomorphicForm	依る	
+New.Data.log_invGainFactor_le	Divisibility	RamifiedSources	thm	NumberTheory	依る	Size
+New.Data.sum_log_smallNonsplitPrimes_union_le	Divisibility	RamifiedSources	thm	NumberTheory	依る	Size
+New.Data.localRamifiedSourceModule_spec	Divisibility	RamifiedSources	thm	JetEstimates	依る	ElementaryDivisors Size
+New.Data.invGainFactor	Divisibility	RamifiedSources	def	NumberTheory	依る	Size
+New.Data.invGainFactor_pos	Divisibility	RamifiedSources	thm	NumberTheory	依る	Size
+New.Data.divisibilityError_eq_zero	Divisibility	RamifiedSources	thm	Setting	依る	Size
+New.Data.sum_divisibilityError_mul_log_le	Divisibility	RamifiedSources	thm	NumberTheory	依る	Size
+New.Data.prime_of_mem_smallNonsplitPrimes_union	Divisibility	RamifiedSources	thm	Setting	依る	Size
+New.Data.integralRamified	Divisibility	RamifiedSources	def	AutomorphicForm	依る	
+New.Data.localRamifiedSourceModule	Divisibility	RamifiedSources	def	ThetaLift	依る	Size
+New.Data.conjEmbedGL_mem_supportedOn	Divisibility	SetupAtLevel	thm	ThetaLift	依る	
+New.Data.dualPointN	Divisibility	SetupAtLevel	def	ThetaLift	依る	
+New.Data.map_adeleExtension_diagPoint	Divisibility	SetupAtLevel	thm	ThetaLift	依る	
+New.Data.nonInducedPlaces	Divisibility	SetupAtLevel	def	NumberTheory	依る	
+New.Data.UpIntegralForm	Divisibility	SetupAtLevel	def	ThetaLift	依る	
+New.Data.diagPointN	Divisibility	SetupAtLevel	def	ThetaLift	依る	
+New.Data.mem_levelX_of_mem_mirabolic	Divisibility	SetupAtLevel	thm	ThetaLift	依る	
+New.Data.conjEmbedGL	Divisibility	SetupAtLevel	def	ThetaLift	依る	
+New.Data.mem_ramified_of_mem_ramifiedSourceForm	Divisibility	SetupAtLevel	thm	ThetaLift	依る	Size
+New.Data.upOperator_mem_sourceForm	Divisibility	SetupAtLevel	thm	ThetaLift	依る	
+New.Data.isSplitLevel_nonInducedPlaces	Divisibility	SetupAtLevel	thm	NumberTheory	依る	
+New.Data.atPlaces_conj_mem_mirabolic	Divisibility	SetupAtLevel	thm	ThetaLift	依る	
+New.Data.natCast_mem_of_mem_nonInducedPlaces	Divisibility	SetupAtLevel	thm	NumberTheory	依る	
+New.Data.directDatum_ne_zero_iff	Divisibility	SetupAtLevel	thm	ThetaLift	依る	
+New.Data.directDatum_conj_ne_zero_iff	Divisibility	SetupAtLevel	thm	ThetaLift	依る	
+New.Data.diagPoint	Divisibility	SetupAtLevel	def	ThetaLift	依る	
+New.Data.star_inducedPlace_mem_nonInducedPlaces	Divisibility	SetupAtLevel	thm	NumberTheory	依る	
+New.Data.conjEmbedGL_mem_levelX	Divisibility	SetupAtLevel	thm	ThetaLift	依る	
+New.Data.formRepAtN	Divisibility	SetupAtLevel	def	ThetaLift	依る	
+New.Data.liftInPairs_gluedDoubleLiftDatum	Divisibility	ValuationAtLevel	thm	ThetaLift	依る	
+New.Data.omega_schrodingerOpAtN_directDatum	Divisibility	ValuationAtLevel	thm	ThetaLift	依る	
+New.Data.gluedFactor	Divisibility	ValuationAtLevel	def	ThetaLift	依る	
+New.Data.schrodingerOpAt_directDatum_mem_raises	Divisibility	ValuationAtLevel	thm	JetEstimates	依る	
+New.Data.schrodingerOpAtN_directDatum_mem_raises	Divisibility	ValuationAtLevel	thm	JetEstimates	依る	
+New.Data.lift_schrodingerOpAt_comp	Divisibility	ValuationAtLevel	thm	ThetaLift	依る	
+New.Data.liftCharAtN	Divisibility	ValuationAtLevel	def	ThetaLift	依る	
+New.Data.inducedBetaDifference_spec	Divisibility	ValuationAtLevel	thm	NumberTheory	依る	
+New.Data.gaugeLe_compositeLift_at_N	Divisibility	ValuationAtLevel	thm	JetEstimates	依る	Size
+New.Data.inducedBetaRepresentative	Divisibility	ValuationAtLevel	def	NumberTheory	依る	
+New.Data.projOn_translateDatum_mem_standardData	Divisibility	ValuationAtLevel	thm	ThetaLift	依る	
+New.Data.norm_detCharAt_diagN_le	Divisibility	ValuationAtLevel	thm	ThetaLift	依る	
+New.Data.smulCommClass_formX	Divisibility	ValuationAtLevel	thm	AutomorphicForm	依る	
+New.Data.liftAtN_apply	Divisibility	ValuationAtLevel	thm	ThetaLift	依る	
+New.Data.gluedDoubleLiftChainFactor_spec	Divisibility	ValuationAtLevel	thm	ThetaLift	依る	Size
+New.Data.norm_gluedFactor_le	Divisibility	ValuationAtLevel	thm	ThetaLift	依る	
+New.Data.schrodingerOpAtN	Divisibility	ValuationAtLevel	def	ThetaLift	依る	
+New.Data.liftAtN	Divisibility	ValuationAtLevel	def	ThetaLift	依る	
+New.Data.inducedBetaDifference	Divisibility	ValuationAtLevel	def	NumberTheory	依る	
+New.Data.liftLaw_liftAtN	Divisibility	ValuationAtLevel	thm	ThetaLift	依る	
+New.Data.gluedDoubleLiftChainFactor	Divisibility	ValuationAtLevel	def	ThetaLift	依る	
+New.Data.upCommutationFactor	Divisibility	ValuationAtLevel	def	ThetaLift	依る	
+New.Data.heckeTransferQuotient	Divisibility	ValuationAtNonSplitPrimes	def	Setting	依る	Size
+New.Data.IsMarked.markedHalfDegree_spec	Divisibility	ValuationAtNonSplitPrimes	thm	NumberTheory	依る	Size
+New.Data.IsMarked.sum_neighborExponent_mul_lastEntry_eq_zero	Divisibility	ValuationAtNonSplitPrimes	thm	YoungDiagram	依る	Size
+New.Data.IsWeakChainDatum.scaledLiftTransferCoeff_spec	Divisibility	ValuationAtNonSplitPrimes	thm	ThetaLift	依る	Size
+New.Data.IsMarked.liftTransferCoeff	Divisibility	ValuationAtNonSplitPrimes	def	NumberTheory	依る	Size
+New.Data.IsMarked.datumTransferAt	Divisibility	ValuationAtNonSplitPrimes	def	ThetaLift	依る	Size
+New.Data.liftKernel_lift_heckeSplit	Divisibility	ValuationAtNonSplitPrimes	thm	ThetaLift	依る	
+New.Data.neighborCharge	Divisibility	ValuationAtNonSplitPrimes	def	Setting	依る	
+New.Data.IsMarked.scaledLiftTransferCoeff	Divisibility	ValuationAtNonSplitPrimes	def	NumberTheory	依る	Size
+New.Data.mem_raises_neg_divisibilityBound	Divisibility	ValuationAtNonSplitPrimes	thm	JetEstimates	依る	
+New.Data.pow_mul_pow_choose_two_dvd	Divisibility	ValuationAtNonSplitPrimes	thm	Setting	依る	
+New.Data.liftKernel_omega_heckeSplit	Divisibility	ValuationAtNonSplitPrimes	thm	ThetaLift	依る	
+New.Data.neighborExponent	Divisibility	ValuationAtNonSplitPrimes	def	Setting	依る	
+New.Data.IsMarked.liftHeckePolynomial	Divisibility	ValuationAtNonSplitPrimes	def	NumberTheory	依る	Size
+New.Data.IsMarked.exists_eq_mul_neighborDiagonal_mul	Divisibility	ValuationAtNonSplitPrimes	thm	NumberTheory	依る	Size
+New.Data.IsMarked.norm_baseChange_atUniformizer	Divisibility	ValuationAtNonSplitPrimes	thm	NumberTheory	依る	Size
+New.Data.IsMarked.heckeTransferCoeff	Divisibility	ValuationAtNonSplitPrimes	def	NumberTheory	依る	Size
+New.Data.IsMarked.chainTransferCoeff	Divisibility	ValuationAtNonSplitPrimes	def	NumberTheory	依る	Size
+New.Data.IsWeakChainDatum.liftKernel_omega_translateDatum_of_mem_maxCompactAt	Divisibility	ValuationAtNonSplitPrimes	thm	ThetaLift	依る	Size
+New.Data.mul_le_transferExponent	Divisibility	ValuationAtNonSplitPrimes	thm	Setting	依る	Size
+New.Data.markedHalfDegree	Divisibility	ValuationAtNonSplitPrimes	def	Setting	依る	
+New.Data.IsWeakChainDatum.projOn_translateDatum_eq_self	Divisibility	ValuationAtNonSplitPrimes	thm	ThetaLift	依る	Size
+New.Data.IsMarked.notMem_asIdeal	Divisibility	ValuationAtNonSplitPrimes	thm	NumberTheory	依る	Size
+New.Data.IsWeakChainDatum.datumTransfer_spec	Divisibility	ValuationAtNonSplitPrimes	thm	JetEstimates	依る	Size
+New.Data.heckePolyOp_mul_apply	Divisibility	ValuationAtNonSplitPrimes	thm	AutomorphicForm	依る	
+New.Data.liftTargetRep	Divisibility	ValuationAtNonSplitPrimes	def	ThetaLift	依る	
+New.Data.IsMarked.map_ofSplitPlaces_neighborDiagonal	Divisibility	ValuationAtNonSplitPrimes	thm	Setting	依る	Size
+New.Data.heckeInverseCoeff	Divisibility	ValuationAtNonSplitPrimes	def	Lib だけ		
+New.Data.IsMarked.ω_ofSplitPlaces_mem_raises	Divisibility	ValuationAtNonSplitPrimes	thm	JetEstimates	依る	Size
+New.Data.IsWeakChainDatum.chainTransferCoeff_spec	Divisibility	ValuationAtNonSplitPrimes	thm	ThetaLift	依る	Size
+New.Data.IsWeakChainDatum.liftHeckePolynomial_spec	Divisibility	ValuationAtNonSplitPrimes	thm	ThetaLift	依る	Size
+New.Data.liftLoss	Divisibility	ValuationAtNonSplitPrimes	def	JetEstimates	依る	Size
+New.Data.neighborDiagonal	Divisibility	ValuationAtNonSplitPrimes	def	Setting	依る	
+New.Data.card_neighborPrefix	Divisibility	ValuationAtNonSplitPrimes	thm	Lib だけ		
+New.Data.IsWeakChainDatum.heckeTransferCoeff_spec	Divisibility	ValuationAtNonSplitPrimes	thm	ThetaLift	依る	Size
+New.Data.IsMarked.charUnramifiedAt_rankTwist	Divisibility	ValuationAtNonSplitPrimes	thm	YoungDiagram	依る	Size
+New.Data.neighborPrefix	Divisibility	ValuationAtNonSplitPrimes	def	Lib だけ		
+New.Data.IsMarked.datumTransfer	Divisibility	ValuationAtNonSplitPrimes	def	ThetaLift	依る	Size
+New.Data.IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow	Divisibility	ValuationAtNonSplitPrimes	thm	JetEstimates	依る	Size
+New.Data.IsMarked.ω_heckeSplit_mem_raises	Divisibility	ValuationAtNonSplitPrimes	thm	JetEstimates	依る	Size
+New.Data.IsMarked.neighborCharge_ne_zero_or_partner	Divisibility	ValuationAtNonSplitPrimes	thm	ThetaFunction	依る	Size
+New.Data.markedIndices	Divisibility	ValuationAtNonSplitPrimes	def	Setting	依る	
+New.Data.sum_card_boxes_le	Divisibility	ValuationAtNonSplitPrimes	thm	YoungDiagram	依る	
+New.Data.IsWeakChainDatum.liftTransferCoeff_spec	Divisibility	ValuationAtNonSplitPrimes	thm	ThetaLift	依る	Size
+New.Data.IsMarked.sum_neighborExponent_add_neighborCharge_le	Divisibility	ValuationAtNonSplitPrimes	thm	YoungDiagram	依る	Size
