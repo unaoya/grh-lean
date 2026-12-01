@@ -295,6 +295,12 @@ $\mathrm{Cl}(Y_m) = \Gamma_Y\backslash G(Y_m)/K_Y$（$\Gamma_Y = U(Y_m)(\mathbb{
 \end{enumerate}
 \end{definition}
 
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{Lean の主張との対応（言い換え）。}Lean には、いまのところ、上限ノルムの定義が無い。Lean の主張は、実数 $B$ を取って
+\[
+  \bigl(\forall\,g:\ \|\sigma(F(g))\|^2 \le e^B\bigr)\ \Longrightarrow\ \bigl(\forall\,g':\ \|\sigma(F'(g'))\|^2 \le e^{B + C}\bigr)\qquad(\forall\,B \in \mathbb{R})
+\]
+の形で書いてある。これは $\|F'\|_{\infty,\sigma}^2 \le e^C\cdot\|F\|_{\infty,\sigma}^2$ と同値である：右から左は、上限を入れるだけ。左から右は、$\|F\|_{\infty,\sigma}$ が $\infty$ なら自明、$0$ なら $B$ をいくらでも小さく取って左辺も $0$、有限で正なら $B = \log\|F\|_{\infty,\sigma}^2$ と取る。保型形式の性質は使わない。この文書は、後ろの形で書く。この言い換えは、Lean で確かめたものではない（上限ノルムの定義と、この同値を Lean に置く依頼を出してある）。}}
+
 \textbf{この文書に出てくる「大きさ」の整理。}ベクトルの大きさが二つ、保型形式のノルムが二つある。
 \begin{center}\small
 \begin{tabular}{@{}llp{0.52\linewidth}@{}}
@@ -481,7 +487,7 @@ $\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\
 \end{theorem}
 \begin{itemize}[leftmargin=*]
 \item \textbf{言っていること}：線形写像 $\Theta^X_\Psi : \mathcal{A}_X \to \mathcal{A}(X_m)$ は、上限ノルムの二乗を、高々 $\exp\bigl(\sum_{j<m}S_j + \text{小さい項}\bigr)$ 倍にする。上限ノルムについての、作用素ノルムの上界である（すべての $\sigma$ について、同じ定数で）。
-\item \textbf{Lean の主張の形。}Lean は、実数 $B$ を取って「$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら $\|\sigma((\Theta^X_\Psi\varphi)(g_m))\|^2 \le \exp(B + \cdots)$（$\forall\,g_m \in G_m$）」と述べている。上の式は、これを、すべての $B$ について言ったものと同じである。この先の定理（定理~\ref{sub:thm:goal}、\ref{sub:thm:goal2}、\ref{sub:thm:glued}、補題~\ref{lem:goodproj}）も同じ。
+\item \textbf{Lean の主張の形。}Lean は、実数 $B$ を取る形で述べている。上の式との対応は、定義~\ref{def:norms} の後の枠のとおり。この先の定理（定理~\ref{sub:thm:goal}、\ref{sub:thm:goal2}、\ref{sub:thm:glued}、補題~\ref{lem:goodproj}）も同じ。
 \item $S_j$ は、持ち上げ $X_j \to X_{j+1}$ の重さの図形の、すべての行の大きさを足したもの。式で書けている量だが、項が多い。それを、長い行と短い行だけの式で抑えるのが、補題~\ref{sub:thm:rows}（図形の大きさの勘定）である。
 \item \textbf{テータ持ち上げと jet だけの主張}である。ヤング図形 $\kappa_X$ がどんな形かは使わない（$S_j$ の定義に入っているだけ）。main も rem も、レベル $N$ も、割り切れ方も出てこない。
 \item 誤差の項 $2(m\,x^{30} + x^{60} + m\,x^{50})$ は、類の数（$x^{30}$）、係数の大きさ（$x^{60}$）、行列一つごとの定数（$x^{50}$）から来る。

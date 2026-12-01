@@ -736,6 +736,40 @@ lemma normSqAt_normalizedPoincare_le (s : D.chosenGL) (σ : ℂ ≃+* ℂ) {φ :
 
 **確かめたこと**：`TheoremASpanning.lean` の証明の本文（印 snap-20261202-3）。整を使うのは、`refine ⟨fun ι ↦ ?_, …⟩` の最初の枝の二行だけで、後半は `h_size σ` しか使っていない。**確かめていないこと**：下書きがビルドを通るか（`set β … with β_def` や `grw` が、補題の形でもそのまま通るか）。
 
+### 依頼：上限ノルムと、主張の言い換えを Lean に置く（候補 98。2026-12-02、人が決めた）
+
+**目的**：定理 A(a) の文書（`study/notes/theoremA.tex`）は、大きさの評価を「上限ノルムからノルムへの上界」の形で書いた：‖Θφ‖_{∞,σ}² ≤ e^C·‖φ‖_{∞,σ}²。Lean の主張は「実数 B について、すべての点で e^B 以下なら、すべての点で e^{B+C} 以下」の形である。二つは、上限の定義から同値だが、利用者：「ちゃんと Lean で書いたものと対応しているようにしたい」。**言い換えだけを Lean に置く。いまの定理と証明は変えない。**
+
+**置くもの**（下書き。名前と細部は、レーンが決めてよい。ビルドしていない）
+
+1. **上限ノルムの定義**（[0, ∞] 値。有界性を仮定しない）。たとえば、値がワイル加群の座標ベクトルの関数 `F : G → (I → ℂ)` と `σ : ℂ ≃+* ℂ` について
+   ```lean
+   /-- The supremum over all points `g` of the squared Gram norm of `σ (F g)`, in `ℝ≥0∞`. -/
+   noncomputable def supNormSq (σ : ℂ ≃+* ℂ) (F : G → WeylIndex n κ → ℂ) : ℝ≥0∞ :=
+     ⨆ g, ENNReal.ofReal (weylNormSq (σ ∘ F g))
+   ```
+   と、点ごとの形への言い換え `supNormSq σ F ≤ ENNReal.ofReal c ↔ ∀ g, weylNormSq (σ ∘ F g) ≤ c`（`0 ≤ c`）。
+2. **一般の言い換えの補題**（保型形式と無関係。実数値の関数二つについて）：
+   ```lean
+   lemma forall_exp_le_iff_iSup_le {α β : Type*} (u : α → ℝ) (v : β → ℝ) (C : ℝ) :
+       (∀ B : ℝ, (∀ a, u a ≤ Real.exp B) → ∀ b, v b ≤ Real.exp (B + C)) ↔
+         ⨆ b, ENNReal.ofReal (v b) ≤ ENNReal.ofReal (Real.exp C) * ⨆ a, ENNReal.ofReal (u a)
+   ```
+   証明の筋：右から左は、上限 ≤ e^B を入れるだけ。左から右は、右辺の上限が ∞ なら自明、0 なら B をいくらでも小さく取って左辺も 0、有限で正なら B をその対数に取る。
+3. **出口の定理の、上限ノルムの形の系**（2 を当てるだけ。もとの定理の名前に、決まった接尾辞を付ける）：
+   - `weylNormSq_chainCombination_le`（サブゴール）、`weylNormSq_chainCombination_le_chainSize`
+   - `weylNormSq_restrictedChain_le`、`weylNormSq_compositeLift_le`
+   - `weylNormSq_restrictToY_le`（点ごとの比の形なので、上限を取るだけ）
+   - `normSqAt_goodProjTranslate_le`（左辺は `normSqAt`、右辺が上限ノルム）
+   - 候補 97 の補題（定理 A(a) のノルムの含意）
+   それぞれ、文書の定理（`sub:thm:goalA`、`sub:thm:goal`、`sub:thm:goal2`、`sub:thm:glued`、`sub:thm:restrict`、`lem:goodproj`、組み立ての含意）にあたる。
+
+**置き場所**：1 と 2 は、`weylNormSq` の隣（Lib）か、New の AutomorphicForm。Lib に触らない方針に合わせるなら New。3 は、それぞれの定理のすぐ後。
+
+**しないこと**：いまの定理の主張と証明を、上限ノルムの形に書き直すこと。`IsShort` の定義を変えること。上限が有限であることや、類の代表だけで足りることを示すこと（文書は使っていない）。
+
+**確かめたこと**：2 の同値は、紙の上で確かめた（三つの場合分け）。Lean では確かめていない。`ENNReal.ofReal` と `⨆` で書いた形が扱いやすいかは、レーンが判断してよい（`ℝ≥0∞` でなく `EReal` や `WithTop ℝ` の方が楽なら、それで）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
