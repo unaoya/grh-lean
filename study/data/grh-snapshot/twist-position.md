@@ -18,7 +18,7 @@
 | `LowerBound.Chain` | 159 | 152 |
 | `LowerBound.ComparisonOperator` | 96 | 75 |
 | `UpperBound.Seesaw` | 83 | 83 |
-| `UpperBound.Divisibility` | 70 | 70 |
+| `UpperBound.Divisibility` | 54 | 54 |
 | `GoodTwists.GaloisRepresentations` | 46 | 44 |
 | `GoodTwists.Selmer` | 32 | 29 |
 | `GoodTwists.FirstOrder` | 29 | 29 |
@@ -36,19 +36,22 @@
 | `LowerBound.ComparisonData` | 10 | 4 |
 | `GoodTwists.FitTwistsExist` | 9 | 8 |
 | `AutomorphicForm.Levels` | 9 | 9 |
+| `ThetaLift.ChainDatumExpansion` | 9 | 9 |
 | `ThetaLift.PairLifts` | 9 | 9 |
 | `NumberTheory.LValues` | 9 | 9 |
+| `ThetaLift.RamifiedLiftVanishing` | 5 | 5 |
 | `ThetaLift.TargetLattice` | 5 | 5 |
 | `ThetaLift.HeckeValues` | 5 | 5 |
 | `ThetaLift.GoodLifts` | 5 | 5 |
 | `NumberTheory.Twist` | 4 | 4 |
-| `UpperBound.TheoremA` | 4 | 4 |
+| `UpperBound.Size` | 4 | 4 |
 | `UpperBound.NormalizedPoincare` | 3 | 2 |
+| `UpperBound.TheoremAIndex` | 3 | 3 |
 | `JetEstimates.HeckeValues` | 3 | 1 |
-| `UpperBound.Size` | 2 | 2 |
 | `AutomorphicForm.ChosenLevelPlaces` | 2 | 2 |
 | `ThetaLift.GoodProjectionLifts` | 2 | 2 |
 | `MainInequality` | 1 | 0 |
+| `UpperBound.TheoremASpanning` | 1 | 1 |
 | `LowerBound.TwistRatios` | 1 | 1 |
 | `ThetaLift.Chain` | 1 | 1 |
 
@@ -95,7 +98,7 @@
 | `LowerBound.Chain` | 336 | 164 | 49 |
 | `LowerBound.ComparisonOperator` | 351 | 142 | 40 |
 | `UpperBound.Seesaw` | 477 | 87 | 18 |
-| `UpperBound.Divisibility` | 339 | 71 | 21 |
+| `UpperBound.Divisibility` | 298 | 55 | 18 |
 | `GoodTwists.GaloisRepresentations` | 199 | 46 | 23 |
 | `LowerBound.ComparisonHeights` | 39 | 33 | 85 |
 | `GoodTwists.Selmer` | 539 | 32 | 6 |
@@ -108,9 +111,10 @@
 | `ThetaLift.ColumnLiftData` | 67 | 15 | 22 |
 | `ThetaLift.RowLiftData` | 24 | 13 | 54 |
 | `AutomorphicForm.Levels` | 22 | 11 | 50 |
+| `ThetaLift.ChainDatumExpansion` | 25 | 9 | 36 |
 | `GoodTwists.FitTwistsExist` | 20 | 9 | 45 |
+| `UpperBound.Size` | 21 | 5 | 24 |
 | `ThetaLift.HeckeValues` | 93 | 5 | 5 |
-| `UpperBound.Size` | 49 | 3 | 6 |
 | `PoincareMap.LocalDensities` | 696 | 0 | 0 |
 | `JetEstimates.Divisibility` | 86 | 0 | 0 |
 | `ThetaFunction.Vacuum` | 216 | 0 | 0 |
@@ -132,14 +136,15 @@
 | `PoincareMap.BesselFunctions` | 555 | 0 | 0 |
 | `Lattice.GradedLattices` | 21 | 0 | 0 |
 | `Exchange.LargeTriple` | 50 | 0 | 0 |
+| `NumberTheory.Size` | 49 | 0 | 0 |
 | `PoincareMap.Abstract` | 48 | 0 | 0 |
 | `ThetaFunction.FormalGroup` | 152 | 0 | 0 |
 | `Exchange.RealVectors` | 56 | 0 | 0 |
 | `Exchange.RemovingPlanes` | 22 | 0 | 0 |
+| `AutomorphicForm.RamifiedSourceForms` | 48 | 0 | 0 |
 | `NumberTheory.Zeros` | 35 | 0 | 0 |
 | `Spanning.SecondMoment` | 23 | 0 | 0 |
 | `Setting.Magnitudes` | 86 | 0 | 0 |
-| `NumberTheory.Size` | 28 | 0 | 0 |
 | `YoungDiagram.LiftIndicesAndLabels` | 37 | 0 | 0 |
 | `Exchange.StableSpacesStandardData` | 24 | 0 | 0 |
 | `LowerBound.Exchange` | 87 | 0 | 0 |
@@ -147,7 +152,6 @@
 | `ThetaLift.AdmissibleTranslateCombinations` | 33 | 0 | 0 |
 | `Exchange.ExplicitMatching` | 41 | 0 | 0 |
 | `Spanning.LocalDensities` | 90 | 0 | 0 |
-| `AutomorphicForm.RamifiedSourceForms` | 40 | 0 | 0 |
 | `PoincareMap.SecondMoment` | 45 | 0 | 0 |
 | `Exchange.TheoremForPartners` | 33 | 0 | 0 |
 | `Setting.AdmissibleData` | 84 | 0 | 0 |

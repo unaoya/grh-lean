@@ -22,23 +22,23 @@ jet の評価の頂点：⓪ `hasNormalForm_atRoot`（準備：正規形（フ�
 | 宣言 | 場所 | 種類 | 行数 | 届く評価 | ほかの材料（New の定理、直接） | 使う根 |
 |---|---:|---:|---:|---:|---:|---:|
 | `norm_schurJet_jetSeries_le_of_charges` | New.JetEstimates.Vacuum.Divisibility:243 | thm | 45 | ⓪ | 4 | indexLe_normalizedPoincare |
-| `weylNormSq_compositeLift_le` | New.UpperBound.Divisibility.CompositeLiftSize:81 | thm | 20 | ① | 3 | span_short_integralRamified_eq_top |
-| `weylNormSq_restrictedChain_le` | New.UpperBound.Divisibility.CompositeLiftSize:36 | thm | 44 | ① | 22 | span_short_integralRamified_eq_top |
 | `IsChainDatum.gaugeLe_compositeLift_of_isFullMark` | New.UpperBound.Divisibility.LocalDivisibility:378 | thm | 25 | ⓪③③′ | 8 | indexLe_normalizedPoincare |
 | `IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul` | New.UpperBound.Divisibility.LocalDivisibility:224 | thm | 25 | ⓪③③′ | 5 | indexLe_normalizedPoincare |
 | `IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum` | New.UpperBound.Divisibility.LocalDivisibility:189 | thm | 34 | ⓪③③′ | 11 | indexLe_normalizedPoincare |
 | `IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark` | New.UpperBound.Divisibility.LocalDivisibility:250 | thm | 40 | ⓪ | 14 | indexLe_normalizedPoincare |
 | `localSourceModule_spec` | New.UpperBound.Divisibility.LocalDivisibility:430 | thm | 79 | ⓪③③′ | 31 | indexLe_normalizedPoincare |
-| `localRamifiedSourceModule_spec` | New.UpperBound.Divisibility.RamifiedSources:104 | thm | 32 | ⓪③③′ | 3 | indexLe_normalizedPoincare |
+| `localRamifiedSourceModule_spec` | New.UpperBound.Divisibility.RamifiedSources:80 | thm | 32 | ⓪③③′ | 3 | indexLe_normalizedPoincare |
 | `IsMarked.ω_ofSplitPlaces_mem_raises` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:317 | thm | 68 | ⓪ | 14 | indexLe_normalizedPoincare |
 | `IsWeakChainDatum.datumTransfer_spec` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:977 | thm | 117 | ⓪ | 14 | indexLe_normalizedPoincare |
 | `IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:1095 | thm | 56 | ⓪ | 8 | indexLe_normalizedPoincare |
 | `mem_raises_neg_divisibilityBound` | New.UpperBound.Divisibility.ValuationAtNonSplitPrimes:71 | thm | 13 | ⓪③③′ | 7 | indexLe_normalizedPoincare |
 | `sqrt_weylNormSq_jetMap_le` | New.UpperBound.Size.ChainSize:99 | thm | 42 | ① | 32 | span_short_integralRamified_eq_top |
 | `weylNormSq_chainCombination_le` | New.UpperBound.Size.ChainSize:211 | thm | 56 | ① | 12 | span_short_integralRamified_eq_top |
-| `indexLe_normalizedPoincare` | New.UpperBound.TheoremA:161 | thm | 10 | ⓪③③′ | 3 | indexLe_normalizedPoincare |
-| `indexLe_of_mem_image_normalizedPoincare` | New.UpperBound.TheoremA:128 | thm | 32 | ⓪③③′ | 15 | indexLe_normalizedPoincare |
-| `span_short_integralRamified_eq_top` | New.UpperBound.TheoremA:42 | thm | 45 | ① | 18 | span_short_integralRamified_eq_top |
+| `weylNormSq_compositeLift_le` | New.UpperBound.Size.CompositeLiftSize:269 | thm | 20 | ① | 3 | span_short_integralRamified_eq_top |
+| `weylNormSq_restrictedChain_le` | New.UpperBound.Size.CompositeLiftSize:224 | thm | 44 | ① | 22 | span_short_integralRamified_eq_top |
+| `indexLe_normalizedPoincare` | New.UpperBound.TheoremAIndex:98 | thm | 10 | ⓪③③′ | 3 | indexLe_normalizedPoincare |
+| `indexLe_of_mem_image_normalizedPoincare` | New.UpperBound.TheoremAIndex:65 | thm | 32 | ⓪③③′ | 15 | indexLe_normalizedPoincare |
+| `span_short_integralRamified_eq_top` | New.UpperBound.TheoremASpanning:28 | thm | 45 | ① | 18 | span_short_integralRamified_eq_top |
 
 ```mermaid
 flowchart TD
@@ -56,16 +56,18 @@ flowchart TD
     n9["localRamifiedSourceModule_spec"]
     n10["localSourceModule_spec"]
     n11["mem_raises_neg_divisibilityBound"]
-    n15["weylNormSq_compositeLift_le"]
-    n16["weylNormSq_restrictedChain_le"]
   end
   subgraph g2["UpperBound.Size"]
     n13["sqrt_weylNormSq_jetMap_le"]
     n14["weylNormSq_chainCombination_le"]
+    n15["weylNormSq_compositeLift_le"]
+    n16["weylNormSq_restrictedChain_le"]
   end
-  subgraph g3["UpperBound.TheoremA"]
+  subgraph g3["UpperBound.TheoremAIndex"]
     n7[["indexLe_normalizedPoincare"]]
     n8["indexLe_of_mem_image_normalizedPoincare"]
+  end
+  subgraph g4["UpperBound.TheoremASpanning"]
     n12[["span_short_integralRamified_eq_top"]]
   end
   subgraph gj["jet の評価"]

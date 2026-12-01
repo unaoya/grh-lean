@@ -5,7 +5,8 @@ public import New.Spanning.EnoughForms
 public import New.PoincareMap.NearIsometry.ReductionNearIsometry
 public import New.UpperBound.NormalizedPoincare
 public import New.UpperBound.Divisibility.RamifiedSources
-public import New.UpperBound.TheoremA
+public import New.UpperBound.TheoremASpanning
+public import New.UpperBound.TheoremAIndex
 public import New.ThetaLift.TargetLattice
 public import New.LowerBound.Twist.TargetLatticeVolume
 public import New.LowerBound.Chain.ChainDeterminant
@@ -34,18 +35,17 @@ public import New.Spanning.SecondMoment.MomentBounds.AmplitudeSecondMomentBounds
 public import New.Spanning.MainTerm.EnergyEstimate
 public import New.PoincareMap.RemainingTerms.SquareExpansion
 public import New.PoincareMap.PoincareSeries.SeriesPeriod
-public import New.UpperBound.Divisibility.CompositeLiftSize
+public import New.UpperBound.Size.CompositeLiftSize
 public import New.UpperBound.Divisibility.LocalDivisibility
 public import New.UpperBound.Seesaw.SeesawIdentity
 public import New.ThetaLift.GoodProjectionLifts
-public import New.UpperBound.Size.PrimeSumChainBounds
 public import New.AutomorphicForm.GoodProjection
 public import New.ThetaLift.RowChain
 public import New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm
 public import New.NumberTheory.Fields.FieldSizes.JetSizeBound
 public import New.NumberTheory.Size.PrimeSumBounds
 public import New.AutomorphicForm.ClassCounts.ClassNumberBounds
-public import New.UpperBound.Size.PrimeLossBounds
+public import New.NumberTheory.Size.PrimeLossBounds
 public import New.AutomorphicForm.ClassCounts.ClassCount
 public import New.NumberTheory.Size.PrimeSumRemainder
 

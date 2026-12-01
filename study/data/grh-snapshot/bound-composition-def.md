@@ -6,7 +6,7 @@
 
 | 頂点 | 側 | 閉包 |
 |---|---|---:|
-| `Data.span_short_integralRamified_eq_top` | 上界 | 7694 |
+| `Data.span_short_integralRamified_eq_top` | 上界 | 7660 |
 | `Data.indexLe_normalizedPoincare` | 上界 | 9271 |
 | `Data.exists_le_finrank_iSup_map_goodPoincare` | 上界 | 9857 |
 | `Data.integral_forms_long` | 下界 | 24395 |
@@ -17,7 +17,7 @@
 
 | フォルダ | `span_short_integralRamified_eq_top` | `indexLe_normalizedPoincare` | `exists_le_finrank_iSup_map_goodPoincare` | `integral_forms_long` | 上界だけ | 下界だけ | 共通 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Lib.Adelic | 1157 | 1220 | 1755 | 2103 | 21 | 207 | 1896 |
+| Lib.Adelic | 1152 | 1220 | 1755 | 2103 | 21 | 207 | 1896 |
 | Lib.Analytic | 3 | 3 | 3 | 10 | 0 | 4 | 6 |
 | Lib.Base | 1 | 1 | 1 | 1 | 0 | 0 | 1 |
 | Lib.CM | 434 | 609 | 12 | 635 | 0 | 14 | 621 |
@@ -35,20 +35,20 @@
 | Lib.SiegelWeil | 0 | 0 | 173 | 698 | 5 | 530 | 168 |
 | Lib.Speed | 2 | 2 | 2 | 2 | 0 | 0 | 2 |
 | Lib.Weil | 1523 | 1561 | 898 | 1887 | 238 | 475 | 1412 |
-| New.AutomorphicForm | 88 | 83 | 94 | 122 | 42 | 45 | 77 |
+| New.AutomorphicForm | 101 | 91 | 94 | 122 | 55 | 45 | 77 |
 | New.Exchange | 0 | 0 | 0 | 344 | 0 | 344 | 0 |
 | New.GoodTwists | 0 | 0 | 0 | 1840 | 0 | 1840 | 0 |
 | New.JetEstimates | 37 | 115 | 0 | 334 | 87 | 270 | 64 |
 | New.Lattice | 28 | 64 | 22 | 78 | 23 | 37 | 41 |
 | New.LowerBound | 1 | 1 | 0 | 1380 | 0 | 1379 | 1 |
-| New.NumberTheory | 252 | 240 | 149 | 294 | 43 | 61 | 233 |
+| New.NumberTheory | 267 | 258 | 149 | 294 | 64 | 61 | 233 |
 | New.PoincareMap | 152 | 152 | 2948 | 2861 | 100 | 12 | 2849 |
-| New.Setting | 226 | 228 | 216 | 244 | 2 | 4 | 240 |
+| New.Setting | 225 | 228 | 216 | 244 | 2 | 4 | 240 |
 | New.Spanning | 0 | 0 | 376 | 0 | 376 | 0 | 0 |
 | New.ThetaFunction | 90 | 300 | 6 | 359 | 3 | 46 | 313 |
-| New.ThetaLift | 141 | 224 | 1 | 405 | 141 | 317 | 88 |
-| New.UpperBound | 568 | 1356 | 0 | 0 | 1386 | 0 | 0 |
-| New.YoungDiagram | 172 | 166 | 88 | 219 | 14 | 37 | 182 |
+| New.ThetaLift | 164 | 258 | 1 | 405 | 175 | 317 | 88 |
+| New.UpperBound | 488 | 1295 | 0 | 0 | 1317 | 0 | 0 |
+| New.YoungDiagram | 173 | 167 | 88 | 219 | 15 | 37 | 182 |
 
 ## 3. 上界の閉包に入る数論のフォルダの宣言
 

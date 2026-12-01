@@ -3,7 +3,7 @@
 生成：`study/tools/graph_new.py`。ノードは自動生成の宣言を親に寄せた宣言、辺は「型か値が使う」。New.grh の閉包だけ。機械の集計。
 
 - 閉包のノード：27827。うち New（と Main・Statements）：11185
-- New → New の辺：113299。New → Lib の辺：139225
+- New → New の辺：113296。New → Lib の辺：139225
 - 輪（2 つ以上のノードの強連結成分）：48
     - 17 ノード：`New.Exchange.IntegralFrame`、`New.Exchange.IntegralFrame.BlockRelations`、`New.Exchange.IntegralFrame.BlockRelations.dualK_mul_L`、`New.Exchange.IntegralFrame.BlockRelations.dualL_mul_L`、`New.Exchange.IntegralFrame.BlockRelations.isIntMatrix_L`、`New.Exchange.IntegralFrame.BlockRelations.isIntMatrix_dualK` …
     - 13 ノード：`New.Heisenberg.IsVacuum`、`New.Heisenberg.IsVacuum.Model`、`New.Heisenberg.IsVacuum.apply_neg`、`New.Heisenberg.IsVacuum.apply_zero`、`New.Heisenberg.IsVacuum.conj_apply`、`New.Heisenberg.IsVacuum.cont` …
@@ -20,47 +20,47 @@
 
 行が使う側、列が使われる側。数は宣言の間の辺の本数。対角（同じフォルダの中）は除く。フォルダは、宣言の高さ（2 節）の中央値の大きい順（上ほど議論の上の段）。対角より左下の数は「上の段が下の段を使う」順向きの辺、右上の数は逆向きの辺。
 
-順向きの辺 23967、逆向きの辺 29447（55.1%）。
+順向きの辺 26553、逆向きの辺 26743（50.2%）。
 
 | フォルダ | 宣言 | 高さの中央値 |
 |---|---:|---:|
 | MainInequality | 1 | 114 |
 | LowerBound | 1391 | 56 |
-| AutomorphicForm | 170 | 53 |
+| AutomorphicForm | 183 | 53 |
 | OneSidedBound | 9 | 51 |
-| YoungDiagram | 235 | 47 |
+| YoungDiagram | 236 | 48 |
+| ThetaLift | 592 | 42 |
 | Setting | 250 | 42 |
-| NumberTheory | 522 | 40 |
+| NumberTheory | 543 | 40 |
 | JetEstimates | 425 | 39 |
-| ThetaLift | 558 | 36 |
 | GoodTwists | 1856 | 33 |
 | Spanning | 376 | 31 |
 | Exchange | 349 | 31 |
 | ThetaFunction | 364 | 29 |
-| UpperBound | 1402 | 27 |
+| UpperBound | 1333 | 25 |
 | PoincareMap | 3172 | 22 |
 | Criterion | 1 | 14 |
 | Lattice | 102 | 6 |
 | Statements | 2 | 1 |
 
-| 使う側 \ 使われる側 | MainInequality | LowerBound | AutomorphicForm | OneSidedBound | YoungDiagram | Setting | NumberTheory | JetEstimates | ThetaLift | GoodTwists | Spanning | Exchange | ThetaFunction | UpperBound | PoincareMap | Criterion | Lattice | Statements |
+| 使う側 \ 使われる側 | MainInequality | LowerBound | AutomorphicForm | OneSidedBound | YoungDiagram | ThetaLift | Setting | NumberTheory | JetEstimates | GoodTwists | Spanning | Exchange | ThetaFunction | UpperBound | PoincareMap | Criterion | Lattice | Statements |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **MainInequality** |  | 1 | 12 |  | 16 | 40 | 9 |  | 5 |  | 1 |  |  | 5 | 2 |  | 5 |  |
-| **LowerBound** |  |  | 666 |  | 2966 | 8271 | 2542 | 43 | 1980 | 42 |  | 67 | 26 |  | 3 |  | 87 |  |
-| **AutomorphicForm** |  |  |  |  | 510 | 1336 | 281 |  |  |  |  |  |  |  |  |  | 13 |  |
-| **OneSidedBound** | 1 |  |  |  |  | 65 | 13 |  |  |  |  |  |  |  |  | 1 |  | 2 |
-| **YoungDiagram** |  |  |  |  |  | 1262 | 84 |  |  |  |  |  |  |  |  |  |  |  |
+| **MainInequality** |  | 1 | 13 |  | 16 | 5 | 40 | 9 |  |  | 1 |  |  | 4 | 2 |  | 5 |  |
+| **LowerBound** |  |  | 666 |  | 2966 | 1980 | 8271 | 2542 | 43 | 42 |  | 67 | 26 |  | 3 |  | 87 |  |
+| **AutomorphicForm** |  |  |  |  | 543 |  | 1457 | 288 |  |  |  |  |  |  |  |  | 16 |  |
+| **OneSidedBound** | 1 |  |  |  |  |  | 65 | 13 |  |  |  |  |  |  |  | 1 |  | 2 |
+| **YoungDiagram** |  |  |  |  |  |  | 1279 | 84 |  |  |  |  |  |  |  |  |  |  |
+| **ThetaLift** |  | 1 | 237 |  | 1062 |  | 1963 | 810 |  |  |  |  | 26 |  |  |  | 15 |  |
 | **Setting** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **NumberTheory** |  |  |  |  |  | 3378 |  |  |  |  |  |  |  |  |  |  |  |  |
-| **JetEstimates** |  |  | 27 |  |  | 1985 | 331 |  | 375 |  |  |  | 287 |  |  |  |  |  |
-| **ThetaLift** |  | 1 | 204 |  | 967 | 1583 | 686 |  |  |  |  |  | 16 |  |  |  | 15 |  |
-| **GoodTwists** |  |  | 93 |  | 95 | 3752 | 961 | 12 | 997 |  |  | 11 |  |  |  |  | 23 |  |
-| **Spanning** |  |  | 63 |  | 101 | 178 | 21 |  |  |  |  |  | 1 |  | 2764 |  |  |  |
-| **Exchange** |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  |
-| **ThetaFunction** |  |  |  |  |  | 1384 | 187 |  |  |  |  |  |  |  |  |  |  |  |
-| **UpperBound** |  |  | 647 |  | 1809 | 5521 | 1096 | 55 | 815 |  |  |  | 44 |  | 17 |  | 94 |  |
-| **PoincareMap** |  |  | 177 |  | 548 | 1586 | 121 |  | 1 |  |  |  | 13 |  |  |  | 8 |  |
-| **Criterion** |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |
+| **NumberTheory** |  |  |  |  |  |  | 3575 |  |  |  |  |  |  |  |  |  |  |  |
+| **JetEstimates** |  |  | 27 |  |  | 375 | 1985 | 331 |  |  |  |  | 287 |  |  |  |  |  |
+| **GoodTwists** |  |  | 93 |  | 95 | 997 | 3752 | 961 | 12 |  |  | 11 |  |  |  |  | 23 |  |
+| **Spanning** |  |  | 63 |  | 101 |  | 178 | 21 |  |  |  |  | 1 |  | 2764 |  |  |  |
+| **Exchange** |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  |  |  |  |
+| **ThetaFunction** |  |  |  |  |  |  | 1384 | 187 |  |  |  |  |  |  |  |  |  |  |
+| **UpperBound** |  |  | 592 |  | 1679 | 657 | 4806 | 1029 | 55 |  |  |  | 34 |  | 17 |  | 91 |  |
+| **PoincareMap** |  |  | 177 |  | 548 | 1 | 1586 | 121 |  |  |  |  | 13 |  |  |  | 8 |  |
+| **Criterion** |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |
 | **Lattice** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **Statements** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
@@ -149,8 +149,8 @@
 | 60 | 78 |
 | 61 | 83 |
 | 62 | 78 |
-| 63 | 93 |
-| 64 | 69 |
+| 63 | 94 |
+| 64 | 68 |
 | 65 | 71 |
 | 66 | 65 |
 | 67 | 67 |
@@ -408,8 +408,8 @@ New.grh  [11185]  (OneSidedBound)
                 New.Exchange.exists_sum_pairLift_comp_pairTransposedLift_eq_smul  [29]  (LowerBound.Exchange.OneSquare)
             New.TwistedLattice.covolume_add_index_nonneg  [19]  (Lattice.TwistedLattice)
             New.Data.triangleFirstLiftRallis_spec  [15]  (LowerBound.Chain.TriangleLifts)
-          New.Data.indexLe_normalizedPoincare  [1005]  (UpperBound.TheoremA)
-            New.Data.indexLe_of_mem_image_normalizedPoincare  [1000]  (UpperBound.TheoremA)
+          New.Data.indexLe_normalizedPoincare  [1064]  (UpperBound.TheoremAIndex)
+            New.Data.indexLe_of_mem_image_normalizedPoincare  [1059]  (UpperBound.TheoremAIndex)
               New.Data.localRamifiedSourceModule_spec  [980]  (UpperBound.Divisibility.RamifiedSources)
                 New.Data.localSourceModule_spec  [979]  (UpperBound.Divisibility.LocalDivisibility)
                   New.Data.IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow  [633]  (UpperBound.Divisibility.LocalDivisibility)
@@ -577,9 +577,9 @@ New.grh  [11185]  (OneSidedBound)
               New.Filling.HasAmplitudeBlocks.hilbertSchmidtNorm_one_sub_piTensorElem_comp_sq_le  [25]  (PoincareMap.SecondMoment.Moments)
                 New.Filling.HasAmplitudeBlocks.hilbertSchmidtNorm_asAlgebraHom_comp_sq_le  [23]  (PoincareMap.SecondMoment.Moments)
                   New.Filling.re_sum_coeff_mul_trace_besselTranslate_le  [17]  (PoincareMap.SecondMoment.Moments)
-          New.Data.span_short_integralRamified_eq_top  [41]  (UpperBound.TheoremA)
-            New.Data.weylNormSq_compositeLift_le  [32]  (UpperBound.Divisibility.CompositeLiftSize)
-              New.Data.weylNormSq_restrictedChain_le  [31]  (UpperBound.Divisibility.CompositeLiftSize)
+          New.Data.span_short_integralRamified_eq_top  [41]  (UpperBound.TheoremASpanning)
+            New.Data.weylNormSq_compositeLift_le  [32]  (UpperBound.Size.CompositeLiftSize)
+              New.Data.weylNormSq_restrictedChain_le  [31]  (UpperBound.Size.CompositeLiftSize)
           New.Filling.lintegral_classCutoff_eq_unipotentCovolume  [38]  (PoincareMap.Terms.Cutoffs.CutoffIntegral)
             New.Filling.rowDomains_spec  [21]  (PoincareMap.Terms.Cutoffs.CutoffIntegral)
           New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul  [36]  (ThetaFunction.Vacuum.StandardDataProducts)
@@ -601,7 +601,7 @@ New.grh  [11185]  (OneSidedBound)
           New.Filling.isBoxPartitionOfUnity_reducedIndicator  [17]  (PoincareMap.Terms.Cutoffs.Packing)
             New.Filling.IsResidueDomain.isBoxPartitionOfUnity  [16]  (PoincareMap.Terms.Cutoffs.ReducedPoints)
               New.Filling.IsResidueDomain.exists_mul_mem_reducedPoints_iff_rightCoset  [15]  (PoincareMap.Terms.Cutoffs.ReducedPoints)
-          New.Data.IsChainDatum.expandedChainDatum_spec  [16]  (UpperBound.Divisibility.ChainDatumExpansion)
+          New.Data.IsChainDatum.expandedChainDatum_spec  [16]  (ThetaLift.ChainDatumExpansion)
           New.Floors.Gauge.lintegral_mul_invDepthWeight_le  [15]  (PoincareMap.LocalDensities.Places.FrameDepth)
           New.Parameters.exists_isJetConjugation  [15]  (JetEstimates.Kernels.GaloisJetBounds)
       New.eventually_exists_data_scales  [125]  (OneSidedBound)
@@ -617,13 +617,13 @@ New の宣言のうち、New のどの宣言にも支配されない（根の直
 
 ### `New.star_inequality` の枝の中身
 
-`New.star_inequality` が支配する New の宣言 10836（自身を含む）のうち、宣言 10 以上の枝 41 本に属するもの 8242、それ以外（小さい枝と、`New.star_inequality` が直接支配する共有の宣言）2593。共有の宣言は、二つ以上の枝から使われるので、どの枝にも支配されない。
+`New.star_inequality` が支配する New の宣言 10836（自身を含む）のうち、宣言 10 以上の枝 41 本に属するもの 8301、それ以外（小さい枝と、`New.star_inequality` が直接支配する共有の宣言）2534。共有の宣言は、二つ以上の枝から使われるので、どの枝にも支配されない。
 
 | 枝 | 宣言 | 主なフォルダ（宣言の数） |
 |---|---:|---|
 | `New.Data.integral_forms_long` | 4407 | GoodTwists 1856、LowerBound 1390、Exchange 349、ThetaLift 321、JetEstimates 272 |
-| `New.Data.indexLe_normalizedPoincare` | 1005 | UpperBound 798、JetEstimates 87、ThetaLift 82、Lattice 21、NumberTheory 11 |
-| `New.Data.seesaw_identity` | 493 | UpperBound 476、ThetaLift 8、AutomorphicForm 4、NumberTheory 3、PoincareMap 1 |
+| `New.Data.indexLe_normalizedPoincare` | 1064 | UpperBound 835、ThetaLift 93、JetEstimates 87、NumberTheory 22、Lattice 21 |
+| `New.Data.seesaw_identity` | 493 | UpperBound 470、ThetaLift 14、AutomorphicForm 4、NumberTheory 3、PoincareMap 1 |
 | `New.Data.exists_le_finrank_iSup_map_goodPoincare` | 446 | Spanning 376、PoincareMap 70 |
 | `New.Filling.enorm_amplitudeSum_mul_le` | 368 | PoincareMap 368 |
 | `New.Filling.sum_termSize_mul_le` | 197 | PoincareMap 197 |
@@ -637,7 +637,7 @@ New の宣言のうち、New のどの宣言にも支配されない（根の直
 | `New.Filling.sqrt_secondMoment_compl_besselS_le` | 48 | PoincareMap 48 |
 | `New.Floors.Gauge.lintegral_le_of_shells` | 47 | PoincareMap 47 |
 | `New.Data.isNearIsometry_e₀_comp_scaledPoincare` | 43 | PoincareMap 41、Setting 2 |
-| `New.Data.span_short_integralRamified_eq_top` | 41 | UpperBound 29、YoungDiagram 6、NumberTheory 3、ThetaLift 2、JetEstimates 1 |
+| `New.Data.span_short_integralRamified_eq_top` | 41 | UpperBound 22、YoungDiagram 6、NumberTheory 5、AutomorphicForm 5、ThetaLift 2 |
 | `New.Filling.lintegral_classCutoff_eq_unipotentCovolume` | 38 | PoincareMap 38 |
 | `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` | 36 | ThetaFunction 36 |
 | `New.Data.besselAveragePoint_spec` | 32 | PoincareMap 32 |
@@ -651,7 +651,7 @@ New の宣言のうち、New のどの宣言にも支配されない（根の直
 | `New.Parameters.pairedOrbitLength_spec` | 20 | ThetaFunction 20 |
 | `New.Parameters.norm_jet_jetSeries_le_one` | 18 | JetEstimates 12、ThetaFunction 6 |
 | `New.Filling.isBoxPartitionOfUnity_reducedIndicator` | 17 | PoincareMap 17 |
-| `New.Data.IsChainDatum.expandedChainDatum_spec` | 16 | UpperBound 14、ThetaLift 2 |
+| `New.Data.IsChainDatum.expandedChainDatum_spec` | 16 | ThetaLift 16 |
 | `New.Floors.Gauge.lintegral_mul_invDepthWeight_le` | 15 | PoincareMap 15 |
 | `New.Parameters.exists_isJetConjugation` | 15 | ThetaFunction 10、JetEstimates 5 |
 | `New.Filling.isLatticeOfRank_and_pairDiscriminant_le` | 14 | PoincareMap 14 |
@@ -662,7 +662,7 @@ New の宣言のうち、New のどの宣言にも支配されない（根の直
 | `New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads` | 10 | PoincareMap 10 |
 | `New.Data.trace_heckeOnGood_eq` | 10 | AutomorphicForm 9、Setting 1 |
 | `New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` | 10 | PoincareMap 10 |
-| （共有） | 2184 | PoincareMap 1230、NumberTheory 204、YoungDiagram 159、ThetaFunction 143、ThetaLift 128、AutomorphicForm 88 |
+| （共有） | 2130 | PoincareMap 1230、NumberTheory 209、YoungDiagram 160、ThetaFunction 143、ThetaLift 132、AutomorphicForm 94 |
 
 ## 4. ハブ
 
@@ -714,7 +714,7 @@ New の中で多く使われる宣言（New の何個の宣言から直接使わ
 | `New.Data.isTestForm_normalizedPairLiftClassSum_pointForm` | 106 | 120 | New.LowerBound.HeckeValues.HeckeRatioHeightBounds |
 | `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` | 105 | 51 | New.GoodTwists.FitTwistsExist |
 | `New.Data.norm_lastPathPeriod_le` | 101 | 34 | New.LowerBound.AuxiliaryForms.SpanningForms |
-| `New.Data.IsChainDatum.expandedChainDatum_spec` | 100 | 20 | New.UpperBound.Divisibility.ChainDatumExpansion |
+| `New.Data.IsChainDatum.expandedChainDatum_spec` | 100 | 20 | New.ThetaLift.ChainDatumExpansion |
 | `New.Data.exists_mul_thirdExchangeLeftSide_eq_choiceFn` | 100 | 46 | New.LowerBound.ComparisonOperator.CarrierFormExchanges |
 | `New.Rows.M_pow_denominatorExponent_sq_mul_le_exp` | 99 | 22 | New.LowerBound.ComparisonOperator.GluingMaps |
 | `New.Data.poincareAt_besselPoint_besselForm` | 97 | 56 | New.PoincareMap.PoincareSeries.SeriesPeriod |

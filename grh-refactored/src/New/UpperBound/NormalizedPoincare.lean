@@ -1,21 +1,8 @@
 module
 
 public import New.ThetaLift.Chain.RowChainLift
-public import New.ThetaLift.GoodLifts.ChainGoodLifts
-public import New.AutomorphicForm.GoodFormMultiplicities
-public import Lib.Adelic.TraceFormula.CuspidalComparison
-public import Lib.Adelic.TraceFormula.CuspidalType
-public import New.ThetaLift.GoodLifts.LiftHeckePolynomials
-public import New.UpperBound.Divisibility.RamifiedSources
-public import New.ThetaLift.SecondMoment.ParamWOrdering
+public import New.NumberTheory.Size.PrimeLossBounds
 public import New.PoincareMap.NearIsometry.SecondMomentNearIsometry
-public import New.YoungDiagram.RegularParameters.WeightsOfRegularParameters
-public import New.PoincareMap.SecondMoment.BadTypes
-public import New.PoincareMap.SecondMoment.Moments
-public import New.PoincareMap.Abstract.HilbertSchmidt
-public import Lib.Shimura.Uniformisation.HolomorphicFamilies
-public import New.PoincareMap.RemainingTerms.Schur.Size.SecondMomentSize
-public import New.PoincareMap.RemainingTerms.SquareExpansion
 public import New.PoincareMap.PoincareSeries.SeriesPeriod
 public import New.UpperBound.Seesaw.SeesawIdentity
 

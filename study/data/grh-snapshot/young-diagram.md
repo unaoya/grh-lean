@@ -8,29 +8,37 @@
 
 | フォルダ | 主張・型に出る | 中身だけ |
 |---|---:|---:|
-| `UpperBound.Divisibility` | 83 | 15 |
+| `UpperBound.Divisibility` | 72 | 14 |
 | `UpperBound.Seesaw` | 31 | 1 |
 | `PoincareMap.PoincareSeries` | 19 | 11 |
 | `ThetaLift.ColumnLiftData` | 19 | 3 |
+| `AutomorphicForm.RamifiedSourceForms` | 22 | 0 |
 | `YoungDiagram.Weights` | 15 | 3 |
-| `AutomorphicForm.RamifiedSourceForms` | 17 | 0 |
-| `UpperBound.Size` | 12 | 4 |
+| `UpperBound.Size` | 8 | 4 |
 | `UpperBound.NormalizedPoincare` | 6 | 1 |
-| `UpperBound.TheoremA` | 4 | 0 |
+| `ThetaLift.RamifiedLiftVanishing` | 4 | 0 |
 | `AutomorphicForm.SourceForms` | 3 | 0 |
+| `ThetaLift.ChainDatumExpansion` | 2 | 1 |
 | `Spanning.EnoughForms` | 2 | 1 |
 | `Spanning.SecondMoment` | 2 | 1 |
 | `PoincareMap.NearIsometry` | 1 | 2 |
+| `UpperBound.TheoremAIndex` | 3 | 0 |
+| `AutomorphicForm.RamifiedShortSpanning` | 3 | 0 |
+| `UpperBound.TheoremASpanning` | 1 | 0 |
+| `YoungDiagram.SourceDiagramBoxes` | 1 | 0 |
 | `MainInequality` | 0 | 1 |
 
 図形を中身に使う定義（62）：
 
 | 定義 | 場所 | docstring の最初の文 |
 |---|---:|---:|
+| `IntegralSourceForm` | AutomorphicForm.RamifiedSourceForms.Integrality:24 | The module of integral source forms: the elements of `D.SourceForm` of gauge at most `1`. |
+| `integralRamified` | AutomorphicForm.RamifiedSourceForms.Integrality:32 | The ramified source forms that are integral at every `ι`, where `ι` runs over the pairs of a prime `l` and an `l`-adic place of `ℂ` (`PrimePadicIso`). |
 | `RamifiedSourceForm` | AutomorphicForm.RamifiedSourceForms.RamificationProjection:371 | The ramified source forms, cut out in the level `D.levelX 0` by the projection `∏ w, (1 - q_w)` that kills the cyclic mean at each prime `w ∣ π`. |
 | `centralRep` | AutomorphicForm.RamifiedSourceForms.RamificationProjection:288 | The representation of the norm-one finite adeles U(1)(𝔸_f) on source forms, by right translation by scalar matrices. |
 | `ramifiedSourceProjection` | AutomorphicForm.RamifiedSourceForms.RamificationProjection:325 | The projection `∏ w, (1 - q_w)` on source forms, with `q_w` the average of the first `N - 1` powers of the central action of `D.scalingGenerator w`. |
 | `ramifyingOp` | AutomorphicForm.RamifiedSourceForms.RamificationProjection:384 | The product over `w ∈ s` of the operators `1 - z_w` on source forms, where `z_w = D.scalingGenerator w` acts through `D.centralRep`. |
+| `scalingPrimitive` | AutomorphicForm.RamifiedSourceForms.ScalingPrimitives:59 | Cyclic primitive of a form at the chosen scaling generator. |
 | `FormX` | AutomorphicForm.SourceForms:25 | Smooth algebraic forms on `X_j` of weight (`D.columnCount`, `D.lastEntry j`). |
 | `LevelFormX` | AutomorphicForm.SourceForms:29 | Algebraic forms on `X_j` of weight (`D.columnCount`, `D.lastEntry j`) fixed by `D.levelX j`. |
 | `SourceForm` | AutomorphicForm.SourceForms:33 | The source forms on `X₀`, fixed by the initial level `D.levelX 0`. |
@@ -56,7 +64,7 @@
 | `restrictToY` | ThetaLift.ColumnLiftData:610 | The restriction of algebraic forms from X_m to Y_m: restrict to points diag(h,1), apply the branching matrix, and multiply by ∏_τ τ(π̄)^{−n_τ}, τ read as its embedding in the CM type. |
 | `restrictToYOfEq` | ThetaLift.ColumnLiftData:803 | The restriction map `restrictToY` on forms on `X_l`, for a number `l` equal to `m`. |
 | `restrictedChain` | ThetaLift.ColumnLiftData:724 | The combination `Ψ` of the chains of `m` lifts whose data are translates of the integral vacuum, followed by the restriction to `Y_m`. |
-| `sumDegreeOf` | UpperBound.Divisibility.ColengthAtLevel:91 | The degree in the variable `a`, summed over all pairs of a class and a basis vector of the values of source forms. |
+| `sumDegreeOf` | UpperBound.Divisibility.ColengthAtLevel:92 | The degree in the variable `a`, summed over all pairs of a class and a basis vector of the values of source forms. |
 | `Columns.columnIntegralSchur` | UpperBound.Divisibility.HeckeEdges:774 | The integral Schur matrix on the chosen places is the untwisted Weyl representation of their integral matrices. |
 | `Columns.columnWeylEquiv` | UpperBound.Divisibility.HeckeEdges:720 | Split the Weyl indices into monomials at the places numbered by `t` and Weyl indices at the remaining places. |
 | `Columns.schurMonomialEquiv` | UpperBound.Divisibility.HeckeEdges:702 | The one-row weight at `τ` identifies its Weyl indices with degree-`b` monomials in the numbering `q`. |
@@ -66,59 +74,56 @@
 | `lowColumns` | UpperBound.Divisibility.JetExponent:46 | The number of columns at τ of height below n_{j+1} and different from 1: the sum of `columnCount τ h` over h < n_{j+1}, h ≠ 1. |
 | `localSourceExponent` | UpperBound.Divisibility.LocalDivisibility:407 | Exponent in the local source module bound. |
 | `localSourceModule` | UpperBound.Divisibility.LocalDivisibility:414 | The local source module, using the full mark at exceptional primes and the Up operator at the level. |
-| `IntegralSourceForm` | UpperBound.Divisibility.MarkedPrimes:79 | The module of integral source forms: the elements of `D.SourceForm` of gauge at most `1`. |
-| `IsMarked.scaledHeckeOperator` | UpperBound.Divisibility.MarkedPrimes:525 | The operator `p ^ A_𝔩 • T_{𝔩,𝔯}` on `D.SourceForm`, as an endomorphism over `embValRing`; here `T_{𝔩,𝔯}` is the Hecke operator at the marked prime `𝔩` of index `𝔯 = D.ceilLogLifts p`, which preserves `D.SourceForm`. |
-| `integralRamified` | UpperBound.Divisibility.RamifiedSources:220 | The ramified source forms that are integral at every `ι`, where `ι` runs over the pairs of a prime `l` and an `l`-adic place of `ℂ` (`PrimePadicIso`). |
-| `localRamifiedSourceModule` | UpperBound.Divisibility.RamifiedSources:99 | Integral ramified forms in the local source module. |
-| `UpIntegralForm` | UpperBound.Divisibility.SetupAtLevel:337 | The module `𝒜'` of the forms `φ` on `X_0` such that `Up ^ (ϱ + 1) φ` is a source form with values integral for `L_0`, over the ring `embValRing` of complex numbers that `ιₚ` sends to `N`-adic integers. |
-| `formRepAtN` | UpperBound.Divisibility.SetupAtLevel:96 | Forms on `X_j` as a representation of `GL` at `Σ_N`, in a basis of `L_j`. |
-| `liftAtN` | UpperBound.Divisibility.ValuationAtLevel:314 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
-| `schrodingerOpAtN` | UpperBound.Divisibility.ValuationAtLevel:303 | Put a function `Ψ` of matrices at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, on a finite datum. |
+| `IsMarked.scaledHeckeOperator` | UpperBound.Divisibility.MarkedPrimes:522 | The operator `p ^ A_𝔩 • T_{𝔩,𝔯}` on `D.SourceForm`, as an endomorphism over `embValRing`; here `T_{𝔩,𝔯}` is the Hecke operator at the marked prime `𝔩` of index `𝔯 = D.ceilLogLifts p`, which preserves `D.SourceForm`. |
+| `localRamifiedSourceModule` | UpperBound.Divisibility.RamifiedSources:75 | Integral ramified forms in the local source module. |
+| `UpIntegralForm` | UpperBound.Divisibility.SetupAtLevel:338 | The module `𝒜'` of the forms `φ` on `X_0` such that `Up ^ (ϱ + 1) φ` is a source form with values integral for `L_0`, over the ring `embValRing` of complex numbers that `ιₚ` sends to `N`-adic integers. |
+| `formRepAtN` | UpperBound.Divisibility.SetupAtLevel:97 | Forms on `X_j` as a representation of `GL` at `Σ_N`, in a basis of `L_j`. |
+| `liftAtN` | UpperBound.Divisibility.ValuationAtLevel:317 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
+| `schrodingerOpAtN` | UpperBound.Divisibility.ValuationAtLevel:306 | Put a function `Ψ` of matrices at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, on a finite datum. |
 | `liftTargetRep` | UpperBound.Divisibility.ValuationAtNonSplitPrimes:895 | The action `b ↦ ω (1, b)` of the finite unitary group of `X_{j+1}` on the data of the lift from `X_j` to `X_{j+1}`. |
-| `normalizedPoincare` | UpperBound.NormalizedPoincare:54 | The map `φ ↦ c_B y`, with `y = #Ḡ · e₀ s c_ss⁻¹ 𝒫 φ`. |
-| `projectedPoincare` | UpperBound.NormalizedPoincare:48 | The map `φ ↦ y = #Ḡ · e₀ s z`, with `z = c_ss⁻¹ 𝒫 φ`, from the source to the target. |
-| `scaledInclusion` | UpperBound.NormalizedPoincare:43 | The inclusion of the ramified source forms, times the number `c_ss⁻¹` of the seesaw identity. |
-| `seesawConst` | UpperBound.NormalizedPoincare:39 | A non-zero constant `c_ss` for which the seesaw identity `New.Data.seesaw_identity` holds with the linear form `D.besselForm` and the archimedean point `D.besselPoint`. |
-| `lowerChainPoincareScale` | UpperBound.Seesaw.SeesawIdentity:602 | Integrate the supplied top coefficients against the supplied cutoffs. |
-| `restrictToFormY` | UpperBound.Seesaw.SeesawIdentity:73 | The restriction from the forms `D.FormX M` on `X_m` to the forms `D.FormY M` of the lower chain on `Y_m`: it is `D.restrictToY`, read in automorphic forms. |
-| `topRestrictionCoefficient` | UpperBound.Seesaw.SeesawIdentity:91 | The coefficient of the top restriction period, including the normalization of the Weyl inner product and the branching power of the CM generator. |
-| `unfoldedPeriod` | UpperBound.Seesaw.SeesawIdentity:296 | The integral `Ξ_{k+1}` of the product `𝒲_{k+1} z` over `R_{k+1}(F) \ G_{k+1}(𝔸)`, where `𝒲_{k+1} = unfoldStage ϑ t φ ξ y k hk Y` is the function on `G_{k+1}` left by the first `k + 1` steps of unfolding for the source form `φ`, the linear f |
+| `normalizedPoincare` | UpperBound.NormalizedPoincare:41 | The map `φ ↦ c_B y`, with `y = #Ḡ · e₀ s c_ss⁻¹ 𝒫 φ`. |
+| `projectedPoincare` | UpperBound.NormalizedPoincare:35 | The map `φ ↦ y = #Ḡ · e₀ s z`, with `z = c_ss⁻¹ 𝒫 φ`, from the source to the target. |
+| `scaledInclusion` | UpperBound.NormalizedPoincare:30 | The inclusion of the ramified source forms, times the number `c_ss⁻¹` of the seesaw identity. |
+| `seesawConst` | UpperBound.NormalizedPoincare:26 | A non-zero constant `c_ss` for which the seesaw identity `New.Data.seesaw_identity` holds with the linear form `D.besselForm` and the archimedean point `D.besselPoint`. |
+| `lowerChainPoincareScale` | UpperBound.Seesaw.SeesawIdentity:600 | Integrate the supplied top coefficients against the supplied cutoffs. |
+| `restrictToFormY` | UpperBound.Seesaw.SeesawIdentity:71 | The restriction from the forms `D.FormX M` on `X_m` to the forms `D.FormY M` of the lower chain on `Y_m`: it is `D.restrictToY`, read in automorphic forms. |
+| `topRestrictionCoefficient` | UpperBound.Seesaw.SeesawIdentity:89 | The coefficient of the top restriction period, including the normalization of the Weyl inner product and the branching power of the CM generator. |
+| `unfoldedPeriod` | UpperBound.Seesaw.SeesawIdentity:294 | The integral `Ξ_{k+1}` of the product `𝒲_{k+1} z` over `R_{k+1}(F) \ G_{k+1}(𝔸)`, where `𝒲_{k+1} = unfoldStage ϑ t φ ξ y k hk Y` is the function on `G_{k+1}` left by the first `k + 1` steps of unfolding for the source form `φ`, the linear f |
 | `unfoldStage` | UpperBound.Seesaw.UnfoldingStages:791 | The function `𝒲_{k+1}` on `U(Y_{k+1})` that the first `k + 1` unfolding steps leave. |
 | `unfoldStageOn` | UpperBound.Seesaw.UnfoldingStages:782 | The function on `R_k` that enters step `k + 1` of the unfolding: `𝒲_φ` for `k = 0`, and `γ ↦ 𝒲_k (γ g_k)` with `g_k = (ξ k, y k)` for `k > 0`. |
 | `rowMainLength` | UpperBound.Size.ChainSize:30 | The main length of row `i` of a lift diagram at the place `τ`: the number `D.columnCount τ 1` of columns of height `1` for the first row (`i = 0`), the weight `κ(τ) = D.weight τ` for the next `k - 1` rows, and `0` for the others. |
 | `rowSizeSum` | UpperBound.Size.ChainSize:86 | The sum of `s_∞ = D.jetSize` over the lengths of the first `n_j = D.n j` rows, at all infinite places `τ`, of the Young diagrams of the weight of the lift from `X_j` to `X_{j+1}`. |
-| `scalingPrimitive` | UpperBound.Size.ShortColumns:165 | Cyclic primitive of a form at the chosen scaling generator. |
 | `columnsY` | YoungDiagram.Weights:83 | The number of columns of height `h` at `τ` of the weight on `Y_m`, for `h < n_m - 1` (see `weightY_eq`): the kept columns of height `h`, and the columns of height `h + 1` of the weight on `X_m` that are not kept. |
 
 ### 2. 図形に依存する宣言（推移的）：385（New 385、New 全体 11429 の 3%）
 
 | フォルダ（New） | 図形に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
-| `UpperBound.Divisibility` | 115 | 339 | 34% |
+| `UpperBound.Divisibility` | 101 | 298 | 34% |
 | `PoincareMap.PoincareSeries` | 56 | 226 | 25% |
 | `UpperBound.Seesaw` | 33 | 477 | 7% |
 | `ThetaLift.ColumnLiftData` | 28 | 67 | 42% |
+| `AutomorphicForm.RamifiedSourceForms` | 22 | 48 | 46% |
 | `YoungDiagram.Weights` | 18 | 61 | 30% |
-| `AutomorphicForm.RamifiedSourceForms` | 17 | 40 | 42% |
 | `PoincareMap.NearIsometry` | 16 | 16 | 100% |
-| `UpperBound.Size` | 16 | 49 | 33% |
 | `LowerBound.Chain` | 12 | 336 | 4% |
+| `UpperBound.Size` | 12 | 21 | 57% |
 | `LowerBound.Twist` | 10 | 12 | 83% |
 | `LowerBound.AuxiliaryForms` | 9 | 354 | 3% |
 | `UpperBound.NormalizedPoincare` | 7 | 7 | 100% |
 | `ThetaLift.RowChain` | 7 | 31 | 23% |
 | `LowerBound.ComparisonHeights` | 6 | 39 | 15% |
+| `ThetaLift.ChainDatumExpansion` | 5 | 25 | 20% |
 | `Spanning.SecondMoment` | 5 | 23 | 22% |
 | `Main` | 5 | 5 | 100% |
+| `ThetaLift.RamifiedLiftVanishing` | 4 | 5 | 80% |
 | `OneSidedBound` | 4 | 9 | 44% |
-| `UpperBound.TheoremA` | 4 | 4 | 100% |
+| `AutomorphicForm.RamifiedShortSpanning` | 3 | 5 | 60% |
+| `UpperBound.TheoremAIndex` | 3 | 3 | 100% |
 | `Spanning.EnoughForms` | 3 | 4 | 75% |
 | `ThetaLift.TargetLattice` | 3 | 5 | 60% |
 | `ThetaLift.GoodProjectionLifts` | 3 | 3 | 100% |
 | `AutomorphicForm.SourceForms` | 3 | 3 | 100% |
-| `LowerBound.ComparisonOperator` | 2 | 351 | 1% |
-| `MainInequality` | 1 | 1 | 100% |
-| `ThetaLift.Chain` | 1 | 1 | 100% |
 
 ### 3. 証明の主な部品は図形と一般論に依存するか
 
@@ -146,7 +151,7 @@
 |---|---:|
 | `UpperBound.ElementaryDivisors` | 137 |
 | `LowerBound.ComparisonOperator` | 98 |
-| `UpperBound.Divisibility` | 78 |
+| `UpperBound.Divisibility` | 68 |
 | `LowerBound.AuxiliaryForms` | 56 |
 | `GoodTwists.FirstOrder` | 51 |
 | `PoincareMap.PoincareSeries` | 47 |
@@ -154,8 +159,8 @@
 | `UpperBound.Seesaw` | 34 |
 | `ThetaLift.Norms` | 30 |
 | `GoodTwists.GaloisRepresentations` | 29 |
+| `AutomorphicForm.RamifiedSourceForms` | 25 |
 | `ThetaLift.AuxiliaryPair` | 21 |
-| `AutomorphicForm.RamifiedSourceForms` | 20 |
 | `ThetaLift.ColumnLiftData` | 16 |
 | `LowerBound.ComparisonHeights` | 15 |
 | `JetEstimates.Kernels` | 15 |
@@ -163,7 +168,7 @@
 | `JetEstimates.Divisibility` | 14 |
 | `ThetaLift.LiftChains` | 13 |
 | `LowerBound.FalseLifts` | 11 |
-| `UpperBound.Size` | 10 |
+| `LowerBound.HeckeValues` | 9 |
 
 よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（1750）、`SchurOrthogonality`（191）、`SchurMatrix`（125）、`GramMatrix`（122）、`WeylKernel`（48）、`WeightRepresentation`（47）、`SchurNorm`（19）、`TensorModel`（17）、`Polarisation`（4）
 

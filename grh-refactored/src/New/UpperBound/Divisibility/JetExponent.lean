@@ -2,7 +2,7 @@ module
 
 public import New.JetEstimates.Divisibility.MinorJetDivisibility
 public import New.JetEstimates.Sharpness.NearPairs
-public import New.UpperBound.Size.ShortColumns
+public import New.UpperBound.Divisibility.CollisionParameters
 
 /-!
 # A lower bound for the divisibility bound by the gain

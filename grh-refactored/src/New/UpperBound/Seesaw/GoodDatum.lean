@@ -75,7 +75,6 @@ public import New.NumberTheory.Size.LocalPrimeSums
 public import New.AutomorphicForm.ShortForms
 public import New.AutomorphicForm.Levels.SourceLevelMembership
 public import New.AutomorphicForm.RamifiedSourceForms.RamificationProjection
-public import New.UpperBound.Size.ShortColumns
 public import Lib.CM.FormalGroup.PrimeNotation
 public import Lib.GLn.Dual
 public import New.YoungDiagram.RegularParameters.CompatibleDiagramBoxes

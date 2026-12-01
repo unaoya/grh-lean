@@ -1,5 +1,6 @@
 module
 
+public import New.YoungDiagram.SourceDiagramBoxes
 public import New.Lattice.Colength
 public import New.UpperBound.Divisibility.SetupAtLevel
 public import New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces

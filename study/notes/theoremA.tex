@@ -76,7 +76,7 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではない。この文書は、その Lean のコードを読んで整理した記録である。
-\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-1}）のもの。
+\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-2}）のもの。
 \item \textbf{確かさ。}定理と定義は、Lean の主張と照らしてある（別の文書「主不等式の証明」で確かめたものを、ここに写した）。証明の説明は、どこまで Lean の本文を読んだかを、その場に書く。「\interp」の所は、書き手の理解で、Lean で確かめたものではない。
 \item \textbf{いまの範囲。}この版は、定義、定理の主張、サブゴール（\ref{sec:subgoal} 節。上の列だけの定理と、その証明の骨組み）、サブゴールから定理 A(a) までの残りの部品（\ref{sec:connect} 節）までである。部品の中身は、これから書き足す。
 \end{itemize}
@@ -148,7 +148,7 @@ $K$ を虚二次体、$\chi_K$ をその二次指標、$\Lambda$ をフォン・
 \end{itemize}
 
 \begin{definition}[保型形式の空間]\label{def:forms}
-\leanhead{\lean{RamifiedSourceForm}、\lean{integralRamified}、\lean{TargetForm}}{New/AutomorphicForm/RamifiedSourceForms/RamificationProjection.lean:367、New/UpperBound/Divisibility/RamifiedSources.lean:222、New/AutomorphicForm/Forms.lean:57}
+\leanhead{\lean{RamifiedSourceForm}、\lean{integralRamified}、\lean{TargetForm}}{New/AutomorphicForm/RamifiedSourceForms/RamificationProjection.lean:367、New/AutomorphicForm/RamifiedSourceForms/Integrality.lean:34、New/AutomorphicForm/Forms.lean:57}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{源の保型形式}は、定値の空間 $X_0 = E^k$ の上の代数的保型形式で、重さが $\kappa_X$、レベルが $K_X$ のもの。定値の群の上なので、有限個の点での、有限次元の空間（ワイル加群）に値を取る関数である。そのうち、$N$ の上の素点で決まった条件を満たすもの（\textbf{分岐した}もの）の空間を $\mathcal{A}_X^{\mathrm{ram}}$ と書く。
 \item $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ が\textbf{整}とは、すべての素数 $p$ と、すべての同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ について、$\varphi$ の値が、$\iota$ で読んで整であること。整なものの集合を $\mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ と書く。
@@ -157,7 +157,7 @@ $K$ を虚二次体、$\chi_K$ をその二次指標、$\Lambda$ をフォン・
 \end{definition}
 
 \begin{definition}[正規化したポアンカレ写像、下の反復持ち上げ、共役のノルム]\label{def:maps}
-\leanhead{\lean{normalizedPoincare}、\lean{Data.Θ}、\lean{LevelPlaces.LevelForm.normSqAt}}{New/UpperBound/NormalizedPoincare.lean:51、New/LowerBound/Chain/ChainDeterminant.lean:56、Lib/Adelic/AutomorphicForms/PAdicGauge.lean:400}
+\leanhead{\lean{normalizedPoincare}、\lean{Data.Θ}、\lean{LevelPlaces.LevelForm.normSqAt}}{New/UpperBound/NormalizedPoincare.lean:38、New/LowerBound/Chain/ChainDeterminant.lean:56、Lib/Adelic/AutomorphicForms/PAdicGauge.lean:400}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\mathcal{P}$ を、源の保型形式を、$Y_0$ の上の保型形式に移す線形写像（\textbf{ポアンカレ写像}）とする。$s \in \bar{\mathsf G}$ について
 \[
@@ -172,7 +172,7 @@ $c_{\mathrm{ss}} \in \mathbb{C}^\times$ はシーソー恒等式の定数（\ref
 \subsection{定理}
 
 \begin{theorem}[A(a)：短い保型形式]\label{thm:Aa}
-\leanhead{\lean{span_short_integralRamified_eq_top}}{New/UpperBound/TheoremA.lean:42}
+\leanhead{\lean{span_short_integralRamified_eq_top}}{New/UpperBound/TheoremASpanning.lean:28}
 $\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ が\textbf{短い}とは、すべての $s \in \bar{\mathsf G}$ と $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
 \[
   \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_\sigma^2 \;\le\; \exp\bigl(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}\bigr)
@@ -372,7 +372,7 @@ $\ell^{(j)}_{\tau,i}$ は、$\kappa_X$ を階数 $n_{j+1}$ で読んだときの
 \subsection{値が小さい形式で張る}\label{sec:step-span}
 
 \begin{theorem}[値が短い形式が張る]\label{thm:span}
-\leanhead{\lean{span_isShort_ramifiedSourceForm_eq_top}}{New/UpperBound/Size/ShortColumns.lean:262}
+\leanhead{\lean{span_isShort_ramifiedSourceForm_eq_top}}{New/AutomorphicForm/RamifiedShortSpanning.lean:108}
 $\mathcal{A}_X^{\mathrm{ram}}$ は、\textbf{値が $\exp\bigl(fa(\log b)^3\bigr)$-短い}形式で張られる。ここで、$\varphi$ の値が $B$-短いとは、$\varphi$ が整で、すべての点 $g$ とすべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で、$\varphi(g)$ に $\sigma$ を当てたベクトルのノルムの二乗が $B$ 以下であること。
 \end{theorem}
 これは、源の側だけの話で、持ち上げは出てこない。定値の群の上の保型形式の空間が、整で、すべての共役が小さい基底を持つ、という主張である（主張を読んだ。証明は読んでいない）。以下は、こういう $\varphi$ を一つ取って、それが定理の意味で短いことを示す。
@@ -380,7 +380,7 @@ $\mathcal{A}_X^{\mathrm{ram}}$ は、\textbf{値が $\exp\bigl(fa(\log b)^3\bigr
 \subsection{シーソー恒等式で、上の列に置き換える}\label{sec:step-seesaw}
 
 \begin{theorem}[シーソー恒等式]\label{thm:seesaw}
-\leanhead{\lean{seesaw_identity}、\lean{exists_lowerChain_poincare_eq}}{New/UpperBound/Seesaw/SeesawIdentity.lean:744、New/UpperBound/NormalizedPoincare.lean:56}
+\leanhead{\lean{seesaw_identity}、\lean{exists_lowerChain_poincare_eq}}{New/UpperBound/Seesaw/SeesawIdentity.lean:742、New/UpperBound/NormalizedPoincare.lean:43}
 定数 $c_{\mathrm{ss}} \in \mathbb{C}^\times$ があって、次が成り立つ。ひねり $\psi$ ごとに、有限個の「平行移動の組」$\mathbf{x}$ についての係数 $\mathbf{c}(\mathbf{x}) \in \mathbb{C}$ があり、すべての $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ について
 \[
   \Theta_\psi\bigl(\mathcal{P}\varphi\bigr) \;=\; c_{\mathrm{ss}}\cdot\mathrm{compositeLift}_{\psi,\mathbf{c}}(\varphi) .
@@ -399,7 +399,7 @@ $\mathcal{A}_X^{\mathrm{ram}}$ は、\textbf{値が $\exp\bigl(fa(\log b)^3\bigr
 \textbf{$Y_m$ への制限。}$Y_m$ は、$X_m$ の最後の基底を除いた定値の空間。制限 $\mathrm{res} : \mathcal{A}(X_m) \to \mathcal{A}(Y_m)$ は、点 $\mathrm{diag}(h, 1)$ での値を取り、整数成分の行列（分岐の行列）で $Y_m$ の重さのワイル加群へ移し、数 $\prod_\tau\tau(\bar\pi_N)^{-n_\tau}$ を掛ける写像である（$\pi_N\bar\pi_N = N$、$\sum_\tau n_\tau = \#\Phi_a\cdot a - fm\Delta/2$。\lean{Data.restrictToY}）。
 
 \begin{theorem}[制限の大きさ]\label{sub:thm:restrict}
-\leanhead{\lean{weylNormSq_restrictToY_le}、\lean{sum_branchExponent}}{New/UpperBound/Divisibility/ChainValuation.lean:335、New/YoungDiagram/Weights.lean:653}
+\leanhead{\lean{weylNormSq_restrictToY_le}、\lean{sum_branchExponent}}{New/UpperBound/Size/CompositeLiftSize.lean:180、New/YoungDiagram/Weights.lean:651}
 $F \in \mathcal{A}(X_m)$、$y \in G(Y_m)$ について
 \[
   \bigl\|\sigma\bigl(\mathrm{res}\,F(y)\bigr)\bigr\|^2 \;\le\; \exp\Bigl(x^{70} - \bigl(\#\Phi_a\cdot a - fm\Delta/2\bigr)\log N\Bigr)\cdot\bigl\|\sigma F(\mathrm{diag}(y, 1))\bigr\|^2 .
@@ -410,7 +410,7 @@ $Y_m$ の重さには、高さ $1$ の列が無い。つまり、\textbf{長い�
 
 \textbf{レベル $N$ が、長い行の大きさを、期待値にそろえる。}
 \begin{theorem}[主な量への書き直し]\label{sub:thm:level}
-\leanhead{\lean{chainSize_sub_le}}{New/UpperBound/Size/PrimeSumChainBounds.lean:149}
+\leanhead{\lean{chainSize_sub_le}}{New/UpperBound/Size/CompositeLiftSize.lean:157}
 \[
   m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) - \#\Phi_a\,a\log N \;\le\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + 32fa\log b .
 \]
@@ -419,7 +419,7 @@ $p$ は、$x_1$ より小さく、$K$ で分解しない素数を動く。$2\sum
 サブゴールの右辺の中の、長い行の大きさ $m\,s_\infty(a)$ は、とても大きい。制限で $N^a$ で割ると、$m\,s_\infty(a) - a\log N$ が、素数の和の期待値 $m\,s_{\mathrm{main}}$ とほぼ等しくなる。そうなるように、$N$ が選んである。rem が出てくるのは、ここである。
 
 \begin{theorem}[制限した反復持ち上げの大きさ]\label{sub:thm:goal2}
-\leanhead{\lean{weylNormSq_restrictedChain_le}、\lean{restrictedChain}}{New/UpperBound/Divisibility/CompositeLiftSize.lean:36、New/ThetaLift/ColumnLiftData.lean:724}
+\leanhead{\lean{weylNormSq_restrictedChain_le}、\lean{restrictedChain}}{New/UpperBound/Size/CompositeLiftSize.lean:224、New/ThetaLift/ColumnLiftData.lean:724}
 定理~\ref{sub:thm:goal} と同じ仮定で、制限した反復持ち上げ $\mathrm{res}\circ\Theta^X_\Psi$ について、すべての $y \in G(Y_m)$ で
 \[
   \bigl\|\sigma\bigl(\mathrm{res}\,\Theta^X_\Psi\varphi(y)\bigr)\bigr\|^2 \;\le\; \exp\Bigl(B + \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p}\mathrm{gain}_p\log p + fa(\log b)^3\Bigr) .
@@ -429,7 +429,7 @@ $p$ は、$x_1$ より小さく、$K$ で分解しない素数を動く。$2\sum
 
 \textbf{糊付け。}
 \begin{theorem}[糊付けした形]\label{sub:thm:glued}
-\leanhead{\lean{weylNormSq_compositeLift_le}、\lean{IsChainDatum.expandedChainDatum_spec}}{New/UpperBound/Divisibility/CompositeLiftSize.lean:81、New/UpperBound/Divisibility/ChainDatumExpansion.lean:378}
+\leanhead{\lean{weylNormSq_compositeLift_le}、\lean{IsChainDatum.expandedChainDatum_spec}}{New/UpperBound/Size/CompositeLiftSize.lean:279、New/ThetaLift/ChainDatumExpansion.lean:371}
 シーソー恒等式が渡す係数 $\mathbf{c}$（\lean{IsChainDatum}）と、合成持ち上げ $\mathrm{compositeLift}_{1,\mathbf{c}}$ について、定理~\ref{sub:thm:goal2} と同じ不等式が成り立つ。
 \end{theorem}
 合成持ち上げは、反復持ち上げと同じ形だが、シュワルツ関数を、二本ずつ「糊付け」したもの（$N$ の上の素点で平行移動して足したもの）に取り替えてある。糊付けを展開すると、弱い係数 $\Psi'$ があって $\mathrm{compositeLift}_{1,\mathbf{c}} = \mathrm{res}\circ\Theta^X_{\Psi'}$ となる（\lean{expandedChainDatum_spec}。主張を読んだ）。定理 A(a) が直接引くのは、この形である。

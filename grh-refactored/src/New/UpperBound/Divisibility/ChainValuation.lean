@@ -1,5 +1,6 @@
 module
 
+public import New.ThetaLift.TranslationSupport
 public import New.Setting.CyclotomicPlaceOrder
 public import New.UpperBound.Divisibility.MarkedPrimes
 public import New.UpperBound.Divisibility.JetExponent
@@ -10,7 +11,7 @@ public import New.ThetaLift.ColumnLiftData
 # p-adic gauge bounds for chains of theta lifts and restrictions to `Y_m`
 
 This file bounds the p-adic gauge of a chain of theta lifts using its expansion over classes.
-It also gives gauge and norm bounds for the restriction
+It also gives gauge bounds for the restriction
 `New.Data.restrictToY` to `Y_m`, and describes the values of source forms. `New.weylGauge` is the
 gauge of a vector at a finite point `g`: a maximum of p-adic absolute values read through the
 embedding ι of `[PadicPlace p]`. `New.GaugeLe d c φ` says that `φ g` has gauge at most `c` at
@@ -71,86 +72,6 @@ lemma natCast_notMem_and_star_notMem_piNPlaces_of_ne (hp : p ≠ D.N) {w : FinPl
   suffices hN : ↑D.N ∉ w.asIdeal from
     ⟨hN, fun h ↦ hN (by simpa using D.isSplitLevel_piNPlaces.natCast_level_mem _ h)⟩
   simp [w.natCast_mem_iff_dvd hw, Nat.prime_dvd_prime_iff_eq, Fact.out, hp]
-
-/-- Let x be an admissible tuple of translations for q (the `x_j` become integral at the places
-prime to q after multiplication by the image of `New.Data.piMBar`), and S a set of places such that
-at each w in S, q is not in w, and δ is `New.Data.piMBar` or the conjugate of w is not chosen. Then
-x_j lies in `integralAfter δ S`. -/
-lemma mem_integralAfter_of_mem_admissibleTranslations {q : ℕ} {x : D.Translations} {j : ℕ}
-    {δ : NumberField.RingOfIntegers P.K}
-    {S : FinPlace (P.E D.towerExp) → Prop} (hx : x ∈ D.admissibleTranslations q)
-    (hS : ∀ w : FinPlace D.E, S w → ↑q ∉ w.asIdeal ∧ (δ = D.piMBar ∨ ¬D.IsChosen (star w))) :
-    x j ∈ integralAfter δ S := by
-  intro i w hw
-  obtain ⟨hq, hδ⟩ := hS w hw
-  -- `star piM * x j i` is integral at `w`, and `star piM` is the image of `piMBar`, so it is
-  -- enough that `δ * x j i` is at most as large at `w`
-  refine (hx j i w hq).trans' ?_
-  have h_coe (y : NumberField.RingOfIntegers P.K) : algebraMap P.K D.E y = (algebraMap
-      (NumberField.RingOfIntegers P.K) (NumberField.RingOfIntegers D.E) y : D.E) := rfl
-  rcases hδ with rfl | not_chosen
-  · simp [h_coe]
-  -- if `star w` is not chosen, `piMBar` is a unit at `w`, while `δ` is integral
-  have h_unit : w.valuation D.E
-      (algebraMap (NumberField.RingOfIntegers P.K) (NumberField.RingOfIntegers D.E) D.piMBar : D.E)
-        =
-        1 := w.valuation_eq_one_iff_notMem.2 (by simpa [IsChosen] using not_chosen)
-  simpa [h_unit, h_coe] using mul_le_of_le_one_left' (w.valuation_le_one
-    (algebraMap (NumberField.RingOfIntegers P.K) (NumberField.RingOfIntegers D.E) δ))
-
-/-- Let S be a set of finite places, and let x_j be integral at the places of `Set.conjClosure S`,
-those in S and their conjugates. Then the datum of x at j, the integral vacuum of the space
-Hom(X_j, X_{j+1}) (`homX j`) translated by x_j, is fixed by `projOn (homX j) S`. This operator is
-the mean, over integral vectors y, of the Heisenberg translations by the part of y at S and the
-conjugate places. -/
-lemma projOn_translateDatum {x : D.Translations} {j : ℕ} {S : Set (FinPlace (P.E D.towerExp))}
-    (h_int : x j ∈ integralAfter 1 (· ∈ Set.conjClosure S)) :
-    projOn (homX j) S (D.translateDatum x j).val = (D.translateDatum x j).val := by
-  simp_all [translateDatum, projOn_finHeisenbergOp, intVacuum, mem_integralBox, idem_mul_mem_Ô,
-    integralAfter]
-
-/-- Keep the components of a translation at the primes dividing `M q`.
-Extracted from the support reduction for translated data. -/
-def restrictTranslation (q : ℕ) (x : D.Translations) : D.Translations :=
-  fun j ↦ idem {w : FinPlace D.E | ↑(D.M * q) ∈ w.asIdeal} • x j
-
-/-- If `x` lies in `D.admissibleTranslations q`, then some `x'` in `D.admissibleTranslations q` that
-vanishes at all places prime to `D.M * q` (where `D.M = p₀ p₁`) has the same data:
-`D.translateDatum x = D.translateDatum x'`. -/
-lemma restrictTranslation_spec {q : ℕ} {x : D.Translations}
-    (hx : x ∈ D.admissibleTranslations q) :
-    D.restrictTranslation q x ∈ D.admissibleTranslations q ∩ D.supportedTranslations (D.M * q) ∧
-      D.translateDatum x = D.translateDatum (D.restrictTranslation q x) := by
-  -- The part of `x` at the places prime to `M * q` is integral and fixes the vacuum, so it can
-  -- be dropped.
-  let S : Set (FinPlace D.E) := {w | ↑(D.M * q) ∈ w.asIdeal}
-  rw [show D.restrictTranslation q x = fun j ↦ idem S • x j from rfl]
-  refine ⟨⟨fun j i w hw ↦ ?_,
-    fun j i w (hw : w ∉ S) ↦ by simp [hw]⟩, funext fun j ↦ ?_⟩
-  · by_cases h_mem : w ∈ S
-    · simpa [h_mem] using hx j i w hw
-    · simp [h_mem]
-  -- the hypothesis of `mem_integralAfter_of_mem_admissibleTranslations` for `δ = 1`; outside `S`,
-  -- both `q` and `M = piM * star piM` are units
-  have h_unit_outside (w : FinPlace D.E) (hw : w ∈ Sᶜ) :
-      ↑q ∉ w.asIdeal ∧ (1 = D.piMBar ∨ ¬D.IsChosen (star w)) := by
-    simp_all [S, ← piM_mul_star, IsChosen, w.2.mul_mem_iff_mem_or_mem]
-  have h_int : idem Sᶜ • x j ∈ stdLattice D.E (D.X (j + 1) × D.X j) := fun i ↦
-    idem_mul_mem_Ô.2 fun w hw ↦ by simpa using D.mem_integralAfter_of_mem_admissibleTranslations hx
-                                     h_unit_outside i w hw
-  -- The set `S` is stable under conjugation, so the two parts compose with no phase.
-  have h_orth : star (idem Sᶜ : 𝔸f D.E) * idem S = 0 := by
-    ext w
-    by_cases h_mem : w ∈ S <;> simp_all [S, star_idem]
-  -- The two parts of `x j` add up to `x j`, and the integral part fixes the vacuum.
-  have h_comp := (D.homX j).finHeisenbergOp_finHeisenbergOp (x := idem S • x j) (y := idem Sᶜ • x j)
-    (f := (D.homX j).vacElem)
-  rw [finHeisenbergOp_vacElem h_int, star_smul, smul_dotProduct, dotProduct_smul, smul_smul, h_orth,
-    ← add_smul, idem_compl, add_sub_cancel, one_smul] at h_comp
-  have h_datum : (D.homX j).finHeisenbergOp (x j) (D.homX j).vacElem =
-      (D.homX j).finHeisenbergOp (idem S • x j) (D.homX j).vacElem := by simpa using h_comp.symm
-  ext1
-  simp [translateDatum, Parameters.intVacuum, h_datum]
 
 variable {D} {ϑ : D.Twist} {Ψ : D.Translations →₀ ℂ}
 
@@ -259,7 +180,7 @@ end ChainValuation
 
 end New.Data
 
-/-! ## Gauge and norm bounds for the restriction of forms -/
+/-! ## Gauge bounds for the restriction of forms -/
 
 section RestrictionGauge
 
@@ -337,46 +258,6 @@ lemma GaugeLe.restrictToY (hp : p ≠ D.N) {c : ℝ} {φ : D.FormX D.m} (hφ : G
   restrictToY_of_diag D
     (by simp [D.natCast_notMem_and_star_notMem_piNPlaces_of_ne hp, p_mem_inducedPlace,
       Units.ext_iff]) hφ
-
-/-- For every embedding `σ` of `ℂ`, the squared norm of `σ` of the value at `h` of the restriction
-of `φ` to `Y_m` is at most `exp (x ^ 70) N ^ (-∑ τ, n_τ)` times that of `σ` of the value of `φ` at
-`D.borderU h = diag (h, 1)`. Here `weylNormSq` is the squared norm for the Gram matrix of the Weyl
-module, `x = D.x` is the large integer `D.natX` that sets the scale of the data `D`, and
-`n_τ = D.branchExponent τ` is the sum of the entries of the weight on `X_m` at `τ` minus that of the
-weight on `Y_m`. -/
-lemma weylNormSq_restrictToY_le (σ : ℂ →+* ℂ) (φ : D.FormX D.m) (h : Gf D.E (D.Y D.m)) :
-    weylNormSq (σ ∘ (D.restrictToY φ).val h) ≤
-      Real.exp (D.x ^ 70 - (∑ τ : D.Φ, D.branchExponent τ : ℝ) * Real.log D.N) *
-        weylNormSq (σ ∘ φ.val (D.borderU h)) := by
-  -- As `|σ τ π̄|² = N`, the scalar `c` in `restrictToY` has squared modulus `N ^ (-∑ τ, n_τ)`.
-  -- The matrix `branching` has integer entries, so it commutes with `σ`, and it multiplies
-  -- `weylNormSq` by at most `exp (x ^ 70)`.
-  let c : ℂ := ∏ τ : D.Φ, Φ τ (star (D.piN : D.E)) ^ (-D.branchExponent τ)
-  have log_π (τ : D.Φ) : 2 * Real.log ‖weightEmbedding σ τ D.piN‖ = Real.log D.N := by
-    have h_pi : (D.piN : D.E) * star (D.piN : D.E) = D.N := by exact_mod_cast D.piN_mul_star
-    have h_mul : ‖weightEmbedding σ τ ((D.piN : D.E) * star (D.piN : D.E))‖ = (D.N : ℝ) := by
-      rw [h_pi, map_natCast, Complex.norm_natCast]
-    -- the embeddings commute with conjugation, so the left side is `‖π‖ ^ 2`
-    have h_sq : ‖weightEmbedding σ τ D.piN‖ ^ 2 = (D.N : ℝ) := by
-      simpa [← sq, -RingHom.coe_comp] using h_mul
-    simpa [Real.log_pow] using congrArg Real.log h_sq
-  have res_eq : weylNormSq (σ ∘ (D.restrictToY φ).val h) =
-      ‖σ c‖ ^ 2 * weylNormSq (D.branching.map (↑) *ᵥ σ ∘ φ.val (D.borderU h)) :=
-    (weylNormSq_comp_smul _ σ c).trans (by simp [c, Function.comp_def, σ.map_mulVec])
-  have log_c : Real.log (‖σ c‖ ^ 2) = -((∑ τ, D.branchExponent τ : ℝ) * Real.log D.N) := by
-    have h_norm_c : ‖σ c‖ = ∏ τ : D.Φ, ‖weightEmbedding σ τ D.piN‖ ^ (-D.branchExponent τ) := by
-      simp [c, starRingEnd_apply (R := D.E)]
-    rw [h_norm_c, Real.log_pow, Real.log_prod fun τ _ ↦ zpow_ne_zero _ (by simp), mul_sum,
-      sum_mul, ← sum_neg_distrib]
-    refine sum_congr rfl fun τ _ ↦ ?_
-    rw [Real.log_zpow, mul_left_comm, Nat.cast_ofNat, log_π τ, Int.cast_neg, neg_mul]
-  calc
-    _ = ‖σ c‖ ^ 2 * weylNormSq (D.branching.map (↑) *ᵥ σ ∘ φ.val (D.borderU h)) := res_eq
-    _ ≤ ‖σ c‖ ^ 2 * (Real.exp (D.x ^ 70) * weylNormSq (σ ∘ φ.val (D.borderU h))) := by
-      grw [D.isBranchingMap_branching.weylNormSq_le]
-    _ ≤ _ := by
-      grw [← mul_assoc, Real.le_exp_of_log_le log_c.le, ← Real.exp_add, neg_add_eq_sub]
-      exact weylNormSq_nonneg _
 
 end New.Data
 

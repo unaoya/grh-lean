@@ -1,5 +1,6 @@
 module
 
+public import New.AutomorphicForm.RamifiedSourceForms.ScalingPrimitives
 public import New.Setting.CyclotomicPlaceOrder
 public import New.UpperBound.Divisibility.MarkedPrimes
 public import New.UpperBound.Divisibility.JetExponent

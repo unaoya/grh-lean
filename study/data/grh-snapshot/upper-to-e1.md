@@ -11,13 +11,11 @@ flowchart TD
   subgraph s0["UpperBound"]
     b0[["span_short_integralRamified_eq_top"]]
   end
-  subgraph s1["UpperBound.Divisibility"]
-    b3["weylNormSq_compositeLift_le"]
-    b4["weylNormSq_restrictedChain_le"]
-  end
-  subgraph s2["UpperBound.Size"]
+  subgraph s1["UpperBound.Size"]
     b1["sqrt_weylNormSq_jetMap_le"]
     b2["weylNormSq_chainCombination_le"]
+    b3["weylNormSq_compositeLift_le"]
+    b4["weylNormSq_restrictedChain_le"]
   end
   subgraph tg["目標"]
     b5(["sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"])
@@ -38,15 +36,17 @@ flowchart TD
 | `UpperBound.NormalizedPoincare` | 5 | 2543 | span_short_integralRamified_eq_top |
 | `PoincareMap.PoincareSeries` | 1 | 1624 | span_short_integralRamified_eq_top |
 | `ThetaLift.GoodProjectionLifts` | 1 | 644 | span_short_integralRamified_eq_top |
-| `UpperBound.Divisibility` | 6 | 641 | span_short_integralRamified_eq_top |
+| `ThetaLift.ChainDatumExpansion` | 2 | 580 | span_short_integralRamified_eq_top |
 | `ThetaLift.Chain` | 1 | 565 | span_short_integralRamified_eq_top |
 | `ThetaLift.ColumnLiftData` | 15 | 518 | span_short_integralRamified_eq_top |
 | `ThetaLift.RowChain` | 3 | 477 | span_short_integralRamified_eq_top |
-| `UpperBound.Size` | 11 | 466 | span_short_integralRamified_eq_top |
+| `AutomorphicForm.RamifiedShortSpanning` | 1 | 363 | span_short_integralRamified_eq_top |
+| `UpperBound.Size` | 9 | 354 | span_short_integralRamified_eq_top |
 | `AutomorphicForm.Forms` | 2 | 306 | span_short_integralRamified_eq_top |
 | `NumberTheory.Fields` | 16 | 296 | span_short_integralRamified_eq_top |
 | `AutomorphicForm.Spaces` | 1 | 289 | span_short_integralRamified_eq_top |
-| `AutomorphicForm.RamifiedSourceForms` | 1 | 282 | span_short_integralRamified_eq_top |
+| `AutomorphicForm.RamifiedSourceForms` | 2 | 288 | span_short_integralRamified_eq_top |
+| `NumberTheory.Size` | 6 | 208 | span_short_integralRamified_eq_top |
 | `AutomorphicForm.ClassCounts` | 1 | 207 | span_short_integralRamified_eq_top |
 | `JetEstimates.Kernels` | 3 | 157 | span_short_integralRamified_eq_top |
 | `ThetaFunction.Vacuum` | 2 | 156 | span_short_integralRamified_eq_top |
@@ -58,7 +58,6 @@ flowchart TD
 | `YoungDiagram.LiftRanks` | 1 | 97 | span_short_integralRamified_eq_top |
 | `AutomorphicForm.SourceForms` | 2 | 80 | span_short_integralRamified_eq_top |
 | `Setting.AdmissibleData` | 26 | 77 | span_short_integralRamified_eq_top |
-| `NumberTheory.Size` | 2 | 71 | span_short_integralRamified_eq_top |
 | `Setting.FieldsAndPlaces` | 13 | 24 | span_short_integralRamified_eq_top |
 | `ThetaLift.LiftChains` | 3 | 4 | span_short_integralRamified_eq_top |
 | `Lattice.TwistedLattice` | 1 | 4 | span_short_integralRamified_eq_top |
@@ -70,9 +69,9 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 行数 | 届く目標 | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|
-| `weylNormSq_restrictedChain_le` | UpperBound.Divisibility.CompositeLiftSize:36 | thm | 44 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Let `X_j`, `Y_m` be the hermitian spaces over the CM field `E = D.E` of the chain of `m = D.m` theta lifts; `Gf` denotes finite adelic points of their unitary groups and `D.FormX j` the forms on `X_j`. |
-| `weylNormSq_compositeLift_le` | UpperBound.Divisibility.CompositeLiftSize:81 | thm | 20 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **Size of the composite lift.** Let `Ψ` be a chain datum for the trivial twist and `σ` an automorphism of `ℂ`. |
 | `sqrt_weylNormSq_jetMap_le` | UpperBound.Size.ChainSize:99 | thm | 42 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **One kernel.** Let `j < m`, let `X_j` be the definite hermitian space over `E = D.E` with basis `D.X j`, and let `Gf` denote the finite adelic points of its unitary group. |
 | `weylNormSq_chainCombination_le` | UpperBound.Size.ChainSize:211 | thm | 56 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | For a weak chain datum `Ψ` for the trivial twist, if the `σ`-conjugate of the source form has squared norm at most `exp B` at every point of `X_0`, the conjugate of its `Ψ`-combination of chains has squared norm at most `exp (B + ∑ j < m, r |
-| `span_short_integralRamified_eq_top` | UpperBound.TheoremA:42 | thm | 45 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **Theorem A (a).** The source is spanned by the forms `φ` that are integral at every prime `l` and `l`-adic place of `ℂ` and satisfy `‖Θ₁ s 𝔭 φ‖_σ² ≤ exp (main - m rem + f a log⁴ b)` for all `s` in the finite group `D.chosenGL` and all auto |
+| `weylNormSq_restrictedChain_le` | UpperBound.Size.CompositeLiftSize:224 | thm | 44 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Let `X_j`, `Y_m` be the hermitian spaces over the CM field `E = D.E` of the chain of `m = D.m` theta lifts; `Gf` denotes finite adelic points of their unitary groups and `D.FormX j` the forms on `X_j`. |
+| `weylNormSq_compositeLift_le` | UpperBound.Size.CompositeLiftSize:269 | thm | 20 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **Size of the composite lift.** Let `Ψ` be a chain datum for the trivial twist and `σ` an automorphism of `ℂ`. |
+| `span_short_integralRamified_eq_top` | UpperBound.TheoremASpanning:28 | thm | 45 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **Theorem A (a).** The source is spanned by the forms `φ` that are integral at every prime `l` and `l`-adic place of `ℂ` and satisfy `‖Θ₁ s 𝔭 φ‖_σ² ≤ exp (main - m rem + f a log⁴ b)` for all `s` in the finite group `D.chosenGL` and all auto |
 

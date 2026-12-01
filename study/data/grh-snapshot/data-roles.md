@@ -8,10 +8,10 @@
 
 | 記号 | Lean の宣言 | 場所 | 役割（注記） | 使う宣言 | フォルダ | 閉包に含む |
 |---|---:|---:|---:|---:|---:|---:|
-| x | `x`、`natX`、`logX` | Setting.AdmissibleData:178 | 素数の和の長さ。一番小さい尺度で、ほかの数の範囲を決める：m ∈ [√x, 2√x]、r ∈ [x^5, 3x^5]、a = x·b。主不等式の後では、算術級数の素数の和の誤差 R_{q₀}(x) の変数になる。証明の中の誤差の指数（x^34、x^99、x^200 など）は、どれも x の冪。 | 311（88） | LowerBound 52、UpperBound 47、NumberTheory 46、PoincareMap 39、Setting 35 | ④ A(a) A(b) B C |
-| x₁ | `x₁`、`natX₁`、`logX₁` | Setting.AdmissibleData:181 | 二つ目の切れ目。(1) b-place 以外の素点の重さが a/x₁。(2) 素数の和 s_fin に効くのは ν ≤ x₁ だけで、上界の例外的な素数も p < x₁。(3) 良いひねりの族で、分岐した組の L 値の比の高さの上界が x₁。(4) rem の式に R(x₁) が現れる。 | 293（59） | LowerBound 55、UpperBound 54、NumberTheory 39、GoodTwists 34、PoincareMap 30 | ④ A(a) A(b) B C |
-| b | `b`、`natB`、`logB` | Setting.AdmissibleData:184 | b-place の重さ。一番大きい尺度で、誤差の単位 f·a·(log b)^k を決める。レベルの素数 p₀、p₁ は b^10〜b^11。自然数 natB の使い手が Determinant に多いのは、補助の保型形式のモジュラスが ϖ^b だから（格子の経路）。 | 396（184） | LowerBound 109、UpperBound 54、NumberTheory 44、Setting 43、PoincareMap 43 | ② ④ A(a) A(b) B C |
-| a = x·b | `a` | Setting.AdmissibleData:221 | 長い行の長さ（a-place の一行目）で、素数の和の範囲 1 ≤ ν ≤ a。使う宣言の半分以上が上界（UpperBound）にある。下界には長い行が無いので、下界の側では誤差の単位 f·a·(log b)^k の中にだけ現れる。 | 136（65） | UpperBound 66、NumberTheory 21、PoincareMap 13、YoungDiagram 11、Setting 9 | ④ A(a) A(b) B C |
+| x | `x`、`natX`、`logX` | Setting.AdmissibleData:178 | 素数の和の長さ。一番小さい尺度で、ほかの数の範囲を決める：m ∈ [√x, 2√x]、r ∈ [x^5, 3x^5]、a = x·b。主不等式の後では、算術級数の素数の和の誤差 R_{q₀}(x) の変数になる。証明の中の誤差の指数（x^34、x^99、x^200 など）は、どれも x の冪。 | 311（88） | LowerBound 52、NumberTheory 51、UpperBound 39、PoincareMap 39、Setting 35 | ④ A(a) A(b) B C |
+| x₁ | `x₁`、`natX₁`、`logX₁` | Setting.AdmissibleData:181 | 二つ目の切れ目。(1) b-place 以外の素点の重さが a/x₁。(2) 素数の和 s_fin に効くのは ν ≤ x₁ だけで、上界の例外的な素数も p < x₁。(3) 良いひねりの族で、分岐した組の L 値の比の高さの上界が x₁。(4) rem の式に R(x₁) が現れる。 | 293（59） | LowerBound 55、NumberTheory 47、UpperBound 43、GoodTwists 34、PoincareMap 30 | ④ A(a) A(b) B C |
+| b | `b`、`natB`、`logB` | Setting.AdmissibleData:184 | b-place の重さ。一番大きい尺度で、誤差の単位 f·a·(log b)^k を決める。レベルの素数 p₀、p₁ は b^10〜b^11。自然数 natB の使い手が Determinant に多いのは、補助の保型形式のモジュラスが ϖ^b だから（格子の経路）。 | 396（184） | LowerBound 109、NumberTheory 53、Setting 43、PoincareMap 43、UpperBound 42 | ② ④ A(a) A(b) B C |
+| a = x·b | `a` | Setting.AdmissibleData:221 | 長い行の長さ（a-place の一行目）で、素数の和の範囲 1 ≤ ν ≤ a。使う宣言の半分以上が上界（UpperBound）にある。下界には長い行が無いので、下界の側では誤差の単位 f·a·(log b)^k の中にだけ現れる。 | 136（65） | UpperBound 58、NumberTheory 27、PoincareMap 13、YoungDiagram 12、Setting 9 | ④ A(a) A(b) B C |
 | 尺度の条件 | `constantBound_le`、`mul_log_logB_le_logX`、`logX_le_logX₁`、`logX₁_le_logB`、`log_logX₁_le_log_logB`、`dvd_natB` | Setting.AdmissibleData:105 | 尺度の間の不等式と、b が q₁·x₁ の倍数であること。直接使う宣言はそれぞれ数個で、どれもフォルダ Reduction/Data の中。そこで HasLogBound の形に直してから、全体で使う。b が q₁·x₁ の倍数なのは、重さ a/x₁ を q₁ の倍数の自然数にするため。 | 4（0） | Setting 4 | ④ A(a) A(b) B C |
 
 - 尺度の条件 を直接使う宣言（4）：`scale_inequalities`（Setting.Magnitudes）、`q₁_mul_natX₁_dvd_a`（Setting.Magnitudes）、`q₁_dvd_weight`（Setting.Magnitudes）、`q₂_le`（Setting.ScaleAndTowerBounds）
@@ -22,13 +22,13 @@
 
 | 記号 | Lean の宣言 | 場所 | 役割（注記） | 使う宣言 | フォルダ | 閉包に含む |
 |---|---:|---:|---:|---:|---:|---:|
-| m | `m` | Setting.AdmissibleData:115 | 鎖の中のテータ持ち上げの本数。X_0 → … → X_m、Y_0 → … → Y_m の長さ。主不等式 m·rem ≤ … の m で、大きいほど強い。m ∈ [√x, 2√x] で、2 の冪（2^s = m^22 が体 E を決める）。使う宣言は UpperBound・Determinant・OneLift にほぼ同じ数ずつあり、鎖を扱う所のどこにでも現れる。 | 836（552） | LowerBound 458、UpperBound 119、ThetaLift 63、YoungDiagram 51、GoodTwists 46 | ④ A(a) A(b) B C |
+| m | `m` | Setting.AdmissibleData:115 | 鎖の中のテータ持ち上げの本数。X_0 → … → X_m、Y_0 → … → Y_m の長さ。主不等式 m·rem ≤ … の m で、大きいほど強い。m ∈ [√x, 2√x] で、2 の冪（2^s = m^22 が体 E を決める）。使う宣言は UpperBound・Determinant・OneLift にほぼ同じ数ずつあり、鎖を扱う所のどこにでも現れる。 | 836（552） | LowerBound 458、UpperBound 103、ThetaLift 69、YoungDiagram 51、GoodTwists 46 | ④ A(a) A(b) B C |
 | r | `r` | Setting.AdmissibleData:117 | 目標の階数。目標の保型形式が載る空間 Y_0 と、一本ずつの持ち上げの空間 W_j の階数。r ∈ [x^5, 3x^5] で、3 の冪（奇数であることを使う）。 | 349（117） | LowerBound 151、GoodTwists 55、YoungDiagram 50、PoincareMap 33、ThetaLift 19 | ② ④ A(a) A(b) B C |
-| k = r + 1 − m | `k` | Setting.AdmissibleData:206 | 源の階数（X_0 の階数 n_0）。main = m·k·dir の k で、短い行が各素点に k 本あることから来る。主な組が k/2 個であることにも現れる。 | 314（121） | LowerBound 76、YoungDiagram 65、PoincareMap 47、UpperBound 45、GoodTwists 25 | ④ A(a) A(b) B C |
-| t = 5r | `t` | Setting.AdmissibleData:209 | 隣り合う空間の階数の差が t + 1（n_{j+1} − n_j）。一本の持ち上げ W_j → V_j の行き先の階数は r + t。組 (ν, z) の z の上限。b-place の疎さの条件の範囲 k·t にも入る。 | 787（475） | LowerBound 324、UpperBound 146、ThetaLift 98、YoungDiagram 80、GoodTwists 79 | ② ④ A(a) A(b) B C |
-| n_j = k + j(t+1) | `n` | Setting.AdmissibleData:231 | 上の鎖の空間 X_j の階数。使う宣言の七割が上界（UpperBound）。 | 542（344） | UpperBound 244、LowerBound 86、ThetaLift 50、YoungDiagram 48、PoincareMap 46 | A(a) A(b) B C |
+| k = r + 1 − m | `k` | Setting.AdmissibleData:206 | 源の階数（X_0 の階数 n_0）。main = m·k·dir の k で、短い行が各素点に k 本あることから来る。主な組が k/2 個であることにも現れる。 | 314（121） | LowerBound 76、YoungDiagram 66、PoincareMap 47、UpperBound 41、GoodTwists 25 | ④ A(a) A(b) B C |
+| t = 5r | `t` | Setting.AdmissibleData:209 | 隣り合う空間の階数の差が t + 1（n_{j+1} − n_j）。一本の持ち上げ W_j → V_j の行き先の階数は r + t。組 (ν, z) の z の上限。b-place の疎さの条件の範囲 k·t にも入る。 | 787（475） | LowerBound 324、UpperBound 144、ThetaLift 99、YoungDiagram 81、GoodTwists 79 | ② ④ A(a) A(b) B C |
+| n_j = k + j(t+1) | `n` | Setting.AdmissibleData:231 | 上の鎖の空間 X_j の階数。使う宣言の七割が上界（UpperBound）。 | 542（344） | UpperBound 214、LowerBound 86、ThetaLift 71、AutomorphicForm 54、YoungDiagram 49 | A(a) A(b) B C |
 | k + j − 1 | `posRank` | Setting.AdmissibleData:241 | W_j の符号（正の個数）。一本の持ち上げと比較作用素（OneLift）でだけ使う。 | 71（33） | LowerBound 54、ThetaLift 7、YoungDiagram 7、PoincareMap 2、AutomorphicForm 1 | A(a) A(b) B C |
-| Δ = 2r^8 | `gap`、`halfGap`、`reducedHalfGap`、`liftWeight`、`shiftedWeight` | Setting.AdmissibleData:215 | 持ち上げの指標の重さ w_j(τ) = w(τ) + (j + 1/2)Δ を、j ごとに離すための間隔。図形の列の高さの違いを分けて、持ち上げが消えないようにする（解釈）。reducedHalfGap は比較作用素（OneLift/ComparisonOperator）でだけ使う。 | 359（175） | LowerBound 135、YoungDiagram 78、GoodTwists 43、UpperBound 33、NumberTheory 23 | A(a) A(b) B C |
+| Δ = 2r^8 | `gap`、`halfGap`、`reducedHalfGap`、`liftWeight`、`shiftedWeight` | Setting.AdmissibleData:215 | 持ち上げの指標の重さ w_j(τ) = w(τ) + (j + 1/2)Δ を、j ごとに離すための間隔。図形の列の高さの違いを分けて、持ち上げが消えないようにする（解釈）。reducedHalfGap は比較作用素（OneLift/ComparisonOperator）でだけ使う。 | 359（175） | LowerBound 135、YoungDiagram 79、GoodTwists 43、UpperBound 31、NumberTheory 23 | A(a) A(b) B C |
 | m、r の条件 | `m_mem`、`r_mem`、`binaryPowerIndex_spec`、`ternaryPowerIndex_spec`、`towerExp_le` | Setting.AdmissibleData:121 | m、r の範囲と、2 の冪・3 の冪であること。m が 2 の冪であることは、体 E の決め方のほか、上界の整除性（例外的な素数でのフロベニウスの位数が m で割れる）で使う。r が 3 の冪であることは、r が奇数で t が奇数であることに使う。 | 14（0） | Setting 10、UpperBound 2、GoodTwists 1、OneSidedBound 1 | ④ A(a) A(b) B C |
 
 ### 体と無限素点：E、Φ、f、q₁
@@ -37,13 +37,13 @@ E と Φ は、ほとんどすべての対象の型に入っているので、�
 
 | 記号 | Lean の宣言 | 場所 | 役割（注記） | 使う宣言 | フォルダ | 閉包に含む |
 |---|---:|---:|---:|---:|---:|---:|
-| s | `towerExp` | Setting.AdmissibleData:119 | 2^s = m^22 となる指数。体 E = P.E s を選ぶ。体が m とともに大きくなる（無限素点の数 f が増える）。 | 2156（1785） | LowerBound 668、UpperBound 409、GoodTwists 371、NumberTheory 161、ThetaLift 149 | ② ④ A(a) A(b) B C |
-| E = K(ζ_{q₁}) | `E` | Setting.AdmissibleData:187 | 虚二次体 K の上の円分拡大（CM 体）。エルミート空間、ユニタリ群、保型形式、テータ核は、すべて E の上で定義される。使う宣言 約 2,000 のうち、八割は主張に E が現れる。 | 2042（1709） | LowerBound 668、UpperBound 397、GoodTwists 370、ThetaLift 148、AutomorphicForm 135 | ② ④ A(a) A(b) B C |
-| Φ | `Φ` | Setting.AdmissibleData:190 | E の無限素点の集合。Gal(E/K) ≅ (ℤ/q₁)^× と同一視され、群になる。重さ・ヤング図形・jet の微分の階数は、どれも Φ の元ごとに与える。素点を整数の類で動かす操作（相手の素点 −ντ）ができるのは、Φ が群だからである。 | 869（675） | UpperBound 241、LowerBound 223、YoungDiagram 88、JetEstimates 69、NumberTheory 68 | ② ④ A(a) A(b) B C |
-| f = #Φ | `f` | Setting.AdmissibleData:197 | 無限素点の数。誤差の単位 f·a·(log b)^k と、主不等式の右辺に現れる。 | 210（108） | UpperBound 66、LowerBound 49、PoincareMap 25、GoodTwists 21、NumberTheory 15 | ② ④ A(a) A(b) B C |
+| s | `towerExp` | Setting.AdmissibleData:119 | 2^s = m^22 となる指数。体 E = P.E s を選ぶ。体が m とともに大きくなる（無限素点の数 f が増える）。 | 2156（1785） | LowerBound 668、GoodTwists 371、UpperBound 363、ThetaLift 182、NumberTheory 165 | ② ④ A(a) A(b) B C |
+| E = K(ζ_{q₁}) | `E` | Setting.AdmissibleData:187 | 虚二次体 K の上の円分拡大（CM 体）。エルミート空間、ユニタリ群、保型形式、テータ核は、すべて E の上で定義される。使う宣言 約 2,000 のうち、八割は主張に E が現れる。 | 2042（1709） | LowerBound 668、GoodTwists 370、UpperBound 352、ThetaLift 181、AutomorphicForm 143 | ② ④ A(a) A(b) B C |
+| Φ | `Φ` | Setting.AdmissibleData:190 | E の無限素点の集合。Gal(E/K) ≅ (ℤ/q₁)^× と同一視され、群になる。重さ・ヤング図形・jet の微分の階数は、どれも Φ の元ごとに与える。素点を整数の類で動かす操作（相手の素点 −ντ）ができるのは、Φ が群だからである。 | 869（675） | UpperBound 225、LowerBound 223、YoungDiagram 89、NumberTheory 71、JetEstimates 69 | ② ④ A(a) A(b) B C |
+| f = #Φ | `f` | Setting.AdmissibleData:197 | 無限素点の数。誤差の単位 f·a·(log b)^k と、主不等式の右辺に現れる。 | 210（108） | UpperBound 54、LowerBound 49、PoincareMap 25、GoodTwists 21、NumberTheory 20 | ② ④ A(a) A(b) B C |
 | q₁ | `q₁` | Setting.AdmissibleData:193 | ζ の位数。q₁ = q₀·(3·l₀·m^22)。使う宣言は Derivatives（テータ関数の体、指標の存在）と Congruences（円分指標）に集まる。 | 39（11） | GoodTwists 11、ThetaFunction 7、Setting 5、LowerBound 5、JetEstimates 5 | ④ A(a) A(b) B C |
 | rd_E | `rootDisc` | Setting.AdmissibleData:203 | E の根判別式。s_∞ の中の周期 Ω、レベル N の下端 N₋、定理 B の側の質量の計算（Spanning/Unfolding）に現れる。 | 13（7） | PoincareMap 6、NumberTheory 5、UpperBound 2 | A(a) A(b) B C |
-| −ν ↦ 素点 | `placeOfInt` | Setting.AdmissibleData:227 | 整数の類を素点に直す写像。素数の和の「相手の素点」−ντ を作る。使うのは、素数の和の式（Reduction/PrimeSums）、③ の側の勘定（UpperBound/Divisibility）、④（Derivatives/Sharpness）。 | 59（28） | UpperBound 38、NumberTheory 11、JetEstimates 10 | ④ A(a) A(b) C |
+| −ν ↦ 素点 | `placeOfInt` | Setting.AdmissibleData:227 | 整数の類を素点に直す写像。素数の和の「相手の素点」−ντ を作る。使うのは、素数の和の式（Reduction/PrimeSums）、③ の側の勘定（UpperBound/Divisibility）、④（Derivatives/Sharpness）。 | 59（28） | UpperBound 36、NumberTheory 13、JetEstimates 10 | ④ A(a) A(b) C |
 
 ### a-place、b-place と、重さ
 
@@ -51,8 +51,8 @@ E と Φ は、ほとんどすべての対象の型に入っているので、�
 
 | 記号 | Lean の宣言 | 場所 | 役割（注記） | 使う宣言 | フォルダ | 閉包に含む |
 |---|---:|---:|---:|---:|---:|---:|
-| w(τ) | `weight`、`offWeight` | Setting.AdmissibleData:143 | 素点の重さ。b-place で b、それ以外で a/x₁。短い行の長さで、main の中の s_∞(w(τ))、s_fin(w(τ), τ) の引数。素数の和では、相手の素点の重さ w(−ντ) を引くので、相手が b-place かどうかで項の大きさが変わる。 | 145（59） | NumberTheory 37、UpperBound 27、JetEstimates 23、LowerBound 22、YoungDiagram 16 | ④ A(a) A(b) B C |
-| Φ_a | `aPlaces` | Setting.AdmissibleData:251 | 類が 1 mod q₀ の素点。長い行（長さ a）を置く素点で、rem の和の範囲。使う宣言の八割が上界（UpperBound）。② と ④ の閉包には入らない：下界の jet の評価は a-place を知らない。 | 86（37） | UpperBound 60、YoungDiagram 11、NumberTheory 11、PoincareMap 3、OneSidedBound 1 | A(a) A(b) B C |
+| w(τ) | `weight`、`offWeight` | Setting.AdmissibleData:143 | 素点の重さ。b-place で b、それ以外で a/x₁。短い行の長さで、main の中の s_∞(w(τ))、s_fin(w(τ), τ) の引数。素数の和では、相手の素点の重さ w(−ντ) を引くので、相手が b-place かどうかで項の大きさが変わる。 | 145（59） | NumberTheory 39、UpperBound 25、JetEstimates 23、LowerBound 22、YoungDiagram 16 | ④ A(a) A(b) B C |
+| Φ_a | `aPlaces` | Setting.AdmissibleData:251 | 類が 1 mod q₀ の素点。長い行（長さ a）を置く素点で、rem の和の範囲。使う宣言の八割が上界（UpperBound）。② と ④ の閉包には入らない：下界の jet の評価は a-place を知らない。 | 86（37） | UpperBound 57、NumberTheory 13、YoungDiagram 12、PoincareMap 3、OneSidedBound 1 | A(a) A(b) B C |
 | Φ_b | `bPlaces` | Setting.AdmissibleData:133 | 重さが b の素点の集合（データとして選ぶ）。使い手は四か所：(1) rem の式（a-place τ の相手 −ντ が b-place になるのは ν ≡ −1 mod q₀ のときで、ここから算術級数の素数の和 R_{q₀} が出る）、(2) ④（Derivatives/Sharpness：近い組 IsNearPair）、(3) 良いひねりの存在（Congruences/LocalLoss）、(4) 上界の整除性の勘定。 | 44（26） | JetEstimates 12、NumberTheory 12、Setting 8、GoodTwists 8、UpperBound 3 | ④ A(a) A(b) B C |
 | Φ_b の類は −1 | `placeClass_of_mem_bPlaces` | Setting.AdmissibleData:135 | b-place は類が −1 mod q₀。a-place（類 1）の相手 −ντ が b-place になる ν を、ν ≡ −1·(−1)… の合同条件で言えるようにする。使う宣言は 5 個（rem の式、④、良いひねり、上界の勘定）。 | 5（0） | UpperBound 2、GoodTwists 1、JetEstimates 1、NumberTheory 1 | ④ A(b) C |
 | Φ_b は疎 | `sparse` | Setting.AdmissibleData:141 | b-place の間に、小さい素数の冪による関係が二つ同時には無い、という条件。直接使う宣言は二つだけ：④ の「相手が二つとも b-place にはならない」（notMem_bPlaces_of_two_partners）と、良いひねりの存在の側（notMem_bPlaces_of_short_arc）。 | 2（0） | JetEstimates 1、GoodTwists 1 | ④ C |
@@ -68,8 +68,8 @@ E と Φ は、ほとんどすべての対象の型に入っているので、�
 
 | 記号 | Lean の宣言 | 場所 | 役割（注記） | 使う宣言 | フォルダ | 閉包に含む |
 |---|---:|---:|---:|---:|---:|---:|
-| M = p₀·p₁ | `M`、`levelPrime`、`piMBar` | Setting.AdmissibleData:248 | 主レベル。p₀、p₁ は b^10〜b^11 の素数、π_M は K の整数でノルムが M。役割は四つ：(1) 保型形式のレベル（選んだ素点＝π_M を割る素点。有限群 ∏ GL_r(𝔽_w)）、(2) 組と持ち上げの指標の分岐の部分 χ_M、(3) jet の変数の尺度 π̄_M·jetScale、(4) s_∞ の中の log(M/Ω)。使う宣言は Congruences・UpperBound・OneLift・Derivatives に広がる。 | 320（128） | LowerBound 61、GoodTwists 55、NumberTheory 49、UpperBound 47、JetEstimates 46 | ② ④ A(a) A(b) B C |
-| N | `N`、`piN`、`log_N_mem` | Setting.AdmissibleData:161 | 上の鎖のためのレベル（素数）。π_N は E の整数でノルムが N。使う宣言の七割が上界（UpperBound）。役割：上の鎖を Y_m に制限するときの節約 #Φ_a·a·log N が、長い行の超過 m·(s_∞(a) − s_main) を打ち消す。N の大きさ（log N が log N₋ から √(log b) 以内）は、このために選んである。整除性の側では、N での失う分が 2mfb。π_N は ② と ④ の閉包に入らない。 | 304（195） | UpperBound 173、AutomorphicForm 38、PoincareMap 34、NumberTheory 29、GoodTwists 10 | ② A(a) A(b) B C |
+| M = p₀·p₁ | `M`、`levelPrime`、`piMBar` | Setting.AdmissibleData:248 | 主レベル。p₀、p₁ は b^10〜b^11 の素数、π_M は K の整数でノルムが M。役割は四つ：(1) 保型形式のレベル（選んだ素点＝π_M を割る素点。有限群 ∏ GL_r(𝔽_w)）、(2) 組と持ち上げの指標の分岐の部分 χ_M、(3) jet の変数の尺度 π̄_M·jetScale、(4) s_∞ の中の log(M/Ω)。使う宣言は Congruences・UpperBound・OneLift・Derivatives に広がる。 | 320（128） | LowerBound 61、GoodTwists 55、NumberTheory 49、JetEstimates 46、UpperBound 37 | ② ④ A(a) A(b) B C |
+| N | `N`、`piN`、`log_N_mem` | Setting.AdmissibleData:161 | 上の鎖のためのレベル（素数）。π_N は E の整数でノルムが N。使う宣言の七割が上界（UpperBound）。役割：上の鎖を Y_m に制限するときの節約 #Φ_a·a·log N が、長い行の超過 m·(s_∞(a) − s_main) を打ち消す。N の大きさ（log N が log N₋ から √(log b) 以内）は、このために選んである。整除性の側では、N での失う分が 2mfb。π_N は ② と ④ の閉包に入らない。 | 304（195） | UpperBound 139、AutomorphicForm 41、NumberTheory 38、PoincareMap 34、ThetaLift 29 | ② A(a) A(b) B C |
 | p₀、p₁、N ≡ 1 mod q₂² | `levelPrime_modEq_one_q₂_sq`、`N_modEq_one_q₂_sq`、`levelPrime_mem`、`levelPrime_injective` | Setting.AdmissibleData:151 | レベルの素数の合同条件と大きさ。直接使う宣言はそれぞれ 1〜3 個で、Reduction/Data の中で、E で完全分解すること・剰余体の指標があることなどに直してから使う。 | 11（0） | Setting 4、GoodTwists 3、NumberTheory 3、PoincareMap 1 | ② ④ A(a) A(b) B C |
 
 ### パラメータ P：q₀、d、K
@@ -78,11 +78,11 @@ E と Φ は、ほとんどすべての対象の型に入っているので、�
 
 | 記号 | Lean の宣言 | 場所 | 役割（注記） | 使う宣言 | フォルダ | 閉包に含む |
 |---|---:|---:|---:|---:|---:|---:|
-| q₀ | `Parameters.q₀` | Setting.FieldsAndPlaces:69 | 法。18480 の倍数。算術級数の法で、a-place・b-place を分ける類の法。主不等式の後の R_{q₀} の q₀。 | 383（42） | NumberTheory 75、Setting 54、LowerBound 53、UpperBound 43、GoodTwists 42 | ① ② ③ ④ A(a) A(b) B C |
-| d | `Parameters.d` | Setting.FieldsAndPlaces:71 | 素数で、d ≡ q₀/2 − 1 mod q₀。虚二次体 K = ℚ(√−d) を決める。使う宣言は Derivatives（テータ関数と CM）に一番多い。 | 551（185） | NumberTheory 106、ThetaFunction 80、UpperBound 77、JetEstimates 72、LowerBound 59 | ① ② ③ ④ A(a) A(b) B C |
-| K | `Parameters.K` | Setting.FieldsAndPlaces:173 | 虚二次体。テータ関数の CM、χ_K、Λ_K の「分解しない素数」を決める。 | 292（167） | NumberTheory 86、JetEstimates 66、ThetaFunction 57、UpperBound 27、Setting 26 | ① ② ③ ④ A(a) A(b) B C |
+| q₀ | `Parameters.q₀` | Setting.FieldsAndPlaces:69 | 法。18480 の倍数。算術級数の法で、a-place・b-place を分ける類の法。主不等式の後の R_{q₀} の q₀。 | 383（42） | NumberTheory 80、Setting 54、LowerBound 53、GoodTwists 42、ThetaFunction 36 | ① ② ③ ④ A(a) A(b) B C |
+| d | `Parameters.d` | Setting.FieldsAndPlaces:71 | 素数で、d ≡ q₀/2 − 1 mod q₀。虚二次体 K = ℚ(√−d) を決める。使う宣言は Derivatives（テータ関数と CM）に一番多い。 | 551（185） | NumberTheory 114、ThetaFunction 80、JetEstimates 72、UpperBound 66、LowerBound 59 | ① ② ③ ④ A(a) A(b) B C |
+| K | `Parameters.K` | Setting.FieldsAndPlaces:173 | 虚二次体。テータ関数の CM、χ_K、Λ_K の「分解しない素数」を決める。 | 292（167） | NumberTheory 86、JetEstimates 66、ThetaFunction 57、Setting 26、UpperBound 21 | ① ② ③ ④ A(a) A(b) B C |
 | q₂ = (q₀d)^(s+6) | `Parameters.q₂` | Setting.FieldsAndPlaces:176 | レベルの素数の合同条件の法。 | 47（23） | NumberTheory 23、Setting 9、GoodTwists 6、PoincareMap 5、YoungDiagram 3 | ② ④ A(a) A(b) B C |
-| c_P | `Parameters.constantBound` | Setting.AdmissibleData:50 | q₀ と d だけで決まる定数をまとめた上界。log log b ≥ 10^12·c_P の条件で、どの定数も尺度に吸収される。 | 249（13） | LowerBound 48、UpperBound 37、NumberTheory 34、GoodTwists 31、PoincareMap 30 | ① ② ④ A(a) A(b) B C |
+| c_P | `Parameters.constantBound` | Setting.AdmissibleData:50 | q₀ と d だけで決まる定数をまとめた上界。log log b ≥ 10^12·c_P の条件で、どの定数も尺度に吸収される。 | 249（13） | LowerBound 48、NumberTheory 39、GoodTwists 31、PoincareMap 30、UpperBound 29 | ① ② ④ A(a) A(b) B C |
 | Ω | `Parameters.bigOmega` | Setting.FieldsAndPlaces:205 | 周期。exp(γ − Re L′/L(1, χ_K))·2π/rd_E。s_∞ の中と、jet の評価 ① の指数に現れる。 | 29（16） | JetEstimates 14、NumberTheory 5、UpperBound 4、LowerBound 2、ThetaFunction 2 | ① ② A(a) C |
 
 ### 成分は、何を通して主張に入るか

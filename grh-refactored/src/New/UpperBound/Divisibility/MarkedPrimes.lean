@@ -1,5 +1,6 @@
 module
 
+public import New.AutomorphicForm.RamifiedSourceForms.Integrality
 public import New.UpperBound.Divisibility.JetExponent
 public import New.Setting.CyclotomicPlaceOrder
 
@@ -75,10 +76,6 @@ conjugate. -/
 structure IsFullMark extends D.IsMarked Λ where
   /-- For each a-place, `Λ` contains its induced prime or the conjugate of that prime. -/
   mem_or_star_mem : ∀ τ ∈ D.aPlaces, inducedPlace τ ∈ Λ ∨ star (inducedPlace τ) ∈ Λ
-
-/-- The module of integral source forms: the elements of `D.SourceForm` of gauge at most `1`. -/
-abbrev IntegralSourceForm : Submodule embValRing D.SourceForm :=
-  (IntegralFormAt D.SourceForm 1).comap (D.SourceForm.subtype.restrictScalars embValRing)
 
 open scoped Classical in
 /-- The places inducing a prime of `Λ`: the infinite places of `E` whose induced prime above `p`

@@ -1,11 +1,7 @@
 module
 
-public import New.NumberTheory.Fields.ChosenPlaces.PadicGeneratorNorm
-public import New.UpperBound.Divisibility.ChainValuation
-public import New.Setting.CyclotomicPlaceOrder
-public import New.UpperBound.Divisibility.MarkedPrimes
-public import New.UpperBound.Divisibility.JetExponent
-public import New.JetEstimates.Kernels.ThetaLiftGauge
+public import New.AutomorphicForm.RamifiedSourceForms.RamificationProjection
+public import New.ThetaLift.TranslationSupport
 
 /-!
 # Two invariant sums of translates attached to a chain datum

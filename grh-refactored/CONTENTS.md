@@ -109,6 +109,7 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 - `New/YoungDiagram/TargetParameter` (34): Gap bounds for the target parameter
 - `New/YoungDiagram/Weights` (386): Harish-Chandra parameters, weights and lift diagrams of the definite spaces
 - `New/YoungDiagram/SteepNumbering` (108): Steep numbering of the grid parameters
+- `New/YoungDiagram/SourceDiagramBoxes` (13): Box bound for the source diagram
 
 **`RegularParameters`**
 
@@ -145,6 +146,8 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 - `New/AutomorphicForm/RamifiedSourceForms/ScalarFinAtPlace` (12): Local components of central scalars
 - `New/AutomorphicForm/RamifiedSourceForms/RamificationProjection` (393): The ramified subspace of source forms
+- `New/AutomorphicForm/RamifiedSourceForms/Integrality` (18): Integral ramified source forms
+- `New/AutomorphicForm/RamifiedSourceForms/ScalingPrimitives` (62): Cyclic primitives for the scaling action
 
 **`Spaces`**
 
@@ -459,25 +462,29 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 ### UpperBound: Theorem A: the seesaw identity, size and divisibility of the composite lift, elementary divisors of a Hecke operator
 
-- `New/UpperBound/NormalizedPoincare` (54): The normalized Poincaré map
-- `New/UpperBound/TheoremA` (116): Theorem A for the normalized Poincaré map
+- `New/UpperBound/NormalizedPoincare` (41): The normalized Poincaré map
+- `New/UpperBound/TheoremASpanning` (43): Theorem A(a): short integral lifts span the ramified source
+- `New/UpperBound/TheoremAIndex` (71): Theorem A(b): index of the normalized images
 
 **`Divisibility`**
 
+- `New/UpperBound/Divisibility/CollisionParameters` (21): Parameters of collisions and exceptional primes
 - `New/UpperBound/Divisibility/JetExponent` (367): A lower bound for the divisibility bound by the gain
-- `New/UpperBound/Divisibility/MarkedPrimes` (342): Marked primes above `p`, full marks and the scaled Hecke operator
-- `New/UpperBound/Divisibility/ChainValuation` (226): p-adic gauge bounds for chains of theta lifts and restrictions to `Y_m`
-- `New/UpperBound/Divisibility/ChainDatumExpansion` (291): Two invariant sums of translates attached to a chain datum
-- `New/UpperBound/Divisibility/CharactersAtLevel` (128): Characters of the lifts of the chain above the level N
-- `New/UpperBound/Divisibility/CompositeLiftSize` (63): Archimedean bounds for restricted chains and composite lifts
+- `New/UpperBound/Divisibility/MarkedPrimes` (341): Marked primes above `p`, full marks and the scaled Hecke operator
+- `New/UpperBound/Divisibility/ChainValuation` (145): p-adic gauge bounds for chains of theta lifts and restrictions to `Y_m`
+- `New/ThetaLift/TranslationSupport` (63): Admissible translations and their support
+- `New/ThetaLift/ChainDatumExpansion` (287): Two invariant sums of translates attached to a chain datum
+- `New/ThetaLift/RamifiedLiftVanishing` (76): Vanishing of lifts on ramified source forms
+- `New/UpperBound/Divisibility/CharactersAtLevel` (61): Characters of definite lifts of even rank
+- `New/UpperBound/Size/CompositeLiftSize` (175): Archimedean bounds for restricted chains and composite lifts
 - `New/UpperBound/Divisibility/HeckeEdges` (694): Elementary divisor bound for the scaled Hecke operator via edges
 - `New/UpperBound/Divisibility/MarkOperator` (323): Elementary divisors of one scaled Hecke operator on the integral source forms
-- `New/UpperBound/Divisibility/SetupAtLevel` (220): The places `Σ_N` above N and the set-up at p = N
-- `New/UpperBound/Divisibility/ColengthAtLevel` (221): The colength of source forms at p = N
-- `New/UpperBound/Divisibility/ValuationAtLevel` (386): N-adic valuation of the lifts between the X_j at the level prime N
+- `New/UpperBound/Divisibility/SetupAtLevel` (221): The places `Σ_N` above N and the set-up at p = N
+- `New/UpperBound/Divisibility/ColengthAtLevel` (222): The colength of source forms at p = N
+- `New/UpperBound/Divisibility/ValuationAtLevel` (389): N-adic valuation of the lifts between the X_j at the level prime N
 - `New/UpperBound/Divisibility/ValuationAtNonSplitPrimes` (798): Valuations of lifts at non-split primes
 - `New/UpperBound/Divisibility/LocalDivisibility` (308): The divisibility of the composite lift at each prime
-- `New/UpperBound/Divisibility/RamifiedSources` (161): The ramified source and the local divisibility loss
+- `New/UpperBound/Divisibility/RamifiedSources` (102): The ramified source and the local divisibility loss
 
 **`ElementaryDivisors`**
 
@@ -502,19 +509,18 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 - `New/UpperBound/Seesaw/NeighbourLattice` (758): The neighbour lattice of a pair of edges
 - `New/UpperBound/Seesaw/NeighbourVacuum` (249): The vacuum of the neighbour lattice
 - `New/UpperBound/Seesaw/AdmissibleEvaluation` (528): Finite evaluation of edge pairs takes translates of the vacuum to admissible combinations
-- `New/UpperBound/Seesaw/GoodDatum` (483): Evaluated data as admissible combinations of glued translates of the vacuum
+- `New/UpperBound/Seesaw/GoodDatum` (482): Evaluated data as admissible combinations of glued translates of the vacuum
 - `New/UpperBound/Seesaw/StandardLines` (424): The standard lattice of a graded space, line by line
 - `New/UpperBound/Seesaw/Sandwich` (166): Bounds for the lattices of points on graded spaces
 - `New/UpperBound/Seesaw/UnfoldingStages` (1047): Unfolding the chain of lifts: double lifts and the functions of the unfolding
 - `New/UpperBound/Seesaw/WeightedLevelClasses` (244): The outer variables: finitely many classes, with weights
-- `New/UpperBound/Seesaw/SeesawIdentity` (498): The seesaw identity and the top of the chain
+- `New/UpperBound/Seesaw/SeesawIdentity` (496): The seesaw identity and the top of the chain
 
 **`Size`**
 
-- `New/UpperBound/Size/ShortColumns` (160): Short spanning forms and upper-bound exponents
-- `New/UpperBound/Size/PrimeLossBounds` (104): Prime gains and loss bounds
+- `New/AutomorphicForm/RamifiedShortSpanning` (80): Short spanning forms
+- `New/NumberTheory/Size/PrimeLossBounds` (168): Prime gains and loss bounds
 - `New/UpperBound/Size/ChainSize` (196): Archimedean size of the chain on the upper column
-- `New/UpperBound/Size/PrimeSumChainBounds` (87): Chain size bounds from weighted prime sums
 
 ### Spanning: Theorem B: few translates of the image of the Poincaré map span almost all of the target
 

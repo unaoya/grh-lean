@@ -8,7 +8,7 @@ public import New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm
 public import New.NumberTheory.Fields.FieldSizes.JetSizeBound
 public import New.NumberTheory.Size.PrimeSumBounds
 public import New.AutomorphicForm.ClassCounts.ClassNumberBounds
-public import New.UpperBound.Size.PrimeLossBounds
+public import New.NumberTheory.Size.PrimeLossBounds
 public import New.AutomorphicForm.ClassCounts.ClassCount
 
 /-!

@@ -18,7 +18,7 @@
 | 枝の頂点 | 役割 | 頂点 | 中の辺 | New へ（辺／相手） | Lib へ（辺／相手） | 深さ | 主な概念 | 主な Lib のフォルダ（辺） |
 |---|---|---:|---:|---:|---:|---:|---|---|
 | `New.Data.integral_forms_long` | C：整な形式は長い | 4403 | 25440 | 25300／601 | 68155／3361 | 66 |  | Adelic 17125、General 15470、PadicHodge 11269、ClassField 10225 |
-| `New.Data.indexLe_normalizedPoincare` | A：短い形式（指数） | 1005 | 4815 | 5131／424 | 4510／505 | 62 |  | General 1729、Adelic 1514、Weil 539、GLn 469 |
+| `New.Data.indexLe_normalizedPoincare` | A：短い形式（指数） | 1064 | 5503 | 5139／388 | 4764／511 | 62 |  | General 1889、Adelic 1592、Weil 544、GLn 474 |
 | `New.Data.seesaw_identity` | シーソー恒等式 | 493 | 1997 | 3663／211 | 7916／732 | 55 |  | Adelic 2970、Weil 2863、General 1955、GLn 55 |
 | `New.Data.exists_le_finrank_iSup_map_goodPoincare` |  | 446 | 1176 | 3317／466 | 7176／477 | 54 |  | General 4235、Adelic 2062、DiscreteSeries 429、SiegelWeil 389 |
 | `New.Filling.enorm_amplitudeSum_mul_le` |  | 368 | 1142 | 1533／238 | 5065／310 | 40 |  | General 3877、DiscreteSeries 1020、Adelic 168 |
@@ -61,7 +61,7 @@
 
 **`New.Data.integral_forms_long`**（New.LowerBound.Twist.LongForms）：**Theorem C: integral forms are long.** Let `y_1, …, y_n` be independent target forms with `n ≥ (1 - 4 / b²) d`. Suppose that `y` has index at most `δ`: there are `δ_l ≥ 0` with `∑ δ_l log l ≤ δ` such that for each `ι` an `ι`-integral matrix, with determinant of valuation at most `δ_l`, takes `y` to forms integral at `ι`. Suppose that `y` has covolume at most `c`: the Gram determinant of every conjugate of the untwisted lift `D.Θ 1 y` is at most `exp c` in absolute value. Then `c + 2 δ ≥ d (D.mainAmount - 3 f a log⁴ b)`.
 
-**`New.Data.indexLe_normalizedPoincare`**（New.UpperBound.TheoremA）：**Theorem A (b).** A finite family `y` of target forms `s 𝔭 φ = D.normalizedPoincare s φ`, with `s` in a set `t` of translates and `φ` in the source `src = D.RamifiedSourceForm` integral at every `ι`, has logarithmic index at most `δ = #t · dim src · 2 f a log³ b` in the target lattice.
+**`New.Data.indexLe_normalizedPoincare`**（New.UpperBound.TheoremAIndex）：**Theorem A (b).** A finite family `y` of target forms `s 𝔭 φ = D.normalizedPoincare s φ`, with `s` in a set `t` of translates and `φ` in the source `src = D.RamifiedSourceForm` integral at every `ι`, has logarithmic index at most `δ = #t · dim src · 2 f a log³ b` in the target lattice.
 
 **`New.Data.seesaw_identity`**（New.UpperBound.Seesaw.SeesawIdentity）：**Seesaw identity**. Let `D` be admissible data, with field `E = D.E`, number of lifts `m = D.m`, and hermitian spaces `X_j` (upper chain) and `Y_j` over `E`. Let `t` be a linear form on the values of forms on `X_0` and `g` an archimedean point of `U(Y_0)`. Then there is a number `c ≠ 0` such that every twist `ϑ` has a chain datum `Ψ` with `lowerChain ϑ (𝒫 φ) = c • compositeLift ϑ Ψ φ` for all ramified source forms `φ` on `X_0`, where `𝒫 = D.poincareAt g t` is the Poincaré map from forms on `X_0` to forms on `Y_0`. The datum `Ψ` is a finitely supported function on `D.Translations`, the tuples of finite adelic matrices, one for each lift of the upper chain; its glued tensor is the sum of `Ψ x` times the vacuum data translated by `x`, and `compositeLift ϑ Ψ` is the upper chain from `X_0` to `X_m` with this tensor as data, restricted to `Y_m`. That `Ψ` is a chain datum (`IsChainDatum`) means that its support is admissible and supported at the level, its values are integral away from the modulus of `ϑ` and bounded if this is empty, and its glued tensor is invariant under the levels of the `X_j`.
 
@@ -91,7 +91,7 @@
 
 **`New.Data.isNearIsometry_e₀_comp_scaledPoincare`**（New.PoincareMap.NearIsometry.SecondMomentNearIsometry）：**Good forms.** The composite `e₀ P` of the scaled Poincaré map `P = D.scaledPoincare` with the projector `e₀ = D.e₀` onto the good forms on `Y₀` is almost an isometry in mean square (`IsNearIsometry`): `‖e₀ P pr_U‖² ≥ dim U - 5 b⁻⁴ D_X` for every subspace `U` of the source. Here `‖·‖` is the Hilbert–Schmidt norm, `pr_U` the orthogonal projection onto `U`, `b = D.b`, and `D_X` is the dimension of the source.
 
-**`New.Data.span_short_integralRamified_eq_top`**（New.UpperBound.TheoremA）：**Theorem A (a).** The source is spanned by the forms `φ` that are integral at every prime `l` and `l`-adic place of `ℂ` and satisfy `‖Θ₁ s 𝔭 φ‖_σ² ≤ exp (main - m rem + f a log⁴ b)` for all `s` in the finite group `D.chosenGL` and all automorphisms `σ` of `ℂ`. Here `s 𝔭 = D.normalizedPoincare s` maps the source to the target, `Θ₁ = D.Θ 1` is the chain of `m = D.m` lifts for the trivial twist, and `‖·‖_σ²` is the squared norm of the conjugate form. In the bound: * `main = D.mainAmount` is `m k ∑_τ (s_∞(κ(τ)) - s_fin(κ(τ), τ))`, summed over all infinite places `τ`, where `k = D.k` is the rank of the source, `κ` the weight, `s_∞ = D.jetSize` the size of a derivative of given order and `s_fin = D.primeSum` the prime sum for its divisibility; * `rem = D.totalRemainder` is `∑ (s_fin(a, τ) - s_main)`, summed over the `a`-places `τ`, with the main part `s_main = D.mainPrimeSum`; * `f = D.f` is the number of infinite places, `a = D.a` is the long order `x b`, and `log b = D.logB` is the logarithm of the weight `b`.
+**`New.Data.span_short_integralRamified_eq_top`**（New.UpperBound.TheoremASpanning）：**Theorem A (a).** The source is spanned by the forms `φ` that are integral at every prime `l` and `l`-adic place of `ℂ` and satisfy `‖Θ₁ s 𝔭 φ‖_σ² ≤ exp (main - m rem + f a log⁴ b)` for all `s` in the finite group `D.chosenGL` and all automorphisms `σ` of `ℂ`. Here `s 𝔭 = D.normalizedPoincare s` maps the source to the target, `Θ₁ = D.Θ 1` is the chain of `m = D.m` lifts for the trivial twist, and `‖·‖_σ²` is the squared norm of the conjugate form. In the bound: * `main = D.mainAmount` is `m k ∑_τ (s_∞(κ(τ)) - s_fin(κ(τ), τ))`, summed over all infinite places `τ`, where `k = D.k` is the rank of the source, `κ` the weight, `s_∞ = D.jetSize` the size of a derivative of given order and `s_fin = D.primeSum` the prime sum for its divisibility; * `rem = D.totalRemainder` is `∑ (s_fin(a, τ) - s_main)`, summed over the `a`-places `τ`, with the main part `s_main = D.mainPrimeSum`; * `f = D.f` is the number of infinite places, `a = D.a` is the long order `x b`, and `log b = D.logB` is the logarithm of the weight `b`.
 
 **`New.Filling.lintegral_classCutoff_eq_unipotentCovolume`**（New.PoincareMap.Terms.Cutoffs.CutoffIntegral）：Let `E` contain a primitive 5040th root of unity and let `S` be admissible. For every class `c` and archimedean point `y`, the integral of the cutoff `u ↦ S.classCutoff c (u y)` over the real unipotent group 𝖴_∞, for the product of the Haar measures `New.Shape.besselHaar`, is the number `S.unipotentCovolume`, which depends neither on `c` nor on `y`. A case of the covolume computation for Heisenberg radicals, with a fixed product Haar measure in place of Tate's self-dual measures.
 
@@ -119,7 +119,7 @@
 
 **`New.Filling.isBoxPartitionOfUnity_reducedIndicator`**（New.PoincareMap.Terms.Cutoffs.Packing）：The indicator of the reduced points for the chosen set of representatives is a partition of unity in boxes (`IsBoxPartitionOfUnity`) for every class `c`.
 
-**`New.Data.IsChainDatum.expandedChainDatum_spec`**（New.UpperBound.Divisibility.ChainDatumExpansion）：Every chain datum `Ψ` has a weak chain datum `Ψ'`, obtained by expanding the gluing, such that on every source form `φ` (a form on `X_0` of level `D.levelX 0`) the two composite lifts agree: `compositeLift ϑ Ψ φ`, which lifts `φ` through the double lifts with the glued tensor of `Ψ` as data and restricts the result from `X_m` to its subspace `Y_m`, equals `restrictedChain ϑ Ψ' φ`, the combination `Ψ'` of chains of `m` single lifts, restricted in the same way.
+**`New.Data.IsChainDatum.expandedChainDatum_spec`**（New.ThetaLift.ChainDatumExpansion）：Every chain datum `Ψ` has a weak chain datum `Ψ'`, obtained by expanding the gluing, such that on every source form `φ` (a form on `X_0` of level `D.levelX 0`) the two composite lifts agree: `compositeLift ϑ Ψ φ`, which lifts `φ` through the double lifts with the glued tensor of `Ψ` as data and restricts the result from `X_m` to its subspace `Y_m`, equals `restrictedChain ϑ Ψ' φ`, the combination `Ψ'` of chains of `m` single lifts, restricted in the same way.
 
 **`New.Floors.Gauge.lintegral_mul_invDepthWeight_le`**（New.PoincareMap.LocalDensities.Places.FrameDepth）：Let the head p of length j ≤ ϱ be adapted, x a position and j ≤ b. Let Φ be measurable, left invariant under `partialUnitriangularGroup b` and zero off the points near at b. Integrate Φ(g) times the inverse weight at `weylElem j p * g` against the convolution of the Heisenberg measures of the floors below j with a measure ρ. The result is at most the product over a < j of the `F.floorModulus a (p a)⁻¹`, times `Γ.floorsConst`, times the integral of Φ against ρ.
 
@@ -143,30 +143,29 @@
 
 ## 3. 共有の部分
 
-どの枝にも支配されない New の宣言 2768（小さい枝を含む）。二つ以上の枝から使われる。どの枝の組から届くかで分ける。
+どの枝にも支配されない New の宣言 2709（小さい枝を含む）。二つ以上の枝から使われる。どの枝の組から届くかで分ける。
 
 | 届く枝の組 | 宣言 | 主な概念 | 主な Lib のフォルダ |
 |---|---:|---|---|
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・A：短い形式（張る） | 107 |  | Adelic 197、Weil 182、General 119 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・A：短い形式（張る）・ | 99 |  | Adelic 87、General 74、ClassField 42 |
 | C：整な形式は長い・・ | 94 |  | General 973、Adelic 304、DiscreteSeries 121 |
-| A：短い形式（指数）・A：短い形式（張る） | 86 |  | General 184、Adelic 122、Weil 18 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・・・・・・A：短い形式（張る）・・・ | 78 |  | General 22 |
 | C：整な形式は長い・・・・・・・ | 73 |  | General 395、Adelic 134 |
+| C：整な形式は長い・A：短い形式（指数） | 63 |  | Adelic 209、General 173、Weil 86 |
 | C：整な形式は長い・・・・・・・・・ | 63 |  | General 547、Adelic 39、DiscreteSeries 3 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・・・・・A：短い形式（張る）・ | 62 |  | General 94、Adelic 36 |
 | C：整な形式は長い・・・・・ | 62 |  | General 860、DiscreteSeries 134、Adelic 121 |
-| C：整な形式は長い・A：短い形式（指数） | 61 |  | Adelic 209、General 173、Weil 86 |
 | C：整な形式は長い・・・・ | 53 |  | General 649、Adelic 52、DiscreteSeries 35 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・・・・・・A：短い形式（張る）・ | 51 |  | General 12、Adelic 8、DiscreteSeries 6 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・・・・・・A：短い形式（張る）・・ | 49 |  | General 5 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・A：短い形式（張る）・・・・・ | 48 |  | Weil 267、General 187、CM 102 |
 | C：整な形式は長い・A：短い形式（指数）・・・・・・・A：短い形式（張る）・・・・ | 47 |  | General 622、DiscreteSeries 47、Base 1 |
-| C：整な形式は長い・A：短い形式（指数）・A：短い形式（張る） | 46 |  | Adelic 276、General 90、Weil 49 |
 | C：整な形式は長い・A：短い形式（指数）・ | 46 |  | General 183、CM 93、ClassField 3 |
 | C：整な形式は長い・A：短い形式（指数）・・・・・・・A：短い形式（張る）・・ | 46 |  | General 756、DiscreteSeries 198、Base 2 |
 | C：整な形式は長い・A：短い形式（指数）・・・・A：短い形式（張る） | 45 |  | General 522、Adelic 299、Weil 98 |
 | C：整な形式は長い・・・・・ | 44 |  | General 383、Adelic 31、DiscreteSeries 17 |
+| C：整な形式は長い・A：短い形式（指数）・A：短い形式（張る） | 44 |  | Adelic 276、General 90、Weil 49 |
 | C：整な形式は長い・A：短い形式（指数）・・・・・・・A：短い形式（張る）・・・ | 44 |  | General 677、DiscreteSeries 114、Adelic 3 |
 | C：整な形式は長い・・・ | 44 |  | General 691、Adelic 204、SiegelWeil 146 |
 | C：整な形式は長い・A：短い形式（指数）・・・・・・・A：短い形式（張る）・ | 43 |  | General 77、DiscreteSeries 5 |
@@ -184,6 +183,7 @@
 | C：整な形式は長い・A：短い形式（指数）・・・・・A：短い形式（張る） | 29 |  | General 273、Adelic 116、DiscreteSeries 56 |
 | C：整な形式は長い・・・・・・・・ | 28 |  | General 272、Adelic 28、DiscreteSeries 1 |
 | C：整な形式は長い・・・・・・・・ | 27 |  | General 312、Adelic 5 |
+| A：短い形式（指数）・A：短い形式（張る） | 27 |  | Adelic 44、General 24、Weil 13 |
 | C：整な形式は長い・A：短い形式（指数）・シーソー恒等式・・・・・A：短い形式（張る）・・・・・・ | 25 |  | General 65、Adelic 25、ClassField 16 |
 | A：短い形式（指数）・シーソー恒等式・・A：短い形式（張る） | 24 |  | Adelic 114、General 49、Weil 9 |
 | C：整な形式は長い・・・ | 24 |  | General 379、Adelic 158、SiegelWeil 54 |
@@ -336,7 +336,7 @@
 | 枝 | 共有の部分への辺 | 他の枝の頂点への辺 |
 |---|---:|---:|
 | C：整な形式は長い | 25290 | 10 |
-| A：短い形式（指数） | 5127 | 4 |
+| A：短い形式（指数） | 5135 | 4 |
 | シーソー恒等式 | 3663 | 0 |
 |  | 3307 | 10 |
 |  | 1531 | 2 |
@@ -461,11 +461,11 @@
 
 頂点の直下のうち、支配する宣言が 10 未満のもの：210 個（計 248 宣言）。
 
-### A：短い形式（指数）：`New.Data.indexLe_normalizedPoincare`（1005）
+### A：短い形式（指数）：`New.Data.indexLe_normalizedPoincare`（1064）
 
 | 段 | 宣言 | 支配 | モジュール | 主張（docstring の先頭） |
 |---:|---|---:|---|---|
-| 1 | `New.Data.indexLe_of_mem_image_normalizedPoincare` | 1000 | UpperBound.TheoremA | Fix `s` in the finite group `D.chosenGL`. A finite family `y` of target forms `s 𝔭 φ = D.normalizedPoincare s φ`, with each `φ` a ramified source form integral at every `ι`, has logarithmic index at most `δ = dim src · 2… |
+| 1 | `New.Data.indexLe_of_mem_image_normalizedPoincare` | 1059 | UpperBound.TheoremAIndex | Fix `s` in the finite group `D.chosenGL`. A finite family `y` of target forms `s 𝔭 φ = D.normalizedPoincare s φ`, with each `φ` a ramified source form integral at every `ι`, has logarithmic index at most `δ = dim src · 2… |
 | 2 | `New.Data.localRamifiedSourceModule_spec` | 980 | UpperBound.Divisibility.RamifiedSources | Fix a prime `l` and an `l`-adic place of `ℂ`, with valuation ring `𝒪 = embValRing`. Let `gain_l = D.gain l` be the divisibility asked of the chain of lifts at `l`, and `err_l = D.divisibilityError l` the error allowed in… |
 
 頂点の直下のうち、支配する宣言が 10 未満のもの：1 個（計 4 宣言）。

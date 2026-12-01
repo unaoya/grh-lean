@@ -11,13 +11,15 @@
 
 | フォルダ | 主張・型に出る | 中身だけ |
 |---|---:|---:|
-| `UpperBound.Divisibility` | 10 | 10 |
+| `UpperBound.Divisibility` | 8 | 8 |
 | `ThetaLift.LiftChains` | 14 | 0 |
 | `JetEstimates.Kernels` | 8 | 0 |
 | `UpperBound.Seesaw` | 2 | 3 |
+| `ThetaLift.RamifiedLiftVanishing` | 2 | 1 |
 | `ThetaLift.ColumnLiftData` | 1 | 1 |
 | `LowerBound.AuxiliaryForms` | 1 | 1 |
 | `JetEstimates.AlgebraicPartIntegrality` | 0 | 1 |
+| `ThetaLift.ChainDatumExpansion` | 0 | 1 |
 | `ThetaLift.HeckeValues` | 1 | 0 |
 
 中心を使う New の定義（12。New の中で持ち上げを作る所）：
@@ -35,13 +37,13 @@
 | `kernelProduct` | ThetaLift.LiftChains:181 | The product of the first `m` kernels, applied to the value of `φ` at `g 0`. |
 | `tensorChainEvaluation` | ThetaLift.LiftChains:149 | Fix `φ` and `g`. |
 | `twoKernelAction` | ThetaLift.LiftChains:142 | For a_j in `Gf E (n j)`, the operator ω(a_{2i}, a_{2i+1}) ⊗ ω(a_{2i+1}, a_{2i+2}) on the space S_{2i} ⊗ S_{2i+1}. |
-| `liftAtN` | UpperBound.Divisibility.ValuationAtLevel:314 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
+| `liftAtN` | UpperBound.Divisibility.ValuationAtLevel:317 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
 
 ### 2. 中心に依存する New の宣言（推移的）：240（New 全体 11429 の 2%）
 
 | フォルダ（New） | 中心に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
-| `UpperBound.Divisibility` | 50 | 339 | 15% |
+| `UpperBound.Divisibility` | 39 | 298 | 13% |
 | `ThetaLift.HeckeValues` | 25 | 93 | 27% |
 | `LowerBound.AuxiliaryForms` | 23 | 354 | 6% |
 | `ThetaLift.ColumnLiftData` | 15 | 67 | 22% |
@@ -56,13 +58,16 @@
 | `GoodTwists.Selmer` | 7 | 539 | 1% |
 | `UpperBound.NormalizedPoincare` | 7 | 7 | 100% |
 | `Main` | 5 | 5 | 100% |
-| `UpperBound.TheoremA` | 4 | 4 | 100% |
+| `ThetaLift.ChainDatumExpansion` | 5 | 25 | 20% |
+| `UpperBound.Size` | 5 | 21 | 24% |
 | `GoodTwists.FitTwistsExist` | 4 | 20 | 20% |
+| `ThetaLift.RamifiedLiftVanishing` | 4 | 5 | 80% |
 | `OneSidedBound` | 4 | 9 | 44% |
+| `UpperBound.TheoremAIndex` | 3 | 3 | 100% |
 | `LowerBound.Twist` | 3 | 12 | 25% |
-| `UpperBound.Size` | 3 | 49 | 6% |
 | `MainInequality` | 1 | 1 | 100% |
 | `LowerBound.ComparisonHeights` | 1 | 39 | 3% |
+| `UpperBound.TheoremASpanning` | 1 | 1 | 100% |
 | `LowerBound.TwistRatios` | 1 | 1 | 100% |
 | `GoodTwists.GaloisRepresentations` | 1 | 199 | 1% |
 
@@ -103,7 +108,7 @@
 
 Let `(κ, e)` go up from rank `n > 0` to rank `n' > 0` along `eb`, let `a o n` and `a o n'` be characters at the ranks `n` and `n'` of weights `ea` and `eb` (with residue-field characters `ψ o`, `ψ' o` at the finite places), let `c ≠ 0` and 
 
-これに依存する New の宣言：31。フォルダ：`UpperBound.Seesaw`（10）、`UpperBound.NormalizedPoincare`（7）、`Main`（5）、`UpperBound.TheoremA`（4）、`OneSidedBound`（4）、`MainInequality`（1）
+これに依存する New の宣言：31。フォルダ：`UpperBound.Seesaw`（10）、`UpperBound.NormalizedPoincare`（7）、`Main`（5）、`OneSidedBound`（4）、`UpperBound.TheoremAIndex`（3）、`UpperBound.TheoremASpanning`（1）、`MainInequality`（1）
 
 直接使う New の宣言：`exists_unfoldStage_eq_algFormCoeff_of_sourceFn`（UpperBound.Seesaw.UnfoldingStages:982）、`_private.New.UpperBound.Seesaw.UnfoldingStages.0.New.Data.unfoldStage_eq_zero_of_liftInPairs_eq_zero`（UpperBound.Seesaw.UnfoldingStages:1032）
 

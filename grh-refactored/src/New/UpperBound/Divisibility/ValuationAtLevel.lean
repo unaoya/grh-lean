@@ -1,6 +1,9 @@
 module
 
-public import New.UpperBound.Divisibility.ChainDatumExpansion
+public import New.NumberTheory.Fields.ChosenPlaces.PadicGeneratorNorm
+public import New.UpperBound.Divisibility.ChainValuation
+public import New.ThetaLift.RamifiedLiftVanishing
+public import New.ThetaLift.ChainDatumExpansion
 public import New.UpperBound.Divisibility.SetupAtLevel
 public import New.UpperBound.Divisibility.CharactersAtLevel
 

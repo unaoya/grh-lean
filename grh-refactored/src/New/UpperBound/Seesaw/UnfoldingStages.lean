@@ -2,7 +2,7 @@ module
 
 public import Lib.Weil.CompactLift.DefiniteThetaLift
 public import Lib.Weil.Periods.Unfolding
-public import New.UpperBound.Divisibility.CharactersAtLevel
+public import New.ThetaLift.RamifiedLiftVanishing
 public import New.ThetaLift.RowChain
 public import New.UpperBound.Seesaw.Frequency
 public import New.UpperBound.Seesaw.GluedLevel

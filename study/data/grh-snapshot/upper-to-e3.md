@@ -51,18 +51,19 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `UpperBound.TheoremA` | 1 | 2580 | indexLe_normalizedPoincare |
+| `UpperBound.TheoremAIndex` | 1 | 2580 | indexLe_normalizedPoincare |
 | `UpperBound.NormalizedPoincare` | 1 | 2518 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `UpperBound.Divisibility` | 67 | 1826 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `UpperBound.Divisibility` | 67 | 1791 | indexLe_normalizedPoincare |
 | `ThetaLift.TargetLattice` | 1 | 604 | indexLe_normalizedPoincare |
+| `ThetaLift.ChainDatumExpansion` | 2 | 580 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `ThetaLift.ColumnLiftData` | 11 | 475 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `AutomorphicForm.Forms` | 2 | 306 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `NumberTheory.Fields` | 12 | 293 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `AutomorphicForm.Spaces` | 1 | 289 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `AutomorphicForm.RamifiedSourceForms` | 1 | 282 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `AutomorphicForm.RamifiedSourceForms` | 3 | 288 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `NumberTheory.Size` | 8 | 191 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `JetEstimates.Kernels` | 6 | 176 | indexLe_normalizedPoincare |
 | `ThetaFunction.Vacuum` | 2 | 158 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `UpperBound.Size` | 12 | 130 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `YoungDiagram.LiftIndicesAndLabels` | 10 | 125 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `YoungDiagram.Parameters` | 1 | 113 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `Setting.Magnitudes` | 13 | 105 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
@@ -89,11 +90,11 @@ flowchart TD
 | `IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark` | UpperBound.Divisibility.LocalDivisibility:250 | thm | 40 | norm_schurJet_jetSeries_le_of_charges | **Valuation.** Let `Ψ` be a weak chain datum for the twist `ϑ` (`New.Data.IsWeakChainDatum`) and let `p` be prime to the norm of the level of `ϑ`. |
 | `IsChainDatum.gaugeLe_compositeLift_of_isFullMark` | UpperBound.Divisibility.LocalDivisibility:378 | thm | 25 | norm_jet_minorProd_jetSeries_le、norm_schurJet_jetSeries_le_of_charges | Let `Ψ` be a chain datum for the twist `ϑ`, with `p` prime to the norm of the level of `ϑ`. |
 | `localSourceModule_spec` | UpperBound.Divisibility.LocalDivisibility:430 | thm | 79 | norm_jet_minorProd_jetSeries_le、norm_schurJet_jetSeries_le_of_charges | The divisibility at one prime. |
-| `localRamifiedSourceModule_spec` | UpperBound.Divisibility.RamifiedSources:104 | thm | 32 | norm_jet_minorProd_jetSeries_le、norm_schurJet_jetSeries_le_of_charges | Fix a prime `l` and an `l`-adic place of `ℂ`, with valuation ring `𝒪 = embValRing`. |
+| `localRamifiedSourceModule_spec` | UpperBound.Divisibility.RamifiedSources:80 | thm | 32 | norm_jet_minorProd_jetSeries_le、norm_schurJet_jetSeries_le_of_charges | Fix a prime `l` and an `l`-adic place of `ℂ`, with valuation ring `𝒪 = embValRing`. |
 | `mem_raises_neg_divisibilityBound` | UpperBound.Divisibility.ValuationAtNonSplitPrimes:71 | thm | 13 | norm_jet_minorProd_jetSeries_le | At a non-split prime `p` (`χ_K(p) ≠ 1`), a standard datum `φ` of level one for the kernel `D.liftKernel ϑ j` of the lift from `X_j` to `X_{j+1}` multiplies `p`-adic gauges by at most `p ^ (-D.divisibilityBound p j ∅)`. |
 | `IsMarked.ω_ofSplitPlaces_mem_raises` | UpperBound.Divisibility.ValuationAtNonSplitPrimes:317 | thm | 68 | norm_schurJet_jetSeries_le_of_charges | **One lift, evaluated at a neighbor.** Let `Λ` be a marked set of primes of the CM field `E = D.E` above `p`, and let `ϑ` be a twist. |
 | `IsWeakChainDatum.datumTransfer_spec` | UpperBound.Divisibility.ValuationAtNonSplitPrimes:977 | thm | 117 | norm_schurJet_jetSeries_le_of_charges | Let `ϑ` be a twist and `Ψ` a weak chain datum for `ϑ`: the coefficients, on tuples `x = (x_j)` of finite adelic matrices, of a jointly invariant sum of the tensors `⊗_j D.translateDatum x j`. |
 | `IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow` | UpperBound.Divisibility.ValuationAtNonSplitPrimes:1095 | thm | 56 | norm_schurJet_jetSeries_le_of_charges | Let `ϑ` be a twist and `Ψ` a weak chain datum for `ϑ`: the coefficients, on tuples `x = (x_j)` of finite adelic matrices, of a jointly invariant sum of the tensors `⊗_j D.translateDatum x j`. |
-| `indexLe_of_mem_image_normalizedPoincare` | UpperBound.TheoremA:128 | thm | 32 | norm_jet_minorProd_jetSeries_le、norm_schurJet_jetSeries_le_of_charges | Fix `s` in the finite group `D.chosenGL`. |
-| `indexLe_normalizedPoincare` | UpperBound.TheoremA:161 | thm | 10 | norm_jet_minorProd_jetSeries_le、norm_schurJet_jetSeries_le_of_charges | **Theorem A (b).** A finite family `y` of target forms `s 𝔭 φ = D.normalizedPoincare s φ`, with `s` in a set `t` of translates and `φ` in the source `src = D.RamifiedSourceForm` integral at every `ι`, has logarithmic index at most `δ = #t · |
+| `indexLe_of_mem_image_normalizedPoincare` | UpperBound.TheoremAIndex:65 | thm | 32 | norm_jet_minorProd_jetSeries_le、norm_schurJet_jetSeries_le_of_charges | Fix `s` in the finite group `D.chosenGL`. |
+| `indexLe_normalizedPoincare` | UpperBound.TheoremAIndex:98 | thm | 10 | norm_jet_minorProd_jetSeries_le、norm_schurJet_jetSeries_le_of_charges | **Theorem A (b).** A finite family `y` of target forms `s 𝔭 φ = D.normalizedPoincare s φ`, with `s` in a set `t` of translates and `φ` in the source `src = D.RamifiedSourceForm` integral at every `ι`, has logarithmic index at most `δ = #t · |
 

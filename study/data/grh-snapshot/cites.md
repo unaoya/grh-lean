@@ -32,7 +32,7 @@
 | `New.Data.t_odd` | New.Setting.Magnitudes | 28 | 0 | 28 | 28 | 812 | 812 |
 | `New.Parameters.isPrimitiveRoot_zeta` | New.Setting.FieldsAndPlaces | 28 | 0 | 28 | 24 | 2020 | 2020 |
 | `New.Data.card_X` | New.YoungDiagram.LiftRanks | 27 | 0 | 27 | 27 | 244 | 244 |
-| `New.Data.m_even` | New.Setting.Magnitudes | 25 | 0 | 25 | 23 | 1303 | 1303 |
+| `New.Data.m_even` | New.Setting.Magnitudes | 25 | 0 | 25 | 23 | 1302 | 1302 |
 
 ### Lib の定理（instance を除く）：直接使う宣言の数の上位 25
 
@@ -51,8 +51,8 @@
 | `New.Exchange.SplitTameChar.readsAt` | Lib.ClassField.HeckeCharacter.SplitTameCharacters | 71 | 34 | 37 | 71 | 218 | 169 |
 | `New.mem_levelSpace` | Lib.Adelic.Hecke.Basic | 71 | 0 | 71 | 69 | 1010 | 600 |
 | `New.pairChar_apply` | Lib.Weil.DualPair.WeilAction | 66 | 0 | 66 | 59 | 1088 | 814 |
-| `New.FinPlace.isPlaceOver_placeOver` | Lib.ClassField.Places.ValuationSubrings | 65 | 9 | 56 | 65 | 2038 | 1674 |
-| `New.v_uniformizer` | Lib.Adelic.FiniteAdeles.Basic | 64 | 0 | 64 | 64 | 4639 | 2597 |
+| `New.FinPlace.isPlaceOver_placeOver` | Lib.ClassField.Places.ValuationSubrings | 65 | 9 | 56 | 65 | 2037 | 1673 |
+| `New.v_uniformizer` | Lib.Adelic.FiniteAdeles.Basic | 64 | 0 | 64 | 64 | 4638 | 2596 |
 | `New.G.adeleMatrix_one` | Lib.Adelic.Unitary.Defs | 64 | 0 | 64 | 64 | 1563 | 999 |
 | `New.IsIntMatrix.mul` | Lib.General.LinearAlgebra.IntegralLattices | 62 | 0 | 62 | 59 | 1132 | 943 |
 | `New.Space.Splitting.coord_mul_frame` | Lib.Weil.MixedModel.IsotropicSplitting | 61 | 0 | 61 | 47 | 1468 | 958 |
@@ -61,7 +61,7 @@
 | `New.FinPlace.q_bounds` | Lib.General.NumberTheory.FinitePlaces | 56 | 0 | 56 | 56 | 9943 | 5085 |
 | `New.Floors.IsHermitianUnit.conjTranspose_eq` | Lib.General.LinearAlgebra.IntegralLattices | 54 | 17 | 37 | 54 | 1290 | 1209 |
 | `New.mem_U` | Lib.General.Groups.CongruenceSubgroups | 53 | 0 | 53 | 46 | 7159 | 4250 |
-| `New.smul_algebraMap_eq_algebraMap_smul` | Lib.General.Algebra.AdicCompletion | 53 | 0 | 53 | 52 | 2889 | 1984 |
+| `New.smul_algebraMap_eq_algebraMap_smul` | Lib.General.Algebra.AdicCompletion | 53 | 0 | 53 | 52 | 2888 | 1983 |
 | `New.mem_star_place` | Lib.General.NumberTheory.FinitePlaces | 53 | 0 | 53 | 53 | 2890 | 2019 |
 
 ### instance（New・Main と Lib）：直接使う宣言の数の上位 25
@@ -83,7 +83,7 @@
 | `New.instFieldResField` | Lib.Adelic.FiniteAdeles.Basic | 1457 | 917 | 540 | 1449 | 10078 | 5096 |
 | `New.CMType.toPlaceEmbedding` | Lib.General.NumberTheory.NumberFieldEmbeddings | 1310 | 573 | 737 | 1310 | 8424 | 4765 |
 | `New.instDecidableEqInfinitePlace_lib` | Lib.General.NumberTheory.NumberFieldEmbeddings | 1196 | 606 | 590 | 1196 | 6537 | 4288 |
-| `New.EmbeddedNumberField.toAlgebra` | Lib.ClassField.Places.DecompositionCompletion | 1186 | 1107 | 79 | 1159 | 2883 | 2085 |
+| `New.EmbeddedNumberField.toAlgebra` | Lib.ClassField.Places.DecompositionCompletion | 1186 | 1107 | 79 | 1159 | 2882 | 2084 |
 | `New.instContinuousAddComplex_lib` | Lib.General.Topology | 1166 | 278 | 888 | 1166 | 8181 | 4754 |
 | `New.Period.instCommRingOFlat` | Lib.PadicHodge.PeriodRings.Ainf | 1162 | 919 | 243 | 1074 | 1911 | 602 |
 | `New.instMeasurableSpaceMatrix_lib` | Lib.General.Groups.CongruenceSubgroups | 1125 | 728 | 397 | 1123 | 5123 | 3632 |
@@ -91,8 +91,8 @@
 | `New.instNormedSpaceComplex𝒮` | Lib.Weil.Construction.AdelicRepresentation | 1109 | 824 | 285 | 1071 | 2041 | 1227 |
 | `New.Data.instIsCMFieldE` | New.Setting.AdmissibleData | 1084 | 776 | 308 | 1084 | 1961 | 1961 |
 | `New.instInvolutiveStarFinPlace` | Lib.General.NumberTheory.FinitePlaces | 864 | 346 | 518 | 862 | 7766 | 4856 |
-| `New.EmbeddedNumberField.toNumberField` | Lib.ClassField.Places.DecompositionCompletion | 805 | 635 | 170 | 770 | 2770 | 2068 |
-| `New.SemilocalField.toCommRing` | Lib.Adelic.SemilocalAnalysis.LocalFactors | 712 | 597 | 115 | 688 | 1020 | 739 |
+| `New.EmbeddedNumberField.toNumberField` | Lib.ClassField.Places.DecompositionCompletion | 805 | 635 | 170 | 770 | 2769 | 2067 |
+| `New.SemilocalField.toCommRing` | Lib.Adelic.SemilocalAnalysis.LocalFactors | 712 | 597 | 115 | 688 | 1019 | 738 |
 
 ### New・Main の定義（instance を除く）：直接使う宣言の数の上位 25
 
@@ -142,7 +142,7 @@
 | `New.Shape.BesselIndex` | Lib.General.Groups.BesselGroups | 2653 | 2567 | 86 | 2641 | 4253 | 3839 |
 | `New.USign` | Lib.General.Groups.CongruenceSubgroups | 2307 | 1724 | 583 | 2307 | 6147 | 3665 |
 | `New.𝔸` | Lib.Adelic.FiniteAdeles.Basic | 2294 | 1503 | 791 | 2289 | 8018 | 4586 |
-| `New.WeilData` | Lib.Weil.Construction.WeilData | 2116 | 2099 | 17 | 2099 | 3765 | 2169 |
+| `New.WeilData` | Lib.Weil.Construction.WeilData | 2116 | 2099 | 17 | 2099 | 3764 | 2168 |
 | `New.GInf` | Lib.Adelic.Unitary.Defs | 1990 | 1544 | 446 | 1971 | 5639 | 3515 |
 | `New.G` | Lib.Adelic.Unitary.Defs | 1940 | 1620 | 320 | 1923 | 5528 | 3458 |
 | `New.LocField` | Lib.Adelic.FiniteAdeles.Basic | 1607 | 1082 | 525 | 1572 | 10512 | 5177 |
@@ -171,7 +171,7 @@
 
 宣言の辺をまとめた辺で、ファイルの根 `Main`（`src/Main.lean`。どこからも import されない唯一のファイル）から何段で届くか。
 
-- ファイル：距離 0：1、距離 1：3、距離 2：11、距離 3：52、距離 4：136、距離 5：249、距離 6：244、距離 7：129、距離 8：59、距離 9：21、距離 10：36、距離 11：41、距離 12：9、距離 13：1
+- ファイル：距離 0：1、距離 1：3、距離 2：11、距離 3：53、距離 4：136、距離 5：251、距離 6：247、距離 7：129、距離 8：59、距離 9：21、距離 10：36、距離 11：41、距離 12：9、距離 13：1
 - ディレクトリ：距離 0：1、距離 1：3、距離 2：6、距離 3：15、距離 4：9、距離 5：4
 
 ディレクトリ（距離 1 と 2）：
