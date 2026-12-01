@@ -915,3 +915,11 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 **92　ElementaryDivisors を UpperBound から出す。**10 ファイル、554 宣言。データ D に依る宣言は 0。550 宣言は Lib だけで書け、4 宣言（`ElementaryDivisorTheorem` の中）が Lattice（colength）を使う。フォルダの外から使うのは `Divisibility/HeckeEdges` と `MarkOperator` だけ。`HeckeEdges` の 55 宣言のうち 41 も D に依らず（名前空間 `Columns`、`Columns.HeckeEdges`）、うち 24 が ElementaryDivisors を使う。案：ElementaryDivisors を、基礎のまとまりの一つとして独立させる（Lattice のすぐ上）。`HeckeEdges` の D に依らない 41 宣言も、一緒に出す。第二段で、Lib（`Lib/LocalGL`）に入れるかを考える。
 
 **93　Divisibility を、話ごとに分ける。**候補 90 の後の Divisibility は、四つの話からなる：通常の素数（`JetExponent`、`ChainValuation`、`CollisionParameters`）、例外的な素数（`MarkedPrimes`、`HeckeEdges` の残り、`MarkOperator`、`ValuationAtNonSplitPrimes`）、レベルの素数 N（`CharactersAtLevel` の残り、`SetupAtLevel`、`ColengthAtLevel`、`ValuationAtLevel`）、まとめ（`LocalDivisibility`、`RamifiedSources`）。話の間の宣言の依存：例外 → 通常が 11 宣言（p 進の評価の一般の補題と、衝突の勘定）、N → 通常が 2、N → 例外が 3（`inducedPlace` と補題二つ。素点の定義で、例外的な素数に固有ではない）、例外 → N が 1（`spaceChar_rankTwist`）、通常 → 例外が 2（同じ `inducedPlace`）。`inducedPlace` の 3 宣言と `spaceChar_rankTwist` を共通の所へ移せば、通常 ← 例外、通常 ← N の一方向だけになり、例外と N は互いに読まない。`MarkedPrimes` の 61 宣言のうち 55 は Setting か NumberTheory までで書ける（素点と素数についての定義）。
+
+## 2026-12-02 の追記：候補 94（`divisibilityError` は `allowedLoss` の言い直し）
+
+定理 A(a) の文書の見直し（`theoremA-prep.md`）で見つけた。印 snap-20261202-2 の `NumberTheory/Size/PrimeLossBounds.lean`。
+
+- `def divisibilityError : ℕ → ℝ := D.allowedLoss`。補題 `divisibilityError_nonneg`、`divisibilityError_eq_zero`、`sum_divisibilityError_mul_log_le` は、`allowedLoss` の同じ補題を引くだけ。品質の約束の 7.4（同じ対象を二度定義しない）に当たる。どちらか一つにする（`gainExponent`、`invGainFactor`、定理 A(b) の側が `divisibilityError` を使う）。
+- `divisibilityError_nonneg` の docstring に、作業の経過の文（「The proof now applies …」）がある（約束の 5 節）。
+- 依頼はまだ出していない。品質の調査（レーン D が NumberTheory を読む）で拾われるはずなので、その所見と合わせて扱う。
