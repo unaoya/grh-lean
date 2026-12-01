@@ -3273,6 +3273,68 @@ a-place と b-place の類で、算術級数を選ぶ & \lean{aPlaces}、\lean{t
 \noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章で読んだ範囲。}定義と、定理・補題の主張は、Lean の本文を読んだ（\src{New/Determinant/Chain}、\src{New/Determinant/Norms/AdjointThetaLift.lean}、\src{New/Determinant/Multiplicities/EqualMultiplicities.lean}、\src{New/UpperBound/Seesaw/SeesawIdentity.lean} など。すべて New）。反復持ち上げのノルム（定理~\ref{thm:chainnorm}）、三角形の漸化式（定理~\ref{thm:chainstep}）、行列式の比の式（\ref{rel:sec:order}）は、証明の本文も読んだ。三角形の四角形の可換性（定理~\ref{thm:triangle} の (T1)、(M1)、(M2)）と、シーソー恒等式（定理~\ref{thm:seesaw}）は、証明の骨組みだけを読み、中身（交換の恒等式、展開の各段）は読んでいない。\ref{sec:samekernels} と \ref{sec:relfilled} は、ファイルの注釈と調査の報告による所が多い。}}
 \medskip
 
+\subsection{持ち上げの全体図：どの持ち上げが、どこで使われるか}\label{rel:sec:map}
+
+証明に出てくるテータ持ち上げは、六種類ある。それぞれが、どの定理のためにあり、互いにどうつながるかを、先に一枚にまとめる（下の列から先のつながりは、定理の主張を Lean で読んで確かめた：\lean{exists_adjoint_chain_comp_eq_smul_rallisProduct}、\lean{normDet_goodLift_sq_eq}、\lean{finrank_goodForm_inf_eigenPart_eq}。比較の作用素から先は、\ref{ch:rows} 章と \ref{ch:lower} 章による）。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth,
+  box/.style={draw, rounded corners=1.5pt, align=center, inner sep=3pt, text width=46mm},
+  lab/.style={font=\scriptsize, align=center}]
+\node[box] (X) at (0,0) {上の列 $X_0 \to \cdots \to X_m$\\（定値。jet の有限和）};
+\node[box] (Y) at (0,-22) {下の列 $Y_0 \to \cdots \to Y_m$：$\Theta_\psi$\\（目標の格子を定義する）};
+\node[box] (R) at (0,-48) {段ごとの作用素 $R_1, \dots, R_m$\\（$Y_0$ の上。Rallis の級数）};
+\node[box] (W) at (0,-70) {補助の持ち上げ $W_j \to V_j$ の体積};
+\node[box] (L) at (0,-92) {主な組の $L$ 値};
+\node[box] (P) at (0,-114) {組の持ち上げ（$U(1)$ から）のノルム\\ $=$ テータ関数の jet（②・④）};
+\node[box, text width=40mm] (Q) at (62,-48) {$L$ 値の比 $\rho_{ij}$\\（指標の商の組）};
+\node[box, text width=40mm] (G) at (-62,-48) {グリッド $Y^i_j$、$\tilde Y^j_i$：\\補助の保型形式を、\\定値の空間まで運ぶ};
+\draw[<->] (X) -- node[lab, right] {シーソーの四角形（上界。定理 A(a)・A(b)）} (Y);
+\draw[->] (Y) -- node[lab, right] {三角形} (R);
+\draw[->] (Y) -- node[lab, above right] {三角形} (Q);
+\draw[->] (R) -- node[lab, right] {固有値の系の重複度が、$Y_0$ と $W_j$ で同じ} (W);
+\draw[->] (W) -- node[lab, right] {比較の作用素（交換の恒等式）} (L);
+\draw[->] (L) -- node[lab, right] {内積の公式} (P);
+\draw[->] (Q) |- (P);
+\draw[->] (Y) -- node[lab, above left] {第一列 $Y^0_j = Y_j$} (G);
+\end{tikzpicture}
+\caption{持ち上げの全体図。上の一本の矢印が上界、下の列から下が下界（定理 C）。}\label{fig:liftmap}
+\end{figure}
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.3\linewidth}p{0.62\linewidth}@{}}
+\toprule
+持ち上げ & 役割 \\
+\midrule
+上の列 $X_0 \to \cdots \to X_m$ & 上界。源の保型形式を持ち上げる。全部定値なので、値は jet の行列の積の有限和 \\
+下の列 $Y_0 \to \cdots \to Y_m$ & 目標の格子を定義する。途中が定値でないので、直接は計算できない \\
+三角形の中の持ち上げ & 下の列のグラム作用素を、段ごとに分ける証明の足場（図~\ref{fig:triangle} の第 $1$ 行以下）。主張には残らない \\
+補助の持ち上げ $W_j \to V_j$ & 段ごとの体積を、計算できる形にする。$W_j$ は $Y_0$ と同じ階数で、符号の違う空間。$V_j$ は定値 \\
+組の持ち上げ（階数 $1$ から） & $L$ 値を、持ち上げのノルムとして測る。値が jet \\
+グリッド $Y^i_j$、$\tilde Y^j_i$ の持ち上げ & 補助の保型形式（上界の族が張らない残りを埋める形式）を、定値でない空間から、定値の空間まで運ぶ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{二つの図式は、同じ困難への、二通りの答えである。}困難は、「下の列は、定値でない群を通るので、直接は計算できない」ことである。
+\begin{itemize}[leftmargin=*]
+\item \textbf{シーソーの四角形}（上界）：下の列で持ち上げた\textbf{値}を知りたい。入力が、源の保型形式から作った形式 $\mathcal{P}\varphi$ なら、値は、上の列（定値）の持ち上げに等しい。上を回ればよい。
+\item \textbf{三角形}（下界）：下の列という\textbf{線形写像の体積} $\det(\Theta_\psi^*\Theta_\psi)$ を知りたい。入力を選べないので、上を回る手は使えない。代わりに、$\Theta_\psi = a_m\circ\cdots\circ a_1$（$a_l$ は $l$ 本目の持ち上げ）を、一本ずつに分ける。
+\end{itemize}
+
+\textbf{三角形がしていること}（定理~\ref{thm:chainstep} の主張からの読み。\interp）。持ち上げ一本については、既知の公式がある：$a^*a$ は、元の空間の上の、$L$ 値で書ける作用素 $R$ である（Rallis の内積公式）。しかし、$m$ 本の合成では
+\[
+  \Theta^*\Theta = a_1^*\,a_2^*\cdots a_m^*\,a_m\cdots a_2\,a_1
+\]
+で、「持ち上げて、ほどく」の組 $a_l^*a_l$ が、ほかの持ち上げに挟まれている。そこで、\textbf{最初の持ち上げをほどく操作 $d$ を、後の持ち上げ $a$ と入れ替えて}、外へ出していく。入れ替えの一回が、小さい四角形（図~\ref{fig:triangle}）である：「ほどいてから足す」と「足してからほどく」は、定数倍を除いて等しい。
+\begin{itemize}[leftmargin=*]
+\item 一段ごとに、「長さ $n + 1$ の反復持ち上げ（第 $i$ 行）のグラム形式」が、「最初の一本だけ持ち上げてほどく作用素 $d_{i,0}a_{i,0}$ を当ててから、長さ $n$ の反復持ち上げ（第 $i + 1$ 行）のグラム形式を取ったもの」の定数倍になる（定理~\ref{thm:chainstep} (A)）。第 $i + 1$ 行は、最初の塊を抜いた空間の列なので、三角形の下の行が要る。
+\item $m$ 回繰り返すと、$\Theta^*\Theta = c(\psi)\,c_Q^m\,R_1R_2\cdots R_m$。$R_j$ は、$Y_0$ の上の形式に働く、$j$ 本目の持ち上げの Rallis の級数である（\lean{exists_adjoint_chain_comp_eq_smul_rallisProduct}）。
+\item 入れ替えのたびに出る定数を集めたものが $c(\psi)$ で、その大きさは $\prod_{1 \le i < j \le m}\rho_{ij}$（$i$ 本目と $j$ 本目の持ち上げの指標の商の、$L$ 値の比）である。$i$ 本目をほどく操作が、$j$ 本目の持ち上げを通り抜けるときの「すれ違いの定数」にあたる。
+\end{itemize}
+\textbf{そこから補助の持ち上げへ。}$R_j$ の行列式は、$Y_0$ の上では評価する手段が無い。$R_j$ はヘッケ作用素の形をしていて、固有形式には、固有値の系だけで決まる数で働く。良い形式のうち、固有値の系が $q$ のものの次元は、$Y_0$ と $W_j$ で同じである（\lean{finrank_goodForm_inf_eigenPart_eq}。階数が同じで符号が違う二つの空間についての主張。証明は読んでいない）。だから、$\det R_j$ は、$W_j$ の上で計算してよく、それが補助の持ち上げ $u_j : W_j \to V_j$ の体積である：$\det(u_j^*u_j) = (A_jc_Q)^{\dim\mathcal{T}}\det(R_j|_{\mathcal{T}})$（\lean{normDet_goodLift_sq_eq}）。$W_j$ は、三角形の節点ではない。$Y_0$ と $W_j$ は、空間として同一視されるのではなく、\textbf{同じ作用素の行列式が、同じ値になる}ことで結ばれる。
+
 \subsection{図式の言葉：四角形、三角形、グリッド}\label{sec:shapes}
 
 この章と次の章には、「四角形」「三角形」「グリッド」という言葉が、何度も出てくる。どれも、\textbf{テータ持ち上げの矢印を並べた図式の形}の名前である。節点に、エルミート空間（その上の保型形式の空間）を置き、矢印に、テータ持ち上げ（または、その随伴にあたる降下）を置く。同じ言葉が、別のものを指すので、ここで並べておく（定義の形は、Lean の \lean{gridSpace}、\lean{SquareLaw} の定義と注釈で確かめた。役割の説明は、この章の後の節による）。
