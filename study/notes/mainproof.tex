@@ -2061,6 +2061,77 @@ Lean には、テータ持ち上げが二種類ある。ヤング図形の入り
 \end{itemize}
 \end{remark}
 
+\subsection{行についての和：ヤング図形から、主な量へ（上の列）}\label{young:sec:rowsum}
+
+主な量 main と rem は、ヤング図形 $\kappa_X$ の行についての和である。その和が、どこから出てくるかを、上の列 $X_0 \to \cdots \to X_m$ に絞って、一本の線にまとめる。この節に新しい定理は無く、この章と後の章の定理を、順につないだものである。
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の確かさ。}引いている定理の主張は、それぞれの場所で Lean と照らしてある。段 3 から段 4（多項式が行ごとの次数を持つことから、jet の大きさが行ごとの積で抑えられること）は、① の証明の中身で、ここでは定理の主張の形から読んでいる。「上からの評価が、行ごとの積で抑えられる」という主張であって、核が行ごとの積に等式で分解する、という主張ではない。}}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth,
+  box/.style={draw, rounded corners=1.5pt, align=center, inner sep=3pt, text width=62mm},
+  side/.style={draw, rounded corners=1.5pt, align=center, inner sep=3pt, text width=44mm}]
+\node[box] (a) at (0,0) {ヤング図形 $\kappa_X$（一つ。$m$ 本の持ち上げで共通）};
+\node[box] (b) at (0,-14) {階数 $n_j$、$n_{j+1}$ で読んだワイル加群 $V_j$、$V_{j+1}$};
+\node[box] (c) at (0,-28) {持ち上げ $X_j \to X_{j+1}$ の核：行列 $V_j \to V_{j+1}$。成分は、テータ関数を $S_{\kappa}(z)$ の成分の多項式で微分したもの（jet）};
+\node[box] (d) at (0,-45) {多項式は、素点 $\tau$ の第 $i$ 行の方向に、次数 $\ell^{(j)}_{\tau,i}$（行の長さ）};
+\node[side] (e1) at (-27,-63) {大きさ（①）：行ごとの積\\ $\log \le \sum_{\tau}\sum_{i} s_\infty\bigl(\ell^{(j)}_{\tau,i}\bigr)$};
+\node[side] (e2) at (27,-63) {整除性（③）：付値 $\ge$ 予測 $D_p$\\ 行に合わせた形の $\mathrm{gain}_p/m$ 以上};
+\node[box] (f) at (0,-81) {$m$ 本について足す（大きさは積、付値は和）};
+\node[box] (g) at (0,-96) {短い行の分 $\to$ main、長い行の分 $\to$ rem};
+\draw[->] (a) -- (b); \draw[->] (b) -- (c); \draw[->] (c) -- (d);
+\draw[->] (d) -- (e1); \draw[->] (d) -- (e2);
+\draw[->] (e1) -- (f); \draw[->] (e2) -- (f); \draw[->] (f) -- (g);
+\end{tikzpicture}
+\caption{上の列での、ヤング図形から主な量までの流れ。}\label{fig:rowsumflow}
+\end{figure}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{ヤング図形は一つ。}上の列の $m$ 本の持ち上げは、どれも同じヤング図形 $\kappa_X$ を使う（定義~\ref{def:columncount}）。持ち上げ $X_j \to X_{j+1}$ は、$\kappa_X$ を階数 $n_{j+1}$ で読む。そのときの、素点 $\tau$ の第 $i$ 行の長さを $\ell^{(j)}_{\tau,i}$ と書く（定義~\ref{young:def:diagram}、\ref{def:rowsizesum}）。
+\item \textbf{ヤング図形は、表現を決める。}$\kappa_X$ を階数 $n_j$ で読んだワイル加群 $V_j$ が $X_j$ の上の保型形式の値の空間、階数 $n_{j+1}$ で読んだ $V_{j+1}$ が $X_{j+1}$ の上の値の空間である（定義~\ref{th:def:weight}、定理~\ref{thm:cliftweight}）。
+\item \textbf{核は、二つの表現の間の行列で、成分は jet。}持ち上げの核は、シュワルツ関数 $\phi$ ごとの行列 $\mathrm{jetMap}(\phi) : V_j \to V_{j+1}$ で、成分は
+\[
+  \mathrm{jetMap}(\phi)_{i'i} = P_{i'i}(\partial)\,\mathrm{jetSeries}(\mathsf{c})\,\phi\,\big|_{z = 0},
+\]
+テータ関数のテイラー級数を、シューア行列 $S_{\kappa_X}(z)$ の $(i', i)$ 成分の多項式 $P_{i'i}$ で微分したものである（定理~\ref{thm:rowjet} (a)）。
+\item \textbf{その多項式は、行ごとに次数を持つ。}$S_\kappa(z)$ は、$z_\tau$ の $i$ 番目の方向について、次数 $\ell_{\tau,i}$ の多項式として振る舞う：
+\[
+  \mathrm{weylNormSq}\bigl(S_\kappa(z)\,\xi\bigr) \;\le\; \prod_{\tau \in \Phi}\prod_{i}\eta_{\tau,i}^{\;\ell_{\tau,i}}\cdot\mathrm{weylNormSq}(\xi)
+\]
+（定理~\ref{thm:rowjet} (c)。$\eta_{\tau,i}$ は $z_\tau^* z_\tau$ の固有値）。右辺は、\textbf{行についての積}である。「行の長さ $=$ その行の方向についての微分の階数」は、このことを言っている。
+\item \textbf{だから、核の大きさと整除性は、行ごとの寄与に分かれる。}
+  \begin{itemize}[nosep]
+  \item \textbf{大きさ}（jet の評価 ①。定理~\ref{ub:thm:onekernel}）：すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で
+  \[
+    \log\frac{\mathrm{weylNormSq}\bigl(\sigma\circ\mathrm{jetMap}_j(\phi)\,\xi\bigr)}{\mathrm{weylNormSq}(\sigma\circ\xi)} \;\le\; \mathrm{rowSizeSum}(j) + 2x^{50},\qquad
+    \mathrm{rowSizeSum}(j) = \sum_{\tau \in \Phi}\sum_{i < n_j}s_\infty\bigl(\ell^{(j)}_{\tau,i}\bigr) .
+  \]
+  $s_\infty(\ell) = \log \ell! + \ell\log(M/\Omega)$ は、長さ $\ell$ の行一本ぶんの、$\ell$ 階微分の大きさである（$\log \ell!$ が、$\ell$ 階微分から出る階乗。定義~\ref{def:mainrem}）。
+  \item \textbf{整除性}（jet の評価 ③。定理~\ref{thm:oneliftdiv}、\ref{thm:claim3}）：$K$ で分解しない素数 $p < x_1$ について、核は $p$ 進の付値を、少なくとも
+  \[
+    D_p(\kappa_X, n_{j+1}) - (\text{誤差}) \;\ge\; \frac{\mathrm{gain}_p}{m} - (\text{衝突の分と誤差}),\qquad
+    \frac{\mathrm{gain}_p}{m} = \sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_{\tau \in \Phi}s_p\bigl(w(\tau), \tau\bigr)
+  \]
+  だけ上げる。$s_p(\ell, \tau)$ は、長さ $\ell$ の行一本ぶんの、素数 $p$ での得である（定義~\ref{def:localsum}）。右辺は、長い行（a-place に一本、長さ $a$）と、短い行（各素点に $k$ 本、長さ $w(\tau)$）についての和の形をしている。こちらは、行一本ごとの等式ではなく、ヤング図形全体について足した形の不等式である。
+  \end{itemize}
+\item \textbf{$m$ 本について足す。}反復持ち上げは、核の行列の積の和である（\ref{sec:finitesum}）。大きさは掛け算、付値は足し算になるので、対数では、どちらも $j$ についての和になる：
+\[
+  \sum_{j < m}\mathrm{rowSizeSum}(j) \;\le\; m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) + \tfrac12 fa(\log b)^3
+\]
+（定理~\ref{thm:sumrowsize}。右辺の括弧の中が $\mathrm{chainSize}/m$）。整除性の側は、素数 $p$ ごとに $\mathrm{gain}_p$（定理~\ref{thm:sumdiv}）。実際の行の長さは、短い行でちょうど $w(\tau)$ ではなく、少し長い。その余りの費用は、誤差に入れてある（定理~\ref{thm:rowmainslack}）。
+\item \textbf{大きさ $-$ 整除性が、主な量になる。}素数について足すと、$2\sum_p\mathrm{gain}_p\log p = m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau) + m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$（定理~\ref{rows:thm:goal} (a)）。大きさの和からこれを引くと、
+  \begin{itemize}[nosep]
+  \item \textbf{短い行}の分：$m\,k\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr) = \mathrm{main}$。
+  \item \textbf{長い行}の分：$m\sum_{\tau \in \Phi_a}\bigl(s_\infty(a) - s_{\mathrm{fin}}(a, \tau)\bigr)$。大きさ $s_\infty(a)$ は、レベル $N$ の分を払うと、素数の和の期待値 $s_{\mathrm{main}}$ にそろう。残るのが $-m\sum_{\tau \in \Phi_a}(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}) = -m\cdot\mathrm{rem}$ である（定理~\ref{rows:thm:goal} (b)(c)、\ref{sec:rem}）。
+  \end{itemize}
+これが、定理 A(a) の上界 $\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$ である。
+\end{enumerate}
+
+\textbf{一言で言うと。}核の成分の多項式（シューア行列の成分）は、行ごとに決まった次数 $\ell_{\tau,i}$ を持つ。だから、その jet の大きさも整除性も、行ごとの寄与の積で抑えられ、対数では和になる。その和が、「行一本 $\to$ 持ち上げ一本 $\to$ 反復持ち上げ（$m$ 本）」と足し算で組み上がり、短い行の分が main、長い行の分が rem になる。
+
+\textbf{詳しい所の場所。}段 5・6 の行ごとの勘定（行の主な長さと余り、低い列、控除）は \ref{ch:rows} 章の前半、衝突の処理と、反復持ち上げ全体の定理は \ref{ch:upper} 章、① と ③ の証明は \ref{ch:jets} 章と付録にある。下界の側（下の列、段ごとのヤング図形、組の持ち上げ）は、この節では扱っていない。
+
 \subsection{間隔 $\Delta$ は何のためにあるか}\label{sec:younggap}
 
 データ $D$ から決まる数 $\Delta = 2r^8$（\lean{gap}。大きさは $x^{40}$ 程度）は、持ち上げの指標の重さ（の符号を変えたもの）$w_j = w + (j + \tfrac12)\Delta$ を、$j$ ごとに $\Delta$ ずつ離す。Lean で $\Delta$ を使う宣言を読むと、役割は次のとおりである。
