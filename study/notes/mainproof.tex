@@ -512,17 +512,14 @@ $\mathcal{P} : \mathcal{A}_X \to \mathcal{A}(Y_0, \varsigma)^{J_M}$ をポアン
 
 \begin{definition}[短い源の保型形式]\label{goal:def:short}
 （Lean に、この集合の名前の付いた宣言は無い。定理 A(a) の主張と、主不等式の証明の中の局所的な定義 \texttt{short} に、同じ式で書いてある。）
+$\mathrm{loss} = fa(\log b)^4$ と置く。分岐した源の保型形式 $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ が\textbf{短い}とは、$\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$（すべての $\iota$ で整。定義~\ref{goal:def:ramified}）で、すべての $s \in \bar{\mathsf G}$ と $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
 \[
-  h_{\mathrm{short}} = \mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4
-\]
-と置く。分岐した源の保型形式 $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ が\textbf{短い}とは、$\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$（すべての $\iota$ で整。定義~\ref{goal:def:ramified}）で、すべての $s \in \bar{\mathsf G}$ と $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
-\[
-  \|\Theta_1(s\mathfrak{p}\,\varphi)\|_\sigma^2 \le \exp(h_{\mathrm{short}})
+  \|\Theta_1(s\mathfrak{p}\,\varphi)\|_\sigma^2 \le \exp\bigl(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}\bigr)
 \]
 が成り立つことをいう。短い源の保型形式の集合を $\mathcal{A}_X^{\mathrm{ram},\mathrm{short}} \subset \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ と書く。
 \end{definition}
 \begin{itemize}[leftmargin=*]
-\item 「短い」は源の保型形式 $\varphi$ の性質だが、ノルムを測るのは $\varphi$ そのものではなく、その像（目標の保型形式）$s\mathfrak{p}\varphi$ の、ひねらない反復持ち上げである。だから、短い $\varphi$ の像 $y = s\mathfrak{p}\varphi$ については、定義そのものから $\|\Theta_1 y\|_\sigma^2 \le \exp(h_{\mathrm{short}})$ が成り立つ。
+\item 「短い」は源の保型形式 $\varphi$ の性質だが、ノルムを測るのは $\varphi$ そのものではなく、その像（目標の保型形式）$s\mathfrak{p}\varphi$ の、ひねらない反復持ち上げである。だから、短い $\varphi$ の像 $y = s\mathfrak{p}\varphi$ については、定義そのものから $\|\Theta_1 y\|_\sigma^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})$ が成り立つ。
 \item 長さそのものはアルキメデス的なノルムだが、すべての有限素点で整という条件と組になっている。\textbf{積公式の見方で、すべての素点が長さに関わる}。
 \end{itemize}
 
@@ -552,7 +549,7 @@ $\mathcal{P} : \mathcal{A}_X \to \mathcal{A}(Y_0, \varsigma)^{J_M}$ をポアン
 \item $\mathcal{A}_X^{\mathrm{ram}}$：分岐した源の保型形式の空間。$\mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$：そのうち整なものの集合（定義~\ref{goal:def:ramified}）。$\mathcal{A}_X^{\mathrm{ram},\mathrm{short}}$：そのうち短いものの集合（定義~\ref{goal:def:short}）。
 \item $s\mathfrak{p} : \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T}$（$s \in \bar{\mathsf G}$）：正規化したポアンカレ写像の平行移動（定義~\ref{goal:def:normpoincare}）。
 \item $\Theta_1$：ひねらない下の反復持ち上げ。$\|\cdot\|_\sigma^2$：共役のノルム（定義~\ref{def:TL} の後）。
-\item 誤差の大きさ：$\mathrm{loss} = fa(\log b)^4$。短い源の保型形式の定義（定義~\ref{goal:def:short}）の $h_{\mathrm{short}}$ は、$h_{\mathrm{short}} = \mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$ である。
+\item 誤差の大きさ：$\mathrm{loss} = fa(\log b)^4$。短い源の保型形式（定義~\ref{goal:def:short}）は、$\|\Theta_1(s\mathfrak{p}\,\varphi)\|_\sigma^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})$ を満たす、整な $\varphi$ である。
 \end{itemize}
 
 \begin{theorem}[A(a)：短い保型形式]\label{ub:thm:Aa}
@@ -607,7 +604,7 @@ C & $\mathcal{T}$ の一次独立な族一般 & 余体積と指数の関係 & �
 \end{tabular}
 \end{center}
 \begin{itemize}[leftmargin=*]
-\item \textbf{A(a) と A(b)} は、同じ一つの対象（源の保型形式の、ポアンカレ写像と反復持ち上げによる像）を、無限素点と有限素点で測る。議論は \ref{sec:ubframe} で、大きさの側と整除性の側を並べて述べる。誤差項 rem が入るのは A(a) の「短い」の定義 $h_{\mathrm{short}}$ で、その出どころは \ref{sec:rem}。
+\item \textbf{A(a) と A(b)} は、同じ一つの対象（源の保型形式の、ポアンカレ写像と反復持ち上げによる像）を、無限素点と有限素点で測る。議論は \ref{sec:ubframe} で、大きさの側と整除性の側を並べて述べる。誤差項 rem が入るのは A(a) の「短い」の定義の上界 $\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$ で、その出どころは \ref{sec:rem}。
 \item \textbf{B} は別の議論（ポアンカレ級数、ベッセル関数、第二モーメント）で、jet の評価は使わない（\ref{ch:thmB} 章）。Lean の \lean{enough_forms} は、$d_T \ge 1$（定理~\ref{thm:Bnonzero}）と、$t$ の存在（定理~\ref{thm:Bgoal}）を並べたものである。$t$ は、存在定理の中で、式で選ばれている（\lean{bestGoodTranslateSubset}）：$\bar{\mathsf G}$ の部分集合を並べた列の中で、個数の条件 $\#t\cdot D_X \le \frac52\bigl(1 + \log(b^2/2)\bigr)d_T$ を満たすもののうち、$\sum_{s \in t}\#\bar{\mathsf G}\,e_0\,s\,\mathcal{P}(\mathcal{A}_X)$ の次元が最大のもの（比べる像は源の全体 $\mathcal{A}_X$ の像で、$D_X = \dim\mathcal{A}_X$）。ただし、部分集合を並べる列は、存在（\lean{Finset.exists_list_nodup_eq}）から取っているので、$t$ は一通りには決まらない（\ref{ch:thmB} 章の注意と同じ）。この条件を満たす候補があることそのものも、存在定理から取っている。
 \item \textbf{C} は、$s\mathfrak{p}$ によらない。上界が「短い保型形式を、ほぼ全次元ぶん作る」構成の主張なのに対して、C は、どの族についても成り立つ主張で、実質的に、格子 $\mathsf{L}_{\mathcal{T}}$ そのものの余体積の下界である。証明は \ref{ch:lower} 章（定理~\ref{thm:Cgoal} として再掲）。
 \item \textbf{かみ合わせ}：A(a) はノルムの上界で、C の仮定は余体積の上界である。この二つは、ハダマールの不等式（補題~\ref{lem:hadamard}）でつながる。A(b) の指数は、そのまま C の仮定の $\delta$ になる。B の次元の下界は、C の仮定 $n \ge (1 - 4/b^2)d_T$ になる。
@@ -640,7 +637,7 @@ $\mathsf{L}$ を $V$ の上のひねり付きの格子、$n$ を自然数、$h$ 
 \[
   \mathrm{ipd} = 10\log(1 + 2b^2)\cdot fa(\log b)^3
 \]
-と置く（Lean の証明の中の局所的な定義 \texttt{indexPerDim}。$\mathrm{loss}$ は \texttt{loss}、$h_{\mathrm{short}}$ は \texttt{logNormSq}）。
+と置く（Lean の証明の中の局所的な定義 \texttt{indexPerDim}。$\mathrm{loss}$ は \texttt{loss}。上界 $\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$ は \texttt{logNormSq}）。
 
 \begin{enumerate}[leftmargin=*]
 \item \textbf{集合 $t$ を取る}（B）。定理~\ref{ub:thm:B} の (b) を使うと、$\bar{\mathsf G}$ の有限部分集合 $t$ で、次の二つの不等式を満たすものが取れる：
@@ -654,9 +651,9 @@ $\mathsf{L}$ を $V$ の上のひねり付きの格子、$n$ を自然数、$h$ 
   \mathrm{span}_{\mathbb{C}}\bigcup_{s \in t}s\mathfrak{p}\bigl(\mathcal{A}_X^{\mathrm{ram},\mathrm{short}}\bigr) = \sum_{s \in t}s\mathfrak{p}(\mathcal{A}_X^{\mathrm{ram}}).
 \]
 左辺の集合から、右辺の基底になる一次独立な $y_1, \dots, y_n \in \mathcal{T}$ を取る。定理~\ref{ub:thm:B} により $n \ge (1 - 4/b^2)\,d_T$。一次独立なので $n \le d_T$。
-\item \textbf{余体積の上界}（A(a)、ハダマール）。どの $y_i$ も、ある短い $\varphi$ と $s \in t$ について $y_i = s\mathfrak{p}\,\varphi$ の形をしている。だから「短い」の定義そのものから、$\|\Theta_1 y_i\|_\sigma^2 \le \exp(h_{\mathrm{short}})$ が成り立つ（$\varphi$ の評価を $y_i$ に移す議論は要らない）。補題~\ref{lem:hadamard} を $h = h_{\mathrm{short}}$ で使うと、族の余体積は
+\item \textbf{余体積の上界}（A(a)、ハダマール）。どの $y_i$ も、ある短い $\varphi$ と $s \in t$ について $y_i = s\mathfrak{p}\,\varphi$ の形をしている。だから「短い」の定義そのものから、$\|\Theta_1 y_i\|_\sigma^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})$ が成り立つ（$\varphi$ の評価を $y_i$ に移す議論は要らない）。補題~\ref{lem:hadamard} を $h = \mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$ で使うと、族の余体積は
 \[
-  c = n\,h_{\mathrm{short}} = n\,(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})
+  c = n\,(\mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss})
 \]
 以下である。
 \item \textbf{指数の上界}（A(b)、B）。定理~\ref{ub:thm:Ab} と、定理~\ref{ub:thm:B} の $\#t$ の評価により、族の指数は
@@ -803,7 +800,7 @@ $m$ 本の扱い & 核の評価を $m$ 回掛ける & 体積の比を $m$ 個の
 有限素点 & 下から：付値 $\ge s_{\mathrm{fin}}$（③） & 上から：付値 $\le s_{\mathrm{fin}}$（④） \\
 現れる行 & 短い行と、\textbf{長い行} & 短い行だけ \\
 素数の分布 & 入る（長い行の整除性。rem はここで出る） & 入らない（短い行の分は、両側で同じ main） \\
-結果 & 長さ：$\log\|\Theta_1 y\|_\sigma^2 \le h_{\mathrm{short}} = \mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$（定義~\ref{goal:def:short}） & 余体積と指数：$c + 2\delta \ge d_T(\mathrm{main} - 3\,\mathrm{loss})$（定理~\ref{thm:C}） \\
+結果 & 長さ：$\log\|\Theta_1 y\|_\sigma^2 \le \mathrm{main} - m\cdot\mathrm{rem} + \mathrm{loss}$（定義~\ref{goal:def:short}） & 余体積と指数：$c + 2\delta \ge d_T(\mathrm{main} - 3\,\mathrm{loss})$（定理~\ref{thm:C}） \\
 誤差を抑える仕組み & 衝突の処理、例外的な素数のヘッケ作用素 & 良いひねり（合同、ガロア表現、セルマー群） \\
 \bottomrule
 \end{tabular}
@@ -1687,7 +1684,7 @@ Alpöge の証明の要点の一つは、\textbf{上の反復持ち上げの評�
 \begin{itemize}[leftmargin=*]
 \item 右辺が、(1) の大きさの評価の実体。
 \item 目標の保型形式は、合成持ち上げを定数 $c_B$ で割るように正規化してある（段 6）。(2) の整除性により、割っても整のままで、大きさの二乗の対数は $2\sum_p\mathrm{gain}_p\log p$ だけ減る。
-\item 恒等式の左辺から $2\sum\mathrm{gain}_p\log p$ が消えて、$\mathrm{main} - m\cdot\mathrm{rem}$ が残る。これが、短い源の保型形式の上界 $h_{\mathrm{short}} = \mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4$（定義~\ref{goal:def:short}。定理 A(a) はこの上界で述べてある）である。
+\item 恒等式の左辺から $2\sum\mathrm{gain}_p\log p$ が消えて、$\mathrm{main} - m\cdot\mathrm{rem}$ が残る。これが、短い源の保型形式の上界 $\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4$（定義~\ref{goal:def:short}。定理 A(a) はこの上界で述べてある）である。
 \end{itemize}
 つまり rem は、\textbf{整除性の側で長い行の実際の整除性 $s_{\mathrm{fin}}(a, \tau)$ の分だけ割り、大きさの側では期待値 $s_{\mathrm{main}}$ の分しか払っていない}、その差である。rem の数値は、大きさの評価と $c_B$ の算数（定理 A(a)）に現れる。その数値で割ってよいこと、つまり保型形式が格子の中に残ることを保証するのが、整除性（定理 A(b)、jet の評価 ③）である。
 \end{description}
