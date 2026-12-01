@@ -51,6 +51,7 @@ REN="grh-snapshot/snapshots/$TAG/renamed.tsv"
 [ "$(wc -l < "$REN" | tr -d ' ')" -gt 1 ] && python3 -P -s $T/rename_refs.py "$REN" $DOCS --apply | tail -3
 [ -d grh-snapshot-prev ] && python3 -P -s $T/relocate_refs.py grh-snapshot-prev grh-snapshot $DOCS | tail -3
 for d in $DOCS; do python3 -P -s $T/fill_leanhead.py grh-snapshot "$d" --refresh | tail -1; done
+for d in $DOCS; do python3 -P -s $T/section_files.py "$d" | tail -1; done
 if [ -n "$OLD" ] && [ "$OLD" != "$TAG" ]; then
   for d in $DOCS; do python3 - "$d" "$OLD" "$TAG" <<'PY'
 import sys
