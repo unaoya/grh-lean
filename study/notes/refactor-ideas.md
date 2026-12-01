@@ -760,3 +760,7 @@ Lean の側：`trivialLiftLogConstant_spec` の証明は、まさにこの形（
 
 依頼のときに一緒に直す細かい点（確認の報告 `layout-split-review.md`）：`ChosenPlaceFacts`（50 個）を三つに分ける／1 個だけのファイル 4 つを使い手のファイルに入れる／`IsSplitLevel` の剰余の算術を一まとめに NumberTheory へ／同じファイル名 `EqualMultiplicities` が二つのまとまりにできるのを避ける。
 
+### 2026-12-01 の追記：1 章の「四つの定理から、主不等式へ」をまとめ直して出た候補（文書の `sec:fourtostar`）
+
+**72　「短い源の保型形式」と誤差の量に、名前を付ける。**集合 `short`（整で、すべての s、σ で ‖Θ₁(s𝔭φ)‖²_σ ≤ exp(main − m·rem + loss)）は、定理 A(a)（`span_short_integralRamified_eq_top`）の主張と、`star_inequality` の証明の中の局所的な `let` に、同じ式で二度書いてある。`loss = f·a·(log b)^4`、`indexPerDim = 10·log(1+2b²)·errorUnit` も証明の中の `let` で、定理 C の主張には `3 * (f a (log b)^4)` の形で式が直接出る。`Data.shortRamified`（集合）、`Data.loss`、`Data.shortLogNormSq` のような定義にすれば、四つの定理の主張が同じ言葉でかみ合うことが、主張から読める。機械的（定義を足して、主張を書き直す）。
+
