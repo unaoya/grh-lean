@@ -20,6 +20,7 @@ grh-lean を読むための道具。全部読むだけで、元の `grh/`・`grh
 | `decl_users.lean` | 宣言ごとに、それを使っている宣言がどのフォルダにあるか（主張で／証明や定義の中身で）。並列の作業で、持ち場をまたいで使われている宣言を取り出す（監視のチャットの道具） | — |
 | `struct_exists_fields.lean` | フィールドに存在命題を持つ構造体と、それに触れている宣言（監視のチャットの道具） | — |
 | `exists_graph.lean` | 存在定理どうしの参照（`New` の存在定理が、どの `Lib`・Mathlib の存在定理に届くか。監視のチャットの道具） | — |
+| `intake_snapshot.sh` | 印の取り込みを一続きで行う：`grh-export` の版の確かめ → `grh-snapshot` へ写す → 集計の作り直し → 文書の名前と場所の付け替え → 公開用の写し `grh-refactored/` の取り出し → 確かめ（**`grh-snapshot/src` と `grh-refactored/src` が同じこと**、文書の参照、案内の文書、まとまりの順と独立、読み合い）。`--build` で PDF とサイトも。コミットと知らせはしない。使い方は冒頭の注釈 | `grh-snapshot/`、`grh-refactored/`、`study/data/grh-snapshot/`、文書 |
 | `import_use.py` | import の行ごとに、その先の宣言を実際に使っているかを、宣言の依存で調べる。(1) 先の宣言を直接使っていない import の行（通り道としても要らないものに印）、(2) 同じまとまりの中で別の下位フォルダを import している行と原因の宣言、互いに import し合う下位フォルダの組。記法・属性・instance だけのための import は見えないので、出た行は候補 | `study/data/<版>/import-use-unused.tsv`、`import-use-cross.tsv` |
 | `unreached_decls.py` | 主定理（既定は Main の五つ）から、型と値の参照をたどって届かない宣言の一覧。自動生成かどうか、親が届くか、行数つき（`dead_decls.lean` と同じ問いを、取り出し済みのデータから答える。ビルドの成果物が要らない） | `study/data/<版>/unreached-decls.tsv` |
 | `dead_decls.lean` | 五つの主定理から、型と証明の項の参照をたどって届かない宣言の一覧（`New`・`Lib`。使われていない宣言の整理に。監視のチャットの道具） | — |
