@@ -870,6 +870,53 @@ $\lambda_\tau(n) = (\ell_{\tau,i}(n))_{i}$ は、$\kappa_{X,\tau}$ を階数 $n$
 \item 中身は、箱の数に比例する項 $|\lambda|\log(M/\Omega)$ と、行の長さの階乗の積 $\log\prod_i\ell_i!$。同じ箱の数なら、長い行にまとまっているほど大きい。
 \end{itemize}
 
+\textbf{図形の形。}重さ $\kappa_X$（定義~\ref{sub:def:forms} (2)）は、列の本数で決めてある。素点 $\tau \in \Phi_a$ では、高さ $1$ の列が $a$ 本、高さ $k$ の列が $w(\tau)$ 本ほど、それより高い列（高さ $k + (t+1)$、$k + 2(t+1)$、\dots）が、少しずつある。行の長さは、「その行より高い列の本数」なので、図~\ref{fig:rows} のようになる。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+% 主な部分
+\fill[blue!18] (3.4,0) rectangle (10.4,-0.55);
+\fill[blue!18] (0.8,-0.55) rectangle (3.4,-3.3);
+% 余り
+\fill[orange!35] (0,0) rectangle (3.4,-0.55);
+\fill[orange!35] (0,-0.55) rectangle (0.8,-3.3);
+\fill[orange!35] (0,-3.3) rectangle (0.8,-4.6);
+\fill[orange!35] (0,-4.6) rectangle (0.4,-5.9);
+% 輪郭
+\draw[thick] (0,0) -- (10.4,0) -- (10.4,-0.55) -- (3.4,-0.55) -- (3.4,-3.3) -- (0.8,-3.3) -- (0.8,-4.6) -- (0.4,-4.6) -- (0.4,-5.9) -- (0,-5.9) -- cycle;
+\draw[densely dotted] (0.8,0) -- (0.8,-3.3);
+\draw[densely dotted] (3.4,0) -- (3.4,-0.55);
+\draw[densely dotted] (0,-0.55) -- (3.4,-0.55);
+\draw[densely dotted] (0,-3.3) -- (0.8,-3.3);
+% 列の説明（上）
+\draw[decorate,decoration={brace,amplitude=4pt}] (3.4,0.12) -- (10.4,0.12) node[midway,above=4pt] {高さ $1$ の列：$a$ 本};
+\draw[decorate,decoration={brace,amplitude=4pt}] (0.8,0.12) -- (3.4,0.12) node[midway,above=4pt] {高さ $k$ の列：$w(\tau)$ 本ほど};
+\node[left] at (-0.5,-4.9) {高い列};
+\draw[->] (-0.5,-4.9) -- (-0.05,-4.9);
+% 行の説明（右）
+\node[right] at (10.5,-0.28) {第 $0$ 行};
+\draw[decorate,decoration={brace,amplitude=4pt}] (3.55,-0.6) -- (3.55,-3.3) node[midway,right=5pt] {第 $1$ 行〜第 $k - 1$ 行};
+\draw[decorate,decoration={brace,amplitude=4pt}] (0.95,-3.35) -- (0.95,-5.9) node[midway,right=5pt] {第 $k$ 行より下};
+% 中の文字
+\node at (6.9,-0.28) {主な長さ $a$};
+\node at (2.1,-1.9) {主な長さ $w(\tau)$};
+\node at (1.7,-0.28) {余り};
+% 凡例
+\fill[blue!18] (6.2,-3.9) rectangle (6.7,-4.2); \node[right] at (6.75,-4.05) {主な長さに数える箱};
+\fill[orange!35] (6.2,-4.5) rectangle (6.7,-4.8); \node[right] at (6.75,-4.65) {余り（誤差に入れる箱）};
+\end{tikzpicture}
+\caption{素点 $\tau \in \Phi_a$ での、重さのヤング図形（縮尺は合っていない）。行の長さは、その行より高い列の本数である。第 $0$ 行は、高さ $1$ の列（$a$ 本）のほかに、高さ $k$ の列と、高い列も通るので、$a$ より長い。$\tau \notin \Phi_a$ では、高さ $1$ の列が無い。}\label{fig:rows}
+\end{figure}
+
+図形を、\textbf{二種類の行}で言い直す：長さ $a$ の行（第 $0$ 行。$\tau \in \Phi_a$ のとき）と、長さ $w(\tau)$ の行（第 $1$ 行から第 $k - 1$ 行）。これを行の主な長さと呼び、はみ出す分を余りと呼ぶ。こう言い直すのは、定理 A(a) の右辺の $\mathrm{main}$ が、$s_\infty(a)$ と $s_\infty(w(\tau))$ で書かれているからである（補題~\ref{lem:numbers} (2)）。$\mathrm{main}$ は、下界（定理 C）にも同じ式で現れて打ち消すので、上界の側も、ちょうど同じ式と、誤差に分けておく必要がある。余りの出どころは、三つある。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{第 $0$ 行に乗っている、高さ $k$ の列の分}（図の、第 $0$ 行の左の部分）。$w(\tau)$ 本ほど。余りの中で、一番大きい。$b + \lfloor a/x_1\rfloor$ 以下。
+\item \textbf{高さ $k$ の列の本数と、$w(\tau)$ のずれ。}本数は $w_1(\tau) - \lfloor(k + t + 1)/2\rfloor$ で、$w(\tau)$ から、$\Delta$ の定数倍ずれる（持ち上げで、重さがずれる分）。
+\item \textbf{高い列。}一段ごとに $\Delta - (t + 1)$ 本。間隔 $\Delta$ は、下の列の、定値でない空間の上の保型形式を扱うために入れてある数で、上の列の図形の高い列は、その副産物である（上界の議論そのものには要らない。別の文書「主不等式の証明」の、間隔の節による）。
+\end{itemize}
+後の二つを合わせて、どの行でも $(\Delta/2)^2$ 以下、と丸めてある。
+
 \begin{definition}[行の主な長さと、余り]\label{sub:def:rowmain}
 \leanhead{\lean{rowMainLength}、\lean{rowSlack}}{New/UpperBound/Size/ChainSize.lean:30、New/UpperBound/Size/ChainSize.lean:36}
 $\tau \in \Phi$、$i \ge 0$ について
@@ -884,7 +931,7 @@ $\tau \in \Phi$、$i \ge 0$ について
 \leanhead{\lean{diagramWeight_le_rowMainLength_add_rowSlack}}{New/UpperBound/Size/ChainSize.lean:42}
 $j < m$、$\tau \in \Phi$、$i \ge 0$ について $\ell_{\tau,i}(n_{j+1}) \le \ell^{\mathrm{main}}_{\tau,i} + \ell^{\mathrm{slack}}_{i}$。
 \end{lemma}
-実際の行の長さは、高々、次のとおりである（証明の本文による）：第 $0$ 行は $\kappa_{X,\tau}(1) + w_{j+1}(\tau)$、第 $1$ 行から第 $k - 1$ 行は $w_{j+1}(\tau)$、第 $k$ 行より下は $m\Delta$。$w_{j+1}(\tau) = w(\tau) + (j + \tfrac32)\Delta$ は、$w(\tau)$ より少し大きい。その差と、第 $0$ 行に乗っている $w(\tau)$ の分（$\le b + \lfloor a/x_1\rfloor$）が、余りである。
+実際の行の長さは、高々、次のとおりである（証明の本文による）：第 $0$ 行は $\kappa_{X,\tau}(1) + w_{j+1}(\tau)$、第 $1$ 行から第 $k - 1$ 行は $w_{j+1}(\tau)$、第 $k$ 行より下は $m\Delta$。ここで $w_{j+1}(\tau) = w(\tau) + (j + \tfrac32)\Delta$。
 
 \begin{lemma}[図形の大きさの勘定]\label{sub:thm:rows}
 \leanhead{\lean{sum_rowSizeSum_le}}{New/UpperBound/Size/ChainSize.lean:165}
@@ -892,12 +939,18 @@ $j < m$、$\tau \in \Phi$、$i \ge 0$ について $\ell_{\tau,i}(n_{j+1}) \le \
   \sum_{j < m}S_j \;\le\; m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) + \tfrac12 fa(\log b)^3 .
 \]
 \end{lemma}
-\textbf{左辺と右辺の差は、三つ}（証明の本文の注釈による）。
+\textbf{$\tfrac12 fa(\log b)^3$ の出どころ}（Lean の証明の本文を読んだ）。余りの箱の大きさを、全部まとめて抑えた数である。
 \begin{enumerate}[leftmargin=*]
-\item \textbf{余りの箱を、誤差に入れる。}補題~\ref{sub:lem:rowmain} で $s_\infty(\ell_{\tau,i}(n_{j+1})) \le s_\infty(\ell^{\mathrm{main}}_{\tau,i}) + 25\log b\cdot\ell^{\mathrm{slack}}_i$（余りの箱一つにつき、大きさは高々 $25\log b$ 増える）。
-\item \textbf{第 $k$ 行より下を、誤差に入れる。}主な長さが $0$ で、余りだけである。1 と合わせて、すべての $j$、$\tau$、$i$ について足しても $\tfrac12 fa(\log b)^3$ 以下。
-\item \textbf{短い行を、$k - 1$ 本でなく $k$ 本と数える。}主な長さが $w(\tau)$ の行は、第 $1$ 行から第 $k - 1$ 行の $k - 1$ 本である。$s_\infty \ge 0$ なので、$k$ 本と数えても、上からの評価として正しい。第 $0$ 行にも、実際には長さ $w(\tau)$ 程度の分が乗っている（それは、1 で余りの側に入れた）ので、重さ $w(\tau)$ 程度の行は、実質 $k$ 本ある。
+\item \textbf{余りの箱一つの値段。}行が箱一つ長くなると、$s_\infty(\ell) = \log\ell! + \ell\log(M/\Omega)$ は、$\log(\ell + 1) + \log(M/\Omega)$ 増える。行の長さは $2a$ 以下で、$2a + 1 \le b^2$、$\log(M/\Omega)$ は $\log b$ の定数倍以下なので、箱一つにつき、高々 $25\log b$。だから、補題~\ref{sub:lem:rowmain} により
+$s_\infty(\ell_{\tau,i}(n_{j+1})) \le s_\infty(\ell^{\mathrm{main}}_{\tau,i}) + 25\log b\cdot\ell^{\mathrm{slack}}_i$。
+\item \textbf{余りの箱の数。}一本の持ち上げ、一つの素点 $\tau$ について、余りを全部の行で足すと $b + \lfloor a/x_1\rfloor + n_j(\Delta/2)^2$。ほとんどが、第 $0$ 行の $b$ である（図~\ref{fig:rows} の、第 $0$ 行の左の部分）。
+\item \textbf{全部足す。}素点が $f$ 個、持ち上げが $m$ 本なので、誤差は $m\cdot f\cdot 25\log b\cdot\bigl(b + \lfloor a/x_1\rfloor + n_m(\Delta/2)^2\bigr)$ 以下。これは、$m\,f\,b\log b$ の程度の量で、$a = xb$ と、$m$ が $x$ よりずっと小さいことから、$\tfrac12 fa(\log b)^3$ 以下である。
 \end{enumerate}
+$fa(\log b)^3$ という形そのものに、意味は無い：Lean で「誤差の単位」（\lean{errorUnit}）と呼んでいる数で、あちこちの誤差を、その定数倍に丸めて揃えるのに使う。$\tfrac12$ にしてあるのは、制限の所の小さい項の $\tfrac12$ と足して、ちょうど $fa(\log b)^3$ にするためである（定理~\ref{sub:thm:goal2} の証明）。
+
+右辺の主な項で、短い行を $k - 1$ 本でなく $k$ 本と数えているのは、$s_\infty \ge 0$ なので、多く数えても上からの評価として正しいからである。第 $0$ 行にも、長さ $w(\tau)$ ほどの分が乗っている（それは余りに入れた）ので、長さ $w(\tau)$ ほどの行は、実質 $k$ 本ある。
+
+\ref{sec:blockview} の $x^{30}$、$x^{50}$、$x^{60}$（図形と無関係な、数え上げの数）と違って、この誤差は、図形の、主でない部分の大きさである。
 
 使うのは、列の本数の式（定義~\ref{sub:def:forms} (2)）と、$s_\infty$ の定義と、データの大小関係だけである。テータ持ち上げは出てこない。
 
