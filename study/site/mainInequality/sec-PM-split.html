@@ -7,10 +7,104 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="part-PM.html">3 ポアンカレ写像：ほぼ等長と、二次モーメント</a></div>
 <h2 id="sec:PM-split"><span class="secno" data-lv="1">3.5</span> 和を二つに分ける：ベッセル部分群の項と、残りの項</h2>
 <p><span class="anchor"></span></p>
-<p>振幅の和を、<span class="math inline">\(\gamma\)</span> がベッセル部分群に入る項と、それ以外（残りの項）に分ける。作用素で言うと、<span class="math inline">\(P_s = P^*\rho(s)P\)</span> を、ベッセル部分群の項だけで作った作用素 <span class="math inline">\(r_\psi(s)\)</span> と、差 <span class="math inline">\(P_s - r_\psi(s)\)</span> に分ける。<span class="math inline">\(r_\psi(s)\)</span> は、計算できる（<span class="math inline">\(s\)</span> がベッセル部分群の像 <span class="math inline">\(\bar{R}_0\)</span> に入るとき、ユニタリな作用素）。</p>
+<p>（主張と定義を読んだ。<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean"><span class="src">New/PoincareMap/AmplitudeBlocks/Moments.lean</span></a> と、跡の評価 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/BesselTrace.lean#L396"><code>BesselSeriesData.re_sum_coeff_mul_trace_besselTranslate_le</code></a> の証明を読んだ。）</p>
+<p>振幅の和を、<span class="math inline">\(\gamma\)</span> がベッセル部分群に入る項と、残りの項に分ける。作用素で言うと、<span class="math inline">\(P_s = P^*\rho(s)P\)</span> を、ベッセル部分群の項だけで作った <span class="math inline">\(r_\psi(s)\)</span> と、差 <span class="math inline">\(P_s - r_\psi(s)\)</span> に分ける。</p>
+<div class="env def" data-num="3.5.1" id="def:PM-bessel-subgroup"><p class="env-head"><span class="env-name">定義 3.5.1</span><span class="env-title">（ベッセル部分群）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean#L810"><code>Shape.Form.besselS</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean#L193"><code>Shape.Form.partialUnitriangularGroup</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean#L810"><span class="src">Lib/DiscreteSeries/Bruhat/FloorGroups.lean:810</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean#L193"><span class="src">Lib/DiscreteSeries/Bruhat/FloorGroups.lean:193</span></a></p>
+<p>基底の添字 <span class="math inline">\(\mathcal{B}\)</span> の上に、準位 <span class="math inline">\(\mathrm{lev}\)</span> と階 <span class="math inline">\(\mathrm{fl}\)</span> を、次の表で定める（<span class="math inline">\(0 \le a &lt; \varrho\)</span>、<span class="math inline">\(\kappa\)</span> は <span class="math inline">\(X_0\)</span> の添字、<span class="math inline">\(z\)</span> は最後の中央のベクトル）。</p>
+<div class="center">
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(e_a\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\kappa\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(z\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(e_a^*\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathrm{lev}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(a\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\varrho\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\varrho\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2\varrho - a\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathrm{fl}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(a\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(n\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\varrho\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(a\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>環 <span class="math inline">\(R\)</span> について、<strong>ベッセル部分群</strong>を <span class="math display">\[\mathsf{S}(R) = \bigl\{\gamma \in G(R) : \gamma_{ij} = \delta_{ij}\ \ \forall i, j \in \mathcal{B},\ \mathrm{lev}(j) \le \mathrm{lev}(i),\ \mathrm{fl}(j) &lt; n,\ \mathrm{lev}(j) &lt; n\bigr\}\]</span> とする（<span class="math inline">\(n = \varrho + 1\)</span>）。<span class="math inline">\(\bar{R}_0 = \overline{\mathsf{S}(\mathbb{A}_f)}\)</span> は、格子の基底での有限アデールの <span class="math inline">\(\mathsf{S}\)</span> の、<span class="math inline">\(\bar{\mathsf{G}}\)</span> への像である（定義 <a class="ref" href="sec-PM-unfold.html#def:PM-groups">3.4.1</a>）。</p>
+</div>
+<div class="env def" data-num="3.5.2" id="def:PM-translate"><p class="env-head"><span class="env-name">定義 3.5.2</span><span class="env-title">（ベッセルの平行移動と、冪単の指標）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L87"><code>BesselSeriesData.besselTranslate</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Data/FillingDataAndTerms.lean#L765"><code>BesselSeriesData.unipotentChar</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/BesselTrace.lean#L63"><code>BesselSeriesData.reducedChar</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/BesselTrace.lean#L100"><code>BesselSeriesData.reducedCharMean</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L87"><span class="src">New/PoincareMap/AmplitudeBlocks/Moments.lean:87</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Data/FillingDataAndTerms.lean#L765"><span class="src">New/PoincareMap/Data/FillingDataAndTerms.lean:765</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/BesselTrace.lean#L63"><span class="src">New/PoincareMap/AmplitudeBlocks/BesselTrace.lean:63</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/BesselTrace.lean#L100"><span class="src">New/PoincareMap/AmplitudeBlocks/BesselTrace.lean:100</span></a></p>
+<ol class="ol-arabicparen">
+<li><p><span class="math inline">\(s \in \bar{\mathsf{G}}\)</span> について、<span class="math inline">\(r_\psi(s)\)</span> を、<span class="math inline">\(\mathbb{C}^{\mathrm{Cl}\times I}\)</span> の上の線形写像で <span class="math display">\[r_\psi(s)\,e_{(c&#39;, j)} = \sum_{(c, i)}\frac{\overline{A^{\mathrm{full}}_{\mathsf{S}(E)}(c, s, c&#39;)_{(i, j)}}}{\nu}\,e_{(c, i)}\]</span> となるものとする。</p></li>
+<li><p><span class="math inline">\(u \in G_f\)</span> について、<span class="math inline">\(\psi_U(u) = \psi_f\bigl(-\sigma(u)/(M\varpi)\bigr)\)</span> とする。<span class="math inline">\(\sigma(u)\)</span> は、枠のブロックの対角のすぐ上の成分の和である（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Data/FillingDataAndTerms.lean#L765"><code>BesselSeriesData.unipotentChar</code></a>）。</p></li>
+<li><p><span class="math inline">\(s \in \bar{\mathsf{G}}\)</span> について、<span class="math inline">\(\bar\psi_U(s)\)</span> を、集合 <span class="math inline">\(\{\psi_U(k) : k \in \mathsf{K},\ k \in \mathsf{U}(\mathbb{A}_f),\ \mathrm{red}(k) = s\}\)</span> の元の和とする（有限和 <code>finsum</code>）。<span class="math inline">\(\bar\psi_U^\natural(s) = \frac{1}{\#\bar{\mathsf{G}}}\sum_{g \in \bar{\mathsf{G}}}\bar\psi_U(gsg^{-1})\)</span>。</p></li>
+</ol>
+</div>
+<div class="env thm" data-num="3.5.3" id="thm:PM-translate-rep"><p class="env-head"><span class="env-name">定理 3.5.3</span><span class="env-title">（<span class="math inline">\(r_\psi\)</span> は、<span class="math inline">\(\bar R_0\)</span> のユニタリ表現）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L100"><code>BesselSeriesData.besselTranslate_eq_zero</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L129"><code>BesselSeriesData.besselTranslate_one</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L137"><code>BesselSeriesData.besselTranslate_mul</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L179"><code>BesselSeriesData.adjoint_besselTranslate</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L191"><code>BesselSeriesData.hilbertSchmidtNorm_besselTranslate_comp</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L100"><span class="src">New/PoincareMap/AmplitudeBlocks/Moments.lean:100</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L129"><span class="src">New/PoincareMap/AmplitudeBlocks/Moments.lean:129</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L137"><span class="src">New/PoincareMap/AmplitudeBlocks/Moments.lean:137</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L179"><span class="src">New/PoincareMap/AmplitudeBlocks/Moments.lean:179</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L191"><span class="src">New/PoincareMap/AmplitudeBlocks/Moments.lean:191</span></a></p>
+<p><span class="math inline">\(E\)</span> が 1 の原始 <span class="math inline">\(5040\)</span> 乗根を含み、<span class="math inline">\(S\)</span> が条件を満たすとする。</p>
+<ol class="ol-arabicparen">
+<li><p><span class="math inline">\(s \notin \bar{R}_0\)</span> ならば <span class="math inline">\(r_\psi(s) = 0\)</span>（この項だけは条件も 5040 も要らない）。</p></li>
+<li><p><span class="math inline">\(r_\psi(1) = 1\)</span>。<span class="math inline">\(s, t \in \bar{R}_0\)</span> ならば <span class="math inline">\(r_\psi(st) = r_\psi(s)\,r_\psi(t)\)</span>。</p></li>
+<li><p>すべての <span class="math inline">\(s\)</span> について <span class="math inline">\(r_\psi(s)^* = r_\psi(s^{-1})\)</span>。</p></li>
+<li><p><span class="math inline">\(t \in \bar{R}_0\)</span> と、源の上の任意の線形写像 <span class="math inline">\(X\)</span> について <span class="math inline">\(\|r_\psi(t)X\|_{\mathrm{HS}} = \|X\|_{\mathrm{HS}}\)</span>。</p></li>
+</ol>
+</div>
+<div class="env thm" data-num="3.5.4" id="thm:PM-equivariant"><p class="env-head"><span class="env-name">定理 3.5.4</span><span class="env-title">（同変性）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L224"><code>BesselSeriesData.HasAmplitudeBlocks.adjoint_comp_rep_mul_right</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L277"><code>BesselSeriesData.HasAmplitudeBlocks.rep_comp_eq_comp_besselTranslate</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L311"><code>BesselSeriesData.HasAmplitudeBlocks.adjoint_comp_rep_mul_left</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L224"><span class="src">New/PoincareMap/AmplitudeBlocks/Moments.lean:224</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L277"><span class="src">New/PoincareMap/AmplitudeBlocks/Moments.lean:277</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L311"><span class="src">New/PoincareMap/AmplitudeBlocks/Moments.lean:311</span></a></p>
+<p><span class="math inline">\(E\)</span> が 1 の原始 <span class="math inline">\(5040\)</span> 乗根を含み、<span class="math inline">\(S\)</span> が条件を満たし、<span class="math inline">\((\rho, P)\)</span> が振幅の区画を持つとする。<span class="math inline">\(t \in \bar{R}_0\)</span> とする。</p>
+<ol class="ol-arabicparen">
+<li><p>すべての <span class="math inline">\(s \in \bar{\mathsf{G}}\)</span> について <span class="math inline">\(P_{st} = P_s\,r_\psi(t)\)</span>。</p></li>
+<li><p><span class="math inline">\(\rho\)</span> がユニタリならば、さらに <span class="math inline">\(\rho(t)P = P\,r_\psi(t)\)</span>、かつ <span class="math inline">\(P_{ts} = r_\psi(t)\,P_s\)</span>。</p></li>
+</ol>
+</div>
+<div class="env thm" data-num="3.5.5" id="thm:PM-translate-trace"><p class="env-head"><span class="env-name">定理 3.5.5</span><span class="env-title">（跡の評価）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/BesselTrace.lean#L111"><code>BesselSeriesData.trace_besselTranslate_eq_mul_reducedChar</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/BesselTrace.lean#L355"><code>BesselSeriesData.sum_norm_reducedCharMean_sq_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/BesselTrace.lean#L396"><code>BesselSeriesData.re_sum_coeff_mul_trace_besselTranslate_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/BesselTrace.lean#L111"><span class="src">New/PoincareMap/AmplitudeBlocks/BesselTrace.lean:111</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/BesselTrace.lean#L355"><span class="src">New/PoincareMap/AmplitudeBlocks/BesselTrace.lean:355</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/BesselTrace.lean#L396"><span class="src">New/PoincareMap/AmplitudeBlocks/BesselTrace.lean:396</span></a></p>
+<p><span class="math inline">\(E\)</span> がヴェイユのデータ（<code>WeilData</code>）を持ち、<span class="math inline">\(S\)</span> が条件を満たすとする。</p>
+<ol class="ol-arabicparen">
+<li><p><span class="math inline">\(s \in \bar{\mathsf{G}}\)</span>、<span class="math inline">\(j \in \{0, 1\}\)</span> で、<span class="math inline">\(s\)</span> の <span class="math inline">\(\bar{\mathsf{G}}_j\)</span> 成分が <span class="math inline">\(1\)</span> ならば <span class="math inline">\(\mathrm{Tr}\,r_\psi(s) = D_X\,\bar\psi_U(s)\)</span>。</p></li>
+<li><p><span class="math inline">\(\displaystyle\sum_{s \in \bar{\mathsf{G}}}|\bar\psi_U^\natural(s)|^2 \le 2\)</span>。</p></li>
+<li><p><span class="math inline">\(i \in \{0, 1\}\)</span> とし、<span class="math inline">\(x \in \mathbb{C}[\bar{\mathsf{G}}_i]\)</span> を中心的な冪等元（冪等で、係数が類関数）で、<span class="math inline">\(\mathrm{Re}\,x(1) \le \tfrac12b^{-8}\)</span> を満たすものとする。このとき <span class="math display">\[\mathrm{Re}\sum_{t \in \bar{\mathsf{G}}_i}x(t)\,\mathrm{Tr}\,r_\psi\bigl(\iota_i(t)\bigr) \le b^{-4}D_X .\]</span> ここで <span class="math inline">\(\iota_i : \bar{\mathsf{G}}_i \to \bar{\mathsf{G}}\)</span> は、ほかの因子を <span class="math inline">\(1\)</span> とする埋め込み（<code>Pi.mulSingle i</code>）である。</p></li>
+</ol>
+</div>
+<div class="env thm" data-num="3.5.6" id="thm:PM-split"><p class="env-head"><span class="env-name">定理 3.5.6</span><span class="env-title">（和を二つに分ける等式）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Cutoffs/SecondMoment.lean#L47"><code>BesselSeriesData.amplitudeSum_eq_inter_compl_add_inter</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L337"><code>BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_sub_besselTranslate_sq</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Cutoffs/SecondMoment.lean#L47"><span class="src">New/PoincareMap/Terms/Cutoffs/SecondMoment.lean:47</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L337"><span class="src">New/PoincareMap/AmplitudeBlocks/Moments.lean:337</span></a></p>
+<p><span class="math inline">\(E\)</span> が 1 の原始 <span class="math inline">\(5040\)</span> 乗根を含み、<span class="math inline">\(S\)</span> が条件を満たすとする。</p>
+<ol class="ol-arabicparen">
+<li><p><span class="math inline">\(T, U \subset G(E)\)</span> について <span class="math inline">\(A^\bullet_T = A^\bullet_{T\cap U^{\mathrm{c}}} + A^\bullet_{T\cap U}\)</span>。</p></li>
+<li><p><span class="math inline">\((\rho, P)\)</span> が振幅の区画を持つならば、すべての <span class="math inline">\(s\)</span> について <span class="math display">\[\bigl\|P_s - r_\psi(s)\bigr\|_{\mathrm{HS}}^2 = \mathsf{E}\bigl(A^{\mathrm{full}}_{\mathsf{S}(E)^{\mathrm{c}}},\ \{s\}\bigr) .\]</span></p></li>
+</ol>
+</div>
+<p><strong>どこから出るか。</strong></p>
 <ul>
-<li><p>主な宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L87"><code>BesselSeriesData.besselTranslate</code></a>（<span class="math inline">\(r_\psi(s)\)</span>）。</p></li>
-<li><p><span class="math inline">\(\|P_s\|^2\)</span> を扱うので、残りの項の評価は、有理点の<strong>対</strong> <span class="math inline">\((\gamma, \gamma&#39;)\)</span> についての和になる。同じ <span class="math inline">\(s\)</span> を持つ対、つまり、<span class="math inline">\(M\)</span> を法として合同な対である。</p></li>
+<li><p>定理 <a class="ref" href="#thm:PM-translate-rep">3.5.3</a> は、<span class="math inline">\(\mathsf{S}(E)\)</span> の項 <span class="math inline">\(\gamma \in \mathcal{T}(c, s, c&#39;)\)</span> が各 <span class="math inline">\(c\)</span> にあること（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Data/BesselLevelStructure.lean#L304"><code>BesselSeriesData.exists_besselS_mem_termsOver</code></a>）から出る。その項で、<span class="math inline">\(W(\iota_\infty(\gamma)y)\)</span> が行列で書けること（<code>besselFnActionMatrix</code>）も使う。</p></li>
+<li><p>定理 <a class="ref" href="#thm:PM-equivariant">3.5.4</a> (2) は、差 <span class="math inline">\(\rho(t)P\phi - Pr_\psi(t)\phi\)</span> が、像のすべての平行移動と直交することから出る。</p></li>
+<li><p>定理 <a class="ref" href="#thm:PM-translate-trace">3.5.5</a> (3) は、(1) で跡を <span class="math inline">\(D_X\bar\psi_U\)</span> にし、<span class="math inline">\(x\)</span> が類関数なので <span class="math inline">\(\bar\psi_U\)</span> を共役の平均 <span class="math inline">\(\bar\psi_U^\natural\)</span> に替える。そのうえでコーシー・シュワルツを使い、<span class="math inline">\(\sum|x(t)|^2 = \mathrm{Re}\,x(1)\)</span> と (2) を合わせる。</p></li>
 </ul>
+<div class="env ex" data-num="3.5.7" id="int:PM-split"><p class="env-head"><span class="env-name">解釈 3.5.7</span><span class="env-title">（読み方）</span></p>
+
+<ul>
+<li><p><strong><span class="math inline">\(\mathsf{S}\)</span> の中身</strong>（書き手の計算。Lean では確かめていない）。表から、<span class="math inline">\(\mathrm{fl}(j) &lt; n\)</span> かつ <span class="math inline">\(\mathrm{lev}(j) &lt; n\)</span> となる <span class="math inline">\(j\)</span> は、枠のベクトル <span class="math inline">\(e_0, \dots, e_{\varrho-1}, z\)</span> だけである。したがって <span class="math inline">\(\mathsf{S}\)</span> は、「枠の各ベクトル <span class="math inline">\(f\)</span> の像が、<span class="math inline">\(f\)</span> に、準位の低い基底ベクトルを足したもの」となる元の群である。冪単の部分 <span class="math inline">\(\mathsf{U}\)</span> と <span class="math inline">\(U(X_0)\)</span> を含む（Lean の注釈による）。</p></li>
+<li><p><span class="math inline">\(r_\psi(s)\)</span> は、<span class="math inline">\(s \in \bar{R}_0\)</span> では、類の置換とベッセル関数の座標の回転を合わせたもの、つまりユニタリな行列である。跡は、ベッセル指標 <span class="math inline">\(\bar\psi_U\)</span> の <span class="math inline">\(D_X\)</span> 倍である。「<span class="math inline">\(P^*P\)</span> はほぼ 1」は、<span class="math inline">\(s \in \bar R_0\)</span> で <span class="math inline">\(P_s \approx r_\psi(s)\)</span> と言い直せる。</p></li>
+<li><p>Lean の元の名前：<code>besselTranslate</code>（ベッセルの平行移動）。</p></li>
+</ul>
+</div>
 
 <div class="pager"><span><a href="sec-PM-unfold.html">← 3.4 展開：内積を、有理点の和に</a></span><span><a href="sec-PM-remaining.html">3.6 残りの項が小さいこと →</a></span></div></main></div></body></html>

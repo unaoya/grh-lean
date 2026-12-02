@@ -7,16 +7,124 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="part-PM.html">3 ポアンカレ写像：ほぼ等長と、二次モーメント</a></div>
 <h2 id="sec:PM-assemble"><span class="secno" data-lv="1">3.8</span> 組み立て</h2>
 <p><span class="anchor"></span></p>
-<h3 id="zztok1426zz-ほぼ等長"><span class="secno" data-lv="2">3.8.1</span> ほぼ等長</h3>
+<p>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/HilbertSchmidt.lean"><span class="src">New/LinearAlgebra/HilbertSchmidt.lean</span></a> の、ここで引く補題の証明を読んだ。）</p>
+<p>二つの出口を組み立てる、線形代数の補題を先に書く。<span class="math inline">\(\mathcal{S}\)</span>、<span class="math inline">\(\mathcal{V}\)</span> は、内積のある有限次元の複素空間とする。</p>
+<div class="env thm" data-num="3.8.1" id="lem:PM-HS-neariso"><p class="env-head"><span class="env-name">補題 3.8.1</span><span class="env-title">（<span class="math inline">\(A^*A - 1\)</span> が小さければ、ほぼ等長）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/HilbertSchmidt.lean#L142"><code>isNearIsometry_of_hilbertSchmidtNorm_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/HilbertSchmidt.lean#L142"><span class="src">New/LinearAlgebra/HilbertSchmidt.lean:142</span></a></p>
+<p><span class="math inline">\(A : \mathcal{S} \to \mathcal{V}\)</span>、<span class="math inline">\(\varepsilon \ge 0\)</span> とする。<span class="math inline">\(\|A^*A - 1\|_{\mathrm{HS}}^2 \le \varepsilon^2\dim\mathcal{S}\)</span> ならば、<span class="math inline">\(A\)</span> は誤差 <span class="math inline">\(\varepsilon\)</span> でほぼ等長である（定義 <a class="ref" href="sec-PM-exits.html#def:PM-near">3.1.5</a>）。</p>
+</div>
+<div class="env thm" data-num="3.8.2" id="lem:PM-HS-projcomp"><p class="env-head"><span class="env-name">補題 3.8.2</span><span class="env-title">（射影を合成したほぼ等長）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/HilbertSchmidt.lean#L224"><code>IsNearIsometry.proj_comp</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/HilbertSchmidt.lean#L224"><span class="src">New/LinearAlgebra/HilbertSchmidt.lean:224</span></a></p>
+<p><span class="math inline">\(A\)</span> が誤差 <span class="math inline">\(\varepsilon\)</span> でほぼ等長で、<span class="math inline">\(\mathrm{pr}\)</span> が <span class="math inline">\(\mathcal{V}\)</span> の直交射影、<span class="math inline">\(\|(1 - \mathrm{pr})A\|_{\mathrm{HS}}^2 \le \delta\dim\mathcal{S}\)</span> ならば、<span class="math inline">\(\mathrm{pr}\circ A\)</span> は誤差 <span class="math inline">\(\varepsilon + \delta\)</span> でほぼ等長である。</p>
+</div>
+<div class="env thm" data-num="3.8.3" id="lem:PM-HS-onesub"><p class="env-head"><span class="env-name">補題 3.8.3</span><span class="env-title">（二つの射影の積が削る分）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/HilbertSchmidt.lean#L202"><code>hilbertSchmidtNorm_one_sub_mul_comp_sq_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/HilbertSchmidt.lean#L202"><span class="src">New/LinearAlgebra/HilbertSchmidt.lean:202</span></a></p>
+<p><span class="math inline">\(p\)</span> が直交射影で、<span class="math inline">\(q\)</span> が任意の自己準同型ならば、次が成り立つ。 <span class="math display">\[\|(1 - pq)A\|_{\mathrm{HS}}^2 \le \|(1 - p)A\|_{\mathrm{HS}}^2 + \|(1 - q)A\|_{\mathrm{HS}}^2 .\]</span></p>
+</div>
+<p><strong>証明の筋。</strong></p>
+<ul>
+<li><p>補題 <a class="ref" href="#lem:PM-HS-neariso">3.8.1</a>：<span class="math inline">\(\|A\,\mathrm{pr}_U\|^2 - \dim U\)</span> は、<span class="math inline">\(\mathrm{pr}_U\)</span> と <span class="math inline">\(A^*A - 1\)</span> のヒルベルト・シュミットの内積の実部に等しい。これをコーシー・シュワルツで抑え、<span class="math inline">\(\|\mathrm{pr}_U\|^2 = \dim U \le \dim\mathcal{S}\)</span> を使う。</p></li>
+<li><p>補題 <a class="ref" href="#lem:PM-HS-projcomp">3.8.2</a>：<span class="math inline">\(\|y\|^2 = \|\mathrm{pr}\,y\|^2 + \|(1 - \mathrm{pr})y\|^2\)</span> を使う。</p></li>
+<li><p>補題 <a class="ref" href="#lem:PM-HS-onesub">3.8.3</a>：<span class="math inline">\(1 - pq = p(1 - q) + (1 - p)\)</span> を、直交する二つの部分に分ける。</p></li>
+</ul>
+<p>三つとも既知の線形代数で、Lean では New に置いてある。</p>
+<h3 id="zztok1692zz-ほぼ等長"><span class="secno" data-lv="2">3.8.1</span> ほぼ等長</h3>
 <p><span class="anchor" id="sec:PM-isometry"></span></p>
-<p>出口の主張は、定理 <a class="ref" href="sec-PM-exits.html#thm:PM-isometry">3.1.6</a>。三段である。</p>
-<ol class="ol-plain">
-<li><p><strong><span class="math inline">\(P^*P\)</span> は、ほぼ恒等写像</strong>：<span class="math inline">\(\|P^*P - 1\|_{\mathrm{HS}}^2 \le b^{-12}D_X\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L411"><code>BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_sub_one_sq_le</code></a>）。残りの項の評価（<a class="ref" href="sec-PM-remaining.html#sec:PM-remaining">3.6</a>）から。<span class="math inline">\(s \in \bar{R}_0\)</span> では <span class="math inline">\(P_s - r_\psi(s) = (P^*P - 1)\,r_\psi(s)\)</span> で、これは <span class="math inline">\(P^*P - 1\)</span> と同じノルムを持つ。</p></li>
-<li><p><strong>射影 <span class="math inline">\(e_0\)</span> は、あまり削らない</strong>：<span class="math inline">\(\|(1 - \rho(e_0))P\|_{\mathrm{HS}}^2 \le 4\,b^{-4}D_X\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry.lean#L108"><code>BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_one_sub_piTensorElem_comp_sq_le</code></a>）。素数 <span class="math inline">\(p_i\)</span> ごとに、冪等元 <span class="math inline">\(g_i\)</span> の条件と、残りの項の評価を使う。データへの当てはめでは、<span class="math inline">\(g_i\)</span> の条件は、「悪い型が少ない」（有限体の上の一般線形群の表現の数え上げ）から出る。</p></li>
-<li><p><strong>抽象の補題</strong>：<span class="math inline">\(\|A^*A - 1\|_{\mathrm{HS}}^2 \le \varepsilon^2\dim\)</span> なら、<span class="math inline">\(A\)</span> は誤差 <span class="math inline">\(\varepsilon\)</span> でほぼ等長（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/HilbertSchmidt.lean#L142"><code>isNearIsometry_of_hilbertSchmidtNorm_le</code></a>）。1、2 と合わせて、<span class="math inline">\(5\,b^{-4}\)</span>。</p></li>
-</ol>
-<h3 id="zztok1433zz-二次モーメント"><span class="secno" data-lv="2">3.8.2</span> 二次モーメント</h3>
+<p>（証明まで読んだ。）</p>
+<div class="env def" data-num="3.8.4" id="def:PM-error"><p class="env-head"><span class="env-name">定義 3.8.4</span><span class="env-title">（ほぼ等長の誤差）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry.lean#L150"><code>BesselSeriesData.nearIsometryError</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry.lean#L150"><span class="src">New/PoincareMap/NearIsometry.lean:150</span></a></p>
+<p><span class="math inline">\(\mathrm{err}_{\mathrm{iso}}(b) = b^{-6} + 4\,b^{-4}\)</span>。</p>
+</div>
+<p><strong>この節のゴール</strong>（定理 <a class="ref" href="sec-PM-exits.html#thm:PM-isometry">3.1.6</a> の、印 10 の形）。</p>
+<div class="env thm" data-num="3.8.5" id="thm:PM-isometry-goal"><p class="env-head"><span class="env-name">定理 3.8.5</span><span class="env-title">（ほぼ等長）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry.lean#L155"><code>BesselSeriesData.HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry.lean#L155"><span class="src">New/PoincareMap/NearIsometry.lean:155</span></a></p>
+<p><span class="math inline">\(E\)</span> がヴェイユのデータを持ち、<span class="math inline">\(S\)</span> が条件を満たすとする。<span class="math inline">\(\rho\)</span> を <span class="math inline">\(\bar{\mathsf{G}}\)</span> の、有限次元の <span class="math inline">\(\mathcal{V}\)</span> の上のユニタリ表現とし、<span class="math inline">\((\rho, P)\)</span> が振幅の区画を持つとする。<span class="math inline">\(i = 0, 1\)</span> について、<span class="math inline">\(g_i \in \mathbb{C}[\bar{\mathsf{G}}_i]\)</span> を中心的な冪等元で、<span class="math inline">\(\mathrm{Re}\,(1 - g_i)(1) \le \tfrac12b^{-8}\)</span> を満たすものとする。<span class="math inline">\(e_0 = g_0 \otimes g_1 \in \mathbb{C}[\bar{\mathsf{G}}]\)</span> とする（係数は <span class="math inline">\(e_0(s) = g_0(s_0)\,g_1(s_1)\)</span>。<code>piTensorElem</code>）。このとき、<span class="math inline">\(\rho(e_0)\circ P\)</span> は、誤差 <span class="math inline">\(\mathrm{err}_{\mathrm{iso}}(b)\)</span> でほぼ等長である。</p>
+</div>
+<div class="env thm" data-num="3.8.6" id="thm:PM-one-prime"><p class="env-head"><span class="env-name">定理 3.8.6</span><span class="env-title">（一つの素数で削る分）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry.lean#L29"><code>BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_asAlgebraHom_comp_sq_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry.lean#L29"><span class="src">New/PoincareMap/NearIsometry.lean:29</span></a></p>
+<p>仮定は定理 <a class="ref" href="#thm:PM-isometry-goal">3.8.5</a> と同じとする。<span class="math inline">\(i \in \{0, 1\}\)</span>、<span class="math inline">\(x \in \mathbb{C}[\bar{\mathsf{G}}_i]\)</span> を中心的な冪等元で、<span class="math inline">\(\mathrm{Re}\,x(1) \le \tfrac12b^{-8}\)</span> を満たすものとする。このとき <span class="math display">\[\Bigl\|\sum_{t \in \bar{\mathsf{G}}_i}x(t)\,\rho(\iota_i(t))\circ P\Bigr\|_{\mathrm{HS}}^2 \le 2\,b^{-4}\,D_X .\]</span></p>
+</div>
+<div class="env thm" data-num="3.8.7" id="thm:PM-two-primes"><p class="env-head"><span class="env-name">定理 3.8.7</span><span class="env-title">（二つの素数で削る分）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry.lean#L108"><code>BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_one_sub_piTensorElem_comp_sq_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry.lean#L108"><span class="src">New/PoincareMap/NearIsometry.lean:108</span></a></p>
+<p>仮定は定理 <a class="ref" href="#thm:PM-isometry-goal">3.8.5</a> と同じとする。このとき <span class="math display">\[\bigl\|(1 - \rho(e_0))\circ P\bigr\|_{\mathrm{HS}}^2 \le 4\,b^{-4}\,D_X .\]</span></p>
+</div>
+<p><strong>どこから出るか</strong>（証明を読んだ）。</p>
+<ul>
+<li><p><strong>定理 <a class="ref" href="#thm:PM-isometry-goal">3.8.5</a></strong>。定理 <a class="ref" href="sec-PM-remaining.html#thm:PM-remaining-op">3.6.2</a> (2) は <span class="math inline">\(\|P^*P - 1\|^2 \le (b^{-6})^2D_X\)</span> と書ける。補題 <a class="ref" href="#lem:PM-HS-neariso">3.8.1</a> で、<span class="math inline">\(P\)</span> は誤差 <span class="math inline">\(b^{-6}\)</span> でほぼ等長になる。<span class="math inline">\(\rho(e_0)\)</span> は直交射影である（中心的な冪等元と、<span class="math inline">\(\rho\)</span> のユニタリ性から）。定理 <a class="ref" href="#thm:PM-two-primes">3.8.7</a> と補題 <a class="ref" href="#lem:PM-HS-projcomp">3.8.2</a> で、誤差は <span class="math inline">\(b^{-6} + 4b^{-4}\)</span> になる。</p></li>
+<li><p><strong>定理 <a class="ref" href="#thm:PM-two-primes">3.8.7</a></strong>。<span class="math inline">\(\rho(e_0) = e_0&#39;e_1&#39;\)</span>（<span class="math inline">\(e_i&#39; = \rho(\iota_i g_i)\)</span>）と書き、補題 <a class="ref" href="#lem:PM-HS-onesub">3.8.3</a> と、<span class="math inline">\(x = 1 - g_i\)</span> とした定理 <a class="ref" href="#thm:PM-one-prime">3.8.6</a> を二回使う。</p></li>
+<li><p><strong>定理 <a class="ref" href="#thm:PM-one-prime">3.8.6</a></strong>。<span class="math inline">\(\rho(x)\)</span> が直交射影なので <span class="math display">\[\|\rho(x)P\|^2 = \mathrm{Re}\sum_tx(t)\,\mathrm{Tr}\,r_\psi(\iota_it) + \mathrm{Re}\,\mathrm{Tr}\,P&#39;_x\]</span> となる。ここで <span class="math inline">\(P&#39;_x = \sum_tx(t)(P_{\iota_it} - r_\psi(\iota_it))\)</span> である。</p>
+<ul>
+<li><p>第一項は、定理 <a class="ref" href="sec-PM-split.html#thm:PM-translate-trace">3.5.5</a> (3) で <span class="math inline">\(b^{-4}D_X\)</span> 以下。</p></li>
+<li><p>第二項は <span class="math inline">\(|\mathrm{Tr}\,P&#39;_x| \le \|1\|_{\mathrm{HS}}\|P&#39;_x\|_{\mathrm{HS}}\)</span> と、定理 <a class="ref" href="sec-PM-remaining.html#thm:PM-remaining-op">3.6.2</a> (3) で、<span class="math inline">\(\sqrt{D_X\cdot D_X/b^{12}} = b^{-6}D_X\)</span> 以下。これを <span class="math inline">\(b^{-4}D_X\)</span> に<strong>丸めて</strong>いる（Lean では <span class="math inline">\(b^{-12} \le b^{-8}\)</span>）。</p></li>
+</ul></li>
+</ul>
+<div class="env ex" data-num="3.8.8" id="int:PM-isometry"><p class="env-head"><span class="env-name">解釈 3.8.8</span><span class="env-title">（丸めない形）</span></p>
+
+<ul>
+<li><p>証明の中の数のまま書くと、一つの素数で削る分は <span class="math inline">\((b^{-4} + b^{-6})D_X\)</span> である。二つで <span class="math inline">\(2(b^{-4} + b^{-6})D_X\)</span>、誤差は <span class="math inline">\(b^{-6} + 2(b^{-4} + b^{-6})\)</span> になる。<span class="math inline">\(\mathrm{err}_{\mathrm{iso}}\)</span> は、そのうち <span class="math inline">\(b^{-6}\)</span> の二つを <span class="math inline">\(b^{-4}\)</span> に丸めた数である。</p></li>
+<li><p><span class="math inline">\(b^{-4}\)</span> の出どころは、跡の評価（定理 <a class="ref" href="sec-PM-split.html#thm:PM-translate-trace">3.5.5</a> (3)）の <span class="math inline">\(\sqrt{\tfrac12b^{-8}\cdot 2}\)</span> である。つまり、射影が単位元で持つ係数の小ささ（悪い型の割合）が、誤差の主要部を決めている。残りの項の小ささ（<span class="math inline">\(b^{-6}\)</span>）は、二番目の項である。</p></li>
+</ul>
+</div>
+<h3 id="zztok1722zz-二次モーメント"><span class="secno" data-lv="2">3.8.2</span> 二次モーメント</h3>
 <p><span class="anchor" id="sec:PM-moment"></span></p>
-<p>出口の主張は、定理 <a class="ref" href="sec-PM-exits.html#thm:PM-moment">3.1.7</a>。<span class="math inline">\(s \mapsto \|P_s\|_{\mathrm{HS}}^2\)</span> が、<span class="math inline">\(\bar{\mathsf G}\)</span> の上の、正型の関数であることを使う。固定する素点を一つずつ増やしながら、残りの項（<a class="ref" href="sec-PM-remaining.html#sec:PM-remaining">3.6</a>）と、主項（<a class="ref" href="sec-PM-main.html#sec:PM-main">3.7</a>）を当てはめる。</p>
+<p>（証明まで読んだ。）</p>
+<div class="env def" data-num="3.8.9" id="def:PM-factor"><p class="env-head"><span class="env-name">定義 3.8.9</span><span class="env-title">（二次モーメントの因子）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/SecondMoment.lean#L29"><code>BesselSeriesData.secondMomentFactor</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/SecondMoment.lean#L29"><span class="src">New/PoincareMap/SecondMoment.lean:29</span></a></p>
+<p><span class="math inline">\(\mathrm{fac}_{\mathrm{mom}}(b) = \dfrac{1 + 4/b^4}{1 - b^{-4}}\)</span>。</p>
+</div>
+<p><strong>この節のゴール</strong>（定理 <a class="ref" href="sec-PM-exits.html#thm:PM-moment">3.1.7</a> の、印 10 の形）。</p>
+<div class="env thm" data-num="3.8.10" id="thm:PM-moment-goal"><p class="env-head"><span class="env-name">定理 3.8.10</span><span class="env-title">（二次モーメント）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/SecondMoment.lean#L203"><code>BesselSeriesData.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/SecondMoment.lean#L203"><span class="src">New/PoincareMap/SecondMoment.lean:203</span></a></p>
+<p><span class="math inline">\(E\)</span> がヴェイユのデータを持ち、<span class="math inline">\(S\)</span> が条件を満たし、<strong>ベッセル系が局所の評価を持つ</strong>（定義 <a class="ref" href="sec-PM-real.html#def:PM-local-bounds">3.9.3</a>）とする。<span class="math inline">\(\rho\)</span> を <span class="math inline">\(\bar{\mathsf{G}}\)</span> の、有限次元の <span class="math inline">\(\mathcal{V}\)</span> の上のユニタリ表現とし、<span class="math inline">\((\rho, P)\)</span> が振幅の区画を持つとする。このとき <span class="math display">\[\sum_{s \in \bar{\mathsf{G}}}\bigl\|P^*\rho(s)P\bigr\|_{\mathrm{HS}}^2 \le \mathrm{fac}_{\mathrm{mom}}(b)\cdot\mathcal{D}_{\mathrm{main}} .\]</span></p>
+</div>
+<div class="env thm" data-num="3.8.11" id="thm:PM-hs-moment"><p class="env-head"><span class="env-name">定理 3.8.11</span><span class="env-title">（区画のノルムは、二次モーメント）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/SecondMoment.lean#L143"><code>BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_sq_eq_secondMoment</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/SecondMoment.lean#L169"><code>BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_adjoint_comp_sq_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/SecondMoment.lean#L143"><span class="src">New/PoincareMap/SecondMoment.lean:143</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/SecondMoment.lean#L169"><span class="src">New/PoincareMap/SecondMoment.lean:169</span></a></p>
+<p><span class="math inline">\((\rho, P)\)</span> が振幅の区画を持つとする。</p>
+<ol class="ol-arabicparen">
+<li><p>すべての <span class="math inline">\(s\)</span> について <span class="math inline">\(\|P_s\|_{\mathrm{HS}}^2 = \mathsf{E}(A^{\mathrm{full}}_{G(E)}, \{s\})\)</span>。この項は、<span class="math inline">\(S\)</span> の条件を要らない。</p></li>
+<li><p><span class="math inline">\(E\)</span> が 1 の原始 <span class="math inline">\(5040\)</span> 乗根を含み、<span class="math inline">\(S\)</span> が条件を満たすならば、<span class="math inline">\(\|P^*P\|_{\mathrm{HS}}^2 \le (1 + b^{-6})^2D_X\)</span>。</p></li>
+</ol>
+</div>
+<div class="env thm" data-num="3.8.12" id="thm:PM-moment-abstract"><p class="env-head"><span class="env-name">定理 3.8.12</span><span class="env-title">（正型の関数の和）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/SecondMoment.lean#L35"><code>BesselSeriesData.sum_secondMoment_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/SecondMoment.lean#L35"><span class="src">New/PoincareMap/SecondMoment.lean:35</span></a></p>
+<p><span class="math inline">\(S\)</span> が条件を満たし、<span class="math inline">\(E\)</span> がヴェイユのデータを持ち、ベッセル系が局所の評価を持つとする。<span class="math inline">\(\beta(s) = \mathsf{E}(A^{\mathrm{full}}_{G(E)}, \{s\})\)</span> とする。次の二つを仮定する。</p>
+<ul>
+<li><p>内積のある空間 <span class="math inline">\(\mathcal{H}\)</span> と、<span class="math inline">\(u : \bar{\mathsf{G}} \to \mathcal{H}\)</span> があって、すべての <span class="math inline">\(a, b\)</span> で <span class="math inline">\(\langle u(a), u(b)\rangle = \beta(a^{-1}b)\)</span>。</p></li>
+<li><p><span class="math inline">\(M^f\cdot\#\bar{R}_0\cdot\beta(1) \le \tfrac12\,(b^{6k})^{-\#\mathrm{Pl}_0}\,\mathcal{D}_{\mathrm{main}}\)</span>。</p></li>
+</ul>
+<p>このとき <span class="math display">\[\sum_{s \in \bar{\mathsf{G}}}\beta(s) \le \mathrm{fac}_{\mathrm{mom}}(b)\cdot\mathcal{D}_{\mathrm{main}} .\]</span></p>
+</div>
+<p><strong>どこから出るか</strong>（証明を読んだ）。</p>
+<ul>
+<li><p><strong>定理 <a class="ref" href="#thm:PM-moment-goal">3.8.10</a></strong>。<span class="math inline">\(u(s) = \rho(s)P(\rho(s)P)^*\)</span> とすると、<span class="math inline">\(\langle u(s), u(t)\rangle_{\mathrm{HS}} = \|P_{s^{-1}t}\|^2\)</span> である（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/HilbertSchmidt.lean#L250"><code>inner_hilbertSchmidtVector_translate</code></a>）。定理 <a class="ref" href="#thm:PM-hs-moment">3.8.11</a> で、これが <span class="math inline">\(\beta(s^{-1}t)\)</span> になる。</p></li>
+<li><p>第二の仮定は、定理 <a class="ref" href="#thm:PM-hs-moment">3.8.11</a> (2)、<span class="math inline">\((1 + b^{-6})^2 \le 4\)</span>、<span class="math inline">\(8M^f\mathcal{D}_{\mathrm{id}} \le (b^{6k})^{-\#\mathrm{Pl}_0}\mathcal{D}_{\mathrm{main}}\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/FixerBounds.lean#L115"><code>BesselSeriesData.eight_mul_M_pow_mul_identitySecondMoment_le</code></a>）から出る。そのうえで定理 <a class="ref" href="#thm:PM-moment-abstract">3.8.12</a> を使う。</p></li>
+<li><p><strong>定理 <a class="ref" href="#thm:PM-moment-abstract">3.8.12</a></strong>。</p>
+<ul>
+<li><p>組 <span class="math inline">\((F, d)\)</span> で、<span class="math inline">\(b^{6k\#F}\sum_{s \in \mathrm{Fix}_F(d)}\beta(s)\)</span> が最大のものを選ぶ（有限なので存在する）。<span class="math inline">\(F = \emptyset\)</span> と比べれば、<span class="math inline">\(\sum_{\mathrm{Fix}_F(d)}\beta \le \mathrm{fac}_{\mathrm{mom}}(b)\,(b^{6k})^{-\#F}\mathcal{D}_{\mathrm{main}}\)</span> を示せば足りる。</p></li>
+<li><p><span class="math inline">\(F = \mathrm{Pl}_0\)</span> のとき：スカラーの剰余類の分（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/FixerBounds.lean#L101"><code>BesselSeriesData.sum_secondMoment_inScalarCoset_le</code></a>、<span class="math inline">\(\beta \le \beta(1)\)</span>）と、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/FixerBounds.lean#L150"><code>BesselSeriesData.secondMoment_fixer_univ_le</code></a> を使う。</p></li>
+<li><p>そうでないとき：<span class="math inline">\(w \notin F\)</span> を取る。最大性から、<span class="math inline">\(w\)</span> で一つのベクトルを固定する元の分は、全体の <span class="math inline">\(b^{-6k}\)</span> 以下である。正型の関数についての補題（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/ClosedReductions.lean#L115"><code>BesselSeriesData.sum_not_isOpenElement_le</code></a>）で、開いていない元の分は全体の <span class="math inline">\(b^{-4}\)</span> 以下になる。開いた元の分は定理 <a class="ref" href="sec-PM-main.html#thm:PM-main-open">3.7.2</a> で抑える。</p></li>
+<li><p><span class="math inline">\(\Sigma \le (1 + 4b^{-4})(\cdots) + b^{-4}\Sigma\)</span> を <span class="math inline">\(\Sigma\)</span> について解いて、<span class="math inline">\(\mathrm{fac}_{\mathrm{mom}}(b)\)</span> が出る。</p></li>
+</ul></li>
+</ul>
+<div class="env ex" data-num="3.8.13" id="int:PM-moment"><p class="env-head"><span class="env-name">解釈 3.8.13</span><span class="env-title">（読み方）</span></p>
+
+<ul>
+<li><p><span class="math inline">\(\mathrm{fac}_{\mathrm{mom}}(b) = (1 + 4u)/(1 - u)\)</span>（<span class="math inline">\(u = b^{-4}\)</span>）は、丸めていない数である。分子の <span class="math inline">\(4u\)</span> は、主項（<span class="math inline">\((1 + b^{-4})^2\)</span> を丸めたもの）から来る。分母の <span class="math inline">\(1 - u\)</span> は、開いていない元の割合から来る。</p></li>
+<li><p>定理 <a class="ref" href="#thm:PM-moment-goal">3.8.10</a> の仮定には、ほぼ等長に無い「ベッセル系が局所の評価を持つ」が入る。主項（篩）がそれを使う。3.1 章の定理 <a class="ref" href="sec-PM-exits.html#thm:PM-moment">3.1.7</a> の「<span class="math inline">\(S\)</span>、<span class="math inline">\(\rho\)</span>、<span class="math inline">\(P\)</span> を定理 <a class="ref" href="sec-PM-exits.html#thm:PM-isometry">3.1.6</a> のとおり」には、この仮定が抜けている。</p></li>
+<li><p>定理 <a class="ref" href="#thm:PM-moment-abstract">3.8.12</a> は <span class="math inline">\(P\)</span> を取らない。正型の関数 <span class="math inline">\(\beta\)</span> についての主張である。二次モーメントの議論の本体は、「固定群の最大を取る」組合せと、主項の評価である。</p></li>
+<li><p>Lean の docstring では、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/SecondMoment.lean#L169"><code>BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_adjoint_comp_sq_le</code></a> の結論は「<span class="math inline">\(2D_X\)</span>」と書いてある。しかし主張は <span class="math inline">\((1 + b^{-6})^2D_X\)</span> である。</p></li>
+</ul>
+</div>
 
 <div class="pager"><span><a href="sec-PM-main.html">← 3.7 主項</a></span><span><a href="sec-PM-real.html">3.9 実素点の入力：離散系列の係数の周期 →</a></span></div></main></div></body></html>
