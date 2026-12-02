@@ -1001,3 +1001,7 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 人の指摘：c_B と同じく、#Ḡ も 0 でない自然数なので、外に出せるはず。Lean を読むと、その通り：`goodProjTranslate s = (#Ḡ : ℂ) • e₀ ∘ (s の作用)`（`AutomorphicForm/GoodProjection.lean:62`）。#Ḡ の役割は、e₀ の係数の分母を払うこと（`goodProjTranslate_mem_integralForm` が `isChar_card_mul_coeff.isIntegral` を使う）。大きさの側（`normSqAt_goodProjTranslate_le`）では、損をする側にしか出ない。定理 B の側（`Spanning`、`PoincareMap`）は像しか使わない。
 案：正規化の定数を c = c_B·#Ḡ（正の有理数）にまとめ、掛ける前の写像を e₀ s (c_ss⁻¹ 𝒫 φ) にする。c の性質：|c|_p = p^{g_p}·|#Ḡ|_p、log c ≤ −Σ gain log p + log #Ḡ + 誤差。掛ける前の写像の主張：大きさは「e₀ s はノルムを増やさない」（中心の冪等元は直交射影。候補 99 の結果に乗る）、割り切れ方は「e₀ s は、分母を高々 #Ḡ だけ増やす」。c_ss は、0 でない複素数というだけ（有理数でなく、式も無い）なので、同じようには出せない。
 候補 100 の続き。候補 99・100 が印になって届いてから、依頼にする。影響の範囲は c_B より広い（`goodProjTranslate`・`goodPoincare` を、定理 B の側も使う。主張は変わらず、定数倍の扱いが変わる見込み）。
+
+## 2026-12-02 の追記：候補 106（素数の文字を `p` に揃える。依頼した）
+
+定理 A の文書で、素数の文字が p と l に分かれていたのを、人の指摘で p に揃えた。Lean も、ファイルによって `p`（37 ファイル）と `l`（12 ファイル。`TwistedLattice`、`TheoremAIndex`、`RamifiedSources`、`PrimeLossBounds` の一部など）に分かれている。人が決めた：p にする。Lean も直す。候補 103 の後に、束縛変数と注釈を揃える依頼を出した。`E` の素点の `l` と、Lib は対象の外。

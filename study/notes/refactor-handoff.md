@@ -895,6 +895,12 @@ p = N の枝で、2n_m² ≤ b（`ValuationAtLevel` 192 行）と (ϱ+2)a ≤ mb
 
 **受け入れ**：`localSourceModule_spec`・`indexLe_normalizedPoincare` の主張と公理は不変。Lib に変更なし。段ごとに印を打ってよい。できない所は、理由を付けて戻す。
 
+### 依頼：素数の文字を `p` に揃える（候補 106。2026-12-02、人が決めた）
+
+New の中で、素数を表す束縛変数が、ファイルによって `p` と `l` に分かれている。snap-20261202-3 で、「素数であることの仮定つきの引数」の形（`(p : ℕ) [Fact p.Prime]` の類）を持つファイルを粗く数えると、`p` が 37、`l` が 12。`l` の側は、`Lattice/TwistedLattice`（`IndexLe`、`Carries`、`integralVectors` の `ι ∣ l`）、`UpperBound/TheoremAIndex`、`UpperBound/Divisibility/RamifiedSources`、`NumberTheory/Size/PrimeLossBounds` の一部（`invGainFactor`、`norm_invGainFactor`、`log_invGainFactor_le` の和の変数）、`ThetaLift/GoodProjectionLifts`、`ThetaLift/TargetLattice` など。
+**すること**：素数を表す変数を、宣言の引数・束縛変数・注釈の中の式とも、`p` に揃える（`hl` → `hp`、`ι ∣ l` → `ι ∣ p`、`δ_l` → `δ_p`、`e l` → `e p` など）。同じ宣言の中で `p` が別の意味で使われている所は、その別のものの名前を変える（何をどう変えたかを報告に書く）。`E` の素点を表す `l`（例外の素数の枝の `l ∈ Λ`、`inducedPlace` の値）は素数ではないので、対象の外（こちらは、後の名前の付け直しで扱う）。Lib は、今回は触らない（Lib の中の文字の揃え方は別に決める）。
+**順序**：機械的だが多くのファイルに触るので、候補 103 の後、印を付ける前に。**受け入れ**：主定理の主張（束縛変数の名前を除いて）と公理は不変。宣言の名前は変えない。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
