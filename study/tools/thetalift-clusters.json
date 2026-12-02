@@ -1,0 +1,14 @@
+{
+ "T1 降下の対（一般の持ち上げ W→V の設定）": ["New.ThetaLift.AuxiliaryPair","New.ThetaLift.Norms.VectorKernel","New.ThetaLift.Norms.LiftPairings","New.ThetaLift.Descent","New.ThetaLift.DescentPairSplitPlaces"],
+ "T2 補助の持ち上げのノルム（ラリス、D）": ["New.ThetaLift.Norms.AdjointThetaLift","New.ThetaLift.GoodLifts"],
+ "T3 組の持ち上げ U(1)→U(n) と L 値": ["New.ThetaLift.HeckeValues.CriticalCharacterPairLift","New.ThetaLift.HeckeValues.CharacterLiftNorm","New.ThetaLift.HeckeValues.CentralAction","New.ThetaLift.HeckeValues.MonomialWeylCoefficients","New.ThetaLift.HeckeValues.PairLiftGaloisEquivariance","New.ThetaLift.HeckeValues.PairLiftConjugateNorm","New.ThetaLift.PairLifts.AlgebraicPart"],
+ "T4 組の持ち上げの整性と大きさ（jet を使う）": ["New.ThetaLift.HeckeValues.NormalizedPairLiftExpansion","New.ThetaLift.HeckeValues.AlgebraicPartIntegrality","New.ThetaLift.HeckeValues.AlgebraicPartJetBounds","New.ThetaLift.HeckeValues.TameCharacterMeasures"],
+ "T5 定値の核の正規化と大きさ": ["New.ThetaLift.Norms.DefiniteKernelScale","New.ThetaLift.Norms.DefiniteKernelSize","New.ThetaLift.PairLifts.StandardKernelTranslation"],
+ "T6 核のゲージと共役の伸び": ["New.ThetaLift.Chain.KernelGauge","New.ThetaLift.Chain.SchurJetGauge","New.ThetaLift.Chain.KernelConjugateGrowth"],
+ "T7 一般の鎖と平行移動の許容結合": ["New.ThetaLift.LiftChains","New.ThetaLift.AdmissibleTranslateCombinations","New.ThetaLift.VacuumDatumCombinations"],
+ "T8 辺の対の評価（シーソーの局所）": ["New.ThetaLift.EdgePairs"],
+ "T9 上の列の持ち上げ X_j（D）": ["New.ThetaLift.ColumnLiftData","New.ThetaLift.ChainDatumExpansion","New.ThetaLift.TranslationSupport","New.ThetaLift.FinalRestriction","New.ThetaLift.RamifiedLiftVanishing","New.ThetaLift.RankTwistSpaceCharacter"],
+ "T10 上の列の p 進と大きさ（レベルの素数、ヘッケの移し）": ["New.ThetaLift.Chain.LiftsAtLevelPrime","New.ThetaLift.Chain.HeckeTransfer","New.ThetaLift.Chain.ChainValuation","New.ThetaLift.Chain.ChainConjugateNorm","New.ThetaLift.LiftLawsModuloN"],
+ "T11 下の列の持ち上げ Y_j（D）": ["New.ThetaLift.RowLiftData","New.ThetaLift.RowChain","New.ThetaLift.Chain.RowChainLift","New.ThetaLift.TargetLattice","New.ThetaLift.GoodProjectionLifts","New.ThetaLift.SecondMoment"],
+ "T12 重み付きの三角の鎖（線形代数）": ["New.ThetaLift.Chain.WeightedTriangleChains"]
+}

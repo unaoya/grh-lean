@@ -1,0 +1,14 @@
+{
+ "A1 空間 Y_j・W_j と次数付け": ["New.AutomorphicForm.Spaces"],
+ "A2 選んだ素点とひねりのレベル": ["New.AutomorphicForm.Levels.ChosenLevel","New.AutomorphicForm.Levels.TwistLevels","New.AutomorphicForm.Levels.TwistLevelContainment","New.AutomorphicForm.Levels.ExchangeModuli","New.AutomorphicForm.Levels.FirstFactorModulus","New.AutomorphicForm.Levels.StandardLevelBlocks","New.AutomorphicForm.ChosenLevelPlaces"],
+ "A3 源のレベルと源の形式 X_j": ["New.AutomorphicForm.Levels.SourceLevel","New.AutomorphicForm.Levels.SourceLevelMembership","New.AutomorphicForm.SourceForms"],
+ "A4 レベルの素数 N と Up": ["New.AutomorphicForm.Levels.UpOperator","New.AutomorphicForm.Levels.LevelPrimeSourceForms","New.AutomorphicForm.Levels.LevelPrimeColength"],
+ "A5 分岐した源の形式と短い形式": ["New.AutomorphicForm.RamifiedSourceForms","New.AutomorphicForm.RamifiedShortSpanning","New.AutomorphicForm.ShortForms"],
+ "A6 主・良い・目標の形式と射影": ["New.AutomorphicForm.Forms","New.AutomorphicForm.GoodProjection","New.AutomorphicForm.GoodFormMultiplicities"],
+ "A7 ヘッケ固有系": ["New.AutomorphicForm.HeckeEigensystems"],
+ "A8 ヘッケの辺と単因子": ["New.AutomorphicForm.HeckeEdges","New.AutomorphicForm.HeckeEdgeCoordinates","New.AutomorphicForm.MarkedHeckeOperators"],
+ "A9 類の数": ["New.AutomorphicForm.ClassCounts"],
+ "A10 ベッセル周期とポアンカレ写像の定義": ["New.AutomorphicForm.BesselPeriod","New.AutomorphicForm.LevelTrace"],
+ "A11 小道具（ゲージ・指数・対角の重さ）": ["New.AutomorphicForm.GaugeBounds","New.AutomorphicForm.ExponentialSupremum","New.AutomorphicForm.DiagonalWeight"],
+ "A12 剰余類の和で積分（シーソー用）": ["New.AutomorphicForm.Levels.IntegralAsCosetSum"]
+}
