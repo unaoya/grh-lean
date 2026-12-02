@@ -98,7 +98,7 @@
 ## 今の状態
 
 - **2026-12-02：レーン D の作業フォルダ `grh-edit` は、`grh-par-d` に名前が変わった（枝は `par-d`）。この文書の下の方に残る `grh-edit` は、`grh-par-d` と読み替える。**差分メモ `SNAPSHOTS.md` と印ごとの表は `grh-export/` を読む。公開用の写しの取り出しは `zsh study/tools/publish_refactored.sh grh-export <印>`（`grh-export` が印を持つ）。メインが読むのは、途中は `grh-par-verified/`、区切りは印（`grh-export/` → `grh-snapshot/`）。
-- メインが最後に取り込んだ印：`snap-20261203-3`（コミット `7808ac7`。2026-12-03 に取り込んだ。起点は `snap-20261203-2`）。次の差分の起点は、この印。
+- メインが最後に取り込んだ印：`snap-20261203-4`（コミット `df9b25a`。2026-12-03 に取り込んだ。起点は `snap-20261203-3`）。次の差分の起点は、この印。
 - 調査用のフォルダ `grh-snapshot/`：この印の時点。`grh-export/` を写したもの（ビルドの成果物は無い。Lean の表は `grh-export/snapshots/<印>/tables/` を `rebuild_data.sh --tables` で取り込む）。
 - PDF（`mainproof`、`endgame-grh`）：宣言の名前と場所は、この印に合わせた。名前の付け替えは 111（道具で 68、手で 43：形式の空間の名前、組の持ち上げの名前、交換の係数の補題など）。文書が名前で引く宣言のうち、主張が変わったもの 133 個と、無くなった `RowColExchangeIdentity` について、**文書の記述を新しい主張に合わせる作業は、これから**（レーン D の書き換え——積分、出口と段、組、定理 ②——が、主張を弱くしていないか・名前が中身に合っているかも、そのとき見る）。
 - `grh-refactored/`：この印で取り出し直した（951 ファイル）。`CONTENTS.md` は、行数・題を合わせ、無くなったファイルの行を消し、新しいファイルの行を足し、Lib の新しい二段めのフォルダ 19 個（37 ファイル）の見出しと一行の説明を書いた。`INDEX.md` は、動いたファイルのパス 36 か所を付け替えた。
@@ -1782,7 +1782,11 @@ New/MainInequality/
 3. **消さずに、一覧で報告するもの**（冒頭の注釈で主結果とされているのに、使われていないもの。途中で証明の筋が変わった跡かもしれないので、人が見る）：`PadicHodge/KummerCharts/Bicommutant` の $S[E/p]$ の閉包の 5 宣言、`PadicHodge/Kisin/RadiusLemma` の 2 宣言、`ClassField/HeckeCharacter/SplittingCharacters` の分裂指標の言い換えの 8 宣言。ほかにも、注釈が主結果と書いているものが見つかれば、同じ扱いに。
 4. 消した後、冒頭の注釈の「主な結果」の一覧が、中身と合っているかを見る（消した宣言を挙げたままにしない）。
 
-**New の側**（下調べで、`star_inequality` の閉包の外と分かっている宣言：Setting・NumberTheory で約 20、YoungDiagram で 14。`study/notes/findings-setting-numbertheory-structure.md` 8.2 節、`findings-youngdiagram-structure.md` 7.2 節）は、主不等式の後の側（判定法、D の存在）が使うものを含むので、今回は対象にしない。
+**New の側も対象にする（2026-12-03 の追加。人が決めた）。**基準は、**最後の定理（五つの主定理。リーマン予想の証明）に使うかどうか**。主不等式（`star_inequality`）の証明に入らない、というだけでは、使われていないとは言わない（判定法、D の存在、零点、素数定理は、主不等式の後で使う）。
+- 一覧：`study/notes/new-unreached-from-main-snap-20261203-4.tsv`（225 宣言。定理 200、定義 25。モジュール、名前、種類）。五つの主定理（`Main`、`Statements` の宣言）から、依存をたどって届かない `New` の宣言。自動生成の名前と instance は除いてある。**simp の補題、構造体に付く補題は除いていない**（`_apply`、`_val`、`_eq` の形のものが多い）。依存のデータに出ない使われ方があるので、消してビルドで確かめる。
+- フォルダごとの数：PoincareMap 32、NumberTheory 28、LowerBound 27、GoodTwists 26、LinearAlgebra 19、ThetaLift 18、AutomorphicForm 15、Exchange 14、YoungDiagram 13、JetEstimates 8、UpperBound 7、ProductFormula 6、HeckeColength 5、ほか 7。
+- **書き換えの途中のレーンの担当分**（候補 127、131、138 などで足した一般の形で、まだ使い手が無いもの。例：`New/LinearAlgebra/MinorNorm` の補題）は、そのレーンが「これから使う」と判断したものを残し、報告に書く。使う見込みの無いものは消す。
+- Lib の一覧（`lib-unused-candidates.tsv`、237）は、下調べが simp・構造体の欄を除いて作ったもの。同じ基準（五つの主定理から届かない）で数えると、いまの版で 369。差の分（simp の補題など）も、消してビルドが通るなら、消してよい。
 
 **報告。**消した数、残した数と理由、3 の一覧。五つの主定理と Statements は不変。
 
