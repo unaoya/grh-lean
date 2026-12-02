@@ -390,8 +390,7 @@ lemma exists_rootsOfUnity_ellVal_eval_le (s₀ : ℕ) {m : ℕ} (hm : 1 ≤ m) {
     ENNReal.coe_toNNReal (ENNReal.sum_ne_top.2 fun p _ ↦ hβ p.1)
   have hrm : 0 < r / m := by positivity
   let h₀ := evaluationRootCutoff (ℓ := ℓ) s₀ hrm B hε
-  obtain ⟨ζ₀, hζ₀⟩ := exists_isPrimitiveRoot_pow (ℓ := ℓ) h₀
-  have h_roots := evaluationRootCutoff_spec_of_primitiveRoot (ℓ := ℓ) s₀ hrm B hε hζ₀
+  have h_roots := evaluationRootCutoff_spec (ℓ := ℓ) s₀ hrm B hε
   refine ⟨h₀, fun σ _ P x h_card hx hP ↦ ?_⟩
   let Ppow (p : ι × Set.Icc 1 m) : MvPolynomial σ (intQpBar ℓ) :=
     aeval (fun u : σ ↦ ((1 + X u) ^ (p.2 : ℕ) - 1 : MvPolynomial σ (intQpBar ℓ))) (P p.1)

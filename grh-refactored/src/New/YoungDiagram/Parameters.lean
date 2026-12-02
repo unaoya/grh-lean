@@ -291,14 +291,20 @@ lemma card_gridIndex_mod_two (z : Bool) (i j : ℕ) :
   | zero => induction j <;> grind [D.r_odd, D.t_odd]
   | succ i ih => grind [D.t_odd]
 
+/-- If the index increases by at least `c`, the weight increases by at least `c * D.gap`. -/
+lemma liftWeight_add_mul_gap_le {a b c : ℕ} (h : a + c ≤ b) :
+    D.liftWeight a τ + c * D.gap ≤ D.liftWeight b τ := by
+  have h_mul := Nat.mul_le_mul_right D.gap h
+  rw [add_mul] at h_mul
+  simp only [D.liftWeight_eq]
+  omega
+
 /-- The weights `D.liftWeight a τ` increase by at least `D.gap` from `a` to any `b > a`, and by at
 least `2 * D.gap` if `b > a + 1`. -/
 lemma liftWeight_add_gap_le (a b : ℕ) (hab : a < b) :
     D.liftWeight a τ + (if a + 1 < b then 2 else 1) * D.gap ≤ D.liftWeight b τ := by
-  have h_succ (c : ℕ) : D.liftWeight (c + 1) τ = D.liftWeight c τ + D.gap := by grind
-  induction hab with
-  | refl => simp [h_succ]
-  | step hab ih => grind
+  apply D.liftWeight_add_mul_gap_le τ
+  split_ifs <;> omega
 
 local grind_pattern liftWeight_add_gap_le => D.liftWeight a τ, D.liftWeight b τ
 
@@ -479,8 +485,8 @@ lemma gap_le_liftWeight_succ (l : ℕ) : D.gap ≤ D.liftWeight (l + 1) τ := D.
 the gap `D.gap`. -/
 lemma liftWeight_succ_add_gap_le {l l' : ℕ} (h_lt : l < l') :
     D.liftWeight (l + 1) τ + D.gap ≤ D.liftWeight (l' + 1) τ := by
-  have h_mul : (l + 1 + 1) * D.gap ≤ (l' + 1) * D.gap := Nat.mul_le_mul_right D.gap (by omega)
-  grind
+  simpa only [one_mul] using
+    D.liftWeight_add_mul_gap_le τ (a := l + 1) (b := l' + 1) (c := 1) (by omega)
 
 /-- For `p < D.posRank j = D.k + j - 1`, the entry `p` of the target parameter at the infinite place
 `τ` lies at least `D.halfGap` above the centre `-D.liftWeight j τ`: `D.halfGap ≤ D.targetParameter τ
@@ -696,13 +702,11 @@ lemma three_mul_halfGap_le_abs_targetParameter_add_liftWeight {n l : ℕ} (hl : 
   have h_above : n + 2 - D.k < o + l + 1 →
       D.liftWeight (n + 2 - D.k) τ + D.gap ≤ D.liftWeight (o + l + 1) τ := by
     intro h_lt
-    have h_le := D.liftWeight_add_gap_le τ _ _ h_lt
-    split_ifs at h_le <;> omega
+    simpa only [one_mul] using D.liftWeight_add_mul_gap_le τ (c := 1) (by omega)
   have h_below : o + l + 2 < n + 2 - D.k →
       D.liftWeight (o + l + 1) τ + 2 * D.gap ≤ D.liftWeight (n + 2 - D.k) τ := by
     intro h_lt
-    have h_le := D.liftWeight_add_gap_le τ (o + l + 1) (n + 2 - D.k) (by omega)
-    rwa [ite_eq_left h_lt] at h_le
+    exact D.liftWeight_add_mul_gap_le τ (by omega)
   have h_far : 2 * D.gap ≤ D.liftWeight (o + l + 1) τ := D.nat_le_of_hasLogBound
   rw [targetParameter_eq, le_abs]
   split_ifs <;> omega

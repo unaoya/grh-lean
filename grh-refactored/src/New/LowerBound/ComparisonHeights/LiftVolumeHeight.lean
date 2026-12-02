@@ -556,7 +556,7 @@ lemma normSqAt_comparisonOp_le (j : D.LiftIndex) (φ : (D.descentPair (1 : D.Twi
           rw [sqrt_sq h_hook.le]
           ring
     rw [WithLp.ofLp_sum, Finset.sum_apply, mul_assoc, ← nsmul_eq_mul]
-    exact (sqrt_weylNormSq_sum_le σ univ _).trans (sum_le_card_nsmul _ _ _ fun a _ ↦ h_term a)
+    exact sqrt_weylNormSq_sum_le_card_nsmul σ univ _ fun a _ ↦ h_term a
   have h_tupleNormSq : formTupleNormSq σ (∑ a : TightFrameIndex j, c a • f a) ≤
       Fintype.card (ChoiceIndex j × D.SecondFactorClasses) *
         (Fintype.card (TightFrameIndex j) * (D.chosenGroupOrder * hk ^ 2)) ^ 2 * S := by
@@ -762,6 +762,25 @@ lemma mFoldTwist_one_pow (j : ℕ) : (1 : D.MFoldTwist).pow j = (TameChar.one : 
   rw [TameChar.pow]
   congr 1 <;> exact one_pow j
 
+/-- Assemble the archimedean bound of the fixed denominator and the projection bounds at each
+finite place into a height bound for the quotient. -/
+private lemma heightLe_det_liftCompression_div {j : D.LiftIndex}
+    {U : ∀ ϑ : D.Twist, End ℂ (D.descentPair ϑ j).FormV} (hU : IsComparisonOperator j U)
+    {θ : PrimePadicIso → D.MFoldTwist}
+    (h_coprime : ∀ ι : PrimePadicIso, (ι.prime : ℕ).Coprime (θ ι).normQ)
+    (h_ne : (liftCompression U 1).det ≠ 0) {β : ℕ → ℝ} {B : ℝ}
+    (h_local : ∀ ι : PrimePadicIso, D.ClearsProjection ι.iso ((θ ι).powTwist j) j (β ι.prime))
+    (h_sum : ∀ T : Finset ℕ, (∀ p ∈ T, p.Prime) → ∑ p ∈ T, β p ≤ B) :
+    let d := finrank ℂ (D.GoodForm (D.spaceW j))
+    HeightLe (d * (3 * (D.f * D.m * D.b * D.logB ^ 2)) + d * (D.r * B))
+      fun ι : PrimePadicIso ↦ (liftCompression U ((θ ι).powTwist j)).det / (liftCompression U 1).det := by
+  intro d
+  refine HeightLe.of_mul_le (e := fun p : ℕ ↦ d * (D.r * β p)) h_ne
+    hU.norm_map_det_liftCompression_le (fun ι ↦ ?_) fun T hT ↦ ?_
+  · simpa only [mul_div_cancel₀ _ h_ne] using
+      hU.norm_padic_det_liftCompression_le ((θ ι).powTwist j) ι (h_coprime ι) (h_local ι)
+  · grw [← mul_sum, ← mul_sum, h_sum T hT]
+
 /-- The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio
 `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`.
 Here `d = D.targetDim` is the dimension of the good forms, `k = D.k = D.r + 1 - D.m`,
@@ -787,18 +806,10 @@ lemma heightLe_liftDeterminant_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ 
   have h_ratio : ∀ ϑ : D.Twist, heckeValueProd j ϑ / heckeValueProd j 1 ≠ 0 := hU.ratio_ne_zero
   have hΔ_ne (ϑ : D.Twist) : Δ ϑ ≠ 0 :=
     right_ne_zero_of_mul ((h_cancel ϑ).trans_ne (mul_ne_zero hC (pow_ne_zero d (h_ratio ϑ))))
-  have h_arch (σ : ℂ ≃+* ℂ) : ‖σ (Δ 1)‖ ≤ exp (d * (3 * A)) := hU.norm_map_det_liftCompression_le σ
-  have h_padic (ι : PrimePadicIso) :
-      ‖ι.iso (Δ ((θ ι).powTwist j))‖ ≤ exp (d * (D.r * β ι.prime)) :=
-    hU.norm_padic_det_liftCompression_le ((θ ι).powTwist j) ι (hθ.coprime ι)
-      (hβ_denom ι).clearsProjection
-  -- Take `Δ 1` as the denominator; its conjugates and the norms of `Δ ξ` at `ι` bound the height.
   have h_height : HeightLe (d * (3 * A) + d * (D.r * D.denominatorBudget))
-      fun ι : PrimePadicIso ↦ Δ ((θ ι).powTwist j) / Δ 1 := by
-    refine .of_mul_le (e := fun p : ℕ ↦ d * (D.r * β p)) (hΔ_ne 1) h_arch (fun ι ↦ ?_)
-      fun T hT ↦ ?_
-    · simpa only [mul_div_cancel₀ _ (hΔ_ne 1)] using h_padic ι
-    · grw [← mul_sum, ← mul_sum, hβ_sum T hT]
+      fun ι : PrimePadicIso ↦ Δ ((θ ι).powTwist j) / Δ 1 :=
+    heightLe_det_liftCompression_div (θ := θ) hU hθ.coprime (hΔ_ne 1)
+      (fun ι ↦ (hβ_denom ι).clearsProjection) hβ_sum
   refine (h_height.mul ((heightLe_inv_heckeValueProd_div hθ j).pow d)).mono ?_ fun ι ↦ ?_
   · have h_bound : 3 * A + D.r * D.denominatorBudget +
       (10 * D.m * D.x₁ + D.k * (6 * D.denominatorBudget - D.directionAmount)) ≤

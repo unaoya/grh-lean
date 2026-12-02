@@ -2,6 +2,8 @@ module
 
 public import New.ElementaryDivisors.Edges
 public import New.ElementaryDivisors.FrobeniusFactors
+public import New.ElementaryDivisors.InvariantAverage
+public import New.ElementaryDivisors.TensorProductFunctionals
 
 /-!
 # Averaging: removing the terms of large defect in all Levi translates at once
@@ -72,171 +74,6 @@ noncomputable section
 namespace New
 
 open MvPolynomial Matrix IsLocalRing Function Module PiTensorProduct Finset Fintype Ideal Average
-
-/-! ### Tensor products of linear forms on polynomials -/
-
-section TensorDual
-
-variable {ι σ R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
-
-/-- A linear form on polynomials is determined by its values on the monomials. -/
-lemma map_eq_sum_coeff_mul (m : Dual R (MvPolynomial σ R)) (ψ : MvPolynomial σ R) :
-    m ψ = ∑ α ∈ ψ.support, ψ.coeff α * m (monomial α 1) := by
-  conv_lhs => rw [ψ.as_sum, map_sum]
-  exact sum_congr rfl fun α _ ↦ by
-    rw [← smul_eq_mul, ← map_smul, smul_monomial, smul_eq_mul, mul_one]
-
-/-- If for each exponent `α` either `z` divides the coefficient of `α` in `ψ` or the linear form `m`
-vanishes on the monomial of exponent `α`, then `z` divides `m ψ`. -/
-lemma dvd_map_of_forall_monomial {m : Dual R (MvPolynomial σ R)} {ψ : MvPolynomial σ R} {z : R}
-    (h_all : ∀ α : σ →₀ ℕ, ¬z ∣ ψ.coeff α → m (monomial α 1) = 0) : z ∣ m ψ := by
-  rw [map_eq_sum_coeff_mul]
-  exact dvd_sum fun α _ ↦ by
-    by_cases h_dvd : z ∣ ψ.coeff α <;> simp [h_all α, h_dvd, dvd_mul_of_dvd_left]
-
-/-- The tensor product of linear forms `l j` on polynomials in disjoint blocks of variables: the
-product of the forms on `⨂_ι R[X_σ]`, pulled back along `R[X_{ι × σ}] → ⨂_ι R[X_σ]`. -/
-def tensorDual (l : ι → Dual R (MvPolynomial σ R)) : Dual R (MvPolynomial (ι × σ) R) :=
-  dualDistrib (tprod R l) ∘ₗ
-    (aeval fun v : ι × σ ↦ singleAlgHom v.1 (X v.2) :
-      MvPolynomial (ι × σ) R →ₐ[R] PiTensorProduct R fun _ : ι ↦ MvPolynomial σ R).toLinearMap
-
-/-- On a product of polynomials `f j`, one in each block, the tensor product of the forms `l j` is
-the product of the values `l j (f j)`. -/
-lemma tensorDual_prod_rename (l : ι → Dual R (MvPolynomial σ R)) (f : ι → MvPolynomial σ R) :
-    tensorDual l (∏ j : ι, rename (fun v : σ ↦ (j, v)) (f j)) = ∏ j : ι, l j (f j) := by
-  let Ψ : MvPolynomial (ι × σ) R →ₐ[R] PiTensorProduct R fun _ : ι ↦ MvPolynomial σ R :=
-    aeval fun v : ι × σ ↦ singleAlgHom v.1 (X v.2)
-  have h_block (j : ι) : Ψ.comp (rename fun v : σ ↦ (j, v)) =
-      singleAlgHom (A := fun _ : ι ↦ MvPolynomial σ R) j := algHom_ext fun v ↦ by simp [Ψ]
-  have hΨ : Ψ (∏ j : ι, rename (fun v : σ ↦ (j, v)) (f j)) = tprod R f := by
-    simp [← Ψ.comp_apply, h_block, ← tprod_prod, univ_prod_mulSingle]
-  rw [tensorDual, LinearMap.comp_apply, AlgHom.toLinearMap_apply, hΨ, dualDistrib_apply]
-
-/-- On the monomial of exponent `ν`, the tensor product of the forms `l j` is the product of the
-values of `l j` at the monomials of exponent `ν.curry j`, the parts of `ν` in the blocks. -/
-lemma tensorDual_monomial [Fintype σ] (l : ι → Dual R (MvPolynomial σ R)) (ν : ι × σ →₀ ℕ) :
-    tensorDual l (monomial ν 1) = ∏ j : ι, l j (monomial (ν.curry j) 1) := by
-  simp [← tensorDual_prod_rename, monomial_eq, prod_prod_type]
-
-/-- The value of the tensor product of the forms `l j` at `f` is the sum over the monomials of `f`
-of the coefficient times the product of the values of the `l j` at the parts of the monomial. -/
-lemma tensorDual_eq_sum [Fintype σ] (l : ι → Dual R (MvPolynomial σ R))
-    (f : MvPolynomial (ι × σ) R) :
-    tensorDual l f = ∑ ν ∈ f.support, f.coeff ν * ∏ j : ι, l j (monomial (ν.curry j) 1) := by
-  simp only [map_eq_sum_coeff_mul (tensorDual l) f, tensorDual_monomial]
-
-/-- If the form in each block is `evalAtOne z`, that is `z` times the evaluation at the identity
-matrix, then the tensor product of the forms is `z` to the number of blocks times the evaluation at
-the identity matrix in every block. -/
-lemma tensorDual_evalAtOne {k : ℕ} {A : Type} [CommRing A] (z : A)
-    (f : MvPolynomial (ι × Fin k × Fin k) A) :
-    tensorDual (fun _ : ι ↦ evalAtOne z) f = z ^ Fintype.card ι *
-      eval (fun v : ι × Fin k × Fin k ↦ vec (1 : Matrix (Fin k) (Fin k) A) v.2) f := by
-  rw [tensorDual_eq_sum, eval_eq', mul_sum]
-  refine sum_congr rfl fun ν _ ↦ ?_
-  simp [evalAtOne_apply, eval_monomial, prod_prod_type, prod_mul_distrib, mul_left_comm]
-
-/-- Apply the forms `l i` in all blocks `i ≠ j` of variables; a polynomial in the block `j`
-remains. A monomial of exponent `ν` gives the product of the values of the `l i` at its parts
-`ν.curry i`, times the monomial of exponent `ν.curry j`. -/
-def tensorDualExcept (l : ι → Dual R (MvPolynomial σ R)) (j : ι) (f : MvPolynomial (ι × σ) R) :
-    MvPolynomial σ R :=
-  ∑ ν ∈ f.support,
-    (f.coeff ν * ∏ i ∈ univ.erase j, l i (monomial (ν.curry i) 1)) • monomial (ν.curry j) 1
-
-/-- Applying a form `m` to `tensorDualExcept l j f`, the polynomial left in the block `j` after the
-forms `l i` are applied in the other blocks, gives `tensorDual (update l j m) f`: the tensor product
-of the forms with `l j` replaced by `m`. -/
-lemma map_tensorDualExcept [Fintype σ] (l : ι → Dual R (MvPolynomial σ R)) (j : ι)
-    (m : Dual R (MvPolynomial σ R)) (f : MvPolynomial (ι × σ) R) :
-    m (tensorDualExcept l j f) = tensorDual (update l j m) f := by
-  rw [tensorDual_eq_sum, tensorDualExcept, map_sum]
-  refine sum_congr rfl fun ν _ ↦ ?_
-  have h_rest : ∀ i ∈ univ.erase j, update l j m i = l i :=
-    fun i hi ↦ update_of_ne (ne_of_mem_erase hi) m l
-  simp +contextual [← prod_erase_mul _ _ (mem_univ j), h_rest, mul_assoc]
-
-open scoped Classical in
-/-- Monomials surviving the contractions outside block `j`, with the specified block and
-coefficient not divisible by `z`. -/
-noncomputable def exceptionalExponents (l : ι → Dual R (MvPolynomial σ R)) (j : ι)
-    (f : MvPolynomial (ι × σ) R) (z : R) (α : σ →₀ ℕ) : Finset (ι × σ →₀ ℕ) :=
-  f.support.filter fun ν ↦ ν.curry j = α ∧ ¬z ∣ f.coeff ν ∧
-    ∀ i ≠ j, l i (monomial (ν.curry i) 1) ≠ 0
-
-lemma exceptionalExponents_spec {l : ι → Dual R (MvPolynomial σ R)} {j : ι}
-    {f : MvPolynomial (ι × σ) R} {z : R} {α : σ →₀ ℕ} {ν : ι × σ →₀ ℕ}
-    (hν : ν ∈ exceptionalExponents l j f z α) :
-    ν.curry j = α ∧ ¬z ∣ f.coeff ν ∧ ∀ i ≠ j, l i (monomial (ν.curry i) 1) ≠ 0 := by
-  classical
-  exact (Finset.mem_filter.1 hν).2
-
-/-- If the contraction fails divisibility, the exceptional support is nonempty. -/
-lemma exceptionalExponents_nonempty {l : ι → Dual R (MvPolynomial σ R)} {j : ι}
-    {f : MvPolynomial (ι × σ) R} {z : R} {α : σ →₀ ℕ}
-    (h_coeff : ¬z ∣ (tensorDualExcept l j f).coeff α) :
-    (exceptionalExponents l j f z α).Nonempty := by
-  classical
-  by_contra h
-  apply h_coeff
-  simp only [tensorDualExcept, coeff_sum, coeff_smul, coeff_monomial, smul_eq_mul]
-  refine dvd_sum fun ν hν ↦ ?_
-  by_cases h_part : ν.curry j = α
-  · by_cases h_dvd : z ∣ f.coeff ν
-    · simpa [h_part] using h_dvd.mul_right _
-    · have h_not : ¬ ∀ i ≠ j, l i (monomial (ν.curry i) 1) ≠ 0 :=
-        fun hn ↦ h ⟨ν, Finset.mem_filter.2 ⟨hν, h_part, h_dvd, hn⟩⟩
-      push Not at h_not
-      obtain ⟨i, hi, h_zero⟩ := h_not
-      rw [prod_eq_zero (mem_erase.2 ⟨hi, mem_univ i⟩) h_zero]
-      simp
-  · simp [h_part]
-
-/-- Read block exponents in letter, row and column order. -/
-def blockExponentKey {N k : ℕ} [NeZero N] (ν : ZMod N × Fin k × Fin k →₀ ℕ) :
-    List (List (List ℕ)) :=
-  List.ofFn fun s : Fin N ↦ List.ofFn fun i : Fin k ↦ List.ofFn fun j : Fin k ↦
-    ν (ZMod.finEquiv N s, i, j)
-
-lemma blockExponentKey_injective {N k : ℕ} [NeZero N] :
-    Function.Injective (blockExponentKey (N := N) (k := k)) := by
-  intro v w h
-  ext ⟨s, i, j⟩
-  obtain ⟨s, rfl⟩ := (ZMod.finEquiv N).surjective s
-  exact congrFun (List.ofFn_injective (congrFun (List.ofFn_injective
-    (congrFun (List.ofFn_injective h) s)) i)) j
-
-/-- The first exceptional exponent in the lexicographic order of its coefficient table. -/
-noncomputable def firstExceptionalExponent {N k : ℕ} [NeZero N]
-    {l : ZMod N → Dual R (MvPolynomial (Fin k × Fin k) R)} {j : ZMod N}
-    {f : MvPolynomial (ZMod N × Fin k × Fin k) R} {z : R} {α : Fin k × Fin k →₀ ℕ}
-    (h : ¬z ∣ (tensorDualExcept l j f).coeff α) : ZMod N × Fin k × Fin k →₀ ℕ :=
-  letI := LinearOrder.lift' blockExponentKey (blockExponentKey_injective (N := N) (k := k))
-  (exceptionalExponents l j f z α).min' (exceptionalExponents_nonempty h)
-
-/-- The selected block exponent supplies the original nondivisibility witness. -/
-lemma firstExceptionalExponent_spec {N k : ℕ} [NeZero N]
-    {l : ZMod N → Dual R (MvPolynomial (Fin k × Fin k) R)} {j : ZMod N}
-    {f : MvPolynomial (ZMod N × Fin k × Fin k) R} {z : R} {α : Fin k × Fin k →₀ ℕ}
-    (h : ¬z ∣ (tensorDualExcept l j f).coeff α) :
-    let ν := firstExceptionalExponent h
-    ν.curry j = α ∧ ¬z ∣ f.coeff ν ∧ ∀ i ≠ j, l i (monomial (ν.curry i) 1) ≠ 0 := by
-  classical
-  let := LinearOrder.lift' blockExponentKey (blockExponentKey_injective (N := N) (k := k))
-  exact exceptionalExponents_spec ((exceptionalExponents l j f z α).min'_mem
-    (exceptionalExponents_nonempty h))
-
-/-- The polynomial in the block `j` that remains of `f` after the forms `l i` are applied in the
-blocks `i ≠ j` has at most the degree of `f` in the block `j`. -/
-lemma tensorDualExcept_mem_restrictTotalDegree (l : ι → Dual R (MvPolynomial σ R)) (j : ι)
-    {f : MvPolynomial (ι × σ) R} {D : ℕ}
-    (h_degree : ∀ ν : ι × σ →₀ ℕ, f.coeff ν ≠ 0 → (ν.curry j).degree ≤ D) :
-    tensorDualExcept l j f ∈ restrictTotalDegree σ R D := by
-  exact Submodule.sum_mem _ fun ν hν ↦ Submodule.smul_mem _ _ <| (mem_restrictTotalDegree ..).2 <|
-    (totalDegree_monomial_le _ _).trans (h_degree ν (mem_support_iff.1 hν))
-
-end TensorDual
 
 namespace FrobeniusCycle
 
@@ -445,9 +282,8 @@ lemma abs_weight_div_sub_defect_le [IsDomain O] [CharZero O] {a r : Fin k} {ℓ 
       (T.substitutionOperator r ℓ n (T.conjFrobGenericMatrix g) β γ)).coeff α := by
     contrapose! h_coeff with h_all
     simpa [contractOtherCopies, coeff_sum] using dvd_sum fun γ _ ↦ (h_all γ).mul_left _
-  let ν := firstExceptionalExponent hγ
-  obtain ⟨h_part, hν, h_ne_zero⟩ := firstExceptionalExponent_spec hγ
-  change ν.curry j = α at h_part
+  obtain ⟨ν, hν_mem⟩ := exceptionalExponents_nonempty hγ
+  obtain ⟨h_part, hν, h_ne_zero⟩ := exceptionalExponents_spec hν_mem
   -- An invariant form kills the monomials whose row and column weights differ, so the copies
   -- `i ≠ j` contribute nothing to the weight of `ν`.
   have h_balanced (i : ZMod N) (hi : i ∈ univ.erase j) :
@@ -568,7 +404,7 @@ lemma pow_dvd_pairing_partialAverage_insert_sub [IsDomain O] [CharZero O] {a r :
     (hI : ∀ j : ZMod N, IsAverage (twoBlock k r) (T.embedding j) (rootVector a r)
       (2 * defectThreshold k c * T.P ^ ℓ) ((T.p : O) ^ T.multinomialExponent k)
       (N * n * k * (ℓ + 2) * T.P ^ ℓ) (I j))
-    {b b' : Exponents N k n → O} (hb : T.IsEdgePairing b b') {J : Finset (ZMod N)} {j : ZMod N}
+    {b : Exponents N k n → O} (hb : T.IsEdgeAdjointWeight b) {J : Finset (ZMod N)} {j : ZMod N}
     (hj : j ∉ J) (h : Exponents N k n → O) {h' : Exponents N k n → O}
     (hh' : h' ∈ T.allEdgesForms k n r) :
     T.sqrtPrime ^ c ∣ h' ⬝ᵥ (b * T.partialAverage n r ℓ I (insert j J) *ᵥ h) -
@@ -649,7 +485,7 @@ of `N` groups of `k` variables, on which `GL_k(W)` acts by `T.letterRep n`. Let 
 theorem defectAverage_spec [IsDomain O] [CharZero O] {a r : Fin k}
     [ValuationRing O] (hp : ¬IsUnit (T.p : O)) (ha : a + 1 = r.val) {ℓ : ℕ}
     (hℓ : ℓ + ℓ = N) (h_size : N * k * (ℓ + 2) * n + n + k < T.P ^ ℓ)
-    {b b' : Exponents N k n → O} (hb : T.IsEdgePairing b b') (c : ℕ) :
+    {b : Exponents N k n → O} (hb : T.IsEdgeAdjointWeight b) (c : ℕ) :
     let Av := T.defectAverage a r hℓ h_size c
     (∀ h : Exponents N k n → O,
         Av *ᵥ h ∈ T.defectConditions n a r (span {T.sqrtPrime ^ c}) (3 * defectThreshold k c)) ∧

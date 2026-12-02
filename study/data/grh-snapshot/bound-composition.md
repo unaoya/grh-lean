@@ -6,12 +6,12 @@
 
 | 頂点 | 側 | 閉包 |
 |---|---|---:|
-| `Data.span_short_integralRamified_eq_top` | 上界 | 9606 |
-| `Data.indexLe_normalizedPoincare` | 上界 | 11240 |
+| `Data.span_short_integralRamified_eq_top` | 上界 | 9607 |
+| `Data.indexLe_normalizedPoincare` | 上界 | 11219 |
 | `Data.exists_le_finrank_iSup_map_goodPoincare` | 上界 | 10500 |
-| `Data.integral_forms_long` | 下界 | 24956 |
+| `Data.integral_forms_long` | 下界 | 24963 |
 
-上界の合併 15012、下界の合併 24956、上界だけ 2526、下界だけ 12470、共通 12486。
+上界の合併 14991、下界の合併 24963、上界だけ 2505、下界だけ 12477、共通 12486。
 
 ## 2. フォルダごと
 
@@ -27,7 +27,7 @@
 | Lib.DiscreteSeries | 1218 | 1218 | 1114 | 1352 | 21 | 68 | 1284 |
 | Lib.GLn | 324 | 329 | 190 | 433 | 9 | 103 | 330 |
 | Lib.GaloisRep | 71 | 71 | 67 | 816 | 0 | 745 | 71 |
-| Lib.General | 926 | 1037 | 956 | 2076 | 28 | 937 | 1139 |
+| Lib.General | 926 | 1035 | 956 | 2076 | 28 | 938 | 1138 |
 | Lib.LocalGL | 206 | 206 | 206 | 417 | 0 | 211 | 206 |
 | Lib.PadicComparison | 0 | 0 | 0 | 565 | 0 | 565 | 0 |
 | Lib.PadicHodge | 0 | 0 | 0 | 1035 | 0 | 1035 | 0 |
@@ -36,20 +36,20 @@
 | Lib.Speed | 2 | 2 | 2 | 2 | 0 | 0 | 2 |
 | Lib.Weil | 1576 | 1609 | 945 | 1922 | 239 | 473 | 1449 |
 | New.AutomorphicForm | 141 | 223 | 102 | 131 | 180 | 41 | 90 |
-| New.ElementaryDivisors | 0 | 528 | 0 | 0 | 528 | 0 | 0 |
-| New.Exchange | 0 | 0 | 0 | 351 | 0 | 351 | 0 |
-| New.GoodTwists | 0 | 0 | 0 | 1848 | 0 | 1848 | 0 |
+| New.ElementaryDivisors | 0 | 476 | 0 | 0 | 476 | 0 | 0 |
+| New.Exchange | 0 | 0 | 0 | 352 | 0 | 352 | 0 |
+| New.GoodTwists | 0 | 0 | 0 | 1851 | 0 | 1851 | 0 |
 | New.JetEstimates | 14 | 94 | 0 | 94 | 88 | 74 | 20 |
-| New.Lattice | 95 | 136 | 22 | 78 | 93 | 35 | 43 |
-| New.LowerBound | 1 | 1 | 0 | 1390 | 0 | 1389 | 1 |
-| New.NumberTheory | 294 | 461 | 175 | 357 | 240 | 106 | 251 |
-| New.PoincareMap | 1154 | 1154 | 3159 | 3100 | 72 | 12 | 3088 |
+| New.Lattice | 95 | 155 | 22 | 78 | 112 | 35 | 43 |
+| New.LowerBound | 1 | 1 | 0 | 1392 | 0 | 1391 | 1 |
+| New.NumberTheory | 294 | 474 | 175 | 357 | 253 | 106 | 251 |
+| New.PoincareMap | 1154 | 1154 | 3160 | 3100 | 73 | 12 | 3088 |
 | New.Setting | 229 | 236 | 223 | 248 | 2 | 3 | 245 |
-| New.Spanning | 0 | 0 | 376 | 0 | 376 | 0 | 0 |
+| New.Spanning | 0 | 0 | 374 | 0 | 374 | 0 | 0 |
 | New.ThetaFunction | 113 | 323 | 6 | 505 | 6 | 151 | 354 |
 | New.ThetaLift | 439 | 516 | 1 | 457 | 432 | 364 | 93 |
 | New.UpperBound | 107 | 129 | 0 | 0 | 144 | 0 | 0 |
-| New.YoungDiagram | 190 | 192 | 85 | 217 | 45 | 39 | 178 |
+| New.YoungDiagram | 191 | 193 | 86 | 218 | 45 | 39 | 179 |
 
 ## 3. 上界の閉包に入る数論のフォルダの宣言
 

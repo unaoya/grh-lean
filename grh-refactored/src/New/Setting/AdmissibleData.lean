@@ -315,21 +315,20 @@ lemma sum_log_div_card_mem_Icc {ι : Type*} [Fintype ι] [Nonempty ι] {κ : ι 
 `M R / 2π` lies in `[b ^ 19, b ^ 23]`; the bounds are stated for the logarithm. -/
 lemma log_mul_div_two_pi_mem_Icc {M R L : ℝ} (hL : 7 ≤ L) (hM : M ∈ Icc (exp L ^ 20) (exp L ^ 22))
     (hR : R ∈ Icc 1 (exp L)) : log (M * R / (2 * π)) ∈ Icc (19 * L) (23 * L) := by
-  obtain ⟨hM_lower, hM_upper⟩ := hM
-  obtain ⟨hR_lower, hR_upper⟩ := hR
-  have hM_pos : 0 < M := hM_lower.trans_lt' (by positivity)
-  have h_pi_upper : 2 * π ≤ exp L := by linarith [pi_le_four, add_one_le_exp L]
-  constructor
-  · rw [le_log_iff_exp_le (by positivity), le_div_iff₀ (by positivity)]
-    calc exp (19 * L) * (2 * π) ≤ exp (19 * L) * exp L := by gcongr
-      _ = exp L ^ 20 * 1 := by
-        rw [← exp_add, ← exp_nat_mul]
-        ring_nf
-      _ ≤ M * R := by gcongr
-  · rw [log_le_iff_le_exp (by positivity)]
-    calc M * R / (2 * π) ≤ M * R := div_le_self (by positivity) (by linarith [two_le_pi])
-      _ ≤ exp L ^ 22 * exp L := by gcongr
-      _ = exp (23 * L) := mod_cast (exp_nat_mul L 23).symm
+  have hM_pos : 0 < M := lt_of_lt_of_le (by positivity) hM.1
+  have hR_pos : 0 < R := zero_lt_one.trans_le hR.1
+  have hπ_pos : 0 < 2 * π := by positivity
+  have hM_log : log M ∈ Icc (20 * L) (22 * L) :=
+    ⟨by simpa [← exp_nat_mul] using log_le_log (by positivity) hM.1,
+      by simpa [← exp_nat_mul] using log_le_log hM_pos hM.2⟩
+  have hR_log : log R ∈ Icc 0 L :=
+    ⟨log_nonneg hR.1, (log_le_iff_le_exp hR_pos).2 hR.2⟩
+  have hπ_log : log (2 * π) ∈ Icc 0 L :=
+    ⟨log_nonneg (by linarith [two_le_pi]),
+      (log_le_iff_le_exp hπ_pos).2 (by linarith [pi_le_four, add_one_le_exp L])⟩
+  rw [log_div (mul_ne_zero hM_pos.ne' hR_pos.ne') hπ_pos.ne', log_mul hM_pos.ne' hR_pos.ne']
+  exact ⟨by linarith [hM_log.1, hR_log.1, hπ_log.2],
+    by linarith [hM_log.2, hR_log.2, hπ_log.1]⟩
 
 end New
 

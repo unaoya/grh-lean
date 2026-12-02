@@ -2,7 +2,7 @@
 
 根（上界の不等式）：`span_short_integralRamified_eq_top`、`indexLe_normalizedPoincare`、`exists_le_finrank_iSup_map_goodPoincare`。目標（箱）：`norm_schurJet_jetSeries_le_of_charges`（JetEstimates.Vacuum.Divisibility:140）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 6362。そのうち**橋**（根から目標への道の上）16（行数 549）。目標に届く根：`indexLe_normalizedPoincare`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 6342。そのうち**橋**（根から目標への道の上）16（行数 549）。目標に届く根：`indexLe_normalizedPoincare`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -50,11 +50,11 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `UpperBound.TheoremAIndex` | 3 | 2576 | indexLe_normalizedPoincare |
-| `UpperBound.NormalizedPoincare` | 1 | 2507 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `UpperBound.Divisibility` | 15 | 1690 | indexLe_normalizedPoincare |
+| `UpperBound.TheoremAIndex` | 3 | 2577 | indexLe_normalizedPoincare |
+| `UpperBound.NormalizedPoincare` | 1 | 2508 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `UpperBound.Divisibility` | 15 | 1670 | indexLe_normalizedPoincare |
 | `ThetaLift.Chain` | 8 | 634 | indexLe_normalizedPoincare |
-| `ThetaLift.TargetLattice` | 1 | 604 | indexLe_normalizedPoincare |
+| `ThetaLift.TargetLattice` | 1 | 605 | indexLe_normalizedPoincare |
 | `ThetaLift.ChainDatumExpansion` | 2 | 578 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `ThetaLift.ColumnLiftData` | 11 | 473 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `AutomorphicForm.RamifiedSourceForms` | 4 | 358 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |

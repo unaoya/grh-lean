@@ -986,32 +986,40 @@ theorem heightLe_inv_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegu
   have h_pos (ι : PrimePadicIso) : 0 < ‖ι.2 (inner ℂ (Ξ ι) (φ ι) * inner ℂ (φ ι) (Ξ' ι))‖ := by
     have h_ne : ι.2 (c₀ * star c₀ * ρ ι ^ 2) ≠ 0 := by simp [hc₀_ne, hρ]
     exact lt_of_lt_of_le (by have := ι.1.2.pos; positivity) (h_both ι)
-  -- The second factor: few congruences.
+  -- The projection pairing is bounded at each finite place by the congruence denominators.
   have hγ := hθ.denominatorBound_spec j
-  have h_proj : HeightLe D.denominatorBudget fun ι ↦
-      inner ℂ ((ℂ ∙ φ ι).starProjection (Ξ ι)) ((ℂ ∙ φ ι).starProjection (Ξ' ι)) := by
-    refine .of_le hγ.sum_le fun ι ↦ ?_
+  let projectedPairing (ι : PrimePadicIso) : ℂ :=
+    inner ℂ ((ℂ ∙ φ ι).starProjection (Ξ ι)) ((ℂ ∙ φ ι).starProjection (Ξ' ι))
+  have h_proj_local (ι : PrimePadicIso) :
+      ‖ι.iso (projectedPairing ι)‖ ≤ exp (D.regularDenominatorBound ι.prime) := by
     have h_line : (ℂ ∙ (lValueData h_rank ((θ ι).powTwist j)).pairLift) = ℂ ∙ φ ι :=
       (span_singleton_smul_eq
         (left_ne_zero_of_smul (normalizedPairLift_ne_zero h_rank .one)).isUnit _).symm
-    simpa only [h_line] using (hγ.hasDenominatorsLe ι).mainPair mainPair hMainPair (hΞ ι) (hΞ' ι)
-  -- The fourth factor: small pairings, with the multiplier `c₀ * star c₀`.
-  have h_pair : HeightLe (2 * D.denominatorBudget + ∑ τ, D.primeSum (D.weight τ) τ) fun ι ↦
-      ρ ι ^ 2 / (inner ℂ (Ξ ι) (φ ι) * inner ℂ (φ ι) (Ξ' ι)) := by
-    refine .of_mul_le (H := c₀ * star c₀) (α := D.denominatorBudget + D.denominatorBudget)
-      (e := fun p ↦ 2 • (D.localPrimeSumTotal p * log p))
-        (mul_ne_zero hc₀_ne (star_ne_zero.2 hc₀_ne))
-      (fun σ ↦ ?_) (fun ι ↦ ?_) fun T hT ↦ ?_
-    · rw [exp_add, map_mul]
-      exact norm_mul_le_of_le (hc₀_le σ) (hc₀_le (.trans starRingAut σ))
-    · have h_exp : ((ι.1 : ℝ) ^ (-D.localPrimeSumTotal ι.1)) ^ 2 =
-          (exp (2 • (D.localPrimeSumTotal ι.1 * log ι.1)))⁻¹ := by
-        rw [rpow_def_of_pos (mod_cast ι.1.2.pos), Real.exp_nsmul, ← inv_pow, ← Real.exp_neg,
-          mul_neg, mul_comm]
-      rw [← mul_div_assoc, map_div₀, norm_div, div_le_iff₀' (h_pos ι), ← div_le_iff₀ (exp_pos _),
-        div_eq_mul_inv, ← h_exp]
-      exact h_both ι
-    · linarith [D.sum_localPrimeSumTotal_mul_log_le T hT]
+    simpa only [projectedPairing, h_line] using
+      (hγ.hasDenominatorsLe ι).mainPair mainPair hMainPair (hΞ ι) (hΞ' ι)
+  have h_proj : HeightLe D.denominatorBudget projectedPairing :=
+    HeightLe.of_le hγ.sum_le h_proj_local
+  -- The two pairings give the finite-place estimate with the same multiplier at every place.
+  let pairing (ι : PrimePadicIso) : ℂ := inner ℂ (Ξ ι) (φ ι) * inner ℂ (φ ι) (Ξ' ι)
+  let primeCost (p : ℕ) : ℝ := 2 • (D.localPrimeSumTotal p * log p)
+  have h_pair_local (ι : PrimePadicIso) :
+      ‖ι.iso ((c₀ * star c₀) * (ρ ι ^ 2 / pairing ι))‖ ≤ exp (primeCost ι.prime) := by
+    have h_exp : ((ι.1 : ℝ) ^ (-D.localPrimeSumTotal ι.1)) ^ 2 =
+        (exp (primeCost ι.prime))⁻¹ := by
+      dsimp only [primeCost]
+      rw [rpow_def_of_pos (mod_cast ι.1.2.pos), Real.exp_nsmul, ← inv_pow, ← Real.exp_neg,
+        mul_neg, mul_comm]
+    rw [← mul_div_assoc, map_div₀, norm_div, div_le_iff₀' (h_pos ι), ← div_le_iff₀ (exp_pos _),
+      div_eq_mul_inv, ← h_exp]
+    exact h_both ι
+  have h_pair_arch (σ : ℂ ≃+* ℂ) : ‖σ (c₀ * star c₀)‖ ≤ exp (2 * D.denominatorBudget) := by
+    rw [two_mul, exp_add, map_mul]
+    exact norm_mul_le_of_le (hc₀_le σ) (hc₀_le (.trans starRingAut σ))
+  have h_pair : HeightLe (2 * D.denominatorBudget + ∑ τ, D.primeSum (D.weight τ) τ)
+      (fun ι ↦ ρ ι ^ 2 / pairing ι) :=
+    HeightLe.of_mul_le (e := primeCost) (mul_ne_zero hc₀_ne (star_ne_zero.2 hc₀_ne))
+      h_pair_arch h_pair_local fun T hT ↦
+        add_le_add_right (D.sum_localPrimeSumTotal_mul_log_le T hT) _
   refine ((((heightLe_norm_normalizedPairLift_sq hMainPair).mul h_proj).mul
     ((hθ.height_le j q₂ 1 h_ram).pow 2)).mul h_pair).mono ?_ fun ι ↦ ?_
   · rw [directionAmount, sum_sub_distrib, Nat.cast_ofNat]

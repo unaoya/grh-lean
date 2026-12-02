@@ -362,7 +362,7 @@ times the number of even letters. With `k = D.k`, `a = D.a` and `r` the least na
 `0 < θ ≤ 1`, `a ^ 4 ≤ q` and `(N k log q / θ) ^ 5 P ^ (3 r) ≤ a`, where `q = P ^ N`. Let `Y` be the
 scaled Hecke operator at `l`. Then `Y` preserves the module `M` of integral source forms, and for
 every natural `j₀` the index of `Y M + p ^ j₀ M` in `M` divides `p ^ e` for a natural
-`e ≤ (3 c + θ j₀) * dim`. Here `c = T.divisorConstant k a r = N a (P ^ (-2 r) + r ^ 2 / (k P))`, and
+`e ≤ (3 c + θ j₀) * dim`. Here `c = divisorConstant N T.P k a r = N a (P ^ (-2 r) + r ^ 2 / (k P))`, and
 `dim` is the complex dimension of `D.SourceForm`. -/
 lemma isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle {P : Parameters} {p : ℕ} {D : Data P}
     [Fact p.Prime] [PadicPlace p]
@@ -376,7 +376,7 @@ lemma isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle {P : Parameters} 
     (h_exponent : heckeScalingExponent l = D.a * #{i : ZMod N | T.isEven i})
     (h_size : T.IsLargeDegree D.k D.a (D.ceilLogLifts p) θ) (j₀ : ℕ) :
     IsOntoUpToColength (T.p : embValRing) D.IntegralSourceForm j₀ (hΛ.scaledHeckeOperator ⟨l, hlΛ⟩)
-      ((3 * T.divisorConstant D.k D.a (D.ceilLogLifts p) + θ * j₀) * Module.finrank ℂ
+      ((3 * divisorConstant N T.P D.k D.a (D.ceilLogLifts p) + θ * j₀) * Module.finrank ℂ
         D.SourceForm) := by
   -- Evaluation at representatives of the classes turns integral source forms into families of
   -- integral vectors, and the scaled Hecke operator into the edge Hecke operator of the edges at
@@ -453,7 +453,6 @@ lemma isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle {P : Parameters} 
       (D.columnCount, D.lastEntry 0) 1 D.classAut_levelX_zero_eq_bot]
   rw [h_dim, ← range_sourceFormOfValues C.mk_rep C.rep_mem_integralAbove]
   exact T.elementary_divisors hp_nonunit h_size J 𝓔 f h_lift j₀
-    (some (EdgeFactorizationOps.ofValuationSubring embValRing))
 
 end New.Columns
 

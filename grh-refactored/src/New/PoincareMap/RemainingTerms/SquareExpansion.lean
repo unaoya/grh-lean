@@ -604,20 +604,25 @@ theorem sqrt_secondMoment_compl_besselS_le [HasPrimitiveRoot5040 E] [S.IsAdmissi
   have h_sqrt : √((S.b ^ 40)⁻¹ * S.identitySecondMoment) = (S.b ^ 20)⁻¹ *
     √S.identitySecondMoment := by
     rw [Real.sqrt_mul' _ h_id_nonneg, Real.sqrt_inv, pow_mul _ 20 2, Real.sqrt_sq (by positivity)]
-  -- The pairs of terms with the same link give `C`, the other pairs at most `b^(-kf) 𝒟_id`.
-  have h_pairs : secondMoment (S.amplitudeSum .cut remaining) Ω ≤ C + (S.b ^ 40)⁻¹ *
-    S.identitySecondMoment := by
-    grw [secondMoment_remainingTerms_le hC h_links,
-      ← pow_le_pow_right₀ S.one_le_b S.forty_le_k_mul_numInfPlaces, div_eq_inv_mul]
+  -- The error from different links retains the exponent `k f` until it is compared with
+  -- the error budget for the sum of the two square roots.
+  have h_links_sqrt : √(S.identitySecondMoment / S.b ^ (𝔰.k * Core.numInfPlaces E)) ≤
+      (S.b ^ 20)⁻¹ * √S.identitySecondMoment := by
+    rw [← h_sqrt]
+    apply Real.sqrt_le_sqrt
+    grw [div_eq_inv_mul, ← pow_le_pow_right₀ S.one_le_b S.forty_le_k_mul_numInfPlaces]
   have h_small : 2 * (S.b ^ 5)⁻¹ ≤ 1 := by
     grw [← hb]
     norm_num
   calc _ ≤ √(secondMoment (S.amplitudeSum .full remaining - S.amplitudeSum .cut remaining) Ω) +
         √(secondMoment (S.amplitudeSum .cut remaining) Ω) := by
         grw [h_blocks, ← sqrt_secondMoment_add_le, sub_add_cancel]
-    -- Passing to the cut function costs `b⁻²⁰ 𝒟_id^(1/2)`.
+    _ ≤ √((S.b ^ 40)⁻¹ * S.identitySecondMoment) +
+        (√C + √(S.identitySecondMoment / S.b ^ (𝔰.k * Core.numInfPlaces E))) := by
+      grw [secondMoment_sub_cut_le, secondMoment_remainingTerms_le hC h_links,
+        sqrt_add_le_sqrt_add_sqrt hC (by positivity)]
     _ ≤ (S.b ^ 20)⁻¹ * √S.identitySecondMoment + (√C + (S.b ^ 20)⁻¹ * √S.identitySecondMoment) := by
-      grw [secondMoment_sub_cut_le, h_pairs, sqrt_add_le_sqrt_add_sqrt hC (by positivity), h_sqrt]
+      grw [h_sqrt, h_links_sqrt]
     _ = √C + 2 * (S.b ^ 5)⁻¹ * ((S.b ^ 15)⁻¹ * √S.identitySecondMoment) := by ring
     _ ≤ √C + (S.b ^ 15)⁻¹ * √S.identitySecondMoment := by grw [h_small, one_mul]
 

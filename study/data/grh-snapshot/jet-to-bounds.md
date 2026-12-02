@@ -129,15 +129,15 @@ flowchart TD
 |---|---:|---:|---:|---:|---:|
 | `CriticalPair.norm_map_integralAlgebraicPart_le` | New.JetEstimates.HeckeValues.AlgebraicPartJetBounds:109 | thm | 29 | ① | 23 |
 | `CriticalPair.sqrt_weylNormSq_pointKernel_le` | New.JetEstimates.HeckeValues.AlgebraicPartJetBounds:23 | thm | 32 | ① | 14 |
-| `lowerChain_integral_and_weylNormSq_le` | New.LowerBound.AuxiliaryForms.SpanningForms:733 | thm | 88 | ① | 11 |
-| `norm_lastPathPeriod_le` | New.LowerBound.AuxiliaryForms.SpanningForms:370 | thm | 68 | ① | 32 |
-| `span_short_lifts_eq_top` | New.LowerBound.AuxiliaryForms.SpanningForms:849 | thm | 21 | ① | 12 |
-| `sqrt_weylNormSq_lastPathKernel_le` | New.LowerBound.AuxiliaryForms.SpanningForms:335 | thm | 34 | ① | 36 |
-| `heightLe_liftDeterminant_ratio` | New.LowerBound.ComparisonHeights.LiftVolumeHeight:765 | thm | 56 | ⓪①②④ | 35 |
+| `lowerChain_integral_and_weylNormSq_le` | New.LowerBound.AuxiliaryForms.SpanningForms:728 | thm | 88 | ① | 11 |
+| `norm_lastPathPeriod_le` | New.LowerBound.AuxiliaryForms.SpanningForms:365 | thm | 68 | ① | 32 |
+| `span_short_lifts_eq_top` | New.LowerBound.AuxiliaryForms.SpanningForms:844 | thm | 21 | ① | 12 |
+| `sqrt_weylNormSq_lastPathKernel_le` | New.LowerBound.AuxiliaryForms.SpanningForms:330 | thm | 34 | ① | 36 |
+| `heightLe_liftDeterminant_ratio` | New.LowerBound.ComparisonHeights.LiftVolumeHeight:784 | thm | 48 | ⓪①②④ | 33 |
 | `algebraicPartMean_spec` | New.LowerBound.HeckeValues.HeckeRatioHeightBounds:733 | thm | 32 | ① | 4 |
 | `exists_isTestForm_le_norm_inner_normalizedPairLift` | New.LowerBound.HeckeValues.HeckeRatioHeightBounds:766 | thm | 164 | ⓪①④ | 32 |
-| `heightLe_inv_heckeValueProd_div` | New.LowerBound.HeckeValues.HeckeRatioHeightBounds:1167 | thm | 37 | ⓪①②④ | 8 |
-| `heightLe_inv_ratio` | New.LowerBound.HeckeValues.HeckeRatioHeightBounds:931 | thm | 117 | ⓪①②④ | 46 |
+| `heightLe_inv_heckeValueProd_div` | New.LowerBound.HeckeValues.HeckeRatioHeightBounds:1175 | thm | 37 | ⓪①②④ | 8 |
+| `heightLe_inv_ratio` | New.LowerBound.HeckeValues.HeckeRatioHeightBounds:931 | thm | 125 | ⓪①②④ | 46 |
 | `heightLe_norm_normalizedPairLift_sq` | New.LowerBound.HeckeValues.LiftHeights:91 | thm | 65 | ② | 32 |
 | `exists_hasSmallRatios_heightLe_liftDeterminant_div` | New.LowerBound.Twist.LongForms:147 | thm | 16 | ⓪①②④ | 5 |
 | `exists_span_isAuxiliaryForm_eq_top` | New.LowerBound.Twist.LongForms:64 | thm | 49 | ① | 17 |

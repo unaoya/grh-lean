@@ -22,9 +22,8 @@ variable {P : Parameters} (D : Data P)
 /-- The exponent `s = D.towerExp` of the tower of admissible data `D`, for which `2 ^ s = m ^ 22`
 with `m = D.m ≥ 2`, is not zero. -/
 lemma towerExp_ne_zero : D.towerExp ≠ 0 := by
-  obtain ⟨hm, hs⟩ := D.binaryPowerIndex_spec
-  generalize rankPowerIndex 2 D.m = e at hm hs
-  omega
+  rw [D.binaryPowerIndex_spec.2]
+  positivity
 
 /-- The scales `x₁` and `b` of admissible data satisfy `x₁ ^ (3 l₀²) ≤ √b`, where `l₀` is the least
 power of `3` above `27 s` and `s` is the exponent of the tower. -/
@@ -45,9 +44,8 @@ The numbers `m`, `k` are even and `r`, `t` are odd by the imported lemmas `m_eve
 /-- The rank `m = D.m` and the exponent `s = D.towerExp` of the field `E = P.E s` of the data `D`
 satisfy `m ^ 22 = 2 ^ s`. -/
 lemma m_pow_eq_two_pow_towerExp : D.m ^ 22 = 2 ^ D.towerExp := by
-  obtain ⟨hm, hs⟩ := D.binaryPowerIndex_spec
-  generalize rankPowerIndex 2 D.m = e at hm hs
-  rw [hm, hs, pow_mul]
+  rw [D.binaryPowerIndex_spec.2, pow_mul]
+  exact congrArg (· ^ 22) D.binaryPowerIndex_spec.1
 
 /-- The number `m` of successive theta lifts of admissible data, a power of `2`, satisfies
 `m ^ 594 ≤ 2 ^ l₀`. Here `s = D.towerExp` is the exponent with `m ^ 22 = 2 ^ s`, and `l₀ = l₀ s` is
@@ -82,13 +80,17 @@ lemma q₂_le : (P.q₂ D.towerExp : ℝ) ≤ D.x ^ (33 * (P.q₀ * P.d)) := by
   have h_exponent : (D.towerExp + 6 : ℝ) ≤ 33 * D.logX := by
     linarith [D.towerExp_le, D.constantBound_le, D.mul_log_logB_le_logX,
       (le_constantBound (P := P)).1]
-  calc (P.q₂ D.towerExp : ℝ) = ((P.q₀ * P.d : ℕ) : ℝ) ^ (D.towerExp + 6) := by rw [q₂, Nat.cast_pow]
-    _ ≤ exp (P.q₀ * P.d : ℕ) ^ (D.towerExp + 6) := by
-      gcongr
-      linarith [add_one_le_exp ((P.q₀ * P.d : ℕ) : ℝ)]
-    _ = exp ((D.towerExp + 6) * (P.q₀ * P.d : ℕ)) := by
-      rw [← exp_nat_mul, Nat.cast_add, Nat.cast_ofNat]
-    _ ≤ exp (33 * D.logX * (P.q₀ * P.d : ℕ)) := by gcongr
-    _ = D.x ^ (33 * (P.q₀ * P.d)) := by simp [← exp_nat_mul, mul_right_comm]
+  let q : ℕ := P.q₀ * P.d
+  have hq : 0 < (q : ℝ) := Nat.cast_pos.2 (Nat.mul_pos (NeZero.pos _) P.d_prime.pos)
+  have h_log : log q ≤ (q : ℝ) :=
+    (log_le_sub_one_of_pos hq).trans (sub_le_self _ zero_le_one)
+  calc
+    (P.q₂ D.towerExp : ℝ) = exp ((D.towerExp + 6 : ℕ) * log q) := by
+      rw [exp_nat_mul, exp_log hq, q₂, Nat.cast_pow]
+    _ ≤ exp (33 * D.logX * q) := by
+      apply exp_le_exp.2
+      exact (mul_le_mul_of_nonneg_left h_log (Nat.cast_nonneg _)).trans
+        (mul_le_mul_of_nonneg_right (by exact_mod_cast h_exponent) hq.le)
+    _ = D.x ^ (33 * (P.q₀ * P.d)) := by simp [q, ← exp_nat_mul, mul_right_comm]
 
 end New.Data

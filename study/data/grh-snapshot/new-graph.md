@@ -2,8 +2,8 @@
 
 生成：`study/tools/graph_new.py`。ノードは自動生成の宣言を親に寄せた宣言、辺は「型か値が使う」。New.grh の閉包だけ。機械の集計。
 
-- 閉包のノード：27806。うち New（と Main・Statements）：11164
-- New → New の辺：113015。New → Lib の辺：139156
+- 閉包のノード：27792。うち New（と Main・Statements）：11150
+- New → New の辺：112913。New → Lib の辺：139167
 - 輪（2 つ以上のノードの強連結成分）：48
     - 17 ノード：`New.Exchange.IntegralFrame`、`New.Exchange.IntegralFrame.BlockRelations`、`New.Exchange.IntegralFrame.BlockRelations.dualK_mul_L`、`New.Exchange.IntegralFrame.BlockRelations.dualL_mul_L`、`New.Exchange.IntegralFrame.BlockRelations.isIntMatrix_L`、`New.Exchange.IntegralFrame.BlockRelations.isIntMatrix_dualK` …
     - 13 ノード：`New.Heisenberg.IsVacuum`、`New.Heisenberg.IsVacuum.Model`、`New.Heisenberg.IsVacuum.apply_neg`、`New.Heisenberg.IsVacuum.apply_zero`、`New.Heisenberg.IsVacuum.conj_apply`、`New.Heisenberg.IsVacuum.cont` …
@@ -20,50 +20,50 @@
 
 行が使う側、列が使われる側。数は宣言の間の辺の本数。対角（同じフォルダの中）は除く。フォルダは、宣言の高さ（2 節）の中央値の大きい順（上ほど議論の上の段）。対角より左下の数は「上の段が下の段を使う」順向きの辺、右上の数は逆向きの辺。
 
-順向きの辺 41171、逆向きの辺 12867（23.8%）。
+順向きの辺 41187、逆向きの辺 12987（24.0%）。
 
 | フォルダ | 宣言 | 高さの中央値 |
 |---|---:|---:|
 | MainInequality | 1 | 114 |
 | UpperBound | 139 | 70 |
-| LowerBound | 1389 | 56 |
+| LowerBound | 1391 | 56 |
 | AutomorphicForm | 313 | 52 |
 | OneSidedBound | 9 | 51 |
-| YoungDiagram | 262 | 47 |
+| YoungDiagram | 263 | 47 |
 | JetEstimates | 182 | 45 |
 | ThetaLift | 889 | 44 |
-| NumberTheory | 768 | 44 |
+| NumberTheory | 781 | 43 |
 | Setting | 254 | 42 |
-| GoodTwists | 1848 | 33 |
-| Spanning | 376 | 31 |
-| Exchange | 351 | 31 |
+| GoodTwists | 1851 | 33 |
+| Spanning | 374 | 31 |
+| Exchange | 352 | 31 |
 | ThetaFunction | 511 | 29 |
-| PoincareMap | 3172 | 22 |
+| PoincareMap | 3173 | 22 |
 | Criterion | 1 | 14 |
-| Lattice | 169 | 13 |
-| ElementaryDivisors | 528 | 5 |
+| Lattice | 188 | 10 |
+| ElementaryDivisors | 476 | 5 |
 | Statements | 2 | 1 |
 
 | 使う側 \ 使われる側 | MainInequality | UpperBound | LowerBound | AutomorphicForm | OneSidedBound | YoungDiagram | JetEstimates | ThetaLift | NumberTheory | Setting | GoodTwists | Spanning | Exchange | ThetaFunction | PoincareMap | Criterion | Lattice | ElementaryDivisors | Statements |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **MainInequality** |  | 13 | 1 | 17 |  | 14 |  | 5 | 15 | 44 |  | 1 |  |  | 2 |  | 8 |  |  |
-| **UpperBound** |  |  |  | 477 |  | 860 | 15 | 473 | 524 | 1987 |  |  |  | 11 | 16 |  | 64 | 5 |  |
-| **LowerBound** |  |  |  | 648 |  | 2774 | 16 | 1973 | 2520 | 8365 | 42 |  | 74 | 27 | 3 |  | 84 |  |  |
-| **AutomorphicForm** |  |  |  |  |  | 554 |  |  | 570 | 2265 |  |  |  |  |  |  | 54 | 30 |  |
+| **UpperBound** |  |  |  | 477 |  | 860 | 15 | 473 | 527 | 1987 |  |  |  | 11 | 16 |  | 64 | 4 |  |
+| **LowerBound** |  |  |  | 651 |  | 2780 | 16 | 1982 | 2528 | 8358 | 43 |  | 74 | 27 | 3 |  | 88 |  |  |
+| **AutomorphicForm** |  |  |  |  |  | 554 |  |  | 571 | 2265 |  |  |  |  |  |  | 55 | 27 |  |
 | **OneSidedBound** | 1 |  |  |  |  |  |  |  | 13 | 65 |  |  |  |  |  | 1 |  |  | 2 |
-| **YoungDiagram** |  |  |  |  |  |  |  |  | 111 | 1715 |  |  |  |  |  |  |  |  |  |
+| **YoungDiagram** |  |  |  |  |  |  |  |  | 111 | 1707 |  |  |  |  |  |  |  |  |  |
 | **JetEstimates** |  |  |  | 23 |  | 119 |  | 207 | 351 | 1414 |  |  |  | 186 |  |  |  |  |  |
 | **ThetaLift** |  |  | 1 | 385 |  | 1120 |  |  | 1288 | 3103 |  |  |  | 73 |  |  | 66 |  |  |
 | **NumberTheory** |  |  |  |  |  |  |  |  |  | 5218 |  |  |  |  |  |  |  |  |  |
 | **Setting** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **GoodTwists** |  |  |  | 92 |  | 82 | 2 | 1007 | 957 | 3687 |  |  | 11 |  |  |  | 23 |  |  |
-| **Spanning** |  |  |  | 63 |  | 89 |  |  | 21 | 190 |  |  |  | 1 | 2764 |  |  |  |  |
+| **GoodTwists** |  |  |  | 93 |  | 82 | 2 | 1007 | 957 | 3689 |  |  | 11 |  |  |  | 23 |  |  |
+| **Spanning** |  |  |  | 54 |  | 75 |  |  | 20 | 166 |  |  |  | 1 | 2763 |  |  |  |  |
 | **Exchange** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | **ThetaFunction** |  |  |  |  |  |  |  |  | 232 | 1565 |  |  |  |  |  |  |  |  |  |
-| **PoincareMap** |  |  |  | 177 |  | 436 |  | 1 | 121 | 1698 |  |  |  | 13 |  |  | 8 |  |  |
+| **PoincareMap** |  |  |  | 177 |  | 441 |  | 1 | 123 | 1705 |  |  |  | 13 |  |  | 8 |  |  |
 | **Criterion** |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |
 | **Lattice** |  |  |  |  |  |  |  |  | 18 |  |  |  |  |  |  |  |  |  |  |
-| **ElementaryDivisors** |  |  |  |  |  |  |  |  | 694 |  |  |  |  |  |  |  | 71 |  |  |
+| **ElementaryDivisors** |  |  |  |  |  |  |  |  | 827 |  |  |  |  |  |  |  | 89 |  |  |
 | **Statements** |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 フォルダの間の輪（強連結成分）：1
@@ -89,30 +89,30 @@
 
 | 高さ | New の宣言 |
 |---:|---:|
-| 0 | 447 |
-| 1 | 418 |
-| 2 | 358 |
-| 3 | 339 |
-| 4 | 352 |
-| 5 | 313 |
-| 6 | 252 |
-| 7 | 218 |
-| 8 | 217 |
-| 9 | 179 |
+| 0 | 446 |
+| 1 | 416 |
+| 2 | 356 |
+| 3 | 334 |
+| 4 | 350 |
+| 5 | 315 |
+| 6 | 253 |
+| 7 | 215 |
+| 8 | 216 |
+| 9 | 178 |
 | 10 | 132 |
-| 11 | 115 |
-| 12 | 100 |
-| 13 | 107 |
-| 14 | 114 |
-| 15 | 99 |
+| 11 | 116 |
+| 12 | 97 |
+| 13 | 104 |
+| 14 | 113 |
+| 15 | 98 |
 | 16 | 101 |
 | 17 | 84 |
 | 18 | 75 |
 | 19 | 96 |
 | 20 | 107 |
 | 21 | 103 |
-| 22 | 98 |
-| 23 | 119 |
+| 22 | 99 |
+| 23 | 121 |
 | 24 | 125 |
 | 25 | 129 |
 | 26 | 105 |
@@ -137,15 +137,15 @@
 | 45 | 148 |
 | 46 | 145 |
 | 47 | 143 |
-| 48 | 156 |
+| 48 | 159 |
 | 49 | 167 |
-| 50 | 174 |
-| 51 | 175 |
+| 50 | 177 |
+| 51 | 173 |
 | 52 | 168 |
-| 53 | 176 |
+| 53 | 174 |
 | 54 | 151 |
 | 55 | 150 |
-| 56 | 136 |
+| 56 | 137 |
 | 57 | 96 |
 | 58 | 89 |
 | 59 | 90 |
@@ -155,12 +155,12 @@
 | 63 | 93 |
 | 64 | 71 |
 | 65 | 77 |
-| 66 | 70 |
-| 67 | 70 |
+| 66 | 69 |
+| 67 | 72 |
 | 68 | 51 |
 | 69 | 50 |
 | 70 | 46 |
-| 71 | 49 |
+| 71 | 48 |
 | 72 | 49 |
 | 73 | 70 |
 | 74 | 78 |
@@ -175,7 +175,7 @@
 | 83 | 41 |
 | 84 | 33 |
 | 85 | 22 |
-| 86 | 13 |
+| 86 | 14 |
 | 87 | 8 |
 | 88 | 9 |
 | 89 | 11 |
@@ -232,15 +232,15 @@
 v が w を支配する ＝ New.grh から w への依存の道は、どれも v を通る。数は v が支配する New の宣言の数（v を含む）。支配される宣言は、v の証明のためだけにある。New の宣言だけを残して描き、支配する数が 15 以上のものを出す。
 
 ```
-New.grh  [11164]  (OneSidedBound)
-  New.eventually_primeRemainder_le_rpow  [11142]  (OneSidedBound)
-    New.eventually_primeRemainder_natCast_le  [11126]  (OneSidedBound)
-      New.Data.primeRemainder_le  [10886]  (OneSidedBound)
-        New.star_inequality  [10815]  (MainInequality)
-          New.Data.integral_forms_long_of_signedIndexAtLe  [4393]  (LowerBound.Twist.LongForms)
-            New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div  [3086]  (LowerBound.Twist.LongForms)
-              New.exists_isRegularFamily  [1876]  (GoodTwists.FitTwistsExist)
-                New.Selmer.exists_mFoldTwist_hasDenominatorsLe  [1863]  (GoodTwists.FitTwistsExist)
+New.grh  [11150]  (OneSidedBound)
+  New.eventually_primeRemainder_le_rpow  [11128]  (OneSidedBound)
+    New.eventually_primeRemainder_natCast_le  [11112]  (OneSidedBound)
+      New.Data.primeRemainder_le  [10872]  (OneSidedBound)
+        New.star_inequality  [10801]  (MainInequality)
+          New.Data.integral_forms_long_of_signedIndexAtLe  [4399]  (LowerBound.Twist.LongForms)
+            New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div  [3091]  (LowerBound.Twist.LongForms)
+              New.exists_isRegularFamily  [1879]  (GoodTwists.FitTwistsExist)
+                New.Selmer.exists_mFoldTwist_hasDenominatorsLe  [1865]  (GoodTwists.FitTwistsExist)
                   New.Selmer.denominatorLe_clearingBound  [1100]  (GoodTwists.FirstOrder.DenominatorBound)
                     New.Selmer.exists_operator_det_clearingBound  [1099]  (GoodTwists.FirstOrder.DenominatorBound)
                       New.Selmer.exists_operator_ellVal_le_liftValuationBound  [1091]  (GoodTwists.FirstOrder.DenominatorBound)
@@ -286,9 +286,9 @@ New.grh  [11164]  (OneSidedBound)
                                 New.Patching.BaseLevel.exists_deformed_norm_family_of_higman  [101]  (GoodTwists.FirstOrder.AuxiliaryPrimeTie)
                                   New.Patching.BaseLevel.exists_mul_traceElement_tameGenerator_eq_frob  [79]  (GoodTwists.FirstOrder.AuxiliaryPrimeTie)
                           New.Selmer.baseLevelOfLabels_spec  [25]  (GoodTwists.GaloisRepresentations.BaseLevelOfLabel)
-                  New.Selmer.exists_mFoldTwist_selmerLengthLe_inv_ratio_le  [546]  (GoodTwists.FitTwistsExist)
-                    New.Selmer.exists_mFoldTwist_hasDivisibleSelmerLengthLe  [544]  (GoodTwists.Selmer.TwistingTheorem)
-                      New.Selmer.exists_anticyclotomic_twist  [385]  (GoodTwists.Selmer.GeneralTheorem)
+                  New.Selmer.exists_mFoldTwist_selmerLengthLe_inv_ratio_le  [547]  (GoodTwists.FitTwistsExist)
+                    New.Selmer.exists_mFoldTwist_hasDivisibleSelmerLengthLe  [545]  (GoodTwists.Selmer.TwistingTheorem)
+                      New.Selmer.exists_anticyclotomic_twist  [386]  (GoodTwists.Selmer.GeneralTheorem)
                         New.Selmer.exists_twistPolynomials  [293]  (GoodTwists.Selmer.Line)
                           New.Selmer.exists_isTiedPrimes_length_le_with_bound  [140]  (GoodTwists.Selmer.Descent)
                             New.Selmer.exists_isTiedPrimes_length_tiedSelmer_le  [118]  (GoodTwists.Selmer.Descent)
@@ -303,10 +303,11 @@ New.grh  [11164]  (OneSidedBound)
                             New.Selmer.StickelbergerSystem.exists_point_ellVal_universalChar_le  [32]  (GoodTwists.Selmer.StickelbergerLine)
                             New.Selmer.IsTiedPrimes.relLength_tied_le_sum_ker  [17]  (GoodTwists.Selmer.Untied)
                               New.Selmer.IsTiedPrimes.frob_sub_one_smul_tie_eq_zero_of_selmerOnLine  [16]  (GoodTwists.Selmer.Untied)
-                        New.Selmer.exists_rootsOfUnity_ellVal_eval_le  [45]  (GoodTwists.Selmer.GeneralTheorem)
-                          New.Selmer.evaluationRootCutoff_spec_of_primitiveRoot  [30]  (GoodTwists.Selmer.RootsOfUnity)
-                            New.Selmer.orderedEvaluationRoots_spec  [18]  (GoodTwists.Selmer.RootsOfUnity)
-                              New.Selmer.evaluationUpdateRoot_spec  [17]  (GoodTwists.Selmer.RootsOfUnity)
+                        New.Selmer.exists_rootsOfUnity_ellVal_eval_le  [46]  (GoodTwists.Selmer.GeneralTheorem)
+                          New.Selmer.evaluationRootCutoff_spec  [35]  (GoodTwists.Selmer.RootsOfUnity)
+                            New.Selmer.evaluationRootCutoff_spec_of_primitiveRoot  [30]  (GoodTwists.Selmer.RootsOfUnity)
+                              New.Selmer.orderedEvaluationRoots_spec  [18]  (GoodTwists.Selmer.RootsOfUnity)
+                                New.Selmer.evaluationUpdateRoot_spec  [17]  (GoodTwists.Selmer.RootsOfUnity)
                         New.Selmer.TwistPolynomials.isSmallTwist_twist  [16]  (GoodTwists.Selmer.GeneralTheorem)
                       New.Selmer.exists_stickelbergerSystem_ellVal_ratio_le  [59]  (GoodTwists.Selmer.LValueSystems)
                         New.Selmer.exists_stickelbergerSystem_β_le_and_norm_eq  [56]  (GoodTwists.Selmer.LValueSystems)
@@ -316,7 +317,7 @@ New.grh  [11164]  (OneSidedBound)
                   New.Selmer.mainSummandRep_spec  [26]  (GoodTwists.GaloisRepresentations.RowsFromEigensystems)
                     New.Selmer.IsRepOfType.isMainSummandLike_twistByChar  [22]  (GoodTwists.GaloisRepresentations.RowsFromEigensystems)
                       New.Selmer.IsRepOfType.isMainSummandLike  [21]  (GoodTwists.GaloisRepresentations.RowsAndColumnsFromLabels)
-              New.Data.heightLe_liftDeterminant_ratio  [944]  (LowerBound.ComparisonHeights.LiftVolumeHeight)
+              New.Data.heightLe_liftDeterminant_ratio  [946]  (LowerBound.ComparisonHeights.LiftVolumeHeight)
                 New.Data.heightLe_inv_heckeValueProd_div  [345]  (LowerBound.HeckeValues.HeckeRatioHeightBounds)
                   New.Data.heightLe_inv_ratio  [333]  (LowerBound.HeckeValues.HeckeRatioHeightBounds)
                     New.Data.exists_isTestForm_le_norm_inner_normalizedPairLift  [297]  (LowerBound.HeckeValues.HeckeRatioHeightBounds)
@@ -335,7 +336,7 @@ New.grh  [11164]  (OneSidedBound)
                       New.Data.monomialKernelTestForm_spec  [22]  (LowerBound.HeckeValues.HeckeRatioHeightBounds)
                     New.Data.heightLe_norm_normalizedPairLift_sq  [22]  (LowerBound.HeckeValues.LiftHeights)
                       New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize  [17]  (ThetaLift.HeckeValues.PairLiftConjugateNorm)
-                New.Data.isComparisonOperator_comparisonOp  [295]  (LowerBound.ComparisonHeights.LiftVolumeHeight)
+                New.Data.isComparisonOperator_comparisonOp  [296]  (LowerBound.ComparisonHeights.LiftVolumeHeight)
                   New.Rows.periodLift_injective  [89]  (LowerBound.ComparisonOperator.GluingMaps)
                     New.Data.eq_zero_of_integral_choiceFn_thetaKernelPairing  [86]  (LowerBound.ComparisonOperator.ProductsSpan)
                       New.Data.exists_choiceFn_approx  [39]  (LowerBound.ComparisonOperator.ProductsSpan)
@@ -346,7 +347,7 @@ New.grh  [11164]  (OneSidedBound)
                     New.Rows.isOrthogonalToFalseLifts_glue_periodLift  [16]  (LowerBound.ComparisonOperator.GluingMaps)
                       New.Rows.thetaKernelPairing_adjoint_glue_eq_zero  [15]  (LowerBound.ComparisonOperator.GluingMaps)
                   New.Data.hasWeightNormSqLeIf_stackedDetProd  [16]  (LowerBound.ComparisonOperator.LineCoordinates)
-                  New.Data.normSqAt_comparisonOp_le  [15]  (LowerBound.ComparisonHeights.LiftVolumeHeight)
+                  New.Data.normSqAt_comparisonOp_le  [16]  (LowerBound.ComparisonHeights.LiftVolumeHeight)
                 New.Rows.stdClassSum_gramForm_kernelVector_eq_zero  [135]  (LowerBound.ComparisonOperator.PeriodsOfFalseLifts)
                   New.Rows.stdClassSum_gramForm_eq_zero  [134]  (LowerBound.ComparisonOperator.PeriodsOfFalseLifts)
                     New.Rows.integral_conj_pairTheta_mul_algFormCoeff_eq_zero  [133]  (LowerBound.ComparisonOperator.PeriodsOfFalseLifts)
@@ -355,15 +356,18 @@ New.grh  [11164]  (OneSidedBound)
                           New.DescentPair.eventually_descentPairing_eq_zero_of_hasIntegralBlockRatio  [41]  (LowerBound.FalseLifts.InitialDescentVanishing)
                           New.DescentPair.descentPairing_eq_zero_of_not_hasIntegralBlockRatio  [36]  (LowerBound.FalseLifts.InitialDescentVanishing)
                         New.SiegelWeil.descentsVanish_add_planes  [19]  (LowerBound.FalseLifts.HyperbolicPlaneStep)
+                _private.New.LowerBound.ComparisonHeights.LiftVolumeHeight.0.New.Data.heightLe_det_liftCompression_div  [23]  (LowerBound.ComparisonHeights.LiftVolumeHeight)
+                  New.Data.IsComparisonOperator.norm_map_det_liftCompression_le  [16]  (LowerBound.ComparisonHeights.LiftVolumeHeight)
                 New.Rows.DividedSplitting.exists_isGlued  [18]  (LowerBound.ComparisonOperator.GluedLattices)
-                New.Data.IsComparisonOperator.norm_map_det_liftCompression_le  [16]  (LowerBound.ComparisonHeights.LiftVolumeHeight)
               New.Exchange.exists_classSum_eq_thetaIntegral_up_to_scale  [29]  (Exchange.ExplicitMatching.DefiniteExchange)
                 New.Exchange.exists_twistedClassSum_comparison  [25]  (Exchange.ExplicitMatching.DefiniteExchange)
                   New.Exchange.standardFrameDeterminantPoly_classSum  [23]  (Exchange.ExplicitMatching.DefiniteExchange)
                     New.Exchange.standardFrameDeterminantPoly_circleMean_and_eval  [17]  (Exchange.ExplicitMatching.DefiniteExchange)
               New.LValueData.inner_pairLift_self_eq_L  [16]  (ThetaLift.HeckeValues.CharacterLiftNorm)
-            New.Data.exists_span_isAuxiliaryForm_eq_top  [524]  (LowerBound.Twist.LongForms)
-              New.Data.span_short_lifts_eq_top  [163]  (LowerBound.AuxiliaryForms.SpanningForms)
+            New.Data.exists_span_isAuxiliaryForm_eq_top  [525]  (LowerBound.Twist.LongForms)
+              New.Data.span_short_lifts_eq_top  [164]  (LowerBound.AuxiliaryForms.SpanningForms)
+                New.Data.lowerChain_integral_and_weylNormSq_le  [64]  (LowerBound.AuxiliaryForms.SpanningForms)
+                  New.Data.dualPairing_eq_mul_lastPathPeriod  [16]  (LowerBound.AuxiliaryForms.SpanningForms)
                 New.Data.flatRestriction_range_eq_top  [63]  (LowerBound.AuxiliaryForms.FirstPath)
                   New.Data.eq_zero_of_gridRestrictionPoint_diagonalPeriodForm_eq_zero  [62]  (LowerBound.AuxiliaryForms.FirstPath)
                     New.Data.gridRestrictionPoint_spec  [61]  (LowerBound.AuxiliaryForms.DeepLevelVanishing)
@@ -372,19 +376,17 @@ New.grh  [11164]  (OneSidedBound)
                           New.Exchange.norm_le_half_of_le_firstMinimum  [35]  (LowerBound.AuxiliaryForms.DeepLevelVanishing)
                             New.Exchange.norm_realConv_translatedCoeff_le  [28]  (LowerBound.AuxiliaryForms.DeepLevelVanishing)
                               New.Exchange.norm_poincare_period_sub_le  [21]  (LowerBound.AuxiliaryForms.DeepLevelPeriods)
-                New.Data.lowerChain_integral_and_weylNormSq_le  [63]  (LowerBound.AuxiliaryForms.SpanningForms)
-                  New.Data.dualPairing_eq_mul_lastPathPeriod  [16]  (LowerBound.AuxiliaryForms.SpanningForms)
               New.Data.exists_transfersPeriods_first_last  [132]  (LowerBound.AuxiliaryForms.DiagonalTurns)
                 New.Data.exists_transfersPeriods_of_turn  [107]  (LowerBound.AuxiliaryForms.DiagonalTurns)
                   New.Data.exists_transfersPeriods_diagonal  [32]  (LowerBound.AuxiliaryForms.DiagonalTurns)
                   New.Data.Corner.IsTurn.isPathDatum_turned  [30]  (LowerBound.AuxiliaryForms.Turns)
                 New.Data.firstLastPathDatum_spec  [21]  (LowerBound.AuxiliaryForms.DiagonalTurns)
               New.Data.isBranchingPairing_lastPathBranching  [17]  (LowerBound.AuxiliaryForms.LastPath)
-            New.Exchange.exchange_identity  [281]  (Exchange.TheoremForPartners)
-              New.Exchange.exchange_theorem  [276]  (Exchange.TheoremForPartners)
-                New.Exchange.exchange_of_matches  [86]  (Exchange.TheoremForPartners)
-                  New.Exchange.exists_standardExchangeAt_of_even_rank  [77]  (Exchange.TheoremForPartners)
-                    New.Exchange.exists_standardExchangeAt_sum_of_realSlice  [58]  (Exchange.RealVectors)
+            New.Exchange.exchange_identity  [282]  (Exchange.TheoremForPartners)
+              New.Exchange.exchange_theorem  [277]  (Exchange.TheoremForPartners)
+                New.Exchange.exchange_of_matches  [87]  (Exchange.TheoremForPartners)
+                  New.Exchange.exists_standardExchangeAt_of_even_rank  [78]  (Exchange.TheoremForPartners)
+                    New.Exchange.exists_standardExchangeAt_sum_of_realSlice  [59]  (Exchange.RealVectors)
                 New.Exchange.standardExchangeAt_of_periodIdentity  [56]  (Exchange.LargeTriple)
                   New.Exchange.centreCoeff_eq_mul_of_isPeriodIdentity  [45]  (Exchange.LargeTriple)
                     New.Exchange.centreCoeff_eq_zero_of_not_representedBy  [19]  (Exchange.NegativeIndices)
@@ -409,32 +411,32 @@ New.grh  [11164]  (OneSidedBound)
                 New.Exchange.exists_sum_pairLift_comp_pairTransposedLift_eq_smul  [29]  (LowerBound.Exchange.OneSquare)
             New.Data.triangleFirstLiftRallis_spec  [15]  (LowerBound.Chain.TriangleLifts)
             New.TwistedLattice.covolume_add_index_nonneg_of_signedIndexAtLe  [15]  (Lattice.TwistedLattice)
-          New.Data.localSourceModule_spec  [967]  (UpperBound.Divisibility.LocalDivisibility)
-            New.Data.IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow  [631]  (UpperBound.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation)
-              New.Data.IsMarked.isOntoUpToColength_scaledHeckeOperator  [627]  (UpperBound.Divisibility.ExceptionalPrimes.MarkOperator)
-                New.Columns.isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle  [590]  (AutomorphicForm.HeckeEdgeCoordinates)
-                  New.FrobeniusCycle.elementary_divisors  [509]  (ElementaryDivisors.ElementaryDivisorTheorem)
-                    New.FrobeniusCycle.colengthDvd_range_pairingMap_mul_edgeRestriction  [456]  (ElementaryDivisors.ElementaryDivisorTheorem)
-                      New.FrobeniusCycle.edgeConditionData_spec  [294]  (ElementaryDivisors.ElementaryDivisorTheorem)
-                        New.FrobeniusCycle.defectAverage_spec  [110]  (ElementaryDivisors.AveragingMap)
-                          New.FrobeniusCycle.lt_weight_and_lt_defect_of_not_dvd_coeff_contractOtherCopies  [33]  (ElementaryDivisors.AveragingMap)
-                            New.FrobeniusCycle.abs_weight_div_sub_defect_le  [32]  (ElementaryDivisors.AveragingMap)
-                              New.FrobeniusCycle.abs_defect_sub_copyWeight_le  [19]  (ElementaryDivisors.FrobeniusFactors)
-                          New.Average.invariantAverage_spec  [25]  (ElementaryDivisors.InvariantAverage)
-                        New.FrobeniusCycle.defect_nonpos_of_extreme_term  [79]  (ElementaryDivisors.RootLemma)
-                          New.FrobeniusCycle.RootAt.HasBoundedIncrements.weight_zeroOrder_mul_card_le  [66]  (ElementaryDivisors.RootLemma)
-                            New.FrobeniusCycle.RootAt.HasBoundedIncrements.shiftCoeff_aeval_mem  [17]  (ElementaryDivisors.RootLemma)
-                        New.FrobeniusCycle.index_mul_finrank_defectConditions_le  [72]  (ElementaryDivisors.DefectCount)
-                          New.FrobeniusCycle.defectSlabDegrees_spec  [35]  (ElementaryDivisors.DefectCount)
-                            New.FrobeniusCycle.finrank_defectConditions_mul_pow_le  [31]  (ElementaryDivisors.DefectCount)
-                              New.FrobeniusCycle.div_mem_defectCone_inter_degreeSlab  [15]  (ElementaryDivisors.DefectCount)
-                          New.FrobeniusCycle.prod_mul_volume_defectCone_inter_degreeSlab  [22]  (ElementaryDivisors.DefectCount)
-                            New.prod_mul_volume_real_inter_degreeSlab  [19]  (ElementaryDivisors.PieriCone)
-                              New.volume_real_inter_degreeSlab_eq_signed_sum  [15]  (ElementaryDivisors.PieriCone)
-                      New.FrobeniusCycle.IsLargeDegree.exists_basis_det_dvd  [55]  (ElementaryDivisors.ElementaryDivisorTheorem)
-                        New.FrobeniusCycle.sum_finrank_deepForms_le  [48]  (ElementaryDivisors.DeepForms)
-                          New.FrobeniusCycle.le_deepFormMaxWeight_of_mem_deepForms  [41]  (ElementaryDivisors.DeepForms)
-                      New.FrobeniusCycle.IsEdgeCondition.exists_finset_smul_top_le_range_sup_span  [18]  (ElementaryDivisors.ElementaryDivisorTheorem)
+          New.Data.localSourceModule_spec  [947]  (UpperBound.Divisibility.LocalDivisibility)
+            New.Data.IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow  [611]  (UpperBound.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation)
+              New.Data.IsMarked.isOntoUpToColength_scaledHeckeOperator  [607]  (UpperBound.Divisibility.ExceptionalPrimes.MarkOperator)
+                New.Columns.isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle  [570]  (AutomorphicForm.HeckeEdgeCoordinates)
+                  New.FrobeniusCycle.elementary_divisors  [491]  (ElementaryDivisors.ElementaryDivisorTheorem)
+                    New.FrobeniusCycle.elementary_divisors_edgeHeckeOperator  [472]  (ElementaryDivisors.ElementaryDivisorTheorem)
+                      New.FrobeniusCycle.colengthDvd_range_pairingMap_mul_edgeRestriction  [439]  (ElementaryDivisors.ElementaryDivisorTheorem)
+                        New.FrobeniusCycle.exists_edgeConditionData  [327]  (ElementaryDivisors.ElementaryDivisorTheorem)
+                          New.FrobeniusCycle.defectAverage_spec  [106]  (ElementaryDivisors.AveragingMap)
+                            New.FrobeniusCycle.lt_weight_and_lt_defect_of_not_dvd_coeff_contractOtherCopies  [29]  (ElementaryDivisors.AveragingMap)
+                              New.FrobeniusCycle.abs_weight_div_sub_defect_le  [28]  (ElementaryDivisors.AveragingMap)
+                                New.FrobeniusCycle.abs_defect_sub_copyWeight_le  [19]  (ElementaryDivisors.FrobeniusFactors)
+                            New.Average.invariantAverage_spec  [25]  (ElementaryDivisors.InvariantAverage)
+                          New.FrobeniusCycle.defect_nonpos_of_extreme_term  [79]  (ElementaryDivisors.RootLemma)
+                            New.FrobeniusCycle.RootAt.HasBoundedIncrements.weight_zeroOrder_mul_card_le  [66]  (ElementaryDivisors.RootLemma)
+                              New.FrobeniusCycle.RootAt.HasBoundedIncrements.shiftCoeff_aeval_mem  [17]  (ElementaryDivisors.RootLemma)
+                          New.FrobeniusCycle.index_mul_finrank_defectConditions_le  [66]  (ElementaryDivisors.DefectCount)
+                            New.FrobeniusCycle.exists_defectSlabDegrees  [31]  (ElementaryDivisors.DefectLatticePoints)
+                              New.FrobeniusCycle.finrank_defectConditions_mul_pow_le  [27]  (ElementaryDivisors.DefectLatticePoints)
+                            New.FrobeniusCycle.prod_mul_volume_defectCone_inter_degreeSlab  [22]  (ElementaryDivisors.DefectCount)
+                              New.prod_mul_volume_real_inter_degreeSlab  [19]  (ElementaryDivisors.PieriCone)
+                                New.volume_real_inter_degreeSlab_eq_signed_sum  [15]  (ElementaryDivisors.PieriCone)
+                        New.FrobeniusCycle.exists_basis_det_dvd  [54]  (ElementaryDivisors.ElementaryDivisorTheorem)
+                          New.FrobeniusCycle.sum_finrank_deepForms_le  [48]  (ElementaryDivisors.DeepForms)
+                            New.FrobeniusCycle.exists_monomialWeight_ge_of_mem_deepForms  [41]  (ElementaryDivisors.DeepForms)
+                        New.FrobeniusCycle.IsEdgeCondition.exists_finset_smul_top_le_range_sup_span  [17]  (ElementaryDivisors.ElementaryDivisorTheorem)
             New.Data.gaugeLe_compositeLift_at_N  [83]  (UpperBound.Divisibility.LevelPrime.ValuationAtLevel)
               New.Data.gluedDoubleLiftChainFactor_spec  [53]  (ThetaLift.Chain.LiftsAtLevelPrime)
                 New.IsSplitLevel.compUpTo_gluedLift_eq_smul  [28]  (ThetaLift.LiftLawsModuloN)
@@ -462,10 +464,10 @@ New.grh  [11164]  (OneSidedBound)
               New.Data.exists_unfoldStage_eq_algFormCoeff  [24]  (UpperBound.Seesaw.UnfoldingStages)
                 New.Data.exists_unfoldStage_eq_algFormCoeff_of_sourceFn  [22]  (UpperBound.Seesaw.UnfoldingStages)
                   _private.New.UpperBound.Seesaw.UnfoldingStages.0.New.Data.unfoldStage_eq_doubleIntegral_of_sourceFn  [16]  (UpperBound.Seesaw.UnfoldingStages)
-          New.Data.exists_le_finrank_iSup_map_goodPoincare  [446]  (Spanning.EnoughForms)
-            New.Data.isSpread_goodPoincare  [435]  (Spanning.SecondMoment.SpanningTheorem)
-              New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le  [428]  (Spanning.SecondMoment.SpanningTheorem)
-                New.Data.sum_hilbertSchmidtNorm_scaledPoincare_sq_le  [425]  (Spanning.SecondMoment.SpanningTheorem)
+          New.Data.exists_le_finrank_iSup_map_goodPoincare  [445]  (Spanning.EnoughForms)
+            New.Data.isSpread_goodPoincare  [436]  (Spanning.SecondMoment.SpanningTheorem)
+              New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le  [429]  (Spanning.SecondMoment.SpanningTheorem)
+                New.Data.sum_hilbertSchmidtNorm_scaledPoincare_sq_le  [426]  (Spanning.SecondMoment.SpanningTheorem)
                   New.Filling.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le  [424]  (Spanning.SecondMoment.MomentBounds.HilbertSchmidtBounds)
                     New.Filling.sum_secondMoment_le  [421]  (Spanning.SecondMoment.MomentBounds.AmplitudeSecondMomentBounds)
                       New.Filling.secondMoment_fixer_isOpenElement_le  [387]  (Spanning.SecondMoment.MomentBounds.AmplitudeSecondMomentBounds)
@@ -617,14 +619,14 @@ New の宣言のうち、New のどの宣言にも支配されない（根の直
 
 ### `New.star_inequality` の枝の中身
 
-`New.star_inequality` が支配する New の宣言 10815（自身を含む）のうち、宣言 10 以上の枝 42 本に属するもの 8203、それ以外（小さい枝と、`New.star_inequality` が直接支配する共有の宣言）2611。共有の宣言は、二つ以上の枝から使われるので、どの枝にも支配されない。
+`New.star_inequality` が支配する New の宣言 10801（自身を含む）のうち、宣言 10 以上の枝 42 本に属するもの 8188、それ以外（小さい枝と、`New.star_inequality` が直接支配する共有の宣言）2612。共有の宣言は、二つ以上の枝から使われるので、どの枝にも支配されない。
 
 | 枝 | 宣言 | 主なフォルダ（宣言の数） |
 |---|---:|---|
-| `New.Data.integral_forms_long_of_signedIndexAtLe` | 4393 | GoodTwists 1848、LowerBound 1388、ThetaLift 363、Exchange 351、ThetaFunction 151 |
-| `New.Data.localSourceModule_spec` | 967 | ElementaryDivisors 528、NumberTheory 132、JetEstimates 88、AutomorphicForm 79、ThetaLift 76 |
+| `New.Data.integral_forms_long_of_signedIndexAtLe` | 4399 | GoodTwists 1851、LowerBound 1390、ThetaLift 363、Exchange 352、ThetaFunction 151 |
+| `New.Data.localSourceModule_spec` | 947 | ElementaryDivisors 476、NumberTheory 145、JetEstimates 88、AutomorphicForm 79、ThetaLift 76 |
 | `New.Data.seesaw_identity` | 483 | ThetaLift 281、UpperBound 86、Lattice 68、AutomorphicForm 38、NumberTheory 9 |
-| `New.Data.exists_le_finrank_iSup_map_goodPoincare` | 446 | Spanning 376、PoincareMap 70 |
+| `New.Data.exists_le_finrank_iSup_map_goodPoincare` | 445 | Spanning 374、PoincareMap 71 |
 | `New.Filling.enorm_amplitudeSum_mul_le` | 368 | PoincareMap 368 |
 | `New.Filling.sum_termSize_mul_le` | 197 | PoincareMap 197 |
 | `New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective` | 195 | PoincareMap 195 |
@@ -663,7 +665,7 @@ New の宣言のうち、New のどの宣言にも支配されない（根の直
 | `New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads` | 10 | PoincareMap 10 |
 | `New.Data.trace_heckeOnGood_eq` | 10 | AutomorphicForm 9、Setting 1 |
 | `New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` | 10 | PoincareMap 10 |
-| （共有） | 2201 | PoincareMap 1230、NumberTheory 260、YoungDiagram 156、ThetaFunction 154、ThetaLift 131、AutomorphicForm 110 |
+| （共有） | 2202 | PoincareMap 1230、NumberTheory 260、YoungDiagram 157、ThetaFunction 154、ThetaLift 131、AutomorphicForm 110 |
 
 ## 4. ハブ
 
@@ -671,16 +673,16 @@ New の中で多く使われる宣言（New の何個の宣言から直接使わ
 
 | 宣言 | 種類 | 使う New の宣言 | モジュール |
 |---|---|---:|---|
-| `New.Parameters` | inductive | 3298 | New.Setting.FieldsAndPlaces |
-| `New.Data` | inductive | 2798 | New.Setting.AdmissibleData |
-| `New.Parameters.instFieldE` | def | 2412 | New.Setting.FieldsAndPlaces |
-| `New.Data.towerExp` | def | 2136 | New.Setting.AdmissibleData |
-| `New.Data.E` | def | 2024 | New.Setting.AdmissibleData |
-| `New.Data.instNumberFieldE` | thm | 1534 | New.Setting.AdmissibleData |
-| `New.Parameters.instCMTypeE` | def | 1508 | New.Setting.FieldsAndPlaces |
+| `New.Parameters` | inductive | 3301 | New.Setting.FieldsAndPlaces |
+| `New.Data` | inductive | 2801 | New.Setting.AdmissibleData |
+| `New.Parameters.instFieldE` | def | 2413 | New.Setting.FieldsAndPlaces |
+| `New.Data.towerExp` | def | 2137 | New.Setting.AdmissibleData |
+| `New.Data.E` | def | 2025 | New.Setting.AdmissibleData |
+| `New.Data.instNumberFieldE` | thm | 1533 | New.Setting.AdmissibleData |
+| `New.Parameters.instCMTypeE` | def | 1509 | New.Setting.FieldsAndPlaces |
 | `New.Filling` | inductive | 1396 | New.PoincareMap.Terms.Setting.FillingDataAndTerms |
-| `New.Data.instIsCMFieldE` | thm | 1078 | New.Setting.AdmissibleData |
-| `New.Data.Φ` | def | 853 | New.Setting.AdmissibleData |
+| `New.Data.instIsCMFieldE` | thm | 1076 | New.Setting.AdmissibleData |
+| `New.Data.Φ` | def | 852 | New.Setting.AdmissibleData |
 | `New.Data.m` | def | 837 | New.Setting.AdmissibleData |
 | `New.Data.t` | def | 781 | New.Setting.AdmissibleData |
 | `New.Filling.G` | def | 710 | New.PoincareMap.Terms.Setting.FillingDataAndTerms |
@@ -689,17 +691,17 @@ New の中で多く使われる宣言（New の何個の宣言から直接使わ
 | `New.Parameters.E` | def | 634 | New.Setting.FieldsAndPlaces |
 | `New.Data.instDecidableEqRowIndex` | def | 626 | New.YoungDiagram.LiftIndicesAndLabels |
 | `New.Parameters.instWeilDataE` | def | 604 | New.NumberTheory.Fields.WeilData |
-| `New.Data.n` | def | 553 | New.Setting.AdmissibleData |
-| `New.Parameters.d` | def | 546 | New.Setting.FieldsAndPlaces |
-| `New.DescentPair.toLevelPlaces` | def | 500 | New.ThetaLift.AuxiliaryPair |
+| `New.Data.n` | def | 551 | New.Setting.AdmissibleData |
+| `New.Parameters.d` | def | 545 | New.Setting.FieldsAndPlaces |
+| `New.DescentPair.toLevelPlaces` | def | 501 | New.ThetaLift.AuxiliaryPair |
 | `New.Floors.PlaceData` | inductive | 491 | New.PoincareMap.LocalDensities.Places.PlaceData |
 | `New.Filling.Classes` | def | 483 | New.PoincareMap.Terms.Setting.FillingDataAndTerms |
 | `New.Filling.ratMiddle` | def | 456 | New.PoincareMap.Terms.Setting.FillingDataAndTerms |
 | `New.DescentPair` | inductive | 447 | New.ThetaLift.AuxiliaryPair |
-| `New.Data.InitIndex` | def | 413 | New.Setting.LiftIndices |
+| `New.Data.InitIndex` | def | 411 | New.Setting.LiftIndices |
 | `New.Data.TameChar` | inductive | 409 | New.NumberTheory.Fields.LiftWeightsLevelsAndTwists |
 | `New.Parameters.q₀` | def | 379 | New.Setting.FieldsAndPlaces |
-| `New.Data.MFoldTwist` | inductive | 376 | New.NumberTheory.Fields.LiftWeightsLevelsAndTwists |
+| `New.Data.MFoldTwist` | inductive | 377 | New.NumberTheory.Fields.LiftWeightsLevelsAndTwists |
 | `New.Filling.GFin` | def | 370 | New.PoincareMap.Terms.Setting.FillingDataAndTerms |
 
 多くの New の宣言を直接使う宣言（証明の組み立て役）：
@@ -710,10 +712,10 @@ New の中で多く使われる宣言（New の何個の宣言から直接使わ
 | `New.Data.exists_isTestForm_le_norm_inner_normalizedPairLift` | 124 | 93 | New.LowerBound.HeckeValues.HeckeRatioHeightBounds |
 | `New.star_inequality` | 120 | 15 | New.MainInequality |
 | `New.Data.leftSideSeriesScale_spec` | 108 | 58 | New.LowerBound.ComparisonOperator.FirstFactorBounds |
-| `New.Data.heightLe_liftDeterminant_ratio` | 108 | 19 | New.LowerBound.ComparisonHeights.LiftVolumeHeight |
+| `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` | 107 | 51 | New.GoodTwists.FitTwistsExist |
 | `New.Data.heightLe_norm_normalizedPairLift_sq` | 106 | 17 | New.LowerBound.HeckeValues.LiftHeights |
+| `New.Data.heightLe_liftDeterminant_ratio` | 106 | 19 | New.LowerBound.ComparisonHeights.LiftVolumeHeight |
 | `New.Data.isTestForm_normalizedPairLiftClassSum_pointForm` | 106 | 120 | New.LowerBound.HeckeValues.HeckeRatioHeightBounds |
-| `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` | 106 | 51 | New.GoodTwists.FitTwistsExist |
 | `New.Data.gridRestrictionPoint_spec` | 104 | 34 | New.LowerBound.AuxiliaryForms.DeepLevelVanishing |
 | `New.Data.localSourceModule_spec` | 104 | 15 | New.UpperBound.Divisibility.LocalDivisibility |
 | `New.Data.norm_lastPathPeriod_le` | 101 | 34 | New.LowerBound.AuxiliaryForms.SpanningForms |
@@ -721,21 +723,21 @@ New の中で多く使われる宣言（New の何個の宣言から直接使わ
 | `New.Data.IsChainDatum.expandedChainDatum_spec` | 99 | 20 | New.ThetaLift.ChainDatumExpansion |
 | `New.Rows.M_pow_denominatorExponent_sq_mul_le_exp` | 99 | 22 | New.LowerBound.ComparisonOperator.GluingMaps |
 | `New.Data.poincareAt_besselPoint_besselForm` | 97 | 56 | New.PoincareMap.PoincareSeries.SeriesPeriod |
+| `New.Data.lastPathPeriodDenominator_spec` | 96 | 35 | New.LowerBound.AuxiliaryForms.SpanningForms |
 | `New.Data.gaugeLe_compositeLift_at_N` | 94 | 25 | New.UpperBound.Divisibility.LevelPrime.ValuationAtLevel |
 | `New.Data.eq_zero_of_integral_choiceFn_thetaKernelPairing` | 93 | 66 | New.LowerBound.ComparisonOperator.ProductsSpan |
 | `New.Data.filling` | 93 | 28 | New.PoincareMap.PoincareSeries.FillingData |
 | `New.Data.stdClassSum_thirdExchangeKernel_productDatum` | 91 | 94 | New.LowerBound.ComparisonOperator.CarrierFormExchanges |
-| `New.Data.instIsAdmissibleEFilling` | 91 | 30 | New.PoincareMap.PoincareSeries.FillingAdmissible |
 
 ## 5. New から直接使われる Lib の宣言（出口）
 
-出口の宣言：4989（Lib の閉包 16642 のうち）
+出口の宣言：4987（Lib の閉包 16642 のうち）
 
 | Lib のフォルダ | 出口の宣言 |
 |---|---:|
 | `Lib.Weil` | 1033 |
 | `Lib.Adelic` | 920 |
-| `Lib.General` | 914 |
+| `Lib.General` | 912 |
 | `Lib.DiscreteSeries` | 479 |
 | `Lib.ClassField` | 470 |
 | `Lib.PadicHodge` | 428 |

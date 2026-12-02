@@ -431,7 +431,7 @@ flowchart TD
 
 ### ④ 付値 ≤ s_fin（鋭さ）：`sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.BoundAttained:441）
 
-閉包：New の宣言 766（定理 561、行数の合計 8093）、Lib の宣言 3233、New のモジュール 27。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
+閉包：New の宣言 766（定理 561、行数の合計 8092）、Lib の宣言 3233、New のモジュール 27。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
 
 ```mermaid
 flowchart TD

@@ -1273,17 +1273,13 @@ lemma exp_le_norm_det_smul_of_ellVal_le {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ
     [AddCommGroup Z] [Module ℂ Z] [Module.Finite ℂ Z] (N : ℕ) (Λ : Module.End ℂ Z) (B : NNReal)
     (h_eig : ∀ μ : ℂ, Λ.HasEigenvalue μ → ellVal ((N : PadicAlgCl ℓ) * ιℓ μ) ≤ B) :
     exp (-(finrank ℂ Z * (B * log ℓ))) ≤ ‖ιℓ (LinearMap.det ((N : ℂ) • Λ))‖ := by
-  -- The determinant is the product of the eigenvalues, each of norm at least `ε = ℓ ^ (-B)`.
   let ε : NNReal := ⟨exp (-(B * log ℓ)), (exp_pos _).le⟩
-  have h_rpow : exp (-(B * log ℓ)) = (ℓ : ℝ) ^ (-(B : ℝ)) := by
-    simp [rpow_def_of_pos, NeZero.pos, mul_comm]
-  have h_eig' (μ : ℂ) (hμ : Λ.HasEigenvalue μ) : ε ≤ ‖(N : PadicAlgCl ℓ) * ιℓ μ‖₊ := by
-    change exp (-(B * log ℓ)) ≤ ‖(N : PadicAlgCl ℓ) * ιℓ μ‖
-    rw [h_rpow]
-    exact ellVal_le_iff.1 (h_eig μ hμ)
-  have h_pow : exp (-(finrank ℂ Z * (B * log ℓ))) = exp (-(B * log ℓ)) ^ finrank ℂ Z := by
-    rw [← exp_nat_mul, mul_neg]
-  rw [h_pow, LinearMap.det_smul, map_mul, map_pow, map_natCast]
+  have h_eig' (μ : ℂ) (hμ : Λ.HasEigenvalue μ) : ε ≤ ‖(N : PadicAlgCl ℓ) * ιℓ μ‖₊ :=
+    NNReal.coe_le_coe.1 (calc
+      (ε : ℝ) = exp (-(B * log ℓ)) := rfl
+      _ = (ℓ : ℝ) ^ (-(B : ℝ)) := by simp [rpow_def_of_pos, NeZero.pos, mul_comm]
+      _ ≤ _ := ellVal_le_iff.1 (h_eig μ hμ))
+  rw [← mul_neg, exp_nat_mul, LinearMap.det_smul, map_mul, map_pow, map_natCast]
   exact_mod_cast pow_finrank_le_nnnorm_det Λ _ h_eig'
 
 /-- The operator form of the bound for denominators with the clearing bound. Let the twist `ϑ` have

@@ -31,11 +31,20 @@ is central, it is the translate by `s` of `#Ḡ · e₀ P`. -/
 noncomputable def goodPoincare (s : D.chosenGL) : D.SourceForm →ₗ[ℂ] D.TargetForm :=
   D.goodProjTranslate s ∘ₗ D.poincare
 
+/-- Identifies the residue group grouped by primes with the group indexed by all chosen places. -/
+def residueGLMulEquivChosenGL : D.filling.ResidueGL ≃* D.chosenGL :=
+  { (Equiv.piCurry _).symm with
+    map_mul' := fun _ _ ↦ rfl }
+
+/-- Evaluating the reindexed residue element at `⟨i, w⟩` gives its component `s i w`. -/
+lemma residueGLMulEquivChosenGL_apply (s : D.filling.ResidueGL) (i : Fin 2) (w : D.ChosenPlace i) :
+    D.residueGLMulEquivChosenGL s ⟨i, w⟩ = s i w := rfl
+
 /-- The action of the finite group `Ḡ` on the forms of principal level, with the chosen places
 sorted by the level prime below them. -/
 noncomputable def levelRepresentation :
     Representation ℂ D.filling.ResidueGL (D.PrincipalForm (D.spaceY 0)) :=
-  .comp (D.principalRep (D.spaceY 0)) (.mk' Sigma.uncurry fun _ _ ↦ rfl)
+  .comp (D.principalRep (D.spaceY 0)) D.residueGLMulEquivChosenGL.toMonoidHom
 
 /-- The representation `D.levelRepresentation` sends an element `s` of `D.filling.ResidueGL`, the
 finite group with the chosen places sorted by the level prime below them, to the action under
@@ -110,21 +119,15 @@ lemma levelRepresentation_goodIdempotentAbove_eq :
       (D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀ := by
   classical
   have : Fintype D.chosenGL := .ofFinite D.chosenGL
-  -- Both coefficients are the sum over the families of the products over all chosen places.
-  have h_tensor (s : D.filling.ResidueGL) : (piTensorElem D.goodIdempotentAbove).coeff s =
-      ∑ c ∈ piFinset fun _ : Fin 2 ↦ goodTuples (P.q₂ D.towerExp) (card D.RowIndex),
-        ∏ i : Fin 2, ∏ w : D.filling.chosenPlaces i,
-          (labelIdem D.RowIndex (c i w)).coeff (s i w) := by
-    simp [goodIdempotentAbove, tupleIdem, Finset.prod_univ_sum]
-  have h_proj (t : D.chosenGL) : D.e₀.coeff t =
-      ∑ c ∈ piFinset fun _ : Fin 2 ↦ goodTuples (P.q₂ D.towerExp) (card D.RowIndex),
-        ∏ i : Fin 2, ∏ w : D.ChosenPlace i,
-          (labelIdem D.RowIndex (c i w)).coeff (t ⟨i, w⟩) := by
-    simp [e₀, goodTupleFamilies, tupleIdem, prod_sigma, Sigma.uncurry]
+  have h_coeff (s : D.filling.ResidueGL) :
+      (piTensorElem D.goodIdempotentAbove).coeff s = D.e₀.coeff (D.residueGLMulEquivChosenGL s) := by
+    simp [goodIdempotentAbove, e₀, goodTupleFamilies, tupleIdem, Finset.prod_univ_sum,
+      prod_sigma, residueGLMulEquivChosenGL_apply, Sigma.uncurry]
+    rfl
   simp_rw [asAlgebraHom_eq_sum]
-  refine Fintype.sum_equiv (κ := D.chosenGL) (Equiv.piCurry _).symm _ _ fun s ↦ ?_
-  rw [h_tensor, h_proj, levelRepresentation_apply]
-  rfl -- the definition of `Sigma.uncurry`
+  refine Fintype.sum_equiv D.residueGLMulEquivChosenGL.toEquiv _ _ fun s ↦ ?_
+  rw [h_coeff]
+  rfl
 
 /-- The share of the bad types, those that the idempotent `e_{p_i} = D.goodIdempotentAbove i` kills,
 is small at the level prime `p_i = D.levelPrime i`: the coefficient of `1 - e_{p_i}` at the identity

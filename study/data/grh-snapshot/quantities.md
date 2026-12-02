@@ -246,8 +246,8 @@ flowchart TD
 | 宣言 | 場所 | 種類 | 組 | 主張（式） | 役割 | 直接使う宣言 | 閉包に含む主な定理 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `directionAmount_mem_Icc` | NumberTheory.Size.PrimeSumRemainder:257 | thm | 式についての初等的な評価 | b·#Φ_a ≤ dir ≤ 25·f·b·log b | dir の大きさ。main の下からの評価へ | `le_mainAmount` | 主不等式 |
-| `heightLe_liftDeterminant_ratio` | LowerBound.ComparisonHeights.LiftVolumeHeight:765 | thm | 下界の側（C へ） | 一本の持ち上げの体積の比 Z_j(1)/Z_j(ϑ_ι^j) の高さ ≤ d·k·( log b·budget − dir ) | dir が d 倍になる | `exists_hasSmallRatios_heightLe_liftDeterminant_div` | 主不等式、下界 |
-| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.HeckeRatioHeightBounds:1167 | thm | 下界の側（C へ） | L 値の積の比の逆数の族の高さ ≤ 10·m·x₁ + k·(6·budget − dir) | dir が k 倍になる | `heightLe_liftDeterminant_ratio` | 主不等式、下界 |
+| `heightLe_liftDeterminant_ratio` | LowerBound.ComparisonHeights.LiftVolumeHeight:784 | thm | 下界の側（C へ） | 一本の持ち上げの体積の比 Z_j(1)/Z_j(ϑ_ι^j) の高さ ≤ d·k·( log b·budget − dir ) | dir が d 倍になる | `exists_hasSmallRatios_heightLe_liftDeterminant_div` | 主不等式、下界 |
+| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.HeckeRatioHeightBounds:1175 | thm | 下界の側（C へ） | L 値の積の比の逆数の族の高さ ≤ 10·m·x₁ + k·(6·budget − dir) | dir が k 倍になる | `heightLe_liftDeterminant_ratio` | 主不等式、下界 |
 | `heightLe_inv_ratio` | LowerBound.HeckeValues.HeckeRatioHeightBounds:931 | thm | 下界の側（C へ） | 主な組の L 値の比の逆数の族の高さ ≤ 6·budget − dir | ② と ④ を合わせて、dir（短い行の「大きさ − 整除性」）を一つの組について出す | `heightLe_inv_heckeValueProd_div` | 主不等式、下界 |
 | `exists_hasSmallRatios_heightLe_liftDeterminant_div` | LowerBound.Twist.LongForms:147 | thm | 下界の側（C へ） | 良いひねりの族があって、Z_j(1)/Z_j(ϑ_ι^j) の高さ ≤ d·( f·a·(log b)^4/m − k·dir ) | 良いひねりの族に当てはめた形 | `integral_forms_long_of_signedIndexAtLe` | 主不等式、下界 |
 | `heightLe_chainDeterminant_one_div` | LowerBound.Twist.LongForms:184 | thm | 下界の側（C へ） | （上を仮定して）鎖の体積の比 Z(1)/Z(ϑ_ι) の高さ ≤ d·( b + f·a·(log b)^4 − main ) | m 本分を足して、m·k·dir = main になる | `integral_forms_long_of_signedIndexAtLe` | 主不等式、下界 |

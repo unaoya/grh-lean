@@ -187,14 +187,13 @@ def lastPathPairingDenominator : ℕ :=
 seal Finset.univ in
 /-- The pairing `lastPathPairing v' v = v' ⬝ᵥ lastPathBranching *ᵥ v` of the two halves at the
 middle of the last path, given by an integer branching matrix, is cleared by one natural number
-`N ≠ 0` with `log N ≤ x ^ 98 * b ^ 2`. For every twist `ϑ` and every prime `p` prime to the norm
+`N ≠ 0`. For every twist `ϑ` and every prime `p` prime to the norm
 `ϑ.normQ` of its places, if `v'` has gauge at most `1` at `g` and `v` at the block point
 `lastPathBlockPoint ϑ g = diag (g, u ^ m)`, with `u` the flip scalar of the modulus `gridModulus ϑ`,
 then `N` times the pairing of `v'` and `v`, read `p`-adically by `ιₚ`, is integral. -/
 lemma lastPathPairingDenominator_spec :
     let N := D.lastPathPairingDenominator;
     N ≠ 0 ∧
-    log N ≤ D.x ^ 98 * D.b ^ 2 ∧
     ∀ {ϑ : D.MFoldTwist} {p : ℕ} [Fact p.Prime] [PadicPlace p], p.Coprime ϑ.normQ →
       ∀ {g : Gf D.E (D.LastPathIndex false D.m)} {v' : D.LastPathVector false D.m}
         {v : D.LastPathVector true D.m},
@@ -206,21 +205,10 @@ lemma lastPathPairingDenominator_spec :
   -- `u' = (flipScalar ^ m)⁻¹` times the pairing of the translated vectors, which have integral
   -- entries; the product of the numbers `N τ` clears the character.
   let L := D.lastPathBranchingExponent
-  obtain ⟨h_equiv, hL⟩ := D.lastPathBranchingExponent_spec
-  have hL_le (τ : D.Φ) : (L τ).natAbs ≤ D.natB * D.r ^ 4 + ⌈20 * D.b⌉₊ :=
-    (hL τ).trans (add_le_add (boxes_lastPathColumns_le_natB_mul true le_rfl)
-      (natAbs_lastPathDetExp_le true le_rfl τ))
+  have h_equiv := D.lastPathBranchingExponent_spec.1
   let N (τ : D.Φ) : ℕ := (D.M ^ D.natB * D.q₁) ^ (D.m * (L τ).natAbs)
-  have h_log : log (∏ τ, N τ : ℕ) ≤ D.x ^ 98 * D.b ^ 2 :=
-    calc _ = ∑ τ, D.m * (L τ).natAbs *
-          (D.natB * log D.M + (log P.q₀ + log (towerDeg D.towerExp))) := by
-          simp [N, log_prod, log_mul, NeZero.ne, -Nat.cast_natAbs]
-      _ ≤ _ := by
-          grw [hL_le]
-          simpa using D.le_of_hasLogBound
   change (∏ τ, N τ) ≠ 0 ∧ _
-  refine ⟨by simp [N, NeZero.ne, prod_eq_zero_iff], h_log,
-    fun {ϑ p _ _} hp g v' v hv' hv ↦ ?_⟩
+  refine ⟨by simp [N, NeZero.ne, prod_eq_zero_iff], fun {ϑ p _ _} hp g v' v hv' hv ↦ ?_⟩
   change ‖ιₚ ((∏ τ, N τ : ℕ) * D.lastPathPairing v' v)‖ ≤ 1
   let f (τ : D.Φ) : 𝔸f D.E →+* ℂ_[p] := adeleExtension (weightEmbedding ιₚ τ)
   let u' : Gf D.E Unit := ((gridModulus ϑ).flipScalar ^ D.m)⁻¹
@@ -275,9 +263,12 @@ lemma lastPathPeriodDenominator_spec :
   -- pairings of vectors got from `y` by `m` lifts each. Here `d = liftDenominator` clears each lift
   -- and `M` clears the pairing, so `N = M * d ^ (2 * m)`.
   let M := D.lastPathPairingDenominator
-  obtain ⟨hM_ne, hM_le, h_pair⟩ := D.lastPathPairingDenominator_spec
+  obtain ⟨hM_ne, h_pair⟩ := D.lastPathPairingDenominator_spec
   change M ≠ 0 at hM_ne
-  change log M ≤ _ at hM_le
+  let L := D.lastPathBranchingExponent
+  have hL_le (τ : D.Φ) : (L τ).natAbs ≤ D.natB * D.r ^ 4 + ⌈20 * D.b⌉₊ :=
+    (D.lastPathBranchingExponent_spec.2 τ).trans
+      (add_le_add (boxes_lastPathColumns_le_natB_mul true le_rfl) (natAbs_lastPathDetExp_le true le_rfl τ))
   let d : ℕ := D.liftDenominator
   have hd_ne : d ≠ 0 := by simp [d, liftDenominator, NeZero.ne]
   have h_log_d : log d ≤ 2 * Core.numInfPlaces D.E * (2 * D.n D.m * (2 * D.n D.m)) *
@@ -285,9 +276,13 @@ lemma lastPathPeriodDenominator_spec :
     simp [d, liftDenominator, log_mul, NeZero.ne]
   have h_log : log (M * (d ^ D.m * d ^ D.m) : ℕ) ≤ D.x ^ 99 * D.b ^ 2 :=
     calc _ = log M + (D.m * log d + D.m * log d) := by simp [log_mul, hM_ne, hd_ne]
+      _ = (∑ τ : D.Φ, D.m * (L τ).natAbs *
+          (D.natB * log D.M + (log P.q₀ + log (towerDeg D.towerExp)))) +
+          (D.m * log d + D.m * log d) := by
+        simp [M, L, lastPathPairingDenominator, log_prod, log_mul, NeZero.ne, -Nat.cast_natAbs]
       _ ≤ _ := by
-        grw [hM_le, h_log_d]
-        exact D.le_of_hasLogBound
+        grw [hL_le, h_log_d]
+        simpa using D.le_of_hasLogBound
   change M * (d ^ D.m * d ^ D.m) ≠ 0 ∧ _
   refine ⟨by simp [hM_ne, hd_ne], le_exp_of_log_le h_log,
     fun {ϑ n Ψ y p _ _} hΨ hy hp h_int ↦ ?_⟩

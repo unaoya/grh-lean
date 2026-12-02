@@ -142,6 +142,65 @@ lemma New.Selmer.sum_defectBound_mul_log_le {P : Parameters} (D : Data P) (T : F
         (sum_padicValNat_mul_log_le T hT hN)
         (c := D.natB) (d := 1) (by positivity) zero_le_one) (by positivity)
 
+/-- The tame and crystalline contributions have total logarithm at most `27 b log b`. -/
+private lemma log_defectProduct_le {P : Parameters} (D : Data P) :
+    D.natB * log D.M + log ((2 * D.natB).factorial *
+      ((D.natB + 30 * D.halfGap ^ 3) ^ (60 * D.halfGap ^ 3)) ^ D.halfGap ^ 3 : ℕ) ≤
+        27 * D.b * D.logB := by
+  have h_two : (2 : ℝ) ≤ D.b := D.le_of_hasLogBound
+  have h_b : 0 < D.b := exp_pos _
+  have h_natB : 0 < D.natB := Nat.cast_pos.1 (D.cast_natB.symm ▸ h_b)
+  have h_logb : log D.b = D.logB := Real.log_exp _
+  have h_log_nonneg : 0 ≤ D.logB := by
+    rw [← h_logb]
+    exact log_nonneg (by linarith)
+  have h_width : (30 : ℝ) * D.halfGap ^ 3 ≤ D.b := D.le_of_hasLogBound
+  have h_window : (D.natB : ℝ) + 30 * D.halfGap ^ 3 ≤ 2 * D.b := by
+    rw [D.cast_natB]
+    linarith
+  have h_count : (120 : ℝ) * D.halfGap ^ 6 ≤ D.b := D.le_of_hasLogBound
+  have h_log_two : log (2 * D.b) ≤ 2 * D.logB := by
+    rw [log_mul (by norm_num) h_b.ne', h_logb]
+    linarith [(log_le_log (by norm_num) h_two).trans_eq h_logb]
+  have h_M : log D.M ≤ 22 * D.logB := by
+    have hm : 0 < (D.M : ℝ) := (pow_pos h_b 20).trans_le D.M_mem_Icc.1
+    simpa only [log_pow, h_logb, Nat.cast_ofNat] using log_le_log hm D.M_mem_Icc.2
+  have h_fact : log ((2 * D.natB).factorial : ℕ) ≤ 4 * D.b * D.logB := by
+    have hfac := log_le_log (Nat.cast_pos.2 (Nat.factorial_pos (2 * D.natB)))
+      (Nat.cast_le.2 (Nat.factorial_le_pow (2 * D.natB)) : (_ : ℝ) ≤ _)
+    push_cast at hfac
+    rw [log_pow] at hfac
+    push_cast at hfac
+    rw [D.cast_natB] at hfac
+    have h_mul := mul_le_mul_of_nonneg_left h_log_two (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) h_b.le)
+    exact hfac.trans (by linarith only [h_mul])
+  have h_prod : log ((((D.natB + 30 * D.halfGap ^ 3) ^ (60 * D.halfGap ^ 3)) ^
+      D.halfGap ^ 3 : ℕ) : ℝ) ≤ D.b * D.logB := by
+    have h_log := (log_le_log (by positivity) h_window).trans h_log_two
+    push_cast
+    rw [log_pow, log_pow]
+    push_cast
+    calc
+      _ ≤ (D.halfGap : ℝ) ^ 3 * (60 * D.halfGap ^ 3 * (2 * D.logB)) := by gcongr
+      _ = (120 * D.halfGap ^ 6) * D.logB := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right h_count h_log_nonneg
+  rw [Nat.cast_mul, log_mul (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))
+    (Nat.cast_ne_zero.2 (by positivity)), D.cast_natB]
+  nlinarith [mul_le_mul_of_nonneg_left h_M h_b.le]
+
+/-- The weighted local losses satisfy
+`∑ p ∈ T, localDefectBound D p * log p ≤ 4 · 10⁶ · 27 f (m/k) b log b`. -/
+private lemma sum_localDefectBound_mul_log_le_27 {P : Parameters} (D : Data P) (T : Finset ℕ)
+    (hT : ∀ p ∈ T, p.Prime) :
+    ∑ p ∈ T, (localDefectBound D p : ℝ) * log p ≤
+      4 * 10 ^ 6 * 27 * (D.f * ((D.m : ℝ) / D.k) * D.b * D.logB) := by
+  calc
+    _ = 4 * D.f * (∑ p ∈ T, (defectBound D p : ℝ) * log p) := by
+      simp [localDefectBound, mul_sum, mul_assoc]
+    _ ≤ 4 * D.f * (10 ^ 6 * ((D.m : ℝ) / D.k) * (27 * D.b * D.logB)) := by
+      grw [sum_defectBound_mul_log_le D T hT, log_defectProduct_le D]
+    _ = _ := by ring
+
 /-- **Bound for the local loss.** The numbers `localDefectBound D p = 4 f · defectBound D p` have
 `∑ localDefectBound D p · log p ≤ 4 · 10⁶ e¹⁸⁰ f (m / k) b log b` over every finite set `T` of
 primes. Here `f` is the number of infinite places of `D.E`, `m` the number of lifts, `k = r + 1 - m`
@@ -151,17 +210,9 @@ lemma New.Selmer.sum_localDefectBound_mul_log_le {P : Parameters} (D : Data P) (
     (hT : ∀ p ∈ T, p.Prime) :
     ∑ p ∈ T, (localDefectBound D p : ℝ) * log p ≤
       4 * 10 ^ 6 * exp 180 * (D.f * ((D.m : ℝ) / D.k) * D.b * D.logB) := by
-  have h_bracket : D.natB * log D.M + log ((2 * D.natB).factorial *
-      ((D.natB + 30 * D.halfGap ^ 3) ^ (60 * D.halfGap ^ 3)) ^ D.halfGap ^ 3 : ℕ) ≤
-        exp 180 * D.b * D.logB := by
-    push_cast
-    exact D.le_of_hasLogBound
-  calc ∑ p ∈ T, (localDefectBound D p : ℝ) * log p = 4 * D.f * ∑ p ∈ T,
-         (defectBound D p : ℝ) * log p := by
-        simp [localDefectBound, mul_sum, mul_assoc]
-    _ ≤ 4 * D.f * (10 ^ 6 * ((D.m : ℝ) / D.k) * (exp 180 * D.b * D.logB)) := by
-        grw [sum_defectBound_mul_log_le D T hT, h_bracket]
-    _ = _ := by ring
+  have h27 : (27 : ℝ) ≤ exp 180 := by linarith [add_one_le_exp 180]
+  have h_logB : 0 < D.logB := Data.HasLogBound.pos D
+  exact (sum_localDefectBound_mul_log_le_27 D T hT).trans (by grw [h27])
 
 /-- The odd-class bound has logarithm at most `4 (N + t + 3)²⁷ log 2 + x³⁰`. -/
 private lemma log_oddClassBound_le {P : Parameters} (D : Data P) :
@@ -224,11 +275,11 @@ lemma New.Selmer.sum_clearingBound_add_padicValNat_le {P : Parameters} (D : Data
       refine sum_congr rfl fun p _ ↦ ?_
       push_cast [Data.regularDenominatorBound, clearingBound, denominatorError, twistError, a, h₁]
       ring
-    _ ≤ 4 * 10 ^ 6 * exp 180 * (D.f * ((D.m : ℝ) / D.k) * D.b * D.logB) +
+    _ ≤ 4 * 10 ^ 6 * 27 * (D.f * ((D.m : ℝ) / D.k) * D.b * D.logB) +
         a * log D.chosenGroupOrder +
         D.t * (4 * (D.cyclotomicConductor + D.t + 3) ^ 27 * log 2 + D.x ^ 30) +
         D.x ^ 30 + (1 + 2 * D.t) * 2 := by
-      grw [sum_localDefectBound_mul_log_le D T hT, h_group, h_odd, h_classes,
+      grw [sum_localDefectBound_mul_log_le_27 D T hT, h_group, h_odd, h_classes,
         sum_half_pow_mul_log_le T]
     _ ≤ D.denominatorBudget := by
       dsimp [a]
@@ -498,7 +549,9 @@ lemma New.Selmer.exists_mFoldTwist_hasDenominatorsLe {P : Parameters} (D : Data 
   have h_free : ∀ g : Gf D.E Unit, classAut stdRatPoints D.chosenLevel g = ⊥ :=
     D.classAut_eq_bot_of_le_chosenLevel le_rfl
       (Fintype.card_unit.trans_le D.nat_le_of_hasLogBound)
-  refine ⟨τ, h_coprime, h_ratio, fun j ↦ ⟨?_, fun p hp Ξ Ξ' hΞ hΞ' ↦ ?_⟩⟩
+  refine ⟨τ, h_coprime, h_ratio, fun j ↦ ?_⟩
+  rw [D.regularDenominatorBound_eq_add]
+  refine ⟨?_, fun p hp Ξ Ξ' hΞ hΞ' ↦ ?_⟩
   · exact (h_lifts j).clearsProjection (le_add_of_nonneg_right (by positivity))
   · -- main pairs: the denominator for the line of `pairLift` bounds the inner product
     have h_line := denominatorLe_span_pairLift ι hp (h_aux j) (hR₁ ⟨(p, j), hp⟩)

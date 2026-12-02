@@ -2,6 +2,8 @@ module
 
 public import Lib.General.Algebra.MultivariatePolynomials
 public import New.ElementaryDivisors.TwistingData
+public import New.NumberTheory.Polynomials.MonomialDeterminants
+public import New.Lattice.CoordinateRestriction
 
 /-!
 # Few forms have only deep translates
@@ -31,15 +33,15 @@ Notions from other files:
 * `New.FrobeniusCycle.entryFormValue`: the point attached to residues `y t` at the positions. Its
   coordinates are linear forms in lifts of the `y t`, with coefficients
   `New.FrobeniusCycle.entryCoeff`, each zero or a variable up to sign.
-* `New.FrobeniusCycle.le_deepFormMaxWeight_of_mem_deepForms`: a non-zero form in
+* `New.FrobeniusCycle.exists_monomialWeight_ge_of_mem_deepForms`: a non-zero form in
   `New.FrobeniusCycle.deepForms` has a monomial of large weight.
 * `New.FrobeniusCycle.sum_finrank_deepForms_le`: the dimensions of the spaces of forms all of whose
-  translates have depth at least `1, 2, …, M` add up to at most `New.FrobeniusCycle.divisorConstant`
+  translates have depth at least `1, 2, …, M` add up to at most `New.divisorConstant`
   times the number of exponents.
 
 ## Relation to the literature
 
-See `New.UpperBound.ElementaryDivisors.DefectCount` for related work.
+See `New.ElementaryDivisors.DefectCount` for related work.
 -/
 
 @[expose] public section
@@ -101,12 +103,16 @@ theorem residue_eq_of_embedding_eq {s : ZMod N} {u v : W}
 
 variable [NeZero N]
 
+/-- The exponent of the Frobenius power used for a variable in the common-zero count. -/
+def deepOrderExponent (r : ℕ) (v : Fin k × ZMod N) : ℕ :=
+  T.deepIndicator r v * if 2 * r ≤ v.1 then 2 * r else 1
+
 /-- The degree given to the variable `v = (b, s)` in the count of common zeros behind
-`New.FrobeniusCycle.le_deepFormMaxWeight_of_mem_deepForms`, a power of `P = T.P`: it is `P ^ (2 r)` if
+`New.FrobeniusCycle.exists_monomialWeight_ge_of_mem_deepForms`, a power of `P = T.P`: it is `P ^ (2 r)` if
 `v` is deep for `r` (`T.deepIndicator r v = 1`) and `2 r ≤ b`, `P` if `v` is deep and `b < 2 r`, and
 `1` if `v` is not deep. -/
 def deepOrder (r : ℕ) (v : Fin k × ZMod N) : ℕ :=
-  T.P ^ (T.deepIndicator r v * if 2 * r ≤ v.1 then 2 * r else 1)
+  T.P ^ T.deepOrderExponent r v
 
 /-- For `k = 2 r + m`, the product of the degrees `T.deepOrder r v` over all variables is at most
 `q ^ (r (m + 1))`, the number of families of `r (m + 1)` residues of `W`, whose residue field has
@@ -116,10 +122,10 @@ theorem prod_deepOrder_le {r m : ℕ} (hm : 2 * r + m = k) :
   subst hm
   -- Each index `b` has `N / 2` deep variables; `2 r` indices are below `2 r`, and `m` are not.
   have h_sum : ∑ v : Fin (2 * r + m) × ZMod N,
-      (T.deepIndicator r v * if 2 * r ≤ v.1 then 2 * r else 1) =
+      T.deepOrderExponent r v =
         2 * r * (N / 2) + m * (N / 2 * (2 * r)) := by
     rw [sum_prod_type, Fin.sum_univ_add]
-    simp [← Finset.sum_mul, sum_deepIndicator, Nat.not_le_of_lt (Fin.is_lt _)]
+    simp [deepOrderExponent, ← Finset.sum_mul, sum_deepIndicator, Nat.not_le_of_lt (Fin.is_lt _)]
   calc ∏ v : Fin (2 * r + m) × ZMod N, T.deepOrder r v
       = T.P ^ (N / 2 * 2 * (r * (m + 1))) := by
         simp only [deepOrder, prod_pow_eq_pow_sum, h_sum]
@@ -244,17 +250,12 @@ noncomputable def deepExponent (r : ℕ) {n : ℕ} (β : Exponents N k n) :
   classical
   exact Finsupp.indicator {v | T.deepIndicator r v ≠ 0} fun v _ ↦ exponentOf β v
 
-/-- The finite set of monomials with nonzero input coefficient and the given deep exponent. -/
-noncomputable def sourceMonomials {n : ℕ} (r : ℕ) (F : Exponents N k n → K)
-    (α : Fin k × ZMod N →₀ ℕ) : Finset (Exponents N k n) := by
-  classical
-  exact univ.filter fun β ↦ F β ≠ 0 ∧ α = T.deepExponent r β
-
-/-- A term of the specialization has an input monomial with the same deep exponent. -/
-theorem sourceMonomials_nonempty {L : Type} [CommRing L] {n r : ℕ}
+/-- A term of the specialization has an input monomial with the same deep exponent;
+this is the witness expressed by `sourceMonomials_nonempty`. -/
+theorem exists_sourceMonomial {L : Type} [CommRing L] {n r : ℕ}
     {x : MvPolynomial (Fin k × ZMod N) K →+* L} {F : Exponents N k n → K}
     {α : Fin k × ZMod N →₀ ℕ} (hα : α ∈ (T.specializeShallow r x (polyOfCoeffs F)).support) :
-    (T.sourceMonomials r F α).Nonempty := by
+    ∃ β : Exponents N k n, F β ≠ 0 ∧ α = T.deepExponent r β := by
   let deep : Finset (Fin k × ZMod N) := {v | ¬T.deepIndicator r v = 0}
   let deepPart (β : Exponents N k n) : Fin k × ZMod N →₀ ℕ :=
     Finsupp.indicator deep fun v _ ↦ exponentOf β v
@@ -270,38 +271,7 @@ theorem sourceMonomials_nonempty {L : Type} [CommRing L] {n r : ℕ}
   have h_deep : deepPart β = T.deepExponent r β := by
     ext v
     simp [deepPart, deepExponent, deep, Finsupp.indicator_apply]
-  exact ⟨β, by
-    have hβ : F β ≠ 0 := fun h_zero ↦ by simp [c, h_zero] at hc
-    simp [sourceMonomials, hβ, h_eq.trans h_deep]⟩
-
-/-- Let the variable `v u b` determine `b`, and let the exponents `e u` be positive and distinct.
-The determinant of the matrix of the powers `X (v u b) ^ e u` is a signed sum of distinct
-monomials, so it is not zero. -/
-lemma _root_.New.det_X_pow_ne_zero {ι σ R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
-    [Nontrivial R] {v : ι → ι → σ} (hv_index : ∀ u u' b b' : ι, v u b = v u' b' → b = b')
-    {e : ι → ℕ} (he_inj : Function.Injective e) (he_pos : ∀ u : ι, e u ≠ 0) :
-    (of fun u b : ι ↦ (X (v u b) : MvPolynomial σ R) ^ e u).det ≠ 0 := by
-  classical
-  -- `d π` is the exponent of the monomial of the permutation `π`.
-  let d (π : Equiv.Perm ι) : σ →₀ ℕ := ∑ b : ι, Finsupp.single (v (π b) b) (e (π b))
-  have d_apply (π : Equiv.Perm ι) (b : ι) :
-      d π (v b b) = if v (π b) b = v b b then e (π b) else 0 := by
-    simp only [d, Finsupp.finsetSum_apply, Finsupp.single_apply]
-    exact Finset.sum_eq_single b (fun b' _ hb' ↦ ite_eq_right (mt (hv_index (π b') b b' b) hb'))
-      (by simp)
-  have h_distinct (π : Equiv.Perm ι) (hπ : d π = d 1) : π = 1 := by
-    ext b
-    have h_exponent : (if v (π b) b = v b b then e (π b) else 0) = e b := by
-      simpa [d_apply] using DFunLike.congr_fun hπ (v b b)
-    grind [he_inj.eq_iff]
-  have h_coeff : (of fun u b : ι ↦ (X (v u b) : MvPolynomial σ R) ^ e u).det.coeff (d 1) = 1 := by
-    have h_expand : (of fun u b : ι ↦ (X (v u b) : MvPolynomial σ R) ^ e u).det =
-        ∑ π : Equiv.Perm ι, π.sign • monomial (d π) 1 := by
-      simp [det_apply, d, X_pow_eq_monomial, monomial_sum_one]
-    rw [h_expand, coeff_sum, Finset.sum_eq_single 1 (fun π _ hπ ↦ by
-      simp [coeff_monomial, mt (h_distinct π) hπ]) (by simp)]
-    simp
-  exact fun h_zero ↦ by simp [h_zero] at h_coeff
+  exact ⟨β, fun h_zero ↦ by simp [c, h_zero] at hc, h_eq.trans h_deep⟩
 
 end DeepForms
 
@@ -488,9 +458,9 @@ lemma nonzeroColumnPolynomial_spec [CharP K T.p] {r m : ℕ} (hm : 2 * r + m = k
   have hJ_even (b : ℕ) : T.isEven (i - J b) := (T.evenLetterOffset_spec i b).2
   have hP : 1 < T.P := mod_cast T.one_lt_P
   -- The matrix of the system is invertible over `L`, so `Pi.single b 1` is in its row span.
-  let M : Matrix (Fin r) (Fin r) (MvPolynomial (Fin k × ZMod N) K) :=
-    of fun u b' ↦ X (entryRow hm (b', l), i - J u) ^ T.P ^ J u
+  let M := T.interpolationMatrix hm i l
   have h_det : M.det ≠ 0 := by
+    dsimp only [M, interpolationMatrix]
     have h_inj : Function.Injective fun u : Fin r ↦ T.P ^ J u := fun u u' h_eq ↦
       Fin.ext (by rw [← hJ_div u, Nat.pow_right_injective hP h_eq, hJ_div u'])
     refine det_X_pow_ne_zero (fun u u' b₁ b₂ h_var ↦ ?_) h_inj fun u ↦ by positivity
@@ -509,24 +479,22 @@ lemma nonzeroColumnPolynomial_spec [CharP K T.p] {r m : ℕ} (hm : 2 * r + m = k
       T.interpolationGraph hm x i := by
     have h_col : 2 * r ≤ entryCol hm (b, l) := by grind [entryCol]
     have h_order : T.deepOrder r (entryCol hm (b, l), i - J u) = T.P ^ (2 * r) := by
-      simp [deepOrder, deepIndicator, hJ_even, h_col, show r ≤ entryCol hm (b, l) by lia]
+      simp [deepOrder, deepOrderExponent, deepIndicator, hJ_even, h_col, show r ≤ entryCol hm (b, l) by lia]
     apply T.power_mem_interpolationGraph hm x i _ _ (by simp [v])
-    change T.P ^ J u < T.deepOrder r (entryCol hm (b,l), i - J u)
-    rw [h_order]
-    exact Nat.pow_lt_pow_right hP (by grind [hJ_div u])
+    simpa only [v, h_order] using
+      Nat.pow_lt_pow_right hP (show J u < 2 * r by grind [hJ_div u])
   have row_apply (u : Fin r) (t : Fin r × Fin (m + 1)) :
       row u t = if t.2 = l then x (M u t.1) else 0 := by
     have h_same_col : entryCol hm t = entryCol hm (b, l) ↔ t.2 = l := by grind [entryCol]
     split_ifs with ht <;>
-      simp [row, entryCoeff, M, rootVar, hJ_even, h_same_col, ht, entryRow, T.prime.ne_zero]
+      simp [row, entryCoeff, M, interpolationMatrix, J, rootVar, hJ_even, h_same_col, ht, entryRow, T.prime.ne_zero]
   have h_comb : Pi.single (b, l) 1 = ∑ u : Fin r, μ u • row u := by
     ext ⟨b', l'⟩
     by_cases hl' : l' = l
     · simpa [row_apply, hl', vecMul, dotProduct, Pi.single_apply] using (congrFun hμ b').symm
     · simp [row_apply, hl']
-  change (∑ u : Fin r, μ u • X (v u) ^ T.P ^ J u, Pi.single (b, l) 1) ∈ T.interpolationGraph hm x i
   rw [h_comb]
-  simpa only [Prod.smul_mk, ← prod_mk_sum] using
+  simpa only [nonzeroColumnPolynomial, Prod.smul_mk, ← prod_mk_sum, μ, M, J, v] using
     (Submodule.sum_mem (T.interpolationGraph hm x i) fun u (_ : u ∈ univ) ↦
       Submodule.smul_mem _ (μ u) (row_mem u))
 
@@ -547,7 +515,7 @@ lemma zeroColumnPolynomial_spec [CharP K T.p] {r m : ℕ} (hm : 2 * r + m = k) {
   have row_mem : ((X v : MvPolynomial _ L), row) ∈ T.interpolationGraph hm x i := by
     have h_deep : T.deepIndicator r v = 1 := by grind [deepIndicator, rootVar, entryRow, entryCol]
     have hv : T.P ^ 0 < T.deepOrder r v := by
-      rw [deepOrder, h_deep, one_mul]
+      rw [deepOrder, deepOrderExponent, h_deep, one_mul]
       exact Nat.pow_lt_pow_right (mod_cast T.one_lt_P) (by grind [b.pos])
     simpa [row] using T.power_mem_interpolationGraph hm x i v 0 (by simp [v, rootVar]) hv
   have h_pivot : row (b, 0) ≠ 0 := by
@@ -612,7 +580,7 @@ lemma entryDotPolynomial_spec [CharP K T.p] {r m : ℕ} (hm : 2 * r + m = k)
 /-- Substitute the Frobenius power of the coefficient row into the entry polynomial. -/
 noncomputable def deepPowerPolynomial {r m : ℕ} (hm : 2 * r + m = k) {L : Type} [Field L]
     (x : MvPolynomial (Fin k × ZMod N) K →+* L) (v : Fin k × ZMod N) : MvPolynomial (Fin k × ZMod N) L :=
-  let j := T.deepIndicator r v * if 2 * r ≤ v.1 then 2 * r else 1
+  let j := T.deepOrderExponent r v
   T.entryDotPolynomial hm x (v.2 + j) ((x ∘ T.entryCoeff hm v) ^ T.P ^ j)
 
 /-- Let `x` embed the polynomials over `K` in a field `L`, both fields of characteristic `p`. For
@@ -637,7 +605,7 @@ lemma deepPowerPolynomial_spec [CharP K T.p] {r m : ℕ} (hm : 2 * r + m = k)
       eval (T.entryFormValue hm x y) g = T.entryFormValue hm x y v ^ T.deepOrder r v := by
   -- `T.deepOrder r v` is a power `P ^ j`, so the value is a linear form in the `ι_i (y t).out`,
   -- where `i` is the letter of `v` plus `j`.
-  let j : ℕ := T.deepIndicator r v * if 2 * r ≤ v.1 then 2 * r else 1
+  let j := T.deepOrderExponent r v
   have h_pow (y : Fin r × Fin (m + 1) → ResidueField W) :
       T.entryFormValue hm x y v ^ T.deepOrder r v =
         (x ∘ T.entryCoeff hm v) ^ T.P ^ j ⬝ᵥ fun t ↦ x (C (T.embedding (v.2 + j) (y t).out)) :=
@@ -705,26 +673,23 @@ lemma specializeShallow_polyOfCoeffs_mem_vanishingIdeal_pow {n r m τ : ℕ} (hm
   · simp [h_shallow]
   · simp [g, hg v (h_deep.trans_ne one_ne_zero), h_deep]
 
+/-- The cost of one exponent in a deep variable, zero for a shallow variable. -/
+noncomputable def deepVariableCost (r : ℕ) (v : Fin k × ZMod N) : ℝ :=
+  T.deepIndicator r v / T.P ^ (if 2 * r ≤ v.1 then 2 * r else 1)
+
 /-- Weight of an input monomial, ignoring shallow variables. -/
 noncomputable def deepFormWeight (r : ℕ) {n : ℕ} (β : Exponents N k n) : ℝ :=
-  (exponentOf β).weight fun v : Fin k × ZMod N ↦
-    (T.deepIndicator r v / T.P ^ (if 2 * r ≤ v.1 then 2 * r else 1) : ℝ)
-
-open scoped Classical in
-/-- Maximum weight among the nonzero coefficients of a deep form. -/
-noncomputable def deepFormMaxWeight {n : ℕ} (r : ℕ) {F : Exponents N k n → K} (hF : F ≠ 0) : ℝ :=
-  (univ.filter (fun β ↦ F β ≠ 0)).sup'
-    (by obtain ⟨β, hβ⟩ := Function.ne_iff.1 hF; exact ⟨β, mem_filter.2 ⟨mem_univ β, hβ⟩⟩)
-    (T.deepFormWeight r)
+  (exponentOf β).weight (T.deepVariableCost r)
 
 /-- Let `K` have characteristic `p` and `2 r ≤ k`. A non-zero `F` in `T.deepForms k n r τ` has
 `F β ≠ 0` for a monomial `β` of weight at least `τ`. The weight is the sum over the variables of the
 exponent (`exponentOf β`) times `P ^ (-2 r)` for a deep variable with `2 r ≤ b`, `1 / P` for a deep
-one with `b < 2 r`, and `0` for the others. -/
-theorem le_deepFormMaxWeight_of_mem_deepForms [CharP K T.p] {n r τ : ℕ}
+one with `b < 2 r`, and `0` for the others. The earlier
+`le_deepFormMaxWeight_of_mem_deepForms` bounded the maximum of these weights. -/
+theorem exists_monomialWeight_ge_of_mem_deepForms [CharP K T.p] {n r τ : ℕ}
     {F : Exponents N k n → K} (hk : 2 * r ≤ k)
     (hF : F ∈ T.deepForms k n r τ) (hF_ne : F ≠ 0) :
-    τ ≤ T.deepFormMaxWeight r hF_ne := by
+    ∃ β : Exponents N k n, F β ≠ 0 ∧ τ ≤ T.deepFormWeight r β := by
   -- Read `F` as a polynomial `f` in the deep variables over the field of rational functions. Each
   -- `1 + A`, with `A` in rows `< r` and columns `≥ r`, gives a zero of order `≥ τ`, and
   -- The bound on the maximum monomial weight turns these zeros into a weight bound. The
@@ -753,24 +718,19 @@ theorem le_deepFormMaxWeight_of_mem_deepForms [CharP K T.p] {n r τ : ℕ}
   have h_max := le_maximumMonomialWeight_of_mem_vanishingIdeal_pow κ hκ
     point (T.entryFormValue_injective hm hx) h_card g hg_cost hg_eval τ f h_ne h_order
   obtain ⟨α, hα, h_cost⟩ := (le_maximumMonomialWeight h_ne).1 h_max
-  obtain ⟨β, hβ⟩ := T.sourceMonomials_nonempty hα
-  have ⟨hβ_ne, hα_eq⟩ : F β ≠ 0 ∧ α = T.deepExponent r β := by
-    simpa [sourceMonomials] using hβ
+  obtain ⟨β, hβ_ne, hα_eq⟩ := T.exists_sourceMonomial hα
   have hαβ (v : Fin k × ZMod N) :
       α v = if T.deepIndicator r v = 0 then 0 else exponentOf β v := by
     simp [hα_eq, deepExponent, Finsupp.indicator_apply]
   -- `α` is the deep part of `exponentOf β`, so its cost is the weight of `β`.
   have h_term (v : Fin k × ZMod N) : (α v : ℝ) * (κ v : ℝ)⁻¹ =
-      exponentOf β v * (T.deepIndicator r v / T.P ^ (if 2 * r ≤ v.1 then 2 * r else 1) : ℝ) := by
+      exponentOf β v * T.deepVariableCost r v := by
     obtain h_shallow | h_deep := T.deepIndicator_eq_zero_or_eq_one r v
-    · simp [hαβ, h_shallow]
-    · simp [hαβ, κ, deepOrder, h_deep]
+    · simp [hαβ, deepVariableCost, h_shallow]
+    · simp [hαβ, κ, deepVariableCost, deepOrder, deepOrderExponent, h_deep]
   have h_weight : weight (fun v : Fin k × ZMod N ↦ (κ v : ℝ))⁻¹ α = T.deepFormWeight r β := by
     simp only [deepFormWeight, weight_eq_sum, nsmul_eq_mul, Pi.inv_apply, h_term]
-  rw [h_weight] at h_cost
-  classical
-  have h_support : β ∈ univ.filter (fun γ ↦ F γ ≠ 0) := mem_filter.2 ⟨mem_univ β, hβ_ne⟩
-  exact h_cost.trans (le_sup' (T.deepFormWeight r) h_support)
+  exact ⟨β, hβ_ne, h_cost.trans_eq h_weight⟩
 
 end Weight
 
@@ -782,59 +742,16 @@ section DepthCount
 
 open Finset Module Finsupp Nat
 
-/-- The number `N n (P ^ (-2 r) + r ^ 2 / (k P))`, for `N` letters, `k` variables and degree `n` in
-each letter, the prime power `P = T.P`, and the index `r` at which deep and shallow variables change
-places. In `New.FrobeniusCycle.sum_finrank_deepForms_le`, over a field of characteristic `p` and for
-`0 < 2 r ≤ k`, it bounds, up to the factor of the number of exponents, the sum of the dimensions of
-the spaces of forms all of whose translates are deep. -/
-def New.FrobeniusCycle.divisorConstant {N : ℕ} {W R : Type} [CommRing W] [IsLocalRing W]
-    [CommRing R] (T : FrobeniusCycle N W R) (k n r : ℕ) : ℝ :=
-  N * n * (1 / T.P ^ (2 * r) + r ^ 2 / (k * T.P))
+/-- A bound for mean depth in terms of the number `N` of letters, the prime power `P`,
+the rank `k`, the degree `n` and the block size `r`. The former `FrobeniusCycle.divisorConstant`
+read `P` from a cycle. -/
+def New.divisorConstant (N P k n r : ℕ) : ℝ :=
+  N * n * (1 / (P : ℝ) ^ (2 * r) + r ^ 2 / (k * P))
 
-/-- `T.divisorConstant k n r` depends on `T` only through `P`, so it is unchanged when the Frobenius
-cycle is pushed forward along a ring map. -/
-lemma New.FrobeniusCycle.divisorConstant_map {N : ℕ} {W R R' : Type} [CommRing W] [IsLocalRing W]
-    [CommRing R] [CommRing R'] (f : R →+* R') (T : FrobeniusCycle N W R) (k n r : ℕ) :
-    (T.map f).divisorConstant k n r = T.divisorConstant k n r :=
-  rfl
-
-/-- By symmetry in the variables, the entry at any variable `x = (b, s)` has the mean `n / k` over
-all exponents (`New.Exponents`: `N`-tuples of exponents of monomials of degree `n` in `k` variables,
-read at `x` by `New.exponentOf`). -/
-lemma New.mul_sum_exponentOf {N k : ℕ} [NeZero N] (n : ℕ) (x : Fin k × ZMod N) :
-    k * ∑ β : Exponents N k n, (exponentOf β x : ℝ) =
-      Fintype.card (Monomials (Fin k) n) ^ N * n := by
-  -- Swapping two rows permutes the monomials.
-  have h_symm (a b : Fin k) (s : ZMod N) : ∑ β : Exponents N k n, (exponentOf β (a, s) : ℝ) =
-      ∑ β : Exponents N k n, (exponentOf β (b, s) : ℝ) := by
-    let swapRows : Equiv.Perm (Monomials (Fin k) n) :=
-      Equiv.Perm.subtypePerm (equivCongrLeft (Equiv.swap a b)).symm fun α ↦ by
-        simp only [mem_finsuppAntidiag']
-        simp
-    have h_swap (β : Exponents N k n) : exponentOf (swapRows ∘ β) (a, s) = exponentOf β (b, s) := by
-      simp [swapRows, exponentOf]
-    rw [← swapRows.bijective.comp_left.sum_comp]
-    simp only [h_swap]
-  calc k * ∑ β : Exponents N k n, (exponentOf β x : ℝ)
-      = ∑ b : Fin k, ∑ β : Exponents N k n, (exponentOf β (b, x.2) : ℝ) := by
-        simp [h_symm _ x.1]
-    _ = ∑ β : Exponents N k n, (n : ℝ) := by
-        simp [Finset.sum_comm (γ := Fin k), exponentOf, ← cast_sum, ← degree_eq_sum,
-          Monomials.degree_eq]
-    _ = Fintype.card (Monomials (Fin k) n) ^ N * n := by simp
-
-/-- If every nonzero vector of a subspace `S` of functions on `ι` is nonzero at some point of a
-finite set `s`, then `dim S ≤ #s`. -/
-lemma New.finrank_le_card_of_forall_exists_ne_zero {K ι : Type*} [Field K]
-    {S : Submodule K (ι → K)} {s : Finset ι} (hS : ∀ F ∈ S, F ≠ 0 → ∃ β ∈ s, F β ≠ 0) :
-    finrank K S ≤ #s := by
-  rw [← Fintype.card_coe, ← finrank_fintype_fun_eq_card K]
-  let res : S →ₗ[K] s → K := (LinearMap.funLeft K K ((↑) : s → ι)).domRestrict S
-  refine res.finrank_le_finrank_of_injective
-    ((injective_iff_map_eq_zero res).2 fun F hF ↦ Subtype.ext ?_)
-  by_contra h_ne
-  obtain ⟨β, hβ, h_value⟩ := hS F F.property h_ne
-  exact h_value (by simpa [res] using congrFun hF ⟨β, hβ⟩)
+/-- The bound for the mean depth is nonnegative. -/
+lemma New.divisorConstant_nonneg (N P k n r : ℕ) : 0 ≤ divisorConstant N P k n r := by
+  unfold divisorConstant
+  positivity
 
 variable {N k : ℕ} [NeZero N] {W K : Type} [CommRing W] [IsLocalRing W] [Field K]
 
@@ -843,7 +760,7 @@ deep variable the cost `1 / P ^ (2 r)` if `2 r ≤ b` and `1 / P` otherwise, and
 the cost `0`. For `0 < 2 r ≤ k` the costs add up to at most `N (k / P ^ (2 r) + r ^ 2 / P)`. -/
 lemma New.FrobeniusCycle.sum_deepIndicator_div_le (T : FrobeniusCycle N W K) {r : ℕ} (hr : 0 < r)
     (hk : 2 * r ≤ k) :
-    ∑ x : Fin k × ZMod N, (T.deepIndicator r x / T.P ^ (if 2 * r ≤ x.1 then 2 * r else 1) : ℝ) ≤
+    ∑ x : Fin k × ZMod N, T.deepVariableCost r x ≤
       N * (k / T.P ^ (2 * r) + r ^ 2 / T.P) := by
   -- Each index `b` is deep in `N / 2` letters; at most `k` indices have `2 r ≤ b`, and `2 r`
   -- indices have `b < 2 r`.
@@ -854,7 +771,7 @@ lemma New.FrobeniusCycle.sum_deepIndicator_div_le (T : FrobeniusCycle N W K) {r 
   have hr_sq : (r : ℝ) ≤ r ^ 2 := mod_cast Nat.le_self_pow two_ne_zero r
   calc _ = #{b : Fin k | 2 * r ≤ b.val} * ((N / 2 : ℕ) / (T.P : ℝ) ^ (2 * r)) +
           2 * r * ((N / 2 : ℕ) / T.P) := by
-        simp only [Fintype.sum_prod_type, h_row]
+        simp only [Fintype.sum_prod_type, deepVariableCost, h_row]
         simp [apply_ite, sum_ite, Fin.card_filter_val_lt, hk]
     _ ≤ k * (N / 2 / T.P ^ (2 * r)) + 2 * r * (N / 2 / T.P) := by
         grw [card_finset_fin_le, cast_div_le]
@@ -864,33 +781,30 @@ lemma New.FrobeniusCycle.sum_deepIndicator_div_le (T : FrobeniusCycle N W K) {r 
         grw [← hr_sq, half_le_self (by positivity : (0 : ℝ) ≤ k / T.P ^ (2 * r))]
 
 /-- Let `K` have characteristic `p` and `0 < 2 r ≤ k`. For every `M` the dimensions of the spaces
-`T.deepForms k n r δ` for `1 ≤ δ ≤ M` add up to at most `T.divisorConstant k n r = N n (P ^ (-2
+`T.deepForms k n r δ` for `1 ≤ δ ≤ M` add up to at most `divisorConstant N T.P k n r = N n (P ^ (-2
 r) + r ^ 2 / (k P))` times the number of `N`-tuples of monomials of degree `n` in `k` variables. -/
 lemma New.FrobeniusCycle.sum_finrank_deepForms_le (T : FrobeniusCycle N W K) [CharP K T.p] (n : ℕ)
     {r : ℕ} (hr : 0 < r) (hk : 2 * r ≤ k) (M : ℕ) :
     (∑ d ∈ range M, finrank K (T.deepForms k n r (d + 1)) : ℝ) ≤
-      T.divisorConstant k n r * Fintype.card (Monomials (Fin k) n) ^ N := by
+      divisorConstant N T.P k n r * Fintype.card (Monomials (Fin k) n) ^ N := by
   -- Give a deep variable `x` (`T.deepIndicator r x = 1`) the cost `1 / P ^ (2 r)` or `1 / P`. A
   -- monomial of cost `t` is counted for at most `t` depths, and the mean cost is at most
-  -- `T.divisorConstant k n r`.
+  -- `divisorConstant N T.P k n r`.
   have hk_pos : (0 : ℝ) < k := cast_pos.2 (by lia)
-  let c (x : Fin k × ZMod N) : ℝ :=
-    T.deepIndicator r x / T.P ^ (if 2 * r ≤ x.1 then 2 * r else 1)
+  let c := T.deepVariableCost (k := k) r
   let cost (β : Exponents N k n) : ℝ := (exponentOf β).weight c
   set total : ℝ := Fintype.card (Monomials (Fin k) n) ^ N
   have h_rank (d : ℕ) :
       finrank K (T.deepForms k n r (d + 1)) ≤ #{β : Exponents N k n | d < ⌊cost β⌋₊} := by
     classical
     refine finrank_le_card_of_forall_exists_ne_zero fun F hF hF_ne ↦ ?_
-    have h_max := T.le_deepFormMaxWeight_of_mem_deepForms hk hF hF_ne
-    rw [deepFormMaxWeight, le_sup'_iff] at h_max
-    obtain ⟨β, hβ, h_cost⟩ := h_max
+    obtain ⟨β, hβ, h_cost⟩ := T.exists_monomialWeight_ge_of_mem_deepForms hk hF hF_ne
     have h_cost' : ((d + 1 : ℕ) : ℝ) ≤ cost β := by
       simpa only [cost, c, deepFormWeight] using h_cost
-    exact ⟨β, mem_filter.2 ⟨mem_univ β, le_floor h_cost'⟩, (mem_filter.1 hβ).2⟩
+    exact ⟨β, mem_filter.2 ⟨mem_univ β, le_floor h_cost'⟩, hβ⟩
   have h_count (β : Exponents N k n) : (#{d ∈ range M | d < ⌊cost β⌋₊} : ℝ) ≤ cost β := by
     have h_nonneg : 0 ≤ cost β := by
-      simp only [cost, weight_eq_sum]
+      simp only [cost, weight_eq_sum, c, deepVariableCost]
       positivity
     have h_subset : {d ∈ range M | d < ⌊cost β⌋₊} ⊆ range ⌊cost β⌋₊ := by grind
     exact (cast_le.2 ((card_le_card h_subset).trans_eq (card_range _))).trans (floor_le h_nonneg)
@@ -908,7 +822,7 @@ lemma New.FrobeniusCycle.sum_finrank_deepForms_le (T : FrobeniusCycle N W K) [Ch
           ← Finset.sum_mul, h_mean, ← Finset.mul_sum]
     _ ≤ total * n / k * (N * (k / T.P ^ (2 * r) + r ^ 2 / T.P)) := by
         grw [T.sum_deepIndicator_div_le hr hk]
-    _ = T.divisorConstant k n r * total := by
+    _ = divisorConstant N T.P k n r * total := by
         rw [divisorConstant]
         field
 

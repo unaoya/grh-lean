@@ -178,7 +178,7 @@
 
 | 定義 | 選ばれる定理 | 定理の閉包 | 分類 | 経路 |
 |---|---|---:|---|---|
-| `New.Rows.twistFactor` | `New.Rows.exists_mul_firstFactorPairing_eq` | 6215 | 取り出した値から構成（取り出し元：取り出した値の性質） | Exists.casesOn［取り出し元：その他（要確認）、New.Data.exists_mul_thirdExchangeLeftSide_eq_choiceFn］ → Exists.casesOn［取り出し元：取り出した値の性質］ |
+| `New.Rows.twistFactor` | `New.Rows.exists_mul_firstFactorPairing_eq` | 6217 | 取り出した値から構成（取り出し元：取り出した値の性質） | Exists.casesOn［取り出し元：その他（要確認）、New.Data.exists_mul_thirdExchangeLeftSide_eq_choiceFn］ → Exists.casesOn［取り出し元：取り出した値の性質］ |
 | `New.Parameters.vacuumScale` | `New.Parameters.vacuumBoundConst_spec` | 2663 | 取り出した値から構成（取り出し元：取り出した値の性質） | Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：Mathlib などの定理（Eq.refl）））、_private.New.ThetaFunction.Vacuum.IntegralVacuum.0.New.Parameters.exists_isThetaProduct_cmCurve_and_vacuumExpansion → Ex |
 | `New.Data.spaceY` | `New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` | 1750 | 場合分け・古典（dite） |  |
 | `New.Filling.Fits.weylBesselEquiv` | `New.Filling.Fits.exists_weylBesselEquiv` | 473 | 構成：値に choose |  |

@@ -23,7 +23,7 @@ interval `[D j - 1, D j]`, a product of slices of orthants.
   `∏ l < k, (q - 1) / (q ^ (l + 1) - 1)` with `q = P ^ N`.
 
 The result serves the dimension bounds mod `p` from flags in
-`New.UpperBound.ElementaryDivisors.DefectCount`.
+`New.ElementaryDivisors.DefectCount`.
 
 ## Notation
 
@@ -32,7 +32,7 @@ the application `v j` is true for even `j`.
 
 ## Relation to the literature
 
-See `New.UpperBound.ElementaryDivisors.DefectCount` for related work.
+See `New.ElementaryDivisors.DefectCount` for related work.
 -/
 
 @[expose] public section
@@ -196,9 +196,7 @@ lemma permStepDetFactor_spec (v : Fin (m + 1) → Bool) (hP : 1 < P) (σ : Fin (
   -- Factor the step map. `E` is the signed shift `ν_j ↦ ± ν_(j+1)` and `N` the triangular map
   -- `ν_j ↦ P ν_j - ν_(j-1)` with `ν_(-1) = 0`; neither depends on `σ`.
   let E := signedStepShift (k := k) v
-  let N : Module.End ℝ (Fin k × Fin (m + 1) → ℝ) :=
-    P • 1 - .pi fun x : Fin k × Fin (m + 1) ↦
-      Fin.cases 0 (fun j : Fin m ↦ proj (x.1, j.castSucc)) x.2
+  let N := triangularStep (k := k) (m := m) P
   rw [permStepDetFactor_def]
   -- `G` permutes block `j` by `σ_0 ⋯ σ_(j-1)`, which moves all the twist to the last step. There
   -- `A` reads the last block through `σ̄`, and `N ∘ B` places a vector in block `0`.
@@ -215,7 +213,7 @@ lemma permStepDetFactor_spec (v : Fin (m + 1) → Bool) (hP : 1 < P) (σ : Fin (
         P * ν (b, i) - Fin.cases (ν (partialProd σ (last (m + 1)) b, last m))
           (fun j : Fin m ↦ ν (b, j.castSucc)) i := by
     cases i using Fin.cases <;>
-      simp [N, A, B, mul_sub, (zero_lt_one.trans hP).ne', pow_succ, mul_assoc]
+      simp [N, triangularStep, A, B, mul_sub, (zero_lt_one.trans hP).ne', pow_succ, mul_assoc]
   have h_factor : permStep v P σ * G = E * G * N * (1 - B ∘ₗ A) := by
     refine LinearMap.ext fun ν ↦ funext fun ⟨b, j⟩ ↦ ?_
     simp only [Module.End.mul_apply, permStep_apply, E, signedStepShift_apply, h_G, h_N]

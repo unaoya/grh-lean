@@ -4,9 +4,9 @@
 
 ## 1. 規模
 
-- `New.star_inequality` から New の中だけをたどって届く New の宣言：10986
-- New の葉（New の宣言を一つも使わず、Lib と Mathlib だけを使う）：1270
-- Lib を直接使う New の宣言：8822（80%）。Lib との境は下の端ではなく、全体に広がっている
+- `New.star_inequality` から New の中だけをたどって届く New の宣言：10972
+- New の葉（New の宣言を一つも使わず、Lib と Mathlib だけを使う）：1272
+- Lib を直接使う New の宣言：8820（80%）。Lib との境は下の端ではなく、全体に広がっている
 - New の中での高さ（New の葉まで下る最長の段数）：`New.star_inequality` が 67
 
 ## 2. 枝
@@ -17,15 +17,15 @@
 
 | 枝の頂点 | 役割 | 頂点 | 中の辺 | New へ（辺／相手） | Lib へ（辺／相手） | 深さ | 主な概念 | 主な Lib のフォルダ（辺） |
 |---|---|---:|---:|---:|---:|---:|---|---|
-| `New.Data.integral_forms_long_of_signedIndexAtLe` |  | 4389 | 25368 | 25097／600 | 68170／3359 | 66 |  | Adelic 17123、General 15481、PadicHodge 11269、ClassField 10227 |
-| `New.Data.localSourceModule_spec` |  | 967 | 4685 | 4651／386 | 4231／490 | 53 |  | General 1622、Adelic 1414、Weil 514、GLn 445 |
+| `New.Data.integral_forms_long_of_signedIndexAtLe` |  | 4395 | 25393 | 25114／602 | 68205／3359 | 66 |  | Adelic 17140、General 15494、PadicHodge 11269、ClassField 10227 |
+| `New.Data.localSourceModule_spec` |  | 947 | 4574 | 4654／386 | 4213／486 | 53 |  | General 1611、Adelic 1414、Weil 514、GLn 438 |
 | `New.Data.seesaw_identity` | シーソー恒等式 | 483 | 1947 | 3476／209 | 7745／732 | 55 |  | Adelic 2911、Weil 2787、General 1922、ClassField 60 |
-| `New.Data.exists_le_finrank_iSup_map_goodPoincare` |  | 446 | 1176 | 3317／466 | 7176／477 | 54 |  | General 4235、Adelic 2062、DiscreteSeries 429、SiegelWeil 389 |
+| `New.Data.exists_le_finrank_iSup_map_goodPoincare` |  | 445 | 1174 | 3290／467 | 7174／477 | 54 |  | General 4240、Adelic 2057、DiscreteSeries 429、SiegelWeil 389 |
 | `New.Filling.enorm_amplitudeSum_mul_le` |  | 368 | 1142 | 1533／238 | 5065／310 | 40 |  | General 3877、DiscreteSeries 1020、Adelic 168 |
 | `New.Filling.sum_termSize_mul_le` |  | 197 | 424 | 1320／192 | 2557／195 | 40 |  | General 1968、Adelic 551、DiscreteSeries 36、SiegelWeil 2 |
 | `New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective` |  | 195 | 410 | 166／36 | 629／111 | 19 |  | General 433、DiscreteSeries 187、Adelic 9 |
 | `New.Data.besselSystem` |  | 168 | 583 | 655／205 | 2813／313 | 38 |  | General 1886、DiscreteSeries 846、Adelic 43、Weil 31 |
-| `New.Data.hasAmplitudeBlocks_scaledPoincare` |  | 82 | 177 | 1326／222 | 2601／278 | 50 |  | General 1264、Adelic 868、Weil 273、DiscreteSeries 164 |
+| `New.Data.hasAmplitudeBlocks_scaledPoincare` |  | 82 | 177 | 1327／223 | 2601／278 | 50 |  | General 1264、Adelic 868、Weil 273、DiscreteSeries 164 |
 | `New.Filling.nonempty_linkSplitting` |  | 74 | 132 | 718／171 | 1070／107 | 32 |  | General 852、Adelic 207、DiscreteSeries 11 |
 | `New.Parameters.hasNormalForm_atRoot` |  | 55 | 90 | 179／61 | 500／106 | 24 |  | General 306、CM 188、Adelic 6 |
 | `New.Data.instIsAdmissibleEFilling` |  | 53 | 101 | 1247／202 | 473／107 | 47 |  | General 276、Adelic 148、DiscreteSeries 19、GLn 15 |
@@ -33,7 +33,7 @@
 | `New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` |  | 52 | 80 | 1283／262 | 456／129 | 60 |  | Adelic 241、General 103、GLn 74、Weil 37 |
 | `New.Filling.sqrt_secondMoment_compl_besselS_le` |  | 48 | 56 | 546／162 | 696／87 | 43 |  | General 611、Adelic 57、DiscreteSeries 28 |
 | `New.Floors.Gauge.lintegral_le_of_shells` |  | 47 | 86 | 408／112 | 876／111 | 23 |  | General 725、DiscreteSeries 150、Base 1 |
-| `New.Data.isNearIsometry_e₀_comp_scaledPoincare` |  | 43 | 61 | 658／209 | 687／148 | 51 |  | General 424、Adelic 188、LocalGL 25、DiscreteSeries 20 |
+| `New.Data.isNearIsometry_e₀_comp_scaledPoincare` |  | 43 | 61 | 660／210 | 687／148 | 51 |  | General 424、Adelic 188、LocalGL 25、DiscreteSeries 20 |
 | `New.Filling.lintegral_classCutoff_eq_unipotentCovolume` |  | 38 | 103 | 244／48 | 686／105 | 30 |  | General 553、DiscreteSeries 50、Adelic 50、Shimura 31 |
 | `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` |  | 36 | 72 | 297／59 | 390／114 | 40 |  | Weil 148、General 111、Adelic 82、CM 45 |
 | `New.Data.besselAveragePoint_spec` |  | 32 | 45 | 299／131 | 573／129 | 37 |  | General 366、DiscreteSeries 154、Weil 25、Adelic 21 |
@@ -146,12 +146,12 @@
 
 ## 3. 共有の部分
 
-どの枝にも支配されない New の宣言 2786（小さい枝を含む）。二つ以上の枝から使われる。どの枝の組から届くかで分ける。
+どの枝にも支配されない New の宣言 2787（小さい枝を含む）。二つ以上の枝から使われる。どの枝の組から届くかで分ける。
 
 | 届く枝の組 | 宣言 | 主な概念 | 主な Lib のフォルダ |
 |---|---:|---|---|
 | ・・シーソー恒等式・・・ | 98 |  | Adelic 87、General 74、ClassField 42 |
-| ・・ | 94 |  | General 973、Adelic 304、DiscreteSeries 121 |
+| ・・ | 93 |  | General 965、Adelic 298、DiscreteSeries 121 |
 | ・シーソー恒等式・・ | 90 |  | Adelic 154、Weil 131、General 77 |
 | ・・シーソー恒等式・・・・・・・・・・ | 78 |  | General 22 |
 | ・・・・・・・ | 73 |  | General 395、Adelic 134 |
@@ -160,7 +160,7 @@
 | ・・シーソー恒等式・・・・・・・ | 62 |  | General 94、Adelic 36 |
 | ・・・・・ | 62 |  | General 860、DiscreteSeries 134、Adelic 121 |
 | ・・・・ | 53 |  | General 649、Adelic 52、DiscreteSeries 35 |
-| ・シーソー恒等式・・・・・・・・ | 50 |  | General 12、Adelic 8、DiscreteSeries 6 |
+| ・シーソー恒等式・・・・・・・・ | 51 |  | General 12、Adelic 8、DiscreteSeries 6 |
 | ・・シーソー恒等式・・・・・・・・・ | 49 |  | General 5 |
 | ・・シーソー恒等式・・・・・・・ | 48 |  | Weil 267、General 187、CM 102 |
 | ・・・・・・・・・・・・ | 47 |  | General 622、DiscreteSeries 47、Base 1 |
@@ -237,6 +237,7 @@
 | ・・・・・・・・・・・・・・・・・・・・ | 8 |  | General 54、DiscreteSeries 10 |
 | ・・シーソー恒等式・・・・・・・・・・・・・ | 8 |  | General 3 |
 | ・・・・・・・・ | 8 |  | General 68、DiscreteSeries 27、Weil 6 |
+| ・・・ | 7 |  | General 55、Adelic 42、GLn 4 |
 | ・・・・・・・・・・・・・・・・・ | 7 |  | General 36、Adelic 4 |
 | ・・シーソー恒等式・・・・・・ | 7 |  | General 15 |
 | ・・・・・・・・・・・・・・ | 7 |  | General 73、Adelic 14、DiscreteSeries 1 |
@@ -245,7 +246,6 @@
 | ・・・・・・ | 6 |  | General 37、Adelic 11 |
 | ・・シーソー恒等式・・・・・・・・ | 6 |  | General 1 |
 | ・・・・・ | 6 |  | General 85、Adelic 27、SiegelWeil 16 |
-| ・・・ | 6 |  | General 47、Adelic 40、GLn 4 |
 | ・・・・・・・・・・・・・・・ | 6 |  | General 80、DiscreteSeries 6 |
 | ・・・・・ | 6 |  | General 18、Adelic 9、CM 3 |
 | ・・・・・・・・・ | 6 |  | General 45、DiscreteSeries 12 |
@@ -349,15 +349,15 @@
 
 | 枝 | 共有の部分への辺 | 他の枝の頂点への辺 |
 |---|---:|---:|
-|  | 25087 | 10 |
-|  | 4647 | 4 |
+|  | 25104 | 10 |
+|  | 4650 | 4 |
 | シーソー恒等式 | 3476 | 0 |
-|  | 3307 | 10 |
+|  | 3280 | 10 |
 |  | 1531 | 2 |
 |  | 1320 | 0 |
 |  | 166 | 0 |
 |  | 650 | 5 |
-|  | 1322 | 4 |
+|  | 1323 | 4 |
 |  | 715 | 3 |
 |  | 179 | 0 |
 |  | 1246 | 1 |
@@ -365,7 +365,7 @@
 |  | 1282 | 1 |
 |  | 544 | 2 |
 |  | 408 | 0 |
-|  | 655 | 3 |
+|  | 657 | 3 |
 |  | 244 | 0 |
 |  | 296 | 1 |
 |  | 298 | 1 |
@@ -446,24 +446,24 @@
 
 各行は、その枝の中で支配する宣言が 10 以上のもの。数は支配する New の宣言の数（自身を含む）。主張は docstring の先頭。
 
-### ：`New.Data.integral_forms_long_of_signedIndexAtLe`（4389）
+### ：`New.Data.integral_forms_long_of_signedIndexAtLe`（4395）
 
 | 段 | 宣言 | 支配 | モジュール | 主張（docstring の先頭） |
 |---:|---|---:|---|---|
-| 1 | `New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div` | 3086 | LowerBound.Twist.LongForms | **Single lifts at good twists.** There is a family of `m`-fold twists `ξ_ι = θ ι`, one for each prime `p` and `ι : ℂ ≃ ℚ̄_p`, with small ratios such that for `1 ≤ j ≤ m` the family `Z_j(1) / Z_j(ξ_ι ^ j)` has height at m… |
-| 2 | `New.exists_isRegularFamily` | 1876 | GoodTwists.FitTwistsExist | **Twists with few congruences.** All data `D` have a regular family of `m`-fold twists `θ κ`, one for each pair `κ` of a prime `ℓ` and an isomorphism `ℂ ≃ ℚ̄_ℓ`. The modulus of `θ κ` is prime to `ℓ`. |
-| 2 | `New.Data.heightLe_liftDeterminant_ratio` | 944 | LowerBound.ComparisonHeights.LiftVolumeHeight | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. Here `d = D.targetDim` is the … |
+| 1 | `New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div` | 3091 | LowerBound.Twist.LongForms | **Single lifts at good twists.** There is a family of `m`-fold twists `ξ_ι = θ ι`, one for each prime `p` and `ι : ℂ ≃ ℚ̄_p`, with small ratios such that for `1 ≤ j ≤ m` the family `Z_j(1) / Z_j(ξ_ι ^ j)` has height at m… |
+| 2 | `New.exists_isRegularFamily` | 1879 | GoodTwists.FitTwistsExist | **Twists with few congruences.** All data `D` have a regular family of `m`-fold twists `θ κ`, one for each pair `κ` of a prime `ℓ` and an isomorphism `ℂ ≃ ℚ̄_ℓ`. The modulus of `θ κ` is prime to `ℓ`. |
+| 2 | `New.Data.heightLe_liftDeterminant_ratio` | 946 | LowerBound.ComparisonHeights.LiftVolumeHeight | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. Here `d = D.targetDim` is the … |
 | 2 | `New.Exchange.exists_classSum_eq_thetaIntegral_up_to_scale` | 29 | Exchange.ExplicitMatching.DefiniteExchange | Exchange a multiple of the class sum for `I_a` with the integral over `[U(V')]`. The ranks are `n = m + l = b + a`, `m = p + a`, `b = p + l`, `a = b + 2*gap`, and `2*l + 2 ≤ n`. The spaces `W` and `V'` each have `l` nega… |
 | 2 | `New.LValueData.inner_pairLift_self_eq_L` | 16 | ThetaLift.HeckeValues.CharacterLiftNorm | The squared norm of the lift `X.pairLift`. Here `X` consists of chosen and twist places, row lengths, and a character `μ = X.u1Char` of `U(1)(𝔸)` of weight `-(X.rowLength τ + k)` at each infinite place `τ`, whose tame pa… |
 | 2 | `New.Rows.modKernelScale_spec` | 11 | JetEstimates.Kernels.DefiniteKernelSize | Integrality and size of the theta kernels `modKernelStdSpace` of the standard definite spaces `I_L`, `I_N` over the field `D.E` of the data `D`, built from a function `Ψ` on matrices modulo `𝔪` and a polynomial `Q` homog… |
-| 1 | `New.Data.exists_span_isAuxiliaryForm_eq_top` | 524 | LowerBound.Twist.LongForms | **Auxiliary forms.** There are an integer `e` and numbers `γ ϑ ≠ 0`, for the `m`-fold twists `ϑ`, such that `γ 1 = 1`, the absolute value of `γ ϑ` is the norm `ϑ.normQ` of the modulus of `ϑ` to the power `e / 2` times th… |
-| 2 | `New.Data.span_short_lifts_eq_top` | 163 | LowerBound.AuxiliaryForms.SpanningForms | Short forms with integral lifts span the forms of principal level, for the given period transfer factors. |
+| 1 | `New.Data.exists_span_isAuxiliaryForm_eq_top` | 525 | LowerBound.Twist.LongForms | **Auxiliary forms.** There are an integer `e` and numbers `γ ϑ ≠ 0`, for the `m`-fold twists `ϑ`, such that `γ 1 = 1`, the absolute value of `γ ϑ` is the norm `ϑ.normQ` of the modulus of `ϑ` to the power `e / 2` times th… |
+| 2 | `New.Data.span_short_lifts_eq_top` | 164 | LowerBound.AuxiliaryForms.SpanningForms | Short forms with integral lifts span the forms of principal level, for the given period transfer factors. |
 | 2 | `New.Data.exists_transfersPeriods_first_last` | 132 | LowerBound.AuxiliaryForms.DiagonalTurns | There are numbers `c ϑ ≠ 0` whose absolute value is the product over `i, j < m` of `turnRatio i j ϑ`, up to a constant and a power of `Nm Q`, with `Q` the modulus of the twist `ϑ`, such that path data `Ψ'` on the first p… |
 | 2 | `New.Data.isBranchingPairing_lastPathBranching` | 17 | LowerBound.AuxiliaryForms.LastPath | The matrix `lastPathBranching` is a branching pairing for the weights and parameters at the nodes `(true, m, m)` and `(false, m, m)`. |
 | 2 | `New.Data.exists_firstPathPeriodTransfer` | 11 | LowerBound.AuxiliaryForms.SpanningForms | The analytic period transfer provides the factors and the proportionality at the restriction point. |
 | 2 | `New.Data.isPathDatum_firstPathDatum` | 11 | LowerBound.AuxiliaryForms.GridFirstColumns | Put `m = D.m`. The function `Ψ⁰ = firstPathDatum ϑ`, the weighted sum of the translates of the indicator `firstPointDatum`, is a path datum on the first path, the edges from `(z, 0, i)` to `(z, 0, i + 1)` with `i < m`. I… |
-| 1 | `New.Exchange.exchange_identity` | 277 | Exchange.TheoremForPartners | Let `W`, `V`, `V'` have ranks `｜n｜ = ｜b｜ + ｜a｜` (split by `σ`), `｜a｜ = ｜b｜ + 2e`, `｜b｜`. Let `W` have as many negative signs `q` as `V` and `V'` together, with `2q + 2 ≤ ｜n｜ ≤ 2 μ + 2q`, and let `v` be a real Schwartz ve… |
-| 2 | `New.Exchange.exchange_theorem` | 272 | Exchange.TheoremForPartners | Let `W`, `V`, `V'` have ranks `｜n｜ = ｜b｜ + ｜a｜` (split by `σ`), `｜a｜ = ｜b｜ + 2e` and `｜b｜`. Let `W` have as many negative signs `q` as `V` and `V'` together, with `2q + 2 ≤ ｜n｜`. Let the weights satisfy `｜n｜ ≤ 2 μ + 2q`,… |
+| 1 | `New.Exchange.exchange_identity` | 278 | Exchange.TheoremForPartners | Let `W`, `V`, `V'` have ranks `｜n｜ = ｜b｜ + ｜a｜` (split by `σ`), `｜a｜ = ｜b｜ + 2e`, `｜b｜`. Let `W` have as many negative signs `q` as `V` and `V'` together, with `2q + 2 ≤ ｜n｜ ≤ 2 μ + 2q`, and let `v` be a real Schwartz ve… |
+| 2 | `New.Exchange.exchange_theorem` | 273 | Exchange.TheoremForPartners | Let `W`, `V`, `V'` have ranks `｜n｜ = ｜b｜ + ｜a｜` (split by `σ`), `｜a｜ = ｜b｜ + 2e` and `｜b｜`. Let `W` have as many negative signs `q` as `V` and `V'` together, with `2q + 2 ≤ ｜n｜`. Let the weights satisfy `｜n｜ ≤ 2 μ + 2q`,… |
 | 1 | `New.Data.heightLe_chainDeterminant_one_div` | 95 | LowerBound.Twist.LongForms | **The inverse ratio.** Let the family of `m`-fold twists `ξ_ι = θ ι`, one for each `ι : ℂ ≃ ℚ̄_p`, have small ratios, and suppose that for `1 ≤ j ≤ m` the family `D.liftDeterminant 1 j / D.liftDeterminant ξ_ι j` of quoti… |
 | 2 | `New.Data.exists_chainDeterminant_one_div_eq` | 89 | LowerBound.Twist.LongForms | The inverted factorisation of the Gram determinant `D.chainDeterminant ϑ` of the lift `D.Θ ϑ`: for an integer `e` independent of the `m`-fold twist `ϑ`, the quotient `D.chainDeterminant 1 / D.chainDeterminant ϑ` is the p… |
 | 1 | `New.Data.exists_isTriangle` | 70 | LowerBound.Chain.ChainNorms | There are linear maps `d`, the descents, from `(i, n + 1)` to `(i + 1, n)` with the following properties. With the theta lifts `triangleLift` from `(i, n)` to `(i, n + 1)`, the group orders `triangleGLCard` as weights an… |
@@ -475,14 +475,14 @@
 | 1 | `New.Data.fitsParams_descentPair` | 11 | ThetaLift.RowLiftData | The doubled parameter 2ς = `D.paramW` on W_j fits the j-th descent pair (W_j, V_j), that is: * it corresponds to the doubled parameter `paramV` on V_j; * at every infinite place, `numbering c` is the position, counted fr… |
 | 2 | `New.Data.paramsCorrespond_descentPair` | 10 | ThetaLift.RowLiftData | Let `ϑ` be a tame character and 1 ≤ j ≤ m. The doubled parameter 2ς = `D.paramW` on W_j (signs `D.signsW j`) and the doubled parameter `paramV` of the j-th descent pair `D.descentPair ϑ j` on V_j (all signs +) correspond… |
 
-頂点の直下のうち、支配する宣言が 10 未満のもの：209 個（計 247 宣言）。
+頂点の直下のうち、支配する宣言が 10 未満のもの：208 個（計 246 宣言）。
 
-### ：`New.Data.localSourceModule_spec`（967）
+### ：`New.Data.localSourceModule_spec`（947）
 
 | 段 | 宣言 | 支配 | モジュール | 主張（docstring の先頭） |
 |---:|---|---:|---|---|
-| 1 | `New.Data.IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow` | 631 | UpperBound.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation | **Colength.** Let `Λ` be a marked set of primes above the exceptional non-split prime `p < x₁`, `Y` the product over `l ∈ Λ` of the Hecke operators at `l` scaled by `p ^ heckeScalingExponent l`, and `M` the module of int… |
-| 2 | `New.Data.IsMarked.isOntoUpToColength_scaledHeckeOperator` | 627 | UpperBound.Divisibility.ExceptionalPrimes.MarkOperator | Let `Λ` be a marked set of finite places above `p`, let `l ∈ Λ`, and let `j₀` be a natural number. The scaled Hecke operator at `l` acts on `D.SourceForm`, the forms of weight `D.columnCount` and level `D.levelX 0`; it i… |
+| 1 | `New.Data.IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow` | 611 | UpperBound.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation | **Colength.** Let `Λ` be a marked set of primes above the exceptional non-split prime `p < x₁`, `Y` the product over `l ∈ Λ` of the Hecke operators at `l` scaled by `p ^ heckeScalingExponent l`, and `M` the module of int… |
+| 2 | `New.Data.IsMarked.isOntoUpToColength_scaledHeckeOperator` | 607 | UpperBound.Divisibility.ExceptionalPrimes.MarkOperator | Let `Λ` be a marked set of finite places above `p`, let `l ∈ Λ`, and let `j₀` be a natural number. The scaled Hecke operator at `l` acts on `D.SourceForm`, the forms of weight `D.columnCount` and level `D.levelX 0`; it i… |
 | 1 | `New.Data.gaugeLe_compositeLift_at_N` | 83 | UpperBound.Divisibility.LevelPrime.ValuationAtLevel | **The prime `N`, valuation.** Let `m` be the number of lifts, `f` the number of infinite places of `E`, `b` the weight and `M` the principal level of the data `D`. Let `ϑ` be a twist, a character of `U(1)` of weight `0` … |
 | 2 | `New.Data.gluedDoubleLiftChainFactor_spec` | 53 | ThetaLift.Chain.LiftsAtLevelPrime | **All lifts become direct.** Let `m = 2 (ϱ + 1)` be the number of lifts, `f` the number of infinite places of `E` and `b` the weight of the data `D`. There is a scalar `c` with `‖ιₚ c‖ ≤ N ^ (m f b)` such that the follow… |
 | 1 | `New.Parameters.norm_schurJet_jetSeries_le_of_charges` | 69 | JetEstimates.Vacuum.Divisibility | **Divisibility of Schur entries at a non-split prime `p`.** Let `f` be standard data of level one on the space `Hom(stdSpace n, stdSpace n')` of `n' × n` matrices, and `c` a `p`-integral number. Let `F` be the Taylor ser… |
@@ -510,14 +510,14 @@
 
 頂点の直下のうち、支配する宣言が 10 未満のもの：124 個（計 145 宣言）。
 
-### ：`New.Data.exists_le_finrank_iSup_map_goodPoincare`（446）
+### ：`New.Data.exists_le_finrank_iSup_map_goodPoincare`（445）
 
 | 段 | 宣言 | 支配 | モジュール | 主張（docstring の先頭） |
 |---:|---|---:|---|---|
-| 1 | `New.Data.isSpread_goodPoincare` | 435 | Spanning.SecondMoment.SpanningTheorem | **One translate.** For `s` in the finite group `Ḡ = D.chosenGL`, the map `D.goodPoincare s` is `#Ḡ · e₀ s Π`: the unscaled Poincaré map `Π = D.poincare` from the source forms `D.SourceForm` to the forms on `Y₀`, then the… |
-| 2 | `New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le` | 428 | Spanning.SecondMoment.SpanningTheorem | The second moment with the bound for the dimension of the target: `D.targetDim` times the sum over `s` in `D.chosenGL` of `‖L* s L‖²` is at most `#D.chosenGL (1 + 9 / D.b ^ 4) D.filling.sourceDim²`. Here `L = D.scaledPoi… |
+| 1 | `New.Data.isSpread_goodPoincare` | 436 | Spanning.SecondMoment.SpanningTheorem | **One translate.** For `s` in the finite group `Ḡ = D.chosenGL`, the map `D.goodPoincare s` is `#Ḡ · e₀ s Π`: the unscaled Poincaré map `Π = D.poincare` from the source forms `D.SourceForm` to the forms on `Y₀`, then the… |
+| 2 | `New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le` | 429 | Spanning.SecondMoment.SpanningTheorem | The second moment with the bound for the dimension of the target: `D.targetDim` times the sum over `s` in `D.chosenGL` of `‖L* s L‖²` is at most `#D.chosenGL (1 + 6 / D.b ^ 4) D.filling.sourceDim²`. Here `L = D.scaledPoi… |
 
-頂点の直下のうち、支配する宣言が 10 未満のもの：6 個（計 10 宣言）。
+頂点の直下のうち、支配する宣言が 10 未満のもの：4 個（計 8 宣言）。
 
 ### ：`New.Filling.enorm_amplitudeSum_mul_le`（368）
 

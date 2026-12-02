@@ -109,6 +109,19 @@ dividing `p ^ l`, for some natural number `l ≤ c`: every finite family in `M` 
 def IsOntoUpToColength (p : O) (M : Submodule O V) (n : ℕ) (y : End O V) (c : ℝ) : Prop :=
   M.map y ≤ M ∧ ∃ l : ℕ, l ≤ c ∧ ColengthDvd M (M.map y ⊔ p ^ n • M) (p ^ l)
 
+/-- An intertwining linear map carries the colength bound to the image of the submodule. -/
+lemma IsOntoUpToColength.map_of_intertwines {n : ℕ} {y : End O V} {y' : End O U} {c : ℝ}
+    (h : IsOntoUpToColength z M n y c) (f : V →ₗ[O] U)
+    (h_comm : y' ∘ₗ f = f ∘ₗ y) :
+    IsOntoUpToColength z (M.map f) n y' c := by
+  obtain ⟨h_keep, l, hl, h_colength⟩ := h
+  have h_image : (M.map y).map f = (M.map f).map y' := by
+    rw [← Submodule.map_comp, ← Submodule.map_comp, h_comm]
+  refine ⟨?_, l, hl, h_colength.map f (le_sup_of_le_left le_rfl) ?_⟩
+  · rw [← h_image]
+    exact Submodule.map_mono h_keep
+  · rw [Submodule.map_sup, Submodule.map_pointwise_smul, h_image]
+
 /-- The bounds on exponents add under products. Here `IsOntoUpToColength z M s y c` says that the
 endomorphism `y` keeps the submodule `M` and that, for some natural number `j ≤ c`, every finite
 family in `M` is carried into `y (M) + z ^ s • M` by a square matrix whose determinant divides
@@ -279,5 +292,33 @@ lemma IsOntoUpToColength.colengthExponent_spec [IsDomain O] [IsDiscreteValuation
   calc length O (O ⧸ Ideal.span {p ^ l}) = l * length O (O ⧸ Ideal.span {p}) := by
          simp [length_quot_span_eq_addVal]
        _ ≤ _ := by gcongr; exact Nat.le_floor hl
+
+section MatrixProducts
+
+variable {E : Type*} [IsDomain O] [ValuationRing O] [Fintype E] [DecidableEq E]
+
+/-- The colengths add along a product. If `a • O ^ E` lies in the span of the image of `A` and of a
+finite set `s`, then the colength of the image of `d' * A * d` plus `z • O ^ E` in `O ^ E` divides
+`det d' * a ^ #E * det d * z ^ #s`. -/
+lemma colengthDvd_mul_mul_of_smul_top_le (d' A d : Matrix E E O) {a : O} {s : Finset (E → O)}
+    (h_le : a • (⊤ : Submodule O (E → O)) ≤ A.mulVecLin.range ⊔ span O (s : Set (E → O))) (z : O) :
+    ColengthDvd ⊤ ((d' * A * d).mulVecLin.range ⊔ z • ⊤)
+      (d'.det * (a ^ Fintype.card E * (d.det * z ^ #s))) := by
+  set G : Submodule O (E → O) := span O (s : Set (E → O))
+  have h_det (B : Matrix E E O) : ColengthDvd ⊤ B.mulVecLin.range B.det :=
+    .of_det_dvd dvd_rfl le_rfl
+  have h_middle : ColengthDvd ⊤ (A.mulVecLin.range ⊔ G) (a ^ Fintype.card E) := by
+    simpa only [mul_one] using (colengthDvd_top_smul_top a).trans (ColengthDvd.of_le (z := 1) h_le)
+  have h_origin : ColengthDvd (A.mulVecLin.range ⊔ G) ((A * d).mulVecLin.range ⊔ G) d.det :=
+    (h_det d).map A.mulVecLin (by simp [le_sup_of_le_right]) (by simp [LinearMap.range_comp])
+  have h_chain : ColengthDvd ⊤ ((A * d).mulVecLin.range ⊔ z • ⊤)
+      (a ^ Fintype.card E * (d.det * z ^ #s)) :=
+    h_middle.trans (h_origin.trans (colengthDvd_sup_span _ s z))
+  refine (h_det d').trans (h_chain.map d'.mulVecLin (by simp) ?_)
+  rw [Submodule.map_sup, ← LinearMap.range_comp, ← mulVecLin_mul, map_pointwise_smul,
+    Matrix.mul_assoc]
+  exact sup_le_sup_left (smul_mono_right z le_top) _
+
+end MatrixProducts
 
 end New

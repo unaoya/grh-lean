@@ -67,7 +67,7 @@
 | `partnerTerm` | JetEstimates.Divisibility.JetExponent:59 | The term of the place `τ` and the exponent `e` in the predicted divisibility of stage `j`, after removing the long rows at the places of `ev` and without the factor `v(π_p)`. |
 | `liftLoss` | JetEstimates.Divisibility.NeighborLiftValuation:26 | The loss of the lift from `X_j` to `X_{j+1}` evaluated at a neighbor: `𝔯 = D.ceilLogLifts p` for each low column (height below `n_{j+1}` and different from one) at a place of `placesInducing Λ`, less the divisibility bound for the set `plac |
 | `goodPoincare` | PoincareMap.NearIsometry.SecondMomentNearIsometry:28 | The map `#Ḡ · e₀ s P` from all source forms to the target forms. |
-| `scaledPoincare` | PoincareMap.NearIsometry.SecondMomentNearIsometry:62 | The Poincaré map times `D.poincareScale`, in the coordinates `D.sourceFormCoords` of the source forms, whose standard inner product serves as the inner product of the source. |
+| `scaledPoincare` | PoincareMap.NearIsometry.SecondMomentNearIsometry:71 | The Poincaré map times `D.poincareScale`, in the coordinates `D.sourceFormCoords` of the source forms, whose standard inner product serves as the inner product of the source. |
 | `besselPeriod` | PoincareMap.PoincareSeries.BesselPeriod:102 | The Bessel period `∫_{[R₀]} 𝒲_φ (r) conj (y (r g)) dr`, linear in the source form `φ` and conjugate linear in the form `y` on `Y₀`. |
 | `poincareAt` | PoincareMap.PoincareSeries.BesselPeriod:134 | The Poincaré map `𝒫 : 𝒜(X₀) → 𝒜(Y₀)` for an archimedean point `g` of `G₀` and a linear form `t`: the form `𝒫 φ` represents the Bessel period of `φ`. |
 | `sourceFormCoords` | PoincareMap.PoincareSeries.FillingAdmissible:171 | The isomorphism that applies the central translation by `D.latticeScale 0` to a source form on X₀ and takes its values at the class representatives, in the coordinates of the Bessel systems. |
@@ -108,7 +108,7 @@
 | `rowSizeSum` | YoungDiagram.RowSize:98 | The sum of `s_∞ = D.jetSize` over the lengths of the first `n_j = D.n j` rows, at all infinite places `τ`, of the Young diagrams of the weight of the lift from `X_j` to `X_{j+1}`. |
 | `columnsY` | YoungDiagram.Weights:83 | The number of columns of height `h` at `τ` of the weight on `Y_m`, for `h < n_m - 1` (see `weightY_eq`): the kept columns of height `h`, and the columns of height `h + 1` of the weight on `X_m` that are not kept. |
 
-### 2. 図形に依存する宣言（推移的）：409（New 409、New 全体 11453 の 4%）
+### 2. 図形に依存する宣言（推移的）：411（New 411、New 全体 11433 の 4%）
 
 | フォルダ（New） | 図形に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
@@ -118,21 +118,21 @@
 | `ThetaLift.Chain` | 24 | 44 | 55% |
 | `AutomorphicForm.RamifiedSourceForms` | 23 | 47 | 49% |
 | `UpperBound.Divisibility` | 22 | 26 | 85% |
+| `PoincareMap.NearIsometry` | 18 | 18 | 100% |
 | `YoungDiagram.Weights` | 18 | 61 | 30% |
-| `PoincareMap.NearIsometry` | 16 | 16 | 100% |
 | `JetEstimates.Divisibility` | 15 | 91 | 16% |
 | `UpperBound.TheoremAIndex` | 14 | 14 | 100% |
 | `UpperBound.Size` | 13 | 14 | 93% |
 | `AutomorphicForm.HeckeEdgeCoordinates` | 12 | 16 | 75% |
 | `AutomorphicForm.Levels` | 12 | 76 | 16% |
-| `LowerBound.Chain` | 11 | 337 | 3% |
+| `LowerBound.Chain` | 11 | 334 | 3% |
 | `LowerBound.Twist` | 11 | 13 | 85% |
 | `YoungDiagram.TruncatedDiagramCounts` | 9 | 16 | 56% |
 | `LowerBound.AuxiliaryForms` | 9 | 353 | 3% |
 | `ThetaLift.GoodProjectionLifts` | 7 | 9 | 78% |
 | `YoungDiagram.RowSize` | 7 | 11 | 64% |
 | `ThetaLift.RowChain` | 7 | 38 | 18% |
-| `LowerBound.ComparisonHeights` | 6 | 39 | 15% |
+| `LowerBound.ComparisonHeights` | 6 | 40 | 15% |
 | `UpperBound.NormalizedPoincare` | 5 | 11 | 45% |
 | `ThetaLift.ChainDatumExpansion` | 5 | 25 | 20% |
 | `Spanning.SecondMoment` | 5 | 23 | 22% |
@@ -158,30 +158,30 @@
 | 下界 C | `integral_forms_long` | ○ | ○ | 309 |
 | 主不等式 | `star_inequality` | ○ | ○ | 318 |
 
-### 4. 一般論 `Lib.GLn.SchurModule` を直接使う New の宣言：859
+### 4. 一般論 `Lib.GLn.SchurModule` を直接使う New の宣言：853
 
 | フォルダ | 数 |
 |---|---:|
-| `LowerBound.ComparisonOperator` | 97 |
+| `LowerBound.ComparisonOperator` | 96 |
 | `LowerBound.AuxiliaryForms` | 56 |
 | `GoodTwists.FirstOrder` | 51 |
 | `PoincareMap.PoincareSeries` | 47 |
 | `ThetaLift.HeckeValues` | 45 |
-| `ElementaryDivisors.InvariantAverage` | 34 |
 | `ThetaLift.Norms` | 30 |
 | `GoodTwists.GaloisRepresentations` | 29 |
-| `ElementaryDivisors.Edges` | 27 |
 | `AutomorphicForm.RamifiedSourceForms` | 26 |
+| `ElementaryDivisors.Edges` | 24 |
 | `ThetaLift.Chain` | 24 |
+| `ElementaryDivisors.LeviSchurAlgebra` | 23 |
 | `UpperBound.Seesaw` | 22 |
 | `ThetaLift.AuxiliaryPair` | 21 |
-| `ElementaryDivisors.ElementaryDivisorTheorem` | 17 |
 | `UpperBound.Divisibility` | 16 |
 | `ThetaLift.ColumnLiftData` | 16 |
 | `LowerBound.ComparisonHeights` | 15 |
-| `ElementaryDivisors.DefectCount` | 15 |
 | `ThetaLift.Descent` | 14 |
 | `UpperBound.TheoremAIndex` | 14 |
+| `ElementaryDivisors.AveragingMap` | 13 |
+| `ElementaryDivisors.ElementaryDivisorTheorem` | 13 |
 
-よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（1785）、`SchurOrthogonality`（191）、`GramMatrix`（144）、`SchurMatrix`（124）、`WeightRepresentation`（48）、`WeylKernel`（48）、`SchurNorm`（20）、`TensorModel`（17）、`Polarisation`（4）
+よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（1779）、`SchurOrthogonality`（187）、`GramMatrix`（144）、`SchurMatrix`（125）、`WeightRepresentation`（48）、`WeylKernel`（48）、`SchurNorm`（20）、`TensorModel`（17）、`Polarisation`（4）
 

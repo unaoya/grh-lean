@@ -344,7 +344,6 @@ New.Data.goodPoincare
 New.Data.goodProjTranslate
 New.Data.goodProjTranslate_mem_integralForm
 New.Data.goodTupleFamilies
-New.Data.gridFormRep_false_zero
 New.Data.gridParam
 New.Data.gridParam_interlace
 New.Data.gridPeriod
@@ -536,7 +535,6 @@ New.Data.primeSum_eq_sum_localPrimeSum
 New.Data.primeSum_le
 New.Data.primeSum_mem_Icc
 New.Data.principalForm_eq_levelSpace
-New.Data.principalForm_spaceY_zero
 New.Data.principalRep
 New.Data.prod_quotientRatio_nonneg
 New.Data.prod_quotientRatio_one
@@ -819,7 +817,6 @@ New.Filling.classCutoff
 New.Filling.hasAmplitudeBlocks_smul_of_inner_eq
 New.Filling.identitySecondMoment
 New.Filling.instNonemptyClasses
-New.Filling.le_one_add_nine_mul_of_le_add
 New.Filling.levelPrime
 New.Filling.linkSecondMoment
 New.Filling.linkSecondMoment_isOpenElement_le
@@ -1076,7 +1073,6 @@ New.Rows.periodLift
 New.Rows.periodLift_injective
 New.Rows.stackedDetProd
 New.Rows.stdClassSum_gramForm_eq_zero
-New.Rows.stdClassSum_gramForm_eq_zero_of_rank_one
 New.Rows.twistFactor
 New.Rows.twistFactor_mul_firstFactorPairing
 New.Rows.twistFactor_ne_zero

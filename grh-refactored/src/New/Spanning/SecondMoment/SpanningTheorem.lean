@@ -81,37 +81,37 @@ open Module Submodule Filling Fintype
 
 /-- **Second moment.** For the scaled Poincaré map `P = D.scaledPoincare`, the sum over `s` in
 `Ḡ = D.chosenGL` of the squared Hilbert–Schmidt norm `hilbertSchmidtNorm` of `P* s P` is at most
-`1 + 9 b⁻⁴` times `D.filling.mainSecondMoment = D_X² / (deg · mass_r)`, where `D_X` is the dimension
+`1 + 6 b⁻⁴` times `D.filling.mainSecondMoment = D_X² / (deg · mass_r)`, where `D_X` is the dimension
 of the source. -/
 theorem sum_hilbertSchmidtNorm_scaledPoincare_sq_le [Fintype D.chosenGL] :
     ∑ s : D.chosenGL,
         hilbertSchmidtNorm (D.scaledPoincare.adjoint ∘ₗ D.principalRep (D.spaceY 0) s ∘ₗ
           D.scaledPoincare) ^ 2 ≤
-      (1 + 9 / D.b ^ 4) * D.filling.mainSecondMoment := by
+      (1 + 6 / D.b ^ 4) * D.filling.mainSecondMoment := by
   -- The bound holds for the group with the chosen places sorted by primes; uncurry the index.
   refine le_of_eq_of_le (Eq.symm ?_)
     (D.hasAmplitudeBlocks_scaledPoincare.sum_hilbertSchmidtNorm_sq_le D.inner_levelRepresentation)
-  refine Finset.sum_equiv (κ := D.chosenGL) (Equiv.piCurry _).symm (by simp) fun s _ ↦ ?_
+  refine Finset.sum_equiv D.residueGLMulEquivChosenGL.toEquiv (by simp) fun s _ ↦ ?_
   rw [levelRepresentation_apply]
   -- `congr` compares only the two group elements; a plain `rfl` unfolds the representation.
   congr 4
 
 /-- The second moment with the bound for the dimension of the target: `D.targetDim` times the sum
 over `s` in `D.chosenGL` of `‖L* s L‖²` is at most
-`#D.chosenGL (1 + 9 / D.b ^ 4) D.filling.sourceDim²`. Here `L = D.scaledPoincare` is the Poincaré
+`#D.chosenGL (1 + 6 / D.b ^ 4) D.filling.sourceDim²`. Here `L = D.scaledPoincare` is the Poincaré
 map times `D.poincareScale`, and `L*` is its adjoint. `‖·‖` is the Hilbert–Schmidt norm, `D.b` is
 the scale `b` of the data, and `D.filling.sourceDim` is the dimension of the source. -/
 lemma targetDim_mul_sum_hilbertSchmidtNorm_sq_le [Fintype D.chosenGL] :
     D.targetDim * ∑ s : D.chosenGL,
         hilbertSchmidtNorm (D.scaledPoincare.adjoint ∘ₗ D.principalRep (D.spaceY 0) s ∘ₗ
           D.scaledPoincare) ^ 2 ≤
-      card D.chosenGL * ((1 + 9 / D.b ^ 4) * D.filling.sourceDim ^ 2) := by
+      card D.chosenGL * ((1 + 6 / D.b ^ 4) * D.filling.sourceDim ^ 2) := by
   -- The factor `deg · mass_r` in the bound for the dimension cancels the denominator of
   -- `mainSecondMoment = D_X² / (deg · mass_r)`.
   have h_deg : 0 < D.filling.besselDegree := D.filling.besselDegree_pos
   have h_mass : 0 < mass D.E D.r := mass_pos D.E D.r
   calc _ ≤ (Nat.card D.chosenGL * D.filling.besselDegree * mass D.E D.r) *
-        ((1 + 9 / D.b ^ 4) * D.filling.mainSecondMoment) :=
+        ((1 + 6 / D.b ^ 4) * D.filling.mainSecondMoment) :=
       mul_le_mul D.targetDim_le_card_mul_besselDegree_mul_mass
         D.sum_hilbertSchmidtNorm_scaledPoincare_sq_le (by positivity) (by positivity)
     _ = _ := by
@@ -128,17 +128,9 @@ lemma comap_scaledPoincare_eq_comap_goodPoincare (s : D.chosenGL) (F : Submodule
       (F.comap (D.goodPoincare s)).comap D.sourceFormCoords.symm.toLinearMap := by
   have h_scale : (D.poincareScale : ℂ) ≠ 0 := mod_cast D.poincareScale_pos.ne'
   have h_card : (Nat.card D.chosenGL : ℂ) ≠ 0 := mod_cast Nat.card_pos.ne'
-  ext φ
-  set e := ((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀).rangeRestrict
-  let y : D.TargetForm := e (D.principalRep (D.spaceY 0) s
-    (D.poincare (D.sourceFormCoords.symm φ)))
-  have h_scaled : (e ∘ₗ D.principalRep (D.spaceY 0) s ∘ₗ D.scaledPoincare) φ =
-      (D.poincareScale : ℂ) • y := by
-    rw [scaledPoincare, LinearMap.comp_smul, LinearMap.comp_smul]
-    rfl
-  -- by definition `D.goodPoincare s` takes the value `#Ḡ • y` here
-  change _ ∈ F ↔ (Nat.card D.chosenGL : ℂ) • y ∈ F
-  rw [h_scaled, F.smul_mem_iff h_scale, F.smul_mem_iff h_card]
+  simp only [scaledPoincare, goodPoincare, goodProjTranslate, LinearMap.comp_smul,
+    LinearMap.smul_comp, Submodule.comap_smul _ _ _ h_scale,
+    Submodule.comap_smul _ _ _ h_card, Submodule.comap_comp]
 
 /-- **One translate.** For `s` in the finite group `Ḡ = D.chosenGL`, the map `D.goodPoincare s` is
 `#Ḡ · e₀ s Π`: the unscaled Poincaré map `Π = D.poincare` from the source forms `D.SourceForm` to
@@ -155,14 +147,20 @@ theorem isSpread_goodPoincare : IsSpread D.goodPoincare (3 / 2 * (8 * D.b ^ 2)�
   have h_comm (s : D.chosenGL) : Commute (ρ.asAlgebraHom D.e₀) (ρ s) := by
     simpa using ((D.isCentralProj_e₀.2.commute (.single s 1)).map ρ.asAlgebraHom).symm
   -- The two hypotheses of the lemma on one translate, for the scaled map and `ε₀ = b⁻² / 8`.
+  have h_error : 6 / D.b ^ 4 ≤ (8 * D.b ^ 2)⁻¹ := calc
+    _ ≤ 9 / D.b ^ 4 := div_le_div_of_nonneg_right (by norm_num) (by positivity)
+    _ ≤ _ := D.le_of_hasLogBound
+  have h_near_error : 5 * (D.b ^ 4)⁻¹ ≤ (8 * D.b ^ 2)⁻¹ := by
+    calc
+      _ ≤ 6 * (D.b ^ 4)⁻¹ := mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
+      _ ≤ _ := by simpa only [div_eq_mul_inv] using h_error
   have h_isom : IsNearIsometry (ρ.asAlgebraHom D.e₀ ∘ₗ D.scaledPoincare) (8 * D.b ^ 2)⁻¹ :=
-    D.isNearIsometry_e₀_comp_scaledPoincare.mono D.le_of_hasLogBound
+    D.isNearIsometry_e₀_comp_scaledPoincare.mono h_near_error
   have h_moment : finrank ℂ (ρ.asAlgebraHom D.e₀).range *
       ∑ s : D.chosenGL,
         hilbertSchmidtNorm (D.scaledPoincare.adjoint ∘ₗ ρ s ∘ₗ D.scaledPoincare) ^ 2 ≤
       card D.chosenGL * ((1 + (8 * D.b ^ 2)⁻¹) *
         finrank ℂ (EuclideanSpace ℂ (D.filling.Classes × D.filling.BesselCoord)) ^ 2) := by
-    have h_error : 9 / D.b ^ 4 ≤ (8 * D.b ^ 2)⁻¹ := D.le_of_hasLogBound
     grw [finrank_source_eq_sourceDim, ← h_error]
     exact D.targetDim_mul_sum_hilbertSchmidtNorm_sq_le
   -- Neither the coordinates nor the nonzero factors change the dimension of a preimage.

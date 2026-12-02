@@ -830,6 +830,26 @@ lemma finiteLevelPeriodWeight_apply (ρ : GInf E (t' ⊕ᵥ s) → ℝ) (g : G E
           U.blockSumOne u₀ * g.2 ∈ stdLevel E (b ⊕ n) then (ρ g.1 : ℂ) else 0 := rfl
 
 omit [WeilData E] in
+/-- If the real weight is invariant under a block translation, its finite level cutoff is too. -/
+lemma finiteLevelPeriodWeight_sum_mul_eq (ρ : GInf E (t' ⊕ᵥ s) → ℝ)
+    (a : G E t' × G E s) (g : G E (t' ⊕ᵥ s))
+    (hρ : ρ (G.sum a * g).1 = ρ g.1) :
+    finiteLevelPeriodWeight ρ (G.sum a * g) = finiteLevelPeriodWeight ρ g := by
+  classical
+  let v : Gf E b × Gf E n := (a.1.2, a.2.2)
+  have h_snd : (G.sum a * g).2 = U.blockSumOne v * g.2 := rfl
+  have h_cutoff :
+      (∃ u : Gf E b × Gf E n, U.blockSumOne u * (G.sum a * g).2 ∈ stdLevel E (b ⊕ n)) ↔
+        ∃ u : Gf E b × Gf E n, U.blockSumOne u * g.2 ∈ stdLevel E (b ⊕ n) := by
+    rw [h_snd]
+    constructor
+    · rintro ⟨u, hu⟩
+      exact ⟨u * v, by simpa only [map_mul, mul_assoc] using hu⟩
+    · rintro ⟨u, hu⟩
+      exact ⟨u * v⁻¹, by simpa only [map_mul, map_inv, mul_assoc, inv_mul_cancel_left] using hu⟩
+  simp only [finiteLevelPeriodWeight_apply, h_cutoff, hρ]
+
+omit [WeilData E] in
 /-- The real part of the cutoff weight inherits nonnegativity from the real weight. -/
 lemma finiteLevelPeriodWeight_re_nonneg {ρ : GInf E (t' ⊕ᵥ s) → ℝ} (hρ : 0 ≤ ρ)
     (g : G E (t' ⊕ᵥ s)) : 0 ≤ (finiteLevelPeriodWeight ρ g).re := by

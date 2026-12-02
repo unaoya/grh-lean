@@ -1031,15 +1031,6 @@ lemma IsWittBump.integrable_and_invariant_periodWeight
       exact Set.mem_image_of_mem rep (subset_tsupport _ hg')
     · simp [ite_eq_right hs] at hg'
   · intro a g
-    have hfin : S (G.sum a * g).2 ↔ S g.2 := by
-      let v : Gf E b × Gf E n := (a.1.2, a.2.2)
-      have h_snd : (G.sum a * g).2 = U.blockSumOne v * g.2 := rfl
-      rw [h_snd]
-      constructor
-      · rintro ⟨u, hu⟩
-        exact ⟨u * v, by simpa only [map_mul, mul_assoc] using hu⟩
-      · rintro ⟨u, hu⟩
-        exact ⟨u * v⁻¹, by simpa only [map_mul, map_inv, mul_assoc, inv_mul_cancel_left] using hu⟩
     have hreal : ρ (G.sum a * g).1 = ρ g.1 := by
       rw [hρ, hρ]
       congr 1
@@ -1061,7 +1052,7 @@ lemma IsWittBump.integrable_and_invariant_periodWeight
       rw [h_shift]
       exact mul_gram_inv_mul_of_isUnit_det _ _ x₀
         ((Matrix.isUnit_iff_isUnit_det _).mp (a.1.1⁻¹ w).val.isUnit)
-    rw [h_cut, h_cut, hfin, hreal]
+    exact finiteLevelPeriodWeight_sum_mul_eq ρ a g hreal
 
 /-- Let `D` be an adapted Witt decomposition of the Hermitian space `X` (signs `r`) as `W₁` (signs
 `s`) plus `card b` hyperbolic planes, where `W₁` has even rank and an adapted splitting `D₁` along

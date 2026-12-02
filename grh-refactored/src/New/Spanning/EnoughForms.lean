@@ -87,21 +87,12 @@ theorem exists_le_finrank_iSup_map_goodPoincare :
   -- For `ε = (8 b²)⁻¹ < 1 / 16`, few translates of the image of all source forms span all but the
   -- share `16 ε = 2 / b²` of the target.
   let budget : ℝ := 5 / 2 * (1 + log (16 * (8 * D.b ^ 2)⁻¹)⁻¹) * D.targetDim
-  obtain ⟨candidate, h_candidate_cost, h_candidate_span⟩ : ∃ t : Finset D.chosenGL,
+  obtain ⟨t, h_count, h_span⟩ : ∃ t : Finset D.chosenGL,
       #t * finrank ℂ D.SourceForm ≤ budget ∧
       (1 - 16 * (8 * D.b ^ 2)⁻¹ : ℝ) * D.targetDim ≤
         finrank ℂ ↥(⨆ s ∈ t, (D.goodPoincare s).range) :=
     D.isSpread_goodPoincare.exists_few_le_finrank_iSup_range D.targetDim_pos (HasLogBound.pos D)
       D.lt_of_hasLogBound
-  classical
-  let : Fintype D.chosenGL := Fintype.ofFinite _
-  obtain ⟨order, -, h_order⟩ := Finset.exists_list_nodup_eq (univ : Finset D.chosenGL).powerset
-  have h_cover : candidate ∈ order := List.mem_toFinset.1
-    (h_order.symm ▸ Finset.mem_powerset.2 (Finset.subset_univ candidate))
-  let t := D.bestGoodTranslateSubset budget order
-  obtain ⟨h_count, h_rank⟩ := D.bestGoodTranslateSubset_spec order h_cover h_candidate_cost
-  have h_span : (1 - 16 * (8 * D.b ^ 2)⁻¹ : ℝ) * D.targetDim ≤
-      finrank ℂ ↥(⨆ s ∈ t, (D.goodPoincare s).range) := h_candidate_span.trans (by exact_mod_cast h_rank)
   have h_few : #t * finrank ℂ D.SourceForm ≤ 5 * D.targetDim * log (1 + 2 * D.b ^ 2) := by
     refine h_count.trans ?_
     dsimp only [budget]

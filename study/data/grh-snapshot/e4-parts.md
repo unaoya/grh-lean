@@ -2,7 +2,7 @@
 
 根 `sharpnessVacuumScale_spec`（JetEstimates.Sharpness.BoundAttained:441、80 行）。Sharpness.
 
-閉包：New の宣言 766（行数 8093）、Lib の宣言 3233。
+閉包：New の宣言 766（行数 8092）、Lib の宣言 3233。
 
 ### 根が直接使う部品
 
@@ -10,7 +10,7 @@
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `norm_map_mul_intVacuum_le` | JetEstimates.Sharpness.BoundAttained:387 | 45 | 275 | 2047 | 2681 | 12 | 305 | `Lib.Weil.MixedModel`（170）、`Lib.Adelic.HermitianIsometries`（28）、`Lib.Weil.Construction`（25）、`Lib.Adelic.Unitary`（19） | Let `D` be admissible data for the parameters `P`, with CM field `E = D.E`, whose `f = D.f` infinite places form `D.Φ`. |
 | `exists_le_norm_coeff_indicatorDatum` | JetEstimates.Sharpness.BoundAttained:330 | 56 | 210 | 2050 | 2627 | 24 | 100 | `Lib.Weil.DualPair`（42）、`Lib.Weil.Construction`（40）、`Lib.Weil.MixedModel`（8）、`Lib.General.Analysis`（5） | Reduction to the curve. |
-| `leastValLE_twelve` | JetEstimates.Sharpness.Cases:671 | 18 | 572 | 5694 | 2018 | 356 | 276 | `Lib.CM.FormalGroup`（107）、`Lib.CM.Integrality`（97）、`Lib.General.Algebra`（54）、`Lib.General.NumberTheory`（10） | Let `w` be a tight frame of length `M = D.M` with multiplicities `c` such that the form of `w i₀` has unit coefficients, and let `l` be a degree between the weights `κ(τ) = D.weight τ` and `κ(τ) + x ^ 42`. |
+| `leastValLE_twelve` | JetEstimates.Sharpness.Cases:671 | 18 | 572 | 5693 | 2018 | 356 | 276 | `Lib.CM.FormalGroup`（107）、`Lib.CM.Integrality`（97）、`Lib.General.Algebra`（54）、`Lib.General.NumberTheory`（10） | Let `w` be a tight frame of length `M = D.M` with multiplicities `c` such that the form of `w i₀` has unit coefficients, and let `l` be a degree between the weights `κ(τ) = D.weight τ` and `κ(τ) + x ^ 42`. |
 | `levelFrame_spec` | ThetaFunction.Vacuum.ShortVectors:894 | 29 | 270 | 2148 | 1723 | 84 | 1 | `Lib.General.LinearAlgebra`（1） | Let `D` be data for the parameters `P` (a `Data P`), with field `E = D.E = P.E s` for the exponent `s = D.towerExp`, weight `b = D.b`, and `f = D.f` the number of infinite places of `E`. |
 | `weight_add_x_pow_le_two_mul_b` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:77 | 4 | 102 | 519 | 297 | 0 | 0 |  | The weight `κ = D.weight σ` satisfies `κ + x⁴² ≤ 2 b`, for the scales `x ≤ b`. |
 | `lossProduct_ne_zero` | NumberTheory.Size.NearPairs:214 | 1 | 53 | 320 | 292 | 0 | 0 |  |  |
@@ -26,7 +26,7 @@
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `leastValLE_twelve_localPrimeSumTotal_of_le` | JetEstimates.Sharpness.Cases:610 | 60 | 556 | 5450 | 2016 | 58 | 2 | `Lib.CM.FormalGroup`（2） | Let `D` be admissible data for the parameters `P`, with the CM field `E = D.E` and its places `τ ∈ D.Φ`, and `p ≤ k = D.k` a prime that does not split in `ℚ(√-d)`, `d = P.d`, with `ℂ` read in `ℂ_p` by the homomorphism `ιₚ` of `PadicPlace p` |
+| `leastValLE_twelve_localPrimeSumTotal_of_le` | JetEstimates.Sharpness.Cases:610 | 60 | 556 | 5449 | 2016 | 58 | 2 | `Lib.CM.FormalGroup`（2） | Let `D` be admissible data for the parameters `P`, with the CM field `E = D.E` and its places `τ ∈ D.Φ`, and `p ≤ k = D.k` a prime that does not split in `ℚ(√-d)`, `d = P.d`, with `ℂ` read in `ℂ_p` by the homomorphism `ιₚ` of `PadicPlace p` |
 | `leastValLE_twelve_of_lt` | JetEstimates.Sharpness.Cases:536 | 39 | 479 | 4649 | 1996 | 13 | 1 | `Lib.CM.FormalGroup`（1） | Let `D` be admissible data for the parameters `P` and `p` a prime above `k = D.k = r + 1 - m` that is inert in `ℚ(√-d)`, `d = P.d`. |
 | `leastValLE_twelve_of_split` | JetEstimates.Sharpness.Cases:518 | 17 | 167 | 1513 | 1907 | 1 | 1 | `Lib.CM.FormalGroup`（1） | Let `D` be admissible data for the parameters `P`, `p` a prime that splits in `ℚ(√-d)` (`d = P.d`), `w` vectors of `D.E` with multiplicities `c`, and suppose that the linear form of `w i₀` has unit coefficients in `ℂ_p` at all places `τ ∈ D |
 | `nat_le_of_hasLogBound` | Setting.Magnitudes:429 | 7 | 54 | 349 | 292 | 0 | 0 |  | If natural numbers `A`, `B` satisfy `A ≤ exp l`, `exp l' ≤ B` and `l < l'`, then `A ≤ B`. |

@@ -214,18 +214,6 @@ def gridSpace : ∀ (o : ℕ) (z : Bool) (i j : ℕ), Space D.E (D.GridIndex z i
 def gridKernel (z : Bool) (i j : ℕ) : Bool → GInf D.E (D.gridSigns z 0 i j) → ℂ :=
   kernelPair (D.gridParam z 0 i j) (D.gridSigns z 0 i j)
 
-/-- The representation on the first column of grid `Y) is the representation on `Y_j`. -/
-lemma gridFormRep_false_zero (D : Data P) (j : ℕ) :
-    (D.gridSpace 0 false 0 j).formRep (D.gridKernel false 0 j false) =
-      (D.spaceY j).formRep (typeKernel (D.paramY j) (D.signsY j)) := rfl
-
-/-- At `Y₀`, the chosen level for the grid is the principal form space. -/
-lemma principalForm_spaceY_zero (D : Data P) :
-    D.PrincipalForm (D.spaceY 0) =
-      levelSpace ((D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 false)) D.chosenLevel :=
-  (D.principalForm_eq_levelSpace (D.spaceY 0)).trans
-    (congrArg (fun π ↦ levelSpace π D.chosenLevel) (D.gridFormRep_false_zero 0).symm)
-
 /-- The forms of the kernel `gridKernel` at `true` at a node, that is of the parameter `-gridParam`:
 conjugate forms in grid `Y`, and forms in grid `Ỹ`, whose `gridParam` carries the opposite sign. -/
 abbrev GridForm (z : Bool) (a b : ℕ) : Type := (D.gridSpace 0 z a b).Form (D.gridKernel z a b true)

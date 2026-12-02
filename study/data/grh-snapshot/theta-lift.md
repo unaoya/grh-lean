@@ -41,7 +41,7 @@
 | `tensorChainEvaluation` | ThetaLift.LiftChains:149 | Fix `φ` and `g`. |
 | `twoKernelAction` | ThetaLift.LiftChains:142 | For a_j in `Gf E (n j)`, the operator ω(a_{2i}, a_{2i+1}) ⊗ ω(a_{2i+1}, a_{2i+2}) on the space S_{2i} ⊗ S_{2i+1}. |
 
-### 2. 中心に依存する New の宣言（推移的）：261（New 全体 11453 の 2%）
+### 2. 中心に依存する New の宣言（推移的）：261（New 全体 11433 の 2%）
 
 | フォルダ（New） | 中心に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
@@ -56,7 +56,7 @@
 | `UpperBound.Seesaw` | 11 | 88 | 12% |
 | `UpperBound.Size` | 10 | 14 | 71% |
 | `ThetaLift.PairLifts` | 10 | 16 | 62% |
-| `GoodTwists.Statement` | 9 | 15 | 60% |
+| `GoodTwists.Statement` | 9 | 16 | 56% |
 | `GoodTwists.Selmer` | 7 | 539 | 1% |
 | `JetEstimates.Kernels` | 6 | 28 | 21% |
 | `JetEstimates.AlgebraicPartIntegrality` | 6 | 6 | 100% |
@@ -64,7 +64,7 @@
 | `Main` | 5 | 5 | 100% |
 | `ThetaLift.ChainDatumExpansion` | 5 | 25 | 20% |
 | `UpperBound.ProjectedPoincare` | 5 | 5 | 100% |
-| `GoodTwists.FitTwistsExist` | 4 | 20 | 20% |
+| `GoodTwists.FitTwistsExist` | 4 | 22 | 18% |
 | `ThetaLift.RamifiedLiftVanishing` | 4 | 5 | 80% |
 | `LowerBound.Twist` | 4 | 13 | 31% |
 | `OneSidedBound` | 4 | 9 | 44% |
@@ -73,7 +73,7 @@
 | `JetEstimates.Divisibility` | 2 | 91 | 2% |
 | `UpperBound.ProjectedPoincareNorm` | 2 | 6 | 33% |
 | `MainInequality` | 1 | 1 | 100% |
-| `LowerBound.ComparisonHeights` | 1 | 39 | 3% |
+| `LowerBound.ComparisonHeights` | 1 | 40 | 2% |
 | `LowerBound.TwistRatios` | 1 | 1 | 100% |
 
 ### 3. New の中の具体的な持ち上げ

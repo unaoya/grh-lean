@@ -1,6 +1,7 @@
 module
 
 public import New.NumberTheory.Fields.FrobeniusCycles
+public import New.NumberTheory.Polynomials.LinearSubstitutionDegree
 public import New.Lattice.ParahoricCosets
 public import Lib.GLn.SchurModule.Basic
 public import Lib.General.Groups.BesselGroups
@@ -49,7 +50,7 @@ the variables: for both parities, the translate of a polynomial `h` in the lette
 
 ## Relation to the literature
 
-See `New.UpperBound.ElementaryDivisors.DefectCount` for related work.
+See `New.ElementaryDivisors.DefectCount` for related work.
 -/
 
 @[expose] public section
@@ -78,36 +79,6 @@ variable {k N : ℕ} {W R R' : Type} [CommRing W] [IsLocalRing W] [CommRing R] [
   (g : GL (Fin k) W) (s : ZMod N) (x : Fin k × ZMod N)
 
 /-! ### The twisted action -/
-
-/-- The prime power `P = p ^ frobExp` of the Frobenius cycle. -/
-abbrev P : ℕ := T.p ^ T.frobExp
-
-/-- The number `q = P ^ N` of elements of the residue field of `W`. -/
-abbrev q : ℕ := T.P ^ N
-
-/-- For a Frobenius cycle over `R` and a ring map `φ : R →+* R'`, the Frobenius cycle over `R'`
-obtained by composing each ring map `embedding s` with `φ` and applying `φ` to `sqrtPrime`. -/
-def map : FrobeniusCycle N W R' :=
-  { T with
-    embedding := φ.comp ∘ T.embedding
-    sqrtPrime := φ T.sqrtPrime
-    sqrtPrime_sq := by simp [← map_pow, sqrtPrime_sq]
-    frobenius_congr s x := by simpa using map_dvd φ (T.frobenius_congr s x) }
-
-omit [NeZero N] in
-/-- The mapped embedding sends `x` to `φ (T.embedding s x)`. -/
-@[simp]
-lemma map_embedding (x : W) : (T.map φ).embedding s x = φ (T.embedding s x) := rfl
-
-omit [NeZero N] in
-/-- Mapping the coefficient ring preserves the parity `T.isEven s`. -/
-@[simp]
-lemma map_isEven : (T.map φ).isEven s = T.isEven s := rfl
-
-omit [NeZero N] in
-/-- The square root in the mapped cycle is `φ T.sqrtPrime`. -/
-@[simp]
-lemma map_sqrtPrime : (T.map φ).sqrtPrime = φ T.sqrtPrime := rfl
 
 /-- The homomorphism sending g in GL_k(W) to the matrix g_s over R: ι_s(g) if the letter s is
 even, ι_s of the inverse transpose if s is odd. -/
@@ -438,7 +409,40 @@ lemma abs_weight_defectWeight_le (T : FrobeniusCycle N W R) {i : ZMod N} {a a' :
         rw [← mul_sum, Finset.sum_div, mul_comm]
     _ ≤ 2 * d := mul_le_mul_of_nonneg_right ((div_le_iff₀ q_sub_one_pos).2 (T.sum_P_pow_le i)) hd
 
+/-- The translate of a polynomial `f` by `g` in `GL_k(W)` has total degree at most that of `f`. -/
+lemma totalDegree_polyAction_le (T : FrobeniusCycle N W R) (g : GL (Fin k) W)
+    (f : MvPolynomial (Fin k × ZMod N) R) : (T.polyAction g f).totalDegree ≤ f.totalDegree := by
+  refine totalDegree_apply_le_of_isHomogeneous_X (T.polyAction g) (fun x ↦ ?_) f
+  rw [polyAction_X]
+  exact .sum _ _ 1 fun b _ ↦ isHomogeneous_C_mul_X _ (b, x.2)
+
 end FrobeniusCycle
+
+open Finsupp Nat in
+/-- By symmetry in the variables, the entry at any variable `x = (b, s)` has the mean `n / k` over
+all exponents (`New.Exponents`: `N`-tuples of exponents of monomials of degree `n` in `k` variables,
+read at `x` by `New.exponentOf`). -/
+lemma mul_sum_exponentOf {N k : ℕ} [NeZero N] (n : ℕ) (x : Fin k × ZMod N) :
+    k * ∑ β : Exponents N k n, (exponentOf β x : ℝ) =
+      Fintype.card (Monomials (Fin k) n) ^ N * n := by
+  -- Swapping two rows permutes the monomials.
+  have h_symm (a b : Fin k) (s : ZMod N) : ∑ β : Exponents N k n, (exponentOf β (a, s) : ℝ) =
+      ∑ β : Exponents N k n, (exponentOf β (b, s) : ℝ) := by
+    let swapRows : Equiv.Perm (Monomials (Fin k) n) :=
+      Equiv.Perm.subtypePerm (equivCongrLeft (Equiv.swap a b)).symm fun α ↦ by
+        simp only [mem_finsuppAntidiag']
+        simp
+    have h_swap (β : Exponents N k n) : exponentOf (swapRows ∘ β) (a, s) = exponentOf β (b, s) := by
+      simp [swapRows, exponentOf]
+    rw [← swapRows.bijective.comp_left.sum_comp]
+    simp only [h_swap]
+  calc k * ∑ β : Exponents N k n, (exponentOf β x : ℝ)
+      = ∑ b : Fin k, ∑ β : Exponents N k n, (exponentOf β (b, x.2) : ℝ) := by
+        simp [h_symm _ x.1]
+    _ = ∑ β : Exponents N k n, (n : ℝ) := by
+        simp [Finset.sum_comm (γ := Fin k), exponentOf, ← cast_sum, ← degree_eq_sum,
+          Monomials.degree_eq]
+    _ = Fintype.card (Monomials (Fin k) n) ^ N * n := by simp
 
 end New
 

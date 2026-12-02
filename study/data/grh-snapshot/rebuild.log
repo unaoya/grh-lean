@@ -5,11 +5,11 @@
 
 ## 全体
 
-- モジュール：1049
-- 宣言（自動で作られたものを含む）：68787
-- 宣言（親に寄せた後）：28675（定理 21421、定義 6760、帰納型・構造体 494、opaque 0、axiom 0）
-- うち instance 1049、private 1079、docstring あり 25494
-- New.grh の閉包に入る宣言（親に寄せた後）：27768（96.8%）。届かない：907
+- モジュール：1069
+- 宣言（自動で作られたものを含む）：68718
+- 宣言（親に寄せた後）：28655（定理 21419、定義 6743、帰納型・構造体 493、opaque 0、axiom 0）
+- うち instance 1049、private 1082、docstring あり 25477
+- New.grh の閉包に入る宣言（親に寄せた後）：27754（96.9%）。届かない：901
 - 根からの最短距離の最大：34
 - 標準の三つ以外の公理を直接使う宣言、axiom の宣言：0
 
@@ -17,7 +17,7 @@
 
 | フォルダ | モジュール | 宣言 | 定理 | 定義 | 構造体ほか | instance | docstring あり | 閉包に入る | 割合 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `New.PoincareMap` | 95 | 3219 | 2477 | 697 | 45 | 39 | 2952 | 3168 | 98% |
+| `New.PoincareMap` | 95 | 3221 | 2478 | 698 | 45 | 39 | 2954 | 3169 | 98% |
 | `Lib.Adelic` | 85 | 2246 | 1708 | 510 | 28 | 174 | 1867 | 2152 | 96% |
 == cite_counts
 # 引用数と、主定理から下る構造：`study/data/grh-snapshot/decls`
@@ -30,12 +30,12 @@
 
 | 宣言 | モジュール | 直接使う | うち主張で | うち証明で | 別のファイルから | 推移的に依存 | うち New |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `New.Data.le_constantBound` | New.Setting.Magnitudes | 226 | 0 | 226 | 213 | 1524 | 1524 |
-| `New.Data.scale_inequalities` | New.Setting.Magnitudes | 225 | 0 | 225 | 212 | 1523 | 1523 |
-| `New.Data.le_of_hasLogBound` | New.Setting.Magnitudes | 137 | 0 | 137 | 136 | 1430 | 1430 |
-| `New.Data.m_eq_two_mul_varrho_add_two` | New.Setting.LiftIndices | 108 | 1 | 107 | 108 | 1146 | 1146 |
+| `New.Data.le_constantBound` | New.Setting.Magnitudes | 225 | 0 | 225 | 212 | 1525 | 1525 |
+| `New.Data.scale_inequalities` | New.Setting.Magnitudes | 224 | 0 | 224 | 211 | 1524 | 1524 |
+| `New.Data.le_of_hasLogBound` | New.Setting.Magnitudes | 136 | 0 | 136 | 135 | 1431 | 1431 |
+| `New.Data.m_eq_two_mul_varrho_add_two` | New.Setting.LiftIndices | 107 | 1 | 106 | 107 | 1141 | 1141 |
 | `New.Data.nat_le_of_hasLogBound` | New.Setting.Magnitudes | 98 | 3 | 95 | 93 | 1444 | 1444 |
-| `New.Data.r_add_one` | New.Setting.Magnitudes | 87 | 0 | 87 | 84 | 1299 | 1299 |
+| `New.Data.r_add_one` | New.Setting.Magnitudes | 86 | 0 | 86 | 83 | 1299 | 1299 |
 == deps_levels
 # 依存の三つの水準の突き合わせ：`study/data/grh-snapshot/decls`
 
@@ -43,27 +43,27 @@
 
 ## 1. 宣言の依存は、import の推移閉包に入っているか
 
-- 宣言の辺から作ったモジュールの組：19602。import の推移閉包の組：162199（宣言で実際に使われる組の割合 12.1%）
+- 宣言の辺から作ったモジュールの組：19664。import の推移閉包の組：162690（宣言で実際に使われる組の割合 12.1%）
 - 閉包の外の組：1（0 でなければ材料の誤り）
 
 ## 2. 直接の import の分類（ファイルの水準）
 
-直接の import（本体どうし）：4617
+直接の import（本体どうし）：4660
 
 | 分類 | 本数 | 割合 |
 |---|---:|---:|
-| 直接使う | 2830 | 61.3% |
-| 経由で要る | 74 | 1.6% |
-| 要らない候補 | 1713 | 37.1% |
+| 直接使う | 2855 | 61.3% |
+| 経由で要る | 76 | 1.6% |
+| 要らない候補 | 1729 | 37.1% |
 
 「要らない候補」は、宣言の依存からは要らないが、記法・属性・`simp` の集合・インスタンスのためかもしれない。`lake shake` で確かめる前の候補。
 
-要らない候補の多いフォルダ（import する側）：`New.ThetaLift` 353、`New.LowerBound` 345、`New.AutomorphicForm` 223、`New.PoincareMap` 186、`New.NumberTheory` 93、`New.GoodTwists` 91、`New.Exchange` 59、`New.Lattice` 58、`New.Spanning` 48、`New.YoungDiagram` 47
+要らない候補の多いフォルダ（import する側）：`New.ThetaLift` 353、`New.LowerBound` 347、`New.AutomorphicForm` 223、`New.PoincareMap` 186、`New.NumberTheory` 96、`New.GoodTwists` 91、`New.Lattice` 63、`New.Exchange` 59、`New.Spanning` 48、`New.YoungDiagram` 47
 
 ## 3. ディレクトリの水準
 
-- フォルダ（2 段目）：39。import から作ったフォルダの辺：300。宣言から作った辺：299
-- import にだけある辺（その import を通って宣言を直接は使わない）：54。宣言にだけある辺（直接の import は無く、推移的に届いて使う）：53
+- フォルダ（2 段目）：39。import から作ったフォルダの辺：301。宣言から作った辺：299
+- import にだけある辺（その import を通って宣言を直接は使わない）：55。宣言にだけある辺（直接の import は無く、推移的に届いて使う）：53
 - 輪（2 つ以上のフォルダの強連結成分）：import の水準 1、宣言の水準 1
     - import：12 フォルダ：`Lib.Adelic`、`Lib.ClassField`、`Lib.Cohomology`、`Lib.DiscreteSeries`、`Lib.GLn`、`Lib.GaloisRep`、`Lib.LocalGL`、`Lib.PadicComparison`、`Lib.PadicHodge`、`Lib.Shimura`、`Lib.SiegelWeil`、`Lib.Weil`
     - 宣言：12 フォルダ：`Lib.Adelic`、`Lib.ClassField`、`Lib.Cohomology`、`Lib.DiscreteSeries`、`Lib.GLn`、`Lib.GaloisRep`、`Lib.LocalGL`、`Lib.PadicComparison`、`Lib.PadicHodge`、`Lib.Shimura`、`Lib.SiegelWeil`、`Lib.Weil`
@@ -134,9 +134,9 @@ wrote /Users/sugakubunka/LEAN_Projects/grh-lean/study/data/grh-snapshot/backrefs
 
 ## 1. 規模
 
-- `New.star_inequality` から New の中だけをたどって届く New の宣言：10986
-- New の葉（New の宣言を一つも使わず、Lib と Mathlib だけを使う）：1270
-- Lib を直接使う New の宣言：8822（80%）。Lib との境は下の端ではなく、全体に広がっている
+- `New.star_inequality` から New の中だけをたどって届く New の宣言：10972
+- New の葉（New の宣言を一つも使わず、Lib と Mathlib だけを使う）：1272
+- Lib を直接使う New の宣言：8820（80%）。Lib との境は下の端ではなく、全体に広がっている
 - New の中での高さ（New の葉まで下る最長の段数）：`New.star_inequality` が 67
 
 ## 2. 枝
@@ -147,15 +147,15 @@ wrote /Users/sugakubunka/LEAN_Projects/grh-lean/study/data/grh-snapshot/backrefs
 
 | 枝の頂点 | 役割 | 頂点 | 中の辺 | New へ（辺／相手） | Lib へ（辺／相手） | 深さ | 主な概念 | 主な Lib のフォルダ（辺） |
 |---|---|---:|---:|---:|---:|---:|---|---|
-| `New.Data.integral_forms_long_of_signedIndexAtLe` |  | 4389 | 25368 | 25097／600 | 68170／3359 | 66 |  | Adelic 17123、General 15481、PadicHodge 11269、ClassField 10227 |
-| `New.Data.localSourceModule_spec` |  | 967 | 4685 | 4651／386 | 4231／490 | 53 |  | General 1622、Adelic 1414、Weil 514、GLn 445 |
+| `New.Data.integral_forms_long_of_signedIndexAtLe` |  | 4395 | 25393 | 25114／602 | 68205／3359 | 66 |  | Adelic 17140、General 15494、PadicHodge 11269、ClassField 10227 |
+| `New.Data.localSourceModule_spec` |  | 947 | 4574 | 4654／386 | 4213／486 | 53 |  | General 1611、Adelic 1414、Weil 514、GLn 438 |
 | `New.Data.seesaw_identity` | シーソー恒等式 | 483 | 1947 | 3476／209 | 7745／732 | 55 |  | Adelic 2911、Weil 2787、General 1922、ClassField 60 |
-| `New.Data.exists_le_finrank_iSup_map_goodPoincare` |  | 446 | 1176 | 3317／466 | 7176／477 | 54 |  | General 4235、Adelic 2062、DiscreteSeries 429、SiegelWeil 389 |
+| `New.Data.exists_le_finrank_iSup_map_goodPoincare` |  | 445 | 1174 | 3290／467 | 7174／477 | 54 |  | General 4240、Adelic 2057、DiscreteSeries 429、SiegelWeil 389 |
 | `New.Filling.enorm_amplitudeSum_mul_le` |  | 368 | 1142 | 1533／238 | 5065／310 | 40 |  | General 3877、DiscreteSeries 1020、Adelic 168 |
 | `New.Filling.sum_termSize_mul_le` |  | 197 | 424 | 1320／192 | 2557／195 | 40 |  | General 1968、Adelic 551、DiscreteSeries 36、SiegelWeil 2 |
 | `New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective` |  | 195 | 410 | 166／36 | 629／111 | 19 |  | General 433、DiscreteSeries 187、Adelic 9 |
 | `New.Data.besselSystem` |  | 168 | 583 | 655／205 | 2813／313 | 38 |  | General 1886、DiscreteSeries 846、Adelic 43、Weil 31 |
-| `New.Data.hasAmplitudeBlocks_scaledPoincare` |  | 82 | 177 | 1326／222 | 2601／278 | 50 |  | General 1264、Adelic 868、Weil 273、DiscreteSeries 164 |
+| `New.Data.hasAmplitudeBlocks_scaledPoincare` |  | 82 | 177 | 1327／223 | 2601／278 | 50 |  | General 1264、Adelic 868、Weil 273、DiscreteSeries 164 |
 | `New.Filling.nonempty_linkSplitting` |  | 74 | 132 | 718／171 | 1070／107 | 32 |  | General 852、Adelic 207、DiscreteSeries 11 |
 | `New.Parameters.hasNormalForm_atRoot` |  | 55 | 90 | 179／61 | 500／106 | 24 |  | General 306、CM 188、Adelic 6 |
 | `New.Data.instIsAdmissibleEFilling` |  | 53 | 101 | 1247／202 | 473／107 | 47 |  | General 276、Adelic 148、DiscreteSeries 19、GLn 15 |
@@ -163,7 +163,7 @@ wrote /Users/sugakubunka/LEAN_Projects/grh-lean/study/data/grh-snapshot/backrefs
 | `New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` |  | 52 | 80 | 1283／262 | 456／129 | 60 |  | Adelic 241、General 103、GLn 74、Weil 37 |
 | `New.Filling.sqrt_secondMoment_compl_besselS_le` |  | 48 | 56 | 546／162 | 696／87 | 43 |  | General 611、Adelic 57、DiscreteSeries 28 |
 | `New.Floors.Gauge.lintegral_le_of_shells` |  | 47 | 86 | 408／112 | 876／111 | 23 |  | General 725、DiscreteSeries 150、Base 1 |
-| `New.Data.isNearIsometry_e₀_comp_scaledPoincare` |  | 43 | 61 | 658／209 | 687／148 | 51 |  | General 424、Adelic 188、LocalGL 25、DiscreteSeries 20 |
+| `New.Data.isNearIsometry_e₀_comp_scaledPoincare` |  | 43 | 61 | 660／210 | 687／148 | 51 |  | General 424、Adelic 188、LocalGL 25、DiscreteSeries 20 |
 == branch_layout
 | New.Data.IsChainDatum.expandedChainDatum_spec | 16 | 2 | 1 | ThetaLift 16 |
 | New.Floors.Gauge.lintegral_mul_invDepthWeight_le | 15 | 2 | 1 | PoincareMap 15 |
@@ -188,9 +188,9 @@ wrote /Users/sugakubunka/LEAN_Projects/grh-lean/study/data/grh-snapshot/backrefs
 
 | 種類 | New → New | New → Lib | Lib → Lib |
 |---|---:|---:|---:|
-| 主張 | 62187 | 85360 | 123317 |
-| 証明 | 51831 | 54198 | 102910 |
-| 定義の中の証明 | 1200 | 1451 | 2956 |
+| 主張 | 62133 | 85269 | 123317 |
+| 証明 | 51725 | 54185 | 102910 |
+| 定義の中の証明 | 1191 | 1451 | 2956 |
 | 存在を構成に | 29 | 19 | 70 |
 
 ## 2. 存在定理を選んで作る定義
@@ -199,7 +199,7 @@ wrote /Users/sugakubunka/LEAN_Projects/grh-lean/study/data/grh-snapshot/backrefs
 
 | 定義 | モジュール | 選ばれる定理 | 定理のモジュール | 主張で使う宣言 | 定理は枝の頂点か |
 |---|---|---|---|---:|---|
-| `New.Data.spaceY` | New.AutomorphicForm.Spaces.GradedLiftSpaces | `New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` | New.AutomorphicForm.Spaces.GradedLiftSpaces | 180 |  |
+| `New.Data.spaceY` | New.AutomorphicForm.Spaces.GradedLiftSpaces | `New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` | New.AutomorphicForm.Spaces.GradedLiftSpaces | 178 |  |
 | `New.Parameters.cmCurve` | New.Setting.CMConstants.CMCurve | `New.Parameters.instPrimeSevenModEight` | New.Setting.FieldsAndPlaces | 24 |  |
 | `New.Parameters.cmCurve` | New.Setting.CMConstants.CMCurve | `New.QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.Integrality.GoodReduction | 24 |  |
 | `New.Parameters.vacuumScale` | New.ThetaFunction.Vacuum.IntegralVacuum | `New.Parameters.vacuumBoundConst_spec` | New.ThetaFunction.Vacuum.IntegralVacuum | 16 |  |
@@ -283,13 +283,13 @@ New の宣言だけを、その見方の辺でたどる。
 
 New の宣言だけの部分グラフで、`star_inequality` を根に支配木を作り、直下の枝（New の宣言 10 以上）を出す。
 
-**全部**：New の宣言 10986。枝：New.Data.integral_forms_long_of_signedIndexAtLe 4389、New.Data.localSourceModule_spec 967、シーソー恒等式 483、New.Data.exists_le_finrank_iSup_map_goodPoincare 446、New.Filling.enorm_amplitudeSum_mul_le 368、New.Filling.sum_termSize_mul_le 197、New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective 195、New.Data.besselSystem 168、New.Data.hasAmplitudeBlocks_scaledPoincare 82、New.Filling.nonempty_linkSplitting 74、New.Parameters.hasNormalForm_atRoot 55、New.Data.instIsAdmissibleEFilling 53、New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top 52、New.DiscreteSeries.IsSteep.stationaryMatrices_spec 52、New.Filling.sqrt_secondMoment_compl_besselS_le 48、New.Floors.Gauge.lintegral_le_of_shells 47、New.Data.isNearIsometry_e₀_comp_scaledPoincare 43、`New.Filling.lintegral_classCutoff_eq_unipotentCovolume` 38、`New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` 36、`New.Data.besselAveragePoint_spec` 32、`New.Filling.pairDiscriminant_sq_le` 30、`New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` 27、`New.Filling.exists_lifts_linkDiscSq_le` 26、`New.normalizedBesselAverage_spec` 23、`New.Filling.exists_isFillingData` 22、`New.Filling.card_reducedImage_besselU` 22、`New.Parameters.pairedOrbitLength_spec` 20、`New.Parameters.norm_jet_jetSeries_le_one` 18、`New.Parameters.norm_jet_le_of_isVacuumCombination` 18、New.Data.signedIndexAtLe_projectedPoincare 17、`New.Filling.isBoxPartitionOfUnity_reducedIndicator` 17、`New.Data.IsChainDatum.expandedChainDatum_spec` 16、`New.Floors.Gauge.lintegral_mul_invDepthWeight_le` 15、`New.Data.mainAmount_nonneg` 14、`New.Filling.isLatticeOfRank_and_pairDiscriminant_le` 14、`New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts` 13、`New.Parameters.exists_isJetConjugation` 12、`New.Filling.HasCellRank.finrank_linkedX₀_add_sub` 12、`New.CMLattice.negLogThetaFrobeniusQuotient_spec` 11、`New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts` 11、`New.Data.trace_heckeOnGood_eq` 10、`New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads` 10、`New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` 10。枝の外（共有と小さい枝）：2772
+**全部**：New の宣言 10972。枝：New.Data.integral_forms_long_of_signedIndexAtLe 4395、New.Data.localSourceModule_spec 947、シーソー恒等式 483、New.Data.exists_le_finrank_iSup_map_goodPoincare 445、New.Filling.enorm_amplitudeSum_mul_le 368、New.Filling.sum_termSize_mul_le 197、New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective 195、New.Data.besselSystem 168、New.Data.hasAmplitudeBlocks_scaledPoincare 82、New.Filling.nonempty_linkSplitting 74、New.Parameters.hasNormalForm_atRoot 55、New.Data.instIsAdmissibleEFilling 53、New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top 52、New.DiscreteSeries.IsSteep.stationaryMatrices_spec 52、New.Filling.sqrt_secondMoment_compl_besselS_le 48、New.Floors.Gauge.lintegral_le_of_shells 47、New.Data.isNearIsometry_e₀_comp_scaledPoincare 43、`New.Filling.lintegral_classCutoff_eq_unipotentCovolume` 38、`New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` 36、`New.Data.besselAveragePoint_spec` 32、`New.Filling.pairDiscriminant_sq_le` 30、`New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` 27、`New.Filling.exists_lifts_linkDiscSq_le` 26、`New.normalizedBesselAverage_spec` 23、`New.Filling.exists_isFillingData` 22、`New.Filling.card_reducedImage_besselU` 22、`New.Parameters.pairedOrbitLength_spec` 20、`New.Parameters.norm_jet_jetSeries_le_one` 18、`New.Parameters.norm_jet_le_of_isVacuumCombination` 18、New.Data.signedIndexAtLe_projectedPoincare 17、`New.Filling.isBoxPartitionOfUnity_reducedIndicator` 17、`New.Data.IsChainDatum.expandedChainDatum_spec` 16、`New.Floors.Gauge.lintegral_mul_invDepthWeight_le` 15、`New.Data.mainAmount_nonneg` 14、`New.Filling.isLatticeOfRank_and_pairDiscriminant_le` 14、`New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts` 13、`New.Parameters.exists_isJetConjugation` 12、`New.Filling.HasCellRank.finrank_linkedX₀_add_sub` 12、`New.CMLattice.negLogThetaFrobeniusQuotient_spec` 11、`New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts` 11、`New.Data.trace_heckeOnGood_eq` 10、`New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads` 10、`New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` 10。枝の外（共有と小さい枝）：2773
 
-**存在を除く**：New の宣言 10986。枝：New.Data.integral_forms_long_of_signedIndexAtLe 4389、New.Data.localSourceModule_spec 967、`New.Data.exists_lowerChain_poincare_eq` 484、New.Data.exists_le_finrank_iSup_map_goodPoincare 446、New.Filling.enorm_amplitudeSum_mul_le 368、New.Filling.sum_termSize_mul_le 197、New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective 195、New.Data.besselSystem 168、New.Data.hasAmplitudeBlocks_scaledPoincare 85、New.Filling.nonempty_linkSplitting 74、New.Parameters.hasNormalForm_atRoot 55、New.Data.instIsAdmissibleEFilling 53、New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top 52、New.DiscreteSeries.IsSteep.stationaryMatrices_spec 52、New.Filling.sqrt_secondMoment_compl_besselS_le 48、New.Floors.Gauge.lintegral_le_of_shells 47、New.Data.isNearIsometry_e₀_comp_scaledPoincare 43、`New.Filling.lintegral_classCutoff_eq_unipotentCovolume` 38、`New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` 36、`New.Data.besselAveragePoint_spec` 32、`New.Filling.pairDiscriminant_sq_le` 30、`New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` 27、`New.Filling.exists_lifts_linkDiscSq_le` 26、`New.normalizedBesselAverage_spec` 23、`New.Filling.exists_isFillingData` 22、`New.Filling.card_reducedImage_besselU` 22、`New.Parameters.pairedOrbitLength_spec` 20、`New.Parameters.norm_jet_jetSeries_le_one` 18、`New.Parameters.norm_jet_le_of_isVacuumCombination` 18、New.Data.signedIndexAtLe_projectedPoincare 17、`New.Filling.isBoxPartitionOfUnity_reducedIndicator` 17、`New.Data.IsChainDatum.expandedChainDatum_spec` 16、`New.Floors.Gauge.lintegral_mul_invDepthWeight_le` 15、`New.Data.mainAmount_nonneg` 14、`New.Filling.isLatticeOfRank_and_pairDiscriminant_le` 14、`New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts` 13、`New.Parameters.exists_isJetConjugation` 12、`New.Filling.HasCellRank.finrank_linkedX₀_add_sub` 12、`New.CMLattice.negLogThetaFrobeniusQuotient_spec` 11、`New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts` 11、`New.Data.trace_heckeOnGood_eq` 10、`New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads` 10、`New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` 10。枝の外（共有と小さい枝）：2768
+**存在を除く**：New の宣言 10972。枝：New.Data.integral_forms_long_of_signedIndexAtLe 4395、New.Data.localSourceModule_spec 947、`New.Data.exists_lowerChain_poincare_eq` 484、New.Data.exists_le_finrank_iSup_map_goodPoincare 445、New.Filling.enorm_amplitudeSum_mul_le 368、New.Filling.sum_termSize_mul_le 197、New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective 195、New.Data.besselSystem 168、New.Data.hasAmplitudeBlocks_scaledPoincare 85、New.Filling.nonempty_linkSplitting 74、New.Parameters.hasNormalForm_atRoot 55、New.Data.instIsAdmissibleEFilling 53、New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top 52、New.DiscreteSeries.IsSteep.stationaryMatrices_spec 52、New.Filling.sqrt_secondMoment_compl_besselS_le 48、New.Floors.Gauge.lintegral_le_of_shells 47、New.Data.isNearIsometry_e₀_comp_scaledPoincare 43、`New.Filling.lintegral_classCutoff_eq_unipotentCovolume` 38、`New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` 36、`New.Data.besselAveragePoint_spec` 32、`New.Filling.pairDiscriminant_sq_le` 30、`New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` 27、`New.Filling.exists_lifts_linkDiscSq_le` 26、`New.normalizedBesselAverage_spec` 23、`New.Filling.exists_isFillingData` 22、`New.Filling.card_reducedImage_besselU` 22、`New.Parameters.pairedOrbitLength_spec` 20、`New.Parameters.norm_jet_jetSeries_le_one` 18、`New.Parameters.norm_jet_le_of_isVacuumCombination` 18、New.Data.signedIndexAtLe_projectedPoincare 17、`New.Filling.isBoxPartitionOfUnity_reducedIndicator` 17、`New.Data.IsChainDatum.expandedChainDatum_spec` 16、`New.Floors.Gauge.lintegral_mul_invDepthWeight_le` 15、`New.Data.mainAmount_nonneg` 14、`New.Filling.isLatticeOfRank_and_pairDiscriminant_le` 14、`New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts` 13、`New.Parameters.exists_isJetConjugation` 12、`New.Filling.HasCellRank.finrank_linkedX₀_add_sub` 12、`New.CMLattice.negLogThetaFrobeniusQuotient_spec` 11、`New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts` 11、`New.Data.trace_heckeOnGood_eq` 10、`New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads` 10、`New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` 10。枝の外（共有と小さい枝）：2769
 
-**定義の中の定理を除く**：New の宣言 10693。枝：New.Data.integral_forms_long_of_signedIndexAtLe 4359、New.Data.localSourceModule_spec 990、`New.Data.exists_lowerChain_poincare_eq` 477、New.Data.exists_le_finrank_iSup_map_goodPoincare 474、New.Filling.enorm_amplitudeSum_mul_le 367、New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective 198、New.Filling.sum_termSize_mul_le 196、New.Data.hasAmplitudeBlocks_scaledPoincare 94、New.Parameters.hasNormalForm_atRoot 88、`New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` 83、`New.Data.filling_fits` 78、New.Filling.nonempty_linkSplitting 74、New.Data.instIsAdmissibleEFilling 54、New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top 52、New.DiscreteSeries.IsSteep.stationaryMatrices_spec 52、New.Filling.sqrt_secondMoment_compl_besselS_le 48、New.Data.isNearIsometry_e₀_comp_scaledPoincare 43、`New.Filling.lintegral_classCutoff_eq_unipotentCovolume` 38、`New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` 36、`New.Filling.pairDiscriminant_sq_le` 30、`New.Filling.exists_lifts_linkDiscSq_le` 26、`New.Filling.exists_isFillingData` 23、`New.Parameters.pairedOrbitLength_spec` 21、`New.Filling.card_reducedImage_besselU` 21、New.Data.signedIndexAtLe_projectedPoincare 18、`New.Parameters.norm_jet_jetSeries_le_one` 18、`New.Parameters.norm_jet_le_of_isVacuumCombination` 18、`New.Filling.isBoxPartitionOfUnity_reducedIndicator` 17、`New.Data.IsChainDatum.expandedChainDatum_spec` 16、`New.Floors.Gauge.lintegral_mul_invDepthWeight_le` 15、`New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` 15、`New.Data.mainAmount_nonneg` 14、`New.Filling.isLatticeOfRank_and_pairDiscriminant_le` 14、`New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts` 13、`New.Parameters.exists_isJetConjugation` 12、`New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts` 12、`New.Filling.HasCellRank.finrank_linkedX₀_add_sub` 12、`New.Data.trace_heckeOnGood_eq` 10、`New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` 10、`New.Filling.besselUApprox_spec` 10。枝の外（共有と小さい枝）：2546
+**定義の中の定理を除く**：New の宣言 10679。枝：New.Data.integral_forms_long_of_signedIndexAtLe 4365、New.Data.localSourceModule_spec 970、`New.Data.exists_lowerChain_poincare_eq` 477、New.Data.exists_le_finrank_iSup_map_goodPoincare 473、New.Filling.enorm_amplitudeSum_mul_le 367、New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective 198、New.Filling.sum_termSize_mul_le 196、New.Data.hasAmplitudeBlocks_scaledPoincare 94、New.Parameters.hasNormalForm_atRoot 88、`New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` 83、`New.Data.filling_fits` 78、New.Filling.nonempty_linkSplitting 74、New.Data.instIsAdmissibleEFilling 54、New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top 52、New.DiscreteSeries.IsSteep.stationaryMatrices_spec 52、New.Filling.sqrt_secondMoment_compl_besselS_le 48、New.Data.isNearIsometry_e₀_comp_scaledPoincare 43、`New.Filling.lintegral_classCutoff_eq_unipotentCovolume` 38、`New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` 36、`New.Filling.pairDiscriminant_sq_le` 30、`New.Filling.exists_lifts_linkDiscSq_le` 26、`New.Filling.exists_isFillingData` 23、`New.Parameters.pairedOrbitLength_spec` 21、`New.Filling.card_reducedImage_besselU` 21、New.Data.signedIndexAtLe_projectedPoincare 18、`New.Parameters.norm_jet_jetSeries_le_one` 18、`New.Parameters.norm_jet_le_of_isVacuumCombination` 18、`New.Filling.isBoxPartitionOfUnity_reducedIndicator` 17、`New.Data.IsChainDatum.expandedChainDatum_spec` 16、`New.Floors.Gauge.lintegral_mul_invDepthWeight_le` 15、`New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` 15、`New.Data.mainAmount_nonneg` 14、`New.Filling.isLatticeOfRank_and_pairDiscriminant_le` 14、`New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts` 13、`New.Parameters.exists_isJetConjugation` 12、`New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts` 12、`New.Filling.HasCellRank.finrank_linkedX₀_add_sub` 12、`New.Data.trace_heckeOnGood_eq` 10、`New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` 10、`New.Filling.besselUApprox_spec` 10。枝の外（共有と小さい枝）：2547
 
-**仮に整理の案 2 も**：New の宣言 10693。枝：New.Data.integral_forms_long_of_signedIndexAtLe 4359、New.Data.localSourceModule_spec 990、`New.Data.exists_lowerChain_poincare_eq` 477、New.Data.exists_le_finrank_iSup_map_goodPoincare 474、New.Filling.enorm_amplitudeSum_mul_le 367、New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective 198、New.Filling.sum_termSize_mul_le 196、New.Data.hasAmplitudeBlocks_scaledPoincare 94、New.Parameters.hasNormalForm_atRoot 88、`New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` 83、`New.Data.filling_fits` 78、New.Filling.nonempty_linkSplitting 74、New.Data.instIsAdmissibleEFilling 54、New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top 52、New.DiscreteSeries.IsSteep.stationaryMatrices_spec 52、New.Filling.sqrt_secondMoment_compl_besselS_le 48、New.Data.isNearIsometry_e₀_comp_scaledPoincare 43、`New.Filling.lintegral_classCutoff_eq_unipotentCovolume` 38、`New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` 36、`New.Filling.pairDiscriminant_sq_le` 30、`New.Filling.exists_lifts_linkDiscSq_le` 26、`New.Filling.exists_isFillingData` 23、`New.Parameters.pairedOrbitLength_spec` 21、`New.Filling.card_reducedImage_besselU` 21、New.Data.signedIndexAtLe_projectedPoincare 18、`New.Parameters.norm_jet_jetSeries_le_one` 18、`New.Parameters.norm_jet_le_of_isVacuumCombination` 18、`New.Filling.isBoxPartitionOfUnity_reducedIndicator` 17、`New.Data.IsChainDatum.expandedChainDatum_spec` 16、`New.Floors.Gauge.lintegral_mul_invDepthWeight_le` 15、`New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` 15、`New.Data.mainAmount_nonneg` 14、`New.Filling.isLatticeOfRank_and_pairDiscriminant_le` 14、`New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts` 13、`New.Parameters.exists_isJetConjugation` 12、`New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts` 12、`New.Filling.HasCellRank.finrank_linkedX₀_add_sub` 12、`New.Data.trace_heckeOnGood_eq` 10、`New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` 10、`New.Filling.besselUApprox_spec` 10。枝の外（共有と小さい枝）：2546
+**仮に整理の案 2 も**：New の宣言 10679。枝：New.Data.integral_forms_long_of_signedIndexAtLe 4365、New.Data.localSourceModule_spec 970、`New.Data.exists_lowerChain_poincare_eq` 477、New.Data.exists_le_finrank_iSup_map_goodPoincare 473、New.Filling.enorm_amplitudeSum_mul_le 367、New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective 198、New.Filling.sum_termSize_mul_le 196、New.Data.hasAmplitudeBlocks_scaledPoincare 94、New.Parameters.hasNormalForm_atRoot 88、`New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le` 83、`New.Data.filling_fits` 78、New.Filling.nonempty_linkSplitting 74、New.Data.instIsAdmissibleEFilling 54、New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top 52、New.DiscreteSeries.IsSteep.stationaryMatrices_spec 52、New.Filling.sqrt_secondMoment_compl_besselS_le 48、New.Data.isNearIsometry_e₀_comp_scaledPoincare 43、`New.Filling.lintegral_classCutoff_eq_unipotentCovolume` 38、`New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` 36、`New.Filling.pairDiscriminant_sq_le` 30、`New.Filling.exists_lifts_linkDiscSq_le` 26、`New.Filling.exists_isFillingData` 23、`New.Parameters.pairedOrbitLength_spec` 21、`New.Filling.card_reducedImage_besselU` 21、New.Data.signedIndexAtLe_projectedPoincare 18、`New.Parameters.norm_jet_jetSeries_le_one` 18、`New.Parameters.norm_jet_le_of_isVacuumCombination` 18、`New.Filling.isBoxPartitionOfUnity_reducedIndicator` 17、`New.Data.IsChainDatum.expandedChainDatum_spec` 16、`New.Floors.Gauge.lintegral_mul_invDepthWeight_le` 15、`New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` 15、`New.Data.mainAmount_nonneg` 14、`New.Filling.isLatticeOfRank_and_pairDiscriminant_le` 14、`New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts` 13、`New.Parameters.exists_isJetConjugation` 12、`New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts` 12、`New.Filling.HasCellRank.finrank_linkedX₀_add_sub` 12、`New.Data.trace_heckeOnGood_eq` 10、`New.Floors.Gauge.pivotL1Norm_sq_le_of_deep` 10、`New.Filling.besselUApprox_spec` 10。枝の外（共有と小さい枝）：2547
 
 ## 5. 枝の頂点を、外から直接使う定理
 
@@ -332,12 +332,12 @@ New の宣言だけの部分グラフで、`star_inequality` を根に支配木�
 
 | 頂点 | 側 | 閉包 |
 |---|---|---:|
-| `Data.span_short_integralRamified_eq_top` | 上界 | 9606 |
-| `Data.indexLe_normalizedPoincare` | 上界 | 11240 |
+| `Data.span_short_integralRamified_eq_top` | 上界 | 9607 |
+| `Data.indexLe_normalizedPoincare` | 上界 | 11219 |
 | `Data.exists_le_finrank_iSup_map_goodPoincare` | 上界 | 10500 |
-| `Data.integral_forms_long` | 下界 | 24956 |
+| `Data.integral_forms_long` | 下界 | 24963 |
 
-上界の合併 15012、下界の合併 24956、上界だけ 2526、下界だけ 12470、共通 12486。
+上界の合併 14991、下界の合併 24963、上界だけ 2505、下界だけ 12477、共通 12486。
 
 ## 2. フォルダごと
 
@@ -351,12 +351,12 @@ New の宣言だけの部分グラフで、`star_inequality` を根に支配木�
 
 | 頂点 | 側 | 閉包 |
 |---|---|---:|
-| `Data.span_short_integralRamified_eq_top` | 上界 | 7651 |
-| `Data.indexLe_normalizedPoincare` | 上界 | 9264 |
+| `Data.span_short_integralRamified_eq_top` | 上界 | 7652 |
+| `Data.indexLe_normalizedPoincare` | 上界 | 9243 |
 | `Data.exists_le_finrank_iSup_map_goodPoincare` | 上界 | 9857 |
-| `Data.integral_forms_long` | 下界 | 24383 |
+| `Data.integral_forms_long` | 下界 | 24390 |
 
-上界の合併 14491、下界の合併 24383、上界だけ 2549、下界だけ 12441、共通 11942。
+上界の合併 14470、下界の合併 24390、上界だけ 2528、下界だけ 12448、共通 11942。
 
 ## 2. フォルダごと
 
@@ -1342,7 +1342,7 @@ flowchart TD
 
 ### ④ 付値 ≤ s_fin（鋭さ）：`sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.BoundAttained:441）
 
-閉包：New の宣言 766（定理 561、行数の合計 8093）、Lib の宣言 3233、New のモジュール 27。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
+閉包：New の宣言 766（定理 561、行数の合計 8092）、Lib の宣言 3233、New のモジュール 27。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
 
 ```mermaid
 flowchart TD
@@ -1578,15 +1578,15 @@ flowchart TD
 |---|---:|---:|---:|---:|---:|
 | `CriticalPair.norm_map_integralAlgebraicPart_le` | New.JetEstimates.HeckeValues.AlgebraicPartJetBounds:109 | thm | 29 | ① | 23 |
 | `CriticalPair.sqrt_weylNormSq_pointKernel_le` | New.JetEstimates.HeckeValues.AlgebraicPartJetBounds:23 | thm | 32 | ① | 14 |
-| `lowerChain_integral_and_weylNormSq_le` | New.LowerBound.AuxiliaryForms.SpanningForms:733 | thm | 88 | ① | 11 |
-| `norm_lastPathPeriod_le` | New.LowerBound.AuxiliaryForms.SpanningForms:370 | thm | 68 | ① | 32 |
-| `span_short_lifts_eq_top` | New.LowerBound.AuxiliaryForms.SpanningForms:849 | thm | 21 | ① | 12 |
-| `sqrt_weylNormSq_lastPathKernel_le` | New.LowerBound.AuxiliaryForms.SpanningForms:335 | thm | 34 | ① | 36 |
-| `heightLe_liftDeterminant_ratio` | New.LowerBound.ComparisonHeights.LiftVolumeHeight:765 | thm | 56 | ⓪①②④ | 35 |
+| `lowerChain_integral_and_weylNormSq_le` | New.LowerBound.AuxiliaryForms.SpanningForms:728 | thm | 88 | ① | 11 |
+| `norm_lastPathPeriod_le` | New.LowerBound.AuxiliaryForms.SpanningForms:365 | thm | 68 | ① | 32 |
+| `span_short_lifts_eq_top` | New.LowerBound.AuxiliaryForms.SpanningForms:844 | thm | 21 | ① | 12 |
+| `sqrt_weylNormSq_lastPathKernel_le` | New.LowerBound.AuxiliaryForms.SpanningForms:330 | thm | 34 | ① | 36 |
+| `heightLe_liftDeterminant_ratio` | New.LowerBound.ComparisonHeights.LiftVolumeHeight:784 | thm | 48 | ⓪①②④ | 33 |
 | `algebraicPartMean_spec` | New.LowerBound.HeckeValues.HeckeRatioHeightBounds:733 | thm | 32 | ① | 4 |
 | `exists_isTestForm_le_norm_inner_normalizedPairLift` | New.LowerBound.HeckeValues.HeckeRatioHeightBounds:766 | thm | 164 | ⓪①④ | 32 |
-| `heightLe_inv_heckeValueProd_div` | New.LowerBound.HeckeValues.HeckeRatioHeightBounds:1167 | thm | 37 | ⓪①②④ | 8 |
-| `heightLe_inv_ratio` | New.LowerBound.HeckeValues.HeckeRatioHeightBounds:931 | thm | 117 | ⓪①②④ | 46 |
+| `heightLe_inv_heckeValueProd_div` | New.LowerBound.HeckeValues.HeckeRatioHeightBounds:1175 | thm | 37 | ⓪①②④ | 8 |
+| `heightLe_inv_ratio` | New.LowerBound.HeckeValues.HeckeRatioHeightBounds:931 | thm | 125 | ⓪①②④ | 46 |
 | `heightLe_norm_normalizedPairLift_sq` | New.LowerBound.HeckeValues.LiftHeights:91 | thm | 65 | ② | 32 |
 | `exists_hasSmallRatios_heightLe_liftDeterminant_div` | New.LowerBound.Twist.LongForms:147 | thm | 16 | ⓪①②④ | 5 |
 | `exists_span_isAuxiliaryForm_eq_top` | New.LowerBound.Twist.LongForms:64 | thm | 49 | ① | 17 |
@@ -2132,10 +2132,10 @@ flowchart TD
 |  | 宣言の数 |
 |---|---:|
 | 大きさの側 | 532 |
-| 整除性の側 | 1508 |
+| 整除性の側 | 1488 |
 | 共有する道具 | 435 |
 | 大きさの側だけ | 97 |
-| 整除性の側だけ | 1073 |
+| 整除性の側だけ | 1053 |
 
 ### 共有する道具
 
@@ -2149,7 +2149,7 @@ flowchart TD
 
 大きさの側だけのモジュール：`YoungDiagram.RowSize`（11）、`NumberTheory.Fields.PrimeDecomposition`（10）、`NumberTheory.Size.PrimeSumRemainder`（10）、`YoungDiagram.Weights`（9）、`Setting.Magnitudes`（6）、`NumberTheory.Fields.ChosenPlaces`（5）、`NumberTheory.Fields.LiftWeightsLevelsAndTwists`（5）、`AutomorphicForm.ClassCounts.ClassCount`（5）
 
-整除性の側だけのモジュール：`ElementaryDivisors.RootLemma`（98）、`ElementaryDivisors.ElementaryDivisorTheorem`（77）、`ElementaryDivisors.InvariantAverage`（71）、`NumberTheory.Fields.MarkedPlaces`（62）、`ElementaryDivisors.DeepForms`（49）、`ElementaryDivisors.FrobeniusFactors`（47）、`ElementaryDivisors.DefectCount`（45）、`ElementaryDivisors.Edges`（42）、`AutomorphicForm.HeckeEdges`（41）、`ElementaryDivisors.TwistingData`（40）、`NumberTheory.Fields.SplitLevel.ResidueData`（35）、`ElementaryDivisors.AveragingMap`（34）
+整除性の側だけのモジュール：`NumberTheory.Fields.MarkedPlaces`（62）、`ElementaryDivisors.RootSubstitutions`（56）、`ElementaryDivisors.DeepForms`（47）、`ElementaryDivisors.FrobeniusFactors`（42）、`AutomorphicForm.HeckeEdges`（41）、`ElementaryDivisors.TwistingData`（39）、`NumberTheory.Fields.SplitLevel.ResidueData`（35）、`ElementaryDivisors.LeviSchurAlgebra`（34）、`ElementaryDivisors.DefectLatticePoints`（30）、`ElementaryDivisors.Edges`（30）、`ElementaryDivisors.PieriCone`（25）、`ElementaryDivisors.RootLemma`（25）
 
 ### 合流点と、根がどちらの側を使うか
 
@@ -2245,7 +2245,7 @@ flowchart TD
 | `tensorChainEvaluation` | ThetaLift.LiftChains:149 | Fix `φ` and `g`. |
 | `twoKernelAction` | ThetaLift.LiftChains:142 | For a_j in `Gf E (n j)`, the operator ω(a_{2i}, a_{2i+1}) ⊗ ω(a_{2i+1}, a_{2i+2}) on the space S_{2i} ⊗ S_{2i+1}. |
 
-### 2. 中心に依存する New の宣言（推移的）：261（New 全体 11453 の 2%）
+### 2. 中心に依存する New の宣言（推移的）：261（New 全体 11433 の 2%）
 
 | フォルダ（New） | 中心に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
@@ -2260,7 +2260,7 @@ flowchart TD
 | `UpperBound.Seesaw` | 11 | 88 | 12% |
 | `UpperBound.Size` | 10 | 14 | 71% |
 | `ThetaLift.PairLifts` | 10 | 16 | 62% |
-| `GoodTwists.Statement` | 9 | 15 | 60% |
+| `GoodTwists.Statement` | 9 | 16 | 56% |
 | `GoodTwists.Selmer` | 7 | 539 | 1% |
 | `JetEstimates.Kernels` | 6 | 28 | 21% |
 | `JetEstimates.AlgebraicPartIntegrality` | 6 | 6 | 100% |
@@ -2268,7 +2268,7 @@ flowchart TD
 | `Main` | 5 | 5 | 100% |
 | `ThetaLift.ChainDatumExpansion` | 5 | 25 | 20% |
 | `UpperBound.ProjectedPoincare` | 5 | 5 | 100% |
-| `GoodTwists.FitTwistsExist` | 4 | 20 | 20% |
+| `GoodTwists.FitTwistsExist` | 4 | 22 | 18% |
 | `ThetaLift.RamifiedLiftVanishing` | 4 | 5 | 80% |
 | `LowerBound.Twist` | 4 | 13 | 31% |
 | `OneSidedBound` | 4 | 9 | 44% |
@@ -2277,7 +2277,7 @@ flowchart TD
 | `JetEstimates.Divisibility` | 2 | 91 | 2% |
 | `UpperBound.ProjectedPoincareNorm` | 2 | 6 | 33% |
 | `MainInequality` | 1 | 1 | 100% |
-| `LowerBound.ComparisonHeights` | 1 | 39 | 3% |
+| `LowerBound.ComparisonHeights` | 1 | 40 | 2% |
 | `LowerBound.TwistRatios` | 1 | 1 | 100% |
 
 ### 3. New の中の具体的な持ち上げ
@@ -2328,7 +2328,7 @@ Let `(κ, e)` go up from rank `n > 0` to rank `n' > 0` along `eb`, let `a o n` a
 
 根（上界の不等式）：`span_short_integralRamified_eq_top`、`indexLe_normalizedPoincare`、`exists_le_finrank_iSup_map_goodPoincare`。目標（箱）：`norm_schurJet_jetSeries_le_of_charges`（JetEstimates.Vacuum.Divisibility:140）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 6362。そのうち**橋**（根から目標への道の上）16（行数 549）。目標に届く根：`indexLe_normalizedPoincare`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 6342。そのうち**橋**（根から目標への道の上）16（行数 549）。目標に届く根：`indexLe_normalizedPoincare`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -2376,11 +2376,11 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `UpperBound.TheoremAIndex` | 3 | 2576 | indexLe_normalizedPoincare |
-| `UpperBound.NormalizedPoincare` | 1 | 2507 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `UpperBound.Divisibility` | 15 | 1690 | indexLe_normalizedPoincare |
+| `UpperBound.TheoremAIndex` | 3 | 2577 | indexLe_normalizedPoincare |
+| `UpperBound.NormalizedPoincare` | 1 | 2508 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `UpperBound.Divisibility` | 15 | 1670 | indexLe_normalizedPoincare |
 | `ThetaLift.Chain` | 8 | 634 | indexLe_normalizedPoincare |
-| `ThetaLift.TargetLattice` | 1 | 604 | indexLe_normalizedPoincare |
+| `ThetaLift.TargetLattice` | 1 | 605 | indexLe_normalizedPoincare |
 | `ThetaLift.ChainDatumExpansion` | 2 | 578 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `ThetaLift.ColumnLiftData` | 11 | 473 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
 | `AutomorphicForm.RamifiedSourceForms` | 4 | 358 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
@@ -2503,7 +2503,7 @@ flowchart TD
 | `partnerTerm` | JetEstimates.Divisibility.JetExponent:59 | The term of the place `τ` and the exponent `e` in the predicted divisibility of stage `j`, after removing the long rows at the places of `ev` and without the factor `v(π_p)`. |
 | `liftLoss` | JetEstimates.Divisibility.NeighborLiftValuation:26 | The loss of the lift from `X_j` to `X_{j+1}` evaluated at a neighbor: `𝔯 = D.ceilLogLifts p` for each low column (height below `n_{j+1}` and different from one) at a place of `placesInducing Λ`, less the divisibility bound for the set `plac |
 | `goodPoincare` | PoincareMap.NearIsometry.SecondMomentNearIsometry:28 | The map `#Ḡ · e₀ s P` from all source forms to the target forms. |
-| `scaledPoincare` | PoincareMap.NearIsometry.SecondMomentNearIsometry:62 | The Poincaré map times `D.poincareScale`, in the coordinates `D.sourceFormCoords` of the source forms, whose standard inner product serves as the inner product of the source. |
+| `scaledPoincare` | PoincareMap.NearIsometry.SecondMomentNearIsometry:71 | The Poincaré map times `D.poincareScale`, in the coordinates `D.sourceFormCoords` of the source forms, whose standard inner product serves as the inner product of the source. |
 | `besselPeriod` | PoincareMap.PoincareSeries.BesselPeriod:102 | The Bessel period `∫_{[R₀]} 𝒲_φ (r) conj (y (r g)) dr`, linear in the source form `φ` and conjugate linear in the form `y` on `Y₀`. |
 | `poincareAt` | PoincareMap.PoincareSeries.BesselPeriod:134 | The Poincaré map `𝒫 : 𝒜(X₀) → 𝒜(Y₀)` for an archimedean point `g` of `G₀` and a linear form `t`: the form `𝒫 φ` represents the Bessel period of `φ`. |
 | `sourceFormCoords` | PoincareMap.PoincareSeries.FillingAdmissible:171 | The isomorphism that applies the central translation by `D.latticeScale 0` to a source form on X₀ and takes its values at the class representatives, in the coordinates of the Bessel systems. |
@@ -2544,7 +2544,7 @@ flowchart TD
 | `rowSizeSum` | YoungDiagram.RowSize:98 | The sum of `s_∞ = D.jetSize` over the lengths of the first `n_j = D.n j` rows, at all infinite places `τ`, of the Young diagrams of the weight of the lift from `X_j` to `X_{j+1}`. |
 | `columnsY` | YoungDiagram.Weights:83 | The number of columns of height `h` at `τ` of the weight on `Y_m`, for `h < n_m - 1` (see `weightY_eq`): the kept columns of height `h`, and the columns of height `h + 1` of the weight on `X_m` that are not kept. |
 
-### 2. 図形に依存する宣言（推移的）：409（New 409、New 全体 11453 の 4%）
+### 2. 図形に依存する宣言（推移的）：411（New 411、New 全体 11433 の 4%）
 
 | フォルダ（New） | 図形に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
@@ -2554,21 +2554,21 @@ flowchart TD
 | `ThetaLift.Chain` | 24 | 44 | 55% |
 | `AutomorphicForm.RamifiedSourceForms` | 23 | 47 | 49% |
 | `UpperBound.Divisibility` | 22 | 26 | 85% |
+| `PoincareMap.NearIsometry` | 18 | 18 | 100% |
 | `YoungDiagram.Weights` | 18 | 61 | 30% |
-| `PoincareMap.NearIsometry` | 16 | 16 | 100% |
 | `JetEstimates.Divisibility` | 15 | 91 | 16% |
 | `UpperBound.TheoremAIndex` | 14 | 14 | 100% |
 | `UpperBound.Size` | 13 | 14 | 93% |
 | `AutomorphicForm.HeckeEdgeCoordinates` | 12 | 16 | 75% |
 | `AutomorphicForm.Levels` | 12 | 76 | 16% |
-| `LowerBound.Chain` | 11 | 337 | 3% |
+| `LowerBound.Chain` | 11 | 334 | 3% |
 | `LowerBound.Twist` | 11 | 13 | 85% |
 | `YoungDiagram.TruncatedDiagramCounts` | 9 | 16 | 56% |
 | `LowerBound.AuxiliaryForms` | 9 | 353 | 3% |
 | `ThetaLift.GoodProjectionLifts` | 7 | 9 | 78% |
 | `YoungDiagram.RowSize` | 7 | 11 | 64% |
 | `ThetaLift.RowChain` | 7 | 38 | 18% |
-| `LowerBound.ComparisonHeights` | 6 | 39 | 15% |
+| `LowerBound.ComparisonHeights` | 6 | 40 | 15% |
 | `UpperBound.NormalizedPoincare` | 5 | 11 | 45% |
 | `ThetaLift.ChainDatumExpansion` | 5 | 25 | 20% |
 | `Spanning.SecondMoment` | 5 | 23 | 22% |
@@ -2594,32 +2594,32 @@ flowchart TD
 | 下界 C | `integral_forms_long` | ○ | ○ | 309 |
 | 主不等式 | `star_inequality` | ○ | ○ | 318 |
 
-### 4. 一般論 `Lib.GLn.SchurModule` を直接使う New の宣言：859
+### 4. 一般論 `Lib.GLn.SchurModule` を直接使う New の宣言：853
 
 | フォルダ | 数 |
 |---|---:|
-| `LowerBound.ComparisonOperator` | 97 |
+| `LowerBound.ComparisonOperator` | 96 |
 | `LowerBound.AuxiliaryForms` | 56 |
 | `GoodTwists.FirstOrder` | 51 |
 | `PoincareMap.PoincareSeries` | 47 |
 | `ThetaLift.HeckeValues` | 45 |
-| `ElementaryDivisors.InvariantAverage` | 34 |
 | `ThetaLift.Norms` | 30 |
 | `GoodTwists.GaloisRepresentations` | 29 |
-| `ElementaryDivisors.Edges` | 27 |
 | `AutomorphicForm.RamifiedSourceForms` | 26 |
+| `ElementaryDivisors.Edges` | 24 |
 | `ThetaLift.Chain` | 24 |
+| `ElementaryDivisors.LeviSchurAlgebra` | 23 |
 | `UpperBound.Seesaw` | 22 |
 | `ThetaLift.AuxiliaryPair` | 21 |
-| `ElementaryDivisors.ElementaryDivisorTheorem` | 17 |
 | `UpperBound.Divisibility` | 16 |
 | `ThetaLift.ColumnLiftData` | 16 |
 | `LowerBound.ComparisonHeights` | 15 |
-| `ElementaryDivisors.DefectCount` | 15 |
 | `ThetaLift.Descent` | 14 |
 | `UpperBound.TheoremAIndex` | 14 |
+| `ElementaryDivisors.AveragingMap` | 13 |
+| `ElementaryDivisors.ElementaryDivisorTheorem` | 13 |
 
-よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（1785）、`SchurOrthogonality`（191）、`GramMatrix`（144）、`SchurMatrix`（124）、`WeightRepresentation`（48）、`WeylKernel`（48）、`SchurNorm`（20）、`TensorModel`（17）、`Polarisation`（4）
+よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（1779）、`SchurOrthogonality`（187）、`GramMatrix`（144）、`SchurMatrix`（125）、`WeightRepresentation`（48）、`WeylKernel`（48）、`SchurNorm`（20）、`TensorModel`（17）、`Polarisation`（4）
 
 == dictionary_structure
 ## grh-snapshot：辞書 `Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` の部品
@@ -2668,13 +2668,13 @@ wrote /Users/sugakubunka/LEAN_Projects/grh-lean/study/data/grh-snapshot/borders.
 jet の評価：定理 0、境目 0（使う宣言 1 個 0）、合流点 []
 上界の鎖：定理 98、境目 9（使う宣言 1 個 9）、合流点 [('組み立て', 9)]
 下界の体積の比：定理 0、境目 0（使う宣言 1 個 0）、合流点 []
-張る理論（定理 B）：定理 308、境目 1（使う宣言 1 個 1）、合流点 [('組み立て', 1)]
+張る理論（定理 B）：定理 307、境目 1（使う宣言 1 個 1）、合流点 [('組み立て', 1)]
 数論幾何（良いひねり）：定理 0、境目 0（使う宣言 1 個 0）、合流点 []
 組み立て：定理 1、境目 0（使う宣言 1 個 0）、合流点 []
 土台の候補 0 []
 置き場所の候補 10 [['上界の鎖', '組み立て', 9], ['張る理論（定理 B）', '組み立て', 1]]
   モジュール [('UpperBound.TheoremAIndex', 3), ('UpperBound.NormalizedPoincare', 2), ('UpperBound.ProjectedPoincareNorm', 2), ('UpperBound.TheoremASpanning', 1), ('UpperBound.ProjectedPoincare', 1), ('Spanning.EnoughForms', 1)]
-データによらない宣言 367 / 516 [['jet の評価', 0, 0], ['上界の鎖', 1, 139], ['下界の体積の比', 0, 0], ['張る理論（定理 B）', 366, 376], ['数論幾何（良いひねり）', 0, 0], ['組み立て', 0, 1]]
+データによらない宣言 367 / 514 [['jet の評価', 0, 0], ['上界の鎖', 1, 139], ['下界の体積の比', 0, 0], ['張る理論（定理 B）', 366, 374], ['数論幾何（良いひねり）', 0, 0], ['組み立て', 0, 1]]
   フォルダ [['Spanning.MainTerm', 242, 242], ['Spanning.LocalDensities', 89, 89], ['Spanning.Abstract', 18, 18], ['Spanning.SecondMoment', 17, 23], ['UpperBound.Divisibility', 1, 25]]
 フォルダ 14 辺 17 輪 [] 逆向きの辺 0 重み 0 / 41
 定義も含めると：逆向きの辺 0 重み 0 / 90
@@ -2722,15 +2722,15 @@ wrote /Users/sugakubunka/LEAN_Projects/grh-lean/study/data/grh-snapshot/key-map.
 テータ持ち上げ                  680    335    334     72    290    112    161      0     89    607      0    442    496    405    443    551     47    263     58      3      0     45      0      1
 テータ関数（ヴェイユ表現の側）         1195    856    851    594    822    639    640      0    637   1113      0    898   1082    925   1017   1025    627    803    582    522    517    574      0    301
 jet                       89     41     49      0     25     40     48      0     35     79      0      9     76     72     63     55     31     41     36     30     19     20      6     19
-ヤング図形（一般の図形）            1356    549    653    300    427    350    464      0    167   1144      0    313    683    465    688    504    150    367    129     89      0      0      0      0
-ヤング図形（Alpöge の証明の図形      264    142    228     59     83     55    146     21     21     49      0     14     36      0      0     14      0      0      0      0      0      0      0      0
+ヤング図形（一般の図形）            1355    549    653    298    427    350    464      0    167   1145      0    313    684    465    688    504    150    367    129     89      0      0      0      0
+ヤング図形（Alpöge の証明の図形      262    142    228     57     83     55    146     21     21     49      0     14     36      0      0     14      0      0      0      0      0      0      0      0
 CM（虚数乗法）                 802    470    718     76    442    470    716    107    459    800      0     76    800    800    522    522    459    459    693    693    412    753    534    442
-格子と高さ                     60      0     18      0      0      0      0      0      0     57     41     13     15     12      5      0      0      0      0      0      0      0      0      0
+格子と高さ                     61      0     18      0      0      0      0      0      0     58     41     13     16     12      5      0      0      0      0      0      0      0      0      0
 代数的保型形式                  758    396    476    327    315     84    184      0     14    655      0    348    517    404    463    426     12    313     21     12      4      4      0      3
 L 値と内積公式                 391      0      0      0      0      0      0      0      0    391      0    329    379    139    366    327      0    129      0      0      0      0      0      0
 ベッセル周期と、周期の移り方           380    319    319    124    299      0      0      0      0    174      0     16    174     49     14     16      0      0      0      0      0      0      0      0
 離散系列                    1372   1217   1217   1113    645      9      9      0      9   1351      0    789   1346    647    789    662      0    639      9      0      0      0      0      0
-張る理論（定理 B の側）            376      0      0    376      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0
+張る理論（定理 B の側）            374      0      0    374      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0
 ガロア表現と数論幾何              4896    179    179    168    173    179    179     71    173   4896      0    145    203    195   4896    179    173    173    173    168    168    168     77    168
 == dictionary_parts
 wrote /Users/sugakubunka/LEAN_Projects/grh-lean/study/data/grh-snapshot/dictionary-parts.md
@@ -3565,7 +3565,7 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 717。フォルダ
 == e4-proof
 ## grh-snapshot：④ の証明（New の部分）
 
-根 `New.Data.sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.BoundAttained:441）。閉包：New の宣言 766（定理 561、行数の合計 8093）、Lib の宣言 3233、New のモジュール：`JetEstimates.Sharpness.BoundAttained`、`JetEstimates.Sharpness.Cases`、`NumberTheory.Fields.ChosenPlaces`、`NumberTheory.Fields.LiftWeightsLevelsAndTwists`、`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.PrimePartners`、`NumberTheory.Fields.WeilData`、`NumberTheory.Size.LocalPrimeSums`、`NumberTheory.Size.NearPairs`、`Setting.AdmissibleData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldsAndPlaces`、`Setting.Magnitudes`、`Setting.ScaleAndTowerBounds`、`ThetaFunction.FormalGroup.Couplings`、`ThetaFunction.FormalGroup.Exponent`、`ThetaFunction.FormalGroup.FrobeniusCongruence`、`ThetaFunction.FormalGroup.LeastValuation`、`ThetaFunction.FormalGroup.NormalForm`、`ThetaFunction.FormalGroup.OneCurve`、`ThetaFunction.FormalGroup.Resolution`、`ThetaFunction.FormalGroup.ThetaProducts`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.IntegralVacuum`、`ThetaFunction.Vacuum.ShortVectors`、`ThetaFunction.Vacuum.TightFrames`。
+根 `New.Data.sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.BoundAttained:441）。閉包：New の宣言 766（定理 561、行数の合計 8092）、Lib の宣言 3233、New のモジュール：`JetEstimates.Sharpness.BoundAttained`、`JetEstimates.Sharpness.Cases`、`NumberTheory.Fields.ChosenPlaces`、`NumberTheory.Fields.LiftWeightsLevelsAndTwists`、`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.PrimePartners`、`NumberTheory.Fields.WeilData`、`NumberTheory.Size.LocalPrimeSums`、`NumberTheory.Size.NearPairs`、`Setting.AdmissibleData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldsAndPlaces`、`Setting.Magnitudes`、`Setting.ScaleAndTowerBounds`、`ThetaFunction.FormalGroup.Couplings`、`ThetaFunction.FormalGroup.Exponent`、`ThetaFunction.FormalGroup.FrobeniusCongruence`、`ThetaFunction.FormalGroup.LeastValuation`、`ThetaFunction.FormalGroup.NormalForm`、`ThetaFunction.FormalGroup.OneCurve`、`ThetaFunction.FormalGroup.Resolution`、`ThetaFunction.FormalGroup.ThetaProducts`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.IntegralVacuum`、`ThetaFunction.Vacuum.ShortVectors`、`ThetaFunction.Vacuum.TightFrames`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -3835,7 +3835,7 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 476。フォルダ
 
 根 `sharpnessVacuumScale_spec`（JetEstimates.Sharpness.BoundAttained:441、80 行）。Sharpness.
 
-閉包：New の宣言 766（行数 8093）、Lib の宣言 3233。
+閉包：New の宣言 766（行数 8092）、Lib の宣言 3233。
 
 ### 根が直接使う部品
 
@@ -3843,7 +3843,7 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 476。フォルダ
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `norm_map_mul_intVacuum_le` | JetEstimates.Sharpness.BoundAttained:387 | 45 | 275 | 2047 | 2681 | 12 | 305 | `Lib.Weil.MixedModel`（170）、`Lib.Adelic.HermitianIsometries`（28）、`Lib.Weil.Construction`（25）、`Lib.Adelic.Unitary`（19） | Let `D` be admissible data for the parameters `P`, with CM field `E = D.E`, whose `f = D.f` infinite places form `D.Φ`. |
 | `exists_le_norm_coeff_indicatorDatum` | JetEstimates.Sharpness.BoundAttained:330 | 56 | 210 | 2050 | 2627 | 24 | 100 | `Lib.Weil.DualPair`（42）、`Lib.Weil.Construction`（40）、`Lib.Weil.MixedModel`（8）、`Lib.General.Analysis`（5） | Reduction to the curve. |
-| `leastValLE_twelve` | JetEstimates.Sharpness.Cases:671 | 18 | 572 | 5694 | 2018 | 356 | 276 | `Lib.CM.FormalGroup`（107）、`Lib.CM.Integrality`（97）、`Lib.General.Algebra`（54）、`Lib.General.NumberTheory`（10） | Let `w` be a tight frame of length `M = D.M` with multiplicities `c` such that the form of `w i₀` has unit coefficients, and let `l` be a degree between the weights `κ(τ) = D.weight τ` and `κ(τ) + x ^ 42`. |
+| `leastValLE_twelve` | JetEstimates.Sharpness.Cases:671 | 18 | 572 | 5693 | 2018 | 356 | 276 | `Lib.CM.FormalGroup`（107）、`Lib.CM.Integrality`（97）、`Lib.General.Algebra`（54）、`Lib.General.NumberTheory`（10） | Let `w` be a tight frame of length `M = D.M` with multiplicities `c` such that the form of `w i₀` has unit coefficients, and let `l` be a degree between the weights `κ(τ) = D.weight τ` and `κ(τ) + x ^ 42`. |
 | `levelFrame_spec` | ThetaFunction.Vacuum.ShortVectors:894 | 29 | 270 | 2148 | 1723 | 84 | 1 | `Lib.General.LinearAlgebra`（1） | Let `D` be data for the parameters `P` (a `Data P`), with field `E = D.E = P.E s` for the exponent `s = D.towerExp`, weight `b = D.b`, and `f = D.f` the number of infinite places of `E`. |
 | `weight_add_x_pow_le_two_mul_b` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:77 | 4 | 102 | 519 | 297 | 0 | 0 |  | The weight `κ = D.weight σ` satisfies `κ + x⁴² ≤ 2 b`, for the scales `x ≤ b`. |
 | `lossProduct_ne_zero` | NumberTheory.Size.NearPairs:214 | 1 | 53 | 320 | 292 | 0 | 0 |  |  |
@@ -3859,7 +3859,7 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 476。フォルダ
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `leastValLE_twelve_localPrimeSumTotal_of_le` | JetEstimates.Sharpness.Cases:610 | 60 | 556 | 5450 | 2016 | 58 | 2 | `Lib.CM.FormalGroup`（2） | Let `D` be admissible data for the parameters `P`, with the CM field `E = D.E` and its places `τ ∈ D.Φ`, and `p ≤ k = D.k` a prime that does not split in `ℚ(√-d)`, `d = P.d`, with `ℂ` read in `ℂ_p` by the homomorphism `ιₚ` of `PadicPlace p` |
+| `leastValLE_twelve_localPrimeSumTotal_of_le` | JetEstimates.Sharpness.Cases:610 | 60 | 556 | 5449 | 2016 | 58 | 2 | `Lib.CM.FormalGroup`（2） | Let `D` be admissible data for the parameters `P`, with the CM field `E = D.E` and its places `τ ∈ D.Φ`, and `p ≤ k = D.k` a prime that does not split in `ℚ(√-d)`, `d = P.d`, with `ℂ` read in `ℂ_p` by the homomorphism `ιₚ` of `PadicPlace p` |
 | `leastValLE_twelve_of_lt` | JetEstimates.Sharpness.Cases:536 | 39 | 479 | 4649 | 1996 | 13 | 1 | `Lib.CM.FormalGroup`（1） | Let `D` be admissible data for the parameters `P` and `p` a prime above `k = D.k = r + 1 - m` that is inert in `ℚ(√-d)`, `d = P.d`. |
 | `leastValLE_twelve_of_split` | JetEstimates.Sharpness.Cases:518 | 17 | 167 | 1513 | 1907 | 1 | 1 | `Lib.CM.FormalGroup`（1） | Let `D` be admissible data for the parameters `P`, `p` a prime that splits in `ℚ(√-d)` (`d = P.d`), `w` vectors of `D.E` with multiplicities `c`, and suppose that the linear form of `w i₀` has unit coefficients in `ℂ_p` at all places `τ ∈ D |
 | `nat_le_of_hasLogBound` | Setting.Magnitudes:429 | 7 | 54 | 349 | 292 | 0 | 0 |  | If natural numbers `A`, `B` satisfy `A ≤ exp l`, `exp l' ≤ B` and `l < l'`, then `A ≤ B`. |
@@ -5083,7 +5083,7 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 294。フォルダ
 
 根（上界の不等式）：`span_short_integralRamified_eq_top`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（JetEstimates.Kernels.GaloisJetBounds:316）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 2698。そのうち**橋**（根から目標への道の上）8（行数 216）。目標に届く根：`span_short_integralRamified_eq_top`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 2699。そのうち**橋**（根から目標への道の上）8（行数 216）。目標に届く根：`span_short_integralRamified_eq_top`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -5118,14 +5118,14 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `UpperBound.NormalizedPoincare` | 3 | 2531 | span_short_integralRamified_eq_top |
-| `UpperBound.ProjectedPoincare` | 3 | 2497 | span_short_integralRamified_eq_top |
-| `PoincareMap.PoincareSeries` | 1 | 1624 | span_short_integralRamified_eq_top |
-| `ThetaLift.Chain` | 3 | 624 | span_short_integralRamified_eq_top |
+| `UpperBound.NormalizedPoincare` | 3 | 2532 | span_short_integralRamified_eq_top |
+| `UpperBound.ProjectedPoincare` | 3 | 2498 | span_short_integralRamified_eq_top |
+| `PoincareMap.PoincareSeries` | 1 | 1625 | span_short_integralRamified_eq_top |
+| `ThetaLift.Chain` | 3 | 625 | span_short_integralRamified_eq_top |
 | `ThetaLift.ChainDatumExpansion` | 2 | 578 | span_short_integralRamified_eq_top |
-| `ThetaLift.GoodProjectionLifts` | 1 | 574 | span_short_integralRamified_eq_top |
-| `UpperBound.ProjectedPoincareNorm` | 2 | 557 | span_short_integralRamified_eq_top |
-| `ThetaLift.RowChain` | 5 | 551 | span_short_integralRamified_eq_top |
+| `ThetaLift.GoodProjectionLifts` | 1 | 575 | span_short_integralRamified_eq_top |
+| `UpperBound.ProjectedPoincareNorm` | 2 | 558 | span_short_integralRamified_eq_top |
+| `ThetaLift.RowChain` | 5 | 552 | span_short_integralRamified_eq_top |
 | `ThetaLift.ColumnLiftData` | 14 | 475 | span_short_integralRamified_eq_top |
 | `AutomorphicForm.RamifiedShortSpanning` | 2 | 354 | span_short_integralRamified_eq_top |
 | `UpperBound.Size` | 3 | 307 | span_short_integralRamified_eq_top |
@@ -5172,7 +5172,7 @@ flowchart TD
 
 根（上界の不等式）：`integral_forms_long`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（JetEstimates.Kernels.GaloisJetBounds:316）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 8768。そのうち**橋**（根から目標への道の上）15（行数 805）。目標に届く根：`integral_forms_long`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 8775。そのうち**橋**（根から目標への道の上）15（行数 805）。目標に届く根：`integral_forms_long`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -5230,23 +5230,23 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `LowerBound.ComparisonHeights` | 10 | 5175 | integral_forms_long |
-| `GoodTwists.FitTwistsExist` | 1 | 3421 | integral_forms_long |
-| `LowerBound.AuxiliaryForms` | 48 | 2289 | integral_forms_long |
-| `LowerBound.Twist` | 7 | 1418 | integral_forms_long |
+| `LowerBound.ComparisonHeights` | 9 | 5183 | integral_forms_long |
+| `GoodTwists.FitTwistsExist` | 1 | 3425 | integral_forms_long |
+| `LowerBound.AuxiliaryForms` | 48 | 2291 | integral_forms_long |
+| `LowerBound.Twist` | 7 | 1420 | integral_forms_long |
 | `LowerBound.HeckeValues` | 19 | 1144 | integral_forms_long |
 | `JetEstimates.Sharpness` | 5 | 766 | integral_forms_long |
-| `ThetaLift.GoodProjectionLifts` | 2 | 645 | integral_forms_long |
-| `LowerBound.Chain` | 25 | 634 | integral_forms_long |
-| `ThetaLift.TargetLattice` | 2 | 615 | integral_forms_long |
-| `GoodTwists.Statement` | 14 | 565 | integral_forms_long |
-| `ThetaLift.Chain` | 1 | 565 | integral_forms_long |
-| `LowerBound.TwistRatios` | 1 | 561 | integral_forms_long |
-| `ThetaLift.RowChain` | 4 | 551 | integral_forms_long |
+| `ThetaLift.GoodProjectionLifts` | 2 | 646 | integral_forms_long |
+| `LowerBound.Chain` | 25 | 635 | integral_forms_long |
+| `ThetaLift.TargetLattice` | 2 | 616 | integral_forms_long |
+| `GoodTwists.Statement` | 14 | 566 | integral_forms_long |
+| `ThetaLift.Chain` | 1 | 566 | integral_forms_long |
+| `LowerBound.TwistRatios` | 1 | 562 | integral_forms_long |
+| `ThetaLift.RowChain` | 4 | 552 | integral_forms_long |
 | `JetEstimates.HeckeValues` | 2 | 475 | integral_forms_long |
 | `ThetaLift.PairLifts` | 4 | 456 | integral_forms_long |
-| `ThetaLift.GoodLifts` | 1 | 449 | integral_forms_long |
-| `AutomorphicForm.GoodFormMultiplicities` | 1 | 405 | integral_forms_long |
+| `ThetaLift.GoodLifts` | 1 | 450 | integral_forms_long |
+| `AutomorphicForm.GoodFormMultiplicities` | 1 | 406 | integral_forms_long |
 | `NumberTheory.Fields` | 43 | 327 | integral_forms_long |
 | `ThetaLift.HeckeValues` | 25 | 319 | integral_forms_long |
 | `AutomorphicForm.Forms` | 6 | 313 | integral_forms_long |
@@ -5255,7 +5255,7 @@ flowchart TD
 | `LowerBound.ComparisonOperator` | 1 | 290 | integral_forms_long |
 | `ThetaLift.RowLiftData` | 1 | 282 | integral_forms_long |
 | `AutomorphicForm.Levels` | 6 | 232 | integral_forms_long |
-| `YoungDiagram.TargetParameter` | 2 | 197 | integral_forms_long |
+| `YoungDiagram.TargetParameter` | 2 | 198 | integral_forms_long |
 | `ThetaLift.VacuumDatumCombinations` | 3 | 184 | integral_forms_long |
 | `ThetaFunction.Vacuum` | 5 | 164 | integral_forms_long |
 | `YoungDiagram.LiftIndicesAndLabels` | 11 | 139 | integral_forms_long |
@@ -5285,15 +5285,15 @@ flowchart TD
 |---|---:|---:|---:|---:|---:|
 | `CriticalPair.sqrt_weylNormSq_pointKernel_le` | JetEstimates.HeckeValues.AlgebraicPartJetBounds:23 | thm | 32 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Archimedean bound for one value of the theta kernel of a flat pair `p = (ν, z)`. |
 | `CriticalPair.norm_map_integralAlgebraicPart_le` | JetEstimates.HeckeValues.AlgebraicPartJetBounds:109 | thm | 29 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Archimedean bound for a flat pair. |
-| `sqrt_weylNormSq_lastPathKernel_le` | LowerBound.AuxiliaryForms.SpanningForms:335 | thm | 34 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | For the trivial twist, the theta kernel `lastPathKernel 1 z j` lifts forms from the `j`-th to the next space of the half `z` of the last path. |
-| `norm_lastPathPeriod_le` | LowerBound.AuxiliaryForms.SpanningForms:370 | thm | 68 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Conjugates of `Ξ = lastPathPeriod Ψ y` for the trivial twist. |
-| `lowerChain_integral_and_weylNormSq_le` | LowerBound.AuxiliaryForms.SpanningForms:733 | thm | 88 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | The explicit scale makes the chains of integral forms integral and bounds the conjugate norms for the trivial twist. |
-| `span_short_lifts_eq_top` | LowerBound.AuxiliaryForms.SpanningForms:849 | thm | 21 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Short forms with integral lifts span the forms of principal level, for the given period transfer factors. |
-| `heightLe_liftDeterminant_ratio` | LowerBound.ComparisonHeights.LiftVolumeHeight:765 | thm | 56 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. |
+| `sqrt_weylNormSq_lastPathKernel_le` | LowerBound.AuxiliaryForms.SpanningForms:330 | thm | 34 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | For the trivial twist, the theta kernel `lastPathKernel 1 z j` lifts forms from the `j`-th to the next space of the half `z` of the last path. |
+| `norm_lastPathPeriod_le` | LowerBound.AuxiliaryForms.SpanningForms:365 | thm | 68 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Conjugates of `Ξ = lastPathPeriod Ψ y` for the trivial twist. |
+| `lowerChain_integral_and_weylNormSq_le` | LowerBound.AuxiliaryForms.SpanningForms:728 | thm | 88 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | The explicit scale makes the chains of integral forms integral and bounds the conjugate norms for the trivial twist. |
+| `span_short_lifts_eq_top` | LowerBound.AuxiliaryForms.SpanningForms:844 | thm | 21 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Short forms with integral lifts span the forms of principal level, for the given period transfer factors. |
+| `heightLe_liftDeterminant_ratio` | LowerBound.ComparisonHeights.LiftVolumeHeight:784 | thm | 48 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. |
 | `algebraicPartMean_spec` | LowerBound.HeckeValues.HeckeRatioHeightBounds:733 | thm | 32 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Let `χ` run over the finite group `tameChars` of characters of `U(1)(𝔸)` of weight zero whose tame part is trivial off the chosen places. |
 | `exists_isTestForm_le_norm_inner_normalizedPairLift` | LowerBound.HeckeValues.HeckeRatioHeightBounds:766 | thm | 164 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | A form with small pairing. |
-| `heightLe_inv_ratio` | LowerBound.HeckeValues.HeckeRatioHeightBounds:931 | thm | 117 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Let `θ ι` be `m`-fold twists (characters of weight zero whose first `m` powers are ramified at every place of the modulus), one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
-| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.HeckeRatioHeightBounds:1167 | thm | 37 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Let `θ ι` be `m`-fold twists, one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
+| `heightLe_inv_ratio` | LowerBound.HeckeValues.HeckeRatioHeightBounds:931 | thm | 125 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Let `θ ι` be `m`-fold twists (characters of weight zero whose first `m` powers are ramified at every place of the modulus), one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
+| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.HeckeRatioHeightBounds:1175 | thm | 37 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Let `θ ι` be `m`-fold twists, one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
 | `exists_span_isAuxiliaryForm_eq_top` | LowerBound.Twist.LongForms:64 | thm | 49 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **Auxiliary forms.** There are an integer `e` and numbers `γ ϑ ≠ 0`, for the `m`-fold twists `ϑ`, such that `γ 1 = 1`, the absolute value of `γ ϑ` is the norm `ϑ.normQ` of the modulus of `ϑ` to the power `e / 2` times the numbers `D.turnRat |
 | `exists_hasSmallRatios_heightLe_liftDeterminant_div` | LowerBound.Twist.LongForms:147 | thm | 16 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **Single lifts at good twists.** There is a family of `m`-fold twists `ξ_ι = θ ι`, one for each prime `p` and `ι : ℂ ≃ ℚ̄_p`, with small ratios such that for `1 ≤ j ≤ m` the family `Z_j(1) / Z_j(ξ_ι ^ j)` has height at most `d (f a log⁴ b / |
 | `integral_forms_long_of_signedIndexAtLe` | LowerBound.Twist.LongForms:221 | thm | 44 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Theorem C with a signed local index. |
@@ -5304,7 +5304,7 @@ flowchart TD
 
 根（上界の不等式）：`integral_forms_long`。目標（箱）：`CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（ThetaLift.HeckeValues.PairLiftConjugateNorm:277）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 8753。そのうち**橋**（根から目標への道の上）7（行数 353）。目標に届く根：`integral_forms_long`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 8760。そのうち**橋**（根から目標への道の上）7（行数 353）。目標に届く根：`integral_forms_long`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -5341,19 +5341,19 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `LowerBound.ComparisonHeights` | 10 | 5175 | integral_forms_long |
-| `GoodTwists.FitTwistsExist` | 1 | 3421 | integral_forms_long |
-| `LowerBound.Twist` | 8 | 2658 | integral_forms_long |
+| `LowerBound.ComparisonHeights` | 9 | 5183 | integral_forms_long |
+| `GoodTwists.FitTwistsExist` | 1 | 3425 | integral_forms_long |
+| `LowerBound.Twist` | 8 | 2660 | integral_forms_long |
 | `LowerBound.HeckeValues` | 11 | 1579 | integral_forms_long |
-| `ThetaLift.TargetLattice` | 2 | 615 | integral_forms_long |
+| `ThetaLift.TargetLattice` | 2 | 616 | integral_forms_long |
 | `JetEstimates.AlgebraicPartIntegrality` | 1 | 601 | integral_forms_long |
-| `GoodTwists.Statement` | 14 | 565 | integral_forms_long |
-| `ThetaLift.Chain` | 1 | 565 | integral_forms_long |
-| `LowerBound.TwistRatios` | 1 | 561 | integral_forms_long |
-| `LowerBound.Chain` | 1 | 483 | integral_forms_long |
+| `GoodTwists.Statement` | 14 | 566 | integral_forms_long |
+| `ThetaLift.Chain` | 1 | 566 | integral_forms_long |
+| `LowerBound.TwistRatios` | 1 | 562 | integral_forms_long |
+| `LowerBound.Chain` | 1 | 484 | integral_forms_long |
 | `ThetaLift.PairLifts` | 3 | 455 | integral_forms_long |
-| `ThetaLift.GoodLifts` | 1 | 449 | integral_forms_long |
-| `AutomorphicForm.GoodFormMultiplicities` | 1 | 405 | integral_forms_long |
+| `ThetaLift.GoodLifts` | 1 | 450 | integral_forms_long |
+| `AutomorphicForm.GoodFormMultiplicities` | 1 | 406 | integral_forms_long |
 | `AutomorphicForm.Forms` | 6 | 313 | integral_forms_long |
 | `NumberTheory.Fields` | 40 | 309 | integral_forms_long |
 | `ThetaLift.HeckeValues` | 11 | 309 | integral_forms_long |
@@ -5362,7 +5362,7 @@ flowchart TD
 | `ThetaLift.RowLiftData` | 1 | 282 | integral_forms_long |
 | `JetEstimates.HeckeValues` | 1 | 217 | integral_forms_long |
 | `LowerBound.AuxiliaryForms` | 1 | 207 | integral_forms_long |
-| `YoungDiagram.TargetParameter` | 2 | 197 | integral_forms_long |
+| `YoungDiagram.TargetParameter` | 2 | 198 | integral_forms_long |
 | `ThetaLift.RowChain` | 2 | 175 | integral_forms_long |
 | `ThetaFunction.Vacuum` | 4 | 158 | integral_forms_long |
 | `YoungDiagram.LiftIndicesAndLabels` | 10 | 139 | integral_forms_long |
@@ -5385,9 +5385,9 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 行数 | 届く目標 | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|
-| `heightLe_liftDeterminant_ratio` | LowerBound.ComparisonHeights.LiftVolumeHeight:765 | thm | 56 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. |
-| `heightLe_inv_ratio` | LowerBound.HeckeValues.HeckeRatioHeightBounds:931 | thm | 117 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Let `θ ι` be `m`-fold twists (characters of weight zero whose first `m` powers are ramified at every place of the modulus), one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
-| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.HeckeRatioHeightBounds:1167 | thm | 37 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Let `θ ι` be `m`-fold twists, one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
+| `heightLe_liftDeterminant_ratio` | LowerBound.ComparisonHeights.LiftVolumeHeight:784 | thm | 48 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. |
+| `heightLe_inv_ratio` | LowerBound.HeckeValues.HeckeRatioHeightBounds:931 | thm | 125 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Let `θ ι` be `m`-fold twists (characters of weight zero whose first `m` powers are ramified at every place of the modulus), one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
+| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.HeckeRatioHeightBounds:1175 | thm | 37 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Let `θ ι` be `m`-fold twists, one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
 | `heightLe_norm_normalizedPairLift_sq` | LowerBound.HeckeValues.LiftHeights:91 | thm | 65 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Let `p = (ν, z)` be a main pair for `j`, with `m = D.m` the number of lifts, `r = D.r` the rank of the target and `t = 5 r`. |
 | `exists_hasSmallRatios_heightLe_liftDeterminant_div` | LowerBound.Twist.LongForms:147 | thm | 16 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | **Single lifts at good twists.** There is a family of `m`-fold twists `ξ_ι = θ ι`, one for each prime `p` and `ι : ℂ ≃ ℚ̄_p`, with small ratios such that for `1 ≤ j ≤ m` the family `Z_j(1) / Z_j(ξ_ι ^ j)` has height at most `d (f a log⁴ b / |
 | `integral_forms_long_of_signedIndexAtLe` | LowerBound.Twist.LongForms:221 | thm | 44 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Theorem C with a signed local index. |
@@ -5398,7 +5398,7 @@ flowchart TD
 
 根（上界の不等式）：`integral_forms_long`。目標（箱）：`sharpnessVacuumScale_spec`（JetEstimates.Sharpness.BoundAttained:441）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 8394。そのうち**橋**（根から目標への道の上）7（行数 452）。目標に届く根：`integral_forms_long`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 8401。そのうち**橋**（根から目標への道の上）7（行数 452）。目標に届く根：`integral_forms_long`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -5435,19 +5435,19 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `LowerBound.ComparisonHeights` | 10 | 5175 | integral_forms_long |
-| `GoodTwists.FitTwistsExist` | 1 | 3421 | integral_forms_long |
-| `LowerBound.Twist` | 8 | 2658 | integral_forms_long |
+| `LowerBound.ComparisonHeights` | 9 | 5183 | integral_forms_long |
+| `GoodTwists.FitTwistsExist` | 1 | 3425 | integral_forms_long |
+| `LowerBound.Twist` | 8 | 2660 | integral_forms_long |
 | `LowerBound.HeckeValues` | 20 | 1211 | integral_forms_long |
-| `ThetaLift.TargetLattice` | 2 | 615 | integral_forms_long |
+| `ThetaLift.TargetLattice` | 2 | 616 | integral_forms_long |
 | `JetEstimates.HeckeValues` | 1 | 606 | integral_forms_long |
-| `GoodTwists.Statement` | 14 | 565 | integral_forms_long |
-| `ThetaLift.Chain` | 1 | 565 | integral_forms_long |
-| `LowerBound.TwistRatios` | 1 | 561 | integral_forms_long |
-| `LowerBound.Chain` | 1 | 483 | integral_forms_long |
+| `GoodTwists.Statement` | 14 | 566 | integral_forms_long |
+| `ThetaLift.Chain` | 1 | 566 | integral_forms_long |
+| `LowerBound.TwistRatios` | 1 | 562 | integral_forms_long |
+| `LowerBound.Chain` | 1 | 484 | integral_forms_long |
 | `ThetaLift.PairLifts` | 4 | 456 | integral_forms_long |
-| `ThetaLift.GoodLifts` | 1 | 449 | integral_forms_long |
-| `AutomorphicForm.GoodFormMultiplicities` | 1 | 405 | integral_forms_long |
+| `ThetaLift.GoodLifts` | 1 | 450 | integral_forms_long |
+| `AutomorphicForm.GoodFormMultiplicities` | 1 | 406 | integral_forms_long |
 | `AutomorphicForm.Forms` | 6 | 313 | integral_forms_long |
 | `ThetaLift.HeckeValues` | 14 | 307 | integral_forms_long |
 | `AutomorphicForm.Spaces` | 2 | 291 | integral_forms_long |
@@ -5456,7 +5456,7 @@ flowchart TD
 | `NumberTheory.Fields` | 39 | 270 | integral_forms_long |
 | `AutomorphicForm.Levels` | 6 | 232 | integral_forms_long |
 | `LowerBound.AuxiliaryForms` | 1 | 207 | integral_forms_long |
-| `YoungDiagram.TargetParameter` | 2 | 197 | integral_forms_long |
+| `YoungDiagram.TargetParameter` | 2 | 198 | integral_forms_long |
 | `JetEstimates.Sharpness` | 4 | 185 | integral_forms_long |
 | `ThetaLift.RowChain` | 2 | 175 | integral_forms_long |
 | `ThetaFunction.Vacuum` | 4 | 162 | integral_forms_long |
@@ -5480,10 +5480,10 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 行数 | 届く目標 | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|
-| `heightLe_liftDeterminant_ratio` | LowerBound.ComparisonHeights.LiftVolumeHeight:765 | thm | 56 | sharpnessVacuumScale_spec | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. |
+| `heightLe_liftDeterminant_ratio` | LowerBound.ComparisonHeights.LiftVolumeHeight:784 | thm | 48 | sharpnessVacuumScale_spec | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. |
 | `exists_isTestForm_le_norm_inner_normalizedPairLift` | LowerBound.HeckeValues.HeckeRatioHeightBounds:766 | thm | 164 | sharpnessVacuumScale_spec | A form with small pairing. |
-| `heightLe_inv_ratio` | LowerBound.HeckeValues.HeckeRatioHeightBounds:931 | thm | 117 | sharpnessVacuumScale_spec | Let `θ ι` be `m`-fold twists (characters of weight zero whose first `m` powers are ramified at every place of the modulus), one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
-| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.HeckeRatioHeightBounds:1167 | thm | 37 | sharpnessVacuumScale_spec | Let `θ ι` be `m`-fold twists, one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
+| `heightLe_inv_ratio` | LowerBound.HeckeValues.HeckeRatioHeightBounds:931 | thm | 125 | sharpnessVacuumScale_spec | Let `θ ι` be `m`-fold twists (characters of weight zero whose first `m` powers are ramified at every place of the modulus), one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
+| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.HeckeRatioHeightBounds:1175 | thm | 37 | sharpnessVacuumScale_spec | Let `θ ι` be `m`-fold twists, one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
 | `exists_hasSmallRatios_heightLe_liftDeterminant_div` | LowerBound.Twist.LongForms:147 | thm | 16 | sharpnessVacuumScale_spec | **Single lifts at good twists.** There is a family of `m`-fold twists `ξ_ι = θ ι`, one for each prime `p` and `ι : ℂ ≃ ℚ̄_p`, with small ratios such that for `1 ≤ j ≤ m` the family `Z_j(1) / Z_j(ξ_ι ^ j)` has height at most `d (f a log⁴ b / |
 | `integral_forms_long_of_signedIndexAtLe` | LowerBound.Twist.LongForms:221 | thm | 44 | sharpnessVacuumScale_spec | Theorem C with a signed local index. |
 | `integral_forms_long` | LowerBound.Twist.LongForms:266 | thm | 18 | sharpnessVacuumScale_spec | **Theorem C: integral forms are long.** Let `y_1, …, y_n` be independent target forms with `n ≥ (1 - 4 / b²) d`. |
@@ -5491,12 +5491,12 @@ flowchart TD
 == c-inputs
 ## grh-snapshot：integral_forms_long の直接の入力
 
-根 `integral_forms_long`（LowerBound.Twist.LongForms:266）。根の閉包（New の中の辺）：New の宣言 8770。直接使う New の宣言 32、Lib・Mathlib の宣言 4。
+根 `integral_forms_long`（LowerBound.Twist.LongForms:266）。根の閉包（New の中の辺）：New の宣言 8777。直接使う New の宣言 32、Lib・Mathlib の宣言 4。
 
 | 入力 | 場所 | 種類 | 閉包（New） | この入力だけ | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | sharpnessVacuumScale_spec | exists_isRegularFamily | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `integral_forms_long_of_signedIndexAtLe` | LowerBound.Twist.LongForms:221 | thm | 8763 | 8137 | ○ | ○ | ○ | ○ | Theorem C with a signed local index. |
-| `targetLattice` | ThetaLift.TargetLattice:45 | def・主張 | 604 | 277 |  |  |  |  | The target forms `D.TargetForm` as a twisted lattice. |
+| `integral_forms_long_of_signedIndexAtLe` | LowerBound.Twist.LongForms:221 | thm | 8770 | 8143 | ○ | ○ | ○ | ○ | Theorem C with a signed local index. |
+| `targetLattice` | ThetaLift.TargetLattice:45 | def・主張 | 605 | 278 |  |  |  |  | The target forms `D.TargetForm` as a twisted lattice. |
 
 閉包が 500 未満の入力（30）：`Data`（45）、`E`（47）、`MFoldTwist`（61）、`PrincipalForm`（122）、`RowIndex`（55）、`TargetForm`（305）、`a`（48）、`b`（47）、`f`（49）、`instDecidableEqRowIndex`（56）、`instFintypeRowIndex`（56）、`instOneMFoldTwist`（63）、`logB`（46）、`mainAmount`（66）、`paramW`（111）、`signsY`（113）、`spaceY`（288）、`targetDim`（306）、`towerExp`（46）、`Parameters`（1）、`Parameters.instCMTypeE`（23）、`Parameters.instFieldE`（8）、`PrimePadicIso`（1）、`PrimePadicIso.prime`（2）、`TwistedLattice`（7）、`TwistedLattice.CovolumeLe`（17）、`TwistedLattice.IndexAtLe`（16）、`TwistedLattice.IndexAtLe.signedIndexAtLe_of_zpow_smul`（21）、`TwistedLattice.IndexLe`（17）、`TwistedLattice.SignedIndexAtLe`（15）
 
@@ -5506,20 +5506,20 @@ flowchart TD
 
 |  | 1 | 2 |
 |---|---:|---:|
-| 1 `integral_forms_long_of_signedIndexAtLe` | — | 604 |
-| 2 `targetLattice` | 604 | — |
+| 1 `integral_forms_long_of_signedIndexAtLe` | — | 605 |
+| 2 `targetLattice` | 605 | — |
 
 == volratio-inputs
 ## grh-snapshot：heightLe_chainDeterminant_one_div の直接の入力
 
-根 `heightLe_chainDeterminant_one_div`（LowerBound.Twist.LongForms:184）。根の閉包（New の中の辺）：New の宣言 1383。直接使う New の宣言 45、Lib・Mathlib の宣言 1。
+根 `heightLe_chainDeterminant_one_div`（LowerBound.Twist.LongForms:184）。根の閉包（New の中の辺）：New の宣言 1385。直接使う New の宣言 45、Lib・Mathlib の宣言 1。
 
 | 入力 | 場所 | 種類 | 閉包（New） | この入力だけ | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | sharpnessVacuumScale_spec | exists_isRegularFamily | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `exists_chainDeterminant_one_div_eq` | LowerBound.Twist.LongForms:165 | thm | 1358 | 673 |  |  |  |  | The inverted factorisation of the Gram determinant `D.chainDeterminant ϑ` of the lift `D.Θ ϑ`: for an integer `e` independent of the `m`-fold twist `ϑ`, the quotient `D.chainDeterminant 1 / D.chainDeterminant ϑ` is the product of the same q |
-| `chainDeterminant` | LowerBound.Chain.ChainDeterminant:60 | def・主張 | 569 | 105 |  |  |  |  | The volume `chainDeterminant ϑ` = det(u*u) of u = ι_ϑ (`New.Data.lowerChainAtLevel`), the map from forms of principal level on Y₀ to forms on Y_m, restricted to the target forms (the good forms on Y₀). |
+| `exists_chainDeterminant_one_div_eq` | LowerBound.Twist.LongForms:165 | thm | 1360 | 674 |  |  |  |  | The inverted factorisation of the Gram determinant `D.chainDeterminant ϑ` of the lift `D.Θ ϑ`: for an integer `e` independent of the `m`-fold twist `ϑ`, the quotient `D.chainDeterminant 1 / D.chainDeterminant ϑ` is the product of the same q |
+| `chainDeterminant` | LowerBound.Chain.ChainDeterminant:60 | def・主張 | 570 | 105 |  |  |  |  | The volume `chainDeterminant ϑ` = det(u*u) of u = ι_ϑ (`New.Data.lowerChainAtLevel`), the map from forms of principal level on Y₀ to forms on Y_m, restricted to the target forms (the good forms on Y₀). |
 
-閉包が 500 未満の入力（43）：`Data`（45）、`HasLogBound.pos`（50）、`HasSmallRatios`（92）、`HasSmallRatios.heightLe_inv_rpow_mul_prod_quotientRatio_choose_two`（304）、`MFoldTwist`（61）、`MFoldTwist.toTwist`（62）、`TameChar.normQ`（56）、`Twist.toTameChar`（58）、`a`（48）、`b`（47）、`directionAmount`（62）、`f`（49）、`hasLogBound_mul`（52）、`instHasLogBoundCastRealMHAddHDivLogXOfNatIteEqBoolTrue`（60）、`instHasLogBoundCastRealTHAddHMulOfNatLogXIteEqBoolTrue`（64）、`instHasLogBoundExp`（47）、`instOneMFoldTwist`（63）、`k`（48）、`le_constantBound`（16）、`le_of_hasLogBound`（53）、`liftDeterminant`（483）、`logB`（46）、`logX`（46）、`logX₁`（46）、`m`（46）、`mainAmount`（66）、`quotientRatio`（207）、`scale_inequalities`（54）、`t`（47）、`targetDim`（306）、`x₁`（47）、`HeightLe`（4）、`HeightLe.mono`（5）、`HeightLe.mul`（5）、`HeightLe.pow`（9）、`HeightLe.prod`（8）、`Parameters`（1）、`Parameters.constantBound`（12）、`Parameters.d`（2）、`Parameters.q₀`（2）、`PrimePadicIso`（1）、`PrimePadicIso.iso`（3）、`PrimePadicIso.prime`（2）
+閉包が 500 未満の入力（43）：`Data`（45）、`HasLogBound.pos`（50）、`HasSmallRatios`（92）、`HasSmallRatios.heightLe_inv_rpow_mul_prod_quotientRatio_choose_two`（304）、`MFoldTwist`（61）、`MFoldTwist.toTwist`（62）、`TameChar.normQ`（56）、`Twist.toTameChar`（58）、`a`（48）、`b`（47）、`directionAmount`（62）、`f`（49）、`hasLogBound_mul`（52）、`instHasLogBoundCastRealMHAddHDivLogXOfNatIteEqBoolTrue`（60）、`instHasLogBoundCastRealTHAddHMulOfNatLogXIteEqBoolTrue`（64）、`instHasLogBoundExp`（47）、`instOneMFoldTwist`（63）、`k`（48）、`le_constantBound`（16）、`le_of_hasLogBound`（53）、`liftDeterminant`（484）、`logB`（46）、`logX`（46）、`logX₁`（46）、`m`（46）、`mainAmount`（66）、`quotientRatio`（207）、`scale_inequalities`（54）、`t`（47）、`targetDim`（306）、`x₁`（47）、`HeightLe`（4）、`HeightLe.mono`（5）、`HeightLe.mul`（5）、`HeightLe.pow`（9）、`HeightLe.prod`（8）、`Parameters`（1）、`Parameters.constantBound`（12）、`Parameters.d`（2）、`Parameters.q₀`（2）、`PrimePadicIso`（1）、`PrimePadicIso.iso`（3）、`PrimePadicIso.prime`（2）
 
 目印：`Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`、`CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`、`sharpnessVacuumScale_spec`、`exists_isRegularFamily`
 
@@ -5527,22 +5527,22 @@ flowchart TD
 
 |  | 1 | 2 |
 |---|---:|---:|
-| 1 `exists_chainDeterminant_one_div_eq` | — | 569 |
-| 2 `chainDeterminant` | 569 | — |
+| 1 `exists_chainDeterminant_one_div_eq` | — | 570 |
+| 2 `chainDeterminant` | 570 | — |
 
 == single-inputs
 ## grh-snapshot：exists_hasSmallRatios_heightLe_liftDeterminant_div の直接の入力
 
-根 `exists_hasSmallRatios_heightLe_liftDeterminant_div`（LowerBound.Twist.LongForms:147）。根の閉包（New の中の辺）：New の宣言 7736。直接使う New の宣言 29、Lib・Mathlib の宣言 0。
+根 `exists_hasSmallRatios_heightLe_liftDeterminant_div`（LowerBound.Twist.LongForms:147）。根の閉包（New の中の辺）：New の宣言 7742。直接使う New の宣言 29、Lib・Mathlib の宣言 0。
 
 | 入力 | 場所 | 種類 | 閉包（New） | この入力だけ | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | sharpnessVacuumScale_spec | exists_isRegularFamily | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `heightLe_liftDeterminant_ratio` | LowerBound.ComparisonHeights.LiftVolumeHeight:765 | thm | 5845 | 4257 | ○ | ○ | ○ |  | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. |
-| `exists_isRegularFamily` | GoodTwists.FitTwistsExist:508 | thm | 3421 | 1890 |  |  |  | ○ | **Twists with few congruences.** All data `D` have a regular family of `m`-fold twists `θ κ`, one for each pair `κ` of a prime `ℓ` and an isomorphism `ℂ ≃ ℚ̄_ℓ`. |
-| `IsRegularFamily.toHasSmallRatios` | GoodTwists.Statement:109 | thm | 558 | 1 |  |  |  |  |  |
-| `IsRegularFamily` | GoodTwists.Statement:106 | inductive | 557 | 58 |  |  |  |  | A family of `m`-fold twists `θ ι`, one for each prime `ℓ` and `ι : ℂ ≃ ℚ̄_ℓ`, is regular if it has small ratios (`HasSmallRatios`) and, for `1 ≤ j ≤ m`, the `j`-th powers `(θ ι).powTwist j` have denominators within the budget `denominatorBu |
+| `heightLe_liftDeterminant_ratio` | LowerBound.ComparisonHeights.LiftVolumeHeight:784 | thm | 5849 | 4259 | ○ | ○ | ○ |  | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. |
+| `exists_isRegularFamily` | GoodTwists.FitTwistsExist:561 | thm | 3425 | 1892 |  |  |  | ○ | **Twists with few congruences.** All data `D` have a regular family of `m`-fold twists `θ κ`, one for each pair `κ` of a prime `ℓ` and an isomorphism `ℂ ≃ ℚ̄_ℓ`. |
+| `IsRegularFamily.toHasSmallRatios` | GoodTwists.Statement:117 | thm | 559 | 1 |  |  |  |  |  |
+| `IsRegularFamily` | GoodTwists.Statement:114 | inductive | 558 | 58 |  |  |  |  | A family of `m`-fold twists `θ ι`, one for each prime `ℓ` and `ι : ℂ ≃ ℚ̄_ℓ`, is regular if it has small ratios (`HasSmallRatios`) and, for `1 ≤ j ≤ m`, the `j`-th powers `(θ ι).powTwist j` have denominators within the budget `denominatorBu |
 
-閉包が 500 未満の入力（25）：`Data`（45）、`E`（47）、`HasLogBound.pos`（50）、`HasSmallRatios`（92）、`LiftIndex`（47）、`MFoldTwist`（61）、`a`（48）、`denominatorBudget`（58）、`directionAmount`（62）、`errorUnit`（54）、`f`（49）、`instHasLogBoundCastRealKHAddHMulOfNatLogXIteEqBoolTrueNeg`（91）、`instNumberFieldE`（48）、`instOneMFoldTwist`（63）、`k`（48）、`liftDeterminant`（483）、`logB`（46）、`logX`（46）、`m`（46）、`targetDim`（306）、`towerExp`（46）、`HeightLe`（4）、`Parameters`（1）、`Parameters.instFieldE`（8）、`PrimePadicIso`（1）
+閉包が 500 未満の入力（25）：`Data`（45）、`E`（47）、`HasLogBound.pos`（50）、`HasSmallRatios`（92）、`LiftIndex`（47）、`MFoldTwist`（61）、`a`（48）、`denominatorBudget`（58）、`directionAmount`（62）、`errorUnit`（54）、`f`（49）、`instHasLogBoundCastRealKHAddHMulOfNatLogXIteEqBoolTrueNeg`（91）、`instNumberFieldE`（48）、`instOneMFoldTwist`（63）、`k`（48）、`liftDeterminant`（484）、`logB`（46）、`logX`（46）、`m`（46）、`targetDim`（306）、`towerExp`（46）、`HeightLe`（4）、`Parameters`（1）、`Parameters.instFieldE`（8）、`PrimePadicIso`（1）
 
 目印：`Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`、`CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`、`sharpnessVacuumScale_spec`、`exists_isRegularFamily`
 
@@ -5550,72 +5550,70 @@ flowchart TD
 
 |  | 1 | 2 | 3 | 4 |
 |---|---:|---:|---:|---:|
-| 1 `heightLe_liftDeterminant_ratio` | — | 1531 | 558 | 557 |
-| 2 `exists_isRegularFamily` | 1531 | — | 557 | 557 |
-| 3 `toHasSmallRatios` | 558 | 557 | — | 557 |
-| 4 `IsRegularFamily` | 557 | 557 | 557 | — |
+| 1 `heightLe_liftDeterminant_ratio` | — | 1533 | 559 | 558 |
+| 2 `exists_isRegularFamily` | 1533 | — | 558 | 558 |
+| 3 `toHasSmallRatios` | 559 | 558 | — | 558 |
+| 4 `IsRegularFamily` | 558 | 558 | 558 | — |
 
 == cost-inputs
 ## grh-snapshot：heightLe_liftDeterminant_ratio の直接の入力
 
-根 `heightLe_liftDeterminant_ratio`（LowerBound.ComparisonHeights.LiftVolumeHeight:765）。根の閉包（New の中の辺）：New の宣言 5845。直接使う New の宣言 108、Lib・Mathlib の宣言 19。
+根 `heightLe_liftDeterminant_ratio`（LowerBound.ComparisonHeights.LiftVolumeHeight:784）。根の閉包（New の中の辺）：New の宣言 5849。直接使う New の宣言 106、Lib・Mathlib の宣言 19。
 
 | 入力 | 場所 | 種類 | 閉包（New） | この入力だけ | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | sharpnessVacuumScale_spec | exists_isRegularFamily | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `isComparisonOperator_comparisonOp` | LowerBound.ComparisonHeights.LiftVolumeHeight:575 | thm | 5111 | 3798 |  |  |  |  | The operators `U_ϑ = comparisonOp j ϑ = n_Aut hk² glue_ϑ glue_ϑ*` on the forms on `V_j`, one for each twist `ϑ`, satisfy `IsComparisonOperator`. |
-| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.HeckeRatioHeightBounds:1167 | thm | 1784 | 602 | ○ | ○ | ○ |  | Let `θ ι` be `m`-fold twists, one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
-| `IsComparisonOperator.norm_map_det_liftCompression_le` | LowerBound.ComparisonHeights.LiftVolumeHeight:732 | thm | 624 | 46 |  |  |  |  | Let `U` be a comparison operator on the forms on `V_j`, the target of the `j`-th lift, and `pr U_1 = liftCompression U 1` its compression to the range of the untwisted lift. |
-| `IsComparisonOperator.norm_padic_det_liftCompression_le` | LowerBound.ComparisonHeights.LiftVolumeHeight:687 | thm | 566 | 3 |  |  |  |  | Let `ϑ` be a twist, ramified at a finite set `Q` of places with product of norms `ϑ.normQ`, and `ι` an isomorphism of `ℂ` with `ℚ̄_p` for a prime `p` that does not divide `ϑ.normQ`. |
-| `IsComparisonOperator.comparisonDet_spec` | LowerBound.ComparisonHeights.LiftVolumeHeight:657 | thm | 560 | 3 |  |  |  |  | Let `Θ_ϑ = D.goodLift ϑ j` be the theta lift at the twist `ϑ` to the forms on `V_j`. |
-| `IsRegularFamily.denominatorBound_spec` | GoodTwists.Statement:111 | thm | 558 | 1 |  |  |  |  |  |
-| `IsRegularFamily.toHasSmallRatios` | GoodTwists.Statement:109 | thm | 558 | 1 |  |  |  |  |  |
-| `IsRegularFamily` | GoodTwists.Statement:106 | inductive・主張 | 557 | 1 |  |  |  |  | A family of `m`-fold twists `θ ι`, one for each prime `ℓ` and `ι : ℂ ≃ ℚ̄_ℓ`, is regular if it has small ratios (`HasSmallRatios`) and, for `1 ≤ j ≤ m`, the `j`-th powers `(θ ι).powTwist j` have denominators within the budget `denominatorBu |
-| `IsDenominatorBound` | GoodTwists.Statement:77 | inductive | 540 | 1 |  |  |  |  | The reals `γ ℓ`, one for each prime `ℓ`, bound the logarithms of the denominators (`HasDenominatorsLe`) for the `j`-th powers of the twists `θ ι`, and their sum stays within the budget `denominatorBudget`. |
-| `HasDenominatorsLe.clearsProjection` | GoodTwists.Statement:66 | thm | 529 | 1 |  |  |  |  |  |
-| `HasDenominatorsLe` | GoodTwists.Statement:56 | inductive | 528 | 30 |  |  |  |  | At `ι` and for the twist `ϑ`, two bounds hold. |
-| `comparisonOp` | LowerBound.ComparisonHeights.LiftVolumeHeight:207 | def | 524 | 111 |  |  |  |  | The operator `U_ϑ = n_Aut hk² glue_ϑ glue_ϑ*` on the forms on `V_j`. |
-| `IsComparisonOperator.ratio_ne_zero` | LowerBound.ComparisonHeights.LiftVolumeHeight:185 | thm | 516 | 1 |  |  |  |  |  |
-| `IsComparisonOperator` | LowerBound.ComparisonHeights.LiftVolumeHeight:178 | inductive | 515 | 1 |  |  |  |  | A comparison operator for the lift from `W_j`: a family of operators `U_ϑ` on the forms on `V_j` through which the lifts `Θ_ϑ = D.goodLift ϑ j` at the twists `ϑ` are compared with the untwisted one. |
+| `isComparisonOperator_comparisonOp` | LowerBound.ComparisonHeights.LiftVolumeHeight:575 | thm | 5114 | 3800 |  |  |  |  | The operators `U_ϑ = comparisonOp j ϑ = n_Aut hk² glue_ϑ glue_ϑ*` on the forms on `V_j`, one for each twist `ϑ`, satisfy `IsComparisonOperator`. |
+| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.HeckeRatioHeightBounds:1175 | thm | 1785 | 602 | ○ | ○ | ○ |  | Let `θ ι` be `m`-fold twists, one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
+| `_private.New.LowerBound.ComparisonHeights.LiftVolumeHeight.0.New.Data.heightLe_det_liftCompression_div` | LowerBound.ComparisonHeights.LiftVolumeHeight:765 | thm | 640 | 53 |  |  |  |  | Assemble the archimedean bound of the fixed denominator and the projection bounds at each finite place into a height bound for the quotient. |
+| `IsComparisonOperator.comparisonDet_spec` | LowerBound.ComparisonHeights.LiftVolumeHeight:657 | thm | 561 | 3 |  |  |  |  | Let `Θ_ϑ = D.goodLift ϑ j` be the theta lift at the twist `ϑ` to the forms on `V_j`. |
+| `IsRegularFamily.denominatorBound_spec` | GoodTwists.Statement:119 | thm | 559 | 1 |  |  |  |  |  |
+| `IsRegularFamily.toHasSmallRatios` | GoodTwists.Statement:117 | thm | 559 | 1 |  |  |  |  |  |
+| `IsRegularFamily` | GoodTwists.Statement:114 | inductive・主張 | 558 | 1 |  |  |  |  | A family of `m`-fold twists `θ ι`, one for each prime `ℓ` and `ι : ℂ ≃ ℚ̄_ℓ`, is regular if it has small ratios (`HasSmallRatios`) and, for `1 ≤ j ≤ m`, the `j`-th powers `(θ ι).powTwist j` have denominators within the budget `denominatorBu |
+| `IsDenominatorBound` | GoodTwists.Statement:77 | inductive | 541 | 1 |  |  |  |  | The reals `γ ℓ`, one for each prime `ℓ`, bound the logarithms of the denominators (`HasDenominatorsLe`) for the `j`-th powers of the twists `θ ι`, and their sum stays within the budget `denominatorBudget`. |
+| `HasDenominatorsLe.clearsProjection` | GoodTwists.Statement:66 | thm | 530 | 1 |  |  |  |  |  |
+| `HasDenominatorsLe` | GoodTwists.Statement:56 | inductive | 529 | 30 |  |  |  |  | At `ι` and for the twist `ϑ`, two bounds hold. |
+| `comparisonOp` | LowerBound.ComparisonHeights.LiftVolumeHeight:207 | def | 522 | 111 |  |  |  |  | The operator `U_ϑ = n_Aut hk² glue_ϑ glue_ϑ*` on the forms on `V_j`. |
+| `IsComparisonOperator.ratio_ne_zero` | LowerBound.ComparisonHeights.LiftVolumeHeight:185 | thm | 517 | 1 |  |  |  |  |  |
+| `IsComparisonOperator` | LowerBound.ComparisonHeights.LiftVolumeHeight:178 | inductive | 516 | 1 |  |  |  |  | A comparison operator for the lift from `W_j`: a family of operators `U_ϑ` on the forms on `V_j` through which the lifts `Θ_ϑ = D.goodLift ϑ j` at the twists `ϑ` are compared with the untwisted one. |
 
-閉包が 500 未満の入力（94）：`Data`（45）、`ChosenPlace`（54）、`E`（47）、`GoodForm`（197）、`HasSmallRatios.coprime`（93）、`LiftIndex`（47）、`MFoldTwist`（61）、`MFoldTwist.powTwist`（70）、`MFoldTwist.toTwist`（62）、`PrincipalForm`（122）、`RowIndex`（55）、`TameChar`（54）、`TameChar.one`（60）、`TameChar.pow`（62）、`Twist`（57）、`Twist.toTameChar`（58）、`a`（48）、`b`（47）、`chosenGL`（68）、`chosenLevel`（56）、`chosenPlace`（55）、`comparisonDet`（482）、`denominatorBudget`（58）、`descentPair`（282）、`directionAmount`（62）、`errorUnit`（54）、`e₀`（79）、`f`（49）、`goodLift`（449）、`hasGap_paramW`（197）、`hasLogBound_add`（52）、`hasLogBound_f`（92）、`hasLogBound_mul`（52）、`heckeValueProd`（290）、`instDecidableEqRowIndex`（56）、`instFiniteComplexSubtypeFormERowIndexOfHCParamWMemSubmodulePrincipalForm`（137）、`instFintypeRowIndex`（56）、`instHasLogBoundCastRealAHAddLogBLogX`（66）、`instHasLogBoundCastRealKHAddHMulOfNatLogXIteEqBoolTrueNeg`（91）、`instHasLogBoundCastRealMHAddHDivLogXOfNatIteEqBoolTrue`（60）、`instHasLogBoundCastRealRHAddHMulOfNatLogXIteEqBoolTrue`（60）、`instHasLogBoundExp`（47）、`instHasLogBoundHDivRealHAddOfInv`（53）、`instHasLogBoundHPowRealNatHMulCast`（52）、`instHasLogBoundLogBLog`（58）、`instHasLogBoundOfNatRealIteEqBoolTrue`（53）、`instHasLogLowerInvRealNegOfHasLogUpper`（53）、`instHasLogUpperInvRealNegOfHasLogLower`（53）、`instNumberFieldE`（48）、`instOneMFoldTwist`（63）、`instOneTwist`（58）、`k`（48）、`le_constantBound`（16）、`le_of_hasLogBound`（53）、`liftCompression`（480）、`liftDeterminant`（483）、`logB`（46）、`logX`（46）、`logX₁`（46）、`m`（46）、`mFoldTwist_one_pow`（72）、`paramW`（111）、`principalRep`（190）、`r`（46）、`regularDenominatorBound`（82）、`scale_inequalities`（54）、`signsW`（106）、`spaceW`（109）、`t`（47）、`targetDim`（306）、`targetDim_eq_finrank_goodForm_spaceW`（405）、`towerExp`（46）、`x₁`（47）、`DescentPair.FormV`（14）、`DescentPair.columnCount`（4）、`DescentPair.detExp`（3）、`DescentPair.incl`（2）、`DescentPair.residueLevelChar`（9）、`DescentPair.toLevelPlaces`（2）、`HeightLe`（4）、`HeightLe.mono`（5）、`HeightLe.mul`（5）、`HeightLe.of_mul_le`（5）、`HeightLe.pow`（9）、`Parameters`（1）、`Parameters.constantBound`（12）、`Parameters.d`（2）、`Parameters.instCMTypeE`（23）、`Parameters.instFieldE`（8）、`Parameters.q₀`（2）、`PrimePadicIso`（1）、`PrimePadicIso.iso`（3）、`PrimePadicIso.prime`（2）、`descentResidueLevel`（3）
+閉包が 500 未満の入力（93）：`Data`（45）、`ChosenPlace`（54）、`E`（47）、`GoodForm`（197）、`HasSmallRatios.coprime`（93）、`LiftIndex`（47）、`MFoldTwist`（61）、`MFoldTwist.powTwist`（70）、`MFoldTwist.toTwist`（62）、`PrincipalForm`（122）、`RowIndex`（55）、`TameChar`（54）、`TameChar.one`（60）、`TameChar.pow`（62）、`Twist`（57）、`Twist.toTameChar`（58）、`a`（48）、`b`（47）、`chosenGL`（68）、`chosenLevel`（56）、`chosenPlace`（55）、`comparisonDet`（483）、`denominatorBudget`（58）、`descentPair`（282）、`directionAmount`（62）、`errorUnit`（54）、`e₀`（79）、`f`（49）、`goodLift`（450）、`hasGap_paramW`（198）、`hasLogBound_add`（52）、`hasLogBound_f`（92）、`hasLogBound_mul`（52）、`heckeValueProd`（290）、`instDecidableEqRowIndex`（56）、`instFiniteComplexSubtypeFormERowIndexOfHCParamWMemSubmodulePrincipalForm`（137）、`instFintypeRowIndex`（56）、`instHasLogBoundCastRealAHAddLogBLogX`（66）、`instHasLogBoundCastRealKHAddHMulOfNatLogXIteEqBoolTrueNeg`（91）、`instHasLogBoundCastRealMHAddHDivLogXOfNatIteEqBoolTrue`（60）、`instHasLogBoundCastRealRHAddHMulOfNatLogXIteEqBoolTrue`（60）、`instHasLogBoundExp`（47）、`instHasLogBoundHDivRealHAddOfInv`（53）、`instHasLogBoundHPowRealNatHMulCast`（52）、`instHasLogBoundLogBLog`（58）、`instHasLogBoundOfNatRealIteEqBoolTrue`（53）、`instHasLogLowerInvRealNegOfHasLogUpper`（53）、`instHasLogUpperInvRealNegOfHasLogLower`（53）、`instNumberFieldE`（48）、`instOneMFoldTwist`（63）、`instOneTwist`（58）、`k`（48）、`le_constantBound`（16）、`le_of_hasLogBound`（53）、`liftCompression`（481）、`liftDeterminant`（484）、`logB`（46）、`logX`（46）、`logX₁`（46）、`m`（46）、`mFoldTwist_one_pow`（72）、`paramW`（111）、`principalRep`（190）、`r`（46）、`regularDenominatorBound`（82）、`scale_inequalities`（54）、`signsW`（106）、`spaceW`（109）、`t`（47）、`targetDim`（306）、`targetDim_eq_finrank_goodForm_spaceW`（406）、`towerExp`（46）、`x₁`（47）、`DescentPair.FormV`（14）、`DescentPair.columnCount`（4）、`DescentPair.detExp`（3）、`DescentPair.incl`（2）、`DescentPair.residueLevelChar`（9）、`DescentPair.toLevelPlaces`（2）、`HeightLe`（4）、`HeightLe.mono`（5）、`HeightLe.mul`（5）、`HeightLe.pow`（9）、`Parameters`（1）、`Parameters.constantBound`（12）、`Parameters.d`（2）、`Parameters.instCMTypeE`（23）、`Parameters.instFieldE`（8）、`Parameters.q₀`（2）、`PrimePadicIso`（1）、`PrimePadicIso.iso`（3）、`PrimePadicIso.prime`（2）、`descentResidueLevel`（3）
 
 目印：`Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`、`CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`、`sharpnessVacuumScale_spec`、`exists_isRegularFamily`
 
 ### 入力どうしの重なり（閉包の共通部分の New の宣言の数）
 
-|  | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 `isComparisonOperator_comparisonOp` | — | 1112 | 574 | 555 | 555 | 501 | 501 | 501 | 499 | 496 | 496 | 524 | 515 | 515 |
-| 2 `heightLe_inv_heckeValueProd_div` | 1112 | — | 548 | 552 | 548 | 558 | 558 | 557 | 540 | 528 | 528 | 413 | 513 | 513 |
-| 3 `norm_map_det_liftCompression_le` | 574 | 548 | — | 559 | 556 | 495 | 495 | 495 | 495 | 494 | 494 | 336 | 515 | 515 |
-| 4 `norm_padic_det_liftCompression_le` | 555 | 552 | 559 | — | 556 | 499 | 499 | 499 | 499 | 495 | 495 | 336 | 515 | 515 |
-| 5 `comparisonDet_spec` | 555 | 548 | 556 | 556 | — | 495 | 495 | 495 | 495 | 494 | 494 | 336 | 515 | 515 |
-| 6 `denominatorBound_spec` | 501 | 558 | 495 | 499 | 495 | — | 557 | 557 | 540 | 528 | 528 | 316 | 495 | 495 |
-| 7 `toHasSmallRatios` | 501 | 558 | 495 | 499 | 495 | 557 | — | 557 | 540 | 528 | 528 | 316 | 495 | 495 |
-| 8 `IsRegularFamily` | 501 | 557 | 495 | 499 | 495 | 557 | 557 | — | 540 | 528 | 528 | 316 | 495 | 495 |
-| 9 `IsDenominatorBound` | 499 | 540 | 495 | 499 | 495 | 540 | 540 | 540 | — | 528 | 528 | 315 | 495 | 495 |
-| 10 `clearsProjection` | 496 | 528 | 494 | 495 | 494 | 528 | 528 | 528 | 528 | — | 528 | 314 | 494 | 494 |
-| 11 `HasDenominatorsLe` | 496 | 528 | 494 | 495 | 494 | 528 | 528 | 528 | 528 | 528 | — | 314 | 494 | 494 |
-| 12 `comparisonOp` | 524 | 413 | 336 | 336 | 336 | 316 | 316 | 316 | 315 | 314 | 314 | — | 316 | 316 |
-| 13 `ratio_ne_zero` | 515 | 513 | 515 | 515 | 515 | 495 | 495 | 495 | 495 | 494 | 494 | 316 | — | 515 |
-| 14 `IsComparisonOperator` | 515 | 513 | 515 | 515 | 515 | 495 | 495 | 495 | 495 | 494 | 494 | 316 | 515 | — |
+|  | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 `isComparisonOperator_comparisonOp` | — | 1113 | 577 | 556 | 502 | 502 | 502 | 500 | 497 | 497 | 522 | 516 | 516 |
+| 2 `heightLe_inv_heckeValueProd_div` | 1113 | — | 560 | 549 | 559 | 559 | 558 | 541 | 529 | 529 | 411 | 514 | 514 |
+| 3 `heightLe_det_liftCompression_div` | 577 | 560 | — | 557 | 506 | 506 | 506 | 505 | 496 | 496 | 334 | 516 | 516 |
+| 4 `comparisonDet_spec` | 556 | 549 | 557 | — | 496 | 496 | 496 | 496 | 495 | 495 | 334 | 516 | 516 |
+| 5 `denominatorBound_spec` | 502 | 559 | 506 | 496 | — | 558 | 558 | 541 | 529 | 529 | 314 | 496 | 496 |
+| 6 `toHasSmallRatios` | 502 | 559 | 506 | 496 | 558 | — | 558 | 541 | 529 | 529 | 314 | 496 | 496 |
+| 7 `IsRegularFamily` | 502 | 558 | 506 | 496 | 558 | 558 | — | 541 | 529 | 529 | 314 | 496 | 496 |
+| 8 `IsDenominatorBound` | 500 | 541 | 505 | 496 | 541 | 541 | 541 | — | 529 | 529 | 313 | 496 | 496 |
+| 9 `clearsProjection` | 497 | 529 | 496 | 495 | 529 | 529 | 529 | 529 | — | 529 | 312 | 495 | 495 |
+| 10 `HasDenominatorsLe` | 497 | 529 | 496 | 495 | 529 | 529 | 529 | 529 | 529 | — | 312 | 495 | 495 |
+| 11 `comparisonOp` | 522 | 411 | 334 | 334 | 314 | 314 | 314 | 313 | 312 | 312 | — | 314 | 314 |
+| 12 `ratio_ne_zero` | 516 | 514 | 516 | 516 | 496 | 496 | 496 | 496 | 495 | 495 | 314 | — | 516 |
+| 13 `IsComparisonOperator` | 516 | 514 | 516 | 516 | 496 | 496 | 496 | 496 | 495 | 495 | 314 | 516 | — |
 
 == aux-inputs
 ## grh-snapshot：exists_span_isAuxiliaryForm_eq_top の直接の入力
 
-根 `exists_span_isAuxiliaryForm_eq_top`（LowerBound.Twist.LongForms:64）。根の閉包（New の中の辺）：New の宣言 2411。直接使う New の宣言 77、Lib・Mathlib の宣言 26。
+根 `exists_span_isAuxiliaryForm_eq_top`（LowerBound.Twist.LongForms:64）。根の閉包（New の中の辺）：New の宣言 2413。直接使う New の宣言 77、Lib・Mathlib の宣言 26。
 
 | 入力 | 場所 | 種類 | 閉包（New） | この入力だけ | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | sharpnessVacuumScale_spec | exists_isRegularFamily | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `span_short_lifts_eq_top` | LowerBound.AuxiliaryForms.SpanningForms:849 | thm | 2343 | 813 | ○ |  |  |  | Short forms with integral lifts span the forms of principal level, for the given period transfer factors. |
-| `exists_firstPathPeriodTransfer` | LowerBound.AuxiliaryForms.SpanningForms:457 | thm | 1420 | 11 |  |  |  |  | The analytic period transfer provides the factors and the proportionality at the restriction point. |
-| `IsFirstPathPeriodTransfer` | LowerBound.AuxiliaryForms.SpanningForms:451 | def | 773 | 310 |  |  |  |  | The proportionality at the fixed restriction point after the period transfer. |
-| `normSqAt_goodProjTranslate_le` | ThetaLift.GoodProjectionLifts:212 | thm | 644 | 25 |  |  |  |  | Size of the good part, for the trivial twist, `σ ∈ Aut ℂ` and `s ∈ 𝖦`. |
-| `IsAuxiliaryForm` | LowerBound.Twist.LongForms:51 | inductive・主張 | 572 | 2 |  |  |  |  | A target form `y` is auxiliary for the scalars `γ ϑ`, one for each `m`-fold twist `ϑ`, if its lifts `γ ϑ • D.Θ ϑ y` are integral at primes not dividing `ϑ.normQ` and every conjugate of its lift `D.Θ 1 y` has squared norm at most `exp (2 x₁² |
-| `goodProjTranslate_mem_integralForm` | ThetaLift.GoodProjectionLifts:39 | thm | 565 | 1 |  |  |  |  | Passage to the good part keeps integrality. |
-| `lowerChainAtLevel` | ThetaLift.RowChain:455 | def | 551 | 20 |  |  |  |  | The map ι_μ with its target restricted to the space of algebraic forms on Y_m with level J_m (`New.Data.lastLevel`) and the character `New.Data.lastLevelChar`. |
+| `span_short_lifts_eq_top` | LowerBound.AuxiliaryForms.SpanningForms:844 | thm | 2345 | 813 | ○ |  |  |  | Short forms with integral lifts span the forms of principal level, for the given period transfer factors. |
+| `exists_firstPathPeriodTransfer` | LowerBound.AuxiliaryForms.SpanningForms:452 | thm | 1422 | 11 |  |  |  |  | The analytic period transfer provides the factors and the proportionality at the restriction point. |
+| `IsFirstPathPeriodTransfer` | LowerBound.AuxiliaryForms.SpanningForms:446 | def | 774 | 310 |  |  |  |  | The proportionality at the fixed restriction point after the period transfer. |
+| `normSqAt_goodProjTranslate_le` | ThetaLift.GoodProjectionLifts:212 | thm | 645 | 25 |  |  |  |  | Size of the good part, for the trivial twist, `σ ∈ Aut ℂ` and `s ∈ 𝖦`. |
+| `IsAuxiliaryForm` | LowerBound.Twist.LongForms:51 | inductive・主張 | 573 | 2 |  |  |  |  | A target form `y` is auxiliary for the scalars `γ ϑ`, one for each `m`-fold twist `ϑ`, if its lifts `γ ϑ • D.Θ ϑ y` are integral at primes not dividing `ϑ.normQ` and every conjugate of its lift `D.Θ 1 y` has squared norm at most `exp (2 x₁² |
+| `goodProjTranslate_mem_integralForm` | ThetaLift.GoodProjectionLifts:39 | thm | 566 | 1 |  |  |  |  | Passage to the good part keeps integrality. |
+| `lowerChainAtLevel` | ThetaLift.RowChain:455 | def | 552 | 20 |  |  |  |  | The map ι_μ with its target restricted to the space of algebraic forms on Y_m with level J_m (`New.Data.lastLevel`) and the character `New.Data.lastLevelChar`. |
 
-閉包が 500 未満の入力（70）：`Data`（45）、`ChosenPlace`（54）、`E`（47）、`HasAbsUpToNormPower`（64）、`HasAbsUpToNormPower.normDivExponent_spec`（74）、`InitIndex`（51）、`IsRamifiedRatio.apply_one`（107）、`IsRamifiedRatio.nonneg`（85）、`MFoldTwist`（61）、`MFoldTwist.toTwist`（62）、`PrincipalForm`（122）、`RowIndex`（55）、`TameChar.normQ`（56）、`TameChar.one`（60）、`TargetForm`（305）、`Twist.toTameChar`（58）、`Y`（57）、`b`（47）、`chosenGL`（68）、`chosenPlace`（55）、`columnsY`（66）、`e₀`（79）、`goodProjTranslate`（303）、`hasLogBound_add`（52）、`hasLogBound_mul`（52）、`instDecidableEqRowIndex`（56）、`instFintypeChosenPlace`（61）、`instFintypeRowIndex`（56）、`instHasLogBoundExp`（47）、`instHasLogBoundHPowRealNatHMulCast`（52）、`instHasLogBoundOfNatRealIteEqBoolTrue`（53）、`instIsCMFieldE`（50）、`instNumberFieldE`（48）、`instOneMFoldTwist`（63）、`isRamifiedRatio_turnRatio`（303）、`lastEntry`（58）、`lastLevelChar`（175）、`lastResidueLevel`（148）、`le_constantBound`（16）、`le_of_hasLogBound`（53）、`levelPlaces`（129）、`logB`（46）、`logX`（46）、`logX₁`（46）、`lowerChain`（468）、`m`（46）、`n`（50）、`normDivExponent`（67）、`paramW`（111）、`principalRep`（190）、`scale_inequalities`（54）、`shape`（54）、`signsY`（113）、`spaceY`（288）、`t`（47）、`towerExp`（46）、`turnRatio`（207）、`x`（47）、`x₁`（47）、`Parameters`（1）、`Parameters.constantBound`（12）、`Parameters.d`（2）、`Parameters.instCMTypeE`（23）、`Parameters.instFieldE`（8）、`Parameters.q₀`（2）、`PrimePadicIso`（1）、`PrimePadicIso.place`（4）、`PrimePadicIso.prime`（2）、`decEqBlockIndex`（2）、`instFintypeBlockIndex`（2）
+閉包が 500 未満の入力（70）：`Data`（45）、`ChosenPlace`（54）、`E`（47）、`HasAbsUpToNormPower`（64）、`HasAbsUpToNormPower.normDivExponent_spec`（74）、`InitIndex`（51）、`IsRamifiedRatio.apply_one`（107）、`IsRamifiedRatio.nonneg`（85）、`MFoldTwist`（61）、`MFoldTwist.toTwist`（62）、`PrincipalForm`（122）、`RowIndex`（55）、`TameChar.normQ`（56）、`TameChar.one`（60）、`TargetForm`（305）、`Twist.toTameChar`（58）、`Y`（57）、`b`（47）、`chosenGL`（68）、`chosenPlace`（55）、`columnsY`（66）、`e₀`（79）、`goodProjTranslate`（303）、`hasLogBound_add`（52）、`hasLogBound_mul`（52）、`instDecidableEqRowIndex`（56）、`instFintypeChosenPlace`（61）、`instFintypeRowIndex`（56）、`instHasLogBoundExp`（47）、`instHasLogBoundHPowRealNatHMulCast`（52）、`instHasLogBoundOfNatRealIteEqBoolTrue`（53）、`instIsCMFieldE`（50）、`instNumberFieldE`（48）、`instOneMFoldTwist`（63）、`isRamifiedRatio_turnRatio`（303）、`lastEntry`（58）、`lastLevelChar`（175）、`lastResidueLevel`（148）、`le_constantBound`（16）、`le_of_hasLogBound`（53）、`levelPlaces`（129）、`logB`（46）、`logX`（46）、`logX₁`（46）、`lowerChain`（469）、`m`（46）、`n`（50）、`normDivExponent`（67）、`paramW`（111）、`principalRep`（190）、`scale_inequalities`（54）、`shape`（54）、`signsY`（113）、`spaceY`（288）、`t`（47）、`towerExp`（46）、`turnRatio`（207）、`x`（47）、`x₁`（47）、`Parameters`（1）、`Parameters.constantBound`（12）、`Parameters.d`（2）、`Parameters.instCMTypeE`（23）、`Parameters.instFieldE`（8）、`Parameters.q₀`（2）、`PrimePadicIso`（1）、`PrimePadicIso.place`（4）、`PrimePadicIso.prime`（2）、`decEqBlockIndex`（2）、`instFintypeBlockIndex`（2）
 
 目印：`Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`、`CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`、`sharpnessVacuumScale_spec`、`exists_isRegularFamily`
 
@@ -5623,13 +5621,13 @@ flowchart TD
 
 |  | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 1 `span_short_lifts_eq_top` | — | 1409 | 773 | 606 | 558 | 551 | 551 |
-| 2 `exists_firstPathPeriodTransfer` | 1409 | — | 773 | 489 | 461 | 454 | 454 |
-| 3 `IsFirstPathPeriodTransfer` | 773 | 773 | — | 459 | 456 | 449 | 449 |
-| 4 `normSqAt_goodProjTranslate_le` | 606 | 489 | 459 | — | 560 | 564 | 551 |
-| 5 `IsAuxiliaryForm` | 558 | 461 | 456 | 560 | — | 557 | 551 |
-| 6 `goodProjTranslate_mem_integralForm` | 551 | 454 | 449 | 564 | 557 | — | 551 |
-| 7 `lowerChainAtLevel` | 551 | 454 | 449 | 551 | 551 | 551 | — |
+| 1 `span_short_lifts_eq_top` | — | 1411 | 774 | 607 | 559 | 552 | 552 |
+| 2 `exists_firstPathPeriodTransfer` | 1411 | — | 774 | 490 | 462 | 455 | 455 |
+| 3 `IsFirstPathPeriodTransfer` | 774 | 774 | — | 460 | 457 | 450 | 450 |
+| 4 `normSqAt_goodProjTranslate_le` | 607 | 490 | 460 | — | 561 | 565 | 552 |
+| 5 `IsAuxiliaryForm` | 559 | 462 | 457 | 561 | — | 558 | 552 |
+| 6 `goodProjTranslate_mem_integralForm` | 552 | 455 | 450 | 565 | 558 | — | 552 |
+| 7 `lowerChainAtLevel` | 552 | 455 | 450 | 552 | 552 | 552 | — |
 
 == quantities
 ## grh-snapshot：主要な量 main・rem・s_∞・s_fin・s_main の位置づけ
@@ -5880,8 +5878,8 @@ flowchart TD
 | 宣言 | 場所 | 種類 | 組 | 主張（式） | 役割 | 直接使う宣言 | 閉包に含む主な定理 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `directionAmount_mem_Icc` | NumberTheory.Size.PrimeSumRemainder:257 | thm | 式についての初等的な評価 | b·#Φ_a ≤ dir ≤ 25·f·b·log b | dir の大きさ。main の下からの評価へ | `le_mainAmount` | 主不等式 |
-| `heightLe_liftDeterminant_ratio` | LowerBound.ComparisonHeights.LiftVolumeHeight:765 | thm | 下界の側（C へ） | 一本の持ち上げの体積の比 Z_j(1)/Z_j(ϑ_ι^j) の高さ ≤ d·k·( log b·budget − dir ) | dir が d 倍になる | `exists_hasSmallRatios_heightLe_liftDeterminant_div` | 主不等式、下界 |
-| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.HeckeRatioHeightBounds:1167 | thm | 下界の側（C へ） | L 値の積の比の逆数の族の高さ ≤ 10·m·x₁ + k·(6·budget − dir) | dir が k 倍になる | `heightLe_liftDeterminant_ratio` | 主不等式、下界 |
+| `heightLe_liftDeterminant_ratio` | LowerBound.ComparisonHeights.LiftVolumeHeight:784 | thm | 下界の側（C へ） | 一本の持ち上げの体積の比 Z_j(1)/Z_j(ϑ_ι^j) の高さ ≤ d·k·( log b·budget − dir ) | dir が d 倍になる | `exists_hasSmallRatios_heightLe_liftDeterminant_div` | 主不等式、下界 |
+| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.HeckeRatioHeightBounds:1175 | thm | 下界の側（C へ） | L 値の積の比の逆数の族の高さ ≤ 10·m·x₁ + k·(6·budget − dir) | dir が k 倍になる | `heightLe_liftDeterminant_ratio` | 主不等式、下界 |
 | `heightLe_inv_ratio` | LowerBound.HeckeValues.HeckeRatioHeightBounds:931 | thm | 下界の側（C へ） | 主な組の L 値の比の逆数の族の高さ ≤ 6·budget − dir | ② と ④ を合わせて、dir（短い行の「大きさ − 整除性」）を一つの組について出す | `heightLe_inv_heckeValueProd_div` | 主不等式、下界 |
 | `exists_hasSmallRatios_heightLe_liftDeterminant_div` | LowerBound.Twist.LongForms:147 | thm | 下界の側（C へ） | 良いひねりの族があって、Z_j(1)/Z_j(ϑ_ι^j) の高さ ≤ d·( f·a·(log b)^4/m − k·dir ) | 良いひねりの族に当てはめた形 | `integral_forms_long_of_signedIndexAtLe` | 主不等式、下界 |
 | `heightLe_chainDeterminant_one_div` | LowerBound.Twist.LongForms:184 | thm | 下界の側（C へ） | （上を仮定して）鎖の体積の比 Z(1)/Z(ϑ_ι) の高さ ≤ d·( b + f·a·(log b)^4 − main ) | m 本分を足して、m·k·dir = main になる | `integral_forms_long_of_signedIndexAtLe` | 主不等式、下界 |
@@ -5905,7 +5903,7 @@ flowchart TD
 |---|---:|---:|---:|---:|---:|
 | `TameChar` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:262 | inductive | U(1) のアデールの、重さ 0 の保型指標で、有限個の素点の集合 Q の外で分岐の部分が自明なもの。自明な指標を含む | A character of U(1)(𝔸) of weight 0 whose tame part is supported on a finite set Q of places. | 417 |
 | `Twist` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:284 | inductive | そのうち、Q のどの素点でも実際に分岐しているもの（ひねり） | A twist: a tame character (`New.Data.TameChar`) whose tame part is non-trivial at every place of its set Q. | 256 |
-| `MFoldTwist` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:375 | inductive | そのうち、1 ≤ n ≤ m の冪がどれも Q で分岐しているもの（m 重のひねり）。鎖の j 本目に ϑ^j を使うため | An m-fold twist: a twist ϑ whose tame part has `tamePart w ^ n ≠ 1` for all w in Q and 1 ≤ n ≤ m. | 395 |
+| `MFoldTwist` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:375 | inductive | そのうち、1 ≤ n ≤ m の冪がどれも Q で分岐しているもの（m 重のひねり）。鎖の j 本目に ϑ^j を使うため | An m-fold twist: a twist ϑ whose tame part has `tamePart w ^ n ≠ 1` for all w in Q and 1 ≤ n ≤ m. | 396 |
 
 ### 2. ひねりを直接使う宣言：978（主張・型に出る 920、中身だけ 58）
 
@@ -5915,15 +5913,15 @@ flowchart TD
 |---|---:|---:|
 | `LowerBound.AuxiliaryForms` | 177 | 168 |
 | `LowerBound.Chain` | 160 | 153 |
-| `LowerBound.ComparisonOperator` | 96 | 75 |
+| `LowerBound.ComparisonOperator` | 95 | 74 |
 | `UpperBound.Seesaw` | 62 | 62 |
 | `GoodTwists.GaloisRepresentations` | 46 | 44 |
 | `NumberTheory.Fields` | 33 | 33 |
 | `GoodTwists.Selmer` | 32 | 29 |
 | `GoodTwists.FirstOrder` | 29 | 29 |
 | `ThetaLift.Chain` | 28 | 28 |
+| `LowerBound.ComparisonHeights` | 28 | 26 |
 | `ThetaLift.RowChain` | 28 | 28 |
-| `LowerBound.ComparisonHeights` | 27 | 25 |
 | `ThetaLift.Norms` | 20 | 20 |
 | `ThetaLift.RowLiftData` | 18 | 18 |
 | `LowerBound.HeckeValues` | 17 | 16 |
@@ -5964,16 +5962,16 @@ flowchart TD
 |---|---:|---:|---:|---:|
 | `Twist.toTameChar` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:286 | def | 332 |  |
 | `TameChar.Q` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:269 | def | 189 |  |
+| `TameChar.normQ` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:281 | def | 162 | The product of the norms of the places in the finite set Q of the tame character ϑ. |
 | `levelPlaces` | AutomorphicForm.Levels.TwistLevels:41 | def | 161 | The system of places (`New.LevelPlaces`) formed by the chosen places above p₀, p₁ and the places of the modulus Q of ϑ. |
-| `TameChar.normQ` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:281 | def | 161 | The product of the norms of the places in the finite set Q of the tame character ϑ. |
 | `gridModulus` | LowerBound.Chain.PathData:121 | def | 154 | The modulus `ϖ^{natB} Q` of the twist `ϑ`: the product of the chosen places to the power `D.natB`, times the product of the places of `ϑ`. |
 | `descentPair` | ThetaLift.RowLiftData:65 | def | 149 | The j-th descent pair (`New.DescentPair`) for ϑ: W = W_j of rank r, V = I_{r+t}, the character μ_j⁰ϑ of weight −w_j, and the places `New.Data.levelPlaces`. |
-| `MFoldTwist.toTwist` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:377 | def | 144 |  |
+| `MFoldTwist.toTwist` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:377 | def | 145 |  |
 | `TameChar.toAutChar` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:267 | def | 108 |  |
-| `EdgeTuple` | LowerBound.Chain.PathData:530 | def | 98 | A matrix modulo `𝔪` for each pair of nodes, where `𝔪` is `New.Data.gridModulus` of the twist `ϑ`. |
+| `EdgeTuple` | LowerBound.Chain.PathData:518 | def | 98 | A matrix modulo `𝔪` for each pair of nodes, where `𝔪` is `New.Data.gridModulus` of the twist `ϑ`. |
 | `TameChar.one` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:305 | def | 93 | The trivial character, as a tame character with empty set Q and trivial tame part. |
 | `instOneMFoldTwist` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:385 | def | 93 | The trivial twist is an m-fold twist, since its set Q is empty. |
-| `instOneTwist` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:290 | def | 90 | The trivial twist, with empty set Q and trivial tame part. |
+| `instOneTwist` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:290 | def | 91 | The trivial twist, with empty set Q and trivial tame part. |
 | `twistModulus` | AutomorphicForm.Levels.TwistLevels:59 | def | 87 | The modulus `ϖ^c Q` if `b` is `true` (the default) and `ϖ^c` if `b` is `false`. |
 | `TameChar.tamePart` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:271 | def | 85 |  |
 | `triangleModulus` | LowerBound.Chain.PathData:147 | def | 61 | The modulus at the nodes `(0, b)` of grid `z` (the triangle of that grid), used for the transposed lifts `New.Data.pointTransposedLift` between them: `𝔪₀ = ϖ Q`, with `Q` the product of the places of `ϑ`, if `z` is false, and `𝔟 = ϖ ^ D.nat |
@@ -5981,7 +5979,7 @@ flowchart TD
 | `lastResidueLevel` | ThetaLift.RowChain:177 | def | 56 | The group of reductions that cuts out the level on Y_m: the families in ∏_w GL(Y_m mod w), w over the level places, that are 1 at the chosen places above p₀, p₁ (the left summand) and block upper triangular at the places of Q (the right sum |
 | `TameChar.pow` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:364 | def | 56 | For a tame character ϑ and a natural number n, the tame character ϑⁿ, with the same set Q and tame part `ϑ.tamePart ^ n`. |
 | `liftKernel` | ThetaLift.ColumnLiftData:499 | def | 56 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
-| `gridChar` | LowerBound.Chain.PathData:233 | def | 55 | The character of U(1)(𝔸) of an edge of index `l` at an end of index type `n`. |
+| `gridChar` | LowerBound.Chain.PathData:221 | def | 55 | The character of U(1)(𝔸) of an edge of index `l` at an end of index type `n`. |
 | `liftTamePart` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:339 | def | 53 | The family of residue field characters ω_w^j ψ_w, with ω = `D.chiMLocal` and ψ = `ϑ.tamePart`; it is the tame part of μ_j⁰ϑ. |
 | `chainChar` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:381 | def | 53 | For a tame character ϑ and a natural number j, the character μ_j⁰ϑ^j of U(1)(𝔸), used for lift j of a chain. |
 | `Selmer.IsLiftSetting` | GoodTwists.GaloisRepresentations.SelmerHypotheses:642 | inductive | 51 | The descent pair `O` with the labels `c` is a lift setting for the twist `ϑ`. |
@@ -5990,20 +5988,20 @@ flowchart TD
 | `liftChar` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:336 | def | 41 | For a tame character ϑ and a natural number j, the character μ_j⁰ϑ of U(1)(𝔸). |
 | `TameChar.invAvatar` | GoodTwists.GaloisRepresentations.SelmerHypotheses:143 | def | 39 | The ℓ-adic avatar, through ι, of the base change to E of ϑ⁻¹: a character of the absolute Galois group of E with values in ℚ̄_ℓ. |
 | `goodLift` | ThetaLift.GoodLifts.TwistGoodLifts:28 | def | 39 | The theta lift `New.Data.singleLift` for the tame character `ϑ` and index `j`, restricted to the good forms. |
-| `NodeFamily` | LowerBound.Chain.PathData:535 | def | 36 | An invertible matrix modulo `𝔪` for each node. |
+| `NodeFamily` | LowerBound.Chain.PathData:523 | def | 36 | An invertible matrix modulo `𝔪` for each node. |
 | `Corner.IsTurn` | LowerBound.AuxiliaryForms.Turns:122 | inductive | 35 | The conditions under which the corner is a turn of a path whose other edges are `w`, for the twist `ϑ`. |
 
-### 4. ひねりに依存する宣言（推移的）：1124（New 1124、New 全体 11453 の 10%）
+### 4. ひねりに依存する宣言（推移的）：1124（New 1124、New 全体 11433 の 10%）
 
 | フォルダ | フォルダの宣言 | うち依存する | 割合（%） |
 |---|---:|---:|---:|
 | `LowerBound.AuxiliaryForms` | 353 | 195 | 55 |
-| `LowerBound.Chain` | 337 | 165 | 49 |
-| `LowerBound.ComparisonOperator` | 350 | 141 | 40 |
+| `LowerBound.Chain` | 334 | 165 | 49 |
+| `LowerBound.ComparisonOperator` | 349 | 140 | 40 |
 | `UpperBound.Seesaw` | 88 | 65 | 74 |
 | `GoodTwists.GaloisRepresentations` | 199 | 46 | 23 |
-| `NumberTheory.Fields` | 612 | 35 | 6 |
-| `LowerBound.ComparisonHeights` | 39 | 33 | 85 |
+| `NumberTheory.Fields` | 625 | 35 | 6 |
+| `LowerBound.ComparisonHeights` | 40 | 34 | 85 |
 | `GoodTwists.Selmer` | 539 | 32 | 6 |
 | `GoodTwists.FirstOrder` | 532 | 29 | 5 |
 | `ThetaLift.Chain` | 44 | 29 | 66 |
@@ -6017,14 +6015,14 @@ flowchart TD
 | `UpperBound.Divisibility` | 26 | 16 | 62 |
 | `ThetaLift.ColumnLiftData` | 53 | 15 | 28 |
 | `ThetaLift.ChainDatumExpansion` | 25 | 9 | 36 |
-| `GoodTwists.FitTwistsExist` | 20 | 9 | 45 |
+| `GoodTwists.FitTwistsExist` | 22 | 9 | 41 |
 | `JetEstimates.Divisibility` | 91 | 2 | 2 |
 | `JetEstimates.Kernels` | 28 | 2 | 7 |
 | `PoincareMap.LocalDensities` | 696 | 0 | 0 |
 | `ThetaLift.EdgePairs` | 245 | 0 | 0 |
 | `ThetaFunction.Vacuum` | 246 | 0 | 0 |
 | `PoincareMap.Terms` | 785 | 0 | 0 |
-| `ElementaryDivisors.FrobeniusFactors` | 47 | 0 | 0 |
+| `ElementaryDivisors.FrobeniusFactors` | 42 | 0 | 0 |
 | `PoincareMap.RemainingTerms` | 848 | 0 | 0 |
 | `Spanning.MainTerm` | 245 | 0 | 0 |
 | `NumberTheory.Size` | 124 | 0 | 0 |
@@ -6032,7 +6030,6 @@ flowchart TD
 | `PoincareMap.PoincareSeries` | 226 | 0 | 0 |
 | `Lattice.TwistedLattice` | 61 | 0 | 0 |
 | `ThetaLift.AuxiliaryPair` | 93 | 0 | 0 |
-| `ElementaryDivisors.InvariantAverage` | 72 | 0 | 0 |
 | `YoungDiagram.Weights` | 61 | 0 | 0 |
 | `GoodTwists.Lifting` | 479 | 0 | 0 |
 | `Setting.FieldsAndPlaces` | 68 | 0 | 0 |
@@ -6040,24 +6037,24 @@ flowchart TD
 | `ThetaLift.Descent` | 43 | 0 | 0 |
 | `PoincareMap.BesselFunctions` | 555 | 0 | 0 |
 | `Lattice.GradedLattices` | 21 | 0 | 0 |
-| `Exchange.LargeTriple` | 50 | 0 | 0 |
-| `ElementaryDivisors.Edges` | 43 | 0 | 0 |
-| `ElementaryDivisors.DeepForms` | 51 | 0 | 0 |
+| `Exchange.LargeTriple` | 51 | 0 | 0 |
+| `ElementaryDivisors.DeepForms` | 48 | 0 | 0 |
 | `PoincareMap.Abstract` | 48 | 0 | 0 |
 | `ThetaFunction.FormalGroup` | 270 | 0 | 0 |
 | `Exchange.RealVectors` | 56 | 0 | 0 |
+| `Lattice.Colength` | 20 | 0 | 0 |
 | `Exchange.RemovingPlanes` | 22 | 0 | 0 |
 | `AutomorphicForm.RamifiedSourceForms` | 47 | 0 | 0 |
 | `NumberTheory.Zeros` | 35 | 0 | 0 |
-| `Spanning.SecondMoment` | 23 | 0 | 0 |
 | `Setting.Magnitudes` | 86 | 0 | 0 |
 | `Lattice.StandardLines` | 33 | 0 | 0 |
-| `ElementaryDivisors.TwistingData` | 44 | 0 | 0 |
+| `ElementaryDivisors.TwistingData` | 40 | 0 | 0 |
 | `YoungDiagram.LiftIndicesAndLabels` | 34 | 0 | 0 |
+| `ElementaryDivisors.LeviSchurAlgebra` | 35 | 0 | 0 |
 | `Exchange.StableSpacesStandardData` | 24 | 0 | 0 |
 | `LowerBound.Exchange` | 89 | 0 | 0 |
-| `YoungDiagram.Parameters` | 70 | 0 | 0 |
-| `ElementaryDivisors.DefectCount` | 45 | 0 | 0 |
+| `YoungDiagram.Parameters` | 71 | 0 | 0 |
+| `ElementaryDivisors.DefectLatticePoints` | 30 | 0 | 0 |
 | `JetEstimates.Sharpness` | 57 | 0 | 0 |
 | `ThetaLift.AdmissibleTranslateCombinations` | 42 | 0 | 0 |
 | `Exchange.ExplicitMatching` | 41 | 0 | 0 |
@@ -6066,32 +6063,34 @@ flowchart TD
 | `Exchange.TheoremForPartners` | 33 | 0 | 0 |
 | `Setting.AdmissibleData` | 84 | 0 | 0 |
 | `Exchange.ConeImage` | 25 | 0 | 0 |
-| `ElementaryDivisors.ElementaryDivisorTheorem` | 81 | 0 | 0 |
 | `YoungDiagram.InsertBlock` | 41 | 0 | 0 |
-| `ElementaryDivisors.RootLemma` | 101 | 0 | 0 |
+| `ElementaryDivisors.LargeDegreeBounds` | 21 | 0 | 0 |
 | `AutomorphicForm.Spaces` | 25 | 0 | 0 |
 | `LowerBound.FalseLifts` | 134 | 0 | 0 |
 | `AutomorphicForm.HeckeEigensystems` | 46 | 0 | 0 |
+| `ElementaryDivisors.RootSubstitutions` | 59 | 0 | 0 |
+| `Spanning.SecondMoment` | 23 | 0 | 0 |
 | `ThetaLift.LiftLawsModuloN` | 24 | 0 | 0 |
 | `AutomorphicForm.HeckeEdges` | 43 | 0 | 0 |
-| `ElementaryDivisors.AveragingMap` | 34 | 0 | 0 |
+| `ElementaryDivisors.RootLemma` | 25 | 0 | 0 |
+| `ElementaryDivisors.Edges` | 30 | 0 | 0 |
 | `ElementaryDivisors.PieriCone` | 25 | 0 | 0 |
 
 ### 5. 主な部品とひねり
 
 | 部品 | 宣言 | 主張に現れる | 直接使う | 閉包に入る | 閉包の中で直接使う宣言 |
 |---|---:|---:|---:|---:|---:|
-| 主不等式 | `star_inequality` |  | ○ | ○ | 951 |
+| 主不等式 | `star_inequality` |  | ○ | ○ | 952 |
 | A(a) 短い保型形式 | `span_short_integralRamified_eq_top` | ○ | ○ | ○ | 163 |
 | A(b) 指数 | `indexLe_normalizedPoincare` | ○ | ○ | ○ | 229 |
 | B 十分な数 | `exists_le_finrank_iSup_map_goodPoincare` |  |  |  | 0 |
 | シーソー恒等式 | `seesaw_identity` | ○ | ○ | ○ | 124 |
 | 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` |  |  | ○ | 35 |
 | 合成持ち上げの整除性 | `localSourceModule_spec` | ○ | ○ | ○ | 92 |
-| 下界 C | `integral_forms_long` | ○ | ○ | ○ | 778 |
+| 下界 C | `integral_forms_long` | ○ | ○ | ○ | 779 |
 | 素数ごとのひねり（積公式） | `covolume_add_index_nonneg` |  |  |  | 0 |
 | 体積の比 | `heightLe_chainDeterminant_one_div` | ○ | ○ | ○ | 204 |
-| 一本の持ち上げの体積の比 | `heightLe_liftDeterminant_ratio` | ○ | ○ | ○ | 251 |
+| 一本の持ち上げの体積の比 | `heightLe_liftDeterminant_ratio` | ○ | ○ | ○ | 252 |
 | 主な組の L 値の比 | `heightLe_inv_ratio` | ○ | ○ | ○ | 94 |
 | 良いひねりの族 | `exists_isRegularFamily` | ○ | ○ | ○ | 203 |
 | 補助の保型形式 | `exists_span_isAuxiliaryForm_eq_top` | ○ | ○ | ○ | 379 |
@@ -6112,9 +6111,9 @@ flowchart TD
 
 | 記号 | Lean の宣言 | 場所 | 役割（注記） | 使う宣言 | フォルダ | 閉包に含む |
 |---|---:|---:|---:|---:|---:|---:|
-| x | `x`、`natX`、`logX` | Setting.AdmissibleData:178 | 素数の和の長さ。一番小さい尺度で、ほかの数の範囲を決める：m ∈ [√x, 2√x]、r ∈ [x^5, 3x^5]、a = x·b。主不等式の後では、算術級数の素数の和の誤差 R_{q₀}(x) の変数になる。証明の中の誤差の指数（x^34、x^99、x^200 など）は、どれも x の冪。 | 312（92） | NumberTheory 65、LowerBound 50、PoincareMap 39、Setting 35、GoodTwists 29 | ④ A(a) A(b) B C |
-| x₁ | `x₁`、`natX₁`、`logX₁` | Setting.AdmissibleData:181 | 二つ目の切れ目。(1) b-place 以外の素点の重さが a/x₁。(2) 素数の和 s_fin に効くのは ν ≤ x₁ だけで、上界の例外的な素数も p < x₁。(3) 良いひねりの族で、分岐した組の L 値の比の高さの上界が x₁。(4) rem の式に R(x₁) が現れる。 | 296（62） | NumberTheory 74、LowerBound 53、GoodTwists 32、PoincareMap 30、Setting 28 | ④ A(a) A(b) B C |
-| b | `b`、`natB`、`logB` | Setting.AdmissibleData:184 | b-place の重さ。一番大きい尺度で、誤差の単位 f·a·(log b)^k を決める。レベルの素数 p₀、p₁ は b^10〜b^11。自然数 natB の使い手が Determinant に多いのは、補助の保型形式のモジュラスが ϖ^b だから（格子の経路）。 | 396（183） | LowerBound 108、NumberTheory 78、Setting 43、PoincareMap 43、GoodTwists 34 | ② ④ A(a) A(b) B C |
+| x | `x`、`natX`、`logX` | Setting.AdmissibleData:178 | 素数の和の長さ。一番小さい尺度で、ほかの数の範囲を決める：m ∈ [√x, 2√x]、r ∈ [x^5, 3x^5]、a = x·b。主不等式の後では、算術級数の素数の和の誤差 R_{q₀}(x) の変数になる。証明の中の誤差の指数（x^34、x^99、x^200 など）は、どれも x の冪。 | 311（91） | NumberTheory 65、LowerBound 49、PoincareMap 39、Setting 35、GoodTwists 29 | ④ A(a) A(b) B C |
+| x₁ | `x₁`、`natX₁`、`logX₁` | Setting.AdmissibleData:181 | 二つ目の切れ目。(1) b-place 以外の素点の重さが a/x₁。(2) 素数の和 s_fin に効くのは ν ≤ x₁ だけで、上界の例外的な素数も p < x₁。(3) 良いひねりの族で、分岐した組の L 値の比の高さの上界が x₁。(4) rem の式に R(x₁) が現れる。 | 295（62） | NumberTheory 74、LowerBound 52、GoodTwists 32、PoincareMap 30、Setting 28 | ④ A(a) A(b) B C |
+| b | `b`、`natB`、`logB` | Setting.AdmissibleData:184 | b-place の重さ。一番大きい尺度で、誤差の単位 f·a·(log b)^k を決める。レベルの素数 p₀、p₁ は b^10〜b^11。自然数 natB の使い手が Determinant に多いのは、補助の保型形式のモジュラスが ϖ^b だから（格子の経路）。 | 399（185） | LowerBound 109、NumberTheory 78、Setting 43、PoincareMap 43、GoodTwists 36 | ② ④ A(a) A(b) B C |
 | a = x·b | `a` | Setting.AdmissibleData:221 | 長い行の長さ（a-place の一行目）で、素数の和の範囲 1 ≤ ν ≤ a。使う宣言の半分以上が上界（UpperBound）にある。下界には長い行が無いので、下界の側では誤差の単位 f·a·(log b)^k の中にだけ現れる。 | 148（70） | NumberTheory 54、YoungDiagram 21、UpperBound 19、PoincareMap 13、AutomorphicForm 12 | ④ A(a) A(b) B C |
 | 尺度の条件 | `constantBound_le`、`mul_log_logB_le_logX`、`logX_le_logX₁`、`logX₁_le_logB`、`log_logX₁_le_log_logB`、`dvd_natB` | Setting.AdmissibleData:105 | 尺度の間の不等式と、b が q₁·x₁ の倍数であること。直接使う宣言はそれぞれ数個で、どれもフォルダ Reduction/Data の中。そこで HasLogBound の形に直してから、全体で使う。b が q₁·x₁ の倍数なのは、重さ a/x₁ を q₁ の倍数の自然数にするため。 | 4（0） | Setting 4 | ④ A(a) A(b) B C |
 
@@ -6126,13 +6125,13 @@ flowchart TD
 
 | 記号 | Lean の宣言 | 場所 | 役割（注記） | 使う宣言 | フォルダ | 閉包に含む |
 |---|---:|---:|---:|---:|---:|---:|
-| m | `m` | Setting.AdmissibleData:115 | 鎖の中のテータ持ち上げの本数。X_0 → … → X_m、Y_0 → … → Y_m の長さ。主不等式 m·rem ≤ … の m で、大きいほど強い。m ∈ [√x, 2√x] で、2 の冪（2^s = m^22 が体 E を決める）。使う宣言は UpperBound・Determinant・OneLift にほぼ同じ数ずつあり、鎖を扱う所のどこにでも現れる。 | 854（567） | LowerBound 456、ThetaLift 90、NumberTheory 61、YoungDiagram 59、UpperBound 57 | ④ A(a) A(b) B C |
-| r | `r` | Setting.AdmissibleData:117 | 目標の階数。目標の保型形式が載る空間 Y_0 と、一本ずつの持ち上げの空間 W_j の階数。r ∈ [x^5, 3x^5] で、3 の冪（奇数であることを使う）。 | 349（117） | LowerBound 150、GoodTwists 56、YoungDiagram 51、PoincareMap 33、ThetaLift 20 | ② ④ A(a) A(b) B C |
-| k = r + 1 − m | `k` | Setting.AdmissibleData:206 | 源の階数（X_0 の階数 n_0）。main = m·k·dir の k で、短い行が各素点に k 本あることから来る。主な組が k/2 個であることにも現れる。 | 318（123） | YoungDiagram 77、LowerBound 76、PoincareMap 47、GoodTwists 25、NumberTheory 21 | ④ A(a) A(b) B C |
-| t = 5r | `t` | Setting.AdmissibleData:209 | 隣り合う空間の階数の差が t + 1（n_{j+1} − n_j）。一本の持ち上げ W_j → V_j の行き先の階数は r + t。組 (ν, z) の z の上限。b-place の疎さの条件の範囲 k·t にも入る。 | 800（486） | LowerBound 323、ThetaLift 133、UpperBound 110、YoungDiagram 87、GoodTwists 76 | ② ④ A(a) A(b) B C |
+| m | `m` | Setting.AdmissibleData:115 | 鎖の中のテータ持ち上げの本数。X_0 → … → X_m、Y_0 → … → Y_m の長さ。主不等式 m·rem ≤ … の m で、大きいほど強い。m ∈ [√x, 2√x] で、2 の冪（2^s = m^22 が体 E を決める）。使う宣言は UpperBound・Determinant・OneLift にほぼ同じ数ずつあり、鎖を扱う所のどこにでも現れる。 | 855（569） | LowerBound 457、ThetaLift 90、NumberTheory 61、YoungDiagram 58、UpperBound 57 | ④ A(a) A(b) B C |
+| r | `r` | Setting.AdmissibleData:117 | 目標の階数。目標の保型形式が載る空間 Y_0 と、一本ずつの持ち上げの空間 W_j の階数。r ∈ [x^5, 3x^5] で、3 の冪（奇数であることを使う）。 | 347（117） | LowerBound 149、GoodTwists 56、YoungDiagram 50、PoincareMap 33、ThetaLift 20 | ② ④ A(a) A(b) B C |
+| k = r + 1 − m | `k` | Setting.AdmissibleData:206 | 源の階数（X_0 の階数 n_0）。main = m·k·dir の k で、短い行が各素点に k 本あることから来る。主な組が k/2 個であることにも現れる。 | 318（124） | LowerBound 76、YoungDiagram 76、PoincareMap 47、GoodTwists 26、NumberTheory 21 | ④ A(a) A(b) B C |
+| t = 5r | `t` | Setting.AdmissibleData:209 | 隣り合う空間の階数の差が t + 1（n_{j+1} − n_j）。一本の持ち上げ W_j → V_j の行き先の階数は r + t。組 (ν, z) の z の上限。b-place の疎さの条件の範囲 k·t にも入る。 | 797（485） | LowerBound 321、ThetaLift 133、UpperBound 110、YoungDiagram 86、GoodTwists 76 | ② ④ A(a) A(b) B C |
 | n_j = k + j(t+1) | `n` | Setting.AdmissibleData:231 | 上の鎖の空間 X_j の階数。使う宣言の七割が上界（UpperBound）。 | 575（372） | UpperBound 124、AutomorphicForm 102、ThetaLift 101、LowerBound 86、YoungDiagram 65 | A(a) A(b) B C |
 | k + j − 1 | `posRank` | Setting.AdmissibleData:241 | W_j の符号（正の個数）。一本の持ち上げと比較作用素（OneLift）でだけ使う。 | 71（33） | LowerBound 54、ThetaLift 7、YoungDiagram 7、PoincareMap 2、AutomorphicForm 1 | A(a) A(b) B C |
-| Δ = 2r^8 | `gap`、`halfGap`、`reducedHalfGap`、`liftWeight`、`shiftedWeight` | Setting.AdmissibleData:215 | 持ち上げの指標の重さ w_j(τ) = w(τ) + (j + 1/2)Δ を、j ごとに離すための間隔。図形の列の高さの違いを分けて、持ち上げが消えないようにする（解釈）。reducedHalfGap は比較作用素（OneLift/ComparisonOperator）でだけ使う。 | 357（174） | LowerBound 134、YoungDiagram 90、GoodTwists 41、NumberTheory 27、ThetaLift 23 | A(a) A(b) B C |
+| Δ = 2r^8 | `gap`、`halfGap`、`reducedHalfGap`、`liftWeight`、`shiftedWeight` | Setting.AdmissibleData:215 | 持ち上げの指標の重さ w_j(τ) = w(τ) + (j + 1/2)Δ を、j ごとに離すための間隔。図形の列の高さの違いを分けて、持ち上げが消えないようにする（解釈）。reducedHalfGap は比較作用素（OneLift/ComparisonOperator）でだけ使う。 | 359（176） | LowerBound 134、YoungDiagram 91、GoodTwists 42、NumberTheory 27、ThetaLift 23 | A(a) A(b) B C |
 | m、r の条件 | `m_mem`、`r_mem`、`binaryPowerIndex_spec`、`ternaryPowerIndex_spec`、`towerExp_le` | Setting.AdmissibleData:121 | m、r の範囲と、2 の冪・3 の冪であること。m が 2 の冪であることは、体 E の決め方のほか、上界の整除性（例外的な素数でのフロベニウスの位数が m で割れる）で使う。r が 3 の冪であることは、r が奇数で t が奇数であることに使う。 | 14（0） | Setting 10、NumberTheory 2、GoodTwists 1、OneSidedBound 1 | ④ A(a) A(b) B C |
 
 ### 体と無限素点：E、Φ、f、q₁
@@ -6141,11 +6140,11 @@ E と Φ は、ほとんどすべての対象の型に入っているので、�
 
 | 記号 | Lean の宣言 | 場所 | 役割（注記） | 使う宣言 | フォルダ | 閉包に含む |
 |---|---:|---:|---:|---:|---:|---:|
-| s | `towerExp` | Setting.AdmissibleData:119 | 2^s = m^22 となる指数。体 E = P.E s を選ぶ。体が m とともに大きくなる（無限素点の数 f が増える）。 | 2183（1804） | LowerBound 669、GoodTwists 367、NumberTheory 287、ThetaLift 261、AutomorphicForm 195 | ② ④ A(a) A(b) B C |
-| E = K(ζ_{q₁}) | `E` | Setting.AdmissibleData:187 | 虚二次体 K の上の円分拡大（CM 体）。エルミート空間、ユニタリ群、保型形式、テータ核は、すべて E の上で定義される。使う宣言 約 2,000 のうち、八割は主張に E が現れる。 | 2070（1731） | LowerBound 669、GoodTwists 366、ThetaLift 260、NumberTheory 228、AutomorphicForm 195 | ② ④ A(a) A(b) B C |
-| Φ | `Φ` | Setting.AdmissibleData:190 | E の無限素点の集合。Gal(E/K) ≅ (ℤ/q₁)^× と同一視され、群になる。重さ・ヤング図形・jet の微分の階数は、どれも Φ の元ごとに与える。素点を整数の類で動かす操作（相手の素点 −ντ）ができるのは、Φ が群だからである。 | 879（686） | LowerBound 222、NumberTheory 173、YoungDiagram 106、UpperBound 79、AutomorphicForm 68 | ② ④ A(a) A(b) B C |
-| f = #Φ | `f` | Setting.AdmissibleData:197 | 無限素点の数。誤差の単位 f·a·(log b)^k と、主不等式の右辺に現れる。 | 216（108） | LowerBound 50、NumberTheory 36、PoincareMap 25、UpperBound 21、ThetaLift 20 | ② ④ A(a) A(b) B C |
-| q₁ | `q₁` | Setting.AdmissibleData:193 | ζ の位数。q₁ = q₀·(3·l₀·m^22)。使う宣言は Derivatives（テータ関数の体、指標の存在）と Congruences（円分指標）に集まる。 | 42（11） | GoodTwists 12、ThetaFunction 7、Setting 5、LowerBound 5、JetEstimates 5 | ④ A(a) A(b) B C |
+| s | `towerExp` | Setting.AdmissibleData:119 | 2^s = m^22 となる指数。体 E = P.E s を選ぶ。体が m とともに大きくなる（無限素点の数 f が増える）。 | 2185（1805） | LowerBound 667、GoodTwists 369、NumberTheory 287、ThetaLift 261、AutomorphicForm 195 | ② ④ A(a) A(b) B C |
+| E = K(ζ_{q₁}) | `E` | Setting.AdmissibleData:187 | 虚二次体 K の上の円分拡大（CM 体）。エルミート空間、ユニタリ群、保型形式、テータ核は、すべて E の上で定義される。使う宣言 約 2,000 のうち、八割は主張に E が現れる。 | 2072（1732） | LowerBound 667、GoodTwists 368、ThetaLift 260、NumberTheory 228、AutomorphicForm 195 | ② ④ A(a) A(b) B C |
+| Φ | `Φ` | Setting.AdmissibleData:190 | E の無限素点の集合。Gal(E/K) ≅ (ℤ/q₁)^× と同一視され、群になる。重さ・ヤング図形・jet の微分の階数は、どれも Φ の元ごとに与える。素点を整数の類で動かす操作（相手の素点 −ντ）ができるのは、Φ が群だからである。 | 880（687） | LowerBound 222、NumberTheory 173、YoungDiagram 107、UpperBound 79、AutomorphicForm 68 | ② ④ A(a) A(b) B C |
+| f = #Φ | `f` | Setting.AdmissibleData:197 | 無限素点の数。誤差の単位 f·a·(log b)^k と、主不等式の右辺に現れる。 | 218（110） | LowerBound 51、NumberTheory 36、PoincareMap 25、UpperBound 21、ThetaLift 20 | ② ④ A(a) A(b) B C |
+| q₁ | `q₁` | Setting.AdmissibleData:193 | ζ の位数。q₁ = q₀·(3·l₀·m^22)。使う宣言は Derivatives（テータ関数の体、指標の存在）と Congruences（円分指標）に集まる。 | 43（11） | GoodTwists 12、ThetaFunction 7、LowerBound 6、Setting 5、JetEstimates 5 | ④ A(a) A(b) B C |
 | rd_E | `rootDisc` | Setting.AdmissibleData:203 | E の根判別式。s_∞ の中の周期 Ω、レベル N の下端 N₋、定理 B の側の質量の計算（Spanning/Unfolding）に現れる。 | 13（7） | NumberTheory 7、PoincareMap 6 | A(a) A(b) B C |
 | −ν ↦ 素点 | `placeOfInt` | Setting.AdmissibleData:227 | 整数の類を素点に直す写像。素数の和の「相手の素点」−ντ を作る。使うのは、素数の和の式（Reduction/PrimeSums）、③ の側の勘定（UpperBound/Divisibility）、④（Derivatives/Sharpness）。 | 54（24） | NumberTheory 47、JetEstimates 5、YoungDiagram 1、UpperBound 1 | ④ A(a) A(b) C |
 
@@ -6155,7 +6154,7 @@ E と Φ は、ほとんどすべての対象の型に入っているので、�
 
 | 記号 | Lean の宣言 | 場所 | 役割（注記） | 使う宣言 | フォルダ | 閉包に含む |
 |---|---:|---:|---:|---:|---:|---:|
-| w(τ) | `weight`、`offWeight` | Setting.AdmissibleData:143 | 素点の重さ。b-place で b、それ以外で a/x₁。短い行の長さで、main の中の s_∞(w(τ))、s_fin(w(τ), τ) の引数。素数の和では、相手の素点の重さ w(−ντ) を引くので、相手が b-place かどうかで項の大きさが変わる。 | 147（59） | NumberTheory 58、YoungDiagram 28、LowerBound 22、JetEstimates 18、Setting 10 | ④ A(a) A(b) B C |
+| w(τ) | `weight`、`offWeight` | Setting.AdmissibleData:143 | 素点の重さ。b-place で b、それ以外で a/x₁。短い行の長さで、main の中の s_∞(w(τ))、s_fin(w(τ), τ) の引数。素数の和では、相手の素点の重さ w(−ντ) を引くので、相手が b-place かどうかで項の大きさが変わる。 | 146（59） | NumberTheory 58、YoungDiagram 27、LowerBound 22、JetEstimates 18、Setting 10 | ④ A(a) A(b) B C |
 | Φ_a | `aPlaces` | Setting.AdmissibleData:251 | 類が 1 mod q₀ の素点。長い行（長さ a）を置く素点で、rem の和の範囲。使う宣言の八割が上界（UpperBound）。② と ④ の閉包には入らない：下界の jet の評価は a-place を知らない。 | 83（38） | NumberTheory 40、YoungDiagram 20、AutomorphicForm 9、JetEstimates 6、UpperBound 4 | A(a) A(b) B C |
 | Φ_b | `bPlaces` | Setting.AdmissibleData:133 | 重さが b の素点の集合（データとして選ぶ）。使い手は四か所：(1) rem の式（a-place τ の相手 −ντ が b-place になるのは ν ≡ −1 mod q₀ のときで、ここから算術級数の素数の和 R_{q₀} が出る）、(2) ④（Derivatives/Sharpness：近い組 IsNearPair）、(3) 良いひねりの存在（Congruences/LocalLoss）、(4) 上界の整除性の勘定。 | 44（26） | NumberTheory 24、Setting 8、GoodTwists 8、JetEstimates 3、OneSidedBound 1 | ④ A(a) A(b) B C |
 | Φ_b の類は −1 | `placeClass_of_mem_bPlaces` | Setting.AdmissibleData:135 | b-place は類が −1 mod q₀。a-place（類 1）の相手 −ντ が b-place になる ν を、ν ≡ −1·(−1)… の合同条件で言えるようにする。使う宣言は 5 個（rem の式、④、良いひねり、上界の勘定）。 | 5（0） | NumberTheory 3、JetEstimates 1、GoodTwists 1 | ④ A(b) C |
@@ -6172,7 +6171,7 @@ E と Φ は、ほとんどすべての対象の型に入っているので、�
 
 | 記号 | Lean の宣言 | 場所 | 役割（注記） | 使う宣言 | フォルダ | 閉包に含む |
 |---|---:|---:|---:|---:|---:|---:|
-| M = p₀·p₁ | `M`、`levelPrime`、`piMBar` | Setting.AdmissibleData:248 | 主レベル。p₀、p₁ は b^10〜b^11 の素数、π_M は K の整数でノルムが M。役割は四つ：(1) 保型形式のレベル（選んだ素点＝π_M を割る素点。有限群 ∏ GL_r(𝔽_w)）、(2) 組と持ち上げの指標の分岐の部分 χ_M、(3) jet の変数の尺度 π̄_M·jetScale、(4) s_∞ の中の log(M/Ω)。使う宣言は Congruences・UpperBound・OneLift・Derivatives に広がる。 | 322（127） | LowerBound 60、NumberTheory 57、GoodTwists 55、ThetaLift 41、JetEstimates 37 | ② ④ A(a) A(b) B C |
+| M = p₀·p₁ | `M`、`levelPrime`、`piMBar` | Setting.AdmissibleData:248 | 主レベル。p₀、p₁ は b^10〜b^11 の素数、π_M は K の整数でノルムが M。役割は四つ：(1) 保型形式のレベル（選んだ素点＝π_M を割る素点。有限群 ∏ GL_r(𝔽_w)）、(2) 組と持ち上げの指標の分岐の部分 χ_M、(3) jet の変数の尺度 π̄_M·jetScale、(4) s_∞ の中の log(M/Ω)。使う宣言は Congruences・UpperBound・OneLift・Derivatives に広がる。 | 323（128） | LowerBound 60、NumberTheory 57、GoodTwists 56、ThetaLift 41、JetEstimates 37 | ② ④ A(a) A(b) B C |
 | N | `N`、`piN`、`log_N_mem` | Setting.AdmissibleData:161 | 上の鎖のためのレベル（素数）。π_N は E の整数でノルムが N。使う宣言の七割が上界（UpperBound）。役割：上の鎖を Y_m に制限するときの節約 #Φ_a·a·log N が、長い行の超過 m·(s_∞(a) − s_main) を打ち消す。N の大きさ（log N が log N₋ から √(log b) 以内）は、このために選んである。整除性の側では、N での失う分が 2mfb。π_N は ② と ④ の閉包に入らない。 | 305（195） | UpperBound 73、AutomorphicForm 64、NumberTheory 62、ThetaLift 48、PoincareMap 34 | ② A(a) A(b) B C |
 | p₀、p₁、N ≡ 1 mod q₂² | `levelPrime_modEq_one_q₂_sq`、`N_modEq_one_q₂_sq`、`levelPrime_mem`、`levelPrime_injective` | Setting.AdmissibleData:151 | レベルの素数の合同条件と大きさ。直接使う宣言はそれぞれ 1〜3 個で、Reduction/Data の中で、E で完全分解すること・剰余体の指標があることなどに直してから使う。 | 11（0） | Setting 4、GoodTwists 3、NumberTheory 3、PoincareMap 1 | ② ④ A(a) A(b) B C |
 
@@ -6183,10 +6182,10 @@ E と Φ は、ほとんどすべての対象の型に入っているので、�
 | 記号 | Lean の宣言 | 場所 | 役割（注記） | 使う宣言 | フォルダ | 閉包に含む |
 |---|---:|---:|---:|---:|---:|---:|
 | q₀ | `Parameters.q₀` | Setting.FieldsAndPlaces:69 | 法。18480 の倍数。算術級数の法で、a-place・b-place を分ける類の法。主不等式の後の R_{q₀} の q₀。 | 383（42） | NumberTheory 100、Setting 54、LowerBound 51、GoodTwists 40、ThetaFunction 40 | ① ② ③ ④ A(a) A(b) B C |
-| d | `Parameters.d` | Setting.FieldsAndPlaces:71 | 素数で、d ≡ q₀/2 − 1 mod q₀。虚二次体 K = ℚ(√−d) を決める。使う宣言は Derivatives（テータ関数と CM）に一番多い。 | 550（181） | NumberTheory 165、ThetaFunction 85、LowerBound 57、Setting 52、JetEstimates 51 | ① ② ③ ④ A(a) A(b) B C |
+| d | `Parameters.d` | Setting.FieldsAndPlaces:71 | 素数で、d ≡ q₀/2 − 1 mod q₀。虚二次体 K = ℚ(√−d) を決める。使う宣言は Derivatives（テータ関数と CM）に一番多い。 | 549（181） | NumberTheory 165、ThetaFunction 85、LowerBound 56、Setting 52、JetEstimates 51 | ① ② ③ ④ A(a) A(b) B C |
 | K | `Parameters.K` | Setting.FieldsAndPlaces:173 | 虚二次体。テータ関数の CM、χ_K、Λ_K の「分解しない素数」を決める。 | 286（162） | NumberTheory 94、ThetaFunction 77、ThetaLift 31、JetEstimates 31、Setting 26 | ① ② ③ ④ A(a) A(b) B C |
 | q₂ = (q₀d)^(s+6) | `Parameters.q₂` | Setting.FieldsAndPlaces:176 | レベルの素数の合同条件の法。 | 47（23） | NumberTheory 23、Setting 9、GoodTwists 6、PoincareMap 5、YoungDiagram 3 | ② ④ A(a) A(b) B C |
-| c_P | `Parameters.constantBound` | Setting.AdmissibleData:50 | q₀ と d だけで決まる定数をまとめた上界。log log b ≥ 10^12·c_P の条件で、どの定数も尺度に吸収される。 | 242（8） | NumberTheory 50、LowerBound 46、PoincareMap 30、GoodTwists 28、Setting 20 | ① ② ④ A(a) A(b) B C |
+| c_P | `Parameters.constantBound` | Setting.AdmissibleData:50 | q₀ と d だけで決まる定数をまとめた上界。log log b ≥ 10^12·c_P の条件で、どの定数も尺度に吸収される。 | 241（8） | NumberTheory 50、LowerBound 45、PoincareMap 30、GoodTwists 28、Setting 20 | ① ② ④ A(a) A(b) B C |
 | Ω | `Parameters.bigOmega` | Setting.FieldsAndPlaces:205 | 周期。exp(γ − Re L′/L(1, χ_K))·2π/rd_E。s_∞ の中と、jet の評価 ① の指数に現れる。 | 31（16） | JetEstimates 7、NumberTheory 6、ThetaFunction 5、ThetaLift 4、YoungDiagram 3 | ① ② A(a) C |
 
 ### 成分は、何を通して主張に入るか
@@ -6195,27 +6194,27 @@ E と Φ は、ほとんどすべての対象の型に入っているので、�
 
 | 成分 | 主張に現れる宣言 | 一緒に現れるもの | 数 |
 |---|---:|---:|---:|
-| m | 567 | 持ち上げの番号 1 ≤ j ≤ m（LiftIndex） | 138（24） |
-| m | 567 | m 重のひねり（MFoldTwist） | 144（25） |
-| m | 567 | 鎖の空間の添字（Y、X、GridIndex、PadIndex） | 333（59） |
-| m | 567 | 尺度の量（a、b、f、logB、k など。不等式の中の m） | 115（20） |
-| m | 567 | どれとも一緒でない | 70（12） |
+| m | 569 | 持ち上げの番号 1 ≤ j ≤ m（LiftIndex） | 139（24） |
+| m | 569 | m 重のひねり（MFoldTwist） | 145（25） |
+| m | 569 | 鎖の空間の添字（Y、X、GridIndex、PadIndex） | 333（59） |
+| m | 569 | 尺度の量（a、b、f、logB、k など。不等式の中の m） | 116（20） |
+| m | 569 | どれとも一緒でない | 70（12） |
 | r | 117 | 階数 r の空間の基底の添字（RowIndex） | 52（44） |
 | r | 117 | W_j と一本の持ち上げ（signsW、spaceW、descentPair、paramW） | 36（31） |
-| r | 117 | 尺度の量（不等式の中の r） | 21（18） |
+| r | 117 | 尺度の量（不等式の中の r） | 22（19） |
 | r | 117 | どれとも一緒でない | 48（41） |
-| k = r + 1 − m | 123 | 図形（columnCount、shape）と X_j の階数（n、X） | 42（34） |
-| k = r + 1 − m | 123 | W_j の符号（posRank、signsW） | 0（0） |
-| k = r + 1 − m | 123 | 尺度の量（不等式の中の k） | 62（50） |
-| k = r + 1 − m | 123 | どれとも一緒でない | 43（35） |
-| t = 5r | 486 | Y_j の添字のブロック（Y、BlockIndex、GridIndex、spaceY） | 255（52） |
-| t = 5r | 486 | X_j の階数（n、X、InitIndex） | 131（27） |
-| t = 5r | 486 | 尺度の量（不等式の中の t） | 43（9） |
-| t = 5r | 486 | どれとも一緒でない | 180（37） |
-| E = K(ζ_{q₁}) | 1731 | ユニタリ群・エルミート空間・保型形式（Gf、Space、Form、stdSpace、Kernel、WeylIndex） | 762（44） |
-| E = K(ζ_{q₁}) | 1731 | 有限素点・剰余体・指標（FinPlace、ResField、AutChar、TameChar、Twist） | 1140（66） |
-| E = K(ζ_{q₁}) | 1731 | 無限素点（Φ） | 424（24） |
-| E = K(ζ_{q₁}) | 1731 | どれとも一緒でない | 229（13） |
+| k = r + 1 − m | 124 | 図形（columnCount、shape）と X_j の階数（n、X） | 42（34） |
+| k = r + 1 − m | 124 | W_j の符号（posRank、signsW） | 0（0） |
+| k = r + 1 − m | 124 | 尺度の量（不等式の中の k） | 63（51） |
+| k = r + 1 − m | 124 | どれとも一緒でない | 43（35） |
+| t = 5r | 485 | Y_j の添字のブロック（Y、BlockIndex、GridIndex、spaceY） | 254（52） |
+| t = 5r | 485 | X_j の階数（n、X、InitIndex） | 131（27） |
+| t = 5r | 485 | 尺度の量（不等式の中の t） | 44（9） |
+| t = 5r | 485 | どれとも一緒でない | 179（37） |
+| E = K(ζ_{q₁}) | 1732 | ユニタリ群・エルミート空間・保型形式（Gf、Space、Form、stdSpace、Kernel、WeylIndex） | 760（44） |
+| E = K(ζ_{q₁}) | 1732 | 有限素点・剰余体・指標（FinPlace、ResField、AutChar、TameChar、Twist） | 1142（66） |
+| E = K(ζ_{q₁}) | 1732 | 無限素点（Φ） | 424（24） |
+| E = K(ζ_{q₁}) | 1732 | どれとも一緒でない | 230（13） |
 
 ### 成分 × 概念：成分を使う宣言は、どの概念の宣言か
 
@@ -6223,37 +6222,37 @@ E と Φ は、ほとんどすべての対象の型に入っているので、�
 
 | 成分 | 使う宣言 | テータ持ち上げ | テータ関数（ヴェイユ表現の側） | jet | ヤング図形（一般の図形） | ヤング図形（Alpöge の証明の図形 c） | CM（虚数乗法） | 格子と高さ | 代数的保型形式 | L 値と内積公式 | ベッセル周期と、周期の移り方 | 離散系列 | 張る理論（定理 B の側） | ガロア表現と数論幾何 | どれでもない |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| x | 312 | 3（1） | 4（1） | 1（0） | 54（17） | 56（18） | 2（1） | 6（2） | 25（8） | 4（1） | 1（0） |  | 5（2） |  | 225（72） |
-| x₁ | 296 | 3（1） | 2（1） | 3（1） | 39（13） | 38（13） | 1（0） | 12（4） | 19（6） | 4（1） |  |  | 5（2） |  | 223（75） |
-| b | 396 | 4（1） | 3（1） | 1（0） | 49（12） | 41（10） | 3（1） | 8（2） | 24（6） | 4（1） | 1（0） |  | 7（2） |  | 314（79） |
+| x | 311 | 3（1） | 4（1） | 1（0） | 53（17） | 56（18） | 2（1） | 6（2） | 25（8） | 4（1） | 1（0） |  | 5（2） |  | 225（72） |
+| x₁ | 295 | 3（1） | 2（1） | 3（1） | 38（13） | 38（13） | 1（0） | 12（4） | 19（6） | 4（1） |  |  | 5（2） |  | 223（76） |
+| b | 399 | 4（1） | 3（1） | 1（0） | 49（12） | 41（10） | 3（1） | 9（2） | 24（6） | 4（1） | 1（0） |  | 7（2） |  | 316（79） |
 | a = x·b | 148 |  | 1（1） | 1（1） | 29（20） | 58（39） |  | 8（5） | 7（5） | 1（1） |  |  |  |  | 82（55） |
-| m | 854 | 17（2） | 9（1） | 1（0） | 190（22） | 104（12） | 1（0） | 10（1） | 97（11） | 4（0） | 6（1） |  | 2（0） |  | 617（72） |
-| r | 349 |  | 1（0） | 1（0） | 46（13） | 15（4） |  | 2（1） | 16（5） | 1（0） |  |  | 3（1） |  | 290（83） |
+| m | 855 | 17（2） | 9（1） | 1（0） | 190（22） | 104（12） | 1（0） | 11（1） | 97（11） | 4（0） | 6（1） |  | 2（0） |  | 617（72） |
+| r | 347 |  | 1（0） | 1（0） | 44（13） | 15（4） |  | 3（1） | 15（4） | 1（0） |  |  | 3（1） |  | 289（83） |
 | k = r + 1 − m | 318 | 1（0） | 3（1） |  | 28（9） | 53（17） | 5（2） | 7（2） | 8（3） | 2（1） |  |  | 1（0） |  | 242（76） |
-| t = 5r | 800 | 14（2） | 18（2） |  | 179（22） | 110（14） |  | 9（1） | 86（11） | 3（0） | 12（2） |  |  |  | 574（72） |
+| t = 5r | 797 | 14（2） | 18（2） |  | 178（22） | 110（14） |  | 10（1） | 85（11） | 3（0） | 12（2） |  |  |  | 571（72） |
 | n_j = k + j(t+1) | 575 | 31（5） | 16（3） | 3（1） | 231（40） | 269（47） |  | 1（0） | 101（18） | 3（1） | 13（2） |  | 7（1） |  | 270（47） |
 | k + j − 1 | 71 |  |  |  | 10（14） |  |  |  |  |  |  |  |  |  | 61（86） |
-| Δ = 2r^8 | 357 | 2（1） | 5（1） | 3（1） | 40（11） | 44（12） |  |  | 12（3） |  |  |  | 2（1） |  | 280（78） |
-| s | 2183 | 41（2） | 36（2） | 11（1） | 394（18） | 264（12） | 10（0） | 10（0） | 170（8） | 23（1） | 13（1） |  | 9（0） |  | 1661（76） |
-| E = K(ζ_{q₁}) | 2070 | 41（2） | 36（2） | 11（1） | 394（19） | 263（13） | 10（0） | 10（0） | 170（8） | 23（1） | 13（1） |  | 9（0） |  | 1549（75） |
-| Φ | 879 | 31（4） | 16（2） | 6（1） | 272（31） | 262（30） | 9（1） | 3（0） | 112（13） | 7（1） | 13（1） |  | 7（1） |  | 523（59） |
-| f = #Φ | 216 | 7（3） | 7（3） | 1（0） | 41（19） | 40（19） | 3（1） | 8（4） | 16（7） | 4（2） | 1（0） |  | 1（0） |  | 149（69） |
-| q₁ | 42 |  | 2（5） |  | 1（2） |  | 1（2） |  |  |  |  |  |  |  | 39（93） |
+| Δ = 2r^8 | 359 | 2（1） | 5（1） | 3（1） | 40（11） | 44（12） |  |  | 12（3） |  |  |  | 2（1） |  | 282（79） |
+| s | 2185 | 41（2） | 36（2） | 11（1） | 393（18） | 264（12） | 10（0） | 11（1） | 169（8） | 23（1） | 13（1） |  | 9（0） |  | 1663（76） |
+| E = K(ζ_{q₁}) | 2072 | 41（2） | 36（2） | 11（1） | 393（19） | 263（13） | 10（0） | 11（1） | 169（8） | 23（1） | 13（1） |  | 9（0） |  | 1551（75） |
+| Φ | 880 | 31（4） | 16（2） | 6（1） | 272（31） | 262（30） | 9（1） | 3（0） | 112（13） | 7（1） | 13（1） |  | 7（1） |  | 524（60） |
+| f = #Φ | 218 | 7（3） | 7（3） | 1（0） | 41（19） | 40（18） | 3（1） | 9（4） | 16（7） | 4（2） | 1（0） |  | 1（0） |  | 150（69） |
+| q₁ | 43 |  | 2（5） |  | 2（5） |  | 1（2） |  | 1（2） |  |  |  |  |  | 39（91） |
 | −ν ↦ 素点 | 54 |  |  |  | 1（2） | 4（7） | 1（2） |  |  |  |  |  |  |  | 49（91） |
-| w(τ) | 147 |  | 3（2） |  | 3（2） | 18（12） | 3（2） | 2（1） |  | 2（1） |  |  |  |  | 119（81） |
+| w(τ) | 146 |  | 3（2） |  | 3（2） | 18（12） | 3（2） | 2（1） |  | 2（1） |  |  |  |  | 118（81） |
 | Φ_a | 83 |  |  |  | 14（17） | 39（47） |  |  | 4（5） |  |  |  |  |  | 44（53） |
 | Φ_b | 44 |  |  |  |  | 1（2） |  |  |  |  |  |  |  |  | 43（98） |
-| M = p₀·p₁ | 322 | 7（2） | 14（4） | 8（2） | 42（13） | 17（5） | 9（3） | 2（1） | 28（9） | 10（3） | 2（1） |  |  |  | 248（77） |
+| M = p₀·p₁ | 323 | 7（2） | 14（4） | 8（2） | 42（13） | 17（5） | 9（3） | 2（1） | 28（9） | 10（3） | 2（1） |  |  |  | 249（77） |
 | N | 305 | 15（5） | 11（4） | 1（0） | 90（30） | 90（30） |  |  | 50（16） | 1（0） | 8（3） |  | 1（0） |  | 201（66） |
 | q₀ | 383 | 3（1） | 10（3） | 3（1） | 35（9） | 34（9） | 8（2） | 5（1） | 17（4） | 4（1） |  |  | 5（1） |  | 314（82） |
-| d | 550 | 7（1） | 28（5） | 23（4） | 48（9） | 46（8） | 60（11） | 5（1） | 20（4） | 4（1） |  |  | 5（1） |  | 405（74） |
+| d | 549 | 7（1） | 28（5） | 23（4） | 47（9） | 46（8） | 60（11） | 5（1） | 20（4） | 4（1） |  |  | 5（1） |  | 405（74） |
 | K | 286 | 8（3） | 42（15） | 26（9） | 19（7） | 9（3） | 24（8） | 2（1） | 12（4） | 12（4） |  |  |  |  | 202（71） |
 | q₂ = (q₀d)^(s+6) | 47 |  |  |  |  |  |  |  |  |  |  |  |  |  | 47（100） |
-| c_P | 242 | 3（1） | 3（1） | 1（0） | 35（14） | 34（14） | 1（0） | 5（2） | 17（7） | 4（2） |  |  | 5（2） |  | 181（75） |
+| c_P | 241 | 3（1） | 3（1） | 1（0） | 34（14） | 34（14） | 1（0） | 5（2） | 17（7） | 4（2） |  |  | 5（2） |  | 181（75） |
 | Ω | 31 |  | 6（19） | 8（26） | 5（16） | 2（6） | 2（6） | 1（3） | 2（6） | 4（13） |  |  |  |  | 16（52） |
 
 == cited-decls
-引いている名前 1736：一覧に入れた宣言 1392、候補が多くて入れない名前 0、版に無い名前 83
+引いている名前 1736：一覧に入れた宣言 1388、候補が多くて入れない名前 0、版に無い名前 87
 == html
 wrote /Users/sugakubunka/LEAN_Projects/grh-lean/study/report/parts/grh-snapshot/index.html
 wrote /Users/sugakubunka/LEAN_Projects/grh-lean/study/report/index.html 1.2 MB

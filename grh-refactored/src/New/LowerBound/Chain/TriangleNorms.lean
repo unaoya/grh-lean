@@ -367,27 +367,6 @@ lemma HasSquareModuli.exists_chainCommutes [∀ (t : I) (n : ℕ), NeZero (w t n
     exists_squareFactorFamily (n := n) (fun k hk ↦ h_moduli.exists_modulus_commutes i k (by lia))
   exact ⟨chainSquareProduct c n, h_moduli.chainCommutes_spec i n c hc⟩
 
-/-- Take a triangle of size `m` with nonzero weights (`IsTriangle`): arrows `a` along the rows and
-maps `d` down a row whose squares commute up to scalars, with `a` adjoint to `d` on the copies `j i`
-of `V`. Let `X i n` be the weighted composite of the first `n` arrows of row `i`. For `i + n < m`
-there are `β` and `κ`, functions of the parameter `t : I`, such that `X (i + 1) n ∘ d ∘ a = (w
-(n + 1) / (w 1 * w 0 * conj β)) • d ∘ X i (n + 1)` (`ChainCommutes`). Moreover, under
-`HasSquareModuli`, `κ * β` has modulus the product of the `L (i + 1) k` over `i + 1 < k ≤ i + 1 + n`
-and `⟪z, a (X i n)⟫ = κ * ⟪d z, X (i + 1) n⟫` at the images of any `y` in `V` (`ChainAdjoint`). -/
-lemma IsTriangle.exists_chainCommutes_and_chainAdjoint [∀ (t : I) (n : ℕ), NeZero (w t n)]
-    (h_tri : IsTriangle m w a d j) (i n : ℕ) (hi : i + n < m) :
-    ∃ β κ : I → ℂ,
-      ChainCommutes w a d i n β ∧
-      (HasSquareModuli m w M L a d →
-        M (κ * β) (∏ k ∈ Ioc (i + 1) (i + 1 + n), L (i + 1) k) ∧ ChainAdjoint w a d j i n κ) := by
-  by_cases h_moduli : HasSquareModuli m w M L a d
-  · obtain ⟨β, hβ, h_commutes⟩ := h_moduli.exists_chainCommutes i n hi
-    obtain ⟨κ, hκ, h_adjoint⟩ := h_tri.exists_chainAdjoint h_moduli i n hi
-    exact ⟨β, κ, h_commutes,
-      fun _ ↦ ⟨by simpa only [one_mul] using h_moduli.modulus_mul hκ hβ, h_adjoint⟩⟩
-  · obtain ⟨β, h_commutes⟩ := h_tri.exists_chainCommutes i n hi
-    exact ⟨β, 1, h_commutes, fun h_moduli' ↦ absurd h_moduli' h_moduli⟩
-
 /-- Take a triangle of size `m` with nonzero weights (`IsTriangle`): spaces `F i n`, arrows `a`
 along the rows and maps `d` down a row whose squares commute up to scalars, and isometries
 `j i : V → F i 0` such that `d ∘ a` maps the image of `j i` injectively to that of `j (i + 1)`.

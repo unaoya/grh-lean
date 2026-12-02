@@ -383,18 +383,22 @@ lemma sum_not_isOpenElement_le [S.IsAdmissible] {V : Type*} [NormedAddCommGroup 
       grw [Fintype.card_fin, nsmul_eq_mul, S.succ_le_b, h_three]
       exact le_of_eq (by field)
 
-/-- If `M ≤ (1 + 4 x) C + x M` with `0 ≤ x ≤ 1/10` and `C ≥ 0`, then `M ≤ (1 + 9 x) C`. -/
-lemma le_one_add_nine_mul_of_le_add {x C M : ℝ} (hx₀ : 0 ≤ x) (hx : x ≤ 1 / 10) (hC : 0 ≤ C)
-    (h : M ≤ (1 + 4 * x) * C + x * M) : M ≤ (1 + 9 * x) * C := by
-  -- `(1 - x) (1 + 9 x) - (1 + 4 x) = x (4 - 9 x)`
-  have h_gain : 0 ≤ x * (4 - 9 * x) * C := mul_nonneg (mul_nonneg hx₀ (by linarith)) hC
-  have h_mul : (1 - x) * M ≤ (1 - x) * ((1 + 9 * x) * C) := by linarith
-  exact le_of_mul_le_mul_left h_mul (by linarith)
+/-- If `M ≤ (1 + 4 x) C + x M` with `0 ≤ x ≤ 1/10` and `C ≥ 0`, then `M ≤ (1 + 6 x) C`.
+The previous name `le_one_add_nine_mul_of_le_add` referred to the upper bound with coefficient `9`. -/
+lemma le_one_add_six_mul_of_le_add {x C M : ℝ} (hx₀ : 0 ≤ x) (hx : x ≤ 1 / 10) (hC : 0 ≤ C)
+    (h : M ≤ (1 + 4 * x) * C + x * M) : M ≤ (1 + 6 * x) * C := by
+  have hden : 0 < 1 - x := by linarith
+  calc M ≤ (1 + 4 * x) * C / (1 - x) := (le_div_iff₀ hden).2 (by linarith)
+    _ ≤ (1 + 6 * x) * C := by
+      apply (div_le_iff₀ hden).2
+      have h_gain : 0 ≤ x * (1 - 6 * x) * C :=
+        mul_nonneg (mul_nonneg hx₀ (by linarith)) hC
+      linarith
 
 /-- Let the filling `S` over the CM field `E` be admissible (`IsAdmissible`) and assume Weil data on
 `E`, which include a primitive `5040`-th root of unity. If `s ↦ ‖P_s‖²` has positive type, that is,
 `‖P_(x⁻¹ y)‖² = ⟪u x, u y⟫` for vectors `u x` of an inner product space, and `‖P_1‖² ≤ 2 D_X`, then
-`∑ ‖P_s‖² ≤ (1 + 9 b⁻⁴) 𝒟_main`. -/
+`∑ ‖P_s‖² ≤ (1 + 6 b⁻⁴) 𝒟_main`. -/
 theorem sum_secondMoment_le [S.IsAdmissible] {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℂ V] [WeilData E] (u : S.ResidueGL → V)
     (h_posType : ∀ a b : S.ResidueGL,
@@ -402,7 +406,7 @@ theorem sum_secondMoment_le [S.IsAdmissible] {V : Type*} [NormedAddCommGroup V]
       ℝ))
     (h_one : secondMoment (S.amplitudeSum .full Set.univ) {1} ≤ 2 * S.sourceDim) :
     ∑ s : S.ResidueGL, secondMoment (S.amplitudeSum .full Set.univ) {s} ≤
-      (1 + 9 / S.b ^ 4) * S.mainSecondMoment := by
+      (1 + 6 / S.b ^ 4) * S.mainSecondMoment := by
   classical
   -- Choose places and vectors maximizing `stabFactor ^ #places` times the sum over the fixer.
   -- Comparison with the empty set of places shows that it suffices to bound the sum for this
@@ -422,13 +426,13 @@ theorem sum_secondMoment_le [S.IsAdmissible] {V : Type*} [NormedAddCommGroup V]
     simpa only [Prod.exists, Prod.forall, Function.uncurry_apply_pair] using Finite.exists_max
       (Function.uncurry fun places vectors ↦ stabFactor ^ #places * mass places vectors)
   suffices h_mass : mass places vectors ≤
-      (1 + 9 / S.b ^ 4) * (stabFactor⁻¹ ^ #places * S.mainSecondMoment) by
+      (1 + 6 / S.b ^ 4) * (stabFactor⁻¹ ^ #places * S.mainSecondMoment) by
     calc _ = stabFactor ^ #(∅ : Finset (S.chosenPlaces 0)) * mass ∅ vectors := by
           simp [mass, β, mem_fixer]
       _ ≤ stabFactor ^ #places * mass places vectors := h_max ∅ vectors
       _ ≤ stabFactor ^ #places *
-          ((1 + 9 / S.b ^ 4) * (stabFactor⁻¹ ^ #places * S.mainSecondMoment)) := by gcongr
-      _ = (1 + 9 / S.b ^ 4) * S.mainSecondMoment := by
+          ((1 + 6 / S.b ^ 4) * (stabFactor⁻¹ ^ #places * S.mainSecondMoment)) := by gcongr
+      _ = (1 + 6 / S.b ^ 4) * S.mainSecondMoment := by
         rw [inv_pow]
         field
   obtain rfl | h_places := eq_or_ne places univ
@@ -466,7 +470,7 @@ theorem sum_secondMoment_le [S.IsAdmissible] {V : Type*} [NormedAddCommGroup V]
         vectors := by
     grw [← h_open, ← h_other, sum_filter_add_sum_filter_not, mass_eq]
   simp only [div_eq_mul_inv _ (S.b ^ 4)] at h_split ⊢
-  exact le_one_add_nine_mul_of_le_add (by positivity) (by grw [← hb]; norm_num) (by positivity)
+  exact le_one_add_six_mul_of_le_add (by positivity) (by grw [← hb]; norm_num) (by positivity)
     h_split
 
 end Filling

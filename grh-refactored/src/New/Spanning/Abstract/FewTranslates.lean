@@ -151,11 +151,15 @@ theorem isSpread_of_second_moment [Fintype Γ]
   have h_agree (x : S) (hx : x ∈ W') : ρ s (pr₀ (B x)) = orthoProj W (ρ s (B x)) := by
     have h_mem : pr₀ (ρ s (B x)) ∈ W :=
       Submodule.mem_map_of_mem (f := (range pr₀).subtype) hx
-    have h_orth (w : T) (hw : w ∈ W) : ⟪ρ s (B x) - pr₀ (ρ s (B x)), w⟫_ℂ = 0 := by
-      obtain ⟨y, rfl⟩ : w ∈ range pr₀ := Submodule.map_subtype_le _ W₀ hw
-      simp [← hpr₀.isSymmetric _ y, ← End.mul_apply pr₀ pr₀, hpr₀.isIdempotentElem.eq]
+    obtain ⟨_, hpr₀_eq⟩ := isSymmetricProjection_iff_eq_coe_starProjection_range.mp hpr₀
+    have h_le : W ≤ range pr₀ := Submodule.map_subtype_le _ W₀
+    have h_proj := DFunLike.congr_fun
+      (Submodule.starProjection_comp_starProjection_of_le h_le) (ρ s (B x))
+    have h_apply : pr₀ (ρ s (B x)) = (range pr₀).starProjection (ρ s (B x)) :=
+      DFunLike.congr_fun hpr₀_eq _
+    rw [ContinuousLinearMap.comp_apply, ← h_apply, Submodule.starProjection_eq_self_iff.mpr h_mem] at h_proj
     rw [← End.mul_apply, ← (h_comm s).eq, End.mul_apply]
-    exact (Submodule.eq_starProjection_of_mem_of_inner_eq_zero h_mem h_orth).symm
+    exact h_proj
   have h_preimage : hilbertSchmidtNorm ((pr₀ ∘ₗ B) ∘ₗ orthoProj W') ≤ hilbertSchmidtNorm
     (orthoProj W ∘ₗ ρ s ∘ₗ B) := by
     refine (hilbertSchmidtNorm_le_of_norm_le fun x ↦ ?_).trans

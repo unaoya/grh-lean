@@ -97,11 +97,19 @@ structure HasSmallRatios (θ : PrimePadicIso → D.MFoldTwist) : Prop where
   height_le (j : D.LiftIndex) (p : D.CriticalPair) (s : ℤˣ) (hp : p.IsRamified) :
     HeightLe (D.x₁) fun ι : PrimePadicIso ↦ (p.ratio ((θ ι).powTwist j) s)⁻¹
 
-/-- The logarithmic bound at a prime is the clearing allowance plus the valuation of the
-rank-one class number, both weighted by the logarithm of the prime. -/
+/-- The bound at a prime is `(β_ℓ + v_ℓ(h₁)) log ℓ`, where `β_ℓ` is the clearing
+allowance and `h₁` is the rank-one class number. -/
 noncomputable def regularDenominatorBound (ℓ : ℕ) : ℝ :=
-  Selmer.clearingBound D ℓ * Real.log ℓ +
-    padicValNat ℓ (Nat.card (StdClasses (n := Unit) D.chosenLevel)) * Real.log ℓ
+  ((Selmer.clearingBound D ℓ : ℝ) +
+    padicValNat ℓ (Nat.card (StdClasses (n := Unit) D.chosenLevel))) * Real.log ℓ
+
+/-- The logarithmic bound splits as `β_ℓ log ℓ + v_ℓ(h₁) log ℓ` for the clearing and
+rank-one class-number terms. -/
+lemma regularDenominatorBound_eq_add (ℓ : ℕ) :
+    D.regularDenominatorBound ℓ =
+      Selmer.clearingBound D ℓ * Real.log ℓ +
+        padicValNat ℓ (Nat.card (StdClasses (n := Unit) D.chosenLevel)) * Real.log ℓ :=
+  add_mul _ _ _
 
 /-- A family of `m`-fold twists `θ ι`, one for each prime `ℓ` and `ι : ℂ ≃ ℚ̄_ℓ`, is regular if it
 has small ratios (`HasSmallRatios`) and, for `1 ≤ j ≤ m`, the `j`-th powers `(θ ι).powTwist j`

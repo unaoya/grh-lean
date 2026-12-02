@@ -80,7 +80,7 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではない。この文書は、その Lean のコードを読んで整理した記録である。
-\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-5}）のもの。
+\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-6}）のもの。
 \item \textbf{確かさ。}定義と定理の主張は、Lean の定義と主張を読んで書いた。読んでいない所、式を書けていない所は、その場に書く。証明は、どこまで Lean の本文を読んだかを、その場に書く。「\interp」の所は、書き手の理解で、Lean で確かめたものではない。
 \item \textbf{書き方。}出てくる文字には、どの集合の元かを書く。定義と条件は、式で書く。定理に出てくる対象は、定理の前に定義する。Lean の宣言の名前は、見出しの下の小さい字にだけ出す。
 \end{itemize}
@@ -1063,7 +1063,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$c \in \mathbb{C
 定理 A(b) の、例外の素数の枝（\ref{sec:Ab-exceptional}）だけが使う、独立した定理である。数体も、保型形式も出てこない：局所環と、付値整域と、行列だけで述べられる。
 
 \begin{definition}[ひねった表現、深さ]\label{def:twistedrep}
-\leanhead{\lean{FrobeniusCycle}、\lean{FrobeniusCycle.letterMatrix}、\lean{FrobeniusCycle.letterRep}、\lean{Exponents}、\lean{FrobeniusCycle.depth}}{New/ElementaryDivisors/TwistingData.lean:74、New/ElementaryDivisors/TwistingData.lean:112、New/ElementaryDivisors/TwistingData.lean:142、New/ElementaryDivisors/TwistingData.lean:61、New/ElementaryDivisors/TwistingData.lean:156}
+\leanhead{\lean{FrobeniusCycle}、\lean{FrobeniusCycle.letterMatrix}、\lean{FrobeniusCycle.letterRep}、\lean{Exponents}、\lean{FrobeniusCycle.depth}}{New/NumberTheory/Fields/FrobeniusCycles.lean:15、New/ElementaryDivisors/TwistingData.lean:83、New/ElementaryDivisors/TwistingData.lean:113、New/ElementaryDivisors/TwistingData.lean:64、New/ElementaryDivisors/TwistingData.lean:127}
 $W$ を局所環（極大イデアル $\mathfrak{m}$）、$O$ を可換環、$N \ge 1$ とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item 次の組 $\mathsf{T}$ を取る：素数 $p$、自然数 $f_0$（$P = p^{f_0}$ と置く）、環準同型 $\iota_s : W \to O$（$s \in \mathbb{Z}/N$）、偶奇 $\varepsilon_s \in \{\text{偶}, \text{奇}\}$（$s \in \mathbb{Z}/N$）、元 $w \in O$。条件：
@@ -1081,7 +1081,7 @@ $q = P^N$ と書く。
 \end{definition}
 
 \begin{definition}[辺の座標と、その作用素]\label{def:edgeop}
-\leanhead{\lean{ParahoricCosets}、\lean{EdgeCoordinates}、\lean{FrobeniusCycle.edgeHeckeOperator}}{New/Lattice/ParahoricCosets.lean:17、New/ElementaryDivisors/ElementaryDivisorTheorem.lean:357、New/ElementaryDivisors/ElementaryDivisorTheorem.lean:790}
+\leanhead{\lean{ParahoricCosets}、\lean{EdgeCoordinates}、\lean{FrobeniusCycle.edgeHeckeOperator}}{New/Lattice/ParahoricCosets.lean:17、New/ElementaryDivisors/EdgeCoordinates.lean:112、New/ElementaryDivisors/EdgeHeckeOperator.lean:39}
 $\mathsf{P}_r = \{g \in GL_k(W) : g_{ij} \in \mathfrak{m}\ (i < r \le j)\}$、$\mathrm{Cos} = GL_k(W)/\mathsf{P}_r$ とする。$X$、$H$ を有限集合とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{辺の座標} $\mathcal{E}$ は、次の四つの写像の組である：
@@ -1097,7 +1097,7 @@ $\mathsf{P}_r = \{g \in GL_k(W) : g_{ij} \in \mathfrak{m}\ (i < r \le j)\}$、$\
 \end{definition}
 
 \begin{theorem}[単因子の定理]\label{thm:elemdiv}
-\leanhead{\lean{FrobeniusCycle.elementary_divisors}、\lean{FrobeniusCycle.IsLargeDegree}、\lean{FrobeniusCycle.divisorConstant}、\lean{IsOntoUpToColength}}{New/ElementaryDivisors/ElementaryDivisorTheorem.lean:1227、New/ElementaryDivisors/ElementaryDivisorTheorem.lean:400、New/ElementaryDivisors/DeepForms.lean:785、New/Lattice/Colength.lean:106}
+\leanhead{\lean{FrobeniusCycle.elementary_divisors}、\lean{FrobeniusCycle.IsLargeDegree}、\lean{divisorConstant}、\lean{IsOntoUpToColength}}{New/ElementaryDivisors/ElementaryDivisorTheorem.lean:473、New/ElementaryDivisors/LargeDegreeBounds.lean:36、New/ElementaryDivisors/DeepForms.lean:785、New/Lattice/Colength.lean:106}
 $O$ を標数 $0$ の付値整域とし、$p$ は $O$ の単元でないとする。$\theta \in \mathbb{R}$ について
 \[
   0 < r,\qquad 2r \le k,\qquad 0 < \theta \le 1,\qquad n^4 \le q,\qquad \Bigl(\frac{Nk\log q}{\theta}\Bigr)^5P^{3r} \le n
@@ -1116,7 +1116,7 @@ $O$ が離散付値環で、$\Lambda$ が階数 $D$ の自由加群なら、$Y$ 
 \item \textbf{$A$ は、ヘッケ作用素の座標での形である。}$W$ の上の階数 $k$ の格子 $L$ について、「$pL \subset L' \subset L$、$L/L'$ が剰余体の上 $r$ 次元」である格子 $L'$ が、$L$ の隣である。隣は $\mathrm{Cos}$ で番号が付く。$X$ は、格子の類の代表、$o(x, b)$ は、$x$ の $b$ 番目の隣の類、$\gamma$、$\eta$ は基底の取り替え、$\mathrm{diag}(p^{\mathrm{depth}_r})$ は、隣へ移る行列 $\mathrm{diag}(p, \dots, p, 1, \dots, 1)$ の、表現 $\rho_n$ での像である。だから $A$ は、$\bigotimes_s\mathrm{Sym}^n$ に値を持つ関数の上の、$r$ 番目のヘッケ作用素を、整になるように $p$ の冪で正規化したものである。
 \item \textbf{ひねりの添字 $s$ と偶奇}（当てはめは、調査の報告による）\textbf{。}使う所では、$W$ は、例外の素数 $p$ の上の $E$ の素点 $\mathfrak{l}$ での整数環、$\iota_s$ は、$\mathfrak{l}$ か $\bar{\mathfrak{l}}$ を誘導する複素埋め込みを、フロベニウスの軌道の順に並べたもの、偶は $\mathfrak{l}$ を、奇は $\bar{\mathfrak{l}}$ を誘導するもの（ユニタリ群なので、$\bar{\mathfrak{l}}$ の側は逆転置で働く）。$n = a$（長い行の長さ）、$r = \lceil\log_pm\rceil$、$\theta = 1/(m^2f)$。$\mathcal{M}$ は源の保型形式の空間、$\Lambda$ は整な形式の加群 $\mathcal{A}_{X,\iota}$、$Y$ は $p$ の冪でスケールしたヘッケ作用素 $Y_{\mathfrak{l}}$ で、結論が、素数ごとの加群（定理~\ref{thm:localmodule}）の、例外の素数での余長の評価になる。
 \item \textbf{既知の結果との関係は、分かっていない。}Lean の、この定理のファイルには、文献の記載が無い。証明の部品（重複度つきの零点の数え上げ、交互に並ぶ多面体の体積、シューア代数）には、文献が挙げてある。
-\item \textbf{上界の内訳}（調査の報告による）。$c_{\mathrm{div}}$ は、「どの平行移動を取っても、深さの大きい項しか持たない形式」の数え上げから、$2\,c_{\mathrm{div}}$ は、作用素をほぼ逆に解くときの、合同の精度の損から、$\theta m$ は、解けずに残る生成元の数（全体の割合 $\theta$ 以下）から出る。
+\item \textbf{上界の内訳}（Lean の注釈による）。作用素 $A$ そのものについての形（\lean{FrobeniusCycle.elementary_divisors_edgeHeckeOperator}）では、上界は $\bigl(c_{\mathrm{div}} + 2N c_0 + \theta m\bigr)\cdot\#X\cdot\#\mathrm{Exp}\cdot\#H$ で、$c_0 = k^2\log_pq$（次数が $q$ 未満で、項が $k^2$ 個以下の多項係数の、$p$ 進の付値の上界）。三つの項は、両端の行列の分（$2Nc_0$）、中央の作用素を、ほぼ逆に解く分（$c_{\mathrm{div}}$）、精度 $m$ で残る生成元の分（$\theta m$）である。定理の $3\,c_{\mathrm{div}}$ は、これを丸めたもの。
 \end{itemize}
 Lean の主張は、添字の集合を $I \cong \mathrm{Exp} \times H$ と一般にし、どの補題にも出てくる任意の引数を一つ持つ（結論には関わらない）。
 \end{interpretation}
@@ -1279,7 +1279,7 @@ $fa(\log b)^3$ という形そのものに、意味は無い：Lean で「誤差
 
 \subsection{サブゴール：上の列の反復持ち上げの大きさ}\label{sec:subgoal}
 
-\noindent\textbf{Lean のファイル}：\src{New/UpperBound/Size/ChainSize.lean}、\src{New/YoungDiagram/RowSize.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/UpperBound/Size/ChainSize.lean}、\src{New/YoungDiagram/RowSize.lean}、\src{New/ThetaLift/Chain/ChainConjugateNorm.lean}。
 
 定理 A(a) の証明の中で、まず目指す定理を一つ決める。\textbf{上の列だけ}で述べられ、上の列だけで証明される定理である。下の列も、ポアンカレ写像も、シーソー恒等式も、$Y_m$ への制限も出てこない。
 
@@ -1305,9 +1305,22 @@ $\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\
 \end{itemize}
 \end{interpretation}
 
+\begin{theorem}[サブゴール、丸める前の形]\label{sub:thm:goalAnat}
+\leanhead{\lean{sqrt_weylNormSq_chainCombination_le}}{New/ThetaLift/Chain/ChainConjugateNorm.lean:19}
+$\psi \in \mathrm{Tm}$、$\Psi$ を、条件 (d)（不変性）を満たす係数、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ とし、実数 $c_j \ge 0$（$j < m$）が
+\[
+  \bigl\|\sigma\bigl(J_j(\omega(g, g')\phi_{\mathbf{x},j})\,\xi\bigr)\bigr\| \le c_j\cdot\|\sigma(\xi)\|\qquad(\forall\,\mathbf{x} \in \mathrm{supp}\,\Psi,\ g,\ g',\ \xi)
+\]
+を満たすとする。$\varphi \in \mathcal{A}_X$、$R \in \mathbb{R}$、$\|\sigma(\varphi(g))\| \le R$（$\forall\,g \in G_0$）なら
+\[
+  \bigl\|\sigma\bigl((\Theta^X_{\psi,\Psi}\varphi)(g_m)\bigr)\bigr\| \;\le\; \prod_{j < m}\#\mathrm{Cl}_j\;\cdot\;\sum_{\mathbf{x}}|\sigma(\Psi(\mathbf{x}))|\;\cdot\;\prod_{j < m}c_j\;\cdot\;R\qquad(\forall\,g_m \in G_m) .
+\]
+\end{theorem}
+\ref{sec:blockview} の読み方（ブロックベクトルに、ブロック行列を $m$ 回掛ける）を、そのまま不等式にしたものである：項の数（類の数の積）、係数の和、行列一つの倍率の積、源の大きさ。定理~\ref{sub:thm:goalA} は、これに、$c_j = \exp(x^{50} + S_j/2)$、$\#\mathrm{Cl}_j \le \exp(x^{30})$、$\sum|\sigma(\Psi)| \le \exp(x^{60})$ を入れたものである。
+
 \subsection{部品 2 と、サブゴールの証明}\label{sec:part2}
 
-\noindent\textbf{Lean のファイル}：\src{New/UpperBound/Size/ChainSize.lean}、\src{New/YoungDiagram/RowSize.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/UpperBound/Size/ChainSize.lean}、\src{New/YoungDiagram/RowSize.lean}、\src{New/ThetaLift/Chain/KernelConjugateGrowth.lean}、\src{New/ThetaFunction/Vacuum/GaloisConjugation.lean}。
 
 \begin{theorem}[部品 2：行列一つの大きさ（jet の評価 ①）]\label{sub:thm:onekernel}
 \leanhead{\lean{sqrt_weylNormSq_jetMap_le}、\lean{rowSizeSum}}{New/UpperBound/Size/ChainSize.lean:28、New/YoungDiagram/RowSize.lean:98}
@@ -1317,6 +1330,20 @@ $j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\mathbf{x} \in \mathrm{Tr}$�
 \]
 \end{theorem}
 行列の成分が何で、$x^{50}$ と $S_j/2$ がそれぞれ何から出るかは、\ref{sec:blockview} の「行列一つ」。
+
+\begin{theorem}[部品 2、丸める前の形]\label{sub:thm:onekernelnat}
+\leanhead{\lean{translateDatum_mem_conjGrowth}、\lean{jetMapConjugateExponent}、\lean{Kernel.conjGrowth}、\lean{Parameters.vacuumConjugateExponent}}{New/UpperBound/Size/ChainSize.lean:37、New/UpperBound/Size/ChainSize.lean:28、New/ThetaLift/Chain/KernelConjugateGrowth.lean:23、New/ThetaFunction/Vacuum/GaloisConjugation.lean:402}
+$j < m$、$\sigma$、$\mathbf{x}$、$g$、$g'$、$\xi$ について
+\[
+  \bigl\|\sigma\bigl(J_j(\omega(g, g')\phi_{\mathbf{x},j})\,\xi\bigr)\bigr\| \;\le\; \exp(\gamma_j)\cdot\|\sigma(\xi)\|,
+\]
+\[
+  \gamma_j \;=\; c_{\mathrm{vac}}(n_{j+1}n_j) \;+\; f\,n_{j+1}n_j\log\bigl(2(a + 1) + 2\bigr) \;+\; \frac12\Bigl(\sum_{\tau \in \Phi}\sum_{i < n_j}\frac{\ell_{\tau,i}(n_{j+1})}{a + 1} + S_j\Bigr) .
+\]
+$c_{\mathrm{vac}}(n)$ は、真空のテータ関数の共役の大きさの定数（変数の数 $n$ の式。\lean{vacuumConjugateExponent}）。
+\end{theorem}
+三つの項は、真空の共役（$c_{\mathrm{vac}}$）、jet の変数の数（$f\,n_{j+1}n_j$ 個）、行の長さ（$S_j$ と、それより小さい補正）である。定理~\ref{sub:thm:onekernel} は、$\gamma_j \le x^{50} + S_j/2$ と丸めたもの。
+
 
 \begin{proof}[定理~\ref{sub:thm:goalA}（サブゴール）の証明（Lean の証明の本文を読んだ）]
 \begin{enumerate}[leftmargin=*]

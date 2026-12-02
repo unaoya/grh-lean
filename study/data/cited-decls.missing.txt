@@ -52,10 +52,12 @@ exists_hasNormalForm_jetSeries	mainproof.tex
 exists_isThetaProduct_cmCurve_and_vacuumExpansion	mainproof.tex
 exists_prod_twistedTranslate_eq_thetaProd_mul	names.json
 gain_p	quantities.json
+gridFormRep_false_zero	mainproof.tex
 jetConjugationToFinitePart	mainproof.tex
 jetCouplingScale	mainproof.tex
 jetSizeBound_eq	mainproof.tex
 le_exp_log	mainproof.tex
+le_one_add_nine_mul_of_le_add	mainproof.tex
 leftInverse	mainproof.tex
 left_ne_zero_of_mul	endgame-grh.tex
 localRamifiedSourceModule_spec	mainproof.tex
@@ -67,6 +69,7 @@ norm_jet_minorProd_le_of_hasNormalForm	mainproof.tex、names.json
 norm_jet_minorProd_le_of_isChargeExponent	mainproof.tex
 normalizedPoincare_mem_integralVectors	mainproof.tex
 omega_mem_raises_of_jet_minorProd_le	mainproof.tex
+principalForm_spaceY_zero	mainproof.tex
 propext	endgame-grh.tex
 rd_E	data-roles.json
 rename	mainproof.tex
@@ -79,5 +82,6 @@ s_main	quantities.json
 seesawDatumNormalization	mainproof.tex
 seesaw_identity_atCutScale	mainproof.tex
 sorry	endgame-grh.tex
+stdClassSum_gramForm_eq_zero_of_rank_one	mainproof.tex
 sum_divisibilityError_mul_log_le	mainproof.tex
 unfoldStage_eq_zero_of_liftInPairs_eq_zero	mainproof.tex

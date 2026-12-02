@@ -2,7 +2,7 @@
 
 根（上界の不等式）：`span_short_integralRamified_eq_top`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（JetEstimates.Kernels.GaloisJetBounds:316）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 2698。そのうち**橋**（根から目標への道の上）8（行数 216）。目標に届く根：`span_short_integralRamified_eq_top`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 2699。そのうち**橋**（根から目標への道の上）8（行数 216）。目標に届く根：`span_short_integralRamified_eq_top`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -37,14 +37,14 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `UpperBound.NormalizedPoincare` | 3 | 2531 | span_short_integralRamified_eq_top |
-| `UpperBound.ProjectedPoincare` | 3 | 2497 | span_short_integralRamified_eq_top |
-| `PoincareMap.PoincareSeries` | 1 | 1624 | span_short_integralRamified_eq_top |
-| `ThetaLift.Chain` | 3 | 624 | span_short_integralRamified_eq_top |
+| `UpperBound.NormalizedPoincare` | 3 | 2532 | span_short_integralRamified_eq_top |
+| `UpperBound.ProjectedPoincare` | 3 | 2498 | span_short_integralRamified_eq_top |
+| `PoincareMap.PoincareSeries` | 1 | 1625 | span_short_integralRamified_eq_top |
+| `ThetaLift.Chain` | 3 | 625 | span_short_integralRamified_eq_top |
 | `ThetaLift.ChainDatumExpansion` | 2 | 578 | span_short_integralRamified_eq_top |
-| `ThetaLift.GoodProjectionLifts` | 1 | 574 | span_short_integralRamified_eq_top |
-| `UpperBound.ProjectedPoincareNorm` | 2 | 557 | span_short_integralRamified_eq_top |
-| `ThetaLift.RowChain` | 5 | 551 | span_short_integralRamified_eq_top |
+| `ThetaLift.GoodProjectionLifts` | 1 | 575 | span_short_integralRamified_eq_top |
+| `UpperBound.ProjectedPoincareNorm` | 2 | 558 | span_short_integralRamified_eq_top |
+| `ThetaLift.RowChain` | 5 | 552 | span_short_integralRamified_eq_top |
 | `ThetaLift.ColumnLiftData` | 14 | 475 | span_short_integralRamified_eq_top |
 | `AutomorphicForm.RamifiedShortSpanning` | 2 | 354 | span_short_integralRamified_eq_top |
 | `UpperBound.Size` | 3 | 307 | span_short_integralRamified_eq_top |

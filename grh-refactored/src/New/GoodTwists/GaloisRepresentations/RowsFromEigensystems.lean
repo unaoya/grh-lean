@@ -202,12 +202,16 @@ lemma countP_low_weights_descentPair {j : ℕ} (hj : j ∈ D.LiftIndex) (σ : D.
     · exact (lt_natAbs_of_abs_add_liftWeight_le hB_lt
       (abs_descentPair_weight_add_liftWeight_le j σ h_lt rfl)).not_ge h_le
     · exact (le_natAbs_descentPair_jump_and_le hj σ h_ge (mem_range.1 hq) rfl).2.trans hB_ge
-  have h_count (N : ℕ) :
-      card ((Multiset.range N).filter fun q : ℕ ↦ D.k ≤ q + 1) = N + 1 - D.k := by
-    induction N with
-    | zero => simpa using (Nat.sub_eq_zero_of_le D.k_pos).symm
-    | succ N ih => grind [range_succ, filter_cons_of_pos, filter_cons_of_neg, card_cons]
-  rw [countP_map, filter_congr h_iff, h_count, D.r_add_one, Nat.add_sub_cancel_left]
+  rw [countP_map, filter_congr h_iff, ← Finset.range_val, ← Finset.filter_val, ← Finset.card]
+  have h_tail : ((Finset.range D.r).filter fun q ↦ D.k ≤ q + 1) =
+      Finset.Ico (D.k - 1) D.r := by
+    ext q
+    simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_Ico]
+    omega
+  rw [h_tail, Nat.card_Ico]
+  have := D.r_add_one
+  have := D.k_pos
+  omega
 
 /-- Let `1 ≤ j ≤ m` (`D.LiftIndex`, `m = D.m`). At a complex embedding `σ`, over the infinite place
 `v`, take as jumps (Hodge–Tate weights) the `r = D.r` integers `t / 2 - ε (λ_q + w_j)`, `q < r`, of

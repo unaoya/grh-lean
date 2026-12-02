@@ -248,17 +248,13 @@ valuation with `v(ℓ) = 1`. -/
 lemma four_mul_ellVal_levelPrime_sub_one_add_le_twistError {ℓ : ℕ} [ThePrime ℓ] {P : Parameters}
     {D : Data P} (i : Fin 2) :
     4 * ellVal (D.levelPrime i - 1 : PadicAlgCl ℓ) + ((1 / 2) ^ ℓ : ℝ≥0) ≤ twistError ℓ D := by
-  let v : ℕ := padicValNat ℓ D.chosenGroupOrder
+  let v := padicValNat ℓ D.chosenGroupOrder
   have h_val : ellVal (D.levelPrime i - 1 : PadicAlgCl ℓ) ≤ v := by
     simpa using ellVal_levelPrime_pow_sub_one_le D ℓ i ⟨le_rfl, D.nat_le_of_hasLogBound⟩
-  have h_four : 4 * v ≤ (4 * D.f + 3) * D.r * v :=
-    Nat.mul_le_mul_right v D.nat_le_of_hasLogBound
-  calc
-    _ ≤ 4 * v + (((1 / 2) ^ ℓ : ℝ≥0) : ℝ≥0∞) := by gcongr
-    _ ≤ ((4 * D.f + 3) * D.r * v : ℕ) + (((1 / 2) ^ ℓ : ℝ≥0) : ℝ≥0∞) := by
-      gcongr
-      exact_mod_cast h_four
-    _ = twistError ℓ D := by simp [twistError, v]
+  have h_coeff : (4 : ℝ≥0∞) ≤ ((4 * D.f + 3) * D.r : ℕ) :=
+    Nat.cast_le.2 D.nat_le_of_hasLogBound
+  simpa [twistError, v, mul_assoc] using add_le_add_right
+    (mul_le_mul' h_coeff h_val) (((1 / 2) ^ ℓ : ℝ≥0) : ℝ≥0∞)
 
 /-- For a tame character `τ` and `j : ℕ`, `(τ.pow j).invAvatar`, the `ℓ`-adic Galois character
 attached to the inverse of `τ ^ j`, is the `j`-th power of `τ.invAvatar`. -/
