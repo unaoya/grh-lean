@@ -1344,6 +1344,19 @@ New/MainInequality/
 - 欲しい形：出口の定理ごとに、**数学の対象**（ヤング図形の列の数 κ、重さ、素数 p、相手の置換、場所の集合 S、枠と指数、核、臨界の組など）と、その間の**名前の付いた関係**（不等式・偶奇・素数の条件）を仮定に取り、**いまと同じ数学の結論**を出す。たとえば `le_divisibilityBound` は、D の代わりに (κ, 重さ w, a, m, x₁) と、要る不等式を取って、「予想の値 + γ_p·(除いた箱) − … ≥ 利得 − 衝突の和 − …」を言う。`sharpnessVacuumScale_spec`、`modKernelScale_spec`、`mem_raises_neg_divisibilityBound`、`ω_ofSplitPlaces_mem_raises`、`schrodingerOpAtN_directDatum_mem_raises`、`norm_map_integralAlgebraicPart_le` も同じ。
 - その形の署名の案を、出し直してほしい。算術の小さな補題を証明の中で使うのは構わないが、出口にしない。
 
+### 返事（2026-12-02。人が決めた。印 snap-20261202-9 の REPORT_B.md、JET_GENERAL_E.md の出し直し）
+
+**B（123-4、追加 2）。**
+- 一般の定理 B（`exists_few_translates_finrank_map_ge`）の署名は、このままでよい。
+- **一般の線形代数は、全部 `New/LinearAlgebra/` にまとめる**：`HilbertSchmidt`、`FewTranslates`、`TheoremB`。`New/MainInequality/` は、D への当てはめと、主不等式だけにする（`LinearAlgebra` のサブフォルダは作らない）。理由：`FewTranslates` も `TheoremB` も、保型形式もデータも出てこない一般の定理で、置き場所からそれが分かるように。「LinearAlgebra」が二か所にある紛らわしさも無くなる。
+- `TheoremB` というファイル名・呼び名は、いずれ見直す（中身は「少ない平行移動で張る」という線形代数の定理。人：「後でいい」）。
+- 主不等式を、一般の定理 B で書き直し、D 版（`exists_le_finrank_iSup_map_goodPoincare`）を消す所まで進める。誤差は、丸める前の量（ほぼ等長 b⁻⁶ + 4b⁻⁴、二次モーメント (1+4u)/(1−u) − 1）で渡す。
+- 欄の表（31 欄、直接の利用 134 宣言）は受け取った。欄の丸めを外す範囲は、別に相談する。
+
+**E（124-2）。**
+- 出し直した署名の形（図形 κ・重さ W・場所の集合・相手の置換・枠・核と、名前の付いた条件）で、進めてよい。
+- 一点だけ直す：`le_divisibilityBound_for_diagrams` から、外の数 `loss` と `m` を外す。仮定 `hloss : diagramComparisonLoss … ≤ loss / m` をやめ、結論を `… − diagramComparisonLoss d p N κ pr S x₁ ε ≤ diagramDivisibilityAt …` と、定義した損の量のまま書く（code-quality.md 7.3.1）。`loss / m` と比べるのは、当てはめの側。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
