@@ -8,7 +8,7 @@
 <h2 id="sec:Ab-subgoal"><span class="secno" data-lv="1">8.2</span> サブゴール：上の列の反復持ち上げの割り切れ方</h2>
 <p><span class="anchor"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/Chain/KernelGauge.lean"><span class="src">New/ThetaLift/Chain/KernelGauge.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/Chain/ChainValuation.lean"><span class="src">New/ThetaLift/Chain/ChainValuation.lean</span></a>。</p>
-<p>定理 A(a) のサブゴール（定理 <a class="ref" href="sec-subgoal.html#sub:thm:goalA">7.6</a>）に当たる。上の列だけで述べられ、上の列だけで証明される。</p>
+<p>定理 A(a) のサブゴール（定理 <a class="ref" href="sec-subgoal.html#sub:thm:goalA">7.7</a>）に当たる。上の列だけで述べられ、上の列だけで証明される。</p>
 <div class="env def" data-num="8.4" id="def:raises"><p class="env-head"><span class="env-name">定義 8.4</span><span class="env-title">（ゲージを <span class="math inline">\(c\)</span> 倍以下にするシュワルツ関数）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/Chain/KernelGauge.lean#L30"><code>Kernel.raises</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/Chain/KernelGauge.lean#L31"><span class="src">New/ThetaLift/Chain/KernelGauge.lean:31</span></a></p>
@@ -26,7 +26,7 @@
 <p>このとき <span class="math display">\[\Bigl\|\Bigl(\sum_{\mathbf{x} \in \mathrm{Tr}}\Psi(\mathbf{x})\;\theta_{\psi,m-1}(t_{m-1}\phi_{\mathbf{x},m-1})\circ\cdots\circ\theta_{\psi,0}(t_0\phi_{\mathbf{x},0})\,\varphi\Bigr)(g_m)\Bigr\|_{\iota,g_md_m} \;\le\; p^{\sum_{j &lt; m}r_j}\quad(\forall\,g_m \in G_m) .\]</span></p>
 </div>
 <div class="env ex" data-num="8.6"><p class="env-head"><span class="env-name">解釈 8.6</span><span class="env-title">（A(a) のサブゴールとの対応）</span></p>
-<p><span class="math inline">\(t_j = 1\)</span>、<span class="math inline">\(d_j = 1\)</span> のとき、左辺の形式は <span class="math inline">\(\Theta^X_{\psi,\Psi}\varphi\)</span> で、定理は <span class="math display">\[\sup_{g}\bigl\|(\Theta^X_{\psi,\Psi}\varphi)(g)\bigr\|_{\iota,g} \;\le\; p^{\sum_{j&lt;m}r_j}\cdot\sup_{g}\|\varphi(g)\|_{\iota,g}\]</span> と読める（Lean の形は、右辺の上限が <span class="math inline">\(1\)</span> 以下の場合。スカラー倍で、この形と同じ）。定理 <a class="ref" href="sec-subgoal.html#sub:thm:goalA">7.6</a> と並べると：</p>
+<p><span class="math inline">\(t_j = 1\)</span>、<span class="math inline">\(d_j = 1\)</span> のとき、左辺の形式は <span class="math inline">\(\Theta^X_{\psi,\Psi}\varphi\)</span> で、定理は <span class="math display">\[\sup_{g}\bigl\|(\Theta^X_{\psi,\Psi}\varphi)(g)\bigr\|_{\iota,g} \;\le\; p^{\sum_{j&lt;m}r_j}\cdot\sup_{g}\|\varphi(g)\|_{\iota,g}\]</span> と読める（Lean の形は、右辺の上限が <span class="math inline">\(1\)</span> 以下の場合。スカラー倍で、この形と同じ）。定理 <a class="ref" href="sec-subgoal.html#sub:thm:goalA">7.7</a> と並べると：</p>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
 <colgroup>
@@ -37,7 +37,7 @@
 <thead>
 <tr class="header">
 <th style="text-align: left;"></th>
-<th style="text-align: left;">大きさ（定理 <a class="ref" href="sec-subgoal.html#sub:thm:goalA">7.6</a>）</th>
+<th style="text-align: left;">大きさ（定理 <a class="ref" href="sec-subgoal.html#sub:thm:goalA">7.7</a>）</th>
 <th style="text-align: left;">割り切れ方（定理 <a class="ref" href="#thm:gaugechain">8.5</a>）</th>
 </tr>
 </thead>

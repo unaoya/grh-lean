@@ -1156,3 +1156,10 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 - 候補 120（交換。レーン D）：ゴールのファイル三つ、サブディレクトリ、出すもの（行列の多項式 → YoungDiagram、`PeriodAtOne` → GoodTwists）、入れるもの（下界の正方形の交換の一般の部分）、定数（`C > 0` を生まれる所で言う）、名前。
 - 候補 121（良いひねり。レーン A）：出口の四つのファイル、出口の述語を局所と大域に分けて丸める前の数で、D を取る三つのサブディレクトリ、一般の理論 38 ファイルは良いひねりの中に主題ごとのサブディレクトリとして分けて置く（新しい第一層を作るかは人の判断待ち）、丸め、使われていない宣言、名前と文字。
 - `HeightLe` の定義の形は、議論中なので、依頼に入れていない。
+
+## 2026-12-02 の追記：snap-20261202-7 の後に、まだ丸めた数が残っている所（知らせ。依頼はまだ）
+
+文書（theoremA.tex、theoremC.tex）を、候補 115〜119 の後の形に書き直していて、気づいたもの。どれも、いまは名前の付いた量の定義の中にある。
+- 上界：`IsWeakChainDatum` の上界の引数の既定値 `exp (D.x ^ 60)`（引数にはなった。既定値を使う所が残っているかは未確認）。`branchingLogNormSqBound = 6 l log l`（l = f n_m² Δ）は式。
+- 下界：`auxiliaryFormLogNormSqBound = x^99 + x^202 b²`（x^99 は類の定数の丸め、x^202 b² は補助の形式の大きさの丸め）。`mainPairInverseRatioLogError` の中の `x^33 + 8f`、`3 x^34`、`2 x₁`。`liftDeterminantRatioLogError` の中の `3 f m b (log b)²`、`10 m x₁`。`HasSmallRatios` の中の `x₁`、`IsRegularFamily` の中の `denominatorBudget`（候補 121 の対象）。
+- 定理 C は、仮定「n ≥ (1 − 4/b²) d」が無くなり、右辺に (d − n)(b_aux + b_γ) が出る形になった（丸めは主不等式へ）。
