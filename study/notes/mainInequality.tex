@@ -438,7 +438,7 @@ $R_j^{V}$ は、ラリスの公式の級数が定める作用素で、階数 $r$
 
 \subsubsection{記号}\label{sec:B-notation}
 
-\noindent\textbf{Lean のファイル}：\src{New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean}、\src{New/YoungDiagram/LiftIndicesAndLabels.lean}、\src{New/AutomorphicForm/Forms.lean}、\src{New/AutomorphicForm/RamifiedSourceForms/RamificationProjection.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/BesselPoincare/Map.lean}、\src{New/YoungDiagram/LiftIndicesAndLabels.lean}、\src{New/AutomorphicForm/Forms.lean}、\src{New/AutomorphicForm/RamifiedSourceForms/RamificationProjection.lean}。
 
 この章で要る記号を、並べる。
 
@@ -491,13 +491,12 @@ $s \in \bar{\mathsf G}$ について
 
 \subsubsection{証明の組み立て}\label{sec:B-assembly}
 
-\noindent\textbf{Lean のファイル}：\src{New/Spanning/Abstract/FewTranslates.lean}、\src{New/PoincareMap/Abstract/HilbertSchmidt.lean}、\src{New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean}、\src{New/Spanning/SecondMoment/SpanningTheorem.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/MainInequality/LinearAlgebra/FewTranslates.lean}、\src{New/LinearAlgebra/HilbertSchmidt.lean}、\src{New/MainInequality/LinearAlgebra/TheoremB.lean}、\src{New/BesselPoincare/AmplitudeBlocks.lean}、\src{New/BesselPoincare/NearIsometry.lean}、\src{New/Spanning/SecondMoment/SpanningTheorem.lean}。
 
 定理 B は、有限次元の線形代数の定理（少ない個数の写像の像で、ほぼ張れる）を、$\mathcal{P}_s$ に当てはめたものである。数論は、その仮定を確かめる所（二次モーメント）にだけ入る。
 
 \paragraph{一般の定理（データによらない）}\label{sec:B-general}
 
-\noindent\textbf{Lean のファイル}：\src{New/Spanning/Abstract/FewTranslates.lean}、\src{New/PoincareMap/Abstract/HilbertSchmidt.lean}。
 
 $V$、$W$ を有限次元の複素ベクトル空間、$(B_s)_{s \in \Theta}$ を線形写像 $V \to W$ の族とする。内積のある空間の間の線形写像 $A$ について、$\|A\|_{\mathrm{HS}}$ をヒルベルト・シュミットのノルム、$\mathrm{pr}_U$ を部分空間 $U$ への直交射影とする。
 
@@ -578,11 +577,12 @@ $\Gamma = \bar{\mathsf G}$、$T = \mathcal{A}(Y_0)$、$\mathrm{pr}_0 = \rho(e_0)
 \textbf{Lean の側。}定理 B を、「誤差 $\varepsilon$ と余次元から、結論の数を出す」形にし、$\#t\cdot\dim\mathcal{A}_X$ のまま渡す依頼を出してある（候補 123）。
 \end{interpretation}
 
-\paragraph{データを取らない形（案。Lean には、まだ無い）}\label{sec:B-nodata}
+\paragraph{データを取らない形（一般の定理 B）}\label{sec:B-nodata}
 
-定理~\ref{thm:B} は、主張に、データの対象（$\bar{\mathsf G}$、$\mathcal{A}_X^{\mathrm{ram}}$、$\mathcal{T}$、$\mathcal{P}_s$、$b$）が出る。しかし、\ref{sec:B-general} の三つの主張をつなぐだけで、データを取らない一つの定理になる。Lean の定理ではないので、解釈の環境に書く。
+定理~\ref{thm:B} は、主張に、データの対象（$\bar{\mathsf G}$、$\mathcal{A}_X^{\mathrm{ram}}$、$\mathcal{T}$、$\mathcal{P}_s$、$b$）が出る。しかし、\ref{sec:B-general} の三つの主張をつなぐだけで、データを取らない一つの定理になる。印 \texttt{snap-20261202-9} から、Lean の定理になっている。
 
-\begin{interpretation}[定理 B の、データを取らない形]\label{int:B-nodata}
+\begin{theorem}[少ない平行移動で、制限した像が、ほぼ張る]\label{int:B-nodata}
+\leanhead{\lean{exists_few_translates_finrank_map_ge}}{New/MainInequality/LinearAlgebra/TheoremB.lean:20}
 有限群 $\Gamma$ が、内積のある有限次元の空間 $T$ に、$\rho$ でユニタリに働くとする。$\mathrm{pr}_0$ を、すべての $\rho(s)$ と可換な直交射影、$T_0 \ne 0$ をその像、$B : S \to T$ を線形写像（$S \ne 0$）、$U \subset S$ を部分空間、$0 < \varepsilon < \tfrac{1}{16}$ とする。
 \begin{enumerate}[label=(\roman*),nosep]
 \item $\mathrm{pr}_0\circ B$ は、誤差 $\varepsilon$ でほぼ等長、
@@ -593,21 +593,23 @@ $\Gamma = \bar{\mathsf G}$、$T = \mathcal{A}(Y_0)$、$\mathrm{pr}_0 = \rho(e_0)
   \#t\cdot\dim S &\;\le\; \frac52\Bigl(1 + \log\frac{1}{16\varepsilon}\Bigr)\dim T_0, \\
   (1 - 16\varepsilon)\dim T_0 \;-\; \#t\cdot(\dim S - \dim U) &\;\le\; \dim\sum_{s \in t}\mathrm{pr}_0\,\rho(s)\,B(U) .
 \end{align*}
-（定理~\ref{thm:B-one}、定理~\ref{thm:B-few}、補題~\ref{lem:B-restrict} を、この順につなぐ。）
+\end{theorem}
+
+\begin{interpretation}[当てはめと、いまの状態]\label{int:B-nodata-use}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{仮定は三つの数}：ほぼ等長の誤差、二次モーメントの誤差（どちらも $\varepsilon$ 以下であればよい）、$U$ の余次元。結論の二つの数は、それらの式である。
-\item \textbf{データへの当てはめ}は、仮定を埋めることだけである：$\Gamma = \bar{\mathsf G}$、$T_0 = \mathcal{T}$、$B = P$、$U = \mathcal{A}_X^{\mathrm{ram}}$、ほぼ等長の誤差 $5b^{-4}$（定理~\ref{thm:B-isometry}）、二次モーメントの誤差 $6b^{-4}$（定理~\ref{thm:B-moment}）、余次元 $\le \tfrac{f}{p_N-1}\dim\mathcal{A}_X$。$\varepsilon = 6b^{-4}$ と取れば
+\item \textbf{仮定は三つの数}：ほぼ等長の誤差、二次モーメントの誤差（どちらも $\varepsilon$ 以下であればよい）、$U$ の余次元。結論の二つの数は、それらの式である。保型形式も、データも、出てこない。
+\item \textbf{データへの当てはめ}は、仮定を埋めることだけである：$\Gamma = \bar{\mathsf G}$、$T_0 = \mathcal{T}$、$B = P$、$U = \mathcal{A}_X^{\mathrm{ram}}$。丸める前の誤差は、ほぼ等長が $b^{-6} + 4b^{-4}$、二次モーメントが $\tfrac{1 + 4u}{1 - u} - 1$（$u = b^{-4}$）、余次元が $\le \tfrac{f}{p_N - 1}\dim\mathcal{A}_X$（担当の報告による）。$\varepsilon = 6b^{-4}$ と取れば
 \[
-  \#t\cdot\dim\mathcal{A}_X \le \frac52\Bigl(1 + \log\frac{b^4}{96}\Bigr)d,\qquad \Bigl(1 - \frac{96}{b^4}\Bigr)d - \#t\cdot\frac{f}{p_N-1}\dim\mathcal{A}_X \;\le\; \dim\sum_{s \in t}\mathcal{P}_s(\mathcal{A}_X^{\mathrm{ram}}) .
+  \#t\cdot\dim\mathcal{A}_X \le \frac52\Bigl(1 + \log\frac{b^4}{96}\Bigr)d,\qquad \Bigl(1 - \frac{96}{b^4}\Bigr)d - \#t\cdot\frac{f}{p_N-1}\dim\mathcal{A}_X \;\le\; \dim\sum_{s \in t}\mathcal{P}_s(\mathcal{A}_X^{\mathrm{ram}})
 \]
-\item \textbf{当てはめる場所}は、主不等式の組み立ての所がよい（人が決めた方針：データが現れるのは、最後の組み立てだけ）。そこで初めて、「$b$ がこれだけ大きければ、$16\varepsilon$ と余次元の損が、補助の形式で補える範囲に収まる」という、数の選び方が見える。
+（この数は、手の計算）。
+\item \textbf{当てはめる場所}は、主不等式の組み立ての所（人が決めた方針：データが現れるのは、最後の組み立てだけ）。
+\item \textbf{いまの状態}：一般の定理は Lean に入ったが、主不等式（\lean{star_inequality}）の証明は、まだ、データを取る形の定理~\ref{thm:B}（丸めた数）を使っている。一般の定理で書き直し、古い形を消す依頼を出してある。置き場所は、一般の線形代数のフォルダ（\src{New/LinearAlgebra}）にまとめる、と決めた。
 \end{itemize}
 \end{interpretation}
-\textbf{Lean の側。}この形の定理を、張ることのまとまりの出口にし、データへの当てはめ（上の三つの数を入れること）を、主不等式の側で行う依頼を出した（候補 123 への追加）。
 
 \paragraph{二つの入力}\label{sec:B-inputs}
 
-\noindent\textbf{Lean のファイル}：\src{New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean}、\src{New/Spanning/SecondMoment/SpanningTheorem.lean}。
 
 \begin{definition}[定数倍したポアンカレ写像]\label{def:B-scaled}
 \leanhead{\lean{Data.scaledPoincare}、\lean{Data.poincareScale}}{New/BesselPoincare/AmplitudeBlocks.lean:55、New/BesselPoincare/AmplitudeBlocks.lean:45}
@@ -642,7 +644,7 @@ $\rho(e_0)\circ P$ は、誤差 $5\,b^{-4}$ でほぼ等長である。
 
 証明は、六つの段でできている。
 \begin{enumerate}[label=(\arabic*),leftmargin=*]
-\item \textbf{族を作る。}定理 B の $t$ を取る。定理 A(a) の短い形式の、$s \in t$ についての像 $s\mathfrak{p}\varphi$ は、$\sum_{s \in t}\mathrm{im}(s\mathfrak{p})$ を張るので、その中から、一次独立な族 $y_1, \dots, y_n$ を、張る空間の次元の個数だけ選ぶ：$(1 - 4/b^2)\,d \le n \le d$。アダマールの評価で、共体積は $n\,\ell$ 以下。
+\item \textbf{族を作る。}シーソー恒等式から、$(g_{\mathrm{B}}, t_{\mathrm{B}})$ についてのスケールを一つ取り、目標への写像 $s\mathfrak{p}$ を決める（定理 A の部）。定理 B の $t$ を取る。定理 A(a) の短い形式の、$s \in t$ についての像 $s\mathfrak{p}\varphi$ は、$\sum_{s \in t}\mathrm{im}(s\mathfrak{p})$ を張るので、その中から、一次独立な族 $y_1, \dots, y_n$ を、張る空間の次元の個数だけ選ぶ：$(1 - 4/b^2)\,d \le n \le d$。アダマールの評価で、共体積は $n\,\ell$ 以下。
 \item \textbf{指数を、素数について足す。}定理 A(b) の $e_p$ を、利得のある素数を含む有限集合 $U$ で足す。$\sum_p\mathrm{err}_p\log p \le u$、$\dim\mathcal{A}_X \le 2\dim\mathcal{A}_X^{\mathrm{ram}}$、定理 B の個数から
 \[
   \sum_{p \in U}e_p\log p \;\le\; d\cdot I - n\,\hat{G},\qquad I = 10\log(1 + 2b^2)\cdot u .
@@ -987,7 +989,7 @@ $g_\iota \in \prod_{\tau}GL_{n_j}(\bar{\mathbb{Q}}_p)$ は、$g$ の成分に、
 
 \subsubsection{写像}
 
-\noindent\textbf{Lean のファイル}：\src{New/PoincareMap/PoincareSeries/BesselPeriod.lean}、\src{New/PoincareMap/PoincareSeries/SeriesPeriod.lean}、\src{New/ThetaLift/RowChain.lean}、\src{New/ThetaLift/Chain/RowChainLift.lean}、\src{Lib/Adelic/AutomorphicForms/PAdicGauge.lean}、\src{New/NumberTheory/Size/LocalPrimeSums.lean}、\src{New/NumberTheory/Size/PrimeLossBounds.lean}、\src{New/UpperBound/ProjectedPoincare.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/AutomorphicForm/BesselPeriod.lean}、\src{New/BesselPoincare/Map.lean}、\src{New/ThetaLift/RowChain.lean}、\src{New/ThetaLift/Chain/RowChainLift.lean}、\src{Lib/Adelic/AutomorphicForms/PAdicGauge.lean}、\src{New/NumberTheory/Size/LocalPrimeSums.lean}、\src{New/NumberTheory/Size/PrimeLossBounds.lean}、\src{New/UpperBound/ProjectedPoincare.lean}。
 
 \begin{definition}[ポアンカレ写像]\label{def:poincare}
 \leanhead{\lean{poincareAt}、\lean{Data.poincare}、\lean{besselPoint}、\lean{besselForm}}{New/AutomorphicForm/BesselPeriod.lean:84、New/BesselPoincare/Map.lean:101、New/BesselPoincare/Map.lean:52、New/BesselPoincare/Map.lean:52}
@@ -1018,6 +1020,7 @@ $g \in G_\infty(Y_0)$（$Y_0$ のユニタリ群の実の点）と、線形形�
 \[
   s\mathfrak{p} : \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T},\qquad s\mathfrak{p}\,\varphi = \tilde{e}_0\,s\,\bigl(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi\bigr) .
 \]
+Lean の定義は、任意の点 $g$、線形形式 $t$、数 $c \in \mathbb{C}^\times$ についての写像 $\varphi \mapsto \tilde{e}_0\,s\,(c^{-1}\mathcal{P}_{g,t}\varphi)$ である（\lean{projectedPoincareAt}）。定理 A は、$c$ が $(g, t)$ についてのシーソーのスケールなら、どの $(g, t)$ でも成り立つ。この文書では、主不等式で使う $(g_{\mathrm{B}}, t_{\mathrm{B}})$ の場合で書く。
 \end{enumerate}
 \end{definition}
 
@@ -1444,7 +1447,7 @@ $g \in G_\infty(Y_0)$、$t \in V_0^{\vee}$ とする。定数 $c \in \mathbb{C}^
 
 \subsubsection{シーソーの定数と、二つの定理で使う形}\label{sec:css}
 
-\noindent\textbf{Lean のファイル}：\src{New/UpperBound/ProjectedPoincare.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/UpperBound/Seesaw/SeesawIdentity.lean}、\src{New/UpperBound/ProjectedPoincare.lean}。
 
 \begin{definition}[シーソーのスケール]\label{def:css}
 \leanhead{\lean{IsSeesawScale}、\lean{exists_lowerChain_poincare_eq}、\lean{scaledInclusion}}{New/UpperBound/Seesaw/SeesawIdentity.lean:287、New/UpperBound/ProjectedPoincare.lean:45、New/UpperBound/ProjectedPoincare.lean:26}
@@ -1486,7 +1489,7 @@ Lean では、以前は、存在から取り出した定数 \texttt{seesawConst}
 
 \subsubsection{証明の概略}\label{sec:seesawproof}
 
-\noindent\textbf{Lean のファイル}：\src{New/ThetaLift/RowChain.lean}、\src{Lib/Weil/Periods/Equivariant.lean}、\src{New/PoincareMap/PoincareSeries/BesselPeriod.lean}、\src{Lib/Weil/Periods/ConstantTerm.lean}、\src{New/UpperBound/Seesaw/UnfoldingStageEvaluation.lean}、\src{New/UpperBound/Seesaw/SeesawIdentity.lean}、\src{New/UpperBound/Seesaw/EdgePairEvaluation.lean}、\src{New/UpperBound/Seesaw/AdmissibleChainData.lean}、\src{New/ThetaLift/FinalRestriction.lean}、\src{New/UpperBound/Seesaw/UnfoldingStages.lean}、\src{New/UpperBound/Seesaw/WeightedLevelClasses.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/ThetaLift/RowChain.lean}、\src{Lib/Weil/Periods/Equivariant.lean}、\src{New/AutomorphicForm/BesselPeriod.lean}、\src{Lib/Weil/Periods/ConstantTerm.lean}、\src{New/UpperBound/Seesaw/UnfoldingStageEvaluation.lean}、\src{New/UpperBound/Seesaw/SeesawIdentity.lean}、\src{New/UpperBound/Seesaw/EdgePairEvaluation.lean}、\src{New/UpperBound/Seesaw/AdmissibleChainData.lean}、\src{New/ThetaLift/FinalRestriction.lean}、\src{New/UpperBound/Seesaw/UnfoldingStages.lean}、\src{New/UpperBound/Seesaw/WeightedLevelClasses.lean}。
 
 \noindent\textbf{確かさ。}下の定義と補題の主張は、Lean の宣言と、その注釈を読んで書いた。証明を読んだのは、組み立ての部分（補題~\ref{lem:ss-sum}、\ref{lem:ss-pre}、\ref{lem:ss-supp} と、定理の本文）で、ほかの補題の証明は読んでいない。式を書かなかった定義（定数項、$\mathrm{ev}_i$）は、その旨を書いた。
 
@@ -2528,9 +2531,9 @@ $\psi \in \mathrm{Tm}$、$\Psi \in \mathrm{Ch}^{\mathrm{w}}_\psi$、$p \nmid q_\
 \leanhead{\lean{divisibilityBound}}{New/UpperBound/Divisibility/GainComparison.lean:47}
 素数 $p$、$j < m$、$S \subset \Phi$ について、$\kappa^S$ を、$\kappa_X$ から、$S$ の素点の高さ $1$ の列を除いた重さとする。定義~\ref{def:predicted} の $\mathrm{D}_p$、定義~\ref{def:jetmatrix} の箱の数 $\mathrm{B}$（どちらも $n' = n_{j+1}$）を使って
 \[
-  D_{p,j}(S) \;=\; \mathrm{D}_p(\kappa^S, n_{j+1}) + \gamma_p\bigl(\mathrm{B}(\kappa_X) - \mathrm{B}(\kappa^S)\bigr) - f\,n_{j+1}^3\bigl(1 + \log_p\max(\mathrm{B}(\kappa_X), 1)\bigr) ,
+  D_{p,j}(S) \;=\; \mathrm{D}_p(\kappa^S, n_{j+1}) + \gamma_p\bigl(\mathrm{B}(\kappa_X) - \mathrm{B}(\kappa^S)\bigr) - \Bigl(\sum_{h < n_{j+1}}h\Bigr)\,f\,n_{j+1}\,\bigl(\lfloor\log_p\mathrm{B}(\kappa_X)\rfloor + 1\bigr) ,
 \]
-$\gamma_p = v_p\sum_{e \in I_p}p^{-e}$。
+$\gamma_p = v_p\sum_{e \in I_p}p^{-e}$。最後の項は、方向の変数についての、階乗の損（\lean{directionJetFactorialLoss}。変数は $(\sum_{h<n}h)\cdot fn$ 個で、ルジャンドルの評価が、変数ごとに $\lfloor\log_p\mathrm{B}\rfloor + 1$ を出す）。印 \texttt{snap-20261202-9} から、丸めた $f\,n^3(1 + \log_p\mathrm{B})$ でなく、この量のまま定義してある。
 \end{definition}
 
 \begin{theorem}[指数は、$\mathrm{gain}_p$ から衝突の和を引いたもの以上]\label{thm:divbound}
@@ -2681,7 +2684,7 @@ $\psi \in \mathrm{Tm}$、$p \nmid q_\psi$ を取る。$z = c_{\mathrm{ss}}^{-1}\
 
 \subsubsection{充填データ}\label{sec:PM-filling}
 
-\noindent\textbf{Lean のファイル}：\src{New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean}、\src{Lib/General/Groups/BesselGroups.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/PoincareMap/Data/FillingDataAndTerms.lean}、\src{Lib/General/Groups/BesselGroups.lean}。
 
 \begin{definition}[充填データ（要約）]\label{def:PM-filling}
 \leanhead{\lean{Filling}、\lean{Filling.IsAdmissible}、\lean{Shape}}{New/PoincareMap/Data/FillingDataAndTerms.lean:52、New/PoincareMap/Data/FillingDataAndTerms.lean:521、Lib/General/Groups/BesselGroups.lean:42}
@@ -2727,7 +2730,7 @@ $\varrho$ と $k$ & $1000(2\varrho + 2)^9 \le k$、$\ (\varrho + 1)^7 \le k$、$
 
 \subsubsection{ポアンカレ写像と、振幅の区画}\label{sec:PM-map}
 
-\noindent\textbf{Lean のファイル}：\src{New/PoincareMap/Series/PoincareSeries.lean}、\src{New/PoincareMap/Map.lean}、\src{New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean}、\src{New/PoincareMap/AmplitudeBlocks/Moments.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/PoincareMap/Series/PoincareSeries.lean}、\src{New/PoincareMap/Map.lean}、\src{New/PoincareMap/Data/FillingDataAndTerms.lean}、\src{New/PoincareMap/AmplitudeBlocks/Moments.lean}。
 
 \begin{definition}[ポアンカレ写像、振幅の区画]\label{def:PM-map}
 \leanhead{\lean{Filling.Fits}、\lean{Filling.Fits.poincareMap}、\lean{Filling.amplitudeSum}、\lean{Filling.HasAmplitudeBlocks}}{New/PoincareMap/Series/PoincareSeries.lean:69、New/PoincareMap/Map.lean:41、New/PoincareMap/Data/FillingDataAndTerms.lean:701、New/PoincareMap/AmplitudeBlocks/Moments.lean:41}
@@ -2760,7 +2763,7 @@ $V$ が、条件を満たす充填データ $S$ に合うとする。$a = (c, i)
 
 \subsubsection{二つの出口}\label{sec:PM-two}
 
-\noindent\textbf{Lean のファイル}：\src{New/PoincareMap/Abstract/HilbertSchmidt.lean}、\src{New/PoincareMap/NearIsometry.lean}、\src{New/PoincareMap/SecondMoment.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/LinearAlgebra/HilbertSchmidt.lean}、\src{New/PoincareMap/NearIsometry.lean}、\src{New/PoincareMap/SecondMoment.lean}。
 
 内積のある有限次元の空間の間の線形写像 $A$ について、$\|A\|_{\mathrm{HS}}$ を、ヒルベルト・シュミットのノルムとする。
 
@@ -3105,7 +3108,7 @@ $j$ 本目の持ち上げは、$\psi^{j}$ でひねる。だから、鎖の全�
 
 \subsubsection{条件}\label{sec:C-twistcond}
 
-\noindent\textbf{Lean のファイル}：\src{New/NumberTheory/LValues/TwistRatio/CriticalPairRatio.lean}、\src{New/LowerBound/Chain/Moduli.lean}、\src{New/GoodTwists/Statement.lean}、\src{New/NumberTheory/Fields/CriticalPairs.lean}、\src{New/GoodTwists/LiftRepresentations/SelmerHypotheses.lean}、\src{New/GoodTwists/LocalExponents.lean}、\src{New/NumberTheory/Fields/ChosenPlaces/ChosenResidueGroupOrders.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/NumberTheory/LValues/TwistRatio/CriticalPairRatio.lean}、\src{New/NumberTheory/LValues/TwistRatio/HeckeValueNormRatios.lean}、\src{New/GoodTwists/Statement.lean}、\src{New/NumberTheory/Fields/CriticalPairs.lean}、\src{New/GoodTwists/LocalExponents.lean}。
 
 \begin{definition}[$L$ 値の比]\label{def:C-lratio}
 \leanhead{\lean{CriticalPair.ratio}、\lean{lValueNormRatio}、\lean{lValueNormRatioProd}}{New/NumberTheory/LValues/TwistRatio/CriticalPairRatio.lean:27、New/NumberTheory/LValues/TwistRatio/HeckeValueNormRatios.lean:18、New/NumberTheory/LValues/TwistRatio/HeckeValueNormRatios.lean:23}
@@ -3168,7 +3171,7 @@ $p \nmid N_{\mathrm{GL}}$ なら $e_p = 2^{-p}$ で、ほぼ $0$ である。$2^
 
 \subsubsection{結論}\label{sec:C-twistthm}
 
-\noindent\textbf{Lean のファイル}：\src{New/GoodTwists/LocalExponents.lean}、\src{New/GoodTwists/Statement.lean}、\src{New/GoodTwists/RegularFamily.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/GoodTwists/Statement.lean}、\src{New/GoodTwists/RegularFamily.lean}、\src{New/GoodTwists/TwistAtOnePrime.lean}、\src{New/GoodTwists/LocalExponents.lean}。
 
 \begin{definition}[正則な族]\label{def:C-regular}
 \leanhead{\lean{IsRegularFamily}、\lean{HasDenominatorsLe}}{New/GoodTwists/Statement.lean:83、New/GoodTwists/Statement.lean:56}

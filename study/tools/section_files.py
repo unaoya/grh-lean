@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """TeX の文書の小節ごとに、その小節が引く Lean のファイルの一覧の行を、置く・作り直す。
 
-使い方：python3 -P -s study/tools/section_files.py <文書.tex> [--init]
+使い方：python3 -P -s study/tools/section_files.py <文書.tex> [--init] [--level subsubsection]
 - 小節（\\subsection）ごとに、その中の \\leanhead{…}{場所、場所、…} の場所からファイルを集め（出てきた順、重複なし）、
   小節の見出しのすぐ後に、次の形の一行を置く：
     \\noindent\\textbf{Lean のファイル}：\\src{New/…/A.lean}、\\src{New/…/B.lean}。
@@ -20,8 +20,11 @@ PREFIX = r"\noindent\textbf{Lean のファイル}："
 def main():
     path = sys.argv[1]; init = "--init" in sys.argv
     L = open(path, encoding="utf-8").read().split("\n")
-    heads = [i for i, l in enumerate(L) if re.match(r"\\subsection\*?\{", l)]
-    ends = [i for i, l in enumerate(L) if re.match(r"\\(sub)?section\*?\{|\\end\{document\}", l)]
+    # 小節の階層：既定は \\subsection。--level subsubsection で、三階層の文書（部・章・節）の「節」を単位にする
+    level = "subsubsection" if "subsubsection" in sys.argv else "subsection"
+    heads = [i for i, l in enumerate(L) if re.match(r"\\" + level + r"\*?\{", l)]
+    stop = r"\\(sub)?(sub)?section\*?\{|\\end\{document\}" if level == "subsubsection" else r"\\(sub)?section\*?\{|\\end\{document\}"
+    ends = [i for i, l in enumerate(L) if re.match(stop, l)]
     out, pos, n = [], 0, 0
     for h in heads:
         e = min(x for x in ends if x > h)
