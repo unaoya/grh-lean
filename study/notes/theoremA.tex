@@ -681,6 +681,15 @@ $c_{\mathrm{ss}} \in \mathbb{C}^\times$ を、$(g, t) = (g_{\mathrm{B}}, t_{\mat
 定数 $c_{\mathrm{ss}}$ が $\psi$ によらないことが、ここで効く：左辺の $c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi$ は、$\psi$ によらない一つの形式で、それを、すべての $\psi$ で持ち上げて、整かどうかを見る（定義~\ref{def:integral} (4)）。
 \end{interpretation}
 
+\begin{interpretation}[$c_{\mathrm{ss}}$ が使われる所]\label{int:cssuse}
+Lean で \lean{seesawConst} を直接引くのは、定義のファイルの中だけで、外へは、補題 \lean{exists_lowerChain_poincare_eq}（定義~\ref{def:css} の式）と、写像 $\varphi \mapsto \tilde{e}_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$ を通して出る。
+\begin{itemize}[leftmargin=*,nosep]
+\item 補題を使うのは二か所：定理 A(a) の側（$\psi = 1$）と、定理 A(b) の側（$p \nmid q_\psi$ のすべての $\psi$）。
+\item 定理 B は、$c_{\mathrm{ss}}$ の入らない写像 $\tilde{e}_0\,s\,\mathcal{P}$ の像について述べてある。主不等式は、「$0$ でない数を掛けても像は同じ」（\lean{range_normalizedPoincare}）でつなぐ。定理 C は、形式の族を受け取るだけで、$c_{\mathrm{ss}}$ を知らない。
+\item だから、$c_{\mathrm{ss}}$ について使われる性質は、「$0$ でない」ことと、「同じ一つの数で、A(a) の式と、A(b) のすべての $\psi$ の式が成り立つ」ことだけである。後者が本質で、$c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi$ が、すべての $\sigma$ で大きさが抑えられ、同時に、すべての $\iota$ で整になる。$c_{\mathrm{ss}}$ は、ただの複素数（代数的かどうかも分からない）なので、$c_B$ のように、積公式で打ち消して外へ出すことはできない。
+\end{itemize}
+\end{interpretation}
+
 \subsection{証明の概略}\label{sec:seesawproof}
 
 \noindent\textbf{Lean のファイル}：\src{New/ThetaLift/RowChain.lean}、\src{Lib/Weil/Periods/Equivariant.lean}、\src{New/PoincareMap/PoincareSeries/BesselPeriod.lean}、\src{Lib/Weil/Periods/ConstantTerm.lean}、\src{New/UpperBound/Seesaw/UnfoldingStages.lean}、\src{New/UpperBound/Seesaw/SeesawIdentity.lean}、\src{New/UpperBound/Seesaw/EdgePairEvaluation.lean}、\src{New/UpperBound/Seesaw/AdmissibleChainData.lean}、\src{New/ThetaLift/FinalRestriction.lean}、\src{New/UpperBound/Seesaw/WeightedLevelClasses.lean}。
