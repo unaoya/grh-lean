@@ -4,11 +4,11 @@
 
 |  | 宣言の数 |
 |---|---:|
-| 大きさの側 | 520 |
-| 整除性の側 | 1525 |
+| 大きさの側 | 523 |
+| 整除性の側 | 1529 |
 | 共有する道具 | 438 |
-| 大きさの側だけ | 82 |
-| 整除性の側だけ | 1087 |
+| 大きさの側だけ | 85 |
+| 整除性の側だけ | 1091 |
 
 ### 共有する道具
 
@@ -20,9 +20,9 @@
 
 ### 片方だけ
 
-大きさの側だけのモジュール：`YoungDiagram.RowSize`（10）、`NumberTheory.Fields.PrimeDecomposition`（9）、`UpperBound.Size.CompositeLiftSize`（7）、`NumberTheory.Size.PrimeSumRemainder`（6）、`NumberTheory.Fields.ChosenPlaces`（5）、`YoungDiagram.WeightParameters`（5）、`Setting.Magnitudes`（5）、`NumberTheory.Fields.LiftWeightsLevelsAndTwists`（5）
+大きさの側だけのモジュール：`YoungDiagram.RowSize`（13）、`NumberTheory.Fields.PrimeDecomposition`（9）、`UpperBound.Size.CompositeLiftSize`（7）、`NumberTheory.Size.PrimeSumRemainder`（6）、`NumberTheory.Fields.ChosenPlaces`（5）、`YoungDiagram.WeightParameters`（5）、`Setting.Magnitudes`（5）、`NumberTheory.Fields.LiftWeightsLevelsAndTwists`（5）
 
-整除性の側だけのモジュール：`NumberTheory.Fields.MarkedPlaces`（62）、`ElementaryDivisors.RootSubstitutions`（56）、`ElementaryDivisors.DeepForms`（47）、`ElementaryDivisors.FrobeniusFactors`（42）、`AutomorphicForm.HeckeEdges`（41）、`ElementaryDivisors.TwistingData`（39）、`NumberTheory.Fields.SplitLevel.ResidueData`（35）、`ElementaryDivisors.LeviSchurAlgebra`（34）、`ElementaryDivisors.DefectLatticePoints`（30）、`AutomorphicForm.RamifiedSourceForms.RamificationProjection`（30）、`ElementaryDivisors.Edges`（30）、`ElementaryDivisors.PieriCone`（25）
+整除性の側だけのモジュール：`NumberTheory.Fields.MarkedPlaces`（61）、`ElementaryDivisors.RootSubstitutions`（56）、`ElementaryDivisors.DeepForms`（47）、`ElementaryDivisors.FrobeniusFactors`（42）、`AutomorphicForm.HeckeEdges`（41）、`ElementaryDivisors.TwistingData`（39）、`NumberTheory.Fields.SplitLevel.ResidueData`（35）、`ElementaryDivisors.LeviSchurAlgebra`（34）、`ElementaryDivisors.DefectLatticePoints`（30）、`AutomorphicForm.RamifiedSourceForms.RamificationProjection`（30）、`ElementaryDivisors.Edges`（30）、`ElementaryDivisors.PieriCone`（25）
 
 ### 合流点と、根がどちらの側を使うか
 

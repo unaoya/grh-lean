@@ -8,10 +8,10 @@ public import New.Setting.AdmissibleData
 public import New.NumberTheory.Fields.DataExistence.LevelRange
 public import New.NumberTheory.PrimeSums
 public import New.Setting.CMConstants.VacuumCMConstants
-public import New.ThetaFunction.Vacuum.IntegralVacuum
+public import New.ThetaFunction.SpaceTheta.VacuumData
 public import Lib.CM.FiniteLattices
 public import Lib.Weil.ThetaFunctionals.CanonicalTheta
-public import New.ThetaFunction.Vacuum.TightFrames
+public import New.ThetaFunction.SpaceTheta.ResolutionProducts
 public import New.NumberTheory.Zeros.PrimeError
 
 /-! # Split places away from the descent level -/

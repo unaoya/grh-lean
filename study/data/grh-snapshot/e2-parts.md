@@ -11,7 +11,7 @@
 | `pairLiftLogConstant_spec` | ThetaLift.HeckeValues.PairLiftConjugateNorm:226 | 50 | 255 | 2630 | 4821 | 100 | 1899 | `Lib.Adelic.AutomorphicForms`（185）、`Lib.DiscreteSeries.Haar`（117）、`Lib.DiscreteSeries.Theta`（112）、`Lib.DiscreteSeries.FlenstedJensen`（112） | The squared norm of an untwisted pair lift of rank `2 * k` with `2 ≤ k` is nonzero. |
 | `CriticalPair.exists_norm_map_inner_jetScaledPairLift_eq_mul` | ThetaLift.HeckeValues.PairLiftConjugateNorm:185 | 21 | 364 | 3498 | 3561 | 63 | 110 | `Lib.Weil.DualPair`（36）、`Lib.ClassField.HeckeCharacter`（33）、`Lib.CM.ChowlaSelberg`（10）、`Lib.Adelic.FiniteAdeles`（7） | Let `σ` be an automorphism of `ℂ` over the imaginary quadratic field `K = ℚ(i√d)` of the parameters `P`. |
 | `CriticalPair.norm_normalizedPairLift_sq_eq_mul_inner` | ThetaLift.HeckeValues.PairLiftConjugateNorm:95 | 24 | 308 | 2508 | 3444 | 5 | 0 |  | Let `p = (ν, z)` be a critical pair with `card n = 2 z ≥ 4` and `ν` of weight `-p.negWeight`, let `ϑ` be a tame character and `J = p.rowLengthSum = ∑ τ, (p.negWeight τ - z)`. |
-| `vacuumScale_ne_zero` | ThetaFunction.Vacuum.IntegralVacuum:452 | 2 | 160 | 1470 | 2352 | 4 | 0 |  |  |
+| `vacuumScale_ne_zero` | ThetaFunction.SpaceTheta.VacuumData:452 | 2 | 160 | 1470 | 2352 | 4 | 0 |  |  |
 | `apply_Phi_eq_Phi_placePerm` | NumberTheory.Fields.InfinitePlacePermutation:36 | 11 | 28 | 115 | 50 | 0 | 0 |  | An automorphism `σ` of `ℂ` over `K` carries the embedding `Φ v : E →+* ℂ` chosen at the infinite place `v` of `E = P.E s` to the embedding chosen at the place `placePerm s σ v`. |
 | `bigOmega_pos` | Setting.FieldTower:218 | 4 | 16 | 49 | 16 | 0 | 0 |  | The number `bigOmega P s`, which is `exp (chowlaSelbergConst d) * 2π / rootDiscr E`, is positive. |
 

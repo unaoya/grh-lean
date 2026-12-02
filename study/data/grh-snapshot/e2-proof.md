@@ -1,6 +1,6 @@
 ## grh-snapshot：② の証明（New の部分）
 
-根 `New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（New.ThetaLift.HeckeValues.PairLiftConjugateNorm:277）。閉包：New の宣言 487（定理 310、行数の合計 5242）、Lib の宣言 5477、New のモジュール：`AutomorphicForm.Levels.TwistLevels`、`NumberTheory.Fields.ChosenPlaces`、`NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm`、`NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily`、`NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders`、`NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces`、`NumberTheory.Fields.CriticalPairs`、`NumberTheory.Fields.CyclotomicDifferent`、`NumberTheory.Fields.InfinitePlacePermutation`、`NumberTheory.Fields.LiftWeightsLevelsAndTwists`、`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.SplitPrimePlaces`、`NumberTheory.Fields.WeilData`、`Setting.AdmissibleData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldTower`、`Setting.FieldsAndPlaces`、`Setting.Magnitudes`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.GaloisConjugation`、`ThetaFunction.Vacuum.IntegralVacuum`、`ThetaFunction.Vacuum.TightFrames`、`ThetaLift.AuxiliaryPair`、`ThetaLift.HeckeValues.CharacterLiftNorm`、`ThetaLift.HeckeValues.CriticalCharacterPairLift`、`ThetaLift.HeckeValues.PairLiftConjugateNorm`、`ThetaLift.HeckeValues.PairLiftGaloisEquivariance`、`ThetaLift.Norms.AdjointThetaLift`、`ThetaLift.Norms.VectorKernel`。
+根 `New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（New.ThetaLift.HeckeValues.PairLiftConjugateNorm:277）。閉包：New の宣言 487（定理 310、行数の合計 5242）、Lib の宣言 5477、New のモジュール：`AutomorphicForm.Levels.TwistLevels`、`NumberTheory.Fields.ChosenPlaces`、`NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm`、`NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily`、`NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders`、`NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces`、`NumberTheory.Fields.CriticalPairs`、`NumberTheory.Fields.CyclotomicDifferent`、`NumberTheory.Fields.InfinitePlacePermutation`、`NumberTheory.Fields.LiftWeightsLevelsAndTwists`、`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.SplitPrimePlaces`、`NumberTheory.Fields.WeilData`、`Setting.AdmissibleData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldTower`、`Setting.FieldsAndPlaces`、`Setting.Magnitudes`、`ThetaFunction.Galois.ConjugateTranslates`、`ThetaFunction.Galois.JetConjugationData`、`ThetaFunction.GaloisConjugation`、`ThetaFunction.General.AdelicRepresentatives`、`ThetaFunction.JetScale.Periods`、`ThetaFunction.SpaceTheta.JetLines`、`ThetaFunction.SpaceTheta.ResolutionProducts`、`ThetaFunction.SpaceTheta.VacuumData`、`ThetaFunction.TightFrames.Basic`、`ThetaLift.AuxiliaryPair`、`ThetaLift.HeckeValues.CharacterLiftNorm`、`ThetaLift.HeckeValues.CriticalCharacterPairLift`、`ThetaLift.HeckeValues.PairLiftConjugateNorm`、`ThetaLift.HeckeValues.PairLiftGaloisEquivariance`、`ThetaLift.Norms.AdjointThetaLift`、`ThetaLift.Norms.VectorKernel`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -26,47 +26,49 @@ flowchart TD
   subgraph s5["FieldsAndPlaces：Roots of unity of E and norms to K"]
     d47["zetaExponent_spec"]
   end
-  subgraph s6["GaloisConjugation：準備"]
-    d27["IsJetConjugation.exists_map_schrodingerOp"]
-    d33["exists_isJetConjugation"]
-    d51["Space.map_selfDualAddChar_of_isJetConjugate"]
-  end
-  subgraph s7["IntegralVacuum：The integral vacuum in rank one"]
-    d34["exists_isThetaProduct_of_fourierRepresentatives"]
-    d44["vacuumBounds_of_fourierExpansion"]
-    d45["weilFourierCoefficient_vacuumExpansion"]
-  end
-  subgraph s8["IntegralVacuum：Conjugates of the jets of the translates of one vector"]
+  subgraph s6["ConjugateTranslates：準備"]
     d30["IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq"]
     d31["IsThetaProduct.isJetConjugate_translates_of_taylorVia"]
     d32["exists_isJetConjugate_translates"]
     d35["exists_rational_translate_eq_and_rel"]
   end
-  subgraph s9["TightFrames：The lattice `𝔞₀` and the powers of `ζ`"]
+  subgraph s7["JetConjugationData：準備"]
+    d27["IsJetConjugation.exists_map_schrodingerOp"]
+    d51["Space.map_selfDualAddChar_of_isJetConjugate"]
+  end
+  subgraph s8["GaloisConjugation：準備"]
+    d33["exists_isJetConjugation"]
+  end
+  subgraph s9["Periods：準備"]
     d42["sum_mul_conj_mem_quadInt"]
   end
-  subgraph s10["TightFrames：Jet series as Taylor series along lines"]
+  subgraph s10["JetLines：準備"]
     d49["Space.iteratedDeriv_integral_exp_mul_realVac"]
     d50["Space.jetSeries_eq_prod_of_entireTheta_smul"]
     d52["Space.taylor_line_eq_subst_jetSeries"]
   end
-  subgraph s11["TightFrames：Vectors built from sections along a tight frame"]
+  subgraph s11["ResolutionProducts：Vectors built from sections along a tight frame"]
     d28["IsResolutionProduct.jetSeries_translate"]
     d29["IsResolutionProduct.norm_iota_apply_le_one"]
     d41["resolutionProductReconstruction_spec"]
     d43["sum_pullForm_resolutionLinearForm_apply"]
   end
-  subgraph s12["AuxiliaryPair：The block datum as a sum of translates, and the action of the level on it"]
+  subgraph s12["VacuumData：The integral vacuum in rank one"]
+    d34["exists_isThetaProduct_of_fourierRepresentatives"]
+    d44["vacuumBounds_of_fourierExpansion"]
+    d45["weilFourierCoefficient_vacuumExpansion"]
+  end
+  subgraph s13["AuxiliaryPair：The block datum as a sum of translates, and the action of the level on it"]
     d10["DescentPair.omega_blockDatum_eq_smul"]
     d11["DescentPair.residueBlockDatum_inv_mul_mul"]
   end
-  subgraph s13["AuxiliaryPair：The real datum and the normalized descent"]
+  subgraph s14["AuxiliaryPair：The real datum and the normalized descent"]
     d3["DescentPair.FitsParams.isJointHighest_productOfMinors"]
     d4["DescentPair.FitsParams.lowestKType_eq_staircaseWeight"]
     d6["DescentPair.conjKernel_equivariant"]
     d9["DescentPair.normalizedDescent_eq_smul_star_lift_swap"]
   end
-  subgraph s14["CharacterLiftNorm：The lift of the constant function and the squared norm"]
+  subgraph s15["CharacterLiftNorm：The lift of the constant function and the squared norm"]
     d13["LValueData.blockMass_eq_blockMeanSquare_div"]
     d14["LValueData.blockMeanSquare_mul_relIndex_mul_prod_eq_pow"]
     d16["LValueData.eulerProd_indicator_placeSign"]
@@ -76,29 +78,29 @@ flowchart TD
     d21["LValueData.integral_fockInner_realPairWeil"]
     d24["LValueData.pairLift_eq_smul_thetaLiftOfOne"]
   end
-  subgraph s15["CriticalCharacterPairLift：The lift and the descent"]
+  subgraph s16["CriticalCharacterPairLift：The lift and the descent"]
     d18["LValueData.fockPoly_eq_schurCoeffPoly"]
     d25["LValueData.pairLift_eq_stdClassSum_translate"]
     d26["LValueData.theta_pairThetaKernel_omega_fockDatum"]
   end
-  subgraph s16["CriticalCharacterPairLift：Galois conjugates of the lift"]
+  subgraph s17["CriticalCharacterPairLift：Galois conjugates of the lift"]
     d23["LValueData.map_pairWeilFinite_blockDatum"]
   end
-  subgraph s17["PairLiftConjugateNorm：準備"]
+  subgraph s18["PairLiftConjugateNorm：準備"]
     d0[["Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize"]]
     d1["Data.CriticalPair.exists_map_inner_jetScaledPairLift_eq_mul"]
     d2["Data.pairLiftLogConstant_spec"]
     d15["LValueData.conj_starConjugateEmbedding"]
   end
-  subgraph s18["PairLiftGaloisEquivariance：Galois conjugates of the lift"]
+  subgraph s19["PairLiftGaloisEquivariance：Galois conjugates of the lift"]
     d22["LValueData.map_pairLift"]
   end
-  subgraph s19["AdjointThetaLift：Formulas for lift and descent, and the block datum"]
+  subgraph s20["AdjointThetaLift：Formulas for lift and descent, and the block datum"]
     d5["DescentPair.blockFn_normSq"]
     d7["DescentPair.exists_reductionGL_eq_submatrix_of_blockFn_ne_zero"]
     d8["DescentPair.isSharpFn_blockFn"]
   end
-  subgraph s20["VectorKernel：準備"]
+  subgraph s21["VectorKernel：準備"]
     d12["DescentPair.vectorKernel_equivariant"]
   end
   d0 --> d1
@@ -195,24 +197,24 @@ flowchart TD
 | `norm_gal_vacuumRoot` | NumberTheory.Fields.WeilData:390 | thm | 37 | Let `E = K(ζ)` with `K = ℚ(√-d)`, and let `f` be the number of infinite places of `E`. |
 | `irreducible_cyclotomic` | Setting.FieldTower:176 | thm | 25 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d`, and let `s` be a natural number. |
 | `zetaExponent_spec` | Setting.FieldsAndPlaces:292 | thm | 32 | For parameters `P : Parameters` and a level `s` (both implicit), every root of unity `y` (element of finite order) of the field `P.E s` is a power `ζ P s ^ k` with `k < P.q₁ s`. |
-| `Space.map_selfDualAddChar_of_isJetConjugate` | ThetaFunction.Vacuum.GaloisConjugation:48 | thm | 51 | The Galois law of the additive character `selfDualAddChar` of the finite adeles, from the standard space `V = stdSpace E Unit` of rank one. |
-| `exists_isJetConjugation` | ThetaFunction.Vacuum.GaloisConjugation:100 | thm | 71 | Galois conjugates of jets. |
-| `IsJetConjugation.exists_map_schrodingerOp` | ThetaFunction.Vacuum.GaloisConjugation:215 | thm | 26 | Let `V` be a standard hermitian space over `E P s`, a cyclotomic extension of `K P = ℚ(√-d)`. |
-| `weilFourierCoefficient_vacuumExpansion` | ThetaFunction.Vacuum.IntegralVacuum:80 | thm | 27 | With a theta value of one, some Fourier coefficient is nonzero. |
-| `exists_isThetaProduct_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuum:190 | thm | 35 | Use the given period representatives when constructing the theta product. |
-| `vacuumBounds_of_fourierExpansion` | ThetaFunction.Vacuum.IntegralVacuum:287 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
-| `exists_rational_translate_eq_and_rel` | ThetaFunction.Vacuum.IntegralVacuum:646 | thm | 32 | If `R x x'` holds for rational `x'` close enough to `β x`, a single rational multiplier `a` preserves the translate by `β γ` and satisfies `R x (a * x)` for each frame coordinate `x = zetaCoord s k (γ i)`. |
-| `IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq` | ThetaFunction.Vacuum.IntegralVacuum:679 | thm | 28 | Let `F` be a theta product for `cmCurve` with period `cmPeriod` and level `e`, and `F'` one for the conjugate curve by `σ` with period `Ω` and level `e'`. |
-| `IsThetaProduct.isJetConjugate_translates_of_taylorVia` | ThetaFunction.Vacuum.IntegralVacuum:714 | thm | 33 | For fixed CM transport data at `σ`, the conjugate of the jets of the translate of `F` by `x` is the jet series of the translate of the conjugate theta product by `β • x`, with `β` included into the finite adeles of `P.E s`. |
-| `exists_isJetConjugate_translates` | ThetaFunction.Vacuum.IntegralVacuum:748 | thm | 38 | For each automorphism `σ` of `ℂ` over `K` there is a finite adele `B σ` of `E` such that every standard space `V` has a vector `F` of the finite part with `θ F = 1`, whose translates `ϱ(finVec x) F` span the finite part, and, for each `σ`,  |
-| `sum_mul_conj_mem_quadInt` | ThetaFunction.Vacuum.TightFrames:231 | thm | 27 | Let `x`, `y` in the CM field `E = P.E s` lie in `𝔞₀ = E ∩ α Ô`: the finite adeles `finiteImage id x = α⁻¹ x` and `finiteImage id y = α⁻¹ y`, with `α = P.α s`, lie in the ring `Ô E` of integral adeles. |
-| `Space.iteratedDeriv_integral_exp_mul_realVac` | ThetaFunction.Vacuum.TightFrames:467 | thm | 34 | Differentiation under the integral: for `f` in the Schwartz space `𝒮 V` of the hermitian space `V : Space E n 1` over the CM field `E` and a continuous conjugate-linear form `L`, the `k`-th derivative at `0` of `t ↦ ∫ exp (t * L w) * g w` i |
-| `Space.taylor_line_eq_subst_jetSeries` | ThetaFunction.Vacuum.TightFrames:504 | thm | 37 | Let `V` be a hermitian space with all signs `1` and let `f` lie in `V.finitePart`, the span of the translates of the vacuum under the finite Heisenberg operators. |
-| `Space.jetSeries_eq_prod_of_entireTheta_smul` | ThetaFunction.Vacuum.TightFrames:593 | thm | 36 | Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. |
-| `IsResolutionProduct.jetSeries_translate` | ThetaFunction.Vacuum.TightFrames:724 | thm | 25 | Let `V` be a standard space, `C` a lattice in `ℂ` with complex multiplication by the integers of `K`, and `F` the resolution product of the entire functions `f i`: for every rational vector `γ`, the function `entireTheta F'` of the translat |
-| `IsResolutionProduct.norm_iota_apply_le_one` | ThetaFunction.Vacuum.TightFrames:750 | thm | 42 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
-| `sum_pullForm_resolutionLinearForm_apply` | ThetaFunction.Vacuum.TightFrames:796 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
-| `resolutionProductReconstruction_spec` | ThetaFunction.Vacuum.TightFrames:864 | thm | 81 | The Fourier reconstruction is the resolution product, has integral values and satisfies the theta translation law for the lattice scaled by the conjugate of `δ`. |
+| `exists_rational_translate_eq_and_rel` | ThetaFunction.Galois.ConjugateTranslates:95 | thm | 32 | If `R x x'` holds for rational `x'` close enough to `β x`, a single rational multiplier `a` preserves the translate by `β γ` and satisfies `R x (a * x)` for each frame coordinate `x = zetaCoord s k (γ i)`. |
+| `IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq` | ThetaFunction.Galois.ConjugateTranslates:128 | thm | 28 | Let `F` be a theta product for `cmCurve` with period `cmPeriod` and level `e`, and `F'` one for the conjugate curve by `σ` with period `Ω` and level `e'`. |
+| `IsThetaProduct.isJetConjugate_translates_of_taylorVia` | ThetaFunction.Galois.ConjugateTranslates:163 | thm | 33 | For fixed CM transport data at `σ`, the conjugate of the jets of the translate of `F` by `x` is the jet series of the translate of the conjugate theta product by `β • x`, with `β` included into the finite adeles of `P.E s`. |
+| `exists_isJetConjugate_translates` | ThetaFunction.Galois.ConjugateTranslates:197 | thm | 38 | For each automorphism `σ` of `ℂ` over `K` there is a finite adele `B σ` of `E` such that every standard space `V` has a vector `F` of the finite part with `θ F = 1`, whose translates `ϱ(finVec x) F` span the finite part, and, for each `σ`,  |
+| `Space.map_selfDualAddChar_of_isJetConjugate` | ThetaFunction.Galois.JetConjugationData:47 | thm | 51 | The Galois law of the additive character `selfDualAddChar` of the finite adeles, from the standard space `V = stdSpace E Unit` of rank one. |
+| `IsJetConjugation.exists_map_schrodingerOp` | ThetaFunction.Galois.JetConjugationData:142 | thm | 26 | Let `V` be a standard hermitian space over `E P s`, a cyclotomic extension of `K P = ℚ(√-d)`. |
+| `exists_isJetConjugation` | ThetaFunction.GaloisConjugation:12 | thm | 71 | Galois conjugates of jets. |
+| `sum_mul_conj_mem_quadInt` | ThetaFunction.JetScale.Periods:152 | thm | 27 | Let `x`, `y` in the CM field `E = P.E s` lie in `𝔞₀ = E ∩ α Ô`: the finite adeles `finiteImage id x = α⁻¹ x` and `finiteImage id y = α⁻¹ y`, with `α = P.α s`, lie in the ring `Ô E` of integral adeles. |
+| `Space.iteratedDeriv_integral_exp_mul_realVac` | ThetaFunction.SpaceTheta.JetLines:21 | thm | 34 | Differentiation under the integral: for `f` in the Schwartz space `𝒮 V` of the hermitian space `V : Space E n 1` over the CM field `E` and a continuous conjugate-linear form `L`, the `k`-th derivative at `0` of `t ↦ ∫ exp (t * L w) * g w` i |
+| `Space.taylor_line_eq_subst_jetSeries` | ThetaFunction.SpaceTheta.JetLines:58 | thm | 37 | Let `V` be a hermitian space with all signs `1` and let `f` lie in `V.finitePart`, the span of the translates of the vacuum under the finite Heisenberg operators. |
+| `Space.jetSeries_eq_prod_of_entireTheta_smul` | ThetaFunction.SpaceTheta.JetLines:147 | thm | 36 | Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. |
+| `IsResolutionProduct.jetSeries_translate` | ThetaFunction.SpaceTheta.ResolutionProducts:103 | thm | 25 | Let `V` be a standard space, `C` a lattice in `ℂ` with complex multiplication by the integers of `K`, and `F` the resolution product of the entire functions `f i`: for every rational vector `γ`, the function `entireTheta F'` of the translat |
+| `IsResolutionProduct.norm_iota_apply_le_one` | ThetaFunction.SpaceTheta.ResolutionProducts:129 | thm | 42 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
+| `sum_pullForm_resolutionLinearForm_apply` | ThetaFunction.SpaceTheta.ResolutionProducts:175 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
+| `resolutionProductReconstruction_spec` | ThetaFunction.SpaceTheta.ResolutionProducts:243 | thm | 81 | The Fourier reconstruction is the resolution product, has integral values and satisfies the theta translation law for the lattice scaled by the conjugate of `δ`. |
+| `weilFourierCoefficient_vacuumExpansion` | ThetaFunction.SpaceTheta.VacuumData:80 | thm | 27 | With a theta value of one, some Fourier coefficient is nonzero. |
+| `exists_isThetaProduct_of_fourierRepresentatives` | ThetaFunction.SpaceTheta.VacuumData:190 | thm | 35 | Use the given period representatives when constructing the theta product. |
+| `vacuumBounds_of_fourierExpansion` | ThetaFunction.SpaceTheta.VacuumData:287 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
 | `DescentPair.residueBlockDatum_inv_mul_mul` | ThetaLift.AuxiliaryPair:579 | thm | 41 | Here M and Q are the families of places indexed by `O.ChosenIndex` and `O.TwistIndex`, and ψ_w is `O.tamePart w`. |
 | `DescentPair.omega_blockDatum_eq_smul` | ThetaLift.AuxiliaryPair:621 | thm | 49 | Here M and Q are the places `O.chosenPlace` and those indexed by `O.TwistIndex`, and ψ_w is `O.tamePart w`. |
 | `DescentPair.FitsParams.isJointHighest_productOfMinors` | ThetaLift.AuxiliaryPair:876 | thm | 44 | If l fits O, consider the standard Fock dual pair on the variables n × r with signs 1 on the rows and `O.signs` on the columns and weights r₋ (the number of minus signs) and −(⌊n/2⌋ + `O.weight w`). |

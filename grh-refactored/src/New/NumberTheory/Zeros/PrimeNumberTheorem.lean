@@ -39,12 +39,6 @@ namespace New
 
 variable {d : ℕ} [Fact d.Prime] {q : ℕ} [NeZero q]
 
-/-- Chebyshev's bound with a round constant: `∑_{n ≤ z} Λ(n) ≤ 6 z` for `z ≥ 0`. -/
-lemma sum_Icc_vonMangoldt_le_six_mul {z : ℝ} (hz : 0 ≤ z) : ∑ n ∈ Icc 0 ⌊z⌋₊, Λ n ≤ 6 * z :=
-  calc ∑ n ∈ Icc 0 ⌊z⌋₊, Λ n = Chebyshev.psi z := (Chebyshev.psi_eq_sum_Icc z).symm
-    _ ≤ (Real.log 4 + 4) * z := Chebyshev.psi_le_const_mul_self hz
-    _ ≤ 6 * z := by gcongr; linarith [log_four_eq, log_two_lt_d9]
-
 variable (d q) in
 /-- The error `𝓔_q(t) = ∑_{n ≤ t} λ(n) - t / φ(q)` in the count with the weights
 `λ = lambdaKResidueClass d q`, that is `λ(n) = Λ(n) (1 - (n/d))` for `n ≡ 1` mod `q` and `λ(n) = 0`
@@ -84,7 +78,6 @@ lemma intervalIntegrable_countError_div_sq {y z : ℝ} (hy : 1 ≤ y) (hyz : y �
 lemma primeRemainder_eq_integral_countError_sub {y : ℝ} (hy : 1 ≤ y) :
     primeRemainder d q y = (∫ t in 1..y, countError d q t / t ^ 2) - re (logDerivMean d q 1) := by
   have h_sq_ne (t : ℝ) (ht : t ∈ Set.Icc 1 y) : t ^ 2 ≠ 0 := by positivity [ht.1]
-  have h_zero : lambdaKResidueClass d q 0 = 0 := by simp [lambdaKResidueClass, residueClass]
   have h_abel : ∑ n ∈ Icc 0 ⌊y⌋₊, lambdaKResidueClass d q n / n =
       (∑ n ∈ Icc 0 ⌊y⌋₊, lambdaKResidueClass d q n) / y +
         ∫ t in Set.Ioc 1 y, (∑ n ∈ Icc 0 ⌊t⌋₊, lambdaKResidueClass d q n) / t ^ 2 := by
@@ -92,7 +85,8 @@ lemma primeRemainder_eq_integral_countError_sub {y : ℝ} (hy : 1 ≤ y) :
       rw [deriv_inv']
       exact ContinuousOn.integrableOn_Icc (by fun_prop (disch := assumption))
     simpa only [deriv_inv', neg_mul, integral_neg, sub_neg_eq_add, ← div_eq_inv_mul] using
-      sum_mul_eq_sub_integral_mul₀ (lambdaKResidueClass d q) h_zero y
+      sum_mul_eq_sub_integral_mul₀ (lambdaKResidueClass d q)
+        (lambdaKResidueClass_zero d q) y
         (fun t ht ↦ differentiableAt_inv (by positivity [ht.1])) h_int
   have h_log : ∫ t in 1..y, t / φ q / t ^ 2 = y.log / φ q := by
     rw [← div_one y, ← integral_one_div_of_pos one_pos (by linarith), div_one,
@@ -104,12 +98,10 @@ lemma primeRemainder_eq_integral_countError_sub {y : ℝ} (hy : 1 ≤ y) :
       ← intervalIntegral.integral_add (intervalIntegrable_countError_div_sq le_rfl hy)
         (ContinuousOn.intervalIntegrable_of_Icc hy (by fun_prop (disch := assumption)))]
     simp only [countError, sub_div, sub_add_cancel]
-  have h_sum (r : ℕ) : lambdaKSum d q r y =
-      (∑ n ∈ Icc 0 ⌊y⌋₊, lambdaKResidueClass d q n / n * n ^ r) / y ^ r := by
-    simp [lambdaKSum, Icc_eq_cons_Ioc (Nat.zero_le _), ← Icc_add_one_left_eq_Ioc]
   have h_div_mul_cancel (n : ℕ) : lambdaKResidueClass d q n / n * n = lambdaKResidueClass d q n :=
-    div_mul_cancel_of_imp (by simp +contextual [h_zero])
-  rw [primeRemainder, h_count, intervalIntegral.integral_of_le hy, h_sum, h_sum]
+    div_mul_cancel_of_imp (by simp +contextual)
+  rw [primeRemainder, h_count, intervalIntegral.integral_of_le hy, lambdaKSum_eq_sum_Icc_zero,
+    lambdaKSum_eq_sum_Icc_zero]
   simp only [pow_zero, mul_one, div_one, pow_one, h_div_mul_cancel, h_abel]
   ring
 
@@ -148,16 +140,6 @@ lemma abs_primeRemainder_exp_sub_le {u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v) (
         abs_primeRemainder_sub_le (one_le_exp hu) (exp_le_exp.2 huv)
     _ = 13 * (rexp (v - u) - 1) := by simp [Real.exp_sub, field]
     _ ≤ 26 * (v - u) := by linarith
-
-/-- For a character `ψ` mod `q` let `L_ψ = entireL ψ` be `L(s, ψ)`, times `s - 1` if `ψ` is
-principal, and let `ψ' = quadTwist ψ d` be `ψ (·/d)`. The function `logDerivMean d q`, that is
-`(∑_ψ (logDeriv L_ψ' - logDeriv L_ψ) - 1) / φ(q)`, is analytic at every point where no `L_ψ` and no
-`L_ψ'` vanishes. -/
-lemma analyticAt_logDerivMean {s : ℂ} (h_char : ∀ ψ : DirichletCharacter ℂ q, entireL ψ s ≠ 0)
-    (h_twist : ∀ ψ : DirichletCharacter ℂ q, entireL (quadTwist ψ d) s ≠ 0) :
-    AnalyticAt ℂ (logDerivMean d q) s := by
-  unfold logDerivMean
-  fun_prop (disch := simp only [h_char, h_twist, ne_eq, not_false_eq_true]) [logDeriv]
 
 /-- For a character `ψ` mod `q` let `L_ψ = entireL ψ` be `L(s, ψ)`, times `s - 1` if `ψ` is
 principal, and let `ψ' = quadTwist ψ d` be `ψ (·/d)`. If all `logDeriv L_ψ` and `logDeriv L_ψ'` have

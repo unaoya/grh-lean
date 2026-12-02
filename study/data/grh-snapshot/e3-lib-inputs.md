@@ -25,7 +25,7 @@
 | `Space.norm_mul_vacElem_le_one_of_eq_sum` | Lib.Weil.ThetaExpansions.FourierInversion | 935 | `vacuumBounds_of_fourierExpansion` |
 | `Space.sum_finHeisenbergOp_apply_eq` | Lib.Weil.ThetaExpansions.FourierInversion | 930 | `vacuumBounds_of_fourierExpansion` |
 
-辞書 `Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.ThetaFunction.Vacuum.StandardDataProducts:573）の閉包：New の宣言 266、Lib の宣言 2759。辞書と、正規形を持つこと（`hasNormalForm_jetSeries_atRoot`）の閉包に入るか：
+辞書 `Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.ThetaFunction.JetNormalForm:22）の閉包：New の宣言 266、Lib の宣言 2759。辞書と、正規形を持つこと（`hasNormalForm_jetSeries_atRoot`）の閉包に入るか：
 
 | 宣言 | 辞書の閉包 | 正規形を持つことの閉包 |
 |---|---:|---:|

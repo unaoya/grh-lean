@@ -1,7 +1,7 @@
 module
 
-public import New.ThetaFunction.Vacuum.VacuumCombinations
-public import New.ThetaFunction.Vacuum.StandardDataStability
+public import New.ThetaFunction.SpaceTheta.VacuumCombinations
+public import New.ThetaFunction.SpaceTheta.StandardDataStability
 public import New.ThetaLift.AdmissibleTranslateCombinations
 public import New.NumberTheory.Fields.ModulusCardinality
 public import Lib.Weil.DualPair.KernelLaws

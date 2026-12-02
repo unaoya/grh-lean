@@ -1,6 +1,6 @@
 module
 
-public import New.Lattice.IntegralMatrixScaling
+public import New.NumberTheory.Fields.IntegralMatrixScaling
 public import Lib.Adelic.QuotientMeasure.UnfoldingInStages
 public import New.PoincareMap.Terms.Cutoffs.AmplitudeSums
 

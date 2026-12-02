@@ -10,9 +10,9 @@ public import New.YoungDiagram.RegularParameters.CompatibleDiagramBoxes
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.DualPair.GaloisLaw
-public import New.ThetaFunction.Vacuum.ShortVectors
+public import New.ThetaFunction.TightFrames.ShortVectors
 public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
-public import New.Lattice.GradedLattices
+public import New.AutomorphicForm.Spaces.GradedLattices
 public import New.ThetaLift.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
 public import Lib.Adelic.AutomorphicForms.PAdicGauge

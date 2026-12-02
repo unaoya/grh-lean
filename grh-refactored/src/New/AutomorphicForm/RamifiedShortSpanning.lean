@@ -1,7 +1,7 @@
 module
 
 public import New.YoungDiagram.SourceDiagramBoxes
-public import New.AutomorphicForm.ShortForms
+public import New.AutomorphicForm.General.ShortForms
 public import New.AutomorphicForm.RamifiedSourceForms.RamificationProjection
 
 /-!

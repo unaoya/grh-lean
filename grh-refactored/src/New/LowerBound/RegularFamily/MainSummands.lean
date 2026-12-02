@@ -4,8 +4,8 @@ public import New.GoodTwists.LiftRepresentations.MainPairSummands
 public import New.GoodTwists.LiftRepresentations.JumpBounds
 public import New.LowerBound.RegularFamily.RepresentationData
 public import New.LowerBound.RegularFamily.LiftSettings
-public import New.AutomorphicForm.Forms
-public import New.AutomorphicForm.HeckeEigensystems
+public import New.AutomorphicForm.FormSpaces.PrincipalForms
+public import New.AutomorphicForm.FormSpaces.HeckeEigensystems
 public import New.AutomorphicForm.Levels.ChosenLevel
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.ThetaLift.RowLiftData

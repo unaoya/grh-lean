@@ -406,6 +406,16 @@ noncomputable def besselAverageFunctional (h : S.MatchesGradedSpace V l kw Y η 
   let C : ℂ := (∏ v, (a v : ℂ)) * h.besselMeasureFactor / ∏ v, ((l v).formalDegree : ℂ)
   C • (dotProductBilin ℂ ℂ).flip w ∘ₗ h.weylBesselEquiv.toLinearMap
 
+private lemma besselAverageFunctional_apply
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange)
+    (a : InfinitePlace E → ℝ)
+    (u : (v : InfinitePlace E) → EuclideanSpace ℂ (S.besselSystem v).Index)
+    (ξ : WeylIndex 𝔰.κ kw → ℂ) :
+    h.besselAverageFunctional a u ξ =
+      ((∏ v, (a v : ℂ)) * h.besselMeasureFactor / ∏ v, ((l v).formalDegree : ℂ)) *
+        (h.weylBesselEquiv ξ ⬝ᵥ fun i ↦ ∏ v, u v (i v)) :=
+  rfl
+
 /-- Period formula using the specified local Bessel averages. -/
 theorem besselFn_eq_integral_of_average (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange)
     (a : InfinitePlace E → ℝ) (x : InfinitePlace E → 𝔰.G₁)
@@ -427,7 +437,6 @@ theorem besselFn_eq_integral_of_average (h : S.MatchesGradedSpace V l kw Y η fi
   have hc := h.besselMeasureFactor_spec
   let c := h.besselMeasureFactor
   let w : S.BesselCoord → ℂ := fun i ↦ ∏ v, u v (i v)
-  let C : ℂ := (∏ v, (a v : ℂ)) * c / ∏ v, ((l v).formalDegree : ℂ)
   dsimp only
   intro y ζ
   let f (v : InfinitePlace E) : 𝔰.besselGraph → EuclideanSpace ℂ (S.besselSystem v).Index :=
@@ -443,7 +452,6 @@ theorem besselFn_eq_integral_of_average (h : S.MatchesGradedSpace V l kw Y η fi
     simp [funext_iff, BesselSeriesData.besselFn, f, h_recover, h_eq, besselAverage, Finset.prod_mul_distrib]
   have h_integrable (v : InfinitePlace E) : Integrable (f v) 𝔰.besselGraphMeasure := by
     simpa [f, h_recover] using h_int v (h.realHomeomorph y v)
-  have ht (ξ : WeylIndex 𝔰.κ kw → ℂ) : t ξ = C * h.weylBesselEquiv ξ ⬝ᵥ w := rfl
   calc _ = (∏ v, (a v : ℂ)) * c * ∫ s : Y.besselReal,
           h.weylBesselEquiv ζ ⬝ᵥ fun i ↦ ∏ v, f v (h.besselRealToPi s v) (i v) ∂haar := by
         rw [h_besselFn, dotProduct_smul, dotProduct_prod_integral _ h_integrable, hc,
@@ -455,8 +463,8 @@ theorem besselFn_eq_integral_of_average (h : S.MatchesGradedSpace V l kw Y η fi
         change _ = conj (typeKernel l ε (g⁻¹ * s.val * y)) *
           ((h.besselChar (s.val, 1))⁻¹ *
             t (conjWeylRep kw 0 (Y.leviPart ⟨(s.val, 1), s.property⟩).fst ζ))
-        simp only [h_prod, mul_assoc g⁻¹, h.conj_typeKernel, ht, C, weylBesselEquiv_conjWeylRep,
-          dotProduct_smul, dotProduct_mulVec, smul_eq_mul]
+        simp only [h_prod, mul_assoc g⁻¹, h.conj_typeKernel, t, besselAverageFunctional_apply,
+          weylBesselEquiv_conjWeylRep, dotProduct_smul, dotProduct_mulVec, smul_eq_mul, c, w]
         field_simp [h.prod_formalDegree_ne_zero]
 
 end BesselSeriesData.MatchesGradedSpace

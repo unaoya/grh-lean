@@ -5,13 +5,13 @@ public import New.MainInequality.Application.PoincareSpanningInputs
 public import New.MainInequality.Application.SecondMoment
 public import New.LinearAlgebra.TheoremB
 public import New.BesselPoincare.NearIsometry
-public import New.AutomorphicForm.ClassCounts.GoodLevelDimension
+public import New.AutomorphicForm.FormSpaces.GoodLevelDimension
 public import New.UpperBound.TheoremASpanning
 public import New.UpperBound.ProjectedPoincareIndex
 public import New.UpperBound.GainExponentBounds
 public import New.ThetaLift.TargetLattice
 public import New.ThetaLift.Chain.RowChainLift
-public import New.Lattice.TwistedLattice
+public import New.Heights.TwistedLattice
 public import New.ThetaLift.RowChain
 public import New.NumberTheory.Size.PrimeSumRemainder
 

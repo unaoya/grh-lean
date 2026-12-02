@@ -1,8 +1,8 @@
 module
 
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
-public import New.Lattice.GluedLevel
-public import New.Lattice.StandardLines
+public import New.AutomorphicForm.Levels.GluedLevel
+public import New.AutomorphicForm.Spaces.StandardLines
 
 /-!
 # Grading of the spaces in the lift tower

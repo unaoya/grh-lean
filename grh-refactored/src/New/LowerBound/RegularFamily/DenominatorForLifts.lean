@@ -338,29 +338,29 @@ lemma exists_linearMap_eq_smul_mem_integralForm_of_admissibleData {P : Parameter
 /-- Denominators for a good twist. Let `ι.ιℓ` be the isomorphism from `ℂ` to the algebraic closure
 of `ℚ_ℓ` that `ι` chooses, and `ψ = ϑ.invAvatar` the `ℓ`-adic avatar of `ϑ⁻¹` for it. Let
 `β = clearingBound D ℓ`, the sum of the local losses, the error terms and the valuation of
-`D.chosenGroupOrder`; the small number `twistError ℓ D` is one of these terms. Assume: (i) the set
+`D.chosenGroupOrder`. Assume: (i) the set
 `ϑ.Q` is auxiliary for `ψ` and the places above `ℓ` and the level (`admissibleBadPlaces D ℓ`), with
-ramification at most `twistError ℓ D` (`IsAuxTwist`); (ii) `Z` is spanned by lift generators
+ramification at most `twistRamificationAllowance ℓ` (`IsAuxTwist`); (ii) `Z` is spanned by lift generators
 (`IsLiftGenerator`): vectors of `Z` of a type `c` that forms a lift setting inside the image of `E`,
 each lifting Hecke eigenvalues `z` with a main summand `R` for some pair `V` with
 `O.u1Char = V.u1Char * ϑ.toAutChar`, where the Selmer group of `ψ R` with divisible coefficients has
-length at most `twistError ℓ D`. Then `DenominatorLe` holds for `E` and `Z` with exponent `β log ℓ`:
+length at most `twistedSelmerLengthBound ℓ D`. Then `DenominatorLe` holds for `E` and `Z` with exponent `β log ℓ`:
 some operator on `Z` with determinant of `ℓ`-adic norm at least
 `exp (-(finrank ℂ Z * (card r * (β * log ℓ))))` takes the projection to `Z` of each form integral at
 `ι.ιℓ` and orthogonal to the false lifts to a form that is integral at `ι.ιℓ` and has integral
 pairings with the forms integral at all places above `ℓ`. -/
 theorem denominatorLe_clearingBound_of_admissibleData {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
     (ι : PadicIso ℓ) (ϑ : D.Twist)
-    (hϑ : IsAuxTwist (admissibleBadPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D))
+    (hϑ : IsAuxTwist (admissibleBadPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistRamificationAllowance ℓ))
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair D.E r n}
     {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
-    (h_span : Z ≤ span ℂ (liftGenerators ϑ O E Z (twistError ℓ D))) :
+    (h_span : Z ≤ span ℂ (liftGenerators ϑ O E Z (twistedSelmerLengthBound ℓ D))) :
     DenominatorLe ι.ιℓ O E Z (clearingBound D ℓ * log ℓ) := by
   let _ : PadicIso ℓ := ι
   -- If no generator is nonzero, then `Z = ⊥` and the identity serves. Otherwise some generator
   -- exists; its lift-setting type bounds the rank and the automorphism groups, and
   -- `D.chosenGroupOrder • Λ` serves, with `Λ` of `exists_operator_ellVal_le_liftValuationBound`.
-  set A : Set O.FormV := liftGenerators ϑ O E Z (twistError ℓ D)
+  set A : Set O.FormV := liftGenerators ϑ O E Z (twistedSelmerLengthBound ℓ D)
   by_cases! h_gen : ∀ v ∈ A, v = 0
   · have h_bot : Z ≤ ⊥ := h_span.trans (span_eq_bot.2 h_gen).le
     have h_rank : finrank ℂ Z = 0 := Submodule.finrank_eq_zero.2 (eq_bot_iff.2 h_bot)
@@ -374,11 +374,11 @@ theorem denominatorLe_clearingBound_of_admissibleData {P : Parameters} {D : Data
   obtain ⟨d, hd⟩ := hv
   have hc := hd.type_spec.2.1
   have h_rank_pos : 1 ≤ card r := hc.odd.1.pos
-  obtain ⟨h_r_le, h_rankDiff_le⟩ := hc.rank_le
-  have h_budget : liftValuationBound (card r) O.rankDiff (twistError ℓ D) (twistError ℓ D)
+  have h_rankDiff_le := hc.rank_le.2
+  have h_budget : liftValuationBound (card r) O.rankDiff (twistRamificationAllowance ℓ) (twistedSelmerLengthBound ℓ D)
       (localDefectBound D ℓ) (denominatorError D ℓ) +
       padicValNat ℓ D.chosenGroupOrder ≤ card r * clearingBound D ℓ :=
-    add_denominatorError_le_mul_clearingBound ⟨h_rank_pos, h_r_le⟩ h_rankDiff_le le_rfl le_rfl
+    add_denominatorError_le_mul_clearingBound h_rank_pos h_rankDiff_le le_rfl le_rfl
   have h_span_ne : Z ≤ span ℂ (A \ {0}) := by
     refine h_span.trans (span_le.2 fun v hv ↦ ?_)
     rcases eq_or_ne v 0 with rfl | hv_ne
@@ -388,7 +388,7 @@ theorem denominatorLe_clearingBound_of_admissibleData {P : Parameters} {D : Data
     h_span.trans (span_mono fun _ ⟨d, hd⟩ ↦ ⟨d, hd.mono le_top⟩)
   obtain ⟨Λ, -, h_eig, h_int⟩ :=
     exists_operator_ellVal_le_liftValuationBound (A := A \ {0}) (e := E)
-      (ram := twistError ℓ D) (sel := twistError ℓ D)
+      (ram := twistRamificationAllowance ℓ) (sel := twistedSelmerLengthBound ℓ D)
       (localDefect := localDefectBound D ℓ) (error := denominatorError D ℓ)
       (fun _ ⟨⟨_, hd⟩, _⟩ ↦ hd.mem) h_span_ne
       (fun _ ⟨⟨d, hd⟩, _⟩ ↦ ⟨d.eigenvalues, hd.hecke_spec.1⟩)

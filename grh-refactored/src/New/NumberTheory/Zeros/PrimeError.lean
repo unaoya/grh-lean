@@ -1,6 +1,7 @@
 module
 
 public import Lib.Analytic.EntireLFunction
+public import New.NumberTheory.Size.VonMangoldtSums
 
 /-!
 # A weighted prime-counting error term and its poles at zeros of L-functions
@@ -48,10 +49,20 @@ variable (d : ℕ) [Fact d.Prime] (q : ℕ)
 the von Mangoldt function and `χ_K = chiK d` is the Legendre symbol `(·/d)`. -/
 def lambdaKResidueClass (n : ℕ) : ℝ := residueClass (1 : ZMod q) n * (1 - chiK d n)
 
+/-- The von Mangoldt factor vanishes at zero. -/
+@[simp] lemma lambdaKResidueClass_zero : lambdaKResidueClass d q 0 = 0 := by
+  simp [lambdaKResidueClass, residueClass]
+
 /-- The sum `y ^ (-r) ∑_{1 ≤ n ≤ y} λ(n) n ^ (r - 1)` with `λ = lambdaKResidueClass d q`, used for
 `r = 0` and `r = 1`. -/
 def lambdaKSum (r : ℕ) (y : ℝ) : ℝ :=
   (∑ n ∈ Icc 1 ⌊y⌋₊, lambdaKResidueClass d q n / n * n ^ r) / y ^ r
+
+/-- The weighted sum can include its vanishing term at index zero. -/
+lemma lambdaKSum_eq_sum_Icc_zero (r : ℕ) (y : ℝ) :
+    lambdaKSum d q r y =
+      (∑ n ∈ Icc 0 ⌊y⌋₊, lambdaKResidueClass d q n / n * n ^ r) / y ^ r := by
+  simp [lambdaKSum, Icc_eq_cons_Ioc (Nat.zero_le _), ← Icc_add_one_left_eq_Ioc]
 
 /-- The function `G_q` with `φ(q) G_q = (L_q^K)' / L_q^K - L_q' / L_q - 1` away from the zeros of
 `L_q` and `L_q^K`, which are the products of the `entireL ψ` and of the `entireL (quadTwist ψ d)`
@@ -95,28 +106,6 @@ lemma lambdaKResidueClass_le_two_mul (n : ℕ) : lambdaKResidueClass d q n ≤ 2
     lambdaKResidueClass d q n ≤ 2 * vonMangoldt n := lambdaKResidueClass_le_two_mul_vonMangoldt n
     _ ≤ 2 * Real.log n := mul_le_mul_of_nonneg_left vonMangoldt_le_log zero_le_two
     _ ≤ 2 * n := mul_le_mul_of_nonneg_left (Real.log_le_self n.cast_nonneg) zero_le_two
-
-/-- A bound of Mertens's type: `∑_{n ≤ N} Λ(n) / n ≤ 2 log N`. -/
-lemma sum_vonMangoldt_div_le (N : ℕ) : ∑ n ∈ Ioc 0 N, vonMangoldt n / n ≤ 2 * Real.log N := by
-  -- Use `N / n ≤ 2 ⌊N / n⌋` for `n ≤ N` and `∑ Λ(n) ⌊N / n⌋ = log N! ≤ N log N`.
-  obtain rfl | hN := N.eq_zero_or_pos
-  · simp [Finset.Ioc_self]
-  have h_floor (n : ℕ) (hn : n ∈ Ioc 0 N) : (N : ℝ) / n ≤ 2 * (N / n : ℕ) := by
-    obtain ⟨hn_pos, hn_le⟩ := mem_Ioc.1 hn
-    have h_one : (1 : ℝ) ≤ (N / n : ℕ) := mod_cast Nat.div_pos hn_le hn_pos
-    have h_lt : (N : ℝ) / n < (N / n : ℕ) + 1 := by
-      simpa [Nat.floor_div_eq_div] using Nat.lt_floor_add_one ((N : ℝ) / n)
-    linarith
-  refine le_of_mul_le_mul_left ?_ (Nat.cast_pos.2 hN)
-  calc (N : ℝ) * ∑ n ∈ Ioc 0 N, vonMangoldt n / n
-      ≤ ∑ n ∈ Ioc 0 N, vonMangoldt n * (2 * (N / n : ℕ)) := by
-        simp only [mul_sum, mul_div_left_comm (N : ℝ)]
-        exact sum_le_sum fun n hn ↦ mul_le_mul_of_nonneg_left (h_floor n hn) vonMangoldt_nonneg
-    _ = 2 * ∑ n ∈ Ioc 0 N, Real.log n := by
-        simp only [mul_left_comm _ (2 : ℝ), ← mul_sum, ← sum_Ioc_mul_zeta_eq_sum,
-          vonMangoldt_mul_zeta, log_apply]
-    _ ≤ 2 * ∑ _n ∈ Ioc 0 N, Real.log N := by gcongr with n hn <;> simp_all [mem_Ioc]
-    _ = N * (2 * Real.log N) := by simp [mul_left_comm]
 
 /-- Growth of the partial sums. Let `d` be a prime, `q` any natural number, and
 `λ = lambdaKResidueClass d q` the weight `Λ(n) (1 - (n/d))` on `n ≡ 1` mod `q` and `0` elsewhere,
@@ -165,11 +154,23 @@ lemma re_logDerivMean_one : (logDerivMean d 1 1).re = -1 - chowlaSelbergConst d 
   rw [re_logDerivMean_one_eq_add_re_logDeriv, chowlaSelbergConst]
   ring
 
+variable {d q} in
+/-- For a character `ψ` mod `q` let `L_ψ = entireL ψ` be `L(s, ψ)`, times `s - 1` if `ψ` is
+principal, and let `ψ' = quadTwist ψ d` be `ψ (·/d)`. The function `logDerivMean d q`, that is
+`(∑_ψ (logDeriv L_ψ' - logDeriv L_ψ) - 1) / φ(q)`, is analytic at every point where no `L_ψ` and no
+`L_ψ'` vanishes. -/
+lemma analyticAt_logDerivMean {s : ℂ} (h_char : ∀ ψ : DirichletCharacter ℂ q, entireL ψ s ≠ 0)
+    (h_twist : ∀ ψ : DirichletCharacter ℂ q, entireL (quadTwist ψ d) s ≠ 0) :
+    AnalyticAt ℂ (logDerivMean d q) s := by
+  unfold logDerivMean
+  fun_prop (disch := simp only [h_char, h_twist, ne_eq, not_false_eq_true]) [logDeriv]
+
 /-- The function `G_q = logDerivMean d q` is analytic in `re s ≥ 1`, where no `entireL χ`
 vanishes. -/
 lemma analyticAt_logDerivMean_of_one_le_re {s : ℂ} (hs : 1 ≤ s.re) :
-    AnalyticAt ℂ (logDerivMean d q) s := by
-  fun_prop (disch := exact entireL_ne_zero _ hs) [logDerivMean, logDeriv]
+    AnalyticAt ℂ (logDerivMean d q) s :=
+  analyticAt_logDerivMean (fun ψ ↦ entireL_ne_zero ψ hs)
+    (fun ψ ↦ entireL_ne_zero (quadTwist ψ d) hs)
 
 /-- Growth of the remainder: for a prime `d`, `q ≥ 1` and `v ≥ 0`,
 `|R_q(e ^ v)| ≤ (|re G_q(1)| + 5) e ^ v`. -/
@@ -400,6 +401,33 @@ lemma tendsto_logDerivMean_residue (κ : ℂ) {ρ : ℂ} (hρ₀ : ρ ≠ 0) (h�
   · simp only [m, sum_sub_distrib]
     field [sub_ne_zero.2 hρ₁, sub_ne_zero.2 hρ₁.symm]
 
+variable (d q) in
+/-- The numerator `G_q(s) / s - re G_q(1)` of the Laplace continuation. -/
+def primeRemainderLaplaceNumerator (s : ℂ) : ℂ :=
+  logDerivMean d q s / s - re (logDerivMean d q 1)
+
+/-- Away from the point `1`, the continued transform is the slope of the numerator based at `1`. -/
+lemma primeRemainderLaplace_eq_dslope (hd : d ≠ 2) (h_cop : q.Coprime d) {s : ℂ} (hs : s ≠ 1) :
+    primeRemainderLaplaceNumerator d q s / (s - 1) =
+      dslope (primeRemainderLaplaceNumerator d q) 1 s := by
+  rw [dslope_of_ne _ hs, slope_def_field]
+  simp [primeRemainderLaplaceNumerator, ofReal_re_logDerivMean_one hd h_cop]
+
+/-- At `1` the continued transform has a removable singularity. Its limit is the derivative of the
+numerator. -/
+lemma tendsto_primeRemainderLaplace_one (hd : d ≠ 2) (h_cop : q.Coprime d) :
+    Tendsto (fun s : ℂ ↦ primeRemainderLaplaceNumerator d q s / (s - 1)) (𝓝[≠] 1)
+      (𝓝 (deriv (primeRemainderLaplaceNumerator d q) 1)) := by
+  have h_num : AnalyticAt ℂ (primeRemainderLaplaceNumerator d q) 1 :=
+    ((analyticAt_logDerivMean_of_one_le_re d q one_re.ge).div
+      analyticAt_id one_ne_zero).sub analyticAt_const
+  have h_slope : Tendsto (dslope (primeRemainderLaplaceNumerator d q) 1) (𝓝[≠] 1)
+      (𝓝 (dslope (primeRemainderLaplaceNumerator d q) 1 1)) :=
+    (continuousAt_dslope_same.2 h_num.differentiableAt).continuousWithinAt.tendsto
+  rw [dslope_same] at h_slope
+  exact h_slope.congr' (eventually_nhdsWithin_of_forall fun s hs ↦
+    (primeRemainderLaplace_eq_dslope hd h_cop hs).symm)
+
 /-- **Poles.** Let `d ≡ 7 mod 8` be a prime coprime to `q ≥ 1`, `χ_K = (·/d)` the character of
 `K = ℚ(√-d)`, and `R_q = primeRemainder d q`. The conclusion `IsPolar` says three things. The
 function `v ↦ R_q(e ^ v)` is measurable. There is a constant `C` with `|R_q(e ^ v)| ≤ C e ^ v` for
@@ -417,10 +445,12 @@ lemma isPolar_primeRemainder (hd : d % 8 = 7) (h_cop : q.Coprime d) :
   -- The continuation is `F s / (s - 1)` with `F s = G_q(s) / s - c_q`, which vanishes at `1`.
   have hd_ne : d ≠ 2 := by lia
   let c : ℝ := re (logDerivMean d q 1)
-  let F (s : ℂ) : ℂ := logDerivMean d q s / s - c
+  let F := primeRemainderLaplaceNumerator d q
   have h_meas : Measurable fun v : ℝ ↦ primeRemainder d q (rexp v) := by
     fun_prop [primeRemainder, lambdaKSum]
-  have h_mero : Meromorphic fun s : ℂ ↦ F s / (s - 1) := fun _ ↦ by fun_prop [logDerivMean]
+  have h_mero : Meromorphic fun s : ℂ ↦ F s / (s - 1) := fun _ ↦ by
+    dsimp only [F]
+    fun_prop [primeRemainderLaplaceNumerator, logDerivMean]
   have h_transform (s : ℂ) (hs : 2 < s.re) : F s / (s - 1) =
       ∫ v : ℝ in Set.Ioi 0, primeRemainder d q (rexp v) * cexp ((1 - s) * v) :=
     (integral_primeRemainder hd_ne h_cop hs).symm
@@ -428,14 +458,10 @@ lemma isPolar_primeRemainder (hd : d % 8 = 7) (h_cop : q.Coprime d) :
     abs_primeRemainder_exp_le d q hv
   refine ⟨h_meas, |c| + 5, fun s ↦ F s / (s - 1), h_mero, h_growth, h_transform, fun ρ hρ ↦ ?_⟩
   obtain rfl | hρ₁ := eq_or_ne ρ 1
-  · have hF : AnalyticAt ℂ F 1 := ((analyticAt_logDerivMean_of_one_le_re d q one_re.ge).div
-      analyticAt_id one_ne_zero).sub analyticAt_const
-    have hF_one : F 1 = 0 := by simp [F, c, ofReal_re_logDerivMean_one hd_ne h_cop]
-    have h_lim : Tendsto F (𝓝[≠] 1) (𝓝 0) := by
-      simpa [hF_one] using hF.continuousAt.continuousWithinAt.tendsto
-    simp only [sub_self, mul_zero, div_zero]
-    exact h_lim.congr' (eventually_nhdsWithin_of_forall fun z hz ↦
-      (mul_div_cancel₀ (F z) (sub_ne_zero.2 hz)).symm)
+  · have h_sub : Tendsto (fun z : ℂ ↦ z - 1) (𝓝[≠] 1) (𝓝 0) :=
+      tendsto_sub_nhds_zero_iff.2 nhdsWithin_le_nhds
+    simpa only [sub_self, mul_zero, div_zero, zero_mul] using
+      h_sub.mul (tendsto_primeRemainderLaplace_one hd_ne h_cop)
   · exact tendsto_logDerivMean_residue c (ne_zero_of_re_pos hρ) hρ₁
 
 end New

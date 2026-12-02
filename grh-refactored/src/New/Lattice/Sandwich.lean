@@ -2,7 +2,7 @@ module
 
 public import Lib.Weil.DualPair.FiniteAction
 public import Lib.Weil.Periods.GradedLattice
-public import New.Lattice.StandardLines
+public import New.AutomorphicForm.Spaces.StandardLines
 
 /-!
 # Bounds for the lattices of points on graded spaces

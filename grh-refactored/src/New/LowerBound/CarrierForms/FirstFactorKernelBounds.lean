@@ -3,8 +3,8 @@ module
 public import New.LowerBound.CarrierForms.DeterminantKernelEquivariance
 public import New.NumberTheory.Twist.TrivialTwist
 public import New.AutomorphicForm.Levels.FirstFactorModulus
-public import New.ThetaLift.Norms.DefiniteKernelSize
-public import New.AutomorphicForm.ClassCounts.ClassNumberBounds
+public import New.ThetaLift.Kernels.DefiniteKernelSize
+public import New.AutomorphicForm.FormSpaces.ClassNumberBounds
 
 /-!
 # Integrality and size bounds for the first-factor theta kernels

@@ -47,11 +47,6 @@ section Subdiagonal
 
 variable {P : Parameters} (D : Data P) (j : ℕ)
 
-/-- The space `Ỹ^(j+1)_j` is the space `Y^(j+1)_j` with its basis renumbered by the ordered sign matching. -/
-lemma gridSpace_subdiagEquiv : D.gridSpace 0 true j (j + 1) =
-    (D.gridSpace 0 false (j + 1) j).reindex (orderedSubdiagonalMatching (D := D) j).symm (orderedSubdiagonalMatching_spec (D := D) j) :=
-  by cases j <;> exact signedSpace_eq_reindex _ rfl
-
 /-- The identification of the group of `Ỹ^(j+1)_j` with that of `Y^(j+1)_j`. -/
 def subdiagMap :
     C(New.G D.E (D.gridSigns true 0 j (j + 1)), New.G D.E (D.gridSigns false 0 (j + 1) j)) where

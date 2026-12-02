@@ -1,10 +1,10 @@
 module
 
-public import New.AutomorphicForm.GoodProjection
+public import New.AutomorphicForm.FormSpaces.GoodProjection
 public import New.ThetaLift.RowChain
-public import New.AutomorphicForm.ClassCounts.ClassNumberBounds
+public import New.AutomorphicForm.FormSpaces.ClassNumberBounds
 public import Mathlib.Algebra.Order.Chebyshev
-public import New.AutomorphicForm.ExponentialSupremum
+public import New.AutomorphicForm.General.ExponentialSupremum
 
 /-!
 # Translated projections and the good lift

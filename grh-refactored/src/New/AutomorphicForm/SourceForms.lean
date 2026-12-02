@@ -1,5 +1,6 @@
 module
 
+public import New.AutomorphicForm.Spaces.Forms
 public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
 public import New.YoungDiagram.Weights
 public import New.AutomorphicForm.Levels.SourceLevel
@@ -21,10 +22,6 @@ open Matrix Finset Subgroup Ideal Fintype
 namespace New.Data
 
 variable {P : Parameters} (D : Data P) (j : ℕ) {w : FinPlace D.E}
-
-/-- Smooth algebraic forms on `X_j` of weight (`D.columnCount`, `D.lastEntry j`). -/
-abbrev FormX : Submodule ℂ (Gf D.E (D.X j) → WeylIndex (D.X j) D.columnCount → ℂ) :=
-  AlgForm (D.X j) D.columnCount (D.lastEntry j)
 
 /-- Algebraic forms on `X_j` of weight (`D.columnCount`, `D.lastEntry j`) fixed by `D.levelX j`. -/
 abbrev LevelFormX : Submodule ℂ (D.FormX j) :=

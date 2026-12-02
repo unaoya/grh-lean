@@ -78,7 +78,7 @@
 \noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、筆者は判断していない。
 
 
-証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\lean{sorry} 0）、五つの主定理の公理は \lean{propext}・\lean{Classical.choice}・\lean{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \lean{snap-20261202-10}（コミット \lean{9721527}）の時点に合わせてある。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。この文書が挙げる宣言のうち、grh 版から名前が変わったのは一つだけである（許容データの存在の証明の中の、等差数列を含まない集合の補題）。
+証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\lean{sorry} 0）、五つの主定理の公理は \lean{propext}・\lean{Classical.choice}・\lean{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \lean{snap-20261202-11}（コミット \lean{9721527}）の時点に合わせてある。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。この文書が挙げる宣言のうち、grh 版から名前が変わったのは一つだけである（許容データの存在の証明の中の、等差数列を含まない集合の補題）。
 
 各命題は、普通の数学の言葉で定理環境に書き、見出しに、対応する Lean の宣言の名前を添えた。その下に、場所（リファクタリング中の写しの、\texttt{src} からの相対パス。上に書いた印の時点のもの）を書く。Lean のコードそのものは載せていない。数学の言い換えは、Lean の主張と docstring と証明の中の注釈から読んだもの。「\interp」と書いた所と、「計算の筋」と書いた所は、私の理解で、Lean の証明の各行とは照らし合わせていない。
 
@@ -181,7 +181,7 @@ Alpöge の証明 & $\lambda_{d,q}(n)$ & \begin{tabular}[t]{@{}l@{}}類 $1$ の�
 $d$ を素数とし、$K = \mathbb{Q}(\sqrt{-d})$、$\chi_K = (\cdot/d)$（ルジャンドル記号。Lean の \lean{chiK d}）とおく。素数 $p \ne d$ について、$\chi_K(p) = 1$ は $p$ が $K$ で分解すること、$\chi_K(p) = -1$ は分解しないこと（惰性）を表す（$d \equiv 3 \pmod 4$ のとき。Alpöge の証明の $d$ はそうなっている）。
 
 \begin{definition}[重みと数え上げ]\label{def:lambda}
-\leanhead{\lean{lambdaKResidueClass}}{New/NumberTheory/Zeros/PrimeError.lean:49}
+\leanhead{\lean{lambdaKResidueClass}}{New/NumberTheory/Zeros/PrimeError.lean:50}
 正の整数 $q$ と $n$ に対し
 \[
   \lambda_{d,q}(n) = \begin{cases} \Lambda(n)\bigl(1-\chi_K(n)\bigr) & n \equiv 1 \pmod q,\\ 0 & \text{それ以外}\end{cases}
@@ -232,7 +232,7 @@ $-\zeta'/\zeta$、$-L'/L$ の式にあたるのは、$\operatorname{Re}s>1$ で�
 係数 $1/n - 1/x$ の付いた和は、$A_{d,q}$ を重み $1/t^2$ で積分したものである（部分和の公式 $\sum_{n\le x} a_n(1/n - 1/x) = \int_1^x A(t)\,t^{-2}\,dt$）。だから、この和から出るのは、誤差 $A_{d,q}(t) - t/\varphi(q)$ そのものではなく、それを重み $1/t^2$ で平均した量の評価である。この平均を $R_{d,q}(x)$ と名付ける。つまり、評価したいのは $A_{d,q}$ の誤差だが、Alpöge の証明が実際に評価するのは $R_{d,q}$ である。
 
 \begin{definition}[誤差項]\label{def:R}\label{def:G}
-\leanhead{\lean{primeRemainder}、\lean{logDerivMean}}{New/NumberTheory/Zeros/PrimeError.lean:60, 69}
+\leanhead{\lean{primeRemainder}、\lean{logDerivMean}}{New/NumberTheory/Zeros/PrimeError.lean:71, 80}
 実数 $x \ge 1$ に対し、\textbf{誤差項}を
 \[
   R_{d,q}(x) = \sum_{n \le x} \lambda_{d,q}(n)\Bigl(\frac1n - \frac1x\Bigr) - \frac{\log x}{\varphi(q)} - c_{d,q}
@@ -603,7 +603,7 @@ $0<\varepsilon<1/100$ のとき、十分大きいどの整数 $x$ にも、ス�
 素数定理の証明は、誤差項 $R_{d,q}$ のラプラス変換を使う。その式を先に述べる（\src{New/NumberTheory/Zeros/PrimeError.lean}。ファイルの冒頭は、指標の直交性と部分和による古典的な計算として Davenport を挙げる）。この二つの補題は、後半の片側の判定法でも使う。以下、$E_\psi$ は $L(s,\psi)$ に対応する整関数（\lean{entireL}。定義~\ref{def:R} の後を参照）。
 
 \begin{lemma}[重みのディリクレ級数]\label{lem:lseries}
-\leanhead{\lean{LSeries_lambdaKResidueClass_eq_add_logDerivMean}}{New/NumberTheory/Zeros/PrimeError.lean:261}
+\leanhead{\lean{LSeries_lambdaKResidueClass_eq_add_logDerivMean}}{New/NumberTheory/Zeros/PrimeError.lean:262}
 $d \ne 2$ を素数、$q$ を $d$ と素とする。$\operatorname{Re}s > 1$ で
 \[
   \sum_{n \ge 1} \lambda_{d,q}(n)\, n^{-s} = \frac{s}{\varphi(q)(s-1)} + G_{d,q}(s),
@@ -622,7 +622,7 @@ $\sum_n \psi(n)\Lambda(n)n^{-s} = -L'/L(s,\psi)$ なので
 \end{proof}
 
 \begin{lemma}[誤差項のラプラス変換]\label{lem:laplace}
-\leanhead{\lean{integral_primeRemainder}}{New/NumberTheory/Zeros/PrimeError.lean:291}
+\leanhead{\lean{integral_primeRemainder}}{New/NumberTheory/Zeros/PrimeError.lean:292}
 $d \ne 2$ を素数、$q$ を $d$ と素とする。$\operatorname{Re}s > 2$ で
 \[
   \int_0^\infty R_{d,q}(e^v)\, e^{(1-s)v}\, dv = \frac{1}{s-1}\Bigl( \frac{G_{d,q}(s)}{s} - \operatorname{Re}G_{d,q}(1) \Bigr).
@@ -631,7 +631,7 @@ $d \ne 2$ を素数、$q$ を $d$ と素とする。$\operatorname{Re}s > 2$ で
 重み $(1/n - 1/x)$ の部分和を変換すると $1/(s(s-1))$ が掛かる。主項 $\log x/\varphi(q)$ は $s/(\varphi(q)(s-1))$ の極を打ち消し、定数 $c_{d,q} = \operatorname{Re}G_{d,q}(1)$ は $s=1$ の極を打ち消す。右辺は $G_{d,q}$ で書けているので、変換は $\mathbb{C}$ 全体の有理型関数に延びる。
 
 \begin{theorem}[素数定理]\label{thm:pnt}
-\leanhead{\lean{eventually_abs_primeRemainder_le}}{New/NumberTheory/Zeros/PrimeNumberTheorem.lean:221}
+\leanhead{\lean{eventually_abs_primeRemainder_le}}{New/NumberTheory/Zeros/PrimeNumberTheorem.lean:203}
 $d \ne 2$ を素数、$q$ を $d$ と素な正の整数とする。どの自然数 $B$ についても、十分大きい実数 $y$ で
 \[
   |R_{d,q}(y)| \le (\log y)^{-B}.
@@ -708,7 +708,7 @@ $q_0, d$ からパラメータ $P$ を作る。$7\delta \le \varepsilon$、$\del
 定理~\ref{thm:criterion} の要は、誤差項 $R_{d,q}$ のラプラス変換が $L$ 関数の零点に極を持つことである。前半で述べたラプラス変換の式（補題~\ref{lem:lseries}・\ref{lem:laplace}）と、次の留数の補題で示される（\src{New/NumberTheory/Zeros/PrimeError.lean}。ファイルの冒頭は、指標の直交性と部分和による古典的な計算として Davenport を挙げる）。
 
 \begin{lemma}[$G_{d,q}$ の留数]\label{lem:Gres}
-\leanhead{\lean{tendsto_sub_mul_logDerivMean}}{New/NumberTheory/Zeros/PrimeError.lean:361}
+\leanhead{\lean{tendsto_sub_mul_logDerivMean}}{New/NumberTheory/Zeros/PrimeError.lean:362}
 どの $\rho$ でも $G_{d,q}$ は高々一位の極を持ち、留数は $\frac{1}{\varphi(q)}\sum_\psi\bigl(\ord_\rho E_{\psi\chi_K} - \ord_\rho E_\psi\bigr)$。
 \end{lemma}
 対数微分 $E'/E$ の $\rho$ での留数は零点の位数 $\ord_\rho E$ だから。
@@ -720,7 +720,7 @@ $\beta > 1/2$、$H \in \Rp$、$a \in (\mathbb{Z}/N)^\times$ とし、類 $a$ の
 docstring によれば、悪い素数の数の評価（ポリヤ–ヴィノグラードフによる零点密度）を、類の上の $\sum\log p/p$ の発散（ディリクレ）と戦わせる。算術級数の素数定理は要らない。
 
 \begin{lemma}[留数]\label{lem:polar}
-\leanhead{\lean{isPolar_primeRemainder}}{New/NumberTheory/Zeros/PrimeError.lean:412}
+\leanhead{\lean{isPolar_primeRemainder}}{New/NumberTheory/Zeros/PrimeError.lean:440}
 $d \equiv 7 \pmod 8$ を素数、$q$ を $d$ と素とする。$v \mapsto R_{d,q}(e^v)$ は留数
 \[
   r(s) = \frac{1}{\varphi(q)\,s(1-s)} \sum_{\psi \bmod q}\Bigl( \ord_s E_\psi - \ord_s E_{\psi\chi_K} \Bigr)

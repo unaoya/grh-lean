@@ -2,9 +2,9 @@
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。モジュール名は `New.` を省く。）
 
-### ⓪ 準備：正規形（フロベニウス合同）：`hasNormalForm_atRoot`（New.ThetaFunction.FormalGroup.ThetaProducts:436）
+### ⓪ 準備：正規形（フロベニウス合同）：`hasNormalForm_atRoot`（New.ThetaFunction.ThetaProducts.NormalForm:396）
 
-閉包：New の宣言 189（定理 133、行数の合計 2007）、Lib の宣言 892、New のモジュール 11。別の評価は使わない。
+閉包：New の宣言 189（定理 133、行数の合計 2007）、Lib の宣言 885、New のモジュール 12。別の評価は使わない。
 
 ```mermaid
 flowchart TD
@@ -20,12 +20,17 @@ flowchart TD
   subgraph f2["Setting.CMConstants"]
     m3["CMCurve（1）"]
   end
-  subgraph f3["ThetaFunction.FormalGroup"]
+  subgraph f3["ThetaFunction.CurveTheta"]
     m6["Exponent（61）"]
     m7["FrobeniusCongruence（23）"]
-    m8["NormalForm（9）"]
-    m9["Resolution（13）"]
-    m10[["⓪ ThetaProducts（16）"]]
+  end
+  subgraph f4["ThetaFunction.General"]
+    m8["CouplingNormalForm（9）"]
+    m9["LinearSubstitution（2）"]
+  end
+  subgraph f5["ThetaFunction.ThetaProducts"]
+    m10[["⓪ NormalForm（14）"]]
+    m11["Resolution（13）"]
   end
   m0 --> m5
   m1 --> m0
@@ -39,6 +44,7 @@ flowchart TD
   m10 --> m6
   m10 --> m8
   m10 --> m9
+  m10 --> m11
 ```
 
 図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。
@@ -47,20 +53,20 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `piPrimeInt_dvd_sum_linearSeries_sub_coupling` | ThetaFunction.FormalGroup.ThetaProducts:240 | 34 | 87 |  |
-| `CMLattice.exponentAtRoot_spec` | ThetaFunction.FormalGroup.Exponent:847 | 45 | 83 |  |
-| `norm_daggerForms_le_one` | ThetaFunction.FormalGroup.ThetaProducts:231 | 8 | 29 |  |
+| `piPrimeInt_dvd_sum_linearSeries_sub_coupling` | ThetaFunction.ThetaProducts.NormalForm:200 | 34 | 87 |  |
+| `CMLattice.exponentAtRoot_spec` | ThetaFunction.CurveTheta.Exponent:847 | 45 | 83 |  |
+| `norm_daggerForms_le_one` | ThetaFunction.ThetaProducts.NormalForm:191 | 8 | 29 |  |
 | `instNumberFieldE` | Setting.FieldTower:164 | 1 | 9 |  |
-| `HasNormalForm.of_dvd_sub` | ThetaFunction.FormalGroup.NormalForm:143 | 25 | 8 |  |
-| `CMLattice.rescale_thetaProd_eq_mul_expSubst` | ThetaFunction.FormalGroup.ThetaProducts:401 | 30 | 8 |  |
-| `norm_pow_succ_div_mul_piPrimeInt` | ThetaFunction.FormalGroup.ThetaProducts:108 | 21 | 7 |  |
+| `HasNormalForm.of_dvd_sub` | ThetaFunction.General.CouplingNormalForm:143 | 25 | 8 |  |
+| `CMLattice.rescale_thetaProd_eq_mul_expSubst` | ThetaFunction.ThetaProducts.NormalForm:361 | 30 | 8 |  |
+| `norm_pow_succ_div_mul_piPrimeInt` | ThetaFunction.ThetaProducts.NormalForm:68 | 21 | 7 |  |
 | `instPrimeSevenModEight` | Setting.FieldTower:50 | 6 | 6 |  |
-| `dvd_sum_subst_sub_couplingSum` | ThetaFunction.FormalGroup.ThetaProducts:295 | 53 | 6 |  |
-| `CMLattice.rescale_mem_range_of_mem_multiSeriesRing` | ThetaFunction.FormalGroup.ThetaProducts:374 | 26 | 5 |  |
+| `dvd_sum_subst_sub_couplingSum` | ThetaFunction.ThetaProducts.NormalForm:255 | 53 | 6 |  |
+| `CMLattice.rescale_mem_range_of_mem_multiSeriesRing` | ThetaFunction.ThetaProducts.NormalForm:334 | 26 | 5 |  |
 
 ### ① 大きさ ≤ s_∞：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.JetEstimates.Size.GaloisJetBounds:332）
 
-閉包：New の宣言 254（定理 184、行数の合計 2840）、Lib の宣言 3220、New のモジュール 15。別の評価は使わない。
+閉包：New の宣言 254（定理 184、行数の合計 2840）、Lib の宣言 3220、New のモジュール 20。別の評価は使わない。
 
 ```mermaid
 flowchart TD
@@ -81,16 +87,31 @@ flowchart TD
     m5["CMCurve（3）"]
     m6["VacuumCMConstants（2）"]
   end
-  subgraph f4["ThetaFunction.Vacuum"]
-    m9["AdelicRepresentatives（7）"]
-    m10["GaloisConjugation（18）"]
-    m11["IntegralVacuum（43）"]
-    m12["ShortVectors（4）"]
-    m13["TightFrames（40）"]
-    m14["VacuumCombinations（1）"]
+  subgraph f4["ThetaFunction"]
+    m11["GaloisConjugation（2）"]
   end
-  m0 --> m10
-  m0 --> m14
+  subgraph f5["ThetaFunction.Galois"]
+    m9["ConjugateTranslates（9）"]
+    m10["JetConjugationData（16）"]
+  end
+  subgraph f6["ThetaFunction.General"]
+    m12["AdelicRepresentatives（7）"]
+  end
+  subgraph f7["ThetaFunction.JetScale"]
+    m13["Periods（11）"]
+  end
+  subgraph f8["ThetaFunction.SpaceTheta"]
+    m14["JetLines（7）"]
+    m15["ResolutionProducts（18）"]
+    m16["VacuumCombinations（1）"]
+    m17["VacuumData（33）"]
+  end
+  subgraph f9["ThetaFunction.TightFrames"]
+    m18["Basic（5）"]
+    m19["ShortVectors（4）"]
+  end
+  m0 --> m11
+  m0 --> m16
   m1 --> m8
   m2 --> m8
   m3 --> m1
@@ -98,16 +119,25 @@ flowchart TD
   m5 --> m7
   m6 --> m5
   m8 --> m7
+  m9 --> m2
+  m9 --> m12
+  m9 --> m17
+  m10 --> m2
   m10 --> m4
-  m10 --> m11
-  m10 --> m12
-  m11 --> m2
-  m11 --> m6
+  m10 --> m13
+  m10 --> m14
+  m10 --> m19
   m11 --> m9
-  m11 --> m13
+  m11 --> m10
   m13 --> m3
   m13 --> m5
-  m14 --> m11
+  m15 --> m13
+  m15 --> m14
+  m16 --> m17
+  m17 --> m6
+  m17 --> m15
+  m17 --> m18
+  m18 --> m13
 ```
 
 図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。
@@ -122,7 +152,7 @@ flowchart TD
 
 ### ② 大きさ = s_∞（L 値）：`CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（New.ThetaLift.HeckeValues.PairLiftConjugateNorm:277）
 
-閉包：New の宣言 487（定理 310、行数の合計 5242）、Lib の宣言 5477、New のモジュール 30。別の評価は使わない。
+閉包：New の宣言 487（定理 310、行数の合計 5242）、Lib の宣言 5477、New のモジュール 35。別の評価は使わない。
 
 ```mermaid
 flowchart TD
@@ -155,24 +185,39 @@ flowchart TD
     m14["CMCurve（3）"]
     m15["VacuumCMConstants（2）"]
   end
-  subgraph f5["ThetaFunction.Vacuum"]
-    m19["AdelicRepresentatives（7）"]
-    m20["GaloisConjugation（7）"]
-    m21["IntegralVacuum（37）"]
-    m22["TightFrames（40）"]
+  subgraph f5["ThetaFunction"]
+    m21["GaloisConjugation（1）"]
   end
-  subgraph f6["ThetaLift"]
-    m23["AuxiliaryPair（67）"]
+  subgraph f6["ThetaFunction.Galois"]
+    m19["ConjugateTranslates（9）"]
+    m20["JetConjugationData（6）"]
   end
-  subgraph f7["ThetaLift.HeckeValues"]
-    m24["CharacterLiftNorm（25）"]
-    m25["CriticalCharacterPairLift（39）"]
-    m26[["② PairLiftConjugateNorm（11）"]]
-    m27["PairLiftGaloisEquivariance（1）"]
+  subgraph f7["ThetaFunction.General"]
+    m22["AdelicRepresentatives（7）"]
   end
-  subgraph f8["ThetaLift.Norms"]
-    m28["AdjointThetaLift（17）"]
-    m29["VectorKernel（9）"]
+  subgraph f8["ThetaFunction.JetScale"]
+    m23["Periods（11）"]
+  end
+  subgraph f9["ThetaFunction.SpaceTheta"]
+    m24["JetLines（7）"]
+    m25["ResolutionProducts（18）"]
+    m26["VacuumData（27）"]
+  end
+  subgraph f10["ThetaFunction.TightFrames"]
+    m27["Basic（5）"]
+  end
+  subgraph f11["ThetaLift"]
+    m28["AuxiliaryPair（67）"]
+  end
+  subgraph f12["ThetaLift.HeckeValues"]
+    m29["CharacterLiftNorm（25）"]
+    m30["CriticalCharacterPairLift（39）"]
+    m31[["② PairLiftConjugateNorm（11）"]]
+    m32["PairLiftGaloisEquivariance（1）"]
+  end
+  subgraph f13["ThetaLift.Norms"]
+    m33["AdjointThetaLift（17）"]
+    m34["VectorKernel（9）"]
   end
   m0 --> m4
   m0 --> m5
@@ -196,28 +241,37 @@ flowchart TD
   m15 --> m14
   m17 --> m16
   m18 --> m13
-  m20 --> m21
-  m21 --> m8
-  m21 --> m15
+  m19 --> m8
+  m19 --> m22
+  m19 --> m26
+  m20 --> m8
+  m20 --> m23
+  m20 --> m24
   m21 --> m19
-  m21 --> m22
-  m22 --> m12
-  m22 --> m14
-  m24 --> m0
-  m24 --> m6
-  m24 --> m21
-  m24 --> m25
-  m24 --> m28
-  m25 --> m8
-  m25 --> m22
-  m25 --> m29
-  m26 --> m2
-  m26 --> m24
+  m21 --> m20
+  m23 --> m12
+  m23 --> m14
+  m25 --> m23
+  m25 --> m24
+  m26 --> m15
+  m26 --> m25
   m26 --> m27
-  m27 --> m20
-  m27 --> m25
-  m28 --> m29
-  m29 --> m23
+  m27 --> m23
+  m29 --> m0
+  m29 --> m6
+  m29 --> m26
+  m29 --> m30
+  m29 --> m33
+  m30 --> m8
+  m30 --> m23
+  m30 --> m34
+  m31 --> m2
+  m31 --> m29
+  m31 --> m32
+  m32 --> m21
+  m32 --> m30
+  m33 --> m34
+  m34 --> m28
 ```
 
 図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。
@@ -229,7 +283,7 @@ flowchart TD
 | `CriticalPair.exists_norm_map_inner_jetScaledPairLift_eq_mul` | ThetaLift.HeckeValues.PairLiftConjugateNorm:185 | 21 | 364 |  |
 | `CriticalPair.norm_normalizedPairLift_sq_eq_mul_inner` | ThetaLift.HeckeValues.PairLiftConjugateNorm:95 | 24 | 308 |  |
 | `pairLiftLogConstant_spec` | ThetaLift.HeckeValues.PairLiftConjugateNorm:226 | 50 | 255 |  |
-| `vacuumScale_ne_zero` | ThetaFunction.Vacuum.IntegralVacuum:452 | 2 | 160 |  |
+| `vacuumScale_ne_zero` | ThetaFunction.SpaceTheta.VacuumData:452 | 2 | 160 |  |
 | `instIsCMFieldE` | Setting.AdmissibleData:188 | 1 | 50 |  |
 | `instNeZeroNatM` | Setting.AdmissibleData:249 | 1 | 50 |  |
 | `instNumberFieldE` | Setting.AdmissibleData:188 | 1 | 48 |  |
@@ -238,7 +292,7 @@ flowchart TD
 
 ### ③ jet の付値 ≥ s_fin：`norm_schurJet_jetSeries_le_of_charges`（New.JetEstimates.Divisibility.VacuumJetBounds:185）
 
-閉包：New の宣言 505（定理 342、行数の合計 5848）、Lib の宣言 3206、New のモジュール 32。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
+閉包：New の宣言 505（定理 342、行数の合計 5848）、Lib の宣言 3206、New のモジュール 36。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
 
 ```mermaid
 flowchart TD
@@ -270,41 +324,57 @@ flowchart TD
     m14["CMCurve（3）"]
     m15["VacuumCMConstants（2）"]
   end
-  subgraph f5["ThetaFunction.FormalGroup"]
-    m18["Exponent（61）"]
-    m19["FrobeniusCongruence（23）"]
-    m20["NormalForm（22）"]
-    m21["Resolution（15）"]
-    m22(["⓪ ThetaProducts（16）"])
+  subgraph f5["ThetaFunction"]
+    m24["JetNormalForm（3）"]
   end
-  subgraph f6["ThetaFunction.Vacuum"]
-    m23["AdelicRepresentatives（7）"]
-    m24["IntegralVacuum（31）"]
-    m25["IntegralVacuumLattice（1）"]
-    m26["ShortVectors（44）"]
-    m27["StandardDataNormalForm（2）"]
-    m28["StandardDataProducts（36）"]
-    m29["TightFrames（46）"]
+  subgraph f6["ThetaFunction.Bridge"]
+    m18["StandardDataProducts（35）"]
   end
-  subgraph f7["YoungDiagram"]
-    m30["ProductsOfMinors（2）"]
-    m31["TruncatedDiagramCounts（5）"]
+  subgraph f7["ThetaFunction.CurveTheta"]
+    m19["Exponent（61）"]
+    m20["FrobeniusCongruence（23）"]
+  end
+  subgraph f8["ThetaFunction.General"]
+    m21["AdelicRepresentatives（7）"]
+    m22["CouplingNormalForm（22）"]
+    m23["LinearSubstitution（2）"]
+  end
+  subgraph f9["ThetaFunction.JetScale"]
+    m25["Periods（17）"]
+  end
+  subgraph f10["ThetaFunction.SpaceTheta"]
+    m26["JetLines（7）"]
+    m27["ResolutionProducts（18）"]
+    m28["VacuumData（31）"]
+    m29["VacuumLattice（1）"]
+  end
+  subgraph f11["ThetaFunction.ThetaProducts"]
+    m30(["⓪ NormalForm（14）"])
+    m31["Resolution（14）"]
+  end
+  subgraph f12["ThetaFunction.TightFrames"]
+    m32["Basic（5）"]
+    m33["ShortVectors（44）"]
+  end
+  subgraph f13["YoungDiagram"]
+    m34["ProductsOfMinors（2）"]
+    m35["TruncatedDiagramCounts（5）"]
   end
   m0 --> m5
   m1 --> m5
   m2 --> m4
   m2 --> m12
-  m2 --> m30
+  m2 --> m34
   m3 --> m1
   m3 --> m2
-  m3 --> m22
+  m3 --> m30
   m4 --> m0
   m4 --> m13
-  m5 --> m31
-  m6 --> m30
+  m5 --> m35
+  m6 --> m34
   m7 --> m3
   m7 --> m6
-  m7 --> m27
+  m7 --> m24
   m8 --> m17
   m9 --> m8
   m10 --> m17
@@ -312,26 +382,31 @@ flowchart TD
   m14 --> m16
   m15 --> m14
   m17 --> m16
-  m18 --> m19
-  m22 --> m9
-  m22 --> m10
-  m22 --> m14
-  m22 --> m18
-  m22 --> m20
-  m22 --> m21
-  m24 --> m15
-  m24 --> m29
-  m25 --> m24
-  m26 --> m29
-  m27 --> m22
-  m27 --> m28
-  m28 --> m21
-  m28 --> m25
-  m28 --> m26
-  m29 --> m9
-  m29 --> m11
-  m29 --> m14
-  m29 --> m23
+  m18 --> m29
+  m18 --> m31
+  m18 --> m33
+  m19 --> m20
+  m24 --> m18
+  m24 --> m30
+  m25 --> m9
+  m25 --> m11
+  m25 --> m14
+  m25 --> m21
+  m27 --> m25
+  m27 --> m26
+  m28 --> m15
+  m28 --> m27
+  m28 --> m32
+  m29 --> m28
+  m30 --> m9
+  m30 --> m10
+  m30 --> m14
+  m30 --> m19
+  m30 --> m22
+  m30 --> m23
+  m30 --> m31
+  m32 --> m25
+  m33 --> m32
 ```
 
 図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。
@@ -345,233 +420,138 @@ flowchart TD
 | `instPrimeSevenModEight` | Setting.FieldTower:50 | 6 | 6 | ⓪ |
 | `directionJetFactorialLoss_le` | JetEstimates.Divisibility.MinorDirectionJets:192 | 10 | 5 |  |
 
-### ③′ 持ち上げ一本の付値 ≥ s_fin：`mem_raises_predictedDivisibility`（New.ThetaLift.Chain.SchurJetGauge:189）
+### ③′ 持ち上げ一本の付値 ≥ s_fin：`mem_raises_predictedDivisibility`（New.ThetaLift.Kernels.SchurJetGauge:190）
 
-閉包：New の宣言 521（定理 356、行数の合計 6147）、Lib の宣言 3439、New のモジュール 36。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
-
-```mermaid
-flowchart TD
-  subgraph f0["AutomorphicForm"]
-    m0["DiagonalWeight（2）"]
-  end
-  subgraph f1["JetEstimates.Divisibility"]
-    m1["CongruenceCover（25）"]
-    m2["DeductionSum（6）"]
-    m3["MinorDirectionJets（14）"]
-    m4["MinorJetDivisibility（9）"]
-    m5["NullFrames（4）"]
-    m6["PredictedDivisibility（4）"]
-    m7["SchurEntryBounds（4）"]
-    m8["VacuumJetBounds（1）"]
-  end
-  subgraph f2["NumberTheory.Fields"]
-    m9["CyclotomicDifferent（27）"]
-    m10["PrimeDecomposition（9）"]
-    m11["PrimePartners（1）"]
-    m12["WeilData（27）"]
-  end
-  subgraph f3["NumberTheory.Size"]
-    m13["FactorialValuation（1）"]
-    m14["ValuationRingRowOperations（7）"]
-  end
-  subgraph f4["Setting"]
-    m17["FieldTower（29）"]
-    m18["FieldsAndPlaces（21）"]
-  end
-  subgraph f5["Setting.CMConstants"]
-    m15["CMCurve（3）"]
-    m16["VacuumCMConstants（2）"]
-  end
-  subgraph f6["ThetaFunction.FormalGroup"]
-    m19["Exponent（61）"]
-    m20["FrobeniusCongruence（23）"]
-    m21["NormalForm（22）"]
-    m22["Resolution（15）"]
-    m23(["⓪ ThetaProducts（16）"])
-  end
-  subgraph f7["ThetaFunction.Vacuum"]
-    m24["AdelicRepresentatives（7）"]
-    m25["IntegralVacuum（31）"]
-    m26["IntegralVacuumLattice（1）"]
-    m27["ShortVectors（44）"]
-    m28["StandardDataNormalForm（2）"]
-    m29["StandardDataProducts（36）"]
-    m30["StandardDataStability（9）"]
-    m31["TightFrames（46）"]
-  end
-  subgraph f8["ThetaLift.Chain"]
-    m32["KernelGauge（2）"]
-    m33[["③′ SchurJetGauge（3）"]]
-  end
-  subgraph f9["YoungDiagram"]
-    m34["ProductsOfMinors（2）"]
-    m35["TruncatedDiagramCounts（5）"]
-  end
-  m0 --> m17
-  m1 --> m6
-  m2 --> m6
-  m3 --> m5
-  m3 --> m13
-  m3 --> m34
-  m4 --> m2
-  m4 --> m3
-  m4 --> m23
-  m5 --> m1
-  m5 --> m14
-  m6 --> m35
-  m7 --> m34
-  m8 --> m4
-  m8 --> m7
-  m8 --> m28
-  m9 --> m18
-  m10 --> m9
-  m11 --> m18
-  m12 --> m9
-  m15 --> m17
-  m16 --> m15
-  m18 --> m17
-  m19 --> m20
-  m23 --> m10
-  m23 --> m11
-  m23 --> m15
-  m23 --> m19
-  m23 --> m21
-  m23 --> m22
-  m25 --> m16
-  m25 --> m31
-  m26 --> m25
-  m27 --> m31
-  m28 --> m23
-  m28 --> m29
-  m29 --> m22
-  m29 --> m26
-  m29 --> m27
-  m30 --> m26
-  m31 --> m10
-  m31 --> m12
-  m31 --> m15
-  m31 --> m24
-  m32 --> m18
-  m33 --> m0
-  m33 --> m8
-  m33 --> m30
-  m33 --> m32
-```
-
-図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。
-
-評価の証明が直接使う New の定理（閉包の大きい順）：
-
-| 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
-|---|---:|---:|---:|---:|
-| `mem_raises_predictedDivisibility_factorialLoss` | ThetaLift.Chain.SchurJetGauge:167 | 21 | 517 |  |
-| `Kernel.smul_mem_raises` | ThetaLift.Chain.KernelGauge:43 | 19 | 25 |  |
-| `instNumberFieldE` | Setting.FieldTower:164 | 1 | 9 | ⓪ |
-| `instPrimeSevenModEight` | Setting.FieldTower:50 | 6 | 6 | ⓪ |
-| `directionJetFactorialLoss_le` | JetEstimates.Divisibility.MinorDirectionJets:192 | 10 | 5 |  |
-
-### ④ 付値 ≤ s_fin（鋭さ）：`sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.BoundAttained:193）
-
-閉包：New の宣言 787（定理 578、行数の合計 8201）、Lib の宣言 3233、New のモジュール 32。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
+閉包：New の宣言 521（定理 356、行数の合計 6147）、Lib の宣言 3439、New のモジュール 41。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
 
 ```mermaid
 flowchart TD
-  subgraph f0["JetEstimates.Sharpness"]
-    m0[["④ BoundAttained（7）"]]
-    m1["Cases（21）"]
-    m2["IndicatorValuations（10）"]
-    m3["PowerSeriesCopies（5）"]
-    m4["ResolutionForms（17）"]
+  subgraph f0["JetEstimates.Divisibility"]
+    m0["CongruenceCover（25）"]
+    m1["DeductionSum（6）"]
+    m2["MinorDirectionJets（14）"]
+    m3["MinorJetDivisibility（9）"]
+    m4["NullFrames（4）"]
+    m5["PredictedDivisibility（4）"]
+    m6["SchurEntryBounds（4）"]
+    m7["VacuumJetBounds（1）"]
   end
   subgraph f1["NumberTheory.Fields"]
-    m5["ChosenPlaces（5）"]
-    m6["CyclotomicDifferent（39）"]
-    m7["LiftWeightsLevelsAndTwists（3）"]
-    m8["PrimeDecomposition（10）"]
-    m9["PrimePartners（2）"]
-    m10["WeilData（27）"]
+    m8["CyclotomicDifferent（27）"]
+    m9["PrimeDecomposition（9）"]
+    m10["PrimePartners（1）"]
+    m11["WeilData（27）"]
   end
   subgraph f2["NumberTheory.Size"]
-    m11["LocalPrimeSums（3）"]
-    m12["NearPairs（43）"]
+    m12["FactorialValuation（1）"]
+    m13["ValuationRingRowOperations（7）"]
   end
   subgraph f3["Setting"]
-    m13["AdmissibleData（57）"]
-    m16["FieldTower（35）"]
-    m17["FieldsAndPlaces（25）"]
-    m18["Magnitudes（64）"]
-    m19["ScaleAndTowerBounds（1）"]
+    m16["FieldTower（29）"]
+    m17["FieldsAndPlaces（21）"]
   end
   subgraph f4["Setting.CMConstants"]
     m14["CMCurve（3）"]
     m15["VacuumCMConstants（2）"]
   end
-  subgraph f5["ThetaFunction.FormalGroup"]
-    m20["Couplings（41）"]
-    m21["Exponent（61）"]
-    m22["FrobeniusCongruence（23）"]
-    m23["LeastValuation（40）"]
-    m24["NormalForm（30）"]
-    m25["OneCurve（28）"]
-    m26["Resolution（13）"]
-    m27(["⓪ ThetaProducts（16）"])
+  subgraph f5["ThetaFunction"]
+    m24["IntegralVacuum（1）"]
+    m25["JetNormalForm（3）"]
   end
-  subgraph f6["ThetaFunction.Vacuum"]
-    m28["AdelicRepresentatives（4）"]
-    m29["IntegralVacuum（31）"]
-    m30["ShortVectors（70）"]
-    m31["TightFrames（51）"]
+  subgraph f6["ThetaFunction.Bridge"]
+    m18["StandardDataProducts（35）"]
   end
-  m0 --> m1
-  m0 --> m2
-  m0 --> m30
-  m1 --> m4
-  m1 --> m12
-  m1 --> m20
-  m2 --> m3
+  subgraph f7["ThetaFunction.CurveTheta"]
+    m19["Exponent（61）"]
+    m20["FrobeniusCongruence（23）"]
+  end
+  subgraph f8["ThetaFunction.General"]
+    m21["AdelicRepresentatives（7）"]
+    m22["CouplingNormalForm（22）"]
+    m23["LinearSubstitution（2）"]
+  end
+  subgraph f9["ThetaFunction.JetScale"]
+    m26["Periods（17）"]
+  end
+  subgraph f10["ThetaFunction.SpaceTheta"]
+    m27["JetLines（7）"]
+    m28["ResolutionProducts（18）"]
+    m29["StandardDataStability（8）"]
+    m30["VacuumData（31）"]
+    m31["VacuumLattice（1）"]
+  end
+  subgraph f11["ThetaFunction.ThetaProducts"]
+    m32(["⓪ NormalForm（14）"])
+    m33["Resolution（14）"]
+  end
+  subgraph f12["ThetaFunction.TightFrames"]
+    m34["Basic（5）"]
+    m35["ShortVectors（44）"]
+  end
+  subgraph f13["ThetaLift.Kernels"]
+    m36["DiagonalWeight（2）"]
+    m37["KernelGauge（2）"]
+    m38[["③′ SchurJetGauge（3）"]]
+  end
+  subgraph f14["YoungDiagram"]
+    m39["ProductsOfMinors（2）"]
+    m40["TruncatedDiagramCounts（5）"]
+  end
+  m0 --> m5
+  m1 --> m5
   m2 --> m4
-  m2 --> m5
-  m2 --> m29
-  m4 --> m18
-  m4 --> m23
-  m4 --> m31
-  m5 --> m6
-  m5 --> m18
-  m6 --> m17
-  m7 --> m18
-  m8 --> m6
-  m9 --> m13
-  m10 --> m6
-  m11 --> m13
-  m12 --> m7
-  m12 --> m8
-  m12 --> m9
-  m12 --> m11
-  m12 --> m19
-  m13 --> m15
-  m13 --> m17
+  m2 --> m12
+  m2 --> m39
+  m3 --> m1
+  m3 --> m2
+  m3 --> m32
+  m4 --> m0
+  m4 --> m13
+  m5 --> m40
+  m6 --> m39
+  m7 --> m3
+  m7 --> m6
+  m7 --> m25
+  m8 --> m17
+  m9 --> m8
+  m10 --> m17
+  m11 --> m8
   m14 --> m16
   m15 --> m14
   m17 --> m16
-  m18 --> m13
-  m19 --> m13
-  m20 --> m23
-  m21 --> m22
-  m23 --> m25
-  m25 --> m27
-  m27 --> m8
-  m27 --> m9
-  m27 --> m21
-  m27 --> m24
-  m27 --> m26
-  m29 --> m15
+  m18 --> m31
+  m18 --> m33
+  m18 --> m35
+  m19 --> m20
+  m24 --> m29
+  m25 --> m18
+  m25 --> m32
+  m26 --> m9
+  m26 --> m11
+  m26 --> m14
+  m26 --> m21
+  m28 --> m26
+  m28 --> m27
   m29 --> m31
-  m30 --> m5
-  m30 --> m31
-  m31 --> m8
-  m31 --> m10
-  m31 --> m14
-  m31 --> m28
+  m30 --> m15
+  m30 --> m28
+  m30 --> m34
+  m31 --> m30
+  m32 --> m9
+  m32 --> m10
+  m32 --> m14
+  m32 --> m19
+  m32 --> m22
+  m32 --> m23
+  m32 --> m33
+  m34 --> m26
+  m35 --> m34
+  m36 --> m16
+  m37 --> m17
+  m38 --> m7
+  m38 --> m24
+  m38 --> m36
+  m38 --> m37
 ```
 
 図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。
@@ -580,9 +560,157 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `sharpnessVacuumScale_spec_of_degreeConditions` | JetEstimates.Sharpness.BoundAttained:120 | 72 | 772 |  |
-| `IsDegreeInWeightInterval.toSharpnessDegreeConditions` | JetEstimates.Sharpness.Cases:75 | 7 | 147 |  |
-| `sharpnessVacuumConjugateBound_le` | JetEstimates.Sharpness.BoundAttained:84 | 35 | 133 |  |
+| `mem_raises_predictedDivisibility_factorialLoss` | ThetaLift.Kernels.SchurJetGauge:168 | 21 | 517 |  |
+| `Kernel.smul_mem_raises` | ThetaLift.Kernels.KernelGauge:43 | 19 | 25 |  |
+| `instNumberFieldE` | Setting.FieldTower:164 | 1 | 9 | ⓪ |
+| `instPrimeSevenModEight` | Setting.FieldTower:50 | 6 | 6 | ⓪ |
+| `directionJetFactorialLoss_le` | JetEstimates.Divisibility.MinorDirectionJets:192 | 10 | 5 |  |
+
+### ④ 付値 ≤ s_fin（鋭さ）：`sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.AdmissibleData:342）
+
+閉包：New の宣言 797（定理 577、行数の合計 8143）、Lib の宣言 3233、New のモジュール 42。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
+
+```mermaid
+flowchart TD
+  subgraph f0["JetEstimates.Sharpness"]
+    m0[["④ AdmissibleData（21）"]]
+    m1["BoundAttained（2）"]
+    m2["GeneralCases（14）"]
+    m3["IndicatorValuations（10）"]
+    m4["PowerSeriesCopies（5）"]
+    m5["ResolutionForms（17）"]
+  end
+  subgraph f1["NumberTheory.Fields"]
+    m6["ChosenPlaces（4）"]
+    m7["CyclotomicDifferent（39）"]
+    m8["LiftWeightsLevelsAndTwists（3）"]
+    m9["PrimeDecomposition（10）"]
+    m10["PrimePartners（2）"]
+    m11["WeilData（27）"]
+  end
+  subgraph f2["NumberTheory.Size"]
+    m12["LocalPrimeSums（2）"]
+    m13["NearPairs（41）"]
+    m14["PartnerWeightSums（5）"]
+  end
+  subgraph f3["Setting"]
+    m15["AdmissibleData（57）"]
+    m18["FieldTower（35）"]
+    m19["FieldsAndPlaces（25）"]
+    m20["Magnitudes（64）"]
+    m21["ScaleAndTowerBounds（1）"]
+  end
+  subgraph f4["Setting.CMConstants"]
+    m16["CMCurve（3）"]
+    m17["VacuumCMConstants（2）"]
+  end
+  subgraph f5["ThetaFunction"]
+    m30["IntegralVacuum（2）"]
+    m32["LeastValuation（3）"]
+  end
+  subgraph f6["ThetaFunction.CurveTheta"]
+    m22["Exponent（61）"]
+    m23["FrobeniusCongruence（23）"]
+    m24["OneCurve（20）"]
+  end
+  subgraph f7["ThetaFunction.General"]
+    m25["AdelicRepresentatives（4）"]
+    m26["CoefficientMaxima（8）"]
+    m27["Copies（20）"]
+    m28["CouplingNormalForm（30）"]
+    m29["LinearSubstitution（2）"]
+  end
+  subgraph f8["ThetaFunction.JetScale"]
+    m31["Periods（21）"]
+  end
+  subgraph f9["ThetaFunction.LeastValuation"]
+    m33["CoefficientBounds（18）"]
+    m34["Couplings（40）"]
+  end
+  subgraph f10["ThetaFunction.SpaceTheta"]
+    m35["JetLines（6）"]
+    m36["ResolutionProducts（18）"]
+    m37["VacuumData（30）"]
+  end
+  subgraph f11["ThetaFunction.ThetaProducts"]
+    m38(["⓪ NormalForm（14）"])
+    m39["Resolution（13）"]
+  end
+  subgraph f12["ThetaFunction.TightFrames"]
+    m40["Basic（5）"]
+    m41["ShortVectors（70）"]
+  end
+  m0 --> m1
+  m0 --> m12
+  m0 --> m41
+  m1 --> m2
+  m1 --> m3
+  m2 --> m5
+  m2 --> m13
+  m2 --> m14
+  m3 --> m4
+  m3 --> m5
+  m3 --> m30
+  m5 --> m32
+  m5 --> m36
+  m6 --> m7
+  m6 --> m20
+  m7 --> m19
+  m8 --> m20
+  m9 --> m7
+  m10 --> m15
+  m11 --> m7
+  m12 --> m15
+  m13 --> m8
+  m13 --> m9
+  m13 --> m10
+  m13 --> m21
+  m15 --> m17
+  m15 --> m19
+  m16 --> m18
+  m17 --> m16
+  m19 --> m18
+  m20 --> m15
+  m21 --> m15
+  m22 --> m23
+  m24 --> m26
+  m24 --> m29
+  m30 --> m37
+  m31 --> m9
+  m31 --> m11
+  m31 --> m16
+  m31 --> m25
+  m32 --> m24
+  m32 --> m34
+  m33 --> m26
+  m33 --> m27
+  m33 --> m38
+  m34 --> m33
+  m36 --> m31
+  m36 --> m35
+  m37 --> m17
+  m37 --> m36
+  m37 --> m40
+  m38 --> m9
+  m38 --> m10
+  m38 --> m22
+  m38 --> m28
+  m38 --> m29
+  m38 --> m39
+  m40 --> m31
+  m41 --> m6
+  m41 --> m40
+```
+
+図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。
+
+評価の証明が直接使う New の定理（閉包の大きい順）：
+
+| 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
+|---|---:|---:|---:|---:|
+| `sharpnessVacuumScale_spec_of_degreeConditions` | JetEstimates.Sharpness.AdmissibleData:307 | 34 | 780 |  |
+| `IsDegreeInWeightInterval.toSharpnessDegreeConditions` | JetEstimates.Sharpness.AdmissibleData:39 | 7 | 147 |  |
+| `sharpnessVacuumConjugateBound_le` | JetEstimates.Sharpness.AdmissibleData:271 | 35 | 133 |  |
 | `instIsCMFieldE` | Setting.AdmissibleData:188 | 1 | 50 |  |
 | `instNumberFieldE` | Setting.AdmissibleData:188 | 1 | 48 |  |
 

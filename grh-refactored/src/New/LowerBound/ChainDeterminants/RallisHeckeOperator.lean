@@ -1,7 +1,7 @@
 module
 
-public import New.AutomorphicForm.GoodFormMultiplicities
-public import New.AutomorphicForm.HeckeEigensystems
+public import New.AutomorphicForm.FormSpaces.GoodFormMultiplicities
+public import New.AutomorphicForm.FormSpaces.HeckeEigensystems
 public import New.ThetaLift.Norms.AdjointThetaLift
 
 /-!

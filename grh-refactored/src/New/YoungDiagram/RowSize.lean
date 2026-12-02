@@ -39,10 +39,18 @@ open Nat Finset
 
 variable {P : Parameters} (D : Data P)
 
-/-- The main length of row `i` at `τ`. Each of the first `k` rows carries the weight
-`D.weight τ`. Row zero also contains the columns of height one. -/
+/-- The main length of the long row. At an `a`-place there are `a` columns of height one;
+at other places there are none. -/
+def longRowMainLength (τ : D.Φ) : ℕ := D.columnCount τ 1
+
+/-- The main length shared by the `k` short rows at `τ`, given by the weight at that place. -/
+def shortRowMainLength (τ : D.Φ) : ℕ := D.weight τ
+
+/-- Each of the first `k` rows carries the short row length. Row zero also carries the long row
+length. -/
 def rowMainLength (τ : D.Φ) (i : ℕ) : ℕ :=
-  (if i = 0 then D.columnCount τ 1 else 0) + (if i < D.k then D.weight τ else 0)
+  (if i = 0 then D.longRowMainLength τ else 0) +
+    (if i < D.k then D.shortRowMainLength τ else 0)
 
 /-- The admissible data `D` give the number `m` of lifts, the rank `k` of the first space, index
 sets `D.X j` of sizes `n_j = k + j (t + 1)`, and a weight `κ = D.weight` on the set `D.Φ` of
@@ -63,7 +71,7 @@ lemma diagramWeight_le_rowMainLength_add_halfGap_sq {j : ℕ} (hj : j < D.m) (τ
     grw [liftWeight_eq, show j + 1 ≤ D.m from hj]
   have h_k : 0 < D.k := D.k_pos
   have h_gap_le : D.m * D.gap + D.halfGap ≤ D.halfGap ^ 2 := D.nat_le_of_hasLogBound
-  rw [rowMainLength]
+  rw [rowMainLength, longRowMainLength, shortRowMainLength]
   -- In each of the three ranges of `i` the bound is linear in the four facts above.
   split_ifs at h_rows ⊢ <;> omega
 
@@ -77,7 +85,7 @@ lemma rowMainLength_add_halfGap_sq_le {P : Parameters} (D : Data P) (τ : D.Φ) 
     D.rowMainLength τ i + D.halfGap ^ 2 ≤ 2 * D.a := by
   have h_slack : D.natB + D.offWeight + D.halfGap ^ 2 ≤ D.a := D.nat_le_of_hasLogBound
   have h_weight : D.weight τ ≤ D.natB + D.offWeight := D.weight_le_natB_add_offWeight τ
-  rw [rowMainLength, columnCount_one, firstRowExcess]
+  rw [rowMainLength, longRowMainLength, shortRowMainLength, columnCount_one, firstRowExcess]
   split_ifs <;> omega
 
 /-- The sum of `s_∞ = D.jetSize` over the lengths of the first `n_j = D.n j` rows, at all infinite
@@ -100,8 +108,8 @@ lemma sum_range_jetSize_add_eq {P : Parameters} (D : Data P) (τ : D.Φ) (j : �
       D.rowMainLength τ i =
         if i = 0 then D.columnCount τ 1 + D.weight τ else if i < D.k then D.weight τ else 0 := by
     obtain rfl | hi := i.eq_zero_or_pos
-    · simp [rowMainLength, D.k_pos]
-    · simp [rowMainLength, hi.ne']
+    · simp [rowMainLength, longRowMainLength, shortRowMainLength, D.k_pos]
+    · simp [rowMainLength, shortRowMainLength, hi.ne']
   have h_main : ∑ i ∈ range (D.n j), D.jetSize (D.rowMainLength τ i) =
       D.jetSize (D.columnCount τ 1 + D.weight τ) + (D.k - 1) * D.jetSize (D.weight τ) := by
     simp [h_mainLength, apply_ite D.jetSize, D.jetSize_zero, sum_ite, filter_eq', filter_ne',
@@ -114,6 +122,31 @@ lemma sum_range_jetSize_add_eq {P : Parameters} (D : Data P) (τ : D.Φ) (j : �
 jet size at lengths at most `2 * D.a`. -/
 noncomputable def rowSizeBoxCost {P : Parameters} (D : Data P) : ℝ :=
   log ((2 * D.a : ℕ) + 1) + log (D.M / P.bigOmega D.towerExp)
+
+/-- Putting the long row and one short row side by side in row zero costs at most
+`D.rowSizeBoxCost` times the actual short row length at `τ`, in addition to their separate jet
+sizes. To obtain the uniform cost in `rowSizeSlack`, bound this length by `natB + offWeight`. -/
+lemma jetSize_rowMainLength_zero_le {P : Parameters} (D : Data P) (τ : D.Φ) :
+    D.jetSize (D.rowMainLength τ 0) ≤
+      D.jetSize (D.longRowMainLength τ) + D.jetSize (D.shortRowMainLength τ) +
+        D.rowSizeBoxCost * D.shortRowMainLength τ := by
+  have h_main : D.rowMainLength τ 0 = D.longRowMainLength τ + D.shortRowMainLength τ := by
+    simp [rowMainLength, D.k_pos]
+  have h_size : D.longRowMainLength τ + D.shortRowMainLength τ ≤ 2 * D.a := by
+    have h := D.rowMainLength_add_halfGap_sq_le τ 0
+    omega
+  have h_short : 0 ≤ D.jetSize (D.shortRowMainLength τ) := by
+    change 0 ≤ D.jetSize (D.weight τ)
+    have h_log : 0 < D.logB := HasLogBound.pos D
+    exact (by positivity : 0 ≤ 20 * (D.weight τ : ℝ) * D.logB).trans
+      (D.jetSize_mem_Icc D.nat_le_of_hasLogBound).1
+  rw [h_main]
+  calc
+    _ ≤ D.jetSize (D.longRowMainLength τ) + D.rowSizeBoxCost * D.shortRowMainLength τ := by
+      refine (D.jetSize_le_add (r := D.longRowMainLength τ) (e := D.shortRowMainLength τ) le_rfl).trans ?_
+      unfold rowSizeBoxCost
+      gcongr
+    _ ≤ _ := by linarith
 
 /-- An upper bound for the total cost of slack boxes over the lifts and infinite places. -/
 noncomputable def rowSizeSlack {P : Parameters} (D : Data P) : ℝ :=
@@ -135,26 +168,11 @@ lemma sum_rowSizeSum_le {P : Parameters} (D : Data P) :
   have h_firstRow (τ : D.Φ) : D.jetSize (D.columnCount τ 1 + D.weight τ) ≤
       D.jetSize (D.columnCount τ 1) + D.jetSize (D.weight τ) +
         D.rowSizeBoxCost * (D.natB + D.offWeight) := by
-    have h_size : D.columnCount τ 1 + D.weight τ ≤ 2 * D.a := by
-      have := D.rowMainLength_add_halfGap_sq_le τ 0
-      simp only [rowMainLength, ite_true, D.k_pos] at this
-      omega
-    calc
-      _ ≤ D.jetSize (D.columnCount τ 1) + D.rowSizeBoxCost * D.weight τ := by
-        have h_jet := D.jetSize_le_add
-          (l := D.columnCount τ 1 + D.weight τ) (r := D.columnCount τ 1) (e := D.weight τ) le_rfl
-        refine h_jet.trans ?_
-        unfold rowSizeBoxCost
-        gcongr
-      _ ≤ _ := by
-        have h_weight : (D.weight τ : ℝ) ≤ (D.natB : ℝ) + D.offWeight := by
-          exact_mod_cast D.weight_le_natB_add_offWeight τ
-        have h_cost := mul_le_mul_of_nonneg_left h_weight h_box_nonneg
-        have h_log : 0 < D.logB := HasLogBound.pos D
-        have h_weightSize : 0 ≤ D.jetSize (D.weight τ) := calc
-          _ ≤ 20 * D.weight τ * D.logB := by positivity
-          _ ≤ _ := (D.jetSize_mem_Icc D.nat_le_of_hasLogBound).1
-        linarith
+    have h := D.jetSize_rowMainLength_zero_le τ
+    simp only [rowMainLength, ite_true, D.k_pos, longRowMainLength, shortRowMainLength] at h
+    have h_weight : (D.weight τ : ℝ) ≤ (D.natB : ℝ) + D.offWeight := by
+      exact_mod_cast D.weight_le_natB_add_offWeight τ
+    exact h.trans (add_le_add (le_refl _) (mul_le_mul_of_nonneg_left h_weight h_box_nonneg))
   have h_first : ∑ τ : D.Φ, D.jetSize (D.columnCount τ 1) = #D.aPlaces * D.jetSize D.a := by
     simp [columnCount, apply_ite D.jetSize, D.jetSize_zero]
   let main : ℝ :=

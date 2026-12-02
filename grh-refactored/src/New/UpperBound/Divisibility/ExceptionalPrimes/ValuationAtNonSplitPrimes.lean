@@ -7,7 +7,7 @@ public import New.NumberTheory.Fields.ChosenPlaces.PadicGeneratorNorm
 public import New.ThetaLift.Chain.ChainValuation
 public import New.AutomorphicForm.MarkedHeckeOperators
 public import New.UpperBound.Divisibility.GainComparison
-public import New.ThetaLift.Chain.SchurJetGauge
+public import New.ThetaLift.Kernels.SchurJetGauge
 public import New.ThetaLift.RankTwistSpaceCharacter
 public import New.ThetaLift.Chain.HeckeTransfer
 public import New.UpperBound.Divisibility.NeighborLiftValuation

@@ -1,11 +1,11 @@
 module
 
 public import New.ThetaLift.GoodLifts.ChainGoodLifts
-public import New.AutomorphicForm.GoodFormMultiplicities
+public import New.AutomorphicForm.FormSpaces.GoodFormMultiplicities
 public import New.LowerBound.ComparisonGeometry.GluedForms
 public import New.LowerBound.ComparisonOperators.ProductsSpan
 public import New.LowerBound.FalseLifts.PeriodVanishing
-public import New.AutomorphicForm.ClassCounts.GoodLevelDimension
+public import New.AutomorphicForm.FormSpaces.GoodLevelDimension
 
 /-!
 # Form tuples and the divided splitting

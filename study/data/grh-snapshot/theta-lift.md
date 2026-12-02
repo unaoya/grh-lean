@@ -7,13 +7,14 @@
 - `Kernel.lift`：The theta lift with datum Φ.
 - `thetaKernel`：The theta kernel of the definite pair `stdSpace E n`, `stdSpace E n'`, for characters `a`, `b` of weights `ea`, `eb` and a subgroup `K` of the finite points.
 
-### 1. 中心を直接使う New の宣言：59（主張・型に出る 41、中身だけ 18）
+### 1. 中心を直接使う New の宣言：61（主張・型に出る 42、中身だけ 19）
 
 | フォルダ | 主張・型に出る | 中身だけ |
 |---|---:|---:|
-| `ThetaLift.Chain` | 17 | 4 |
 | `ThetaLift.LiftChains` | 14 | 0 |
-| `UpperBound.Divisibility` | 4 | 6 |
+| `UpperBound.Divisibility` | 5 | 7 |
+| `ThetaLift.Kernels` | 11 | 0 |
+| `ThetaLift.Chain` | 6 | 4 |
 | `UpperBound.Seesaw` | 1 | 3 |
 | `ThetaLift.RamifiedLiftVanishing` | 2 | 1 |
 | `ThetaLift.HeckeValues` | 1 | 1 |
@@ -26,12 +27,12 @@
 | 定義 | 場所 | docstring の最初の文 |
 |---|---:|---:|
 | `lastPathKernel` | LowerBound.AuxiliaryForms.LastPathData:664 | The theta kernel of the edge from `(z, j, m)` to `(z, j + 1, m)`, for the characters `gridChar` at the two ends and the level at `(z, j, m)`. |
-| `Kernel.conjGrowth` | ThetaLift.Chain.KernelConjugateGrowth:23 | Data whose jet maps after all Weil translates multiply the conjugated Gram norm by at most `c`. |
-| `Kernel.raises` | ThetaLift.Chain.KernelGauge:30 | The data `Φ` whose kernel multiplies the `p`-adic gauge by at most `c`: for all `g`, `h` and `ξ`, the gauge at `h * d'` of `jetMap (ω (g, h) Φ) ξ` is at most `max c 0` times the gauge at `g * d` of `ξ`. |
 | `liftAtN` | ThetaLift.Chain.LiftsAtLevelPrime:67 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
 | `chainOfTensor` | ThetaLift.ColumnLiftData:640 | The chain of double lifts of a form on `X_0`, as a linear function of the tensor of data. |
 | `liftKernel` | ThetaLift.ColumnLiftData:495 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
 | `LValueData.liftKernel` | ThetaLift.HeckeValues.CriticalCharacterPairLift:181 | The theta kernel `New.thetaKernel` between the standard spaces of ranks `1` and `card n`, for the weight and the characters of `X`, with derivatives scaled by `1`. |
+| `Kernel.conjGrowth` | ThetaLift.Kernels.KernelConjugateGrowth:23 | Data whose jet maps after all Weil translates multiply the conjugated Gram norm by at most `c`. |
+| `Kernel.raises` | ThetaLift.Kernels.KernelGauge:30 | The data `Φ` whose kernel multiplies the `p`-adic gauge by at most `c`: for all `g`, `h` and `ξ`, the gauge at `h * d'` of `jetMap (ω (g, h) Φ) ξ` is at most `max c 0` times the gauge at `g * d` of `ξ`. |
 | `IsJointlyInvariant` | ThetaLift.LiftChains:162 | Joint invariance: the tensor ∑_{x∈s} L_x ⊗ Φ_{x,m−1} ⊗ ⋯ ⊗ Φ_{x,0} is unchanged by the joint action of every tuple a with a_j ∈ K_j and a_j = 1 for j ≥ m, as tested against all linear maps β from S_{m−1} ⊗ ⋯ ⊗ S_0 to the Weyl module `WeylIn |
 | `chain` | ThetaLift.LiftChains:55 | The chain of j theta lifts with data Φ_0, …, Φ_{j−1}. |
 | `doubleLiftChain` | ThetaLift.LiftChains:136 | The chain of p pairs of theta lifts, the i-th pair with datum Φ_i in S_{2i} ⊗ S_{2i+1}: a linear map from forms of stage 0 to forms of stage 2p. |
@@ -39,23 +40,23 @@
 | `tensorChainEvaluation` | ThetaLift.LiftChains:149 | Fix `φ` and `g`. |
 | `twoKernelAction` | ThetaLift.LiftChains:142 | For a_j in `Gf E (n j)`, the operator ω(a_{2i}, a_{2i+1}) ⊗ ω(a_{2i+1}, a_{2i+2}) on the space S_{2i} ⊗ S_{2i+1}. |
 
-### 2. 中心に依存する New の宣言（推移的）：247（New 全体 11674 の 2%）
+### 2. 中心に依存する New の宣言（推移的）：250（New 全体 11716 の 2%）
 
 | フォルダ（New） | 中心に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
-| `ThetaLift.HeckeValues` | 47 | 136 | 35% |
-| `ThetaLift.Chain` | 30 | 82 | 37% |
-| `UpperBound.Divisibility` | 24 | 75 | 32% |
-| `LowerBound.AuxiliaryForms` | 23 | 359 | 6% |
+| `ThetaLift.HeckeValues` | 49 | 138 | 36% |
+| `UpperBound.Divisibility` | 25 | 79 | 32% |
+| `LowerBound.AuxiliaryForms` | 23 | 358 | 6% |
+| `ThetaLift.Chain` | 19 | 38 | 50% |
+| `LowerBound.RegularFamily` | 18 | 188 | 10% |
 | `ThetaLift.ColumnLiftData` | 16 | 55 | 29% |
 | `LowerBound.HeckeValues` | 14 | 43 | 33% |
 | `ThetaLift.LiftChains` | 14 | 18 | 78% |
-| `LowerBound.RegularFamily` | 12 | 127 | 9% |
+| `ThetaLift.Kernels` | 11 | 37 | 30% |
 | `UpperBound.Seesaw` | 11 | 93 | 12% |
-| `ThetaLift.PairLifts` | 10 | 16 | 62% |
+| `ThetaLift.PairLifts` | 10 | 15 | 67% |
 | `ThetaLift.ChainDatumExpansion` | 7 | 29 | 24% |
 | `UpperBound.Size` | 6 | 19 | 32% |
-| `GoodTwists.Statement` | 6 | 11 | 55% |
 | `Main` | 5 | 5 | 100% |
 | `UpperBound.ProjectedPoincareIndex` | 5 | 7 | 71% |
 | `ThetaLift.RamifiedLiftVanishing` | 4 | 5 | 80% |
@@ -77,9 +78,9 @@
 | 鎖 | `chain` | ThetaLift.LiftChains:55 | 17 | 67 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
 | 核の積 | `kernelProduct` | ThetaLift.LiftChains:181 | 7 | 46 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
 | 合成持ち上げ | `compositeLift` | ThetaLift.ColumnLiftData:645 | 16 | 29 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、主不等式 |
-| 下の鎖 | `lowerChain` | ThetaLift.RowChain:227 | 23 | 59 | A(a)、A(b)、下界 C、主不等式 |
-| ② の階数 1 の核 | `LValueData.liftKernel` | ThetaLift.HeckeValues.CriticalCharacterPairLift:181 | 2 | 98 | ② 大きさ＝L 値、下界 C、主不等式 |
-| ② の持ち上げ | `LValueData.pairLift` | ThetaLift.HeckeValues.CriticalCharacterPairLift:237 | 32 | 86 | ② 大きさ＝L 値、下界 C、主不等式 |
+| 下の鎖 | `lowerChain` | ThetaLift.RowChain:221 | 23 | 59 | A(a)、A(b)、下界 C、主不等式 |
+| ② の階数 1 の核 | `LValueData.liftKernel` | ThetaLift.HeckeValues.CriticalCharacterPairLift:181 | 2 | 100 | ② 大きさ＝L 値、下界 C、主不等式 |
+| ② の持ち上げ | `LValueData.pairLift` | ThetaLift.HeckeValues.CriticalCharacterPairLift:237 | 35 | 87 | ② 大きさ＝L 値、下界 C、主不等式 |
 | 行列式の側の持ち上げ | `DescentPair.thetaLift` | ThetaLift.Norms.AdjointThetaLift:207 | 20 | 123 | ② 大きさ＝L 値、下界 C、主不等式 |
 
 ### 4. 証明の主な部品は中心と一般論に依存するか

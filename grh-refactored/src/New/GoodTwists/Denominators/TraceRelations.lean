@@ -1,6 +1,6 @@
 module
 
-public import New.GoodTwists.FirstOrder.TateTwistCocycles
+public import New.GoodTwists.PrimeTriangles.TateTwistCocycles
 public import New.GoodTwists.LiftRepresentations.RowsAndColumnsFromLabels
 public import New.GoodTwists.LiftRepresentations.CrystallineDefect
 public import New.GoodTwists.LiftRepresentations.LocalLattices

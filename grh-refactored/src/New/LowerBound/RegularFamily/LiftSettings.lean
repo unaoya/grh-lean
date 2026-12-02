@@ -1,5 +1,6 @@
 module
 
+public import New.LowerBound.RegularFamily.SelmerHypothesesData
 public import New.GoodTwists.LiftRepresentations.AttachedRepresentations
 public import New.NumberTheory.Fields.ChosenPlaces
 public import New.ThetaLift.PairLifts.AlgebraicPart

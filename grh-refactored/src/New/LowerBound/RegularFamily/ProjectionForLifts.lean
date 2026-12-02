@@ -4,7 +4,7 @@ public import New.LowerBound.RegularFamily.DenominatorForLifts
 public import New.GoodTwists.LiftRepresentations.RowsFromEigensystems
 public import New.LowerBound.RegularFamily.LiftSettings
 public import New.ThetaLift.GoodLifts.ChainGoodLifts
-public import New.AutomorphicForm.GoodFormMultiplicities
+public import New.AutomorphicForm.FormSpaces.GoodFormMultiplicities
 public import New.ThetaLift.GoodLifts.LiftHeckePolynomials
 
 /-!
@@ -60,7 +60,7 @@ theorem New.Selmer.range_goodLift_le_span_hasLiftHeckePolynomial {P : Parameters
     q, hq, h_lifts⟩
 
 /-- **Denominator for the space of lifts.** Let the modulus of the twist `ϑ` be auxiliary and its
-ramification at most `twistError ℓ D` (`IsAuxTwist`). Suppose that every Hecke eigensystem `q` of
+ramification at most `twistRamificationAllowance ℓ` (`IsAuxTwist`). Suppose that every Hecke eigensystem `q` of
 good forms on `W_m = D.spaceW D.m` has a main summand for the `j`-th descent pair of the trivial
 twist `TameChar.one`. That is, there is a Galois representation `R` giving the traces attached to
 all twisted lifts of `q` (`IsMainSummand`), and the twist of `R` by `ϑ⁻¹` has a short Selmer group
@@ -71,13 +71,13 @@ norm at least `ℓ ^ (-(dim Z · r · clearingBound D ℓ))` clears the denomina
 (`DenominatorLe`). -/
 lemma New.Selmer.denominatorLe_range_goodLift {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
     (ι : PadicIso ℓ) {ϑ : D.Twist} (j : D.LiftIndex)
-    (h_aux : IsAuxTwist (admissibleBadPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D))
+    (h_aux : IsAuxTwist (admissibleBadPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistRamificationAllowance ℓ))
     (h_summand : ∀ q : FinPlace D.E × ℕ → ℂ,
       D.GoodForm (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) q ≠ ⊥ →
       ∃ R : GalRep ℓ D.E D.RowIndex,
         AdmissibleMainSummand (D.descentPair TameChar.one j) (fun (w : FinPlace D.E) (i : ℕ) ↦ q (w, i)) R ∧
         ∃ (γ : AbsGal D) (ζ : intQpBar ℓ),
-          HasDivisibleSelmerLengthLe (placesAboveM D) ϑ.invAvatar R ϑ.Q γ ζ (twistError ℓ D)) :
+          HasDivisibleSelmerLengthLe (placesAboveM D) ϑ.invAvatar R ϑ.Q γ ζ (twistedSelmerLengthBound ℓ D)) :
     DenominatorLe ι.ιℓ (D.descentPair ϑ j) D.e₀ (D.goodLift ϑ j).range
       (clearingBound D ℓ * log ℓ) := by
   have h_char : (D.descentPair ϑ j).u1Char = (D.descentPair TameChar.one j).u1Char *
@@ -94,7 +94,7 @@ lemma New.Selmer.denominatorLe_range_goodLift {P : Parameters} {D : Data P} {ℓ
     h_mem, hc, h_lifts, hR, h_char, h_length⟩
 
 /-- **Denominator for the line of a main pair.** Let the modulus of the twist `ϑ` be auxiliary and
-its ramification at most `twistError ℓ D` (`IsAuxTwist`). Let `p = (ν, z)` be a main pair for `j`
+its ramification at most `twistRamificationAllowance ℓ` (`IsAuxTwist`). Let `p = (ν, z)` be a main pair for `j`
 (`IsMainPair`), with `lValueData` the data of the theta lift of `ν ϑ` from `U(1)` to `U(2 z)` and
 `pairLift` the lifted form. Let `R` be a main summand for the untwisted lift and the trivial
 eigensystem whose twist by `ϑ⁻¹` has a short Selmer group with divisible coefficients. Then an
@@ -103,10 +103,10 @@ projection to the line of `pairLift` on integral forms orthogonal to the false l
 idempotent of the labels `X - 1` at the chosen places (`DenominatorLe`). -/
 lemma New.Selmer.denominatorLe_span_pairLift {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
     (ι : PadicIso ℓ) {ϑ : D.Twist} {p : D.CriticalPair} {j : ℕ} (hp : p.IsMainPair j)
-    (h_aux : IsAuxTwist (admissibleBadPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D)) {R : GalRep ℓ D.E Unit}
+    (h_aux : IsAuxTwist (admissibleBadPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistRamificationAllowance ℓ)) {R : GalRep ℓ D.E Unit}
     (hR : AdmissibleMainSummand (p.lValueData hp.hasLiftRank (1 : D.Twist)).descentPair 1 R)
     (h_selmer : ∃ (γ : AbsGal D) (ζ : intQpBar ℓ),
-      HasDivisibleSelmerLengthLe (placesAboveM D) ϑ.invAvatar R ϑ.Q γ ζ (twistError ℓ D)) :
+      HasDivisibleSelmerLengthLe (placesAboveM D) ϑ.invAvatar R ϑ.Q γ ζ (twistedSelmerLengthBound ℓ D)) :
     open scoped Classical in
     DenominatorLe ι.ιℓ (p.lValueData hp.hasLiftRank ϑ).descentPair
       (tupleIdem Unit fun _ : (p.lValueData hp.hasLiftRank ϑ).descentPair.ChosenIndex ↦

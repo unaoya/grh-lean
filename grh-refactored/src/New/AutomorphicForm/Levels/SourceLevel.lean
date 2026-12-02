@@ -19,7 +19,7 @@ public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.LiftRanks
 public import New.NumberTheory.Fields.SplitLevel.Residues
 public import New.AutomorphicForm.Spaces.LiftTowerGrading
-public import New.Lattice.GluedLevel
+public import New.AutomorphicForm.Levels.GluedLevel
 
 /-!
 # Levels of the source spaces

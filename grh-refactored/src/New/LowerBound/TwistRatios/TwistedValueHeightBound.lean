@@ -1,7 +1,7 @@
 module
 
 public import New.LowerBound.RegularFamily
-public import New.Lattice.Heights.ModulusPowers
+public import New.Heights.ModulusPowers
 
 /-!
 # Height of a twisted value

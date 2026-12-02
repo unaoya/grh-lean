@@ -1,7 +1,7 @@
 module
 
 public import New.LowerBound.ComparisonGeometry.LineCoordinates
-public import New.ThetaLift.PairLifts.StandardKernelTranslation
+public import New.ThetaLift.Kernels.StandardKernelTranslation
 
 /-!
 # The determinant expansion and equivariance of its theta kernel

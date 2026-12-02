@@ -93,10 +93,10 @@ flowchart TD
 | 三段目 | `jet_jetSeries_eq_theta` | Lib | Weil.ThetaExpansions.ThetaJets:91 | 解析 | 0 | 73 | 0 | 947 |
 | 三段目 | `theta_integrated` | Lib | Weil.Construction.RealThetaFunctions:79 | 解析 | 0 | 56 | 0 | 928 |
 | 三段目 | `norm_integral_normalizedVolume_le` | New | JetEstimates.Size.GaloisJetBounds:47 | 解析 | 0 | 4 | 0 | 7 |
-| 四段目 | `exists_isJetConjugation` | New | ThetaFunction.Vacuum.GaloisConjugation:100 | 代数 | 102 | 102 | 0 | 2725 |
-| 四段目 | `exists_isJetConjugate_translates` | New | ThetaFunction.Vacuum.IntegralVacuum:748 | 代数 | 102 | 102 | 0 | 2718 |
+| 四段目 | `exists_isJetConjugation` | New | ThetaFunction.GaloisConjugation:12 | 代数 | 102 | 102 | 0 | 2725 |
+| 四段目 | `exists_isJetConjugate_translates` | New | ThetaFunction.Galois.ConjugateTranslates:197 | 代数 | 102 | 102 | 0 | 2718 |
 | 四段目 | `ScalesTranslations.map_omega` | Lib | Weil.DualPair.GaloisLaw:412 | 代数 | 0 | 92 | 0 | 953 |
-| 四段目 | `IsJetConjugation.norm_map_intVacuum_le` | New | ThetaFunction.Vacuum.GaloisConjugation:408 | 代数 | 102 | 309 | 0 | 3230 |
-| 四段目 | `norm_gal_intVacuum_le` | New | ThetaFunction.Vacuum.IntegralVacuum:472 | 代数 | 102 | 267 | 0 | 2826 |
-| 四段目 | `norm_omega_vac_le` | New | ThetaFunction.Vacuum.GaloisConjugation:347 | 解析 | 0 | 75 | 0 | 1846 |
+| 四段目 | `IsJetConjugation.norm_map_intVacuum_le` | New | ThetaFunction.GaloisConjugation:86 | 代数 | 102 | 309 | 0 | 3230 |
+| 四段目 | `norm_gal_intVacuum_le` | New | ThetaFunction.SpaceTheta.VacuumData:472 | 代数 | 102 | 267 | 0 | 2826 |
+| 四段目 | `norm_omega_vac_le` | New | ThetaFunction.Galois.JetConjugationData:274 | 解析 | 0 | 75 | 0 | 1846 |
 

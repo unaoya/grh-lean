@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import New.AutomorphicForm.RamifiedSourceForms.RamificationProjection
-public import New.Lattice.TwistedLattice
+public import New.Heights.TwistedLattice
 
 /-!
 # Integral ramified source forms

@@ -2,7 +2,7 @@ module
 
 public import Lib.GLn.Dual
 public import New.YoungDiagram.SourceDiagramBoxes
-public import New.Lattice.Colength
+public import New.Heights.Colength
 public import New.NumberTheory.Fields.WeilData
 public import New.AutomorphicForm.Levels.LevelPrimeSourceForms
 

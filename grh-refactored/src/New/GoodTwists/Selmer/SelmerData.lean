@@ -560,16 +560,6 @@ lemma cocycle_commutator_γ {z : Gal(Ω/E) → n → B}
     simpa [hz, ρ_eq_one_of_mem_sahGroup (T.commutator_γ_mem g), hγ, T.ρ_γ] using congrArg z h_mul
   simp [sub_smul, eq_sub_iff_add_eq, h_val]
 
-/-- A cocycle `z` with values in `B ^ n` that vanishes at `γ_* = T.γ` and on the group
-`H = T.sahGroup` is zero, by Sah's identity. -/
-lemma cocycle_eq_zero_of_sahGroup {z : Gal(Ω/E) → n → B}
-    (hz : ∀ g h : Gal(Ω/E), z (g * h) = z g + T.ρ g • z h) (hγ : z T.γ = 0)
-    (hH : ∀ h ∈ T.sahGroup, z h = 0) : z = 0 := by
-  funext g
-  have h_smul : (1 - T.ζ) • z g = 0 := by
-    rw [← cocycle_commutator_γ hz hγ, hH _ (T.commutator_γ_mem g)]
-  rwa [← neg_sub T.ζ 1, T.isUnit_ζ_sub_one.neg.smul_eq_zero] at h_smul
-
 end Cocycles
 
 /-- The commutator with `γ_*` takes a unit coordinate to a unit coordinate at the same index. -/

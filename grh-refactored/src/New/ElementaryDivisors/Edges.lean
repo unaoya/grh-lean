@@ -3,7 +3,7 @@ module
 public import New.Lattice.ParahoricCosets
 public import New.ElementaryDivisors.AdjointWeights
 public import New.ElementaryDivisors.RootLemma
-public import New.Lattice.ValuationMatrices
+public import New.LinearAlgebra.ValuationMatrices
 
 /-!
 # Edges, halfway lattices and duality

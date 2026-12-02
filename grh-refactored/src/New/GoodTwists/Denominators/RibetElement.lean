@@ -1,6 +1,6 @@
 module
 
-public import New.GoodTwists.FirstOrder.RibetLemma
+public import New.GoodTwists.Ribet.RibetLemma
 public import New.GoodTwists.Denominators.TraceRelations
 
 /-!

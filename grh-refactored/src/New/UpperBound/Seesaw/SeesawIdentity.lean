@@ -1,5 +1,6 @@
 module
 
+public import New.ThetaLift.RowChain
 public import Lib.DiscreteSeries.ArchimedeanCells.ComplexPlace
 public import New.ThetaLift.TranslationSupport
 public import New.UpperBound.Seesaw.WeightedLevelClasses

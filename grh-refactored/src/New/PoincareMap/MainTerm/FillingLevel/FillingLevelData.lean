@@ -504,7 +504,8 @@ lemma fillingPlaceBasis_spec [P : IntegralPlace (LocProd T)] :
 
 variable (S T) in
 open Valued Finset in
-/-- The filling datum at a specified product place. -/
+/-- Equip `S.fillingPlaceBasis T` with the two measures of the integral lattice datum
+and the congruence level `S.ideleM.map (evalPlaces T)`. -/
 noncomputable def fillingPlaceData [P : IntegralPlace (LocProd T)] :
     PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
       (finitePlaceHyperbolicPairs 𝔰) :=
@@ -514,6 +515,8 @@ noncomputable def fillingPlaceData [P : IntegralPlace (LocProd T)] :
 
 variable (S T) in
 open Valued Finset in
+/-- The lattice datum at `T` has the required additive character and congruence level.
+The global ideal zeta bound supplies its large-lattice hypothesis. -/
 lemma fillingPlaceData_spec [P : IntegralPlace (LocProd T)] (hψ : P.ψ = S.charOnPlaces T) :
     S.IsFillingData T (S.fillingPlaceData T) := by
   let F := S.fillingPlaceData T

@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaFunction.FormalGroup.JetRing
+public import New.ThetaFunction.ThetaProducts.JetRing
 
 /-! # Integrality of derivatives of theta products -/
 

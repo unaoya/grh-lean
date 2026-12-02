@@ -1,10 +1,10 @@
 module
 
-public import New.GoodTwists.Statement
+public import New.LowerBound.RegularFamily.Statement
 public import New.ThetaLift.PairLifts.AlgebraicPart
 public import New.ThetaLift.HeckeValues.AlgebraicPartIntegrality
 public import New.ThetaLift.HeckeValues.AlgebraicPartJetBounds
-public import New.Lattice.Heights
+public import New.Heights.Basic
 
 /-!
 # Height of the normalized pair lift

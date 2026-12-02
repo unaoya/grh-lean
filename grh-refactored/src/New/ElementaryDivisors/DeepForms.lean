@@ -3,7 +3,7 @@ module
 public import Lib.General.Algebra.MultivariatePolynomials
 public import New.ElementaryDivisors.TwistingData
 public import New.NumberTheory.Polynomials.MonomialDeterminants
-public import New.Lattice.CoordinateRestriction
+public import New.LinearAlgebra.CoordinateRestriction
 
 /-!
 # Few forms have only deep translates

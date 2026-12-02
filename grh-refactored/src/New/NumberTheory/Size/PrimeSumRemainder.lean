@@ -207,10 +207,7 @@ lemma lambdaKResidueClass_mul_posPart_le_ite {y : ℝ} (hy : 0 ≤ y) (hya : y �
             (by positivity)
       _ = 2 * y * (ArithmeticFunction.vonMangoldt n / n) := by ring
   · have hxn : D.x₁ ≤ n := (Nat.lt_of_floor_lt (by simpa [hn] using h_mem)).le
-    have h_le : y / n ≤ D.weight σ :=
-      calc y / n ≤ D.a / D.x₁ := by gcongr
-        _ ≤ D.weight σ := (D.weight_mem_Icc σ).1
-    rw [posPart_eq_zero.2 (sub_nonpos.2 h_le), mul_zero]
+    rw [D.posPart_div_sub_weight_eq_zero hya hxn σ, mul_zero]
 
 /-- For `0 ≤ y ≤ a = D.a` and every place `τ` (an element of `D.Φ`) the prime sum `s_fin(y,
 τ) = ∑_{1 ≤ n ≤ a} Λ_K(n) (y / n - κ(-n τ))₊` is at most `4 y log x₁`, as only `n ≤ x₁` count. -/
@@ -301,7 +298,9 @@ open Parameters Stirling
 
 /-- The main term `m (#Φ_a s_∞(a) + k ∑ τ, s_∞(κ(τ)))` of the size of the chain of `m` lifts, where
 `s_∞ = D.jetSize`, `κ = D.weight`, `k` is the rank of the source and `Φ_a = D.aPlaces` is the set of
-`a`-places, the places at which the diagrams have `a` columns of height `1`. -/
+`a`-places, the places at which the diagrams have `a` columns of height `1`. The term
+`m * #Φ_a * s_∞(a)` counts the long row over the lifts and the `a`-places. The other term counts
+the `k` short rows at every place of each lift. -/
 noncomputable def chainSize {P : Parameters} (D : Data P) : ℝ :=
   D.m * (#D.aPlaces * D.jetSize D.a + D.k * ∑ τ : D.Φ, D.jetSize (D.weight τ))
 

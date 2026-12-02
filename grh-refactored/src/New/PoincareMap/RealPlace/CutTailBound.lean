@@ -429,6 +429,22 @@ noncomputable def normalizedBesselAverage (x : 𝔰.G₁) {v : EuclideanSpace �
         (isIdempotentKernel_dsCoeffInFrame h_gap).integrable
     exact hW.const_smul (besselAverageNormalization l rep x v)⟩
 
+/-- The discrete-series kernel reproduces the normalized Bessel average under right convolution. -/
+lemma convolve_normalizedBesselAverage {x : 𝔰.G₁} {v : EuclideanSpace ℂ I}
+    (h_cont : Continuous rep) (hv : ‖v‖ = 1) (h_gap : l.HasLargeGap A) :
+    convolve (normalizedBesselAverage x h_cont hv h_gap)
+      (fun g : 𝔰.G₁ ↦ l.formalDegree * l.dsCoeffInFrame g) =
+        normalizedBesselAverage x h_cont hv h_gap := by
+  let e : 𝔰.G₁ → ℂ := fun g ↦ l.formalDegree * l.dsCoeffInFrame g
+  let c := besselAverageNormalization l rep x v
+  let W := besselAverage l rep x v
+  have h_normalized (z : 𝔰.G₁) : normalizedBesselAverage x h_cont hv h_gap z = c • W z := rfl
+  have h_fixed : convolve W e = W := convolve_besselAverage x h_cont hv h_gap
+  funext y
+  calc convolve (normalizedBesselAverage x h_cont hv h_gap) e y =
+      c • convolve W e y := by simp [convolve, h_normalized, smul_comm _ c, integral_smul]
+    _ = normalizedBesselAverage x h_cont hv h_gap y := by rw [h_fixed, h_normalized]
+
 /-- The Bessel function and its cut. Fix a unitary matrix that takes the form of G₁ to the diagonal
 form with signs `ε` (the instance `UnitarySignFrame 𝔰 ε`). Let `l = 2λ` be a parameter for `ε` of
 gap `500 r ^ 3 + A` with entries bounded by `L`. Let `c_λ = l.dsCoeffInFrame` be its discrete series
@@ -475,15 +491,9 @@ lemma normalizedBesselAverage_spec {m : ℕ} {b : ℝ} {x : 𝔰.G₁} {v : Eucl
   have hF_norm : ∫⁻ y, ‖F y‖ₑ ^ 2 ∂besselQuotMeasure = card I := by
     change ∫⁻ y, ‖c • W y‖ₑ ^ 2 ∂besselQuotMeasure = card I
     simp [enorm_smul, mul_pow, lintegral_const_mul', ← hc]
-  have hF_repr : convolve F e = F := by
-    funext y
-    calc convolve F e y = c • convolve W e y := by
-          change convolve (fun z ↦ c • W z) e y = c • convolve W e y
-          simp [convolve, smul_comm _ c, integral_smul]
-      _ = c • W y := by rw [h_repr]
   have hw := besselAverageMajorant_spec h_gap hL hv h_volume hx hb_large hm hL_le hf
     (F := F) (c := c) (fun _ ↦ rfl) hc
-  exact ⟨hF_repr,
+  exact ⟨convolve_normalizedBesselAverage h_cont hv h_gap,
     { isBesselFunction
         | .full => hF
         | .cut => hF.besselCut

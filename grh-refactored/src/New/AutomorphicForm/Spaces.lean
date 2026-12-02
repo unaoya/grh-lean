@@ -1,0 +1,19 @@
+module
+
+public import New.AutomorphicForm.Spaces.Forms
+
+/-!
+# Spaces of the theta lifts
+
+| Space | Form and index data |
+|---|---|
+| `X_j` | `Data.spaceX`, the standard definite space on `Data.X j`. |
+| `Y_j` | `Data.spaceY`, with signs `Data.signsY j` and doubled parameter `Data.paramY j`. |
+| `W_j` | `Data.spaceW`, on `Data.RowIndex` with signs `Data.signsW j` and doubled parameter `Data.paramW`. |
+| `V_j` | `Data.spaceV`, the definite space on `Data.RowIndex ⊕ Fin D.t`, common to all `j`. |
+
+The index types and signs are defined in `New.YoungDiagram.LiftIndicesAndLabels`
+and `New.YoungDiagram.Parameters`. The graded models for `Y_j` are in
+`New.AutomorphicForm.Spaces.GradedLiftSpaces` and
+`New.AutomorphicForm.Spaces.LiftTowerGrading`.
+-/

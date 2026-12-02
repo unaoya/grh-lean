@@ -6,7 +6,7 @@ public import New.YoungDiagram.LabelsAndIndexTypes
 public import New.YoungDiagram.TargetParameter
 public import New.AutomorphicForm.Levels.TwistLevels
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
-public import New.AutomorphicForm.Forms
+public import New.AutomorphicForm.FormSpaces.PrincipalForms
 public import New.ThetaLift.RowLiftData
 public import New.ThetaLift.AuxiliaryPair
 public import New.YoungDiagram.LiftIndicesAndLabels
@@ -24,7 +24,7 @@ public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import New.YoungDiagram.Parameters
 public import New.ThetaLift.SecondMoment.ParamWOrdering
 public import New.YoungDiagram.RegularParameters.WeightsOfRegularParameters
-public import New.AutomorphicForm.HeckeEigensystems
+public import New.AutomorphicForm.FormSpaces.HeckeEigensystems
 
 /-!
 # Main summand conditions on Hodge–Tate jumps and existence of main summands for Hecke eigensystems

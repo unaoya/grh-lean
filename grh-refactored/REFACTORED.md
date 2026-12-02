@@ -5,7 +5,7 @@ The refactoring keeps the five main theorems and their axioms unchanged; it rewr
 existence statements into explicit definitions with specification lemmas, removes
 declarations the main theorems do not use, and moves declarations to where they belong.
 
-- Snapshot: `snap-20261202-10` (commit `b1d4fb1a` of the working repository, which is not published)
+- Snapshot: `snap-20261202-11` (commit `5e19c1fe` of the working repository, which is not published)
 - Checked at this snapshot: full `lake build`; the statements of the five main theorems;
   their axioms (`propext`, `Classical.choice`, `Quot.sound`)
 - The notes under `../study/` describe this snapshot.

@@ -1,7 +1,7 @@
 module
 
 public import New.GoodTwists.Denominators.TaylorWilesPlaces
-public import New.GoodTwists.FirstOrder.AuxiliaryPrimeTie
+public import New.GoodTwists.AuxiliaryHecke.AuxiliaryPrimeTie
 
 /-!
 # Ribet operators on the spaces of lifts

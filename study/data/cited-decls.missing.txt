@@ -3,8 +3,16 @@ Ab	data-roles.json、names.json、twist-position.json
 ArithmeticFunction.vonMangoldt	endgame-grh.tex
 Chebyshev.psi	endgame-grh.tex
 Classical.choice	endgame-grh.tex
+CriticalPair.detPeriodComparisonConstant	mainproof.tex
+CriticalPair.detPeriodComparisonConstant_spec	mainproof.tex
+CriticalPair.sqrt_weylNormSq_pointKernel_le	mainproof.tex
 D.N	mainproof.tex
 D.piN	mainproof.tex
+Data.exists_integral_isThetaFunction_twelveTaylor_eq	mainproof.tex
+Data.exists_le_norm_coeff_indicatorDatum	mainproof.tex
+Data.indicatorDatumNormMax	mainproof.tex
+Data.leastValLE_twelve	mainproof.tex
+Data.norm_le_norm_indicatorDatumMax	mainproof.tex
 Data.norm_map_mul_intVacuum_le	mainproof.tex
 Exchange.ExchangeRange	mainproof.tex
 Exchange.exchange_theorem	mainproof.tex
@@ -55,6 +63,7 @@ RiemannHypothesis	endgame-grh.tex
 RiemannZetaZerosOnLine	endgame-grh.tex
 Rows.exists_mul_stdClassSum_modKernelStdSpace_eq_one	mainproof.tex
 Selmer.sum_clearingBound_add_padicValNat_le	mainproof.tex
+Selmer.twistError	mainproof.tex
 TwistedLattice.IndexLe	mainproof.tex
 TwistedLattice.indexLe_card_mul	mainproof.tex
 _spec	mainproof.tex
@@ -69,6 +78,7 @@ congruenceDirectionMatrices	mainproof.tex
 core_notes	twist-position.json
 covolume_add_index_nonneg	mainproof.tex
 deductionTerm	mainproof.tex
+detPeriodComparisonConstant	mainproof.tex
 diagramWeight_le_rowMainLength_add_rowSlack	mainproof.tex
 divisibilityError	mainproof.tex
 divisibilityError_nonneg	mainproof.tex
@@ -85,7 +95,6 @@ exists_hasSmallRatios_heightLe_liftDeterminant_div	mainproof.tex
 exists_inner_modLift_eq_inner_modTransposedLift	mainproof.tex
 exists_intVacuum_eq_sum_of_fourierRepresentatives	mainproof.tex
 exists_isResolutionProduct_of_fourierRepresentatives	mainproof.tex
-exists_isThetaProduct_cmCurve_and_vacuumExpansion	mainproof.tex
 exists_le_finrank_iSup_map_goodPoincare	mainproof.tex
 exists_lowerChainUpTo_poincareAt_eq	mainproof.tex
 exists_operator_det_clearingBound	mainproof.tex
@@ -114,6 +123,9 @@ jetSizeBound_eq	mainproof.tex
 lRatioProd	mainproof.tex
 le_exp_log	mainproof.tex
 le_one_add_nine_mul_of_le_add	mainproof.tex
+leastValLE_twelve_localPrimeSumTotal_of_le	mainproof.tex
+leastValLE_twelve_of_lt	mainproof.tex
+leastValLE_twelve_of_split	mainproof.tex
 leftInverse	mainproof.tex
 left_ne_zero_of_mul	endgame-grh.tex
 localPrimeSum_add_le_mul_tsum_partnerTerm_add	mainproof.tex
@@ -135,6 +147,7 @@ norm_jet_minorProd_le_of_hasNormalForm	mainproof.tex、names.json
 norm_jet_minorProd_le_of_isChargeExponent	mainproof.tex
 norm_pow_mul_det_gram_le	mainproof.tex
 norm_twistFactor_sq_eq	mainproof.tex
+normalisedJumps_eq_map_hcParameter	mainproof.tex
 normalizedPoincare	mainproof.tex
 normalizedPoincare_mem_integralVectors	mainproof.tex
 omega_mem_raises_of_jet_minorProd_le	mainproof.tex
@@ -167,5 +180,8 @@ sqrt_weylNormSq_jetMap_le	mainproof.tex
 stdClassSum_gramForm_eq_zero_of_rank_one	mainproof.tex
 sub_le_predictedDivisibility	mainproof.tex
 sum_divisibilityError_mul_log_le	mainproof.tex
+sum_localDefectBound_mul_log_le	mainproof.tex
+sum_padicValNat_factorial_le_add	mainproof.tex
+twistError	mainproof.tex
 twistFactor_mul_firstFactorPairing	mainproof.tex
 unfoldStage_eq_zero_of_liftInPairs_eq_zero	mainproof.tex

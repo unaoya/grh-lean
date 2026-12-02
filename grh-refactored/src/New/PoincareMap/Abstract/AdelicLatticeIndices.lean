@@ -1,0 +1,39 @@
+module
+
+public import Lib.Adelic.Reduction.LatticeCovolumes
+public import Lib.Adelic.SemilocalAnalysis.LocalFactors
+
+/-!
+# Indices of scalar multiples of an adelic lattice
+
+For a unit `c` of the finite adeles lying in `Ô`, the index of `c Ô^ι` in `Ô^ι` is
+`[Ô : c Ô] ^ card ι`. Here `genIndex c` is the index `[Ô : c Ô]`.
+-/
+
+@[expose] public section
+
+namespace New.BesselSeriesData
+
+open Fintype Matrix NumberField Pointwise
+
+variable {ι E : Type*} [Fintype ι]
+variable [Field E] [NumberField E] [IsCMField E] [HasPrimitiveRoot5040 E] {c : (𝔸f E)ˣ}
+
+/-- The index of `c Ô^ι` in the lattice `intVectors (Ô E) ι = Ô^ι` of integral vectors of finite
+adeles is `[Ô : c Ô] ^ card ι` (`genIndex c = [Ô : c Ô]`), for a unit `c` of the finite adeles that
+lies in `Ô`. -/
+lemma submoduleIndex_smul_intVectors (hc : ↑c ∈ Ô E) :
+    submoduleIndex (c • intVectors (Ô E) ι) (intVectors (Ô E) ι) = genIndex c.val ^ card ι := by
+  classical
+  -- `c Ô^ι` is the lattice spanned by the columns of the scalar matrix `c • 1`, whose determinant
+  -- is `c ^ card ι`.
+  simpa [colLattice, c.smul_def] using!
+    submoduleIndex_colLattice_intVectors (n := ι) (M := c • 1) (.smul hc .one)
+
+/-- For a unit `c` of the finite adeles that lies in `Ô`, the index of `c Ô^ι` in `Ô^ι` is not
+zero. -/
+lemma submoduleIndex_smul_ne_zero (hc : (c : 𝔸f E) ∈ Ô E) :
+    submoduleIndex (c • intVectors (Ô E) ι) (intVectors (Ô E) ι) ≠ 0 :=
+  mod_cast (submoduleIndex_smul_intVectors hc).trans_ne (pow_pos (genIndex_pos c) _).ne'
+
+end New.BesselSeriesData

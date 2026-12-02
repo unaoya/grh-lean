@@ -1,6 +1,6 @@
 module
 
-public import New.Lattice.Colength
+public import New.Heights.Colength
 public import New.ElementaryDivisors.AveragingMap
 public import New.ElementaryDivisors.DefectCount
 public import New.ElementaryDivisors.LargeDegreeBounds

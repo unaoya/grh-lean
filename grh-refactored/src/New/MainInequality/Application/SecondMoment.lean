@@ -1,8 +1,8 @@
 module
 
 public import New.YoungDiagram.RegularParameters.WeightsOfRegularParameters
-public import New.AutomorphicForm.GoodFormMultiplicities
-public import New.AutomorphicForm.ClassCounts.PrincipalLevelDimension
+public import New.AutomorphicForm.FormSpaces.GoodFormMultiplicities
+public import New.AutomorphicForm.FormSpaces.PrincipalLevelDimension
 public import Lib.Adelic.TraceFormula.CuspidalComparison
 public import Lib.Adelic.TraceFormula.CuspidalType
 public import New.ThetaLift.GoodLifts.LiftHeckePolynomials

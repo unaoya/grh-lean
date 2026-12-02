@@ -26,7 +26,7 @@ public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights
 public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
-public import New.Lattice.GradedLattices
+public import New.AutomorphicForm.Spaces.GradedLattices
 public import New.ThetaLift.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
@@ -36,8 +36,8 @@ public import Lib.Weil.DualPair.WeilAction
 public import New.NumberTheory.Fields.SplitLevel.Residues
 public import New.AutomorphicForm.SourceForms
 public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
-public import New.ThetaFunction.Vacuum.TightFrames
-public import New.ThetaFunction.Vacuum.IntegralVacuum
+public import New.ThetaFunction.SpaceTheta.ResolutionProducts
+public import New.ThetaFunction.SpaceTheta.VacuumData
 
 /-!
 # Column data and restrictions for chains of theta lifts

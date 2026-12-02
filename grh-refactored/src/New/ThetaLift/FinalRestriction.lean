@@ -1,6 +1,7 @@
 module
 
-public import New.ThetaLift.RowChain
+public import New.AutomorphicForm.Spaces.Forms
+public import New.ThetaLift.ColumnLiftData
 public import New.AutomorphicForm.Spaces.LiftTowerGrading
 public import Lib.Adelic.AutomorphicForms.BlockPeriods
 public import Lib.Weil.Periods.Grading

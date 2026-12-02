@@ -1,15 +1,16 @@
 module
 
+public import New.AutomorphicForm.Spaces.Forms
 public import New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces
 public import New.NumberTheory.Fields.ChosenIdeles
 public import New.YoungDiagram.TargetParameter
 public import New.AutomorphicForm.Levels.TwistLevels
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
-public import New.AutomorphicForm.Forms
+public import New.AutomorphicForm.FormSpaces.PrincipalForms
 public import New.ThetaLift.RowLiftData
 public import Lib.Weil.Seesaw
 public import New.ThetaLift.AuxiliaryPair
-public import New.ThetaFunction.Vacuum.IntegralVacuum
+public import New.ThetaFunction.SpaceTheta.VacuumData
 public import New.YoungDiagram.LiftIndicesAndLabels
 public import New.ThetaLift.LiftLawsModuloN
 public import New.NumberTheory.Fields.SplitLevel.Residues
@@ -40,7 +41,7 @@ public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights
 public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
-public import New.Lattice.GradedLattices
+public import New.AutomorphicForm.Spaces.GradedLattices
 public import New.ThetaLift.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
@@ -106,13 +107,6 @@ lemma New.blockNumber_eq_zero_iff {R T : Type} (j : ℕ) :
 namespace New.Data
 
 variable {P : Parameters} {D : Data P}
-
-instance (j : ℕ) : Nonempty (D.Y j) := .map (BlockIndex.firstBlock j) inferInstance
-
-/-- The forms on U(Y_j) of the type given by the parameter `New.Data.paramY` and the signs of Y_j,
-with the Petersson product. -/
-abbrev FormY (j : ℕ) : Type :=
-  (D.spaceY j).Form (FormKernel.ofHC (D.paramY j) (D.signsY j))
 
 variable (D) in
 /-- The joint harmonic of lift j + 1: the product over the infinite places of the chosen joint
@@ -532,10 +526,6 @@ namespace New.Data
 open MeasureTheory Function Finset MulAction Seesaw Space TensorChain
 
 variable {P : Parameters} {D : Data P}
-
-/-- Forms on `Y_j` of the conjugate type; they are paired with the forms of the lower chain. -/
-abbrev ConjFormY (D : Data P) (j : ℕ) : Type :=
-  (D.spaceY j).Form (star (typeKernel (D.paramY j) (D.signsY j)))
 
 /-- The transposed lift, or descent, from `Y_{j+1}` to `Y_j`, times the index `[J° : J_ξ(Y_j)]`
 that normalises the lift `liftY ϑ j`. -/

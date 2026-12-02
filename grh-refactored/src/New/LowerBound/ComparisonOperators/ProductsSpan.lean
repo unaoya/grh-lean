@@ -7,7 +7,7 @@ public import Lib.SiegelWeil.RallisInner.Reproduction
 public import New.ThetaLift.HeckeValues.CharacterLiftNorm -- shake: keep
 public import New.ThetaLift.AuxiliaryPair
 public import New.LowerBound.ComparisonGeometry.LineCoordinates
-public import New.AutomorphicForm.ClassCounts.ClassCount
+public import New.AutomorphicForm.General.ClassCount
 
 /-!
 # Products span

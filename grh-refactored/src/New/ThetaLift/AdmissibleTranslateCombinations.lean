@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
-public import New.ThetaFunction.Vacuum.StandardDataStability
+public import New.ThetaFunction.SpaceTheta.StandardDataStability
 public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import Lib.General.LinearAlgebra.TensorChains
 public import Lib.Weil.DualPair.WeilAction

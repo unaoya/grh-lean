@@ -1,7 +1,7 @@
 module
 
 public import New.PoincareMap.Terms.Cells.BorderedDeterminant
-public import New.Lattice.Sublattices.Discriminants
+public import New.PoincareMap.RemainingTerms.Data.Discriminants
 public import New.PoincareMap.RemainingTerms.Data.OrbitSize
 
 /-!

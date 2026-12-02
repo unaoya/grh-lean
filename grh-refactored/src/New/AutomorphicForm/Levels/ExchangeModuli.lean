@@ -6,7 +6,6 @@ public import New.NumberTheory.Fields.ChosenIdeles
 public import New.YoungDiagram.TargetParameter
 public import New.AutomorphicForm.Levels.TwistLevels
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
-public import New.AutomorphicForm.Forms
 public import Lib.Weil.Seesaw
 public import New.YoungDiagram.LiftIndicesAndLabels
 public import New.NumberTheory.Fields.SplitLevel.Residues
@@ -35,7 +34,7 @@ public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights
 public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
-public import New.Lattice.GradedLattices
+public import New.AutomorphicForm.Spaces.GradedLattices
 public import Lib.Weil.Periods.Grading
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.Adelic.Unitary.NegativeSignCounts

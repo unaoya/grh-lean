@@ -2,7 +2,7 @@ module
 
 public import New.ThetaLift.Chain.RowChainLift
 public import New.AutomorphicForm.BesselPeriod
-public import New.AutomorphicForm.GoodProjection
+public import New.AutomorphicForm.FormSpaces.GoodProjection
 public import New.UpperBound.Seesaw.SeesawIdentity
 
 /-!

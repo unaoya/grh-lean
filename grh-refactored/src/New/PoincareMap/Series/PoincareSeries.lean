@@ -815,20 +815,30 @@ lemma adelicToInf_inclX
     simp +contextual [adelicToInf_apply, coe_adelicEquiv_inclX, basisScale, toBesselH, h_fst,
       Matrix.one_apply, Nat.Prime.ne_zero, apply_ite Prod.fst, ite_apply]
 
+/-- A Weyl index as the tuple of its indices at the infinite places. -/
+def weylIndexEquivPi (weight : NumberField.InfinitePlace E → ℕ → ℕ) :
+    WeylIndex 𝔰.κ weight ≃ ∀ v, WeylIndex 𝔰.κ (fun _ : Unit ↦ weight v) :=
+  (funUnique Unit (WeylIndex 𝔰.κ weight)).symm.trans (piComm _)
+
+/-- The tensor product of the local coordinate matrices, with rows indexed by global Weyl indices. -/
+def weylBesselMatrix
+    (A : (v : NumberField.InfinitePlace E) →
+      Matrix (WeylIndex 𝔰.κ (fun _ : Unit ↦ kw v)) (S.besselSystem v).Index ℂ) :
+    Matrix (WeylIndex 𝔰.κ kw) S.BesselCoord ℂ :=
+  (kroneckerPi A).submatrix (weylIndexEquivPi kw) id
+
 /-- The tensor product of the local changes of coordinates on the values of the Bessel functions. -/
 noncomputable def weylBesselEquivOfLocalMatrices
     (A : (v : NumberField.InfinitePlace E) →
       Matrix (WeylIndex 𝔰.κ fun _ : Unit ↦ kw v) (S.besselSystem v).Index ℂ)
     (A' : (v : NumberField.InfinitePlace E) →
       Matrix (S.besselSystem v).Index (WeylIndex 𝔰.κ fun _ : Unit ↦ kw v) ℂ)
-    (hAA' : ∀ v, A v * A' v = 1) (hA'A : ∀ v, A' v * A v = 1) : (WeylIndex 𝔰.κ kw → ℂ) ≃ₗ[ℂ] (S.BesselCoord → ℂ) :=
-  let I (v : NumberField.InfinitePlace E) : Type := WeylIndex 𝔰.κ fun _ : Unit ↦ kw v
-  -- `e` reads a global index as a tuple of local indices.
-  let e : WeylIndex 𝔰.κ kw ≃ ∀ v, I v := (funUnique Unit (WeylIndex 𝔰.κ kw)).symm.trans (piComm _)
-  let M : Matrix (WeylIndex 𝔰.κ kw) S.BesselCoord ℂ := (kroneckerPi A).submatrix e id
-  toLinearEquivRight'OfInv (M := (kroneckerPi A').submatrix id e) (M' := M)
-    (by simp [M, ← coe_refl, ← kroneckerPi_mul, hA'A])
-    (by simp [M, ← coe_refl, ← kroneckerPi_mul, hAA'])
+    (hAA' : ∀ v, A v * A' v = 1) (hA'A : ∀ v, A' v * A v = 1) :
+    (WeylIndex 𝔰.κ kw → ℂ) ≃ₗ[ℂ] (S.BesselCoord → ℂ) :=
+  toLinearEquivRight'OfInv
+    (M := (kroneckerPi A').submatrix id (weylIndexEquivPi kw)) (M' := weylBesselMatrix A)
+    (by simp [weylBesselMatrix, ← coe_refl, ← kroneckerPi_mul, hA'A])
+    (by simp [weylBesselMatrix, ← coe_refl, ← kroneckerPi_mul, hAA'])
 
 /-- Equivariance of the tensor product under the local unitary actions. -/
 lemma weylBesselEquivOfLocalMatrices_spec
@@ -841,13 +851,12 @@ lemma weylBesselEquivOfLocalMatrices_spec
       A v * ((S.besselSystem v).rep g).val =
         (schur (fun _ ↦ kw v) fun _ : Unit ↦ (g : Matrix 𝔰.κ 𝔰.κ ℂ)ᵀ)ᵀ * A v)
     (g : NumberField.InfinitePlace E → U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) (x : WeylIndex 𝔰.κ kw → ℂ) :
-    let B := weylBesselEquivOfLocalMatrices A A' hAA' hA'A
-    B x ᵥ* kroneckerPi (fun v ↦ ((S.besselSystem v).rep (g v)).val) =
-      B (schur kw (fun v ↦ (g v : Matrix 𝔰.κ 𝔰.κ ℂ)ᵀ) *ᵥ x) := by
-  let I (v : NumberField.InfinitePlace E) : Type := WeylIndex 𝔰.κ fun _ : Unit ↦ kw v
-  -- `e` reads a global index as a tuple of local indices.
-  let e : WeylIndex 𝔰.κ kw ≃ ∀ v, I v := (funUnique Unit (WeylIndex 𝔰.κ kw)).symm.trans (piComm _)
-  let M : Matrix (WeylIndex 𝔰.κ kw) S.BesselCoord ℂ := (kroneckerPi A).submatrix e id
+    weylBesselEquivOfLocalMatrices A A' hAA' hA'A x ᵥ*
+        kroneckerPi (fun v ↦ ((S.besselSystem v).rep (g v)).val) =
+      weylBesselEquivOfLocalMatrices A A' hAA' hA'A
+        (schur kw (fun v ↦ (g v : Matrix 𝔰.κ 𝔰.κ ℂ)ᵀ) *ᵥ x) := by
+  let e := weylIndexEquivPi (𝔰 := 𝔰) kw
+  let M := weylBesselMatrix A
   have h_schur (g : NumberField.InfinitePlace E → U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) :
       (schur kw fun v ↦ (g v : Matrix 𝔰.κ 𝔰.κ ℂ)ᵀ)ᵀ =
         (kroneckerPi fun v ↦
@@ -858,6 +867,7 @@ lemma weylBesselEquivOfLocalMatrices_spec
   have h_law :
       M * kroneckerPi (fun v ↦ ((S.besselSystem v).rep (g v)).val) =
         (schur kw fun v ↦ (g v : Matrix 𝔰.κ 𝔰.κ ℂ)ᵀ)ᵀ * M := by
+    dsimp only [M, weylBesselMatrix]
     rw [h_schur, submatrix_mul_equiv, ← kroneckerPi_mul]
     simp only [← hA, kroneckerPi_mul]
     rfl

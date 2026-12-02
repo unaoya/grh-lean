@@ -3,7 +3,7 @@ module
 public import New.YoungDiagram.Parameters
 public import New.YoungDiagram.LiftRanks
 public import New.NumberTheory.Fields.ChosenIdeles
-public import New.Lattice.GradedLattices
+public import New.AutomorphicForm.Spaces.GradedLattices
 
 /-!
 # Hermitian spaces for the lift and its target

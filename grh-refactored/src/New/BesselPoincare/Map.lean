@@ -3,7 +3,7 @@ module
 public import New.PoincareMap.Map
 public import New.BesselPoincare.LevelAndVolume
 public import New.AutomorphicForm.BesselPeriod
-public import New.AutomorphicForm.GoodProjection
+public import New.AutomorphicForm.FormSpaces.GoodProjection
 
 /-!
 # The Poincaré map at the chosen Bessel average

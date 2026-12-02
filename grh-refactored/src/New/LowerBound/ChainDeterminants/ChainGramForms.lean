@@ -3,7 +3,7 @@ module
 public import New.LowerBound.Chain.Moduli
 public import New.LowerBound.ChainDeterminants.TriangleLifts
 public import New.LowerBound.ChainDeterminants.BlockParabolicOrders
-public import New.ThetaLift.Chain.WeightedTriangleChains
+public import New.LinearAlgebra.WeightedTriangleChains
 public import New.Exchange.Squares
 
 /-!

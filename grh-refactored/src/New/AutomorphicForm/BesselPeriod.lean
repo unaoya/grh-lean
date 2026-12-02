@@ -1,10 +1,10 @@
 module
 
-public import New.AutomorphicForm.LevelTrace
+public import New.AutomorphicForm.General.LevelTrace
 public import New.AutomorphicForm.Spaces.LiftTowerGrading
 public import New.YoungDiagram.TargetParameter -- shake: keep
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
-public import New.AutomorphicForm.Forms
+public import New.AutomorphicForm.FormSpaces.PrincipalForms
 public import New.YoungDiagram.LiftIndicesAndLabels
 public import New.AutomorphicForm.SourceForms
 public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace

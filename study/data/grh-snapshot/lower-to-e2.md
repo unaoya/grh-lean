@@ -2,7 +2,7 @@
 
 根（上界の不等式）：`integral_forms_long_of_signedIndexAtLe`。目標（箱）：`CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（ThetaLift.HeckeValues.PairLiftConjugateNorm:277）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 6129。そのうち**橋**（根から目標への道の上）5（行数 328）。目標に届く根：`integral_forms_long_of_signedIndexAtLe`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 6151。そのうち**橋**（根から目標への道の上）5（行数 328）。目標に届く根：`integral_forms_long_of_signedIndexAtLe`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -33,25 +33,22 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `LowerBound.RegularFamily` | 2 | 3512 | integral_forms_long_of_signedIndexAtLe |
-| `LowerBound.AuxiliaryFormSpanning` | 8 | 2502 | integral_forms_long_of_signedIndexAtLe |
-| `LowerBound.ComparisonOperators` | 11 | 2044 | integral_forms_long_of_signedIndexAtLe |
-| `LowerBound.HeckeValues` | 12 | 1628 | integral_forms_long_of_signedIndexAtLe |
-| `LowerBound.AuxiliaryForms` | 3 | 1479 | integral_forms_long_of_signedIndexAtLe |
-| `LowerBound.ChainDeterminantHeight` | 2 | 1453 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.RegularFamily` | 19 | 3574 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.AuxiliaryFormSpanning` | 8 | 2505 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.ComparisonOperators` | 11 | 2049 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.HeckeValues` | 12 | 1641 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.AuxiliaryForms` | 3 | 1478 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.ChainDeterminantHeight` | 2 | 1457 | integral_forms_long_of_signedIndexAtLe |
 | `LowerBound.ChainDeterminants` | 2 | 1279 | integral_forms_long_of_signedIndexAtLe |
 | `LowerBound.LiftDeterminantHeight` | 2 | 653 | integral_forms_long_of_signedIndexAtLe |
 | `ThetaLift.HeckeValues` | 14 | 641 | integral_forms_long_of_signedIndexAtLe |
 | `ThetaLift.TargetLattice` | 2 | 625 | integral_forms_long_of_signedIndexAtLe |
 | `ThetaLift.Chain` | 1 | 574 | integral_forms_long_of_signedIndexAtLe |
-| `LowerBound.TwistRatios` | 1 | 568 | integral_forms_long_of_signedIndexAtLe |
-| `GoodTwists.Statement` | 7 | 555 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.TwistRatios` | 1 | 572 | integral_forms_long_of_signedIndexAtLe |
 | `ThetaLift.PairLifts` | 3 | 466 | integral_forms_long_of_signedIndexAtLe |
 | `ThetaLift.GoodLifts` | 1 | 455 | integral_forms_long_of_signedIndexAtLe |
-| `AutomorphicForm.GoodFormMultiplicities` | 1 | 411 | integral_forms_long_of_signedIndexAtLe |
-| `GoodTwists.LocalExponents` | 11 | 353 | integral_forms_long_of_signedIndexAtLe |
+| `AutomorphicForm.FormSpaces` | 7 | 411 | integral_forms_long_of_signedIndexAtLe |
 | `NumberTheory.Fields` | 40 | 316 | integral_forms_long_of_signedIndexAtLe |
-| `AutomorphicForm.Forms` | 6 | 312 | integral_forms_long_of_signedIndexAtLe |
 | `LowerBound.CarrierForms` | 1 | 291 | integral_forms_long_of_signedIndexAtLe |
 | `AutomorphicForm.Spaces` | 2 | 269 | integral_forms_long_of_signedIndexAtLe |
 | `ThetaLift.RowLiftData` | 1 | 255 | integral_forms_long_of_signedIndexAtLe |
@@ -69,15 +66,16 @@ flowchart TD
 | `YoungDiagram.WeightColumns` | 1 | 66 | integral_forms_long_of_signedIndexAtLe |
 | `LowerBound.Chain` | 2 | 66 | integral_forms_long_of_signedIndexAtLe |
 | `NumberTheory.PrimeSums` | 2 | 62 | integral_forms_long_of_signedIndexAtLe |
+| `Setting.RegularFamilyBudget` | 1 | 58 | integral_forms_long_of_signedIndexAtLe |
 | `YoungDiagram.WeightParameters` | 1 | 58 | integral_forms_long_of_signedIndexAtLe |
-| `Lattice.TwistedLattice` | 4 | 47 | integral_forms_long_of_signedIndexAtLe |
+| `Heights.TwistedLattice` | 5 | 47 | integral_forms_long_of_signedIndexAtLe |
 | `ThetaLift.Descent` | 1 | 42 | integral_forms_long_of_signedIndexAtLe |
 | `Setting.FieldsAndPlaces` | 1 | 23 | integral_forms_long_of_signedIndexAtLe |
-| `Lattice.TwistedLatticeIndex` | 2 | 15 | integral_forms_long_of_signedIndexAtLe |
 | `ThetaLift.AuxiliaryPair` | 7 | 14 | integral_forms_long_of_signedIndexAtLe |
 | `Setting.FieldTower` | 9 | 14 | integral_forms_long_of_signedIndexAtLe |
-| `Lattice.Heights` | 10 | 10 | integral_forms_long_of_signedIndexAtLe |
-| `ThetaFunction.Vacuum` | 2 | 10 | integral_forms_long_of_signedIndexAtLe |
+| `Heights.Basic` | 7 | 10 | integral_forms_long_of_signedIndexAtLe |
+| `ThetaFunction.SpaceTheta` | 2 | 10 | integral_forms_long_of_signedIndexAtLe |
+| `Heights.PrimePadicIso` | 4 | 4 | integral_forms_long_of_signedIndexAtLe |
 
 ### 橋の宣言
 

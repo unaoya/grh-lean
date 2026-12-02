@@ -49,9 +49,9 @@ A と B を両方外すと：New 2、Lib 0 減る（主な Lib：）。
 
 ## 辞書を使う宣言
 
-直接使う宣言（2）：`New.Parameters.hasNormalForm_jetSeries_atRoot`（New.ThetaFunction.Vacuum.StandardDataNormalForm）、`New.Parameters.norm_jet_jetSeries_le_one`（New.JetEstimates.Divisibility.VacuumJetBounds）
+直接使う宣言（2）：`New.Parameters.hasNormalForm_jetSeries_atRoot`（New.ThetaFunction.JetNormalForm）、`New.Parameters.norm_jet_jetSeries_le_one`（New.JetEstimates.Divisibility.VacuumJetBounds）
 
-辞書に依存する宣言の数（逆向きの閉包）：87（New 87）。
+辞書に依存する宣言の数（逆向きの閉包）：90（New 90）。
 
 | モジュール | 依存する宣言 |
 |---|---:|
@@ -61,17 +61,17 @@ A と B を両方外すと：New 2、Lib 0 減る（主な Lib：）。
 | New.LowerBound.AuxiliaryForms.SpanningForms | 4 |
 | New.LowerBound.HeckeValues.TestFormPairings | 4 |
 | New.LowerBound.RegularFamily.Twisting.ClassSums | 4 |
+| New.ThetaLift.Kernels.DefiniteKernelSize | 4 |
 | New.JetEstimates.Divisibility.VacuumJetBounds | 4 |
-| New.ThetaLift.Chain.SchurJetGauge | 4 |
+| New.ThetaLift.Kernels.SchurJetGauge | 4 |
 | New.OneSidedBound | 4 |
-| New.UpperBound.Divisibility.RestrictedChainValuation | 3 |
 | New.LowerBound.ComparisonOperators.GluingMaps | 3 |
+| New.UpperBound.Divisibility.RestrictedChainValuation | 3 |
 | New.LowerBound.ComparisonOperators.FirstFactorPairings | 3 |
 | New.LowerBound.ComparisonOperators.GluingMapBounds | 3 |
 | New.UpperBound.ProjectedPoincareIndex | 3 |
-| New.LowerBound.RegularFamily.Twisting.LValueSystems | 2 |
 
 直接の利用者を使う宣言：
 
 - `New.Parameters.hasNormalForm_jetSeries_atRoot` ← `New.Parameters.norm_schurJet_jetSeries_le_of_charges_factorialLoss`
-- `New.Parameters.norm_jet_jetSeries_le_one` ← `New.Parameters.norm_jet_jetSeries_le_pow`、`New.Rows.norm_modKernelScale_mul_modKernelStdSpace_le_one`
+- `New.Parameters.norm_jet_jetSeries_le_one` ← `New.Parameters.norm_jet_jetSeries_le_pow`、`New.Rows.norm_modKernelScaleAt_mul_modKernelStdSpace_le_one`

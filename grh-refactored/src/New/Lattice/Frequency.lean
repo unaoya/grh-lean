@@ -1,6 +1,6 @@
 module
 
-public import New.Lattice.IntegralMatrixScaling
+public import New.NumberTheory.Fields.IntegralMatrixScaling
 public import New.Lattice.FiniteZeroTermLattice
 public import Lib.Weil.Periods.PointLattice
 public import Lib.Adelic.Adeles.AdelicPairSplitCore
@@ -31,7 +31,7 @@ public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
-public import New.Lattice.GradedLattices
+public import New.AutomorphicForm.Spaces.GradedLattices
 public import Lib.Weil.Periods.Grading
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.Adelic.Unitary.NegativeSignCounts

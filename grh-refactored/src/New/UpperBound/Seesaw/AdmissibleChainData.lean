@@ -1,7 +1,7 @@
 module
 
-public import New.ThetaFunction.Vacuum.IntegralVacuumLattice
-public import New.ThetaFunction.Vacuum.StandardDataStability
+public import New.ThetaFunction.SpaceTheta.VacuumLattice
+public import New.ThetaFunction.SpaceTheta.StandardDataStability
 public import New.ThetaLift.EdgePairs.AdmissibleEvaluation
 public import New.ThetaLift.EdgePairs.NeighbourVacuum
 public import New.ThetaLift.RowChain

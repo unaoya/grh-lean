@@ -3,7 +3,7 @@ module
 public import New.NumberTheory.Fields.LevelPrimePlaces
 public import New.ThetaLift.TranslationSupport
 public import New.NumberTheory.Fields.MarkedPlaces
-public import New.ThetaLift.Chain.KernelGauge
+public import New.ThetaLift.Kernels.KernelGauge
 public import New.ThetaLift.ColumnLiftData
 
 /-!

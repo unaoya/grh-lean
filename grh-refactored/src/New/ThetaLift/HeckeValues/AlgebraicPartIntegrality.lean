@@ -7,7 +7,7 @@ public import New.ThetaLift.AuxiliaryPair
 public import New.ThetaLift.HeckeValues.TameCharacterMeasures
 public import New.ThetaLift.HeckeValues.NormalizedPairLiftExpansion
 public import New.NumberTheory.Fields.ChosenPlaces.PadicGeneratorNorm
-public import New.ThetaLift.Chain.SchurJetGauge
+public import New.ThetaLift.Kernels.SchurJetGauge
 
 /-!
 # The lift of a character: denominators, and one group ring element for all twists

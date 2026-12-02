@@ -1,6 +1,6 @@
 module
 
-public import New.GoodTwists.FirstOrder.DiagonalOperators
+public import New.GoodTwists.Denominators.DiagonalOperators
 public import Lib.LocalGL.SphericalChainLemma
 public import New.GoodTwists.LiftRepresentations.SelmerHypotheses
 

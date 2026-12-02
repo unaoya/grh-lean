@@ -3,7 +3,7 @@ module
 public import New.ThetaLift.HeckeValues.CharacterLiftNorm -- shake: keep
 public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
 public import New.NumberTheory.Size.LocalPrimeSums
-public import New.AutomorphicForm.ShortForms
+public import New.AutomorphicForm.General.ShortForms
 public import New.AutomorphicForm.Levels.SourceLevelMembership
 public import New.AutomorphicForm.RamifiedSourceForms.RamificationProjection
 public import Lib.CM.FormalGroup.PrimeNotation
@@ -12,9 +12,9 @@ public import New.YoungDiagram.RegularParameters.CompatibleDiagramBoxes
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.DualPair.GaloisLaw
-public import New.ThetaFunction.Vacuum.ShortVectors
+public import New.ThetaFunction.TightFrames.ShortVectors
 public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
-public import New.Lattice.GradedLattices
+public import New.AutomorphicForm.Spaces.GradedLattices
 public import New.ThetaLift.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
@@ -22,7 +22,7 @@ public import Lib.Adelic.Unitary.NegativeSignCounts
 public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import Lib.General.LinearAlgebra.TensorChains
 public import Lib.Weil.DualPair.WeilAction
-public import New.ThetaFunction.Vacuum.IntegralVacuum
+public import New.ThetaFunction.SpaceTheta.VacuumData
 public import New.YoungDiagram.LiftIndicesAndLabels
 public import New.ThetaLift.LiftLawsModuloN
 public import New.NumberTheory.Fields.SplitLevel.Residues

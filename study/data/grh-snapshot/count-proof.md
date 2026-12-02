@@ -1,6 +1,6 @@
 ## grh-snapshot：勘定（正規形 ⇒ jet の付値）
 
-根 `New.Parameters.norm_jet_minorProd_le_of_charges`（New.JetEstimates.Divisibility.MinorJetDivisibility:310）。閉包：New の宣言 128（定理 68、行数の合計 1348）、Lib の宣言 145、New のモジュール：`JetEstimates.Divisibility.CongruenceCover`、`JetEstimates.Divisibility.DeductionSum`、`JetEstimates.Divisibility.MinorDirectionJets`、`JetEstimates.Divisibility.MinorJetDivisibility`、`JetEstimates.Divisibility.NullFrames`、`JetEstimates.Divisibility.PredictedDivisibility`、`NumberTheory.Fields.PrimePartners`、`NumberTheory.Size.FactorialValuation`、`NumberTheory.Size.ValuationRingRowOperations`、`Setting.FieldTower`、`Setting.FieldsAndPlaces`、`ThetaFunction.FormalGroup.NormalForm`、`ThetaFunction.FormalGroup.ThetaProducts`、`YoungDiagram.ProductsOfMinors`、`YoungDiagram.TruncatedDiagramCounts`。
+根 `New.Parameters.norm_jet_minorProd_le_of_charges`（New.JetEstimates.Divisibility.MinorJetDivisibility:310）。閉包：New の宣言 128（定理 68、行数の合計 1348）、Lib の宣言 145、New のモジュール：`JetEstimates.Divisibility.CongruenceCover`、`JetEstimates.Divisibility.DeductionSum`、`JetEstimates.Divisibility.MinorDirectionJets`、`JetEstimates.Divisibility.MinorJetDivisibility`、`JetEstimates.Divisibility.NullFrames`、`JetEstimates.Divisibility.PredictedDivisibility`、`NumberTheory.Fields.PrimePartners`、`NumberTheory.Size.FactorialValuation`、`NumberTheory.Size.ValuationRingRowOperations`、`Setting.FieldTower`、`Setting.FieldsAndPlaces`、`ThetaFunction.General.CouplingNormalForm`、`ThetaFunction.ThetaProducts.NormalForm`、`YoungDiagram.ProductsOfMinors`、`YoungDiagram.TruncatedDiagramCounts`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -42,12 +42,12 @@ flowchart TD
     d3["dvd_d_add_one_div_four_of_dvd_q₁"]
     d4["irreducible_cyclotomic"]
   end
-  subgraph s8["NormalForm：準備"]
+  subgraph s8["CouplingNormalForm：準備"]
     d0["HasNormalForm.norm_coeff_subst_le_one"]
     d1["HasNormalForm.substFactor_spec"]
     d12["dvd_coeff_subst_couplingSum"]
   end
-  subgraph s9["ThetaProducts：Partners of places and couplings"]
+  subgraph s9["NormalForm：Partners of places and couplings"]
     d7["norm_pow_succ_div_mul_piPrimeInt"]
   end
   d0 --> d1
@@ -99,10 +99,10 @@ flowchart TD
 | `dvd_d_add_one_div_four_of_dvd_q₁` | Setting.FieldTower:84 | thm | 18 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d ≡ q₀/2 - 1 mod q₀`. |
 | `chiK_eq_one_of_dvd` | Setting.FieldTower:109 | thm | 19 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d ≡ q₀/2 - 1 mod q₀`. |
 | `irreducible_cyclotomic` | Setting.FieldTower:176 | thm | 25 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d`, and let `s` be a natural number. |
-| `HasNormalForm.substFactor_spec` | ThetaFunction.FormalGroup.NormalForm:197 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
-| `dvd_coeff_subst_couplingSum` | ThetaFunction.FormalGroup.NormalForm:252 | thm | 19 | Let `Ξ = couplingSum S pr l` be the series `∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`. |
-| `HasNormalForm.norm_coeff_subst_le_one` | ThetaFunction.FormalGroup.NormalForm:272 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)`. |
-| `norm_pow_succ_div_mul_piPrimeInt` | ThetaFunction.FormalGroup.ThetaProducts:108 | thm | 21 | Let `p` be non-split in `K = ℚ(√-d)` (`χ_K(p) ≠ 1`) and let `ϖ` have valuation `ρ_p = varpiValuation P.d p`, which is `1 / (p² - 1)` if `p` is inert and `1 / (2 p - 2)` if `p = d`. |
+| `HasNormalForm.substFactor_spec` | ThetaFunction.General.CouplingNormalForm:197 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
+| `dvd_coeff_subst_couplingSum` | ThetaFunction.General.CouplingNormalForm:252 | thm | 19 | Let `Ξ = couplingSum S pr l` be the series `∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`. |
+| `HasNormalForm.norm_coeff_subst_le_one` | ThetaFunction.General.CouplingNormalForm:272 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)`. |
+| `norm_pow_succ_div_mul_piPrimeInt` | ThetaFunction.ThetaProducts.NormalForm:68 | thm | 21 | Let `p` be non-split in `K = ℚ(√-d)` (`χ_K(p) ≠ 1`) and let `ϖ` have valuation `ρ_p = varpiValuation P.d p`, which is `1 / (p² - 1)` if `p` is inert and `1 / (2 p - 2)` if `p = d`. |
 
 Lib の入り口：New の宣言が直接使う Lib の宣言 71。フォルダごと：`Lib.General.Algebra`（28）、`Lib.General.NumberTheory`（15）、`Lib.CM.FormalGroup`（13）、`Lib.ClassField.Places`（7）、`Lib.ClassField.GaloisActions`（4）、`Lib.GLn.SchurModule`（3）、`Lib.Weil.ThetaExpansions`（1）
 

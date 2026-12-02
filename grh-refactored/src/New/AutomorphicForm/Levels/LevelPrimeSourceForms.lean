@@ -2,7 +2,7 @@ module
 
 public import New.AutomorphicForm.RamifiedSourceForms.ScalingPrimitives
 public import New.NumberTheory.Fields.LevelPrimeCharacters
-public import New.AutomorphicForm.Levels.UpOperator
+public import New.AutomorphicForm.General.UpOperator
 
 /-!
 # Source forms and the Up operator at the level prime

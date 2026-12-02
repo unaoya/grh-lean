@@ -23,24 +23,20 @@ on representations attached to its eigenforms.
   quadratic relation on inertia above `ϑ.Q` and its conjugates.
 
 Notions from other files:
-* `New.Selmer.AdmissibleLiftSetting O c ϑ`: the places of `O` are the chosen places above `D.levelPrime 0`,
-  `D.levelPrime 1` and those of `ϑ.Q`, its character is a power of `D.chiMLocal` times `ϑ.tamePart`,
-  and `c` are type polynomials of degree `card r`.
-* `New.Selmer.IsRepOfType (placesAboveM D) O k J c S R`: `R` is a conjugate self-dual representation of given level
+* `New.Selmer.LiftLevel.IsLiftSetting`: the chosen places lie at the principal level,
+  the tame character is a power of the given character times the twist, and the type
+  polynomials have degree `card r`.
+* `New.Selmer.IsRepOfType level.placesAboveLevel O k J c S R`: `R` is a conjugate self-dual representation of given level
   (`New.Selmer.IsConjSelfDualOfLevel`: on traces `R^c ≅ R^∨(1 - k)`, with Hodge–Tate jumps `J` and
   local conditions off the level `S` and above `ℓ M`), and inertia at the chosen places acts through
   the roots of the type polynomials `c` over the residue fields.
 * `New.ClosurePlace`: a place of the algebraic closure `Ω` of `ℚ`, that is, a valuation subring;
-  `conjPlace A` is the complex conjugate place, and `AbsGal D` is `Gal(Ω/D.E)`.
-* `New.Data.IsChosen`: a place of `D.E` is chosen if it divides `D.piM`, an integer whose product
-  with its conjugate is `M = D.levelPrime 0 * D.levelPrime 1`.
+  `conjPlace A` is the complex conjugate place, and `Gal(Ω/E)` is the absolute Galois group.
 * `New.GaloisRep.PolyKillsAt R A s P`: `P` kills `s` at the place `A`, that is, `P (R s) = 0` off
   `ℓ`, and an analogue for Weil pairs (`New.Period.IsKilledBy`) above `ℓ`.
 * `New.Selmer.scaledTypePoly`: the scaled type polynomial, `c i` with its roots multiplied by the
   element of the residue field that names the character `(O.tamePart w)⁻¹`, `w = O.chosenPlace i`.
 * `New.ellVal`: the `ℓ`-adic valuation with values in `[0, ∞]`.
-* `New.Data.Twist`: a tame character (`New.Data.TameChar`) whose tame part is non-trivial at every
-  place of its set `Q`.
 
 ## Relation to the literature
 
@@ -57,7 +53,7 @@ attribute [local instance low] Fintype.ofFinite
 open Multiset hiding card
 open scoped NumberField
 
-variable {ℓ : ℕ} [hp : ThePrime ℓ] {P : Parameters} {D : Data P}
+variable {ℓ : ℕ} [hp : ThePrime ℓ]
   {r n : Type} [Fintype r] [DecidableEq r] [Fintype n]
 
 /-- Let `x` be a root of unity in `ℚ̄_ℓ`. If `(x ^ a) ^ ℓ ^ u ≠ (x ^ b) ^ ℓ ^ u` for all `u`, then

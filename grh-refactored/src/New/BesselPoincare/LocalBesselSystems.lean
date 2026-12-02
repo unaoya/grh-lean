@@ -16,7 +16,7 @@ public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
 public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
 public import New.YoungDiagram.Weights
 public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
-public import New.Lattice.GradedLattices
+public import New.AutomorphicForm.Spaces.GradedLattices
 public import Lib.Weil.Periods.Grading
 public import New.YoungDiagram.Parameters
 public import New.PoincareMap.RealPlace.CutTailBound
@@ -386,14 +386,9 @@ lemma besselSystem_spec (v : D.Φ) :
   let he := D.besselValueVector_norm v
   have h_gap : l.HasLargeGap (D.r ^ 7) := D.besselParameter_gap v
   obtain ⟨hC, -, h_cont, -⟩ := unitarySchurRep_spec (𝔰 := D.shape) (D.besselValueParameter_spec v)
-  obtain ⟨hx, h_volume⟩ := D.besselAveragePoint_spec v
   have h_deg : l.formalDegree = weylDimensionPoly (D.paramW v) :=
     (Orbital.harish_chandra_degree_and_orbital (h_gap.mono D.nat_le_of_hasLogBound)).1
-  have hF_fix :=
-    (normalizedBesselAverage_spec h_gap (D.abs_paramW_le v) D.f h_cont he h_volume hx
-      (hb_large := D.le_of_hasLogBound) (hr := D.nat_le_of_hasLogBound)
-      (hm := D.exponent_add_le_mul_sq_r) (hL_le := D.le_of_hasLogBound)
-      (hf := D.nat_le_of_hasLogBound)).1
+  have hF_fix := convolve_normalizedBesselAverage (x := x) h_cont he h_gap
   exact {
     deg_eq := h_deg, exists_conj_rep_eq_schur := ⟨C.val, C⁻¹.val, C.mul_inv, C.inv_mul, hC⟩,
     exists_eq_besselAverage :=
@@ -416,12 +411,8 @@ lemma besselSystem_hasLocalBounds (v : D.Φ) :
   have h_gap : l.HasLargeGap (D.r ^ 7) := D.besselParameter_gap v
   have h_abs := D.abs_paramW_le v
   let h_cont := (unitarySchurRep_spec (𝔰 := D.shape) (D.besselValueParameter_spec v)).2.2.1
-  obtain ⟨hx, h_volume⟩ := D.besselAveragePoint_spec v
-  have hF_fix :=
-    (normalizedBesselAverage_spec h_gap h_abs D.f h_cont (D.besselValueVector_norm v) h_volume hx
-      (hb_large := D.le_of_hasLogBound) (hr := D.nat_le_of_hasLogBound)
-      (hm := D.exponent_add_le_mul_sq_r) (hL_le := D.le_of_hasLogBound)
-      (hf := D.nat_le_of_hasLogBound)).1
+  have hF_fix := convolve_normalizedBesselAverage (x := D.besselAveragePoint v) h_cont
+    (D.besselValueVector_norm v) h_gap
   have h_coeff : ∫⁻ g : D.shape.G₁,
       ‖Floors.quotientPairing (B.besselFn .full) (B.besselFn .full) g‖ₑ ^ 2 =
         .ofReal B.deg⁻¹ * card B.Index ^ 2 := by

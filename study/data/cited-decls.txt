@@ -134,8 +134,6 @@ New.Data.CriticalPair.chosenGroupOrder_mul_denomBound_sq_le
 New.Data.CriticalPair.criticalTwistMeasure
 New.Data.CriticalPair.criticalTwistMeasure_spec
 New.Data.CriticalPair.denomBound
-New.Data.CriticalPair.detPeriodComparisonConstant
-New.Data.CriticalPair.detPeriodComparisonConstant_spec
 New.Data.CriticalPair.detPeriodScale_spec
 New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize
 New.Data.CriticalPair.exists_map_inner_jetScaledPairLift_eq_mul
@@ -162,7 +160,6 @@ New.Data.CriticalPair.ratio
 New.Data.CriticalPair.ratio_eq_algPart_div
 New.Data.CriticalPair.ratio_eq_integralAlgebraicPart_div
 New.Data.CriticalPair.rowLengthSum
-New.Data.CriticalPair.sqrt_weylNormSq_pointKernel_le
 New.Data.E
 New.Data.FixedByOuterLevels
 New.Data.FormTuple
@@ -324,10 +321,8 @@ New.Data.exists_chainDeterminant_one_div_eq
 New.Data.exists_firstPathPeriodTransfer
 New.Data.exists_inner_chain_eq
 New.Data.exists_inner_weightedChain_eq
-New.Data.exists_integral_isThetaFunction_twelveTaylor_eq
 New.Data.exists_isTestForm_le_norm_inner_normalizedPairLift
 New.Data.exists_isTriangle
-New.Data.exists_le_norm_coeff_indicatorDatum
 New.Data.exists_lowerChain_poincare_eq
 New.Data.exists_mul_eq_norm_map_le_norm_map_mul
 New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt
@@ -394,7 +389,6 @@ New.Data.heightLe_inv_ratio
 New.Data.heightLe_liftDeterminant_ratio
 New.Data.heightLe_norm_normalizedPairLift_sq
 New.Data.indicatorDatum
-New.Data.indicatorDatumNormMax
 New.Data.injective_lift_targetLattice
 New.Data.inner_lowerChainAtLevel
 New.Data.inner_poincareAt
@@ -437,10 +431,6 @@ New.Data.le_divisibilityBound
 New.Data.le_finrank_ramifiedSourceForm
 New.Data.le_mainAmount
 New.Data.le_of_hasLogBound
-New.Data.leastValLE_twelve
-New.Data.leastValLE_twelve_localPrimeSumTotal_of_le
-New.Data.leastValLE_twelve_of_lt
-New.Data.leastValLE_twelve_of_split
 New.Data.leftTrianglePair
 New.Data.levelFrameCopies
 New.Data.levelFrameVector
@@ -518,7 +508,6 @@ New.Data.normQ_mul_M_pow_mem_modulus
 New.Data.normSqAt_goodProjTranslate_le
 New.Data.normSqAt_targetLattice
 New.Data.norm_lastPathPeriod_le
-New.Data.norm_le_norm_indicatorDatumMax
 New.Data.norm_map_star_piMBar_sq
 New.Data.ofAlgForm_lowerChainAtLevel
 New.Data.offWeight
@@ -599,7 +588,6 @@ New.Data.sum_height_mul_columnCount_le
 New.Data.sum_hilbertSchmidtNorm_scaledPoincare_sq_le
 New.Data.sum_localPrimeSumTotal_mul_log_le
 New.Data.sum_log_smallNonsplitPrimes_union_le
-New.Data.sum_padicValNat_factorial_le_add
 New.Data.sum_range_jetSize_add_eq
 New.Data.sum_rowSizeSum_le
 New.Data.t
@@ -935,6 +923,7 @@ New.Parameters.exists_isJetConjugation
 New.Parameters.exists_isResolutionProduct_of_isTightFrame
 New.Parameters.exists_isThetaProduct
 New.Parameters.exists_isThetaProduct_cmCurve
+New.Parameters.exists_isThetaProduct_cmCurve_and_vacuumExpansion
 New.Parameters.exists_isVacuumExpansion
 New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul
 New.Parameters.exists_rho_finiteImage_family_eq_and_mem_integralAfter
@@ -1059,14 +1048,11 @@ New.Selmer.le_natAbs_descentPair_jump_and_le
 New.Selmer.localDefectBound
 New.Selmer.mainPairSummandRep
 New.Selmer.mainPairSummandRep_spec
-New.Selmer.normalisedJumps_eq_map_hcParameter
 New.Selmer.oddClassBound
 New.Selmer.range_goodLift_le_span_hasLiftHeckePolynomial
 New.Selmer.relLength_ribetCocycles_le
 New.Selmer.shaOdd
-New.Selmer.sum_localDefectBound_mul_log_le
 New.Selmer.sum_padicValNat_mul_log_le
-New.Selmer.twistError
 New.SemilocalField
 New.Shape.r
 New.SiegelWeil.IsSharp.petersson_lift_eq_integral
@@ -1183,6 +1169,7 @@ New.exists_extend_basis_of_span_eq_top
 New.exists_few_translates_finrank_map_ge
 New.exists_isRegularFamily
 New.exists_isThetaFunctional_signedSpace
+New.exists_le_norm_coeff_indicatorDatum
 New.exists_norm_le_norm_twisted_classSum
 New.exists_orthonormal_Ô
 New.exists_prime_modEq_one_log_mem
@@ -1206,6 +1193,7 @@ New.hilbertSchmidtNorm
 New.hilbertSchmidtNorm_one_sub_mul_comp_sq_le
 New.hookNumber
 New.hookNumber_one_row
+New.indicatorDatumNormMax
 New.integralCoeffSeries
 New.integralCoeffSeries_congruent
 New.integral_primeRemainder

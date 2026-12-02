@@ -3,7 +3,7 @@ module
 public import New.ThetaLift.AuxiliaryPair
 public import New.ThetaLift.HeckeValues.CriticalCharacterPairLift
 public import New.YoungDiagram.RegularParameters.CompatibleDiagramBoxes
-public import New.ThetaFunction.Vacuum.GaloisConjugation
+public import New.ThetaFunction.GaloisConjugation
 
 /-!
 # Conjugation of the pair lift

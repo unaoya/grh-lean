@@ -1,7 +1,7 @@
 module
 
 public import New.ThetaLift.Chain.RowChainLift
-public import New.Lattice.TwistedLattice
+public import New.Heights.TwistedLattice
 
 /-!
 # Target lattice of a theta lift

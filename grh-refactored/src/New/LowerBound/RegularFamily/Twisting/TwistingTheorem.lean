@@ -1,7 +1,8 @@
 module
 
+public import New.LowerBound.RegularFamily.LevelGroupOrders
 public import Lib.ClassField.Places.LargeResidueField
-public import New.GoodTwists.LocalExponents
+public import New.LowerBound.RegularFamily.LocalExponents
 public import New.GoodTwists.Selmer.AuxiliaryTwists
 public import New.GoodTwists.Selmer.DivisibleTwists
 public import New.LowerBound.RegularFamily.Twisting.LValueSystems
@@ -27,7 +28,8 @@ Notions from other files:
   of `D.E` under which its Selmer groups are estimated.
 * `New.Selmer.SelmerDatum`: a lattice `T` with Galois action, local conditions and an inertial
   element that acts by a scalar.
-* `New.Selmer.twistError`: the number `e'_ℓ = (4 f + 3) r v(D.chosenGroupOrder) + 2 ^ (-ℓ)`.
+* `twistRamificationAllowance`, `twistedSelmerLengthBound`, and `inverseRatioValuationBound`:
+  the geometric, Selmer length and inverse-ratio allowances at each prime.
 * `New.Data.MFoldTwist`: a tame character whose tame part has non-trivial `n`-th power at every
   place of its modulus `Q`, for `1 ≤ n ≤ D.m`.
 * `New.Data.CriticalPair.ratio`: the ratio `|L(z, (νϑ^s)⁻¹)| / |L(z, ν⁻¹)|` for a sign `s`, without
@@ -65,21 +67,6 @@ lemma norm_inv_le_exp_of_ellVal_le {ℓ : ℕ} [ThePrime ℓ] {ι : PadicIso ℓ
   rw [rpow_neg hℓ.le] at h_norm
   rw [map_inv₀, norm_inv, mul_comm, ← rpow_def_of_pos hℓ]
   exact inv_le_of_inv_le₀ (rpow_pos_of_pos hℓ c) h_norm
-
-/-- For each of the two primes `p_i = D.levelPrime i` of the admissible data `D`, the number
-`4 v(p_i - 1) + 2 ^ (-ℓ)` is at most
-`twistError ℓ D = (4 D.f + 3) D.r v(D.chosenGroupOrder) + 2 ^ (-ℓ)`, where `v` is the `ℓ`-adic
-valuation with `v(ℓ) = 1`. -/
-lemma four_mul_ellVal_levelPrime_sub_one_add_le_twistError {ℓ : ℕ} [ThePrime ℓ] {P : Parameters}
-    {D : Data P} (i : Fin 2) :
-    4 * ellVal (D.levelPrime i - 1 : PadicAlgCl ℓ) + ((1 / 2) ^ ℓ : ℝ≥0) ≤ twistError ℓ D := by
-  let v := padicValNat ℓ D.chosenGroupOrder
-  have h_val : ellVal (D.levelPrime i - 1 : PadicAlgCl ℓ) ≤ v := by
-    simpa using ellVal_levelPrime_pow_sub_one_le D ℓ i ⟨le_rfl, D.nat_le_of_hasLogBound⟩
-  have h_coeff : (4 : ℝ≥0∞) ≤ ((4 * D.f + 3) * D.r : ℕ) :=
-    Nat.cast_le.2 D.nat_le_of_hasLogBound
-  simpa [twistError, v, mul_assoc] using add_le_add_right
-    (mul_le_mul' h_coeff h_val) (((1 / 2) ^ ℓ : ℝ≥0) : ℝ≥0∞)
 
 /-- For a tame character `τ` and `j : ℕ`, `(τ.pow j).invAvatar`, the `ℓ`-adic Galois character
 attached to the inverse of `τ ^ j`, is the `j`-th power of `τ.invAvatar`. -/
@@ -174,13 +161,13 @@ Fix an isomorphism `ιℓ : ℂ ≃ ℚ̄_ℓ` (the datum `ι`) and finitely man
 of the Galois group of `D.E` that satisfy `AdmissibleMainSummandLike D t J` for some `t` and `J`:
 `R^c ≅ R^∨(1 - t)`, `J` gives the jumps at the complex embeddings, the image is large and inertia
 above `p₀ p₁` is controlled. Let
-`e'_ℓ = twistError ℓ D = (4 D.f + 3) D.r v(D.chosenGroupOrder) + 2 ^ (-ℓ)`, with `v` the `ℓ`-adic
+`ε = 2 ^ (-ℓ)` and `e'_ℓ = (4 D.f + 3) D.r v(D.chosenGroupOrder) + ε`, with `v` the `ℓ`-adic
 valuation. Then there is a character `τ` of `U(1)(𝔸)` of weight `0`, tamely ramified on a finite set
 `Q` of places, such that each power `ξ = τ ^ j` with `1 ≤ j ≤ D.m` is ramified at every place of
 `Q = ξ.Q` (`D.MFoldTwist`) and satisfies:
 * the `ℓ`-adic Galois character `ψ = ξ.invAvatar` attached to `ξ⁻¹` is anticyclotomic and trivial
   above `ℓ`; the places of `Q` have prime norm, and `Q`, `Q̄` and the bad places are pairwise
-  disjoint; `∑ v(ψ γ_w - 1) ≤ e'_ℓ` for some tame inertia generators `γ_w`, `w ∈ Q`;
+  disjoint; `∑ v(ψ γ_w - 1) ≤ ε` for some tame inertia generators `γ_w`, `w ∈ Q`;
 * for each `i` there are an inertial element `γ` away from `ℓ` and a scalar `ζ`, with `ζ - 1` a
   unit, such that over all large coefficient rings `O` the element `γ` acts by `ζ` on a lattice in
   `ψ R i`, and the module of cocycles with coefficients in `Frac(O) / O` that are unramified outside
@@ -189,7 +176,7 @@ valuation. Then there is a character `τ` of `U(1)(𝔸)` of weight `0`, tamely 
 * for each pair `p = (ν, z)` of a character `ν` of `U(1)(𝔸)` of weight `-c` and an integer
   `1 ≤ z ≤ D.t` with `z ≤ c ≤ 4 D.b`, the tame part of `ν` being non-trivial exactly at the chosen
   places, and each sign `s = ±1`, the image under `ιℓ` of `|L(z, (ν ξ^s)⁻¹)| / |L(z, ν⁻¹)|` has
-  valuation at most `e'_ℓ`. The Euler factors at the chosen places, in the numerator also at `Q`,
+  valuation at most `4 v(q - 1) + ε`, where `q` is the level prime chosen away from `ℓ`. The Euler factors at the chosen places, in the numerator also at `Q`,
   and at their conjugates are omitted. -/
 theorem exists_mFoldTwist_hasDivisibleSelmerLengthLe {P : Parameters} (D : Data P) (ℓ : ℕ)
     [ThePrime ℓ] (ι : PadicIso ℓ) {I : Type} [Finite I] {r : I → Type} [∀ i : I, Fintype (r i)]
@@ -198,13 +185,13 @@ theorem exists_mFoldTwist_hasDivisibleSelmerLengthLe {P : Parameters} (D : Data 
     ∃ τ : D.MFoldTwist, ∀ j : D.LiftIndex,
       let ξ : D.Twist := τ.powTwist j
       -- The ramification is auxiliary and small.
-      IsAuxTwist (admissibleBadPlaces D ℓ) ξ.Q ξ.invAvatar (twistError ℓ D) ∧
+      IsAuxTwist (admissibleBadPlaces D ℓ) ξ.Q ξ.invAvatar (twistRamificationAllowance ℓ) ∧
       -- The Selmer groups of the twisted representations are short.
       (∀ i : I, ∃ (γ : AbsGal D) (ζ : intQpBar ℓ),
-        HasDivisibleSelmerLengthLe (placesAboveM D) ξ.invAvatar (R i) ξ.Q γ ζ (twistError ℓ D)) ∧
+        HasDivisibleSelmerLengthLe (placesAboveM D) ξ.invAvatar (R i) ξ.Q γ ζ (twistedSelmerLengthBound ℓ D)) ∧
       -- The ratios of `L`-values have small valuation.
       ∀ (p : D.CriticalPair) (s : ℤˣ), p.IsRamified →
-        ellVal (ιℓ (p.ratio ξ s)) ≤ twistError ℓ D := by
+        ellVal (ιℓ (p.ratio ξ s)) ≤ inverseRatioValuationBound ℓ D := by
   -- Apply the general theorem for the bad places and the tame generator at a chosen place `w₀`
   -- that is prime to `ℓ`, with `ε = 2 ^ (-ℓ)`.
   let w₀ := offPrimeChosenPlace D ℓ
@@ -220,8 +207,10 @@ theorem exists_mFoldTwist_hasDivisibleSelmerLengthLe {P : Parameters} (D : Data 
   have hm : 1 ≤ D.m := D.nat_le_of_hasLogBound
   have h_one : 1 ∈ D.LiftIndex := ⟨le_rfl, hm⟩
   let c : ℕ := (4 * D.f + 3) * D.r * padicValNat ℓ D.chosenGroupOrder
-  let ε : ℝ≥0 := (1 / 2) ^ ℓ
-  have h_error : (twistError ℓ D : ℝ≥0∞) = c + ε := by simp [twistError, c, ε]
+  let ε := twistRamificationAllowance ℓ
+  have hε : 0 < ε := by unfold ε twistRamificationAllowance; positivity
+  have h_allowance : (twistedSelmerLengthBound ℓ D : ℝ≥0∞) = c + ε := by
+    simp [twistedSelmerLengthBound, c, ε]
   obtain ⟨O, T, h_lattice, h_places, h_crys, hβ_le, h_level⟩ :
       ∃ (O : CoeffRing ℓ) (T : ∀ i : I, SelmerDatum ℓ (admissibleBadPlaces D ℓ) g₀ O (r i)),
         (∀ i : I, IsLatticeIn (R i) (T i).ρ) ∧
@@ -241,7 +230,7 @@ theorem exists_mFoldTwist_hasDivisibleSelmerLengthLe {P : Parameters} (D : Data 
   obtain ⟨Q, ψ, g, hQ, hψ⟩ : ∃ (Q : Finset (FinPlace D.E)) (ψ : AbsGal D →* PadicAlgCl ℓ)
       (g : Q → AbsGal D),
       IsAuxiliary (admissibleBadPlaces D ℓ) Q ∧ ∀ j ∈ D.LiftIndex, IsSmallTwist T Y ε Q (ψ ^ j) g :=
-    exists_anticyclotomic_twist T Y hS₀ hg₀ h_level hm (by positivity)
+    exists_anticyclotomic_twist T Y hS₀ hg₀ h_level hm hε
   -- `ψ` is the avatar of the inverse of a tame character `τ`, an `m`-fold twist because
   -- `ψ, …, ψ ^ m` ramify at all primes of `Q`.
   have hψ_U1 : IsFromU1 (placesDividing D.E ℓ) Q ψ := by simpa using (hψ 1 h_one).isFromU1
@@ -258,27 +247,30 @@ theorem exists_mFoldTwist_hasDivisibleSelmerLengthLe {P : Parameters} (D : Data 
   refine ⟨τ', fun ⟨j, hj⟩ ↦ ?_⟩
   have h_small : IsSmallTwist T Y ε τ.Q (τ.pow j).invAvatar g := h_pow j hj
   refine ⟨?_, fun i ↦ ?_, fun p s hp ↦ ?_⟩
-  · have hε : ε ≤ twistError ℓ D := le_add_self
-    exact (h_small.mono T Y hε).isAuxTwist hS₀ hQ
-  · have h_length : (T i).TwistedLengthLe τ.Q (τ.pow j).invAvatar (twistError ℓ D) := by
+  · exact h_small.isAuxTwist hS₀ hQ
+  · have h_length : (T i).TwistedLengthLe τ.Q (τ.pow j).invAvatar (twistedSelmerLengthBound ℓ D) := by
       refine (h_small.length_le i).mono ?_
-      grw [h_error, hβ_le i]
+      grw [h_allowance, hβ_le i]
     exact ⟨(T i).γ, O.toIntQpBar (T i).ζ, h_length.hasDivisibleSelmerLengthLe (h_lattice i)
       (h_places i) (h_crys i) hQ h_small.isFromU1⟩
   · calc
       ellVal (ιℓ (p.ratio (τ.pow j) s)) ≤ 4 * ellVal (w₀.q - 1 : PadicAlgCl ℓ) + ε :=
         hY (⟨p, hp⟩, s) (τ'.powTwist ⟨j, hj⟩) hQ h_small.isFromU1 ε
           (h_small.ellVal_value_le (⟨p, hp⟩, s))
-      _ ≤ twistError ℓ D := by
-        rw [hq]
-        exact four_mul_ellVal_levelPrime_sub_one_add_le_twistError i₀
+      _ = inverseRatioValuationBound ℓ D := by
+        have h_prime := (D.levelPrime_prime i₀).one_lt
+        have h_cast : ((D.levelPrime i₀ - 1 : ℕ) : PadicAlgCl ℓ) =
+            (D.levelPrime i₀ : PadicAlgCl ℓ) - 1 := by
+          rw [Nat.cast_sub h_prime.le, Nat.cast_one]
+        rw [hq, ← h_cast, ellVal_natCast (Nat.sub_ne_zero_of_lt h_prime)]
+        simp [inverseRatioValuationBound, i₀, ε]
 
 end New.Selmer
 
 open New Selmer Submodule Data GaloisRep Polynomial Multiset Finset Real
 
 /-- **The twisting theorem for two families of main summands.** Let `ℓ` be a prime,
-`ι : ℂ ≃ ℚ̄_ℓ`, and `e = twistError ℓ D = (4 f + 3) r v_ℓ(D.chosenGroupOrder) + 2 ^ (-ℓ)`, where
+`ι : ℂ ≃ ℚ̄_ℓ`, `ε = 2 ^ (-ℓ)`, and `e = (4 f + 3) r v_ℓ(D.chosenGroupOrder) + ε`, where
 `f` is the number of infinite places of `D.E` and `D.chosenGroupOrder` the order of a product of
 general linear groups over residue fields. Let `R a` and `R₁ b` be finitely many Galois
 representations of rank `r` and one, each satisfying the conditions `IsMainSummandLike` on main
@@ -289,7 +281,7 @@ twist `τ`, whose tame part has nontrivial powers up to `m` at each place of its
 * The modulus `ϑ.Q` is auxiliary for the places dividing `ℓ p₀ p₁ N`, for the two level primes
   `p₀, p₁` and the level `N` (`badPlaces`): its places have prime norm, avoid these places and
   their conjugates, and no two are conjugate. The character `ψ` comes from the norm-one torus, and
-  the valuations of `ψ σ - 1`, for tame generators `σ` at the places of `ϑ.Q`, sum to at most `e`
+  the valuations of `ψ σ - 1`, for tame generators `σ` at the places of `ϑ.Q`, sum to at most `ε`
   (`IsAuxTwist`).
 * For each given representation, some Galois element `γ` acts on a lattice in its twist by `ψ` as a
   scalar `ζ`, and the crystalline Selmer group of that lattice with coefficients in `Frac O / O`
@@ -297,7 +289,7 @@ twist `τ`, whose tame part has nontrivial powers up to `m` at each place of its
   rings `O` (`HasDivisibleSelmerLengthLe`).
 * For each pair `p = (ν, z)` ramified exactly at the chosen places and each sign `s`, the inverse of
   `p.ratio ϑ s = |L(z, (ν ϑ ^ s)⁻¹)| / |L(z, ν⁻¹)|`, a ratio of partial `L`-values, has norm at most
-  `ℓ ^ e` at `ι`. -/
+  `ℓ ^ (4 v_ℓ(q - 1) + ε)` at `ι`, for the level prime `q` chosen away from `ℓ`. -/
 lemma New.Selmer.exists_mFoldTwist_selmerLengthLe_inv_ratio_le {P : Parameters} (D : Data P) {ℓ : ℕ}
     [ThePrime ℓ] (ι : PadicIso ℓ) {A B : Type} [Finite A] [Finite B]
     {R : A → GalRep ℓ D.E D.RowIndex} {R₁ : B → GalRep ℓ D.E Unit}
@@ -305,13 +297,13 @@ lemma New.Selmer.exists_mFoldTwist_selmerLengthLe_inv_ratio_le {P : Parameters} 
     (hR₁ : ∀ b : B, ∃ (t : ℕ) (J : (D.E →+* ℂ) → Multiset ℤ), AdmissibleMainSummandLike D t J (R₁ b)) :
     ∃ τ : D.MFoldTwist, ∀ j : D.LiftIndex,
       let ϑ : D.Twist := τ.powTwist j
-      IsAuxTwist (admissibleBadPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D) ∧
+      IsAuxTwist (admissibleBadPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistRamificationAllowance ℓ) ∧
       (∀ a : A, ∃ (γ : AbsGal D) (ζ : intQpBar ℓ),
-        HasDivisibleSelmerLengthLe (placesAboveM D) ϑ.invAvatar (R a) ϑ.Q γ ζ (twistError ℓ D)) ∧
+        HasDivisibleSelmerLengthLe (placesAboveM D) ϑ.invAvatar (R a) ϑ.Q γ ζ (twistedSelmerLengthBound ℓ D)) ∧
       (∀ b : B, ∃ (γ : AbsGal D) (ζ : intQpBar ℓ),
-        HasDivisibleSelmerLengthLe (placesAboveM D) ϑ.invAvatar (R₁ b) ϑ.Q γ ζ (twistError ℓ D)) ∧
+        HasDivisibleSelmerLengthLe (placesAboveM D) ϑ.invAvatar (R₁ b) ϑ.Q γ ζ (twistedSelmerLengthBound ℓ D)) ∧
       ∀ (p : D.CriticalPair) (s : ℤˣ), p.IsRamified →
-        ‖ι.ιℓ (p.ratio ϑ s)⁻¹‖ ≤ exp (twistError ℓ D * log ℓ) := by
+        ‖ι.ιℓ (p.ratio ϑ s)⁻¹‖ ≤ exp (inverseRatioValuationBound ℓ D * log ℓ) := by
   -- join the families over `A ⊕ B`; `SummandCoordIndex` is the index type `D.RowIndex` on the left
   -- summand and `Unit` on the right
   let r (i : A ⊕ B) : Type := SummandCoordIndex D.RowIndex (t := 1) (i.getRight?.map 0)

@@ -1,7 +1,7 @@
 module
 
-public import New.ThetaFunction.Vacuum.GaloisConjugation
-public import New.ThetaFunction.Vacuum.VacuumCombinations
+public import New.ThetaFunction.GaloisConjugation
+public import New.ThetaFunction.SpaceTheta.VacuumCombinations
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import New.LowerBound.AuxiliaryForms.LastPathData
-public import New.AutomorphicForm.Levels.StandardLevelBlocks
+public import New.AutomorphicForm.General.StandardLevelBlocks
 
 @[expose] public section
 

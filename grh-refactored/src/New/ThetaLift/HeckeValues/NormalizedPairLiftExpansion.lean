@@ -1,8 +1,8 @@
 module
 
 public import New.ThetaLift.HeckeValues.CharacterLiftNorm
-public import New.AutomorphicForm.ClassCounts.ClassNumberBounds
-public import New.AutomorphicForm.ClassCounts.ClassCount
+public import New.AutomorphicForm.FormSpaces.ClassNumberBounds
+public import New.AutomorphicForm.General.ClassCount
 public import New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm
 public import New.ThetaLift.AuxiliaryPair
 public import Lib.Weil.DualPair.KernelLaws

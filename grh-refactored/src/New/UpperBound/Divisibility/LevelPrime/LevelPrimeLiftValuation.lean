@@ -1,7 +1,7 @@
 module
 
 public import New.ThetaLift.Chain.LiftsAtLevelPrime
-public import New.ThetaLift.Chain.SchurJetGauge
+public import New.ThetaLift.Kernels.SchurJetGauge
 
 /-!
 # Gauge bounds for direct data at the level prime

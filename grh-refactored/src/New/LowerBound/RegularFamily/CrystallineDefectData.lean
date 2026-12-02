@@ -2,7 +2,7 @@ module
 
 public import New.GoodTwists.LiftRepresentations.CrystallineDefect
 public import New.LowerBound.RegularFamily.HighWeightPlaces
-public import New.GoodTwists.LocalExponents
+public import New.LowerBound.RegularFamily.LocalExponents
 
 /-! # Crystalline local estimates at the admissible weights -/
 

@@ -5,7 +5,7 @@ public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 /-!
 # Growth of the jet size with the order
 
-The tower exponent controls the degree of the field in the level parameter.
+Increasing the derivative order adds a factorial increment and a term linear in `log (M / Ω)`.
 -/
 
 @[expose] public section

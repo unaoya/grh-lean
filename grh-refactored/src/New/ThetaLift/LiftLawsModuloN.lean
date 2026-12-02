@@ -1,6 +1,6 @@
 module
 
-public import New.AutomorphicForm.Levels.UpOperator
+public import New.AutomorphicForm.General.UpOperator
 public import Lib.General.LinearAlgebra.TensorChains
 
 /-!

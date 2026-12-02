@@ -2,7 +2,7 @@ module
 
 public import Lib.Weil.CompactLift.DefiniteThetaLift
 public import Lib.Weil.DualPair.GaloisLaw
-public import New.ThetaFunction.Vacuum.TightFrames
+public import New.ThetaFunction.SpaceTheta.ResolutionProducts
 public import New.ThetaLift.Norms.VectorKernel
 
 /-!

@@ -1,7 +1,7 @@
 module
 
 public import New.LowerBound.FalseLifts.DescentTowerVanishing
-public import New.AutomorphicForm.Levels.StandardLevelBlocks
+public import New.AutomorphicForm.General.StandardLevelBlocks
 
 /-!
 # Vanishing theta kernel periods of a false lift

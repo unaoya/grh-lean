@@ -1,16 +1,16 @@
 module
 
 public import Lib.Adelic.Reduction.LatticeCovolumes
+public import New.PoincareMap.Abstract.AdelicLatticeIndices
 public import New.PoincareMap.Terms.Cells.BorderedDeterminant
-public import New.ThetaFunction.Vacuum.AdelicRepresentatives
+public import New.ThetaFunction.General.AdelicRepresentatives
 
 /-!
 # Eichler-type unipotent elements, colouring bounds and reduced points
 
 This file gives explicit elements of the congruence subgroup `New.BesselSeriesData.classUnipotent` of
-`New.Shape.Form.besselU` by Eichler's formula along isotropic basis vectors `e_a`. It also proves
-counting tools for the remaining terms: weighted sums are bounded by colouring, and the index of a
-scaled lattice is computed.
+`New.Shape.Form.besselU` by Eichler's formula along isotropic basis vectors `e_a`. It also
+bounds weighted sums by colouring for the remaining terms.
 Finally, every point at the infinite places is moved to a reduced point by exactly one coset of
 unipotent elements, so that the indicator of the reduced points is a partition of unity in boxes.
 
@@ -469,10 +469,7 @@ lemma classUnipotentFrameQuotient_spec {c : S.Classes} (u : S.classUnipotent c)
 end UnipotentElements
 
 /-!
-## Colouring bounds and the index of scaled lattices
-
-Here `New.submoduleIndex M M'` is the index of `M ⊓ M'` in `M'`, and `New.genIndex c` is `[Ô : c Ô]`
-for `c ∈ Ô`.
+## Bounds by colouring
 -/
 
 section ColouringCounts
@@ -516,25 +513,6 @@ lemma tsum_le_relIndex_pow_mul {A : Set α} [AddCommGroup β] (f : α → ι →
   · grw [encard_le_card]
     simp [relIndex, index]
   · simpa [colour, eq_iff_sub_mem, mem_addSubgroupOf] using congrFun hab i
-
-variable [Field E] [NumberField E] [IsCMField E] [HasPrimitiveRoot5040 E] {c : (𝔸f E)ˣ}
-
-/-- The index of `c Ô^ι` in the lattice `intVectors (Ô E) ι = Ô^ι` of integral vectors of finite
-adeles is `[Ô : c Ô] ^ card ι` (`genIndex c = [Ô : c Ô]`), for a unit `c` of the finite adeles that
-lies in `Ô`. -/
-lemma submoduleIndex_smul_intVectors (hc : ↑c ∈ Ô E) :
-    submoduleIndex (c • intVectors (Ô E) ι) (intVectors (Ô E) ι) = genIndex c.val ^ card ι := by
-  classical
-  -- `c Ô^ι` is the lattice spanned by the columns of the scalar matrix `c • 1`, whose determinant
-  -- is `c ^ card ι`.
-  simpa [colLattice, c.smul_def] using!
-    submoduleIndex_colLattice_intVectors (n := ι) (M := c • 1) (.smul hc .one)
-
-/-- For a unit `c` of the finite adeles that lies in `Ô`, the index of `c Ô^ι` in `Ô^ι` is not
-zero. -/
-lemma submoduleIndex_smul_ne_zero (hc : (c : 𝔸f E) ∈ Ô E) :
-    submoduleIndex (c • intVectors (Ô E) ι) (intVectors (Ô E) ι) ≠ 0 :=
-  mod_cast (submoduleIndex_smul_intVectors hc).trans_ne (pow_pos (genIndex_pos c) _).ne'
 
 end ColouringCounts
 

@@ -4,19 +4,20 @@
 
 | モジュール | 宣言 | 行数 |
 |---|---:|---:|
-| `ThetaFunction.FormalGroup.Exponent` | 49 | 527 |
-| `ThetaFunction.FormalGroup.ThetaProducts` | 16 | 360 |
-| `ThetaFunction.FormalGroup.FrobeniusCongruence` | 15 | 214 |
+| `ThetaFunction.CurveTheta.Exponent` | 49 | 527 |
+| `ThetaFunction.ThetaProducts.NormalForm` | 14 | 337 |
+| `ThetaFunction.CurveTheta.FrobeniusCongruence` | 15 | 214 |
 | `Setting.FieldTower` | 28 | 128 |
-| `ThetaFunction.FormalGroup.Resolution` | 13 | 106 |
+| `ThetaFunction.ThetaProducts.Resolution` | 13 | 106 |
 | `NumberTheory.Fields.CyclotomicDifferent` | 15 | 105 |
 | `Setting.FieldsAndPlaces` | 15 | 84 |
-| `ThetaFunction.FormalGroup.NormalForm` | 9 | 79 |
+| `ThetaFunction.General.CouplingNormalForm` | 9 | 79 |
 | `NumberTheory.Fields.PrimeDecomposition` | 7 | 66 |
+| `ThetaFunction.General.LinearSubstitution` | 2 | 23 |
 | `NumberTheory.Fields.PrimePartners` | 1 | 7 |
 | `Setting.CMConstants.CMCurve` | 1 | 4 |
 
-この段の閉包の Lib の宣言 878、そのうち一変数の正規形の閉包に無いもの **136**。フォルダごと：`Lib.ClassField.Places`（34）、`Lib.Adelic.FiniteAdeles`（31）、`Lib.General.Algebra`（28）、`Lib.General.NumberTheory`（18）、`Lib.ClassField.GaloisActions`（14）、`Lib.CM.FormalGroup`（5）、`Lib.CM.Integrality`（3）、`Lib.ClassField.GaloisCohomology`（2）、`Lib.General.Topology`（1）
+この段の閉包の Lib の宣言 871、そのうち一変数の正規形の閉包に無いもの **129**。フォルダごと：`Lib.ClassField.Places`（34）、`Lib.Adelic.FiniteAdeles`（31）、`Lib.General.Algebra`（21）、`Lib.General.NumberTheory`（18）、`Lib.ClassField.GaloisActions`（14）、`Lib.CM.FormalGroup`（5）、`Lib.CM.Integrality`（3）、`Lib.ClassField.GaloisCohomology`（2）、`Lib.General.Topology`（1）
 
 この段の New の宣言が直接使う、新しい Lib の定理（届く新しい宣言の多い順）：
 
@@ -31,10 +32,10 @@
 | `algebraMap_mem_Ô` | Lib.Adelic.FiniteAdeles.Basic | 7 | `IsIntegralAbove.coprimeDenominator_spec` |
 | `mem_Ô` | Lib.Adelic.FiniteAdeles.Basic | 6 | `div_pow_padicValNat_coprime_and_mul_mem_Ô` |
 | `instIsAlgClosureΩOfCharZero` | Lib.ClassField.Places.ProfiniteGalois | 6 | `Parameters.irreducible_cyclotomic` |
-| `Variety.IsAbsIntegrallyClosedLocal.toIsLocalRing` | Lib.General.Algebra.AbsIntegrallyClosed | 5 | `coeff_subst_linearSeries` |
 | `instIsGaloisGroupRingOfIntegers_lib` | Lib.ClassField.Places.ValuationSubrings | 4 | `Parameters.forall_map_galOfPlaceInt_eq_pow_iff` |
 | `CMLattice.hasSubst_translatedY_subst` | Lib.CM.Integrality.LogTheta | 4 | `CMLattice.rescale_mem_range_of_mem_multiSeriesRing` |
 | `map_star_CM` | Lib.Adelic.FiniteAdeles.Basic | 4 | `Parameters.star_sqrtNegDInE` |
 | `v_algebraMap_eq_one` | Lib.Adelic.FiniteAdeles.Basic | 4 | `div_pow_padicValNat_coprime_and_mul_mem_Ô` |
 | `CMType.toIsCMField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 4 | `Parameters.IsIdOrConjWithSign`、`Parameters.norm_conj_pow_sub_partner_le`、`Parameters.norm_pow_sub_conj_partner_le` |
+| `jet_monomial` | Lib.General.Algebra.FockPolynomialOperations | 3 | `coeff_subst_linearSeries` |
 

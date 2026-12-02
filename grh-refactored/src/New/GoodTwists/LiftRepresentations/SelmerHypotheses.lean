@@ -13,13 +13,9 @@ public import New.AutomorphicForm.ChosenLevelPlaces
 /-!
 # Bad places, ℓ-adic avatars and hypotheses on conjugate self-dual representations
 
-Fix data `D`, a prime `ℓ` and a descent pair `O` (`New.DescentPair`) with chosen places
-`O.chosenPlace`. This file introduces the bad places and the `ℓ`-adic avatars of characters of
-`U(1)`. It states the hypotheses on conjugate self-dual `ℓ`-adic representations `R` of the
-absolute Galois group of the CM field `D.E` under which Selmer groups are bounded: conjugate
-self-dual representations of given level, main summands and representations of a type. It also
-defines lift settings and the idempotents of tuples of types acting on forms. The two primes
-`p₀`, `p₁` of the data are `D.levelPrime 0` and `D.levelPrime 1`.
+Fix a CM field `E`, a prime `ℓ` and a descent pair `O`. The local conditions on conjugate
+self-dual representations keep track of the level, ramification and Hodge–Tate jumps.
+The lift settings impose the conditions at the chosen places on the type polynomials.
 
 ## Main definitions and results
 
@@ -53,7 +49,7 @@ noncomputable section
 /-!
 ## Bad places and ℓ-adic avatars of characters of U(1)
 
-For the data `D`, an embedding of `D.E` in `ℚ̄` (`New.Ω`) is fixed.
+Fix an embedding of `E` in `ℚ̄` (`New.Ω`).
 
 * `New.Selmer.avatar_conjGal_mul_avatar`: `μ(g^c) μ(g) = cyc(g)^{2j - k}`.
 -/
@@ -62,26 +58,7 @@ namespace New.Selmer
 
 open Matrix.GeneralLinearGroup Polynomial Units GaloisRep AlgHeckeChar WeilData AutChar.HasWeight
 
-variable {P : Parameters} (D : Data P) (ℓ : ℕ) [ThePrime ℓ]
-
-/-- `D.E` is a `New.CMFieldWithRoot5040`. Its embedding in `Ω` factors through the cyclotomic field
-of conductor `D.cyclotomicConductor`. -/
-noncomputable instance : CMFieldWithRoot5040 D.E :=
-  {((cycloField _).val.comp P.toCycloField).toAlgebra with}
-
-lemma _root_.New.Data.algebraMap_mem_cycloField (x : D.E) :
-    algebraMap D.E Ω x ∈ cycloField D.cyclotomicConductor :=
-  Subtype.prop (P.toCycloField x)
-
-/-! ### The Galois group and the bad places -/
-
-/-- The absolute Galois group of the field E of the data D: automorphisms of an algebraic
-closure of E fixing E. -/
-abbrev AbsGal : Type := Gal(Ω/D.E)
-
-/-- The set of finite places of E above one of the two primes p₀, p₁ of the data. -/
-def placesAboveM : Set (FinPlace D.E) :=
-  placesAbovePrimes D.E D.levelPrime
+variable {ℓ : ℕ} [ThePrime ℓ]
 
 /-- The finite places dividing the supplied nonzero modulus. -/
 noncomputable def badPlaces (E : Type) [Field E] [NumberField E] (modulus : ℕ)
@@ -98,27 +75,6 @@ lemma placesDividing_union_subset_badPlaces {E : Type} [Field E] [NumberField E]
   · simpa using w.asIdeal.mul_mem_right _ hp
   · have h_dvd : prime i ∣ prime 0 * prime 1 := by fin_cases i <;> simp
     exact w.asIdeal.mem_of_dvd (Nat.cast_dvd_cast ((h_dvd.mul_right N).mul_left p)) hi
-
-/-- Bad places for the principal and auxiliary levels of the admissible data. -/
-noncomputable abbrev admissibleBadPlaces : Finset (FinPlace D.E) :=
-  badPlaces D.E (ℓ * (D.M * D.N))
-
-/-- The coefficient prime and the two principal level primes occur in the bad places. -/
-lemma placesDividing_union_subset_admissibleBadPlaces :
-    placesDividing D.E ℓ ∪ placesAboveM D ⊆ admissibleBadPlaces D ℓ :=
-  placesDividing_union_subset_badPlaces ℓ D.levelPrime D.N
-
-variable {D ℓ}
-
-/-- A chosen place (`New.Data.IsChosen`) lies above `p₀` or `p₁`. -/
-lemma _root_.New.Data.IsChosen.mem_placesAboveM {v : FinPlace D.E} (hv : D.IsChosen v) :
-    v ∈ placesAboveM D :=
-  let ⟨i, _, h_above⟩ := D.isChosen_iff.1 hv
-  ⟨i, h_above⟩
-
-@[simp, grind =]
-lemma star_mem_placesAboveM {v : FinPlace D.E} : star v ∈ placesAboveM D ↔ v ∈ placesAboveM D := by
-  simp [placesAboveM, placesAbovePrimes]
 
 /-- Two distinct `N`-th roots of unity in `ℚ̄_ℓ` have distance at least `‖N‖`. -/
 lemma norm_natCast_le_norm_sub_of_pow_eq_one {x y : PadicAlgCl ℓ} {N : ℕ} :
@@ -147,12 +103,6 @@ lemma cyclotomicInv_frob {E : Type} [Field E] [EmbeddedNumberField E]
 variable [PadicIso ℓ]
 
 /-! ### Avatars and the cyclotomic character -/
-
-/-- The ℓ-adic avatar, through ι, of the base change to E of ϑ⁻¹: a character of the absolute
-Galois group of E with values in ℚ̄_ℓ. Here ι is the isomorphism of ℂ with ℚ̄_ℓ that the instance
-`New.PadicIso ℓ` fixes. -/
-noncomputable def _root_.New.Data.TameChar.invAvatar (ϑ : D.TameChar) : AbsGal D →* PadicAlgCl ℓ :=
-  (coeHom (PadicAlgCl ℓ)).comp (ϑ.hasWeight.inv.toAlgebraic 0 0).avatar
 
 section CharacterAvatars
 
@@ -255,24 +205,6 @@ lemma isLabelledAt_avatar {a : AutChar E} {e : NumberField.InfinitePlace E → �
 end CharacterAvatars
 
 end New.Selmer
-
-/-!
-## The chosen places of the level places
-
-For the level places L = `D.levelPlaces ϑ`, the chosen places of L are chosen in the sense of
-`New.Data.IsChosen`, lie above p₀ or p₁ and are outside the modulus of ϑ.
--/
-
-/-- Each chosen place of the level places `D.levelPlaces ϑ` is chosen in the sense of
-`New.Data.IsChosen`, the tame part of `ϑ` is trivial there, and it lies above `p₀` or `p₁`. -/
-lemma New.Selmer.isChosen_chosenPlace {P : Parameters} {D : Data P} (ϑ : D.TameChar)
-    (i : (D.levelPlaces ϑ).ChosenIndex) :
-    D.IsChosen ((D.levelPlaces ϑ).chosenPlace i) ∧
-    ϑ.tamePart ((D.levelPlaces ϑ).chosenPlace i) = 1 ∧
-    (D.levelPlaces ϑ).chosenPlace i ∈ placesAboveM D :=
-  have h_chosen : D.IsChosen ((D.levelPlaces ϑ).chosenPlace i) :=
-    D.isChosen_levelPlaces_chosenPlace ϑ i
-  ⟨h_chosen, ϑ.tamePart_eq_one_of_isChosen h_chosen, h_chosen.mem_placesAboveM⟩
 
 namespace New.Selmer
 
@@ -530,34 +462,6 @@ theorem IsMainSummandLike.eventually_span_eq_top_and_exists_eq_smul_one
   filter_upwards [hR.span_eq_top, hR.exists_scalar_cyclotomicChar] with O h_span h_scalar u hu
   exact ⟨h_span u hu, h_scalar u hu⟩
 
-/-- Let `R` be a main summand: an `ℓ`-adic representation of the Galois group of `E` with
-`R^c ≅ R^∨(1 - t)` on traces and Hodge–Tate jumps `J`, such that, among other conditions, the image
-of each lattice over a large coefficient ring `O` spans all matrices. Then the stable lattice is
-unique up to scalars, for all large `O`: if `R` has matrices `u g` over `O` in the basis `Q` and
-`u' g` over `O` in the basis `Q'`, then `Q' = α Q k` with a scalar `α` and `k` in `GL_n(O)`. -/
-theorem IsMainSummandLike.eventually_lattice_unique
-    (hR : IsMainSummandLike ramifiedPlaces level chosenGroupOrder ranks weights t J R) :
-    ∀ᶠ O : CoeffRing ℓ in Filter.atTop,
-      ∀ (u u' : Gal(Ω/E) →* Matrix n n O) (Q Q' : GL n (PadicAlgCl ℓ)),
-        (∀ g : Gal(Ω/E), (Q⁻¹ * R g * Q).val = (u g).map O.val.val) →
-        (∀ g : Gal(Ω/E), (Q'⁻¹ * R g * Q').val = (u' g).map O.val.val) →
-        ∃ (α : (PadicAlgCl ℓ)ˣ) (k : GL n O), Q'.val = α.val • (Q.val * k.val.map O.val.val) := by
-  -- The change of basis `Q⁻¹ * Q'` conjugates `u` to `u'`, and `u` spans all matrices over `O`.
-  filter_upwards [hR.span_eq_top] with O h_span u u' Q Q' hQ hQ'
-  have h_conj (g : Gal(Ω/E)) :
-      (Q⁻¹ * Q')⁻¹.val * (u g).map O.val.val * (Q⁻¹ * Q').val = (u' g).map O.val.val := by
-    have h_group : (Q⁻¹ * Q')⁻¹ * (Q⁻¹ * R g * Q) * (Q⁻¹ * Q') = Q'⁻¹ * R g * Q' := by group
-    rw [← hQ g, ← hQ' g, ← h_group, ← Units.val_mul, ← Units.val_mul]
-  obtain ⟨α, k, h_eq⟩ := exists_eq_smul_of_conj_eq (h_span u ⟨Q, hQ⟩) (Q⁻¹ * Q') h_conj
-  exact ⟨α, k, by rw [← Matrix.mul_smul, ← h_eq, Units.val_mul, Units.mul_inv_cancel_left]⟩
-
-/-- Main-summand conditions specialized to the level and weights of the admissible data. -/
-abbrev AdmissibleMainSummandLike {P : Parameters} (D : Data P)
-    {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {n : Type} [Fintype n] [DecidableEq n]
-    (t : ℕ) (J : (D.E →+* ℂ) → Multiset ℤ) (R : GalRep ℓ D.E n) : Prop :=
-  IsMainSummandLike (placesAboveM D) ⟨D.levelPrime, {w | D.IsChosen w}⟩ D.chosenGroupOrder
-    ⟨D.r, D.t, D.m, D.k⟩ ⟨D.halfGap, D.liftWeight⟩ t J R
-
 end MainSummands
 
 /-!
@@ -719,28 +623,6 @@ lemma IsLiftSetting.chosenPlace_mem
 
 end LiftSettings
 
-section AptTupleDefs
-
-open Polynomial Fintype Set GaloisRep AlgHeckeChar AutChar
-
-variable {ℓ : ℕ} [ThePrime ℓ] {P : Parameters} {D : Data P} [PadicIso ℓ] {r n : Type}
-  {m : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]
-
-/-! ### The normalising character -/
-
-variable (O : DescentPair D.E r n) (k : ℕ) (J : (D.E →+* ℂ) → Multiset ℤ)
-  (c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]) (S : Set (FinPlace D.E))
-  (R : GalRep ℓ D.E m)
-
-/-! ### Scaled type polynomials -/
-
-/-- Lift setting specialized to the chosen places and tame characters of the admissible data. -/
-abbrev AdmissibleLiftSetting (ϑ : D.Twist) :=
-  IsLiftSetting D.levelPrime {w | D.IsChosen w} D.chiMLocal D.m D.r D.t O c
-    (D.levelPlaces ϑ) ϑ.tamePart
-
-end AptTupleDefs
-
 section MainSummandTraces
 
 open Fintype Polynomial GaloisRep Units
@@ -764,12 +646,6 @@ def IsMainSummand (ramifiedPlaces : Set (FinPlace E)) (level : LiftLevel E)
       Attached H S → HasLiftTrace ((coeHom (PadicAlgCl ℓ)).comp (hϑ.inv.toAlgebraic 0 0).avatar)
         R V.rankDiff (normalisedRep V S)
 
-/-- The main-summand trace criterion for the level and weights of the admissible data. -/
-abbrev AdmissibleMainSummand {P : Parameters} {D : Data P} (O : DescentPair D.E r n)
-    (z : FinPlace D.E → ℕ → ℂ) (R : GalRep ℓ D.E r) : Prop :=
-  IsMainSummand (placesAboveM D) ⟨D.levelPrime, {w | D.IsChosen w}⟩ D.chosenGroupOrder
-    ⟨D.r, D.t, D.m, D.k⟩ ⟨D.halfGap, D.liftWeight⟩ O z R
-
 /-- Local conditions for a descent pair and labels at the specified level and rank bounds. -/
 abbrev LiftLevel.IsLiftSetting (level : LiftLevel E) (ranks : LiftRankBounds)
     (ω : (w : FinPlace E) → MulChar (ResField w) ℂ)
@@ -783,9 +659,7 @@ end MainSummandTraces
 ## Lift settings and label idempotents
 
 Small facts used with a descent pair `O` (`New.DescentPair`) and a tuple `c` of polynomials over the
-residue fields at the places `O.chosenPlace i`. Only `New.Selmer.IsLiftSetting.card_le` and
-`New.Selmer.IsLiftSetting.isChosen_chosenPlace` assume that the tuple is a lift setting for a twist
-(`New.Selmer.IsLiftSetting`). The other facts hold for any tuple `c`.
+residue fields at the places `O.chosenPlace i`. The facts hold for any tuple `c`.
 
 * `New.Selmer.IsLiftSetting.isSymmetric_typeProjection`,
   `New.Selmer.IsLiftSetting.typeProjection_eq_self_of_mem_range`,
@@ -793,36 +667,6 @@ residue fields at the places `O.chosenPlace i`. Only `New.Selmer.IsLiftSetting.c
   `typeProjection O c` is self-adjoint and fixes its range. Its range is stable under the Hecke
   polynomials `O.heckePolyOnForms` off the level.
 -/
-
-section AptTuples
-
-open Fintype GaloisRep Gf Module.End LinearMap
-
-variable {P : Parameters} {D : Data P}
-  {r n : Type} [Fintype r] [DecidableEq r] [Fintype n]
-
-section Labels
-
-variable {O : DescentPair D.E r n}
-  {c : (i : O.ChosenIndex) → Polynomial (ResField (O.chosenPlace i))} {ϑ : D.Twist}
-
-/-- If the labels `c` form a lift setting for the twist `ϑ` (`New.Selmer.IsLiftSetting`), the
-dimension `card n` of the space `V` of the descent pair is at most twice the rank
-`D.n D.m = D.k + D.m * (D.t + 1)`. -/
-lemma IsLiftSetting.card_le (hc : AdmissibleLiftSetting O c ϑ) : card n ≤ 2 * D.n D.m := by
-  -- `card n ≤ D.r + D.t` with `D.t = 5 * D.r`, while `D.n D.m ≥ D.m * D.t ≥ 10000 * D.t`.
-  have h_card : card n ≤ D.r + D.t := by grind [hc.rank_le]
-  grind [Data.n, mul_le_mul_left D.ten_thousand_le_m D.t]
-
-/-- If the labels `c` form a lift setting for the twist `ϑ` (`New.Selmer.IsLiftSetting`), every
-place `O.chosenPlace i` of the descent pair is chosen in the sense of `New.Data.IsChosen`. -/
-lemma IsLiftSetting.isChosen_chosenPlace (hc : AdmissibleLiftSetting O c ϑ) (i : O.ChosenIndex) :
-    D.IsChosen (O.chosenPlace i) := by
-  exact hc.chosenPlace_mem i
-
-end Labels
-
-end AptTuples
 
 section LabelIdempotents
 

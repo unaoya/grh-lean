@@ -1,7 +1,8 @@
 module
 
+public import New.LowerBound.RegularFamily.LevelGroupOrders
 public import New.GoodTwists.Denominators.DenominatorBound
-public import New.GoodTwists.LocalExponents
+public import New.LowerBound.RegularFamily.LocalExponents
 public import New.LowerBound.RegularFamily.CrystallineDefectData
 
 /-! # Odd classes and valuation allowances for the admissible level -/
@@ -29,28 +30,25 @@ lemma eventually_length_shaOdd_le [ThePrime ℓ] : ∀ᶠ O : CoeffRing ℓ in a
 
 variable {D ℓ}
 
-/-- Let `1 ≤ r' ≤ D.r` and `t' ≤ D.t`. Let `sel` and `ram` be at most the allowance
-`e'_ℓ = twistError ℓ D`. Then `sel + 2 t' ram + r' loc_ℓ + e_ℓ + v_ℓ(N) ≤ r' β_ℓ`. Here
-`N = D.chosenGroupOrder` is a product of orders of general linear groups over residue fields,
-`loc_ℓ = localDefectBound D ℓ` bounds the local defect above `ℓ` per unit of rank,
-`e_ℓ = denominatorError D ℓ` is an error term, and `β_ℓ = clearingBound D ℓ` is by definition
-`loc_ℓ + (1 + 2 D.t) e'_ℓ + e_ℓ + v_ℓ(N)`. -/
-lemma add_denominatorError_le_mul_clearingBound {r' t' : ℕ} (hr' : r' ∈ Set.Icc 1 D.r)
-    (ht' : t' ≤ D.t) {sel ram : ℝ≥0∞} (h_sel : sel ≤ twistError ℓ D)
-    (h_ram : ram ≤ twistError ℓ D) :
+/-- Each valuation contribution is bounded separately before normalising by the actual
+rank `r'`: the Selmer length, the ramification with coefficient `2 t'`, the local defect
+with coefficient `r'`, the Ribet error and the stabiliser order. -/
+lemma add_denominatorError_le_mul_clearingBound {r' t' : ℕ} (hr' : 1 ≤ r')
+    (ht' : t' ≤ D.t) {sel ram : ℝ≥0∞} (h_sel : sel ≤ twistedSelmerLengthBound ℓ D)
+    (h_ram : ram ≤ twistRamificationAllowance ℓ) :
     sel + 2 * t' * ram + r' * localDefectBound D ℓ + denominatorError D ℓ +
       padicValNat ℓ D.chosenGroupOrder ≤ r' * clearingBound D ℓ := by
-  set err : ℝ≥0∞ := ↑(twistError ℓ D)
+  set selBound : ℝ≥0∞ := ↑(twistedSelmerLengthBound ℓ D)
+  set ramBound : ℝ≥0∞ := ↑(twistRamificationAllowance ℓ)
   set loc : ℝ≥0∞ := ↑(localDefectBound D ℓ)
   set v : ℝ≥0∞ := ↑(padicValNat ℓ D.chosenGroupOrder)
-  have h_one : (1 : ℝ≥0∞) ≤ r' := Nat.one_le_cast.2 hr'.1
+  have h_one : (1 : ℝ≥0∞) ≤ r' := Nat.one_le_cast.2 hr'
   calc
-    _ ≤ err + 2 * D.t * err + r' * loc + denominatorError D ℓ + v := by gcongr
-    _ = r' * loc + 1 * ((1 + 2 * D.t) * err + denominatorError D ℓ + v) := by ring
-    _ ≤ r' * loc + r' * ((1 + 2 * D.t) * err + denominatorError D ℓ + v) := by gcongr
+    _ ≤ selBound + 2 * D.t * ramBound + r' * loc + denominatorError D ℓ + v := by gcongr
+    _ = r' * loc + 1 * (selBound + 2 * D.t * ramBound + denominatorError D ℓ + v) := by ring
+    _ ≤ r' * loc + r' * (selBound + 2 * D.t * ramBound + denominatorError D ℓ + v) := by gcongr
     _ = r' * clearingBound D ℓ := by
-      simp [clearingBound, err, loc, v, mul_add,
-        add_assoc]
+      simp [clearingBound, selBound, ramBound, loc, v, mul_add, add_assoc]
 
 end Constants
 

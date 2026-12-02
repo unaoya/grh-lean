@@ -2,7 +2,7 @@ module
 
 public import New.GoodTwists.Denominators.HeckeStrings
 public import New.GoodTwists.Denominators.RibetElement
-public import New.GoodTwists.FirstOrder.TrianglePrimes
+public import New.GoodTwists.PrimeTriangles.TrianglePrimes
 public import New.GoodTwists.LiftRepresentations.BaseLevelOfLabel
 public import New.ThetaLift.DescentPairSplitPlaces
 

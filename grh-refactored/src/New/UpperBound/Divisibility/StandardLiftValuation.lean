@@ -8,7 +8,7 @@ public import New.ThetaLift.Chain.ChainValuation
 public import New.AutomorphicForm.MarkedHeckeOperators
 public import New.ThetaLift.RankTwistSpaceCharacter
 public import New.UpperBound.Divisibility.GainComparison
-public import New.ThetaLift.Chain.SchurJetGauge
+public import New.ThetaLift.Kernels.SchurJetGauge
 
 /-!
 # Divisibility of a lift with a standard datum

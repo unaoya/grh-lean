@@ -1,5 +1,6 @@
 module
 
+public import New.LowerBound.RegularFamily.LevelGroupOrders
 public import New.GoodTwists.LiftRepresentations.LevelAndWeights
 public import New.GoodTwists.LiftRepresentations.AttachedRepresentations
 

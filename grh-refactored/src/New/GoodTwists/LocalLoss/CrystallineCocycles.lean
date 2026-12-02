@@ -189,7 +189,8 @@ divides this number, then `n ≤ crystallineLoss h b ℓ`. -/
 lemma New.Selmer.le_crystallineLoss_of_pow_dvd {ℓ h b n : ℕ} [ThePrime ℓ]
     (hn : ℓ ^ n ∣ (2 * b)! * (∏ k ∈ Ioc (b - 30 * h ^ 3) (b + 30 * h ^ 3), k) ^ h ^ 3) :
     n ≤ crystallineLoss h b ℓ := by
-  rwa [crystallineLoss, ← padicValNat_dvd_iff_le (by simp [factorial_ne_zero, prod_eq_zero_iff])]
+  rwa [crystallineLoss, crystallineLossInteger,
+    ← padicValNat_dvd_iff_le (by simp [factorial_ne_zero, prod_eq_zero_iff])]
 
 /-- The bound `2 b < ℓ (crystallineLoss h b ℓ + 1)` on the crystalline loss `crystallineLoss h b ℓ`,
 the `ℓ`-adic valuation of `(2 b)! (∏ k) ^ h³`, where `k` runs over the positive integers in

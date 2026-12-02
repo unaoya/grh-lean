@@ -13,11 +13,11 @@ public import New.NumberTheory.Fields.ChosenIdeles
 public import New.YoungDiagram.TargetParameter
 public import New.AutomorphicForm.Levels.TwistLevels
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
-public import New.AutomorphicForm.Forms
+public import New.AutomorphicForm.FormSpaces.PrincipalForms
 public import New.ThetaLift.RowLiftData
 public import Lib.Weil.Seesaw
 public import New.ThetaLift.AuxiliaryPair
-public import New.ThetaFunction.Vacuum.IntegralVacuum
+public import New.ThetaFunction.SpaceTheta.VacuumData
 public import New.YoungDiagram.LiftIndicesAndLabels
 public import New.ThetaLift.LiftLawsModuloN
 public import New.NumberTheory.Fields.SplitLevel.Residues
@@ -48,7 +48,7 @@ public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights
 public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
-public import New.Lattice.GradedLattices
+public import New.AutomorphicForm.Spaces.GradedLattices
 public import New.ThetaLift.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
@@ -360,6 +360,11 @@ lemma orderedSubdiagonalMatching_spec (j : ℕ) :
   letI := LinearOrder.lift' (D.gridIndexNumber true j (j + 1)) (D.gridIndexNumber true j (j + 1)).injective
   letI := LinearOrder.lift' (D.gridIndexNumber false (j + 1) j) (D.gridIndexNumber false (j + 1) j).injective
   equivOfNegCountEq_spec (subdiagonalCardEq (D := D) j) (subdiagonalNegCountEq (D := D) j)
+
+/-- The space `Ỹ^(j+1)_j` is the space `Y^(j+1)_j` with its basis renumbered by the ordered sign matching. -/
+lemma gridSpace_subdiagEquiv (D : Data P) (j : ℕ) : D.gridSpace 0 true j (j + 1) =
+    (D.gridSpace 0 false (j + 1) j).reindex (orderedSubdiagonalMatching (D := D) j).symm (orderedSubdiagonalMatching_spec (D := D) j) :=
+  by cases j <;> exact signedSpace_eq_reindex _ rfl
 
 /-! ### Transposed lifts and lifts -/
 
@@ -695,17 +700,31 @@ lemma sum_tuplesOn_insert {edges : Finset (GridNode × GridNode)} {e : GridNode 
     · simp [updateFinset, hi, hw]
     · simp [updateFinset, hi, hw, mem_tuplesOn.1 hS i hw]
 
-/-- A sum over the tuples supported on `w` does not change when each tuple is moved by a family of
-invertible matrices at the nodes. -/
+/-- The right action of a node family permutes the tuples supported on the edges `w`.
+Its inverse is the action of the inverse node family. -/
+def tupleActionEquiv (g : NodeFamily ϑ) : (tuplesOn ϑ w) ≃ (tuplesOn ϑ w) :=
+  let mapTuple (h : NodeFamily ϑ) (S : tuplesOn ϑ w) : tuplesOn ϑ w :=
+    ⟨tupleAction h S, mem_tuplesOn.2 fun e he ↦ by simp [tupleAction, mem_tuplesOn.1 S.property e he]⟩
+  { toFun := mapTuple g
+    invFun := mapTuple g⁻¹
+    left_inv := fun S ↦ Subtype.ext (by simp [mapTuple, ← tupleAction_mul, tupleAction_one])
+    right_inv := fun S ↦ Subtype.ext (by simp [mapTuple, ← tupleAction_mul, tupleAction_one]) }
+
+/-- Evaluation of the permutation gives the same matrix action on the underlying tuple. -/
+lemma tupleActionEquiv_apply_val (g : NodeFamily ϑ) (S : tuplesOn ϑ w) :
+    (tupleActionEquiv g S).val = tupleAction g S.val := rfl
+
+/-- A sum over the tuples supported on `w` does not change under the node-family permutation. -/
 lemma sum_tuplesOn_tupleAction {M : Type*} [AddCommMonoid M] (g : NodeFamily ϑ)
     (F : EdgeTuple ϑ → M) :
     ∑ S ∈ tuplesOn ϑ w, F (tupleAction g S) = ∑ S ∈ tuplesOn ϑ w, F S := by
-  have h_mem (g : NodeFamily ϑ) (S : EdgeTuple ϑ) (hS : S ∈ tuplesOn ϑ w) :
-      tupleAction g S ∈ tuplesOn ϑ w :=
-    mem_tuplesOn.2 fun e he ↦ by simp [tupleAction, mem_tuplesOn.1 hS e he]
-  exact sum_nbij' (tupleAction g) (tupleAction g⁻¹) (h_mem g) (h_mem g⁻¹)
-    (fun S _ ↦ by simp [← tupleAction_mul, tupleAction_one])
-    (fun S _ ↦ by simp [← tupleAction_mul, tupleAction_one]) fun _ _ ↦ rfl
+  calc
+    _ = ∑ S : tuplesOn ϑ w, F (tupleAction g S.val) :=
+      (sum_coe_sort (tuplesOn ϑ w) (fun S ↦ F (tupleAction g S))).symm
+    _ = ∑ S : tuplesOn ϑ w, F S.val := by
+      simpa only [tupleActionEquiv_apply_val] using
+        (tupleActionEquiv (w := w) g).sum_comp (fun S ↦ F S.val)
+    _ = _ := sum_coe_sort (tuplesOn ϑ w) F
 
 /-- For a path datum `Ψ` for the edges `w` and an admissible family `g`, the sum over
 `S ∈ tuplesOn ϑ w` of `Ψ S * f (tupleAction g S)` equals `edgeCharProd g w` times the sum of

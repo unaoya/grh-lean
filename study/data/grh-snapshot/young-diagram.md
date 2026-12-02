@@ -4,11 +4,11 @@
 
 一般論：Lib のフォルダ `Lib.GLn.SchurModule`（宣言 328、モジュール 11）。
 
-### 1. 図形を直接使う宣言：263（主張・型に出る 223、中身だけ 40）
+### 1. 図形を直接使う宣言：261（主張・型に出る 221、中身だけ 40）
 
 | フォルダ | 主張・型に出る | 中身だけ |
 |---|---:|---:|
-| `UpperBound.Divisibility` | 27 | 5 |
+| `UpperBound.Divisibility` | 25 | 5 |
 | `UpperBound.Seesaw` | 23 | 1 |
 | `AutomorphicForm.RamifiedSourceForms` | 23 | 0 |
 | `ThetaLift.ColumnLiftData` | 18 | 3 |
@@ -29,15 +29,16 @@
 | `AutomorphicForm.RamifiedShortSpanning` | 5 | 0 |
 | `ThetaLift.ChainDatumExpansion` | 3 | 1 |
 | `ThetaLift.RamifiedLiftVanishing` | 4 | 0 |
-| `AutomorphicForm.SourceForms` | 3 | 0 |
 | `ThetaLift.FinalRestriction` | 3 | 0 |
 | `AutomorphicForm.MarkedHeckeOperators` | 2 | 0 |
+| `AutomorphicForm.SourceForms` | 2 | 0 |
 | `BesselPoincare.AmplitudeBlocks` | 0 | 2 |
 | `MainInequality.Application` | 1 | 1 |
 | `UpperBound.ProjectedPoincareNorm` | 2 | 0 |
+| `AutomorphicForm.Spaces` | 1 | 0 |
 | `YoungDiagram.MarkedDiagramCounts` | 1 | 0 |
 | `YoungDiagram.Weights` | 1 | 0 |
-| `AutomorphicForm.ClassCounts` | 1 | 0 |
+| `AutomorphicForm.FormSpaces` | 1 | 0 |
 | `UpperBound.TheoremASpanning` | 1 | 0 |
 | `YoungDiagram.SourceDiagramBoxes` | 1 | 0 |
 | `MainInequality.MainInequality` | 0 | 1 |
@@ -64,9 +65,9 @@
 | `ramifiedSourceProjection` | AutomorphicForm.RamifiedSourceForms.RamificationProjection:345 | The projection `∏ w, (1 - q_w)` on source forms, with `q_w` the average of the first `N - 1` powers of the central action of `D.scalingGenerator w`. |
 | `ramifyingOp` | AutomorphicForm.RamifiedSourceForms.RamificationProjection:404 | The product over `w ∈ s` of the operators `1 - z_w` on source forms, where `z_w = D.scalingGenerator w` acts through `D.centralRep`. |
 | `scalingPrimitive` | AutomorphicForm.RamifiedSourceForms.ScalingPrimitives:59 | Cyclic primitive of a form at the chosen scaling generator. |
-| `FormX` | AutomorphicForm.SourceForms:25 | Smooth algebraic forms on `X_j` of weight (`D.columnCount`, `D.lastEntry j`). |
-| `LevelFormX` | AutomorphicForm.SourceForms:29 | Algebraic forms on `X_j` of weight (`D.columnCount`, `D.lastEntry j`) fixed by `D.levelX j`. |
-| `SourceForm` | AutomorphicForm.SourceForms:33 | The source forms on `X₀`, fixed by the initial level `D.levelX 0`. |
+| `LevelFormX` | AutomorphicForm.SourceForms:26 | Algebraic forms on `X_j` of weight (`D.columnCount`, `D.lastEntry j`) fixed by `D.levelX j`. |
+| `SourceForm` | AutomorphicForm.SourceForms:30 | The source forms on `X₀`, fixed by the initial level `D.levelX 0`. |
+| `FormX` | AutomorphicForm.Spaces.Forms:31 | Smooth algebraic forms on `X_j` of weight (`D.columnCount`, `D.lastEntry j`). |
 | `scaledPoincare` | BesselPoincare.AmplitudeBlocks:59 | The Poincaré map times `D.poincareScale`, in the coordinates `D.sourceFormCoords` of the source forms, whose standard inner product serves as the inner product of the source. |
 | `sourceFormCoords` | BesselPoincare.LevelAndVolume:130 | The isomorphism that applies the central translation by `D.latticeScale 0` to a source form on X₀ and takes its values at the class representatives, in the coordinates of the Bessel systems. |
 | `besselAveragePoint` | BesselPoincare.LocalBesselSystems:288 | The real point at which the normalized Bessel average is formed. |
@@ -87,52 +88,52 @@
 | `restrictToY` | ThetaLift.ColumnLiftData:439 | The restriction of algebraic forms from X_m to Y_m: restrict to points diag(h,1), apply the branching matrix, and multiply by ∏_τ τ(π̄)^{−n_τ}, τ read as its embedding in the CM type. |
 | `restrictToYOfEq` | ThetaLift.ColumnLiftData:628 | The restriction map `restrictToY` on forms on `X_l`, for a number `l` equal to `m`. |
 | `restrictedChain` | ThetaLift.ColumnLiftData:549 | The combination `Ψ` of the chains of `m` lifts whose data are translates of the integral vacuum, followed by the restriction to `Y_m`. |
-| `restrictToFormY` | ThetaLift.FinalRestriction:25 | The restriction from the forms `D.FormX M` on `X_m` to the forms `D.FormY M` of the lower chain on `Y_m`: it is `D.restrictToY`, read in automorphic forms. |
-| `topRestrictionCoefficient` | ThetaLift.FinalRestriction:32 | The coefficient of the top restriction period, including the normalization of the Weyl inner product and the branching power of the CM generator. |
+| `restrictToFormY` | ThetaLift.FinalRestriction:26 | The restriction from the forms `D.FormX M` on `X_m` to the forms `D.FormY M` of the lower chain on `Y_m`: it is `D.restrictToY`, read in automorphic forms. |
+| `topRestrictionCoefficient` | ThetaLift.FinalRestriction:33 | The coefficient of the top restriction period, including the normalization of the Weyl inner product and the branching power of the CM generator. |
 | `liftTargetRep` | UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes:68 | The action `b ↦ ω (1, b)` of the finite unitary group of `X_{j+1}` on the data of the lift from `X_j` to `X_{j+1}`. |
 | `divisibilityBound` | UpperBound.Divisibility.GainComparison:47 | The divisibility bound at `p` of stage `j`, for a set `ev` of places. |
 | `localSourceColengthExponent` | UpperBound.Divisibility.LocalDivisibility:86 | The exponent of `p` in the colength bound for `localSourceModule`. |
 | `localSourceModule` | UpperBound.Divisibility.LocalDivisibility:96 | The local source module, using the full mark at exceptional primes and the Up operator at the level. |
-| `neighborLiftGaugeExponent` | UpperBound.Divisibility.NeighborLiftValuation:26 | The loss of the lift from `X_j` to `X_{j+1}` evaluated at a neighbor: `𝔯 = D.ceilLogLifts p` for each low column (height below `n_{j+1}` and different from one) at a place of `placesInducing Λ`, less the divisibility bound for the set `plac |
+| `neighborLiftGaugeExponent` | UpperBound.Divisibility.NeighborLiftValuation:372 | The loss of the lift from `X_j` to `X_{j+1}` evaluated at a neighbor: `𝔯 = D.ceilLogLifts p` for each low column (height below `n_{j+1}` and different from one) at a place of `placesInducing Λ`, less the divisibility bound for the set `plac |
 | `projectedPoincareAt` | UpperBound.ProjectedPoincare:32 | Apply the Poincaré map at the real point `g₀` with the coefficient `t₀` to a ramified source form divided by `scale`. |
 | `scaledInclusion` | UpperBound.ProjectedPoincare:25 | The inclusion of the ramified source forms, multiplied by the inverse of `scale`. |
 | `integralRamifiedAt` | UpperBound.ProjectedPoincareIndex:80 | The ramified source forms integral at the single place `ι`. |
-| `IsSeesawScale` | UpperBound.Seesaw.SeesawIdentity:287 | A unit `scale` normalizes the seesaw identity for the source coefficient `t` and point `g` when it gives the identity with a chain datum for every tame character. |
-| `unfoldedPeriod` | UpperBound.Seesaw.SeesawIdentity:71 | The integral `Ξ_{k+1}` of the product `𝒲_{k+1} z` over `R_{k+1}(F) \ G_{k+1}(𝔸)`, where `𝒲_{k+1} = unfoldStage ϑ t φ ξ y k hk Y` is the function on `G_{k+1}` left by the first `k + 1` steps of unfolding for the source form `φ`, the linear f |
+| `IsSeesawScale` | UpperBound.Seesaw.SeesawIdentity:288 | A unit `scale` normalizes the seesaw identity for the source coefficient `t` and point `g` when it gives the identity with a chain datum for every tame character. |
+| `unfoldedPeriod` | UpperBound.Seesaw.SeesawIdentity:72 | The integral `Ξ_{k+1}` of the product `𝒲_{k+1} z` over `R_{k+1}(F) \ G_{k+1}(𝔸)`, where `𝒲_{k+1} = unfoldStage ϑ t φ ξ y k hk Y` is the function on `G_{k+1}` left by the first `k + 1` steps of unfolding for the source form `φ`, the linear f |
 | `unfoldStage` | UpperBound.Seesaw.UnfoldingStageEvaluation:112 | The function `𝒲_{k+1}` on `U(Y_{k+1})` that the first `k + 1` unfolding steps leave. |
 | `unfoldStageOn` | UpperBound.Seesaw.UnfoldingStageEvaluation:103 | The function on `R_k` that enters step `k + 1` of the unfolding: `𝒲_φ` for `k = 0`, and `γ ↦ 𝒲_k (γ g_k)` with `g_k = (ξ k, y k)` for `k > 0`. |
-| `jetMapConjugateExponent` | UpperBound.Size.ChainSize:29 | The norm exponent for one translate, from the vacuum bound, the number of jet variables, and the Schur growth exponent of the rows. |
-| `rowMainLength` | YoungDiagram.RowSize:42 | The main length of row `i` at `τ`. |
-| `rowSizeSum` | YoungDiagram.RowSize:83 | The sum of `s_∞ = D.jetSize` over the lengths of the first `n_j = D.n j` rows, at all infinite places `τ`, of the Young diagrams of the weight of the lift from `X_j` to `X_{j+1}`. |
+| `jetMapConjugateExponent` | UpperBound.Size.ChainSize:30 | The norm exponent for one translate, from the vacuum bound, the number of jet variables, and the Schur growth exponent of the rows. |
+| `longRowMainLength` | YoungDiagram.RowSize:42 | The main length of the long row. |
+| `rowSizeSum` | YoungDiagram.RowSize:91 | The sum of `s_∞ = D.jetSize` over the lengths of the first `n_j = D.n j` rows, at all infinite places `τ`, of the Young diagrams of the weight of the lift from `X_j` to `X_{j+1}`. |
 | `columnsY` | YoungDiagram.WeightColumns:51 | The number of columns of height `h` at `τ` of the weight on `Y_m`, for `h < n_m - 1` (see `weightY_eq`): the kept columns of height `h`, and the columns of height `h + 1` of the weight on `X_m` that are not kept. |
 
-### 2. 図形に依存する宣言（推移的）：388（New 388、New 全体 11674 の 3%）
+### 2. 図形に依存する宣言（推移的）：388（New 388、New 全体 11716 の 3%）
 
 | フォルダ（New） | 図形に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
-| `UpperBound.Divisibility` | 37 | 75 | 49% |
+| `UpperBound.Divisibility` | 35 | 79 | 44% |
 | `ThetaLift.ColumnLiftData` | 28 | 55 | 51% |
 | `UpperBound.Seesaw` | 25 | 93 | 27% |
-| `ThetaLift.Chain` | 24 | 82 | 29% |
+| `ThetaLift.Chain` | 24 | 38 | 63% |
 | `AutomorphicForm.RamifiedSourceForms` | 23 | 53 | 43% |
 | `BesselPoincare.LevelAndVolume` | 22 | 26 | 85% |
 | `BesselPoincare.LocalBesselSystems` | 14 | 29 | 48% |
 | `UpperBound.Size` | 14 | 19 | 74% |
 | `LowerBound.ChainDeterminants` | 13 | 148 | 9% |
 | `AutomorphicForm.HeckeEdgeCoordinates` | 12 | 16 | 75% |
-| `AutomorphicForm.Levels` | 12 | 78 | 15% |
+| `AutomorphicForm.Levels` | 12 | 53 | 23% |
 | `BesselPoincare.FrameMass` | 10 | 21 | 48% |
 | `BesselPoincare.AmplitudeBlocks` | 9 | 9 | 100% |
 | `YoungDiagram.TruncatedDiagramCounts` | 9 | 16 | 56% |
 | `YoungDiagram.WeightColumns` | 9 | 19 | 47% |
-| `LowerBound.AuxiliaryForms` | 9 | 359 | 3% |
+| `LowerBound.AuxiliaryForms` | 9 | 358 | 3% |
+| `YoungDiagram.RowSize` | 9 | 13 | 69% |
 | `BesselPoincare.Map` | 8 | 8 | 100% |
 | `YoungDiagram.WeightParameters` | 8 | 32 | 25% |
 | `ThetaLift.GoodProjectionLifts` | 7 | 9 | 78% |
 | `ThetaLift.ChainDatumExpansion` | 7 | 29 | 24% |
 | `UpperBound.ProjectedPoincareIndex` | 7 | 7 | 100% |
-| `YoungDiagram.RowSize` | 7 | 10 | 70% |
-| `ThetaLift.RowChain` | 7 | 38 | 18% |
+| `ThetaLift.RowChain` | 7 | 35 | 20% |
 | `AutomorphicForm.BesselPeriod` | 6 | 6 | 100% |
 | `AutomorphicForm.RamifiedShortSpanning` | 5 | 10 | 50% |
 
@@ -156,18 +157,17 @@
 | 下界 C | `integral_forms_long_of_signedIndexAtLe` | ○ | ○ | 303 |
 | 主不等式 | `star_inequality` | ○ | ○ | 318 |
 
-### 4. 一般論 `Lib.GLn.SchurModule` を直接使う New の宣言：855
+### 4. 一般論 `Lib.GLn.SchurModule` を直接使う New の宣言：857
 
 | フォルダ | 数 |
 |---|---:|
 | `LowerBound.AuxiliaryForms` | 56 |
 | `ThetaLift.HeckeValues` | 50 |
 | `LowerBound.ComparisonOperators` | 46 |
-| `GoodTwists.FirstOrder` | 36 |
+| `GoodTwists.AuxiliaryHecke` | 35 |
 | `LowerBound.ComparisonGeometry` | 34 |
 | `ThetaLift.Norms` | 30 |
 | `GoodTwists.LiftRepresentations` | 28 |
-| `ThetaLift.Chain` | 27 |
 | `AutomorphicForm.RamifiedSourceForms` | 26 |
 | `LowerBound.FalseLifts` | 24 |
 | `ElementaryDivisors.Edges` | 24 |
@@ -176,10 +176,11 @@
 | `LowerBound.CarrierForms` | 22 |
 | `ThetaLift.AuxiliaryPair` | 21 |
 | `UpperBound.Divisibility` | 20 |
+| `PoincareMap.Series` | 20 |
 | `GoodTwists.Denominators` | 19 |
-| `PoincareMap.Series` | 17 |
+| `ThetaLift.Chain` | 18 |
 | `ThetaLift.ColumnLiftData` | 16 |
 | `JetEstimates.Divisibility` | 15 |
 
-よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（1792）、`SchurOrthogonality`（193）、`GramMatrix`（139）、`SchurMatrix`（125）、`WeightRepresentation`（48）、`WeylKernel`（48）、`SchurNorm`（19）、`TensorModel`（17）、`Polarisation`（4）
+よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（1798）、`SchurOrthogonality`（193）、`GramMatrix`（141）、`SchurMatrix`（125）、`WeightRepresentation`（48）、`WeylKernel`（48）、`SchurNorm`（19）、`TensorModel`（17）、`Polarisation`（4）
 

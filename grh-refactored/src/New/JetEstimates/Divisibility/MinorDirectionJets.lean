@@ -4,7 +4,7 @@ public import New.YoungDiagram.TruncatedDiagramCounts
 public import New.YoungDiagram.ProductsOfMinors
 public import New.NumberTheory.Size.FactorialValuation
 public import New.JetEstimates.Divisibility.NullFrames
-public import New.ThetaFunction.FormalGroup.ThetaProducts
+public import New.ThetaFunction.ThetaProducts.NormalForm
 
 /-!
 # Jets after row substitutions in products of minors

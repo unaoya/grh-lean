@@ -4,7 +4,7 @@ public import New.LowerBound.RegularFamily.ProjectionForLifts
 public import New.LowerBound.RegularFamily.MainSummands
 public import New.LowerBound.RegularFamily.Twisting.TwistingTheorem
 public import New.ThetaLift.HeckeValues.CentralAction
-public import New.GoodTwists.LocalExponents
+public import New.LowerBound.RegularFamily.LocalExponents
 
 /-!
 # A good twist at one prime and one embedding

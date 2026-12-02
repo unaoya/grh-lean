@@ -1,6 +1,6 @@
 module
 
-public import New.AutomorphicForm.GoodProjection -- shake: keep
+public import New.AutomorphicForm.FormSpaces.GoodProjection -- shake: keep
 public import Lib.General.Groups.IndexOfProduct
 public import New.BesselPoincare.FrameMass
 public import New.PoincareMap.Series.PoincareSeries
@@ -9,7 +9,7 @@ public import New.AutomorphicForm.Spaces.LiftTowerGrading
 public import New.NumberTheory.Fields.ChosenIdeles
 public import New.YoungDiagram.TargetParameter
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
-public import New.AutomorphicForm.Forms
+public import New.AutomorphicForm.FormSpaces.PrincipalForms
 public import New.ThetaLift.RowLiftData
 public import New.YoungDiagram.LiftIndicesAndLabels
 public import New.NumberTheory.Fields.SplitLevel.Residues
@@ -24,7 +24,7 @@ public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
 public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights
-public import New.Lattice.GradedLattices
+public import New.AutomorphicForm.Spaces.GradedLattices
 public import Lib.Weil.Periods.Grading
 public import New.YoungDiagram.Parameters
 public import New.AutomorphicForm.RamifiedSourceForms.RamificationProjection
@@ -131,8 +131,8 @@ lemma filling_fits :
 X₀ and takes its values at the class representatives, in the coordinates of the Bessel systems. -/
 def sourceFormCoords :
     ↥D.SourceForm ≃ₗ[ℂ] EuclideanSpace ℂ (D.filling.Classes × D.filling.BesselCoord) :=
-  LinearEquiv.ofBijective (D.centralRep (D.latticeScale 0))
-    (D.centralRep.apply_bijective (D.latticeScale 0)) ≪≫ₗ D.filling_fits.sourceFormCoords
+  LinearMap.GeneralLinearGroup.toLinearEquiv (D.centralRep.asGroupHom (D.latticeScale 0)) ≪≫ₗ
+    D.filling_fits.sourceFormCoords
 
 end New.Data
 

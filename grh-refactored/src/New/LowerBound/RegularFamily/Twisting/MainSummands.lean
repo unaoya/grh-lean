@@ -1,5 +1,6 @@
 module
 
+public import New.LowerBound.RegularFamily.LevelGroupOrders
 public import New.GoodTwists.LiftRepresentations.AttachedRepresentations
 public import New.GoodTwists.LiftRepresentations.LocalLattices
 public import New.GoodTwists.Selmer.SelmerData

@@ -474,6 +474,25 @@ lemma IntegralPlace.topFloorMeasure_spec (hT : IsUnimodular P.integers T.splitGr
     simp [volume_eq_prod, isOpen_isCompact_volume_intVectors, data_normalised]
 
 
+/-- The negative of the distinguished middle basis vector, dual to the last frame coordinate. -/
+def latticeLastIsotropicDual (𝔰 : Shape) (A : Type*) [Ring A] : 𝔰.BesselIndex → A :=
+  Pi.single (𝔰.indexX₀ 𝔰.k₀) (-1)
+
+/-- The last-coordinate dual has integral entries. -/
+lemma latticeLastIsotropicDual_mem_intVectors :
+    latticeLastIsotropicDual 𝔰 A ∈ intVectors P.integers 𝔰.BesselIndex := fun i ↦ by
+  simp [latticeLastIsotropicDual, Pi.single_apply, ite_mem]
+
+omit P in
+/-- The vector pairs to one with the last frame vector and to zero with the other basis vectors. -/
+lemma latticeLastIsotropicDual_spec {N : A} :
+    star (latticeLastIsotropicDual 𝔰 A) ᵥ* (latticeMiddleGram 𝔰 N).splitGram =
+      Pi.single (𝔰.besselFrame 𝔰.top) 1 ∧
+    latticeLastIsotropicDual 𝔰 A (𝔰.besselFrame 𝔰.top) = 0 := by
+  constructor
+  · simp [latticeLastIsotropicDual, splitGram, latticeMiddleGram, diagonal, funext_iff]
+  · simp [latticeLastIsotropicDual]
+
 /-- The integral place datum for a supplied hyperbolic basis and level. -/
 noncomputable def IntegralPlace.latticePlaceData {N : A}
     [IsHermitianUnit (latticeMiddleGram 𝔰 N).splitGram] (hN : N ∈ integers ∧ star N = N)
@@ -486,15 +505,11 @@ noncomputable def IntegralPlace.latticePlaceData {N : A}
   let K : Subgroup T.G := unitaryLevel integers 1 T.splitGram
   let h_unimod : IsUnimodular integers T.splitGram :=
     (isUnimodular_latticeMiddleGram 𝔰 hN).splitGram
-  -- pairing with `x` reads the coordinate at z
-  let x : 𝔰.BesselIndex → A := Pi.single (𝔰.indexX₀ 𝔰.k₀) (-1)
-  let hx : x ∈ intVectors integers 𝔰.BesselIndex := fun i ↦ by simp [x, Pi.single_apply, ite_mem]
-  let hx_dual : star x ᵥ* T.splitGram = Pi.single (𝔰.besselFrame 𝔰.top) 1 := by
-    simp [x, T, splitGram, latticeMiddleGram, diagonal, funext_iff]
-  let hx_last : x (𝔰.besselFrame 𝔰.top) = 0 := by simp [x]
-  let θ := topFloorMeasure (P := P) hx_dual hx_last B
+  let hx := latticeLastIsotropicDual_mem_intVectors (P := P) (𝔰 := 𝔰)
+  let h_dual := latticeLastIsotropicDual_spec (𝔰 := 𝔰) (N := N)
+  let θ := topFloorMeasure (P := P) h_dual.1 h_dual.2 B
   let η := besselSubgroupMeasure (T := T)
-  let specθ := topFloorMeasure_spec h_unimod hx hx_dual hx_last hB hB_last
+  let specθ := topFloorMeasure_spec h_unimod hx h_dual.1 h_dual.2 hB hB_last
   let specη := besselSubgroupMeasure_spec (T := T)
   let θ_mem := specθ.2.1
   let θ_map := specθ.2.2.1
@@ -533,15 +548,13 @@ theorem IntegralPlace.latticePlaceData_spec {N : A}
   let T : 𝔰.Form A := latticeMiddleGram 𝔰 N
   have h_unimod : IsUnimodular integers T.splitGram :=
     (isUnimodular_latticeMiddleGram 𝔰 hN).splitGram
-  -- pairing with `x` reads the coordinate at z
-  let x : 𝔰.BesselIndex → A := Pi.single (𝔰.indexX₀ 𝔰.k₀) (-1)
-  have hx : x ∈ intVectors integers 𝔰.BesselIndex := fun i ↦ by simp [x, Pi.single_apply, ite_mem]
-  have hx_dual : star x ᵥ* T.splitGram = Pi.single (𝔰.besselFrame 𝔰.top) 1 := by
-    simp [x, T, splitGram, latticeMiddleGram, diagonal, funext_iff]
-  have hx_last : x (𝔰.besselFrame 𝔰.top) = 0 := by simp [x]
+  let x := latticeLastIsotropicDual 𝔰 A
+  let hx := latticeLastIsotropicDual_mem_intVectors (P := P) (𝔰 := 𝔰)
+  let h_dual := latticeLastIsotropicDual_spec (𝔰 := 𝔰) (N := N)
+  have hx_dual : star x ᵥ* T.splitGram = Pi.single (𝔰.besselFrame 𝔰.top) 1 := h_dual.1
   let F := IntegralPlace.latticePlaceData hN hg B hB hB_last
-  have specθ := topFloorMeasure_spec h_unimod hx hx_dual hx_last hB hB_last
-  set θ := topFloorMeasure (P := P) hx_dual hx_last B
+  have specθ := topFloorMeasure_spec h_unimod hx h_dual.1 h_dual.2 hB hB_last
+  set θ := topFloorMeasure (P := P) h_dual.1 h_dual.2 B
   obtain ⟨_, -, -, θ_box⟩ := specθ
   have spec := besselSubgroupMeasure_spec (T := T)
   set η := besselSubgroupMeasure (T := T)
@@ -558,7 +571,7 @@ theorem IntegralPlace.latticePlaceData_spec {N : A}
   change star F.lastIsotropicDual ᵥ* T.splitGram = Pi.single (𝔰.besselFrame 𝔰.top) 1 ∧
     F.lastIsotropicDual (𝔰.besselFrame 𝔰.top) = 0
   rw [← hx_eq]
-  exact ⟨hx_dual, hx_last⟩
+  exact h_dual
 
 end New.Floors
 

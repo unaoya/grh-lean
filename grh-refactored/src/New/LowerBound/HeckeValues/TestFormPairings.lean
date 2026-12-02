@@ -1,5 +1,6 @@
 module
 
+public import New.ThetaFunction.IntegralVacuum
 public import New.ThetaLift.HeckeValues.MonomialWeylCoefficients
 public import New.AutomorphicForm.ChosenLevelPlaces
 public import New.JetEstimates.Sharpness
@@ -7,13 +8,13 @@ public import New.LowerBound.CarrierForms.ClassSumExchanges
 public import New.NumberTheory.Twist.TrivialTwist
 public import New.NumberTheory.LValues.TwistRatio.CriticalPairRatio
 public import New.NumberTheory.Fields.ChosenPlaces.CriticalPairRamification
-public import New.GoodTwists.Statement
+public import New.LowerBound.RegularFamily.Statement
 public import New.ThetaLift.HeckeValues.CharacterLiftNorm
 public import New.ThetaLift.Descent.PointForms
 public import New.ThetaLift.Descent.FalseLifts
 public import Lib.LocalGL.Shintani.LabelCharacters
 public import New.ThetaLift.AuxiliaryPair
-public import New.Lattice.Heights
+public import New.Heights.Basic
 public import New.NumberTheory.Size.PrimeSumBounds
 public import New.LowerBound.FalseLifts.PeriodVanishing -- shake: keep
 public import New.ThetaLift.HeckeValues.AlgebraicPartJetBounds
@@ -24,7 +25,7 @@ public import New.NumberTheory.LValues.TwistRatio.LValueRatios
 public import New.LowerBound.TwistRatios.TwistedValueHeightBound
 public import Lib.SiegelWeil.Tower.FiniteTateIntegral
 public import New.ThetaLift.HeckeValues.CentralAction
-public import New.AutomorphicForm.Levels.StandardLevelBlocks
+public import New.AutomorphicForm.General.StandardLevelBlocks
 
 /-!
 # Local pairings with test forms

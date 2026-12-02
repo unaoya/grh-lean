@@ -4,7 +4,7 @@ public import Lib.GaloisRep.Main.SelmerModules
 public import Lib.GaloisRep.Main.LocalConditions
 public import Lib.General.NumberTheory.PadicLimitsValuation
 public import New.Setting.AdmissibleData
-public import New.ThetaFunction.Vacuum.TightFrames -- shake: keep
+public import New.ThetaFunction.SpaceTheta.ResolutionProducts -- shake: keep
 
 /-!
 # Crystalline relations and local embeddings
@@ -59,13 +59,15 @@ def complexEmbeddingOf {ℓ : ℕ} [Fact ℓ.Prime] [PadicIso ℓ] (e : E →+* 
     E →+* ℂ :=
   ιℓ.symm.toRingHom.comp (g⁻¹.toRingHom.comp (α := E) e)
 
-/-- The crystalline loss of three natural numbers h, b, p: the p-adic valuation of the product of
-(2b)! and P^(h³), where P is the product of the natural numbers k with
-max(b − 30h³, 0) < k ≤ b + 30h³. -/
+/-- The factorial and the product over the weight interval whose valuations bound the
+crystalline loss. The interval contains the integers `k` with `b - 30h³ < k ≤ b + 30h³`. -/
+def crystallineLossInteger (h b : ℕ) : ℕ :=
+  (2 * b).factorial * (∏ k ∈ Finset.Ioc (b - 30 * h ^ 3) (b + 30 * h ^ 3), k) ^ h ^ 3
+
+/-- The crystalline loss at `p` is the `p`-adic valuation of `crystallineLossInteger h b`. -/
 @[irreducible]
 def crystallineLoss (h b p : ℕ) : ℕ :=
-  padicValNat p
-    ((2 * b).factorial * (∏ k ∈ Finset.Ioc (b - 30 * h ^ 3) (b + 30 * h ^ 3), k) ^ h ^ 3)
+  padicValNat p (crystallineLossInteger h b)
 
 /-! ## Cocycles obeying the relations among the u(g) − 1, and summands of a lift -/
 

@@ -3,7 +3,7 @@ module
 public import New.LowerBound.AuxiliaryForms.SpanningForms
 public import New.ThetaLift.TargetLattice
 public import New.ThetaLift.GoodProjectionLifts
-public import New.AutomorphicForm.GoodProjection
+public import New.AutomorphicForm.FormSpaces.GoodProjection
 public import New.ThetaLift.RowChain
 
 /-!

@@ -47,7 +47,7 @@ namespace GridPath
 
 variable {a₀ b₀ a b a' b' m : ℕ}
 
-/-- One path followed by another. -/
+/-- Follow the path from `(a₀, b₀)` to `(a, b)` by one from `(a, b)` to `(a', b')`. -/
 def append (p : GridPath a₀ b₀ a b) : ∀ {a' b' : ℕ}, GridPath a b a' b' → GridPath a₀ b₀ a' b'
   | _, _, nil => p
   | _, _, down q => (p.append q).down
@@ -151,39 +151,45 @@ def turnCorner : ∀ {a b : ℕ}, GridPath a₀ b₀ a b → Option ((ℕ × ℕ
     | some q => some ((a, b), q.right.down)
     | none => (turnCorner p).map fun (s, q) ↦ (s, q.right)
 
-/-- The square found by scanning the end of a half-path. -/
-def cornerSquare (p : GridPath a₀ b₀ a b) : Option (ℕ × ℕ) := p.turnCorner.map Prod.fst
-
-/-- The half-path obtained by turning the corner found by `cornerSquare`. -/
-def cornerPath (p : GridPath a₀ b₀ a b) : Option (GridPath a₀ b₀ a b) := p.turnCorner.map Prod.snd
-
-/-- Scanning yields a corner decomposition, a down step, or a path confined to the first row. -/
-lemma corner_spec (p : GridPath a₀ b₀ a b) :
-    (∃ (i j : ℕ) (q : GridPath a₀ b₀ i (j + 1)) (r : GridPath (i + 1) j a b),
-      p.cornerSquare = some (i, j) ∧ p.cornerPath = some (q.right.down.append r) ∧
-        p = q.down.right.append r) ∨
-    (∃ q, p.downPrefix = some q ∧ p.cornerSquare = none ∧ p.cornerPath = none) ∨
-    (b = b₀ ∧ p.downPrefix = none ∧ p.cornerSquare = none ∧ p.cornerPath = none) := by
+/-- A successful scan gives the two pieces of the path around its down–right corner. With no
+corner, the path ends in a down step or stays in its starting row. -/
+lemma turnCorner_spec (p : GridPath a₀ b₀ a b) :
+    match p.turnCorner with
+    | some ((i, j), q') =>
+      ∃ (q : GridPath a₀ b₀ i (j + 1)) (r : GridPath (i + 1) j a b),
+        q' = q.right.down.append r ∧ p = q.down.right.append r
+    | none => (∃ q, p.downPrefix = some q) ∨ b = b₀ := by
   induction p with
-  | nil => exact .inr (.inr ⟨rfl, rfl, rfl, rfl⟩)
-  | down q _ => exact .inr (.inl ⟨q, rfl, rfl, rfl⟩)
+  | nil => exact .inr rfl
+  | down q _ => exact .inl ⟨q, rfl⟩
   | @right a b p ih =>
-    cases h : p.downPrefix with
+    cases hd : p.downPrefix with
     | some q =>
-      exact .inl ⟨a, b, q, .nil, by simp [cornerSquare, turnCorner, h],
-        by simp [cornerPath, turnCorner, h, append],
-        by rw [downPrefix_spec p h, append]⟩
+      simp only [turnCorner, hd]
+      exact ⟨q, .nil, rfl, by rw [downPrefix_spec p hd, append]⟩
     | none =>
-      rcases ih with ⟨i, j, q, r, hs, hp, he⟩ | ⟨q, hq, _⟩ | ⟨hb, _, hs, hp⟩
-      · refine .inl ⟨i, j, q, r.right, ?_, ?_, congrArg GridPath.right he⟩
-        · simpa [cornerSquare, turnCorner, h, Option.map_map, Function.comp_def] using hs
-        · have hm := congrArg (fun o ↦ o.map GridPath.right) hp
-          simpa [cornerPath, turnCorner, h, Option.map_map, Function.comp_def, append] using hm
-      · simp [h] at hq
-      · refine .inr (.inr ⟨hb, rfl, ?_, ?_⟩)
-        · simpa [cornerSquare, turnCorner, h, Option.map_map, Function.comp_def] using hs
-        · have hm := congrArg (fun o ↦ o.map GridPath.right) hp
-          simpa [cornerPath, turnCorner, h, Option.map_map, Function.comp_def] using hm
+      cases ht : p.turnCorner with
+      | some sq =>
+        obtain ⟨⟨i, j⟩, q'⟩ := sq
+        rw [ht] at ih
+        obtain ⟨q, r, hq', he⟩ := ih
+        simp only [turnCorner, hd, ht, Option.map_some]
+        exact ⟨q, r.right, congrArg GridPath.right hq', congrArg GridPath.right he⟩
+      | none =>
+        rw [ht] at ih
+        have hb := ih.resolve_left (by simp [hd])
+        simp only [turnCorner, hd, ht, Option.map_none]
+        exact .inr hb
+
+/-- A row path has no down step at the end. -/
+lemma downPrefix_row (m a : ℕ) : (row m a).downPrefix = none := by
+  cases a <;> rfl
+
+/-- Scanning a row path finds no down–right corner. -/
+lemma turnCorner_row (m a : ℕ) : (row m a).turnCorner = none := by
+  induction a with
+  | zero => rfl
+  | succ a ih => simp [row, turnCorner, downPrefix_row, ih]
 
 end GridPath
 
@@ -360,22 +366,27 @@ lemma Turn.diagonal_cases {j : ℕ} (h_turn : Γ.Turn (j, j) Γ')
     cases hs
     exact h q rfl rfl
 
-/-- The square at the next turn, inspecting the false half before the true half. -/
-def nextTurnSquare (Γ : TwoGridPath m) : ℕ × ℕ :=
-  match (Γ.half false).cornerSquare, (Γ.half true).cornerSquare with
-  | some s, _ => s
-  | none, some s => s.swap
-  | none, none => (Γ.diagonalIndex, Γ.diagonalIndex)
-
-/-- Turn the first available half-path corner, or replace the two final down steps by right steps. -/
-def nextTurnPath (Γ : TwoGridPath m) : TwoGridPath m :=
-  match (Γ.half false).cornerPath, (Γ.half true).cornerPath with
-  | some q, _ => ⟨Γ.diagonalIndex, Function.update Γ.half false q⟩
-  | none, some q => ⟨Γ.diagonalIndex, Function.update Γ.half true q⟩
+/-- Find the first corner in the false half and then in the true half. If both scans fail,
+turn the two final down steps simultaneously. The last path is returned unchanged. -/
+def nextTurn (Γ : TwoGridPath m) : (ℕ × ℕ) × TwoGridPath m :=
+  match (Γ.half false).turnCorner, (Γ.half true).turnCorner with
+  | some (s, q), _ => (s, ⟨Γ.diagonalIndex, Function.update Γ.half false q⟩)
+  | none, some (s, q) => (s.swap, ⟨Γ.diagonalIndex, Function.update Γ.half true q⟩)
   | none, none =>
-    match (Γ.half false).downPrefix, (Γ.half true).downPrefix with
-    | some q₀, some q₁ => ⟨Γ.diagonalIndex + 1, fun z ↦ (if z then q₁ else q₀).right⟩
-    | _, _ => Γ
+    ((Γ.diagonalIndex, Γ.diagonalIndex),
+      match (Γ.half false).downPrefix, (Γ.half true).downPrefix with
+      | some q₀, some q₁ => ⟨Γ.diagonalIndex + 1, fun z ↦ (if z then q₁ else q₀).right⟩
+      | _, _ => Γ)
+
+/-- The square returned by the next-turn scan. -/
+def nextTurnSquare (Γ : TwoGridPath m) : ℕ × ℕ := Γ.nextTurn.1
+
+/-- The path returned by the same next-turn scan. -/
+def nextTurnPath (Γ : TwoGridPath m) : TwoGridPath m := Γ.nextTurn.2
+
+/-- With both halves confined to row `m`, the scan returns the diagonal square and the last path. -/
+lemma nextTurn_last (m : ℕ) : (last m).nextTurn = ((m, m), last m) := by
+  simp [nextTurn, last, GridPath.turnCorner_row, GridPath.downPrefix_row]
 
 /-- Scanning the two halves of any path short of the last produces a valid turn. -/
 lemma nextTurn_spec (hΓ : Γ ≠ last m) : Γ.Turn Γ.nextTurnSquare Γ.nextTurnPath := by
@@ -387,23 +398,40 @@ lemma nextTurn_spec (hΓ : Γ ≠ last m) : Γ.Turn Γ.nextTurnSquare Γ.nextTur
       dsimp at h
       subst j
       exact congrArg (TwoGridPath.mk m) (funext fun z ↦ (half z).eq_row)
-  have h_half (z : Bool) := (Γ.half z).corner_spec
-  have h_split (z : Bool) := (h_half z).imp_right (fun h ↦ h.resolve_right (fun h ↦ hm h.1))
-  rcases h_split false with ⟨a, b, q, r, hs, hp, he⟩ | ⟨q₀, hd₀, hs₀, hp₀⟩
-  · simpa [nextTurnSquare, nextTurnPath, hs, hp] using Turn.inner Γ false q r he
-  rcases h_split true with ⟨a, b, q, r, hs, hp, he⟩ | ⟨q₁, hd₁, hs₁, hp₁⟩
-  · simpa [nextTurnSquare, nextTurnPath, hs₀, hp₀, hs, hp] using Turn.inner Γ true q r he
-  let q (z : Bool) := if z then q₁ else q₀
-  have h_halfEq : Γ.half = fun z ↦ (q z).down := funext fun z ↦ by
-    cases z
-    · exact (Γ.half false).downPrefix_spec hd₀
-    · exact (Γ.half true).downPrefix_spec hd₁
-  have h_pathEq : Γ = ⟨Γ.diagonalIndex, fun z ↦ (q z).down⟩ := by
-    cases Γ
-    exact congrArg (TwoGridPath.mk _) h_halfEq
-  simp only [nextTurnSquare, nextTurnPath, hs₀, hs₁, hp₀, hp₁, hd₀, hd₁]
-  exact Eq.mpr (congrArg (fun p ↦ p.Turn (Γ.diagonalIndex, Γ.diagonalIndex)
-    ⟨Γ.diagonalIndex + 1, fun z ↦ (q z).right⟩) h_pathEq) (Turn.diagonal q)
+  cases h₀ : (Γ.half false).turnCorner with
+  | some sq =>
+    obtain ⟨⟨a, b⟩, p⟩ := sq
+    have h_spec := (Γ.half false).turnCorner_spec
+    rw [h₀] at h_spec
+    obtain ⟨q, r, hp, he⟩ := h_spec
+    simpa [nextTurnSquare, nextTurnPath, nextTurn, h₀, hp] using Turn.inner Γ false q r he
+  | none =>
+    cases h₁ : (Γ.half true).turnCorner with
+    | some sq =>
+      obtain ⟨⟨a, b⟩, p⟩ := sq
+      have h_spec := (Γ.half true).turnCorner_spec
+      rw [h₁] at h_spec
+      obtain ⟨q, r, hp, he⟩ := h_spec
+      simpa [nextTurnSquare, nextTurnPath, nextTurn, h₀, h₁, hp] using Turn.inner Γ true q r he
+    | none =>
+      have h_down (z : Bool) (h : (Γ.half z).turnCorner = none) :
+          ∃ q, (Γ.half z).downPrefix = some q := by
+        have h_spec := (Γ.half z).turnCorner_spec
+        rw [h] at h_spec
+        exact h_spec.resolve_right hm
+      obtain ⟨q₀, hd₀⟩ := h_down false h₀
+      obtain ⟨q₁, hd₁⟩ := h_down true h₁
+      let q (z : Bool) := if z then q₁ else q₀
+      have h_halfEq : Γ.half = fun z ↦ (q z).down := funext fun z ↦ by
+        cases z
+        · exact (Γ.half false).downPrefix_spec hd₀
+        · exact (Γ.half true).downPrefix_spec hd₁
+      have h_pathEq : Γ = ⟨Γ.diagonalIndex, fun z ↦ (q z).down⟩ := by
+        cases Γ
+        exact congrArg (TwoGridPath.mk _) h_halfEq
+      simp only [nextTurnSquare, nextTurnPath, nextTurn, h₀, h₁, hd₀, hd₁]
+      exact Eq.mpr (congrArg (fun p ↦ p.Turn (Γ.diagonalIndex, Γ.diagonalIndex)
+        ⟨Γ.diagonalIndex + 1, fun z ↦ (q z).right⟩) h_pathEq) (Turn.diagonal q)
 
 /-- Let a property of a path and a finite set of index pairs hold for the last path, through
 `(m, m)`, and the empty set. Suppose that for each turn at `s` from `Γ` to `Γ'` and each set `T`

@@ -1,6 +1,7 @@
 module
 
 public import New.JetEstimates.Divisibility
+public import New.NumberTheory.Size.PartnerWeightSums
 
 /-! # Divisibility from diagram weights and partner places -/
 
@@ -13,12 +14,6 @@ namespace New
 open Finset Real Nat
 
 variable {Φ : Type} [Fintype Φ] [DecidableEq Φ]
-
-/-- The contribution at a place with weight `y`, obtained by comparison with its partners. -/
-noncomputable def weightPrimeSum (d p : ℕ) [Fact d.Prime] (pr : ℕ → Equiv.Perm Φ)
-    (W : Φ → ℕ) (y : ℝ) (τ : Φ) : ℝ :=
-  piPrimeValuation d p * ∑' e : ℕ,
-    if e ∈ positivePartnerExponents d p then (y / p ^ e - W (pr e τ) : ℝ)⁺ else 0
 
 open scoped Classical in
 /-- The sum of `a / p ^ e` over partners which both have a surviving height-one row of size `a`. -/

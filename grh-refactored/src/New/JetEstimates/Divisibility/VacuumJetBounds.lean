@@ -1,8 +1,8 @@
 module
 
 public import New.JetEstimates.Divisibility.MinorJetDivisibility
-public import New.ThetaFunction.Vacuum.StandardDataNormalForm
-public import New.ThetaFunction.Vacuum.StandardDataProducts
+public import New.ThetaFunction.JetNormalForm
+public import New.ThetaFunction.Bridge.StandardDataProducts
 public import New.JetEstimates.Divisibility.ThetaProductJets
 
 /-!

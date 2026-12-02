@@ -1,6 +1,6 @@
 module
 
-public import New.AutomorphicForm.GaugeBounds
+public import New.AutomorphicForm.General.GaugeBounds
 public import New.UpperBound.Divisibility.LevelPrime.ColengthAtLevel
 public import New.UpperBound.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation
 public import New.UpperBound.Divisibility.LevelPrime.ValuationAtLevel

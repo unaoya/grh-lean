@@ -264,6 +264,13 @@ open Matrix Fin Sum Floors Finset
 
 variable {A : Type _} [CommRing A] {R : Subring A}
 
+/-- In the distinguished two coordinates, the block
+`[[0, -1], [-1, -N]]` has inverse `[[N, -1], [-1, 0]]`; all other coordinates are fixed. -/
+lemma latticeMiddleGram_mul_add_diagonal_eq_one (𝔰 : Shape) (N : A) :
+    latticeMiddleGram 𝔰 N *
+      (latticeMiddleGram 𝔰 0 + diagonal (Pi.single (inl 𝔰.k₀) N)) = 1 := by
+  aesop (add simp [latticeMiddleGram, mul_apply, diagonal, Matrix.one_apply])
+
 /-- Let `R` be a subring of `A` and let `N ∈ R` be fixed by the involution. Then
 `latticeMiddleGram 𝔰 N`, the Gram matrix of the middle space `X₀ ⊕ A z` in the lattice basis, is
 hermitian and lies in `GL(R)`. -/
@@ -272,8 +279,7 @@ lemma isUnimodular_latticeMiddleGram [StarRing A] (𝔰 : Shape) {N : A} (hN : N
   -- the inverse is the same matrix for `N = 0` with `N` put at the diagonal place `(k₀, k₀)`
   let inv : Matrix 𝔰.MiddleIndex 𝔰.MiddleIndex A :=
     latticeMiddleGram 𝔰 0 + diagonal (Pi.single (inl 𝔰.k₀) N)
-  have h_inv : latticeMiddleGram 𝔰 N * inv = 1 := by
-    aesop (add simp [inv, latticeMiddleGram, mul_apply, diagonal, Matrix.one_apply])
+  have h_inv : latticeMiddleGram 𝔰 N * inv = 1 := latticeMiddleGram_mul_add_diagonal_eq_one 𝔰 N
   -- hermitian, as `N` is fixed by `star`; the entries of both matrices are `0`, `±1`, `±N`
   have h_herm : (latticeMiddleGram 𝔰 N)ᴴ = latticeMiddleGram 𝔰 N := by
     aesop (add simp [latticeMiddleGram, diagonal])

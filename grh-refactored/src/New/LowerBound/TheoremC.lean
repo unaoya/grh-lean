@@ -9,9 +9,9 @@ public import New.ThetaLift.TargetLattice
 public import New.LowerBound.ChainDeterminants.TargetLatticeVolume
 public import New.LowerBound.ChainDeterminants.RallisProductDeterminant
 public import New.ThetaLift.Chain.RowChainLift
-public import New.Lattice.TwistedLattice
+public import New.Heights.TwistedLattice
 public import New.ThetaLift.GoodProjectionLifts
-public import New.AutomorphicForm.GoodProjection
+public import New.AutomorphicForm.FormSpaces.GoodProjection
 public import New.ThetaLift.RowChain
 public import New.NumberTheory.Size.PrimeSumRemainder
 
