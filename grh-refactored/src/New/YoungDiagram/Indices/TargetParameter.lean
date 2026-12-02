@@ -1,6 +1,6 @@
 module
 
-public import New.Setting.Magnitudes
+public import New.Setting.Sizes.Magnitudes
 
 /-! # The target parameter of the lift tower -/
 

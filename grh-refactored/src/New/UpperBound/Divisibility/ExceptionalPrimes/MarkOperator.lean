@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.Size.ExceptionalPrimeBounds
+public import New.NumberTheory.Marked.ExceptionalPrimeBounds
 public import New.AutomorphicForm.SourceForms.HeckeEdgeCoordinates
 
 /-!

@@ -9,7 +9,7 @@ New.Data.chiZero._proof_1
 New.Data.exists_conj_localCongruence_le
 New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt
 New.Exchange.ReadsAt.lift._proof_1
-New.Exchange.exists_isCommonCosetRep
+New.Exchange.exists_isTwoSidedPrimitiveCosetSection
 New.Floors.Place.normFiberMeasure._proof_1
 New.IsPlaceOver.exists_tameGenerator
 New.Lift.Chart.exists_adicBasis_coord_eq_self

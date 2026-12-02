@@ -12,7 +12,7 @@ between the theta integrals of the pairs `(X, V' ⊕ W₁)` and `(X, V')`, where
 * `New.Exchange.normalizedRealSection_spec`: a Schwartz Fock vector whose slices are a
   bump function times `realWeil 1 v`, scaled so that its slice at 0 for the opposite splitting is
   `v`.
-* `New.Exchange.IsWittBump.standardExchangeAt_spec`: the two explicit sections of a Witt bump
+* `New.Exchange.HasSmoothGramInverseAndFrameTransport.standardExchangeAt_spec`: the two explicit sections of a Witt bump
   give the standard exchange with the coefficient evaluated at its real period weight.
 
 Notions from other files:
@@ -49,25 +49,30 @@ variable {E n a b m : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Decid
   [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] [Fintype m] [DecidableEq m]
   {s : n → ℤˣ} {r : m → ℤˣ} {X : Space E m r} {W₁ : Space E n s}
 
-/-- The quotient of the integrated vacuum slice by the mass of the bump. -/
-noncomputable def realSliceScale (D : X.Splitting W₁ b) [IsBaseAdapted D] {t' : a → ℤˣ}
+/-- The quotient of the integrated vacuum slice by the mass of the bump.
+The former name `realSliceScale` referred to matching the bump mass to the vacuum integral. -/
+noncomputable def vacuumSliceIntegralDivBumpMass (D : X.Splitting W₁ b) [IsBaseAdapted D] {t' : a → ℤˣ}
     (V' : Space E a t') (τ : (InfinitePlace E × a × b → ℂ) → ℝ) : ℂ :=
   (∫ x, (isAdapted_homSource D V').mixedModel.slice x Fock.vacVector 0 ∂normalizedVolume _) /
     (∫ x, τ x ∂normalizedVolume _ : ℝ)
 
-/-- The Fock section with scalar density equal to the normalized bump. -/
+/-- The Fock section of `v` with scalar density
+`x ↦ τ x • vacuumSliceIntegralDivBumpMass D V' τ`
+and the identity Weil action at each slice. -/
 noncomputable def normalizedRealSection (D : X.Splitting W₁ b) [IsBaseAdapted D] {t' : a → ℤˣ}
     (V' : Space E a t') (τ : (InfinitePlace E × a × b → ℂ) → ℝ) (v : PairFock E s t') :
     PairFock E r t' :=
-  (isAdapted_homSource D V').mixedModel.sliceSection (fun x ↦ τ x • realSliceScale D V' τ)
+  (isAdapted_homSource D V').mixedModel.sliceSection (fun x ↦ τ x • vacuumSliceIntegralDivBumpMass D V' τ)
     (fun _ ↦ 1) v
 
-/-- The normalized section has the prescribed slices and recovers the input at the opposite zero term. -/
+/-- In the splitting `D` the section has slice `(τ x • sliceScale) • realWeil 1 v`.
+In the opposite splitting `D.symm` the zero slice recovers `v`, by the normalization of the
+integral of the slices. -/
 lemma normalizedRealSection_spec (D : X.Splitting W₁ b) [IsBaseAdapted D] {t' : a → ℤˣ}
     (V' : Space E a t') (τ : (InfinitePlace E × a × b → ℂ) → ℝ) (hτ : ContDiff ℝ ∞ τ)
     {v : fockSpace (realSigns E (homSigns s t'))} (hv : IsSchwartzVector v)
     (hsupp : HasCompactSupport τ) (hτ₀ : 0 ≤ τ) (y : InfinitePlace E × a × b → ℂ) (hy : τ y ≠ 0) :
-    let sliceScale := realSliceScale D V' τ
+    let sliceScale := vacuumSliceIntegralDivBumpMass D V' τ
     let Λ := normalizedRealSection D V' τ v
     IsSchwartzVector Λ ∧
       realSlice D.symm V' 0 Λ = v ∧
@@ -78,14 +83,15 @@ lemma normalizedRealSection_spec (D : X.Splitting W₁ b) [IsBaseAdapted D] {t' 
   have hpos : 0 < ∫ x, τ x ∂normalizedVolume _ :=
     hτ.continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero hsupp hτ₀ hy
   set 𝓜 := (isAdapted_homSource D V').mixedModel
-  let sliceScale := realSliceScale D V' τ
+  let sliceScale := vacuumSliceIntegralDivBumpMass D V' τ
   let Λ := normalizedRealSection D V' τ v
   have hκ : ∫ x, 𝓜.slice x Fock.vacVector 0 ∂normalizedVolume _ =
       (∫ x, τ x ∂normalizedVolume _ : ℝ) * sliceScale :=
     (mul_div_cancel₀ _ (ofReal_ne_zero.2 hpos.ne')).symm
-  obtain ⟨hΛ, hslice⟩ := 𝓜.sliceSection_spec (hτ.smul_const sliceScale) hsupp.smul_right
-    (u := fun _ ↦ 1) contDiff_const hv
-  change ∀ x, 𝓜.slice x Λ = _ at hslice
+  obtain ⟨hΛ, hslice⟩ : IsSchwartzVector Λ ∧
+      ∀ x, 𝓜.slice x Λ = (τ x • sliceScale) • realWeil 1 v :=
+    𝓜.sliceSection_spec (hτ.smul_const sliceScale) hsupp.smul_right
+      (u := fun _ ↦ 1) contDiff_const hv
   refine ⟨hΛ, eq_of_integrated_zeroTerm_eq (isAdapted_homSource D.symm V') fun f ↦ ?_, hslice⟩
   -- Both sides are integrals of slices for `volume`, which is a multiple of the Haar measure
   -- `vacuumMeasure` moved by `star g`, for the change of frame `g`.
@@ -130,15 +136,17 @@ lemma normalizedRealSection_spec (D : X.Splitting W₁ b) [IsBaseAdapted D] {t' 
     funext (realCoord_apply y)
   simpa [g, (adelicSum E 1).integral_eq_integral_prod, adelicSum, h_realCoord, hslice] using h
 
-/-- Lift a vector along the opposite splitting using the standard smooth bump. -/
-noncomputable def realZeroSection (A : X.Splitting W₁ b) [IsBaseAdapted A]
+/-- The section defined by the standard smooth bump along the opposite splitting.
+For a Schwartz input, evaluation at the zero slice recovers that input.
+The former name `realZeroSection` referred to this recovery at the real zero slice. -/
+noncomputable def zeroSliceSection (A : X.Splitting W₁ b) [IsBaseAdapted A]
     {t' : a → ℤˣ} (V' : Space E a t') (v : PairFock E s t') : PairFock E r t' :=
   normalizedRealSection A.symm V' ExistsContDiffBumpBase.u v
 
 /-- The lift is Schwartz and its value at zero is the given vector. -/
-lemma realZeroSection_spec (A : X.Splitting W₁ b) [IsBaseAdapted A]
+lemma zeroSliceSection_spec (A : X.Splitting W₁ b) [IsBaseAdapted A]
     {t' : a → ℤˣ} (V' : Space E a t') {v : PairFock E s t'} (hv : IsSchwartzVector v) :
-    IsSchwartzVector (realZeroSection A V' v) ∧ realSlice A V' 0 (realZeroSection A V' v) = v := by
+    IsSchwartzVector (zeroSliceSection A V' v) ∧ realSlice A V' 0 (zeroSliceSection A V' v) = v := by
   -- Prescribe the slices along `A.symm`, with the standard smooth bump function. The splitting
   -- opposite to `A.symm` is `A` by definition.
   let τ : (InfinitePlace E × a × b → ℂ) → ℝ := ExistsContDiffBumpBase.u
@@ -177,8 +185,9 @@ lemma isSchwartzVector_realBoxProd {ι ι₁ ι₂ : Type*} [Fintype ι] [Decida
   exact ne_top_of_le_ne_top (mul_ne_top (mul_ne_top (isSchwartzVector_vacVector N) (hw N)) (hv N))
     outer_le
 
-/-- Read the bottom-right block after moving the first frame back to its standard position. -/
-def frameComplementMatrix {t' : b → ℤˣ}
+/-- The bottom-right block of `g * k * diag(u, 1)`. The former name `frameComplementMatrix`
+referred to the action on the complement once the composite fixes the first frame. -/
+def unitaryCompositeBottomRightBlock {t' : b → ℤˣ}
     (g k : U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ))
     (u : U (signMatrix t' : Matrix b b ℂ)) : Matrix n n ℂ :=
   (g * k * U.sum (signMatrix_sum t' s) (u, 1)).val.val.toBlocks₂₂
@@ -201,21 +210,21 @@ private lemma exists_frameComplement {t' : b → ℤˣ}
   simpa [U.sum, ← fromCols_fromRows_eq_fromBlocks, Matrix.mul_assoc] using h_fix
 
 /-- The block of a unitary diagonal decomposition is its bottom-right matrix. -/
-lemma frameComplementMatrix_spec {t' : b → ℤˣ}
+lemma unitaryCompositeBottomRightBlock_spec {t' : b → ℤˣ}
     {g k : U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ)}
     {u : U (signMatrix t' : Matrix b b ℂ)}
     (h_frame : (k : Matrix (b ⊕ n) (b ⊕ n) ℂ) * fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ) *
         (u : Matrix b b ℂ) =
       (↑g⁻¹ : Matrix (b ⊕ n) (b ⊕ n) ℂ) * fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ)) :
-    (frameComplementMatrix g k u)ᴴ * signMatrix s * frameComplementMatrix g k u = signMatrix s ∧
-      fromBlocks (1 : Matrix b b ℂ) 0 0 (frameComplementMatrix g k u) =
+    (unitaryCompositeBottomRightBlock g k u)ᴴ * signMatrix s * unitaryCompositeBottomRightBlock g k u = signMatrix s ∧
+      fromBlocks (1 : Matrix b b ℂ) 0 0 (unitaryCompositeBottomRightBlock g k u) =
         (g * k * U.sum (signMatrix_sum t' s) (u, 1)).val.val := by
   obtain ⟨q, hq⟩ := exists_frameComplement h_frame
   have hq_matrix : fromBlocks (1 : Matrix b b ℂ) 0 0 (q : Matrix n n ℂ) =
       (g * k * U.sum (signMatrix_sum t' s) (u, 1)).val.val :=
     congrArg (fun v ↦ v.val.val) hq
-  have hq_block : (q : Matrix n n ℂ) = frameComplementMatrix g k u := by
-    simpa only [Matrix.toBlocks_fromBlocks₂₂, frameComplementMatrix] using
+  have hq_block : (q : Matrix n n ℂ) = unitaryCompositeBottomRightBlock g k u := by
+    simpa only [Matrix.toBlocks_fromBlocks₂₂, unitaryCompositeBottomRightBlock] using
       congrArg Matrix.toBlocks₂₂ hq_matrix
   rw [← hq_block]
   exact ⟨mem_U.1 q.prop, hq_matrix⟩
@@ -235,13 +244,15 @@ lemma realSlice_eq_slice_placeMatrices_symm (D : X.Splitting W₁ b) [IsBaseAdap
   rfl
 
 /-- For a function `γ` that inverts Gram matrices, the projection of the frame `fromRows 1 0` of the
-first summand to the span of the frame `x`, orthogonal for the form with signs `t' ⊕ᵥ s`. -/
-def frameProjection {t' : b → ℤˣ} (gramInverse : Matrix b b ℂ → Matrix b b ℂ) (x : Matrix (b ⊕ n) b ℂ) :
+first summand to the span of the frame `x`, orthogonal for the form with signs `t' ⊕ᵥ s`.
+The former name `frameProjection` referred to this projection along the form. -/
+def projectStandardFrame {t' : b → ℤˣ} (gramInverse : Matrix b b ℂ → Matrix b b ℂ) (x : Matrix (b ⊕ n) b ℂ) :
     Matrix (b ⊕ n) b ℂ :=
   x * (gramInverse (xᴴ * signMatrix (t' ⊕ᵥ s) * x) * (xᴴ * signMatrix (t' ⊕ᵥ s) * fromRows 1 0))
 
-/-- The family `x` of frames moved by the inverses of the unitary elements `k (y v)`. -/
-def unitaryMovedFrame {t' : b → ℤˣ}
+/-- The family `x` of frames moved by the inverses of the unitary elements `k (y v)`.
+The former name `unitaryMovedFrame` referred to this change of frame. -/
+def inverseUnitaryTranslateFrame {t' : b → ℤˣ}
     (k : Matrix (b ⊕ n) b ℂ → U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ))
     (y x : InfinitePlace E → Matrix (b ⊕ n) b ℂ) : InfinitePlace E → Matrix (b ⊕ n) b ℂ :=
   fun v : InfinitePlace E ↦ (↑(k (y v))⁻¹ : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x v
@@ -249,25 +260,32 @@ def unitaryMovedFrame {t' : b → ℤˣ}
 /-- For families `y`, `x` of frames, one for each infinite place `w`, unitary elements `k y` indexed
 by frames, a constant `sliceScale` and vectors `v`, `v₁` in the Fock spaces `PairFock` of the signs `(s, t')`
 and `(s, s)`, the vector `(bump y * bump x' * sliceScale * ∏ w, conj (det (x' w)₁) ^ (2 * naturalWeight w)) • ω (1, k ∘ y) (v ⊠
-v₁)`, where `x' w = (k (y w))⁻¹ * x w` (`unitaryMovedFrame`), `(x' w)₁` is its upper square block,
+v₁)`, where `x' w = (k (y w))⁻¹ * x w` (`inverseUnitaryTranslateFrame`), `(x' w)₁` is its upper square block,
 `ω` is the real Weil representation `realPairWeil` twisted by `det ^ (halfRank - naturalWeight w)` on the unitary group
 of `t' ⊕ᵥ s`, and `⊠` is the external product `realBoxProd`. In the applications `t'` and `s` are
 the signs of spaces `V'` and `W₁`, `halfRank` is half the rank of `W₁`, `naturalWeight` is the weight of a character,
-and this vector is a prescribed slice for the pair `(X, V' ⊕ W₁)`. -/
-noncomputable def exchangeSection {t' : b → ℤˣ}
+and this vector is a prescribed slice for the pair `(X, V' ⊕ W₁)`.
+The former name `exchangeSection` referred to the prescribed slices used in the exchange identity. -/
+noncomputable def detWeightedMovedBoxProd {t' : b → ℤˣ}
     (bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ)
     (k : Matrix (b ⊕ n) b ℂ → U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ))
     (halfRank : ℕ) (naturalWeight : InfinitePlace E → ℕ) (sliceScale : ℂ) (v : PairFock E s t') (v₁ : PairFock E s s)
     (y x : InfinitePlace E → Matrix (b ⊕ n) b ℂ) : PairFock E s (t' ⊕ᵥ s) :=
-  ((bump y * bump (unitaryMovedFrame k y x)) •
-      ((∏ w : InfinitePlace E, (unitaryMovedFrame k y x w).toRows₁ᴴ.det ^ (naturalWeight w * 2)) * sliceScale)) •
+  ((bump y * bump (inverseUnitaryTranslateFrame k y x)) •
+      ((∏ w : InfinitePlace E, (inverseUnitaryTranslateFrame k y x w).toRows₁ᴴ.det ^ (naturalWeight w * 2)) * sliceScale)) •
     realPairWeil (fun w : InfinitePlace E ↦ (halfRank : ℤ) - naturalWeight w) 0 (1, k ∘ y)
       (realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl)) v v₁)
 
-/-- Restrict the bump to the embedded frame and weight it by the squared determinant powers. -/
+/-- At a square frame `x` the density is the bump at the embedded frame
+`w ↦ [I; 0] * x w` times `‖∏ w, det (x w) ^ N w‖ ^ 2`. -/
 noncomputable def frameBumpDensity (bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ)
     (N : InfinitePlace E → ℕ) (x : InfinitePlace E → Matrix b b ℂ) : ℝ :=
   bump (fun w ↦ fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ) * x w) * ‖∏ w, (x w).det ^ N w‖ ^ 2
+
+/-- The image of the standard first frame under the inverse unitary at each infinite place. -/
+def inverseStandardFrame {t' : b → ℤˣ} (h : GInf E (t' ⊕ᵥ s)) :
+    InfinitePlace E → Matrix (b ⊕ n) b ℂ :=
+  fun w ↦ (↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ)
 
 /-- Evaluate the bump at the projections of the standard first frame onto the spans of its
 images under `h⁻¹` at the infinite places. -/
@@ -275,8 +293,7 @@ noncomputable def realFramePeriodWeight {t' : b → ℤˣ}
     (gramInverse : Matrix b b ℂ → Matrix b b ℂ)
     (bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ)
     (h : GInf E (t' ⊕ᵥ s)) : ℝ :=
-  bump (frameProjection (t' := t') (s := s) gramInverse ∘ fun w : InfinitePlace E ↦
-    (↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ))
+  bump (projectStandardFrame (t' := t') (s := s) gramInverse ∘ inverseStandardFrame h)
 
 /-- Slices of the normalized section for the weighted frame bump. -/
 lemma normalizedFrameBump_schwartz_and_realSlice (D : X.Splitting W₁ b) [IsBaseAdapted D] {t' : b → ℤˣ}
@@ -286,7 +303,7 @@ lemma normalizedFrameBump_schwartz_and_realSlice (D : X.Splitting W₁ b) [IsBas
     (hσ₁ : bump (fun _ : InfinitePlace E ↦ fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ)) = 1)
     {v : PairFock E s t'} (hv : IsSchwartzVector v) :
     let τ := frameBumpDensity bump N ∘ placeMatrices E b b
-    let sliceScale := realSliceScale D V' τ
+    let sliceScale := vacuumSliceIntegralDivBumpMass D V' τ
     let Λ := normalizedRealSection D V' τ v
     IsSchwartzVector Λ ∧
       realSlice D.symm V' 0 Λ = v ∧
@@ -294,9 +311,9 @@ lemma normalizedFrameBump_schwartz_and_realSlice (D : X.Splitting W₁ b) [IsBas
         ((bump (fun w : InfinitePlace E ↦ fromRows (1 : Matrix b b ℂ) 0 * atRealPlace x w) *
           ‖∏ w : InfinitePlace E, (atRealPlace x w).det ^ N w‖ ^ 2) • sliceScale) • v := by
   let C := placeMatrices E b b
-  let τ (x : InfinitePlace E → Matrix b b ℂ) : ℝ :=
-    bump (fun w ↦ fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ) * x w) * ‖∏ w, (x w).det ^ N w‖ ^ 2
+  let τ := frameBumpDensity bump N
   have τ_smooth : ContDiff ℝ ∞ (τ ∘ C) := by
+    unfold τ frameBumpDensity
     refine .mul (by fun_prop) (.norm_sq ℂ ?_)
     simp only [det_apply]
     fun_prop
@@ -308,24 +325,27 @@ lemma normalizedFrameBump_schwartz_and_realSlice (D : X.Splitting W₁ b) [IsBas
     simp [conjTranspose_fromRows_eq_fromCols_conjTranspose, fromCols_mul_fromRows]
   obtain ⟨hΛ, hΛ₀, hΛ_slice⟩ := normalizedRealSection_spec D V' (τ ∘ C) τ_smooth hv
     τ_cpt
-    (fun _ ↦ mul_nonneg (hσ₀ _) (sq_nonneg _)) (C.symm fun _ ↦ 1) (by simp [τ, hσ₁])
-  change IsSchwartzVector (normalizedRealSection D V' (τ ∘ C) v) ∧ _
+    (fun _ ↦ mul_nonneg (hσ₀ _) (sq_nonneg _)) (C.symm fun _ ↦ 1) (by simp [τ, frameBumpDensity, hσ₁])
   refine ⟨hΛ, hΛ₀, fun x ↦ ?_⟩
   rw [realSlice_eq_slice_placeMatrices_symm]
   exact (hΛ_slice _).trans (by
     simp only [Function.comp_apply, map_one]
     rfl)
 
-/-- The scalar density of the exchange section, in its real frame coordinates. -/
+/-- Let `y p = z (x p)` and `w p = (k (y p))⁻¹ * x p`. The density of the exchange section at `x` multiplies
+`bump y * bump w` by `sliceScale` and the conjugate determinant powers of the upper blocks of `w`.
+The two products of determinant powers of `k (y p)` come from the twist in `realPairWeil`. -/
 noncomputable def exchangeSliceDensity {t' : b → ℤˣ} (bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ)
     (k : Matrix (b ⊕ n) b ℂ → U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ))
     (z : Matrix (b ⊕ n) b ℂ → Matrix (b ⊕ n) b ℂ) (halfRank : ℕ) (naturalWeight : InfinitePlace E → ℕ) (sliceScale : ℂ)
     (x : InfinitePlace E → Matrix (b ⊕ n) b ℂ) : ℂ :=
-  let w := unitaryMovedFrame k (z ∘ x) x
+  let w := inverseUnitaryTranslateFrame k (z ∘ x) x
   (bump (z ∘ x) * bump w) • ((∏ p, star (w p).toRows₁.det ^ (naturalWeight p * 2)) * sliceScale *
     ((∏ p, (k (z (x p)) : Matrix (b ⊕ n) (b ⊕ n) ℂ).det ^ halfRank) * ∏ p, star (k (z (x p)) : Matrix (b ⊕ n) (b ⊕ n) ℂ).det ^ naturalWeight p))
 
-/-- Assemble the exchange vector from the frame density and the external product of the inputs. -/
+/-- Read a frame by `C = placeMatrices E (b ⊕ n) b`. At that point the section has the
+external product of the two input vectors acted on by the real Weil element for `(1, k ∘ z ∘ C x)`,
+multiplied by the density `exchangeSliceDensity … (C x)`. -/
 noncomputable def exchangeSliceSection (D : X.Splitting W₁ b) [IsBaseAdapted D] {t' : b → ℤˣ}
     (V' : Space E b t') (bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ)
     (k : Matrix (b ⊕ n) b ℂ → U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ))
@@ -336,7 +356,8 @@ noncomputable def exchangeSliceSection (D : X.Splitting W₁ b) [IsBaseAdapted D
     (fun x ↦ pairHomInf (1, k ∘ z ∘ C x))
     (realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl)) v v₁)
 
-/-- The exchange vector is Schwartz and realizes the exchange section at every real frame. -/
+/-- The exchange vector is Schwartz. Its slice at the real frame `atRealPlace x` is the
+exchange section with projected frame `z ∘ atRealPlace x` and original frame `atRealPlace x`. -/
 lemma exchangeSliceSection_spec (D : X.Splitting W₁ b) [IsBaseAdapted D] {t' : b → ℤˣ}
     (V' : Space E b t') {bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ}
     (hσ : ContDiff ℝ ∞ bump) (hσ_cpt : HasCompactSupport bump)
@@ -348,22 +369,22 @@ lemma exchangeSliceSection_spec (D : X.Splitting W₁ b) [IsBaseAdapted D] {t' :
     let Φ := exchangeSliceSection D V' bump k z halfRank naturalWeight sliceScale v v₁
     IsSchwartzVector Φ ∧
       ∀ x : Matrix (b ⊕ n) b (𝔸 E), realSlice D (V'.sum W₁) x Φ =
-        exchangeSection bump k halfRank naturalWeight sliceScale v v₁ (z ∘ atRealPlace x) (atRealPlace x) := by
+        detWeightedMovedBoxProd bump k halfRank naturalWeight sliceScale v v₁ (z ∘ atRealPlace x) (atRealPlace x) := by
   let C := placeMatrices E (b ⊕ n) b
   let S (y : Matrix (b ⊕ n) b ℂ) : Matrix (b ⊕ n) (b ⊕ n) ℂ := k y
   replace hk : ContDiff ℝ ∞ S := hk
-  let w (x : InfinitePlace E → Matrix (b ⊕ n) b ℂ) := unitaryMovedFrame k (z ∘ x) x
+  let w (x : InfinitePlace E → Matrix (b ⊕ n) b ℂ) := inverseUnitaryTranslateFrame k (z ∘ x) x
   -- The scalar of the section, times the determinant factor of `realPairWeil`.
   let τ := exchangeSliceDensity bump k z halfRank naturalWeight sliceScale
   have section_eq (x : InfinitePlace E → Matrix (b ⊕ n) b ℂ) :
-      exchangeSection bump k halfRank naturalWeight sliceScale v v₁ (z ∘ x) x = τ x • realWeil (pairHomInf (1, k ∘ z ∘ x))
+      detWeightedMovedBoxProd bump k halfRank naturalWeight sliceScale v v₁ (z ∘ x) x = τ x • realWeil (pairHomInf (1, k ∘ z ∘ x))
         (realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl)) v v₁) := by
-    simp [exchangeSection, τ, exchangeSliceDensity, realPairWeil, ← smul_assoc, -real_smul, zpow_sub₀, division_def,
+    simp [detWeightedMovedBoxProd, τ, exchangeSliceDensity, realPairWeil, ← smul_assoc, -real_smul, zpow_sub₀, division_def,
       inv_eq_conj, GeneralLinearGroup.det_ne_zero, prod_mul_distrib]
   -- `τ` is `bump * bump` times a polynomial in the entries of `x` and `k (z x)` and their conjugates.
   have τ_smooth : ContDiff ℝ ∞ (τ ∘ C) := by
     have w_eq (x : InfinitePlace E → Matrix (b ⊕ n) b ℂ) :
-        unitaryMovedFrame k (z ∘ x) x = fun p ↦
+        inverseUnitaryTranslateFrame k (z ∘ x) x = fun p ↦
         signMatrix (t' ⊕ᵥ s) * (S (z (x p)))ᴴ * signMatrix (t' ⊕ᵥ s) * x p :=
       funext fun p ↦ congrArg (· * x p) (U.coe_inv IsHermitianInvolution.mul_self _)
     have k_matrix (y : Matrix (b ⊕ n) b ℂ) :
@@ -378,7 +399,7 @@ lemma exchangeSliceSection_spec (D : X.Splitting W₁ b) [IsBaseAdapted D] {t' :
       (C.symm ∘ fun (p, q) v ↦ S (p v) * q v)).closure_of_subset fun x hx ↦ ?_
     have hσ_ne : bump (z ∘ C x) ≠ 0 ∧ bump (w (C x)) ≠ 0 := mul_ne_zero_iff.1 (left_ne_zero_of_smul hx)
     exact ⟨(z ∘ C x, w (C x)), closure_prod_eq.le (subset_closure hσ_ne),
-      by simp [S, w, unitaryMovedFrame]⟩
+      by simp [S, w, inverseUnitaryTranslateFrame]⟩
   -- The entries of the unitary matrix are entries of `k (z x)` or `0`.
   have u_smooth : ContDiff ℝ ∞ fun x ↦ (pairHomInf (1, k ∘ z ∘ C x) : USign
       (realSigns E (homSigns s (t' ⊕ᵥ s)))).val.val := by
@@ -397,16 +418,16 @@ lemma exchangeSliceSection_spec (D : X.Splitting W₁ b) [IsBaseAdapted D] {t' :
 
 omit [WeilData E] in
 /-- For families `y`, `x` of frames, one for each infinite place `w`, and vectors `v₀`, `v₁` in the
-Fock spaces `PairFock` of the signs `(s, t')` and `(s, s)`, the value `exchangeSection bump k halfRank naturalWeight sliceScale v₀
+Fock spaces `PairFock` of the signs `(s, t')` and `(s, s)`, the value `detWeightedMovedBoxProd bump k halfRank naturalWeight sliceScale v₀
 v₁ y x` is `(bump y * bump x' * sliceScale * ∏ w, conj (det (x' w)₁) ^ (2 * naturalWeight w)) • ω (1, k ∘ y) (v₀ ⊠ v₁)`, where
-`x' w = (k (y w))⁻¹ * x w` (`unitaryMovedFrame`), `(x' w)₁` is its upper square block, `ω` is the
+`x' w = (k (y w))⁻¹ * x w` (`inverseUnitaryTranslateFrame`), `(x' w)₁` is its upper square block, `ω` is the
 real Weil representation `realPairWeil` twisted by `det ^ (halfRank - naturalWeight w)` on the unitary group of `t' ⊕ᵥ
-s`, and `⊠` is the external product `realBoxProd`. Write `frameProjection gramInverse x` for the projection of
+s`, and `⊠` is the external product `realBoxProd`. Write `projectStandardFrame gramInverse x` for the projection of
 the frame `(1, 0)` to the span of the frame `x`, with `gramInverse` in the place of the inversion of the Gram
 matrix. If `gramInverse` inverts the Gram matrices of the frames on which `bump` is nonzero and of each `x w`,
 then in the section with second argument `A w = x w * C w` (`C w` invertible) and first argument the
 projections for `A`, these may be replaced by the projections for `x`. -/
-lemma exchangeSection_frameProjection_mul {t' : b → ℤˣ}
+lemma detWeightedMovedBoxProd_projectStandardFrame_mul {t' : b → ℤˣ}
     {bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ} {gramInverse : Matrix b b ℂ → Matrix b b ℂ}
     (k : Matrix (b ⊕ n) b ℂ → U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ))
     (hγ_supp : ∀ y : InfinitePlace E → Matrix (b ⊕ n) b ℂ, bump y ≠ 0 → ∀ w : InfinitePlace E,
@@ -415,38 +436,39 @@ lemma exchangeSection_frameProjection_mul {t' : b → ℤˣ}
     (x : InfinitePlace E → Matrix (b ⊕ n) b ℂ) (C : InfinitePlace E → GL b ℂ)
     (hγx : ∀ w : InfinitePlace E,
       gramInverse ((x w)ᴴ * signMatrix (t' ⊕ᵥ s) * x w) = ((x w)ᴴ * signMatrix (t' ⊕ᵥ s) * x w)⁻¹) :
-    exchangeSection bump k halfRank naturalWeight sliceScale v₀ v₁
-        (frameProjection (t' := t') (s := s) gramInverse ∘ fun w : InfinitePlace E ↦ x w * (C w).val)
+    detWeightedMovedBoxProd bump k halfRank naturalWeight sliceScale v₀ v₁
+        (projectStandardFrame (t' := t') (s := s) gramInverse ∘ fun w : InfinitePlace E ↦ x w * (C w).val)
         (fun w : InfinitePlace E ↦ x w * (C w).val) =
-      exchangeSection bump k halfRank naturalWeight sliceScale v₀ v₁ (frameProjection (t' := t') (s := s) gramInverse ∘ x)
+      detWeightedMovedBoxProd bump k halfRank naturalWeight sliceScale v₀ v₁ (projectStandardFrame (t' := t') (s := s) gramInverse ∘ x)
         (fun w : InfinitePlace E ↦ x w * (C w).val) := by
   set A : InfinitePlace E → Matrix (b ⊕ n) b ℂ := fun w ↦ x w * (C w).val
-  rcases forall_or_exists_not fun y ↦ bump (unitaryMovedFrame k y A) = 0 with hσ_zero | ⟨y, hy⟩
-  · simp [exchangeSection, hσ_zero]
+  rcases forall_or_exists_not fun y ↦ bump (inverseUnitaryTranslateFrame k y A) = 0 with hσ_zero | ⟨y, hy⟩
+  · simp [detWeightedMovedBoxProd, hσ_zero]
   -- It is enough to see that `A w` and `x w` give the same projection.
   congr 1
   funext w
   have hγA : gramInverse ((A w)ᴴ * signMatrix (t' ⊕ᵥ s) * A w) = ((A w)ᴴ * signMatrix (t' ⊕ᵥ s) * A w)⁻¹ := by
-    simpa only [unitaryMovedFrame, U.gram_invariant] using hγ_supp _ hy w
-  simp only [Function.comp_apply, frameProjection, hγA, hγx, A]
+    simpa only [inverseUnitaryTranslateFrame, U.gram_invariant] using hγ_supp _ hy w
+  simp only [Function.comp_apply, projectStandardFrame, hγA, hγx, A]
   exact mul_gram_inv_mul_of_isUnit_det _ (x w) _ (isUnits_det_units _)
 
 omit [CMType E] [WeilData E] in
-/-- The first block of the inverse composite is the unique coefficient taking one frame to the other. -/
-def frameFirstMatrix {t' : b → ℤˣ}
+/-- The top-left block of `k⁻¹ * h⁻¹`. The former name `frameFirstMatrix` referred to the
+coefficient relating the two frames. -/
+def inverseUnitaryCompositeTopLeftBlock {t' : b → ℤˣ}
     (h k : U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ)) : Matrix b b ℂ :=
   ((k⁻¹ * h⁻¹).val.val * fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ)).toRows₁
 
 omit [CMType E] [WeilData E] in
-private lemma frameFirstMatrix_eq {t' : b → ℤˣ}
+private lemma inverseUnitaryCompositeTopLeftBlock_eq {t' : b → ℤˣ}
     (h k : U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ)) {c : Matrix b b ℂ}
     (hc : (k : Matrix (b ⊕ n) (b ⊕ n) ℂ) * fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ) * c =
       (↑h⁻¹ : Matrix (b ⊕ n) (b ⊕ n) ℂ) * fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ)) :
-    frameFirstMatrix h k = c := by
+    inverseUnitaryCompositeTopLeftBlock h k = c := by
   have h_left := congrArg (fun x : Matrix (b ⊕ n) b ℂ =>
     (↑k⁻¹ : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x) hc
   have h_block := congrArg Matrix.toRows₁ h_left
-  simpa [frameFirstMatrix, ← Matrix.mul_assoc] using h_block.symm
+  simpa [inverseUnitaryCompositeTopLeftBlock, ← Matrix.mul_assoc] using h_block.symm
 
 omit [CMType E] [WeilData E] in
 /-- The first unitary block is obtained from the inverse composite. -/
@@ -456,9 +478,9 @@ noncomputable def unitaryFrameFirst {t' : b → ℤˣ}
       (k v : Matrix (b ⊕ n) (b ⊕ n) ℂ) * fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ) * c =
         (↑(h v)⁻¹ : Matrix (b ⊕ n) (b ⊕ n) ℂ) * fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ) ∧
       cᴴ * signMatrix t' * c = signMatrix t') : InfinitePlace E → U (signMatrix t' : Matrix b b ℂ) :=
-  fun v ↦ U.of isUnit (frameFirstMatrix (h v) (k v)) (by
+  fun v ↦ U.of isUnit (inverseUnitaryCompositeTopLeftBlock (h v) (k v)) (by
     obtain ⟨c, hc, hgram⟩ := hframe v
-    rwa [frameFirstMatrix_eq (h v) (k v) hc])
+    rwa [inverseUnitaryCompositeTopLeftBlock_eq (h v) (k v) hc])
 
 omit [CMType E] [WeilData E] in
 /-- The first block sends the given frame to the target frame. -/
@@ -472,7 +494,7 @@ lemma unitaryFrameFirst_spec {t' : b → ℤˣ}
         (unitaryFrameFirst h k hframe v : Matrix b b ℂ) =
       (↑(h v)⁻¹ : Matrix (b ⊕ n) (b ⊕ n) ℂ) * fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ) := by
   obtain ⟨c, hc, _⟩ := hframe v
-  simpa only [unitaryFrameFirst, U.val_of_coe, frameFirstMatrix_eq (h v) (k v) hc] using hc
+  simpa only [unitaryFrameFirst, U.val_of_coe, inverseUnitaryCompositeTopLeftBlock_eq (h v) (k v) hc] using hc
 
 omit [CMType E] [WeilData E] in
 /-- The second block is read after moving the first block back to the standard frame. -/
@@ -483,11 +505,12 @@ noncomputable def unitaryFrameComplement {t' : b → ℤˣ}
         (↑(h v)⁻¹ : Matrix (b ⊕ n) (b ⊕ n) ℂ) * fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ) ∧
       cᴴ * signMatrix t' * c = signMatrix t') :
     InfinitePlace E → U (signMatrix s : Matrix n n ℂ) :=
-  fun v ↦ U.of isUnit (frameComplementMatrix (h v) (k v) (unitaryFrameFirst h k hframe v))
-    (frameComplementMatrix_spec (unitaryFrameFirst_spec h k hframe v)).1
+  fun v ↦ U.of isUnit (unitaryCompositeBottomRightBlock (h v) (k v) (unitaryFrameFirst h k hframe v))
+    (unitaryCompositeBottomRightBlock_spec (unitaryFrameFirst_spec h k hframe v)).1
 
 omit [CMType E] [WeilData E] in
-/-- The two computed unitary blocks recover the frame and the original unitary composite. -/
+/-- The upper unitary block `u` recovers the moved first frame by `k * [I; 0] * u = h⁻¹ * [I; 0]`.
+The lower block `q` then gives `diag(u, q⁻¹) * h * k = 1` at each infinite place. -/
 lemma unitaryFrameBlocks_recover_frame_and_composite {t' : b → ℤˣ}
     (h k : InfinitePlace E → U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ))
     (hframe : ∀ v : InfinitePlace E, ∃ c : Matrix b b ℂ,
@@ -506,7 +529,7 @@ lemma unitaryFrameBlocks_recover_frame_and_composite {t' : b → ℤˣ}
   have hu := unitaryFrameFirst_spec h k hframe
   have hq (v : InfinitePlace E) :
       U.sum (signMatrix_sum t' s) (1, q v) = h v * k v * U.sum (signMatrix_sum t' s) (u v, 1) :=
-    Subtype.ext (Units.ext (frameComplementMatrix_spec (hu v)).2)
+    Subtype.ext (Units.ext (unitaryCompositeBottomRightBlock_spec (hu v)).2)
   refine fun v ↦ ⟨hu v, ?_⟩
   change U.sum (signMatrix_sum t' s) (u v, (q v)⁻¹) * h v * k v = 1
   have hhk : h v * k v = U.sum (signMatrix_sum t' s) ((1, q v) * (u v, 1)⁻¹) := by
@@ -543,9 +566,9 @@ lemma prod_conj_pow_eq_norm_div {μ : InfinitePlace E → ℕ}
 
 omit [WeilData E] in
 /-- For families `y`, `x` of frames, one for each infinite place `w`, and vectors `v`, `v₁` in the
-Fock spaces `PairFock` of the signs `(s, t')` and `(s, s)`, the value `exchangeSection bump k halfRank naturalWeight sliceScale v
+Fock spaces `PairFock` of the signs `(s, t')` and `(s, s)`, the value `detWeightedMovedBoxProd bump k halfRank naturalWeight sliceScale v
 v₁ y x` is `(bump y * bump x' * sliceScale * ∏ w, conj (det (x' w)₁) ^ (2 * naturalWeight w)) • ω (1, k ∘ y) (v ⊠ v₁)`, where
-`x' w = (k (y w))⁻¹ * x w` (`unitaryMovedFrame`), `(x' w)₁` is its upper square block, `ω` is the
+`x' w = (k (y w))⁻¹ * x w` (`inverseUnitaryTranslateFrame`), `(x' w)₁` is its upper square block, `ω` is the
 real Weil representation `realPairWeil` twisted by `det ^ (halfRank - naturalWeight w)` on the unitary group of `t' ⊕ᵥ
 s`, and `⊠` is the external product `realBoxProd` (its first argument is the proof that the signs
 split accordingly). Suppose that `g * (k ∘ y) = 1` and `x' = (B, 0)` whenever `bump y ≠ 0`. Then `ω (1,
@@ -556,15 +579,15 @@ lemma realPairWeil_exchangeSection {t' : b → ℤˣ} {bump : (InfinitePlace E �
     (halfRank : ℕ) (naturalWeight : InfinitePlace E → ℕ) (sliceScale : ℂ) (v : PairFock E s t') (v₁ : PairFock E s s)
     {y x : InfinitePlace E → Matrix (b ⊕ n) b ℂ} {g : GInf E (t' ⊕ᵥ s)}
     {B : InfinitePlace E → Matrix b b ℂ} (hg : bump y ≠ 0 → g * (k ∘ y) = 1)
-    (hx : bump y ≠ 0 → unitaryMovedFrame k y x = fun w : InfinitePlace E ↦ fromRows (B w) 0) :
+    (hx : bump y ≠ 0 → inverseUnitaryTranslateFrame k y x = fun w : InfinitePlace E ↦ fromRows (B w) 0) :
     realPairWeil (fun w : InfinitePlace E ↦ (halfRank : ℤ) - naturalWeight w) 0 (1, g)
-        (exchangeSection bump k halfRank naturalWeight sliceScale v v₁ y x) =
+        (detWeightedMovedBoxProd bump k halfRank naturalWeight sliceScale v v₁ y x) =
       ((bump y * bump fun w : InfinitePlace E ↦ fromRows (B w) 0) •
           ((∏ w : InfinitePlace E, star (B w).det ^ (naturalWeight w * 2)) * sliceScale)) •
         realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl)) v v₁ := by
   by_cases hσ : bump y = 0
-  · simp [exchangeSection, hσ]
-  rw [exchangeSection, map_smul, ← mul_apply_eq_comp, ← map_mul, hx hσ]
+  · simp [detWeightedMovedBoxProd, hσ]
+  rw [detWeightedMovedBoxProd, map_smul, ← mul_apply_eq_comp, ← map_mul, hx hσ]
   simp [hg hσ, Prod.mk_one_one]
 
 omit [WeilData E] in
@@ -591,40 +614,61 @@ lemma gram_signMatrix_fromRows_one_zero (t' : b → ℤˣ) (s : n → ℤˣ) :
   simp [← signMatrix_sum, conjTranspose_fromRows_eq_fromCols_conjTranspose,
     fromCols_mul_fromBlocks, fromCols_mul_fromRows]
 
+omit [CMType E] [WeilData E] in
+private lemma gram_inverseStandardFrame {t' : b → ℤˣ}
+    (h : GInf E (t' ⊕ᵥ s)) (w : InfinitePlace E) :
+    (inverseStandardFrame h w)ᴴ * signMatrix (t' ⊕ᵥ s) * inverseStandardFrame h w =
+      signMatrix t' := by
+  unfold inverseStandardFrame
+  rw [U.gram_invariant, gram_signMatrix_fromRows_one_zero]
+
+omit [WeilData E] in
+private lemma HasSmoothGramInverseAndFrameTransport.inv_gram_inverseStandardFrame
+    {t' : b → ℤˣ} {gramInverse : Matrix b b ℂ → Matrix b b ℂ}
+    {k : Matrix (b ⊕ n) b ℂ → U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ)}
+    {bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ}
+    (hW : HasSmoothGramInverseAndFrameTransport (signMatrix (t' ⊕ᵥ s)) (fromRows 1 0) gramInverse k bump)
+    (h : GInf E (t' ⊕ᵥ s)) (w : InfinitePlace E) :
+    let x := inverseStandardFrame h w
+    gramInverse (xᴴ * signMatrix (t' ⊕ᵥ s) * x) =
+      (xᴴ * signMatrix (t' ⊕ᵥ s) * x)⁻¹ := by
+  dsimp only
+  rw [gram_inverseStandardFrame, ← gram_signMatrix_fromRows_one_zero t' s, hW.inv_gram_base]
+
 /-- The upper block of the frame moved back by the unitary for its projection. -/
 def wittFrameCoefficient
     {t' : b → ℤˣ} (gramInverse : Matrix b b ℂ → Matrix b b ℂ)
     (k : Matrix (b ⊕ n) b ℂ → U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ))
     (x : Matrix (b ⊕ n) b ℂ) : Matrix b b ℂ :=
-  ((↑(k (frameProjection (t' := t') (s := s) gramInverse x))⁻¹ :
+  ((↑(k (projectStandardFrame (t' := t') (s := s) gramInverse x))⁻¹ :
     Matrix (b ⊕ n) (b ⊕ n) ℂ) * x).toRows₁
 
 omit [WeilData E] in
 /-- Let `gramInverse`, `k`, `bump` be smooth Witt data near `x₀ = fromRows 1 0` for the form with signs `t' ⊕ᵥ s`
-(`IsWittBump`): for each member `z` of a family of frames where the bump function `bump` is nonzero,
+(`HasSmoothGramInverseAndFrameTransport`): for each member `z` of a family of frames where the bump function `bump` is nonzero,
 `gramInverse` inverts the Gram matrix of `z` and `z` lies in the span of `k z * x₀`, with `k z` unitary. Let
-`y w = frameProjection gramInverse (x w)` be the projection of `x₀` to the span of the frame `x w`, with `gramInverse`
+`y w = projectStandardFrame gramInverse (x w)` be the projection of `x₀` to the span of the frame `x w`, with `gramInverse`
 in the place of the inverse Gram matrix. If `bump y ≠ 0`, then `x w = k (y w) * x₀ * c` for a matrix
 `c` that carries the form with signs `t'` to the Gram matrix of `x w`. -/
-lemma IsWittBump.wittFrameCoefficient_spec
+lemma HasSmoothGramInverseAndFrameTransport.wittFrameCoefficient_spec
     {t' : b → ℤˣ} {gramInverse : Matrix b b ℂ → Matrix b b ℂ}
     {k : Matrix (b ⊕ n) b ℂ → U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ)}
     {bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ}
-    (hW : IsWittBump (signMatrix (t' ⊕ᵥ s)) (fromRows 1 0) gramInverse k bump)
+    (hW : HasSmoothGramInverseAndFrameTransport (signMatrix (t' ⊕ᵥ s)) (fromRows 1 0) gramInverse k bump)
     {x : InfinitePlace E → Matrix (b ⊕ n) b ℂ}
-    (hx : bump (frameProjection (t' := t') (s := s) gramInverse ∘ x) ≠ 0) (w : InfinitePlace E) :
+    (hx : bump (projectStandardFrame (t' := t') (s := s) gramInverse ∘ x) ≠ 0) (w : InfinitePlace E) :
     let c := wittFrameCoefficient gramInverse k (x w);
-      (k (frameProjection (t' := t') (s := s) gramInverse (x w)) : Matrix (b ⊕ n) (b ⊕ n) ℂ) *
+      (k (projectStandardFrame (t' := t') (s := s) gramInverse (x w)) : Matrix (b ⊕ n) (b ⊕ n) ℂ) *
         fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ) * c = x w ∧
       cᴴ * signMatrix t' * c = (x w)ᴴ * signMatrix (t' ⊕ᵥ s) * x w := by
   have h_det := (congrArg Matrix.det (gram_signMatrix_fromRows_one_zero t' s)).trans_ne
     (IsHermitianInvolution.det_ne_zero _)
   have hc := hW.span_mul_eq h_det _ hx w
   let c := wittSpanCoefficient (signMatrix (t' ⊕ᵥ s)) (fromRows 1 0)
-    (frameProjection (t' := t') (s := s) gramInverse (x w)) (k (frameProjection (t' := t') (s := s) gramInverse (x w)))
+    (projectStandardFrame (t' := t') (s := s) gramInverse (x w)) (k (projectStandardFrame (t' := t') (s := s) gramInverse (x w)))
   let A := gramInverse ((x w)ᴴ * signMatrix (t' ⊕ᵥ s) * x w) *
     ((x w)ᴴ * signMatrix (t' ⊕ᵥ s) * fromRows 1 0)
-  let g := k (frameProjection (t' := t') (s := s) gramInverse (x w))
+  let g := k (projectStandardFrame (t' := t') (s := s) gramInverse (x w))
   have h := mul_mul_inv_eq_and_gram_eq g (A := A) hc (hW.det_gram_ne_zero _ hx w)
   have h_coeff : c * A⁻¹ = wittFrameCoefficient gramInverse k (x w) := by
     have h_moved := congrArg (fun y : Matrix (b ⊕ n) b ℂ ↦
@@ -635,38 +679,64 @@ lemma IsWittBump.wittFrameCoefficient_spec
   exact h
 
 omit [WeilData E] in
-/-- Let `gramInverse`, `k`, `bump` be smooth Witt data near `x₀ = fromRows 1 0` for the form with signs `t' ⊕ᵥ s`
-(`IsWittBump`); in particular `gramInverse` inverts the Gram matrix of `x₀` and the bump function `bump` is `1`
-at the constant family `x₀`. For `h` near `1` in `GInf`, the product of the unitary groups of the
-form over the infinite places, `bump` does not vanish at the family of projections `frameProjection gramInverse`
-of `x₀` to the spans of the frames `(h w)⁻¹ * x₀`, formed with `gramInverse` in the place of the inverse Gram
-matrix. -/
-lemma IsWittBump.eventually_bump_frameProjection_ne_zero
+private lemma HasSmoothGramInverseAndFrameTransport.wittFrameCoefficient_inverseStandardFrame
     {t' : b → ℤˣ} {gramInverse : Matrix b b ℂ → Matrix b b ℂ}
     {k : Matrix (b ⊕ n) b ℂ → U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ)}
     {bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ}
-    (hW : IsWittBump (signMatrix (t' ⊕ᵥ s)) (fromRows 1 0) gramInverse k bump) :
+    (hW : HasSmoothGramInverseAndFrameTransport (signMatrix (t' ⊕ᵥ s)) (fromRows 1 0) gramInverse k bump)
+    (h : GInf E (t' ⊕ᵥ s)) (hσ : realFramePeriodWeight gramInverse bump h ≠ 0)
+    (w : InfinitePlace E) :
+    let x := inverseStandardFrame h w
+    let g := k (projectStandardFrame (t' := t') (s := s) gramInverse x)
+    let c := inverseUnitaryCompositeTopLeftBlock (h w) g
+    (g : Matrix (b ⊕ n) (b ⊕ n) ℂ) *
+        fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ) * c = x ∧
+      cᴴ * signMatrix t' * c = signMatrix t' := by
+  let x := inverseStandardFrame h w
+  let g := k (projectStandardFrame (t' := t') (s := s) gramInverse x)
+  -- The upper block of g⁻¹ * (h⁻¹ * [I; 0]) is the top-left block of g⁻¹ * h⁻¹.
+  have h_block : wittFrameCoefficient gramInverse k x = inverseUnitaryCompositeTopLeftBlock (h w) g :=
+    (congrArg Matrix.toRows₁ (Matrix.mul_assoc (↑g⁻¹ : Matrix (b ⊕ n) (b ⊕ n) ℂ)
+      (↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ)
+      (fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ)))).symm
+  dsimp only
+  rw [← h_block]
+  exact (hW.wittFrameCoefficient_spec (x := inverseStandardFrame h) hσ w).imp_right
+    (·.trans (gram_inverseStandardFrame h w))
+
+omit [WeilData E] in
+/-- Let `gramInverse`, `k`, `bump` be smooth Witt data near `x₀ = fromRows 1 0` for the form with signs `t' ⊕ᵥ s`
+(`HasSmoothGramInverseAndFrameTransport`); in particular `gramInverse` inverts the Gram matrix of `x₀` and the bump function `bump` is `1`
+at the constant family `x₀`. For `h` near `1` in `GInf`, the product of the unitary groups of the
+form over the infinite places, `bump` does not vanish at the family of projections `projectStandardFrame gramInverse`
+of `x₀` to the spans of the frames `(h w)⁻¹ * x₀`, formed with `gramInverse` in the place of the inverse Gram
+matrix. -/
+lemma HasSmoothGramInverseAndFrameTransport.eventually_bump_frameProjection_ne_zero
+    {t' : b → ℤˣ} {gramInverse : Matrix b b ℂ → Matrix b b ℂ}
+    {k : Matrix (b ⊕ n) b ℂ → U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ)}
+    {bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ}
+    (hW : HasSmoothGramInverseAndFrameTransport (signMatrix (t' ⊕ᵥ s)) (fromRows 1 0) gramInverse k bump) :
     ∀ᶠ h : GInf E (t' ⊕ᵥ s) in nhds 1, realFramePeriodWeight gramInverse bump h ≠ 0 := by
   have γ_smooth : ContDiff ℝ ∞ gramInverse := hW.contDiff_inv
   have σ_smooth : ContDiff ℝ ∞ bump := hW.contDiff_bump
   let x₀ : Matrix (b ⊕ n) b ℂ := fromRows 1 0
-  have proj_base : frameProjection (t' := t') (s := s) gramInverse x₀ = x₀ := by
+  have proj_base : projectStandardFrame (t' := t') (s := s) gramInverse x₀ = x₀ := by
     change x₀ * (gramInverse (x₀ᴴ * signMatrix (t' ⊕ᵥ s) * x₀) * (x₀ᴴ * signMatrix (t' ⊕ᵥ s) * x₀)) = x₀
     rw [hW.inv_gram_base, gram_signMatrix_fromRows_one_zero]
     simp [IsHermitianInvolution.det_ne_zero]
-  refine (Continuous.tendsto (by fun_prop [realFramePeriodWeight, frameProjection]) 1).eventually_ne ?_
-  simp [realFramePeriodWeight, comp_def, x₀, proj_base, hW.bump_base]
+  refine (Continuous.tendsto (by fun_prop [realFramePeriodWeight, projectStandardFrame, inverseStandardFrame]) 1).eventually_ne ?_
+  simp [realFramePeriodWeight, inverseStandardFrame, comp_def, x₀, proj_base, hW.bump_base]
 
-/-- Let `gramInverse`, `k`, `bump` be smooth Witt data near `x₀ = fromRows 1 0` (`IsWittBump`): for frames `y`
+/-- Let `gramInverse`, `k`, `bump` be smooth Witt data near `x₀ = fromRows 1 0` (`HasSmoothGramInverseAndFrameTransport`): for frames `y`
 where the bump function `bump` is nonzero, `y` lies in the span of `k y * x₀` with `k y` unitary, and
-`gramInverse` inverts the Gram matrix of `y`; `frameProjection gramInverse x` is the projection of `x₀` to the span of
+`gramInverse` inverts the Gram matrix of `y`; `projectStandardFrame gramInverse x` is the projection of `x₀` to the span of
 `x`, formed with `gramInverse`. Let `D` be an adapted Witt decomposition of the Hermitian space `X` as `W₁`
 plus `card b` hyperbolic planes, let `W₁` have rank `2 halfRank` and split off a hyperbolic plane by `D₁`,
 let `V'` have rank `card b`, and let `𝔠` be a tame character of weight `μ`, with automorphic
 character `ν = 𝔠.character`. Let `v₁` be a Schwartz vector (all moments finite). Suppose that the
-slice of `Φ` at `x` is `exchangeSection` at `x` and `y = frameProjection gramInverse ∘ x`, namely
+slice of `Φ` at `x` is `detWeightedMovedBoxProd` at `x` and `y = projectStandardFrame gramInverse ∘ x`, namely
 `(bump y * bump x' * sliceScale * ∏ w, conj (det (x' w)₁) ^ (2 * μ w)) • ω (1, k ∘ y) (v ⊠ v₁)`, where
-`x' w = (k (y w))⁻¹ * x w` (`unitaryMovedFrame`), `(x' w)₁` is its upper square block, `ω` is the
+`x' w = (k (y w))⁻¹ * x w` (`inverseUnitaryTranslateFrame`), `(x' w)₁` is its upper square block, `ω` is the
 real Weil representation `realPairWeil` twisted by `det ^ (halfRank - μ w)` on the unitary group of
 `t' ⊕ᵥ s`, and `⊠` is the external product `realBoxProd`, and that the slice of `Λ` at `x` is
 `bump (x, 0) * ‖∏ w, det (x w) ^ (halfRank + μ w)‖ ^ 2 * sliceScale` times `v`. Then `IsPeriodIdentity` holds: for each
@@ -677,18 +747,18 @@ Here `z` is the idele with infinite part `det B` and finite part 1, `ρ h` is `b
 of `x₀` to the spans of `(h w)⁻¹ * x₀`, and the period `I₀` is the value at `1` of the theta
 integral `ramifiedThetaIntegral` over `U W₁` with real part `v₁` and, at the ramified places of `𝔠`, the
 function `stdColDatum`. -/
-lemma IsWittBump.isPeriodIdentity {t' : b → ℤˣ} {gramInverse : Matrix b b ℂ → Matrix b b ℂ}
+lemma HasSmoothGramInverseAndFrameTransport.isPeriodIdentity {t' : b → ℤˣ} {gramInverse : Matrix b b ℂ → Matrix b b ℂ}
     {k : Matrix (b ⊕ n) b ℂ → U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ)}
     {bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ}
-    (hW : IsWittBump (signMatrix (t' ⊕ᵥ s)) (fromRows 1 0) gramInverse k bump)
+    (hW : HasSmoothGramInverseAndFrameTransport (signMatrix (t' ⊕ᵥ s)) (fromRows 1 0) gramInverse k bump)
     (D : X.Splitting W₁ b) [IsBaseAdapted D] {t : a → ℤˣ} {W : Space E a t}
     (D₁ : W₁.Splitting W Unit) [IsBaseAdapted D₁] (V' : Space E b t') {halfRank : ℕ}
     (hj : Fintype.card n = 2 * halfRank) {μ : InfinitePlace E → ℕ}
     (𝔠 : SplitTameChar E fun w : InfinitePlace E ↦ (μ w : ℤ)) {sliceScale : ℂ} {v : PairFock E s t'}
     {v₁ : PairFock E s s} (hv₁ : IsSchwartzVector v₁) {Φ : PairFock E r (t' ⊕ᵥ s)}
     {Λ : PairFock E r t'}
-    (hΦ : ∀ x : Matrix (b ⊕ n) b (𝔸 E), realSlice D (V'.sum W₁) x Φ = exchangeSection bump k halfRank μ sliceScale v v₁
-      (frameProjection (t' := t') (s := s) gramInverse ∘ atRealPlace x) (atRealPlace x))
+    (hΦ : ∀ x : Matrix (b ⊕ n) b (𝔸 E), realSlice D (V'.sum W₁) x Φ = detWeightedMovedBoxProd bump k halfRank μ sliceScale v v₁
+      (projectStandardFrame (t' := t') (s := s) gramInverse ∘ atRealPlace x) (atRealPlace x))
     (hΛ : ∀ x : Matrix b b (𝔸 E), realSlice D V' x Λ =
       ((bump (fun w : InfinitePlace E ↦ fromRows (1 : Matrix b b ℂ) 0 * atRealPlace x w) *
         ‖∏ w : InfinitePlace E, (atRealPlace x w).det ^ (halfRank + μ w)‖ ^ 2) • sliceScale) • v) :
@@ -700,13 +770,9 @@ lemma IsWittBump.isPeriodIdentity {t' : b → ℤˣ} {gramInverse : Matrix b b �
   -- of the product vector of `v` and `v₁`.
   intro h
   let x₀ : Matrix (b ⊕ n) b ℂ := fromRows 1 0
-  let x₁ (w : InfinitePlace E) : Matrix (b ⊕ n) b ℂ := (↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀
-  have gram₁ (w : InfinitePlace E) : (x₁ w)ᴴ * signMatrix (t' ⊕ᵥ s) * x₁ w = signMatrix t' := by
-    rw [U.gram_invariant, gram_signMatrix_fromRows_one_zero]
-  have γ_inv (w : InfinitePlace E) : gramInverse ((x₁ w)ᴴ * signMatrix (t' ⊕ᵥ s) * x₁ w) =
-      ((x₁ w)ᴴ * signMatrix (t' ⊕ᵥ s) * x₁ w)⁻¹ := by
-    rw [gram₁, ← gram_signMatrix_fromRows_one_zero t' s, hW.inv_gram_base]
-  let y : InfinitePlace E → Matrix (b ⊕ n) b ℂ := frameProjection (t' := t') (s := s) gramInverse ∘ x₁
+  let x₁ := inverseStandardFrame h
+  have γ_inv := hW.inv_gram_inverseStandardFrame h
+  let y : InfinitePlace E → Matrix (b ⊕ n) b ℂ := projectStandardFrame (t' := t') (s := s) gramInverse ∘ x₁
   obtain ⟨u, q, huq⟩ : ∃ (u : GInf E t') (q : GInf E s), bump y ≠ 0 → ∀ w : InfinitePlace E,
       (k (y w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀ * (u w : Matrix b b ℂ) = x₁ w ∧
         U.sum (signMatrix_sum t' s) (u w, (q w)⁻¹) * h w * k (y w) = 1 := by
@@ -715,7 +781,8 @@ lemma IsWittBump.isPeriodIdentity {t' : b → ℤˣ} {gramInverse : Matrix b b �
     have hframe (w : InfinitePlace E) : ∃ c : Matrix b b ℂ,
         (k (y w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀ * c = x₁ w ∧
           cᴴ * signMatrix t' * c = signMatrix t' :=
-      ⟨wittFrameCoefficient gramInverse k (x₁ w), (hW.wittFrameCoefficient_spec hσ w).imp_right (·.trans (gram₁ w))⟩
+      ⟨inverseUnitaryCompositeTopLeftBlock (h w) (k (y w)),
+        hW.wittFrameCoefficient_inverseStandardFrame h hσ w⟩
     exact ⟨unitaryFrameFirst h (k ∘ y) hframe, unitaryFrameComplement h (k ∘ y) hframe,
       fun _ ↦ unitaryFrameBlocks_recover_frame_and_composite h (k ∘ y) hframe⟩
   refine ⟨(u, q⁻¹), fun B β f x g y' ↦ ?_⟩
@@ -728,19 +795,19 @@ lemma IsWittBump.isPeriodIdentity {t' : b → ℤˣ} {gramInverse : Matrix b b �
       fun w ↦ x₁ w * (C w).val := funext (atRealPlace_inv_sum_mul_fromRows u q⁻¹ h B.val)
   -- The group elements cancel, the moved frame is `(B, 0)`, and the period splits off `v₁`.
   have cancel (hσ : bump y ≠ 0) : p * (k ∘ y) = 1 := funext fun w ↦ (huq hσ w).2
-  have moved_frame (hσ : bump y ≠ 0) : unitaryMovedFrame k y (fun w ↦ x₁ w * (C w).val) =
+  have moved_frame (hσ : bump y ≠ 0) : inverseUnitaryTranslateFrame k y (fun w ↦ x₁ w * (C w).val) =
       fun w ↦ fromRows (atRealPlace B.val w) 0 :=
-    funext fun w ↦ by simp [unitaryMovedFrame, C_val, ← (huq hσ w).1, Matrix.mul_assoc, x₀]
+    funext fun w ↦ by simp [inverseUnitaryTranslateFrame, C_val, ← (huq hσ w).1, Matrix.mul_assoc, x₀]
   have weight_eq : rankTwistInverseWeight (Fintype.card n) (fun w ↦ (μ w : ℤ)) =
       fun w ↦ (halfRank : ℤ) - μ w := by
     funext w
     simp [rankTwistInverseWeight, hj]
-  rw [hΦ, hΛ, re_A, exchangeSection_frameProjection_mul k hW.inv_gram halfRank μ sliceScale v v₁ x₁ C γ_inv,
+  rw [hΦ, hΛ, re_A, detWeightedMovedBoxProd_projectStandardFrame_mul k hW.inv_gram halfRank μ sliceScale v v₁ x₁ C γ_inv,
     weight_eq, realPairWeil_exchangeSection halfRank μ sliceScale v v₁ cancel moved_frame]
   simp only [map_smul, smul_eq_mul, integral_const_mul, thetaOnRealData_boxProd_eq_mul]
   -- The factor of `v₁` integrates to a theta integral that does not depend on `g`.
   rw [← equalRankRamifiedThetaIntegral_isConstant D₁ 𝔠 (Dvd.intro halfRank hj.symm) hv₁ g]
-  simp only [thetaIntegral, ← infiniteDet_apply, y, x₁, x₀, realFramePeriodWeight,
+  simp only [thetaIntegral, ← infiniteDet_apply, y, x₁, realFramePeriodWeight,
     prod_conj_pow_eq_norm_div 𝔠 halfRank, hj,
     real_smul, fromRows_mul, Matrix.one_mul, Matrix.zero_mul]
   push_cast
@@ -751,11 +818,11 @@ open scoped Pointwise in
 /-- The cutoff period weight of a Witt bump is integrable and invariant under left block sums.
 On its support the real part has a representative in the image of the support of the bump
 under the inverse Witt unitary, and the finite part has a representative in `stdLevel`. -/
-lemma IsWittBump.integrable_and_invariant_periodWeight
+lemma HasSmoothGramInverseAndFrameTransport.integrable_and_invariant_periodWeight
     {t' : b → ℤˣ} {gramInverse : Matrix b b ℂ → Matrix b b ℂ}
     {k : Matrix (b ⊕ n) b ℂ → USign (t' ⊕ᵥ s)}
     {bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ}
-    (hW : IsWittBump (signMatrix (t' ⊕ᵥ s)) (fromRows 1 0) gramInverse k bump) :
+    (hW : HasSmoothGramInverseAndFrameTransport (signMatrix (t' ⊕ᵥ s)) (fromRows 1 0) gramInverse k bump) :
     Integrable (finiteLevelPeriodWeight (realFramePeriodWeight (t' := t') (s := s) gramInverse bump))
       (cosetMeasure volume (volume.prod volume) G.sum) ∧
       ∀ a : G E t' × G E s, ∀ g,
@@ -764,9 +831,8 @@ lemma IsWittBump.integrable_and_invariant_periodWeight
   classical
   let ρ : GInf E (t' ⊕ᵥ s) → ℝ := realFramePeriodWeight gramInverse bump
   let x₀ : Matrix (b ⊕ n) b ℂ := fromRows 1 0
-  let x (h : GInf E (t' ⊕ᵥ s)) (w : InfinitePlace E) :=
-    (↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀
-  let y (h : GInf E (t' ⊕ᵥ s)) := frameProjection (t' := t') (s := s) gramInverse ∘ x h
+  let x (h : GInf E (t' ⊕ᵥ s)) := inverseStandardFrame h
+  let y (h : GInf E (t' ⊕ᵥ s)) := projectStandardFrame (t' := t') (s := s) gramInverse ∘ x h
   let rep (v : InfinitePlace E → Matrix (b ⊕ n) b ℂ) : GInf E (t' ⊕ᵥ s) :=
     fun w ↦ (k (v w))⁻¹
   let K : Set (Gf E (b ⊕ n)) := stdLevel E (b ⊕ n)
@@ -775,10 +841,6 @@ lemma IsWittBump.integrable_and_invariant_periodWeight
   have h_cut (g : G E (t' ⊕ᵥ s)) :
       finiteLevelPeriodWeight ρ g = if S g.2 then (ρ g.1 : ℂ) else 0 :=
     finiteLevelPeriodWeight_apply ρ g
-  have h_gram (h : GInf E (t' ⊕ᵥ s)) (w : InfinitePlace E) :
-      (x h w)ᴴ * signMatrix (t' ⊕ᵥ s) * x h w = signMatrix t' := by
-    dsimp only [x, x₀]
-    rw [U.gram_invariant, gram_signMatrix_fromRows_one_zero]
   have h_k : Continuous k :=
     (U.isClosedEmbedding_coe IsHermitianInvolution.isUnit).continuous_iff.2
       hW.contDiff_unitary.continuous
@@ -799,7 +861,7 @@ lemma IsWittBump.integrable_and_invariant_periodWeight
     rw [hρ_fun]
     apply hσ.comp
     dsimp only [y, x, Function.comp_def]
-    fun_prop [frameProjection]
+    fun_prop [projectStandardFrame, inverseStandardFrame]
   have h_meas : Measurable (finiteLevelPeriodWeight ρ) := by
     rw [funext h_cut]
     exact ((Complex.continuous_ofReal.comp (h_ρ_cont.comp continuous_fst)).measurable).ite
@@ -822,8 +884,8 @@ lemma IsWittBump.integrable_and_invariant_periodWeight
       have h_frame (w : InfinitePlace E) : ∃ c : Matrix b b ℂ,
           (k (y g.1 w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀ * c = x g.1 w ∧
           cᴴ * signMatrix t' * c = signMatrix t' :=
-        ⟨wittFrameCoefficient gramInverse k (x g.1 w),
-          (hW.wittFrameCoefficient_spec hg' w).imp_right (·.trans (h_gram g.1 w))⟩
+        ⟨inverseUnitaryCompositeTopLeftBlock (g.1 w) (k (y g.1 w)),
+          hW.wittFrameCoefficient_inverseStandardFrame g.1 hg' w⟩
       let u := unitaryFrameFirst g.1 (k ∘ y g.1) h_frame
       let q := unitaryFrameComplement g.1 (k ∘ y g.1) h_frame
       let a : G E t' × G E s := ((u, v.1), (q⁻¹, v.2))
@@ -848,14 +910,14 @@ lemma IsWittBump.integrable_and_invariant_periodWeight
             U.sum (signMatrix_sum t' s) (a.1.1⁻¹ w, a.2.1⁻¹ w) := by
           simp only [Prod.fst_mul, Pi.inv_apply, Pi.mul_apply, _root_.mul_inv_rev, h_block,
             ← map_inv, Prod.inv_mk]
-        dsimp only [x]
+        dsimp only [x, inverseStandardFrame]
         rw [h_inv]
-        simp [x₀, U.sum, blockGL, Matrix.mul_assoc, fromBlocks_mul_fromRows, fromRows_mul]
+        simp [U.sum, blockGL, Matrix.mul_assoc, fromBlocks_mul_fromRows, fromRows_mul]
       have h_inverse (h : GInf E (t' ⊕ᵥ s)) :
           gramInverse ((x h w)ᴴ * signMatrix (t' ⊕ᵥ s) * x h w) =
-            ((x h w)ᴴ * signMatrix (t' ⊕ᵥ s) * x h w)⁻¹ := by
-        rw [h_gram, ← gram_signMatrix_fromRows_one_zero t' s, hW.inv_gram_base]
-      simp only [y, Function.comp_apply, frameProjection, h_inverse]
+            ((x h w)ᴴ * signMatrix (t' ⊕ᵥ s) * x h w)⁻¹ :=
+        hW.inv_gram_inverseStandardFrame h w
+      simp only [y, Function.comp_apply, projectStandardFrame, h_inverse]
       rw [h_shift]
       exact mul_gram_inv_mul_of_isUnit_det _ _ x₀
         ((Matrix.isUnit_iff_isUnit_det _).mp (a.1.1⁻¹ w).val.isUnit)
@@ -881,16 +943,16 @@ noncomputable def standardExchangeUpperSection (D : X.Splitting W₁ b) [IsBaseA
     (bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ)
     (μ : InfinitePlace E → ℤ) (v : PairFock E s t') (v₁ : PairFock E s s) : PairFock E r (t' ⊕ᵥ s) :=
   let τ := standardExchangeSliceDensity bump μ
-  exchangeSliceSection D V' bump k (frameProjection (t' := t') (s := s) gramInverse)
+  exchangeSliceSection D V' bump k (projectStandardFrame (t' := t') (s := s) gramInverse)
     (Fintype.card n / 2)
-    (Int.toNat ∘ μ) (realSliceScale D V' τ) v v₁
+    (Int.toNat ∘ μ) (vacuumSliceIntegralDivBumpMass D V' τ) v v₁
 
 /-- The lower section recovers `v` at the opposite zero slice. Both sections are Schwartz and
 satisfy the standard exchange with the real frame weight of the same Witt bump. -/
-theorem IsWittBump.standardExchangeAt_spec {t' : b → ℤˣ}
+theorem HasSmoothGramInverseAndFrameTransport.standardExchangeAt_spec {t' : b → ℤˣ}
     {gramInverse : Matrix b b ℂ → Matrix b b ℂ} {k : Matrix (b ⊕ n) b ℂ → USign (t' ⊕ᵥ s)}
     {bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ}
-    (hW : IsWittBump (signMatrix (t' ⊕ᵥ s)) (fromRows 1 0) gramInverse k bump)
+    (hW : HasSmoothGramInverseAndFrameTransport (signMatrix (t' ⊕ᵥ s)) (fromRows 1 0) gramInverse k bump)
     (D : X.Splitting W₁ b) [IsBaseAdapted D] {t : a → ℤˣ} {W : Space E a t}
     (D₁ : W₁.Splitting W Unit) [IsBaseAdapted D₁]
     (V' : Space E b t') (e : b ⊕ b ⊕ n ≃ m) (hn : 2 ∣ Fintype.card n) (μ : InfinitePlace E → ℤ)
@@ -914,14 +976,14 @@ theorem IsWittBump.standardExchangeAt_spec {t' : b → ℤˣ}
   -- `norm_sq_and_standardExchangeAt_of_periodIdentity` compares periods.
   let halfRank := Fintype.card n / 2
   have hj : Fintype.card n = 2 * halfRank := (Nat.mul_div_cancel' hn).symm
-  let z : Matrix (b ⊕ n) b ℂ → Matrix (b ⊕ n) b ℂ := frameProjection (t' := t') (s := s) gramInverse
+  let z : Matrix (b ⊕ n) b ℂ → Matrix (b ⊕ n) b ℂ := projectStandardFrame (t' := t') (s := s) gramInverse
   have γ_smooth : ContDiff ℝ ∞ gramInverse := hW.contDiff_inv
-  have z_smooth : ContDiff ℝ ∞ z := by fun_prop [frameProjection]
+  have z_smooth : ContDiff ℝ ∞ z := by fun_prop [projectStandardFrame]
   -- The real Weil action uses integral weights. The polynomial powers in the bump use
   -- natural exponents. Here the positive weight of each split tame character justifies the lift.
   let naturalWeight : InfinitePlace E → ℕ := Int.toNat ∘ μ
   let τ := frameBumpDensity bump (fun w ↦ halfRank + naturalWeight w) ∘ placeMatrices E b b
-  let sliceScale := realSliceScale D V' τ
+  let sliceScale := vacuumSliceIntegralDivBumpMass D V' τ
   let Λ := normalizedRealSection D V' τ v
   obtain ⟨hΛ, Λ_zero, Λ_slice⟩ :=
     normalizedFrameBump_schwartz_and_realSlice D V' (fun w ↦ halfRank + naturalWeight w)
@@ -932,7 +994,7 @@ theorem IsWittBump.standardExchangeAt_spec {t' : b → ℤˣ}
   change ∀ x, realSlice D (V'.sum W₁) x Φ = _ at Φ_slice
   -- Where the slice of `Φ` is nonzero, the frame is `k x₀ c`, and `c` represents its Gram matrix.
   have h_vanish : SlicesVanishOutside D (V'.sum W₁) t' Φ := fun x hx w ↦ by
-    have hσ : bump (z ∘ atRealPlace x) ≠ 0 := fun h₀ ↦ hx (by simp [Φ_slice, exchangeSection, h₀])
+    have hσ : bump (z ∘ atRealPlace x) ≠ 0 := fun h₀ ↦ hx (by simp [Φ_slice, detWeightedMovedBoxProd, h₀])
     exact ⟨wittFrameCoefficient gramInverse k (atRealPlace x w), (hW.wittFrameCoefficient_spec hσ w).2.trans (gram_atRealPlace _ w)⟩
   let ρ : GInf E (t' ⊕ᵥ s) → ℝ := realFramePeriodWeight gramInverse bump
   have h_period (𝔠 : SplitTameChar E μ) :

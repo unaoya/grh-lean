@@ -1,6 +1,6 @@
 ## grh-snapshot：勘定（正規形 ⇒ jet の付値）
 
-根 `New.Parameters.norm_jet_minorProd_le_of_charges`（New.JetEstimates.Divisibility.MinorJetDivisibility:310）。閉包：New の宣言 128（定理 68、行数の合計 1348）、Lib の宣言 145、New のモジュール：`JetEstimates.Divisibility.CongruenceCover`、`JetEstimates.Divisibility.DeductionSum`、`JetEstimates.Divisibility.MinorDirectionJets`、`JetEstimates.Divisibility.MinorJetDivisibility`、`JetEstimates.Divisibility.NullFrames`、`JetEstimates.Divisibility.PredictedDivisibility`、`NumberTheory.Fields.PrimePartners`、`NumberTheory.Size.FactorialValuation`、`NumberTheory.Size.ValuationRingRowOperations`、`Setting.FieldTower`、`Setting.FieldsAndPlaces`、`ThetaFunction.General.CouplingNormalForm`、`ThetaFunction.ThetaProducts.NormalForm`、`YoungDiagram.General.ColumnCounts`、`YoungDiagram.General.ProductsOfMinors`。
+根 `New.Parameters.norm_jet_minorProd_le_of_charges`（New.JetEstimates.Divisibility.MinorJetDivisibility:310）。閉包：New の宣言 129（定理 69、行数の合計 1359）、Lib の宣言 145、New のモジュール：`JetEstimates.Divisibility.CongruenceCover`、`JetEstimates.Divisibility.DeductionSum`、`JetEstimates.Divisibility.MinorDirectionJets`、`JetEstimates.Divisibility.MinorJetDivisibility`、`JetEstimates.Divisibility.NullFrames`、`JetEstimates.Divisibility.PredictedDivisibility`、`NumberTheory.Field.PrimePartners`、`NumberTheory.General.FactorialValuation`、`NumberTheory.General.ValuationRingRowOperations`、`Setting.Parameters.FieldTower`、`Setting.Parameters.FieldsAndPlaces`、`ThetaFunction.General.CouplingNormalForm`、`ThetaFunction.ThetaProducts.NormalForm`、`YoungDiagram.General.ColumnCounts`、`YoungDiagram.General.DiagramWeightBounds`、`YoungDiagram.General.ProductsOfMinors`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -75,7 +75,7 @@ flowchart TD
   d20 --> d21
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。15 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data` の宣言（合わせて 104 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。15 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data` の宣言（合わせて 105 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
@@ -93,18 +93,18 @@ flowchart TD
 | `norm_jet_minorProd_le_of_charges` | JetEstimates.Divisibility.MinorJetDivisibility:310 | thm | 18 | The bound for a product of minors with the numerical upper bound on the factorial loss. |
 | `directionRowOperations_congruence_spec` | JetEstimates.Divisibility.NullFrames:59 | thm | 90 | For any choice of roots and an ordering of the congruence conditions, applying `directionRowOperations` makes the nonexempt pairings divisible by `π` and bounds the determinant cost by the sum of the corresponding `columnBoxOverlapBound` va |
 | `exists_congruenceDirectionInputs` | JetEstimates.Divisibility.NullFrames:150 | thm | 25 | **Changing the directions.** Let `π` divide `p` in the integers `valRingCp p` of `ℂ_p`, and let `y τ a k'` be coordinate `a` of direction `k'` at the place `τ`. |
-| `norm_prod_factorial_le` | NumberTheory.Size.FactorialValuation:15 | thm | 24 | Legendre's bound for a multi-index `d`, of degree `l = d.degree`: the valuation of `∏ (d x)!` is at least `l / (p - 1) - card σ * (1 + ⌊log_p l⌋)`. |
-| `directionRowOperation_spec` | NumberTheory.Size.ValuationRingRowOperations:24 | thm | 51 | The row operation has determinant dividing the modulus and imposes divisibility on the form. |
-| `directionRowOperations_spec` | NumberTheory.Size.ValuationRingRowOperations:82 | thm | 21 | The composed operations impose every congruence on the list. |
-| `dvd_d_add_one_div_four_of_dvd_q₁` | Setting.FieldTower:84 | thm | 18 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d ≡ q₀/2 - 1 mod q₀`. |
-| `chiK_eq_one_of_dvd` | Setting.FieldTower:109 | thm | 19 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d ≡ q₀/2 - 1 mod q₀`. |
-| `irreducible_cyclotomic` | Setting.FieldTower:178 | thm | 25 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d`, and let `s` be a natural number. |
-| `HasNormalForm.substFactor_spec` | ThetaFunction.General.CouplingNormalForm:197 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
-| `dvd_coeff_subst_couplingSum` | ThetaFunction.General.CouplingNormalForm:252 | thm | 19 | Let `Ξ = couplingSum S pr l` be the series `∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`. |
-| `HasNormalForm.norm_coeff_subst_le_one` | ThetaFunction.General.CouplingNormalForm:272 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)`. |
+| `norm_prod_factorial_le` | NumberTheory.General.FactorialValuation:15 | thm | 24 | Legendre's bound for a multi-index `d`, of degree `l = d.degree`: the valuation of `∏ (d x)!` is at least `l / (p - 1) - card σ * (1 + ⌊log_p l⌋)`. |
+| `directionRowOperation_spec` | NumberTheory.General.ValuationRingRowOperations:24 | thm | 51 | The row operation has determinant dividing the modulus and imposes divisibility on the form. |
+| `directionRowOperations_spec` | NumberTheory.General.ValuationRingRowOperations:82 | thm | 21 | The composed operations impose every congruence on the list. |
+| `dvd_d_add_one_div_four_of_dvd_q₁` | Setting.Parameters.FieldTower:84 | thm | 18 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d ≡ q₀/2 - 1 mod q₀`. |
+| `chiK_eq_one_of_dvd` | Setting.Parameters.FieldTower:109 | thm | 19 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d ≡ q₀/2 - 1 mod q₀`. |
+| `irreducible_cyclotomic` | Setting.Parameters.FieldTower:178 | thm | 25 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d`, and let `s` be a natural number. |
+| `HasNormalForm.substFactor_spec` | ThetaFunction.General.CouplingNormalForm:214 | thm | 20 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
+| `dvd_coeff_subst_couplingSum` | ThetaFunction.General.CouplingNormalForm:264 | thm | 19 | Let `Ξ = couplingSum S pr l` be the series `∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`. |
+| `HasNormalForm.norm_coeff_subst_le_one` | ThetaFunction.General.CouplingNormalForm:284 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)`. |
 | `norm_pow_succ_div_mul_piPrimeInt` | ThetaFunction.ThetaProducts.NormalForm:68 | thm | 21 | Let `p` be non-split in `K = ℚ(√-d)` (`χ_K(p) ≠ 1`) and let `ϖ` have valuation `ρ_p = varpiValuation P.d p`, which is `1 / (p² - 1)` if `p` is inert and `1 / (2 p - 2)` if `p = d`. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 71。フォルダごと：`Lib.General.Algebra`（28）、`Lib.General.NumberTheory`（15）、`Lib.CM.FormalGroup`（13）、`Lib.ClassField.Places`（7）、`Lib.ClassField.GaloisActions`（4）、`Lib.GLn.SchurModule`（3）、`Lib.Weil.ThetaExpansions`（1）
+Lib の入り口：New の宣言が直接使う Lib の宣言 71。フォルダごと：`Lib.General.Algebra`（28）、`Lib.General.NumberTheory`（15）、`Lib.CM.FormalGroup`（13）、`Lib.ClassField.Places`（7）、`Lib.ClassField.GaloisActions`（4）、`Lib.General.LinearAlgebra`（3）、`Lib.Weil.ThetaExpansions`（1）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|

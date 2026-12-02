@@ -1,6 +1,6 @@
 module
 
-public import Lib.Weil.Unramified.HeckeGL
+public import Lib.LocalGL.HeckeGL
 
 /-!
 # Norms, logarithms and first-order deformations of the norm

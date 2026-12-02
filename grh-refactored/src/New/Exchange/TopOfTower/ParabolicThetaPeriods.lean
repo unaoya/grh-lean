@@ -708,8 +708,8 @@ lemma ramifiedThetaIntegral_integrableTerms_and_centreCoeff_eq_zero (σ' : b ⊕
       ∀ T : Matrix b b E, ¬RepresentedBy t' (T.map toAdele) →
         SlicesVanishOutside D (V'.sum W₁) t' v →
         D.centreCoeff ((j : E) • T) (ramifiedThetaIntegral X (V'.sum W₁) 𝔠 v Φ) p = 0 := by
-  let ε := (adaptedFrame 𝔠.readsAt D).rowDatumScalar 𝔠.semilocalChar σ'
-  obtain ⟨-, h_std⟩ := (adaptedFrame 𝔠.readsAt D).rowDatumScalar_spec
+  let ε := (adaptedFrame 𝔠.readsAt D).basisDetCharacterValue 𝔠.semilocalChar σ'
+  obtain ⟨-, h_std⟩ := (adaptedFrame 𝔠.readsAt D).basisDetCharacterValue_spec
     (χ := 𝔠.semilocalChar) σ'
   obtain ⟨⟨h_int, -⟩, h_zero⟩ := thetaTerm_eq_and_centreCoeff_eq_zero W₁ D (V'.sum W₁) 𝔠.readsAt
     (rankTwist 𝔠.character⁻¹ m) 𝔠.semilocalChar ε 1 (stdRowDatum_mem σ' 𝔠.semilocalChar)
@@ -759,7 +759,7 @@ noncomputable def periodExchangeCoefficient (D : X.Splitting W₁ b) [IsBaseAdap
     (V' : Space E b t') (𝔠 : SplitTameChar E μ) (σ' : b ⊕ b ⊕ n ≃ m)
     (ρ : GInf E (t' ⊕ᵥ s) → ℝ) (I₀ : ℂ) : ℂ :=
   periodUnfoldingFactor ρ *
-    (periodVacuumFactor D V' * (adaptedFrame 𝔠.readsAt D).rowDatumScalar 𝔠.semilocalChar σ' *
+    (periodVacuumFactor D V' * (adaptedFrame 𝔠.readsAt D).basisDetCharacterValue 𝔠.semilocalChar σ' *
       𝔠.character.baseChange.val (scaledPartnerDeterminant V') * I₀)
 
 variable {X} in
@@ -768,7 +768,7 @@ and period factors. -/
 lemma periodExchangeCoefficient_eq (σ' : b ⊕ b ⊕ n ≃ m) (ρ : GInf E (t' ⊕ᵥ s) → ℝ) (I₀ : ℂ) :
     periodExchangeCoefficient D V' 𝔠 σ' ρ I₀ =
       periodUnfoldingFactor ρ *
-        (periodVacuumFactor D V' * (adaptedFrame 𝔠.readsAt D).rowDatumScalar 𝔠.semilocalChar σ' *
+        (periodVacuumFactor D V' * (adaptedFrame 𝔠.readsAt D).basisDetCharacterValue 𝔠.semilocalChar σ' *
           𝔠.character.baseChange.val (scaledPartnerDeterminant V') * I₀) := rfl
 
 variable {X} in
@@ -791,8 +791,8 @@ scalar and the base-change character have norm one. -/
 lemma norm_periodExchangeCoefficient (σ' : b ⊕ b ⊕ n ≃ m)
     (ρ : GInf E (t' ⊕ᵥ s) → ℝ) (I₀ : ℂ) :
     ‖periodExchangeCoefficient D V' 𝔠 σ' ρ I₀‖ = periodExchangeScale D V' ρ * ‖I₀‖ := by
-  have hε : ‖(adaptedFrame 𝔠.readsAt D).rowDatumScalar 𝔠.semilocalChar σ'‖ = 1 :=
-    ((adaptedFrame 𝔠.readsAt D).rowDatumScalar_spec (χ := 𝔠.semilocalChar) σ').1
+  have hε : ‖(adaptedFrame 𝔠.readsAt D).basisDetCharacterValue 𝔠.semilocalChar σ'‖ = 1 :=
+    ((adaptedFrame 𝔠.readsAt D).basisDetCharacterValue_spec (χ := 𝔠.semilocalChar) σ').1
   simp [periodExchangeCoefficient_eq, periodExchangeScale_eq, hε, mul_assoc, Circle.norm_coe]
 
 variable {X} in
@@ -852,7 +852,7 @@ private lemma centreCoeff_eq_mul_at_selfDualGram {σ' : b ⊕ b ⊕ n ≃ m}
   -- Unfold the integral over `W₁.Γ \ U (V' ⊕ W₁)` in stages through `U V' × U W₁`.
   have h_stages := integral_stages_eq_cosetIntegral_mul W₁.Γ volume volume volume G.sum
     G.isClosedEmbedding_sum (finiteLevelPeriodWeight ρ)
-  obtain ⟨-, h_std⟩ := (adaptedFrame 𝔠.readsAt D).rowDatumScalar_spec (χ := 𝔠.semilocalChar) σ'
+  obtain ⟨-, h_std⟩ := (adaptedFrame 𝔠.readsAt D).basisDetCharacterValue_spec (χ := 𝔠.semilocalChar) σ'
   have h_unfold := h_stages _ (by unfold Splitting.thetaTerm; fun_prop) inv_large
     integrable_large _ fun ⟨h, u⟩ ↦
       exists_integral_thetaTerm_eq_of_periods X D V' 𝔠 hn h_period h_std c z g hk hY h u

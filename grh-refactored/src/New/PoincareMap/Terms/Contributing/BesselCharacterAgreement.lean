@@ -43,7 +43,7 @@ lemma tsum_indicator_smul_eq_tsum_stabilizer {H X : Type*} [Group H] [MulAction 
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 
-/-- Let the characters of the rational element `γ` not agree (`¬S.CharsAgree γ`): the character
+/-- Let the characters of the rational element `γ` not agree (`¬S.UnipotentCharAgreesOnConjugateIntersection γ`): the character
 `S.unipotentChar` takes different values on some rational `u`, `u'` in the Bessel unipotent group
 `besselU` with `u γ = γ u'`. For `c` in `S.Classes`, the double cosets
 `U(X₀)(E⁺) \ U(X₀)(𝔸_f) / sourceLevel`, `S.classUnipotent c` is a congruence subgroup of the
@@ -52,8 +52,8 @@ rational points of `besselU`. Let `Γ` be the stabilizer in it of the coset
 complex unitary group `𝔰.G₁`. Let `Γ` be discrete and `β` a cutoff for it. Then the kernel
 `S.besselKernel side γ y = W(y) ⊗ W(γ⁻¹ y)^*` has integral `0` against `β`; here `W` is the Bessel
 function or its cut, according to `side`. -/
-lemma integral_besselKernel_eq_zero_of_not_charsAgree {γ : S.G E} (side : FullOrCut)
-    (hγ : ¬S.CharsAgree γ) {c c' : S.Classes} {Γ : Subgroup (InfinitePlace E → 𝔰.G₁)}
+lemma integral_besselKernel_eq_zero_of_not_unipotentCharAgreesOnConjugateIntersection {γ : S.G E} (side : FullOrCut)
+    (hγ : ¬S.UnipotentCharAgreesOnConjugateIntersection γ) {c c' : S.Classes} {Γ : Subgroup (InfinitePlace E → 𝔰.G₁)}
     (hΓ : Γ = (stabilizer (S.classUnipotent c) (γ : S.G E ⧸ S.classUnipotent c')).map
       (S.ratToInf.domRestrict (S.classUnipotent c))) [DiscreteTopology Γ]
     {β : (InfinitePlace E → 𝔰.G₁) → ENNReal} (hβ : IsCutoff (H := Γ) Measure.count β) :
@@ -62,7 +62,7 @@ lemma integral_besselKernel_eq_zero_of_not_charsAgree {γ : S.G E} (side : FullO
   -- `u` twists the kernel by a scalar `≠ 1`.
   obtain ⟨u, hu, u', hu', h_comm, h_ne⟩ : ∃ u ∈ besselU, ∃ u' ∈ besselU, u * γ = γ * u' ∧
       S.unipotentChar (S.ratToFin u) ≠ S.unipotentChar (S.ratToFin u') := by
-    simpa [CharsAgree] using hγ
+    simpa [UnipotentCharAgreesOnConjugateIntersection] using hγ
   have h_inv (g : Γ) (y : InfinitePlace E → 𝔰.G₁) :
       S.besselKernel side γ (g • y) = S.besselKernel side γ y := by
     subst hΓ
@@ -91,9 +91,10 @@ agreeing characters: for each `γ` in `T` the character `S.unipotentChar` takes 
 some rational `u`, `u'` in `besselU` with `u γ = γ u'`. Then `S.amplitudeSum side T c s c' = 0`.
 This is the sum of the amplitudes of the `γ` in `T` such that `h_c⁻¹ γ h_c'` is integral with
 reduction `s`, where `h_c`, `h_c'` represent the classes `c`, `c'`. -/
-lemma amplitudeSum_eq_zero_of_not_charsAgree [HasPrimitiveRoot5040 E]
+lemma amplitudeSum_eq_zero_of_not_unipotentCharAgreesOnConjugateIntersection [HasPrimitiveRoot5040 E]
     [S.HasLevelAndSizeBounds] {side : FullOrCut} {T : Set (S.G E)}
-    (hT : S.IsStable T) (h_not_agree : ∀ γ ∈ T, ¬S.CharsAgree γ) (c : S.Classes) (s : S.ResidueGL)
+    (hT : S.IsStable T) (h_not_agree : ∀ γ ∈ T, ¬S.UnipotentCharAgreesOnConjugateIntersection γ)
+    (c : S.Classes) (s : S.ResidueGL)
     (c' : S.Classes) : S.amplitudeSum side T c s c' = 0 := by
   -- The sum may be computed with any weight of sum `1` on the orbits of
   -- `S.classUnipotent c × S.classUnipotent c'`. Take one adapted to the stabilizers of the cosets
@@ -134,7 +135,7 @@ lemma amplitudeSum_eq_zero_of_not_charsAgree [HasPrimitiveRoot5040 E]
   refine h_hasSum.unique (hasSum_zero.congr_fun ?_)
   rintro ⟨γ, hγ, -⟩
   have h_zero : ∫ y : InfinitePlace E → 𝔰.G₁, (φ γ y).toReal • S.besselKernel side γ y = 0 :=
-    integral_besselKernel_eq_zero_of_not_charsAgree side (h_not_agree γ hγ) rfl (hφ_cutoff γ)
+    integral_besselKernel_eq_zero_of_not_unipotentCharAgreesOnConjugateIntersection side (h_not_agree γ hγ) rfl (hφ_cutoff γ)
   simp [wt, mul_smul, integral_smul, h_zero]
 
 end New.BesselSeriesData
@@ -143,7 +144,7 @@ end New.BesselSeriesData
 ## Moving common vectors up the flags over `E`
 
 Here `f = frameImage 1` is the frame `(e₁, …, e_ϱ, z)` and `γ f = frameImage γ` its image under the
-rational element `γ`. The predicate `PairOccursAt γ` is `PairOccursInColumnsAt` for these two
+rational element `γ`. The predicate `HasCommonFrameLeadingCoeffsAt γ` is `PairOccursInColumnsAt` for these two
 matrices.
 -/
 
@@ -161,8 +162,8 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 
 `u γ = γ u'`. Suppose that `f x = γ f y` for coordinates `x`, `y` that vanish above `j` and equal
 `μ`, `μ'` at `j`. Then `f x' = γ f y'` for some `x'`, `y'` that vanish above `j + 1` and equal `μ`,
 `μ'` at `j + 1`. -/
-lemma pairOccursAt_succ (h_agree : S.CharsAgree γ) {μ μ' : E} (j : Fin 𝔰.ϱ)
-    (h_occurs : PairOccursAt γ μ μ' j.castSucc) : PairOccursAt γ μ μ' j.succ := by
+lemma hasCommonFrameLeadingCoeffsAt_succ (h_agree : S.UnipotentCharAgreesOnConjugateIntersection γ) {μ μ' : E} (j : Fin 𝔰.ϱ)
+    (h_occurs : HasCommonFrameLeadingCoeffsAt γ μ μ' j.castSucc) : HasCommonFrameLeadingCoeffsAt γ μ μ' j.succ := by
   obtain ⟨x, y, hxy, rfl, rfl, h_above⟩ := h_occurs
   have hx : ∀ b ≥ j.succ, x b = 0 := fun b hb ↦ (h_above b (castSucc_lt_iff_succ_le.2 hb)).1
   have hy : ∀ b ≥ j.succ, y b = 0 := fun b hb ↦ (h_above b (castSucc_lt_iff_succ_le.2 hb)).2
@@ -208,37 +209,41 @@ lemma pairOccursAt_succ (h_agree : S.CharsAgree γ) {μ μ' : E} (j : Fin 𝔰.�
 /-- Let the characters of `γ` agree. If `μ`, `μ'` are the coefficients at `j` of a common vector of
 the flags of the frame `f` and of `γ f`, they are the coefficients of a common vector at every index
 `l ≥ j`. -/
-lemma CharsAgree.pairOccursAt_mono (h_agree : S.CharsAgree γ) {μ μ' : E}
-    {j l : Fin (𝔰.ϱ + 1)} (h_occurs : PairOccursAt γ μ μ' j) (hjl : j ≤ l) :
-    PairOccursAt γ μ μ' l :=
-  PairOccursInColumnsAt.of_le (pairOccursAt_succ h_agree) h_occurs hjl
+lemma UnipotentCharAgreesOnConjugateIntersection.hasCommonFrameLeadingCoeffsAt_mono
+    (h_agree : S.UnipotentCharAgreesOnConjugateIntersection γ) {μ μ' : E}
+    {j l : Fin (𝔰.ϱ + 1)} (h_occurs : HasCommonFrameLeadingCoeffsAt γ μ μ' j) (hjl : j ≤ l) :
+    HasCommonFrameLeadingCoeffsAt γ μ μ' l :=
+  PairOccursInColumnsAt.of_le (hasCommonFrameLeadingCoeffsAt_succ h_agree) h_occurs hjl
 
 /-- Let the characters of `γ` agree. If `μ`, `μ'` are the coefficients at `j` of a common vector of
 the flags of the frame `f` and of `γ f`, then `μ μ̄ = μ' μ̄'`. -/
-lemma CharsAgree.mul_star_eq_of_pairOccursAt (h_agree : S.CharsAgree γ) {μ μ' : E}
-    {j : Fin (𝔰.ϱ + 1)} (h_occurs : PairOccursAt γ μ μ' j) :
+lemma UnipotentCharAgreesOnConjugateIntersection.mul_star_eq_of_hasCommonFrameLeadingCoeffsAt
+    (h_agree : S.UnipotentCharAgreesOnConjugateIntersection γ) {μ μ' : E}
+    {j : Fin (𝔰.ϱ + 1)} (h_occurs : HasCommonFrameLeadingCoeffsAt γ μ μ' j) :
     μ * star μ = μ' * star μ' := by
   -- The vector at the last index has norm `-N μ μ̄` in one frame and `-N μ' μ̄'` in the other.
-  obtain ⟨x, y, hxy, rfl, rfl, -⟩ : PairOccursAt γ μ μ' 𝔰.top :=
-    h_agree.pairOccursAt_mono h_occurs j.le_last
+  obtain ⟨x, y, hxy, rfl, rfl, -⟩ : HasCommonFrameLeadingCoeffsAt γ μ μ' 𝔰.top :=
+    h_agree.hasCommonFrameLeadingCoeffsAt_mono h_occurs j.le_last
   rw [mul_comm, star_mul_last_eq_of_frameImage_eq hxy, mul_comm]
 
 /-- Let the characters of `γ` agree, and let a common vector, with coordinates `x` in the frame `f`
 and `y` in `γ f`, have the top index `j` (the least index above which `x` and `y` vanish). Then
 `x j` and `y j` have the same norm. -/
-lemma CharsAgree.mul_star_eq_of_isTopIndex (h_agree : S.CharsAgree γ) {x y : Fin (𝔰.ϱ + 1) → E}
+lemma UnipotentCharAgreesOnConjugateIntersection.mul_star_eq_of_isLastSupportIndexOfPair
+    (h_agree : S.UnipotentCharAgreesOnConjugateIntersection γ) {x y : Fin (𝔰.ϱ + 1) → E}
     {j : Fin (𝔰.ϱ + 1)} (hxy : frameImage 1 *ᵥ x = frameImage γ *ᵥ y)
-    (h_top : IsTopIndex x y j) : x j * star (x j) = y j * star (y j) :=
-  h_agree.mul_star_eq_of_pairOccursAt ⟨x, y, hxy, rfl, rfl, h_top.1⟩
+    (h_top : IsLastSupportIndexOfPair x y j) : x j * star (x j) = y j * star (y j) :=
+  h_agree.mul_star_eq_of_hasCommonFrameLeadingCoeffsAt ⟨x, y, hxy, rfl, rfl, h_top.1⟩
 
-/-- Let `γ` satisfy `S.CharsAgree γ`. Let `x ≠ 0` and `y` be the coordinates of one vector in the
+/-- Let `γ` satisfy `S.UnipotentCharAgreesOnConjugateIntersection γ`. Let `x ≠ 0` and `y` be the coordinates of one vector in the
 frames `frameImage 1` and `frameImage γ`, with top index `j`. Then `x j * star (x j) ≠ 0`. -/
-lemma CharsAgree.mul_star_ne_zero_of_isTopIndex (h_agree : S.CharsAgree γ) {x y : Fin (𝔰.ϱ + 1) → E}
+lemma UnipotentCharAgreesOnConjugateIntersection.mul_star_ne_zero_of_isLastSupportIndexOfPair
+    (h_agree : S.UnipotentCharAgreesOnConjugateIntersection γ) {x y : Fin (𝔰.ϱ + 1) → E}
     {j : Fin (𝔰.ϱ + 1)} (hxy : frameImage 1 *ᵥ x = frameImage γ *ᵥ y) (hx : x ≠ 0)
-    (h_top : IsTopIndex x y j) : x j * star (x j) ≠ 0 := by
+    (h_top : IsLastSupportIndexOfPair x y j) : x j * star (x j) ≠ 0 := by
   obtain hxj | hyj : x j ≠ 0 ∨ y j ≠ 0 := h_top.ne_zero_or_ne_zero hx
   · exact mul_ne_zero hxj (star_ne_zero.2 hxj)
-  · rw [h_agree.mul_star_eq_of_isTopIndex hxy h_top]
+  · rw [h_agree.mul_star_eq_of_isLastSupportIndexOfPair hxy h_top]
     exact mul_ne_zero hyj (star_ne_zero.2 hyj)
 
 end New.BesselSeriesData
@@ -257,25 +262,26 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 
 with `ζ ζ̄ = 1` occurs as the coefficients of a common vector at all indices. Then a nonzero common
 vector, with coordinates `x` in the frame `f` and `y` in `γ f`, has nonzero coordinates in both
 frames at some index `l ≥ j`. -/
-lemma CharsAgree.topFrameIndex_common (h_agree : S.CharsAgree γ) {j : ℕ}
-    (h_least : IsLeast {i : ℕ | NormOnePairOccursFrom i γ} j) {x y : Fin (𝔰.ϱ + 1) → E}
+lemma UnipotentCharAgreesOnConjugateIntersection.lastNonzeroIndexOfPair_common
+    (h_agree : S.UnipotentCharAgreesOnConjugateIntersection γ) {j : ℕ}
+    (h_least : IsLeast {i : ℕ | HasNormOneCommonFrameTail i γ} j) {x y : Fin (𝔰.ϱ + 1) → E}
     (hxy : frameImage 1 *ᵥ x = frameImage γ *ᵥ y) (hx : x ≠ 0) :
-    let l := topFrameIndex x y
+    let l := lastNonzeroIndexOfPair x y
     j ≤ l.val ∧ x l ≠ 0 ∧ y l ≠ 0 := by
   -- Let `l` be the top index of the vector. Scale the pair at `l` to `(ζ, 1)`; it occurs at all
   -- higher indices.
-  let l := topFrameIndex x y
-  have h_top : IsTopIndex x y l := topFrameIndex_spec x y
-  have h_norm : x l * star (x l) = y l * star (y l) := h_agree.mul_star_eq_of_isTopIndex hxy h_top
-  have h_ne : x l * star (x l) ≠ 0 := h_agree.mul_star_ne_zero_of_isTopIndex hxy hx h_top
+  let l := lastNonzeroIndexOfPair x y
+  have h_top : IsLastSupportIndexOfPair x y l := lastNonzeroIndexOfPair_spec x y
+  have h_norm : x l * star (x l) = y l * star (y l) := h_agree.mul_star_eq_of_isLastSupportIndexOfPair hxy h_top
+  have h_ne : x l * star (x l) ≠ 0 := h_agree.mul_star_ne_zero_of_isLastSupportIndexOfPair hxy hx h_top
   have hyl : y l ≠ 0 := left_ne_zero_of_mul (h_norm.symm.trans_ne h_ne)
   let ζ : E := (y l)⁻¹ * x l
-  have h_pair : PairOccursAt γ ζ 1 l :=
+  have h_pair : HasCommonFrameLeadingCoeffsAt γ ζ 1 l :=
     ⟨(y l)⁻¹ • x, (y l)⁻¹ • y, by rw [mulVec_smul, mulVec_smul, hxy], rfl,
       inv_mul_cancel₀ hyl, fun b hb ↦ by simp [h_top.1 b hb]⟩
-  have hζ : ζ * star ζ = 1 := by simpa using h_agree.mul_star_eq_of_pairOccursAt h_pair
-  have h_from : NormOnePairOccursFrom l.val γ :=
-    ⟨ζ, hζ, fun _ ha ↦ h_agree.pairOccursAt_mono h_pair ha⟩
+  have hζ : ζ * star ζ = 1 := by simpa using h_agree.mul_star_eq_of_hasCommonFrameLeadingCoeffsAt h_pair
+  have h_from : HasNormOneCommonFrameTail l.val γ :=
+    ⟨ζ, hζ, fun _ ha ↦ h_agree.hasCommonFrameLeadingCoeffsAt_mono h_pair ha⟩
   exact ⟨h_least.2 h_from, left_ne_zero_of_mul h_ne, hyl⟩
 
 /-- Let the characters of `γ` agree: `S.unipotentChar` takes equal values on rational unipotent `u`,
@@ -284,22 +290,23 @@ one pair `(ζ, 1)` with `ζ ζ̄ = 1` occurs as the coefficients of a vector com
 and of `γ f` at all indices from `j` on. The matrix `S.frameProducts γ` has the entries
 `h(f_a, γ f_b)`, where `h` is the hermitian form of the space, with Gram matrix `S.ratGram`. If
 `j ≤ 𝔰.ϱ`, the leading minor of order `j` of this matrix is nonzero. -/
-lemma CharsAgree.leadingMinor_ne_zero (h_agree : S.CharsAgree γ) {j : Fin (𝔰.ϱ + 2)}
-    (h_least : IsLeast {i : ℕ | NormOnePairOccursFrom i γ} j.val) (hj : j.val ≤ 𝔰.ϱ) :
+lemma UnipotentCharAgreesOnConjugateIntersection.leadingMinor_ne_zero
+    (h_agree : S.UnipotentCharAgreesOnConjugateIntersection γ) {j : Fin (𝔰.ϱ + 2)}
+    (h_least : IsLeast {i : ℕ | HasNormOneCommonFrameTail i γ} j.val) (hj : j.val ≤ 𝔰.ϱ) :
     leadingMinor (S.frameProducts γ) j ≠ 0 := by
   -- Otherwise some `y ≠ 0` vanishes from `j` on and is killed by the first `j` rows.
   intro h_det
-  obtain ⟨y, hy_ne, hy⟩ : ∃ y ≠ 0, paddedLeading j (S.frameProducts γ) *ᵥ y = 0 :=
-    exists_mulVec_eq_zero_iff.2 (det_paddedLeading.trans h_det)
+  obtain ⟨y, hy_ne, hy⟩ : ∃ y ≠ 0, paddedLeadingRows j (S.frameProducts γ) *ᵥ y = 0 :=
+    exists_mulVec_eq_zero_iff.2 (det_paddedLeadingRows.trans h_det)
   have h_rows (a : Fin (𝔰.ϱ + 1)) (ha : a.val < j.val) : (S.frameProducts γ *ᵥ y) a = 0 := by
-    simpa [paddedLeading, ha, mulVec, dotProduct] using congrFun hy a
+    simpa [paddedLeadingRows, ha, mulVec, dotProduct] using congrFun hy a
   have h_above (a : Fin (𝔰.ϱ + 1)) (ha : j.val ≤ a.val) : y a = 0 := by
-    simpa [paddedLeading, ha.not_gt, mulVec, dotProduct] using congrFun hy a
+    simpa [paddedLeadingRows, ha.not_gt, mulVec, dotProduct] using congrFun hy a
   -- The remaining rows kill `y` too. For any `w`, some vector shared by `f` and `γ⁻¹ f` has the
   -- coordinates `star w` from `j` on; its pairing with `y` is a multiple of `y 𝔰.top = 0`.
   have h_products : S.frameProducts γ *ᵥ y = 0 := by
     refine dotProduct_eq_zero _ fun w ↦ ?_
-    obtain ⟨Y, X, hX, hYX⟩ := exists_frameImage_eq_of_normOnePairOccursFrom h_least.1.inv (star w)
+    obtain ⟨Y, X, hX, hYX⟩ := exists_frameImage_eq_of_hasNormOneCommonFrameTail h_least.1.inv (star w)
     have h_pair : star X ⬝ᵥ S.frameProducts γ *ᵥ y = -(S.N * star (Y 𝔰.top) * y 𝔰.top) := by
       simpa [star_mulVec_dotProduct] using
         congrArg (star · ⬝ᵥ y) (frameProducts_mulVec_of_frameImage_eq hYX)
@@ -310,21 +317,21 @@ lemma CharsAgree.leadingMinor_ne_zero (h_agree : S.CharsAgree γ) {j : Fin (𝔰
     · simp [h_rows a ha]
     · simp [hX a ha]
   -- So `γ f y` lies in the span of the frame `f`, although `y` vanishes from `j` on.
-  let x := movedFrameCoords γ y
-  have hxy : frameImage 1 *ᵥ x = frameImage γ *ᵥ y := movedFrameCoords_spec h_products
+  let x := standardFrameCoordsOfMovedFrame γ y
+  have hxy : frameImage 1 *ᵥ x = frameImage γ *ᵥ y := standardFrameCoordsOfMovedFrame_spec h_products
   have hx : x ≠ 0 := by
     intro hx
     exact hy_ne (frameImage_mulVec_eq_zero_iff.1 (by simpa [hx] using hxy.symm))
-  let l := topFrameIndex x y
-  obtain ⟨hl, -, hyl⟩ := h_agree.topFrameIndex_common h_least hxy hx
+  let l := lastNonzeroIndexOfPair x y
+  obtain ⟨hl, -, hyl⟩ := h_agree.lastNonzeroIndexOfPair_common h_least hxy hx
   exact hyl (h_above l hl)
 
 /-- The least index from which the two frame flags share a norm-one pair at every level. -/
 noncomputable def firstNormOnePairIndex (γ : S.G E) : Fin (𝔰.ϱ + 2) :=
   letI := Classical.propDecidable
-  let h_empty : NormOnePairOccursFrom (𝔰.ϱ + 1) γ :=
+  let h_empty : HasNormOneCommonFrameTail (𝔰.ϱ + 1) γ :=
     ⟨1, by simp, fun a ha ↦ absurd a.isLt ha.not_gt⟩
-  let h_exists : ∃ j : ℕ, NormOnePairOccursFrom j γ := ⟨_, h_empty⟩
+  let h_exists : ∃ j : ℕ, HasNormOneCommonFrameTail j γ := ⟨_, h_empty⟩
   ⟨Nat.find h_exists, (Nat.find_le h_empty).trans_lt (Nat.lt_succ_self (𝔰.ϱ + 1))⟩
 
 /-- Let the characters of `γ` agree, and let `S.termDisc γ = 0`, which says that the spans of the
@@ -332,22 +339,23 @@ frame `f` and of `γ f` share a nonzero vector. Then `γ` has a cell rank `j`. T
 with `ζ ζ̄ = 1` the flags of `f` and of `γ f` share a vector with coefficients `ζ`, `1` at each
 index from `j` on; the leading minor of order `j` of the matrix `S.frameProducts γ` of hermitian
 products `h(f_a, γ f_b)` is nonzero; and `j ≤ ϱ`. -/
-lemma CharsAgree.firstNormOnePairIndex_spec (h_agree : S.CharsAgree γ) (h_disc : S.termDisc γ = 0) :
+lemma UnipotentCharAgreesOnConjugateIntersection.firstNormOnePairIndex_spec
+    (h_agree : S.UnipotentCharAgreesOnConjugateIntersection γ) (h_disc : S.termDisc γ = 0) :
     S.HasCellRank (firstNormOnePairIndex γ) γ := by
   classical
   -- Take the least index `j` from which a norm-one pair occurs; the condition from `ϱ + 1` on is
   -- empty, as no index reaches it.
-  have h_empty : NormOnePairOccursFrom (𝔰.ϱ + 1) γ :=
+  have h_empty : HasNormOneCommonFrameTail (𝔰.ϱ + 1) γ :=
     ⟨1, by simp, fun a ha ↦ absurd a.isLt ha.not_gt⟩
   let j := firstNormOnePairIndex γ
-  have h_least : IsLeast {i : ℕ | NormOnePairOccursFrom i γ} j.val := by
-    change IsLeast _ (Nat.find (show ∃ i : ℕ, NormOnePairOccursFrom i γ from ⟨_, h_empty⟩))
+  have h_least : IsLeast {i : ℕ | HasNormOneCommonFrameTail i γ} j.val := by
+    change IsLeast _ (Nat.find (show ∃ i : ℕ, HasNormOneCommonFrameTail i γ from ⟨_, h_empty⟩))
     exact Nat.isLeast_find ⟨_, h_empty⟩
   -- The two frames share a nonzero vector, so `j ≤ ϱ`.
   obtain ⟨x, y, hy, hxy⟩ := termDisc_eq_zero_iff_exists.1 h_disc
   have hx : x ≠ 0 := fun h ↦ hy (frameImage_mulVec_eq_zero_iff.1 (by rw [← hxy, h, mulVec_zero]))
-  let l := topFrameIndex x y
-  obtain ⟨hl, -⟩ := h_agree.topFrameIndex_common h_least hxy hx
+  let l := lastNonzeroIndexOfPair x y
+  obtain ⟨hl, -⟩ := h_agree.lastNonzeroIndexOfPair_common h_least hxy hx
   have hj : j.val ≤ 𝔰.ϱ := hl.trans l.is_le
   refine ⟨h_least.1, h_agree.leadingMinor_ne_zero h_least hj, ?_⟩
   change 𝔰.ϱ < j.val ↔ S.termDisc γ ≠ 0

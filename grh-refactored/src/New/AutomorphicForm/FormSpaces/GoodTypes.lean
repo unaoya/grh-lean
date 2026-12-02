@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
+public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import New.YoungDiagram.FiniteGL.Labels
 public import New.YoungDiagram.Indices.RowIndices
 

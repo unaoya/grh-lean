@@ -204,6 +204,29 @@ lifts of one class. The indices of level at least l are those other than the e_b
 def CongrBelow (l : ℕ) (ω ω' : 𝔰.BesselIndex → A) : Prop :=
   ∀ k : 𝔰.BesselIndex, l ≤ level k → ω' k = ω k
 
+/-- Updating a dual coordinate at or above floor l preserves orthogonality below l. -/
+lemma IsOrthogonalBelow.update_eStar {A : Type} [CommRing A] {𝔰 : Shape} {l : ℕ}
+    {ω : 𝔰.BesselIndex → A} (h : IsOrthogonalBelow l ω)
+    {a : Fin 𝔰.ϱ} (ha : l ≤ a.val) (c : A) :
+    IsOrthogonalBelow l (Function.update ω (eStar a) c) := by
+  intro b hb
+  have h_ne : (eStar b : 𝔰.BesselIndex) ≠ eStar a := by
+    intro h_eq
+    have h_b : b = a := by simpa [eStar] using h_eq
+    subst b
+    exact (Nat.not_lt_of_ge ha) hb
+  rw [Function.update_of_ne h_ne, h b hb]
+
+/-- Updating the same coordinate to the same value preserves congruence below l. -/
+lemma CongrBelow.update {A : Type} {𝔰 : Shape} {l : ℕ}
+    {ω ω' : 𝔰.BesselIndex → A} (h : CongrBelow l ω ω')
+    (k : 𝔰.BesselIndex) (c : A) :
+    CongrBelow l (Function.update ω k c) (Function.update ω' k c) := by
+  intro i hi
+  by_cases h_eq : i = k
+  · simp [h_eq]
+  · simp only [Function.update_of_ne h_eq, h i hi]
+
 /-- The index e*_b has level 2ϱ - b, which is at least ϱ. -/
 lemma le_level_eStar (b : Fin 𝔰.ϱ) : 𝔰.ϱ ≤ level (eStar b : 𝔰.BesselIndex) := by
   change 𝔰.ϱ ≤ 2 * 𝔰.ϱ - b

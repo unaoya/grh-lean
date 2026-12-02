@@ -32,7 +32,9 @@ variable {E : Type} [Field E] [CMType E] [WeilData E] {n r b : Type} [Fintype n]
 variable (E s u) in
 /-- Passing to adjoint maps: the change of coordinates that carries data for the pair `(V', W)` to
 data for `(W, V'⁻)`. Here `W` has signs `s`, `V'` has signs `u` and the opposite space `V'⁻` has
-signs `-u`. -/
+signs `-u`. At each real place the map conjugates and transposes the matrix, with the signs from
+`homSigns u s`. At finite places it conjugates and transposes the matrix and multiplies it by the
+integral unit of norm minus one. -/
 abbrev adjointCoords : CoordChange E (.id ℂ) (homSigns u s) (homSigns s (-u)) :=
   flipCoords (E := E) (s := s) star_normNegOne_mul_self (t := u) rfl
 
@@ -46,6 +48,15 @@ lemma adjointCoords_finEquiv_apply (x : b × n → 𝔸f E) (i : n × b) :
 of `y` under the real part of `adjointCoords`. -/
 def adjointFockVector (y : PairFock E u s) : PairFock E s (-u) := (adjointCoords E s u).realMap y
 
+private lemma nnnorm_adjointCoords_realEquiv (x : InfinitePlace E × b × n → ℂ) :
+    ‖(adjointCoords E s u).realEquiv x‖₊ = ‖x‖₊ := by
+  have h_coord (i : InfinitePlace E × n × b) :
+      ‖(adjointCoords E s u).realEquiv x i‖₊ = ‖x (i.1, i.2.swap)‖₊ := by
+    simp [adjointCoords, flipCoords, starCoordEquiv, nnnorm, Prod.map, abs_unit_intCast]
+  refine eq_of_forall_ge_iff fun c ↦ ?_
+  simp only [pi_nnnorm_le_iff, h_coord, Prod.forall, Prod.swap_prod_mk]
+  exact forall_congr' fun _ ↦ forall_comm
+
 /-- Let `V'`, `W` have signs `u`, `s` and let `y` be a vector of the real Fock space of `(V', W)` all
 of whose moments are finite. Then so are all moments of `adjointFockVector y`, the vector for `(W, V'⁻)`
 obtained by passing to adjoint maps; the opposite space `V'⁻` has signs `-u`. -/
@@ -53,12 +64,8 @@ lemma IsSchwartzVector.adjointFockVector {y : PairFock E u s} (hy : IsSchwartzVe
     IsSchwartzVector (adjointFockVector y) := by
   -- The real part `f.realEquiv` of the change of coordinates preserves the norm and the measure.
   let f : CoordChange E (.id ℂ) (homSigns u s) (homSigns s (-u)) := adjointCoords E s u
-  have h_norm (x : InfinitePlace E × b × n → ℂ) : ‖f.realEquiv x‖₊ = ‖x‖₊ := by
-    have h_coord (i : InfinitePlace E × n × b) : ‖f.realEquiv x i‖₊ = ‖x (i.1, i.2.swap)‖₊ := by
-      simp [f, flipCoords, starCoordEquiv, nnnorm, Prod.map, abs_unit_intCast]
-    refine eq_of_forall_ge_iff fun c ↦ ?_
-    simp only [pi_nnnorm_le_iff, h_coord, Prod.forall, Prod.swap_prod_mk]
-    exact forall_congr' fun _ ↦ forall_comm
+  have h_norm (x : InfinitePlace E × b × n → ℂ) : ‖f.realEquiv x‖₊ = ‖x‖₊ :=
+    nnnorm_adjointCoords_realEquiv (s := s) (u := u) x
   have h_measure : MeasurePreserving f.realEquiv (normalizedVolume _) (normalizedVolume _) :=
     Heisenberg.IsVacuum.measurePreserving_equiv (realHeisenberg 1) (realHeisenberg 1)
       f.vac_realEquiv
@@ -78,28 +85,22 @@ lemma neg_mem_flipSpace_Gamma_iff (V' : Space E b u) (g : G E u) :
   simp [flipSpace, Space.mem_Gamma_iff_range, ← map_inv, ← smul_one_eq_diagonal, ← mul_assoc,
     ← star_mul]
 
-/-- Multiplying the argument by a unit `ε` of `O` divides the second of two matched functions by
-`χ ε ^ card b`, the value of `χ` at the determinant of the scalar matrix `ε` of size `b`. -/
-lemma matchedColFn_eq_detChar_mul_scalarTranslate {R : Type} [CommRing R] {O : Subring R}
-    {σ : b ⊕ r ≃ n} {χ : MulChar R ℂ} {Φ : Matrix r n R → ℂ} {Ψ : Matrix n b R → ℂ}
-    (h : AreMatched O σ χ Φ Ψ) (ε : Oˣ) (X : Matrix n b R) :
-    Ψ X = χ ε ^ card b * Ψ ((ε.val : R) • X) := by
-  have h_smul : (ε.val : R) • X = X * scalar b (ε.val : R) := by simp [← ext_iff, mul_comm]
-  rw [h_smul, mul_comm]
-  simpa [eq_comm] using h.right_mul _ ⟨.scalar b ε, rfl⟩ X
+/-- The norm-minus-one integral unit at the ramified places of `𝔠`. -/
+def normNegOneAtRamifiedPlaces {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) :
+    (SemilocalField.O : Subring (LocProd 𝔠.ramifiedPlaces))ˣ :=
+  normNegOne.map ((evalPlaces 𝔠.ramifiedPlaces).restrict _ _ evalPlaces_mem_O).toMonoidHom
 
-/-- The adjoint phase is the semilocal character on the norm-minus-one unit, raised to the
-rank of the smaller space. Extracted from the local datum identity. -/
-def adjointFiniteFunctionPhase {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) (rank : ℕ) : Circle :=
-  let ε : (SemilocalField.O : Subring (LocProd 𝔠.ramifiedPlaces))ˣ :=
-    normNegOne.map ((evalPlaces 𝔠.ramifiedPlaces).restrict _ _ evalPlaces_mem_O).toMonoidHom
-  ⟨𝔠.semilocalChar ε ^ rank, mem_sphere_zero_iff_norm.mpr
+/-- The semilocal character of the norm-minus-one integral unit raised to `rank`.
+Formerly `adjointFiniteFunctionPhase`, this is the scalar on the finite function under adjoint
+transport. -/
+def normNegOneCharacterPow {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) (rank : ℕ) : Circle :=
+  ⟨𝔠.semilocalChar (normNegOneAtRamifiedPlaces 𝔠) ^ rank, mem_sphere_zero_iff_norm.mpr
     (by simp [TameLocalChar.norm_eq_one, IsIntegralUnit, isIntegralUnit_iff_isUnit.2])⟩
 
 /-- Let `σ` split `n` into `b` and `r`, let `𝔠` be a tame character: a character `ν = 𝔠.character`
 of `[U(1)]` of weight `μ`, tamely ramified exactly at a finite set `S = 𝔠.ramifiedPlaces` of split
-places, and let `y` lie in the real Fock space of `(V', W)`. There is a number `a` of modulus one
-with the following property. Let `Ψ` be a Schwartz–Bruhat function on left invertible matrices that
+places, and let `y` lie in the real Fock space of `(V', W)`. Put
+`a = normNegOneCharacterPow 𝔠 (card b)`, a scalar of modulus one. Let `Ψ` be a Schwartz–Bruhat function on left invertible matrices that
 is matched with some `Φ`: `Φ` is supported on the last rows of `k⁻¹` and `Ψ` on the first columns of
 `k` (split by `σ`), for `k` in `GL_n` of the local integers at `S`, and there
 `Φ = 𝔠.semilocalChar (det k) * Ψ`. Let `V'⁻ = flipSpace V'` be the opposite space, `adjointCoords` the
@@ -109,54 +110,48 @@ Then the datum with real part `y^ad`, the function `x ↦ Ψ xᵀ` at the conjug
 the function `Ψ` at `S` (`𝔠.readsAt`) and the vacuum elsewhere. -/
 lemma localDatum_adjointFockVector_eq_smul (W : Space E n s) (V' : Space E b u) (σ : b ⊕ r ≃ n)
     {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) (y : PairFock E u s) :
-    ‖(adjointFiniteFunctionPhase 𝔠 (card b) : ℂ)‖ = 1 ∧ ∀ (Φ : Matrix r n (LocProd 𝔠.ramifiedPlaces) → ℂ)
+    ‖(normNegOneCharacterPow 𝔠 (card b) : ℂ)‖ = 1 ∧ ∀ (Φ : Matrix r n (LocProd 𝔠.ramifiedPlaces) → ℂ)
       (Ψ : Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ),
       Ψ ∈ schwartzBruhat HasLeftInv → AreMatched SemilocalField.O σ 𝔠.semilocalChar Φ Ψ →
         localDatum W (flipSpace V') (adjointFockVector y)
             (fun x : Matrix b n (LocProd 𝔠.ramifiedPlaces) ↦ Ψ xᵀ) 𝔠.readsAt.star =
-          (adjointFiniteFunctionPhase 𝔠 (card b) : ℂ) • (adjointCoords E s u).map (localDatum V' W y Ψ 𝔠.readsAt) := by
+          (normNegOneCharacterPow 𝔠 (card b) : ℂ) • (adjointCoords E s u).map (localDatum V' W y Ψ 𝔠.readsAt) := by
   let f : CoordChange E (.id ℂ) (homSigns u s) (homSigns s (-u)) := adjointCoords E s u
-  -- `ε` is the component at `𝔠.ramifiedPlaces` of the integral unit `normNegOne` of norm `-1`.
-  let ε : (SemilocalField.O : Subring (LocProd 𝔠.ramifiedPlaces))ˣ :=
-    normNegOne.map ((evalPlaces 𝔠.ramifiedPlaces).restrict _ _ evalPlaces_mem_O).toMonoidHom
-  change ‖𝔠.semilocalChar ε ^ card b‖ = 1 ∧ _
-  refine ⟨
-    by simp [TameLocalChar.norm_eq_one, IsIntegralUnit, isIntegralUnit_iff_isUnit.2],
-    fun Φ Ψ hΨ hΦΨ ↦ ?_⟩
+  let ε := normNegOneAtRamifiedPlaces 𝔠
+  refine ⟨Circle.norm_coe _, fun Φ Ψ hΨ hΦΨ ↦ ?_⟩
   -- The flip transposes the matrix and scales it by `ε`, dividing `Ψ` by
   -- `𝔠.semilocalChar ε ^ card b`.
   have h_scale (x : b × n → 𝔸f E) :
       Ψ ((vecToMatrix x).map ((evalPlaces 𝔠.ramifiedPlaces).comp (starRingEnd (𝔸f E))))ᵀ =
-        𝔠.semilocalChar ε ^ card b * Ψ ((vecToMatrix (f.finEquiv x)).map
+        (normNegOneCharacterPow 𝔠 (card b) : ℂ) * Ψ ((vecToMatrix (f.finEquiv x)).map
           (evalPlaces 𝔠.ramifiedPlaces)) := by
     have h_matrix : (vecToMatrix (f.finEquiv x)).map (evalPlaces 𝔠.ramifiedPlaces) =
       (ε.val : LocProd 𝔠.ramifiedPlaces) •
         ((vecToMatrix x).map ((evalPlaces 𝔠.ramifiedPlaces).comp (starRingEnd (𝔸f E))))ᵀ := by
-      simp [f, adjointCoords_finEquiv_apply, vecToMatrix, starRingEnd_apply, ← ext_iff, ε]
+      simp [f, adjointCoords_finEquiv_apply, vecToMatrix, starRingEnd_apply, ← ext_iff, ε,
+        normNegOneAtRamifiedPlaces]
     rw [h_matrix]
     exact matchedColFn_eq_detChar_mul_scalarTranslate hΦΨ ε _
   rw [map_integrated, flipCoords_map_schrodingerOp _ _ V' W (flipSpace V') 𝔠.readsAt.disjoint_star _
     (hΨ := 𝔠.readsAt.isSchwartzBruhat hΨ), ← map_smul, Space.smul_schrodingerOp]
-  -- Both sides have real part `y^ad`; the functions that name their finite parts agree.
-  change (W.hom (flipSpace V')).integrated (adjointFockVector y) ((W.hom (flipSpace V')).schrodingerOp
-      (star ⁻¹' (𝔠.ramifiedPlaces : Set (FinPlace E)))
-      (fun x ↦ Ψ ((vecToMatrix x).map ((evalPlaces 𝔠.ramifiedPlaces).comp (starRingEnd (𝔸f E))))ᵀ)
-        _) =
-    (W.hom (flipSpace V')).integrated (adjointFockVector y) ((W.hom (flipSpace V')).schrodingerOp _
-      (fun x ↦ 𝔠.semilocalChar ε ^ card b * Ψ
-        ((vecToMatrix (f.finEquiv x)).map (evalPlaces 𝔠.ramifiedPlaces))) _)
-  simp only [h_scale]
+  exact congrArg
+    (fun Ξ : (b × n → 𝔸f E) → ℂ ↦
+      (W.hom (flipSpace V')).integrated (adjointFockVector y)
+        ((W.hom (flipSpace V')).schrodingerOp (star ⁻¹' (𝔠.ramifiedPlaces : Set (FinPlace E))) Ξ
+          (W.hom (flipSpace V')).vacElem))
+    (funext h_scale)
 
-/-- Product of the semilocal datum phase and the global flip phase. -/
+/-- The rank-`card b` power of the semilocal character on the norm-minus-one unit, multiplied by
+the global flip phase for `rankTwist 𝔠.character⁻¹ n`. -/
 noncomputable def adjointIntegralPhase (W : Space E n s) (V' : Space E b u)
     {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) : ℂ :=
-  adjointFiniteFunctionPhase 𝔠 (card b) * pairThetaFlipPhase star_normNegOne_mul_self rfl V' W
+  normNegOneCharacterPow 𝔠 (card b) * pairThetaFlipPhase star_normNegOne_mul_self rfl V' W
     (flipSpace V') 1 (rankTwist 𝔠.character⁻¹ n)
 
 /-- Let `W` have even rank, split by `σ` into `b` and `r`, let `𝔠` be a tame character: a character
 `ν = 𝔠.character` of `[U(1)]` of weight `μ`, tamely ramified exactly at a finite set
-`S = 𝔠.ramifiedPlaces` of split places, and put `rankCharacter = rankTwist ν⁻¹ n = ν⁻¹ υ ^ (rk W / 2)`. There is
-a number `d` of modulus one with the following property. Let `Ψ` be a Schwartz–Bruhat function on
+`S = 𝔠.ramifiedPlaces` of split places, and put `rankCharacter = rankTwist ν⁻¹ n = ν⁻¹ υ ^ (rk W / 2)`. Put
+`d = adjointIntegralPhase W V' 𝔠`, a scalar of modulus one. Let `Ψ` be a Schwartz–Bruhat function on
 left invertible matrices that is matched with some `Φ`: `Φ` is supported on the last rows of `k⁻¹`
 and `Ψ` on the first columns of `k` (split by `σ`), for `k` in `GL_n` of the local integers at `S`,
 and there `Φ = 𝔠.semilocalChar (det k) * Ψ`. Let `V'⁻ = flipSpace V'` be the opposite space and
@@ -180,7 +175,7 @@ lemma adjointIntegralPhase_spec (W : Space E n s) (V' : Space E b u)
   obtain ⟨hd, h_flip⟩ :=
     pairThetaFlipPhase_spec star_normNegOne_mul_self rfl V' W (flipSpace V') 1
       (by simp [flipSpace, G.adeleMatrix_one, ← ext_iff]) (rankTwist 𝔠.character⁻¹ n)
-  let a : ℂ := adjointFiniteFunctionPhase 𝔠 (card b)
+  let a : ℂ := normNegOneCharacterPow 𝔠 (card b)
   obtain ⟨ha, h_datum⟩ := localDatum_adjointFockVector_eq_smul W V' σ 𝔠 y
   change ‖a * d‖ = 1 ∧ _
   refine ⟨by rw [norm_mul, ha, hd, mul_one], fun Φ Ψ hΨ hΦΨ g ↦ ?_⟩
@@ -216,15 +211,15 @@ lemma ramifiedThetaIntegral_eq_smul_of_areMatched (W : Space E n s) (V : Space E
   -- The difference `𝒟 Ψ` of the two sides is equivariant, so its kernel is a stable space; it
   -- contains a standard datum, which generates.
   let M := sameSectionSecondProjection 𝔠 σ
-  obtain ⟨𝒟, h𝒟, h_diff⟩ : ∃ 𝒟 : (Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E s → ℂ,
-      IsEquivariantLift 𝔠 W M 𝒟 ∧
-      ∀ {Φ : Matrix r n (LocProd 𝔠.ramifiedPlaces) → ℂ}
-        {Ψ : Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ},
-        IsLocallyConstant Ψ → AreMatched SemilocalField.O σ 𝔠.semilocalChar Φ Ψ →
-        Ψ ∈ M ∧ 𝒟 Ψ = ramifiedThetaIntegral W V 𝔠 v Φ - c • conjugateRamifiedThetaIntegral W V' 𝔠 y Ψ :=
+  obtain ⟨𝒟, h𝒟, h_diff⟩ :=
     exists_equivariantLift_for_ramifiedThetaDifference W V V' 𝔠 σ h_even hv hy c
-  obtain ⟨h_primitive, z, hz, h_inv⟩ :=
-    isPrimitiveMatrix_firstCols σ (one_mem _ : (1 : GL n (LocProd 𝔠.ramifiedPlaces)) ∈ _)
+  let k : GL n (LocProd 𝔠.ramifiedPlaces) := 1
+  have hk : k ∈ intGL n SemilocalField.O := one_mem _
+  have h_primitive := (isPrimitiveMatrix_firstCols σ hk).1
+  let z := invFirstRows σ k
+  have hz : IsIntMatrix SemilocalField.O z := fun i j ↦
+    (mem_intGL.1 hk).2 (σ (Sum.inl i)) j
+  have h_inv : z * firstCols σ k = 1 := invFirstRows_mul_firstCols σ k
   obtain ⟨h_mem, h_value⟩ :=
     h_diff (stdColDatum_mem_schwartzBruhat _ hz).1 (areMatched_stdRowDatum_stdColDatum σ hz)
   have h_std_ker : stdColDatum 𝔠.semilocalChar z ∈ M ⊓ 𝒟.ker :=
@@ -259,8 +254,8 @@ lemma exists_standardExchangeAt_of_even_rank (W : Space E n s) (V' : Space E b u
   -- The tower is `W`, `W₀`, `W₀ ⊕ H ^ rk V'`. Take `w` on `W₀` with zero term `y`, and on top the
   -- vectors `x`, `x'` of the large triple, where `x'` has zero term `w`.
   let A : (hyperbolicSum Unit W).Splitting W Unit := removePlanes Unit W
-  let w := realZeroSection A V' y
-  obtain ⟨hw, hw_zero⟩ := realZeroSection_spec A V' hy
+  let w := zeroSliceSection A V' y
+  obtain ⟨hw, hw_zero⟩ := zeroSliceSection_spec A V' hy
   have h_even₀ : 2 ∣ card ((Unit ⊕ Unit) ⊕ n) := by simpa using h_even.add (dvd_refl 2)
   let W₀ : Space E ((Unit ⊕ Unit) ⊕ n) (hyperbolicSigns Unit ⊕ᵥ s) := hyperbolicSum Unit W
   let σ' := (Equiv.sumAssoc b b ((Unit ⊕ Unit) ⊕ n)).symm

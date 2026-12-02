@@ -1,6 +1,6 @@
 module
 
-public import Lib.ClassField.Avatar.LocalGlobalCompatibility
+public import Lib.GaloisRep.LocalGlobal.HeckeAvatarCompatibility
 public import Lib.GaloisRep.Main.ThetaLift
 
 /-!

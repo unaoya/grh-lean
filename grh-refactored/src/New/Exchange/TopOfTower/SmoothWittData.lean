@@ -85,8 +85,8 @@ lemma mul_mul_inv_eq_and_gram_eq {J : Matrix m m ℂ} (g : U J) {x₀ x : Matrix
 noncomputable def wittSpanCoefficient (J : Matrix m m ℂ) (x₀ y : Matrix m b ℂ) (g : U J) : Matrix b b ℂ :=
   (x₀ᴴ * J * x₀)⁻¹ * (x₀ᴴ * J * ((↑g⁻¹ : Matrix m m ℂ) * y))
 
-/-- The Gram left inverse of the base frame recovers the coefficient of `g⁻¹ * y`
-once `y = g * x₀ * c`. -/
+/-- If `y = g * x₀ * c`, applying the Gram left inverse
+`(x₀ᴴ * J * x₀)⁻¹ * x₀ᴴ * J` to `g⁻¹ * y` recovers `c`. -/
 lemma wittSpanCoefficient_spec (J : Matrix m m ℂ) (x₀ y : Matrix m b ℂ) (g : U J)
     (h_det : (x₀ᴴ * J * x₀).det ≠ 0) {c : Matrix b b ℂ}
     (h : (g : Matrix m m ℂ) * x₀ * c = y) :
@@ -99,9 +99,10 @@ lemma wittSpanCoefficient_spec (J : Matrix m m ℂ) (x₀ y : Matrix m b ℂ) (g
 
 /-- Smooth data for Witt's theorem near a frame `x₀`, for a form `J`: a function `γ` on square
 matrices, unitary elements `k y` indexed by frames `y`, and a bump function `σ` on families of
-frames. For each member `y` of a family at which `σ` does not vanish, `γ` inverts the Gram matrix of
-`y` and `y` lies in the span of `k y * x₀`. -/
-structure IsWittBump {ι : Type*} [Fintype ι] (J : Matrix m m ℂ) (x₀ : Matrix m b ℂ)
+frames. The inverse is exact at the base frame and at every frame in a family on which the bump
+is nonzero. On that nonzero set each frame lies in the span of the transported base frame.
+The former name `IsWittBump` referred to the bump that restricts this Witt construction. -/
+structure HasSmoothGramInverseAndFrameTransport {ι : Type*} [Fintype ι] (J : Matrix m m ℂ) (x₀ : Matrix m b ℂ)
     (γ : Matrix b b ℂ → Matrix b b ℂ) (k : Matrix m b ℂ → U J) (σ : (ι → Matrix m b ℂ) → ℝ) :
     Prop where
   /-- `γ` is smooth. -/
@@ -134,7 +135,7 @@ on the nonzero set of `σ`, where the frames lie in the span of `k y * x₀`. -/
 lemma exists_contDiff_witt_and_bump {ι : Type*} [Fintype ι] {J : Matrix m m ℂ} (hJ : Jᴴ = J)
     {x₀ : Matrix m b ℂ} (hdet : (x₀ᴴ * J * x₀).det ≠ 0) :
     ∃ (k : Matrix m b ℂ → U J) (σ : (ι → Matrix m b ℂ) → ℝ),
-      IsWittBump J x₀ (smoothMatrixInverse (x₀ᴴ * J * x₀)) k σ := by
+      HasSmoothGramInverseAndFrameTransport J x₀ (smoothMatrixInverse (x₀ᴴ * J * x₀)) k σ := by
   let γ := smoothMatrixInverse (x₀ᴴ * J * x₀)
   obtain ⟨γ_smooth, γ_inv⟩ := smoothMatrixInverse_spec hdet
   obtain ⟨k, k_smooth, span_near⟩ := exists_contDiff_witt hJ hdet

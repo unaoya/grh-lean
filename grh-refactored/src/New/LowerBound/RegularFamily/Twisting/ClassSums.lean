@@ -5,14 +5,14 @@ public import New.GoodTwists.LiftRepresentations.SelmerHypotheses
 public import New.GoodTwists.Selmer.AuxiliaryPrimes -- shake: keep
 public import New.Exchange.DefiniteClassSums
 public import New.AutomorphicForm.Levels.FirstFactorModulus
-public import New.NumberTheory.Twist.TrivialTwist
-public import New.NumberTheory.LValues.TwistRatio.CriticalPairRatio
+public import New.NumberTheory.Twists.TrivialTwist
+public import New.NumberTheory.Twists.LValues.CriticalPairRatio
 public import New.ThetaLift.PairLifts.CharacterLiftNorm
 public import New.ThetaLift.Kernels.DefiniteKernelSize
 public import New.ThetaLift.PairLifts.AlgebraicPartIntegrality
 public import New.GoodTwists.Periods.DeterminantKernel
 public import New.ThetaLift.PairLifts.AlgebraicPart
-public import New.NumberTheory.LValues.TwistRatio.LValueRatios
+public import New.NumberTheory.Twists.LValues.LValueRatios
 public import Lib.SiegelWeil.Tower.FiniteTateIntegral
 public import New.AutomorphicForm.Levels.ExchangeModuli
 

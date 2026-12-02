@@ -221,9 +221,10 @@ lemma exists_frobE_dvd_smul_sum_sub_sum (a : ℕ) :
   -- Modulo `k.frobE a`, that is after `thetaPhiInv a`, write `s` as a polynomial `∑ w m • z ^ m`.
   -- The element `t l` multiplies `z` by `ζ ^ l`, with `ζ` a primitive `p ^ a`-th root of unity,
   -- so the sum over `l` keeps only the `m` divisible by `p ^ a`; `k.galMonoid` fixes these terms.
-  obtain ⟨t, ht⟩ : ∃ t : ℕ → k.subgroup, ∀ l : ℕ,
-      toGp (t l).val • k.z.val = WittVector.teichmuller p epsTilt ^ l * k.z.val :=
-    Classical.skolem.1 k.exists_smul_z
+  have h_exists (l : Fin (p ^ cost a 0)) : ∃ t : k.subgroup,
+      toGp t.val • k.z.val = WittVector.teichmuller p epsTilt ^ l.val * k.z.val :=
+    k.exists_smul_z l.val
+  choose t ht using h_exists
   refine ⟨fun l ↦ ⟨_, t l, rfl⟩, ?_⟩
   rintro ⟨_, g, rfl⟩ s
   let w (i : Fin (p ^ a * k.e)) := (k.weierstrassRemainder a s).coeff i
@@ -250,7 +251,8 @@ lemma exists_frobE_dvd_smul_sum_sub_sum (a : ℕ) :
     have h_geom : ∑ l : Fin (p ^ cost a 0), (ζ ^ m.val) ^ l.val = 0 :=
       sum_pow_eq_zero_of_isPrimitiveRoot (isPrimitiveRoot_thetaPhiInv_teichmuller_epsTilt a)
         (pow_dvd_pow p (by simp +arith [cost])) h_dvd
-    have h_eigen (l : ℕ) : toGp (t l).val • term m = (ζ ^ m.val) ^ l * term m := by
+    have h_eigen (l : Fin (p ^ cost a 0)) :
+        toGp (t l).val • term m = (ζ ^ m.val) ^ l.val * term m := by
       simp [ht, ζ, term, pow_right_comm _ _ m.val, ← thetaPhiInv_smul, mul_pow, smul_def', fixes,
         mul_left_comm]
     simp [avg, h_eigen, ← sum_mul, h_geom]

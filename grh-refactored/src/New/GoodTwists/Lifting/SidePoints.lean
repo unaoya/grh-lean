@@ -55,6 +55,25 @@ abbrev FitsWindows (η : ℕ) (ε : ℤˣ) (b W : ℕ) (U : Finset ℤ) : Prop :
     ((ε : ℤ) = 1 ∧ b ≤ u ∧ u ≤ b + W) ∨
     ((ε : ℤ) = -1 ∧ b ≤ -u ∧ -u ≤ b + W)
 
+/-- A set that lies in the union of the low window `[-η, η]` and a far window `± [b, b + V]` is
+bounded above by `b + W` if `V + η ≤ W`. -/
+lemma FitsWindows.le_add {η b V W : ℕ} {ρ : ℤˣ} {U : Finset ℤ}
+    (hU : FitsWindows η ρ b V U) (hW : V + η ≤ W) {u : ℤ} (hu : u ∈ U) : u ≤ b + W := by
+  obtain h_low | h_pos | h_neg := hU u hu <;> omega
+
+/-- For jumps in opposite windows, `-(v + v')` is at most the maximum of `2 * η` and
+`b + W + η`. Two low jumps give the first bound, and at most one jump can be in
+a negative far window. -/
+lemma FitsWindows.neg_add_le_max_of_opposite {η b W : ℕ} {ε : ℤˣ} {V V' : Finset ℤ}
+    (hV : FitsWindows η (-ε) b W V) (hV' : FitsWindows η ε b W V') {v v' : ℤ}
+    (hv : v ∈ V) (hv' : v' ∈ V') : -(v + v') ≤ max (2 * (η : ℤ)) ((b : ℤ) + W + η) := by
+  have h_window : (-η ≤ v ∧ v ≤ η) ∨ (-(ε : ℤ) = 1 ∧ b ≤ v ∧ v ≤ b + W) ∨
+      (-(ε : ℤ) = -1 ∧ b ≤ -v ∧ -v ≤ b + W) := hV v hv
+  have h_window' := hV' v' hv'
+  have h_near := le_max_left (2 * (η : ℤ)) ((b : ℤ) + W + η)
+  have h_far := le_max_right (2 * (η : ℤ)) ((b : ℤ) + W + η)
+  omega
+
 /-- The system of orders that is `-u` on the line `u` at every level `a`, raised by `t` at the
 level `0`. -/
 @[grind] def raisedOrdersAtZero (t : ℤ) (a : ℕ) (u : ℤ) : ℤ := (if a = 0 then t else 0) - u
@@ -199,6 +218,11 @@ lemma JumpLattice.mem_withOrders_raisedOrdersAtZero_of_gap {L : k.JumpLattice O}
   simp only [improvedOrders, raisedOrdersAtZero]
   omega
 
+/-- Taking `a` inverse Frobenius steps and then `b` steps is taking `a + b` steps. -/
+lemma Letter.stepBack_add (i : k.Letter) (a b : ℕ) :
+    (i.stepBack a).stepBack b = i.stepBack (a + b) := by
+  simp [pow_add]
+
 namespace PairingSide
 
 section Definitions
@@ -248,6 +272,13 @@ def IsOperatorOfCost (S : PairingSide O) (e : ℕ)
 
 /-- A pairing between the lattices of the sides S and S'. -/
 abbrev SidePairing (S S' : PairingSide O) : Type := Pairing S.toGalLattice S'.toGalLattice
+
+/-- The Tate dual side adds the zero jump to the jumps `-(v + v') - 1` obtained from the paired
+sides at the same letter. -/
+lemma SidePairing.mem_tateDualSide_jumpSet_iff {S S' : PairingSide O} (P : S.SidePairing S')
+    {i : k.Letter} {u : ℤ} : u ∈ P.tateDualSide.jumpSet i ↔
+      u = 0 ∨ ∃ v ∈ S.jumpSet i, ∃ v' ∈ S'.jumpSet i, -(v + v') - 1 = u := by
+  simp only [mem_insert, mem_image, mem_image₂, exists_exists_and_exists_and_eq_and]
 
 /-- The points of `S.extensionLattice.kisinLoc` over `p ^ e` times the constant of `c` at the letter
 `i` (the projection `S.constantAt i c` of `1 ⊗ c` to `i`) that have orders `o` and are deep for

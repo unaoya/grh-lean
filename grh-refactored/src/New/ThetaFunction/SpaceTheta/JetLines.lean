@@ -1,7 +1,7 @@
 module
 
 public import New.ThetaFunction.General.JetRescaling
-public import Lib.General.Algebra.IntegralPowerSeries
+public import New.ThetaFunction.General.LineRestriction
 public import Lib.General.Analysis.MeanValueAndTaylor
 public import Lib.Weil.ThetaExpansions.ThetaJets
 
@@ -122,27 +122,7 @@ lemma _root_.New.taylorAtZero_prod_comp_mul {I : Type*} {G : I → ℂ → ℂ}
   | cons j t hj ih =>
     simp (disch := fun_prop) [ih, taylorAtZero_comp_mul, PowerSeries.rescale_eq_subst]
 
-/-- Two power series over `ℂ` in finitely many variables are equal if their restrictions
-`rename (fun _ ↦ ()) (rescale v S)` to the line spanned by `v` agree for every vector `v`. -/
-lemma _root_.New.mvPowerSeries_eq_of_forall_line {σ : Type*} [Fintype σ] {S T : MvPowerSeries σ ℂ}
-    (h_line : ∀ v : σ → ℂ, rename (fun _ : σ ↦ ()) (rescale v S) =
-      rename (fun _ : σ ↦ ()) (rescale v T)) : S = T := by
-  -- The homogeneous component of degree `|α|`, evaluated at `v`, is a coefficient of the
-  -- restriction to the line; a polynomial over `ℂ` is determined by its values.
-  classical
-  ext α
-  let deg : (σ →₀ ℕ) → Unit →₀ ℕ := Finsupp.mapDomain fun _ ↦ ()
-  -- The exponents of the same total degree as `α`.
-  let A : Finset (σ →₀ ℕ) :=
-    (Filter.TendstoCofinite.finite_preimage_singleton deg (deg α)).toFinset
-  have hα : α ∈ A := by simp [A]
-  have h_eval (v : σ → ℂ) (U : MvPowerSeries σ ℂ) : (U.truncFinset ℂ A).eval v =
-      (rename (fun _ : σ ↦ ()) (rescale v U)).coeff (deg α) := by
-    simp [A, deg, truncFinset, coeff_rename, MvPolynomial.eval_monomial, mul_comm]
-  have h_trunc : S.truncFinset ℂ A = T.truncFinset ℂ A :=
-    MvPolynomial.funext fun v ↦ by rw [h_eval, h_eval, h_line]
-  rw [← coeff_truncFinset_of_mem S hα, ← coeff_truncFinset_of_mem T hα, h_trunc]
-
+/-- At the origin the entire theta function recovers the theta value `V.θ f`. -/
 lemma entireTheta_zero {ε : n → ℤˣ} {V : Space E n ε} (f : 𝒮 V) : entireTheta f 0 = V.θ f := by
   simp [entireTheta, realVac]
 

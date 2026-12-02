@@ -1,5 +1,6 @@
 module
 
+public import New.ThetaFunction.General.DaggerForms
 public import Lib.CM.Integrality.LogTheta
 public import Lib.Weil.ThetaExpansions.ThetaJets
 
@@ -50,11 +51,6 @@ open NumberField ComplexConjugate IsDedekindDomain
 
 namespace New
 variable {E n J : Type} [DecidableEq n] [Field E] [CMType E] [Fintype J]
-
-/-- The coefficient at the coordinate `x = (w, c)` of the linear form
-`y† z = ∑ conj (Φ w (y c)) z (w, c)`, where `Φ w` is the embedding of the CM type at the infinite
-place `w` and the sum is over all pairs `(w, c)`. -/
-def dagger (y : n → E) (x : InfinitePlace E × n) : ℂ := conj (Φ x.1 (y x.2))
 
 /-- The vectors `u j` of `Eⁿ`, taken `m j` times, are a resolution of the identity:
 `z = ∑ m j (u j† z) u j` for all complex vectors `z` indexed by the pairs `(w, c)`, written in
@@ -151,11 +147,6 @@ lemma IsIntegralAbove.norm_conj_le_one [PadicPlace p] {y : E} (hy : IsIntegralAb
     (τ : E →+* ℂ) : ‖ιₚ (conj (τ y))‖ ≤ 1 :=
   hy.norm_le_one (ιₚ.comp ((starRingEnd ℂ).comp τ))
 
-/-- The coefficients of the linear forms `u_j† z` of a family of vectors, read in `ℂ_p` by `ιₚ`. -/
-noncomputable def daggerForms [PadicPlace p] (u : J → n → E) (j : J) (x : InfinitePlace E × n) :
-    ℂ_[p] :=
-  ιₚ (dagger (u j) x)
-
 /-- Let `∑ m_j u_j u_j† = 1` (`IsResolution u m`), where `u j` in `Eⁿ` is read as the complex vector
 with coordinates `Φ w (u j c)`, and fix `x = (w, c)`. Suppose the integral elements `ν j` of `ℂ_p`
 are the images of `Φ w (u j c)` under the embedding `ιₚ` of `ℂ`, and the integral vectors `μ j` are
@@ -169,7 +160,7 @@ lemma IsResolution.sum_smul_linearSeries [PadicPlace p] [Fintype n] {u : J → n
     ∑ j : J, (m j * ν j) • linearSeries (μ j) = MvPowerSeries.X x := by
   have h_entry (y : InfinitePlace E × n) : ∑ j, m j * ν j * μ j y = if x = y then 1 else 0 := by
     ext
-    simpa [hν, hμ, daggerForms, mul_assoc, apply_ite] using congrArg ιₚ (hu x y)
+    simpa [hν, hμ, daggerForms_apply, mul_assoc, apply_ite] using congrArg ιₚ (hu x y)
   simp [linearSeries, Finset.smul_sum, smul_smul, Finset.sum_comm (γ := J), ← Finset.sum_smul,
     h_entry]
 

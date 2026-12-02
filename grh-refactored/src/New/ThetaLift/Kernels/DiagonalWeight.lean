@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
-public import New.Setting.FieldsAndPlaces
+public import New.Setting.Parameters.FieldsAndPlaces
 
 /-! # Weights of diagonal matrices on Weyl indices -/
 

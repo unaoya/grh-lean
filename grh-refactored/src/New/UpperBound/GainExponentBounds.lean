@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.Size.PrimeLossBounds
+public import New.NumberTheory.PrimeSums.PrimeLossBounds
 
 /-!
 # Support and rounding of the integral gains

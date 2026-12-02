@@ -2,7 +2,7 @@ module
 
 public import New.PoincareMap.MainTerm.SiegelStep.Gram
 public import New.PoincareMap.MainTerm.GlobalSieve
-public import New.Setting.AdmissibleData
+public import New.Setting.Data
 
 /-!
 # Constants in the main-term bound

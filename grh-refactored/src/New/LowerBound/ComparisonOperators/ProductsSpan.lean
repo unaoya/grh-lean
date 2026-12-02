@@ -357,16 +357,16 @@ are `K`-dominant and have gap `300 n_*`, and `u₃` has entries of modulus at mo
 infinite places and `t = 5 r`. -/
 lemma flatKernelWeight_antiholomorphicWeight_bounds (o : D.CarrierIndex → ℤ) :
     (∀ w : D.Φ, IsKDominant (1 ⊕ᵥ -1) o (flatKernelWeight D w)) ∧
-    (∀ w : D.Φ, HasHolGap (1 ⊕ᵥ -1) (flatKernelWeight D w) (300 * nStar D)) ∧
+    (∀ w : D.Φ, HasHolGap (1 ⊕ᵥ -1) (flatKernelWeight D w) D.holomorphicKernelGap) ∧
     (∀ w : D.Φ, IsKDominant (1 ⊕ᵥ -1) o (antiholomorphicWeight j w)) ∧
-    (∀ w : D.Φ, HasHolGap (1 ⊕ᵥ -1) (antiholomorphicWeight j w) (300 * nStar D)) ∧
+    (∀ w : D.Φ, HasHolGap (1 ⊕ᵥ -1) (antiholomorphicWeight j w) D.holomorphicKernelGap) ∧
     ∀ (w : D.Φ) (i : D.CarrierIndex), |(antiholomorphicWeight j w i : ℝ)| ≤ 5 * D.b := by
   have h_gap : 300 * nStar D + D.t ≤ D.halfGap := D.mul_nStar_add_t_le_halfGap
   refine ⟨by simp [flatKernelWeight, IsKDominant], ?_,
     by simp [antiholomorphicWeight, IsKDominant], ?_, fun w i ↦ ?_⟩
-  · simp [flatKernelWeight, reducedHalfGap, HasHolGap]
+  · simp [flatKernelWeight, reducedHalfGap, HasHolGap, holomorphicKernelGap]
     lia
-  · simp [antiholomorphicWeight, -Nat.cast_sum, HasHolGap]
+  · simp [antiholomorphicWeight, -Nat.cast_sum, HasHolGap, holomorphicKernelGap]
     grind [reducedHalfGap]
   · have h_le : D.m ≤ card (FirstFactorIndex j) := by grind [card_firstFactorIndex j]
     grw [← two_mul_card_detIndex_add_le j w]

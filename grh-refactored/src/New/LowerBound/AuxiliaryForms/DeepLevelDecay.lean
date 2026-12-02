@@ -2,23 +2,23 @@ module
 
 public import Lib.Adelic.TraceFormula.OrbitalUnfolding
 public import New.DiscreteSeries.StationaryPeriod
-public import New.YoungDiagram.SteepNumbering
+public import New.YoungDiagram.Grids.SteepNumbering
 public import New.LowerBound.AuxiliaryForms.DeepLevelPeriods
-public import New.YoungDiagram.SteepParameters
+public import New.DiscreteSeries.SteepParameters
 public import New.YoungDiagram.Indices.RowIndices
 public import New.AutomorphicForm.Levels.ChosenLevel
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
-public import New.Setting.ScaleAndTowerBounds
-public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
+public import New.NumberTheory.Sizes.ArithmeticScaleBounds
+public import New.Setting.Sizes.ScaleAndTowerBounds
+public import New.NumberTheory.Twists.TameCharacters
+public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import Lib.General.FiniteGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
-public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights.Weights
-public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
+public import New.NumberTheory.Levels.LevelN.SquarefreeIdeles
 public import New.AutomorphicForm.Spaces.GradedLattices
 public import New.ThetaLift.Chains.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
@@ -26,7 +26,7 @@ public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.Adelic.Unitary.NegativeSignCounts
 public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import Lib.Weil.DualPair.WeilAction
-public import New.YoungDiagram.Parameters
+public import New.YoungDiagram.Grids.Parameters
 public import New.LowerBound.GridPaths.PathData
 public import New.ThetaLift.LowerRow.RowChain -- shake: keep
 

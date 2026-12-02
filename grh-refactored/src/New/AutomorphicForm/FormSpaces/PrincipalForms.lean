@@ -2,22 +2,22 @@ module
 
 public import New.AutomorphicForm.FormSpaces.GoodTypes
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
-public import New.YoungDiagram.TargetParameter -- shake: keep
+public import New.YoungDiagram.Grids.TargetParameter -- shake: keep
 public import New.AutomorphicForm.Levels.ChosenLevel
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
-public import New.Setting.ResidueCharacterOrder
-public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
+public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
+public import New.Setting.Sizes.ResidueCharacterOrder
+public import New.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
-public import New.Setting.ScaleAndTowerBounds
-public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
+public import New.NumberTheory.Sizes.ArithmeticScaleBounds
+public import New.Setting.Sizes.ScaleAndTowerBounds
+public import New.NumberTheory.Twists.TameCharacters
+public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import New.YoungDiagram.Indices.RowIndices
 public import Lib.General.FiniteGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
-public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
 public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
 

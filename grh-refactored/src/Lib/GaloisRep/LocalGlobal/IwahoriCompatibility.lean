@@ -6,7 +6,7 @@ public import Lib.General.Algebra.PositiveDegreeDescent
 public import Lib.GaloisRep.Main.AllRanks
 public import Lib.LocalGL.Iwahori.SortedExponents
 public import Lib.LocalGL.Iwahori.SphericalExponents
-public import Lib.ClassField.Grunwald
+public import Lib.GaloisRep.QuadraticDescent.GrunwaldSteps
 
 /-!
 # Local-global compatibility at split places for Iwahori eigencharacters and parahoric types

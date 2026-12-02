@@ -1,8 +1,8 @@
 module
 
-public import New.NumberTheory.Fields.MarkedPlaces
+public import New.NumberTheory.Marked.MarkedPlaces
 public import New.AutomorphicForm.Levels.SourceForms
-public import New.Setting.CyclotomicPlaceOrder
+public import New.Setting.Data.CyclotomicPlaceOrder
 
 /-!
 # Scaled Hecke operators at marked places

@@ -69,22 +69,9 @@ theorem firstMinimum_mul_le_hom [Nonempty n] [Nonempty n']
 
 variable [WeilData E]
 
-/-- Let `S`, `T` be hermitian spaces over `E` with signs `s`, `s'` at the infinite places, and
-`S.hom T = Hom (S, T)`. Let `t` be a matrix modulo the ideal `𝔪` and `Ψ_t(y) = ψ(tr(y t))` its
-additive character (`traceChar t`), with `ψ` the chosen primitive character of the residue ring. Let
-`v`, `w` be vectors of the Fock space in the variables `(τ, (i, k))`, `τ` an infinite place, with
-signs `s' i * s k`, and `z` an adelic vector of `Hom (S, T)`. The datum `v ⊗ Ψ_t ⊗ vac` (`modDatum`)
-is the function on adelic vectors made of `v` at the infinite places, `Ψ_t` at the places dividing
-`𝔪` and the vacuum elsewhere; `dataInner` is the pairing `∫ c̄ c'` of such functions and `ϱ` the
-Heisenberg action on them.
-
-Then `⟨v ⊗ Ψ_t ⊗ vac, ϱ(z)(w ⊗ Ψ_t ⊗ vac)⟩` is a product of three factors. Write `z_f` for the
-finite part of `z`, and `α`, `j` for the finite idele and the imaginary element of `E` fixed by
-`WeilData E`. The first factor is `Ψ_t` read (by `liftFn`) at `finCoord z = α⁻¹ z_f`. The second is
-the Fock coefficient `⟨v, ϱ(x) w⟩` at `x = realCoord z`, the components of `z` at the places `τ`
-times `√(2π Im τ(j))`. The third is `vacuumFn` at `finVec (finCoord z) = (0, z_f)`: a complex number
-of modulus `1` if `α⁻¹ z_f` is integral, and `0` otherwise. -/
-lemma dataInner_traceChar {𝔪 : Modulus E} (t : Matrix n n' 𝔪.ResidueRing)
+/-- The trace character coefficient computed from an integral lift of the transposed entries. -/
+private lemma dataInner_traceChar_of_reduction {𝔪 : Modulus E} (t : Matrix n n' 𝔪.ResidueRing)
+    (tLift : n' × n → Ô E) (hLift : ∀ p, 𝔪.reduction (tLift p) = t p.2 p.1)
     (v w : fockSpace (realSigns E (homSigns s s'))) (z : n' × n → 𝔸 E) :
     (S.hom T).dataInner (modDatum S T 𝔪 (traceChar t) v)
         ((S.hom T).ϱ z (modDatum S T 𝔪 (traceChar t) w)) =
@@ -93,12 +80,9 @@ lemma dataInner_traceChar {𝔪 : Modulus E} (t : Matrix n n' 𝔪.ResidueRing)
   -- The finite part of the datum of `traceChar t` is the vacuum translated by a finite vector `y`.
   -- Moving `ϱ z_f` past `ϱ y` costs the phase `β(z_f, y) ^ 2`; if `α⁻¹ z_f` is integral, this is
   -- the lift of `traceChar t` at it.
-  choose lift hlift using fun i j ↦ 𝔪.reduction_surjective (t i j)
-  -- `tLift` is an integral lift of the transpose of `t`, so the trace of `x * t` is a dot product
-  let tLift (p : n' × n) : Ô E := lift p.2 p.1
   have h_char :
       traceChar t ∘ vecToMatrix = fun x ↦ 𝔪.primAddChar (x ⬝ᵥ 𝔪.reduction ∘ tLift) := by
-    simp [funext_iff, tLift, hlift, trace, Matrix.mul_apply, dotProduct, sum_prod_type, traceChar]
+    simp [funext_iff, hLift, trace, Matrix.mul_apply, dotProduct, sum_prod_type, traceChar]
   let y : n' × n → 𝔸 E := finVec (star (idem 𝔪.places • 𝔪.generator⁻¹.1 • Subtype.val ∘ tLift))
   let zf : n' × n → 𝔸 E := fun i ↦ (0, (z i).2)
   have h_zf : finVec (finCoord z) = zf := funext fun i ↦ by simp [finVec, finCoord, zf]
@@ -126,6 +110,34 @@ lemma dataInner_traceChar {𝔪 : Modulus E} (t : Matrix n n' 𝔪.ResidueRing)
     have h_vac : vacuumFn zf = 0 := by simpa [zf, vacuumFn, finCoord] using hz
     simp [h_vac]
 
+/-- Let `S`, `T` be hermitian spaces over `E` with signs `s`, `s'` at the infinite places, and
+`S.hom T = Hom (S, T)`. Let `t` be a matrix modulo the ideal `𝔪` and `Ψ_t(y) = ψ(tr(y t))` its
+additive character (`traceChar t`), with `ψ` the chosen primitive character of the residue ring. Let
+`v`, `w` be vectors of the Fock space in the variables `(τ, (i, k))`, `τ` an infinite place, with
+signs `s' i * s k`, and `z` an adelic vector of `Hom (S, T)`. The datum `v ⊗ Ψ_t ⊗ vac` (`modDatum`)
+is the function on adelic vectors made of `v` at the infinite places, `Ψ_t` at the places dividing
+`𝔪` and the vacuum elsewhere; `dataInner` is the pairing `∫ c̄ c'` of such functions and `ϱ` the
+Heisenberg action on them.
+
+Then `⟨v ⊗ Ψ_t ⊗ vac, ϱ(z)(w ⊗ Ψ_t ⊗ vac)⟩` is a product of three factors. Write `z_f` for the
+finite part of `z`, and `α`, `j` for the finite idele and the imaginary element of `E` fixed by
+`WeilData E`. The first factor is `Ψ_t` read (by `liftFn`) at `finCoord z = α⁻¹ z_f`. The second is
+the Fock coefficient `⟨v, ϱ(x) w⟩` at `x = realCoord z`, the components of `z` at the places `τ`
+times `√(2π Im τ(j))`. The third is `vacuumFn` at `finVec (finCoord z) = (0, z_f)`: a complex number
+of modulus `1` if `α⁻¹ z_f` is integral, and `0` otherwise. -/
+lemma dataInner_traceChar {𝔪 : Modulus E} (t : Matrix n n' 𝔪.ResidueRing)
+    (v w : fockSpace (realSigns E (homSigns s s'))) (z : n' × n → 𝔸 E) :
+    (S.hom T).dataInner (modDatum S T 𝔪 (traceChar t) v)
+        ((S.hom T).ϱ z (modDatum S T 𝔪 (traceChar t) w)) =
+      𝔪.liftFn (traceChar t ∘ vecToMatrix) (finCoord z) *
+        (fockInner v (realHeisenbergOp (realCoord z) w) * vacuumFn (finVec (finCoord z))) := by
+  have h_reduction :
+      Function.Surjective (fun u : n' × n → Ô E ↦ fun p ↦ 𝔪.reduction (u p)) :=
+    Function.Surjective.piMap (f := fun (_ : n' × n) (y : Ô E) ↦ 𝔪.reduction y)
+      fun _ ↦ 𝔪.reduction_surjective
+  obtain ⟨tLift, hLift⟩ := h_reduction (fun p ↦ t p.2 p.1)
+  exact dataInner_traceChar_of_reduction T t tLift (fun p ↦ congrFun hLift p) v w z
+
 omit [WeilData E] in
 /-- Let `u` and `u'` be families of matrices `u τ` in `U(diag s)` and `u' τ` in `U(diag s')`, one
 for each infinite place `τ` of `E` (`GInf`). The block diagonal matrix `pairHomInf (u, u')`, which
@@ -142,10 +154,8 @@ lemma norm_pairHomInf_le_mul (u : GInf E s) (u' : GInf E s') :
     { blockMatrix with map_smul' := by simp [submatrix_smul], map_star' := by simp [star] }
   refine (NonUnitalStarAlgHom.norm_apply_le B _).trans ((pi_norm_le_iff_of_nonempty _).2 fun τ ↦ ?_)
   refine (norm_pairHom_le ..).trans ?_
-  change ‖(u τ : Matrix n n ℂ)‖ * ‖(u' τ : Matrix n' n' ℂ)‖ ≤ maxOpNorm u * maxOpNorm u'
-  gcongr
-  exacts [norm_le_pi_norm (fun w ↦ (u w : Matrix n n ℂ)) τ,
-    norm_le_pi_norm (fun w ↦ (u' w : Matrix n' n' ℂ)) τ]
+  exact mul_le_mul (norm_le_pi_norm (fun w ↦ (u w : Matrix n n ℂ)) τ)
+    (norm_le_pi_norm (fun w ↦ (u' w : Matrix n' n' ℂ)) τ) (norm_nonneg _) (norm_nonneg _)
 
 /-- Let `V` be a hermitian space over `E` with adelic point `x` (`Space`). Its lattice
 `V.baseLattice` consists of the rational vectors `y` whose adelic vector `V.vecAtPoint y = x⁻¹ y`

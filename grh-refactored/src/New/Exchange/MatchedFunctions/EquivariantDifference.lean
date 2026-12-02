@@ -23,7 +23,7 @@ Notions from other files:
 * `ramifiedThetaIntegral W V 𝔠 v Φ`: the theta integral over `[U(V)]` of the datum `v ⊗ Φ`.
 * `localChar P ξ k`: the character `t ↦ ξ t * |t| ^ (k / 2)` of the completions at `P`.
 * `sameSectionPairs χ σ`: pairs `(Φ, Ψ)` of Schwartz–Bruhat functions on `a × n` and `n × b`
-  matrices, `σ : b ⊕ a ≃ n`, whose values of `localSection χ` at the blocks of `k` differ by
+  matrices, `σ : b ⊕ a ≃ n`, whose values of `detWeightedCosetSum χ` at the blocks of `k` differ by
   `χ (det k)`.
 
 ## Relation to the literature
@@ -56,7 +56,8 @@ lemma IsTargetBounded.pairWeil_right {W : Space E n s} {V : Space E a t} {f : �
     simp [pairTheta, pairWeil, rep_apply_apply, ← map_mul, Circle.norm_coe]
   exact h_norm.trans_le (h_bound α' β' g (h * k))
 
-/-- The theta integral is homogeneous in the datum. -/
+/-- By linearity of the theta kernel, the integral of the datum `c • f`
+is `c` times the integral of the datum `f`. -/
 lemma thetaIntegral_smul (α β : AutChar E) (c : ℂ) (f : 𝒮 (W.hom V)) (x : G E s) :
     thetaIntegral W V α β (c • f) x = c * thetaIntegral W V α β f x := by
   simp [thetaIntegral, pairTheta, MeasureTheory.integral_const_mul]
@@ -105,11 +106,40 @@ lemma pairWeil_inv_localDatum (hn : 2 ∣ card n) (v : PairFock E s t)
   rw [𝔠.readsAt.pairWeil_localDatum_of_mem_supportedOn W V _ _ v hΦ (one_mem _) (inv_mem hk)]
   simp [spaceChar_rankTwist hn, atPlaces_star]
 
+-- At complementary ranks the space character retains the corresponding power of υ.
+omit [DecidableEq n] [DecidableEq a] [DecidableEq b] in
+private lemma spaceChar_rankTwist_complement (ν : AutChar E) (σ : b ⊕ a ≃ n) (hn : 2 ∣ card n) :
+    (rankTwist ν n).spaceChar (card a) = ν.baseChange * υ ^ card b := by
+  rw [← spaceChar_rankTwist (n := n) hn]
+  simp [AutChar.spaceChar, ← card_congr σ, pow_add, mul_assoc, mul_comm (υ ^ card a)⁻¹]
+
+-- The row translation contributes its local character on the inverse determinant.
+omit [DecidableEq a] [DecidableEq b] in
+private lemma ramifiedTranslation_scalar (σ : b ⊕ a ≃ n) (g : Gf E n) :
+    let d := detOn 𝔠.ramifiedPlaces g.val
+    (((𝔠.character⁻¹.baseChange * υ ^ card b).val d : ℂ)⁻¹ * √(ideleAbs d) ^ card a) *
+      localChar 𝔠.ramifiedPlaces 𝔠.character.baseChange (card n)
+        (atPlaces 𝔠.ramifiedPlaces g⁻¹).val.det =
+      (localChar 𝔠.ramifiedPlaces υ 1 (atPlaces 𝔠.ramifiedPlaces g).val.det ^ card b)⁻¹ := by
+  dsimp only
+  rw [localChar_det, localChar_det, ← card_congr σ]
+  simp [mul_pow, zpow_add₀, field]
+
+-- On the conjugate places the Weil action uses the conjugate inverse determinant.
+omit [DecidableEq b] in
+private lemma conjugateRamifiedTranslation_scalar (g : Gf E n) :
+    let d := detOn 𝔠.ramifiedPlaces g.val
+    (((upsilonU1 ^ card b : AutChar E).spaceChar (card b)).val (star d⁻¹) : ℂ)⁻¹ *
+      √(ideleAbs (star d⁻¹)) ^ card b =
+      (localChar 𝔠.ramifiedPlaces υ 1 (atPlaces 𝔠.ramifiedPlaces g).val.det ^ card b)⁻¹ := by
+  dsimp only
+  simp [AutChar.spaceChar, υ_star, sq, mul_pow, field]
+
 /-- Let `𝔠` be a split tame character, with character `ν` of the norm-one ideles and finite set `S`
 of ramified places. Let `rk W = card b + rk V` (`σ`) be even, and let `χ` be the character
 `t ↦ ν (t / t̄) |t| ^ (rk W / 2)` at `S` (`localChar`). Let `(Φ, Ψ)` be a same-section pair for `χ`
 and `σ`: both are Schwartz–Bruhat on matrices of full rank, and for each invertible `k` the coset
-sum `localSection χ` of `y ↦ Φ yᵀ` at the transposed rows `a` of `k⁻¹` is `χ (det k)` times that of
+sum `detWeightedCosetSum χ` of `y ↦ Φ yᵀ` at the transposed rows `a` of `k⁻¹` is `χ (det k)` times that of
 `Ψ` at the columns `b` of `k`. By `ramifiedThetaIntegral W V 𝔠 v Φ` is meant the function on `U(W)` that
 integrates over `[U(V)]` the theta kernel of the datum `v` at the infinite places, `Φ` at `S`, the
 vacuum elsewhere, both characters being `ν⁻¹ υ ^ ⌊rk W / 2⌋` for the splitting character `υ` of the
@@ -129,22 +159,12 @@ lemma ramifiedThetaIntegral_translate_mul (σ : b ⊕ a ≃ n) (hn : 2 ∣ card 
         ^ card b := by
   have h_translated := sameSectionPairs.translate_mem _ σ hp (atPlaces 𝔠.ramifiedPlaces g⁻¹)
   have h_sb := (mem_sameSectionPairs_iff.1 h_translated).1
-  have h_char : (rankTwist 𝔠.character⁻¹ n).spaceChar (card a) = 𝔠.character⁻¹.baseChange * υ ^ card
-    b := by
-    rw [← spaceChar_rankTwist (n := n) hn]
-    simp [AutChar.spaceChar, ← card_congr σ, pow_add, mul_assoc, mul_comm (υ ^ card a)⁻¹]
-  -- `pairWeil` undoes the translation; its scalar combines with the factor `χ (det g_S⁻¹)`
-  let d : (𝔸 E)ˣ := detOn 𝔠.ramifiedPlaces g.val
-  have h_scalar : (((𝔠.character⁻¹.baseChange * υ ^ card b).val d : ℂ)⁻¹ * √(ideleAbs d) ^ card a) *
-      localChar 𝔠.ramifiedPlaces 𝔠.character.baseChange (card n)
-        (atPlaces 𝔠.ramifiedPlaces g⁻¹).val.det =
-        (localChar 𝔠.ramifiedPlaces υ 1 (atPlaces 𝔠.ramifiedPlaces g).val.det ^ card b)⁻¹ := by
-    rw [localChar_det, localChar_det, ← card_congr σ]
-    simp [d, mul_pow, zpow_add₀, field]
+  have h_char := spaceChar_rankTwist_complement 𝔠.character⁻¹ σ hn
+  have h_scalar := ramifiedTranslation_scalar 𝔠 σ g
   rw [ramifiedThetaIntegral, ← thetaIntegral_pairWeil ((1, g), 1, 1),
     𝔠.readsAt.pairWeil_localDatum_of_mem_supportedOn W V _ _ v h_sb hg (one_mem _), h_char,
     div_eq_inv_mul (ramifiedThetaIntegral W V 𝔠 v Φ x), ← h_scalar, ← thetaIntegral_smul, mul_smul]
-  simp [d, localDatum, atPlaces_star, ← Pi.smul_def, -smul_eq_mul, -localChar_det]
+  simp [localDatum, atPlaces_star, ← Pi.smul_def, -smul_eq_mul, -localChar_det]
 
 /-- By `conjugateRamifiedThetaIntegral W V' 𝔠 v' Ψ` is meant the function on `U(W)` that integrates over `[U(V')]` the
 theta kernel of the datum `v'` at the infinite places and `y ↦ Ψ yᵀ` at the conjugates of the
@@ -164,17 +184,13 @@ lemma conjugateRamifiedThetaIntegral_translate_mul (v' : PairFock E s t')
   have hg_star : g ∈ Gf.supportedOn n (star ⁻¹' (𝔠.ramifiedPlaces : Set (FinPlace E))) := by
     simp +contextual [Gf.mem_supportedOn.1 hg]
   -- `pairWeil` undoes the translation, up to a scalar in the determinant `d̄⁻¹` on the conjugates
-  let d : (𝔸 E)ˣ := detOn 𝔠.ramifiedPlaces g.val
-  have h_scalar : (((upsilonU1 ^ card b : AutChar E).spaceChar (card b)).val (star d⁻¹) : ℂ)⁻¹ *
-      √(ideleAbs (star d⁻¹)) ^ card b =
-        (localChar 𝔠.ramifiedPlaces υ 1 (atPlaces 𝔠.ramifiedPlaces g).val.det ^ card b)⁻¹ := by
-    simp [d, AutChar.spaceChar, υ_star, sq, mul_pow, field]
+  have h_scalar := conjugateRamifiedTranslation_scalar (b := b) 𝔠 g
   rw [conjugateRamifiedThetaIntegral, ← thetaIntegral_pairWeil ((1, g), 1, 1),
     𝔠.readsAt.star.pairWeil_localDatum_of_mem_supportedOn W V' _ _ v'
       hΨ.transpose_mem_schwartzBruhat hg_star (one_mem _),
     thetaIntegral_smul, detOn_preimage_star g, div_eq_inv_mul (conjugateRamifiedThetaIntegral W V' 𝔠 v' Ψ x),
       ← h_scalar]
-  simp [d, conjugateRamifiedThetaIntegral, atPlaces_star, -coe_comp]
+  simp [conjugateRamifiedThetaIntegral, atPlaces_star, -coe_comp]
 
 /-- For Schwartz–Bruhat `Φ`, `ramifiedThetaIntegral Φ` is right invariant under the integral points `k` of
 `U(W)` that are trivial at the ramified places of `𝔠`. -/
@@ -235,7 +251,7 @@ lemma conjugateRamifiedThetaLinearMap_spec {v' : PairFock E s t'} (hv' : IsSchwa
 `𝔠`, `S` its ramified places, and let `ramifiedThetaIntegral W V 𝔠 v Φ` be the theta integral over `[U(V)]` of
 the datum `v` at the infinite places and `Φ` at `S`, as a function on `U(W)`. A same-section pair
 `(Φ, Ψ)` for `χ t = ν (t / t̄) |t| ^ (rk W / 2)` consists of Schwartz–Bruhat functions on `a × n`
-and `n × b` matrices at `S` whose coset sums `localSection χ` at complementary blocks of each
+and `n × b` matrices at `S` whose coset sums `detWeightedCosetSum χ` at complementary blocks of each
 invertible `k` differ by the factor `χ (det k)`. On these pairs `ramifiedThetaIntegral Φ` is a linear function
 of `Ψ`. -/
 lemma exists_linear_ramifiedThetaIntegral (σ : b ⊕ a ≃ n) (hn : 2 ∣ card n) {v : PairFock E s t}
@@ -281,12 +297,6 @@ noncomputable def sameSectionSecondProjection (σ : b ⊕ a ≃ n) :
   (sameSectionPairs (localChar 𝔠.ramifiedPlaces 𝔠.character.baseChange (card n)) σ).map
     (.snd ℂ _ _)
 
-/-- The difference between the supplied linear theta lifts. -/
-def thetaLiftDifference
-    (T T' : (Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E s → ℂ) (c : ℂ) :
-    (Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E s → ℂ :=
-  T - c • T'
-
 /-- Let `𝔠` be a split tame character, with character `ν` of the norm-one ideles and finite set `S`
 of ramified places, and let `υ` be the splitting Hecke character of the Weil data. Let
 `rk W = rk V' + rk V` be even, `v`, `v'` real data with all moments finite, `c ∈ ℂ`. Put
@@ -321,6 +331,7 @@ lemma exists_equivariantLift_for_ramifiedThetaDifference (σ : b ⊕ a ≃ n) (h
   obtain ⟨Λ, hΛ⟩ := exists_linear_thetaIntegral W V' (rankTwist 𝔠.character n) (upsilonU1 ^ card b)
   let T' := conjugateRamifiedThetaLinearMap W V' 𝔠 v' Λ
   have hT' := conjugateRamifiedThetaLinearMap_spec W V' 𝔠 hv' hΛ
+  let Δ := T - c • T'
   have h_sb {Φ : Matrix a n (LocProd 𝔠.ramifiedPlaces) → ℂ}
     {Ψ : Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ}
       (hp : (Φ, Ψ) ∈ sameSectionPairs χ σ) : (Φ ∈ schwartzBruhat fun x ↦ HasLeftInv xᵀ) ∧
@@ -329,10 +340,11 @@ lemma exists_equivariantLift_for_ramifiedThetaDifference (σ : b ⊕ a ≃ n) (h
   have h_diff {Φ : Matrix a n (LocProd 𝔠.ramifiedPlaces) → ℂ}
     {Ψ : Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ}
       (hp : (Φ, Ψ) ∈ sameSectionPairs χ σ) :
-      thetaLiftDifference 𝔠 T T' c Ψ = ramifiedThetaIntegral W V 𝔠 v Φ - c • conjugateRamifiedThetaIntegral W V' 𝔠 v' Ψ := by
-    rw [thetaLiftDifference, LinearMap.sub_apply, LinearMap.smul_apply, hT Φ Ψ hp,
+      Δ Ψ = ramifiedThetaIntegral W V 𝔠 v Φ - c • conjugateRamifiedThetaIntegral W V' 𝔠 v' Ψ := by
+    dsimp only [Δ]
+    rw [LinearMap.sub_apply, LinearMap.smul_apply, hT Φ Ψ hp,
       hT' Ψ (h_sb hp).right]
-  refine ⟨thetaLiftDifference 𝔠 T T' c, ⟨?_, ?_, ?_, ?_⟩,
+  refine ⟨Δ, ⟨?_, ?_, ?_, ?_⟩,
     fun {Φ Ψ} hΨ ⟨h_left, h_right, h_eq⟩ ↦ ?_⟩
   · rintro _ ⟨⟨Φ, Ψ⟩, hp, rfl⟩
     exact (h_sb hp).right

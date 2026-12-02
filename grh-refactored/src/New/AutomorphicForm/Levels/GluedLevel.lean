@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
+public import New.NumberTheory.Levels.LevelN.SquarefreeIdeles
 public import New.AutomorphicForm.Spaces.GradedLattices
 public import Lib.Weil.Periods.Grading
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
@@ -8,7 +8,7 @@ public import Lib.Adelic.Unitary.NegativeSignCounts
 public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import Lib.General.LinearAlgebra.TensorChains
 public import Lib.Weil.DualPair.WeilAction
-public import New.NumberTheory.Fields.IntegralMatrixScaling
+public import New.NumberTheory.General.IntegralMatrixScaling
 
 /-!
 # Congruence levels inside the stabilizer of a glued lattice

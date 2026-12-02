@@ -3,7 +3,7 @@ module
 public import New.GoodTwists.LiftRepresentations.SelmerHypotheses
 public import New.GoodTwists.LiftRepresentations.LatticeMatrices
 public import New.ThetaLift.PairLifts.AlgebraicPart
-public import New.NumberTheory.Fields.ChosenPlaces.CriticalPairRamification
+public import New.NumberTheory.Twists.CriticalPairRamification
 public import New.ThetaLift.PairLifts.CharacterLiftNorm
 public import Lib.General.FiniteGL.Shintani.LabelCharacters
 public import New.ThetaLift.DescentPair.AuxiliaryPair

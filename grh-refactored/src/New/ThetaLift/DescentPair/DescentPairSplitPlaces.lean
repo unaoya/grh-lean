@@ -4,10 +4,10 @@ public import Lib.ClassField.HeckeL.EulerProduct
 public import Lib.ClassField.Places.CMExtensions
 public import Lib.General.NumberTheory.FrobeniusOrbits
 public import New.ThetaLift.DescentPair.AuxiliaryPair
-public import New.Setting.AdmissibleData
-public import New.NumberTheory.Fields.DataExistence.LevelRange
-public import New.NumberTheory.PrimeSums
-public import New.Setting.CMConstants.VacuumCMConstants
+public import New.Setting.Data
+public import New.NumberTheory.Levels.LevelN.LevelRange
+public import New.NumberTheory.PrimeSums.PrimeSums
+public import New.ThetaFunction.CMConstants.VacuumCMConstants
 public import New.ThetaFunction.SpaceTheta.VacuumData
 public import Lib.CM.FiniteLattices
 public import Lib.Weil.ThetaFunctionals.CanonicalTheta

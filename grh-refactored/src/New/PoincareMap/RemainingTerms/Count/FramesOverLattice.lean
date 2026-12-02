@@ -1,7 +1,7 @@
 module
 
 public import New.PoincareMap.RemainingTerms.Count.FrameParts
-public import New.NumberTheory.Fields.IntegralVectorCounts
+public import New.NumberTheory.General.IntegralVectorCounts
 
 /-!
 # Counting frames over a lattice of small discriminant
@@ -206,8 +206,8 @@ lemma isIntegral_sharedIsotropicCoords {γ : S.G E} {s : S.ResidueGL} {c' : S.Cl
     (h_over : γ ∈ S.termsOver c s c') (a : Fin 𝔰.ϱ) (k : Fin (𝔰.ϱ + 1)) :
     IsIntegral ℤ (S.sharedIsotropicCoords j γ a k) := by
   let O : Subring E := (Ô E).comap (algebraMap E (𝔸f E))
-  have hY : IsIntMatrix O (paddedLeading j (S.frameProducts γ)) :=
-    isIntMatrix_paddedLeading (isIntegral_frameProducts h_over)
+  have hY : IsIntMatrix O (paddedLeadingRows j (S.frameProducts γ)) :=
+    isIntMatrix_paddedLeadingRows (isIntegral_frameProducts h_over)
   have h_frame : IsIntMatrix O (frameImage γ.val.val).toRows₁ := by
     intro i b
     have h_entry : frameImage (S.translateByClassReps c c' γ).val.val (.inl i) b ∈ Ô E :=
@@ -404,9 +404,9 @@ lemma HasDistinctFrameOrbits.encard_le_of_conjTranspose_mul_eq (hB : S.HasDistin
   have hZ_int (a b : Fin (𝔰.ϱ + 1)) : IsIntegral ℤ (Z a b) :=
     by simpa [hZ p₀ hp₀] using hB.isIntegral_frameProducts hp₀ a b
   have hd_int : d.val ∈ Ô E := by
-    rw [hd, ← det_paddedLeading]
+    rw [hd, ← det_paddedLeadingRows]
     exact mul_mem (natCast_mem ((Ô E).comap (algebraMap E (𝔸f E))) S.M)
-      (isIntMatrix_paddedLeading hZ_int).det_mem
+      (isIntMatrix_paddedLeadingRows hZ_int).det_mem
   have h_mem (p : S.Classes × S.G E) (hp : p ∈ B) (i : Fin (𝔰.ϱ + 1)) :
       ((↑) : E → 𝔸f E) ∘ (x p - x p₀).col i ∈ P := by
     have h_over := hB.termsOver_spec p hp

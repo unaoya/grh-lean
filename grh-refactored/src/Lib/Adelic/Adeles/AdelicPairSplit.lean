@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.Adeles.AdelicPairSplitCore
-public import Lib.Weil.DualPair.Defs
+public import Lib.Adelic.Adeles.Modulus
 
 /-! # Pair splitting in semilocal products and finite quotients -/
 

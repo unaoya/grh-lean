@@ -1,7 +1,7 @@
 module
 
 public import New.ThetaFunction.TightFrames.UnitLinearForm
-public import New.NumberTheory.Fields.ChosenPlaces
+public import New.NumberTheory.Levels.LevelM.ChosenPlaces
 
 /-!
 # Cyclotomic tight frames at the level of the jet problem

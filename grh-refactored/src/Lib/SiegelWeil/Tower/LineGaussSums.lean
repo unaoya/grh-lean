@@ -1,6 +1,6 @@
 module
 
-public import Lib.ClassField.HeckeCharacter.TameModulus
+public import Lib.Weil.ExchangeCharacters.TameModulus
 public import Lib.SiegelWeil.SingularForms.UnimodularCoefficients
 public import Lib.Weil.LineSlices.Slices
 public import Lib.Weil.Construction.SchwartzBruhat

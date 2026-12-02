@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.Fields.QuadraticPrimeValuations
+public import New.NumberTheory.Field.QuadraticPrimeValuations
 public import Lib.General.Algebra.SeriesCongruences
 public import New.ThetaFunction.CurveTheta.FrobeniusCongruence
 
@@ -56,6 +56,7 @@ namespace New
 `p + 1` if `p` is inert. -/
 def leastFlatDegree (d p : ℕ) : ℕ := if p = d then 2 else p + 1
 
+/-- Both possible least degrees, `2` and `p + 1`, are positive. -/
 lemma leastFlatDegree_pos (d p : ℕ) : 0 < leastFlatDegree d p := by
   grind [leastFlatDegree]
 
@@ -183,6 +184,7 @@ noncomputable def negLogThetaPart : ℂ_[p]⟦X⟧ :=
 noncomputable def exponentSeries (ϖ : ℂ_[p]) : ℂ_[p]⟦X⟧ :=
   -(ϖ ^ (p + 1) / p)⁻¹ • rescale ϖ C.negLogThetaPart
 
+/-- The constant coefficient of the congruence part of `-log θ` is zero. -/
 lemma constantCoeff_negLogThetaPart : constantCoeff C.negLogThetaPart = (0 : ℂ_[p]) := by
   rw [← coeff_zero_eq_constantCoeff_apply, negLogThetaPart, congruencePart, coeff_mk,
     coeff_zero_eq_constantCoeff_apply, constantCoeff_negLogTheta, ite_self]
@@ -220,7 +222,8 @@ lemma smul_exponentSeries {ϖ : ℂ_[p]} (hϖ0 : ϖ ≠ 0) :
     (ϖ ^ (p + 1) / p) • C.exponentSeries ϖ = -rescale ϖ C.negLogThetaPart := by
   simp [exponentSeries, smul_smul, hϖ0, (Fact.out : p.Prime).ne_zero]
 
-/-- Integral factor in the rescaled theta series. -/
+/-- The integral coefficients of `rescale ϖ (expSubst (g^♭ - g))`, with
+`g^♭ = C.negLogThetaPart` and `g = C.negLogTheta`. -/
 noncomputable def integralThetaFactor {ϖ : ℂ_[p]} (hϖ : ‖ϖ‖ ≤ p ^ (-varpiValuation d p)) :
     (valRingCp p)⟦X⟧ :=
   integralCoefficients _ (C.rescale_mem_range_seriesToCp hϖ C.expSubst_negLogThetaPart_sub_mem)
@@ -244,7 +247,8 @@ lemma integralThetaFactor_spec {ϖ : ℂ_[p]} (hϖ0 : ϖ ≠ 0)
 
 /-! ## Step 2: the functional equation -/
 
-/-- The coefficients in the formal parameter, before splitting by congruence class. -/
+/-- The integral series obtained from `H` by substituting `C.inverseFormalParameter`.
+Its coefficients express `H` in `C.formalParam`. -/
 noncomputable def inParameter {H : ℂ_[p]⟦X⟧} (hH : H ∈ C.integralSeriesRing) : (valRingCp p)⟦X⟧ :=
   integralCoefficients _ (C.subst_inverseFormalParameter_mem_range hH)
 
@@ -252,7 +256,8 @@ noncomputable def inParameter {H : ℂ_[p]⟦X⟧} (hH : H ∈ C.integralSeriesR
 noncomputable def classLeadingCoeff {H : ℂ_[p]⟦X⟧} (hH : H ∈ C.integralSeriesRing) (i : ℕ) :=
   coeff i (C.inParameter hH)
 
-/-- The rest of the congruence class after removing the leading power of the parameter. -/
+/-- Remove the term of degree `i` in the congruence class and shift the remaining series
+down by `i + primeNorm d p - 1`. Substitute `C.formalParam` into that tail. -/
 noncomputable def classRemainder {H : ℂ_[p]⟦X⟧} (hH : H ∈ C.integralSeriesRing) (i : ℕ) :=
   subst C.formalParam (seriesToCp (congruenceTail (primeNorm d p - 1) i (C.inParameter hH)))
 
@@ -287,13 +292,28 @@ noncomputable def exponentLeadingCoeff (hp : chiK d p ≠ 1) : valRingCp p :=
 noncomputable def exponentFrobeniusTail (hp : chiK d p ≠ 1) : ℂ_[p]⟦X⟧ :=
   C.classRemainder (C.negLogThetaFrobeniusQuotient_spec hp).1 (leastFlatDegree d p)
 
+omit [PadicPlace p] in
+/-- A congruence part commutes with subtraction of series. -/
+private lemma congruencePart_sub (m r : ℕ) (f g : ℂ_[p]⟦X⟧) :
+    congruencePart m r (f - g) = congruencePart m r f - congruencePart m r g := by
+  ext n
+  by_cases h : n ≡ r [MOD m] <;> simp [coeff_congruencePart, h]
+
+omit [PadicPlace p] in
+/-- A congruence part commutes with scalar multiplication of series. -/
+private lemma congruencePart_smul (m r : ℕ) (a : ℂ_[p]) (f : ℂ_[p]⟦X⟧) :
+    congruencePart m r (a • f) = a • congruencePart m r f := by
+  ext n
+  by_cases h : n ≡ r [MOD m] <;> simp [coeff_congruencePart, h]
+
 /-- The Frobenius congruence for `g^♭ = C.negLogThetaPart`, the part of `g = -log θ` in the degrees
 `≡ p + 1` mod `q_p - 1`. Let `d ≡ 7` mod `8` be a prime and `p` a prime that does not split in
 `ℚ(√-d)`. The numbers `π_p = piPrime d p`, `q_p = primeNorm d p`, `i₀ = leastFlatDegree d p` are
 `√-d`, `p`, `2` if `p = d`, and `p`, `p²`, `p + 1` if `p` is inert. The formal parameter
 `T = C.formalParam` is the part in the degrees `≡ 1` mod `q_p - 1` of the Taylor series of the
 coordinate function `y = C.translatedY`. Then `q_p g^♭(z) - g^♭(ιₚ π_p z) = ιₚ π_p (l T ^ i₀ + T ^
-(i₀ + q_p - 1) H)` for some `l ∈ 𝒪` and `H ∈ 𝒪[[T]]`. -/
+(i₀ + q_p - 1) H)`, where `l = C.exponentLeadingCoeff hp` is integral and
+`H = C.exponentFrobeniusTail hp` is integral in `T`. -/
 lemma exponentFrobeniusTail_spec (hp : chiK d p ≠ 1) :
     let l := C.exponentLeadingCoeff hp
     let H := C.exponentFrobeniusTail hp
@@ -301,30 +321,21 @@ lemma exponentFrobeniusTail_spec (hp : chiK d p ≠ 1) :
       (primeNorm d p : ℂ_[p]) • C.negLogThetaPart - rescale (ιₚ (piPrime d p)) C.negLogThetaPart =
         ιₚ (piPrime d p) • ((l : ℂ_[p]) • C.formalParam ^ leastFlatDegree d p +
           C.formalParam ^ (leastFlatDegree d p + (primeNorm d p - 1)) * H) := by
-  let G := C.negLogThetaFrobeniusQuotient
   obtain ⟨hG, h_frob⟩ := C.negLogThetaFrobeniusQuotient_spec hp
-  let l := C.classLeadingCoeff hG (leastFlatDegree d p)
-  let H := C.classRemainder hG (leastFlatDegree d p)
   obtain ⟨hH, h_part⟩ := C.classRemainder_spec (leastFlatDegree_lt hp) hG
   refine ⟨hH, ?_⟩
   have h_mod (n : ℕ) :
       n ≡ p + 1 [MOD primeNorm d p - 1] ↔ n ≡ leastFlatDegree d p [MOD primeNorm d p - 1] :=
     ⟨(·.trans (add_one_modEq_leastFlatDegree hp)),
       (·.trans (add_one_modEq_leastFlatDegree hp).symm)⟩
-  change (primeNorm d p : ℂ_[p]) • C.negLogThetaPart -
-    rescale (ιₚ (piPrime d p)) C.negLogThetaPart =
-      ιₚ (piPrime d p) • ((l : ℂ_[p]) • C.formalParam ^ leastFlatDegree d p +
-        C.formalParam ^ (leastFlatDegree d p + (primeNorm d p - 1)) * H)
-  rw [← h_part]
-  ext n
-  have h_coeff : primeNorm d p * coeff n C.negLogTheta -
-      ιₚ (piPrime d p) ^ n * coeff n C.negLogTheta = ιₚ (piPrime d p) * coeff n G := by
-    simpa only [map_sub, coeff_smul, coeff_rescale, smul_eq_mul] using congrArg (coeff n) h_frob
-  simp only [negLogThetaPart, congruencePart, map_sub, coeff_smul, coeff_rescale, coeff_mk,
-    smul_eq_mul, mul_ite, mul_zero, h_mod]
-  split_ifs
-  · exact h_coeff
-  · exact sub_zero _
+  have h_theta : congruencePart (primeNorm d p - 1) (leastFlatDegree d p) C.negLogTheta =
+      C.negLogThetaPart := by
+    ext n
+    simp only [negLogThetaPart, coeff_congruencePart, h_mod n]
+  have h_frob_part := congrArg (congruencePart (primeNorm d p - 1) (leastFlatDegree d p)) h_frob
+  rw [congruencePart_sub, congruencePart_smul, congruencePart_rescale, h_theta,
+    congruencePart_smul] at h_frob_part
+  exact h_frob_part.trans (congrArg (fun f : ℂ_[p]⟦X⟧ ↦ ιₚ (piPrime d p) • f) h_part)
 
 /-- Rescale the Frobenius tail and read its coefficients in the valuation ring. -/
 noncomputable def scaledExponentFrobeniusTail {ϖ : ℂ_[p]}

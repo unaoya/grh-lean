@@ -1,5 +1,6 @@
 module
 
+public import New.YoungDiagram.Grids.CornerCounts
 public import New.LowerBound.AuxiliaryForms.TurnedPathData
 
 /-!
@@ -28,7 +29,7 @@ Notions from other files:
 * `New.Data.EdgeTuple`: a matrix over the residue ring modulo `gridModulus ϑ` for each pair of
   nodes. The modulus is that of the twist `ϑ` times a power of the product of the chosen places. A
   `New.Data.NodeFamily` is an invertible matrix `g q` for each node `q`; it takes the matrix `S e`
-  on an edge `e = (p, q)` to `(g q)⁻¹ * S e * g p`. It is admissible (`New.Data.IsAdmissibleFamily`)
+  on an edge `e = (p, q)` to `(g q)⁻¹ * S e * g p`. It is admissible (`New.Data.IsLevelAndDiagonalCompatible`)
   if at each of the two starting nodes it lies in the level of the node and at each node
   `(true, a, a)` it is `g ⊕ 1` for its element `g` at `(false, a, a)`.
 * `New.Data.IsPathDatum N w`: a function of the matrices on the edges `w` that admissible families
@@ -99,12 +100,6 @@ lemma isRamifiedRatio_turnRatio {i j : ℕ} (hi : i < D.m) (hj : j < D.m) :
 lemma isRamifiedRatio_turnRatio_of_mem (s : ℕ × ℕ)
     (hs : s ∈ Finset.range D.m ×ˢ Finset.range D.m) : D.IsRamifiedRatio (D.turnRatio s.1 s.2) :=
   isRamifiedRatio_turnRatio (by grind) (by grind)
-
-/-- The two pairs of opposite corners of a square of the grid `z` have the same sum of ranks. -/
-lemma card_gridIndex_square (z : Bool) (a b : ℕ) :
-    card (D.GridIndex z a b ⊕ D.GridIndex z (a + 1) (b + 1)) =
-      card (D.GridIndex z a (b + 1) ⊕ D.GridIndex z (a + 1) b) := by
-  cases z <;> simp [card_gridIndex] <;> grind
 
 /-- Number the two pairs of opposite corners in the same order using the grid indices. -/
 def gridSquareEquiv (D : Data P) (z : Bool) (a b : ℕ) :
@@ -276,8 +271,8 @@ def TransfersPeriods (Γ' Γ : TwoGridPath D.m) (k : D.MFoldTwist → ℕ) (c : 
   ∀ (N : D.MFoldTwist → ℕ) (Ψ' : D.GridPathDatum),
     (∀ ϑ : D.MFoldTwist, IsPathDatum (N ϑ) Γ'.edges (Ψ' ϑ)) →
     (∀ ϑ : D.MFoldTwist, IsPathDatum (k ϑ * N ϑ) Γ.edges (F Ψ' ϑ)) ∧
-      ∀ Ξ : D.PeriodTriple → ℂ, IsProportional Γ (F Ψ') Ξ →
-        IsProportional Γ' Ψ' fun x : D.PeriodTriple ↦ Ξ x / c x.1
+      ∀ Ξ : D.PeriodTriple → ℂ, GridPeriodsProportionalTo Γ (F Ψ') Ξ →
+        GridPeriodsProportionalTo Γ' Ψ' fun x : D.PeriodTriple ↦ Ξ x / c x.1
 
 /-- The identity on path data transfers periods with bound and factor one. -/
 lemma TransfersPeriods.refl (Γ : TwoGridPath D.m) : TransfersPeriods Γ Γ 1 1 (fun Ψ ↦ Ψ) :=

@@ -66,9 +66,9 @@ omit [S.HasLevelAndSizeBounds] in
 moved by `translateByClassReps c c' δ` differs from that for `γ` by `M` times an `Ô`-combination of
 the conjugates of the isotropic rows of the products (`frameGram`) of the frame with its image under
 `translateByClassReps c c' γ`. -/
-lemma col_frameMiddle_sub_mem {δ : S.G E}
+lemma col_movedFrameMiddleCoords_sub_mem {δ : S.G E}
     (hδ : δ ∈ doubleCoset γ (S.classUnipotent₀ c) (S.classUnipotent₀ c')) (i : 𝔰.MiddleIndex) :
-    (frameMiddle (S.translateByClassReps c c' δ) - frameMiddle (S.translateByClassReps c c' γ))ᴴ.col
+    (movedFrameMiddleCoords (S.translateByClassReps c c' δ) - movedFrameMiddleCoords (S.translateByClassReps c c' γ))ᴴ.col
       i ∈
       S.ideleM • colLattice (Ô E)
         (isotropicRows ((S.latticeMiddle (𝔸f E)).frameGram (S.translateByClassReps c c' γ)))ᴴ := by
@@ -94,13 +94,13 @@ lemma col_frameMiddle_sub_mem {δ : S.G E}
       u' (.inr (.inl i)) b = if .inr (.inl i) = b then 1 else 0 :=
     apply_inr_of_mem_besselU (hu_frame.1.translateByClassReps_mem_besselU c) (.inl i) b hb
   -- The products of `e_a` with the frame of `g` are the coordinates of that frame along `e*_a`.
-  have h_diff (b : Fin (𝔰.ϱ + 1)) : (frameMiddle (u' * g) - frameMiddle g) i b =
+  have h_diff (b : Fin (𝔰.ϱ + 1)) : (movedFrameMiddleCoords (u' * g) - movedFrameMiddleCoords g) i b =
       ∑ a : Fin 𝔰.ϱ, u' (.inr (.inl i)) (eStar a) *
         isotropicRows ((S.latticeMiddle (𝔸f E)).frameGram g) a b := by
     simp [mul_apply, frameGram, splitGram, h_unipotent, Matrix.one_apply]
-  rw [frameMiddle, h_frame]
+  rw [movedFrameMiddleCoords, h_frame]
   funext b
-  change _ = star ((frameMiddle (u' * g) - frameMiddle g) i b)
+  change _ = star ((movedFrameMiddleCoords (u' * g) - movedFrameMiddleCoords g) i b)
   rw [h_diff]
   simp [row, g, mulVec_eq_sum, h_star, ← Units.smul_def, mul_comm]
 
@@ -151,7 +151,7 @@ lemma HasCellRank.norm_det_subframeBlock (h_rank : S.HasCellRank j γ) (v : Infi
     ‖(subframeBlock (min_le_left 𝔰.ϱ j) (realFrameGram (S.ratToInf γ v))).det‖ =
       (|S.realM v| ^ ∑ a : Fin j, (𝔰.ϱ - a)) ^ 2 / S.N ^ j.1 *
         ‖Φ v (leadingMinor (S.frameProducts γ) j)‖ := by
-  have h_pair : NormOnePairOccursFrom j (S.ratToInf γ v) := h_rank.normOnePairOccursFrom.ratToInf v
+  have h_pair : HasNormOneCommonFrameTail j (S.ratToInf γ v) := h_rank.hasNormOneCommonFrameTail.ratToInf v
   rw [← norm_det_submatrix_realFrameGram]
   exact RealPlace.norm_det_subframeBlock (min_le_left 𝔰.ϱ j) (hZ := rfl) h_pair j.is_le
     (hij := rfl)
@@ -295,19 +295,19 @@ lemma frameX₀Part_eichlerShift_inv_mul {p p₀ : S.G E} (hp : S.frameProducts 
 /-- Two terms with the same matrix of products differ, in the middle part of the frame, by vectors
 of `X₀`: in the basis of the lattice of `c`, the difference is `S.classCoordX₀ c` times the
 difference of the rational coordinates in `X₀`, taken as finite adeles. -/
-lemma frameMiddle_translateByClassReps_sub {p p' : S.G E}
+lemma movedFrameMiddleCoords_translateByClassReps_sub {p p' : S.G E}
     (hZ : S.frameProducts p' = S.frameProducts p) :
-    frameMiddle (S.translateByClassReps c c' p') - frameMiddle (S.translateByClassReps c c' p) =
+    movedFrameMiddleCoords (S.translateByClassReps c c' p') - movedFrameMiddleCoords (S.translateByClassReps c c' p) =
       S.classCoordX₀ c * finAdeleMatrix
-        (frameMiddle (p' : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) -
-          frameMiddle (p : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E)).toRows₁ := by
+        (movedFrameMiddleCoords (p' : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) -
+          movedFrameMiddleCoords (p : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E)).toRows₁ := by
   have hz_eq (b : Fin (𝔰.ϱ + 1)) :
       (p' : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) 𝔰.z (𝔰.besselFrame b) =
         (p : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) 𝔰.z (𝔰.besselFrame b) := by
     simpa [frameGram, splitGram, middleGram, mul_apply, Nat.Prime.ne_zero] using
       congrFun₂ hZ 𝔰.top b
   ext r b
-  simp [frameMiddle_translateByClassReps, hz_eq, mul_apply, mul_sub]
+  simp [movedFrameMiddleCoords_translateByClassReps, hz_eq, mul_apply, mul_sub]
 
 end
 

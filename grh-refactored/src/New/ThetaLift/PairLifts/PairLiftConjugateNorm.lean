@@ -2,9 +2,9 @@ module
 
 public import New.ThetaLift.PairLifts.PairLiftGaloisEquivariance
 public import New.ThetaLift.PairLifts.CharacterLiftNorm
-public import New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm
-public import New.NumberTheory.Fields.FieldSizes.JetSizeBound
-public import Lib.GLn.SchurModule.SchurOrthogonality
+public import Lib.DiscreteSeries.UnitaryLieActions.SchurOrthogonality
+public import New.NumberTheory.Levels.LevelM.ArchimedeanGeneratorNorm
+public import New.NumberTheory.Sizes.JetSizeBound
 
 /-!
 # Galois conjugates of the squared norm of a pair lift
@@ -238,14 +238,6 @@ lemma New.pairLiftLogError_spec {E n : Type} [Field E] [CMType E] [WeilData E]
       linearIndependent_nablaBasis (R := ℂ).injective (by simp [Exchange.nablaBasis_eq_one, h_zero])
     change log d + log ‖ℓ‖ ≤ _
     simpa [hd_le.antisymm hd_pos] using h_log_le
-
-/-- The volume factor in the squared norm of an unnormalized pair lift from `U(1)` to `U(n)`.
-It is the product of the two quotient volumes on the standard spaces, divided by the Euler product
-of `placeSign` evaluated at `card n / 2`. -/
-noncomputable def New.pairLiftVolumeFactor (E : Type) [Field E] [CMType E]
-    (n : Type) [Fintype n] [DecidableEq n] : ℂ :=
-  (stdSpace E n).quotMeasure.real ⊤ * (stdSpace E Unit).quotMeasure.real ⊤ /
-    eulerProd (K := E) placeSign (card n / 2 : ℕ)
 
 /-- The constant term in the logarithm of the squared norm of the pair lift. -/
 noncomputable def New.pairLiftLogConstant {E : Type} [Field E] [CMType E]

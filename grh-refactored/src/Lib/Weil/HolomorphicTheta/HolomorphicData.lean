@@ -1,6 +1,6 @@
 module
 
-public import Lib.ClassField.HeckeCharacter.TameModulus
+public import Lib.Weil.ExchangeCharacters.TameModulus
 
 /-!
 # Holomorphic data, functions of a level, and theta kernels modulo 𝔪 as level multipliers

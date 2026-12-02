@@ -13,7 +13,7 @@ exchanged, and a second seesaw moves the period on. This proves the period ident
 ## Main definitions and results
 
 * `New.Data.columnPeriod`, `New.Data.rowPeriod`: the integrals over the group of `S`.
-* `New.Data.isProportional_of_columnPeriod`, `New.Data.IsProportional.rowPeriod_mem_span`: the
+* `New.Data.gridPeriodsProportionalTo_of_columnPeriod`, `New.Data.GridPeriodsProportionalTo.rowPeriod_mem_span`: the
   seesaws.
 * `New.Data.columnLineFactor_spec`: reversing the line.
 * `New.Data.exists_transfersPeriods_diagonal`: one diagonal turn with the absolute value of its constant.
@@ -27,7 +27,7 @@ Notions from other files:
   times `υ ^ (-k)`.
 * `D.GridForm false a b` holds the conjugate forms on `Y^a_b`, and `D.GridForm true a b` the forms
   on `Ỹ^b_a`. In sums over tuples of matrices, one for each edge, the letter `S` names the tuple.
-* `IsProportional Γ Ψ Ξ`, written `Ψ ∝ Ξ`: the periods of `Ψ` on the path `Γ` are multiples of `Ξ`
+* `GridPeriodsProportionalTo Γ Ψ Ξ`, written `Ψ ∝ Ξ`: the periods of `Ψ` on the path `Γ` are multiples of `Ξ`
   by numbers that depend neither on the twist nor on the forms.
 * `TransfersPeriods Γ' Γ k c F`: path data `Ψ'` on `Γ'` give path data `Ψ` on `Γ`, with the bound for
   the number of roots of unity in a value multiplied by `k`, and `Ψ ∝ Ξ` implies `Ψ' ∝ Ξ / c`.
@@ -342,13 +342,14 @@ lemma rowLineKernel_mul_modKernel (ϑ : D.MFoldTwist) (hj : j < D.m)
 
 /-- Seesaw on the path through `(j, j)`: if all integrals `columnPeriod hj q Ψ z p` are multiples of
 `Ξ` by constants that do not depend on the twist and the forms, then so are the periods of `Ψ` on
-the path. -/
-lemma isProportional_of_columnPeriod (hj : j < D.m) {q : Bool → GridPath 0 D.m j (j + 1)}
+the path.
+Formerly `isProportional_of_columnPeriod`. -/
+lemma gridPeriodsProportionalTo_of_columnPeriod (hj : j < D.m) {q : Bool → GridPath 0 D.m j (j + 1)}
     {Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ} {Ξ : D.PeriodTriple → ℂ}
     (h_column : ∀ (z : GInf D.E (D.gridSigns false 0 (j + 1) j))
       (p : MvPolynomial (D.Φ × D.GridIndex false (j + 1) j × Unit) ℂ),
       ∃ β : ℂ, ∀ x : D.PeriodTriple, columnPeriod hj q Ψ z p x = β * Ξ x) :
-    IsProportional (downPath q) Ψ Ξ := by
+    GridPeriodsProportionalTo (downPath q) Ψ Ξ := by
   intro g
   -- By `seesaw_periods` it suffices that the polynomials whose kernel splits into a weight with
   -- proportional periods and a kernel on the edge from `Y^j_j` span all polynomials. The variables
@@ -373,11 +374,12 @@ lemma isProportional_of_columnPeriod (hj : j < D.m) {q : Bool → GridPath 0 D.m
     g₂)
 
 /-- Seesaw on `rightPath q`, the path through `(j + 1, j + 1)` that continues the halves `q`: if
-`IsProportional (rightPath q) Ψ Ξ` holds, i.e. the periods of `Ψ` on that path are multiples of `Ξ`
-by constants independent of the twist and the forms, then the row period belongs to the line spanned by `Ξ`. -/
-lemma IsProportional.rowPeriod_mem_span (hj : j < D.m) {q : Bool → GridPath 0 D.m j (j + 1)}
+`GridPeriodsProportionalTo (rightPath q) Ψ Ξ` holds, i.e. the periods of `Ψ` on that path are multiples of `Ξ`
+by constants independent of the twist and the forms, then the row period belongs to the line spanned by `Ξ`.
+Formerly `IsProportional.rowPeriod_mem_span`. -/
+lemma GridPeriodsProportionalTo.rowPeriod_mem_span (hj : j < D.m) {q : Bool → GridPath 0 D.m j (j + 1)}
     {Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ} (z : GInf D.E (D.gridSigns false 0 (j + 1) j))
-    {Ξ : D.PeriodTriple → ℂ} (h_path : IsProportional (rightPath q) Ψ Ξ)
+    {Ξ : D.PeriodTriple → ℂ} (h_path : GridPeriodsProportionalTo (rightPath q) Ψ Ξ)
     (p : MvPolynomial (D.Φ × Unit × D.GridIndex false (j + 1) j) ℂ) :
     rowPeriod hj q Ψ z p ∈ ℂ ∙ Ξ := by
   refine mem_span_singleton.2 ?_
@@ -489,7 +491,7 @@ lemma isTurn_diagonalCorner (hj : j < D.m) (q : Bool → GridPath 0 D.m j (j + 1
     obtain ⟨h_end, h_diag⟩ := hg
     change
       let g' := update (update g (true, j, j) (blockInlGL (D.gridDiagEquiv j) k)) (false, j, j) k;
-      IsAdmissibleFamily g' ∧ g' (false, j, j) = k ∧
+      IsLevelAndDiagonalCompatible g' ∧ g' (false, j, j) = k ∧
         g' (true, j, j) = blockInlGL (D.gridDiagEquiv j) k ∧
         ∀ p, p ≠ (false, j, j) → p ≠ (true, j, j) → g' p = g p
     refine ⟨⟨fun z ↦ ?_, fun a ↦ ?_⟩, by simp, by simp, fun p hp hp' ↦ ?_⟩
@@ -650,8 +652,8 @@ lemma exists_transfersPeriods_diagonal (hj : j < D.m) :
     simp only [edges_downPath, edges_rightPath] at hΨ' ⊢
     obtain ⟨hΨ, h_match⟩ := (isTurn_diagonalCorner hj q ϑ).isPathDatum_turned (hΨ' ϑ) σ (ψ ϑ)
     exact ⟨hΨ.mono (Nat.mul_le_mul_right _ (card_column_le_vectorCountBound hj ϑ)), h_match⟩
-  refine ⟨fun ϑ ↦ (h_matched ϑ).1, fun Ξ hΞ ↦ isProportional_of_columnPeriod hj fun z p ↦ ?_⟩
-  have h_prop : IsProportional (rightPath q) Ψ Ξ := hΞ
+  refine ⟨fun ϑ ↦ (h_matched ϑ).1, fun Ξ hΞ ↦ gridPeriodsProportionalTo_of_columnPeriod hj fun z p ↦ ?_⟩
+  have h_prop : GridPeriodsProportionalTo (rightPath q) Ψ Ξ := hΞ
   obtain ⟨β, h_span⟩ := mem_span_singleton.1 (h_prop.rowPeriod_mem_span hj z (τ p))
   have hβ (x : D.PeriodTriple) : rowPeriod hj q Ψ z (τ p) x = β * Ξ x :=
     (congrFun h_span x).symm

@@ -24,9 +24,9 @@ variable {E r n : Type} [Field E] [CMType E] [DecidableEq n] [Fintype n]
 variable [WeilData E] (u : (WeylIndex n O.columnCount → ℂ) →ₗ[ℂ] ℂ)
   (P : MvPolynomial (InfinitePlace E × n × r) ℂ) (g : G E O.signs)
 
-/-- The conjugate of the value at `g` of the descent of the matrix coefficient `u` of a form `y` by
-the datum `v_P ⊗ Ψ ⊗ vac`, where `v_P` is the Fock vector of the polynomial `P`. It is linear in
-`Ψ` and conjugate linear in `y`; below it is written `B(Ψ, y)`. -/
+/-- In `B(Ψ, y) = descentPairing u P g Ψ y`, conjugate the matrix coefficient `u` of `y`, then
+take its theta lift at `g` with datum `v_P ⊗ Ψ ⊗ vac`. Here `v_P` is the Fock vector of `P`.
+The pairing is linear in `Ψ` and conjugate linear in `y`. -/
 def descentPairing : ((n × r → 𝔸f E) → ℂ) →ₗ[ℂ] O.FormV →ₗ⋆[ℂ] ℂ :=
   let datum : ((n × r → 𝔸f E) → ℂ) →ₗ[ℂ] 𝒮 (O.W.hom (stdSpace E n)) :=
     ((O.W.hom (stdSpace E n)).integrated (polyVector (realSigns E (homSigns O.signs 1)) P) ∘L
@@ -124,21 +124,24 @@ twisted by the character `O.charW` of `U(1)`, on data on `Hom(W, V)`; the argume
 is the finite adelic point `A` of `U(W)`. The block datum `O.blockDatum` is `Ψ_bl ⊗ vac`, that is
 `schrodingerOp` of a function `Ψ_bl` of the components at the places of `O` applied to the vacuum
 `vacElem`. If `A` is `1` away from these places and their conjugates, it sends `Ψ_bl ⊗ vac` to a
-nonzero multiple of `Ψ_bl(· A) ⊗ vac`, with `Ψ_bl(· A) = O.translatedBlockFn A`. -/
-noncomputable def blockDatumPhase (O : DescentPair E r n) (A : Gf E r) : ℂ :=
+nonzero multiple of `Ψ_bl(· A) ⊗ vac`, with `Ψ_bl(· A) = O.translatedBlockFn A`. The multiplier
+is the inverse space-character value at `detOn O.places A.val` times the square root of the
+idele norm of that determinant raised to `card n`. The former name `blockDatumPhase` referred
+to its occurrence as a scalar in this Weil translation. -/
+noncomputable def blockDatumTranslateScalar (O : DescentPair E r n) (A : Gf E r) : ℂ :=
   (((1 : AutChar E).spaceChar (Fintype.card n)).val (detOn O.places A.val) : ℂ)⁻¹ *
     √(ideleAbs (detOn O.places A.val)) ^ Fintype.card n
 
-/-- The Weil translate of the block datum has the stated nonzero phase and translated residue
-function. -/
-lemma blockDatumPhase_spec {A : Gf E r} (hA : A ∈ supportedOn r O.places) :
-    let c := blockDatumPhase O A
+/-- The finite Weil action by `A` sends `O.blockDatum` to the datum of `O.translatedBlockFn A`
+times the nonzero scalar `blockDatumTranslateScalar O A`. -/
+lemma blockDatumTranslateScalar_spec {A : Gf E r} (hA : A ∈ supportedOn r O.places) :
+    let c := blockDatumTranslateScalar O A
     c ≠ 0 ∧ pairWeil O.W (stdSpace E n) O.charW 1 ((1, A), 1, 1) O.blockDatum.val =
       c • schrodingerOp (O.W.hom (stdSpace E n)) O.places (O.translatedBlockFn A)
         (vacElem (O.W.hom (stdSpace E n))) := by
   have := isSchwartzBruhat_residueDatum_residueBlockDatum (O := O)
   -- The multiple is a character value at `det A` times a power of the idele norm of `det A`.
-  dsimp only [blockDatumPhase]
+  dsimp only [blockDatumTranslateScalar]
   refine ⟨by simp, ?_⟩
   rw [blockDatum_val, pairWeil_schrodingerOp_of_mem_supportedOn isConjDisjoint_places hA
     (one_mem _)]
@@ -155,8 +158,8 @@ is supported on the matrices that are integral at the places of `O` and, at the 
 `∏_{w ∈ Q} χ_w(det x' mod w)`, for `Q` the other places of `O`, `χ_w = O.tamePart w` and `x'` the
 rows `O.incl`. Suppose that the lift for `Ψ = Ψ_bl` is zero at all points, and that the finite
 adelic point `A` of `U(W)` is `1` away from the places of `O` and their conjugates. Then
-`B(Ψ_bl(· A), y) = 0`.
-The proof uses `blockDatumPhase`. -/
+`B(Ψ_bl(· A), y) = 0`. Translation by `A` contributes the nonzero multiplier
+`blockDatumTranslateScalar O A`. -/
 lemma descentPairing_translatedBlockFn_eq_zero (u : (WeylIndex n O.columnCount → ℂ) →ₗ[ℂ] ℂ)
     (P : MvPolynomial (InfinitePlace E × n × r) ℂ) (g : G E O.signs) {y : O.FormV}
     (h_datum : BlockDescentVanishes u P y) {A : Gf E r} (hA : A ∈ supportedOn r O.places) :
@@ -165,8 +168,8 @@ lemma descentPairing_translatedBlockFn_eq_zero (u : (WeylIndex n O.columnCount �
   let K := (pairThetaKer O.W (stdSpace E n) O.charW 1).swap
   let v : fockSpace (realSigns E (homSigns O.signs 1)) := polyVector _ P
   let Y : G E (1 : n → ℤˣ) → ℂ := star (algFormCoeff 1 u y.val)
-  have spec := blockDatumPhase_spec hA
-  set c := blockDatumPhase O A
+  have spec := blockDatumTranslateScalar_spec hA
+  set c := blockDatumTranslateScalar O A
   obtain ⟨hc, h_move⟩ := spec
   let L := K.liftFunctional Y
   have hL : ∀ φ h, lift K φ Y h = L h φ :=

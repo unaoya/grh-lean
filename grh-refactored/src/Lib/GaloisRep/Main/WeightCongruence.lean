@@ -4,7 +4,7 @@ public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.GaloisRep.Pseudocharacter.Pseudorepresentations
 public import Lib.GaloisRep.Main.Defs
 public import Lib.Weil.Unramified.SplitHecke
-public import Lib.Weil.Unramified.HeckeGL
+public import Lib.LocalGL.HeckeGL
 
 /-!
 # ℓ-adic models of algebraic forms and congruences that change the weight

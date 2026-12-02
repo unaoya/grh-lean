@@ -1,12 +1,12 @@
 module
 
 public import New.ThetaFunction.Galois.ConjugateTranslates
-public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.DualPair.GaloisLaw
-public import New.Setting.AdmissibleData
+public import New.Setting.Data
 public import New.ThetaFunction.SpaceTheta.VacuumData
-public import New.NumberTheory.Fields.CyclotomicFrames
+public import New.NumberTheory.Field.CyclotomicFrames
 
 /-!
 # Galois conjugation of jets as a semilinear map

@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.Fields.WeilData
+public import New.NumberTheory.Field.WeilData
 
 /-! # The principal scalar of the Weil vacuum -/
 

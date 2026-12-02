@@ -55,7 +55,7 @@ of the two points differ by the frequency `-ξ p_i`. Write the correlation for
 `frameCorrelation W (weylRatio (i + 1) p q)`. For `n` in this group let `Φ n` vanish unless
 `w_p n g` is near at `i + 1`, and be at most `C` times the squared correlation from floor `i + 1` on
 at `(n g, n y)`. Then the integral of `Φ` is at most `C` times
-`(P.kernelBound / P.modulus ξ) ^ card F.FreeIndex`, `F.floorModulus i (p i)⁻¹`, `Γ.floorsConst` and
+`(P.kernelBound / P.modulus ξ) ^ card F.FreeIndex`, `F.floorModulus i (p i)⁻¹`, `Γ.allFloorsLossBound` and
 the squared L² norm of the correlation on the next floor. -/
 lemma Gauge.lintegral_heisenbergMeasure_le_of_heads (hk : F.IsCut W) {i : ℕ} (hi : i + 1 ≤ 𝔰.ϱ)
     (hp : Γ.IsHead (i + 1) p) (hξ : ξ.val = F.levelUnit⁻¹.val * ((p i)⁻¹.val - (q i)⁻¹.val))
@@ -65,7 +65,7 @@ lemma Gauge.lintegral_heisenbergMeasure_le_of_heads (hk : F.IsCut W) {i : ℕ} (
         (n * g) (n * y)‖ₑ ^ 2) :
     ∫⁻ n : T.G, Φ n ∂heisenbergMeasure i ≤
       C * ((P.kernelBound / P.modulus ξ) ^ card F.FreeIndex * F.floorModulus i (p i)⁻¹ *
-        Γ.floorsConst *
+        Γ.allFloorsLossBound *
         ∫⁻ σ : T.G, ‖F.partialCorrelation (i + 1 + 1) (frameCorrelation W (weylRatio (i + 1) p q))
           (σ * g) (σ * y)‖ₑ ^ 2 ∂F.floorMeasure (i + 1)) := by
   -- Apply Parseval's inequality `Gauge.parseval_heisenbergMeasure_le`, with frequency `-ξ p_i`
@@ -127,6 +127,7 @@ lemma Gauge.lintegral_heisenbergMeasure_le_of_heads (hk : F.IsCut W) {i : ℕ} (
   have h_exp : 100 * 𝔰.n * (99 * 𝔰.n ^ 2 + 999 * 𝔰.n ^ 2 + 31) ≤ 10 ^ 6 * 𝔰.n ^ 3 := by
     have h_cube : 𝔰.n ≤ 𝔰.n ^ 3 := Nat.le_self_pow three_ne_zero _
     linarith
+  rw [allFloorsLossBound]
   grw [Γ.parseval_heisenbergMeasure_le i (-ξ * p i) (p i)⁻¹ 1 C ker₂ g y h_twist h_supp
     h_centre, h_modulus, pow_le_pow_right₀ Γ.one_le_loss h_exp]
 
@@ -151,7 +152,7 @@ integral of `φ (n g)²` over the `n` in the Heisenberg group of floor `i` with 
 `i + 1` is at most `C · B(g) / wgt_(i+1)(g)`. Let `u(g)` be `wgt_(i+1)(g) φ(g)²` times the inverse
 depth weight of length `i` at `weylElem i p * g`, cut to the `g` with `w_p g` near. Then the
 integral of `u(w_p⁻¹ g)` against `F.partialGroupMeasure 0 (i + 1)` is at most `C · ∫ B` times
-`Γ.floorsConst` and the product of the `F.floorModulus a (p a)⁻¹` over a < i, with `B` integrated
+`Γ.allFloorsLossBound` and the product of the `F.floorModulus a (p a)⁻¹` over a < i, with `B` integrated
 against the convolution of the measures of the floors up to `i`. -/
 lemma Gauge.lintegral_indicator_le_of_section (hx : x ∈ F.positions)
     [F.groupMeasure.IsHaarMeasure] {i : ℕ} (hi : i + 1 ≤ 𝔰.ϱ) (hp : Γ.IsHead (i + 1) p)
@@ -166,7 +167,7 @@ lemma Gauge.lintegral_indicator_le_of_section (hx : x ∈ F.positions)
     (hu : u = {g : T.G | F.IsNear (i + 1) (weylElem (i + 1) p * g)}.indicator fun g : T.G ↦
       F.depthWeight (i + 1) g x * F.invDepthWeight i x (weylElem i p * g) * φ g ^ 2) :
     ∫⁻ g : T.G, u ((weylElem (i + 1) p)⁻¹ * g) ∂F.partialGroupMeasure 0 (i + 1) ≤
-      C * ((∏ a ∈ range i, F.floorModulus a (p a)⁻¹) * Γ.floorsConst *
+      C * ((∏ a ∈ range i, F.floorModulus a (p a)⁻¹) * Γ.allFloorsLossBound *
         ∫⁻ g : T.G, B g ∂descConv F.floorMeasure 0 (i + 1)) := by
   let w : T.G := weylElem (i + 1) p
   let r (g : T.G) : ℝ≥0∞ := F.depthWeight (i + 1) g x * F.invDepthWeight i x (weylElem i p * g)
@@ -222,9 +223,9 @@ a Haar measure. Let `wgt_i φ₁²` and `B` be left invariant under `partialUnit
 and `φ₂` under `floorGroup (i + 1)`, and let all three vanish off the points near at `i + 1`; here
 `wgt_l = F.depthWeight l · x`. Suppose that the integral of `φ₂ (n g)²` over the `n` in the
 Heisenberg group of floor `i` with `w_p n g` near at `i + 1` is at most `K` times
-`F.floorModulus i (p i)⁻¹ * Γ.floorsConst` times `B(g) / wgt_(i+1)(g)`. Then the square of the
+`F.floorModulus i (p i)⁻¹ * Γ.allFloorsLossBound` times `B(g) / wgt_(i+1)(g)`. Then the square of the
 integral of `φ₁(g) φ₂(w_p⁻¹ g)` against `F.partialGroupMeasure 0 (i + 1)` is at most
-`K · ∫ wgt_i φ₁² · ∫ B` times `Γ.floorsConst ^ 3` and the square of the product of the
+`K · ∫ wgt_i φ₁² · ∫ B` times `Γ.allFloorsLossBound ^ 3` and the square of the product of the
 `F.floorModulus a (p a)⁻¹` over a ≤ i. The last two integrals are against the convolution of the
 measures of the floors up to `i`. -/
 theorem Gauge.sq_lintegral_mul_comp_weylElem_inv_le_of_section (hx : x ∈ F.positions)
@@ -240,9 +241,9 @@ theorem Gauge.sq_lintegral_mul_comp_weylElem_inv_le_of_section (hx : x ∈ F.pos
     (h_section : ∀ g : T.G,
       ∫⁻ n in {n : T.G | F.IsNear (i + 1) (weylElem (i + 1) p * (n * g))}, φ₂ (n * g) ^ 2
           ∂heisenbergMeasure i ≤
-        K * F.floorModulus i (p i)⁻¹ * Γ.floorsConst * (B g / F.depthWeight (i + 1) g x)) :
+        K * F.floorModulus i (p i)⁻¹ * Γ.allFloorsLossBound * (B g / F.depthWeight (i + 1) g x)) :
     (∫⁻ g : T.G, φ₁ g * φ₂ ((weylElem (i + 1) p)⁻¹ * g) ∂F.partialGroupMeasure 0 (i + 1)) ^ 2 ≤
-      K * (∏ a ∈ range (i + 1), F.floorModulus a (p a)⁻¹) ^ 2 * Γ.floorsConst ^ 3 *
+      K * (∏ a ∈ range (i + 1), F.floorModulus a (p a)⁻¹) ^ 2 * Γ.allFloorsLossBound ^ 3 *
         (∫⁻ g : T.G, F.depthWeight i g x * φ₁ g ^ 2 ∂descConv F.floorMeasure 0 (i + 1)) *
         ∫⁻ g : T.G, B g ∂descConv F.floorMeasure 0 (i + 1) := by
   -- Cauchy–Schwarz with the weights crossed: `wgt_i φ₁²` at `g` is paired with the inverse weight
@@ -277,14 +278,14 @@ theorem Gauge.sq_lintegral_mul_comp_weylElem_inv_le_of_section (hx : x ∈ F.pos
   -- In the first integral, `w⁻¹` is the Weyl element of the head `star p`.
   have h_first : ∫⁻ g, F.depthWeight i g x * φ₁ g ^ 2 * F.invDepthWeight (i + 1) x (w⁻¹ * g)
         ∂F.partialGroupMeasure 0 (i + 1) ≤
-      (∏ a ∈ range (i + 1), F.floorModulus a (p a)⁻¹) * Γ.floorsConst *
+      (∏ a ∈ range (i + 1), F.floorModulus a (p a)⁻¹) * Γ.allFloorsLossBound *
         ∫⁻ g, F.depthWeight i g x * φ₁ g ^ 2 ∂descConv F.floorMeasure 0 (i + 1) := by
     grw [← weylElem_star, partialGroupMeasure_zero_eq,
       Γ.lintegral_mul_invDepthWeight_le hi hp.star_head hx .refl hφ₁ (by fun_prop)]
     simp [floorModulus]
   have h_second : ∫⁻ g, u (w⁻¹ * g) ∂F.partialGroupMeasure 0 (i + 1) ≤
-      K * F.floorModulus i (p i)⁻¹ * Γ.floorsConst *
-        ((∏ a ∈ range i, F.floorModulus a (p a)⁻¹) * Γ.floorsConst *
+      K * F.floorModulus i (p i)⁻¹ * Γ.allFloorsLossBound *
+        ((∏ a ∈ range i, F.floorModulus a (p a)⁻¹) * Γ.allFloorsLossBound *
           ∫⁻ g, B g ∂descConv F.floorMeasure 0 (i + 1)) :=
     Γ.lintegral_indicator_le_of_section hx hi hp hφ₂_meas hB_meas hφ₂_inv hB h_section rfl
   calc (∫⁻ g, φ₁ g * φ₂ (w⁻¹ * g) ∂F.partialGroupMeasure 0 (i + 1)) ^ 2
@@ -363,7 +364,7 @@ length `i + 1` and `ξ = (1 / p_i - 1 / q_i) / F.levelUnit`. Let `φ(σ)` be the
 `i + 2` on at `(σ g, σ g')`, let `y = orbitPoint i.succ σ`, and let `y'` be the point over `n` of
 the section `⟨e_i, y'⟩ = star p_i`. Over the `n` with `w_p n g` near at `i + 1`, the squared L² norm
 of `n ↦ ∫ ψ(-ξ ⟨y', y⟩) φ(σ) dθ_(i+1)(σ)` is at most
-`(P.kernelBound / P.modulus ξ) ^ card F.FreeIndex` times `F.floorModulus i (p i)⁻¹ * Γ.floorsConst`
+`(P.kernelBound / P.modulus ξ) ^ card F.FreeIndex` times `F.floorModulus i (p i)⁻¹ * Γ.allFloorsLossBound`
 times that of `φ`. -/
 lemma Gauge.lintegral_section_le (hk : F.IsCut W) {i : Fin 𝔰.ϱ} (hp : Γ.IsHead (i + 1) p)
     (hξ : ξ.val = F.levelUnit⁻¹.val * ((p i)⁻¹.val - (q i)⁻¹.val)) (g g' : T.G) :
@@ -373,7 +374,7 @@ lemma Gauge.lintegral_section_le (hk : F.IsCut W) {i : Fin 𝔰.ϱ} (hp : Γ.IsH
           F.partialCorrelation (i + 1 + 1) (frameCorrelation W (weylRatio (i + 1) p q)) (σ * g)
             (σ * g')
             ∂F.floorMeasure (i + 1)‖ₑ ^ 2 ∂heisenbergMeasure i ≤
-      (P.kernelBound / P.modulus ξ) ^ card F.FreeIndex * F.floorModulus i (p i)⁻¹ * Γ.floorsConst *
+      (P.kernelBound / P.modulus ξ) ^ card F.FreeIndex * F.floorModulus i (p i)⁻¹ * Γ.allFloorsLossBound *
         ∫⁻ σ : T.G, ‖F.partialCorrelation (i + 1 + 1) (frameCorrelation W (weylRatio (i + 1) p q))
           (σ * g) (σ * g')‖ₑ ^ 2 ∂F.floorMeasure (i + 1) := by
   have h_meas : MeasurableSet {n : T.G | F.IsNear (i + 1) (weylElem (i + 1) p * (n * g))} :=
@@ -392,7 +393,7 @@ units, `x` a position and `F.groupMeasure` a Haar measure, and let
 `ξ = (1 / p_i - 1 / q_i) / F.levelUnit` be a unit. Then the square of the L¹ norm
 `F.formIntegrandL1Norm j p q W x 1` of the form integrand with weight `1` at `x` is at most
 `(P.kernelBound / P.modulus ξ) ^ card F.FreeIndex` times `Γ.weightedSquareProduct j p q W x`, the
-product of the second moments of the two correlations with `Γ.floorsConst ^ 3` and the squares of
+product of the second moments of the two correlations with `Γ.allFloorsLossBound ^ 3` and the squares of
 the `F.floorModulus a (p a)⁻¹` over a < j. -/
 theorem Gauge.formIntegrandL1Norm_sq_le_of_heads (hk : F.IsCut W) (hj : j ≤ 𝔰.ϱ) (hp : Γ.IsHead j p)
     (hx : x ∈ F.positions) [F.groupMeasure.IsHaarMeasure] {i : ℕ} (hi : j = i + 1)
@@ -420,7 +421,7 @@ theorem Gauge.formIntegrandL1Norm_sq_le_of_heads (hk : F.IsCut W) (hj : j ≤ �
       ∫⁻ n in {n | F.IsNear (i + 1) (weylElem (i + 1) p * (n * g))}, φ₂ (n * g) ^ 2
           ∂heisenbergMeasure i ≤
         (P.kernelBound / P.modulus ξ) ^ card F.FreeIndex * F.floorModulus i (p i)⁻¹ *
-          Γ.floorsConst *
+          Γ.allFloorsLossBound *
           (F.weightedSquareSum k₂ x (i + 1) g / F.depthWeight (i + 1) g x) := by
     grw [← lintegral_partialCorrelation_sq_le hj, ← Γ.lintegral_section_le hk (i := ⟨i, hj⟩) hp hξ]
     refine le_of_eq (lintegral_congr_ae (ae_restrict_of_ae (ae_mem_floorUnipotent.mono ?_)))
@@ -434,7 +435,7 @@ theorem Gauge.formIntegrandL1Norm_sq_le_of_heads (hk : F.IsCut W) (hj : j ≤ �
       ← le_self_add]
   calc F.formIntegrandL1Norm (i + 1) p q W x 1 ^ 2
       ≤ (P.kernelBound / P.modulus ξ) ^ card F.FreeIndex *
-          (∏ a ∈ range (i + 1), F.floorModulus a (p a)⁻¹) ^ 2 * Γ.floorsConst ^ 3 *
+          (∏ a ∈ range (i + 1), F.floorModulus a (p a)⁻¹) ^ 2 * Γ.allFloorsLossBound ^ 3 *
           (∫⁻ g, F.weightedSquare i k₁ x g ∂descConv F.floorMeasure 0 (i + 1)) *
           ∫⁻ g, F.weightedSquareSum k₂ x (i + 1) g ∂descConv F.floorMeasure 0 (i + 1) := by
         rw [h_form]

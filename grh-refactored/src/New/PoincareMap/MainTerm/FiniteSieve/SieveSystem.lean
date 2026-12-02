@@ -15,7 +15,7 @@ public import Lib.Adelic.Adeles.AdelicPairSplit
 public import New.PoincareMap.LocalDensities.FinitePlaces.StandardLevel.FramesStandardLevel
 public import New.PoincareMap.MainTerm.FillingLevel.FillingLocalCharacter
 public import New.PoincareMap.MainTerm.GlobalSieve
-public import New.NumberTheory.Fields.FrequencySums
+public import New.NumberTheory.General.FrequencySums
 public import New.PoincareMap.Data.Box.BoxMeasurability
 public import New.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.BesselFiniteDepth
 public import New.PoincareMap.RealPlace.Basic.FrameLattice
@@ -23,7 +23,7 @@ public import New.PoincareMap.Data.BesselLevelStructure
 public import Lib.Adelic.SemilocalAnalysis.LocalFactors
 public import Lib.Shimura.HeckeTower.HeckeData
 public import New.PoincareMap.Data.FillingDataAndTerms
-public import New.NumberTheory.Fields.AdelicRepresentatives
+public import New.NumberTheory.General.AdelicRepresentatives
 public import New.PoincareMap.Terms.Contributing.BesselCharacterAgreement
 
 /-!
@@ -237,7 +237,7 @@ level primes of `S`), and let `S.ideleM⁻¹` be integral off `T`. Let `Sg` be a
 above the first level prime, and for each such place `w` let `d w` be a nonzero vector of the span
 of the frame modulo `w` or its conjugate. There is a subgroup `Z` between the congruence subgroup
 `K(g)` and the integral points such that (a) `Z` contains the component at `T` of each integral
-adelic element whose reduction lies in `S.fixer Sg d`, that is, fixes `d w` for all `w ∈ Sg`; (b)
+adelic element whose reduction lies in `S.frameVectorStabilizerAtPlaces Sg d`, that is, fixes `d w` for all `w ∈ Sg`; (b)
 the orbital integral `F.floorForm 0` of `Z.besselVector` (the translates of the generic character by
 the cosets of `K(g)` in `Z`), divided by `Z.massRatio = vol(Z) vol(K(g)) / F.unipotentMass ^ 2`, is
 a real number between `0` and `(1 + b⁻¹ ^ 6) / (b ^ (6 k)) ^ #Sg`, where `b = S.b` is the size
@@ -249,7 +249,7 @@ theorem IsFillingData.norm_floorForm_div_le_vectorFixerOnPlaces {E : Type} {𝔰
     {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
       (finitePlaceHyperbolicPairs 𝔰)}
     (hF : S.IsFillingData T F) (Sg : Finset (S.chosenPlaces 0))
-    (d : ∀ w : S.chosenPlaces 0, S.FrameVector w) [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] :
+    (d : ∀ w : S.chosenPlaces 0, S.ResidueFrameVectorAtEitherPlace w) [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] :
     let Z : F.IntermediateGroup := ⟨vectorFixerOnPlaces T Sg d,
       (hF.vectorFixerOnPlaces_spec Sg d Fact.out).1⟩
     ∀ p q : ℕ → (LocProd T)ˣ,
@@ -299,7 +299,7 @@ at `T` of `S.ideleM`, the product `M = S.M` of the two level primes as a finite 
 `S.ideleM⁻¹` be integral off `T`. Let `Sg` be a set of chosen places above the first level prime and
 `d w` a nonzero vector of the span of the frame modulo `w` or its conjugate. There is a subgroup `Z`
 between the congruence subgroup `K(g)` and the integral points such that (a) `Z` contains the
-component at `T` of each integral adelic element whose reduction lies in `S.fixer Sg d`, that is,
+component at `T` of each integral adelic element whose reduction lies in `S.frameVectorStabilizerAtPlaces Sg d`, that is,
 fixes `d w` for all `w ∈ Sg`; (b) the forms `J j p q` in two sequences of units, given by the
 orbital integral `F.floorForm j` for `j ≤ ϱ` (the number of hyperbolic planes) and by the density
 `F.lastEntryDensity` at the prime `S.piNAt T` above `S.N` for `j > ϱ`, divided by the ratio of
@@ -317,7 +317,7 @@ lemma IsFillingData.sieveSystem_vectorFixerOnPlaces {E : Type} {𝔰 : Shape} [F
     {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
       (finitePlaceHyperbolicPairs 𝔰)}
     (hF : S.IsFillingData T F) (Sg : Finset (S.chosenPlaces 0))
-    (d : ∀ w : S.chosenPlaces 0, S.FrameVector w) [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] :
+    (d : ∀ w : S.chosenPlaces 0, S.ResidueFrameVectorAtEitherPlace w) [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] :
     let Z : F.IntermediateGroup := ⟨vectorFixerOnPlaces T Sg d,
       (hF.vectorFixerOnPlaces_spec Sg d Fact.out).1⟩
     SieveSystem unitOrOne (fun u : (LocProd T)ˣ ↦ ratToPlaces T S.M⁻¹ * ↑u⁻¹) 𝔰.ϱ

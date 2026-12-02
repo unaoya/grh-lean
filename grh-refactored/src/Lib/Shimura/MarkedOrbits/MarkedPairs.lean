@@ -1,6 +1,7 @@
 module
 
 public import Lib.Adelic.TraceFormula.ChangingSigns
+public import Lib.Shimura.HeckeTower.HeckeData
 
 /-!
 # Eigenline reflections of a separable matrix, and the term of the count at a marked triple

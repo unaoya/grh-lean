@@ -23,11 +23,11 @@ Let `γ` be an element of the unitary group, with the link isometry `Υ_γ` of t
 Notions from other files:
 * `S.G E`: the unitary group of the form `S.ratGram` on the space with the basis `e₁, …, e_ϱ`, a
   basis of `X₀`, `z`, `e*₁, …, e*_ϱ`; the frame is `(e₁, …, e_ϱ, z)`.
-* `S.positiveGram`: the Gram matrix of `X₀ ⊥ E z⁺`, where `z⁺` has the norm `N = S.N`.
+* `S.positiveMiddleGram`: the Gram matrix of `X₀ ⊥ E z⁺`, where `z⁺` has the norm `N = S.N`.
 * `linkIsometry γ`: the isometry `Υ_γ` of `X₀ ⊥ E z⁺`.
 * `S.HasCellRank j γ`: the term `γ` has the cell rank `j`, the order of a distinguished leading
   minor of the products of the frame with its image under `γ`.
-* `perpToPositive γ`: the map from `isotropicPerp γ = (A + γ A)^⊥` to `X₀ ⊥ E z⁺`.
+* `linkSourceOnCommonPerp γ`: the map from `isotropicPerp γ = (A + γ A)^⊥` to `X₀ ⊥ E z⁺`.
 -/
 
 @[expose] public section
@@ -51,34 +51,35 @@ def linkVectors (γ : S.G E) : Matrix 𝔰.MiddleIndex (Fin 2) E :=
 /-- The products of a vector `a` of `X₀ ⊥ E z⁺` with `z⁺` and `Υ_γ⁻¹ z⁺` are `N` times the
 `z⁺`-coordinates of `a` and of `Υ_γ a`, where `Υ_γ` is the link isometry of `γ`. -/
 lemma linkVectors_mulVec (γ : S.G E) (a : 𝔰.MiddleIndex → E) :
-    ((linkVectors γ)ᴴ * S.positiveGram) *ᵥ a =
+    ((linkVectors γ)ᴴ * S.positiveMiddleGram) *ᵥ a =
       ![S.N * a (inr ()), S.N * linkIsometry γ a (inr ())] := by
   have h_single (b : 𝔰.MiddleIndex → E) :
-      star (Pi.single (inr ()) 1 : 𝔰.MiddleIndex → E) ⬝ᵥ S.positiveGram *ᵥ b =
+      star (Pi.single (inr ()) 1 : 𝔰.MiddleIndex → E) ⬝ᵥ S.positiveMiddleGram *ᵥ b =
         S.N * b (inr ()) := by
-    rw [dotProduct_positiveGram_mulVec_eq_sum_add]
+    rw [dotProduct_positiveMiddleGram_mulVec_eq_sum_add]
     simp
   rw [← mulVec_mulVec]
   funext i
   fin_cases i
   · exact h_single a
-  · change star ((linkIsometry γ).symm (Pi.single (inr ()) 1)) ⬝ᵥ S.positiveGram *ᵥ a =
+  · change star ((linkIsometry γ).symm (Pi.single (inr ()) 1)) ⬝ᵥ S.positiveMiddleGram *ᵥ a =
       S.N * linkIsometry γ a (inr ())
-    rw [← dotProduct_positiveGram_mulVec_linkIsometry γ, LinearEquiv.apply_symm_apply, h_single]
+    rw [← dotProduct_positiveMiddleGram_mulVec_linkIsometry γ, LinearEquiv.apply_symm_apply, h_single]
 
-/-- The vectors `a` orthogonal, for `S.positiveGram`, to `z⁺` and `Υ_γ⁻¹ z⁺` in `X₀ ⊥ E z⁺` are
-exactly the image under `inclPositive E 𝔰` of `X₀^γ = X₀ ∩ Υ_γ⁻¹ X₀` (`linkedX₀ γ`). -/
+/-- The vectors `a` orthogonal, for `S.positiveMiddleGram`, to `z⁺` and `Υ_γ⁻¹ z⁺` in `X₀ ⊥ E z⁺` are
+exactly the image under `inclX₀InPositiveMiddle E 𝔰` of `X₀^γ = X₀ ∩ Υ_γ⁻¹ X₀` (`preimageX₀UnderLinkIsometry γ`). -/
 theorem linkVectors_mulVec_eq_zero_iff (γ : S.G E) (a : 𝔰.MiddleIndex → E) :
-    ((linkVectors γ)ᴴ * S.positiveGram) *ᵥ a = 0 ↔ a ∈ (linkedX₀ γ).map (inclPositive E 𝔰) := by
-  have h_coords : ((linkVectors γ)ᴴ * S.positiveGram) *ᵥ a = 0 ↔
+    ((linkVectors γ)ᴴ * S.positiveMiddleGram) *ᵥ a = 0 ↔
+      a ∈ (preimageX₀UnderLinkIsometry γ).map (inclX₀InPositiveMiddle E 𝔰) := by
+  have h_coords : ((linkVectors γ)ᴴ * S.positiveMiddleGram) *ᵥ a = 0 ↔
       a (inr ()) = 0 ∧ linkIsometry γ a (inr ()) = 0 := by
     simp [linkVectors_mulVec, S.N_prime.ne_zero]
-  rw [h_coords, ← mem_range_inclPositive]
+  rw [h_coords, ← mem_range_inclX₀InPositiveMiddle]
   constructor
   · rintro ⟨⟨v, rfl⟩, h_link⟩
-    exact ⟨v, mem_linkedX₀.2 h_link, rfl⟩
+    exact ⟨v, mem_preimageX₀UnderLinkIsometry.2 h_link, rfl⟩
   · rintro ⟨v, hv, rfl⟩
-    exact ⟨⟨v, rfl⟩, mem_linkedX₀.1 hv⟩
+    exact ⟨⟨v, rfl⟩, mem_preimageX₀UnderLinkIsometry.1 hv⟩
 
 /-- A vector `y` is orthogonal to the frame `(γ e₁, …, γ e_ϱ, γ z)` if and only if the coordinates
 of `γ⁻¹ y` at the dual basis vectors `e*_a` and at `z` vanish. -/
@@ -103,7 +104,7 @@ lemma frameImage_conjTranspose_mulVec_eq_zero_iff (γ : S.G E) (y : 𝔰.BesselI
   simp [S.N_prime.ne_zero]
 
 /-- Let `γ` have a cell rank `j` (`HasCellRank`): it is in the normal form
-`NormOnePairOccursFrom j γ`, the leading minor of order `j` of the products of the frame with its
+`HasNormOneCommonFrameTail j γ`, the leading minor of order `j` of the products of the frame with its
 image under `γ` is not zero, and `j` is the top index `ϱ + 1` exactly if the discriminant
 `𝗀 = S.termDisc γ` of these two frames is not zero. If `𝗀 = 0`, then `Υ_γ⁻¹ z⁺` is a multiple of
 `z⁺`. -/
@@ -116,21 +117,21 @@ theorem HasCellRank.linkLastCoordinate_spec (hγ : S.HasCellRank j γ)
     (linkIsometry γ).symm (Pi.single (inr ()) 1) = linkLastCoordinate γ • Pi.single (inr ()) 1 := by
   -- Here `X₀^γ = X₀`, so the vector is orthogonal to `X₀`.
   set w : 𝔰.MiddleIndex → E := (linkIsometry γ).symm (Pi.single (inr ()) 1)
-  have h_orth (v : 𝔰.κ → E) : star w ⬝ᵥ S.positiveGram *ᵥ (v ⊕ᵥ 0) = 0 := by
-    have h_products : ((linkVectors γ)ᴴ * S.positiveGram) *ᵥ (v ⊕ᵥ 0) = 0 :=
-      (linkVectors_mulVec_eq_zero_iff γ _).2 ⟨v, by simp [hγ.linkedX₀_eq_top h_disc], rfl⟩
+  have h_orth (v : 𝔰.κ → E) : star w ⬝ᵥ S.positiveMiddleGram *ᵥ (v ⊕ᵥ 0) = 0 := by
+    have h_products : ((linkVectors γ)ᴴ * S.positiveMiddleGram) *ᵥ (v ⊕ᵥ 0) = 0 :=
+      (linkVectors_mulVec_eq_zero_iff γ _).2 ⟨v, by simp [hγ.preimageX₀UnderLinkIsometry_eq_top h_disc], rfl⟩
     rw [← mulVec_mulVec] at h_products
     exact congrFun h_products 1
   change w = w (inr ()) • Pi.single (inr ()) 1
   ext (i | i)
-  · have h_coord : star w ⬝ᵥ S.positiveGram *ᵥ (Pi.single i 1 ⊕ᵥ 0) = star (w (inl i)) := by
-      rw [dotProduct_positiveGram_mulVec_eq_sum_add]
+  · have h_coord : star w ⬝ᵥ S.positiveMiddleGram *ᵥ (Pi.single i 1 ⊕ᵥ 0) = star (w (inl i)) := by
+      rw [dotProduct_positiveMiddleGram_mulVec_eq_sum_add]
       simp [Pi.single_apply]
     rw [h_orth, eq_comm, star_eq_zero] at h_coord
     simp [h_coord]
   · simp
 
-/-- Let `γ` have the cell rank `j`: it is in the normal form `NormOnePairOccursFrom j γ`, the
+/-- Let `γ` have the cell rank `j`: it is in the normal form `HasNormOneCommonFrameTail j γ`, the
 leading minor `δ_j` of order `j` of the products of the frame with its image under `γ` is not zero,
 and `j` is the top index exactly if the discriminant `𝗀` of these two frames is not zero. Then
 `𝗀 = |δ_j|² (1 - |u|²)`, where `u` is the `z⁺`-coordinate of `Υ_γ⁻¹ z⁺`, `Υ_γ` is the link
@@ -146,11 +147,11 @@ lemma HasCellRank.termDisc_eq_mul_linkIsometry_symm (hγ : S.HasCellRank j γ) :
   · -- The vector `w` is `μ z⁺` and has the norm of `z⁺`, so `|μ| = 1`.
     let μ := linkLastCoordinate γ
     have hμ : w = μ • Pi.single (inr ()) 1 := hγ.linkLastCoordinate_spec h_disc
-    have h_norm : star w ⬝ᵥ S.positiveGram *ᵥ w = S.N := by
-      rw [← dotProduct_positiveGram_mulVec_linkIsometry γ, hw, LinearEquiv.apply_symm_apply,
-        dotProduct_positiveGram_mulVec_eq_sum_add]
+    have h_norm : star w ⬝ᵥ S.positiveMiddleGram *ᵥ w = S.N := by
+      rw [← dotProduct_positiveMiddleGram_mulVec_linkIsometry γ, hw, LinearEquiv.apply_symm_apply,
+        dotProduct_positiveMiddleGram_mulVec_eq_sum_add]
       simp
-    rw [hμ, dotProduct_positiveGram_mulVec_eq_sum_add] at h_norm
+    rw [hμ, dotProduct_positiveMiddleGram_mulVec_eq_sum_add] at h_norm
     simp [h_disc, hμ, show star μ * μ = 1 by simpa [hN] using h_norm]
   · -- Let `δ` be the determinant of the products and `δ'` the minor before it. The link sends
     -- `y₀ + δ' z⁺` to `-(δ / N) z⁺` for some `y₀` in `X₀`, so `w = -(N / δ) (y₀ + δ' z⁺)`.
@@ -173,20 +174,20 @@ lemma HasCellRank.termDisc_eq_mul_linkIsometry_symm (hγ : S.HasCellRank j γ) :
     rw [h_coord, h_minor, termDisc, frameDisc, star_mul', star_neg, star_div₀, star_natCast]
     field_simp [star_ne_zero.2 hδ]
 
-/-- The Gram matrix of `z⁺` and `Υ_γ⁻¹ z⁺` for the form `S.positiveGram` of the positive space
+/-- The Gram matrix of `z⁺` and `Υ_γ⁻¹ z⁺` for the form `S.positiveMiddleGram` of the positive space
 `X₀ ⊥ E z⁺`. Both diagonal entries are `N = S.N`, the norm of `z⁺`. The entries off the diagonal are
 `N u` (row 1, column 2) and `N ū` (row 2, column 1), where `u` is the `z⁺`-coordinate of
 `Υ_γ⁻¹ z⁺`. -/
 lemma gram_linkVectors (γ : S.G E) :
-    (linkVectors γ)ᴴ * S.positiveGram * linkVectors γ =
+    (linkVectors γ)ᴴ * S.positiveMiddleGram * linkVectors γ =
       !![(S.N : E), S.N * (linkIsometry γ).symm (Pi.single (inr ()) 1) (inr ());
         S.N * star ((linkIsometry γ).symm (Pi.single (inr ()) 1) (inr ())), S.N] := by
   set w : 𝔰.MiddleIndex → E := (linkIsometry γ).symm (Pi.single (inr ()) 1) with hw
-  have h_first : ((linkVectors γ)ᴴ * S.positiveGram) *ᵥ Pi.single (inr ()) 1 =
+  have h_first : ((linkVectors γ)ᴴ * S.positiveMiddleGram) *ᵥ Pi.single (inr ()) 1 =
       ![(S.N : E), S.N * star (w (inr ()))] := by
     ext i
-    fin_cases i <;> simp [linkVectors, positiveGram, Matrix.mul_apply, diagonal, hw, mul_comm]
-  have h_second : ((linkVectors γ)ᴴ * S.positiveGram) *ᵥ w = ![S.N * w (inr ()), S.N] := by
+    fin_cases i <;> simp [linkVectors, positiveMiddleGram, Matrix.mul_apply, diagonal, hw, mul_comm]
+  have h_second : ((linkVectors γ)ᴴ * S.positiveMiddleGram) *ᵥ w = ![S.N * w (inr ()), S.N] := by
     simp [linkVectors_mulVec, hw]
   ext i k
   fin_cases i <;> fin_cases k
@@ -196,7 +197,7 @@ lemma gram_linkVectors (γ : S.G E) :
 times `|δ_j|²`, is `N² 𝗀`. Here `𝗀` is the discriminant of the frame and its image under `γ`, and
 `δ_j` is the leading minor of order `j` of their products, which is not zero. -/
 lemma HasCellRank.det_gram_linkVectors_mul (hγ : S.HasCellRank j γ) :
-    ((linkVectors γ)ᴴ * S.positiveGram * linkVectors γ).det *
+    ((linkVectors γ)ᴴ * S.positiveMiddleGram * linkVectors γ).det *
         (leadingMinor (S.frameProducts γ) j * star (leadingMinor (S.frameProducts γ) j)) =
       S.N ^ 2 * S.termDisc γ := by
   rw [gram_linkVectors, det_fin_two_of, hγ.termDisc_eq_mul_linkIsometry_symm]
@@ -208,9 +209,9 @@ these two frames. At each infinite place `v` the Gram determinant of `z⁺` and 
 modulus `N² |𝗀|_v / |δ_j|_v²`. Here `|x|_v` is the modulus `‖Φ v x‖` under the complex embedding
 chosen at `v`. -/
 lemma HasCellRank.norm_det_gram_linkVectors (hγ : S.HasCellRank j γ) (v : InfinitePlace E) :
-    ‖Φ v ((linkVectors γ)ᴴ * S.positiveGram * linkVectors γ).det‖ =
+    ‖Φ v ((linkVectors γ)ᴴ * S.positiveMiddleGram * linkVectors γ).det‖ =
       S.N ^ 2 * ‖Φ v (S.termDisc γ)‖ / ‖Φ v (leadingMinor (S.frameProducts γ) j)‖ ^ 2 := by
-  have h_det : ‖Φ v (((linkVectors γ)ᴴ * S.positiveGram * linkVectors γ).det *
+  have h_det : ‖Φ v (((linkVectors γ)ᴴ * S.positiveMiddleGram * linkVectors γ).det *
       (leadingMinor (S.frameProducts γ) j * star (leadingMinor (S.frameProducts γ) j)))‖ =
       ‖Φ v (S.N ^ 2 * S.termDisc γ)‖ := by
     rw [hγ.det_gram_linkVectors_mul]
@@ -246,14 +247,14 @@ is the `z`-coordinate of the first class and `λ` that of the second; its source
 is `y₀ + λ z⁺`. The two columns of `linkVectorPairs γ` are the pairs with the sources `-Υ_γ⁻¹ z⁺`
 (column `inl ()`) and `-z⁺` (column `inr ()`). The product of column `a` with `p`, for the form
 `S.positivePairGram` on pairs, is minus the product of column `zFormIndex a` of `linkVectors γ` with
-`y₀ + λ z⁺`, for the form `S.positiveGram` of `X₀ ⊥ E z⁺`. -/
+`y₀ + λ z⁺`, for the form `S.positiveMiddleGram` of `X₀ ⊥ E z⁺`. -/
 lemma conjTranspose_linkVectorPairs_mul_mulVec_apply {p : 𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → E}
     (hp : p ∈ link γ) (a : Unit ⊕ Unit) :
     (((linkVectorPairs γ)ᴴ * S.positivePairGram) *ᵥ p) a =
-      -(((linkVectors γ)ᴴ * S.positiveGram) *ᵥ linkSource E 𝔰 p) (zFormIndex a) := by
+      -(((linkVectors γ)ᴴ * S.positiveMiddleGram) *ᵥ linkSource E 𝔰 p) (zFormIndex a) := by
   rw [← mulVec_mulVec, ← mulVec_mulVec]
   change star ((linkVectorPairs γ).col a) ⬝ᵥ S.positivePairGram *ᵥ p =
-    -(star ((linkVectors γ).col (zFormIndex a)) ⬝ᵥ S.positiveGram *ᵥ linkSource E 𝔰 p)
+    -(star ((linkVectors γ).col (zFormIndex a)) ⬝ᵥ S.positiveMiddleGram *ᵥ linkSource E 𝔰 p)
   rw [positivePairGram_form_of_mem_link (col_linkVectorPairs_mem γ a) hp, linkSource_col_linkVectorPairs,
     star_neg, neg_dotProduct]
 
@@ -277,14 +278,14 @@ lemma linkVectorPairs_mul_positivePairGram_mul {σ : Type} [Fintype σ]
   cases a <;> simp [zFormIndex, linkSource, linkTarget, Shape.middleGram, mulVec, dotProduct]
 
 /-- The Gram matrix of the two columns of `linkVectorPairs γ` for `S.positivePairGram` equals the Gram
-matrix of `Υ_γ⁻¹ z⁺` and `z⁺` for `S.positiveGram`: that is, the Gram matrix of the columns of
+matrix of `Υ_γ⁻¹ z⁺` and `z⁺` for `S.positiveMiddleGram`: that is, the Gram matrix of the columns of
 `linkVectors γ`, reindexed by `zFormIndex`. -/
 lemma gram_linkVectorPairs (γ : S.G E) :
     (linkVectorPairs γ)ᴴ * S.positivePairGram * linkVectorPairs γ =
-      ((linkVectors γ)ᴴ * S.positiveGram * linkVectors γ).submatrix zFormIndex zFormIndex := by
+      ((linkVectors γ)ᴴ * S.positiveMiddleGram * linkVectors γ).submatrix zFormIndex zFormIndex := by
   ext a b
   change (((linkVectorPairs γ)ᴴ * S.positivePairGram) *ᵥ (linkVectorPairs γ).col b) a =
-    (((linkVectors γ)ᴴ * S.positiveGram) *ᵥ (linkVectors γ).col (zFormIndex b)) (zFormIndex a)
+    (((linkVectors γ)ᴴ * S.positiveMiddleGram) *ᵥ (linkVectors γ).col (zFormIndex b)) (zFormIndex a)
   rw [conjTranspose_linkVectorPairs_mul_mulVec_apply (col_linkVectorPairs_mem γ b),
     linkSource_col_linkVectorPairs,
     mulVec_neg, Pi.neg_apply, neg_neg]

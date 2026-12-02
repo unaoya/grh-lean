@@ -179,12 +179,6 @@ lemma CutSizes.sum_cost_windowSteps_le {σ : k.Letter → ℤˣ} {s β : k.Lette
     simpa [Letter.windowSteps, sum_sigma] using sum_le_card_nsmul _ _ _ h_level
   linarith [h_sizes.cost_lt]
 
-/-- A set that lies in the union of the low window `[-η, η]` and a far window `± [b, b + V]` is
-bounded above by `b + W` if `V + η ≤ W`. -/
-lemma _root_.New.Lift.FitsWindows.le_add {η b V W : ℕ} {ρ : ℤˣ} {U : Finset ℤ}
-    (hU : FitsWindows η ρ b V U) (hW : V + η ≤ W) {u : ℤ} (hu : u ∈ U) : u ≤ b + W := by
-  obtain h_low | h_pos | h_neg := hU u hu <;> omega
-
 namespace PairingSide
 
 variable {O : k.Coeffs} {S S' : PairingSide O}
@@ -341,9 +335,8 @@ lemma pointsOver_longGapDepth_nonempty {ε : k.Letter → ℤˣ} {s β : k.Lette
   obtain ⟨he_one, h_free⟩ := hk.right
   have h_jump (j : k.Letter) (u : ℤ) (hu : u ∈ S.jumpSet j) : u ≤ β j + W :=
     (hU j).le_add (by omega) hu
-  have h_back (a : ℕ) : (i.stepBack t).stepBack a = i.stepBack (t + a) := by simp [pow_add]
   have h_kill_cut : S.KillsCokernel ((i.stepBack t).stepBack (J + 1)) κ 0 := by
-    simpa only [h_back, hs_cut] using killsCokernel_of_isKillingCut h_sizes h_jump h_cut
+    simpa only [Letter.stepBack_add, hs_cut] using killsCokernel_of_isKillingCut h_sizes h_jump h_cut
   have h_kill_pivot : S.KillsCokernel (i.stepBack t) 0 s₀ :=
     killsCokernel_of_isUnramified 0 s₀ (fun j u hu ↦ (h_jump j u hu).trans
       (by simpa using mod_cast h_sizes.far_le_of_five_le hp j)) hk hp
@@ -351,18 +344,18 @@ lemma pointsOver_longGapDepth_nonempty {ε : k.Letter → ℤˣ} {s β : k.Lette
     intro u hu
     obtain rfl | ha_pos := a.eq_zero_or_pos
     · exact (jump_le_of_fitsWindows (hU _) (.inl h_pivot) u hu).trans (mod_cast h_low)
-    · rw [h_back] at hu
+    · rw [Letter.stepBack_add] at hu
       have h_far_le : β (i.stepBack (t + a)) + V ≤ ω := h_thin (t + a) (by omega) (by omega)
       obtain h_low_jump | h_pos | h_neg := low_or_far_of_fitsWindows (hU _) hu <;> omega
   have h_far_pivot : β (i.stepBack t) + s (i.stepBack t) + W ≤ 2 * b := h_sizes.far_le _
   have h_three : 3 ≤ p ^ (J + 1) := (by omega : 3 ≤ p).trans (Nat.le_self_pow J.succ_ne_zero p)
   have h_depth : 2 * b ≤ p ^ (J + 1) * δ := by simpa [he_one] using h_sizes.ramification_mul_le
-  obtain ⟨N, hN⟩ : ∃ N : ℕ, s₀ + ω * ∑ a ∈ range (J + 1), p ^ a = N := ⟨_, rfl⟩
-  rw [hN] at h_long
+  let N := s₀ + ω * ∑ a ∈ range (J + 1), p ^ a
+  change N < β (i.stepBack t) at h_long
   obtain ⟨x, hx⟩ : Set.Nonempty (S.pointsOver c (i.stepBack t) (κ + 4 * δ)
       (JumpLattice.shiftedStdOrders (J + 1) fun u ↦ if u < -N then (2 * b : ℕ) else 0)
       (JumpLattice.shiftedStdOrders (J + 1) fun _ ↦ (2 * b : ℕ))) :=
-    pointsOver_nonempty_of_long_gap hk h_three h_depth h_kill_cut h_kill_pivot h_small hN
+    pointsOver_nonempty_of_long_gap hk h_three h_depth h_kill_cut h_kill_pivot h_small rfl
       (by omega) c
   have h_cost : κ + 4 * δ + ∑ q ∈ i.windowSteps σ s β W J, cost q.1 q.2 ≤ 25 * κ :=
     h_sizes.sum_cost_windowSteps_le (by omega) h_shift (.inr h_free)
@@ -528,15 +521,12 @@ lemma SidePairing.jumps_le_of_fitsWindows {ε : k.Letter → ℤˣ} {β : k.Lett
       (∀ u ∈ S.jumpSet i, u ≤ β i + W) ∧ ∀ u' ∈ S'.jumpSet i, u' ≤ β i + W := by
   refine ⟨fun w hw ↦ ?_, fun u ↦ h_left.le_add (by omega), fun u' ↦ h_right.le_add (by omega)⟩
   -- The jumps of the Tate dual side are `0` and the `-(u + u') - 1`.
-  obtain rfl | ⟨u, hu, u', hu', rfl⟩ :
-      w = 0 ∨ ∃ u ∈ S.jumpSet i, ∃ u' ∈ S'.jumpSet i, -(u + u') - 1 = w := by
-    simpa only [mem_insert, mem_image, mem_image₂, exists_exists_and_exists_and_eq_and] using hw
+  obtain rfl | ⟨u, hu, u', hu', rfl⟩ := h.mem_tateDualSide_jumpSet_iff.1 hw
   · positivity
-  -- As the far windows have opposite signs, `u` and `u'` are not both below `-η`, and neither is
-  -- below `-(β i + V + η)`.
-  have h_sign : ((-ε i : ℤˣ) : ℤ) = -(ε i : ℤ) := Units.val_neg (ε i)
-  rcases h_left u hu, h_right u' hu' with ⟨h_low | h_pos | h_neg, h_low' | h_pos' | h_neg'⟩
-  all_goals omega
+  have h_sum := h_left.neg_add_le_max_of_opposite h_right hu hu'
+  have h_max : max (2 * (η : ℤ)) ((β i : ℤ) + V + η) ≤ β i + W :=
+    max_le (by omega) (by omega)
+  omega
 
 /-- The scheme of cuts, a chosen set of letters. Let paired sides have their jumps in the low window
 `[-η, η]` and in opposite far windows `∓ε i • [β i, β i + V]`. Suppose that `η ≥ 1`, `V + 4 η ≤ W`,
@@ -548,7 +538,8 @@ the next `J` letters, or the chart is unramified, `p ≥ 5` and `s₀ - κ ≤ s
 have a cut at most `2 J + 1` steps back. Suppose also that the letters after the nearest cut share
 the sign of some `i.stepBack t`, up to small far windows, or have a long gap with pivot
 `i.stepBack t`. Then, for every `e ≥ 51 κ` and `c`, `c'` in the lattices `paramLattice` of the
-sides, the cup product of the cocycles of `c` and `p ^ e c'` is a coboundary. -/
+sides, the cup product of the cocycles of `c` and `p ^ e c'` is a coboundary. The two standard
+points each use exponent `25 * κ`. Adding the exponent `κ` for the safe moves gives `51 * κ`. -/
 lemma SidePairing.isScaledCupCoboundary_of_cut_windows {cut : k.Letter → Prop} {ε : k.Letter → ℤˣ}
     {s β : k.Letter → ℕ} {η V W X δ κ b n J s₀ G ω e : ℕ} (h : S.SidePairing S') (hη : 1 ≤ η)
     (hW : V + 4 * η ≤ W) (hU : ∀ i : k.Letter, FitsWindows η (-ε i) (β i) V (S.jumpSet i))

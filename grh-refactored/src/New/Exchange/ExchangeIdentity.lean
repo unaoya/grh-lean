@@ -2,7 +2,7 @@ module
 
 public import New.Exchange.EqualRankPeriod.NormalizedPeriod
 public import New.Exchange.MatchedFunctions.IntegralReduction
-public import New.NumberTheory.Twist.SpaceCharacters
+public import New.NumberTheory.Twists.SpaceCharacters
 
 /-!
 # Exchange of theta integrals for matched functions and for data modulo an ideal
@@ -87,7 +87,7 @@ lemma matchedLocalReduction_spec (σ : b ⊕ a ≃ n) {μ : NumberField.Infinite
     (h_ramified : (𝔠.ramifiedPlaces : Set (FinPlace E)) = 𝔪.places)
     {Φ : Matrix a n 𝔪.ResidueRing → ℂ} {Ψ : Matrix n b 𝔪.ResidueRing → ℂ}
     (h_matched : AreMatched ⊤ σ (𝔪.charOfTamePart 𝔠.tamePart) Φ Ψ) :
-    let π := matchedLocalReduction 𝔪 𝔠 h_ramified
+    let π := localIntegersModulusReduction 𝔪 𝔠 h_ramified
     let Φ' := liftIntegralFn π Φ
     let Ψ' := liftIntegralFn π Ψ
     IsLocallyConstant Ψ' ∧
@@ -99,7 +99,7 @@ lemma matchedLocalReduction_spec (σ : b ⊕ a ≃ n) {μ : NumberField.Infinite
     simpa only [h_ramified] using 𝔠.readsAt
   let ρ := adeleOfLocal 𝔠.ramifiedPlaces
   have hρ_cont := continuous_adeleOfLocal 𝔠.ramifiedPlaces
-  let π := matchedLocalReduction 𝔪 𝔠 h_ramified
+  let π := localIntegersModulusReduction 𝔪 𝔠 h_ramified
   have h_lift {n n' : Type} [Fintype n] [Fintype n'] (Φ : Matrix n' n 𝔪.ResidueRing → ℂ) :
       𝔪.liftFn (Φ ∘ vecToMatrix) = fun y ↦
         liftIntegralFn π Φ (vecToMatrix (evalPlaces 𝔠.ramifiedPlaces ∘ y)) := by
@@ -112,7 +112,7 @@ lemma matchedLocalReduction_spec (σ : b ⊕ a ≃ n) {μ : NumberField.Infinite
     by_cases h : ∀ i : n' × n, idem 𝔪.places * y i ∈ Ô E
     · rw [dite_eq_left h, dite_eq_left (h_int.1 h)]
       exact congrArg Φ (Matrix.ext fun i j ↦
-        (matchedLocalReduction_evalPlaces 𝔪 𝔠 h_ramified (y (i, j)) (h_int.1 h i j) (h (i, j))).symm)
+        (localIntegersModulusReduction_evalPlaces 𝔪 𝔠 h_ramified (y (i, j)) (h_int.1 h i j) (h (i, j))).symm)
     · rw [dite_eq_right h, dite_eq_right (mt h_int.2 h)]
   have h_locally_const : IsLocallyConstant (liftIntegralFn π Ψ) := by
     have h_schwartz : IsSchwartzBruhat 𝔪.places (𝔪.liftFn (Ψ ∘ vecToMatrix)) :=
@@ -122,9 +122,9 @@ lemma matchedLocalReduction_spec (σ : b ⊕ a ≃ n) {μ : NumberField.Infinite
       h_schwartz.locally_constant.comp_continuous (f := fun y ↦ ρ ∘ matrixToVec y)
         (by fun_prop [matrixToVec])
   refine ⟨h_locally_const,
-    h_matched.lift_of_reduction π (matchedLocalReduction_isLocalHom 𝔪 𝔠 h_ramified)
-      (matchedLocalReduction_surjective 𝔪 𝔠 h_ramified)
-      (matchedLocalReduction_character 𝔪 𝔠 h_ramified), fun x ↦ ?_, fun v ↦ ?_⟩
+    h_matched.lift_of_reduction π (localIntegersModulusReduction_isLocalHom 𝔪 𝔠 h_ramified)
+      (localIntegersModulusReduction_surjective 𝔪 𝔠 h_ramified)
+      (localIntegersModulusReduction_character 𝔪 𝔠 h_ramified), fun x ↦ ?_, fun v ↦ ?_⟩
   all_goals
     rw [modDatum, h_lift, ← h_ramified, localDatum]
     rfl
@@ -204,7 +204,7 @@ theorem exchange_identity (σ : b ⊕ a ≃ n) (h_signs : negCount s = negCount 
         ζ * ∫ h : G E t', pairTheta V' W rankCharacter rankCharacter
           (modDatum V' W 𝔪 Ψ v) (h, g) ∂V'.quotMeasure := by
     -- matched functions modulo `𝔪` give the same data as matched functions on the completions
-    let π := matchedLocalReduction 𝔪 𝔠 h_places
+    let π := localIntegersModulusReduction 𝔪 𝔠 h_places
     let Φ' := liftIntegralFn π Φ
     let Ψ' := liftIntegralFn π Ψ
     have h_matched_mod : AreMatched ⊤ σ (𝔪.charOfTamePart 𝔠.tamePart) Φ Ψ := by

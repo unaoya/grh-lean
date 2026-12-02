@@ -23,7 +23,7 @@ Notions from other files:
 * `S.translateByClassReps c c' γ`: the adelic element `h_c⁻¹ γ h_c'`, where `h_c` represents `c`.
 * `S.HasCellRank j γ`: `γ` lies in the cell `j ≤ ϱ + 1`; there is at most one such `j`.
 * `New.link γ`: the pairs of middle coordinates (in `X₀ ⊕ E z`) of `t` and `γ⁻¹ t`, for `t`
-  orthogonal to `A` and `γ A`. `New.commonLink γ γ'`: the vectors `x` of `X₀` such that some pair
+  orthogonal to `A` and `γ A`. `New.commonLinkX₀Projection γ γ'`: the vectors `x` of `X₀` such that some pair
   `(x, y)` lies in both links, with `x` and `y` orthogonal to `z`.
 * `S.maxMinorGaugeAndDiscNorm j c c' γ`: the larger of the gauge `𝗀♯` and `Nm 𝗀`, for a term in the cell `j`.
 -/
@@ -53,23 +53,23 @@ def termLattice : Submodule (Ô E) (𝔰.κ → 𝔸f E) :=
   S.classLatticeX₀ c ⊓
     (S.ideleM • colLattice (Ô E)
         (isotropicRows ((S.latticeMiddle (𝔸f E)).frameGram (S.translateByClassReps c c' γ)))ᴴ).comap
-      (((frameMiddle (S.translateByClassReps c c' γ).1.1)ᴴ * S.latticeMiddle (𝔸f E) *
+      (((movedFrameMiddleCoords (S.translateByClassReps c c' γ).1.1)ᴴ * S.latticeMiddle (𝔸f E) *
         S.classCoordX₀ c).mulVecLin.restrictScalars (Ô E))
 
-/-- The part of the lattice `L_γ` of the term `γ` in `commonLink γ γ'`, the vectors of `X₀` that
+/-- The part of the lattice `L_γ` of the term `γ` in `commonLinkX₀Projection γ γ'`, the vectors of `X₀` that
 are the first entry of a pair, orthogonal to `z`, lying in both links.
 The name `commonPart` referred to the part of the left term lattice in the common link. -/
 def leftTermLatticeInCommonLink : Submodule (Ô E) (𝔰.κ → 𝔸f E) :=
-  saturatedLattice (S.gram_classCoordX₀ c) (commonLink γ γ') ⊓ S.termLattice c c' γ
+  saturatedLattice (S.gram_classCoordX₀ c) (commonLinkX₀Projection γ γ') ⊓ S.termLattice c c' γ
 
-/-- The common lattice `L₁₂` of two terms: the part of `L_γ ∩ L_γ'` in `commonLink γ γ'`, the
+/-- The common lattice `L₁₂` of two terms: the part of `L_γ ∩ L_γ'` in `commonLinkX₀Projection γ γ'`, the
 vectors of `X₀` that are the first entry of a pair, orthogonal to `z`, lying in both links. -/
 def pairLattice : Submodule (Ô E) (𝔰.κ → 𝔸f E) :=
-  saturatedLattice (S.gram_classCoordX₀ c) (commonLink γ γ') ⊓
+  saturatedLattice (S.gram_classCoordX₀ c) (commonLinkX₀Projection γ γ') ⊓
     (S.termLattice c c' γ ⊓ S.termLattice c c' γ')
 
-/-- The discriminant of the common lattice `L₁₂` of two terms, a lattice in `commonLink γ γ'`. -/
-def pairDiscriminant : ℝ := discriminant (finrank E (commonLink γ γ')) (S.pairLattice c c' γ γ')
+/-- The discriminant of the common lattice `L₁₂` of two terms, a lattice in `commonLinkX₀Projection γ γ'`. -/
+def pairDiscriminant : ℝ := discriminant (finrank E (commonLinkX₀Projection γ γ')) (S.pairLattice c c' γ γ')
 
 /-- The corank `c⁺` of two links: the codimension of their intersection in each of them, a link
 having the dimension `k + 1`. -/
@@ -123,7 +123,7 @@ variable {S c}
 
 omit [HasPrimitiveRoot5040 E] in
 /-- If the rational element `γ` lies in some cell `j` (`S.HasCellRank j γ`:
-`New.NormOnePairOccursFrom` `j` holds, the leading minor `D_j` of `S.frameProducts γ` is nonzero,
+`New.HasNormOneCommonFrameTail` `j` holds, the leading minor `D_j` of `S.frameProducts γ` is nonzero,
 and `S.termDisc γ ≠ 0` exactly for `j = ϱ + 1`), then it lies in the cell of the index
 `S.cellRank γ`. -/
 lemma HasCellRank.hasCellRank_cellRank {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}

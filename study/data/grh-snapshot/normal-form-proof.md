@@ -1,6 +1,6 @@
 ## grh-snapshot：一変数の正規形（命題 6）
 
-根 `New.CMLattice.exponentAtRoot_spec`（New.ThetaFunction.CurveTheta.Exponent:784）。閉包：New の宣言 83（定理 61、行数の合計 1058）、Lib の宣言 756、New のモジュール：`NumberTheory.Fields.QuadraticPrimeValuations`、`ThetaFunction.CurveTheta.Exponent`、`ThetaFunction.CurveTheta.FrobeniusCongruence`。
+根 `New.CMLattice.exponentAtRoot_spec`（New.ThetaFunction.CurveTheta.Exponent:795）。閉包：New の宣言 85（定理 63、行数の合計 1065）、Lib の宣言 756、New のモジュール：`NumberTheory.Field.QuadraticPrimeValuations`、`ThetaFunction.CurveTheta.Exponent`、`ThetaFunction.CurveTheta.FrobeniusCongruence`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -139,45 +139,45 @@ flowchart TD
   d44 --> d42
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。15 行未満の定理（合わせて 36 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。15 行未満の定理（合わせて 38 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
-| `norm_piPrime_le_norm_natCast` | NumberTheory.Fields.QuadraticPrimeValuations:76 | thm | 20 | Let `d ≡ 7` modulo `8` and `p` be primes. |
-| `norm_piPrime_pow_div_le` | NumberTheory.Fields.QuadraticPrimeValuations:137 | thm | 17 | Let `d ≡ 7` mod `8` be a prime and `p` a prime that is non-split in `ℚ(√-d)`. |
-| `reducePiPrime` | NumberTheory.Fields.QuadraticPrimeValuations:161 | def | 4 | The reduction map `𝒪 → 𝒪 / π_p`, where `𝒪 = valRingCp p` and `π_p = piPrimeInt d`. |
+| `norm_piPrime_le_norm_natCast` | NumberTheory.Field.QuadraticPrimeValuations:76 | thm | 20 | Let `d ≡ 7` modulo `8` and `p` be primes. |
+| `norm_piPrime_pow_div_le` | NumberTheory.Field.QuadraticPrimeValuations:137 | thm | 17 | Let `d ≡ 7` mod `8` be a prime and `p` a prime that is non-split in `ℚ(√-d)`. |
+| `reducePiPrime` | NumberTheory.Field.QuadraticPrimeValuations:161 | def | 4 | The reduction map `𝒪 → 𝒪 / π_p`, where `𝒪 = valRingCp p` and `π_p = piPrimeInt d`. |
 | `leastFlatDegree` | ThetaFunction.CurveTheta.Exponent:55 | def | 3 | The least positive degree `i₀ ≡ p + 1` mod `q_p - 1` at a non-split prime: `2` if `p = d`, and `p + 1` if `p` is inert. |
-| `congruenceTail` | ThetaFunction.CurveTheta.Exponent:62 | def | 4 | The tail of the residue-class part of a power series after removing its term at degree `i` and shifting down by `i + m`. |
-| `congruencePart_eq_smul_X_pow_add` | ThetaFunction.CurveTheta.Exponent:67 | thm | 22 | Let `G` be a series over the ring of integers `𝒪 = valRingCp p` of `ℂ_p`, read over `ℂ_p` by `seriesToCp`, and let `i < m`. |
-| `integralCoeffSeries` | ThetaFunction.CurveTheta.Exponent:96 | def | 5 | The coefficientwise integral series in `exists_seriesToCp_eq_and_C_dvd_sub`. |
-| `norm_piPrime_mul_pow_leastFlatDegree_div` | ThetaFunction.CurveTheta.Exponent:147 | thm | 20 | Let `d ≡ 7` mod `8` be a prime and `p` a prime with Legendre symbol `chiK d p = (p / d) ≠ 1`. |
-| `negLogThetaPart` | ThetaFunction.CurveTheta.Exponent:175 | def | 5 | The series `g^♭`: the part of `g = -log θ` (`C.negLogTheta`) in the degrees `≡ p + 1` mod `q_p - 1`, where `q_p = primeNorm d p` and `θ` is the theta function of `C`, a lattice with complex multiplication by the ring of integers of `ℚ(√-d)` |
-| `exponentSeries` | ThetaFunction.CurveTheta.Exponent:181 | def | 4 | The exponent `Ξ₁ = -g^♭(ϖ z) / c_ϖ`, where `g^♭ = C.negLogThetaPart` and `c_ϖ = ϖ ^ (p + 1) / p`. |
-| `expSubst_negLogThetaPart_sub_mem` | ThetaFunction.CurveTheta.Exponent:190 | thm | 26 | Let `g = -log θ` and let `g^♭` be its part in the degrees `≡ p + 1` mod `q_p - 1`. |
-| `integralThetaFactor` | ThetaFunction.CurveTheta.Exponent:223 | def | 4 | Integral factor in the rescaled theta series. |
-| `integralThetaFactor_spec` | ThetaFunction.CurveTheta.Exponent:228 | thm | 16 | Let `θ` be the Taylor series of `C.θ`, the twisted translate of the sigma function of `C` by the point `C.t` of order two, normalised to `θ(0) = 1` and read in `ℂ_p` by the embedding `ιₚ`. |
-| `inParameter` | ThetaFunction.CurveTheta.Exponent:247 | def | 3 | The coefficients in the formal parameter, before splitting by congruence class. |
-| `classLeadingCoeff` | ThetaFunction.CurveTheta.Exponent:251 | def | 3 | Leading coefficient in the congruence class of `i`. |
-| `classRemainder` | ThetaFunction.CurveTheta.Exponent:255 | def | 3 | The rest of the congruence class after removing the leading power of the parameter. |
-| `classRemainder_spec` | ThetaFunction.CurveTheta.Exponent:259 | thm | 22 | Let `T = C.formalParam` be the formal parameter, the part in the degrees `≡ 1` mod `q_p - 1` of the Taylor series of `C.translatedY`, so that `C.integralSeriesRing = 𝒪[[T]]`. |
-| `exponentLeadingCoeff` | ThetaFunction.CurveTheta.Exponent:282 | def | 3 | The leading coefficient of the congruence-class component of the Frobenius quotient. |
-| `exponentFrobeniusTail` | ThetaFunction.CurveTheta.Exponent:286 | def | 3 | The tail of the same component, expressed in the formal parameter. |
-| `exponentFrobeniusTail_spec` | ThetaFunction.CurveTheta.Exponent:290 | thm | 38 | The Frobenius congruence for `g^♭ = C.negLogThetaPart`, the part of `g = -log θ` in the degrees `≡ p + 1` mod `q_p - 1`. |
-| `scaledExponentFrobeniusTail` | ThetaFunction.CurveTheta.Exponent:329 | def | 6 | Rescale the Frobenius tail and read its coefficients in the valuation ring. |
-| `scaledExponentFrobeniusTail_spec` | ThetaFunction.CurveTheta.Exponent:336 | thm | 39 | The Frobenius congruence for `f(z) = g^♭(ϖ z)`. |
-| `exponentCongruenceCoeff` | ThetaFunction.CurveTheta.Exponent:376 | def | 9 | The integral leading coefficient after normalization in the exponent's functional equation. |
-| `exponentCongruenceCoeff_spec` | ThetaFunction.CurveTheta.Exponent:386 | thm | 45 | The functional equation, modulo `π_p`, for the exponent `Ξ₁`. |
-| `norm_coeff_exponentSeries_sub_le_of_inert` | ThetaFunction.CurveTheta.Exponent:461 | thm | 18 | Let `p` be inert in `ℚ(√-d)`, that is, `chiK d p = (p / d) = -1`, so that `π_p = piPrimeInt d` is `p`, `q_p = primeNorm d p` is `p²` and `ρ_p = varpiValuation d p` is `1 / (p² - 1)`. |
-| `integralExponentOfInert` | ThetaFunction.CurveTheta.Exponent:480 | def | 6 | The exponent series read over the valuation ring at an inert prime. |
-| `norm_coeff_exponentSeries_sub_le_of_ramified` | ThetaFunction.CurveTheta.Exponent:497 | thm | 45 | Let `p = d`, so that `π_p = piPrimeInt d` is `√-d`, `q_p = primeNorm d p` is `p` and `ρ_p = varpiValuation d p` is `1 / (2 p - 2)`. |
-| `integralExponentOfRamified` | ThetaFunction.CurveTheta.Exponent:543 | def | 8 | The exponent series read over the valuation ring at the ramified prime. |
-| `norm_coeff_exponentSeries_eq_one` | ThetaFunction.CurveTheta.Exponent:617 | thm | 26 | Let `d ≡ 7` mod `8` be a prime, `C` a lattice stable under the ring of integers of `ℚ(√-d)`, and `p` a prime that is inert there. |
-| `inertExponentTsum_spec` | ThetaFunction.CurveTheta.Exponent:665 | thm | 37 | The exponent modulo `π_p` at an inert prime. |
-| `ramifiedExponentTsum_spec` | ThetaFunction.CurveTheta.Exponent:724 | thm | 25 | The exponent modulo `π_p` at the ramified prime. |
-| `integralHalfOfOddPrime` | ThetaFunction.CurveTheta.Exponent:750 | def | 6 | The inverse of two in the valuation ring at an odd prime. |
-| `integralExponentAtRoot` | ThetaFunction.CurveTheta.Exponent:764 | def | 10 | The integral exponent at a given scale root, computed in the ramified or inert case. |
-| `exponentCouplingCoefficient` | ThetaFunction.CurveTheta.Exponent:775 | def | 8 | The coefficients of the coupling terms in the reduction of the integral exponent. |
-| `exponentAtRoot_spec` | ThetaFunction.CurveTheta.Exponent:784 | thm | 45 | At the chosen scale root, theta factors into an integral series times the exponential of the integral exponent. |
+| `congruenceTail` | ThetaFunction.CurveTheta.Exponent:63 | def | 4 | The tail of the residue-class part of a power series after removing its term at degree `i` and shifting down by `i + m`. |
+| `congruencePart_eq_smul_X_pow_add` | ThetaFunction.CurveTheta.Exponent:68 | thm | 22 | Let `G` be a series over the ring of integers `𝒪 = valRingCp p` of `ℂ_p`, read over `ℂ_p` by `seriesToCp`, and let `i < m`. |
+| `integralCoeffSeries` | ThetaFunction.CurveTheta.Exponent:97 | def | 5 | The coefficientwise integral series in `exists_seriesToCp_eq_and_C_dvd_sub`. |
+| `norm_piPrime_mul_pow_leastFlatDegree_div` | ThetaFunction.CurveTheta.Exponent:148 | thm | 20 | Let `d ≡ 7` mod `8` be a prime and `p` a prime with Legendre symbol `chiK d p = (p / d) ≠ 1`. |
+| `negLogThetaPart` | ThetaFunction.CurveTheta.Exponent:176 | def | 5 | The series `g^♭`: the part of `g = -log θ` (`C.negLogTheta`) in the degrees `≡ p + 1` mod `q_p - 1`, where `q_p = primeNorm d p` and `θ` is the theta function of `C`, a lattice with complex multiplication by the ring of integers of `ℚ(√-d)` |
+| `exponentSeries` | ThetaFunction.CurveTheta.Exponent:182 | def | 4 | The exponent `Ξ₁ = -g^♭(ϖ z) / c_ϖ`, where `g^♭ = C.negLogThetaPart` and `c_ϖ = ϖ ^ (p + 1) / p`. |
+| `expSubst_negLogThetaPart_sub_mem` | ThetaFunction.CurveTheta.Exponent:192 | thm | 26 | Let `g = -log θ` and let `g^♭` be its part in the degrees `≡ p + 1` mod `q_p - 1`. |
+| `integralThetaFactor` | ThetaFunction.CurveTheta.Exponent:225 | def | 5 | The integral coefficients of `rescale ϖ (expSubst (g^♭ - g))`, with `g^♭ = C.negLogThetaPart` and `g = C.negLogTheta`. |
+| `integralThetaFactor_spec` | ThetaFunction.CurveTheta.Exponent:231 | thm | 16 | Let `θ` be the Taylor series of `C.θ`, the twisted translate of the sigma function of `C` by the point `C.t` of order two, normalised to `θ(0) = 1` and read in `ℂ_p` by the embedding `ιₚ`. |
+| `inParameter` | ThetaFunction.CurveTheta.Exponent:250 | def | 4 | The integral series obtained from `H` by substituting `C.inverseFormalParameter`. |
+| `classLeadingCoeff` | ThetaFunction.CurveTheta.Exponent:255 | def | 3 | Leading coefficient in the congruence class of `i`. |
+| `classRemainder` | ThetaFunction.CurveTheta.Exponent:259 | def | 4 | Remove the term of degree `i` in the congruence class and shift the remaining series down by `i + primeNorm d p - 1`. |
+| `classRemainder_spec` | ThetaFunction.CurveTheta.Exponent:264 | thm | 22 | Let `T = C.formalParam` be the formal parameter, the part in the degrees `≡ 1` mod `q_p - 1` of the Taylor series of `C.translatedY`, so that `C.integralSeriesRing = 𝒪[[T]]`. |
+| `exponentLeadingCoeff` | ThetaFunction.CurveTheta.Exponent:287 | def | 3 | The leading coefficient of the congruence-class component of the Frobenius quotient. |
+| `exponentFrobeniusTail` | ThetaFunction.CurveTheta.Exponent:291 | def | 3 | The tail of the same component, expressed in the formal parameter. |
+| `exponentFrobeniusTail_spec` | ThetaFunction.CurveTheta.Exponent:309 | thm | 30 | The Frobenius congruence for `g^♭ = C.negLogThetaPart`, the part of `g = -log θ` in the degrees `≡ p + 1` mod `q_p - 1`. |
+| `scaledExponentFrobeniusTail` | ThetaFunction.CurveTheta.Exponent:340 | def | 6 | Rescale the Frobenius tail and read its coefficients in the valuation ring. |
+| `scaledExponentFrobeniusTail_spec` | ThetaFunction.CurveTheta.Exponent:347 | thm | 39 | The Frobenius congruence for `f(z) = g^♭(ϖ z)`. |
+| `exponentCongruenceCoeff` | ThetaFunction.CurveTheta.Exponent:387 | def | 9 | The integral leading coefficient after normalization in the exponent's functional equation. |
+| `exponentCongruenceCoeff_spec` | ThetaFunction.CurveTheta.Exponent:397 | thm | 45 | The functional equation, modulo `π_p`, for the exponent `Ξ₁`. |
+| `norm_coeff_exponentSeries_sub_le_of_inert` | ThetaFunction.CurveTheta.Exponent:472 | thm | 18 | Let `p` be inert in `ℚ(√-d)`, that is, `chiK d p = (p / d) = -1`, so that `π_p = piPrimeInt d` is `p`, `q_p = primeNorm d p` is `p²` and `ρ_p = varpiValuation d p` is `1 / (p² - 1)`. |
+| `integralExponentOfInert` | ThetaFunction.CurveTheta.Exponent:491 | def | 6 | The exponent series read over the valuation ring at an inert prime. |
+| `norm_coeff_exponentSeries_sub_le_of_ramified` | ThetaFunction.CurveTheta.Exponent:508 | thm | 45 | Let `p = d`, so that `π_p = piPrimeInt d` is `√-d`, `q_p = primeNorm d p` is `p` and `ρ_p = varpiValuation d p` is `1 / (2 p - 2)`. |
+| `integralExponentOfRamified` | ThetaFunction.CurveTheta.Exponent:554 | def | 8 | The exponent series read over the valuation ring at the ramified prime. |
+| `norm_coeff_exponentSeries_eq_one` | ThetaFunction.CurveTheta.Exponent:628 | thm | 26 | Let `d ≡ 7` mod `8` be a prime, `C` a lattice stable under the ring of integers of `ℚ(√-d)`, and `p` a prime that is inert there. |
+| `inertExponentTsum_spec` | ThetaFunction.CurveTheta.Exponent:676 | thm | 37 | The exponent modulo `π_p` at an inert prime. |
+| `ramifiedExponentTsum_spec` | ThetaFunction.CurveTheta.Exponent:735 | thm | 25 | The exponent modulo `π_p` at the ramified prime. |
+| `integralHalfOfOddPrime` | ThetaFunction.CurveTheta.Exponent:761 | def | 6 | The inverse of two in the valuation ring at an odd prime. |
+| `integralExponentAtRoot` | ThetaFunction.CurveTheta.Exponent:775 | def | 10 | The integral exponent at a given scale root, computed in the ramified or inert case. |
+| `exponentCouplingCoefficient` | ThetaFunction.CurveTheta.Exponent:786 | def | 8 | The coefficients of the coupling terms in the reduction of the integral exponent. |
+| `exponentAtRoot_spec` | ThetaFunction.CurveTheta.Exponent:795 | thm | 45 | At the chosen scale root, theta factors into an integral series times the exponential of the integral exponent. |
 | `rescaledThetaPolynomial` | ThetaFunction.CurveTheta.FrobeniusCongruence:61 | def | 4 | The polynomial in the translated Weierstrass coordinate obtained by expanding the theta section rescaled by the prime element. |
 | `rescaledThetaPolynomial_spec` | ThetaFunction.CurveTheta.FrobeniusCongruence:66 | thm | 25 | At a non-split prime, the polynomial has degree less than half the prime norm and gives the rescaled theta series after multiplication by the original series to that power. |
 | `norm_piPrime_mul_coeff_negLogTheta_le_one` | ThetaFunction.CurveTheta.FrobeniusCongruence:92 | thm | 28 | Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. |
@@ -191,7 +191,7 @@ flowchart TD
 | `norm_coeff_pow_taylorVia_translatedX_lt_one` | ThetaFunction.CurveTheta.FrobeniusCongruence:309 | thm | 36 | Let `d ≡ 7` modulo `8` be a prime and `p = 2 m + 1` a prime that is inert in `ℚ(√-d)`. |
 | `norm_coeff_taylorVia_translatedX_eq_one` | ThetaFunction.CurveTheta.FrobeniusCongruence:346 | thm | 15 | Let `d ≡ 7` modulo `8` be a prime and `p` a prime that is inert in `ℚ(√-d)`. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 125。フォルダごと：`Lib.CM.FormalGroup`（33）、`Lib.CM.Integrality`（33）、`Lib.General.Algebra`（30）、`Lib.CM.Sigma`（17）、`Lib.General.NumberTheory`（10）、`Lib.General.Analysis`（2）
+Lib の入り口：New の宣言が直接使う Lib の宣言 127。フォルダごと：`Lib.CM.Integrality`（35）、`Lib.CM.FormalGroup`（33）、`Lib.General.Algebra`（30）、`Lib.CM.Sigma`（17）、`Lib.General.NumberTheory`（10）、`Lib.General.Analysis`（2）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
@@ -206,8 +206,8 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 125。フォルダ
 | `derivative_taylorVia_translatedX` | Lib.CM.Sigma.ThetaSections:926 | 3 |
 | `map_I_mul_sqrt_sq` | Lib.General.NumberTheory.PadicLimitsValuation:170 | 3 |
 | `chiK_cases` | Lib.General.NumberTheory.ImaginaryQuadraticField:462 | 3 |
+| `coeff_congruencePart` | Lib.CM.Integrality.IntegralParameter:363 | 3 |
 | `isSeriesGenerator_translatedY` | Lib.CM.Integrality.IntegralParameter:256 | 3 |
 | `isUnit_integer_iff_norm_eq_one` | Lib.General.Algebra.IntegralPowerSeries:98 | 2 |
 | `subst_inverseFormalParameter_mem_range` | Lib.CM.FormalGroup.FormalParameter:212 | 2 |
-| `map_primePowerSeries` | Lib.General.Algebra.SeriesCongruences:55 | 2 |
 

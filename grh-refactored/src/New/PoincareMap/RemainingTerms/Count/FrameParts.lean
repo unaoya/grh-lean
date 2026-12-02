@@ -1,7 +1,7 @@
 module
 
 public import New.PoincareMap.RemainingTerms.Data.Data
-public import New.NumberTheory.Fields.AdelicRepresentatives
+public import New.NumberTheory.General.AdelicRepresentatives
 public import New.PoincareMap.RemainingTerms.Count.FrameCount
 
 /-!
@@ -14,7 +14,7 @@ is the leading minor of that matrix whose order is the cell rank of the term.
 
 Notions from other files:
 * The frame is `e₁, …, e_ϱ, z`, `A` is the isotropic space spanned by the `e_i`, and `X₀` is the
-  space with the indices `𝔰.κ`; `frameMiddle` takes the coordinates in `X₀ ⊕ Ez` of a frame.
+  space with the indices `𝔰.κ`; `movedFrameMiddleCoords` takes the coordinates in `X₀ ⊕ Ez` of a frame.
 * `frameProducts γ` is the matrix of products of the frame with its image under `γ`.
 * `translateByClassReps c c' γ` is `h_c⁻¹ γ h_c'`, and `γ ∈ termsOver c s c'` says that it
   stabilises the standard lattice and has the reduction `s`.
@@ -254,7 +254,7 @@ end Saturated
 
 /-- The part in `X₀` of the frame of `γ`: the coordinates at the indices `𝔰.κ` of the images of the
 frame vectors. -/
-def framePartX₀ (γ : S.G E) : Matrix 𝔰.κ (Fin (𝔰.ϱ + 1)) E := (frameMiddle γ.val.val).toRows₁
+def framePartX₀ (γ : S.G E) : Matrix 𝔰.κ (Fin (𝔰.ϱ + 1)) E := (movedFrameMiddleCoords γ.val.val).toRows₁
 
 omit [HasPrimitiveRoot5040 E] in
 /-- The product of an isotropic frame vector with the image of a frame vector is the coordinate of
@@ -320,27 +320,27 @@ lemma eichlerElementOfX₀Columns_spec (c : S.Classes) {η : Matrix 𝔰.κ (Fin
   change u.val.val = _ at hu_eq
   simp only [hu_eq, classEichlerCorrection, Matrix.add_mul, Matrix.sub_mul, Matrix.smul_mul, Matrix.mul_assoc,
     Matrix.one_mul, h_products]
-  simp [x, v, framePartX₀, frameMiddle, mul_apply, sub_eq_add_neg]
+  simp [x, v, framePartX₀, movedFrameMiddleCoords, mul_apply, sub_eq_add_neg]
 
 omit [HasPrimitiveRoot5040 E] in
 /-- The middle part of the frame of the translate by class representatives `h_c⁻¹ γ h_c'`, in the
 coordinates of the lattice of the class `c`: the part in `X₀` is carried over by `S.classCoordX₀ c`,
 and the part along `z` stays. -/
-lemma frameMiddle_translateByClassReps (c c' : S.Classes) (γ : S.G E) :
-    frameMiddle (S.translateByClassReps c c' γ).val.val =
+lemma movedFrameMiddleCoords_translateByClassReps (c c' : S.Classes) (γ : S.G E) :
+    movedFrameMiddleCoords (S.translateByClassReps c c' γ).val.val =
       (S.classCoordX₀ c).fromCols (fromRows 0 (1 : Matrix Unit Unit (𝔸f E))) *
-        finAdeleMatrix (frameMiddle γ.val.val) := by
+        finAdeleMatrix (movedFrameMiddleCoords γ.val.val) := by
   refine Matrix.ext fun i b ↦ ?_
-  simp [frameMiddle, frameImage_translateByClassReps, classCoord_eq_fromBlocks, mul_apply]
+  simp [movedFrameMiddleCoords, frameImage_translateByClassReps, classCoord_eq_fromBlocks, mul_apply]
 
 omit [HasPrimitiveRoot5040 E] in
-/-- The `frameMiddle` of the translate gives the coordinates in `X₀ ⊕ Ez` of the image of the frame
+/-- The `movedFrameMiddleCoords` of the translate gives the coordinates in `X₀ ⊕ Ez` of the image of the frame
 under `γ`, in the basis of the lattice `h_c Λ₀` of `c`. Take the products of these vectors with the
 columns of `S.classCoordX₀ c`, using the Gram matrix `S.latticeMiddle (𝔸f E)` of `X₀ ⊕ Ez` in the
 lattice basis. They equal the conjugate transpose of `framePartX₀ γ`, the coordinates in `X₀` of
 that image, embedded in the finite adeles. -/
-lemma frameMiddle_translateByClassReps_mul_classCoordX₀ (c c' : S.Classes) (γ : S.G E) :
-    (frameMiddle (S.translateByClassReps c c' γ).val.val)ᴴ * S.latticeMiddle (𝔸f E) *
+lemma movedFrameMiddleCoords_translateByClassReps_mul_classCoordX₀ (c c' : S.Classes) (γ : S.G E) :
+    (movedFrameMiddleCoords (S.translateByClassReps c c' γ).val.val)ᴴ * S.latticeMiddle (𝔸f E) *
         S.classCoordX₀ c =
       (finAdeleMatrix (framePartX₀ γ))ᴴ := by
   -- The basis of `X₀` is orthonormal and orthogonal to `z`.
@@ -353,7 +353,7 @@ lemma frameMiddle_translateByClassReps_mul_classCoordX₀ (c c' : S.Classes) (γ
       congrFun₂ (classCoord_conj_splitGram c) _ _
     simpa [classCoord_eq_fromBlocks, splitGram, fromBlocks_conjTranspose, fromBlocks_multiply] using
       h_entry
-  rw [frameMiddle_translateByClassReps, conjTranspose_mul,
+  rw [movedFrameMiddleCoords_translateByClassReps, conjTranspose_mul,
     Matrix.mul_assoc _ _ (S.latticeMiddle (𝔸f E)),
     Matrix.mul_assoc, h_gram]
   refine Matrix.ext fun b k ↦ ?_
@@ -371,9 +371,9 @@ lemma col_framePartX₀_sub_mem {c c' c'' : S.Classes} {s s' : S.ResidueGL} {γ 
     simpa [frameProducts_top_apply, S.N_prime.ne_zero] using congrFun₂ hZ 𝔰.top i
   intro k
   have h_entry : (S.classCoordX₀ c *ᵥ ((↑) : E → 𝔸f E) ∘ (framePartX₀ γ' - framePartX₀ γ).col i) k =
-      frameMiddle (S.translateByClassReps c c'' γ').val.val k i -
-        frameMiddle (S.translateByClassReps c c' γ).val.val k i := by
-    rw [frameMiddle_translateByClassReps, frameMiddle_translateByClassReps]
+      movedFrameMiddleCoords (S.translateByClassReps c c'' γ').val.val k i -
+        movedFrameMiddleCoords (S.translateByClassReps c c' γ).val.val k i := by
+    rw [movedFrameMiddleCoords_translateByClassReps, movedFrameMiddleCoords_translateByClassReps]
     simp [framePartX₀, hz_eq, mul_apply, mulVec, dotProduct, mul_sub]
   change (S.classCoordX₀ c *ᵥ ((↑) : E → 𝔸f E) ∘ (framePartX₀ γ' - framePartX₀ γ).col i) k ∈ Ô E
   rw [h_entry]
@@ -414,7 +414,7 @@ lemma exists_isIntegralOrthogonalLift {c c' : S.Classes} {γ : S.G E} {r : ℕ} 
       ext b i
       simp [lift, Units.smul_def, ideleM_val]
     obtain ⟨-, h_mem⟩ := h_le (col_mem_colLattice k)
-    rwa [frameGram_translateByClassReps, frameMiddle_translateByClassReps_mul_classCoordX₀,
+    rwa [frameGram_translateByClassReps, movedFrameMiddleCoords_translateByClassReps_mul_classCoordX₀,
       ← colLattice_smul, ← h_lift] at h_mem
   -- The lifts solve a rational linear system, so there is a rational one near `-W a⁻¹`.
   obtain ⟨w, hw_int, hw⟩ : ∃ w : Matrix (Fin 𝔰.ϱ) (Fin r) E,
@@ -575,20 +575,20 @@ lemma HasCellRank.sum_norm_sq_sub_mul_inv_lt_one (hγ : S.HasCellRank j γ)
     (hγ' : S.HasCellRank j γ') (hZ : S.frameProducts γ' = S.frameProducts γ) {k : Fin (𝔰.ϱ + 1)}
     (hk : j.val ≤ k.val ∨ k = 𝔰.top) (w : InfinitePlace E) :
     ∑ i : 𝔰.κ, ‖Φ w (((framePartX₀ γ' - framePartX₀ γ) *
-      (paddedLeading j (S.frameProducts γ))⁻¹) i k)‖ ^ 2 < 1 := by
+      (paddedLeadingRows j (S.frameProducts γ))⁻¹) i k)‖ ^ 2 < 1 := by
   let y (g : S.G E) (i : 𝔰.κ) : E :=
-    (frameImage g.val.val *ᵥ (paddedLeading j (S.frameProducts γ))⁻¹.col k) (𝔰.indexX₀ i)
+    (frameImage g.val.val *ᵥ (paddedLeadingRows j (S.frameProducts γ))⁻¹.col k) (𝔰.indexX₀ i)
   have hk_top : k.val < j.val → k = 𝔰.top := fun h_lt ↦ hk.resolve_left h_lt.not_ge
   have h_short : 5 * ∑ i : 𝔰.κ, ‖Φ w (y γ i)‖ ^ 2 ≤ 1 :=
     (hγ.mulVec_eStar_eq_zero_and_sum_indexX₀_le k hk_top).right w
   have h_short' : 5 * ∑ i : 𝔰.κ, ‖Φ w (y γ' i)‖ ^ 2 ≤ 1 := by
     simpa only [y, hZ] using (hγ'.mulVec_eStar_eq_zero_and_sum_indexX₀_le k hk_top).right w
   have h_col (i : 𝔰.κ) : ((framePartX₀ γ' - framePartX₀ γ) *
-      (paddedLeading j (S.frameProducts γ))⁻¹) i k = y γ' i - y γ i := by
+      (paddedLeadingRows j (S.frameProducts γ))⁻¹) i k = y γ' i - y γ i := by
     rw [Matrix.sub_mul]
     rfl
   calc ∑ i : 𝔰.κ, ‖Φ w (((framePartX₀ γ' - framePartX₀ γ) *
-          (paddedLeading j (S.frameProducts γ))⁻¹) i k)‖ ^ 2
+          (paddedLeadingRows j (S.frameProducts γ))⁻¹) i k)‖ ^ 2
       = ∑ i : 𝔰.κ, ‖Φ w (y γ' i) - Φ w (y γ i)‖ ^ 2 := by simp only [h_col, map_sub]
     _ ≤ ∑ i : 𝔰.κ, 2 * (‖Φ w (y γ' i)‖ ^ 2 + ‖Φ w (y γ i)‖ ^ 2) := by
       grw [norm_sub_le, add_sq_le]
@@ -607,7 +607,7 @@ with `Λ` the lattice of the class `c`, then they differ by `M η Ξ₀`, where 
 rational vectors of `Λ ∩ X₀` and `Ξ₀` consists of the first `ϱ` rows of `Z`. -/
 noncomputable def frameDifferenceQuotient (S : BesselSeriesData E 𝔰) (j : Fin (𝔰.ϱ + 2)) (γ γ' : S.G E) :
     Matrix 𝔰.κ (Fin (𝔰.ϱ + 1)) E :=
-  let Y := paddedLeading j (S.frameProducts γ)
+  let Y := paddedLeadingRows j (S.frameProducts γ)
   (S.M * Y.det)⁻¹ • (framePartX₀ γ' - framePartX₀ γ) * Y.adjugate
 
 /-- The first columns of the quotient in `HasCellRank.exists_framePartX₀_sub_eq`. -/
@@ -628,17 +628,17 @@ lemma HasCellRank.frameDifferenceColumns_spec {d : (𝔸f E)ˣ} (hγ : S.HasCell
   -- Let `v` be the difference and `Y` the first `j` rows of `Z` completed by rows of `1`. Then
   -- `v Y⁻¹ = M η'` with the columns of `η'` in `Λ ∩ X₀`. The last column and the columns `k ≥ j` of
   -- `M η'` are so short that they vanish.
-  set Y : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E := paddedLeading j (S.frameProducts γ)
+  set Y : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E := paddedLeadingRows j (S.frameProducts γ)
   set v : Matrix 𝔰.κ (Fin (𝔰.ϱ + 1)) E := framePartX₀ γ' - framePartX₀ γ
   have hM_ne : (S.M : E) ≠ 0 := Nat.cast_ne_zero.2 (zero_lt_two.trans_le two_le_M).ne'
-  have hδ : Y.det = leadingMinor (S.frameProducts γ) j := det_paddedLeading
+  have hδ : Y.det = leadingMinor (S.frameProducts γ) j := det_paddedLeadingRows
   have h_det : Y.det ≠ 0 := hδ.trans_ne hγ.leadingMinor_ne_zero
   rw [← hδ] at hd
   let η' : Matrix 𝔰.κ (Fin (𝔰.ϱ + 1)) E := (S.M * Y.det)⁻¹ • v * Y.adjugate
   have hη' : IsIntMatrix (Ô E) (S.classCoordX₀ c * finAdeleMatrix η') := by
     rw [finAdeleMatrix_mul, ← Matrix.mul_assoc]
     exact (isIntMatrix_mul_finAdeleMatrix_inv_smul (mul_ne_zero hM_ne h_det) hd h_congr).mul
-      (isIntMatrix_paddedLeading hZ_int).adjugate
+      (isIntMatrix_paddedLeadingRows hZ_int).adjugate
   have h_inv : v * Y⁻¹ = (S.M : E) • η' := by
     simp only [η', Matrix.inv_def, Ring.inverse_eq_inv', Matrix.mul_smul, Matrix.smul_mul,
       smul_smul, mul_inv, mul_inv_cancel_left₀ hM_ne]
@@ -652,7 +652,7 @@ lemma HasCellRank.frameDifferenceColumns_spec {d : (𝔸f E)ˣ} (hγ : S.HasCell
   refine ⟨fun r i ↦ hη' r i.castSucc, ?_⟩
   calc v = v * Y⁻¹ * Y := (Y.nonsing_inv_mul_cancel_right v h_det.isUnit).symm
     _ = (S.M : E) • (η'.submatrix id Fin.castSucc * isotropicRows (S.frameProducts γ)) := by
-      rw [h_inv, Matrix.smul_mul, mul_paddedLeading_eq_submatrix_mul_isotropicRows h_zero]
+      rw [h_inv, Matrix.smul_mul, mul_paddedLeadingRows_eq_submatrix_mul_isotropicRows h_zero]
 
 /-- Let `γ` and `γ'` have the same matrix `Z = S.frameProducts γ`, with integral entries, of
 hermitian products of the standard frame `(e₁, …, e_ϱ, z)` with its image under `γ`, and let `δ` be
@@ -725,7 +725,7 @@ lemma frameModulus_mem_integralAdeles_of_isIntegral {j : Fin (𝔰.ϱ + 2)}
     (S.frameModulus j Z : 𝔸f E) ∈ Ô E := by
   let O : Subring E := (Ô E).comap (algebraMap E (𝔸f E))
   have : IsStarStable O := isStarStable_comap_Ô
-  have hY : IsIntMatrix O (paddedLeading j Z) := isIntMatrix_paddedLeading hZ
+  have hY : IsIntMatrix O (paddedLeadingRows j Z) := isIntMatrix_paddedLeadingRows hZ
   exact nsmul_mem (hY.mul hY.conjTranspose).det_mem S.M
 
 omit [HasPrimitiveRoot5040 E] in

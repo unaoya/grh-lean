@@ -10,7 +10,7 @@ New.Data.chiZero
 New.Data.conjCongruenceExponent
 New.Data.spaceY
 New.Exchange.ReadsAt.lift
-New.Exchange.commonCosetRep
+New.Exchange.cosetRepsForPrimitiveProducts
 New.Floors.Place.normFiberMeasure
 New.IsPlaceOver.tameGenerator
 New.Lift.Chart.adicBasis

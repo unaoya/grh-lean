@@ -14,14 +14,16 @@ open Matrix Complex ContDiff Filter Norms.Elementwise
 
 variable {b : Type} [Fintype b] [DecidableEq b]
 
-/-- The cutoff starts below one third of the base determinant's squared norm and is one
-above two thirds of that squared norm. -/
-noncomputable def matrixInverseCutoffArg (A₀ A : Matrix b b ℂ) : ℝ :=
+/-- For an invertible base matrix, the cutoff argument is three times the ratio of the
+squared determinant norms minus one. The transition runs from one third to two thirds
+of the base squared norm. The former name `matrixInverseCutoffArg` referred to its use
+in a smooth cutoff for the inverse. -/
+noncomputable def detNormSqRatioCutoffArg (A₀ A : Matrix b b ℂ) : ℝ :=
   3 * Complex.normSq A.det / Complex.normSq A₀.det - 1
 
 /-- The inverse multiplied by a smooth cutoff that vanishes around singular matrices. -/
 noncomputable def smoothMatrixInverse (A₀ A : Matrix b b ℂ) : Matrix b b ℂ :=
-  Real.smoothTransition (matrixInverseCutoffArg A₀ A) • A⁻¹
+  Real.smoothTransition (detNormSqRatioCutoffArg A₀ A) • A⁻¹
 
 private lemma contDiff_matrixDet : ContDiff ℝ ∞ (fun A : Matrix b b ℂ ↦ A.det) := by
   simp only [det_apply]
@@ -47,19 +49,19 @@ private lemma contDiffAt_matrixInverse {A : Matrix b b ℂ} (hA : A.det ≠ 0) :
 lemma smoothMatrixInverse_spec {A₀ : Matrix b b ℂ} (hdet : A₀.det ≠ 0) :
     ContDiff ℝ ∞ (smoothMatrixInverse A₀) ∧
       smoothMatrixInverse A₀ =ᶠ[nhds A₀] fun A : Matrix b b ℂ ↦ A⁻¹ := by
-  have arg_smooth : ContDiff ℝ ∞ (matrixInverseCutoffArg A₀) :=
+  have arg_smooth : ContDiff ℝ ∞ (detNormSqRatioCutoffArg A₀) :=
     (((contDiff_const (c := (3 : ℝ))).mul contDiff_matrixDetNormSq).div_const
       (Complex.normSq A₀.det)).sub contDiff_const
   refine ⟨contDiff_iff_contDiffAt.2 fun A ↦ ?_, ?_⟩
   · by_cases hA : A.det = 0
-    · have h_neg : matrixInverseCutoffArg A₀ A < 0 := by simp [matrixInverseCutoffArg, hA]
+    · have h_neg : detNormSqRatioCutoffArg A₀ A < 0 := by simp [detNormSqRatioCutoffArg, hA]
       refine (contDiffAt_const (c := (0 : Matrix b b ℂ))).congr_of_eventuallyEq ?_
       filter_upwards [arg_smooth.continuous.continuousAt.eventually_lt continuousAt_const h_neg]
         with B hB
       simp [smoothMatrixInverse, Real.smoothTransition.zero_of_nonpos hB.le]
     · exact (Real.smoothTransition.contDiff.comp arg_smooth).contDiffAt.smul (contDiffAt_matrixInverse hA)
-  · have h_base : 1 < matrixInverseCutoffArg A₀ A₀ := by
-      unfold matrixInverseCutoffArg
+  · have h_base : 1 < detNormSqRatioCutoffArg A₀ A₀ := by
+      unfold detNormSqRatioCutoffArg
       rw [mul_div_cancel_right₀ _ (Complex.normSq_pos.2 hdet).ne']
       norm_num
     filter_upwards [continuousAt_const.eventually_lt arg_smooth.continuous.continuousAt h_base]

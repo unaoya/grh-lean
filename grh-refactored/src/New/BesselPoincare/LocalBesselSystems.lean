@@ -1,33 +1,36 @@
 module
 
+public import New.NumberTheory.Levels.LevelN.Idele
+public import New.YoungDiagram.Grids.DescentCentres
+public import New.YoungDiagram.Sizes.SourceColumnBounds
 public import New.YoungDiagram.Indices.IndexCounts
 public import New.PoincareMap.Data.BesselLocalBounds
 public import Lib.DiscreteSeries.Character.FormalDegree -- shake: keep
-public import New.YoungDiagram.SteepNumbering
+public import New.YoungDiagram.Grids.SteepNumbering
 public import New.YoungDiagram.Indices.RowIndices
-public import New.NumberTheory.Fields.SplitLevel.Residues
+public import New.NumberTheory.Levels.LevelN.Residues
 public import New.YoungDiagram.Indices.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
-public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
+public import New.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import New.ThetaLift.UpperRow.ColumnLiftData
 public import New.AutomorphicForm.Levels.ChosenLevel
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
-public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
-public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
+public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
+public import New.NumberTheory.Twists.TameCharacters
+public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
+public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import New.YoungDiagram.Weights.Weights
-public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
+public import New.NumberTheory.Levels.LevelN.SquarefreeIdeles
 public import New.AutomorphicForm.Spaces.GradedLattices
 public import Lib.Weil.Periods.Grading
-public import New.YoungDiagram.Parameters
+public import New.YoungDiagram.Grids.Parameters
 public import New.PoincareMap.RealPlace.CutTailBound
 public import New.PoincareMap.RealPlace.SchurBound
 public import New.PoincareMap.RealPlace.SchurCoordinates
 public import New.PoincareMap.RealPlace.DiscreteSeriesKernel
 public import New.PoincareMap.LocalDensities.RealPlace.RealBandLimits
 public import New.PoincareMap.Terms.Contributing.BesselCharacterAgreement
-public import New.NumberTheory.Fields.ChosenIdeles
-public import New.YoungDiagram.TargetParameter -- shake: keep
+public import New.NumberTheory.Levels.LevelM.ChosenIdeles
+public import New.YoungDiagram.Grids.TargetParameter -- shake: keep
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 
 /-!
@@ -170,11 +173,6 @@ lemma weylDimensionPoly_mul_scaledVolumeRatio_le (v : D.Φ)
     show D.shape.r = D.r from D.card_rowIndex, ← pow_add]
   exact le_of_eq (by ring)
 
-/-- The entries of `D.paramW v`, twice the Harish-Chandra parameter at the place `v` of the discrete
-series on G₁, have absolute value at most `3 a`, where `a = D.a` is a size parameter of D. -/
-lemma abs_paramW_le (v : D.Φ) (i : D.RowIndex) : |D.paramW v i| ≤ ↑(3 * D.a) :=
-  (D.abs_gridParam_le (z := false) v bot_le bot_le i).trans (mod_cast D.nat_le_of_hasLogBound)
-
 /-- The index of the largest entry of the Harish-Chandra parameter. -/
 def lowestKTypeIndex {u : D.shape.κ → ℤ} (hu : u.Injective) : D.shape.κ :=
   (decreasingPositionEquiv hu).symm ⟨0, card_pos⟩
@@ -235,15 +233,6 @@ lemma exponent_add_le_mul_sq_r :
     3 * (20 * (D.shape.r + D.shape.k) ^ 2) + 99 * D.shape.r ^ 2 ≤ 400 * D.shape.r ^ 2 := by
   have hk : D.shape.k ≤ D.shape.r := D.card_X₀.trans_le (D.k_le_r.trans D.card_rowIndex.ge)
   nlinarith
-
-/-- At an infinite place `v`, three times `D.liftWeight 0 v`, which is the weight of the character
-of the lift of index `0` (the first one), plus the number `D.columnCount v 1` of columns of height 1
-in the weight on X₀ is at most `b ^ 2`, where `b = D.b` is the size parameter of D. -/
-lemma liftWeight_add_columnCount_le (v : D.Φ) :
-    3 * (D.liftWeight 0 v : ℝ) + D.columnCount v 1 ≤ D.b ^ 2 := by
-  have h_count : D.columnCount v 1 ≤ D.a := by grind [columnCount]
-  grw [h_count]
-  exact D.le_of_hasLogBound
 
 /-- The ranks `r` of G₁ and `k` of U(X₀) and the bound `3 a` on the entries of the parameters
 `D.paramW v` add up to at most `b ^ 3`, where `a` and `b` are the size parameters of D. -/

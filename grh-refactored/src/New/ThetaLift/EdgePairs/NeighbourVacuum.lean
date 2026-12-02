@@ -273,11 +273,12 @@ lemma arrowTensor_doubleLiftGluing (hπ : IsSplitSquarefree P (N : E) π)
     have h_column (y : X' → P → ZMod N) :
         (fun q : X' × (X ⊕ Unit) ↦ (normNegOne (E := E) : 𝔸f E) *
           star (neighbourTranslation X X'' y (Sum.inl q.2, q.1))) = poleColumn X y := by
-      ext ⟨a, i | i⟩ : 1 <;> simp [neighbourTranslation, ← mul_assoc, mul_comm _ (star _)]
+      ext ⟨a, i | i⟩ : 1 <;>
+        simp [neighbourTranslation, poleColumn_eq, ← mul_assoc, mul_comm _ (star _)]
     have h_row (y : X' → P → ZMod N) :
         (fun q : (X'' ⊕ Unit) × X' ↦ neighbourTranslation X X'' y (Sum.inr q.1, q.2)) =
           poleRow X'' y := by
-      ext ⟨i | i, a⟩ : 1 <;> simp [neighbourTranslation]
+      ext ⟨i | i, a⟩ : 1 <;> simp [neighbourTranslation, poleRow_eq]
     have h_phase (y : X' → P → ZMod N) :
         semichar (fun q : X' × (X ⊕ Unit) ↦ neighbourTranslation X X'' y (Sum.inl q.2, q.1)) = 1 :=
       semichar_eq_one_of_smul_eq hπ <|

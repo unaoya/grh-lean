@@ -1,7 +1,7 @@
 module
 
 public import New.PoincareMap.Data.BesselLocalBounds
-public import New.NumberTheory.Fields.FrequencySums
+public import New.NumberTheory.General.FrequencySums
 public import New.PoincareMap.Data.Box.BoxMeasurability
 public import New.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.BesselFiniteDepth
 public import New.PoincareMap.RealPlace.Basic.FrameLattice
@@ -9,7 +9,7 @@ public import New.PoincareMap.Data.BesselLevelStructure
 public import Lib.Adelic.SemilocalAnalysis.LocalFactors
 public import Lib.Shimura.HeckeTower.HeckeData
 public import New.PoincareMap.Data.FillingDataAndTerms
-public import New.NumberTheory.Fields.AdelicRepresentatives
+public import New.NumberTheory.General.AdelicRepresentatives
 public import New.PoincareMap.MainTerm.FillingLevel.FillingLocalCharacter
 
 /-!

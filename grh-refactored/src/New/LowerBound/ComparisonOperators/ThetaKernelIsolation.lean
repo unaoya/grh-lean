@@ -91,6 +91,15 @@ lemma eight_mul_card_sq_lt : 8 * card n ^ 2 < 10 * card n ^ 3 := by
   linarith [Nat.pow_le_pow_right (card_pos (α := n)) (Nat.le_succ 2),
     Nat.pow_pos (n := 2) (card_pos (α := n))]
 
+omit [DecidableEq n] in
+/-- The gap of the holomorphic kernel weights exceeds the one required to identify the
+discrete series coefficient with the quotient of principal minors. -/
+lemma holomorphicKernelGap_exceeds_discreteSeriesThreshold (h_rank : card n ≤ D.t) :
+    500 * card n ^ 3 + 8 * nStar D + card n + 1 < D.holomorphicKernelGap := by
+  dsimp only [holomorphicKernelGap]
+  linarith [two_mul_card_pow_three_le_nStar h_rank, Nat.le_self_pow three_ne_zero (card n),
+    Fintype.card_pos (α := n)]
+
 /-- In rank `1 ≤ n ≤ t = D.t` let the order `o` put the signs `+1` first, and let the weight `v` be
 dominant within each sign block, with gap `300 n_*` between the blocks, `n_* = nStar D`. Let
 `2 ρ = twoRho (-o) ⊤`, with entries `#{j | o i < o j} - #{j | o j < o i}`. Then `l = 2 v + 2 ρ` is a
@@ -98,13 +107,11 @@ doubled Harish-Chandra parameter of gap `500 n³ + 8 n_*`, and its discrete seri
 `dsCoeff` is `holMinors s v`: the quotient `m_{v+c} / m_c` of products of principal minors, where
 `c i = 2 ∑ |v j|` at a sign `+1` and `c i = 0` otherwise. -/
 lemma hasLargeGap_and_dsCoeff_eq_holMinors (h_rank : card n ≤ D.t) (ho : IsPosFirstOrder s o)
-    {v : n → ℤ} (hv_dom : IsKDominant s o v) (hv_gap : HasHolGap s v (300 * nStar D)) :
+    {v : n → ℤ} (hv_dom : IsKDominant s o v) (hv_gap : HasHolGap s v D.holomorphicKernelGap) :
     let l : HCParam s := 2 * v + twoRho (-o) ⊤
     l.HasLargeGap (8 * nStar D) ∧ ∀ g : USign s, l.dsCoeff g = holMinors s v g := by
-  have hgap : 500 * card n ^ 3 + 8 * nStar D + card n + 1 < 300 * nStar D := by
-    linarith [two_mul_card_pow_three_le_nStar h_rank, Nat.le_self_pow three_ne_zero (card n),
-      Fintype.card_pos (α := n)]
-  exact dsCoeff_eq_holMinors ho (8 * nStar D) (300 * nStar D) v hv_dom hv_gap hgap
+  exact dsCoeff_eq_holMinors ho (8 * nStar D) D.holomorphicKernelGap v hv_dom hv_gap
+    (holomorphicKernelGap_exceeds_discreteSeriesThreshold h_rank)
 
 /-- Let `D` be admissible data, `b = D.b`, `t = D.t`, and let the rank satisfy `1 ≤ n ≤ t`. For an
 integer function `o` on the indices let `2 ρ = twoRho (-o) ⊤`, with entries
@@ -141,7 +148,7 @@ over `τ` of the quotients of minors `holMinors s (u' τ)`, and `|h| = maxOpNorm
 of the operator norms `‖h τ‖`. -/
 lemma norm_holMinorsPi_mul_pow_le (h_rank : card n ≤ D.t) (ho : IsPosFirstOrder s o)
     (hu'_dom : ∀ τ : D.Φ, IsKDominant s o (u' τ))
-    (hu'_gap : ∀ τ : D.Φ, HasHolGap s (u' τ) (300 * nStar D)) (h : GInf D.E s) :
+    (hu'_gap : ∀ τ : D.Φ, HasHolGap s (u' τ) D.holomorphicKernelGap) (h : GInf D.E s) :
     ‖holMinorsPi s u' h‖ * maxOpNorm h ^ (6 * nStar D) ≤
       2 ^ (6 * nStar D) * ∏ τ : D.Φ, (2 / ‖(h τ : Matrix n n ℂ)‖) ^ (10 * card n ^ 3) := by
   -- Use `6 n_*` more powers of decay at a place `a` of largest norm.
@@ -173,7 +180,7 @@ quotients of minors `holMinors s (u τ)` of weight `u τ`, and `|h| = maxOpNorm 
 the operator norms `‖h τ‖`. -/
 lemma integrable_norm_holMinorsPi_mul_pow (h_rank : card n ≤ D.t) (ho : IsPosFirstOrder s o)
     (hu_dom : ∀ τ : D.Φ, IsKDominant s o (u τ))
-    (hu_gap : ∀ τ : D.Φ, HasHolGap s (u τ) (300 * nStar D)) :
+    (hu_gap : ∀ τ : D.Φ, HasHolGap s (u τ) D.holomorphicKernelGap) :
     Integrable fun h : GInf D.E s ↦ ‖holMinorsPi s u h‖ * maxOpNorm h ^ (6 * nStar D) := by
   have hcont : Continuous (holMinorsPi s u) := (isHolOfWeight_holMinorsPi ho hu_dom).continuous
   have hdom_int : Integrable fun h : GInf D.E s ↦
@@ -199,7 +206,7 @@ the infinite places `τ` of `D.E`. Here `m_u = holMinorsPi s u` is the product o
 quotients of minors `holMinors s (u τ)` of weight `u τ`. -/
 lemma integral_norm_holMinorsPi_sq_pos (h_rank : card n ≤ D.t) (ho : IsPosFirstOrder s o)
     (hu_dom : ∀ τ : D.Φ, IsKDominant s o (u τ))
-    (hu_gap : ∀ τ : D.Φ, HasHolGap s (u τ) (300 * nStar D)) :
+    (hu_gap : ∀ τ : D.Φ, HasHolGap s (u τ) D.holomorphicKernelGap) :
     0 < ∫ h : GInf D.E s, ‖holMinorsPi s u h‖ ^ 2 := by
   let l (τ : D.Φ) : HCParam s := 2 * u τ + twoRho (-o) ⊤
   obtain ⟨hl_gap, hl_coeff⟩ : (∀ τ : D.Φ, (l τ).HasLargeGap (8 * nStar D)) ∧
@@ -217,8 +224,8 @@ a place. Then `∫ |m_u|² > 0`, and `|m_u'(h)| |h| ^ (6 n_*)` is integrable wit
 `b ^ n_* ∫ |m_u|²`. -/
 theorem integral_norm_holMinorsPi_mul_pow_le (h_rank : card n ≤ D.t) (ho : IsPosFirstOrder s o)
     (hu_dom : ∀ τ : D.Φ, IsKDominant s o (u τ)) (hu'_dom : ∀ τ : D.Φ, IsKDominant s o (u' τ))
-    (hu_gap : ∀ τ : D.Φ, HasHolGap s (u τ) (300 * nStar D))
-    (hu'_gap : ∀ τ : D.Φ, HasHolGap s (u' τ) (300 * nStar D))
+    (hu_gap : ∀ τ : D.Φ, HasHolGap s (u τ) D.holomorphicKernelGap)
+    (hu'_gap : ∀ τ : D.Φ, HasHolGap s (u' τ) D.holomorphicKernelGap)
     (hu_le : ∀ (τ : D.Φ) (i : n), |(u τ i : ℝ)| ≤ 5 * D.b) :
     0 < ∫ h : GInf D.E s, ‖holMinorsPi s u h‖ ^ 2 ∧
     Integrable (fun h : GInf D.E s ↦ ‖holMinorsPi s u' h‖ * maxOpNorm h ^ (6 * nStar D)) ∧
@@ -267,8 +274,8 @@ sign `+1` first. Let the weights `u`, `u'` be K-dominant for `o` within each sig
 `|∫ A m_u'| ≤ C b ^ n_* ∫ |m_u|²`. -/
 theorem integrable_mul_holMinorsPi (h_rank : card n ≤ D.t) (ho : IsPosFirstOrder s o)
     (hu_dom : ∀ τ : D.Φ, IsKDominant s o (u τ)) (hu'_dom : ∀ τ : D.Φ, IsKDominant s o (u' τ))
-    (hu_gap : ∀ τ : D.Φ, HasHolGap s (u τ) (300 * nStar D))
-    (hu'_gap : ∀ τ : D.Φ, HasHolGap s (u' τ) (300 * nStar D))
+    (hu_gap : ∀ τ : D.Φ, HasHolGap s (u τ) D.holomorphicKernelGap)
+    (hu'_gap : ∀ τ : D.Φ, HasHolGap s (u' τ) D.holomorphicKernelGap)
     (hu_le : ∀ (τ : D.Φ) (i : n), |(u τ i : ℝ)| ≤ 5 * D.b)
     {A : GInf D.E s → ℂ} {C : ℝ} (hA : Continuous A)
     (hA_le : ∀ h : GInf D.E s, ‖A h‖ ≤ C * maxOpNorm h ^ (6 * nStar D)) :
@@ -296,7 +303,7 @@ with gap `300 n_*` between the blocks. Then `holMinorsPi s u`, the product of qu
 weight `u`, is integrable. -/
 theorem integrable_holMinorsPi (h_rank : card n ≤ D.t) (ho : IsPosFirstOrder s o)
     (hu_dom : ∀ τ : D.Φ, IsKDominant s o (u τ))
-    (hu_gap : ∀ τ : D.Φ, HasHolGap s (u τ) (300 * nStar D)) :
+    (hu_gap : ∀ τ : D.Φ, HasHolGap s (u τ) D.holomorphicKernelGap) :
     Integrable (holMinorsPi s u) := by
   have hbound (h : GInf D.E s) :
       ‖holMinorsPi s u h‖ ≤ ‖holMinorsPi s u h‖ * maxOpNorm h ^ (6 * nStar D) :=
@@ -312,8 +319,8 @@ modulus. Write `m_u = holMinorsPi s u` and `|h| = maxOpNorm h`. Let `W`, `K`, `K
 `K m_u' W` is integrable, then `|∫ K m_u' W| ≤ 2 δ M b ^ n_* ∫ |m_u|²`. -/
 lemma norm_integral_mul_holMinorsPi_mul_le (h_rank : card n ≤ D.t) (ho : IsPosFirstOrder s o)
     (hu_dom : ∀ τ : D.Φ, IsKDominant s o (u τ)) (hu'_dom : ∀ τ : D.Φ, IsKDominant s o (u' τ))
-    (hu_gap : ∀ τ : D.Φ, HasHolGap s (u τ) (300 * nStar D))
-    (hu'_gap : ∀ τ : D.Φ, HasHolGap s (u' τ) (300 * nStar D))
+    (hu_gap : ∀ τ : D.Φ, HasHolGap s (u τ) D.holomorphicKernelGap)
+    (hu'_gap : ∀ τ : D.Φ, HasHolGap s (u' τ) D.holomorphicKernelGap)
     (hu_le : ∀ (τ : D.Φ) (i : n), |(u τ i : ℝ)| ≤ 5 * D.b)
     {W K K' K₀ : GInf D.E s → ℂ} {M δ : ℝ} (hW : Continuous W) (hK : Continuous K)
     (hK' : Continuous K') (hW_le : ∀ h : GInf D.E s, ‖W h‖ ≤ M)
@@ -393,8 +400,8 @@ that at every peak `x` we have `∫ conj F(x h) K(h) m_u'(h) dh = 0` for some `K
 of weight `u - u'` and has `|K h - K₀ h| ≤ δ |h| ^ (6 n_*)`. Then `|K₀ 1| ≤ (4 b ^ n_* + 1) δ`. -/
 theorem norm_apply_one_le_of_forall_isPeak (h_rank : card n ≤ D.t) (ho : IsPosFirstOrder s o)
     (hu_dom : ∀ τ : D.Φ, IsKDominant s o (u τ)) (hu'_dom : ∀ τ : D.Φ, IsKDominant s o (u' τ))
-    (hu_gap : ∀ τ : D.Φ, HasHolGap s (u τ) (300 * nStar D))
-    (hu'_gap : ∀ τ : D.Φ, HasHolGap s (u' τ) (300 * nStar D))
+    (hu_gap : ∀ τ : D.Φ, HasHolGap s (u τ) D.holomorphicKernelGap)
+    (hu'_gap : ∀ τ : D.Φ, HasHolGap s (u' τ) D.holomorphicKernelGap)
     (hu_le : ∀ (τ : D.Φ) (i : n), |(u τ i : ℝ)| ≤ 5 * D.b)
     {F : New.G D.E s → ℂ} {z : New.G D.E s} {K₀ : GInf D.E s → ℂ} {C δ : ℝ}
     (hF : Continuous F) (hF_hol : IsAdelicHol o u F) (hz : IsPeak F z)

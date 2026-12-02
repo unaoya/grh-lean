@@ -1,7 +1,7 @@
 module
 
 public import New.JetEstimates.Size.GaloisJetBounds
-public import New.NumberTheory.Fields.FieldSizes.JetSizeBound
+public import New.NumberTheory.Sizes.JetSizeBound
 
 /-!
 # Archimedean size of Schur jets

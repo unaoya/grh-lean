@@ -2,7 +2,7 @@ module
 
 public import New.LowerBound.SingleLiftVolumeReciprocal
 public import New.LowerBound.ChainDeterminants.RallisProductDeterminant
-public import New.NumberTheory.Size.PrimeSumRemainder
+public import New.NumberTheory.PrimeSums.PrimeSumRemainder
 
 /-!
 # Normalized reciprocal of the chain determinant

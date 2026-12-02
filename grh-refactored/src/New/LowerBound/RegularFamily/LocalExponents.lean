@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.PrimeValuationSums
+public import New.NumberTheory.PrimeSums.PrimeValuationSums
 public import New.ProductFormula.RationalProductFormula
 public import Lib.Cyclotomic.Kolyvagin.OddSha -- shake: keep
 public import New.LowerBound.RegularFamily.SelmerHypothesesData

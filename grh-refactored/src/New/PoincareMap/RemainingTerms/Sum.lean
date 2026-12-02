@@ -21,7 +21,7 @@ block meets.
 * `New.BesselSeriesData.sum_orbitBoundAtMaxGauge_mul_inSameLinkClass_le`: pairs with equal
   links and `𝗀 ≠ 0` over blocks
   that meet at places of total norm at least `z` contribute at most `(b ^ (2 f) / z) ^ k 𝒟_main`.
-* `New.BesselSeriesData.secondMoment_remainingTerms_le`, `New.BesselSeriesData.linkSecondMoment_le_of_le_meetNorm`:
+* `New.BesselSeriesData.secondMoment_remainingTerms_le`, `New.BesselSeriesData.linkSecondMoment_le_of_le_frameIntersectionPlaceNormProd`:
   the resulting bounds for the second moment of the remaining terms.
 
 Here `b = S.b` is the scale, `M = S.M` the congruence level, `k = 𝔰.k` and `n = 𝔰.n` are sizes of
@@ -37,10 +37,10 @@ Notions from other files:
   their orbits, have a cell rank, and lie over one block `(c, s, c')` whose `s` agrees
   (`S.Agrees s`).
 * `S.pairDiscriminant c c' γ γ'`: the discriminant of the common lattice `L₁₂` of two terms, a
-  lattice in `commonLink γ γ'`; its corank is `k - finrank E (commonLink γ γ')`.
+  lattice in `commonLinkX₀Projection γ γ'`; its corank is `k - finrank E (commonLinkX₀Projection γ γ')`.
 * `S.orbitBoundAtMaxGauge c c' γ`: the bound `τ² (D_j / (n_p G ^ k)) ^ (1 / 2)` for the orbit of `γ`, with the
   second moment `D_j = S.cellRankSecondMoment j`, the gauge `G = S.congruenceScaledGauge j c c' γ` and
-  `n_p = S.pairCountScale`.
+  `n_p = S.normalizedBesselOrderTimesClassCount`.
 
 ## Relation to the literature
 
@@ -135,7 +135,7 @@ archimedean point `y` and `γ⁻¹ y` are both reduced and of bounded size, `S.b
 chosen element of its double coset under the groups `S.classUnipotent₀` and has a cell rank; there
 are none unless `S.Agrees s`. The size `S.orbitBoundAtMaxGauge c c' γ` is `τ² (D_j / (n_p G ^ k)) ^ (1 / 2)`,
 where `j = S.cellRank γ` is the index of the cell of `γ`, `D_j = S.cellRankSecondMoment j`,
-`G = S.congruenceScaledGauge j c c' γ` is its gauge, `n_p = S.pairCountScale` and `τ = S.tailScale`. -/
+`G = S.congruenceScaledGauge j c c' γ` is its gauge, `n_p = S.normalizedBesselOrderTimesClassCount` and `τ = S.tailScale`. -/
 lemma enorm_amplitudeSum_mul_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
     [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {c c' : S.Classes} {T T' : Set (S.G E)}
     (hT : S.IsStable T) (hT' : S.IsStable T')
@@ -192,7 +192,7 @@ that is near (some archimedean point `y` and `γ⁻¹ y` are both reduced and of
 `S.boxedPoints`), is the chosen element of its double coset under the groups `S.classUnipotent₀` and
 has a cell rank; there are none unless `S.Agrees s`. The size `S.orbitBoundAtMaxGauge c c' γ` is
 `τ² (D_j / (n_p G ^ k)) ^ (1 / 2)`, where `j = S.cellRank γ` is the index of the cell of `γ`,
-`D_j = S.cellRankSecondMoment j`, `G = S.congruenceScaledGauge j c c' γ` is its gauge, `n_p = S.pairCountScale`
+`D_j = S.cellRankSecondMoment j`, `G = S.congruenceScaledGauge j c c' γ` is its gauge, `n_p = S.normalizedBesselOrderTimesClassCount`
 and `τ = S.tailScale`. -/
 lemma enorm_amplitudeSum_sq_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
     [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {c c' : S.Classes} {T : Set (S.G E)}
@@ -343,8 +343,8 @@ order 5040, and let `S` be data of the filling theorem over `E` that satisfy the
 `S.HasLevelAndSizeBounds`. Let `Ω` be a set of reductions, that is, of elements of `S.ResidueGL`, the product
 of the general linear groups over the residue fields at the chosen places above the level `M = S.M`.
 A reduction `s` meets at a place above `M` if, modulo that place, the span of the frame and its
-image under `s` share a nonzero vector; `S.meetNorm s` is the norm of the product of the places at
-which `s` meets. Let `z ≠ 0` be a natural number with `z ≤ S.meetNorm s` for every `s ∈ Ω`.
+image under `s` share a nonzero vector; `S.frameIntersectionPlaceNormProd s` is the norm of the product of the places at
+which `s` meets. Let `z ≠ 0` be a natural number with `z ≤ S.frameIntersectionPlaceNormProd s` for every `s ∈ Ω`.
 
 Let `T` be the set of rational points `γ` of the unitary group with `S.termDisc γ ≠ 0`. For classes
 `c`, `c'`, a reduction `s` and a submodule `Λ`, take the sum of the amplitudes of the `γ ∈ T` that
@@ -353,10 +353,10 @@ lie over `(c, s, c')` and have link `Λ`. The squared norms of these sums, added
 Here `b = S.b` is the size parameter, `k = 𝔰.k` is the dimension of the definite space, `f` is the
 number of infinite places of `E`, and `𝒟_main = S.mainSecondMoment` and the covolume
 `ν = S.unipotentCovolume` are real constants attached to `S`. -/
-theorem linkSecondMoment_le_of_le_meetNorm {E : Type} [Field E] [CMType E]
+theorem linkSecondMoment_le_of_le_frameIntersectionPlaceNormProd {E : Type} [Field E] [CMType E]
     {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
     {Ω : Set S.ResidueGL} {z : ℕ} (hz : z ≠ 0)
-    (h_meet : ∀ s ∈ Ω, z ≤ S.meetNorm s) :
+    (h_meet : ∀ s ∈ Ω, z ≤ S.frameIntersectionPlaceNormProd s) :
     linkSecondMoment {γ : S.G E | S.termDisc γ ≠ 0} Ω ≤
       ENNReal.ofReal ((S.b ^ (2 * numInfPlaces E) / z) ^ 𝔰.k * S.mainSecondMoment *
         S.unipotentCovolume ^ 2) := by
@@ -373,7 +373,7 @@ theorem linkSecondMoment_le_of_le_meetNorm {E : Type} [Field E] [CMType E]
     S.nearRepresentativesOver (terms p.2) c p.1 c'
   let sameLinkPairs (c c' : S.Classes) : Set (S.G E × S.G E) :=
     {q : S.G E × S.G E | S.IsNearPairOverAgreeingBlock c c' q ∧ S.InSameLinkClass q.1 q.2 ∧
-      ∃ s : S.ResidueGL, z ≤ S.meetNorm s ∧ q.1 ∈ S.termsOver c s c'}
+      ∃ s : S.ResidueGL, z ≤ S.frameIntersectionPlaceNormProd s ∧ q.1 ∈ S.termsOver c s c'}
   let size (c c' : S.Classes) (q : S.G E × S.G E) : ℝ≥0∞ :=
     .ofReal (S.orbitBoundAtMaxGauge c c' q.1 * S.orbitBoundAtMaxGauge c c' q.2)
   have h_mem {c c' : S.Classes} (p : Ω × Link) (q q' : nearRepsInLink c c' p) :

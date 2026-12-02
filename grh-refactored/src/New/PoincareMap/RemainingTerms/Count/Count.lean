@@ -18,7 +18,7 @@ The main notions used in the statements:
 * `S.IsNearPairOverAgreeingBlock c c' q`: the two terms in `q` are near, are the chosen
   representatives of their double cosets, have a cell rank, and lie over one block `(c, s, c')`
   whose `s` agrees (`S.Agrees s`);
-* `commonLink γ γ'`: the subspace of `X₀` that two terms have in common; its dimension is the rank
+* `commonLinkX₀Projection γ γ'`: the subspace of `X₀` that two terms have in common; its dimension is the rank
   of their common lattice `L₁₂ = S.pairLattice c c' γ γ'`, which has corank `l` if this dimension is
   `k - l`;
 * `S.termLattice c c' γ`: the lattice `L_γ ⊆ Λ ∩ X₀` of a term, where `Λ` is the adelic lattice of
@@ -65,7 +65,7 @@ variable (S) in
 /-- The terms `γ` and `γ'` from the class `c'` to the class `c` both have the label `t`
 (`S.IsNearCellRepresentativeWithBesselFactor`), and their common lattice `S.pairLattice c c' γ γ'` is a lattice in `Λ ∩ X₀` that
 lies in the lattices `S.termLattice` of both terms and whose rank is the dimension of
-`commonLink γ γ'`, the subspace of `X₀` that the terms share. -/
+`commonLinkX₀Projection γ γ'`, the subspace of `X₀` that the terms share. -/
 structure IsLabelledPair (c c' : S.Classes) (t : S.reducedImage besselS) (γ γ' : S.G E) : Prop where
   /-- The first term is near and has the label `t`. -/
   isNearCellRepresentative_left : S.IsNearCellRepresentativeWithBesselFactor c t (c', γ)
@@ -78,7 +78,7 @@ structure IsLabelledPair (c c' : S.Classes) (t : S.reducedImage besselS) (γ γ'
   /-- The common lattice lies in `Λ ∩ X₀`. -/
   le_classLatticeX₀ : S.pairLattice c c' γ γ' ≤ S.classLatticeX₀ c
   /-- The rank of the common lattice is the dimension of the subspace that the terms share. -/
-  isLatticeOfRank : IsLatticeOfRank (finrank E (commonLink γ γ')) (S.pairLattice c c' γ γ')
+  isLatticeOfRank : IsLatticeOfRank (finrank E (commonLinkX₀Projection γ γ')) (S.pairLattice c c' γ γ')
 
 /-- Let `E` be a CM field with a primitive 5040th root of unity, `S` admissible filling data of
 shape `𝔰` over `E`, and `c`, `c'` classes. A near pair consists of two rational isometries `γ`, `γ'`
@@ -119,7 +119,7 @@ variable (S) in
 `S.discriminantBound`. -/
 def boundedDiscNearPairs (l : ℕ) (c c' : S.Classes) : Set (S.G E × S.G E) :=
   {q : S.G E × S.G E | S.IsNearPairOverAgreeingBlock c c' q ∧
-    finrank E (commonLink q.1 q.2) + l = 𝔰.k ∧
+    finrank E (commonLinkX₀Projection q.1 q.2) + l = 𝔰.k ∧
     S.pairDiscriminant c c' q.1 q.2 ≤ S.discriminantBound}
 
 /-- Let `E` be a CM field with a primitive 5040th root of unity and `f` infinite places, `S`
@@ -158,12 +158,12 @@ lemma sum_pairDiscriminant_inv_le_tsum [S.HasLevelAndSizeBounds] {c : S.Classes}
     (fun i y ↦ termPair i ∈ terms y ×ˢ terms y) ?_ ?_).trans_eq ?_
   · -- Both terms of a pair have the label of its block, and their lattices contain the common one.
     rintro ⟨c', ⟨γ, γ'⟩, h_pair, h_link, h_disc⟩
-    obtain rfl : r = finrank E (commonLink γ γ') := Nat.add_right_cancel (h_rank.trans h_link.symm)
+    obtain rfl : r = finrank E (commonLinkX₀Projection γ γ') := Nat.add_right_cancel (h_rank.trans h_link.symm)
     obtain ⟨h_left, h_right, s, hs, h_over, h_over'⟩ := h_pair
     let t := reducedBesselSubgroupFactor s
     have ht : S.IsLabelledPair c c' t γ γ' :=
       reducedBesselSubgroupFactor_spec h_left h_right hs h_over h_over'
-    let L : S.ClassBoundedDiscLattice c (finrank E (commonLink γ γ')) :=
+    let L : S.ClassBoundedDiscLattice c (finrank E (commonLinkX₀Projection γ γ')) :=
       ⟨S.pairLattice c c' γ γ', ht.isLatticeOfRank, ht.le_classLatticeX₀, h_disc⟩
     have h_left : (c', γ) ∈ terms (t, L) := ⟨ht.isNearCellRepresentative_left, ht.le_termLattice_left⟩
     have h_right : (c', γ') ∈ terms (t, L) := ⟨ht.isNearCellRepresentative_right, ht.le_termLattice_right⟩
@@ -193,13 +193,13 @@ prime `N = S.N`. Let `n = 𝔰.n`, let `k = 𝔰.k` be the dimension of the defi
 with `s` agreeing; its common lattice `L₁₂` is a lattice in `X₀` of rank the dimension of the
 subspace that the terms share, and has corank `l` if this rank is `k - l`. The sum of
 `(disc L₁₂) ^ (-k)` over all `c`, `c'` and all such pairs with corank `l` and discriminant at most
-`S.discriminantBound = b ^ (n³ f)` is at most `tailScale ^ (l + 2) * pairCountScale`. Here
-`tailScale = b ^ (k f / 4)`, and `pairCountScale` is the number of labels times the number of
+`S.discriminantBound = b ^ (n³ f)` is at most `tailScale ^ (l + 2) * normalizedBesselOrderTimesClassCount`. Here
+`tailScale = b ^ (k f / 4)`, and `normalizedBesselOrderTimesClassCount` is the number of labels times the number of
 classes, divided by `N ^ (k f)`. -/
 theorem sum_pairDiscriminant_inv_le [S.HasLevelAndSizeBounds] {l : ℕ} (hl_le : l ≤ 𝔰.n ^ 3) :
     ∑ c : S.Classes, ∑ c' : S.Classes, ∑' q : S.boundedDiscNearPairs l c c',
         ENNReal.ofReal (S.pairDiscriminant c c' q.val.fst q.val.snd ^ 𝔰.k)⁻¹ ≤
-      ENNReal.ofReal (S.tailScale ^ (l + 2) * S.pairCountScale) := by
+      ENNReal.ofReal (S.tailScale ^ (l + 2) * S.normalizedBesselOrderTimesClassCount) := by
   obtain h_corank_gt | h_corank_le := lt_or_ge 𝔰.k l
   · -- No lattice has corank above `k`, so the sum is empty.
     have h_empty (c c' : S.Classes) : IsEmpty (S.boundedDiscNearPairs l c c') := by
@@ -217,9 +217,9 @@ theorem sum_pairDiscriminant_inv_le [S.HasLevelAndSizeBounds] {l : ℕ} (hl_le :
     _ ≤ Nat.card (S.reducedImage besselS) * .ofReal (ratio * S.tailScale ^ (l + 1)) *
           .ofReal S.tailScale := by
         grw [← Finset.sum_mul, ← Finset.mul_sum, sum_discriminant_inv_le h_rank]
-    _ = .ofReal (S.tailScale ^ (l + 2) * S.pairCountScale) := by
+    _ = .ofReal (S.tailScale ^ (l + 2) * S.normalizedBesselOrderTimesClassCount) := by
         rw [← ofReal_natCast, ← ofReal_mul (by positivity), ← ofReal_mul (by positivity),
-          pairCountScale]
+          normalizedBesselOrderTimesClassCount]
         congr 1
         ring
 

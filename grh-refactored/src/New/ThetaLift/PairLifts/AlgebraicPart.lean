@@ -1,9 +1,9 @@
 module
 
-public import New.NumberTheory.Twist.TrivialTwist
-public import New.NumberTheory.LValues.TwistRatio.CriticalPairRatio
+public import New.NumberTheory.Twists.TrivialTwist
+public import New.NumberTheory.Twists.LValues.CriticalPairRatio
 public import New.ThetaLift.PairLifts.CharacterLiftNorm
-public import New.NumberTheory.LValues.TwistRatio.LValueRatios
+public import New.NumberTheory.Twists.LValues.LValueRatios
 
 /-!
 # Algebraic part of the pair lift
@@ -24,14 +24,11 @@ of the quotient volumes of U(1) and U(n), divided by the Euler product of `place
 `card n / 2`, times the product of `q - 1` at the chosen places, the hook number, and the Weyl
 dimension of the weight of the pair. -/
 noncomputable def pairLiftNormFactor (H : p.HasLiftRank n) : ℂ :=
-  let κ : NumberField.InfinitePlace D.E → ℕ → ℕ := (lValueData H .one).descentPair.columnCount
-  let mass : ℂ := (stdSpace D.E n).quotMeasure.real ⊤ * (stdSpace D.E Unit).quotMeasure.real ⊤ /
-    eulerProd (K := D.E) placeSign (card n / 2 : ℕ)
-  mass * (∏ i : (j : Fin 2) × D.ChosenPlace j, ((D.chosenPlace i).q - 1) : ℕ) *
-    hookNumber κ (rankAt fun _ ↦ n) * card (WeylIndex n κ)
+  (lValueData H .one).pairLiftNormFactor
 
-/-- The nonzero factor relates the squared norm of the pair lift to a Hecke L-value and the
-twist norm. -/
+/-- The factor independent of the twist is nonzero. The squared norm of a twisted pair lift is
+this factor times the inverse character's value at `p.z`, omitting the chosen and twist places
+and their conjugates, times `ϑ.normQ ^ (card n - 1)`. -/
 lemma pairLiftNormFactor_spec (H : p.HasLiftRank n) :
     let C := pairLiftNormFactor H
     C ≠ 0 ∧ ∀ ϑ : D.TameChar,
@@ -42,22 +39,14 @@ lemma pairLiftNormFactor_spec (H : p.HasLiftRank n) :
   -- do not depend on `ϑ`.
   have h_card : 2 * p.z = card n := H.left.symm
   have hz : 1 < p.z := H.right
-  let κ : NumberField.InfinitePlace D.E → ℕ → ℕ := (lValueData H .one).descentPair.columnCount
-  let mass : ℂ := (stdSpace D.E n).quotMeasure.real ⊤ * (stdSpace D.E Unit).quotMeasure.real ⊤ /
-    eulerProd (K := D.E) placeSign (card n / 2 : ℕ)
-  let C : ℂ := mass * (∏ i : (j : Fin 2) × D.ChosenPlace j, ((D.chosenPlace i).q - 1) : ℕ) *
-    hookNumber κ (rankAt fun _ ↦ n) * card (WeylIndex n κ)
-  have h_mass : mass ≠ 0 := ((lValueData H .one).inner_pairLift_self_eq_L h_card hz).left
-  have hC : C ≠ 0 := by
-    -- `card_pi` would split the positive number `card (WeylIndex n κ)` into a product.
-    simp [C, h_mass, ne_of_gt, -card_pi, Finset.prod_eq_zero_iff, sub_eq_zero]
-  change C ≠ 0 ∧ ∀ ϑ : D.TameChar,
-      (‖(lValueData H ϑ).pairLift‖ : ℂ) ^ 2 =
-        C * (p.character * ϑ.toAutChar)⁻¹.L ({w : FinPlace D.E | D.IsChosen w} ∪ ϑ.Q) p.z *
-          ϑ.normQ ^ (card n - 1)
+  have h_volume : pairLiftVolumeFactor D.E n ≠ 0 :=
+    ((lValueData H .one).inner_pairLift_self_eq_L h_card hz).left
+  have hC : pairLiftNormFactor H ≠ 0 := by
+    simp [pairLiftNormFactor, LValueData.pairLiftNormFactor, h_volume, ne_of_gt, -card_pi,
+      Finset.prod_eq_zero_iff, sub_eq_zero]
   refine ⟨hC, fun ϑ ↦ ?_⟩
   have h_inner : inner ℂ (lValueData H ϑ).pairLift (lValueData H ϑ).pairLift =
-      C * (p.character * ϑ.toAutChar)⁻¹.L (lValueData H ϑ).places p.z *
+      pairLiftNormFactor H * (p.character * ϑ.toAutChar)⁻¹.L (lValueData H ϑ).places p.z *
         (∏ w : ϑ.Q, FinPlace.q w.val : ℕ) ^ (card n - 1) :=
     ((lValueData H ϑ).inner_pairLift_self_eq_L h_card hz).right
   have h_places : (lValueData H ϑ).places = {w | D.IsChosen w} ∪ ϑ.Q := by
@@ -123,19 +112,15 @@ theorem algPartMultiplier_spec (H : p.HasLiftRank n) :
       algPart H ϑ = algPartMultiplier H * (p.character * ϑ.toAutChar).L ({w : FinPlace D.E | D.IsChosen w} ∪ ϑ.Q)
         p.z := by
   -- The constant is that of the unscaled lift times the squared absolute value of the scale.
-  have specification := pairLiftNormFactor_spec H
-  set C := pairLiftNormFactor H
-  obtain ⟨hC, h_norm_sq⟩ := specification
-  change C ≠ 0 at hC
+  obtain ⟨hC, h_norm_sq⟩ := pairLiftNormFactor_spec H
+  let C := pairLiftNormFactor H
   let scale := p.algPartLiftScale (card n)
-  have h_scale : scale ≠ 0 := p.vacuumScale_pow_mul_pow_rowLengthSum_ne_zero (card n)
-  refine ⟨mul_ne_zero (by simpa using h_scale) hC, fun ϑ ↦ ?_⟩
+  refine ⟨mul_ne_zero (by simp) hC, fun ϑ ↦ ?_⟩
   have h_level : (ϑ.normQ : ℂ) ≠ 0 := by simp [Finset.prod_eq_zero_iff]
   calc algPart H ϑ
       = ‖scale‖ ^ 2 * (‖(lValueData H ϑ).pairLift‖ ^ 2 / ϑ.normQ ^ (card n - 1)) := by
-        dsimp only [scale, algPartLiftScale]
-        rw [algPart_eq_norm_sq_div, normalizedPairLift, norm_smul, Complex.ofReal_mul]
-        ring
+        rw [algPart_eq_norm_sq_div, normalizedPairLift_eq_scale_smul, norm_smul, Complex.ofReal_mul,
+          mul_pow, mul_div_assoc]
     _ = ‖scale‖ ^ 2 * C * (p.character * ϑ.toAutChar).L ({w | D.IsChosen w} ∪ ϑ.Q) p.z := by
         rw [h_norm_sq, L_inv_mul, mul_div_cancel_right₀ _ (pow_ne_zero _ h_level), ← mul_assoc]
 

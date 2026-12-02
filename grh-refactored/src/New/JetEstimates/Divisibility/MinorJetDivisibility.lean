@@ -1,8 +1,8 @@
 module
 
-public import New.YoungDiagram.TruncatedDiagramCounts
+public import New.YoungDiagram.Sizes.TruncatedDiagramCounts
 public import New.YoungDiagram.General.ProductsOfMinors
-public import New.NumberTheory.Size.FactorialValuation
+public import New.NumberTheory.General.FactorialValuation
 public import New.JetEstimates.Divisibility.NullFrames
 public import New.ThetaFunction.ThetaProducts.NormalForm
 public import New.JetEstimates.Divisibility.MinorDirectionJets

@@ -1,12 +1,12 @@
 module
 
 public import New.AutomorphicForm.Levels.FirstFactorModulus
-public import New.NumberTheory.Twist.TrivialTwist
+public import New.NumberTheory.Twists.TrivialTwist
 public import New.ThetaLift.PairLifts.CharacterLiftNorm
 public import New.ThetaLift.DescentPair.AuxiliaryPair
 public import New.ThetaLift.PairLifts.TameCharacterMeasures
 public import New.ThetaLift.PairLifts.NormalizedPairLiftExpansion
-public import New.NumberTheory.Fields.ChosenPlaces.PadicGeneratorNorm
+public import New.NumberTheory.Levels.LevelM.PadicGeneratorNorm
 public import New.ThetaLift.Kernels.SchurJetGauge
 
 /-!

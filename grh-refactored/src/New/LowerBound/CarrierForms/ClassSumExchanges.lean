@@ -6,7 +6,7 @@ public import New.Exchange.DefiniteSpace.DeterminantKernels
 public import New.Exchange.DefiniteClassSums
 public import New.Exchange.DefiniteSpace.ClassSumConjugation
 public import New.LowerBound.CarrierForms.FirstFactorBounds
-public import New.NumberTheory.Fields.CriticalPairs
+public import New.NumberTheory.Twists.CriticalPairs
 
 /-!
 # Three exchanges for the comparison operator

@@ -9,7 +9,7 @@ public import Lib.Adelic.Adeles.AdelicPairSplit
 public import New.PoincareMap.LocalDensities.FinitePlaces.StandardLevel.FramesStandardLevel
 public import New.PoincareMap.MainTerm.FillingLevel.FillingLocalCharacter
 public import New.PoincareMap.MainTerm.GlobalSieve
-public import New.NumberTheory.Fields.FrequencySums
+public import New.NumberTheory.General.FrequencySums
 public import New.PoincareMap.Data.Box.BoxMeasurability
 public import New.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.BesselFiniteDepth
 public import New.PoincareMap.RealPlace.Basic.FrameLattice
@@ -17,7 +17,7 @@ public import New.PoincareMap.Data.BesselLevelStructure
 public import Lib.Adelic.SemilocalAnalysis.LocalFactors
 public import Lib.Shimura.HeckeTower.HeckeData
 public import New.PoincareMap.Data.FillingDataAndTerms
-public import New.NumberTheory.Fields.AdelicRepresentatives
+public import New.NumberTheory.General.AdelicRepresentatives
 public import New.PoincareMap.Terms.Contributing.BesselCharacterAgreement
 public import New.PoincareMap.MainTerm.FillingLevel.FillingChosenPlaces
 
@@ -144,11 +144,11 @@ theorem IsFillingData.reduction_eq_one {T : Finset (FinPlace E)} [fT : T.StarSta
 
 /-- Let `S` be an admissible filling, `w` a chosen place above the level prime
 `p = S.levelPrime i`, and `d` a nonzero vector modulo `w` or its conjugate. The integral elements
-whose reduction fixes `d` (lies in `S.vectorFixer w d`) have index `p ^ r - 1` in the integral group
+whose reduction fixes `d` (lies in `S.residueFrameVectorStabilizer w d`) have index `p ^ r - 1` in the integral group
 `S.latticeStabilizer`, where `r = 𝔰.r` is the size of the matrices. -/
-theorem index_comap_vectorFixer [S.HasLevelAndSizeBounds] {i : Fin 2} (w : S.chosenPlaces i)
-    (d : S.FrameVector w) :
-    ((S.vectorFixer w d).comap S.reduction).index = S.levelPrime i ^ 𝔰.r - 1 := by
+theorem index_comap_residueFrameVectorStabilizer [S.HasLevelAndSizeBounds] {i : Fin 2} (w : S.chosenPlaces i)
+    (d : S.ResidueFrameVectorAtEitherPlace w) :
+    ((S.residueFrameVectorStabilizer w d).comap S.reduction).index = S.levelPrime i ^ 𝔰.r - 1 := by
   classical
   -- `S.reduction` and the component at `w` are onto, and the stabiliser of a nonzero vector has as
   -- index the number of nonzero vectors.
@@ -160,7 +160,7 @@ theorem index_comap_vectorFixer [S.HasLevelAndSizeBounds] {i : Fin 2} (w : S.cho
     simpa using h_inj.ne hu
   have h_surj : Function.Surjective fun s : S.ResidueGL ↦ S.idOrInvAdjoint ε (s i w) :=
     fun g ↦ ⟨mulSingle i (mulSingle w ((S.idOrInvAdjoint ε).symm g)), by simp⟩
-  rw [index_comap_of_surjective _ HasLevelAndSizeBounds.reduction_surjective, vectorFixer,
+  rw [index_comap_of_surjective _ HasLevelAndSizeBounds.reduction_surjective, residueFrameVectorStabilizer,
     index_comap_of_surjective _ h_surj, index_stabilizer_GL_vector h_ne,
     card_resField_eq_levelPrime]
 
@@ -261,10 +261,10 @@ theorem IsFillingData.massIntegral_mul_le_of_relIndex_eq (h : S.IsFillingData T 
 
 /-- The subgroup fixing the selected vector on one block of places. -/
 noncomputable def onePlaceVectorFixer (Sg : Finset (S.chosenPlaces 0)) (o : Option Sg)
-    (d : ∀ w : S.chosenPlaces 0, S.FrameVector w) :
+    (d : ∀ w : S.chosenPlaces 0, S.ResidueFrameVectorAtEitherPlace w) :
     Subgroup (S.latticeMiddle (LocProd T)).G :=
   o.elim (unitaryLevel SemilocalField.O 1 (S.latticeMiddle (LocProd T)).splitGram)
-    (fun w ↦ ((S.vectorFixer w.val (d w.val)).comap S.reduction).map
+    (fun w ↦ ((S.residueFrameVectorStabilizer w.val (d w.val)).comap S.reduction).map
       ((S.toPlaces T).comp S.latticeStabilizer.subtype))
 
 /-- Let `S` be an admissible filling and `F` a filling datum at `T`, of modulus `g`. Let `Sg` be a
@@ -278,14 +278,14 @@ mass integral `ϰ = F.massIntegral` and `vol = F.groupMeasure`, `ϰ(Z) vol(K) B 
 `B` is `S.b ^ (6 * 𝔰.k)` if `o` is a place, and `1` otherwise. -/
 theorem IsFillingData.onePlaceVectorFixer_spec (h : S.IsFillingData T F)
     (Sg : Finset (S.chosenPlaces 0)) (o : Option Sg)
-    (d : ∀ w : S.chosenPlaces 0, S.FrameVector w)
+    (d : ∀ w : S.chosenPlaces 0, S.ResidueFrameVectorAtEitherPlace w)
     (hT : (↑S.ideleM⁻¹ : 𝔸f E) ∈ integralOff T₀)
     (h_places : ∀ w ∈ o, ∀ j : FinPlace E, j ∈ T ↔ j ∈ T₀ ∧ (j = w ∨ star j = w)) :
     let Z := onePlaceVectorFixer (T := T) Sg o d
     Z ∈ Set.Icc F.congruenceSubgroup
       (unitaryLevel P.integers 1 (S.latticeMiddle (LocProd T)).splitGram) ∧
       -- (a)
-      (∀ k : S.latticeStabilizer, S.reduction k ∈ S.fixer Sg d → S.toPlaces T k ∈ Z) ∧
+      (∀ k : S.latticeStabilizer, S.reduction k ∈ S.frameVectorStabilizerAtPlaces Sg d → S.toPlaces T k ∈ Z) ∧
       -- (b)
       F.massIntegral Z *
             F.groupMeasure (unitaryLevel P.integers 1 (S.latticeMiddle (LocProd T)).splitGram) *
@@ -311,11 +311,11 @@ theorem IsFillingData.onePlaceVectorFixer_spec (h : S.IsFillingData T F)
     intro j hj
     have hjw : j = w ∨ star j = w := ((h_places j).1 hj).right
     exact mem_chosenPlacesAndConj.2 ⟨0, w, w.prop, hjw.imp_right fun h_star ↦ by simp [← h_star]⟩
-  let H : Subgroup S.latticeStabilizer := (S.vectorFixer w (d w)).comap S.reduction
+  let H : Subgroup S.latticeStabilizer := (S.residueFrameVectorStabilizer w (d w)).comap S.reduction
   have h_cong : F.congruenceSubgroup.comap p ≤ H := by
     intro k hk
     have h_one : S.reduction k 0 w = 1 := h.reduction_eq_one hwT hk
-    simp [H, vectorFixer, h_one]
+    simp [H, residueFrameVectorStabilizer, h_one]
   have h_lower : F.congruenceSubgroup ≤ H.map p := by
     have h_le_range : F.congruenceSubgroup ≤ p.range :=
       unitaryLevel_le_unitaryLevel_one.trans h_range.ge
@@ -328,9 +328,9 @@ theorem IsFillingData.onePlaceVectorFixer_spec (h : S.IsFillingData T F)
         S.levelPrime 0 ^ 𝔰.r - 1 := by
     have h_ker : p.ker ≤ H := (p.ker_le_comap F.congruenceSubgroup).trans h_cong
     rw [← h_range, ← index_comap, comap_map_eq_self h_ker]
-    exact index_comap_vectorFixer w (d w)
+    exact index_comap_residueFrameVectorStabilizer w (d w)
   let Z : F.IntermediateGroup := ⟨H.map p, h_lower, h_upper⟩
-  refine ⟨Z.prop, fun k hk ↦ ⟨k, mem_fixer.1 hk w hw, rfl⟩, ?_⟩
+  refine ⟨Z.prop, fun k hk ↦ ⟨k, mem_frameVectorStabilizerAtPlaces.1 hk w hw, rfl⟩, ?_⟩
   simpa only [onePlaceVectorFixer, Option.elim_some, Z, H, p] using
     h.massIntegral_mul_le_of_relIndex_eq hT_sub Z h_index
 
@@ -747,7 +747,7 @@ open scoped Classical in
 /-- The product of vector fixers over the selected conjugate pairs and the remaining places. -/
 noncomputable def vectorFixerOnPlaces [WeilData E] {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds]
     (T : Finset (FinPlace E)) [T.StarStable] (Sg : Finset (S.chosenPlaces 0))
-    (d : ∀ w : S.chosenPlaces 0, S.FrameVector w) : Subgroup (S.latticeMiddle (LocProd T)).G :=
+    (d : ∀ w : S.chosenPlaces 0, S.ResidueFrameVectorAtEitherPlace w) : Subgroup (S.latticeMiddle (LocProd T)).G :=
   let blk := conjugatePlaceBlock? Sg
   letI (i : Option Sg) : (placeFiber T blk i).StarStable := conjugatePlaceFiber_starStable Sg i
   (Subgroup.pi .univ fun i : Option Sg ↦
@@ -756,11 +756,11 @@ noncomputable def vectorFixerOnPlaces [WeilData E] {S : BesselSeriesData E 𝔰}
 /-- Let `S` be an admissible filling, `F` a filling datum at `T`, and let the inverse of the level
 `S.ideleM` be integral off `T`. Let `Sg` be a set of chosen places above the first level prime
 (index `0`) and let `d w = (ε, v)` prescribe, for each such place `w`, the frame vector with nonzero
-coordinates `v` modulo `w` if `ε` is false and modulo its conjugate if `ε` is true; `S.fixer Sg d`
+coordinates `v` modulo `w` if `ε` is false and modulo its conjugate if `ε` is true; `S.frameVectorStabilizerAtPlaces Sg d`
 is the group that fixes these vectors for all `w` in `Sg`. The product `Z` of the local fixers lies
 between the congruence subgroup `F.congruenceSubgroup` and the integral unitary group
 `K = unitaryLevel P.integers 1 _` and has two properties. (a) `Z` contains the `T`-component of every
-integral element `k` whose reduction modulo the chosen places lies in `S.fixer Sg d`. (b) With
+integral element `k` whose reduction modulo the chosen places lies in `S.frameVectorStabilizerAtPlaces Sg d`. (b) With
 `ϰ = F.massIntegral` (the mass integral), `vol = F.groupMeasure` (a Haar measure) and `b = S.b`,
 `ϰ(Z) vol(K) (b ^ (6 * 𝔰.k)) ^ #Sg ≤ ϰ(K) vol(Z)`. -/
 theorem IsFillingData.vectorFixerOnPlaces_spec [WeilData E] {S : BesselSeriesData E 𝔰}
@@ -768,13 +768,13 @@ theorem IsFillingData.vectorFixerOnPlaces_spec [WeilData E] {S : BesselSeriesDat
     {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
       (finitePlaceHyperbolicPairs 𝔰)}
     (h : S.IsFillingData T F)
-    (Sg : Finset (S.chosenPlaces 0)) (d : ∀ w : S.chosenPlaces 0, S.FrameVector w)
+    (Sg : Finset (S.chosenPlaces 0)) (d : ∀ w : S.chosenPlaces 0, S.ResidueFrameVectorAtEitherPlace w)
     (hT : (↑S.ideleM⁻¹ : 𝔸f E) ∈ integralOff T) :
     let Z := vectorFixerOnPlaces T Sg d
     Z ∈ Set.Icc F.congruenceSubgroup
       (unitaryLevel P.integers 1 (S.latticeMiddle (LocProd T)).splitGram) ∧
       -- (a)
-      (∀ k : S.latticeStabilizer, S.reduction k ∈ S.fixer Sg d → S.toPlaces T k ∈ Z) ∧
+      (∀ k : S.latticeStabilizer, S.reduction k ∈ S.frameVectorStabilizerAtPlaces Sg d → S.toPlaces T k ∈ Z) ∧
       -- (b)
       F.massIntegral Z *
             F.groupMeasure (unitaryLevel P.integers 1 (S.latticeMiddle (LocProd T)).splitGram) *

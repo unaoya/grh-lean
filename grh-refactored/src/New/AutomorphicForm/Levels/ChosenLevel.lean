@@ -1,7 +1,7 @@
 module
 
 public import Lib.Shimura.HeckeTower.HeckeData
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
+public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
 
 /-!
 # The level at the chosen places and its stabilisers

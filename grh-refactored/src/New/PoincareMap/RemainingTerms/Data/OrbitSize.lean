@@ -33,7 +33,7 @@ Notions from other files:
 * `New.BesselSeriesData.unipotentCovolume`: the number ν that serves as covolume of the unipotent group.
 * `New.BesselSeriesData.HasBoxOverlap` (from `New.PoincareMap.Terms.Cells.Terms`): `γ` joins two boxed archimedean
   points.
-* `New.BesselSeriesData.termDiscNorm`, `New.BesselSeriesData.pairCountScale` (from `New.PoincareMap.Terms.Cells.Terms`):
+* `New.BesselSeriesData.termDiscNorm`, `New.BesselSeriesData.normalizedBesselOrderTimesClassCount` (from `New.PoincareMap.Terms.Cells.Terms`):
   the product over the infinite places of |𝗀(γ)|_v, and the number n_p = #R̄₀ n_X N^(−kf).
 -/
 
@@ -60,11 +60,11 @@ noncomputable def cellRankSecondMoment (j : Fin (𝔰.ϱ + 2)) : ℝ :=
 /-- The bound `τ² (D_j / (n_p (M ^ (2 j' f) x) ^ k)) ^ (1 / 2)`, `j' = min ϱ j`, for one near orbit
 of terms under left and right multiplication by the groups `classUnipotent₀`, of cell rank `j` and
 gauge `x`, in units of the covolume `unipotentCovolume`. Here `τ` is `tailScale`, `D_j` is
-`cellRankSecondMoment j`, `n_p` is `pairCountScale`, `M` is the level `S.M`, `k` is the rank of `X₀`
+`cellRankSecondMoment j`, `n_p` is `normalizedBesselOrderTimesClassCount`, `M` is the level `S.M`, `k` is the rank of `X₀`
 and `f` is the number of infinite places. -/
 noncomputable def orbitBound (j : Fin (𝔰.ϱ + 2)) (x : ℝ) : ℝ :=
   S.tailScale ^ 2 * √(S.cellRankSecondMoment j /
-    (S.pairCountScale * (S.M ^ (2 * min 𝔰.ϱ j * numInfPlaces E) * x) ^ 𝔰.k))
+    (S.normalizedBesselOrderTimesClassCount * (S.M ^ (2 * min 𝔰.ϱ j * numInfPlaces E) * x) ^ 𝔰.k))
 
 variable {S} {γ : S.G E}
 
@@ -108,20 +108,20 @@ lemma cellRankSecondMoment_nonneg [S.HasLevelAndSizeBounds] (j : Fin (𝔰.ϱ + 
     two_le_tailScale (S := S)]
 
 /-- At the top cell rank the orbit bound at `x` is
-`τ² (mainSecondMoment / (pairCountScale M ^ (2 ϱ f k) x ^ k)) ^ (1 / 2)`, where `τ` is `tailScale`,
+`τ² (mainSecondMoment / (normalizedBesselOrderTimesClassCount M ^ (2 ϱ f k) x ^ k)) ^ (1 / 2)`, where `τ` is `tailScale`,
 `M` is the level and `f` is the number of infinite places. -/
 lemma orbitBound_top [S.HasLevelAndSizeBounds] (x : ℝ) : S.orbitBound ⊤ x = S.tailScale ^ 2 *
-    √(S.mainSecondMoment / (S.pairCountScale *
+    √(S.mainSecondMoment / (S.normalizedBesselOrderTimesClassCount *
       (S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k) * x ^ 𝔰.k))) := by
   rw [orbitBound, cellRankSecondMoment, ite_eq_left (by simp), min_eq_left (by simp), mul_pow,
     ← pow_mul]
 
-/-- For admissible data, `pairCountScale` is at most the main second moment. -/
-lemma pairCountScale_le_mainSecondMoment [S.HasLevelAndSizeBounds] :
-    S.pairCountScale ≤ S.mainSecondMoment := by
+/-- For admissible data, `normalizedBesselOrderTimesClassCount` is at most the main second moment. -/
+lemma normalizedBesselOrderTimesClassCount_le_mainSecondMoment [S.HasLevelAndSizeBounds] :
+    S.normalizedBesselOrderTimesClassCount ≤ S.mainSecondMoment := by
   have : Nonempty 𝔰.κ := ⟨𝔰.k₀⟩
-  -- `pairCountScale ≤ identitySecondMoment ≤ τ⁻⁴⁴ mainSecondMoment`, and `τ = tailScale ≥ 1`
-  grw [pairCountScale, ← tailScale_pow_mul_identitySecondMoment_le, identitySecondMoment, sourceDim,
+  -- `normalizedBesselOrderTimesClassCount ≤ identitySecondMoment ≤ τ⁻⁴⁴ mainSecondMoment`, and `τ = tailScale ≥ 1`
+  grw [normalizedBesselOrderTimesClassCount, ← tailScale_pow_mul_identitySecondMoment_le, identitySecondMoment, sourceDim,
     ← S.N_prime.one_le, ← one_le_tailScale, ← NeZero.one_le (n := card S.BesselCoord)]
   simp
 
@@ -134,13 +134,13 @@ lemma HasBoxOverlap.inv_pow_le_orbitBound [S.HasLevelAndSizeBounds] (h_near : S.
     (S.b ^ (𝔰.k ^ 3 * numInfPlaces E))⁻¹ ≤ S.orbitBound ⊤ (S.termDiscNorm γ) := by
   have hb : 1 ≤ S.b := S.one_le_b
   have hM : 2 ≤ S.M := two_le_M
-  have h_pairs : 0 < S.pairCountScale := pairCountScale_pos
+  have h_pairs : 0 < S.normalizedBesselOrderTimesClassCount := normalizedBesselOrderTimesClassCount_pos
   have h_exponent : 23 * (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k) + 270 * 𝔰.n ^ 2 * numInfPlaces E * 𝔰.k ≤
       𝔰.k ^ 3 * numInfPlaces E * 2 := by
     obtain ⟨k₀, hk₀ : 1000 * (2 * 𝔰.ϱ + 2) ^ 9 + k₀ = 𝔰.k⟩ := S.pow_le_k.dest
     rw [← hk₀]
     lia
-  grw [orbitBound_top, ← pairCountScale_le_mainSecondMoment, ← one_le_tailScale, one_pow, one_mul]
+  grw [orbitBound_top, ← normalizedBesselOrderTimesClassCount_le_mainSecondMoment, ← one_le_tailScale, one_pow, one_mul]
   -- compare the squares: the pair count cancels
   refine le_sqrt_of_sq_le ?_
   have h_den : (S.M : ℝ) ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k) * S.termDiscNorm γ ^ 𝔰.k ≤
@@ -284,12 +284,12 @@ lemma pairingBoundConst_le_mul [S.HasLevelAndSizeBounds] :
 `n = 𝔰.n = ϱ + 1`. Here `k` is the rank of `X₀`, `f` is the number of infinite places,
 `τ = tailScale = b ^ (k f / 4)` for the size parameter `b`, `M = p₀ p₁` is the level and
 `vol(Ô) = volÔ E = 2 ^ f / √|disc E|`. With `R̄₀` the reduced image of the Bessel subgroup, `n_X`
-the number of classes and `N = -h(z, z)` the prime `S.N`, `n_p = pairCountScale` is
+the number of classes and `N = -h(z, z)` the prime `S.N`, `n_p = normalizedBesselOrderTimesClassCount` is
 `#R̄₀ n_X N ^ (-k f)`, and `a_* = scaledSiegelConst` is `#R̄₀ n_X` times
 `unipotentOrder = M ^ (f ϱ (2 k + 2 ϱ + 1))` times `siegelConst = (π ^ k / ((k - 1)! N ^ k)) ^ f
 |disc E| ^ (1 / 4) vol(Ô) ^ k`. -/
-lemma two_pow_mul_pairCountScale_mul_le [S.HasLevelAndSizeBounds] :
-    2 ^ (𝔰.k * numInfPlaces E) * (S.pairCountScale * S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k)) ≤
+lemma two_pow_mul_normalizedBesselOrderTimesClassCount_mul_le [S.HasLevelAndSizeBounds] :
+    2 ^ (𝔰.k * numInfPlaces E) * (S.normalizedBesselOrderTimesClassCount * S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k)) ≤
       S.tailScale * (S.scaledSiegelConst * volÔ E ^ 𝔰.n) := by
   -- With `x = 200 f k rd` we have `x ^ 1000 ≤ b`, so `x ^ (4 k f) ≤ τ`. This absorbs the powers of
   -- `2`, `k` and `rd`, and `unipotentOrder` is at least `M ^ (2 ϱ f k)`.
@@ -337,25 +337,25 @@ lemma two_pow_mul_pairCountScale_mul_le [S.HasLevelAndSizeBounds] :
   have h_order : (S.M : ℝ) ^ (2 * 𝔰.ϱ * f * 𝔰.k) ≤ S.unipotentOrder := by
     simpa [unipotentOrder] using pow_le_pow_right₀ hM (by lia : 2 * 𝔰.ϱ * f * 𝔰.k ≤ _)
   grw [scaledSiegelConst, mul_assoc _ S.siegelConst, ← h_siegel, ← h_order, ← h_tail, h_two,
-    pairCountScale]
+    normalizedBesselOrderTimesClassCount]
   exact le_of_eq (by field_simp; ring)
 
 /-- For admissible data, `pairingBoundConst` is at most `(ν τ² / 2)²
-mainSecondMoment / (pairCountScale M ^ (2 ϱ f k))`. Here `ν` is `unipotentCovolume`, `τ` is
+mainSecondMoment / (normalizedBesselOrderTimesClassCount M ^ (2 ϱ f k))`. Here `ν` is `unipotentCovolume`, `τ` is
 `tailScale`, `M` is the level, `ϱ` is the number of hyperbolic planes, `k` is the rank of `X₀` and
 `f` is the number of infinite places. -/
 lemma pairingBoundConst_le [S.HasLevelAndSizeBounds] :
     S.pairingBoundConst ≤ (S.unipotentCovolume * S.tailScale ^ 2 / 2) ^ 2 *
-      (S.mainSecondMoment / (S.pairCountScale * S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k))) := by
+      (S.mainSecondMoment / (S.normalizedBesselOrderTimesClassCount * S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k))) := by
   -- The bound `scaledSiegelConst_le` joins `pairingBoundConst_le_mul` and
-  -- `two_pow_mul_pairCountScale_mul_le`.
+  -- `two_pow_mul_normalizedBesselOrderTimesClassCount_mul_le`.
   have hτ : 2 ≤ S.tailScale := two_le_tailScale
   have h_scale : 0 < S.frameScaleProd := S.frameScaleProd_pos
   have h_degree : 0 < S.besselDegree := S.besselDegree_pos
   have h_const : 0 < 𝔰.openCellConst := 𝔰.openCellConst_pos
   have h_volume : (0 : ℝ) < volÔ E := by rw [volÔ_eq]; positivity [rootDiscr_pos E]
   have h_moment : 0 ≤ S.mainSecondMoment := mainSecondMoment_nonneg
-  have h_pairs : 0 < S.pairCountScale := pairCountScale_pos
+  have h_pairs : 0 < S.normalizedBesselOrderTimesClassCount := normalizedBesselOrderTimesClassCount_pos
   have hM : 2 ≤ S.M := two_le_M
   have hb : 0 < S.b := b_pos
   have h_small : S.b⁻¹ ^ 9 ≤ 1 := pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ S.one_le_b)
@@ -364,11 +364,11 @@ lemma pairingBoundConst_le [S.HasLevelAndSizeBounds] :
     _ ≤ S.tailScale * (card S.BesselCoord ^ 2 /
         (S.besselDegree * 𝔰.openCellConst ^ numInfPlaces E * S.frameScaleProd ^ 2)) *
         (2 ^ (𝔰.k * numInfPlaces E) *
-          (S.pairCountScale * S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k))) := by
+          (S.normalizedBesselOrderTimesClassCount * S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k))) := by
       grw [pairingBoundConst_le_mul]
       exact le_of_eq (by ring)
     _ ≤ 2 * S.tailScale ^ 2 * S.unipotentCovolume ^ 2 * S.mainSecondMoment := by
-      grw [two_pow_mul_pairCountScale_mul_le, HasLevelAndSizeBounds.scaledSiegelConst_le, h_small]
+      grw [two_pow_mul_normalizedBesselOrderTimesClassCount_mul_le, HasLevelAndSizeBounds.scaledSiegelConst_le, h_small]
       exact le_of_eq (by field_simp; ring)
     _ ≤ _ := by
       have h_eight : 8 ≤ S.tailScale ^ 2 := by
@@ -390,20 +390,20 @@ lemma prod_pairingBoundSq_le [S.HasLevelAndSizeBounds] (h_one_le : 1 ≤ S.termD
           (card (S.besselSystem v).Index) ≤
       (S.unipotentCovolume * S.orbitBound ⊤ (S.termDiscNorm γ) / 2) ^ 2 := by
   have h_const : 0 ≤ S.mainSecondMoment /
-    (S.pairCountScale * S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k)) :=
-    div_nonneg mainSecondMoment_nonneg (mul_nonneg pairCountScale_pos.le (by positivity))
+    (S.normalizedBesselOrderTimesClassCount * S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k)) :=
+    div_nonneg mainSecondMoment_nonneg (mul_nonneg normalizedBesselOrderTimesClassCount_pos.le (by positivity))
   have h_norm : 0 < S.termDiscNorm γ := one_pos.trans_le h_one_le
   have h_exponent : 𝔰.k ≤ 10 ^ 5 * 𝔰.n ^ 4 + (𝔰.k - 1) := by
     grind [Nat.pow_pos (n := 4) 𝔰.ϱ.succ_pos]
   calc
     _ ≤ (S.unipotentCovolume * S.tailScale ^ 2 / 2) ^ 2 *
-        (S.mainSecondMoment / (S.pairCountScale * S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k))) /
+        (S.mainSecondMoment / (S.normalizedBesselOrderTimesClassCount * S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k))) /
           S.termDiscNorm γ ^ 𝔰.k := by
       rw [prod_pairingBoundSq_eq]
       exact div_le_div₀ (by positivity) pairingBoundConst_le (by positivity)
         (pow_le_pow_right₀ h_one_le h_exponent)
     _ = _ := by
-      rw [orbitBound_top, ← mul_assoc S.pairCountScale, ← div_div S.mainSecondMoment (_ * _),
+      rw [orbitBound_top, ← mul_assoc S.normalizedBesselOrderTimesClassCount, ← div_div S.mainSecondMoment (_ * _),
         div_pow, div_pow, mul_pow, mul_pow, mul_pow,
         Real.sq_sqrt (div_nonneg h_const (by positivity))]
       ring

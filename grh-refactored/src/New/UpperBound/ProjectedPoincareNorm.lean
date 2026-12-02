@@ -3,8 +3,8 @@ module
 public import New.UpperBound.ProjectedPoincare
 public import New.UpperBound.Size.CompositeLiftSize
 public import New.ThetaLift.LowerRow.GoodProjectionLifts
-public import New.NumberTheory.Size.PrimeLossBounds
-public import New.NumberTheory.Size.PrimeSumRemainder
+public import New.NumberTheory.PrimeSums.PrimeLossBounds
+public import New.NumberTheory.PrimeSums.PrimeSumRemainder
 public import New.AutomorphicForm.General.ExponentialSupremum
 
 /-!

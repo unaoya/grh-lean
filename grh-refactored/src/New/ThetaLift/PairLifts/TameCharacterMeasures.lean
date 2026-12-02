@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
+public import New.NumberTheory.Twists.TameCharacters
 public import New.ThetaLift.Chains.AdmissibleTranslateCombinations
 
 /-! # Integral measures evaluated at tame characters -/

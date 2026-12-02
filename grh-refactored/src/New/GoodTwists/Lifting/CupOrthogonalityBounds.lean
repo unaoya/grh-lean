@@ -3,7 +3,7 @@ module
 public import Lib.General.Algebra.IntegralPowerSeries
 public import New.GoodTwists.Lifting.CutExponentBounds
 public import New.GoodTwists.Lifting.FewLowJumps
-public import New.GoodTwists.Lifting.TameCharts
+public import New.GoodTwists.Lifting.TameChartRestriction
 
 /-!
 # From sides to lattices: few low jumps, b-letters and tame types
@@ -44,17 +44,19 @@ Notions from other files:
 Over Q_p, take potentially crystalline lattices of tame inertial type with weights in two windows
 small against p. For these, a power of p makes Bloch–Kato classes cup to zero with those of
 congruent dual lattices. The exponent, used in the Selmer bound, depends on the sizes of the types
-and windows but not on the ramification index. Small ramification, the tame potentially
-Barsotti–Tate case and Kisin modules with descent data for generic tame types are treated in the
-literature. Related work: Iovita–Marmora, Continuity of the finite Bloch–Kato cohomology, 2015;
+and windows but not on the ramification index (`New.Lift.hasCupExponent_of_isTameType`).
+Small ramification, the tame potentially Barsotti–Tate case and Kisin modules with descent data for
+generic tame types are treated in the literature. Related work: Iovita–Marmora, Continuity of the
+finite Bloch–Kato cohomology, 2015;
 Nekovář, Compatibility of arithmetic and algebraic local constants II, 2018; Le–Le Hung–Levin–Morra,
 Local models for Galois deformation rings, 2023.
 
 Work over unramified p-adic fields with p ≥ 5, where p divides no non-zero integer near 0 or the
 large weights. There, crystalline classes modulo those cupping to zero with congruent dual lattices
 have length O(1 + large weight/p) per low weight plus O(rank × (window width + 1)), times the
-residue degree and the length of O/p, and zero length absent small negative weights. This bounds the
-loss above p in the Selmer bound. No loss for weights below p−1, exact Breuil–Kisin sequences for
+residue degree and the length of O/p, and zero length under the jump exclusions in
+`New.Lift.KummerChart.dualDefect_eq_zero_and_dualDefect_le`. This bounds the loss above p in the
+Selmer bound. No loss for weights below p−1, exact Breuil–Kisin sequences for
 weights of one sign, and torsion located by weights modulo p are known in the literature. Related
 work: Iovita–Marmora, Continuity of the finite Bloch–Kato cohomology, 2015; Čoupek–Gazaki–Marmora,
 Exactness of Breuil–Kisin functors, 2026; Gao–Liu, Integral filtered Sen theory and applications,
@@ -125,10 +127,9 @@ cannot both lie in `-[b, b + W]`. -/
 lemma FitsWindows.neg_add_sub_one_le {η b W : ℕ} {ε : ℤˣ} {V V' : Finset ℤ}
     (hV : FitsWindows η (-ε) b W V) (hV' : FitsWindows η ε b W V') (hηb : η ≤ b)
     {v v' : ℤ} (hv : v ∈ V) (hv' : v' ∈ V') : -(v + v') - 1 ≤ b + (W + η : ℕ) := by
-  have h_window : (-η ≤ v ∧ v ≤ η) ∨ (-(ε : ℤ) = 1 ∧ b ≤ v ∧ v ≤ b + W) ∨
-      (-(ε : ℤ) = -1 ∧ b ≤ -v ∧ -v ≤ b + W) := hV v hv
-  have h_window' : (-η ≤ v' ∧ v' ≤ η) ∨ ((ε : ℤ) = 1 ∧ b ≤ v' ∧ v' ≤ b + W) ∨
-      ((ε : ℤ) = -1 ∧ b ≤ -v' ∧ -v' ≤ b + W) := hV' v' hv'
+  have h := hV.neg_add_le_max_of_opposite hV' hv hv'
+  have h_max : max (2 * (η : ℤ)) ((b : ℤ) + W + η) ≤ b + (W + η : ℕ) :=
+    max_le (by omega) (by omega)
   omega
 
 /-- Let `P` pair the lattices of the sides `S` and `S'`. The jumps at the letter `i` of the side
@@ -138,8 +139,9 @@ lemma KummerChart.le_of_mem_jumpSet_tateDualSide {S S' : k.PairingSide ⟨O, ζ�
     (P : S.SidePairing S') {i : k.Letter} {B : ℤ} (hB : 0 ≤ B)
     (h_le : ∀ v ∈ S.jumpSet i, ∀ v' ∈ S'.jumpSet i, -(v + v') - 1 ≤ B)
     (u : ℤ) (hu : u ∈ P.tateDualSide.jumpSet i) : u ≤ B := by
-  simp only [mem_insert, mem_image, mem_image₂] at hu
-  grind
+  obtain rfl | ⟨v, hv, v', hv', rfl⟩ := P.mem_tateDualSide_jumpSet_iff.1 hu
+  · exact hB
+  · exact h_le v hv v' hv'
 
 open scoped Classical in
 /-- Write `ω(i)` for the Teichmüller lift `k.letterTeich i` and `θ` for Fontaine's map `theta` from
@@ -427,83 +429,6 @@ lemma KummerChart.hasCupExponent_sparse_thick [TopologicalSpace Γ] (k : KummerC
     fun _ _ P c ↦ P.isScaledCupCoboundary_sparse_thick hη hU hU' hG hJ h_sparse
       h_unramified_or_sign h_depth hM c ⟨x, hx⟩
 
-/-- Let `Γ → Gp p` be injective. Restricting a lattice `Y` to the subgroup `k.subgroup` of a chart
-does not change the operator `linearFrob` of `(s, m)` on the potentially crystalline periods. -/
-lemma KummerChart.linearFrob_comp_subtype (h_inj : Injective Γ.overGp.toGp)
-    (Y : GalLattice O Γ) (s : k.subgroup) (m : ℕ) :
-    linearFrob (MonoidHom.comp Y.ρ k.subgroup.subtype) s m = linearFrob Y.ρ s m := by
-  have Dpcris_eq : Dpcris (MonoidHom.comp Y.ρ k.subgroup.subtype) = Dpcris Y.ρ := by
-    rw [Dpcris, Dpcris, ← map_nearOne k.subgroup.subtype h_inj OverGp.isOpen_range]
-    rfl
-  rw [linearFrob, linearFrob, Dpcris_eq]
-  rfl
-
-/-- Let `Γ → Gp p` be bijective, let `d` be a tame chart with subgroup `d.subgroup` and ramification
-index `d.e`, and let `Y` be potentially crystalline. The elements `s` of inertia
-(`IsWeilPair (toGp s) 0`) act on the periods of `Y` by `linearFrob Y.ρ s 0`. If `X ^ d.e - 1` kills
-all these operators (`IsKilledBy`), then those of inertia elements in `d.subgroup` are trivial. -/
-lemma TameChart.linearFrob_eq_one (d : TameChart Γ) (h_bij : Bijective Γ.overGp.toGp)
-    {Y : GalLattice O Γ} (hY : IsPotentiallyCrystalline Y.ρ)
-    (h_killed : ∀ s : Γ, IsWeilPair (toGp s) 0 → IsKilledBy Y.ρ s 0 (X ^ d.e - 1))
-    (s : d.subgroup) (hs : IsWeilPair (toGp (s : Γ)) 0) : linearFrob Y.ρ s 0 = 1 := by
-  -- On inertia `β = linearFrob Y.ρ · 0` is a homomorphism with open kernel that is killed by `d.e`.
-  -- By tame inertia theory it is trivial on the stabiliser of the root `d.ϖ` of the uniformiser
-  -- in inertia, which contains the inertia elements of `d.subgroup`.
-  let J : Γ.G ≃* Gp p := .ofBijective toGp h_bij
-  have toGp_symm (g : Gp p) : toGp (J.symm g) = g := J.apply_symm_apply g
-  have weil (g : inertiaGroup (Gp p) (intQpBar p)) : IsWeilPair (toGp (J.symm g)) 0 := by
-    simpa only [toGp_symm] using isWeilPair_zero_iff.2 g.prop
-  let β : inertiaGroup (Gp p) (intQpBar p) →* End Bmax (TensorProduct ℤ_[p] Bmax Y) :=
-    { toFun g := linearFrob Y.ρ (J.symm g) 0
-      map_one' := by simpa using linearFrob_pow hY d.isWeilPair_tameGen 0
-      map_mul' g g' := by simpa using linearFrob_mul hY (weil g) (weil g') }
-  have ker_open : β.ker.IsOpen := by
-    refine β.ker.isOpen_of_mem_nhds (g := 1) ?_
-    filter_upwards [continuous_subtype_val.tendsto 1
-      (mem_comap'.1 hY.eventually_linearFrob_eq_one)] with g hg using hg (toGp_symm g) (weil g)
-  have β_pow (g : inertiaGroup (Gp p) (intQpBar p)) : β g ^ d.e = 1 := by
-    simpa [β, sub_eq_zero] using (h_killed _ (weil g)).2
-  have stabilizer_le : MulAction.stabilizer (inertiaGroup (Gp p) (intQpBar p)) d.ϖ ≤ β.ker :=
-    (isLocalGalois_padic.tame_inertia isUniformiser_ell (valuation_natCast_eq_one d.tame)
-      d.varpi_pow_eq β ker_open β_pow).left
-  simpa [β] using (stabilizer_le (d.apply_varpi s) : β ⟨J s, isWeilPair_zero_iff.1 hs⟩ = 1)
-
-/-- Descent along a tame chart. Let `Γ → Gp p` be a surjective open embedding, `F` any filter on
-`Γ`, and `d` a tame chart with subgroup `d.subgroup` and ramification index `d.e`. Let the lattice
-`Y` lie in `InClass F K U`: its periods fixed near `1` and on a set of `F` span, its jumps at each
-embedding `g` lie in `U g`, and each polynomial allowed by `K s` kills `s` on the periods, for `s`
-in inertia. If `K s` allows `X ^ d.e - 1` at every `s` in inertia, then `Y` is crystalline over
-`d.subgroup` with jumps in `U`: it lies in the class of the filter of the sets containing
-`d.subgroup` and the empty relation `⊥`. -/
-lemma TameChart.inClass_of_pow_sub_one [TopologicalSpace Γ]
-    (ho : IsOpenEmbedding Γ.overGp.toGp) {F : Filter Γ}
-    (d : TameChart Γ) (h_surj : Surjective Γ.overGp.toGp)
-    {K : Γ → O[X] → Prop} (hK : ∀ s : Γ, IsWeilPair (toGp s) 0 → K s (X ^ d.e - 1))
-    (Y : GalLattice O Γ) (hY : InClass F K U Y) : InClass (map d.subgroup.subtype ⊤) ⊥ U Y := by
-  have h_inertia (s : d.subgroup) (hs : IsWeilPair (toGp s) 0) :
-      linearFrob (MonoidHom.comp Y.ρ d.subgroup.subtype) s 0 = 1 := by
-    rw [d.linearFrob_comp_subtype ho.injective, d.linearFrob_eq_one ⟨ho.injective, h_surj⟩
-      hY.isPotentiallyCrystalline (fun t ht ↦ hY.isKilledBy_of_isWeilPair (hK t ht) ht) s hs]
-  -- A potentially crystalline lattice on which inertia acts trivially is crystalline.
-  have h_adm : IsAdmissible Y.ρ (map d.subgroup.subtype ⊤) :=
-    (isAdmissible_comp_iff d.subgroup.subtype OverGp.isOpen_range).1
-      ((hY.isPotentiallyCrystalline.comp d.subgroup.subtype).isCrystalline_of_inertia_fixes
-        h_inertia)
-  exact ⟨h_adm.mono (sup_le d.nearOne_le le_rfl), hY.mem_of_jump_ne_zero, fun _ _ ↦ False.elim⟩
-
-/-- If `Γ` maps onto `Gp p` and the number `r` is less than the prime `p`, there is a tame chart
-whose ramification index is the least common multiple of the `p ^ i - 1` for `1 ≤ i ≤ r`. -/
-lemma exists_tameChart_e_eq_lcm (h_surj : Surjective Γ.overGp.toGp) (hr : r < p) :
-    ∃ d : TameChart Γ, d.e = (Icc 1 r).lcm fun i : ℕ ↦ p ^ i - 1 := by
-  refine exists_tameChart h_surj ⟨r.factorial, r.factorial_pos⟩
-    (fun h_dvd ↦ hr.not_ge (l.out.dvd_factorial.1 h_dvd)) (Finset.lcm_dvd fun i hi ↦ ?_)
-  exact Nat.pow_sub_one_dvd_pow_sub_one p (Nat.dvd_factorial (by grind) (mem_Icc.1 hi).2)
-
-/-- The number `differentBound` of a tame chart is at most `1`, since `p` does not divide the
-ramification index. -/
-lemma TameChart.differentBound_le_one (d : TameChart Γ) : d.differentBound ≤ 1 := by
-  grind [KummerChart.differentBound, padicValNat.eq_zero_of_not_dvd d.tame]
-
 /-- If `b + n < q`, then `q` divides no nonzero integer within distance `n` of `0`, `b` or `-b`. -/
 lemma noMultipleNear_of_add_lt {q n b : ℕ} (h_lt : b + n < q) : NoMultipleNear q n b :=
   fun _ hy_ne hy_near h_dvd ↦ hy_ne (Int.eq_zero_of_abs_lt_dvd h_dvd (by grind))
@@ -511,18 +436,14 @@ lemma noMultipleNear_of_add_lt {q n b : ℕ} (h_lt : b + n < q) : NoMultipleNear
 /-- An element of `[-η, η] ∪ ε [b, b + W]` is at most `b + W + η`. -/
 lemma FitsWindows.le_add_add {η b W : ℕ} {ε : ℤˣ} {V : Finset ℤ}
     (hV : FitsWindows η ε b W V) {u : ℤ} (hu : u ∈ V) : u ≤ b + W + η := by
-  grind
+  simpa only [Nat.cast_add, add_assoc] using hV.le_add (W := W + η) le_rfl hu
 
 /-- Let the set `V` lie in `[-η, η] ∪ -ε [b, b + W]` and `V'` in `[-η, η] ∪ ε [b, b + W]`, for a
 sign `ε`. At most one of `v ∈ V` and `v' ∈ V'` is below `-η`, so `-(v + v') ≤ b + W + 2 η`. -/
 lemma FitsWindows.neg_add_le_of_opposite {η b W : ℕ} {ε : ℤˣ} {V V' : Finset ℤ}
     (hV : FitsWindows η (-ε) b W V) (hV' : FitsWindows η ε b W V') {v v' : ℤ}
     (hv : v ∈ V) (hv' : v' ∈ V') : -(v + v') ≤ b + W + 2 * η := by
-  have h_window : (-η ≤ v ∧ v ≤ η) ∨ (-(ε : ℤ) = 1 ∧ b ≤ v ∧ v ≤ b + W) ∨
-      (-(ε : ℤ) = -1 ∧ b ≤ -v ∧ -v ≤ b + W) := hV v hv
-  have h_window' : (-η ≤ v' ∧ v' ≤ η) ∨ ((ε : ℤ) = 1 ∧ b ≤ v' ∧ v' ≤ b + W) ∨
-      ((ε : ℤ) = -1 ∧ b ≤ -v' ∧ -v' ≤ b + W) := hV' v' hv'
-  omega
+  exact (hV.neg_add_le_max_of_opposite hV' hv hv').trans <| max_le (by omega) (by omega)
 
 /-- Let `Γ → Gp p = Gal(ℚ̄_p / ℚ_p)` be a surjective open embedding. For each `s` in inertia let
 `K s` be a tame type: it holds for `X ^ e - 1`, with `e` the least common multiple of the
@@ -533,7 +454,10 @@ allowed by `K s` kills `s` on its periods, for `s` in inertia. Let `L` lie in th
 `s ↦ K s⁻¹`. If `U` and `U'` lie at each embedding in `[-η, η]` and in the opposite far windows
 `∓ε [b, b + W]`, and `p > b + 6 (W + η) + r² (N + 1)² + 2`, then
 `p ^ (3 r² (N + 1)² + 150 (η + W + 1))` times any crystalline cocycle of `L` has cup product a
-coboundary with every crystalline cocycle of a lattice in `InClass F K U` paired with `L`. -/
+coboundary with every crystalline cocycle of a lattice in `InClass F K U` paired with `L`.
+The window contribution before rounding is
+`3 * (8 * (6 * (η + W)) + 4) * d.differentBound` for the tame chart `d`.
+The bound `d.differentBound ≤ 1` gives the displayed `150 * (η + W + 1)`. -/
 lemma hasCupExponent_of_isTameType [TopologicalSpace Γ] (ho : IsOpenEmbedding Γ.overGp.toGp)
     (h_surj : Surjective Γ.overGp.toGp) {F : Filter Γ} {K : Γ → O[X] → Prop}
     (hL : InClass F (fun s : Γ ↦ K s⁻¹) U' L)

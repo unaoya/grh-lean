@@ -2,7 +2,7 @@ module
 
 public import Lib.General.Groups.BesselGroups
 public import Lib.Adelic.Unitary.ResidueData
-public import Lib.ClassField.HeckeCharacter.TameModulus
+public import Lib.Weil.ExchangeCharacters.TameModulus
 
 /-!
 # Block triangular levels and characters
@@ -40,25 +40,27 @@ lemma mem_parabolic_of_mem_blockParabolicResidueLevel {E n I J B : Type} [Field 
     exact one_mem _
   | inr i => exact h
 
-/-- The character obtained by applying the given tame characters to the determinants of
-the indicated diagonal blocks. -/
-def blockDiagonalDetChar {E n I J B L : Type} [Field E] [CMType E]
-    [Fintype n] [DecidableEq n] [LinearOrder B] [Fintype I] [Fintype J] [Fintype L]
-    (w : I ⊕ J → FinPlace E) (block : n → B) (selected : L → B)
-    (ψ : ∀ (i : I ⊕ J), L → MulChar (ResField (w i)) ℂ) :
-    blockParabolicResidueLevel w block →* ℂ :=
-  ∏ i : I ⊕ J, ∏ l : L, (ψ i l).toMonoidHom.comp
+/-- The product of tame characters on the indicated diagonal determinants of upper triangular
+block matrices. -/
+def blockDiagonalDetChar {E n I B L : Type} [Field E] [CMType E]
+    [Fintype n] [DecidableEq n] [LinearOrder B] [Fintype I] [Fintype L]
+    (w : I → FinPlace E) (block : n → B) (selected : L → B)
+    (ψ : ∀ i : I, L → MulChar (ResField (w i)) ℂ)
+    {S : Subgroup (∀ i : I, GL n (ResField (w i)))}
+    (hS : ∀ g ∈ S, ∀ i, g i ∈ parabolic block) : S →* ℂ :=
+  ∏ i : I, ∏ l : L, (ψ i l).toMonoidHom.comp
     (detMonoidHom.comp ((coeHom _).comp ((blockHom block (selected l)).comp
-      ((Pi.evalMonoidHom _ i).restrict fun _ hg ↦ mem_parabolic_of_mem_blockParabolicResidueLevel hg i))))
+      ((Pi.evalMonoidHom _ i).restrict fun _ hg ↦ hS _ hg i))))
 
 /-- Evaluate the residual character as the product of its block determinant values. -/
-lemma blockDiagonalDetChar_apply {E n I J B L : Type} [Field E] [CMType E]
-    [Fintype n] [DecidableEq n] [LinearOrder B] [Fintype I] [Fintype J] [Fintype L]
-    (w : I ⊕ J → FinPlace E) (block : n → B) (selected : L → B)
-    (ψ : ∀ (i : I ⊕ J), L → MulChar (ResField (w i)) ℂ)
-    (g : blockParabolicResidueLevel w block) :
-    blockDiagonalDetChar w block selected ψ g =
-      ∏ i : I ⊕ J, ∏ l : L, ψ i l ((g.val i).val.toSquareBlock block (selected l)).det := by
+lemma blockDiagonalDetChar_apply {E n I B L : Type} [Field E] [CMType E]
+    [Fintype n] [DecidableEq n] [LinearOrder B] [Fintype I] [Fintype L]
+    (w : I → FinPlace E) (block : n → B) (selected : L → B)
+    (ψ : ∀ i : I, L → MulChar (ResField (w i)) ℂ)
+    {S : Subgroup (∀ i : I, GL n (ResField (w i)))}
+    (hS : ∀ g ∈ S, ∀ i, g i ∈ parabolic block) (g : S) :
+    blockDiagonalDetChar w block selected ψ hS g =
+      ∏ i : I, ∏ l : L, ψ i l ((g.val i).val.toSquareBlock block (selected l)).det := by
   simp only [blockDiagonalDetChar, MonoidHom.finsetProd_apply]
   rfl
 

@@ -3,7 +3,7 @@ module
 public import New.ThetaLift.PairLifts.CharacterLiftNorm
 public import New.AutomorphicForm.FormSpaces.ClassNumberBounds
 public import New.AutomorphicForm.General.ClassCount
-public import New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm
+public import New.NumberTheory.Levels.LevelM.ArchimedeanGeneratorNorm
 public import New.ThetaLift.DescentPair.AuxiliaryPair
 public import Lib.Weil.DualPair.KernelLaws
 

@@ -1,6 +1,6 @@
 module
 
-public import New.YoungDiagram.SteepParameters
+public import New.DiscreteSeries.SteepParameters
 public import Lib.General.LinearAlgebra.MatricesNearIdentity
 
 /-!

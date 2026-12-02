@@ -1,32 +1,33 @@
 module
 
+public import New.ThetaLift.Characters.LiftCharacters
 public import New.ThetaLift.Chains.Gluing
-public import New.NumberTheory.Fields.SplitLevel.EmbeddedMatrices
-public import Lib.ClassField.Avatar.HeckeBaseChange
-public import Lib.ClassField.HeckeCharacter.TameModulus
+public import Lib.GaloisRep.LocalGlobal.HeckeBaseChange
+public import Lib.Weil.ExchangeCharacters.TameModulus
+public import New.NumberTheory.Levels.LevelN.EmbeddedMatrices
 public import Lib.GLn.Branching.IntegralMap
 public import Lib.Weil.DualPair.LevelModulus
 public import New.AutomorphicForm.Levels.ChosenLevel
 public import New.AutomorphicForm.Spaces.LiftTowerGrading
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
-public import New.Setting.ResidueCharacterOrder
-public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
+public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
+public import New.Setting.Sizes.ResidueCharacterOrder
+public import New.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import New.ThetaLift.Chains.LiftChains
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
-public import New.Setting.ScaleAndTowerBounds
-public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
+public import New.NumberTheory.Sizes.ArithmeticScaleBounds
+public import New.Setting.Sizes.ScaleAndTowerBounds
+public import New.NumberTheory.Twists.TameCharacters
+public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import New.YoungDiagram.Indices.RowIndices
 public import Lib.General.FiniteGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
+public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import New.ThetaLift.UpperRow.LiftLawsModuloN
-public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights.Weights
-public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
+public import New.NumberTheory.Levels.LevelN.SquarefreeIdeles
 public import New.AutomorphicForm.Spaces.GradedLattices
 public import New.ThetaLift.Chains.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
@@ -34,9 +35,9 @@ public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.Adelic.Unitary.NegativeSignCounts
 public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import Lib.Weil.DualPair.WeilAction
-public import New.NumberTheory.Fields.SplitLevel.Residues
+public import New.NumberTheory.Levels.LevelN.Residues
 public import New.AutomorphicForm.Levels.SourceForms
-public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
+public import New.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import New.ThetaFunction.SpaceTheta.ResolutionProducts
 public import New.ThetaFunction.SpaceTheta.VacuumData
 
@@ -58,7 +59,8 @@ namespace New.Data
 
 variable {P : Parameters} (D : Data P) (j : ℕ) {w : FinPlace D.E}
 
-/-- Explicit bound for the number of boxes in the tall columns at the last space. -/
+/-- The bound `card D.Φ * (D.n D.m)^2 * D.gap` for the number of boxes in the tall columns of
+the final diagram. The sum in the definition assigns the same bound to each infinite place. -/
 def tallColumnBoxBound : ℕ := ∑ _ : D.Φ, D.n D.m * (D.n D.m * D.gap)
 
 /-- The branching norm exponent `6 l log l`, where `l` bounds the number of tall-column boxes. -/
@@ -100,8 +102,8 @@ lemma tallColumnBoxBound_spec :
   · exact Nat.mul_le_mul (by grind) (D.columnsY_le τ (mem_Ico.1 hu).1)
   · exact Nat.mul_le_mul_right _ (by grind [Nat.card_Ico])
 
-/-- The columns that lose a box and the columns that keep their height partition the source
-diagram. -/
+/-- The identity `(cols - kept) + kept = cols` partitions the source columns into those that
+lose a box and those that keep their height. -/
 lemma branchingColumnSplit :
     (D.columnCount - fun _ ↦ D.keptColumns) + (fun _ ↦ D.keptColumns) = D.columnCount :=
   tsub_add_cancel_of_le fun τ u ↦ D.keptColumns_le_columnCount τ u

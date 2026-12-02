@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
+public import New.NumberTheory.Twists.TameCharacters
 
 /-!
 # Columns of the definite weights

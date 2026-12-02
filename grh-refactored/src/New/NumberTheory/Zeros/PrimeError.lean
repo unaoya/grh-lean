@@ -1,7 +1,7 @@
 module
 
 public import Lib.Analytic.EntireLFunction
-public import New.NumberTheory.Size.VonMangoldtSums
+public import New.NumberTheory.PrimeSums.VonMangoldtSums
 
 /-!
 # A weighted prime-counting error term and its poles at zeros of L-functions

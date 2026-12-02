@@ -4,8 +4,8 @@ public import New.AutomorphicForm.General.GaugeBounds
 public import New.UpperBound.Divisibility.LevelPrime.ColengthAtLevel
 public import New.UpperBound.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation
 public import New.UpperBound.Divisibility.LevelPrime.ValuationAtLevel
-public import New.NumberTheory.Size.PrimeLossBounds
-public import New.YoungDiagram.TargetParameter
+public import New.NumberTheory.PrimeSums.PrimeLossBounds
+public import New.YoungDiagram.Grids.TargetParameter
 
 /-!
 # The divisibility of the composite lift at each prime

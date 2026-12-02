@@ -393,10 +393,9 @@ lemma hasInverseVolumeLowerBound_of_notMem (hF : IsCutBessel F rep ρ s b F₀ f
     (hT : L ^ (11 * 𝔰.n) ≤ T) (hτ : T⁻¹ ≤ τ / 2) {x : 𝔰.G₁} (hx : x ∉ positionBall 𝔰 T) :
     hF.complexData.HasInverseVolumeLowerBound j p q F x (.ofReal τ ^ 2)⁻¹ := by
   rintro y ⟨hy, near_p, near_q⟩
-  have h_indices := hF.dualNormLowerBoundIndices_nonempty hj hp hq hT hx hy near_p near_q
-  let a := firstDualNormLowerBoundIndex h_indices
-  obtain ⟨ha, h_depth⟩ : j ≤ a.val ∧ T ^ 2 ≤ infDualInducedNormSqSum a y (y * x) :=
-    firstDualNormLowerBoundIndex_spec h_indices
+  obtain ⟨a, h_mem⟩ := hF.dualNormLowerBoundIndices_nonempty hj hp hq hT hx hy near_p near_q
+  obtain ⟨ha, h_depth⟩ : j ≤ a.val ∧ T ^ 2 ≤ infDualInducedNormSqSum a y (y * x) := by
+    simpa only [dualNormLowerBoundIndices, mem_filter, mem_univ, true_and] using h_mem
   have T_pos : 0 < T := (pow_pos (by linarith [hF.four_le]) _).trans_le hT
   have τ_pos : 0 < τ := by linarith [inv_pos.2 T_pos]
   have h_le : (τ ^ 2)⁻¹ ≤ infDualInducedNormSqSum a y (y * x) / π :=

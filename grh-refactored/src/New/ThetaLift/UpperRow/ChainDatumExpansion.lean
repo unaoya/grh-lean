@@ -1,5 +1,6 @@
 module
 
+public import New.NumberTheory.Sizes.LevelPrimes
 public import New.AutomorphicForm.SourceForms.RamificationProjection
 public import New.ThetaLift.UpperRow.TranslationSupport
 
@@ -80,7 +81,7 @@ lemma eq_zero_of_poleColumn_mem_integralBox {j : ℕ} {y : D.X (j + 1) → D.piN
   intro w
   have h_entry : Valued.v (poleColumn (D.InitIndex j) y (k, Sum.inr ()) w) ≤ 1 :=
     idem_mul_mem_Ô.1 (mem_integralBox.1 hy (k, Sum.inr ())) w (.inl w.2)
-  simpa [poleColumn] using h_entry
+  simpa [poleColumn_eq] using h_entry
 
 /-- Let `t` be a tuple of translations that is admissible for `ϑ.normQ`, the product of the norms of
 the places in the set of the tame character `ϑ`. Gluing the `i`-th double lift means summing, over
@@ -105,9 +106,8 @@ lemma vacuumProjFinPart_gluedDoubleLiftDatum (ϑ : D.TameChar) {t : D.Translatio
       (Subtype.ext_iff.1 (D.vacuumProjFinPart_translateDatum ϑ ht j)) y)
   simp only [gluedDoubleLiftDatum, doubleLiftGluing, LinearMap.sum_apply, map_sum, map_tmul, h_proj]
   rw [Fintype.sum_eq_single 0]
-  · unfold poleColumn poleRow
-    simp [← Pi.zero_def, residueOverN, heisenbergFinPart, LinearMap.restrict_apply,
-      finHeisenbergOp, stdLattice.semichar]
+  · simp [poleColumn_eq, poleRow_eq, ← Pi.zero_def, residueOverN, heisenbergFinPart,
+      LinearMap.restrict_apply, finHeisenbergOp, stdLattice.semichar]
   · exact fun y hy ↦ by simp [mt D.eq_zero_of_poleColumn_mem_integralBox hy]
 
 /-- Let the tuple of translations `t` vanish at the places above `N` and let the matrix `z` vanish

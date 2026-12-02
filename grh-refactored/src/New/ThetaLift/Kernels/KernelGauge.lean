@@ -3,7 +3,7 @@ module
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.Weil.DualPair.KernelLaws
-public import New.NumberTheory.Fields.WeilData
+public import New.NumberTheory.Field.WeilData
 
 /-!
 # Kernel data with a given p-adic gauge bound

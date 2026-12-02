@@ -37,8 +37,11 @@ structure IsPointLift (Y : ∀ i : O.ChosenIndex, Matrix n r (ResField (O.placeA
       (ResField (O.placeAt (Sum.inr i))) e =
       inclMatrix (ResField (O.placeAt (Sum.inr i))) O.incl
 
-/-- Complete the prescribed columns at the chosen places and the prescribed rows at the twist
-places in the supplied coordinate orders. -/
+/-- At a chosen place, complete the prescribed columns `Y i` so that they occupy the positions
+`chosenPositions (.inl j)`. At a twist place, complete the columns of the inclusion matrix of
+`O.incl` in the positions `twistPositions (.inl j)`, and transpose to specify those rows.
+`pointLift` passes this family to `liftResidue`, which is supported on the level places and their
+conjugates. -/
 noncomputable def pointLiftResidueFamily {m t u : ℕ} (order : Fin m ≃ n)
     (chosenPositions : r ⊕ Fin t ≃ n) (twistPositions : r ⊕ Fin u ≃ n)
     {Y : ∀ i : O.ChosenIndex, Matrix n r (ResField (O.placeAt (Sum.inl i)))}

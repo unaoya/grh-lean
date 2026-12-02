@@ -31,7 +31,7 @@
 <li><p>補題 <a class="ref" href="#lem:PM-HS-onesub">3.8.3</a>：<span class="math inline">\(1 - pq = p(1 - q) + (1 - p)\)</span> を、直交する二つの部分に分ける。</p></li>
 </ul>
 <p>三つとも既知の線形代数で、Lean では New に置いてある。</p>
-<h3 id="zztok1713zz-ほぼ等長"><span class="secno" data-lv="2">3.8.1</span> ほぼ等長</h3>
+<h3 id="zztok1719zz-ほぼ等長"><span class="secno" data-lv="2">3.8.1</span> ほぼ等長</h3>
 <p><span class="anchor" id="sec:PM-isometry"></span></p>
 <p>（証明まで読んだ。）</p>
 <div class="env def" data-num="3.8.4" id="def:PM-error"><p class="env-head"><span class="env-name">定義 3.8.4</span><span class="env-title">（ほぼ等長の誤差）</span></p>
@@ -72,7 +72,7 @@
 <li><p><span class="math inline">\(b^{-4}\)</span> の出どころは、跡の評価（定理 <a class="ref" href="sec-PM-split.html#thm:PM-translate-trace">3.5.5</a> (3)）の <span class="math inline">\(\sqrt{\tfrac12b^{-8}\cdot 2}\)</span> である。つまり、射影が単位元で持つ係数の小ささ（悪い型の割合）が、誤差の主要部を決めている。残りの項の小ささ（<span class="math inline">\(b^{-6}\)</span>）は、二番目の項である。</p></li>
 </ul>
 </div>
-<h3 id="zztok1743zz-二次モーメント"><span class="secno" data-lv="2">3.8.2</span> 二次モーメント</h3>
+<h3 id="zztok1749zz-二次モーメント"><span class="secno" data-lv="2">3.8.2</span> 二次モーメント</h3>
 <p><span class="anchor" id="sec:PM-moment"></span></p>
 <p>（証明まで読んだ。）</p>
 <div class="env def" data-num="3.8.9" id="def:PM-factor"><p class="env-head"><span class="env-name">定義 3.8.9</span><span class="env-title">（二次モーメントの因子）</span></p>
@@ -112,7 +112,7 @@
 <li><p><strong>定理 <a class="ref" href="#thm:PM-moment-abstract">3.8.12</a></strong>。</p>
 <ul>
 <li><p>組 <span class="math inline">\((F, d)\)</span> で、<span class="math inline">\(b^{6k\#F}\sum_{s \in \mathrm{Fix}_F(d)}\beta(s)\)</span> が最大のものを選ぶ（有限なので存在する）。<span class="math inline">\(F = \emptyset\)</span> と比べれば、<span class="math inline">\(\sum_{\mathrm{Fix}_F(d)}\beta \le \mathrm{fac}_{\mathrm{mom}}(b)\,(b^{6k})^{-\#F}\mathcal{D}_{\mathrm{main}}\)</span> を示せば足りる。</p></li>
-<li><p><span class="math inline">\(F = \mathrm{Pl}_0\)</span> のとき：スカラーの剰余類の分（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/FixerBounds.lean#L101"><code>BesselSeriesData.sum_secondMoment_inScalarCoset_le</code></a>、<span class="math inline">\(\beta \le \beta(1)\)</span>）と、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/FixerBounds.lean#L150"><code>BesselSeriesData.secondMoment_fixer_univ_le</code></a> を使う。</p></li>
+<li><p><span class="math inline">\(F = \mathrm{Pl}_0\)</span> のとき：スカラーの剰余類の分（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/FixerBounds.lean#L101"><code>BesselSeriesData.sum_secondMoment_inScalarCoset_le</code></a>、<span class="math inline">\(\beta \le \beta(1)\)</span>）と、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/FixerBounds.lean#L150"><code>BesselSeriesData.secondMoment_frameStabilizer_univ_le</code></a> を使う。</p></li>
 <li><p>そうでないとき：<span class="math inline">\(w \notin F\)</span> を取る。最大性から、<span class="math inline">\(w\)</span> で一つのベクトルを固定する元の分は、全体の <span class="math inline">\(b^{-6k}\)</span> 以下である。正型の関数についての補題（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/ClosedReductions.lean#L115"><code>BesselSeriesData.sum_outsideOpenCell_le</code></a>）で、開いていない元の分は全体の <span class="math inline">\(b^{-4}\)</span> 以下になる。開いた元の分は定理 <a class="ref" href="sec-PM-main.html#thm:PM-main-open">3.7.2</a> で抑える。</p></li>
 <li><p><span class="math inline">\(\Sigma \le (1 + 4b^{-4})(\cdots) + b^{-4}\Sigma\)</span> を <span class="math inline">\(\Sigma\)</span> について解いて、<span class="math inline">\(\mathrm{fac}_{\mathrm{mom}}(b)\)</span> が出る。</p></li>
 </ul></li>

@@ -14,7 +14,7 @@ public import New.ThetaLift.LowerRow.TargetLattice
 public import New.ThetaLift.LowerRow.RowChainLift
 public import New.ProductFormula.ProductFormula
 public import New.ThetaLift.LowerRow.RowChain
-public import New.NumberTheory.Size.PrimeSumRemainder
+public import New.NumberTheory.PrimeSums.PrimeSumRemainder
 
 /-!
 # The main inequality
@@ -82,7 +82,7 @@ Notions from other files:
 
 The index enters twice, and the table shows the doubled amount. The family has `n ≥ dim / 2`
 members, so `m rem` is at most twice the sum, and twice the sum is at most `f a log⁵ b`. The scales
-are listed in `New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds`.
+are listed in `New.NumberTheory.Sizes.ArithmeticScaleBounds`.
 
 ## Relation to the literature
 

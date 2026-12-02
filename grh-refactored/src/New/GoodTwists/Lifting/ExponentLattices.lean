@@ -237,12 +237,15 @@ and finitely many elements `t l` of the Galois group `Γ'` of the chart. Here `k
 as a unit of `W(C^♭)`. -/
 def depthStepOperator (e : ℕ) (υ : Ainf) {m : ℕ} (t : Fin m → k.galMonoid) (x : L.Ambient) :
     L.Ambient :=
-  p ^ e • x + ∑ l : Fin m, υ • k.zTauUnit⁻¹ • (t l • x - x)
+  p ^ e • x + ∑ l : Fin m, υ • zTauDisplacementQuotient (t l) x
 
+/-- Evaluate the operator as a scalar multiple of `x` plus the finite sum of normalized
+Galois differences. -/
 lemma depthStepOperator_apply (e : ℕ) (υ : Ainf) {m : ℕ} (t : Fin m → k.galMonoid) (x : L.Ambient) :
     L.depthStepOperator e υ t x = p ^ e • x + ∑ l : Fin m, υ • k.zTauUnit⁻¹ • (t l • x - x) :=
   rfl
 
+/-- A single group element contributes the term `υ • (τ z)⁻¹ • (t • x - x)`. -/
 lemma depthStepOperator_singleton (e : ℕ) (υ : Ainf) (t : k.galMonoid) (x : L.Ambient) :
     L.depthStepOperator e υ ![t] x = p ^ e • x + υ • k.zTauUnit⁻¹ • (t • x - x) := by
   simp [depthStepOperator_apply]

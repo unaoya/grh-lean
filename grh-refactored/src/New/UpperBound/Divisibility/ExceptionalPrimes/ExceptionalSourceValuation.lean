@@ -3,7 +3,7 @@ module
 public import New.UpperBound.Divisibility.RestrictedChainValuation
 public import New.UpperBound.Divisibility.ExceptionalPrimes.MarkOperator
 public import New.UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes
-public import New.YoungDiagram.MarkedDiagramCounts
+public import New.YoungDiagram.Sizes.MarkedDiagramCounts
 public import New.ThetaLift.UpperRow.ChainDatumExpansion
 
 /-!

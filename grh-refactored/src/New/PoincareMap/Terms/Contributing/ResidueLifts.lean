@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.Fields.IntegralMatrixScaling
+public import New.NumberTheory.General.IntegralMatrixScaling
 public import Lib.Adelic.QuotientMeasure.UnfoldingInStages
 public import New.PoincareMap.Terms.Cutoffs.AmplitudeSums
 
@@ -31,84 +31,121 @@ lemma reduction_apply_congr {k : S.latticeStabilizer} (l : S.latticeStabilizer) 
     S.reduction k i w a b = S.reduction l i w a b :=
   congrArg (New.reduceAt (w : FinPlace E)) (Subtype.ext h_entry)
 
-open scoped Classical in
+variable (S) in
+/-- The residue field at a chosen place `w` of index `i` has `S.levelPrime i` elements. -/
+lemma card_resField_eq_levelPrime (i : Fin 2) (w : S.chosenPlaces i) :
+    Nat.card (ResField w.val) = S.levelPrime i := by
+  rw [card_ResField, S.chosenPlaces_q i w w.property]
+
+/-- The canonical ring isomorphism from `ZMod q` to the residue field of a chosen
+degree-one place above the prime `q`. -/
+def chosenDegreeOneResidueEquiv (p : Σ i : Fin 2, S.chosenPlaces i) :
+    ZMod (S.levelPrime p.1) ≃+* ResField p.2.val := by
+  letI : Fintype (ResField p.2.val) := Fintype.ofFinite _
+  have h_card : Fintype.card (ResField p.2.val) = S.levelPrime p.1 := by
+    exact Fintype.card_eq_nat_card.trans (card_resField_eq_levelPrime S p.1 p.2)
+  exact ZMod.ringEquivOfPrime _ (S.levelPrime_prime_and_ne p.1).1 h_card
+
 /-- The least nonnegative integer representing a residue at a chosen degree-one place.
-In `exists_reduceAt_eq_and_reduceAt_star_eq` the lift was obtained by surjectivity. Exactly one
-integer in the indicated range has residue `t`. -/
-def chosenResidueNat (p : Σ i : Fin 2, S.chosenPlaces i) (t : ResField p.2.val) : ℕ :=
-  ∑ n ∈ range (S.levelPrime p.1), if (n : ResField p.2.val) = t then n else 0
+The name `chosenResidueNat` referred to the unique representative below the level prime. -/
+def leastNatResidue (p : Σ i : Fin 2, S.chosenPlaces i) (t : ResField p.2.val) : ℕ :=
+  ((chosenDegreeOneResidueEquiv p).symm t).val
 
-/-- Reduction of the representative used in `exists_reduceAt_eq_and_reduceAt_star_eq`. -/
-lemma chosenResidueNat_cast (p : Σ i : Fin 2, S.chosenPlaces i) (t : ResField p.2.val) :
-    (chosenResidueNat p t : ResField p.2.val) = t := by
-  classical
-  let q := S.levelPrime p.1
-  have hp : Nat.Prime q := (S.levelPrime_prime_and_ne p.1).1
-  let _ : NeZero q := ⟨hp.ne_zero⟩
-  let _ : Fintype (ResField p.2.val) := Fintype.ofFinite _
-  have hc : Fintype.card (ResField p.2.val) = q := by
-    rw [Fintype.card_eq_nat_card, card_ResField, S.chosenPlaces_q p.1 p.2 p.2.property]
-  let e := ZMod.ringEquivOfPrime (ResField p.2.val) hp hc
-  let r := e.symm t
-  have hr : (r.val : ResField p.2.val) = t := by
-    rw [← map_natCast e, ZMod.natCast_zmod_val, RingEquiv.apply_symm_apply]
-  have h_unique (n : ℕ) (hn : n < q) (ht : (n : ResField p.2.val) = t) : n = r.val := by
-    have he : e (n : ZMod q) = e r := by simpa [r] using ht
-    simpa [ZMod.val_natCast, Nat.mod_eq_of_lt hn] using congrArg ZMod.val (e.injective he)
-  unfold chosenResidueNat
-  rw [Finset.sum_eq_single r.val]
-  · simp [hr]
-  · intro n hn hne
-    exact ite_eq_right fun ht ↦ hne (h_unique n (mem_range.1 hn) ht)
-  · exact fun h ↦ (h (mem_range.2 r.val_lt)).elim
+/-- The natural representative reduces to the given residue. -/
+lemma leastNatResidue_cast (p : Σ i : Fin 2, S.chosenPlaces i) (t : ResField p.2.val) :
+    (leastNatResidue p t : ResField p.2.val) = t := by
+  let _ : NeZero (S.levelPrime p.1) := ⟨(S.levelPrime_prime_and_ne p.1).1.ne_zero⟩
+  rw [leastNatResidue, ← map_natCast (chosenDegreeOneResidueEquiv p),
+    ZMod.natCast_zmod_val, RingEquiv.apply_symm_apply]
 
-/-- The idempotent supported at a single place in `exists_reduceAt_eq_and_reduceAt_star_eq`. -/
-def chosenResidueIdem (p : Σ i : Fin 2, S.chosenPlaces i) : Ô E :=
-  ⟨idem {(p.2 : FinPlace E)}, idem_mem_Ô _⟩
+variable (S) in
+open scoped Classical in
+/-- Let `P` be a set of chosen places of the filling data `S`. There is an idempotent `e` of the
+ring `Ô E` of integral finite adeles with `e * star e = 0`, where `star` is complex conjugation.
+Modulo the places of `P`, `e` reduces (`reduceAt`) to `1`, and modulo the other chosen places it
+reduces to `0`. `star e` reduces to `0` modulo all the chosen places. -/
+noncomputable def chosenPlaceIdempotent (P : Set (Σ i : Fin 2, S.chosenPlaces i)) : Ô E :=
+  let places := (fun p : Σ i : Fin 2, S.chosenPlaces i ↦ (p.2 : FinPlace E)) '' P
+  ⟨idem places, idem_mem_Ô places⟩
 
-/-- The sum with prescribed residues on the chosen places and zero conjugate residues
-from `exists_reduceAt_eq_and_reduceAt_star_eq`. -/
-def chosenResidueSum (u : ∀ p : Σ i : Fin 2, S.chosenPlaces i, ResField p.2.val) : Ô E :=
-  ∑ p, (chosenResidueNat p (u p) : Ô E) * chosenResidueIdem p
+variable (S) in
+open scoped Classical in
+/-- Idempotence, disjointness from the conjugate, and the reductions at the chosen places. -/
+lemma chosenPlaceIdempotent_spec (P : Set (Σ i : Fin 2, S.chosenPlaces i)) :
+    let e := S.chosenPlaceIdempotent P
+    e * e = e ∧ e * star e = 0 ∧
+      ∀ p : Σ i : Fin 2, S.chosenPlaces i,
+        reduceAt (p.2 : FinPlace E) e = (if p ∈ P then 1 else 0) ∧
+        reduceAt (p.2 : FinPlace E) (star e) = 0 := by
+  let places : Set (FinPlace E) := (fun p ↦ (p.2 : FinPlace E)) '' P
+  let e : Ô E := ⟨idem places, idem_mem_Ô places⟩
+  change e * e = e ∧ e * star e = 0 ∧ ∀ p : Σ i : Fin 2, S.chosenPlaces i,
+    reduceAt (p.2 : FinPlace E) e = (if p ∈ P then 1 else 0) ∧ reduceAt (p.2 : FinPlace E) (star e) = 0
+  have h_star_notMem : ∀ p : Σ i : Fin 2, S.chosenPlaces i,
+      (p.2 : FinPlace E) ∉ star ⁻¹' places := by
+    rintro ⟨i, w, hw⟩ ⟨⟨j, v, hv⟩, -, rfl : v = star w⟩
+    exact S.star_notMem_chosenPlaces hw hv
+  refine ⟨Subtype.ext (idem_mul_self places), ?_, fun p ↦ ⟨?_, ?_⟩⟩
+  · refine Subtype.ext (IsDedekindDomain.FiniteAdeleRing.ext _ fun w ↦ ?_)
+    change idem places w * star (idem places) w = 0
+    by_cases hw : w ∈ places
+    · obtain ⟨p, -, rfl⟩ := hw
+      rw [star_idem, idem_of_notMem (h_star_notMem p), mul_zero]
+    · rw [idem_of_notMem hw, zero_mul]
+  · simp only [e, places, reduceAt_idem, S.chosenPlaces_injective.mem_set_image]
+  · rw [show star e = ⟨idem (star ⁻¹' places), idem_mem_Ô _⟩ from Subtype.ext (star_idem places),
+      reduceAt_idem, ite_eq_right (h_star_notMem p)]
 
-/-- Reductions of the one-sided sum in `exists_reduceAt_eq_and_reduceAt_star_eq`. -/
-lemma chosenResidueSum_spec (u : ∀ p : Σ i : Fin 2, S.chosenPlaces i, ResField p.2.val)
+/-- The idempotent supported at one chosen place.
+The name `chosenResidueIdem` referred to selecting this one residue component. -/
+def chosenPlaceSingletonIdempotent (p : Σ i : Fin 2, S.chosenPlaces i) : Ô E :=
+  S.chosenPlaceIdempotent {p}
+
+/-- Lift the specified residues to an integral adele supported on the chosen places.
+The name `chosenResidueSum` referred to summing the single-place lifts. -/
+def residueLiftOnChosenPlaces (u : ∀ p : Σ i : Fin 2, S.chosenPlaces i, ResField p.2.val) : Ô E :=
+  ∑ p, (leastNatResidue p (u p) : Ô E) * chosenPlaceSingletonIdempotent p
+
+/-- The lift has the prescribed residues and zero residues at the conjugate places. -/
+lemma residueLiftOnChosenPlaces_spec (u : ∀ p : Σ i : Fin 2, S.chosenPlaces i, ResField p.2.val)
     (p : Σ i : Fin 2, S.chosenPlaces i) :
-    New.reduceAt p.2.val (chosenResidueSum u) = u p ∧
-      New.reduceAt p.2.val (star (chosenResidueSum u)) = 0 := by
+    New.reduceAt p.2.val (residueLiftOnChosenPlaces u) = u p ∧
+      New.reduceAt p.2.val (star (residueLiftOnChosenPlaces u)) = 0 := by
   classical
   have h_idem (p q : Σ i : Fin 2, S.chosenPlaces i) :
-      New.reduceAt (p.snd : FinPlace E) (chosenResidueIdem q) = if p = q then 1 else 0 := by
-    simp [chosenResidueIdem, S.chosenPlaces_injective.eq_iff]
+      New.reduceAt (p.snd : FinPlace E) (chosenPlaceSingletonIdempotent q) = if p = q then 1 else 0 := by
+    simpa only [chosenPlaceSingletonIdempotent, Set.mem_singleton_iff] using
+      ((S.chosenPlaceIdempotent_spec {q}).2.2 p).1
   have h_star_idem (p q : Σ i : Fin 2, S.chosenPlaces i) :
-      New.reduceAt (p.snd : FinPlace E) (star (chosenResidueIdem q)) = 0 := by
-    have h_star : star (chosenResidueIdem q) = ⟨idem (star ⁻¹' {(q.snd : FinPlace E)}), idem_mem_Ô _⟩ :=
-      Subtype.ext (star_idem _)
-    have h_ne : star (p.snd : FinPlace E) ≠ q.snd :=
-      (ne_of_mem_of_not_mem q.snd.property (S.star_notMem_chosenPlaces p.snd.property)).symm
-    simp [h_star, h_ne]
+      New.reduceAt (p.snd : FinPlace E) (star (chosenPlaceSingletonIdempotent q)) = 0 :=
+    ((S.chosenPlaceIdempotent_spec {q}).2.2 p).2
   constructor
-  · simp [chosenResidueSum, h_idem, chosenResidueNat_cast]
-  · simp [chosenResidueSum, h_star_idem]
+  · simp [residueLiftOnChosenPlaces, h_idem, leastNatResidue_cast]
+  · simp [residueLiftOnChosenPlaces, h_star_idem]
 
-/-- The adele in `exists_reduceAt_eq_and_reduceAt_star_eq` is the sum of one lift and
-the conjugate of the other. -/
+/-- Lift `t` at the chosen places and `t'` at their conjugates, using the sum of a lift
+and the conjugate of a lift. -/
 def pairedResidueLift (t t' : ∀ p : Σ i : Fin 2, S.chosenPlaces i, ResField p.2.val) : Ô E :=
-  chosenResidueSum t + star (chosenResidueSum t')
+  residueLiftOnChosenPlaces t + star (residueLiftOnChosenPlaces t')
 
-/-- Both reductions from `exists_reduceAt_eq_and_reduceAt_star_eq`. -/
+/-- Reduction recovers `t` at the chosen places and `t'` at their conjugates. -/
 lemma pairedResidueLift_spec (t t' : ∀ p : Σ i : Fin 2, S.chosenPlaces i, ResField p.2.val)
     (p : Σ i : Fin 2, S.chosenPlaces i) :
     New.reduceAt p.2.val (pairedResidueLift t t') = t p ∧
       New.reduceAt p.2.val (star (pairedResidueLift t t')) = t' p := by
-  simp [pairedResidueLift, (chosenResidueSum_spec t p).1, (chosenResidueSum_spec t p).2,
-    (chosenResidueSum_spec t' p).1, (chosenResidueSum_spec t' p).2]
+  simp [pairedResidueLift, (residueLiftOnChosenPlaces_spec t p).1, (residueLiftOnChosenPlaces_spec t p).2,
+    (residueLiftOnChosenPlaces_spec t' p).1, (residueLiftOnChosenPlaces_spec t' p).2]
 
-/-- Combine the two families of residues in `exists_reduceAboveM_eq`. -/
+/-- Lift the two families of residues at the places above the level `M`. -/
 def liftAboveM (t : ∀ x : (Σ i : Fin 2, S.chosenPlaces i) × Bool, ResField x.1.2.val) : Ô E :=
   pairedResidueLift (fun p ↦ t (p, false)) (fun p ↦ t (p, true))
 
-/-- Reduction of the explicit adele from `exists_reduceAboveM_eq`. -/
+/-- The lift of the zero residue family is the zero integral adele. -/
+@[simp]
+lemma liftAboveM_zero : liftAboveM (S := S) 0 = 0 := by
+  simp [liftAboveM, pairedResidueLift, residueLiftOnChosenPlaces, leastNatResidue]
+
+/-- The reduction at each place above the level `M` recovers the specified residue. -/
 lemma liftAboveM_spec (t : ∀ x : (Σ i : Fin 2, S.chosenPlaces i) × Bool, ResField x.1.2.val)
     (x : (Σ i : Fin 2, S.chosenPlaces i) × Bool) : S.reduceAboveM x (liftAboveM t) = t x := by
   obtain ⟨p, b⟩ := x
@@ -305,11 +342,6 @@ lemma classSum_sourceLevel_eq_sum (f : Gf E 𝔰.κ → ℝ) :
   rw [← finsum_eq_sum_of_fintype]
   exact finsum_congr fun c ↦ by simp [classAut_eq_bot]
 
-/-- The residue field at a chosen place `w` of index `i` has `S.levelPrime i` elements. -/
-lemma card_resField_eq_levelPrime (i : Fin 2) (w : S.chosenPlaces i) :
-    Nat.card (ResField w.val) = S.levelPrime i := by
-  rw [card_ResField, S.chosenPlaces_q i w w.property]
-
 end New.BesselSeriesData
 
 namespace New.BesselSeriesData
@@ -331,9 +363,10 @@ open scoped Classical in
 conjugate if the Boolean is true. Residues at `w` lift to integral adeles, `0` to `0`, that vanish
 at all other places above `M`. -/
 def singleResidueLift (w : (Σ i : Fin 2, S.chosenPlaces i) × Bool) (t : ResField w.1.2.val) : Ô E :=
-  liftAboveM (Pi.single w t) - liftAboveM (S := S) 0
+  liftAboveM (Pi.single w t)
 
-/-- The three reduction identities from `exists_lift_reduceAboveM_eq`. -/
+/-- A single-place lift sends zero to zero and recovers the specified residue at that place.
+At all other places above `M` its reduction is zero. -/
 lemma singleResidueLift_spec (w : (Σ i : Fin 2, S.chosenPlaces i) × Bool) :
     singleResidueLift w 0 = 0 ∧
       (∀ t : ResField w.1.2.val, S.reduceAboveM w (singleResidueLift w t) = t) ∧

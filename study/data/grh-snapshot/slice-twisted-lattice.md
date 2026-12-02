@@ -4,8 +4,8 @@
 
 ## 1. 名前空間の宣言
 
-- 宣言 30（定義 16、定理 14）
-- ファイル：`New.ProductFormula.TwistedLattice.Basic` 15、`New.ProductFormula.TwistedLattice.Covolume` 8、`New.ProductFormula.ProductFormula` 7
+- 宣言 29（定義 16、定理 13）
+- ファイル：`New.ProductFormula.TwistedLattice.Basic` 15、`New.ProductFormula.TwistedLattice.Covolume` 8、`New.ProductFormula.ProductFormula` 6
 - 定義：`TwistedLattice`、`·Coord`、`·CovolumeLe`、`·IsAllowed`、`·Space`、`·conjCoord`、`·coord`、`·ctorIdx`、`·fintypeCoord`、`·gramMatrix`、`·innerProductSpace`、`·lattice`、`·lift`、`·normSqAt`、`·normedAddCommGroup`、`·volume`
 
 ## 2. 名前空間の定理（行の順）
@@ -26,8 +26,7 @@
 | 83 | `·nnnorm_padic_det_gram_le_minorNorm_mul` | ★ | `·norm_inner_le_one` |  |
 | 91 | `·CovolumeLe.sumElim` | ★ | `·covolumeLe_of_normSqAt_le`、`·posDef_gramMatrix` | `Data.integral_forms_long_of_targetIndexNorm_le` |
 | 98 | `·nnnorm_padic_scaled_det_gram_le_minorNorm_mul` | ★ | `·nnnorm_padic_det_gram_le_minorNorm_mul` |  |
-| 153 | `·norm_pow_mul_det_gram_le_of_complex_matrix` |  | `·norm_det_mul_det_gram_le_one` |  |
-| 205 | `·norm_padic_mul_det_gram_one_le_of_volume_mul_eq` | ★ | `·nnnorm_padic_scaled_det_gram_le_minorNorm_mul` | `Data.integral_forms_long_of_targetIndexNorm_le` |
+| 155 | `·norm_padic_mul_det_gram_one_le_of_volume_mul_eq` | ★ | `·nnnorm_padic_scaled_det_gram_le_minorNorm_mul` | `Data.integral_forms_long_of_targetIndexNorm_le` |
 
 ## 3. 名前空間の外で、主張に指定の定義が現れる宣言
 
@@ -44,7 +43,7 @@
 
 | 宣言 | 閉包 | うち New |
 |---|---:|---:|
-| `star_inequality` | 27970 | 11472 |
-| `Data.integral_forms_long_of_targetIndexNorm_le` | 21462 | 6318 |
-| `Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` | 6552 | 1086 |
+| `star_inequality` | 28034 | 11536 |
+| `Data.integral_forms_long_of_targetIndexNorm_le` | 21516 | 6372 |
+| `Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` | 6556 | 1090 |
 

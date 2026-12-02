@@ -1,5 +1,6 @@
 module
 
+public import New.YoungDiagram.Grids.CornerCounts
 public import Lib.Weil.DualPair.Flip
 public import New.LowerBound.GridPaths.Paths
 public import New.Exchange.Squares.SquareLaw
@@ -8,9 +9,9 @@ public import New.LowerBound.ComparisonGeometry.ComparisonData
 public import New.AutomorphicForm.Levels.ExchangeModuli
 public import New.YoungDiagram.Indices.LabelsAndIndexTypes
 public import Lib.Weil.HolomorphicTheta.HolomorphicData
-public import New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces
-public import New.NumberTheory.Fields.ChosenIdeles
-public import New.YoungDiagram.TargetParameter
+public import New.NumberTheory.Twists.TwistConductorPlaces
+public import New.NumberTheory.Levels.LevelM.ChosenIdeles
+public import New.YoungDiagram.Grids.TargetParameter
 public import New.AutomorphicForm.Levels.TwistLevels
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.AutomorphicForm.FormSpaces.PrincipalForms
@@ -20,34 +21,34 @@ public import New.ThetaLift.DescentPair.AuxiliaryPair
 public import New.ThetaFunction.SpaceTheta.VacuumData
 public import New.YoungDiagram.Indices.RowIndices
 public import New.ThetaLift.UpperRow.LiftLawsModuloN
-public import New.NumberTheory.Fields.SplitLevel.Residues
+public import New.NumberTheory.Levels.LevelN.Residues
 public import New.YoungDiagram.Indices.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.Levels.SourceForms
-public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
+public import New.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import New.ThetaLift.UpperRow.ColumnLiftData
-public import Lib.ClassField.Avatar.HeckeBaseChange
-public import Lib.ClassField.HeckeCharacter.TameModulus
+public import Lib.GaloisRep.LocalGlobal.HeckeBaseChange
+public import Lib.Weil.ExchangeCharacters.TameModulus
 public import Lib.GLn.Branching.IntegralMap
 public import Lib.Weil.DualPair.LevelModulus
 public import New.AutomorphicForm.Levels.ChosenLevel
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
-public import New.Setting.ResidueCharacterOrder
-public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
+public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
+public import New.Setting.Sizes.ResidueCharacterOrder
+public import New.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import New.ThetaLift.Chains.LiftChains
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
-public import New.Setting.ScaleAndTowerBounds
-public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
+public import New.NumberTheory.Sizes.ArithmeticScaleBounds
+public import New.Setting.Sizes.ScaleAndTowerBounds
+public import New.NumberTheory.Twists.TameCharacters
+public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import Lib.General.FiniteGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
-public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights.Weights
-public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
+public import New.NumberTheory.Levels.LevelN.SquarefreeIdeles
 public import New.AutomorphicForm.Spaces.GradedLattices
 public import New.ThetaLift.Chains.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
@@ -55,8 +56,8 @@ public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.Adelic.Unitary.NegativeSignCounts
 public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import Lib.Weil.DualPair.WeilAction
-public import New.YoungDiagram.Parameters
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceIdeal
+public import New.YoungDiagram.Grids.Parameters
+public import New.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 
 /-!
 # Moduli, spaces, moves, path data and periods on the two grids
@@ -77,7 +78,7 @@ and the periods formed with them.
 * `New.Data.IsPathDatum`: functions of a matrix per edge of a path that are equivariant at the inner
   nodes and under the level `𝔟` at `Ỹ^m_0`, vanish unless the vertical edges (those whose character
   carries the twist) carry split injective matrices, and take sums of few roots of unity as values.
-* `New.Data.gridPeriod`, `New.Data.IsProportional`: the period of path data, and the relation
+* `New.Data.gridPeriod`, `New.Data.GridPeriodsProportionalTo`: the period of path data, and the relation
   `Ψ ∝ Ξ`.
 
 Notions from other files:
@@ -337,16 +338,6 @@ lemma gridSpace_diag (hj : j ≤ D.m) :
     refine signedSpace_eq_reindex _ (Units.ext ((fromBlocks_diagonal ..).trans ?_))
     exact congrArg diagonal (funext fun x ↦ by rcases x with _ | _ <;> rfl)
 
-lemma subdiagonalCardEq (j : ℕ) :
-    card (D.GridIndex true j (j + 1)) = card (D.GridIndex false (j + 1) j) := by
-  obtain ⟨k, hk⟩ := D.t_odd
-  simp only [card_gridIndex, hk, Bool.toNat_true, Bool.toNat_false]
-  lia
-
-lemma subdiagonalNegCountEq (j : ℕ) :
-    negCount (D.gridSigns true 0 j (j + 1)) = negCount (D.gridSigns false 0 (j + 1) j) := by
-  grind [negCount_gridSigns]
-
 /-- Match equal signs by grid number. -/
 def orderedSubdiagonalMatching (j : ℕ) :
     D.GridIndex true j (j + 1) ≃ D.GridIndex false (j + 1) j :=
@@ -584,8 +575,9 @@ variable {w : Finset (GridNode × GridNode)} {S : EdgeTuple ϑ}
 
 /-- The families that must fix a path datum. At the ends `Y^0_m` and `Ỹ^m_0` the element lies in the
 level of the node (which is trivial modulo `𝔪` at `Y^0_m`), at `Ỹ^a_a` it is `g ⊕ 1` for the element
-`g` at `Y^a_a`, and elsewhere it is free. -/
-def IsAdmissibleFamily (g : NodeFamily ϑ) : Prop :=
+`g` at `Y^a_a`, and elsewhere it is free.
+Formerly `IsAdmissibleFamily`. -/
+def IsLevelAndDiagonalCompatible (g : NodeFamily ϑ) : Prop :=
   (∀ z : Bool, g (z, 0, D.m) ∈ nodeLevel ϑ (z, 0, D.m)) ∧
     ∀ a : ℕ, g (true, a, a) = blockInlGL (D.gridDiagEquiv a) (g (false, a, a))
 
@@ -607,7 +599,7 @@ structure IsPathDatum (N : ℕ) (w : Finset (GridNode × GridNode)) (Ψ : EdgeTu
   /-- `Ψ` is a function of the matrices of the edges in `w`. -/
   dependsOn : DependsOn Ψ w
   /-- (i) Admissible families fix `Ψ`, up to the factor `New.Data.edgeCharProd`. -/
-  invariant (g : NodeFamily ϑ) (hg : IsAdmissibleFamily g) (S : EdgeTuple ϑ) :
+  invariant (g : NodeFamily ϑ) (hg : IsLevelAndDiagonalCompatible g) (S : EdgeTuple ϑ) :
     edgeCharProd g w * Ψ (tupleAction g S) = Ψ S
   /-- (ii) `Ψ` vanishes unless the matrices of the vertical edges are split injective. -/
   hasLeftInv (S : EdgeTuple ϑ) (hS : Ψ S ≠ 0) :
@@ -700,6 +692,18 @@ lemma sum_tuplesOn_insert {edges : Finset (GridNode × GridNode)} {e : GridNode 
     · simp [updateFinset, hi, hw]
     · simp [updateFinset, hi, hw, mem_tuplesOn.1 hS i hw]
 
+/-- Adding two distinct edges off `edges` adds independent matrix sums in insertion order. -/
+lemma sum_tuplesOn_insert₂ {edges : Finset (GridNode × GridNode)} {e₁ e₂ : GridNode × GridNode}
+    {M : Type*} [AddCommMonoid M] (h₁ : e₁ ∉ edges) (h₂ : e₂ ∉ edges) (h_ne : e₂ ≠ e₁)
+    (F : EdgeTuple ϑ → M) :
+    ∑ S ∈ tuplesOn ϑ (insert e₂ (insert e₁ edges)), F S =
+      ∑ S ∈ tuplesOn ϑ edges,
+        ∑ A : Matrix (D.NodeIndex e₁.2) (D.NodeIndex e₁.1) (gridModulus ϑ).ResidueRing,
+          ∑ B : Matrix (D.NodeIndex e₂.2) (D.NodeIndex e₂.1) (gridModulus ϑ).ResidueRing,
+            F (update (update S e₁ A) e₂ B) := by
+  have h₂' : e₂ ∉ insert e₁ edges := by simp [h₂, h_ne]
+  rw [sum_tuplesOn_insert h₂', sum_tuplesOn_insert h₁]
+
 /-- The right action of a node family permutes the tuples supported on the edges `w`.
 Its inverse is the action of the inverse node family. -/
 def tupleActionEquiv (g : NodeFamily ϑ) : (tuplesOn ϑ w) ≃ (tuplesOn ϑ w) :=
@@ -730,7 +734,7 @@ lemma sum_tuplesOn_tupleAction {M : Type*} [AddCommMonoid M] (g : NodeFamily ϑ)
 `S ∈ tuplesOn ϑ w` of `Ψ S * f (tupleAction g S)` equals `edgeCharProd g w` times the sum of
 `Ψ S * f S`. -/
 lemma IsPathDatum.sum_tupleAction {N : ℕ} {Ψ : EdgeTuple ϑ → ℂ} (hΨ : IsPathDatum N w Ψ)
-    {g : NodeFamily ϑ} (hg : IsAdmissibleFamily g) (f : EdgeTuple ϑ → ℂ) :
+    {g : NodeFamily ϑ} (hg : IsLevelAndDiagonalCompatible g) (f : EdgeTuple ϑ → ℂ) :
     ∑ S ∈ tuplesOn ϑ w, Ψ S * f (tupleAction g S) =
       edgeCharProd g w * ∑ S ∈ tuplesOn ϑ w, Ψ S * f S := by
   simp_rw [← sum_tuplesOn_tupleAction g fun S ↦ Ψ S * f S, mul_sum, ← mul_assoc, hΨ.invariant g hg]
@@ -937,8 +941,9 @@ def gridPeriod (Γ : TwoGridPath D.m) (Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ 
     ((Γ.half true).formMap S true x.2.2)
 
 /-- The relation `Ψ ∝ Ξ`: at each real point `g` the period `New.Data.gridPeriod` of `Ψ` is a
-multiple of `Ξ` by a number that depends neither on the twist nor on the forms. -/
-def IsProportional (Γ : TwoGridPath D.m) (Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ)
+multiple of `Ξ` by a number that depends neither on the twist nor on the forms.
+Formerly `IsProportional`. -/
+def GridPeriodsProportionalTo (Γ : TwoGridPath D.m) (Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ)
     (Ξ : D.PeriodTriple → ℂ) : Prop :=
   ∀ g : GInf D.E (D.gridSigns true 0 Γ.diagonalIndex Γ.diagonalIndex), ∃ β : ℂ,
     ∀ x : D.PeriodTriple, gridPeriod Γ Ψ g x = β * Ξ x

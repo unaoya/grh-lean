@@ -46,7 +46,10 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.GoodTwists.Lifting.CutExponentBounds` for related work.
+See `New.GoodTwists.Lifting.CutExponentBounds` for related work. The frame theorem gives the
+module with standard orders that supplies the input to the expansion in powers of `E`. At a long
+gap, a specified coefficient gives a point whose image agrees with the required constant to
+the prescribed `E`-order.
 -/
 
 @[expose] public section
@@ -94,6 +97,7 @@ lemma JumpLattice.frobEUnit_zpow_smul_mem_withOrders_shiftedStdOrders (m : ℤ)
     k.frobEUnit 0 ^ m • x ∈ L.withOrders i (shiftedStdOrders l fun u : ℤ ↦ o u + m) :=
   frobEUnit_zpow_smul_mem_withOrders 0 m hx (by grind)
 
+/-- A zero shift at `E` gives the original standard orders at every level. -/
 lemma JumpLattice.shiftedStdOrders_zero : shiftedStdOrders l (fun _ : ℤ ↦ (0 : ℤ)) = stdOrders l :=
   funext₂ fun a u ↦ by simp [shiftedStdOrders]
 
@@ -117,6 +121,7 @@ lemma JumpLattice.Hom.wittMap_mem_constantsModE {L' : JumpLattice O} (F : L.Hom 
   refine ⟨⟨F.wittMap_mem_kisinLoc hx_loc, F.wittMap_mem_withOrders hU hx_std⟩, fun g ↦ ?_⟩
   simpa [k.galMonoid.smul_def] using F.wittMap_mem_withOrders hU (hx_inv g)
 
+/-- The unit at level zero acts by the chart element `E`. -/
 lemma JumpLattice.frobEUnit_zero_smul : k.frobEUnit 0 • x = k.E • x := rfl
 
 /-- The standard orders of level `l` (`stdOrders l`) are `0` for `a < l` and `-u` for `a ≥ l`;
@@ -211,16 +216,15 @@ lemma JumpLattice.letterProj_mem_constantsModE (hl : 0 < l) (i : k.Letter)
 noncomputable def expansionPowECoeff (s : k.S) (n : ℕ) : WittFq k.f :=
   (k.weierstrassRemainder 0 ((k.weierstrassQuotient 0)^[n] s)).coeff 0
 
-/-- The finite expansion of an element of an unramified chart with its iterated quotient. -/
+/-- The first `N` coefficients give the sum of the terms below degree `N`. The remainder is
+`k.E ^ N` times the `N`-fold Weierstrass quotient of `s`. -/
 lemma expansionPowECoeff_spec (hk : k.IsUnramified) (s : k.S) (N : ℕ) :
     s = ∑ n ∈ range N, k.E ^ n * (expansionPowECoeff s n : k.S) +
       k.E ^ N * (k.weierstrassQuotient 0)^[N] s := by
-  obtain ⟨-, he, -⟩ := hk
   let w (r : k.S) := (k.weierstrassRemainder 0 r).coeff 0
   let t (r : k.S) := k.weierstrassQuotient 0 r
   have h_div (r : k.S) : r - w r = k.E * t r := by
-    simpa [w, t, Algebra.smul_def, Chart.frobE] using
-      k.sub_sum_weierstrassRemainder 0 (N := 1) (by simp [he]) r
+    simpa [w, t, Algebra.smul_def] using sub_constWeierstrassRemainder_eq_E_mul hk r
   change s = ∑ n ∈ range N, k.E ^ n * (w (t^[n] s) : k.S) + k.E ^ N * t^[N] s
   clear_value w
   clear_value t
@@ -280,6 +284,8 @@ lemma JumpLattice.exists_taylor_expansion_of_mem_stdOrdersPart (hl : 0 < l)
         simp only [add_smul, sum_smul, mul_smul, smul_sum, sum_add_distrib]
         rw [sum_comm]
 
+/-- The natural power of the chart element `φ^a E` gives the action of the corresponding
+integer power of the unit. -/
 lemma JumpLattice.frobEUnit_zpow_natCast_smul (a n : ℕ) :
     k.frobEUnit a ^ (n : ℤ) • x = k.frobE a ^ n • x := by
   rw [zpow_natCast, frobEUnit_pow_smul]

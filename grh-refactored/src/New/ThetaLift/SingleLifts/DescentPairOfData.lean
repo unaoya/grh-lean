@@ -1,5 +1,6 @@
 module
 
+public import New.YoungDiagram.Grids.DescentCentres
 public import New.YoungDiagram.Indices.IndexCounts
 public import New.AutomorphicForm.FormSpaces.PrincipalForms -- shake: keep
 public import New.AutomorphicForm.Levels.TwistLevels
@@ -58,12 +59,6 @@ namespace New.Data
 open Finset Nat Fintype Exchange
 
 variable {P : Parameters} (D : Data P)
-
-/-- At `τ`, the doubled parameter 2ς = `D.paramW τ` is strictly decreasing in the basis number:
-`D.paramW τ a < D.paramW τ b` exactly when `D.basisNumber b < D.basisNumber a`. -/
-lemma paramW_lt_iff (τ : D.Φ) {a b : D.RowIndex} :
-    D.paramW τ a < D.paramW τ b ↔ D.basisNumber b < D.basisNumber a := by
-  simp [paramW, (D.targetParameter_strictAnti τ).lt_iff_gt]
 
 /-- For 1 ≤ j ≤ m, the space W_j has exactly m − j minus signs. -/
 lemma negCount_signsW (j : D.LiftIndex) : negCount (D.signsW j) = D.m - j := by
@@ -159,24 +154,6 @@ lemma hcParameter_descentPair (ϑ : D.TameChar) (τ : D.Φ) (j : D.LiftIndex) {p
       DescentPair.detExp, h_card]
     omega
   exact hcParameter_eq_of_steps τ L h_step ha h_agree p hp
-
-/-- The system of centres (`New.CentreSystem`) at τ for the j-th descent pair: its stem is the
-doubled target parameter {2ς_p : p < r}, and its only centre is the down centre `.inr (j - 1)`, at
-−w_j and with a block of length t. -/
-def descentCentres (τ : D.Φ) (j : D.LiftIndex) : CentreSystem (ℕ ⊕ ℕ) :=
-  { D.gridCentres τ false with centres := {.inr (j - 1)} }
-
-/-- The value of the centre `.inr (j - 1)` of `D.descentCentres τ j` is `-D.liftWeight j τ`, minus
-the weight at `τ` of the character of the `j`-th lift. -/
-lemma descentCentres_centre (τ : D.Φ) (j : D.LiftIndex) :
-    (D.descentCentres τ j).centre (.inr (j - 1)) = -D.liftWeight j τ := by
-  simp [descentCentres, gridCentres, Nat.sub_add_cancel j.prop.1]
-
-/-- When the block of the only centre of `New.Data.descentCentres` is present, every entry has the
-sign +. -/
-lemma sign_descentCentres (τ : D.Φ) (j : D.LiftIndex) (y : ℤ) :
-    (D.descentCentres τ j).sign (insert (.inr (j - 1)) ∅) y = 1 := by
-  simp [CentreSystem.sign, descentCentres]
 
 /-- The doubled parameter `D.paramW τ` (2ς on W_j), with signs `D.signsW j` and read as a vector by
 `toHCParam`, is a parameter of the centre system `D.descentCentres τ j` with no block (∅) and global

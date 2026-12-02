@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
+public import New.NumberTheory.Twists.TameCharacters
 public import New.AutomorphicForm.General.ClassCount
 
 /-!

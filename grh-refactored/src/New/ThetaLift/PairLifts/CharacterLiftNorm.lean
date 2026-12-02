@@ -3,17 +3,17 @@ module
 public meta import Mathlib.Tactic.Eqns
 public import New.ThetaLift.DescentPair.ThetaLift
 public import New.AutomorphicForm.Levels.TwistLevels
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
-public import New.NumberTheory.Fields.CriticalPairs
+public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
+public import New.NumberTheory.Twists.CriticalPairs
 public import New.ThetaLift.PairLifts.CriticalCharacterPairLift
 public import Lib.Weil.CompactLift.DefiniteThetaLift
 public import New.ThetaLift.DescentPair.VectorKernel
 public import New.YoungDiagram.General.RegularParameters.CompatibleDiagramBoxes
-public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.DualPair.GaloisLaw
-public import New.NumberTheory.Fields.CyclotomicFrames
-public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
+public import New.NumberTheory.Field.CyclotomicFrames
+public import New.NumberTheory.Levels.LevelN.SquarefreeIdeles
 public import New.AutomorphicForm.Spaces.GradedLattices
 public import New.ThetaLift.Chains.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
@@ -565,6 +565,21 @@ lemma LValueData.eulerProd_indicator_placeSign {k : ℕ} (h_rank : 2 * k = card 
   refine congrArg _ (Finset.prod_congr rfl fun i _ ↦ ?_)
   simp [cpow_neg, placeSign_factor_mul (X.apart.star_ne i i), ← pow_mul', h_rank]
 
+/-- The volume factor in the squared norm of an unnormalized pair lift from `U(1)` to `U(n)`.
+It is the product of the two quotient volumes on the standard spaces, divided by the Euler product
+of `placeSign` evaluated at `card n / 2`. -/
+noncomputable def pairLiftVolumeFactor (E : Type) [Field E] [CMType E]
+    (n : Type) [Fintype n] [DecidableEq n] : ℂ :=
+  (stdSpace E n).quotMeasure.real ⊤ * (stdSpace E Unit).quotMeasure.real ⊤ /
+    eulerProd (K := E) placeSign (card n / 2 : ℕ)
+
+/-- The factor in the squared norm of the pair lift coming from volumes, chosen places,
+the hook number and the Weyl dimension. -/
+noncomputable def LValueData.pairLiftNormFactor [WeilData E] : ℂ :=
+  pairLiftVolumeFactor E n * (∏ i : X.ChosenIndex, ((X.chosenPlace i).q - 1) : ℕ) *
+    hookNumber X.descentPair.columnCount (rankAt fun _ : NumberField.InfinitePlace E ↦ n) *
+    card (WeylIndex n X.descentPair.columnCount)
+
 /-- The squared norm of the lift `X.pairLift`. Here `X` consists of chosen and twist places, row
 lengths, and a character `μ = X.u1Char` of `U(1)(𝔸)` of weight `-(X.rowLength τ + k)` at each
 infinite place `τ`, whose tame part is trivial off these places; `X.pairLift` is the theta lift
@@ -582,13 +597,9 @@ the factors at the places of `X` and their conjugates, and `N(Q)` is the product
 places `X.twistPlace`. -/
 lemma LValueData.inner_pairLift_self_eq_L [WeilData E]
     {k : ℕ} (h_rank : 2 * k = card n) (hk : 1 < k) :
-    let C : ℂ := (stdSpace E n).quotMeasure.real ⊤ * (stdSpace E Unit).quotMeasure.real ⊤ /
-      eulerProd (K := E) placeSign (card n / 2 : ℕ)
-    C ≠ 0 ∧
+    pairLiftVolumeFactor E n ≠ 0 ∧
     inner ℂ X.pairLift X.pairLift =
-      C * (∏ i : X.ChosenIndex, ((X.chosenPlace i).q - 1) : ℕ) *
-        hookNumber X.descentPair.columnCount (rankAt fun _ : NumberField.InfinitePlace E ↦ n) *
-        card (WeylIndex n X.descentPair.columnCount) * X.u1Char⁻¹.L X.places k *
+      X.pairLiftNormFactor * X.u1Char⁻¹.L X.places k *
         (∏ i : X.TwistIndex, (X.twistPlace i).q : ℕ) ^ (card n - 1) := by
   -- The vacuum sum gives the quotient of the partial `L`-value by the partial Euler product of
   -- `placeSign`. When `E/F` is unramified at finite places, this is the corresponding partial
@@ -602,7 +613,8 @@ lemma LValueData.inner_pairLift_self_eq_L [WeilData E]
     rw [show X.descentPair.charV = X.u1Char * WeilData.upsilonU1 ^ (card n / 2) from rfl,
       vacuumSum_eq_L_div_eulerProd X.hasWeight X.unramified h_rank.symm hk,
       X.eulerProd_indicator_placeSign h_rank hk, prod_inv_distrib, ← div_div, div_eq_mul_inv]
-  refine ⟨by simp [measureReal_univ_ne_zero, eulerProd_placeSign_ne_zero hk], ?_⟩
+  refine ⟨by simp [pairLiftVolumeFactor, measureReal_univ_ne_zero, eulerProd_placeSign_ne_zero hk], ?_⟩
+  unfold LValueData.pairLiftNormFactor pairLiftVolumeFactor
   -- The mean square, the index and the omitted factors are collected into `N(Q) ^ (2 k - 1)`.
   rw [X.pairLift_eq_smul_thetaLiftOfOne, X.thetaLiftOfOne_eq, inner_smul_left, inner_smul_right, map_natCast,
     X.inner_thetaLift_constForm_self (by lia), h_euler, h_index,

@@ -125,16 +125,6 @@ lemma shortSpanningThreshold_le_exp_errorUnit {P : Parameters} (D : Data P) :
     Real.le_exp_of_log_le D.le_of_hasLogBound
   simpa [shortSpanningThreshold] using h_bound
 
-/-- The unramified short spanning bound with the threshold rounded by `D.errorUnit`. -/
-lemma span_isShort_eq_top_of_errorUnit {P : Parameters} (D : Data P) :
-    span ℂ {φ : D.SourceForm | IsIntegralAndWeylNormSqLe (D.errorUnit.exp / 4 ^ D.f) φ.val} = ⊤ :=
-  D.span_isShort_eq_top _ D.shortSpanningThreshold_le_exp_errorUnit
-
-/-- The ramified short spanning bound with the threshold rounded by `D.errorUnit`. -/
-lemma span_isShort_ramifiedSourceForm_eq_top_of_errorUnit {P : Parameters} (D : Data P) :
-    span ℂ {φ : D.RamifiedSourceForm | IsIntegralAndWeylNormSqLe D.errorUnit.exp (φ : D.SourceForm).val} = ⊤ :=
-  D.span_isShort_ramifiedSourceForm_eq_top _ D.shortSpanningThreshold_le_exp_errorUnit
-
 end Data
 
 end New

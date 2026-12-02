@@ -98,7 +98,7 @@ lemma IsPathDatum.sum_lastPathPairing_omega_invariant
       ((gridModulus ϑ).reductionGL (u z j)) b
   have hg (z : Bool) (j : ℕ) : g (z, j, D.m) = (gridModulus ϑ).reductionGL (u z j) :=
     Pi.mulSingle_eq_same ..
-  have h_adm : IsAdmissibleFamily g := by
+  have h_adm : IsLevelAndDiagonalCompatible g := by
     refine ⟨fun z ↦ by simpa [hg] using hu z 0, fun j ↦ ?_⟩
     obtain rfl | hj := eq_or_ne D.m j
     · -- At `(m, m)` this is `ha`, reduced modulo `𝔪`.

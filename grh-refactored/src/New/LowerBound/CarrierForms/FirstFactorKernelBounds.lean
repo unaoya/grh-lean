@@ -1,7 +1,7 @@
 module
 
 public import New.LowerBound.CarrierForms.DeterminantKernelEquivariance
-public import New.NumberTheory.Twist.TrivialTwist
+public import New.NumberTheory.Twists.TrivialTwist
 public import New.AutomorphicForm.Levels.FirstFactorModulus
 public import New.ThetaLift.Kernels.DefiniteKernelSize
 public import New.AutomorphicForm.FormSpaces.ClassNumberBounds

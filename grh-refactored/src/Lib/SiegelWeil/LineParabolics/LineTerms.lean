@@ -1,6 +1,6 @@
 module
 
-public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
 public import Lib.Weil.DualPairIntegrals.AdaptedSplitting
 
 /-!

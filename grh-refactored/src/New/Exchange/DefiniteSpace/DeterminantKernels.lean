@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.AutomorphicForms.LevelForms
 public import Lib.Adelic.Reduction.DefiniteClassSums
-public import Lib.GLn.SchurModule.Polarisation
+public import Lib.DiscreteSeries.UnitaryLieActions.Polarisation
 public import New.Exchange.ExchangeIdentity
 public import New.YoungDiagram.General.DeterminantProducts.TwoSidedSubstitution
 public import New.Exchange.DefiniteSpace.ModifiedKernelDecay -- shake: keep
@@ -127,11 +127,13 @@ lemma principalMinor_posBlockEmb_eq_one (τ : InfinitePlace E) (k : GInf E (1 : 
     DiscreteSeries.principalMinor_of_forall_not]
 
 omit [DecidableEq p] [DecidableEq l] in
+/-- The right block enumerates the negative indices of `blockSigns f`. -/
 @[simp↓]
 lemma card_neg_blockSigns : card {i : b // blockSigns f i = -1} = card l := by
   simp [Fintype.card_subtype, card_filter, reindex_equiv f, -sum_boole]
 
 omit [NumberField E] in
+/-- Embedding a matrix in the positive block at each infinite place is continuous. -/
 lemma continuous_posBlockEmb : Continuous (posBlockEmb (E := E) σW) := by
   simp only [continuous_pi_iff, continuous_U_iff_matrix, val_posBlockEmb_apply_coe]
   fun_prop
@@ -160,8 +162,9 @@ lemma signedBlockDeterminantPoly_smul (η : (τ : InfinitePlace E) → ι τ →
 /-- The Fock vector of a polynomial in the variables `a × m`. The map `renameRowsCols` reads them as
 variables `a × n` through the positive block of `σW`, and `polyVector` sends a polynomial to its
 product with the Gaussian in the Fock space `fockSpace`. The signs of the variables are the products
-`homSigns` of a row sign and a column sign, repeated at every infinite place by `realSigns`. -/
-abbrev posFockVector :
+`homSigns` of a row sign and a column sign, repeated at every infinite place by `realSigns`.
+Formerly `posFockVector`, this embeds the polynomial in the positive columns. -/
+abbrev fockVectorOnPositiveColumns :
     MvPolynomial (InfinitePlace E × a × m) ℂ →ₗ[ℂ]
       fockSpace (realSigns E (homSigns (blockSigns σW) (1 : a → ℤˣ))) :=
   polyVector (realSigns E (homSigns (n' := a) (blockSigns σW) 1)) ∘ₗ
@@ -179,7 +182,7 @@ lemma differentiable_apply_bind₁_pow_smul {σ : Type} (L : MvPolynomial σ ℂ
 /-- Fix `σW : m ⊕ l ≃ n`, with signs `blockSigns σW` equal to `+1` on `m` and `-1` on `l`, and fix
 `e : p ⊕ a ≃ m`. `ι τ` indexes `p × m` matrices `η τ i` at each infinite place `τ`. The polynomial
 `stackedDetProd e η` is the product of the determinants of `η τ i` stacked over the `a × m` matrix
-of variables, with columns ordered by `e`. `posFockVector σW` turns it into a vector in the Fock
+of variables, with columns ordered by `e`. `fockVectorOnPositiveColumns σW` turns it into a vector in the Fock
 space of the pair U(`blockSigns σW`) × U(`a`).
 
 Let `weilWeight τ = card l - card (ι τ)`, so that `realPairWeil weilWeight 0` is the real Weil representation in which
@@ -192,15 +195,15 @@ lemma realPairWeil_stackedDetProd {weilWeight : InfinitePlace E → ℤ}
     (η : (τ : InfinitePlace E) → ι τ → Matrix p m ℂ)
     (k : GInf E (1 : m → ℤˣ)) (u : GInf E (1 : a → ℤˣ)) :
     realPairWeil weilWeight 0 (posBlockEmb σW k, u)
-        (posFockVector σW (stackedDetProd e fun (τ : InfinitePlace E) (i : ι τ) ↦
+        (fockVectorOnPositiveColumns σW (stackedDetProd e fun (τ : InfinitePlace E) (i : ι τ) ↦
           η τ i * (k τ : Matrix m m ℂ)⁻¹ᵀ)) =
       (∏ τ : InfinitePlace E, (k τ : Matrix m m ℂ).det ^ Fintype.card (ι τ))⁻¹ •
-        posFockVector σW (stackedDetProd e η) := by
+        fockVectorOnPositiveColumns σW (stackedDetProd e η) := by
   -- The pair acts by the substitution of `twoSidedSubst_stackedDetProd` and the vacuum character
   -- `det u ^ (weilWeight τ - card l) = det u ^ (-card (ι τ))`, which cancels the powers of `det u`.
   have h_act (P : MvPolynomial (InfinitePlace E × a × m) ℂ) :
-      realPairWeil weilWeight 0 (posBlockEmb σW k, u) (posFockVector σW P) =
-        (∏ τ, (u τ : Matrix a a ℂ).det ^ card (ι τ))⁻¹ • posFockVector σW
+      realPairWeil weilWeight 0 (posBlockEmb σW k, u) (fockVectorOnPositiveColumns σW P) =
+        (∏ τ, (u τ : Matrix a a ℂ).det ^ card (ι τ))⁻¹ • fockVectorOnPositiveColumns σW
           (twoSidedSubst (fun τ ↦ (u τ : Matrix a a ℂ)) (fun τ ↦ (k⁻¹ τ : Matrix m m ℂ)) P) := by
     simp [hγ, rename_eq_aeval, reindex_equiv σW, principalMinor_of_forall,
       DiscreteSeries.principalMinor_of_forall_not, ↓bind₁_bind₁, ↓coe_inv_posBlockEmb,
@@ -248,18 +251,19 @@ def standardFrame : Matrix p m ℂ := (1 : Matrix m m ℂ).submatrix (e ∘ inl)
 
 variable (E) in
 /-- For `|z| = 1`, the point of `U(m)` that is, at every infinite place, the diagonal matrix with
-entries `z⁻¹ ^ 2` on the `p` coordinates of the standard frame and `z⁻¹` on its `a)-coordinate
+entries `z⁻¹ ^ 2` on the `p` coordinates of the standard frame and `z⁻¹` on its `a`-coordinate
 complement. In the real Weil action with the compensating scalar of the circle average, the
 variables in the selected determinant columns are fixed and the other variables acquire a factor
-of `z`. Averaging keeps the part of degree zero in those other variables. -/
-def frameTorus (z : Circle) : GInf E (1 : m → ℤˣ) :=
+of `z`. Averaging keeps the part of degree zero in those other variables. The former name
+`frameTorus` refers to the use of the two powers on the frame and its complement. -/
+def twoBlockInversePowerTorus (z : Circle) : GInf E (1 : m → ℤˣ) :=
   fun _ : InfinitePlace E ↦ diagTorus 1 fun i : m ↦ z⁻¹ ^ (if (e.symm i).isLeft then 2 else 1)
 
 omit [NumberField E] [DecidableEq a] [DecidableEq p] in
-/-- At each place, `frameTorus E e z` has determinant `z⁻¹ ^ (2 * card p + card a)`. -/
-lemma det_frameTorus (z : Circle) (τ : InfinitePlace E) :
-    (frameTorus E e z τ : Matrix m m ℂ).det = ((z⁻¹ : Circle) : ℂ) ^ (2 * card p + card a) := by
-  simp [frameTorus, reindex_equiv e, pow_add, pow_mul]
+/-- At each place, `twoBlockInversePowerTorus E e z` has determinant `z⁻¹ ^ (2 * card p + card a)`. -/
+lemma det_twoBlockInversePowerTorus (z : Circle) (τ : InfinitePlace E) :
+    (twoBlockInversePowerTorus E e z τ : Matrix m m ℂ).det = ((z⁻¹ : Circle) : ℂ) ^ (2 * card p + card a) := by
+  simp [twoBlockInversePowerTorus, reindex_equiv e, pow_add, pow_mul]
 
 omit [NumberField E] [Fintype m] in
 /-- For the standard frame `(1 0)`, the stacked determinant at `τ` is the minor of the variables in
@@ -280,7 +284,7 @@ noncomputable def standardDeterminantCircleOrbit (σW : m ⊕ l ≃ n) (e : p �
     (weilWeight : InfinitePlace E → ℤ) (v : PairFock E (blockSigns σW) (1 : a → ℤˣ)) (z : Circle) :
     PairFock E (blockSigns σW) (1 : a → ℤˣ) :=
   (z⁻¹ : ℂ) ^ (card a * ∑ τ, card (ι τ)) •
-    realPairWeil weilWeight 0 (posBlockEmb σW (frameTorus E e z),
+    realPairWeil weilWeight 0 (posBlockEmb σW (twoBlockInversePowerTorus E e z),
       fun _ : InfinitePlace E ↦ diagTorus 1 (const a z⁻¹)) v
 
 -- Keeps definitional checks from unfolding the finite sums.
@@ -289,12 +293,12 @@ seal Finset.sum in
 U(signs on `n`) × U(`a`), on which `(x, u)` acts by the real Weil representation `realPairWeil weilWeight 0`,
 twisted by `∏_τ (det u_τ) ^ weilWeight τ` and not by `det x`.
 
-For `|z| = 1`, `frameTorus E e z` is the diagonal point of U(`m`) with entries `z⁻²` on `p` and
+For `|z| = 1`, `twoBlockInversePowerTorus E e z` is the diagonal point of U(`m`) with entries `z⁻²` on `p` and
 `z⁻¹` on `a`, put by `posBlockEmb σW` in the positive block, and `diagTorus 1 t` is the diagonal
 matrix with entries `t`. The vector `Ω z` is `y` moved by the pair of this point and the scalar
 `z⁻¹` in U(`a`), times `z⁻¹ ^ (card a * ∑ τ, card (ι τ))`. There is a number `c'` such that, for
 every functional `ℓ` invariant under U(`a`), the mean of `ℓ (Ω z)` over the circle is `c'` times `ℓ`
-at the Fock vector (`posFockVector`) of `stackedDetProd e` for the standard frame. -/
+at the Fock vector (`fockVectorOnPositiveColumns`) of `stackedDetProd e` for the standard frame. -/
 private lemma exists_mul_eq_circle_mean (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m)
     {ι : InfinitePlace E → Type} [∀ τ : InfinitePlace E, Fintype (ι τ)] {weilWeight : InfinitePlace E → ℤ}
     (hγ : weilWeight = fun τ : InfinitePlace E ↦ (Fintype.card l - Fintype.card (ι τ) : ℤ))
@@ -302,7 +306,7 @@ private lemma exists_mul_eq_circle_mean (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m
     ∃ c' : ℂ, ∀ ℓ : PairFock E (blockSigns σW) (1 : a → ℤˣ) →L[ℂ] ℂ,
       (∀ (u : GInf E (1 : a → ℤˣ)) (w : PairFock E (blockSigns σW) (1 : a → ℤˣ)),
         ℓ (realPairWeil weilWeight 0 (1, u) w) = ℓ w) →
-      c' * ℓ (posFockVector σW
+      c' * ℓ (fockVectorOnPositiveColumns σW
           (stackedDetProd e fun (τ : InfinitePlace E) (_ : ι τ) ↦ standardFrame e)) =
         (2 * π)⁻¹ • ∫ θ : ℝ in 0..2 * π,
           ℓ (standardDeterminantCircleOrbit σW e ι weilWeight y (Circle.exp θ)) := by
@@ -311,7 +315,7 @@ private lemma exists_mul_eq_circle_mean (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m
   let orbit (y : PairFock E (blockSigns σW) (1 : a → ℤˣ)) (z : Circle) :
       PairFock E (blockSigns σW) 1 :=
     (∏ τ : InfinitePlace E, (diagTorus 1 (const a z⁻¹) : Matrix a a ℂ).det ^ card (ι τ)) •
-      realPairWeil weilWeight 0 (posBlockEmb σW (frameTorus E e z), fun _ ↦ diagTorus 1 (const a z⁻¹)) y
+      realPairWeil weilWeight 0 (posBlockEmb σW (twoBlockInversePowerTorus E e z), fun _ ↦ diagTorus 1 (const a z⁻¹)) y
   have h_orbit (z : Circle) : standardDeterminantCircleOrbit σW e ι weilWeight y z = orbit y z := by
     simp [standardDeterminantCircleOrbit, orbit, pow_mul, prod_pow_eq_pow_sum]
   simp_rw [h_orbit]
@@ -321,12 +325,12 @@ private lemma exists_mul_eq_circle_mean (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m
         ∀ u w, ℓ (realPairWeil weilWeight 0 (1, u) w) = ℓ w}) : ℂ :=
     (2 * π)⁻¹ • ∫ θ : ℝ in 0..2 * π, ℓ.val (orbit y (Circle.exp θ))
   suffices h_mem : mean y ∈
-      Set.range fun c' : ℂ ↦ c' • fun ℓ ↦ ℓ.val (posFockVector σW (stackedDetProd e η)) by
+      Set.range fun c' : ℂ ↦ c' • fun ℓ ↦ ℓ.val (fockVectorOnPositiveColumns σW (stackedDetProd e η)) by
     exact h_mem.imp fun c' hκ ℓ hℓ ↦ congrFun hκ ⟨ℓ, hℓ⟩
   -- A line of functions of `ℓ` is closed and `mean` is continuous, so it is enough to treat Fock
   -- vectors of polynomials.
   have h_cont := continuous_posBlockEmb (E := E) σW
-  have h_cont_torus : Continuous (frameTorus E e) := by fun_prop [frameTorus]
+  have h_cont_torus : Continuous (twoBlockInversePowerTorus E e) := by fun_prop [twoBlockInversePowerTorus]
   refine isClosed_property denseRange_polyVector
     ((isClosedMap_smul_left _).isClosed_range.preimage_of_continuous (f := mean)) (fun P ↦ ?_) y
   -- `P₀` is `P` with variables outside the columns `cols` set to zero. Averaged over U(`a`) with
@@ -348,7 +352,7 @@ private lemma exists_mul_eq_circle_mean (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m
       GeneralLinearGroup.det_ne_zero, -diagTorus_val]
     -- The scalars cancel; it remains to compare the substitutions variable by variable.
     congr
-    simp [cols, frameTorus, extend, reindex_equiv σW, reindex_equiv e, inv_diagonal, Ring.inverse,
+    simp [cols, twoBlockInversePowerTorus, extend, reindex_equiv σW, reindex_equiv e, inv_diagonal, Ring.inverse,
       Pi.isUnit_iff, sq, ↓_root_.funext_iff, ↓diagTorus, ↓diagonal_apply, Matrix.one_apply]
   have h_diff : Differentiable ℂ scaled :=
     differentiable_apply_bind₁_pow_smul (ℓ.toLinearMap ∘ₗ polyVector _) _ P
@@ -379,7 +383,7 @@ private lemma exists_mul_eq_circle_mean (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m
 noncomputable def standardDeterminantVector (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m)
     (ι : InfinitePlace E → Type) [∀ τ : InfinitePlace E, Fintype (ι τ)] :
     PairFock E (blockSigns σW) (1 : a → ℤˣ) :=
-  posFockVector σW (stackedDetProd e fun (τ : InfinitePlace E) (_ : ι τ) ↦ standardFrame e)
+  fockVectorOnPositiveColumns σW (stackedDetProd e fun (τ : InfinitePlace E) (_ : ι τ) ↦ standardFrame e)
 
 /-- Take the Fock pairing of the circle average of `v` with the standard determinant vector
 in the conjugate-linear slot, then divide by the vector's self-pairing. -/
@@ -437,15 +441,29 @@ lemma determinantCircleCoefficient_spec (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m
   rw [h_coeff]
   exact hc' ℓ hℓ
 
-/-- The matrix obtained by eliminating the fixed rows of a stacked determinant. -/
+/-- The matrix factor multiplying the remaining rows in evaluation of a stacked determinant.
+The fixed rows at `τ` are read as `Z i k = x (τ, k, i)` in transposed coordinates. Elimination
+uses `e.symm` to order the columns of the transposed matrix before the left factor is transposed
+back. -/
 def evalStackedDetMatrix (e : p ⊕ a ≃ m) (rows : List p) (cols : List a)
     (τ : InfinitePlace E) (x : InfinitePlace E × a × m → ℂ) : m → p → ℂ :=
   of.symm (detFromColsLeftFactor e.symm (fun i k ↦ x (τ, k, i)) rows cols)ᵀ
 
-/-- The scalar obtained by eliminating the fixed rows of a stacked determinant. -/
+/-- The scalar factor from eliminating the fixed rows at the evaluation point of a stacked
+determinant, with the same transposition and `e.symm` as `evalStackedDetMatrix`. -/
 def evalStackedDetScalar (e : p ⊕ a ≃ m) (rows : List p) (cols : List a)
     (τ : InfinitePlace E) (x : InfinitePlace E × a × m → ℂ) : ℂ :=
   detFromColsScalarFactor e.symm (fun i k ↦ x (τ, k, i)) rows cols
+
+omit [NumberField E] [Fintype m] [DecidableEq m] in
+/-- Evaluating a stacked determinant stacks the fixed rows on the rows at the evaluation point. -/
+private lemma eval_stackedDet_eq_det (e : p ⊕ a ≃ m) (τ : InfinitePlace E)
+    (x : InfinitePlace E × a × m → ℂ) (ξ : Matrix p m ℂ) :
+    (stackedDet τ ξ e).eval x =
+      ((ξ.fromRows (of fun i k ↦ x (τ, i, k))).submatrix id e).det := by
+  rw [stackedDet, RingHom.map_det]
+  congr 1
+  ext (i | i) k <;> simp
 
 omit [NumberField E] in
 /-- Evaluation of a stacked determinant in terms of the computed matrix and scalar. -/
@@ -459,15 +477,12 @@ lemma evalStackedDetFactors_spec (e : p ⊕ a ≃ m) (rows : List p) (cols : Lis
   let d := detFromColsScalarFactor e.symm Z rows cols
   have hZ (X : Matrix m p ℂ) : ((fromCols X Z).submatrix id e.symm).det = d * (Y * X)ᵀ.det :=
     detFromColsFactors_spec e.symm Z rows cols hr hc hn X
-  change (stackedDet τ ξ e).eval x = d * (ξ * Yᵀ).det
-  have h_eval : (stackedDet τ ξ e).eval x =
-      ((ξ.fromRows (of fun i k ↦ x (τ, i, k))).submatrix id e).det := by
-    rw [stackedDet, RingHom.map_det]
-    congr 1
-    ext (i | i) k <;> simp
-  rw [h_eval, ← transpose_transpose ξ, ← transpose_mul, ← hZ ξᵀ,
-    ← det_transpose, ← det_submatrix_equiv_self e]
-  simp [det_apply', fromCols, Z]
+  calc
+    _ = d * (ξ * Yᵀ).det := by
+      rw [eval_stackedDet_eq_det, ← transpose_transpose ξ, ← transpose_mul, ← hZ ξᵀ,
+        ← det_transpose, ← det_submatrix_equiv_self e]
+      simp [det_apply', fromCols, Z]
+    _ = _ := rfl
 
 omit [DecidableEq n] [Fintype b] in
 /-- Let `a` be non-empty and fix `f : p ⊕ l ≃ b`, `σW : m ⊕ l ≃ n`, `e : p ⊕ a ≃ m`. For `p × m`
@@ -519,7 +534,7 @@ noncomputable def standardFrameDeterminantPoly (f : p ⊕ l ≃ b) (σW : m ⊕ 
     MvPolynomial (InfinitePlace E × n × b) ℂ :=
   signedBlockDeterminantPoly f σW (fun (τ : InfinitePlace E) (_ : ι τ) ↦ standardFrame e)
 
-/-- The circle mean is `c' * ℓ (posFockVector ...)` on invariant functionals. With the same
+/-- The circle mean is `c' * ℓ (fockVectorOnPositiveColumns ...)` on invariant functionals. With the same
 `c'`, the equivariant functional on each translated determinant vector gives the evaluation of
 the matching polynomial by `ℓ'`. -/
 lemma standardFrameDeterminantPoly_circleMean_and_eval (f : p ⊕ l ≃ b) (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m)
@@ -531,7 +546,7 @@ lemma standardFrameDeterminantPoly_circleMean_and_eval (f : p ⊕ l ≃ b) (σW 
       (∀ ℓ : PairFock E (blockSigns σW) (1 : a → ℤˣ) →L[ℂ] ℂ,
         (∀ (u : GInf E (1 : a → ℤˣ)) (w : PairFock E (blockSigns σW) (1 : a → ℤˣ)),
           ℓ (realPairWeil weilWeight 0 (1, u) w) = ℓ w) →
-        c' * ℓ (posFockVector σW
+        c' * ℓ (fockVectorOnPositiveColumns σW
             (stackedDetProd e fun (τ : InfinitePlace E) (_ : ι τ) ↦ standardFrame e)) =
           (2 * Real.pi)⁻¹ • ∫ θ : ℝ in 0..2 * Real.pi,
             ℓ (standardDeterminantCircleOrbit σW e ι weilWeight v (Circle.exp θ))) ∧
@@ -549,13 +564,13 @@ lemma standardFrameDeterminantPoly_circleMean_and_eval (f : p ⊕ l ≃ b) (σW 
           polyVector (realSigns E (homSigns (blockSigns f) (blockSigns σW))) Q →
         ℓ x v = ℓ' Q) →
       ∀ η : (τ : InfinitePlace E) → ι τ → Matrix p m ℂ,
-        c' * ℓ 1 (posFockVector σW (stackedDetProd e η)) = ℓ' (signedBlockDeterminantPoly (ι := ι) f σW η) := by
+        c' * ℓ 1 (fockVectorOnPositiveColumns σW (stackedDetProd e η)) = ℓ' (signedBlockDeterminantPoly (ι := ι) f σW η) := by
   -- Take `Q₀ = signedBlockDeterminantPoly η` for the standard frame `η`. On functionals invariant under the second
   -- group, the circle mean of `Ω v` is a multiple `c'` of the value at `stackedDetProd η`. This
   -- gives the identity for the unitary translates of `η`, and polarisation
   -- (`exists_stackedDetProd_eq_sum_unitary`) extends it to all matrices.
   let η (τ : InfinitePlace E) (_ : ι τ) : Matrix p m ℂ := standardFrame e
-  let t : Circle → GInf E (1 : m → ℤˣ) := frameTorus E e
+  let t : Circle → GInf E (1 : m → ℤˣ) := twoBlockInversePowerTorus E e
   let Ω := standardDeterminantCircleOrbit σW e ι weilWeight
   let c (τ : InfinitePlace E) : ℕ := card (ι τ)
   intro v c'
@@ -564,13 +579,13 @@ lemma standardFrameDeterminantPoly_circleMean_and_eval (f : p ⊕ l ≃ b) (σW 
   -- The identity for the translate of `η` by a unitary `k`.
   have h_unitary (k : GInf E (1 : m → ℤˣ)) :
       let ξ (τ : InfinitePlace E) (i : ι τ) : Matrix p m ℂ := η τ i * (k τ : Matrix m m ℂ)ᵀ
-      c' * ℓ 1 (posFockVector σW (stackedDetProd e ξ)) = ℓ' (signedBlockDeterminantPoly f σW ξ) := by
+      c' * ℓ 1 (fockVectorOnPositiveColumns σW (stackedDetProd e ξ)) = ℓ' (signedBlockDeterminantPoly f σW ξ) := by
     intro ξ
     -- By `realPairWeil_signedBlockDeterminantPoly`, `posBlockEmb σW (k * t z)` carries `signedBlockDeterminantPoly η` to a
     -- multiple of `signedBlockDeterminantPoly (z⁻¹ ^ 2 • ξ)`, so `h_match` applies.
     have h_frame (z : Circle) (τ : InfinitePlace E) (i : ι τ) :
         η τ i * ((k * t z) τ : Matrix m m ℂ)ᵀ = (z⁻¹ : Circle).val ^ 2 • ξ τ i := by
-      simp [η, ξ, ← ext_iff, Matrix.mul_apply, t, standardFrame, frameTorus, mul_comm, ↓diagTorus,
+      simp [η, ξ, ← ext_iff, Matrix.mul_apply, t, standardFrame, twoBlockInversePowerTorus, mul_comm, ↓diagTorus,
         Matrix.one_apply, ↓diagonal_apply]
     have h_transl (z : Circle) : ℓ (posBlockEmb σW (k * t z)) v =
         ℓ' ((∏ τ, ((k * t z) τ : Matrix m m ℂ).det ^ c τ)⁻¹ •
@@ -581,7 +596,7 @@ lemma standardFrameDeterminantPoly_circleMean_and_eval (f : p ⊕ l ≃ b) (σW 
         simp only [h_η, realPairWeil_signedBlockDeterminantPoly f σW hγ, h_frame, map_smul, c])
     calc
       _ = c' * ((∏ τ, (k τ : Matrix m m ℂ).det ^ c τ) • ℓ (posBlockEmb σW k))
-            (posFockVector σW (stackedDetProd e η)) := by
+            (fockVectorOnPositiveColumns σW (stackedDetProd e η)) := by
         simpa [hℓ, c] using congrArg (fun w ↦ c' * ℓ (posBlockEmb σW k) w)
           (realPairWeil_stackedDetProd σW e hγ η k⁻¹ 1)
       _ = (2 * π)⁻¹ • ∫ θ in 0..2 * π,
@@ -592,7 +607,7 @@ lemma standardFrameDeterminantPoly_circleMean_and_eval (f : p ⊕ l ≃ b) (σW 
         have h_integrand (z : Circle) :
             ((∏ τ, (k τ : Matrix m m ℂ).det ^ c τ) • ℓ (posBlockEmb σW k)) (Ω v z) =
               ℓ' (signedBlockDeterminantPoly f σW ξ) := by
-          simp [Ω, standardDeterminantCircleOrbit, hℓ, h_transl, signedBlockDeterminantPoly_smul, t, det_frameTorus, c, pow_mul,
+          simp [Ω, standardDeterminantCircleOrbit, hℓ, h_transl, signedBlockDeterminantPoly_smul, t, det_twoBlockInversePowerTorus, c, pow_mul,
             ← prod_pow_eq_pow_sum, ← map_mul, mul_pow, prod_mul_distrib]
           -- What is left is an equation between powers of `z` and of `det k τ ≠ 0`.
           field_simp [↓prod_ne_zero_iff, GeneralLinearGroup.det_ne_zero]
@@ -747,7 +762,7 @@ lemma standardFrameDeterminantPoly_classSum (f : p ⊕ l ≃ b) (V' : Space E b 
       (∀ ℓ : PairFock E (blockSigns σW) (1 : a → ℤˣ) →L[ℂ] ℂ,
         (∀ (u : GInf E (1 : a → ℤˣ)) (w : PairFock E (blockSigns σW) (1 : a → ℤˣ)),
           ℓ (realPairWeil (fun τ : InfinitePlace E ↦ (card l - card (ι τ) : ℤ)) 0 (1, u) w) = ℓ w) →
-        c' * ℓ (posFockVector σW
+        c' * ℓ (fockVectorOnPositiveColumns σW
             (stackedDetProd e fun (τ : InfinitePlace E) (_ : ι τ) ↦ standardFrame e)) =
           (2 * Real.pi)⁻¹ • ∫ θ : ℝ in 0..2 * Real.pi,
             ℓ (standardDeterminantCircleOrbit σW e ι (fun τ : InfinitePlace E ↦ (card l - card (ι τ) : ℤ)) v (Circle.exp θ))) ∧
@@ -789,7 +804,7 @@ lemma standardFrameDeterminantPoly_classSum (f : p ⊕ l ≃ b) (V' : Space E b 
         L (g * (y * z.1, 1)) w := by
     simp [hL, modDatum, ← pairWeil_integrated W (stdSpace E a) α 1, thetaIntegral_pairWeil,
       mul_assoc]
-  have h_match : c' * L (g * (1, 1)) (posFockVector σW (stackedDetProd e η)) =
+  have h_match : c' * L (g * (1, 1)) (fockVectorOnPositiveColumns σW (stackedDetProd e η)) =
       (c • ℓ') (signedBlockDeterminantPoly f σW η) := by
     refine hc' (fun y ↦ L (g * (y, 1))) (c • ℓ') h_equivariant (fun y Q hQ ↦ ?_) η
     -- If `y` carries `Q₀` to `Q`, this is the hypothesis at `g * (y, 1)`.
@@ -845,7 +860,7 @@ theorem exists_twistedClassSum_comparison (σW : m ⊕ l ≃ n) (W : Space E n (
       (∀ ℓ : PairFock E (blockSigns σW) (1 : a → ℤˣ) →L[ℂ] ℂ,
         (∀ (u : GInf E (1 : a → ℤˣ)) (w : PairFock E (blockSigns σW) (1 : a → ℤˣ)),
           ℓ (realPairWeil (fun τ : InfinitePlace E ↦ (card l - card (ι τ) : ℤ)) 0 (1, u) w) = ℓ w) →
-        κ * ℓ (posFockVector σW
+        κ * ℓ (fockVectorOnPositiveColumns σW
             (stackedDetProd e fun (τ : InfinitePlace E) (_ : ι τ) ↦ standardFrame e)) =
           (2 * Real.pi)⁻¹ • ∫ θ : ℝ in 0..2 * Real.pi,
             ℓ (standardDeterminantCircleOrbit σW e ι (fun τ : InfinitePlace E ↦ (card l - card (ι τ) : ℤ)) v (Circle.exp θ))) ∧

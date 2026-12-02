@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
 public import Lib.GLn.SchurModule.SchurNorm
-public import Lib.GLn.SchurModule.SchurOrthogonality
+public import Lib.DiscreteSeries.UnitaryLieActions.SchurOrthogonality
 public import New.PoincareMap.RealPlace.Average
 
 /-!

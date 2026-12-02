@@ -4,6 +4,7 @@ public import Lib.Adelic.FiniteAdeles.Basic
 public import Lib.Adelic.QuotientMeasure.Basic
 public import Lib.General.Groups.CongruenceSubgroups
 public import Lib.General.NumberTheory.NumberFieldEmbeddings
+public import Lib.Adelic.Unitary.Topology
 
 /-!
 # The additive character, Haar measures and the rational lattice in the adeles
@@ -163,10 +164,6 @@ def stdAddChar : AddChar (𝔸 E) Circle where
     grind
 
 variable {E} {n : Type*} (w : FinPlace E) [Fintype n] [DecidableEq n] (J : Matrix n n ℂ)
-
-instance : PolishSpace (U J) where
-
-instance : LocallyCompactSpace (U J) := inferInstance
 
 instance : MeasureSpace (LocField w) where
   -- the Haar measure that gives the local ring of integers mass one

@@ -1,6 +1,6 @@
 module
 
-public import Lib.ClassField.LocalDuality.CrystallineDuality
+public import Lib.PadicHodge.Kisin.CrystallineDuality
 public import Lib.PadicHodge.Kisin.ArtinSchreierSequence
 public import Lib.PadicHodge.Kisin.KummerChartDeRham
 

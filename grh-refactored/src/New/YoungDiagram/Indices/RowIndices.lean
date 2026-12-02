@@ -1,8 +1,8 @@
 module
 
 public import New.YoungDiagram.Indices.TargetParameter
-public import New.Setting.LiftIndices
-public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
+public import New.Setting.Sizes.LiftIndices
+public import New.NumberTheory.Twists.TameCharacters
 public import New.YoungDiagram.General.BlockIndex
 public import New.YoungDiagram.General.Signs
 

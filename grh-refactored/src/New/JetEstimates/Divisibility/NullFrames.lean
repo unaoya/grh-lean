@@ -2,7 +2,7 @@ module
 
 public import Lib.General.Algebra.AbsIntegrallyClosedLocalInstances
 public import New.JetEstimates.Divisibility.CongruenceCover
-public import New.NumberTheory.Size.ValuationRingRowOperations
+public import New.NumberTheory.General.ValuationRingRowOperations
 
 /-!
 # The change of directions

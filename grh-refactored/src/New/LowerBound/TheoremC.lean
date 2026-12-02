@@ -13,7 +13,7 @@ public import New.ProductFormula.ProductFormula
 public import New.ThetaLift.LowerRow.GoodProjectionLifts
 public import New.AutomorphicForm.FormSpaces.GoodProjection
 public import New.ThetaLift.LowerRow.RowChain
-public import New.NumberTheory.Size.PrimeSumRemainder
+public import New.NumberTheory.PrimeSums.PrimeSumRemainder
 
 /-!
 # Theorem C: a lower bound for covolume and signed index
@@ -101,11 +101,13 @@ private lemma chainReciprocalExponent_add_sum_le (T : Finset ℕ) (hT : ∀ p �
         sum_sub_distrib]
       ring
 
-/-- Theorem C. At each allowed twist, the full-family minor norm is at most `p ^ e p`.
-The prime-weighted exponents sum to at most `δ` on finite sets containing `S`.
-The lower bound for `c + 2 δ` includes the lift determinant errors, the chain scalar, and
-the norm and denominator bounds of the auxiliary forms.
-Formerly `integral_forms_long_of_signedIndexAtLe`, which used carrying matrices. -/
+/-- Theorem C. For a linearly independent family of length `n`, suppose the coordinates
+define the target lattice at each allowed twist and its full-family minor norm is bounded
+by `p ^ e p`. Suppose the conjugate Gram determinants have norm at most `exp c` and
+`∑ p ∈ U, e p * log p ≤ δ` holds on
+every finite prime set `U` containing `S`. Then the target dimension times the main amount
+after the lift and chain errors is at most `c + 2 * δ` plus the codimension times the sum
+of the auxiliary form norm and inverse scalar log bounds. -/
 theorem integral_forms_long_of_targetIndexNorm_le {n : ℕ} {y : Fin n → D.TargetForm} {δ c : ℝ}
     (hy : LinearIndependent ℂ y)
     {e : ℕ → ℝ} (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime)

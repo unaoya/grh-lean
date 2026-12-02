@@ -237,16 +237,17 @@ letter otherwise. -/
 lemma eq_ite_add_one_of_isLeast_cut {cut : k.Letter → Prop} {l : k.Letter → ℕ}
     (h_least : ∀ i : k.Letter, IsLeast {a : ℕ | 0 < a ∧ cut (i.stepBack a)} (l i))
     (i : k.Letter) : l i = (if cut (i.stepBack 1) then 0 else l (i.stepBack 1)) + 1 := by
-  have stepBack_succ (a : ℕ) : (i.stepBack 1).stepBack a = i.stepBack (a + 1) := rfl
   obtain ⟨⟨l_pos, l_cut⟩, l_min⟩ := h_least i
   obtain ⟨⟨-, prev_cut⟩, prev_min⟩ := h_least (i.stepBack 1)
   split_ifs with h_cut
   · exact le_antisymm (l_min ⟨one_pos, h_cut⟩) l_pos
-  refine le_antisymm (l_min ⟨Nat.succ_pos _, by rwa [← stepBack_succ]⟩) ?_
+  refine le_antisymm (l_min ⟨Nat.succ_pos _, ?_⟩) ?_
+  · simpa only [Letter.stepBack_add, Nat.add_comm 1] using prev_cut
   obtain ⟨m, hm⟩ : ∃ m : ℕ, l i = m + 1 := Nat.exists_eq_add_one.2 l_pos
   rw [hm] at l_cut ⊢
-  have m_pos : 0 < m := by grind
-  exact Nat.succ_le_succ (prev_min ⟨m_pos, by rwa [stepBack_succ]⟩)
+  have m_pos : 0 < m :=
+    Nat.pos_of_ne_zero fun hm₀ ↦ h_cut (by simpa only [hm₀, zero_add] using l_cut)
+  exact Nat.succ_le_succ (prev_min ⟨m_pos, by rwa [Letter.stepBack_add, Nat.add_comm 1]⟩)
 
 end Points
 
@@ -410,7 +411,8 @@ lemma ruleBound_zero_le_inf_add_standardDepth {l : ℕ} (hl : 0 < l) (t η a : �
   simp only [Pi.inf_apply, ruleBound, stopOrders, stdOrders, raisedOrdersAtZero, standardDepth]
   split_ifs <;> omega
 
-/-- Use the first side's stop and the second side's endpoint as the intermediate points. -/
+/-- With intermediate points `(q, x')`, all four moves satisfy `IsSafePath` and both points
+lie over the indicated constants. -/
 lemma SidePairing.isSafePath_of_fstStop_spec {c' : S'.paramLattice} {P : S.SidePairing S'}
     {κ e e' η l l₀ t t₀ : ℕ}
     {x₀ x : S.extensionLattice.Ambient} {x₀' x' : S'.extensionLattice.Ambient}
@@ -437,7 +439,8 @@ lemma SidePairing.isSafePath_of_fstStop_spec {c' : S'.paramLattice} {P : S.SideP
   exact ⟨liesOver_of_mem_pointsOver hq, liesOver_of_mem_pointsOver hx',
     h_first, h_rest, h_third, fun g ↦ by simp [IsSafe]⟩
 
-/-- Use the first side's starting point and the second side's stop as the intermediate points. -/
+/-- With intermediate points `(φ ^ l • x₀, q')`, all four moves satisfy `IsSafePath` and both
+points lie over the indicated constants. -/
 lemma SidePairing.isSafePath_of_sndStop_spec {c' : S'.paramLattice} {P : S.SidePairing S'}
     {κ e e' η l l₀ t t₀ : ℕ}
     {x₀ x : S.extensionLattice.Ambient} {x₀' x' : S'.extensionLattice.Ambient}
@@ -622,9 +625,8 @@ lemma SidePairing.isScaledCupCoboundary_of_stops {S S' : PairingSide O} {c : S.p
     rw [smul_sum, ← sum_comp k.letterFrob⁻¹]
     refine Finset.sum_congr rfl fun i _ ↦ ?_
     have h_frob : k.letterFrob⁻¹ i = i.stepBack 1 := by simp
-    have h_stepBack (a : ℕ) : (i.stepBack 1).stepBack a = i.stepBack (a + 1) := rfl
     have hl_succ : l i = d (i.stepBack 1) + 1 := eq_ite_add_one_of_isLeast_cut hl_least i
-    rw [h_frob, h_stepBack, hl_succ, pow_succ' φ, mul_smul]
+    rw [h_frob, Letter.stepBack_add, Nat.add_comm 1, hl_succ, pow_succ' φ, mul_smul]
   have h_over {i : k.Letter} {a : ℕ} (ha : cut (i.stepBack a)) :
       S.LiesOver c i e (φ ^ a • x (i.stepBack a)) := liesOver_phi_pow_smul (hx _ ha)
   have h_over' {i : k.Letter} {a : ℕ} (ha : cut (i.stepBack a)) :

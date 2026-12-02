@@ -49,7 +49,9 @@ Notions from other files:
 ## Relation to the literature
 
 See `New.GoodTwists.Lifting.CutExponentBounds` and `New.GoodTwists.Lifting.CupOrthogonalityBounds`
-for related work.
+for related work. Here removal of the pole yields points with nonnegative orders. The length bound
+then counts the low jumps with multiplicity and gives a submodule on which the cup product vanishes
+without a scalar factor.
 -/
 
 @[expose] public section
@@ -328,9 +330,17 @@ lemma relLength_deepConstants_negativeWindowDepth_le {k : KummerChart Γ} {O : k
   have hp_pos : (0 : ℤ) < p := natCast_pos.2 p.pos_of_neZero
   have h_win : ∀ u ∈ S.jumpSet i, (-η ≤ u ∧ u ≤ η) ∨ (b i ≤ -u ∧ -u ≤ b i + W) := by
     simpa [FitsWindows, hε] using h_window i
-  -- `q * p` is the least multiple of `p` that is at least `b i + W + a + η`
-  obtain ⟨q, hq_ge, hq_lt⟩ : ∃ q : ℤ, b i + W + a + η ≤ q * p ∧ q * p < b i + W + a + η + p := by
-    simpa using (existsUnique_add_zsmul_mem_Ico hp_pos 0 (b i + W + a + η)).exists
+  -- The ceiling quotient gives the least multiple of `p` at or above the required depth.
+  let bound : ℤ := b i + W + a + η
+  let q : ℤ := (bound + p - 1) / p
+  have h_division : (bound + p - 1) % p + q * p = bound + p - 1 :=
+    Int.emod_add_ediv_mul _ _
+  have h_rem_ge := Int.emod_nonneg (bound + p - 1) hp_pos.ne'
+  have h_rem_lt := Int.emod_lt_of_pos (bound + p - 1) hp_pos
+  have ⟨hq_ge, hq_lt⟩ :
+      b i + W + a + η ≤ q * p ∧ q * p < b i + W + a + η + p := by
+    change bound ≤ q * p ∧ q * p < bound + p
+    omega
   let d (l : ℕ) (u : ℤ) : ℤ := if l = 0 then q * p else -u
   -- Level `0`: far lines are free, and a low line costs at most `a + 1`.
   have h_cost_zero : ∀ u ∈ S.jumpSet i, ∑ y ∈ Ico (raisedOrdersAtZero (2 * a + η) 0 u) (d 0 u),
@@ -423,9 +433,7 @@ lemma tateDualSide_jump_near {k : KummerChart Γ} {O : k.Coeffs} {S : k.PairingS
     (-(2 * η + W + 1) ≤ u ∧ u ≤ 2 * η + W) ∨
       (β ≤ u + η + 1 ∧ u + 1 ≤ β + W + η) ∨
       (β ≤ -u + η ∧ -u ≤ β + W + η + 1) := by
-  obtain rfl | ⟨v, hv, w, hw, rfl⟩ : u = 0 ∨ ∃ v ∈ T.jumpSet i, ∃ w ∈ S.jumpSet i,
-    -(v + w) - 1 = u := by
-    simpa [mem_image₂] using hu
+  obtain rfl | ⟨v, hv, w, hw, rfl⟩ := P.mem_tateDualSide_jumpSet_iff.1 hu
   · omega
   · grind [hT_window v hv, hS_window w hw, Units.val_neg]
 

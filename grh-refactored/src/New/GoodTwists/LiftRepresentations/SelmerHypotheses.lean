@@ -8,7 +8,7 @@ public import New.GoodTwists.LiftRepresentations.LevelAndWeights
 public import New.ThetaLift.DescentPair.FalseLifts
 public import Lib.General.FiniteGL.Shintani.LabelCharacters
 public import New.ThetaLift.DescentPair.AuxiliaryPair
-public import New.Setting.CyclotomicPlaceOrder
+public import New.Setting.Data.CyclotomicPlaceOrder
 public import New.AutomorphicForm.Levels.ChosenLevelPlaces
 
 /-!
@@ -581,8 +581,8 @@ open Fintype Polynomial Set
 variable {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E]
   {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
 
-/-- An eligible label above the specified prime is primitive in the ambient rank
-or equal to `X - 1` in rank one. -/
+/-- The ideal of `O.chosenPlace i` contains `levelPrime`. The label `c i` is primitive
+of degree `card r` with `card r = maxRank`, or `card r = 1` and `c i = X - 1`. -/
 def IsLiftSettingPrimeLabel (levelPrime : ℕ) (maxRank : ℕ) (O : DescentPair E r n)
     (c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]) (i : O.ChosenIndex) : Prop :=
   ↑levelPrime ∈ (O.chosenPlace i).asIdeal ∧

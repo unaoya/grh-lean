@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.AutomorphicForms.LevelForms
 public import Lib.Adelic.Reduction.FirstMinimumShortBases
-public import New.NumberTheory.Fields.IntegralVectorCounts
+public import New.NumberTheory.General.IntegralVectorCounts
 
 /-!
 # Explicit bound for the number of classes in the genus

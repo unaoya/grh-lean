@@ -6,9 +6,9 @@ public import New.ThetaLift.PairLifts.MonomialWeylCoefficients
 public import New.AutomorphicForm.Levels.ChosenLevelPlaces
 public import New.JetEstimates.Sharpness
 public import New.LowerBound.CarrierForms.ClassSumExchanges
-public import New.NumberTheory.Twist.TrivialTwist
-public import New.NumberTheory.LValues.TwistRatio.CriticalPairRatio
-public import New.NumberTheory.Fields.ChosenPlaces.CriticalPairRamification
+public import New.NumberTheory.Twists.TrivialTwist
+public import New.NumberTheory.Twists.LValues.CriticalPairRatio
+public import New.NumberTheory.Twists.CriticalPairRamification
 public import New.LowerBound.RegularFamily.Statement
 public import New.ThetaLift.PairLifts.CharacterLiftNorm
 public import New.ThetaLift.DescentPair.PointForms
@@ -16,13 +16,13 @@ public import New.ThetaLift.DescentPair.FalseLifts
 public import Lib.General.FiniteGL.Shintani.LabelCharacters
 public import New.ThetaLift.DescentPair.AuxiliaryPair
 public import New.ProductFormula.PrimePadicIso
-public import New.NumberTheory.Size.PrimeSumBounds
+public import New.NumberTheory.PrimeSums.PrimeSumBounds
 public import New.LowerBound.FalseLifts.PeriodVanishing -- shake: keep
 public import New.ThetaLift.PairLifts.AlgebraicPartJetBounds
 public import New.LowerBound.HeckeValues.UntwistedPairNorm
 public import New.ThetaLift.PairLifts.AlgebraicPartIntegrality
 public import New.ThetaLift.PairLifts.AlgebraicPart
-public import New.NumberTheory.LValues.TwistRatio.LValueRatios
+public import New.NumberTheory.Twists.LValues.LValueRatios
 public import Lib.SiegelWeil.Tower.FiniteTateIntegral
 public import New.ThetaLift.PairLifts.CentralAction
 public import New.AutomorphicForm.General.StandardLevelBlocks

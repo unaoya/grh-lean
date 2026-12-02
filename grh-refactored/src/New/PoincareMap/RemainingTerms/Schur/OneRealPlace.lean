@@ -20,7 +20,7 @@ Notions from other files:
 * `New.Shape.frameCols`, `New.Shape.definiteCols`: the matrices with the vectors of the frame,
   respectively the basis of `X₀`, as columns.
 * `New.realFrameGram γ`: the matrix of the products of `f` with `γ f`.
-* `New.NormOnePairOccursFrom j γ`: at each index from `j` on, the flags of `f` and `γ f` share a
+* `New.HasNormOneCommonFrameTail j γ`: at each index from `j` on, the flags of `f` and `γ f` share a
   vector, with leading coefficients `c` and `1` for one fixed `c` of modulus `1`.
 
 ## Main definitions and results
@@ -98,7 +98,7 @@ structure RealPlace.IsNegativeBasis (γ y : 𝔰.G₁) (ω : Matrix 𝔰.BesselI
   det_ne_zero : ((subframeCols hi)ᴴ * 𝔰.J₁ * ω).det ≠ 0
 
 /-- **The weight modulo `I`.** Let `γ, y ∈ G₁`, let `f = (e₁, …, e_ϱ, z)` be the frame, `A` the span
-of the `e_a`, `I = A ∩ γ A` and `V₋` the `-1` eigenspace of `J₁`. Let `NormOnePairOccursFrom j γ`
+of the `e_a`, `I = A ∩ γ A` and `V₋` the `-1` eigenspace of `J₁`. Let `HasNormOneCommonFrameTail j γ`
 hold, with `i = min ϱ j`; `subframeCols` has the vectors `e₁, …, e_i, z` of the subframe as columns.
 Let `ω` be a negative basis (`IsNegativeBasis`): its `i + 1` columns lie in `y V₋`, are orthogonal
 to `I` for `J₁`, and their `J₁`-products with the subframe form an invertible matrix. Then
@@ -107,7 +107,7 @@ the modulus of the determinant of the products of `ω` with `γ e₁, …, γ e_
 the products of `ω` with `e₁, …, e_i, z`. -/
 theorem RealPlace.IsNegativeBasis.volumeRatio_eq (hi_le : i ≤ 𝔰.ϱ)
     {ω : Matrix 𝔰.BesselIndex (Fin (i + 1)) ℂ} (hω : IsNegativeBasis hi_le γ y ω)
-    (hγ : NormOnePairOccursFrom j γ) (hij : i = min 𝔰.ϱ j) :
+    (hγ : HasNormOneCommonFrameTail j γ) (hij : i = min 𝔰.ϱ j) :
     volumeRatio γ y =
       ‖(((γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) * subframeCols hi_le)ᴴ * 𝔰.J₁ * ω).det‖ /
         ‖((subframeCols hi_le)ᴴ * 𝔰.J₁ * ω).det‖ := by
@@ -115,7 +115,7 @@ theorem RealPlace.IsNegativeBasis.volumeRatio_eq (hi_le : i ≤ 𝔰.ϱ)
   -- `P` holds the products of the frame with `ω`, and `P * (inclᴴ * P)⁻¹` those with the basis
   -- dual to the subframe. The shared vectors reduce `det N` to a determinant on the subframe.
   obtain ⟨ζ, hζ, h_flag⟩ : ∃ ζ : ℂ, ζ * star ζ = 1 ∧
-      ∀ b : Fin (𝔰.ϱ + 1), j ≤ b.val → PairOccursAt γ ζ 1 b := hγ
+      ∀ b : Fin (𝔰.ϱ + 1), j ≤ b.val → HasCommonFrameLeadingCoeffsAt γ ζ 1 b := hγ
   have hζ_norm : ‖ζ‖ = 1 :=
     (pow_eq_one_iff_of_nonneg (norm_nonneg ζ) two_ne_zero).1 (by simpa [sq] using congrArg norm hζ)
   let incl : Matrix (Fin 𝔰.n) (Fin (i + 1)) ℂ := inclMatrix ℂ (subframeIndex hi_le)
@@ -134,7 +134,7 @@ theorem RealPlace.IsNegativeBasis.volumeRatio_eq (hi_le : i ≤ 𝔰.ϱ)
     refine norm_det_eq_norm_det_mul_inclMatrix h_left_inv fun b hb ↦ ?_
     obtain ⟨h_le, h_ne⟩ : i ≤ b ∧ b ≠ 𝔰.top := le_and_ne_top_of_notMem_range hi_le hb
     have h_level : j ≤ b.val := by grind
-    obtain ⟨x, x', h_shared, hx_lead, h_lead, h_above⟩ : PairOccursAt γ ζ 1 b :=
+    obtain ⟨x, x', h_shared, hx_lead, h_lead, h_above⟩ : HasCommonFrameLeadingCoeffsAt γ ζ 1 b :=
       h_flag b h_level
     have h_frames : γ.val.val *ᵥ 𝔰.frameCols *ᵥ x' = 𝔰.frameCols *ᵥ x := by
       rw [mulVec_mulVec, mul_inclMatrix]
@@ -398,7 +398,7 @@ of `γ e₁, …, γ e_i, γ z` with products `L` with the subframe. Then the ra
 of the projections of `γ f` and `f` to `y V₋` satisfies
 `ν(y) ≥ 2 ^ (-i - 1) |δ| det (1 + v vᴴ) / |det L|²`. -/
 lemma norm_det_mul_le_volumeRatio (h : IsTriangularBasis hi y Z ω L)
-    (hZ : realFrameGram γ = Z) (hγ : NormOnePairOccursFrom j γ)
+    (hZ : realFrameGram γ = Z) (hγ : HasNormOneCommonFrameTail j γ)
     (hij : i = min 𝔰.ϱ j) (hδ : (subframeBlock hi Z).det ≠ 0) :
     ‖(subframeBlock hi Z).det‖ * ‖(1 + differenceX₀ hi γ Z ω L * (differenceX₀ hi γ Z ω L)ᴴ).det‖ ≤
       2 ^ (i + 1) * ‖L.det‖ ^ 2 * volumeRatio γ y := by
@@ -517,8 +517,8 @@ lemma RealPlace.subframeCoefficients_spec (hi_le : i ≤ 𝔰.ϱ)
 frames. The spans of the two frames share a vector `f x` that is a combination `c` of the image of
 the subframe, with coefficient `1` at `γ z`. The coefficient `x z` of `z` has modulus `1`, and the
 products of the subframe with `f x` are `(0, …, 0, -x z)`. -/
-lemma RealPlace.exists_common_vector_of_normOnePairOccursFrom (hi_le : i ≤ 𝔰.ϱ)
-    (hZ : realFrameGram γ = Z) (hγ : NormOnePairOccursFrom i γ) :
+lemma RealPlace.exists_common_vector_of_hasNormOneCommonFrameTail (hi_le : i ≤ 𝔰.ϱ)
+    (hZ : realFrameGram γ = Z) (hγ : HasNormOneCommonFrameTail i γ) :
     ∃ (x : Fin 𝔰.n → ℂ) (c : Fin (i + 1) → ℂ),
       ‖x 𝔰.top‖ = 1 ∧
       c (last i) = 1 ∧
@@ -528,7 +528,7 @@ lemma RealPlace.exists_common_vector_of_normOnePairOccursFrom (hi_le : i ≤ �
   obtain ⟨x, x', hx', h_shared⟩ : ∃ x x' : Fin 𝔰.n → ℂ,
       (∀ a : Fin 𝔰.n, i ≤ a.val → x' a = Pi.single (M := fun _ ↦ ℂ) 𝔰.top 1 a) ∧
       frameImage 1 *ᵥ x = frameImage γ.val.val *ᵥ x' :=
-    BesselSeriesData.exists_frameImage_eq_of_normOnePairOccursFrom (j := ⟨i, by lia⟩) hγ
+    BesselSeriesData.exists_frameImage_eq_of_hasNormOneCommonFrameTail (j := ⟨i, by lia⟩) hγ
       (Pi.single 𝔰.top (1 : ℂ))
   exact ⟨x, RealPlace.subframeCoefficients hi_le x',
     RealPlace.subframeCoefficients_spec hi_le hZ hx' h_shared⟩
@@ -540,14 +540,14 @@ products of the two frames and let `i = min ϱ j`. Then the determinant of the b
 `subframeBlock hi_le Z` of `Z` at the indices of the subframe `e₁, …, e_i, z` has the modulus of the
 leading principal minor of order `j` of `Z`. -/
 lemma RealPlace.norm_det_subframeBlock {γ : 𝔰.G₁} {i j : ℕ} {Z : 𝔰.FrameMatrix}
-    (hi_le : i ≤ 𝔰.ϱ) (hZ : realFrameGram γ = Z) (hγ : NormOnePairOccursFrom j γ) (hj : j ≤ 𝔰.n)
+    (hi_le : i ≤ 𝔰.ϱ) (hZ : realFrameGram γ = Z) (hγ : HasNormOneCommonFrameTail j γ) (hj : j ≤ 𝔰.n)
     (hij : i = min 𝔰.ϱ j) :
     ‖(subframeBlock hi_le Z).det‖ = ‖(Z.submatrix (castLE hj) (castLE hj)).det‖ := by
   obtain h_low | h_top := le_or_gt j 𝔰.ϱ
   · -- The shared vector at `γ z` gives a new last column, along which the determinant is expanded.
     obtain rfl : i = j := hij.trans (min_eq_right h_low)
     obtain ⟨x, c, hx, hc, -, h_block_mulVec⟩ :=
-      exists_common_vector_of_normOnePairOccursFrom hi_le hZ hγ
+      exists_common_vector_of_hasNormOneCommonFrameTail hi_le hZ hγ
     -- By Cramer's rule, as `c` is `1` at the last index, replacing the last column by the product
     -- of the block and `c` leaves the determinant unchanged.
     have h_update :
@@ -614,14 +614,14 @@ let `v_z`, the last column of `differenceX₀`, be the part in `X₀` of `ω'_z 
 `|L_zz|² = 1 + |v_z|²`. -/
 lemma norm_last_sq_eq_one_add_dotProduct_differenceX₀ (h : IsTriangularBasis hi y Z ω L)
     (hZ : realFrameGram γ = Z)
-    (hγ : NormOnePairOccursFrom i γ) (hδ : (subframeBlock hi Z).det ≠ 0) :
+    (hγ : HasNormOneCommonFrameTail i γ) (hδ : (subframeBlock hi Z).det ≠ 0) :
     (‖L (last i) (last i)‖ ^ 2 : ℝ) = 1 + star ((differenceX₀ hi γ Z ω L).col (last i)) ⬝ᵥ
       (differenceX₀ hi γ Z ω L).col (last i) := by
   -- The last vector `ω'_z` is a multiple of the shared vector `f x`, so it is orthogonal to
   -- `ω'_z - ω_z`. Hence
   -- `-1 = ⟨ω_z, ω_z⟩ = ⟨ω'_z, ω'_z⟩ + |v_z|² = -|L_zz|² + |v_z|²`.
   obtain ⟨x, c, hx, -, h_shared, h_block_mulVec⟩ :=
-    exists_common_vector_of_normOnePairOccursFrom hi hZ hγ
+    exists_common_vector_of_hasNormOneCommonFrameTail hi hZ hγ
   have hx_ne : x 𝔰.top ≠ 0 := fun h_zero ↦ by simp [h_zero] at hx
   have hL_col : L.col (last i) = Pi.single (last i) (L (last i) (last i)) := by
     ext l
@@ -670,7 +670,7 @@ triangular basis at `y`, and let `v_z`, the last column of `differenceX₀`, be 
 `ω'_z - ω_z` for the basis `ω'` of the span of `γ e₁, …, γ e_i, γ z` with products `L` with the
 subframe. Then `|L_zz|² ≤ θ ^ (2 (j - i)) (1 + |v_z|²)`. -/
 lemma norm_last_sq_le (h : IsTriangularBasis hi y Z ω L) (hZ : realFrameGram γ = Z)
-    (hγ : NormOnePairOccursFrom j γ) (hj : j ≤ 𝔰.n) (hij : i = min 𝔰.ϱ j)
+    (hγ : HasNormOneCommonFrameTail j γ) (hj : j ≤ 𝔰.n) (hij : i = min 𝔰.ϱ j)
     (hδ : (subframeBlock hi Z).det ≠ 0) {θ : ℝ} (hθ : besselLength y ≤ θ) :
     ‖L (last i) (last i)‖ ^ 2 ≤ θ ^ (2 * (j - i)) *
       ‖(1 + vecMulVec ((differenceX₀ hi γ Z ω L).col (last i))
@@ -713,7 +713,7 @@ pairs occur for `γ` from level `j` with the same products `Z` and the parts in 
 the subframe under `γ` and `γ₀` differ by `Aᴴ` times the first `i` rows of the block. -/
 theorem RealPlace.volumeRatioMajorant_spec (hi_le : i ≤ 𝔰.ϱ) {ρ θ : ℝ}
     (hρ : y ∈ frameBox ρ) (hθ : besselLength y ≤ θ) (hj : j ≤ 𝔰.n) (hij : i = min 𝔰.ϱ j)
-    (hk : 7 ≤ 𝔰.k) {γ₀ : 𝔰.G₁} (hZ₀ : realFrameGram γ₀ = Z) (hγ₀ : NormOnePairOccursFrom j γ₀)
+    (hk : 7 ≤ 𝔰.k) {γ₀ : 𝔰.G₁} (hZ₀ : realFrameGram γ₀ = Z) (hγ₀ : HasNormOneCommonFrameTail j γ₀)
     (hδ : (subframeBlock hi_le Z).det ≠ 0)
     {ω : Matrix 𝔰.BesselIndex (Fin (i + 1)) ℂ} {L : Matrix (Fin (i + 1)) (Fin (i + 1)) ℂ}
     (h : IsTriangularBasis hi_le y Z ω L) :
@@ -721,7 +721,7 @@ theorem RealPlace.volumeRatioMajorant_spec (hi_le : i ≤ 𝔰.ϱ) {ρ θ : ℝ}
     Measurable φ ∧
       ∫⁻ A : Fin i → 𝔰.κ → ℂ, φ A ≤ ENNReal.ofReal ((2 * ρ ^ 2) ^ ((i + 1) * i) *
         (2 ^ (i + 1) * θ ^ (2 * (j - i))) ^ 𝔰.k / ‖(subframeBlock hi_le Z).det‖ ^ (𝔰.k + i)) ∧
-      ∀ (γ : 𝔰.G₁) (A : Fin i → 𝔰.κ → ℂ), realFrameGram γ = Z → NormOnePairOccursFrom j γ →
+      ∀ (γ : 𝔰.G₁) (A : Fin i → 𝔰.κ → ℂ), realFrameGram γ = Z → HasNormOneCommonFrameTail j γ →
         frameX₀Part γ * inclMatrix ℂ (subframeIndex hi_le) =
           frameX₀Part γ₀ * inclMatrix ℂ (subframeIndex hi_le) +
             (of A)ᴴ * (subframeBlock hi_le Z).submatrix castSucc id →

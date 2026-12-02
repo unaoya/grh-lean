@@ -2,18 +2,18 @@
 
 根 `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（JetEstimates.Size.GaloisJetBounds:332、39 行）。Size of Schur jets.
 
-閉包：New の宣言 258（行数 2898）、Lib の宣言 3219。
+閉包：New の宣言 258（行数 2900）、Lib の宣言 3219。
 
 ### 根が直接使う部品
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `norm_jet_le_of_isVacuumCombination` | JetEstimates.Size.GaloisJetBounds:190 | 63 | 254 | 2784 | 3057 | 230 | 2997 | `Lib.Weil.Construction`（319）、`Lib.ClassField.Places`（239）、`Lib.Adelic.FiniteAdeles`（195）、`Lib.Weil.MixedModel`（177） | Size of jets. |
-| `hasConjugateGrowth_schurCoeffPoly` | JetEstimates.Size.GaloisJetBounds:293 | 38 | 27 | 170 | 218 | 3 | 158 | `Lib.GLn.SchurModule`（142）、`Lib.General.LinearAlgebra`（8）、`Lib.Weil.CompactLift`（3）、`Lib.General.MatrixMinors`（3） | Growth of the matrix coefficients `z ↦ y ⬝ᵥ schur κ z *ᵥ ξ` of the Schur matrix of a lift weight `κ`. |
+| `norm_jet_le_of_isVacuumCombination` | JetEstimates.Size.GaloisJetBounds:190 | 63 | 254 | 2786 | 3057 | 230 | 2997 | `Lib.Weil.Construction`（317）、`Lib.ClassField.Places`（239）、`Lib.Adelic.FiniteAdeles`（195）、`Lib.CM.Integrality`（174） | Size of jets. |
+| `hasConjugateGrowth_schurCoeffPoly` | JetEstimates.Size.GaloisJetBounds:293 | 38 | 27 | 170 | 218 | 3 | 158 | `Lib.General.LinearAlgebra`（143）、`Lib.GLn.SchurModule`（7）、`Lib.Weil.CompactLift`（3）、`Lib.General.MatrixMinors`（3） | Growth of the matrix coefficients `z ↦ y ⬝ᵥ schur κ z *ᵥ ξ` of the Schur matrix of a lift weight `κ`. |
 
 主張の材料（直接使う定義・構造体）：`E`、`IsVacuumCombination`、`Parameters`、`bigOmega`、`jetScale`、`jetSizeBound`、`schurGrowthExponent`、`Φ`
 
-直接使う Lib の定理（閉包の大きい順）：`New.sqrt_weylNormSq_le_of_dual`（GLn.SchurModule.GramMatrix、閉包 132）、`New.dotProduct_schurJet_mulVec`（Weil.CompactLift.ThetaKernelDefs、閉包 24）、`New.CMType.toIsCMField`（General.NumberTheory.NumberFieldEmbeddings、閉包 4）、`New.CMType.toNumberField`（General.NumberTheory.NumberFieldEmbeddings、閉包 3）
+直接使う Lib の定理（閉包の大きい順）：`New.sqrt_weylNormSq_le_of_dual`（General.LinearAlgebra.SchurModule.GramMatrix、閉包 132）、`New.dotProduct_schurJet_mulVec`（Weil.CompactLift.ThetaKernelDefs、閉包 24）、`New.CMType.toIsCMField`（General.NumberTheory.NumberFieldEmbeddings、閉包 4）、`New.CMType.toNumberField`（General.NumberTheory.NumberFieldEmbeddings、閉包 3）
 
 ### 部品 `norm_jet_le_of_isVacuumCombination` の部品
 
@@ -21,9 +21,9 @@
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `norm_jet_translate_le` | JetEstimates.Size.GaloisJetBounds:116 | 53 | 247 | 2677 | 3042 | 224 | 2778 | `Lib.Weil.Construction`（318）、`Lib.ClassField.Places`（223）、`Lib.Weil.MixedModel`（177）、`Lib.CM.Integrality`（174） | Cauchy's estimate for the jets of one finite translate `ϱ(x) ω(g) (intVacuum V)` of the integral vacuum `intVacuum V` of a standard space `V` (all signs `+1`, the point the identity matrix), at scale `c * P.jetScale s`. |
+| `norm_jet_translate_le` | JetEstimates.Size.GaloisJetBounds:116 | 53 | 247 | 2679 | 3042 | 224 | 2778 | `Lib.Weil.Construction`（316）、`Lib.ClassField.Places`（223）、`Lib.CM.Integrality`（174）、`Lib.CM.Sigma`（152） | Cauchy's estimate for the jets of one finite translate `ϱ(x) ω(g) (intVacuum V)` of the integral vacuum `intVacuum V` of a standard space `V` (all signs `+1`, the point the identity matrix), at scale `c * P.jetScale s`. |
 | `norm_map_pairChar` | JetEstimates.Size.GaloisJetBounds:179 | 10 | 24 | 97 | 266 | 1 | 2 | `Lib.Weil.DualPair`（2） | Let `a` and `b` be automorphic characters of the norm-one adeles that have a weight: on points `u` with integral finite part, `a u = ∏ u_v ^ ea v * ∏ ψ w (u mod w)`, over the infinite places `v` and the finite places `w`, and the same for ` |
-| `normPreservingAut_spec` | ThetaFunction.SpaceTheta.VacuumData:507 | 8 | 10 | 47 | 15 | 3 | 0 |  | Every automorphism of `ℂ` has the same absolute values as some automorphism over the imaginary quadratic field `K`. |
+| `normPreservingAut_spec` | ThetaFunction.SpaceTheta.VacuumData:515 | 8 | 10 | 47 | 15 | 3 | 0 |  | Every automorphism of `ℂ` has the same absolute values as some automorphism over the imaginary quadratic field `K`. |
 
 主張の材料（直接使う定義・構造体）：`E`、`HasConjugateGrowth`、`IsVacuumCombination`、`K`、`Parameters`、`bigOmega`、`intVacuum`、`jetScale`、`jetSizeBound`、`normPreservingAut`、`vacuumConjugateExponent`、`Φ`
 
@@ -35,9 +35,9 @@
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `IsJetConjugation.norm_map_intVacuum_le` | ThetaFunction.GaloisConjugation:123 | 34 | 216 | 2127 | 3017 | 40 | 507 | `Lib.Weil.MixedModel`（176）、`Lib.Weil.Construction`（92）、`Lib.Weil.DualPair`（33）、`Lib.Adelic.HermitianIsometries`（28） | Let `V` be a standard space of rank `n` (all signs `+1`, the point the identity matrix), and let the `σ`-semilinear map `L` conjugate jets by `σ` at the scale `t`, scaling finite translations by `b`. |
-| `exists_isJetConjugation` | ThetaFunction.GaloisConjugation:12 | 71 | 198 | 1992 | 2528 | 23 | 18 | `Lib.CM.ChowlaSelberg`（10）、`Lib.Adelic.FiniteAdeles`（6）、`Lib.CM.ConjugateCurve`（2） | Galois conjugates of jets. |
-| `map_jet_eq_integral` | JetEstimates.Size.GaloisJetBounds:78 | 37 | 95 | 652 | 2266 | 1 | 3 | `Lib.General.Algebra`（1）、`Lib.Weil.Fock`（1）、`Lib.GLn.SchurModule`（1） | Conjugates of jets as Gaussian integrals, on a space `V` whose signs `homSigns 1 1` are all `+1`. |
+| `IsJetConjugation.norm_map_intVacuum_le` | ThetaFunction.GaloisConjugation:123 | 34 | 216 | 2129 | 3017 | 40 | 507 | `Lib.Adelic.HermitianIsometries`（141）、`Lib.Weil.Construction`（91）、`Lib.Weil.MixedModel`（64）、`Lib.Weil.DualPair`（33） | Let `V` be a standard space of rank `n` (all signs `+1`, the point the identity matrix), and let the `σ`-semilinear map `L` conjugate jets by `σ` at the scale `t`, scaling finite translations by `b`. |
+| `exists_isJetConjugation` | ThetaFunction.GaloisConjugation:12 | 71 | 198 | 1994 | 2528 | 23 | 18 | `Lib.CM.ChowlaSelberg`（10）、`Lib.Adelic.FiniteAdeles`（6）、`Lib.CM.ConjugateCurve`（2） | Galois conjugates of jets. |
+| `map_jet_eq_integral` | JetEstimates.Size.GaloisJetBounds:78 | 37 | 95 | 652 | 2266 | 1 | 3 | `Lib.General.Algebra`（1）、`Lib.Weil.Fock`（1）、`Lib.General.LinearAlgebra`（1） | Conjugates of jets as Gaussian integrals, on a space `V` whose signs `homSigns 1 1` are all `+1`. |
 | `IsJetConjugation.isJetConjugate` | ThetaFunction.Galois.JetConjugationData:46 | 1 | 97 | 638 | 2240 | 0 | 0 |  |  |
 | `IsJetConjugation.norm_scale_sq` | ThetaFunction.Galois.JetConjugationData:40 | 1 | 97 | 638 | 2240 | 1 | 0 |  |  |
 | `jet_jetSeries_mul` | JetEstimates.Size.GaloisJetBounds:65 | 12 | 87 | 592 | 1732 | 1 | 0 |  | A factor `c` in the scale of the Taylor series can be moved into the differential operator: the jet along `Q` at scale `c * a` is the jet along `Q (c z)` at scale `a`. |
@@ -54,11 +54,11 @@
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `exists_isJetConjugate_translates` | ThetaFunction.Galois.ConjugateTranslates:197 | 38 | 192 | 1822 | 2527 | 75 | 178 | `Lib.Weil.ThetaExpansions`（99）、`Lib.CM.ConjugateCurve`（18）、`Lib.Shimura.Uniformisation`（16）、`Lib.CM.ChowlaSelberg`（10） | For each automorphism `σ` of `ℂ` over `K` there is a finite adele `B σ` of `E` such that every standard space `V` has a vector `F` of the finite part with `θ F = 1`, whose translates `ϱ(finVec x) F` span the finite part, and, for each `σ`,  |
-| `jetScale_ne_zero` | ThetaFunction.JetScale.Periods:270 | 10 | 115 | 800 | 1710 | 1 | 0 |  | The scale `jetScale = periodFactor * areaScale / cmPeriod`, at which the Taylor series of theta functions are taken, is nonzero. |
+| `exists_isJetConjugate_translates` | ThetaFunction.Galois.ConjugateTranslates:197 | 38 | 192 | 1824 | 2527 | 75 | 178 | `Lib.Weil.ThetaExpansions`（99）、`Lib.CM.ConjugateCurve`（18）、`Lib.Adelic.AdelicMatrixSpaces`（17）、`Lib.CM.ChowlaSelberg`（10） | For each automorphism `σ` of `ℂ` over `K` there is a finite adele `B σ` of `E` such that every standard space `V` has a vector `F` of the finite part with `θ F = 1`, whose translates `ϱ(finVec x) F` span the finite part, and, for each `σ`,  |
+| `jetScale_ne_zero` | ThetaFunction.JetScale.Periods:287 | 10 | 115 | 800 | 1710 | 1 | 0 |  | The scale `jetScale = periodFactor * areaScale / cmPeriod`, at which the Taylor series of theta functions are taken, is nonzero. |
 | `Space.map_selfDualAddChar_of_isJetConjugate` | ThetaFunction.Galois.JetConjugationData:48 | 51 | 4 | 137 | 1026 | 1 | 0 |  | The Galois law of the additive character `selfDualAddChar` of the finite adeles, from the standard space `V = stdSpace E Unit` of rank one. |
 | `Space.eq_zero_of_jetSeries_eq_zero` | ThetaFunction.SpaceTheta.JetLines:98 | 15 | 3 | 86 | 1013 | 0 | 0 |  | For `V : Space E n 1` (all signs `1`), `f` in `V.finitePart` and `a ≠ 0`: if `V.jetSeries a f`, the Taylor series at `0` of `z ↦ V.entireTheta f (a • z)`, vanishes, then `f = 0`. |
-| `bigOmega_pos` | Setting.FieldTower:220 | 4 | 16 | 49 | 16 | 1 | 0 |  | The number `bigOmega P s`, which is `exp (chowlaSelbergConst d) * 2π / rootDiscr E`, is positive. |
+| `bigOmega_pos` | Setting.Parameters.FieldTower:220 | 4 | 16 | 49 | 16 | 1 | 0 |  | The number `bigOmega P s`, which is `exp (chowlaSelbergConst d) * 2π / rootDiscr E`, is positive. |
 
 主張の材料（直接使う定義・構造体）：`E`、`IsJetConjugation`、`K`、`Parameters`、`bigOmega`、`jetScale`、`placePerm`、`Φ`
 
@@ -70,7 +70,7 @@
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `IsJetConjugation.norm_map_intVacuum_le_packing` | ThetaFunction.GaloisConjugation:86 | 36 | 211 | 2050 | 3010 | 176 | 2946 | `Lib.Weil.Construction`（318）、`Lib.ClassField.Places`（224）、`Lib.Adelic.FiniteAdeles`（189）、`Lib.Weil.MixedModel`（177） | The conjugate of a translated integral vacuum, with the rank and packing contributions in the exponent. |
+| `IsJetConjugation.norm_map_intVacuum_le_packing` | ThetaFunction.GaloisConjugation:86 | 36 | 211 | 2052 | 3010 | 176 | 2946 | `Lib.Weil.Construction`（316）、`Lib.ClassField.Places`（224）、`Lib.Adelic.FiniteAdeles`（189）、`Lib.CM.Integrality`（174） | The conjugate of a translated integral vacuum, with the rank and packing contributions in the exponent. |
 | `omegaVacuumPackingExponent_le` | ThetaFunction.Galois.JetConjugationData:281 | 22 | 37 | 217 | 64 | 2 | 0 |  | The packing estimate is bounded by the exponent using the order of the root of unity. |
 
 主張の材料（直接使う定義・構造体）：`E`、`IsJetConjugation`、`K`、`Parameters`、`constantBound`、`d`、`intVacuum`、`omegaVacuumPackingExponent`、`q₀`、`q₁`、`vacuumBoundConst`、`vacuumConjugateExponent`
@@ -87,25 +87,25 @@
 
 主張の材料（直接使う定義・構造体）：`E`、`HasConjugateGrowth`、`Parameters`、`schurGrowthExponent`、`Φ`
 
-直接使う Lib の定理（閉包の大きい順）：`New.weylNormSq_schur_le`（GLn.SchurModule.SchurNorm、閉包 163）、`New.eval_schurCoeffPoly`（Weil.CompactLift.ThetaKernelDefs、閉包 97）、`New.schur_map`（GLn.SchurModule.SchurMatrix、閉包 88）、`New.CMType.toNumberField`（General.NumberTheory.NumberFieldEmbeddings、閉包 3）
+直接使う Lib の定理（閉包の大きい順）：`New.weylNormSq_schur_le`（GLn.SchurModule.SchurNorm、閉包 163）、`New.eval_schurCoeffPoly`（Weil.CompactLift.ThetaKernelDefs、閉包 97）、`New.schur_map`（General.LinearAlgebra.SchurModule.SchurMatrix、閉包 88）、`New.CMType.toNumberField`（General.NumberTheory.NumberFieldEmbeddings、閉包 3）
 
 ### 閉包の Lib（フォルダごと）
 
 | フォルダ | 宣言 |
 |---|---:|
-| `Lib.Weil.Construction` | 319 |
+| `Lib.Weil.Construction` | 317 |
 | `Lib.ClassField.Places` | 251 |
+| `Lib.General.LinearAlgebra` | 244 |
 | `Lib.Adelic.FiniteAdeles` | 195 |
-| `Lib.Weil.MixedModel` | 177 |
 | `Lib.CM.Integrality` | 174 |
 | `Lib.CM.Sigma` | 152 |
-| `Lib.GLn.SchurModule` | 144 |
-| `Lib.Weil.HeisenbergRepresentation` | 123 |
+| `Lib.Adelic.HermitianIsometries` | 149 |
 | `Lib.General.NumberTheory` | 121 |
-| `Lib.ClassField.GaloisCohomology` | 120 |
+| `Lib.Weil.HeisenbergRepresentation` | 120 |
 | `Lib.Adelic.Unitary` | 116 |
 | `Lib.General.Groups` | 112 |
 | `Lib.Weil.ThetaExpansions` | 111 |
-| `Lib.General.LinearAlgebra` | 107 |
+| `Lib.ClassField.GaloisCohomology` | 104 |
 | `Lib.ClassField.Global` | 95 |
+| `Lib.Shimura.ComplexTheta` | 86 |
 

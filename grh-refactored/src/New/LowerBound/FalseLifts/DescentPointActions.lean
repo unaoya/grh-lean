@@ -331,25 +331,28 @@ lemma isUnit_completeTranslatedBlock {A : Gf E r} {x : n × r → 𝔸f E}
   · simp only [h_chosen i, submatrix_inclMatrix, det_one, isUnit_one]
   · exact MulChar.apply_ne_zero_iff.1 (h_twist i (mem_univ i))
 
-/-- Complete the local columns and assemble the matrices at the specified places. -/
-noncomputable def translatedBlockLevel {A : Gf E r} {x : n × r → 𝔸f E}
+/-- Complete the columns at each specified place and assemble the resulting matrices into a
+standard-level element. Formerly `translatedBlockLevel`, this constructs the point used to
+translate the block datum. -/
+noncomputable def assembleCompletedBlockColumns {A : Gf E r} {x : n × r → 𝔸f E}
     (hx : O.translatedBlockFn A x ≠ 0) : stdLevel E n :=
   O.assembleStdLevel fun j ↦ GeneralLinearGroup.mk'' (completeColumns O.incl
     (translatedBlockEntries hx j)) (isUnit_completeTranslatedBlock hx j)
 
 /-- If the block datum of `O`, translated on the right by `A` (`translatedBlockFn`), is nonzero at
 the finite adelic `n × r` matrix `x`, then at the places of `O` the matrix `x` equals `h ι A⁻¹` for
-some `h` in the level group of `O`. Here `ι` is the inclusion matrix of `O.incl`, and
+`h = assembleCompletedBlockColumns hx` in the level group of `O`. Here `ι` is the inclusion
+matrix of `O.incl`, and
 multiplication by `idem O.places` keeps only the components at the places of `O`. -/
-lemma translatedBlockLevel_spec {A : Gf E r} {x : n × r → 𝔸f E}
+lemma assembleCompletedBlockColumns_spec {A : Gf E r} {x : n × r → 𝔸f E}
     (hx : O.translatedBlockFn A x ≠ 0) :
-    let h := translatedBlockLevel hx
+    let h := assembleCompletedBlockColumns hx
     h.val ∈ O.levelGroup ∧ idem O.places • x = idem O.places • leftMul E r n h.val
       (matrixToVec (inclMatrix (𝔸f E) O.incl * ((A⁻¹ : Gf E r) : Matrix r r (𝔸f E)))) := by
   classical
   let u := translatedBlockEntries hx
   let τ j := GeneralLinearGroup.mk'' (completeColumns O.incl (u j)) (isUnit_completeTranslatedBlock hx j)
-  let h := translatedBlockLevel hx
+  let h := assembleCompletedBlockColumns hx
   have hu := integralBoxEntries_spec (translatedBlock_integral hx)
   have h_chosen := (translatedBlockEntries_spec hx).1
   have h_at j : h.val.atPlace (O.placeAt j) =
@@ -423,8 +426,8 @@ lemma eq_smul_translatedBlockFn {A : Gf E r} {Ψ : (n × r → 𝔸f E) → ℂ}
     matrixToVec (inclMatrix (𝔸f E) O.incl * ((A⁻¹ : Gf E r) : Matrix r r (𝔸f E)))
   have h_orbit (x : n × r → 𝔸f E) (hx : O.translatedBlockFn A x ≠ 0) :
       ∃ c : ℂ, Ψ x = c * Ψ base ∧ O.translatedBlockFn A x = c * O.translatedBlockFn A base := by
-    obtain ⟨h_mem, h_eq⟩ := translatedBlockLevel_spec hx
-    let h : O.levelGroup := ⟨(translatedBlockLevel hx).val, h_mem⟩
+    obtain ⟨h_mem, h_eq⟩ := assembleCompletedBlockColumns_spec hx
+    let h : O.levelGroup := ⟨(assembleCompletedBlockColumns hx).val, h_mem⟩
     change idem O.places • x = idem O.places • leftMul E r n h.val base at h_eq
     refine ⟨star (O.levelChar h), ?_, ?_⟩
     · calc Ψ x = O.levelTranslate h Ψ (leftMul E r n h base) := by

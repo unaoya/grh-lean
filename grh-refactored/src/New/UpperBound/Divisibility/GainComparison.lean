@@ -1,9 +1,10 @@
 module
 
-public import New.YoungDiagram.TruncatedDiagramCounts
+public import New.NumberTheory.Places.PlaceClasses
+public import New.YoungDiagram.Sizes.TruncatedDiagramCounts
 public import New.UpperBound.Divisibility.DiagramComparison
-public import New.NumberTheory.Size.NearPairs
-public import New.NumberTheory.Size.PrimeLossBounds
+public import New.NumberTheory.PrimeSums.NearPairs
+public import New.NumberTheory.PrimeSums.PrimeLossBounds
 
 /-!
 # A lower bound for the divisibility bound by the gain

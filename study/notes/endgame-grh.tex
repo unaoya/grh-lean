@@ -78,7 +78,7 @@
 \noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、筆者は判断していない。
 
 
-証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\lean{sorry} 0）、五つの主定理の公理は \lean{propext}・\lean{Classical.choice}・\lean{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \lean{snap-20261203-2}（コミット \lean{9721527}）の時点に合わせてある。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。この文書が挙げる宣言のうち、grh 版から名前が変わったのは一つだけである（許容データの存在の証明の中の、等差数列を含まない集合の補題）。
+証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\lean{sorry} 0）、五つの主定理の公理は \lean{propext}・\lean{Classical.choice}・\lean{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \lean{snap-20261203-3}（コミット \lean{9721527}）の時点に合わせてある。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。この文書が挙げる宣言のうち、grh 版から名前が変わったのは一つだけである（許容データの存在の証明の中の、等差数列を含まない集合の補題）。
 
 各命題は、普通の数学の言葉で定理環境に書き、見出しに、対応する Lean の宣言の名前を添えた。その下に、場所（リファクタリング中の写しの、\texttt{src} からの相対パス。上に書いた印の時点のもの）を書く。Lean のコードそのものは載せていない。数学の言い換えは、Lean の主張と docstring と証明の中の注釈から読んだもの。「\interp」と書いた所と、「計算の筋」と書いた所は、私の理解で、Lean の証明の各行とは照らし合わせていない。
 
@@ -304,13 +304,13 @@ $q_0$ と $d$ の条件は、次の節のパラメータの条件である。定
 ここからが、Alpöge の証明に固有の設定である。主不等式は、パラメータ $P$ と許容データ $D$ について述べられる。
 
 \begin{definition}[パラメータ]\label{def:param}
-\leanhead{\lean{Parameters}}{New/Setting/FieldsAndPlaces.lean:61}
+\leanhead{\lean{Parameters}}{New/Setting/Parameters/FieldsAndPlaces.lean:60}
 $18480 = 16\cdot 3\cdot 5\cdot 7\cdot 11$ の倍数 $q_0$ と、素数 $d$ で $d \equiv q_0/2 - 1 \pmod{q_0}$ を満たすものの組 $P = (q_0, d)$をパラメータという。前の節の $d$ をこの素数に取り、$K = \mathbb{Q}(\sqrt{-d})$、$\chi_K = (\cdot/d)$ とする。誤差項は、主に法 $q = q_0$ と $q = 1$ で使う。
 \end{definition}
 構造体 \lean{New.Parameters}（体 \lean{P.K}、指標 \lean{chiK d}）。
 
 \begin{definition}[体 $E$ と無限素点]\label{def:E}
-\leanhead{\lean{q₁}、\lean{E}、\lean{f}、ほか}{New/Setting/FieldsAndPlaces.lean:113, 198; New/Setting/AdmissibleData.lean:198, 252}
+\leanhead{\lean{q₁}、\lean{E}、\lean{f}、ほか}{New/Setting/Parameters/FieldsAndPlaces.lean:103, 196; New/Setting/Data.lean:198, 252}
 $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき、$\mathrm{towerDeg}(s) = 3\,l_0(s)\,2^s$、$q_1 = q_0\cdot\mathrm{towerDeg}(s)$ とし、$E = K(\zeta_{q_1})$（$\zeta_{q_1}$ は $1$ の原始 $q_1$ 乗根）とおく。$E$ は CM 体で、無限素点の集合 $\Phi$ は（$K$ 上のガロア群を通して）$(\mathbb{Z}/q_1)^\times$ と同一視され、群になる。\textbf{$f = \#\Phi$}（$E$ の無限素点の数）、
 \[
   \Phi_a = \{\tau \in \Phi : \tau \equiv 1 \pmod{q_0}\}
@@ -319,7 +319,7 @@ $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき�
 \end{definition}
 
 \begin{definition}[許容データ]\label{def:data}
-\leanhead{\lean{Data}}{New/Setting/AdmissibleData.lean:76}
+\leanhead{\lean{Data}}{New/Setting/Data.lean:76}
 パラメータ $P$ の\textbf{許容データ} $D$ とは、次の組である。
 \begin{enumerate}[nosep]
   \item 整数のスケール $x, x_1$、\textbf{$b$} で、$(\log b)^{100} \le x$、$x^{10^6} \le x_1$、$x_1^{10^6} \le b$、$(\log x_1)^6 \le \log b$、$\log\log b \ge 10^{12}\,c_P$（$c_P$ は $P$ だけで決まる定数）。$q_1 x_1 \mid b$。\textbf{$a = xb$} とおく。
@@ -333,7 +333,7 @@ $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき�
 構造体 \lean{New.Data P}（フィールド \lean{natX}、\lean{natX₁}、\lean{natB}、\lean{m}、\lean{r}、\lean{towerExp}、\lean{bPlaces}、\lean{weight}、\lean{levelPrime}、\lean{piMBar}、\lean{N}、\lean{piN} と、その条件）。
 
 \begin{definition}[素数の和と総誤差]\label{def:rem}
-\leanhead{\lean{primeSum}、\lean{mainPrimeSum}、\lean{totalRemainder}}{New/NumberTheory/PrimeSums.lean:24; New/NumberTheory/Size/PrimeSumRemainder.lean:79, 84}
+\leanhead{\lean{primeSum}、\lean{mainPrimeSum}、\lean{totalRemainder}}{New/NumberTheory/PrimeSums/PrimeSums.lean:24; New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:79, 84}
 許容データ $D$ に対し、$\Lambda_K(n) = \Lambda(n)(1-\chi_K(n))$（定義~\ref{def:lambda} の $\lambda_{d,1}$。法 $1$ なので類の条件は無い）、$a = xb$（定義~\ref{def:data}）、$c_{d,1}$ を定義~\ref{def:R} の定数 $c_{d,q}$ の $q = 1$ の場合（$c_{d,1} = \operatorname{Re}G_{d,1}(1)$）として
 \begin{align*}
   s_{\mathrm{fin}}(y,\sigma) &= \sum_{1 \le n\le a} \Lambda_K(n)\,\bigl( y/n- \kappa(-n\sigma) \bigr)_+ \qquad (y \in \Rp,\ \sigma \in \Phi),\\
@@ -535,7 +535,7 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 主不等式の $\mathrm{rem}$ を誤差項で書き直し（補題~\ref{lem:rem}）、$R_{d,q_0}(x)$ の上からの評価（系~\ref{cor:Rx}）にする。
 
 \begin{lemma}[]\label{lem:rem}
-\leanhead{\lean{totalRemainder_eq}}{New/NumberTheory/Size/PrimeSumRemainder.lean:188}
+\leanhead{\lean{totalRemainder_eq}}{New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:188}
 許容データ $D$ について
 \[
   \mathrm{rem} = a\Bigl( \#\Phi_b\bigl(R_{d,q_0}(x) - R_{d,q_0}(x_1)\bigr) + \#\Phi_a\,R_{d,1}(x_1) \Bigr).
@@ -579,7 +579,7 @@ $\#\Phi_a\, s_{\mathrm{main}} = a\bigl(\#\Phi_a(\log x_1 + c_{d,1}) + \#\Phi_b(\
 \subsubsection{許容データの存在}
 
 \begin{proposition}[許容データの存在]\label{prop:exists}
-\leanhead{\lean{eventually_exists_data}}{New/NumberTheory/Fields/DataExistence/Existence.lean:492}
+\leanhead{\lean{eventually_exists_data}}{New/NumberTheory/DataExistence/Existence.lean:492}
 $0 < \varepsilon < 1/100$ とする。十分大きいどの整数 $x$ にも、パラメータ $P$ の許容データ $D$ で、$D$ のスケール $x$ が与えられた $x$ に等しく、
 \begin{itemize}[nosep]
   \item $x_1 = \lfloor \exp(x^{\varepsilon/6}) \rfloor$、

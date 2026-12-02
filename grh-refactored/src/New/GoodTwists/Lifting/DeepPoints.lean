@@ -55,7 +55,9 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.GoodTwists.Lifting.FewLowJumps` for related work.
+See `New.GoodTwists.Lifting.FewLowJumps` for related work. Here the estimates concern the
+differences `g • x - x` at level zero. The arithmetic cost comes from counting the steps and
+summing their `p`-adic valuations within the prescribed windows.
 -/
 
 @[expose] public section
@@ -124,6 +126,13 @@ lemma pointsOver_nonempty_of_noMultipleNear {κ : ℕ} {i : k.Letter} {c : S.par
       (S.pointsOver c i (κ + (8 * n + 4) * k.differentBound) (improvedOrders lo o') o') :=
   pointsOver_nonempty_of_steps_level_zero h_point h_steps (sum_cost_le_of_noMultipleNear hb_gap)
 
+/-- Raising the depth from `raisedOrdersAtZero s` to `plainDepth a t 1 0` adds steps only at
+level zero, in the interval `[-u + s, a + t - u)`. -/
+private lemma levelZero_of_mem_depth_increase {a t l : ℕ} {s u y : ℤ}
+    (hy_ge : raisedOrdersAtZero s l u ≤ y) (hy_lt : y < plainDepth a t 1 0 l u) :
+    l = 0 ∧ -u + s ≤ y ∧ y < (a : ℤ) + t - u := by
+  grind [raisedOrdersAtZero, plainDepth, standardDepth]
+
 /-- Deep points under a gap below `0`. Let `p ^ κ * E ^ a` kill the cokernel of the side `S` at the
 letter `i`. Let no jump lie in `[-a, 0)`, and let the set `steps` contain `[-u - a, a + η - u)` for
 every jump `u` at `i`, with sum of the costs `k.cost 0 y = v_p(y) + k.differentBound` at most
@@ -139,9 +148,8 @@ lemma pointsOver_nonempty_of_gap {a κ η stepCost : ℕ} {i : k.Letter}
   have h_cover : ∀ l : ℕ, ∀ u ∈ S.jumpSet (i.stepBack l), ∀ y : ℤ, raisedOrdersAtZero (-a) l u ≤ y →
       y < plainDepth a η 1 0 l u → l = 0 ∧ y ∈ steps := by
     intro l u hu y hy_ge hy_lt
-    obtain ⟨rfl, hy⟩ : l = 0 ∧ -u - a ≤ y ∧ y < a + η - u := by
-      grind [raisedOrdersAtZero, plainDepth, standardDepth]
-    exact ⟨rfl, h_steps u hu (mem_Ico.2 hy)⟩
+    obtain ⟨rfl, hy_ge, hy_lt⟩ := levelZero_of_mem_depth_increase hy_ge hy_lt
+    exact ⟨rfl, h_steps u hu (mem_Ico.2 ⟨by omega, hy_lt⟩)⟩
   obtain ⟨x, hx⟩ : Set.Nonempty (S.pointsOver c i (κ + stepCost)
       (improvedOrders (raisedOrdersAtZero (-a)) (plainDepth a η 1 0)) (plainDepth a η 1 0)) :=
     pointsOver_nonempty_of_steps_level_zero (pointsOver_nonempty_of_killsCokernel h_kill c)
@@ -219,7 +227,8 @@ lemma SidePairing.isScaledCupCoboundary_of_gap (P : S.SidePairing S') {a κ η H
 and jump `u ∈ S.jumpSet (i.stepBack l)` have order at least `lo l u`, and whose differences with its
 translates by the group of the chart have order at least `o l u`. If all steps `y` with
 `o l u ≤ y < o' l u` are at the level `0` and within `n` of `0`, `β` or `-β`, then `S` has a point
-over the same `p ^ κ • c` with depth `o'` and any orders `lo' ≤ improvedOrders lo o'`. -/
+over the same `p ^ κ • c` with depth `o'` and any orders `lo' ≤ improvedOrders lo o'`.
+The added exponent `(8 * n + 4) * k.differentBound` is zero on the unramified chart. -/
 lemma pointsOver_nonempty_of_near_steps {κ : ℕ} {i : k.Letter} {c : S.paramLattice.Carrier}
     {lo lo' o o' : ℕ → ℤ → ℤ} {n : ℕ} {β : ℤ} (hk : k.IsUnramified)
     (hβ_gap : NoMultipleNear p n β) (h_point : (S.pointsOver c i κ lo o).Nonempty)
@@ -247,8 +256,7 @@ lemma pointsOver_nonempty_of_fitsWindows {a κ η W t n β : ℕ} {σ : ℤˣ} {
   have h_steps : ∀ l : ℕ, ∀ u ∈ S.jumpSet (i.stepBack l), ∀ y : ℤ, raisedOrdersAtZero (-a) l u ≤ y →
       y < plainDepth a t 1 0 l u → l = 0 ∧ y ∈ twoWindows n β ∪ twoWindows n (-β) := by
     intro l u hu y hy_ge hy_lt
-    obtain ⟨rfl, hy⟩ : l = 0 ∧ -u - a ≤ y ∧ y < a + t - u := by
-      grind [raisedOrdersAtZero, plainDepth, standardDepth]
+    obtain ⟨rfl, hy_ge, hy_lt⟩ := levelZero_of_mem_depth_increase hy_ge hy_lt
     have hu_window : -η ≤ u ∧ u ≤ η ∨ β ≤ u ∧ u ≤ β + W ∨ β ≤ -u ∧ -u ≤ β + W :=
       low_or_far_of_fitsWindows h_window hu
     grind
@@ -277,7 +285,10 @@ lemma pointsOver_nonempty_of_jumps_nonpos {a η t n : ℕ} {β : ℤ} (hk : k.Is
     simpa only [Nat.cast_zero, neg_zero] using pointsOver_nonempty_of_killsCokernel h_kill c
   have h_steps : ∀ l : ℕ, ∀ u ∈ S.jumpSet (i.stepBack l), ∀ y : ℤ, raisedOrdersAtZero 0 l u ≤ y →
       y < plainDepth a t 1 0 l u → l = 0 ∧ y ∈ twoWindows n β ∪ twoWindows n (-β) :=
-    fun l u hu ↦ by grind [h_nonpos _ hu, raisedOrdersAtZero, plainDepth, standardDepth]
+    fun l u hu y hy_ge hy_lt ↦ by
+      obtain ⟨rfl, hy_ge, hy_lt⟩ := levelZero_of_mem_depth_increase hy_ge hy_lt
+      have hu_range := mem_Icc.1 (h_nonpos _ hu)
+      exact ⟨rfl, mem_twoWindows_union_iff.2 (.inl ⟨by omega, by omega⟩)⟩
   have h_exponent : ∀ l : ℕ, ∀ u ∈ S.jumpSet (i.stepBack l),
       raisedOrdersAtZero 0 l u ≤ improvedOrders (raisedOrdersAtZero 0) (plainDepth a t 1 0) l u :=
     fun l u hu ↦ by grind [h_nonpos _ hu, raisedOrdersAtZero, plainDepth, standardDepth]
@@ -291,10 +302,8 @@ other side of a pairing moves by Frobenius: its orders `stopOrders t 1` are `max
 level `0` and `-u` above, and its depth is `a + t - u`, `t - u` and `-u` at the level `0`, the level
 `1` and above. -/
 lemma pointsOver_stopOrders_nonempty {a η : ℕ} {i : k.Letter} {c' : S'.paramLattice.Carrier}
-  {t n : ℕ}
-    {β : ℤ} {x₀' : S'.extensionLattice.Ambient} (hk : k.IsUnramified)
-      (hβ_gap : NoMultipleNear p n β)
-    (hn : a + t + η ≤ n) (hηt : η ≤ t) (h_nonpos : ∀ j : k.Letter,
+    {t n : ℕ} {β : ℤ} {x₀' : S'.extensionLattice.Ambient} (hk : k.IsUnramified)
+    (hβ_gap : NoMultipleNear p n β) (hn : a + t + η ≤ n) (hηt : η ≤ t) (h_nonpos : ∀ j : k.Letter,
       S'.jumpSet j ⊆ Finset.Icc (-η : ℤ) 0)
     (hx₀' : x₀' ∈ S'.pointsOver c' (i.stepBack 1) 0 (raisedOrdersAtZero 0) (plainDepth a t 1 0)) :
     (S'.pointsOver c' i 0 (stopOrders t 1) (plainDepth a t 1 t)).Nonempty := by

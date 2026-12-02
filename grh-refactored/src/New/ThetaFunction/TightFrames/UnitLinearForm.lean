@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.Fields.CyclotomicFrames
+public import New.NumberTheory.Field.CyclotomicFrames
 public import New.ThetaFunction.JetScale.Periods
 
 /-! # A unit linear form for the cyclotomic frame at a p-adic embedding -/

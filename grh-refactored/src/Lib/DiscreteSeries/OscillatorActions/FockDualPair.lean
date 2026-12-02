@@ -1,7 +1,7 @@
 module
 
 public import Lib.DiscreteSeries.UnitaryLieActions.RepresentationsAndCasimirs
-public import Lib.GLn.SchurModule.Basic
+public import Lib.General.LinearAlgebra.SchurModule.Basic
 public import Lib.General.Algebra.MultivariatePolynomials
 public import Lib.Weil.OscillatorData.DualPairOperations
 

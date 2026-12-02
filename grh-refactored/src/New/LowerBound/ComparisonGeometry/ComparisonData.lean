@@ -4,9 +4,9 @@ public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import Lib.Weil.HolomorphicTheta.HolomorphicData
 public import New.YoungDiagram.Indices.LabelsAndIndexTypes
 public import New.AutomorphicForm.Levels.ExchangeModuli
-public import New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces
-public import New.NumberTheory.Fields.ChosenIdeles
-public import New.YoungDiagram.TargetParameter
+public import New.NumberTheory.Twists.TwistConductorPlaces
+public import New.NumberTheory.Levels.LevelM.ChosenIdeles
+public import New.YoungDiagram.Grids.TargetParameter
 public import New.AutomorphicForm.Levels.TwistLevels
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.AutomorphicForm.FormSpaces.PrincipalForms
@@ -16,34 +16,34 @@ public import New.ThetaLift.DescentPair.AuxiliaryPair
 public import New.ThetaFunction.SpaceTheta.VacuumData
 public import New.YoungDiagram.Indices.RowIndices
 public import New.ThetaLift.UpperRow.LiftLawsModuloN
-public import New.NumberTheory.Fields.SplitLevel.Residues
+public import New.NumberTheory.Levels.LevelN.Residues
 public import New.YoungDiagram.Indices.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.Levels.SourceForms
-public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
+public import New.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import New.ThetaLift.UpperRow.ColumnLiftData
-public import Lib.ClassField.Avatar.HeckeBaseChange
-public import Lib.ClassField.HeckeCharacter.TameModulus
+public import Lib.GaloisRep.LocalGlobal.HeckeBaseChange
+public import Lib.Weil.ExchangeCharacters.TameModulus
 public import Lib.GLn.Branching.IntegralMap
 public import Lib.Weil.DualPair.LevelModulus
 public import New.AutomorphicForm.Levels.ChosenLevel
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
-public import New.Setting.ResidueCharacterOrder
-public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
+public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
+public import New.Setting.Sizes.ResidueCharacterOrder
+public import New.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import New.ThetaLift.Chains.LiftChains
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
-public import New.Setting.ScaleAndTowerBounds
-public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
+public import New.NumberTheory.Sizes.ArithmeticScaleBounds
+public import New.Setting.Sizes.ScaleAndTowerBounds
+public import New.NumberTheory.Twists.TameCharacters
+public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import Lib.General.FiniteGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
-public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights.Weights
-public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
+public import New.NumberTheory.Levels.LevelN.SquarefreeIdeles
 public import New.AutomorphicForm.Spaces.GradedLattices
 public import New.ThetaLift.Chains.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
@@ -51,7 +51,7 @@ public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.Adelic.Unitary.NegativeSignCounts
 public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import Lib.Weil.DualPair.WeilAction
-public import New.YoungDiagram.Parameters
+public import New.YoungDiagram.Grids.Parameters
 
 /-!
 # Data for the comparison operator
@@ -360,12 +360,16 @@ variable {P : Parameters} (D : Data P)
 /-- The natural number n_* = 2ft³, where f is the number of infinite places of E and t = 5r. -/
 abbrev nStar : ℕ := D.f * (2 * D.t ^ 3)
 
+/-- The gap `300 * nStar D` separating the positive and negative blocks of holomorphic weights
+in the kernel separation argument. -/
+abbrev holomorphicKernelGap : ℕ := 300 * nStar D
+
 /-- Twice the rank `r` of `W_j` is at most the real number `b = D.b`, the size parameter of the
 weights `D.liftWeight j`. -/
 lemma two_mul_r_le_b : 2 * D.r ≤ D.b := D.le_of_hasLogBound
 
 /-- The number `300 n_* + t`, with `n_* = nStar D = 2 f t ^ 3`, is at most `D.halfGap = r ^ 8`. -/
-lemma mul_nStar_add_t_le_halfGap : 300 * nStar D + D.t ≤ D.halfGap := D.nat_le_of_hasLogBound
+lemma mul_nStar_add_t_le_halfGap : D.holomorphicKernelGap + D.t ≤ D.halfGap := D.nat_le_of_hasLogBound
 
 lemma nStar_pos : 0 < nStar D := D.nat_le_of_hasLogBound
 
@@ -591,8 +595,9 @@ lemma isKDominant_conjHolomorphicWeight {P : Parameters} {D : Data P} (j : D.Lif
 
 /-- Every entry of the weight `kernelWeight j τ` at an index of sign `-1` in `D.signsW j` exceeds
 every entry at an index of sign `+1` by at least `300 * nStar D`. -/
-lemma hasHolGap_kernelWeight : HasHolGap (D.signsW j) (kernelWeight j τ) (300 * nStar D) := by
+lemma hasHolGap_kernelWeight : HasHolGap (D.signsW j) (kernelWeight j τ) D.holomorphicKernelGap := by
   intro a b pos neg
+  dsimp only [holomorphicKernelGap]
   have sum_ge : (300 * nStar D : ℤ) ≤ ∑ x ∈ .Ioo ((untwistedDescentPair j).numbering b)
       (card D.SecondFactorIndex), ((untwistedDescentPair j).colsMinus τ x : ℤ) :=
     mod_cast mul_nStar_le_sum_colsMinus j τ neg
@@ -603,9 +608,10 @@ lemma hasHolGap_kernelWeight : HasHolGap (D.signsW j) (kernelWeight j τ) (300 *
 entry at a vector of sign `+1` by at least `300 n_*`. Here `n_* = nStar D = 2 f t ^ 3`, with
 `f = D.f` the number of infinite places of `D.E` and `t = D.t = 5 r` for the rank `r` of `W_j`. -/
 lemma hasHolGap_conjHolomorphicWeight {P : Parameters} {D : Data P} (j : D.LiftIndex) (τ : D.Φ) :
-    HasHolGap (D.signsW j) (conjHolomorphicWeight j τ) (300 * nStar D) := by
+    HasHolGap (D.signsW j) (conjHolomorphicWeight j τ) D.holomorphicKernelGap := by
   -- `conjHolomorphicWeight - kernelWeight` is larger at negative than at positive vectors.
   intro a b pos neg
+  dsimp only [holomorphicKernelGap]
   have kernel_gap : kernelWeight j τ a + (300 * nStar D : ℕ) ≤ kernelWeight j τ b :=
     hasHolGap_kernelWeight j τ a b pos neg
   have sum_nonneg : 0 ≤ ∑ x ∈ .Ioo ((untwistedDescentPair j).numbering a)

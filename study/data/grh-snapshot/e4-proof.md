@@ -1,6 +1,6 @@
 ## grh-snapshot：④ の証明（New の部分）
 
-根 `New.Data.sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.AdmissibleData:342）。閉包：New の宣言 800（定理 580、行数の合計 8166）、Lib の宣言 3232、New のモジュール：`JetEstimates.Sharpness.AdmissibleData`、`JetEstimates.Sharpness.BoundAttained`、`JetEstimates.Sharpness.GeneralCases`、`JetEstimates.Sharpness.IndicatorValuations`、`JetEstimates.Sharpness.LevelFrame`、`JetEstimates.Sharpness.PowerSeriesCopies`、`JetEstimates.Sharpness.ResolutionForms`、`NumberTheory.Fields.AdelicRepresentatives`、`NumberTheory.Fields.ChosenPlaces`、`NumberTheory.Fields.CyclotomicDifferent`、`NumberTheory.Fields.CyclotomicFrames`、`NumberTheory.Fields.FiniteImageTrace`、`NumberTheory.Fields.LiftWeightsLevelsAndTwists`、`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.PrimePartners`、`NumberTheory.Fields.QuadraticPrimeValuations`、`NumberTheory.Fields.WeilData`、`NumberTheory.Size.LocalPrimeSums`、`NumberTheory.Size.NearPairs`、`NumberTheory.Size.PartnerWeightSums`、`Setting.AdmissibleData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldTower`、`Setting.FieldsAndPlaces`、`Setting.Magnitudes`、`Setting.ScaleAndTowerBounds`、`ThetaFunction.CurveTheta.Exponent`、`ThetaFunction.CurveTheta.FrobeniusCongruence`、`ThetaFunction.CurveTheta.OneCurve`、`ThetaFunction.General.CoefficientMaxima`、`ThetaFunction.General.Copies`、`ThetaFunction.General.CouplingNormalForm`、`ThetaFunction.General.LinearSubstitution`、`ThetaFunction.IntegralVacuum`、`ThetaFunction.JetScale.Periods`、`ThetaFunction.JetScale.VacuumRoot`、`ThetaFunction.LeastValuation`、`ThetaFunction.LeastValuation.CoefficientBounds`、`ThetaFunction.LeastValuation.Couplings`、`ThetaFunction.SpaceTheta.JetLines`、`ThetaFunction.SpaceTheta.ResolutionProducts`、`ThetaFunction.SpaceTheta.VacuumData`、`ThetaFunction.ThetaProducts.NormalForm`、`ThetaFunction.ThetaProducts.Resolution`、`ThetaFunction.TightFrames.UnitLinearForm`。
+根 `New.Data.sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.AdmissibleData:342）。閉包：New の宣言 805（定理 585、行数の合計 8200）、Lib の宣言 3232、New のモジュール：`JetEstimates.Sharpness.AdmissibleData`、`JetEstimates.Sharpness.BoundAttained`、`JetEstimates.Sharpness.GeneralCases`、`JetEstimates.Sharpness.IndicatorValuations`、`JetEstimates.Sharpness.LevelFrame`、`JetEstimates.Sharpness.PowerSeriesCopies`、`JetEstimates.Sharpness.ResolutionForms`、`NumberTheory.Field.CyclotomicDifferent`、`NumberTheory.Field.CyclotomicFrames`、`NumberTheory.Field.FiniteImageTrace`、`NumberTheory.Field.PrimeDecomposition`、`NumberTheory.Field.PrimePartners`、`NumberTheory.Field.QuadraticPrimeValuations`、`NumberTheory.Field.WeilData`、`NumberTheory.General.AdelicRepresentatives`、`NumberTheory.Levels.LevelM.ChosenPlaces`、`NumberTheory.Places.PlaceClasses`、`NumberTheory.PrimeSums.LocalPrimeSums`、`NumberTheory.PrimeSums.NearPairs`、`NumberTheory.PrimeSums.PartnerWeightSums`、`Setting.Data`、`Setting.Parameters.FieldTower`、`Setting.Parameters.FieldsAndPlaces`、`Setting.Sizes.Field`、`Setting.Sizes.Magnitudes`、`Setting.Sizes.ScaleAndTowerBounds`、`Setting.Sizes.Weights`、`ThetaFunction.CMConstants.CMCurve`、`ThetaFunction.CMConstants.VacuumCMConstants`、`ThetaFunction.CurveTheta.Exponent`、`ThetaFunction.CurveTheta.FrobeniusCongruence`、`ThetaFunction.CurveTheta.OneCurve`、`ThetaFunction.General.CoefficientMaxima`、`ThetaFunction.General.Copies`、`ThetaFunction.General.CouplingNormalForm`、`ThetaFunction.General.DaggerForms`、`ThetaFunction.General.LineRestriction`、`ThetaFunction.General.LinearSubstitution`、`ThetaFunction.IntegralVacuum`、`ThetaFunction.JetScale.Periods`、`ThetaFunction.JetScale.VacuumRoot`、`ThetaFunction.LeastValuation`、`ThetaFunction.LeastValuation.CoefficientBounds`、`ThetaFunction.LeastValuation.Couplings`、`ThetaFunction.SpaceTheta.JetLines`、`ThetaFunction.SpaceTheta.ResolutionProducts`、`ThetaFunction.SpaceTheta.VacuumData`、`ThetaFunction.ThetaProducts.NormalForm`、`ThetaFunction.ThetaProducts.Resolution`、`ThetaFunction.TightFrames.UnitLinearForm`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -28,19 +28,19 @@ flowchart TD
   subgraph s4["PowerSeriesCopies：準備"]
     d45["coeff_prod_rename_copyEmbedding"]
   end
-  subgraph s5["ChosenPlaces：Bounds for the different and the root discriminant at infinity"]
-    d25["differentCyclotomicFactor_spec"]
-  end
-  subgraph s6["CyclotomicFrames：準備"]
+  subgraph s5["CyclotomicFrames：準備"]
     d23["IsTightFrame.pairedFrameLength_spec"]
     d28["frameCopies_spec"]
     d34["pairedOrbitVector_spec"]
   end
-  subgraph s7["PrimeDecomposition：Decomposition of rational primes in E"]
+  subgraph s6["PrimeDecomposition：Decomposition of rational primes in E"]
     d27["forall_map_galOfPlaceInt_eq_pow_iff"]
   end
-  subgraph s8["FieldsAndPlaces：Roots of unity of E and norms to K"]
+  subgraph s7["FieldsAndPlaces：Roots of unity of E and norms to K"]
     d41["zetaExponent_spec"]
+  end
+  subgraph s8["Field：Bounds for the different and the root discriminant at infinity"]
+    d25["differentCyclotomicFactor_spec"]
   end
   subgraph s9["Exponent：Step 2: the functional equation"]
     d2["exponentCongruenceCoeff_spec"]
@@ -185,7 +185,7 @@ flowchart TD
   d55 --> d32
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。30 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 744 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。30 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 749 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
@@ -201,18 +201,18 @@ flowchart TD
 | `norm_le_norm_indicatorDatumMax` | JetEstimates.Sharpness.IndicatorValuations:114 | thm | 56 | Fourier inversion bounds a scaled linear evaluation by the maximum on residue indicators. |
 | `exists_le_norm_coeff_indicatorDatum` | JetEstimates.Sharpness.IndicatorValuations:171 | thm | 38 | A valuation attained in twelve independent copies transfers to a coefficient of an indicator datum. |
 | `coeff_prod_rename_copyEmbedding` | JetEstimates.Sharpness.PowerSeriesCopies:42 | thm | 31 | The coefficient at `copyExponent α` of a product of series, each in the variables of its own copy, is the product of the coefficients at the exponents `α b` of the copies. |
-| `differentCyclotomicFactor_spec` | NumberTheory.Fields.ChosenPlaces:390 | thm | 34 | For the norm `A = differentCyclotomicFactor v` of the derivative of the fixed cyclotomic polynomial, `A > 0`, `｜log A｜ ≤ P.constantBound` and `｜P.deltaE s｜_v = A * towerDeg s * √d`. |
-| `IsTightFrame.pairedFrameLength_spec` | NumberTheory.Fields.CyclotomicFrames:158 | thm | 40 | Let `w` be a tight frame of length `M` with multiplicities `1`, meaning each member is taken once. |
-| `pairedOrbitVector_spec` | NumberTheory.Fields.CyclotomicFrames:590 | thm | 31 | Put `f = φ(q₁)` and `β = quadGen d = (1 + √-d) / 2`, and let `j = ceilLogQ₁` be the least integer with `2 ^ j ≥ q₁`. |
-| `frameCopies_spec` | NumberTheory.Fields.CyclotomicFrames:692 | thm | 38 | Let `v` be a tight frame with multiplicities 1 of a length `h` prime to `q₁`. |
-| `forall_map_galOfPlaceInt_eq_pow_iff` | NumberTheory.Fields.PrimeDecomposition:105 | thm | 39 | Let `E = P.E s`, `p ∤ q₁ = P.q₁ s` be prime, and `φ : 𝓞 E → R` a ring map to characteristic `p`. |
-| `zetaExponent_spec` | Setting.FieldsAndPlaces:292 | thm | 32 | For parameters `P : Parameters` and a level `s` (both implicit), every root of unity `y` (element of finite order) of the field `P.E s` is a power `ζ P s ^ k` with `k < P.q₁ s`. |
-| `exponentFrobeniusTail_spec` | ThetaFunction.CurveTheta.Exponent:290 | thm | 38 | The Frobenius congruence for `g^♭ = C.negLogThetaPart`, the part of `g = -log θ` in the degrees `≡ p + 1` mod `q_p - 1`. |
-| `scaledExponentFrobeniusTail_spec` | ThetaFunction.CurveTheta.Exponent:336 | thm | 39 | The Frobenius congruence for `f(z) = g^♭(ϖ z)`. |
-| `exponentCongruenceCoeff_spec` | ThetaFunction.CurveTheta.Exponent:386 | thm | 45 | The functional equation, modulo `π_p`, for the exponent `Ξ₁`. |
-| `norm_coeff_exponentSeries_sub_le_of_ramified` | ThetaFunction.CurveTheta.Exponent:497 | thm | 45 | Let `p = d`, so that `π_p = piPrimeInt d` is `√-d`, `q_p = primeNorm d p` is `p` and `ρ_p = varpiValuation d p` is `1 / (2 p - 2)`. |
-| `inertExponentTsum_spec` | ThetaFunction.CurveTheta.Exponent:665 | thm | 37 | The exponent modulo `π_p` at an inert prime. |
-| `exponentAtRoot_spec` | ThetaFunction.CurveTheta.Exponent:784 | thm | 45 | At the chosen scale root, theta factors into an integral series times the exponential of the integral exponent. |
+| `IsTightFrame.pairedFrameLength_spec` | NumberTheory.Field.CyclotomicFrames:158 | thm | 40 | Let `w` be a tight frame of length `M` with multiplicities `1`, meaning each member is taken once. |
+| `pairedOrbitVector_spec` | NumberTheory.Field.CyclotomicFrames:590 | thm | 31 | Put `f = φ(q₁)` and `β = quadGen d = (1 + √-d) / 2`, and let `j = ceilLogQ₁` be the least integer with `2 ^ j ≥ q₁`. |
+| `frameCopies_spec` | NumberTheory.Field.CyclotomicFrames:692 | thm | 38 | Let `v` be a tight frame with multiplicities 1 of a length `h` prime to `q₁`. |
+| `forall_map_galOfPlaceInt_eq_pow_iff` | NumberTheory.Field.PrimeDecomposition:105 | thm | 39 | Let `E = P.E s`, `p ∤ q₁ = P.q₁ s` be prime, and `φ : 𝓞 E → R` a ring map to characteristic `p`. |
+| `zetaExponent_spec` | Setting.Parameters.FieldsAndPlaces:292 | thm | 32 | For parameters `P : Parameters` and a level `s` (both implicit), every root of unity `y` (element of finite order) of the field `P.E s` is a power `ζ P s ^ k` with `k < P.q₁ s`. |
+| `differentCyclotomicFactor_spec` | Setting.Sizes.Field:25 | thm | 34 | For the norm `A = differentCyclotomicFactor v` of the derivative of the fixed cyclotomic polynomial, `A > 0`, `｜log A｜ ≤ P.constantBound` and `｜P.deltaE s｜_v = A * towerDeg s * √d`. |
+| `exponentFrobeniusTail_spec` | ThetaFunction.CurveTheta.Exponent:309 | thm | 30 | The Frobenius congruence for `g^♭ = C.negLogThetaPart`, the part of `g = -log θ` in the degrees `≡ p + 1` mod `q_p - 1`. |
+| `scaledExponentFrobeniusTail_spec` | ThetaFunction.CurveTheta.Exponent:347 | thm | 39 | The Frobenius congruence for `f(z) = g^♭(ϖ z)`. |
+| `exponentCongruenceCoeff_spec` | ThetaFunction.CurveTheta.Exponent:397 | thm | 45 | The functional equation, modulo `π_p`, for the exponent `Ξ₁`. |
+| `norm_coeff_exponentSeries_sub_le_of_ramified` | ThetaFunction.CurveTheta.Exponent:508 | thm | 45 | Let `p = d`, so that `π_p = piPrimeInt d` is `√-d`, `q_p = primeNorm d p` is `p` and `ρ_p = varpiValuation d p` is `1 / (2 p - 2)`. |
+| `inertExponentTsum_spec` | ThetaFunction.CurveTheta.Exponent:676 | thm | 37 | The exponent modulo `π_p` at an inert prime. |
+| `exponentAtRoot_spec` | ThetaFunction.CurveTheta.Exponent:795 | thm | 45 | At the chosen scale root, theta factors into an integral series times the exponential of the integral exponent. |
 | `thetaFrobeniusRemainder_spec` | ThetaFunction.CurveTheta.FrobeniusCongruence:150 | thm | 32 | At a non-split prime the correction term is integral and gives the Frobenius congruence. |
 | `norm_coeff_pow_taylorVia_translatedX_lt_one` | ThetaFunction.CurveTheta.FrobeniusCongruence:309 | thm | 36 | Let `d ≡ 7` modulo `8` be a prime and `p = 2 m + 1` a prime that is inert in `ℚ(√-d)`. |
 | `pow_le_of_submultiplicative` | ThetaFunction.CurveTheta.OneCurve:42 | thm | 33 | Let `0 < b ≤ 1`, and let `c` be a submultiplicative sequence in `[0, 1]` with `c 0 = 1`. |
@@ -220,10 +220,10 @@ flowchart TD
 | `norm_factorial_coeff_subst_add_le` | ThetaFunction.CurveTheta.OneCurve:218 | thm | 31 | The derivative obtained by substituting `z₀ + z₁` is bounded by the product of the one-variable derivative maxima. |
 | `padicInt_neg_one_sum_four_squares` | ThetaFunction.General.Copies:198 | thm | 62 | For the argument `-1`, four squares can be produced by Hensel lifting a finite residue solution. |
 | `exists_isResolutionProduct_of_isTightFrame` | ThetaFunction.IntegralVacuum:104 | thm | 33 | Let `V` be a standard space (signs `1`, point the identity). |
-| `vacuumRootRepresentative_spec` | ThetaFunction.JetScale.Periods:74 | thm | 41 | After multiplication by `α`, the representative is integral and is a unit above `p`. |
-| `norm_iota_vacuumRoot` | ThetaFunction.JetScale.Periods:132 | thm | 30 | At a `p`-adic place `ιₚ` of `ℂ`, the absolute value of `vacuumRoot` is inverse to that of the finite idele `α = P.α s` of the Weil data at the place of `weightEmbedding ιₚ τ : y ↦ ιₚ (τ ȳ)`, for every `τ` in the CM type. |
-| `span_vacuumRoot_eq` | ThetaFunction.JetScale.Periods:163 | thm | 31 | At a `p`-adic place `ιₚ` of `ℂ` with valuation ring `embValRing`, the number `vacuumRoot` generates the module spanned by `τ(𝔞̄₀)⁻¹`, the set of the `τ ȳ` with `y` in `𝔞₀⁻¹`. |
-| `norm_iota_vacuumRoot_eq_one` | ThetaFunction.JetScale.Periods:224 | thm | 30 | If the prime `p` does not divide `q₁ = P.q₁ s`, the order of the roots of unity that generate `E = P.E s` over `K`, then `vacuumRoot` is a unit at the `p`-adic place `ιₚ` of `ℂ`. |
+| `vacuumRootRepresentative_spec` | ThetaFunction.JetScale.Periods:76 | thm | 41 | After multiplication by `α`, the representative is integral and is a unit above `p`. |
+| `norm_iota_vacuumRoot` | ThetaFunction.JetScale.Periods:134 | thm | 30 | At a `p`-adic place `ιₚ` of `ℂ`, the absolute value of `vacuumRoot` is inverse to that of the finite idele `α = P.α s` of the Weil data at the place of `weightEmbedding ιₚ τ : y ↦ ιₚ (τ ȳ)`, for every `τ` in the CM type. |
+| `span_vacuumRoot_eq` | ThetaFunction.JetScale.Periods:165 | thm | 31 | At a `p`-adic place `ιₚ` of `ℂ` with valuation ring `embValRing`, the number `vacuumRoot` generates the module spanned by `τ(𝔞̄₀)⁻¹`, the set of the `τ ȳ` with `y` in `𝔞₀⁻¹`. |
+| `norm_iota_vacuumRoot_eq_one` | ThetaFunction.JetScale.Periods:241 | thm | 30 | If the prime `p` does not divide `q₁ = P.q₁ s`, the order of the roots of unity that generate `E = P.E s` over `K`, then `vacuumRoot` is a unit at the `p`-adic place `ιₚ` of `ℂ`. |
 | `leastValLE_six_of_isCouplingFamily` | ThetaFunction.LeastValuation:24 | thm | 52 | Couplings. |
 | `leastValLE_of_unit_coefficients` | ThetaFunction.LeastValuation:85 | thm | 46 | If one of the forms `μ_j` has unit coefficients, then `val₆(ν) ≤ γ_p ｜ν｜ - v(ν!)`: some coefficient of degree `ν` in some product `∏ (H_c Θ)(z_c)` over six copies `z_c` of the variables, with `Θ = C.thetaProd μ m = ∏ θ(μ_j z) ^ m j` and `H_ |
 | `leastValLE_zero_of_span` | ThetaFunction.LeastValuation:132 | thm | 38 | If each coordinate `z_x`, up to a unit `s`, is a combination `∑ a x j • μ_j z` with coefficients in the ring `valRingCp p` of integers of `ℂ_p`, then `val₆(ν) ≤ 0` in every degree `ν`: some coefficient of degree `ν` in some product `∏ (H_c  |
@@ -234,9 +234,9 @@ flowchart TD
 | `leastValLE_partnerDegree_of_isCouplingFamily` | ThetaFunction.LeastValuation.Couplings:541 | thm | 76 | Let `C` be a CM lattice for a prime `d ≡ 7 mod 8`, and let `θ`, `y` be the series over `ℂ_[p]` of the normalized theta function `C.θ` and of the function `C.translatedY` of `℘` and `℘'` at `z + t`. |
 | `Space.iteratedDeriv_integral_exp_mul_realVac` | ThetaFunction.SpaceTheta.JetLines:23 | thm | 34 | Differentiation under the integral: for `f` in the Schwartz space `𝒮 V` of the hermitian space `V : Space E n 1` over the CM field `E` and a continuous conjugate-linear form `L`, the `k`-th derivative at `0` of `t ↦ ∫ exp (t * L w) * g w` i |
 | `Space.taylor_line_eq_subst_jetSeries` | ThetaFunction.SpaceTheta.JetLines:60 | thm | 37 | Let `V` be a hermitian space with all signs `1` and let `f` lie in `V.finitePart`, the span of the translates of the vacuum under the finite Heisenberg operators. |
-| `Space.jetSeries_eq_prod_of_entireTheta_smul` | ThetaFunction.SpaceTheta.JetLines:149 | thm | 36 | Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. |
-| `IsResolutionProduct.norm_iota_apply_le_one` | ThetaFunction.SpaceTheta.ResolutionProducts:130 | thm | 42 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
-| `resolutionProductReconstruction_spec` | ThetaFunction.SpaceTheta.ResolutionProducts:244 | thm | 81 | The Fourier reconstruction is the resolution product, has integral values and satisfies the theta translation law for the lattice scaled by the conjugate of `δ`. |
+| `Space.jetSeries_eq_prod_of_entireTheta_smul` | ThetaFunction.SpaceTheta.JetLines:129 | thm | 36 | Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. |
+| `IsResolutionProduct.norm_iota_apply_le_one` | ThetaFunction.SpaceTheta.ResolutionProducts:131 | thm | 42 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
+| `resolutionProductReconstruction_spec` | ThetaFunction.SpaceTheta.ResolutionProducts:245 | thm | 81 | The Fourier reconstruction is the resolution product, has integral values and satisfies the theta translation law for the lattice scaled by the conjugate of `δ`. |
 | `vacuumBounds_of_fourierExpansion` | ThetaFunction.SpaceTheta.VacuumData:300 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
 | `norm_pow_sub_conj_partner_le` | ThetaFunction.ThetaProducts.NormalForm:90 | thm | 43 | Let `E = P.E s` be `K = ℚ(√-d)` (`d = P.d`) with a root of unity of order `q₁ = P.q₁ s` adjoined, `s` being the level in the tower of these fields. |
 | `norm_conj_pow_sub_partner_le` | ThetaFunction.ThetaProducts.NormalForm:134 | thm | 33 | Let `E = P.E s` be `K = ℚ(√-d)` (`d = P.d`) with a root of unity of order `q₁ = P.q₁ s` adjoined, `s` being the level in the tower of these fields. |
@@ -246,7 +246,7 @@ flowchart TD
 | `hasNormalForm_atRoot` | ThetaFunction.ThetaProducts.NormalForm:396 | thm | 44 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
 | `unitLinearVector_spec` | ThetaFunction.TightFrames.UnitLinearForm:21 | thm | 30 | Put `f = φ(q₁)` and `β = (1 + √-d) / 2`, and let `j` be the least integer with `2 ^ j ≥ q₁`. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 481。フォルダごと：`Lib.General.NumberTheory`（61）、`Lib.CM.FormalGroup`（56）、`Lib.General.Algebra`（54）、`Lib.CM.Integrality`（53）、`Lib.Weil.Construction`（42）、`Lib.Adelic.FiniteAdeles`（38）、`Lib.CM.Sigma`（37）、`Lib.Weil.ThetaExpansions`（32）、`Lib.ClassField.Places`（18）、`Lib.Weil.DualPair`（15）
+Lib の入り口：New の宣言が直接使う Lib の宣言 483。フォルダごと：`Lib.General.NumberTheory`（61）、`Lib.CM.FormalGroup`（56）、`Lib.CM.Integrality`（55）、`Lib.General.Algebra`（54）、`Lib.Weil.Construction`（42）、`Lib.Adelic.FiniteAdeles`（38）、`Lib.CM.Sigma`（37）、`Lib.Weil.ThetaExpansions`（32）、`Lib.ClassField.Places`（18）、`Lib.Shimura.ComplexTheta`（11）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|

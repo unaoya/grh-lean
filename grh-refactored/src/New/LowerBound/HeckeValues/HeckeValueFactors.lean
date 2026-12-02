@@ -1,8 +1,8 @@
 module
 
 public import New.LowerBound.CarrierForms.ClassSumExchanges
-public import New.NumberTheory.LValues.TwistRatio.LValueRatios
-public import New.NumberTheory.Fields.ChosenPlaces.CriticalPairRamification
+public import New.NumberTheory.Twists.LValues.LValueRatios
+public import New.NumberTheory.Twists.CriticalPairRamification
 public import New.ProductFormula.PrimePadicIso
 
 /-!

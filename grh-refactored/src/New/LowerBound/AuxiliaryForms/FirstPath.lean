@@ -33,9 +33,9 @@ Notions from other files:
 * `New.Data.eq_zero_of_weightedChain_triangleLift_eq_zero`,
   `New.Data.gridLevelForm_eq_map_transposedChain`: the chain of the `Ỹ` is injective on level `𝔟`,
   and its transpose `Θ^♭` is onto that level.
-* `New.Data.IsFlatRestriction`: the map `res^♭`, given by its pairings;
-  `New.Data.flatRestriction_range_eq_top`: at a suitable real point it is onto.
-* `New.Data.IsFlatRestriction.integral_eq_firstPathPeriod`: the pairing with the lifts of a restriction is a
+* `New.Data.HasPeterssonDiagonalPeriodFormula`: the map `res^♭`, given by its pairings;
+  `New.Data.transposedChainPeterssonMap_range_eq_top`: at a suitable real point it is onto.
+* `New.Data.HasPeterssonDiagonalPeriodFormula.integral_eq_firstPathPeriod`: the pairing with the lifts of a restriction is a
   constant multiple of a period of path data on the first path.
 
 ## Relation to the literature
@@ -322,8 +322,10 @@ of `Y₀` and a line, in the sense of its pairings: every form `y` on `Y₀` of 
 where `Q` is the modulus of some twist, has the same pairing with `r φ` as with the function
 `h ↦ (Θ^♭ φ) (h g)` on `U(Y₀)`. Here `φ` is a form of level `𝔟` on `Ỹ^m_0` and `Θ^♭` is
 `D.transposedChain 1 true 0`. The forms `y` of the level `J_M` (that of the prime divisors of
-`π_M`) are among these, and their pairings determine `r`. -/
-def IsFlatRestriction (g : GInf D.E (D.gridSigns true 0 0 0))
+`π_M`) are among these, and their pairings determine `r`.
+The former name `IsFlatRestriction`
+described the diagonal evaluation of the transposed chain as a restriction. -/
+def HasPeterssonDiagonalPeriodFormula (g : GInf D.E (D.gridSigns true 0 0 0))
     (r : D.GridLevelForm D.m →ₗ[ℂ] D.PrincipalForm (D.spaceY 0)) : Prop :=
   ∀ (φ : D.GridLevelForm D.m) (ϑ : D.MFoldTwist),
     ∀ y ∈ levelSpace ((D.spaceY 0).formRep (typeKernel D.paramW (D.signsY 0)))
@@ -332,37 +334,42 @@ def IsFlatRestriction (g : GInf D.E (D.gridSigns true 0 0 0))
       diagonalPeriodForm ϑ zero_le g (conjForm D.gridKernel_zero_true_eq_star y)
         (D.transposedChain 1 true 0 φ)
 
-/-- The transposed chain restricted to level forms. -/
-noncomputable def flatChainMap : D.GridLevelForm D.m →ₗ[ℂ] D.GridLevelForm 0 :=
+/-- The transposed chain at the trivial twist, from level
+forms at the far end of the first column to level forms at the origin.
+The former name `flatChainMap` referred to the transposed chain `Θ♭`. -/
+noncomputable def levelTransposedChain : D.GridLevelForm D.m →ₗ[ℂ] D.GridLevelForm 0 :=
   (D.transposedChain 1 true 0).restrict
     fun _ hφ ↦ D.gridLevelForm_eq_map_transposedChain.ge (mem_map_of_mem hφ)
 
 /-- Forgetting the level condition gives the transposed chain itself. -/
-lemma flatChainMap_val (φ : D.GridLevelForm D.m) :
-    (D.flatChainMap φ).val = D.transposedChain 1 true 0 φ.val := rfl
+lemma levelTransposedChain_val (φ : D.GridLevelForm D.m) :
+    (D.levelTransposedChain φ).val = D.transposedChain 1 true 0 φ.val := rfl
 
 /-- Let `g` be a real point (`GInf`) of the unitary group of `Ỹ^0_0`, the sum of `Y₀ = D.spaceY 0`
-and a line. The map `flatRestriction g` from the forms of level `𝔟 = π_M ^ D.natB`, where `π_M = D.piM`, on
+and a line. The map
+`transposedChainPeterssonMap g` from the forms of level `𝔟 = π_M ^ D.natB`, where `π_M = D.piM`, on
 `Ỹ^m_0` (`GridLevelForm D.m`) to the forms on `Y₀` of level `J_M` (`PrincipalForm`: integral
-points congruent to `1` modulo the prime divisors of `π_M`) satisfies `IsFlatRestriction g`.
-The restriction is a composite of two linear maps. -/
-noncomputable def flatRestriction (g : GInf D.E (D.gridSigns true 0 0 0)) :
+points congruent to `1` modulo the prime divisors of `π_M`) satisfies `HasPeterssonDiagonalPeriodFormula g`.
+The restriction is a composite of two linear maps.
+The former name `flatRestriction`
+referred to the restriction after applying the transposed chain Θ♭. -/
+noncomputable def transposedChainPeterssonMap (g : GInf D.E (D.gridSigns true 0 0 0)) :
     D.GridLevelForm D.m →ₗ[ℂ] D.PrincipalForm (D.spaceY 0) :=
-  D.diagonalPeterssonFunctional g ∘ₗ D.flatChainMap
+  D.diagonalPeterssonMap g ∘ₗ D.levelTransposedChain
 
 /-- The composite of the level-restricted transposed chain and the diagonal Petersson map
-satisfies `IsFlatRestriction g`, the Petersson formula at the point `g`. -/
-lemma flatRestriction_spec (g : GInf D.E (D.gridSigns true 0 0 0)) :
-    IsFlatRestriction g (D.flatRestriction g) :=
-  fun φ ↦ D.diagonalPeterssonFunctional_spec g (D.flatChainMap φ)
+satisfies `HasPeterssonDiagonalPeriodFormula g`, the Petersson formula at the point `g`. -/
+lemma transposedChainPeterssonMap_spec (g : GInf D.E (D.gridSigns true 0 0 0)) :
+    HasPeterssonDiagonalPeriodFormula g (D.transposedChainPeterssonMap g) :=
+  fun φ ↦ D.diagonalPeterssonMap_spec g (D.levelTransposedChain φ)
 
-/-- The image of `D.flatRestriction D.gridRestrictionPoint` is the whole space of principal-level
+/-- The image of `D.transposedChainPeterssonMap D.gridRestrictionPoint` is the whole space of principal-level
 forms on `Y₀`. Its source is the deep-level forms on `Ỹ^m_0`. -/
-lemma flatRestriction_range_eq_top :
-    (D.flatRestriction D.gridRestrictionPoint).range = ⊤ := by
+lemma transposedChainPeterssonMap_range_eq_top :
+    (D.transposedChainPeterssonMap D.gridRestrictionPoint).range = ⊤ := by
   let g := D.gridRestrictionPoint
-  let r := D.flatRestriction g
-  have hr := D.flatRestriction_spec g
+  let r := D.transposedChainPeterssonMap g
+  have hr := D.transposedChainPeterssonMap_spec g
   -- The space is finite-dimensional, and a form `y` orthogonal to the range is zero.
   refine orthogonal_eq_bot_iff.1 (bot_unique fun y hy ↦ Subtype.ext ?_)
   refine D.eq_zero_of_gridRestrictionPoint_diagonalPeriodForm_eq_zero _ y.2 fun φ hφ ↦ ?_
@@ -376,14 +383,14 @@ lemma flatRestriction_range_eq_top :
   exact h_pairing.symm.trans h_orthogonal
 
 variable {D} in
-/-- Let `r` be a restriction map at `g` (`IsFlatRestriction`): it sends a form `φ` of level `𝔟` on
+/-- Let `r` be a restriction map at `g` (`HasPeterssonDiagonalPeriodFormula`): it sends a form `φ` of level `𝔟` on
 `Ỹ^m_0` to the form on `Y₀` with the Petersson products of `h ↦ (Θ^♭ φ) (h g)`. Let `y'` be in
 `GridForm false 0 D.m`, a form on `Y_m` of the conjugate weight, and `ϑ` an `m`-fold twist. Then the
 integral of `y'` times `lowerChainUpTo` of `r φ`, its image under the theta lifts twisted by `ϑ` and
 weighted by level indices, is the period `diagonalPeriodForm` at `g`: the integral over `U(Y₀)` of
 `y'Lift h * (Θ^♭ φ) (h g)`, where `y'Lift = transposedChain ϑ false 0 y'`. -/
-lemma IsFlatRestriction.integral_lowerChainUpTo {g : GInf D.E (D.gridSigns true 0 0 0)}
-    {r : D.GridLevelForm D.m →ₗ[ℂ] D.PrincipalForm (D.spaceY 0)} (hr : IsFlatRestriction g r)
+lemma HasPeterssonDiagonalPeriodFormula.integral_lowerChainUpTo {g : GInf D.E (D.gridSigns true 0 0 0)}
+    {r : D.GridLevelForm D.m →ₗ[ℂ] D.PrincipalForm (D.spaceY 0)} (hr : HasPeterssonDiagonalPeriodFormula g r)
     (ϑ : D.MFoldTwist) (y' : D.GridForm false 0 D.m) (φ : D.GridLevelForm D.m) :
     ∫ x, y' x * D.lowerChainUpTo ϑ D.m (r φ) x ∂(D.spaceY D.m).quotMeasure =
       diagonalPeriodForm ϑ zero_le g (transposedChain ϑ false 0 y')
@@ -415,9 +422,9 @@ lemma IsFlatRestriction.integral_lowerChainUpTo {g : GInf D.E (D.gridSigns true 
 
 /-- The integral against a flat restriction is the first grid period, scaled by
 `firstPathFactor`. -/
-lemma IsFlatRestriction.integral_eq_firstPathPeriod
+lemma HasPeterssonDiagonalPeriodFormula.integral_eq_firstPathPeriod
     {g : GInf D.E (D.gridSigns true 0 0 0)}
-    {r : D.GridLevelForm D.m →ₗ[ℂ] D.PrincipalForm (D.spaceY 0)} (hr : IsFlatRestriction g r)
+    {r : D.GridLevelForm D.m →ₗ[ℂ] D.PrincipalForm (D.spaceY 0)} (hr : HasPeterssonDiagonalPeriodFormula g r)
     (ϑ : D.MFoldTwist) (y' : D.GridForm false 0 D.m) (φ : D.GridLevelForm D.m) :
     ∫ x, y' x * D.lowerChainUpTo ϑ D.m (r φ) x ∂(D.spaceY D.m).quotMeasure =
       D.firstPathFactor * gridPeriod (.first D.m) firstPathDatum g (ϑ, y', φ) :=

@@ -113,48 +113,50 @@ lemma sum_blockAction_eq_zero {y : O.FormV} [DecidableEq O.TwistIndex]
 
 omit [DecidableEq O.ChosenIndex] in
 /-- A row shear lifting an invertible residue matrix is integral and invertible. -/
-lemma isUnit_rowShear_of_residue {j : O.ChosenIndex ⊕ O.TwistIndex}
+lemma isUnit_oneAddEmbeddedOuterProduct_of_residue {j : O.ChosenIndex ⊕ O.TwistIndex}
     (v : r → LocInt (O.placeAt j)) (l : n → LocInt (O.placeAt j))
     {s : GL r (ResField (O.placeAt j))}
     (hs : s.val = 1 + vecMulVec (residue _ ∘ v) ((residue _ ∘ l) ∘ O.incl)) :
-    IsUnit (rowShear O.incl v l).det := by
+    IsUnit (oneAddEmbeddedOuterProduct O.incl v l).det := by
   let res : LocInt (O.placeAt j) →+* ResField (O.placeAt j) := residue _
-  have h_det : res (rowShear O.incl v l).det = s.val.det := by
-    rw [RingHom.map_det, RingHom.mapMatrix_apply, map_rowShear, det_rowShear, hs]
+  have h_det : res (oneAddEmbeddedOuterProduct O.incl v l).det = s.val.det := by
+    rw [RingHom.map_det, RingHom.mapMatrix_apply, map_oneAddEmbeddedOuterProduct, det_oneAddEmbeddedOuterProduct, hs]
   exact (isUnit_map_iff (residue _) _).1 (h_det.trans_ne s.det_ne_zero).isUnit
 
-/-- The level element with a prescribed row shear at one place. -/
-noncomputable def singleShearLevel [DecidableEq O.TwistIndex] {j : O.ChosenIndex ⊕ O.TwistIndex}
+/-- The standard-level element whose component at `j` is the invertible matrix
+`oneAddEmbeddedOuterProduct O.incl v l`, with identity at the other specified places.
+Formerly `singleShearLevel`, this realizes the local update on a single component. -/
+noncomputable def stdLevelAtPlaceOuterProduct [DecidableEq O.TwistIndex] {j : O.ChosenIndex ⊕ O.TwistIndex}
     (v : r → LocInt (O.placeAt j)) (l : n → LocInt (O.placeAt j))
-    (h : IsUnit (rowShear O.incl v l).det) : stdLevel E n :=
-  O.assembleStdLevel (Pi.mulSingle j (GeneralLinearGroup.mk'' (rowShear O.incl v l) h))
+    (h : IsUnit (oneAddEmbeddedOuterProduct O.incl v l).det) : stdLevel E n :=
+  O.assembleStdLevel (Pi.mulSingle j (GeneralLinearGroup.mk'' (oneAddEmbeddedOuterProduct O.incl v l) h))
 
 /-- Let `l` be an annihilating row for `z` at the place `w` of index `j`: an integral row with
 `l z = 0` at `w` whose part `λ`, the entries indexed by `O.incl`, is not `≡ 0`, and whose other
 entries are `≡ 0` if `w ∈ Q`. Let `s = 1 + v λ` be invertible over the residue field, for some
-column `v`. Then there is an element `h` of the maximal level `stdLevel E n` such that `h z` and `z`
-have the same components at the places of `O` and right translation of `y` by `h` gives the form
+column `v`. Let `h = stdLevelAtPlaceOuterProduct v l ...` in the maximal level `stdLevel E n`.
+Then `h z` and `z` have the same components at the places of `O` and right translation of `y` by `h` gives the form
 `O.blockAction s y = χ_w(det s)⁻¹ s̄ y` of `s` at `w`. Here `s̄` is `s`, acting by `O.formAction`,
 if `w` is a chosen place, and is `1` if `w ∈ Q`. -/
-lemma singleShearLevel_spec [DecidableEq O.TwistIndex] {z : n × r → 𝔸f E}
+lemma stdLevelAtPlaceOuterProduct_spec [DecidableEq O.TwistIndex] {z : n × r → 𝔸f E}
     {j : O.ChosenIndex ⊕ O.TwistIndex} {l : n → LocInt (O.placeAt j)}
     (hl : IsAnnihilatingRow O.incl j.isLeft (matrixAt (O.placeAt j) z) l)
     {s : GL r (ResField (O.placeAt j))}
     (v : r → LocInt (O.placeAt j))
     (hs : s.val = 1 + vecMulVec (residue _ ∘ v) ((residue _ ∘ l) ∘ O.incl))
     (y : O.FormV) :
-    let h := singleShearLevel v l (isUnit_rowShear_of_residue v l hs)
+    let h := stdLevelAtPlaceOuterProduct v l (isUnit_oneAddEmbeddedOuterProduct_of_residue v l hs)
     idem O.places • leftMul E r n h z = idem O.places • z ∧
       (O.blockAction (Pi.mulSingle j s) y).val = algFormRep O.columnCount O.detExp h y.val := by
   let res : LocInt (O.placeAt j) →+* ResField (O.placeAt j) := residue _
-  have h_unit := isUnit_rowShear_of_residue v l hs
-  let τ : ∀ i, GL n (LocInt (O.placeAt i)) := Pi.mulSingle j (.mk'' (rowShear O.incl v l) h_unit)
-  let h := singleShearLevel v l h_unit
+  have h_unit := isUnit_oneAddEmbeddedOuterProduct_of_residue v l hs
+  let τ : ∀ i, GL n (LocInt (O.placeAt i)) := Pi.mulSingle j (.mk'' (oneAddEmbeddedOuterProduct O.incl v l) h_unit)
+  let h := stdLevelAtPlaceOuterProduct v l h_unit
   have h_at j : h.val.atPlace (O.placeAt j) = _ := assembleStdLevel_spec τ j
-  have h_red_self : (stdLevel.reduceAt (O.placeAt j) h).val = rowShear O.incl (res ∘ v)
+  have h_red_self : (stdLevel.reduceAt (O.placeAt j) h).val = oneAddEmbeddedOuterProduct O.incl (res ∘ v)
     (res ∘ l) := by
     simp only [reduceAt_eq_of_atPlace (h_at j), τ, Pi.mulSingle_eq_same]
-    exact map_rowShear O.incl res v l
+    exact map_oneAddEmbeddedOuterProduct O.incl res v l
   have h_red_ne {i : O.ChosenIndex ⊕ O.TwistIndex} (hi : i ≠ j) :
       stdLevel.reduceAt (O.placeAt i) h = 1 := by simp [reduceAt_eq_of_atPlace (h_at i), τ, hi]
   refine ⟨idem_smul_eq_of_matrixAt_eq fun i ↦ ?_,
@@ -163,20 +165,20 @@ lemma singleShearLevel_spec [DecidableEq O.TwistIndex] {z : n × r → 𝔸f E}
     rw [matrixAt_leftMul, h_at]
     obtain rfl | hi := eq_or_ne i j
     · simp only [τ, Pi.mulSingle_eq_same]
-      change (rowShear O.incl v l).map (LocInt _).subtype * matrixAt (O.placeAt i) z = _
-      rw [map_rowShear]
-      exact rowShear_mul_eq_self_of_vecMul_eq_zero O.incl hl.vecMul_eq_zero
+      change (oneAddEmbeddedOuterProduct O.incl v l).map (LocInt _).subtype * matrixAt (O.placeAt i) z = _
+      rw [map_oneAddEmbeddedOuterProduct]
+      exact oneAddEmbeddedOuterProduct_mul_eq_self_of_vecMul_eq_zero O.incl hl.vecMul_eq_zero
     · simp [τ, hi]
   · -- The reduction of the shear is block upper triangular with first block `s`.
     obtain rfl | hi := eq_or_ne (Sum.inl i) j
-    · rw [h_red_self, Pi.mulSingle_eq_same, hs, rowShear_mul_inclMatrix]
+    · rw [h_red_self, Pi.mulSingle_eq_same, hs, oneAddEmbeddedOuterProduct_mul_inclMatrix]
     · simp only [h_red_ne hi, Pi.mulSingle_eq_of_ne hi, Units.val_one, Matrix.one_mul,
         Matrix.mul_one]
   · -- At a place of `Q` the entries of `l` outside `O.incl` reduce to `0`, so the reduction of the
     -- shear is block lower triangular.
     obtain rfl | hi := eq_or_ne (Sum.inr i) j
     · rw [h_red_self, Pi.mulSingle_eq_same, hs]
-      exact transpose_rowShear_mul_inclMatrix _ _ (hl.residue_eq_zero Bool.false_ne_true)
+      exact transpose_oneAddEmbeddedOuterProduct_mul_inclMatrix _ _ (hl.residue_eq_zero Bool.false_ne_true)
     · simp only [h_red_ne hi, Pi.mulSingle_eq_of_ne hi, Units.val_one, transpose_one,
         Matrix.one_mul, Matrix.mul_one]
 
@@ -208,8 +210,8 @@ lemma descentPairing_eq_zero_of_not_hasIntegralBlockRatio {y : O.FormV}
     let res : LocInt (O.placeAt j) →+* ResField (O.placeAt j) := residue _
     obtain ⟨v₀, hs⟩ : ∃ v₀, s.val.val = 1 + vecMulVec v₀ ((res ∘ l) ∘ O.incl) := s.prop
     obtain ⟨v, rfl⟩ : ∃ v, res ∘ v = v₀ := residue_surjective.comp_left _
-    let h := singleShearLevel v l (isUnit_rowShear_of_residue v l hs)
-    obtain ⟨h_fix, h_act⟩ := singleShearLevel_spec hl v hs y
+    let h := stdLevelAtPlaceOuterProduct v l (isUnit_oneAddEmbeddedOuterProduct_of_residue v l hs)
+    obtain ⟨h_fix, h_act⟩ := stdLevelAtPlaceOuterProduct_spec hl v hs y
     change idem O.places • leftMul E r n h z = idem O.places • z at h_fix
     simpa only [cosetIndicator_leftMul_inv_of_fixed t h_fix] using
       descentPairing_translate u P g h (cosetIndicator O.places t z) h_act

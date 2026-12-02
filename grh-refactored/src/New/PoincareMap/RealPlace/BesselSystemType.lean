@@ -1,0 +1,62 @@
+module
+
+public import Lib.DiscreteSeries.Bessel.SchurBound
+public import Lib.General.LinearAlgebra.SchurModule.Basic
+public import New.PoincareMap.RealPlace.Average
+public import New.PoincareMap.RealPlace.Basic.BesselBasic
+
+/-!
+# Bessel systems of discrete series type
+
+The sign frame identifies the form with its diagonal signs. The discrete
+series type of a Bessel system specifies its formal degree, its Schur
+coordinates and the integral that produces its full Bessel function.
+-/
+
+@[expose] public section
+
+noncomputable section
+
+section BesselType
+
+open Matrix MeasureTheory
+
+/-- A fixed unitary matrix p with pᴴJ₁p the diagonal matrix of the signs ε, where
+J₁ = `New.Shape.J₁`. -/
+class New.DiscreteSeries.UnitarySignFrame (𝔰 : Shape)
+    (ε : outParam (𝔰.BesselIndex → ℤˣ)) extends SignFrame 𝔰.J₁ ε where
+  /-- The matrix `p` is unitary. -/
+  mem_unitary : matrix.val ∈ unitary (Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ)
+
+/-- The Bessel system `B` has type `(l, kw)`: its full function is the Bessel function of the
+discrete series of parameter `l`, with values in the representation of `H` of weight `kw`. -/
+structure New.BesselSeriesData.IsDiscreteSeriesBessel {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} {b : ℝ} {f : ℕ}
+    [DiscreteSeries.UnitarySignFrame 𝔰 ε] (B : BesselSystem 𝔰 b f) (l : HCParam ε)
+    (kw : ℕ → ℕ) where
+  /-- The degree is given by Weyl's dimension polynomial at `l`. -/
+  deg_eq : B.deg = weylDimensionPoly l
+  /-- After an invertible change of coordinates `A`, the representation on the values is given by
+  the transposed Schur matrix of weight `kw` at `gᵀ`. Here `Unit` is a set of places with one
+  point. -/
+  exists_conj_rep_eq_schur :
+    letI V := WeylIndex 𝔰.κ fun _ : Unit ↦ kw
+    ∃ (A : Matrix V B.Index ℂ) (A' : Matrix B.Index V ℂ),
+      A * A' = 1 ∧
+      A' * A = 1 ∧
+      ∀ g : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ),
+        A * (B.rep g).val = (schur (fun _ ↦ kw) fun _ ↦ (g : Matrix 𝔰.κ 𝔰.κ ℂ)ᵀ)ᵀ * A
+  /-- The full function is fixed by right convolution with the kernel `l.dsKernel`, carried over
+  from `USign ε` by the fixed frame. -/
+  integral_dsKernel_mul (y : 𝔰.G₁) (i : B.Index) :
+    ∫ x : USign ε, l.dsKernel x * B.besselFn .full (y * DiscreteSeries.frameEquiv.symm x) i =
+      B.besselFn .full y i
+  /-- The full function is `c ∫_R c_l(x⁻¹ s y) π(s)⁻¹ v ds` for a constant `c`, a point `x` and a
+  vector `v`, and the integral converges absolutely. Here `c_l` is the coefficient of `l` and `π`
+  is the representation of `R` that is given by `B.rep` on `H` and a character on `𝖴`. -/
+  exists_eq_besselAverage : ∃ (c : ℝ) (x : 𝔰.G₁) (v : EuclideanSpace ℂ B.Index), ∀ y : 𝔰.G₁,
+    Integrable (DiscreteSeries.besselIntegrand l B.rep x v y) 𝔰.besselGraphMeasure ∧
+      B.besselFn .full y = c • DiscreteSeries.besselAverage l B.rep x v y
+
+end BesselType
+
+end

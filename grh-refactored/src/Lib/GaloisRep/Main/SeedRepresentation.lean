@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
-public import Lib.ClassField.Avatar.HeckeBaseChange
+public import Lib.GaloisRep.LocalGlobal.HeckeBaseChange
 public import Lib.GaloisRep.Main.KillingPolynomials
 public import Lib.GaloisRep.Main.CuspidalTypes
 public import Lib.Shimura.HeckeEigenspaces.Eigenspace

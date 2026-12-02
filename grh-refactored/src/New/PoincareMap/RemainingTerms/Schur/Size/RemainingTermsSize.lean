@@ -752,7 +752,7 @@ theorem enorm_amplitudeSum_le_tsum_orbitBoundAtMaxGauge (hT : S.IsStable T) (h_s
     exact hasCellRank_cellRank_of_mem (h_sub hγT)
   have h_not_rank_zero : ∀ γ ∈ part ∩ S.termsOver c s c', ¬S.HasCellRank 0 γ := by
     rintro γ ⟨⟨hγT, -⟩, -⟩ h_zero
-    exact h_zero.normOnePairOccursFrom.notMem_remainingTerms (h_sub hγT)
+    exact h_zero.hasNormOneCommonFrameTail.notMem_remainingTerms (h_sub hγT)
   grw [enorm_amplitudeSum_le_orbitBound h_stable h_cell h_not_rank_zero]
   -- The terms in this bound are near representatives of `T` with cell rank `j`.
   let near : Set (S.G E) :=

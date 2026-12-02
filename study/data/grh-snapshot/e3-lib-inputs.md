@@ -2,8 +2,8 @@
 
 | 部品 | Lib の宣言 | データの設定を除くと | フォルダ（データの設定を除く） |
 |---|---:|---:|---:|
-| 勘定 | 145 | 145 | `Lib.General.Algebra`（48）、`Lib.ClassField.Places`（27）、`Lib.General.NumberTheory`（26）、`Lib.CM.FormalGroup`（19）、`Lib.ClassField.GaloisActions`（12）、`Lib.GLn.SchurModule`（7）、`Lib.General.LinearAlgebra`（2）、`Lib.ClassField.GaloisCohomology`（2）、`Lib.Weil.ThetaExpansions`（1）、`Lib.General.Topology`（1） |
-| 正規形を持つこと | 3045 | 3045 | `Lib.CM.Integrality`（258）、`Lib.Weil.Construction`（258）、`Lib.ClassField.Places`（257）、`Lib.Adelic.FiniteAdeles`（190）、`Lib.Weil.MixedModel`（171）、`Lib.CM.Sigma`（152）、`Lib.General.NumberTheory`（130）、`Lib.Weil.HeisenbergRepresentation`（123）、`Lib.ClassField.GaloisCohomology`（120）、`Lib.Adelic.Unitary`（113） |
+| 勘定 | 145 | 145 | `Lib.General.Algebra`（48）、`Lib.ClassField.Places`（27）、`Lib.General.NumberTheory`（26）、`Lib.CM.FormalGroup`（19）、`Lib.ClassField.GaloisActions`（14）、`Lib.General.LinearAlgebra`（9）、`Lib.Weil.ThetaExpansions`（1）、`Lib.General.Topology`（1） |
+| 正規形を持つこと | 3045 | 3045 | `Lib.CM.Integrality`（258）、`Lib.ClassField.Places`（257）、`Lib.Weil.Construction`（256）、`Lib.Adelic.FiniteAdeles`（190）、`Lib.CM.Sigma`（152）、`Lib.Adelic.HermitianIsometries`（149）、`Lib.General.NumberTheory`（130）、`Lib.Weil.HeisenbergRepresentation`（120）、`Lib.Adelic.Unitary`（113）、`Lib.General.Groups`（110） |
 
 正規形を持つことの部品で、New の宣言が直接使う Lib の定理（閉包の大きい順）：
 

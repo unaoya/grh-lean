@@ -2,7 +2,7 @@ module
 
 public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import Lib.Weil.Construction.FiniteMultiplier
-public import Lib.Weil.Unramified.HeckeGL
+public import Lib.LocalGL.HeckeGL
 
 /-!
 # Neighbours of the standard lattice

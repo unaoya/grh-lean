@@ -5,7 +5,8 @@ public import Lib.Adelic.Adeles.AdelicPairSplitCore
 public import Lib.Adelic.Reduction.FirstMinimumShortBases
 public import Lib.Adelic.Reduction.LatticeCovolumes
 public import Lib.General.Analysis.PackingAndSobolev
-public import New.NumberTheory.Fields.AdelicMatrices
+public import New.NumberTheory.General.AdelicMatrices
+public import New.PoincareMap.Abstract.SubmoduleIndexZeta
 
 /-!
 # Discriminants of sublattices, Siegel's lemma and a height zeta function of subspaces
@@ -84,6 +85,18 @@ structure IsBasisExtensionByKernelColumns (A : Matrix σ P k) (x : Matrix P σ k
   /-- Only the trivial combination of the columns of `y` lies in the span of those of `x`. -/
   eq_zero_of_mulVec_mem : ∀ t : Fin s → k, y *ᵥ t ∈ colSpan x → t = 0
 
+/-- The two column families of a kernel extension together contain as many columns as the
+dimension of `L`. -/
+lemma IsBasisExtensionByKernelColumns.card_add_eq_finrank
+    {K : Type} [Field K] {ι : Type} [Fintype ι] {m : Type} [Fintype m] [DecidableEq ι]
+    {A : Matrix ι m K} {x : Matrix m ι K} {L : Submodule K (m → K)} {r : ℕ}
+    {y : Matrix m (Fin r) K} (h_ext : IsBasisExtensionByKernelColumns A x L y) :
+    Fintype.card ι + r = finrank K L := by
+  have h_card : Fintype.card (ι ⊕ Fin r) = finrank K (colSpan (fromCols x y)) := by
+    classical
+    simp [(fromCols x y).mulVecLin.finrank_range_of_inj h_ext.hasLeftInv.injective_mulVec]
+  rwa [Fintype.card_sum, Fintype.card_fin, h_ext.colSpan_fromCols] at h_card
+
 /-- Coordinates of a finite-dimensional subspace, using the field's vector space basis. -/
 noncomputable def subspaceCoordinates [Fintype m] (V : Submodule k (m → k)) :
     (Fin (finrank k V) → k) ≃ₗ[k] V :=
@@ -152,8 +165,9 @@ lemma kernelExtensionColumns_spec {A : Matrix σ P k} {x : Matrix P σ k} (h_det
     calc t = (l - l * x * C) *ᵥ y *ᵥ t := by rw [mulVec_mulVec, hDy, one_mulVec]
       _ = 0 := by rw [← hr, mulVec_mulVec, hDx, zero_mulVec]
 
-/-- Existential form of the kernel extension for proofs that abstract the dimension. -/
-lemma exists_isKernelExtension {A : Matrix σ P k} {x : Matrix P σ k} (h_det : (A * x).det ≠ 0)
+/-- The extra kernel columns extend the given columns to a basis of `L`.
+The name `exists_isKernelExtension` referred to the existence of this kernel extension. -/
+lemma exists_isBasisExtensionByKernelColumns {A : Matrix σ P k} {x : Matrix P σ k} (h_det : (A * x).det ≠ 0)
     {L : Submodule k (P → k)} (hL : colSpan x ≤ L) :
     ∃ᵉ (s : ℕ) (y : Matrix P (Fin s) k), IsBasisExtensionByKernelColumns A x L y :=
   ⟨_, kernelExtensionColumns A L, kernelExtensionColumns_spec h_det hL⟩
@@ -720,19 +734,6 @@ lemma exists_inv_sublatticeDiscriminant_pow_le_prod (u : Gf E κ) {T : Submodule
             (numInfPlaces E * (Fintype.card κ + 1)) := by
   obtain ⟨X, h_ker, hX, h_siegel⟩ := siegel_lemma u hs
   exact ⟨X, h_ker, hX, inv_sublatticeDiscriminant_pow_le_prod_of_frame u hs hX h_siegel⟩
-
-/-- If each target point has a preimage whose weight is at least its weight, the sum of the
-target weights is at most that of the source weights. -/
-theorem _root_.New.tsum_le_of_exists_preimage_weight_ge {α β : Type*}
-    (p : α → β) (w : β → ℝ≥0∞) (v : α → ℝ≥0∞)
-    (h : ∀ y, ∃ x, p x = y ∧ w y ≤ v x) :
-    ∑' y, w y ≤ ∑' x, v x := by
-  calc
-    _ ≤ ∑' y, ∑' x : p ⁻¹' {y}, v x := by
-      refine ENNReal.tsum_le_tsum fun y ↦ ?_
-      obtain ⟨x, hx, hw⟩ := h y
-      exact hw.trans (ENNReal.le_tsum (f := fun x : p ⁻¹' {y} ↦ v x) ⟨x, hx⟩)
-    _ = _ := ENNReal.tsum_fiberwise v p
 
 /-- The height zeta function of the subspaces of codimension `s` converges at `k + 1`, `k = #κ`.
 Then `∑ (d T)⁻¹ ^ (k + 1) ≤ (200 f k rd) ^ (f (k + 1) s)`, the sum over all subspaces `T` of `E^κ`

@@ -1,5 +1,7 @@
 module
 
+public import New.NumberTheory.Sizes.LevelPrimes
+public import New.NumberTheory.Levels.LevelN.Idele
 public import Lib.Weil.Periods.Unfolding
 public import New.ThetaLift.EdgePairs.ZeroTermLatticeMaps
 public import New.UpperBound.Seesaw.Sandwich

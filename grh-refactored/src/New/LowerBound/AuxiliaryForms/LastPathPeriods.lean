@@ -25,7 +25,7 @@ last path, which consists of the edges between the nodes `(z, j, m)`, `j ≤ m`.
 * `New.Data.lastPathPeriodTermCount`: for a path datum, `Ξ` is a sum of a controlled
   number of terms, each with the bound that holds for the pairings of the vectors reached by the
   lifts.
-* `New.Data.isProportional_lastPathPeriod`: every period on the last path is a constant times `Ξ`
+* `New.Data.gridPeriodsProportionalTo_lastPathPeriod`: every period on the last path is a constant times `Ξ`
   divided by the index of the level `J(𝔪₀)` on `Y_m`, which differs from the index of `J(𝔪)` by a
   constant factor.
 
@@ -226,9 +226,10 @@ theorem gridPeriod_last_eq_proportionalFactor_mul (Ψ : ∀ ϑ : D.MFoldTwist, E
   -- The period along `TwoGridPath.last` is `diagonalPeriodForm` at `(m, m)` by definition.
   rfl
 
-/-- The last-path period factors through the finite pairing sum with the explicit real coefficient. -/
-theorem isProportional_lastPathPeriod (Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ) :
-    IsProportional (.last D.m) Ψ fun ((ϑ, y, φ) : D.PeriodTriple) ↦
+/-- The last-path period factors through the finite pairing sum with the explicit real coefficient.
+Formerly `isProportional_lastPathPeriod`. -/
+theorem gridPeriodsProportionalTo_lastPathPeriod (Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ) :
+    GridPeriodsProportionalTo (.last D.m) Ψ fun ((ϑ, y, φ) : D.PeriodTriple) ↦
       lastPathPeriod (Ψ ϑ) (fun z : Bool ↦ z.rec y φ) / triangleGLCard false ϑ D.m :=
   fun g ↦ ⟨D.lastPathProportionalFactor g, D.gridPeriod_last_eq_proportionalFactor_mul Ψ g⟩
 

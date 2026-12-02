@@ -1,6 +1,6 @@
 module
 
-public import Lib.GLn.SchurModule.Basic
+public import Lib.General.LinearAlgebra.SchurModule.Basic
 
 /-!
 # Weighted polynomial filtrations

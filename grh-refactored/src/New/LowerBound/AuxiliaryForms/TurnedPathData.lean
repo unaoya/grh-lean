@@ -64,11 +64,13 @@ section Definitions
 variable {D : Data P} {B T : Type} [Fintype B] [DecidableEq B] [Fintype T] [DecidableEq T]
   (c : D.Corner B T) {ϑ : D.MFoldTwist}
 
-/-- The edges of the old path, `w` being those that the turn preserves. -/
+/-- Add the two incoming edges `(c.low, c.fst)` and `(c.lowExt, c.snd)`
+to the preserved edges `w`. -/
 abbrev oldEdges (w : Finset (GridNode × GridNode)) : Finset (GridNode × GridNode) :=
   insert (c.lowExt, c.snd) (insert (c.low, c.fst) w)
 
-/-- The edges of the new path. -/
+/-- Add the two outgoing edges `(c.fst, c.high)` and `(c.snd, c.highExt)`
+to the preserved edges `w`. -/
 abbrev newEdges (w : Finset (GridNode × GridNode)) : Finset (GridNode × GridNode) :=
   insert (c.snd, c.highExt) (insert (c.fst, c.high) w)
 
@@ -83,9 +85,22 @@ def updateLow (g : NodeFamily ϑ) (k : GL (D.NodeIndex c.low) (gridModulus ϑ).R
     NodeFamily ϑ :=
   update (update g c.lowExt (blockInlGL c.lowEquiv k)) c.low k
 
+omit [Fintype B] [DecidableEq B] in
+/-- The updated family has value `k` at the removed node `c.low`. -/
+lemma updateLow_low (g : NodeFamily ϑ) (k : GL (D.NodeIndex c.low) (gridModulus ϑ).ResidueRing) :
+    c.updateLow g k c.low = k := by
+  simp [updateLow]
+
+omit [Fintype B] [DecidableEq B] in
+/-- At nodes other than the two removed nodes the family keeps its old value. -/
+lemma updateLow_of_ne (g : NodeFamily ϑ) (k : GL (D.NodeIndex c.low) (gridModulus ϑ).ResidueRing)
+    {q : GridNode} (h_low : q ≠ c.low) (h_ext : q ≠ c.lowExt) :
+    c.updateLow g k q = g q := by
+  simp [updateLow, h_low, h_ext]
+
 /-- The conditions under which the corner is a turn of a path whose other edges are `w`, for the
 twist `ϑ`. A family `g` of invertible matrices, one for each node, is admissible
-(`IsAdmissibleFamily`) if it lies in the level at the two starting nodes and is `g ⊕ 1` on the
+(`IsLevelAndDiagonalCompatible`) if it lies in the level at the two starting nodes and is `g ⊕ 1` on the
 diagonal of the second grid, for its element `g` at the same place of the first. -/
 structure IsTurn (ϑ : D.MFoldTwist) (w : Finset (GridNode × GridNode)) : Prop where
   /-- The two kept nodes differ. -/
@@ -102,13 +117,13 @@ structure IsTurn (ϑ : D.MFoldTwist) (w : Finset (GridNode × GridNode)) : Prop 
   /-- Opposite edges have the same character. -/
   edgeChar_snd : edgeChar ϑ (c.snd, c.highExt) = edgeChar ϑ (c.low, c.fst)
   /-- Only the group of `V` acts at `Ṽ`. -/
-  apply_highExt (g : NodeFamily ϑ) (hg : IsAdmissibleFamily g) :
+  apply_highExt (g : NodeFamily ϑ) (hg : IsLevelAndDiagonalCompatible g) :
     g c.highExt = blockInlGL c.highEquiv (g c.high)
   /-- The node `V'` is inner: any element `k` may act there, through `k ⊕ 1` at `Ṽ'`. -/
-  updateLow_spec (g : NodeFamily ϑ) (hg : IsAdmissibleFamily g)
+  updateLow_spec (g : NodeFamily ϑ) (hg : IsLevelAndDiagonalCompatible g)
       (k : GL (D.NodeIndex c.low) (gridModulus ϑ).ResidueRing) :
     let g' := c.updateLow g k;
-    IsAdmissibleFamily g' ∧ g' c.low = k ∧
+    IsLevelAndDiagonalCompatible g' ∧ g' c.low = k ∧
       g' c.lowExt = blockInlGL c.lowEquiv k ∧ ∀ q : GridNode, q ≠ c.low → q ≠ c.lowExt → g' q = g q
 
 variable (S : EdgeTuple ϑ)
@@ -230,8 +245,7 @@ lemma sum_tuplesOn_oldEdges (hc : c.IsTurn ϑ w) (F : EdgeTuple ϑ → ℂ) :
     ∑ S ∈ tuplesOn ϑ (c.oldEdges w), F S = ∑ S ∈ tuplesOn ϑ w,
       ∑ y : Matrix (D.NodeIndex c.fst ⊕ B) (D.NodeIndex c.low) (gridModulus ϑ).ResidueRing,
         ∑ v : Matrix B T (gridModulus ϑ).ResidueRing, F (c.oldTuple S y v) := by
-  rw [sum_tuplesOn_insert (by simp [hc.lowExt_notMem, hc.fst_ne_snd.symm]),
-    sum_tuplesOn_insert hc.low_notMem]
+  rw [sum_tuplesOn_insert₂ hc.low_notMem hc.lowExt_notMem (by simp [hc.fst_ne_snd.symm])]
   refine sum_congr rfl fun S _ ↦ ?_
   -- `y` has the rows `y₁` and `y₂`, and the matrix at `Ṽ' → W₂` has the columns `y₂` and `v`.
   rw [sum_eq_sum_fromRows]
@@ -247,8 +261,7 @@ lemma sum_tuplesOn_newEdges (hc : c.IsTurn ϑ w) (F : EdgeTuple ϑ → ℂ) :
       ∑ v' : Matrix T B (gridModulus ϑ).ResidueRing,
         ∑ x : Matrix (D.NodeIndex c.high) (D.NodeIndex c.fst ⊕ B) (gridModulus ϑ).ResidueRing,
           F (c.newTuple S x v') := by
-  rw [sum_tuplesOn_insert (by simp [hc.highExt_notMem, hc.fst_ne_snd.symm]),
-    sum_tuplesOn_insert hc.high_notMem]
+  rw [sum_tuplesOn_insert₂ hc.high_notMem hc.highExt_notMem (by simp [hc.fst_ne_snd.symm])]
   refine sum_congr rfl fun S _ ↦ ?_
   -- `x` has the columns `x₁` and `x₂`, and the matrix at `W₂ → Ṽ` has the rows `x₂` and `v'`.
   rw [sum_comm (γ := Matrix T B (gridModulus ϑ).ResidueRing), sum_eq_sum_fromCols, eq_comm,
@@ -281,7 +294,7 @@ only by the characters of the edges at the determinants. -/
 lemma columnFourier_tupleAction (hc : c.IsTurn ϑ w)
     (y : Matrix (D.NodeIndex c.fst ⊕ B) (D.NodeIndex c.low) (gridModulus ϑ).ResidueRing)
     (v' : Matrix T B (gridModulus ϑ).ResidueRing) (hΨ' : IsPathDatum N (c.oldEdges w) Ψ')
-    {g : NodeFamily ϑ} (hg : IsAdmissibleFamily g)
+    {g : NodeFamily ϑ} (hg : IsLevelAndDiagonalCompatible g)
     (k : GL (D.NodeIndex c.low) (gridModulus ϑ).ResidueRing) (S : EdgeTuple ϑ) :
     c.char ϑ k.val.det * edgeChar ϑ (c.low, c.fst) (g c.fst).val.det *
       edgeChar ϑ (c.lowExt, c.snd) (g c.snd).val.det * edgeCharProd g w *
@@ -291,10 +304,11 @@ lemma columnFourier_tupleAction (hc : c.IsTurn ϑ w)
   -- Let `g'` be `k` at `V'`, `k ⊕ 1` at `Ṽ'` and `g` elsewhere. By invariance `Ψ'` at a tuple moved
   -- by `g'` is its value divided by the characters; the sum over `v` is reindexed by `v ↦ g⁻¹ v`.
   let g' := c.updateLow g k
-  obtain ⟨hg', h_low, h_ext, h_other⟩ := hc.updateLow_spec g hg k
-  change g' c.low = k at h_low
-  change g' c.lowExt = blockInlGL c.lowEquiv k at h_ext
-  change ∀ q, q ≠ c.low → q ≠ c.lowExt → g' q = g q at h_other
+  have hg' : IsLevelAndDiagonalCompatible g' := (hc.updateLow_spec g hg k).1
+  have h_ext : g' c.lowExt = blockInlGL c.lowEquiv k := (hc.updateLow_spec g hg k).2.2.1
+  have h_low : g' c.low = k := c.updateLow_low g k
+  have h_other (q : GridNode) (hq : q ≠ c.low) (hq_ext : q ≠ c.lowExt) : g' q = g q :=
+    c.updateLow_of_ne g k hq hq_ext
   obtain ⟨h_fst, h_snd⟩ : g' c.fst = g c.fst ∧ g' c.snd = g c.snd := by
     simp [h_other, hc.ne_low_and_ne_lowExt]
   have h_w : ∀ e ∈ w, g' e.1 = g e.1 ∧ g' e.2 = g e.2 := by grind [→ hc.endpoints_notMem]
@@ -347,7 +361,7 @@ lemma hasLeftInv_of_columnFourier_ne_zero {S : EdgeTuple ϑ} (hc : c.IsTurn ϑ w
 
 /-- An admissible family `g` moves the row `v'` read on the new edge at `Ṽ` only through its
 element at `W₂`. -/
-lemma newRow_tupleAction (hc : c.IsTurn ϑ w) {g : NodeFamily ϑ} (hg : IsAdmissibleFamily g)
+lemma newRow_tupleAction (hc : c.IsTurn ϑ w) {g : NodeFamily ϑ} (hg : IsLevelAndDiagonalCompatible g)
     (S : EdgeTuple ϑ) : c.newRow (tupleAction g S) = c.newRow S * (c.sndGL g).val := by
   -- Entry by entry, as `g` fixes the line at `Ṽ`.
   ext i j
@@ -358,7 +372,7 @@ lemma newRow_tupleAction (hc : c.IsTurn ϑ w) {g : NodeFamily ϑ} (hg : IsAdmiss
 This moves the matrix `c.newMatrix S` read on the new edges on the left by `(g c.high)⁻¹`, the
 inverse of its element at the node `V = c.high`. It moves it on the right by `c.sumGL g`, its
 element on `W₁ ⊕ W₂`. -/
-lemma newMatrix_tupleAction (hc : c.IsTurn ϑ w) {g : NodeFamily ϑ} (hg : IsAdmissibleFamily g)
+lemma newMatrix_tupleAction (hc : c.IsTurn ϑ w) {g : NodeFamily ϑ} (hg : IsLevelAndDiagonalCompatible g)
     (S : EdgeTuple ϑ) :
     c.newMatrix (tupleAction g S) = (g c.high)⁻¹.val * (c.newMatrix S * (c.sumGL g).val) := by
   -- Entry by entry, in the columns of `W₁` and in those of `W₂`.
@@ -384,7 +398,7 @@ lemma areMatched_columnFourier (hc : c.IsTurn ϑ w) (v' : Matrix T B (gridModulu
   · -- The character condition: invariance under the identity family, with `k` at `V'`.
     simpa [tupleAction_one, edgeCharProd, ← Prod.one_eq_mk] using
       hc.columnFourier_tupleAction y v' hΨ' (g := 1)
-        (by simp [IsAdmissibleFamily, ← Prod.one_eq_mk]) k S
+        (by simp [IsLevelAndDiagonalCompatible, ← Prod.one_eq_mk]) k S
 
 /-- Let the corner `c` be a turn and `Ψ'` a path datum on the old path. The turned datum
 `c.turned ε ψ Ψ'` is the match of the Fourier transform of `Ψ'` in the column of the line, read on
@@ -394,7 +408,7 @@ the edges of the new path: the product over the edges `(p, q)` of their characte
 `det (g q) / det (g p)`. -/
 lemma turned_tupleAction (hc : c.IsTurn ϑ w) (hΨ' : IsPathDatum N (c.oldEdges w) Ψ')
     (ε : D.NodeIndex c.low ⊕ D.NodeIndex c.high ≃ D.NodeIndex c.fst ⊕ B)
-    {g : NodeFamily ϑ} (hg : IsAdmissibleFamily g) (S : EdgeTuple ϑ) :
+    {g : NodeFamily ϑ} (hg : IsLevelAndDiagonalCompatible g) (S : EdgeTuple ϑ) :
     edgeCharProd g (c.newEdges w) * c.turned ε ψ Ψ' (tupleAction g S) = c.turned ε ψ Ψ' S := by
   -- The match commutes with the action at `W₁ ⊕ W₂` and transforms by `χ⁻¹` at `V`.
   let H := c.columnFourier ψ Ψ' (tupleAction g S) (c.newRow S * (c.sndGL g).val)
@@ -526,11 +540,11 @@ theorem isPathDatum_turned (hc : c.IsTurn ϑ w) (hΨ' : IsPathDatum N (c.oldEdge
       hc.columnFourier_congr hΨ' fun e he ↦ hc.newTuple_apply_of_mem x v' he]
   simpa only [h_turned] using hc.areMatched_columnFourier v' hΨ' ε S
 
-/-- The exchange on a square at which the path turns. The sum over the tuples on the old path
-(`tuplesOn`) against `Ψ'` equals `C` times the sum over the tuples on the new path against a datum
-`Ψ` that matches the column Fourier transform of `Ψ'`. The square law with constant `C` is given for
-a family of pairs `L i, L' i`. The index `f S v'` may depend on the matrices of the preserved edges
-`w` and on the row `v'`. -/
+/-- In the sum over `c.oldEdges w`, weight each old tuple by `Ψ' S` and sum the terms
+`ψ (v' * c.oldColumn S).trace * L' (f S v') (c.oldMatrix S)` over rows `v'`.
+The square law gives `C` times the sum of
+`Ψ S * L (f S (c.newRow S)) (c.newMatrix S)` over `c.newEdges w`.
+The index `f S v'` reads the preserved edges `w` and the row `v'`. -/
 lemma sum_eq_of_squareLaw (hc : c.IsTurn ϑ w) {Ψ : EdgeTuple ϑ → ℂ}
     {ψ : AddChar (gridModulus ϑ).ResidueRing ℂ}
     {ε : D.NodeIndex c.low ⊕ D.NodeIndex c.high ≃ D.NodeIndex c.fst ⊕ B}

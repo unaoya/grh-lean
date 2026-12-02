@@ -1,9 +1,9 @@
 module
 
 public import New.ThetaFunction.SpaceTheta.JetLines
-public import New.NumberTheory.Fields.AdelicNorms
-public import New.ThetaFunction.ThetaProducts.Resolution
-public import New.Setting.CMConstants.VacuumCMConstants
+public import New.NumberTheory.General.AdelicNorms
+public import New.ThetaFunction.General.DaggerForms
+public import New.ThetaFunction.CMConstants.VacuumCMConstants
 public import New.ThetaFunction.SpaceTheta.VacuumData
 public import Lib.CM.FiniteLattices
 public import Lib.Weil.ThetaFunctionals.CanonicalTheta
@@ -56,18 +56,10 @@ lemma norm_periodFactor_mul_daggerForms_le_one {P : Parameters} {s : ℕ} {n : T
   -- The norm in question is that of the coordinate `x.2` of `α⁻¹ y` at the place given by `x.1`.
   let σ : P.E s →+* ℂ_[p] := weightEmbedding ιₚ x.1
   have h_int : ‖adeleExtension σ (finiteImage (u j) x.2)‖ ≤ 1 := by
-    have h_val : Valued.v (evalAt (placeOfEmb σ)
-        (algebraMap (P.E s) (𝔸f (P.E s)) (algebraMap P.K (P.E s) ((1 : 𝓞 P.K) : P.K)) *
-          finiteImage (u j) x.2)) ≤ 1 := h_integral x.2 _ (natCast_mem_placeOfEmb σ)
-    rw [RingOfIntegers.coe_eq_algebraMap, map_one, map_one, map_one, one_mul] at h_val
-    exact (norm_adeleExtension_le_one_iff σ).2 h_val
-  have h_image : finiteImage (u j) x.2 =
-      ((P.α s)⁻¹).val * algebraMap (P.E s) (𝔸f (P.E s)) (u j x.2) := rfl
-  have h_form : daggerForms u j x = σ (u j x.2) := by
-    rw [daggerForms, dagger, RingHom.comp_apply, RingHom.comp_apply, starRingEnd_apply,
-      starRingEnd_apply, map_star_complex]
-  rw [h_image, map_mul, norm_mul, map_units_inv, norm_inv, adeleExtension_algebraMap] at h_int
-  rwa [norm_mul, norm_iota_periodFactor x.1, h_form]
+    exact (norm_adeleExtension_le_one_iff σ).2
+      ((mem_integralAfter_one_iff.1 h_integral) x.2 _ (natCast_mem_placeOfEmb σ))
+  rw [daggerForms_eq_weightEmbedding, norm_periodFactor_mul_weightEmbedding_eq]
+  exact h_int
 
 end Parameters
 

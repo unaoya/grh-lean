@@ -1,7 +1,8 @@
 module
 
-public import Lib.ClassField.HeckeCharacter.TameModulus
-public import New.NumberTheory.Fields.WeilData
+public import Lib.Weil.ExchangeCharacters.TameModulus
+public import New.ThetaLift.Characters.LiftCharacters
+public import New.NumberTheory.Field.WeilData
 public import New.YoungDiagram.Indices.LiftRanks
 
 /-!

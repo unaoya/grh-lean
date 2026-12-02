@@ -2,6 +2,8 @@ module
 
 public import Lib.General.Analysis.HolomorphicIntegrals
 public import Lib.Adelic.FiniteAdeles.Basic
+public import Lib.Adelic.AdelicMatrixSpaces.FrameCoordinates
+public import Lib.General.Analysis.FourierCharacters
 
 /-!
 # Heisenberg cocycles, vacua, the reproducing model and Schur's lemma
@@ -34,37 +36,6 @@ Known; see `Lib.Weil.Construction.WeilOperators` for sources.
 -/
 
 @[expose] public section
-
-noncomputable section
-
-namespace New.Variety
-
-open NumberField Matrix
-
-variable {n : Type} [Fintype n] [DecidableEq n]
-  {E : Type} [Field E] [NumberField E] (g : GL n (𝔸f E))
-
-/-- The coordinates of a rational vector in the adelic frame `g`: the `E`-linear map `y ↦ g⁻¹ y`
-from `Eⁿ` to `n`-tuples of finite adeles. -/
-def frameCoords : (n → E) →ₗ[E] n → 𝔸f E :=
-  g⁻¹.1.mulVecLin.restrictScalars E ∘ₗ (Algebra.linearMap E (𝔸f E)).compLeft n
-
-end New.Variety
-
-end
-
-namespace New
-
-open Complex LinearMap Submodule FourierTransform
-open scoped Real
-
-instance : SMulCommClass ℂ ℝ ℂ := inferInstance
-
-@[simp]
-lemma coe_fourierChar_eq_exp (t : ℝ) : 𝐞 t = exp (2 * π * I * t) := by
-  simp [Real.fourierChar_apply, mul_right_comm]
-
-end New
 
 noncomputable section
 

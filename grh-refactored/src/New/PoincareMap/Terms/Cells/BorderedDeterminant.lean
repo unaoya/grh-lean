@@ -19,10 +19,10 @@ says that `γ` has cell rank `j`. `New.BesselSeriesData.normalizedLeadingMinorNo
 * `New.BesselSeriesData.HasIntegralOrthogonalLinkLifts`: the predicate that the columns of an adelic matrix are images
   under `New.linkMatrix γ` of vectors of `h_c Λ₀` that are adelic combinations of rational vectors
   orthogonal to `A` and `γ A`.
-* `New.BesselSeriesData.paddedLeading`: the first `j` rows of a matrix, completed by rows of `1`; its
-  determinant is the leading minor of order `j` (`New.BesselSeriesData.det_paddedLeading`). For the matrix
+* `New.BesselSeriesData.paddedLeadingRows`: the first `j` rows of a matrix, completed by rows of `1`; its
+  determinant is the leading minor of order `j` (`New.BesselSeriesData.det_paddedLeadingRows`). For the matrix
   `S.frameProducts γ` its inverse gives the vectors that `f` and `γ f` share
-  (`New.BesselSeriesData.HasCellRank.sharedFrameCoords_spec`).
+  (`New.BesselSeriesData.HasCellRank.paddedInverseMovedFrameCoords_spec`).
 * `New.BesselSeriesData.leadingIsotropicRowsIndex`, `New.BesselSeriesData.framePairSaturationIndex`: two lattice indices.
   `New.submoduleIndex M M'` is the index of `M ⊓ M'` in `M'`,
   `New.colLattice` a column span.
@@ -234,27 +234,27 @@ lemma classCoord_gram :
 
 variable [Fintype σ] {c γ v t t' k}
 
-/-- The form `S.positivePairGram` is half the orthogonal sum of two copies of `S.positiveGram`, the
+/-- The form `S.positivePairGram` is half the orthogonal sum of two copies of `S.positiveMiddleGram`, the
 Gram matrix `diag(1, N)` of the space `X₀ ⊥ E z⁺`, in which `z⁺` has norm `N`. -/
 lemma positivePairGram_eq_smul_fromBlocks :
-    S.positivePairGram = (2⁻¹ : E) • fromBlocks S.positiveGram 0 0 S.positiveGram := by
+    S.positivePairGram = (2⁻¹ : E) • fromBlocks S.positiveMiddleGram 0 0 S.positiveMiddleGram := by
   have hN : (S.N : E) ≠ 0 := Nat.cast_ne_zero.2 S.N_prime.ne_zero
   -- the sixteen blocks of entries are computed in the same way
   ext ((i | i) | (i | i)) ((j | j) | (j | j)) <;>
-    simp [positivePairGram, positiveGram, Shape.middleGram, Matrix.mul_apply, diagonal_apply,
+    simp [positivePairGram, positiveMiddleGram, Shape.middleGram, Matrix.mul_apply, diagonal_apply,
       Matrix.one_apply, hN] <;>
     ring
 
 /-- `S.positivePairGram` is positive definite at every complex embedding `Φ w` of the CM type. -/
 lemma positivePairGram_posDef (w : NumberField.InfinitePlace E) : (S.positivePairGram.map (Φ w)).PosDef := by
   -- it is diagonal with the entries `1/2` on `X₀` and `N/2` at `z`
-  rw [positivePairGram_eq_smul_fromBlocks, positiveGram, fromBlocks_diagonal, ← diagonal_smul,
+  rw [positivePairGram_eq_smul_fromBlocks, positiveMiddleGram, fromBlocks_diagonal, ← diagonal_smul,
     diagonal_map (map_zero _), posDef_diagonal_iff]
   rintro ((i | i) | (i | i)) <;> simp [map_ofNat, S.N_prime.pos]
 
 open Sum in
 /-- Let `X₀ ⊥ E z⁺` be the space of middle coordinates with the Gram matrix
-`S.positiveGram = diag(1, N)`. Its last basis vector `z⁺` has norm `N = S.N`, the prime of the
+`S.positiveMiddleGram = diag(1, N)`. Its last basis vector `z⁺` has norm `N = S.N`, the prime of the
 filling `S`. Let `p`, `q` be pairs of middle coordinate vectors, indexed by
 `𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex`. The form `positivePairGram` on `p`, `q` is the mean of the products in
 this space of their two images under `linkSource` and under `linkTarget`. `linkSource` takes the
@@ -262,23 +262,23 @@ this space of their two images under `linkSource` and under `linkTarget`. `linkS
 the members exchanged. -/
 lemma dotProduct_positivePairGram_mulVec (p q : 𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → E) :
     star p ⬝ᵥ S.positivePairGram *ᵥ q =
-      2⁻¹ * (star (linkSource E 𝔰 p) ⬝ᵥ S.positiveGram *ᵥ linkSource E 𝔰 q +
-        star (linkTarget E 𝔰 p) ⬝ᵥ S.positiveGram *ᵥ linkTarget E 𝔰 q) := by
-  have h_split : star p ⬝ᵥ fromBlocks S.positiveGram 0 0 S.positiveGram *ᵥ q =
-      star (p ∘ inl) ⬝ᵥ S.positiveGram *ᵥ (q ∘ inl) +
-        star (p ∘ inr) ⬝ᵥ S.positiveGram *ᵥ (q ∘ inr) := by
+      2⁻¹ * (star (linkSource E 𝔰 p) ⬝ᵥ S.positiveMiddleGram *ᵥ linkSource E 𝔰 q +
+        star (linkTarget E 𝔰 p) ⬝ᵥ S.positiveMiddleGram *ᵥ linkTarget E 𝔰 q) := by
+  have h_split : star p ⬝ᵥ fromBlocks S.positiveMiddleGram 0 0 S.positiveMiddleGram *ᵥ q =
+      star (p ∘ inl) ⬝ᵥ S.positiveMiddleGram *ᵥ (q ∘ inl) +
+        star (p ∘ inr) ⬝ᵥ S.positiveMiddleGram *ᵥ (q ∘ inr) := by
     simp [fromBlocks_mulVec, dotProduct]
   rw [positivePairGram_eq_smul_fromBlocks, smul_mulVec, dotProduct_smul, h_split]
-  simp [dotProduct_positiveGram_mulVec_eq_sum_add, linkSource, linkTarget]
+  simp [dotProduct_positiveMiddleGram_mulVec_eq_sum_add, linkSource, linkTarget]
   ring
 
 /-- For pairs `p`, `q` in the link of `γ`, the form `positivePairGram` is the product of their images
-under `linkSource` for the Gram matrix `S.positiveGram = diag(1, N)` on the middle coordinates.
+under `linkSource` for the Gram matrix `S.positiveMiddleGram = diag(1, N)` on the middle coordinates.
 The name `linkMetric_form_of_mem_link` described this comparison on the link. -/
 theorem positivePairGram_form_of_mem_link {p q : 𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → E}
     (hp : p ∈ link γ) (hq : q ∈ link γ) :
     star p ⬝ᵥ S.positivePairGram *ᵥ q =
-      star (linkSource E 𝔰 p) ⬝ᵥ S.positiveGram *ᵥ linkSource E 𝔰 q := by
+      star (linkSource E 𝔰 p) ⬝ᵥ S.positiveMiddleGram *ᵥ linkSource E 𝔰 q := by
   rw [dotProduct_positivePairGram_mulVec, ← form_linkSource_eq_form_linkTarget hp hq]
   ring
 
@@ -381,28 +381,30 @@ abbrev IsotropicIndexBelow : Type := {a : Fin 𝔰.ϱ // a.val < j}
 /-- The rows of `Z` that belong to the isotropic vectors of the frame. -/
 abbrev isotropicRows : Matrix (Fin 𝔰.ϱ) (Fin (𝔰.ϱ + 1)) R := Z.submatrix (castSucc (n := 𝔰.ϱ)) id
 
-/-- The first `j` rows of `Z`, completed by rows of the identity matrix. -/
-def paddedLeading [CommRing R] : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) R :=
+/-- The first `j` rows of `Z`, completed by rows of the identity matrix.
+The name `paddedLeading` referred to filling the remaining rows with identity rows. -/
+def paddedLeadingRows [CommRing R] : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) R :=
   of fun a b ↦ if a.1 < ↑j then Z a b else if a = b then 1 else 0
 
-/-- The matrix `paddedLeading j Z` keeps the first `j` rows of `Z` and completes them by the
+/-- The matrix `paddedLeadingRows j Z` keeps the first `j` rows of `Z` and completes them by the
 remaining rows of the identity matrix. Its determinant is the leading minor `D_j` of `Z`. -/
 @[simp]
-lemma det_paddedLeading [CommRing R] {j : Fin (𝔰.ϱ + 2)}
+lemma det_paddedLeadingRows [CommRing R] {j : Fin (𝔰.ϱ + 2)}
     {Z : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) R} :
-    (paddedLeading j Z).det = leadingMinor Z j := by
+    (paddedLeadingRows j Z).det = leadingMinor Z j := by
   -- Expanding along the rows of `1` leaves the minor on the indices `a < j`, reindexed by `Fin j`.
   have h_reindex : leadingMinor Z j =
       (Z.submatrix (fun a : {a : Fin (𝔰.ϱ + 1) // a.val < j} ↦ a.val) Subtype.val).det :=
     det_submatrix_equiv_self (castLEquiv j.is_le) (Z.submatrix Subtype.val Subtype.val)
-  rw [h_reindex, paddedLeading]
+  rw [h_reindex, paddedLeadingRows]
   -- What is left is to match the piecewise rows and the decidability instances.
   convert! Z.det_piecewise_one_eq_submatrix_det {a : Fin (𝔰.ϱ + 1) | a.val < j} <;> aesop
 
 /-! ### Discriminants and indices -/
 
-/-- The middle coordinates of the image of the frame under `γ`: those in `X₀` and along `z`. -/
-abbrev frameMiddle (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex R) :
+/-- The middle coordinates of the image of the frame under `γ`: those in `X₀` and along `z`.
+The name `frameMiddle` referred to retaining the middle block of rows. -/
+abbrev movedFrameMiddleCoords (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex R) :
     Matrix 𝔰.MiddleIndex (Fin (𝔰.ϱ + 1)) R :=
   (frameImage (R := R) (𝔰 := 𝔰) γ).toRows₂.toRows₁
 
@@ -507,7 +509,7 @@ lemma HasCellRank.normalizedLeadingMinorNorm_pos {S : BesselSeriesData E 𝔰} {
     (h : S.HasCellRank j γ) : 0 < S.normalizedLeadingMinorNorm j γ := by
   simp [normalizedLeadingMinorNorm, h.leadingMinor_ne_zero, zero_lt_iff, Nat.Prime.ne_zero]
 
-/-- If `γ` has cell rank `j` for `S`, then so does `γ⁻¹`. That is, `New.NormOnePairOccursFrom j`
+/-- If `γ` has cell rank `j` for `S`, then so does `γ⁻¹`. That is, `New.HasNormOneCommonFrameTail j`
 holds, the leading minor `D_j` of `S.frameProducts` is nonzero, and `S.termDisc` is nonzero exactly
 when `j = ϱ+1`, for `γ⁻¹` as for `γ`. -/
 lemma HasCellRank.inv {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
@@ -515,67 +517,70 @@ lemma HasCellRank.inv {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ 
   -- `S.frameProducts γ⁻¹` is the conjugate transpose of `S.frameProducts γ`, so its leading minors
   -- are the conjugates, and `frameDisc`, made of the products of minors with their conjugates, does
   -- not change.
-  refine ⟨h.normOnePairOccursFrom.inv, ?_, ?_⟩
+  refine ⟨h.hasNormOneCommonFrameTail.inv, ?_, ?_⟩
   · simpa [leadingMinor, ← conjTranspose_submatrix] using h.leadingMinor_ne_zero
   · simpa [leadingMinor, frameDisc, ← conjTranspose_submatrix, mul_comm] using
       h.lt_iff_termDisc_ne_zero
 
-/-- If `γ` has cell rank `j` (`S.HasCellRank j γ`), then `paddedLeading j (S.frameProducts γ)`, the
+/-- If `γ` has cell rank `j` (`S.HasCellRank j γ`), then `paddedLeadingRows j (S.frameProducts γ)`, the
 first `j` rows of `S.frameProducts γ` completed by identity rows, is invertible: its product with
 its inverse is `1`. -/
-lemma HasCellRank.paddedLeading_mul_inv {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
+lemma HasCellRank.paddedLeadingRows_mul_inv {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
     (h : S.HasCellRank j γ) :
-    paddedLeading j (S.frameProducts γ) * (paddedLeading j (S.frameProducts γ))⁻¹ = 1 := by
+    paddedLeadingRows j (S.frameProducts γ) * (paddedLeadingRows j (S.frameProducts γ))⁻¹ = 1 := by
   simp [h.leadingMinor_ne_zero]
 
-/-- The standard-frame coordinates of the moved column of the inverse padded matrix. -/
-noncomputable def sharedFrameCoords {S : BesselSeriesData E 𝔰} (j : Fin (𝔰.ϱ + 2)) (γ : S.G E)
+/-- The standard-frame coordinates of the combination of `γ f` whose coefficients form
+column `b` of `(paddedLeadingRows j (S.frameProducts γ))⁻¹`.
+The name `sharedFrameCoords` referred to the common frame vectors obtained for `j ≤ b`
+when `γ` has cell rank `j`. -/
+noncomputable def paddedInverseMovedFrameCoords {S : BesselSeriesData E 𝔰} (j : Fin (𝔰.ϱ + 2)) (γ : S.G E)
     (b : Fin (𝔰.ϱ + 1)) : Fin (𝔰.ϱ + 1) → E :=
-  movedFrameCoords γ ((paddedLeading j (S.frameProducts γ))⁻¹.col b)
+  standardFrameCoordsOfMovedFrame γ ((paddedLeadingRows j (S.frameProducts γ))⁻¹.col b)
 
 /-- Let `γ` have cell rank `j`: the flags of the frame `f` and of `γ f` share a vector at each index
 from `j` on, and the leading minor `D_j` of the matrix `Z = S.frameProducts γ` of products of `f`
-with `γ f` is nonzero. The matrix `paddedLeading j Z` keeps the rows `a < j` of `Z` and has rows of
+with `γ f` is nonzero. The matrix `paddedLeadingRows j Z` keeps the rows `a < j` of `Z` and has rows of
 the identity elsewhere; its determinant is `D_j`, so it is invertible. For `b ≥ j`, the combination
 of the columns `frameImage γ` of `γ f` whose coefficients form column `b` of its inverse is
-`frameImage 1 *ᵥ sharedFrameCoords j γ b`, so it lies in the span of `f`. -/
-lemma HasCellRank.sharedFrameCoords_spec {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
+`frameImage 1 *ᵥ paddedInverseMovedFrameCoords j γ b`, so it lies in the span of `f`. -/
+lemma HasCellRank.paddedInverseMovedFrameCoords_spec {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
     (h : S.HasCellRank j γ) {b : Fin (𝔰.ϱ + 1)} (hjb : j.val ≤ b.val) :
-    frameImage 1 *ᵥ sharedFrameCoords j γ b =
-      frameImage γ.val.val *ᵥ col (paddedLeading j (S.frameProducts γ))⁻¹ b := by
+    frameImage 1 *ᵥ paddedInverseMovedFrameCoords j γ b =
+      frameImage γ.val.val *ᵥ col (paddedLeadingRows j (S.frameProducts γ))⁻¹ b := by
   -- The norm-one pairs occurring from `j` on give `x` equal to the `b`-th basis vector from index
   -- `j` on, such that the combination `x` of `γ f` lies in the span of `f`; this `x` is the `b`-th
   -- column of the inverse.
   obtain ⟨w, x, hx, hwx⟩ : ∃ w x : Fin (𝔰.ϱ + 1) → E,
       (∀ a : Fin (𝔰.ϱ + 1), j.val ≤ a.val → x a = col 1 b a) ∧
       frameImage 1 *ᵥ w = frameImage γ.val.val *ᵥ x :=
-    exists_frameImage_eq_of_normOnePairOccursFrom h.normOnePairOccursFrom (col 1 b)
+    exists_frameImage_eq_of_hasNormOneCommonFrameTail h.hasNormOneCommonFrameTail (col 1 b)
   have hZ : S.frameProducts γ *ᵥ x = Pi.single 𝔰.top (-↑S.N * w 𝔰.top) :=
     frameProducts_mulVec_of_frameImage_eq hwx
-  have h_col : paddedLeading j (S.frameProducts γ) *ᵥ x = Pi.single b 1 := by
+  have h_col : paddedLeadingRows j (S.frameProducts γ) *ᵥ x = Pi.single b 1 := by
     ext a
     by_cases ha : a.val < j.val
     · -- A row of index `< j ≤ b` is a row of the products, and it is not the last one.
       have ha_top : a ≠ 𝔰.top := Fin.ne_of_val_ne (by simp; lia)
       have hab : a ≠ b := Fin.ne_of_val_ne (by lia)
-      calc (paddedLeading j (S.frameProducts γ) *ᵥ x) a = (S.frameProducts γ *ᵥ x) a := by
-            simp [paddedLeading, mulVec, dotProduct, ha]
+      calc (paddedLeadingRows j (S.frameProducts γ) *ᵥ x) a = (S.frameProducts γ *ᵥ x) a := by
+            simp [paddedLeadingRows, mulVec, dotProduct, ha]
         _ = (Pi.single b 1 : Fin (𝔰.ϱ + 1) → E) a := by simp [hZ, ha_top, hab]
     · -- The rows from `j` on are rows of `1`.
-      simp [paddedLeading, mulVec, dotProduct, ha, hx a (not_lt.1 ha), Matrix.one_apply,
+      simp [paddedLeadingRows, mulVec, dotProduct, ha, hx a (not_lt.1 ha), Matrix.one_apply,
         Pi.single_apply]
   -- The padded matrix is invertible, its determinant being a nonzero leading minor.
-  have hx_col : col (paddedLeading j (S.frameProducts γ))⁻¹ b = x := by
+  have hx_col : col (paddedLeadingRows j (S.frameProducts γ))⁻¹ b = x := by
     simp [← mulVec_single_one, ← h_col, h.leadingMinor_ne_zero]
-  have hw_coords : movedFrameCoords γ x = w := by
+  have hw_coords : standardFrameCoordsOfMovedFrame γ x = w := by
     funext a
     cases a using Fin.lastCases <;>
-      simp [movedFrameCoords, ← hwx, frameImage_one_mulVec, init]
-  rw [sharedFrameCoords, hx_col, hw_coords, hwx]
+      simp [standardFrameCoordsOfMovedFrame, standardFrameCoords, ← hwx, frameImage_one_mulVec, init]
+  rw [paddedInverseMovedFrameCoords, hx_col, hw_coords, hwx]
 
 /-- A term has at most one cell rank: if `γ` has the cell ranks `j` and `j'`, then `j = j'`. With
 `D_l` the leading minors of `S.frameProducts γ`, cell rank `j` means that norm-one pairs occur from
-the index `j` on (`New.NormOnePairOccursFrom`), `D_j ≠ 0`, and that `𝗀(γ) = |D_{ϱ+1}|² - N² |D_ϱ|²`
+the index `j` on (`New.HasNormOneCommonFrameTail`), `D_j ≠ 0`, and that `𝗀(γ) = |D_{ϱ+1}|² - N² |D_ϱ|²`
 is nonzero exactly when `j = ϱ + 1`. -/
 lemma HasCellRank.unique {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
     (h : S.HasCellRank j γ) {j' : Fin (𝔰.ϱ + 2)} (h' : S.HasCellRank j' γ) : j = j' := by
@@ -586,14 +591,14 @@ lemma HasCellRank.unique {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {
   · obtain h_eq | h_gt := (not_lt.1 h_lt).eq_or_lt
     exacts [h_eq.symm, (h_symm h' h h_gt).symm]
   obtain ⟨ζ, -, h_flag⟩ : ∃ ζ : E, ζ * star ζ = 1 ∧
-      ∀ a : Fin (𝔰.ϱ + 1), j.val ≤ a.val → PairOccursAt γ ζ 1 a := h.normOnePairOccursFrom
+      ∀ a : Fin (𝔰.ϱ + 1), j.val ≤ a.val → HasCommonFrameLeadingCoeffsAt γ ζ 1 a := h.hasNormOneCommonFrameTail
   have h_low : j'.val ≤ 𝔰.ϱ := by
     by_contra! h_top
     have hj_high : 𝔰.ϱ < j.val := h.lt_iff_termDisc_ne_zero.2 (h'.lt_iff_termDisc_ne_zero.1 h_top)
     lia
   obtain ⟨i, hi⟩ : ∃ i : Fin (𝔰.ϱ + 1), i.val + 1 = j'.val := ⟨⟨j'.val - 1, by lia⟩, by lia⟩
   have hji : j.val ≤ i.val := by lia
-  obtain ⟨x, y, hxy, -, hy_lead, h_above⟩ : PairOccursAt γ ζ 1 i := h_flag i hji
+  obtain ⟨x, y, hxy, -, hy_lead, h_above⟩ : HasCommonFrameLeadingCoeffsAt γ ζ 1 i := h_flag i hji
   have hZ : S.frameProducts γ *ᵥ y = Pi.single 𝔰.top (-↑S.N * x 𝔰.top) :=
     frameProducts_mulVec_of_frameImage_eq hxy
   let y' : Fin j'.val → E := y ∘ castLE j'.is_le
@@ -642,14 +647,14 @@ open Matrix
 form made of `ϱ` hyperbolic pairs `e_a`, `e*_a` around `T`. Let the columns of `n` be orthogonal to
 both frames `f` and `k f`: to `A` and `k A`, and to `z` and `k z`. Then the adjoint of the first `ϱ`
 rows of the matrix `T.frameGram k` of products of `f` with `k f`, times minus the `e_a`-coordinates
-`n.toRows₁` of `n`, is the matrix of `T`-products of the middle coordinates `frameMiddle k` of `k f`
+`n.toRows₁` of `n`, is the matrix of `T`-products of the middle coordinates `movedFrameMiddleCoords k` of `k f`
 with the middle coordinates `n.toRows₂.toRows₁` of `n`. -/
 lemma New.BesselSeriesData.isotropicRows_conjTranspose_mul_eq {R σ : Type*} [CommRing R] [StarRing R]
     {𝔰 : Shape} {T : 𝔰.Form R} {k : T.G} {n : Matrix 𝔰.BesselIndex σ R}
     (h_isotropic : (isotropicFramePair k)ᴴ * T.splitGram * n = 0)
     (h_z : zRowBlockDiagonal T * linkMatrix k * n = 0) :
     (isotropicRows (T.frameGram k))ᴴ * -n.toRows₁ =
-      (frameMiddle k.val.val)ᴴ * T * n.toRows₂.toRows₁ := by
+      (movedFrameMiddleCoords k.val.val)ᴴ * T * n.toRows₂.toRows₁ := by
   rw [← framePair_last_eq_zRowBlockDiagonal_mul] at h_z
   ext l i
   -- The products with the `e_a` are the `e*`-coordinates of the column `i`, which therefore vanish.
@@ -710,33 +715,33 @@ root of unity. Let `N = S.N` be the prime of the data `S`. Let `γ` have cell ra
 `γ f`. Keep the rows `a < j` and the last row (index `𝔰.top`) of `Z`, and put rows of the identity
 matrix for the others. The absolute value of the norm to `ℚ` of the determinant is
 `N ^ (2 r) * S.normalizedLeadingMinorNorm j γ`. -/
-lemma HasCellRank.abs_norm_det_updateRow_paddedLeading {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)}
+lemma HasCellRank.abs_norm_det_updateRow_paddedLeadingRows {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)}
     {γ : S.G E} [HasPrimitiveRoot5040 E] (h : S.HasCellRank j γ) :
-    |(Algebra.norm ℚ ((paddedLeading j (S.frameProducts γ)).updateRow 𝔰.top
+    |(Algebra.norm ℚ ((paddedLeadingRows j (S.frameProducts γ)).updateRow 𝔰.top
         (S.frameProducts γ 𝔰.top)).det : ℝ)| =
       S.N ^ (2 * numInfPlaces E) * S.normalizedLeadingMinorNorm j γ := by
   by_cases hj : 𝔰.ϱ < j.val
-  · have h_row : S.frameProducts γ 𝔰.top = paddedLeading j (S.frameProducts γ) 𝔰.top := by
+  · have h_row : S.frameProducts γ 𝔰.top = paddedLeadingRows j (S.frameProducts γ) 𝔰.top := by
       ext b
-      simp [paddedLeading, hj]
-    rw [h_row, updateRow_eq_self, det_paddedLeading, normalizedLeadingMinorNorm, show j.val - 𝔰.ϱ = 1 by omega,
+      simp [paddedLeadingRows, hj]
+    rw [h_row, updateRow_eq_self, det_paddedLeadingRows, normalizedLeadingMinorNorm, show j.val - 𝔰.ϱ = 1 by omega,
       mul_one, mul_div_cancel₀ _ (by simp [S.N_prime.ne_zero])]
   -- Below the top rank, the last column `y` of the inverse of the padded matrix gives a shared
   -- vector `γ z + … = ζ z + …` with `ζ ζ̄ = 1`, and the last row of `Z` sends `y` to `-N ζ`.
-  let y : Fin (𝔰.ϱ + 1) → E := col (paddedLeading j (S.frameProducts γ))⁻¹ 𝔰.top
-  let x := sharedFrameCoords j γ 𝔰.top
+  let y : Fin (𝔰.ϱ + 1) → E := col (paddedLeadingRows j (S.frameProducts γ))⁻¹ 𝔰.top
+  let x := paddedInverseMovedFrameCoords j γ 𝔰.top
   have hxy : frameImage 1 *ᵥ x = frameImage γ.val.val *ᵥ y :=
-    h.sharedFrameCoords_spec (not_lt.1 hj)
-  have h_padded : paddedLeading j (S.frameProducts γ) *ᵥ y = Pi.single 𝔰.top 1 := by
-    simp only [y, ← mulVec_single_one, mulVec_mulVec, h.paddedLeading_mul_inv, one_mulVec]
+    h.paddedInverseMovedFrameCoords_spec (not_lt.1 hj)
+  have h_padded : paddedLeadingRows j (S.frameProducts γ) *ᵥ y = Pi.single 𝔰.top 1 := by
+    simp only [y, ← mulVec_single_one, mulVec_mulVec, h.paddedLeadingRows_mul_inv, one_mulVec]
   have hy_top : y 𝔰.top = 1 := by
-    simpa [paddedLeading, mulVec, dotProduct, hj] using congrFun h_padded 𝔰.top
+    simpa [paddedLeadingRows, mulVec, dotProduct, hj] using congrFun h_padded 𝔰.top
   have h_last : S.frameProducts γ 𝔰.top ⬝ᵥ y = -S.N * x 𝔰.top := by
     simpa [mulVec] using congrFun (frameProducts_mulVec_of_frameImage_eq hxy) 𝔰.top
   have h_unit (v : NumberField.InfinitePlace E) : ‖Φ v (x 𝔰.top)‖ ^ 2 = 1 := by
     simpa [hy_top, sq] using
       congrArg (fun t : E ↦ ‖Φ v t‖) (star_mul_last_eq_of_frameImage_eq hxy)
-  rw [det_updateRow_of_mulVec_eq_single h_padded, det_paddedLeading, h_last, normalizedLeadingMinorNorm,
+  rw [det_updateRow_of_mulVec_eq_single h_padded, det_paddedLeadingRows, h_last, normalizedLeadingMinorNorm,
     show j.val - 𝔰.ϱ = 0 by omega, abs_norm_eq_prod_norm_sq, abs_norm_eq_prod_norm_sq]
   simp [mul_pow, h_unit, Finset.prod_mul_distrib, ← pow_mul]
 
@@ -755,12 +760,12 @@ lemma HasCellRank.abs_norm_leadingAndLastMinor {S : BesselSeriesData E 𝔰} {j 
   -- Completing the rows of the subframe by rows of the identity matrix keeps the determinant.
   have h_rows : of ((leadingAndLastFrameIndices j).piecewise (S.frameProducts γ).row
       (1 : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E).row) =
-      (paddedLeading j (S.frameProducts γ)).updateRow 𝔰.top (S.frameProducts γ 𝔰.top) := by
+      (paddedLeadingRows j (S.frameProducts γ)).updateRow 𝔰.top (S.frameProducts γ 𝔰.top) := by
     ext a b
     by_cases ha : a = 𝔰.top <;>
-      simp [Finset.piecewise, row, paddedLeading, ha, ite_apply, Matrix.one_apply]
+      simp [Finset.piecewise, row, paddedLeadingRows, ha, ite_apply, Matrix.one_apply]
   rw [leadingAndLastMinor, ← det_piecewise_one_eq_submatrix_det, h_rows,
-    hγ.abs_norm_det_updateRow_paddedLeading]
+    hγ.abs_norm_det_updateRow_paddedLeadingRows]
 
 /-- Let the CM field `E` have `r` infinite places and contain a primitive `5040`-th root of unity,
 let `N = S.N` be the prime of the data `S`, and let `γ` have the cell rank `j`. Put

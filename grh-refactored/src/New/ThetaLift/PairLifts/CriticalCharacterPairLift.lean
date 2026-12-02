@@ -264,6 +264,21 @@ lemma kernelForm_invariant (X : LValueData E n) :
     simpa [kernelForm, kernelValue, rep_apply_apply] using
       congr_fun (congr_arg (X.kernelValue 1 · g) h_omega) h
 
+/-- When the class stabilisers at `X.chosenLevel` are trivial, the lift is the sum of the
+kernel forms at any representatives `s` of the classes. -/
+lemma pairLift_eq_sum_kernelForm (X : LValueData E n)
+    (h_aut : ∀ g : Gf E Unit, classAut stdRatPoints X.chosenLevel g = ⊥)
+    {s : StdClasses X.chosenLevel → Gf E Unit}
+    (hs : ∀ c : StdClasses X.chosenLevel,
+      DoubleCoset.mk (stdSpace E Unit).Γf X.chosenLevel (s c) = c) :
+    X.pairLift = ∑ c : StdClasses X.chosenLevel, X.kernelForm (s c) := by
+  have h_rep (c : StdClasses X.chosenLevel) : X.kernelForm c.out = X.kernelForm (s c) := by
+    simpa [hs] using X.kernelForm_invariant.elim apply_doubleCoset_out (s c)
+  rw [pairLift, stdClassSum, classSum, finsum_eq_sum_of_fintype]
+  refine Finset.sum_congr rfl fun c _ ↦ ?_
+  rw [h_aut, h_rep]
+  simp
+
 /-- Let `X` be data for a lift from `U(1)`, and let `z` be a finite adelic point of `U(1)`. The lift
 `X.pairLift` is the weighted sum (`stdClassSum`) of the theta kernel `g ↦ X.kernelForm g` over
 the double cosets of the rational points and `X.chosenLevel`, the group of integral points that

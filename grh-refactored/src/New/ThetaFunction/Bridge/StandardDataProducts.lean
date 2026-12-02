@@ -3,12 +3,12 @@ module
 public import New.ThetaFunction.SpaceTheta.VacuumLattice
 public import Lib.Weil.Construction.AlgebraicMultiplier
 public import New.ThetaFunction.ThetaProducts.Resolution
-public import New.Setting.CMConstants.VacuumCMConstants
+public import New.ThetaFunction.CMConstants.VacuumCMConstants
 public import New.ThetaFunction.SpaceTheta.VacuumData
 public import Lib.CM.FiniteLattices
 public import Lib.Weil.ThetaFunctionals.CanonicalTheta
 public import New.ThetaFunction.SpaceTheta.ResolutionProducts
-public import New.NumberTheory.Fields.CyclotomicFrames
+public import New.NumberTheory.Field.CyclotomicFrames
 
 /-!
 # Standard data as products of theta functions of the curve
@@ -235,12 +235,15 @@ lemma rationalTranslationDenominator_spec {δ : 𝓞 P.K} {γ : n → P.E s}
 
 end RationalTranslates
 
-/-- Base length of the repeated frame. -/
+/-- For `b = true` the base length is `P.pairedOrbitLength s`. For `b = false` it is `P.q₁ s`.
+Each base vector is repeated this many times. -/
 noncomputable def squareFrameBase (P : Parameters) (s : ℕ) : Bool → ℕ
   | true => P.pairedOrbitLength s
   | false => P.q₁ s
 
-/-- One index for each copy of a base vector. -/
+/-- Index the copies of each base vector by `Fin (squareFrameBase P s b * 1)`.
+The base indices are `P.pairedOrbitIndex s` in the orbit branch and `Fin (P.q₁ s)` in the
+cyclotomic branch. This is a type alias so each branch exposes its dependent pair of indices. -/
 abbrev squareFrameIndex (P : Parameters) (s : ℕ) : Bool → Type
   | true => Σ _ : P.pairedOrbitIndex s, Fin (P.pairedOrbitLength s * 1)
   | false => Σ _ : Fin (P.q₁ s), Fin (P.q₁ s * 1)
@@ -250,13 +253,16 @@ noncomputable instance (P : Parameters) (s : ℕ) (b : Bool) : Fintype (squareFr
   | true => inferInstanceAs (Fintype (Σ _ : P.pairedOrbitIndex s, Fin (P.pairedOrbitLength s * 1)))
   | false => inferInstanceAs (Fintype (Σ _ : Fin (P.q₁ s), Fin (P.q₁ s * 1)))
 
-/-- The repeated orbit or cyclotomic vector. -/
+/-- At the copy with base index `i`, the vector is `P.pairedOrbitVector s i` in the orbit
+branch and `P.ζ s ^ i.val` in the cyclotomic branch. -/
 noncomputable def squareFrameVector (P : Parameters) (s : ℕ) :
     (b : Bool) → squareFrameIndex P s b → P.E s
   | true, x => P.pairedOrbitVector s x.1
   | false, x => P.ζ s ^ x.1.val
 
-/-- Repeating the prime-to-`p` frame gives the specified square length. -/
+/-- Choose the orbit branch when `p ∣ P.q₁ s` and the cyclotomic branch otherwise. The
+base length is prime to `p`, and repeating each base vector by that length gives a tight frame of
+the square length. -/
 lemma squareFrameVector_spec (P : Parameters) (s p : ℕ) [Fact p.Prime] :
     let b := decide (p ∣ P.q₁ s)
     p.Coprime (squareFrameBase P s b) ∧ IsTightFrame (squareFrameVector P s b) 1
@@ -524,7 +530,7 @@ lemma map_linearSeries_smul_dagger_resolutionVectors {I : Type} (w : I → P.E s
   have h_coeff (z : InfinitePlace (P.E s) × n) :
     ιₚ ((conj c • dagger (resolutionVectors w b i)) z) =
       (ιₚ (conj (k * c)) • daggerForms (resolutionVectors w (b * k)) i) z := by
-    by_cases hz : z.2 = i.2 <;> simp [daggerForms, dagger_resolutionVectors, hz, field]
+    by_cases hz : z.2 = i.2 <;> simp [daggerForms_apply, dagger_resolutionVectors, hz, field]
   simp only [linearSeries, map_sum, MvPowerSeries.smul_eq_C_mul, map_mul, MvPowerSeries.map_C,
     MvPowerSeries.map_X, h_coeff]
 

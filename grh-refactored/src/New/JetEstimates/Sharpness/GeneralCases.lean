@@ -1,7 +1,7 @@
 module
 
 public import New.JetEstimates.Sharpness.ResolutionForms
-public import New.NumberTheory.Size.PartnerWeightSums
+public import New.NumberTheory.PrimeSums.PartnerWeightSums
 
 /-! # Valuation bounds at split, inert and ramified primes from the frame and degrees -/
 

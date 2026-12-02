@@ -1,8 +1,9 @@
 module
 
+public import New.NumberTheory.Sizes.LevelPrimes
 public import Lib.Weil.Unramified.HeckeTransfer
 public import New.AutomorphicForm.SourceForms.ScalingPrimitives
-public import New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces
+public import New.NumberTheory.Twists.TwistConductorPlaces
 public import New.ThetaLift.UpperRow.ColumnLiftData
 
 /-!

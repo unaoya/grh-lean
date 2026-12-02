@@ -35,12 +35,14 @@ of `(X, X)`. Put `L_*(-k) = L_*(k)⁻¹`.
    `ξ` and `c₂` with `C |c₂| ^ 2 = L_*(-k) r_Y(v)`. Integrating the theta kernel of `y` over both
    groups, in both orders, gives `ξ = c₁ c₂`. So `r_Y(v) ^ 2 = B C |ξ| ^ 2`, where `B`, `C`, `ξ` do
    not depend on the character.
-3. The first floor (`exists_positive_normalizedEqualRankPeriod_const`). For the `v` that step 1 gives for
-   one character, `r_Y(v) ≥ 0` is one nonzero number for all characters.
+3. The positive definite base case (`exists_positive_normalizedEqualRankPeriod_const`). For the
+   `v` from one character's non-vanishing in step 1, the nonnegative square root of `B C |ξ| ^ 2`
+   is the same positive ratio for every character.
 4. Adding a plane (`exists_normalizedEqualRankPeriod_add_plane`). Let `W' = W ⊕ H` and `rk W = 2 d`. Given
    `v` for `(W, W)`, choose `v'` for `(W', W')` whose cone integral has the theta integrals of `v`.
    The constant function `I(v')` equals its constant term `κ I(v)(1)`, and `|κ| ^ 2` is a constant
-   times `L_*(d + 1) / L_*(d)`.
+   times `L_*(d + 1) / L_*(d)`. The new ratio is the old ratio times the positive factor from
+   `planeExchangeSize`, with the same Haar test for all characters.
 -/
 
 section EqualRankValue
@@ -178,7 +180,7 @@ lemma ramifiedThetaVanishes_of_normalizedEqualRankPeriod_eq_zero {μ : InfiniteP
   rw [h_eq z hz, periodExchangeCoefficient_eq, mul_zero, mul_zero, zero_smul, Pi.zero_apply]
 
 omit [WeilData E] in
-/-- The real volume of the trivial adelic unitary quotient is one. -/
+/-- For the rank-zero unitary group the real volume `V.quotMeasure.real Set.univ` is one. -/
 lemma quotMeasure_real_univ_eq_one_of_isEmpty {b : Type} [Fintype b] [DecidableEq b] [IsEmpty b]
     {t : b → ℤˣ} (V : Space E b t) : V.quotMeasure.real Set.univ = 1 := by
   have h := V.integral_one_quotMeasure_of_isEmpty
@@ -389,7 +391,9 @@ lemma exists_positive_normalizedEqualRankPeriod_const (μ : InfinitePlace E → 
 a hyperbolic plane (its frames are orthonormal at the infinite and integral at the finite places).
 Each Schwartz vector `v` for `(W, W)` has a Schwartz vector `v'` for `(W', W')` whose equal rank
 ratio is `C` times the ratio `|I(v)(1)| ^ 2 / L_*(rk W / 2)` of `v`. The constant `C > 0` is the
-same for all tame characters `𝔠` of weight `μ`. Here `I(v)` is the theta integral `ramifiedThetaIntegral` with
+same for all tame characters `𝔠` of weight `μ`. It is the value of `planeExchangeSize A A` at the
+measure factor of a single Haar test, while `v'` is furnished by the cone integral lifting theorem.
+Here `I(v)` is the theta integral `ramifiedThetaIntegral` with
 real part `v` and the function `χ⁻¹(det)` at the ramified places, `χ = 𝔠.semilocalChar`, and
 `L_*(e) = ∏_{w ∈ S} q_w ^ (e ^ 2) ∏_{1 ≤ i ≤ e} |L^S(i, ν)| ^ 2` for `ν = 𝔠.character` and
 `S = 𝔠.ramifiedPlaces`. -/
@@ -401,7 +405,8 @@ lemma exists_normalizedEqualRankPeriod_add_plane {W : Space E n s} (μ : Infinit
       normalizedEqualRankPeriod W' 𝔠 v' = C * normalizedEqualRankPeriod W 𝔠 v := by
   -- Choose `v'` whose cone integral has the theta integrals of `v`. On `W'` the theta integral is
   -- constant, so it equals its constant term.
-  obtain ⟨d, hd⟩ : ∃ d : ℕ, card n = 2 * d := exists_eq_mul_right_of_dvd h_even
+  let d := card n / 2
+  have hd : card n = 2 * d := (Nat.mul_div_cancel' h_even).symm
   have hd' : card n' = 2 * (d + 1) := by simp [A.card_eq, hd, mul_add, add_comm]
   have h_idx : targetRankSubHalfCommonRank (card n) (card n) = d := by unfold targetRankSubHalfCommonRank; omega
   obtain ⟨f₀, hf₀, h₀, h_top⟩ := exists_lineStabilizerTest (E := E) (t' := s')

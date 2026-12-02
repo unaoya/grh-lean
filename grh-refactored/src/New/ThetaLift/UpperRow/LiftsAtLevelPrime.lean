@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.Fields.LevelPrimeCharacters
+public import New.ThetaLift.Characters.LevelPrimeCharacters
 public import New.AutomorphicForm.SourceForms.LevelPrimeSourceForms
 public import New.ThetaLift.UpperRow.ChainValuation
 public import New.ThetaLift.UpperRow.ChainDatumExpansion
@@ -174,6 +174,101 @@ noncomputable def gluedDoubleLiftChainFactor : ℂ :=
     #(primitiveVectors (P := D.nonInducedPlaces) (N := D.N) (D.X (2 * i + 1))) •
       ∏ l ∈ range (2 * i + 2), (D.upCommutationFactor ϑ l : ℂ)
 
+/-- The norm of the scalar for the whole chain is at most the product of the norms of its
+gluing factors. The integer counts and the commutation factors of `Up` have norm at most one. -/
+lemma norm_gluedDoubleLiftChainFactor_le_prod :
+    ‖ιₚ (D.gluedDoubleLiftChainFactor ϑ)‖ ≤
+      ∏ i ∈ range (D.ϱ + 1), ‖ιₚ (D.gluedFactor ϑ i)‖ := by
+  have h_up (j : ℕ) : ‖ιₚ (D.upCommutationFactor ϑ j)‖ ≤ 1 := by
+    simpa [upCommutationFactor, div_le_one₀, field] using
+      norm_detCharAt_diagN_anti (D.n_mono j.le_succ)
+  unfold gluedDoubleLiftChainFactor
+  simp only [map_prod, map_mul, norm_prod, norm_mul, nsmul_eq_mul, map_natCast]
+  grw [IsUltrametricDist.norm_natCast_le_one, h_up]
+  simp
+
+/-- On a ramified source form, the chain with glued data is the direct chain after the indicated
+power of `Up`, multiplied by the product of the scalar factors. -/
+lemma doubleLiftChain_eq_smul_chain
+    (v : ∀ j : ℕ, (D.homX j).finitePart) (φ : D.SourceForm) (h_ram : φ ∈ D.RamifiedSourceForm) :
+    doubleLiftChain (D.liftKernel ϑ)
+        (D.gluedDoubleLiftDatum fun j : ℕ ↦ Space.vacuumProjFinPart (homX j) D.piNPlaces (v j))
+          (D.ϱ + 1) φ =
+      D.gluedDoubleLiftChainFactor ϑ •
+        chain (D.liftKernel ϑ) (fun j : ℕ ↦ D.schrodingerOpAtN ϑ j directDatum (v j))
+          (2 * (D.ϱ + 1)) ((upOperator (D.formRepAtN 0) ^ (D.ϱ + 1)) φ) := by
+  unfold gluedDoubleLiftChainFactor
+  rw [doubleLiftChain, funext (D.liftInPairs_gluedDoubleLiftDatum ϑ v)]
+  exact compUpTo_gluedLift_eq_smul D.formRepAtN (fun j ↦ D.liftLaw_liftAtN ϑ j (v j))
+    (D.mem_ramified_of_mem_ramifiedSourceForm h_ram) (D.ϱ + 1)
+
+section WeightBound
+
+open Matrix NumberField
+
+seal Finset.univ in
+open scoped Classical in
+private lemma norm_detCharAt_diagN_le_liftWeights (i k j : ℕ) (S : Finset (FinPlace D.E)) :
+    ‖ιₚ (detCharAt (D.chainChar ϑ i).baseChange k
+      (diagN (P := D.nonInducedPlaces) (D.InitIndex j) S))‖ ≤
+      ∏ τ : D.Φ, (D.N : ℝ) ^ (if star (D.inducedPlace τ) ∈ S then D.liftWeight i τ else 0) := by
+  have h_place (τ : D.Φ) :
+      ‖adeleExtension (ιₚ.comp (Φ τ)) (G.det (s := 1) (1, D.diagPoint j S)).1.2‖ ^
+        (D.liftWeight i τ : ℤ) =
+        (D.N : ℝ) ^ (if star (D.inducedPlace τ) ∈ S then D.liftWeight i τ else 0) := by
+    have h_det : adeleExtension (ιₚ.comp (Φ τ)) (G.det (s := 1) (1, D.diagPoint j S)).1.2 =
+        ((diagGL fun l : D.X j ↦ if l.isLeft then 1
+          else if star (D.inducedPlace τ) ∈ S then .mk0 ↑D.N NeZero.out else 1)⁻¹).1.det := by
+      erw [G.det_snd, ← star_star (det _), adeleExtension_star, ← det_conjTranspose,
+        ← U.inv_val_eq_conjTranspose, RingHom.map_det]
+      exact congrArg (fun g : GL (D.X j) ℂ_[D.N] ↦ g⁻¹.1.det)
+        (D.map_adeleExtension_diagPoint j S τ)
+    rw [h_det]
+    split <;> simp [norm_p_eq_inv]
+  grw [norm_detCharAt_diagN_anti (n' := D.InitIndex j) bot_le, ← atPlaces_embedGL (diagN ..)]
+  suffices ‖ιₚ ((D.chainChar ϑ i).baseChange.1 (detOn D.nonInducedPlaces (D.diagPoint j S).1))‖ ≤
+      ∏ τ : D.Φ, (D.N : ℝ) ^ (if star (D.inducedPlace τ) ∈ S then D.liftWeight i τ else 0) by
+    simpa [detCharAt, -atPlaces_embedGL] using this
+  erw [D.hasWeight_liftChar.norm_padic_eq_prod ιₚ _ (unitary _).one_mem.2,
+    ← G.detFin_of_mem_supportedOn (s := 1) isConjDisjoint (embedGL_mem_supportedOn _)]
+  exact (prod_congr rfl fun τ _ ↦ by simpa using h_place τ).le
+
+open scoped Classical in
+/-- The exponent for a glued pair of lifts. At each conjugate induced place, use the weight of
+the first lift on `piNPlaces` and the weight of the second lift on its complement. -/
+noncomputable def gluedPairLiftWeightSum (i : ℕ) : ℕ :=
+  ∑ τ : D.Φ, if star (D.inducedPlace τ) ∈ D.piNPlaces then D.liftWeight (2 * i + 1) τ
+    else D.liftWeight (2 * i + 2) τ
+
+private lemma norm_gluedFactor_le_liftWeights (i : ℕ) :
+    ‖ιₚ (D.gluedFactor ϑ i)‖ ≤ (D.N : ℝ) ^ D.gluedPairLiftWeightSum i := by
+  classical
+  grw [gluedFactor, Units.val_mul, map_mul, norm_mul,
+    D.norm_detCharAt_diagN_le_liftWeights ϑ, D.norm_detCharAt_diagN_le_liftWeights ϑ,
+    ← prod_mul_distrib]
+  calc
+    _ = ∏ τ : D.Φ, (D.N : ℝ) ^ (if star (D.inducedPlace τ) ∈ D.piNPlaces
+        then D.liftWeight (2 * i + 1) τ else D.liftWeight (2 * i + 2) τ) := by
+      refine prod_congr rfl fun τ _ ↦ ?_
+      by_cases hτ : star (D.inducedPlace τ) ∈ D.piNPlaces <;> simp [nonInducedPlaces, hτ]
+    _ ≤ (D.N : ℝ) ^ D.gluedPairLiftWeightSum i := by
+      unfold gluedPairLiftWeightSum
+      rw [prod_pow_eq_pow_sum]
+
+/-- A bound for the scalar of the direct chain at the level prime, with the actual weights of
+each glued pair in the exponent. -/
+lemma norm_gluedDoubleLiftChainFactor_le_liftWeights :
+    ‖ιₚ (D.gluedDoubleLiftChainFactor ϑ)‖ ≤
+      (D.N : ℝ) ^ (∑ i ∈ range (D.ϱ + 1), D.gluedPairLiftWeightSum i) := by
+  calc
+    _ ≤ ∏ i ∈ range (D.ϱ + 1), ‖ιₚ (D.gluedFactor ϑ i)‖ :=
+      D.norm_gluedDoubleLiftChainFactor_le_prod ϑ
+    _ ≤ ∏ i ∈ range (D.ϱ + 1), (D.N : ℝ) ^ D.gluedPairLiftWeightSum i :=
+      prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) fun i _ ↦ D.norm_gluedFactor_le_liftWeights ϑ i
+    _ = _ := by rw [prod_pow_eq_pow_sum]
+
+end WeightBound
+
 /-- **All lifts become direct.** Let `m = 2 (ϱ + 1)` be the number of lifts, `f` the number of
 infinite places of `E` and `b` the weight of the data `D`. There is a scalar `c` with
 `‖ιₚ c‖ ≤ N ^ (m f b)` such that the following holds for all finite data `v j` of
@@ -191,26 +286,30 @@ lemma gluedDoubleLiftChainFactor_spec :
         c • chain (D.liftKernel ϑ) (fun j : ℕ ↦ D.schrodingerOpAtN ϑ j directDatum (v j))
           (2 * (D.ϱ + 1))
           ((upOperator (D.formRepAtN 0) ^ (D.ϱ + 1)) φ) := by
-  unfold gluedDoubleLiftChainFactor
-  refine ⟨?_, fun v φ h_ram ↦ ?_⟩
-  · -- Only the numbers `gluedFactor` can have negative valuation.
-    have h_upCommutationFactor_le (j : ℕ) : ‖ιₚ (D.upCommutationFactor ϑ j)‖ ≤ 1 := by
-      simpa [upCommutationFactor, div_le_one₀, field] using
-        norm_detCharAt_diagN_anti (D.n_mono j.le_succ)
-    have h_gluedFactor_le (i : ℕ) (hi : i ∈ range (D.ϱ + 1)) :
-        ‖ιₚ (D.gluedFactor ϑ i)‖ ≤ D.N ^ (2 * D.f * D.b) :=
-      D.norm_gluedFactor_le ϑ (mem_range_succ_iff.1 hi)
-    have h_exp : (D.m : ℝ) * D.f * D.b = 2 * D.f * D.b * (D.ϱ + 1) := by
-      push_cast [D.m_eq_two_mul_varrho_add_two]
-      ring
-    simp only [map_prod, map_mul, norm_prod, norm_mul, nsmul_eq_mul, map_natCast]
-    grw [h_gluedFactor_le _ (by assumption), IsUltrametricDist.norm_natCast_le_one,
-      h_upCommutationFactor_le]
-    simp [h_exp, ← rpow_mul_natCast]
-  · rw [doubleLiftChain, funext (D.liftInPairs_gluedDoubleLiftDatum ϑ v)]
-    -- The direct lifts are the lifts `D.liftAtN ϑ j (v j) directDatum` by definition.
-    exact compUpTo_gluedLift_eq_smul D.formRepAtN (fun j ↦ D.liftLaw_liftAtN ϑ j (v j))
-      (D.mem_ramified_of_mem_ramifiedSourceForm h_ram) (D.ϱ + 1)
+  refine ⟨?_, D.doubleLiftChain_eq_smul_chain ϑ⟩
+  have h_m := D.m_eq_two_mul_varrho_add_two
+  have h_pair (i : ℕ) (hi : i ∈ range (D.ϱ + 1)) :
+      (D.gluedPairLiftWeightSum i : ℝ) ≤ D.f * (2 * D.b) := by
+    classical
+    have hi' := mem_range_succ_iff.1 hi
+    simp only [gluedPairLiftWeightSum, Nat.cast_sum, Nat.cast_ite]
+    calc
+      _ ≤ ∑ _τ : D.Φ, 2 * D.b := by
+        refine sum_le_sum fun τ _ ↦ ?_
+        split
+        · exact D.liftWeight_le_two_mul_b (by omega) τ
+        · exact D.liftWeight_le_two_mul_b (by omega) τ
+      _ = _ := by simp
+  have h_exp : (↑(∑ i ∈ range (D.ϱ + 1), D.gluedPairLiftWeightSum i) : ℝ) ≤ D.m * D.f * D.b := by
+    rw [Nat.cast_sum]
+    calc
+      _ ≤ ∑ _i ∈ range (D.ϱ + 1), (D.f : ℝ) * (2 * D.b) := sum_le_sum h_pair
+      _ = _ := by
+        simp [h_m]
+        ring
+  refine (D.norm_gluedDoubleLiftChainFactor_le_liftWeights ϑ).trans ?_
+  rw [← rpow_natCast]
+  exact rpow_le_rpow_of_exponent_le (by exact_mod_cast NeZero.one_le (n := D.N)) h_exp
 
 end ChainAtLevel
 

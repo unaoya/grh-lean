@@ -32,7 +32,7 @@ Suppose `f(g)² ≤ K · B(g) / wgt(g) · B'(w_p⁻¹ g) / wgt(w_p⁻¹ g)` wher
 `wgt = F.depthWeight j · x`. Then the square of the integral of `f` against
 `F.partialGroupMeasure 0 j` is at most `K · D² · ∫ B · ∫ B'`, with `B`, `B'` integrated against the
 convolution of the measures of the floors below `j`. Here `D` is the product of the
-`F.floorModulus a (p a)⁻¹` over a < j, times `Γ.floorsConst`. -/
+`F.floorModulus a (p a)⁻¹` over a < j, times `Γ.allFloorsLossBound`. -/
 theorem Gauge.sq_lintegral_le_mul_lintegral (hj : j ≤ 𝔰.ϱ) (hp : Γ.IsHead j p)
     (hx : x ∈ F.positions) [F.groupMeasure.IsHaarMeasure] {f B B' : T.G → ℝ≥0∞} {K : ℝ≥0∞}
     (hB : (partialUnitriangularGroup j).FixesLeft B ∧ ∀ g : T.G, ¬F.IsNear j g → B g = 0)
@@ -41,12 +41,12 @@ theorem Gauge.sq_lintegral_le_mul_lintegral (hj : j ≤ 𝔰.ϱ) (hp : Γ.IsHead
     (hf : ∀ g : T.G, f g ≠ 0 → f g ^ 2 ≤ K * (B g / F.depthWeight j g x) *
       (B' ((weylElem j p)⁻¹ * g) / F.depthWeight j ((weylElem j p)⁻¹ * g) x)) :
     (∫⁻ g : T.G, f g ∂F.partialGroupMeasure 0 j) ^ 2 ≤
-      K * ((∏ a ∈ range j, F.floorModulus a (p a)⁻¹) * Γ.floorsConst) ^ 2 *
+      K * ((∏ a ∈ range j, F.floorModulus a (p a)⁻¹) * Γ.allFloorsLossBound) ^ 2 *
         (∫⁻ g : T.G, B g ∂descConv F.floorMeasure 0 j) *
         ∫⁻ g : T.G, B' g ∂descConv F.floorMeasure 0 j := by
   -- Cauchy–Schwarz with the weights crossed: `B` at `g` is paired with the inverse weight at
   -- `w_p⁻¹ g`, and conversely. Then integrate each inverse weight over the unipotent group.
-  let D : ℝ≥0∞ := (∏ a ∈ range j, F.floorModulus a (p a)⁻¹) * Γ.floorsConst
+  let D : ℝ≥0∞ := (∏ a ∈ range j, F.floorModulus a (p a)⁻¹) * Γ.allFloorsLossBound
   have h_weight {Φ : T.G → ℝ≥0∞} (hΦ : ∀ g : T.G, ¬F.IsNear j g → Φ g = 0) (g : T.G) :
       Φ g / F.depthWeight j g x = Φ g * F.invDepthWeight j x g := by
     by_cases h_near : F.IsNear j g
@@ -93,14 +93,14 @@ theorem Gauge.sq_lintegral_le_mul_lintegral (hj : j ≤ 𝔰.ϱ) (hp : Γ.IsHead
 /-- The separation of the frames for the weighted squares of the two correlations ⟨W g, W y⟩ and ⟨W
 g, W (w_q⁻¹ w_p y)⟩. Let `W` be a cut Bessel function, `p` a head of length j ≤ ϱ, `x` a position
 and `F.groupMeasure` a Haar measure. Suppose that, where `f(g) ≠ 0`, the square f(g)² is at most
-`K * Γ.floorsConst` times the two sums of weighted squares, at g and at w_p⁻¹ g, each divided by its
+`K * Γ.allFloorsLossBound` times the two sums of weighted squares, at g and at w_p⁻¹ g, each divided by its
 weight. Then the square of the integral of `f` against `F.partialGroupMeasure 0 j` is at most `K`
 times `Γ.weightedSquareProduct j p q W x`, the product of the second moments
 `F.weightedSquareIntegral` of the two correlations and of a constant that depends on `Γ` and `p`. -/
 theorem Gauge.sq_lintegral_le_weightedSquareProduct (hk : F.IsCut W) (hj : j ≤ 𝔰.ϱ)
     (hp : Γ.IsHead j p) (hx : x ∈ F.positions) [F.groupMeasure.IsHaarMeasure]
     {f : T.G → ℝ≥0∞} {K : ℝ≥0∞}
-    (hf : ∀ g : T.G, f g ≠ 0 → f g ^ 2 ≤ K * Γ.floorsConst *
+    (hf : ∀ g : T.G, f g ≠ 0 → f g ^ 2 ≤ K * Γ.allFloorsLossBound *
       (F.weightedSquareSum (frameCorrelation W 1) x j g / F.depthWeight j g x) *
       (F.weightedSquareSum (frameCorrelation W (weylRatio j p q)) x j ((weylElem j p)⁻¹ * g) /
         F.depthWeight j ((weylElem j p)⁻¹ * g) x)) :
@@ -113,7 +113,7 @@ theorem Gauge.sq_lintegral_le_weightedSquareProduct (hk : F.IsCut W) (hj : j ≤
   have h_norm : F.weightedSquareIntegral j k₁ x ≤ F.weightedSquareIntegral 0 k₁ x :=
     ker₁.weightedSquareIntegral_le_weightedSquareIntegral_zero hj.step
   calc (∫⁻ g, f g ∂F.partialGroupMeasure 0 j) ^ 2
-      ≤ K * Γ.floorsConst * ((∏ a ∈ range j, F.floorModulus a (p a)⁻¹) * Γ.floorsConst) ^ 2 *
+      ≤ K * Γ.allFloorsLossBound * ((∏ a ∈ range j, F.floorModulus a (p a)⁻¹) * Γ.allFloorsLossBound) ^ 2 *
           F.weightedSquareIntegral j k₁ x * F.weightedSquareIntegral j k₂ x :=
         Γ.sq_lintegral_le_mul_lintegral hj hp hx (ker₁.fixesLeft_weightedSquareSum_and_eq_zero x)
           (ker₂.fixesLeft_weightedSquareSum_and_eq_zero x) (by fun_prop) (by fun_prop) hf
@@ -260,13 +260,13 @@ lemma Gauge.lintegral_deepModulus_sq_le {x : T.G} (Γ : Gauge F) {k : T.G → T.
 (`F.IsPairingKernel`), and suppose that for each `σ` in `floorGroup l` with k(σ g, σ g x) ≠ 0 some
 vector from floor `l` on has depth at least `ε⁻¹` at `σ g`. Then the square of `F.floorCorrelationL1Norm`, the
 integral over floor `l` of the modulus of the correlation from floor `l + 1` on, is at most
-`ε ^ F.volumeExponent` times `Γ.floorsConst` times the sum of the weighted squared correlations from
+`ε ^ F.volumeExponent` times `Γ.allFloorsLossBound` times the sum of the weighted squared correlations from
 floor `l` on, divided by the weight `F.depthWeight` of length `l`. -/
 theorem Gauge.floorCorrelationL1Norm_sq_le_of_deep {k : T.G → T.G → ℂ} {d g : T.G} {ε : ℝ≥0∞} {l : ℕ}
     (hK : F.IsPairingKernel j k d) (hx : x ∈ F.positions)
     (h_deep : ∀ σ ∈ floorGroup l, k (σ * g) (σ * (g * x)) ≠ 0 →
       ∃ a : Fin 𝔰.ϱ, l ≤ a ∧ ε⁻¹ ≤ F.invStableProductVolume a (σ * g) x) :
-    F.floorCorrelationL1Norm l k g (g * x) ^ 2 ≤ ε ^ F.volumeExponent * Γ.floorsConst *
+    F.floorCorrelationL1Norm l k g (g * x) ^ 2 ≤ ε ^ F.volumeExponent * Γ.allFloorsLossBound *
       (F.weightedSquareSum k x l g / F.depthWeight l g x) := by
   -- Cut into at most `𝔰.ϱ` pieces, each at most the square root of `B`.
   let B : ℝ≥0∞ := ε ^ F.volumeExponent * (Γ.loss ^ (10 ^ 4 * 𝔰.n)) ^ 𝔰.ϱ *
@@ -286,7 +286,7 @@ theorem Gauge.floorCorrelationL1Norm_sq_le_of_deep {k : T.G → T.G → ℂ} {d 
   have h_count : (𝔰.ϱ : ℝ≥0∞) ≤ Γ.loss ^ 𝔰.ϱ := by
     grw [← Γ.two_le_loss]
     exact_mod_cast 𝔰.ϱ.lt_two_pow_self.le
-  have h_const : (Γ.loss ^ 𝔰.ϱ) ^ 2 * (Γ.loss ^ (10 ^ 4 * 𝔰.n)) ^ 𝔰.ϱ ≤ Γ.floorsConst := by
+  have h_const : (Γ.loss ^ 𝔰.ϱ) ^ 2 * (Γ.loss ^ (10 ^ 4 * 𝔰.n)) ^ 𝔰.ϱ ≤ Γ.allFloorsLossBound := by
     have h_exp : 𝔰.ϱ * 2 + 10 ^ 4 * 𝔰.n * 𝔰.ϱ ≤ 10 ^ 6 * 𝔰.n ^ 3 := by lia
     rw [← pow_mul, ← pow_mul, ← pow_add]
     exact pow_le_pow_right₀ Γ.one_le_loss h_exp
@@ -310,7 +310,7 @@ theorem Gauge.formMajorant_sq_le_of_floorMassLe (hk : F.IsCut W) (hj : j ≤ �
     (hp : Γ.IsHead j p) (hx : x ∈ F.positions) [F.groupMeasure.IsHaarMeasure] {V : ℝ≥0∞}
     (h_vol : F.FloorMassLe j V 1) :
     F.formMajorant j p q W x ^ 2 ≤ V ^ 2 * Γ.weightedSquareProduct j p q W x := by
-  -- Each pivot costs a factor `V`; the constant `Γ.floorsConst ≥ 1` is not needed.
+  -- Each pivot costs a factor `V`; the constant `Γ.allFloorsLossBound ≥ 1` is not needed.
   refine Γ.sq_lintegral_le_weightedSquareProduct hk hj hp hx fun y _ ↦ ?_
   let k₁ : T.G → T.G → ℂ := frameCorrelation W 1
   let k₂ : T.G → T.G → ℂ := frameCorrelation W (weylRatio j p q)
@@ -319,7 +319,9 @@ theorem Gauge.formMajorant_sq_le_of_floorMassLe (hk : F.IsCut W) (hj : j ≤ �
       F.floorCorrelationL1Norm j k g (g * x) ^ 2 ≤
         V * (F.weightedSquareSum k x j g / F.depthWeight j g x) := by
     grw [hK.floorCorrelationL1Norm_sq_le_of_floorMassLe_one h_vol, lintegral_partialCorrelation_sq_le hj]
-  have h_const : 1 ≤ Γ.floorsConst := one_le_pow₀ Γ.one_le_loss
+  have h_const : 1 ≤ Γ.allFloorsLossBound := by
+    rw [allFloorsLossBound]
+    exact one_le_pow₀ Γ.one_le_loss
   calc (F.floorCorrelationL1Norm j k₁ y (y * x) * F.floorCorrelationL1Norm j k₂ z (z * x)) ^ 2
       ≤ V * (F.weightedSquareSum k₁ x j y / F.depthWeight j y x) *
           (V * (F.weightedSquareSum k₂ x j z / F.depthWeight j z x)) := by
@@ -418,21 +420,21 @@ theorem Gauge.formMajorant_zero_sq_le_of_hasInverseVolumeLowerBound (hk : F.IsCu
     simpa using h_deep y ⟨h_pair, h_near y h_ne, h_near y h_ne⟩
   -- The gain for one pivot; the weight of length `0` is `1`.
   have h_pivot_le : F.floorCorrelationL1Norm 0 k 1 x ^ 2 ≤
-      σ ^ F.volumeExponent * Γ.floorsConst * F.weightedSquareSum k x 0 1 := by
+      σ ^ F.volumeExponent * Γ.allFloorsLossBound * F.weightedSquareSum k x 0 1 := by
     have ker : F.IsPairingKernel 0 k 1 := Γ.isPairingKernel_frameCorrelation_one hk 0
     simpa [depthWeight] using Γ.floorCorrelationL1Norm_sq_le_of_deep (l := 0) (g := 1) ker hx h_deep_orbit
   have h_norm : Γ.weightedSquareProduct 0 1 1 W x =
-      Γ.floorsConst ^ 3 * F.weightedSquareSum k x 0 1 ^ 2 := by
+      Γ.allFloorsLossBound ^ 3 * F.weightedSquareSum k x 0 1 ^ 2 := by
     simp [k, descConv, weylRatio, Gauge.weightedSquareProduct, PlaceData.weightedSquareIntegral,
       mul_assoc, sq]
-  have h_const : Γ.floorsConst ^ 2 ≤ Γ.floorsConst ^ 3 :=
+  have h_const : Γ.allFloorsLossBound ^ 2 ≤ Γ.allFloorsLossBound ^ 3 :=
     pow_le_pow_right₀ (one_le_pow₀ Γ.one_le_loss) (by norm_num)
   calc F.formMajorant 0 1 1 W x ^ 2
       = (F.floorCorrelationL1Norm 0 k 1 x ^ 2) ^ 2 := by rw [formMajorant_zero_eq]
-    _ ≤ (σ ^ F.volumeExponent * Γ.floorsConst * F.weightedSquareSum k x 0 1) ^ 2 := by
+    _ ≤ (σ ^ F.volumeExponent * Γ.allFloorsLossBound * F.weightedSquareSum k x 0 1) ^ 2 := by
         grw [h_pivot_le]
     _ = (σ ^ F.volumeExponent) ^ 2 *
-          (Γ.floorsConst ^ 2 * F.weightedSquareSum k x 0 1 ^ 2) := by ring
+          (Γ.allFloorsLossBound ^ 2 * F.weightedSquareSum k x 0 1 ^ 2) := by ring
     _ ≤ _ := by grw [h_norm, h_const]
 
 /-- Let `W` be a cut Bessel function, `p` a head of length j ≤ ϱ, `q` a second sequence of units,
@@ -516,12 +518,12 @@ theorem Gauge.formIntegrandL1Norm_sq_le_of_char (hk : F.IsCut W) (hj : j ≤ �
     rw [h_char (hσ hfσ) (hτ hfτ)]
     simp [P.ψ.map_neg_eq_inv, inv_eq_conj, mul_left_comm _ (ψ _)]
   have h_const : Γ.loss ^ (99 * 𝔰.n * (60 * 𝔰.n ^ 2 + 6 + 6)) *
-      Γ.loss ^ (99 * 𝔰.n * (99 * 𝔰.n ^ 2 + 12)) ≤ Γ.floorsConst := by
+      Γ.loss ^ (99 * 𝔰.n * (99 * 𝔰.n ^ 2 + 12)) ≤ Γ.allFloorsLossBound := by
     have h_cube : 𝔰.n ≤ 𝔰.n ^ 3 := Nat.le_self_pow three_ne_zero _
     rw [← pow_add]
     exact pow_le_pow_right₀ Γ.one_le_loss (by linarith)
   have h_bound : ∫⁻ σ in S, ‖G (t *ᵥ orbitPoint j σ)‖ₑ ^ 2 ∂F.floorMeasure j ≤
-      Γ.floorsConst * (P.kernelBound / P.modulus ξ) ^ card F.FreeIndex *
+      Γ.allFloorsLossBound * (P.kernelBound / P.modulus ξ) ^ card F.FreeIndex *
         ∫⁻ τ, ‖f' τ‖ₑ ^ 2 ∂F.floorMeasure j := by
     calc ∫⁻ σ in S, ‖G (t *ᵥ orbitPoint j σ)‖ₑ ^ 2 ∂F.floorMeasure j
         = ∫⁻ v in Γ.vecsOfSize (60 * 𝔰.n ^ 2 + 6), ‖G v‖ₑ ^ 2 ∂F.floorQuadricMeasure j :=
@@ -544,7 +546,7 @@ theorem Gauge.formIntegrandL1Norm_sq_le_of_char (hk : F.IsCut W) (hj : j ≤ �
     _ ≤ (∫⁻ σ in S, ‖f σ‖ₑ ^ 2 ∂F.floorMeasure j) *
           ∫⁻ σ in S, ‖G (t *ᵥ orbitPoint j σ)‖ₑ ^ 2 ∂F.floorMeasure j :=
         sq_lintegral_le (by fun_prop) (by fun_prop) (by simp [mul_pow])
-    _ ≤ (P.kernelBound / P.modulus ξ) ^ card F.FreeIndex * Γ.floorsConst *
+    _ ≤ (P.kernelBound / P.modulus ξ) ^ card F.FreeIndex * Γ.allFloorsLossBound *
           (∫⁻ σ, ‖f σ‖ₑ ^ 2 ∂F.floorMeasure j) * ∫⁻ τ, ‖f' τ‖ₑ ^ 2 ∂F.floorMeasure j := by
         grw [h_bound, setLIntegral_le_lintegral]
         exact le_of_eq (by ring)

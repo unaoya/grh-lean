@@ -1,6 +1,7 @@
 module
 
-public import Lib.GLn.SchurModule.LeadingRows
+public import Lib.General.LinearAlgebra.SchurModule.LeadingRows
+public import Lib.Adelic.AdelicMatrixSpaces.MatrixConstructions
 
 /-!
 # Branching from GL(n+1) to GL(n) × GL(1): the branching vector and the norm bound

@@ -23,7 +23,7 @@ interval `[D j - 1, D j]`, a product of slices of orthants.
   `∏ l < k, (q - 1) / (q ^ (l + 1) - 1)` with `q = P ^ N`.
 
 The result serves the dimension bounds mod `p` from flags in
-`New.ElementaryDivisors.BoundedDefect.DefectCount`.
+`New.HeckeColength.BoundedDefect.DefectCount`.
 
 ## Notation
 
@@ -32,7 +32,7 @@ the application `v j` is true for even `j`.
 
 ## Relation to the literature
 
-See `New.ElementaryDivisors.BoundedDefect.DefectCount` for related work.
+See `New.HeckeColength.BoundedDefect.DefectCount` for related work.
 -/
 
 @[expose] public section

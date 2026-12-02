@@ -163,6 +163,16 @@ lemma New.Data.CriticalPair.normSqAt_normalizedPairLiftClassBound_le {P : Parame
   unfold normSqAt_normalizedPairLiftClassBound
   gcongr
 
+/-- The logarithm of the integral multiplier for a flat pair, whose denominator is
+`D.M ^ (4 * D.f * p.z)`. -/
+lemma New.Data.CriticalPair.log_chosenGroupOrder_mul_denomBound_sq
+    {P : Parameters} {D : Data P} {p : D.CriticalPair} {n : Type} [Fintype n]
+    (hp : p.HasEmptyRow n) :
+    log (D.chosenGroupOrder * p.denomBound ^ 2) =
+      log D.chosenGroupOrder + 8 * D.f * p.z * log D.M := by
+  simp [denomBound, hp, log_mul, NeZero.ne]
+  ring
+
 /-- For a flat pair `p = (ν, z)` (`HasEmptyRow`: `ν` has weight `-z` at every infinite place), the
 integer `D.chosenGroupOrder * p.denomBound ^ 2`, by which `integralAlgebraicPart` multiplies the
 algebraic part `algPart`, is at most `exp (x ^ 33)`, where `x = D.x` is the length of the prime sum.
@@ -170,12 +180,7 @@ algebraic part `algPart`, is at most `exp (x ^ 33)`, where `x = D.x` is the leng
 lemma New.Data.CriticalPair.chosenGroupOrder_mul_denomBound_sq_le {P : Parameters} {D : Data P}
     {p : D.CriticalPair} {n : Type} [Fintype n] (hp : p.HasEmptyRow n) :
     (D.chosenGroupOrder * p.denomBound ^ 2 : ℝ) ≤ exp (D.x ^ 33) := by
-  -- The rows are empty, so `p.denomBound = D.M ^ (4 f z)`.
-  have h_log : log (D.chosenGroupOrder * p.denomBound ^ 2) =
-      log D.chosenGroupOrder + 8 * D.f * p.z * log D.M := by
-    simp [denomBound, hp, log_mul, NeZero.ne]
-    ring
-  exact le_exp_of_log_le (h_log.trans_le D.le_of_hasLogBound)
+  exact le_exp_of_log_le ((log_chosenGroupOrder_mul_denomBound_sq hp).trans_le D.le_of_hasLogBound)
 
 /-- The conjugate of the integral algebraic part is bounded by its integer multiplier and the
 squared-norm bound with the actual class counts. -/

@@ -3,10 +3,10 @@ module
 public import New.ThetaFunction.IntegralVacuum
 public import New.AutomorphicForm.FormSpaces.ClassNumberBounds
 public import New.JetEstimates.Size
-public import New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm
-public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
-public import New.NumberTheory.Fields.FieldSizes.JetSizeBound
-public import New.YoungDiagram.RowSize
+public import New.NumberTheory.Levels.LevelM.ArchimedeanGeneratorNorm
+public import New.NumberTheory.Sizes.ArithmeticScaleBounds
+public import New.NumberTheory.Sizes.JetSizeBound
+public import New.YoungDiagram.Sizes.RowSize
 public import New.ThetaLift.UpperRow.ChainConjugateNorm
 public import New.AutomorphicForm.General.ExponentialSupremum
 

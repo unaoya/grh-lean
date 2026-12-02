@@ -4,16 +4,16 @@ public import New.PoincareMap.MainTerm.BigCell
 public import New.PoincareMap.MainTerm.Constants
 public import New.PoincareMap.MainTerm.FiniteSieve.SieveSystem
 public import New.PoincareMap.Terms.Cutoffs.SecondMoment
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
+public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import New.YoungDiagram.Indices.RowIndices
 public import Lib.General.FiniteGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
+public import New.NumberTheory.Twists.TameCharacters
 
 /-!
 # Main-term bound for the second moment over open reductions fixing given vectors
 
 This file proves the main-term estimate of the filling theorem. The subgroup
-`New.BesselSeriesData.fixer Sg fixedVectors` consists of the reductions s that fix the given vectors `fixedVectors w` modulo w or
+`New.BesselSeriesData.frameVectorStabilizerAtPlaces Sg fixedVectors` consists of the reductions s that fix the given vectors `fixedVectors w` modulo w or
 its conjugate, at the chosen places `w ∈ Sg` above the first prime. It shows that every term over an
 open reduction lies in the big cell. It then proves Siegel's step and uses it to bound the sum over
 the open reductions that fix the vectors at `Sg`.
@@ -68,7 +68,7 @@ variable [WeilData E]
 parameter `b = S.b`, and `Sg` a set of chosen places above the first level prime p₀
 (`S.chosenPlaces 0`). Take finitely many distinct classes `(c i, S.reduction (n i), c' i, σ i)`
 whose last entries `t i` lie in a finite set `T₀` of units off `T`, whose positions are integral off
-`T` and whose reductions are in `S.fixer Sg fixedVectors`. Here `σ i` is in the floor group, its last frame
+`T` and whose reductions are in `S.frameVectorStabilizerAtPlaces Sg fixedVectors`. Here `σ i` is in the floor group, its last frame
 product is `t i`, and ‖t i‖² > N² at every infinite place; `1 / M`, `1 / N`, the lattice basis and
 its inverse are integral off `T`. The double coset sum `S.cosetAmplitude .cut c s c' γ` adds the
 amplitudes of the cut Bessel function at `u γ u'⁻¹` over the rational unipotent `u`, `u'` for which
@@ -77,13 +77,13 @@ total square norm at most `(1 + b⁻⁴) b^(-6 𝔰.k |Sg|)` times
 `mainSecondMoment = sourceDim² / (besselDegree * mass)` times `unipotentCovolume²`. -/
 lemma sum_norm_sum_cosetAmplitude_sq_le [S.HasLevelAndSizeBounds]
     (h_bessel_bounds : S.HasBesselLocalBounds) (Sg : Finset (S.chosenPlaces 0))
-    (fixedVectors : ∀ w : S.chosenPlaces 0, S.FrameVector w) {ι : Type} [Fintype ι] {c c' : ι → S.Classes}
+    (fixedVectors : ∀ w : S.chosenPlaces 0, S.ResidueFrameVectorAtEitherPlace w) {ι : Type} [Fintype ι] {c c' : ι → S.Classes}
     {σ : ι → S.G E} {n : ι → S.latticeStabilizer} {t : ι → Eˣ}
     (h_inj : (fun i : ι ↦ (c i, c' i, S.reduction (n i), σ i)).Injective)
     (hσ : ∀ i : ι, σ i ∈ Shape.Form.floorGroup 𝔰.ϱ)
     (h_tail : ∀ i : ι, S.frameProducts (σ i) 𝔰.top 𝔰.top = t i)
     (h_large : ∀ (i : ι) (v : NumberField.InfinitePlace E), S.N ^ 2 < ‖Φ v (t i).val‖ ^ 2)
-    (hn_fix : ∀ i : ι, S.reduction (n i) ∈ S.fixer Sg fixedVectors)
+    (hn_fix : ∀ i : ι, S.reduction (n i) ∈ S.frameVectorStabilizerAtPlaces Sg fixedVectors)
     {T₀ : Finset Eˣ} (ht : ∀ i : ι, t i ∈ T₀) {T : Finset (FinPlace E)} [T.StarStable]
     (hT₀ : ∀ x ∈ T₀, x.val ∈ ratIntegralOff T ∧ x⁻¹.val ∈ ratIntegralOff T)
     [hT_M : Fact (S.ideleM⁻¹.val ∈ integralOff T)]
@@ -154,9 +154,9 @@ The name `linkSecondMoment_isOpenElement_le` referred to the open-cell condition
 residue element. -/
 theorem linkSecondMoment_openCell_le [S.HasLevelAndSizeBounds]
     (h_bessel_bounds : S.HasBesselLocalBounds) (Sg : Finset (S.chosenPlaces 0))
-    (fixedVectors : ∀ w : S.chosenPlaces 0, S.FrameVector w) :
+    (fixedVectors : ∀ w : S.chosenPlaces 0, S.ResidueFrameVectorAtEitherPlace w) :
     linkSecondMoment {γ : S.G E | S.termDisc γ ≠ 0}
-      {s : S.ResidueGL | s ∈ S.fixer Sg fixedVectors ∧ S.HasNonzeroLeadingFrameMinorsAtSomePlace s} ≤
+      {s : S.ResidueGL | s ∈ S.frameVectorStabilizerAtPlaces Sg fixedVectors ∧ S.HasNonzeroLeadingFrameMinorsAtSomePlace s} ≤
       .ofReal ((1 + (S.b ^ 4)⁻¹) * (S.b ^ (6 * 𝔰.k))⁻¹ ^ #Sg * S.mainSecondMoment *
         S.unipotentCovolume ^ 2) := by
   -- The left side is a sum of squared norms of blocks. It suffices to bound finite sums `F` of
@@ -170,7 +170,7 @@ theorem linkSecondMoment_openCell_le [S.HasLevelAndSizeBounds]
   refine (tsum_subtype_support _).ge.trans (ENNReal.summable.tsum_le_of_sum_le fun F ↦ ?_)
   -- a block `j` has two classes, a reduction and a link
   let block (j : F) : S.Classes × S.Classes ×
-      {s | s ∈ S.fixer Sg fixedVectors ∧ S.HasNonzeroLeadingFrameMinorsAtSomePlace s} ×
+      {s | s ∈ S.frameVectorStabilizerAtPlaces Sg fixedVectors ∧ S.HasNonzeroLeadingFrameMinorsAtSomePlace s} ×
       Submodule E (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → E) := j.val.val
   let c (j : F) : S.Classes := (block j).fst
   let c' (j : F) : S.Classes := (block j).snd.fst
@@ -178,7 +178,7 @@ theorem linkSecondMoment_openCell_le [S.HasLevelAndSizeBounds]
   let Λ (j : F) : Submodule E (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → E) := (block j).snd.snd.snd
   let classSum (j : F) : EuclideanSpace ℂ (S.BesselCoord × S.BesselCoord) :=
     S.amplitudeSum .cut (S.termsOfLink (Λ j)) (c j) (s j) (c' j)
-  have hs (j : F) : s j ∈ S.fixer Sg fixedVectors ∧
+  have hs (j : F) : s j ∈ S.frameVectorStabilizerAtPlaces Sg fixedVectors ∧
       S.HasNonzeroLeadingFrameMinorsAtSomePlace (s j) := (block j).snd.snd.fst.prop
   have h_ne (j : F) : classSum j ≠ 0 := by simpa using show ‖classSum j‖ₑ ^ 2 ≠ 0 from j.val.prop
   have h_class (j : F) : ∃ (t : Eˣ) (σ : S.G E) (n : S.latticeStabilizer),

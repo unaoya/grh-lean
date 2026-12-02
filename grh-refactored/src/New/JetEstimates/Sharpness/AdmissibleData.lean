@@ -1,7 +1,7 @@
 module
 
 public import New.JetEstimates.Sharpness.BoundAttained
-public import New.NumberTheory.Size.NearPairs
+public import New.NumberTheory.PrimeSums.NearPairs
 public import New.JetEstimates.Sharpness.LevelFrame
 
 /-! # The sharpness bound at the admissible level and weights -/

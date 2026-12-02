@@ -1,7 +1,7 @@
 module
 
 public import Lib.General.LinearAlgebra.HermiteAlgorithm
-public import Lib.GLn.SchurModule.SchurMatrix
+public import Lib.General.LinearAlgebra.SchurModule.SchurMatrix
 public import New.YoungDiagram.General.DeterminantProducts.Substitutions
 public import New.YoungDiagram.General.DeterminantProducts.StackedDeterminant
 

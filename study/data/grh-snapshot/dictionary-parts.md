@@ -6,16 +6,16 @@
 
 ## 主張だけで要る部分と、証明だけで要る部分
 
-主張（型）の閉包：New 164、Lib 2357（主な Lib：Lib.ClassField.Places 250、Lib.Weil.Construction 223、Lib.Adelic.FiniteAdeles 179、Lib.CM.Sigma 149、Lib.ClassField.GaloisCohomology 120、Lib.Weil.HeisenbergRepresentation 113、Lib.CM.Integrality 109、Lib.Weil.ThetaExpansions 107）。
+主張（型）の閉包：New 164、Lib 2357（主な Lib：Lib.ClassField.Places 250、Lib.Weil.Construction 222、Lib.Adelic.FiniteAdeles 179、Lib.CM.Sigma 149、Lib.Weil.HeisenbergRepresentation 110、Lib.CM.Integrality 109、Lib.Weil.ThetaExpansions 107、Lib.ClassField.GaloisCohomology 104）。
 
-証明だけで要る部分（閉包 − 主張の閉包）：New 103、Lib 394（主な Lib：Lib.Weil.MixedModel 170、Lib.CM.Integrality 68、Lib.Weil.Construction 31、Lib.Adelic.HermitianIsometries 28、Lib.Adelic.Unitary 20、Lib.General.Groups 14、Lib.Adelic.UnitaryArithmetic 13、Lib.General.LinearAlgebra 11、Lib.Weil.HeisenbergRepresentation 10、Lib.Adelic.FiniteAdeles 10）。どんな別の証明に変えても、閉包から外せるのはこの部分だけ。
+証明だけで要る部分（閉包 − 主張の閉包）：New 103、Lib 394（主な Lib：Lib.Adelic.HermitianIsometries 141、Lib.CM.Integrality 68、Lib.Weil.MixedModel 58、Lib.Weil.Construction 30、Lib.Adelic.Unitary 20、Lib.General.Groups 14、Lib.Adelic.UnitaryArithmetic 13、Lib.General.LinearAlgebra 11、Lib.Weil.HeisenbergRepresentation 10、Lib.Adelic.FiniteAdeles 10）。どんな別の証明に変えても、閉包から外せるのはこの部分だけ。
 
 ## 部品ごと
 
 | 部品 | 役割 | 根 | 閉包 New | 閉包 Lib | 固有 New | 固有 Lib | 固有の Lib の主なモジュール |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | A 枠から θ の積の引き戻し | (a) 恒等式：タイトなフレームの一次写像で θ の積を引き戻し、テータ関数にして、ヴェイユのモデルのベクトル F を作る | `exists_isResolutionProduct_of_isTightFrame` | 109 | 2219 | 1 | 0 |  |
-| B 真空の展開（フーリエ反転） | (a) 恒等式＋(b) 係数の整数性：整な真空を F の平行移動の p 整な一次結合に書く | `intVacuum_eq_sum_of_fourierRepresentatives` | 173 | 2666 | 50 | 399 | Lib.Weil.MixedModel 171、Lib.Weil.Construction 34、Lib.CM.ConjugateCurve 34、Lib.Adelic.HermitianIsometries 28 |
+| B 真空の展開（フーリエ反転） | (a) 恒等式＋(b) 係数の整数性：整な真空を F の平行移動の p 整な一次結合に書く | `intVacuum_eq_sum_of_fourierRepresentatives` | 173 | 2666 | 50 | 399 | Lib.Adelic.HermitianIsometries 141、Lib.Weil.MixedModel 59、Lib.CM.ConjugateCurve 34、Lib.Weil.Construction 33 |
 | C 一つの曲線の整数性 | (b) 整数性：θ の平行移動を δ̄ 倍した点で読むと θ^N × 整な級数 | `twistedTranslateThetaProdQuotient_spec` | 3 | 491 | 0 | 0 |  |
 | D フレームの存在（p と素な長さ） | (c) と前提：長さが p と素なタイトなフレーム | `isTightFrame_sumElim_inv_pow_orbit` | 153 | 1169 | 54 | 1 | Lib.General.NumberTheory 1 |
 | E 分解の整数性 | (c) 恒等の分解 u_j が p の上で整 | `finiteImage_resolutionVectors_mem`, `isResolution` | 96 | 1164 | 4 | 0 |  |
@@ -58,13 +58,13 @@ A と B を両方外すと：New 2、Lib 0 減る（主な Lib：）。
 | New.ThetaLift.PairLifts.AlgebraicPartIntegrality | 10 |
 | New.LowerBound.ComparisonOperators.OperatorHeight | 6 |
 | Main | 5 |
-| New.LowerBound.AuxiliaryForms.SpanningForms | 5 |
 | New.LowerBound.RegularFamily.Twisting.ClassSums | 4 |
 | New.ThetaLift.Kernels.DefiniteKernelSize | 4 |
 | New.JetEstimates.Divisibility.VacuumJetBounds | 4 |
 | New.ThetaLift.Kernels.SchurJetGauge | 4 |
 | New.OneSidedBound | 4 |
 | New.LowerBound.HeckeValues.TestFormPairings | 4 |
+| New.LowerBound.AuxiliaryForms.SpanningForms | 3 |
 | New.LowerBound.ComparisonOperators.GluingMaps | 3 |
 | New.UpperBound.Divisibility.RestrictedChainValuation | 3 |
 | New.LowerBound.ComparisonOperators.FirstFactorPairings | 3 |

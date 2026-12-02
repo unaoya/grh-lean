@@ -1,7 +1,7 @@
 module
 
 public import Lib.LocalGL.Iwahori.QuadraticRelation
-public import Lib.Weil.Unramified.HeckeGL
+public import Lib.LocalGL.HeckeGL
 
 /-!
 # Iwahori degrees, partial Hecke sums and Satake's formula

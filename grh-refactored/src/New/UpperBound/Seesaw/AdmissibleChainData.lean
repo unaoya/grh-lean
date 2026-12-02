@@ -1,5 +1,7 @@
 module
 
+public import New.NumberTheory.Sizes.LevelPrimes
+public import New.NumberTheory.Levels.LevelN.Idele
 public import New.ThetaLift.UpperRow.FlipScaleOfData
 public import New.ThetaFunction.SpaceTheta.VacuumLattice
 public import New.ThetaFunction.SpaceTheta.StandardDataStability

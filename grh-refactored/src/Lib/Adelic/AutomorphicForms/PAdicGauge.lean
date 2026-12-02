@@ -3,7 +3,7 @@ module
 public import Lib.Adelic.AutomorphicForms.LevelForms
 public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
 public import Lib.General.LinearAlgebra.MatrixNormBounds
-public import Lib.GLn.SchurModule.GramMatrix
+public import Lib.General.LinearAlgebra.SchurModule.GramMatrix
 public import Lib.PadicComparison.Descent.TestCategory
 public import Lib.Weil.Unramified.SplitHecke
 public import Lib.Adelic.Unitary.SphericalVectors

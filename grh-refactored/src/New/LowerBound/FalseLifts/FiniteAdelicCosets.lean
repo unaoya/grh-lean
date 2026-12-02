@@ -48,11 +48,10 @@ structure IsAnnihilatingRow (ι : r ↪ n) (chosen : Prop) (x : Matrix n r (LocF
   residue_eq_zero : ¬chosen → ∀ a : n, a ∉ Set.range ι → residue (LocInt w) (l a) = 0
 
 omit [Fintype r] [DecidableEq r] [DecidableEq n] in
-/-- Let a row `μ` annihilate `x` and have a nonzero entry of largest modulus at an index `ι b`,
-strictly larger than the entries outside `ι` unless `chosen` holds; the modulus is the valuation
-`v` at `w`. Dividing `μ` by this entry gives an annihilating row: an integral row `l` with
-`l x = 0`, nonzero modulo `w` on `ι`, and zero modulo `w` outside `ι` unless `chosen` holds. -/
-noncomputable def maximalMinorAnnihilatingRow {μ : n → LocField w} {b : r}
+/-- Divide each entry of `μ` by the nonzero pivot `μ (ι b)`. The normalized entries are
+integral because the pivot has greatest valuation. Formerly `maximalMinorAnnihilatingRow`,
+this is the normalization used to turn a row in the kernel into an integral row. -/
+noncomputable def normalizeRowByPivot {μ : n → LocField w} {b : r}
     (h_ne : μ (ι b) ≠ 0) (h_max : ∀ a : n, v (μ a) ≤ v (μ (ι b))) (a : n) : LocInt w :=
   ⟨μ a / μ (ι b), by
     have h_pos : 0 < v (μ (ι b)) := (Valuation.pos_iff _).2 h_ne
@@ -60,35 +59,37 @@ noncomputable def maximalMinorAnnihilatingRow {μ : n → LocField w} {b : r}
 
 omit [Fintype r] [Fintype n] [DecidableEq r] [DecidableEq n] in
 /-- The normalized row over the local field has entry `μ a / μ (ι b)` in column `a`. -/
-lemma maximalMinorAnnihilatingRow_coe {μ : n → LocField w} {b : r}
+lemma normalizeRowByPivot_coe {μ : n → LocField w} {b : r}
     (h_ne : μ (ι b) ≠ 0) (h_max : ∀ a : n, v (μ a) ≤ v (μ (ι b))) (a : n) :
-    (maximalMinorAnnihilatingRow h_ne h_max a).val = μ a / μ (ι b) :=
+    (normalizeRowByPivot h_ne h_max a).val = μ a / μ (ι b) :=
   rfl
 
 omit [Fintype r] [Fintype n] [DecidableEq r] [DecidableEq n] in
 /-- Division by the pivot makes the entry in column `ι b` equal to one. -/
-lemma maximalMinorAnnihilatingRow_pivot {μ : n → LocField w} {b : r}
+lemma normalizeRowByPivot_pivot {μ : n → LocField w} {b : r}
     (h_ne : μ (ι b) ≠ 0) (h_max : ∀ a : n, v (μ a) ≤ v (μ (ι b))) :
-    maximalMinorAnnihilatingRow h_ne h_max (ι b) = 1 :=
-  Subtype.ext ((maximalMinorAnnihilatingRow_coe h_ne h_max (ι b)).trans (div_self h_ne))
+    normalizeRowByPivot h_ne h_max (ι b) = 1 :=
+  Subtype.ext ((normalizeRowByPivot_coe h_ne h_max (ι b)).trans (div_self h_ne))
 
 omit [Fintype r] [DecidableEq r] [DecidableEq n] in
-/-- The normalized row from a maximal pivot is an annihilating row for the matrix. -/
-lemma maximalMinorAnnihilatingRow_spec {μ : n → LocField w} (hμ : μ ᵥ* x = 0) {b : r}
+/-- If `μ` annihilates `x` then the row normalized at the pivot still annihilates `x`.
+Its pivot entry is one. Entries outside `ι` have zero residue when their valuations are
+strictly smaller than the pivot valuation, as required at places that are not chosen. -/
+lemma normalizeRowByPivot_spec {μ : n → LocField w} (hμ : μ ᵥ* x = 0) {b : r}
     (h_ne : μ (ι b) ≠ 0) (h_max : ∀ a : n, v (μ a) ≤ v (μ (ι b)))
     (h_lt : ¬chosen → ∀ a : n, a ∉ Set.range ι → v (μ a) < v (μ (ι b))) :
-    let l := maximalMinorAnnihilatingRow h_ne h_max
+    let l := normalizeRowByPivot h_ne h_max
     IsAnnihilatingRow ι chosen x l := by
   intro l
   refine ⟨?_, fun h_zero ↦ ?_, fun h_not a ha ↦ ?_⟩
   · have h_row : (fun a : n ↦ (l a).val) = (μ (ι b))⁻¹ • μ := funext fun a ↦
-      (maximalMinorAnnihilatingRow_coe h_ne h_max a).trans (div_eq_inv_mul _ _)
+      (normalizeRowByPivot_coe h_ne h_max a).trans (div_eq_inv_mul _ _)
     rw [h_row, smul_vecMul, hμ, smul_zero]
-  · have h_one : l (ι b) = 1 := maximalMinorAnnihilatingRow_pivot h_ne h_max
+  · have h_one : l (ι b) = 1 := normalizeRowByPivot_pivot h_ne h_max
     simpa [h_one] using congrFun h_zero b
   · have h_pos : 0 < v (μ (ι b)) := (Valuation.pos_iff _).2 h_ne
     have h_small : v (l a).val < 1 := by
-      simpa [l, maximalMinorAnnihilatingRow_coe, div_lt_one₀ h_pos] using h_lt h_not a ha
+      simpa [l, normalizeRowByPivot_coe, div_lt_one₀ h_pos] using h_lt h_not a ha
     rw [← residueOrZero_coe, residueOrZero_eq_zero.2 h_small.ne]
 
 /-- The first column of greatest valuation in the supplied order. -/
@@ -124,8 +125,7 @@ lemma blockRatioAnnihilatingRow_spec (h_unit : IsUnit (x.submatrix ι id).det) (
 
 /-- If the block `x'` of the rows `ι` of `x` is singular, then `x` has an annihilating row: an
 integral row `l` with `l x = 0`, nonzero modulo `w` on `ι`, and zero modulo `w` outside `ι` unless
-`chosen` holds.
-The proof uses `maximalMinorAnnihilatingRow`. -/
+`chosen` holds. The integral row is obtained by dividing the kernel row by its pivot. -/
 lemma exists_isAnnihilatingRow_of_det_eq_zero (h_det : (x.submatrix ι id).det = 0) :
     ∃ l : n → LocInt w, IsAnnihilatingRow ι chosen x l := by
   -- Take the row `(λ, 0)` with `λ ≠ 0` and `λ x' = 0`, and an entry of `λ` of largest modulus.
@@ -142,18 +142,20 @@ lemma exists_isAnnihilatingRow_of_det_eq_zero (h_det : (x.submatrix ι id).det =
   have μ_apply (c : r) : μ (ι c) = lam c := inclMatrix_mulVec_apply_embedding ι lam c
   have μ_lt (a : n) (ha : a ∉ Set.range ι) : v (μ a) < v (μ (ι b)) := by
     simpa [μ_apply, μ, inclMatrix_mulVec_apply_of_notMem_range ι lam ha] using h_pos
-  refine ⟨_, maximalMinorAnnihilatingRow_spec (by rw [inclMatrix_mulVec_vecMul, h_ann]) ?_
-    (fun a ↦ ?_) (fun _ ↦ μ_lt)⟩
-  · simpa only [μ_apply] using (Valuation.pos_iff _).1 h_pos
-  · obtain ⟨c, rfl⟩ | ha : a ∈ Set.range ι ∨ a ∉ Set.range ι := Classical.em _
+  have h_nonzero : μ (ι b) ≠ 0 := by
+    simpa only [μ_apply] using (Valuation.pos_iff _).1 h_pos
+  have h_max_all (a : n) : v (μ a) ≤ v (μ (ι b)) := by
+    obtain ⟨c, rfl⟩ | ha : a ∈ Set.range ι ∨ a ∉ Set.range ι := Classical.em _
     · simpa only [μ_apply] using h_max c
     · exact (μ_lt a ha).le
+  have h_ann_row : μ ᵥ* x = 0 := by rw [inclMatrix_mulVec_vecMul, h_ann]
+  exact ⟨normalizeRowByPivot h_nonzero h_max_all,
+    normalizeRowByPivot_spec h_ann_row h_nonzero h_max_all (fun _ ↦ μ_lt)⟩
 
 /-- Let the block `x'` of the rows `ι` of `x` be invertible, and let `x x'⁻¹` have, in a row `a`
 outside `ι`, an entry of valuation `v ≥ 1` at `w`, and `v > 1` unless `chosen` holds. Then `x` has
 an annihilating row: an integral row `l` with `l x = 0`, nonzero modulo `w` on `ι`, and zero modulo
-`w` outside `ι` unless `chosen` holds.
-The proof uses `maximalMinorAnnihilatingRow`. -/
+`w` outside `ι` unless `chosen` holds. The integral row is obtained by dividing the kernel row by its pivot. -/
 lemma exists_isAnnihilatingRow_of_one_le (h_unit : IsUnit (x.submatrix ι id).det) {a : n}
     (ha : a ∉ Set.range ι) {b₀ : r} (h_ge : 1 ≤ v ((x * (x.submatrix ι id)⁻¹) a b₀))
     (h_gt : ¬chosen → 1 < v ((x * (x.submatrix ι id)⁻¹) a b₀)) :
@@ -176,12 +178,17 @@ lemma exists_isAnnihilatingRow_of_one_le (h_unit : IsUnit (x.submatrix ι id).de
     simp [μ, blockRatioAnnihilatingRow, inclMatrix_mulVec_apply_embedding, h_ne, y]
   have μ_le (c : n) (hc : c ∉ Set.range ι) : v (μ c) ≤ 1 := by
     obtain rfl | h := eq_or_ne c a <;> simp [μ, blockRatioAnnihilatingRow, inclMatrix_mulVec_apply_of_notMem_range ι _ hc, *]
-  refine ⟨_, maximalMinorAnnihilatingRow_spec (b := b) hμ ?_ (fun c ↦ ?_) (fun h_not c hc ↦ ?_)⟩
-  · simpa only [μ_apply] using (Valuation.pos_iff _).1 (zero_lt_one.trans_le h_ge)
-  · obtain ⟨d, rfl⟩ | hc : c ∈ Set.range ι ∨ c ∉ Set.range ι := Classical.em _
+  have h_nonzero : μ (ι b) ≠ 0 := by
+    simpa only [μ_apply] using (Valuation.pos_iff _).1 (zero_lt_one.trans_le h_ge)
+  have h_max_all (c : n) : v (μ c) ≤ v (μ (ι b)) := by
+    obtain ⟨d, rfl⟩ | hc : c ∈ Set.range ι ∨ c ∉ Set.range ι := Classical.em _
     · simpa only [μ_apply] using h_max d
     · simpa only [μ_apply] using (μ_le c hc).trans h_ge
-  · simpa only [μ_apply] using (μ_le c hc).trans_lt (h_gt h_not)
+  have h_lt (h_not : ¬chosen) (c : n) (hc : c ∉ Set.range ι) :
+      v (μ c) < v (μ (ι b)) := by
+    simpa only [μ_apply] using (μ_le c hc).trans_lt (h_gt h_not)
+  exact ⟨normalizeRowByPivot h_nonzero h_max_all,
+    normalizeRowByPivot_spec hμ h_nonzero h_max_all h_lt⟩
 
 /-- **Points without an integral block ratio.** If `x` has no integral block ratio, there is an
 integral row `(λ, λ')` with `λ x' + λ' x'' = 0`, `λ ≢ 0` modulo `w`, and `λ' ≡ 0` modulo `w` unless
@@ -206,46 +213,55 @@ end Covered
 
 open scoped Classical in
 /-- Let `U 0 ≥ U 1 ≥ …` be subgroups, so that two cosets `x + U i` are nested or disjoint. A
+function constant on the cosets `center x + U (i x)` for `x ∈ F` and vanishing off
+their union lies in every subspace `P` that contains their indicators. -/
+private lemma mem_of_nested_cosets_indexed {X ι : Type*} [AddCommGroup X] {U : ℕ → AddSubgroup X} (hU : Antitone U)
+    (center : ι → X) (i : ι → ℕ) (P : Submodule ℂ (X → ℂ)) (F : Finset ι)
+    (h_mem : ∀ x ∈ F, (fun y : X ↦ if y - center x ∈ U (i x) then (1 : ℂ) else 0) ∈ P) {Ψ : X → ℂ}
+    (h_const : ∀ x ∈ F, ∀ y : X, y - center x ∈ U (i x) → Ψ y = Ψ (center x))
+    (h_supp : ∀ y : X, Ψ y ≠ 0 → ∃ x ∈ F, y - center x ∈ U (i x)) : Ψ ∈ P := by
+  -- Remove a largest coset `center a + U (i a)`; each of the others lies in it or is disjoint from it.
+  induction F using Finset.induction_on_min_value i generalizing Ψ with
+  | empty =>
+    obtain rfl : Ψ = 0 := funext fun y ↦ by simpa using h_supp y
+    exact P.zero_mem
+  | insert a F _ h_min ih =>
+    let C (y : X) : ℂ := if y - center a ∈ U (i a) then 1 else 0
+    have h_rest : Ψ - Ψ (center a) • C ∈ P := by
+      refine ih (fun x hx ↦ h_mem x (mem_insert_of_mem hx)) (fun x hx y hy ↦ ?_) fun y hy ↦ ?_
+      · have h_diff : y - center x ∈ U (i a) := hU (h_min x hx) hy
+        have h_iff : y - center a ∈ U (i a) ↔ center x - center a ∈ U (i a) := by
+          rw [← sub_add_sub_cancel y (center x) (center a), add_mem_cancel_left h_diff]
+        have hC_eq : C y = C (center x) := if_congr h_iff rfl rfl
+        simp [hC_eq, h_const x (mem_insert_of_mem hx) y hy]
+      · have h_out : y - center a ∉ U (i a) := fun h_in ↦ by
+          simp [C, h_in, h_const a (mem_insert_self a F) y h_in] at hy
+        have h_ne : Ψ y ≠ 0 := by simpa [C, h_out] using hy
+        obtain ⟨x, hx, hxy⟩ : ∃ x ∈ insert a F, y - center x ∈ U (i x) := h_supp y h_ne
+        have hxa : x ≠ a := fun h_eq ↦ h_out (by rwa [h_eq] at hxy)
+        exact ⟨x, mem_of_mem_insert_of_ne hx hxa, hxy⟩
+    rw [← sub_add_cancel Ψ (Ψ (center a) • C)]
+    exact P.add_mem h_rest (P.smul_mem (Ψ (center a)) (h_mem a (mem_insert_self a F)))
+
+open scoped Classical in
+/-- Let `U 0 ≥ U 1 ≥ …` be subgroups, so that two cosets `x + U i` are nested or disjoint. A
 function that is constant on finitely many such cosets `x + U (i x)`, `x ∈ F`, and vanishes off
 their union lies in every subspace `P` that contains their indicators. -/
 lemma mem_of_nested_cosets {X : Type*} [AddCommGroup X] {U : ℕ → AddSubgroup X} (hU : Antitone U)
     (i : X → ℕ) (P : Submodule ℂ (X → ℂ)) (F : Finset X)
     (h_mem : ∀ x ∈ F, (fun y : X ↦ if y - x ∈ U (i x) then (1 : ℂ) else 0) ∈ P) {Ψ : X → ℂ}
     (h_const : ∀ x ∈ F, ∀ y : X, y - x ∈ U (i x) → Ψ y = Ψ x)
-    (h_supp : ∀ y : X, Ψ y ≠ 0 → ∃ x ∈ F, y - x ∈ U (i x)) : Ψ ∈ P := by
-  -- Remove a largest coset `a + U (i a)`; each of the others lies in it or is disjoint from it.
-  induction F using Finset.induction_on_min_value i generalizing Ψ with
-  | empty =>
-    obtain rfl : Ψ = 0 := funext fun y ↦ by simpa using h_supp y
-    exact P.zero_mem
-  | insert a F _ h_min ih =>
-    let C (y : X) : ℂ := if y - a ∈ U (i a) then 1 else 0
-    have h_rest : Ψ - Ψ a • C ∈ P := by
-      refine ih (fun x hx ↦ h_mem x (mem_insert_of_mem hx)) (fun x hx y hy ↦ ?_) fun y hy ↦ ?_
-      · have h_diff : y - x ∈ U (i a) := hU (h_min x hx) hy
-        have h_iff : y - a ∈ U (i a) ↔ x - a ∈ U (i a) := by
-          rw [← sub_add_sub_cancel y x a, add_mem_cancel_left h_diff]
-        have hC_eq : C y = C x := if_congr h_iff rfl rfl
-        simp [hC_eq, h_const x (mem_insert_of_mem hx) y hy]
-      · have h_out : y - a ∉ U (i a) := fun h_in ↦ by
-          simp [C, h_in, h_const a (mem_insert_self a F) y h_in] at hy
-        have h_ne : Ψ y ≠ 0 := by simpa [C, h_out] using hy
-        obtain ⟨x, hx, hxy⟩ : ∃ x ∈ insert a F, y - x ∈ U (i x) := h_supp y h_ne
-        have hxa : x ≠ a := fun h_eq ↦ h_out (by rwa [h_eq] at hxy)
-        exact ⟨x, mem_of_mem_insert_of_ne hx hxa, hxy⟩
-    rw [← sub_add_cancel Ψ (Ψ a • C)]
-    exact P.add_mem h_rest (P.smul_mem (Ψ a) (h_mem a (mem_insert_self a F)))
+    (h_supp : ∀ y : X, Ψ y ≠ 0 → ∃ x ∈ F, y - x ∈ U (i x)) : Ψ ∈ P :=
+  mem_of_nested_cosets_indexed hU id i P F h_mem h_const h_supp
 
-/-- The average of the distinct translates of a vector with finite orbit.
-Extracted from the proof of invariance. -/
+/-- Sum the distinct vectors in the orbit of `f` and divide by the cardinality of that orbit. -/
 noncomputable def finiteOrbitMean {J V : Type*} [Group J] [AddCommGroup V] [Module ℂ V]
     (ρ : Representation ℂ J V) {f : V} (hf : (Set.range fun h : J ↦ ρ h f).Finite) : V :=
   let T := hf.toFinset
   (#T : ℂ)⁻¹ • ∑ u ∈ T, u
 
-/-- Let a vector `f` have finitely many translates under a group `J`. There is a vector `f₁`, the
-mean of these translates, that is invariant under `J` and such that `L f₁ = c` for every linear form
-`L` with the constant value `c` on the translates. -/
+/-- The mean of the finitely many translates of `f` is invariant under `J`. Every linear form
+`L` with constant value `c` on those translates also has value `c` at their mean. -/
 lemma finiteOrbitMean_spec {J V : Type*} [Group J] [AddCommGroup V]
     [Module ℂ V] (ρ : Representation ℂ J V) {f : V} (h_fin : (Set.range fun h : J ↦ ρ h f).Finite) :
     (∀ h : J, ρ h (finiteOrbitMean ρ h_fin) = finiteOrbitMean ρ h_fin) ∧
@@ -368,24 +384,28 @@ lemma mem_of_eventually_coset (P : Submodule ℂ ((m → 𝔸f E) → ℂ))
   have h_level (x : m → 𝔸f E) : ∃ i : ℕ, cosetIndicator S (factorialIdele E i) x ∈ P ∧
       ∀ y : m → 𝔸f E, y - x ∈ factorialBox m S i → Ψ y = Ψ x :=
     ((h_small x).and (eventually_const Ψ x)).exists
-  choose i h_mem h_const using h_level
-  -- Finitely many of the classes of `x` modulo `(i x)!` cover the support of `Ψ`.
+  -- Index the cover by every center-level pair with both properties.
+  let ι := {p : (m → 𝔸f E) × ℕ //
+    cosetIndicator S (factorialIdele E p.2) p.1 ∈ P ∧
+      ∀ y : m → 𝔸f E, y - p.1 ∈ factorialBox m S p.2 → Ψ y = Ψ p.1}
   obtain ⟨C, hC, h_supp⟩ :
       ∃ C : Set (m → 𝔸f E), IsCompact C ∧ ∀ y : m → 𝔸f E, Ψ y ≠ 0 → idem S • y ∈ C :=
     hΨ.compact_support
-  let U (x : m → 𝔸f E) : Set (m → 𝔸f E) := {y | y - x ∈ factorialBox m S (i x)}
-  obtain ⟨F, hF⟩ : ∃ F : Finset (m → 𝔸f E), C ⊆ ⋃ x ∈ F, U x :=
-    hC.elim_finite_subcover U (fun x ↦ (isOpen_factorialBox (i x)).preimage
-      (continuous_sub_right x))
-      fun y _ ↦ Set.mem_iUnion.2 ⟨y, by simp [U]⟩
-  simp only [cosetIndicator_factorialIdele] at h_mem
-  refine mem_of_nested_cosets antitone_factorialBox i P F (fun x _ ↦ h_mem x) (fun x _ ↦ h_const x)
-    fun y hy ↦ ?_
-  obtain ⟨x, hx, hxy⟩ : ∃ x ∈ F, idem S • y ∈ U x := by simpa using hF (h_supp y hy)
+  let U (p : ι) : Set (m → 𝔸f E) := {y | y - p.val.1 ∈ factorialBox m S p.val.2}
+  obtain ⟨F, hF⟩ : ∃ F : Finset ι, C ⊆ ⋃ p ∈ F, U p :=
+    hC.elim_finite_subcover U (fun p ↦ (isOpen_factorialBox p.val.2).preimage
+      (continuous_sub_right p.val.1)) fun y _ ↦ by
+        obtain ⟨i, hi⟩ := h_level y
+        exact Set.mem_iUnion.2 ⟨⟨(y, i), hi⟩, by simp [U]⟩
+  refine mem_of_nested_cosets_indexed antitone_factorialBox
+    (fun p : ι ↦ p.val.1) (fun p : ι ↦ p.val.2) P F (fun p _ ↦ ?_)
+      (fun p _ ↦ p.prop.2) fun y hy ↦ ?_
+  · simpa only [cosetIndicator_factorialIdele] using p.prop.1
+  obtain ⟨p, hp, hpy⟩ : ∃ p ∈ F, idem S • y ∈ U p := by simpa using hF (h_supp y hy)
   -- `y` and `idem S • y` have the same components at `S`.
-  have h_idem : y - idem S • y ∈ factorialBox m S (i x) :=
+  have h_idem : y - idem S • y ∈ factorialBox m S p.val.2 :=
     mem_factorialBox_iff_exists.2 ⟨0, zero_mem _, by simp [smul_sub, smul_smul, idem_mul_self]⟩
-  exact ⟨x, hx, by simpa using add_mem h_idem hxy⟩
+  exact ⟨p, hp, by simpa using add_mem h_idem hpy⟩
 
 end IsSchwartzBruhat
 

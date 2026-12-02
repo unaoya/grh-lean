@@ -48,7 +48,9 @@ Notions from other files:
 ## Relation to the literature
 
 See `New.GoodTwists.Lifting.SafeMoves` and `New.GoodTwists.Lifting.CupOrthogonalityBounds` for
-related work. For sources see `Lib.PadicHodge.Kisin.PeriodMatrixFrame`.
+related work. The frame results in `Lib.PadicHodge.Kisin.PeriodMatrixFrame` supply the invariant
+Hodge basis. Here its dual forms detect filtration membership, and linear dependence among the
+remainder vectors over the Witt ring gives a combination that raises an order.
 -/
 
 @[expose] public section
@@ -629,7 +631,7 @@ lemma exists_sub_sum_smul_mem_withOrders_raiseOrder (o : ℕ → ℤ → ℤ) {u
   exact (sub_mem_iff_left _ h_sum).1 h_rest
 
 omit Γ in
-/-- A finite nonempty coefficient family has a coefficient of least valuation. -/
+/-- A coefficient of least valuation in the finite nonempty family `a` divides every `a i`. -/
 lemma padicRelationPivot_exists {m : ℕ} (a : Fin (m + 1) → ℤ_[p]) :
     ∃ j, ∀ i, a j ∣ a i := by
   simpa [addVal_le_iff_dvd] using Finite.exists_min (addVal ℤ_[p] ∘ a)
@@ -645,23 +647,28 @@ noncomputable def normalizedPadicRelationCoefficient {m : ℕ} (a : Fin (m + 1) 
     exact PadicInt.norm_le_one q⟩
 
 omit Γ in
-/-- Multiplication by the nonzero pivot gives back `a j`. -/
+/-- The integral quotient satisfies `a j = a j₀ * normalizedPadicRelationCoefficient a j₀ h₀ j h_dvd`. -/
 lemma normalizedPadicRelationCoefficient_spec {m : ℕ} (a : Fin (m + 1) → ℤ_[p])
     (j₀ : Fin (m + 1)) (h₀ : a j₀ ≠ 0) (j : Fin (m + 1)) (h_dvd : a j₀ ∣ a j) :
     a j = a j₀ * normalizedPadicRelationCoefficient a j₀ h₀ j h_dvd := by
   exact Subtype.ext (mul_div_cancel₀ (a j : ℚ_[p]) (PadicInt.coe_ne_zero.2 h₀)).symm
 
-/-- Too many vectors of Witt coordinates admit a nonzero p-adic relation. -/
+/-- The `k.f * n + 1` vectors of Witt coordinates satisfy `∑ j, a j • w j = 0` for coefficients
+`a` in `ℤ_[p]`, at least one of which is nonzero. The coordinate module has rank `d * k.f`. -/
 lemma exists_padicRelation {d n : ℕ} (hd : d ≤ n)
     (w : Fin (k.f * n + 1) → Fin d → WittFq k.f) :
     ∃ a : Fin (k.f * n + 1) → ℤ_[p], (∑ j, a j • w j) = 0 ∧ ∃ j, a j ≠ 0 := by
   have h_dep : ¬LinearIndependent ℤ_[p] w := fun h_indep ↦ by
     have h_card : k.f * n + 1 ≤ d * k.f := by
       simpa [finrank_wittFq, finrank_pi_fintype] using h_indep.fintype_card_le_finrank
-    nlinarith
+    have h_rank : d * k.f ≤ k.f * n := by
+      rw [Nat.mul_comm d]
+      exact Nat.mul_le_mul_left k.f hd
+    exact (Nat.not_succ_le_self _) (h_card.trans h_rank)
   exact Fintype.not_linearIndependent_iff.1 h_dep
 
-/-- Normalizing a nonzero relation makes its pivot coefficient one and preserves the relation. -/
+/-- Dividing all coefficients by the nonzero coefficient `a j₀` gives `c j₀ = 1` and preserves
+`∑ j, c j • w j i = 0` in every coordinate `i`. -/
 lemma normalizedPadicRelation_spec {m d : ℕ} (w : Fin (m + 1) → Fin d → WittFq k.f)
     (a : Fin (m + 1) → ℤ_[p]) (h_rel : (∑ j, a j • w j) = 0)
     (j₀ : Fin (m + 1)) (ha₀ : a j₀ ≠ 0) (h_dvd : ∀ j, a j₀ ∣ a j) :

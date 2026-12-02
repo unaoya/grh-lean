@@ -3,7 +3,7 @@ module
 public import Lib.Adelic.Reduction.DefiniteClassSums
 public import Lib.Adelic.Unitary.StandardSpaces
 public import Lib.DiscreteSeries.HarishChandra.Parameters
-public import Lib.GLn.SchurModule.SchurOrthogonality
+public import Lib.DiscreteSeries.UnitaryLieActions.SchurOrthogonality
 
 /-!
 # Automorphic forms on adelic unitary groups, the Petersson product and rapid decay

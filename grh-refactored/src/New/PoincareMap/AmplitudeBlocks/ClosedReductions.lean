@@ -45,7 +45,7 @@ open scoped Classical in
 /-- Let the filling `S` be admissible (`HasLevelAndSizeBounds`), with large parameter `b = S.b` and with
 `k = 𝔰.k` the rank of `X₀`. Let `β ≥ 0` on `ResidueGL` have positive type. Let `Γ` be a subgroup and
 `w` a chosen place above `p₀`. The frame consists of the `ϱ + 1` basis vectors `e₁, …, e_ϱ, z`, and
-a `FrameVector` at `w` is a nonzero vector of their span, taken modulo `w` or modulo its conjugate.
+a `ResidueFrameVectorAtEitherPlace` at `w` is a nonzero vector of their span, taken modulo `w` or modulo its conjugate.
 Suppose that the stabilizer in `Γ` of any such vector carries at most a proportion `b^(-6k)` of the
 sum of `β` over `Γ`. Let `l < 𝔰.n`, and let `δ_l` be the leading minor of size `l` of the
 `frameGram` of the component `s 0 w` over the residue field at `w`. Then the `s` in `Γ` with
@@ -55,7 +55,7 @@ lemma sum_leadingMinor_eq_zero_le [S.HasLevelAndSizeBounds] {V : Type*} [NormedA
       {u : S.ResidueGL → V}
     (h_posType : ∀ a b : S.ResidueGL, ⟪u a, u b⟫_ℂ = β (a⁻¹ * b)) {Γ : Subgroup S.ResidueGL}
     {w : S.chosenPlaces 0}
-    (h_stab : ∀ d : S.FrameVector w, ∑ s : Γ with s.val ∈ S.vectorFixer w d, β s.val ≤
+    (h_stab : ∀ d : S.ResidueFrameVectorAtEitherPlace w, ∑ s : Γ with s.val ∈ S.residueFrameVectorStabilizer w d, β s.val ≤
       (∑ s : Γ, β s.val) / S.b ^ (6 * 𝔰.k)) (l : Fin 𝔰.n) :
     ∑ s : Γ with leadingMinor ((S.latticeMiddle (ResField (w : FinPlace E))).frameGram
         (s.val 0 w).val) l.castSucc = 0, β s.val ≤
@@ -81,8 +81,8 @@ lemma sum_leadingMinor_eq_zero_le [S.HasLevelAndSizeBounds] {V : Type*} [NormedA
       mul_inclMatrix, transpose_submatrix, transpose_splitGram]
     rfl
   -- The stabilizer of a vector, or of a form, fixes a vector modulo `w`, or modulo its conjugate.
-  have h_le_of_fixes (d : S.FrameVector w) (p : Γ → Prop) [DecidablePred p]
-      (hp : ∀ s : Γ, p s → s.1 ∈ S.vectorFixer w d) :
+  have h_le_of_fixes (d : S.ResidueFrameVectorAtEitherPlace w) (p : Γ → Prop) [DecidablePred p]
+      (hp : ∀ s : Γ, p s → s.1 ∈ S.residueFrameVectorStabilizer w d) :
       ∑ s : Γ with p s, β s.1 ≤ total / stabFactor :=
     (sum_le_sum_of_subset_of_nonneg (monotone_filter_right _ fun s _ h ↦ hp s h)
       fun s _ _ ↦ h_nonneg s).trans (h_stab d)
@@ -92,12 +92,12 @@ lemma sum_leadingMinor_eq_zero_le [S.HasLevelAndSizeBounds] {V : Type*} [NormedA
   have h_fix_vector (v : Fin l.castSucc → ResField w.1) (hv : v ≠ 0) :
       ∑ s with e *ᵥ v = π s • e *ᵥ v, β s.1 ≤ total / stabFactor := by
     refine h_le_of_fixes ⟨false, _, h_coord v hv⟩ _ fun s hs ↦ ?_
-    rw [mem_vectorFixer_false, mulVec_mulVec v]
+    rw [mem_residueFrameVectorStabilizer_false, mulVec_mulVec v]
     exact hs.symm
   have h_fix_form (v : Fin l.castSucc → ResField w.1) (hv : v ≠ 0) :
       ∑ s with (J * e) *ᵥ v = invTransposeGL (π s) • (J * e) *ᵥ v, β s.1 ≤ total / stabFactor := by
     refine h_le_of_fixes ⟨true, _, h_coord v hv⟩ _ fun s hs ↦ ?_
-    rw [mem_vectorFixer_true, mulVec_mulVec v, mulVec_mulVec v]
+    rw [mem_residueFrameVectorStabilizer_true, mulVec_mulVec v, mulVec_mulVec v]
     exact hs.symm
   rw [le_div_iff₀' (by positivity)]
   calc _ ≤ card (ResField w.1) * ∑ s with ((J * e)ᵀ * (π s).1 * e).det = 0, β s.1 := by
@@ -116,7 +116,7 @@ open scoped Classical in
 its large parameter. Let `β ≥ 0` on `ResidueGL` have positive type: `β (a⁻¹ * b) = ⟪u a, u b⟫` for
 all `a`, `b`, for a map `u` into an inner product space. Let `Γ` be a subgroup of `ResidueGL` and
 `w` a chosen place above `p₀`. Suppose that for every nonzero vector of the span of the frame,
-modulo `w` or its conjugate, the elements of `Γ` that fix it (`vectorFixer`) carry at most a
+modulo `w` or its conjugate, the elements of `Γ` that fix it (`residueFrameVectorStabilizer`) carry at most a
 proportion `S.b^(-6k)` of the sum of `β` over `Γ`. Then the elements of `Γ` that are not open carry
 at most a proportion `S.b⁻⁴` of that sum. -/
 lemma sum_outsideOpenCell_le [S.HasLevelAndSizeBounds] {V : Type*} [NormedAddCommGroup V]
@@ -124,7 +124,7 @@ lemma sum_outsideOpenCell_le [S.HasLevelAndSizeBounds] {V : Type*} [NormedAddCom
       {u : S.ResidueGL → V}
     (h_posType : ∀ a b : S.ResidueGL, ⟪u a, u b⟫_ℂ = β (a⁻¹ * b)) {Γ : Subgroup S.ResidueGL}
     {w : S.chosenPlaces 0}
-    (h_stab : ∀ d : S.FrameVector w, ∑ s : Γ with s.val ∈ S.vectorFixer w d, β s.val ≤
+    (h_stab : ∀ d : S.ResidueFrameVectorAtEitherPlace w, ∑ s : Γ with s.val ∈ S.residueFrameVectorStabilizer w d, β s.val ≤
       (∑ s : Γ, β s.val) / S.b ^ (6 * 𝔰.k)) :
     ∑ s : Γ with ¬S.HasNonzeroLeadingFrameMinorsAtSomePlace s.val, β s.val ≤
       (S.b ^ 4)⁻¹ * ∑ s : Γ, β s.val := by

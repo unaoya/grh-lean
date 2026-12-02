@@ -1,9 +1,9 @@
 module
 
-public import New.ElementaryDivisors.ElementaryDivisorTheorem
+public import New.HeckeColength.ElementaryDivisorTheorem
 public import New.AutomorphicForm.SourceForms.Integrality
 public import New.AutomorphicForm.SourceForms.MarkedHeckeOperators
-public import New.ElementaryDivisors.General.HeckeEdges
+public import New.HeckeColength.General.HeckeEdges
 
 /-!
 # Elementary divisor bound for the scaled Hecke operator via edges

@@ -1,7 +1,8 @@
 module
 
+public import New.YoungDiagram.General.DiagramWeightBounds
 public import New.JetEstimates.Divisibility
-public import New.NumberTheory.Size.PartnerWeightSums
+public import New.NumberTheory.PrimeSums.PartnerWeightSums
 
 /-! # Divisibility from diagram weights and partner places -/
 
@@ -29,16 +30,6 @@ noncomputable def diagramDivisibilityAt (d p : ℕ) [Fact d.Prime] (pr : ℕ →
   predictedDivisibility d p pr (eraseHeightOne κ S) N
     + gammaPrime d p * (boxes κ N - boxes (eraseHeightOne κ S) N)
     - directionJetFactorialLoss p (Fintype.card Φ) N (boxes κ N)
-
-/-- The columns of height one lie at `A`. The lower and upper weights are `a / x₁` and `a`.
-The low columns and low boxes approximate `W` and `k W`, with allowance `ε`. -/
-def DiagramWeightBounds (κ : Φ → ℕ → ℕ) (W : Φ → ℕ) (A : Finset Φ)
-    (N k a : ℕ) (x₁ ε : ℝ) : Prop :=
-  (∀ τ, heightOneColumns κ N τ = if τ ∈ A then a else 0) ∧
-  (∀ τ, a / x₁ ≤ (W τ : ℝ) ∧ (W τ : ℝ) ≤ a) ∧
-  (∀ τ, (lowColumnCount κ N τ : ℝ) ≤ W τ + ε) ∧
-  (∀ τ, (k * W τ : ℝ) ≤ lowBoxCount κ N τ ∧
-    (lowBoxCount κ N τ : ℝ) ≤ k * W τ + ε)
 
 /-- The losses in the comparison: the finitely many positive exponents, the low column counts,
 the ramified overlap at exponent zero, and the factorial loss. -/

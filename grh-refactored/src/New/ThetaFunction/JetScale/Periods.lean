@@ -1,14 +1,15 @@
 module
 
+public import New.ThetaFunction.General.DaggerForms
 public import New.ThetaFunction.JetScale.VacuumRoot
 public import Lib.Weil.Construction.AlgebraicMultiplier
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.CM.ChowlaSelberg -- shake: keep
 public import Lib.Weil.ThetaExpansions.FourierInversion
-public import New.Setting.CMConstants.CMCurve
-public import New.NumberTheory.Fields.WeilData
-public import New.NumberTheory.Fields.AdelicRepresentatives
-public import New.NumberTheory.Fields.FiniteImageTrace
+public import New.ThetaFunction.CMConstants.CMCurve
+public import New.NumberTheory.Field.WeilData
+public import New.NumberTheory.General.AdelicRepresentatives
+public import New.NumberTheory.Field.FiniteImageTrace
 
 /-! # The period and the scale of a theta jet -/
 
@@ -29,6 +30,7 @@ variable (P : Parameters) (s : ℕ)
 `area_mul_norm_chowlaSelbergUnit_sq`. -/
 def chowlaSelbergUnit : ℂ := P.cmCurve.chowla_selberg.choose
 
+/-- At every chosen `p`-adic place, the Chowla–Selberg unit has norm `1`. -/
 lemma norm_iota_chowlaSelbergUnit (p : ℕ) [Fact p.Prime] [PadicPlace p] :
     ‖ιₚ P.chowlaSelbergUnit‖ = 1 :=
   P.cmCurve.chowla_selberg.choose_spec.1 p
@@ -205,13 +207,28 @@ lemma norm_iota_periodFactor (τ : P.Φ s) :
     ‖ιₚ (P.periodFactor s)‖ = ‖adeleExtension (weightEmbedding ιₚ τ) (P.α s).val‖⁻¹ :=
   norm_iota_vacuumRoot_div τ (P.norm_iota_chowlaSelbergUnit p)
 
+/-- The norm of a conjugate coefficient scaled by `vacuumRoot / u`, for a `p`-adic unit `u`,
+is the norm of the coordinate of `α⁻¹ y` at the place of `weightEmbedding ιₚ τ`. -/
+lemma norm_vacuumRoot_div_mul_weightEmbedding_eq (τ : P.Φ s) (y : P.E s)
+    {u : ℂ} (hu : ‖ιₚ u‖ = 1) :
+    ‖ιₚ (P.vacuumRoot s / u) * weightEmbedding ιₚ τ y‖ =
+      ‖adeleExtension (weightEmbedding ιₚ τ) (finiteImage id y)‖ := by
+  rw [norm_mul, norm_iota_vacuumRoot_div τ hu, finiteImage_id_eq_inv_alpha_mul, map_mul,
+    map_units_inv, norm_mul, norm_inv, adeleExtension_algebraMap]
+
+/-- Scaling the conjugate coefficient by `periodFactor` gives the same norm as the coordinate
+of `α⁻¹ y` at the place of `weightEmbedding ιₚ τ`. -/
+lemma norm_periodFactor_mul_weightEmbedding_eq (τ : P.Φ s) (y : P.E s) :
+    ‖ιₚ (P.periodFactor s) * weightEmbedding ιₚ τ y‖ =
+      ‖adeleExtension (weightEmbedding ιₚ τ) (finiteImage id y)‖ :=
+  norm_vacuumRoot_div_mul_weightEmbedding_eq τ y (P.norm_iota_chowlaSelbergUnit p)
+
 /-- If `α⁻¹ y` is integral, then `(vacuumRoot / u) * conj (τ y)` is integral at any
 `p`-adic place at which `u` is a unit. -/
 lemma norm_vacuumRoot_div_mul_conj_le_one {y : P.E s} (hy : finiteImage id y ∈ Ô (P.E s))
     (τ : P.Φ s) {u : ℂ} (hu : ‖ιₚ u‖ = 1) : ‖ιₚ ((P.vacuumRoot s / u) * conj (Φ τ y))‖ ≤ 1 := by
-  rw [map_mul, norm_mul, norm_iota_vacuumRoot_div τ hu]
-  simpa [finiteImage_id_eq_inv_alpha_mul, starRingEnd_apply y] using
-    norm_adeleExtension_le_one (weightEmbedding ιₚ τ) hy
+  rw [map_mul, ← weightEmbedding_apply_conj, norm_vacuumRoot_div_mul_weightEmbedding_eq τ y hu]
+  exact norm_adeleExtension_le_one (weightEmbedding ιₚ τ) hy
 
 /-- For `y` in `𝔞₀` (that is, `α⁻¹ y` is an integral adele) the coefficients
 `periodFactor * conj (τ y)` of the linear form `z ↦ periodFactor * y† z` are integral at the

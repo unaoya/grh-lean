@@ -2,7 +2,7 @@ module
 
 public import New.LinearAlgebra.InterlacingGeometry.PieriCone
 public import Lib.General.Measure.IntegralOperators
-public import Lib.GLn.SchurModule.Basic
+public import Lib.General.LinearAlgebra.SchurModule.Basic
 
 /-!
 # Volumes of degree slabs

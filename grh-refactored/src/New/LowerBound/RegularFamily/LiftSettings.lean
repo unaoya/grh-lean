@@ -3,7 +3,7 @@ module
 public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.LowerBound.RegularFamily.SelmerHypothesesData
 public import New.GoodTwists.LiftRepresentations.AttachedRepresentations
-public import New.NumberTheory.Fields.ChosenPlaces
+public import New.NumberTheory.Levels.LevelM.ChosenPlaces
 public import New.ThetaLift.PairLifts.AlgebraicPart
 public import New.ThetaLift.LowerRow.RowLiftData
 public import New.YoungDiagram.Indices.RowIndices

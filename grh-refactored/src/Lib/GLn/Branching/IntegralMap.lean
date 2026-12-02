@@ -2,6 +2,7 @@ module
 
 public import Lib.GLn.Branching.NormBound
 public import Mathlib.Algebra.MonoidAlgebra.Division
+public import Lib.Adelic.AdelicMatrixSpaces.MatrixConstructions
 
 /-!
 # Branching from GL(n+1) to GL(n) × GL(1): integral equivariant branching maps

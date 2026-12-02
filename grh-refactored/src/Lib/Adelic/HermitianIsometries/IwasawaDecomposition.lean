@@ -6,7 +6,7 @@ public import Lib.Adelic.HermitianIsometries.Landherr
 public import Lib.Cohomology.Etale.Basic
 public import Lib.General.LinearAlgebra.PolarDecomposition
 public import Lib.General.LinearAlgebra.Eigenvalues
-public import Lib.Weil.MixedModel.IsotropicSplitting
+public import Lib.Adelic.HermitianIsometries.IsotropicSplitting
 
 /-!
 # Maximal compact subgroup, splittings of isotropic frames and the Iwasawa decomposition

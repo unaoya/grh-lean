@@ -3,7 +3,7 @@ module
 public import Lib.Shimura.HeckeTower.HeckeData
 public import New.PoincareMap.Data.FillingDataAndTerms
 public import New.PoincareMap.RealPlace.Basic.FrameLattice
-public import New.NumberTheory.Fields.AdelicRepresentatives
+public import New.NumberTheory.General.AdelicRepresentatives
 
 /-!
 # Integral points and the level of the Bessel group
@@ -172,6 +172,14 @@ lemma termsOver.inv {c : S.Classes} {s : S.ResidueGL} {c' : S.Classes} {γ : S.G
     (hγ : γ ∈ S.termsOver c s c') : γ⁻¹ ∈ S.termsOver c' s⁻¹ c := by
   obtain ⟨(k : S.latticeStabilizer), rfl, hk⟩ := hγ
   exact ⟨k⁻¹, map_inv .., by simp [hk, translateByClassReps, mul_assoc]⟩
+
+/-- If `σ` is a term over `(c, t, c₁)` and `σ'` one over `(c', t', c₁')`, then `γ` is a term over
+`(c₁, s, c₁')` if and only if `σ γ σ'⁻¹` is one over `(c, t s t'⁻¹, c')`. -/
+lemma mem_termsOver_iff_mul_mul_inv_mem {c c₁ c' c₁' : S.Classes} {t t' s : S.ResidueGL}
+    {σ σ' γ : S.G E} (hσ_over : σ ∈ S.termsOver c t c₁) (hσ'_over : σ' ∈ S.termsOver c' t' c₁') :
+    γ ∈ S.termsOver c₁ s c₁' ↔ σ * γ * σ'⁻¹ ∈ S.termsOver c (t * s * t'⁻¹) c' :=
+  ⟨fun hγ ↦ termsOver.mul (.mul hσ_over hγ) (.inv hσ'_over),
+    fun hγ ↦ by simpa using termsOver.mul (.inv hσ_over) (.mul hγ hσ'_over)⟩
 
 /-! ### The unipotent transformation law -/
 

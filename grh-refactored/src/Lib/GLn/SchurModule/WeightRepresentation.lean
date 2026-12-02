@@ -1,6 +1,6 @@
 module
 
-public import Lib.GLn.SchurModule.SchurOrthogonality
+public import Lib.DiscreteSeries.UnitaryLieActions.SchurOrthogonality
 public import Lib.Adelic.Unitary.StandardSpaces
 
 /-!

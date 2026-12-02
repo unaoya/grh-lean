@@ -87,9 +87,9 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 
 
 /-- Suppose that for every index `a` the frame and its image under `γ` have a common vector that is
 a combination of their vectors up to `a`, with coefficient `1` at `a` in both
-(`PairOccursAt`). Then `γ` lies in the Bessel subgroup. -/
-lemma mem_besselS_of_pairOccursAt {γ : S.G E}
-    (h_pairs : ∀ a : Fin (𝔰.ϱ + 1), PairOccursAt γ 1 1 a) : γ ∈ besselS := by
+(`HasCommonFrameLeadingCoeffsAt`). Then `γ` lies in the Bessel subgroup. -/
+lemma mem_besselS_of_hasCommonFrameLeadingCoeffsAt {γ : S.G E}
+    (h_pairs : ∀ a : Fin (𝔰.ϱ + 1), HasCommonFrameLeadingCoeffsAt γ 1 1 a) : γ ∈ besselS := by
   -- By induction on `b`, the vector `γ e_b` is `e_b` plus earlier frame vectors.
   have h_col (j : 𝔰.BesselIndex) (b : Fin (𝔰.ϱ + 1)) (hb : b.val ≤ BesselIndex.level j) :
       frameImage (γ : GL 𝔰.BesselIndex E).val j b = frameImage 1 j b := by
@@ -105,10 +105,10 @@ lemma mem_besselS_of_pairOccursAt {γ : S.G E}
       ← mulVec_apply_eq_of_eq_zero_of_lt h_one (fun a ha ↦ (h_zero a ha).1) hx, hxy]
   exact Filling.mem_besselS_iff_frameImage.2 h_col
 
-/-- If the first frame vector satisfies `ζ e₁ = γ e₁` in the form of `PairOccursAt` at the
+/-- If the first frame vector satisfies `ζ e₁ = γ e₁` in the form of `HasCommonFrameLeadingCoeffsAt` at the
 index `0`, then `ζ` is the diagonal entry of `γ` at `e₁`. -/
-lemma PairOccursAt.apply_besselFrame_zero {γ : S.G E} {ζ : E}
-    (h_pair : PairOccursAt γ ζ 1 0) :
+lemma HasCommonFrameLeadingCoeffsAt.apply_besselFrame_zero {γ : S.G E} {ζ : E}
+    (h_pair : HasCommonFrameLeadingCoeffsAt γ ζ 1 0) :
     (γ : GL 𝔰.BesselIndex E).val (𝔰.besselFrame 0) (𝔰.besselFrame 0) = ζ := by
   obtain ⟨x, y, hxy, hx, hy, h_zero⟩ := h_pair
   simpa [mulVec_eq_sum, Fin.sum_univ_succ, hx, hy, h_zero, Matrix.one_apply] using
@@ -117,9 +117,9 @@ lemma PairOccursAt.apply_besselFrame_zero {γ : S.G E} {ζ : E}
 /-- Let `ζ ζ̄ = 1`. If the frame and its image under `γ` have common vectors with leading
 coefficients `ζ` and `1` at every index, then `ζ⁻¹ γ` lies in the Bessel subgroup. -/
 lemma scalarIsometry_inv_mul_mem_besselS {γ : S.G E} {ζ : E} (hζ : ζ * star ζ = 1)
-    (h_pairs : ∀ a : Fin (𝔰.ϱ + 1), PairOccursAt γ ζ 1 a) :
+    (h_pairs : ∀ a : Fin (𝔰.ϱ + 1), HasCommonFrameLeadingCoeffsAt γ ζ 1 a) :
     (scalarIsometry (S.ratMiddle E).splitGram ζ hζ)⁻¹ * γ ∈ (S.ratMiddle E).besselS := by
-  refine mem_besselS_of_pairOccursAt fun a ↦ ?_
+  refine mem_besselS_of_hasCommonFrameLeadingCoeffsAt fun a ↦ ?_
   obtain ⟨x, y, hxy, hx, hy, h_zero⟩ := h_pairs a
   refine ⟨star ζ • x, y, ?_, by simp [hx, mul_comm, hζ], hy, fun b hb ↦ by simp [h_zero b hb]⟩
   have h_smul : frameImage (star ζ • (γ : GL 𝔰.BesselIndex E).val) =
@@ -187,7 +187,7 @@ leading coefficients `ζ`, `1` at every index. Then there is an integral `ζ` wi
 that `γ` lies in `ζ` times the Bessel subgroup and `s` in `ζ` times the reduction of the Bessel
 subgroup (`InScalarCoset`). -/
 lemma firstFrameDiagonalEntry_spec {γ : S.G E} {c c' : S.Classes} {s : S.ResidueGL}
-    (hγ : γ ∈ S.termsOver c s c') (h_pair : NormOnePairOccursFrom 0 γ) :
+    (hγ : γ ∈ S.termsOver c s c') (h_pair : HasNormOneCommonFrameTail 0 γ) :
     let ζ := firstFrameDiagonalEntry γ
     ∃ (hζ : ζ * star ζ = 1) (h_int : (ζ : 𝔸f E) ∈ Ô E),
       (scalarIsometry (S.ratMiddle E).splitGram ζ hζ)⁻¹ * γ ∈ besselS ∧
@@ -196,7 +196,7 @@ lemma firstFrameDiagonalEntry_spec {γ : S.G E} {c c' : S.Classes} {s : S.Residu
     ∃ k : S.latticeStabilizer, S.reduction k = s ∧ (k : S.GFin) = S.translateByClassReps c c' γ :=
       hγ
   obtain ⟨ζ, hζ, h_flag⟩ : ∃ ζ : E, ζ * star ζ = 1 ∧
-    ∀ a : Fin (𝔰.ϱ + 1), 0 ≤ a.val → PairOccursAt γ ζ 1 a := h_pair
+    ∀ a : Fin (𝔰.ϱ + 1), 0 ≤ a.val → HasCommonFrameLeadingCoeffsAt γ ζ 1 a := h_pair
   have h_entry : firstFrameDiagonalEntry γ = ζ := (h_flag 0 bot_le).apply_besselFrame_zero
   dsimp only
   rw [h_entry]
@@ -247,18 +247,18 @@ lemma apply_besselFrame_zero_of_mem_reducedImage {t : S.ResidueGL} (ht : t ∈ S
 
 /-- Let `s` coincide, at the chosen places above `p_i`, with an element `t` of the reduction of the
 Bessel subgroup. Then modulo each such place `w`, and modulo its conjugate (`isConj = true`), the
-span of the frame and its image under `s` share a nonzero vector (`MeetsAt`), namely the first
+span of the frame and its image under `s` share a nonzero vector (`HasNonzeroFrameIntersectionAt`), namely the first
 frame vector. -/
-lemma meetsAt_of_eq_of_mem_reducedImage {s t : S.ResidueGL} (ht : t ∈ S.reducedImage besselS)
+lemma hasNonzeroFrameIntersectionAt_of_eq_of_mem_reducedImage {s t : S.ResidueGL} (ht : t ∈ S.reducedImage besselS)
     {i : Fin 2} (hs : s i = t i) (w : S.chosenPlaces i) (isConj : Bool) :
-    S.MeetsAt s (⟨i, w⟩, isConj) := by
+    S.HasNonzeroFrameIntersectionAt s (⟨i, w⟩, isConj) := by
   obtain ⟨k, hk, rfl⟩ : ∃ k : S.latticeStabilizer, (k : S.GFin) ∈ besselS ∧ S.reduction k = t := ht
-  have h_action : S.actionAt s (⟨i, w⟩, isConj) = S.actionAt (S.reduction k) (⟨i, w⟩, isConj) := by
-    simp only [actionAt, hs]
+  have h_action : S.residueActionAtPlace s (⟨i, w⟩, isConj) = S.residueActionAtPlace (S.reduction k) (⟨i, w⟩, isConj) := by
+    simp only [residueActionAtPlace, hs]
   refine ⟨Pi.single 0 1, Pi.single 0 1, by simp, funext fun j ↦ ?_⟩
   have h_col : (k : S.GFin).val j (𝔰.besselFrame 0) = if j = 𝔰.besselFrame 0 then 1 else 0 := by
     rw [apply_besselFrame_zero_of_mem_besselS hk j, Matrix.one_apply]
-  rw [h_action, actionAt_reduction, mulVec_single_one, mulVec_single_one]
+  rw [h_action, residueActionAtPlace_reduction, mulVec_single_one, mulVec_single_one]
   obtain rfl | hj := eq_or_ne j (𝔰.besselFrame 0)
   · simp [h_col, ← Submonoid.one_def, Matrix.one_apply]
   · simp [hj, h_col, ← ZeroMemClass.zero_def]
@@ -332,10 +332,10 @@ def AvoidsScalarCosets (S : BesselSeriesData E 𝔰) (Ω : Set S.ResidueGL) : Pr
 Then no `γ` off the Bessel subgroup that lies over a block `(c, s, c')` with `s ∈ Ω` has a norm-one
 pair occurring from level `0`: such a `γ` is `ζ` times an element of the Bessel subgroup, and
 `ζ = 1`. -/
-lemma AvoidsScalarCosets.not_normOnePairOccursFrom_zero {Ω : Set S.ResidueGL}
+lemma AvoidsScalarCosets.not_hasNormOneCommonFrameTail_zero {Ω : Set S.ResidueGL}
     (hΩ : S.AvoidsScalarCosets Ω)
     (γ : S.G E) (h_off : γ ∈ ((S.ratMiddle E).besselS : Set (S.G E))ᶜ) (c c' : S.Classes)
-    (s : S.ResidueGL) (hs : s ∈ Ω) (hγ : γ ∈ S.termsOver c s c') : ¬NormOnePairOccursFrom 0 γ := by
+    (s : S.ResidueGL) (hs : s ∈ Ω) (hγ : γ ∈ S.termsOver c s c') : ¬HasNormOneCommonFrameTail 0 γ := by
   intro h_pair
   obtain ⟨hζ, h_int, hγ₀, h_coset⟩ := firstFrameDiagonalEntry_spec hγ h_pair
   have h_one : firstFrameDiagonalEntry γ = 1 :=
@@ -344,8 +344,8 @@ lemma AvoidsScalarCosets.not_normOnePairOccursFrom_zero {Ω : Set S.ResidueGL}
 
 /-- An element `γ` of the Bessel subgroup has a norm-one pair occurring from level `0`: at every
 index, the frame and its image under `γ` have a common vector with both leading coefficients `1`. -/
-lemma normOnePairOccursFrom_zero_of_mem_besselS {γ : S.G E} (hγ : γ ∈ besselS) :
-    NormOnePairOccursFrom 0 γ := by
+lemma hasNormOneCommonFrameTail_zero_of_mem_besselS {γ : S.G E} (hγ : γ ∈ besselS) :
+    HasNormOneCommonFrameTail 0 γ := by
   refine ⟨1, by simp, fun a _ ↦ ?_⟩
   -- The vector `γ e_a` is `e_a` plus earlier frame vectors.
   let F : Matrix 𝔰.BesselIndex (Fin (𝔰.ϱ + 1)) E := frameImage (γ : GL 𝔰.BesselIndex E).val
@@ -537,25 +537,25 @@ lemma AvoidsScalarCosets.amplitudeSum_compl_besselS_eq [HasPrimitiveRoot5040 E] 
     (hs : s ∈ Ω) (c c' : S.Classes) :
     S.amplitudeSum side (S.ratMiddle E).besselSᶜ c s c' =
       S.amplitudeSum side S.remainingTerms c s c' := by
-  -- The terms off `R₀` and `Γ*` whose characters do not agree (`CharsAgree` fails) form a stable
+  -- The terms off `R₀` and `Γ*` whose characters do not agree (`UnipotentCharAgreesOnConjugateIntersection` fails) form a stable
   -- set with sum `0`. One whose characters agree has a norm-one pair occurring from level `0`, so
   -- lies over no block at `s`.
   set offBessel : Set (S.G E) := ((S.ratMiddle E).besselS : Set (S.G E))ᶜ
-  set agreeing : Set (S.G E) := {γ | S.CharsAgree γ}
+  set agreeing : Set (S.G E) := {γ | S.UnipotentCharAgreesOnConjugateIntersection γ}
   have h_sub : offBessel ∩ S.remainingTerms = S.remainingTerms :=
     Set.inter_eq_right.2 fun γ hγ h_mem ↦
-      (normOnePairOccursFrom_zero_of_mem_besselS h_mem).notMem_remainingTerms hγ
+      (hasNormOneCommonFrameTail_zero_of_mem_besselS h_mem).notMem_remainingTerms hγ
   have h_stable : S.IsStable (offBessel ∩ S.remainingTermsᶜ ∩ agreeingᶜ) := fun u hu u' hu' γ ↦ by
     simp only [Set.mem_inter_iff, Set.mem_compl_iff S.remainingTerms, Set.mem_compl_iff agreeing]
     rw [isStable_compl_besselS u hu u' hu' γ, isStable_remainingTerms u hu u' hu' γ]
     simp only [offBessel, agreeing, Set.mem_ofPred_eq,
-      charsAgree_mul_mul_iff_of_mem_besselU (inv_mem hu) hu']
+      unipotentCharAgreesOnConjugateIntersection_mul_mul_iff_of_mem_besselU (inv_mem hu) hu']
   have h_disagree : S.amplitudeSum side (offBessel ∩ S.remainingTermsᶜ ∩ agreeingᶜ) c s c' = 0 :=
-    amplitudeSum_eq_zero_of_not_charsAgree h_stable (fun γ hγ ↦ hγ.2) c s c'
+    amplitudeSum_eq_zero_of_not_unipotentCharAgreesOnConjugateIntersection h_stable (fun γ hγ ↦ hγ.2) c s c'
   have h_empty : IsEmpty ↥(offBessel ∩ S.remainingTermsᶜ ∩ agreeing ∩ S.termsOver c s c') :=
     ⟨fun ⟨γ, ⟨⟨h_off, h_out⟩, h_agree⟩, h_over⟩ ↦
-      hΩ.not_normOnePairOccursFrom_zero γ h_off c c' s hs h_over
-      (CharsAgree.normOnePairOccursFrom_zero h_agree h_out)⟩
+      hΩ.not_hasNormOneCommonFrameTail_zero γ h_off c c' s hs h_over
+      (UnipotentCharAgreesOnConjugateIntersection.hasNormOneCommonFrameTail_zero h_agree h_out)⟩
   have h_agree : S.amplitudeSum side (offBessel ∩ S.remainingTermsᶜ ∩ agreeing) c s c' = 0 :=
     tsum_empty
   rw [amplitudeSum_eq_inter_compl_add_inter offBessel S.remainingTerms, h_sub,
@@ -636,17 +636,17 @@ theorem sqrt_secondMoment_compl_besselS_le [HasPrimitiveRoot5040 E] [S.HasLevelA
 /-- Let `E` contain a primitive `5040`-th root of unity and let the filling `S` be admissible
 (`HasLevelAndSizeBounds`). Let `s` coincide, at the chosen places above `p_i = levelPrime i`, with an element
 `t` of `reducedImage besselS`, the reduction of the Bessel subgroup. Then the product of the norms
-`p_i` of these places and their conjugates is at most `meetNorm s`, the product of the norms of the
+`p_i` of these places and their conjugates is at most `frameIntersectionPlaceNormProd s`, the product of the norms of the
 places at which `s` meets, as `s` meets at each of them. -/
-lemma prod_levelPrime_le_meetNorm_of_eq [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
+lemma prod_levelPrime_le_frameIntersectionPlaceNormProd_of_eq [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
     {s t : S.ResidueGL} (ht : t ∈ S.reducedImage besselS) {i : Fin 2} (hs : s i = t i) :
-    ∏ _ : S.chosenPlaces i × Bool, S.levelPrime i ≤ S.meetNorm s := by
+    ∏ _ : S.chosenPlaces i × Bool, S.levelPrime i ≤ S.frameIntersectionPlaceNormProd s := by
   classical
   let φ (p : S.chosenPlaces i × Bool) : (Σ j, S.chosenPlaces j) × Bool := (⟨i, p.1⟩, p.2)
   have hφ : φ.Injective := fun p p' h ↦ by simpa [φ, Prod.ext_iff] using h
-  have h_meet : ∀ p ∈ univ.image φ, S.MeetsAt s p :=
-    forall_mem_image.2 fun p _ ↦ meetsAt_of_eq_of_mem_reducedImage ht hs p.1 p.2
-  exact (prod_image hφ.injOn).symm.trans_le (prod_le_meetNorm h_meet)
+  have h_meet : ∀ p ∈ univ.image φ, S.HasNonzeroFrameIntersectionAt s p :=
+    forall_mem_image.2 fun p _ ↦ hasNonzeroFrameIntersectionAt_of_eq_of_mem_reducedImage ht hs p.1 p.2
+  exact (prod_image hφ.injOn).symm.trans_le (prod_le_frameIntersectionPlaceNormProd h_meet)
 
 /-- The set of the `s` that coincide with an element of `R̄₀`, the reduction of the Bessel subgroup,
 at the chosen places above `p_i` avoids the cosets `ζ R̄₀` with `ζ ≠ 1`: such an `s` fixes the first
@@ -696,10 +696,10 @@ theorem secondMoment_compl_besselS_le [HasPrimitiveRoot5040 E] [hS : S.HasLevelA
   let meetBound := S.levelPrime i ^ (Core.numInfPlaces E * 2)
   have h_meetBound_ne : meetBound ≠ 0 :=
     pow_ne_zero _ (S.levelPrime_prime_and_ne i).1.ne_zero
-  have h_meet : ∀ s ∈ Ω, meetBound ≤ S.meetNorm s := by
+  have h_meet : ∀ s ∈ Ω, meetBound ≤ S.frameIntersectionPlaceNormProd s := by
     rintro s ⟨t, ht, hs⟩
     simpa only [meetBound, prod_const, card_univ, Fintype.card_prod, S.card_chosenPlaces,
-      Fintype.card_bool] using prod_levelPrime_le_meetNorm_of_eq ht hs
+      Fintype.card_bool] using prod_levelPrime_le_frameIntersectionPlaceNormProd_of_eq ht hs
   -- With `m = k f`, `meetBound ≥ (M / b)^f` and `𝒟_main ≤ (M / b⁶)^m 𝒟_id`, the sums over links
   -- give at most `(b³ / M)^m (M / b⁶)^m 𝒟_id = b^(-3m) 𝒟_id`.
   have h_links : (S.b ^ (2 * Core.numInfPlaces E) / meetBound) ^ 𝔰.k * S.mainSecondMoment ≤
@@ -728,7 +728,7 @@ theorem secondMoment_compl_besselS_le [HasPrimitiveRoot5040 E] [hS : S.HasLevelA
           (√((S.b ^ 40)⁻¹ * S.identitySecondMoment) +
             √(S.identitySecondMoment / S.b ^ (𝔰.k * Core.numInfPlaces E))) :=
         sqrt_secondMoment_compl_besselS_le_add_sqrt (avoidsScalarCosets_setOf_exists_apply_eq i)
-          (by positivity) (secondMoment_sub_cut_le _) (linkSecondMoment_le_of_le_meetNorm h_meetBound_ne h_meet)
+          (by positivity) (secondMoment_sub_cut_le _) (linkSecondMoment_le_of_le_frameIntersectionPlaceNormProd h_meetBound_ne h_meet)
       _ ≤ (S.b ^ 20)⁻¹ * √S.identitySecondMoment +
           ((S.b ^ 20)⁻¹ * √S.identitySecondMoment + (S.b ^ 20)⁻¹ * √S.identitySecondMoment) :=
         add_le_add ((Real.sqrt_le_sqrt h_links).trans (sqrt_inv_pow_mul_identitySecondMoment_le h_exp))

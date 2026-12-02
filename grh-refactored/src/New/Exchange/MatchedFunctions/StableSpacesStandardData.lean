@@ -21,7 +21,7 @@ otherwise.
 * `New.Exchange.IsEquivariantLift.shearInvariant_stdColDatum`: the partial means
   (`New.Space.Splitting.partialMean`) of the coefficients of the image of the standard datum of the
   frame are invariant under the local shears along one more isotropic line.
-* `New.Exchange.IsSelfDualOrNonrepresentedPair`, `New.Space.Splitting.VanishesAtSelfDual`: the pairs of an index
+* `New.Exchange.IsSelfDualOrNonrepresentedPair`, `New.Space.Splitting.CentreCoeffVanishesOnSelfDualOrNonrepresented`: the pairs of an index
   and a Levi component at which vanishing at self-dual lattices is tested, and that vanishing.
 * `New.Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched`: `𝒟` vanishes on every locally
   constant datum with a matched function, once the image of the standard datum of the frame vanishes
@@ -56,39 +56,57 @@ variable {F a b m n : Type} [V : SemilocalField F] [Fintype a] [Fintype b] [Deci
 
 /-- The integral basis with column blocks `L, K, I`, reindexed by `σ`. The choice of order
 here puts the block paired with `dualL` first. A frame also admits the order `K, I, L`, with
-dual rows in the corresponding order. -/
-noncomputable def IntegralFrame.orderedBasisMatrix (A : IntegralFrame F n m b)
+dual rows in the corresponding order.
+The former name `orderedBasisMatrix` referred to moving the block paired with `dualL` to the front. -/
+noncomputable def IntegralFrame.basisMatrixLKI (A : IntegralFrame F n m b)
     (σ : b ⊕ b ⊕ m ≃ n) : Matrix n n F :=
   (A.L.fromCols (A.K.fromCols A.I)).submatrix id σ.symm
 
-/-- The value of `χ` on the determinant of the ordered integral basis `(L, K, I)`. -/
-noncomputable def IntegralFrame.rowDatumScalar (A : IntegralFrame F n m b) (χ : MulChar F ℂ)
+/-- Rows of the dual integral basis in order L, K, I, reindexed by the same equivalence. -/
+noncomputable def IntegralFrame.dualBasisMatrixLKI (A : IntegralFrame F n m b)
+    (σ : b ⊕ b ⊕ m ≃ n) : Matrix n n F :=
+  (A.dualL.fromRows (A.dualK.fromRows A.dualI)).submatrix σ.symm id
+
+/-- The determinant of the integral basis in order L, K, I is a unit of the integers. -/
+lemma IntegralFrame.isIntegralUnit_det_basisMatrixLKI (A : IntegralFrame F n m b)
+    (σ : b ⊕ b ⊕ m ≃ n) : IsIntegralUnit (A.basisMatrixLKI σ).det := by
+  classical
+  have h := A.blockRelations
+  have hP : IsIntMatrix O (A.basisMatrixLKI σ) := fun i ↦
+    σ.surjective.forall.2 (by simp [IntegralFrame.basisMatrixLKI, h.isIntMatrix_L i,
+      h.isIntMatrix_K i, h.isIntMatrix_I i])
+  have hQ : IsIntMatrix O (A.dualBasisMatrixLKI σ) :=
+    σ.surjective.forall.2 (by simpa [IntegralFrame.dualBasisMatrixLKI] using
+      ⟨h.isIntMatrix_dualL, h.isIntMatrix_dualK, h.isIntMatrix_dualI⟩)
+  have hQP : A.dualBasisMatrixLKI σ * A.basisMatrixLKI σ = 1 := by
+    simp [IntegralFrame.basisMatrixLKI, IntegralFrame.dualBasisMatrixLKI,
+      ↓fromRows_mul_fromCols, ← submatrix_mul, h.dualL_mul_L, h.dualL_mul_K, h.dualL_mul_I,
+      h.dualK_mul_L, h.dualK_mul_K, h.dualK_mul_I, h.dualI_mul_L, h.dualI_mul_K, h.dualI_mul_I]
+  exact (isPrimitiveMatrix_iff_int_and_unit_det.1 ⟨hP, _, hQ, hQP⟩).2
+
+/-- The value of `χ` on the determinant of the ordered integral basis `(L, K, I)`.
+The former name `rowDatumScalar` referred to its use in the standard row datum. -/
+noncomputable def IntegralFrame.basisDetCharacterValue (A : IntegralFrame F n m b) (χ : MulChar F ℂ)
     (σ : b ⊕ b ⊕ m ≃ n) : ℂ :=
-  χ (A.orderedBasisMatrix σ).det
+  χ (A.basisMatrixLKI σ).det
 
 /-- The frame determinant gives the norm factor and the scalar relating the row and frame data. -/
-lemma IntegralFrame.rowDatumScalar_spec (A : IntegralFrame F n m b) (σ : b ⊕ b ⊕ m ≃ n) :
-    let c := A.rowDatumScalar χ σ
+lemma IntegralFrame.basisDetCharacterValue_spec (A : IntegralFrame F n m b) (σ : b ⊕ b ⊕ m ≃ n) :
+    let c := A.basisDetCharacterValue χ σ
     ‖c‖ = 1 ∧ stdRowDatum σ χ A.dualL =
       A.stdDatum fun x : Matrix (b ⊕ m) (b ⊕ m) F ↦ c * invOnUnits χ x.det := by
   classical
   -- Multiply `(dualL; x)` by the integral basis `P = (L K I)`, of unit determinant: the product is
   -- block triangular with diagonal blocks `1` and `x * (K I)`. The constant is `χ (det P)`.
-  obtain ⟨hL', hI', hK, hL, hK', hI, hK'K, hI'K, hL'K, hK'I, hI'I, hL'I, hK'L, hI'L, hL'L⟩ :=
-    A.blockRelations
-  let P : Matrix n n F := (A.L.fromCols (A.K.fromCols A.I)).submatrix id σ.symm
-  let Q : Matrix n n F := (A.dualL.fromRows (A.dualK.fromRows A.dualI)).submatrix σ.symm id
-  have hP : IsIntMatrix O P := fun i ↦ σ.surjective.forall.2 (by simp [P, hL i, hK i, hI i])
-  have hQ : IsIntMatrix O Q := σ.surjective.forall.2 (by simpa [Q] using ⟨hL', hK', hI'⟩)
-  have hQP : Q * P = 1 := by simp [P, Q, ↓fromRows_mul_fromCols, ← submatrix_mul, *]
-  have h_unit : IsIntegralUnit P.det :=
-    (isPrimitiveMatrix_iff_int_and_unit_det.1 ⟨hP, Q, hQ, hQP⟩).2
+  have h := A.blockRelations
+  have h_unit := A.isIntegralUnit_det_basisMatrixLKI σ
   refine ⟨hχ.norm_eq_one h_unit, funext fun x ↦ if_congr ?_ ?_ rfl⟩
   · -- the square matrix with rows `dualL` and `x` is integral exactly when `x` is
-    exact σ.surjective.forall.trans (by simp [IsIntMatrix, hL' _])
+    exact σ.surjective.forall.trans (by simp [IsIntMatrix, h.isIntMatrix_dualL _])
   · -- its determinant times `det P` is `det (x * (K I))`
     rw [invOnUnits_eq_mul_of_unit h_unit]
-    simp [IntegralFrame.rowDatumScalar, IntegralFrame.orderedBasisMatrix, P, hL'K, hL'I, hL'L, ↓fromRows_mul_fromCols, ← det_mul, ← submatrix_mul]
+    simp [IntegralFrame.basisDetCharacterValue, IntegralFrame.basisMatrixLKI, h.dualL_mul_K,
+      h.dualL_mul_I, h.dualL_mul_L, ↓fromRows_mul_fromCols, ← det_mul, ← submatrix_mul]
 
 /-- Let χ be tame (χ⁻¹ on the units of O is a primitive character of the finite ring O/ϖO) and let Ψ
 be locally constant with a matched function Φ for χ over O (`AreMatched`: for k in GL_n(O), Φ at the
@@ -155,23 +173,43 @@ lemma match_mul_stdColDatum_translate (hΦΨ : AreMatched V.O e χ Φ Ψ) {p : M
   simp [h_norm, field]
 
 /-- When `s * x = 1`, the matrix `D₀ = 1 - x * (s - ϖ ^ c • s)` satisfies
-`D₀ * x = ϖ ^ c • x`. It fixes each vector in the kernel of `s`. -/
-noncomputable def matchingDatumDilationMatrix (c : ℕ) (x : Matrix n b F) (s : Matrix b n F) :
+`D₀ * x = ϖ ^ c • x`. It fixes each vector in the kernel of `s`.
+The former name `matchingDatumDilationMatrix` referred to its role in averaging matched data. -/
+noncomputable def frameDilationMatrix (c : ℕ) (x : Matrix n b F) (s : Matrix b n F) :
     Matrix n n F :=
   1 - x * (s - V.ϖ ^ c • s)
 
 /-- The dilation matrix is invertible when the supplied row matrix is a left inverse. -/
-lemma isUnit_det_matchingDatumDilationMatrix (c : ℕ) {x : Matrix n b F}
-    {s : Matrix b n F} (hsx : s * x = 1) : IsUnit (matchingDatumDilationMatrix c x s).det := by
-  simp [matchingDatumDilationMatrix, ↓det_one_sub_mul_comm x, hsx, Matrix.sub_mul]
+lemma isUnit_det_frameDilationMatrix (c : ℕ) {x : Matrix n b F}
+    {s : Matrix b n F} (hsx : s * x = 1) : IsUnit (frameDilationMatrix c x s).det := by
+  simp [frameDilationMatrix, ↓det_one_sub_mul_comm x, hsx, Matrix.sub_mul]
 
 /-- The dilation in the averaging argument for the standard datum is
-`(ϖ ^ c)⁻¹ • D₀`, with `D₀ = matchingDatumDilationMatrix c x s`.
-It fixes `x` and scales each vector in the kernel of `s` by `(ϖ ^ c)⁻¹`. -/
-noncomputable def matchingDatumDilation (c : ℕ) {x : Matrix n b F} {s : Matrix b n F}
+`(ϖ ^ c)⁻¹ • D₀`, with `D₀ = frameDilationMatrix c x s`.
+It fixes `x` and scales each vector in the kernel of `s` by `(ϖ ^ c)⁻¹`.
+The former name `matchingDatumDilation` referred to this kernel scaling in the matching average. -/
+noncomputable def kernelDilation (c : ℕ) {x : Matrix n b F} {s : Matrix b n F}
     (hsx : s * x = 1) : GL n F :=
-  (V.ϖ ^ c)⁻¹ • GeneralLinearGroup.mk'' (matchingDatumDilationMatrix c x s)
-    (isUnit_det_matchingDatumDilationMatrix c hsx)
+  (V.ϖ ^ c)⁻¹ • GeneralLinearGroup.mk'' (frameDilationMatrix c x s)
+    (isUnit_det_frameDilationMatrix c hsx)
+
+/-- The kernel dilation fixes the supplied frame. -/
+lemma kernelDilation_mul_frame (c : ℕ) {x : Matrix n b F} {s : Matrix b n F}
+    (hsx : s * x = 1) : (kernelDilation c hsx).val * x = x := by
+  have hd : (kernelDilation c hsx).val = (V.ϖ ^ c)⁻¹ • (1 - x * (s - V.ϖ ^ c • s)) := rfl
+  simp [hd, hsx, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_assoc]
+
+-- Right translation of the compact averaging group by q gives the same average.
+omit [Fintype b] [DecidableEq b] in
+private lemma integral_norm_intGL_translate [CompactSpace (intGL n V.O)]
+    (f : Matrix n b F → ℂ) (d : GL n F) (q : intGL n V.O) (y : Matrix n b F) :
+    (∫ k : intGL n V.O, ‖f ((d * k : GL n F).val * ((q : GL n F).val * y))‖ ∂.haar) =
+      ∫ k : intGL n V.O, ‖f ((d * k : GL n F).val * y)‖ ∂.haar := by
+  calc
+    _ = ∫ k : intGL n V.O, ‖f ((d * ↑(k * q) : GL n F).val * y)‖ ∂.haar := by
+      simp [Matrix.mul_assoc]
+    _ = _ := integral_mul_right_eq_self (μ := Measure.haar)
+      (fun k : intGL n V.O ↦ ‖f ((d * k : GL n F).val * y)‖) q
 
 /-- Let χ be tame and let P be a GL_n(F)-stable space of functions on n × b matrices that are
 locally constant, compactly supported and zero outside a set U. Suppose that P contains
@@ -191,7 +229,7 @@ lemma match_mem_of_stdColDatum
   -- `d` fixes `x` and expands the kernel of `s` by `ϖ ^ (-c)`, where `Ψ` is invariant mod `ϖ ^ c`.
   -- The average lies in `P` and is a positive multiple of `Ψ`.
   obtain ⟨c, hc⟩ := exists_pow_smul_translation_invariant hΨ hΦΨ
-  let d := matchingDatumDilation c hsx
+  let d := kernelDilation c hsx
   have hd : d.val = (V.ϖ ^ c)⁻¹ • (1 - x * (s - V.ϖ ^ c • s)) := rfl
   have : CompactSpace (intGL n V.O) := isCompact_iff_compactSpace.1 (isCompact_intGL isCompact_O)
   have h_translates :
@@ -207,14 +245,14 @@ lemma match_mem_of_stdColDatum
     obtain ⟨j, hj, rfl⟩ := (isValuationPair.exists_firstCols_iff e).2 ⟨hx, s, hs, hsx⟩
     -- Substitute `k * (j / l)` for `k`: the Haar measure is right invariant.
     let q : intGL n V.O := ⟨j / l, div_mem hj hl⟩
-    calc I (firstCols e l)
-        = ∫ k : intGL n V.O, ‖p ((d * ↑(k * q) : GL n F).val * firstCols e l)‖ ∂.haar :=
-          (integral_mul_right_eq_self _ _).symm
-      _ = I (firstCols e j) := by simp [I, q, mul_firstCols, Matrix.mul_assoc]
+    have hq : (q : GL n F).val * firstCols e l = firstCols e j := by
+      simp [q, mul_firstCols]
+    rw [← hq]
+    exact (integral_norm_intGL_translate p d q (firstCols e l)).symm
   have h_one : p ((d * (1 : intGL n V.O) : GL n F).val * x) ≠ 0 := by
     -- the value is `r x`, as `d * x = x` and `s * x = 1`
-    simp [hd, hp_eq, hsx, hx, hr, invOnUnits, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_assoc,
-      stdColDatum]
+    have hdx : d.val * x = x := kernelDilation_mul_frame c hsx
+    simp [hdx, hp_eq, hsx, hx, hr, invOnUnits, stdColDatum]
   have h_pos : 0 < I x :=
     (h_translates.comp fun f ↦ ‖f x‖).continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero
       (.of_compactSpace _) (fun _ ↦ norm_nonneg _) (norm_ne_zero_iff.2 h_one)
@@ -237,15 +275,19 @@ lemma match_mem_of_stdColDatum
   exact integral_mem_of_isLocallyConstant .haar
     (h_translates.comp fun f y ↦ (‖f y‖ * Ψ y : ℂ)) h_mem
 
+/-- The standard column datum after the shear determined by the integral frame. -/
+noncomputable def IntegralFrame.stdColDatumShear (A : IntegralFrame F n m b) (χ : MulChar F ℂ)
+    (z : Matrix b b F) (y : Matrix n b F) : ℂ :=
+  stdColDatum χ A.dualK (y + A.L * z * (A.dualK * y))
+
 omit [TameLocalChar χ] in
 /-- An integral frame A is an integral n × n basis cut into column blocks K, I, L (K and L are
 n × b), with integral inverse cut into row blocks K', I', L'; thus K' K = L' L = 1 and
-K' L = L' K = 0. The shear y ↦ y + L z K' y by an integral z fixes the standard datum of K', which
-is χ⁻¹(det K' y) at integral y with det K' y a unit of O, and 0 elsewhere. -/
+K' L = L' K = 0. In particular K' (y + L z K' y) = K' y. If z is integral the shear also preserves
+integrality of y, so it fixes the standard datum χ⁻¹(det K' y) with its integral support. -/
 lemma IntegralFrame.stdColDatum_shear_of_isIntMatrix (A : IntegralFrame F n m b)
     {z : Matrix b b F} (hz : IsIntMatrix O z) :
-    (fun y : Matrix n b F ↦ stdColDatum χ A.dualK (y + A.L * z * (A.dualK * y))) =
-      stdColDatum χ A.dualK := by
+    A.stdColDatumShear χ z = stdColDatum χ A.dualK := by
   classical
   have h_blocks := A.blockRelations
   funext y
@@ -257,13 +299,13 @@ lemma IntegralFrame.stdColDatum_shear_of_isIntMatrix (A : IntegralFrame F n m b)
     (h_blocks.isIntMatrix_L.mul hz).mul (h_blocks.isIntMatrix_dualK.mul hv)
   have h_int : IsIntMatrix O (y + A.L * z * (A.dualK * y)) ↔ IsIntMatrix O y :=
     ⟨fun hy ↦ by simpa [hK'y] using hy.sub (h_add _ hy), fun hy ↦ hy.add (h_add y hy)⟩
-  simp only [stdColDatum, hK'y]
+  simp only [IntegralFrame.stdColDatumShear, stdColDatum, hK'y]
   exact if_congr h_int rfl rfl
 
 /-- Let π : O → R be a homomorphism to a finite ring, η a primitive character of R, φ a primitive
 additive character of R with φ(π x) = ψ(ϖ⁻¹ x), and l a section of the reduction of matrices by π.
-If η vanishes at the determinant of the reduction of T, then the sum over b × b matrices r over R of
-η(det r) ψ(ϖ⁻¹ trace(T l(r))) is zero. -/
+The sum over b × b matrices r over R of η(det r) ψ(ϖ⁻¹ trace(T l(r))) is the finite matrix Fourier
+transform at π(T). It vanishes whenever η(det π(T)) = 0. -/
 lemma sum_mul_addChar_lift_eq_zero {R : Type} [CommRing R] [Fintype R] [DecidableEq R]
     {π : V.O →+* R} {η : MulChar R ℂ} (h_prim : IsPrimitiveMulChar η)
     {φ : AddChar R ℂ} (hφ : φ.IsPrimitive) {ψ : AddChar F ℂ}
@@ -305,10 +347,10 @@ lemma IntegralFrame.stdColDatum_mul_sub_smul (A : IntegralFrame F n m b) (r : Ma
       (.mul (fun i j ↦ (r i j).2) (h_blocks.isIntMatrix_dualK.mul hx))).sub (hx.smul ϖ_mem)
   -- With `k`, `u` the lifts of `A.dualK * x`, `A.dualL * x` to `O`, `A.dualL * y` is
   -- `r * k - ϖ • u`.
-  obtain ⟨k, hk⟩ : ∃ k : Matrix b b V.O, k.map Subtype.val = A.dualK * x :=
-    ⟨of fun i j ↦ ⟨(A.dualK * x) i j, h_blocks.isIntMatrix_dualK.mul hx i j⟩, rfl⟩
-  obtain ⟨u, hu⟩ : ∃ u : Matrix b b V.O, u.map Subtype.val = A.dualL * x :=
-    ⟨of fun i j ↦ ⟨(A.dualL * x) i j, h_blocks.isIntMatrix_dualL.mul hx i j⟩, rfl⟩
+  let k := integralMatrixOf (A.dualK * x) (h_blocks.isIntMatrix_dualK.mul hx)
+  let u := integralMatrixOf (A.dualL * x) (h_blocks.isIntMatrix_dualL.mul hx)
+  have hk : k.map Subtype.val = A.dualK * x := rfl
+  have hu : u.map Subtype.val = A.dualL * x := rfl
   let N : Matrix b b V.O := r * k - (⟨V.ϖ.1, ϖ_mem⟩ : V.O) • u
   have hN : A.dualL * y = N.map Subtype.val := by
     simp [N, hy, ← Matrix.mul_assoc, h_blocks.dualL_mul_L, ← hk, ← hu, ← Matrix.ext_iff, mul_apply,
@@ -321,6 +363,21 @@ lemma IntegralFrame.stdColDatum_mul_sub_smul (A : IntegralFrame F n m b) (r : Ma
         simp [hy_int, hN, invOnUnits_det_eq_resChar_det, stdColDatum]
     _ = hχ.resChar (r.map hχ.reduction).det * stdColDatum χ A.dualK x := by
         simp [hx, ← hk, invOnUnits_det_eq_resChar_det, hN_red, stdColDatum]
+
+open scoped Classical in
+private noncomputable def matrixSectionPreservingOne {R S : Type}
+    [Semiring R] [Semiring S] (lift : R → S) (r : Matrix b b R) : Matrix b b S :=
+  if r = 1 then 1 else r.map lift
+
+-- The same entrywise section is used except at one, where the matrix one already lifts itself.
+private lemma map_matrixSectionPreservingOne {R S : Type} [Semiring R] [Semiring S]
+    (π : S →+* R) (lift : R → S) (h_lift : RightInverse lift π) (r : Matrix b b R) :
+    (matrixSectionPreservingOne lift r).map π = r := by
+  classical
+  ext i j
+  by_cases hr : r = 1
+  · simp [matrixSectionPreservingOne, hr, one_apply, apply_ite π]
+  · simpa [matrixSectionPreservingOne, hr] using h_lift (r i j)
 
 /-- Let χ be tame, let ψ have conductor O, and let P be a GL_n(F)-stable space of locally constant,
 compactly supported functions on n × b matrices that vanish outside a set U. The standard datum of
@@ -336,11 +393,9 @@ lemma IntegralFrame.match_mem_of_isPrimitiveMatrix_vanishing
     (hP_le : P ≤ schwartzBruhat U) (hΨ : IsLocallyConstant Ψ) (hΦΨ : AreMatched V.O e χ Φ Ψ)
     (A : IntegralFrame F n m b) {ψ : AddChar F ℂ} {M : Submodule ℂ (Matrix n b F → ℂ)}
     (hψ : HasIntegralConductor ψ)
-    (h_shear_mem : ∀ z : Matrix b b F,
-      (fun y : Matrix n b F ↦ stdColDatum χ A.dualK (y + A.L * z * (A.dualK * y))) ∈ M)
+    (h_shear_mem : ∀ z : Matrix b b F, A.stdColDatumShear χ z ∈ M)
     (h_kill : ∀ f ∈ M, (∀ (T : Matrix b b F) (Λ : (Matrix n b F → ℂ) →ₗ[ℂ] ℂ),
-      (∀ z : Matrix b b F, Λ (fun y : Matrix n b F ↦
-        stdColDatum χ A.dualK (y + A.L * z * (A.dualK * y))) =
+      (∀ z : Matrix b b F, Λ (A.stdColDatumShear χ z) =
         ψ (T * z).trace • Λ (stdColDatum χ A.dualK)) →
       (IsPrimitiveMatrix O T → Λ (stdColDatum χ A.dualK) = 0) → Λ f = 0) → f ∈ P) :
     Ψ ∈ P := by
@@ -350,8 +405,7 @@ lemma IntegralFrame.match_mem_of_isPrimitiveMatrix_vanishing
   -- it lies in `P`. Its value at `-ϖ⁻¹ • y` is `stdColDatum χ A.dualL y` times the number of terms
   -- that do not vanish there; that number is not zero for `y = A.L - ϖ • A.K`, so
   -- `match_mem_of_stdColDatum` applies.
-  let S (z : Matrix b b F) (y : Matrix n b F) : ℂ :=
-    stdColDatum χ A.dualK (y + A.L * z * (A.dualK * y))
+  let S := A.stdColDatumShear χ
   -- `π : O → R` is the residue map, and `η ∘ π` is `χ⁻¹` on units and zero elsewhere.
   let R : Type := hχ.ResidueRing
   let π : V.O →+* R := hχ.reduction
@@ -366,12 +420,9 @@ lemma IntegralFrame.match_mem_of_isPrimitiveMatrix_vanishing
   obtain ⟨hφ, hφπ⟩ :=
     residueAddCharOfSection_spec lift h_lift hχ.reduction_surjective_and_eq_zero_iff.right hψ.right
   -- `l r` is a lift of `r` to `O`, with `l 1 = 1`.
-  let l (r : Matrix b b R) : Matrix b b V.O := if r = 1 then 1 else r.map lift
-  have hl (r : Matrix b b R) : (l r).map π = r := by
-    ext i j
-    by_cases hr : r = 1
-    · simp [l, hr, one_apply, apply_ite π]
-    · simpa [l, hr] using h_lift (r i j)
+  let l := matrixSectionPreservingOne (b := b) lift
+  have hl (r : Matrix b b R) : (l r).map π = r :=
+    map_matrixSectionPreservingOne π lift h_lift r
   let f (r : Matrix b b R) : Matrix n b F → ℂ := η r.det • S (V.ϖ.inv • (l r).map Subtype.val)
   have h_avg : ∑ r, f r ∈ P := by
     refine h_kill _ (sum_mem fun r _ ↦ M.smul_mem _ (h_shear_mem _)) ?_
@@ -387,14 +438,16 @@ lemma IntegralFrame.match_mem_of_isPrimitiveMatrix_vanishing
       have h_single : IsIntMatrix O (single j i a) := fun _ _ ↦ by simp [single_apply, ite_mem, ha]
       simpa [S, A.stdColDatum_shear_of_isIntMatrix h_single, h_std, trace_mul_single] using
         hΛ (single j i a)
-    obtain ⟨T₀, rfl⟩ : ∃ T₀ : Matrix b b V.O, T₀.map Subtype.val = T :=
-      ⟨of fun i j ↦ ⟨T i j, hT i j⟩, rfl⟩
+    let T₀ := integralMatrixOf T hT
+    have hT₀ : T₀.map Subtype.val = T := rfl
     -- `T` is not unimodular, so the Gauss sum of index `T` is zero.
     have h_det : η (T₀.map π).det = 0 := by
-      rw [← invOnUnits_det_eq_resChar_det, invOnUnits,
+      rw [← invOnUnits_det_eq_resChar_det, invOnUnits, hT₀,
         ite_eq_right fun h ↦ h_std (h_unit (isPrimitiveMatrix_iff_int_and_unit_det.2 ⟨hT, h⟩))]
-    exact h_sum (sum_mul_addChar_lift_eq_zero hχ.isPrimitive_resChar_and_invOnUnits_eq.left hφ hφπ
-      hl h_det)
+    refine h_sum ?_
+    rw [← hT₀]
+    exact sum_mul_addChar_lift_eq_zero hχ.isPrimitive_resChar_and_invOnUnits_eq.left hφ hφπ
+      hl h_det
   let g : GL n F := -V.ϖ⁻¹ • 1
   -- Every nonzero term of the sum at `g * y` equals `stdColDatum χ A.dualL y`.
   have h_term (y : Matrix n b F) (r : Matrix b b R) (hr : f r (g.1 * y) ≠ 0) :
@@ -412,7 +465,8 @@ lemma IntegralFrame.match_mem_of_isPrimitiveMatrix_vanishing
   -- `A.L - ϖ • A.K`.
   have h_ne_one : f 1 (g.1 * (A.L - V.ϖ.1 • A.K)) ≠ 0 := by
     -- the term `r = 1` is `stdColDatum χ A.dualK A.K = 1` there
-    simp [f, g, l, ← Units.smul_def, S, invOnUnits, hK, hK'K, hK'L, stdColDatum,
+    simp [f, g, l, matrixSectionPreservingOne, ← Units.smul_def, S,
+      IntegralFrame.stdColDatumShear, invOnUnits, hK, hK'K, hK'L, stdColDatum,
       Matrix.mul_add, Matrix.mul_sub]
   refine match_mem_of_stdColDatum hP_stable hP_le hΨ hΦΨ (hP_stable g _ h_avg)
     (hL.sub (hK.smul ϖ_mem)) hL'
@@ -483,7 +537,7 @@ lemma New.Exchange.IsEquivariantLift.apply_eq_zero_of_centreCoeff_eq_zero
   · -- The shears of the standard datum lie in `M`. The frame of `D.symm` is that of `D` with its
     -- two isotropic parts exchanged.
     obtain ⟨Λ, hΛ⟩ := h_lift.exists_linear_centreCoeff D 0 1
-    simpa [Ψ₀] using! ((hΛ Ψ₀ h_frame).2 w).1
+    simpa [Ψ₀, IntegralFrame.stdColDatumShear] using! ((hΛ Ψ₀ h_frame).2 w).1
   -- By weak approximation it suffices that `𝒟 f` vanishes at `(1, g)`, `g` trivial at
   -- `𝔠.ramifiedPlaces`, and for that, that its coefficients vanish there.
   obtain ⟨h_cont, h_left⟩ := h_lift.isAutFunction hf
@@ -511,7 +565,8 @@ lemma New.Exchange.IsEquivariantLift.apply_eq_zero_of_centreCoeff_eq_zero
   · -- `(1, g)` is `1` at `𝔠.ramifiedPlaces`, so the frame there is that of `D`.
     have h_components (x : G E r) :
         (adeleMatrix x).map (componentsAt 𝔠) = (atPlaces 𝔠.ramifiedPlaces x.2).val := rfl
-    simpa [Ψ₀, atPlaces_eq_one_of_mem_trivialOn hg, h_components] using! ((hΛ Ψ₀ h_frame).2 w).2
+    simpa [Ψ₀, IntegralFrame.stdColDatumShear, atPlaces_eq_one_of_mem_trivialOn hg, h_components]
+      using! ((hΛ Ψ₀ h_frame).2 w).2
   · exact (hΛ Ψ₀ h_frame).1.trans (h_coeff T hT hP g hg)
 
 /-- Let `S` be the set of finite places outside `𝔠.ramifiedPlaces` and its conjugate and let `e` be
@@ -560,8 +615,9 @@ if its Fourier coefficient along the centre of the unipotent radical of the para
 index `j • T` (`j` is the fixed skew element of `WeilData E`), vanishes at each point
 `D.radicalElement c z * D.levi (q, g)` of that parabolic (a radical element times the Levi element
 of `q ∈ GL_b(𝔸)` and `g ∈ U(W₁)`) for which `(T, q)` is a test pair for `V'`
-(`IsSelfDualOrNonrepresentedPair`). -/
-def New.Space.Splitting.VanishesAtSelfDual
+(`IsSelfDualOrNonrepresentedPair`).
+The former name `VanishesAtSelfDual` emphasized the tests at the self-dual lattices. -/
+def New.Space.Splitting.CentreCoeffVanishesOnSelfDualOrNonrepresented
     {E : Type} [Field E] [CMType E] [H : WeilData E] {n b m : Type}
     [Fintype n] [DecidableEq n] [Fintype b] [DecidableEq b] [Fintype m] [DecidableEq m]
     {s : n → ℤˣ} {r : m → ℤˣ} {X : Space E m r} {W₁ : Space E n s}
@@ -585,7 +641,7 @@ lemma New.Space.Splitting.centreCoeff_eq_zero_of_orthonormal
     [Fintype n] [DecidableEq n] [Fintype b] [DecidableEq b] [Fintype m] [DecidableEq m]
     {s : n → ℤˣ} {r : m → ℤˣ} {X : Space E m r} {W₁ : Space E n s} (D : X.Splitting W₁ b)
     {t' : b → ℤˣ} (V' : Space E b t') {f : G E r → ℂ} (h_aut : IsAutFunction X f)
-    (h_van : D.VanishesAtSelfDual V' f) {β : Matrix b b E} (hdet : β.det ≠ 0) {q : GL b (𝔸 E)}
+    (h_van : D.CentreCoeffVanishesOnSelfDualOrNonrepresented V' f) {β : Matrix b b E} (hdet : β.det ≠ 0) {q : GL b (𝔸 E)}
     {k : GL b (𝔸f E)} (k_int : k ∈ intGL b (Ô E))
     (h_orth : k.valᴴ * ((q.valᴴ * (β.map toAdele * q.val)).map Prod.snd * k.val) = 1)
     (l : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (g : G E s) :
@@ -823,7 +879,7 @@ theorem New.Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched
     {𝒟 : (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E r → ℂ}
     (h_lift : IsEquivariantLift 𝔠 X M 𝒟) (D : X.Splitting W₁ b) (D₁ : W₁.Splitting W Unit)
     [IsBaseAdapted D] [IsBaseAdapted D₁] {t' : b → ℤˣ} (V' : Space E b t')
-    (h_van : D.VanishesAtSelfDual V'
+    (h_van : D.CentreCoeffVanishesOnSelfDualOrNonrepresented V'
       (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL)))
     (h_frame : stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL ∈ M)
     {p : Type} [Fintype p] {σ : b ⊕ p ≃ m} {Φ : Matrix p m (LocProd 𝔠.ramifiedPlaces) → ℂ}
@@ -897,15 +953,21 @@ theorem New.Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched
   -- a unimodular hermitian matrix over `Ô E` has an integral orthonormal basis `k`
   obtain ⟨k, k_int, h_orth⟩ := exists_orthonormal_Ô ⟨Q_herm, isPrimitiveMatrix_iff.1 Q_prim⟩
   -- With `T = j • β` and `q₀ = scaleIdele • q`, the columns of `q * k` are orthonormal for `β`.
-  obtain ⟨β, rfl⟩ : ∃ β : Matrix b b E, H.j • β = T := MulAction.surjective₀ H.j_ne_zero T
+  let β : Matrix b b E := H.j⁻¹ • T
+  have hβT : H.j • β = T := smul_inv_smul₀ H.j_ne_zero T
   let q : GL b (𝔸 E) := (scaleIdele E)⁻¹ • q₀
   have h_scale_q : scaleIdele E • q = q₀ := by simp [q, smul_smul]
   have δ_eq : (scaleIdele E).1 * (toAdele H.j * star (scaleIdele E).1) = invDifferentIdele E := by
     simp [invDifferentIdele, mul_left_comm, mul_assoc]
-  have hβ_det : β.det ≠ 0 := by simpa [j_ne_zero] using hdet
+  have hβ_det : β.det ≠ 0 := fun h_zero ↦ hdet (calc
+    T.det = (H.j • β).det := congrArg Matrix.det hβT.symm
+    _ = 0 := by simp [h_zero])
+  have hQβ : Q = siegelBracket (H.j • β) q₀.val := by
+    rw [hβT, Q_eq]
   have h_orth_β : k.valᴴ * ((q.valᴴ * (β.map toAdele * q.val)).map Prod.snd * k.val) = 1 := by
-    simpa [Q_eq, ← h_scale_q, siegelBracket, δ_eq, Units.smul_def, map_smul', smul_smul, mul_assoc] using h_orth
-  simpa only [h_scale_q] using
+    simpa [hQβ, ← h_scale_q, siegelBracket, δ_eq, Units.smul_def, map_smul', smul_smul, mul_assoc]
+      using h_orth
+  simpa only [h_scale_q, hβT] using
     D.centreCoeff_eq_zero_of_orthonormal V' h_aut h_van hβ_det k_int h_orth_β l z g
 
 end StandardCoefficients

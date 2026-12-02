@@ -4,7 +4,6 @@ public import New.AutomorphicForm.FormSpaces.GoodProjection
 public import New.ThetaLift.LowerRow.RowChain
 public import New.AutomorphicForm.FormSpaces.ClassNumberBounds
 public import Mathlib.Algebra.Order.Chebyshev
-public import New.AutomorphicForm.General.ExponentialSupremum
 
 /-!
 # Translated projections and the good lift
@@ -34,7 +33,7 @@ lemma lowerChain_goodProjTranslate_apply {P : Parameters} {D : Data P} (ϑ : D.T
   -- Expand the action of `e₀` as a sum over `𝖦`; the lift turns the action of `t * s` into right
   -- translation by `firstBlockLift ϑ (t * s)` (`lowerChain_principalRep`).
   rw [D.coe_goodProjTranslate_apply]
-  simp [asAlgebraHom_eq_sum, ← Module.End.mul_apply, sum_mul, smul_mul_assoc, ← map_mul,
+  simp [asAlgebraHom_eq_sum, ← Module.End.mul_apply, sum_mul, ← map_mul,
     lowerChain_principalRep, smul_sum, mul_smul]
 
 /-- Passage to the good part keeps integrality. Let `j : ℂ → ℂ_p` be a ring homomorphism; a form is
@@ -210,6 +209,49 @@ lemma normSqAt_lowerChainAtLevel_goodProjTranslate_le (s : D.chosenGL) (σ : ℂ
 
 end
 
+/-- The squared norm of the scaled good projection is bounded by the target class count, the
+sum of the absolute values of the projection coefficients, and a pointwise bound on the lift. -/
+lemma normSqAt_goodProjTranslate_le_classCount {P : Parameters} {D : Data P} {σ : ℂ ≃+* ℂ}
+    {z : ↥(D.PrincipalForm (D.spaceY 0))} {s : D.chosenGL} {B : ℝ}
+    (hB : ∀ g : Gf D.E (D.Y D.m), weylNormSq (σ ∘ (D.lowerChain TameChar.one z).val g) ≤ exp B) :
+    (D.lowerChainAtLevel TameChar.one (D.goodProjTranslate s z).val).normSqAt σ ≤
+      Nat.card (StdClasses (lastLevel (D := D) TameChar.one)) *
+        ((Nat.card D.chosenGL : ℝ) * ∑ t : D.chosenGL, ‖σ (D.e₀.coeff t)‖) ^ 2 * exp B := by
+  classical
+  let C : ℝ := (Nat.card D.chosenGL : ℝ) * ∑ t : D.chosenGL, ‖σ (D.e₀.coeff t)‖
+  have h_value (g : Gf D.E (D.Y D.m)) :
+      √(weylNormSq (σ ∘ D.lowerChainAtLevel TameChar.one (D.goodProjTranslate s z).val g)) ≤
+        C * √(exp B) := by
+    let v (t : D.chosenGL) : WeylIndex (D.Y D.m) D.columnsY → ℂ :=
+      (lowerChain TameChar.one z).val (g * firstBlockLift TameChar.one (t * s))
+    have h_term (t : D.chosenGL) : √(weylNormSq (σ ∘ ((Nat.card D.chosenGL * D.e₀.coeff t) • v t))) ≤
+        Nat.card D.chosenGL * ‖σ (D.e₀.coeff t)‖ * √(exp B) := by
+      calc
+        _ = Nat.card D.chosenGL * ‖σ (D.e₀.coeff t)‖ * √(weylNormSq (σ ∘ v t)) := by
+          simp [-Fintype.card_pi, sqrt_sq_eq_abs]
+        _ ≤ _ := by gcongr; exact hB _
+    let w (t : D.chosenGL) := (Nat.card D.chosenGL * D.e₀.coeff t) • v t
+    have h_split : D.lowerChainAtLevel TameChar.one (D.goodProjTranslate s z).val g =
+        ∑ t : D.chosenGL, w t := by
+      rw [coe_lowerChainAtLevel_apply, lowerChain_goodProjTranslate_apply]
+      exact sum_congr (Finset.ext fun t ↦ by simp) fun _ _ ↦ rfl
+    rw [h_split]
+    calc
+      _ ≤ ∑ t : D.chosenGL, √(weylNormSq (σ ∘ w t)) :=
+        sqrt_weylNormSq_sum_le σ univ w
+      _ ≤ ∑ t : D.chosenGL, Nat.card D.chosenGL * ‖σ (D.e₀.coeff t)‖ * √(exp B) :=
+        sum_le_sum fun t _ ↦ h_term t
+      _ = C * √(exp B) := by simp only [C, ← sum_mul, ← mul_sum]
+  calc
+    _ ≤ Nat.card (StdClasses (lastLevel (D := D) TameChar.one)) * (C * √(exp B)) ^ 2 := by
+      unfold normSqAt
+      exact classSum_le_card_mul_sq h_value
+    _ = _ := by
+      rw [mul_pow, Real.sq_sqrt (exp_nonneg B), ← mul_assoc]
+      unfold C
+      congr 4
+      exact sum_congr (Finset.ext fun t ↦ by simp) fun _ _ ↦ rfl
+
 /-- Size of the good part, for the trivial twist, `σ ∈ Aut ℂ` and `s ∈ 𝖦`. The map `lowerChain` is
 the composite of the `m` lifts from forms of principal level on `Y₀` to algebraic forms on `Y_m`. If
 every value of `lowerChain TameChar.one z`, conjugated by `σ`, has squared norm at most `exp B`,
@@ -223,52 +265,30 @@ lemma normSqAt_goodProjTranslate_le {P : Parameters} {D : Data P} {σ : ℂ ≃+
     (D.lowerChainAtLevel TameChar.one (D.goodProjTranslate s z).val).normSqAt σ ≤
       exp (D.x ^ 99 + B) := by
   classical
-  -- The coefficients of the central idempotent `σ e₀` have norm at most `1`, since `|𝖦| σ e₀` is
-  -- the character of a representation of dimension at most `|𝖦|`.
   have h_coeff (t : D.chosenGL) : ‖σ (D.e₀.coeff t)‖ ≤ 1 := by
     simpa using (D.isCentralProj_e₀.map σ).norm_coeff_le_one t
-  -- So each value is a sum of `|𝖦|` terms, each of norm at most `|𝖦| * √(exp B)`.
-  have h_value (g : Gf D.E (D.Y D.m)) :
-      √(weylNormSq (σ ∘ D.lowerChainAtLevel TameChar.one (D.goodProjTranslate s z).val g)) ≤
-        Nat.card D.chosenGL * (Nat.card D.chosenGL * √(exp B)) := by
-    let v (t : D.chosenGL) : WeylIndex (D.Y D.m) D.columnsY → ℂ :=
-      (lowerChain TameChar.one z).val (g * firstBlockLift TameChar.one (t * s))
-    have h_term (t : D.chosenGL) : √(weylNormSq (σ ∘ ((Nat.card D.chosenGL * D.e₀.coeff t) • v t)))
-        ≤ Nat.card D.chosenGL * √(exp B) := by
-      calc _ = Nat.card D.chosenGL * ‖σ (D.e₀.coeff t)‖ * √(weylNormSq (σ ∘ v t)) := by
-            simp [-Fintype.card_pi, sqrt_sq_eq_abs]
-        _ ≤ Nat.card D.chosenGL * √(exp B) := by grw [hB, h_coeff, mul_one]
-    rw [coe_lowerChainAtLevel_apply, lowerChain_goodProjTranslate_apply]
-    grw [sqrt_weylNormSq_sum_le, sum_le_sum fun t _ ↦ h_term t]
-    simp [← Nat.card_eq_fintype_card]
+  have h_sum : (∑ t : D.chosenGL, ‖σ (D.e₀.coeff t)‖) ≤ Nat.card D.chosenGL := by
+    calc
+      _ ≤ ∑ _t : D.chosenGL, (1 : ℝ) := sum_le_sum fun t _ ↦ h_coeff t
+      _ = _ := by simp [Nat.card_eq_fintype_card]
   -- The level contains the principal level `D.piM * D.piN`, so there are at most `exp (x ^ 30)`
   -- classes.
   have h_mem (i) : D.piM * D.piN ∈ ((D.levelPlaces TameChar.one).placeAt i).asIdeal := by
     obtain ⟨i, v, h_above, hv⟩ | ⟨v, hv⟩ := i
     exacts [Ideal.mul_mem_right _ _ h_above, nomatch hv]
-  grw [normSqAt, classSum_le_card_mul_sq h_value,
-    D.card_stdClasses_le_exp (principalLevel_le_levelOf h_mem) (D.card_Y_le le_rfl)]
-  suffices exp (D.x ^ 30) * Nat.card D.chosenGL ^ 4 ≤ exp (D.x ^ 99) by
-    simpa [exp_add, ← Nat.card_eq_fintype_card, field, exp_nonneg]
-  -- The order of `𝖦` divides `D.chosenGroupOrder`, and
-  -- `x ^ 30 + 4 * log D.chosenGroupOrder < x ^ 99`.
-  grw [Nat.le_of_dvd Fin.pos' (D.card_GL_dvd_chosenGroupOrder D.nat_le_of_hasLogBound),
-    le_exp_log D.chosenGroupOrder]
-  exact D.le_of_hasLogBound D.lt_of_hasLogBound
-/-- The good part's squared class norm is bounded by a constant times the input supremum. -/
-lemma normSqAt_goodProjTranslate_le_mul_iSup_ofReal {P : Parameters} {D : Data P}
-    (s : D.chosenGL) (σ : ℂ ≃+* ℂ) (z : D.PrincipalForm (D.spaceY 0)) :
-    ENNReal.ofReal ((D.lowerChainAtLevel TameChar.one (D.goodProjTranslate s z).val).normSqAt σ) ≤
-      ENNReal.ofReal (exp (D.x ^ 99)) *
-        (⨆ g : Gf D.E (D.Y D.m),
-          ENNReal.ofReal (weylNormSq (σ ∘ (D.lowerChain TameChar.one z).val g))) := by
-  simpa only [iSup_const] using
-    (forall_le_exp_add_iff_iSup_ofReal_le
-      (fun g : Gf D.E (D.Y D.m) ↦ weylNormSq (σ ∘ (D.lowerChain TameChar.one z).val g))
-      (fun _ : Unit ↦
-        (D.lowerChainAtLevel TameChar.one (D.goodProjTranslate s z).val).normSqAt σ)
-      (D.x ^ 99)).mp fun B hB _ ↦ by
-        simpa only [add_comm B] using normSqAt_goodProjTranslate_le (s := s) hB
+  have h_class : (Nat.card (StdClasses (lastLevel (D := D) TameChar.one)) : ℝ) ≤ exp (D.x ^ 30) :=
+    D.card_stdClasses_le_exp (principalLevel_le_levelOf h_mem) (D.card_Y_le le_rfl)
+  have h_scale : exp (D.x ^ 30) * Nat.card D.chosenGL ^ 4 ≤ exp (D.x ^ 99) := by
+    grw [Nat.le_of_dvd Fin.pos' (D.card_GL_dvd_chosenGroupOrder D.nat_le_of_hasLogBound),
+      le_exp_log D.chosenGroupOrder]
+    exact D.le_of_hasLogBound D.lt_of_hasLogBound
+  calc
+    _ ≤ _ := normSqAt_goodProjTranslate_le_classCount hB
+    _ ≤ exp (D.x ^ 30) * ((Nat.card D.chosenGL : ℝ) * Nat.card D.chosenGL) ^ 2 * exp B := by
+      gcongr
+      exact (sum_congr (Finset.ext fun t ↦ by simp) fun _ _ ↦ rfl).le.trans h_sum
+    _ = (exp (D.x ^ 30) * Nat.card D.chosenGL ^ 4) * exp B := by ring
+    _ ≤ _ := by rw [exp_add]; gcongr
 
 
 end New.Data

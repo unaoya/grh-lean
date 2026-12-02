@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.SemilocalAnalysis.LocalFactors
 public import Lib.General.LinearAlgebra.IdempotentRadical
-public import Lib.Weil.Unramified.HeckeGL
+public import Lib.LocalGL.HeckeGL
 
 /-!
 # Test functions and the two local conditions of the comparison of traces

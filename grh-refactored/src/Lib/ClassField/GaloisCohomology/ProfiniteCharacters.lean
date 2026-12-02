@@ -53,18 +53,7 @@ variable {n : ℕ}
   {G H A B W : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Monoid H]
   [TopologicalSpace H] [ContinuousMul H] [AddCommGroup A] [AddCommGroup B] [AddCommGroup W]
 
-/-- A homomorphism from a topological group to a topological monoid is continuous as soon as its
-kernel is open. -/
-lemma Continuous.of_isOpen_ker (f : G →* H) (h_open : f.ker.IsOpen) : Continuous f :=
-  continuous_of_tendsto_nhds_one f (tendsto_nhds_of_eventually_eq (h_open.mem_nhds f.map_one))
-
-
 namespace New.QZ
-
-/-- Every element of `ℚ/ℤ` has finite order. -/
-lemma isAddTorsion : IsAddTorsion QZ := by
-  rintro ⟨x⟩
-  exact isOfFinAddOrder_iff_exists_rat_eq_div.2 ⟨x, by simp⟩
 
 /-- For `n` positive, the class of `1 / n` in `ℚ/ℤ` has order `n`. -/
 lemma addOrderOf_mk_inv (hn : 0 < n) : addOrderOf (mk (n : ℚ)⁻¹) = n := by

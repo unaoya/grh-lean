@@ -62,9 +62,9 @@ theorem sum_secondMoment_le [S.HasLevelAndSizeBounds] {V : Type*} [NormedAddComm
   have h_nonneg (s : S.ResidueGL) : 0 ≤ β s := secondMoment_nonneg
   set stabFactor : ℝ := S.b ^ (6 * 𝔰.k)
   let mass (places : Finset (S.chosenPlaces 0))
-      (vectors : ∀ w : S.chosenPlaces 0, S.FrameVector w) : ℝ :=
-    ∑ s : S.ResidueGL with s ∈ S.fixer places vectors, β s
-  have : Nonempty (∀ w : S.chosenPlaces 0, S.FrameVector w) := ⟨fun _ ↦ (true, ⟨1, one_ne_zero⟩)⟩
+      (vectors : ∀ w : S.chosenPlaces 0, S.ResidueFrameVectorAtEitherPlace w) : ℝ :=
+    ∑ s : S.ResidueGL with s ∈ S.frameVectorStabilizerAtPlaces places vectors, β s
+  have : Nonempty (∀ w : S.chosenPlaces 0, S.ResidueFrameVectorAtEitherPlace w) := ⟨fun _ ↦ (true, ⟨1, one_ne_zero⟩)⟩
   obtain ⟨places, vectors, h_max⟩ : ∃ places vectors, ∀ places' vectors',
       stabFactor ^ #places' * mass places' vectors' ≤
         stabFactor ^ #places * mass places vectors := by
@@ -73,7 +73,7 @@ theorem sum_secondMoment_le [S.HasLevelAndSizeBounds] {V : Type*} [NormedAddComm
   suffices h_mass : mass places vectors ≤
       ((1 + 4 / S.b ^ 4) / (1 - (S.b ^ 4)⁻¹)) * (stabFactor⁻¹ ^ #places * S.mainSecondMoment) by
     calc _ = stabFactor ^ #(∅ : Finset (S.chosenPlaces 0)) * mass ∅ vectors := by
-          simp [mass, β, mem_fixer]
+          simp [mass, β, mem_frameVectorStabilizerAtPlaces]
       _ ≤ stabFactor ^ #places * mass places vectors := h_max ∅ vectors
       _ ≤ stabFactor ^ #places *
           (((1 + 4 / S.b ^ 4) / (1 - (S.b ^ 4)⁻¹)) * (stabFactor⁻¹ ^ #places * S.mainSecondMoment)) := by gcongr
@@ -81,11 +81,11 @@ theorem sum_secondMoment_le [S.HasLevelAndSizeBounds] {V : Type*} [NormedAddComm
         rw [inv_pow]
         field
   obtain rfl | h_places := eq_or_ne places univ
-  · calc _ = secondMoment (S.amplitudeSum .full Set.univ) (S.fixer univ vectors) :=
+  · calc _ = secondMoment (S.amplitudeSum .full Set.univ) (S.frameVectorStabilizerAtPlaces univ vectors) :=
           (secondMoment_eq_sum_secondMoment_singleton _
-            (S.fixer univ vectors : Set S.ResidueGL)).symm
+            (S.frameVectorStabilizerAtPlaces univ vectors : Set S.ResidueGL)).symm
       _ ≤ stabFactor⁻¹ ^ #univ * S.mainSecondMoment :=
-          secondMoment_fixer_univ_le vectors
+          secondMoment_frameStabilizer_univ_le vectors
             ((sum_secondMoment_inScalarCoset_le (h_nonneg 1)
               (le_apply_one_of_inner_eq (β := β) h_posType)).trans h_scalar_bound)
       _ ≤ _ := le_mul_of_one_le_left (by positivity) h_one_le
@@ -93,23 +93,23 @@ theorem sum_secondMoment_le [S.HasLevelAndSizeBounds] {V : Type*} [NormedAddComm
   -- small by maximality.
   obtain ⟨w, hw⟩ : ∃ w : S.chosenPlaces 0, w ∉ places :=
     not_forall.1 (mt eq_univ_iff_forall.2 h_places)
-  have mass_eq : mass places vectors = ∑ s : S.fixer places vectors, β s.1 :=
+  have mass_eq : mass places vectors = ∑ s : S.frameVectorStabilizerAtPlaces places vectors, β s.1 :=
     sum_subtype _ (by simp) β
-  have h_stab (d : S.FrameVector w) :
-      ∑ s : S.fixer places vectors with s.1 ∈ S.vectorFixer w d, β s.1 ≤
+  have h_stab (d : S.ResidueFrameVectorAtEitherPlace w) :
+      ∑ s : S.frameVectorStabilizerAtPlaces places vectors with s.1 ∈ S.residueFrameVectorStabilizer w d, β s.1 ≤
         mass places vectors / stabFactor := by
     have h_le := h_max (insert w places) (Function.update vectors w d)
     rw [card_insert_of_notMem hw, pow_succ, mul_assoc, mul_le_mul_iff_right₀ (by positivity),
       ← le_div_iff₀' (by positivity)] at h_le
-    rw [sum_subgroup_filter _ (· ∈ S.vectorFixer w d)]
-    simpa only [mass, mem_fixer_insert hw] using h_le
-  have h_other : ∑ s : S.fixer places vectors with ¬S.HasNonzeroLeadingFrameMinorsAtSomePlace s.1, β s.1 ≤
+    rw [sum_subgroup_filter _ (· ∈ S.residueFrameVectorStabilizer w d)]
+    simpa only [mass, mem_frameVectorStabilizerAtPlaces_insert hw] using h_le
+  have h_other : ∑ s : S.frameVectorStabilizerAtPlaces places vectors with ¬S.HasNonzeroLeadingFrameMinorsAtSomePlace s.1, β s.1 ≤
       (S.b ^ 4)⁻¹ * mass places vectors := by
     rw [mass_eq] at h_stab ⊢
     exact sum_outsideOpenCell_le h_nonneg h_posType h_stab
-  have h_open : ∑ s : S.fixer places vectors with S.HasNonzeroLeadingFrameMinorsAtSomePlace s.1, β s.1 ≤
+  have h_open : ∑ s : S.frameVectorStabilizerAtPlaces places vectors with S.HasNonzeroLeadingFrameMinorsAtSomePlace s.1, β s.1 ≤
       (1 + 4 / S.b ^ 4) * (stabFactor⁻¹ ^ #places * S.mainSecondMoment) := by
-    refine le_trans (le_of_eq ?_) (secondMoment_fixer_openCell_le h_bessel_bounds places vectors)
+    refine le_trans (le_of_eq ?_) (secondMoment_frameStabilizer_openCell_le h_bessel_bounds places vectors)
     rw [sum_subgroup_filter, secondMoment_eq_sum_secondMoment_singleton]
     congr!
   have h_split : mass places vectors ≤

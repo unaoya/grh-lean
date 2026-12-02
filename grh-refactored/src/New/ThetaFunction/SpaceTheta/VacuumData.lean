@@ -2,8 +2,8 @@ module
 
 public import Lib.CM.FiniteLattices
 public import Lib.Weil.ThetaFunctionals.CanonicalTheta
-public import New.NumberTheory.Fields.CyclotomicFrames
-public import New.Setting.CMConstants.VacuumCMConstants
+public import New.NumberTheory.Field.CyclotomicFrames
+public import New.ThetaFunction.CMConstants.VacuumCMConstants
 public import New.ThetaFunction.SpaceTheta.ResolutionProducts
 
 /-!
@@ -441,6 +441,14 @@ def integralAfter (δ : 𝓞 P.K) (S : FinPlace (P.E s) → Prop) : AddSubgroup 
   zero_mem' := by simp
   add_mem' hx hy i w hw := by simpa [mul_add] using v.map_add_le (hx i w hw) (hy i w hw)
   neg_mem' hx i w hw := by simpa using hx i w hw
+
+omit [Fintype n] [DecidableEq n] in
+/-- Integrality after multiplication by `1` means that each coordinate is integral at
+the specified places. -/
+lemma mem_integralAfter_one_iff {S : FinPlace (P.E s) → Prop} {x : n → 𝔸f (P.E s)} :
+    x ∈ integralAfter (1 : 𝓞 P.K) S ↔
+      ∀ (i : n) (w : FinPlace (P.E s)), S w → v (evalAt w (x i)) ≤ 1 := by
+  simp [integralAfter, RingOfIntegers.coe_eq_algebraMap]
 
 /-- Standard data at `p`: the span over the ring `embValRing` (the complex numbers that the
 `p`-adic place sends to integers) of the translates of the integral vacuum by the points that `δ`

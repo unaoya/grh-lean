@@ -21,7 +21,7 @@ Notions from other files:
   `isotropicFramePair γ` leaves out `z` and `γ z`.
 * `linkMatrix γ` sends `t` to the middle coordinates of `t` and `γ⁻¹ t`; `link γ` is its image of
   the orthogonal complement of `A + γ A`.
-* `HasCellRank j γ` says that `γ` has cell rank `j`: `NormOnePairOccursFrom j γ`, the leading
+* `HasCellRank j γ` says that `γ` has cell rank `j`: `HasNormOneCommonFrameTail j γ`, the leading
   `j`-minor of the products of the two frames is nonzero, and `S.termDisc γ ≠ 0` exactly when
   `j = ϱ + 1`.
 * `leadingIsotropicRowsIndex j k` is the index, among the products of `Λ ∩ A` with the frame of `k`, of
@@ -89,7 +89,7 @@ lemma HasCellRank.exists_isotropic_inter_vector (hj : S.HasCellRank j γ) (d : F
       γ⁻¹.val.val *ᵥ frameImage 1 *ᵥ x = frameImage 1 *ᵥ y := by
   by_cases h_low : j.val ≤ 𝔰.ϱ
   · obtain ⟨h_form, -, -⟩ := hj
-    obtain ⟨y, x, hx, hxy⟩ := exists_frameImage_eq_of_normOnePairOccursFrom h_form.inv (snoc d 0)
+    obtain ⟨y, x, hx, hxy⟩ := exists_frameImage_eq_of_hasNormOneCommonFrameTail h_form.inv (snoc d 0)
     have hx_top : x 𝔰.top = 0 := (hx 𝔰.top h_low).trans (snoc_last ..)
     have h_last : star (y 𝔰.top) * y 𝔰.top = star (x 𝔰.top) * x 𝔰.top :=
       star_mul_last_eq_of_frameImage_eq hxy

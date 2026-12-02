@@ -5,7 +5,7 @@ public import Lib.SiegelWeil.Mass
 public import New.AutomorphicForm.FormSpaces.PrincipalForms
 public import New.AutomorphicForm.Levels.ChosenLevel
 public import New.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
-public import New.YoungDiagram.TargetParameter
+public import New.YoungDiagram.Grids.TargetParameter
 
 /-!
 # Dimension at a free principal level

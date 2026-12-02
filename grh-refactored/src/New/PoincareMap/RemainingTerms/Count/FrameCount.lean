@@ -1,6 +1,6 @@
 module
 
-public import Lib.GLn.SchurModule.Basic
+public import Lib.General.LinearAlgebra.SchurModule.Basic
 public import New.PoincareMap.Terms.Cutoffs.ReducedPoints
 
 /-!
@@ -24,9 +24,9 @@ uniformly independent, so the vectors shared by the two frames of a near term ar
   integral matrix. Then an element of `S.classUnipotent₀ c` carries one frame to the other.
 
 Notions from other files:
-* `New.BesselSeriesData.paddedLeading`: the first j rows of Z, completed by rows of the identity matrix.
+* `New.BesselSeriesData.paddedLeadingRows`: the first j rows of Z, completed by rows of the identity matrix.
 * `New.BesselSeriesData.HasCellRank`: γ has cell rank j, that is, the flags of the two frames share vectors
-  from the index j on (`NormOnePairOccursFrom`), the leading minor D_j of Z(γ) is nonzero, and the
+  from the index j on (`HasNormOneCommonFrameTail`), the leading minor D_j of Z(γ) is nonzero, and the
   discriminant `termDisc` of γ is nonzero exactly when j = ϱ + 1.
 * `New.BesselSeriesData.classUnipotent₀`: the rational unipotent elements of level M for the class c that fix
   every vector of the frame.
@@ -60,12 +60,12 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 
 
 /-- Let `γ` have cell rank `j` (`HasCellRank`), let `Z = S.frameProducts γ` be the matrix of
 products of the frame `f` with `γ f`, and let `k` be the last index or `j ≤ k`. The combination `y`
-of the frame `γ f` with the coefficients of column `k` of `(paddedLeading j Z)⁻¹` has (a) no
+of the frame `γ f` with the coefficients of column `k` of `(paddedLeadingRows j Z)⁻¹` has (a) no
 coordinates along the isotropic vectors `e*_a` dual to the `e_a` and (b) an `X₀`-part of squared
 length at most `1/5` under the embedding `Φ v` of every infinite place `v`. -/
 lemma HasCellRank.mulVec_eStar_eq_zero_and_sum_indexX₀_le (h : S.HasCellRank j γ)
     (k : Fin (𝔰.ϱ + 1)) (hk : k.val < j → k = 𝔰.top) :
-    let y : 𝔰.BesselIndex → E := frameImage γ *ᵥ col (paddedLeading j (S.frameProducts γ))⁻¹ k
+    let y : 𝔰.BesselIndex → E := frameImage γ *ᵥ col (paddedLeadingRows j (S.frameProducts γ))⁻¹ k
     -- (a)
     (∀ a : Fin 𝔰.ϱ, y (eStar a) = 0) ∧
     -- (b)
@@ -73,19 +73,19 @@ lemma HasCellRank.mulVec_eStar_eq_zero_and_sum_indexX₀_le (h : S.HasCellRank j
   intro y
   obtain hjk | hkj := le_or_gt j.val k.val
   · -- For `j ≤ k` the vector is in the span of the standard frame, where these coordinates vanish.
-    have hw := h.sharedFrameCoords_spec hjk
+    have hw := h.paddedInverseMovedFrameCoords_spec hjk
     simp [y, ← hw, frameImage_one_mulVec]
-  · -- Otherwise `k` is the last index and `paddedLeading j Z = Z`, so `Z` maps the column to the
+  · -- Otherwise `k` is the last index and `paddedLeadingRows j Z = Z`, so `Z` maps the column to the
     -- last basis vector. Then `N` times the sum is `1` minus a square, and `5 ≤ N`.
     obtain rfl : k = 𝔰.top := hk hkj
-    let x : Fin (𝔰.ϱ + 1) → E := col (paddedLeading j (S.frameProducts γ))⁻¹ 𝔰.top
-    have h_padded : paddedLeading j (S.frameProducts γ) = S.frameProducts γ := by
+    let x : Fin (𝔰.ϱ + 1) → E := col (paddedLeadingRows j (S.frameProducts γ))⁻¹ 𝔰.top
+    have h_padded : paddedLeadingRows j (S.frameProducts γ) = S.frameProducts γ := by
       ext a l
-      simp [paddedLeading, a.is_le.trans_lt hkj]
+      simp [paddedLeadingRows, a.is_le.trans_lt hkj]
     have hZ : S.frameProducts γ *ᵥ x = Pi.single 𝔰.top 1 := by
       nth_rw 1 [← h_padded]
       simp only [x]
-      rw [← mulVec_single_one, mulVec_mulVec, h.paddedLeading_mul_inv, one_mulVec]
+      rw [← mulVec_single_one, mulVec_mulVec, h.paddedLeadingRows_mul_inv, one_mulVec]
     refine ⟨frameImage_mulVec_eStar_eq_zero hZ, fun v ↦ ?_⟩
     calc 5 * ∑ i, ‖Φ v (y (𝔰.indexX₀ i))‖ ^ 2 ≤ S.N * ∑ i, ‖Φ v (y (𝔰.indexX₀ i))‖ ^ 2 := by
           grw [S.five_le_N]
@@ -316,13 +316,13 @@ lemma norm_sum_div_basisScale_smul_frameVector_le [S.HasLevelAndSizeBounds] {z :
 `h(f_i, γ f_l)`, completed by rows of the identity matrix. At every infinite place `v`, with
 embedding `Φ v`, the entries of the adjugate of `Y` have norm at most
 `S.b ^ ((2 + 134 𝔰.n) 𝔰.ϱ)`. -/
-lemma HasBoxOverlap.norm_adjugate_paddedLeading_le [S.HasLevelAndSizeBounds] {γ : S.G E} (h_near : S.HasBoxOverlap γ)
+lemma HasBoxOverlap.norm_adjugate_paddedLeadingRows_le [S.HasLevelAndSizeBounds] {γ : S.G E} (h_near : S.HasBoxOverlap γ)
     (j : Fin (𝔰.ϱ + 2)) (v : InfinitePlace E) (k l : Fin (𝔰.ϱ + 1)) :
-    ‖Φ v ((paddedLeading j (S.frameProducts γ)).adjugate k l)‖ ≤
+    ‖Φ v ((paddedLeadingRows j (S.frameProducts γ)).adjugate k l)‖ ≤
       S.b ^ ((2 + 134 * 𝔰.n) * 𝔰.ϱ) := by
   have h_entry (i m : Fin (𝔰.ϱ + 1)) :
-      ‖(Φ v).mapMatrix (paddedLeading j (S.frameProducts γ)) i m‖ ≤ S.b ^ (134 * 𝔰.n) := by
-    rw [RingHom.mapMatrix_apply, map_apply, paddedLeading, of_apply]
+      ‖(Φ v).mapMatrix (paddedLeadingRows j (S.frameProducts γ)) i m‖ ≤ S.b ^ (134 * 𝔰.n) := by
+    rw [RingHom.mapMatrix_apply, map_apply, paddedLeadingRows, of_apply]
     split_ifs
     · exact h_near.norm_frameProducts_le v i m
     · simpa using one_le_pow₀ S.one_le_b
@@ -340,13 +340,13 @@ noncomputable def sharedIsotropicCoords (S : BesselSeriesData E 𝔰) (j : Fin (
     Matrix (Fin 𝔰.ϱ) (Fin (𝔰.ϱ + 1)) E :=
   of fun (a : Fin 𝔰.ϱ) (k : Fin (𝔰.ϱ + 1)) ↦
     if j.val ≤ k.val then
-      (frameImage γ.val.val * (paddedLeading j (S.frameProducts γ)).adjugate) (.inl a) k
+      (frameImage γ.val.val * (paddedLeadingRows j (S.frameProducts γ)).adjugate) (.inl a) k
     else 0
 
 /-- The standard-frame coordinates scaled by the determinant of the padded matrix. -/
 noncomputable def sharedAdjugateFrameCoords {S : BesselSeriesData E 𝔰} (j : Fin (𝔰.ϱ + 2))
     (γ : S.G E) (k : Fin (𝔰.ϱ + 1)) : Fin (𝔰.ϱ + 1) → E :=
-  (paddedLeading j (S.frameProducts γ)).det • sharedFrameCoords j γ k
+  (paddedLeadingRows j (S.frameProducts γ)).det • paddedInverseMovedFrameCoords j γ k
 
 /-- Let `γ` have cell rank `j` (`S.HasCellRank j γ`). Let `k ≥ j`. Then column `k` of `γ f · adj Y`
 lies in the span of the frame `f = frameImage 1`. Here `γ f = frameImage γ`, and `Y` is the first
@@ -355,16 +355,16 @@ lemma HasCellRank.sharedAdjugateFrameCoords_spec {S : BesselSeriesData E 𝔰} [
     {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} (h : S.HasCellRank j γ) {k : Fin (𝔰.ϱ + 1)}
     (hk : j.val ≤ k.val) :
     frameImage 1 *ᵥ sharedAdjugateFrameCoords j γ k =
-      frameImage γ *ᵥ (paddedLeading j (S.frameProducts γ)).adjugate.col k := by
-  set Y : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E := paddedLeading j (S.frameProducts γ)
-  have hw : frameImage 1 *ᵥ sharedFrameCoords j γ k = frameImage γ *ᵥ Y⁻¹.col k :=
-    h.sharedFrameCoords_spec hk
+      frameImage γ *ᵥ (paddedLeadingRows j (S.frameProducts γ)).adjugate.col k := by
+  set Y : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E := paddedLeadingRows j (S.frameProducts γ)
+  have hw : frameImage 1 *ᵥ paddedInverseMovedFrameCoords j γ k = frameImage γ *ᵥ Y⁻¹.col k :=
+    h.paddedInverseMovedFrameCoords_spec hk
   obtain ⟨-, h_minor, -⟩ := h
-  have h_det : Y.det ≠ 0 := by rwa [det_paddedLeading]
+  have h_det : Y.det ≠ 0 := by rwa [det_paddedLeadingRows]
   have h_adj : Y.det • Y⁻¹.col k = Y.adjugate.col k := by
     ext i
     simp [Matrix.inv_def, h_det]
-  change frameImage 1 *ᵥ (Y.det • sharedFrameCoords j γ k) = frameImage γ *ᵥ Y.adjugate.col k
+  change frameImage 1 *ᵥ (Y.det • paddedInverseMovedFrameCoords j γ k) = frameImage γ *ᵥ Y.adjugate.col k
   rw [← h_adj, mulVec_smul, mulVec_smul, hw]
 
 /-- Left multiplication by an element `u` of `besselU0`, the unipotent elements that fix each vector
@@ -388,7 +388,7 @@ lemma HasCellRank.sharedIsotropicCoords_mul_of_mem_besselU0 {S : BesselSeriesDat
   ext a k
   simp only [sharedIsotropicCoords, of_apply, frameProducts_mul_of_mem_besselU0 hu]
   split_ifs with hk
-  · set Y : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E := paddedLeading j (S.frameProducts γ)
+  · set Y : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E := paddedLeadingRows j (S.frameProducts γ)
     have hw : frameImage 1 *ᵥ sharedAdjugateFrameCoords j γ k = frameImage γ *ᵥ Y.adjugate.col k :=
       h.sharedAdjugateFrameCoords_spec hk
     have h_fix : frameImage (u : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) = frameImage 1 := by
@@ -416,9 +416,9 @@ lemma HasCellRank.norm_sharedIsotropicCoords_le [S.HasLevelAndSizeBounds] [HasPr
   split_ifs with hk
   swap
   · simpa using pow_nonneg (zero_le_one.trans hb) _
-  set Y : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E := paddedLeading j (S.frameProducts γ)
+  set Y : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E := paddedLeadingRows j (S.frameProducts γ)
   have hY (i : Fin (𝔰.ϱ + 1)) : ‖Φ v (Y.adjugate i k)‖ ≤ S.b ^ ((2 + 134 * 𝔰.n) * 𝔰.ϱ) :=
-    h_near.norm_adjugate_paddedLeading_le j v i k
+    h_near.norm_adjugate_paddedLeadingRows_le j v i k
   obtain ⟨y, hy, hγy⟩ := h_near
   have h_box : y v ∈ frameBox S.frameBoxRadius := mem_frameBox_of_mem_boxedPoints hy v
   have h_cut : InCut (y v) S.b := inCut_of_mem_boxedPoints hy v
@@ -526,7 +526,7 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape}
 of the two level primes and `Y` consists of the first `j` rows of `Z` completed by rows of `1`. -/
 noncomputable def frameModulus (S : BesselSeriesData E 𝔰) (j : Fin (𝔰.ϱ + 2))
     (Z : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E) : E :=
-  S.M • (paddedLeading j Z * (paddedLeading j Z)ᴴ).det
+  S.M • (paddedLeadingRows j Z * (paddedLeadingRows j Z)ᴴ).det
 
 variable {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {Z : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E}
 
@@ -544,24 +544,24 @@ lemma frameModulus_ne_zero (h_minor : leadingMinor Z j ≠ 0) : S.frameModulus j
 
 /-- If the entries of `Z` are algebraic integers, then its first `j` rows completed by rows of `1`
 have entries that are integral at every finite place. -/
-lemma isIntMatrix_paddedLeading [HasPrimitiveRoot5040 E] {𝔰 : Shape} {j : Fin (𝔰.ϱ + 2)}
+lemma isIntMatrix_paddedLeadingRows [HasPrimitiveRoot5040 E] {𝔰 : Shape} {j : Fin (𝔰.ϱ + 2)}
     {Z : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E}
     (hZ : ∀ a b : Fin (𝔰.ϱ + 1), IsIntegral ℤ (Z a b)) :
-    IsIntMatrix ((Ô E).comap (algebraMap E (𝔸f E))) (paddedLeading j Z) := by
-  simp [IsIntMatrix, paddedLeading, ite_mem, hZ]
+    IsIntMatrix ((Ô E).comap (algebraMap E (𝔸f E))) (paddedLeadingRows j Z) := by
+  simp [IsIntMatrix, paddedLeadingRows, ite_mem, hZ]
 
 /-- Let `Y` be the first `j` rows of `Z` completed by rows of `1`, and let `P = isotropicRows Z` be
 the first `ϱ` rows of `Z`. If the last column and the columns `k ≥ j` of `η` vanish, then `η Y` is
 the product of the first `ϱ` columns of `η` with `P`, as the other rows of `Y` are rows of `P`. -/
-lemma mul_paddedLeading_eq_submatrix_mul_isotropicRows {R m : Type} [CommRing R] {j : Fin (𝔰.ϱ + 2)}
+lemma mul_paddedLeadingRows_eq_submatrix_mul_isotropicRows {R m : Type} [CommRing R] {j : Fin (𝔰.ϱ + 2)}
     {Z : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) R} {η : Matrix m (Fin (𝔰.ϱ + 1)) R}
     (h_zero : ∀ (i : m) (k : Fin (𝔰.ϱ + 1)), j.val ≤ k.val ∨ k = 𝔰.top → η i k = 0) :
-    η * paddedLeading j Z = η.submatrix id Fin.castSucc * isotropicRows Z := by
+    η * paddedLeadingRows j Z = η.submatrix id Fin.castSucc * isotropicRows Z := by
   ext i b
   rw [mul_apply, Fin.sum_univ_castSucc, h_zero i _ (.inr rfl), zero_mul, add_zero, mul_apply]
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   by_cases hk : k.val < j.val
-  · simp [paddedLeading, isotropicRows, hk]
+  · simp [paddedLeadingRows, isotropicRows, hk]
   · simp [h_zero i k.castSucc (.inl (not_lt.1 hk))]
 
 /-- Let `Y` be the first `j` rows of `Z` completed by rows of `1`, let `P = isotropicRows Z` be the
@@ -570,28 +570,28 @@ first `ϱ` rows of `Z` and `α` the first `ϱ` columns of `adj Y`. If the last c
 lemma mul_adjugate_mul_isotropicRows {E : Type} [Field E] {𝔰 : Shape} {j : Fin (𝔰.ϱ + 2)}
     {Z : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E} {X : Matrix (Fin 𝔰.ϱ) (Fin (𝔰.ϱ + 1)) E}
     (h_zero : ∀ (i : Fin 𝔰.ϱ) (k : Fin (𝔰.ϱ + 1)), j.val ≤ k.val ∨ k = 𝔰.top →
-      (X * (paddedLeading j Z).adjugate) i k = 0) :
-    X * (paddedLeading j Z).adjugate.submatrix id castSucc * isotropicRows Z =
-      (paddedLeading j Z).det • X := by
-  calc _ = X * (paddedLeading j Z).adjugate * paddedLeading j Z :=
-        (mul_paddedLeading_eq_submatrix_mul_isotropicRows h_zero).symm
+      (X * (paddedLeadingRows j Z).adjugate) i k = 0) :
+    X * (paddedLeadingRows j Z).adjugate.submatrix id castSucc * isotropicRows Z =
+      (paddedLeadingRows j Z).det • X := by
+  calc _ = X * (paddedLeadingRows j Z).adjugate * paddedLeadingRows j Z :=
+        (mul_paddedLeadingRows_eq_submatrix_mul_isotropicRows h_zero).symm
     _ = _ := by rw [Matrix.mul_assoc, adjugate_mul, Matrix.mul_smul, Matrix.mul_one]
 
-/-- At the top cell rank `j = ϱ + 1`, with `paddedLeading j Z = Z`, let `P = isotropicRows Z` be the
+/-- At the top cell rank `j = ϱ + 1`, with `paddedLeadingRows j Z = Z`, let `P = isotropicRows Z` be the
 first `ϱ` rows of the invertible matrix `Z` over the CM field `E`. If `Pᴴ μ` is skew-hermitian for
 the complex conjugation of `E`, then `μ` kills the last column of `adj Z`: so does `P`, and `Pᴴ` is
 injective. -/
 lemma mulVec_adjugate_top_eq_zero (hj : 𝔰.ϱ < j.val) (h_minor : leadingMinor Z j ≠ 0)
     {μ : Matrix (Fin 𝔰.ϱ) (Fin (𝔰.ϱ + 1)) E}
       (h_gram : μᴴ * isotropicRows Z = -((isotropicRows Z)ᴴ * μ)) :
-    μ *ᵥ (paddedLeading j Z).adjugate.col 𝔰.top = 0 := by
-  set Y : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E := paddedLeading j Z with hY
+    μ *ᵥ (paddedLeadingRows j Z).adjugate.col 𝔰.top = 0 := by
+  set Y : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E := paddedLeadingRows j Z with hY
   set P : Matrix (Fin 𝔰.ϱ) (Fin (𝔰.ϱ + 1)) E := isotropicRows Z with hP_def
   let α : Matrix (Fin (𝔰.ϱ + 1)) (Fin 𝔰.ϱ) E := Y.adjugate.submatrix id castSucc
   have hP_adj (a : Fin 𝔰.ϱ) (b : Fin (𝔰.ϱ + 1)) :
       (P * Y.adjugate) a b = if a.castSucc = b then Y.det else 0 :=
     calc (P * Y.adjugate) a b = (Y * Y.adjugate) a.castSucc b := by
-          simp [hP_def, hY, mul_apply, paddedLeading, a.is_lt.trans hj]
+          simp [hP_def, hY, mul_apply, paddedLeadingRows, a.is_lt.trans hj]
       _ = _ := by simp [mul_adjugate, one_apply]
   have h_last : P *ᵥ Y.adjugate.col 𝔰.top = 0 := by
     ext a
@@ -645,7 +645,7 @@ lemma conjTranspose_mul_isotropicRows_eq_neg {γ γ' : S.G E} {ξ : Matrix (Fin 
   exact eq_neg_of_add_eq_zero_right h_gram
 
 /-- Let `γ` and `γ'` have the same matrix of products `S.frameProducts` and the same shared vectors
-`S.sharedIsotropicCoords j`. Here `Y = paddedLeading j (S.frameProducts γ)` is the first `j` rows of the
+`S.sharedIsotropicCoords j`. Here `Y = paddedLeadingRows j (S.frameProducts γ)` is the first `j` rows of the
 matrix of products completed by rows of `1`. Let `ξ` be the first block of rows (`toRows₁`) of
 `frameImage γ' - frameImage γ`, the difference of the images `γ' f`, `γ f` of the frame. Then the
 columns `k ≥ j` of `ξ adj Y` vanish. -/
@@ -654,8 +654,8 @@ lemma frameImage_sub_mul_adjugate_apply_eq_zero {γ γ' : S.G E}
     (h_shared : S.sharedIsotropicCoords j γ' = S.sharedIsotropicCoords j γ) (i : Fin 𝔰.ϱ) {k : Fin (𝔰.ϱ + 1)}
     (hk : j.val ≤ k.val) :
     ((frameImage γ'.val.val - frameImage γ.val.val).toRows₁ *
-      (paddedLeading j (S.frameProducts γ)).adjugate) i k = 0 := by
-  set Y : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E := paddedLeading j (S.frameProducts γ)
+      (paddedLeadingRows j (S.frameProducts γ)).adjugate) i k = 0 := by
+  set Y : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E := paddedLeadingRows j (S.frameProducts γ)
   change ((frameImage γ'.val.val - frameImage γ.val.val) * Y.adjugate) (.inl i) k = 0
   rw [Matrix.sub_mul, Matrix.sub_apply, sub_eq_zero]
   simpa only [sharedIsotropicCoords, of_apply, ite_eq_left hk, hZ] using congrFun₂ h_shared i k
@@ -737,7 +737,7 @@ lemma exists_mem_classUnipotent₀_frameImage_mul_eq [HasPrimitiveRoot5040 E] {�
   -- the difference of the frames; the move with the matrix `σ` joins the two frames.
   let O : Subring E := (Ô E).comap (algebraMap E (𝔸f E))
   have hO : IsStarStable O := isStarStable_comap_Ô
-  set Y : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E := paddedLeading j (S.frameProducts γ)
+  set Y : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E := paddedLeadingRows j (S.frameProducts γ)
   set P : Matrix (Fin 𝔰.ϱ) (Fin (𝔰.ϱ + 1)) E := isotropicRows (S.frameProducts γ)
   let α : Matrix (Fin (𝔰.ϱ + 1)) (Fin 𝔰.ϱ) E := Y.adjugate.submatrix id castSucc
   have h_modulus : S.frameModulus j (S.frameProducts γ) ≠ 0 := frameModulus_ne_zero h_minor
@@ -764,7 +764,7 @@ lemma exists_mem_classUnipotent₀_frameImage_mul_eq [HasPrimitiveRoot5040 E] {�
       rwa [Matrix.smul_mul, Matrix.smul_apply, smul_eq_zero_iff_right h_modulus] at h_zero
     · obtain rfl : k = 𝔰.top := hk.resolve_left hj.not_ge
       exact congrFun (mulVec_adjugate_top_eq_zero hj h_minor h_gram) i
-  have hY : IsIntMatrix O Y := isIntMatrix_paddedLeading hZ_int
+  have hY : IsIntMatrix O Y := isIntMatrix_paddedLeadingRows hZ_int
   have hP : IsIntMatrix O P := fun a b ↦ algebraMap_mem_Ô.2 (hZ_int a.castSucc b)
   have hσ_int : IsIntMatrix O (skewSolution P X α Y.det) :=
     isIntMatrix_skewSolution hP hX (fun a b ↦ hY.adjugate a b.castSucc) hY.det_mem

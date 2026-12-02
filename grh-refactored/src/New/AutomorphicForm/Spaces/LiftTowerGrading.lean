@@ -1,5 +1,6 @@
 module
 
+public import New.NumberTheory.Levels.LevelN.Idele
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.AutomorphicForm.Spaces.StandardLines
 
@@ -137,12 +138,17 @@ variable {P : Parameters} {D : Data P}
 open Fintype
 
 variable (D) in
-/-- A chosen bijection between the finite index sets Y_m and `InitIndex m`, which have the same
-cardinality. -/
+/-- The numbering of the final basis. List the initial block in the order `D.basisNumber`,
+followed by the `D.m` blocks of size `D.t`, each in its `Fin D.t` order. -/
 def lastIndexEquiv : D.Y D.m ≃ D.InitIndex D.m :=
-  Fintype.equivOfCardEq <| by
-    simp only [BlockIndex.card, card_sum, Fintype.card_fin, card_unique]
-    grind [ϱ, n]
+  let e : D.Y D.m ≃ Fin (D.r + D.m * D.t) :=
+    ((BlockIndex.equivSum D.basisNumber D.m).trans
+      ((Equiv.refl (Fin D.r)).sumCongr finProdFinEquiv)).trans finSumFinEquiv
+  e.trans (finCongr (by
+    have h_card : card (D.Y D.m) = card (D.InitIndex D.m) := by
+      simp only [BlockIndex.card, card_sum, Fintype.card_fin, card_unique]
+      grind [ϱ, n]
+    simpa only [BlockIndex.card, D.card_rowIndex, Fintype.card_fin] using h_card))
 
 variable (D) in
 /-- The basis of the final space `D.spaceY D.m` has `D.n D.m - 1` elements. -/

@@ -3,7 +3,7 @@ module
 public import New.GoodTwists.LocalLoss.CrystallineCocycles
 public import New.GoodTwists.LiftRepresentations.MainSummandWeights
 public import New.GoodTwists.LiftRepresentations.LevelAndWeights
-public import New.Setting.Magnitudes
+public import New.Setting.Sizes.Magnitudes
 
 /-!
 # The defect of the dual of a summand at a place above p

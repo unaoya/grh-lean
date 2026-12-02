@@ -4,36 +4,36 @@ public import New.ThetaLift.LowerRow.InclusionPointDatum
 public import New.AutomorphicForm.Spaces.Forms
 public import Lib.Weil.Seesaw
 public import New.ThetaLift.DescentPair.AuxiliaryPair
-public import New.YoungDiagram.Parameters
+public import New.YoungDiagram.Grids.Parameters
 public import New.ThetaFunction.SpaceTheta.VacuumData
 public import New.YoungDiagram.Indices.RowIndices
-public import New.NumberTheory.Fields.SplitLevel.Residues
+public import New.NumberTheory.Levels.LevelN.Residues
 public import New.YoungDiagram.Indices.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.Levels.SourceForms
-public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
-public import Lib.ClassField.Avatar.HeckeBaseChange
-public import Lib.ClassField.HeckeCharacter.TameModulus
+public import Lib.GaloisRep.LocalGlobal.HeckeBaseChange
+public import Lib.Weil.ExchangeCharacters.TameModulus
+public import New.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import Lib.GLn.Branching.IntegralMap
 public import Lib.Weil.DualPair.LevelModulus
 public import New.AutomorphicForm.Levels.ChosenLevel
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
-public import New.Setting.ResidueCharacterOrder
-public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
+public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
+public import New.Setting.Sizes.ResidueCharacterOrder
+public import New.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import New.ThetaLift.Chains.LiftChains
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
-public import New.Setting.ScaleAndTowerBounds
-public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
+public import New.NumberTheory.Sizes.ArithmeticScaleBounds
+public import New.Setting.Sizes.ScaleAndTowerBounds
+public import New.NumberTheory.Twists.TameCharacters
+public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import Lib.General.FiniteGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
-public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights.Weights
-public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
+public import New.NumberTheory.Levels.LevelN.SquarefreeIdeles
 public import New.AutomorphicForm.Spaces.GradedLattices
 public import New.ThetaLift.Chains.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
@@ -43,7 +43,7 @@ public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import Lib.Weil.DualPair.WeilAction
 public import New.AutomorphicForm.FormSpaces.PrincipalForms -- shake: keep
 public import New.AutomorphicForm.Levels.TwistLevels
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceIdeal
+public import New.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 
 /-!
 # Row data for the lower chain
@@ -99,6 +99,12 @@ residue fields. -/
 abbrev chainTamePart : (w : New.FinPlace D.E) → MulChar (ResField w) ℂ :=
   D.liftTamePart (TameChar.pow ϑ (j + 1)) (j + 1)
 
+/-- The ratio of the tame determinant characters on the residue reductions for one lift. -/
+def rowLiftResidueCharRatio (g : LevelReductionsY ϑ j) (g' : LevelReductionsY ϑ (j + 1)) : ℂ :=
+  ∏ x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex,
+    chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x) (g' x).val.det /
+      chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x) (g x).val.det
+
 /-- Let `k`, `k'` be integral finite points of `U(Y_j)`, `U(Y_{j+1})` with reductions `g`, `g'` at
 the level places. Assume `g' ι = ι g` at each of them, where `ι = inclMatrix _ (D.inclY j)` is the
 matrix of the inclusion `Y_j → Y_{j+1}`, so that `g' ι` is the submatrix of the columns of `g'`
@@ -113,9 +119,7 @@ lemma thetaKernelY_omega_pointDatumY_eq_smul {k : stdLevel D.E (D.Y j)}
       (g' x).val.submatrix id (D.inclY j) =
         inclMatrix (ResField ((D.levelPlaces ϑ).placeAt x)) (D.inclY j) * (g x).val) :
     (thetaKernelY ϑ j).ω ((1, k), 1, k') (pointDatumY ϑ j) =
-      (∏ x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex,
-          chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x) (g' x).val.det /
-            chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x) (g x).val.det) •
+      rowLiftResidueCharRatio ϑ j g g' •
         pointDatumY ϑ j := by
   subst hk hk'
   -- The tame part of the character is trivial away from the level places, so on integral points
@@ -126,12 +130,9 @@ lemma thetaKernelY_omega_pointDatumY_eq_smul {k : stdLevel D.E (D.Y j)}
       pairChar (rankTwist (D.chainChar ϑ (j + 1)) (D.Y j))
           (rankTwist (D.chainChar ϑ (j + 1)) (D.Y (j + 1)))
           (((1, k.val), 1, k'.val) : New.G D.E (D.signsY j) × New.G D.E (D.signsY (j + 1))) =
-        ∏ x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex,
-          chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x)
-              (reduceFamily (D.levelPlaces ϑ).placeAt k' x).val.det /
-            chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x)
-              (reduceFamily (D.levelPlaces ϑ).placeAt k x).val.det := by
-    rw [Finset.prod_div_distrib]
+        rowLiftResidueCharRatio ϑ j (reduceFamily (D.levelPlaces ϑ).placeAt k)
+          (reduceFamily (D.levelPlaces ϑ).placeAt k') := by
+    rw [rowLiftResidueCharRatio, Finset.prod_div_distrib]
     simp [D.hasWeight_liftChar.hasWeight_rankTwist.apply_det_eq_prod
       (D.levelPlaces ϑ).apart.injective h_tame, reduceFamily, chainTamePart, div_eq_mul_inv]
   rw [← h_char]
@@ -201,8 +202,8 @@ lemma liftWeilFin_pointDatumY (k : ℕ) {u : Gf D.E (D.Y k)} {u' : Gf D.E (D.Y (
   obtain ⟨hu_int, hu_red⟩ := mem_levelOf.1 hu
   obtain ⟨hu'_int, hu'_red⟩ := mem_levelOf.1 hu'
   ext1
-  simpa using! thetaKernelY_omega_pointDatumY_eq_smul ϑ k hu_red hu'_red fun _ ↦
-    (Matrix.mul_one _).symm
+  simpa [rowLiftResidueCharRatio] using!
+    thetaKernelY_omega_pointDatumY_eq_smul ϑ k hu_red hu'_red fun _ ↦ (Matrix.mul_one _).symm
 
 /-- The modulus `D.twistModulus ϑ 1` is the product of the chosen places and the places of `ϑ.Q`.
 The finite datum `pointDatumY ϑ k` on `Hom(Y_k, Y_{k+1})` is the indicator function of the inclusion

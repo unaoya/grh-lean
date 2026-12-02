@@ -2,7 +2,7 @@ module
 
 public import New.ThetaLift.Chains.FlipScale
 public import New.ThetaLift.EdgePairs.NeighbourVacuum
-public import New.NumberTheory.Fields.ChosenIdeles
+public import New.NumberTheory.Levels.LevelM.ChosenIdeles
 
 /-!
 # Finite evaluation of edge pairs takes translates of the vacuum to admissible combinations

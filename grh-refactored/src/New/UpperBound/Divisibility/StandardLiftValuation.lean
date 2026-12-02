@@ -2,8 +2,8 @@ module
 
 public import New.AutomorphicForm.SourceForms.Integrality
 public import Lib.Weil.Unramified.HeckeTransfer
-public import New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces
-public import New.NumberTheory.Fields.ChosenPlaces.PadicGeneratorNorm
+public import New.NumberTheory.Twists.TwistConductorPlaces
+public import New.NumberTheory.Levels.LevelM.PadicGeneratorNorm
 public import New.ThetaLift.UpperRow.ChainValuation
 public import New.AutomorphicForm.SourceForms.MarkedHeckeOperators
 public import New.ThetaLift.UpperRow.RankTwistSpaceCharacter

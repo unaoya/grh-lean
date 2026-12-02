@@ -1,6 +1,7 @@
 module
 
 public import Lib.Adelic.UnitaryArithmetic.RationalPoints
+public import Lib.Adelic.HermitianIsometries.RationalCoordinates
 public import Lib.Weil.Construction.FiniteCocycle
 public import Lib.Weil.Fock.Basic
 public import Lib.General.NumberTheory.NumberFieldEmbeddings
@@ -473,10 +474,6 @@ open Matrix WeilData Function MeasureTheory ComplexConjugate ComplexOrder Heisen
 variable {E : Type*} [Field E] [CMType E] [WeilData E]
   {n : Type*} [Fintype n] [DecidableEq n]
   {s : n → ℤˣ} (V : Space E n s) (ℓ ℓ' θ : Model (adelicHeisenberg E s) →L[ℂ] ℂ)
-
-/-- The rational points of V: the additive subgroup of 𝔸^n of the vectors x⁻¹y, y in E^n, where x is
-the point `V.x` of V. -/
-noncomputable def ratVectors : AddSubgroup (n → 𝔸 E) := V.vecAtPoint.toAddMonoidHom.range
 
 omit [WeilData E] in
 /-- An adelic vector `y` is a rational vector of `V` exactly when `V.x *ᵥ y` has rational
@@ -998,10 +995,6 @@ def projOn (S : Set (FinPlace E)) : 𝒮 V →L[ℂ] 𝒮 V :=
 /-- The real vacuum projection: the bounded operator f ↦ ∫ exp(−|y|²/2) ϱ(y)f dy on 𝒮(V), y over
 real vectors in Fock coordinates with measure `New.Fock.normalizedVolume`. -/
 abbrev projReal : 𝒮 V →L[ℂ] 𝒮 V := V.integrated Fock.vacVector
-
-/-- For a matrix i over E and spaces V, V' with adelic frames x, x', the adelic matrix x⁻¹ i x'. -/
-def ratMap (V' : Space E n' s') (i : Matrix n n' E) : Matrix n n' (𝔸 E) :=
-  V.x⁻¹.val * i.map (toAdele (E := E)) * V'.x.val
 
 end Space
 

@@ -3,8 +3,8 @@ module
 public import New.ThetaLift.UpperRow.ChainDatumExpansion
 public import New.UpperBound.Size.ChainSize
 public import New.UpperBound.Seesaw.EdgePairEvaluation
-public import New.NumberTheory.Size.PrimeLossBounds
-public import New.NumberTheory.Size.PrimeSumRemainder
+public import New.NumberTheory.PrimeSums.PrimeLossBounds
+public import New.NumberTheory.PrimeSums.PrimeSumRemainder
 public import New.AutomorphicForm.General.ExponentialSupremum
 
 /-!

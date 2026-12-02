@@ -2,6 +2,8 @@ module
 
 public import Lib.Cohomology.Etale.Basic
 public import Lib.General.Algebra.AdicCompletion
+public import Lib.PadicHodge.PeriodRings.Tilt
+public import Lib.PadicHodge.PeriodRings.ComplexIntegers
 
 /-! # Elementary algebra for p-adic tests and Witt vectors -/
 
@@ -46,34 +48,6 @@ def wittFunctor {k : Type} [CommRing k] (S : Type := WittVector p k) [CommRing S
 end New.Variety
 
 end
-
-namespace New.Variety
-
-open Ideal WittVector Metric Perfection PadicComplex RingHom Valuation Valued ValuationRing
-
-variable {p : ℕ} [Fact p.Prime] {R R' : Type} [CommRing R] [CommRing R'] [Fact ¬IsUnit (p : R)]
-  [Fact ¬IsUnit (p : R')] (f : R →+* R')
-
-/-- The tilt `PreTilt R p` is the inverse limit of `R / p` along `x ↦ x ^ p`. A ring homomorphism
-`f : R → R'` induces the ring homomorphism `tiltMap f` between the tilts, which applies `f` modulo
-`p` to each component. -/
-def tiltMap : PreTilt R p →+* PreTilt R' p := map p (quotientMap _ f (by simp))
-
-end New.Variety
-
-namespace New
-
-/-- The ring of integers `valRingCp p` of `ℂ_p` (its elements of norm at most `1`) as a type, for
-the prime `p` fixed by the class `ThePrime p`. -/
-abbrev OC {p : ℕ} [ThePrime p] : Type := ↥(valRingCp p)
-
-variable {p : ℕ} [ThePrime p]
-
-/-- `p` is not a unit in `O_C`, as `‖p‖ < 1`. -/
-instance : Fact ¬IsUnit (p : OC) :=
-  ⟨by simp [isUnit_iff_dvd_one, valRingCp.dvd_iff_norm_le, norm_p_lt_one]⟩
-
-end New
 
 namespace New.Variety
 

@@ -1,14 +1,14 @@
 module
 
 public import New.PoincareMap.Data.Box.UnfoldingBox
-public import New.NumberTheory.Fields.AdelicMatrices
+public import New.NumberTheory.General.AdelicMatrices
 public import New.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.BesselFiniteDepth
 public import New.PoincareMap.RealPlace.Basic.FrameLattice
 public import New.PoincareMap.Data.BesselLevelStructure
 public import Lib.Adelic.SemilocalAnalysis.LocalFactors
 public import Lib.Shimura.HeckeTower.HeckeData
 public import New.PoincareMap.Data.FillingDataAndTerms
-public import New.NumberTheory.Fields.AdelicRepresentatives
+public import New.NumberTheory.General.AdelicRepresentatives
 
 /-!
 # Near terms in the filling theorem: frames, cell ranks, nearness and integrality
@@ -25,7 +25,7 @@ algebraic integers.
 
 ## Main definitions and results
 
-* `New.BesselSeriesData.CharsAgree`, `New.PairOccursAt`, `New.BesselSeriesData.HasCellRank`: the terms that respect
+* `New.BesselSeriesData.UnipotentCharAgreesOnConjugateIntersection`, `New.HasCommonFrameLeadingCoeffsAt`, `New.BesselSeriesData.HasCellRank`: the terms that respect
   the unipotent character, the vectors common to the two flags of a term, and its cell rank.
 * `New.BesselSeriesData.HasBoxOverlap`: the box `New.BesselSeriesData.boxedPoints` meets its
   translate by `γ`.
@@ -70,8 +70,9 @@ abbrev BesselSeriesData.zRowBlockDiagonal (T : 𝔰.Form R) :
   T.toRows₂.fromBlocks 0 0 T.toRows₂
 /-- The module of the vectors x of X₀ for which there is a pair of middle vectors, both orthogonal
 to z, that lies in the links (`New.link`) of both γ and γ' and whose first vector has
-X₀-coordinates x. -/
-def commonLink (γ γ' : T.G) : Submodule R (𝔰.κ → R) :=
+X₀-coordinates x.
+The name `commonLink` referred to the part of the two links shared in `X₀`. -/
+def commonLinkX₀Projection (γ γ' : T.G) : Submodule R (𝔰.κ → R) :=
   (link γ ⊓ link γ' ⊓ (BesselSeriesData.zRowBlockDiagonal T).mulVecLin.ker).map
     (LinearMap.funLeft R R (Sum.inl ∘ .inl))
 
@@ -82,16 +83,18 @@ def PairOccursInColumnsAt {F ι : Type*} [CommSemiring F] {n : ℕ}
   ∃ x y : Fin (n + 1) → F, P *ᵥ x = P' *ᵥ y ∧ x j = μ ∧ y j = μ' ∧ ∀ b > j, x b = 0 ∧ y b = 0
 
 /-- The frame f = (e₁, …, e_ϱ, z) and its image γf satisfy fx = γfy for some coefficient vectors
-x, y that vanish at indices above a and have x_a = c, y_a = c'. -/
-def PairOccursAt (γ : T.G) (c c' : R) (a : Fin (𝔰.ϱ + 1)) : Prop :=
+x, y that vanish at indices above a and have x_a = c, y_a = c'.
+The name `PairOccursAt` referred to realizing the two coefficients at the indicated index. -/
+def HasCommonFrameLeadingCoeffsAt (γ : T.G) (c c' : R) (a : Fin (𝔰.ϱ + 1)) : Prop :=
   PairOccursInColumnsAt (frameImage (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex R))
     (frameImage γ.val.val) c c' a
 
 
 /-- For some c with c c̄ = 1 and every index a ≥ j (counted from 0), the flags of f and γf share a
-vector with leading coefficients c and 1 at a. -/
-def NormOnePairOccursFrom (j : ℕ) (γ : T.G) : Prop :=
-  ∃ c : R, c * star c = 1 ∧ ∀ a : Fin (𝔰.ϱ + 1), j ≤ a.val → PairOccursAt γ c 1 a
+vector with leading coefficients c and 1 at a.
+The name `NormOnePairOccursFrom` referred to fixing the same norm-one coefficient from this index on. -/
+def HasNormOneCommonFrameTail (j : ℕ) (γ : T.G) : Prop :=
+  ∃ c : R, c * star c = 1 ∧ ∀ a : Fin (𝔰.ϱ + 1), j ≤ a.val → HasCommonFrameLeadingCoeffsAt γ c 1 a
 
 namespace BesselSeriesData
 
@@ -122,17 +125,18 @@ def classCoordX₀ (c : S.Classes) : Matrix (𝔰.κ ⊕ Unit) 𝔰.κ (𝔸f E)
 
 /-- The number `n_p = #R̄₀ n_X N ^ (-k f)` against which pairs of terms are counted: here `R̄₀` is
 the reduced image of the Bessel subgroup `besselS`, `n_X` the number of classes and `f` the number
-of infinite places. -/
-abbrev pairCountScale : ℝ :=
+of infinite places.
+The name `pairCountScale` referred to its normalization of the pair count. -/
+abbrev normalizedBesselOrderTimesClassCount : ℝ :=
   Nat.card (S.reducedImage besselS) * card S.Classes / S.N ^ (𝔰.k * numInfPlaces E)
 
-/-- γ has cell rank j ≤ ϱ+1: `New.NormOnePairOccursFrom` j holds, the leading minor D_j of
+/-- γ has cell rank j ≤ ϱ+1: `New.HasNormOneCommonFrameTail` j holds, the leading minor D_j of
 `S.frameProducts γ` is nonzero, and `S.termDisc γ` is nonzero exactly when j = ϱ+1. -/
 @[mk_iff]
 structure HasCellRank (j : Fin (𝔰.ϱ + 1 + 1)) (γ : S.G E) : Prop where
   /-- For some c with c c̄ = 1 and every index a ≥ j, the flags of the frame f and of γf share a
   vector with leading coefficients c and 1 at a. -/
-  normOnePairOccursFrom : NormOnePairOccursFrom j.val γ
+  hasNormOneCommonFrameTail : HasNormOneCommonFrameTail j.val γ
   /-- The leading minor D_j of the products of the two frames is nonzero. -/
   leadingMinor_ne_zero : leadingMinor (S.frameProducts γ) j ≠ 0
   /-- The cell rank is the top one, ϱ+1, exactly when `S.termDisc γ` is nonzero. -/
@@ -149,8 +153,9 @@ def HasBoxOverlap (γ : S.G E) : Prop :=
   ∃ y ∈ S.boxedPoints, (S.ratToInf γ)⁻¹ * y ∈ S.boxedPoints
 
 /-- The finite character `New.BesselSeriesData.unipotentChar` takes the same value at u and at γ⁻¹uγ for
-every rational u in 𝖴 ∩ γ𝖴γ⁻¹. -/
-def CharsAgree (γ : S.G E) : Prop :=
+every rational u in 𝖴 ∩ γ𝖴γ⁻¹.
+The name `CharsAgree` referred to equality of the two character evaluations. -/
+def UnipotentCharAgreesOnConjugateIntersection (γ : S.G E) : Prop :=
   ∀ᵉ (u ∈ besselU) (u' ∈ besselU), u * γ = γ * u' →
     S.unipotentChar (S.ratToFin u) = S.unipotentChar (S.ratToFin u')
 
@@ -282,19 +287,21 @@ lemma mul_sum_norm_sq_frameImage_mulVec_eq {D : E}
   rw [h_D]
   linear_combination (S.N : ℝ) * h_norm
 
-/-- A vector `t` without `e*`-part lies in the span of the frame `f` if, at some infinite place,
-`N` times the squared length of its `X₀`-part is at most zero. -/
-def nonpositiveFrameCoordinates (t : 𝔰.BesselIndex → E) : Fin (𝔰.ϱ + 1) → E := t ∘ 𝔰.besselFrame
+/-- Restrict a vector to the coordinates of the standard frame.
+The name `nonpositiveFrameCoordinates` referred to reconstruction in the nonpositive case. -/
+def standardFrameCoords (t : 𝔰.BesselIndex → E) : Fin (𝔰.ϱ + 1) → E :=
+  t ∘ 𝔰.besselFrame
 
-/-- Reconstruction from `exists_frameImage_one_mulVec_eq_of_nonpos` for the frame coordinates. -/
-lemma nonpositiveFrameCoordinates_spec {t : 𝔰.BesselIndex → E}
+/-- A vector `t` with zero dual-frame coordinates is recovered from its standard-frame
+coordinates if `N` times its squared `X₀`-length is at most zero at some infinite place. -/
+lemma frameImage_standardFrameCoords_of_nonpos {t : 𝔰.BesselIndex → E}
     (h_dual : ∀ a : Fin 𝔰.ϱ, t (eStar a) = 0) {v : InfinitePlace E}
     (h_nonpos : S.N * ∑ i : 𝔰.κ, ‖Φ v (t (𝔰.indexX₀ i))‖ ^ 2 ≤ 0) :
-    frameImage (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) *ᵥ nonpositiveFrameCoordinates t = t := by
+    frameImage (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) *ᵥ standardFrameCoords t = t := by
   -- A sum of squares that is at most zero vanishes term by term, so `t` has only frame coordinates.
   have h_mid : ∀ i : 𝔰.κ, t (𝔰.indexX₀ i) = 0 := by
     simpa [Nat.Prime.ne_zero, sum_eq_zero_iff_of_nonneg] using h_nonpos.antisymm (by positivity)
-  unfold nonpositiveFrameCoordinates
+  unfold standardFrameCoords
   rw [frameImage_one_mulVec]
   simp [init, h_dual, h_mid, funext_iff]
 
@@ -321,10 +328,10 @@ lemma map_termDisc_eq_norm {γ : S.G E} (v : InfinitePlace E) :
   exact eq_coe_norm_of_nonneg (by rwa [h_disc, zero_le_real])
 
 /-- If `S.termDisc γ` is nonzero, then `γ` has cell rank `ϱ + 1` (`S.HasCellRank` at
-`last (𝔰.ϱ + 1)`). First, `NormOnePairOccursFrom (ϱ + 1)` holds vacuously, since no frame index lies
+`last (𝔰.ϱ + 1)`). First, `HasNormOneCommonFrameTail (ϱ + 1)` holds vacuously, since no frame index lies
 beyond it. Second, the determinant of `S.frameProducts γ` is nonzero. -/
 lemma hasCellRank_last (h_disc_ne : S.termDisc γ ≠ 0) : S.HasCellRank (last (𝔰.ϱ + 1)) γ := by
-  have h_form : NormOnePairOccursFrom (last (𝔰.ϱ + 1)).val γ :=
+  have h_form : HasNormOneCommonFrameTail (last (𝔰.ϱ + 1)).val γ :=
     ⟨1, by simp, fun a ha ↦ absurd ha (by simp [a.is_le])⟩
   refine ⟨h_form, fun (h_det : (S.frameProducts γ).det = 0) ↦ ?_, by simp [h_disc_ne]⟩
   -- If `det (S.frameProducts γ) = 0`, then `S.termDisc γ = -N² |D_ϱ|²`, while
@@ -398,9 +405,9 @@ lemma frameImage_ratToInf_mulVec (γ : S.G E) (v : InfinitePlace E) (a i : 𝔰.
 
 /-- The property that a norm-one pair occurs from `j` passes from a rational element γ to its
 rescaled image `S.ratToInf γ v` at any infinite place `v`. -/
-lemma _root_.New.NormOnePairOccursFrom.ratToInf {γ : S.G E} (v : InfinitePlace E) {j : ℕ}
-    (h_pair : NormOnePairOccursFrom j γ) :
-    NormOnePairOccursFrom j (S.ratToInf γ v) := by
+lemma _root_.New.HasNormOneCommonFrameTail.ratToInf {γ : S.G E} (v : InfinitePlace E) {j : ℕ}
+    (h_pair : HasNormOneCommonFrameTail j γ) :
+    HasNormOneCommonFrameTail j (S.ratToInf γ v) := by
   obtain ⟨c, hc, h_flag⟩ := h_pair
   refine ⟨Φ v c, by simpa using congrArg (Φ v) hc, fun a ha ↦ ?_⟩
   obtain ⟨x, y, hxy, hxa, hya, h_above⟩ := h_flag a ha
@@ -534,9 +541,9 @@ lemma pow_mul_identitySecondMoment_le_mainSecondMoment [S.HasLevelAndSizeBounds]
 lemma mainSecondMoment_nonneg : 0 ≤ S.mainSecondMoment :=
   div_nonneg (sq_nonneg _) (mul_pos S.besselDegree_pos (mass_pos ..)).le
 
-/-- The number `pairCountScale`, which is the size of the reduced image of the Bessel subgroup times
+/-- The number `normalizedBesselOrderTimesClassCount`, which is the size of the reduced image of the Bessel subgroup times
 the number of classes, divided by `N ^ (k f)`, is positive. -/
-lemma pairCountScale_pos : 0 < S.pairCountScale := by
+lemma normalizedBesselOrderTimesClassCount_pos : 0 < S.normalizedBesselOrderTimesClassCount := by
   have hN : 0 < S.N := S.N_prime.pos
   positivity [Nat.card_pos (α := S.reducedImage besselS)]
 

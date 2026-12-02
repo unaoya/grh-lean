@@ -2,7 +2,7 @@ module
 
 public import Lib.General.FiniteGL.Shintani.LabelCharacters
 public import New.ThetaLift.DescentPair.AuxiliaryPair
-public import New.NumberTheory.Fields.PadicPlaces
+public import New.NumberTheory.General.PadicPlaces
 public import New.ThetaLift.DescentPair.PointForms
 
 /-!
@@ -101,6 +101,16 @@ noncomputable abbrev falseLiftsAt {w : FinPlace E} (hw : star w ≠ w)
     (hS : w ∉ O.places.conjClosure) (e₀ : MonoidAlgebra ℂ (O.ChosenGL r))
     (Z : Submodule ℂ O.FormV) : Submodule ℂ O.FormV :=
   (O.groupAlgAction e₀).range ⊓ (O.heckePolyOnForms hw hS (O.liftHeckeRoot w)).ker ⊓ Z
+
+/-- A false lift lies in the image of `e₀`, is killed by the Hecke polynomial at
+`O.liftHeckeRoot w`, and belongs to `Z`. -/
+lemma mem_falseLiftsAt {w : FinPlace E} (hw : star w ≠ w)
+    (hS : w ∉ O.places.conjClosure) (e₀ : MonoidAlgebra ℂ (O.ChosenGL r))
+    (Z : Submodule ℂ O.FormV) {y : O.FormV} :
+    y ∈ O.falseLiftsAt hw hS e₀ Z ↔
+      y ∈ (O.groupAlgAction e₀).range ∧
+        O.heckePolyOnForms hw hS (O.liftHeckeRoot w) y = 0 ∧ y ∈ Z := by
+  simp only [falseLiftsAt, Submodule.mem_inf, LinearMap.mem_ker, and_assoc]
 
 /-- The form `y` on `V` is orthogonal to the false lifts `O.falseLiftsAt hw hS e₀ Z` for every split
 place `w` off the level. -/
@@ -205,8 +215,8 @@ lemma innerAt_groupAlgAction {e₀ : MonoidAlgebra ℂ (O.ChosenGL r)} (he : IsC
   have : Fintype (O.ChosenGL r) := Fintype.ofFinite _
   exact he.self_adjoint O.formAction σ (innerAt σ) (O.innerAt_formAction σ) x y
 
-/-- The adjoint Hecke operator, evaluated at the conjugate place and at the scalar conjugated
-through `σ`. Extracted from the adjointness identity. -/
+/-- For the pairing `innerAt σ`, the adjoint of `H_w(X)` is
+`H_{w̄}(σ⁻¹(conj(σ X)))`, where `w̄ = star w`. -/
 noncomputable def adjointHeckePolyOnForms {w : FinPlace E} (hw : star w ≠ w)
     (hw_off : w ∉ O.places.conjClosure) (X : ℂ) (σ : ℂ ≃+* ℂ) : End ℂ O.FormV :=
   O.heckePolyOnForms (star_injective.ne hw) (by simpa [Set.conjClosure, and_comm] using hw_off)
@@ -292,7 +302,9 @@ lemma mem_sup_ker_sup_range_of_isOrthogonalToFalseLifts {w : FinPlace E} (hw : s
     obtain ⟨huZ, hu_e, hu_range⟩ : u ∈ Zᗮ ∧ u ∈ (O.groupAlgAction e₀).range ∧ u ∈ A.rangeᗮ := by
       simpa only [← inf_orthogonal, ← h_symm.orthogonal_range, orthogonal_orthogonal, mem_inf]
         using hu
-    exact ⟨⟨hu_e, O.orthogonal_range_heckePolyOnForms_le_ker hw hw_off _ hu_range⟩, huZ⟩
+    exact (O.mem_falseLiftsAt hw hw_off e₀ Zᗮ).2
+      ⟨hu_e, LinearMap.mem_ker.1 (O.orthogonal_range_heckePolyOnForms_le_ker hw hw_off _ hu_range),
+        huZ⟩
   rw [← orthogonal_orthogonal (Z ⊔ _)]
   exact orthogonal_le h_le (hy w hw hw_off)
 

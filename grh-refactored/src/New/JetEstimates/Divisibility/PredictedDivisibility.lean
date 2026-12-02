@@ -1,27 +1,14 @@
 module
 
+public import New.YoungDiagram.General.DiagramWeightBounds
 public import Lib.CM.FormalGroup.PrimeNotation
-public import New.YoungDiagram.TruncatedDiagramCounts
+public import New.YoungDiagram.Sizes.TruncatedDiagramCounts
 
 /-! # Predicted divisibility for a truncated diagram -/
 
 @[expose] public section
 
 open Finset
-
-/-- The term of the deduction, in units of `v(π)`, for a place `σ`, a partner `σ'` and an exponent
-`e`, when `κ σ h` is the number of columns of height `h` at `σ`, counted only for `h < n'`, and
-`ev` is the set of marked places. Let `t σ` be the number of columns of height one (`0` if `σ` is
-marked), `r σ` the number of columns of height other than one, and `B σ` the sum of their heights,
-that is, their number of boxes. The term is the real number
-`min (t σ / p ^ e) (r σ' + t σ') + r σ / p ^ e + min (B σ / p ^ e) (B σ')`.
-The former name `deductionTerm` referred to the term's role in the total valuation deduction. -/
-noncomputable def New.columnBoxOverlapBound {Φ : Type*} [DecidableEq Φ] (p : ℕ) (κ : Φ → ℕ → ℕ) (n' : ℕ)
-    (ev : Finset Φ) (σ σ' : Φ) (e : ℕ) : ℝ :=
-  let t (σ : Φ) : ℕ := New.heightOneColumns (New.eraseHeightOne κ ev) n' σ
-  let r (σ : Φ) : ℕ := New.lowColumnCount κ n' σ
-  let B (σ : Φ) : ℕ := New.lowBoxCount κ n' σ
-  min (t σ / p ^ e : ℝ) (r σ' + t σ') + r σ / p ^ e + min (B σ / p ^ e : ℝ) (B σ')
 
 /-- The pair of heights `h` at the place `σ` and `h'` at the place `σ'` is exempt for the set `ev`
 of marked places: `h = 1`, and either `σ` is marked or `h' = 1` and `σ'` is marked. -/

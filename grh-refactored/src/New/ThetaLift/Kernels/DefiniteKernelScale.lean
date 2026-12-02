@@ -1,8 +1,9 @@
 module
 
-public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
+public import New.NumberTheory.Twists.TameCharacters
 public import New.ThetaLift.Chains.VacuumDatumCombinations
 public import New.ThetaFunction.Bridge.Scale
+public import New.ThetaFunction.Galois.JetConjugationData
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 
 /-! # The normalization of definite theta kernels -/
@@ -98,14 +99,23 @@ lemma jet_jetSeries_pairWeil_vacuumDatum {d : ℕ} {a b : AutChar E}
     rfl
   simp [ω, V, h_kernel, jet_jetSeries_of_isHomogeneous _ hQ, mul_assoc, mul_left_comm s]
 
+/-- A radius controlling the quadratic jet scale at degree `d`. -/
+def IsKernelPolydiscRadius (P : Parameters) (s δ d : ℕ) (ρ : ℝ) : Prop :=
+  0 < ρ ∧ ((δ : ℝ) * P.d) ^ 2 / P.bigOmega s * (2 * d + 2) ≤ ρ ^ 2
+
+/-- The product of the cleared denominator, the number of residue matrices and the bounds for
+the vacuum and the homogeneous jet at the given degree. -/
+noncomputable def modKernelConjugateBound (L N : Type) [Fintype L] [DecidableEq L]
+    [Fintype N] [DecidableEq N]
+    (P : Parameters) (s δ d : ℕ) (𝔪 : Modulus (P.E s)) : ℝ :=
+  (δ : ℝ) ^ (2 * Core.numInfPlaces (P.E s) * card (N × L)) *
+    card (N × L → 𝔪.ResidueRing) *
+    exp (P.vacuumConjugateExponent s (card (N × L)) +
+      card (P.Φ s × N × L) * log (2 * d + 2))
+
 variable (L N) in
-/-- The constant `c` is a scale for the theta kernels `modKernelStdSpace` of the standard definite
-spaces `I_L`, `I_N` over the field `D.E` of the data `D`, for polynomials `Q` homogeneous of degree
-`d` and characters `a`, `b` with exponents `ea`, `eb` at the infinite places and tame parts `ψ`,
-`ψ'` (`HasWeight`): `c` times the kernel is integral at `p` when the input is, and its conjugates
-are bounded when `L`, `N`, `d` and the input are. Here the principal level `D.M` is a product of
-two primes, `D.gap = 2 * D.r ^ 8` with `D.r` the rank of the target (a power of `3`), and `D.x₁`
-is the second cut-off of `D`, a large integer. -/
+/-- A scale for the definite theta kernel that clears denominators and gives bounds on its
+complex conjugates for a polydisc controlling the quadratic jet scale. -/
 structure IsModKernelScale {P : Parameters} (D : Data P) (d : ℕ) (c : ℂ) : Prop where
   /-- Let `𝔪` contain `q * D.M ^ 2` and let the values of `Ψ` be integral at the primes coprime
   to `q`. If `p` is such a prime and `g`, `h` and the coefficients of `Q` are integral at `p`, then
@@ -119,20 +129,17 @@ structure IsModKernelScale {P : Parameters} (D : Data P) (d : ℕ) (c : ℂ) : P
     (hg : g ∈ integralAbove L p) (hh : h ∈ integralAbove N p)
     (hQ_int : Q ∈ (MvPolynomial.map embValRing.subtype).range) :
     ‖ιₚ (c * modKernelStdSpace (stdSpace D.E L) a b 𝔪 Ψ Q (1, g) h)‖ ≤ 1
-  /-- Let `L`, `N` have at most `D.gap` elements, let `d ≤ D.M` and let `𝔪` contain
-  `D.M ^ 2`. If `A` bounds all conjugates of the values of `Ψ`, and `B` bounds `σ ∘ Q` on the
-  polydisc `‖σ (z i)‖ ≤ D.M ^ 4`, then the `σ`-conjugate of `c` times the kernel has norm at
-  most `exp D.x₁ * A * B`. -/
-  norm_map_le {a b : AutChar D.E} {ea eb : InfinitePlace D.E → ℤ}
+  /-- A bound for the conjugate kernel with the denominator, residue count and jet factors. -/
+  norm_map_le_of_polydisc {a b : AutChar D.E} {ea eb : InfinitePlace D.E → ℤ}
     {ψ ψ' : (w : FinPlace D.E) → MulChar (ResField w) ℂ} {𝔪 : Modulus D.E}
     {Ψ : Matrix N L 𝔪.ResidueRing → ℂ} {Q : MvPolynomial (InfinitePlace D.E × N × L) ℂ}
-    (hL : card L ≤ D.gap) (hN : card N ≤ D.gap) (hd : d ≤ D.M) (ha : a.HasWeight ea ψ)
-    (hb : b.HasWeight eb ψ') (h𝔪 : ↑(D.M ^ 2) ∈ 𝔪.ideal) {A : ℕ}
+    (ha : a.HasWeight ea ψ) (hb : b.HasWeight eb ψ') {A : ℕ}
     (hA : ∀ (τ : ℂ ≃+* ℂ) (x : Matrix N L 𝔪.ResidueRing), ‖τ (Ψ x)‖ ≤ A) (hQ : Q.IsHomogeneous d)
-    (σ : ℂ ≃+* ℂ) {B : ℝ} (hB : ∀ z : InfinitePlace D.E × N × L → ℂ,
-      (∀ i : InfinitePlace D.E × N × L, ‖σ (z i)‖ ≤ D.M ^ 4) → ‖σ (Q.eval z)‖ ≤ B)
+    (σ : ℂ ≃+* ℂ) {ρ B : ℝ} (hρ : IsKernelPolydiscRadius P D.towerExp (D.M ^ 2) d ρ)
+    (hB : ∀ z : InfinitePlace D.E × N × L → ℂ, (∀ i, ‖σ (z i)‖ ≤ ρ) → ‖σ (Q.eval z)‖ ≤ B)
     (g : Gf D.E L) (h : Gf D.E N) :
-    ‖σ (c * modKernelStdSpace (stdSpace D.E L) a b 𝔪 Ψ Q (1, g) h)‖ ≤ exp D.x₁ * A * B
+    ‖σ (c * modKernelStdSpace (stdSpace D.E L) a b 𝔪 Ψ Q (1, g) h)‖ ≤
+      modKernelConjugateBound L N P D.towerExp (D.M ^ 2) d 𝔪 * A * B
 
 
 end New.Rows

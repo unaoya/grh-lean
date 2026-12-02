@@ -4,7 +4,7 @@ public import New.PoincareMap.Data.IntegralBesselGroup
 public import Lib.Adelic.Reduction.LatticeCovolumes
 public import New.PoincareMap.Abstract.AdelicLatticeIndices
 public import New.PoincareMap.Terms.Cells.BorderedDeterminant
-public import New.NumberTheory.Fields.AdelicRepresentatives
+public import New.NumberTheory.General.AdelicRepresentatives
 
 /-!
 # Eichler-type unipotent elements, colouring bounds and reduced points

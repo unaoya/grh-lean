@@ -31,7 +31,6 @@ New.BesselSeriesData.hasAmplitudeBlocks_smul_of_inner_eq
 New.BesselSeriesData.identitySecondMoment
 New.BesselSeriesData.levelPrime
 New.BesselSeriesData.linkSecondMoment
-New.BesselSeriesData.linkSecondMoment_le_of_le_meetNorm
 New.BesselSeriesData.mainSecondMoment
 New.BesselSeriesData.piN
 New.BesselSeriesData.re_sum_coeff_mul_trace_besselTranslate_le
@@ -332,12 +331,9 @@ New.Data.finite_criticalPair
 New.Data.finite_setOf_inf_eigenPart_ne_bot
 New.Data.finrank_goodForm_inf_eigenPart_eq
 New.Data.finrank_principalForm_spaceW
-New.Data.finrank_sourceForm_le_two_mul
 New.Data.finrank_targetForm_ne_zero
 New.Data.firstPathFactor
 New.Data.firstRowExcess
-New.Data.flatRestriction
-New.Data.flatRestriction_range_eq_top
 New.Data.fullMark
 New.Data.fullMark_spec
 New.Data.gain
@@ -384,7 +380,6 @@ New.Data.isComparisonOperator_comparisonOp
 New.Data.isCuspKernel_typeKernel_paramW
 New.Data.isLiftWeight_columnCount
 New.Data.isNearIsometry_e₀_comp_scaledPoincare
-New.Data.isProportional_lastPathPeriod
 New.Data.isRamifiedRatio_quotientRatio
 New.Data.isStd_spaceY_last
 New.Data.isTestForm_normalizedPairLiftClassSum_pointForm
@@ -660,7 +655,6 @@ New.Exchange.ChainCommutes
 New.Exchange.HasSquareModuli
 New.Exchange.IntegralFrame
 New.Exchange.IntegralFrame.K
-New.Exchange.IntegralFrame.rowDatumScalar
 New.Exchange.IsEdgeFamily.exists_lift_eq_realConv
 New.Exchange.IsEdgeFamily.petersson_lift_eq_mul_inner_modTransposedLift_of_realConv
 New.Exchange.IsPairEdge
@@ -673,8 +667,6 @@ New.Exchange.IsTameFor
 New.Exchange.IsTriangle
 New.Exchange.IsTriangle.exists_inner_weightedChain_eq
 New.Exchange.IsTriangle.inner_weightedChain_succ
-New.Exchange.IsWittBump
-New.Exchange.IsWittBump.integrable_and_invariant_periodWeight
 New.Exchange.RamifiedThetaVanishes.of_add_plane
 New.Exchange.SplitTameChar.L_ne_zero
 New.Exchange.SquareAdjoint
@@ -741,7 +733,6 @@ New.Exchange.pointDatum
 New.Exchange.ramifiedThetaIntegral
 New.Exchange.ramifiedThetaIntegral_eq_smul_of_areMatched
 New.Exchange.realSlice
-New.Exchange.realZeroSection
 New.Exchange.removePlaneVector
 New.Exchange.removePlaneVector_spec
 New.Exchange.scaledPartnerDeterminant
@@ -853,6 +844,7 @@ New.LValueData.kernelValue
 New.LValueData.liftKernel
 New.LValueData.map_pairLift
 New.LValueData.pairLift
+New.LValueData.pairLiftNormFactor
 New.LValueData.pairLift_eq_smul_thetaLiftOfOne
 New.LValueData.rowLength
 New.LValueData.thetaLiftOfOne

@@ -164,9 +164,9 @@ lemma norm_map_untwistedNormMultiplier_le {j : ℕ} {p q : D.CriticalPair}
         toAutChar_one_and_toTwist_one_and_Q_one,
         denomBound, log_mul, log_div,
         NeZero.ne]
-    have h_log_int : log (D.chosenGroupOrder * q.denomBound ^ 2) ≤ D.x ^ 33 :=
-      (log_le_iff_le_exp (by simp [h_flat, denomBound, NeZero.pos])).2
-        (chosenGroupOrder_mul_denomBound_sq_le h_flat)
+    rw [log_chosenGroupOrder_mul_denomBound_sq h_flat] at h_log_mult
+    have h_log_int : log D.chosenGroupOrder + 8 * D.f * q.z * log D.M ≤ D.x ^ 33 :=
+      D.le_of_hasLogBound
     linarith
   let σ' := P.normPreservingAut σ
   have hσ' := P.normPreservingAut_spec σ

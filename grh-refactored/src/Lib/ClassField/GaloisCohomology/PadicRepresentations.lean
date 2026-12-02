@@ -3,7 +3,7 @@ module
 public import Lib.General.Algebra.AdicCompletion
 public import Lib.ClassField.GaloisCohomology.ContinuousCocycles
 public import Lib.ClassField.GaloisActions.GaloisDefs
-public import Lib.General.NumberTheory.PadicAlgebraicClosure
+public import Lib.ClassField.GaloisActions.PadicWeilPairs
 
 /-! # Representations over p-adic fields and restriction of scalars -/
 
@@ -40,10 +40,6 @@ export OverGp (toGp)
 
 variable {p : ℕ} [ThePrime p]
 
-/-- `(s, m)` is a Weil pair: `s` in `Gp p` acts on the residue field of the valuation ring of Q̄_p
-as `x ↦ x ^ (1 / p ^ m)`, that is, `s⁻¹` is a Frobenius element for `p ^ m`; `m = 0` means
-inertia. -/
-def IsWeilPair (s : Gp p) (m : ℕ) : Prop := IsFrob (intQpBar p) (p ^ m) s⁻¹
 
 end New.Period
 

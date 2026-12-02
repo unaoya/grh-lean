@@ -1,7 +1,7 @@
 module
 
 public import New.AutomorphicForm.SourceForms.HeckeEdgeCoordinates
-public import New.ElementaryDivisors.TruncatedEdgeColength
+public import New.HeckeColength.TruncatedEdgeColength
 
 /-! # The edge colength bound in source value coordinates -/
 

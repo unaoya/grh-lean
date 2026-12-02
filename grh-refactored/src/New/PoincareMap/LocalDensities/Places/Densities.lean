@@ -129,10 +129,10 @@ def PlaceData.formMajorant : ℝ≥0∞ :=
 
 /-- The product of the second moments `F.weightedSquareIntegral` of the two correlations at `x`,
 times the constant made of the squared product of `F.floorModulus a (p a)⁻¹` over a < j and of the
-cube of `Γ.floorsConst`. A number has the gain `ς` at `x` if its square is at most `ς ^ 2` times
+cube of `Γ.allFloorsLossBound`. A number has the gain `ς` at `x` if its square is at most `ς ^ 2` times
 this product; the density `F.headDensity` is not included. -/
 def Gauge.weightedSquareProduct : ℝ≥0∞ :=
-  (∏ a ∈ .range j, F.floorModulus a (p a)⁻¹) ^ 2 * Γ.floorsConst ^ 3 *
+  (∏ a ∈ .range j, F.floorModulus a (p a)⁻¹) ^ 2 * Γ.allFloorsLossBound ^ 3 *
     F.weightedSquareIntegral 0 (frameCorrelation W 1) x * F.weightedSquareIntegral j
       (frameCorrelation W (weylRatio j p q)) x
 

@@ -1,6 +1,6 @@
 module
 
-public import Lib.GLn.SchurModule.SchurMatrix
+public import Lib.General.LinearAlgebra.SchurModule.SchurMatrix
 
 /-! # Products of minors and their Schur coefficients -/
 

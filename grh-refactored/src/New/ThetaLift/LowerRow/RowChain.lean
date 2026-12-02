@@ -2,11 +2,11 @@ module
 
 public import New.ThetaLift.Chains.BlockNumbers
 public import New.ThetaLift.Chains.ScaledLiftPairing
-public import New.ThetaLift.LowerRow.BlockResidueLevel
+public import New.ThetaLift.LowerRow.RowResidueLevel
 public import New.AutomorphicForm.Spaces.Forms
-public import New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces
-public import New.NumberTheory.Fields.ChosenIdeles
-public import New.YoungDiagram.TargetParameter
+public import New.NumberTheory.Twists.TwistConductorPlaces
+public import New.NumberTheory.Levels.LevelM.ChosenIdeles
+public import New.YoungDiagram.Grids.TargetParameter
 public import New.AutomorphicForm.Levels.TwistLevels
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.AutomorphicForm.FormSpaces.PrincipalForms
@@ -15,33 +15,33 @@ public import Lib.Weil.Seesaw
 public import New.ThetaLift.DescentPair.AuxiliaryPair
 public import New.ThetaFunction.SpaceTheta.VacuumData
 public import New.YoungDiagram.Indices.RowIndices
-public import New.NumberTheory.Fields.SplitLevel.Residues
+public import New.NumberTheory.Levels.LevelN.Residues
 public import New.YoungDiagram.Indices.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.Levels.SourceForms
-public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
-public import Lib.ClassField.Avatar.HeckeBaseChange
-public import Lib.ClassField.HeckeCharacter.TameModulus
+public import Lib.GaloisRep.LocalGlobal.HeckeBaseChange
+public import Lib.Weil.ExchangeCharacters.TameModulus
+public import New.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import Lib.GLn.Branching.IntegralMap
 public import Lib.Weil.DualPair.LevelModulus
 public import New.AutomorphicForm.Levels.ChosenLevel
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
-public import New.Setting.ResidueCharacterOrder
-public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
+public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
+public import New.Setting.Sizes.ResidueCharacterOrder
+public import New.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import New.ThetaLift.Chains.LiftChains
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
-public import New.Setting.ScaleAndTowerBounds
-public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
+public import New.NumberTheory.Sizes.ArithmeticScaleBounds
+public import New.Setting.Sizes.ScaleAndTowerBounds
+public import New.NumberTheory.Twists.TameCharacters
+public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import Lib.General.FiniteGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
-public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights.Weights
-public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
+public import New.NumberTheory.Levels.LevelN.SquarefreeIdeles
 public import New.AutomorphicForm.Spaces.GradedLattices
 public import New.ThetaLift.Chains.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
@@ -49,7 +49,7 @@ public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.Adelic.Unitary.NegativeSignCounts
 public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import Lib.Weil.DualPair.WeilAction
-public import New.YoungDiagram.Parameters
+public import New.YoungDiagram.Grids.Parameters
 
 /-!
 # The chain of theta lifts ι_μ along the spaces Y_j: level, character and 𝖦-equivariance
@@ -152,44 +152,6 @@ def liftY (ϑ : D.TameChar) (j : ℕ) : D.FormY j →ₗ[ℂ] D.FormY (j + 1) :=
     formLift (thetaKernelY ϑ j) (typeKernel (D.paramY j) (D.signsY j))
       (typeKernel (D.paramY (j + 1)) (D.signsY (j + 1))) (datumY ϑ j)
 
-/-- The group of reductions that cuts out the level on Y_m: the families in ∏_w GL(Y_m mod w), w
-over the level places, that are 1 at the chosen places above p₀, p₁ (the left summand) and block
-upper triangular at the places of Q (the right summand). -/
-def lastResidueLevel (ϑ : D.TameChar) :
-    Subgroup
-      (∀ x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex,
-        GL (D.Y D.m) (ResField ((D.levelPlaces ϑ).placeAt x))) :=
-  blockParabolicResidueLevel (D.levelPlaces ϑ).placeAt (blockNumber D.m)
-
-/-- A family lies in `New.Data.lastResidueLevel` if and only if it is 1 at the chosen places above
-p₀, p₁ and block upper triangular at the places of Q. -/
-lemma mem_lastResidueLevel (ϑ : D.TameChar) {g : LevelReductionsY ϑ D.m} :
-    g ∈ lastResidueLevel ϑ ↔
-      (∀ x : (D.levelPlaces ϑ).ChosenIndex, g (Sum.inl x) = 1) ∧
-      ∀ x : (D.levelPlaces ϑ).TwistIndex, g (Sum.inr x) ∈ parabolic (blockNumber D.m) := by
-  simp only [lastResidueLevel, blockParabolicResidueLevel, Subgroup.mem_pi, Set.mem_univ,
-    forall_const, Sum.forall, Subgroup.mem_bot]
-
-/-- A family in `New.Data.lastResidueLevel` is 1 at the chosen places above p₀, p₁. -/
-lemma eq_one_of_mem_lastResidueLevel (ϑ : D.TameChar) {g : LevelReductionsY ϑ D.m}
-    (hg : g ∈ lastResidueLevel ϑ) (x : (D.levelPlaces ϑ).ChosenIndex) :
-    g (Sum.inl x) = 1 :=
-  ((mem_lastResidueLevel ϑ).mp hg).left x
-
-/-- For a tame character ϑ, the component of a family in `New.Data.lastResidueLevel` at any level
-place (a chosen place above p₀, p₁ or a place of the modulus Q of ϑ) is block upper triangular for
-the blocks `New.blockNumber` of Y_m. -/
-lemma mem_parabolic_of_mem_lastResidueLevel (ϑ : D.TameChar) {g : LevelReductionsY ϑ D.m}
-    (hg : g ∈ lastResidueLevel ϑ)
-    (x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex) :
-    g x ∈ parabolic (blockNumber D.m) := by
-  exact mem_parabolic_of_mem_blockParabolicResidueLevel hg x
-
-/-- The level J_m on the last space Y_m of the chain: the elements of K₀ = `New.stdLevel` that are 1
-modulo the chosen places above p₀, p₁ and block upper triangular modulo each place of Q. -/
-abbrev lastLevel (ϑ : D.TameChar) : Subgroup (Gf D.E (D.Y D.m)) :=
-  levelOf (D.levelPlaces ϑ).placeAt (lastResidueLevel ϑ)
-
 /-- The composite of the first j theta lifts along Y₀, …, Y_j for the twist ϑ, from forms of
 principal level at the chosen places on Y₀ to forms on Y_j. -/
 def lowerChainUpTo (ϑ : D.TameChar) (j : ℕ) : D.PrincipalForm (D.spaceY 0) →ₗ[ℂ] D.FormY j :=
@@ -241,13 +203,9 @@ lemma formRep_liftY (ϑ : D.TameChar) (j : ℕ)
     (z : D.FormY j) :
     (D.spaceY (j + 1)).formRep (FormKernel.ofHC (D.paramY (j + 1)) (D.signsY (j + 1))) k.val
         (liftY ϑ j z) =
-      (∏ x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex,
-          chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x) (g x).val.det /
-            chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x) (g' x).val.det) •
+      rowLiftResidueCharRatio ϑ j g' g •
         liftY ϑ j ((D.spaceY j).formRep (FormKernel.ofHC (D.paramY j) (D.signsY j)) k'.val z) := by
-  set c : ℂ := ∏ x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex,
-    chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x) (g x).val.det /
-      chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x) (g' x).val.det
+  let c := rowLiftResidueCharRatio ϑ j g' g
   -- Translation by `k` moves through the lift to `k'` on the form and `(k', k)` on the datum.
   have h_datum : (thetaKernelY ϑ j).ω ((1, k'.val), 1, k.val) (datumY ϑ j) = c • datumY ϑ j := by
     rw [datumY, pairWeil_integrated_fin, thetaKernelY_omega_pointDatumY_eq_smul ϑ j hk' hk h_incl,
@@ -273,10 +231,9 @@ lemma formRep_lowerChainUpTo_eq_lowerChainUpTo_smul (ϑ : D.TameChar) {j : ℕ} 
         (s x).val) :
     (D.spaceY j).formRep (FormKernel.ofHC (D.paramY j) (D.signsY j)) k.val (lowerChainUpTo ϑ j y) =
       lowerChainUpTo ϑ j
-        ((∏ x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex, ∏ l : Fin j,
-            chainTamePart ϑ l ((D.levelPlaces ϑ).placeAt x)
-              ((g x).val.toSquareBlock (blockNumber j) l.succ).det) •
+        (lowerChainResidueChar ϑ j ⟨g, (Subgroup.mem_pi Set.univ).2 fun x _ ↦ h_tri x⟩ •
           D.principalRep (D.spaceY 0) s y) := by
+  rw [lowerChainResidueChar_apply]
   -- Induction on `j`: the last lift turns the action of `k` into that of a lift of the upper left
   -- block of `g`, up to the character value on the last diagonal block.
   induction j with
@@ -309,8 +266,7 @@ lemma formRep_lowerChainUpTo_eq_lowerChainUpTo_smul (ϑ : D.TameChar) {j : ℕ} 
       rintro (a | b) ha c
       · exact absurd ⟨a, rfl⟩ ha
       · exact h_tri x (castSucc_lt_last (blockNumber j c))
-    let c_last : ℂ := ∏ x : ι, chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x) (g x).val.det /
-      chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x) (g' x).val.det
+    let c_last := rowLiftResidueCharRatio ϑ j g' g
     let c_init : ℂ := ∏ x : ι, ∏ l : Fin j,
       chainTamePart ϑ l ((D.levelPlaces ϑ).placeAt x)
         ((g' x).val.toSquareBlock (blockNumber j) l.succ).det
@@ -318,6 +274,7 @@ lemma formRep_lowerChainUpTo_eq_lowerChainUpTo_smul (ϑ : D.TameChar) {j : ℕ} 
     have h_scalar : c_last * c_init = ∏ x : ι, ∏ l : Fin (j + 1),
         chainTamePart ϑ l ((D.levelPlaces ϑ).placeAt x)
           ((g x).val.toSquareBlock (blockNumber (j + 1)) l.succ).det := by
+      unfold c_last rowLiftResidueCharRatio
       rw [mul_comm, ← Finset.prod_mul_distrib]
       refine Finset.prod_congr rfl fun x _ ↦ ?_
       simp [g', A, prod_univ_castSucc, det_toSquareBlock_toBlocks₁₁, h_det, hA_det,
@@ -354,9 +311,7 @@ lemma algFormRep_lowerChain (ϑ : D.TameChar) (s : D.chosenGL) (y : D.PrincipalF
       (g (Sum.inl x)).val.submatrix (BlockIndex.firstBlock D.m) (BlockIndex.firstBlock D.m) =
         (s x).val) :
     algFormRep D.columnsY (D.lastEntry D.m) k.val (lowerChain ϑ y) =
-      (∏ x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex, ∏ l : Fin D.m,
-          chainTamePart ϑ l ((D.levelPlaces ϑ).placeAt x)
-            ((g x).val.toSquareBlock (blockNumber D.m) l.succ).det) •
+      lowerChainResidueChar ϑ D.m ⟨g, (Subgroup.mem_pi Set.univ).2 fun x _ ↦ h_tri x⟩ •
         lowerChain ϑ (D.principalRep (D.spaceY 0) s y) := by
   -- Pass from algebraic forms back to forms on `Y_m`; `toAlgForm` commutes with translation.
   let toAlg : D.FormY D.m ≃ₗ[ℂ] AlgForm (D.Y D.m) D.columnsY (D.lastEntry D.m) :=
@@ -367,22 +322,10 @@ lemma algFormRep_lowerChain (ϑ : D.TameChar) (s : D.chosenGL) (y : D.PrincipalF
           (lowerChainUpTo ϑ D.m y)) :=
       (toAlgForm_formRep D.isHCParam_paramY k.val (lowerChainUpTo ϑ D.m y)).symm
     _ = toAlg (lowerChainUpTo ϑ D.m
-          ((∏ x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex, ∏ l : Fin D.m,
-              chainTamePart ϑ l ((D.levelPlaces ϑ).placeAt x)
-                ((g x).val.toSquareBlock (blockNumber D.m) l.succ).det) •
+          (lowerChainResidueChar ϑ D.m ⟨g, (Subgroup.mem_pi Set.univ).2 fun x _ ↦ h_tri x⟩ •
             D.principalRep (D.spaceY 0) s y)) :=
       congrArg toAlg (formRep_lowerChainUpTo_eq_lowerChainUpTo_smul ϑ le_rfl s y k g hk h_tri
         h_first)
-
-/-- The character of the level on Y_m: k ↦ ∏_w ∏_{l<m} ψ_{l,w}(det k_w^{(l+1)}), where w runs over
-all level places (the chosen ones above p₀, p₁ and those of Q), k_w^{(l+1)} is the diagonal block
-l + 1 of the component k_w (`New.blockHom`) and ψ_l = `New.Data.chainTamePart` ϑ l is the tame
-character of lift l + 1. The chain of compositions reads from the right: component at w, block,
-determinant, character. -/
-def lastLevelChar (ϑ : D.TameChar) : lastResidueLevel ϑ →* ℂ :=
-  blockDiagonalDetChar (D.levelPlaces ϑ).placeAt (blockNumber D.m)
-    (Fin.succ : Fin D.m → Fin (D.m + 1))
-    (fun x l ↦ chainTamePart ϑ l ((D.levelPlaces ϑ).placeAt x))
 
 /-- Let ϑ be a tame character with modulus Q and y a form on Y₀ of principal level at the chosen
 places. The level `lastLevel ϑ` consists of the k ∈ K₀ on Y_m that reduce to 1 at the chosen places
@@ -409,13 +352,8 @@ lemma lowerChain_mem_levelSpace (ϑ : D.TameChar) (y : D.PrincipalForm (D.spaceY
     rw [eq_one_of_mem_lastResidueLevel ϑ hg_mem x]
     exact submatrix_one_embedding _
   -- Take `s = 1` in the law of the chain; its scalar is the value of `lastLevelChar` at `g`.
-  have h_scalar : lastLevelChar ϑ ⟨g, hg_mem⟩ =
-      ∏ x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex, ∏ l : Fin D.m,
-        chainTamePart ϑ l ((D.levelPlaces ϑ).placeAt x)
-          ((g x).val.toSquareBlock (blockNumber D.m) l.succ).det := by
-    exact blockDiagonalDetChar_apply _ _ _ _ _
   refine (algFormRep_lowerChain ϑ 1 y ⟨k.val, hk⟩ g rfl h_tri h_first).trans ?_
-  rw [← h_scalar, map_one, Module.End.one_apply]
+  rw [map_one, Module.End.one_apply]
   rfl
 
 /-- The map ι_μ with its target restricted to the space of algebraic forms on Y_m with level J_m
@@ -475,9 +413,9 @@ lemma lowerChain_principalRep (ϑ : D.TameChar) (s : D.chosenGL)
       (l : Fin D.m) : (g x).val.toSquareBlock (blockNumber D.m) l.succ = 1 := by
     simp +contextual [← ext_iff, one_apply, toSquareBlock_def, h_row]
   -- So all the character values in the law of the chain are 1.
-  have h_scalar : ∏ x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex,
-      ∏ l : Fin D.m, chainTamePart ϑ l ((D.levelPlaces ϑ).placeAt x)
-        ((g x).val.toSquareBlock (blockNumber D.m) l.succ).det = 1 := by
+  have h_scalar :
+      lowerChainResidueChar ϑ D.m ⟨g, (Subgroup.mem_pi Set.univ).2 fun x _ ↦ h_tri x⟩ = 1 := by
+    rw [lowerChainResidueChar_apply]
     simp [h_block]
   refine Eq.symm ((algFormRep_lowerChain ϑ s y (firstBlockLift ϑ s) g (reduceFamily_liftResidue g)
     h_tri h_first).trans ?_)

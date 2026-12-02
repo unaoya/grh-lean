@@ -1,5 +1,6 @@
 module
 
+public import New.YoungDiagram.Grids.CornerCounts
 public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import Lib.SiegelWeil.RallisInner.SharpData
 public import New.LowerBound.ChainDeterminants.SignReversedThetaLifts
@@ -286,14 +287,6 @@ abbrev triangleRallisTerm {P : Parameters} (D : Data P) (z : Bool) (ϑ : D.MFold
   cosetTerm (card (D.GridIndex z 0 1)) (D.gridChar ϑ (!z) i (D.GridIndex z 0 1))
       (triangleModulus z ϑ).places.conjClosureᶜ x y γ /
     card (D.GridIndex z 0 1 × D.GridIndex z 0 0 → (triangleModulus z ϑ).ResidueRing)
-
-/-- For either grid `z`, the index set `D.GridIndex z 0 1` of the node `(0, 1)` has more than twice
-as many elements as the index set of the node `(0, 0)`, so Rallis' formula applies to the first lift
-of each row. -/
-lemma two_mul_card_gridIndex_zero_lt {P : Parameters} (D : Data P) (z : Bool) :
-    2 * card (D.GridIndex z 0 0) < card (D.GridIndex z 0 1) := by
-  rw [card_gridIndex, card_gridIndex]
-  grind [Bool.toNat_le]
 
 /-- Let `i < D.m`, the number of lifts of the data `D`. Let `a = triangleFirstLift z ϑ i` copy a
 form from the corner `(0, 0)` of the triangle `z` to `(i, 0)` and lift it to `(i, 1)`, and let `y`

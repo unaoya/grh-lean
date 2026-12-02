@@ -1,9 +1,10 @@
 module
 
+public import New.YoungDiagram.Sizes.SourceBoxCounts
 public import New.AutomorphicForm.SourceForms.Integrality
 public import Lib.Weil.Unramified.HeckeTransfer
-public import New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces
-public import New.NumberTheory.Fields.ChosenPlaces.PadicGeneratorNorm
+public import New.NumberTheory.Twists.TwistConductorPlaces
+public import New.NumberTheory.Levels.LevelM.PadicGeneratorNorm
 public import New.ThetaLift.UpperRow.ChainValuation
 public import New.AutomorphicForm.SourceForms.MarkedHeckeOperators
 public import New.ThetaLift.UpperRow.RankTwistSpaceCharacter
@@ -77,27 +78,6 @@ the others. -/
 noncomputable def neighborDiagonal (p : ℕ) [Fact p.Prime] {n' : Type} [Fintype n'] [DecidableEq n']
     (Λ : Finset (FinPlace (P.E s))) (J : FinPlace (P.E s) → Finset n') (l : Λ) : GL n' (LocField l.val) :=
   diagGL fun b : n' ↦ if b ∈ J l then .mk0 p NeZero.out else 1
-
-open scoped Classical in
-/-- In each column of height one there is exactly one box. In a low column, at most `r` boxes
-carry indices in a set of size at most `r`, by column injectivity. -/
-lemma sum_card_boxes_le {n' : Type} [Fintype n'] {κ : P.Φ s → ℕ → ℕ} {r : ℕ} (T : WeylIndex n' κ) (τ : P.Φ s)
-    {I : Finset (n')} (hI : #I ≤ r) :
-    ∑ h : Fin (Fintype.card n'), ∑ c : Fin (κ τ h),
-        (#{b : Fin h | (T τ).1 h c b ∈ I} + #{b : Fin h | h.1 = 1 ∧ (T τ).1 h c b ∉ I}) ≤
-      heightOneColumns κ (Fintype.card n') τ + r * lowColumnCount κ (Fintype.card n') τ := by
-  have h_height (h : Fin (Fintype.card n')) : ∑ c : Fin (κ τ h),
-        (#{b : Fin h | (T τ).1 h c b ∈ I} + #{b : Fin h | h.1 = 1 ∧ (T τ).1 h c b ∉ I}) ≤
-      (if h.1 = 1 then κ τ h else 0) +
-        r * if h.1 = 1 then 0 else κ τ h := by
-    have h_col (c : Fin (κ τ h)) : #{b : Fin h | (T τ).1 h c b ∈ I} ≤ r :=
-      (card_le_card_of_injOn _ (by simp [Set.MapsTo]) (tableau_col_injective T τ h c).injOn).trans
-        hI
-    split_ifs with h_one
-    · simp [h_one, card_filter_add_card_filter_not]
-    · simpa [h_one, mul_comm] using sum_le_card_nsmul univ _ _ fun c _ ↦ h_col c
-  grw [sum_le_sum fun h _ ↦ h_height h]
-  simp only [heightOneColumns, lowColumnCount, mul_sum, sum_range, sum_add_distrib, le_refl]
 
 /-- Let `J l` be a set of indices for each prime `l`, and let `τ' = -p ^ e τ` be the partner of the
 infinite place `τ` for an exponent `e` in `partnerExponents P.d p`. Suppose that the prime induced

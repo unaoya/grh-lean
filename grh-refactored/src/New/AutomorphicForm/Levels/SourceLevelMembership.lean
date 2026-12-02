@@ -1,6 +1,6 @@
 module
 
-public import Lib.Weil.Unramified.HeckeGL
+public import Lib.LocalGL.HeckeGL
 public import New.AutomorphicForm.Levels.SourceLevel
 
 /-!

@@ -2,7 +2,7 @@ module
 
 public import New.ThetaFunction.ThetaProducts.Resolution
 public import New.ThetaFunction.LeastValuation
-public import New.NumberTheory.Size.NearPairs
+public import New.NumberTheory.PrimeSums.NearPairs
 public import New.ThetaFunction.Bridge.Scale -- shake: keep
 public import New.ThetaFunction.SpaceTheta.ResolutionProducts
 

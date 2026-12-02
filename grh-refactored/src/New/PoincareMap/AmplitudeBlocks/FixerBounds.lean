@@ -83,17 +83,17 @@ lemma pow_mul_identitySecondMoment_le_mul_mainSecondMoment [S.HasLevelAndSizeBou
 
 /-- For each chosen place `w` above `p₀`, let `vectors w` be a nonzero vector of the span of the
 frame modulo `w`. If its Boolean is `true`, it is taken modulo the conjugate of `w` instead. Let `s`
-fix all of them. So `meetNorm s`, the product of the norms of the places at which `s` meets, is at
+fix all of them. So `frameIntersectionPlaceNormProd s`, the product of the norms of the places at which `s` meets, is at
 least `levelPrime 0 ^ numInfPlaces E`. -/
-lemma levelPrime_pow_le_meetNorm_of_mem_fixer [S.HasLevelAndSizeBounds]
-    {vectors : ∀ w : S.chosenPlaces 0, S.FrameVector w} {s : S.ResidueGL}
-    (hs : s ∈ S.fixer univ vectors) : S.levelPrime 0 ^ Core.numInfPlaces E ≤ S.meetNorm s := by
+lemma levelPrime_pow_le_frameIntersectionPlaceNormProd_of_mem_stabilizer [S.HasLevelAndSizeBounds]
+    {vectors : ∀ w : S.chosenPlaces 0, S.ResidueFrameVectorAtEitherPlace w} {s : S.ResidueGL}
+    (hs : s ∈ S.frameVectorStabilizerAtPlaces univ vectors) : S.levelPrime 0 ^ Core.numInfPlaces E ≤ S.frameIntersectionPlaceNormProd s := by
   classical
   let φ (w : S.chosenPlaces 0) : (Σ j : Fin 2, S.chosenPlaces j) × Bool := (⟨0, w⟩, (vectors w).1)
   have hφ : φ.Injective := fun w w' h ↦ by simpa [φ] using congrArg Prod.fst h
-  have h_meet : ∀ p ∈ univ.image φ, S.MeetsAt s p :=
-    forall_mem_image.2 fun w hw ↦ meetsAt_of_mem_vectorFixer (mem_fixer.1 hs w hw)
-  refine le_trans ?_ (prod_le_meetNorm h_meet)
+  have h_meet : ∀ p ∈ univ.image φ, S.HasNonzeroFrameIntersectionAt s p :=
+    forall_mem_image.2 fun w hw ↦ hasNonzeroFrameIntersectionAt_of_mem_residueFrameVectorStabilizer (mem_frameVectorStabilizerAtPlaces.1 hs w hw)
+  refine le_trans ?_ (prod_le_frameIntersectionPlaceNormProd h_meet)
   rw [prod_image hφ.injOn]
   simp [φ, S.card_chosenPlaces]
 
@@ -150,12 +150,12 @@ open scoped Classical in
 /-- At each chosen place above the first level prime take a nonzero frame vector.
 If the scalar cosets contribute at most half the bound for the fixer of all these vectors,
 the remaining links and their cutoff error fit within the other half. -/
-lemma secondMoment_fixer_univ_le [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
-    (vectors : ∀ w : S.chosenPlaces 0, S.FrameVector w)
+lemma secondMoment_frameStabilizer_univ_le [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
+    (vectors : ∀ w : S.chosenPlaces 0, S.ResidueFrameVectorAtEitherPlace w)
     (h_cosets : ∑ s : S.ResidueGL with ∃ ζ : Ô E, S.InScalarCoset ζ s,
         secondMoment (S.amplitudeSum .full Set.univ) {s} ≤
       (S.b ^ (6 * 𝔰.k))⁻¹ ^ #(univ : Finset (S.chosenPlaces 0)) * S.mainSecondMoment / 2) :
-    secondMoment (S.amplitudeSum .full Set.univ) (S.fixer univ vectors) ≤
+    secondMoment (S.amplitudeSum .full Set.univ) (S.frameVectorStabilizerAtPlaces univ vectors) ≤
       (S.b ^ (6 * 𝔰.k))⁻¹ ^ #(univ : Finset (S.chosenPlaces 0)) * S.mainSecondMoment := by
   -- The scalar cosets are small. Off them the expansion of the squares applies, and its sums over
   -- links are small because every `s` in the fixer meets at `f` places above `p₀`.
@@ -167,7 +167,7 @@ lemma secondMoment_fixer_univ_le [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBoun
   have h_id_le_target : 8 * S.M ^ Core.numInfPlaces E * S.identitySecondMoment ≤ target :=
     eight_mul_M_pow_mul_identitySecondMoment_le
   let β (s : S.ResidueGL) : ℝ := secondMoment (S.amplitudeSum .full Set.univ) {s}
-  let Ω : Set S.ResidueGL := {s | s ∈ S.fixer univ vectors ∧ ¬∃ ζ : Ô E, S.InScalarCoset ζ s}
+  let Ω : Set S.ResidueGL := {s | s ∈ S.frameVectorStabilizerAtPlaces univ vectors ∧ ¬∃ ζ : Ô E, S.InScalarCoset ζ s}
   -- On `Ω` the sums over links give at most `linkBound ≤ b^(-8kf) 𝒟_main`, as `b¹⁰ ≤ p₀`.
   let linkBound : ℝ := (S.b ^ (2 * Core.numInfPlaces E) /
     (S.levelPrime 0 ^ Core.numInfPlaces E : ℕ)) ^ 𝔰.k * S.mainSecondMoment
@@ -187,13 +187,13 @@ lemma secondMoment_fixer_univ_le [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBoun
       _ ≤ (√linkBound + (S.b ^ 15)⁻¹ * √S.identitySecondMoment) ^ 2 := by
         rw [← Real.sqrt_le_left (by positivity)]
         exact sqrt_secondMoment_compl_besselS_le h_avoid (by positivity)
-          (linkSecondMoment_le_of_le_meetNorm
+          (linkSecondMoment_le_of_le_frameIntersectionPlaceNormProd
           (pow_ne_zero _ (S.levelPrime_prime_and_ne 0).1.ne_zero)
-          fun s hs ↦ levelPrime_pow_le_meetNorm_of_mem_fixer hs.1)
+          fun s hs ↦ levelPrime_pow_le_frameIntersectionPlaceNormProd_of_mem_stabilizer hs.1)
       _ ≤ 2 * (linkBound + (S.b ^ 15)⁻¹ ^ 2 * S.identitySecondMoment) := by
         grw [add_sq_le, mul_pow, Real.sq_sqrt (by positivity), Real.sq_sqrt h_id_nonneg]
       _ ≤ target / 2 := by linarith [h_links, h_id]
-  calc _ = ∑ s : S.ResidueGL with s ∈ S.fixer univ vectors ∧ ∃ ζ : Ô E, S.InScalarCoset ζ s, β s +
+  calc _ = ∑ s : S.ResidueGL with s ∈ S.frameVectorStabilizerAtPlaces univ vectors ∧ ∃ ζ : Ô E, S.InScalarCoset ζ s, β s +
         ∑ s : S.ResidueGL with s ∈ Ω, β s := by
         rw [secondMoment_eq_sum_secondMoment_singleton,
           ← sum_filter_add_sum_filter_not _ fun s : S.ResidueGL ↦ ∃ ζ : Ô E, S.InScalarCoset ζ s,
@@ -208,15 +208,15 @@ lemma secondMoment_fixer_univ_le [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBoun
 
 /-- Let the filling `S` be admissible (`HasLevelAndSizeBounds`) and assume Weil data on `E`. Over the open
 `s` that fix the given nonzero vectors of the span of the frame at a set of `a` chosen places above
-`p₀` (`fixer`) we have `∑ ‖P_s‖² ≤ (1 + 4 b⁻⁴) b^(-6ka) 𝒟_main`. The element `s` is open if at some
+`p₀` (`frameVectorStabilizerAtPlaces`) we have `∑ ‖P_s‖² ≤ (1 + 4 b⁻⁴) b^(-6ka) 𝒟_main`. The element `s` is open if at some
 chosen place above `p₀` no leading minor of size less than `n = ϱ + 1` of `frameGram`, the matrix of
 the products of the frame with its image under `s`, vanishes. -/
-lemma secondMoment_fixer_openCell_le [S.HasLevelAndSizeBounds] [WeilData E]
+lemma secondMoment_frameStabilizer_openCell_le [S.HasLevelAndSizeBounds] [WeilData E]
     (h_bessel_bounds : S.HasBesselLocalBounds)
     (places : Finset (S.chosenPlaces 0))
-    (vectors : ∀ w : S.chosenPlaces 0, S.FrameVector w) :
+    (vectors : ∀ w : S.chosenPlaces 0, S.ResidueFrameVectorAtEitherPlace w) :
     secondMoment (S.amplitudeSum .full Set.univ)
-        {s : S.ResidueGL | s ∈ S.fixer places vectors ∧ S.HasNonzeroLeadingFrameMinorsAtSomePlace s} ≤
+        {s : S.ResidueGL | s ∈ S.frameVectorStabilizerAtPlaces places vectors ∧ S.HasNonzeroLeadingFrameMinorsAtSomePlace s} ≤
       (1 + 4 / S.b ^ 4) * ((S.b ^ (6 * 𝔰.k))⁻¹ ^ #places * S.mainSecondMoment) := by
   -- No open element lies in a scalar coset, so the expansion and the main term apply.
   have hb : 1000 ≤ S.b := S.thousand_le_b
@@ -225,7 +225,7 @@ lemma secondMoment_fixer_openCell_le [S.HasLevelAndSizeBounds] [WeilData E]
   have h_id : S.identitySecondMoment ≤ target := (le_mul_of_one_le_left identitySecondMoment_nonneg
     (one_le_pow₀ hb₁)).trans (pow_mul_identitySecondMoment_le_mul_mainSecondMoment places)
   have h_target_nonneg : 0 ≤ target := identitySecondMoment_nonneg.trans h_id
-  set Ω : Set S.ResidueGL := {s | s ∈ S.fixer places vectors ∧ S.HasNonzeroLeadingFrameMinorsAtSomePlace s}
+  set Ω : Set S.ResidueGL := {s | s ∈ S.frameVectorStabilizerAtPlaces places vectors ∧ S.HasNonzeroLeadingFrameMinorsAtSomePlace s}
   have h_avoid : S.AvoidsScalarCosets Ω :=
     fun ζ h_int _ _ s hs h_coset ↦ h_coset.not_hasNonzeroLeadingFrameMinorsAtSomePlace hs.2
   have h_off : ∀ s ∈ Ω, s ∉ S.reducedImage besselS :=

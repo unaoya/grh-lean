@@ -1,6 +1,6 @@
 ## grh-snapshot：一変数から多変数へ（定理 5）
 
-根 `New.Parameters.hasNormalForm_atRoot`（New.ThetaFunction.ThetaProducts.NormalForm:396）。閉包：New の宣言 170（定理 114、行数の合計 1725）、Lib の宣言 871、New のモジュール：`NumberTheory.Fields.CyclotomicDifferent`、`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.PrimePartners`、`NumberTheory.Fields.QuadraticPrimeValuations`、`Setting.CMConstants.CMCurve`、`Setting.FieldTower`、`Setting.FieldsAndPlaces`、`ThetaFunction.CurveTheta.Exponent`、`ThetaFunction.CurveTheta.FrobeniusCongruence`、`ThetaFunction.General.CouplingNormalForm`、`ThetaFunction.General.LinearSubstitution`、`ThetaFunction.ThetaProducts.NormalForm`、`ThetaFunction.ThetaProducts.Resolution`。
+根 `New.Parameters.hasNormalForm_atRoot`（New.ThetaFunction.ThetaProducts.NormalForm:396）。閉包：New の宣言 172（定理 116、行数の合計 1731）、Lib の宣言 871、New のモジュール：`NumberTheory.Field.CyclotomicDifferent`、`NumberTheory.Field.PrimeDecomposition`、`NumberTheory.Field.PrimePartners`、`NumberTheory.Field.QuadraticPrimeValuations`、`Setting.Parameters.FieldTower`、`Setting.Parameters.FieldsAndPlaces`、`ThetaFunction.CMConstants.CMCurve`、`ThetaFunction.CurveTheta.Exponent`、`ThetaFunction.CurveTheta.FrobeniusCongruence`、`ThetaFunction.General.CouplingNormalForm`、`ThetaFunction.General.DaggerForms`、`ThetaFunction.General.LinearSubstitution`、`ThetaFunction.ThetaProducts.NormalForm`、`ThetaFunction.ThetaProducts.Resolution`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。箱として扱い中に入らない宣言：`New.CMLattice.exponentAtRoot_spec`。）
 
@@ -27,10 +27,7 @@ flowchart TD
     d90["norm_piPrime_pow_div_le"]
     d91["reducePiPrime"]
   end
-  subgraph s4["CMCurve：準備"]
-    d45["cmCurve"]
-  end
-  subgraph s5["FieldTower：準備"]
+  subgraph s4["FieldTower：準備"]
     d39["Parameters"]
     d40["E"]
     d42["K"]
@@ -46,13 +43,16 @@ flowchart TD
     d73["Φ"]
     d92["towerDeg"]
   end
-  subgraph s6["FieldsAndPlaces：準備"]
+  subgraph s5["FieldsAndPlaces：準備"]
     d51["galOfPlace"]
     d55["instCMTypeE"]
     d56["instCommGroupΦ"]
     d65["placeMulEquiv"]
     d66["placeOfInt"]
     d74["ζ"]
+  end
+  subgraph s6["CMCurve：準備"]
+    d45["cmCurve"]
   end
   subgraph s7["Exponent：準備"]
     d76["congruencePart_eq_smul_X_pow_add"]
@@ -108,30 +108,32 @@ flowchart TD
     d78["coupling"]
     d79["couplingSum"]
   end
-  subgraph s14["LinearSubstitution：準備"]
+  subgraph s14["DaggerForms：準備"]
+    d80["dagger"]
+    d81["daggerForms"]
+  end
+  subgraph s15["LinearSubstitution：準備"]
     d75["coeff_subst_linearSeries"]
   end
-  subgraph s15["NormalForm：Partners of places and couplings"]
+  subgraph s16["NormalForm：Partners of places and couplings"]
     d49["dvd_pow_sub_sum_partner"]
     d60["norm_conj_pow_sub_partner_le"]
     d61["norm_pow_sub_conj_partner_le"]
     d62["norm_pow_succ_div_mul_piPrimeInt"]
     d64["piPrimeInt_dvd_sum_linearSeries_sub_coupling"]
   end
-  subgraph s16["NormalForm：The normal form of products of theta functions"]
+  subgraph s17["NormalForm：The normal form of products of theta functions"]
     d24["rescale_mem_range_of_mem_multiSeriesRing"]
     d25["rescale_thetaProd_eq_mul_expSubst"]
     d53[["hasNormalForm_atRoot"]]
     d83["dvd_sum_subst_sub_couplingSum"]
   end
-  subgraph s17["Resolution：Resolutions of the identity, integrality above a prime, and products of theta series"]
+  subgraph s18["Resolution：Resolutions of the identity, integrality above a prime, and products of theta series"]
     d32["thetaProd"]
     d35["IsIntegralAbove"]
     d36["IsIntegralAbove.coprimeDenominator"]
     d37["IsResolution"]
     d38["IsResolution.sum_smul_linearSeries"]
-    d80["dagger"]
-    d81["daggerForms"]
     d82["div_pow_padicValNat_coprime_and_mul_mem_Ô"]
     d84["finiteAdeleCoprimeDenominator"]
   end
@@ -269,72 +271,72 @@ flowchart TD
   d89 --> d87
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根、丸は箱。15 行未満の定理（合わせて 77 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根、丸は箱。15 行未満の定理（合わせて 79 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
-| `zetaInt` | NumberTheory.Fields.CyclotomicDifferent:38 | def | 3 | The chosen primitive `q₁`-th root of unity as an element of `𝓞 E`. |
-| `betaKInE` | NumberTheory.Fields.CyclotomicDifferent:48 | def | 2 | The number `β_K = (1 + √-d) / 2` as an integer of `E`. |
-| `sqrtNegDInE` | NumberTheory.Fields.CyclotomicDifferent:51 | def | 3 | The integer `√-d = 2 β_K - 1` of `K`, as an element of `𝓞 E`. |
-| `map_differentIdeal_adjoin_eq_span` | NumberTheory.Fields.CyclotomicDifferent:122 | thm | 25 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
-| `span_derivative_cyclotomic_dvd_differentIdeal` | NumberTheory.Fields.CyclotomicDifferent:148 | thm | 17 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity, and `y` the value at `z` of the derivative of the cyclotomic polynomial of level `q₁`. |
-| `differentIdeal_eq_span_and_adjoin_eq_top` | NumberTheory.Fields.CyclotomicDifferent:166 | thm | 15 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
-| `galOfPlaceInt` | NumberTheory.Fields.PrimeDecomposition:42 | def | 4 | The ring endomorphism of `𝓞 E` given by the element `σ_v = galOfPlace s v` of `Gal(E/K)` attached to the infinite place `v`. |
-| `IsIdOrConjWithSign` | NumberTheory.Fields.PrimeDecomposition:69 | def | 4 | The pair `(c, e)` is the identity of `𝓞 E` with the sign `1`, or complex conjugation with the sign `-1`. |
-| `forall_map_galOfPlaceInt_eq_pow_iff` | NumberTheory.Fields.PrimeDecomposition:105 | thm | 39 | Let `E = P.E s`, `p ∤ q₁ = P.q₁ s` be prime, and `φ : 𝓞 E → R` a ring map to characteristic `p`. |
-| `partner` | NumberTheory.Fields.PrimePartners:13 | def | 7 | The partner `-p ^ e τ` of an infinite place `τ` of `E`. |
-| `norm_piPrime_le_norm_natCast` | NumberTheory.Fields.QuadraticPrimeValuations:76 | thm | 20 | Let `d ≡ 7` modulo `8` and `p` be primes. |
-| `norm_piPrime_pow_div_le` | NumberTheory.Fields.QuadraticPrimeValuations:137 | thm | 17 | Let `d ≡ 7` mod `8` be a prime and `p` a prime that is non-split in `ℚ(√-d)`. |
-| `reducePiPrime` | NumberTheory.Fields.QuadraticPrimeValuations:161 | def | 4 | The reduction map `𝒪 → 𝒪 / π_p`, where `𝒪 = valRingCp p` and `π_p = piPrimeInt d`. |
-| `cmCurve` | Setting.CMConstants.CMCurve:21 | def | 4 | The curve `𝓔 = ℂ / Ω₀ 𝓞_K`: a chosen CM lattice that is a complex multiple of `𝓞_K`. |
-| `Parameters` | Setting.FieldTower:26 | inductive | 17 | The fixed parameters: a multiple `q₀` of `1680 = 16 · 3 · 5 · 7` and a prime `d` with `d ≡ q₀/2 - 1 mod q₀`. |
-| `q₀` | Setting.FieldTower:34 | def | 1 |  |
-| `d` | Setting.FieldTower:36 | def | 1 |  |
-| `towerDeg` | Setting.FieldTower:70 | def | 3 | The ratio `q₁ / q₀ = 3 l₀ 2 ^ s`; see `towerDeg_eq`. |
-| `q₁` | Setting.FieldTower:77 | def | 2 | The order `q₁ = q₀ * towerDeg s` of the root of unity `ζ` that generates `E` over `K`. |
-| `dvd_d_add_one_div_four_of_dvd_q₁` | Setting.FieldTower:84 | thm | 18 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d ≡ q₀/2 - 1 mod q₀`. |
-| `chiK_eq_one_of_dvd` | Setting.FieldTower:109 | thm | 19 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d ≡ q₀/2 - 1 mod q₀`. |
-| `K` | Setting.FieldTower:140 | def | 2 | The imaginary quadratic field K = ℚ(i√d), as a subfield of ℂ. |
-| `E` | Setting.FieldTower:163 | def | 4 | The field E = K(ζ) obtained from K by adjoining a primitive root of unity ζ of order q₁ = 3^c 2^s q₀. |
-| `instAlgebraSubtypeComplexMemIntermediateFieldRatKE` | Setting.FieldTower:166 | def | 1 |  |
-| `instFieldE` | Setting.FieldTower:166 | def | 1 |  |
-| `Φ` | Setting.FieldTower:168 | def | 3 | The infinite places of the field E = K(ζ) at level s; they carry the group structure of Gal(E/K) (`New.Parameters.galOfPlace`). |
-| `irreducible_cyclotomic` | Setting.FieldTower:178 | thm | 25 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d`, and let `s` be a natural number. |
-| `toCycloField` | Setting.FieldTower:204 | def | 9 | A chosen ℚ-algebra embedding of E = K(ζ), ζ of order q₁, into the cyclotomic field ℚ(ζ_{q₁d}). |
-| `instCommGroupΦ` | Setting.FieldsAndPlaces:69 | def | 13 | The infinite places of E form a commutative group. |
-| `galOfPlace` | Setting.FieldsAndPlaces:83 | def | 3 | The isomorphism v ↦ σ_v from the group of infinite places of E to Gal(E/K). |
-| `placeMulEquiv` | Setting.FieldsAndPlaces:87 | def | 4 | The group isomorphism from the group of infinite places of E to (ℤ/q₁)^×. |
-| `placeOfInt` | Setting.FieldsAndPlaces:92 | def | 4 | The infinite place of E named by the class of the integer ν modulo q₁ if ν is prime to q₁, and the identity place otherwise. |
-| `ζ` | Setting.FieldsAndPlaces:102 | def | 2 | A chosen primitive q₁-th root of unity ζ in E. |
-| `instCMTypeE` | Setting.FieldsAndPlaces:105 | def | 5 | The CM type of E: the embedding at the place v is a fixed embedding of E over K composed with the automorphism `New.Parameters.galOfPlace` s v. |
+| `zetaInt` | NumberTheory.Field.CyclotomicDifferent:38 | def | 3 | The chosen primitive `q₁`-th root of unity as an element of `𝓞 E`. |
+| `betaKInE` | NumberTheory.Field.CyclotomicDifferent:48 | def | 2 | The number `β_K = (1 + √-d) / 2` as an integer of `E`. |
+| `sqrtNegDInE` | NumberTheory.Field.CyclotomicDifferent:51 | def | 3 | The integer `√-d = 2 β_K - 1` of `K`, as an element of `𝓞 E`. |
+| `map_differentIdeal_adjoin_eq_span` | NumberTheory.Field.CyclotomicDifferent:122 | thm | 25 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
+| `span_derivative_cyclotomic_dvd_differentIdeal` | NumberTheory.Field.CyclotomicDifferent:148 | thm | 17 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity, and `y` the value at `z` of the derivative of the cyclotomic polynomial of level `q₁`. |
+| `differentIdeal_eq_span_and_adjoin_eq_top` | NumberTheory.Field.CyclotomicDifferent:166 | thm | 15 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
+| `galOfPlaceInt` | NumberTheory.Field.PrimeDecomposition:42 | def | 4 | The ring endomorphism of `𝓞 E` given by the element `σ_v = galOfPlace s v` of `Gal(E/K)` attached to the infinite place `v`. |
+| `IsIdOrConjWithSign` | NumberTheory.Field.PrimeDecomposition:69 | def | 4 | The pair `(c, e)` is the identity of `𝓞 E` with the sign `1`, or complex conjugation with the sign `-1`. |
+| `forall_map_galOfPlaceInt_eq_pow_iff` | NumberTheory.Field.PrimeDecomposition:105 | thm | 39 | Let `E = P.E s`, `p ∤ q₁ = P.q₁ s` be prime, and `φ : 𝓞 E → R` a ring map to characteristic `p`. |
+| `partner` | NumberTheory.Field.PrimePartners:13 | def | 7 | The partner `-p ^ e τ` of an infinite place `τ` of `E`. |
+| `norm_piPrime_le_norm_natCast` | NumberTheory.Field.QuadraticPrimeValuations:76 | thm | 20 | Let `d ≡ 7` modulo `8` and `p` be primes. |
+| `norm_piPrime_pow_div_le` | NumberTheory.Field.QuadraticPrimeValuations:137 | thm | 17 | Let `d ≡ 7` mod `8` be a prime and `p` a prime that is non-split in `ℚ(√-d)`. |
+| `reducePiPrime` | NumberTheory.Field.QuadraticPrimeValuations:161 | def | 4 | The reduction map `𝒪 → 𝒪 / π_p`, where `𝒪 = valRingCp p` and `π_p = piPrimeInt d`. |
+| `Parameters` | Setting.Parameters.FieldTower:26 | inductive | 17 | The fixed parameters: a multiple `q₀` of `1680 = 16 · 3 · 5 · 7` and a prime `d` with `d ≡ q₀/2 - 1 mod q₀`. |
+| `q₀` | Setting.Parameters.FieldTower:34 | def | 1 |  |
+| `d` | Setting.Parameters.FieldTower:36 | def | 1 |  |
+| `towerDeg` | Setting.Parameters.FieldTower:70 | def | 3 | The ratio `q₁ / q₀ = 3 l₀ 2 ^ s`; see `towerDeg_eq`. |
+| `q₁` | Setting.Parameters.FieldTower:77 | def | 2 | The order `q₁ = q₀ * towerDeg s` of the root of unity `ζ` that generates `E` over `K`. |
+| `dvd_d_add_one_div_four_of_dvd_q₁` | Setting.Parameters.FieldTower:84 | thm | 18 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d ≡ q₀/2 - 1 mod q₀`. |
+| `chiK_eq_one_of_dvd` | Setting.Parameters.FieldTower:109 | thm | 19 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d ≡ q₀/2 - 1 mod q₀`. |
+| `K` | Setting.Parameters.FieldTower:140 | def | 2 | The imaginary quadratic field K = ℚ(i√d), as a subfield of ℂ. |
+| `E` | Setting.Parameters.FieldTower:163 | def | 4 | The field E = K(ζ) obtained from K by adjoining a primitive root of unity ζ of order q₁ = 3^c 2^s q₀. |
+| `instAlgebraSubtypeComplexMemIntermediateFieldRatKE` | Setting.Parameters.FieldTower:166 | def | 1 |  |
+| `instFieldE` | Setting.Parameters.FieldTower:166 | def | 1 |  |
+| `Φ` | Setting.Parameters.FieldTower:168 | def | 3 | The infinite places of the field E = K(ζ) at level s; they carry the group structure of Gal(E/K) (`New.Parameters.galOfPlace`). |
+| `irreducible_cyclotomic` | Setting.Parameters.FieldTower:178 | thm | 25 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d`, and let `s` be a natural number. |
+| `toCycloField` | Setting.Parameters.FieldTower:204 | def | 9 | A chosen ℚ-algebra embedding of E = K(ζ), ζ of order q₁, into the cyclotomic field ℚ(ζ_{q₁d}). |
+| `instCommGroupΦ` | Setting.Parameters.FieldsAndPlaces:69 | def | 13 | The infinite places of E form a commutative group. |
+| `galOfPlace` | Setting.Parameters.FieldsAndPlaces:83 | def | 3 | The isomorphism v ↦ σ_v from the group of infinite places of E to Gal(E/K). |
+| `placeMulEquiv` | Setting.Parameters.FieldsAndPlaces:87 | def | 4 | The group isomorphism from the group of infinite places of E to (ℤ/q₁)^×. |
+| `placeOfInt` | Setting.Parameters.FieldsAndPlaces:92 | def | 4 | The infinite place of E named by the class of the integer ν modulo q₁ if ν is prime to q₁, and the identity place otherwise. |
+| `ζ` | Setting.Parameters.FieldsAndPlaces:102 | def | 2 | A chosen primitive q₁-th root of unity ζ in E. |
+| `instCMTypeE` | Setting.Parameters.FieldsAndPlaces:105 | def | 5 | The CM type of E: the embedding at the place v is a fixed embedding of E over K composed with the automorphism `New.Parameters.galOfPlace` s v. |
+| `cmCurve` | ThetaFunction.CMConstants.CMCurve:21 | def | 4 | The curve `𝓔 = ℂ / Ω₀ 𝓞_K`: a chosen CM lattice that is a complex multiple of `𝓞_K`. |
 | `leastFlatDegree` | ThetaFunction.CurveTheta.Exponent:55 | def | 3 | The least positive degree `i₀ ≡ p + 1` mod `q_p - 1` at a non-split prime: `2` if `p = d`, and `p + 1` if `p` is inert. |
-| `congruenceTail` | ThetaFunction.CurveTheta.Exponent:62 | def | 4 | The tail of the residue-class part of a power series after removing its term at degree `i` and shifting down by `i + m`. |
-| `congruencePart_eq_smul_X_pow_add` | ThetaFunction.CurveTheta.Exponent:67 | thm | 22 | Let `G` be a series over the ring of integers `𝒪 = valRingCp p` of `ℂ_p`, read over `ℂ_p` by `seriesToCp`, and let `i < m`. |
-| `integralCoeffSeries` | ThetaFunction.CurveTheta.Exponent:96 | def | 5 | The coefficientwise integral series in `exists_seriesToCp_eq_and_C_dvd_sub`. |
-| `norm_piPrime_mul_pow_leastFlatDegree_div` | ThetaFunction.CurveTheta.Exponent:147 | thm | 20 | Let `d ≡ 7` mod `8` be a prime and `p` a prime with Legendre symbol `chiK d p = (p / d) ≠ 1`. |
-| `negLogThetaPart` | ThetaFunction.CurveTheta.Exponent:175 | def | 5 | The series `g^♭`: the part of `g = -log θ` (`C.negLogTheta`) in the degrees `≡ p + 1` mod `q_p - 1`, where `q_p = primeNorm d p` and `θ` is the theta function of `C`, a lattice with complex multiplication by the ring of integers of `ℚ(√-d)` |
-| `exponentSeries` | ThetaFunction.CurveTheta.Exponent:181 | def | 4 | The exponent `Ξ₁ = -g^♭(ϖ z) / c_ϖ`, where `g^♭ = C.negLogThetaPart` and `c_ϖ = ϖ ^ (p + 1) / p`. |
-| `expSubst_negLogThetaPart_sub_mem` | ThetaFunction.CurveTheta.Exponent:190 | thm | 26 | Let `g = -log θ` and let `g^♭` be its part in the degrees `≡ p + 1` mod `q_p - 1`. |
-| `integralThetaFactor` | ThetaFunction.CurveTheta.Exponent:223 | def | 4 | Integral factor in the rescaled theta series. |
-| `inParameter` | ThetaFunction.CurveTheta.Exponent:247 | def | 3 | The coefficients in the formal parameter, before splitting by congruence class. |
-| `classLeadingCoeff` | ThetaFunction.CurveTheta.Exponent:251 | def | 3 | Leading coefficient in the congruence class of `i`. |
-| `classRemainder` | ThetaFunction.CurveTheta.Exponent:255 | def | 3 | The rest of the congruence class after removing the leading power of the parameter. |
-| `classRemainder_spec` | ThetaFunction.CurveTheta.Exponent:259 | thm | 22 | Let `T = C.formalParam` be the formal parameter, the part in the degrees `≡ 1` mod `q_p - 1` of the Taylor series of `C.translatedY`, so that `C.integralSeriesRing = 𝒪[[T]]`. |
-| `exponentLeadingCoeff` | ThetaFunction.CurveTheta.Exponent:282 | def | 3 | The leading coefficient of the congruence-class component of the Frobenius quotient. |
-| `exponentFrobeniusTail` | ThetaFunction.CurveTheta.Exponent:286 | def | 3 | The tail of the same component, expressed in the formal parameter. |
-| `exponentFrobeniusTail_spec` | ThetaFunction.CurveTheta.Exponent:290 | thm | 38 | The Frobenius congruence for `g^♭ = C.negLogThetaPart`, the part of `g = -log θ` in the degrees `≡ p + 1` mod `q_p - 1`. |
-| `scaledExponentFrobeniusTail` | ThetaFunction.CurveTheta.Exponent:329 | def | 6 | Rescale the Frobenius tail and read its coefficients in the valuation ring. |
-| `scaledExponentFrobeniusTail_spec` | ThetaFunction.CurveTheta.Exponent:336 | thm | 39 | The Frobenius congruence for `f(z) = g^♭(ϖ z)`. |
-| `exponentCongruenceCoeff` | ThetaFunction.CurveTheta.Exponent:376 | def | 9 | The integral leading coefficient after normalization in the exponent's functional equation. |
-| `exponentCongruenceCoeff_spec` | ThetaFunction.CurveTheta.Exponent:386 | thm | 45 | The functional equation, modulo `π_p`, for the exponent `Ξ₁`. |
-| `norm_coeff_exponentSeries_sub_le_of_inert` | ThetaFunction.CurveTheta.Exponent:461 | thm | 18 | Let `p` be inert in `ℚ(√-d)`, that is, `chiK d p = (p / d) = -1`, so that `π_p = piPrimeInt d` is `p`, `q_p = primeNorm d p` is `p²` and `ρ_p = varpiValuation d p` is `1 / (p² - 1)`. |
-| `integralExponentOfInert` | ThetaFunction.CurveTheta.Exponent:480 | def | 6 | The exponent series read over the valuation ring at an inert prime. |
-| `norm_coeff_exponentSeries_sub_le_of_ramified` | ThetaFunction.CurveTheta.Exponent:497 | thm | 45 | Let `p = d`, so that `π_p = piPrimeInt d` is `√-d`, `q_p = primeNorm d p` is `p` and `ρ_p = varpiValuation d p` is `1 / (2 p - 2)`. |
-| `integralExponentOfRamified` | ThetaFunction.CurveTheta.Exponent:543 | def | 8 | The exponent series read over the valuation ring at the ramified prime. |
-| `integralHalfOfOddPrime` | ThetaFunction.CurveTheta.Exponent:750 | def | 6 | The inverse of two in the valuation ring at an odd prime. |
-| `integralExponentAtRoot` | ThetaFunction.CurveTheta.Exponent:764 | def | 10 | The integral exponent at a given scale root, computed in the ramified or inert case. |
-| `exponentCouplingCoefficient` | ThetaFunction.CurveTheta.Exponent:775 | def | 8 | The coefficients of the coupling terms in the reduction of the integral exponent. |
-| `exponentAtRoot_spec` | ThetaFunction.CurveTheta.Exponent:784 | thm | 45 | At the chosen scale root, theta factors into an integral series times the exponential of the integral exponent. |
+| `congruenceTail` | ThetaFunction.CurveTheta.Exponent:63 | def | 4 | The tail of the residue-class part of a power series after removing its term at degree `i` and shifting down by `i + m`. |
+| `congruencePart_eq_smul_X_pow_add` | ThetaFunction.CurveTheta.Exponent:68 | thm | 22 | Let `G` be a series over the ring of integers `𝒪 = valRingCp p` of `ℂ_p`, read over `ℂ_p` by `seriesToCp`, and let `i < m`. |
+| `integralCoeffSeries` | ThetaFunction.CurveTheta.Exponent:97 | def | 5 | The coefficientwise integral series in `exists_seriesToCp_eq_and_C_dvd_sub`. |
+| `norm_piPrime_mul_pow_leastFlatDegree_div` | ThetaFunction.CurveTheta.Exponent:148 | thm | 20 | Let `d ≡ 7` mod `8` be a prime and `p` a prime with Legendre symbol `chiK d p = (p / d) ≠ 1`. |
+| `negLogThetaPart` | ThetaFunction.CurveTheta.Exponent:176 | def | 5 | The series `g^♭`: the part of `g = -log θ` (`C.negLogTheta`) in the degrees `≡ p + 1` mod `q_p - 1`, where `q_p = primeNorm d p` and `θ` is the theta function of `C`, a lattice with complex multiplication by the ring of integers of `ℚ(√-d)` |
+| `exponentSeries` | ThetaFunction.CurveTheta.Exponent:182 | def | 4 | The exponent `Ξ₁ = -g^♭(ϖ z) / c_ϖ`, where `g^♭ = C.negLogThetaPart` and `c_ϖ = ϖ ^ (p + 1) / p`. |
+| `expSubst_negLogThetaPart_sub_mem` | ThetaFunction.CurveTheta.Exponent:192 | thm | 26 | Let `g = -log θ` and let `g^♭` be its part in the degrees `≡ p + 1` mod `q_p - 1`. |
+| `integralThetaFactor` | ThetaFunction.CurveTheta.Exponent:225 | def | 5 | The integral coefficients of `rescale ϖ (expSubst (g^♭ - g))`, with `g^♭ = C.negLogThetaPart` and `g = C.negLogTheta`. |
+| `inParameter` | ThetaFunction.CurveTheta.Exponent:250 | def | 4 | The integral series obtained from `H` by substituting `C.inverseFormalParameter`. |
+| `classLeadingCoeff` | ThetaFunction.CurveTheta.Exponent:255 | def | 3 | Leading coefficient in the congruence class of `i`. |
+| `classRemainder` | ThetaFunction.CurveTheta.Exponent:259 | def | 4 | Remove the term of degree `i` in the congruence class and shift the remaining series down by `i + primeNorm d p - 1`. |
+| `classRemainder_spec` | ThetaFunction.CurveTheta.Exponent:264 | thm | 22 | Let `T = C.formalParam` be the formal parameter, the part in the degrees `≡ 1` mod `q_p - 1` of the Taylor series of `C.translatedY`, so that `C.integralSeriesRing = 𝒪[[T]]`. |
+| `exponentLeadingCoeff` | ThetaFunction.CurveTheta.Exponent:287 | def | 3 | The leading coefficient of the congruence-class component of the Frobenius quotient. |
+| `exponentFrobeniusTail` | ThetaFunction.CurveTheta.Exponent:291 | def | 3 | The tail of the same component, expressed in the formal parameter. |
+| `exponentFrobeniusTail_spec` | ThetaFunction.CurveTheta.Exponent:309 | thm | 30 | The Frobenius congruence for `g^♭ = C.negLogThetaPart`, the part of `g = -log θ` in the degrees `≡ p + 1` mod `q_p - 1`. |
+| `scaledExponentFrobeniusTail` | ThetaFunction.CurveTheta.Exponent:340 | def | 6 | Rescale the Frobenius tail and read its coefficients in the valuation ring. |
+| `scaledExponentFrobeniusTail_spec` | ThetaFunction.CurveTheta.Exponent:347 | thm | 39 | The Frobenius congruence for `f(z) = g^♭(ϖ z)`. |
+| `exponentCongruenceCoeff` | ThetaFunction.CurveTheta.Exponent:387 | def | 9 | The integral leading coefficient after normalization in the exponent's functional equation. |
+| `exponentCongruenceCoeff_spec` | ThetaFunction.CurveTheta.Exponent:397 | thm | 45 | The functional equation, modulo `π_p`, for the exponent `Ξ₁`. |
+| `norm_coeff_exponentSeries_sub_le_of_inert` | ThetaFunction.CurveTheta.Exponent:472 | thm | 18 | Let `p` be inert in `ℚ(√-d)`, that is, `chiK d p = (p / d) = -1`, so that `π_p = piPrimeInt d` is `p`, `q_p = primeNorm d p` is `p²` and `ρ_p = varpiValuation d p` is `1 / (p² - 1)`. |
+| `integralExponentOfInert` | ThetaFunction.CurveTheta.Exponent:491 | def | 6 | The exponent series read over the valuation ring at an inert prime. |
+| `norm_coeff_exponentSeries_sub_le_of_ramified` | ThetaFunction.CurveTheta.Exponent:508 | thm | 45 | Let `p = d`, so that `π_p = piPrimeInt d` is `√-d`, `q_p = primeNorm d p` is `p` and `ρ_p = varpiValuation d p` is `1 / (2 p - 2)`. |
+| `integralExponentOfRamified` | ThetaFunction.CurveTheta.Exponent:554 | def | 8 | The exponent series read over the valuation ring at the ramified prime. |
+| `integralHalfOfOddPrime` | ThetaFunction.CurveTheta.Exponent:761 | def | 6 | The inverse of two in the valuation ring at an odd prime. |
+| `integralExponentAtRoot` | ThetaFunction.CurveTheta.Exponent:775 | def | 10 | The integral exponent at a given scale root, computed in the ramified or inert case. |
+| `exponentCouplingCoefficient` | ThetaFunction.CurveTheta.Exponent:786 | def | 8 | The coefficients of the coupling terms in the reduction of the integral exponent. |
+| `exponentAtRoot_spec` | ThetaFunction.CurveTheta.Exponent:795 | thm | 45 | At the chosen scale root, theta factors into an integral series times the exponential of the integral exponent. |
 | `rescaledThetaPolynomial` | ThetaFunction.CurveTheta.FrobeniusCongruence:61 | def | 4 | The polynomial in the translated Weierstrass coordinate obtained by expanding the theta section rescaled by the prime element. |
 | `rescaledThetaPolynomial_spec` | ThetaFunction.CurveTheta.FrobeniusCongruence:66 | thm | 25 | At a non-split prime, the polynomial has degree less than half the prime norm and gives the rescaled theta series after multiplication by the original series to that power. |
 | `norm_piPrime_mul_coeff_negLogTheta_le_one` | ThetaFunction.CurveTheta.FrobeniusCongruence:92 | thm | 28 | Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. |
@@ -347,6 +349,8 @@ flowchart TD
 | `couplingSum` | ThetaFunction.General.CouplingNormalForm:44 | def | 5 | The series `Ξ = ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`, where `λ_{e j} = l e j` and `Γ_e` is the coupling for the partner rule `pr`. |
 | `HasNormalForm` | ThetaFunction.General.CouplingNormalForm:50 | def | 8 | `F` has the normal form with the given numbers `ϖ` and `λ_{e j} = l e j`: `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral and `c_ϖ = ϖ ^ (p + 1) / p`. |
 | `HasNormalForm.of_dvd_sub` | ThetaFunction.General.CouplingNormalForm:143 | thm | 25 | To prove that `F` has the normal form `F(ϖ z) = W exp (c_ϖ Ξ₀)`, where `W` is integral, `c_ϖ = ϖ ^ (p + 1) / p` and `Ξ₀ = couplingSum S pr l`, it is enough to know the exponent modulo a `π` with `‖c_ϖ π‖ ≤ p ^ (-1 / (p - 1))`: it suffices t |
+| `dagger` | ThetaFunction.General.DaggerForms:15 | def | 4 | The coefficient at the coordinate `x = (w, c)` of the linear form `y† z = ∑ conj (Φ w (y c)) z (w, c)`, where `Φ w` is the embedding of the CM type at the infinite place `w` and the sum is over all pairs `(w, c)`. |
+| `daggerForms` | ThetaFunction.General.DaggerForms:27 | def | 4 | The coefficients of the linear forms `u_j† z` of a family of vectors, read in `ℂ_p` by `ιₚ`. |
 | `coeff_subst_linearSeries` | ThetaFunction.General.LinearSubstitution:20 | thm | 17 | The coefficient of `z ^ D` in `g(∑ c_x z_x)` is `c ^ D g⁽ⁿ⁾(0) / D!` with `n = ｜D｜`, where `c ^ D = ∏ c_x ^ D_x`, `D! = ∏ D_x!` and `g⁽ⁿ⁾(0)` is `n!` times the `n`-th coefficient of `g`. |
 | `norm_pow_succ_div_mul_piPrimeInt` | ThetaFunction.ThetaProducts.NormalForm:68 | thm | 21 | Let `p` be non-split in `K = ℚ(√-d)` (`χ_K(p) ≠ 1`) and let `ϖ` have valuation `ρ_p = varpiValuation P.d p`, which is `1 / (p² - 1)` if `p` is inert and `1 / (2 p - 2)` if `p = d`. |
 | `norm_pow_sub_conj_partner_le` | ThetaFunction.ThetaProducts.NormalForm:90 | thm | 43 | Let `E = P.E s` be `K = ℚ(√-d)` (`d = P.d`) with a root of unity of order `q₁ = P.q₁ s` adjoined, `s` being the level in the tower of these fields. |
@@ -357,17 +361,15 @@ flowchart TD
 | `rescale_mem_range_of_mem_multiSeriesRing` | ThetaFunction.ThetaProducts.NormalForm:334 | thm | 26 | Let `d ≡ 7 mod 8` be prime, `C` a lattice with complex multiplication by the integers of `ℚ(√-d)` and a point `t` of order two with `a₁² = 12 ℘(t)`, and `y` the Taylor series at `0`, read in `ℂ_p` by `ιₚ`, of `C.translatedY z = (℘'(z + t) - |
 | `rescale_thetaProd_eq_mul_expSubst` | ThetaFunction.ThetaProducts.NormalForm:361 | thm | 30 | Let `C` be a lattice with complex multiplication by the integers of `ℚ(√-d)` and a point of order two, and `θ = taylorVia ιₚ C.θ` the Taylor series of its theta function, read in `ℂ_p` by the embedding `ιₚ` of `ℂ`. |
 | `hasNormalForm_atRoot` | ThetaFunction.ThetaProducts.NormalForm:396 | thm | 44 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
-| `dagger` | ThetaFunction.ThetaProducts.Resolution:54 | def | 4 | The coefficient at the coordinate `x = (w, c)` of the linear form `y† z = ∑ conj (Φ w (y c)) z (w, c)`, where `Φ w` is the embedding of the CM type at the infinite place `w` and the sum is over all pairs `(w, c)`. |
-| `IsResolution` | ThetaFunction.ThetaProducts.Resolution:59 | def | 8 | The vectors `u j` of `Eⁿ`, taken `m j` times, are a resolution of the identity: `z = ∑ m j (u j† z) u j` for all complex vectors `z` indexed by the pairs `(w, c)`, written in coordinates. |
-| `IsIntegralAbove` | ThetaFunction.ThetaProducts.Resolution:68 | def | 5 | The element `y` of the number field `E` is integral at all places above `p`. |
-| `div_pow_padicValNat_coprime_and_mul_mem_Ô` | ThetaFunction.ThetaProducts.Resolution:87 | thm | 25 | Removing the entire `p`-part of a nonzero common denominator `M` preserves its ability to clear a family of finite adeles integral at the places above `p`. |
-| `finiteAdeleCoprimeDenominator` | ThetaFunction.ThetaProducts.Resolution:113 | def | 5 | Remove the entire `p`-part of a common denominator of a finite family of finite adeles. |
-| `IsIntegralAbove.coprimeDenominator` | ThetaFunction.ThetaProducts.Resolution:127 | def | 3 | The prime-to-`p` denominator of a number field element. |
-| `daggerForms` | ThetaFunction.ThetaProducts.Resolution:154 | def | 4 | The coefficients of the linear forms `u_j† z` of a family of vectors, read in `ℂ_p` by `ιₚ`. |
-| `IsResolution.sum_smul_linearSeries` | ThetaFunction.ThetaProducts.Resolution:159 | thm | 16 | Let `∑ m_j u_j u_j† = 1` (`IsResolution u m`), where `u j` in `Eⁿ` is read as the complex vector with coordinates `Φ w (u j c)`, and fix `x = (w, c)`. |
-| `thetaProd` | ThetaFunction.ThetaProducts.Resolution:176 | def | 9 | The product `∏ θ(μ_j z) ^ m j` of copies of the theta function `C.θ` along linear forms `μ_j`, as a power series with coefficients in `ℂ_p`. |
+| `IsResolution` | ThetaFunction.ThetaProducts.Resolution:55 | def | 8 | The vectors `u j` of `Eⁿ`, taken `m j` times, are a resolution of the identity: `z = ∑ m j (u j† z) u j` for all complex vectors `z` indexed by the pairs `(w, c)`, written in coordinates. |
+| `IsIntegralAbove` | ThetaFunction.ThetaProducts.Resolution:64 | def | 5 | The element `y` of the number field `E` is integral at all places above `p`. |
+| `div_pow_padicValNat_coprime_and_mul_mem_Ô` | ThetaFunction.ThetaProducts.Resolution:83 | thm | 25 | Removing the entire `p`-part of a nonzero common denominator `M` preserves its ability to clear a family of finite adeles integral at the places above `p`. |
+| `finiteAdeleCoprimeDenominator` | ThetaFunction.ThetaProducts.Resolution:109 | def | 5 | Remove the entire `p`-part of a common denominator of a finite family of finite adeles. |
+| `IsIntegralAbove.coprimeDenominator` | ThetaFunction.ThetaProducts.Resolution:123 | def | 3 | The prime-to-`p` denominator of a number field element. |
+| `IsResolution.sum_smul_linearSeries` | ThetaFunction.ThetaProducts.Resolution:150 | thm | 16 | Let `∑ m_j u_j u_j† = 1` (`IsResolution u m`), where `u j` in `Eⁿ` is read as the complex vector with coordinates `Φ w (u j c)`, and fix `x = (w, c)`. |
+| `thetaProd` | ThetaFunction.ThetaProducts.Resolution:167 | def | 9 | The product `∏ θ(μ_j z) ^ m j` of copies of the theta function `C.θ` along linear forms `μ_j`, as a power series with coefficients in `ℂ_p`. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 192。フォルダごと：`Lib.CM.FormalGroup`（40）、`Lib.General.NumberTheory`（40）、`Lib.General.Algebra`（36）、`Lib.CM.Integrality`（34）、`Lib.CM.Sigma`（15）、`Lib.ClassField.Places`（11）、`Lib.Adelic.FiniteAdeles`（10）、`Lib.ClassField.GaloisActions`（4）、`Lib.General.Analysis`（2）
+Lib の入り口：New の宣言が直接使う Lib の宣言 194。フォルダごと：`Lib.CM.FormalGroup`（40）、`Lib.General.NumberTheory`（40）、`Lib.General.Algebra`（36）、`Lib.CM.Integrality`（36）、`Lib.CM.Sigma`（15）、`Lib.ClassField.Places`（11）、`Lib.Adelic.FiniteAdeles`（10）、`Lib.ClassField.GaloisActions`（4）、`Lib.General.Analysis`（2）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
@@ -383,7 +385,7 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 192。フォルダ
 | `map_I_mul_sqrt_sq` | Lib.General.NumberTheory.PadicLimitsValuation:170 | 3 |
 | `PrimeSevenModEight.mod_eight` | Lib.General.NumberTheory.ImaginaryQuadraticField:100 | 3 |
 | `dvd_iff_norm_le` | Lib.General.Algebra.SeriesCongruences:332 | 3 |
+| `coeff_congruencePart` | Lib.CM.Integrality.IntegralParameter:363 | 3 |
 | `map_star_complex` | Lib.General.NumberTheory.NumberFieldEmbeddings:104 | 3 |
 | `scaledFormalSeries_spec` | Lib.CM.FormalGroup.FormalParameter:349 | 3 |
-| `summable_smul_pow_pow` | Lib.General.Algebra.SeriesCongruences:311 | 2 |
 

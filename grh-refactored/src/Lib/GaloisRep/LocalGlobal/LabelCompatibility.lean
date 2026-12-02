@@ -3,7 +3,7 @@ module
 public import Lib.GaloisRep.BaseChange.ShintaniLift
 public import Lib.GaloisRep.LocalGlobal.IwahoriCompatibility
 public import Lib.General.FiniteGL.Green.TauFunctions
-public import Lib.ClassField.Grunwald
+public import Lib.GaloisRep.QuadraticDescent.GrunwaldSteps
 
 /-!
 # Tame exponents of inertia and local-global compatibility for labelled forms

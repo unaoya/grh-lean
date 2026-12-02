@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.Fields.SplitLevel.ResidueData
+public import New.NumberTheory.Levels.LevelN.ResidueData
 
 /-!
 # The Up operator on a marked lattice

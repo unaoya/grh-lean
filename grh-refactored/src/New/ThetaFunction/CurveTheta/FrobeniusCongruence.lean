@@ -1,7 +1,7 @@
 module
 
 public import Lib.CM.FormalGroup.FormalParameter
-public import New.NumberTheory.Fields.QuadraticPrimeValuations
+public import New.NumberTheory.Field.QuadraticPrimeValuations
 
 /-!
 # Frobenius congruence for `θ` and the coefficient of `z ^ (p - 1)` in `x`

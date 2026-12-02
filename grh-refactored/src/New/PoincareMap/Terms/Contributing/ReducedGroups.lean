@@ -38,12 +38,14 @@ section Unitriangular
 
 variable {n α R : Type*} [Fintype n] [DecidableEq n] [LinearOrder α] [CommRing R] (lev : n → α)
 
-/-- The free entries of a block unitriangular matrix: the pairs `(i, j)` with `lev i < lev j`. -/
-abbrev FreeEntry (lev : n → α) : Type _ := {p : n × n // lev p.1 < lev p.2}
+/-- The positions `(i, j)` strictly above the block diagonal, where `lev i < lev j`.
+The name `FreeEntry` referred to the entries not prescribed by the block unitriangular condition. -/
+abbrev StrictBlockUpperEntry (lev : n → α) : Type _ := {p : n × n // lev p.1 < lev p.2}
 
 /-- A matrix that is block unitriangular for the level function `lev` (equal to `1` at the entries
-`(i, j)` with `lev j ≤ lev i`) is the same as a choice of its free entries. -/
-def unitriangularEquiv (R : Type*) [CommRing R] : unitriangular lev R ≃ (FreeEntry lev → R) where
+`(i, j)` with `lev j ≤ lev i`) is the same as a choice of its free entries.
+The name `unitriangularEquiv` referred to the equivalence with the free-entry parametrization. -/
+def unitriangularEquivFreeEntries (R : Type*) [CommRing R] : unitriangular lev R ≃ (StrictBlockUpperEntry lev → R) where
   toFun u p := (u : GL n R) p.val.1 p.val.2
   invFun a :=
     let Z : Matrix n n R :=
@@ -60,38 +62,39 @@ def unitriangularEquiv (R : Type*) [CommRing R] : unitriangular lev R ≃ (FreeE
 
 /-- The block unitriangular matrix with the free entries `a` has the entry `a (i, j)` at a pair
 `(i, j)` with `lev i < lev j`. -/
-lemma unitriangularEquiv_symm_apply_of_lt (a : FreeEntry lev → R) {i j : n} (hij : lev i < lev j) :
-    ((unitriangularEquiv lev R).symm a : GL n R) i j = a ⟨(i, j), hij⟩ :=
+lemma unitriangularEquivFreeEntries_symm_apply_of_lt (a : StrictBlockUpperEntry lev → R) {i j : n} (hij : lev i < lev j) :
+    ((unitriangularEquivFreeEntries lev R).symm a : GL n R) i j = a ⟨(i, j), hij⟩ :=
   dite_eq_left hij
 
 /-- The number of matrices over a ring with `q` elements that are block unitriangular for the level
 function `lev` is `q` to the power of the number of free entries. -/
 lemma card_unitriangular (R : Type*) [CommRing R] :
-    Nat.card (unitriangular lev R) = Nat.card R ^ Nat.card (FreeEntry lev) :=
-  (Nat.card_congr (unitriangularEquiv lev R)).trans Nat.card_fun
+    Nat.card (unitriangular lev R) = Nat.card R ^ Nat.card (StrictBlockUpperEntry lev) :=
+  (Nat.card_congr (unitriangularEquivFreeEntries lev R)).trans Nat.card_fun
 
-/-- The block unitriangular matrix with the given lifts of the free entries. -/
-def unitriangularLift (lift : FreeEntry lev → R) : GL n R :=
-  ((unitriangularEquiv lev R).symm lift).val
+/-- The block unitriangular matrix obtained by prescribing the entries strictly above the
+block diagonal. The name `unitriangularLift` referred to lifting the free entries from reductions. -/
+def unitriangularOfFreeEntries (lift : StrictBlockUpperEntry lev → R) : GL n R :=
+  ((unitriangularEquivFreeEntries lev R).symm lift).val
 
 /-- Lifting the free entries suffices to lift a family of block unitriangular matrices. -/
-lemma unitriangularLift_spec {ι : Type*} {F : ι → Type*} [∀ p : ι, CommRing (F p)]
-    (f : ∀ p : ι, R →+* F p) (lift : FreeEntry lev → R)
+lemma unitriangularOfFreeEntries_spec {ι : Type*} {F : ι → Type*} [∀ p : ι, CommRing (F p)]
+    (f : ∀ p : ι, R →+* F p) (lift : StrictBlockUpperEntry lev → R)
     (s : ∀ p : ι, GL n (F p)) (hs : ∀ p : ι, s p ∈ unitriangular lev (F p))
-    (h_lift : ∀ (e : FreeEntry lev) (p : ι), f p (lift e) = s p e.val.1 e.val.2) :
-    unitriangularLift lev lift ∈ unitriangular lev R ∧
-      ∀ p : ι, GeneralLinearGroup.map (f p) (unitriangularLift lev lift) = s p := by
-  let u : unitriangular lev R := (unitriangularEquiv lev R).symm lift
+    (h_lift : ∀ (e : StrictBlockUpperEntry lev) (p : ι), f p (lift e) = s p e.val.1 e.val.2) :
+    unitriangularOfFreeEntries lev lift ∈ unitriangular lev R ∧
+      ∀ p : ι, GeneralLinearGroup.map (f p) (unitriangularOfFreeEntries lev lift) = s p := by
+  let u : unitriangular lev R := (unitriangularEquivFreeEntries lev R).symm lift
   refine ⟨u.2, fun p ↦ GeneralLinearGroup.ext fun i j ↦ ?_⟩
   change f p ((u : GL n R) i j) = s p i j
   obtain h_free | h_fixed := lt_or_ge (lev i) (lev j)
-  · rw [unitriangularEquiv_symm_apply_of_lt lev lift h_free, h_lift]
+  · rw [unitriangularEquivFreeEntries_symm_apply_of_lt lev lift h_free, h_lift]
   · rw [u.2 i j h_fixed, hs p i j h_fixed, map_matrix_one_apply]
 
 /-- The level function `BesselIndex.level` has the block sizes `1, …, 1, m, 1, …, 1`, with `ϱ` ones
 on each side and `m` the cardinality of `μ`. It has `(2ϱ choose 2) + 2ϱ m` free entries. -/
-lemma card_freeEntry_level (ϱ : ℕ) (μ : Type) [Fintype μ] :
-    Nat.card (FreeEntry (BesselIndex.level (ϱ := ϱ) (μ := μ))) =
+lemma card_strictBlockUpperEntry_level (ϱ : ℕ) (μ : Type) [Fintype μ] :
+    Nat.card (StrictBlockUpperEntry (BesselIndex.level (ϱ := ϱ) (μ := μ))) =
       (2 * ϱ).choose 2 + 2 * ϱ * Fintype.card μ := by
   -- The row `i` has its free entries at the indices of higher level. Count them for `i` in each
   -- of the three blocks of indices, of level `< ϱ`, `= ϱ` and `> ϱ`.
@@ -174,8 +177,9 @@ lemma splitGram_mul_conjTranspose_mul_splitGram_apply_eq_zero {A : Type} [CommRi
     · rw [splitGram_apply_eq_zero T h_right, mul_zero]
   · rw [splitGram_apply_eq_zero T' h_left, zero_mul, zero_mul]
 
-/-- Inverse adjoint relative to the split Gram matrix, written in terms of the middle
-matrix inverse. Extracted from the unitriangularity proof. -/
+/-- The inverse adjoint of `u` for `J = T.splitGram`, written as
+`1 + (T⁻¹).splitGram * (u⁻¹.val - 1)ᴴ * J`. For invertible `T`, this preserves block
+unitriangularity by `splitInvAdjoint_spec`. -/
 noncomputable def splitInvAdjoint {A : Type} [CommRing A] [StarRing A] {𝔰 : Shape}
     (T : 𝔰.Form A) (u : GL 𝔰.BesselIndex A) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A :=
   1 + (T⁻¹).splitGram * (u⁻¹.val - 1)ᴴ * T.splitGram
@@ -211,56 +215,22 @@ open New.Filling
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : BesselSeriesData E 𝔰)
 
-open scoped Classical in
-/-- Let `P` be a set of chosen places of the filling data `S`. There is an idempotent `e` of the
-ring `Ô E` of integral finite adeles with `e * star e = 0`, where `star` is complex conjugation.
-Modulo the places of `P`, `e` reduces (`reduceAt`) to `1`, and modulo the other chosen places it
-reduces to `0`. `star e` reduces to `0` modulo all the chosen places. -/
-noncomputable def chosenPlaceIdempotent (P : Set (Σ i : Fin 2, S.chosenPlaces i)) : Ô E :=
-  let places := (fun p : Σ i : Fin 2, S.chosenPlaces i ↦ (p.2 : FinPlace E)) '' P
-  ⟨idem places, idem_mem_Ô places⟩
-
-open scoped Classical in
-/-- The reduction identities of `exists_idempotent_reduceAt_eq_ite` for the specified idempotent. -/
-lemma chosenPlaceIdempotent_spec (P : Set (Σ i : Fin 2, S.chosenPlaces i)) :
-    let e := S.chosenPlaceIdempotent P
-    e * e = e ∧ e * star e = 0 ∧
-      ∀ p : Σ i : Fin 2, S.chosenPlaces i,
-        reduceAt (p.2 : FinPlace E) e = (if p ∈ P then 1 else 0) ∧
-        reduceAt (p.2 : FinPlace E) (star e) = 0 := by
-  let places : Set (FinPlace E) := (fun p ↦ (p.2 : FinPlace E)) '' P
-  let e : Ô E := ⟨idem places, idem_mem_Ô places⟩
-  change e * e = e ∧ e * star e = 0 ∧ ∀ p : Σ i : Fin 2, S.chosenPlaces i,
-    reduceAt (p.2 : FinPlace E) e = (if p ∈ P then 1 else 0) ∧ reduceAt (p.2 : FinPlace E) (star e) = 0
-  have h_star_notMem : ∀ p : Σ i : Fin 2, S.chosenPlaces i,
-      (p.2 : FinPlace E) ∉ star ⁻¹' places := by
-    rintro ⟨i, w, hw⟩ ⟨⟨j, v, hv⟩, -, rfl : v = star w⟩
-    exact S.star_notMem_chosenPlaces hw hv
-  refine ⟨Subtype.ext (idem_mul_self places), ?_, fun p ↦ ⟨?_, ?_⟩⟩
-  · refine Subtype.ext (IsDedekindDomain.FiniteAdeleRing.ext _ fun w ↦ ?_)
-    change idem places w * star (idem places) w = 0
-    by_cases hw : w ∈ places
-    · obtain ⟨p, -, rfl⟩ := hw
-      rw [star_idem, idem_of_notMem (h_star_notMem p), mul_zero]
-    · rw [idem_of_notMem hw, zero_mul]
-  · simp only [e, places, reduceAt_idem, S.chosenPlaces_injective.mem_set_image]
-  · rw [show star e = ⟨idem (star ⁻¹' places), idem_mem_Ô _⟩ from Subtype.ext (star_idem places),
-      reduceAt_idem, ite_eq_right (h_star_notMem p)]
-
-/-- Glue a matrix at the chosen places, its inverse adjoint at their conjugates, and the identity
-elsewhere. -/
-noncomputable def gluedInvAdjointMatrix (P : Set (Σ i : Fin 2, S.chosenPlaces i))
+/-- The matrix `1 + e • (u - 1) + star e • (u' - 1)`, where the idempotent `e` selects `P`.
+It equals `u` at the places in `P`, `u'` at their conjugates, and the identity elsewhere.
+The name `gluedInvAdjointMatrix` referred to the case when `u'` is the inverse adjoint of `u`. -/
+noncomputable def glueMatrixAtChosenPlacesAndConjugates (P : Set (Σ i : Fin 2, S.chosenPlaces i))
     (u u' : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (Ô E)) :
     Matrix 𝔰.BesselIndex 𝔰.BesselIndex (Ô E) :=
   let e := S.chosenPlaceIdempotent P
   1 + e • (u - 1) + star e • (u' - 1)
 
-/-- The glued inverse adjoint, viewed as an element of the lattice stabilizer. -/
+/-- The lattice stabilizer element with matrix `1 + e • (u - 1) + star e • (u' - 1)`.
+The relation `uᴴ J u' = J` ensures preservation of the lattice Gram matrix `J`. -/
 noncomputable def glueInvAdjoint (P : Set (Σ i : Fin 2, S.chosenPlaces i))
     {u u' : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (Ô E)}
     (h_adj : uᴴ * (S.latticeMiddle (Ô E)).splitGram * u' = (S.latticeMiddle (Ô E)).splitGram) :
     S.latticeStabilizer :=
-  let M := S.gluedInvAdjointMatrix P u u'
+  let M := S.glueMatrixAtChosenPlacesAndConjugates P u u'
   have h := S.chosenPlaceIdempotent_spec P
   let g : (S.latticeMiddle (Ô E)).G := U.of Floors.IsHermitianUnit.isUnit M
     (conjTranspose_one_add_smul_sub_one_mul_mul_eq Floors.IsHermitianUnit.conjTranspose_eq
@@ -270,9 +240,9 @@ noncomputable def glueInvAdjoint (P : Set (Σ i : Fin 2, S.chosenPlaces i))
 open scoped Classical in
 /-- Let `J = (S.latticeMiddle (Ô E)).splitGram` be the Gram matrix in the lattice basis of the
 filling data `S`, let `u` and `u'` be matrices over the integral finite adeles with `uᴴ J u' = J`,
-and let `P` be a set of chosen places. Some `k` in the stabiliser of the lattice agrees with `1` at
-every entry where `u` and `u'` do, and its reduction is that of `u` modulo the places of `P` and `1`
-modulo the other chosen places. -/
+and let `P` be a set of chosen places. The element `glueInvAdjoint P h_adj` agrees with `1` at
+every entry where `u` and `u'` do. Its reduction is that of `u` at the places of `P` and `1`
+at the other chosen places. -/
 lemma glueInvAdjoint_spec (P : Set (Σ i : Fin 2, S.chosenPlaces i))
     {u u' : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (Ô E)}
     (h_adj : uᴴ * (S.latticeMiddle (Ô E)).splitGram * u' = (S.latticeMiddle (Ô E)).splitGram) :
@@ -283,13 +253,13 @@ lemma glueInvAdjoint_spec (P : Set (Σ i : Fin 2, S.chosenPlaces i))
       ∀ p : Σ i : Fin 2, S.chosenPlaces i,
         (S.reduction k p.1 p.2).val = if p ∈ P then u.map (reduceAt (p.2 : FinPlace E)) else 1 := by
   obtain ⟨-, -, h_red⟩ := S.chosenPlaceIdempotent_spec P
-  let M := S.gluedInvAdjointMatrix P u u'
+  let M := S.glueMatrixAtChosenPlacesAndConjugates P u u'
   refine ⟨fun a b hu hu' ↦ ?_, fun p ↦ ?_⟩
   · change (Ô E).subtype (M a b) = (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (𝔸f E)) a b
-    simp [M, gluedInvAdjointMatrix, hu, hu', map_matrix_one_apply]
+    simp [M, glueMatrixAtChosenPlacesAndConjugates, hu, hu', map_matrix_one_apply]
   · change M.map (reduceAt (p.2 : FinPlace E)) = _
     ext a b
-    split_ifs with hp <;> simp [M, gluedInvAdjointMatrix, h_red p, hp, map_matrix_one_apply]
+    split_ifs with hp <;> simp [M, glueMatrixAtChosenPlacesAndConjugates, h_red p, hp, map_matrix_one_apply]
 
 /-- Let `k` lie in the stabiliser of the lattice (the integral points of the finite adelic unitary
 group of the filling `S`). If `k` agrees with `1` at the entry `(a, b)`, so does its reduction at
@@ -312,13 +282,13 @@ theorem mem_reducedImage_besselU {s : S.ResidueGL} :
   · rintro ⟨k, hk, rfl⟩ i w a b hab
     exact S.reduction_apply_eq_one_apply (hk a b hab) i w
   -- Lift the free entries to `Ô`, and complete the lift `u` by its inverse adjoint `u'`.
-  let lift (e : FreeEntry (BesselIndex.level : 𝔰.BesselIndex → ℕ)) : Ô E :=
-    chosenResidueSum fun p ↦ s p.1 p.2 e.val.1 e.val.2
-  let u := unitriangularLift BesselIndex.level lift
-  obtain ⟨hu, hu_red⟩ := unitriangularLift_spec BesselIndex.level
+  let lift (e : StrictBlockUpperEntry (BesselIndex.level : 𝔰.BesselIndex → ℕ)) : Ô E :=
+    residueLiftOnChosenPlaces fun p ↦ s p.1 p.2 e.val.1 e.val.2
+  let u := unitriangularOfFreeEntries BesselIndex.level lift
+  obtain ⟨hu, hu_red⟩ := unitriangularOfFreeEntries_spec BesselIndex.level
     (fun p : Σ i : Fin 2, S.chosenPlaces i ↦ reduceAt (p.2 : FinPlace E)) lift
     (fun p ↦ s p.1 p.2) (fun p ↦ hs p.1 p.2)
-    (fun e p ↦ (chosenResidueSum_spec (fun q ↦ s q.1 q.2 e.val.1 e.val.2) p).1)
+    (fun e p ↦ (residueLiftOnChosenPlaces_spec (fun q ↦ s q.1 q.2 e.val.1 e.val.2) p).1)
   obtain ⟨h_adj, hu'⟩ :=
     splitInvAdjoint_spec (T := S.latticeMiddle (Ô E)) Floors.IsHermitianUnit.isUnit hu
   let k := S.glueInvAdjoint Set.univ h_adj
@@ -333,14 +303,14 @@ theorem mem_reducedImage_besselU {s : S.ResidueGL} :
 function `BesselIndex.level` cuts the basis indices `𝔰.BesselIndex` into blocks of sizes
 `1, …, 1, k + 1, 1, …, 1`, with `ϱ` ones on each side. There are `ϱ (2k + 2ϱ + 1)` free entries, the
 positions `(i, j)` above the block diagonal. -/
-lemma card_freeEntry_besselIndex (𝔰 : Shape) :
-    Nat.card (FreeEntry (BesselIndex.level : 𝔰.BesselIndex → ℕ)) =
+lemma card_strictBlockUpperEntry_besselIndex (𝔰 : Shape) :
+    Nat.card (StrictBlockUpperEntry (BesselIndex.level : 𝔰.BesselIndex → ℕ)) =
       𝔰.ϱ * (2 * 𝔰.k + 2 * 𝔰.ϱ + 1) := by
   have h_choose : (2 * 𝔰.ϱ).choose 2 = 𝔰.ϱ * (2 * 𝔰.ϱ - 1) := by
     rw [Nat.choose_two_right, mul_assoc, Nat.mul_div_cancel_left _ two_pos]
-  calc Nat.card (FreeEntry (BesselIndex.level : 𝔰.BesselIndex → ℕ))
+  calc Nat.card (StrictBlockUpperEntry (BesselIndex.level : 𝔰.BesselIndex → ℕ))
       = (2 * 𝔰.ϱ).choose 2 + 2 * 𝔰.ϱ * (𝔰.k + 1) := by
-        rw [card_freeEntry_level, show Fintype.card 𝔰.MiddleIndex = 𝔰.k + 1 by simp]
+        rw [card_strictBlockUpperEntry_level, show Fintype.card 𝔰.MiddleIndex = 𝔰.k + 1 by simp]
     _ = 𝔰.ϱ * (2 * 𝔰.ϱ - 1 + 2 * (𝔰.k + 1)) := by
       rw [h_choose]
       ring
@@ -364,7 +334,7 @@ theorem card_reducedImage_besselU : Nat.card (S.reducedImage besselU) = S.unipot
           (unitriangular (BesselIndex.level : 𝔰.BesselIndex → ℕ) (ResField (w : FinPlace E))) := by
         simp only [Nat.card_congr equivPi, Nat.card_pi]
     _ = ∏ i : Fin 2, ∏ _w : S.chosenPlaces i, S.levelPrime i ^ d := by
-        simp only [card_unitriangular, card_freeEntry_besselIndex, card_resField_eq_levelPrime, d]
+        simp only [card_unitriangular, card_strictBlockUpperEntry_besselIndex, card_resField_eq_levelPrime, d]
     _ = (S.levelPrime 0 * S.levelPrime 1) ^ (numInfPlaces E * d) := by
         simp [S.card_chosenPlaces, mul_pow, ← pow_mul, mul_comm d]
     _ = S.unipotentOrder := rfl

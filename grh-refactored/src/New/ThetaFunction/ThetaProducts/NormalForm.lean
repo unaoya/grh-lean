@@ -1,12 +1,12 @@
 module
 
-public import New.NumberTheory.Fields.PrimePartners
+public import New.NumberTheory.Field.PrimePartners
 public import New.ThetaFunction.CurveTheta.Exponent
 public import New.ThetaFunction.General.CouplingNormalForm
 public import New.ThetaFunction.General.LinearSubstitution
 public import New.ThetaFunction.ThetaProducts.Resolution
-public import New.Setting.CMConstants.CMCurve -- shake: keep
-public import New.NumberTheory.Fields.PrimeDecomposition
+public import New.ThetaFunction.CMConstants.CMCurve -- shake: keep
+public import New.NumberTheory.Field.PrimeDecomposition
 
 /-!
 # The normal form of theta products at non-split primes

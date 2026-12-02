@@ -150,56 +150,6 @@ lemma nnnorm_padic_scaled_det_gram_le_minorNorm_mul
         (h_short ι.conj c' h_coord' hz') zero_le zero_le
       exact mul_le_of_le_one_right zero_le (h_short_mul.trans_eq (one_mul _))
 
-/-- The Gram determinant bound also applies to complex matrices carrying the family to integral
-vectors. Their bound `a` on the determinant valuation may be negative. -/
-lemma norm_pow_mul_det_gram_le_of_complex_matrix {n n' : ℕ} {y : Fin n → V}
-    {z : Fin n' → V} {ι : PrimePadicIso} {ξ : T} (hξ : L.IsAllowed ι.prime ξ) {a : ℝ}
-    {u u' : Matrix (Fin n) (Fin n) ℂ}
-    (hu_det_bound : ((ι.prime : ℕ) : ℝ) ^ (-a) ≤ ‖ι.iso u.det‖)
-    (hu'_det_bound : ((ι.prime : ℕ) : ℝ) ^ (-a) ≤ ‖ι.conj.iso u'.det‖)
-    (hu : ∀ i : Fin n, ∑ k : Fin n, u i k • L.lift ξ (y k) ∈ L.lattice ξ ι)
-    (hu' : ∀ i : Fin n, ∑ k : Fin n, u' i k • L.lift ξ (y k) ∈ L.lattice ξ ι.conj)
-    {γ : ℂ} (hz : ∀ i : Fin n', γ • L.lift ξ (z i) ∈ L.lattice ξ ι)
-    (hz' : ∀ i : Fin n', γ • L.lift ξ (z i) ∈ L.lattice ξ ι.conj) :
-    ‖ι.iso (((‖γ‖ : ℂ) ^ 2) ^ n' * (gram ℂ (L.lift ξ ∘ Sum.elim y z)).det)‖ ≤
-      exp (2 * (a * log ι.prime)) := by
-  let extend (w : Matrix (Fin n) (Fin n) ℂ) :=
-    fromBlocks w 0 0 (γ • (1 : Matrix (Fin n') (Fin n') ℂ))
-  have h_extend (μ : PrimePadicIso) (w : Matrix (Fin n) (Fin n) ℂ)
-      (hw : ∀ i : Fin n, ∑ k : Fin n, w i k • L.lift ξ (y k) ∈ L.lattice ξ μ)
-      (hzμ : ∀ i : Fin n', γ • L.lift ξ (z i) ∈ L.lattice ξ μ) :
-      (extend w).det = w.det * γ ^ n' ∧
-        ∀ i : Fin n ⊕ Fin n',
-          ∑ k : Fin n ⊕ Fin n', extend w i k • L.lift ξ (Sum.elim y z k) ∈
-            L.lattice ξ μ := by
-    refine ⟨by simp [extend], ?_⟩
-    rintro (i | i)
-    · simpa [extend] using hw i
-    · simpa [extend, one_apply] using hzμ i
-  let v := extend u
-  let v' := extend u'
-  obtain ⟨hv_det, hv_mem⟩ := h_extend ι u hu hz
-  obtain ⟨hv'_det, hv'_mem⟩ := h_extend ι.conj u' hu' hz'
-  set Gram : ℂ := (gram ℂ (L.lift ξ ∘ Sum.elim y z)).det
-  have h_int : ‖ι.conj.iso v'.det‖ * ‖ι.iso Gram‖ * ‖ι.iso v.det‖ ≤ 1 :=
-    norm_det_mul_det_gram_le_one hξ hv_mem hv'_mem
-  set β : ℝ := a * log ι.prime with hβ
-  have h_exp : exp (-β) = ((ι.prime : ℕ) : ℝ) ^ (-a) := by
-    rw [rpow_def_of_pos (mod_cast ι.prime.prop.pos), mul_neg, mul_comm, hβ]
-  have hu_det : exp (-β) ≤ ‖ι.iso u.det‖ := h_exp.trans_le hu_det_bound
-  have hu'_det : exp (-β) ≤ ‖ι.conj.iso u'.det‖ := h_exp.trans_le hu'_det_bound
-  calc ‖ι.iso (((‖γ‖ : ℂ) ^ 2) ^ n' * Gram)‖
-      = ‖ι.conj.iso γ‖ ^ n' * ‖ι.iso Gram‖ * ‖ι.iso γ‖ ^ n' := by
-        simp [← Complex.conj_mul', mul_pow, mul_right_comm]
-    _ = exp (2 * β) *
-          (exp (-β) * ‖ι.conj.iso γ‖ ^ n' * ‖ι.iso Gram‖ * (exp (-β) * ‖ι.iso γ‖ ^ n')) := by
-        rw [two_mul, Real.exp_add, Real.exp_neg]
-        field_simp
-    _ ≤ exp (2 * β) * (‖ι.conj.iso v'.det‖ * ‖ι.iso Gram‖ * ‖ι.iso v.det‖) := by
-        simp only [v, v', hv_det, hv'_det, map_mul, map_pow, norm_mul, norm_pow]
-        gcongr
-    _ ≤ exp (2 * β) := mul_le_of_le_one_right (exp_nonneg _) h_int
-
 end
 
 /-- Bound the Gram determinant at the trivial twist multiplied by `F 1`, using

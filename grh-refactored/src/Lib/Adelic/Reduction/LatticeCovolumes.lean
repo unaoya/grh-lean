@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.Reduction.MinkowskiTheorems
-public import Lib.Shimura.Uniformisation.AdelicFrames
+public import Lib.Adelic.AdelicMatrixSpaces.AdelicTorsion
 public import Lib.General.NumberTheory.NumberFieldEmbeddings
 public import Lib.General.LinearAlgebra.HermiteAlgorithm
 

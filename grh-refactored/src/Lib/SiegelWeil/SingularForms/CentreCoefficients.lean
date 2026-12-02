@@ -2,7 +2,7 @@ module
 
 public import Lib.Weil.DualPair.AutomorphicFunctions
 public import Lib.Adelic.HermitianIsometries.IwasawaDecomposition
-public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
 public import Lib.Weil.MixedModel.ZeroTerm
 public import Lib.ClassField.Local.AdelesAtPlaces
 

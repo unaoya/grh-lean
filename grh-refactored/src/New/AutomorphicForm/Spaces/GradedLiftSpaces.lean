@@ -1,8 +1,9 @@
 module
 
-public import New.YoungDiagram.Parameters
+public import New.NumberTheory.Levels.LevelN.Idele
+public import New.YoungDiagram.Grids.Parameters
 public import New.YoungDiagram.Indices.LiftRanks
-public import New.NumberTheory.Fields.ChosenIdeles
+public import New.NumberTheory.Levels.LevelM.ChosenIdeles
 public import New.AutomorphicForm.Spaces.GradedLattices
 
 /-!

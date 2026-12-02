@@ -20,6 +20,66 @@ section TopStage
 
 open New Seesaw Space Fintype Matrix Grading MeasureTheory
 
+namespace New.Seesaw
+
+open NumberField
+
+/-- If `c` times a restricted algebraic form has the values obtained by the branching matrix,
+the block period is the Petersson product with the restricted form times the branching
+coefficient, the Weyl dimension, and `c`. -/
+lemma integral_algFormCoeff_blockEmb_eq_mul_inner
+    {E ι X : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [Fintype X] [DecidableEq X]
+    {s : ι → ℤˣ} {V : Space E ι s} [hV : V.IsStd]
+    {κ₀ κ : InfinitePlace E → ℕ → ℕ} {e₀ e : InfinitePlace E → ℤ}
+    {l : InfinitePlace E → ι → ℤ} (hw : IsHCParam κ₀ e₀ l)
+    {σ : ι ⊕ Unit ≃ X} (hσ : (1 : X → ℤˣ) ∘ σ = Sum.elim s 1)
+    {A : Matrix (WeylIndex ι κ₀) (WeylIndex X κ) ℂ}
+    (hA : SpansBranchingMaps (fun _ : InfinitePlace E ↦ σ) e₀ e A)
+    (t : (WeylIndex X κ → ℂ) →ₗ[ℂ] ℂ) (ψ : AlgForm X κ e)
+    (x : V.Form (FormKernel.ofWeight V κ₀ e₀ hw)) (res : AlgForm ι κ₀ e₀) (c : ℂ)
+    (h_res : ∀ g : Gf E ι,
+      c • res.val g = A *ᵥ ψ.val (New.G.blockEmb hσ ((1, g), 1)).2) :
+    ∫ g : New.G E s, star (x.val g) * algFormCoeff 1 t ψ (New.G.blockEmb hσ (g, 1))
+        ∂V.quotMeasure =
+      (blockPeriodCoefficient (σ := σ) e₀ e (by simp) A t (highestVector κ₀ l) *
+        card (WeylIndex ι κ₀) * c) * inner ℂ x ((toAlgForm V hw).symm res) := by
+  induction hV
+  let xAlg := (toAlgForm (stdSpace E ι) hw) x
+  let L := fun g ↦ gramForm (xAlg.val g)
+  let v := highestVector κ₀ l
+  have h_conj (a : GInf E (1 : ι → ℤˣ)) (g : Gf E ι) :
+      star (x.val (a, g)) = L g (conjWeylRep κ₀ e₀ a v) := by
+    rw [← star_ofAlgForm rfl, ofAlgForm_toAlgForm]
+  have h_index : stdLevelIndex (stdLevel E ι) = 1 := by simp
+  have h_left := integral_algFormCoeff_blockEmb_std hσ hA t v ψ (star x.val) 1 L
+    (stdLevel E ι) x.2.conj.toIsAutomorphic h_conj
+  rw [h_index, Nat.cast_one, div_one] at h_left
+  have h_right : inner ℂ x ((toAlgForm (stdSpace E ι) hw).symm res) =
+      (card (WeylIndex ι κ₀) : ℂ)⁻¹ *
+        classIntegral stdRatPoints (stdLevel E ι) (fun g ↦ L g (res.val g)) := by
+    refine (integral_mul_eq_classIntegral hw (stdLevel E ι) x.2.conj.toIsAutomorphic L
+      h_conj).trans ?_
+    simp
+  have h_avg : classIntegral stdRatPoints (stdLevel E ι) (fun g ↦
+      L g (A *ᵥ ψ.val (New.G.blockEmb hσ ((1, g), 1)).2)) =
+      c * classIntegral stdRatPoints (stdLevel E ι) (fun g ↦ L g (res.val g)) := by
+    rw [← classIntegral_const_mul]
+    congr with g
+    rw [← h_res g, map_smul, smul_eq_mul]
+  let C := blockPeriodCoefficient e₀ e hσ A t v
+  let dim : ℂ := card (WeylIndex ι κ₀)
+  let avg := classIntegral stdRatPoints (stdLevel E ι) (fun g ↦ L g (res.val g))
+  have h_card : dim ≠ 0 := Nat.cast_ne_zero.2 card_ne_zero
+  simp only [Pi.star_apply] at h_left
+  calc
+    _ = C * classIntegral stdRatPoints (stdLevel E ι) (fun g ↦
+        L g (A *ᵥ ψ.val (New.G.blockEmb hσ ((1, g), 1)).2)) := h_left
+    _ = C * (c * avg) := congrArg (C * ·) h_avg
+    _ = (C * dim * c) * (dim⁻¹ * avg) := by field_simp
+    _ = _ := congrArg ((C * dim * c) * ·) h_right.symm
+
+end New.Seesaw
+
 namespace New.Data
 variable {P : Parameters} {D : Data P} {M : ℕ}
 
@@ -60,64 +120,38 @@ lemma integral_eq_mul_inner_restrictToFormY (hM : D.m = M)
   subst hM
   have hs : D.signsY D.m = 1 := D.isStd_spaceY_last.signs_eq_one
   have hw : IsHCParam D.columnsY (D.lastEntry D.m) (D.paramY D.m) := D.isHCParam_paramY
-  -- The integral over `[G_m]` of an automorphic function made from the highest vector against the
-  -- matrix coefficient `h ↦ t (ψ (diag (h, 1)))` is `C` times a mean over the finite points.
-  let v := highestVector D.columnsY (D.paramY D.m)
   let σ := D.lastIndexEquiv.sumCongr (.refl Unit)
-  let C := blockPeriodCoefficient (D.lastEntry D.m) (D.lastEntry D.m)
-    (σ := σ) (by simp) (D.branching.map (↑)) t v
   let c : ℂ := ∏ τ, New.Φ τ (star ↑D.piN) ^ D.branchExponent τ
+  have hσ : (1 : D.X D.m → ℤˣ) ∘ σ = Sum.elim (D.signsY D.m) 1 := by simp [hs]
   intro x ψ F hF
-  change _ = (C * card (WeylIndex (D.Y D.m) D.columnsY) * c) * _
-  -- `x̄` is the pairing of its algebraic form `xAlg` with the translates of the highest vector.
-  let xAlg : AlgForm (D.Y D.m) D.columnsY (D.lastEntry D.m) := toAlgForm _ hw x
-  have h_conj (a : GInf D.E (D.signsY D.m)) (g : Gf D.E (D.Y D.m)) : star (x.1 (a, g)) =
-      gramForm (xAlg.1 g) (conjWeylRep D.columnsY (D.lastEntry D.m) a
-        (highestVector D.columnsY (D.paramY D.m))) := by
-    rw [← star_ofAlgForm hs, ofAlgForm_toAlgForm]
-  -- `avg` is the common mean over the finite points of both sides.
-  let avg : ℂ := classIntegral stdRatPoints (stdLevel D.E (D.Y D.m)) fun h ↦
-    gramForm (xAlg.1 h) (D.branching.map (↑) *ᵥ ψ.1 (D.borderU h))
   -- `Y_m` is standard and its last grading has no isotropic vectors split off: so `hF` describes
   -- `F` at every point, after relabelling along `D.lastIndexEquiv`, and the Bessel subgroup is the
   -- whole group.
-  have hF' (g : New.G D.E (D.signsY D.m)) : F g = algFormCoeff 1 t ψ (New.G.blockEmb (s₂ := 1)
-      (e := D.lastIndexEquiv.sumCongr (.refl Unit)) (by simp [hs]) (g, 1)) := by
+  have hF' (g : New.G D.E (D.signsY D.m)) : F g = algFormCoeff 1 t ψ (New.G.blockEmb hσ (g, 1)) := by
     convert hF (.reindex D.lastIndexEquiv (by rw [hs]; rfl) g)
     · -- `inclX` of the relabelled point is `g`: they have the same matrix in rational coordinates.
       apply (D.spaceY _).isEmbedding_ratCoordMatrix.2
       -- '↓' rewrites `ratCoordMatrix` of `inclX` before its arguments are unfolded.
       simp [← ext_iff, lastGrading, ↓ratCoordMatrix_inclX, ratCoordMatrix_eq, IsStd.point_eq_one]
-    · exact New.G.ext_adeleMatrix (by simp [← ext_iff, New.G.blockEmb])
+    · exact New.G.ext_adeleMatrix (by simp [← ext_iff, New.G.blockEmb, σ])
   have hΓ : (lastGrading rfl).ratBessel = (D.spaceY D.m).Γ :=
     inf_eq_left.2 fun g _ ↦ by simp [mem_besselGroup_iff, lastGrading]
-  have h_left : ∫ g, F g * star (x.1 g) ∂(D.spaceY D.m).quotMeasure = C * avg := by
-    let L := fun g ↦ gramForm (xAlg.1 g)
-    have h_period {s : D.Y D.m → ℤˣ} {V : Space D.E (D.Y D.m) s} (hV : V.IsStd)
-        (hσ : (1 : D.X D.m → ℤˣ) ∘ σ = Sum.elim s 1) (f : New.G D.E s → ℂ)
-        (hf : V.IsAutomorphic f)
-        (h_ev : ∀ a g, f (a, g) = L g (conjWeylRep D.columnsY (D.lastEntry D.m) a v)) :
-        ∫ g, f g * algFormCoeff 1 t ψ (New.G.blockEmb hσ (g, 1, 1)) ∂V.quotMeasure = C * avg := by
-      induction hV
-      refine (integral_algFormCoeff_blockEmb_std hσ D.isBranchingMap_branching.spans t v ψ f 1 L
-        (stdLevel D.E (D.Y D.m)) hf h_ev).trans ?_
-      have h_index : stdLevelIndex (stdLevel D.E (D.Y D.m)) = 1 := by simp
-      rw [h_index, Nat.cast_one, div_one]
-      rfl
-    simp_rw [mul_comm (F _), hF']
-    exact h_period D.isStd_spaceY_last (by simp [hs]) _ x.2.conj.toIsAutomorphic h_conj
-  -- The inner product is the mean divided by the dimension, and `D.restrictToY` is the branching
-  -- map divided by `c`.
-  have h_right : inner ℂ x (restrictToFormY rfl ψ) =
-      (card (WeylIndex (D.Y D.m) D.columnsY) : ℂ)⁻¹ * (c⁻¹ * avg) := by
-    refine (integral_mul_eq_classIntegral hw (stdLevel D.E (D.Y D.m)) x.2.conj.toIsAutomorphic _
-      h_conj).trans ?_
-    simp [restrictToY, c, avg]
-  rw [hΓ, h_right]
-  simp only [Pi.mul_apply, Pi.star_apply, h_left]
   have hc : c ≠ 0 := by simp [c, Finset.prod_ne_zero_iff, zpow_ne_zero]
-  have h_card : (card (WeylIndex (D.Y D.m) D.columnsY) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 card_ne_zero
-  field_simp
+  have h_scale : (∏ τ : NumberField.InfinitePlace D.E,
+      New.Φ τ (star ↑D.piN) ^ (-D.branchExponent τ)) = c⁻¹ := by
+    simp [c, _root_.zpow_neg, Finset.prod_inv_distrib]
+  have h_res (g : Gf D.E (D.Y D.m)) :
+      c • (D.restrictToY ψ).val g =
+        (D.branching.map (↑)) *ᵥ ψ.val (New.G.blockEmb hσ ((1, g), 1)).2 := by
+    change c • ((∏ τ : NumberField.InfinitePlace D.E,
+      New.Φ τ (star ↑D.piN) ^ (-D.branchExponent τ)) •
+        (D.branching.map (↑)) *ᵥ ψ.val (D.borderU g)) = _
+    rw [h_scale, smul_smul, mul_inv_cancel₀ hc, one_smul]
+    rfl
+  rw [hΓ]
+  simp_rw [Pi.mul_apply, Pi.star_apply, hF', mul_comm (algFormCoeff 1 t ψ _)]
+  exact integral_algFormCoeff_blockEmb_eq_mul_inner hw hσ D.isBranchingMap_branching.spans t ψ x
+    (D.restrictToY ψ) c h_res
 
 end New.Data
 

@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
 public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
-public import Lib.GLn.SchurModule.GramMatrix
+public import Lib.General.LinearAlgebra.SchurModule.GramMatrix
 
 /-!
 # Algebraic modular forms with a level and character

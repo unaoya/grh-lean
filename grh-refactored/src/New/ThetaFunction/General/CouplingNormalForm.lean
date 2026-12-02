@@ -166,11 +166,14 @@ lemma HasNormalForm.of_dvd_sub {π : valRingCp p}
       ← map_add, hG, sub_add_cancel]
   exact ⟨W * V, by rw [hF, h_exp, map_mul seriesToCp W V, mul_assoc]⟩
 
-/-- Remove the exponential of the coupling sum from the rescaled series. -/
+/-- The candidate integral factor is `F(ϖ z) * exp (-c_ϖ Ξ)`, where
+`c_ϖ = ϖ ^ (p + 1) / p` and `Ξ = couplingSum S pr l`. -/
 noncomputable def normalPrefactor (S : Set ℕ) (pr : ℕ → Φ → Φ) (ϖ : ℂ_[p])
     (l : ℕ → ℕ → valRingCp p) (F : MvPowerSeries (Φ × c) ℂ_[p]) :=
   F.rescale (fun _ ↦ ϖ) * expSubst (-((ϖ ^ (p + 1) / p) • seriesToCp (couplingSum S pr l)))
 
+/-- Any integral factor of the normal form equals `F(ϖ z) * exp (-c_ϖ Ξ)` after mapping
+its coefficients into `ℂ_[p]`. -/
 lemma HasNormalForm.prefactor_eq {W : MvPowerSeries (Φ × c) (valRingCp p)}
     (hW : F.rescale (fun _ ↦ ϖ) =
       seriesToCp W * expSubst ((ϖ ^ (p + 1) / p) • seriesToCp (couplingSum S pr l))) :
@@ -182,6 +185,8 @@ lemma HasNormalForm.prefactor_eq {W : MvPowerSeries (Φ × c) (valRingCp p)}
     PowerSeries.subst_zero_eq_C_constantCoeff, PowerSeries.constantCoeff_exp]
   simp
 
+/-- In the normal form every coefficient of `F(ϖ z) * exp (-c_ϖ Ξ)` lies in the
+valuation ring. -/
 lemma HasNormalForm.prefactor_integral (hF : HasNormalForm S pr ϖ l F) (n : Φ × c →₀ ℕ) :
     coeff n (normalPrefactor S pr ϖ l F) ∈ valRingCp p := by
   obtain ⟨W, hW⟩ := hF
@@ -193,6 +198,18 @@ noncomputable def HasNormalForm.substFactor (hF : HasNormalForm S pr ϖ l F) {τ
     (Z : Φ × c → MvPowerSeries τ (valRingCp p)) : MvPowerSeries τ (valRingCp p) :=
   let W : MvPowerSeries (Φ × c) (valRingCp p) := fun n ↦ ⟨_, hF.prefactor_integral n⟩
   W.subst Z
+
+/-- Mapping the integral substituted factor into `ℂ_[p]` gives the substitution in
+the explicit prefactor `F(ϖ z) * exp (-c_ϖ Ξ)`. -/
+lemma HasNormalForm.seriesToCp_substFactor (hF : HasNormalForm S pr ϖ l F) {τ : Type}
+    {Z : Φ × c → MvPowerSeries τ (valRingCp p)} (hZ : HasSubst Z) :
+    seriesToCp (hF.substFactor Z) =
+      (normalPrefactor S pr ϖ l F).subst (fun x ↦ seriesToCp (Z x)) := by
+  let W : MvPowerSeries (Φ × c) (valRingCp p) := fun n ↦ ⟨_, hF.prefactor_integral n⟩
+  calc
+    _ = seriesToCp (W.subst Z) := rfl
+    _ = (seriesToCp W).subst (fun x ↦ seriesToCp (Z x)) := map_subst hZ W
+    _ = _ := rfl
 
 /-- Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W`
 integral. If the series `Z_x` are integral without constant term, then `F(ϖ Z)` is an integral
@@ -211,14 +228,9 @@ lemma HasNormalForm.substFactor_spec (hF : HasNormalForm S pr ϖ l F) {τ : Type
       (F.rescale fun _ ↦ ϖ).subst fun x : Φ × c ↦ seriesToCp (Z x) := by
     rw [rescale_eq_subst, subst_comp_subst_apply (HasSubst.smul_X _) h_subst]
     simp only [Pi.smul_apply', subst_smul h_subst, subst_X h_subst]
-  have hfac : hF.substFactor Z = W.subst Z := by
-    apply congrArg (subst Z : MvPowerSeries (Φ × c) (valRingCp p) → MvPowerSeries τ (valRingCp p))
-    funext n
-    apply Subtype.ext
-    exact congrArg (coeff n) (HasNormalForm.prefactor_eq hW)
-  rw [hfac]
   rw [h_rescale, hW, subst_mul h_subst, subst_expSubst (by simp [constantCoeff_couplingSum])
-    h_subst, subst_smul h_subst, map_subst hZ_subst, map_subst hZ_subst]
+    h_subst, subst_smul h_subst, hF.seriesToCp_substFactor hZ_subst,
+    HasNormalForm.prefactor_eq hW, map_subst hZ_subst]
 
 /-- Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W`
 integral. Then, for integral `α`, the series `F(α z)` has the normal form with the same `ϖ` and with
@@ -333,7 +345,8 @@ lemma coeff_partnerPowerSum_self (e : ℕ) (x : Φ × c) :
   simp [partnerPowerSum, coeff_X_pow,
     Finsupp.single_left_inj (pow_ne_zero e (Fact.out : p.Prime).ne_zero)]
 
-/-- A nonzero coefficient of a partner power sum has singleton support, which gives its variable. -/
+/-- A nonzero coefficient of the partner power sum comes from a monomial
+`d = Finsupp.single x (p ^ e)` with `(pr e x.1, x.2) = y`. -/
 lemma support_of_coeff_partnerPowerSum_ne_zero {e : ℕ} {y : Φ × c} {d : Φ × c →₀ ℕ}
     (h_ne : coeff d (partnerPowerSum (p := p) pr e y) ≠ 0) :
     d.support.Nonempty ∧

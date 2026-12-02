@@ -4,7 +4,7 @@ public import New.ThetaFunction.SpaceTheta.ScaledVacuumDatum
 public import New.ThetaFunction.SpaceTheta.VacuumCombinations
 public import New.ThetaFunction.SpaceTheta.StandardDataStability
 public import New.ThetaLift.Chains.AdmissibleTranslateCombinations
-public import New.NumberTheory.Fields.ModulusCardinality
+public import New.NumberTheory.Field.ModulusCardinality
 public import Lib.Weil.DualPair.KernelLaws
 
 /-! # Expansion of vacuum data in Heisenberg translates -/

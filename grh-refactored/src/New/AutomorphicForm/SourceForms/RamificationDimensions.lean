@@ -49,16 +49,6 @@ section
 
 variable {P : Parameters} (D : Data P)
 
-/-- The ramified source forms `D.RamifiedSourceForm` have at least half the dimension over `ℂ` of
-all source forms `D.SourceForm`: `finrank ℂ D.SourceForm ≤ 2 * finrank ℂ D.RamifiedSourceForm`. -/
-lemma finrank_sourceForm_le_two_mul :
-    finrank ℂ D.SourceForm ≤ 2 * finrank ℂ D.RamifiedSourceForm := by
-  have h_small : D.f / (D.N - 1 : ℝ) ≤ 2⁻¹ := D.f_div_N_sub_one_le.trans D.le_of_hasLogBound
-  have h_half : (1 - 2⁻¹ : ℝ) * finrank ℂ D.SourceForm ≤ finrank ℂ D.RamifiedSourceForm := by
-    grw [← h_small, D.le_finrank_ramifiedSourceForm]
-  rify
-  linarith
-
 end
 
 end New.Data
