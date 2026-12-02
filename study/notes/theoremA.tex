@@ -927,6 +927,15 @@ $w = c_0\,C_{\mathrm{vac}}/B^{2m}$ と置き、$u = w^{-1}$（$w = 0$ なら $u 
 \]
 \end{proof}
 
+\begin{interpretation}[書いていて分かったこと]\label{int:ss-notes}
+\begin{itemize}[leftmargin=*,nosep]
+\item 分岐を使うのは、支えの補題~\ref{lem:ss-supp} だけである。段 1〜5 の補題は、分岐していない $\varphi$ でも成り立つ形で述べてある。分岐は、$\pi_N$ を割る素点で格子が弦に沿って分かれる場合に、$\mathcal{W}_j = 0$ となることに使う。
+\item 定数 $c$ が $\psi$ によらない仕組み：補題~\ref{lem:ss-double} の $l$ と、補題~\ref{lem:ss-top} の $C(l)$ が、$\psi$、$\varphi$、$y$ によらないので、周期 $\Xi_m$ が「$\xi$ だけの関数」と「$y$ の類だけの関数」の積に分かれる。補題~\ref{lem:ss-sum} が、前者を数 $c(\alpha)$ に、後者を類についての和にする。
+\item 補題~\ref{lem:ss-pre} の $c_0$ は、$0$ かもしれない形で述べてある。定理で $c \ne 0$ になるのは、最後に正規化するとき、$0$ の場合を別に扱うからである。
+\item Lean の名前には、主張と合っていないものがある（\lean{unfoldStageOn} と \lean{unfoldStage} は、別の群の上の別の関数で、番号が一つずれている。\lean{sourceFn} は、途中の形式にも使う。\lean{cutPoints} などの cut は、手順の名前）。
+\end{itemize}
+\end{interpretation}
+
 \begin{interpretation}[大域の議論と、局所の議論。文献]\label{int:seesawproof}
 等式そのものは、大域の議論である：段 1、2 は、有理点による商の上の積分を、積分の順序を入れ替えたり、ほどいたりして計算する。有理点についての和（ポアンカレ級数）と、アデールの点についての積分を行き来するので、素点ごとには分けられない。これに対して、係数の組の条件（整であること、大きさ）は、有限素点ごとの計算（データの評価、類の和）から出る。定数 $c$ が $\varphi$ にも $\psi$ にもよらないのは、無限素点の積分と、頂上の定数が、どちらにもよらず、$\psi$ による違いが、すべてシュワルツ関数の側（つまり $\mathbf{c}_\psi$）に入るからである。
 
