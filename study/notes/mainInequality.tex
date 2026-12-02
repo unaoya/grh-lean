@@ -1,0 +1,235 @@
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage{fontspec}
+\directlua{luaotfload.add_fallback("leanfallback", {"DejaVuSans.ttf:mode=node;", "STIXTwoMath-Regular.otf:mode=node;"})}
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.84,RawFeature={fallback=leanfallback}]
+\ltjdefcharrange{100}{"03D0-"03FF, "2B00-"2BFF, "2070-"209F, "2100-"214F, "2190-"21FF, "2200-"22FF, "1D00-"1DBF, "2308-"230B, "27E8-"27E9}
+\ltjsetparameter{jacharrange={-100}}
+\usepackage{amsmath,amssymb,amsthm}
+\PassOptionsToPackage{mathlines}{lineno}% fvextra が lineno を読むので、その前に
+\usepackage{fvextra}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\fvset{fontsize=\footnotesize,breaklines=true,breakanywhere=true,frame=leftline,framerule=0.6pt,rulecolor=\color{gray},xleftmargin=1em}
+\usepackage{url}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\/\do\:}
+\makeatother
+% Lean の名前。空白を含むものは \texttt を使う（\lean の中の空白は消える）。
+\DeclareUrlCommand\lean{\def\UrlFont{\ttfamily}}
+\DeclareUrlCommand\src{\def\UrlFont{\small\sffamily}}
+\newcommand{\leanat}[1]{\par\smallskip\noindent{\small Lean の場所：\src{#1}}\par}
+% 定理環境の先頭に置く：見出しの次の行から、小さい字で Lean の宣言と場所
+\newcommand{\leanhead}[2]{\leavevmode\par\nobreak\vspace{-0.2\baselineskip}%
+  {\small\raggedright\noindent Lean の宣言：#1\par\nobreak
+  \def\leanheadtmp{#2}\ifx\leanheadtmp\empty\else\noindent Lean の場所：{\src{#2}}\par\fi}\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\interp}{\textbf{解釈}（推測を含む）：}
+\newcommand{\rel}[2]{\par\smallskip\noindent{\small\textbf{使うもの}：#1\quad\textbf{使われる所}：#2}\par}
+\newcommand{\io}[2]{\par\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{入力}：#1\\\textbf{出力}：#2}}\par\medskip}
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\todo}[1]{\par\smallskip\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{これから書く}：#1}}\par\smallskip}
+
+% 定理環境：すうがくぶんか講座の共通の様式（sgkthm.sty。このフォルダに写しを置いた）。番号は「節.番号」の通し
+\usepackage{sgkthm}
+\renewcommand{\thedefinition}{\thesection.\arabic{definition}}
+\theoremstyle{colthm}
+\newtheorem*{proposition*}{命題}
+\tcolorboxenvironment{proposition*}{sgkbar={1.6pt}{thmcol}}
+% 解釈：定理・定義（Lean の形）のすぐ後に置く。人がどう考えるとよいかを書く。Lean に書かれていないことも書いてよい
+\theoremstyle{colex}
+\newtheorem{interpretation}[definition]{解釈}
+\tcolorboxenvironment{interpretation}{sgkbar={0.8pt}{excol}}
+\theoremstyle{plain}
+% 行番号（定理環境の中には付けない）
+\usepackage{lineno}% mathlines は fvextra より前で渡してある
+\setlength{\linenumbersep}{2.5em}
+\renewcommand{\linenumberfont}{\normalfont\footnotesize\sffamily}
+% 定理環境の中には行番号を付けない（名前と番号で指せるので）。箱そのものが外側で一行と数えられるので、その一回分を飛ばす
+\makeatletter
+\newif\ifsgk@skipLN
+\let\sgk@origMakeLineNo\MakeLineNo
+\def\MakeLineNo{\ifsgk@skipLN\global\advance\c@linenumber\m@ne
+  \begingroup\def\makeLineNumber{}\sgk@origMakeLineNo\endgroup\else\sgk@origMakeLineNo\fi}
+% （箱がページをまたぐと、切れ端ごとに一行と数えられる。箱の始めから終わりまで飛ばす）
+\tcbset{sgkbar/.append style={before upper app={\global\sgk@skipLNtrue},
+  after={\par\global\sgk@skipLNfalse\addvspace{0.9\baselineskip}}}}
+\makeatother
+
+\title{主不等式：定理 A・B・C の組み立て\\[2pt]\large どの誤差がどこから来て、どの大きさの条件で収まるか（grh-lean の grh 版）}
+\author{Naoya Umezaki \and Claude}
+\date{2026年12月2日から}
+
+\begin{document}
+\maketitle
+\linenumbers
+
+\begin{center}
+\fbox{\parbox{0.9\linewidth}{\small この文書の文章は、すべて Claude（AI）が作成した。人間の著者は、内容をすべて理解・確認しているわけではない。}}
+\end{center}
+
+\section*{この文書について}
+
+Lean で形式化された、Levent Alpöge による一般リーマン予想の証明（grh-lean）のうち、\textbf{主不等式}の証明を書く文書である。主不等式は、定理 A（上界）、定理 B（張ること）、定理 C（下界）を組み合わせて出る。この文書は、その組み合わせ方だけを書く：どの入力から、どの誤差が来るか。どこで打ち消し合うか。最後に、データのどの大きさの条件で、つじつまが合うか。三つの定理そのものは、それぞれの文書（定理 A、定理 B、定理 C の文書）にある。
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではない。この文書は、その Lean のコードを読んで整理した記録である。
+\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-7}）のもの。
+\item \textbf{確かさ。}主不等式の証明（\src{New/MainInequality.lean}、約 190 行）は、本文を全部読んだ。入力の定理の中身と、入力の側ですでに丸めてある不等式の証明は、読んでいない。
+\end{itemize}
+
+\section{主張}\label{sec:MI-statement}
+
+\subsection{記号}\label{sec:MI-notation}
+
+三つの文書の記号を、そのまま使う。この文書で要るものだけ、並べる。
+
+\begin{center}
+\begin{tabular}{@{}p{0.2\linewidth}p{0.74\linewidth}@{}}
+\toprule
+記号 & 意味 \\
+\midrule
+$x$、$x_1$、$b$、$a = xb$ & データの大きさ。$(\log b)^{100} \le x$、$x^{10^6} \le x_1$、$x_1^{10^6} \le b$ \\
+$f$、$m$、$r$、$k$、$t$ & 無限素点の数、持ち上げの本数、階数 $r$、$k = r + 1 - m$、階数の差 $t$ \\
+$\mathrm{main}$、$\mathrm{rem}$ & 主な量（$mk$ 倍の、一方向ぶんの量）、素数の和の、期待値との差の合計 \\
+$d$、$n$ & 目標の次元 $d = \dim\mathcal{T}$、作る族の個数 \\
+$u$ & 誤差の単位 $u = f\,a\,(\log b)^3$ \\
+$L$ & $L = f\,a\,(\log b)^4 = u\log b$ \\
+$\mathcal{B}$ & $\mathcal{B} = u/(mk)$ \\
+$\mathcal{P}_{\mathrm{ns}}$、$N$ & 利得のある素数：$x_1$ より小さい非分裂の素数の集合と、レベルの素数 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{主不等式}\label{sec:MI-thm}
+
+\begin{theorem}[主不等式]\label{thm:MI}
+\leanhead{\lean{star_inequality}、\lean{Data.totalRemainder}、\lean{Data.mainAmount}、\lean{Data.errorUnit}}{New/MainInequality.lean:98、New/NumberTheory/Size/PrimeSumRemainder.lean:83、New/NumberTheory/Size/PrimeSumRemainder.lean:71、New/Setting/AdmissibleData.lean:262}
+すべてのデータ $D$ について
+\[
+  m\cdot\mathrm{rem} \;\le\; f\,a\,(\log b)^5 .
+\]
+\end{theorem}
+
+\begin{interpretation}[何を言っているか]\label{int:MI}
+\begin{itemize}[leftmargin=*,nosep]
+\item $\mathrm{rem}$ は、素数についての和 $s_{\mathrm{fin}}(a, \tau)$ が、その期待値から、どれだけずれているかの合計である（定理 A の文書）。主不等式は、そのずれが、上から抑えられる、と言う。これが、主不等式からリーマン予想までの文書の、入り口である。
+\item 右辺 $fa(\log b)^5 = u\,(\log b)^2$ は、誤差の単位の、$(\log b)^2$ 倍。下で見るように、証明の中の誤差の合計は、一次元あたり $u\log b$ の定数倍なので、最後に、$\log b$ ひとつ分の余裕がある。
+\end{itemize}
+\end{interpretation}
+
+\section{入力}\label{sec:MI-inputs}
+
+証明が使う定理と、そこから来る量を、並べる。主張の正確な形は、それぞれの文書にある。
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.13\linewidth}p{0.38\linewidth}p{0.42\linewidth}@{}}
+\toprule
+入力 & 渡すもの & そこから来る量 \\
+\midrule
+定理 B & 平行移動の集合 $t \subset \bar{\mathsf G}$ & 個数：$\#t\cdot\dim\mathcal{A}_X^{\mathrm{ram}} \le 5\,d\log(1 + 2b^2)$。不足：$d - n \le 4d/b^2$ \\
+定理 A(a) & 整で、すべての $s$、$\sigma$ で $\|\Theta_1(s\mathfrak{p}\varphi)\|_\sigma^2 \le e^{\ell}$ となる $\varphi$ が、$\mathcal{A}_X^{\mathrm{ram}}$ を張る & $\ell = \mathrm{main} - m\,\mathrm{rem} + 2G + \log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}$ \\
+アダマール & 族 $y_1, \dots, y_n$ の共体積 $\le n\,\ell$ & （足す量は無い） \\
+定理 A(b) & 各 $\iota$ で、族の符号つきの指数 $\le e_p$ & $e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p$ \\
+定理 C & 共体積 $c$ と、指数の和 $\delta$ から、$\mathrm{main}$ の下界 & $E_{\mathrm{lift}}$、$E_{\mathrm{scal}}$、$b_{\mathrm{aux}}$、$b_\gamma$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+ここで
+\[
+  G = \sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p,\qquad \hat{G} = \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}g_p\log p
+\]
+（$\mathrm{gain}_p$ は利得、$g_p \in \mathbb{Z}$ は、それを整数に丸めた、割り切れる指数）。ほかに、目標の次元 $d > 0$（\lean{targetDim_pos}）と、$\mathrm{main} \ge 0$（\lean{mainAmount_nonneg}）を使う。
+
+\noindent\textbf{入力の側で、すでに丸めてある不等式}（この文書の証明は、これらを、そのまま使う）：
+\begin{align*}
+  \log B_0 &\le u, & E_{\mathrm{comp}} &\le u, & \log K_{\mathrm{cl}} &\le x^{99}, \\
+  G - \hat{G} &\le u + b, & \sum_{p \in U}\mathrm{err}_p\log p &\le u, & \dim\mathcal{A}_X &\le 2\dim\mathcal{A}_X^{\mathrm{ram}} .
+\end{align*}
+
+\section{組み立て}\label{sec:MI-assembly}
+
+\noindent\textbf{Lean のファイル}：\src{New/MainInequality.lean}。
+
+証明は、六つの段でできている。
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item \textbf{族を作る。}定理 B の $t$ を取る。定理 A(a) の短い形式の、$s \in t$ についての像 $s\mathfrak{p}\varphi$ は、$\sum_{s \in t}\mathrm{im}(s\mathfrak{p})$ を張るので、その中から、一次独立な族 $y_1, \dots, y_n$ を、張る空間の次元の個数だけ選ぶ：$(1 - 4/b^2)\,d \le n \le d$。アダマールの評価で、共体積は $n\,\ell$ 以下。
+\item \textbf{指数を、素数について足す。}定理 A(b) の $e_p$ を、利得のある素数を含む有限集合 $U$ で足す。$\sum_p\mathrm{err}_p\log p \le u$、$\dim\mathcal{A}_X \le 2\dim\mathcal{A}_X^{\mathrm{ram}}$、定理 B の個数から
+\[
+  \sum_{p \in U}e_p\log p \;\le\; d\cdot I - n\,\hat{G},\qquad I = 10\log(1 + 2b^2)\cdot u .
+\]
+\item \textbf{定理 C に入れる。}$c = n\,\ell$、$\delta = d\,I - n\,\hat{G}$ として
+\[
+  d\bigl(\mathrm{main} - (m\,E_{\mathrm{lift}} + E_{\mathrm{scal}})\bigr) \;\le\; n\,\ell + 2\bigl(d\,I - n\,\hat{G}\bigr) + (d - n)(b_{\mathrm{aux}} + b_\gamma) .
+\]
+\item \textbf{下界の側の誤差をまとめる。}$m\,E_{\mathrm{lift}} \le L$、$E_{\mathrm{scal}} \le b$、$(d - n)(b_{\mathrm{aux}} + b_\gamma) \le d\,b$ から
+\[
+  d\bigl(\mathrm{main} - (L + 2b)\bigr) \;\le\; n\,\ell + 2\bigl(d\,I - n\,\hat{G}\bigr) .
+\]
+\item \textbf{上界の側の誤差をまとめる。}$\ell$ の定義から
+\[
+  n\,\ell - 2n\,\hat{G} \;=\; n\Bigl(\mathrm{main} - m\,\mathrm{rem} + \bigl[\log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}} + 2(G - \hat{G})\bigr]\Bigr),
+\]
+角かっこの中は $L$ 以下。$b \le L$ も使うと
+\[
+  d\,(\mathrm{main} - 3L) \;\le\; n\,(\mathrm{main} - m\,\mathrm{rem} + L) + 2\,d\,I .
+\]
+\item \textbf{主な量を消して、$n$ で割る。}$n \le d$ と $\mathrm{main} \ge 0$ から $n(\mathrm{main} + L) \le d(\mathrm{main} + L)$。これを (5) に入れると、$d\cdot\mathrm{main}$ が両辺から消えて
+\[
+  n\cdot m\,\mathrm{rem} \;\le\; d\,(4L + 2I) .
+\]
+$n \ge d/2$ なので、$m\,\mathrm{rem} \le 8L + 4I \le fa(\log b)^5$。
+\end{enumerate}
+
+\begin{interpretation}[打ち消しが起きている所]\label{int:MI-cancel}
+誤差なしで合っていなければならないのは、二か所である。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{主な量 $\mathrm{main}$。}下界（定理 C）の $d\cdot\mathrm{main}$ と、上界（定理 A(a) の $\ell$ の中）の $n\cdot\mathrm{main}$ が、(6) で消える。$n < d$ の分 $(d - n)\,\mathrm{main}$ は、符号が有利なので、捨てている（$\mathrm{main} \ge 0$ を使う所）。
+\item \textbf{利得。}定理 A(a) の大きさに入る $+2G$ と、定理 A(b) の指数から来る $-2\hat{G}$ が、(5) で消える。残るのは、整数に丸めた差 $G - \hat{G} \le u + b$。
+\end{itemize}
+残りは、すべて、誤差を上から抑えるだけの不等式である。
+\end{interpretation}
+
+\section{大きさの条件}\label{sec:MI-scales}
+
+証明の中で、データの大きさの比べ（Lean では \lean{le_of_hasLogBound}）を使う所は、十二ある。式は、Lean の証明に書いてあるもの。
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.06\linewidth}p{0.47\linewidth}p{0.4\linewidth}@{}}
+\toprule
+段 & 条件 & 何のため \\
+\midrule
+(4) & $x^{33} + 8f \le \mathcal{B}$、$\ \dfrac{fm}{k}\,b + 3x^{34} \le \mathcal{B}$、$\ x_1 \le \mathcal{B}$ & 主な組の比の誤差 $E_{\mathrm{pair}} \le 6\,\mathcal{B}$ \\[4pt]
+(4) & $3fmb(\log b)^2 + r\,\mathcal{B} + 10mx_1 + 6k\,\mathcal{B} \le k\log b\cdot\mathcal{B}$ & $E_{\mathrm{lift}} \le k\log b\cdot\mathcal{B}$。$m$ 倍すると $L$ \\
+(4) & $m^2\,t\,x_1 \le b$（二か所） & $E_{\mathrm{scal}} \le b$、$b_\gamma \le b$ \\
+(4) & $x^{99} + x^{202}b^2 \le 2x_1^2b^2$ & $b_{\mathrm{aux}}$ の上界 \\
+(4) & $4\bigl(2x_1^2 + b^{-1}\bigr) \le b$ & 補う費用 $(d - n)(b_{\mathrm{aux}} + b_\gamma) \le d\,b$ \\
+(5) & $x^{99} + 4u + 2b \le L$ & 上界の側の誤差の合計 $\le L$ \\
+(5) & $b \le L$ & $L + 2b \le 3L$ \\
+(6) & $4/b^2 \le 1/2$ & $n \ge d/2$ \\
+(6) & $2(4L + 2I) \le fa(\log b)^5$ & 最後の比べ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{interpretation}[書いていて分かったこと]\label{int:MI-notes}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{余裕は、$\log b$ ひとつ分。}誤差の合計は、一次元あたり $8L + 4I$ で、$u\log b$ の定数倍（$I$ の中の $\log(1 + 2b^2)$ も、$\log b$ の定数倍）。目標は $u(\log b)^2$。だから、最後の比べは、「$\log b$ が、ある定数より大きい」という条件にすぎない。
+\item \textbf{どの誤差が大きいかは、この証明からは見えない。}どの誤差も、$u$ か $L$ 以下、という形に丸めてある。丸めは三段になっている：入力の中（$E_{\mathrm{comp}} \le u$ など、\ref{sec:MI-inputs} の六つ）、この証明の (4)、(5)（$L$ 以下にまとめる）、最後の (6)。
+\item \textbf{いちばん込み入っているのは、(4) の二行目である。}$E_{\mathrm{lift}}$ の四つの項（比較作用素の行列式の大きさ $3fmb(\log b)^2$、射影の分母 $r\,\mathcal{B}$、分岐した組の比 $10mx_1$、主な組の比 $k\,E_{\mathrm{pair}}$）が、どれも $k\log b\cdot\mathcal{B} = u\log b/m$ 以下であることを言う。$b$、$x_1$、$m$、$k$ の間の関係が、ここで使われる。
+\item \textbf{定数倍の損が二つある。}定理 B の個数を $\dim\mathcal{A}_X^{\mathrm{ram}}$ で受け取って、$\dim\mathcal{A}_X \le 2\dim\mathcal{A}_X^{\mathrm{ram}}$ で戻す所（$I$ の $10$ のうちの $2$）と、$n \ge d/2$ で割る所（$8L + 4I$ の $2$）。どちらも、余裕の中に収まっている。
+\item \textbf{データの大きさの条件の役目。}データの条件 $(\log b)^{100} \le x$、$x^{10^6} \le x_1$、$x_1^{10^6} \le b$ は、上の表の十二の不等式と、入力の中の不等式を、まとめて成り立たせるために置かれている。どの不等式が、どの条件を要るかは、いまの形（丸めた後）からは、分からない。
+\end{itemize}
+\end{interpretation}
+
+\noindent\textbf{Lean の側。}方針（人が決めた。2026-12-02）：三つの定理は、データを取らず、要る仮定と、ずれの量を、主張に出す。データが現れるのは、この主不等式の組み立てだけにする。そうなれば、\ref{sec:MI-inputs} の六つの不等式と、\ref{sec:MI-scales} の表が、一か所に集まり、「データの大きさを、なぜ、こう選ぶか」の一覧になる。依頼は、候補 122（良いひねり）、123（ポアンカレ写像、定理 B、主不等式のフォルダ）、124（jet の評価）で出してある。上界と下界そのものから、データを外す依頼は、まだ出していない。
+
+\end{document}

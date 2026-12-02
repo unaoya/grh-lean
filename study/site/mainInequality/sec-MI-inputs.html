@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2 入力 — 主不等式：定理 A・B・C の組み立て どの誤差がどこから来て、どの大きさの条件で収まるか（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式：定理 A・B・C の組み立て どの誤差がどこから来て、どの大きさの条件で収まるか（grh-lean の grh 版）</a><ol><li><a href="sec-MI-statement.html" class=""><span class="no">1</span>主張</a></li><li><a href="sec-MI-inputs.html" class="cur"><span class="no">2</span>入力</a></li><li><a href="sec-MI-assembly.html" class=""><span class="no">3</span>組み立て</a></li><li><a href="sec-MI-scales.html" class=""><span class="no">4</span>大きさの条件</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a></div>
+<h1 id="sec:MI-inputs"><span class="secno" data-lv="0">2</span> 入力</h1>
+<p><span class="anchor"></span></p>
+<p>証明が使う定理と、そこから来る量を、並べる。主張の正確な形は、それぞれの文書にある。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:93%;">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 38%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">入力</th>
+<th style="text-align: left;">渡すもの</th>
+<th style="text-align: left;">そこから来る量</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">定理 B</td>
+<td style="text-align: left;">平行移動の集合 <span class="math inline">\(t \subset \bar{\mathsf G}\)</span></td>
+<td style="text-align: left;">個数：<span class="math inline">\(\#t\cdot\dim\mathcal{A}_X^{\mathrm{ram}} \le 5\,d\log(1 + 2b^2)\)</span>。不足：<span class="math inline">\(d - n \le 4d/b^2\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">定理 A(a)</td>
+<td style="text-align: left;">整で、すべての <span class="math inline">\(s\)</span>、<span class="math inline">\(\sigma\)</span> で <span class="math inline">\(\|\Theta_1(s\mathfrak{p}\varphi)\|_\sigma^2 \le e^{\ell}\)</span> となる <span class="math inline">\(\varphi\)</span> が、<span class="math inline">\(\mathcal{A}_X^{\mathrm{ram}}\)</span> を張る</td>
+<td style="text-align: left;"><span class="math inline">\(\ell = \mathrm{main} - m\,\mathrm{rem} + 2G + \log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">アダマール</td>
+<td style="text-align: left;">族 <span class="math inline">\(y_1, \dots, y_n\)</span> の共体積 <span class="math inline">\(\le n\,\ell\)</span></td>
+<td style="text-align: left;">（足す量は無い）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">定理 A(b)</td>
+<td style="text-align: left;">各 <span class="math inline">\(\iota\)</span> で、族の符号つきの指数 <span class="math inline">\(\le e_p\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">定理 C</td>
+<td style="text-align: left;">共体積 <span class="math inline">\(c\)</span> と、指数の和 <span class="math inline">\(\delta\)</span> から、<span class="math inline">\(\mathrm{main}\)</span> の下界</td>
+<td style="text-align: left;"><span class="math inline">\(E_{\mathrm{lift}}\)</span>、<span class="math inline">\(E_{\mathrm{scal}}\)</span>、<span class="math inline">\(b_{\mathrm{aux}}\)</span>、<span class="math inline">\(b_\gamma\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>ここで <span class="math display">\[G = \sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p,\qquad \hat{G} = \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}g_p\log p\]</span> （<span class="math inline">\(\mathrm{gain}_p\)</span> は利得、<span class="math inline">\(g_p \in \mathbb{Z}\)</span> は、それを整数に丸めた、割り切れる指数）。ほかに、目標の次元 <span class="math inline">\(d &gt; 0\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry/ReductionNearIsometry.lean#L21"><code>targetDim_pos</code></a>）と、<span class="math inline">\(\mathrm{main} \ge 0\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/Size/PrimeSumRemainder.lean#L286"><code>mainAmount_nonneg</code></a>）を使う。</p>
+<p><strong>入力の側で、すでに丸めてある不等式</strong>（この文書の証明は、これらを、そのまま使う）： <span class="math display">\[\begin{aligned}
+  \log B_0 &amp;\le u, &amp; E_{\mathrm{comp}} &amp;\le u, &amp; \log K_{\mathrm{cl}} &amp;\le x^{99}, \\
+  G - \hat{G} &amp;\le u + b, &amp; \sum_{p \in U}\mathrm{err}_p\log p &amp;\le u, &amp; \dim\mathcal{A}_X &amp;\le 2\dim\mathcal{A}_X^{\mathrm{ram}} .\end{aligned}\]</span></p>
+
+<div class="pager"><span><a href="sec-MI-thm.html">← 1.2 主不等式</a></span><span><a href="sec-MI-assembly.html">3 組み立て →</a></span></div></main></div></body></html>
