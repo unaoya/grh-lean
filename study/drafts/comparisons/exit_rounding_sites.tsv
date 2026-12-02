@@ -1,0 +1,19 @@
+比べ	New.Data.abs_log_M_mul_rootDisc_le	New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds	119	3	le_of_hasLogBound
+比べ	New.Data.card_stdClasses_le_exp	New.AutomorphicForm.FormSpaces.ClassNumberBounds	95	1	le_of_hasLogBound
+比べ	New.Data.card_stdClasses_le_exp_mul_log	New.AutomorphicForm.FormSpaces.ClassNumberBounds	68	2	le_of_hasLogBound
+比べ	New.Data.compositeLiftLogError_le_errorUnit	New.UpperBound.Size.CompositeLiftSize	193	0	le_of_hasLogBound
+比べ	New.Data.diagramWeight_le_rowMainLength_add_halfGap_sq	New.YoungDiagram.RowSize	55	3	nat_le_of_hasLogBound
+比べ	New.Data.expandedTranslationLogBound_le	New.ThetaLift.ChainDatumExpansion	414	1	le_of_hasLogBound
+比べ	New.Data.instHasLogBoundCastRealKHAddHMulOfNatLogXIteEqBoolTrueNeg	New.Setting.Magnitudes	513	1	le_of_hasLogBound
+比べ	New.Data.jetSize_sub_mainPrimeSum_le	New.NumberTheory.Size.PrimeSumRemainder	307	3	nat_le_of_hasLogBound
+比べ	New.Data.logLevelTarget_mem_Icc	New.NumberTheory.Fields.LiftWeightsLevelsAndTwists	218	3	le_of_hasLogBound
+比べ	New.Data.log_M_div_bigOmega_mem_Icc	New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds	88	2	le_of_hasLogBound
+比べ	New.Data.log_N_mem_Icc	New.NumberTheory.Fields.LiftWeightsLevelsAndTwists	243	2	le_of_hasLogBound
+比べ	New.Data.log_chosenGroupOrder_le	New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders	161	2	le_of_hasLogBound
+比べ	New.Data.mul_jetSize_sub_mainPrimeSum_sub_le	New.NumberTheory.Size.PrimeSumRemainder	337	2	le_of_hasLogBound
+比べ	New.Data.projectedPoincareClassFactor_le_exp	New.UpperBound.ProjectedPoincareNorm	104	0	le_of_hasLogBound lt_of_hasLogBound nat_le_of_hasLogBound
+比べ	New.Data.rowMainLength_add_halfGap_sq_le	New.YoungDiagram.RowSize	82	3	nat_le_of_hasLogBound
+比べ	New.Data.rowSizeSlack_le_errorUnit_div_two	New.UpperBound.Size.ChainSize	133	1	le_of_hasLogBound
+比べ	New.Data.shortSpanningThreshold_le_exp_errorUnit	New.AutomorphicForm.RamifiedShortSpanning	120	0	le_of_hasLogBound
+比べ	New.Data.weight_mem_Icc	New.NumberTheory.Fields.LiftWeightsLevelsAndTwists	60	5	le_of_hasLogBound
+比べ	_private.New.UpperBound.Size.ChainSize.0.New.Data.jetMapConjugateExponent_sub_rowSize_le	New.UpperBound.Size.ChainSize	98	2	le_of_hasLogBound
