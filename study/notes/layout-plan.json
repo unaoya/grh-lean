@@ -1,39 +1,55 @@
 {
  "order": [
+  "LinearAlgebra",
+  "ProductFormula",
+  "DiscreteSeries",
   "Setting",
   "NumberTheory",
-  "Lattice",
-  "ElementaryDivisors",
-  "YoungDiagram",
-  "AutomorphicForm",
   "ThetaFunction",
-  "ThetaLift",
+  "HeckeColength",
+  "YoungDiagram",
   "JetEstimates",
   "Exchange",
+  "AutomorphicForm",
+  "ThetaLift",
+  "GoodTwists",
   "PoincareMap",
   "UpperBound",
-  "Spanning",
-  "GoodTwists",
+  "BesselPoincare",
   "LowerBound",
   "Main"
  ],
  "independent": [
   [
-   "UpperBound"
+   "HeckeColength"
   ],
   [
-   "Spanning"
+   "Exchange"
   ],
   [
-   "GoodTwists",
-   "LowerBound"
+   "GoodTwists"
+  ],
+  [
+   "PoincareMap"
   ]
  ],
  "assume_removed": [],
  "rules": [
   [
-   "^(MainInequality|Criterion|OneSidedBound|Main)$",
+   "^(MainInequality(\\..*)?|Criterion|OneSidedBound|Main)$",
    "Main"
+  ],
+  [
+   "^LinearAlgebra\\.",
+   "LinearAlgebra"
+  ],
+  [
+   "^ProductFormula\\.",
+   "ProductFormula"
+  ],
+  [
+   "^DiscreteSeries\\.",
+   "DiscreteSeries"
   ],
   [
    "^Setting\\.",
@@ -44,24 +60,16 @@
    "NumberTheory"
   ],
   [
-   "^Lattice\\.",
-   "Lattice"
-  ],
-  [
-   "^YoungDiagram\\.",
-   "YoungDiagram"
-  ],
-  [
-   "^AutomorphicForm\\.",
-   "AutomorphicForm"
-  ],
-  [
    "^ThetaFunction\\.",
    "ThetaFunction"
   ],
   [
-   "^ThetaLift\\.",
-   "ThetaLift"
+   "^HeckeColength\\.",
+   "HeckeColength"
+  ],
+  [
+   "^YoungDiagram\\.",
+   "YoungDiagram"
   ],
   [
    "^JetEstimates\\.",
@@ -72,6 +80,18 @@
    "Exchange"
   ],
   [
+   "^AutomorphicForm\\.",
+   "AutomorphicForm"
+  ],
+  [
+   "^ThetaLift\\.",
+   "ThetaLift"
+  ],
+  [
+   "^GoodTwists\\.",
+   "GoodTwists"
+  ],
+  [
    "^PoincareMap\\.",
    "PoincareMap"
   ],
@@ -80,20 +100,12 @@
    "UpperBound"
   ],
   [
-   "^Spanning\\.",
-   "Spanning"
-  ],
-  [
-   "^GoodTwists\\.",
-   "GoodTwists"
+   "^BesselPoincare\\.",
+   "BesselPoincare"
   ],
   [
    "^LowerBound\\.",
    "LowerBound"
-  ],
-  [
-   "^ElementaryDivisors\\.",
-   "ElementaryDivisors"
   ]
  ]
 }
