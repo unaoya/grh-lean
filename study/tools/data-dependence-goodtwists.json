@@ -1,0 +1,183 @@
+{
+ "title": "良いひねり（GoodTwists）の宣言は、データ D のどの成分に依存するか",
+ "struct": "New.Data",
+ "params": "New.Parameters",
+ "folders": [
+  "New.GoodTwists"
+ ],
+ "roots": [],
+ "tiers": {
+  "ア": "D も P も要らない",
+  "イ": "Parameters P（と一般の型）だけ",
+  "ウ": "D の形と重さ（体 E・Φ、m、r、n_j、重さの図形）だけ",
+  "エ": "それに加えて、大きさの条件（尺度の対数、尺度の不等式、HasLogBound）",
+  "オ": "それに加えて、特殊な成分（b の素点、レベルの素数 p₀・p₁・π_M、レベル N・π_N）"
+ },
+ "classes": [
+  {
+   "name": "形",
+   "tier": "ウ",
+   "fields": [
+    "towerExp",
+    "m",
+    "r"
+   ]
+  },
+  {
+   "name": "重さ",
+   "tier": "ウ",
+   "fields": [
+    "weight",
+    "natX",
+    "natX₁",
+    "natB"
+   ]
+  },
+  {
+   "name": "尺度の対数",
+   "tier": "エ",
+   "fields": [
+    "logX",
+    "logX₁",
+    "logB"
+   ]
+  },
+  {
+   "name": "尺度の条件",
+   "tier": "エ",
+   "fields": [
+    "exp_logX",
+    "exp_logX₁",
+    "exp_logB",
+    "constantBound_le",
+    "mul_log_logB_le_logX",
+    "logX_le_logX₁",
+    "logX₁_le_logB",
+    "log_logX₁_le_log_logB",
+    "m_mem",
+    "r_mem",
+    "towerExp_le"
+   ]
+  },
+  {
+   "name": "冪の条件",
+   "tier": "エ",
+   "fields": [
+    "binaryPowerIndex_spec",
+    "ternaryPowerIndex_spec"
+   ]
+  },
+  {
+   "name": "重さの条件",
+   "tier": "エ",
+   "fields": [
+    "weight_eq",
+    "dvd_natB"
+   ]
+  },
+  {
+   "name": "b の素点",
+   "tier": "オ",
+   "fields": [
+    "bPlaces",
+    "placeClass_of_mem_bPlaces",
+    "towerDeg_le_card_bPlaces_mul",
+    "sparse"
+   ]
+  },
+  {
+   "name": "レベル M",
+   "tier": "オ",
+   "fields": [
+    "levelPrime",
+    "levelPrime_prime",
+    "levelPrime_modEq_one_q₂_sq",
+    "levelPrime_injective",
+    "levelPrime_mem",
+    "piMBar",
+    "piMBar_mul_star"
+   ]
+  },
+  {
+   "name": "レベル N",
+   "tier": "オ",
+   "fields": [
+    "N",
+    "N_prime",
+    "N_modEq_one_q₂_sq",
+    "log_N_mem",
+    "piN",
+    "piN_mul_star"
+   ]
+  }
+ ],
+ "param_fields": [
+  "q₀",
+  "d",
+  "dvd_q₀",
+  "d_prime",
+  "q₀_dvd_and_not_dvd"
+ ],
+ "log_bound": {
+  "class": "New.Data.HasLogBound",
+  "compare": [
+   "New.Data.le_of_hasLogBound",
+   "New.Data.lt_of_hasLogBound",
+   "New.Data.nat_le_of_hasLogBound",
+   "New.Data.nat_lt_of_hasLogBound"
+  ],
+  "scale_lemma": "New.Data.scale_inequalities",
+  "structural": [
+   "New.Data",
+   "New.Parameters",
+   "New.Data.HasLogBound",
+   "New.Data.HasLogUpper",
+   "New.Data.HasLogLower",
+   "New.Data.logX",
+   "New.Data.logX₁",
+   "New.Data.logB",
+   "New.Data.x",
+   "New.Data.x₁",
+   "New.Data.b"
+  ],
+  "source_regex": "\\b(nat_)?(le|lt)_of_hasLogBound\\b"
+ },
+ "scenarios": [
+  {
+   "name": "階数の関係を仮定に",
+   "note": "階数 m、r、k、t、n_j、Δ の間の関係と偶奇（Setting の小さな補題）を、それ以上たどらない仮定とみなす。中身は大きさの条件から grind で出しているが、主張は階数だけの式。",
+   "assume": [
+    "k_pos",
+    "k_even",
+    "m_eq_two_mul_varrho_add_two",
+    "r_add_one",
+    "hundred_mul_m_le_k",
+    "k_add_t_add_one_le_halfGap",
+    "k_le_r",
+    "r_add_six_le_t",
+    "r_odd",
+    "t_odd",
+    "m_even",
+    "ten_thousand_le_m",
+    "n_mono"
+   ]
+  },
+  {
+   "name": "＋レベルの基本の事実",
+   "note": "前の場面に加えて、レベルの素数が素数であること、π_M・π_N が 0 でないこと、M ≠ 0、レベルの素点の分解（IsSplitLevel など）、D.levelX j がレベルであること（IsLevel）を、空間の列の一部として仮定とみなす。",
+   "extends_previous": true,
+   "assume": [
+    "instFactPrimeN",
+    "instNeZeroNatM",
+    "piN_ne_zero",
+    "piMBar_ne_zero",
+    "isSplitLevel_piNPlaces",
+    "isSplitLevel_nonInducedPlaces",
+    "isSplitSquarefree_piNIdele",
+    "piM_mul_star",
+    "instFactPrimeLevelPrime",
+    "isLevel_levelX"
+   ]
+  }
+ ]
+}
