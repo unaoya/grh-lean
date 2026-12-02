@@ -2,49 +2,49 @@
 
 | フォルダ | 宣言 | 届かない | 使い手 1 | 2〜3 | 4〜7 | 8 以上 | 使い手が一つのものの内訳 |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Lib.Adelic | 2467 | 270 | 627 | 331 | 431 | 808 | AutomorphicForm 417、PoincareMap 97、Exchange 53、LowerBound 31、ThetaLift 15、NumberTheory 5 |
-| Lib.Analytic | 160 | 5 | 142 | 13 | 0 | 0 | Criterion 88、NumberTheory 52、YoungDiagram 2 |
+| Lib.Adelic | 2246 | 93 | 618 | 317 | 418 | 800 | AutomorphicForm 414、PoincareMap 96、Exchange 53、LowerBound 30、ThetaLift 14、NumberTheory 4 |
+| Lib.Analytic | 151 | 0 | 138 | 13 | 0 | 0 | Criterion 86、NumberTheory 50、YoungDiagram 2 |
 | Lib.Base | 1 | 0 | 0 | 0 | 0 | 1 |  |
-| Lib.CM | 692 | 43 | 173 | 464 | 12 | 0 | ThetaFunction 172、JetEstimates 1 |
-| Lib.ClassField | 1665 | 262 | 381 | 321 | 133 | 568 | GoodTwists 315、Exchange 33、LowerBound 17、NumberTheory 9、ThetaLift 6、ThetaFunction 1 |
-| Lib.Cohomology | 1250 | 211 | 0 | 1039 | 0 | 0 |  |
-| Lib.Cyclotomic | 128 | 18 | 103 | 7 | 0 | 0 | LowerBound 101、GoodTwists 2 |
-| Lib.DiscreteSeries | 1534 | 127 | 540 | 207 | 253 | 407 | PoincareMap 475、LowerBound 56、YoungDiagram 7、ThetaLift 2 |
-| Lib.GLn | 501 | 56 | 64 | 171 | 49 | 161 | LowerBound 39、Exchange 12、ThetaLift 9、ElementaryDivisors 2、AutomorphicForm 2 |
-| Lib.GaloisRep | 785 | 115 | 142 | 462 | 4 | 62 | GoodTwists 134、LowerBound 8 |
-| Lib.General | 2510 | 341 | 491 | 957 | 211 | 510 | PoincareMap 157、GoodTwists 146、ThetaFunction 50、DiscreteSeries 40、Exchange 32、ThetaLift 23 |
-| Lib.LocalGL | 369 | 25 | 100 | 59 | 182 | 3 | GoodTwists 96、YoungDiagram 2、LowerBound 1、AutomorphicForm 1 |
-| Lib.PadicComparison | 620 | 91 | 0 | 529 | 0 | 0 |  |
-| Lib.PadicHodge | 1096 | 137 | 256 | 703 | 0 | 0 | GoodTwists 256 |
-| Lib.Shimura | 1629 | 272 | 1 | 1263 | 93 | 0 | ThetaFunction 1 |
-| Lib.SiegelWeil | 794 | 62 | 472 | 200 | 60 | 0 | Exchange 346、PoincareMap 83、ThetaLift 27、LowerBound 10、BesselPoincare 6 |
+| Lib.CM | 647 | 11 | 172 | 452 | 12 | 0 | ThetaFunction 171、JetEstimates 1 |
+| Lib.ClassField | 1489 | 46 | 390 | 330 | 136 | 587 | GoodTwists 329、Exchange 30、LowerBound 15、NumberTheory 9、ThetaLift 6、ThetaFunction 1 |
+| Lib.Cohomology | 1145 | 70 | 0 | 1075 | 0 | 0 |  |
+| Lib.Cyclotomic | 148 | 1 | 136 | 11 | 0 | 0 | LowerBound 134、GoodTwists 2 |
+| Lib.DiscreteSeries | 1399 | 26 | 527 | 206 | 238 | 402 | PoincareMap 463、LowerBound 55、YoungDiagram 7、ThetaLift 2 |
+| Lib.GLn | 456 | 14 | 61 | 172 | 48 | 161 | LowerBound 38、Exchange 11、ThetaLift 8、ElementaryDivisors 2、AutomorphicForm 2 |
+| Lib.GaloisRep | 842 | 26 | 155 | 590 | 4 | 67 | GoodTwists 148、LowerBound 7 |
+| Lib.General | 2187 | 82 | 485 | 914 | 205 | 501 | PoincareMap 150、GoodTwists 149、ThetaFunction 50、DiscreteSeries 41、Exchange 29、ThetaLift 23 |
+| Lib.LocalGL | 422 | 5 | 149 | 64 | 201 | 3 | GoodTwists 145、YoungDiagram 4 |
+| Lib.PadicComparison | 581 | 16 | 0 | 565 | 0 | 0 |  |
+| Lib.PadicHodge | 1079 | 44 | 311 | 724 | 0 | 0 | GoodTwists 311 |
+| Lib.Shimura | 1468 | 63 | 1 | 1300 | 104 | 0 | ThetaFunction 1 |
+| Lib.SiegelWeil | 726 | 12 | 458 | 196 | 60 | 0 | Exchange 338、PoincareMap 81、ThetaLift 21、BesselPoincare 9、LowerBound 9 |
 | Lib.Speed | 2 | 0 | 0 | 0 | 2 | 0 |  |
-| Lib.Weil | 2488 | 326 | 483 | 531 | 456 | 692 | Exchange 162、UpperBound 120、LowerBound 104、ThetaLift 32、AutomorphicForm 22、ThetaFunction 19 |
+| Lib.Weil | 2242 | 82 | 489 | 518 | 462 | 691 | Exchange 157、UpperBound 120、LowerBound 107、ThetaLift 39、AutomorphicForm 22、PoincareMap 22 |
 
 ## 使い手の組（多い順、上位 25）
 
-- GoodTwists LowerBound：5062
-- （届かない）：2361
-- 9 個：1083
-- GoodTwists：952
-- 10 個：888
-- 3 個：874
-- PoincareMap：831
-- Exchange：638
-- 4 個：599
-- 6 個：540
-- 5 個：519
-- JetEstimates ThetaFunction：500
-- AutomorphicForm：442
-- 8 個：394
-- LowerBound：385
-- 12 個：323
-- ThetaFunction：246
-- 11 個：241
-- 7 個：228
-- LowerBound ThetaLift：209
-- 13 個：207
-- Exchange LowerBound：175
+- GoodTwists LowerBound：5302
+- GoodTwists：1086
+- 9 個：1064
+- 10 個：892
+- 3 個：826
+- PoincareMap：812
+- Exchange：618
+- （届かない）：591
+- 4 個：580
+- 6 個：548
+- 5 個：540
+- JetEstimates ThetaFunction：497
+- AutomorphicForm：438
+- LowerBound：412
+- 8 個：392
+- 12 個：304
+- 13 個：260
+- ThetaFunction：241
+- 11 個：222
+- 7 個：222
+- LowerBound ThetaLift：210
+- Exchange LowerBound：172
 - UpperBound：123
-- ThetaLift：114
-- BesselPoincare PoincareMap：112
+- BesselPoincare PoincareMap：114
+- ThetaLift：113

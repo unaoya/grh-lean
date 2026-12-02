@@ -7,23 +7,19 @@
   「使い手」は、d ∈ need(F) となる F の集合。使い手が一つなら「そのフォルダだけのため」、多ければ「広く使われる」。
   どの F からも届かないものは「届かない」（土台の中だけ、または使われていない）。
 出すもの：土台のフォルダごとに、使い手の数の分布と、使い手が一つのものの内訳。宣言ごとの表（--tsv）。
-自動生成・private の宣言は、道としては通るが、数えない。
+自動生成の宣言は、親に寄せて数える（depgraph.Graph）。
 """
 import csv, collections, sys, os
 def arg(k, d=None):
     return sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 def main():
     ed = sys.argv[1]; base = arg('--base', 'Lib'); topn = arg('--top', 'New'); out = arg('--out'); tsv = arg('--tsv')
-    D = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', ed)
-    mod = {}; shown = set()   # 道は、自動生成・private の宣言も通る。数えるのは、そうでない宣言だけ
-    for r in csv.DictReader(open(os.path.join(D, 'decls.decls.tsv'), encoding='utf-8'), delimiter='\t'):
-        mod[r['name']] = r['module']
-        if r['internal'] == '0' and not r['name'].startswith('_private'):
-            shown.add(r['name'])
-    deps = {}
-    for r in csv.DictReader(open(os.path.join(D, 'decls.deps.tsv'), encoding='utf-8'), delimiter='\t'):
-        if r['name'] in mod:
-            deps[r['name']] = [d for d in set((r['type_deps'] + ' ' + r['value_deps']).split()) if d in mod]
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import depgraph
+    G = depgraph.Graph(ed)          # 自動生成の宣言は、親に寄せてある
+    mod = {n: G.decls[n]['module'] for n in G.nodes}
+    shown = set(G.nodes)
+    deps = {n: [d for d in G.succ[n] if d in mod] for n in G.nodes}
     isb = lambda m: m == base or m.startswith(base + '.')
     ist = lambda m: m == topn or m.startswith(topn + '.')
     f2 = lambda m: '.'.join(m.split('.')[:2])

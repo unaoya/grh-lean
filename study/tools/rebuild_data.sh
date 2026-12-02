@@ -54,6 +54,8 @@ run summarize_decls $PY $T/summarize_decls.py $PRE $D/summary.md
 run cite_counts     $PY $T/cite_counts.py $PRE $D/cites.md $D/topdown.json
 run deps_levels     $PY $T/deps_levels.py $PRE $D/deps-levels.md $D/deps-levels.json
 run folder_order    $PY $T/folder_order.py $PRE $D/folder-order.md $D/folder-order.json
+run lib_users       $PY $T/lib_users.py $ED --out $D/lib-users.md --tsv $D/lib-users.tsv
+run folder_matrix   $PY $T/folder_matrix.py $ED --out $D/folder-matrix.md
 run graph_new       $PY $T/graph_new.py $PRE $D/new-graph.md
 run backrefs        $PY $T/folder_backrefs.py $ED --prefix Lib
 run star_structure  $PY $T/star_structure.py $D $DIR/src $D/star-structure.md $D/star-structure.json
