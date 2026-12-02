@@ -1259,7 +1259,7 @@ code-quality.md の 7.3.1（仮定の数から、結論の数を出す）の適�
 
 **段 3：基礎へ移すもの。**
 - `RemainingTerms` の `Lattices`（数体上のジーゲルの補題、判別式）と `AdelicMatrices` → `New/Lattice`。`BadTypes`（有限 GL の悪い型の割合。D・`Filling` を通らない部分）→ `New/YoungDiagram`。Spanning の `MainTerm/Frequencies` ＋ `absNorm_denominator_le` → `New/NumberTheory`。`Data.finrank_principalForm_spaceW` → `New/AutomorphicForm`。
-- `Periods`（離散系列の係数の周期、9 ファイル・5,271 行。下界も使う）は、新しい第一層のフォルダが要る。**作るかは人の判断待ち。いまは PoincareMap の中の独立したサブディレクトリにし、ほかから読まない形にしておく。**
+- `Periods`（離散系列の係数の周期、9 ファイル・5,271 行。Lib と `YoungDiagram` の `IsSteep` だけを使う葉。使い手は、PoincareMap の実素点のベッセル系の構成と、下界の `AuxiliaryForms/DeepLevelVanishing`）は、**新しい第一層のフォルダとして独立させる（人が決めた。2026-12-02）**。名前は `New/DiscreteSeries`（仮。中身の数学で）。一番上に出口のファイル（`IsLaplaceDatum.laplace_method`、`IsSteep.stationaryPeriodPoint`・`_spec`）。
 
 **段 4：定理 B と、出口の丸め（code-quality.md 7.3.1）。**
 - 定理 B `exists_le_finrank_iSup_map_goodPoincare` は、丸めた数（1 − 4/b²、5 log(1 + 2b²)）で渡している。「名前の付いた誤差（ε、余次元）から結論の数を出す」形にする：不足 16ε + #t·codim/d_T、個数 (5/2)(1 + log(1/(16ε)))·d_T。ε は、ほぼ等長の誤差と二次モーメントの誤差から決まる量のまま。
