@@ -79,7 +79,7 @@ else head -5 /tmp/intake_diff.$$; rm -f /tmp/intake_diff.$$; echo "コードが�
 rm -f /tmp/intake_diff.$$
 
 say "6b. 文書が引く名前と場所"
-python3 -P -s $T/check_doc_refs.py grh-snapshot $DOCS | grep "==\|見出しの名前" | cut -c1-200
+python3 -P -s $T/check_doc_refs.py grh-snapshot $DOCS | grep "==\|見出しの名前\|名前空間つき\|候補\|二つ以上" | cut -c1-300
 python3 - $DOCS <<'PY'
 import os, re, sys
 for p in sys.argv[1:]:

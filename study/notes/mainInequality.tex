@@ -917,7 +917,7 @@ $\Lambda$ をフォン・マンゴルトの関数、$\Lambda_K(\nu) = \Lambda(\n
 \noindent\textbf{Lean のファイル}：\src{New/Setting/LiftIndices.lean}、\src{New/YoungDiagram/Weights.lean}、\src{New/YoungDiagram/WeightColumns.lean}、\src{Lib/GLn/SchurModule/GramMatrix.lean}、\src{Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean}、\src{New/AutomorphicForm/SourceForms.lean}、\src{New/AutomorphicForm/Levels/SourceLevel.lean}、\src{New/AutomorphicForm/RamifiedSourceForms/RamificationProjection.lean}、\src{New/AutomorphicForm/RamifiedSourceForms/Integrality.lean}、\src{New/AutomorphicForm/Spaces/GradedLiftSpaces.lean}、\src{New/AutomorphicForm/Forms.lean}、\src{New/YoungDiagram/LiftIndicesAndLabels.lean}、\src{New/AutomorphicForm/GoodProjection.lean}。
 
 \begin{definition}[上の列の空間と、ワイル加群]\label{sub:def:forms}
-\leanhead{\lean{Data.X}、\lean{columnCount}、\lean{lastEntry}、\lean{weylNormSq}、\lean{AlgForm}、\lean{FormX}}{New/Setting/LiftIndices.lean:23、New/YoungDiagram/Weights.lean:52、New/YoungDiagram/WeightColumns.lean:40、Lib/GLn/SchurModule/GramMatrix.lean:287、Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:126、New/AutomorphicForm/SourceForms.lean:25}
+\leanhead{\lean{Data.X}、\lean{Data.columnCount}、\lean{lastEntry}、\lean{weylNormSq}、\lean{AlgForm}、\lean{FormX}}{New/Setting/LiftIndices.lean:23、New/YoungDiagram/Weights.lean:52、New/YoungDiagram/WeightColumns.lean:40、Lib/GLn/SchurModule/GramMatrix.lean:287、Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:126、New/AutomorphicForm/SourceForms.lean:25}
 $0 \le j \le m$ とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $X_j = E^{n_j}$ に、標準のエルミート形式 $\langle u, v\rangle = \sum_i u_i\bar{v}_i$ を入れる（定値）。$U(X_j)$ をそのユニタリ群、
@@ -1309,7 +1309,7 @@ $\psi$ と書いて $(\psi, Q)$ を表し、$q_\psi = \prod_{w \in Q}\mathrm{N}w
 \noindent\textbf{Lean のファイル}：\src{New/ThetaLift/ColumnLiftData.lean}。
 
 \begin{definition}[一本の持ち上げ、平行移動、反復持ち上げ]\label{sub:def:chain}
-\leanhead{\lean{liftKernel}、\lean{Translations}、\lean{translateDatum}、\lean{chainCombination}}{New/ThetaLift/ColumnLiftData.lean:495、New/ThetaLift/ColumnLiftData.lean:513、New/ThetaLift/ColumnLiftData.lean:517、New/ThetaLift/ColumnLiftData.lean:522}
+\leanhead{\lean{Data.liftKernel}、\lean{Translations}、\lean{translateDatum}、\lean{chainCombination}}{New/ThetaLift/ColumnLiftData.lean:495、New/ThetaLift/ColumnLiftData.lean:513、New/ThetaLift/ColumnLiftData.lean:517、New/ThetaLift/ColumnLiftData.lean:522}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $j < m$ について、$\mathcal{S}_j$ を、$\mathrm{Hom}(X_j, X_{j+1}) \otimes \mathbb{A}_f = M_{n_{j+1} \times n_j}(\mathbb{A}_{E,f})$ の上のシュワルツ関数の空間とする。$G_j \times G_{j+1}$ は、ヴェイユ表現 $\omega$ で $\mathcal{S}_j$ に働く。$\phi \in \mathcal{S}_j$ ごとに、線形写像
 \[
@@ -1524,7 +1524,7 @@ Lean では、以前は、存在から取り出した定数 \texttt{seesawConst}
 \[
   H_k = U(Y_k)(\mathbb{A}) = H_{k,\infty} \times H_{k,f},\qquad [H_k] = U(Y_k)(\mathbb{Q})\backslash H_k
 \]
-（元は $(a, x)$、$a \in H_{k,\infty}$、$x \in H_{k,f}$ と書く）。$k \le 2\varrho + 1$ では、$R_k \subset H_k$ をベッセル群（のアデールの点）、$[R_k] = R_k(\mathbb{Q})\backslash R_k$、$\iota_k : U(X_k)(\mathbb{A}) \to R_k$ を包含、$\psi_U$ を、$R_k$ の冪単な部分の上の指標とする。$Y_m$ では弦が無いので、$R_m = H_m$、$\iota_m$ は恒等写像と読む。$H_{k,f}$ の部分群として、$J^\circ$（標準の格子の固定群）、$J_k = J_{\psi,k} \subset J^\circ$（$\psi$ で決まるレベル。Lean の \lean{levelY}）、$k = 0$ では $J_M \subset J^\circ$（$M$ を割る素点で $1$ に還元される元。\lean{chosenLevel}）を使う。$\theta^Y_{k} = \theta^Y_{\psi,k}$ を、下の列の $k$ 本目の持ち上げ（$Y_k$ の上の形式から、$Y_{k+1}$ の上の形式へ。シュワルツ関数は、決まった $\phi^Y_k$）とする：$\Theta_\psi = \theta^Y_{m-1}\circ\cdots\circ\theta^Y_0$。$\bar{\mathcal{A}}(Y_k)$ は、無限素点での型が共役な形式の空間（\lean{ConjFormY}）。形式 $F \in \mathcal{A}(X_j)$ と、線形形式 $l \in V_j^{\vee}$ について、$U(X_j)(\mathbb{A})$ の上の関数
+（元は $(a, x)$、$a \in H_{k,\infty}$、$x \in H_{k,f}$ と書く）。$k \le 2\varrho + 1$ では、$R_k \subset H_k$ をベッセル群（のアデールの点）、$[R_k] = R_k(\mathbb{Q})\backslash R_k$、$\iota_k : U(X_k)(\mathbb{A}) \to R_k$ を包含、$\psi_U$ を、$R_k$ の冪単な部分の上の指標とする。$Y_m$ では弦が無いので、$R_m = H_m$、$\iota_m$ は恒等写像と読む。$H_{k,f}$ の部分群として、$J^\circ$（標準の格子の固定群）、$J_k = J_{\psi,k} \subset J^\circ$（$\psi$ で決まるレベル。Lean の \lean{levelY}）、$k = 0$ では $J_M \subset J^\circ$（$M$ を割る素点で $1$ に還元される元。\lean{Data.chosenLevel}）を使う。$\theta^Y_{k} = \theta^Y_{\psi,k}$ を、下の列の $k$ 本目の持ち上げ（$Y_k$ の上の形式から、$Y_{k+1}$ の上の形式へ。シュワルツ関数は、決まった $\phi^Y_k$）とする：$\Theta_\psi = \theta^Y_{m-1}\circ\cdots\circ\theta^Y_0$。$\bar{\mathcal{A}}(Y_k)$ は、無限素点での型が共役な形式の空間（\lean{ConjFormY}）。形式 $F \in \mathcal{A}(X_j)$ と、線形形式 $l \in V_j^{\vee}$ について、$U(X_j)(\mathbb{A})$ の上の関数
 \[
   F_l(h) = l\bigl(\rho_j(h_\infty)^{-1}F(h_f)\bigr)
 \]
