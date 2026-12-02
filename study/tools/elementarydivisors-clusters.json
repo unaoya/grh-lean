@@ -1,0 +1,14 @@
+{
+ "E0 設定（ひねった作用・深さ・欠損）": ["New.ElementaryDivisors.TwistingData"],
+ "E1 大きさの仮定": ["New.ElementaryDivisors.LargeDegreeBounds"],
+ "E2 重さつきフィルター（一般）": ["New.ElementaryDivisors.WeightedPolynomialFiltrations"],
+ "E3 レビのシューア代数と不変な平均（一般）": ["New.ElementaryDivisors.AdjointWeights","New.ElementaryDivisors.LocalPolynomialDensity","New.ElementaryDivisors.PolynomialConjugation","New.ElementaryDivisors.LeviSchurAlgebra","New.ElementaryDivisors.LargeWeightTrace","New.ElementaryDivisors.InvariantAverage","New.ElementaryDivisors.TensorProductFunctionals"],
+ "E4 ピエリの錐と層の体積（一般）": ["New.ElementaryDivisors.PieriCone","New.ElementaryDivisors.DegreeSlabEstimates"],
+ "E5 根の補題（SL2 の極値の項）": ["New.ElementaryDivisors.RootSubstitutions","New.ElementaryDivisors.RootLemma"],
+ "E6 欠損の小さい形式の次元（θ）": ["New.ElementaryDivisors.DefectLatticePoints","New.ElementaryDivisors.DefectCount"],
+ "E7 深い形式の次元（c_div）": ["New.ElementaryDivisors.DeepForms"],
+ "E8 辺・中間の格子・対": ["New.ElementaryDivisors.Edges"],
+ "E9 平均化写像（2Nc0 と条件）": ["New.ElementaryDivisors.FrobeniusFactors","New.ElementaryDivisors.AveragingMap"],
+ "E10 辺の座標とヘッケ作用素": ["New.ElementaryDivisors.EdgeCoordinates","New.ElementaryDivisors.EdgeHeckeOperator"],
+ "E11 ゴール": ["New.ElementaryDivisors.ElementaryDivisorTheorem"]
+}
