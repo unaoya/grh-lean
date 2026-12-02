@@ -3,7 +3,7 @@
 <title>4 大きさの条件 — 主不等式：定理 A・B・C の組み立て どの誤差がどこから来て、どの大きさの条件で収まるか（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式：定理 A・B・C の組み立て どの誤差がどこから来て、どの大きさの条件で収まるか（grh-lean の grh 版）</a><ol><li><a href="sec-MI-statement.html" class=""><span class="no">1</span>主張</a></li><li><a href="sec-MI-inputs.html" class=""><span class="no">2</span>入力</a></li><li><a href="sec-MI-assembly.html" class=""><span class="no">3</span>組み立て</a></li><li><a href="sec-MI-scales.html" class="cur"><span class="no">4</span>大きさの条件</a></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式：定理 A・B・C の組み立て どの誤差がどこから来て、どの大きさの条件で収まるか（grh-lean の grh 版）</a><ol><li><a href="sec-MI-statement.html" class=""><span class="no">1</span>主張</a></li><li><a href="sec-MI-inputs.html" class=""><span class="no">2</span>入力</a></li><li><a href="sec-MI-assembly.html" class=""><span class="no">3</span>組み立て</a></li><li><a href="sec-MI-scales.html" class="cur"><span class="no">4</span>大きさの条件</a></li><li><a href="sec-MI-exponents.html" class=""><span class="no">5</span>大きさの条件を、冪で読む</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a></div>
 <h1 id="sec:MI-scales"><span class="secno" data-lv="0">4</span> 大きさの条件</h1>
 <p><span class="anchor"></span></p>
@@ -81,6 +81,5 @@
 <li><p><strong>データの大きさの条件の役目。</strong>データの条件 <span class="math inline">\((\log b)^{100} \le x\)</span>、<span class="math inline">\(x^{10^6} \le x_1\)</span>、<span class="math inline">\(x_1^{10^6} \le b\)</span> は、上の表の十二の不等式と、入力の中の不等式を、まとめて成り立たせるために置かれている。どの不等式が、どの条件を要るかは、いまの形（丸めた後）からは、分からない。</p></li>
 </ul>
 </div>
-<p><strong>Lean の側。</strong>方針（人が決めた。2026-12-02）：三つの定理は、データを取らず、要る仮定と、ずれの量を、主張に出す。データが現れるのは、この主不等式の組み立てだけにする。そうなれば、<a class="ref" href="sec-MI-inputs.html#sec:MI-inputs">2</a> の六つの不等式と、<a class="ref" href="#sec:MI-scales">4</a> の表が、一か所に集まり、「データの大きさを、なぜ、こう選ぶか」の一覧になる。依頼は、候補 122（良いひねり）、123（ポアンカレ写像、定理 B、主不等式のフォルダ）、124（jet の評価）で出してある。上界と下界そのものから、データを外す依頼は、まだ出していない。</p>
 
-<div class="pager"><span><a href="sec-MI-assembly.html">← 3 組み立て</a></span><span></span></div></main></div></body></html>
+<div class="pager"><span><a href="sec-MI-assembly.html">← 3 組み立て</a></span><span><a href="sec-MI-exponents.html">5 大きさの条件を、冪で読む →</a></span></div></main></div></body></html>

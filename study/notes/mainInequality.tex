@@ -230,6 +230,99 @@ $n \ge d/2$ なので、$m\,\mathrm{rem} \le 8L + 4I \le fa(\log b)^5$。
 \end{itemize}
 \end{interpretation}
 
+\section{大きさの条件を、冪で読む}\label{sec:MI-exponents}
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の確かさ。}Lean では、\ref{sec:MI-scales} の不等式は、どれも、同じ仕組みで自動で確かめられている：それぞれの量に、上下の評価 $e^{l'} \le F \le e^{l}$ が登録してあり（\lean{HasLogBound}）、$l < l'$ を、データの五つの条件（\lean{scale_inequalities}）から、自動の手続きで示す。だから、どの不等式がどの条件を使うかは、Lean の証明には書かれていない。この章は、登録してある評価を読んで、手で計算したものである（機械で確かめたものではない）。}}
+
+\subsection{量の大きさ}\label{sec:MI-sizes}
+
+\begin{definition}[データの大きさの条件と、量の評価]\label{def:MI-sizes}
+\leanhead{\lean{Data.scale_inequalities}、\lean{Data.HasLogBound}、\lean{Data.hasLogBound_f}}{New/Setting/Magnitudes.lean:82、New/Setting/Magnitudes.lean:52、New/Setting/Magnitudes.lean:557}
+$X = \log x$、$Y = \log x_1$、$B = \log b$、$\lambda = \log\log b$ と書く。$C$ を、パラメータ $(q_0, d)$ だけで決まる定数（\lean{constantBound}）とする。データの条件は
+\[
+  10^{12}\,C \le \lambda,\qquad 100\,\lambda \le X,\qquad 10^6X \le Y,\qquad 10^6\,Y \le B,\qquad 6\log Y \le \lambda .
+\]
+順に (S1)〜(S5) と呼ぶ。量の評価は
+\begin{align*}
+  \sqrt{x} &\le m \le 2\sqrt{x}, & x^5 &\le r \le 3x^5, & e^{-2}x^5 &\le k \le e^3x^5, \\
+  x^5 &\le t \le e^8x^5, & x^{11} &\le f \le e^{C}x^{11}(\log b)^{1/5}, & a &= x\,b .
+\end{align*}
+\end{definition}
+これから
+\[
+  u = fa(\log b)^3 \approx x^{12}\,b\,(\log b)^3,\qquad L = u\log b,\qquad \mathcal{B} = \frac{u}{mk} \approx x^{6.5}\,b\,(\log b)^3
+\]
+（$\approx$ は、$e^{C}(\log b)^{1/5}$ と、絶対定数の倍を除いて）。
+
+\subsection{不等式の三つの種類}\label{sec:MI-kinds}
+
+\ref{sec:MI-scales} の不等式を、両辺の大きさで比べると、三つの種類に分かれる。
+
+\begin{interpretation}[種類ごとの一覧]\label{int:MI-kinds}
+\textbf{(i) $x$ と $b$ の冪が、両辺でちょうど釣り合うもの。}余裕は、$\log b$ の冪だけである。
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.33\linewidth}p{0.3\linewidth}p{0.3\linewidth}@{}}
+\toprule
+不等式 & 両辺を割ると & 使う評価 \\
+\midrule
+$\dfrac{fm}{k}\,b \le \mathcal{B}$ & $m^2 \le x\,(\log b)^3$ & $m \le 2\sqrt{x}$ \\[6pt]
+$3fmb(\log b)^2 \le k\log b\cdot\mathcal{B}$ & $3m^2 \le x\,(\log b)^2$ & $m \le 2\sqrt{x}$ \\[4pt]
+$r\,\mathcal{B} \le k\log b\cdot\mathcal{B}$ & $r \le k\log b$ & $r \le 3x^5$、$k \ge e^{-2}x^5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+（実際の比べは、$f$ の上下の評価の差 $e^{C}(\log b)^{1/5}$ と、絶対定数も払うので、$\log b$ の冪の余裕が要る。$e^{C}$ を払うのに、(S1) を使う。）
+
+\textbf{(ii) 両辺が、$\log b$ の冪だけ違うもの。}$6k\,\mathcal{B} \le k\log b\cdot\mathcal{B}$、$4u \le L$、$2(4L + 2I) \le u(\log b)^2$。どれも、「$\log b$ が、ある定数より大きい」。
+
+\textbf{(iii) 余裕が、$x$ や $b$ の冪であるもの。}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.45\linewidth}p{0.48\linewidth}@{}}
+\toprule
+不等式 & 要ること \\
+\midrule
+$x^{33}$、$8f$、$3x^{34}$、$x_1 \le \mathcal{B}$。$x^{99}$、$2b \le L$。$10mx_1 \le k\log b\,\mathcal{B}$ & $b$ が、$x$ の冪、$x_1$ より大きい：$b \ge x^{93}$、$b \ge x_1$ で足りる \\
+$m^2\,t\,x_1 \le b$ & $b \ge 4e^8\,x^6\,x_1$ \\
+$4(2x_1^2 + b^{-1}) \le b$ & $b \ge 9\,x_1^2$ \\
+$x^{99} + x^{202}b^2 \le 2x_1^2b^2$ & $x_1 \ge x^{101}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{interpretation}
+
+\subsection{ここから読めること}\label{sec:MI-reading}
+
+\begin{interpretation}[$m$ が $\sqrt{x}$ である理由]\label{int:MI-sqrt}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{下界の側に、$f\,m^2\,b$ の大きさの誤差が、二つある。}一つは、主な組の比の誤差 $E_{\mathrm{pair}}$ の中の、試験形式の乗数の分 $2\cdot\tfrac{fm}{k}\,b$。持ち上げ一本に $k$ 個、持ち上げが $m$ 本なので、一次元あたり $2fm^2b$。もう一つは、比較作用素の行列式の大きさ $3fmb(\log b)^2$ で、$m$ 本ぶんで $3fm^2b(\log b)^2$。
+\item \textbf{許される誤差は、$fa(\log b)^5 = f\,x\,b\,(\log b)^5$。}だから、$m^2$ は、$x$ の、$\log b$ の冪倍までしか取れない。(i) の最初の二行が、これである。
+\item \textbf{一方、結論は、$m$ が大きいほど強い。}主不等式は $\mathrm{rem} \le fa(\log b)^5/m$。$\mathrm{rem}$ は、$f$ に比例する個数の素点についての和なので、一素点あたりの、素数の和のずれは、$a(\log b)^5/m$ の定数倍以下。素数の和の主項は $a$ の大きさなので、相対的な誤差は $(\log b)^5/m$。
+\item \textbf{合わせると、}$m \approx \sqrt{x}$ が、取れる最大で、相対的な誤差は $x^{-1/2}(\log b)^5$ になる。「$x$ までの素数の和の誤差が、$\sqrt{x}$ の程度」という、リーマン予想の強さの評価が、ここで、$m^2 \lesssim x$ という形で現れている（この読みは、主張の形からの解釈で、主不等式からリーマン予想までの文書の議論と、照らし合わせてはいない）。
+\end{itemize}
+\end{interpretation}
+
+\begin{interpretation}[五つの条件は、どこで要るか]\label{int:MI-which}
+この証明の十二の不等式についての、手の計算の結果。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{(S1)}（$C$ は $\lambda$ に比べて小さい）：(i) の三つで、$f$ の評価の中の定数 $e^{C}$ を、$\log b$ の冪で払うのに使う。
+\item \textbf{(S3)}（$x^{10^6} \le x_1$）：使うのは $x_1 \ge x^{101}$ の一か所（補助の形式の大きさ $x^{202}b^2 \le x_1^2b^2$）。$10^6$ は、この証明には要らない。
+\item \textbf{(S4)}（$x_1^{10^6} \le b$）：使うのは $b \ge 9x_1^2$、$b \ge x^6x_1$ の程度。(S3) と合わせて、$b \ge x^{93}$ も出る。$10^6$ は、この証明には要らない。
+\item \textbf{(S2)}（$(\log b)^{100} \le x$）と \textbf{(S5)}（$(\log x_1)^6 \le \log b$）：この証明の十二の不等式には、使わないように見える。
+\item \textbf{入力の側で使われていること}（証明の注釈から読んだ一つだけ）：指数の和 $\sum_p\mathrm{err}_p\log p \le u$ は、注釈によると、$4T$ 倍の調和級数（$T = 4fa(\log b)^2\log x_1$、和は $x_1$ まで）で抑える。だから、$16(\log x_1)(1 + \log x_1) \lesssim \log b$ が要る。(S5) が、ここで使われているらしい。もし $u$ に丸めず、$fa(\log b)^2(\log x_1)^2$ の定数倍のまま渡せば、最後の比べ（余裕は $(\log b)^2$）で、$\log x_1 \lesssim \log b$ だけで足り、(S5) は要らなくなる見込み。
+\item $10^6$、$100$、$10^{12}$ が、ほかの入力（定理 A、C の中）で、どこまで要るかは、調べていない。
+\end{itemize}
+\end{interpretation}
+
+\begin{interpretation}[書いていて分かったこと（この章）]\label{int:MI-notes2}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{釣り合いは、三つだけ。}$m^2$ と $x$（二か所）、$r$ と $k$。ほかは、大きな余裕がある。データの選び方で、本当に効いているのは、$m \approx \sqrt{x}$ と、$r \approx k$（つまり $m \ll r$）である。
+\item \textbf{丸めた形で、いちばん大きい誤差は、指数の項 $4I = 40\log(1 + 2b^2)\,u$}（$\approx 80L$）。下界と上界の側の $8L$ より大きい。ただし、どちらも丸めた後の数なので、本当の大きさの順は、分からない。
+\item \textbf{自動の比べは、便利だが、理由を隠す。}Lean の証明は、「大きさを比べれば分かる」としか言わない。上の (i) のような、ちょうどの釣り合いと、(iii) のような、大きな余裕が、同じ一行で書かれている。丸めを外して、(i) の種類の不等式だけを、名前の付いた仮定として主張に出せば、データの選び方の理由が、主張から読める。
+\end{itemize}
+\end{interpretation}
+
 \noindent\textbf{Lean の側。}方針（人が決めた。2026-12-02）：三つの定理は、データを取らず、要る仮定と、ずれの量を、主張に出す。データが現れるのは、この主不等式の組み立てだけにする。そうなれば、\ref{sec:MI-inputs} の六つの不等式と、\ref{sec:MI-scales} の表が、一か所に集まり、「データの大きさを、なぜ、こう選ぶか」の一覧になる。依頼は、候補 122（良いひねり）、123（ポアンカレ写像、定理 B、主不等式のフォルダ）、124（jet の評価）で出してある。上界と下界そのものから、データを外す依頼は、まだ出していない。
 
 \end{document}
