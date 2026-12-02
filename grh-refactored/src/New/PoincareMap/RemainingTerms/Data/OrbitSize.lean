@@ -6,33 +6,33 @@ public import New.PoincareMap.Terms.Cells.Terms
 # Near terms in the filling theorem: the bound for an orbit, the tail and the open-cell term
 
 This file defines the size allotted to a near orbit of terms `γ` and bounds the tail and the
-open-cell term by it. The data are `S : New.Filling E 𝔰` for a shape `𝔰`, with the size hypotheses
-`New.Filling.IsAdmissible`, which compare all constants with powers of the large parameter `b`.
+open-cell term by it. The data are `S : New.Filling BesselSeriesData E 𝔰` for a shape `𝔰`, with the size hypotheses
+`New.BesselSeriesData.HasLevelAndSizeBounds`, which compare all constants with powers of the large parameter `b`.
 For admissible data, if `S.termDiscNorm γ` is at least 1, then the orbit bound at the top cell
 rank, with that norm as gauge, bounds the open-cell term of `γ` and, if `γ` is near, also the tail.
 Here `k = |κ|`, `f` is the number of infinite places and `τ = b^(kf/4)`.
 
 ## Main definitions and results
 
-* `New.Filling.cellRankSecondMoment`: the second moment D_j against which the size of a term of cell
+* `New.BesselSeriesData.cellRankSecondMoment`: the second moment D_j against which the size of a term of cell
   rank j is measured. It is the main second moment at the top cell rank and τ^(−16) = b^(−4kf) times
   the identity second moment below it.
-* `New.Filling.orbitBound`: the bound allotted to a near orbit, as a function of its cell rank j and
+* `New.BesselSeriesData.orbitBound`: the bound allotted to a near orbit, as a function of its cell rank j and
   of its gauge x. It is τ² (D_j / (n_p (M^(2j'f) x)^k))^(1/2) with j' = min ϱ j, in units of the
   covolume ν.
-* `New.Filling.IsNear.inv_pow_le_orbitBound`, `New.Filling.prod_pairingBoundSq_le`: the two bounds
+* `New.BesselSeriesData.IsNear.inv_pow_le_orbitBound`, `New.BesselSeriesData.prod_pairingBoundSq_le`: the two bounds
   by the orbit bound at the top cell rank, for the tail and for the open-cell term.
 
 Notions from other files:
-* `New.Filling.termDisc`: 𝗀(γ) = |D_{ϱ+1}|² − N²|D_ϱ|², with D_l the leading minors of
-  `New.Filling.frameProducts γ`.
-* `New.Filling.mainSecondMoment`, `New.Filling.identitySecondMoment`: the numbers
+* `New.BesselSeriesData.termDisc`: 𝗀(γ) = |D_{ϱ+1}|² − N²|D_ϱ|², with D_l the leading minors of
+  `New.BesselSeriesData.frameProducts γ`.
+* `New.BesselSeriesData.mainSecondMoment`, `New.BesselSeriesData.identitySecondMoment`: the numbers
   sourceDim² / (besselDegree · mass), with the mass of the genus of the standard lattice, and
   sourceDim times the order of the reduced image of the Bessel subgroup `besselS`.
-* `New.Filling.unipotentCovolume`: the number ν that serves as covolume of the unipotent group.
-* `New.Filling.IsNear` (from `New.PoincareMap.Terms.Cells.Terms`): `γ` joins two boxed archimedean
+* `New.BesselSeriesData.unipotentCovolume`: the number ν that serves as covolume of the unipotent group.
+* `New.BesselSeriesData.IsNear` (from `New.PoincareMap.Terms.Cells.Terms`): `γ` joins two boxed archimedean
   points.
-* `New.Filling.termDiscNorm`, `New.Filling.pairCountScale` (from `New.PoincareMap.Terms.Cells.Terms`):
+* `New.BesselSeriesData.termDiscNorm`, `New.BesselSeriesData.pairCountScale` (from `New.PoincareMap.Terms.Cells.Terms`):
   the product over the infinite places of |𝗀(γ)|_v, and the number n_p = #R̄₀ n_X N^(−kf).
 -/
 
@@ -44,9 +44,11 @@ section OrbitBound
 
 open Real Finset Fintype ComplexOrder
 
-namespace New.Filling
+namespace New.BesselSeriesData
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : Filling E 𝔰)
+open New.Filling
+
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : BesselSeriesData E 𝔰)
 
 /-- The second moment `D_j` against which the size of a term of cell rank `j` is measured:
 `mainSecondMoment` at the top cell rank `ϱ + 1`, and `τ ^ (-16)` times `identitySecondMoment` below
@@ -80,7 +82,7 @@ lemma norm_map_termDisc_le (v : NumberField.InfinitePlace E) :
 /-- For admissible data with size parameter `b = S.b` and a near term `γ` (see `IsNear`), the
 product of the absolute values of `S.termDisc γ` over the `f` infinite places is at most
 `b ^ (270 n² f)`, `n = ϱ + 1`. -/
-lemma IsNear.termDiscNorm_le [S.IsAdmissible] (h_near : S.IsNear γ) :
+lemma IsNear.termDiscNorm_le [S.HasLevelAndSizeBounds] (h_near : S.IsNear γ) :
     S.termDiscNorm γ ≤ S.b ^ (270 * 𝔰.n ^ 2 * numInfPlaces E) := by
   grw [termDiscNorm, Finset.prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) fun v _ ↦
     (norm_map_termDisc_le v).trans (h_near.norm_map_leadingMinor_sq_le ⊤ v)]
@@ -88,7 +90,7 @@ lemma IsNear.termDiscNorm_le [S.IsAdmissible] (h_near : S.IsNear γ) :
 
 /-- The second moment `D_j` against which the size of a term of cell rank `j` is measured is
 nonnegative. -/
-lemma cellRankSecondMoment_nonneg [S.IsAdmissible] (j : Fin (𝔰.ϱ + 2)) :
+lemma cellRankSecondMoment_nonneg [S.HasLevelAndSizeBounds] (j : Fin (𝔰.ϱ + 2)) :
     0 ≤ S.cellRankSecondMoment j := by
   rw [cellRankSecondMoment]
   split_ifs <;> positivity [mainSecondMoment_nonneg (S := S), identitySecondMoment_nonneg (S := S),
@@ -97,14 +99,14 @@ lemma cellRankSecondMoment_nonneg [S.IsAdmissible] (j : Fin (𝔰.ϱ + 2)) :
 /-- At the top cell rank the orbit bound at `x` is
 `τ² (mainSecondMoment / (pairCountScale M ^ (2 ϱ f k) x ^ k)) ^ (1 / 2)`, where `τ` is `tailScale`,
 `M` is the level and `f` is the number of infinite places. -/
-lemma orbitBound_top [S.IsAdmissible] (x : ℝ) : S.orbitBound ⊤ x = S.tailScale ^ 2 *
+lemma orbitBound_top [S.HasLevelAndSizeBounds] (x : ℝ) : S.orbitBound ⊤ x = S.tailScale ^ 2 *
     √(S.mainSecondMoment / (S.pairCountScale *
       (S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k) * x ^ 𝔰.k))) := by
   rw [orbitBound, cellRankSecondMoment, ite_eq_left (by simp), min_eq_left (by simp), mul_pow,
     ← pow_mul]
 
 /-- For admissible data, `pairCountScale` is at most the main second moment. -/
-lemma pairCountScale_le_mainSecondMoment [S.IsAdmissible] :
+lemma pairCountScale_le_mainSecondMoment [S.HasLevelAndSizeBounds] :
     S.pairCountScale ≤ S.mainSecondMoment := by
   have : Nonempty 𝔰.κ := ⟨𝔰.k₀⟩
   -- `pairCountScale ≤ identitySecondMoment ≤ τ⁻⁴⁴ mainSecondMoment`, and `τ = tailScale ≥ 1`
@@ -116,7 +118,7 @@ lemma pairCountScale_le_mainSecondMoment [S.IsAdmissible] :
 archimedean point `y` has both `y` and `γ⁻¹ y` in `boxedPoints`, and let `x = termDiscNorm γ` be the
 product of the absolute values of `termDisc γ` over the infinite places. If `1 ≤ x`, then the bound
 `orbitBound ⊤ x` allotted to an orbit of the top cell rank `ϱ + 1` is at least `b ^ (-k³ f)`. -/
-lemma IsNear.inv_pow_le_orbitBound [S.IsAdmissible] (h_near : S.IsNear γ)
+lemma IsNear.inv_pow_le_orbitBound [S.HasLevelAndSizeBounds] (h_near : S.IsNear γ)
     (h_one_le : 1 ≤ S.termDiscNorm γ) :
     (S.b ^ (𝔰.k ^ 3 * numInfPlaces E))⁻¹ ≤ S.orbitBound ⊤ (S.termDiscNorm γ) := by
   have hb : 1 ≤ S.b := S.one_le_b
@@ -166,7 +168,7 @@ frame vectors and `k` the rank of `X₀`. At an infinite place `v` let
 `s_a = S.frameScaleSq v a = (S.realM v) ^ (2 (ϱ - a)) / N` be the squared scale of the frame vector
 of index `a`. The product `s` of the `s_a` lies between `b ^ (-60 n²)` and `b ^ (46 n²)`, and
 `∏ s_a ^ (k + 2 (ϱ - a))`, the factor of `frameScaleProd` at `v`, is at most `s ^ k b ^ (92 n³)`. -/
-lemma prod_frameScaleSq_bounds [S.IsAdmissible] (v : NumberField.InfinitePlace E) :
+lemma prod_frameScaleSq_bounds [S.HasLevelAndSizeBounds] (v : NumberField.InfinitePlace E) :
     (S.b ^ (60 * 𝔰.n ^ 2))⁻¹ ≤ ∏ a : Fin 𝔰.n, S.frameScaleSq v a ∧
     ∏ a : Fin 𝔰.n, S.frameScaleSq v a ≤ S.b ^ (46 * 𝔰.n ^ 2) ∧
     ∏ a : Fin 𝔰.n, S.frameScaleSq v a ^ (𝔰.k + 2 * (𝔰.ϱ - a)) ≤
@@ -202,7 +204,7 @@ at these places, `c_G = openCellConst` is a quotient of volumes of unitary group
 `Λ = frameScaleProd` is the product over all infinite `v` and all `a ≤ ϱ` of `s ^ (k + 2 (ϱ - a))`,
 with `s = (S.realM v) ^ (2 (ϱ - a)) / N` the squared scale of the frame vector of index `a` at
 `v`. -/
-lemma pairingBoundConst_le_mul [S.IsAdmissible] :
+lemma pairingBoundConst_le_mul [S.HasLevelAndSizeBounds] :
     S.pairingBoundConst ≤ 2 ^ (𝔰.k * numInfPlaces E) * S.tailScale * (card S.BesselCoord ^ 2 /
       (S.besselDegree * 𝔰.openCellConst ^ numInfPlaces E * S.frameScaleProd ^ 2)) := by
   have hb : 1 ≤ S.b := S.one_le_b
@@ -267,7 +269,7 @@ lemma pairingBoundConst_le_mul [S.IsAdmissible] :
     (mul_le_mul_of_nonneg_left (pow_le_tailScale h_exponent) (by positivity))
       (div_nonneg (sq_nonneg _) (mul_nonneg (mul_nonneg h_degree.le (by positivity)) (sq_nonneg _)))
 
-/-- For admissible data (`S.IsAdmissible`), `2 ^ (k f) n_p M ^ (2 ϱ f k) ≤ τ a_* vol(Ô) ^ n`, where
+/-- For admissible data (`S.HasLevelAndSizeBounds`), `2 ^ (k f) n_p M ^ (2 ϱ f k) ≤ τ a_* vol(Ô) ^ n`, where
 `n = 𝔰.n = ϱ + 1`. Here `k` is the rank of `X₀`, `f` is the number of infinite places,
 `τ = tailScale = b ^ (k f / 4)` for the size parameter `b`, `M = p₀ p₁` is the level and
 `vol(Ô) = volÔ E = 2 ^ f / √|disc E|`. With `R̄₀` the reduced image of the Bessel subgroup, `n_X`
@@ -275,7 +277,7 @@ the number of classes and `N = -h(z, z)` the prime `S.N`, `n_p = pairCountScale`
 `#R̄₀ n_X N ^ (-k f)`, and `a_* = scaledSiegelConst` is `#R̄₀ n_X` times
 `unipotentOrder = M ^ (f ϱ (2 k + 2 ϱ + 1))` times `siegelConst = (π ^ k / ((k - 1)! N ^ k)) ^ f
 |disc E| ^ (1 / 4) vol(Ô) ^ k`. -/
-lemma two_pow_mul_pairCountScale_mul_le [S.IsAdmissible] :
+lemma two_pow_mul_pairCountScale_mul_le [S.HasLevelAndSizeBounds] :
     2 ^ (𝔰.k * numInfPlaces E) * (S.pairCountScale * S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k)) ≤
       S.tailScale * (S.scaledSiegelConst * volÔ E ^ 𝔰.n) := by
   -- With `x = 200 f k rd` we have `x ^ 1000 ≤ b`, so `x ^ (4 k f) ≤ τ`. This absorbs the powers of
@@ -331,7 +333,7 @@ lemma two_pow_mul_pairCountScale_mul_le [S.IsAdmissible] :
 mainSecondMoment / (pairCountScale M ^ (2 ϱ f k))`. Here `ν` is `unipotentCovolume`, `τ` is
 `tailScale`, `M` is the level, `ϱ` is the number of hyperbolic planes, `k` is the rank of `X₀` and
 `f` is the number of infinite places. -/
-lemma pairingBoundConst_le [S.IsAdmissible] :
+lemma pairingBoundConst_le [S.HasLevelAndSizeBounds] :
     S.pairingBoundConst ≤ (S.unipotentCovolume * S.tailScale ^ 2 / 2) ^ 2 *
       (S.mainSecondMoment / (S.pairCountScale * S.M ^ (2 * 𝔰.ϱ * numInfPlaces E * 𝔰.k))) := by
   -- The bound `scaledSiegelConst_le` joins `pairingBoundConst_le_mul` and
@@ -355,7 +357,7 @@ lemma pairingBoundConst_le [S.IsAdmissible] :
       grw [pairingBoundConst_le_mul]
       exact le_of_eq (by ring)
     _ ≤ 2 * S.tailScale ^ 2 * S.unipotentCovolume ^ 2 * S.mainSecondMoment := by
-      grw [two_pow_mul_pairCountScale_mul_le, IsAdmissible.scaledSiegelConst_le, h_small]
+      grw [two_pow_mul_pairCountScale_mul_le, HasLevelAndSizeBounds.scaledSiegelConst_le, h_small]
       exact le_of_eq (by field_simp; ring)
     _ ≤ _ := by
       have h_eight : 8 ≤ S.tailScale ^ 2 := by
@@ -366,12 +368,12 @@ lemma pairingBoundConst_le [S.IsAdmissible] :
       nlinarith [mul_le_mul_of_nonneg_left h_eight
         (by positivity : 0 ≤ S.tailScale ^ 2 * S.unipotentCovolume ^ 2)]
 
-/-- Let the data be admissible (`S.IsAdmissible`), let `γ` be rational, and let `x = termDiscNorm γ`
+/-- Let the data be admissible (`S.HasLevelAndSizeBounds`), let `γ` be rational, and let `x = termDiscNorm γ`
 be the product of the absolute values of `termDisc γ` over the infinite places. If `1 ≤ x`, then the
 product over the infinite places `v` of the open-cell bounds `pairingBoundSq` at `S.ratToInf γ v` is
 at most `(ν σ / 2)²`. Here `ν` is `unipotentCovolume`, and `σ = orbitBound ⊤ x` is the value at `x`
 of the bound `orbitBound` for an orbit of the top cell rank `⊤ = ϱ + 1`. -/
-lemma prod_pairingBoundSq_le [S.IsAdmissible] (h_one_le : 1 ≤ S.termDiscNorm γ) :
+lemma prod_pairingBoundSq_le [S.HasLevelAndSizeBounds] (h_one_le : 1 ≤ S.termDiscNorm γ) :
     ∏ v : NumberField.InfinitePlace E,
         pairingBoundSq (S.ratToInf γ v) (S.besselSystem v).deg S.frameBoxRadius
           (card (S.besselSystem v).Index) ≤
@@ -395,7 +397,7 @@ lemma prod_pairingBoundSq_le [S.IsAdmissible] (h_one_le : 1 ≤ S.termDiscNorm �
         Real.sq_sqrt (div_nonneg h_const (by positivity))]
       ring
 
-end New.Filling
+end New.BesselSeriesData
 
 end OrbitBound
 

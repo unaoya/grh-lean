@@ -15,7 +15,7 @@ public import Lib.LocalGL.Shintani.LabelCharacters
 public import New.ThetaLift.AuxiliaryPair
 public import New.Lattice.Heights
 public import New.NumberTheory.Size.PrimeSumBounds
-public import New.LowerBound.FalseLifts.PeriodVanishing
+public import New.LowerBound.FalseLifts.PeriodVanishing -- shake: keep
 public import New.ThetaLift.HeckeValues.AlgebraicPartJetBounds
 public import New.LowerBound.HeckeValues.UntwistedLiftNormHeight
 public import New.ThetaLift.HeckeValues.AlgebraicPartIntegrality

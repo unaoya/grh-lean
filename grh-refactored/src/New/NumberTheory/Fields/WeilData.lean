@@ -1,8 +1,8 @@
 module
 
-public import Lib.ClassField.Global.CMSplittingCharacters
+public import Lib.ClassField.Global.CMSplittingCharacters -- shake: keep
 public import Lib.Weil.Construction.AlgebraicMultiplier
-public import New.NumberTheory.Fields.PrimeDecomposition
+public import New.NumberTheory.Fields.SplitPrimePlaces
 
 /-!
 # Weil data of the CM field E = K(ζ) and the number s₀
@@ -10,16 +10,12 @@ public import New.NumberTheory.Fields.PrimeDecomposition
 Let `K = ℚ(√-d) ⊆ ℂ` and `E = P.E s = K(ζ)`, with `ζ` a primitive root of unity of order `q₁`;
 `star` is complex conjugation on `E`. The infinite places `v` of `E` form a group isomorphic to
 `Gal(E/K)` and to `(ℤ/q₁)ˣ`, and `v • w` is the pullback of a finite place `w` along the
-automorphism `P.galOfPlace s v`. This file describes the places of `E` above a prime
-`p ≡ 1` mod `q₁ d` and builds the Weil data of `E`. From the idele α of these data it defines the
+automorphism `P.galOfPlace s v`. This file builds the Weil data of `E`. From the idele α it defines the
 number s₀ = `New.Parameters.vacuumRoot`, a root of `(chiFin α)⁻¹`, and computes the absolute
 values of its conjugates over `K`.
 
 ## Main definitions and results
 
-* `New.Parameters.q_eq_of_modEq_one`, `New.Parameters.nonempty_infinitePlace_equiv_finPlace`: for
-  `p ≡ 1` mod `q₁ d` the places above `p` have norm `p`. If `a ∈ 𝓞 E` has `a ā = p c` with `c : ℕ`
-  prime to `p`, those that divide `a` are in bijection with the infinite places.
 * `New.Parameters.α`: the idele with component 1/P'(ζ) at the places that divide
   `New.Parameters.betaKInE` and 1 elsewhere.
 * `New.Parameters.instWeilDataE`: the Weil data, with ȷ = −1/√−d.
@@ -41,139 +37,6 @@ Notions from other files:
 @[expose] public section
 
 noncomputable section
-
-namespace New.Parameters
-
-/-!
-## Places above a prime congruent to `1` modulo `q₁ d`
-
-Such a prime `p` has trivial Frobenius element.
--/
-
-section SplitPrimes
-
-open NumberField IsDedekindDomain HeightOneSpectrum Ideal
-
-variable {P : Parameters} {s p : ℕ} [hp : Fact p.Prime]
-
-/-- Let `p ≡ 1` modulo `q₁ d` be prime and `w` a place of `E` above `p`. An infinite place `v`, read
-as an element of `Gal(E/K)`, fixes `w` if and only if it is the identity. -/
-lemma smul_eq_self_iff_eq_one {v : P.Φ s} {w : FinPlace (P.E s)}
-    (hp_mod : p ≡ 1 [MOD P.q₁ s * P.d]) (hp_mem : (p : 𝓞 (P.E s)) ∈ w.asIdeal) :
-    v • w = w ↔ v = 1 := by
-  rw [smul_eq_self_iff_exists_frobElem_pow hp_mem (not_dvd_q₁_mul_d_of_modEq_one hp_mod),
-    frobElem_eq_one hp_mod]
-  simp
-
-/-- If `p ≡ 1` modulo `q₁ d` is prime, every finite place `w` of `E` above `p` has absolute norm
-`w.q = p`. -/
-lemma q_eq_of_modEq_one {w : FinPlace (P.E s)} (hp_mod : p ≡ 1 [MOD P.q₁ s * P.d])
-    (hp_mem : (p : 𝓞 (P.E s)) ∈ w.asIdeal) : w.q = p := by
-  rw [q_eq_pow_orderOf_frobElem hp_mem (not_dvd_q₁_mul_d_of_modEq_one hp_mod),
-    frobElem_eq_one hp_mod, orderOf_one,
-    pow_one]
-
-/-- Let `E = P.E s`, the field generated over `K` by a primitive `P.q₁ s`-th root of unity. Let `w`
-be a finite place of `E` above a prime `p ≡ 1` modulo `P.q₁ s * P.d`. Let `a` in `𝓞 E` satisfy
-`a * star a = p * c`, with `c` a natural number prime to `p`. Then `w` contains exactly one of `a`
-and `star a`. -/
-lemma star_mem_iff_notMem {w : FinPlace (P.E s)} (hp_mod : p ≡ 1 [MOD P.q₁ s * P.d])
-    (hp_mem : (p : 𝓞 (P.E s)) ∈ w.asIdeal) {a : 𝓞 (P.E s)} {c : ℕ}
-    (h_norm : a * star a = p * c) (h_coprime : p.Coprime c) :
-    star a ∈ w.asIdeal ↔ a ∉ w.asIdeal := by
-  have norm_mem : a * star a ∈ w.asIdeal := by simpa [h_norm] using mul_mem_right _ _ hp_mem
-  refine ⟨fun h_star h_mem ↦ ?_, (w.isPrime.mem_or_mem norm_mem).resolve_left⟩
-  -- if both `a` and `star a` lie in `w`, then `p * c` and hence `p` lie in `w ^ 2`
-  have h_sq : (p * c : 𝓞 (P.E s)) ∈ w.asIdeal ^ 2 := by
-    simpa [← h_norm, sq] using mul_mem_mul h_mem h_star
-  rcases w.isPrime.mem_pow_mul _ h_sq with hp_sq | hc_mem
-  · exact natCast_notMem_sq hp_mem (not_dvd_q₁_mul_d_of_modEq_one hp_mod) hp_sq
-  · exact w.isPrime.notMem_of_isCoprime_of_mem h_coprime.cast hp_mem hc_mem
-
-/-- Let `E = P.E s`, the field generated over `K = ℚ(√-d)` by a primitive `P.q₁ s`-th root of unity.
-Let `p ≡ 1` modulo `P.q₁ s * P.d` be prime. Let `a` in `𝓞 E` satisfy `a * star a = p * c`, with `c`
-a natural number prime to `p`. A finite place `w` of `E` above `p` that divides `a` divides it
-exactly once: `w.intValuation a = exp (-1)`. -/
-lemma intValuation_eq_of_mul_star {w : FinPlace (P.E s)} (hp_mod : p ≡ 1 [MOD P.q₁ s * P.d])
-    (hp_mem : (p : 𝓞 (P.E s)) ∈ w.asIdeal) {a : 𝓞 (P.E s)} {c : ℕ}
-    (h_norm : a * star a = p * c) (h_coprime : p.Coprime c) (ha_mem : a ∈ w.asIdeal) :
-    w.intValuation a = WithZero.exp (-1) := by
-  -- in `a * star a = p * c`, both `star a` and `c` are units at `w`
-  have val_star : w.intValuation (star a) = 1 := by
-    rwa [intValuation_eq_one_iff, star_mem_iff_notMem hp_mod hp_mem h_norm h_coprime, not_not]
-  have val_c : w.intValuation c = 1 :=
-    intValuation_eq_one_iff.2 (w.isPrime.notMem_of_isCoprime_of_mem h_coprime.cast hp_mem)
-  calc w.intValuation a = w.intValuation (a * star a) := by simp [val_star]
-    _ = w.intValuation p := by simp [h_norm, val_c]
-    _ = WithZero.exp (-1) := intValuation_natCast_eq_exp_neg_one hp_mem
-      (not_dvd_q₁_mul_d_of_modEq_one hp_mod)
-
-/-- Let `E = P.E s`, the field generated over `K` by a primitive `P.q₁ s`-th root of unity. Let `w`
-be a finite place of `E` above a prime `p ≡ 1` modulo `P.q₁ s * P.d`. Let `u` and `v` be infinite
-places in `P.Φ s`, read as elements of `Gal(E/K)`. If `v • w` is `u • w` or its conjugate
-`star (u • w)`, then `u = v`. -/
-lemma eq_of_smul_eq_or_smul_eq_star {u v : P.Φ s} {w : FinPlace (P.E s)}
-    (hp_mod : p ≡ 1 [MOD P.q₁ s * P.d]) (hp_mem : (p : 𝓞 (P.E s)) ∈ w.asIdeal)
-    (huv : v • w = u • w ∨ v • w = star (u • w)) : u = v := by
-  -- `u⁻¹ * v` sends `u • w` to `v • w`; it cannot conjugate `u • w`, and fixes it only if trivial
-  have hp_mem_smul : (p : 𝓞 (P.E s)) ∈ (u • w).asIdeal :=
-    mem_asIdeal_smul_iff.2 (by simpa using hp_mem)
-  have inv_mul_smul_smul : (u⁻¹ * v) • u • w = v • w := by
-    simp [HeightOneSpectrum.ext_iff, Ideal.ext_iff, galOfPlaceInt, smul_smul]
-  rw [← inv_mul_smul_smul, smul_eq_self_iff_eq_one hp_mod hp_mem_smul, inv_mul_eq_one] at huv
-  exact huv.resolve_right (smul_ne_star hp_mod hp_mem_smul)
-
-/-- Let `E = P.E s`, and let `p ≡ 1` modulo `P.q₁ s * P.d` be prime. Let `a` in `𝓞 E` satisfy
-`a * star a = p * c`, where `star` is complex conjugation and `c` is a natural number prime to `p`.
-Then the infinite places of `E` (the type `P.Φ s`) are in bijection with the finite places above `p`
-that contain `a`. -/
-lemma nonempty_infinitePlace_equiv_finPlace (hp_mod : p ≡ 1 [MOD P.q₁ s * P.d]) {a : 𝓞 (P.E s)}
-    {c : ℕ} (h_norm : a * star a = p * c) (h_coprime : p.Coprime c) :
-    Nonempty
-      (P.Φ s ≃ {w : FinPlace (P.E s) // a ∈ w.asIdeal ∧ (p : 𝓞 (P.E s)) ∈ w.asIdeal}) := by
-  classical
-  -- Fix `w` above `p` and send `v` to the one of `v • w`, `star (v • w)` that contains `a`.
-  obtain ⟨w, hw⟩ : ∃ w : FinPlace (P.E s), (p : 𝓞 (P.E s)) ∈ w.asIdeal :=
-    FinPlace.exists_natCast_mem (P.E s) p
-  have p_mem (v : P.Φ s) : (p : 𝓞 (P.E s)) ∈ (v • w).asIdeal :=
-    mem_asIdeal_smul_iff.2 (by simpa using hw)
-  have star_iff (v : P.Φ s) : a ∈ (star (v • w)).asIdeal ↔ a ∉ (v • w).asIdeal := by
-    rw [mem_star_place, star_mem_iff_notMem hp_mod (p_mem v) h_norm h_coprime]
-  let place (v : P.Φ s) : FinPlace (P.E s) := if a ∈ (v • w).asIdeal then v • w else star (v • w)
-  have place_cases (v : P.Φ s) : place v = v • w ∨ place v = star (v • w) := ite_eq_or_eq _ _ _
-  have place_mem (v : P.Φ s) : a ∈ (place v).asIdeal ∧ (p : 𝓞 (P.E s)) ∈ (place v).asIdeal := by
-    by_cases ha_mem : a ∈ (v • w).asIdeal
-    · rw [show place v = v • w from ite_eq_left ha_mem]
-      exact ⟨ha_mem, p_mem v⟩
-    · rw [show place v = star (v • w) from ite_eq_right ha_mem, star_iff, mem_star_place,
-        star_natCast]
-      exact ⟨ha_mem, p_mem v⟩
-  refine ⟨.ofBijective (fun v ↦ ⟨place v, place_mem v⟩) ⟨fun u v huv ↦ ?_, fun w' ↦ ?_⟩⟩
-  · -- `place u = place v` makes `v • w` equal to `u • w` or to its conjugate
-    have place_eq : place u = place v := congrArg Subtype.val huv
-    have h_or : v • w = u • w ∨ v • w = star (u • w) := by
-      rcases place_cases u with hu | hu
-      · rcases place_cases v with hv | hv
-        · exact .inl (by rw [← hu, place_eq, hv])
-        · exact .inr (by rw [← hu, place_eq, hv, star_star])
-      · rcases place_cases v with hv | hv
-        · exact .inr (by rw [← hu, place_eq, hv])
-        · exact .inl (star_injective (by rw [← hu, place_eq, hv]))
-    exact eq_of_smul_eq_or_smul_eq_star hp_mod hw h_or
-  · -- `w'` is `v • w` or its conjugate for some `v`, and `a` lies in just one of the two
-    obtain ⟨w', ha_mem, hp_mem⟩ := w'
-    let := Fintype.ofFinite Gal(P.E s/ℚ)
-    obtain ⟨order, -, h_order⟩ := ValuationPairOps.exists_fullOrder Gal(P.E s/ℚ)
-    let v := primeOrbitPlace order w w'
-    rcases primeOrbitPlace_spec order h_order hw hp_mem with h_v | h_v
-    · have h_mem : a ∈ (v • w).asIdeal := by rwa [h_v]
-      exact ⟨v, Subtype.ext ((ite_eq_left h_mem).trans h_v)⟩
-    · have h_mem : a ∈ (star (v • w)).asIdeal := by rwa [h_v]
-      exact ⟨v, Subtype.ext ((ite_eq_right ((star_iff v).1 h_mem)).trans h_v)⟩
-
-end SplitPrimes
-
-end New.Parameters
 
 /-!
 ## The idele α and the Weil data of E
@@ -387,6 +250,12 @@ noncomputable def zetaCorrectionUnit (P : Parameters) (s : ℕ) (y : P.E s) : (�
   ((isUnit_norm P.K).1 (show IsUnit (RingOfIntegers.norm P.K η) from hn ▸ isUnit_one)).unit ^
     P.zetaExponent s y
 
+/-- The correction unit as an element of `E` is the correction base to the exponent of `y`. -/
+lemma zetaCorrectionUnit_coe (y : P.E s) :
+    (P.zetaCorrectionUnit s y : P.E s) =
+      (P.zetaCorrectionBase s).val ^ P.zetaExponent s y := by
+  simp [zetaCorrectionUnit]
+
 /-- For parameters `P` and a level `s`, every root of unity of the CM field `E = P.E s = K(ζ)`,
 with `K = ℚ(√-d)`, is `δ / δ̄` for a unit `δ` of norm `1` over `K`. Here `star` is complex
 conjugation, and the norm is written as the product, over the infinite places `w` of `E`, of the
@@ -401,7 +270,6 @@ lemma zetaCorrectionUnit_spec (y : P.E s) (hy : IsOfFinOrder y) :
   have hm : P.q₁ s = 4 * m := (Nat.mul_div_cancel' hd).symm
   let η := P.zetaCorrectionBase s
   have hη_val : η.val = P.ζ s ^ m * (P.ζ s - 1) := rfl
-  have hη_norm : Algebra.norm P.K η.val = 1 := zetaCorrectionBase_norm
   have hi_sq : P.ζ s ^ m * P.ζ s ^ m = -1 := by
     rw [← pow_add]
     exact (isPrimitiveRoot_zeta.pow (NeZero.pos _) (by omega)).eq_neg_one_of_two_right
@@ -411,11 +279,11 @@ lemma zetaCorrectionUnit_spec (y : P.E s) (hy : IsOfFinOrder y) :
   have hη_star : P.ζ s * star η.val = η.val := by
     rw [hη_val, star_mul', hi_star, star_sub, star_one, star_zeta]
     linear_combination -P.ζ s ^ m * mul_inv_cancel₀ (isPrimitiveRoot_zeta.ne_zero (ne (P.q₁ s)))
-  have hδ_val : ((P.zetaCorrectionUnit s y : (𝓞 (P.E s))ˣ) : P.E s) = η.val ^ k := by
-    simp [zetaCorrectionUnit, η, k]
   refine ⟨?_, ?_⟩
-  · rw [prod_phi_eq_norm, hδ_val, map_pow, hη_norm, one_pow, OneMemClass.coe_one]
-  · rw [hδ_val, ← hk, star_pow, ← mul_pow, hη_star]
+  · rw [prod_phi_eq_norm, zetaCorrectionUnit_coe, map_pow, zetaCorrectionBase_norm,
+      one_pow, OneMemClass.coe_one]
+  · have h_unit : (P.zetaCorrectionUnit s y : P.E s) = η.val ^ k := zetaCorrectionUnit_coe y
+    rw [h_unit, ← hk, star_pow, ← mul_pow, hη_star]
 
 /-- Let `α = P.α s` be the finite idele of `E` whose component is `1 / P'(ζ)` at the places dividing
 `betaKInE = (1 + √-d) / 2` and `1` elsewhere. At every finite place `w` of `E`, the order of

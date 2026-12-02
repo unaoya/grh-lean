@@ -160,9 +160,8 @@ lemma triangleGLCard_eq_mul_levelIndex (D : Data P) (j : ℕ) (ϑ : D.MFoldTwist
     D.triangleGLCard false ϑ j = D.triangleLevelFactor j * levelIndex ϑ false 0 j := by
   let R₀ : Type := (D.triangleModulus false ϑ).ResidueRing
   let R : Type := (gridModulus ϑ).ResidueRing
-  -- The level at `Y_j` is trivial by definition.
   have h_index : levelIndex ϑ false 0 j = card (GL (D.Y j) R) :=
-    congrArg Nat.cast (Subgroup.index_bot.trans Nat.card_eq_fintype_card)
+    levelIndex_eq_card_GL_twisted (ϑ := ϑ) j
   -- The reduction from `𝔪` to `𝔪₀` is onto and local, so it keeps the share of invertible
   -- matrices, which is the mean of their indicator.
   have h_share : (D.triangleGLCard false ϑ j : ℂ) / card R₀ ^ card (D.Y j) ^ 2 =
@@ -249,6 +248,29 @@ lemma gridKernel_zero_true_eq_star (D : Data P) :
     D.gridKernel false 0 0 true = star (D.gridKernel false 0 0 false) :=
   (isConjKernelPair_gridKernel ⟨D.m.zero_le, D.m.zero_le⟩ false).right
 
+/-- The conjugate of the trivial-twist diagonal period, with the form on the added line's
+space supplied first. It is conjugate-linear in that form and linear in the form on `Y₀`. -/
+noncomputable def conjugateDiagonalPeriod (D : Data P)
+    (g : GInf D.E (D.gridSigns true 0 0 0)) :
+    D.GridForm true 0 0 →ₗ⋆[ℂ]
+      ((D.gridSpace 0 false 0 0).Form (D.gridKernel false 0 0 false) →ₗ[ℂ] ℂ) :=
+  (diagonalPeriodForm 1 zero_le g ∘ₛₗ conjForm D.gridKernel_zero_true_eq_star).flip.compr₂ₛₗ
+    (starLinearEquiv ℂ).toLinearMap
+
+/-- For the trivial twist, Petersson pairing after translation of the restriction is the diagonal
+period of the conjugate form on `Y₀`. -/
+lemma petersson_gridRestriction_eq_diagonalPeriodForm (D : Data P)
+    (g : GInf D.E (D.gridSigns true 0 0 0))
+    (y : (D.gridSpace 0 false 0 0).Form (D.gridKernel false 0 0 false))
+    (F : D.GridForm true 0 0) :
+    (D.spaceY 0).petersson y.val
+      (fun x : G D.E (D.signsY 0) ↦ F
+        (Mul.mul (α := G D.E (D.gridSigns true 0 0 0))
+          (G.reindex (.refl (D.Y 0 ⊕ Unit)) D.gridSigns_true_zero.symm (.sum (x, 1))) (g, 1))) =
+    diagonalPeriodForm 1 zero_le g (conjForm D.gridKernel_zero_true_eq_star y) F := by
+  simp [petersson, periodPairing]
+  rfl
+
 /-- The period with a form `φ` on `Ỹ^0_0`, as a functional of the forms `y` on `Y₀`, is a Petersson
 product. The chosen places are the prime divisors of `π_M = D.piM`, and `J_M = D.chosenLevel` is the
 group of integral points that reduce to `1` at them. The family `(D.levelPlaces ϑ).placeAt` adds the
@@ -263,19 +285,33 @@ noncomputable def diagonalPeterssonFunctional (D : Data P)
   let ρ := (D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 false)
   have he_cusp : IsCuspKernel 0 (D.gridKernel false 0 0 false) :=
     (isConjKernelPair_gridKernel ⟨D.m.zero_le, D.m.zero_le⟩ false).left
-  have he_star : D.gridKernel false 0 0 true = star (D.gridKernel false 0 0 false) :=
-    D.gridKernel_zero_true_eq_star
   letI : IsSmoothRep ρ := ⟨fun y ↦ by
     obtain ⟨K, hK⟩ := y.2.exists_level
     filter_upwards [K.mem_nhds_one] with k hk using Subtype.ext (funext (hK k hk))⟩
   letI : Module.Finite ℂ (levelSpace ρ D.chosenLevel) :=
     finite_levelSpace he_cusp ⟨D.chosenLevel, isOpen_levelOf⟩
-  let conjPeriod := (diagonalPeriodForm 1 zero_le g ∘ₛₗ conjForm he_star).flip.compr₂ₛₗ
-    (starLinearEquiv ℂ).toLinearMap
   LinearMap.applyₗ 1 ∘ₗ LinearMap.adjoint.toLinearMap ∘ₛₗ
-      conjPeriod.domRestrict₁₂ (D.GridLevelForm 0) (D.PrincipalForm (D.spaceY 0))
+    (D.conjugateDiagonalPeriod g).domRestrict₁₂ (D.GridLevelForm 0) (D.PrincipalForm (D.spaceY 0))
 
-/-- The diagonal Petersson functional represents the pairing with the diagonal period form. -/
+/-- At the chosen level the inner product against the diagonal Petersson map is the conjugate
+diagonal period. This is the adjoint evaluation defining the map. -/
+lemma diagonalPeterssonFunctional_inner (D : Data P)
+    (g : GInf D.E (D.gridSigns true 0 0 0)) (φ : D.GridLevelForm 0)
+    (y : D.PrincipalForm (D.spaceY 0)) :
+    innerₛₗ ℂ (D.diagonalPeterssonFunctional g φ).val y.val = D.conjugateDiagonalPeriod g φ y.val := by
+  let ρ := (D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 false)
+  have he_cusp : IsCuspKernel 0 (D.gridKernel false 0 0 false) :=
+    (isConjKernelPair_gridKernel ⟨D.m.zero_le, D.m.zero_le⟩ false).left
+  have : IsSmoothRep ρ := ⟨fun y ↦ by
+    obtain ⟨K, hK⟩ := y.2.exists_level
+    filter_upwards [K.mem_nhds_one] with k hk using Subtype.ext (funext (hK k hk))⟩
+  have : Module.Finite ℂ (levelSpace ρ D.chosenLevel) :=
+    finite_levelSpace he_cusp ⟨D.chosenLevel, isOpen_levelOf⟩
+  simpa [diagonalPeterssonFunctional, -diagonalPeriodForm] using!
+    ((D.conjugateDiagonalPeriod g φ).domRestrict (levelSpace ρ D.chosenLevel)).adjoint_inner_left y 1
+
+/-- The Petersson product with `D.diagonalPeterssonFunctional g φ` is the diagonal period
+at `g` of the conjugate of `y` and `φ`, for each twist whose level fixes `y`. -/
 lemma diagonalPeterssonFunctional_spec (D : Data P)
     (g : GInf D.E (D.gridSigns true 0 0 0)) :
     let periodRepr := D.diagonalPeterssonFunctional g
@@ -284,40 +320,21 @@ lemma diagonalPeterssonFunctional_spec (D : Data P)
           (levelOf (D.levelPlaces ϑ).placeAt ⊥),
         (D.gridSpace 0 false 0 0).petersson y (periodRepr φ).val =
           diagonalPeriodForm ϑ zero_le g (conjForm D.gridKernel_zero_true_eq_star y) φ := by
-  -- `periodRepr φ` represents the functional `conjPeriod φ`, the conjugate of the period, on the
-  -- finite-dimensional space of forms of level `J_M`. For `y` of level `𝔪₀`, translation by `J_M`
-  -- changes neither side of the identity, so `y` may be replaced by its mean over `J_M`.
+  -- Averaging over the chosen level leaves both pairings unchanged.
   let ρ := (D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 false)
-  have he_cusp : IsCuspKernel 0 (D.gridKernel false 0 0 false) :=
-    (isConjKernelPair_gridKernel ⟨D.m.zero_le, D.m.zero_le⟩ false).left
-  have he_star : D.gridKernel false 0 0 true = star (D.gridKernel false 0 0 false) :=
-    D.gridKernel_zero_true_eq_star
+  have he_star := D.gridKernel_zero_true_eq_star
   have : IsSmoothRep ρ := ⟨fun y ↦ by
     obtain ⟨K, hK⟩ := y.2.exists_level
     filter_upwards [K.mem_nhds_one] with k hk using Subtype.ext (funext (hK k hk))⟩
-  have : Module.Finite ℂ (levelSpace ρ D.chosenLevel) :=
-    finite_levelSpace he_cusp ⟨D.chosenLevel, isOpen_levelOf⟩
-  let conjPeriod := (diagonalPeriodForm 1 zero_le g ∘ₛₗ conjForm he_star).flip.compr₂ₛₗ
-    (starLinearEquiv ℂ).toLinearMap
+  let conjPeriod := D.conjugateDiagonalPeriod g
   have conjPeriod_apply (φ : D.GridForm true 0 0) (y) :
       conjPeriod φ y = star (diagonalPeriodForm 1 zero_le g (conjForm he_star y) φ) := rfl
   let periodRepr : D.GridLevelForm 0 →ₗ[ℂ] levelSpace ρ D.chosenLevel :=
-    LinearMap.applyₗ 1 ∘ₗ LinearMap.adjoint.toLinearMap ∘ₛₗ
-      conjPeriod.domRestrict₁₂ (D.GridLevelForm 0) (levelSpace ρ D.chosenLevel)
-  -- `periodRepr φ` is the value at `1` of the adjoint of the functional `conjPeriod φ`.
-  have h_repr (φ : D.GridLevelForm 0) (y : levelSpace ρ D.chosenLevel) :
-      innerₛₗ ℂ (periodRepr φ).1 y = conjPeriod φ y := by
-    simpa [-diagonalPeriodForm] using!
-      ((conjPeriod φ).domRestrict (levelSpace ρ D.chosenLevel)).adjoint_inner_left y 1
-  change ∀ (φ : D.GridLevelForm 0) (ϑ : D.MFoldTwist),
-        ∀ y ∈ levelSpace ((D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 false))
-          (levelOf (D.levelPlaces ϑ).placeAt ⊥),
-        (D.gridSpace 0 false 0 0).petersson y (periodRepr φ) =
-          diagonalPeriodForm ϑ zero_le g (conjForm D.gridKernel_zero_true_eq_star y) φ
+    D.diagonalPeterssonFunctional g
   refine fun φ ϑ y hy ↦ star_injective ?_
   have h_petersson (u : Gf D.E (D.GridIndex false 0 0)) (hu : u ∈ D.chosenLevel) :
       innerₛₗ ℂ (periodRepr φ).1 (ρ u y) =
-        star ((D.gridSpace 0 false 0 0).petersson y (periodRepr φ)) := by
+        star ((D.gridSpace 0 false 0 0).petersson y (periodRepr φ).val) := by
     have h_fix : ρ u (periodRepr φ).1 = (periodRepr φ).1 :=
       ((periodRepr φ).2 ⟨u, hu⟩).trans (one_smul ℂ (periodRepr φ).1)
     simpa [ρ, h_fix] using! inner_formRep u (periodRepr φ).1 y
@@ -348,7 +365,9 @@ lemma diagonalPeterssonFunctional_spec (D : Data P)
   calc
     _ = innerₛₗ ℂ (periodRepr φ).1 (compactMean ρ D.chosenLevel y) :=
       (map_compactMean_of_const _ h_petersson).symm
-    _ = conjPeriod φ (compactMean ρ D.chosenLevel y) := h_repr φ ⟨_, compactMean_mem_levelSpace y⟩
+    _ = conjPeriod φ (compactMean ρ D.chosenLevel y) :=
+      D.diagonalPeterssonFunctional_inner g φ
+        ⟨_, compactMean_mem_levelSpace (ρ := ρ) (H := D.chosenLevel) y⟩
     _ = _ := map_compactMean_of_const _ h_period
 
 /-- Put `m = D.m` and `𝔪 = gridModulus ϑ`. Let `S` be a tuple of matrices modulo `𝔪`, one for each

@@ -6,30 +6,30 @@ public import New.PoincareMap.Terms.Cells.Link
 # Links, lifts and gauges of a term
 
 The data are `S : New.Filling`, and terms are rational elements `γ` of the unitary group
-`New.Filling.G`. The frame is `f = (e₁, …, e_ϱ, z)`, `A` is the span of the `e_a` and `X₀` that of
+`New.BesselSeriesData.G`. The frame is `f = (e₁, …, e_ϱ, z)`, `A` is the span of the `e_a` and `X₀` that of
 the `x_i`. `S.frameProducts γ` is the matrix of products of `f` with `γ f`, and `S.HasCellRank j γ`
-says that `γ` has cell rank `j`. `New.Filling.minorNorm j γ` is the absolute norm of the leading
+says that `γ` has cell rank `j`. `New.BesselSeriesData.minorNorm j γ` is the absolute norm of the leading
 `j × j` minor of `S.frameProducts γ`, scaled by a power of `N` when `j = ϱ + 1`.
 
 ## Main definitions and results
 
-* `New.Filling.gram_linkForm_eq_zero_of_le_link`: the link is isotropic for `S.linkForm`.
-* `New.Filling.linkMetric` is a totally positive form (`New.Filling.linkMetric_posDef`), and
-  `New.Filling.linkDiscSq` is the squared discriminant of a lattice for it.
-* `New.Filling.HasIntegralLifts`: the predicate that the columns of an adelic matrix are images
+* `New.BesselSeriesData.gram_linkForm_eq_zero_of_le_link`: the link is isotropic for `S.linkForm`.
+* `New.BesselSeriesData.linkMetric` is a totally positive form (`New.BesselSeriesData.linkMetric_posDef`), and
+  `New.BesselSeriesData.linkDiscSq` is the squared discriminant of a lattice for it.
+* `New.BesselSeriesData.HasIntegralLifts`: the predicate that the columns of an adelic matrix are images
   under `New.linkMatrix γ` of vectors of `h_c Λ₀` that are adelic combinations of rational vectors
   orthogonal to `A` and `γ A`.
-* `New.Filling.paddedLeading`: the first `j` rows of a matrix, completed by rows of `1`; its
-  determinant is the leading minor of order `j` (`New.Filling.det_paddedLeading`). For the matrix
+* `New.BesselSeriesData.paddedLeading`: the first `j` rows of a matrix, completed by rows of `1`; its
+  determinant is the leading minor of order `j` (`New.BesselSeriesData.det_paddedLeading`). For the matrix
   `S.frameProducts γ` its inverse gives the vectors that `f` and `γ f` share
-  (`New.Filling.HasCellRank.sharedFrameCoords_spec`).
-* `New.Filling.isotropicRowsIndex`, `New.Filling.torsionIndex`: two lattice indices.
+  (`New.BesselSeriesData.HasCellRank.sharedFrameCoords_spec`).
+* `New.BesselSeriesData.isotropicRowsIndex`, `New.BesselSeriesData.torsionIndex`: two lattice indices.
   `New.submoduleIndex M M'` is the index of `M ⊓ M'` in `M'`,
   `New.colLattice` a column span.
-* `New.Filling.subframeMinor`: the minor `δ_*(γ)` of the products of the subframe vectors with
+* `New.BesselSeriesData.subframeMinor`: the minor `δ_*(γ)` of the products of the subframe vectors with
   their images under `γ`.
-* `New.Filling.minorGauge`, `New.Filling.maxGauge`: the gauges of a term.
-  `New.Filling.IsNearRepresentative` marks the kept terms, and `New.Filling.IsNearTermAt` selects
+* `New.BesselSeriesData.minorGauge`, `New.BesselSeriesData.maxGauge`: the gauges of a term.
+  `New.BesselSeriesData.IsNearRepresentative` marks the kept terms, and `New.BesselSeriesData.IsNearTermAt` selects
   the terms that are counted.
 
 Notions from other files:
@@ -37,9 +37,9 @@ Notions from other files:
   `γ A`; `New.linkMatrix γ` is the matrix of the map that sends `t` to this pair.
 * `New.framePair γ`: the matrix `(f | γ f)` of the two frames; `New.isotropicFramePair γ` is its
   part `(A | γ A)`.
-* `New.Filling.Classes`: the classes `c` of a finite double coset space of `U(X₀)`; `h_c` is the
+* `New.BesselSeriesData.Classes`: the classes `c` of a finite double coset space of `U(X₀)`; `h_c` is the
   representative of `c`, and `S.translateByClassReps c c' γ` is `h_c⁻¹ γ h_c'`.
-* `New.Filling.classCoord`: `S.classCoord c` takes rational coordinates to coordinates in the
+* `New.BesselSeriesData.classCoord`: `S.classCoord c` takes rational coordinates to coordinates in the
   basis of `h_c Λ₀`, in which the middle Gram matrix is `S.latticeMiddle`; in rational coordinates
   it is `S.ratMiddle = diag(1, -N)`, and `S.linkForm` is the form `diag(T, -T)` for this matrix `T`.
 * `New.genIndex`: the generalised index `[a]` of an adele `a`; it is `0` for a non-unit.
@@ -53,21 +53,23 @@ noncomputable section
 ## Forms on pairs of middle coordinates, lifts, and isotropy of the link
 
 The space has the basis `e_a`; `x_i`, `z`; `e*_a` (`New.Shape.BesselIndex`) and Gram matrix
-`New.Filling.ratGram`: `ϱ` hyperbolic pairs around the middle block
+`New.BesselSeriesData.ratGram`: `ϱ` hyperbolic pairs around the middle block
 `T = S.ratMiddle E = diag(1, -N)`.
 
-* `New.Filling.dotProduct_linkMetric_mulVec`: `linkMetric` is the mean of the products of the two
+* `New.BesselSeriesData.dotProduct_linkMetric_mulVec`: `linkMetric` is the mean of the products of the two
   images in `X₀ ⊥ E z⁺`, where `z⁺` has norm `N`. On the link it is the form of `X₀ ⊥ E z⁺` on the
-  first image, that under `linkSource` (`New.Filling.linkMetric_form_of_mem_link`).
-* `New.linkMatrix` is the map to pairs; `New.Filling.gram_linkMatrix_mul` expresses forms on pairs
-  through `New.Filling.ratGram`.
+  first image, that under `linkSource` (`New.BesselSeriesData.linkMetric_form_of_mem_link`).
+* `New.linkMatrix` is the map to pairs; `New.BesselSeriesData.gram_linkMatrix_mul` expresses forms on pairs
+  through `New.BesselSeriesData.ratGram`.
 -/
 
 section LinkLifts
 
 open Matrix Module ComplexOrder Fintype RingHom Finset Algebra
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {σ τ : Type}
 
@@ -109,7 +111,7 @@ lemma liouville_gram [Fintype σ] [Fintype τ]
 of `t` be orthogonal to `A` and `γ A`, and those of `t'` to `A` and `γ' A`. Then the pairs
 `linkMatrix γ * t` and `linkMatrix γ' * t'` have, for the form `diag(a T, -b T)`, the product
 `a h(t, t') - b h(t, γ γ'⁻¹ t')`. -/
-lemma gram_linkMatrix_mul {S : Filling E 𝔰} {γ γ' : S.G E} {t : Matrix 𝔰.BesselIndex σ E}
+lemma gram_linkMatrix_mul {S : BesselSeriesData E 𝔰} {γ γ' : S.G E} {t : Matrix 𝔰.BesselIndex σ E}
     {t' : Matrix 𝔰.BesselIndex τ E} (ht : (isotropicFramePair γ)ᴴ * S.ratGram * t = 0)
     (ht' : (isotropicFramePair γ')ᴴ * S.ratGram * t' = 0) (a b : E) :
     (linkMatrix γ * t)ᴴ * (a • S.ratMiddle E).fromBlocks 0 0 (-b • S.ratMiddle E) *
@@ -143,7 +145,7 @@ lemma gram_linkMatrix_mul {S : Filling E 𝔰} {γ γ' : S.G E} {t : Matrix 𝔰
 the pairs of middle coordinates (those in `X₀ ⊕ E z`) of `t` and `γ⁻¹ t`, for `t` orthogonal to `A`
 and `γ A`. Two matrices `v`, `u` with columns in the link are orthogonal for the form
 `S.linkForm = diag(T, -T)`, where `T = S.ratMiddle E` is the Gram matrix of `X₀ ⊕ E z`. -/
-lemma gram_linkForm_eq_zero_of_le_link [Fintype τ] [DecidableEq τ] {S : Filling E 𝔰} {γ : S.G E}
+lemma gram_linkForm_eq_zero_of_le_link [Fintype τ] [DecidableEq τ] {S : BesselSeriesData E 𝔰} {γ : S.G E}
     {v : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) τ E} [Fintype σ]
     {u : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) σ E}
     (hv : colSpan v ≤ link γ) (hu : colSpan u ≤ link γ) : vᴴ * S.linkForm * u = 0 := by
@@ -156,7 +158,7 @@ lemma gram_linkForm_eq_zero_of_le_link [Fintype τ] [DecidableEq τ] {S : Fillin
   change star (v.col i) ⬝ᵥ S.linkForm *ᵥ u.col j = 0
   exact mem_link_iff_orthogonal.1 huj _ hvi
 
-variable [Fintype τ] [DecidableEq τ] (S : Filling E 𝔰) (c : S.Classes) {c' : S.Classes} {γ : S.G E}
+variable [Fintype τ] [DecidableEq τ] (S : BesselSeriesData E 𝔰) (c : S.Classes) {c' : S.Classes} {γ : S.G E}
   (t : Matrix 𝔰.BesselIndex σ E) (t' : Matrix 𝔰.BesselIndex τ E)
   (v : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) τ E)
 
@@ -323,7 +325,7 @@ coordinates to those of the lattice of `c`. In these the form has the Gram matri
 for the columns with the indices `g` of `framePair k = (f | k f)`. Then
 `F_g(k)ᴴ J (C t) = F_g(γ)ᴴ J₀ t` as finite adelic matrices, for every rational matrix `t` with rows
 indexed by the basis `e₁, …, e_ϱ, x_i, z, e*₁, …, e*_ϱ`. -/
-lemma framePair_translateByClassReps_mul_classCoord {S : Filling E 𝔰} {ι ρ : Type} [Fintype ι]
+lemma framePair_translateByClassReps_mul_classCoord {S : BesselSeriesData E 𝔰} {ι ρ : Type} [Fintype ι]
     [Fintype ρ] (c c' : S.Classes) (γ : S.G E) (g : ι → Fin (𝔰.ϱ + 1) ⊕ Fin (𝔰.ϱ + 1))
     (t : Matrix 𝔰.BesselIndex ρ E) :
     ((framePair (S.translateByClassReps c c' γ)).submatrix id g)ᴴ *
@@ -342,7 +344,7 @@ lemma isIntMatrix_framePair {O : Subring R} (hk : IsIntMatrix O k.val.val) :
     IsIntMatrix O (framePair k) := by
   simp [IsIntMatrix, ite_mem, hk _, Matrix.one_apply]
 
-end New.Filling
+end New.BesselSeriesData
 
 end LinkLifts
 
@@ -357,13 +359,15 @@ section GaugeDefs
 
 open NumberField Matrix Fin Pointwise
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 variable {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {𝔰 : Shape}
 
 section
 
-variable (S : Filling E 𝔰) {R : Type*} (j : Fin (𝔰.ϱ + 2)) (c : S.Classes)
+variable (S : BesselSeriesData E 𝔰) {R : Type*} (j : Fin (𝔰.ϱ + 2)) (c : S.Classes)
   (Z : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) R) (k : S.GFin)
 
 /-! ### Rows of the matrix of products -/
@@ -482,14 +486,14 @@ omit [HasPrimitiveRoot5040 E]
 /-- If `γ` has cell rank `j` (`S.HasCellRank j γ`), then `S.minorNorm j γ`, the absolute norm of the
 leading minor of order `j` of `S.frameProducts γ` (divided by a power of `N` when `j = ϱ + 1`), is
 positive. -/
-lemma HasCellRank.minorNorm_pos {S : Filling E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
+lemma HasCellRank.minorNorm_pos {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
     (h : S.HasCellRank j γ) : 0 < S.minorNorm j γ := by
   simp [minorNorm, h.leadingMinor_ne_zero, zero_lt_iff, Nat.Prime.ne_zero]
 
 /-- If `γ` has cell rank `j` for `S`, then so does `γ⁻¹`. That is, `New.NormOnePairOccursFrom j`
 holds, the leading minor `D_j` of `S.frameProducts` is nonzero, and `S.termDisc` is nonzero exactly
 when `j = ϱ+1`, for `γ⁻¹` as for `γ`. -/
-lemma HasCellRank.inv {S : Filling E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
+lemma HasCellRank.inv {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
     (h : S.HasCellRank j γ) : S.HasCellRank j γ⁻¹ := by
   -- `S.frameProducts γ⁻¹` is the conjugate transpose of `S.frameProducts γ`, so its leading minors
   -- are the conjugates, and `frameDisc`, made of the products of minors with their conjugates, does
@@ -502,13 +506,13 @@ lemma HasCellRank.inv {S : Filling E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
 /-- If `γ` has cell rank `j` (`S.HasCellRank j γ`), then `paddedLeading j (S.frameProducts γ)`, the
 first `j` rows of `S.frameProducts γ` completed by identity rows, is invertible: its product with
 its inverse is `1`. -/
-lemma HasCellRank.paddedLeading_mul_inv {S : Filling E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
+lemma HasCellRank.paddedLeading_mul_inv {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
     (h : S.HasCellRank j γ) :
     paddedLeading j (S.frameProducts γ) * (paddedLeading j (S.frameProducts γ))⁻¹ = 1 := by
   simp [h.leadingMinor_ne_zero]
 
 /-- The standard-frame coordinates of the moved column of the inverse padded matrix. -/
-noncomputable def sharedFrameCoords {S : Filling E 𝔰} (j : Fin (𝔰.ϱ + 2)) (γ : S.G E)
+noncomputable def sharedFrameCoords {S : BesselSeriesData E 𝔰} (j : Fin (𝔰.ϱ + 2)) (γ : S.G E)
     (b : Fin (𝔰.ϱ + 1)) : Fin (𝔰.ϱ + 1) → E :=
   movedFrameCoords γ ((paddedLeading j (S.frameProducts γ))⁻¹.col b)
 
@@ -518,7 +522,7 @@ with `γ f` is nonzero. The matrix `paddedLeading j Z` keeps the rows `a < j` of
 the identity elsewhere; its determinant is `D_j`, so it is invertible. For `b ≥ j`, the combination
 of the columns `frameImage γ` of `γ f` whose coefficients form column `b` of its inverse is
 `frameImage 1 *ᵥ sharedFrameCoords j γ b`, so it lies in the span of `f`. -/
-lemma HasCellRank.sharedFrameCoords_spec {S : Filling E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
+lemma HasCellRank.sharedFrameCoords_spec {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
     (h : S.HasCellRank j γ) {b : Fin (𝔰.ϱ + 1)} (hjb : j.val ≤ b.val) :
     frameImage 1 *ᵥ sharedFrameCoords j γ b =
       frameImage γ.val.val *ᵥ col (paddedLeading j (S.frameProducts γ))⁻¹ b := by
@@ -556,7 +560,7 @@ lemma HasCellRank.sharedFrameCoords_spec {S : Filling E 𝔰} {j : Fin (𝔰.ϱ 
 `D_l` the leading minors of `S.frameProducts γ`, cell rank `j` means that norm-one pairs occur from
 the index `j` on (`New.NormOnePairOccursFrom`), `D_j ≠ 0`, and that `𝗀(γ) = |D_{ϱ+1}|² - N² |D_ϱ|²`
 is nonzero exactly when `j = ϱ + 1`. -/
-lemma HasCellRank.unique {S : Filling E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
+lemma HasCellRank.unique {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
     (h : S.HasCellRank j γ) {j' : Fin (𝔰.ϱ + 2)} (h' : S.HasCellRank j' γ) : j = j' := by
   -- Let `j < j'`. Then `j' ≤ ϱ`, as the top rank is decided by `𝗀 ≠ 0`. The shared vector at the
   -- index `j' - 1` gives a relation between the columns of the leading block of order `j'`, whose
@@ -600,7 +604,7 @@ lemma HasCellRank.unique {S : Filling E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G 
 
 end
 
-end New.Filling
+end New.BesselSeriesData
 
 end GaugeDefs
 
@@ -608,7 +612,7 @@ end GaugeDefs
 ## The hermitian form against a moved frame
 
 Let `k` be an isometry and `n` a vector orthogonal to `f` and `k f`.
-`New.Filling.isotropicRows_conjTranspose_mul_eq` expresses the conjugate transpose of the first `ϱ`
+`New.BesselSeriesData.isotropicRows_conjTranspose_mul_eq` expresses the conjugate transpose of the first `ϱ`
 rows of the frame Gram matrix of `k`, applied to the `e`-coordinates of `n`, through the form `T` on
 the middle parts.
 -/
@@ -623,7 +627,7 @@ both frames `f` and `k f`: to `A` and `k A`, and to `z` and `k z`. Then the adjo
 rows of the matrix `T.frameGram k` of products of `f` with `k f`, times minus the `e_a`-coordinates
 `n.toRows₁` of `n`, is the matrix of `T`-products of the middle coordinates `frameMiddle k` of `k f`
 with the middle coordinates `n.toRows₂.toRows₁` of `n`. -/
-lemma New.Filling.isotropicRows_conjTranspose_mul_eq {R σ : Type*} [CommRing R] [StarRing R]
+lemma New.BesselSeriesData.isotropicRows_conjTranspose_mul_eq {R σ : Type*} [CommRing R] [StarRing R]
     {𝔰 : Shape} {T : 𝔰.Form R} {k : T.G} {n : Matrix 𝔰.BesselIndex σ R}
     (h_isotropic : (isotropicFramePair k)ᴴ * T.splitGram * n = 0)
     (h_z : zRowBlockDiagonal T * linkMatrix k * n = 0) :
@@ -671,12 +675,14 @@ lemma New.det_updateRow_of_mulVec_eq_single {R n : Type*} [CommRing R] [Fintype 
     _ = r ⬝ᵥ y * B.det := by
         rw [← dotProduct_mulVec, h_col, dotProduct_smul, smul_eq_mul, mul_comm]
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape}
 
 /-- The leading minors for `γ⁻¹` are the conjugates of those for `γ`, so their norms agree. -/
-lemma minorNorm_inv {S : Filling E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} :
+lemma minorNorm_inv {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} :
     S.minorNorm j γ⁻¹ = S.minorNorm j γ := by
   simp [minorNorm, leadingMinor, ← conjTranspose_submatrix, abs_norm_eq_prod_norm_sq]
 
@@ -687,7 +693,7 @@ root of unity. Let `N = S.N` be the prime of the data `S`. Let `γ` have cell ra
 `γ f`. Keep the rows `a < j` and the last row (index `𝔰.top`) of `Z`, and put rows of the identity
 matrix for the others. The absolute value of the norm to `ℚ` of the determinant is
 `N ^ (2 r) * S.minorNorm j γ`. -/
-lemma HasCellRank.abs_norm_det_updateRow_paddedLeading {S : Filling E 𝔰} {j : Fin (𝔰.ϱ + 2)}
+lemma HasCellRank.abs_norm_det_updateRow_paddedLeading {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)}
     {γ : S.G E} [HasPrimitiveRoot5040 E] (h : S.HasCellRank j γ) :
     |(Algebra.norm ℚ ((paddedLeading j (S.frameProducts γ)).updateRow 𝔰.top
         (S.frameProducts γ 𝔰.top)).det : ℝ)| =
@@ -725,7 +731,7 @@ minor `D_j` of order `j` of `Z` is nonzero, and `j = ϱ + 1` exactly when `S.ter
 the absolute norm of `S.subframeMinor j γ`, the minor of `Z` on the first `j` rows and columns and
 the last one, is `N ^ (2 r) * S.minorNorm j γ`. Here `N = S.N` is the prime of the data `S`, and
 `S.minorNorm j γ` is the absolute norm of `D_j`, divided by `N ^ (2 r)` when `j = ϱ + 1`. -/
-lemma HasCellRank.abs_norm_subframeMinor {S : Filling E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
+lemma HasCellRank.abs_norm_subframeMinor {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
     [HasPrimitiveRoot5040 E] (hγ : S.HasCellRank j γ) :
     |(Algebra.norm ℚ (S.subframeMinor j γ) : ℝ)| = S.N ^ (2 * numInfPlaces E) * S.minorNorm j
       γ := by
@@ -746,7 +752,7 @@ products of the frame `f = (e₁, …, e_ϱ, z)` with `k f`; `S.isotropicRowsInd
 the lattice that they span, of the lattice spanned by the first `j` of them. Then the gauge
 `𝗀♯ = S.minorGauge j c c' γ` is `N ^ r * S.minorNorm j γ` divided by the product of these indices at
 `k` and at `k⁻¹`. -/
-lemma HasCellRank.minorGauge_eq {S : Filling E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
+lemma HasCellRank.minorGauge_eq {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
     [HasPrimitiveRoot5040 E] (hγ : S.HasCellRank j γ) (c c' : S.Classes) :
     S.minorGauge j c c' γ = S.N ^ numInfPlaces E * S.minorNorm j γ /
       (S.isotropicRowsIndex j (S.translateByClassReps c c' γ) *
@@ -767,7 +773,7 @@ larger of `N ^ r * S.minorNorm j γ` and `S.termDiscNorm γ`, the product of the
 products of the frame `f = (e₁, …, e_ϱ, z)` with `k f`; `S.isotropicRowsIndex j k` is the index, in
 the lattice that they span, of the lattice spanned by the first `j` of them. Then
 `S.maxGauge j c c' γ` is `m` divided by the product of these indices at `k` and at `k⁻¹`. -/
-lemma HasCellRank.maxGauge_eq {S : Filling E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
+lemma HasCellRank.maxGauge_eq {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
     [HasPrimitiveRoot5040 E] (hγ : S.HasCellRank j γ) (c c' : S.Classes) :
     S.maxGauge j c c' γ = (S.termDiscNorm γ ⊔ S.N ^ numInfPlaces E * S.minorNorm j γ) /
       (S.isotropicRowsIndex j (S.translateByClassReps c c' γ) *
@@ -779,7 +785,7 @@ lemma HasCellRank.maxGauge_eq {S : Filling E 𝔰} {j : Fin (𝔰.ϱ + 2)} {γ :
     obtain rfl : j = ⊤ := hγ.unique (hasCellRank_last h_disc)
     simp [isotropicRowsIndex_top]
 
-end New.Filling
+end New.BesselSeriesData
 
 end LastRow
 

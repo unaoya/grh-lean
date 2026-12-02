@@ -1,42 +1,46 @@
 ## grh-snapshot：integral_forms_long_of_signedIndexAtLe の直接の入力
 
-根 `integral_forms_long_of_signedIndexAtLe`（LowerBound.Twist.LongForms:191）。根の閉包（New の中の辺）：New の宣言 8794。直接使う New の宣言 74、Lib・Mathlib の宣言 20。
+根 `integral_forms_long_of_signedIndexAtLe`（LowerBound.TheoremC:52）。根の閉包（New の中の辺）：New の宣言 6146。直接使う New の宣言 82、Lib・Mathlib の宣言 20。
 
 | 入力 | 場所 | 種類 | 閉包（New） | この入力だけ | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | sharpnessVacuumScale_spec | exists_isRegularFamily | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `heightLe_liftDeterminant_ratio` | LowerBound.ComparisonHeights.LiftVolumeHeight:791 | thm | 5866 | 3920 | ○ | ○ | ○ |  | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d (liftDeterminantRatioLogError - k directionAmount)`. |
-| `exists_isRegularFamily` | GoodTwists.FitTwistsExist:562 | thm | 3442 | 1890 |  |  |  | ○ | **Twists with few congruences.** All data `D` have a regular family of `m`-fold twists `θ κ`, one for each pair `κ` of a prime `ℓ` and an isomorphism `ℂ ≃ ℚ̄_ℓ`. |
-| `exists_span_isAuxiliaryForm_eq_top` | LowerBound.Twist.LongForms:67 | thm | 2422 | 552 | ○ |  |  |  | **Auxiliary forms.** There are an integer `e` and numbers `γ ϑ ≠ 0`, for the `m`-fold twists `ϑ`, such that `γ 1 = 1`, the absolute value of `γ ϑ` is the norm `ϑ.normQ` of the modulus of `ϑ` to the power `e / 2` times the numbers `D.turnRat |
-| `heightLe_chainDeterminant_one_div` | LowerBound.Twist.LongForms:159 | thm | 1394 | 95 |  |  |  |  | **The inverse ratio.** Let the family of `m`-fold twists `ξ_ι = θ ι`, one for each `ι : ℂ ≃ ℚ̄_p`, have small ratios, and suppose that for `1 ≤ j ≤ m` the family `D.liftDeterminant 1 j / D.liftDeterminant ξ_ι j` of quotients of Gram determi |
-| `injective_lift_targetLattice` | LowerBound.Twist.TargetLatticeVolume:28 | thm | 1165 | 1 |  |  |  |  | For every `m`-fold twist `ϑ`, the map `D.targetLattice.lift ϑ` is injective on the target forms `D.TargetForm`. |
-| `normSqAt_targetLattice` | ThetaLift.TargetLattice:84 | thm | 621 | 1 |  |  |  |  | Let `y` be a target form, `σ ∈ Aut ℂ`, and `φ = Θ₁ y` the lift of `y` to an algebraic form on `Y_m` for the trivial twist, of level `K`. |
-| `targetLattice` | ThetaLift.TargetLattice:45 | def・主張 | 610 | 4 |  |  |  |  | The target forms `D.TargetForm` as a twisted lattice. |
-| `IsAuxiliaryForm.normSqAt_lift_le` | LowerBound.Twist.LongForms:61 | thm | 579 | 1 |  |  |  |  |  |
-| `IsAuxiliaryForm.smul_lift_mem_integralForm` | LowerBound.Twist.LongForms:57 | thm | 579 | 1 |  |  |  |  |  |
-| `IsAuxiliaryForm` | LowerBound.Twist.LongForms:51 | inductive | 578 | 1 |  |  |  |  | A target form `y` is auxiliary for the scalars `γ ϑ`, one for each `m`-fold twist `ϑ`, if its lifts `γ ϑ • D.Θ ϑ y` are integral at primes not dividing `ϑ.normQ` and every conjugate of its lift `D.Θ 1 y` has squared norm at most `exp B`. |
-| `Θ` | ThetaLift.Chain.RowChainLift:28 | def | 571 | 86 |  |  |  |  | The map ι_ϑ (`New.Data.lowerChainAtLevel`) restricted to the target forms, that is to the good forms on Y₀. |
-| `IsRegularFamily.toHasSmallRatios` | GoodTwists.Statement:117 | thm | 561 | 1 |  |  |  |  |  |
-| `IsRegularFamily` | GoodTwists.Statement:114 | inductive | 560 | 51 |  |  |  |  | A family of `m`-fold twists `θ ι`, one for each prime `ℓ` and `ι : ℂ ≃ ℚ̄_ℓ`, is regular if it has small ratios (`HasSmallRatios`) and, for `1 ≤ j ≤ m`, the `j`-th powers `(θ ι).powTwist j` have denominators within the budget `denominatorBu |
+| `exists_isRegularFamily` | LowerBound.RegularFamily:25 | thm | 3502 | 1943 |  |  |  | ○ | At every prime and embedding, the members of the family satisfy the specified local allowances for inverse ratios, projections to all lifts and main-pair pairings. |
+| `heightLe_liftDeterminant_ratio` | LowerBound.LiftDeterminantHeight:79 | thm | 2829 | 1141 | ○ | ○ | ○ |  | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d (liftDeterminantRatioLogError - k directionAmount)`. |
+| `span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer` | LowerBound.AuxiliaryFormSpanning:43 | thm | 2476 | 443 | ○ |  |  |  | The normalized first-path scalar is nonzero, is one at the trivial twist, and has the prescribed modulus. |
+| `exists_firstPathPeriodTransfer` | LowerBound.AuxiliaryForms.SpanningForms:437 | thm | 1479 | 11 |  |  |  |  | The analytic period transfer provides the factors and the proportionality at the restriction point. |
+| `heightLe_chainDeterminant_one_div` | LowerBound.ChainDeterminantHeight:46 | thm | 1453 | 96 |  |  |  |  | **The inverse ratio.** Let the family of `m`-fold twists `ξ_ι = θ ι`, one for each `ι : ℂ ≃ ℚ̄_p`, have small ratios, and suppose that for `1 ≤ j ≤ m` the family `D.liftDeterminant 1 j / D.liftDeterminant ξ_ι j` of quotients of Gram determi |
+| `injective_lift_targetLattice` | LowerBound.ChainDeterminants.TargetLatticeVolume:28 | thm | 1200 | 1 |  |  |  |  | For every `m`-fold twist `ϑ`, the map `D.targetLattice.lift ϑ` is injective on the target forms `D.TargetForm`. |
+| `IsFirstPathPeriodTransfer` | LowerBound.AuxiliaryForms.SpanningForms:431 | def | 791 | 224 |  |  |  |  | The proportionality at the fixed restriction point after the period transfer. |
+| `normSqAt_targetLattice` | ThetaLift.TargetLattice:84 | thm | 625 | 1 |  |  |  |  | Let `y` be a target form, `σ ∈ Aut ℂ`, and `φ = Θ₁ y` the lift of `y` to an algebraic form on `Y_m` for the trivial twist, of level `K`. |
+| `targetLattice` | ThetaLift.TargetLattice:45 | def・主張 | 614 | 4 |  |  |  |  | The target forms `D.TargetForm` as a twisted lattice. |
+| `IsAuxiliaryForm.normSqAt_lift_le` | LowerBound.AuxiliaryFormSpanning:34 | thm | 582 | 1 |  |  |  |  |  |
+| `IsAuxiliaryForm.smul_lift_mem_integralForm` | LowerBound.AuxiliaryFormSpanning:30 | thm | 582 | 1 |  |  |  |  |  |
+| `IsAuxiliaryForm` | LowerBound.AuxiliaryFormSpanning:24 | inductive | 581 | 1 |  |  |  |  | A target form `y` is auxiliary for the scalars `γ ϑ`, one for each `m`-fold twist `ϑ`, if its lifts `γ ϑ • D.Θ ϑ y` are integral at primes not dividing `ϑ.normQ` and every conjugate of its lift `D.Θ 1 y` has squared norm at most `exp B`. |
+| `Θ` | ThetaLift.Chain.RowChainLift:28 | def | 574 | 69 |  |  |  |  | The map ι_ϑ (`New.Data.lowerChainAtLevel`) restricted to the target forms, that is to the good forms on Y₀. |
+| `IsRegularFamily.toHasSmallRatios` | GoodTwists.Statement:85 | thm | 548 | 1 |  |  |  |  |  |
+| `IsRegularFamily` | GoodTwists.Statement:83 | inductive | 547 | 41 |  |  |  |  | A family satisfying the three local bounds: one for the inverse ratio, one for the projection to all lifts, and one for the pairings at the main pairs. |
 
-閉包が 500 未満の入力（61）：`Data`（45）、`ChosenPlace`（54）、`E`（47）、`HasSmallRatios.coprime`（93）、`HasSmallRatios.heightLe_inv_rpow_mul_prod_turnRatio`（333）、`LiftIndex`（47）、`MFoldTwist`（61）、`MFoldTwist.toTwist`（62）、`PrincipalForm`（91）、`RowIndex`（55）、`TameChar.normQ`（56）、`TargetForm`（280）、`Twist.toTameChar`（58）、`Y`（57）、`auxiliaryFormLogNormSqBound`（50）、`auxiliaryScalarInverseNormSqHeightBound`（51）、`chainDeterminantRatioScalarLogBound`（51）、`chosenGL`（68）、`chosenLevel`（56）、`chosenPlace`（55）、`columnsY`（66）、`e₀`（79）、`hasGap_signsY_paramW`（195）、`instDecidableEqRowIndex`（56）、`instFiniteComplexSubtypeFormERowIndexOfHCParamWMemSubmodulePrincipalForm`（131）、`instFintypeRowIndex`（56）、`instNumberFieldE`（48）、`instOneMFoldTwist`（63）、`lastEntry`（58）、`lastLevelChar`（175）、`lastResidueLevel`（148）、`levelPlaces`（129）、`liftDeterminantRatioLogError`（65）、`m`（46）、`mainAmount`（66）、`paramW`（80）、`principalRep`（159）、`signsY`（82）、`spaceY`（263）、`t`（47）、`targetDim`（281）、`towerExp`（46）、`turnRatio`（207）、`x₁`（47）、`HeightLe`（4）、`HeightLe.mono`（5）、`HeightLe.pow`（9）、`Parameters`（1）、`Parameters.instCMTypeE`（23）、`Parameters.instFieldE`（8）、`PrimePadicIso`（1）、`PrimePadicIso.iso`（3）、`PrimePadicIso.place`（4）、`PrimePadicIso.prime`（2）、`TwistedLattice.CovolumeLe`（17）、`TwistedLattice.SignedIndexAtLe`（15）、`TwistedLattice.covolume_add_index_nonneg_of_signedIndexAtLe`（47）、`TwistedLattice.normSqAt`（17）、`TwistedLattice.volume`（12）、`decEqBlockIndex`（2）、`instFintypeBlockIndex`（2）
+閉包が 500 未満の入力（67）：`Data`（45）、`ChosenPlace`（54）、`E`（47）、`HasAbsUpToNormPower`（65）、`HasAbsUpToSomeNormPower`（66）、`HasSmallRatios.coprime`（91）、`HasSmallRatios.heightLe_inv_rpow_mul_prod_turnRatio`（393）、`LiftIndex`（47）、`MFoldTwist`（61）、`MFoldTwist.toTwist`（62）、`PrincipalForm`（91）、`RowIndex`（55）、`TameChar.normQ`（56）、`TargetForm`（283）、`Twist.toTameChar`（58）、`Y`（57）、`auxiliaryFormLogNormSqBound`（50）、`auxiliaryScalarInverseNormSqHeightBound`（51）、`chainDeterminantRatioScalarLogBound`（51）、`chosenGL`（68）、`chosenLevel`（56）、`chosenPlace`（55）、`columnsY`（66）、`e₀`（79）、`firstPathScalarRatio`（64）、`hasGap_signsY_paramW`（195）、`instDecidableEqRowIndex`（56）、`instFiniteComplexSubtypeFormERowIndexOfHCParamWMemSubmodulePrincipalForm`（131）、`instFintypeRowIndex`（56）、`instNumberFieldE`（48）、`instOneMFoldTwist`（63）、`lastEntry`（58）、`lastLevelChar`（176）、`lastResidueLevel`（148）、`levelPlaces`（129）、`liftDeterminantRatioLogError`（65）、`m`（46）、`mainAmount`（66）、`paramW`（80）、`principalRep`（159）、`regularDenominatorBound`（82）、`regularProjectionLogBound`（81）、`regularRatioLogBound`（61）、`signsY`（82）、`spaceY`（266）、`t`（47）、`targetDim`（284）、`towerExp`（46）、`turnRatio`（210）、`x₁`（47）、`HeightLe`（4）、`HeightLe.mono`（5）、`HeightLe.pow`（9）、`Parameters`（1）、`Parameters.instCMTypeE`（23）、`Parameters.instFieldE`（8）、`PrimePadicIso`（1）、`PrimePadicIso.iso`（3）、`PrimePadicIso.place`（4）、`PrimePadicIso.prime`（2）、`TwistedLattice.CovolumeLe`（17）、`TwistedLattice.SignedIndexAtLe`（15）、`TwistedLattice.covolume_add_index_nonneg_of_signedIndexAtLe`（47）、`TwistedLattice.normSqAt`（17）、`TwistedLattice.volume`（12）、`decEqBlockIndex`（2）、`instFintypeBlockIndex`（2）
 
 目印：`Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`、`CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`、`sharpnessVacuumScale_spec`、`exists_isRegularFamily`
 
 ### 入力どうしの重なり（閉包の共通部分の New の宣言の数）
 
-|  | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 `heightLe_liftDeterminant_ratio` | — | 1542 | 1536 | 974 | 837 | 505 | 505 | 480 | 480 | 480 | 475 | 561 | 560 |
-| 2 `exists_isRegularFamily` | 1542 | — | 1160 | 902 | 782 | 452 | 452 | 427 | 427 | 427 | 422 | 560 | 560 |
-| 3 `exists_span_isAuxiliaryForm_eq_top` | 1536 | 1160 | — | 1159 | 1150 | 603 | 603 | 578 | 578 | 578 | 571 | 431 | 431 |
-| 4 `heightLe_chainDeterminant_one_div` | 974 | 902 | 1159 | — | 1146 | 596 | 596 | 576 | 576 | 576 | 571 | 508 | 508 |
-| 5 `injective_lift_targetLattice` | 837 | 782 | 1150 | 1146 | — | 614 | 610 | 577 | 577 | 577 | 571 | 425 | 425 |
-| 6 `normSqAt_targetLattice` | 505 | 452 | 603 | 596 | 614 | — | 610 | 577 | 577 | 577 | 571 | 413 | 413 |
-| 7 `targetLattice` | 505 | 452 | 603 | 596 | 610 | 610 | — | 577 | 577 | 577 | 571 | 413 | 413 |
-| 8 `normSqAt_lift_le` | 480 | 427 | 578 | 576 | 577 | 577 | 577 | — | 578 | 578 | 571 | 412 | 412 |
-| 9 `smul_lift_mem_integralForm` | 480 | 427 | 578 | 576 | 577 | 577 | 577 | 578 | — | 578 | 571 | 412 | 412 |
-| 10 `IsAuxiliaryForm` | 480 | 427 | 578 | 576 | 577 | 577 | 577 | 578 | 578 | — | 571 | 412 | 412 |
-| 11 `Θ` | 475 | 422 | 571 | 571 | 571 | 571 | 571 | 571 | 571 | 571 | — | 409 | 409 |
-| 12 `toHasSmallRatios` | 561 | 560 | 431 | 508 | 425 | 413 | 413 | 412 | 412 | 412 | 409 | — | 560 |
-| 13 `IsRegularFamily` | 560 | 560 | 431 | 508 | 425 | 413 | 413 | 412 | 412 | 412 | 409 | 560 | — |
+|  | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 `exists_isRegularFamily` | — | 1558 | 1168 | 875 | 933 | 807 | 489 | 453 | 453 | 427 | 427 | 427 | 422 | 547 | 547 |
+| 2 `heightLe_liftDeterminant_ratio` | 1558 | — | 1267 | 932 | 1022 | 863 | 541 | 507 | 507 | 481 | 481 | 481 | 476 | 548 | 547 |
+| 3 `span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer` | 1168 | 1267 | — | 1468 | 1207 | 1185 | 791 | 607 | 607 | 581 | 581 | 581 | 574 | 431 | 431 |
+| 4 `exists_firstPathPeriodTransfer` | 875 | 932 | 1468 | — | 927 | 923 | 791 | 494 | 494 | 474 | 474 | 474 | 472 | 406 | 406 |
+| 5 `heightLe_chainDeterminant_one_div` | 933 | 1022 | 1207 | 927 | — | 1184 | 490 | 603 | 603 | 579 | 579 | 579 | 574 | 506 | 506 |
+| 6 `injective_lift_targetLattice` | 807 | 863 | 1185 | 923 | 1184 | — | 486 | 618 | 614 | 580 | 580 | 580 | 574 | 426 | 426 |
+| 7 `IsFirstPathPeriodTransfer` | 489 | 541 | 791 | 791 | 490 | 486 | — | 467 | 467 | 467 | 467 | 467 | 465 | 391 | 391 |
+| 8 `normSqAt_targetLattice` | 453 | 507 | 607 | 494 | 603 | 618 | 467 | — | 614 | 580 | 580 | 580 | 574 | 413 | 413 |
+| 9 `targetLattice` | 453 | 507 | 607 | 494 | 603 | 614 | 467 | 614 | — | 580 | 580 | 580 | 574 | 413 | 413 |
+| 10 `normSqAt_lift_le` | 427 | 481 | 581 | 474 | 579 | 580 | 467 | 580 | 580 | — | 581 | 581 | 574 | 413 | 413 |
+| 11 `smul_lift_mem_integralForm` | 427 | 481 | 581 | 474 | 579 | 580 | 467 | 580 | 580 | 581 | — | 581 | 574 | 413 | 413 |
+| 12 `IsAuxiliaryForm` | 427 | 481 | 581 | 474 | 579 | 580 | 467 | 580 | 580 | 581 | 581 | — | 574 | 413 | 413 |
+| 13 `Θ` | 422 | 476 | 574 | 472 | 574 | 574 | 465 | 574 | 574 | 574 | 574 | 574 | — | 410 | 410 |
+| 14 `toHasSmallRatios` | 547 | 548 | 431 | 406 | 506 | 426 | 391 | 413 | 413 | 413 | 413 | 413 | 410 | — | 547 |
+| 15 `IsRegularFamily` | 547 | 547 | 431 | 406 | 506 | 426 | 391 | 413 | 413 | 413 | 413 | 413 | 410 | 547 | — |
 

@@ -7,6 +7,15 @@ public import New.PoincareMap.Series.PeriodExpansion
 
 The linear map sends each coordinate vector to the Poincaré series of its
 Bessel function. The translated Petersson products give the amplitude sums.
+
+| Symbol | Meaning |
+|---|---|
+| `𝔰` | Shape of the Hermitian space and its Bessel frame |
+| `S` | `BesselSeriesData` over the CM field `E` |
+| `S.M` | Product of the two level primes |
+| `ε` | Signs of the Hermitian form, indexed by `𝔰.BesselIndex` |
+| `signFrame` | Unitary frame identifying that form with the one of signs `ε` |
+| `T` | Set of finite places when forming a product of their completions |
 -/
 
 @[expose] public section
@@ -17,31 +26,33 @@ section PoincareSeries
 
 open MeasureTheory Matrix Complex Subgroup Finset PiLp
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 variable {E : Type} {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ}
-  [Field E] [CMType E] [HasPrimitiveRoot5040 E] [p : DiscreteSeries.UnitarySignFrame 𝔰 ε]
+  [Field E] [CMType E] [HasPrimitiveRoot5040 E] [signFrame : DiscreteSeries.UnitarySignFrame 𝔰 ε]
 
-namespace Fits
+namespace MatchesGradedSpace
 
 section Series
 
-variable {S : Filling E 𝔰} {V : Space E 𝔰.BesselIndex ε}
+variable {S : BesselSeriesData E 𝔰} {V : Space E 𝔰.BesselIndex ε}
   {l : NumberField.InfinitePlace E → HCParam ε} {kw : NumberField.InfinitePlace E → ℕ → ℕ}
   {Y : Grading V S.N 𝔰.κ (2 * 𝔰.ϱ + 1)} {η : Gf E 𝔰.κ}
   {fitScale : (𝔸f E)ˣ} {fitChange : GL 𝔰.BesselIndex (𝔸f E)}
 
-variable (X : S.Fits V l kw Y η fitScale fitChange) (a : S.Classes × S.BesselCoord)
+variable (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (a : S.Classes × S.BesselCoord)
   (φ : EuclideanSpace ℂ (S.Classes × S.BesselCoord)) (g : New.G E ε)
 
-variable {X} [S.IsAdmissible]
+variable {X} [S.HasLevelAndSizeBounds]
 
 variable (X) in
 open scoped Classical in
 /-- For admissible filling data, the linear map from source forms φ to forms of type
 `typeKernel l ε` and level `S.stdPrincipalLevel` that sends the basis vector at a to the form
 g ↦ ∑_{γ∈Γ} `X.cutBessel a` (γg). It sends φ to the Poincaré series of φ, by
-`New.Filling.Fits.coe_poincareMap`. The basis images now use the series itself in place of
+`New.BesselSeriesData.MatchesGradedSpace.coe_poincareMap`. The basis images now use the series itself in place of
 forms selected from the existence theorem. -/
 def poincareMap :
     EuclideanSpace ℂ (S.Classes × S.BesselCoord) →ₗ[ℂ]
@@ -49,13 +60,14 @@ def poincareMap :
   (basisFun 2 ℂ (S.Classes × S.BesselCoord)).constr ℂ fun a : S.Classes × S.BesselCoord ↦
     X.poincareBasisForm a
 
-omit [S.IsAdmissible] in
+omit [S.HasLevelAndSizeBounds] in
 /-- Let the hermitian space V fit the admissible filling data S (the hypothesis X), and let φ be a
 vector with coordinates φ_a indexed by pairs a = (class, Bessel coordinate). The form
 `X.poincareMap φ` on V, of type `typeKernel l ε` and level `S.stdPrincipalLevel`, is as a function
 on the adelic group the Poincaré series `X.poincareSeries φ`. Evaluation of each basis image
 now gives its defining series directly. -/
-theorem coe_poincareMap (X : S.Fits V l kw Y η fitScale fitChange) [S.IsAdmissible]
+theorem coe_poincareMap
+    (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) [S.HasLevelAndSizeBounds]
     (φ : EuclideanSpace ℂ (S.Classes × S.BesselCoord)) :
     ⇑(X.poincareMap φ : V.Form (FormKernel.ofHC l ε)) = X.poincareSeries φ := by
   -- The series of each `X.cutBessel a` is a form `y a`, and `X.poincareMap φ = ∑_a φ_a y a`.
@@ -89,11 +101,11 @@ a' = (c', i') and k in `New.stdLevel` with reduction s at the chosen places, the
 γ h_c' lies in `S.latticeStabilizer` and has reduction s, y runs over ∏_v `𝔰.G₁`,
 h_c = `S.classRep c`, β_c = `S.classCutoff c`, and W is the full Bessel function
 `S.besselFn .full`. -/
-theorem petersson_poincare {S : Filling E 𝔰} {V : Space E 𝔰.BesselIndex ε}
+theorem petersson_poincare {S : BesselSeriesData E 𝔰} {V : Space E 𝔰.BesselIndex ε}
     {l : NumberField.InfinitePlace E → HCParam ε} {kw : NumberField.InfinitePlace E → ℕ → ℕ}
     {Y : Grading V S.N 𝔰.κ (2 * 𝔰.ϱ + 1)} {η : Gf E 𝔰.κ}
     {fitScale : (𝔸f E)ˣ} {fitChange : GL 𝔰.BesselIndex (𝔸f E)}
-    {X : S.Fits V l kw Y η fitScale fitChange} [S.IsAdmissible]
+    {X : S.MatchesGradedSpace V l kw Y η fitScale fitChange} [S.HasLevelAndSizeBounds]
     (c c' : S.Classes) (i i' : S.BesselCoord) {k : stdLevel E 𝔰.BesselIndex} {s : S.ResidueGL}
     (hs : stdLevel.reduceFamily (fun w : Σ j : Fin 2, S.chosenPlaces j ↦ (w.snd : FinPlace E)) k =
       Sigma.uncurry s) :
@@ -152,21 +164,23 @@ theorem petersson_poincare {S : Filling E 𝔰} {V : Space E 𝔰.BesselIndex ε
         ofReal_mul, star_mul', Homeomorph.toMeasurableEquiv_coe, RCLike.star_def, conj_ofReal]
       exact tsum_congr fun γ ↦ by ring
 
-end Fits
+end MatchesGradedSpace
 
-end New.Filling
+end New.BesselSeriesData
 
 end PoincareSeries
 
-section Fits
+section MatchesGradedSpace
 
 open Matrix Fintype Subgroup AddChar Function Fin
 
-namespace New.Filling.Fits
+namespace New.BesselSeriesData.MatchesGradedSpace
+
+open New.Filling
 
 open DiscreteSeries
 
-variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : Filling E 𝔰}
+variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : BesselSeriesData E 𝔰}
   {ε : 𝔰.BesselIndex → ℤˣ} {l : NumberField.InfinitePlace E → HCParam ε}
   {kw : NumberField.InfinitePlace E → ℕ → ℕ} {V : Space E 𝔰.BesselIndex ε}
   {Y : Grading V S.N 𝔰.κ (2 * 𝔰.ϱ + 1)} {η : Gf E 𝔰.κ}
@@ -177,7 +191,8 @@ open MeasureTheory Measure ComplexConjugate
 variable [WeilData E]
 
 /-- The Poincaré series represents the Bessel period from the supplied local averages. -/
-theorem integral_poincareSeries_eq_period_of_average (h : S.Fits V l kw Y η fitScale fitChange) [S.IsAdmissible]
+theorem integral_poincareSeries_eq_period_of_average
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) [S.HasLevelAndSizeBounds]
     (a : NumberField.InfinitePlace E → ℝ) (x₀ : NumberField.InfinitePlace E → 𝔰.G₁)
     (u : (v : NumberField.InfinitePlace E) → EuclideanSpace ℂ (S.besselSystem v).Index)
     (h_int : ∀ v y, Integrable (besselIntegrand (l v) (S.besselSystem v).rep (x₀ v) (u v) y)
@@ -251,8 +266,8 @@ theorem integral_poincareSeries_eq_period_of_average (h : S.Fits V l kw Y η fit
       simp only [besselPeriodFunctional, F, W, g₀, t, volJ, volJ',
         Grading.sourceFn_smul_left, mul_assoc, integral_const_mul]
 
-end New.Filling.Fits
+end New.BesselSeriesData.MatchesGradedSpace
 
-end Fits
+end MatchesGradedSpace
 
 end

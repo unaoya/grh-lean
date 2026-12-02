@@ -12,7 +12,9 @@ central projection in one factor of the residue group.
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 section BesselTrace
 
@@ -22,7 +24,7 @@ open scoped Classical
 open scoped BigOperators
 
 variable {E : Type} [Field E] [CMType E] [WeilData E] {𝔰 : Shape}
-  (S : Filling E 𝔰) [ok : S.IsAdmissible]
+  (S : BesselSeriesData E 𝔰) [ok : S.HasLevelAndSizeBounds]
 
 /-- Let `S` be admissible filling data over a CM field `E` with Weil data. Let `γ` be in the Bessel
 subgroup and `k = translateByClassReps c c γ`, that is `h_c⁻¹ γ h_c` for the representative `h_c` of
@@ -153,8 +155,8 @@ off `𝖴 K(M)`. Then for `l` in the stabilizer of the lattice, `χ_M` at the co
 of the integral points of `𝖴`, read on their reductions in `Ḡ` and extended by `0`. -/
 lemma extendedBesselChar_toPlaces_eq_reducedChar {T : Finset (FinPlace E)} [T.StarStable]
     [Fact (S.ideleM⁻¹.val ∈ integralOff T)] [hInt : IntegralPlace (LocProd T)]
-    {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
-      5)}
+    {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰)}
     (hF : S.IsFillingData T F) (l : S.latticeStabilizer) :
     extendedBesselChar F.levelUnit (S.toPlaces T l) = S.reducedChar (S.reduction l) := by
   by_cases h : ∃ k : S.latticeStabilizer, k.val ∈ (S.latticeMiddle (𝔸f E)).besselU ∧
@@ -205,8 +207,8 @@ the mean of `ψ_U` over conjugates. Here `ψ_U = S.reducedChar` is the character
 by `0`. -/
 lemma integral_extendedBesselChar_conj_eq {T : Finset (FinPlace E)} [T.StarStable]
     [Fact (S.ideleM⁻¹.val ∈ integralOff T)] [hInt : IntegralPlace (LocProd T)]
-    {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
-      5)}
+    {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰)}
     (hF : S.IsFillingData T F) (l : S.latticeStabilizer) :
     ∫ y : (S.latticeMiddle (LocProd T)).G
         in unitaryLevel hInt.integers 1 (S.latticeMiddle (LocProd T)).splitGram,
@@ -269,8 +271,8 @@ the stabilizer of the lattice whose members have different reductions in `Ḡ` w
 lemma sum_sq_norm_integral_extendedBesselChar_conjugate_le {T : Finset (FinPlace E)} [T.StarStable]
     [Fact (S.ideleM⁻¹.val ∈ integralOff T)] (hT : T ⊆ S.chosenPlacesAndConj)
     [hInt : IntegralPlace (LocProd T)]
-    {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
-      5)}
+    {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰)}
     (hF : S.IsFillingData T F) {ι : Type*} [Fintype ι] {σ : ι → S.latticeStabilizer}
     (hσ : Function.Injective fun s : ι ↦ S.reduction (σ s)) :
     ∑ s : ι,
@@ -357,7 +359,7 @@ Let `ψ_U = S.reducedChar` be the additive character (`unipotentChar`) of the in
 unitriangular elements of `G`, read on their reductions in `Ḡ` and extended by `0`, and let
 `ψ_U^♮(s) = S.reducedCharMean s` be its mean over the conjugates of `s`. Then `∑ |ψ_U^♮(s)|² ≤ 2`,
 the sum being over all `s` in `Ḡ`. -/
-theorem sum_norm_reducedCharMean_sq_le [ok : S.IsAdmissible] :
+theorem sum_norm_reducedCharMean_sq_le [ok : S.HasLevelAndSizeBounds] :
     ∑ s : S.ResidueGL, ‖S.reducedCharMean s‖ ^ 2 ≤ 2 := by
   -- Work at the set `T` of the chosen places and their conjugates, with a lift `σ s` of each `s`.
   choose σ hσ using ok.reduction_surjective
@@ -444,4 +446,4 @@ lemma re_sum_coeff_mul_trace_besselTranslate_le {i : Fin 2}
 
 end BesselTrace
 
-end New.Filling
+end New.BesselSeriesData

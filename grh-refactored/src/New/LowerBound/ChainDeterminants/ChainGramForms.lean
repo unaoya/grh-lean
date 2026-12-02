@@ -666,15 +666,20 @@ theorem exists_isTriangle {P : Parameters} (D : Data P) (z : Bool) :
     D.leftTrianglePair z i n
   have h_left_pair (i n : ℕ) (h : i + n < D.m) : D.IsLeftPair z i n (Φ i n) := by
     exact D.leftTrianglePair_spec z h
-  have h_adjoint_datum (i : ℕ) (h : i + 0 < D.m) (ϑ : D.MFoldTwist) :
-      ∃ Ψ : D.EdgeDatum z ϑ 0 1, ∀ (y : D.TriangleForm z i 0) (x : D.TriangleForm z i 1),
-        ⟪x, D.triangleLift z ϑ i 0 y⟫ = ⟪D.triangleTransposedLift z ϑ i 0 (Φ i 0) Ψ x,
-          formNegEquiv _ _ y⟫ :=
-    (D.isEdgeFamily_triangleKernel z h).exists_inner_modLift_eq_inner_modTransposedLift
-      (D.gridSpace i z 0 0)
-      (D.gridSpace i z 0 (0 + 1)) (h_left_pair i 0 h) ϑ
-        (pointDatum (triangleModulus z ϑ).ResidueRing)
-  choose! Ψ₀ h_adjoint using h_adjoint_datum
+  -- The same real convolver applies to all twists in a row.
+  choose! α hα using fun (i : ℕ) (h : i + 0 < D.m) ↦
+    (h_left_pair i 0 h).exists_lift_eq_realConv
+      ((D.gridHarmonic i false (!z) (0 + i) z 0 0 0 (0 + 1)).map (starRingEnd ℂ))
+  let Ψ₀ (i : ℕ) (ϑ : D.MFoldTwist) : D.EdgeDatum z ϑ 0 1 :=
+    adjointThetaDatum (D.gridSpace i z 0 0) (D.gridSpace i z 0 1)
+      (D.triangleKernel z i 1 true) (α i) (pointDatum (triangleModulus z ϑ).ResidueRing)
+  have h_adjoint (i : ℕ) (h : i + 0 < D.m) (ϑ : D.MFoldTwist)
+      (y : D.TriangleForm z i 0) (x : D.TriangleForm z i 1) :
+      ⟪x, D.triangleLift z ϑ i 0 y⟫ = ⟪D.triangleTransposedLift z ϑ i 0 (Φ i 0) (Ψ₀ i ϑ) x,
+        formNegEquiv _ _ y⟫ :=
+    (D.isEdgeFamily_triangleKernel z h).inner_modLift_eq_inner_modTransposedLift
+      (D.gridSpace i z 0 0) (D.gridSpace i z 0 1) (h_left_pair i 0 h) (hα i h) ϑ
+      (pointDatum (triangleModulus z ϑ).ResidueRing) y x
   -- the datum of the descent at `(i, n)` is defined by recursion on `n`
   let e (ϑ : D.MFoldTwist) (i : ℕ) : ∀ n : ℕ, D.EdgeDatum z ϑ n (n + 1) :=
     D.triangleDescentDatum z ϑ (Ψ₀ i ϑ)
@@ -708,7 +713,7 @@ theorem exists_isTriangle {P : Parameters} (D : Data P) (z : Bool) :
   refine ⟨d, ⟨fun i n h ↦ ?_, fun i h ϑ y ↦ ?_, fun i h ϑ y ↦ ?_, fun i h ϑ y hy ↦ ?_⟩, ?_⟩
   · obtain ⟨β, h_comm, -⟩ := h_square i n h
     exact ⟨β, h_comm⟩
-  · -- the adjointness holds by the choice of the datum at `n = 0`
+  · -- At `n = 0` the adjoint datum uses the Petersson factor of the real convolver.
     exact h_adjoint i h ϑ (D.triangleEmbedding z i y)
   · obtain ⟨v, hv⟩ := (D.triangleNegEquiv z (i + 1)).surjective
       (d ϑ i 0 (D.triangleLift z ϑ i 0 (D.triangleEmbedding z i y)))
@@ -841,6 +846,15 @@ lemma lastLevelIndexFactors_spec {P : Parameters} (D : Data P) :
   field_simp [prod_eq_zero_iff, NeZero.ne, index_ne_zero_of_finite]
   -- The factors at the chosen places for `ϑ` and for the trivial twist agree by definition.
   ring!
+
+/-- The lifts of the lower row, weighted by the indices of their principal levels, give
+the weighted chain in the lower triangle. -/
+lemma lowerChainUpTo_eq_weightedChain {P : Parameters} (D : Data P) (ϑ : D.MFoldTwist)
+    (n : ℕ) (v : D.PrincipalForm (D.spaceY 0)) :
+    D.lowerChainUpTo ϑ n v =
+      weightedChain (D.triangleGLCard false) (D.triangleLift false) ϑ 0 n v.val := by
+  simp +unfoldPartialApp [liftY, lowerChainUpTo, ← LevelPlaces.card_GL_levelModulus]
+  rfl
 
 /-- Let m = `D.m` be the number of lifts of the data `D`, let ϑ be an m-fold twist, and let x, y be
 forms on Y₀ = `spaceY 0` fixed by J_M, the principal level at the prime divisors of `D.piM`

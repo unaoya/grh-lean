@@ -13,16 +13,18 @@ set is measurable.
 
 open NumberField
 
-namespace New.Filling
+namespace New.BesselSeriesData
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
+open New.Filling
+
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 
 /-- For admissible data the set of boxed points is measurable. -/
-lemma measurableSet_boxedPoints [S.IsAdmissible] : MeasurableSet S.boxedPoints := by
+lemma measurableSet_boxedPoints [S.HasLevelAndSizeBounds] : MeasurableSet S.boxedPoints := by
   have hD : S.IsResidueDomain S.residueDomain :=
     S.isResidueDomain_residueDomain
   refine hD.measurableSet_reducedPoints.inter ?_
   change MeasurableSet {y : InfinitePlace E → 𝔰.G₁ | ∀ v, besselLength (y v) ≤ S.b ^ (6 * 𝔰.n + 2)}
   measurability
 
-end New.Filling
+end New.BesselSeriesData

@@ -70,6 +70,11 @@ def residueEquiv (w : P) : ResField w.1 ≃+* ZMod N :=
 def reduction : O (F := LocProd P) →+* (P → ZMod N) :=
   RingHom.pi fun w : P ↦ (Λ.residueEquiv w).toRingHom.comp (residueAt w)
 
+/-- At a split place `w`, reduction is its residue map followed by the identification with
+`ZMod N`. -/
+lemma reduction_apply (x : O (F := LocProd P)) (w : P) :
+    Λ.reduction x w = Λ.residueEquiv w (residueAt w x) := rfl
+
 section
 
 /-- An integer `x` at `P` reduces to `c` modulo `N` exactly if `(x - c) / N` is integral at each
@@ -81,8 +86,7 @@ lemma reduction_eq_iff {x : O (F := LocProd P)} {c : P → ZMod N} :
   refine funext_iff.trans (forall_congr' fun w ↦ ?_)
   calc Λ.reduction x w = c w
       ↔ Λ.residueEquiv w (residueAt w (x - (c w).val)) = 0 := by
-        simp only [map_sub, map_natCast, ZMod.natCast_zmod_val, sub_eq_zero]
-        rfl
+        simp only [reduction_apply, map_sub, map_natCast, ZMod.natCast_zmod_val, sub_eq_zero]
     _ ↔ v ((x : LocProd P) w - (c w).val) < 1 :=
         (residueEquiv w).map_eq_zero_iff.trans (residueAt_eq_zero w)
     _ ↔ v (((x : LocProd P) w - (c w).val) / N) ≤ 1 := by

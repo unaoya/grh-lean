@@ -199,16 +199,14 @@ lemma eventually_one_le_norm_charpoly_eval_one {G n : Type*} [TopologicalSpace G
   filter_upwards [h_closed.compl_mem_nhds (by simpa using NNReal.coe_mono h_one_le)] with φ hφ
   simpa [eval_charpoly] using hφ
 
-/-- Let `P` be fixed parameters and `D` data for them, which determine a CM field E = `D.E`. Let
-`AbsGal D` = Gal(Ω/E) be its absolute Galois group, with Ω an algebraic closure of E. Let T be a
-continuous function from this group to n × n matrices over ℚ̄_ℓ. Let δ_i be a sequence of elements
-of the group with T(δ_i) = y^i A, and let y^j − 1 have norm one for 1 ≤ j ≤ 4n + 2. Then for some i,
-‖det(1 − T(φ))‖ ≥ 1 for all φ near δ_i. -/
-lemma eventually_rootAvoidingIndex_spec {P : Parameters} {D : Data P} {n : Type*}
-    [Fintype n] [DecidableEq n] {T : AbsGal D → Matrix n n (PadicAlgCl ℓ)} (hT : Continuous T)
-    (δ : ℕ → AbsGal D) {y : PadicAlgCl ℓ} {A : Matrix n n (PadicAlgCl ℓ)}
+/-- Let T be a continuous function from a topological space G to n × n matrices over ℚ̄_ℓ.
+Let δ_i be a sequence of points of G with T(δ_i) = y^i A, and let y^j − 1 have norm one for
+1 ≤ j ≤ 4n + 2. Then for some i, ‖det(1 − T(φ))‖ ≥ 1 for all φ near δ_i. -/
+lemma eventually_rootAvoidingIndex_spec {G n : Type*} [TopologicalSpace G]
+    [Fintype n] [DecidableEq n] {T : G → Matrix n n (PadicAlgCl ℓ)} (hT : Continuous T)
+    (δ : ℕ → G) {y : PadicAlgCl ℓ} {A : Matrix n n (PadicAlgCl ℓ)}
     (hTδ : ∀ i : ℕ, T (δ i) = y ^ i • A) (hy : ∀ j ∈ Set.Icc 1 (4 * card n + 2), ‖y ^ j - 1‖ = 1) :
-    ∀ᶠ φ : AbsGal D in nhds (δ (rootAvoidingIndex A.charpoly y)),
+    ∀ᶠ φ : G in nhds (δ (rootAvoidingIndex A.charpoly y)),
       1 ≤ ‖(T φ).charpoly.eval 1‖ := by
   exact eventually_one_le_norm_charpoly_eval_one hT δ hTδ
     (fun j hj ↦ hy j (by grind [charpoly_natDegree_eq_dim]))
@@ -235,14 +233,14 @@ lemma norm_coeff_comp_sub_charpoly_smul_lt_one {n : Type*} [Fintype n] [Decidabl
 /-- If s⁻¹ is an arithmetic Frobenius at a place `A` of `Ω` over w ∤ ℓ, that is, s is a geometric
 one, then χ(s) = ι(X₀⁻¹), where X₀ = `O.charW.frobValue r w` and ι = `ιℓ` is the fixed isomorphism
 from ℂ to ℚ̄_ℓ. -/
-lemma normalizingAvatar_eq_of_isFrob [PadicIso ℓ] {P : Parameters} {D : Data P} {r n : Type}
-    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] (O : DescentPair D.E r n)
-    {w : FinPlace D.E} {A : ClosurePlace} (hA : IsPlaceOver A w) (hℓ : ↑ℓ ∉ w.asIdeal)
-    {s : AbsGal D} (hs_inv : IsFrob A w.q s⁻¹) :
+lemma normalizingAvatar_eq_of_isFrob [PadicIso ℓ] {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E] {r n : Type}
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] (O : DescentPair E r n)
+    {w : FinPlace E} {A : ClosurePlace} (hA : IsPlaceOver A w) (hℓ : ↑ℓ ∉ w.asIdeal)
+    {s : Gal(Ω/E)} (hs_inv : IsFrob A w.q s⁻¹) :
     (normalizingAvatar O s).val = ιℓ (O.charW.frobValue r w)⁻¹ := by
   simpa using normalizingAvatar_eq_of_isFrob_inv (O := O) hA hℓ 1 (s := s) (by rwa [pow_one])
 
-variable {P : Parameters} {D : Data P} {r n : Type} [Fintype n] [DecidableEq n] [PadicIso ℓ]
+variable {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E] {r n : Type} [Fintype n] [DecidableEq n] [PadicIso ℓ]
   [Fintype r] [DecidableEq r] [Nonempty n]
 
 /-- Let `f` be a nonzero form on the definite space V of highest weight `(O.columnCount, O.detExp)`:
@@ -253,18 +251,18 @@ Assume every g in Gal(Ω/E) has eigenvalue 1 on `normalisedRep O x.galRep`, the 
 by χ. Let w ∤ ℓ be a split place of norm q where `f` has Hecke polynomial S. Then each X₀q^i with
 i < n − r is a root of S. Here X₀ = `O.charW.frobValue r w` is the inverse of χ at a geometric
 Frobenius, read in ℂ. -/
-lemma isRoot_hecke_chain {O : DescentPair D.E r n}
-    {x : Isotypic (stdSpace D.E n) (O.columnCount, O.detExp)}
-    {f : (stdSpace D.E n).AlgebraicForm (O.columnCount, O.detExp)} (hf : f ∈ x.val) (hf_ne : f ≠ 0)
-    (h_one : ∀ g : Gal(Ω/D.E), (normalisedRep O x.galRep g).val.charpoly.IsRoot 1)
-    {w : FinPlace D.E} {hw : star w ≠ w} {S : ℂ[X]} {i : ℕ} (hℓ : ↑ℓ ∉ w.asIdeal)
+lemma isRoot_hecke_chain {O : DescentPair E r n}
+    {x : Isotypic (stdSpace E n) (O.columnCount, O.detExp)}
+    {f : (stdSpace E n).AlgebraicForm (O.columnCount, O.detExp)} (hf : f ∈ x.val) (hf_ne : f ≠ 0)
+    (h_one : ∀ g : Gal(Ω/E), (normalisedRep O x.galRep g).val.charpoly.IsRoot 1)
+    {w : FinPlace E} {hw : star w ≠ w} {S : ℂ[X]} {i : ℕ} (hℓ : ↑ℓ ∉ w.asIdeal)
     (hS : HasHeckePolyAt f.val w hw S) (hi : i < O.rankDiff) :
     S.IsRoot (O.charW.frobValue r w * w.q ^ i) := by
   -- A geometric Frobenius `s⁻¹` at `w` has eigenvalue one on the normalised representation, which
   -- makes `frobValue` a root of `S`; as `‖frobValue‖ ^ 2 = w.q ^ card r`, unitarity gives the whole
   -- chain (`Patching.isRoot_chain_of_norm`).
   have hA : IsPlaceOver (placeOver w) w := w.isPlaceOver_placeOver
-  obtain ⟨s, hs⟩ : ∃ s : AbsGal D, IsFrob (placeOver w) w.q s := hA.exists_isFrob (AbsGal D)
+  obtain ⟨s, hs⟩ : ∃ s : Gal(Ω/E), IsFrob (placeOver w) w.q s := hA.exists_isFrob (Gal(Ω/E))
   have hs_inv : IsFrob (placeOver w) w.q s⁻¹⁻¹ := by rwa [inv_inv]
   -- Local-global compatibility: the Hecke polynomial kills geometric Frobenius.
   have h_compat : IsCompatibleAt f.val (card n) w x.galRep (placeOver w) :=
@@ -293,11 +291,11 @@ algebraic closure of ℚ, have the eigenvalue 1 on the twist of `x.galRep` by th
 χ = `normalizingAvatar O`. Let σ = `y.frob` be a geometric Frobenius at a split place w = `y.place`,
 w ∤ ℓ, of norm q, where `f` has Hecke polynomial H, and ι = `ιℓ` the fixed isomorphism from ℂ to
 ℚ̄_ℓ. Then ∏_{i<n−r}(X − q^i) divides H(ι⁻¹(χ(σ))⁻¹·X). -/
-lemma prod_X_sub_C_dvd_comp_of_hasHeckePolyAt {O : DescentPair D.E r n}
-    {x : Isotypic (stdSpace D.E n) (O.columnCount, O.detExp)}
-    {f : (stdSpace D.E n).AlgebraicForm (O.columnCount, O.detExp)} (hf : f ∈ x.val) (hf_ne : f ≠ 0)
-    (h_one : ∀ g : Gal(Ω/D.E), (normalisedRep O x.galRep g).val.charpoly.IsRoot 1)
-    (y : FrobeniusDatum D.E) {hw : star y.place ≠ y.place} {H : ℂ[X]} (hℓ : ↑ℓ ∉ y.place.asIdeal)
+lemma prod_X_sub_C_dvd_comp_of_hasHeckePolyAt {O : DescentPair E r n}
+    {x : Isotypic (stdSpace E n) (O.columnCount, O.detExp)}
+    {f : (stdSpace E n).AlgebraicForm (O.columnCount, O.detExp)} (hf : f ∈ x.val) (hf_ne : f ≠ 0)
+    (h_one : ∀ g : Gal(Ω/E), (normalisedRep O x.galRep g).val.charpoly.IsRoot 1)
+    (y : FrobeniusDatum E) {hw : star y.place ≠ y.place} {H : ℂ[X]} (hℓ : ↑ℓ ∉ y.place.asIdeal)
     (hH : HasHeckePolyAt f.val y.place hw H) :
     ∏ i ∈ Finset.range O.rankDiff, (X - C (y.place.q ^ i : ℂ)) ∣
       H.comp (C (ιℓ.symm (normalizingAvatar O y.frob).val)⁻¹ * X) := by
@@ -315,9 +313,9 @@ lemma prod_X_sub_C_dvd_comp_of_hasHeckePolyAt {O : DescentPair D.E r n}
 omit [Nonempty n] in
 /-- A specified quotient by the root chain has an integral normalisation with value one at
 `1`, if the attached characteristic polynomial and the residual product agree coefficientwise. -/
-lemma exists_rootChainIntegralFactor {O : DescentPair D.E r n}
-    {x : Isotypic (stdSpace D.E n) (O.columnCount, O.detExp)}
-    (y : FrobeniusDatum D.E) (hℓ : ↑ℓ ∉ y.place.asIdeal) (T : ℂ[X])
+lemma exists_rootChainIntegralFactor {O : DescentPair E r n}
+    {x : Isotypic (stdSpace E n) (O.columnCount, O.detExp)}
+    (y : FrobeniusDatum E) (hℓ : ↑ℓ ∉ y.place.asIdeal) (T : ℂ[X])
     (hT : (x.heckePolyAt y.place).comp (C (ιℓ.symm (normalizingAvatar O y.frob).val)⁻¹ * X) =
       (∏ i ∈ Finset.range O.rankDiff, (X - C (y.place.q ^ i : ℂ))) * T)
     (h_att : ∀ i : ℕ, ‖((x.galRep y.frob).val.charpoly - (x.heckePolyAt y.place).map ιℓ.toRingHom).coeff i‖ < 1)
@@ -326,13 +324,13 @@ lemma exists_rootChainIntegralFactor {O : DescentPair D.E r n}
     (h_cong : ∀ i : ℕ,
       ‖(normalisedRep O x.galRep y.frob).val.charpoly.coeff i -
         (S * ∏ j ∈ Finset.range O.rankDiff,
-          (X - C (cyclotomicInv ℓ D.E (PadicAlgCl ℓ) y.frob ^ j))).coeff i‖ < 1) :
+          (X - C (cyclotomicInv ℓ E (PadicAlgCl ℓ) y.frob ^ j))).coeff i‖ < 1) :
     ∃ e : EllAdicIntegers[X],
       HasRootChain (x.heckePolyAt y.place) (e.map (algebraMap EllAdicIntegers ℂ)) y.place.q
         (ιℓ.symm (normalizingAvatar O y.frob).val)⁻¹ O.rankDiff ∧
       e.eval 1 = 1 := by
   set B : (PadicAlgCl ℓ)[X] :=
-    ∏ j ∈ Finset.range O.rankDiff, (X - C (cyclotomicInv ℓ D.E (PadicAlgCl ℓ) y.frob ^ j))
+    ∏ j ∈ Finset.range O.rankDiff, (X - C (cyclotomicInv ℓ E (PadicAlgCl ℓ) y.frob ^ j))
   let χ : PadicAlgCl ℓ := (normalizingAvatar O y.frob).val
   let H : (PadicAlgCl ℓ)[X] := (x.heckePolyAt y.place).map ιℓ.toRingHom
   -- The same factorisation after applying ι.
@@ -372,18 +370,18 @@ holds for almost all w. If det (X − u(φ)) is congruent, coefficientwise modul
 S · ∏_{i<t} (X − c(φ)^i) with ‖S(1)‖ ≥ 1, then the rescaled Hecke polynomial H_w(X₀X) of `x`,
 X₀ = ι⁻¹(χ(φ))⁻¹, is the chain ∏_{i<t} (X − q_w^i) times a divisor of an ℓ-adically integral
 polynomial e with e(1) = 1 (`HasRootChain`). -/
-lemma eventually_exists_hasRootChain {O : DescentPair D.E r n}
-    {x : Isotypic (stdSpace D.E n) (O.columnCount, O.detExp)}
-    {f : (stdSpace D.E n).AlgebraicForm (O.columnCount, O.detExp)} (hf : f ∈ x.val) (hf_ne : f ≠ 0)
-    (h_one : ∀ g : Gal(Ω/D.E), (normalisedRep O x.galRep g).val.charpoly.IsRoot 1)
-    (h_charpoly_int : ∀ (g : Gal(Ω/D.E)) (i : ℕ),
+lemma eventually_exists_hasRootChain {O : DescentPair E r n}
+    {x : Isotypic (stdSpace E n) (O.columnCount, O.detExp)}
+    {f : (stdSpace E n).AlgebraicForm (O.columnCount, O.detExp)} (hf : f ∈ x.val) (hf_ne : f ≠ 0)
+    (h_one : ∀ g : Gal(Ω/E), (normalisedRep O x.galRep g).val.charpoly.IsRoot 1)
+    (h_charpoly_int : ∀ (g : Gal(Ω/E)) (i : ℕ),
       ‖(normalisedRep O x.galRep g).val.charpoly.coeff i‖ ≤ 1) :
-    ∀ᶠ y : FrobeniusDatum D.E in mostFrobenii D.E, ∀ S : (PadicAlgCl ℓ)[X], 1 ≤ ‖eval 1 S‖ →
+    ∀ᶠ y : FrobeniusDatum E in mostFrobenii E, ∀ S : (PadicAlgCl ℓ)[X], 1 ≤ ‖eval 1 S‖ →
       -- the characteristic polynomial at Frobenius is congruent to `S` times the chain
       (∀ i : ℕ,
         ‖(normalisedRep O x.galRep y.frob).val.charpoly.coeff i -
           (S * ∏ j ∈ Finset.range O.rankDiff,
-            (X - C (cyclotomicInv ℓ D.E (PadicAlgCl ℓ) y.frob ^ j))).coeff i‖ < 1) →
+            (X - C (cyclotomicInv ℓ E (PadicAlgCl ℓ) y.frob ^ j))).coeff i‖ < 1) →
       ∃ e : EllAdicIntegers[X],
         HasRootChain (x.heckePolyAt y.place) (e.map (algebraMap EllAdicIntegers ℂ)) y.place.q
           (ιℓ.symm (normalizingAvatar O y.frob).val)⁻¹ O.rankDiff ∧

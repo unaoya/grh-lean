@@ -167,13 +167,15 @@ open Fintype
 
 namespace New
 
-variable {S T α : Type}
+universe u v
+
+variable {S T : Type u} {α : Type v}
 
 /-! ### A block followed by j equal blocks -/
 
 /-- The disjoint union of S and j copies of T, the index type of Y_j. -/
 @[instance_reducible]
-def BlockIndex (S T : Type) : ℕ → Type
+def BlockIndex (S T : Type u) : ℕ → Type u
   | 0 => S
   | j + 1 => BlockIndex S T j ⊕ T
 
@@ -211,7 +213,7 @@ instance decEqBlockIndex [DecidableEq S] [DecidableEq T] :
 
 /-- The union of `S` and `j` copies of `T` has `|S| + j |T|` elements. -/
 @[simp]
-lemma BlockIndex.card {S T : Type} [Fintype S] [Fintype T] (j : ℕ) :
+lemma BlockIndex.card {S T : Type u} [Fintype S] [Fintype T] (j : ℕ) :
     card (BlockIndex S T j) = card S + j * card T := by
   simp [card_congr (equivSum (.refl S) j)]
 
@@ -254,13 +256,36 @@ instance {u : Bool} {l : ℝ} [D.HasLogBound u D.r l] : D.HasLogBound u (card D.
 /-! ### Parameters and signs -/
 
 /-- Number the basis indices of Y₀ from 0 to r − 1. -/
-def basisNumber : D.RowIndex ≃ Fin D.r := by
+def basisNumber : D.RowIndex ≃ Fin D.r :=
   let x := ((Equiv.refl (D.InitIndex 0)).sumCongr finOneEquiv.symm).trans finSumFinEquiv
   let middle := (x.sumCongr finOneEquiv.symm).trans finSumFinEquiv
   let tail := (middle.sumCongr (Equiv.refl (Fin D.ϱ))).trans finSumFinEquiv
   let e := ((Equiv.refl (Fin D.ϱ)).sumCongr tail).trans finSumFinEquiv
-  refine e.trans (finCongr ?_)
-  simpa only [Fintype.card_fin] using (Fintype.card_congr e).symm.trans D.card_rowIndex
+  e.trans (finCongr (by
+    simpa only [Fintype.card_fin] using (Fintype.card_congr e).symm.trans D.card_rowIndex))
+
+/-- The first block consists of the indices of the isotropic basis vectors. -/
+lemma basisNumber_inl_val (i : Fin D.ϱ) : (D.basisNumber (.inl i)).val = i := by
+  simp [basisNumber]
+
+/-- The initial indices of the source basis follow the first isotropic block. -/
+lemma basisNumber_indexX₀_init_val (i : D.InitIndex 0) :
+    (D.basisNumber (D.shape.indexX₀ (.inl i))).val = D.ϱ + i := by
+  simp [basisNumber]
+
+/-- The distinguished source index follows all the initial source indices. -/
+lemma basisNumber_indexX₀_last_val :
+    (D.basisNumber (D.shape.indexX₀ (.inr ()))).val = D.ϱ + (D.n 0 - 1) := by
+  simp [basisNumber]
+
+/-- The middle vector follows all the source basis indices. -/
+lemma basisNumber_z_val : (D.basisNumber D.shape.z).val = D.ϱ + (D.n 0 - 1 + 1) := by
+  simp [basisNumber]
+
+/-- The last isotropic block follows the source basis and the middle vector. -/
+lemma basisNumber_inr_inr_val (i : Fin D.ϱ) :
+    (D.basisNumber (.inr (.inr i))).val = D.ϱ + (D.n 0 - 1 + 1 + 1 + i) := by
+  simp [basisNumber]
 
 /-- Twice the entry numbered `D.basisNumber i` of the target parameter `New.Data.targetParameter` at
 the place τ: the doubled parameter on W_j and on Y₀. The entries of the target parameter at τ are

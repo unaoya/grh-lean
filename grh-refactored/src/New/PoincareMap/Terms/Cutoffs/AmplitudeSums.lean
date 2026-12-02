@@ -8,43 +8,43 @@ public import New.PoincareMap.Terms.Cutoffs.CutoffIntegral
 
 This file proves convergence, change of weight and the behaviour under the Bessel subgroup of the
 block sums `S.amplitudeSum side T c s c'`. The block is the sum, over the rational `γ ∈ T` that lie
-over `(c, s, c')` (`New.Filling.termsOver`), of the amplitudes
+over `(c, s, c')` (`New.BesselSeriesData.termsOver`), of the amplitudes
 `∫ β_c(y) β_c'(γ⁻¹ y) W(y) ⊗ W(γ⁻¹ y)^* dy`. Here `β_c = S.classCutoff c` is a cutoff for the group
 `S.classUnipotent c`, the argument `side : FullOrCut` selects the full or the cut Bessel function
-`W`, and `ν = New.Filling.unipotentCovolume`. The listed results assume that `S` is admissible
-(`New.Filling.IsAdmissible`).
+`W`, and `ν = New.BesselSeriesData.unipotentCovolume`. The listed results assume that `S` is admissible
+(`New.BesselSeriesData.HasLevelAndSizeBounds`).
 
 ## Main definitions and results
 
-* `New.Filling.classCutoffSumBound_spec`,
-  `New.Filling.tsum_amplitudeMajorant_lt_top`,
-  `New.Filling.tsum_lintegral_enorm_besselKernel_sub_cut_le`: the sums are bounded and converge
+* `New.BesselSeriesData.classCutoffSumBound_spec`,
+  `New.BesselSeriesData.tsum_amplitudeMajorant_lt_top`,
+  `New.BesselSeriesData.tsum_lintegral_enorm_besselKernel_sub_cut_le`: the sums are bounded and converge
   absolutely, and cutting `W` changes them little.
-* `New.Filling.hasSum_amplitudeSum_of_cutoff`: for stable `T`, any measurable weight with orbit sums
+* `New.BesselSeriesData.hasSum_amplitudeSum_of_cutoff`: for stable `T`, any measurable weight with orbit sums
   `1` may replace the product of the cutoffs `S.classCutoff c` and `S.classCutoff c'`.
-* `New.Filling.amplitudeSum_mul_mul_inv`, `New.Filling.amplitudeSum_besselU_mul`: moving a block by
-  the Bessel subgroup; the unipotent part acts through the character `New.Filling.unipotentChar`.
-* `New.Filling.amplitudeSum_eq_zero_of_not_agrees`: the block of a stable set vanishes unless `s`
+* `New.BesselSeriesData.amplitudeSum_mul_mul_inv`, `New.BesselSeriesData.amplitudeSum_besselU_mul`: moving a block by
+  the Bessel subgroup; the unipotent part acts through the character `New.BesselSeriesData.unipotentChar`.
+* `New.BesselSeriesData.amplitudeSum_eq_zero_of_not_agrees`: the block of a stable set vanishes unless `s`
   agrees.
-* `New.Filling.amplitudeSum_besselS_one_eq_ite`: for the full Bessel function only, at `s = 1` the
+* `New.BesselSeriesData.amplitudeSum_besselS_one_eq_ite`: for the full Bessel function only, at `s = 1` the
   Bessel subgroup contributes `S.unipotentCovolume` times the identity if `c = c'`, and `0`
   otherwise.
 
 Notions from other files:
-* `New.Filling.latticeStabilizer`, `New.Filling.reduction`, `New.Filling.ResidueGL`: the group K of
+* `New.BesselSeriesData.latticeStabilizer`, `New.BesselSeriesData.reduction`, `New.BesselSeriesData.ResidueGL`: the group K of
   integral elements of the finite adelic unitary group, and its reduction modulo the chosen places
   above p₀ and p₁, with values in the product `ResidueGL` of the general linear groups over the
-  residue fields. The kernel is K(M) = `New.Filling.principalLevel`.
-* `New.Filling.termsOver`: a rational `γ` is a term over `(c, s, c')` if h_c⁻¹ γ h_c' lies in K and
+  residue fields. The kernel is K(M) = `New.BesselSeriesData.principalLevel`.
+* `New.BesselSeriesData.termsOver`: a rational `γ` is a term over `(c, s, c')` if h_c⁻¹ γ h_c' lies in K and
   has reduction `s`; here h_c = `S.classRep c` represents the class `c`.
-* `New.Shape.Form.besselU`, `New.Shape.Form.besselS`, `New.Filling.IsStable`: the group 𝖴 of block
+* `New.Shape.Form.besselU`, `New.Shape.Form.besselS`, `New.BesselSeriesData.IsStable`: the group 𝖴 of block
   upper unitriangular isometries, and the Bessel subgroup, which 𝖴 generates together with the
   unitary group of the standard form on κ; a set `T` of rational elements is stable if
   multiplication on either side by rational points of 𝖴 does not affect membership in `T`.
-* `New.Filling.IsAdmissible`: the standing hypotheses. The level `sourceLevel` is the preimage of
+* `New.BesselSeriesData.HasLevelAndSizeBounds`: the standing hypotheses. The level `sourceLevel` is the preimage of
   K(M), `reduction` is onto, and size inequalities hold between b, M and ϖ, κ_v, N, the second
   moments, the number of Bessel coordinates, an index and the constant `scaledSiegelConst`.
-* `New.Filling.classUnipotent`, `New.Filling.unipotentCovolume`: the rational points u of 𝖴 with
+* `New.BesselSeriesData.classUnipotent`, `New.BesselSeriesData.unipotentCovolume`: the rational points u of 𝖴 with
   h_c⁻¹ u h_c in the principal congruence subgroup K(M); an explicit positive number built from M,
   N, |κ|, ϱ, the discriminant of E and the scales of the frame at the infinite places.
 
@@ -61,12 +61,14 @@ section AmplitudeSums
 
 open NumberField MeasureTheory Measure Complex ENNReal Finset Fintype
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 section GeneralBlocks
 
 variable {E : Type} [Field E] [CMType E]
-  {𝔰 : Shape} {S : Filling E 𝔰} {side : FullOrCut}
+  {𝔰 : Shape} {S : BesselSeriesData E 𝔰} {side : FullOrCut}
 
 /-! ### Preliminaries on cutoffs, the kernel, sums by layers and majorants -/
 
@@ -156,7 +158,7 @@ lemma besselKernel_besselU_mul {u u' : (S.ratMiddle E).G} (hu : u ∈ besselU) (
 (`FixesLeft`). Then the integral of the cutoff `S.classCutoff c y` of the class `c` times
 `∏ v, w v (y v)` is the covolume `S.unipotentCovolume` times the product of the integrals of the
 `w v` for the quotient measure `besselQuotMeasure` on `𝖴 \ G₁`. -/
-lemma lintegral_classCutoff_mul_prod [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+lemma lintegral_classCutoff_mul_prod [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
     {w : InfinitePlace E → 𝔰.G₁ → ℝ≥0∞} (hw_meas : ∀ v : InfinitePlace E, Measurable (w v))
     (hw_inv : ∀ v : InfinitePlace E, besselU.FixesLeft (w v)) (c : S.Classes) :
     ∫⁻ y : InfinitePlace E → 𝔰.G₁, S.classCutoff c y * ∏ v : InfinitePlace E, w v (y v) =
@@ -228,7 +230,7 @@ finite group `S.ResidueGL`. Write `γ⁻¹ y` for `(S.ratToInf γ)⁻¹ * y`. Ov
 `S.scaledBesselLengthProd (γ⁻¹ y) ^ (-(r ^ 3 * f))` adds up to at most `2 b ^ (12 n ^ 3 r f)`. Here
 `b = S.b` is the real size parameter of `S`, `f` is the number of infinite places, `n = ϱ + 1` and
 `r` is the rank of `G₁`. -/
-lemma tsum_classCutoff_mul_inv_pow_le [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+lemma tsum_classCutoff_mul_inv_pow_le [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
     (T : Set (S.G E)) (c : S.Classes) (s : S.ResidueGL) (y : InfinitePlace E → 𝔰.G₁) :
     ∑' (d : S.Classes) (γ : ↥(T ∩ S.termsOver c s d)), S.classCutoff d ((S.ratToInf γ)⁻¹ * y) *
         .ofReal ((S.scaledBesselLengthProd ((S.ratToInf γ)⁻¹ * y))⁻¹ ^ (𝔰.r ^ 3 * numInfPlaces E)) ≤
@@ -414,7 +416,7 @@ lemma enorm_besselKernel_sub_cut_le
 
 end Majorant
 
-variable [S.IsAdmissible]
+variable [S.HasLevelAndSizeBounds]
 
 /-- For 12 n³ + 500 ≤ k < r and f ≥ 1, the exponent 12 n³ r f + 1 + 400 r² f + 2 k f of the
 losses in the tail bound plus the saving k³ f is at most the gain 2 r³ f. -/
@@ -518,7 +520,7 @@ lemma inv_pow_mul_unipotentCovolume_mul_card_le :
       (S.b ^ (400 * 𝔰.r ^ 2)) ^ numInfPlaces E * (card S.BesselCoord : ℝ) *
         S.b ^ (𝔰.k ^ 3 * numInfPlaces E) ≤ S.b ^ (2 * (𝔰.r ^ 3 * numInfPlaces E))
   have h_card : (card S.BesselCoord : ℝ) ≤ S.b ^ (2 * 𝔰.k * numInfPlaces E) :=
-    IsAdmissible.card_besselCoord_le
+    HasLevelAndSizeBounds.card_besselCoord_le
   grw [h_card, show (2 : ℝ) ^ 3 ≤ S.b by linarith [S.thousand_le_b]]
   exact h_pow
 
@@ -529,7 +531,7 @@ lemma inv_pow_mul_unipotentCovolume_mul_card_le :
 makes the sum over `γ` converge; at `y` we unfold `classCutoff c` and integrate `w`. The power `2 i`
 that is left at both points gains `b ^ (-2 i)` where the cut acts, and this beats all the losses. -/
 
-omit [S.IsAdmissible] in
+omit [S.HasLevelAndSizeBounds] in
 /-- A power of the product of the scaled lengths is at least `1`, so it may be inserted as a
 factor. -/
 lemma le_scaledBesselLengthProd_pow_mul (y : InfinitePlace E → 𝔰.G₁) (i : ℕ) (x : ℝ≥0∞) :
@@ -539,19 +541,19 @@ lemma le_scaledBesselLengthProd_pow_mul (y : InfinitePlace E → 𝔰.G₁) (i :
 variable [HasPrimitiveRoot5040 E]
 
 /-- A uniform decay bound obtained from the suprema of the scaled Bessel norms. -/
-noncomputable def classCutoffSumBound (S : Filling E 𝔰) (side : FullOrCut) : NNReal :=
+noncomputable def classCutoffSumBound (S : BesselSeriesData E 𝔰) (side : FullOrCut) : NNReal :=
   ((∏ v : InfinitePlace E, ⨆ y : 𝔰.G₁,
     ENNReal.ofReal (scaledBesselLength y S.b ^ (3 * 𝔰.r ^ 3 * numInfPlaces E)) *
       ‖(S.besselSystem v).besselFn side y‖ₑ) *
     .ofReal (2 * S.b ^ (12 * 𝔰.n ^ 3 * 𝔰.r * numInfPlaces E))).toNNReal
 
 /-- Let the CM field `E` contain a primitive 5040th root of unity, and let the data `S` satisfy the
-standing hypotheses `IsAdmissible`. Let `d` run over all classes and `γ` over the elements of `T`
+standing hypotheses `HasLevelAndSizeBounds`. Let `d` run over all classes and `γ` over the elements of `T`
 that are terms over `(c, s, d)`. Then the sum of `β_d(γ⁻¹ y) ∏_v ‖W_v((γ⁻¹ y)_v)‖` is at most a
 finite constant `C` that does not depend on the point `y` of G_∞, the product of one copy of `G₁`
 for each infinite place `v`. -/
 theorem classCutoffSumBound_spec {E : Type} [Field E] [CMType E]
-    [HasPrimitiveRoot5040 E] {𝔰 : Shape} {S : Filling E 𝔰} {side : FullOrCut} [S.IsAdmissible]
+    [HasPrimitiveRoot5040 E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰} {side : FullOrCut} [S.HasLevelAndSizeBounds]
     (T : Set (S.G E)) (c : S.Classes) (s : S.ResidueGL) :
     ∀ y : InfinitePlace E → 𝔰.G₁,
       ∑' (d : S.Classes) (γ : ↥(T ∩ S.termsOver c s d)),
@@ -672,7 +674,7 @@ lemma summable_amplitude (T : Set (S.G E)) (c : S.Classes) (s : S.ResidueGL) (c'
 
 variable {T : Set (S.G E)}
 
-omit [HasPrimitiveRoot5040 E] [S.IsAdmissible] in
+omit [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] in
 /-- If `σ` is a term over `(c, t, c₁)` and `σ'` one over `(c', t', c₁')`, then `γ` is a term over
 `(c₁, s, c₁')` if and only if `σ γ σ'⁻¹` is one over `(c, t s t'⁻¹, c')`. -/
 lemma mem_termsOver_iff_mul_mul_inv_mem {c c₁ c' c₁' : S.Classes} {t t' s : S.ResidueGL}
@@ -714,7 +716,7 @@ lemma integral_classCutoff_eq_unipotentCovolume (c : S.Classes) (x : InfinitePla
 
 /-! ### Change of weight and moving blocks -/
 
-omit [HasPrimitiveRoot5040 E] [S.IsAdmissible] in
+omit [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] in
 /-- Let `S` be a filling of shape `𝔰` over the CM field `E`. For stable `T`, the set of terms of `T`
 over `(c, s, c')` is stable under `γ ↦ u γ u'⁻¹` for `u` in `S.classUnipotent c` and `u'` in
 `S.classUnipotent c'`. -/
@@ -927,8 +929,8 @@ place (`BesselCoord`). Sum, over the rational points `γ` of the Bessel subgroup
 `β_c = S.classCutoff c`. The `(i, j)` entry of this sum (`amplitudeSum`) is `S.unipotentCovolume`,
 the covolume of `S.classUnipotent c` in the real unipotent group, if `c = c'` and `i = j`, and `0`
 otherwise. -/
-lemma amplitudeSum_besselS_one_eq_ite {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
-    [S.IsAdmissible] [HasPrimitiveRoot5040 E] (c c' : S.Classes) (i j : S.BesselCoord) :
+lemma amplitudeSum_besselS_one_eq_ite {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
+    [S.HasLevelAndSizeBounds] [HasPrimitiveRoot5040 E] (c c' : S.Classes) (i j : S.BesselCoord) :
     S.amplitudeSum .full (S.ratMiddle E).besselS c 1 c' (i, j) =
       (if c = c' ∧ i = j then S.unipotentCovolume else 0 : ℝ) := by
   -- Only `γ ∈ S.classUnipotent c` with `c = c'` contribute
@@ -987,6 +989,6 @@ lemma amplitudeSum_besselS_one_eq_ite {E : Type} [Field E] [CMType E] {𝔰 : Sh
       exact congrArg _ (prod_congr rfl fun v _ ↦ (S.besselSystem v).orthonormal (i v) (j v))
     _ = _ := by simp [Fintype.prod_boole, funext_iff, apply_ite ofReal]
 
-end New.Filling
+end New.BesselSeriesData
 
 end AmplitudeSums

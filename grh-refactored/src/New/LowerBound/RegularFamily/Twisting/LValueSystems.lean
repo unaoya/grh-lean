@@ -1,6 +1,6 @@
 module
 
-public import New.GoodTwists.Twisting.ClassSums
+public import New.LowerBound.RegularFamily.Twisting.ClassSums
 public import New.GoodTwists.Selmer.StickelbergerSystems
 
 /-!

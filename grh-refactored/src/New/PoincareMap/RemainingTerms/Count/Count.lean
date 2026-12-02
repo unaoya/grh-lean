@@ -24,16 +24,18 @@ The main notions used in the statements:
 * `S.termLattice c c' γ`: the lattice `L_γ ⊆ Λ ∩ X₀` of a term, where `Λ` is the adelic lattice of
   the class `c` and `Λ ∩ X₀` is `S.classLatticeX₀ c`.
 
-The main result is `New.Filling.sum_pairDiscriminant_inv_le`.
+The main result is `New.BesselSeriesData.sum_pairDiscriminant_inv_le`.
 -/
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open NumberField Matrix Module Fintype ENNReal Pointwise
 
-variable {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {𝔰 : Shape} {S : Filling E 𝔰}
+variable {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 
 /-- If every index `i` is related by `R` to some `y` of the same weight, and at most `x` indices are
 related to each `y`, then the sum over the indices is at most `x` times the sum over the `y`. -/
@@ -89,7 +91,7 @@ that are near, chosen in their double cosets and of some cell rank, and lie over
 which agrees (`S.Agrees s`). Such a pair has a common label `t`, and the lattices `S.termLattice` of
 both terms contain their common lattice `S.pairLattice c c' γ γ'`. This is a lattice in
 `Λ ∩ X₀ = S.classLatticeX₀ c`. -/
-lemma residueBlockLabel_spec [S.IsAdmissible] {c c' : S.Classes}
+lemma residueBlockLabel_spec [S.HasLevelAndSizeBounds] {c c' : S.Classes}
     {γ γ' : S.G E} {s : S.ResidueGL}
     (h_left : S.IsNearRepresentativeAtCellRank c c' γ)
     (h_right : S.IsNearRepresentativeAtCellRank c c' γ')
@@ -134,7 +136,7 @@ subspace of `X₀` that the terms share, and corank `l` if this rank is `r`. The
 most `S.discriminantBound = b ^ (n³ f)` is at most the number of labels, times the sum of
 `(disc L) ^ (-k)` over the lattices `L ⊆ Λ ∩ X₀` of rank `r` with the same bound on the
 discriminant, times `S.tailScale = b ^ (k f / 4)`. -/
-lemma sum_pairDiscriminant_inv_le_tsum [S.IsAdmissible] {c : S.Classes} {r l : ℕ}
+lemma sum_pairDiscriminant_inv_le_tsum [S.HasLevelAndSizeBounds] {c : S.Classes} {r l : ℕ}
     (hl_le : l ≤ 𝔰.n ^ 3) (h_rank : r + l = 𝔰.k) :
     ∑ c' : S.Classes, ∑' q : S.boundedDiscNearPairs l c c',
         ENNReal.ofReal (S.pairDiscriminant c c' q.val.fst q.val.snd ^ 𝔰.k)⁻¹ ≤
@@ -198,7 +200,7 @@ subspace that the terms share, and has corank `l` if this rank is `k - l`. The s
 `S.discriminantBound = b ^ (n³ f)` is at most `tailScale ^ (l + 2) * pairCountScale`. Here
 `tailScale = b ^ (k f / 4)`, and `pairCountScale` is the number of labels times the number of
 classes, divided by `N ^ (k f)`. -/
-theorem sum_pairDiscriminant_inv_le [S.IsAdmissible] {l : ℕ} (hl_le : l ≤ 𝔰.n ^ 3) :
+theorem sum_pairDiscriminant_inv_le [S.HasLevelAndSizeBounds] {l : ℕ} (hl_le : l ≤ 𝔰.n ^ 3) :
     ∑ c : S.Classes, ∑ c' : S.Classes, ∑' q : S.boundedDiscNearPairs l c c',
         ENNReal.ofReal (S.pairDiscriminant c c' q.val.fst q.val.snd ^ 𝔰.k)⁻¹ ≤
       ENNReal.ofReal (S.tailScale ^ (l + 2) * S.pairCountScale) := by
@@ -225,4 +227,4 @@ theorem sum_pairDiscriminant_inv_le [S.IsAdmissible] {l : ℕ} (hl_le : l ≤ �
         congr 1
         ring
 
-end New.Filling
+end New.BesselSeriesData

@@ -5,12 +5,10 @@ X → Y は「X の証明（か定義）から、ほかの節点を通らずに 
 | から | へ | 全部 | 存在を除く | 定義の中の定理を除く |
 |---|---:|---:|---:|---:|
 | A(a) | ① | ○ | ○ | ○ |
-| A(b) | ③ | ○ | ○ | ○ |
 | 下界 C | ① | ○ | ○ | ○ |
 | 主不等式（上界の組み立てを含む） | A(a) | ○ | ○ | ○ |
 | 主不等式（上界の組み立てを含む） | A(b) | ○ | ○ | ○ |
 | 主不等式（上界の組み立てを含む） | B | ○ | ○ | ○ |
-| 主不等式（上界の組み立てを含む） | ③ | ○ | ○ | ○ |
 | 主不等式（上界の組み立てを含む） | 下界 C | ○ | ○ | ○ |
 
 （「全部」は共有の補助の証明 `_proof_N` だけを通る辺も除いた見方。ほかの二つは depgraph の view の定義どおり。）
@@ -23,17 +21,15 @@ flowchart TD
   n1["③<br/>norm_schurJet_jetSeries_le_of_charges"]
   n2["A(a)<br/>span_setOf_normSqAt_projectedPoincare_le_eq_top"]
   n3["A(b)<br/>signedIndexAtLe_projectedPoincare"]
-  n4["B<br/>exists_le_finrank_iSup_map_goodPoincare"]
+  n4["B<br/>exists_few_translates_finrank_map_ge"]
   n5["下界 C<br/>integral_forms_long_of_signedIndexAtLe"]
   n6["主不等式（上界の組み立てを含む）<br/>star_inequality"]
   n5 --> n0
-  n3 --> n1
   n2 --> n0
-  n6 --> n4
   n6 --> n5
   n6 --> n3
   n6 --> n2
-  n6 --> n1
+  n6 --> n4
 ```
 
 ### 見方：存在を除く
@@ -44,17 +40,15 @@ flowchart TD
   n1["③<br/>norm_schurJet_jetSeries_le_of_charges"]
   n2["A(a)<br/>span_setOf_normSqAt_projectedPoincare_le_eq_top"]
   n3["A(b)<br/>signedIndexAtLe_projectedPoincare"]
-  n4["B<br/>exists_le_finrank_iSup_map_goodPoincare"]
+  n4["B<br/>exists_few_translates_finrank_map_ge"]
   n5["下界 C<br/>integral_forms_long_of_signedIndexAtLe"]
   n6["主不等式（上界の組み立てを含む）<br/>star_inequality"]
   n5 --> n0
-  n3 --> n1
   n2 --> n0
-  n6 --> n4
   n6 --> n5
   n6 --> n3
   n6 --> n2
-  n6 --> n1
+  n6 --> n4
 ```
 
 ### 見方：定義の中の定理を除く
@@ -65,16 +59,14 @@ flowchart TD
   n1["③<br/>norm_schurJet_jetSeries_le_of_charges"]
   n2["A(a)<br/>span_setOf_normSqAt_projectedPoincare_le_eq_top"]
   n3["A(b)<br/>signedIndexAtLe_projectedPoincare"]
-  n4["B<br/>exists_le_finrank_iSup_map_goodPoincare"]
+  n4["B<br/>exists_few_translates_finrank_map_ge"]
   n5["下界 C<br/>integral_forms_long_of_signedIndexAtLe"]
   n6["主不等式（上界の組み立てを含む）<br/>star_inequality"]
   n5 --> n0
-  n3 --> n1
   n2 --> n0
-  n6 --> n4
   n6 --> n5
   n6 --> n3
   n6 --> n2
-  n6 --> n1
+  n6 --> n4
 ```
 

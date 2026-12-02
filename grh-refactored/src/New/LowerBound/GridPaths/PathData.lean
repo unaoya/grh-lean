@@ -116,7 +116,18 @@ instance instNeZeroNatB : NeZero D.natB := .of_pos D.nat_le_of_hasLogBound
 
 /-- The element `ϖ ^ D.natB` of the ring of integers of `E`, with `ϖ = D.piM` the generator of
 the product of the chosen places. -/
-abbrev gridLevelGen : NumberField.RingOfIntegers D.E := D.piM ^ D.natB
+def gridLevelGen : NumberField.RingOfIntegers D.E := D.piM ^ D.natB
+
+/-- The deep-level generator is the indicated power of the chosen-place generator. -/
+lemma gridLevelGen_eq : D.gridLevelGen = D.piM ^ D.natB := rfl
+
+/-- The generator of the deep level is nonzero. -/
+lemma gridLevelGen_ne_zero : D.gridLevelGen ≠ 0 :=
+  pow_ne_zero _ D.piM_ne_zero
+
+/-- The nonzero generator defines a principal level. -/
+instance gridLevelGen_fact_ne_zero : Fact (D.gridLevelGen ≠ 0) :=
+  ⟨gridLevelGen_ne_zero⟩
 
 /-- The modulus `ϖ^{natB} Q` of the twist `ϑ`: the product of the chosen places to the power
 `D.natB`, times the product of the places of `ϑ`. -/
@@ -125,13 +136,19 @@ abbrev gridModulus : Modulus D.E := D.twistModulus ϑ D.natB
 lemma gridModulus_one_ideal : (D.gridModulus 1).ideal = span {D.gridLevelGen} := by
   -- the trivial twist has no places, so its modulus is the untwisted one
   rw [show (D.gridModulus 1).ideal = (D.untwistedModulus D.natB).ideal by rfl',
-    D.ideal_untwistedModulus_eq_span]
+    D.ideal_untwistedModulus_eq_span, gridLevelGen_eq]
 
 /-- The twist whose places divide `New.Data.triangleModulus`: `ϑ` in the grid `false`, the trivial
 twist in the grid `true`. -/
 abbrev triangleTwist (ϑ : D.MFoldTwist) : Bool → D.MFoldTwist
   | false => ϑ
   | true => 1
+
+/-- In grid `Y` the triangle modulus uses the same twist as the grid. -/
+@[simp] lemma triangleTwist_false : triangleTwist ϑ false = ϑ := rfl
+
+/-- In grid `Ỹ` the triangle modulus is untwisted. -/
+@[simp] lemma triangleTwist_true : triangleTwist ϑ true = 1 := rfl
 
 variable (D) in
 /-- The exponent of the chosen places in `New.Data.triangleModulus`: `1` in the grid `false`,
@@ -176,7 +193,7 @@ abbrev reduceToTriangle (z : Bool) :
       NumberField.RingOfIntegers D.E ⧸ (triangleModulus z ϑ).ideal :=
   factor (gridModulus_ideal_le_triangleModulus_ideal ϑ z)
 
-lemma piM_dvd_gridLevelGen : D.piM ∣ D.gridLevelGen := by simp [NeZero.ne]
+lemma piM_dvd_gridLevelGen : D.piM ∣ D.gridLevelGen := by simp [gridLevelGen_eq, NeZero.ne]
 
 end GridModuli
 
@@ -209,8 +226,9 @@ def gridSpace : ∀ (o : ℕ) (z : Bool) (i j : ℕ), Space D.E (D.GridIndex z i
   | o + 1, z, 0, 0 => (gridSpace o z 0 0).neg
   | o, z, i, j => signedSpace D.E (D.gridSigns z o i j)
 
-/-- The pair of kernels of the types at a node: at `false` that of the parameter `gridParam` and at
-`true` that of its negative. -/
+/-- At the node `(z, i, j)` the index `d` selects the type kernel with parameter
+`negIf d (D.gridParam z 0 i j)`. The index `z` selects the grid, and `d` selects whether to
+negate the parameter. -/
 def gridKernel (z : Bool) (i j : ℕ) : Bool → GInf D.E (D.gridSigns z 0 i j) → ℂ :=
   kernelPair (D.gridParam z 0 i j) (D.gridSigns z 0 i j)
 
@@ -240,7 +258,7 @@ abbrev triangleGLCard (z : Bool) (ϑ : D.MFoldTwist) (n : ℕ) : ℕ :=
 `(true, i, j)` is the space `Ỹ^j_i` of grid `Ỹ`. -/
 abbrev GridNode : Type := Bool × ℕ × ℕ
 
-/-- The index set of a node. -/
+/-- The index set at `(z, a, b)` is `D.GridIndex z a b`. -/
 abbrev NodeIndex (p : GridNode) : Type := D.GridIndex p.1 p.2.1 p.2.2
 
 /-- The level at node p, a subgroup of GL over the residue ring of 𝔪 = 𝔟Q: trivial at the nodes
@@ -418,6 +436,11 @@ lemma gridChar_det {ϑ : D.MFoldTwist} (c : Bool) (l : ℕ) (n : Type) [Fintype 
     simpa [places_twistModulus] using hw
   have h_one : TameChar.one.tamePart w = (1 : MulChar (ResField w) ℂ) := rfl
   cases c <;> simp [liftTamePart, TameChar.pow, hw_chosen, h_one, ϑ.tamePart_eq_one w hw_twist]
+
+/-- The level at `Y_b` is trivial modulo the grid modulus, so its index is the full GL order. -/
+lemma levelIndex_eq_card_GL_twisted (b : ℕ) :
+    levelIndex ϑ false 0 b = card (GL (D.Y b) (gridModulus ϑ).ResidueRing) :=
+  congrArg Nat.cast (Subgroup.index_bot.trans Nat.card_eq_fintype_card)
 
 /-- Let `𝔪 = 𝔟 Q` be the grid modulus of the twist `ϑ`, with `𝔟 = ϖ ^ D.natB` the grid modulus of
 the trivial twist, and let `n` be the basis index set of the node `(z, a, b)`. The number
@@ -706,6 +729,14 @@ lemma card_matrix_le_edgeMatrixCountBound {p q : GridNode} (hp : p.2 ≤ (D.m, D
   rw [card_congr Matrix.of.symm, card_fun, card_fun, ← pow_mul, edgeMatrixCountBound, sq]
   exact Nat.pow_le_pow_right Fintype.card_pos (Nat.mul_le_mul hq_card hp_card)
 
+/-- The number of columns modulo the grid modulus at a node with indices at most `D.m`
+is bounded by the `(2 * D.n D.m)`-th power of the residue-ring cardinality. -/
+lemma card_node_column_le_vectorCountBound {p : GridNode} (hp : p.2 ≤ (D.m, D.m)) :
+    card (Matrix (D.NodeIndex p) Unit (gridModulus ϑ).ResidueRing) ≤ vectorCountBound ϑ :=
+  (card_congr Matrix.of.symm).trans_le <| by
+    simpa [vectorCountBound] using Nat.pow_le_pow_right Fintype.card_pos
+      (D.card_gridIndex_le hp.1 hp.2)
+
 /-- If the ends of the edges in `w` have indices at most `D.m`, there are at most
 `edgeMatrixCountBound ϑ ^ #w` tuples supported on `w`. -/
 lemma card_tuplesOn_le
@@ -722,9 +753,19 @@ lemma card_tuplesOn_le
 or the horizontal edge `Ỹ^b_a → Ỹ^(b+1)_a`. -/
 abbrev columnEdge (z : Bool) (a b : ℕ) : GridNode × GridNode := ((z, a, b), z, a, b + 1)
 
+/-- The column edge carries the twist exactly in grid `Y`. -/
+lemma isVerticalEdge_columnEdge (z : Bool) (a b : ℕ) :
+    IsVerticalEdge (columnEdge z a b).1 (columnEdge z a b).2 ↔ z = false := by
+  cases z <;> simp [IsVerticalEdge]
+
 /-- The edge from `(a, b)` to `(a + 1, b)` in the grid `z`: the horizontal edge `Y^a_b → Y^(a+1)_b`
 or the vertical edge `Ỹ^b_a → Ỹ^b_(a+1)`. -/
 abbrev rowEdge (z : Bool) (a b : ℕ) : GridNode × GridNode := ((z, a, b), z, a + 1, b)
+
+/-- The row edge carries the twist exactly in grid `Ỹ`. -/
+lemma isVerticalEdge_rowEdge (z : Bool) (a b : ℕ) :
+    IsVerticalEdge (rowEdge z a b).1 (rowEdge z a b).2 ↔ z = true := by
+  cases z <;> simp [IsVerticalEdge]
 
 end Data
 

@@ -177,6 +177,23 @@ def CriticalPair.lowerPoint (p : D.CriticalPair) (z : ℕ) : CriticalPair D :=
     le_negWeight := fun v ↦ sup_le (p.z_mem.left.trans (p.le_negWeight v))
       (inf_le_right.trans (p.le_negWeight v)) }
 
+/-- Lowering the evaluation point keeps the character. -/
+lemma CriticalPair.lowerPoint_character (p : D.CriticalPair) (z : ℕ) :
+    (p.lowerPoint z).character = p.character := rfl
+
+/-- The new point is `z` clamped to the interval from `1` to `p.z`. -/
+lemma CriticalPair.lowerPoint_z (p : D.CriticalPair) (z : ℕ) :
+    (p.lowerPoint z).z = max 1 (min z p.z) := rfl
+
+/-- Lowering to a point already in the interval gives exactly that point. -/
+lemma CriticalPair.lowerPoint_z_of_mem (p : D.CriticalPair) {z : ℕ}
+    (hz : z ∈ Set.Icc 1 p.z) : (p.lowerPoint z).z = z := by
+  rw [p.lowerPoint_z, min_eq_left hz.2, max_eq_right hz.1]
+
+/-- Lowering the evaluation point keeps the negative weight at each infinite place. -/
+lemma CriticalPair.lowerPoint_negWeight (p : D.CriticalPair) (z : ℕ) (v : D.Φ) :
+    (p.lowerPoint z).negWeight v = p.negWeight v := rfl
+
 variable (D) in
 /-- The pair of the character `ν = (υ ^ (-Δ) χ) ^ n` and the integer `t`. Here
 `υ = WeilData.upsilonU1` is the splitting character on the norm-one ideles, `Δ = D.gap`, and

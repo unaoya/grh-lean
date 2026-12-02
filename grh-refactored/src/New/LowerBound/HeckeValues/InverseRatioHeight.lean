@@ -1,7 +1,8 @@
 module
 
 public import New.LowerBound.HeckeValues.TestFormPairings
-public import New.GoodTwists.RegularFamily
+public import New.LowerBound.HeckeValues.HeckeValueFactors
+public import New.LowerBound.RegularFamily
 
 /-!
 # Heights of ratios of twisted to untwisted Hecke values via rank-one theta lifts
@@ -21,7 +22,7 @@ twists along a family `θ` with `New.Data.IsRegularFamily`.
   `New.Data.CriticalPair.normalizedPairLift` of a main pair.
 * `New.Data.heightLe_inv_ratio`: the inverse ratios of a main pair have height at most
   `mainPairInverseRatioLogError - directionAmount`.
-* `New.Data.heckeValueRatioFactors`: the quotient of the Hecke values
+* `New.Data.heckeValueRatioFactors_spec`: the quotient of the Hecke values
   `New.Data.heckeValueProd j` at a twist and at `1` as a product of ratios of L-values.
 * `New.Data.heightLe_inv_heckeValueProd_div`: a bound for the height of the inverse of this
   quotient.
@@ -199,124 +200,6 @@ theorem heightLe_inv_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegu
   rw [map_mul, norm_mul, map_natCast]
   exact mul_le_of_le_one_left (norm_nonneg _) (norm_natCast_le_one ..)
 
-/-- Let `1 ≤ j ≤ m`, and let `exchangePair j none = (ν_j, z_*)` be the pair made from the character
-of the `j`-th lift, of tame part `D.chiMLocal ^ j`, at the point
-`z_* = mainPairPoint = 7 (m / 2) + k / 2`, where `m = D.m` and `k = D.r + 1 - m`. For
-`7 (m / 2) < z ≤ z_*` the pair `lowerPoint z = (ν_j, z)` is a main pair for `j`. -/
-lemma isMainPair_lowerPoint_exchangePair_none (j : D.LiftIndex) {z : ℕ}
-    (hz : z ∈ Ioc (7 * (D.m / 2)) D.mainPairPoint) :
-      ((exchangePair j none).lowerPoint z).IsMainPair j := by
-  set p : D.CriticalPair := (exchangePair j none).lowerPoint z
-  have hz_mem : z ∈ Set.Ioc D.m D.r := by grind [mainPairPoint, ten_thousand_le_m]
-  have h_point : p.z = z := by
-    change 1 ⊔ z ⊓ D.mainPairPoint = z
-    grind
-  have h_card : card (RankOneIndex p.z) = 20 + (2 * p.z - 20) := by simp
-  have h_weight (v : D.Φ) : p.negWeight v = D.liftWeight j v - (j + (D.t - 11 * D.m - 1) / 2) := rfl
-  exact
-    { hasLiftRank := by grind [ten_thousand_le_m]
-      z_mem := by rwa [h_point]
-      j_mem := j.2
-      tamePart_eq := rfl
-      negWeight_le v := by grind [ten_thousand_le_m]
-      le_negWeight v := by grind [ten_thousand_le_m] }
-
-/-- For every `z`, the pair `(exchangePair j i).lowerPoint z`, which has the same character as
-`exchangePair j i`, is ramified: its tame part is non-trivial exactly at the chosen places. -/
-lemma isRamified_lowerPoint_exchangePair (j : D.LiftIndex) (i : Option ℤˣ) (z : ℕ) :
-    ((exchangePair j i).lowerPoint z).IsRamified := by
-  obtain ⟨hj_pos : 1 ≤ j.val, hj_le : j.val ≤ D.m⟩ := j.2
-  cases i with
-  | none => exact chiMLocal_zpow_ne_one_iff_isChosen j (by omega) (by omega)
-  | some s =>
-    have h_abs : ((s : ℤ) * j).natAbs = j := by simp [Int.natAbs_mul]
-    exact chiMLocal_zpow_ne_one_iff_isChosen (s * j) (by omega) (by omega)
-
-/-- The Hecke value `heckeValueProd j ϑ` is the product, over the three pairs
-`(ν_i, z_i) = exchangePair j i` for `i = none, 1, -1`, of `∏_{w ∈ S} q_w ^ (z_i ^ 2) ∏_{1 ≤ z ≤ z_i}
-|L^S(z, (ν_i ϑ ^ s_i)⁻¹)|²`. Here `s_i = i.getD 1` is a sign, and `S` consists of the chosen places
-and the places `ϑ.Q` of the twist `ϑ`. It equals the untwisted value `heckeValueProd j 1`, times
-`ϑ.normQ ^ ∑ z_i ^ 2` (the product of the norms of the places of `ϑ.Q`), times the square of the
-product of the ratios `ratio ϑ s_i = |L(z, (ν_i ϑ ^ s_i)⁻¹)| / |L(z, ν_i⁻¹)|`. These ratios are
-taken for the pairs `lowerPoint z = (ν_i, z)` with `1 ≤ z ≤ z_i`. -/
-lemma heckeValueProd_eq_mul_prod_ratio_sq (j : D.LiftIndex) (ϑ : D.Twist) :
-    heckeValueProd j ϑ = ϑ.normQ ^ (∑ i : Option ℤˣ, (exchangePair j i).z ^ 2) *
-      (∏ i : Option ℤˣ, ∏ z ∈ Icc 1 (exchangePair j i).z,
-        ((exchangePair j i).lowerPoint z).ratio ϑ (i.getD 1)) ^ 2 * heckeValueProd j 1 := by
-  have h_one : heckeValueProd j 1 = ∏ i : Option ℤˣ,
-      (lValueProd {w : FinPlace D.E | D.IsChosen w} (exchangePair j i).character⁻¹
-        (exchangePair j i).z : ℂ) := by
-    simp [heckeValueProd, toAutChar_one_and_toTwist_one_and_Q_one]
-  rw [h_one, heckeValueProd]
-  simp only [lValueProd_eq_mul_prod_ratio_sq, prod_mul_distrib, prod_pow_eq_pow_sum, ← prod_pow]
-  ring
-
-/-- Let `heckeValueProd j ϑ` be the product of the squared `L`-values at `1 ≤ z ≤ z_i` of the three
-pairs `(ν_i, z_i) = exchangePair j i`, twisted by `ϑ` or its inverse, with powers of the norms of
-the omitted places. It is the untwisted value times a power `e` of the norm `ϑ.normQ` of the modulus
-of `ϑ` and the square of a product of ratios `(ν, z).ratio ϑ s = |L(z, (ν ϑ ^ s)⁻¹)| / |L(z, ν⁻¹)|`.
-Of these `k / 2` belong to main pairs `p a` for `j` (`IsMainPair`), with `s = 1`, and `5 m` to
-ramified pairs `q b`, with signs `s b`. Here `m = D.m` is the number of lifts and `k = D.r + 1 - m`.
-The exponent, the pairs and the signs do not depend on `ϑ`. -/
-noncomputable def heckeRatioExponent (j : D.LiftIndex) : ℕ :=
-  ∑ i, (exchangePair j i).z ^ 2
-
-/-- heckeMainIndices in `heckeValueRatioFactors`. -/
-noncomputable def heckeMainIndices (D : Data P) : Finset ℕ :=
-  Ioc (7 * (D.m / 2)) D.mainPairPoint
-
-/-- heckeRamifiedIndices in `heckeValueRatioFactors`. -/
-noncomputable def heckeRamifiedIndices (D : Data P) : Finset (Σ _ : Option ℤˣ, ℕ) :=
-  univ.sigma fun i ↦ Ioc 0 (i.elim (7 * (D.m / 2)) D.signPoint)
-
-/-- heckeMainPair in `heckeValueRatioFactors`. -/
-noncomputable def heckeMainPair (j : D.LiftIndex) : ℕ → D.CriticalPair :=
-  (exchangePair j none).lowerPoint
-
-/-- heckeRamifiedPair in `heckeValueRatioFactors`. -/
-noncomputable def heckeRamifiedPair (j : D.LiftIndex) : (Σ _ : Option ℤˣ, ℕ) → D.CriticalPair :=
-  fun ⟨i, z⟩ ↦ (exchangePair j i).lowerPoint z
-
-/-- heckeRatioSign in `heckeValueRatioFactors`. -/
-noncomputable def heckeRatioSign : (Σ _ : Option ℤˣ, ℕ) → ℤˣ :=
-  fun ⟨i, _⟩ ↦ i.getD 1
-
-/-- The Hecke value product factors into the untwisted value, a norm power, and squared ratios. -/
-lemma heckeValueRatioFactors_spec (j : D.LiftIndex) :
-    let e := heckeRatioExponent j
-    let A := heckeMainIndices D
-    let B := heckeRamifiedIndices D
-    let p := heckeMainPair j
-    let q := heckeRamifiedPair j
-    let s := heckeRatioSign
-    2 * #A = D.k ∧
-      #B = 5 * D.m ∧
-      (∀ a ∈ A, (p a).IsMainPair j) ∧
-      (∀ b : Σ _ : Option ℤˣ, ℕ, (q b).IsRamified) ∧
-      ∀ ϑ : D.Twist, heckeValueProd j ϑ = ϑ.normQ ^ e *
-        ((∏ a ∈ A, (p a).ratio ϑ) * ∏ b ∈ B, (q b).ratio ϑ (s b)) ^ 2 * heckeValueProd j 1 := by
-  -- The factors of `exchangePair j none` with `7 (m / 2) < z ≤ mainPairPoint` are main pairs; `B`
-  -- indexes the remaining factors.
-  let B : Finset (Σ _ : Option ℤˣ, ℕ) :=
-    univ.sigma fun i ↦ Ioc 0 (i.elim (7 * (D.m / 2)) D.signPoint)
-  dsimp only [heckeRatioExponent, heckeMainIndices, heckeRamifiedIndices, heckeMainPair, heckeRamifiedPair, heckeRatioSign]
-  refine ⟨?_, ?_, fun z ↦ isMainPair_lowerPoint_exchangePair_none j,
-    fun ⟨i, z⟩ ↦ isRamified_lowerPoint_exchangePair j i z, fun ϑ ↦ ?_⟩
-  · simp [mainPairPoint, Nat.mul_div_cancel' D.k_even.two_dvd]
-  · change #B = 5 * D.m
-    have h_card : #B = 7 * (D.m / 2) + (D.m + D.m / 2) := by simp [B, signPoint]
-    obtain ⟨m', hm' : D.m = m' + m'⟩ := D.m_even
-    omega
-  · -- The two products together run over `1 ≤ z ≤ (exchangePair j i).z` for the three `i`.
-    have range_eq (i : Option ℤˣ) :
-        Icc 1 (exchangePair j i).z = Ioc 0 (i.elim D.mainPairPoint D.signPoint) := by
-      cases i <;> rfl
-    rw [heckeValueProd_eq_mul_prod_ratio_sq]
-    congr 3
-    simp only [Finset.prod_sigma, range_eq, mainPairPoint, Fintype.prod_option, Option.elim,
-      Option.getD, ← prod_Ioc_consecutive _ zero_le le_self_add]
-    ring
-
 /-- Let `θ ι` be `m`-fold twists, one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. Let them
 form a regular family (`IsRegularFamily`): the modulus is prime to `p`, the inverse ratios of
 `L`-values of ramified pairs have height at most the second cut-off `x₁ = D.x₁`, and the logarithmic
@@ -326,7 +209,7 @@ three pairs `exchangePair j i`, twisted by `ϑ` or its inverse: the pair made fr
 the `j`-th lift, and two flat pairs of tame parts `D.chiMLocal ^ (± j)` at the points `m` and
 `m / 2`. Then the family over `ι` of the inverse ratios of its value at `(θ ι) ^ j` to its value at
 `1` has height (`New.HeightLe`) at most `10 m x₁ + k (mainPairInverseRatioLogError - directionAmount)`.
-The proof uses `heckeValueRatioFactors`. -/
+The factorization is `heckeValueRatioFactors_spec`. -/
 theorem heightLe_inv_heckeValueProd_div {θ : PrimePadicIso → D.MFoldTwist}
     (hθ : D.IsRegularFamily θ D.regularRatioLogBound
       D.regularProjectionLogBound D.regularDenominatorBound) (j : D.LiftIndex) :
@@ -353,8 +236,8 @@ theorem heightLe_inv_heckeValueProd_div {θ : PrimePadicIso → D.MFoldTwist}
   · simp [← hA, hB]
     ring
   · have h_one : heckeValueProd j 1 ≠ 0 := fun h ↦ h_ne (by simp [h])
-    rw [h_eq, mul_div_cancel_right₀ _ h_one,
-      show ((θ ι).powTwist j).normQ = (θ ι).normQ from rfl]
+    have h_normQ : ((θ ι).powTwist j).normQ = (θ ι).normQ := rfl
+    rw [h_eq, mul_div_cancel_right₀ _ h_one, h_normQ]
     simp [mul_pow, mul_comm]
 
 end New.Data

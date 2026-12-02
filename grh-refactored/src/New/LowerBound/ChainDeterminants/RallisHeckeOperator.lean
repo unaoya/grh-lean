@@ -50,6 +50,16 @@ noncomputable def pairingCosetSum (g : D.offLevelGroup) : ℂ[D.offLevelGroup] :
   letI := D.pairingCosetFintype g
   ∑ q : D.pairingLevel ⧸ D.pairingStabilizer g, .single (q.out * g) 1
 
+/-- In a representation of the off-level group, the group-algebra coset sum acts by the sum
+of the corresponding translates. -/
+lemma pairingCosetSum_asAlgebraHom_apply (g : D.offLevelGroup)
+    {M : Type} [AddCommGroup M] [Module ℂ M] (ρ : Representation ℂ D.offLevelGroup M) (y : M) :
+    letI := D.pairingCosetFintype g
+    ρ.asAlgebraHom (D.pairingCosetSum g) y =
+      ∑ q : D.pairingLevel ⧸ D.pairingStabilizer g, ρ (q.out * g) y := by
+  let _ := D.pairingCosetFintype g
+  simp [pairingCosetSum]
+
 /-- The off-level coset sum preserves level vectors. -/
 lemma pairingCosetSum_mem (g : D.offLevelGroup) : D.pairingCosetSum g ∈ D.sphericalAlgebra := by
   let K := D.pairingLevel
@@ -62,17 +72,16 @@ lemma pairingCosetSum_mem (g : D.offLevelGroup) : D.pairingCosetSum g ∈ D.sphe
     have h_fix : ρ (g⁻¹ * h * g) y = y := by simpa using mem_levelSpace.1 hy ⟨g⁻¹ * h * g, h_mem⟩
     have h_mul : (k * h).val * g = k.val * g * (g⁻¹ * h * g) := by simp [mul_assoc]
     rw [h_mul, map_mul, End.mul_apply, h_fix]
-  have h_act : ρ.asAlgebraHom (D.pairingCosetSum g) y = ∑ q : K ⧸ H, ρ (q.out * g) y := by
-    simp [pairingCosetSum, K, H]
+  have h_act : ρ.asAlgebraHom (D.pairingCosetSum g) y = ∑ q : K ⧸ H, ρ (q.out * g) y :=
+    D.pairingCosetSum_asAlgebraHom_apply g ρ y
   rw [h_act]
   intro k
   have hs := sum_mul_out H (fun u : K ↦ ρ (u * g) y) h_inv k
   change (∑ q : K ⧸ H, ρ (k.val * q.out.val * g) y) = _ at hs
   simpa using hs
 
-/-- Let `γ` be a finite point of the unitary group whose component is `1` at each place
-`D.chosenPlace x`. There is a spherical Hecke operator `p` away from these places with
-`⟪z, p y⟫ = ⟪z, γ y⟫` for every space `W` and all forms `z`, `y` on `W` of principal level. -/
+/-- Average the translates by `k γ` over the right cosets `k H` of the stabilizer
+`H = K ∩ γ K γ⁻¹` in the standard level inside the off-level group. -/
 noncomputable def translatePairingOperator {γ : Gf D.E D.RowIndex}
     (hγ : γ ∈ D.offLevelGroup) : D.heckeAlgebra :=
   let g : D.offLevelGroup := ⟨γ, hγ⟩
@@ -95,8 +104,8 @@ lemma translatePairingOperator_spec {γ : Gf D.E D.RowIndex}
   let h_fin := D.pairingCosetFintype g
   let a := D.pairingCosetSum g
   have h_act {M : Type} [AddCommGroup M] [Module ℂ M] (ρ : Representation ℂ D.offLevelGroup M)
-      (y : M) : ρ.asAlgebraHom a y = ∑ q : K ⧸ H, ρ (q.out * g) y := by
-    simp [a, pairingCosetSum, K, H]
+      (y : M) : ρ.asAlgebraHom a y = ∑ q : K ⧸ H, ρ (q.out * g) y :=
+    D.pairingCosetSum_asAlgebraHom_apply g ρ y
   have ha : a ∈ D.sphericalAlgebra := D.pairingCosetSum_mem g
   let p := D.sphericalHeckeOperator ha
   have hp {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s) (y : D.PrincipalForm V) :=
@@ -116,14 +125,17 @@ lemma translatePairingOperator_spec {γ : Gf D.E D.RowIndex}
   change inner ℂ z ((h_fin.card : ℂ)⁻¹ • (p.val W y)) = inner ℂ z.val (π γ y)
   rw [inner_smul_right, h_sum, ← mul_assoc, inv_mul_cancel₀ (Nat.cast_ne_zero.mpr Fintype.card_ne_zero), one_mul]
 
-/-- A term `D.rallisTerm ϑ j W z y i` of Rallis' inner product formula is a vacuum coefficient of
-the Weil representation times `⟪z, γ y⟫`, for a representative `γ` of `i`, over the number of
-matrices modulo the modulus of the twist. It is a matrix coefficient `⟪z, p y⟫` of a spherical Hecke
-operator `p` away from the level `D.M`, the same for all spaces `W`. The coefficient is the vacuum coefficient divided by the finite residue matrix count. -/
+/-- The number of matrices modulo the twist level between the two spaces used in the Rallis
+sum. This is the denominator of its finite vacuum coefficient. -/
+noncomputable def rallisResidueMatrixCount (ϑ : D.TameChar) : ℕ :=
+  Fintype.card (D.Y 1 × D.RowIndex → (D.twistModulus ϑ 1).ResidueRing)
+
+/-- Multiply the translated matrix coefficient by the vacuum coefficient divided by
+`rallisResidueMatrixCount` to obtain a term of the Rallis sum. -/
 noncomputable def rallisTermCoefficient (ϑ : D.TameChar) (j : ℕ)
     (i : Gf D.E D.RowIndex ⧸ localLevel D.RowIndex (D.twistModulus ϑ 1).places.conjClosureᶜ) : ℂ :=
   SiegelWeil.vacuumCoeff (Fintype.card (D.Y 1)) (D.descentPair ϑ j).charV (SiegelWeil.cosetRep i : Gf D.E D.RowIndex) /
-    Fintype.card (D.Y 1 × D.RowIndex → (D.twistModulus ϑ 1).ResidueRing)
+    D.rallisResidueMatrixCount ϑ
 
 /-- The Rallis coset representative is trivial at the prescribed level places. -/
 lemma rallisCosetRep_mem (ϑ : D.TameChar)
@@ -215,27 +227,27 @@ lemma exists_heckeAlgebra_eq_mul_inner_of_hasSum_rallisTerm
   · simp [← hB_eq, matrixCoeff]
   · simp [← hB'_eq, matrixCoeff]
 
-/-- Undo the residue-ring normalisation of the Hecke operator for the Rallis series. -/
-noncomputable def rallisHeckeOperator (ϑ : D.TameChar) (p : D.heckeAlgebra) : D.heckeAlgebra :=
-  (Fintype.card (D.Y 1 × D.RowIndex → (D.twistModulus ϑ 1).ResidueRing) : ℂ) • p
-
 /-- The rescaled Hecke operator acts as the Rallis operator on a space where its matrix coefficients
-agree with the Rallis series. -/
-lemma rallisHeckeOperator_spec [_hs : ∀ v : D.Φ, (toHCParam s (D.paramW v)).HasGap D.gap]
+agree with the Rallis series. The former name `rallisHeckeOperator_spec` referred to the
+Hecke operator after undoing the residue-matrix normalization. -/
+lemma smul_heckeAlgebra_apply_eq_rallisOperator [_hs : ∀ v : D.Φ, (toHCParam s (D.paramW v)).HasGap D.gap]
     (ϑ : D.TameChar) (j : ℕ) (p : D.heckeAlgebra)
     (hp : ∀ z y : D.PrincipalForm V, inner ℂ z (D.rallisOperator ϑ j V y) =
-      (Fintype.card (D.Y 1 × D.RowIndex → (D.twistModulus ϑ 1).ResidueRing) : ℂ) *
+      (D.rallisResidueMatrixCount ϑ : ℂ) *
         inner ℂ z (p.val V y)) :
-    (D.rallisHeckeOperator ϑ p).val V = D.rallisOperator ϑ j V :=
+    ((D.rallisResidueMatrixCount ϑ : ℂ) • p).val V = D.rallisOperator ϑ j V :=
   LinearMap.ext fun y ↦ ext_inner_left ℂ fun z ↦
     (inner_smul_right z (p.val V y) _).trans (hp z y).symm
 
-/-- The sum of the terms of the Rallis series rescaled by the number of residue matrices. -/
+/-- Multiplying each term by `rallisResidueMatrixCount ϑ` cancels the vacuum coefficient's
+denominator and gives a series summing to the matrix coefficient of the Rallis operator. -/
 lemma hasSum_rescaled_rallisTerm [_hs : ∀ v : D.Φ, (toHCParam s (D.paramW v)).HasGap D.gap]
     (ϑ : D.TameChar) (j : ℕ) (z y : D.PrincipalForm V) :
-    HasSum (fun i ↦ (Fintype.card (D.Y 1 × D.RowIndex → (D.twistModulus ϑ 1).ResidueRing) : ℂ) *
+    HasSum (fun i ↦ (D.rallisResidueMatrixCount ϑ : ℂ) *
       D.rallisTerm ϑ j V z y i) (inner ℂ z (D.rallisOperator ϑ j V y)) :=
-  (D.hasSum_inner_rallisOperator ϑ j V z y).congr_fun fun _ ↦ mul_div_cancel₀ _ NeZero.out
+  (D.hasSum_inner_rallisOperator ϑ j V z y).congr_fun fun _ ↦ by
+    unfold rallisResidueMatrixCount
+    exact mul_div_cancel₀ _ NeZero.out
 
 /-- Let the parameter `D.paramW` have gap `D.gap` for the signs of `V`. The series of Rallis'
 formula (`New.Data.rallisOperator`) preserves the good forms of `V`, as it acts as a spherical Hecke
@@ -245,8 +257,8 @@ noncomputable def rallisOnGood [hs : ∀ v : D.Φ, (toHCParam s (D.paramW v)).Ha
   (D.rallisOperator ϑ j V).restrict fun y hy ↦ by
     obtain ⟨p, hp, -⟩ := D.exists_heckeAlgebra_eq_mul_inner_of_hasSum_rallisTerm V V ϑ j
       (D.hasSum_rescaled_rallisTerm V ϑ j) (D.hasSum_rescaled_rallisTerm V ϑ j)
-    rw [← D.rallisHeckeOperator_spec V ϑ j p hp]
-    exact (D.heckeOnGood V (D.rallisHeckeOperator ϑ p) ⟨y, hy⟩).prop
+    rw [← D.smul_heckeAlgebra_apply_eq_rallisOperator V ϑ j p hp]
+    exact (D.heckeOnGood V ((D.rallisResidueMatrixCount ϑ : ℂ) • p) ⟨y, hy⟩).prop
 
 lemma coe_rallisOnGood_apply [hs : ∀ v : D.Φ, (toHCParam s (D.paramW v)).HasGap D.gap]
     (ϑ : D.TameChar) (j : ℕ) (y : D.GoodForm V) :
@@ -262,9 +274,9 @@ theorem det_rallisOnGood_eq [hs : ∀ v : D.Φ, (toHCParam s (D.paramW v)).HasGa
     (D.rallisOnGood V ϑ j).det = (D.rallisOnGood V' ϑ j).det := by
   obtain ⟨p₀, hp₀, hp₀'⟩ := D.exists_heckeAlgebra_eq_mul_inner_of_hasSum_rallisTerm V V' ϑ j
     (D.hasSum_rescaled_rallisTerm V ϑ j) (D.hasSum_rescaled_rallisTerm V' ϑ j)
-  let p := D.rallisHeckeOperator ϑ p₀
-  have hp : p.val V = D.rallisOperator ϑ j V := D.rallisHeckeOperator_spec V ϑ j p₀ hp₀
-  have hp' : p.val V' = D.rallisOperator ϑ j V' := D.rallisHeckeOperator_spec V' ϑ j p₀ hp₀'
+  let p := (D.rallisResidueMatrixCount ϑ : ℂ) • p₀
+  have hp : p.val V = D.rallisOperator ϑ j V := D.smul_heckeAlgebra_apply_eq_rallisOperator V ϑ j p₀ hp₀
+  have hp' : p.val V' = D.rallisOperator ϑ j V' := D.smul_heckeAlgebra_apply_eq_rallisOperator V' ϑ j p₀ hp₀'
   have h_good {t : D.RowIndex → ℤˣ} (W : Space D.E D.RowIndex t)
       [ht : ∀ v : D.Φ, (toHCParam t (D.paramW v)).HasGap D.gap]
       (hW : p.val W = D.rallisOperator ϑ j W) : D.rallisOnGood W ϑ j = D.heckeOnGood W p := by

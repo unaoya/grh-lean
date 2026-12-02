@@ -6,46 +6,46 @@ public import New.PoincareMap.Terms.Cutoffs.Packing
 /-!
 # The Bessel kernel and the integral of a class cutoff over the real unipotent group
 
-This file proves that the kernel `New.Filling.besselKernel`, the tensor
+This file proves that the kernel `New.BesselSeriesData.besselKernel`, the tensor
 `besselFn(y) ⊗ besselFn(γ⁻¹ y)^*` of Bessel functions at the infinite places, is continuous.
-It bounds the amplitude `New.Filling.amplitude` by the integral of the norms
-`New.Filling.amplitudeMajorant`. It then computes the integral of a class cutoff
+It bounds the amplitude `New.BesselSeriesData.amplitude` by the integral of the norms
+`New.BesselSeriesData.amplitudeMajorant`. It then computes the integral of a class cutoff
 `S.classCutoff c` over the real unipotent group as `S.unipotentCovolume`. The group is unfolded
-one coordinate at a time (`New.Filling.rowCoords`). The integral is then a product of covolumes of
+one coordinate at a time (`New.BesselSeriesData.rowCoords`). The integral is then a product of covolumes of
 explicit lattices.
 
 ## Main definitions and results
 
-* `New.Filling.enorm_amplitude_le`: the norm of the amplitude
+* `New.BesselSeriesData.enorm_amplitude_le`: the norm of the amplitude
   `∫ β_c(y) β_c'(γ⁻¹ y) W(y) ⊗ W(γ⁻¹ y)^* dy` is at most the integral of the norm of its integrand.
-* `New.Filling.lintegral_classCutoff_eq_unipotentCovolume`: let `E` contain a primitive 5040th
+* `New.BesselSeriesData.lintegral_classCutoff_eq_unipotentCovolume`: let `E` contain a primitive 5040th
   root of unity and let `S` be admissible. For every class `c` and archimedean point `y`, the
   integral of the cutoff `u ↦ S.classCutoff c (u y)` over the real unipotent group 𝖴_∞, for the
   product of the Haar measures `New.Shape.besselHaar`, is the number `S.unipotentCovolume`.
 
 Notions from other files:
-* `New.Filling.besselFn`: for a tuple `i` of coordinates (`New.Filling.BesselCoord`), the product
+* `New.BesselSeriesData.besselFn`: for a tuple `i` of coordinates (`New.BesselSeriesData.BesselCoord`), the product
   over the places `v` of the `i v`-th coordinate of `W side (y v)`.
-* `New.Filling.M`, `New.Filling.classUnipotent`: the level M = p₀ p₁, the product of the two primes
+* `New.BesselSeriesData.M`, `New.BesselSeriesData.classUnipotent`: the level M = p₀ p₁, the product of the two primes
   `S.levelPrime`; the rational points u of 𝖴 with h_c⁻¹ u h_c in the principal congruence
   subgroup K(M).
 * `New.Shape.Form.besselU`, `New.Shape.Form.besselS`: the group 𝖴 of block upper unitriangular
   isometries, and the Bessel subgroup, which 𝖴 generates together with the unitary group of the
   standard form on κ.
-* `New.Filling.IsAdmissible`: the standing hypotheses. The level `sourceLevel` is the preimage of
+* `New.BesselSeriesData.HasLevelAndSizeBounds`: the standing hypotheses. The level `sourceLevel` is the preimage of
   K(M), `reduction` is onto, and size inequalities hold between b, M and ϖ, κ_v, N, the second
   moments, the number of Bessel coordinates, an index and the constant `scaledSiegelConst`.
-* `New.Filling.unipotentCovolume`: an explicit positive number built from M, N, |κ|, ϱ, the
+* `New.BesselSeriesData.unipotentCovolume`: an explicit positive number built from M, N, |κ|, ϱ, the
   discriminant of E and the scales of the frame at the infinite places.
 -/
 
 /-!
 ## Continuity of the Bessel kernel and the bound of an amplitude
 
-First facts on the kernel `New.Filling.besselKernel`, the tensor `besselFn(y) ⊗ besselFn(γ⁻¹ y)^*`
-of Bessel functions at the infinite places. The amplitude `New.Filling.amplitude`, its integral
-against the cutoffs `New.Filling.classCutoff`, is bounded by the integral of the norms
-`New.Filling.amplitudeMajorant` (`New.Filling.enorm_amplitude_le`).
+First facts on the kernel `New.BesselSeriesData.besselKernel`, the tensor `besselFn(y) ⊗ besselFn(γ⁻¹ y)^*`
+of Bessel functions at the infinite places. The amplitude `New.BesselSeriesData.amplitude`, its integral
+against the cutoffs `New.BesselSeriesData.classCutoff`, is bounded by the integral of the norms
+`New.BesselSeriesData.amplitudeMajorant` (`New.BesselSeriesData.enorm_amplitude_le`).
 -/
 
 @[expose] public section
@@ -54,9 +54,11 @@ section AmplitudeBounds
 
 open Fintype NumberField
 
-namespace New.Filling
+namespace New.BesselSeriesData
 
-variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : Filling E 𝔰} {γ : S.G E}
+open New.Filling
+
+variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : BesselSeriesData E 𝔰} {γ : S.G E}
   {side : FullOrCut}
 
 /-- Each coordinate of the product of the local Bessel functions is continuous on G_∞. -/
@@ -91,14 +93,14 @@ lemma enorm_amplitude_le (c c' : S.Classes) :
   grw [amplitude, MeasureTheory.enorm_integral_le_lintegral_enorm, enorm_toReal_smul_le,
     amplitudeMajorant]
 
-end New.Filling
+end New.BesselSeriesData
 
 end AmplitudeBounds
 
 /-!
 ## Integral of a class cutoff over the real unipotent group
 
-`New.Filling.lintegral_classCutoff_eq_unipotentCovolume` computes the covolume of the arithmetic
+`New.BesselSeriesData.lintegral_classCutoff_eq_unipotentCovolume` computes the covolume of the arithmetic
 unipotent group `S.classUnipotent c` of a class `c` in the real unipotent group (a copy of
 `New.Shape.Form.besselU` at each infinite place, with the Haar measure `New.Shape.besselHaar`): the
 cutoff `S.classCutoff c`, whose translates under `S.classUnipotent c` sum to `1`, has integral
@@ -113,7 +115,9 @@ product of covolumes of explicit lattices.
 
 section UnipotentCovolume
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open NumberField MeasureTheory Matrix Complex Finset RealPlace Sum ENNReal Function Fintype
 
@@ -183,12 +187,12 @@ lemma besselU_mul_apply_eq_add {𝔰 : Shape} (x u : (𝔰.middleGram (1 : ℂ))
 `M`, and the generalised index (`genIndex`, the inverse Haar modulus) of `det M` is `N ^ (-f)`.
 Here `N = S.N` is the prime `π π̄` of `S` and `f` is the number of infinite places of `E`. -/
 noncomputable def middleClassBlock {E : Type} [Field E] [CMType E]
-    {𝔰 : Shape} {S : Filling E 𝔰} (c : S.Classes) :
+    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} (c : S.Classes) :
     Matrix 𝔰.MiddleIndex 𝔰.MiddleIndex (𝔸f E) := (classBasis c).val.toBlocks₂₂.toBlocks₁₁
 
 /-- Block decomposition and index from `exists_classBasis_eq_fromBlocks` for the displayed middle block. -/
 lemma middleClassBlock_spec {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E]
-    {𝔰 : Shape} {S : Filling E 𝔰} (c : S.Classes) [S.IsAdmissible] :
+    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} (c : S.Classes) [S.HasLevelAndSizeBounds] :
     (classBasis c).val = fromBlocks 1 0 0 (fromBlocks (middleClassBlock c) 0 0 1) ∧
       genIndex (middleClassBlock c).det = 1 / S.N ^ numInfPlaces E := by
   let M := (classBasis c).val.toBlocks₂₂.toBlocks₁₁
@@ -213,7 +217,7 @@ lemma middleClassBlock_spec {E : Type} [Field E] [CMType E] [HasPrimitiveRoot504
 conjugates into the principal congruence subgroup of level `S.M`. Then the row of γ − 1 at e_a,
 divided by `S.M`, has integral coordinates in the basis `classBasis c` of the lattice of `c`. -/
 lemma classUnipotent_sub_one_div_M_row_integral {E : Type} [Field E] [CMType E]
-    [HasPrimitiveRoot5040 E] {𝔰 : Shape} {S : Filling E 𝔰} {c : S.Classes} [S.IsAdmissible]
+    [HasPrimitiveRoot5040 E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰} {c : S.Classes} [S.HasLevelAndSizeBounds]
     (γ : S.classUnipotent c) (a : Fin 𝔰.ϱ) (j : 𝔰.BesselIndex) :
     (finAdeleMatrix ((S.M : E)⁻¹ • ((γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) - 1)) (inl a) ᵥ*
       (classBasis c).val) j ∈ Ô E := by
@@ -270,7 +274,7 @@ end FreeBlock
 
 section Coordinates
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 
 /-- The embedding of `S.classUnipotent c` into the real unipotent group 𝖴_∞, the product over the
 infinite places of the Bessel unipotent group of G₁. -/
@@ -330,7 +334,7 @@ group 𝖴_∞ that meets each coset `u Γ` of the image `Γ` of `S.classUnipote
 `classUnipotentToInf c` in exactly one point. Then the integral over 𝖴_∞ of
 `u ↦ S.classCutoff c (u y)` is the measure of `B`, both for the product of the Haar measures
 `𝔰.besselHaar`. -/
-lemma lintegral_classCutoff_eq_measure [HasPrimitiveRoot5040 E] [S.IsAdmissible] (c : S.Classes)
+lemma lintegral_classCutoff_eq_measure [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] (c : S.Classes)
     (y : InfinitePlace E → 𝔰.G₁)
     {B : Set (InfinitePlace E → (𝔰.middleGram (1 : ℂ)).besselU)} (hB_meas : MeasurableSet B)
     (hB_unique : ∀ u : InfinitePlace E → (𝔰.middleGram (1 : ℂ)).besselU,
@@ -383,7 +387,7 @@ lemma star_inv_mul_apply_eStar_eq_neg {c : S.Classes} (γ : S.classUnipotent c) 
 
 /-- For admissible `S` and `γ ∈ S.classUnipotent c`, the (e_a, e*_a) entry of `γ` is the level
 `S.M` times an algebraic integer. -/
-lemma isIntegral_inv_mul_apply_eStar [HasPrimitiveRoot5040 E] [S.IsAdmissible] {c : S.Classes}
+lemma isIntegral_inv_mul_apply_eStar [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {c : S.Classes}
     (γ : S.classUnipotent c) (a : Fin 𝔰.ϱ) :
     IsIntegral ℤ
       ((S.M : E)⁻¹ * (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) (inl a) (eStar a)) := by
@@ -400,7 +404,7 @@ which there are 2(ϱ − 1 − a) + k + 1, is `(∏ v, S.M ^ 2 / S.frameScaleSq 
 power. Here `S.basisScale v j` is the scale of the basis vector `j` at the place `v`,
 `S.frameScaleSq v a` is the square of the scale of e_a, `S.M` is the level, and `volÔ E` is
 2^r₂/√|disc E|, with r₂ the number of complex places. -/
-lemma prod_norm_basisScale_sq_div_eq (S : Filling E 𝔰) (a : Fin 𝔰.ϱ) :
+lemma prod_norm_basisScale_sq_div_eq (S : BesselSeriesData E 𝔰) (a : Fin 𝔰.ϱ) :
     (∏ v : InfinitePlace E, ‖∏ j : {j : 𝔰.BesselIndex // IsFreeEntry (a, j)},
         (S.M : ℂ) / S.basisScale v (inl a) * S.basisScale v j‖ ^ 2) /
         (1 / (S.N : ℝ) ^ numInfPlaces E) /
@@ -416,7 +420,7 @@ lemma prod_norm_basisScale_sq_div_eq (S : Filling E 𝔰) (a : Fin 𝔰.ϱ) :
 
 /-- The number `S.unipotentCovolume` is the product, over the rows e_a, of the covolumes of the
 lattice of free entries and of the lattice of imaginary parts at e*_a. -/
-lemma unipotentCovolume_eq_prod (S : Filling E 𝔰) :
+lemma unipotentCovolume_eq_prod (S : BesselSeriesData E 𝔰) :
     S.unipotentCovolume =
       (∏ a : Fin 𝔰.ϱ, ((∏ v : InfinitePlace E, (S.M : ℝ) ^ 2 / S.frameScaleSq v a) / volÔ E) ^
           (a.rev + (𝔰.k + 1) + a.rev : ℕ)) *
@@ -485,7 +489,7 @@ section Lattices
 
 open scoped Classical
 
-variable [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+variable [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
 
 /-- The transpose of the square block of the lattice basis `classBasis c` on the free columns
 (`IsFreeEntry`) of the row e_a, as an invertible matrix. -/
@@ -511,7 +515,7 @@ lemma genIndex_det_freeBlock (c : S.Classes) (a : Fin 𝔰.ϱ) :
     det_toSquareBlockProp_isFreeEntry h_basis, h_basis]
   simp
 
-omit [HasPrimitiveRoot5040 E] [S.IsAdmissible] in
+omit [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] in
 variable (S) in
 /-- For each `a`, the scales `S.M / S.basisScale v (inl a) * S.basisScale v j` are nonzero for all
 infinite places `v` and all `j` with `IsFreeEntry (a, j)`. Here `inl a` indexes the basis vector
@@ -635,7 +639,7 @@ lemma rowCoords_snd_mem_imSkewLattice (c : S.Classes) (a : Fin 𝔰.ϱ) (γ : S.
     simp [pow_mul', funext_iff, imRowCoords, coe_classUnipotentToInf_apply, basisScale, field,
       -Nat.cast_mul, -ofReal_div]
 
-omit [S.IsAdmissible] in
+omit [S.HasLevelAndSizeBounds] in
 /-- Let `E` contain a primitive 5040th root of unity. Fix a class `c` and a row e_a. Let `l` be a
 vector `(S.M / S.frameScaleSq v a * Im Φ_v(s))_v` for an integer `s` of `E` with `star s = -s`
 (`imSkewLattice`). Then `l` is the vector of imaginary parts at (e_a, e*_a) of the real image of
@@ -666,11 +670,11 @@ lemma exists_rowCoords_snd_eq (c : S.Classes) (a : Fin 𝔰.ϱ) {l : InfinitePla
 
 end Lattices
 
-lemma imRowScale_ne_zero [S.IsAdmissible] (a : Fin 𝔰.ϱ) (v : InfinitePlace E) :
+lemma imRowScale_ne_zero [S.HasLevelAndSizeBounds] (a : Fin 𝔰.ϱ) (v : InfinitePlace E) :
     S.M / S.frameScaleSq v a ≠ 0 := by simp [Nat.Prime.ne_zero]
 
 /-- The box for the imaginary coordinates of row `a` from the supplied imaginary unit. -/
-noncomputable def imRowDomain [S.IsAdmissible] (ι : 𝓞 E) (hι_sq : ι * ι = -1) (a : Fin 𝔰.ϱ) :
+noncomputable def imRowDomain [S.HasLevelAndSizeBounds] (ι : 𝓞 E) (hι_sq : ι * ι = -1) (a : Fin 𝔰.ϱ) :
     Set (InfinitePlace E → ℝ) :=
   imSkewDomain (fun v ↦ S.M / S.frameScaleSq v a) ι hι_sq (imRowScale_ne_zero a)
 
@@ -683,7 +687,7 @@ entries of each row e_a and the imaginary parts of the entries at (e_a, e*_a), a
 places. Each coset `u Γ` meets the box over the measurable free and imaginary row domains exactly
 once. The product of their volumes is
 `S.unipotentCovolume`, which does not depend on `c`. -/
-lemma rowDomains_spec [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+lemma rowDomains_spec [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
     (c : S.Classes) (ι : 𝓞 E) (hι_sq : ι * ι = -1) (hι_star : star ι = -ι) :
     let F := freeLatticeDomain c
     let F' := imRowDomain (S := S) ι hι_sq
@@ -769,7 +773,7 @@ unipotent group 𝖴_∞, for the product of the Haar measures `New.Shape.bessel
 A case of the covolume computation for Heisenberg radicals, with a fixed product Haar measure in
 place of Tate's self-dual measures. -/
 lemma lintegral_classCutoff_eq_unipotentCovolume {E : Type} [Field E] [CMType E]
-    [HasPrimitiveRoot5040 E] {𝔰 : Shape} (S : Filling E 𝔰) (c : S.Classes) [S.IsAdmissible]
+    [HasPrimitiveRoot5040 E] {𝔰 : Shape} (S : BesselSeriesData E 𝔰) (c : S.Classes) [S.HasLevelAndSizeBounds]
     (y : InfinitePlace E → 𝔰.G₁) :
     ∫⁻ u : InfinitePlace E → (𝔰.middleGram (1 : ℂ)).besselU,
         S.classCutoff c (fun v : InfinitePlace E ↦ u v * y v) ∂(.pi fun _ ↦ 𝔰.besselHaar) =
@@ -793,6 +797,6 @@ lemma lintegral_classCutoff_eq_unipotentCovolume {E : Type} [Field E] [CMType E]
   -- An infinite measure would have real value 0, but `S.unipotentCovolume` is positive.
   exact fun h_top ↦ S.unipotentCovolume_pos.ne (by simpa [h_top] using h_real)
 
-end New.Filling
+end New.BesselSeriesData
 
 end UnipotentCovolume

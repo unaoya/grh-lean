@@ -1,6 +1,6 @@
 module
 
-public import Lib.Cyclotomic.Kolyvagin.OddSha
+public import Lib.Cyclotomic.Kolyvagin.OddSha -- shake: keep
 public import New.GoodTwists.LiftRepresentations.SelmerHypotheses
 public import New.GoodTwists.Statement
 public import New.AutomorphicForm.ClassCounts.ClassNumberBounds

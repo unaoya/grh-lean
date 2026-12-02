@@ -4,7 +4,7 @@ public import New.NumberTheory.Fields.PrimePartners
 public import New.ThetaFunction.FormalGroup.Exponent
 public import New.ThetaFunction.FormalGroup.NormalForm
 public import New.ThetaFunction.FormalGroup.Resolution
-public import New.Setting.CMConstants.CMCurve
+public import New.Setting.CMConstants.CMCurve -- shake: keep
 public import New.NumberTheory.Fields.PrimeDecomposition
 
 /-!

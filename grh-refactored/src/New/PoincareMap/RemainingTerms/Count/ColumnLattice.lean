@@ -11,12 +11,12 @@ least `1`.
 
 ## Main definitions and results
 
-* `New.Filling.columnLattice`, `New.Filling.columnLatticeDomain_spec`: the
+* `New.BesselSeriesData.columnLattice`, `New.BesselSeriesData.columnLatticeDomain_spec`: the
   lattice of tuples of vectors of `Λ ∩ X₀` and its fundamental domain.
 
 Notions from other files:
 
-* `S : Filling E 𝔰`: the data of the filling theorem over the CM field `E` for the shape `𝔰`; the
+* `S : BesselSeriesData E 𝔰`: the data of the filling theorem over the CM field `E` for the shape `𝔰`; the
   space `X₀` has a basis indexed by `𝔰.κ`, a set of `𝔰.k` elements.
 * `c : S.Classes`: a class of the definite unitary group of `X₀`, with lattice `Λ`.
 * `S.classCoordX₀ c`: the matrix that writes vectors of `X₀` in a basis of `Λ`; thus a vector lies
@@ -33,7 +33,9 @@ See `New.PoincareMap.RemainingTerms.Sum` for related work.
 
 open MeasureTheory Matrix Module Fintype NumberField
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 section Columns
 
@@ -76,7 +78,7 @@ lemma denseRange_conjColumnsAtInfinity : DenseRange (conjColumnsAtInfinity E �
 variable (ι) in
 /-- The tuples of vectors of `Λ ∩ X₀`, for the lattice `Λ` of the class `c`, as the columns of a
 matrix. -/
-def integralColumns (S : Filling E 𝔰) (c : S.Classes) : AddSubgroup (Matrix 𝔰.κ ι E) where
+def integralColumns (S : BesselSeriesData E 𝔰) (c : S.Classes) : AddSubgroup (Matrix 𝔰.κ ι E) where
   carrier := {q : Matrix 𝔰.κ ι E | IsIntMatrix (Ô E) (S.classCoordX₀ c * finAdeleMatrix q)}
   zero_mem' := by simp [IsIntMatrix]
   add_mem' hq hq' := by simpa [Matrix.map_add, Matrix.mul_add] using hq.add hq'
@@ -84,20 +86,20 @@ def integralColumns (S : Filling E 𝔰) (c : S.Classes) : AddSubgroup (Matrix �
 
 variable (ι) in
 /-- The image of the tuples of vectors of `Λ ∩ X₀` in the product of the complex places. -/
-def columnLattice (S : Filling E 𝔰) (c : S.Classes) :
+def columnLattice (S : BesselSeriesData E 𝔰) (c : S.Classes) :
     AddSubgroup (InfinitePlace E → ι → 𝔰.κ → ℂ) :=
   (S.integralColumns ι c).map (conjColumnsAtInfinity E 𝔰 ι)
 
 /-- A point is in the lattice of columns if and only if it is the image under
 `conjColumnsAtInfinity` of a matrix over `E` whose columns lie in the lattice of the class `c`. -/
-lemma mem_columnLattice {S : Filling E 𝔰} {c : S.Classes} {x : InfinitePlace E → ι → 𝔰.κ → ℂ} :
+lemma mem_columnLattice {S : BesselSeriesData E 𝔰} {c : S.Classes} {x : InfinitePlace E → ι → 𝔰.κ → ℂ} :
     x ∈ S.columnLattice ι c ↔ ∃ q : Matrix 𝔰.κ ι E,
       IsIntMatrix (Ô E) (S.classCoordX₀ c * finAdeleMatrix q) ∧ conjColumnsAtInfinity E 𝔰 ι q = x :=
   .rfl
 
 variable [Fintype ι]
 
-instance {S : Filling E 𝔰} {c : S.Classes} : Countable (S.columnLattice ι c) := by
+instance {S : BesselSeriesData E 𝔰} {c : S.Classes} : Countable (S.columnLattice ι c) := by
   have : Countable (Matrix 𝔰.κ ι E) := inferInstanceAs (Countable (𝔰.κ → ι → E))
   exact ((Set.to_countable _).image _).to_subtype
 
@@ -105,7 +107,7 @@ omit [Fintype ι] in
 /-- If `q` and `q'` are matrices whose columns lie in `Λ ∩ X₀`, for the lattice `Λ` of the class
 `c`, then the hermitian products of their columns, the entries of `qᴴ * q'`, are algebraic
 integers. Here `E` contains a primitive root of unity of order `5040`. -/
-lemma isIntegral_conjTranspose_mul {S : Filling E 𝔰} {c : S.Classes} [HasPrimitiveRoot5040 E]
+lemma isIntegral_conjTranspose_mul {S : BesselSeriesData E 𝔰} {c : S.Classes} [HasPrimitiveRoot5040 E]
     {q q' : Matrix 𝔰.κ ι E} (hq : IsIntMatrix (Ô E) (S.classCoordX₀ c * finAdeleMatrix q))
     (hq' : IsIntMatrix (Ô E) (S.classCoordX₀ c * finAdeleMatrix q')) (l l' : ι) :
     IsIntegral ℤ ((qᴴ * q') l l') := by
@@ -123,7 +125,7 @@ lemma isIntegral_conjTranspose_mul {S : Filling E 𝔰} {c : S.Classes} [HasPrim
 
 /-- A nonzero vector of `Λ ∩ X₀`, for the lattice `Λ` of the class `c`, has length at least `1` at
 some place, so the lattice of columns is discrete. -/
-instance {S : Filling E 𝔰} {c : S.Classes} [HasPrimitiveRoot5040 E] [S.IsAdmissible] :
+instance {S : BesselSeriesData E 𝔰} {c : S.Classes} [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] :
     DiscreteTopology (S.columnLattice ι c) := by
   refine discreteTopology_of_isOpen_singleton_zero ?_
   -- The tuples all of whose vectors are short at every place form a neighbourhood of zero.
@@ -154,7 +156,7 @@ unitary group of `X₀ = E ^ 𝔰.κ`, with lattice `Λ`, and let `ι` be a fini
 of the chosen complex embeddings of `E`, in the product over the infinite places of `E` of the
 spaces of `ι`-tuples of vectors of `ℂ ^ 𝔰.κ`. It spans this product over `ℝ`. -/
 lemma span_columnLattice {E : Type} [Field E] [CMType E] {𝔰 : Shape} {ι : Type} [Fintype ι]
-    {S : Filling E 𝔰} {c : S.Classes} :
+    {S : BesselSeriesData E 𝔰} {c : S.Classes} :
     Submodule.span ℝ (S.columnLattice ι c : Set (InfinitePlace E → ι → 𝔰.κ → ℂ)) = ⊤ := by
   -- Every tuple of vectors of `X₀` has a nonzero integer multiple in `Λ ∩ X₀`, so the span
   -- contains the image of all such tuples, which is dense.
@@ -256,8 +258,8 @@ noncomputable def columnLatticeCoordinateBasis (E : Type) [Field E] [CMType E]
 
 /-- The integral basis used to form the domain of the column lattice. -/
 noncomputable def columnLatticeIntegralBasis {E : Type} [Field E] [CMType E] {𝔰 : Shape}
-    (ι : Type) [Fintype ι] (S : Filling E 𝔰) (c : S.Classes)
-    [HasPrimitiveRoot5040 E] [S.IsAdmissible] :
+    (ι : Type) [Fintype ι] (S : BesselSeriesData E 𝔰) (c : S.Classes)
+    [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] :
     Basis (Σ _ : InfinitePlace E, Σ _ : ι, Σ _ : 𝔰.κ, Fin 2) ℤ
       (S.columnLattice ι c).toIntSubmodule :=
   let L := (S.columnLattice ι c).toIntSubmodule
@@ -271,8 +273,8 @@ noncomputable def columnLatticeIntegralBasis {E : Type} [Field E] [CMType E] {�
 
 /-- The fundamental domain in the coordinates of an integral basis of the column lattice. -/
 noncomputable def columnLatticeDomain {E : Type} [Field E] [CMType E] {𝔰 : Shape}
-    (ι : Type) [Fintype ι] (S : Filling E 𝔰) (c : S.Classes)
-    [HasPrimitiveRoot5040 E] [S.IsAdmissible] : Set (InfinitePlace E → ι → 𝔰.κ → ℂ) :=
+    (ι : Type) [Fintype ι] (S : BesselSeriesData E 𝔰) (c : S.Classes)
+    [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] : Set (InfinitePlace E → ι → 𝔰.κ → ℂ) :=
   let L := (S.columnLattice ι c).toIntSubmodule
   letI : DiscreteTopology L := inferInstanceAs (DiscreteTopology (S.columnLattice ι c))
   letI : IsZLattice ℝ L := ⟨span_columnLattice⟩
@@ -285,8 +287,8 @@ bounds in terms of `S.b` hold. The subgroup `S.columnLattice ι c` is the image 
 vectors of `Λ ∩ X₀` under the conjugates of the chosen complex embeddings, one for each infinite
 place. The domain from an integral basis is measurable, with finite Lebesgue measure at least `1`. -/
 theorem columnLatticeDomain_spec {E : Type} [Field E] [CMType E] {𝔰 : Shape}
-    (ι : Type) [Fintype ι] (S : Filling E 𝔰) (c : S.Classes)
-    [HasPrimitiveRoot5040 E] [S.IsAdmissible] :
+    (ι : Type) [Fintype ι] (S : BesselSeriesData E 𝔰) (c : S.Classes)
+    [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] :
     let D := S.columnLatticeDomain ι c
     MeasurableSet D ∧
       IsAddFundamentalDomain (S.columnLattice ι c) D volume ∧
@@ -311,4 +313,4 @@ theorem columnLatticeDomain_spec {E : Type} [Field E] [CMType E] {𝔰 : Shape}
   refine ⟨intSumEmbeddingRe (∑ l : ι, (qᴴ * q') l l), .trans ?_ (intSumEmbeddingRe_spec h_int)⟩
   simp [e, columnLatticeCoordinateBasis, Fintype.sum_sigma, mul_apply, Finset.sum_add_distrib]
 
-end New.Filling
+end New.BesselSeriesData

@@ -13,7 +13,9 @@ that fail to be units in the product of completions.
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open NumberField Matrix Finset Fintype MeasureTheory Valued Floors ENNReal Subgroup Pi
   IntegralPlace
@@ -22,11 +24,11 @@ variable {E : Type} {𝔰 : Shape} [Field E] [CMType E]
 
 open scoped Classical in
 /-- The chosen places of the filling `S`, above both level primes, and their conjugates. -/
-noncomputable def chosenPlacesAndConj (S : Filling E 𝔰) : Finset (FinPlace E) :=
+noncomputable def chosenPlacesAndConj (S : BesselSeriesData E 𝔰) : Finset (FinPlace E) :=
   univ.biUnion fun p : Σ i : Fin 2, S.chosenPlaces i ↦
     {(p.2 : FinPlace E), star (p.2 : FinPlace E)}
 
-theorem mem_chosenPlacesAndConj {S : Filling E 𝔰} {w : FinPlace E} :
+theorem mem_chosenPlacesAndConj {S : BesselSeriesData E 𝔰} {w : FinPlace E} :
     w ∈ S.chosenPlacesAndConj ↔
       ∃ (i : Fin 2) (s : FinPlace E), s ∈ S.chosenPlaces i ∧ (w = s ∨ w = star s) := by
   simp [chosenPlacesAndConj]
@@ -35,7 +37,7 @@ theorem mem_chosenPlacesAndConj {S : Filling E 𝔰} {w : FinPlace E} :
 `S.chosenPlaces` lie above its two level primes. Suppose every place of `T` is a chosen place of `S`
 or the conjugate of one. Then for each `w ∈ T` the residue field order `w.q` is at least
 `S.b ^ 10`. -/
-theorem b_pow_ten_le_q {S : Filling E 𝔰} {T : Finset (FinPlace E)}
+theorem b_pow_ten_le_q {S : BesselSeriesData E 𝔰} {T : Finset (FinPlace E)}
     (hT : T ⊆ S.chosenPlacesAndConj) {w : FinPlace E} (hw : w ∈ T) :
     S.b ^ 10 ≤ w.q := by
   obtain ⟨i, s, hs, hws⟩ : ∃ (i : Fin 2) (s : FinPlace E),
@@ -50,7 +52,7 @@ theorem b_pow_ten_le_q {S : Filling E 𝔰} {T : Finset (FinPlace E)}
 
 /-- If every place of `T` is a chosen place of the filling `S` or the conjugate of one, then `T` has
 at most `S.b` elements. -/
-theorem card_le_b_of_subset_chosenPlacesAndConj {S : Filling E 𝔰} {T : Finset (FinPlace E)}
+theorem card_le_b_of_subset_chosenPlacesAndConj {S : BesselSeriesData E 𝔰} {T : Finset (FinPlace E)}
     (hT : T ⊆ S.chosenPlacesAndConj) :
     (#T : ℝ) ≤ S.b := by
   classical
@@ -66,7 +68,7 @@ theorem card_le_b_of_subset_chosenPlacesAndConj {S : Filling E 𝔰} {T : Finset
 of `S` or the conjugate of one, and let `P.integers` be the ring of integers of the product
 `LocProd T` of the completions at `T`, with units `P.intUnits`. Then (a) `2 ≤ b ^ 9`, and (b) the
 integers that are not units have volume at most `(b ^ 9)⁻¹`. -/
-theorem volume_integers_diff_intUnits_le [WeilData E] {S : Filling E 𝔰} [S.IsAdmissible]
+theorem volume_integers_diff_intUnits_le [WeilData E] {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds]
     {T : Finset (FinPlace E)} [fT : T.StarStable] [P : IntegralPlace (LocProd T)]
     (hT : T ⊆ S.chosenPlacesAndConj) :
     2 ≤ ENNReal.ofReal (S.b ^ 9) ∧
@@ -127,4 +129,4 @@ theorem volume_integers_diff_intUnits_le [WeilData E] {S : Filling E 𝔰} [S.Is
       congr 1
       field_simp
 
-end New.Filling
+end New.BesselSeriesData

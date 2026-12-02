@@ -101,6 +101,11 @@ def columnGaps : List ℤ → ℤ → (ℕ → ℕ) → ℕ → ℕ
   | [], _, f => f
   | x :: xs, g, f => columnGaps xs (x + 1) (Function.update f (xs.length + 1) (x - g).toNat)
 
+/-- Record the gap from `g` to the first entry `x` at height `xs.length + 1`. -/
+lemma columnGaps_cons (x : ℤ) (xs : List ℤ) (g : ℤ) (f : ℕ → ℕ) :
+    columnGaps (x :: xs) g f =
+      columnGaps xs (x + 1) (Function.update f (xs.length + 1) (x - g).toNat) := rfl
+
 /-- The gaps between successive sorted entries determine the new column multiplicities, while
 columns above the number of entries retain their prescribed multiplicities. -/
 lemma columnGaps_spec {ι : Type} {v : ι → ℤ} (hv : v.Injective) (S : Finset ι)
@@ -125,17 +130,15 @@ lemma columnGaps_spec {ι : Type} {v : ι → ℤ} (hv : v.Injective) (S : Finse
       apply Finset.sort_insert
       · simpa using h_min
       · simpa using ha
-    simp only [h_sorted, columnGaps, length_sort, card_map, card_insert_of_notMem ha,
+    simp only [h_sorted, columnGaps_cons, length_sort, card_map, card_insert_of_notMem ha,
       forall_mem_insert]
     refine ⟨fun k hk ↦ ?_, ⟨#S, Nat.lt_succ_self _, ?_⟩, fun i hi ↦ ?_⟩
     · exact (h_high k (by omega)).trans (Function.update_of_ne hk.ne' _ _)
-    · change _ = g + (_ + ∑ k ∈ Ioc _ _, κ k : ℕ)
+    · simp only [κ, updated] at h_new
       simp
       omega
     · obtain ⟨p, hp_lt, hp_eq⟩ := h_position i hi
       refine ⟨p, by omega, ?_⟩
-      change _ = g + (_ + ∑ k ∈ Ioc _ _, κ k : ℕ)
-      change _ = v a + 1 + (#S + ∑ k ∈ Ioc p #S, κ k : ℕ) at hp_eq
       grind [sum_Ioc_succ_top]
 
 /-- Compute column multiplicities from the sorted half-entries of a Harish-Chandra parameter,
@@ -177,6 +180,20 @@ to recover the column multiplicities and the determinant exponent at the place `
 noncomputable def regularParameterMinimum (l : Φ → n → ℤ) (w : Φ) : ℤ :=
   (insert 0 (univ.image fun i : n ↦ l w i / 2 + Fintype.card n / 2)).min' (insert_nonempty ..)
 
+omit [Fintype Φ] in
+/-- The regular parameter cutoff is at most zero. -/
+lemma regularParameterMinimum_le_zero (l : Φ → n → ℤ) (w : Φ) :
+    regularParameterMinimum l w ≤ 0 := by
+  classical
+  exact min'_le _ _ (mem_insert_self _ _)
+
+omit [Fintype Φ] in
+/-- The regular parameter cutoff is at most each shifted half-entry. -/
+lemma regularParameterMinimum_le_half_entry (l : Φ → n → ℤ) (w : Φ) (i : n) :
+    regularParameterMinimum l w ≤ l w i / 2 + Fintype.card n / 2 := by
+  classical
+  exact min'_le _ _ (mem_insert_of_mem (mem_image_of_mem _ (mem_univ i)))
+
 /-- The column multiplicities of the weight of a regular parameter. -/
 noncomputable def regularParameterColumns (l : Φ → n → ℤ) : Φ → ℕ → ℕ :=
   columnsFromHalves 0 (regularParameterMinimum l) l
@@ -188,15 +205,8 @@ noncomputable def regularParameterDetExp (l : Φ → n → ℤ) (w : Φ) : ℤ :
 /-- The columns and determinant exponent recover the regular parameter. -/
 lemma weightsOfRegularParameter_spec {s : n → ℤˣ} {c : ℕ} {l : Φ → n → ℤ}
     (hc : ∀ w : Φ, (toHCParam s (l w)).HasGap c) :
-    let cols := regularParameterColumns l
-    let exps := regularParameterDetExp l
-    IsHCParam cols exps l := by
-  classical
-  let values (w : Φ) := insert (0 : ℤ) (univ.image fun i : n ↦ l w i / 2 + Fintype.card n / 2)
-  let e (w : Φ) := (values w).min' (insert_nonempty ..)
-  have he_le (w : Φ) (i : n) : e w ≤ l w i / 2 + Fintype.card n / 2 :=
-    min'_le _ _ (mem_insert_of_mem (mem_image_of_mem _ (mem_univ i)))
-  exact (columnsFromHalves_spec 0 hc he_le).1
+    IsHCParam (regularParameterColumns l) (regularParameterDetExp l) l :=
+  (columnsFromHalves_spec 0 hc (regularParameterMinimum_le_half_entry l)).1
 
 end New.Exchange
 

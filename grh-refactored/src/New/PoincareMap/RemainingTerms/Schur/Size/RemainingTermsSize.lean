@@ -8,43 +8,43 @@ public import New.PoincareMap.Terms.Contributing.TermStructure
 /-!
 # The orbit bound: a bound for a block of amplitudes; the second moment of a set of terms
 
-Let `S : New.Filling E 𝔰` be filling data. The block `New.Filling.amplitudeSum S side T c s c'` is
+Let `S : New.BesselSeriesData E 𝔰` be filling data. The block `New.BesselSeriesData.amplitudeSum S side T c s c'` is
 the sum of the amplitudes of the rational elements of `T` that lie over the classes `c`, `c'` with
-reduction `s` in `New.Filling.ResidueGL S`. The argument `side : New.FullOrCut` selects the full or
-the cut Bessel functions. Write `ν` for `New.Filling.unipotentCovolume S`, the covolume of the
-unipotent group of a class, `d₁` for `New.Filling.identitySecondMoment S` and `b` for the size
+reduction `s` in `New.BesselSeriesData.ResidueGL S`. The argument `side : New.FullOrCut` selects the full or
+the cut Bessel functions. Write `ν` for `New.BesselSeriesData.unipotentCovolume S`, the covolume of the
+unipotent group of a class, `d₁` for `New.BesselSeriesData.identitySecondMoment S` and `b` for the size
 parameter `S.b ≥ 1`. The file proves that the square root of the second moment is subadditive. Its main result bounds the norm of a single block by ν times the sum of
 the orbit bounds of the near orbits.
 
 ## Main definitions and results
 
-* `New.Filling.secondMoment A Ω`: for a family of blocks `A c s c'`, the sum of the squared norms of
+* `New.BesselSeriesData.secondMoment A Ω`: for a family of blocks `A c s c'`, the sum of the squared norms of
   the blocks with `s ∈ Ω`, divided by `ν²`.
-* `New.Filling.secondMoment_sub_cut_le`: the second moment of the difference between the blocks of
+* `New.BesselSeriesData.secondMoment_sub_cut_le`: the second moment of the difference between the blocks of
   `U` and those for the cut functions is at most `b⁻⁴⁰` times `identitySecondMoment`.
-* `New.Filling.enorm_integral_besselKernel_le`: the bound for one term on the open cell, from the
+* `New.BesselSeriesData.enorm_integral_besselKernel_le`: the bound for one term on the open cell, from the
   bound `New.BesselSystem.enorm_integral_pairKernel_cut_le` for a family of real points.
-* `New.Filling.enorm_amplitudeSum_le_orbitBound_top`: the bound for a block when
-  `New.Filling.termDisc` vanishes nowhere on `T`; it rests on a change of weight
-  (`New.Filling.hasSum_amplitudeSum_of_cutoff`) and the bound for one term.
-* `New.Filling.enorm_amplitudeSum_le_orbitBound`: one bound for a stable set of terms of one cell
-  rank `j` (`New.Filling.HasCellRank`), none of cell rank `0` over the block. Terms with large
-  `New.Filling.termDiscNorm` use the open cell, the others are summed by
-  `New.Filling.tsum_amplitudeMajorant_orbit_le`.
-* `New.Filling.enorm_amplitudeSum_le_tsum_termSize`: a cut block of a stable subset of
-  `New.Filling.remainingTerms` is at most `ν` times the sum of the sizes of its near
+* `New.BesselSeriesData.enorm_amplitudeSum_le_orbitBound_top`: the bound for a block when
+  `New.BesselSeriesData.termDisc` vanishes nowhere on `T`; it rests on a change of weight
+  (`New.BesselSeriesData.hasSum_amplitudeSum_of_cutoff`) and the bound for one term.
+* `New.BesselSeriesData.enorm_amplitudeSum_le_orbitBound`: one bound for a stable set of terms of one cell
+  rank `j` (`New.BesselSeriesData.HasCellRank`), none of cell rank `0` over the block. Terms with large
+  `New.BesselSeriesData.termDiscNorm` use the open cell, the others are summed by
+  `New.BesselSeriesData.tsum_amplitudeMajorant_orbit_le`.
+* `New.BesselSeriesData.enorm_amplitudeSum_le_tsum_termSize`: a cut block of a stable subset of
+  `New.BesselSeriesData.remainingTerms` is at most `ν` times the sum of the sizes of its near
   representatives.
 
 Notions from other files:
-* `New.Filling.termsOver`: The rational γ such that h_c⁻¹ γ h_c' is integral and has reduction s,
+* `New.BesselSeriesData.termsOver`: The rational γ such that h_c⁻¹ γ h_c' is integral and has reduction s,
   where h_c is the representative of the class c.
-* `New.Filling.ResidueGL`: The finite group of reductions, a product of general linear groups over
+* `New.BesselSeriesData.ResidueGL`: The finite group of reductions, a product of general linear groups over
   the residue fields at the chosen places.
-* `New.Filling.termDisc`: The element 𝗀(γ) = |D_{ϱ+1}|² − N²|D_ϱ|² of E, formed from the last two
+* `New.BesselSeriesData.termDisc`: The element 𝗀(γ) = |D_{ϱ+1}|² − N²|D_ϱ|² of E, formed from the last two
   leading minors of the matrix of products between the frame and its image under γ; N = S.N.
-* `New.Filling.IsNear`: Some archimedean point y has both y and γ⁻¹ y among the boxed points;
-  `New.Filling.IsNearRepresentative` says also that γ is the chosen element of its orbit.
-* `New.Filling.IsAdmissible`: The standing hypotheses on the filling data, mostly size inequalities
+* `New.BesselSeriesData.IsNear`: Some archimedean point y has both y and γ⁻¹ y among the boxed points;
+  `New.BesselSeriesData.IsNearRepresentative` says also that γ is the chosen element of its orbit.
+* `New.BesselSeriesData.HasLevelAndSizeBounds`: The standing hypotheses on the filling data, mostly size inequalities
   between its parameters.
 
 ## Relation to the literature
@@ -55,7 +55,7 @@ See `New.PoincareMap.RemainingTerms.Sum` for related work.
 /-!
 ## Second moment of a set of terms and transfer to cut Bessel functions
 
-The second moment `New.Filling.secondMoment` sums the squared norms of the blocks, divided by `ν²`.
+The second moment `New.BesselSeriesData.secondMoment` sums the squared norms of the blocks, divided by `ν²`.
 -/
 
 @[expose] public section
@@ -64,10 +64,12 @@ section SecondMoment
 
 open MeasureTheory ENNReal Finset
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {V : Type*}
-  {S : Filling E 𝔰} [NormedAddCommGroup V]
+  {S : BesselSeriesData E 𝔰} [NormedAddCommGroup V]
 
 /-- Minkowski's inequality for the second moment: for families `A`, `B` of vectors `A c s c'` in
 `V`, indexed by `S.Classes × S.ResidueGL × S.Classes`, `√(secondMoment (A + B) Ω) ≤ √(secondMoment A
@@ -93,7 +95,7 @@ lemma sqrt_secondMoment_add_le {A B : S.Classes → S.ResidueGL → S.Classes �
 `S.amplitudeSum .full U c s c'` and `S.amplitudeSum .cut U c s c'`. The norms of their differences
 have sum over `c'` at most `ν b ^ (-k³ f) / 2`. Here `ν` is `S.unipotentCovolume`, `b = S.b` is the
 size parameter, `k = 𝔰.k` and `f` is the number of infinite places of `E`. -/
-lemma sum_norm_amplitudeSum_sub_cut_le [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+lemma sum_norm_amplitudeSum_sub_cut_le [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
     (U : Set (S.G E)) (c : S.Classes) (s : S.ResidueGL) :
     ∑ c' : S.Classes, ‖S.amplitudeSum .full U c s c' - S.amplitudeSum .cut U c s c'‖ ≤
       S.unipotentCovolume * (S.b ^ (𝔰.k ^ 3 * Core.numInfPlaces E))⁻¹ / 2 := by
@@ -152,7 +154,7 @@ lemma card_residueGL_mul_b_pow_le :
 blocks over the reductions in `Ω` little: the sum over classes `c`, `c'` and `s ∈ Ω` of the squared
 norms of the differences of the blocks, divided by the square of the covolume
 `ν = S.unipotentCovolume`, is at most `b⁻⁴⁰` times `identitySecondMoment`. -/
-lemma secondMoment_sub_cut_le [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+lemma secondMoment_sub_cut_le [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
     (U : Set (S.G E)) {Ω : Set S.ResidueGL} :
     secondMoment (S.amplitudeSum .full U - S.amplitudeSum .cut U) Ω ≤
       (S.b ^ 40)⁻¹ * S.identitySecondMoment := by
@@ -184,25 +186,27 @@ lemma secondMoment_sub_cut_le [HasPrimitiveRoot5040 E] [S.IsAdmissible]
       grw [← h_classes, (le_div_iff₀ (by positivity)).2 card_residueGL_mul_b_pow_le]
     _ = (S.b ^ 40)⁻¹ * S.identitySecondMoment := by simp [hη, field]
 
-end New.Filling
+end New.BesselSeriesData
 
 end SecondMoment
 
 /-!
 ## Bound for a block of amplitudes of a stable set
 
-The norm of a block is bounded under `New.Filling.IsAdmissible`, for the cut Bessel functions
+The norm of a block is bounded under `New.BesselSeriesData.HasLevelAndSizeBounds`, for the cut Bessel functions
 (`New.FullOrCut.cut`) and a set `T` stable under the unipotent group on both sides
-(`New.Filling.IsStable`).
+(`New.BesselSeriesData.IsStable`).
 -/
 
 section SizeOfBlocks
 
 open DoubleCoset MeasureTheory Matrix Finset Set ENNReal
 
-namespace New.Filling
+namespace New.BesselSeriesData
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰} {T : Set (S.G E)}
+open New.Filling
+
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰} {T : Set (S.G E)}
 
 /-- Let `p γ = γ w` with `p` in `U⁰_c` (the elements of the unipotent group `U_c` of the class `c`
 that fix the frame) and `w` in `U_c'`. If `𝗀(γ) = S.termDisc γ`, formed from the last two leading
@@ -275,7 +279,7 @@ lemma tsum_ite_representative_eq_one {c c' : S.Classes}
   exact Prod.ext (Subtype.ext (Subtype.ext h_conj.symm))
     (Subtype.ext (eq_inv_of_mul_eq_one_right hw))
 
-variable [S.IsAdmissible]
+variable [S.HasLevelAndSizeBounds]
 
 /-- **Open cell.** Let `W` be the cut Bessel vector on the archimedean points, so that the kernel
 `S.besselKernel .cut γ y` is the tensor `W(y) ⊗ W(γ⁻¹ y)^*`; with `.full` the uncut vector is meant.
@@ -351,7 +355,7 @@ theorem enorm_integral_besselKernel_le [HasPrimitiveRoot5040 E] {γ : S.G E} (h_
 noncomputable def nearRepresentativeOfTranslate (c c' : S.Classes) (γ u : S.G E) : S.G E :=
   (DoubleCoset.mk (S.classUnipotent₀ c) (S.classUnipotent₀ c') (γ * u⁻¹)).out
 
-omit [S.IsAdmissible] in
+omit [S.HasLevelAndSizeBounds] in
 lemma nearRepresentativeOfTranslate_spec {c c' : S.Classes} {γ u : S.G E}
     (hu : u ∈ S.classUnipotent c') (h_near : S.IsNear (γ * u⁻¹)) :
     let δ := nearRepresentativeOfTranslate c c' γ u
@@ -422,7 +426,7 @@ lemma toReal_smul_besselKernel_eq_zero [HasPrimitiveRoot5040 E] {c c' : S.Classe
   exact h_none δ hδ h_same
 
 open scoped Classical in
-omit [S.IsAdmissible] in
+omit [S.HasLevelAndSizeBounds] in
 /-- Let `T` be a set of rational elements with `𝗀 = termDisc ≠ 0` that is stable under the rational
 unipotent group on both sides, and let `ρ` choose a representative in each double coset
 `U⁰_c γ U_c'`, where `U_c = S.classUnipotent c` and `U⁰_c` is its subgroup fixing the frame. Let
@@ -711,7 +715,7 @@ lemma enorm_amplitudeSum_le_tsum_fibre {ι : Type} (f : S.G E → ι) (c : S.Cla
     ‖S.amplitudeSum .cut T c s c'‖ₑ ≤ ∑' i : ι, ‖S.amplitudeSum .cut (T ∩ f ⁻¹' {i}) c s c'‖ₑ := by
   grw [← (hasSum_amplitudeSum_fibre f c s c').tsum_eq, enorm_tsum_le_tsum_enorm]
 
-omit [HasPrimitiveRoot5040 E] [S.IsAdmissible] in
+omit [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] in
 /-- Every element of `Γ* = S.remainingTerms` has a cell rank, namely `S.cellRank γ`. -/
 lemma hasCellRank_cellRank_of_mem {γ : S.G E} (hγ : γ ∈ S.remainingTerms) :
     S.HasCellRank (S.cellRank γ) γ := by
@@ -772,6 +776,6 @@ theorem enorm_amplitudeSum_le_tsum_termSize (hT : S.IsStable T) (h_sub : T ⊆ S
     _ = ∑' γ : near, size γ := tsum_congr fun γ ↦ by simp only [size, termSize, near_rank γ]
     _ ≤ _ := tsum_comp_le_tsum_of_injective incl_injective fun γ ↦ size γ.1
 
-end New.Filling
+end New.BesselSeriesData
 
 end SizeOfBlocks

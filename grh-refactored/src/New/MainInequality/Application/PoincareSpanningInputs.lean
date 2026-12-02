@@ -1,0 +1,87 @@
+module
+
+public import New.BesselPoincare.NearIsometry
+public import New.PoincareMap.SecondMoment
+public import New.UpperBound.ProjectedPoincare
+public import New.AutomorphicForm.RamifiedSourceForms.RamificationProjection
+public import New.YoungDiagram.LiftIndicesAndLabels
+public import New.AutomorphicForm.Levels.SourceLevel
+public import New.AutomorphicForm.SourceForms
+public import New.AutomorphicForm.Levels.ChosenLevel
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
+public import New.YoungDiagram.Weights
+
+/-!
+# Poincaré map inputs for the spanning argument
+
+The near-isometry and second-moment contributions give a common error. A range
+identity relates the two nonzero normalizations of the translated projection on ramified forms.
+-/
+
+@[expose] public section
+
+noncomputable section
+
+namespace New.Data
+
+open Submodule Module Real Finset LevelPlaces.LevelForm Parameters
+open scoped InnerProductSpace
+
+variable {P : Parameters} (D : Data P)
+
+/-- The error used to span the good target is the larger of the near-isometry error and the
+excess of the second-moment factor over one. -/
+def poincareSpanningError : ℝ :=
+  max (BesselSeriesData.nearIsometryError D.b) (BesselSeriesData.secondMomentFactor D.b - 1)
+
+/-- The near-isometry contribution makes the spreading error positive. -/
+lemma poincareSpanningError_pos : 0 < D.poincareSpanningError := by
+  have h : 0 < BesselSeriesData.nearIsometryError D.b := by
+    unfold BesselSeriesData.nearIsometryError
+    positivity
+  exact h.trans_le (le_max_left ..)
+
+/-- The size of the filling parameter puts the spreading error in the range of Theorem B. -/
+lemma poincareSpanningError_lt_one_div_sixteen : D.poincareSpanningError < 1 / 16 := by
+  have hb : 1000 ≤ D.b := D.filling.thousand_le_b
+  have h_small_four : (D.b ^ 4)⁻¹ ≤ 1 / 1000 := by
+    grw [← hb]
+    norm_num
+  have h_small_six : (D.b ^ 6)⁻¹ ≤ 1 / 1000 := by
+    grw [← hb]
+    norm_num
+  have h_factor : BesselSeriesData.secondMomentFactor D.b < 1 + 1 / 16 := by
+    unfold BesselSeriesData.secondMomentFactor
+    refine (div_lt_iff₀ (by linarith)).2 ?_
+    rw [div_eq_mul_inv (4 : ℝ)]
+    linarith
+  refine max_lt_iff.2 ⟨?_, by linarith⟩
+  unfold BesselSeriesData.nearIsometryError
+  linarith
+
+/-- The source coordinate map and the two nonzero normalizations preserve the image of the
+ramified source under each translated projection. -/
+lemma map_scaledPoincare_eq_range_projectedPoincareAt (scale : ℂˣ) (s : D.chosenGL) :
+    (D.RamifiedSourceForm.map D.sourceFormCoords.toLinearMap).map
+        (((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀).rangeRestrict ∘ₗ
+          D.principalRep (D.spaceY 0) s ∘ₗ D.scaledPoincare) =
+      (D.projectedPoincareAt D.besselPoint D.besselForm scale s).range := by
+  rw [D.range_projectedPoincareAt]
+  have h_scale : (D.poincareScale : ℂ) ≠ 0 := mod_cast D.poincareScale_pos.ne'
+  have h_card : (Nat.card D.chosenGL : ℂ) ≠ 0 := mod_cast Nat.card_pos.ne'
+  have h_coords :
+      (((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀).rangeRestrict ∘ₗ
+          D.principalRep (D.spaceY 0) s ∘ₗ D.scaledPoincare) ∘ₗ D.sourceFormCoords.toLinearMap =
+        (D.poincareScale : ℂ) •
+          (((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀).rangeRestrict ∘ₗ
+            D.principalRep (D.spaceY 0) s ∘ₗ D.poincare) := by
+    refine LinearMap.ext fun φ ↦ ?_
+    simp only [scaledPoincare, LinearMap.comp_apply, LinearMap.smul_apply, LinearMap.map_smul,
+      LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+  rw [← Submodule.map_comp, h_coords, Submodule.map_smul _ _ _ h_scale]
+  simp only [poincare, goodProjTranslate, LinearMap.smul_comp, Submodule.map_smul _ _ _ h_card,
+    LinearMap.comp_assoc]
+
+end New.Data
+
+end

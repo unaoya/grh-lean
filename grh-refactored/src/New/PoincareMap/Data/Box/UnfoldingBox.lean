@@ -8,7 +8,7 @@ public import New.PoincareMap.Data.FillingDataAndTerms
 /-!
 # The box
 
-Let `S : Filling E 𝔰` be admissible data for a CM field `E` and a shape `𝔰`, with `M = S.M` the
+Let `S : BesselSeriesData E 𝔰` be admissible data for a CM field `E` and a shape `𝔰`, with `M = S.M` the
 level and `b = S.b`. Consider the tuples of complex numbers, one for each infinite place, modulo
 `M 𝓞_E`, and fix a measurable set `D` of representatives, each coordinate of each point of `D`
 having modulus at most `b ^ 26`.
@@ -27,10 +27,10 @@ Notions from other files:
 
 ## Main definitions and results
 
-* `New.Filling.isResidueDomain_residueDomain`: the orbit minima form a residue domain.
-* `New.Filling.boxedPoints`: the boxed points.
-* `New.Filling.mul_mem_boxedPoints_iff`: invariance under the unipotent elements fixing the frame.
-* `New.Filling.mem_frameBox_of_mem_boxedPoints`: at a boxed point the frame vectors have length at
+* `New.BesselSeriesData.isResidueDomain_residueDomain`: the orbit minima form a residue domain.
+* `New.BesselSeriesData.boxedPoints`: the boxed points.
+* `New.BesselSeriesData.mul_mem_boxedPoints_iff`: invariance under the unipotent elements fixing the frame.
+* `New.BesselSeriesData.mem_frameBox_of_mem_boxedPoints`: at a boxed point the frame vectors have length at
   most `b ^ (37 n)`.
 -/
 
@@ -38,7 +38,9 @@ Notions from other files:
 
 open NumberField Matrix Set ENNReal
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 /-- Let `V` be an abelian group and a standard Borel space with measurable translations. Let `L` be
 a countable subgroup and `B` a measurable set that meets every coset of `L` in a finite nonempty
@@ -76,7 +78,7 @@ lemma orbitMinima_spec {V : Type*} [AddCommGroup V]
       hf.injective ((h_least_l hl₀).antisymm (h_least l hl))
     exact Subtype.ext (add_right_cancel h_eq)
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
   {D : Set (InfinitePlace E → ℂ)}
 
 /-- A tuple of complex numbers, one for each infinite place, lies in `S.levelMultiples`, the
@@ -86,11 +88,11 @@ lemma mem_levelMultiples {w : InfinitePlace E → ℂ} :
     w ∈ S.levelMultiples ↔ ∃ x : 𝓞 E, (fun v : InfinitePlace E ↦ Φ v (S.M * (x : E))) = w :=
   .rfl
 
-/-- Let `S : Filling E 𝔰`, the data of the filling theorem, satisfy the standing hypotheses
-`S.IsAdmissible`. For `r ≥ 0` and a tuple `w` over the infinite places, only finitely many `l` in
+/-- Let `S : BesselSeriesData E 𝔰`, the data of the filling theorem, satisfy the standing hypotheses
+`S.HasLevelAndSizeBounds`. For `r ≥ 0` and a tuple `w` over the infinite places, only finitely many `l` in
 `S.levelMultiples` make all coordinates of `l + w` have modulus at most `r`. Here `S.levelMultiples`
 is the set of tuples `M x`, where `x` is an integer of `E` and `M = S.M` is the level. -/
-lemma finite_setOf_levelMultiples_add_le [S.IsAdmissible] {r : ℝ} (hr : 0 ≤ r)
+lemma finite_setOf_levelMultiples_add_le [S.HasLevelAndSizeBounds] {r : ℝ} (hr : 0 ≤ r)
     (w : InfinitePlace E → ℂ) :
     {l : S.levelMultiples | ∀ v : InfinitePlace E, ‖(l.val + w) v‖ ≤ r}.Finite := by
   have h_integer (l : S.levelMultiples) :
@@ -115,11 +117,11 @@ lemma finite_setOf_levelMultiples_add_le [S.IsAdmissible] {r : ℝ} (hr : 0 ≤ 
   exact encard_lt_top_iff.1 (mod_cast h_lt_top)
 
 variable (S) in
-/-- Let `S : Filling E 𝔰`, the data of the filling theorem over `E`, satisfy the standing hypotheses
-`S.IsAdmissible`, which bound the data by powers of `b = S.b`. Then there is a set `D` with
+/-- Let `S : BesselSeriesData E 𝔰`, the data of the filling theorem over `E`, satisfy the standing hypotheses
+`S.HasLevelAndSizeBounds`, which bound the data by powers of `b = S.b`. Then there is a set `D` with
 `S.IsResidueDomain D`: a measurable set of representatives for the tuples of complex numbers, one
 for each infinite place, modulo `M 𝓞_E`. -/
-lemma isResidueDomain_residueDomain [S.IsAdmissible] : S.IsResidueDomain S.residueDomain := by
+lemma isResidueDomain_residueDomain [S.HasLevelAndSizeBounds] : S.IsResidueDomain S.residueDomain := by
   have hb : 1000 ≤ S.b := S.thousand_le_b
   have : Countable (𝓞 E) := RingOfIntegers.coe_injective.countable
   have : Countable S.levelMultiples := (countable_range _).to_subtype
@@ -144,7 +146,7 @@ lemma isResidueDomain_residueDomain [S.IsAdmissible] : S.IsResidueDomain S.resid
           congr 1
           field
       _ ≤ S.b ^ 23 * (S.b ^ 2 * S.b) := by
-          grw [ha_near, RCLike.norm_natCast, M_le_b_pow, IsAdmissible.norm_deltaE_le, h_places]
+          grw [ha_near, RCLike.norm_natCast, M_le_b_pow, HasLevelAndSizeBounds.norm_deltaE_le, h_places]
       _ = S.b ^ 26 := by ring
   -- Only finitely many integers have bounded conjugates.
   have h_finite (w : InfinitePlace E → ℂ) : {l : S.levelMultiples | l.val + w ∈ B}.Finite :=
@@ -180,7 +182,7 @@ lemma mul_mem_reducedPoints_iff {s y : InfinitePlace E → 𝔰.G₁}
 
 variable (S) in
 /-- The boxed points: the archimedean points `y` that are reduced for a chosen set satisfying
-`New.Filling.IsResidueDomain` (one exists for admissible data) and lie in the cut at every infinite
+`New.BesselSeriesData.IsResidueDomain` (one exists for admissible data) and lie in the cut at every infinite
 place `v`, that is, `besselLength (y v) ≤ S.b ^ (6 * 𝔰.n + 2)`. -/
 def boxedPoints : Set (InfinitePlace E → 𝔰.G₁) :=
   {y ∈ S.reducedPoints S.residueDomain |
@@ -223,7 +225,7 @@ lemma ratTriangle_eq_one_apply_of_le (y : InfinitePlace E → 𝔰.G₁) {row co
   · rw [h_diagonal, div_self (S.basisScale_ne_zero v _), mul_one]
   · rw [zero_mul]
 
-/-- If `D` is a set of representatives modulo `S.M 𝓞_E` as in `New.Filling.IsResidueDomain`, in
+/-- If `D` is a set of representatives modulo `S.M 𝓞_E` as in `New.BesselSeriesData.IsResidueDomain`, in
 particular measurable, then the set of points whose triangular matrix has its entries above the
 diagonal in `D` is measurable. -/
 lemma IsResidueDomain.measurableSet_reducedPoints (hD : S.IsResidueDomain D) :
@@ -241,12 +243,12 @@ hyperbolic planes, `N = S.N` is the prime of the data, and `κ_v = S.realM v` is
 `S.M * Φ v S.deltaE / (2 π i)`. For admissible `S` one has `1 ≤ |κ_v|`, so the scale does not grow
 along the frame: for `a ≤ b` the scale at `b` divided by the scale at `a` has modulus at most
 one. -/
-lemma norm_basisScale_div_le_one [S.IsAdmissible] (v : InfinitePlace E) {a b : Fin (𝔰.ϱ + 1)}
+lemma norm_basisScale_div_le_one [S.HasLevelAndSizeBounds] (v : InfinitePlace E) {a b : Fin (𝔰.ϱ + 1)}
     (hab : a ≤ b) :
     ‖S.basisScale v (𝔰.besselFrame b) / S.basisScale v (𝔰.besselFrame a)‖ ≤ 1 := by
   simp only [basisScale_besselFrame, norm_div, norm_pow, Complex.norm_real, Real.norm_eq_abs]
   have h_pow : |S.realM v| ^ (𝔰.ϱ - (b : ℕ)) ≤ |S.realM v| ^ (𝔰.ϱ - (a : ℕ)) :=
-    pow_le_pow_right₀ (IsAdmissible.one_le_abs_realM v) (Nat.sub_le_sub_left hab 𝔰.ϱ)
+    pow_le_pow_right₀ (HasLevelAndSizeBounds.one_le_abs_realM v) (Nat.sub_le_sub_left hab 𝔰.ϱ)
   refine div_le_one_of_le₀ ?_ (by positivity)
   gcongr
 
@@ -254,7 +256,7 @@ lemma norm_basisScale_div_le_one [S.IsAdmissible] (v : InfinitePlace E) {a b : F
 have modulus at most `S.b ^ 26` at every place. If `y` is reduced for `D`, that is, the entries
 above the diagonal of `S.ratTriangle y` lie in `D`, then all entries of `gramSchmidtMatrix (y v)`
 have modulus at most `S.b ^ 26`. -/
-lemma IsResidueDomain.norm_gramSchmidtMatrix_le [S.IsAdmissible] (hD : S.IsResidueDomain D)
+lemma IsResidueDomain.norm_gramSchmidtMatrix_le [S.HasLevelAndSizeBounds] (hD : S.IsResidueDomain D)
     {y : InfinitePlace E → 𝔰.G₁} (hy : y ∈ S.reducedPoints D) (v : InfinitePlace E)
     (a b : Fin (𝔰.ϱ + 1)) : ‖gramSchmidtMatrix (y v) a b‖ ≤ S.b ^ 26 := by
   have h_scale : gramSchmidtMatrix (y v) a b = S.ratTriangle y a b v *
@@ -273,7 +275,7 @@ points of `D` having modulus at most `S.b ^ 26` at every place, and let `y` be r
 entries of the triangular matrix `S.ratTriangle y` above the diagonal lie in `D`. Then at every
 infinite place `v` the point `y v` is in the `frameBox` of radius
 `S.b ^ 27 * besselLength (y v)`. -/
-lemma IsResidueDomain.mem_frameBox [S.IsAdmissible] (hD : S.IsResidueDomain D)
+lemma IsResidueDomain.mem_frameBox [S.HasLevelAndSizeBounds] (hD : S.IsResidueDomain D)
     {y : InfinitePlace E → 𝔰.G₁} (hy : y ∈ S.reducedPoints D) (v : InfinitePlace E) :
     y v ∈ frameBox (S.b ^ 27 * besselLength (y v)) := by
   -- A frame vector is a sum of `ϱ + 1 ≤ b` orthogonal vectors, each no longer than the Bessel
@@ -296,13 +298,13 @@ lemma IsResidueDomain.mem_frameBox [S.IsAdmissible] (hD : S.IsResidueDomain D)
     _ ≤ S.b * (S.b ^ 26 * besselLength (y v)) := by grw [S.succ_le_b]
     _ = S.b ^ 27 * besselLength (y v) := by ring
 
-/-- Let `S` be admissible, that is, satisfy the standing hypotheses `New.Filling.IsAdmissible`,
+/-- Let `S` be admissible, that is, satisfy the standing hypotheses `New.BesselSeriesData.HasLevelAndSizeBounds`,
 `n = 𝔰.n`, and let `y` be boxed: the entries above the diagonal of `S.ratTriangle y` lie in the set
 of representatives modulo `S.M 𝓞_E` chosen in `S.boxedPoints`, and
 `besselLength (y v) ≤ S.b ^ (6 n + 2)` at every infinite place `v`, where `besselLength g` is the
 infimum of `‖s * g‖ + 1` over `s` in the Bessel subgroup `besselS` of `𝔰.G₁`. Then `y v` lies in the
 `frameBox` of radius `S.frameBoxRadius = S.b ^ (37 n)`. -/
-lemma mem_frameBox_of_mem_boxedPoints [S.IsAdmissible] {y : InfinitePlace E → 𝔰.G₁}
+lemma mem_frameBox_of_mem_boxedPoints [S.HasLevelAndSizeBounds] {y : InfinitePlace E → 𝔰.G₁}
     (hy : y ∈ S.boxedPoints) (v : InfinitePlace E) : y v ∈ frameBox S.frameBoxRadius := by
   have hy_reduced : y ∈ S.reducedPoints S.residueDomain := hy.left
   have hy_cut : besselLength (y v) ≤ S.b ^ (6 * 𝔰.n + 2) := inCut_of_mem_boxedPoints hy v
@@ -315,4 +317,4 @@ lemma mem_frameBox_of_mem_boxedPoints [S.IsAdmissible] {y : InfinitePlace E → 
   grw [hD.mem_frameBox hy_reduced v a, hy_cut, frameBoxRadius, ← pow_add]
   exact pow_le_pow_right₀ hb (by lia)
 
-end New.Filling
+end New.BesselSeriesData

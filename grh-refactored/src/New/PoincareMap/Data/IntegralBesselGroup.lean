@@ -20,18 +20,20 @@ noncomputable section
 /-!
 ## Bessel groups at rational, finite adelic and archimedean points
 
-* `New.Filling.termsOver.mul`, `New.Filling.termsOver.inv`: the sets `New.Filling.termsOver` compose
+* `New.BesselSeriesData.termsOver.mul`, `New.BesselSeriesData.termsOver.inv`: the sets `New.BesselSeriesData.termsOver` compose
   like a groupoid.
-* `New.Filling.prod_wave_simpleRootSum_adelicToInf`, `New.Filling.prod_wave_simpleRootSum_ratToInf`:
+* `New.BesselSeriesData.prod_wave_simpleRootSum_adelicToInf`, `New.BesselSeriesData.prod_wave_simpleRootSum_ratToInf`:
   the character of `𝖴` at infinity in terms of the finite character.
 -/
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open NumberField Matrix Complex Circle Finset Real Prod Floors.FloorGroups
 
 variable {E : Type} [Field E] [CMType E]
-  {𝔰 : Shape} {S : Filling E 𝔰} {R R' : Type} [CommRing R] [CommRing R']
+  {𝔰 : Shape} {S : BesselSeriesData E 𝔰} {R R' : Type} [CommRing R] [CommRing R']
 
 attribute [local aesop simp] selfDualChar ideleM splitGram middleGram latticeMiddleGram
   besselLatticeBasis BesselIndex.level
@@ -296,7 +298,7 @@ lemma besselFn_adelicToInf_mul_eq_prod_wave_smul {x : S.G (𝔸 E)} {side : Full
 
 /-- For rational `γ` in the unipotent group, left translation by the archimedean image of `γ`
 multiplies the Bessel function `S.besselFn side` by the inverse of the finite character
-`New.Filling.unipotentChar` of the finite image of `γ`. -/
+`New.BesselSeriesData.unipotentChar` of the finite image of `γ`. -/
 lemma besselFn_ratToInf_mul {γ : S.G E} {side : FullOrCut} (hγ : γ ∈ besselU)
     (y : InfinitePlace E → 𝔰.G₁) :
     S.besselFn side (S.ratToInf γ * y) =
@@ -306,7 +308,7 @@ lemma besselFn_ratToInf_mul {γ : S.G E} {side : FullOrCut} (hγ : γ ∈ bessel
   rw [h_inv, ← prod_wave_simpleRootSum_ratToInf]
   exact besselFn_adelicToInf_mul_eq_prod_wave_smul (hγ.map_mem_agreeWithOneOn _) y
 
-end New.Filling
+end New.BesselSeriesData
 
 /-!
 ## Unimodularity of the lattice form and Eichler maps in 𝖴
@@ -454,11 +456,13 @@ The global data `S` are translated into the terms of the abstract local theory o
 `Ô E ⊆ 𝔸f E` of integral and all finite adeles.
 -/
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open Matrix Circle intGL Floors IsHermitianUnit
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : Filling E 𝔰) {F : Type} [CommRing F]
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : BesselSeriesData E 𝔰) {F : Type} [CommRing F]
 
 /-- The middle block `S.latticeMiddle F` of the form in the lattice basis, over a ring `F` with
 involution, is hermitian and lies in `GL(R)` for every subring `R` of `F`. -/
@@ -631,6 +635,6 @@ lemma principalLevel_eq_unitaryLevel :
   rintro _ ⟨k, hk, rfl⟩
   exact ⟨k.property, (S.reduction_eq_one_iff k).1 hk⟩
 
-end New.Filling
+end New.BesselSeriesData
 
 end

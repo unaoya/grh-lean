@@ -16,13 +16,15 @@ section MainTermEstimate
 
 open MeasureTheory Real Finset Matrix Filter Fintype RingHom Complex
 
-namespace New.Filling
+namespace New.BesselSeriesData
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
+open New.Filling
+
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 
 /-- With `f` the number of infinite places, the factor `(1 + S.b⁻¹ ^ 10) ^ f` of the sieve is at
-most `1 + S.b⁻¹ ^ 9`, because `f ≤ S.b / 1000` by the hypothesis `S.IsAdmissible`. -/
-lemma one_add_inv_pow_ten_pow_le [S.IsAdmissible] :
+most `1 + S.b⁻¹ ^ 9`, because `f ≤ S.b / 1000` by the hypothesis `S.HasLevelAndSizeBounds`. -/
+lemma one_add_inv_pow_ten_pow_le [S.HasLevelAndSizeBounds] :
     (1 + S.b⁻¹ ^ 10) ^ Core.numInfPlaces E ≤ 1 + S.b⁻¹ ^ 9 := by
   have hb_one : 1 ≤ S.b := le_trans (by norm_num) S.thousand_le_b
   set u : ℝ := S.b⁻¹ ^ 9 / 1000 with hu_def
@@ -59,12 +61,12 @@ lemma one_add_pow_six_mul_add_pow_ten_le_one_add_pow_four {u : ℝ} (hu : 0 ≤ 
     _ ≤ 1 + s * (5 + 7 * 1 + 4 * 1 ^ 2 + 1 ^ 3) := by gcongr
     _ ≤ 1 + u ^ 4 := by linarith
 
-/-- Assume `S.IsAdmissible` and `𝔰.k = kPred + 1`. The product of the Poisson summation constants
+/-- Assume `S.HasLevelAndSizeBounds` and `𝔰.k = kPred + 1`. The product of the Poisson summation constants
 `S.poissonConst i` over `i < 𝔰.n` is `S.normalizingConst kPred ^ 2` times
 `volÔ E ^ 𝔰.n (dim / Λ) ^ 2 / c_G ^ f`, where `dim = Fintype.card S.BesselCoord` is the number of
 Bessel coordinates, `Λ = S.frameScaleProd`, `c_G = 𝔰.openCellConst` and `f` is the number of
 infinite places. -/
-lemma prod_poissonConst_eq [S.IsAdmissible] {kPred : ℕ} (hk : 𝔰.k = kPred + 1) :
+lemma prod_poissonConst_eq [S.HasLevelAndSizeBounds] {kPred : ℕ} (hk : 𝔰.k = kPred + 1) :
     ∏ i ∈ Finset.range 𝔰.n, S.poissonConst i =
       S.normalizingConst kPred ^ 2 *
         (volÔ E ^ 𝔰.n * (Fintype.card S.BesselCoord / S.frameScaleProd) ^ 2 /
@@ -97,7 +99,7 @@ frame vectors and `c_G = openCellConst = vol U(k)² / (vol U(k + 2ϱ + 1) vol U(
 `(|κ_v| ^ (2ϱ + 1) / (M N)) ^ (k - n⁷)` with `κ_v = S.realM v`. It is at most `b ^ (n⁹ f)` times
 `dim * identitySecondMoment * unipotentCovolume²`. Here `identitySecondMoment` is the order of the
 reduction of the Bessel subgroup times the number of classes times `dim`. -/
-lemma scaledSiegelConst_mul_decayConst_le [S.IsAdmissible] :
+lemma scaledSiegelConst_mul_decayConst_le [S.HasLevelAndSizeBounds] :
     S.scaledSiegelConst * (volÔ E ^ 𝔰.n * (Fintype.card S.BesselCoord / S.frameScaleProd) ^ 2 /
         𝔰.openCellConst ^ Core.numInfPlaces E) * S.decayConst ≤
       S.b ^ (𝔰.n ^ 9 * Core.numInfPlaces E) *
@@ -187,7 +189,7 @@ constant `(1 + b⁻⁶) * scaledSiegelConst` of Siegel's step is at most `r² (1
 numSieved) * mainSecondMoment * unipotentCovolume²`, where `r = S.normalizingConst kPred` and
 `mainSecondMoment = sourceDim² / ((∏ v, deg v) * mass)`, with the mass of the genus of the standard
 Hermitian lattice of rank `𝔰.r`. -/
-lemma sieve_constant_le [S.IsAdmissible] {kPred numSieved : ℕ} (hk : 𝔰.k = kPred + 1)
+lemma sieve_constant_le [S.HasLevelAndSizeBounds] {kPred numSieved : ℕ} (hk : 𝔰.k = kPred + 1)
     (h_numSieved : numSieved ≤ Core.numInfPlaces E) :
     (1 + S.b⁻¹ ^ 6) * S.scaledSiegelConst *
         ((∏ i ∈ Finset.range 𝔰.n, S.poissonConst i) *
@@ -212,7 +214,7 @@ lemma sieve_constant_le [S.IsAdmissible] {kPred numSieved : ℕ} (hk : 𝔰.k = 
       (1 + S.b⁻¹ ^ 9) * S.mainSecondMoment * S.besselDegree * S.unipotentCovolume ^ 2 := by
     have h_scale : 0 < S.frameScaleProd :=
       prod_pos fun v _ ↦ prod_pos fun a _ ↦ pow_pos (S.frameScaleSq_pos v a) _
-    grw [IsAdmissible.scaledSiegelConst_le]
+    grw [HasLevelAndSizeBounds.scaledSiegelConst_le]
     refine le_of_eq ?_
     simp only [w, f]
     field_simp [volÔ_ne_zero (E := E)]
@@ -253,7 +255,7 @@ lemma sieve_constant_le [S.IsAdmissible] {kPred numSieved : ℕ} (hk : 𝔰.k = 
           S.unipotentCovolume ^ 2) ≤ S.b⁻¹ ^ 10 * y := by
         calc
           _ ≤ decayFactor * (S.b ^ (2 * 𝔰.k * f) * S.identitySecondMoment * S.unipotentCovolume ^ 2) :=
-            by grw [IsAdmissible.card_besselCoord_le]
+            by grw [HasLevelAndSizeBounds.card_besselCoord_le]
           _ = S.b ^ (2403 * 𝔰.n ^ 9 * f + 𝔰.n ^ 9 * f + 2 * 𝔰.k * f + (10 + 6 * 𝔰.k * numSieved)) *
               S.identitySecondMoment *
               (S.b⁻¹ ^ 10 * (S.b ^ (6 * 𝔰.k))⁻¹ ^ numSieved * S.unipotentCovolume ^ 2) := by
@@ -271,7 +273,7 @@ lemma sieve_constant_le [S.IsAdmissible] {kPred numSieved : ℕ} (hk : 𝔰.k = 
     _ = _ := by ring
 
 /-- The square of the normalising constant is positive. -/
-lemma normalizingConst_sq_pos [S.IsAdmissible] (kPred : ℕ) :
+lemma normalizingConst_sq_pos [S.HasLevelAndSizeBounds] (kPred : ℕ) :
     0 < S.normalizingConst kPred ^ 2 := by
   have h_prod : 0 < ∏ v : NumberField.InfinitePlace E,
       √𝔰.openCellConst * ∏ a : Fin 𝔰.n, S.frameScaleSq v a ^ (kPred + 2 * a.rev) :=
@@ -280,6 +282,6 @@ lemma normalizingConst_sq_pos [S.IsAdmissible] (kPred : ℕ) :
   unfold normalizingConst
   positivity
 
-end New.Filling
+end New.BesselSeriesData
 
 end MainTermEstimate

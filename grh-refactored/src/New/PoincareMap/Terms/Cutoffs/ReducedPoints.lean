@@ -7,7 +7,7 @@ public import New.ThetaFunction.Vacuum.AdelicRepresentatives
 /-!
 # Eichler-type unipotent elements, colouring bounds and reduced points
 
-This file gives explicit elements of the congruence subgroup `New.Filling.classUnipotent` of
+This file gives explicit elements of the congruence subgroup `New.BesselSeriesData.classUnipotent` of
 `New.Shape.Form.besselU` by Eichler's formula along isotropic basis vectors `e_a`. It also proves
 counting tools for the remaining terms: weighted sums are bounded by colouring, and the index of a
 scaled lattice is computed.
@@ -16,25 +16,24 @@ unipotent elements, so that the indicator of the reduced points is a partition o
 
 ## Main definitions and results
 
-* `New.Filling.classEichlerElement_spec`: the general element, along several `e_a`
+* `New.BesselSeriesData.classEichlerElement_spec`: the general element, along several `e_a`
   at once.
-* `New.Filling.exists_eichler_classUnipotent`: an element with one prescribed row.
-* `New.Filling.tsum_le_of_encard_range_le`: a weighted sum is at most the number of colours times
-  the bound for one colour; `New.Filling.tsum_le_relIndex_pow_mul`: colours are residue classes
+* `New.BesselSeriesData.tsum_le_of_encard_range_le`: a weighted sum is at most the number of colours times
+  the bound for one colour; `New.BesselSeriesData.tsum_le_relIndex_pow_mul`: colours are residue classes
   modulo a subgroup of finite index.
-* `New.Filling.IsResidueDomain.exists_mul_mem_reducedPoints_iff_rightCoset`: exactly one coset of
-  unipotent elements moves a point to a reduced point (`New.Filling.reducedPoints`).
-* `New.Filling.IsResidueDomain.isBoxPartitionOfUnity`: the indicator of the reduced points has the
-  properties `New.Filling.IsBoxPartitionOfUnity`.
+* `New.BesselSeriesData.IsResidueDomain.exists_mul_mem_reducedPoints_iff_rightCoset`: exactly one coset of
+  unipotent elements moves a point to a reduced point (`New.BesselSeriesData.reducedPoints`).
+* `New.BesselSeriesData.IsResidueDomain.isBoxPartitionOfUnity`: the indicator of the reduced points has the
+  properties `New.BesselSeriesData.IsBoxPartitionOfUnity`.
 
 Notions from other files:
-* `New.Filling.classUnipotent c`: the group `𝖴_c(M)` of rational unipotent elements that lie in the
-  principal congruence subgroup at the class `c`; `New.Filling.classUnipotent₀ c` is its subgroup
+* `New.BesselSeriesData.classUnipotent c`: the group `𝖴_c(M)` of rational unipotent elements that lie in the
+  principal congruence subgroup at the class `c`; `New.BesselSeriesData.classUnipotent₀ c` is its subgroup
   fixing the frame `e_1, …, e_ϱ, z`, whose indices are given by `New.Shape.besselFrame`.
-* `New.Filling.IsResidueDomain`: a measurable set `D` of representatives modulo `M 𝓞_E` of modulus
-  at most `b ^ 26`; `New.Filling.reducedPoints D`: the points with all entries of their triangular
+* `New.BesselSeriesData.IsResidueDomain`: a measurable set `D` of representatives modulo `M 𝓞_E` of modulus
+  at most `b ^ 26`; `New.BesselSeriesData.reducedPoints D`: the points with all entries of their triangular
   matrix above the diagonal in `D`.
-* `New.Filling.IsAdmissible`: the standing hypotheses, among them `|ϖ| ≤ b` and `1 ≤ |κ_v|` at
+* `New.BesselSeriesData.HasLevelAndSizeBounds`: the standing hypotheses, among them `|ϖ| ≤ b` and `1 ≤ |κ_v|` at
   every infinite place.
 
 Here and below `M = S.M` is the level of the filling data `S`.
@@ -42,7 +41,9 @@ Here and below `M = S.M` is the level of the filling data `S`.
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 /-!
 ## Eichler-type elements of the unipotent congruence subgroups
@@ -51,14 +52,14 @@ Indices `𝔰.BesselIndex` come in three blocks: `.inl a` for `e_a`, a middle bl
 `.inr (.inr a)` for the dual vector `e*_a`. The middle block has the indices of the vector `z` and
 those of the space `X₀`, given by `𝔰.indexX₀`. `S.ratGram` is the Gram matrix, `S.M` the level,
 `New.Filling.finAdeleMatrix` maps a rational matrix to the finite adeles, and `S.classCoord c`
-passes to coordinates in the basis `New.Filling.classBasis c` of the lattice of the class `c`.
+passes to coordinates in the basis `New.BesselSeriesData.classBasis c` of the lattice of the class `c`.
 -/
 
 section UnipotentElements
 
 open Matrix Floors NumberField Set
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 
 /-- Eichler maps are isometries. Let `J` be hermitian, let the columns of `x` be isotropic and
 orthogonal to each other and to those of `u`, let `s` be skew-hermitian, and let `g = star g` and
@@ -130,13 +131,13 @@ lemma isIntMatrix_ideleM_inv_smul_eichler (c : S.Classes) {m : Type} [Fintype m]
     ((hu.add (hx.mul h_inner)).mul hx.conjTranspose)).mul hJ
 
 /-- Correction term in the Eichler isometry for a primitive root supplied by the caller. -/
-noncomputable def classEichlerCorrection (S : Filling E 𝔰) {m : Type} [Fintype m] (x u : Matrix 𝔰.BesselIndex m E)
+noncomputable def classEichlerCorrection (S : BesselSeriesData E 𝔰) {m : Type} [Fintype m] (x u : Matrix 𝔰.BesselIndex m E)
     (s : Matrix m m E) (ζ : 𝓞 E) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E :=
   let τ : E := S.M * HasPrimitiveRoot5040.quadraticPeriod ζ
   x * (uᴴ * S.ratGram) - (u + x * (τ • (uᴴ * S.ratGram * u) - s)) * (xᴴ * S.ratGram)
 
 /-- The correction preserves the Gram form. -/
-lemma classEichler_isometry (S : Filling E 𝔰) {m : Type} [Fintype m]
+lemma classEichler_isometry (S : BesselSeriesData E 𝔰) {m : Type} [Fintype m]
     (p : m → Fin 𝔰.ϱ) (u : Matrix 𝔰.BesselIndex m E) (s : Matrix m m E)
     (ζ : 𝓞 E) (hζ : IsPrimitiveRoot ζ 5040)
     (hu_zero : ∀ (a : Fin 𝔰.ϱ) (b b' : m), a ≤ p b' → u (eStar a) b = 0) (h_skew : sᴴ = -s) :
@@ -161,7 +162,7 @@ lemma classEichler_isometry (S : Filling E 𝔰) {m : Type} [Fintype m]
     (star_natCast _) h_trace
 
 /-- The unitary element with the Eichler matrix. -/
-noncomputable def classEichlerElement (S : Filling E 𝔰) {m : Type} [Fintype m]
+noncomputable def classEichlerElement (S : BesselSeriesData E 𝔰) {m : Type} [Fintype m]
     (p : m → Fin 𝔰.ϱ) (u : Matrix 𝔰.BesselIndex m E) (s : Matrix m m E)
     (ζ : 𝓞 E) (hζ : IsPrimitiveRoot ζ 5040)
     (hu_zero : ∀ (a : Fin 𝔰.ϱ) (b b' : m), a ≤ p b' → u (eStar a) b = 0) (h_skew : sᴴ = -s) : S.G E :=
@@ -217,16 +218,16 @@ lemma classEichlerElement_spec (ζ : 𝓞 E) (hζ : IsPrimitiveRoot ζ 5040) (c 
     Matrix.one_apply, Matrix.mul_apply]
 
 /-- The unique row vector whose product with the Gram matrix is the prescribed form. -/
-noncomputable def eichlerRowVector (S : Filling E 𝔰) (l : 𝔰.BesselIndex → E) :
+noncomputable def eichlerRowVector (S : BesselSeriesData E 𝔰) (l : 𝔰.BesselIndex → E) :
     𝔰.BesselIndex → E :=
   l ᵥ* S.ratGram⁻¹
 
-lemma eichlerRowVector_spec (S : Filling E 𝔰) (l : 𝔰.BesselIndex → E) :
+lemma eichlerRowVector_spec (S : BesselSeriesData E 𝔰) (l : 𝔰.BesselIndex → E) :
     S.eichlerRowVector l ᵥ* S.ratGram = l := by
   rw [eichlerRowVector, vecMul_vecMul,
     nonsing_inv_mul _ ((isUnit_iff_isUnit_det _).1 IsHermitianUnit.isUnit), vecMul_one]
 
-lemma eichlerRowVector_zero (S : Filling E 𝔰) (a : Fin 𝔰.ϱ) {l : 𝔰.BesselIndex → E}
+lemma eichlerRowVector_zero (S : BesselSeriesData E 𝔰) (a : Fin 𝔰.ϱ) {l : 𝔰.BesselIndex → E}
     (hl_free : ∀ j : 𝔰.BesselIndex, ¬RealPlace.IsFreeEntry (a, j) → l j = 0)
     (a' : Fin 𝔰.ϱ) (i i' : Fin 1) (ha' : a' ≤ ![a] i') :
     (of ![S.eichlerRowVector l])ᴴ (eStar a') i = 0 := by
@@ -239,7 +240,7 @@ lemma eichlerRowSkew (s : skewAdjoint (𝓞 E)) : (!![(s.1 : E)])ᴴ = -!![(s.1 
   ext (by simp [← coe_star_ringOfIntegers])
 
 /-- The Eichler correction for a given free row, skew diagonal and primitive root. -/
-noncomputable def classEichlerRows (S : Filling E 𝔰) (a : Fin 𝔰.ϱ)
+noncomputable def classEichlerRows (S : BesselSeriesData E 𝔰) (a : Fin 𝔰.ϱ)
     (l : 𝔰.BesselIndex → E) (s : skewAdjoint (𝓞 E)) (ζ : 𝓞 E) (hζ : IsPrimitiveRoot ζ 5040)
     (hl_free : ∀ j : 𝔰.BesselIndex, ¬RealPlace.IsFreeEntry (a, j) → l j = 0) : S.G E :=
   S.classEichlerElement ![a] (of ![S.eichlerRowVector l])ᴴ !![s.1] ζ hζ
@@ -312,30 +313,6 @@ lemma classEichlerRows_spec (c : S.Classes) (a : Fin 𝔰.ϱ)
   · obtain ⟨h_dual, ⟨h_X₀, h_z⟩, h_isotropic⟩ := h_row
     simp [h_dual, h_X₀, h_z, h_isotropic]
     aesop
-
-/-- An element of `𝖴_c(M) = S.classUnipotent c` with given rows at the `e_b`; here `M = S.M` is the
-level and `E` contains a primitive 5040th root of unity. Let the row vector `l` vanish at `e_b` and
-at the dual vector `e*_b` for all `b ≤ a`; these are exactly the indices `j` for which
-`RealPlace.IsFreeEntry (a, j)` fails. Let `l` be integral on the lattice of the class `c`, spanned
-over `Ô` by the columns of `classBasis c`, and let `s` be an integer of `E` with `star s = -s`. Then
-some `γ` in `𝖴_c(M)` has, in `γ - 1` and outside the column `e*_a` (index `eStar a`), the row `M l`
-at `e_a` and zero rows at the other `e_b`. If `l = 0`, the only entry of these rows that can be
-nonzero is `M s` at `(e_a, e*_a)`. -/
-lemma exists_eichler_classUnipotent [HasPrimitiveRoot5040 E] (c : S.Classes) (a : Fin 𝔰.ϱ)
-    {l : Fin 𝔰.ϱ ⊕ 𝔰.MiddleIndex ⊕ Fin 𝔰.ϱ → E}
-    (hl_free : ∀ j : 𝔰.BesselIndex, ¬RealPlace.IsFreeEntry (a, j) → l j = 0)
-    (hl_int :
-      algebraMap E (𝔸f E) ∘ l ᵥ* (classBasis c).val ∈
-        intVectors (Ô E) (Fin 𝔰.ϱ ⊕ 𝔰.MiddleIndex ⊕ Fin 𝔰.ϱ))
-    (s : skewAdjoint (𝓞 E)) :
-    ∃ γ : S.classUnipotent c, ∀ (b : Fin 𝔰.ϱ) (j : SplitIndex 𝔰.ϱ 𝔰.MiddleIndex),
-      j ≠ eStar a ∨ l = 0 →
-      γ.val.val (Sum.inl b) j =
-        (if Sum.inl b = j then 1 else 0) +
-          S.M * if b = a then l j + (if j = eStar a then (s.val : E) else 0) else 0 := by
-  obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
-  obtain ⟨h_mem, h_rows⟩ := classEichlerRows_spec c a hl_free hl_int s hζ.toInteger hζ.toInteger_isPrimitiveRoot
-  exact ⟨⟨_, h_mem⟩, h_rows⟩
 
 /-- The row with the prescribed frame coefficient and middle coordinates. -/
 noncomputable def besselFrameRow (R : Type*) [Semiring R] (b : Fin (𝔰.ϱ + 1))
@@ -561,20 +538,22 @@ lemma submoduleIndex_smul_ne_zero (hc : (c : 𝔸f E) ∈ Ô E) :
 
 end ColouringCounts
 
-end New.Filling
+end New.BesselSeriesData
 
 /-!
 ## Reduced points
 
 The elements of `S.classUnipotent c` that move a given point to a reduced one
-(`New.Filling.reducedPoints`) form exactly one coset of `S.classUnipotent₀ c`.
+(`New.BesselSeriesData.reducedPoints`) form exactly one coset of `S.classUnipotent₀ c`.
 -/
 
 section ReducedPoints
 
 open NumberField Matrix Set ENNReal
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 /-- Lift a single entry in the lattice to its elementary unitriangular matrix. -/
 def unitriangularEntryLift {R : Type*} [CommRing R] {n : ℕ}
@@ -678,7 +657,7 @@ lemma existsUnique_mul_unitriangular_mem {R : Type*} [CommRing R] {n : ℕ}
   exact (existsUnique_congr h_box).1
     ⟨γ, hγ, fun δ hδ ↦ (h_unique δ hδ).trans (h_unique γ hγ).symm⟩
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
   {D : Set (InfinitePlace E → ℂ)}
 
 /-- Let `u` in the rational unitary group `S.G E` of the filling-theorem data `S` lie in `besselU`,
@@ -705,7 +684,7 @@ lemma ratTriangle_eq_sum {u : S.G E} (hu : u ∈ besselU) (y : InfinitePlace E �
   field
 
 /-- Let `S` be filling data over `E`, where `E` contains a primitive 5040th root of unity, and let
-`D` be a set of representatives modulo `S.M 𝓞_E` as in `New.Filling.IsResidueDomain`. For each class
+`D` be a set of representatives modulo `S.M 𝓞_E` as in `New.BesselSeriesData.IsResidueDomain`. For each class
 `c` in `S.Classes` and each point `y`, the `u` in `S.classUnipotent c` with `S.ratToInf u * y`
 reduced for `D` form exactly one right coset of `S.classUnipotent₀ c`. -/
 theorem IsResidueDomain.exists_mul_mem_reducedPoints_iff_rightCoset [HasPrimitiveRoot5040 E]
@@ -785,11 +764,11 @@ theorem IsResidueDomain.exists_mul_mem_reducedPoints_iff_rightCoset [HasPrimitiv
   · rw [h]
     exact h_mem
 
-/-- Let `S` satisfy the standing hypotheses `New.Filling.IsAdmissible`, let `E` contain a primitive
+/-- Let `S` satisfy the standing hypotheses `New.BesselSeriesData.HasLevelAndSizeBounds`, let `E` contain a primitive
 5040th root of unity, and let `D` be a set of representatives modulo `S.M 𝓞_E` as in
-`New.Filling.IsResidueDomain`. For every class `c`, the indicator `ω` of the points reduced for `D`
+`New.BesselSeriesData.IsResidueDomain`. For every class `c`, the indicator `ω` of the points reduced for `D`
 is a partition of unity in boxes. -/
-theorem IsResidueDomain.isBoxPartitionOfUnity [S.IsAdmissible] [HasPrimitiveRoot5040 E]
+theorem IsResidueDomain.isBoxPartitionOfUnity [S.HasLevelAndSizeBounds] [HasPrimitiveRoot5040 E]
     (hD : S.IsResidueDomain D) (c : S.Classes) :
     S.IsBoxPartitionOfUnity c ((S.reducedPoints D).indicator 1) where
   measurable := measurable_one.indicator hD.measurableSet_reducedPoints
@@ -820,6 +799,6 @@ theorem IsResidueDomain.isBoxPartitionOfUnity [S.IsAdmissible] [HasPrimitiveRoot
     classical
     simp [indicator_apply, mul_mem_reducedPoints_iff hs]
 
-end New.Filling
+end New.BesselSeriesData
 
 end ReducedPoints

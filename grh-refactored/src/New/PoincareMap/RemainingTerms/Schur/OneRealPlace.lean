@@ -809,7 +809,7 @@ lemma RealPlace.exists_common_vector_of_normOnePairOccursFrom (hi_le : i ≤ �
   obtain ⟨x, x', hx', h_shared⟩ : ∃ x x' : Fin 𝔰.n → ℂ,
       (∀ a : Fin 𝔰.n, i ≤ a.val → x' a = Pi.single (M := fun _ ↦ ℂ) 𝔰.top 1 a) ∧
       frameImage 1 *ᵥ x = frameImage γ.val.val *ᵥ x' :=
-    Filling.exists_frameImage_eq_of_normOnePairOccursFrom (j := ⟨i, by lia⟩) hγ
+    BesselSeriesData.exists_frameImage_eq_of_normOnePairOccursFrom (j := ⟨i, by lia⟩) hγ
       (Pi.single 𝔰.top (1 : ℂ))
   exact ⟨x, RealPlace.subframeCoefficients hi_le x',
     RealPlace.subframeCoefficients_spec hi_le hZ hx' h_shared⟩
@@ -1078,7 +1078,7 @@ parameters `q = (a, b)` adds `aᴴ` times the rows of the isotropic vectors in t
 to the part in `X₀` of the frame `γ f`. -/
 lemma RealPlace.frameX₀Part_unipotentOf_inv_mul (γ : 𝔰.G₁) (q : 𝔰.UnipotentParams) :
     frameX₀Part ((unipotentOf q)⁻¹ * γ) =
-      frameX₀Part γ + q.1ᴴ * Filling.isotropicRows (realFrameGram γ) := by
+      frameX₀Part γ + q.1ᴴ * BesselSeriesData.isotropicRows (realFrameGram γ) := by
   -- `unipotentOf q` is unitary for `J₁`, which gives its inverse; then compare entries.
   have h_inv : (unipotentOf q).val.val⁻¹ = 𝔰.J₁ * (unipotentOf q).val.valᴴ * 𝔰.J₁ := by
     simpa using U.coe_inv mul_self (unipotentOf q)

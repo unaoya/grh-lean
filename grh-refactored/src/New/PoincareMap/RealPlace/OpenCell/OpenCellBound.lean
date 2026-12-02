@@ -254,7 +254,7 @@ lemma New.norm_le_of_besselLength_gramSection_mul_le {𝔰 : Shape} {M R : ℝ} 
   -- `Z'` has entries at most `M ^ 2` and the same `gramDiscReal` as `Z`; this bounds its inverse.
   have hZ'_norm : ‖Z'⁻¹‖ ≤ R := by
     have h_disc_eq : gramDiscReal Z' = gramDiscReal Z := by
-      simp [Z', ← Filling.frameDisc_frameGram_inv_mul_mul_of_mem_besselU hw (one_mem _),
+      simp [Z', ← BesselSeriesData.frameDisc_frameGram_inv_mul_mul_of_mem_besselU hw (one_mem _),
         realFrameGram_gramSection hZ_mem, gramDiscReal]
     have h_entry (a b : Fin (𝔰.ϱ + 1)) : ‖Z' a b‖ ≤ M ^ 2 := by
       have hz_eq : (w * gramSection Z)⁻¹ * y = z := by simp [y, mul_assoc]

@@ -314,7 +314,17 @@ lemma modKernel_expect_traceChar {a b : AutChar E} {γ γ' : InfinitePlace E →
   simp [modKernel, pairTheta, mul_comm (conj _), h_real, expect, NNRat.smul_def, ← hv,
     div_eq_inv_mul, phase_cancel]
 
-/-- Let `S`, `T` be hermitian spaces over `E` with signs `s`, `s'`, let `g`, `h` be points of their
+/-- The finite Fourier average of the functions `traceChar t`, weighted by the conjugates of
+the theta kernels of those functions at `(g, h)` with polynomial `Q`. -/
+noncomputable def averagedKernelDatum (a b : AutChar E) (𝔪 : Modulus E)
+    (Q : MvPolynomial (InfinitePlace E × n' × n) ℂ) (g : G E s) (h : G E s') :
+    Matrix n' n 𝔪.ResidueRing → ℂ :=
+  𝔼 t, conj (modKernel S T a b 𝔪 (traceChar t) Q g h) • traceChar t
+
+/-- The averaged kernel approximates the Fock coefficient at the two right translates. The
+constant `100 = 4 * 5²` combines the coefficient estimate with the bound on the separated sum.
+
+Let `S`, `T` be hermitian spaces over `E` with signs `s`, `s'`, let `g`, `h` be points of their
 adelic unitary groups, and let `a`, `b` be characters of the unitary adeles of `E` with weights `γ`,
 `γ'` and tame parts `ψ`, `ψ'` (`HasWeight`). The class `WeilData E` fixes an imaginary element `j`
 of `E` and a finite idele `α` that makes `Ô E` self-dual for the pairing `ψ_f(j α ᾱ z z')`. Let
@@ -326,17 +336,11 @@ complex variables. Let `Q` be homogeneous of degree `d` under real scalings, wit
 For a function `Ψ` on matrices modulo `𝔪`, the theta kernel `modKernel S T a b 𝔪 Ψ Q` sends a pair
 of points `p` to `θ(ω_{a,b}(p)(v ⊗ Ψ ⊗ vac))`: the theta functional of the datum made of `v` at the
 infinite places, `Ψ` at the places dividing `𝔪` and the vacuum elsewhere, moved by the Weil action
-twisted by `a` and `b`. Then some `Ψ` has the property that, for all real points `u`, `u'`, this
-kernel at `(g u, h u')` is within `(100 (d + 2q) / m²) ^ q (‖u‖ ‖u'‖) ^ (3q) |⟨v, v⟩|` of
+twisted by `a` and `b`. For `Ψ = averagedKernelDatum T a b 𝔪 Q g h`, the kernel at
+`(g * (u, 1), h * (u', 1))` is within `(100 (d + 2q) / m²) ^ q (‖u‖ ‖u'‖) ^ (3q) |⟨v, v⟩|` of
 `⟨v, Ω(u, u') v⟩`. Here `Ω` is the real Weil representation `realPairWeil γ γ'`, on the Fock space
 for the signs `(τ, (i, k)) ↦ s' i * s k`, and `‖u‖ = maxOpNorm u` is the largest operator norm of
 `u` at a place. -/
-noncomputable def averagedKernelDatum (a b : AutChar E) (𝔪 : Modulus E)
-    (Q : MvPolynomial (InfinitePlace E × n' × n) ℂ) (g : G E s) (h : G E s') :
-    Matrix n' n 𝔪.ResidueRing → ℂ :=
-  𝔼 t, conj (modKernel S T a b 𝔪 (traceChar t) Q g h) • traceChar t
-
-/-- The kernel of the averaged datum approximates a Fock matrix coefficient with the stated norm bound. -/
 lemma averagedKernelDatum_spec [Nonempty n] [Nonempty n']
     {a b : AutChar E} {γ γ' : InfinitePlace E → ℤ}
     {ψ ψ' : (w : FinPlace E) → MulChar (ResField w) ℂ} {𝔪 : Modulus E} {g : G E s}

@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaFunction.FormalGroup.OneCurve
+public import New.ThetaFunction.FormalGroup.OneCurve -- shake: keep
 public import Mathlib.NumberTheory.Padics.Hensel
 
 /-!

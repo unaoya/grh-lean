@@ -25,20 +25,22 @@ Notions from other files:
 
 ## Main definitions and results
 
-* `New.Filling.framePartX₀Move`: every row `η` of vectors of `Λ ∩ X₀` gives a
+* `New.BesselSeriesData.framePartX₀Move`: every row `η` of vectors of `Λ ∩ X₀` gives a
   move, which subtracts `M η Ξ₀` from the part in `X₀` of a frame.
-* `New.Filling.exists_isLift`, `New.Filling.rowProductVectors_spec`: if `L` lies in
+* `New.BesselSeriesData.exists_isLift`, `New.BesselSeriesData.rowProductVectors_spec`: if `L` lies in
   the lattice of a term, it lifts linearly to vectors orthogonal to the frame; two lifts in one
   coset of the products with vectors of `L` differ by the products with a rational row `η`.
-* `New.Filling.complementLattice`: the lattice `P = Λ ∩ X₀ ∩ L^⊥`, which has the corank of `L` as
+* `New.BesselSeriesData.complementLattice`: the lattice `P = Λ ∩ X₀ ∩ L^⊥`, which has the corank of `L` as
   its rank.
-* `New.Filling.HasCellRank.frameDifferenceColumns_spec`: parts in `X₀` that are congruent modulo
+* `New.BesselSeriesData.HasCellRank.frameDifferenceColumns_spec`: parts in `X₀` that are congruent modulo
   `M δ` differ by `M η Ξ₀`.
 -/
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open NumberField Matrix Module Fintype ENNReal Pointwise
 
@@ -149,7 +151,7 @@ lemma isIntMatrix_mul_finAdeleMatrix_inv_smul {σ κ n : Type} [Fintype κ] {H :
   rw [h_col]
   exact hx r
 
-variable [HasPrimitiveRoot5040 E] {𝔰 : Shape} {S : Filling E 𝔰}
+variable [HasPrimitiveRoot5040 E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 
 /-- Let `m` have a left inverse, and let `A` be invertible over the finite adeles, with integral
 entries. Then the lattice spanned by the columns of `m A` has index `[det A]`, the generalised
@@ -279,7 +281,7 @@ lemma apply_inr_besselFrame_eq {γ γ' : S.G E} (hZ : S.frameProducts γ' = S.fr
   · simpa [frameProducts_castSucc_apply] using congrFun₂ hZ i.castSucc a
 
 /-- The Eichler move associated with columns in the definite summand. -/
-noncomputable def framePartX₀Move (S : Filling E 𝔰) (η : Matrix 𝔰.κ (Fin 𝔰.ϱ) E)
+noncomputable def framePartX₀Move (S : BesselSeriesData E 𝔰) (η : Matrix 𝔰.κ (Fin 𝔰.ϱ) E)
     (ζ : 𝓞 E) (hζ : IsPrimitiveRoot ζ 5040) : S.G E :=
   let v : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ) E := fromRows 0 ((η.fromRows 0).fromRows 0)
   S.classEichlerElement id v 0 ζ hζ (by simp [v]) (by simp)
@@ -527,7 +529,7 @@ lemma IsLift.exists_conjTranspose_framePartX₀_mul_eq_neg {c : S.Classes} {r : 
 
 /-- The lattice `P = Λ ∩ X₀ ∩ L^⊥`, where `Λ` is the lattice of the class `c` and the columns of `y`
 span the same space as `L`. -/
-noncomputable def complementLattice (S : Filling E 𝔰) {r : ℕ} (c : S.Classes)
+noncomputable def complementLattice (S : BesselSeriesData E 𝔰) {r : ℕ} (c : S.Classes)
     (y : Matrix 𝔰.κ (Fin r) E) : Submodule (Ô E) (𝔰.κ → 𝔸f E) :=
   saturatedLattice (S.gram_classCoordX₀ c) (LinearMap.ker yᴴ.mulVecLin)
 
@@ -598,13 +600,13 @@ nonzero exactly when `j = ϱ + 1`. Let the idele `d` be the number `M δ`. If th
 of the images of the frame under `γ'` and `γ` (`framePartX₀`) are congruent modulo `d (Λ ∩ X₀)`,
 with `Λ` the lattice of the class `c`, then they differ by `M η Ξ₀`, where the columns of `η` are
 rational vectors of `Λ ∩ X₀` and `Ξ₀` consists of the first `ϱ` rows of `Z`. -/
-noncomputable def frameDifferenceQuotient (S : Filling E 𝔰) (j : Fin (𝔰.ϱ + 2)) (γ γ' : S.G E) :
+noncomputable def frameDifferenceQuotient (S : BesselSeriesData E 𝔰) (j : Fin (𝔰.ϱ + 2)) (γ γ' : S.G E) :
     Matrix 𝔰.κ (Fin (𝔰.ϱ + 1)) E :=
   let Y := paddedLeading j (S.frameProducts γ)
   (S.M * Y.det)⁻¹ • (framePartX₀ γ' - framePartX₀ γ) * Y.adjugate
 
 /-- The first columns of the quotient in `HasCellRank.exists_framePartX₀_sub_eq`. -/
-noncomputable def frameDifferenceColumns (S : Filling E 𝔰) (j : Fin (𝔰.ϱ + 2)) (γ γ' : S.G E) :
+noncomputable def frameDifferenceColumns (S : BesselSeriesData E 𝔰) (j : Fin (𝔰.ϱ + 2)) (γ γ' : S.G E) :
     Matrix 𝔰.κ (Fin 𝔰.ϱ) E :=
   (S.frameDifferenceQuotient j γ γ').submatrix id Fin.castSucc
 
@@ -676,9 +678,9 @@ lemma HasCellRank.exists_framePartX₀_mul_eq_of_sub_mem {d : (𝔸f E)ˣ} (hγ 
 
 /-! ## The moduli of the second and the third round -/
 
-variable [S.IsAdmissible]
+variable [S.HasLevelAndSizeBounds]
 
-omit [HasPrimitiveRoot5040 E] [S.IsAdmissible] in
+omit [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] in
 /-- An element of `E` whose squared absolute value is at most `b ^ e` at every infinite place has
 generalised index at most `b ^ (e f)`, where `b = S.b` and `f` is the number of infinite places. -/
 lemma genIndex_algebraMap_le_pow_of_norm_sq_le {x : E} {e : ℕ}
@@ -709,7 +711,7 @@ lemma IsNear.genIndex_M_mul_leadingMinor_le {γ : S.G E} (j : Fin (𝔰.ϱ + 2))
         rw [← pow_mul, ← pow_add]
         exact pow_le_pow_right₀ S.one_le_b h_exponent
 
-omit [S.IsAdmissible] in
+omit [S.HasLevelAndSizeBounds] in
 /-- If `Z` has integral entries, then the modulus `S.frameModulus j Z = M det (Y Yᴴ)` is integral,
 where `M = S.M` and `Y` consists of the first `j` rows of `Z` completed by rows of `1`. -/
 lemma frameModulus_mem_integralAdeles_of_isIntegral {j : Fin (𝔰.ϱ + 2)}
@@ -745,4 +747,4 @@ lemma IsNear.genIndex_frameModulus_le {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} (h_ne
         rw [mul_pow, ← pow_mul, ← pow_mul, ← pow_add]
         exact pow_le_pow_right₀ hb h_exponent
 
-end New.Filling
+end New.BesselSeriesData

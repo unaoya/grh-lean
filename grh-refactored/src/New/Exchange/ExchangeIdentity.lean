@@ -1,6 +1,7 @@
 module
 
 public import New.Exchange.EqualRankPeriod.NormalizedPeriod
+public import New.Exchange.MatchedFunctions.IntegralReduction
 public import New.NumberTheory.Twist.SpaceCharacters
 
 /-!
@@ -73,29 +74,6 @@ variable {E : Type} [Field E] [CMType E] [WeilData E] {n a b : Type} [Fintype n]
   [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] {s : n → ℤˣ} {t : a → ℤˣ} {t' : b → ℤˣ}
   (W : Space E n s) (V : Space E a t) (V' : Space E b t')
 
-/-- Extend the integral components at the ramified places by zero. -/
-def matchedIntegralSection {μ : NumberField.InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ)
-    (y : SemilocalField.O (F := LocProd 𝔠.ramifiedPlaces)) : Ô E :=
-  ⟨adeleOfLocal 𝔠.ramifiedPlaces y, by
-    simpa only [← adeleOfLocal_evalPlaces, evalPlaces_adeleOfLocal] using
-      (𝔠.readsAt.mem_iff (adeleOfLocal 𝔠.ramifiedPlaces y)).1
-        (by simpa only [evalPlaces_adeleOfLocal] using y.prop)⟩
-
-/-- Reduce the integral local data by inserting the components in the finite adeles. -/
-def matchedLocalReduction {μ : NumberField.InfinitePlace E → ℤ}
-    (𝔪 : Modulus E) (𝔠 : SplitTameChar E μ)
-    (h_ramified : (𝔠.ramifiedPlaces : Set (FinPlace E)) = 𝔪.places) :
-    SemilocalField.O (F := LocProd 𝔠.ramifiedPlaces) →+* 𝔪.ResidueRing :=
-  let ev : Ô E →+* SemilocalField.O := (evalPlaces 𝔠.ramifiedPlaces).restrict _ _ evalPlaces_mem_O
-  ev.liftOfRightInverse (matchedIntegralSection 𝔠)
-    (fun y ↦ Subtype.ext (by
-      change evalPlaces 𝔠.ramifiedPlaces (adeleOfLocal 𝔠.ramifiedPlaces y.val) = y.val
-      exact evalPlaces_adeleOfLocal 𝔠.ramifiedPlaces y.val))
-    ⟨𝔪.reduction, fun y hy ↦ by
-      rw [mem_ker, ← map_zero 𝔪.reduction]
-      exact 𝔪.reduction_congr fun w hw ↦
-        congrFun (congrArg Subtype.val hy) ⟨w, h_ramified.ge hw⟩⟩
-
 /-- Let `W`, `V`, `V'` be spaces with coordinates indexed by `n`, `a`, `b`, split by
 `σ : b ⊕ a ≃ n`, and let the tame character `𝔠` be ramified exactly at the primes of the modulus
 `𝔪`. Let `Φ`, `Ψ` be matched functions over `O_E / 𝔪` for the product `χ` of the residue characters
@@ -121,47 +99,7 @@ lemma matchedLocalReduction_spec (σ : b ⊕ a ≃ n) {μ : NumberField.Infinite
     simpa only [h_ramified] using 𝔠.readsAt
   let ρ := adeleOfLocal 𝔠.ramifiedPlaces
   have hρ_cont := continuous_adeleOfLocal 𝔠.ramifiedPlaces
-  have ev_ρ := evalPlaces_adeleOfLocal 𝔠.ramifiedPlaces
-  have ρ_ev (z : 𝔸f E) : ρ (evalPlaces 𝔠.ramifiedPlaces z) = idem 𝔪.places * z := by
-    rw [← h_ramified]
-    exact adeleOfLocal_evalPlaces _ z
-  let ev : Ô E →+* SemilocalField.O := (evalPlaces 𝔠.ramifiedPlaces).restrict _ _ evalPlaces_mem_O
-  let sec := matchedIntegralSection 𝔠
   let π := matchedLocalReduction 𝔪 𝔠 h_ramified
-  -- `π` is compatible with the residue maps, so it detects units; it is onto since
-  -- `𝔪.reduction` is onto
-  have π_res (i : 𝔠.ramifiedPlaces) (u : SemilocalField.O) :
-      modulusResidue 𝔪 (h_ramified.le i.2) (π u) = residueAt i u := by
-    refine (modulusResidue_reduction 𝔪 (h_ramified.le i.2) (sec u)).trans
-      (congrArg (IsLocalRing.residue (LocInt i.val)) (Subtype.ext ?_))
-    change evalPlaces 𝔠.ramifiedPlaces (ρ u.val) i = u.val i
-    exact congrFun (ev_ρ u.val) i
-  have π_local : IsLocalHom π := by
-    refine ⟨fun u hu ↦ isUnit_iff_residueAt_ne_zero.2 fun i ↦ ?_⟩
-    rw [← π_res]
-    exact (hu.map _).ne_zero
-  have π_surj : Function.Surjective π := by
-    intro x
-    obtain ⟨y, rfl⟩ := 𝔪.reduction_surjective x
-    refine ⟨ev y, ?_⟩
-    change matchedLocalReduction 𝔪 𝔠 h_ramified (ev y) = 𝔪.reduction y
-    unfold matchedLocalReduction
-    exact liftOfRightInverse_comp_apply ..
-  -- on units both characters are the product of the residue characters `𝔠.tamePart`
-  have π_char (u : SemilocalField.O) (hu : IsUnit u) :
-      𝔠.semilocalChar u.val = 𝔪.charOfTamePart 𝔠.tamePart (π u) := calc
-    _ = ∏ i : 𝔠.ramifiedPlaces, 𝔠.tamePart i (residueAt i u) :=
-        𝔠.localChar_apply_of_isUnit _ u hu
-    _ = ∏ᶠ i : 𝔠.ramifiedPlaces, 𝔠.tamePart i (modulusResidue 𝔪 (h_ramified.le i.2) (π u)) := by
-        simp only [π_res, finprod_eq_prod_of_fintype]
-    _ = ∏ᶠ w : 𝔪.places, 𝔠.tamePart w (modulusResidue 𝔪 w.2 (π u)) :=
-        finprod_comp_equiv (f := fun w : 𝔪.places ↦ 𝔠.tamePart w (modulusResidue 𝔪 w.2 (π u)))
-          (.subtypeEquivRight (Set.ext_iff.1 h_ramified))
-  -- lifting from `𝔪.ResidueRing` to adeles is lifting along `π`, then reading the components
-  have π_ev (z : 𝔸f E) (hz : evalPlaces 𝔠.ramifiedPlaces z ∈ SemilocalField.O) :
-      π ⟨evalPlaces 𝔠.ramifiedPlaces z, hz⟩ = 𝔪.reduction
-        ⟨idem 𝔪.places * z, (h_reads.mem_iff z).1 hz⟩ :=
-    congrArg 𝔪.reduction (Subtype.ext (ρ_ev z))
   have h_lift {n n' : Type} [Fintype n] [Fintype n'] (Φ : Matrix n' n 𝔪.ResidueRing → ℂ) :
       𝔪.liftFn (Φ ∘ vecToMatrix) = fun y ↦
         liftIntegralFn π Φ (vecToMatrix (evalPlaces 𝔠.ramifiedPlaces ∘ y)) := by
@@ -173,7 +111,8 @@ lemma matchedLocalReduction_spec (σ : b ⊕ a ≃ n) {μ : NumberField.Infinite
       simp [vecToMatrix, h_reads.mem_iff]
     by_cases h : ∀ i : n' × n, idem 𝔪.places * y i ∈ Ô E
     · rw [dite_eq_left h, dite_eq_left (h_int.1 h)]
-      exact congrArg Φ (Matrix.ext fun i j ↦ (π_ev (y (i, j)) (h_int.1 h i j)).symm)
+      exact congrArg Φ (Matrix.ext fun i j ↦
+        (matchedLocalReduction_evalPlaces 𝔪 𝔠 h_ramified (y (i, j)) (h_int.1 h i j) (h (i, j))).symm)
     · rw [dite_eq_right h, dite_eq_right (mt h_int.2 h)]
   have h_locally_const : IsLocallyConstant (liftIntegralFn π Ψ) := by
     have h_schwartz : IsSchwartzBruhat 𝔪.places (𝔪.liftFn (Ψ ∘ vecToMatrix)) :=
@@ -183,7 +122,9 @@ lemma matchedLocalReduction_spec (σ : b ⊕ a ≃ n) {μ : NumberField.Infinite
       h_schwartz.locally_constant.comp_continuous (f := fun y ↦ ρ ∘ matrixToVec y)
         (by fun_prop [matrixToVec])
   refine ⟨h_locally_const,
-    h_matched.lift_of_reduction π π_local π_surj π_char, fun x ↦ ?_, fun v ↦ ?_⟩
+    h_matched.lift_of_reduction π (matchedLocalReduction_isLocalHom 𝔪 𝔠 h_ramified)
+      (matchedLocalReduction_surjective 𝔪 𝔠 h_ramified)
+      (matchedLocalReduction_character 𝔪 𝔠 h_ramified), fun x ↦ ?_, fun v ↦ ?_⟩
   all_goals
     rw [modDatum, h_lift, ← h_ramified, localDatum]
     rfl

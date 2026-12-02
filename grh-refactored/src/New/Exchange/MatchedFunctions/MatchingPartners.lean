@@ -124,6 +124,23 @@ lemma New.Exchange.areMatched_blockDeterminantFns {n a b R : Type} [Fintype n] [
     · -- both sides vanish
       simp [h_det, χ⁻¹.map_nonunit hx₂]
 
+/-- Let `b` be empty, so that `σ` identifies `a` with `n`. The functions `χ ∘ det` on `a × n`
+matrices and `1` on `n × b` matrices are matched functions for `χ⁻¹` (`AreMatched`): they live on
+the rows of the inverses and on the columns of invertible matrices, with values differing by `χ⁻¹`
+of the determinant. -/
+lemma New.Exchange.areMatched_det_one {n a b R : Type}
+    [Fintype n] [DecidableEq n] [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]
+    [IsEmpty b] [CommRing R] (σ : b ⊕ a ≃ n) (χ : MulChar R ℂ) :
+    AreMatched ⊤ σ χ⁻¹ (fun x : Matrix a n R ↦ χ (x.submatrix id (σ ∘ Sum.inr)).det)
+      (1 : Matrix n b R → ℂ) := by
+  -- These are the matched functions of `areMatched_blockDeterminantFns` for the constant function `1`.
+  have h_row : (fun x : Matrix a n R ↦ χ (x.submatrix id (σ ∘ Sum.inr)).det) =
+      blockDeterminantRowFn σ χ⁻¹ 1 := by
+    simp [funext_iff, blockDeterminantRowFn, Matrix.toCols₂, Matrix.submatrix]
+  have h_col : (1 : Matrix n b R → ℂ) = blockDeterminantColFn σ χ⁻¹ 1 := by
+    simp [funext_iff, blockDeterminantColFn, Matrix.det_isEmpty]
+  simpa only [h_row, h_col] using areMatched_blockDeterminantFns σ χ⁻¹ 1
+
 end BlockPartners
 
 /-! ## Sections over GL cosets and the space of same-section pairs -/

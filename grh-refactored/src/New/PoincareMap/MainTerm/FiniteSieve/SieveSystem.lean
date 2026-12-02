@@ -1,5 +1,6 @@
 module
 
+public import New.PoincareMap.Abstract.SieveSystem
 public import New.PoincareMap.LocalDensities.FinitePlaces.LastEntry.LastEntryDensity
 public import New.PoincareMap.MainTerm.Localization
 public import New.PoincareMap.MainTerm.FillingLevel.LocalFrequency
@@ -23,26 +24,26 @@ public import Lib.Adelic.SemilocalAnalysis.LocalFactors
 public import Lib.Shimura.HeckeTower.HeckeData
 public import New.PoincareMap.Data.FillingDataAndTerms
 public import New.ThetaFunction.Vacuum.AdelicRepresentatives
-public import New.PoincareMap.Terms.Contributing.Climbing
+public import New.PoincareMap.Terms.Contributing.BesselCharacterAgreement
 
 /-!
 # The sieve system at the finite places
 
-The finite half of the input of the sieve `New.Filling.sieve`.
+The finite half of the input of the sieve `New.BesselSeriesData.re_sum_bandLimit_mul_sieveForm_le`.
 
-* `New.Filling.IsFillingData.sieveSystem_vectorFixerOnPlaces`: read the completions at a finite
+* `New.BesselSeriesData.IsFillingData.sieveSystem_vectorFixerOnPlaces`: read the completions at a finite
   set `T` of places as one ring `LocProd T`. There is a subgroup `Z` of the unitary group over it
   that contains the components at `T` of the integral elements fixing given vectors at a set `Sg` of
   chosen places, and for which the forms `New.Floors.PlaceData.floorForm` and the density
   `New.Floors.PlaceData.lastEntryDensity`, divided by `Z.massRatio`, satisfy `New.SieveSystem`.
 
-The subgroup is that of `New.Filling.IsFillingData.norm_floorForm_div_le_vectorFixerOnPlaces`,
+The subgroup is that of `New.BesselSeriesData.IsFillingData.norm_floorForm_div_le_vectorFixerOnPlaces`,
 which bounds the form of floor `0`: it saves the power `b ^ (6 * 𝔰.k)` of the base `b` of the
 filling for each place in a given set `Sg` of chosen places.
 
 Notions from other files:
-* `New.Filling.IsAdmissible`: the standing hypotheses on the level and the sizes of a filling `S`.
-* `New.Filling.IsFillingData`: `F` is a large lattice datum over `LocProd T`, its modulus
+* `New.BesselSeriesData.HasLevelAndSizeBounds`: the standing hypotheses on the level and the sizes of a filling `S`.
+* `New.BesselSeriesData.IsFillingData`: `F` is a large lattice datum over `LocProd T`, its modulus
   `g = F.levelUnit` is the component at `T` of `S.ideleM` (the product `S.M` of the two level primes
   as a finite idele), and the character is that of `S` at `T`.
 * `New.Floors.PlaceData.massIntegral`: `ϰ(Z) = ∫ |∫_Z phase(y x y⁻¹) dy| ^ 2 dx`.
@@ -58,7 +59,9 @@ See `New.PoincareMap.MainTerm.OpenCellMoment` for related work.
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open Finset ComplexOrder MeasureTheory Floors ENNReal PlaceData IntegralPlace.IsLargeLatticeData
 
@@ -67,7 +70,7 @@ whose powers sizes are measured, `M = S.M` the product of the two level primes, 
 the number of infinite places, and `n = 𝔰.n = ϱ + 1` with `ϱ` the number of hyperbolic planes. Then
 `(2 (M ^ f) ^ 2) ^ (n ^ 6) ≤ b ^ (n ^ 9 * f)`. -/
 lemma two_mul_M_pow_sq_pow_le {E : Type} {𝔰 : Shape} [Field E] [CMType E] [WeilData E]
-    (S : Filling E 𝔰) [S.IsAdmissible] :
+    (S : BesselSeriesData E 𝔰) [S.HasLevelAndSizeBounds] :
     (2 * ((S.M : ℝ) ^ numInfPlaces E) ^ 2) ^ 𝔰.n ^ 6 ≤ S.b ^ (𝔰.n ^ 9 * numInfPlaces E) := by
   have one_le_b : 1 ≤ S.b := S.one_le_b
   have exponent_le : 46 * numInfPlaces E + 1 ≤ 𝔰.n ^ 3 * numInfPlaces E := by
@@ -88,10 +91,10 @@ the Haar measure. Then `F.massIntegral K = ∫_G |∫_K χ(y x y⁻¹) dy| ^ 2 d
 `χ = phase F.levelUnit` the generic character of the unipotent group `U` extended to `U K(g)` and by
 zero, is at most `vol(K) vol(K(g)) (1 + b⁻¹ ^ 6)`, where `b = S.b` is the size parameter of `S`. -/
 lemma IsFillingData.massIntegral_full_le {E : Type} {𝔰 : Shape} [Field E] [CMType E] [WeilData E]
-    {S : Filling E 𝔰} [S.IsAdmissible] {T : Finset (FinPlace E)} [T.StarStable]
+    {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds] {T : Finset (FinPlace E)} [T.StarStable]
     {P : IntegralPlace (LocProd T)}
-    {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
-      5)}
+    {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰)}
     (hF : S.IsFillingData T F) :
     let K := unitaryLevel P.integers 1 (S.latticeMiddle (LocProd T)).splitGram
     F.massIntegral K ≤
@@ -115,9 +118,9 @@ lemma IsFillingData.massIntegral_full_le {E : Type} {𝔰 : Shape} [Field E] [CM
 points, and let `c = Z.massRatio` be its normalising constant in `ℝ≥0∞`. A bound `‖x‖ₑ ≤ c * D` with
 `D` finite gives `‖x / c.toReal‖ ≤ D.toReal`. -/
 lemma norm_div_massRatio_le {E : Type} {𝔰 : Shape} [Field E] [CMType E] [WeilData E]
-    {S : Filling E 𝔰} {T : Finset (FinPlace E)} [T.StarStable] {P : IntegralPlace (LocProd T)}
-    {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
-      5)}
+    {S : BesselSeriesData E 𝔰} {T : Finset (FinPlace E)} [T.StarStable] {P : IntegralPlace (LocProd T)}
+    {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰)}
     (Z : F.IntermediateGroup) {x : ℂ} {D : ℝ≥0∞} (hD : D ≠ ∞)
     (h_le : ‖x‖ₑ ≤ Z.massRatio * D) : ‖x / Z.massRatio.toReal‖ ≤ D.toReal := by
   simpa using toReal_mono hD (div_le_of_le_mul' h_le : ‖x‖ₑ / Z.massRatio ≤ D)
@@ -135,10 +138,10 @@ n⁷) / 2) / [O : O ∩ ξ⁻¹ O] ^ 3 * b ^ (n⁹ f)` times the weights `finHea
 `0` if some `D` is not integral. Here `n = 𝔰.n = ϱ + 1`, `k = 𝔰.k`, `b = S.b`, `f` is the number of
 infinite places, and `[O : ξ O]` is the generalised index `genIndex ξ`. -/
 lemma IsFillingData.norm_floorForm_div_massRatio_le {E : Type} {𝔰 : Shape} [Field E] [CMType E]
-    [WeilData E] {S : Filling E 𝔰} [S.IsAdmissible] {T : Finset (FinPlace E)} [T.StarStable]
+    [WeilData E] {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds] {T : Finset (FinPlace E)} [T.StarStable]
     {P : IntegralPlace (LocProd T)}
-    {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
-      5)}
+    {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰)}
     (hF : S.IsFillingData T F) [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] (Z : F.IntermediateGroup)
     {j : ℕ} {p q : ℕ → (LocProd T)ˣ}
     {ξ : LocProd T} {ω : (S.latticeMiddle (LocProd T)).G → ℂ} (hj : j ≤ 𝔰.ϱ) (hξ : IsUnit ξ)
@@ -172,10 +175,10 @@ orbital integral `F.floorForm 0` of `Z.besselVector`, the vector of the translat
 character `χ = phase F.levelUnit` by the cosets of `K(g)` in `Z`. Its norm times the square of
 `F.unipotentMass` is at most `F.massIntegral Z = ∫_G |∫_Z χ(y x y⁻¹) dy| ^ 2 dx`. -/
 lemma IsFillingData.enorm_floorForm_zero_mul_le {E : Type} {𝔰 : Shape} [Field E] [CMType E]
-    [WeilData E] {S : Filling E 𝔰} [S.IsAdmissible] {T : Finset (FinPlace E)} [T.StarStable]
+    [WeilData E] {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds] {T : Finset (FinPlace E)} [T.StarStable]
     {P : IntegralPlace (LocProd T)}
-    {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
-      5)}
+    {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰)}
     (hF : S.IsFillingData T F) (Z : F.IntermediateGroup) (p q : ℕ → (LocProd T)ˣ) :
     ‖F.floorForm 0 p q Z.besselVector 1‖ₑ * F.unipotentMass ^ 2 ≤ F.massIntegral Z := by
   -- Both sides are integrals of `|k₀|²`, up to the factor `F.unipotentMass ^ 2`.
@@ -197,10 +200,10 @@ character, `b = S.b` for the size parameter and `k = 𝔰.k` for the rank of the
 `F.floorForm 0` of `Z.besselVector`, divided by `Z.massRatio = vol(Z) vol(K(g)) / F.unipotentMass ^
 2`, has norm at most `(1 + b⁻¹ ^ 6) / (b ^ (6 k)) ^ s`. -/
 lemma IsFillingData.norm_floorForm_zero_div_massRatio_le {E : Type} {𝔰 : Shape} [Field E]
-    [CMType E] [WeilData E] {S : Filling E 𝔰} [S.IsAdmissible] {T : Finset (FinPlace E)}
+    [CMType E] [WeilData E] {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds] {T : Finset (FinPlace E)}
     [T.StarStable] {P : IntegralPlace (LocProd T)}
-    {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
-      5)}
+    {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰)}
     (hF : S.IsFillingData T F) (Z : F.IntermediateGroup) (s : ℕ)
     (h_floorZeroForm_le : let K := unitaryLevel P.integers 1 (S.latticeMiddle (LocProd T)).splitGram
       F.massIntegral Z * F.groupMeasure K * .ofReal (S.b ^ (6 * 𝔰.k)) ^ s ≤
@@ -241,10 +244,10 @@ a real number between `0` and `(1 + b⁻¹ ^ 6) / (b ^ (6 k)) ^ #Sg`, where `b =
 parameter and `k = 𝔰.k` the rank of the definite summand. -/
 theorem IsFillingData.norm_floorForm_div_le_vectorFixerOnPlaces {E : Type} {𝔰 : Shape}
     [Field E] [CMType E]
-    [WeilData E] {S : Filling E 𝔰} [S.IsAdmissible] {T : Finset (FinPlace E)} [T.StarStable]
+    [WeilData E] {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds] {T : Finset (FinPlace E)} [T.StarStable]
     {P : IntegralPlace (LocProd T)}
-    {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
-      5)}
+    {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰)}
     (hF : S.IsFillingData T F) (Sg : Finset (S.chosenPlaces 0))
     (d : ∀ w : S.chosenPlaces 0, S.FrameVector w) [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] :
     let Z : F.IntermediateGroup := ⟨vectorFixerOnPlaces T Sg d,
@@ -273,10 +276,10 @@ scaled orbital integrals of `p` and `q` over the vectors of the top quadric with
 On finitely many sequences `a i` with the same entry `t` at position `ϱ = 𝔰.ϱ`, the number of
 hyperbolic planes, it is a positive semidefinite matrix. -/
 lemma IsFillingData.posSemidef_lastEntryDensity {E : Type} {𝔰 : Shape} [Field E] [CMType E]
-    [WeilData E] {S : Filling E 𝔰} [S.IsAdmissible] {T : Finset (FinPlace E)} [T.StarStable]
+    [WeilData E] {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds] {T : Finset (FinPlace E)} [T.StarStable]
     {P : IntegralPlace (LocProd T)}
-    {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
-      5)}
+    {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰)}
     (hF : S.IsFillingData T F) (Z : F.IntermediateGroup) {κ : Type} [Fintype κ]
     (a : κ → ℕ → (LocProd T)ˣ) (t : (LocProd T)ˣ) (ha : ∀ i : κ, a i 𝔰.ϱ = t) :
     (Matrix.of fun i j : κ ↦ F.lastEntryDensity (S.piNAt T) Z (a i) (a j)).PosSemidef := by
@@ -309,10 +312,10 @@ continuous, and positive semidefinite on sequences with a common entry at `ϱ`; 
 character of `S` restricted to `T`, `b = S.b` is the size parameter, `n = 𝔰.n = ϱ + 1` and `k = 𝔰.k`
 is the rank of the definite summand. -/
 lemma IsFillingData.sieveSystem_vectorFixerOnPlaces {E : Type} {𝔰 : Shape} [Field E] [CMType E]
-    [WeilData E] {S : Filling E 𝔰} [S.IsAdmissible] {T : Finset (FinPlace E)} [T.StarStable]
+    [WeilData E] {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds] {T : Finset (FinPlace E)} [T.StarStable]
     {P : IntegralPlace (LocProd T)}
-    {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
-      5)}
+    {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰)}
     (hF : S.IsFillingData T F) (Sg : Finset (S.chosenPlaces 0))
     (d : ∀ w : S.chosenPlaces 0, S.FrameVector w) [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] :
     let Z : F.IntermediateGroup := ⟨vectorFixerOnPlaces T Sg d,
@@ -363,4 +366,4 @@ lemma IsFillingData.sieveSystem_vectorFixerOnPlaces {E : Type} {𝔰 : Shape} [F
     rw [hF.levelUnit_eq, mul_sub]
     rfl
 
-end New.Filling
+end New.BesselSeriesData

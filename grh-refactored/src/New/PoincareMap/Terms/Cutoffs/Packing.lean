@@ -10,11 +10,11 @@ weights bounded by cutoffs are shown to add up to at most a bound for the number
 
 ## Main definitions and results
 
-* `New.Filling.frameImage_eq_frameImage_one_of_close`: a term that moves the frame vectors of a
+* `New.BesselSeriesData.frameImage_eq_frameImage_one_of_close`: a term that moves the frame vectors of a
   point in a box very little fixes the frame.
-* `New.Filling.encard_image_frameImage_le`: terms `γ` with `γ⁻¹ y` in a box have few images of the
+* `New.BesselSeriesData.encard_image_frameImage_le`: terms `γ` with `γ⁻¹ y` in a box have few images of the
   frame, since the frame vectors of the points `γ⁻¹ y` lie in a ball and are separated.
-* `New.Filling.tsum_le_of_le_classCutoff_mul`: weights bounded by cutoffs add up to at most that
+* `New.BesselSeriesData.tsum_le_of_le_classCutoff_mul`: weights bounded by cutoffs add up to at most that
   bound for the number of frames.
 
 Notions from other files:
@@ -22,14 +22,14 @@ Notions from other files:
   matrix `γ`, and the vector `y⁻¹ f_a` in Euclidean space.
 * `New.frameBox`, `New.besselLength`: the points whose frame vectors have norm at most `ρ`, and the
   infimum of `‖s y‖ + 1` (operator norm) over `s` in the Bessel subgroup.
-* `New.Filling.frameBoxRadius`, `New.Filling.basisScale`: the number `S.b ^ (37 n)`, and the scales
+* `New.BesselSeriesData.frameBoxRadius`, `New.BesselSeriesData.basisScale`: the number `S.b ^ (37 n)`, and the scales
   of the normalised basis at an infinite place.
-* `New.Filling.classUnipotent`, `New.Filling.classCutoff`: the congruence group of rational
+* `New.BesselSeriesData.classUnipotent`, `New.BesselSeriesData.classCutoff`: the congruence group of rational
   unipotent elements attached to a class `c`, and a cutoff for its subgroup fixing the frame times
   the indicator of the reduced points.
-* `New.Filling.termsOver`: the rational `γ` with `h_c⁻¹ γ h_c'` integral and of reduction `s`, where
-  `h_c` is the representative `New.Filling.classRep` of the class `c`.
-* `New.Filling.IsAdmissible`: the standing hypotheses, among them the size inequalities between
+* `New.BesselSeriesData.termsOver`: the rational `γ` with `h_c⁻¹ γ h_c'` integral and of reduction `s`, where
+  `h_c` is the representative `New.BesselSeriesData.classRep` of the class `c`.
+* `New.BesselSeriesData.HasLevelAndSizeBounds`: the standing hypotheses, among them the size inequalities between
   `S.b`, `S.realM v` and `S.N`.
 -/
 
@@ -39,9 +39,11 @@ section BoxPartition
 
 open ENNReal Fin Matrix Module Set Norms.L2Operator Subgroup
 
-namespace New.Filling
+namespace New.BesselSeriesData
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
+open New.Filling
+
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 /-- Let `γ`, `γ'` be rational elements of the unitary group whose images `γ f`, `γ' f` of the frame
 `f = (e₁, …, e_ϱ, z)` differ only in the coordinates along the `e_a`. At an infinite place `v`, the
 `b`-th frame vectors of `γ⁻¹ y` and `γ'⁻¹ y` then differ by a combination of the vectors `y⁻¹ e_a`.
@@ -72,7 +74,7 @@ lemma frameVector_sub_eq_sum {γ γ' : S.G E}
 
 /-- The indicator of the reduced points for the chosen set of representatives is a partition of
 unity in boxes (`IsBoxPartitionOfUnity`) for every class `c`. -/
-lemma isBoxPartitionOfUnity_reducedIndicator [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+lemma isBoxPartitionOfUnity_reducedIndicator [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
     (c : S.Classes) :
     S.IsBoxPartitionOfUnity c S.reducedIndicator :=
   IsResidueDomain.isBoxPartitionOfUnity S.isResidueDomain_residueDomain c
@@ -101,7 +103,7 @@ fixing the frame, times the indicator of the reduced points. If it is not zero a
 `besselLength (y v)`, the infimum of `‖s (y v)‖ + 1` over `s` in the Bessel subgroup, is at most
 `b ^ (6 n + 2) R`, with `b = S.b` and `n = 𝔰.n`, then the frame vectors `(y v)⁻¹ f_a` have norm at
 most `frameBoxRadius * R`, where `frameBoxRadius = b ^ (37 n)`. -/
-lemma mem_frameBox_of_classCutoff_ne_zero [HasPrimitiveRoot5040 E] [S.IsAdmissible] {c : S.Classes}
+lemma mem_frameBox_of_classCutoff_ne_zero [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {c : S.Classes}
     {y : NumberField.InfinitePlace E → 𝔰.G₁} (hy : S.classCutoff c y ≠ 0)
     {v : NumberField.InfinitePlace E} {R : ℝ} (hR : 0 ≤ R)
     (h_size : besselLength (y v) ≤ S.b ^ (6 * 𝔰.n + 2) * R) :
@@ -120,7 +122,7 @@ lemma mem_boxedPoints_of_classCutoff_ne_zero {c : S.Classes}
 
 /-- The translates of `S.classCutoff c` under the congruence group `S.classUnipotent c` of rational
 unipotent elements add up to one at every point `y`. -/
-lemma tsum_classCutoff_eq_one [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+lemma tsum_classCutoff_eq_one [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
     (c : S.Classes) (y : NumberField.InfinitePlace E → 𝔰.G₁) :
     ∑' u : S.classUnipotent c, S.classCutoff c (S.ratToInf u * y) = 1 := by
   let β := S.classFixerCutoff c
@@ -177,7 +179,7 @@ lemma frameImage_inr_eq_of_frameProducts_eq {g : S.G E} {a : Fin (𝔰.ϱ + 1)}
 /-- The hermitian products `S.frameProducts` of the frame vector `f_b` with `γ f_a` and with
 `γ' f_a` differ, under the embedding `Φ v` at the place `v`, by at most `S.N` times the norm of
 `y⁻¹ f_b` times the distance of the `a`-th frame vectors of `γ⁻¹ y` and `γ'⁻¹ y`. -/
-lemma norm_Φ_frameProducts_sub_le [S.IsAdmissible]
+lemma norm_Φ_frameProducts_sub_le [S.HasLevelAndSizeBounds]
     (γ γ' : S.G E) (y : 𝔰.G₁) (v : NumberField.InfinitePlace E) (a b : Fin (𝔰.ϱ + 1)) :
     ‖Φ v (S.frameProducts γ b a - S.frameProducts γ' b a)‖ ≤
       S.N * (‖frameVector y b‖ *
@@ -216,7 +218,7 @@ lemma termsOver.isIntegral_inl_besselFrame {c c' : S.Classes} {s : S.ResidueGL} 
 /-- The scales `S.basisScale v` that normalise the basis at the place `v`
 (`S.realM v ^ (ϱ - a + 1) / √N` on `e_a`, `1 / √N` on `z`) of two frame vectors differ by a factor
 of at most `S.b ^ (23 ϱ)`. -/
-lemma one_le_pow_mul_norm_basisScale_div [S.IsAdmissible]
+lemma one_le_pow_mul_norm_basisScale_div [S.HasLevelAndSizeBounds]
     (v : NumberField.InfinitePlace E) (a b : Fin (𝔰.ϱ + 1)) :
     1 ≤ S.b ^ (23 * 𝔰.ϱ) *
       ‖S.basisScale v (𝔰.besselFrame b) / S.basisScale v (𝔰.besselFrame a)‖ := by
@@ -262,10 +264,10 @@ lemma norm_Φ_sub_mul_norm_basisScale_div_le {γ γ' : S.G E}
   · rw [h_triangular x h_lt.le, ite_eq_right hx.symm, mul_zero]
   · rw [Matrix.sub_apply, h_later x h_gt, sub_self, map_zero, zero_mul, zero_mul]
 
-variable [S.IsAdmissible]
+variable [S.HasLevelAndSizeBounds]
 
 /-- **Rigidity of frames.** Let `E` be a CM field and `S` admissible filling data over `E`
-(`IsAdmissible`), with parameters `b = S.b` and `N = S.N`, a prime. Let `g` be a term over some
+(`HasLevelAndSizeBounds`), with parameters `b = S.b` and `N = S.N`, a prime. Let `g` be a term over some
 `(d, r, d')`: a rational element with `h_d⁻¹ g h_d'` integral and of reduction `r`, where `h_d` is
 the representative of the class `d` (`termsOver`). Let `R ≥ 1`, `n = 𝔰.n` and
 `ρ = frameBoxRadius * R` with `frameBoxRadius = b ^ (37 n)`. The frame is `f = (e₁, …, e_ϱ, 𝔰.z)`.
@@ -336,7 +338,7 @@ variable [HasPrimitiveRoot5040 E]
 
 omit [HasPrimitiveRoot5040 E] in
 /-- **Packing of frames.** Let `E` be a CM field, `𝔰` a shape (`𝔰.ϱ` hyperbolic planes), and `S`
-admissible data of the filling theorem over `E` (`IsAdmissible`), with parameter `b = S.b`. Let
+admissible data of the filling theorem over `E` (`HasLevelAndSizeBounds`), with parameter `b = S.b`. Let
 `n = 𝔰.n`, `R ≥ 1` and `frameBoxRadius = b ^ (37 n)`. The frame is `f = (e₁, …, e_ϱ, z)`, and the
 frame vectors of `x ∈ 𝔰.G₁` are the `x⁻¹ f_a` (`frameVector x a`). Let `A` be a set of rational `γ`,
 each in `termsOver c s c'` for the given class `c` and some `s`, `c'`. Let `y` be a point of `𝔰.G₁`
@@ -409,7 +411,7 @@ theorem encard_image_frameImage_le {c : S.Classes} {y : NumberField.InfinitePlac
           rw [div_inv_eq_mul]
           ring
       _ ≤ 5 * (S.b ^ (60 * 𝔰.n) * ρ ^ 2) := by
-          grw [IsAdmissible.N_le]
+          grw [HasLevelAndSizeBounds.N_le]
           linarith
       _ ≤ S.b * (S.b ^ (60 * 𝔰.n) * ρ ^ 2) := by
           gcongr
@@ -426,7 +428,7 @@ theorem encard_image_frameImage_le {c : S.Classes} {y : NumberField.InfinitePlac
   grw [encard_le_of_separated (inv_pos.2 hNρ) (add_pos hρ hρ).le h_sep h_ball, h_ratio]
 
 /-- **Packing of weights.** Let `E` be a CM field with a primitive 5040-th root of unity and `S`
-admissible filling data over `E` (`IsAdmissible`). Let `k p` be classes and `γ p` rational elements
+admissible filling data over `E` (`HasLevelAndSizeBounds`). Let `k p` be classes and `γ p` rational elements
 with `p ↦ (k p, γ p)` injective, `w p` weights, `y` a point at the infinite places, `R ≥ 1`,
 `b = S.b` and `n = 𝔰.n`. Suppose that for `p` in the support of `w` the element `γ p` is a term
 over `(c, s, k p)` (`termsOver`), the point `x_p = (γ p)⁻¹ y` has at every place infimum of
@@ -495,7 +497,7 @@ lemma tsum_le_of_le_classCutoff_mul {c : S.Classes} {s : S.ResidueGL} {α : Type
       _ = x := by rw [tsum_classCutoff_eq_one, one_mul]
 
 /-- Let `E` be a CM field with a primitive 5040-th root of unity, `S` admissible filling data over
-`E` for the shape `𝔰` (`IsAdmissible`), and `c` a class in `S.Classes`. Suppose a point `y`
+`E` for the shape `𝔰` (`HasLevelAndSizeBounds`), and `c` a class in `S.Classes`. Suppose a point `y`
 satisfies `InCut` at every infinite place `v`: `besselLength (y v)`, the infimum of ‖s (y v)‖ + 1
 over `s` in the Bessel subgroup, is at most `S.b ^ (6 n + 2)`, where `n = 𝔰.n`. Then some `u` in
 `S.classUnipotent c`, the congruence group of rational unipotent elements attached to `c`, has
@@ -523,6 +525,6 @@ lemma measurable_classCutoff (c : S.Classes) : Measurable (S.classCutoff c) := b
   rw [hβ]
   exact hβ_meas.mul (isBoxPartitionOfUnity_reducedIndicator c).measurable
 
-end New.Filling
+end New.BesselSeriesData
 
 end BoxPartition

@@ -661,7 +661,6 @@ lemma siegel_lemma (u : Gf E κ) {T : Submodule E (κ → E)} {s : ℕ}
         norm_num
 
 omit [HasPrimitiveRoot5040 E] in
-seal Finset.univ in
 /-- The inverse discriminant bound for a supplied family of short lattice vectors. -/
 lemma inv_sublatticeDiscriminant_pow_le_prod_of_frame (u : Gf E κ)
     {T : Submodule E (κ → E)} {s : ℕ} (hs : Module.finrank E T + s = Fintype.card κ)
@@ -700,7 +699,6 @@ lemma inv_sublatticeDiscriminant_pow_le_prod_of_frame (u : Gf E κ)
     _ = _ := by simp [P, field, prod_pow, prod_mul_distrib]
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.univ in
 /-- Siegel's lemma, raised to the power `k + 1` with `k = #κ`, as a bound for one term of the height
 zeta function. A subspace `T` of `E^κ` of codimension `s` is the hermitian orthogonal of `s` nonzero
 vectors `X i` of `E^κ ∩ u Ô^κ` with `(d T)⁻¹ ^ (k + 1) ≤ ∏ (‖X i‖⁻¹ ^ (2 n) C)`, where

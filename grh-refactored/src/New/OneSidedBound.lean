@@ -1,7 +1,7 @@
 module
 
 public import New.NumberTheory.Fields.DataExistence.Existence
-public import New.MainInequality
+public import New.MainInequality.MainInequality
 public import New.Criterion
 public import New.NumberTheory.Zeros.PrimeNumberTheorem
 public import Statements

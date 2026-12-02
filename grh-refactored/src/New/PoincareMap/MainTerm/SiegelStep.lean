@@ -32,22 +32,22 @@ public import New.PoincareMap.Terms.Contributing.ReducedGroups
 Finite-place estimate of the filling theorem: global sums are bounded by integrals over the product
 of the completions at a finite set `T` of places, stable under conjugation.
 
-* `New.Filling.adelicFrequency`, `New.Filling.localFrequency`: passage between skew-adjoint
+* `New.BesselSeriesData.adelicFrequency`, `New.BesselSeriesData.localFrequency`: passage between skew-adjoint
   frequencies at `T` and self-adjoint finite adeles, through multiplication by `-ϖ⁻¹` and `-ϖ`,
   where `ϖ = S.deltaE` generates the different.
-* `New.Filling.normDensity_indicator_eq_mul`: the density of a test function that is `Ψ` at `T` and
+* `New.BesselSeriesData.normDensity_indicator_eq_mul`: the density of a test function that is `Ψ` at `T` and
   the indicator of the lattice off `T` splits into an integral of Gauss sums of the lattice and the
   density of `Ψ` at `T`.
-* `New.Filling.IsFillingData.enorm_normDensity_le_mul_lintegral_normFiberMeasure`: this density is
+* `New.BesselSeriesData.IsFillingData.enorm_normDensity_le_mul_lintegral_normFiberMeasure`: this density is
   at most `1 + b⁻⁶` times the volume of the lattice times the integral of `Ψ` over the sphere of `β`
   at `T`.
-* `New.Filling.IsFillingData.siegel_sum_le_lintegral_sphere`: Siegel's formula bounds the sum of a
+* `New.BesselSeriesData.IsFillingData.siegel_sum_le_lintegral_sphere`: Siegel's formula bounds the sum of a
   step function over rational points with last entry `t` by a constant times its integral over the
   sphere of `t`.
-* `New.Filling.IsFillingData.exists_step_sum_fiberPairing`: for any matrix `R`, the positive part of
+* `New.BesselSeriesData.IsFillingData.exists_step_sum_fiberPairing`: for any matrix `R`, the positive part of
   the real part of the sum of the fiber pairings against `R` is, on the top quadric, the restriction
   of a compactly supported invariant step function.
-* `New.Filling.IsFillingData.sum_mul_norm_sum_cosetAmplitude_sq_le_lastEntryDensity`: the squared
+* `New.BesselSeriesData.IsFillingData.sum_mul_norm_sum_cosetAmplitude_sq_le_lastEntryDensity`: the squared
   norms of class sums with one last entry `t` are bounded by `(1 + b⁻⁶) * S.scaledSiegelConst` times
   archimedean densities and densities at `T`, divided by the normalized mass.
 
@@ -59,10 +59,10 @@ Notions from other files:
 * `New.Floors.IntegralPlace`: A structure on `LocProd T`, the product of the completions at `T`: an
   open compact self-dual subring `R` of volume one, a character `ψ`, a trace-one element `τ`, a skew
   unit and the modulus `modulus`.
-* `New.Filling.IsAdmissible`: The standing hypotheses: `sourceLevel` is the preimage of K(M),
+* `New.BesselSeriesData.HasLevelAndSizeBounds`: The standing hypotheses: `sourceLevel` is the preimage of K(M),
   `reduction` is onto, and size inequalities hold between b and ϖ, κ_v, N, `besselDegree`, the
   second moments, the number of Bessel coordinates, an index and the mass.
-* `New.Filling.latticeStabilizer`: The group `K` of integral points of the finite adelic unitary
+* `New.BesselSeriesData.latticeStabilizer`: The group `K` of integral points of the finite adelic unitary
   group; `New.Floors.PlaceData.congruenceSubgroup` is the group `K(M)` at `T`, the kernel of
   reduction modulo `M`.
 
@@ -73,7 +73,9 @@ See `New.PoincareMap.MainTerm.OpenCellMoment` for related work.
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 
 open NumberField MeasureTheory Matrix ENNReal NNReal Fintype Filter Topology Floors FloorGroups Set
@@ -81,7 +83,7 @@ open NumberField MeasureTheory Matrix ENNReal NNReal Fintype Filter Topology Flo
 
 section
 
-variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : Filling E 𝔰}
+variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : BesselSeriesData E 𝔰}
   {T : Finset (FinPlace E)} [T.StarStable]
 
 section Factorisation
@@ -191,7 +193,7 @@ end Factorisation
 
 end
 
-variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : Filling E 𝔰}
+variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : BesselSeriesData E 𝔰}
   {T : Finset (FinPlace E)} [T.StarStable]
 
 /-- Let the inverse of the level `M = S.ideleM` be integral off `T`, and let `F` be a filling datum
@@ -207,8 +209,8 @@ The constant `S.scaledSiegelConst` is `D` times the number of classes times the 
 floor volumes below `ϱ`, is at most `μ_H K(M) * (μ K(M) ^ 2 * card Z.Cosets) * D`. -/
 lemma IsFillingData.scaledSiegelConst_eq_and_massRatio_le
     [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] [P : IntegralPlace (LocProd T)]
-    {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
-      5)}
+    {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰)}
     (hF : S.IsFillingData T F) (Z : F.IntermediateGroup) :
     let D : ℝ := Nat.card (S.reducedImage besselS) * S.unipotentOrder
     0 < D ∧
@@ -266,9 +268,9 @@ lemma IsFillingData.scaledSiegelConst_eq_and_massRatio_le
       push_cast
       ring
 
-variable [ok : S.IsAdmissible] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)]
+variable [ok : S.HasLevelAndSizeBounds] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)]
 
-omit [S.IsAdmissible] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] in
+omit [S.HasLevelAndSizeBounds] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] in
 /-- Let `N⁻¹` be integral off `T`, for the prime `N = S.N`. Let `β = (t t̄ - N²) / N` be positive
 under the embeddings `Φ v` of the CM type, and let `C` be the constant of Siegel's formula in rank
 `k = card 𝔰.κ` at `β`; its first factor `classSum stdRatPoints S.sourceLevel 1` is the mass of the
@@ -310,7 +312,8 @@ lemma siegel_constant_eq (hT_N : (S.N : E)⁻¹ ∈ ratIntegralOff T)
 section Level
 
 variable [P : IntegralPlace (LocProd T)]
-  {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5)}
+  {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+    (finitePlaceHyperbolicPairs 𝔰)}
 
 omit [IntegralPlace (LocProd T)] in
 /-- Let `Ψ` be a function of compact support on the vectors of the whole space over the product
@@ -371,7 +374,7 @@ lemma IsFillingData.testFunction_mulVec (hF : S.IsFillingData T F)
       mulVec_mulVec _ (besselLatticeBasis ..).val, toBesselH, fromBlocks_mulVec]
   exact if_congr (mulVec_mem_intVectors_iff h_int) ((congrArg Ψ h_tail).trans (hΨ k' hk' _)) rfl
 
-omit [S.IsAdmissible] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] in
+omit [S.HasLevelAndSizeBounds] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] in
 /-- Let `M = S.ideleM` be the level, and let `F` be a filling datum at `T`: a large lattice datum of
 modulus `M` for the place structure `P`, whose character is that of `S`. Let `Ψ ≥ 0` be continuous
 of compact support on the vectors of rank `k = card 𝔰.κ` over the product `LocProd T` of the
@@ -474,7 +477,7 @@ noncomputable def stepSumFiberPairing (Z : F.IntermediateGroup) {J : Type} [Fint
     (e : 𝔰.BesselIndex → LocProd T) : ℝ≥0 :=
   (∑ p, ∑ q, R p q * fiberPairingStep Z (ω p) (ω q) (u p q) e).re.toNNReal
 
-omit [S.IsAdmissible] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] in
+omit [S.HasLevelAndSizeBounds] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] in
 lemma IsFillingData.stepSumFiberPairing_spec (hF : S.IsFillingData T F)
     (Z : F.IntermediateGroup) {J : Type} [Fintype J] (R : Matrix J J ℂ)
     (ω : J → ℕ → (LocProd T)ˣ) {u : J → J → (LocProd T)ˣ}
@@ -504,12 +507,12 @@ lemma IsFillingData.stepSumFiberPairing_spec (hF : S.IsFillingData T F)
   · simp only [pair_inv _ _ k hk]
   · simp only [pair_eq _ _ e he, ENNReal.ofReal]
 
-omit [S.IsAdmissible] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] [T.StarStable] P in
+omit [S.HasLevelAndSizeBounds] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] [T.StarStable] P in
 lemma preimage_evalPlaces_mem_nhds_zero {U : Set (LocProd T)} (hU : U ∈ 𝓝 0) :
     evalPlaces T ⁻¹' U ∈ 𝓝 (0 : 𝔸f E) :=
   (continuous_evalPlaces T).tendsto' 0 0 (map_zero _) hU
 
-omit [S.IsAdmissible] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] [T.StarStable] P in
+omit [S.HasLevelAndSizeBounds] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] [T.StarStable] P in
 /-- The least positive natural multiplier whose diagonal image belongs to `U`. -/
 noncomputable def localMultiplier {U : Set (LocProd T)} (hU : U ∈ 𝓝 0) : (LocProd T)ˣ :=
   let h_near := preimage_evalPlaces_mem_nhds_zero hU
@@ -519,7 +522,7 @@ noncomputable def localMultiplier {U : Set (LocProd T)} (hU : U ∈ 𝓝 0) : (L
   (Units.mk0 (N : E) (Nat.cast_ne_zero.mpr h_ne)).map
     ((evalPlaces T).comp (algebraMap E (𝔸f E))).toMonoidHom
 
-omit [S.IsAdmissible] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] [T.StarStable] P in
+omit [S.HasLevelAndSizeBounds] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] [T.StarStable] P in
 lemma localMultiplier_mem {U : Set (LocProd T)} (hU : U ∈ 𝓝 0) :
     (localMultiplier hU : LocProd T) ∈ U := by
   let h_near := preimage_evalPlaces_mem_nhds_zero hU
@@ -530,7 +533,7 @@ lemma localMultiplier_mem {U : Set (LocProd T)} (hU : U ∈ 𝓝 0) :
   change evalPlaces T (algebraMap E (𝔸f E) (N : E)) ∈ U
   simpa only [smul_eq_mul, mul_one, map_natCast] using h_mem
 
-omit [S.IsAdmissible] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] in
+omit [S.HasLevelAndSizeBounds] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] in
 /-- Let `Z` be a group between the congruence group `F.congruenceSubgroup` and the integral
 isometries, `R` a matrix and `ω p` finitely many heads. The fiber pairing
 `F.fiberPairing Z (ω p) (ω q)` is the pairing of the orbital integrals `F.scaledOrbitalIntegral Z`
@@ -714,7 +717,7 @@ lemma IsFillingData.mul_sum_norm_sum_cosetAmplitude_sq_le_fiberPairing [WeilData
   rw [sum_subtype (F := inferInstance) (p := (pair · = pair k)) _ (by simp [Subtype.ext_iff])]
   simp only [h_same, pair]
 
-omit [S.IsAdmissible] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)]
+omit [S.HasLevelAndSizeBounds] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)]
   [IntegralPlace (LocProd T)] in
 /-- The space has the hyperbolic pairs `e_a, e*_a` (`a < ϱ`), a definite part `X₀` with basis `𝔰.κ`
 and a vector `z`; `floorGroup 𝔰.ϱ` is the group of isometries that fix the hyperbolic pairs. Let `γ`
@@ -754,8 +757,8 @@ N^k))^f |disc E|^(1/4) (volÔ E)^k`, `(∏ v, (|t|_v² - N²)) ^ (k - 1)`, the i
 number of infinite places. -/
 theorem IsFillingData.siegel_sum_le_lintegral_sphere (hT_N : (S.N : E)⁻¹ ∈ ratIntegralOff T)
     [P : IntegralPlace (LocProd T)]
-    {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
-      5)}
+    {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰)}
     (hF : S.IsFillingData T F) {Ψ : (𝔰.BesselIndex → LocProd T) → ℝ≥0}
     (Ψ_supp : HasCompactSupport Ψ)
     (Ψ_unif : ∀ᶠ v : 𝔰.BesselIndex → LocProd T in 𝓝 0,
@@ -828,7 +831,7 @@ theorem IsFillingData.siegel_sum_le_lintegral_sphere (hT_N : (S.N : E)⁻¹ ∈ 
       rw [mul_assoc _ (P.modulus π), ENNReal.mul_inv_cancel_left (by simp) (by simp), ← mul_assoc]
     _ = _ := by rw [siegel_constant_eq hT_N piNAt_mul_star hβ_pos (C := C) rfl]
 
-omit [WeilData E] [S.IsAdmissible] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] in
+omit [WeilData E] [S.HasLevelAndSizeBounds] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] in
 /-- If the lattice basis and the translate `h_c⁻¹ γ h_c'` (`S.translateByClassReps`) of a rational
 element `γ` of `floorGroup 𝔰.ϱ` are integral off `T`, then so is the `X₀`-part of the column of `γ`
 at `z`, moved by the inverse of the representative of `c`. -/
@@ -864,8 +867,8 @@ theorem IsFillingData.sum_mul_norm_sum_cosetAmplitude_sq_le_lastEntryDensity
     (hT_basis : S.latticeBasis ∈ intGL 𝔰.BesselIndex (integralOff T))
     (hT_N : (S.N : E)⁻¹ ∈ ratIntegralOff T)
     [P : IntegralPlace (LocProd T)]
-    {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
-      5)}
+    {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰)}
     (hF : S.IsFillingData T F) {side : FullOrCut} {Z : F.IntermediateGroup}
     {j J : Type} [Fintype j] [Fintype J] {c c' : j → S.Classes} {γ : j → S.G E}
     {n : j → S.latticeStabilizer} {t : Eˣ}
@@ -983,4 +986,4 @@ theorem IsFillingData.sum_mul_norm_sum_cosetAmplitude_sq_le_lastEntryDensity
   rw [h_re, h_const]
   field
 
-end New.Filling
+end New.BesselSeriesData

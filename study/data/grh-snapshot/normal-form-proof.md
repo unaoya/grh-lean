@@ -1,6 +1,6 @@
 ## grh-snapshot：一変数の正規形（命題 6）
 
-根 `New.CMLattice.exponentAtRoot_spec`（New.ThetaFunction.FormalGroup.Exponent:845）。閉包：New の宣言 83（定理 61、行数の合計 1055）、Lib の宣言 756、New のモジュール：`ThetaFunction.FormalGroup.Exponent`、`ThetaFunction.FormalGroup.FrobeniusCongruence`。
+根 `New.CMLattice.exponentAtRoot_spec`（New.ThetaFunction.FormalGroup.Exponent:847）。閉包：New の宣言 83（定理 61、行数の合計 1057）、Lib の宣言 756、New のモジュール：`ThetaFunction.FormalGroup.Exponent`、`ThetaFunction.FormalGroup.FrobeniusCongruence`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -145,36 +145,36 @@ flowchart TD
 | `congruenceTail` | ThetaFunction.FormalGroup.Exponent:61 | def | 4 | The tail of the residue-class part of a power series after removing its term at degree `i` and shifting down by `i + m`. |
 | `congruencePart_eq_smul_X_pow_add` | ThetaFunction.FormalGroup.Exponent:66 | thm | 22 | Let `G` be a series over the ring of integers `𝒪 = valRingCp p` of `ℂ_p`, read over `ℂ_p` by `seriesToCp`, and let `i < m`. |
 | `integralCoeffSeries` | ThetaFunction.FormalGroup.Exponent:95 | def | 5 | The coefficientwise integral series in `exists_seriesToCp_eq_and_C_dvd_sub`. |
-| `norm_piPrime_mul_pow_leastFlatDegree_div` | ThetaFunction.FormalGroup.Exponent:158 | thm | 20 | Let `d ≡ 7` mod `8` be a prime and `p` a prime with Legendre symbol `chiK d p = (p / d) ≠ 1`. |
-| `norm_piPrime_pow_div_le` | ThetaFunction.FormalGroup.Exponent:183 | thm | 17 | Let `d ≡ 7` mod `8` be a prime and `p` a prime that is non-split in `ℚ(√-d)`. |
-| `negLogThetaPart` | ThetaFunction.FormalGroup.Exponent:208 | def | 5 | The series `g^♭`: the part of `g = -log θ` (`C.negLogTheta`) in the degrees `≡ p + 1` mod `q_p - 1`, where `q_p = primeNorm d p` and `θ` is the theta function of `C`, a lattice with complex multiplication by the ring of integers of `ℚ(√-d)` |
-| `exponentSeries` | ThetaFunction.FormalGroup.Exponent:214 | def | 4 | The exponent `Ξ₁ = -g^♭(ϖ z) / c_ϖ`, where `g^♭ = C.negLogThetaPart` and `c_ϖ = ϖ ^ (p + 1) / p`. |
-| `expSubst_negLogThetaPart_sub_mem` | ThetaFunction.FormalGroup.Exponent:223 | thm | 26 | Let `g = -log θ` and let `g^♭` be its part in the degrees `≡ p + 1` mod `q_p - 1`. |
-| `integralThetaFactor` | ThetaFunction.FormalGroup.Exponent:256 | def | 4 | Integral factor in the rescaled theta series. |
-| `integralThetaFactor_spec` | ThetaFunction.FormalGroup.Exponent:261 | thm | 16 | Let `θ` be the Taylor series of `C.θ`, the twisted translate of the sigma function of `C` by the point `C.t` of order two, normalised to `θ(0) = 1` and read in `ℂ_p` by the embedding `ιₚ`. |
-| `inParameter` | ThetaFunction.FormalGroup.Exponent:280 | def | 3 | The coefficients in the formal parameter, before splitting by congruence class. |
-| `classLeadingCoeff` | ThetaFunction.FormalGroup.Exponent:284 | def | 3 | Leading coefficient in the congruence class of `i`. |
-| `classRemainder` | ThetaFunction.FormalGroup.Exponent:288 | def | 3 | The rest of the congruence class after removing the leading power of the parameter. |
-| `classRemainder_spec` | ThetaFunction.FormalGroup.Exponent:292 | thm | 22 | Let `T = C.formalParam` be the formal parameter, the part in the degrees `≡ 1` mod `q_p - 1` of the Taylor series of `C.translatedY`, so that `C.integralSeriesRing = 𝒪[[T]]`. |
-| `exponentLeadingCoeff` | ThetaFunction.FormalGroup.Exponent:315 | def | 3 | The leading coefficient of the congruence-class component of the Frobenius quotient. |
-| `exponentFrobeniusTail` | ThetaFunction.FormalGroup.Exponent:319 | def | 3 | The tail of the same component, expressed in the formal parameter. |
-| `exponentFrobeniusTail_spec` | ThetaFunction.FormalGroup.Exponent:323 | thm | 38 | The Frobenius congruence for `g^♭ = C.negLogThetaPart`, the part of `g = -log θ` in the degrees `≡ p + 1` mod `q_p - 1`. |
-| `scaledExponentFrobeniusTail` | ThetaFunction.FormalGroup.Exponent:362 | def | 6 | Rescale the Frobenius tail and read its coefficients in the valuation ring. |
-| `scaledExponentFrobeniusTail_spec` | ThetaFunction.FormalGroup.Exponent:369 | thm | 39 | The Frobenius congruence for `f(z) = g^♭(ϖ z)`. |
-| `exponentCongruenceCoeff` | ThetaFunction.FormalGroup.Exponent:409 | def | 9 | The integral leading coefficient after normalization in the exponent's functional equation. |
-| `exponentCongruenceCoeff_spec` | ThetaFunction.FormalGroup.Exponent:419 | thm | 45 | The functional equation, modulo `π_p`, for the exponent `Ξ₁`. |
-| `norm_coeff_exponentSeries_sub_le_of_inert` | ThetaFunction.FormalGroup.Exponent:494 | thm | 18 | Let `p` be inert in `ℚ(√-d)`, that is, `chiK d p = (p / d) = -1`, so that `π_p = piPrimeInt d` is `p`, `q_p = primeNorm d p` is `p²` and `ρ_p = varpiValuation d p` is `1 / (p² - 1)`. |
-| `integralExponentOfInert` | ThetaFunction.FormalGroup.Exponent:513 | def | 6 | The exponent series read over the valuation ring at an inert prime. |
-| `norm_coeff_exponentSeries_sub_le_of_ramified` | ThetaFunction.FormalGroup.Exponent:530 | thm | 45 | Let `p = d`, so that `π_p = piPrimeInt d` is `√-d`, `q_p = primeNorm d p` is `p` and `ρ_p = varpiValuation d p` is `1 / (2 p - 2)`. |
-| `integralExponentOfRamified` | ThetaFunction.FormalGroup.Exponent:576 | def | 8 | The exponent series read over the valuation ring at the ramified prime. |
-| `reducePiPrime` | ThetaFunction.FormalGroup.Exponent:602 | def | 4 | The reduction map `𝒪 → 𝒪 / π_p`, where `𝒪 = valRingCp p` and `π_p = piPrimeInt d`. |
-| `norm_coeff_exponentSeries_eq_one` | ThetaFunction.FormalGroup.Exponent:671 | thm | 26 | Let `d ≡ 7` mod `8` be a prime, `C` a lattice stable under the ring of integers of `ℚ(√-d)`, and `p` a prime that is inert there. |
-| `inertExponentTsum_spec` | ThetaFunction.FormalGroup.Exponent:726 | thm | 37 | The exponent modulo `π_p` at an inert prime. |
-| `ramifiedExponentTsum_spec` | ThetaFunction.FormalGroup.Exponent:785 | thm | 25 | The exponent modulo `π_p` at the ramified prime. |
-| `integralHalfOfOddPrime` | ThetaFunction.FormalGroup.Exponent:811 | def | 6 | The inverse of two in the valuation ring at an odd prime. |
-| `integralExponentAtRoot` | ThetaFunction.FormalGroup.Exponent:825 | def | 10 | The integral exponent at a given scale root, computed in the ramified or inert case. |
-| `exponentCouplingCoefficient` | ThetaFunction.FormalGroup.Exponent:836 | def | 8 | The coefficients of the coupling terms in the reduction of the integral exponent. |
-| `exponentAtRoot_spec` | ThetaFunction.FormalGroup.Exponent:845 | thm | 45 | At the chosen scale root, theta factors into an integral series times the exponential of the integral exponent. |
+| `norm_piPrime_mul_pow_leastFlatDegree_div` | ThetaFunction.FormalGroup.Exponent:160 | thm | 20 | Let `d ≡ 7` mod `8` be a prime and `p` a prime with Legendre symbol `chiK d p = (p / d) ≠ 1`. |
+| `norm_piPrime_pow_div_le` | ThetaFunction.FormalGroup.Exponent:185 | thm | 17 | Let `d ≡ 7` mod `8` be a prime and `p` a prime that is non-split in `ℚ(√-d)`. |
+| `negLogThetaPart` | ThetaFunction.FormalGroup.Exponent:210 | def | 5 | The series `g^♭`: the part of `g = -log θ` (`C.negLogTheta`) in the degrees `≡ p + 1` mod `q_p - 1`, where `q_p = primeNorm d p` and `θ` is the theta function of `C`, a lattice with complex multiplication by the ring of integers of `ℚ(√-d)` |
+| `exponentSeries` | ThetaFunction.FormalGroup.Exponent:216 | def | 4 | The exponent `Ξ₁ = -g^♭(ϖ z) / c_ϖ`, where `g^♭ = C.negLogThetaPart` and `c_ϖ = ϖ ^ (p + 1) / p`. |
+| `expSubst_negLogThetaPart_sub_mem` | ThetaFunction.FormalGroup.Exponent:225 | thm | 26 | Let `g = -log θ` and let `g^♭` be its part in the degrees `≡ p + 1` mod `q_p - 1`. |
+| `integralThetaFactor` | ThetaFunction.FormalGroup.Exponent:258 | def | 4 | Integral factor in the rescaled theta series. |
+| `integralThetaFactor_spec` | ThetaFunction.FormalGroup.Exponent:263 | thm | 16 | Let `θ` be the Taylor series of `C.θ`, the twisted translate of the sigma function of `C` by the point `C.t` of order two, normalised to `θ(0) = 1` and read in `ℂ_p` by the embedding `ιₚ`. |
+| `inParameter` | ThetaFunction.FormalGroup.Exponent:282 | def | 3 | The coefficients in the formal parameter, before splitting by congruence class. |
+| `classLeadingCoeff` | ThetaFunction.FormalGroup.Exponent:286 | def | 3 | Leading coefficient in the congruence class of `i`. |
+| `classRemainder` | ThetaFunction.FormalGroup.Exponent:290 | def | 3 | The rest of the congruence class after removing the leading power of the parameter. |
+| `classRemainder_spec` | ThetaFunction.FormalGroup.Exponent:294 | thm | 22 | Let `T = C.formalParam` be the formal parameter, the part in the degrees `≡ 1` mod `q_p - 1` of the Taylor series of `C.translatedY`, so that `C.integralSeriesRing = 𝒪[[T]]`. |
+| `exponentLeadingCoeff` | ThetaFunction.FormalGroup.Exponent:317 | def | 3 | The leading coefficient of the congruence-class component of the Frobenius quotient. |
+| `exponentFrobeniusTail` | ThetaFunction.FormalGroup.Exponent:321 | def | 3 | The tail of the same component, expressed in the formal parameter. |
+| `exponentFrobeniusTail_spec` | ThetaFunction.FormalGroup.Exponent:325 | thm | 38 | The Frobenius congruence for `g^♭ = C.negLogThetaPart`, the part of `g = -log θ` in the degrees `≡ p + 1` mod `q_p - 1`. |
+| `scaledExponentFrobeniusTail` | ThetaFunction.FormalGroup.Exponent:364 | def | 6 | Rescale the Frobenius tail and read its coefficients in the valuation ring. |
+| `scaledExponentFrobeniusTail_spec` | ThetaFunction.FormalGroup.Exponent:371 | thm | 39 | The Frobenius congruence for `f(z) = g^♭(ϖ z)`. |
+| `exponentCongruenceCoeff` | ThetaFunction.FormalGroup.Exponent:411 | def | 9 | The integral leading coefficient after normalization in the exponent's functional equation. |
+| `exponentCongruenceCoeff_spec` | ThetaFunction.FormalGroup.Exponent:421 | thm | 45 | The functional equation, modulo `π_p`, for the exponent `Ξ₁`. |
+| `norm_coeff_exponentSeries_sub_le_of_inert` | ThetaFunction.FormalGroup.Exponent:496 | thm | 18 | Let `p` be inert in `ℚ(√-d)`, that is, `chiK d p = (p / d) = -1`, so that `π_p = piPrimeInt d` is `p`, `q_p = primeNorm d p` is `p²` and `ρ_p = varpiValuation d p` is `1 / (p² - 1)`. |
+| `integralExponentOfInert` | ThetaFunction.FormalGroup.Exponent:515 | def | 6 | The exponent series read over the valuation ring at an inert prime. |
+| `norm_coeff_exponentSeries_sub_le_of_ramified` | ThetaFunction.FormalGroup.Exponent:532 | thm | 45 | Let `p = d`, so that `π_p = piPrimeInt d` is `√-d`, `q_p = primeNorm d p` is `p` and `ρ_p = varpiValuation d p` is `1 / (2 p - 2)`. |
+| `integralExponentOfRamified` | ThetaFunction.FormalGroup.Exponent:578 | def | 8 | The exponent series read over the valuation ring at the ramified prime. |
+| `reducePiPrime` | ThetaFunction.FormalGroup.Exponent:604 | def | 4 | The reduction map `𝒪 → 𝒪 / π_p`, where `𝒪 = valRingCp p` and `π_p = piPrimeInt d`. |
+| `norm_coeff_exponentSeries_eq_one` | ThetaFunction.FormalGroup.Exponent:673 | thm | 26 | Let `d ≡ 7` mod `8` be a prime, `C` a lattice stable under the ring of integers of `ℚ(√-d)`, and `p` a prime that is inert there. |
+| `inertExponentTsum_spec` | ThetaFunction.FormalGroup.Exponent:728 | thm | 37 | The exponent modulo `π_p` at an inert prime. |
+| `ramifiedExponentTsum_spec` | ThetaFunction.FormalGroup.Exponent:787 | thm | 25 | The exponent modulo `π_p` at the ramified prime. |
+| `integralHalfOfOddPrime` | ThetaFunction.FormalGroup.Exponent:813 | def | 6 | The inverse of two in the valuation ring at an odd prime. |
+| `integralExponentAtRoot` | ThetaFunction.FormalGroup.Exponent:827 | def | 10 | The integral exponent at a given scale root, computed in the ramified or inert case. |
+| `exponentCouplingCoefficient` | ThetaFunction.FormalGroup.Exponent:838 | def | 8 | The coefficients of the coupling terms in the reduction of the integral exponent. |
+| `exponentAtRoot_spec` | ThetaFunction.FormalGroup.Exponent:847 | thm | 45 | At the chosen scale root, theta factors into an integral series times the exponential of the integral exponent. |
 | `norm_piPrime_le_norm_natCast` | ThetaFunction.FormalGroup.FrobeniusCongruence:108 | thm | 20 | Let `d ≡ 7` modulo `8` and `p` be primes. |
 | `rescaledThetaPolynomial` | ThetaFunction.FormalGroup.FrobeniusCongruence:146 | def | 4 | The polynomial in the translated Weierstrass coordinate obtained by expanding the theta section rescaled by the prime element. |
 | `rescaledThetaPolynomial_spec` | ThetaFunction.FormalGroup.FrobeniusCongruence:151 | thm | 25 | At a non-split prime, the polynomial has degree less than half the prime norm and gives the rescaled theta series after multiplication by the original series to that power. |

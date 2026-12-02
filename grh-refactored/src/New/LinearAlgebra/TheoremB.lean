@@ -1,6 +1,6 @@
 module
 
-public import New.MainInequality.LinearAlgebra.FewTranslates
+public import New.LinearAlgebra.FewTranslates
 
 /-!
 # Theorem B on unitary translates
@@ -8,6 +8,14 @@ public import New.MainInequality.LinearAlgebra.FewTranslates
 A mean-square near isometry and a Hilbert–Schmidt second-moment bound
 give a small collection of translates whose images of a prescribed source
 subspace span most of the target.
+
+| Symbol | Meaning |
+|---|---|
+| `S` | Source of the map `B` |
+| `T` | Unitary representation space, before projection |
+| `pr₀.range` | Target of the projected translates |
+| `ε` | Common error bound for the two estimates |
+| `t` | Finite set of group elements chosen in the conclusion |
 -/
 
 @[expose] public section

@@ -16,13 +16,14 @@ the compact unitary group.
 
 @[expose] public section
 
-namespace New.Data
+namespace New
 
 open MeasureTheory Matrix Finset Fintype Filling RealPlace DiscreteSeries Norms.L2Operator CStarRing
   MatrixOrder ConjAct
 
 open scoped ComplexOrder in
-/-- The positive square root of the Weyl Gram matrix as a unit. -/
+/-- The positive square root of the Weyl Gram matrix as a unit.
+The former name `New.Data.schurGramSqrt` denoted this construction for the Schur representation. -/
 noncomputable def schurGramSqrt {𝔰 : Shape} (w : Unit → ℕ → ℕ) :
     (Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ)ˣ :=
   let G : Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ := weylGramOver
@@ -36,7 +37,8 @@ noncomputable def schurGramSqrt {𝔰 : Shape} (w : Unit → ℕ → ℕ) :
     rw [smul_mul_assoc, Matrix.adjugate_mul, ← mul_smul, inv_mul_cancel₀ h_det, one_smul]))⁻¹
 
 open scoped ComplexOrder in
-/-- The square root gives the Gram factorization used to make the Schur representation unitary. -/
+/-- The square root gives the Gram factorization used to make the Schur representation unitary.
+The former name `New.Data.schurGramSqrt_spec` denoted this construction for the Schur representation. -/
 lemma schurGramSqrt_spec {𝔰 : Shape} (w : Unit → ℕ → ℕ) :
     weylGramOver = star (schurGramSqrt (𝔰 := 𝔰) w).val * (schurGramSqrt (𝔰 := 𝔰) w).val := by
   let G : Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ := weylGramOver
@@ -44,14 +46,16 @@ lemma schurGramSqrt_spec {𝔰 : Shape} (w : Unit → ℕ → ℕ) :
   change G = star (CFC.sqrt G) * CFC.sqrt G
   rw [(CFC.sqrt_nonneg G).isSelfAdjoint.star_eq, CFC.sqrt_mul_sqrt_self G hG.isStrictlyPositive.nonneg]
 
-/-- Conjugation by the positive square root of the Weyl Gram matrix. -/
+/-- Conjugation by the positive square root of the Weyl Gram matrix.
+The former name `New.Data.schurGramConj` denoted this construction for the Schur representation. -/
 noncomputable def schurGramConj {𝔰 : Shape} (w : Unit → ℕ → ℕ) :
     Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ ≃ₐ[ℂ]
       Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ :=
   MulSemiringAction.toAlgEquiv ℂ (Matrix (WeylIndex 𝔰.κ w) (WeylIndex 𝔰.κ w) ℂ)
     (toConjAct (schurGramSqrt (𝔰 := 𝔰) w))
 
-/-- The Schur representation in coordinates orthonormal for the Weyl Gram form. -/
+/-- The Schur representation in coordinates orthonormal for the Weyl Gram form.
+The former name `New.Data.unitarySchurRep` denoted this construction for the Schur representation. -/
 noncomputable def unitarySchurRep {𝔰 : Shape} (w : Unit → ℕ → ℕ) :
     U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) →* unitaryGroup (WeylIndex 𝔰.κ w) ℂ :=
   let B := schurGramSqrt (𝔰 := 𝔰) w
@@ -71,13 +75,15 @@ noncomputable def unitarySchurRep {𝔰 : Shape} (w : Unit → ℕ → ℕ) :
       congrArg (fun A ↦ B.valᴴ⁻¹ * A * B.val⁻¹) h_form
   .mk' (fun g ↦ ⟨φ (schur w fun _ : Unit ↦ g.val.val), h_unitary g⟩) (by simp [schur_mul_left])
 
-/-- The highest vector expressed in coordinates orthonormal for the Weyl Gram form. -/
+/-- The highest vector expressed in coordinates orthonormal for the Weyl Gram form.
+The former name `New.Data.unitarySchurVector` denoted this construction for the Schur representation. -/
 noncomputable def unitarySchurVector {𝔰 : Shape} (w : Unit → ℕ → ℕ)
     (u : Unit → HCParam (n := 𝔰.κ) 1) : EuclideanSpace ℂ (WeylIndex 𝔰.κ w) :=
   .toLp 2 ((schurGramSqrt (𝔰 := 𝔰) w).val *ᵥ highestVector w u)
 
 /-- The unitary Schur representation is continuous and irreducible. Its highest vector has
-diagonal coefficient `dsCoeff`. -/
+diagonal coefficient `dsCoeff`.
+The former name `New.Data.unitarySchurRep_spec` denoted this construction for the Schur representation. -/
 lemma unitarySchurRep_spec {𝔰 : Shape} {w : Unit → ℕ → ℕ} {u : Unit → HCParam (n := 𝔰.κ) 1}
     (hu : IsHCParam w 0 u) :
     let rep := unitarySchurRep (𝔰 := 𝔰) w
@@ -129,4 +135,4 @@ lemma unitarySchurRep_spec {𝔰 : Shape} {w : Unit → ℕ → ℕ} {u : Unit �
             dsCoeff_of_mem_maxCompactU (hu.hasGap () 0) (k := ⟨k, _⟩) k.prop] using!
             weylRep_coeff_eq_prod_weightMinors (κ := w) (e := 0) (fun _ : Unit ↦ p) _
 
-end New.Data
+end New

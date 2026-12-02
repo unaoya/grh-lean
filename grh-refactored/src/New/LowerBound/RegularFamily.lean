@@ -1,6 +1,6 @@
 module
 
-public import New.GoodTwists.TwistAtOnePrime
+public import New.LowerBound.RegularFamily.TwistAtOnePrime
 
 /-!
 # Families of good twists

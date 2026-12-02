@@ -46,7 +46,7 @@ fi
 A1=New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination
 A2=New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize
 A4=New.Data.sharpnessVacuumScale_spec
-UP=New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top,New.Data.signedIndexAtLe_projectedPoincare,New.Data.exists_le_finrank_iSup_map_goodPoincare
+UP=New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top,New.Data.signedIndexAtLe_projectedPoincare,New.exists_few_translates_finrank_map_ge
 LO=New.Data.integral_forms_long_of_signedIndexAtLe
 
 # 宣言の表の集計（接頭辞を受け取る道具）

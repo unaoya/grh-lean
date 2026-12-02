@@ -1,6 +1,6 @@
 module
 
-public import Lib.Weil.Periods.DescentVanishing
+public import Lib.Weil.Periods.DescentVanishing -- shake: keep
 public import New.ThetaLift.AuxiliaryPair
 public import New.ThetaLift.Descent.ChosenGLRep
 

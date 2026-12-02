@@ -13,24 +13,24 @@ uniformly independent, so the vectors shared by the two frames of a near term ar
 
 ## Main definitions and results
 
-* `New.Filling.IsNearTermAt.eq_of_frameImage_eq`: near terms moved by elements of
-  `New.Filling.classUnipotent₀` are determined by their frames.
-* `New.Filling.HasCellRank.mulVec_eStar_eq_zero_and_sum_indexX₀_le`,
-  `New.Filling.col_eq_zero_of_norm_lt_one`: certain vectors have a short `X₀`-part, and a short
+* `New.BesselSeriesData.IsNearTermAt.eq_of_frameImage_eq`: near terms moved by elements of
+  `New.BesselSeriesData.classUnipotent₀` are determined by their frames.
+* `New.BesselSeriesData.HasCellRank.mulVec_eStar_eq_zero_and_sum_indexX₀_le`,
+  `New.BesselSeriesData.col_eq_zero_of_norm_lt_one`: certain vectors have a short `X₀`-part, and a short
   vector of the lattice of `c` in `X₀` is zero.
-* `New.Filling.exists_mem_classUnipotent₀_frameImage_mul_eq`: take two terms with the same integral
+* `New.BesselSeriesData.exists_mem_classUnipotent₀_frameImage_mul_eq`: take two terms with the same integral
   `S.frameProducts`, with nonzero leading minor of order `j`, and the same shared vectors, whose
   frames agree outside the first block of rows and differ in that block by `S.frameModulus` times an
   integral matrix. Then an element of `S.classUnipotent₀ c` carries one frame to the other.
 
 Notions from other files:
-* `New.Filling.paddedLeading`: the first j rows of Z, completed by rows of the identity matrix.
-* `New.Filling.HasCellRank`: γ has cell rank j, that is, the flags of the two frames share vectors
+* `New.BesselSeriesData.paddedLeading`: the first j rows of Z, completed by rows of the identity matrix.
+* `New.BesselSeriesData.HasCellRank`: γ has cell rank j, that is, the flags of the two frames share vectors
   from the index j on (`NormOnePairOccursFrom`), the leading minor D_j of Z(γ) is nonzero, and the
   discriminant `termDisc` of γ is nonzero exactly when j = ϱ + 1.
-* `New.Filling.classUnipotent₀`: the rational unipotent elements of level M for the class c that fix
+* `New.BesselSeriesData.classUnipotent₀`: the rational unipotent elements of level M for the class c that fix
   every vector of the frame.
-* `New.Filling.IsNear`: γ is near if y and γ⁻¹y are both boxed points for some archimedean y.
+* `New.BesselSeriesData.IsNear`: γ is near if y and γ⁻¹y are both boxed points for some archimedean y.
 
 ## Relation to the literature
 
@@ -41,7 +41,7 @@ See `New.PoincareMap.RemainingTerms.Sum` for related work.
 ## Short vectors of terms with a cell rank, and near terms with equal frames
 
 Throughout, "`γ` has cell rank `j`" means `S.HasCellRank j γ` (this is not the level `M = S.M`). In
-this section only `IsNearTermAt.eq_of_frameImage_eq` assumes `S.IsAdmissible`, and no lemma assumes
+this section only `IsNearTermAt.eq_of_frameImage_eq` assumes `S.HasLevelAndSizeBounds`, and no lemma assumes
 a primitive 5040th root of unity in `E`.
 -/
 
@@ -51,9 +51,11 @@ section MiddleRelation
 
 open Matrix Finset Pointwise Fin
 
-namespace New.Filling
+namespace New.BesselSeriesData
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
+open New.Filling
+
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
   {c : S.Classes} {γ : S.G E} {j : Fin (𝔰.ϱ + 2)}
 
 /-- Let `γ` have cell rank `j` (`HasCellRank`), let `Z = S.frameProducts γ` be the matrix of
@@ -117,12 +119,12 @@ lemma col_eq_zero_of_norm_lt_one {n : Type} {l : Matrix 𝔰.κ n E}
       (h_form.trans (eq_zero_of_forall_norm_lt_one h_int h_small))
   exact funext fun a ↦ congrFun hw (.inl a)
 
-/-- Let `S` satisfy the standing hypotheses `S.IsAdmissible` on the level and the sizes. Let `u` and
+/-- Let `S` satisfy the standing hypotheses `S.HasLevelAndSizeBounds` on the level and the sizes. Let `u` and
 `u'` be in `U⁰_c = S.classUnipotent₀ c`, the rational unipotent elements of level `S.M` for the
 class `c` that fix the standard frame. Let `p = (c', γ)` and `p' = (c'', γ')` be near terms for `c`
 at the same position `t` (`IsNearTermAt`). If `u γ` and `u' γ'` have the same frame image
 (`frameImage`), then `p = p'`. -/
-lemma IsNearTermAt.eq_of_frameImage_eq [S.IsAdmissible]
+lemma IsNearTermAt.eq_of_frameImage_eq [S.HasLevelAndSizeBounds]
     {t : S.reducedImage besselS} {p p' : S.Classes × S.G E}
     {u u' : S.G E} (hu : u ∈ S.classUnipotent₀ c) (hu' : u' ∈ S.classUnipotent₀ c)
     (hp : S.IsNearTermAt c t p) (hp' : S.IsNearTermAt c t p')
@@ -148,7 +150,7 @@ lemma IsNearTermAt.eq_of_frameImage_eq [S.IsAdmissible]
       ⟨u'⁻¹ * u, mul_mem (inv_mem hu') hu, (u * p.2)⁻¹ * (u' * p'.2), h_mem, by group⟩
   exact Prod.ext h_class (by rw [← hp_rep, h_coset, h_class, hp'_rep])
 
-end New.Filling
+end New.BesselSeriesData
 
 end MiddleRelation
 
@@ -159,7 +161,9 @@ At a boxed point `y` the coefficients of a combination of the vectors `y⁻¹ f_
 power of `b` times its length.
 -/
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open NumberField Matrix Finset Norms.L2Operator
 
@@ -178,7 +182,7 @@ lemma norm_adjugate_le {n : ℕ} {B : ℝ} {A : Matrix (Fin (n + 1)) (Fin (n + 1
         norm_det_le_norm_pow (x := A.submatrix j.succAbove i.succAbove)
     _ ≤ (n ^ 2 * B) ^ n := by gcongr
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 
 /-- If the entries of a complex matrix of order `ϱ + 1` have norm at most `b ^ e`, where `b = S.b`
 is the size parameter of the data `S`, those of its adjugate have norm at most `b ^ ((2 + e) ϱ)`. -/
@@ -263,11 +267,11 @@ lemma sum_smul_frameVector_eq (γ : S.G E) (y : InfinitePlace E → 𝔰.G₁) (
       field_simp
     _ = _ := by simp [mulVec, dotProduct, mul_sum, Finset.sum_div, -Fintype.sum_sum_type]
 
-/-- Let `S` satisfy the standing hypotheses `S.IsAdmissible`, which give `1 ≤ |κ_v| ≤ b ^ 23` for
+/-- Let `S` satisfy the standing hypotheses `S.HasLevelAndSizeBounds`, which give `1 ≤ |κ_v| ≤ b ^ 23` for
 `κ_v = S.realM v` and `b = S.b`. At the infinite place `v` of the CM field `E`, the scale factors
 `S.basisScale v` of the normalised basis at two vectors of the frame differ in norm by a factor at
 most `b ^ (23 ϱ)`. -/
-lemma norm_basisScale_besselFrame_le [S.IsAdmissible] (v : InfinitePlace E) (a k : Fin (𝔰.ϱ + 1)) :
+lemma norm_basisScale_besselFrame_le [S.HasLevelAndSizeBounds] (v : InfinitePlace E) (a k : Fin (𝔰.ϱ + 1)) :
     ‖S.basisScale v (𝔰.besselFrame a)‖ ≤
       S.b ^ (23 * 𝔰.ϱ) * ‖S.basisScale v (𝔰.besselFrame k)‖ := by
   have hκ : 1 ≤ |S.realM v| := one_le_abs_realM v
@@ -279,13 +283,13 @@ lemma norm_basisScale_besselFrame_le [S.IsAdmissible] (v : InfinitePlace E) (a k
     ← mul_div_assoc]
   gcongr
 
-/-- Let `S` satisfy the standing hypotheses `S.IsAdmissible` on the level and the sizes, and let `v`
+/-- Let `S` satisfy the standing hypotheses `S.HasLevelAndSizeBounds` on the level and the sizes, and let `v`
 be an infinite place of the CM field `E`. Let the frame vectors `z⁻¹ f_k` at `z` have length at most
 `S.frameBoxRadius = b ^ (37 n)`. Take their combination whose coefficients are numbers `x k` of norm
 at most `B` divided by the scale factors `S.basisScale v` of the normalised basis. Its length is at
 most `B b ^ (1 + 23 ϱ + 37 n)` divided by the norm of the scale factor of any frame vector `a`,
 where `b = S.b` and `n = ϱ + 1`. -/
-lemma norm_sum_div_basisScale_smul_frameVector_le [S.IsAdmissible] {z : 𝔰.G₁}
+lemma norm_sum_div_basisScale_smul_frameVector_le [S.HasLevelAndSizeBounds] {z : 𝔰.G₁}
     (h_box : z ∈ frameBox S.frameBoxRadius) (v : InfinitePlace E) {x : Fin (𝔰.ϱ + 1) → ℂ} {B : ℝ}
     (hx : ∀ k : Fin (𝔰.ϱ + 1), ‖x k‖ ≤ B) (a : Fin (𝔰.ϱ + 1)) :
     ‖∑ k : Fin (𝔰.ϱ + 1), (x k / S.basisScale v (𝔰.besselFrame k)) • frameVector z k‖ ≤
@@ -305,13 +309,13 @@ lemma norm_sum_div_basisScale_smul_frameVector_le [S.IsAdmissible] {z : 𝔰.G�
   grw [norm_sum_le_of_le _ fun k _ ↦ h_term k, Fin.sum_const, nsmul_eq_mul, S.succ_le_b]
   exact le_of_eq (by ring)
 
-/-- Assume `S.IsAdmissible`, the standing hypotheses on the level and the sizes. Let `γ` be near
+/-- Assume `S.HasLevelAndSizeBounds`, the standing hypotheses on the level and the sizes. Let `γ` be near
 (`S.IsNear γ`): for some point `y` of `𝔰.G₁` at each infinite place, both `y` and `γ⁻¹ y` lie in
 `boxedPoints`. Let `Y` be the first `j` rows of the matrix `S.frameProducts γ` of products
 `h(f_i, γ f_l)`, completed by rows of the identity matrix. At every infinite place `v`, with
 embedding `Φ v`, the entries of the adjugate of `Y` have norm at most
 `S.b ^ ((2 + 134 𝔰.n) 𝔰.ϱ)`. -/
-lemma IsNear.norm_adjugate_paddedLeading_le [S.IsAdmissible] {γ : S.G E} (h_near : S.IsNear γ)
+lemma IsNear.norm_adjugate_paddedLeading_le [S.HasLevelAndSizeBounds] {γ : S.G E} (h_near : S.IsNear γ)
     (j : Fin (𝔰.ϱ + 2)) (v : InfinitePlace E) (k l : Fin (𝔰.ϱ + 1)) :
     ‖Φ v ((paddedLeading j (S.frameProducts γ)).adjugate k l)‖ ≤
       S.b ^ ((2 + 134 * 𝔰.n) * 𝔰.ϱ) := by
@@ -330,7 +334,7 @@ lemma IsNear.norm_adjugate_paddedLeading_le [S.IsAdmissible] {γ : S.G E} (h_nea
 of the matrix of products completed by rows of `1`; the columns `k < j` are set to `0`. For `γ` of
 cell rank `j` these columns lie both in the span of `f` and in the span of `γ f`. There are none
 when `j = ϱ + 1`. -/
-noncomputable def sharedVectors (S : Filling E 𝔰) (j : Fin (𝔰.ϱ + 2)) (γ : S.G E) :
+noncomputable def sharedVectors (S : BesselSeriesData E 𝔰) (j : Fin (𝔰.ϱ + 2)) (γ : S.G E) :
     Matrix (Fin 𝔰.ϱ) (Fin (𝔰.ϱ + 1)) E :=
   of fun (a : Fin 𝔰.ϱ) (k : Fin (𝔰.ϱ + 1)) ↦
     if j.val ≤ k.val then
@@ -338,14 +342,14 @@ noncomputable def sharedVectors (S : Filling E 𝔰) (j : Fin (𝔰.ϱ + 2)) (γ
     else 0
 
 /-- The standard-frame coordinates scaled by the determinant of the padded matrix. -/
-noncomputable def sharedAdjugateFrameCoords {S : Filling E 𝔰} (j : Fin (𝔰.ϱ + 2))
+noncomputable def sharedAdjugateFrameCoords {S : BesselSeriesData E 𝔰} (j : Fin (𝔰.ϱ + 2))
     (γ : S.G E) (k : Fin (𝔰.ϱ + 1)) : Fin (𝔰.ϱ + 1) → E :=
   (paddedLeading j (S.frameProducts γ)).det • sharedFrameCoords j γ k
 
 /-- Let `γ` have cell rank `j` (`S.HasCellRank j γ`). Let `k ≥ j`. Then column `k` of `γ f · adj Y`
 lies in the span of the frame `f = frameImage 1`. Here `γ f = frameImage γ`, and `Y` is the first
 `j` rows of the matrix of products `S.frameProducts γ`, completed by rows of the identity matrix. -/
-lemma HasCellRank.sharedAdjugateFrameCoords_spec {S : Filling E 𝔰} [HasPrimitiveRoot5040 E]
+lemma HasCellRank.sharedAdjugateFrameCoords_spec {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E]
     {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} (h : S.HasCellRank j γ) {k : Fin (𝔰.ϱ + 1)}
     (hk : j.val ≤ k.val) :
     frameImage 1 *ᵥ sharedAdjugateFrameCoords j γ k =
@@ -363,7 +367,7 @@ lemma HasCellRank.sharedAdjugateFrameCoords_spec {S : Filling E 𝔰} [HasPrimit
 
 /-- Left multiplication by an element `u` of `besselU0`, the unipotent elements that fix each vector
 of the frame `f`, does not change the matrix of products `h(f_i, γ f_l)`. -/
-lemma frameProducts_mul_of_mem_besselU0 {S : Filling E 𝔰} {u : S.G E} (hu : u ∈ besselU0)
+lemma frameProducts_mul_of_mem_besselU0 {S : BesselSeriesData E 𝔰} {u : S.G E} (hu : u ∈ besselU0)
     (γ : S.G E) : S.frameProducts (u * γ) = S.frameProducts γ := by
   obtain ⟨h_unip, h_fix⟩ : u⁻¹ ∈ besselU ∧ frameMatrix u⁻¹ = 1 := mem_besselU0_iff.1 (inv_mem hu)
   obtain ⟨h_one_unip, h_one⟩ := mem_besselU0_iff.1 (one_mem (besselU0 : Subgroup (S.G E)))
@@ -376,7 +380,7 @@ lemma frameProducts_mul_of_mem_besselU0 {S : Filling E 𝔰} {u : S.G E} (hu : u
 elements that fix each vector of the frame `f`. Then `u γ` and `γ` have the same shared vectors (the
 first `ϱ` coordinates of the columns `k ≥ j` of `γ f · adj Y`, see `sharedVectors`), as these
 columns lie in the span of `f`. -/
-lemma HasCellRank.sharedVectors_mul_of_mem_besselU0 {S : Filling E 𝔰} [HasPrimitiveRoot5040 E]
+lemma HasCellRank.sharedVectors_mul_of_mem_besselU0 {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E]
     {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} (h : S.HasCellRank j γ) {u : S.G E} (hu : u ∈ besselU0) :
     S.sharedVectors j (u * γ) = S.sharedVectors j γ := by
   ext a k
@@ -393,13 +397,13 @@ lemma HasCellRank.sharedVectors_mul_of_mem_besselU0 {S : Filling E 𝔰} [HasPri
     exact congrFun h_col (.inl a)
   · rfl
 
-/-- Let `S` satisfy the standing hypotheses `S.IsAdmissible` on the level and the sizes. Let `γ`
+/-- Let `S` satisfy the standing hypotheses `S.HasLevelAndSizeBounds` on the level and the sizes. Let `γ`
 have cell rank `j`. Let `γ` also be near. Let `Y` be the first `j` rows of `S.frameProducts γ`
 completed by rows of `1`. If `j ≤ k`, column `k` of `S.sharedVectors j γ` consists of the
 coordinates along `e₁, …, e_ϱ` of column `k` of `γ f · adj Y`, which lies in the spans of both the
 frame `f` and `γ f`. If `k < j`, the column is zero. All these entries have norm at most
 `S.b ^ (182 n²)` under the embedding `Φ v` of every infinite place `v`, where `n = ϱ + 1`. -/
-lemma HasCellRank.norm_sharedVectors_le [S.IsAdmissible] [HasPrimitiveRoot5040 E]
+lemma HasCellRank.norm_sharedVectors_le [S.HasLevelAndSizeBounds] [HasPrimitiveRoot5040 E]
     {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} (h : S.HasCellRank j γ) (h_near : S.IsNear γ)
     (v : InfinitePlace E) (a : Fin 𝔰.ϱ) (k : Fin (𝔰.ϱ + 1)) :
     ‖Φ v (S.sharedVectors j γ a k)‖ ≤ S.b ^ (182 * 𝔰.n ^ 2) := by
@@ -450,7 +454,7 @@ lemma HasCellRank.norm_sharedVectors_le [S.IsAdmissible] [HasPrimitiveRoot5040 E
       182 * 𝔰.n ^ 2 := by lia
   grw [h_entry, h_coeff, ← pow_add, ← pow_add, pow_le_pow_right₀ hb h_exponent]
 
-end New.Filling
+end New.BesselSeriesData
 
 /-!
 ## Moving frames by the unipotent group of the level
@@ -465,7 +469,9 @@ section FrameCount
 
 open Matrix Finset Fin Pointwise
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 section Skew
 
@@ -516,11 +522,11 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape}
 
 /-- The modulus `M * det (Y * Yᴴ)` for frames with the products `Z`, where `M = S.M` is the product
 of the two level primes and `Y` consists of the first `j` rows of `Z` completed by rows of `1`. -/
-noncomputable def frameModulus (S : Filling E 𝔰) (j : Fin (𝔰.ϱ + 2))
+noncomputable def frameModulus (S : BesselSeriesData E 𝔰) (j : Fin (𝔰.ϱ + 2))
     (Z : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E) : E :=
   S.M • (paddedLeading j Z * (paddedLeading j Z)ᴴ).det
 
-variable {S : Filling E 𝔰} {j : Fin (𝔰.ϱ + 2)} {Z : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E}
+variable {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} {Z : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E}
 
 /-- The elements of `E` that are integral at every finite place, the preimage of the ring `Ô E` of
 integral finite adeles, form a subring stable under conjugation. -/
@@ -653,12 +659,12 @@ lemma frameImage_sub_mul_adjugate_apply_eq_zero {γ γ' : S.G E}
   simpa only [sharedVectors, of_apply, ite_eq_left hk, hZ] using congrFun₂ h_shared i k
 
 /-- Add the skew shear on the rows of the isotropic subspace of the frame. -/
-noncomputable def frameRowShearMatrix (S : Filling E 𝔰) (σ : Matrix (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) E) :
+noncomputable def frameRowShearMatrix (S : BesselSeriesData E 𝔰) (σ : Matrix (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) E) :
     Matrix 𝔰.BesselIndex 𝔰.BesselIndex E :=
   let x : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ) E := inclMatrix E Sum.inl
   1 + (S.M : E) • (x * σ * (xᴴ * S.ratGram))
 
-lemma frameRowShearMatrix_isometry (S : Filling E 𝔰) {σ : Matrix (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) E}
+lemma frameRowShearMatrix_isometry (S : BesselSeriesData E 𝔰) {σ : Matrix (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) E}
     (h_skew : σᴴ = -σ) :
     (S.frameRowShearMatrix σ)ᴴ * S.ratGram * S.frameRowShearMatrix σ = S.ratGram := by
   let x : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ) E := inclMatrix E Sum.inl
@@ -673,16 +679,16 @@ lemma frameRowShearMatrix_isometry (S : Filling E 𝔰) {σ : Matrix (Fin 𝔰.�
       (x := x) (u := 0) (g := (S.M : E)) (by simp) hxx h_skew (by simp) hτ)
 
 /-- The unitary skew shear on the first block of rows. -/
-noncomputable def frameRowShear (S : Filling E 𝔰) {σ : Matrix (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) E}
+noncomputable def frameRowShear (S : BesselSeriesData E 𝔰) {σ : Matrix (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) E}
     (h_skew : σᴴ = -σ) : S.G E :=
   U.of Floors.IsHermitianUnit.isUnit (S.frameRowShearMatrix σ) (S.frameRowShearMatrix_isometry h_skew)
 
-/-- Let `S` satisfy the standing hypotheses `S.IsAdmissible` on the level and the sizes. Let `σ` be
+/-- Let `S` satisfy the standing hypotheses `S.HasLevelAndSizeBounds` on the level and the sizes. Let `σ` be
 a skew-hermitian matrix over `E` that is integral at every finite place, and let `P` be the first
 `ϱ` rows of `S.frameProducts γ`. Then an element of `S.classUnipotent₀ c`, the unipotent group of
 level `M` fixing the standard frame `f`, adds `M σ P` to the first block of rows of
 `γ f = frameImage γ`. Here `M = S.M` is the product of the two level primes. -/
-lemma frameRowShear_spec [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+lemma frameRowShear_spec [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
     (c : S.Classes) (γ : S.G E) {σ : Matrix (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) E} (h_skew : σᴴ = -σ)
     (h_int : IsIntMatrix (Ô E) (finAdeleMatrix σ)) :
     let r := S.frameRowShear h_skew
@@ -705,7 +711,7 @@ lemma frameRowShear_spec [HasPrimitiveRoot5040 E] [S.IsAdmissible]
     Matrix.mul_assoc, inclMatrix_conjTranspose_mul_frameImage, Matrix.mul_assoc, ← Matrix.mul_smul, ← Nat.cast_smul_eq_nsmul E,
     h_incl]⟩
 
-/-- Let `S` satisfy the standing hypotheses `S.IsAdmissible` on the level and the sizes. Let `γ` and
+/-- Let `S` satisfy the standing hypotheses `S.HasLevelAndSizeBounds` on the level and the sizes. Let `γ` and
 `γ'` have the same integral matrix of products `Z = S.frameProducts γ` with nonzero leading minor of
 order `j`, and the same shared vectors `S.sharedVectors j`. Let `Y` be the first `j` rows of `Z`
 completed by rows of `1`. If the two frames agree outside the isotropic space and differ there by
@@ -713,7 +719,7 @@ completed by rows of `1`. If the two frames agree outside the isotropic space an
 unipotent group `S.classUnipotent₀ c` of level `M = S.M` fixing the standard frame, carries the
 frame of `γ` to that of `γ'`. -/
 lemma exists_mem_classUnipotent₀_frameImage_mul_eq [HasPrimitiveRoot5040 E] {𝔰 : Shape}
-    {S : Filling E 𝔰} {j : Fin (𝔰.ϱ + 2)} [S.IsAdmissible] {γ γ' : S.G E} (c : S.Classes)
+    {S : BesselSeriesData E 𝔰} {j : Fin (𝔰.ϱ + 2)} [S.HasLevelAndSizeBounds] {γ γ' : S.G E} (c : S.Classes)
     (hZ : S.frameProducts γ' = S.frameProducts γ)
     (hZ_int : ∀ a b : Fin (𝔰.ϱ + 1), IsIntegral ℤ (S.frameProducts γ a b))
     (h_minor : leadingMinor (S.frameProducts γ) j ≠ 0)
@@ -771,6 +777,6 @@ lemma exists_mem_classUnipotent₀_frameImage_mul_eq [HasPrimitiveRoot5040 E] {�
     frameImage γ.val.val + fromRows (S.M • (skewSolution P X α Y.det * P)) 0 at hr_move
   exact ⟨r, hr_mem, by rw [hr_move, hσ_solves, h_add]⟩
 
-end New.Filling
+end New.BesselSeriesData
 
 end FrameCount

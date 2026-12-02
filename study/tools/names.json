@@ -16,7 +16,7 @@
  },
  "B": {
   "label": "B 十分な数",
-  "name": "New.Data.exists_le_finrank_iSup_map_goodPoincare",
+  "name": "New.exists_few_translates_finrank_map_ge",
   "group": "上界",
   "editions": {
    "grh": "New.Data.enough_forms"

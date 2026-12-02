@@ -62,7 +62,6 @@ lemma norm_natCast_prod_eq_rpow_neg_sum {p : ℕ} [hp : Fact p.Prime] [PadicPlac
     prod_pow_eq_pow_sum]
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.univ in
 /-- The factor `M ^ (12 f) * (∏ τ, lossProduct (l τ) ^ 2) * intVacuum (finVec y)`
 at the specified finite vacuum point. -/
 noncomputable def sharpnessVacuumScale {P : Parameters} (D : Data P) (l : D.Φ → ℕ)

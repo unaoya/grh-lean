@@ -18,7 +18,9 @@ The Bessel trace isolates the contribution that makes the map nearly isometric.
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 /-!
 ## The operators `P_s` and `r_ψ(s)`, and the second moments
@@ -33,7 +35,7 @@ open Matrix Complex Module InnerProductSpace EuclideanSpace Finset Fintype
 
 attribute [local instance low] Fintype.ofFinite
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰} [ok : S.IsAdmissible]
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [ok : S.HasLevelAndSizeBounds]
   {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
 
 open scoped Classical in
@@ -110,16 +112,16 @@ groups over the residue fields at the chosen places above the two level primes `
 whose blocks are the complex conjugates of the normalised amplitude sums of the rational elements of
 the Bessel subgroup `besselS`. Let `γ` be a rational element of that subgroup over the block
 `(c, s, c')`: `h_c⁻¹ γ h_c'` is integral with reduction `s`, where `h_c` represents the class `c`.
-Suppose `W(γ y) = M W(y)` for all points `y` of `G` at the infinite places, where
+Suppose `W(γ y) = actionMatrix W(y)` for all points `y` of `G` at the infinite places, where
 `W = S.besselFn .full` is the vector of Bessel functions. Then the value of `r_ψ(s) φ` at the class
-`c` is the entrywise conjugate of `M` applied to the value of `φ` at `c'`. -/
+`c` is the entrywise conjugate of `actionMatrix` applied to the value of `φ` at `c'`. -/
 lemma besselTranslate_apply [HasPrimitiveRoot5040 E] {γ : S.G E} {c c' : S.Classes}
     {s : S.ResidueGL} (hγ : γ ∈ besselS) (hγ_over : γ ∈ S.termsOver c s c')
-    {M : Matrix S.BesselCoord S.BesselCoord ℂ}
+    {actionMatrix : Matrix S.BesselCoord S.BesselCoord ℂ}
     (hM : ∀ y : NumberField.InfinitePlace E → 𝔰.G₁,
-      S.besselFn .full (S.ratToInf γ * y) = M *ᵥ S.besselFn .full y)
+      S.besselFn .full (S.ratToInf γ * y) = actionMatrix *ᵥ S.besselFn .full y)
     (φ : EuclideanSpace ℂ (S.Classes × S.BesselCoord)) (i : S.BesselCoord) :
-    S.besselTranslate s φ (c, i) = ∑ j : S.BesselCoord, star (M i j) * φ (c', j) := by
+    S.besselTranslate s φ (c, i) = ∑ j : S.BesselCoord, star (actionMatrix i j) * φ (c', j) := by
   classical
   simp [besselTranslate, mulVec, dotProduct, sum_prod_type,
     amplitudeSum_besselS_apply hγ hγ_over hM, apply_ite, ite_div, S.unipotentCovolume_pos.ne']
@@ -129,7 +131,7 @@ the operator `r_ψ(1) = besselTranslate 1` is the identity. -/
 lemma besselTranslate_one [HasPrimitiveRoot5040 E] : S.besselTranslate 1 = 1 := by
   ext φ ⟨c, i⟩
   have h_over : (1 : S.G E) ∈ S.termsOver c 1 c := (S.classUnipotent c).one_mem.2
-  rw [besselTranslate_apply (one_mem _) h_over (M := 1) (by simp)]
+  rw [besselTranslate_apply (one_mem _) h_over (actionMatrix := 1) (by simp)]
   simp [Matrix.one_apply, apply_ite]
 
 /-- Let `S` be admissible filling data for a unitary group `G` over the CM field `E`, which contains
@@ -143,19 +145,19 @@ lemma besselTranslate_mul [HasPrimitiveRoot5040 E] {s t : S.ResidueGL}
   ext φ ⟨c, i⟩
   obtain ⟨c', γ, hγ, hγ_over⟩ := exists_besselS_mem_termsOver c hs
   obtain ⟨c'', δ, hδ, hδ_over⟩ := exists_besselS_mem_termsOver c' ht
-  let M := besselFnActionMatrix hγ
+  let actionMatrix := besselFnActionMatrix hγ
   have hM (y : NumberField.InfinitePlace E → 𝔰.G₁) :
-      S.besselFn .full (S.ratToInf γ * y) = M *ᵥ S.besselFn .full y :=
+      S.besselFn .full (S.ratToInf γ * y) = actionMatrix *ᵥ S.besselFn .full y :=
     (besselFnActionMatrix_spec hγ).2 y
-  let N := besselFnActionMatrix hδ
+  let otherActionMatrix := besselFnActionMatrix hδ
   have hN (y : NumberField.InfinitePlace E → 𝔰.G₁) :
-      S.besselFn .full (S.ratToInf δ * y) = N *ᵥ S.besselFn .full y :=
+      S.besselFn .full (S.ratToInf δ * y) = otherActionMatrix *ᵥ S.besselFn .full y :=
     (besselFnActionMatrix_spec hδ).2 y
   have hMN (y : NumberField.InfinitePlace E → 𝔰.G₁) :
-      S.besselFn .full (S.ratToInf (γ * δ) * y) = (M * N) *ᵥ S.besselFn .full y := by
+      S.besselFn .full (S.ratToInf (γ * δ) * y) = (actionMatrix * otherActionMatrix) *ᵥ S.besselFn .full y := by
     rw [map_mul, mul_assoc, hM, hN, mulVec_mulVec]
   have h_matrix : S.besselTranslate (s * t) φ (c, i) =
-      ∑ k : S.BesselCoord, star ((M * N) i k) * φ (c'', k) :=
+      ∑ k : S.BesselCoord, star ((actionMatrix * otherActionMatrix) i k) * φ (c'', k) :=
     besselTranslate_apply (mul_mem hγ hδ) (termsOver.mul hγ_over hδ_over) hMN φ i
   rw [h_matrix, End.mul_apply, besselTranslate_apply hγ hγ_over hM]
   simp only [besselTranslate_apply hδ hδ_over hN, Matrix.mul_apply, star_sum, star_mul', sum_mul,
@@ -461,7 +463,7 @@ lemma hilbertSchmidtNorm_one_sq_eq_sourceDim :
 seal Finset.univ in
 open scoped Classical in
 omit ok in
-/-- **The remainder.** Let `S` be admissible filling data (`Filling`, `IsAdmissible`) for a unitary
+/-- **The remainder.** Let `S` be admissible filling data (`BesselSeriesData`, `HasLevelAndSizeBounds`) for a unitary
 group `G` over the CM field `E`, which contains a primitive `5040`-th root of unity, and let
 `Ḡ = S.ResidueGL` be the product of the general linear groups over the residue fields at the chosen
 places above the two level primes `p₀`, `p₁`. The source is the Euclidean space with coordinates
@@ -480,7 +482,7 @@ central idempotent `x = ∑ x(t) t` of `ℂ[G_i]` (an idempotent whose coefficie
 function; it is then self-adjoint) we have `‖∑ x(t) (P_t - r_ψ(t))‖² ≤ b⁻¹² D_X` in Hilbert–Schmidt
 norm, the sum being over `t` in `G_i`. Here `b = S.b ≥ 1000` is the size parameter of `S` and
 `D_X = S.sourceDim` is the dimension of the source. -/
-lemma HasAmplitudeBlocks.hilbertSchmidtNorm_sum_smul_sub_besselTranslate_sq_le [S.IsAdmissible]
+lemma HasAmplitudeBlocks.hilbertSchmidtNorm_sum_smul_sub_besselTranslate_sq_le [S.HasLevelAndSizeBounds]
     [HasPrimitiveRoot5040 E] {ρ : Representation ℂ S.ResidueGL V}
     {P : EuclideanSpace ℂ (S.Classes × S.BesselCoord) →ₗ[ℂ] V} (hP : S.HasAmplitudeBlocks ρ P)
     (hρ : ∀ (s : S.ResidueGL) (v v' : V), ⟪ρ s v, ρ s v'⟫_ℂ = ⟪v, v'⟫_ℂ) (i : Fin 2)
@@ -539,4 +541,4 @@ lemma HasAmplitudeBlocks.hilbertSchmidtNorm_sum_smul_sub_besselTranslate_sq_le [
 
 end Moments
 
-end New.Filling
+end New.BesselSeriesData

@@ -45,22 +45,39 @@
 
 ## New
 
-- フォルダ 19、ファイル 485
-- 並び（土台 → 上）：`Setting` < `NumberTheory` < `YoungDiagram` < `Lattice` < `AutomorphicForm` < `ThetaFunction` < `ThetaLift` < `PoincareMap` < `Exchange` < `JetEstimates` < `GoodTwists` < `LowerBound` < `UpperBound` < `Criterion` < `Spanning` < `MainInequality` < `ElementaryDivisors` < `Main` < `OneSidedBound`
-- フォルダの間の宣言の辺の重み 145135、うち逆向き 47（0.0%）
-- 逆向きの辺を持つファイル：2 / 485
+- フォルダ 21、ファイル 594
+- 並び（土台 → 上）：`Setting` < `NumberTheory` < `YoungDiagram` < `Lattice` < `AutomorphicForm` < `ThetaLift` < `GoodTwists` < `ThetaFunction` < `PoincareMap` < `Exchange` < `JetEstimates` < `BesselPoincare` < `UpperBound` < `LowerBound` < `LinearAlgebra` < `Criterion` < `MainInequality` < `DiscreteSeries` < `ElementaryDivisors` < `Main` < `OneSidedBound`
+- フォルダの間の宣言の辺の重み 139006、うち逆向き 381（0.3%）
+- 逆向きの辺を持つファイル：29 / 594
 
 逆向きの辺の多いフォルダの組（使う側 → 使われる側。並びでは使われる側が上）：
 
 | 使う側 | 使われる側 | 宣言の辺 |
 |---|---|---:|
+| `New.ThetaLift` | `New.ThetaFunction` | 168 |
+| `New.PoincareMap` | `New.DiscreteSeries` | 81 |
+| `New.PoincareMap` | `New.LinearAlgebra` | 54 |
 | `New.AutomorphicForm` | `New.ElementaryDivisors` | 41 |
+| `New.ThetaLift` | `New.JetEstimates` | 25 |
 | `New.UpperBound` | `New.ElementaryDivisors` | 6 |
+| `New.BesselPoincare` | `New.LinearAlgebra` | 2 |
+| `New.BesselPoincare` | `New.DiscreteSeries` | 2 |
+| `New.LowerBound` | `New.DiscreteSeries` | 2 |
 
 逆向きの辺の多いファイル（上位 12）：
 
 | ファイル | 逆向きの宣言の辺 |
 |---|---:|
+| `New.PoincareMap.RealPlace.LargeFunction` | 81 |
+| `New.ThetaLift.VacuumDatumCombinations` | 47 |
 | `New.AutomorphicForm.HeckeEdgeCoordinates` | 41 |
-| `New.UpperBound.Divisibility.ExceptionalPrimes.MarkOperator` | 6 |
+| `New.ThetaLift.Chain.SchurJetGauge` | 34 |
+| `New.PoincareMap.AmplitudeBlocks.Moments` | 21 |
+| `New.ThetaLift.TranslationSupport` | 20 |
+| `New.ThetaLift.Norms.DefiniteKernelSize` | 17 |
+| `New.PoincareMap.NearIsometry` | 17 |
+| `New.ThetaLift.HeckeValues.NormalizedPairLiftExpansion` | 14 |
+| `New.PoincareMap.SecondMoment` | 14 |
+| `New.ThetaLift.HeckeValues.AlgebraicPartJetBounds` | 10 |
+| `New.ThetaLift.PairLifts.AlgebraicPart` | 10 |
 

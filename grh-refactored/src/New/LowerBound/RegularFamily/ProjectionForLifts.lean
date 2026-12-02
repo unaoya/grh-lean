@@ -1,6 +1,6 @@
 module
 
-public import New.GoodTwists.Denominators.DenominatorBound
+public import New.LowerBound.RegularFamily.DenominatorForLifts
 public import New.GoodTwists.LiftRepresentations.RowsFromEigensystems
 public import New.LowerBound.RegularFamily.LiftSettings
 public import New.ThetaLift.GoodLifts.ChainGoodLifts
@@ -83,7 +83,7 @@ lemma New.Selmer.denominatorLe_range_goodLift {P : Parameters} {D : Data P} {ℓ
   have h_char : (D.descentPair ϑ j).u1Char = (D.descentPair TameChar.one j).u1Char *
     ϑ.toAutChar := by
     simp [descentPair, liftChar, toAutChar_one_and_toTwist_one_and_Q_one]
-  refine denominatorLe_clearingBound ι ϑ h_aux
+  refine denominatorLe_clearingBound_of_admissibleData ι ϑ h_aux
     ((range_goodLift_le_span_hasLiftHeckePolynomial j ϑ).trans (span_mono ?_))
   rintro y ⟨h_mem, h_labels, q, hq, h_lifts⟩
   obtain ⟨R, hR, h_selmer⟩ := h_summand q hq
@@ -115,7 +115,7 @@ lemma New.Selmer.denominatorLe_span_pairLift {P : Parameters} {D : Data P} {ℓ 
   have h_char : (p.lValueData hp.hasLiftRank ϑ).descentPair.u1Char =
       (p.lValueData hp.hasLiftRank (1 : D.Twist)).descentPair.u1Char * ϑ.toAutChar := by
     simp [toAutChar_one_and_toTwist_one_and_Q_one]
-  refine denominatorLe_clearingBound ι ϑ h_aux (span_mono (Set.singleton_subset_iff.2 ?_))
+  refine denominatorLe_clearingBound_of_admissibleData ι ϑ h_aux (span_mono (Set.singleton_subset_iff.2 ?_))
   -- `pairLift` has the labels `X - 1` and lifts the eigensystem `1`
   obtain ⟨γ, ζ, h_length⟩ := h_selmer
   refine ⟨⟨(fun _ ↦ Polynomial.X - 1), 1, R, _, γ, ζ⟩,

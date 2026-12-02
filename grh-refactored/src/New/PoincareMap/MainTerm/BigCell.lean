@@ -19,7 +19,7 @@ public import New.PoincareMap.LocalDensities.FinitePlaces.LastEntry.KloostermanS
 public import New.PoincareMap.Terms.Cutoffs.AmplitudeSums
 public import New.PoincareMap.MainTerm.FillingLevel.FillingLevelComparison
 public import New.PoincareMap.Terms.Cells.Terms
-public import New.PoincareMap.Terms.Contributing.Climbing
+public import New.PoincareMap.Terms.Contributing.BesselCharacterAgreement
 
 /-!
 # Coset amplitudes in the big cell
@@ -30,7 +30,9 @@ of coset amplitudes indexed by the nonzero entries.
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open NumberField MeasureTheory Matrix ENNReal Fintype Floors FloorGroups Function
   ComplexOrder SemilocalField Measure Filter Complex Set
@@ -41,7 +43,7 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape}
 
 section
 
-variable (S : Filling E 𝔰) (T : Finset (FinPlace E)) [T.StarStable]
+variable (S : BesselSeriesData E 𝔰) (T : Finset (FinPlace E)) [T.StarStable]
 
 /-- The sum of the amplitudes of `u γ u'⁻¹`, for the Bessel function named by `side` (full or cut),
 over the pairs `(u, u')` of rational points of the unipotent group 𝖴 for which `u γ u'⁻¹` lies over
@@ -53,7 +55,7 @@ noncomputable def cosetAmplitude (side : FullOrCut) (c : S.Classes) (s : S.Resid
 
 /-- The nonzero integers `δ` of `E` with `‖δ‖ ^ 2 ≤ b ^ (270 n ^ 2)` at every infinite place. The
 nonzero leading minors of a term with nonzero cut amplitude are such integers
-(`New.Filling.leadingMinor_mem_boundedNonzeroIntegers`). -/
+(`New.BesselSeriesData.leadingMinor_mem_boundedNonzeroIntegers`). -/
 def boundedNonzeroIntegers : Set E :=
   {δ : E | δ ≠ 0 ∧ IsIntegral ℤ δ ∧ ∀ v : InfinitePlace E, ‖Φ v δ‖ ^ 2 ≤ S.b ^ (270 * 𝔰.n ^ 2)}
 
@@ -74,16 +76,6 @@ lemma finite_quotient_boundedNonzeroIntegers :
 
 /-- The finite set 𝒯 of entries: the quotients of two elements of `boundedNonzeroIntegers`. -/
 noncomputable def entrySet : Finset Eˣ := S.finite_quotient_boundedNonzeroIntegers.toFinset
-
-/-- A finite adele is integral off T for all sufficiently large finite sets T of finite places. -/
-lemma eventually_mem_integralOff (a : 𝔸f E) :
-    ∀ᶠ T : Finset (FinPlace E) in Filter.atTop, a ∈ integralOff T := by
-  -- It suffices that `T` contain the finitely many places where `a` is not integral.
-  have h_fin : {w : FinPlace E | a w ∉ LocInt w}.Finite := a.2
-  filter_upwards [eventually_ge_atTop h_fin.toFinset] with T hT
-  have h_int (w : FinPlace E) (hw : w ∉ T) : a w ∈ LocInt w :=
-    by_contra fun h_not ↦ hw (hT (h_fin.mem_toFinset.2 h_not))
-  simpa [integralOff] using h_int
 
 /-- The finite set of places at which an adele has a nonintegral component. -/
 noncomputable def nonIntegralPlaces (a : 𝔸f E) : Finset (FinPlace E) :=
@@ -137,16 +129,18 @@ theorem integralOffPlaces_spec (T₀ : Finset Eˣ) :
 
 end
 
-end New.Filling
+end New.BesselSeriesData
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open NumberField MeasureTheory Matrix ENNReal Fintype Floors FloorGroups Function
   ComplexOrder SemilocalField Measure Filter Complex Set
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape}
 
-variable {S : Filling E 𝔰} {T : Finset (FinPlace E)} [T.StarStable] {x : S.GFin}
+variable {S : BesselSeriesData E 𝔰} {T : Finset (FinPlace E)} [T.StarStable] {x : S.GFin}
 
 /-! ### Terms in the big cell and class sums -/
 
@@ -239,7 +233,7 @@ lemma translateByClassReps_weylElem_mul (c c' : S.Classes) (p : ℕ → Eˣ) (σ
 
 end
 
-/-- Let `S` satisfy the standing hypotheses `New.Filling.IsAdmissible`. Let `γ` be a term over
+/-- Let `S` satisfy the standing hypotheses `New.BesselSeriesData.HasLevelAndSizeBounds`. Let `γ` be a term over
 `(c, s, c')` (`termsOver`). Suppose that its amplitude for the cut Bessel function W♭, the integral
 of `W♭(y) ⊗ W♭(γ⁻¹ y)^*` against the cutoffs of `c`, `c'` over the points `y` at infinity, is
 nonzero. Then each nonzero leading minor `δ` of the matrix `S.frameProducts γ = (h(f_j, γ f_l))` of
@@ -247,7 +241,7 @@ products of the frame `f` with its image lies in `S.boundedNonzeroIntegers`: it 
 with `‖δ‖ ^ 2 ≤ b ^ (270 n ^ 2)` at every infinite place. Here `b = S.b` is the size parameter of
 `S` and `n = 𝔰.n = ϱ + 1`. -/
 lemma leadingMinor_mem_boundedNonzeroIntegers [WeilData E]
-    [S.IsAdmissible] {c c' : S.Classes} {s : S.ResidueGL} {γ : S.G E}
+    [S.HasLevelAndSizeBounds] {c c' : S.Classes} {s : S.ResidueGL} {γ : S.G E}
     (hγ : γ ∈ S.termsOver c s c') (h_amp : S.amplitude .cut c c' γ ≠ 0) {l : Fin (𝔰.n + 1)}
     (h_ne : leadingMinor (S.frameProducts γ) l ≠ 0) :
     leadingMinor (S.frameProducts γ) l ∈ S.boundedNonzeroIntegers := by
@@ -274,7 +268,7 @@ lemma leadingMinor_mem_boundedNonzeroIntegers [WeilData E]
   rw [← leadingMinor_frameGram_besselU_mul (inv_mem hu.1) (inv_mem hu'.1), inv_inv]
   exact h_near.norm_map_leadingMinor_sq_le _ _
 
-/-- Let `S` satisfy the standing hypotheses `New.Filling.IsAdmissible`. Let `u`, `u'` be rational
+/-- Let `S` satisfy the standing hypotheses `New.BesselSeriesData.HasLevelAndSizeBounds`. Let `u`, `u'` be rational
 points of the group 𝖴 = `besselU` of block upper unitriangular isometries. Let `σ` fix the vectors
 `e_a`, `e*_a` of the `ϱ = 𝔰.ϱ` hyperbolic pairs (`floorGroup 𝔰.ϱ`). Let `p ϱ = h(z, σ z)` be the
 last diagonal entry of `S.frameProducts σ`. Write `w_p` for the Weyl element `weylElem 𝔰.ϱ p`. Let
@@ -283,7 +277,7 @@ and has reduction `s`. Suppose that its amplitude `S.amplitude .cut c c' γ` for
 function W♭ is nonzero. Then for every `a ≤ ϱ` the entry `p a` lies in 𝒯 = `S.entrySet`, the finite
 set of quotients of two elements of `S.boundedNonzeroIntegers`. -/
 lemma entry_mem_entrySet [WeilData E]
-    [S.IsAdmissible] {c c' : S.Classes} {s : S.ResidueGL} {u u' σ : S.G E}
+    [S.HasLevelAndSizeBounds] {c c' : S.Classes} {s : S.ResidueGL} {u u' σ : S.G E}
     {p : ℕ → Eˣ} (hu : u ∈ besselU) (hu' : u' ∈ besselU) (hσ : σ ∈ floorGroup 𝔰.ϱ)
     (hθ : S.frameProducts σ 𝔰.top 𝔰.top = p 𝔰.ϱ)
     (hγ : u⁻¹ * (weylElem 𝔰.ϱ p * σ) * u' ∈ S.termsOver c s c')
@@ -347,8 +341,9 @@ lemma isIntegralOff_weylElem_mul {c c' : S.Classes} {σ : S.G E} {p : ℕ → E�
 variable (S T) in
 /-- The properties of the element `σ` that names the link `Λ` over `(c, s, c')`: it fixes the
 hyperbolic planes, the last diagonal entry `t` of its frame products lies in 𝒯 with `t t̄ - N²`
-totally positive, and its translate is integral off `T`. The element `k` is a lift of `s`. -/
-structure NamesLink (c : S.Classes) (s : S.ResidueGL) (c' : S.Classes)
+totally positive, and its translate is integral off `T`. The element `k` is a lift of `s`.
+The former name `NamesLink` denoted the representative of the link in the big cell. -/
+structure IsBigCellLinkRepresentative (c : S.Classes) (s : S.ResidueGL) (c' : S.Classes)
     (Λ : Submodule E (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → E)) (t : Eˣ) (σ : S.G E)
     (k : S.latticeStabilizer) : Prop where
   /-- `σ` fixes the hyperbolic planes. -/
@@ -403,14 +398,14 @@ lemma weylElem_padTuple (p : ℕ → Eˣ) (t : Eˣ) :
 
 end
 
-/-- Let `S` satisfy the standing hypotheses `New.Filling.IsAdmissible`. Let `σ` fix the vectors
+/-- Let `S` satisfy the standing hypotheses `New.BesselSeriesData.HasLevelAndSizeBounds`. Let `σ` fix the vectors
 `e_a`, `e*_a` of the `ϱ = 𝔰.ϱ` hyperbolic pairs (`floorGroup 𝔰.ϱ`), let `t` be the last diagonal
 entry of `S.frameProducts σ`, and let `u`, `u'` lie in the unipotent group `besselU`. Let
 `γ = u⁻¹ (w_p σ) u'` be a term over `(c, s, c')`, and suppose that its amplitude for the cut Bessel
 function W♭, the integral of `W♭(y) ⊗ W♭(γ⁻¹ y)^*` against the cutoffs of `c`, `c'` over the points
 `y` at infinity, is nonzero. Then `t` and the entries `p a`, `a < ϱ`, lie in 𝒯 = `S.entrySet`, the
 finite set of quotients of two elements of `S.boundedNonzeroIntegers`. -/
-lemma head_and_last_mem_entrySet [WeilData E] [S.IsAdmissible] {c c' : S.Classes} {s : S.ResidueGL}
+lemma head_and_last_mem_entrySet [WeilData E] [S.HasLevelAndSizeBounds] {c c' : S.Classes} {s : S.ResidueGL}
     {u u' σ : S.G E} {p : ℕ → Eˣ} {t : Eˣ} (hσ : σ ∈ floorGroup 𝔰.ϱ)
     (ht : S.frameProducts σ 𝔰.top 𝔰.top = t) (hu : u ∈ besselU) (hu' : u' ∈ besselU)
     (hγ : u⁻¹ * (weylElem 𝔰.ϱ p * σ) * u' ∈ S.termsOver c s c')
@@ -445,24 +440,24 @@ lemma mem_termsOfLink_bigCell {σ : S.G E} {Λ : Submodule E (𝔰.MiddleIndex �
       link_weylElem_mul_eq_iff hσ hσ]
 
 /-- A sum of amplitudes is a finite sum of orbit sums over 𝖴 × 𝖴, with 𝖴 = `besselU`. Let `S`
-satisfy the standing hypotheses `New.Filling.IsAdmissible`, and let the elements of the finite set
+satisfy the standing hypotheses `New.BesselSeriesData.HasLevelAndSizeBounds`, and let the elements of the finite set
 𝒯 = `S.entrySet` be units off the set of places `T`. The terms over `(c, s, c')` are the rational
 `γ` with `h_c⁻¹ γ h_c'` in the group `K = S.latticeStabilizer` of integral points and of reduction
 `s`; let the leading minors `D_0, …, D_ϱ` of their matrices `S.frameProducts γ` be nonzero. Let `A`
 be the sum `amplitudeSum` of the amplitudes, for the cut Bessel function, of the terms with
 `termDisc γ = |D_{ϱ+1}|² - N² |D_ϱ|² ≠ 0` and link `Λ`, and suppose `A ≠ 0`. Then there are `t ∈ 𝒯`,
-`σ` and `k ∈ K` with the properties `NamesLink`: `σ` fixes the `ϱ` hyperbolic pairs, `t` is the
+`σ` and `k ∈ K` with the properties `IsBigCellLinkRepresentative`: `σ` fixes the `ϱ` hyperbolic pairs, `t` is the
 last diagonal entry of `S.frameProducts σ`, `t t̄ - N²` is totally positive, `Λ` is the link of
 `w_1 σ`, `h_c⁻¹ σ h_c'` is integral off `T`, and `k` reduces to `s`. Moreover `A` is the sum, over
 the `ϱ`-tuples `p` in 𝒯 followed by `t` (`padTuple`), of the sums `cosetAmplitude` of the amplitudes
 of the terms `u w_p σ u'⁻¹` with `u`, `u'` in 𝖴. -/
-lemma exists_amplitudeSum_eq_sum_cosetAmplitude [WeilData E] [S.IsAdmissible] {c c' : S.Classes}
+lemma exists_amplitudeSum_eq_sum_cosetAmplitude [WeilData E] [S.HasLevelAndSizeBounds] {c c' : S.Classes}
     {s : S.ResidueGL} {Λ : Submodule E (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → E)}
     (h_entry_units : ∀ t ∈ S.entrySet, t.val ∈ ratIntegralOff T ∧ t⁻¹.val ∈ ratIntegralOff T)
     (h_sum_ne : S.amplitudeSum .cut (S.termsOfLink Λ) c s c' ≠ 0)
     (h_minors : ∀ γ ∈ S.termsOver c s c', ∀ l : Fin 𝔰.n,
       leadingMinor (S.frameProducts γ) l.castSucc ≠ 0) :
-    ∃ (t : Eˣ) (σ : S.G E) (k : S.latticeStabilizer), S.NamesLink T c s c' Λ t σ k ∧
+    ∃ (t : Eˣ) (σ : S.G E) (k : S.latticeStabilizer), S.IsBigCellLinkRepresentative T c s c' Λ t σ k ∧
       S.amplitudeSum .cut (S.termsOfLink Λ) c s c' = ∑ p : Fin 𝔰.ϱ → S.entrySet,
         S.cosetAmplitude .cut c s c'
           (weylElem 𝔰.ϱ (padTuple (fun a : Fin 𝔰.ϱ ↦ (p a).val) t) * σ) := by
@@ -546,15 +541,17 @@ lemma exists_amplitudeSum_eq_sum_cosetAmplitude [WeilData E] [S.IsAdmissible] {c
   exact (h_sum.prod_fiberwise fun p ↦ (h_sum.summable.prod_factor p).hasSum).unique
     (hasSum_fintype _)
 
-end New.Filling
+end New.BesselSeriesData
 
 section MainTermEstimate
 
 open MeasureTheory Real Finset Matrix Filter Fintype RingHom Complex
 
-namespace New.Filling
+namespace New.BesselSeriesData
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
+open New.Filling
+
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 
 /-- The leading minors of the frame products (the products of the frame of the middle form over
 the lattice with its image under `X`) commute with ring maps. -/
@@ -623,6 +620,6 @@ lemma IsOpenElement.leadingMinor_ne_zero {c c' : S.Classes} {s : S.ResidueGL}
   exact hw l (by rw [← h_red, show integralFrameMinor (termIntegralTranslate hγ) l.castSucc = 0
     from hδ_zero, map_zero])
 
-end New.Filling
+end New.BesselSeriesData
 
 end MainTermEstimate

@@ -14,10 +14,10 @@
 | 定理「衝突だけが失う」 | `le_divisibilityBound` | 0 | 2 | 0 | 0 | 0 |
 | 合成持ち上げの整除性 | `localSourceModule_spec` | 71 | 120 | 0 | 0 | 78 |
 | 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | 71 | 120 | 0 | 0 | 76 |
-| A(a) | `span_setOf_normSqAt_projectedPoincare_le_eq_top` | 71 | 120 | 0 | 0 | 78 |
+| A(a) | `span_setOf_normSqAt_projectedPoincare_le_eq_top` | 71 | 120 | 0 | 0 | 76 |
 | A(b) | `signedIndexAtLe_projectedPoincare` | 71 | 120 | 0 | 0 | 78 |
-| B | `exists_le_finrank_iSup_map_goodPoincare` | 67 | 120 | 0 | 180 | 80 |
-| 下界 C | `integral_forms_long_of_signedIndexAtLe` | 816 | 186 | 0 | 710 | 84 |
+| B | `exists_few_translates_finrank_map_ge` | 0 | 0 | 0 | 0 | 0 |
+| 下界 C | `integral_forms_long_of_signedIndexAtLe` | 816 | 186 | 0 | 595 | 84 |
 | 主不等式 | `star_inequality` | 816 | 186 | 0 | 714 | 84 |
 
 ### 下界 C から合同・セルマーへの入口：0 本の辺

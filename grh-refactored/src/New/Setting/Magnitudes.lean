@@ -397,6 +397,18 @@ lemma hasLogLower_of_le [D.HasLogLower G l'] (hGF : G ≤ F) : D.HasLogLower F l
 
 /-! ### Comparing two quantities by their exponents -/
 
+public meta section
+
+/-- Compare logarithmic exponents using the scale inequalities of admissible data. -/
+macro "compare_scale_exponents" data:ident : tactic =>
+  `(tactic|
+    (clear_aux_decl
+     clear * - $data
+     repeat clear ‹_›
+     grind (splits := 99) [($data).scale_inequalities]))
+
+end
+
 section
 
 -- The default proof of `l < l'` first clears all hypotheses but `D`, which keeps `grind` fast.
@@ -405,11 +417,7 @@ variable [D.HasLogUpper F l] [D.HasLogLower G l'] [D.HasLogUpper A l] [D.HasLogL
 include D
 /-- If `|F| ≤ exp l`, `exp l' ≤ G` and `l < l'`, then `F < G`. -/
 protected lemma lt_of_hasLogBound
-  (h_exp : l < l' := by
-    clear_aux_decl
-    clear * - D
-    repeat clear ‹_›
-    grind (splits := 99) [D.scale_inequalities]) : F < G :=
+  (h_exp : l < l' := by compare_scale_exponents D) : F < G :=
   calc F ≤ |F| := le_abs_self F
     _ ≤ exp l := D.hasLogUpper_iff.1 inferInstance
     _ < exp l' := exp_lt_exp.2 h_exp
@@ -417,27 +425,15 @@ protected lemma lt_of_hasLogBound
 
 /-- If `|F| ≤ exp l`, `exp l' ≤ G` and `l < l'`, then `F ≤ G`. -/
 protected lemma le_of_hasLogBound
-  (h_exp : l < l' := by
-    clear_aux_decl
-    clear * - D
-    repeat clear ‹_›
-    grind (splits := 99) [D.scale_inequalities]) : F ≤ G := (D.lt_of_hasLogBound h_exp).le
+  (h_exp : l < l' := by compare_scale_exponents D) : F ≤ G := (D.lt_of_hasLogBound h_exp).le
 
 /-- If natural numbers `A`, `B` satisfy `A ≤ exp l`, `exp l' ≤ B` and `l < l'`, then `A < B`. -/
 lemma nat_lt_of_hasLogBound
-  (h_exp : l < l' := by
-    clear_aux_decl
-    clear * - D
-    repeat clear ‹_›
-    grind (splits := 99) [D.scale_inequalities]) : A < B := cast_lt.mp (D.lt_of_hasLogBound h_exp)
+  (h_exp : l < l' := by compare_scale_exponents D) : A < B := cast_lt.mp (D.lt_of_hasLogBound h_exp)
 
 /-- If natural numbers `A`, `B` satisfy `A ≤ exp l`, `exp l' ≤ B` and `l < l'`, then `A ≤ B`. -/
 lemma nat_le_of_hasLogBound
-  (h_exp : l < l' := by
-    clear_aux_decl
-    clear * - D
-    repeat clear ‹_›
-    grind (splits := 99) [D.scale_inequalities]) : A ≤ B := (D.nat_lt_of_hasLogBound h_exp).le
+  (h_exp : l < l' := by compare_scale_exponents D) : A ≤ B := (D.nat_lt_of_hasLogBound h_exp).le
 
 end
 

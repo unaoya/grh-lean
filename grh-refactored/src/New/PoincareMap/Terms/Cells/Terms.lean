@@ -14,8 +14,8 @@ public import New.ThetaFunction.Vacuum.AdelicRepresentatives
 # Near terms in the filling theorem: frames, cell ranks, nearness and integrality
 
 The terms `γ` of the count in the filling theorem are rational elements of the unitary group.
-The data are `S : New.Filling E 𝔰` for a shape `𝔰`, with the size hypotheses
-`New.Filling.IsAdmissible`, which compare all constants with powers of the large parameter `b`.
+The data are `S : New.BesselSeriesData E 𝔰` for a shape `𝔰`, with the size hypotheses
+`New.BesselSeriesData.HasLevelAndSizeBounds`, which compare all constants with powers of the large parameter `b`.
 For the frame `(e₁, …, e_ϱ, z)`, `New.frameImage γ` is the matrix of its image under `γ`, and
 `S.frameProducts γ` is the Gram matrix of the frame against its image, with leading minors
 `New.leadingMinor`. This file describes how the flags of the frame and of its image under `γ` meet,
@@ -25,27 +25,27 @@ algebraic integers.
 
 ## Main definitions and results
 
-* `New.Filling.CharsAgree`, `New.PairOccursAt`, `New.Filling.HasCellRank`: the terms that respect
+* `New.BesselSeriesData.CharsAgree`, `New.PairOccursAt`, `New.BesselSeriesData.HasCellRank`: the terms that respect
   the unipotent character, the vectors common to the two flags of a term, and its cell rank.
-* `New.Filling.IsNear`: `γ` is near if some boxed point `y` (`New.Filling.boxedPoints`) has `γ⁻¹ y`
+* `New.BesselSeriesData.IsNear`: `γ` is near if some boxed point `y` (`New.BesselSeriesData.boxedPoints`) has `γ⁻¹ y`
   boxed.
-* `New.Filling.norm_sq_middle_part_eq`, `New.Filling.map_termDisc_eq_norm`: a norm identity, which
+* `New.BesselSeriesData.map_termDisc_eq_norm`: a norm identity, which
   makes `S.termDisc γ` real and nonnegative at every infinite place. So `S.termDisc γ` is totally
-  positive or zero (`New.Filling.termDisc_pos_or_eq_zero`).
-* `New.Filling.IsNear.norm_frameProducts_le`, `New.Filling.IsNear.norm_map_leadingMinor_sq_le`: for
+  positive or zero (`New.BesselSeriesData.termDisc_pos_or_eq_zero`).
+* `New.BesselSeriesData.IsNear.norm_frameProducts_le`, `New.BesselSeriesData.IsNear.norm_map_leadingMinor_sq_le`: for
   a near term, the Gram entries and the leading minors are bounded by powers of the size parameter
   `S.b`.
 
 Notions from other files:
-* `New.Filling.G`: for a commutative ring R with involution, the unitary group over R of ϱ
+* `New.BesselSeriesData.G`: for a commutative ring R with involution, the unitary group over R of ϱ
   hyperbolic pairs and the middle Gram matrix diag(1, …, 1, −N) on X₀ ⊕ Ez, in the basis e₁, …, e_ϱ;
   x_i (i in κ), z; e*₁, …, e*_ϱ.
-* `New.Filling.termDisc`: 𝗀(γ) = |D_{ϱ+1}|² − N²|D_ϱ|², with D_l the leading minors of
-  `New.Filling.frameProducts γ`.
+* `New.BesselSeriesData.termDisc`: 𝗀(γ) = |D_{ϱ+1}|² − N²|D_ϱ|², with D_l the leading minors of
+  `New.BesselSeriesData.frameProducts γ`.
 * `New.Shape.Form.besselU`, `New.Shape.Form.besselU0`: the Bessel unipotent group 𝖴 of isometries
   that are block upper unitriangular and trivial on the middle block, and its elements that fix each
   vector of the frame.
-* `New.Filling.mainSecondMoment`, `New.Filling.identitySecondMoment`: the numbers
+* `New.BesselSeriesData.mainSecondMoment`, `New.BesselSeriesData.identitySecondMoment`: the numbers
   sourceDim² / (besselDegree · mass), with the mass of the genus of the standard lattice, and
   sourceDim times the order of the reduced image of the Bessel subgroup `besselS`.
 -/
@@ -60,19 +60,19 @@ open NumberField Matrix Fintype
 
 namespace New
 
-variable {R : Type*} {E : Type} [CommRing R] [Field E] [CMType E] {𝔰 : Shape} (S : Filling E 𝔰)
+variable {R : Type*} {E : Type} [CommRing R] [Field E] [CMType E] {𝔰 : Shape} (S : BesselSeriesData E 𝔰)
   [StarRing R] {T : 𝔰.Form R}
 
 /-- For a square matrix T on the middle coordinates, the two-row block diagonal matrix with two
 copies of the row of T indexed by z. -/
-abbrev Filling.zRowBlockDiagonal (T : 𝔰.Form R) :
+abbrev BesselSeriesData.zRowBlockDiagonal (T : 𝔰.Form R) :
     Matrix (Unit ⊕ Unit) (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) R :=
   T.toRows₂.fromBlocks 0 0 T.toRows₂
 /-- The module of the vectors x of X₀ for which there is a pair of middle vectors, both orthogonal
 to z, that lies in the links (`New.link`) of both γ and γ' and whose first vector has
 X₀-coordinates x. -/
 def commonLink (γ γ' : T.G) : Submodule R (𝔰.κ → R) :=
-  (link γ ⊓ link γ' ⊓ (Filling.zRowBlockDiagonal T).mulVecLin.ker).map
+  (link γ ⊓ link γ' ⊓ (BesselSeriesData.zRowBlockDiagonal T).mulVecLin.ker).map
     (LinearMap.funLeft R R (Sum.inl ∘ .inl))
 
 /-- The frame f = (e₁, …, e_ϱ, z) and its image γf satisfy fx = γfy for some coefficient vectors
@@ -87,7 +87,9 @@ vector with leading coefficients c and 1 at a. -/
 def NormOnePairOccursFrom (j : ℕ) (γ : T.G) : Prop :=
   ∃ c : R, c * star c = 1 ∧ ∀ a : Fin (𝔰.ϱ + 1), j ≤ a.val → PairOccursAt γ c 1 a
 
-namespace Filling
+namespace BesselSeriesData
+
+open New.Filling
 
 /-! ### Forms, coordinates, cell ranks and nearness -/
 
@@ -99,7 +101,7 @@ abbrev ratGram : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E := (S.ratMiddle E).s
 abbrev linkForm : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) E :=
   (S.ratMiddle E).fromBlocks 0 0 (-S.ratMiddle E)
 
-/-- For a class c, the inverse of the matrix `New.Filling.classBasis` c; it takes rational
+/-- For a class c, the inverse of the matrix `New.BesselSeriesData.classBasis` c; it takes rational
 coordinates to coordinates in the basis of the lattice h_cΛ₀. -/
 def classCoord (c : S.Classes) :
     Matrix (Fin 𝔰.ϱ ⊕ 𝔰.MiddleIndex ⊕ Fin 𝔰.ϱ) (Fin 𝔰.ϱ ⊕ 𝔰.MiddleIndex ⊕ Fin 𝔰.ϱ) (𝔸f E) :=
@@ -136,28 +138,30 @@ order l of `S.frameProducts γ`. -/
 def termDiscNorm (γ : S.G E) : ℝ := ∏ v : InfinitePlace E, ‖Φ v (S.termDisc γ)‖
 
 /-- The rational element γ is near: there is an archimedean point y such that both y and γ⁻¹y
-lie in the set `New.Filling.boxedPoints` of boxed points. -/
+lie in the set `New.BesselSeriesData.boxedPoints` of boxed points. -/
 def IsNear (γ : S.G E) : Prop :=
   ∃ y ∈ S.boxedPoints, (S.ratToInf γ)⁻¹ * y ∈ S.boxedPoints
 
-/-- The finite character `New.Filling.unipotentChar` takes the same value at u and at γ⁻¹uγ for
+/-- The finite character `New.BesselSeriesData.unipotentChar` takes the same value at u and at γ⁻¹uγ for
 every rational u in 𝖴 ∩ γ𝖴γ⁻¹. -/
 def CharsAgree (γ : S.G E) : Prop :=
   ∀ᵉ (u ∈ besselU) (u' ∈ besselU), u * γ = γ * u' →
     S.unipotentChar (S.ratToFin u) = S.unipotentChar (S.ratToFin u')
 
-end Filling
+end BesselSeriesData
 
 end New
 
 end FlagsAndCellRanks
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open Subgroup Real NumberField Matrix Finset ComplexOrder Complex Fin Floors FloorGroups Nat
 
 variable {R : Type} [CommRing R] [StarRing R] {𝔰 : Shape} {T : 𝔰.Form R} {s s' : T.G}
-  {E : Type} [Field E] [CMType E] {S : Filling E 𝔰} {γ u : S.G E} {c c' : S.Classes}
+  {E : Type} [Field E] [CMType E] {S : BesselSeriesData E 𝔰} {γ u : S.G E} {c c' : S.Classes}
   {r : S.ResidueGL} {x y : Fin (𝔰.ϱ + 1) → E}
 
 /-! ### Frames and the Bessel subgroup -/
@@ -287,28 +291,6 @@ lemma nonpositiveFrameCoordinates_spec {t : 𝔰.BesselIndex → E}
   unfold nonpositiveFrameCoordinates
   rw [frameImage_one_mulVec]
   simp [init, h_dual, h_mid, funext_iff]
-
-/-- Let `γ` be a rational element of the unitary group, `f = (e₁, …, e_ϱ, z)` the frame, and let
-`t = γ f · y` be the combination of the image vectors with coefficients `y`. Suppose that `t` is
-orthogonal to `e₁, …, e_ϱ` and has product `D` with `z`. Then `t` has no component along the dual
-vectors `e*₁, …, e*_ϱ`, and `-N` times its `z`-coordinate is `D`. At each infinite place, `N` times
-the squared length of the `X₀`-part of `t` is `|D|² - N² |y_z|²`, where `y_z = y 𝔰.top`; if it is at
-most zero at some place, then `t` lies in the span of `f`. -/
-lemma norm_sq_middle_part_eq {D : E} {t : 𝔰.BesselIndex → E}
-    (h_prod : S.frameProducts γ *ᵥ y = Pi.single 𝔰.top D) (ht : frameImage γ.val.val *ᵥ y = t) :
-    (∀ a : Fin 𝔰.ϱ, t (eStar a) = 0) ∧
-    -(S.N * t 𝔰.z) = D ∧
-    (∀ v : InfinitePlace E, S.N * ∑ i : 𝔰.κ, ‖Φ v (t (𝔰.indexX₀ i))‖ ^ 2 =
-      ‖Φ v D‖ ^ 2 - (S.N * ‖Φ v (y 𝔰.top)‖) ^ 2) ∧
-    ∀ v : InfinitePlace E, S.N * ∑ i : 𝔰.κ, ‖Φ v (t (𝔰.indexX₀ i))‖ ^ 2 ≤ 0 →
-      ∃ x : Fin (𝔰.ϱ + 1) → E,
-        frameImage (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) *ᵥ x = t := by
-  subst ht
-  exact ⟨frameImage_mulVec_eStar_eq_zero h_prod, neg_mul_frameImage_mulVec_z_eq h_prod,
-    mul_sum_norm_sq_frameImage_mulVec_eq h_prod,
-    fun v hv ↦ by
-      exact ⟨nonpositiveFrameCoordinates _,
-        nonpositiveFrameCoordinates_spec (v := v) (frameImage_mulVec_eStar_eq_zero h_prod) hv⟩⟩
 
 /-- Let γ be any rational element of the unitary group, and let D_l be the leading minors of the
 matrix `S.frameProducts γ` of products of the frame (e₁, …, e_ϱ, z) with its image under γ. At every
@@ -496,7 +478,7 @@ lemma mem_besselS_of_frameImage_eq_one (h_fix : frameImage s.val.val = frameImag
 /-- For admissible data with size parameter `b`, the powers `b ^ e` with `e ≤ 10 ^ 5 n ^ 9 f` are at
 most `τ = S.tailScale = b ^ (k f / 4)`. Here `n = ϱ + 1` is the number of frame vectors, `k` is the
 rank of `X₀` and `f` is the number of infinite places. -/
-lemma pow_le_tailScale [S.IsAdmissible] {e : ℕ} (he : e ≤ 10 ^ 5 * 𝔰.n ^ 9 * numInfPlaces E) :
+lemma pow_le_tailScale [S.HasLevelAndSizeBounds] {e : ℕ} (he : e ≤ 10 ^ 5 * 𝔰.n ^ 9 * numInfPlaces E) :
     S.b ^ e ≤ S.tailScale := by
   -- compare the exponents
   have h_exponent : (e : ℝ) ≤ 𝔰.k * numInfPlaces E / 4 := by
@@ -508,7 +490,7 @@ lemma pow_le_tailScale [S.IsAdmissible] {e : ℕ} (he : e ≤ 10 ^ 5 * 𝔰.n ^ 
 
 /-- For admissible data, the fourth power of `tailScale` `τ = b ^ (k f / 4)` is `b ^ (k f)`, where
 `k = 𝔰.k` and `f = numInfPlaces E` is the number of infinite places of `E`. -/
-lemma tailScale_pow_four [S.IsAdmissible] :
+lemma tailScale_pow_four [S.HasLevelAndSizeBounds] :
     S.tailScale ^ 4 = S.b ^ (𝔰.k * numInfPlaces E) := by
   rw [tailScale, ← rpow_mul_natCast (by linarith [S.thousand_le_b]), ← rpow_natCast]
   push_cast
@@ -516,10 +498,10 @@ lemma tailScale_pow_four [S.IsAdmissible] :
 
 /-- The ratio of `mainSecondMoment` to `identitySecondMoment` is at least `τ ^ 44 = b ^ (11 k f)`,
 where `τ = tailScale`. -/
-lemma tailScale_pow_mul_identitySecondMoment_le [S.IsAdmissible] :
+lemma tailScale_pow_mul_identitySecondMoment_le [S.HasLevelAndSizeBounds] :
     S.tailScale ^ 44 * S.identitySecondMoment ≤ S.mainSecondMoment := by
   rw [pow_mul _ 4 11, tailScale_pow_four, ← pow_mul']
-  exact IsAdmissible.mul_identitySecondMoment_le
+  exact HasLevelAndSizeBounds.mul_identitySecondMoment_le
 
 lemma two_le_M : 2 ≤ S.M := by simp [two_le_iff, Nat.Prime.ne_one, Nat.Prime.ne_zero]
 
@@ -527,20 +509,20 @@ lemma two_le_b : 2 ≤ S.b := by linarith [S.thousand_le_b]
 
 lemma b_pos : 0 < S.b := by linarith [S.thousand_le_b]
 
-lemma two_le_tailScale [S.IsAdmissible] : 2 ≤ S.tailScale :=
+lemma two_le_tailScale [S.HasLevelAndSizeBounds] : 2 ≤ S.tailScale :=
   two_le_b.trans (by simpa using pow_le_tailScale (S := S) (e := 1) NeZero.one_le)
 
-lemma one_le_tailScale [S.IsAdmissible] : 1 ≤ S.tailScale := one_le_two.trans two_le_tailScale
+lemma one_le_tailScale [S.HasLevelAndSizeBounds] : 1 ≤ S.tailScale := one_le_two.trans two_le_tailScale
 
 lemma identitySecondMoment_nonneg : 0 ≤ S.identitySecondMoment := by simp [identitySecondMoment]
 
 /-- Any exponent up to `11 k f` gives a power of `b` by which the identity second moment can be
 multiplied while staying below the main second moment. -/
-lemma pow_mul_identitySecondMoment_le_mainSecondMoment [S.IsAdmissible] {e : ℕ}
+lemma pow_mul_identitySecondMoment_le_mainSecondMoment [S.HasLevelAndSizeBounds] {e : ℕ}
     (he : e ≤ 11 * (𝔰.k * numInfPlaces E)) :
     S.b ^ e * S.identitySecondMoment ≤ S.mainSecondMoment :=
   (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ S.one_le_b he) identitySecondMoment_nonneg).trans
-    IsAdmissible.mul_identitySecondMoment_le
+    HasLevelAndSizeBounds.mul_identitySecondMoment_le
 
 lemma mainSecondMoment_nonneg : 0 ≤ S.mainSecondMoment :=
   div_nonneg (sq_nonneg _) (mul_pos S.besselDegree_pos (mass_pos ..)).le
@@ -553,7 +535,7 @@ lemma pairCountScale_pos : 0 < S.pairCountScale := by
 
 /-- For a natural number `C ≤ 10 ^ 5`, `C * 𝔰.n ^ 2 ≤ 𝔰.n ^ 3`. This holds because the filling data
 `S` forces `𝔰.n ≥ 10 ^ 5`. -/
-lemma mul_sq_le_cube (S : Filling E 𝔰) {C : ℕ} (hC : C ≤ 10 ^ 5) : C * 𝔰.n ^ 2 ≤ 𝔰.n ^ 3 := by
+lemma mul_sq_le_cube (S : BesselSeriesData E 𝔰) {C : ℕ} (hC : C ≤ 10 ^ 5) : C * 𝔰.n ^ 2 ≤ 𝔰.n ^ 3 := by
   rw [pow_succ' _ 2]
   exact Nat.mul_le_mul_right _ (hC.trans (S.ten_pow_five_le_varrho.trans 𝔰.ϱ.le_succ))
 
@@ -561,7 +543,7 @@ lemma mul_sq_le_cube (S : Filling E 𝔰) {C : ℕ} (hC : C ≤ 10 ^ 5) : C * �
 point `y` has both `y` and `γ⁻¹ y` in `boxedPoints`. Then the products of the frame vectors with
 their images under `γ`, the entries of `S.frameProducts γ`, have absolute value at most
 `b ^ (134 n)`, `n = ϱ + 1`, at every infinite place `w`. -/
-lemma IsNear.norm_frameProducts_le [S.IsAdmissible] (w : InfinitePlace E)
+lemma IsNear.norm_frameProducts_le [S.HasLevelAndSizeBounds] (w : InfinitePlace E)
     (i j : Fin (𝔰.ϱ + 1)) (h_near : S.IsNear γ) :
     ‖Φ w (S.frameProducts γ i j)‖ ≤ S.b ^ (134 * 𝔰.n) := by
   obtain ⟨y, hy, hy'⟩ := h_near
@@ -584,7 +566,7 @@ lemma IsNear.norm_frameProducts_le [S.IsAdmissible] (w : InfinitePlace E)
 /-- For admissible data with size parameter `b = S.b` and a near term `γ` (see `IsNear`), the
 leading minors of the matrix `S.frameProducts γ` of products of the frame with its image under `γ`
 have squared absolute value at most `b ^ (270 n²)`, `n = ϱ + 1`, at every infinite place `w`. -/
-lemma IsNear.norm_map_leadingMinor_sq_le [S.IsAdmissible] (l : Fin (𝔰.ϱ + 1 + 1))
+lemma IsNear.norm_map_leadingMinor_sq_le [S.HasLevelAndSizeBounds] (l : Fin (𝔰.ϱ + 1 + 1))
     (w : InfinitePlace E) (h_near : S.IsNear γ) :
     ‖Φ w (leadingMinor (S.frameProducts γ) l)‖ ^ 2 ≤ S.b ^ (270 * 𝔰.n ^ 2) := by
   have hb : 0 < S.b := b_pos
@@ -602,11 +584,11 @@ lemma IsNear.norm_map_leadingMinor_sq_le [S.IsAdmissible] (l : Fin (𝔰.ϱ + 1 
   grw [h_det, hl, ← pow_add, ← pow_mul]
   exact pow_le_pow_right₀ S.one_le_b h_exponent
 
-/-- Under `S.IsAdmissible`, if `γ` is a term over `(c, r, c')` and `u` is a term over `(c, r', d)`
+/-- Under `S.HasLevelAndSizeBounds`, if `γ` is a term over `(c, r, c')` and `u` is a term over `(c, r', d)`
 with the same frame image `frameImage γ = frameImage u`, then `r⁻¹ * r'` lies in
 `S.reducedImage besselS`, the reduced image of the Bessel subgroup. So `r` and `r'` lie in one left
 coset of it. -/
-lemma termsOver.inv_mul_mem_reducedImage [S.IsAdmissible] (hγ : γ ∈ S.termsOver c r c')
+lemma termsOver.inv_mul_mem_reducedImage [S.HasLevelAndSizeBounds] (hγ : γ ∈ S.termsOver c r c')
     {r' : S.ResidueGL} {d : S.Classes} (hu : u ∈ S.termsOver c r' d)
     (h_same_frame : frameImage γ.val.val = frameImage u.val.val) :
     r⁻¹ * r' ∈ S.reducedImage besselS := by
@@ -616,10 +598,10 @@ lemma termsOver.inv_mul_mem_reducedImage [S.IsAdmissible] (hγ : γ ∈ S.termsO
     rw [hm, hm', frameImage_translateByClassReps, frameImage_translateByClassReps, h_same_frame]
   exact ⟨m⁻¹ * m', mem_besselS_of_frameImage_eq_one (frameImage_inv_mul_eq_iff.2 h_eq), by simp⟩
 
-/-- Under `S.IsAdmissible`, let `γ ∈ S.termsOver c r c'` and `u ∈ S.termsOver c r d`. Suppose they
+/-- Under `S.HasLevelAndSizeBounds`, let `γ ∈ S.termsOver c r c'` and `u ∈ S.termsOver c r d`. Suppose they
 have the same `frameImage`, the image of the frame `(e₁, …, e_ϱ, z)`. Then `c' = d` and `γ⁻¹ * u`
 lies in `S.classUnipotent₀ c'`, the integral unipotent elements fixing every frame vector. -/
-lemma termsOver.eq_and_mem_classUnipotent₀ [S.IsAdmissible] (hγ : γ ∈ S.termsOver c r c')
+lemma termsOver.eq_and_mem_classUnipotent₀ [S.HasLevelAndSizeBounds] (hγ : γ ∈ S.termsOver c r c')
     {d : S.Classes} (hu : u ∈ S.termsOver c r d)
     (h_same_frame : frameImage γ.val.val = frameImage u.val.val) :
     c' = d ∧ γ⁻¹ * u ∈ S.classUnipotent₀ c' := by
@@ -638,7 +620,7 @@ lemma termsOver.eq_and_mem_classUnipotent₀ [S.IsAdmissible] (hγ : γ ∈ S.te
 
 /-- If `γ` is a term over `(c, r, c')`, so that `h_c⁻¹ γ h_c'` is integral, then the products of
 the frame with its image under `γ` are algebraic integers. -/
-lemma isIntegral_frameProducts [S.IsAdmissible] (hγ : γ ∈ S.termsOver c r c')
+lemma isIntegral_frameProducts [S.HasLevelAndSizeBounds] (hγ : γ ∈ S.termsOver c r c')
     (i j : Fin (𝔰.ϱ + 1)) : IsIntegral ℤ (S.frameProducts γ i j) := by
   -- the adelic entry is that of a product of two integral matrices
   have h_int : (S.latticeMiddle (𝔸f E)).frameGram (S.translateByClassReps c c' γ) i j ∈ Ô E :=
@@ -646,6 +628,6 @@ lemma isIntegral_frameProducts [S.IsAdmissible] (hγ : γ ∈ S.termsOver c r c'
       (termsOver.isIntMatrix_translateByClassReps hγ) _ _
   simpa [frameGram_translateByClassReps] using h_int
 
-end New.Filling
+end New.BesselSeriesData
 
 end

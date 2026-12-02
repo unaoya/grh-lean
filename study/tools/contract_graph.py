@@ -21,7 +21,7 @@ NODES = {
             ("③", "New.Parameters.norm_schurJet_jetSeries_le_of_charges"),
             ("A(a)", "New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top"),
             ("A(b)", "New.Data.signedIndexAtLe_projectedPoincare"),
-            ("B", "New.Data.exists_le_finrank_iSup_map_goodPoincare"),
+            ("B", "New.exists_few_translates_finrank_map_ge"),
             ("下界 C", "New.Data.integral_forms_long_of_signedIndexAtLe"),
             ("主不等式（上界の組み立てを含む）", "New.star_inequality")],
     "grh-compact": [("①", "norm_jet_le_of_isAdmissibleComb"),

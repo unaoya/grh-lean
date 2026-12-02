@@ -14,7 +14,7 @@ Notions from other files:
 * `GInf E ε` is `G(F_∞)`, one copy of `U(diag ε)` for each infinite place of `E`, and `New.G E ε` is
   the adelic group `G(F_∞) × G(𝔸_f)` of the hermitian space `V`. The group `𝔰.G₁` is the complex
   unitary group of `ϱ` hyperbolic planes, the positive form with basis `𝔰.κ` and a negative vector.
-* `S.Fits V l kw Y η fitScale fitChange`: the grading `Y` of `V` is standardly indexed, the Bessel system of the
+* `S.MatchesGradedSpace V l kw Y η fitScale fitChange`: the grading `Y` of `V` is standardly indexed, the Bessel system of the
   filling data `S` at each infinite place `v` has type `(l v, kw v)`, the kernel `typeKernel l ε` is
   idempotent, and the finite part of `V.x` is described by `S` and the central element `η`.
 * `Y.besselGroup` is `R = U ⋊ H`, with `U = Y.unipotent` and `H` the unitary group of `κ`, embedded
@@ -76,11 +76,13 @@ def unitSignEquiv (n : Type) [Fintype n] [DecidableEq n] :
 lemma coe_unitSignEquiv {n : Type} [Fintype n] [DecidableEq n] (u : USign (1 : n → ℤˣ)) :
     (unitSignEquiv n u : GL n ℂ) = u := rfl
 
-namespace Filling.Fits
+namespace BesselSeriesData.MatchesGradedSpace
+
+open New.Filling
 
 open RealPlace DiscreteSeries
 
-variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : Filling E 𝔰}
+variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : BesselSeriesData E 𝔰}
   {ε : 𝔰.BesselIndex → ℤˣ} {l : InfinitePlace E → HCParam ε}
   {kw : InfinitePlace E → ℕ → ℕ} {V : Space E 𝔰.BesselIndex ε}
   {Y : Grading V S.N 𝔰.κ (2 * 𝔰.ϱ + 1)} {η : Gf E 𝔰.κ}
@@ -91,31 +93,36 @@ variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : Filling E 𝔰}
 /-- The homomorphism that takes a real point of the group of `V` to the components at the infinite
 places (`S.adelicToInf`) of its image in the adelic group of `S` (`h.adelicEquiv`). At each place it
 is a conjugation that carries `U(diag ε)` onto `G₁`. -/
-def realCoords (h : S.Fits V l kw Y η fitScale fitChange) : GInf E ε →* InfinitePlace E → 𝔰.G₁ :=
+def realCoords
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) : GInf E ε →* InfinitePlace E → 𝔰.G₁ :=
   S.adelicToInf.comp (h.adelicEquiv.toMonoidHom.comp (MonoidHom.inl _ _))
 
 /-- The homeomorphism `realHomeomorph` turns left translation by `s` into left translation by
 `realCoords s`. -/
-lemma realCoords_mul_realHomeomorph (h : S.Fits V l kw Y η fitScale fitChange) (s y : GInf E ε) :
+lemma realCoords_mul_realHomeomorph
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (s y : GInf E ε) :
     h.realCoords s * h.realHomeomorph y = h.realHomeomorph (s * y) :=
   (h.realHomeomorph_mul (s, 1) (y, 1)).symm
 
 /-- The map `realCoords` as a homeomorphism: it is `realHomeomorph` followed by right multiplication
 by the inverse of its value at one. -/
-def realCoordsHomeomorph (h : S.Fits V l kw Y η fitScale fitChange) : GInf E ε ≃ₜ (InfinitePlace E → 𝔰.G₁) :=
+def realCoordsHomeomorph
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) : GInf E ε ≃ₜ (InfinitePlace E → 𝔰.G₁) :=
   h.realHomeomorph.trans (Homeomorph.mulRight (h.realHomeomorph 1)⁻¹)
 
-lemma coe_realCoordsHomeomorph (h : S.Fits V l kw Y η fitScale fitChange) :
+lemma coe_realCoordsHomeomorph (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) :
     ⇑h.realCoordsHomeomorph = h.realCoords := by
   simp [funext_iff, realCoordsHomeomorph, mul_inv_eq_iff_eq_mul, realCoords_mul_realHomeomorph]
 
-lemma isEmbedding_realCoords (h : S.Fits V l kw Y η fitScale fitChange) : Topology.IsEmbedding h.realCoords := by
+lemma isEmbedding_realCoords
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) : Topology.IsEmbedding h.realCoords := by
   simpa only [coe_realCoordsHomeomorph] using h.realCoordsHomeomorph.isEmbedding
 
 /-- Let `g` lie in `Y.unipotent`, the adelic unipotent group of the grading `Y` of `V`. Carry `g` to
 the adelic unitary group of `S` by `h.adelicEquiv`. Then its component in `G₁` at each infinite
 place `v` lies in `besselU`, the block upper unitriangular subgroup of `G₁`. -/
-lemma adelicToInf_mem_besselU (h : S.Fits V l kw Y η fitScale fitChange) {g : New.G E ε} (hg : g ∈ Y.unipotent)
+lemma adelicToInf_mem_besselU
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {g : New.G E ε} (hg : g ∈ Y.unipotent)
     (v : InfinitePlace E) :
     S.adelicToInf (h.adelicEquiv g) v ∈ besselU :=
   -- The diagonal change of basis at `v` keeps a matrix unitriangular.
@@ -127,7 +134,8 @@ hypothesis `h`), so that `h.adelicEquiv` identifies the adelic unitary group `Ne
 that of `S`. A point `g` with trivial finite part lies in the unipotent group `Y.unipotent` if, at
 each infinite place, the component in `G₁` (`adelicToInf`) of its image under `h.adelicEquiv` lies
 in `besselU`, the block upper unitriangular subgroup of `G₁`. -/
-lemma mem_unipotent_of_snd_eq_one (h : S.Fits V l kw Y η fitScale fitChange) {g : New.G E ε} (h_fin : g.2 = 1)
+lemma mem_unipotent_of_snd_eq_one
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {g : New.G E ε} (h_fin : g.2 = 1)
     (h_inf : ∀ v : InfinitePlace E, S.adelicToInf (h.adelicEquiv g) v ∈ besselU) :
     g ∈ Y.unipotent := by
   refine h.mem_unipotent_iff_mem_besselU.mpr (mem_besselU.2 fun a b hab ↦ Prod.ext ?_ ?_)
@@ -148,7 +156,7 @@ lemma mem_unipotent_of_snd_eq_one (h : S.Fits V l kw Y η fitScale fitChange) {g
 the definite form on `𝔰.κ`, embedded by `Y.inclX`. The component in `G₁` at `v` of the adelic point
 `(s, 1) * (Y.inclX a)⁻¹` is `realCoords s v`, the component of `(s, 1)`, times the inverse of the
 component `a.1 v` of `a`, embedded in `G₁` by `embedH`. -/
-lemma adelicToInf_mul_inv_inclX (h : S.Fits V l kw Y η fitScale fitChange) (s : GInf E ε)
+lemma adelicToInf_mul_inv_inclX (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (s : GInf E ε)
     (a : New.G E (1 : 𝔰.κ → ℤˣ)) (v : InfinitePlace E) :
     S.adelicToInf (h.adelicEquiv ((s, 1) * (Y.inclX a)⁻¹)) v =
       h.realCoords s v * (embedH (unitSignEquiv 𝔰.κ (a.1 v)))⁻¹ := by
@@ -158,7 +166,7 @@ lemma adelicToInf_mul_inv_inclX (h : S.Fits V l kw Y η fitScale fitChange) (s :
 
 /-- The components at the infinite places of an element `s` of `R(F_∞)`: the pair of the component
 of `s` in `G₁` and of its Levi part in `U(κ)`. -/
-def besselRealToPi (h : S.Fits V l kw Y η fitScale fitChange) :
+def besselRealToPi (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) :
     Y.besselReal →* InfinitePlace E → 𝔰.besselGraph :=
   .mk' (fun s v ↦ ⟨(h.realCoords s v, unitSignEquiv 𝔰.κ ((Y.leviPart ⟨(s.1, 1), s.2⟩).1 v)), by
       rw [Shape.mem_besselGraph_iff_mul_inv_mem, ← h.adelicToInf_mul_inv_inclX]
@@ -174,16 +182,19 @@ def besselRealToPi (h : S.Fits V l kw Y η fitScale fitChange) :
         exact map_mul _ _ _
 
 /-- The component in `G₁` at `v` of `besselRealToPi s` is that of `s`. -/
-lemma besselRealToPi_apply_fst (h : S.Fits V l kw Y η fitScale fitChange) (s : Y.besselReal) (v : InfinitePlace E) :
+lemma besselRealToPi_apply_fst
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (s : Y.besselReal) (v : InfinitePlace E) :
     (h.besselRealToPi s v).val.fst = h.realCoords s v := rfl
 
 /-- The component in `U(κ)` at `v` of `besselRealToPi s` is that of the Levi part of `s`. -/
-lemma besselRealToPi_apply_snd (h : S.Fits V l kw Y η fitScale fitChange) (s : Y.besselReal) (v : InfinitePlace E) :
+lemma besselRealToPi_apply_snd
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (s : Y.besselReal) (v : InfinitePlace E) :
     (h.besselRealToPi s v).val.snd =
       unitSignEquiv 𝔰.κ ((Y.leviPart ⟨(s.val, 1), s.property⟩).fst v) := rfl
 
 /-- The map `besselRealToPi` is continuous, as both components at each place are. -/
-lemma continuous_besselRealToPi (h : S.Fits V l kw Y η fitScale fitChange) : Continuous h.besselRealToPi := by
+lemma continuous_besselRealToPi
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) : Continuous h.besselRealToPi := by
   have h_coords : Continuous h.realCoords := h.isEmbedding_realCoords.continuous
   have h_levi : Continuous fun s : Y.besselReal ↦ Y.leviPart ⟨(s.1, 1), s.2⟩ :=
     Y.continuous_leviPart.comp (by fun_prop)
@@ -199,7 +210,7 @@ lemma continuous_besselRealToPi (h : S.Fits V l kw Y η fitScale fitChange) : Co
 `besselRealToPi` is surjective: it maps `Y.besselReal`, the real points of the Bessel group
 `R = U ⋊ H` of `Y`, onto the product over the infinite places of the local Bessel group
 `𝔰.besselGraph`. -/
-lemma besselRealToPi_surjective (h : S.Fits V l kw Y η fitScale fitChange) :
+lemma besselRealToPi_surjective (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) :
     Function.Surjective h.besselRealToPi := by
   -- Take the real point `s` of `G` and the real point `a` of `H` with the given components. Then
   -- `s a⁻¹` lies in `U` at each place, so `s` lies in `R` and has the Levi part `a`.
@@ -224,7 +235,7 @@ lemma besselRealToPi_surjective (h : S.Fits V l kw Y η fitScale fitChange) :
 
 /-- The group `R(F_∞)` is the product of the groups `R` at the infinite places: `besselRealToPi` as
 an isomorphism of topological groups. -/
-def besselRealEquiv (h : S.Fits V l kw Y η fitScale fitChange) :
+def besselRealEquiv (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) :
     Y.besselReal ≃ₜ* (InfinitePlace E → 𝔰.besselGraph) :=
   -- The first components of the image are given by `realCoords`, an embedding of `G(F_∞)`.
   have h_emb : Topology.IsEmbedding h.besselRealToPi :=
@@ -239,7 +250,7 @@ with a product of copies of the local Bessel group `𝔰.besselGraph`. The latte
 `𝔰.besselGraphMeasure`, a product of Haar measures on its unipotent and Levi factors. For a real
 constant `c`, the integral of any `F` against the product of these measures is `c` times the
 integral of `F ∘ besselRealToPi` against the Haar measure `haar` of `Y.besselReal`. -/
-noncomputable def besselMeasureFactor (h : S.Fits V l kw Y η fitScale fitChange) : ℝ :=
+noncomputable def besselMeasureFactor (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) : ℝ :=
   let μ : Measure (InfinitePlace E → 𝔰.besselGraph) := Measure.pi fun _ ↦ 𝔰.besselGraphMeasure
   let ν : Measure (InfinitePlace E → 𝔰.besselGraph) := haar.map h.besselRealEquiv
   letI : MeasurableMul 𝔰.besselGraph := ContinuousMul.measurableMul
@@ -248,7 +259,7 @@ noncomputable def besselMeasureFactor (h : S.Fits V l kw Y η fitScale fitChange
   haarScalarFactor μ ν
 
 /-- Specification of the expression from `exists_integral_pi_eq`. -/
-lemma besselMeasureFactor_spec (h : S.Fits V l kw Y η fitScale fitChange) :
+lemma besselMeasureFactor_spec (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) :
     let c := h.besselMeasureFactor
     ∀ F : (InfinitePlace E → 𝔰.besselGraph) → ℂ,
       ∫ q : InfinitePlace E → 𝔰.besselGraph, F q
@@ -278,14 +289,14 @@ product of the two level primes and `ϖ = S.deltaE` is the chosen generator of t
 On `R(𝔸)` this is a character that is trivial on `H(𝔸)`; it extends `ψ_U` when the constant
 `c = Y.genericConst` of `ψ_U` satisfies `ȷ * c = -(M ϖ)⁻¹`, where `ȷ = WeilData.j` is the purely
 imaginary element of `E` fixed by the Weil data. -/
-def besselChar (h : S.Fits V l kw Y η fitScale fitChange) (r : New.G E ε) : ℂ :=
+def besselChar (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (r : New.G E ε) : ℂ :=
   stdAddChar E (toAdele (-(S.M * S.deltaE : E)⁻¹) * simpleRootSum (h.adelicEquiv r))
 
 /-- Suppose `V` fits `S`. Let `s` be a point of `GInf E ε = ∏_v U(diag ε)`, so that `(s, 1)` is the
 adelic point with infinite part `s` and trivial finite part, and let `g_v = realCoords s v` be its
 conjugate in the complex unitary group `G₁` at `v`. The inverse of `besselChar (s, 1)` is the
 product over `v` of `wave (-simpleRootSum g_v)`. -/
-lemma besselChar_inl_inv (h : S.Fits V l kw Y η fitScale fitChange) (s : GInf E ε) :
+lemma besselChar_inl_inv (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (s : GInf E ε) :
     (h.besselChar (s, 1))⁻¹ = ∏ v : InfinitePlace E, wave (-simpleRootSum (h.realCoords s v)) := by
   set x : S.G (𝔸 E) := h.adelicEquiv (s, 1) with hx
   set z : 𝔸 E := toAdele (-(S.M * S.deltaE : E)⁻¹) * simpleRootSum x with hz
@@ -313,7 +324,7 @@ coefficient of the discrete series of doubled Harish-Chandra parameter `l v`. It
 `g⁻¹ y` is the product of the formal degrees times the product of `(l v).dsCoeffInFrame` at
 `g_v⁻¹ y_v`, where `g_v` and `y_v` are the components of `g` and `y`, and `dsCoeffInFrame` is the
 coefficient carried from `U(diag ε)` to `G₁` by the fixed unitary matrix `UnitarySignFrame 𝔰 ε`. -/
-lemma conj_typeKernel (h : S.Fits V l kw Y η fitScale fitChange) (g y : GInf E ε) :
+lemma conj_typeKernel (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (g y : GInf E ε) :
     conj (typeKernel l ε (g⁻¹ * y)) = (∏ v : InfinitePlace E, ((l v).formalDegree : ℂ)) *
       ∏ v : InfinitePlace E, (l v).dsCoeffInFrame
         ((h.realHomeomorph g v)⁻¹ * h.realHomeomorph y v) := by
@@ -335,7 +346,8 @@ conjugate of `a`; the argument `0` is the exponent of the determinant twist. In 
 `weylBesselEquiv` this action is the transpose of the Kronecker product `kroneckerPi` of the unitary
 matrices `(S.besselSystem v).rep` by which `a⁻¹` acts on the values of the local Bessel
 functions. -/
-lemma weylBesselEquiv_conjWeylRep (h : S.Fits V l kw Y η fitScale fitChange) (a : GInf E (1 : 𝔰.κ → ℤˣ))
+lemma weylBesselEquiv_conjWeylRep
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (a : GInf E (1 : 𝔰.κ → ℤˣ))
     (ζ : WeylIndex 𝔰.κ kw → ℂ) :
     h.weylBesselEquiv (conjWeylRep kw 0 a ζ) = h.weylBesselEquiv ζ ᵥ*
       kroneckerPi fun v : InfinitePlace E ↦
@@ -349,7 +361,7 @@ lemma weylBesselEquiv_conjWeylRep (h : S.Fits V l kw Y η fitScale fitChange) (a
 
 /-- If `V` fits `S`, the product over the infinite places `v` of the formal degrees of the discrete
 series of parameters `l v` is not zero. -/
-lemma prod_formalDegree_ne_zero (h : S.Fits V l kw Y η fitScale fitChange) :
+lemma prod_formalDegree_ne_zero (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) :
     ∏ v : InfinitePlace E, ((l v).formalDegree : ℂ) ≠ 0 := by
   -- It is a factor of the conjugate of the value at one of the idempotent kernel.
   intro h_zero
@@ -367,7 +379,7 @@ of the integrands, in coordinates `S.BesselCoord`, is the product of the coeffic
 `(realHomeomorph g)⁻¹ * realHomeomorph (s * y)`, times the inverse of `besselChar` at `s`, times the
 tensor product of the `u v` moved by the Kronecker product `kroneckerPi` of the matrices `rep` of
 the inverse of the Levi part of `s`. -/
-lemma prod_besselIntegrand (h : S.Fits V l kw Y η fitScale fitChange) (g y : GInf E ε)
+lemma prod_besselIntegrand (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (g y : GInf E ε)
     (u : ∀ v : InfinitePlace E, EuclideanSpace ℂ (S.besselSystem v).Index) (s : Y.besselReal) :
     (fun i : S.BesselCoord ↦ ∏ v : InfinitePlace E,
       besselIntegrand (l v) (S.besselSystem v).rep (h.realHomeomorph g v) (u v)
@@ -386,7 +398,7 @@ lemma prod_besselIntegrand (h : S.Fits V l kw Y η fitScale fitChange) (g y : GI
 /-- The functional of the Bessel period obtained by pairing with the tensor of the local vectors.
 The scalar is the product of the local normalizations times the Haar factor divided by the
 product of the formal degrees. -/
-noncomputable def besselAverageFunctional (h : S.Fits V l kw Y η fitScale fitChange)
+noncomputable def besselAverageFunctional (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange)
     (a : InfinitePlace E → ℝ)
     (u : (v : InfinitePlace E) → EuclideanSpace ℂ (S.besselSystem v).Index) :
     (WeylIndex 𝔰.κ kw → ℂ) →ₗ[ℂ] ℂ :=
@@ -395,7 +407,7 @@ noncomputable def besselAverageFunctional (h : S.Fits V l kw Y η fitScale fitCh
   C • (dotProductBilin ℂ ℂ).flip w ∘ₗ h.weylBesselEquiv.toLinearMap
 
 /-- Period formula using the specified local Bessel averages. -/
-theorem besselFn_eq_integral_of_average (h : S.Fits V l kw Y η fitScale fitChange)
+theorem besselFn_eq_integral_of_average (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange)
     (a : InfinitePlace E → ℝ) (x : InfinitePlace E → 𝔰.G₁)
     (u : (v : InfinitePlace E) → EuclideanSpace ℂ (S.besselSystem v).Index)
     (h_int : ∀ v y, Integrable (besselIntegrand (l v) (S.besselSystem v).rep (x v) (u v) y)
@@ -428,7 +440,7 @@ theorem besselFn_eq_integral_of_average (h : S.Fits V l kw Y η fitScale fitChan
     h.prod_besselIntegrand g y u s
   have h_besselFn : S.besselFn .full (h.realHomeomorph y) = (∏ v, (a v : ℂ)) •
       fun i ↦ ∏ v, (∫ s, f v s ∂𝔰.besselGraphMeasure) (i v) := by
-    simp [funext_iff, Filling.besselFn, f, h_recover, h_eq, besselAverage, Finset.prod_mul_distrib]
+    simp [funext_iff, BesselSeriesData.besselFn, f, h_recover, h_eq, besselAverage, Finset.prod_mul_distrib]
   have h_integrable (v : InfinitePlace E) : Integrable (f v) 𝔰.besselGraphMeasure := by
     simpa [f, h_recover] using h_int v (h.realHomeomorph y v)
   have ht (ξ : WeylIndex 𝔰.κ kw → ℂ) : t ξ = C * h.weylBesselEquiv ξ ⬝ᵥ w := rfl
@@ -447,7 +459,7 @@ theorem besselFn_eq_integral_of_average (h : S.Fits V l kw Y η fitScale fitChan
           dotProduct_smul, dotProduct_mulVec, smul_eq_mul]
         field_simp [h.prod_formalDegree_ne_zero]
 
-end Filling.Fits
+end BesselSeriesData.MatchesGradedSpace
 
 end New
 

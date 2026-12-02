@@ -56,14 +56,33 @@ lemma summable_deductionAt [Fact p.Prime] [Fact d.Prime] :
     gcongr <;> exact min_le_left _ _
   · positivity
 
-/-- The deduction is `γ_p B` less the predicted divisibility. Here `d` is the prime of `ℚ(√-d)`, `p`
-the prime at which one counts, `pr e τ` the partner of the place `τ`, `κ τ h` the number of columns
-of height `h` at `τ`, `B` the number of boxes in the columns of height below `N`, and as usual
-`v(π_p) = piPrimeValuation d p`, `γ_p = gammaPrime d p`. -/
+/-- The deduction is the difference between the gain for all boxes and the predicted divisibility. -/
 lemma mul_tsum_deductionAt [Fact p.Prime] [Fact d.Prime] :
     piPrimeValuation d p * ∑' e : ℕ, deductionAt d p pr κ N e =
       gammaPrime d p * boxes κ N - predictedDivisibility d p pr κ N := by
   unfold predictedDivisibility
+  have h_decEq : (fun x y : Φ ↦ Classical.propDecidable (x = y)) = ‹DecidableEq Φ› := Subsingleton.elim _ _
+  rw [h_decEq]
+  ring
+
+/-- In positive-part form, the gain at each positive exponent is the sum of the excesses of the
+height-one columns and low boxes over the corresponding partner counts, less the weighted number of
+low columns. At a ramified prime the deduction at exponent zero remains. -/
+lemma predictedDivisibility_eq_posPart [Fact p.Prime] [Fact d.Prime] :
+    predictedDivisibility d p pr κ N =
+      let a (τ : Φ) : ℝ := heightOneColumns κ N τ
+      let a' (τ : Φ) : ℝ := lowColumnCount κ N τ
+      let l (τ : Φ) : ℝ := lowBoxCount κ N τ
+      piPrimeValuation d p * (∑' e : ℕ, if e ∈ positivePartnerExponents d p then
+          ∑ τ : Φ,
+            ((a τ / p ^ e - a (pr e τ) - a' (pr e τ))⁺ + (l τ / p ^ e - l (pr e τ))⁺ - a' τ / p ^ e)
+        else 0) -
+      if p = d then
+        1 / 2 * ∑ τ : Φ, (min (a τ) (a (pr 0 τ) + a' (pr 0 τ)) + a' τ + min (l τ) (l (pr 0 τ)))
+      else 0 := by
+  unfold predictedDivisibility
+  have h_decEq : (fun x y : Φ ↦ Classical.propDecidable (x = y)) = ‹DecidableEq Φ› := Subsingleton.elim _ _
+  rw [h_decEq]
   extract_lets a a' l
   -- `a`, `a'`, `l` count columns of height one, low columns and their boxes. `zerothTerm` is the
   -- count at `e = 0`. Term by term, `u - min (u, u') = (u - u')₊`.

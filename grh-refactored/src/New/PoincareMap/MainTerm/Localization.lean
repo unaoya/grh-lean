@@ -30,14 +30,16 @@ integral at the infinite places.
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open NumberField MeasureTheory Matrix ENNReal Fintype Floors FloorGroups Function
   ComplexOrder SemilocalField Measure Filter Complex Set
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape}
 
-variable {S : Filling E 𝔰} {T : Finset (FinPlace E)} [T.StarStable] {x : S.GFin}
+variable {S : BesselSeriesData E 𝔰} {T : Finset (FinPlace E)} [T.StarStable] {x : S.GFin}
 
 /-! ### Global against local: levels, moduli and characters -/
 
@@ -70,7 +72,8 @@ lemma toPlaces_translateByClassReps_weylElem_mul {σ : (S.ratMiddle E).G} {p : �
   rfl
 
 variable [P : IntegralPlace (LocProd T)]
-  {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5)}
+  {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+    (finitePlaceHyperbolicPairs 𝔰)}
 
 /-- Let `F` be a filling datum at `T` (`hF`): a large lattice datum on the completions at `T` whose
 modulus `F.levelUnit` is the component of `M = p₀p₁ = S.ideleM`. Let `M⁻¹` be integral off `T`
@@ -167,7 +170,7 @@ exactly one in each of the cosets `u 𝖴_c(M)` and `u' 𝖴_c'(M)` for which `u
 `cosetAmplitude` of the amplitudes of the terms `u γ u'⁻¹` is the sum, over the pairs of
 representatives that give a term `δ`, of the orbital integrals `∫ W(y) ⊗ W(δ⁻¹ y)^* dy`. -/
 lemma hasSum_besselOrbitalIntegral_cosetAmplitude [WeilData E]
-    [S.IsAdmissible] {side : FullOrCut} {σ : S.G E}
+    [S.HasLevelAndSizeBounds] {side : FullOrCut} {σ : S.G E}
     (hσ : σ ∈ floorGroup 𝔰.ϱ) (p : ℕ → Eˣ) {c c' : S.Classes} {s : S.ResidueGL} {ι ι' : Type}
     {r : ι → S.G E} {r' : ι' → S.G E} (hr : ∀ w : ι, r w ∈ besselU) (hr' : ∀ w : ι', r' w ∈ besselU)
     (r_inj : Injective r) (r'_inj : Injective r')
@@ -265,14 +268,14 @@ noncomputable def IsFillingData.integralOffCosetRepresentative {k : ℕ}
 
 /-- Let `F` be a filling datum at `T` (`hF`): a large lattice datum on the completions at `T` whose
 modulus `F.levelUnit` is the component of `M = p₀p₁ = S.ideleM`. Let `M⁻¹` be integral off `T`
-(`hM_inv`). Let `S` satisfy the standing hypotheses `New.Filling.IsAdmissible`, let 𝖴 = `besselU` be
+(`hM_inv`). Let `S` satisfy the standing hypotheses `New.BesselSeriesData.HasLevelAndSizeBounds`, let 𝖴 = `besselU` be
 the group of block upper unitriangular isometries, and put `K(M) = F.congruenceSubgroup` and
 `𝖴_c(M) = S.classUnipotent c`. The translate `S.translateByClassReps c c u = h_c⁻¹ u h_c`, read at
 `T`, matches the cosets `u 𝖴_c(M)` of the points `u` of 𝖴 over `E` whose translate is integral off
 `T` with the cosets of `𝖴 ∩ K(M)` in 𝖴 at `T`. This is stated by a list `r` of rational
 representatives, one for each coset at `T`. -/
 lemma IsFillingData.integralOffCosetRepresentative_spec [hF : S.IsFillingData T F]
-    [hM_inv : Fact (S.ideleM⁻¹.val ∈ integralOff T)] [S.IsAdmissible] {k : ℕ}
+    [hM_inv : Fact (S.ideleM⁻¹.val ∈ integralOff T)] [S.HasLevelAndSizeBounds] {k : ℕ}
     (basis : Module.Basis (Fin k) ℤ (𝓞 E)) (c : S.Classes) :
     let r := IsFillingData.integralOffCosetRepresentative basis c (F := F)
     Injective r ∧
@@ -383,11 +386,11 @@ fixing the `ϱ` hyperbolic pairs and `h_c⁻¹ γ h_c'` integral off `T`. Let `x
 projections to `T` of `h_c⁻¹ γ h_c'` and of the integral point `k`, and `k̄` the reduction of `k`.
 The Kloosterman sum `F.kloostermanSum x s` is the sum of `χ(u) conj χ(u')` over the cosets `u`, `u'`
 in `𝖴 / (𝖴 ∩ K(M))` at `T` with `u⁻¹ x u' ∈ s K(M)`, where `χ` is the character of 𝖴 = `besselU`.
-Then the orbit sum `New.Filling.cosetAmplitude` of `γ` over `(c, k̄, c')` is this sum times the
+Then the orbit sum `New.BesselSeriesData.cosetAmplitude` of `γ` over `(c, k̄, c')` is this sum times the
 orbital integral of `γ` at the infinite places, for the full or the cut Bessel function
 `S.besselFn side`. -/
 theorem IsFillingData.cosetAmplitude_eq_kloostermanSum_smul [hF : S.IsFillingData T F]
-    [hM_inv : Fact (S.ideleM⁻¹.val ∈ integralOff T)] [S.IsAdmissible] {side : FullOrCut}
+    [hM_inv : Fact (S.ideleM⁻¹.val ∈ integralOff T)] [S.HasLevelAndSizeBounds] {side : FullOrCut}
     {σ : S.G E} {p : ℕ → Eˣ} {c c' : S.Classes} (k : S.latticeStabilizer) (hσ : σ ∈ floorGroup 𝔰.ϱ)
     (hp : ∀ a : Fin 𝔰.ϱ, (p a)⁻¹.val ∈ ratIntegralOff T)
     (h_off : S.IsIntegralOff T (S.translateByClassReps c c' (weylElem 𝔰.ϱ p * σ))) :
@@ -464,10 +467,10 @@ the cosets `a`, `b` of `Z.Cosets` satisfy `k⁻¹ a b⁻¹ ∈ K(M)`. Let `q` an
 powers of the `P.modulus (q i)`, `i < ϱ`. Then `F.scaledOrbitalIntegral Z q l⁻¹` is `κ` times the
 orbital integral of the finite Bessel vector of `Z` at `w_q l`. Its entry `(a, b)` times the
 integral `New.besselOrbitalIntegral` of `γ` at the infinite places is `κ` times the measure of
-`K(M)` times the orbit sum `New.Filling.cosetAmplitude` of `γ` over `(c, k̄, c')`, with `k̄` the
+`K(M)` times the orbit sum `New.BesselSeriesData.cosetAmplitude` of `γ` over `(c, k̄, c')`, with `k̄` the
 reduction of `k`. -/
 theorem IsFillingData.scaledOrbitalIntegral_smul_eq_cosetAmplitude [hF : S.IsFillingData T F]
-    [hM_inv : Fact (S.ideleM⁻¹.val ∈ integralOff T)] [S.IsAdmissible] {side : FullOrCut}
+    [hM_inv : Fact (S.ideleM⁻¹.val ∈ integralOff T)] [S.HasLevelAndSizeBounds] {side : FullOrCut}
     {σ : S.G E} {p : ℕ → Eˣ} {c c' : S.Classes} {Z : F.IntermediateGroup} {k : S.latticeStabilizer}
     (hσ : σ ∈ floorGroup 𝔰.ϱ) (hp : ∀ a : Fin 𝔰.ϱ, (p a)⁻¹.val ∈ ratIntegralOff T)
     (h_off : S.IsIntegralOff T (S.translateByClassReps c c' (weylElem 𝔰.ϱ p * σ))) {a b : Z.Cosets}
@@ -486,4 +489,4 @@ theorem IsFillingData.scaledOrbitalIntegral_smul_eq_cosetAmplitude [hF : S.IsFil
     IntegralPlace.IsLargeLatticeData.besselOrbitalIntegral_besselVector_apply Z _ hab, smul_assoc,
     hF.cosetAmplitude_eq_kloostermanSum_smul k hσ hp h_off]
 
-end New.Filling
+end New.BesselSeriesData

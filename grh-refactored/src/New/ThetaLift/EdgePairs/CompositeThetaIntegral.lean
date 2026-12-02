@@ -1,7 +1,7 @@
 module
 
 public import Lib.Weil.CompactLift.DefiniteThetaLift
-public import New.ThetaLift.EdgePairs.Evaluation
+public import New.ThetaLift.EdgePairs.Evaluation -- shake: keep
 
 /-!
 # Theta integrals for composites of two lifts

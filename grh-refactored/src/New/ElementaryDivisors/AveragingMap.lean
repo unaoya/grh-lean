@@ -109,7 +109,6 @@ lemma frobContraction_evalAtOne (r ℓ : ℕ) (z : O) :
   simp [frobContraction, tensorDual_evalAtOne, ← h_one, ev]
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.sum in
 /-- Let `T` be a Frobenius cycle, with ring maps `T.embedding j : W →+* O` for the letters
 `j ∈ ℤ/N`, and let `ρ(g) = T.letterRep n g` be the matrix of `g ∈ GL_k(W)` on polynomials of degree
 `n` in each of `N` groups of `k` variables. For a family `ψ` of factors,

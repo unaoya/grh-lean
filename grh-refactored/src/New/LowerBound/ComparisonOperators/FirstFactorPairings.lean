@@ -24,19 +24,11 @@ variable (ϑ : D.Twist)
 
 /-! ### The first factors -/
 
-/-- The constant `c″ ≠ 0` that makes the vectors `c″ Υ_{ϑ,i} (h)` integral away from `Q`, and small
-for `ϑ = 1`. Here `Υ_{ϑ,i}` is `leftSideSeries`, a theta kernel times a class sum of theta kernels
-formed from the choice `i`. The constant depends neither on the twist nor on the choice. -/
-def firstFactorScale : ℂ := leftSideSeriesScale j
-
-lemma firstFactorScale_ne_zero : firstFactorScale j ≠ 0 :=
-  leftSideSeriesScale_ne_zero j
-
 /-- The first factor `φ″_{ϑ,i}`, the complex conjugate of `c″ Υ_{ϑ,i}`, where `Υ_{ϑ,i}`
-(`leftSideSeries`) is a function on the finite points of `U(V″)` and `c″ = firstFactorScale j`. -/
+(`leftSideSeries`) is a function on the finite points of `U(V″)` and `c″ = leftSideSeriesScale j`. -/
 def firstFactor (bases : D.ShortRowBases) (i : ChoiceIndex j) (h : Gf D.E (FirstFactorIndex j)) :
     WeylIndex (FirstFactorIndex j) (untwistedDescentPair j).colsPlus → ℂ :=
-  star (firstFactorScale j • leftSideSeries (bases := bases) ϑ j i h)
+  star (leftSideSeriesScale j • leftSideSeries (bases := bases) ϑ j i h)
 
 /-- The theta series `Ξ_{ϑ,i} (g) = ⟨φ″_{ϑ,i}, θ″_{ϑ,Λ} (g, ·)⟩` on `U(W_j)`. It is the sum
 (`kernelClassSum`) over the classes `h` of level `J_Λ` of the theta kernel `θ″_{ϑ,Λ}` of
@@ -49,12 +41,12 @@ def firstFactorPairing (bases : D.ShortRowBases) (i : ChoiceIndex j) (g : G D.E 
 /-- The series `Ξ_{ϑ,i}` is `c″` times the left side `thirdExchangeLeftSide` of the third exchange,
 the class sum over `U(V″)` whose multiple by a number is the twist-free function `choiceFn`. -/
 lemma firstFactorPairing_eq_mul_thirdExchangeLeftSide (bases : D.ShortRowBases) (i : ChoiceIndex j) (g : G D.E (D.signsW j)) :
-    firstFactorPairing (bases := bases) j ϑ i g = firstFactorScale j * thirdExchangeLeftSide (bases := bases) ϑ j i g := by
+    firstFactorPairing (bases := bases) j ϑ i g = leftSideSeriesScale j * thirdExchangeLeftSide (bases := bases) ϑ j i g := by
   have h_rows : Matrix.fromCols 1 0 * (splittingV j ϑ).stackOverGenScalar i.1 = i.1 := by
     -- `erw`, since `stackOverGenScalar` is a `fromRows` only up to unfolding
     erw [Matrix.fromCols_mul_fromRows, Matrix.zero_mul, Matrix.one_mul, add_zero]
   have h_star : (fun h : Gf D.E (FirstFactorIndex j) ↦ star (firstFactor (bases := bases) j ϑ i h)) =
-      fun h ↦ firstFactorScale j • leftSideSeries (bases := bases) ϑ j i h := funext fun h ↦ star_star _
+      fun h ↦ leftSideSeriesScale j • leftSideSeries (bases := bases) ϑ j i h := funext fun h ↦ star_star _
   rw [thirdExchangeLeftSide_eq_kernelClassSum (bases := bases) ϑ j h_rows, firstFactorPairing]
   -- rewrite by `h_star` with `congrArg`, as the motive of `rw` is not type correct
   exact (congrArg (kernelClassSum (D.descentPair ϑ j) (firstFactorChar ϑ j) _ _ · g) h_star).trans

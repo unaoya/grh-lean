@@ -15,7 +15,7 @@ for the residue group indexed by prime and then by place.
 
 namespace New.Data
 
-open Module Submodule Filling Fintype
+open Module Submodule Filling BesselSeriesData Fintype
 
 variable {P : Parameters} (D : Data P)
 

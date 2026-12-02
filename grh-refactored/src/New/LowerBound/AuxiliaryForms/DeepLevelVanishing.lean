@@ -23,7 +23,7 @@ lemma New.Data.norm_gridLevelGen {P : Parameters} (D : Data P)
     (w : NumberField.InfinitePlace D.E) : ‖Φ w D.gridLevelGen.val‖ = √D.M ^ D.natB := by
   have h_sq : ‖Φ w D.piM‖ ^ 2 = D.M := by
     simpa [sq] using congrArg (fun a : NumberField.RingOfIntegers D.E ↦ ‖Φ w a‖) D.piM_mul_star
-  simp [← h_sq]
+  simp [gridLevelGen_eq, ← h_sq]
 
 private lemma New.Data.isSteep_gridRestriction {P : Parameters} (D : Data P)
     (w : D.Φ) :

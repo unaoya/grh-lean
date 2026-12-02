@@ -29,7 +29,7 @@ of `(X, X)`. Put `L_*(-k) = L_*(k)⁻¹`.
    (`ramifiedThetaVanishes_of_normalizedEqualRankPeriod_eq_zero`). Vanishing descends along the `2 k + 1`
    planes to `(J, 0)` (`RamifiedThetaVanishes.of_add_planes`, which uses the functional equation of
    `L`). But there the integral of the vacuum is a volume, not zero.
-2. The identity used twice (`exists_normalizedEqualRankPeriod_sq_eq`). Fix `v` for `(Y, Y)`. The identity
+2. The identity used twice (`normalizedEqualRankPeriod_sq_eq`). Fix `v` for `(Y, Y)`. The identity
    for `(J, J, 0)` gives `y` such that `I(y)` is a constant `c₁` times a volume, with
    `B |c₁| ^ 2 = L_*(k) r_Y(v)`. The identity for `(J, 0, J)`, with `y` on the right, gives a number
    `ξ` and `c₂` with `C |c₂| ^ 2 = L_*(-k) r_Y(v)`. Integrating the theta kernel of `y` over both
@@ -333,37 +333,36 @@ lemma exists_sourceThetaPeriod_from_zeroPartner (μ : InfinitePlace E → ℤ) {
   simpa [thetaIntegral, pairTheta_target_zero, Z, h_value, quotMeasure_real_univ_eq_one_of_isEmpty]
     using h_identity
 
-/-- The exchange identity used twice. Let `J` be positive definite of rank `2 k` and `v` a Schwartz
-vector for `(H ⊕ J, H ⊕ J)`, with `H` a hyperbolic plane. As `𝔠` runs through the tame characters of
-weight `μ`, the square of the equal rank ratio `|I(v)(1)| ^ 2 / L_*(k + 1)` is one number `D`. Here
-`I(v)` is the theta integral `ramifiedThetaIntegral` with real part `v` and the function `χ⁻¹(det)` at the
-ramified places, `χ = 𝔠.semilocalChar`, and `L_*(e) = ∏_{w ∈ S} q_w ^ (e ^ 2) ∏_{1 ≤ i ≤ e} |L^S(i,
-ν)| ^ 2` for `ν = 𝔠.character` and `S = 𝔠.ramifiedPlaces`. -/
-lemma exists_normalizedEqualRankPeriod_sq_eq (μ : InfinitePlace E → ℤ) {k : ℕ} (hm : card m = 2 * k)
+/-- For a fixed Schwartz vector on the space with one hyperbolic plane added, the square of the
+normalized equal-rank period is the same at any two tame characters of the given weight.
+This is the constancy expressed by `exists_normalizedEqualRankPeriod_sq_eq`. -/
+lemma normalizedEqualRankPeriod_sq_eq (μ : InfinitePlace E → ℤ) {k : ℕ} (hm : card m = 2 * k)
     (J : Space E m 1)
     {v : PairFock E (Sum.elim (hyperbolicSigns Unit) (1 : m → ℤˣ))
       (Sum.elim (hyperbolicSigns Unit) (1 : m → ℤˣ))}
-    (hv : IsSchwartzVector v) :
-    ∃ D : ℝ, ∀ 𝔠 : SplitTameChar E μ, normalizedEqualRankPeriod (hyperbolicSum Unit J) 𝔠 v ^ 2 = D := by
+    (hv : IsSchwartzVector v) (𝔠₁ 𝔠₂ : SplitTameChar E μ) :
+    normalizedEqualRankPeriod (hyperbolicSum Unit J) 𝔠₁ v ^ 2 =
+      normalizedEqualRankPeriod (hyperbolicSum Unit J) 𝔠₂ v ^ 2 := by
   let ratio (𝔠 : SplitTameChar E μ) : ℝ := normalizedEqualRankPeriod (hyperbolicSum Unit J) 𝔠 v
   obtain ⟨B, y, hy, h_exch₁⟩ := ramifiedThetaIntegral_eq_constant_from_zeroPartner μ hm J hv
   obtain ⟨C, ξ, h_exch₂⟩ := exists_sourceThetaPeriod_from_zeroPartner μ hm J hv hy
-  refine ⟨B * C * ‖ξ‖ ^ 2, fun 𝔠 ↦ ?_⟩
-  -- Both identities concern the theta kernel of `f`, integrated once over each group.
-  let rankCharacter : AutChar E := rankTwist 𝔠.character⁻¹ m
-  let f : 𝒮 (J.hom J) := localDatum J J y (stdColDatum 𝔠.semilocalChar 1) 𝔠.readsAt
-  obtain ⟨c₁, hc₁, h_target⟩ : ∃ c₁ : ℂ, B * ‖c₁‖ ^ 2 = lValueProdInt 𝔠 k * ratio 𝔠 ∧
-      ∀ g : G E 1, ramifiedThetaIntegral J J 𝔠 y (stdColDatum 𝔠.semilocalChar 1) g = c₁ := h_exch₁ 𝔠
-  obtain ⟨c₂, hc₂, h_source⟩ : ∃ c₂ : ℂ, C * ‖c₂‖ ^ 2 = lValueProdInt 𝔠 (-k) * ratio 𝔠 ∧
-      ∀ g : G E 1, ξ = c₂ * ∫ h, pairTheta J J rankCharacter rankCharacter f (h, g) ∂J.quotMeasure := h_exch₂ 𝔠
-  have h_prod : ξ = c₂ * c₁ := eq_mul_of_integral_pairTheta J rankCharacter f h_target h_source
-  have h_inverse : lValueProdInt 𝔠 k * lValueProdInt 𝔠 (-k) = 1 := by
-    simp [lValueProdInt_natCast, lValueProdInt_neg_natCast, (lValueProd_pos 𝔠 k).ne']
-  calc ratio 𝔠 ^ 2 = (lValueProdInt 𝔠 k * ratio 𝔠) * (lValueProdInt 𝔠 (-k) * ratio 𝔠) := by
-        rw [mul_mul_mul_comm, h_inverse, one_mul, sq]
-    _ = B * C * ‖ξ‖ ^ 2 := by
-        simp only [ratio, ← hc₁, ← hc₂, h_prod, norm_mul]
-        ring
+  have h_square (𝔠 : SplitTameChar E μ) : ratio 𝔠 ^ 2 = B * C * ‖ξ‖ ^ 2 := by
+    -- Both identities concern the theta kernel of `f`, integrated once over each group.
+    let rankCharacter : AutChar E := rankTwist 𝔠.character⁻¹ m
+    let f : 𝒮 (J.hom J) := localDatum J J y (stdColDatum 𝔠.semilocalChar 1) 𝔠.readsAt
+    obtain ⟨c₁, hc₁, h_target⟩ : ∃ c₁ : ℂ, B * ‖c₁‖ ^ 2 = lValueProdInt 𝔠 k * ratio 𝔠 ∧
+        ∀ g : G E 1, ramifiedThetaIntegral J J 𝔠 y (stdColDatum 𝔠.semilocalChar 1) g = c₁ := h_exch₁ 𝔠
+    obtain ⟨c₂, hc₂, h_source⟩ : ∃ c₂ : ℂ, C * ‖c₂‖ ^ 2 = lValueProdInt 𝔠 (-k) * ratio 𝔠 ∧
+        ∀ g : G E 1, ξ = c₂ * ∫ h, pairTheta J J rankCharacter rankCharacter f (h, g) ∂J.quotMeasure := h_exch₂ 𝔠
+    have h_prod : ξ = c₂ * c₁ := eq_mul_of_integral_pairTheta J rankCharacter f h_target h_source
+    have h_inverse : lValueProdInt 𝔠 k * lValueProdInt 𝔠 (-k) = 1 := by
+      simp [lValueProdInt_natCast, lValueProdInt_neg_natCast, (lValueProd_pos 𝔠 k).ne']
+    calc ratio 𝔠 ^ 2 = (lValueProdInt 𝔠 k * ratio 𝔠) * (lValueProdInt 𝔠 (-k) * ratio 𝔠) := by
+          rw [mul_mul_mul_comm, h_inverse, one_mul, sq]
+      _ = B * C * ‖ξ‖ ^ 2 := by
+          simp only [ratio, ← hc₁, ← hc₂, h_prod, norm_mul]
+          ring
+  exact (h_square 𝔠₁).trans (h_square 𝔠₂).symm
 
 /-- The value on the first floor. Let `J` be the standard positive definite space of rank `2 k` and
 `k ≤ μ` at every infinite place. Some Schwartz vector `v` for `(H ⊕ J, H ⊕ J)` has an equal rank
@@ -379,13 +378,12 @@ lemma exists_positive_normalizedEqualRankPeriod_const (μ : InfinitePlace E → 
   · exact ⟨vacVector, isSchwartzVector_vacVector, 1, one_pos, h_empty.elim⟩
   obtain ⟨v, hv, h_ne⟩ := exists_normalizedEqualRankPeriod_ne_zero μ hm hμ 𝔠₀
   -- The ratio of `v` is nonnegative and has constant square, so it is a nonzero constant.
-  obtain ⟨D, h_sq⟩ := exists_normalizedEqualRankPeriod_sq_eq μ hm _ hv
   have h_nonneg (𝔠 : SplitTameChar E μ) :
       0 ≤ normalizedEqualRankPeriod (hyperbolicSum Unit (stdSpace E m)) 𝔠 v :=
     div_nonneg (sq_nonneg _) (lValueProdInt_pos 𝔠 _).le
   refine ⟨v, hv, _, lt_of_le_of_ne (h_nonneg 𝔠₀) h_ne.symm,
-    fun 𝔠 ↦ (sq_eq_sq₀ (h_nonneg 𝔠) (h_nonneg 𝔠₀)).1 ?_⟩
-  rw [h_sq, h_sq]
+    fun 𝔠 ↦ (sq_eq_sq₀ (h_nonneg 𝔠) (h_nonneg 𝔠₀)).1
+      (normalizedEqualRankPeriod_sq_eq μ hm _ hv 𝔠 𝔠₀)⟩
 
 /-- Adding a plane. Let `W` have even rank and let `A` be an adapted splitting `W' = W ⊕ H` with `H`
 a hyperbolic plane (its frames are orthonormal at the infinite and integral at the finite places).
@@ -456,8 +454,10 @@ lemma normalizedEqualRankPeriod_eq_of_signs_eq {W : Space E n s} {μ : InfiniteP
     normalizedEqualRankPeriod Y₁ 𝔠 v = normalizedEqualRankPeriod Y 𝔠 v := by
   -- Changing the space moves the point and multiplies by a number of modulus one; the theta
   -- integral of `Y` is constant.
-  obtain ⟨γ, hγ⟩ := exists_exchangeThetaIntegrals_eq_circle_smul_of_same_signs Y Y₁ Y Y₁ Y Y
-  obtain ⟨⟨u, h_move⟩, -⟩ := hγ 𝔠
+  obtain ⟨c, hc⟩ := Y.landherr Y₁
+  let γ := Y.landherrPoint Y₁ c hc
+  obtain ⟨u, h_move⟩ := exists_ramifiedThetaIntegral_eq_circle_smul_of_same_signs Y₁ Y Y₁ Y c γ
+    (Y.landherrPoint_spec Y₁ c hc).1 𝔠
   simp [normalizedEqualRankPeriod, h_move, equalRankRamifiedThetaIntegral_isConstant A 𝔠 h_even hv,
     Circle.norm_coe]
 

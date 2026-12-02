@@ -9,7 +9,7 @@ public import New.PoincareMap.RealPlace.Basic.BesselBasic
 # Bessel systems of discrete series type and a Bessel function large at a point
 
 Given a unitary frame that diagonalises the form `New.Shape.J₁`,
-`New.Filling.IsDiscreteSeriesBessel` ties an abstract Bessel system `New.BesselSystem` to a discrete
+`New.BesselSeriesData.IsDiscreteSeriesBessel` ties an abstract Bessel system `New.BesselSystem` to a discrete
 series parameter `l` and a weight `kw` of the subgroup `H = U(X₀)`. Let `𝖴` be the unipotent group
 `New.Shape.Form.besselU` and let `R = 𝖴 H` be the Bessel group, realised as the subgroup
 `New.Shape.besselGraph` of `G₁ × H`. There is a point `x` of bounded size at which the period of a
@@ -22,7 +22,7 @@ coefficient over `R` converges absolutely (`integrable_besselIntegrand`). It is 
 
 * `New.DiscreteSeries.UnitarySignFrame`: a unitary frame taking `J₁` to the diagonal matrix of signs
   `ε`.
-* `New.Filling.IsDiscreteSeriesBessel`: the Bessel system has type `(l, kw)`.
+* `New.BesselSeriesData.IsDiscreteSeriesBessel`: the Bessel system has type `(l, kw)`.
 * `New.DiscreteSeries.IsSteep.stationaryBesselPoint`: a point `x` of bounded length at which the
   period over `R` is large. It carries the stationary position of `U(X₀)` to the standard frame.
 
@@ -61,7 +61,7 @@ class New.DiscreteSeries.UnitarySignFrame (𝔰 : Shape)
 
 /-- The Bessel system `B` has type `(l, kw)`: its full function is the Bessel function of the
 discrete series of parameter `l`, with values in the representation of `H` of weight `kw`. -/
-structure New.Filling.IsDiscreteSeriesBessel {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} {b : ℝ} {f : ℕ}
+structure New.BesselSeriesData.IsDiscreteSeriesBessel {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} {b : ℝ} {f : ℕ}
     [DiscreteSeries.UnitarySignFrame 𝔰 ε] (B : BesselSystem 𝔰 b f) (l : HCParam ε)
     (kw : ℕ → ℕ) where
   /-- The degree is given by Weyl's dimension polynomial at `l`. -/
@@ -99,7 +99,7 @@ theorem.
 
 namespace New
 
-open Matrix Complex Norms.L2Operator ComplexConjugate Finset Fin RealPlace Filling
+open Matrix Complex Norms.L2Operator ComplexConjugate Finset Fin RealPlace Filling BesselSeriesData
   IsHermitianInvolution MeasureTheory Subgroup
 
 namespace DiscreteSeries

@@ -97,9 +97,8 @@ lemma CriticalPair.ratio_lowerPoint (p : D.CriticalPair) (s : ℤˣ) (ϑ : D.Tam
     (p.lowerPoint z).ratio ϑ s =
       ‖(p.character * ϑ.toAutChar ^ (s : ℤ))⁻¹.L ({w : FinPlace D.E | D.IsChosen w} ∪ ϑ.Q) z‖ /
         ‖p.character⁻¹.L {w : FinPlace D.E | D.IsChosen w} z‖ := by
-  simp only [ratio, AutChar.lValueNormRatio, Complex.ofReal_div, lowerPoint,
-    inf_of_le_left (mem_Icc.1 hz).right,
-    sup_of_le_right (mem_Icc.1 hz).left]
+  have h_point := p.lowerPoint_z_of_mem (Set.mem_Icc.2 (Finset.mem_Icc.1 hz))
+  simp only [ratio, AutChar.lValueNormRatio, Complex.ofReal_div, lowerPoint_character, h_point]
 
 /-- Let `p` be a pair with character `ν`, let `ϑ` be a tame character of modulus `Q` and `s` a sign.
 Recall `lValueProd S χ e = ∏_{w ∈ S} q_w ^ e ^ 2 * ∏_{1 ≤ z ≤ e} |L^S(z, χ)| ^ 2`. This product up

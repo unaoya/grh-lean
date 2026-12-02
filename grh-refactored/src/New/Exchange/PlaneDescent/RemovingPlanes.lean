@@ -11,9 +11,8 @@ any number of planes there is a space with an adapted splitting over a given spa
 
 ## Main definitions and results
 
-* `New.Exchange.exists_exchangeThetaIntegrals_eq_circle_smul_of_same_signs`: triples of spaces with the same signs
-  have the same integrals `ramifiedThetaIntegral` and `conjugateRamifiedThetaIntegral`, up to one translation and numbers of
-  modulus one.
+* `New.Exchange.thetaIntegral_localDatum_eq_thetaMovePhase`: rational isometries compare the theta
+  integrals of spaces with the same signs by translation and a quotient of character values.
 * `New.Exchange.StandardExchangeAt.of_planeConstantTerm_eq`: the identity descends along one plane of adapted
   splittings, to the cone integral of the real vector, if `rk W` is even and `rk V ≥ rk W / 2`;
   `removePlaneVector` uses the dual cone in the case `rk V < rk W / 2`, on the other side of
@@ -74,22 +73,27 @@ lemma mem_ratVectors_hom_move {W W₁ : Space E n s} {V V₁ : Space E a t}
 
 variable [WeilData E]
 
-/-- Let the points of `W` and `W₁` differ by a rational matrix `c` on the left and by `k` in the
-adelic unitary group on the right, and let `V`, `V₁` have the same signs. Let the semilocal field
-`F` be read off from the finite adeles at the places `A` by `π` (`ReadsAt`). For any characters `α`,
-`β`, consider the datum with real part `v`, the function `Φ` of the components in `F`, and the
-vacuum at the other places. Its theta integral for `(W, V)` at `g` is `u` times that for `(W₁, V₁)`
-at `k * g`, where `u` has modulus one and does not depend on `v`, `Φ`, `g`. -/
-lemma exists_circle_thetaIntegral_localDatum_eq_mul (W W₁ : Space E n s) (V V₁ : Space E a t)
-    (c : GL n E) (k : G E s) (hk : W.x = (c.map toAdele)⁻¹ * W₁.x * k.toUnitary) (α β : AutChar E)
-    {F : Type} [SemilocalField F] {A : Set (FinPlace E)} {π : 𝔸f E →+* F} (hπ : ReadsAt A π) :
-    ∃ u : Circle, ∀ (v : PairFock E s t) (Φ : Matrix a n F → ℂ) (g : G E s),
-      thetaIntegral W V α β (localDatum W V v Φ hπ) g =
-        u * thetaIntegral W₁ V₁ α β (localDatum W₁ V₁ v Φ hπ) (k * g) := by
-  -- Landherr's theorem gives `c'`, `k'` that move `V₁` to `V`. Left translation by `(k, k')`
-  -- carries the theta kernel of `(W, V)` to that of `(W₁, V₁)`, up to the value
-  -- `β (det k) / α (det k')` of the characters.
-  obtain ⟨c', hc'⟩ := V₁.landherr V
+/-- The quotient of the character values at the determinants of the two translating points. -/
+noncomputable def thetaMovePhase (α β : AutChar E) (k : G E s) (k' : G E t) : Circle :=
+  β.val k.det / α.val k'.det
+
+private lemma localDatum_eq_of_same_signs (W W₁ : Space E n s) (V V₁ : Space E a t)
+    {F : Type} [SemilocalField F] {A : Set (FinPlace E)} {π : 𝔸f E →+* F} (hπ : ReadsAt A π)
+    (v : PairFock E s t) (Φ : Matrix a n F → ℂ) :
+    localDatum W V v Φ hπ = localDatum W₁ V₁ v Φ hπ := by
+  delta localDatum schrodingerOp
+  rfl
+
+/-- Transport the theta integral along the point relation on the source and the supplied rational
+isometry on the target. The translating points contribute `thetaMovePhase`. -/
+lemma thetaIntegral_localDatum_eq_thetaMovePhase (W W₁ : Space E n s) (V V₁ : Space E a t)
+    (c : GL n E) (k : G E s) (hk : W.x = (c.map toAdele)⁻¹ * W₁.x * k.toUnitary)
+    (c' : GL a E) (hc' : c'.valᴴ * V₁.J * c'.val = V.J) (α β : AutChar E)
+    {F : Type} [SemilocalField F] {A : Set (FinPlace E)} {π : 𝔸f E →+* F} (hπ : ReadsAt A π)
+    (v : PairFock E s t) (Φ : Matrix a n F → ℂ) (g : G E s) :
+    thetaIntegral W V α β (localDatum W V v Φ hπ) g =
+      (thetaMovePhase α β k (V₁.landherrPoint V c' hc') : ℂ) *
+        thetaIntegral W₁ V₁ α β (localDatum W₁ V₁ v Φ hπ) (k * g) := by
   let k' := V₁.landherrPoint V c' hc'
   have h_point : V.x = (c'.map toAdele)⁻¹ * V₁.x * k'.toUnitary ∧
       ∀ γ : U V.J, V₁.ratEmbed (U.conj c' hc' γ) = k' * V.ratEmbed γ * k'⁻¹ :=
@@ -100,20 +104,18 @@ lemma exists_circle_thetaIntegral_localDatum_eq_mul (W W₁ : Space E n s) (V V�
       (W.hom V).θ f = ((W₁.move k).hom (V₁.move k')).θ f := by
     simpa using theta_eq_theta_omega (g := 1)
       (fun y hy ↦ by simpa using mem_ratVectors_hom_move hk hk' hy) f
-  let u : Circle := β.val k.det / α.val k'.det
-  refine ⟨u, fun v Φ g ↦ ?_⟩
+  let u : Circle := thetaMovePhase α β k k'
   let kernel₁ (h : G E t) : ℂ := pairTheta W₁ V₁ α β (localDatum W₁ V₁ v Φ hπ) (k * g, h)
-  -- The datum and the Weil representation depend on the spaces only through their signs.
-  have h_datum : localDatum W V v Φ hπ = localDatum W₁ V₁ v Φ hπ := by
-    delta localDatum schrodingerOp
-    rfl
+  have h_datum := localDatum_eq_of_same_signs W W₁ V V₁ hπ v Φ
   have kernel_eq (h : G E t) :
       pairTheta W V α β (localDatum W V v Φ hπ) (g, h) = u * kernel₁ (k' * h) :=
     calc pairTheta W V α β (localDatum W V v Φ hπ) (g, h)
       _ = pairTheta (W₁.move k) (V₁.move k') α β (localDatum W₁ V₁ v Φ hπ) (g, h) := by
         rw [h_datum]
         exact θ_eq (pairWeil W V α β (g, h) (localDatum W₁ V₁ v Φ hπ))
-      _ = u * kernel₁ (k' * h) := by rw [pairTheta_move, Circle.coe_div, div_eq_mul_inv]
+      _ = u * kernel₁ (k' * h) := by
+        dsimp only [u, thetaMovePhase]
+        rw [pairTheta_move, Circle.coe_div, div_eq_mul_inv]
   -- Translation by `k'` identifies the quotients by `V.Γ` and by `V₁.Γ = k' V.Γ k'⁻¹`.
   have Γ_conj (γ : G E t) : γ ∈ V.Γ ↔ MulAut.conj k' γ ∈ V₁.Γ := by
     simp [Γ, reindex_equiv (U.conj _ hc'), emb_conj]
@@ -142,35 +144,11 @@ lemma exists_ramifiedThetaIntegral_eq_circle_smul_of_same_signs (W W₁ : Space 
     {μ : NumberField.InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) :
     ∃ u : Circle, ∀ (v : PairFock E s t) (Φ : Matrix a n (LocProd 𝔠.ramifiedPlaces) → ℂ)
       (g : G E s),
-      ramifiedThetaIntegral W V 𝔠 v Φ g = u * ramifiedThetaIntegral W₁ V₁ 𝔠 v Φ (k * g) :=
-  exists_circle_thetaIntegral_localDatum_eq_mul W W₁ V V₁ c k hk (rankTwist 𝔠.character⁻¹ n)
-    (rankTwist 𝔠.character⁻¹ n) 𝔠.readsAt
-
-/-- Let `W, W₁`, `V, V₁` and `V', V'₁` be pairs of Hermitian spaces with the same signs. For a split
-tame character `𝔠` there are two theta integrals on the adelic unitary group `G E s` of `W`, of data
-with real part a vector of the Fock space `PairFock`, a given function at `𝔠.ramifiedPlaces` and the
-vacuum at other places. There is a point `γ` of `G E s`, depending on the spaces only, such that for
-every `𝔠` the integrals `ramifiedThetaIntegral` for `(W₁, V₁)` and `conjugateRamifiedThetaIntegral` for `(W₁, V'₁)` at `g` are, up
-to numbers of modulus one, those for `(W, V)` and `(W, V')` at `γ * g`. -/
-theorem exists_exchangeThetaIntegrals_eq_circle_smul_of_same_signs (W W₁ : Space E n s) (V V₁ : Space E a t)
-    {b : Type} [Fintype b] [DecidableEq b] {t' : b → ℤˣ} (V' V'₁ : Space E b t') :
-    ∃ γ : G E s, ∀ {μ : NumberField.InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ),
-      (∃ u : Circle, ∀ (v : PairFock E s t) (Φ : Matrix a n (LocProd 𝔠.ramifiedPlaces) → ℂ)
-        (g : G E s),
-        ramifiedThetaIntegral W₁ V₁ 𝔠 v Φ g = u * ramifiedThetaIntegral W V 𝔠 v Φ (γ * g)) ∧
-      ∃ u' : Circle, ∀ (v' : PairFock E s t') (Ψ : Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ)
-        (g : G E s),
-        conjugateRamifiedThetaIntegral W₁ V'₁ 𝔠 v' Ψ g = u' * conjugateRamifiedThetaIntegral W V' 𝔠 v' Ψ (γ * g) := by
-  -- Landherr's theorem moves the point of `W` to that of `W₁`; then both integrals are cases of
-  -- `exists_circle_thetaIntegral_localDatum_eq_mul`.
-  obtain ⟨c, hc⟩ := W.landherr W₁
-  let γ := W.landherrPoint W₁ c hc
-  have hγ : W₁.x = (c.map toAdele)⁻¹ * W.x * γ.toUnitary :=
-    (W.landherrPoint_spec W₁ c hc).1
-  refine ⟨γ, fun 𝔠 ↦ ⟨exists_ramifiedThetaIntegral_eq_circle_smul_of_same_signs W₁ W V₁ V c γ hγ 𝔠, ?_⟩⟩
-  exact (exists_circle_thetaIntegral_localDatum_eq_mul W₁ W V'₁ V' c γ hγ (rankTwist 𝔠.character n)
-    (WeilData.upsilonU1 ^ Fintype.card b) 𝔠.readsAt.star).imp
-      fun u' h_move v' Ψ g ↦ h_move v' (fun y ↦ Ψ yᵀ) g
+      ramifiedThetaIntegral W V 𝔠 v Φ g = u * ramifiedThetaIntegral W₁ V₁ 𝔠 v Φ (k * g) := by
+  obtain ⟨c', hc'⟩ := V₁.landherr V
+  let χ := rankTwist 𝔠.character⁻¹ n
+  exact ⟨thetaMovePhase χ χ k (V₁.landherrPoint V c' hc'), fun v Φ g ↦
+    thetaIntegral_localDatum_eq_thetaMovePhase W W₁ V V₁ c k hk c' hc' χ χ 𝔠.readsAt v Φ g⟩
 
 end ChangeOfSpace
 

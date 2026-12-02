@@ -103,25 +103,6 @@ lemma eventually_forall_apply_add_smul_eq {A n : Type} [SemilocalField A] [Finty
     with ⟨b, x', v'⟩ h_at_fst h_at_shift hQ_fst hQ_shift
   exact (h_at_shift hQ_shift).trans (h_at_fst hQ_fst).symm
 
-/-- Let `C` and `L` be compact sets of vectors over a finite place `A`, and let `φ` be locally
-constant along `Q` at the points of `C`. Then for some unit `u` one has `φ x = φ y` whenever
-`x ∈ Q`, `y ∈ C ∩ Q` and `x - y` lies in `u • L`. -/
-lemma exists_unit_forall_apply_eq_of_inv_smul_sub_mem {A n : Type} [SemilocalField A] [StarRing A]
-    [P : IntegralPlace A] [Fintype n] {Q C L : Set (n → A)} (hC : IsCompact C) (hL : IsCompact L)
-    {φ : (n → A) → ℂ} (h_loc : ∀ e ∈ C, ∀ᶠ x : n → A in nhds e, x ∈ Q → φ x = φ e) :
-    ∃ u : Aˣ, ∀ x ∈ Q, ∀ y ∈ C ∩ Q, u⁻¹ • (x - y) ∈ L → φ x = φ y := by
-  -- Units are dense, since almost every element is a unit.
-  obtain ⟨_, ⟨u, rfl⟩, hu⟩ : ∃ b : A, IsUnit b ∧ ∀ z ∈ C ×ˢ L,
-      z.1 ∈ Q → z.1 + b • z.2 ∈ Q → φ (z.1 + b • z.2) = φ z.1 :=
-    (dense_of_ae P.ae_isUnit).inter_nhds_nonempty
-      (eventually_forall_apply_add_smul_eq hC hL h_loc)
-  refine ⟨u, fun x hx y ⟨hyC, hyQ⟩ hxy ↦ ?_⟩
-  have h_point : y + (u : A) • (u⁻¹ • (x - y)) = x := by simp [← Units.smul_def]
-  have h_step : y + (u : A) • (u⁻¹ • (x - y)) ∈ Q → φ (y + (u : A) • (u⁻¹ • (x - y))) = φ y :=
-    hu (y, u⁻¹ • (x - y)) ⟨hyC, hxy⟩ hyQ
-  rw [h_point] at h_step
-  exact h_step hx
-
 /-- Extend by summing the distinct nonzero values in one translate of the scaled integral lattice. -/
 noncomputable def stepFunctionExtension {A n : Type} [SemilocalField A] [StarRing A]
     [P : IntegralPlace A] (φ : (n → A) → ℂ) (u : Aˣ) (x : n → A) : ℂ :=

@@ -2,7 +2,7 @@ module
 
 public import New.LowerBound.AuxiliaryFormSpanning
 public import New.LowerBound.ChainDeterminantHeight
-public import New.GoodTwists.RegularFamily
+public import New.LowerBound.RegularFamily
 public import New.LowerBound.AuxiliaryForms.SpanningForms
 public import New.LowerBound.LiftDeterminantHeight
 public import New.ThetaLift.TargetLattice

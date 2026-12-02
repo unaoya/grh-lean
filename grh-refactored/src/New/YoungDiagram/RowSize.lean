@@ -39,17 +39,10 @@ open Nat Finset
 
 variable {P : Parameters} (D : Data P)
 
-/-- The main length of row `i` of a lift diagram at the place `τ`: the number `D.columnCount τ 1` of
-columns of height `1` for the first row (`i = 0`), the weight `κ(τ) = D.weight τ` for the next
-`k - 1` rows, and `0` for the others. -/
+/-- The main length of row `i` at `τ`. Each of the first `k` rows carries the weight
+`D.weight τ`. Row zero also contains the columns of height one. -/
 def rowMainLength (τ : D.Φ) (i : ℕ) : ℕ :=
-  if i = 0 then D.columnCount τ 1 else if i < D.k then D.weight τ else 0
-
-/-- The number of boxes by which row `i` of a lift diagram may exceed its main length:
-`b + offWeight + halfGap ^ 2` for the first row (`i = 0`) and `halfGap ^ 2` for the others. Here
-`b = D.natB`, `offWeight = ⌊a / ⌊x₁⌋⌋` and `halfGap = D.r ^ 8` is half the gap `D.gap`. -/
-def rowSlack (i : ℕ) : ℕ :=
-  (if i = 0 then D.natB + D.offWeight else 0) + D.halfGap ^ 2
+  (if i = 0 then D.columnCount τ 1 else 0) + (if i < D.k then D.weight τ else 0)
 
 /-- The admissible data `D` give the number `m` of lifts, the rank `k` of the first space, index
 sets `D.X j` of sizes `n_j = k + j (t + 1)`, and a weight `κ = D.weight` on the set `D.Φ` of
@@ -57,10 +50,10 @@ infinite places of the field `D.E`, with values at least `a / x₁`. For a place
 `D.columnCount τ h` is the number of columns of height `h` in the highest weight at `τ` of the forms
 on the definite space of rank `n_j`. Let `j < m`, and take the Young diagram at `τ` with these
 columns for all `h < n_{j+1}`. Then row `i`, counted from `0`, has length at most
-`D.rowMainLength τ i + D.rowSlack i`. -/
-lemma diagramWeight_le_rowMainLength_add_rowSlack {j : ℕ} (hj : j < D.m) (τ : D.Φ) (i : ℕ) :
+`D.rowMainLength τ i + D.halfGap ^ 2`. -/
+lemma diagramWeight_le_rowMainLength_add_halfGap_sq {j : ℕ} (hj : j < D.m) (τ : D.Φ) (i : ℕ) :
     diagramWeight (rankAt fun _ : D.Φ ↦ D.X (j + 1)) D.columnCount (τ, i) ≤
-      D.rowMainLength τ i + D.rowSlack i := by
+      D.rowMainLength τ i + D.halfGap ^ 2 := by
   have h_rows : (diagramWeight (rankAt fun _ : D.Φ ↦ D.X (j + 1)) D.columnCount (τ, i) : ℤ) ≤
       if i = 0 then (D.columnCount τ 1 + D.liftWeight (j + 1) τ : ℤ)
       else if i < D.k then (D.liftWeight (j + 1) τ : ℤ) else (D.m * D.gap : ℕ) := by
@@ -68,9 +61,9 @@ lemma diagramWeight_le_rowMainLength_add_rowSlack {j : ℕ} (hj : j < D.m) (τ :
     exact D.liftDiagram_le τ hj i
   have h_weight : D.liftWeight (j + 1) τ ≤ D.weight τ + D.m * D.gap + D.halfGap := by
     grw [liftWeight_eq, show j + 1 ≤ D.m from hj]
-  have h_weight_le_natB : D.weight τ ≤ D.natB + D.offWeight := D.weight_le_natB_add_offWeight τ
+  have h_k : 0 < D.k := D.k_pos
   have h_gap_le : D.m * D.gap + D.halfGap ≤ D.halfGap ^ 2 := D.nat_le_of_hasLogBound
-  rw [rowMainLength, rowSlack]
+  rw [rowMainLength]
   -- In each of the three ranges of `i` the bound is linear in the four facts above.
   split_ifs at h_rows ⊢ <;> omega
 
@@ -78,22 +71,14 @@ end RowLengths
 
 open Finset Real Parameters Stirling
 
-/-- For row `i` of the Young diagram of the weight of a lift at the infinite place `τ`, the main
-length plus the slack is at most `2 a`, where `a = D.a` is the product `x b` of two scales. The main
-length is `a` or `0` for `i = 0`, the weight `D.weight τ` for `0 < i < D.k`, and `0` otherwise; the
-slack is the number of boxes by which the row may exceed its main length. -/
-lemma rowMainLength_add_rowSlack_le {P : Parameters} (D : Data P) (τ : D.Φ) (i : ℕ) :
-    D.rowMainLength τ i + D.rowSlack i ≤ 2 * D.a := by
+/-- At each row, the main length and the allowance of `halfGap ^ 2` boxes together are at most
+twice the long row length `D.a`. -/
+lemma rowMainLength_add_halfGap_sq_le {P : Parameters} (D : Data P) (τ : D.Φ) (i : ℕ) :
+    D.rowMainLength τ i + D.halfGap ^ 2 ≤ 2 * D.a := by
   have h_slack : D.natB + D.offWeight + D.halfGap ^ 2 ≤ D.a := D.nat_le_of_hasLogBound
   have h_weight : D.weight τ ≤ D.natB + D.offWeight := D.weight_le_natB_add_offWeight τ
-  -- Both the main length and the slack are at most `a`.
-  have h_main_le : D.rowMainLength τ i ≤ D.a := by
-    rw [rowMainLength, columnCount_one, firstRowExcess]
-    split_ifs <;> omega
-  have h_slack_le : D.rowSlack i ≤ D.a := by
-    rw [rowSlack]
-    split_ifs <;> omega
-  omega
+  rw [rowMainLength, columnCount_one, firstRowExcess]
+  split_ifs <;> omega
 
 /-- The sum of `s_∞ = D.jetSize` over the lengths of the first `n_j = D.n j` rows, at all infinite
 places `τ`, of the Young diagrams of the weight of the lift from `X_j` to `X_{j+1}`. The diagram at
@@ -104,26 +89,26 @@ noncomputable def rowSizeSum {P : Parameters} (D : Data P) (j : ℕ) : ℝ :=
 
 lemma jetSize_zero {P : Parameters} (D : Data P) : D.jetSize 0 = 0 := by simp [jetSize]
 
-/-- Sum, over the `n_j = D.n j` rows of the Young diagram of lift `j` at the infinite place `τ`, the
-size `s_∞ = D.jetSize` of the main length of the row plus `c` times its slack. The main
-lengths are `D.columnCount τ 1` for the first row, the weight `κ(τ) = D.weight τ` for the next
-`k - 1` rows, with `k = D.k` the rank of the source, and `0` otherwise. The slacks add up to
-`b + offWeight + n_j halfGap ^ 2`, where `b = D.natB` and `offWeight` are the two values of `κ` and
-`halfGap = D.r ^ 8`. -/
+/-- The sum of the jet sizes of the first `n_j` main row lengths, with an allowance of
+`halfGap ^ 2` boxes per row at cost `c`. The term for row zero includes both the long row length
+and the weight. -/
 lemma sum_range_jetSize_add_eq {P : Parameters} (D : Data P) (τ : D.Φ) (j : ℕ) (c : ℝ) :
-    ∑ i ∈ range (D.n j), (D.jetSize (D.rowMainLength τ i) + c * D.rowSlack i) =
-      D.jetSize (D.columnCount τ 1) + (D.k - 1) * D.jetSize (D.weight τ) +
-        c * (D.natB + D.offWeight + D.n j * D.halfGap ^ 2) := by
+    ∑ i ∈ range (D.n j), (D.jetSize (D.rowMainLength τ i) + c * D.halfGap ^ 2) =
+      D.jetSize (D.columnCount τ 1 + D.weight τ) + (D.k - 1) * D.jetSize (D.weight τ) +
+        c * (D.n j * D.halfGap ^ 2) := by
+  have h_mainLength (i : ℕ) :
+      D.rowMainLength τ i =
+        if i = 0 then D.columnCount τ 1 + D.weight τ else if i < D.k then D.weight τ else 0 := by
+    obtain rfl | hi := i.eq_zero_or_pos
+    · simp [rowMainLength, D.k_pos]
+    · simp [rowMainLength, hi.ne']
   have h_main : ∑ i ∈ range (D.n j), D.jetSize (D.rowMainLength τ i) =
-      D.jetSize (D.columnCount τ 1) + (D.k - 1) * D.jetSize (D.weight τ) := by
-    -- Split off the row `0`, then the rows `0 < i < k`; the other rows have `s_∞(0) = 0`.
-    simp [rowMainLength, apply_ite D.jetSize, D.jetSize_zero, sum_ite, filter_eq', filter_ne',
+      D.jetSize (D.columnCount τ 1 + D.weight τ) + (D.k - 1) * D.jetSize (D.weight τ) := by
+    simp [h_mainLength, apply_ite D.jetSize, D.jetSize_zero, sum_ite, filter_eq', filter_ne',
       ← Nat.Ico_zero_eq_range, n]
-  have h_slack :
-      ∑ i ∈ range (D.n j), D.rowSlack i = D.natB + D.offWeight + D.n j * D.halfGap ^ 2 := by
-    simp [rowSlack, sum_add_distrib, n]
-  rw [sum_add_distrib, ← mul_sum, ← Nat.cast_sum, h_main, h_slack]
-  norm_cast
+  rw [sum_add_distrib, h_main]
+  simp
+  ring
 
 /-- The cost per slack box in the row estimate, from the factorial and linear terms of the
 jet size at lengths at most `2 * D.a`. -/
@@ -143,36 +128,58 @@ lemma sum_rowSizeSum_le {P : Parameters} (D : Data P) :
       (log_nonneg D.le_of_hasLogBound)
   have h_row (j : ℕ) (hj : j < D.m) (τ : D.Φ) (i : ℕ) :
       D.jetSize (diagramWeight (rankAt fun _ : D.Φ ↦ D.X (j + 1)) D.columnCount (τ, i)) ≤
-        D.jetSize (D.rowMainLength τ i) + D.rowSizeBoxCost * D.rowSlack i := by
-    grw [D.jetSize_le_add (D.diagramWeight_le_rowMainLength_add_rowSlack hj τ i),
-      D.rowMainLength_add_rowSlack_le τ i, rowSizeBoxCost]
+        D.jetSize (D.rowMainLength τ i) + D.rowSizeBoxCost * D.halfGap ^ 2 := by
+    grw [D.jetSize_le_add (D.diagramWeight_le_rowMainLength_add_halfGap_sq hj τ i),
+      D.rowMainLength_add_halfGap_sq_le τ i, rowSizeBoxCost]
+    simp only [Nat.cast_pow, le_refl]
+  have h_firstRow (τ : D.Φ) : D.jetSize (D.columnCount τ 1 + D.weight τ) ≤
+      D.jetSize (D.columnCount τ 1) + D.jetSize (D.weight τ) +
+        D.rowSizeBoxCost * (D.natB + D.offWeight) := by
+    have h_size : D.columnCount τ 1 + D.weight τ ≤ 2 * D.a := by
+      have := D.rowMainLength_add_halfGap_sq_le τ 0
+      simp only [rowMainLength, ite_true, D.k_pos] at this
+      omega
+    calc
+      _ ≤ D.jetSize (D.columnCount τ 1) + D.rowSizeBoxCost * D.weight τ := by
+        have h_jet := D.jetSize_le_add
+          (l := D.columnCount τ 1 + D.weight τ) (r := D.columnCount τ 1) (e := D.weight τ) le_rfl
+        refine h_jet.trans ?_
+        unfold rowSizeBoxCost
+        gcongr
+      _ ≤ _ := by
+        have h_weight : (D.weight τ : ℝ) ≤ (D.natB : ℝ) + D.offWeight := by
+          exact_mod_cast D.weight_le_natB_add_offWeight τ
+        have h_cost := mul_le_mul_of_nonneg_left h_weight h_box_nonneg
+        have h_log : 0 < D.logB := HasLogBound.pos D
+        have h_weightSize : 0 ≤ D.jetSize (D.weight τ) := calc
+          _ ≤ 20 * D.weight τ * D.logB := by positivity
+          _ ≤ _ := (D.jetSize_mem_Icc D.nat_le_of_hasLogBound).1
+        linarith
   have h_first : ∑ τ : D.Φ, D.jetSize (D.columnCount τ 1) = #D.aPlaces * D.jetSize D.a := by
     simp [columnCount, apply_ite D.jetSize, D.jetSize_zero]
   let main : ℝ :=
-    ∑ τ : D.Φ, D.jetSize (D.columnCount τ 1) + (D.k - 1) * ∑ τ : D.Φ, D.jetSize (D.weight τ)
+    ∑ τ : D.Φ, D.jetSize (D.columnCount τ 1) + D.k * ∑ τ : D.Φ, D.jetSize (D.weight τ)
   let slack : ℝ := D.f * (D.rowSizeBoxCost * (D.natB + D.offWeight + D.n D.m * D.halfGap ^ 2))
   have h_lift (j : ℕ) (hj : j ∈ range D.m) : D.rowSizeSum j ≤ main + slack := by
     calc D.rowSizeSum j
       _ ≤ ∑ τ : D.Φ, ∑ i ∈ range (D.n j),
-          (D.jetSize (D.rowMainLength τ i) + D.rowSizeBoxCost * D.rowSlack i) := by
+          (D.jetSize (D.rowMainLength τ i) + D.rowSizeBoxCost * D.halfGap ^ 2) := by
         grw [rowSizeSum, h_row j (mem_range.mp hj)]
       _ ≤ main + slack := by
         simp only [D.sum_range_jetSize_add_eq]
-        grw [D.n_mono (mem_range.mp hj).le]
-        simp [main, slack, sum_add_distrib, mul_sum]
-  -- A lift has `k - 1` further rows with main length `κ(τ)`; as `s_∞ ≥ 0`, we may count `k`.
-  have h_log : 0 < D.logB := HasLogBound.pos D
-  have h_nonneg : 0 ≤ ∑ τ : D.Φ, D.jetSize (D.weight τ) := by
-    refine sum_nonneg fun τ _ ↦ ?_
-    calc (0 : ℝ) ≤ 20 * D.weight τ * D.logB := by positivity
-      _ ≤ D.jetSize (D.weight τ) := (D.jetSize_mem_Icc D.nat_le_of_hasLogBound).1
+        calc
+          _ ≤ ∑ τ : D.Φ, (D.jetSize (D.columnCount τ 1) + D.k * D.jetSize (D.weight τ) +
+              D.rowSizeBoxCost * (D.natB + D.offWeight + D.n D.m * D.halfGap ^ 2)) := by
+            refine sum_le_sum fun τ _ ↦ ?_
+            have h_n : (D.n j : ℝ) ≤ D.n D.m := mod_cast D.n_mono (mem_range.mp hj).le
+            have h_gap := mul_le_mul_of_nonneg_left
+              (mul_le_mul_of_nonneg_right h_n (by positivity : (0 : ℝ) ≤ (D.halfGap : ℝ) ^ 2)) h_box_nonneg
+            linarith [h_firstRow τ]
+          _ = main + slack := by simp [main, slack, sum_add_distrib, mul_sum]
   calc ∑ j ∈ range D.m, D.rowSizeSum j
       ≤ D.m * (main + slack) := by grw [sum_le_sum h_lift, sum_const, card_range, nsmul_eq_mul]
-    _ ≤ D.chainSize + D.rowSizeSlack := by
-        grw [mul_add]
-        simp only [main]
-        grw [h_first, sub_le_self (D.k : ℝ) zero_le_one, chainSize]
-        exact le_rfl
+    _ = D.chainSize + D.rowSizeSlack := by
+      simp [main, slack, h_first, chainSize, rowSizeSlack, mul_add]
 
 end New.Data
 

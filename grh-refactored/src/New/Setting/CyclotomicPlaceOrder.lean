@@ -15,7 +15,9 @@ namespace New.Data
 
 variable {P : Parameters} (D : Data P)
 
-/-- Order infinite places by their cyclotomic residue labels. -/
+/-- The order compares the representatives `(P.placeMulEquiv D.towerExp τ).val.val`
+of the cyclotomic residue labels of the infinite places. -/
+@[instance_reducible]
 noncomputable def cyclotomicPlaceOrder : LinearOrder D.Φ :=
   let e := P.placeMulEquiv D.towerExp
   LinearOrder.lift' (fun τ : D.Φ ↦ (e τ).val.val)

@@ -28,7 +28,7 @@ public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import Lib.Weil.DualPair.WeilAction
 public import New.YoungDiagram.Parameters
 public import New.LowerBound.GridPaths.PathData
-public import New.ThetaLift.RowChain
+public import New.ThetaLift.RowChain -- shake: keep
 
 /-!
 # Decay and majorants for deep-level restriction

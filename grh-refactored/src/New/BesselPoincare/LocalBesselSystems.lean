@@ -1,6 +1,7 @@
 module
 
-public import Lib.DiscreteSeries.Character.FormalDegree
+public import New.PoincareMap.Data.BesselLocalBounds
+public import Lib.DiscreteSeries.Character.FormalDegree -- shake: keep
 public import New.YoungDiagram.SteepNumbering
 public import New.YoungDiagram.LiftIndicesAndLabels
 public import New.NumberTheory.Fields.SplitLevel.Residues
@@ -23,19 +24,19 @@ public import New.PoincareMap.RealPlace.SchurBound
 public import New.PoincareMap.RealPlace.SchurCoordinates
 public import New.PoincareMap.RealPlace.DiscreteSeriesKernel
 public import New.PoincareMap.LocalDensities.RealPlace.RealBandLimits
-public import New.PoincareMap.Terms.Contributing.Climbing
+public import New.PoincareMap.Terms.Contributing.BesselCharacterAgreement
 public import New.NumberTheory.Fields.ChosenIdeles
-public import New.YoungDiagram.TargetParameter
+public import New.YoungDiagram.TargetParameter -- shake: keep
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 
 /-!
 # Filling data from admissible data, with Bessel systems at the real places
 
-The filling theorem is stated for abstract data (`New.Filling`). This file builds such data from
+The filling theorem is stated for abstract data (`New.BesselSeriesData`). This file builds such data from
 admissible data D (`New.Data`). At each real place it constructs a Bessel system of the type fixed
 by D. It then assembles these systems, the relevant primes and places, and the level `D.levelX 0`
 into the filling data. It identifies that level with the preimage of the level K(M) of
-`New.Filling.principalLevel`: here M = p₀ p₁, and K(M) includes a congruence modulo π.
+`New.BesselSeriesData.principalLevel`: here M = p₀ p₁, and K(M) includes a congruence modulo π.
 
 ## Main definitions and results
 
@@ -45,7 +46,7 @@ into the filling data. It identifies that level with the preimage of the level K
 * `New.Data.filling`: the prime `New.Data.N`, the primes p₀, p₁ (field `levelPrime`) with their
   chosen places, the level `D.levelX 0` and a Bessel system at each infinite place.
 * `New.Data.levelX_zero_eq_comap`: the level `D.levelX 0` is the preimage of the principal
-  congruence subgroup K(M), that is `New.Filling.principalLevel`.
+  congruence subgroup K(M), that is `New.BesselSeriesData.principalLevel`.
 
 Notions from other files:
 * `New.Data.piNIdele`: the principal finite idele of `π`, where `N = π π̄`; `New.Data.piNPlaces` is
@@ -79,7 +80,7 @@ The Bessel function at each real place is built at a stationary point given by
 
 section BesselSystemExists
 
-open MeasureTheory Matrix Finset Fintype Filling RealPlace DiscreteSeries Norms.L2Operator CStarRing
+open MeasureTheory Matrix Finset Fintype Filling BesselSeriesData RealPlace DiscreteSeries Norms.L2Operator CStarRing
   MatrixOrder ConjAct
 
 variable {P : Parameters} (D : Data P)
@@ -338,8 +339,6 @@ noncomputable def besselSystem (v : D.Φ) : BesselSystem D.shape D.b D.f :=
   let h_abs := D.abs_paramW_le v
   let h_gap : l.HasLargeGap (D.r ^ 7) := D.besselParameter_gap v
   let h_deg_pos : 0 < l.formalDegree := formalDegree_pos h_gap
-  let h_deg : l.formalDegree = weylDimensionPoly (D.paramW v) :=
-    (Orbital.harish_chandra_degree_and_orbital (h_gap.mono D.nat_le_of_hasLogBound)).1
   let weight (_ : Unit) := D.columnCount v
   let rep := unitarySchurRep (𝔰 := D.shape) weight
   let h_rep := unitarySchurRep_spec (𝔰 := D.shape) (D.besselValueParameter_spec v)
@@ -365,24 +364,14 @@ noncomputable def besselSystem (v : D.Φ) : BesselSystem D.shape D.b D.f :=
     rw [← hF_norm]
     exact hF.hasSchurBound_of_convolve_eq h_gap h_abs h_tail.integrable P hF_fix
       (D.le_of_hasLogBound.trans hP)
-  have h_const : l.formalDegree * D.shape.scaledVolumeRatio ≤ D.b ^ (4 * D.shape.r ^ 2) := by
-    grw [h_deg, D.weylDimensionPoly_mul_scaledVolumeRatio_le v h_abs]
   let J := Floors.cutBesselLocalCorrelation (F := besselCut D.b F) ⟨h_tail, D.realPlaceSizes, h_irred⟩
-  have h_band : HasLocalBounds D.b (besselCut D.b F) l.formalDegree J := by
-    have h_coeff : ∫⁻ g : D.shape.G₁, ‖Floors.quotientPairing F F g‖ₑ ^ 2 =
-        .ofReal l.formalDegree⁻¹ * card I ^ 2 := by
-      rw [← hF_norm]
-      exact hF.lintegral_enorm_sq_integral_inner_translate h_gap h_tail.integrable hF_fix
-    exact Floors.cutBesselLocalCorrelation_spec ⟨h_tail, D.realPlaceSizes, h_irred⟩ h_deg_pos
-      h_coeff.le h_const (fun _ ↦ formalDegree_mul_volume_ball_le h_gap h_abs D.le_of_hasLogBound
-        D.le_of_hasLogBound) D.nat_le_of_hasLogBound
   { Index := I, besselFn := FullOrCut.select F (besselCut D.b F),
     deg := l.formalDegree, deg_pos := h_deg_pos, rep := rep, isCutPair := h_tail,
     irreducible := h_irred, hasSchurBound := h_schur, eight_mul_rank_le := D.le_of_hasLogBound,
-    bandLimit := J, hasLocalBounds := h_band }
+    bandLimit := J }
 
 seal Finset.univ in
-/-- The Bessel system constructed at `v) has the specified discrete series and value weight. -/
+/-- The Bessel system at `v` has the specified discrete series and value weight. -/
 lemma besselSystem_spec (v : D.Φ) :
     IsDiscreteSeriesBessel (D.besselSystem v) (D.paramW v) (D.columnCount v) := by
   have : IsHermitianInvolution D.shape.J₁ := isHermitianInvolution_J₁
@@ -413,6 +402,41 @@ lemma besselSystem_spec (v : D.Φ) :
     integral_dsKernel_mul :=
       ((D.besselSystem v).isCutPair.isBesselFunction .full).integral_dsKernel_mul_eq_of_convolve_eq
         h_gap hF_fix }
+
+/-- The cut of the normalized Bessel average satisfies the local bounds with the forms
+`cutBesselLocalCorrelation` and the formal degree of the discrete series. -/
+lemma besselSystem_hasLocalBounds (v : D.Φ) :
+    HasLocalBounds D.b ((D.besselSystem v).besselFn .cut)
+      (D.besselSystem v).deg (D.besselSystem v).bandLimit := by
+  let B := D.besselSystem v
+  let : IsHermitianInvolution D.shape.J₁ := isHermitianInvolution_J₁
+  let ε : D.shape.BesselIndex → ℤˣ := (D.signsY 0 ·)
+  let : SignFrame D.shape.J₁ ε := D.unitarySignFrameY.toSignFrame
+  let l : HCParam ε := toHCParam ε (D.paramW v)
+  have h_gap : l.HasLargeGap (D.r ^ 7) := D.besselParameter_gap v
+  have h_abs := D.abs_paramW_le v
+  let h_cont := (unitarySchurRep_spec (𝔰 := D.shape) (D.besselValueParameter_spec v)).2.2.1
+  obtain ⟨hx, h_volume⟩ := D.besselAveragePoint_spec v
+  have hF_fix :=
+    (normalizedBesselAverage_spec h_gap h_abs D.f h_cont (D.besselValueVector_norm v) h_volume hx
+      (hb_large := D.le_of_hasLogBound) (hr := D.nat_le_of_hasLogBound)
+      (hm := D.exponent_add_le_mul_sq_r) (hL_le := D.le_of_hasLogBound)
+      (hf := D.nat_le_of_hasLogBound)).1
+  have h_coeff : ∫⁻ g : D.shape.G₁,
+      ‖Floors.quotientPairing (B.besselFn .full) (B.besselFn .full) g‖ₑ ^ 2 =
+        .ofReal B.deg⁻¹ * card B.Index ^ 2 := by
+    rw [← B.isCutPair.lintegral_sq_full_eq]
+    exact (B.isCutPair.isBesselFunction .full).lintegral_enorm_sq_integral_inner_translate
+      h_gap B.isCutPair.integrable hF_fix
+  have h_const : B.deg * D.shape.scaledVolumeRatio ≤ D.b ^ (4 * D.shape.r ^ 2) := by
+    calc B.deg * D.shape.scaledVolumeRatio
+        = weylDimensionPoly (D.paramW v) * D.shape.scaledVolumeRatio := by
+          rw [(D.besselSystem_spec v).deg_eq]
+      _ ≤ _ := D.weylDimensionPoly_mul_scaledVolumeRatio_le v h_abs
+  exact Floors.cutBesselLocalCorrelation_spec (F := B.besselFn .cut)
+    ⟨B.isCutPair, D.realPlaceSizes, B.irreducible⟩ B.deg_pos h_coeff.le h_const
+    (fun _ ↦ formalDegree_mul_volume_ball_le h_gap h_abs D.le_of_hasLogBound D.le_of_hasLogBound)
+    D.nat_le_of_hasLogBound
 
 end BesselSystemExists
 
@@ -451,11 +475,11 @@ instance : D.HasLogLower (ofNat(2) ^ D.ϱ) (10 * D.logB) where
     norm_num
     exact D.le_of_hasLogBound
 
-/-- The filling data `New.Filling` attached to the admissible data D. They record the prime N, the
+/-- The filling data `New.BesselSeriesData` attached to the admissible data D. They record the prime N, the
 idele of π (in the field `piN`), the primes p₀, p₁ with chosen places, `deltaE`, and Bessel systems
 constructed by `New.Data.besselSystem`. The type of these systems is stated in
 `New.Data.isDiscreteSeriesBessel_filling_besselSystem`. -/
-noncomputable def filling : Filling D.E D.shape where
+noncomputable def filling : BesselSeriesData D.E D.shape where
   N := D.N
   levelPrime := D.levelPrime
   piN := D.piNIdele
@@ -524,12 +548,12 @@ noncomputable def filling : Filling D.E D.shape where
 `(D.paramW v, D.columnCount v)`: its full function is the Bessel function of the discrete series of
 parameter `D.paramW v`, with values in the representation of U(X₀) of weight `D.columnCount v`. -/
 lemma isDiscreteSeriesBessel_filling_besselSystem (v : D.Φ) :
-    Filling.IsDiscreteSeriesBessel (D.filling.besselSystem v) (D.paramW v) (D.columnCount v) :=
+    BesselSeriesData.IsDiscreteSeriesBessel (D.filling.besselSystem v) (D.paramW v) (D.columnCount v) :=
   D.besselSystem_spec v
 
 /-- The level of index `0`, `D.levelX 0`, is a level on the first hermitian space X₀ of the sequence
 X_j of D. It is the preimage, under the embedding `inclHFin` of the finite adelic points of U(X₀) in
-those of U(Y₀), of `New.Filling.principalLevel`, the level K(M) of the elements that satisfy the
+those of U(Y₀), of `New.BesselSeriesData.principalLevel`, the level K(M) of the elements that satisfy the
 congruence modulo π and reduce to 1 at the chosen places. -/
 lemma levelX_zero_eq_comap :
     D.levelX 0 = D.filling.principalLevel.comap D.filling.inclHFin := by
@@ -538,11 +562,15 @@ lemma levelX_zero_eq_comap :
   -- contains.
   ext k
   -- The chosen places stay subtypes (`-Subtype.forall`), as the lemma on reductions is stated.
-  simp [levelX, Filling.principalLevel, levelOf, Subgroup.mem_comap, funext_iff, Sigma.forall,
+  simp [levelX, BesselSeriesData.principalLevel, levelOf, Subgroup.mem_comap, funext_iff, Sigma.forall,
     D.filling.reduction_inclHFin_eq_one_iff, D.filling.inclHFin_mem_latticeStabilizer_iff,
       -Subtype.forall]
   exact ⟨fun ⟨⟨_, h_red⟩, h_cong⟩ ↦ ⟨h_cong, h_red⟩,
     fun ⟨h_cong, h_red⟩ ↦ ⟨⟨h_cong.1, h_red⟩, h_cong⟩⟩
+
+/-- The Bessel functions of the filling data satisfy the local bounds at every infinite place. -/
+lemma filling_hasBesselLocalBounds : D.filling.HasBesselLocalBounds :=
+  fun v ↦ D.besselSystem_hasLocalBounds v
 
 end FillingData
 

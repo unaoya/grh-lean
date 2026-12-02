@@ -60,9 +60,10 @@ unitary group of `W` vanishes on all Schwartz vectors and all standard data, so 
 lemma RamifiedThetaVanishes.congr_spaces {W : Space E n s} {V : Space E r t} {σ : b ⊕ r ≃ n}
     (h_zero : RamifiedThetaVanishes 𝔠 W V σ) (W₁ : Space E n s) (V₁ : Space E r t) :
     RamifiedThetaVanishes 𝔠 W₁ V₁ σ := by
-  obtain ⟨γ, h_transport⟩ := exists_exchangeThetaIntegrals_eq_circle_smul_of_same_signs W W₁ V V₁ V V₁
-  -- The integral of `(W₁, V₁)` at `g` is `u` times that of `(W, V)` at `γ * g`.
-  obtain ⟨u, h_eq_mul⟩ := (h_transport 𝔠).left
+  obtain ⟨c, hc⟩ := W.landherr W₁
+  let γ := W.landherrPoint W₁ c hc
+  obtain ⟨u, h_eq_mul⟩ := exists_ramifiedThetaIntegral_eq_circle_smul_of_same_signs W₁ W V₁ V c γ
+    (W.landherrPoint_spec W₁ c hc).1 𝔠
   intro v hv y hy g
   rw [h_eq_mul, h_zero v hv y hy, mul_zero]
 

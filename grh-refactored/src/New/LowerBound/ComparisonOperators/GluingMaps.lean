@@ -61,13 +61,13 @@ variable (hL : ∀ s, (splittingV j 1).IsGlued s (L s))
 /-! ### The map `Θ°`, the seesaw identity and the false lifts -/
 
 /-- The number `c°_i = M ^ l₁ c_𝗀 #J̄¹ c″` of the choice `i`, with `c_𝗀` the scalar of the lattice,
-`J̄¹` the group `congruenceGroup` and `c″ = firstFactorScale j`. It does not depend on the twist. -/
+`J̄¹` the group `congruenceGroup` and `c″ = leftSideSeriesScale j`. It does not depend on the twist. -/
 def glueFactor (i : ChoiceIndex j) : ℂ :=
   D.M ^ (splittingV j 1).denominatorExponent * (glueLattice j 1 L i).weilScalar *
-    Nat.card (splittingV j 1).congruenceGroup * firstFactorScale j
+    Nat.card (splittingV j 1).congruenceGroup * leftSideSeriesScale j
 
 lemma glueFactor_ne_zero (i : ChoiceIndex j) : glueFactor j L i ≠ 0 := by
-  simp [glueFactor, DividedLattice.weilScalar, NeZero.ne, firstFactorScale_ne_zero]
+  simp [glueFactor, DividedLattice.weilScalar, NeZero.ne, leftSideSeriesScale_ne_zero]
 
 variable (bases : D.ShortRowBases)
 variable {c : D.Twist → ℂ}
@@ -89,12 +89,12 @@ lemma twistFactor_mul_inner_adjoint_glue (y : D.GoodForm (D.spaceW j)) (ζ : For
             ∂(D.spaceW j).quotMeasure := by
   rw [inner_adjoint_glue_goodLift_eq_sum_integral (bases := bases) j ϑ L hL, mul_sum]
   refine sum_congr rfl fun i _ ↦ ?_
-  rw [mul_left_comm, glueFactor, mul_assoc _ (firstFactorScale j),
-    ← integral_const_mul (firstFactorScale j),
+  rw [mul_left_comm, glueFactor, mul_assoc _ (leftSideSeriesScale j),
+    ← integral_const_mul (leftSideSeriesScale j),
     ← integral_const_mul (c ϑ)]
   refine congrArg _ (integral_congr_ae (.of_forall fun g ↦ ?_))
   have h_pairing : c ϑ * firstFactorPairing (bases := bases) j ϑ i g =
-      firstFactorScale j * choiceFn (bases := bases) j i g := by
+      leftSideSeriesScale j * choiceFn (bases := bases) j i g := by
     rw [firstFactorPairing_eq_mul_thirdExchangeLeftSide, mul_left_comm, h_series]
   linear_combination
     (y : G D.E (D.signsW j) → ℂ) g * thetaKernelPairing j (fun k ↦ ζ (i, k)) g * h_pairing

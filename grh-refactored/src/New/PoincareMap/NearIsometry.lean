@@ -11,7 +11,9 @@ loss of squared norm after both central projections.
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 section GoodForm
 
@@ -19,12 +21,12 @@ open Matrix Complex Module InnerProductSpace EuclideanSpace Finset Fintype
 
 attribute [local instance low] Fintype.ofFinite
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰} [ok : S.IsAdmissible]
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [ok : S.HasLevelAndSizeBounds]
   {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
   {ρ : Representation ℂ S.ResidueGL V} {P : EuclideanSpace ℂ (S.Classes × S.BesselCoord) →ₗ[ℂ] V}
 
 open scoped Classical in
-/-- **One prime.** Let `S` be admissible filling data (`Filling`, `IsAdmissible`) for a unitary
+/-- **One prime.** Let `S` be admissible filling data (`BesselSeriesData`, `HasLevelAndSizeBounds`) for a unitary
 group `G` over the CM field `E`, which carries Weil data (a primitive `5040`-th root of unity and a
 splitting character, see `WeilData`), and let `Ḡ = S.ResidueGL` be the product of the general linear
 groups over the residue fields at the chosen places above the two level primes `p₀`, `p₁`. The
@@ -103,7 +105,7 @@ lemma finrank_source_eq_sourceDim :
     (finrank ℂ (EuclideanSpace ℂ (S.Classes × S.BesselCoord)) : ℝ) = S.sourceDim := by
   simp [sourceDim]
 
-/-- **Both primes.** Let `S` be admissible filling data (`Filling`, `IsAdmissible`) for a unitary
+/-- **Both primes.** Let `S` be admissible filling data (`BesselSeriesData`, `HasLevelAndSizeBounds`) for a unitary
 group `G` over the CM field `E`, which carries Weil data (a primitive `5040`-th root of unity and a
 splitting character, see `WeilData`), and let `Ḡ = S.ResidueGL` be the product of the general linear
 groups over the residue fields at the chosen places above the two level primes `p₀`, `p₁`. The
@@ -145,7 +147,12 @@ theorem HasAmplitudeBlocks.hilbertSchmidtNorm_one_sub_piTensorElem_comp_sq_le [W
         hilbertSchmidtNorm_one_sub_mul_comp_sq_le h_proj (e 1) P
     _ ≤ 4 * (S.b ^ 4)⁻¹ * S.sourceDim := by linarith [h_prime 0, h_prime 1]
 
-/-- **Good forms.** Let `S` be admissible filling data (`Filling`, `IsAdmissible`) for a unitary
+/-- The sum of the error of `P* P` from the identity and the squared mass discarded by the
+projection, each measured relative to the source dimension. -/
+noncomputable def nearIsometryError (b : ℝ) : ℝ :=
+  (b ^ 6)⁻¹ + 4 * (b ^ 4)⁻¹
+
+/-- **Good forms.** Let `S` be admissible filling data (`BesselSeriesData`, `HasLevelAndSizeBounds`) for a unitary
 group `G` over the CM field `E`, which carries Weil data (a primitive `5040`-th root of unity and a
 splitting character, see `WeilData`), and let `Ḡ = S.ResidueGL` be the product of the general linear
 groups over the residue fields at the chosen places above the two level primes `p₀`, `p₁`. The
@@ -160,30 +167,27 @@ idempotent (an idempotent whose coefficients form a class function; it is then s
 group algebra of the factor of `Ḡ` above `p_i`, such that the coefficient of `1 - g_i` at `1` has
 real part at most `b⁻⁸ / 2`, where `b = S.b ≥ 1000` is the size parameter of `S`. Let
 `e₀ = piTensorElem g` be the tensor product `g₀ ⊗ g₁` in `ℂ[Ḡ]`, acting on `V` through `ρ`. Then
-`e₀ P` is almost an isometry from below in mean square (`IsNearIsometry`) with error `5 b⁻⁴`:
-`‖e₀ P pr_U‖² ≥ dim U - 5 b⁻⁴ D_X` in Hilbert–Schmidt norm for every subspace `U` of the source,
+`e₀ P` is almost an isometry from below in mean square (`IsNearIsometry`) with error `b⁻⁶ + 4 b⁻⁴`:
+`‖e₀ P pr_U‖² ≥ dim U - (b⁻⁶ + 4 b⁻⁴) D_X` in Hilbert–Schmidt norm for every subspace `U` of the source,
 where `pr_U` is the orthogonal projection onto `U` and `D_X` is the dimension of the source. -/
 theorem HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp [WeilData E]
     (hP : S.HasAmplitudeBlocks ρ P)
     (hρ : ∀ (s : S.ResidueGL) (x y : V), ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ)
     (hg : ∀ i : Fin 2, IsCentralProj (g i))
     (hg_small : ∀ i : Fin 2, ((1 - g i).coeff 1).re ≤ (S.b ^ 8)⁻¹ / 2) :
-    IsNearIsometry (ρ.asAlgebraHom (piTensorElem g) ∘ₗ P) (5 * (S.b ^ 4)⁻¹) := by
-  have hb : 1000 ≤ S.b := S.thousand_le_b
-  -- `P` itself is almost an isometry, as `‖P* P - 1‖² ≤ b⁻¹² D_X`.
-  have h_isom : IsNearIsometry P (S.b ^ 4)⁻¹ := by
-    refine isNearIsometry_of_hilbertSchmidtNorm_le (by positivity)
-      (hP.hilbertSchmidtNorm_sub_one_sq_le.trans ?_)
+    IsNearIsometry (ρ.asAlgebraHom (piTensorElem g) ∘ₗ P) (nearIsometryError S.b) := by
+  have h_isom : IsNearIsometry P (S.b ^ 6)⁻¹ := by
+    refine isNearIsometry_of_hilbertSchmidtNorm_le (by positivity) ?_
     rw [finrank_source_eq_sourceDim, inv_pow, ← pow_mul, ← div_eq_inv_mul]
-    gcongr <;> linarith
+    exact hP.hilbertSchmidtNorm_sub_one_sq_le
   have h_bad : hilbertSchmidtNorm ((1 - ρ.asAlgebraHom (piTensorElem g)) ∘ₗ P) ^ 2 ≤
       4 * (S.b ^ 4)⁻¹ * finrank ℂ (EuclideanSpace ℂ (S.Classes × S.BesselCoord)) := by
     rw [finrank_source_eq_sourceDim]
     exact hP.hilbertSchmidtNorm_one_sub_piTensorElem_comp_sq_le hρ hg hg_small
   have h_proj : (ρ.asAlgebraHom (piTensorElem g)).IsSymmetricProjection :=
     (IsCentralProj.piTensorElem hg).isSymmetricProjection hρ
-  exact (h_isom.proj_comp h_proj h_bad).mono (le_of_eq (by ring))
+  exact h_isom.proj_comp h_proj h_bad
 
 end GoodForm
 
-end New.Filling
+end New.BesselSeriesData

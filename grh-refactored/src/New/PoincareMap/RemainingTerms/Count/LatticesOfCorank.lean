@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.Adeles.AdelicPairSplitCore
 public import New.PoincareMap.RemainingTerms.Count.FramesOverLattice
-public import New.PoincareMap.Terms.Contributing.Climbing
+public import New.PoincareMap.Terms.Contributing.BesselCharacterAgreement
 
 /-!
 # Sums over lattices of given corank and small discriminant
@@ -27,7 +27,9 @@ Notions from other files:
 
 noncomputable section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 /-! ## Means over the classes, and cosets told apart by one row -/
 
@@ -35,7 +37,7 @@ section ClassesAndCosets
 
 open Matrix ENNReal Finset Fintype DoubleCoset Subgroup
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 
 /-- Let `A` be finite and nonempty with elements mapped by `a` into the finite adelic unitary group
 `Gf E κ`, and let `f` be a function on `S.Classes`, the double cosets of this group under the
@@ -134,7 +136,7 @@ variable {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {𝔰 : Shape}
 
 section Forms
 
-variable {S : Filling E 𝔰}
+variable {S : BesselSeriesData E 𝔰}
 
 variable (S) in
 /-- The lattices of rank `r` in `L₀` with discriminant at most `S.discriminantBound`. -/
@@ -250,17 +252,17 @@ omit [HasPrimitiveRoot5040 E] in
 `inclHFin` of `latticeStabilizer`, with chosen element `φ.out`. Then the chosen representative of
 the class of `u * φ.out` in the double cosets `S.Classes` equals `embFin η * u * y`. Here `η` is
 some rational point of the unitary group `U` of the standard form on `𝔰.κ`, and `y` is some element
-of `stdLevel E 𝔰.κ` lying in the coset `φ`. Of the standing hypotheses `S.IsAdmissible`, only one is
+of `stdLevel E 𝔰.κ` lying in the coset `φ`. Of the standing hypotheses `S.HasLevelAndSizeBounds`, only one is
 used: the level `sourceLevel` of `S`, which defines the double cosets `S.Classes`, is the preimage
 of K(M). -/
-lemma exists_mk_out_eq_embFin_mul [S.IsAdmissible] (u : Gf E 𝔰.κ) (φ : S.LatticeStabilizerCoset) :
+lemma exists_mk_out_eq_embFin_mul [S.HasLevelAndSizeBounds] (u : Gf E 𝔰.κ) (φ : S.LatticeStabilizerCoset) :
     ∃ (η : U (stdSpace E 𝔰.κ).J) (y : stdLevel E 𝔰.κ),
       (y : S.LatticeStabilizerCoset) = φ ∧
       (⟦u * φ.out⟧ : S.Classes).out = (stdSpace E 𝔰.κ).embFin η * u * y := by
   obtain ⟨_, ⟨η, rfl⟩, g, hg, h_out⟩ : ∃ γ ∈ stdRatPoints (E := E), ∃ g ∈ S.sourceLevel,
       (⟦u * φ.out⟧ : S.Classes).out = γ * (u * φ.out : Gf E 𝔰.κ) * g :=
     (DoubleCoset.eq ..).1 (DoubleCoset.out_eq' ..).symm
-  have hg_level : S.inclHFin g ∈ S.principalLevel := IsAdmissible.sourceLevel_eq.le hg
+  have hg_level : S.inclHFin g ∈ S.principalLevel := HasLevelAndSizeBounds.sourceLevel_eq.le hg
   have hg_stab : S.inclHFin g ∈ S.latticeStabilizer :=
     (S.principalLevel_eq_unitaryLevel.le hg_level).1
   refine ⟨η, φ.out * ⟨g, S.isLevel_sourceLevel.le hg⟩, ?_, h_out.trans (by simp [mul_assoc])⟩
@@ -578,9 +580,9 @@ lemma sum_discWeightIfRowVanishes_le_rationalSpan [Fintype S.LatticeStabilizerCo
 and let `Λ = saturatedLattice u.1.val_inv V` be the lattice of adelic points of `V` in `u Ô ^ 𝔰.κ`.
 Here `𝔰.k = #𝔰.κ` is the size of the index set of the shape `𝔰`, and `𝔰.ϱ` is its number of
 hyperbolic planes. The sum of `[Λ : M] ^ (-dim V - 2 𝔰.ϱ - 4)` over the sublattices `M` of finite
-index in `Λ` is at most `2 ^ 𝔰.k`. The filling data `S : Filling E 𝔰` are used only for a bound on
+index in `Λ` is at most `2 ^ 𝔰.k`. The filling data `S : BesselSeriesData E 𝔰` are used only for a bound on
 the degree of `E` in terms of `𝔰.ϱ`. -/
-lemma tsum_index_saturatedLattice_le (S : Filling E 𝔰) (u : Gf E 𝔰.κ) (V : Submodule E (𝔰.κ → E)) :
+lemma tsum_index_saturatedLattice_le (S : BesselSeriesData E 𝔰) (u : Gf E 𝔰.κ) (V : Submodule E (𝔰.κ → E)) :
     ∑' M : {M : Submodule (Ô E) (𝔰.κ → 𝔸f E) // M ≤ saturatedLattice u.val.val_inv V ∧
         submoduleIndex M (saturatedLattice u.val.val_inv V) ≠ 0},
       (submoduleIndex M.val (saturatedLattice u.val.val_inv V) : ℝ≥0∞)⁻¹ ^
@@ -671,7 +673,7 @@ end Forms
 omit [HasPrimitiveRoot5040 E] in
 /-- The number `S.tailScale = b ^ (k f / 4)` is nonnegative, as the size parameter `b` is. Here
 `k = |κ|` and `f` is the number of infinite places of `E`. -/
-lemma tailScale_nonneg (S : Filling E 𝔰) [S.IsAdmissible] : 0 ≤ S.tailScale := by
+lemma tailScale_nonneg (S : BesselSeriesData E 𝔰) [S.HasLevelAndSizeBounds] : 0 ≤ S.tailScale := by
   have hb : 0 < S.b := by linarith [S.thousand_le_b]
   rw [tailScale]
   positivity
@@ -693,11 +695,11 @@ section
 
 omit [HasPrimitiveRoot5040 E]
 
-/-- Let `S` be filling data that satisfy the standing hypotheses `IsAdmissible`. The product
+/-- Let `S` be filling data that satisfy the standing hypotheses `HasLevelAndSizeBounds`. The product
 `b ^ f H ^ (2 ϱ + 6) 2 ^ k` is at most `tailScale = b ^ (k f / 4)`. Here `b` is the size parameter
 of `S`, `k = #κ`, `f` is the number of infinite places of `E`, and
 `H = discriminantBound = b ^ (n ^ 3 f)` with `n = ϱ + 1`. -/
-lemma pow_mul_discriminantBound_pow_le (S : Filling E 𝔰) [S.IsAdmissible] :
+lemma pow_mul_discriminantBound_pow_le (S : BesselSeriesData E 𝔰) [S.HasLevelAndSizeBounds] :
     S.b ^ numInfPlaces E * S.discriminantBound ^ (2 * 𝔰.ϱ + 4 + 2) * 2 ^ 𝔰.k ≤ S.tailScale := by
   have hb : 2 ≤ S.b := by linarith [S.thousand_le_b]
   have discriminantBound_nonneg : 0 ≤ S.discriminantBound := pow_nonneg (zero_le_two.trans hb) _
@@ -713,11 +715,11 @@ lemma pow_mul_discriminantBound_pow_le (S : Filling E 𝔰) [S.IsAdmissible] :
       ring
     _ ≤ S.tailScale := pow_le_tailScale (Nat.mul_le_mul_right _ h_exponent)
 
-/-- Let `S` be filling data that satisfy the standing hypotheses `IsAdmissible`, among them
+/-- Let `S` be filling data that satisfy the standing hypotheses `HasLevelAndSizeBounds`, among them
 `N ≤ b ^ (60 (ϱ + 1))`. The product `N ^ f (200 f k rd) ^ (f (k + 1))` is at most
 `tailScale = b ^ (k f / 4)`. Here `N` is the prime and `b` the size parameter of `S`, `k = #κ`, `f`
 is the number of infinite places and `rd` the root discriminant of `E`. -/
-lemma pow_mul_mul_rootDiscr_pow_le_tailScale (S : Filling E 𝔰) [S.IsAdmissible] :
+lemma pow_mul_mul_rootDiscr_pow_le_tailScale (S : BesselSeriesData E 𝔰) [S.HasLevelAndSizeBounds] :
     S.N ^ numInfPlaces E *
       (200 * (numInfPlaces E * 𝔰.k) * rootDiscr E) ^ (numInfPlaces E * (𝔰.k + 1)) ≤
       S.tailScale := by
@@ -737,7 +739,7 @@ lemma pow_mul_mul_rootDiscr_pow_le_tailScale (S : Filling E 𝔰) [S.IsAdmissibl
       ring_nf
     _ ≤ ((S.b ^ (60 * 𝔰.n)) ^ 1000 * S.b ^ (𝔰.k + 1)) ^ numInfPlaces E := by
       gcongr
-      exacts [IsAdmissible.N_le, S.mul_rootDiscr_pow_le]
+      exacts [HasLevelAndSizeBounds.N_le, S.mul_rootDiscr_pow_le]
     _ ≤ (S.b ^ (250 * 𝔰.k)) ^ numInfPlaces E := by
       rw [← pow_mul, ← pow_add]
       gcongr
@@ -745,13 +747,13 @@ lemma pow_mul_mul_rootDiscr_pow_le_tailScale (S : Filling E 𝔰) [S.IsAdmissibl
     _ = (S.b ^ (𝔰.k * numInfPlaces E)) ^ 250 := by ring
     _ = S.tailScale ^ 1000 := by rw [← tailScale_pow_four, ← pow_mul]
 
-/-- Let `S` be filling data that satisfy the standing hypotheses `IsAdmissible`, among them
+/-- Let `S` be filling data that satisfy the standing hypotheses `HasLevelAndSizeBounds`, among them
 `N ≤ b ^ (60 (ϱ + 1))`. For every `l`, the constant `(N ^ f) ^ l H ^ (2 ϱ + 6) (200 f
 k rd) ^ (f (k + 1) l) 2 ^ k` of `sum_tsum_discWeightIfRowVanishes_le` is at most
 `tailScale ^ (l + 1) / b ^ f`. Here `N` is the prime and `b` the size parameter of `S`, `k = #κ`,
 `f` is the number of infinite places and `rd` the root discriminant of `E`,
 `H = discriminantBound = b ^ ((ϱ + 1) ^ 3 f)` and `tailScale = b ^ (k f / 4)`. -/
-lemma mul_rootDiscr_pow_le_tailScale_pow_div (S : Filling E 𝔰) [S.IsAdmissible] (l : ℕ) :
+lemma mul_rootDiscr_pow_le_tailScale_pow_div (S : BesselSeriesData E 𝔰) [S.HasLevelAndSizeBounds] (l : ℕ) :
     (S.N ^ numInfPlaces E) ^ l * S.discriminantBound ^ (2 * 𝔰.ϱ + 4 + 2) *
         ((200 * (numInfPlaces E * 𝔰.k) * rootDiscr E) ^ (numInfPlaces E * (𝔰.k + 1) * l) *
           2 ^ 𝔰.k) ≤
@@ -775,7 +777,7 @@ lemma mul_rootDiscr_pow_le_tailScale_pow_div (S : Filling E 𝔰) [S.IsAdmissibl
 end
 
 /-- **Lattices of given corank.** Let `S` be filling data, with prime `N = π π̄` and size parameter
-`b`, that satisfy the standing hypotheses `IsAdmissible`; those used are the form of the level,
+`b`, that satisfy the standing hypotheses `HasLevelAndSizeBounds`; those used are the form of the level,
 `N ≤ b ^ (60 (ϱ + 1))`, the lower bounds `1000 ≤ b` and `5 ≤ N`, and a lower bound for an index. Let
 `k₀ = 𝔰.k₀` be the distinguished index in `κ` given by the shape `𝔰`, and let `r + l = k = #κ`. For
 a class `c` in the double coset space `S.Classes` of `U(X₀)`, with chosen representative `g`, the
@@ -783,7 +785,7 @@ lattice `classLatticeX₀ c` consists of the adelic vectors `v` such that `g⁻�
 entry `k₀` divisible by `π̄`. Take the sum of `(disc L) ^ (-k)` over all `c` and all lattices `L` of
 rank `r` in that lattice with `disc L ≤ discriminantBound = b ^ ((ϱ + 1) ^ 3 f)`. This sum is at
 most `tailScale ^ (l + 1)` times the number of classes divided by `N ^ (k f)`. -/
-theorem sum_discriminant_inv_le {S : Filling E 𝔰} [S.IsAdmissible] {r l : ℕ}
+theorem sum_discriminant_inv_le {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds] {r l : ℕ}
     (h_rank : r + l = 𝔰.k) :
     ∑ c : S.Classes, ∑' L : {L : Submodule (Ô E) (𝔰.κ → 𝔸f E) // IsLatticeOfRank r L ∧
         L ≤ S.classLatticeX₀ c ∧ discriminant r L ≤ S.discriminantBound},
@@ -797,7 +799,7 @@ theorem sum_discriminant_inv_le {S : Filling E 𝔰} [S.IsAdmissible] {r l : ℕ
   have discriminantBound_nonneg : 0 ≤ S.discriminantBound := pow_nonneg hb.le _
   have h_rd : 0 < rootDiscr E := rootDiscr_pos E
   have h_card : (S.N ^ 𝔰.k / S.b) ^ numInfPlaces E ≤ (Nat.card S.LatticeStabilizerCoset : ℝ) :=
-    IsAdmissible.le_relIndex
+    HasLevelAndSizeBounds.le_relIndex
   have h_card_pos : (0 : ℝ) < Nat.card S.LatticeStabilizerCoset := h_card.trans_lt' (by positivity)
   have : Fintype S.LatticeStabilizerCoset :=
     Subgroup.fintypeOfIndexNeZero (Nat.cast_pos.1 h_card_pos).ne'
@@ -835,6 +837,6 @@ theorem sum_discriminant_inv_le {S : Filling E 𝔰} [S.IsAdmissible] {r l : ℕ
 
 end CrudeLattices
 
-end New.Filling
+end New.BesselSeriesData
 
 end

@@ -81,22 +81,40 @@ noncomputable def New.Data.steepNumbering {P : Parameters} (D : Data P) (z : Boo
     D.InitIndex 0 ⊕ Fin (2 * D.ϱ + 2 + z.toNat) ≃ D.GridIndex z 0 0 :=
   finSumFinEquiv.trans ((finCongr (by grind [n])).trans (D.gridNumber z).symm)
 
+/-- The initial-index branch of the steep numbering retains the number of its index. -/
+lemma New.Data.gridNumber_steepNumbering_inl {P : Parameters} (D : Data P) (z : Bool)
+    (x : D.InitIndex 0) : (D.gridNumber z (D.steepNumbering z (.inl x)) : ℕ) = x := by
+  let ν : D.GridIndex z 0 0 ≃ Fin (D.r + z.toNat) := D.gridNumber z
+  let i : D.InitIndex 0 ⊕ Fin (2 * D.ϱ + 2 + z.toNat) := .inl x
+  exact congrArg Fin.val (ν.apply_symm_apply (finCongr (by grind [n]) (finSumFinEquiv i)))
+
+/-- The alternating branch of the steep numbering is offset by the size of the initial block. -/
+lemma New.Data.gridNumber_steepNumbering_inr {P : Parameters} (D : Data P) (z : Bool)
+    (i : Fin (2 * D.ϱ + 2 + z.toNat)) :
+    (D.gridNumber z (D.steepNumbering z (.inr i)) : ℕ) = D.n 0 - 1 + i := by
+  let ν : D.GridIndex z 0 0 ≃ Fin (D.r + z.toNat) := D.gridNumber z
+  let j : D.InitIndex 0 ⊕ Fin (2 * D.ϱ + 2 + z.toNat) := .inr i
+  exact congrArg Fin.val (ν.apply_symm_apply (finCongr (by grind [n]) (finSumFinEquiv j)))
+
 /-- The steep numbering works at every infinite place. -/
 lemma New.Data.steepNumbering_spec {P : Parameters} (D : Data P) (z : Bool) :
-    let e := D.steepNumbering z
-    ∀ τ : D.Φ, DiscreteSeries.IsSteep (D.gridParam z 0 0 0 τ) (D.liftWeight 0 τ) e := by
+    ∀ τ : D.Φ,
+      DiscreteSeries.IsSteep (D.gridParam z 0 0 0 τ) (D.liftWeight 0 τ) (D.steepNumbering z) := by
+  intro τ
   -- Number the indices by `ν`. By `two_mul_lowestKType`, `2 * lowestKType` is the doubled parameter
   -- minus a signed count `L` of the entries below and above. The size of `L` is at most the number
   -- `N` of indices, small against the gaps of the far entries, and `L` cancels the doubled
   -- parameter on the first `k - 1` (near) entries.
   let ν : D.GridIndex z 0 0 ≃ Fin (D.r + z.toNat) := D.gridNumber z
-  let e : D.InitIndex 0 ⊕ Fin (2 * D.ϱ + 2 + z.toNat) ≃ D.GridIndex z 0 0 :=
-    finSumFinEquiv.trans ((finCongr (by grind [n])).trans ν.symm)
-  have he_inl (x : D.InitIndex 0) : (ν (e (.inl x)) : ℕ) = x := by simp [e]
+  generalize h_e : D.steepNumbering z = e
+  have he_inl (x : D.InitIndex 0) : (ν (e (.inl x)) : ℕ) = x := by
+    rw [← h_e]
+    exact D.gridNumber_steepNumbering_inl z x
   have he_inr (i : Fin (2 * D.ϱ + 2 + z.toNat)) : (ν (e (.inr i)) : ℕ) = D.n 0 - 1 + i := by
-    simp [e]
-  change ∀ τ : D.Φ, DiscreteSeries.IsSteep (D.gridParam z 0 0 0 τ) (D.liftWeight 0 τ) e
-  intro τ
+    rw [← h_e]
+    exact D.gridNumber_steepNumbering_inr z i
+  clear h_e
+  have h_rank := D.n_apply_zero
   have h_entry (x : D.GridIndex z 0 0) :
       D.gridSigns z 0 0 0 x = entrySign 0 0 (ν x + 1 - D.k) ∧
       D.gridParam z 0 0 0 τ x = 2 * D.targetParameter τ (ν x) + z.toNat := by

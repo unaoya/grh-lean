@@ -15,7 +15,7 @@ discarded by each idempotent.
 
 namespace New.Data
 
-open Module Submodule Filling Fintype
+open Module Submodule Filling BesselSeriesData Fintype
 
 variable {P : Parameters} (D : Data P)
 
@@ -71,18 +71,5 @@ lemma re_coeff_one_sub_goodIdempotentAbove_le (i : Fin 2) :
     (card_resField_eq_levelPrime _ i) rfl
     (card_chosenPlaces _ i) h_one_lt_card h_card_lt_prime h_ratio_le_one le_rfl h_le_f).trans
     h_small
-
-/-- **Bad types are rare.** The two elements `e_{p_i} = D.goodIdempotentAbove i` of the group
-algebras at the level primes `p_i` are central idempotents. Their tensor product
-`piTensorElem D.goodIdempotentAbove` acts through `D.levelRepresentation` as the projector `D.e₀`
-onto the good forms. The share of the bad types, those that `e_{p_i}` kills, is small: the
-coefficient of `1 - e_{p_i}` at the identity has real part at most `b⁻⁸ / 2`, where `b = D.b`. -/
-theorem bad_types_rare :
-    (∀ i : Fin 2, IsCentralProj (D.goodIdempotentAbove i)) ∧
-    D.levelRepresentation.asAlgebraHom (piTensorElem D.goodIdempotentAbove) =
-      (D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀ ∧
-    ∀ i : Fin 2, ((1 - D.goodIdempotentAbove i).coeff 1).re ≤ (D.b ^ 8)⁻¹ / 2 :=
-  ⟨D.isCentralProj_goodIdempotentAbove, D.levelRepresentation_goodIdempotentAbove_eq,
-    D.re_coeff_one_sub_goodIdempotentAbove_le⟩
 
 end New.Data

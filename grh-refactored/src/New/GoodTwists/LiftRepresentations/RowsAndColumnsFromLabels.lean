@@ -649,160 +649,160 @@ lemma IsRepOfType.isMainSummandLike (hc : level.IsLiftSetting ranks ω O c L ψ)
 
 end MainSummandInertia
 
-variable [PadicIso ℓ]
-  {O : DescentPair D.E r n} {ϑ : D.Twist}
-  {c : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]}
+section AuxiliaryInertia
 
-/-- Let `ϑ` be a twist, that is, a tame Hecke character with tame part `ϑ.tamePart` non-trivial on
-its set of places `ϑ.Q`, and let `ϑ.invAvatar` be the `ℓ`-adic avatar of `ϑ⁻¹`, the Galois character
+variable {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E] [PadicIso ℓ]
+  {O : DescentPair E r n} {χ : AutChar E}
+  {θ : (w : FinPlace E) → MulChar (ResField w) ℂ}
+
+/-- Let `χ` be an automorphic character of weight zero with tame part `θ`, and let its inverse
+have trivial tame part at the conjugate of `w`. Its inverse has an `ℓ`-adic avatar, the Galois character
 with values in `ℚ̄_ℓ` obtained through the fixed isomorphism `ιℓ : ℂ ≅ ℚ̄_ℓ`. Let `A` be a place of
-`Ω = ℚ̄` not over `ℓ`, let `w` be a place in `ϑ.Q` different from its conjugate `star w`, with
+`Ω = ℚ̄` not over `ℓ`, let `w` be a place different from its conjugate `star w`, with
 residue field `k` of order `q`, and let `T = faithfulChar k` be the fixed injective character of the
 algebraic closure of `k`. Let `s` have tame exponent `a` of level `f` at `A` over `w`: `s` is in
 inertia, and `T` sends the residue of `s z / z` to `exp (2πi / (q ^ f - 1)) ^ a` for a
-`(q ^ f - 1)`-th root `z` of a uniformiser. Then `ϑ.invAvatar` sends `s` to `ιℓ ((T ^ a) x⁻¹)`,
-where `x` is the unit of `k` that corresponds to the character `ϑ.tamePart w` under the isomorphism
+`(q ^ f - 1)`-th root `z` of a uniformiser. Then the avatar sends `s` to `ιℓ ((T ^ a) x⁻¹)`,
+where `x` is the unit of `k` that corresponds to the character `θ w` under the isomorphism
 `charName T`. -/
-lemma invAvatar_eq_of_isTameExponent {w : FinPlace D.E} (hw : w ∈ ϑ.Q) (h_split : star w ≠ w)
-    {A : ClosurePlace} (h_val : A.valuation ℓ = 1) {s : AbsGal D} {f a : ℕ}
+lemma invAvatar_eq_of_isTameExponent (h_char : χ.HasWeight 0 θ)
+    {w : FinPlace E} (h_star : θ⁻¹ (star w) = 1) (h_split : star w ≠ w)
+    {A : ClosurePlace} (h_val : A.valuation ℓ = 1) {s : Gal(Ω/E)} {f a : ℕ}
     (ha : IsTameExponent w A (faithfulChar (ResField w)) f s a) :
-    ϑ.invAvatar (ℓ := ℓ) s = ιℓ ((faithfulChar (ResField w) ^ a)
+    (↑((h_char.inv.toAlgebraic 0 0).avatar s) : PadicAlgCl ℓ) = ιℓ ((faithfulChar (ResField w) ^ a)
       (algebraMap (ResField w) (AlgebraicClosure (ResField w))
-        (charName (faithfulChar (ResField w)) (ϑ.tamePart w)).val)⁻¹) := by
-  have h_star : ϑ.tamePart⁻¹ (star w) = 1 := by simp [ϑ.tamePart_eq_one _ (ϑ.star_notMem w hw)]
+        (charName (faithfulChar (ResField w)) (θ w)).val)⁻¹) := by
   -- the avatar, as a one-dimensional representation, is labelled by `X - x⁻¹` at `w`
   have h_kill : aeval
       ((GeneralLinearGroup.scalar (Fin 1)).comp
-        (ϑ.hasWeight.inv.toAlgebraic 0 0).avatar s).val
-      ((((X - C (charName (faithfulChar (ResField w)) (ϑ.tamePart⁻¹ w)).val).aroots
+        (h_char.inv.toAlgebraic 0 0).avatar s).val
+      ((((X - C (charName (faithfulChar (ResField w)) (θ⁻¹ w)).val).aroots
         (AlgebraicClosure (ResField w))).map fun x ↦
           X - C (ιℓ ((faithfulChar (ResField w) ^ a) x))).prod : (PadicAlgCl ℓ)[X]) = 0 :=
-    (isLabelledAt_avatar (ℓ := ℓ) ϑ.hasWeight.inv 0 0 h_star h_split ha).1 h_val
+    (isLabelledAt_avatar (ℓ := ℓ) h_char.inv 0 0 h_star h_split ha).1 h_val
   -- on `1 × 1` scalar matrices this says that the avatar takes the value `ιℓ ((T ^ a) x⁻¹)`
-  simpa [algebraMap_eq_diagonal, funext_iff, Data.TameChar.invAvatar, sub_eq_zero] using h_kill
+  simpa [algebraMap_eq_diagonal, funext_iff, sub_eq_zero] using h_kill
 
+omit [WeilData E] in
 /-- Each place `O.twistPlace i` of the twist of the pair `O` differs from its conjugate. -/
-lemma isSplit_twistPlace (O : DescentPair D.E r n) (i : O.TwistIndex) : (O.twistPlace i).IsSplit :=
+lemma isSplit_twistPlace (O : DescentPair E r n) (i : O.TwistIndex) : (O.twistPlace i).IsSplit :=
   O.apart.star_ne (.inr i) (.inr i)
 
 variable (O) in
-/-- The function `f` on the finite adelic unitary group `Gf D.E n`, with values in the coordinates
+/-- The function `f` on the finite adelic unitary group `Gf E n`, with values in the coordinates
 `WeylIndex n O.columnCount → ℂ` of the Weyl module of weight `O.columnCount`, has the parahoric type
 (`New.HasParahoricType`) of the pair `O` at `w = O.twistPlace i`, a place of the twist of `O`.
 Block `0` is empty; block `1` is the complement of the range of the embedding `O.incl : r ↪ n`, with
 the trivial character; block `2` is that range, with the character `(O.tamePart w)⁻¹`. So an
 integral matrix at `w` whose reduction is block triangular multiplies `f` by `(O.tamePart w)⁻¹` of
 the determinant of block `2` of the reduction. -/
-def HasTwistParahoricType [DecidableEq n] (f : Gf D.E n → WeylIndex n O.columnCount → ℂ)
+def HasTwistParahoricType [DecidableEq n] (f : Gf E n → WeylIndex n O.columnCount → ℂ)
     (i : O.TwistIndex) : Prop :=
   HasParahoricType f (isSplit_twistPlace O i) (ρ := Empty) Function.Embedding.ofIsEmpty
     (fun a : n ↦ if a ∈ Set.range O.incl then 2 else 1) 1 ![1, (O.tamePart (O.twistPlace i))⁻¹]
     fun _ : GL Empty (ResField (O.twistPlace i)) ↦ f
 
-omit [PadicIso ℓ] in
-/-- If `ϑ.Q` is auxiliary (`IsAuxiliary`) for the places dividing `ℓ p₀ p₁ N` (`admissibleBadPlaces D ℓ`),
-then no place `w` of `ϑ.Q` or of its conjugate divides `ℓ`, that is, `ℓ ∉ w.asIdeal`. -/
-lemma natCast_notMem_of_mem_conjClosure (hQ : IsAuxiliary (admissibleBadPlaces D ℓ) ϑ.Q) {w : FinPlace D.E}
-    (hwQ : w ∈ Set.conjClosure ϑ.Q) : (ℓ : 𝓞 D.E) ∉ w.asIdeal := by
-  have h_bad {v : FinPlace D.E} (hv : v ∈ placesDividing D.E ℓ) : v ∉ ϑ.Q :=
-    fun hvQ ↦ (hQ v hvQ).1 (placesDividing_union_subset_admissibleBadPlaces D ℓ (.inl hv))
-  exact fun hw ↦ hwQ.elim (h_bad hw) (h_bad (star_mem_placesDividing.2 hw))
+omit hp [WeilData E] [PadicIso ℓ] in
+/-- If the auxiliary set and its conjugate avoid the places over `ℓ`, then `ℓ` is a
+unit at each of these places. -/
+lemma natCast_notMem_of_mem_conjClosure {bad Q : Finset (FinPlace E)}
+    (h_bad : placesDividing E ℓ ⊆ bad) (hQ : IsAuxiliary bad Q) {w : FinPlace E}
+    (hwQ : w ∈ Set.conjClosure Q) : (ℓ : 𝓞 E) ∉ w.asIdeal := by
+  have h_notMem {v : FinPlace E} (hv : v ∈ placesDividing E ℓ) : v ∉ Q :=
+    fun hvQ ↦ (hQ v hvQ).1 (h_bad hv)
+  exact fun hw ↦ hwQ.elim (h_notMem hw) (h_notMem (star_mem_placesDividing.2 hw))
 
-/-- Let `c` be a lift setting (`IsLiftSetting`) for the descent pair `O` and `ϑ`: the places
-`O.twistPlace i` are those of `ϑ.Q`, and `O.tamePart` agrees with `ϑ.tamePart` there. Let `ϑ.Q` be
-auxiliary for the places dividing `ℓ * D.levelPrime 0 * D.levelPrime 1 * D.N` (`admissibleBadPlaces D ℓ`): its
-places have prime norm, and neither they nor their conjugates are bad. Let `R` be attached
-(`Attached`) to the Hecke polynomials `H` of an eigenform `f`. Suppose that at each `O.twistPlace i`
-the form `f` has the parahoric type of `O`: block triangular integral matrices act through
-`O.tamePart⁻¹` of the determinant of the block indexed by `r`. Let `A` lie over a place `w` in
-`Set.conjClosure ϑ.Q`. Then `R` has finite type at `A`. Also `(X - a s) (X - 1)` kills each `s` in
-the inertia group of `A`, where `a = ϑ.invAvatar` is the `ℓ`-adic avatar of `ϑ⁻¹`. -/
+/-- At an auxiliary place of the weight-zero character `χ` or its conjugate, a representation
+attached to an eigenform of the corresponding parahoric type has finite inertia. Its inertia
+is killed by the quadratic whose roots are 1 and the avatar of `χ⁻¹`. -/
 lemma isFiniteTypeAt_and_polyKillsAt_of_mem_conjClosure [DecidableEq n] [Nonempty n]
-    (hc : AdmissibleLiftSetting O c ϑ) (hQ : IsAuxiliary (admissibleBadPlaces D ℓ) ϑ.Q)
-    {f : (stdSpace D.E n).AlgebraicForm (O.columnCount, O.detExp)} {H : FinPlace D.E → ℂ[X]}
-    {R : Gal(Ω/D.E) →* GL n (PadicAlgCl ℓ)} (he : IsEigenform f.val H) (hR : Attached H R)
-    (h_type : ∀ i : O.TwistIndex, HasTwistParahoricType O f.val i) {w : FinPlace D.E}
-    (hwQ : w ∈ Set.conjClosure ϑ.Q) {A : ClosurePlace} (hA : IsPlaceOver A w) :
+    {bad Q : Finset (FinPlace E)} (h_bad : placesDividing E ℓ ⊆ bad) (hQ : IsAuxiliary bad Q)
+    (h_places : Set.range O.twistPlace = Q)
+    (h_char : χ.HasWeight 0 θ) (h_trivial : ∀ v ∉ Q, θ v = 1)
+    (h_nontrivial : ∀ v ∈ Q, θ v ≠ 1)
+    (h_tame : ∀ i : O.TwistIndex, O.tamePart (O.twistPlace i) = θ (O.twistPlace i))
+    {f : (stdSpace E n).AlgebraicForm (O.columnCount, O.detExp)} {H : FinPlace E → ℂ[X]}
+    {R : Gal(Ω/E) →* GL n (PadicAlgCl ℓ)} (he : IsEigenform f.val H) (hR : Attached H R)
+    (h_type : ∀ i : O.TwistIndex, HasTwistParahoricType O f.val i) {w : FinPlace E}
+    (hwQ : w ∈ Set.conjClosure Q) {A : ClosurePlace} (hA : IsPlaceOver A w) :
     IsFiniteTypeAt R A ∧
-      ∀ s ∈ inertiaGroup (AbsGal D) A, PolyKillsAt R A s ((X - C (ϑ.invAvatar s)) * (X - 1)) := by
-  -- At a place of `Q` inertia acts through `1` and the tame character of `ϑ.tamePart⁻¹`; duality
+      ∀ s ∈ inertiaGroup (Gal(Ω/E)) A, PolyKillsAt R A s
+        ((X - C (↑((h_char.inv.toAlgebraic 0 0).avatar s) : PadicAlgCl ℓ)) * (X - 1)) := by
+  -- At a place of `Q` inertia acts through `1` and the tame character `θ⁻¹`; duality
   -- carries both clauses to the conjugate places.
-  wlog hw : w ∈ ϑ.Q generalizing w A with at_Q
-  · have hw_star : star w ∈ ϑ.Q := hwQ.resolve_left hw
+  wlog hw : w ∈ Q generalizing w A with at_Q
+  · have hw_star : star w ∈ Q := hwQ.resolve_left hw
     obtain ⟨h_fin_conj, h_poly⟩ := at_Q (.inl hw_star) hA.conjPlace_star hw_star
     obtain ⟨h_fin, -, h_dual⟩ :=
       isFiniteTypeAt_and_hasJumpsAt_of_conjPlace (isConjSelfDual_of_attached he hR) h_fin_conj
     refine ⟨h_fin, fun s hs ↦ ?_⟩
-    have hs_conj : conjGal s⁻¹ ∈ inertiaGroup (AbsGal D) (conjPlace A) := by simpa using hs
-    have h_av : ϑ.invAvatar (ℓ := ℓ) (conjGal s⁻¹) = ϑ.invAvatar s := by
-      simp [eq_inv_of_mul_eq_one_left (avatar_conjGal_mul_avatar _ 0 0 s), Data.TameChar.invAvatar]
+    have hs_conj : conjGal s⁻¹ ∈ inertiaGroup (Gal(Ω/E)) (conjPlace A) := by simpa using hs
+    have h_av : (↑((h_char.inv.toAlgebraic 0 0).avatar (conjGal s⁻¹)) : PadicAlgCl ℓ) =
+          ↑((h_char.inv.toAlgebraic 0 0).avatar s) := by
+      simp [eq_inv_of_mul_eq_one_left (avatar_conjGal_mul_avatar _ 0 0 s)]
     have h_kill : PolyKillsAt R (conjPlace A) (conjGal s⁻¹)
-        ((X - C (ϑ.invAvatar s)) * (X - 1)) := by
+        ((X - C (↑((h_char.inv.toAlgebraic 0 0).avatar s) : PadicAlgCl ℓ)) * (X - 1)) := by
       rw [← h_av]
       exact h_poly _ hs_conj
     simpa using h_dual _ hs_conj _ h_kill
-  obtain ⟨i, rfl⟩ : ∃ i : O.TwistIndex, O.twistPlace i = w := by
-    rw [hc.toLevelPlaces_eq]
-    exact ⟨⟨w, hw⟩, rfl⟩
+  have hw_range : w ∈ Set.range O.twistPlace := by rwa [h_places]
+  obtain ⟨i, rfl⟩ := hw_range
   let K : Type := AlgebraicClosure (ResField (O.twistPlace i))
   let T : MulChar K ℂ := faithfulChar _
   have h_val : A.valuation ℓ = 1 :=
-    hA.valuation_natCast_eq_one_iff.2 (natCast_notMem_of_mem_conjClosure hQ hwQ)
-  -- `D.chiMLocal` is trivial at `Q`, so there `O.tamePart = D.chiMLocal ^ j * ϑ.tamePart` is
-  -- `ϑ.tamePart`
-  have h_tamePart : O.tamePart (O.twistPlace i) = ϑ.tamePart (O.twistPlace i) := by
-    obtain ⟨j, -, hj⟩ := hc.tameExponent_spec
-    obtain ⟨-, h_not_chosen, -⟩ := D.normQ_mem_and_notMem_of_mem_Q _ hwQ
-    simp [hj, D.chiMLocal_eq_one_of_not_isChosen h_not_chosen]
+    hA.valuation_natCast_eq_one_iff.2 (natCast_notMem_of_mem_conjClosure h_bad hQ hwQ)
   have h_split : star (O.twistPlace i) ≠ O.twistPlace i := isSplit_twistPlace O i
   -- block `0` is empty, so its label is `1`, whose idempotent does not kill `f`
   obtain ⟨t, h_lab⟩ : ∃ t : Fin 2 → ℕ,
-      HasProductLabel f.val h_split T (card Empty) 1 ![1, (ϑ.tamePart (O.twistPlace i))⁻¹] t := by
+      HasProductLabel f.val h_split T (card Empty) 1 ![1, (θ (O.twistPlace i))⁻¹] t := by
     have h_idem : (1 : Representation ℂ _ _).asAlgebraHom
         (labelIdem (k := ResField (O.twistPlace i)) Empty 1) f.val ≠ 0 := by
       simp [he.1, labelIdem, IsLabel, asAlgebraHom_eq_sum]
     have h_lab := (h_type i).hasProductLabel 1 Function.injective_id h_idem
-      (by simp [h_tamePart, ϑ.tamePart_ne_one, hw]) (by simp)
-    exact ⟨_, by simpa only [scaleRoots_one, map_one, Units.val_one, h_tamePart] using h_lab⟩
+      (by simp [h_tame i, h_nontrivial _ hw]) (by simp)
+    exact ⟨_, by simpa only [scaleRoots_one, map_one, Units.val_one, h_tame i] using h_lab⟩
   obtain ⟨h_fin, -, h_labelled⟩ := hR.isLabelledAt f.prop he h_lab hA
   refine ⟨h_fin, fun s hs ↦ ?_⟩
   -- with `a` the tame exponent of `s`, the roots of the label give the eigenvalues of `s`
   obtain ⟨a, ha, -⟩ := (GaloisRep.exists_isTameExponent T hA (card Empty)).2 s hs
   refine ⟨fun _ ↦ h_fin.aeval_eq_zero_of_roots h_val hs (h_labelled ha) _ ?_, fun {L} ↦ ?_⟩
-  · -- the roots of the label are `1` and the name of `(ϑ.tamePart)⁻¹`, whose images are the roots
+  · -- the roots of the label are `1` and the name of `θ⁻¹`, whose images are the roots
     -- of the quadratic
-    rw [invAvatar_eq_of_isTameExponent hw h_split h_val ha]
+    have h_star : θ⁻¹ (star (O.twistPlace i)) = 1 := by
+      simp [h_trivial _ (hQ _ hw).2.2.1]
+    rw [invAvatar_eq_of_isTameExponent h_char h_star h_split h_val ha]
     simp +contextual [or_imp, T, K, eval_multiset_prod, sub_eq_zero]
   · -- `A` is not above `ℓ`, so no embedding in `ℚ̄_ℓ` induces it
     obtain ⟨⟨h_comap, -⟩, -⟩ := L.inducesPlace
     rw [← h_comap] at h_val
     exact absurd h_val (valuation_comap_intQpBar_lt_one L.e).ne
 
-/-- Let `c` be a lift setting (`IsLiftSetting`) for the descent pair `O` and the twist `ϑ`: the
-places `O.twistPlace i` are those of `ϑ.Q`. Let `ϑ.Q` be auxiliary for the set `admissibleBadPlaces D ℓ` of
-places dividing `ℓ * D.M * D.N`: its places have prime norm, and they and their conjugates are not
-bad. Let `f ≠ 0` have Hecke polynomial `H w` at almost all places `w` of prime norm (`IsEigenform`),
-and the parahoric type of `O` at each `O.twistPlace i`: block triangular integral matrices act
-through `O.tamePart⁻¹` of the determinant of the block indexed by `r`. Let `R` be attached to `H`:
-for each `η > 0` and most Frobenius elements, the coefficients of the characteristic polynomial are
-within `η` of those of `ιℓ (H w)`. Let `u = normalisedRep O R` be the twist of `R` by
-`normalizingAvatar O`, the avatar of a Hecke character made from the inverse of the character
-`O.charW` of the hermitian space of `O`. Then `(u g - a g) (u g - 1) = 0` for `g` in inertia above
-`ϑ.Q` and its conjugates, where `a = ϑ.invAvatar` is the `ℓ`-adic avatar of `ϑ⁻¹`. -/
-lemma normalisedRep_quadratic_on_inertia [DecidableEq n] [Nonempty n] (hc : AdmissibleLiftSetting O c ϑ)
-    (hQ : IsAuxiliary (admissibleBadPlaces D ℓ) ϑ.Q) {f : (stdSpace D.E n).AlgebraicForm (O.columnCount, O.detExp)}
-    {H : FinPlace D.E → ℂ[X]} {R : Gal(Ω/D.E) →* GL n (PadicAlgCl ℓ)} (he : IsEigenform f.val H)
+/-- The normalised representation attached to the eigenform satisfies the same quadratic
+on inertia above the auxiliary set of `χ` and its conjugate. The normalising character is
+unramified at these places. -/
+lemma normalisedRep_quadratic_on_inertia [DecidableEq n] [Nonempty n]
+    {bad Q : Finset (FinPlace E)} (h_bad : placesDividing E ℓ ⊆ bad) (hQ : IsAuxiliary bad Q)
+    (h_places : Set.range O.twistPlace = Q)
+    (h_char : χ.HasWeight 0 θ) (h_trivial : ∀ v ∉ Q, θ v = 1)
+    (h_nontrivial : ∀ v ∈ Q, θ v ≠ 1)
+    (h_tame : ∀ i : O.TwistIndex, O.tamePart (O.twistPlace i) = θ (O.twistPlace i))
+    {f : (stdSpace E n).AlgebraicForm (O.columnCount, O.detExp)}
+    {H : FinPlace E → ℂ[X]} {R : Gal(Ω/E) →* GL n (PadicAlgCl ℓ)} (he : IsEigenform f.val H)
     (hR : Attached H R) (h_type : ∀ i : O.TwistIndex, HasTwistParahoricType O f.val i) :
-    ∀ g ∈ inertiaAbove (Set.conjClosure ϑ.Q),
-      ((normalisedRep O R g).val - ϑ.invAvatar g • 1) * ((normalisedRep O R g).val - 1) = 0 := by
+    ∀ g ∈ inertiaAbove (Set.conjClosure Q),
+      ((normalisedRep O R g).val - (↑((h_char.inv.toAlgebraic 0 0).avatar g) : PadicAlgCl ℓ) • 1) *
+        ((normalisedRep O R g).val - 1) = 0 := by
   -- On inertia away from `ℓ` the normalising character is trivial, so it is enough that
-  -- `(X - ϑ.invAvatar s) * (X - 1)` kills `s` on `R`.
+  -- the quadratic for the avatar of `χ⁻¹` kills `s` on `R`.
   rintro s ⟨w, hwQ, A, hA, hs⟩
-  have hℓ : (ℓ : 𝓞 D.E) ∉ w.asIdeal := natCast_notMem_of_mem_conjClosure hQ hwQ
-  obtain ⟨-, h_kill⟩ := isFiniteTypeAt_and_polyKillsAt_of_mem_conjClosure hc hQ he hR h_type hwQ hA
-  have h_aeval : aeval (R s).val ((X - C (ϑ.invAvatar s)) * (X - 1) : (PadicAlgCl ℓ)[X]) = 0 :=
+  have hℓ : (ℓ : 𝓞 E) ∉ w.asIdeal := natCast_notMem_of_mem_conjClosure h_bad hQ hwQ
+  obtain ⟨-, h_kill⟩ := isFiniteTypeAt_and_polyKillsAt_of_mem_conjClosure h_bad hQ h_places
+    h_char h_trivial h_nontrivial h_tame he hR h_type hwQ hA
+  have h_aeval : aeval (R s).val ((X - C (↑((h_char.inv.toAlgebraic 0 0).avatar s) : PadicAlgCl ℓ)) * (X - 1) : (PadicAlgCl ℓ)[X]) = 0 :=
     (h_kill s hs).1 (hA.valuation_natCast_eq_one_iff.2 hℓ)
   simpa [Units.smul_def, normalizingAvatar_eq_of_isFrob_inv hA hℓ 0 (inv_mem hs), Algebra.smul_def]
     using h_aeval
+
+end AuxiliaryInertia
 
 end New.Selmer

@@ -7,8 +7,8 @@ public import New.NumberTheory.Fields.IntegralVectorCounts
 # Counting frames over a lattice of small discriminant
 
 Modulo moves, few frames of near terms have a lattice `L_γ^M` that contains a given lattice `L` of
-small discriminant (`New.Filling.IsFrameSet.encard_le`, and for the terms of one label
-`New.Filling.encard_setOf_isNearTermAt_and_le_termLattice_le`). After the cell rank and the matrix
+small discriminant (`New.BesselSeriesData.IsFrameSet.encard_le`, and for the terms of one label
+`New.BesselSeriesData.encard_setOf_isNearTermAt_and_le_termLattice_le`). After the cell rank and the matrix
 of products are fixed, the frames are sorted in three rounds: by the lift of `L`, by the part in
 `X₀`, and by the part in the isotropic space.
 
@@ -35,7 +35,9 @@ Notions from other files:
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open NumberField Matrix Module Fintype ENNReal Pointwise
 
@@ -77,7 +79,7 @@ private lemma one_add_two_mul_pow_le_pow {b : ℝ} (hb : 3 ≤ b) {m m' : ℕ} (
 
 section FrameSets
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 
 section Moves
 
@@ -139,14 +141,14 @@ lemma IsFrameSet.mono {c : S.Classes} {B : Set (S.Classes × S.G E)} (hB : S.IsF
   termsOver_spec p hp := hB.termsOver_spec p (hD hp)
   separated p hp q hq := hB.separated p (hD hp) q (hD hq)
 
-variable [S.IsAdmissible] {c : S.Classes} {B : Set (S.Classes × S.G E)}
+variable [S.HasLevelAndSizeBounds] {c : S.Classes} {B : Set (S.Classes × S.G E)}
 
 /-- The matrix of products of the standard frame with the frame of a term of a frame set has
 integral entries. -/
 lemma IsFrameSet.isIntegral_frameProducts (hB : S.IsFrameSet c B) {p : S.Classes × S.G E}
     (hp : p ∈ B) (a b : Fin (𝔰.ϱ + 1)) : IsIntegral ℤ (S.frameProducts p.2 a b) := by
   have h_over := hB.termsOver_spec p hp
-  exact Filling.isIntegral_frameProducts h_over a b
+  exact BesselSeriesData.isIntegral_frameProducts h_over a b
 
 /-- Let `E` be a CM field, `S` admissible filling data over `E`, and `c` a class. Let `B` be a frame
 set for `c`: near terms over blocks with the first class `c`, whose frames differ modulo moves, the
@@ -170,7 +172,7 @@ lemma IsFrameSet.encard_range_frameProducts_le (hB : S.IsFrameSet c B) :
   grw [h_packing, h_radius, ← pow_mul, card_prod, Fintype.card_fin]
   exact le_of_eq (by ring_nf)
 
-omit [S.IsAdmissible] in
+omit [S.HasLevelAndSizeBounds] in
 /-- There are `ϱ + 2` cell ranks, and `ϱ + 2 ≤ b ^ (2 f)` with `f` the number of infinite places. -/
 private lemma varrho_add_two_le_b_pow : ((𝔰.ϱ + 2 : ℕ) : ℝ) ≤ S.b ^ (2 * numInfPlaces E) :=
   calc ((𝔰.ϱ + 2 : ℕ) : ℝ) ≤ S.b ^ 2 := by
@@ -182,8 +184,8 @@ private lemma varrho_add_two_le_b_pow : ((𝔰.ϱ + 2 : ℕ) : ℝ) ≤ S.b ^ (2
 
 end FrameSets
 
-variable {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {𝔰 : Shape} {S : Filling E 𝔰}
-  [S.IsAdmissible]
+variable {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
+  [S.HasLevelAndSizeBounds]
 
 section Rounds
 
@@ -626,4 +628,4 @@ theorem encard_setOf_isNearTermAt_and_le_termLattice_le {c : S.Classes} {r l : �
     ⟨h_near, h_over, fun p hp q hq u hu u' hu' ↦ hp.1.eq_of_frameImage_eq hu hu' hq.1⟩
   exact h_frames.encard_le h_cellRank h_rank hL h_le_classLattice h_disc fun p hp ↦ hp.2
 
-end New.Filling
+end New.BesselSeriesData

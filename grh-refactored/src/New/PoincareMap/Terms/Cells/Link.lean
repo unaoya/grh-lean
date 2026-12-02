@@ -21,20 +21,20 @@ vanishes if and only if the spans of the frame and of its image under `γ` share
 
 ## Main definitions and results
 
-* `New.Filling.link_inv_mul_mul_of_mem_besselU`,
-  `New.Filling.frameDisc_frameGram_inv_mul_mul_of_mem_besselU`: the link and `New.frameDisc` are
+* `New.BesselSeriesData.link_inv_mul_mul_of_mem_besselU`,
+  `New.BesselSeriesData.frameDisc_frameGram_inv_mul_mul_of_mem_besselU`: the link and `New.frameDisc` are
   unchanged under `γ ↦ u⁻¹ γ u'` with `u`, `u'` in `besselU`.
 * `New.NormOnePairOccursFrom.besselU_mul`, `New.NormOnePairOccursFrom.inv`: the norm-one pair
   condition is preserved by left multiplication by `besselU` and by inversion. With the invariance
-  of the minors and of `termDisc`, this makes the cells stable (`New.Filling.isStable_hasCellRank`).
-* `New.Filling.frameDisc_weylElem_mul`, `New.Filling.link_weylElem_mul_eq_iff`: values on the big
+  of the minors and of `termDisc`, this makes the cells stable (`New.BesselSeriesData.isStable_hasCellRank`).
+* `New.BesselSeriesData.frameDisc_weylElem_mul`, `New.BesselSeriesData.link_weylElem_mul_eq_iff`: values on the big
   cell, at `weylElem 𝔰.ϱ p * σ` with `σ` an isometry of the middle space. There the link determines
   `σ`.
-* `New.Filling.linkIsometry`, `New.Filling.mem_link_iff_linkIsometry`: the isometry `Υ_γ`, and the
+* `New.BesselSeriesData.linkIsometry`, `New.BesselSeriesData.mem_link_iff_linkIsometry`: the isometry `Υ_γ`, and the
   link as its graph.
-* `New.Filling.linkIsometry_frameImage_mulVec`, `New.Filling.mul_dotProduct_comp_indexX₀_eq_sub`:
+* `New.BesselSeriesData.linkIsometry_frameImage_mulVec`, `New.BesselSeriesData.mul_dotProduct_comp_indexX₀_eq_sub`:
   the link on combinations of the second frame, and the norm identity that follows.
-* `New.Filling.termDisc_eq_zero_iff`: the criterion for the vanishing of `termDisc γ`.
+* `New.BesselSeriesData.termDisc_eq_zero_iff`: the criterion for the vanishing of `termDisc γ`.
 
 Notions from other files:
 * `New.Shape.Form.splitGram`: the Gram matrix of `ϱ` hyperbolic planes and a middle space with Gram
@@ -42,12 +42,12 @@ Notions from other files:
 * `New.Shape.Form.besselU`: the isometries that are block upper unitriangular for this basis.
 * `New.Shape.Form.frameGram`: the `(ϱ + 1) × (ϱ + 1)` matrix of the products `h(f_j, γ f_l)` of the
   frame `f` with its image under `γ`, where `h` is the form `T.splitGram`.
-* `New.Filling`: arithmetic data over a CM field `E`, among them the prime `S.N`. The matrix
+* `New.BesselSeriesData`: arithmetic data over a CM field `E`, among them the prime `S.N`. The matrix
   `S.ratMiddle E` is the Gram matrix of `X₀ ⊥ E z_N`, `S.ratGram` is its `splitGram`, `S.G E` is the
   group of isometries of `S.ratGram`, and `S.frameProducts γ` is the frame Gram matrix of `γ`.
 * `New.frameDisc`: for a matrix of size `ϱ + 1` with leading minors `D_l`, the quantity
   `|D_{ϱ+1}|² - N² |D_ϱ|²`. Its value at `S.N` and the frame Gram matrix of `γ` is
-  `New.Filling.termDisc γ`.
+  `New.BesselSeriesData.termDisc γ`.
 * `New.NormOnePairOccursFrom j γ`, the condition that a norm-one pair occurs from `j`: there is a
   `c` with `c c̄ = 1` such that, for every frame index `a ≥ j` (counted from `0`), the flags of `f`
   and `γ f` share a vector with leading coefficients `c` and `1` at `a`.
@@ -142,7 +142,7 @@ lemma NormOnePairOccursFrom.inv {j : ℕ} {γ : T.G} (h_occurs : NormOnePairOccu
   · simp [hx_lead, mul_comm, hc]
 
 /-- Match the coefficients from index `j` up, using the given shared vectors in decreasing order. -/
-def Filling.frameCoefficientPair (j : Fin (𝔰.ϱ + 2))
+def BesselSeriesData.frameCoefficientPair (j : Fin (𝔰.ϱ + 2))
     (target : Fin (𝔰.ϱ + 1) → F)
     (shared : Fin (𝔰.ϱ + 1) → (Fin (𝔰.ϱ + 1) → F) × (Fin (𝔰.ϱ + 1) → F)) :
     (Fin (𝔰.ϱ + 1) → F) × (Fin (𝔰.ϱ + 1) → F) :=
@@ -150,24 +150,24 @@ def Filling.frameCoefficientPair (j : Fin (𝔰.ϱ + 2))
     let t := target a - current.2 a
     (current.1 + t • (shared a).1, current.2 + t • (shared a).2)) j
 
-lemma Filling.frameCoefficientPair_spec {γ : T.G} {j : Fin (𝔰.ϱ + 2)}
+lemma BesselSeriesData.frameCoefficientPair_spec {γ : T.G} {j : Fin (𝔰.ϱ + 2)}
     (y : Fin (𝔰.ϱ + 1) → F)
     {shared : Fin (𝔰.ϱ + 1) → (Fin (𝔰.ϱ + 1) → F) × (Fin (𝔰.ϱ + 1) → F)}
     (h_shared : ∀ a : Fin (𝔰.ϱ + 1), j.val ≤ a.val →
       frameImage 1 *ᵥ (shared a).1 = frameImage γ.val.val *ᵥ (shared a).2 ∧
       (shared a).2 a = 1 ∧ ∀ b > a, (shared a).2 b = 0) :
-    let p := Filling.frameCoefficientPair j y shared
+    let p := BesselSeriesData.frameCoefficientPair j y shared
     (∀ a : Fin (𝔰.ϱ + 1), j.val ≤ a.val → p.2 a = y a) ∧
       frameImage 1 *ᵥ p.1 = frameImage γ.val.val *ᵥ p.2 := by
   induction j using reverseInduction with
   | last =>
-    dsimp only [Filling.frameCoefficientPair, Fin.reverseInduction_last]
+    dsimp only [BesselSeriesData.frameCoefficientPair, Fin.reverseInduction_last]
     exact ⟨fun a ha ↦ absurd a.is_lt (not_lt.2 ha), by simp⟩
   | cast j ih =>
     obtain ⟨hzy, hxz⟩ := ih fun a ha ↦ h_shared a (le_of_lt ha)
     obtain ⟨hXY, hY_one, hY_above⟩ := h_shared j le_rfl
-    let p := Filling.frameCoefficientPair j.succ y shared
-    have h_step : Filling.frameCoefficientPair j.castSucc y shared =
+    let p := BesselSeriesData.frameCoefficientPair j.succ y shared
+    have h_step : BesselSeriesData.frameCoefficientPair j.castSucc y shared =
         (p.1 + (y j - p.2 j) • (shared j).1, p.2 + (y j - p.2 j) • (shared j).2) :=
       Fin.reverseInduction_castSucc j
     dsimp only
@@ -185,7 +185,7 @@ lemma Filling.frameCoefficientPair_spec {γ : T.G} {j : Fin (𝔰.ϱ + 2)}
 some combination of `γ f`, with no coefficients above `a` and with coefficients `c` and `1` at `a`.
 Then for every `y` there are `x` and `y'` with `frameImage 1 *ᵥ x = frameImage γ *ᵥ y'` and
 `y' a = y a` for all `a ≥ j`. -/
-lemma Filling.exists_frameImage_eq_of_pairOccursAt {γ : T.G} {j : Fin (𝔰.ϱ + 2)} {c : F}
+lemma BesselSeriesData.exists_frameImage_eq_of_pairOccursAt {γ : T.G} {j : Fin (𝔰.ϱ + 2)} {c : F}
     (h_shared : ∀ a : Fin (𝔰.ϱ + 1), j.val ≤ a.val → PairOccursAt γ c 1 a) (y : Fin (𝔰.ϱ + 1) → F) :
     ∃ x y' : Fin (𝔰.ϱ + 1) → F, (∀ a : Fin (𝔰.ϱ + 1), j.val ≤ a.val → y' a = y a) ∧
       frameImage 1 *ᵥ x = frameImage γ.val.val *ᵥ y' := by
@@ -198,14 +198,14 @@ lemma Filling.exists_frameImage_eq_of_pairOccursAt {γ : T.G} {j : Fin (𝔰.ϱ 
       exact ⟨(x, z), fun _ ↦ ⟨hxz, hz, fun b hb ↦ (h_above b hb).2⟩⟩
     · exact ⟨(0, 0), fun h ↦ (ha h).elim⟩
   choose shared hshared using h_family
-  let p := Filling.frameCoefficientPair j y shared
-  exact ⟨p.1, p.2, Filling.frameCoefficientPair_spec y hshared⟩
+  let p := BesselSeriesData.frameCoefficientPair j y shared
+  exact ⟨p.1, p.2, BesselSeriesData.frameCoefficientPair_spec y hshared⟩
 
 /-- Let `γ` satisfy the norm-one pair condition from some `j ≤ ϱ + 1` (for some `c` of norm `1`, the
 flags of the frame `f = (e₁, …, e_ϱ, z)` and of `γ f` share a vector with leading coefficients `c`
 and `1` at each index `a ≥ j`). Then for every `y` the spans of `f` and `γ f` share a vector whose
 coefficients `y'` in `γ f` agree with `y` at the indices `a ≥ j`. -/
-lemma Filling.exists_frameImage_eq_of_normOnePairOccursFrom {γ : T.G} {j : Fin (𝔰.ϱ + 2)}
+lemma BesselSeriesData.exists_frameImage_eq_of_normOnePairOccursFrom {γ : T.G} {j : Fin (𝔰.ϱ + 2)}
     (h_occurs : NormOnePairOccursFrom j γ) (y : Fin (𝔰.ϱ + 1) → F) :
     ∃ x y' : Fin (𝔰.ϱ + 1) → F, (∀ a : Fin (𝔰.ϱ + 1), j.val ≤ a.val → y' a = y a) ∧
       frameImage 1 *ᵥ x = frameImage γ.val.val *ᵥ y' :=
@@ -253,7 +253,7 @@ lemma mulVec_apply_inr_of_mem_besselU {u : T.G} (hu : u ∈ besselU) {t : 𝔰.B
 /-- Let `u` and `u'` lie in `besselU`, the group of the isometries that are block upper
 unitriangular for the basis `e₁, …, e_ϱ`, middle vectors, `e*₁, …, e*_ϱ`, and so induce the identity
 on the middle space. Then the link of `u⁻¹ γ u'` is the link of `γ`. -/
-lemma Filling.link_inv_mul_mul_of_mem_besselU {γ u u' : T.G} (hu : u ∈ besselU)
+lemma BesselSeriesData.link_inv_mul_mul_of_mem_besselU {γ u u' : T.G} (hu : u ∈ besselU)
     (hu' : u' ∈ besselU) : link (u⁻¹ * γ * u') = link γ := by
   -- `t ↦ v *ᵥ t` carries the vectors that define one link to those that define the other.
   have h_le {v w g : T.G} (hv : v ∈ besselU) (hw : w ∈ besselU) : link g ≤ link (v * g * w⁻¹) := by
@@ -278,7 +278,7 @@ that: for some `c` with `c c̄ = 1` and every index `a ≥ j`, a combination of 
 `γ f`, both with no coefficients above `a` and with `c`, `1` at `a`; `D_j ≠ 0`; and
 `S.termDisc γ ≠ 0` exactly if `j = ϱ + 1`. This cell is stable: for `u`, `u'` in the unipotent group
 `besselU`, it contains `u⁻¹ γ u'` if and only if it contains `γ`. -/
-lemma Filling.isStable_hasCellRank {E : Type} [Field E] [CMType E] {S : Filling E 𝔰}
+lemma BesselSeriesData.isStable_hasCellRank {E : Type} [Field E] [CMType E] {S : BesselSeriesData E 𝔰}
     (j : Fin (𝔰.ϱ + 1 + 1)) : S.IsStable {γ : S.G E | S.HasCellRank j γ} := by
   intro u hu u' hu' γ
   -- The norm-one pair condition survives inversion and left multiplication by `besselU`, hence also
@@ -287,7 +287,7 @@ lemma Filling.isStable_hasCellRank {E : Type} [Field E] [CMType E] {S : Filling 
     ⟨fun h ↦ by simpa [mul_assoc] using ((h.besselU_mul hu).inv.besselU_mul hu').inv, fun h ↦ by
       simpa [mul_assoc] using ((h.besselU_mul (inv_mem hu)).inv.besselU_mul (inv_mem hu')).inv⟩
   have h_minor : leadingMinor (S.frameProducts (u⁻¹ * γ * u')) j =
-      leadingMinor (S.frameProducts γ) j := leadingMinor_frameGram_besselU_mul hu hu' j
+      leadingMinor (S.frameProducts γ) j := Filling.leadingMinor_frameGram_besselU_mul hu hu' j
   have h_disc : S.termDisc (u⁻¹ * γ * u') = S.termDisc γ :=
     frameDisc_frameGram_inv_mul_mul_of_mem_besselU hu hu' _
   simp only [Set.mem_ofPred_eq, hasCellRank_iff, h_occurs, h_minor, h_disc]
@@ -301,7 +301,7 @@ group `T.G`. Let `σ` fix the hyperbolic planes, and let `w_p = weylElem 𝔰.ϱ
 matrix of products of the frame `(e₁, …, e_ϱ, z)` with its image under `w_p σ`. Then `frameDisc N`
 of this matrix, that is `|D_{ϱ+1}|² - N² |D_ϱ|²` in its leading minors `D_l`, equals
 `d d̄ (t t̄ - N²)`. -/
-theorem Filling.frameDisc_weylElem_mul {A : Type} [Field A] [StarRing A] {T : 𝔰.Form A}
+theorem BesselSeriesData.frameDisc_weylElem_mul {A : Type} [Field A] [StarRing A] {T : 𝔰.Form A}
     [IsHermitianUnit T.splitGram] {σ : T.G} {p : ℕ → Aˣ} (hσ : σ ∈ floorGroup 𝔰.ϱ) (N : A) :
     let t : A := T.frameGram σ 𝔰.top 𝔰.top
     let d : A := ∏ a : Fin 𝔰.ϱ, (p a).val
@@ -309,10 +309,10 @@ theorem Filling.frameDisc_weylElem_mul {A : Type} [Field A] [StarRing A] {T : �
   intro t d
   -- The matrix is diagonal, with entries `p a` and `t`.
   have h_det : (T.frameGram (weylElem 𝔰.ϱ p * σ).val).det = d * t := by
-    rw [frameGram_weylElem_mul hσ]
+    rw [Filling.frameGram_weylElem_mul hσ]
     simp [prod_univ_castSucc, d, t]
   have h_minor : leadingMinor (T.frameGram (weylElem 𝔰.ϱ p * σ).val) 𝔰.top.castSucc = d := by
-    rw [frameGram_weylElem_mul hσ]
+    rw [Filling.frameGram_weylElem_mul hσ]
     simp [leadingMinor, submatrix_diagonal, castLE_injective, snoc, d]
   rw [frameDisc, h_det, h_minor, star_mul']
   ring
@@ -321,19 +321,19 @@ theorem Filling.frameDisc_weylElem_mul {A : Type} [Field A] [StarRing A] {T : �
 hyperbolic planes, and let `w_r = weylElem 𝔰.ϱ r` send `e_a` to `r a • e*_a`. The link of `w_r ρ` is
 the graph of the middle block of `ρ`: a pair lies in it if and only if its first member is the image
 of the second under this block. -/
-lemma Filling.mem_link_weylElem_mul_iff {A : Type} [Field A] [StarRing A] {T : 𝔰.Form A}
+lemma BesselSeriesData.mem_link_weylElem_mul_iff {A : Type} [Field A] [StarRing A] {T : 𝔰.Form A}
     [IsHermitianUnit T.splitGram] {ρ : T.G} (hρ : ρ ∈ floorGroup 𝔰.ϱ) (r : ℕ → Aˣ)
     {v : 𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → A} :
     v ∈ link (weylElem 𝔰.ϱ r * ρ) ↔ ρ.val.val.toBlocks₂₂.toBlocks₁₁ *ᵥ (v ∘ inr) = v ∘ inl := by
   -- `mem_link` asks for an `a` with one block of `w_r ρ` sending it to `0`: `a = 0` will do.
   have h_ker (M : Matrix (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) A) : ∃ a, M *ᵥ a = 0 := ⟨0, mulVec_zero M⟩
-  rw [mem_link, coe_weylElem_mul hρ]
+  rw [mem_link, Filling.coe_weylElem_mul hρ]
   simp [← elim_add_add, elim_eq_iff, h_ker, fromBlocks_mulVec]
 
 /-- Over a field with involution, let `T.splitGram` be hermitian and invertible. Let `σ`, `τ` fix
 the hyperbolic planes, and let `w_p = weylElem 𝔰.ϱ p` send `e_a` to `p a • e*_a`. Then `w_p σ` and
 `w_q τ` have the same link exactly when `σ = τ`. -/
-theorem Filling.link_weylElem_mul_eq_iff {A : Type} [Field A] [StarRing A] {T : 𝔰.Form A}
+theorem BesselSeriesData.link_weylElem_mul_eq_iff {A : Type} [Field A] [StarRing A] {T : 𝔰.Form A}
     [IsHermitianUnit T.splitGram] {σ τ : T.G} {p q : ℕ → Aˣ} (hσ : σ ∈ floorGroup 𝔰.ϱ)
     (hτ : τ ∈ floorGroup 𝔰.ϱ) :
     link (weylElem 𝔰.ϱ p * σ) = link (weylElem 𝔰.ϱ q * τ) ↔ σ = τ := by
@@ -347,7 +347,7 @@ theorem Filling.link_weylElem_mul_eq_iff {A : Type} [Field A] [StarRing A] {T : 
         simp [h_link, mem_link_weylElem_mul_iff hτ]
       simpa using (mem_link_weylElem_mul_iff hσ p).1 h_mem
     refine mul_left_cancel (a := weylElem 𝔰.ϱ p) (Subtype.ext (Units.ext ?_))
-    rw [coe_weylElem_mul hσ, coe_weylElem_mul hτ, h_mid]
+    rw [Filling.coe_weylElem_mul hσ, Filling.coe_weylElem_mul hτ, h_mid]
   · rintro rfl
     ext v
     simp [mem_link_weylElem_mul_iff, hσ]
@@ -397,9 +397,11 @@ lemma colSpan_fromCols {K m n₁ n₂ : Type*} [CommRing K] [Fintype n₁] [Fint
   exact ⟨fun ⟨c, hc⟩ ↦ ⟨c ∘ inl, c ∘ inr, by rw [← hc, fromCols_mulVec]⟩,
     fun ⟨a, b, hab⟩ ↦ ⟨a ⊕ᵥ b, (fromCols_mulVec_sumElim A B a b).trans hab⟩⟩
 
-namespace Filling
+namespace BesselSeriesData
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
+open New.Filling
+
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 
 /-- The space `M A` spanned by the columns `M e_1, …, M e_ϱ`, where `A = ⟨e_1, …, e_ϱ⟩`. -/
 def isotropicSpan (M : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) : Submodule E (𝔰.BesselIndex → E) :=
@@ -804,7 +806,7 @@ theorem linkIsometry_eq_iff {γ γ' : S.G E} :
 /-- The product of two pairs `p`, `q` for the form `S.linkForm = T ⊕ -T`, where `T` is the form of
 `X₀ ⊥ E z_N`, is the difference of the products, in the positive space `X₀ ⊥ E z⁺` with Gram matrix
 `S.positiveGram`, of their images under `linkSource` and of their images under `linkTarget`. -/
-lemma dotProduct_linkForm_mulVec_eq_sub (S : Filling E 𝔰)
+lemma dotProduct_linkForm_mulVec_eq_sub (S : BesselSeriesData E 𝔰)
     (p q : 𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → E) :
     star p ⬝ᵥ S.linkForm *ᵥ q =
       star (linkSource E 𝔰 p) ⬝ᵥ S.positiveGram *ᵥ linkSource E 𝔰 q -
@@ -992,7 +994,7 @@ theorem termDisc_eq_zero_iff {γ : S.G E} :
   · rintro ⟨t, ⟨⟨x, hxy⟩, ⟨y, rfl⟩⟩, h_ne⟩
     exact ⟨x, y, frameImage_mulVec_eq_zero_iff.not.1 h_ne, hxy⟩
 
-end Filling
+end BesselSeriesData
 
 end New
 

@@ -9,15 +9,15 @@ public import New.PoincareMap.Terms.Contributing.TermStructure
 Let `γ` be an element of the unitary group, with the link isometry `Υ_γ` of the positive space
 `X₀ ⊥ E z⁺`. Let `z` be the last vector of the frame and let `A` be spanned by the others.
 
-* `New.Filling.linkVectors_mulVec_eq_zero_iff`: the orthogonal complement of the two vectors is
+* `New.BesselSeriesData.linkVectors_mulVec_eq_zero_iff`: the orthogonal complement of the two vectors is
   `X₀^γ = X₀ ∩ Υ_γ⁻¹ X₀`.
-* `New.Filling.HasCellRank.linkLastCoordinate_spec`: the two vectors are proportional if `γ`
+* `New.BesselSeriesData.HasCellRank.linkLastCoordinate_spec`: the two vectors are proportional if `γ`
   has a cell rank and the discriminant of the two frames is zero.
-* `New.Filling.HasCellRank.norm_det_gram_linkVectors`: the norm of their Gram determinant at a
+* `New.BesselSeriesData.HasCellRank.norm_det_gram_linkVectors`: the norm of their Gram determinant at a
   complex place.
-* `New.Filling.linkVectorPairs`: the negatives of the two vectors, as pairs in the graph of `Υ_γ`;
+* `New.BesselSeriesData.linkVectorPairs`: the negatives of the two vectors, as pairs in the graph of `Υ_γ`;
   there they represent the products with `z` and `γ z`
-  (`New.Filling.linkVectorPairs_mul_linkMetric_mul`).
+  (`New.BesselSeriesData.linkVectorPairs_mul_linkMetric_mul`).
 
 Notions from other files:
 * `S.G E`: the unitary group of the form `S.ratGram` on the space with the basis `e₁, …, e_ϱ`, a
@@ -35,9 +35,11 @@ noncomputable section
 
 open Matrix Sum NumberField
 
-namespace New.Filling
+namespace New.BesselSeriesData
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰} {γ : S.G E}
+open New.Filling
+
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰} {γ : S.G E}
   {j : Fin (𝔰.ϱ + 2)}
 
 /-- The two vectors `z⁺` and `Υ_γ⁻¹ z⁺` of the positive space `X₀ ⊥ E z⁺`, as columns. Here
@@ -285,4 +287,4 @@ lemma gram_linkVectorPairs (γ : S.G E) :
     linkSource_col_linkVectorPairs,
     mulVec_neg, Pi.neg_apply, neg_neg]
 
-end New.Filling
+end New.BesselSeriesData

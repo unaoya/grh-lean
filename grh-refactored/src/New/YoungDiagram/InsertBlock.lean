@@ -70,7 +70,8 @@ def rank (B : Finset ι) : ℕ := #X.stem + ∑ c ∈ B, X.length c
 0 otherwise. -/
 def lowering (B : Finset ι) : ℤ := if Odd #X.stem ∧ Odd #B then 1 else 0
 
-/-- The centre c counts for the doubled entry y: it is down and above y/2, or up and below y/2. -/
+/-- For a doubled entry `y`, an up centre `c` counts if `2 * centre c < y`, and a down
+centre counts if `y < 2 * centre c`. Neither counts at equality. -/
 def CountsFor (c : ι) (y : ℤ) : Prop :=
   if X.isUp c then 2 * X.centre c < y else y < 2 * X.centre c
 
@@ -82,8 +83,9 @@ instance (c : ι) (y : ℤ) : Decidable (X.CountsFor c y) := by
 outside B count for y. -/
 def sign (B : Finset ι) (y : ℤ) : ℤˣ := (-1) ^ #{c ∈ X.centres \ B | X.CountsFor c y}
 
-/-- All lengths have one parity, the stem lies in ½ + ℤ or in ℤ as they are even or odd, and each
-centre c is at a distance of at least (h + l_c)/2 from the stem and from the other blocks. -/
+/-- Each block length has the parity of the stem cardinality, and a doubled stem entry has
+the opposite parity. For a centre `c` of length `l_c` and every doubled entry `y` in the stem
+or in another block, `h + l_c ≤ |y - 2 * centre c|`. -/
 structure IsSeparated (h : ℕ) : Prop where
   /-- The blocks have lengths of the same parity as the stem. -/
   length_mod_two : ∀ c ∈ X.centres, X.length c % 2 = #X.stem % 2

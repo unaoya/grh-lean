@@ -5,7 +5,7 @@ public import New.AutomorphicForm.GoodFormMultiplicities
 public import New.LowerBound.ComparisonGeometry.GluedForms
 public import New.LowerBound.ComparisonOperators.ProductsSpan
 public import New.LowerBound.FalseLifts.PeriodVanishing
-public import New.BesselPoincare.NearIsometry
+public import New.AutomorphicForm.ClassCounts.GoodLevelDimension
 
 /-!
 # Form tuples and the divided splitting

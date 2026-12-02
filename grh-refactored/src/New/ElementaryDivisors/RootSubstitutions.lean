@@ -2,7 +2,7 @@ module
 
 public import New.Lattice.RootSubgroups
 public import New.ElementaryDivisors.TwistingData
-public import New.ElementaryDivisors.WeightedPolynomialFiltrations
+public import New.ElementaryDivisors.WeightedPolynomialFiltrations -- shake: keep
 
 /-!
 # Substitution data along a root

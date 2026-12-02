@@ -18,7 +18,7 @@ public import Lib.Adelic.SemilocalAnalysis.LocalFactors
 public import Lib.Shimura.HeckeTower.HeckeData
 public import New.PoincareMap.Data.FillingDataAndTerms
 public import New.ThetaFunction.Vacuum.AdelicRepresentatives
-public import New.PoincareMap.Terms.Contributing.Climbing
+public import New.PoincareMap.Terms.Contributing.BesselCharacterAgreement
 public import New.PoincareMap.MainTerm.FillingLevel.FillingChosenPlaces
 
 /-!
@@ -30,7 +30,9 @@ Decomposing the level by place gives the product of local measures.
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open NumberField Matrix Finset Fintype MeasureTheory Valued Floors ENNReal Subgroup Pi
   IntegralPlace
@@ -60,7 +62,7 @@ completions at `T`. The form `(S.latticeMiddle A).splitGram` over a ring `A` con
 hyperbolic planes and the Gram matrix `S.latticeMiddle A` of X₀ ⊕ Ez in the lattice basis. Taking
 components at `T` (`S.toPlaces T`) maps the integral elements `S.latticeStabilizer` of the finite
 adelic unitary group of `S` onto `unitaryLevel P.integers 1`. -/
-theorem range_toPlaces_latticeStabilizer [WeilData E] {S : Filling E 𝔰} {T : Finset (FinPlace E)}
+theorem range_toPlaces_latticeStabilizer [WeilData E] {S : BesselSeriesData E 𝔰} {T : Finset (FinPlace E)}
     [fT : T.StarStable] [P : IntegralPlace (LocProd T)] :
     ((S.toPlaces T).comp S.latticeStabilizer.subtype).range =
       unitaryLevel P.integers 1 (S.latticeMiddle (LocProd T)).splitGram := by
@@ -81,7 +83,7 @@ theorem range_toPlaces_latticeStabilizer [WeilData E] {S : Filling E 𝔰} {T : 
 
 section Reduction
 
-variable {S : Filling E 𝔰}
+variable {S : BesselSeriesData E 𝔰}
 
 /-- The level `M = S.ideleM`, the product of the two level primes as a finite idele, lies in the
 maximal ideal at every chosen place `w`. -/
@@ -121,8 +123,8 @@ congruence subgroup `K(g) = F.congruenceSubgroup` has reduction `S.reduction k i
 `w`. -/
 theorem IsFillingData.reduction_eq_one {T : Finset (FinPlace E)} [fT : T.StarStable]
     [P : IntegralPlace (LocProd T)]
-    {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
-      5)}
+    {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰)}
     (h : S.IsFillingData T F) {i : Fin 2}
     {w : S.chosenPlaces i} (hw : (w : FinPlace E) ∈ T) {k : S.latticeStabilizer}
     (hk : S.toPlaces T k ∈ F.congruenceSubgroup) :
@@ -144,7 +146,7 @@ theorem IsFillingData.reduction_eq_one {T : Finset (FinPlace E)} [fT : T.StarSta
 `p = S.levelPrime i`, and `d` a nonzero vector modulo `w` or its conjugate. The integral elements
 whose reduction fixes `d` (lies in `S.vectorFixer w d`) have index `p ^ r - 1` in the integral group
 `S.latticeStabilizer`, where `r = 𝔰.r` is the size of the matrices. -/
-theorem index_comap_vectorFixer [S.IsAdmissible] {i : Fin 2} (w : S.chosenPlaces i)
+theorem index_comap_vectorFixer [S.HasLevelAndSizeBounds] {i : Fin 2} (w : S.chosenPlaces i)
     (d : S.FrameVector w) :
     ((S.vectorFixer w d).comap S.reduction).index = S.levelPrime i ^ 𝔰.r - 1 := by
   classical
@@ -158,7 +160,7 @@ theorem index_comap_vectorFixer [S.IsAdmissible] {i : Fin 2} (w : S.chosenPlaces
     simpa using h_inj.ne hu
   have h_surj : Function.Surjective fun s : S.ResidueGL ↦ S.idOrInvAdjoint ε (s i w) :=
     fun g ↦ ⟨mulSingle i (mulSingle w ((S.idOrInvAdjoint ε).symm g)), by simp⟩
-  rw [index_comap_of_surjective _ IsAdmissible.reduction_surjective, vectorFixer,
+  rw [index_comap_of_surjective _ HasLevelAndSizeBounds.reduction_surjective, vectorFixer,
     index_comap_of_surjective _ h_surj, index_stabilizer_GL_vector h_ne,
     card_resField_eq_levelPrime]
 
@@ -167,7 +169,7 @@ def fixedLineExponent (𝔰 : Shape) : ℕ := 𝔰.k - 10 ^ 10 * 𝔰.n ^ 4
 
 /-- Let `𝔰` be the shape of a filling, with the numbers `k = 𝔰.k`, `n = 𝔰.n` and the matrix size
 `r = 𝔰.r`. The explicit exponent `t = fixedLineExponent 𝔰` has `t + 1 + n + 2 · 10⁹ n⁴ ≤ k`, `6 k ≤ 9 t` and `t + 1 < r`. -/
-theorem fixedLineExponent_bounds (S : Filling E 𝔰) :
+theorem fixedLineExponent_bounds (S : BesselSeriesData E 𝔰) :
     let t := fixedLineExponent 𝔰
     t + 1 + 𝔰.n + 2 * 10 ^ 9 * 𝔰.n ^ 4 ≤ 𝔰.k ∧ 6 * 𝔰.k ≤ 9 * t ∧ t + 1 < 𝔰.r := by
   have h_pow : 10 ^ 10 * 𝔰.n ^ 4 ≤ 𝔰.n ^ 6 ∧ 3 * 𝔰.n ^ 6 + 12 ≤ 𝔰.n ^ 7 ∧ 𝔰.n ^ 7 ≤ 𝔰.k :=
@@ -180,9 +182,10 @@ theorem fixedLineExponent_bounds (S : Filling E 𝔰) :
 
 end Reduction
 
-variable [WeilData E] {S : Filling E 𝔰} [S.IsAdmissible]
+variable [WeilData E] {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds]
   {T T₀ : Finset (FinPlace E)} [fT : T.StarStable] [P : IntegralPlace (LocProd T)]
-  {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5)}
+  {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+    (finitePlaceHyperbolicPairs 𝔰)}
 
 /-- Let `S` be an admissible filling with base `b = S.b`, and `F` a filling datum at `T`, where
 every place of `T` is a chosen place or the conjugate of one. Let `K = unitaryLevel P.integers 1 _`
@@ -351,7 +354,7 @@ noncomputable def evalFiber (T : Finset (FinPlace E)) {ι : Type} [DecidableEq �
   RingHom.pi fun w : placeFiber T blk i ↦
     evalRingHom _ (⟨w, mem_of_mem_filter (w : FinPlace E) w.prop⟩ : T)
 
-variable {S : Filling E 𝔰} {T : Finset (FinPlace E)} {ι : Type} [DecidableEq ι]
+variable {S : BesselSeriesData E 𝔰} {T : Finset (FinPlace E)} {ι : Type} [DecidableEq ι]
   (blk : FinPlace E → ι)
 
 /-- The projection to a fibre of `blk` keeps the component at each place `w` of the fibre. -/
@@ -406,7 +409,7 @@ variable {E : Type} {𝔰 : Shape} [Field E] [CMType E]
 
 /-- The map from the unitary group over the completions at `T` to the product of the unitary groups
 over the fibres of `blk`, given by the projections `evalFiber T blk i` on matrix entries. -/
-noncomputable def toFibers (S : Filling E 𝔰) (T : Finset (FinPlace E)) [fT : T.StarStable]
+noncomputable def toFibers (S : BesselSeriesData E 𝔰) (T : Finset (FinPlace E)) [fT : T.StarStable]
     {ι : Type} [DecidableEq ι] (blk : FinPlace E → ι)
     [∀ i : ι, (placeFiber T blk i).StarStable] :
     U (S.latticeMiddle (LocProd T)).splitGram →*
@@ -414,7 +417,7 @@ noncomputable def toFibers (S : Filling E 𝔰) (T : Finset (FinPlace E)) [fT : 
   MonoidHom.pi fun i : ι ↦
     U.map (evalFiber T blk i) (fun _ ↦ rfl) (S.map_splitGram_latticeMiddle (evalFiber T blk i))
 
-variable {S : Filling E 𝔰} {T : Finset (FinPlace E)} [fT : T.StarStable]
+variable {S : BesselSeriesData E 𝔰} {T : Finset (FinPlace E)} [fT : T.StarStable]
   {ι : Type} [DecidableEq ι] (blk : FinPlace E → ι) [∀ i : ι, (placeFiber T blk i).StarStable]
 
 /-- For a unitary matrix `x` over the completions at `T`, the entries of its component
@@ -511,9 +514,10 @@ end Groups
 
 section Measures
 
-variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : Filling E 𝔰}
+variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : BesselSeriesData E 𝔰}
   {T : Finset (FinPlace E)} [fT : T.StarStable] [P : IntegralPlace (LocProd T)]
-  {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5)}
+  {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+    (finitePlaceHyperbolicPairs 𝔰)}
   {ι : Type} [DecidableEq ι] (blk : FinPlace E → ι) [∀ i : ι, (placeFiber T blk i).StarStable]
   [Fintype ι] [P' : ∀ i : ι, IntegralPlace (LocProd (placeFiber T blk i))]
 
@@ -567,8 +571,8 @@ lemma extendedBesselChar_eq_prod_toFibers (hψ : P.ψ = S.charOnPlaces T)
       (mem_unitaryLevel_iff_toFibers blk).2 fun i ↦ by simpa using hux i
     exact ⟨v, (mem_besselU_iff_toFibers blk).2 hu, h_level⟩
 
-variable {F' : ∀ i : ι, PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13)))
-  (S.latticeMiddle (LocProd (placeFiber T blk i))) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5)}
+variable {F' : ∀ i : ι, PlaceData (FinitePlaceOrthonormalIndex 𝔰)
+  (S.latticeMiddle (LocProd (placeFiber T blk i))) (finitePlaceHyperbolicPairs 𝔰)}
 
 omit [Fintype ι] in
 /-- Let `F` be a filling datum at `T` and `F' i` a filling datum at each fibre of a map `blk` on
@@ -582,10 +586,10 @@ lemma IsFillingData.levelUnit_eq_map_evalFiber (h : S.IsFillingData T F)
 
 /-- The factor comparing Haar measure at `T` with the product of the Haar measures on the fibres. -/
 noncomputable def massIntegralPiFactor
-    (F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T))
-      (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5))
-    (F' : ∀ i : ι, PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13)))
-      (S.latticeMiddle (LocProd (placeFiber T blk i))) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5)) : ℝ≥0∞ :=
+    (F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰))
+    (F' : ∀ i : ι, PlaceData (FinitePlaceOrthonormalIndex 𝔰)
+      (S.latticeMiddle (LocProd (placeFiber T blk i))) (finitePlaceHyperbolicPairs 𝔰)) : ℝ≥0∞ :=
   rightHaarScale (Measure.pi fun i : ι ↦ (F' i).groupMeasure)
     (F.groupMeasure.map (S.toFibers T blk))
 
@@ -692,7 +696,7 @@ end Measures
 variable {E : Type} {𝔰 : Shape} [Field E] [CMType E]
 
 /-- Look up a finite place in the selected places above the first level prime. -/
-noncomputable def selectedPlaceIndex? {S : Filling E 𝔰} (Sg : Finset (S.chosenPlaces 0))
+noncomputable def selectedPlaceIndex? {S : BesselSeriesData E 𝔰} (Sg : Finset (S.chosenPlaces 0))
     (w : FinPlace E) : Option Sg :=
   letI := Classical.propDecidable
   if hw : w ∈ S.chosenPlaces 0 then
@@ -700,7 +704,7 @@ noncomputable def selectedPlaceIndex? {S : Filling E 𝔰} (Sg : Finset (S.chose
   else none
 
 /-- The lookup returns an index exactly when the place is the place underlying that index. -/
-lemma selectedPlaceIndex?_spec {S : Filling E 𝔰} (Sg : Finset (S.chosenPlaces 0))
+lemma selectedPlaceIndex?_spec {S : BesselSeriesData E 𝔰} (Sg : Finset (S.chosenPlaces 0))
     (w : FinPlace E) (s : Sg) : selectedPlaceIndex? Sg w = some s ↔ w = s := by
   classical
   unfold selectedPlaceIndex?
@@ -713,12 +717,12 @@ lemma selectedPlaceIndex?_spec {S : Filling E 𝔰} (Sg : Finset (S.chosenPlaces
     exact fun h ↦ hw (h.symm ▸ s.val.prop)
 
 /-- Look up the block of the place and its conjugate among the selected conjugate pairs. -/
-noncomputable def conjugatePlaceBlock? {S : Filling E 𝔰} (Sg : Finset (S.chosenPlaces 0))
+noncomputable def conjugatePlaceBlock? {S : BesselSeriesData E 𝔰} (Sg : Finset (S.chosenPlaces 0))
     (w : FinPlace E) : Option Sg :=
   (selectedPlaceIndex? Sg w).or (selectedPlaceIndex? Sg (star w))
 
 /-- The block contains exactly a selected place and its conjugate. -/
-theorem conjugatePlaceBlock?_spec {S : Filling E 𝔰} (Sg : Finset (S.chosenPlaces 0))
+theorem conjugatePlaceBlock?_spec {S : BesselSeriesData E 𝔰} (Sg : Finset (S.chosenPlaces 0))
     (w : FinPlace E) (s : Sg) : conjugatePlaceBlock? Sg w = some s ↔ w = s ∨ star w = s := by
   rw [conjugatePlaceBlock?, Option.or_eq_some_iff, selectedPlaceIndex?_spec, selectedPlaceIndex?_spec]
   refine ⟨fun h ↦ h.imp_right And.right, fun h ↦ h.imp_right fun hs ↦ ⟨?_, hs⟩⟩
@@ -728,19 +732,19 @@ theorem conjugatePlaceBlock?_spec {S : Filling E 𝔰} (Sg : Finset (S.chosenPla
     have h_eq := (selectedPlaceIndex?_spec Sg w s').1 h
     exact ((S.star_notMem_chosenPlaces s'.val.prop) (by rw [← h_eq, hs]; exact s.val.prop)).elim
 
-private theorem conjugatePlaceBlock?_star {S : Filling E 𝔰} (Sg : Finset (S.chosenPlaces 0))
+private theorem conjugatePlaceBlock?_star {S : BesselSeriesData E 𝔰} (Sg : Finset (S.chosenPlaces 0))
     (w : FinPlace E) : conjugatePlaceBlock? Sg (star w) = conjugatePlaceBlock? Sg w :=
   Option.ext fun s ↦ by simp [conjugatePlaceBlock?_spec, or_comm]
 
 open scoped Classical in
-theorem conjugatePlaceFiber_starStable {S : Filling E 𝔰} {T : Finset (FinPlace E)}
+theorem conjugatePlaceFiber_starStable {S : BesselSeriesData E 𝔰} {T : Finset (FinPlace E)}
     [fT : T.StarStable] (Sg : Finset (S.chosenPlaces 0)) (i : Option Sg) :
     (placeFiber T (conjugatePlaceBlock? Sg) i).StarStable :=
   ⟨by simp +contextual [fT.out, conjugatePlaceBlock?_star]⟩
 
 open scoped Classical in
 /-- The product of vector fixers over the selected conjugate pairs and the remaining places. -/
-noncomputable def vectorFixerOnPlaces [WeilData E] {S : Filling E 𝔰} [S.IsAdmissible]
+noncomputable def vectorFixerOnPlaces [WeilData E] {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds]
     (T : Finset (FinPlace E)) [T.StarStable] (Sg : Finset (S.chosenPlaces 0))
     (d : ∀ w : S.chosenPlaces 0, S.FrameVector w) : Subgroup (S.latticeMiddle (LocProd T)).G :=
   let blk := conjugatePlaceBlock? Sg
@@ -758,10 +762,10 @@ between the congruence subgroup `F.congruenceSubgroup` and the integral unitary 
 integral element `k` whose reduction modulo the chosen places lies in `S.fixer Sg d`. (b) With
 `ϰ = F.massIntegral` (the mass integral), `vol = F.groupMeasure` (a Haar measure) and `b = S.b`,
 `ϰ(Z) vol(K) (b ^ (6 * 𝔰.k)) ^ #Sg ≤ ϰ(K) vol(Z)`. -/
-theorem IsFillingData.vectorFixerOnPlaces_spec [WeilData E] {S : Filling E 𝔰}
-    [S.IsAdmissible] {T : Finset (FinPlace E)} [fT : T.StarStable] [P : IntegralPlace (LocProd T)]
-    {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ +
-      5)}
+theorem IsFillingData.vectorFixerOnPlaces_spec [WeilData E] {S : BesselSeriesData E 𝔰}
+    [S.HasLevelAndSizeBounds] {T : Finset (FinPlace E)} [fT : T.StarStable] [P : IntegralPlace (LocProd T)]
+    {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰)}
     (h : S.IsFillingData T F)
     (Sg : Finset (S.chosenPlaces 0)) (d : ∀ w : S.chosenPlaces 0, S.FrameVector w)
     (hT : (↑S.ideleM⁻¹ : 𝔸f E) ∈ integralOff T) :
@@ -790,8 +794,8 @@ theorem IsFillingData.vectorFixerOnPlaces_spec [WeilData E] {S : Filling E 𝔰}
     simp [hblk]
   -- A filling datum `F' i` and a group `Z i` on each block.
   have h_levels (i : Option Sg) : ∃ (P' : IntegralPlace (LocProd (placeFiber T blk i)))
-      (F' : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd (placeFiber T blk i)))
-        (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5)), S.IsFillingData (placeFiber T blk i) F' :=
+      (F' : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd (placeFiber T blk i)))
+        (finitePlaceHyperbolicPairs 𝔰)), S.IsFillingData (placeFiber T blk i) F' :=
     S.exists_isFillingData (placeFiber T blk i)
   choose P' F' h' using h_levels
   let K' (i : Option Sg) : Subgroup (S.latticeMiddle (LocProd (placeFiber T blk i))).G :=
@@ -825,4 +829,4 @@ theorem IsFillingData.vectorFixerOnPlaces_spec [WeilData E] {S : Filling E 𝔰}
   simp only [hK, h_gain]
   exact h.massIntegral_pi_mul_le blk h' (fun i ↦ (h_groups i).2.2)
 
-end New.Filling
+end New.BesselSeriesData

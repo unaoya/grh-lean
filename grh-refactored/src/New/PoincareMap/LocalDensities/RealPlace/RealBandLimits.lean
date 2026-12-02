@@ -1,5 +1,6 @@
 module
 
+public import New.PoincareMap.RealPlace.Basic.LocalBounds
 public import New.PoincareMap.LocalDensities.RealPlace.RealShells
 
 /-!

@@ -256,7 +256,8 @@ def aPlaces : Finset D.Φ := {τ : D.Φ | P.placeClass (P.q₀.dvd_mul_right
 gap. -/
 def shiftedWeight (i : ℕ) (σ : D.Φ) : ℕ := D.weight σ + (i + 1) * D.halfGap
 
-/-- The weight `κ_j(σ) = κ(σ) + (j + 1/2) Δ` of the character of the `j`-th lift. -/
+/-- The natural weight magnitude `κ_j(σ) = κ(σ) + (j + 1/2) Δ`. The character of the
+`j`-th lift has signed weight `-(κ_j(σ) : ℤ)`. -/
 def liftWeight (j : ℕ) (σ : D.Φ) : ℕ := D.shiftedWeight (2 * j) σ
 
 /-- The unit of loss `f a log³ b`, with `f` the number of infinite places and `a = x b`. -/

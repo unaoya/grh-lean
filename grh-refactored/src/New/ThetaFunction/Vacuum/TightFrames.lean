@@ -2,7 +2,7 @@ module
 
 public import Lib.Weil.Construction.AlgebraicMultiplier
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
-public import Lib.CM.ChowlaSelberg
+public import Lib.CM.ChowlaSelberg -- shake: keep
 public import Lib.Weil.ThetaExpansions.FourierInversion
 public import New.Setting.CMConstants.CMCurve
 public import New.NumberTheory.Fields.WeilData

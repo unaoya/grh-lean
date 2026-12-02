@@ -17,7 +17,7 @@ and `mass_l` is the mass `New.mass` in rank `l`.
 * `New.Data.unitSphereMass`, `New.Data.frameMass`: the numbers `sph_l` and `fr_v`.
 * `New.Data.prod_frameMass_mul_le`: the upper bound for the product of the `fr_v`.
 * `New.Data.prod_frameMass_mul_openCellConst_eq`: the product of the `fr_v` in terms of the
-  constants `New.Filling.siegelConst` and `New.Shape.openCellConst`.
+  constants `New.BesselSeriesData.siegelConst` and `New.Shape.openCellConst`.
 
 Notions from other files:
 * `New.Data`: the data: a CM field `E` with `f` infinite places (the type `D.Φ`) and root
@@ -26,7 +26,7 @@ Notions from other files:
 * `New.Data.shape`: the shape of the hermitian space `Y₀` of rank `r`, which is the sum of `ϱ`
   hyperbolic planes, a space `X₀` of rank `k` and a line.
 * `New.mass E l`: the mass of the genus of the standard hermitian lattice `O_E ^ l`.
-* `New.Filling.siegelConst`: `c_S = (π ^ k / ((k - 1)! N ^ k)) ^ f |disc E| ^ (1/4) vol(Ô) ^ k`.
+* `New.BesselSeriesData.siegelConst`: `c_S = (π ^ k / ((k - 1)! N ^ k)) ^ f |disc E| ^ (1/4) vol(Ô) ^ k`.
 * `New.Shape.openCellConst`: `c_G = vol U(k) (2 π ^ k / (k - 1)!) / vol U(r)`.
 * `New.volÔ E`: the volume `vol(Ô) = (2 / rd) ^ f` of the integral finite adeles.
 -/
@@ -37,7 +37,7 @@ noncomputable section
 
 namespace New.Data
 
-open Finset Real Filling Shape NumberField
+open Finset Real Filling BesselSeriesData Shape NumberField
 
 variable {P : Parameters} (D : Data P)
 

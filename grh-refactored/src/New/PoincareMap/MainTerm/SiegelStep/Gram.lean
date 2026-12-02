@@ -1,5 +1,6 @@
 module
 
+public import New.PoincareMap.Data.BesselLocalBounds
 public import New.PoincareMap.MainTerm.SiegelStep
 
 /-!
@@ -11,14 +12,16 @@ use the Siegel estimate to sum the squared class sums.
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open NumberField MeasureTheory Matrix ENNReal Fintype Floors FloorGroups Function
   ComplexOrder SemilocalField Measure Filter Complex Set
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape}
 
-variable [WeilData E] {S : Filling E 𝔰} {T : Finset (FinPlace E)} [T.StarStable] {x : S.GFin}
+variable [WeilData E] {S : BesselSeriesData E 𝔰} {T : Finset (FinPlace E)} [T.StarStable] {x : S.GFin}
 
 section
 
@@ -51,20 +54,22 @@ lemma ratToInf_weylElem_mul {σ : S.G E} {p : ℕ → Eˣ} (v : InfinitePlace E)
   rw [map_mul, Pi.mul_apply, ratToInf_weylElem]
 
 end
-end New.Filling
+end New.BesselSeriesData
 
 section MainTermEstimate
 
 open MeasureTheory Real Finset Matrix Filter Fintype RingHom Complex
 
-namespace New.Filling
+namespace New.BesselSeriesData
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
+open New.Filling
+
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 
 /-- The normalising constant `r` of the main term, used with `k = 𝔰.k - 1`: the product over the
 infinite places of √`openCellConst` and powers of the squared scales `frameScaleSq` of the frame
 vectors, divided by the number of Bessel coordinates. -/
-noncomputable abbrev normalizingConst (S : Filling E 𝔰) [S.IsAdmissible] (k : ℕ) : ℝ :=
+noncomputable abbrev normalizingConst (S : BesselSeriesData E 𝔰) [S.HasLevelAndSizeBounds] (k : ℕ) : ℝ :=
   (∏ v : NumberField.InfinitePlace E,
     √𝔰.openCellConst * ∏ a : Fin 𝔰.n, S.frameScaleSq v a ^ (k + 2 * a.rev)) /
       Fintype.card S.BesselCoord
@@ -81,9 +86,9 @@ product is `S.normalizingConst kPred`, with `kPred = 𝔰.k - 1`, times the squa
 N²))^(𝔰.k - 1). By the product formula the powers of `p` cancel; the constant collects
 √`openCellConst`, the powers of the squared scales and the numbers of indices. -/
 lemma gramScalar_mul_headDensity [WeilData E]
-    [S.IsAdmissible] {T : Finset (FinPlace E)} [T.StarStable] {P : Floors.IntegralPlace (LocProd T)}
-    {G : Floors.PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T))
-      (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5)} (_hG : S.IsFillingData T G) {kPred : ℕ} (hk : 𝔰.k = kPred + 1)
+    [S.HasLevelAndSizeBounds] {T : Finset (FinPlace E)} [T.StarStable] {P : Floors.IntegralPlace (LocProd T)}
+    {G : Floors.PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰)} (_hG : S.IsFillingData T G) {kPred : ℕ} (hk : 𝔰.k = kPred + 1)
     {T₀ : Finset Eˣ} (hT₀ : ∀ x ∈ T₀, x.val ∈ ratIntegralOff T ∧ x⁻¹.val ∈ ratIntegralOff T)
     {t : Eˣ} (h_large : ∀ v : NumberField.InfinitePlace E, S.N ^ 2 < ‖Φ v t.val‖ ^ 2)
     (p : Fin 𝔰.ϱ → T₀) :
@@ -134,7 +139,8 @@ over `v` of `bandLimit 𝔰.n`, the top one of the forms on pairs of heads that 
 each weighted by the product over `v` of the scalar of `normalizedOrbitalIntegral`, √c_G · (|x_ϱ|² -
 1)^((k - 1)/2) · |I|⁻¹ · ∏_{a<ϱ} |x_a|^(k + 1 + 2(ϱ - a - 1)), where `x = x v p`, `k = 𝔰.k`,
 `c_G = 𝔰.openCellConst` and `I` is the index set of the Bessel system at `v`. -/
-lemma prod_bandLimit_eq_gram [S.IsAdmissible] {T₀ : Finset Eˣ} {σ : S.G E} {t : Eˣ}
+lemma prod_bandLimit_eq_gram [S.HasLevelAndSizeBounds] (h_bessel_bounds : S.HasBesselLocalBounds)
+    {T₀ : Finset Eˣ} {σ : S.G E} {t : Eˣ}
     (hσ : σ ∈ Shape.Form.floorGroup 𝔰.ϱ) (h_tail : S.frameProducts σ 𝔰.top 𝔰.top = t) :
     let x (v : NumberField.InfinitePlace E) (p : Fin 𝔰.ϱ → T₀) (a : ℕ) : ℂˣ :=
       unitOrOne (S.frameScaleSq v a * Φ v (padTuple (fun b : Fin 𝔰.ϱ ↦ (p b).val) t a).val)
@@ -161,7 +167,7 @@ lemma prod_bandLimit_eq_gram [S.IsAdmissible] {T₀ : Finset Eˣ} {σ : S.G E} {
     have h_last : realFrameGram (S.ratToInf σ v) 𝔰.top 𝔰.top = x v p 𝔰.ϱ := by
       simp [h_tail, x, frameScaleSq, padTuple, unitOrOne, S.N_prime.ne_zero]
     have h_same : x v q 𝔰.ϱ = x v p 𝔰.ϱ := by simp [x, padTuple]
-    exact (S.besselSystem v).hasLocalBounds.right (S.ratToInf σ v)
+    exact (h_bessel_bounds v).2 (S.ratToInf σ v)
       (hσ.ratToInf_mem_agreeWithOneOn v) (x v p) (x v q) h_last h_same
   refine (prod_congr rfl fun v _ ↦ h_local v).trans ?_
   -- the scaled orbital integrals of the product vector are the products of the local ones
@@ -191,10 +197,11 @@ a sum over the last entries and the pairs of heads. The summand is the product o
 `bandLimit 𝔰.n` of the Bessel systems at the infinite places with the density `G.lastEntryDensity`
 at `T`, divided by `Y.massRatio = vol(Y) vol(K) / fl²`, where `K` is the congruence group of `G` and
 `fl = G.unipotentMass`. -/
-lemma IsFillingData.mul_sum_norm_sum_cosetAmplitude_sq_le [S.IsAdmissible] {T : Finset (FinPlace E)}
+lemma IsFillingData.mul_sum_norm_sum_cosetAmplitude_sq_le [S.HasLevelAndSizeBounds] {T : Finset (FinPlace E)}
     [T.StarStable] [Fact (S.ideleM⁻¹.val ∈ integralOff T)] {P : Floors.IntegralPlace (LocProd T)}
-    {G : Floors.PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T))
-      (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5)} (hG : S.IsFillingData T G) (Y : G.IntermediateGroup)
+    {G : Floors.PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰)} (hG : S.IsFillingData T G)
+    (h_bessel_bounds : S.HasBesselLocalBounds) (Y : G.IntermediateGroup)
     {kPred : ℕ} (hk : 𝔰.k = kPred + 1) {ι : Type} [Fintype ι] [DecidableEq Eˣ]
     {c c' : ι → S.Classes} {σ : ι → S.G E} {n : ι → S.latticeStabilizer} {t : ι → Eˣ}
     (h_inj : (fun i : ι ↦ (c i, c' i, S.reduction (n i), σ i)).Injective)
@@ -248,7 +255,7 @@ lemma IsFillingData.mul_sum_norm_sum_cosetAmplitude_sq_le [S.IsAdmissible] {T : 
         ρ (t i) p • besselOrbitalIntegral volume (fun g ↦ .toLp 2 (S.besselFn .cut g))
           (S.ratToInf
             (Floors.FloorGroups.weylElem 𝔰.ϱ (padTuple (fun a ↦ (p a).1) (t i)) * σ j)) :=
-      prod_bandLimit_eq_gram (hσ j) (h_fiber_tail j)
+      prod_bandLimit_eq_gram h_bessel_bounds (hσ j) (h_fiber_tail j)
     have h_head (p : Fin 𝔰.ϱ → T₀) (l : ℕ) (hl : l < 𝔰.ϱ) :
         (padTuple (fun a ↦ (p a).1) (t i) l).1 ∈ ratIntegralOff T ∧
           (padTuple (fun a ↦ (p a).1) (t i) l)⁻¹.1 ∈ ratIntegralOff T := by
@@ -262,6 +269,6 @@ lemma IsFillingData.mul_sum_norm_sum_cosetAmplitude_sq_le [S.IsAdmissible] {T : 
   rw [sum_subtype (p := fun j : ι ↦ t j = t i) (F := inferInstance) _ (by simp)]
   simpa only [Subtype.prop (p := (t · = t i))] using h_top i
 
-end New.Filling
+end New.BesselSeriesData
 
 end MainTermEstimate

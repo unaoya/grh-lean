@@ -25,23 +25,25 @@ Notions from other files:
   those from the `e_a`, `a < j`; `torsionIndex k` is the index of the lattice spanned by the
   `e_a` and `k e_a` in the integral vectors of their span.
 * `isotropicFramePair γ` has the columns `e₁, …, e_ϱ` and their images under `γ`.
-* `New.Filling.IsOrthogonalLift` (earlier file): vectors orthogonal to `A` and `γ A` over the
+* `New.BesselSeriesData.IsOrthogonalLift` (earlier file): vectors orthogonal to `A` and `γ A` over the
   columns of `(0 | v)`, whose first columns are a basis of `I`.
 
 ## Main definitions and results
 
-* `New.Filling.exists_lifts_linkDiscSq_le`: the discriminant of `L¹`.
-* `New.Filling.exists_hasLevelLifts_linkDiscSq_le`: the discriminant of `L⁺_γ`.
+* `New.BesselSeriesData.exists_lifts_linkDiscSq_le`: the discriminant of `L¹`.
+* `New.BesselSeriesData.exists_hasLevelLifts_linkDiscSq_le`: the discriminant of `L⁺_γ`.
 -/
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open Matrix Fintype Equiv Fin Algebra Sum Submodule RingHom Pointwise
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {τ : Type}
-  {S : Filling E 𝔰} {c c' : S.Classes} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
+  {S : BesselSeriesData E 𝔰} {c c' : S.Classes} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
 
 /-! ### The discriminant of `L¹` -/
 
@@ -147,7 +149,7 @@ lemma gram_classOf
   rw [hq.gram_coord h_herm (classCoord_orthogonal ht a) (classCoord_orthogonal ht' a),
     classCoord_gram]
 
-/-- If `u` is an orthogonal lift (`New.Filling.IsOrthogonalLift`), its first columns, a basis of
+/-- If `u` is an orthogonal lift (`New.BesselSeriesData.IsOrthogonalLift`), its first columns, a basis of
 `I = A ∩ γ A`, are orthogonal to the others for the form `S.ratGram`. -/
 lemma IsOrthogonalLift.toCols₁_mul_toCols₂ (hu : IsOrthogonalLift j γ v u) :
     u.toCols₁ᴴ * S.ratGram * u.toCols₂ = 0 :=
@@ -224,7 +226,7 @@ columns of `u₁ a` in the basis of the lattice of `c`, by `S.classCoord c`, and
 entries lie in the ring `Ô E` of integral finite adeles. Then for every `k` in the finite-adelic
 unitary group, each of these columns lies in the `Ô E`-span `colLattice` of the columns
 `e₁, …, e_ϱ, k e₁, …, k e_ϱ` of `isotropicFramePair k`. -/
-lemma IsOrthogonalLift.col_mem_colLattice_isotropicFramePair {τ : Type} {S : Filling E 𝔰}
+lemma IsOrthogonalLift.col_mem_colLattice_isotropicFramePair {τ : Type} {S : BesselSeriesData E 𝔰}
     {c : S.Classes} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
     {v : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) τ E}
     {u : Matrix 𝔰.BesselIndex (IndexNotBelow j ⊕ τ) E} {a : GL (IndexNotBelow j) (𝔸f E)}
@@ -560,7 +562,7 @@ lemma maxGauge_pos [HasPrimitiveRoot5040 E] {s : S.ResidueGL} (hγ : γ ∈ S.te
 
 variable (c γ) in
 /-- The columns of `m` lie in the lattice `L⁺_γ`: they have integral lifts
-(`New.Filling.HasIntegralLifts`) whose parts in the isotropic space `A` are divisible by the level
+(`New.BesselSeriesData.HasIntegralLifts`) whose parts in the isotropic space `A` are divisible by the level
 `M`. These are the lifts in `M (Λ ∩ A) ⊕ Λ⁺`, where `Λ` is the lattice of `c` and
 `Λ⁺ = Λ ∩ (X₀ ⊕ E z)`, with `X₀ ⊕ E z` the middle space of the frame. -/
 def HasLevelLifts (m : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) τ (𝔸f E)) : Prop :=
@@ -850,7 +852,7 @@ lemma exists_basis_mulVec_mem_ideleM_smul {s : S.ResidueGL} (hγ : γ ∈ S.term
     exact_mod_cast h_index_le
 
 /-- **The lattice of a link.** Let `E` be a CM field with a primitive root of unity of order `5040`,
-and let `S : Filling E 𝔰` be data of the filling theorem. Let `γ` be a term from `c'` to `c` of cell
+and let `S : BesselSeriesData E 𝔰` be data of the filling theorem. Let `γ` be a term from `c'` to `c` of cell
 rank `j`, and let the columns of `v` be a basis of its link. For some invertible finite-adelic `e`
 the columns of `v e` lie in the lattice `L⁺_γ`, and the torsion index `S.torsionIndex` times the
 discriminant of their lattice is at most `M ^ (2 i f) 𝗀♯ / N ^ f`. Here `M = S.M` is the level,
@@ -904,4 +906,4 @@ theorem exists_hasLevelLifts_linkDiscSq_le {s : S.ResidueGL} (hγ : γ ∈ S.ter
         rw [h_gauge]
         field_simp
 
-end New.Filling
+end New.BesselSeriesData

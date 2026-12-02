@@ -40,7 +40,7 @@ KEYS = [
     ("star", "主不等式", "New.star_inequality", "主不等式", "keychain", "m·rem ≤ f a (log b)^5"),
     ("Aa", "A(a) 短い保型形式", "New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top", "上界", "ubchain", "作った保型形式は短い"),
     ("Ab", "A(b) 指数", "New.Data.signedIndexAtLe_projectedPoincare", "上界", "ubchain", "整除性の分で割っても、ほぼ整"),
-    ("B", "B 十分な数", "New.Data.exists_le_finrank_iSup_map_goodPoincare", "上界", "keychain", "作った保型形式が、ほぼ全体を張る"),
+    ("B", "B 十分な数", "New.exists_few_translates_finrank_map_ge", "上界", "keychain", "作った保型形式が、ほぼ全体を張る"),
     ("seesaw", "シーソー恒等式", "New.Data.seesaw_identity", "上界", "ubchain", "下の鎖の値 ＝ 上の鎖の値"),
     ("size", "合成持ち上げの大きさ", "New.Data.weylNormSq_compositeLift_le", "上界", "ubchain", "m 本の鎖の値の共役の大きさ"),
     ("div", "合成持ち上げの整除性", "New.Data.exists_err_gaugeLe_compositeLift", "上界", "ubchain", "m 本の鎖の値の p 進の付値"),

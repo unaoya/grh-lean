@@ -1,6 +1,6 @@
 module
 
-public import New.GoodTwists.RegularFamily
+public import New.LowerBound.RegularFamily
 public import New.Lattice.Heights.ModulusPowers
 
 /-!

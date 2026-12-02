@@ -71,22 +71,27 @@ there. -/
 noncomputable def residueTranslation (z : 𝔸f E) : P → ZMod N :=
   h.reduction (integralResidueInput P N z)
 
+/-- If `N * z` is integral at `P`, its residue is the reduction of that integral element. -/
+lemma residueTranslation_of_integral (z : 𝔸f E) (hz : evalPlaces P (N * z) ∈ O) :
+    h.residueTranslation z = h.reduction ⟨evalPlaces P (N * z), hz⟩ := by
+  classical
+  rw [residueTranslation, integralResidueInput, dite_eq_left hz]
+
 /-- `z - residueOverN y` is integral at `P` exactly when `N * z` is integral there and
 `residueTranslation z = y`. -/
 lemma residueTranslation_spec (z : 𝔸f E) (y : P → ZMod N) :
     idem P * (z - residueOverN y) ∈ Ô E ↔
       idem P * ((N : 𝔸f E) * z) ∈ Ô E ∧ h.residueTranslation z = y := by
   classical
-  let x := integralResidueInput P N z
   -- If `z - y / N` is integral at `P`, so is `N z = N (z - y / N) + y`.
   have h_int (hz : idem P * (z - residueOverN y) ∈ Ô E) : idem P * ((N : 𝔸f E) * z) ∈ Ô E := by
     simpa [mul_sub, mul_div_cancel₀, mem_O_locProd, idem_mul_mem_Ô, idem_apply, NeZero.ne] using
-      add_mem (nsmul_mem (evalPlaces_mem_O _ hz) N)
+      add_mem (nsmul_mem (evalPlaces_mem_O (P := P) _ hz) N)
         (mem_O_locProd.2 fun w ↦ natCast_mem (LocInt _) (y w).val)
   refine (iff_and_self.2 h_int).trans (and_congr_right fun hz ↦ ?_)
   have hNz : evalPlaces P (N * z) ∈ O := by simpa [mem_O_locProd, idem_mul_mem_Ô] using hz
-  have hx : x.1 = evalPlaces P (N * z) := by simp only [x, integralResidueInput, dite_eq_left hNz]
-  exact (reduction_eq_iff_idem_mul_mem hx).symm
+  rw [h.residueTranslation_of_integral z hNz]
+  exact (reduction_eq_iff_idem_mul_mem rfl).symm
 
 /-- The finite adele `residueOverN y`, which is `y w / N` at each `w ∈ P` and `0` elsewhere,
 multiplied on the left by its conjugate `star (residueOverN y)`, is zero. -/
@@ -121,26 +126,25 @@ omit [WeilData E] in
 `(N + 1 - p) * s` are integral there and `gluedResidueClass P hS t s = y`. -/
 lemma gluedResidueClass_spec [hP : IsSplitLevel P N] (hS : IsSplitLevel S N)
     {p : 𝔸f E} (hp : p = 1 + idem S * ((N : 𝔸f E) - 1)) (t s : 𝔸f E) :
-    let b := gluedResidueClass P hS t s
     ∀ y : S → ZMod N,
       idem P * (t - residueOverN y) ∈ Ô E ∧ idem P * (s - star (residueOverN y)) ∈ Ô E ↔
-        (idem P * (t * p) ∈ Ô E ∧ idem P * (((N : 𝔸f E) + 1 - p) * s) ∈ Ô E) ∧ b = y := by
+        (idem P * (t * p) ∈ Ô E ∧ idem P * (((N : 𝔸f E) + 1 - p) * s) ∈ Ô E) ∧
+          gluedResidueClass P hS t s = y := by
   -- Integrality of an adele and its conjugate at `P` means integrality at all places above `N`.
   have h_closure (x : 𝔸f E) : idem P * x ∈ Ô E ∧ idem P * star x ∈ Ô E ↔
       idem S * x ∈ Ô E ∧ idem S * star x ∈ Ô E := by
     grind [IsSplitLevel, star_star, idem_mul_mem_Ô, v_star_apply]
   -- `b` is the class at `S` of the adele `z` that is `t` on `P` and `s̄` on the conjugates of `P`.
   let z : 𝔸f E := idem P * t + star (idem P * s)
-  let b := hS.residueTranslation z
-  have hb := hS.residueTranslation_spec z
-  dsimp only
   intro y
-  change _ ↔ (_ ∧ b = y)
+  have hb := hS.residueTranslation_spec z y
+  have h_class : hS.residueTranslation z = gluedResidueClass P hS t s := rfl
+  rw [h_class] at hb
   -- Apply this to `z - y / N` and to `p z`.
   have h_sub := h_closure (z - residueOverN y)
   have h_mul := h_closure (p * z)
   simp only [z, hp, star_sub, star_add, star_mul', star_star, star_one, star_natCast] at h_sub h_mul
-  grind [hb y, idem_mul_star hP.isConjDisjoint, idem_mul_star hS.isConjDisjoint,
+  grind [idem_mul_star hP.isConjDisjoint, idem_mul_star hS.isConjDisjoint,
     hP.idem_add_star_eq hS, idem_mul_residueOverN, idem_mul_self, star_mul']
 
 end Glued

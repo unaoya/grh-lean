@@ -20,16 +20,18 @@ open Matrix Complex Module InnerProductSpace EuclideanSpace Finset Fintype
 
 attribute [local instance low] Fintype.ofFinite
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 
-namespace Filling
+namespace BesselSeriesData
+
+open New.Filling
 
 /-! ### The second moment over the whole group -/
 
 /-- If `Ω` is disjoint from the reduction `R̄₀` of the Bessel subgroup, then the terms in the Bessel
 subgroup give `0` over `Ω`, so all terms and the terms off the Bessel subgroup have the same second
 moment over `Ω`. -/
-lemma secondMoment_univ_eq_secondMoment_compl_besselS [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+lemma secondMoment_univ_eq_secondMoment_compl_besselS [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
     {Ω : Set S.ResidueGL} (hΩ : ∀ s ∈ Ω, s ∉ S.reducedImage besselS) :
     secondMoment (S.amplitudeSum .full Set.univ) Ω =
       secondMoment (S.amplitudeSum .full (S.ratMiddle E).besselSᶜ) Ω := by
@@ -64,10 +66,10 @@ lemma card_inScalarCoset_le : #{s : S.ResidueGL | ∃ ζ : Ô E, S.InScalarCoset
   simp only [Nat.card_prod, Nat.card_pi, card_resField_eq_levelPrime, prod_const, card_univ,
     S.card_chosenPlaces, Fin.prod_univ_two, mul_pow]
 
-/-- Let the filling `S` be admissible (`IsAdmissible`), which includes the bound
+/-- Let the filling `S` be admissible (`HasLevelAndSizeBounds`), which includes the bound
 `b^(11kf) 𝒟_id ≤ 𝒟_main`. Then `b^(5kf) 𝒟_id ≤ b^(-6ka) 𝒟_main` for any set `places` of chosen
 places above the level prime `p₀` (`chosenPlaces 0`), where `a = #places`. -/
-lemma pow_mul_identitySecondMoment_le_mul_mainSecondMoment [S.IsAdmissible]
+lemma pow_mul_identitySecondMoment_le_mul_mainSecondMoment [S.HasLevelAndSizeBounds]
     (places : Finset (S.chosenPlaces 0)) :
     S.b ^ (5 * (𝔰.k * Core.numInfPlaces E)) * S.identitySecondMoment ≤
       (S.b ^ (6 * 𝔰.k))⁻¹ ^ #places * S.mainSecondMoment := by
@@ -83,7 +85,7 @@ lemma pow_mul_identitySecondMoment_le_mul_mainSecondMoment [S.IsAdmissible]
 frame modulo `w`. If its Boolean is `true`, it is taken modulo the conjugate of `w` instead. Let `s`
 fix all of them. So `meetNorm s`, the product of the norms of the places at which `s` meets, is at
 least `levelPrime 0 ^ numInfPlaces E`. -/
-lemma levelPrime_pow_le_meetNorm_of_mem_fixer [S.IsAdmissible]
+lemma levelPrime_pow_le_meetNorm_of_mem_fixer [S.HasLevelAndSizeBounds]
     {vectors : ∀ w : S.chosenPlaces 0, S.FrameVector w} {s : S.ResidueGL}
     (hs : s ∈ S.fixer univ vectors) : S.levelPrime 0 ^ Core.numInfPlaces E ≤ S.meetNorm s := by
   classical
@@ -96,25 +98,23 @@ lemma levelPrime_pow_le_meetNorm_of_mem_fixer [S.IsAdmissible]
   simp [φ, S.card_chosenPlaces]
 
 open scoped Classical in
-/-- Let `E` contain a primitive `5040`-th root of unity and let the filling data `S` be admissible
-(`IsAdmissible`). For `s` in `ResidueGL`, write `‖P_s‖²` for the `secondMoment` at `s` of the
-amplitude sums of all terms. If `‖P_s‖² ≤ 2 D_X` for all `s`, with `D_X = sourceDim`, then the sum
-of `‖P_s‖²` over the cosets of the reduction `R̄₀` of the Bessel subgroup by integral scalars
-(`InScalarCoset`) is at most `2 M ^ f 𝒟_id`. -/
-lemma sum_secondMoment_inScalarCoset_le [HasPrimitiveRoot5040 E] [S.IsAdmissible]
-    (h_le : ∀ s : S.ResidueGL, secondMoment (S.amplitudeSum .full Set.univ) {s} ≤ 2 * S.sourceDim) :
+/-- The second moment over the integral scalar cosets is at most the bound on their size times
+any pointwise upper bound `C` for the second moment. -/
+lemma sum_secondMoment_inScalarCoset_le [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
+    {C : ℝ} (hC : 0 ≤ C)
+    (h_le : ∀ s : S.ResidueGL, secondMoment (S.amplitudeSum .full Set.univ) {s} ≤ C) :
     ∑ s : S.ResidueGL with ∃ ζ : Ô E, S.InScalarCoset ζ s,
         secondMoment (S.amplitudeSum .full Set.univ) {s} ≤
-      2 * S.M ^ Core.numInfPlaces E * S.identitySecondMoment :=
-  calc _ ≤ #{s : S.ResidueGL | ∃ ζ : Ô E, S.InScalarCoset ζ s} • (2 * S.sourceDim : ℝ) :=
+      (S.M : ℝ) ^ Core.numInfPlaces E * Nat.card (S.reducedImage besselS) * C := by
+  calc _ ≤ #{s : S.ResidueGL | ∃ ζ : Ô E, S.InScalarCoset ζ s} • C :=
         sum_le_card_nsmul _ _ _ fun s _ ↦ h_le s
     _ ≤ _ := by
-      grw [nsmul_eq_mul, card_inScalarCoset_le, identitySecondMoment]
-      exact le_of_eq (by push_cast; ring)
+      rw [nsmul_eq_mul]
+      exact mul_le_mul_of_nonneg_right (by exact_mod_cast (card_inScalarCoset_le (S := S))) hC
 
-/-- Let the filling `S` be admissible (`IsAdmissible`). Then `8 M ^ f 𝒟_id ≤ b^(-6kf) 𝒟_main`, as
+/-- Let the filling `S` be admissible (`HasLevelAndSizeBounds`). Then `8 M ^ f 𝒟_id ≤ b^(-6kf) 𝒟_main`, as
 `b^(11kf) 𝒟_id ≤ 𝒟_main`, `8 M ^ f ≤ b (b²³) ^ f` and `23 f + 1 ≤ 5 k f`. -/
-lemma eight_mul_M_pow_mul_identitySecondMoment_le [S.IsAdmissible] :
+lemma eight_mul_M_pow_mul_identitySecondMoment_le [S.HasLevelAndSizeBounds] :
     8 * S.M ^ Core.numInfPlaces E * S.identitySecondMoment ≤
       (S.b ^ (6 * 𝔰.k))⁻¹ ^ #(univ : Finset (S.chosenPlaces 0)) * S.mainSecondMoment := by
   have h_id_nonneg : 0 ≤ S.identitySecondMoment := identitySecondMoment_nonneg
@@ -127,9 +127,9 @@ lemma eight_mul_M_pow_mul_identitySecondMoment_le [S.IsAdmissible] :
       grw [← pow_mul, ← pow_succ', pow_le_pow_right₀ S.one_le_b h_exp]
     _ ≤ _ := pow_mul_identitySecondMoment_le_mul_mainSecondMoment univ
 
-/-- Let the filling `S` be admissible (`IsAdmissible`). The bound `(b^(2f) / p₀^f)^k 𝒟_main` on sums
+/-- Let the filling `S` be admissible (`HasLevelAndSizeBounds`). The bound `(b^(2f) / p₀^f)^k 𝒟_main` on sums
 over links is at most an eighth of `b^(-6kf) 𝒟_main`, as `b¹⁰ ≤ p₀` (`le_levelPrime`). -/
-lemma div_levelPrime_pow_mul_mainSecondMoment_le [S.IsAdmissible] :
+lemma div_levelPrime_pow_mul_mainSecondMoment_le [S.HasLevelAndSizeBounds] :
     (S.b ^ (2 * Core.numInfPlaces E) / (S.levelPrime 0 ^ Core.numInfPlaces E : ℕ)) ^ 𝔰.k *
         S.mainSecondMoment ≤
       (S.b ^ (6 * 𝔰.k))⁻¹ ^ #(univ : Finset (S.chosenPlaces 0)) * S.mainSecondMoment / 8 := by
@@ -146,15 +146,15 @@ lemma div_levelPrime_pow_mul_mainSecondMoment_le [S.IsAdmissible] :
       field
     _ ≤ _ := by grw [← div_eq_inv_mul, h_eight]
 
-/-- Let `E` contain a primitive `5040`-th root of unity and let the filling `S` be admissible
-(`IsAdmissible`). Let `D_X = sourceDim` be the number of pairs of a class and a coordinate, and
-suppose `‖P_s‖² ≤ 2 D_X` for all `s`. At each of the `f` chosen places `w` above `p₀`, `vectors w`
-is a `FrameVector`: a nonzero vector in the span of the frame `e₁, …, e_ϱ, z`, taken modulo `w` or
-modulo its conjugate. Then the sum over the group `fixer` of the `s` that fix all these vectors
-satisfies `∑ ‖P_s‖² ≤ b^(-6kf) 𝒟_main`. -/
-lemma secondMoment_fixer_univ_le [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+open scoped Classical in
+/-- At each chosen place above the first level prime take a nonzero frame vector.
+If the scalar cosets contribute at most half the bound for the fixer of all these vectors,
+the remaining links and their cutoff error fit within the other half. -/
+lemma secondMoment_fixer_univ_le [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
     (vectors : ∀ w : S.chosenPlaces 0, S.FrameVector w)
-    (h_le : ∀ s : S.ResidueGL, secondMoment (S.amplitudeSum .full Set.univ) {s} ≤ 2 * S.sourceDim) :
+    (h_cosets : ∑ s : S.ResidueGL with ∃ ζ : Ô E, S.InScalarCoset ζ s,
+        secondMoment (S.amplitudeSum .full Set.univ) {s} ≤
+      (S.b ^ (6 * 𝔰.k))⁻¹ ^ #(univ : Finset (S.chosenPlaces 0)) * S.mainSecondMoment / 2) :
     secondMoment (S.amplitudeSum .full Set.univ) (S.fixer univ vectors) ≤
       (S.b ^ (6 * 𝔰.k))⁻¹ ^ #(univ : Finset (S.chosenPlaces 0)) * S.mainSecondMoment := by
   -- The scalar cosets are small. Off them the expansion of the squares applies, and its sums over
@@ -168,9 +168,6 @@ lemma secondMoment_fixer_univ_le [HasPrimitiveRoot5040 E] [S.IsAdmissible]
     eight_mul_M_pow_mul_identitySecondMoment_le
   let β (s : S.ResidueGL) : ℝ := secondMoment (S.amplitudeSum .full Set.univ) {s}
   let Ω : Set S.ResidueGL := {s | s ∈ S.fixer univ vectors ∧ ¬∃ ζ : Ô E, S.InScalarCoset ζ s}
-  -- The scalar cosets have at most `M ^ f #R̄₀` elements, each with `β s ≤ 2 D_X`.
-  have h_cosets : ∑ s : S.ResidueGL with ∃ ζ : Ô E, S.InScalarCoset ζ s, β s ≤ target / 2 :=
-    (sum_secondMoment_inScalarCoset_le h_le).trans (by linarith [show 0 ≤ target by positivity])
   -- On `Ω` the sums over links give at most `linkBound ≤ b^(-8kf) 𝒟_main`, as `b¹⁰ ≤ p₀`.
   let linkBound : ℝ := (S.b ^ (2 * Core.numInfPlaces E) /
     (S.levelPrime 0 ^ Core.numInfPlaces E : ℕ)) ^ 𝔰.k * S.mainSecondMoment
@@ -209,12 +206,13 @@ lemma secondMoment_fixer_univ_le [HasPrimitiveRoot5040 E] [S.IsAdmissible]
       · exact And.right
     _ ≤ target := by linarith [h_cosets, h_rest]
 
-/-- Let the filling `S` be admissible (`IsAdmissible`) and assume Weil data on `E`. Over the open
+/-- Let the filling `S` be admissible (`HasLevelAndSizeBounds`) and assume Weil data on `E`. Over the open
 `s` that fix the given nonzero vectors of the span of the frame at a set of `a` chosen places above
 `p₀` (`fixer`) we have `∑ ‖P_s‖² ≤ (1 + 4 b⁻⁴) b^(-6ka) 𝒟_main`. The element `s` is open if at some
 chosen place above `p₀` no leading minor of size less than `n = ϱ + 1` of `frameGram`, the matrix of
 the products of the frame with its image under `s`, vanishes. -/
-lemma secondMoment_fixer_isOpenElement_le [S.IsAdmissible] [WeilData E]
+lemma secondMoment_fixer_isOpenElement_le [S.HasLevelAndSizeBounds] [WeilData E]
+    (h_bessel_bounds : S.HasBesselLocalBounds)
     (places : Finset (S.chosenPlaces 0))
     (vectors : ∀ w : S.chosenPlaces 0, S.FrameVector w) :
     secondMoment (S.amplitudeSum .full Set.univ)
@@ -243,7 +241,7 @@ lemma secondMoment_fixer_isOpenElement_le [S.IsAdmissible] [WeilData E]
     calc _ ≤ √((1 + (S.b ^ 4)⁻¹) * target) + (S.b ^ 15)⁻¹ * √S.identitySecondMoment := by
           refine sqrt_secondMoment_compl_besselS_le h_avoid (by positivity) ?_
           rw [h_target_def, ← mul_assoc]
-          exact linkSecondMoment_isOpenElement_le places vectors
+          exact linkSecondMoment_isOpenElement_le h_bessel_bounds places vectors
       _ ≤ (1 + (S.b ^ 4)⁻¹ / 2) * √target + (S.b ^ 4)⁻¹ / 2 * √target := by
         grw [Real.sqrt_mul (by positivity), Real.sqrt_one_add_le (by linarith), h_small, h_id]
       _ = (1 + (S.b ^ 4)⁻¹) * √target := by ring
@@ -255,6 +253,6 @@ lemma secondMoment_fixer_isOpenElement_le [S.IsAdmissible] [WeilData E]
       rw [div_eq_mul_inv]
       nlinarith
 
-end Filling
+end BesselSeriesData
 
 end New

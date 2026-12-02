@@ -2,7 +2,6 @@ module
 
 public import Lib.DiscreteSeries.Bessel.Basic
 import Lib.DiscreteSeries.Bessel.SchurBound
-public import New.PoincareMap.Abstract.SieveSystem
 public import New.PoincareMap.RealPlace.Basic.FrameLattice
 
 /-!
@@ -607,10 +606,7 @@ end New
 namespace New
 
 /-!
-## Bessel systems: cut pairs, Schur bounds and local bounds
-
-* `New.HasLocalBounds`: local bounds, a system of forms (`New.SieveSystem`) whose top form comes
-  from `New.besselOrbitalIntegral`.
+## Bessel systems: cut pairs and Schur bounds
 -/
 
 section BesselSystem
@@ -712,28 +708,6 @@ def normalizedOrbitalIntegral (p : ℕ → ℂˣ) : EuclideanSpace ℂ (I × I) 
   (√𝔰.openCellConst * √(‖(p 𝔰.ϱ).val‖ ^ 2 - 1) ^ (𝔰.k - 1) / card I *
       ∏ a ∈ Finset.range 𝔰.ϱ, ‖(p a).val‖ ^ (𝔰.k + 1 + 2 * (𝔰.ϱ - (a + 1)))) •
     besselOrbitalIntegral volume W (weylElem 𝔰.ϱ p * y)
-
-/-- Local bounds for given forms J_i(p, q) on tuples of nonzero complex numbers, with n = ϱ + 1 and
-k = |κ|: (a) J is a system `New.SieveSystem`, in which each J_i (i < n) is the integral of J_(i+1)
-over a common entry and the integrals twisted by the character e^(c − c̄) are bounded, with
-|J_0| ≤ (1 + b^(−10))/deg, weights `New.headWeight` with exponent n⁶ that vanish unless the products
-of the first entries have modulus at most b^(60n²), and decay Θ b^(2000n⁹) ℓ_{k−n⁷}(1/|ξ|), where
-Θ = `New.Shape.scaledVolumeRatio` and ℓ_j(r) = r^j min(1, r)⁶ (`New.dampedPower`); (b) if σ fixes
-the hyperbolic basis vectors (σ in `floorGroup ϱ`) and the last entries p_ϱ, q_ϱ both equal h(z,
-σz), then J_n(p, q) is the inner product of the tensors `New.normalizedOrbitalIntegral` of W and σ
-at p and at q. -/
-def HasLocalBounds (b : ℝ) (W : 𝔰.G₁ → EuclideanSpace ℂ I) (deg : ℝ)
-    (J : ℕ → (ℕ → ℂˣ) → (ℕ → ℂˣ) → ℂ) : Prop :=
-  -- (a) `J` is a system over `ℂ` with the character `wave` and these bounds
-  SieveSystem unitOrOne (fun z ↦ z⁻¹.1) 𝔰.ϱ J wave ((1 + b⁻¹ ^ 10) / deg)
-    (headWeight (b ^ (60 * 𝔰.n ^ 2)) (𝔰.n ^ 6))
-    (fun ξ ↦ 𝔰.scaledVolumeRatio * b ^ (2000 * 𝔰.n ^ 9) * dampedPower (𝔰.k - 𝔰.n ^ 7) ‖ξ‖⁻¹) ∧
-  -- (b) its top form is an inner product of values of `normalizedOrbitalIntegral σ`, if both last
-  -- entries are `h(z, σ z)`
-  ∀ σ ∈ floorGroup 𝔰.ϱ, ∀ p q : ℕ → ℂˣ,
-    realFrameGram σ 𝔰.top 𝔰.top = p 𝔰.ϱ →
-    q 𝔰.ϱ = p 𝔰.ϱ →
-    J 𝔰.n p q = inner ℂ (normalizedOrbitalIntegral σ W p) (normalizedOrbitalIntegral σ W q)
 
 /-- The two functions of a Bessel system: the Bessel function W (`full`) and its cut W♭ (`cut`). -/
 inductive FullOrCut
@@ -839,8 +813,8 @@ variable (𝔰)
 
 /-- A Bessel system: two continuous functions W (full) and W♭ (cut), given by the field `besselFn`,
 from G₁ to π = ℂ^Index, where `Index` is a field, Bessel functions of an irreducible type rep. W
-obeys the Schur bounds; W♭ has bounded support modulo the Bessel subgroup `besselS` and local
-bounds; together they form a cut pair; and b is at least 8r. The size parameter b sets the radius of
+obeys the Schur bounds; W♭ has bounded support modulo the Bessel subgroup `besselS`. Together
+they form a cut pair, and b is at least 8r. The size parameter b sets the radius of
 the cut and the constants; f sets the rate of decay in `New.IsCutPair`; r is the rank of G₁. -/
 structure BesselSystem (b : ℝ) (f : ℕ) where
   /-- The index set of a basis of the value space π. -/
@@ -872,8 +846,6 @@ structure BesselSystem (b : ℝ) (f : ℕ) where
   eight_mul_rank_le : 8 * 𝔰.r ≤ b
   /-- The forms J of the local bounds of W♭. -/
   bandLimit : ℕ → (ℕ → ℂˣ) → (ℕ → ℂˣ) → ℂ
-  /-- W♭ has local bounds. -/
-  hasLocalBounds : HasLocalBounds b (besselFn .cut) deg bandLimit
 
 attribute [instance] BesselSystem.fintype BesselSystem.decEq BesselSystem.nonempty
 

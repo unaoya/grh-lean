@@ -1,6 +1,6 @@
 module
 
-public import New.LowerBound.FalseLifts.HyperplaneSums
+public import New.LowerBound.FalseLifts.HyperplaneSums -- shake: keep
 
 /-!
 # Finite adelic coverings and residue cosets

@@ -12,12 +12,14 @@ by its restriction to those completions.
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open NumberField ENNReal Finset Fintype MeasureTheory Measure Real AddSubgroup Matrix ComplexOrder
   SemilocalField Complex
 
-variable {E : Type} [Field E] [CMType E] [WeilData E] {𝔰 : Shape} (S : Filling E 𝔰)
+variable {E : Type} [Field E] [CMType E] [WeilData E] {𝔰 : Shape} (S : BesselSeriesData E 𝔰)
   (T : Finset (FinPlace E)) [T.StarStable]
 
 /-- The character `S.selfDualChar` of the finite adeles, `x ↦ ψ_f(-x / ϖ)`, read on the product of
@@ -40,4 +42,4 @@ lemma charOnPlaces_evalPlaces {x : 𝔸f E} (hx : x ∈ integralOff T) :
 
 end
 
-end New.Filling
+end New.BesselSeriesData

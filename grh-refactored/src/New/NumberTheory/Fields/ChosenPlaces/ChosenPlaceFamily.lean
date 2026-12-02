@@ -22,6 +22,9 @@ finite places of E that divide both p_i and `D.piM`, the complex conjugate of th
 `D.piMBar` of K of norm p₀p₁. -/
 def chosenPlace (x : Σ i : Fin 2, D.ChosenPlace i) : New.FinPlace D.E := x.2.val
 
+/-- A chosen-place family member is sent to its underlying finite place. -/
+lemma chosenPlace_mk (w : D.ChosenPlace i) : D.chosenPlace ⟨i, w⟩ = w.val := rfl
+
 /-- There are only finitely many chosen places above the prime p_i = `D.levelPrime i`. -/
 instance : Fintype (D.ChosenPlace i) := (D.finite_isChosen.sep _).fintype
 

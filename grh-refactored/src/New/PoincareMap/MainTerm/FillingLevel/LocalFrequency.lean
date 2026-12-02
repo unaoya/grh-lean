@@ -12,11 +12,13 @@ Pass between a skew frequency at the selected places and a self-adjoint adelic f
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open NumberField Matrix Floors
 
-variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : Filling E 𝔰}
+variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : BesselSeriesData E 𝔰}
   {T : Finset (FinPlace E)} [T.StarStable]
 
 variable (S T) in
@@ -92,4 +94,4 @@ noncomputable abbrev piNAt : (LocProd T)ˣ := S.piN.map (evalPlaces T)
 lemma piNAt_mul_star : S.piNAt T * star (S.piNAt T).1 = (S.N : LocProd T) := by
   simpa [star_evalPlaces] using congrArg (evalPlaces T) S.piN_mul_star
 
-end New.Filling
+end New.BesselSeriesData

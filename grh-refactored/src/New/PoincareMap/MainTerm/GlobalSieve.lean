@@ -1,5 +1,6 @@
 module
 
+public import New.PoincareMap.Data.BesselLocalBounds
 public import New.NumberTheory.Fields.FrequencySums
 public import New.PoincareMap.Data.Box.BoxMeasurability
 public import New.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.BesselFiniteDepth
@@ -20,17 +21,19 @@ Fourier transform. Its bounds control the weighted sums of heads in the sieve.
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open NumberField ENNReal Finset Fintype MeasureTheory Measure Real AddSubgroup Matrix ComplexOrder
   SemilocalField Complex
 
 /-- The character `S.selfDualChar` is `x ↦ ψ_f(-x / ϖ)`, where `ψ_f = ψf E` is the standard
 character of the finite adeles and `ϖ = S.deltaE` generates the different of `E`. -/
-lemma selfDualChar_apply {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : Filling E 𝔰)
+lemma selfDualChar_apply {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : BesselSeriesData E 𝔰)
     (x : 𝔸f E) : S.selfDualChar x = ψf E (algebraMap E (𝔸f E) (-(S.deltaE : E)⁻¹) * x) := rfl
 
-variable {E : Type} [Field E] [CMType E] [WeilData E] {𝔰 : Shape} (S : Filling E 𝔰)
+variable {E : Type} [Field E] [CMType E] [WeilData E] {𝔰 : Shape} (S : BesselSeriesData E 𝔰)
   (T : Finset (FinPlace E)) [T.StarStable]
 
 section
@@ -535,7 +538,7 @@ lemma lowerSemicontinuousAt_entryDensity (K : S.IsGlobalSieveSystem T n J massBo
       h_lsc _ ((ofReal_lt_ofReal_iff_of_nonneg hy_nonneg).2 hy)
 
 /-- Poisson summation in the entry `i ≤ n`. Let `S` satisfy the standing hypotheses
-(`IsAdmissible`). Let `J` be the densities of a sieve system of length `n` with weights `Λ` and
+(`HasLevelAndSizeBounds`). Let `J` be the densities of a sieve system of length `n` with weights `Λ` and
 decay `β`, summed to at most `ε` over nonzero frequencies (`BoundsDecay`), and let the elements of
 `A` be integral off `T`. The head `scaledHead T p 1` has first entries `p` and later entries `1`,
 with the entry `a` scaled at the infinite place `v` by `frameScaleSq v a = κ_v ^ (2 (ϱ - a)) / N`.
@@ -544,7 +547,7 @@ with entries in `A` and a common last entry. Up to the constant `poissonConst i 
 frameScaleSq v i ^ 2`, with `volÔ E` the volume of the integral finite adeles, the frequency `0`
 gives the sum of `J i` over all pairs of heads of length `i`, and the other frequencies give at most
 `ε` times the squared sum of the weights of these heads. -/
-lemma densitySum_succ_le [S.IsAdmissible] (hA : ∀ t ∈ A, (t : E) ∈ ratIntegralOff T)
+lemma densitySum_succ_le [S.HasLevelAndSizeBounds] (hA : ∀ t ∈ A, (t : E) ∈ ratIntegralOff T)
     (K : S.IsGlobalSieveSystem T n J massBound Λ β) (hβ : S.BoundsDecay T β ε) {i : ℕ}
     (hi : i ≤ n) :
     S.densitySum T A J (i + 1) ≤ S.poissonConst i *
@@ -577,7 +580,7 @@ at `T`) is a unit. Let `β` sum to at most `ε` over nonzero frequencies (`Bound
 inverses of `M` and of the elements of `A` be integral off `T`. At two heads with different entries
 `t`, `s` at position `i < n`, the frequency comes from the nonzero `T`-integer
 `(1 / t - 1 / s) / M`, so the real part of `J (i + 1)` is at most `ε` times the two weights. -/
-lemma re_le_of_last_entries_ne [S.IsAdmissible]
+lemma re_le_of_last_entries_ne [S.HasLevelAndSizeBounds]
     (hA : ∀ t ∈ A, ((t⁻¹ : Eˣ) : E) ∈ ratIntegralOff T)
     (hM_inv : (S.M : E)⁻¹ ∈ ratIntegralOff T) (K : S.IsGlobalSieveSystem T n J massBound Λ β)
     (hβ : S.BoundsDecay T β ε) (hΛ : ∀ (i : ℕ) (p : GlobalHead T), 0 ≤ Λ i p) {i : ℕ} (hi : i < n)
@@ -617,7 +620,7 @@ level `M = S.M` and of the elements of `A` be integral off `T`. For `i ≤ n`, s
 `J i` over the pairs of heads of length `i` with entries in `A`. The pairs with equal last entries
 give `densitySum T A J i`, by definition, and the others give at most `ε` times the squared sum of
 the weights. -/
-lemma re_sum_sum_le_densitySum_add [S.IsAdmissible]
+lemma re_sum_sum_le_densitySum_add [S.HasLevelAndSizeBounds]
     (hA : ∀ t ∈ A, ((t⁻¹ : Eˣ) : E) ∈ ratIntegralOff T)
     (hM_inv : (S.M : E)⁻¹ ∈ ratIntegralOff T) (K : S.IsGlobalSieveSystem T n J massBound Λ β)
     (hβ : S.BoundsDecay T β ε) (hε : 0 ≤ ε) (hΛ : ∀ (i : ℕ) (p : GlobalHead T), 0 ≤ Λ i p) {i : ℕ}
@@ -655,7 +658,7 @@ lemma re_sum_sum_le_densitySum_add [S.IsAdmissible]
 Poisson summation, each sum of densities is at most the one before plus an error from the nonzero
 frequencies and from the pairs of heads with different last entries; each part of the error is at
 most `ε` times the squared sum of the weights. -/
-lemma densitySum_succ_le_mul_densitySum_add [S.IsAdmissible]
+lemma densitySum_succ_le_mul_densitySum_add [S.HasLevelAndSizeBounds]
     (hA : ∀ t ∈ A, (t : E) ∈ ratIntegralOff T ∧ ((t⁻¹ : Eˣ) : E) ∈ ratIntegralOff T)
     (hM_inv : (S.M : E)⁻¹ ∈ ratIntegralOff T) (K : S.IsGlobalSieveSystem T n J massBound Λ β)
     (hβ : S.BoundsDecay T β ε) (hε : 0 ≤ ε) (hΛ : ∀ (i : ℕ) (p : GlobalHead T), 0 ≤ Λ i p) {i : ℕ}
@@ -672,7 +675,7 @@ mass `J 0`) with weights `Λ` and decay `β` summed to at most `ε` (`BoundsDeca
 and `t`, `1 / t` for `t ∈ A` be integral off `T`. Let `Γ` bound the squared sums of the weights,
 relative to the constants of Poisson summation. Then the `i`-th sum of densities is at most the
 product of the first `i` constants times `massBound + 2 i Γ ε`. -/
-lemma densitySum_le [S.IsAdmissible]
+lemma densitySum_le [S.HasLevelAndSizeBounds]
     (hA : ∀ t ∈ A, (t : E) ∈ ratIntegralOff T ∧ ((t⁻¹ : Eˣ) : E) ∈ ratIntegralOff T)
     (hM_inv : (S.M : E)⁻¹ ∈ ratIntegralOff T) (K : S.IsGlobalSieveSystem T n J massBound Λ β)
     (hβ : S.BoundsDecay T β ε) (hε : 0 ≤ ε) (hΛ : ∀ (i : ℕ) (p : GlobalHead T), 0 ≤ Λ i p) {Γ : ℝ}
@@ -694,10 +697,10 @@ section
 
 omit [WeilData E]
 
-/-- Under the standing hypotheses `IsAdmissible`, each scale
+/-- Under the standing hypotheses `HasLevelAndSizeBounds`, each scale
 `frameScaleSq v a = κ_v ^ (2 (ϱ - a)) / N`, where κ_v is the real number `realM v`, is at most
 `|realM v| ^ (2 ϱ) / N`. -/
-lemma frameScaleSq_le_realM_pow [S.IsAdmissible] (v : InfinitePlace E) (a : ℕ) :
+lemma frameScaleSq_le_realM_pow [S.HasLevelAndSizeBounds] (v : InfinitePlace E) (a : ℕ) :
     S.frameScaleSq v a ≤ |S.realM v| ^ (2 * 𝔰.ϱ) / S.N := by
   rw [frameScaleSq, ← pow_abs_two_mul]
   gcongr
@@ -726,7 +729,7 @@ private noncomputable def frequencyScaleBound (v : InfinitePlace E) : ℝ :=
 
 /-- The inverse norm of the frequency scale at `v` is bounded by the scale with `a = 0`
 and inverse norm of `c` equal to `|realM v| / M`. -/
-private lemma inv_norm_div_frameScaleSq_le [S.IsAdmissible] (v : InfinitePlace E) (a : ℕ)
+private lemma inv_norm_div_frameScaleSq_le [S.HasLevelAndSizeBounds] (v : InfinitePlace E) (a : ℕ)
     {c : ℂ} (hc : ‖c‖⁻¹ ≤ |S.realM v| / S.M) :
     ‖c / S.frameScaleSq v a‖⁻¹ ≤ S.frequencyScaleBound v := by
   have h_pos : 0 < S.frameScaleSq v a := S.frameScaleSq_pos v a
@@ -753,7 +756,7 @@ omit [T.StarStable] in
 /-- If `B ≥ 1` bounds the inverse frequency scales at all infinite places, summing the product
 decay over nonzero `T`-integers costs a factor `(b B²)³` at each infinite place, in addition to
 the constants in the product decay. -/
-private lemma boundsDecay_prod_of_frequencyScaleBound_le [S.IsAdmissible] {B : ℝ} (hB : 1 ≤ B)
+private lemma boundsDecay_prod_of_frequencyScaleBound_le [S.HasLevelAndSizeBounds] {B : ℝ} (hB : 1 ≤ B)
     (hle : ∀ v : InfinitePlace E, S.frequencyScaleBound v ≤ B) :
     S.BoundsDecay T
       (fun ξ : (InfinitePlace E → ℂ) × LocProd T ↦
@@ -782,13 +785,13 @@ private lemma boundsDecay_prod_of_frequencyScaleBound_le [S.IsAdmissible] {B : �
   simp only [decayConst, frequencyScaleBound, prod_mul_distrib, prod_const, card_univ, mul_pow]
   exact le_of_eq (by ring)
 
-private lemma frequencyScaleBound_le_pow [S.IsAdmissible] (v : InfinitePlace E) :
+private lemma frequencyScaleBound_le_pow [S.HasLevelAndSizeBounds] (v : InfinitePlace E) :
     S.frequencyScaleBound v ≤ (S.b ^ 23) ^ (2 * 𝔰.ϱ + 1) := by
   have hMN : 0 < S.M * S.N := by simp [Nat.pos_iff_ne_zero, Nat.Prime.ne_zero, S.N_prime.ne_zero]
   unfold frequencyScaleBound
   grw [div_le_self (by positivity) (mod_cast hMN), S.abs_realM_le]
 
-private lemma frequencyDecayFactor_pow_le [S.IsAdmissible] :
+private lemma frequencyDecayFactor_pow_le [S.HasLevelAndSizeBounds] :
     (S.b ^ (2000 * 𝔰.n ^ 9) * (S.b * ((S.b ^ 23) ^ (2 * 𝔰.ϱ + 1)) ^ 2) ^ 3) ^ numInfPlaces E *
         S.b ^ (𝔰.n ^ 9 * numInfPlaces E) ≤
       S.b ^ (2002 * 𝔰.n ^ 9 * numInfPlaces E) := by
@@ -807,20 +810,6 @@ private lemma frequencyDecayFactor_pow_le [S.IsAdmissible] :
     _ ≤ (S.b ^ (2001 * 𝔰.n ^ 9)) ^ numInfPlaces E * S.b ^ (𝔰.n ^ 9 * numInfPlaces E) :=
       mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) h_factor _) (by positivity)
     _ = _ := by rw [← pow_mul, ← pow_add]; congr 1; ring
-
-omit [T.StarStable] in
-/-- The product decay estimate with the uniform scale bound supplied by admissible filling data. -/
-lemma boundsDecay_prod [S.IsAdmissible] :
-    S.BoundsDecay T
-      (fun ξ : (InfinitePlace E → ℂ) × LocProd T ↦
-        (∏ v : InfinitePlace E, 𝔰.scaledVolumeRatio * S.b ^ (2000 * 𝔰.n ^ 9) *
-          dampedPower (𝔰.k - 𝔰.n ^ 7) ‖ξ.1 v‖⁻¹) * S.frequencyDecay T ξ.2)
-      (S.decayConst * S.b ^ (2002 * 𝔰.n ^ 9 * numInfPlaces E)) := by
-  intro a c hc X hX₀ hXT
-  have hB : 1 ≤ (S.b ^ 23) ^ (2 * 𝔰.ϱ + 1) := one_le_pow₀ (one_le_pow₀ S.one_le_b)
-  exact (S.boundsDecay_prod_of_frequencyScaleBound_le T hB S.frequencyScaleBound_le_pow
-    a c hc X hX₀ hXT).trans
-    (mul_le_mul_of_nonneg_left S.frequencyDecayFactor_pow_le S.decayConst_nonneg)
 
 end
 
@@ -872,11 +861,11 @@ section
 
 omit [WeilData E]
 
-/-- Let `S` satisfy the standing hypotheses (`IsAdmissible`), among them `1 ≤ |κ_v|` and
+/-- Let `S` satisfy the standing hypotheses (`HasLevelAndSizeBounds`), among them `1 ≤ |κ_v|` and
 `N ≤ b ^ (60 n)` for the prime `N = S.N`, the size parameter `b = S.b` and `n = ϱ + 1`. For `j ≤ ϱ`,
 the inverse of the product of the scales `frameScaleSq v a = κ_v ^ (2 (ϱ - a)) / N`, `a < j`, is at
 most `b ^ (60 n²)`. -/
-lemma inv_norm_prod_frameScaleSq_le [S.IsAdmissible] (v : InfinitePlace E) {j : ℕ} (hj : j ≤ 𝔰.ϱ) :
+lemma inv_norm_prod_frameScaleSq_le [S.HasLevelAndSizeBounds] (v : InfinitePlace E) {j : ℕ} (hj : j ≤ 𝔰.ϱ) :
     ‖(∏ a ∈ range j, S.frameScaleSq v a : ℂ)‖⁻¹ ≤ S.b ^ (60 * 𝔰.n ^ 2) :=
   calc
     _ = (S.N : ℝ) ^ j / ∏ a ∈ range j, |S.realM v| ^ (2 * (𝔰.ϱ - a)) := by simp [frameScaleSq]
@@ -901,7 +890,7 @@ lemma globalWeight_nonneg (i : ℕ) (p : GlobalHead T) : 0 ≤ S.globalWeight T 
 
 open scoped Classical in
 omit [T.StarStable] in
-/-- Let `S` satisfy the standing hypotheses (`IsAdmissible`), with size parameter `b = S.b` and
+/-- Let `S` satisfy the standing hypotheses (`HasLevelAndSizeBounds`), with size parameter `b = S.b` and
 `n = ϱ + 1`. The head `scaledHead T p 1` has first entries `p` and later entries `1`. The entry `a`
 is scaled at the infinite place `v` by `frameScaleSq v a = κ_v ^ (2 (ϱ - a)) / N`, where
 `κ_v = S.realM v` and `N = S.N`. Its weight (`globalWeight`) is a product over the products
@@ -910,7 +899,7 @@ chosen complex embedding inducing `v`, and let `c j v` be the product of the sca
 entries. There the factor is `max 1 ‖c j v * Φ v δ‖⁻¹ ^ n⁶` if `‖c j v * Φ v δ‖ ≤ b ^ (60 n²)`, and
 `0` otherwise. At `T` the factor is `[O : δ O] ^ (n⁶ / 2)` if `ratToPlaces T δ` lies in `O`, and `0`
 otherwise. Here `O` is the ring of integers of the product of the completions at `T`. -/
-lemma globalWeight_scaledHead [S.IsAdmissible] {A : Finset Eˣ} {i : ℕ} (p : Fin i → A) :
+lemma globalWeight_scaledHead [S.HasLevelAndSizeBounds] {A : Finset Eˣ} {i : ℕ} (p : Fin i → A) :
     let c (j : Fin i) (v : InfinitePlace E) : ℂ := ∏ a ∈ range (j + 1), S.frameScaleSq v a
     S.globalWeight T i (S.scaledHead T p 1) = ∏ j : Fin i,
       (∏ v : InfinitePlace E,
@@ -932,12 +921,12 @@ lemma globalWeight_scaledHead [S.IsAdmissible] {A : Finset Eˣ} {i : ℕ} (p : F
   rw [Finset.prod_comm, ← prod_mul_distrib]
 
 omit [T.StarStable] in
-/-- Let `S` satisfy the standing hypotheses (`IsAdmissible`), and let `p` be a head of length
+/-- Let `S` satisfy the standing hypotheses (`HasLevelAndSizeBounds`), and let `p` be a head of length
 `i ≤ ϱ` with entries in a finite set `A` of numbers integral off `T`. Suppose the weight
 (`globalWeight`) of `scaledHead T p 1`, the head with first entries `p` and later entries `1` read
 in the scaled frame, is not zero. Then the products of the first entries of `p` are integers of `E`
 of modulus at most `b ^ (120 n²)` at all infinite places. -/
-lemma isIntegral_headProduct_and_norm_le [S.IsAdmissible] {A : Finset Eˣ}
+lemma isIntegral_headProduct_and_norm_le [S.HasLevelAndSizeBounds] {A : Finset Eˣ}
     (hA : ∀ t ∈ A, (t : E) ∈ ratIntegralOff T) {i : ℕ} (hi : i ≤ 𝔰.ϱ) {p : Fin i → A}
     (hp : S.globalWeight T i (S.scaledHead T p 1) ≠ 0) (j : Fin i) :
     IsIntegral ℤ (headProduct p (j + 1)) ∧
@@ -961,7 +950,7 @@ lemma isIntegral_headProduct_and_norm_le [S.IsAdmissible] {A : Finset Eˣ}
       _ = _ := by ring
 
 omit [T.StarStable] in
-/-- The largest weight. Let `S` satisfy the standing hypotheses (`IsAdmissible`), and let `p` be a
+/-- The largest weight. Let `S` satisfy the standing hypotheses (`HasLevelAndSizeBounds`), and let `p` be a
 tuple of length `i ≤ ϱ` with entries integral off `T`. The head `scaledHead T p 1` has first entries
 `p` and later entries `1`, with the entry `a` scaled at the infinite place `v` by
 `frameScaleSq v a = κ_v ^ (2 (ϱ - a)) / N` (`κ_v = S.realM v`, `N = S.N`). Its weight
@@ -969,7 +958,7 @@ tuple of length `i ≤ ϱ` with entries integral off `T`. The head `scaledHead T
 `max 1 ‖δ‖⁻¹ ^ n⁶` or `0` at each infinite place and of `[O : δ O] ^ (n⁶ / 2)` or `0` at `T`, with
 `O` the integers at `T`. This weight is at most `b ^ (120 n⁸ f i)`. Here `b = S.b` is the size
 parameter, `n = ϱ + 1`, and `f` is the number of infinite places. -/
-lemma globalWeight_scaledHead_le [S.IsAdmissible] {A : Finset Eˣ}
+lemma globalWeight_scaledHead_le [S.HasLevelAndSizeBounds] {A : Finset Eˣ}
     (hA : ∀ t ∈ A, (t : E) ∈ ratIntegralOff T) {i : ℕ} (hi : i ≤ 𝔰.ϱ) (p : Fin i → A) :
     S.globalWeight T i (S.scaledHead T p 1) ≤ S.b ^ (120 * 𝔰.n ^ 8 * numInfPlaces E * i) := by
   classical
@@ -1006,7 +995,7 @@ omit [T.StarStable] in
 numbers integral off `T` is at most `b ^ (130 n⁹ f)`: the number of heads whose products are small
 integers, times the largest weight. Here `b = S.b` is the size parameter of the admissible filling
 data `S`, `n = ϱ + 1`, and `f` is the number of infinite places. -/
-lemma sum_globalWeight_le [S.IsAdmissible] {A : Finset Eˣ}
+lemma sum_globalWeight_le [S.HasLevelAndSizeBounds] {A : Finset Eˣ}
     (hA : ∀ t ∈ A, (t : E) ∈ ratIntegralOff T) {i : ℕ} (hi : i ≤ 𝔰.ϱ) :
     ∑ p : Fin i → A, S.globalWeight T i (S.scaledHead T p 1) ≤
       S.b ^ (130 * 𝔰.n ^ 9 * numInfPlaces E) := by
@@ -1039,7 +1028,7 @@ lemma sum_globalWeight_le [S.IsAdmissible] {A : Finset Eˣ}
 
 /-- For `i ≤ ϱ`, the product of the first `i` constants of Poisson summation is at least
 `b ^ (-100 n² f)`, with `f` the number of infinite places. -/
-lemma one_le_pow_mul_prod_poissonConst [S.IsAdmissible] {i : ℕ} (hi : i ≤ 𝔰.ϱ) :
+lemma one_le_pow_mul_prod_poissonConst [S.HasLevelAndSizeBounds] {i : ℕ} (hi : i ≤ 𝔰.ϱ) :
     1 ≤ S.b ^ (100 * 𝔰.n ^ 2 * numInfPlaces E) * ∏ a ∈ range i, S.poissonConst a := by
   -- Use `frameScaleSq v a ≤ b ^ (46 * ϱ)` and the value `(2 / rd) ^ f` of `volÔ E`.
   have hb : 1 ≤ S.b := S.one_le_b
@@ -1060,13 +1049,13 @@ lemma one_le_pow_mul_prod_poissonConst [S.IsAdmissible] {i : ℕ} (hi : i ≤ �
       exacts [(S.frameScaleSq_pos _ _).le, prod_pos fun v _ ↦ pow_pos (S.frameScaleSq_pos v _) 2]
 
 omit [T.StarStable] in
-/-- Let `S` satisfy the standing hypotheses `IsAdmissible`. Let `b = S.b`, `ϱ = 𝔰.ϱ`, `n = ϱ + 1`,
+/-- Let `S` satisfy the standing hypotheses `HasLevelAndSizeBounds`. Let `b = S.b`, `ϱ = 𝔰.ϱ`, `n = ϱ + 1`,
 and let `f` be the number of infinite places. Let `A` be a finite set of units of `E` integral off
 `T`, and let `i ≤ ϱ`. Sum, over heads `p` of length `i` with entries in `A`, the weight
 `globalWeight T i` of the head `scaledHead T p 1`. The square of this sum is at most
 `b ^ (400 n⁹ f)` times the product of the first `i` constants `poissonConst a` of Poisson
 summation. -/
-lemma sq_sum_globalWeight_le [S.IsAdmissible] {A : Finset Eˣ}
+lemma sq_sum_globalWeight_le [S.HasLevelAndSizeBounds] {A : Finset Eˣ}
     (hA : ∀ t ∈ A, (t : E) ∈ ratIntegralOff T) {i : ℕ} (hi : i ≤ 𝔰.ϱ) :
     (∑ p : Fin i → A, S.globalWeight T i (S.scaledHead T p 1)) ^ 2 ≤
       S.b ^ (400 * 𝔰.n ^ 9 * numInfPlaces E) * ∏ a ∈ range i, S.poissonConst a := by
@@ -1107,8 +1096,10 @@ of Poisson summation times the sum of the product of the bounds for the masses a
 At `T` they are `y p t`; at the infinite place `v` they are `x v p t`, with the entry `i` scaled by
 `frameScaleSq v i = κ_v ^ (2 (ϱ - i)) / N`, where `κ_v = S.realM v`. The constants are `poissonConst
 i = volÔ E / ∏ v, frameScaleSq v i ^ 2`, with `volÔ E` the volume of the integral finite adeles, and
-`decayConst = ∏ v, scaledVolumeRatio * (|κ_v| ^ (2 ϱ + 1) / (M N)) ^ (k - n⁷)`. -/
-theorem sieve [S.IsAdmissible] {A : Finset Eˣ}
+`decayConst = ∏ v, scaledVolumeRatio * (|κ_v| ^ (2 ϱ + 1) / (M N)) ^ (k - n⁷)`.
+The former name `sieve` denoted this bound on the sum of the sieve forms. -/
+theorem re_sum_bandLimit_mul_sieveForm_le [S.HasLevelAndSizeBounds]
+    (h_bessel_bounds : S.HasBesselLocalBounds) {A : Finset Eˣ}
     (hA : ∀ t ∈ A, (t : E) ∈ ratIntegralOff T ∧ ((t⁻¹ : Eˣ) : E) ∈ ratIntegralOff T)
     (hM_inv : (S.M : E)⁻¹ ∈ ratIntegralOff T)
     {J_T : ℕ → (ℕ → (LocProd T)ˣ) → (ℕ → (LocProd T)ˣ) → ℂ} {mass_T : ℝ} {U : Finset Eˣ}
@@ -1146,7 +1137,7 @@ theorem sieve [S.IsAdmissible] {A : Finset Eˣ}
   have K : S.IsGlobalSieveSystem T 𝔰.ϱ J massBound (S.globalWeight T) fun ξ ↦
       (∏ v, 𝔰.scaledVolumeRatio * S.b ^ (2000 * 𝔰.n ^ 9) * dampedPower (𝔰.k - 𝔰.n ^ 7) ‖ξ.1 v‖⁻¹) *
         S.frequencyDecay T ξ.2 :=
-    hJ_T.pi fun v ↦ (S.besselSystem v).hasLocalBounds.1
+    hJ_T.pi fun v ↦ (h_bessel_bounds v).1
   have hx (v : InfinitePlace E) (p : Fin 𝔰.ϱ → A) (t : Eˣ) :
       (·.1 v) ∘ S.scaledHead T p t = x v p t := rfl
   have hy (p : Fin 𝔰.ϱ → A) (t : Eˣ) : (·.2) ∘ S.scaledHead T p t = y p t := by
@@ -1177,4 +1168,4 @@ theorem sieve [S.IsAdmissible] {A : Finset Eˣ}
       grw [len_le, hε]
     _ = _ := by ring
 
-end New.Filling
+end New.BesselSeriesData

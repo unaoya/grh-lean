@@ -17,9 +17,11 @@ open ENNReal Finset
 
 attribute [local instance low] Fintype.ofFinite
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 
-namespace Filling
+namespace BesselSeriesData
+
+open New.Filling
 
 section
 
@@ -35,7 +37,7 @@ noncomputable def secondMoment (A : S.Classes → S.ResidueGL → S.Classes → 
 
 /-- The sum, over classes `c`, `c'`, reductions `s ∈ Ω` and submodules `Λ`, of the squared norm of
 the block over `(c, s, c')` of the terms `γ` of `T` with `New.link γ = Λ`, for the cut Bessel
-function. It takes values in `ℝ≥0∞` and, unlike `New.Filling.secondMoment`, is not divided by
+function. It takes values in `ℝ≥0∞` and, unlike `New.BesselSeriesData.secondMoment`, is not divided by
 `ν²`. -/
 noncomputable def linkSecondMoment (T : Set (S.G E)) (Ω : Set S.ResidueGL) : ℝ≥0∞ :=
   ∑' (c : S.Classes) (c' : S.Classes) (s : Ω)
@@ -44,7 +46,7 @@ noncomputable def linkSecondMoment (T : Set (S.G E)) (Ω : Set S.ResidueGL) : �
 
 /-- The blocks (sums of amplitudes over two classes and a reduction) of a set `T` of rational
 elements are the sums of the blocks of `T ∩ Uᶜ` and of `T ∩ U`. -/
-lemma amplitudeSum_eq_inter_compl_add_inter [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+lemma amplitudeSum_eq_inter_compl_add_inter [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
     (T U : Set (S.G E)) {side : FullOrCut} :
     S.amplitudeSum side T = S.amplitudeSum side (T ∩ Uᶜ) + S.amplitudeSum side (T ∩ U) := by
   funext c s c'
@@ -78,6 +80,6 @@ lemma secondMoment_eq_sum_secondMoment_singleton {V : Type} [NormedAddCommGroup 
   rw [secondMoment, sum_comm_cycle]
   congr!
 
-end Filling
+end BesselSeriesData
 
 end New

@@ -1,6 +1,6 @@
 module
 
-public import New.PoincareMap.Terms.Contributing.Climbing
+public import New.PoincareMap.Terms.Contributing.BesselCharacterAgreement
 
 /-!
 # The structure of a term
@@ -60,9 +60,11 @@ lemma mem_colSpan_submatrix {F m n n' : Type} [Field F] [Fintype n] [Fintype n']
   have h_zero (a : n) (ha : a ∉ Set.range e) : extend e c 0 a = 0 := extend_apply' c _ a ha
   exact ⟨extend e c 0, h_zero, by rw [← h_sum _ h_zero, extend_comp he, mulVecLin_apply]⟩
 
-namespace Filling
+namespace BesselSeriesData
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰} {γ γ' : S.G E}
+open New.Filling
+
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰} {γ γ' : S.G E}
   {y : 𝔰.BesselIndex → E} {v : 𝔰.κ → E}
 
 /-! ### The sum of the two frames and its orthogonal complement -/
@@ -818,7 +820,7 @@ lemma CharsAgree.normOnePairOccursFrom_zero [HasPrimitiveRoot5040 E] (h_agree : 
   exact (h_agree.hasCellRank_of_add_finrank_eq (j := 0) h_disc
     (by simpa using isotropicSpan_eq_iff_finrank.1 h_span)).normOnePairOccursFrom
 
-end Filling
+end BesselSeriesData
 
 end New
 

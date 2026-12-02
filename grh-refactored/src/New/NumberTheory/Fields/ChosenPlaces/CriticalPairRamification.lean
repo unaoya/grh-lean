@@ -4,21 +4,15 @@ public import New.NumberTheory.Fields.CriticalPairs
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
 
 /-!
-# Chosen places for critical pairs
+# Ramification of the main pairs
 
-The place selection used for the critical character data.
+A main pair at the stage `1 ≤ j ≤ m` has tame part `ω^j` for `ω = D.chiMLocal`. The character
+is nontrivial precisely at the chosen places because its order there exceeds `m`.
 -/
 
 @[expose] public section
 
 namespace New.Data
-
-/-!
-## Lifts, ramified pairs, main pairs and regular families
-
-Valuations at `ι : ℂ ≃ ℚ̄_ℓ` are written as norms: `v_ι (y) ≥ -β_ℓ` reads `‖ι y‖ ≤ exp β` with
-`β = β_ℓ log ℓ`.
--/
 
 section FitTwists
 

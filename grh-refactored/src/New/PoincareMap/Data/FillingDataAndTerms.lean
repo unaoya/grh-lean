@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Reduction.DefiniteClassSums
+public import Lib.Adelic.Reduction.DefiniteClassSums -- shake: keep
 public import New.PoincareMap.RealPlace.Basic.BesselBasic
 
 /-!
@@ -11,18 +11,18 @@ planes) ⊕ `X₀ ⊕ E z`, with `X₀` definite of rank `k = |κ|` and `h(z, z)
 `New.Shape.Form.splitGram`, its indices are `New.Shape.BesselIndex`, and the frame
 `New.Shape.besselFrame` is `(e₁, …, e_ϱ, z)`.
 
-* `New.Filling`, `New.Filling.IsAdmissible`: the data with its size hypotheses, and the standing
+* `New.BesselSeriesData`, `New.BesselSeriesData.HasLevelAndSizeBounds`: the data with its size hypotheses, and the standing
   hypotheses.
-* `New.Filling.G`, `New.Filling.GFin`, `New.Filling.ResidueGL`: `U(V)` over a ring, over the finite
+* `New.BesselSeriesData.G`, `New.BesselSeriesData.GFin`, `New.BesselSeriesData.ResidueGL`: `U(V)` over a ring, over the finite
   adeles in the lattice basis, and the product of `GL` over the residue fields of the chosen places.
-* `New.Filling.ratToInf`, `New.Filling.ratToFin`, `New.Filling.reduction`: the maps to the infinite
+* `New.BesselSeriesData.ratToInf`, `New.BesselSeriesData.ratToFin`, `New.BesselSeriesData.reduction`: the maps to the infinite
   places (rescaled to `New.Shape.G₁`), to the finite adeles, and reduction.
-* `New.Filling.termsOver`, `New.Filling.amplitude`, `New.Filling.amplitudeSum`: the rational terms
+* `New.BesselSeriesData.termsOver`, `New.BesselSeriesData.amplitude`, `New.BesselSeriesData.amplitudeSum`: the rational terms
   over a block `(c, s, c')`, made of two classes and an element of `ResidueGL`; the amplitude of a
   term; and the sum of the amplitudes over a set `T` of terms. Divided by `unipotentCovolume`, this
   sum is the contribution of `T` to the block. Integrals over the quotients of G_∞ by the groups
   `classUnipotent c` are written with the cutoffs `classCutoff c`.
-* `New.Filling.Agrees`, `New.Filling.IsStable`, `New.Filling.termsOfLink`: the elements of
+* `New.BesselSeriesData.Agrees`, `New.BesselSeriesData.IsStable`, `New.BesselSeriesData.termsOfLink`: the elements of
   `ResidueGL` that respect the unipotent character, the stable sets of terms, and the terms of
   nonzero discriminant with a given link.
 
@@ -58,8 +58,9 @@ conjugate of a chosen place; M = p₀ p₁ is the product of the chosen places a
 the sense of `M_dvd_iff`.
 
 The remaining fields are size conditions on ϱ, k = |κ|, the degree, the root discriminant and the
-primes, many of them in terms of the real parameter `b`. They also require 5 ≤ N. -/
-structure Filling (E : Type) [Field E] [CMType E] (𝔰 : Shape) where
+primes, many of them in terms of the real parameter `b`. They also require 5 ≤ N.
+The former name `New.Filling` denoted the data for constructing the Bessel series. -/
+structure BesselSeriesData (E : Type) [Field E] [CMType E] (𝔰 : Shape) where
   /-- The rational prime N = π π̄. -/
   N : ℕ
   /-- The two primes p₀, p₁ whose product is the level M. -/
@@ -149,9 +150,11 @@ structure Filling (E : Type) [Field E] [CMType E] (𝔰 : Shape) where
   /-- With n = ϱ + 1: 10¹⁰ n⁴ ≤ n⁶, 3 n⁶ + 12 ≤ n⁷ and n⁷ ≤ k. -/
   pow_chain : 10 ^ 10 * 𝔰.n ^ 4 ≤ 𝔰.n ^ 6 ∧ 3 * 𝔰.n ^ 6 + 12 ≤ 𝔰.n ^ 7 ∧ 𝔰.n ^ 7 ≤ 𝔰.k
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : Filling E 𝔰)
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : BesselSeriesData E 𝔰)
 
-namespace Filling
+namespace BesselSeriesData
+
+open New.Filling
 
 export Core (numInfPlaces)
 
@@ -173,11 +176,11 @@ e_{k₀} is replaced by e_{k₀}/π̄ + z/N, with π = `piN`. -/
 abbrev latticeMiddle (R : Type) [CommRing R] : 𝔰.Form R := latticeMiddleGram 𝔰 (S.N : R)
 
 /-- For a commutative ring R with involution, the unitary group over R of the form made of ϱ
-hyperbolic pairs and the middle Gram matrix `New.Filling.ratMiddle` (standard basis). -/
+hyperbolic pairs and the middle Gram matrix `New.BesselSeriesData.ratMiddle` (standard basis). -/
 abbrev G (R : Type) [CommRing R] [StarRing R] : Subgroup (GL 𝔰.BesselIndex R) := (S.ratMiddle R).G
 
 /-- The unitary group over the finite adeles of E of the form made of ϱ hyperbolic pairs and the
-middle Gram matrix `New.Filling.latticeMiddle` (lattice basis). -/
+middle Gram matrix `New.BesselSeriesData.latticeMiddle` (lattice basis). -/
 abbrev GFin : Subgroup (GL 𝔰.BesselIndex (𝔸f E)) := (S.latticeMiddle (𝔸f E)).G
 
 /-- The product, over i = 0, 1 and the chosen places w above p_i, of the groups of invertible
@@ -311,7 +314,7 @@ lemma frameScaleProd_pos : 0 < S.frameScaleProd :=
 lemma basisScale_ne_zero (v : InfinitePlace E) : ∀ i : 𝔰.BesselIndex, S.basisScale v i ≠ 0 := by
   simp [basisScale, Nat.Prime.ne_zero]
 
-/-- The invertible diagonal complex matrix whose entries are the scales `New.Filling.basisScale` of
+/-- The invertible diagonal complex matrix whose entries are the scales `New.BesselSeriesData.basisScale` of
 the normalised basis at v. -/
 def basisScaleGL (v : InfinitePlace E) : GL 𝔰.BesselIndex ℂ :=
   diagGL fun i : 𝔰.BesselIndex ↦ Units.mk0 (S.basisScale v i) (S.basisScale_ne_zero v i)
@@ -441,7 +444,7 @@ def ratTriangle (y : InfinitePlace E → 𝔰.G₁) (a b : Fin (𝔰.ϱ + 1)) (v
   gramSchmidtMatrix (y v) a b * (S.basisScale v (𝔰.besselFrame a) / S.basisScale v
     (𝔰.besselFrame b))
 
-/-- The points `y` for which all entries of `New.Filling.ratTriangle y` above the diagonal lie in
+/-- The points `y` for which all entries of `New.BesselSeriesData.ratTriangle y` above the diagonal lie in
 `D`. -/
 def reducedPoints (D : Set (InfinitePlace E → ℂ)) : Set (InfinitePlace E → 𝔰.G₁) :=
   {y : InfinitePlace E → 𝔰.G₁ | ∀ a b : Fin (𝔰.ϱ + 1), a < b → S.ratTriangle y a b ∈ D}
@@ -480,7 +483,7 @@ def besselFn (y : InfinitePlace E → 𝔰.G₁) (i : S.BesselCoord) : ℂ :=
   ∏ v : InfinitePlace E, (S.besselSystem v).besselFn side (y v) (i v)
 
 /-- For a side, rational γ and y in G_∞, the tensor W(y) ⊗ W(γ⁻¹y)^*, with coordinates W_i(y)
-conj(W_j(γ⁻¹y)). Here W is the Bessel vector `New.Filling.besselFn` of that side. -/
+conj(W_j(γ⁻¹y)). Here W is the Bessel vector `New.BesselSeriesData.besselFn` of that side. -/
 def besselKernel (γ : S.G E) (y : InfinitePlace E → 𝔰.G₁) :
     EuclideanSpace ℂ (S.BesselCoord × S.BesselCoord) :=
   WithLp.toLp 2 fun i ↦ S.besselFn side y i.1 * star (S.besselFn side ((S.ratToInf γ)⁻¹ * y) i.2)
@@ -520,8 +523,9 @@ def tailScale : ℝ := S.b ^ (𝔰.k * numInfPlaces E / 4 : ℝ)
 
 /-- The standing hypotheses: `sourceLevel` is the preimage of K(M), `reduction` is onto, and size
 inequalities hold between b, M and ϖ, κ_v, N, the constant `scaledSiegelConst`, the second moments,
-the number of Bessel coordinates and an index. -/
-class IsAdmissible : Prop where
+the number of Bessel coordinates and an index.
+The former name `IsAdmissible` denoted the level and size hypotheses for the Bessel series. -/
+class HasLevelAndSizeBounds : Prop where
   /-- The level is the preimage in U(X₀) of the principal congruence subgroup K(M). -/
   sourceLevel_eq : S.sourceLevel = S.principalLevel.comap S.inclHFin
   /-- Reduction at the chosen places maps `latticeStabilizer` onto `ResidueGL`. -/
@@ -669,7 +673,7 @@ def classFixerCutoff (c : S.Classes) : (InfinitePlace E → 𝔰.G₁) → ENNRe
   (S.exists_cutoff_classUnipotent ((S.classUnipotent₀ c).subgroupOf (S.classUnipotent c))).choose
 
 /-- The function β_c at the infinite places: a chosen cutoff for 𝖴⁰_c(M) times the indicator
-`New.Filling.reducedIndicator` of the reduced points. The properties of the first factor are
+`New.BesselSeriesData.reducedIndicator` of the reduced points. The properties of the first factor are
 stated in `classFixerCutoff_spec`. -/
 @[irreducible]
 def classCutoff (c : S.Classes) : (InfinitePlace E → 𝔰.G₁) → ENNReal :=
@@ -763,7 +767,7 @@ entries just above the diagonal in the frame block of u. -/
 def unipotentChar (u : S.GFin) : ℂ := S.selfDualChar (S.ideleM⁻¹.val * simpleRootSum u)
 
 /-- The element s of `ResidueGL` agrees: integral u, u' ∈ 𝖴 whose reductions satisfy ū s = s ū' have
-the same value of `New.Filling.unipotentChar`. -/
+the same value of `New.BesselSeriesData.unipotentChar`. -/
 def Agrees (s : S.ResidueGL) : Prop :=
   ∀ u u' : S.latticeStabilizer, u.val ∈ besselU → u'.val ∈ besselU →
     S.reduction u * s = s * S.reduction u' → S.unipotentChar u = S.unipotentChar u'
@@ -778,9 +782,9 @@ def IsStable (T : Set (S.G E)) : Prop :=
 def termsOfLink (Λ : Submodule E (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → E)) : Set (S.G E) :=
   {γ : S.G E | S.termDisc γ ≠ 0 ∧ link γ = Λ}
 
-export IsAdmissible (one_le_abs_realM abs_realM_le N_le)
+export HasLevelAndSizeBounds (one_le_abs_realM abs_realM_le N_le)
 
-end Filling
+end BesselSeriesData
 
 end New
 

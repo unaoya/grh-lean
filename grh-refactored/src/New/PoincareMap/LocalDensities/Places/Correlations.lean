@@ -34,7 +34,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.Spanning.MainTerm.EnergyEstimate` for related work.
+See `New.PoincareMap.MainTerm.OpenCellMoment` for the global estimate.
 -/
 
 @[expose] public section

@@ -16,6 +16,30 @@ public import New.ThetaLift.Chain.SchurJetGauge
 
 @[expose] public section
 
+namespace New
+
+open Fact Finset Real Polynomial SiegelWeil Gf Parameters Kernel
+
+/-- At a non-split prime, the normalized standard kernel raises valuations by the diagram bound
+with no height-one columns removed. -/
+theorem mem_raises_neg_divisibilityBound_of_standardData
+    {P : Parameters} {s p : ℕ} [Fact p.Prime] [PadicPlace p]
+    {n n' : Type} [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
+    {κ : P.Φ s → ℕ → ℕ} {e ea eb : P.Φ s → ℤ}
+    {K : Subgroup (Gf (P.E s) n)} {a b : AutChar (P.E s)}
+    {ψ ψ' : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}
+    (ha : a.HasWeight ea ψ) (hb : b.HasWeight eb ψ')
+    (hκ : IsLiftWeight n n' κ eb e) (hnonsplit : chiK P.d p ≠ 1)
+    {c : ℂ} (hc : ‖ιₚ c‖ ≤ 1)
+    {φ : ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')).finitePart}
+    (hφ : φ.val ∈ standardData ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')) 1) :
+    φ ∈ (thetaKernel hκ (c * P.jetScale s) ha hb K).raises 1 1
+      ((p : ℝ) ^ (-diagramDivisibilityAt P.d p (P.partner s p) κ (Fintype.card n') ∅)) := by
+  simpa only [diagramDivisibilityAt, eraseHeightOne_empty, sub_self, mul_zero, add_zero] using
+    (mem_raises_predictedDivisibility_factorialLoss (ha := ha) (hb := hb) (hκ := hκ) (K := K) hnonsplit hc hφ)
+
+end New
+
 namespace New.Data
 
 variable {P : Parameters} {D : Data P} {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
@@ -31,11 +55,11 @@ lemma mem_raises_neg_divisibilityBound (D : Data P) (hp_nonsplit : chiK P.d p �
     {j : ℕ} {φ : (D.homX j).finitePart} (hφ : φ.val ∈ standardData (D.homX j) 1) :
     φ ∈ (D.liftKernel ϑ j).raises 1 1 (p ^ (-D.divisibilityBound p j ∅)) := by
   have h_exponent : D.divisibilityBound p j ∅ =
-      predictedDivisibility P.d p (P.partner D.towerExp p) D.columnCount (D.n (j + 1)) -
-        directionJetFactorialLoss p D.f (D.n (j + 1)) (boxes D.columnCount (D.n (j + 1))) := by
-    simp [divisibilityBound, eraseHeightOne_empty]
-  simp_rw [h_exponent, ← card_X]
-  exact mem_raises_predictedDivisibility_factorialLoss hp_nonsplit norm_star_piMBar_le_one hφ
+      diagramDivisibilityAt P.d p (P.partner D.towerExp p) D.columnCount (Fintype.card (D.X (j + 1))) ∅ := by
+    rw [card_X]
+    rfl
+  rw [h_exponent, liftKernel]
+  exact mem_raises_neg_divisibilityBound_of_standardData _ _ _ hp_nonsplit norm_star_piMBar_le_one hφ
 
 end New.Data
 

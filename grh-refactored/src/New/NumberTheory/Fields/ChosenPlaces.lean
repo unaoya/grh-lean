@@ -136,6 +136,13 @@ degree one. -/
 lemma q_eq_levelPrime (hw : ↑(D.levelPrime i) ∈ w.asIdeal) : w.q = D.levelPrime i :=
   q_eq_of_modEq_one (D.levelPrime_modEq_one i) hw
 
+/-- At a finite place above the split level prime `p_i`, the residue field is `ℤ/p_iℤ`. -/
+noncomputable def levelPrimeResidueEquiv (hw : ↑(D.levelPrime i) ∈ w.asIdeal) :
+    ZMod (D.levelPrime i) ≃+* ResField w :=
+  let := Fintype.ofFinite (ResField w)
+  ZMod.ringEquivOfPrime _ (D.levelPrime_prime i) (by
+    rw [← Nat.card_eq_fintype_card, card_ResField, D.q_eq_levelPrime hw])
+
 lemma finite_isChosen : {w : FinPlace D.E | D.IsChosen w}.Finite := by
   simp [IsChosen, ← dvd_span_singleton, finite_factors]
 
@@ -147,11 +154,8 @@ lemma exists_chosenResidueNaturalGenerator (hw : D.IsChosen w) :
       ∃ hn : (n : ResField w) ≠ 0,
         ∀ u : (ResField w)ˣ, u ∈ Subgroup.zpowers (Units.mk0 (n : ResField w) hn) := by
   let p := D.levelPrime (D.chosenLevelPrimeIndex w)
-  have hp : p.Prime := D.levelPrime_prime _
-  let : Fact p.Prime := ⟨hp⟩
-  have h_card : Fintype.card (ResField w) = p := by
-    rw [← Nat.card_eq_fintype_card, card_ResField, D.q_eq_levelPrime (D.chosenLevelPrimeIndex_spec hw)]
-  let e := ZMod.ringEquivOfPrime (ResField w) hp h_card
+  let : Fact p.Prime := ⟨D.levelPrime_prime _⟩
+  let e := D.levelPrimeResidueEquiv (D.chosenLevelPrimeIndex_spec hw)
   obtain ⟨g, hg⟩ := IsCyclic.exists_generator (α := (ResField w)ˣ)
   let r := e.symm (g : ResField w)
   have hn : (r.val : ResField w) = (g : ResField w) := by
@@ -215,9 +219,14 @@ noncomputable def chosenResidueUnitChar (hw : D.IsChosen w) : (ResField w)ˣ →
     rw [← pow_eq_pow_iff_modEq, pow_add, D.chosenResidueDiscreteLog_spec,
       D.chosenResidueDiscreteLog_spec, D.chosenResidueDiscreteLog_spec]
 
+/-- On a residue unit, the character is the chosen complex root to its discrete logarithm. -/
+lemma chosenResidueUnitChar_apply (hw : D.IsChosen w) (u : (ResField w)ˣ) :
+    D.chosenResidueUnitChar hw u = D.chosenResidueComplexRoot ^ D.chosenResidueDiscreteLog hw u :=
+  rfl
+
 lemma chosenResidueUnitChar_apply_generator (hw : D.IsChosen w) :
     D.chosenResidueUnitChar hw (D.chosenResidueGenerator hw) = D.chosenResidueComplexRoot := by
-  change D.chosenResidueComplexRoot ^ D.chosenResidueDiscreteLog hw (D.chosenResidueGenerator hw) = _
+  rw [D.chosenResidueUnitChar_apply]
   calc
     _ = D.chosenResidueComplexRoot ^ (1 : ℕ) := by
       rw [pow_eq_pow_iff_modEq]
@@ -237,16 +246,16 @@ lemma orderOf_chiMLocalRoot (hw : D.IsChosen w) :
     · apply orderOf_dvd_iff_pow_eq_one.mpr
       apply MonoidHom.ext
       intro u
-      rw [MonoidHom.pow_apply, MonoidHom.one_apply]
-      change (D.chosenResidueComplexRoot ^ D.chosenResidueDiscreteLog hw u) ^
-        orderOf D.chosenResidueComplexRoot = 1
+      rw [MonoidHom.pow_apply, MonoidHom.one_apply, D.chosenResidueUnitChar_apply]
       rw [← pow_mul, mul_comm, pow_mul, pow_orderOf_eq_one, one_pow]
     · apply orderOf_dvd_iff_pow_eq_one.mpr
       simpa only [MonoidHom.pow_apply, MonoidHom.one_apply, D.chosenResidueUnitChar_apply_generator]
         using DFunLike.congr_fun (pow_orderOf_eq_one (D.chosenResidueUnitChar hw))
           (D.chosenResidueGenerator hw)
-  change orderOf (MulChar.mulEquivToUnitHom.symm (D.chosenResidueUnitChar hw)) = _
-  rw [MulEquiv.orderOf_eq, h_order, orderOf_chosenResidueComplexRoot]
+  calc
+    orderOf (D.chiMLocalRoot hw) = orderOf (D.chosenResidueUnitChar hw) :=
+      MulEquiv.orderOf_eq MulChar.mulEquivToUnitHom.symm _
+    _ = _ := h_order.trans D.orderOf_chosenResidueComplexRoot
 
 open scoped Classical in
 /-- The residue characters ω_w: at a chosen place the q₂-th power of the character

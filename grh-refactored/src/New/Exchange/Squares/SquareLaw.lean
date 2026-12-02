@@ -1,9 +1,9 @@
 module
 
-public import New.Exchange.MatchedFunctions.MatchingPartners
+public import New.Exchange.Squares.InvertibleCompletions
 
 /-!
-# The finite square law for theta lifts: special data, matched functions and Fourier form
+# The finite square law for theta lifts: block data and Fourier form
 
 This is linear algebra over a finite ring `R` with a multiplicative character `χ`, behind the
 commuting squares of theta lifts. A square law relates a function `L` on `a × n` matrices to a
@@ -35,7 +35,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.LowerBound.Exchange.OneSquare` and `New.LowerBound.Chain.ChainNorms` for related work.
+See `New.LowerBound.Exchange.OneSquare` and `New.LowerBound.ChainDeterminants.ChainGramForms` for related work.
 -/
 
 @[expose] public section
@@ -60,7 +60,7 @@ functions transform by `χ ∘ det`, and `∑ Ψ L' = c ∑ Φ L` for all matche
 sense of `New.AreMatched`. In the application `L x` and `L' y` are values of the two composites of
 theta lifts around a commuting square. -/
 structure SquareLaw [CommRing R] (χ : MulChar R ℂ) (σ : b ⊕ a ≃ n) (c : ℂ) (L : Matrix a n R → ℂ)
-    (L' : Matrix n b R → ℂ) where
+    (L' : Matrix n b R → ℂ) : Prop where
   /-- `L` transforms by `χ ∘ det` under left multiplication by invertible matrices. -/
   left_mul (k : GL a R) (x : Matrix a n R) : L (k.val * x) = χ k.val.det * L x
   /-- `L'` transforms by `χ ∘ det` under right multiplication by invertible matrices. -/
@@ -84,25 +84,24 @@ def nextDatum [CommRing R] [DecidableEq R]
   if y.toBlocks₂₂ = 1 ∧ y.toBlocks₂₁ = 0 then p (-y.toBlocks₁₁) / Fintype.card (Matrix n b R) else 0
 
 /-- The order of the basis of `n ⊕ a ⊕ b` that puts the block `a` first. -/
-def swapFirstTwo : a ⊕ n ⊕ b ≃ n ⊕ a ⊕ b :=
+def swapFirstTwo {a n b : Type*} : a ⊕ n ⊕ b ≃ n ⊕ a ⊕ b :=
   (sumAssoc a n b).symm.trans (((sumComm a n).sumCongr (Equiv.refl b)).trans (sumAssoc n a b))
 
 /-- A sum over matrices with rows `N ⊕ n` is a double sum over the two blocks of rows. -/
-lemma sum_eq_sum_fromRows (f : Matrix (N ⊕ n) a R → ℂ) :
+lemma sum_eq_sum_fromRows {A : Type*} [AddCommMonoid A] (f : Matrix (N ⊕ n) a R → A) :
     ∑ w : Matrix (N ⊕ n) a R, f w = ∑ y : Matrix N a R, ∑ z : Matrix n a R, f (fromRows y z) := by
-  have h_bij : Bijective fun w : Matrix N a R × Matrix n a R ↦ fromRows w.1 w.2 :=
-    ⟨fromRows_inj.uncurry, fun w ↦ ⟨(w.toRows₁, w.toRows₂), w.fromRows_toRows⟩⟩
-  exact (h_bij.sum_comp f).symm.trans (sum_prod_type _)
+  let e := (Equiv.sumArrowEquivProdArrow N n (a → R)).symm
+  exact (e.sum_comp f).symm.trans (sum_prod_type _)
 
 /-- A sum over matrices with columns `N ⊕ n` is a double sum over the two blocks of columns. -/
-lemma sum_eq_sum_fromCols (f : Matrix a (N ⊕ n) R → ℂ) :
+lemma sum_eq_sum_fromCols {A : Type*} [AddCommMonoid A] (f : Matrix a (N ⊕ n) R → A) :
     ∑ w : Matrix a (N ⊕ n) R, f w = ∑ z : Matrix a n R, ∑ y : Matrix a N R, f (fromCols y z) := by
-  have h_bij : Bijective fun w : Matrix a N R × Matrix a n R ↦ fromCols w.1 w.2 :=
-    ⟨fromCols_inj.uncurry, fun w ↦ ⟨(w.toCols₁, w.toCols₂), w.fromCols_toCols⟩⟩
-  exact (h_bij.sum_comp f).symm.trans (sum_prod_type_right _)
+  let e := (Equiv.piCongrRight (fun _ : a ↦ Equiv.sumArrowEquivProdArrow N n R)).trans
+    (Equiv.arrowProdEquivProdArrow a (fun _ ↦ N → R) (fun _ ↦ n → R))
+  exact (e.symm.sum_comp f).symm.trans (sum_prod_type_right _)
 
 /-- A sum over `(N ⊕ n) × (a ⊕ b)` matrices is a fourfold sum over the blocks. -/
-lemma sum_eq_sum_fromBlocks (f : Matrix (N ⊕ n) (a ⊕ b) R → ℂ) :
+lemma sum_eq_sum_fromBlocks {A : Type*} [AddCommMonoid A] (f : Matrix (N ⊕ n) (a ⊕ b) R → A) :
     ∑ w : Matrix (N ⊕ n) (a ⊕ b) R, f w =
       ∑ B : Matrix N b R, ∑ A : Matrix N a R, ∑ D : Matrix n b R, ∑ C : Matrix n a R,
         f (fromBlocks A B C D) := by
@@ -218,202 +217,6 @@ lemma SquareLaw.sum_eq_nextDatum [DecidableEq R] {χ : MulChar R ℂ} {c : ℂ}
         exact sum_congr rfl fun s _ ↦ by
           linear_combination p (-η) / card (Matrix n b R) * h_shear η s
 
-/-! ### The matched function of a function, and blocks of invertible matrices -/
-
-/-- The embedding `g ↦ g ⊕ 1` of `GL b R` in `GL n R`, in the order of the basis given by `e`. -/
-abbrev blockInlGL (e : b ⊕ a ≃ n) : GL b R →* GL n R :=
-  (reindexGL e).toMonoidHom.comp (blockGL (R := R).comp (MonoidHom.inl (GL b R) (GL a R)))
-
-omit [Fintype R] in
-lemma blockInlGL_sumEmpty (g : GL b R) : blockInlGL (sumEmpty b Empty) g = g := by
-  simp [Units.ext_iff, ← ext_iff]
-
-open scoped Classical in
-/-- The invertible completions whose last inverse rows are the given matrix. -/
-def lastRowsFibre (e : b ⊕ a ≃ n) (x : Matrix a n R) : Finset (GL n R) :=
-  Finset.univ.filter (fun γ ↦ invLastRows e γ = x)
-
-/-- Average the weighted values of `Ψ` over the invertible completions of the given rows.
-The empty fibre gives zero. Under the matching conditions all summands agree. -/
-def matchOf (χ : MulChar R ℂ) (e : b ⊕ a ≃ n) (Ψ : Matrix n b R → ℂ)
-    (x : Matrix a n R) : ℂ :=
-  (∑ γ ∈ lastRowsFibre e x, χ γ.val.det * Ψ (firstCols e γ)) / (lastRowsFibre e x).card
-
-variable {χ : MulChar R ℂ} {e : b ⊕ a ≃ n} {Φ Φ' : Matrix a n R → ℂ} {Ψ : Matrix n b R → ℂ}
-
-omit [DecidableEq a] [Fintype b] [DecidableEq b] in
-/-- Membership in the fibre is the defining equality of inverse rows. -/
-@[simp]
-lemma mem_lastRowsFibre {x : Matrix a n R} {γ : GL n R} :
-    γ ∈ lastRowsFibre e x ↔ invLastRows e γ = x := by
-  classical
-  simp [lastRowsFibre]
-
-omit [DecidableEq a] [Fintype b] [DecidableEq b] in
-/-- A nonzero value of the average has a nonempty fibre. -/
-lemma lastRowsFibre_nonempty_of_matchOf_ne_zero {x : Matrix a n R}
-    (hx : matchOf χ e Ψ x ≠ 0) : (lastRowsFibre e x).Nonempty := by
-  by_contra h_empty
-  exact hx (by simp [matchOf, Finset.not_nonempty_iff_eq_empty.1 h_empty])
-
-omit [Fintype R] in
-/-- If the rows `a` of `γ⁻¹` and `γ'⁻¹` agree, then the columns `b` of `γ'` are those of `γ`
-multiplied on the right by an invertible `h` with `det γ' = det γ * det h`. -/
-noncomputable def firstColumnTransition {γ γ' : GL n R}
-    (h_eq : invLastRows e γ = invLastRows e γ') : GL b R :=
-  have h_cols : firstCols e γ * (invFirstRows e γ * firstCols e γ') = firstCols e γ' :=
-    firstCols_mul_invFirstRows_mul e γ (by rw [h_eq, invLastRows_mul_firstCols])
-  have h_cols' : firstCols e γ' * (invFirstRows e γ' * firstCols e γ) = firstCols e γ :=
-    firstCols_mul_invFirstRows_mul e γ' (by rw [← h_eq, invLastRows_mul_firstCols])
-  { val := invFirstRows e γ * firstCols e γ'
-    inv := invFirstRows e γ' * firstCols e γ
-    val_inv := by rw [Matrix.mul_assoc, h_cols', invFirstRows_mul_firstCols]
-    inv_val := by rw [Matrix.mul_assoc, h_cols, invFirstRows_mul_firstCols] }
-
-omit [Fintype R] in
-/-- The transition changes the first columns and multiplies the determinant by its own
-determinant. -/
-lemma firstColumnTransition_spec {γ γ' : GL n R}
-    (h_eq : invLastRows e γ = invLastRows e γ') :
-    let h := firstColumnTransition h_eq
-    firstCols e γ' = firstCols e γ * h.val ∧ γ'.val.det = γ.val.det * h.val.det := by
-  have h_cols : firstCols e γ * (invFirstRows e γ * firstCols e γ') = firstCols e γ' :=
-    firstCols_mul_invFirstRows_mul e γ (by rw [h_eq, invLastRows_mul_firstCols])
-  have h_cols' : firstCols e γ' * (invFirstRows e γ' * firstCols e γ) = firstCols e γ :=
-    firstCols_mul_invFirstRows_mul e γ' (by rw [← h_eq, invLastRows_mul_firstCols])
-  let h : GL b R :=
-    { val := invFirstRows e γ * firstCols e γ'
-      inv := invFirstRows e γ' * firstCols e γ
-      val_inv := by rw [Matrix.mul_assoc, h_cols', invFirstRows_mul_firstCols]
-      inv_val := by rw [Matrix.mul_assoc, h_cols, invFirstRows_mul_firstCols] }
-  change firstCols e γ' = firstCols e γ * h.val ∧ γ'.val.det = γ.val.det * h.val.det
-  refine ⟨h_cols.symm, ?_⟩
-  let d : R := ((fromRows (invFirstRows e γ) (invLastRows e γ)).submatrix e.symm id).det
-  have h_one : d * γ.val.det = 1 := by
-    rw [det_fromRows_invLastRows, invFirstRows_mul_firstCols, det_one]
-  have h_mixed : d * γ'.val.det = h.val.det := by simp only [d, h, h_eq, det_fromRows_invLastRows]
-  linear_combination γ.val.det * h_mixed - γ'.val.det * h_one
-
-/-- The finite average gives a function matched to `Ψ` when `Ψ` has the support and
-character conditions. The character condition makes the weighted terms constant on each fibre.
-The matching function is obtained by a finite average. -/
-lemma areMatched_matchOf
-    (h_supp : ∀ y : Matrix n b R, Ψ y ≠ 0 → ∃ γ : GL n R, y = firstCols e γ)
-    (h_right_mul : ∀ (y : Matrix n b R) (h : GL b R), χ h.val.det * Ψ (y * h.val) = Ψ y) :
-    AreMatched ⊤ e χ (matchOf χ e Ψ) Ψ := by
-  classical
-  refine ⟨fun x hx ↦ ?_, fun y hy ↦ ?_, fun γ _ ↦ ?_⟩
-  · obtain ⟨γ, hγ⟩ := lastRowsFibre_nonempty_of_matchOf_ne_zero hx
-    exact ⟨γ, by simp [mem_intGL], (mem_lastRowsFibre.1 hγ).symm⟩
-  · simpa [mem_intGL] using h_supp y hy
-  · let fibre := lastRowsFibre e (invLastRows e γ)
-    have h_mem : γ ∈ fibre := by simp [fibre]
-    have h_card : (fibre.card : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Finset.card_pos.2 ⟨γ, h_mem⟩).ne'
-    have h_term (γ' : GL n R) (hγ' : γ' ∈ fibre) :
-        χ γ'.val.det * Ψ (firstCols e γ') = χ γ.val.det * Ψ (firstCols e γ) := by
-      have h_eq : invLastRows e γ = invLastRows e γ' := (mem_lastRowsFibre.1 hγ').symm
-      let h := firstColumnTransition h_eq
-      obtain ⟨h_cols, h_det⟩ := firstColumnTransition_spec h_eq
-      change firstCols e γ' = firstCols e γ * h.val at h_cols
-      change γ'.val.det = γ.val.det * h.val.det at h_det
-      rw [h_cols, h_det, map_mul, mul_assoc, h_right_mul]
-    change (∑ γ' ∈ fibre, χ γ'.val.det * Ψ (firstCols e γ')) / fibre.card = _
-    rw [Finset.sum_congr rfl h_term, Finset.sum_const, nsmul_eq_mul, mul_comm,
-      mul_div_cancel_right₀ _ h_card]
-
-omit [DecidableEq a] [Fintype b] [DecidableEq b] in
-/-- If `Φ` and `Φ'` are both matched with `Ψ` (`AreMatched ⊤ e χ`), then `Φ = Φ'`. Both vanish off
-the matrices `invLastRows e γ` (the rows `a` of `γ⁻¹`), for invertible `γ`. There both take the
-value `χ (det γ) * Ψ (firstCols e γ)`. -/
-lemma _root_.New.AreMatched.unique [DecidableEq R]
-    (hΦ : AreMatched ⊤ e χ Φ Ψ) (hΦ' : AreMatched ⊤ e χ Φ' Ψ) :
-    Φ = Φ' := by
-  funext x
-  by_cases hx : ∃ γ ∈ intGL n ⊤, x = invLastRows e γ
-  · obtain ⟨γ, hγ, rfl⟩ := hx
-    rw [hΦ.apply_eq γ hγ, hΦ'.apply_eq γ hγ]
-  · rw [of_not_not (mt (hΦ.supp_left x) hx), of_not_not (mt (hΦ'.supp_left x) hx)]
-
-omit [Fintype R] [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] in
-/-- Let `e : b ⊕ a ≃ n` split the index set `n` into `b` and `a`, let `Φ` be a function on `a × n`
-matrices and `Ψ` one on `n × b` matrices over `R`, and let `g` be invertible. Suppose that they are
-matched over all of `R` (the `⊤`): they vanish off the rows `a` of `γ⁻¹`, resp. the columns `b` of
-`γ`, for invertible `γ`, and there `Φ` is `χ (det γ)` times `Ψ`. Then `x ↦ c χ (det g) Φ (x g)` and
-`y ↦ c Ψ (g⁻¹ y)` are matched functions. -/
-lemma _root_.New.AreMatched.translate
-    (h_matched : AreMatched (⊤ : Subring R) e χ Φ Ψ) (c : ℂ) (g : GL n R) :
-    AreMatched (⊤ : Subring R) e χ (fun x : Matrix a n R ↦ c * χ g.val.det * Φ (x * g.val))
-      fun y : Matrix n b R ↦ c * Ψ (g⁻¹.val * y) := by
-  have h_rows (k γ : GL n R) : invLastRows e γ * k.val = invLastRows e (k⁻¹ * γ) := by
-    simp [← ext_iff, Matrix.mul_apply]
-  have h_cols (k γ : GL n R) : k.val * firstCols e γ = firstCols e (k * γ) := by
-    simp [← ext_iff, Matrix.mul_apply]
-  have h_mem_top (γ : GL n R) : γ ∈ intGL n (⊤ : Subring R) := by simp [mem_intGL]
-  refine ⟨fun x h_ne ↦ ?_, fun y h_ne ↦ ?_, fun γ _ ↦ ?_⟩
-  · obtain ⟨γ, -, hγ⟩ := h_matched.supp_left (x * g.val) (right_ne_zero_of_mul h_ne)
-    exact ⟨g * γ, h_mem_top _, by simpa [← hγ] using h_rows g⁻¹ γ⟩
-  · obtain ⟨γ, -, hγ⟩ := h_matched.supp_right (g⁻¹.val * y) (right_ne_zero_of_mul h_ne)
-    exact ⟨g * γ, h_mem_top _, by simp [← h_cols, ← hγ]⟩
-  · have h_det : γ.val.det = g.val.det * (g⁻¹ * γ).val.det := by simp [← det_mul]
-    rw [h_rows, h_cols, h_matched.apply_eq _ (h_mem_top _), h_det, map_mul]
-    ring
-
-omit [Fintype N] in
-/-- Let `k` be invertible. If `firstCols e k` has a left inverse `s` whose columns indexed by an
-injection `f` vanish, then the columns indexed by `f` of `invLastRows e k` form a matrix with a left
-inverse. -/
-lemma hasLeftInv_submatrix_invLastRows (k : GL n R) {s : Matrix b n R}
-    (hs : s * firstCols e k = 1) {f : N → n} (hf : Injective f) (h_zero : s.submatrix id f = 0) :
-    HasLeftInv ((invLastRows e k).submatrix id f) := by
-  -- The square matrix `P` with rows `s`, `invLastRows e k` has determinant inverse to `det k`. In
-  -- `P⁻¹ P = 1`, read at the columns `f`, the rows `s` of `P` contribute nothing.
-  let P : Matrix n n R := (fromRows s (invLastRows e k)).submatrix e.symm id
-  have h_det : P.det * k.val.det = 1 := by rw [det_fromRows_invLastRows, hs, det_one]
-  have h_inv : P⁻¹ * P = 1 := nonsing_inv_mul P (.of_mul_eq_one k.val.det h_det)
-  have h_entry (t : b) (j : N) : s t (f j) = 0 := ext_iff.2 h_zero t j
-  refine ⟨P⁻¹.submatrix f (e ∘ .inr), Matrix.ext fun i j ↦ ?_⟩
-  simpa [P, Matrix.mul_apply, ← e.sum_comp, h_entry, Matrix.one_apply, hf.eq_iff]
-    using ext_iff.2 h_inv (f i) (f j)
-
-/-- Let `e` split the index set `N ⊕ n` into `b` and `a` and let `k` be invertible. Consider the
-columns `b` of `k` (`firstCols e k`) and the rows `a` of `k⁻¹` (`invLastRows e k`). If the rows `N`
-of the former have a left inverse, so have the columns `n` of the latter, and likewise with `N` and
-`n` exchanged. -/
-lemma hasLeftInv_toCols_of_hasLeftInv_toRows (e : b ⊕ a ≃ N ⊕ n) (k : GL (N ⊕ n) R) :
-    (HasLeftInv (firstCols e k).toRows₁ → HasLeftInv (invLastRows e k).toCols₂) ∧
-    (HasLeftInv (firstCols e k).toRows₂ → HasLeftInv (invLastRows e k).toCols₁) := by
-  -- Extend the given left inverse `L` by zero to a left inverse `s` of `firstCols e k`. Stacking
-  -- `s` on `invLastRows e k` gives an invertible matrix with a zero block in the rows `s`, so the
-  -- columns of `invLastRows e k` under this block have a left inverse
-  -- (`hasLeftInv_submatrix_invLastRows`).
-  refine ⟨fun ⟨L, hL⟩ ↦ ?_, fun ⟨L, hL⟩ ↦ ?_⟩
-  · have h_ext : fromCols L (0 : Matrix b n R) * firstCols e k = 1 := by
-      simpa [← ext_iff, Matrix.mul_apply] using hL
-    have h_zero : (fromCols L (0 : Matrix b n R)).submatrix id Sum.inr = 0 := toCols₂_fromCols L 0
-    exact hasLeftInv_submatrix_invLastRows k h_ext Sum.inr_injective h_zero
-  · have h_ext : fromCols (0 : Matrix b N R) L * firstCols e k = 1 := by
-      simpa [← ext_iff, Matrix.mul_apply] using hL
-    have h_zero : (fromCols (0 : Matrix b N R) L).submatrix id Sum.inl = 0 := toCols₁_fromCols 0 L
-    exact hasLeftInv_submatrix_invLastRows k h_ext Sum.inl_injective h_zero
-
-omit [Fintype R] in
-/-- Let any two elements `r`, `s` of `R` be multiples of `(1 - ε) r + ε s` for some idempotent `ε`
-(the hypothesis `hR`), and let `e` split the index set `N ⊕ n` into `b` and `a`. If the rows `N` or
-the rows `n` of an `(N ⊕ n) × b` matrix `y` have a left inverse, then `y` is the block
-`firstCols e γ` of the columns `b` of an invertible matrix `γ`. -/
-lemma exists_eq_firstCols (hR : IsValuationPair (⊤ : Subring R)) (e : b ⊕ a ≃ N ⊕ n)
-    {y : Matrix (N ⊕ n) b R} (h_leftInv : HasLeftInv y.toRows₁ ∨ HasLeftInv y.toRows₂)
-    (ops : Option (ValuationPairOps (⊤ : Subring R)) := none) :
-    ∃ γ : GL (N ⊕ n) R, y = firstCols e γ := by
-  obtain ⟨M, hM⟩ : HasLeftInv y := by
-    obtain ⟨M, hM⟩ | ⟨M, hM⟩ := h_leftInv
-    · exact ⟨fromCols M 0, by simpa [← ext_iff, Matrix.mul_apply] using hM⟩
-    · exact ⟨fromCols 0 M, by simpa [← ext_iff, Matrix.mul_apply] using hM⟩
-  have h_prim : IsPrimitiveMatrix ⊤ y := ⟨fun _ _ ↦ trivial, M, fun _ _ ↦ trivial, hM⟩
-  cases ops with
-  | none => simpa [mem_intGL] using (hR.exists_firstCols_iff e).2 h_prim
-  | some split => simpa [mem_intGL] using (split.exists_firstCols_iff e).2 h_prim
-
 end New.Exchange
 
 end SquareLaw
@@ -466,11 +269,11 @@ lemma matrixFourier_nextDatum_fromBlocks {R a b n : Type} [CommRing R] [Fintype 
 def nextDatumFourierFactor {R : Type} [CommRing R] [Fintype R] [DecidableEq R]
     (N T : Type) [Fintype N] [DecidableEq N] [Fintype T] [DecidableEq T]
     (ψ : AddChar R ℂ) (χ : MulChar R ℂ) : ℂ :=
-  matrixFourier ψ (fun d : Matrix T T R ↦ χ d.det) 1 * card (Matrix N T R)
+  matrixGaussConstant (a := T) ψ χ * card (Matrix N T R)
 
 /-- Let the additive character `ψ` and the multiplicative character `χ` of the finite ring `R` be
-primitive. There is `γ`, with `‖γ‖² = #R ^ (#T (#T + 2 #N))`, such that the following holds for all
-`p` and all `L` that transform by `χ ∘ det` on the left. Let `ι = inclMatrix R Sum.inl`, the
+primitive. The factor `γ` is the matrix Gauss sum of `χ ∘ det` times the number of `N × T`
+matrices, and `‖γ‖² = #R ^ (#T (#T + 2 #N))`. The identity holds for every `p` and every `L` that transform by `χ ∘ det` on the left. Let `ι = inclMatrix R Sum.inl`, the
 `(N ⊕ T) × N` matrix `(1; 0)` with the identity in the rows `N`, and evaluate `L` at `(ι x)`. The
 sum weighted by the Fourier transform of the conjugate of `nextDatum p` is `γ` times the sum
 weighted by `nextDatum` of the Fourier transform of the conjugate of `p`. -/
@@ -491,9 +294,7 @@ lemma nextDatumFourierFactor_spec {R : Type} [CommRing R] [Fintype R] [Decidable
   -- lives on `d = 1`. So `γ` is the Gauss sum `G` of `χ ∘ det` times the number of blocks `s`.
   let G := matrixGaussConstant (a := T) ψ χ
   obtain ⟨h_norm, h_fourier⟩ := matrixGaussConstant_spec (a := T) hψ hχ
-  have hG : matrixFourier ψ (fun d : Matrix T T R ↦ χ d.det) 1 = G := rfl
   dsimp only [nextDatumFourierFactor]
-  rw [hG]
   refine ⟨?_, fun {L} p h_left ↦ ?_⟩
   · have h_card : card (Matrix N T R) = card R ^ (card T * card N) := by
       simp [card_congr of.symm, pow_mul]
@@ -528,8 +329,9 @@ def squareLawFourierFactor {R : Type} [CommRing R] [Fintype R] [DecidableEq R]
   (nextDatumFourierFactor N T ψ χ)⁻¹
 
 /-- Let the additive character `ψ` and the multiplicative character `χ` of the finite ring `R` be
-primitive. There is `γ`, with `‖γ‖⁻² = #R ^ (#T (#T + 2 #N))`, such that the following holds for all
-`p`, `c`, `L` and `L'`. Split `N ⊕ (N ⊕ T) ⊕ T` into the middle block and the two outer blocks
+primitive. Here `γ` is the inverse of the matrix Gauss sum times the inverse of the number of
+`N × T` matrices, and `‖γ‖⁻² = #R ^ (#T (#T + 2 #N))`. The identity holds for every `p`, `c`,
+`L` and `L'`. Split `N ⊕ (N ⊕ T) ⊕ T` into the middle block and the two outer blocks
 (`swapFirstTwo`), and assume the square law: `L`, `L'` transform by `χ ∘ det` on the left, resp.
 right, and `∑ Ψ L' = c ∑ Φ L` whenever `Φ`, `Ψ` vanish off the outer rows of `k⁻¹`, resp. the middle
 columns of `k`, for invertible `k`, and there `Φ` is `χ (det k)` times `Ψ`. Evaluate `L'` at `y`

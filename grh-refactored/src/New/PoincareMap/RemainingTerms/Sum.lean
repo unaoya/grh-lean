@@ -11,15 +11,15 @@ Size, gain and count are combined: pairs of terms that do not lie in the same li
 at most `b ^ (-k f) 𝒟_id`, and pairs in the same link class gain the norm of the places at which the
 block meets.
 
-* `New.Filling.sum_termSize_mul_le`: sets of near pairs, one for each two classes, with
+* `New.BesselSeriesData.sum_termSize_mul_le`: sets of near pairs, one for each two classes, with
   `τ ^ (l + 6) D η ^ (-k) ≤ B` contribute at most `τ B` in all. Here `l` is the corank of the common
   lattice, the gain `η` is such that `(d η)²` is at most the product of the two gauges for the
   discriminant `d` of that lattice, and `D` bounds the second moments of both cell ranks.
-* `New.Filling.sum_termSize_mul_not_inSameLinkClass_le`: pairs with different links, or with equal
+* `New.BesselSeriesData.sum_termSize_mul_not_inSameLinkClass_le`: pairs with different links, or with equal
   links and `𝗀 = 0`, contribute at most `b ^ (-k f) 𝒟_id`.
-* `New.Filling.sum_termSize_mul_inSameLinkClass_le`: pairs with equal links and `𝗀 ≠ 0` over blocks
+* `New.BesselSeriesData.sum_termSize_mul_inSameLinkClass_le`: pairs with equal links and `𝗀 ≠ 0` over blocks
   that meet at places of total norm at least `z` contribute at most `(b ^ (2 f) / z) ^ k 𝒟_main`.
-* `New.Filling.secondMoment_remainingTerms_le`, `New.Filling.linkSecondMoment_le_of_le_meetNorm`:
+* `New.BesselSeriesData.secondMoment_remainingTerms_le`, `New.BesselSeriesData.linkSecondMoment_le_of_le_meetNorm`:
   the resulting bounds for the second moment of the remaining terms.
 
 Here `b = S.b` is the scale, `M = S.M` the congruence level, `k = 𝔰.k` and `n = 𝔰.n` are sizes of
@@ -55,10 +55,12 @@ spectral equidistribution for Siegel modular forms, 2012; Blomer, Density theore
 
 open ENNReal Fin Finset Module
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 /-- A term `γ` over the classes `c`, `c'` determines the reduction `s` of its block `(c, s, c')`. -/
-lemma eq_of_mem_termsOver {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
+lemma eq_of_mem_termsOver {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
     {c c' : S.Classes} {γ : S.G E} {s s' : S.ResidueGL}
     (h : γ ∈ S.termsOver c s c') (h' : γ ∈ S.termsOver c s' c') : s = s' := by
   obtain ⟨k : S.latticeStabilizer, rfl, hk : k.val = S.translateByClassReps c c' γ⟩ := h
@@ -68,30 +70,30 @@ lemma eq_of_mem_termsOver {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Fi
 /-- The common lattice of a near pair (two near representative terms over one block whose `s`
 agrees) has discriminant at least `1`. -/
 lemma IsNearPairOverAgreeingBlock.one_le_pairDiscriminant {E : Type} [Field E] [CMType E]
-    {𝔰 : Shape} {S : Filling E 𝔰} [HasPrimitiveRoot5040 E] {c c' : S.Classes} {q : S.G E × S.G E}
+    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E] {c c' : S.Classes} {q : S.G E × S.G E}
     (hq : S.IsNearPairOverAgreeingBlock c c' q) : 1 ≤ S.pairDiscriminant c c' q.1 q.2 := by
   obtain ⟨⟨-, h_cell⟩, ⟨-, h_cell'⟩, s, h_agrees, h_over, h_over'⟩ := hq
-  exact Filling.one_le_pairDiscriminant h_agrees h_over h_over' h_cell h_cell'
+  exact BesselSeriesData.one_le_pairDiscriminant h_agrees h_over h_over' h_cell h_cell'
 
 /-- For a near pair `(γ, γ')`, the square of the discriminant of the common lattice is at most
 `(2 / M) ^ (2 i f)` times the product of the two gauges, where `i` is the codimension in each link
 (`New.link`) of the intersection of the links, `M = S.M` is the congruence level and `f` is the
 number of infinite places. -/
 lemma IsNearPairOverAgreeingBlock.pairDiscriminant_sq_le {E : Type} [Field E] [CMType E]
-    {𝔰 : Shape} {S : Filling E 𝔰} [HasPrimitiveRoot5040 E]
+    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E]
     {c c' : S.Classes} {γ γ' : S.G E} (hq : S.IsNearPairOverAgreeingBlock c c' (γ, γ')) :
     S.pairDiscriminant c c' γ γ' ^ 2 ≤
       (2 / S.M) ^ (2 * S.linkCorank γ γ' * numInfPlaces E) *
         (S.levelGauge (S.cellRank γ) c c' γ * S.levelGauge (S.cellRank γ') c c' γ') := by
   obtain ⟨⟨-, h_cell⟩, ⟨-, h_cell'⟩, s, h_agrees, h_over, h_over'⟩ := hq
   simpa only [ite_self, Nat.cast_one, mul_one] using
-    Filling.pairDiscriminant_sq_le h_agrees (one_le_meetNorm s) h_over h_over' h_cell h_cell'
+    BesselSeriesData.pairDiscriminant_sq_le h_agrees (one_le_meetNorm s) h_over h_over' h_cell h_cell'
 
-/-- Let `S` be data of the filling theorem that satisfy the standing hypotheses `S.IsAdmissible`.
+/-- Let `S` be data of the filling theorem that satisfy the standing hypotheses `S.HasLevelAndSizeBounds`.
 Let `(γ, γ')` be a near pair over the classes `c`, `c'`. Its common lattice has corank at most `n³`
 and discriminant at most `S.discriminantBound = b ^ (n³ f)`. -/
 lemma IsNearPairOverAgreeingBlock.corank_le_and_pairDiscriminant_le {E : Type} [Field E] [CMType E]
-    {𝔰 : Shape} {S : Filling E 𝔰} [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
     {c c' : S.Classes} {γ γ' : S.G E} (hq : S.IsNearPairOverAgreeingBlock c c' (γ, γ')) :
     𝔰.k - finrank E (commonLink γ γ') ≤ 𝔰.n ^ 3 ∧
     S.pairDiscriminant c c' γ γ' ≤ S.discriminantBound := by
@@ -143,19 +145,19 @@ lemma IsNearPairOverAgreeingBlock.corank_le_and_pairDiscriminant_le {E : Type} [
 `S.boundedDiscNearPairs l c c'`, the set of near pairs of corank `l` and bounded discriminant, for
 `l` the corank of its common lattice. -/
 lemma IsNearPairOverAgreeingBlock.mem_boundedDiscNearPairs {E : Type} [Field E] [CMType E]
-    {𝔰 : Shape} {S : Filling E 𝔰} [HasPrimitiveRoot5040 E] [S.IsAdmissible] {c c' : S.Classes}
+    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {c c' : S.Classes}
     {γ γ' : S.G E} (hq : S.IsNearPairOverAgreeingBlock c c' (γ, γ')) :
     (γ, γ') ∈ S.boundedDiscNearPairs (𝔰.k - finrank E (commonLink γ γ')) c c' :=
   have h_rank : finrank E (commonLink γ γ') ≤ 𝔰.k :=
     (Submodule.finrank_le _).trans (by simp)
   ⟨hq, Nat.add_sub_cancel' h_rank, hq.corank_le_and_pairDiscriminant_le.right⟩
 
-/-- Let `S` be data of the filling theorem that satisfy the standing hypotheses `S.IsAdmissible`.
+/-- Let `S` be data of the filling theorem that satisfy the standing hypotheses `S.HasLevelAndSizeBounds`.
 Let `c`, `c'` be classes and `γ` a rational point of cell rank `j = S.cellRank γ` whose gauge
 `G = S.levelGauge j c c' γ` is positive. If the constant `S.cellRankSecondMoment j` is at most `D`,
 then the square of the size `S.termSize c c' γ` is at most `τ⁴ D / (n_p G ^ k)`. -/
-lemma termSize_sq_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
-    [S.IsAdmissible] {c c' : S.Classes} {γ : S.G E} {D : ℝ}
+lemma termSize_sq_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
+    [S.HasLevelAndSizeBounds] {c c' : S.Classes} {γ : S.G E} {D : ℝ}
     (h_gauge_pos : 0 < S.levelGauge (S.cellRank γ) c c' γ)
     (hD : S.cellRankSecondMoment (S.cellRank γ) ≤ D) :
     S.termSize c c' γ ^ 2 ≤
@@ -169,13 +171,13 @@ lemma termSize_sq_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling
 
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.univ in
-/-- Let `S` be data of the filling theorem that satisfy the standing hypotheses `S.IsAdmissible`.
+/-- Let `S` be data of the filling theorem that satisfy the standing hypotheses `S.HasLevelAndSizeBounds`.
 Let `(γ, γ')` be a near pair over the classes `c`, `c'` and `d` the discriminant of its common
 lattice `S.pairLattice`. Let `η > 0`. If `(d η)²` is at most the product of the two gauges and the
 constants `S.cellRankSecondMoment` of both cell ranks are at most `D`, then the product of the sizes
 `S.termSize` is at most `τ⁴ D η ^ (-k) d ^ (-k) / n_p`. -/
 lemma IsNearPairOverAgreeingBlock.termSize_mul_le {E : Type} [Field E] [CMType E]
-    {𝔰 : Shape} {S : Filling E 𝔰} [HasPrimitiveRoot5040 E] [S.IsAdmissible] {c c' : S.Classes}
+    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {c c' : S.Classes}
     {γ γ' : S.G E} (hq : S.IsNearPairOverAgreeingBlock c c' (γ, γ')) {η D : ℝ} (hη : 0 < η)
     (h_gain : (S.pairDiscriminant c c' γ γ' * η) ^ 2 ≤
       S.levelGauge (S.cellRank γ) c c' γ * S.levelGauge (S.cellRank γ') c c' γ')
@@ -203,14 +205,14 @@ lemma IsNearPairOverAgreeingBlock.termSize_mul_le {E : Type} [Field E] [CMType E
     _ ≤ (S.tailScale ^ 4 * D / S.pairCountScale) ^ 2 / ((d * η) ^ 2) ^ 𝔰.k := by gcongr
     _ = _ := by ring
 
-/-- Let `S` be data of the filling theorem that satisfy the standing hypotheses `S.IsAdmissible`.
+/-- Let `S` be data of the filling theorem that satisfy the standing hypotheses `S.HasLevelAndSizeBounds`.
 Let `(γ, γ')` be a near pair over the classes `c`, `c'`, whose common lattice `S.pairLattice` has
 corank `l = k - finrank E (commonLink γ γ')` and discriminant `d = S.pairDiscriminant c c' γ γ'`.
 Let `η > 0`. Suppose that `(d η)²` is at most the product of the two gauges, `D` bounds the
 constants `S.cellRankSecondMoment` of both cell ranks, and `τ ^ (l + 6) D η ^ (-k) ≤ B`. Then the
 product of the sizes `S.termSize` is at most `B d ^ (-k) / (τ ^ (l + 2) n_p)`. -/
 lemma IsNearPairOverAgreeingBlock.ofReal_termSize_mul_le {E : Type} [Field E] [CMType E]
-    {𝔰 : Shape} {S : Filling E 𝔰} [HasPrimitiveRoot5040 E] [S.IsAdmissible] {c c' : S.Classes}
+    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {c c' : S.Classes}
     {γ γ' : S.G E} (hq : S.IsNearPairOverAgreeingBlock c c' (γ, γ')) {η D B : ℝ} (hη : 0 < η)
     (h_gain : (S.pairDiscriminant c c' γ γ' * η) ^ 2 ≤
       S.levelGauge (S.cellRank γ) c c' γ * S.levelGauge (S.cellRank γ') c c' γ')
@@ -234,8 +236,8 @@ lemma IsNearPairOverAgreeingBlock.ofReal_termSize_mul_le {E : Type} [Field E] [C
   grw [← ofReal_mul' (by positivity), hq.termSize_mul_le hη h_gain hD hD', h_const]
 
 /-- The number `n³ + 1` of possible coranks is at most `τ = S.tailScale`. -/
-lemma cube_add_one_le_tailScale {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : Filling E 𝔰)
-    [S.IsAdmissible] : ((𝔰.n ^ 3 + 1 : ℕ) : ℝ) ≤ S.tailScale := by
+lemma cube_add_one_le_tailScale {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : BesselSeriesData E 𝔰)
+    [S.HasLevelAndSizeBounds] : ((𝔰.n ^ 3 + 1 : ℕ) : ℝ) ≤ S.tailScale := by
   have hb : 2 ≤ S.b := two_le_b
   calc
     _ = (𝔰.n : ℝ) ^ 3 + 1 := by norm_cast
@@ -243,14 +245,14 @@ lemma cube_add_one_le_tailScale {E : Type} [Field E] [CMType E] {𝔰 : Shape} (
     _ ≤ S.b ^ 4 := by grw [← two_mul, hb, ← pow_succ']
     _ ≤ S.tailScale := pow_le_tailScale (le_mul_of_le_of_one_le (by lia) NeZero.one_le)
 
-/-- Let `S` be data of the filling theorem that satisfy the standing hypotheses `S.IsAdmissible`.
+/-- Let `S` be data of the filling theorem that satisfy the standing hypotheses `S.HasLevelAndSizeBounds`.
 For all classes `c`, `c'` let `P c c'` be a set of near pairs over `c`, `c'`. Suppose that for each
 pair, with a common lattice of corank `l` and discriminant `d`, there are `η > 0` and `D` such that
 `(d η)²` is at most the product of the two gauges, `D` bounds the constants `S.cellRankSecondMoment`
 of both cell ranks, and `τ ^ (l + 6) D η ^ (-k) ≤ B`, where `τ = S.tailScale`, `k = 𝔰.k` and
 `B ≥ 0`. Then the products of the sizes `S.termSize` of the two terms add up to at most `τ B`. -/
-lemma sum_termSize_mul_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
-    [HasPrimitiveRoot5040 E] [S.IsAdmissible] (P : S.Classes → S.Classes → Set (S.G E × S.G E))
+lemma sum_termSize_mul_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
+    [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] (P : S.Classes → S.Classes → Set (S.G E × S.G E))
     (h_nearPair : ∀ c c' : S.Classes, ∀ q ∈ P c c', S.IsNearPairOverAgreeingBlock c c' q)
     {B : ℝ} (hB : 0 ≤ B)
     (h_gain : ∀ (c c' : S.Classes) (γ γ' : S.G E), (γ, γ') ∈ P c c' → ∃ η D : ℝ, 0 < η ∧
@@ -311,15 +313,15 @@ lemma sum_termSize_mul_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Fi
 
 /-- Two terms lie in the same link class if `𝗀 = S.termDisc` vanishes for neither and their links
 (`New.link`) are equal. -/
-def InSameLinkClass {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : Filling E 𝔰)
+def InSameLinkClass {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : BesselSeriesData E 𝔰)
     (γ γ' : S.G E) : Prop :=
   S.termDisc γ ≠ 0 ∧ S.termDisc γ' ≠ 0 ∧ link γ = link γ'
 
-/-- Let `S` be data of the filling theorem that satisfy the standing hypotheses `S.IsAdmissible`.
+/-- Let `S` be data of the filling theorem that satisfy the standing hypotheses `S.HasLevelAndSizeBounds`.
 The second moment `S.cellRankSecondMoment j` of every cell rank `j` is at most `S.mainSecondMoment`,
 the second moment of the top cell rank `ϱ + 1`. -/
 lemma cellRankSecondMoment_le_mainSecondMoment {E : Type} [Field E] [CMType E]
-    {𝔰 : Shape} {S : Filling E 𝔰} [S.IsAdmissible] (j : Fin (𝔰.ϱ + 2)) :
+    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [S.HasLevelAndSizeBounds] (j : Fin (𝔰.ϱ + 2)) :
     S.cellRankSecondMoment j ≤ S.mainSecondMoment := by
   have h_id : 0 ≤ S.identitySecondMoment := identitySecondMoment_nonneg
   have hτ : 1 ≤ S.tailScale := one_le_tailScale
@@ -333,11 +335,11 @@ lemma cellRankSecondMoment_le_mainSecondMoment {E : Type} [Field E] [CMType E]
       _ ≤ S.mainSecondMoment := tailScale_pow_mul_identitySecondMoment_le
 
 /-- Let `E` be a CM field, and let `S` be data of the filling theorem over `E` that satisfy the
-standing hypotheses `S.IsAdmissible`. For `i ≥ 1` and `l ≤ i + 1` we have `τ ^ (l + 6) 𝒟_main
+standing hypotheses `S.HasLevelAndSizeBounds`. For `i ≥ 1` and `l ≤ i + 1` we have `τ ^ (l + 6) 𝒟_main
 (M / 2) ^ (-i f k) ≤ τ ^ (-10) 𝒟_id`. This serves pairs whose links intersect in codimension `i` and
 whose common lattice has corank `l`. -/
-lemma pow_mul_mainSecondMoment_div_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
-    [ok : S.IsAdmissible] {i l : ℕ} (hi : i ≠ 0) (hl : l ≤ i + 1) :
+lemma pow_mul_mainSecondMoment_div_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
+    [ok : S.HasLevelAndSizeBounds] {i l : ℕ} (hi : i ≠ 0) (hl : l ≤ i + 1) :
     S.tailScale ^ (l + 6) * S.mainSecondMoment / ((S.M / 2) ^ (i * numInfPlaces E)) ^ 𝔰.k ≤
       S.identitySecondMoment / S.tailScale ^ 10 := by
   -- Each unit of `i` gives the factor `x = τ (2 / M) ^ (k f) ≤ 1`; one such factor and the upper
@@ -382,11 +384,11 @@ lemma pow_mul_mainSecondMoment_div_le {E : Type} [Field E] [CMType E] {𝔰 : Sh
 
 /-- **Remaining terms, pairs that do not lie in the same link class.** Let `E` be a CM field with a
 primitive root of unity of order 5040, and let `S` be data of the filling theorem over `E` that
-satisfy the standing hypotheses `S.IsAdmissible`. Sum over all classes `c`, `c'` and all near pairs
+satisfy the standing hypotheses `S.HasLevelAndSizeBounds`. Sum over all classes `c`, `c'` and all near pairs
 over them whose links (`New.link`) differ or for one of which `𝗀 = S.termDisc` vanishes. The
 products of the sizes of the two terms add up to at most `b ^ (-k f) 𝒟_id`. -/
 theorem sum_termSize_mul_not_inSameLinkClass_le {E : Type} [Field E] [CMType E]
-    {𝔰 : Shape} {S : Filling E 𝔰} [HasPrimitiveRoot5040 E] [S.IsAdmissible] :
+    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] :
     ∑ c : S.Classes, ∑ c' : S.Classes,
       ∑' q : {q : S.G E × S.G E |
         S.IsNearPairOverAgreeingBlock c c' q ∧ ¬S.InSameLinkClass q.1 q.2},
@@ -451,12 +453,12 @@ theorem sum_termSize_mul_not_inSameLinkClass_le {E : Type} [Field E] [CMType E]
 
 /-- **Remaining terms, pairs in the same link class.** Let `E` be a CM field with a primitive root
 of unity of order 5040, and let `S` be data of the filling theorem over `E` that satisfy the
-standing hypotheses `S.IsAdmissible`. Let `z ≠ 0`. Sum over all classes `c`, `c'` and all near pairs
+standing hypotheses `S.HasLevelAndSizeBounds`. Let `z ≠ 0`. Sum over all classes `c`, `c'` and all near pairs
 over them with equal links (`New.link`), with `𝗀 = S.termDisc ≠ 0` for both terms, and whose
 reduction `s` has `z ≤ S.meetNorm s`. The products of the sizes `S.termSize` of the two terms add up
 to at most `(b ^ (2 f) / z) ^ k 𝒟_main`. -/
 theorem sum_termSize_mul_inSameLinkClass_le {E : Type} [Field E] [CMType E]
-    {𝔰 : Shape} {S : Filling E 𝔰} [HasPrimitiveRoot5040 E] [S.IsAdmissible] {z : ℕ} (hz : z ≠ 0) :
+    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {z : ℕ} (hz : z ≠ 0) :
     ∑ c : S.Classes, ∑ c' : S.Classes,
       ∑' q : {q : S.G E × S.G E | S.IsNearPairOverAgreeingBlock c c' q ∧
         S.InSameLinkClass q.1 q.2 ∧ ∃ s : S.ResidueGL, z ≤ S.meetNorm s ∧ q.1 ∈ S.termsOver c s c'},
@@ -499,13 +501,13 @@ abbrev Piece (E : Type) [Field E] (𝔰 : Shape) : Type :=
 open scoped Classical in
 /-- The piece of a term `γ`: its link if `𝗀(γ) = S.termDisc γ ≠ 0`; the terms with `𝗀 = 0` form one
 further piece. -/
-noncomputable def piece {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : Filling E 𝔰)
+noncomputable def piece {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : BesselSeriesData E 𝔰)
     (γ : S.G E) : Piece E 𝔰 :=
   if S.termDisc γ = 0 then none else some (link γ)
 
 /-- The piece of `γ` is the submodule `Λ` if and only if `𝗀(γ) = S.termDisc γ` is not zero and the
 link of `γ` is `Λ`. -/
-lemma piece_eq_some_iff {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
+lemma piece_eq_some_iff {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
     {γ : S.G E} {Λ : Submodule E (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → E)} :
     S.piece γ = some Λ ↔ S.termDisc γ ≠ 0 ∧ link γ = Λ := by
   by_cases h_disc : S.termDisc γ = 0 <;> simp [piece, h_disc]
@@ -513,7 +515,7 @@ lemma piece_eq_some_iff {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Fill
 /-- The part `T ∩ S.piece ⁻¹' {κ}` of a stable set `T` in one piece `κ` is stable. A stable set is
 one invariant on both sides under the rational points of the Bessel unipotent group. This holds
 because `S.termDisc` and the link are invariant. -/
-lemma IsStable.inter_piece {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
+lemma IsStable.inter_piece {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
     {T : Set (S.G E)} (hT : S.IsStable T) (κ : Piece E 𝔰) :
     S.IsStable (T ∩ S.piece ⁻¹' {κ}) := by
   classical
@@ -526,13 +528,13 @@ lemma IsStable.inter_piece {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : F
 /-- A near representative of `T` over a block `(c, s, c')` (a chosen near term, that has a cell
 rank, where `s` agrees) belongs to `T`. -/
 lemma mem_of_mem_nearRepresentativesOver {E : Type} [Field E] [CMType E]
-    {𝔰 : Shape} {S : Filling E 𝔰} {c c' : S.Classes} {T : Set (S.G E)} {s : S.ResidueGL}
+    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} {c c' : S.Classes} {T : Set (S.G E)} {s : S.ResidueGL}
     {p : S.G E} (hp : p ∈ S.nearRepresentativesOver T c s c') : p ∈ T :=
   hp.left.left
 
 /-- A near representative of `T` over the block `(c, s, c')` is a term over this block. -/
 lemma mem_termsOver_of_mem_nearRepresentativesOver {E : Type} [Field E] [CMType E]
-    {𝔰 : Shape} {S : Filling E 𝔰} {c c' : S.Classes} {T : Set (S.G E)}
+    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} {c c' : S.Classes} {T : Set (S.G E)}
     {s : S.ResidueGL} {p : S.G E} (hp : p ∈ S.nearRepresentativesOver T c s c') :
     p ∈ S.termsOver c s c' :=
   hp.left.right
@@ -540,7 +542,7 @@ lemma mem_termsOver_of_mem_nearRepresentativesOver {E : Type} [Field E] [CMType 
 /-- Two near representatives over the same block `(c, s, c')` form a near pair over an agreeing
 block, that is, two near representatives over one block whose reduction `s` agrees. -/
 lemma isNearPairOverAgreeingBlock_of_mem_nearRepresentativesOver {E : Type} [Field E] [CMType E]
-    {𝔰 : Shape} {S : Filling E 𝔰} {c c' : S.Classes}
+    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} {c c' : S.Classes}
     {T T' : Set (S.G E)} {s : S.ResidueGL} {p p' : S.G E}
     (hp : p ∈ S.nearRepresentativesOver T c s c')
     (hp' : p' ∈ S.nearRepresentativesOver T' c s c') :
@@ -550,7 +552,7 @@ lemma isNearPairOverAgreeingBlock_of_mem_nearRepresentativesOver {E : Type} [Fie
   exact ⟨h_near, h_near', s, h_agrees, h_over, h_over'⟩
 
 /-- Let `E` be a CM field with a primitive root of unity of order 5040, and let `S` be data of the
-filling theorem over `E` that satisfy the standing hypotheses `S.IsAdmissible`. Let `T`, `T'` be
+filling theorem over `E` that satisfy the standing hypotheses `S.HasLevelAndSizeBounds`. Let `T`, `T'` be
 subsets of `Γ* = S.remainingTerms` that are stable, that is, invariant on both sides under the
 rational points of the Bessel unipotent group. The product of the norms of the sums of the
 amplitudes of their terms over `(c, s, c')` is at most the sum, over a near representative of `T`
@@ -567,8 +569,8 @@ chosen element of its double coset under the groups `S.classUnipotent₀` and ha
 are none unless `S.Agrees s`. The size `S.termSize c c' γ` is `τ² (D_j / (n_p G ^ k)) ^ (1 / 2)`,
 where `j = S.cellRank γ` is the index of the cell of `γ`, `D_j = S.cellRankSecondMoment j`,
 `G = S.levelGauge j c c' γ` is its gauge, `n_p = S.pairCountScale` and `τ = S.tailScale`. -/
-lemma enorm_amplitudeSum_mul_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
-    [HasPrimitiveRoot5040 E] [S.IsAdmissible] {c c' : S.Classes} {T T' : Set (S.G E)}
+lemma enorm_amplitudeSum_mul_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
+    [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {c c' : S.Classes} {T T' : Set (S.G E)}
     (hT : S.IsStable T) (hT' : S.IsStable T')
     (h_sub : T ⊆ S.remainingTerms) (h_sub' : T' ⊆ S.remainingTerms) {s : S.ResidueGL} :
     ‖S.amplitudeSum .cut T c s c'‖ₑ * ‖S.amplitudeSum .cut T' c s c'‖ₑ ≤
@@ -587,7 +589,7 @@ lemma enorm_amplitudeSum_mul_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {
   ring
 
 /-- Let `E` be a CM field with a primitive root of unity of order 5040, and let `S` be data of the
-filling theorem over `E` that satisfy the standing hypotheses `S.IsAdmissible`. Let
+filling theorem over `E` that satisfy the standing hypotheses `S.HasLevelAndSizeBounds`. Let
 `T ⊆ Γ* = S.remainingTerms` be stable (invariant on both sides under the rational points of the
 Bessel unipotent group). The squared norm of the sum of the amplitudes of the terms of `T` over
 `(c, s, c')` is at most the sum over submodules `Λ` of the same squared norms for the terms of `T`
@@ -607,8 +609,8 @@ has a cell rank; there are none unless `S.Agrees s`. The size `S.termSize c c' �
 `τ² (D_j / (n_p G ^ k)) ^ (1 / 2)`, where `j = S.cellRank γ` is the index of the cell of `γ`,
 `D_j = S.cellRankSecondMoment j`, `G = S.levelGauge j c c' γ` is its gauge, `n_p = S.pairCountScale`
 and `τ = S.tailScale`. -/
-lemma enorm_amplitudeSum_sq_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
-    [HasPrimitiveRoot5040 E] [S.IsAdmissible] {c c' : S.Classes} {T : Set (S.G E)}
+lemma enorm_amplitudeSum_sq_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
+    [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {c c' : S.Classes} {T : Set (S.G E)}
     (hT : S.IsStable T) (h_sub : T ⊆ S.remainingTerms) (s : S.ResidueGL) :
     ‖S.amplitudeSum .cut T c s c'‖ₑ ^ 2 ≤
       ∑' Λ : Submodule E (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → E),
@@ -679,12 +681,12 @@ lemma enorm_amplitudeSum_sq_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S
 
 /-- **Remaining terms, reduction to one link.** Let `E` be a CM field with a primitive root of unity
 of order 5040, and let `S` be data of the filling theorem over `E` that satisfy the standing
-hypotheses `S.IsAdmissible`. Let `Ω` be a set of reductions, `w ≥ 0` and `ν = S.unipotentCovolume`.
+hypotheses `S.HasLevelAndSizeBounds`. Let `Ω` be a set of reductions, `w ≥ 0` and `ν = S.unipotentCovolume`.
 Suppose that the terms with `𝗀 = S.termDisc ≠ 0`, taken link by link, have sum of squared norms of
 amplitude sums (`linkSecondMoment`) at most `w ν²` over `Ω`. Then the second moment over `Ω` of
 `Γ* = S.remainingTerms`, for the cut Bessel function, is at most `w + b ^ (-k f) 𝒟_id`. -/
-theorem secondMoment_remainingTerms_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
-    [HasPrimitiveRoot5040 E] [S.IsAdmissible] {w : ℝ} {Ω : Set S.ResidueGL} (hw : 0 ≤ w)
+theorem secondMoment_remainingTerms_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
+    [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {w : ℝ} {Ω : Set S.ResidueGL} (hw : 0 ≤ w)
     (h_linkMoment : linkSecondMoment {γ : S.G E | S.termDisc γ ≠ 0} Ω ≤
       ENNReal.ofReal (w * S.unipotentCovolume ^ 2)) :
     secondMoment (S.amplitudeSum .cut S.remainingTerms) Ω ≤
@@ -747,7 +749,7 @@ theorem secondMoment_remainingTerms_le {E : Type} [Field E] [CMType E] {𝔰 : S
 
 /-- **Remaining terms, one link at a time.** Let `E` be a CM field with a primitive root of unity of
 order 5040, and let `S` be data of the filling theorem over `E` that satisfy the standing hypotheses
-`S.IsAdmissible`. Let `Ω` be a set of reductions, that is, of elements of `S.ResidueGL`, the product
+`S.HasLevelAndSizeBounds`. Let `Ω` be a set of reductions, that is, of elements of `S.ResidueGL`, the product
 of the general linear groups over the residue fields at the chosen places above the level `M = S.M`.
 A reduction `s` meets at a place above `M` if, modulo that place, the span of the frame and its
 image under `s` share a nonzero vector; `S.meetNorm s` is the norm of the product of the places at
@@ -761,7 +763,7 @@ Here `b = S.b` is the size parameter, `k = 𝔰.k` is the dimension of the defin
 number of infinite places of `E`, and `𝒟_main = S.mainSecondMoment` and the covolume
 `ν = S.unipotentCovolume` are real constants attached to `S`. -/
 theorem linkSecondMoment_le_of_le_meetNorm {E : Type} [Field E] [CMType E]
-    {𝔰 : Shape} {S : Filling E 𝔰} [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+    {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
     {Ω : Set S.ResidueGL} {z : ℕ} (hz : z ≠ 0)
     (h_meet : ∀ s ∈ Ω, z ≤ S.meetNorm s) :
     linkSecondMoment {γ : S.G E | S.termDisc γ ≠ 0} Ω ≤
@@ -837,4 +839,4 @@ theorem linkSecondMoment_le_of_le_meetNorm {E : Type} [Field E] [CMType E]
       exact sum_termSize_mul_inSameLinkClass_le hz
     _ = _ := by rw [mul_comm _ (S.unipotentCovolume ^ 2), ofReal_mul (sq_nonneg _)]
 
-end New.Filling
+end New.BesselSeriesData

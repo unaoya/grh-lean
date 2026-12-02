@@ -10,15 +10,15 @@ public import New.PoincareMap.RemainingTerms.Schur.SchurTest
 
 A term is a rational point `γ` of the unitary group with
 `S.translateByClassReps c c' γ = h_c⁻¹ γ h_c'` integral. Its orbit is the double coset of `γ` under
-the groups `New.Filling.classUnipotent₀` of unipotent elements of level `M = S.M` that fix the
+the groups `New.BesselSeriesData.classUnipotent₀` of unipotent elements of level `M = S.M` that fix the
 frame. The amplitude majorants of the terms of an orbit are summed by Schur's test: the mean of the
 sum of the weights over the orbit is reduced to a sum over a lattice, and then to the integral of a
 kernel divided by the covolume of the lattice.
 
 Throughout, `Λ` is the lattice of the class `c`, `A` is the isotropic space spanned by `e₁, …, e_ϱ`,
 and `X₀` is the positive definite part of dimension `k`. For a term of cell rank `j`
-(`New.Filling.HasCellRank`) put `i = min ϱ j`. The unit frame at an infinite place is the frame
-rescaled by `New.Filling.basisScale`.
+(`New.BesselSeriesData.HasCellRank`) put `i = min ϱ j`. The unit frame at an infinite place is the frame
+rescaled by `New.BesselSeriesData.basisScale`.
 
 Notions from other files:
 * `S.frameProducts γ`: the matrix of products of the frame `e₁, …, e_ϱ, z` with its image by `γ`.
@@ -30,27 +30,29 @@ Notions from other files:
 
 ## Main definitions and results
 
-* `New.Filling.tsum_orbit_le_of_isLatticeTranslate`: the frames of an orbit lie in at most
+* `New.BesselSeriesData.tsum_orbit_le_of_isLatticeTranslate`: the frames of an orbit lie in at most
   `isotropicRowsIndex ^ k` cosets of a lattice.
-* `New.Filling.schurProductMajorant_spec`: from cosets to the lattice.
-* `New.Filling.tsum_schurIntegral_le`: from the lattice to an integral.
-* `New.Filling.sq_tsum_amplitudeMajorant_doubleCoset_le`,
-  `New.Filling.tsum_amplitudeMajorant_orbit_le`: the test, and its form as a bound by
-  `New.Filling.orbitBound`.
+* `New.BesselSeriesData.schurProductMajorant_spec`: from cosets to the lattice.
+* `New.BesselSeriesData.tsum_schurIntegral_le`: from the lattice to an integral.
+* `New.BesselSeriesData.sq_tsum_amplitudeMajorant_doubleCoset_le`,
+  `New.BesselSeriesData.tsum_amplitudeMajorant_orbit_le`: the test, and its form as a bound by
+  `New.BesselSeriesData.orbitBound`.
 -/
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open MeasureTheory Matrix Fintype RealPlace ENNReal Real Pointwise Fin
   DoubleCoset AddSubgroup Finset LinearMap
 open NumberField (InfinitePlace)
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
-  [S.IsAdmissible] {j : Fin (𝔰.ϱ + 2)} {c c' : S.Classes} {s : S.ResidueGL} {γ : S.G E}
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
+  [S.HasLevelAndSizeBounds] {j : Fin (𝔰.ϱ + 2)} {c c' : S.Classes} {s : S.ResidueGL} {γ : S.G E}
 
-omit [S.IsAdmissible] in
+omit [S.HasLevelAndSizeBounds] in
 /-- The terms of an orbit have the same cell rank: if `δ` lies in the double coset of `γ` under the
 unipotent groups `classUnipotent₀` of `c` and `c'`, and `γ` has cell rank `j`, then so has `δ`. -/
 lemma HasCellRank.of_mem_doubleCoset {δ : S.G E}
@@ -62,7 +64,7 @@ lemma HasCellRank.of_mem_doubleCoset {δ : S.G E}
   rw [inv_inv] at h_stable
   exact h_stable.2 h_rank
 
-omit [S.IsAdmissible] in
+omit [S.HasLevelAndSizeBounds] in
 /-- If `δ` lies in the orbit of `γ`, the double coset under the groups `classUnipotent₀` of the
 classes `c` and `c'`, then `δ` and `γ` have the same matrix of products of the frame with its
 image. -/
@@ -77,7 +79,7 @@ lemma frameProducts_eq_of_mem_doubleCoset {δ : S.G E}
     frameGram_inv_mul_mul hu_bessel hx_bessel
   simpa [hu_matrix, hx_matrix] using h_gram
 
-omit [S.IsAdmissible] in
+omit [S.HasLevelAndSizeBounds] in
 /-- The terms of an orbit lie over the same block `(c, s, c')`: if `γ ∈ S.termsOver c s c'` (its
 translate by the class representatives is integral with residue `s`), then so is every `δ` in the
 double coset of `γ` under `classUnipotent₀ c` and `classUnipotent₀ c'`. -/
@@ -87,7 +89,7 @@ lemma termsOver.of_mem_doubleCoset {δ : S.G E}
   obtain ⟨u, ⟨⟨-, hu_over⟩, -⟩, x, ⟨⟨-, hx_over⟩, -⟩, rfl⟩ := mem_doubleCoset.1 hδ
   simpa using termsOver.mul (.mul hu_over h_over) hx_over
 
-omit [S.IsAdmissible] in
+omit [S.HasLevelAndSizeBounds] in
 /-- For `δ` in the orbit of `γ`, the conjugate of each row `i` of middle coordinates of the frame
 moved by `translateByClassReps c c' δ` differs from that for `γ` by `M` times an `Ô`-combination of
 the conjugates of the isotropic rows of the products (`frameGram`) of the frame with its image under
@@ -134,7 +136,7 @@ variable [HasPrimitiveRoot5040 E]
 
 section
 
-omit [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+omit [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
 /-- Two elements `δ`, `γ` of `S.G E` with the same matrix `frameProducts` have, at every infinite
 place `v`, images `S.ratToInf δ v` and `S.ratToInf γ v` in `G₁` with the same matrix
 `realFrameGram`. -/
@@ -358,7 +360,7 @@ noncomputable def latticeTranslateCoords (γ p₀ p : S.G E) (j : Fin (𝔰.ϱ +
     (paddedLeading j (S.frameProducts γ))⁻¹.submatrix id (castSucc ∘ initialIsotropicIndex j)
   (S.M : E)⁻¹ • (x * rightInverse)
 
-omit [S.IsAdmissible] [HasPrimitiveRoot5040 E] in
+omit [S.HasLevelAndSizeBounds] [HasPrimitiveRoot5040 E] in
 /-- Let `γ` have cell rank `j` (`HasCellRank`), let `ξ` be the first `min ϱ j` isotropic rows of
 `frameProducts γ`, and let `p₀`, `p` have the same matrix of products as `γ`. Suppose the middle
 parts (`frameMiddle`) of the frames moved by `translateByClassReps c c' p` and
@@ -417,7 +419,7 @@ lemma HasCellRank.latticeTranslateCoords_spec (h_rank : S.HasCellRank j γ) {p�
       congrFun₂ h_eq 𝔰.top b
   · simpa [frameGram, mul_apply, Matrix.one_apply] using congrFun₂ h_eq i.castSucc b
 
-omit [S.IsAdmissible] in
+omit [S.HasLevelAndSizeBounds] in
 /-- Let `γ` have cell rank `j` and lie over the block `(c, s, c')`, let `Λ` be the lattice of the
 class `c` and `A` the span of the isotropic vectors `e_a` of the frame. A term `p` is a lattice
 translate of `p₀` by `l` if `l` has columns in `Λ ∩ X₀` and, modulo `A`, the frame of `p` is that of
@@ -556,7 +558,7 @@ noncomputable def schurLocalMajorant (j : Fin (𝔰.ϱ + 2)) (γ : S.G E) (v : I
   volumeRatioMajorant (min_le_left 𝔰.ϱ j) g₀ (realFrameGram (S.ratToInf γ v)) ω L
     ((S.shiftScaling j v)ᴴ * of A + 0)
 
-omit [HasPrimitiveRoot5040 E] [S.IsAdmissible] in
+omit [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] in
 /-- For a frame in the cut box at `v` and a nonzero subframe determinant, the local Schur
 majorant is measurable, has integral at most `kernelBound j γ v`, and dominates the inverse
 power of the volume ratio for frames related by a rescaled shift. -/
@@ -696,7 +698,7 @@ lemma schurProductMajorant_spec {B : Set (S.G E)}
   subst hq
   exact Finset.prod_le_prod fun v _ ↦ h_ratio hp v
 
-omit [S.IsAdmissible] [HasPrimitiveRoot5040 E] in
+omit [S.HasLevelAndSizeBounds] [HasPrimitiveRoot5040 E] in
 /-- The matrix `shiftScaling j v` is diagonal with entries `M / basisScale v (e_l)` for `l < i`. The
 absolute value of its determinant is `(M √N) ^ i / |realM v| ^ ∑_{a < j} (ϱ - a)`, where
 `i = min ϱ j`, `M = S.M` is the level, `N = S.N` is the number with `h(z, z) = -N`, and `S.realM v`
@@ -779,7 +781,7 @@ lemma kernelBound_le (h_rank : S.HasCellRank j γ) (hj : j ≠ 0) (v : NumberFie
         ((S.b ^ 13) ^ i * S.N ^ (j - 𝔰.ϱ) / ((S.M ^ 2) ^ i * δ)) ^ 𝔰.k := by gcongr
     _ = _ := by ring
 
-omit [S.IsAdmissible] [HasPrimitiveRoot5040 E] in
+omit [S.HasLevelAndSizeBounds] [HasPrimitiveRoot5040 E] in
 lemma kernelBound_nonneg (hb : 0 ≤ S.b) (v : NumberField.InfinitePlace E) :
     0 ≤ S.kernelBound j γ v := by
   unfold kernelBound
@@ -842,7 +844,7 @@ lemma prod_kernelBound_le (h_over : γ ∈ S.termsOver c s c') (h_rank : S.HasCe
         rw [h_sqrt, inv_div]
         ring
 
-omit [S.IsAdmissible] [HasPrimitiveRoot5040 E] in
+omit [S.HasLevelAndSizeBounds] [HasPrimitiveRoot5040 E] in
 /-- The sum of the weights `schurWeight` over the orbit of `γ` is left invariant under the
 subgroup `classUnipotent₀ c`, which permutes the orbit and fixes the frame. -/
 lemma tsum_schurWeight_ratToInf_mul {i : ℕ} {u : S.G E} (hu : u ∈ S.classUnipotent₀ c)
@@ -1017,7 +1019,7 @@ lemma div_tailScale_pow_mul_identitySecondMoment_le_cellRankSecondMoment (hj : j
           gcongr
           lia
 
-omit [HasPrimitiveRoot5040 E] [S.IsAdmissible] in
+omit [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] in
 /-- The field `le_M` of `S` gives `S.b ^ 19 ≤ S.M`, so the factor `S.b ^ 13 / S.M²` is at most
 `1 / (S.b ^ 4 S.M)`. -/
 lemma b_pow_div_M_sq_le : S.b ^ 13 / (S.M : ℝ) ^ 2 ≤ (S.b ^ 4 * S.M)⁻¹ := by
@@ -1054,7 +1056,7 @@ lemma tsum_amplitudeMajorant_orbit_le (h_over : γ ∈ S.termsOver c s c')
   -- One factor `card S.BesselCoord` is at most `b ^ (2 k f) = tailScale ^ 8`; the other is part
   -- of `identitySecondMoment`.
   have h_dim : (card S.BesselCoord : ℝ) ≤ S.tailScale ^ 8 := by
-    grw [IsAdmissible.card_besselCoord_le, pow_mul _ 4 2, tailScale_pow_four]
+    grw [HasLevelAndSizeBounds.card_besselCoord_le, pow_mul _ 4 2, tailScale_pow_four]
     exact le_of_eq (by ring)
   have h_gain : (S.tailScale ^ 32) ^ min 𝔰.ϱ j =
       ((S.b ^ 4) ^ (min 𝔰.ϱ j * 𝔰.k * numInfPlaces E)) ^ 2 := by
@@ -1074,4 +1076,4 @@ lemma tsum_amplitudeMajorant_orbit_le (h_over : γ ∈ S.termsOver c s c')
   field_simp
   ring
 
-end New.Filling
+end New.BesselSeriesData

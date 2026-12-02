@@ -264,8 +264,17 @@ lemma exists_standardExchangeAt_of_even_rank (W : Space E n s) (V' : Space E b u
   have h_even₀ : 2 ∣ card ((Unit ⊕ Unit) ⊕ n) := by simpa using h_even.add (dvd_refl 2)
   let W₀ : Space E ((Unit ⊕ Unit) ⊕ n) (hyperbolicSigns Unit ⊕ᵥ s) := hyperbolicSum Unit W
   let σ' := (Equiv.sumAssoc b b ((Unit ⊕ Unit) ⊕ n)).symm
-  obtain ⟨x, x', ρ, hx'_zero, hx, hx', hK, h_top⟩ :=
-    exists_standardExchangeAt_sum_of_realSlice (removePlanes b W₀) A V' σ' h_even₀ μ hw hz
+  let J : Matrix (b ⊕ ((Unit ⊕ Unit) ⊕ n)) (b ⊕ ((Unit ⊕ Unit) ⊕ n)) ℂ :=
+    signMatrix (u ⊕ᵥ (hyperbolicSigns Unit ⊕ᵥ s))
+  let x₀ := fromRows (1 : Matrix b b ℂ) (0 : Matrix ((Unit ⊕ Unit) ⊕ n) b ℂ)
+  let gramInverse := smoothMatrixInverse (x₀ᴴ * J * x₀)
+  obtain ⟨k, bump, hW⟩ := exists_contDiff_witt_and_bump (ι := InfinitePlace E)
+    (J := J) (x₀ := x₀) (IsHermitianInvolution.isHermitian (J := J))
+    (by simp [J, x₀, gram_signMatrix_fromRows_one_zero, IsHermitianInvolution.det_ne_zero])
+  let x' := standardExchangeLowerSection (removePlanes b W₀) V' bump μ w
+  let ρ : GInf E (u ⊕ᵥ (hyperbolicSigns Unit ⊕ᵥ s)) → ℝ := realFramePeriodWeight gramInverse bump
+  obtain ⟨hx'_zero, hx, hx', hK, h_top⟩ :=
+    hW.standardExchangeAt_spec (removePlanes b W₀) A V' σ' h_even₀ μ hw hz
   -- Remove the `rk V' + 1` planes; zero terms are taken in stages.
   have h_signs₀ : negCount (u ⊕ᵥ (hyperbolicSigns Unit ⊕ᵥ s)) = card (b ⊕ Unit) + negCount t := by
     simpa +arith [negCount_sumElim, negCount_one_and_neg_one] using h_signs

@@ -32,28 +32,16 @@ namespace New
 
 variable {Φ : Type} [Fintype Φ] [DecidableEq Φ] (d p : ℕ) (pr : ℕ → Φ → Φ) (κ : Φ → ℕ → ℕ) (N : ℕ)
 
-/-- The predicted divisibility at a prime `p`. Let `a_τ` be the number of columns of
-height one, `a'_τ` the number of the other columns and `l_τ` the number of boxes in these, all
-among the heights below `N`. With `τ' = pr e τ` the predicted divisibility is
-`v(π_p) ∑_e ∑_τ ((a_τ / p ^ e - a_τ' - a'_τ')₊ + (l_τ / p ^ e - l_τ')₊ - a'_τ / p ^ e)`. Here
-`v(π_p) = piPrimeValuation d p`, and `e` runs over `I_p = positivePartnerExponents d p` (the odd
-numbers if `p` is inert, all `e ≥ 1` if `p = d`, none if `p` splits). If `p = d`, half the sum of
-`min (a_τ, a_τ' + a'_τ') + a'_τ + min (l_τ, l_τ')` with `τ' = pr 0 τ` is subtracted. -/
-noncomputable def predictedDivisibility [Fact d.Prime] : ℝ :=
-  let a (τ : Φ) : ℝ := heightOneColumns κ N τ
-  let a' (τ : Φ) : ℝ := lowColumnCount κ N τ
-  let l (τ : Φ) : ℝ := lowBoxCount κ N τ
-  piPrimeValuation d p * (∑' e : ℕ, if e ∈ positivePartnerExponents d p then
-      ∑ τ : Φ,
-        ((a τ / p ^ e - a (pr e τ) - a' (pr e τ))⁺ + (l τ / p ^ e - l (pr e τ))⁺ - a' τ / p ^ e)
-    else 0) -
-  if p = d then
-    1 / 2 * ∑ τ : Φ, (min (a τ) (a (pr 0 τ) + a' (pr 0 τ)) + a' τ + min (l τ) (l (pr 0 τ)))
-  else 0
-
 /-- The sum of the deduction terms for the couplings of the places `τ` with their partners `pr e τ`,
 without marked places; it is zero unless `e` lies in `I_p° = partnerExponents d p`. -/
 noncomputable def deductionAt [Fact d.Prime] (e : ℕ) : ℝ :=
   if e ∈ partnerExponents d p then ∑ τ : Φ, columnBoxOverlapBound p κ N ∅ τ (pr e τ) e else 0
+
+/-- Each box of a column of height below `N` gains `gammaPrime d p`. The loss is
+`piPrimeValuation d p` times the sum of the column and box overlaps with partner places.
+For `p = d` the partner at exponent zero contributes to the deduction. -/
+noncomputable def predictedDivisibility [Fact d.Prime] : ℝ :=
+  gammaPrime d p * boxes κ N -
+    piPrimeValuation d p * ∑' e : ℕ, @deductionAt Φ _ ((fun x y : Φ ↦ Classical.propDecidable (x = y))) d p pr κ N _ e
 
 end New

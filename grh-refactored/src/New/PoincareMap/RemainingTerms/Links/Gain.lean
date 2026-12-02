@@ -9,24 +9,24 @@ Take two terms `γ`, `γ'` over one block `(c, s, c')` whose `s` agrees. The squ
 discriminant of their common lattice `L₁₂` is at most the product of their values of `S.levelGauge`,
 divided by a power of `M / 2` if the links differ, and by the square of the norm of the places at
 which `s` meets if the links are equal and `S.termDisc` does not vanish
-(`New.Filling.pairDiscriminant_sq_le`). A block is a pair of classes `c`, `c'` with an element `s`
+(`New.BesselSeriesData.pairDiscriminant_sq_le`). A block is a pair of classes `c`, `c'` with an element `s`
 of the finite group `S.ResidueGL`. The element `s` agrees if the character `S.unipotentChar` takes
 the same value on any two integral unipotents `u`, `u'` whose reductions satisfy `ū s = s ū'`.
 
 The proof descends from the lattice `L⁺_γ` of each link in three steps.
 
-* The congruence (`New.Filling.LinkSplitting.one_le_mul_linkDiscSq`): passing to the intersection of
+* The congruence (`New.BesselSeriesData.LinkSplitting.one_le_mul_linkDiscSq`): passing to the intersection of
   the two links gains a power of `M / 2`, as `γ γ'⁻¹` is `1` modulo `M` on `Λ`.
-* The cut (`New.Filling.nonempty_linkSplitting`): passing to `commonLink γ γ'`, the vectors of `X₀`
+* The cut (`New.BesselSeriesData.nonempty_linkSplitting`): passing to `commonLink γ γ'`, the vectors of `X₀`
   that both links send to one vector of `X₀`. This gives
-  `New.Filling.torsionIndex_mul_discriminant_commonPart_le`, a bound for the parts `S.commonPart` of
+  `New.BesselSeriesData.torsionIndex_mul_discriminant_commonPart_le`, a bound for the parts `S.commonPart` of
   the lattices of the two terms, with the torsion indices saved.
-* The index (`New.Filling.submoduleIndex_pairLattice_dvd_torsionIndex`): passing to `L₁₂` costs at
+* The index (`New.BesselSeriesData.submoduleIndex_pairLattice_dvd_torsionIndex`): passing to `L₁₂` costs at
   most the torsion index of the other term.
 
 Here `A` is the span of `e₁, …, e_ϱ`, `Λ` is the lattice of the class `c`, `M` is the level and
 `L_γ = S.termLattice c c' γ`. The lattice `L⁺_γ` consists of the vectors of the link of `γ` with an
-integral lift whose part in `A` is divisible by `M` (`New.Filling.HasLevelLifts`). The space `X₀`
+integral lift whose part in `A` is divisible by `M` (`New.BesselSeriesData.HasLevelLifts`). The space `X₀`
 and the line `E z` make up the middle space of the frame, and `X₀ ⊥ E z⁺` is positive definite, with
 `z⁺` of norm `S.N`. The torsion index of `γ` is `S.torsionIndex (S.translateByClassReps c c' γ)`.
 
@@ -41,11 +41,13 @@ Notions from other files:
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open NumberField Matrix Module Pointwise ComplexOrder
 
-variable {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {𝔰 : Shape} {S : Filling E 𝔰}
+variable {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
   {j j' : Fin (𝔰.ϱ + 2)} {c c' : S.Classes} {γ γ' : S.G E} {s : S.ResidueGL} {x : ℕ}
 
 /-! ### Ranks -/
@@ -333,7 +335,7 @@ lemma LinkSplitting.one_le_mul_linkDiscSq {x' i : ℕ} (D : S.LinkSplitting c c'
     gram_linkForm_eq_zero_of_le_link h_common D'.colSpan_compl_le
   have h_compl_common : D.complColsᴴ * S.linkForm * D'.commonCols = 0 :=
     gram_linkForm_eq_zero_of_le_link D.colSpan_compl_le (D'.colSpan_common.trans_le inf_le_right)
-  refine Filling.one_le_mul_linkDiscSq D.colSpan_compl_le D'.colSpan_compl_le
+  refine BesselSeriesData.one_le_mul_linkDiscSq D.colSpan_compl_le D'.colSpan_compl_le
     (det_conjTranspose_mul_linkForm_mul_ne_zero h_common D.colSpan_fromCols D'.colSpan_compl_le
       D'.eq_zero_of_mulVec_mem) ?_
   have h_pair : IsIntMatrix (Ô E)
@@ -907,14 +909,14 @@ theorem pairDiscriminant_sq_le (h_agrees : S.Agrees s) (h_meet : x ≤ S.meetNor
 
 /-! ### The gauge of a near term -/
 
-/-- Let the data satisfy the standing hypotheses `S.IsAdmissible`. Let `γ` be a term of cell rank
+/-- Let the data satisfy the standing hypotheses `S.HasLevelAndSizeBounds`. Let `γ` be a term of cell rank
 `j` over a block. Let `γ` be near: some archimedean point `y` and `γ⁻¹ y` both lie in
 `S.boxedPoints`, the reduced points of bounded Bessel length at every infinite place. Then the gauge
 `S.levelGauge`, the larger of `S.N ^ f * S.minorNorm j γ` and `S.termDiscNorm γ`, divided by its two
 isotropic row indices, times `M ^ (2 min(ϱ, j) f)`, is at most `S.discriminantBound = b ^ (n³ f)`.
 Here `M` is the congruence level, `b = S.b` the size bound, `n = ϱ + 1` and `f` the number of
 infinite places. -/
-lemma IsNear.levelGauge_le [S.IsAdmissible] (h_near : S.IsNear γ) (h_over : γ ∈ S.termsOver c s c')
+lemma IsNear.levelGauge_le [S.HasLevelAndSizeBounds] (h_near : S.IsNear γ) (h_over : γ ∈ S.termsOver c s c')
     (h_cell : S.HasCellRank j γ) : S.levelGauge j c c' γ ≤ S.discriminantBound := by
   -- The squares of the minors of the matrix of products are at most `b ^ (270 n²)` at every place;
   -- the powers of `M` and `N` are of lower order.
@@ -968,4 +970,4 @@ lemma IsNear.levelGauge_le [S.IsAdmissible] (h_near : S.IsNear γ) (h_over : γ 
       rw [← pow_mul, ← pow_mul, ← pow_add, ← pow_add]
       exact pow_le_pow_right₀ hb h_exponent
 
-end New.Filling
+end New.BesselSeriesData

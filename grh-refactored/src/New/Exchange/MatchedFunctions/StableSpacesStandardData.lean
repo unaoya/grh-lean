@@ -666,7 +666,9 @@ lemma New.Exchange.IsEquivariantLift.partialMean_shear
     simpa only [mul_assoc] using h_shift (y * y')
   exact ⟨h_mem, by simp only [partialMean, centreCoeff, h_assoc]⟩
 
-/-- Partial averaging and evaluation are linear on the domain of the equivariant lift. -/
+/-- The linear form on the original submodule `M` sends `Ψ` to
+`A.partialMean B D T (𝒟 Ψ) x`. Its extension in `exists_linear_partialMean` is used to express
+the invariance under shears along the selected isotropic line. -/
 noncomputable def New.Exchange.IsEquivariantLift.partialMeanLinearForm
     {M : Submodule ℂ (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ)}
     {𝒟 : (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E r → ℂ}

@@ -2,7 +2,7 @@ module
 
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import New.PoincareMap.Abstract.PositiveType
-public import New.PoincareMap.Terms.Contributing.Climbing
+public import New.PoincareMap.Terms.Contributing.BesselCharacterAgreement
 
 /-!
 # Second moment over reductions outside the open cell
@@ -19,14 +19,16 @@ open Matrix Complex Module InnerProductSpace EuclideanSpace Finset Fintype
 
 attribute [local instance low] Fintype.ofFinite
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Filling E 𝔰}
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 
-namespace Filling
+namespace BesselSeriesData
 
-/-- Let the filling `S` be admissible (`IsAdmissible`). For `l < n = ϱ + 1` we have
+open New.Filling
+
+/-- Let the filling `S` be admissible (`HasLevelAndSizeBounds`). For `l < n = ϱ + 1` we have
 `p₀ ^ (l + r / 2) ≤ b ^ (6 k)`. Here `p₀ = levelPrime 0`, `b = S.b`, `k = |κ|`, and `r` is the rank
 of the space, that is, the number of indices in `𝔰.BesselIndex`. -/
-lemma levelPrime_pow_mul_sqrt_le [S.IsAdmissible] (l : Fin 𝔰.n) :
+lemma levelPrime_pow_mul_sqrt_le [S.HasLevelAndSizeBounds] (l : Fin 𝔰.n) :
     (S.levelPrime 0 : ℝ) ^ l.val * √(S.levelPrime 0 ^ card 𝔰.BesselIndex) ≤ S.b ^ (6 * 𝔰.k) := by
   -- Square, and use `p₀ ≤ b¹¹`, `r = k + 2 n - 1` and `2000 n ≤ k`.
   have hb : 1 ≤ S.b := S.one_le_b
@@ -40,7 +42,7 @@ lemma levelPrime_pow_mul_sqrt_le [S.IsAdmissible] (l : Fin 𝔰.n) :
     _ ≤ (S.b ^ (6 * 𝔰.k)) ^ 2 := by grw [h_exp, ← pow_mul]
 
 open scoped Classical in
-/-- Let the filling `S` be admissible (`IsAdmissible`), with large parameter `b = S.b` and with
+/-- Let the filling `S` be admissible (`HasLevelAndSizeBounds`), with large parameter `b = S.b` and with
 `k = 𝔰.k` the rank of `X₀`. Let `β ≥ 0` on `ResidueGL` have positive type. Let `Γ` be a subgroup and
 `w` a chosen place above `p₀`. The frame consists of the `ϱ + 1` basis vectors `e₁, …, e_ϱ, z`, and
 a `FrameVector` at `w` is a nonzero vector of their span, taken modulo `w` or modulo its conjugate.
@@ -48,7 +50,7 @@ Suppose that the stabilizer in `Γ` of any such vector carries at most a proport
 sum of `β` over `Γ`. Let `l < 𝔰.n`, and let `δ_l` be the leading minor of size `l` of the
 `frameGram` of the component `s 0 w` over the residue field at `w`. Then the `s` in `Γ` with
 `δ_l = 0` carry at most a proportion `3 / b¹⁰`. -/
-lemma sum_leadingMinor_eq_zero_le [S.IsAdmissible] {V : Type*} [NormedAddCommGroup V]
+lemma sum_leadingMinor_eq_zero_le [S.HasLevelAndSizeBounds] {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℂ V] {β : S.ResidueGL → ℝ} (h_nonneg : ∀ s : S.ResidueGL, 0 ≤ β s)
       {u : S.ResidueGL → V}
     (h_posType : ∀ a b : S.ResidueGL, ⟪u a, u b⟫_ℂ = β (a⁻¹ * b)) {Γ : Subgroup S.ResidueGL}
@@ -110,14 +112,14 @@ lemma sum_leadingMinor_eq_zero_le [S.IsAdmissible] {V : Type*} [NormedAddCommGro
     _ = 3 * total := by field
 
 open scoped Classical in
-/-- Let the filling `S` be admissible (`IsAdmissible`), with `k = 𝔰.k` the rank of `X₀` and `S.b`
+/-- Let the filling `S` be admissible (`HasLevelAndSizeBounds`), with `k = 𝔰.k` the rank of `X₀` and `S.b`
 its large parameter. Let `β ≥ 0` on `ResidueGL` have positive type: `β (a⁻¹ * b) = ⟪u a, u b⟫` for
 all `a`, `b`, for a map `u` into an inner product space. Let `Γ` be a subgroup of `ResidueGL` and
 `w` a chosen place above `p₀`. Suppose that for every nonzero vector of the span of the frame,
 modulo `w` or its conjugate, the elements of `Γ` that fix it (`vectorFixer`) carry at most a
 proportion `S.b^(-6k)` of the sum of `β` over `Γ`. Then the elements of `Γ` that are not open carry
 at most a proportion `S.b⁻⁴` of that sum. -/
-lemma sum_not_isOpenElement_le [S.IsAdmissible] {V : Type*} [NormedAddCommGroup V]
+lemma sum_not_isOpenElement_le [S.HasLevelAndSizeBounds] {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℂ V] {β : S.ResidueGL → ℝ} (h_nonneg : ∀ s : S.ResidueGL, 0 ≤ β s)
       {u : S.ResidueGL → V}
     (h_posType : ∀ a b : S.ResidueGL, ⟪u a, u b⟫_ℂ = β (a⁻¹ * b)) {Γ : Subgroup S.ResidueGL}
@@ -147,6 +149,6 @@ lemma sum_not_isOpenElement_le [S.IsAdmissible] {V : Type*} [NormedAddCommGroup 
       grw [Fintype.card_fin, nsmul_eq_mul, S.succ_le_b, h_three]
       exact le_of_eq (by field)
 
-end Filling
+end BesselSeriesData
 
 end New

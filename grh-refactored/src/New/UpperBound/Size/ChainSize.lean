@@ -102,7 +102,7 @@ private lemma jetMapConjugateExponent_sub_rowSize_le {P : Parameters} (D : Data 
   have h_upper : D.HasLogUpper (j : ℕ) (D.logX / 2 + 2) := D.hasLogUpper_of_le hj.le
   simp only [jetMapConjugateExponent, vacuumConjugateExponent, add_div, ← add_assoc,
     add_le_add_iff_right]
-  grw [D.diagramWeight_le_rowMainLength_add_rowSlack hj, D.rowMainLength_add_rowSlack_le]
+  grw [D.diagramWeight_le_rowMainLength_add_halfGap_sq hj, D.rowMainLength_add_halfGap_sq_le]
   simp only [n, sum_const, card_univ, card_range, nsmul_eq_mul]
   push_cast
   exact D.le_of_hasLogBound

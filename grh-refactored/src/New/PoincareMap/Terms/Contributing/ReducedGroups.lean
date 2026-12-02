@@ -1,6 +1,6 @@
 module
 
-public import New.PoincareMap.Terms.Contributing.Climbing
+public import New.PoincareMap.Terms.Contributing.BesselCharacterAgreement -- shake: keep
 
 /-!
 # The finite groups `Ū`, `H̄` and `R̄`
@@ -14,7 +14,7 @@ chosen places. The factors of `Ū` are block unitriangular matrices over the res
 Notions from other files:
 * `unitriangular lev R`: the invertible matrices over `R` that agree with `1` at the entries
   `(i, j)` with `lev j ≤ lev i`; `BesselIndex.level` is the level function of the Bessel basis.
-* `S : Filling E 𝔰`: the data of the filling theorem, among them the sets `S.chosenPlaces i`.
+* `S : BesselSeriesData E 𝔰`: the data of the filling theorem, among them the sets `S.chosenPlaces i`.
 * `S.latticeStabilizer`: the elements of the finite adelic unitary group `S.GFin` that are
   invertible over the integral adeles `Ô E`; `S.reduction` reduces them modulo the chosen places.
 * `S.reducedImage B`: the image of `B ⊓ S.latticeStabilizer` under `S.reduction`.
@@ -205,9 +205,11 @@ lemma splitInvAdjoint_spec {A : Type} [CommRing A] [StarRing A] {𝔰 : Shape}
 
 end Unitary
 
-namespace Filling
+namespace BesselSeriesData
 
-variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : Filling E 𝔰)
+open New.Filling
+
+variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : BesselSeriesData E 𝔰)
 
 open scoped Classical in
 /-- Let `P` be a set of chosen places of the filling data `S`. There is an idempotent `e` of the
@@ -416,7 +418,7 @@ lemma disjoint_reducedImage_besselU_besselH :
   rw [principalLevel_eq_unitaryLevel] at h_prod ⊢
   exact mem_unitaryLevel_of_besselU_mul (inv_mem hu) hh h_prod
 
-/-- Let `S : Filling E 𝔰`. In `S.ResidueGL`, the matrix groups over the residue fields at the chosen
+/-- Let `S : BesselSeriesData E 𝔰`. In `S.ResidueGL`, the matrix groups over the residue fields at the chosen
 places of `S`, the reduction `R̄` of the integral points of `besselS` is the set of products `u * h`
 with `u` in `Ū` and `h` in `H̄`. -/
 lemma mem_reducedImage_besselS {s : S.ResidueGL} :
@@ -451,7 +453,7 @@ theorem card_reducedImage_besselS :
     exact ⟨(⟨u, hu⟩, ⟨h, hh⟩), rfl⟩
   rw [← Nat.card_eq_of_bijective mul h_bij, Nat.card_prod, card_reducedImage_besselU, mul_comm]
 
-end Filling
+end BesselSeriesData
 
 end New
 

@@ -32,8 +32,21 @@ lemma nonempty_infinitePlace_equiv_chosenPlace (i : Fin 2) : Nonempty (D.Φ ≃ 
 /-- A chosen bijection from the infinite places of E to the chosen places above p_i. -/
 def chosenEquiv : D.Φ ≃ D.ChosenPlace i := (nonempty_infinitePlace_equiv_chosenPlace i).some
 
-lemma card_chosenPlace : Fintype.card (D.ChosenPlace i) = D.f :=
-  (card_congr (D.chosenEquiv i)).symm
+/-- Starting at a specified place above `p_i`, the infinite places enumerate the chosen
+places above `p_i` by selecting the prime in each conjugate pair containing `π_M`. -/
+noncomputable def chosenEquivOfBase (w₀ : FinPlace D.E) (hw : ↑(D.levelPrime i) ∈ w₀.asIdeal) :
+    D.Φ ≃ D.ChosenPlace i :=
+  infinitePlaceEquivFinPlaceOfBase (D.levelPrime_modEq_one i)
+    (D.piM_mul_star_eq_levelPrime_mul_coprime i).1
+    (D.piM_mul_star_eq_levelPrime_mul_coprime i).2 w₀ hw
+
+/-- The forward map chooses the member of the conjugate pair containing `π_M`. -/
+lemma chosenEquivOfBase_apply_val (w₀ : FinPlace D.E) (hw : ↑(D.levelPrime i) ∈ w₀.asIdeal)
+    (v : D.Φ) : ((chosenEquivOfBase i w₀ hw) v).val = conjugatePlaceContaining D.piM w₀ v := rfl
+
+lemma card_chosenPlace : Fintype.card (D.ChosenPlace i) = D.f := by
+  obtain ⟨e⟩ := nonempty_infinitePlace_equiv_chosenPlace (D := D) i
+  exact (card_congr e).symm
 
 /-- The integer `D.piM`, whose prime divisors are the chosen places, is a uniformiser at each place
 that divides it. -/
@@ -66,13 +79,7 @@ lemma prod_q_chosenPlace : ∏ x : (i : Fin 2) × D.ChosenPlace i,
 field at `w` has the same order as GL_l over the field with p_i elements. -/
 lemma card_GL_resField_eq_card_GL_zmod (w : D.ChosenPlace i) (l : ℕ) :
     Nat.card (GL (Fin l) (ResField w.val)) = Nat.card (GL (Fin l) (ZMod (D.levelPrime i))) := by
-  -- The residue field has p_i elements, and p_i is prime, so it is isomorphic to
-  -- `ZMod (D.levelPrime i)`.
-  have : Fintype (ResField w.val) := Fintype.ofFinite _
-  have h_card : Fintype.card (ResField w.val) = D.levelPrime i := by
-    rw [Fintype.card_eq_nat_card, card_ResField, D.q_eq_levelPrime w.property.right]
-  have e : ZMod (D.levelPrime i) ≃+* ResField w.val :=
-    ZMod.ringEquivOfPrime _ (D.levelPrime_prime i) h_card
+  let e := D.levelPrimeResidueEquiv w.property.right
   exact Nat.card_congr (Units.mapEquiv e.symm.mapMatrix.toMulEquiv).toEquiv
 
 variable (D) in

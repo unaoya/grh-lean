@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaFunction.FormalGroup.LeastValuation
+public import New.ThetaFunction.FormalGroup.LeastValuation -- shake: keep
 
 /-!
 # Power series in independent copies of the variables

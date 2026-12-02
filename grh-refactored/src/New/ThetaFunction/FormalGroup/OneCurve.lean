@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaFunction.FormalGroup.ThetaProducts
+public import New.ThetaFunction.FormalGroup.ThetaProducts -- shake: keep
 
 /-!
 # Derivatives of integral expansions

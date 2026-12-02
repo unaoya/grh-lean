@@ -13,18 +13,28 @@ records the lattice, the congruence subgroup, and the additive character.
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open NumberField MeasureTheory Matrix ENNReal Fintype Floors FloorGroups Function
   ComplexOrder SemilocalField Measure Filter Complex Set
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape}
 
+/-- The number of hyperbolic pairs split off in the basis for the finite-place sieve. -/
+abbrev finitePlaceHyperbolicPairs (𝔰 : Shape) : ℕ := 𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5
+
+/-- The index of the orthonormal summand after splitting off the hyperbolic pairs
+and the last line in the finite-place basis. -/
+abbrev FinitePlaceOrthonormalIndex (𝔰 : Shape) : Type :=
+  Fin (𝔰.k - (6 * 𝔰.ϱ + 13))
+
 /-! ### Integrality and the projection to `T` -/
 
 section
 
-variable (S : Filling E 𝔰) (T : Finset (FinPlace E)) [T.StarStable]
+variable (S : BesselSeriesData E 𝔰) (T : Finset (FinPlace E)) [T.StarStable]
 
 /-- The element `x` of the finite adelic unitary group and its inverse have entries integral at
 every place outside `T`. -/
@@ -38,12 +48,12 @@ noncomputable def toPlaces :
     (S.map_splitGram_latticeMiddle (evalPlaces T))
 
 /-- The place datum `F` on the product of the completions at `T` is built on the Gram matrix
-`New.Filling.latticeMiddle`, with 3ϱ + 6 further hyperbolic pairs and an orthonormal part of size
+`New.BesselSeriesData.latticeMiddle`, with 3ϱ + 6 further hyperbolic pairs and an orthonormal part of size
 `k - (6ϱ + 13)`. It is a large lattice datum for the chosen place structure, its modulus is the
-component of `M` at `T`, and the character of the place is `New.Filling.charOnPlaces`. -/
+component of `M` at `T`, and the character of the place is `New.BesselSeriesData.charOnPlaces`. -/
 class IsFillingData [P : IntegralPlace (LocProd T)]
-    (F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T))
-      (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5)) :
+    (F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰)) :
     Prop extends P.IsLargeLatticeData F where
   /-- The character of the place is the character of `S` at `T`. -/
   psi_eq : P.ψ = S.charOnPlaces T
@@ -52,7 +62,7 @@ class IsFillingData [P : IntegralPlace (LocProd T)]
 
 end
 
-variable [WeilData E] {S : Filling E 𝔰} {T : Finset (FinPlace E)} [T.StarStable] {x : S.GFin}
+variable [WeilData E] {S : BesselSeriesData E 𝔰} {T : Finset (FinPlace E)} [T.StarStable] {x : S.GFin}
 
 section
 
@@ -461,18 +471,18 @@ lemma charOnPlaces_add_star (x : LocProd T) : S.charOnPlaces T (x + star x) = 1 
 end
 
 omit [WeilData E] in
-lemma fillingPlaceCard (S : Filling E 𝔰) :
-    𝔰.k = Fintype.card (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) + 2 * (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5) + 1 := by
+lemma fillingPlaceCard (S : BesselSeriesData E 𝔰) :
+    𝔰.k = Fintype.card (FinitePlaceOrthonormalIndex 𝔰) + 2 * (finitePlaceHyperbolicPairs 𝔰) + 1 := by
   have h := S.thousand_mul_le_k
-  simp only [Fintype.card_fin]
+  simp only [FinitePlaceOrthonormalIndex, finitePlaceHyperbolicPairs, Fintype.card_fin]
   omega
 
 variable (S T) in
 /-- The hyperbolic basis at the finite places, using the restriction of the adelic norm-minus-one
 unit. -/
 noncomputable def fillingPlaceBasis [P : IntegralPlace (LocProd T)] :
-    HyperbolicBasis (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T))
-      (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5) :=
+    HyperbolicBasis (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰) :=
   let c := evalPlaces T (Weil.normNegOne (E := E)).val.val
   let h_norm : star c * c = -1 := by
     dsimp only [c]
@@ -496,8 +506,8 @@ variable (S T) in
 open Valued Finset in
 /-- The filling datum at a specified product place. -/
 noncomputable def fillingPlaceData [P : IntegralPlace (LocProd T)] :
-    PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T))
-      (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5) :=
+    PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰) :=
   IntegralPlace.latticePlaceData (P := P) (g := S.ideleM.map (evalPlaces T))
     (by simp) (by simp [ideleM_val, -Nat.cast_mul])
     (S.fillingPlaceBasis T) (S.fillingPlaceBasis_spec T).1 (S.fillingPlaceBasis_spec T).2
@@ -523,8 +533,8 @@ lemma fillingPlaceData_spec [P : IntegralPlace (LocProd T)] (hψ : P.ψ = S.char
     refine ⟨hF, ⟨h_zeta, ?_⟩, hψ ▸ charOnPlaces_add_star, ?_⟩
     · have h_k : 1000 * (2 * 𝔰.ϱ + 2) ≤ 𝔰.k := S.thousand_mul_le_k
       change 𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 4 < 9 * (𝔰.ϱ + 1) ∧
-        53 * (𝔰.ϱ + 1) ≤ Fintype.card (Fin (𝔰.k - (6 * 𝔰.ϱ + 13)))
-      simp only [Fintype.card_fin]
+        53 * (𝔰.ϱ + 1) ≤ Fintype.card (FinitePlaceOrthonormalIndex 𝔰)
+      simp only [FinitePlaceOrthonormalIndex, Fintype.card_fin]
       constructor <;> omega
     · unfold PlaceData.unimodularMeasure
       exact ⟨{ toIsMulLeftInvariant := S.isMulLeftInvariant_haar_inv T }, inferInstance⟩
@@ -536,13 +546,13 @@ open Valued Finset in
 summand `X₀`, and `S.latticeMiddle` the Gram matrix of `X₀ ⊕ E z` in the lattice basis. The product
 of the completions at a conjugation-stable finite set `T` is a finite place `P` with a place datum
 `F`, with 3ϱ + 6 further hyperbolic pairs and an orthonormal part of size `k - (6ϱ + 13)`, that
-satisfies `New.Filling.IsFillingData`. -/
+satisfies `New.BesselSeriesData.IsFillingData`. -/
 theorem exists_isFillingData :
     ∃ _ : IntegralPlace (LocProd T),
-      ∃ F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T))
-        (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5),
+      ∃ F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+        (finitePlaceHyperbolicPairs 𝔰),
       S.IsFillingData T F := by
   obtain ⟨P, hψ⟩ := S.exists_integralPlace T
   exact ⟨P, S.fillingPlaceData T, S.fillingPlaceData_spec T hψ⟩
 
-end New.Filling
+end New.BesselSeriesData

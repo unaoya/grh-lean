@@ -33,13 +33,13 @@ public import New.AutomorphicForm.RamifiedSourceForms.RamificationProjection
 # Filling data for admissible data: fit to Y₀, Bessel bounds, standing hypotheses
 
 For admissible data `D`, the file shows that the filling data `New.Data.filling` fit the space `Y₀`.
-It also shows that they satisfy the standing hypotheses `New.Filling.IsAdmissible`, so that the
+It also shows that they satisfy the standing hypotheses `New.BesselSeriesData.HasLevelAndSizeBounds`, so that the
 general filling theorem applies.
 
 ## Main definitions and results
 
 * `New.Data.filling_fits`: the filling data `New.Data.filling` fit the space `Y₀`
-  (`New.Filling.Fits`).
+  (`New.BesselSeriesData.MatchesGradedSpace`).
 * `New.Data.sourceFormCoords`: source forms in coordinates, indexed by pairs (class, Bessel
   coordinate).
 * `New.Data.goodProjTranslate`: the map from forms of level `M` on `Y₀` to the image of the good
@@ -51,7 +51,7 @@ general filling theorem applies.
   the Bessel systems.
 * `New.Data.card_mul_card_classes_mul_prod_le`, `New.Data.card_sq_mul_mass_mul_prod_le`: two
   products built from group orders, class number, masses, dimensions and degrees are at most
-  `(1 + b⁻⁹)` times `New.Filling.mainSecondMoment`.
+  `(1 + b⁻⁹)` times `New.BesselSeriesData.mainSecondMoment`.
 
 Notions from other files:
 * `New.Data.spaceY`: for an index `j`, the hermitian space `Y_j` with its adelic frame, hence its
@@ -61,7 +61,7 @@ Notions from other files:
 * `New.Data.targetParameter`: The entry i (from 0) of the target parameter at v: k/2 − 1 − i for
   i < k − 1, and Δ/2 − w_{i+2−k}(v) otherwise, where Δ/2 = `D.halfGap` and
   w_j(v) = `D.liftWeight j v`.
-* `New.Filling.besselDegree`: The product over infinite places of the degrees of the Bessel systems.
+* `New.BesselSeriesData.besselDegree`: The product over infinite places of the degrees of the Bessel systems.
 * `New.Data.logLevelTarget`: a number `λ`, built from the mean of the `log (D.weight v)`, from
   `log (M rootDisc / 2π)` and from `log b`, with `λ ≤ log N ≤ λ + √(log b)`.
 -/
@@ -108,9 +108,9 @@ private lemma gradedLatticeBasis_filling_eq :
   and_intros <;> grind
 
 /-- The filling data of D fit the hermitian space Y₀ = `D.spaceY 0` in the sense of
-`New.Filling.Fits`. -/
+`New.BesselSeriesData.MatchesGradedSpace`. -/
 lemma filling_fits :
-    D.filling.Fits (D.spaceY 0) D.paramW D.columnCount (D.gradingY 0)
+    D.filling.MatchesGradedSpace (D.spaceY 0) D.paramW D.columnCount (D.gradingY 0)
       (scalarFin D.shape.κ (D.latticeScale 0))⁻¹ (Unitary.toUnits (D.latticeScale 0))
       (D.spaceYFiniteChange 0 D.nat_le_of_hasLogBound) := by
   have h_point : (D.spaceY 0).xFin.val =
@@ -236,7 +236,7 @@ parameters at `v` are read off, and `k = D.k`. -/
 lemma filling_besselDegree_eq_exp_sum :
     D.filling.besselDegree = exp (∑ v : D.Φ, ∑ l ∈ Ico (D.k - 1) D.r,
       (∑ i ∈ range l, log (D.targetParameter v i - D.targetParameter v l) - Real.log l !)) := by
-  push_cast [Filling.besselDegree, (D.filling_fits.isDiscreteSeriesBessel _).deg_eq, ↓card_rowIndex,
+  push_cast [BesselSeriesData.besselDegree, (D.filling_fits.isDiscreteSeriesBessel _).deg_eq, ↓card_rowIndex,
     exp_sum,
     exp_sub, weylDimensionPoly, ↓paramW_lt_iff, paramW]
   congr! with v
@@ -324,12 +324,12 @@ the masses and of `N` then give the range of this ratio
 
 namespace New.Data
 
-open Finset Real Filling Subgroup MulAction Fintype Shape NeZero NumberField
+open Finset Real Filling BesselSeriesData Subgroup MulAction Fintype Shape NeZero NumberField
 
 variable {P : Parameters} (D : Data P)
 
-/-- The finite points of `U(X₀)` that `New.Filling.inclHFin` sends into the integral group
-`New.Filling.latticeStabilizer` have index `(N^k - 1)^f` in the group `New.stdLevel` of integral
+/-- The finite points of `U(X₀)` that `New.BesselSeriesData.inclHFin` sends into the integral group
+`New.BesselSeriesData.latticeStabilizer` have index `(N^k - 1)^f` in the group `New.stdLevel` of integral
 points, `N` being the prime level, `k` the rank of `X₀` and `f` the number of infinite places. -/
 lemma relIndex_latticeStabilizer :
     (D.filling.latticeStabilizer.comap D.filling.inclHFin).relIndex (stdLevel D.E D.shape.κ) =
@@ -374,7 +374,7 @@ lemma relIndex_latticeStabilizer :
     D.isSplitLevel_piNPlaces.q_eq, ↓card_X₀, Fin.pos', card_piNPlaces]
 
 /-- The number of classes of level `New.Data.levelX 0` on `U(X₀)` is `|H̄| (N^k - 1)^f` times
-the mass `New.mass` in rank `k`, where `H̄` is the image (`New.Filling.reducedImage`) under
+the mass `New.mass` in rank `k`, where `H̄` is the image (`New.BesselSeriesData.reducedImage`) under
 reduction of the integral points of `H = besselH`, the copy of `U(X₀)` in the unitary group, `N` is
 the prime level and `f` is the number of infinite places. -/
 lemma card_classes_eq_card_mul_pow_mul_mass :
@@ -541,7 +541,7 @@ lemma scaledSiegelConst_le : D.filling.scaledSiegelConst ≤
       rw [← pow_mul, unipotentOrder, Shape.k, card_X₀, Nat.cast_pow]
       ring_nf
     -- The factor `frameScaleProd` cancels from the definition of the covolume.
-    rw [Filling.unipotentCovolume, div_mul_cancel₀ _ D.filling.frameScaleProd_pos.ne', Shape.k,
+    rw [BesselSeriesData.unipotentCovolume, div_mul_cancel₀ _ D.filling.frameScaleProd_pos.ne', Shape.k,
       card_X₀, h_rank, div_pow]
     erw [h_order]
     rfl
@@ -563,8 +563,8 @@ lemma scaledSiegelConst_le : D.filling.scaledSiegelConst ≤
       mul_le_mul_of_nonneg_right D.card_mul_card_classes_mul_prod_le (by positivity)
     _ = _ := by ring
 
-/-- Reduction at the chosen places maps the integral group `New.Filling.latticeStabilizer` of the
-filling data onto the finite group `New.Filling.ResidueGL`. -/
+/-- Reduction at the chosen places maps the integral group `New.BesselSeriesData.latticeStabilizer` of the
+filling data onto the finite group `New.BesselSeriesData.ResidueGL`. -/
 lemma filling_reduction_surjective : Function.Surjective D.filling.reduction := by
   intro x
   -- A preimage is the lift of the residues of `x`, written in the lattice basis of the filling.
@@ -715,9 +715,9 @@ lemma pow_div_le_pow_sub_one : (D.N : ℝ) ^ D.k / D.b ≤ D.N ^ D.k - 1 := by
   calc (D.N : ℝ) ^ D.k / D.b ≤ D.N ^ D.k / 2 := by gcongr
     _ ≤ D.N ^ D.k - 1 := by linarith
 
-/-- The filling data of `D` satisfy the standing hypotheses `New.Filling.IsAdmissible`: the level
+/-- The filling data of `D` satisfy the standing hypotheses `New.BesselSeriesData.HasLevelAndSizeBounds`: the level
 is the preimage of the principal level, reduction is onto, and the size inequalities hold. -/
-instance : D.filling.IsAdmissible := by
+instance : D.filling.HasLevelAndSizeBounds := by
   have h_energy : 0 < D.filling.identitySecondMoment :=
     mul_pos (Nat.cast_pos.2 Nat.card_pos)
       (Nat.cast_pos.2 D.filling_fits.finrank_levelSpace_eq_sourceDim.2.2)

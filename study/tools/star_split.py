@@ -17,7 +17,7 @@ STAR = {"grh": "New.star_inequality", "grh-compact": "star_inequality"}
 UPPER = {
     # grh では上界をまとめた宣言が無く、主不等式の証明の中で A(a)・A(b)・B を組み合わせる
     "grh": ["New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top", "New.Data.signedIndexAtLe_projectedPoincare",
-            "New.Data.exists_le_finrank_iSup_map_goodPoincare"],
+            "New.exists_few_translates_finrank_map_ge"],
     # compact では A と B を一つの補題にまとめてある
     "grh-compact": ["Data.exists_family_covolumeSq_le"],
 }

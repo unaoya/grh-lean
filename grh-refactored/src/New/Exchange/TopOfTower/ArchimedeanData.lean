@@ -1,9 +1,10 @@
 module
 
 public import New.Exchange.TopOfTower.ParabolicThetaPeriods
+public import New.Exchange.TopOfTower.SmoothWittData
 
 /-!
-# Smooth local Witt theorem and the exchange identity for `V' ⊕ W₁` and `V'`
+# Archimedean slices for the exchange identity between `V' ⊕ W₁` and `V'`
 
 Construction of the real data for the exchange identity
 between the theta integrals of the pairs `(X, V' ⊕ W₁)` and `(X, V')`, where `X` splits over `W₁`.
@@ -11,10 +12,8 @@ between the theta integrals of the pairs `(X, V' ⊕ W₁)` and `(X, V')`, where
 * `New.Exchange.normalizedRealSection_spec`: a Schwartz Fock vector whose slices are a
   bump function times `realWeil 1 v`, scaled so that its slice at 0 for the opposite splitting is
   `v`.
-* `New.Exchange.exists_contDiff_witt`: a local form of Witt's theorem for spans: frames near a
-  nondegenerate frame `x` lie in the span of a unitary image of `x` that depends smoothly on them.
-* `New.Exchange.exists_standardExchangeAt_sum_of_realSlice`: two vectors, one with a prescribed slice at
-  zero, and a real weight that gives the coefficient of the standard exchange.
+* `New.Exchange.IsWittBump.standardExchangeAt_spec`: the two explicit sections of a Witt bump
+  give the standard exchange with the coefficient evaluated at its real period weight.
 
 Notions from other files:
 * `New.Space.Splitting`: a decomposition V = (lE^p ⊕ kE^p) ⊥ iV₀ with dual isotropic frames l, k and
@@ -149,58 +148,6 @@ lemma realZeroSection_spec (A : X.Splitting W₁ b) [IsBaseAdapted A]
     ExistsContDiffBumpBase.u_nonneg 0 hτ_zero
   exact ⟨hw, hw_zero⟩
 
-/-- A smooth local form of Witt's theorem, for spans. Let `J` be Hermitian and `x` a frame
-(a matrix of column vectors) with invertible Gram matrix `xᴴ * J * x`. There are elements `k y` of
-the unitary group `U J`, indexed by all frames `y`, such that the matrix of `k y` is a smooth
-function of `y` and, for `y` near `x`, the columns of `y` are linear combinations of those of
-`k y * x`. -/
-theorem exists_contDiff_witt {J : Matrix m m ℂ} (hJ : Jᴴ = J) {x : Matrix m b ℂ}
-    (hdet : (xᴴ * J * x).det ≠ 0) :
-    ∃ k : Matrix m b ℂ → U J,
-      ContDiff ℝ ∞ (fun y : Matrix m b ℂ ↦ (k y : Matrix m m ℂ)) ∧
-      ∀ᶠ y : Matrix m b ℂ in nhds x, ∃ c : Matrix b b ℂ, (k y : Matrix m m ℂ) * x * c = y := by
-  -- `L a` lies in the Lie algebra of `U J`, and `a - L a` keeps the span of `x`. The map
-  -- `T a = exp (L a) * (a - L a)` has derivative the identity at `1`, so it has a local inverse
-  -- `A`; apply `A` to a matrix `z y` near `1` with `z y * x = y`.
-  let w : Matrix b m ℂ := (xᴴ * J * x)⁻¹ * xᴴ
-  have hw (y : Matrix m b ℂ) : y * w * J * x = y := by
-    rw [Matrix.mul_assoc] at hdet
-    simp [w, hdet, Matrix.mul_assoc]
-  let L (a : Matrix m m ℂ) : Matrix m m ℂ := (a * x * w - x * w * aᴴ) * J
-  have hL (a : Matrix m m ℂ) : L a ∈ unitaryLie J := by
-    simp [unitaryLie, L, w, hJ, conjTranspose_nonsing_inv, Matrix.mul_assoc, sub_mul, mul_sub]
-  have hL_span (a : Matrix m m ℂ) : (a - L a) * x = x * (w * aᴴ * J * x) := by
-    simp only [L, Matrix.sub_mul, hw, _root_.sub_sub_cancel, Matrix.mul_assoc x]
-  let T (a : Matrix m m ℂ) : Matrix m m ℂ := NormedSpace.exp (L a) * (a - L a)
-  have hL₁ : L 1 = 0 := by simp [L]
-  have hT₁ : T 1 = 1 := by simp [T, hL₁]
-  have hT' : HasFDerivAt T (ContinuousLinearEquiv.refl ℝ _).toContinuousLinearMap 1 := by
-    obtain ⟨L', hL'⟩ := (by fun_prop : ContDiff ℝ 1 L).differentiable_one 1
-    open Norms.L2Operator in
-      -- The product rule gives `(id - L') + L'`.
-      refine ((HasFDerivAt.comp 1 (by simpa [hL₁] using hasFDerivAt_exp_zero) hL').fun_mul'
-        ((hasFDerivAt_id 1).fun_sub hL')).congr_fderiv ?_
-      simp only [hL₁, NormedSpace.exp_zero, sub_zero, id, one_smul, MulOpposite.op_one]
-      exact sub_add_cancel _ L'
-  obtain ⟨A, hA, hTA⟩ : ∃ A, ContDiff ℝ ∞ A ∧ ∀ᶠ z in nhds 1, T (A z) = z := by
-    have hT : ContDiffAt ℝ ω T 1 := by fun_prop
-    have h_inverse := hT.to_localInverse hT' (by simp)
-    obtain ⟨r, hr, h_ball⟩ := Metric.mem_nhds_iff.1 (h_inverse.eventually (by simp))
-    let bump : ContDiffBump (T 1) :=
-      ⟨r / 2 / 2, r / 2, half_pos (half_pos hr), half_lt_self (half_pos hr)⟩
-    obtain ⟨hA, h_eq⟩ := smoothCutoff_spec bump _
-      (Metric.closedBall_subset_ball (half_lt_self hr) |>.trans h_ball)
-    rw [← hT₁]
-    exact ⟨_, hA, (h_eq.fun_comp T).trans (HasStrictFDerivAt.eventually_right_inverse _)⟩
-  let z (y : Matrix m b ℂ) : Matrix m m ℂ := 1 - (x - y) * w * J
-  have hz : Tendsto z (nhds x) (nhds 1) := Continuous.tendsto' (by fun_prop) _ _ (by simp [z])
-  refine ⟨fun y ↦ expU ⟨L (A (z y)), hL _⟩, by fun_prop,
-    (hz.eventually hTA).mono fun y hy ↦ ⟨w * (A (z y))ᴴ * J * x, ?_⟩⟩
-  calc NormedSpace.exp (L (A (z y))) * x * (w * (A (z y))ᴴ * J * x)
-    _ = T (A (z y)) * x := by rw [Matrix.mul_assoc, ← hL_span, ← Matrix.mul_assoc]
-    _ = z y * x := by rw [hy]
-    _ = y := by simp [z, Matrix.sub_mul, hw]
-
 /-- The external product `realBoxProd he v w` of two Schwartz Fock vectors (all moments finite), for
 a splitting `e` of the coordinates compatible with the signs, is a Schwartz vector. -/
 lemma isSchwartzVector_realBoxProd {ι ι₁ ι₂ : Type*} [Fintype ι] [DecidableEq ι] [Fintype ι₁]
@@ -229,154 +176,6 @@ lemma isSchwartzVector_realBoxProd {ι ι₁ ι₂ : Type*} [Fintype ι] [Decida
     grw [fockMoment_realHeisenbergOp_le, pad_left, inner_le, mul_comm]
   exact ne_top_of_le_ne_top (mul_ne_top (mul_ne_top (isSchwartzVector_vacVector N) (hw N)) (hv N))
     outer_le
-
-/-- The cutoff starts below one third of the base determinant's squared norm and is one
-above two thirds of that squared norm. -/
-noncomputable def matrixInverseCutoffArg (A₀ A : Matrix b b ℂ) : ℝ :=
-  3 * Complex.normSq A.det / Complex.normSq A₀.det - 1
-
-/-- The inverse multiplied by a smooth cutoff that vanishes around singular matrices. -/
-noncomputable def smoothMatrixInverse (A₀ A : Matrix b b ℂ) : Matrix b b ℂ :=
-  Real.smoothTransition (matrixInverseCutoffArg A₀ A) • A⁻¹
-
-/-- The cutoff makes inversion smooth globally and leaves it unchanged near the base matrix. -/
-lemma smoothMatrixInverse_spec {A₀ : Matrix b b ℂ} (hdet : A₀.det ≠ 0) :
-    ContDiff ℝ ∞ (smoothMatrixInverse A₀) ∧
-      smoothMatrixInverse A₀ =ᶠ[nhds A₀] fun A : Matrix b b ℂ ↦ A⁻¹ := by
-  have det_smooth : ContDiff ℝ ∞ (fun A : Matrix b b ℂ ↦ A.det) := by
-    simp only [det_apply]
-    fun_prop
-  have re_smooth : ContDiff ℝ ∞ (fun A : Matrix b b ℂ ↦ A.det.re) :=
-    (Complex.reCLM.contDiff : ContDiff ℝ ∞ Complex.re).comp det_smooth
-  have im_smooth : ContDiff ℝ ∞ (fun A : Matrix b b ℂ ↦ A.det.im) :=
-    (Complex.imCLM.contDiff : ContDiff ℝ ∞ Complex.im).comp det_smooth
-  have normSq_smooth : ContDiff ℝ ∞ (fun A : Matrix b b ℂ ↦ Complex.normSq A.det) := by
-    simpa only [Complex.normSq_apply] using (re_smooth.mul re_smooth).add (im_smooth.mul im_smooth)
-  have arg_smooth : ContDiff ℝ ∞ (matrixInverseCutoffArg A₀) :=
-    (((contDiff_const (c := (3 : ℝ))).mul normSq_smooth).div_const
-      (Complex.normSq A₀.det)).sub contDiff_const
-  refine ⟨contDiff_iff_contDiffAt.2 fun A ↦ ?_, ?_⟩
-  · by_cases hA : A.det = 0
-    · have h_neg : matrixInverseCutoffArg A₀ A < 0 := by simp [matrixInverseCutoffArg, hA]
-      refine (contDiffAt_const (c := (0 : Matrix b b ℂ))).congr_of_eventuallyEq ?_
-      filter_upwards [arg_smooth.continuous.continuousAt.eventually_lt continuousAt_const h_neg]
-        with B hB
-      simp [smoothMatrixInverse, Real.smoothTransition.zero_of_nonpos hB.le]
-    · have adjugate_smooth : ContDiffAt ℝ ∞ (fun B : Matrix b b ℂ ↦ B.adjugate) A := by
-        refine contDiffAt_pi.2 fun i : b ↦ contDiffAt_pi.2 fun j : b ↦ ?_
-        simp only [adjugate_apply, det_apply, updateRow_apply, prod_ite]
-        fun_prop
-      have h_inv : ContDiffAt ℝ ∞ (fun B : Matrix b b ℂ ↦ B⁻¹) A := by
-        simp only [Matrix.inv_def, Ring.inverse_eq_inv']
-        exact (det_smooth.contDiffAt.inv hA).smul adjugate_smooth
-      exact (Real.smoothTransition.contDiff.comp arg_smooth).contDiffAt.smul h_inv
-  · have h_base : 1 < matrixInverseCutoffArg A₀ A₀ := by
-      unfold matrixInverseCutoffArg
-      rw [mul_div_cancel_right₀ _ (Complex.normSq_pos.2 hdet).ne']
-      norm_num
-    filter_upwards [continuousAt_const.eventually_lt arg_smooth.continuous.continuousAt h_base]
-      with B hB
-    simp [smoothMatrixInverse, Real.smoothTransition.one_of_one_le hB.le]
-
-/-- If `x * A` has an invertible Gram matrix for `J` and equals `g * x₀ * c` with `g` in the unitary
-group `U J`, then `x` has the same form `g * x₀ * c'`, and `c'` carries the Gram matrix of `x₀` to
-that of `x`. -/
-lemma mul_mul_inv_eq_and_gram_eq {J : Matrix m m ℂ} (g : U J) {x₀ x : Matrix m b ℂ}
-    {A c : Matrix b b ℂ}
-    (hc : (g : Matrix m m ℂ) * x₀ * c = x * A) (hdet : ((x * A)ᴴ * J * (x * A)).det ≠ 0) :
-    (g : Matrix m m ℂ) * x₀ * (c * A⁻¹) = x ∧
-      (c * A⁻¹)ᴴ * (x₀ᴴ * J * x₀) * (c * A⁻¹) = xᴴ * J * x := by
-  rw [gram_mul, det_mul] at hdet
-  have hx : (g : Matrix m m ℂ) * x₀ * (c * A⁻¹) = x := by
-    simp [← Matrix.mul_assoc, hc, right_ne_zero_of_mul hdet]
-  exact ⟨hx, by conv_rhs => rw [← hx, gram_mul, U.gram_invariant]⟩
-
-/-- Apply the Gram left inverse of the base frame after moving the vector back by `g`. -/
-noncomputable def wittSpanCoefficient (J : Matrix m m ℂ) (x₀ y : Matrix m b ℂ) (g : U J) : Matrix b b ℂ :=
-  (x₀ᴴ * J * x₀)⁻¹ * (x₀ᴴ * J * ((↑g⁻¹ : Matrix m m ℂ) * y))
-
-/-- The Gram left inverse recovers any coefficient that represents the moved frame. -/
-lemma wittSpanCoefficient_spec (J : Matrix m m ℂ) (x₀ y : Matrix m b ℂ) (g : U J)
-    (h_det : (x₀ᴴ * J * x₀).det ≠ 0) {c : Matrix b b ℂ}
-    (h : (g : Matrix m m ℂ) * x₀ * c = y) :
-    wittSpanCoefficient J x₀ y g = c := by
-  unfold wittSpanCoefficient
-  rw [← h]
-  have h_inv : (↑g⁻¹ : Matrix m m ℂ) * ((g : Matrix m m ℂ) * x₀ * c) = x₀ * c := by
-    simp [← Matrix.mul_assoc]
-  rw [h_inv, ← Matrix.mul_assoc (x₀ᴴ * J), nonsing_inv_mul_cancel_left _ _ h_det.isUnit]
-
-/-- Smooth data for Witt's theorem near a frame `x₀`, for a form `J`: a function `γ` on square
-matrices, unitary elements `k y` indexed by frames `y`, and a bump function `σ` on families of
-frames. For each member `y` of a family at which `σ` does not vanish, `γ` inverts the Gram matrix of
-`y` and `y` lies in the span of `k y * x₀`. -/
-structure IsWittBump {ι : Type*} [Fintype ι] (J : Matrix m m ℂ) (x₀ : Matrix m b ℂ)
-    (γ : Matrix b b ℂ → Matrix b b ℂ) (k : Matrix m b ℂ → U J) (σ : (ι → Matrix m b ℂ) → ℝ) :
-    Prop where
-  /-- `γ` is smooth. -/
-  contDiff_inv : ContDiff ℝ ∞ γ
-  /-- `γ` inverts the Gram matrix of `x₀`. -/
-  inv_gram_base : γ (x₀ᴴ * J * x₀) = (x₀ᴴ * J * x₀)⁻¹
-  /-- The matrix of `k y` is a smooth function of `y`. -/
-  contDiff_unitary : ContDiff ℝ ∞ fun y : Matrix m b ℂ ↦ (k y : Matrix m m ℂ)
-  /-- `σ` is smooth. -/
-  contDiff_bump : ContDiff ℝ ∞ σ
-  /-- `σ` has compact support. -/
-  hasCompactSupport_bump : HasCompactSupport σ
-  /-- `σ` is nonnegative. -/
-  bump_nonneg : ∀ x : ι → Matrix m b ℂ, 0 ≤ σ x
-  /-- `σ` is `1` at the constant family `x₀`. -/
-  bump_base : σ (fun _ : ι ↦ x₀) = 1
-  /-- Where `σ` does not vanish, `wittSpanCoefficient` expresses the frame in the span. -/
-  span_mul_eq (_ : (x₀ᴴ * J * x₀).det ≠ 0)
-      (x : ι → Matrix m b ℂ) (_ : σ x ≠ 0) (i : ι) :
-    (k (x i) : Matrix m m ℂ) * x₀ * wittSpanCoefficient J x₀ (x i) (k (x i)) = x i
-  /-- Where `σ` does not vanish, `γ` inverts the Gram matrix of each frame. -/
-  inv_gram : ∀ x : ι → Matrix m b ℂ, σ x ≠ 0 → ∀ i : ι,
-    γ ((x i)ᴴ * J * x i) = ((x i)ᴴ * J * x i)⁻¹
-  /-- Where `σ` does not vanish, the Gram matrix of each frame is invertible. -/
-  det_gram_ne_zero : ∀ x : ι → Matrix m b ℂ, σ x ≠ 0 → ∀ i : ι, ((x i)ᴴ * J * x i).det ≠ 0
-
-/-- For `J` Hermitian and a frame `x₀` with invertible Gram matrix there are a smooth function `γ`,
-elements `k y` of `U J` depending smoothly on the frame `y` and a bump function `σ`, equal to 1 at
-the constant family `x₀`, such that for each member `y` of a family where `σ` is nonzero `γ` inverts
-the invertible Gram matrix of `y` and `y` lies in the span of `k y * x₀` (`IsWittBump`). -/
-lemma exists_contDiff_witt_and_bump {ι : Type*} [Fintype ι] {J : Matrix m m ℂ} (hJ : Jᴴ = J)
-    {x₀ : Matrix m b ℂ} (hdet : (x₀ᴴ * J * x₀).det ≠ 0) :
-    ∃ (γ : Matrix b b ℂ → Matrix b b ℂ) (k : Matrix m b ℂ → U J) (σ : (ι → Matrix m b ℂ) → ℝ),
-      IsWittBump J x₀ γ k σ := by
-  let γ := smoothMatrixInverse (x₀ᴴ * J * x₀)
-  obtain ⟨γ_smooth, γ_inv⟩ := smoothMatrixInverse_spec hdet
-  obtain ⟨k, k_smooth, span_near⟩ := exists_contDiff_witt hJ hdet
-  have gram_near : ∀ᶠ y : Matrix m b ℂ in nhds x₀,
-      γ (yᴴ * J * y) = (yᴴ * J * y)⁻¹ ∧ (yᴴ * J * y).det ≠ 0 :=
-    Continuous.tendsto (f := fun y : Matrix m b ℂ ↦ yᴴ * J * y) (by fun_prop) x₀
-      (γ_inv.and (ContinuousAt.eventually_ne (by fun_prop) hdet))
-  obtain ⟨σ, σ_supp, σ_cpt, σ_smooth, σ_range, σ_one⟩ :=
-    exists_contDiff_tsupport_subset
-      (nhds_pi.le (eventually_pi fun _ : ι ↦ span_near.and gram_near))
-  have near (x : ι → Matrix m b ℂ) (hx : σ x ≠ 0) (i : ι) :
-      (∃ c : Matrix b b ℂ, (k (x i) : Matrix m m ℂ) * x₀ * c = x i) ∧
-        γ ((x i)ᴴ * J * x i) = ((x i)ᴴ * J * x i)⁻¹ ∧ ((x i)ᴴ * J * x i).det ≠ 0 :=
-    σ_supp (subset_closure hx) i
-  simp only [forall_and] at near
-  obtain ⟨span_supp, inv_supp, det_supp⟩ := near
-  refine ⟨γ, k, σ, γ_smooth, γ_inv.eq_of_nhds, k_smooth, σ_smooth, σ_cpt,
-    fun x ↦ (σ_range ⟨x, rfl⟩).1, σ_one, fun h_det x hx i ↦ ?_, inv_supp, det_supp⟩
-  obtain ⟨c, hc⟩ := span_supp x hx i
-  rwa [wittSpanCoefficient_spec J x₀ (x i) (k (x i)) h_det hc]
-
-omit [DecidableEq m] in
-/-- The `J`-orthogonal projection `x * (xᴴ * J * x)⁻¹ * xᴴ * J * x₀` of `x₀` to the span of a frame
-`x` does not change when `x` is multiplied on the right by an invertible matrix. -/
-lemma mul_gram_inv_mul_of_isUnit_det (J : Matrix m m ℂ) (x x₀ : Matrix m b ℂ) {C : Matrix b b ℂ}
-    (hC : IsUnit C.det) :
-    x * C * (((x * C)ᴴ * J * (x * C))⁻¹ * ((x * C)ᴴ * J * x₀)) =
-      x * ((xᴴ * J * x)⁻¹ * (xᴴ * J * x₀)) := by
-  have hC' : IsUnit Cᴴ.det := by simpa using hC
-  rw [gram_mul, Matrix.mul_inv_rev, Matrix.mul_inv_rev, conjTranspose_mul]
-  simp only [Matrix.mul_assoc, mul_nonsing_inv_cancel_left _ _ hC,
-    nonsing_inv_mul_cancel_left _ _ hC']
 
 /-- Read the bottom-right block after moving the first frame back to its standard position. -/
 def frameComplementMatrix {t' : b → ℤˣ}
@@ -469,6 +268,15 @@ noncomputable def exchangeSection {t' : b → ℤˣ}
 noncomputable def frameBumpDensity (bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ)
     (N : InfinitePlace E → ℕ) (x : InfinitePlace E → Matrix b b ℂ) : ℝ :=
   bump (fun w ↦ fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ) * x w) * ‖∏ w, (x w).det ^ N w‖ ^ 2
+
+/-- Evaluate the bump at the projections of the standard first frame onto the spans of its
+images under `h⁻¹` at the infinite places. -/
+noncomputable def realFramePeriodWeight {t' : b → ℤˣ}
+    (gramInverse : Matrix b b ℂ → Matrix b b ℂ)
+    (bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ)
+    (h : GInf E (t' ⊕ᵥ s)) : ℝ :=
+  bump (frameProjection (t' := t') (s := s) gramInverse ∘ fun w : InfinitePlace E ↦
+    (↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ))
 
 /-- Slices of the normalized section for the weighted frame bump. -/
 lemma normalizedFrameBump_schwartz_and_realSlice (D : X.Splitting W₁ b) [IsBaseAdapted D] {t' : b → ℤˣ}
@@ -838,9 +646,7 @@ lemma IsWittBump.eventually_bump_frameProjection_ne_zero
     {k : Matrix (b ⊕ n) b ℂ → U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ)}
     {bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ}
     (hW : IsWittBump (signMatrix (t' ⊕ᵥ s)) (fromRows 1 0) gramInverse k bump) :
-    ∀ᶠ h : GInf E (t' ⊕ᵥ s) in nhds 1,
-      bump (frameProjection (t' := t') (s := s) gramInverse ∘ fun w : InfinitePlace E ↦
-        (↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * (fromRows 1 0 : Matrix (b ⊕ n) b ℂ)) ≠ 0 := by
+    ∀ᶠ h : GInf E (t' ⊕ᵥ s) in nhds 1, realFramePeriodWeight gramInverse bump h ≠ 0 := by
   have γ_smooth : ContDiff ℝ ∞ gramInverse := hW.contDiff_inv
   have σ_smooth : ContDiff ℝ ∞ bump := hW.contDiff_bump
   let x₀ : Matrix (b ⊕ n) b ℂ := fromRows 1 0
@@ -848,8 +654,8 @@ lemma IsWittBump.eventually_bump_frameProjection_ne_zero
     change x₀ * (gramInverse (x₀ᴴ * signMatrix (t' ⊕ᵥ s) * x₀) * (x₀ᴴ * signMatrix (t' ⊕ᵥ s) * x₀)) = x₀
     rw [hW.inv_gram_base, gram_signMatrix_fromRows_one_zero]
     simp [IsHermitianInvolution.det_ne_zero]
-  refine (Continuous.tendsto (by fun_prop [frameProjection]) 1).eventually_ne ?_
-  simp [comp_def, x₀, proj_base, hW.bump_base]
+  refine (Continuous.tendsto (by fun_prop [realFramePeriodWeight, frameProjection]) 1).eventually_ne ?_
+  simp [realFramePeriodWeight, comp_def, x₀, proj_base, hW.bump_base]
 
 /-- Let `gramInverse`, `k`, `bump` be smooth Witt data near `x₀ = fromRows 1 0` (`IsWittBump`): for frames `y`
 where the bump function `bump` is nonzero, `y` lies in the span of `k y * x₀` with `k y` unitary, and
@@ -887,9 +693,7 @@ lemma IsWittBump.isPeriodIdentity {t' : b → ℤˣ} {gramInverse : Matrix b b �
       ((bump (fun w : InfinitePlace E ↦ fromRows (1 : Matrix b b ℂ) 0 * atRealPlace x w) *
         ‖∏ w : InfinitePlace E, (atRealPlace x w).det ^ (halfRank + μ w)‖ ^ 2) • sliceScale) • v) :
     IsPeriodIdentity X D V' 𝔠 Φ Λ
-      (fun h : GInf E (t' ⊕ᵥ s) ↦ bump (frameProjection (t' := t') (s := s) gramInverse ∘
-        fun w : InfinitePlace E ↦ (↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) *
-          fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ)))
+      (realFramePeriodWeight gramInverse bump)
       (ramifiedThetaIntegral W₁ W₁ 𝔠 v₁ (stdColDatum 𝔠.semilocalChar 1) 1) := by
   -- Fix `h` and let `y` be these projections. If `bump y ≠ 0`, then `h * k y` keeps the span of `x₀`,
   -- so it is block diagonal. Its blocks give a point at which the moved slice of `Φ` is a multiple
@@ -936,7 +740,8 @@ lemma IsWittBump.isPeriodIdentity {t' : b → ℤˣ} {gramInverse : Matrix b b �
   simp only [map_smul, smul_eq_mul, integral_const_mul, thetaOnRealData_boxProd_eq_mul]
   -- The factor of `v₁` integrates to a theta integral that does not depend on `g`.
   rw [← equalRankRamifiedThetaIntegral_isConstant D₁ 𝔠 (Dvd.intro halfRank hj.symm) hv₁ g]
-  simp only [thetaIntegral, ← infiniteDet_apply, y, x₁, x₀, prod_conj_pow_eq_norm_div 𝔠 halfRank, hj,
+  simp only [thetaIntegral, ← infiniteDet_apply, y, x₁, x₀, realFramePeriodWeight,
+    prod_conj_pow_eq_norm_div 𝔠 halfRank, hj,
     real_smul, fromRows_mul, Matrix.one_mul, Matrix.zero_mul]
   push_cast
   ring
@@ -951,14 +756,13 @@ lemma IsWittBump.integrable_and_invariant_periodWeight
     {k : Matrix (b ⊕ n) b ℂ → USign (t' ⊕ᵥ s)}
     {bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ}
     (hW : IsWittBump (signMatrix (t' ⊕ᵥ s)) (fromRows 1 0) gramInverse k bump) :
-    let ρ (h : GInf E (t' ⊕ᵥ s)) :=
-      bump (frameProjection (t' := t') (s := s) gramInverse ∘ fun w : InfinitePlace E ↦
-      (↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * fromRows (1 : Matrix b b ℂ) 0)
-    Integrable (finiteLevelPeriodWeight ρ) (cosetMeasure volume (volume.prod volume) G.sum) ∧
+    Integrable (finiteLevelPeriodWeight (realFramePeriodWeight (t' := t') (s := s) gramInverse bump))
+      (cosetMeasure volume (volume.prod volume) G.sum) ∧
       ∀ a : G E t' × G E s, ∀ g,
-        finiteLevelPeriodWeight ρ (G.sum a * g) = finiteLevelPeriodWeight ρ g := by
+        finiteLevelPeriodWeight (realFramePeriodWeight gramInverse bump) (G.sum a * g) =
+          finiteLevelPeriodWeight (realFramePeriodWeight gramInverse bump) g := by
   classical
-  intro ρ
+  let ρ : GInf E (t' ⊕ᵥ s) → ℝ := realFramePeriodWeight gramInverse bump
   let x₀ : Matrix (b ⊕ n) b ℂ := fromRows 1 0
   let x (h : GInf E (t' ⊕ᵥ s)) (w : InfinitePlace E) :=
     (↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀
@@ -1057,43 +861,59 @@ lemma IsWittBump.integrable_and_invariant_periodWeight
         ((Matrix.isUnit_iff_isUnit_det _).mp (a.1.1⁻¹ w).val.isUnit)
     exact finiteLevelPeriodWeight_sum_mul_eq ρ a g hreal
 
-/-- Let `D` be an adapted Witt decomposition of the Hermitian space `X` (signs `r`) as `W₁` (signs
-`s`) plus `card b` hyperbolic planes, where `W₁` has even rank and an adapted splitting `D₁` along
-an isotropic line, and let `V'` be a space with basis indexed by `b` and signs `t'`. Let `v` and
-`v₁` be Schwartz vectors for `(W₁, V')` and `(W₁, W₁)`. Then there are vectors `Φ` for
-`(X, V' ⊕ W₁)` and `Λ` for `(X, V')` with two properties. The slice `realSlice` of `Λ` at `0`, its
-value at `0` in the mixed Schrödinger–Fock model of the splitting `D.symm` with the isotropic frames
-exchanged, is `v`. Both vectors are Schwartz. The weight `ρ` from the real bump has positive
-`periodExchangeScale D V' ρ`. For each tame character `𝔠` of weight `μ`, the coefficient `c` is
-`periodExchangeCoefficient D V' 𝔠 e ρ` applied to the equal-rank period of `v₁` at `1`.
-Its squared norm divided by the square of the scale is
-`lValueProdInt 𝔠 (rk (V' ⊕ W₁) - rk X / 2) * normalizedEqualRankPeriod W₁ 𝔠 v₁`.
-For all integral `z` the theta
-integral of `Φ` and the row datum of `z` is `c` times that of `Λ` and the column datum of `z`. With
-`χ` the character of `𝔠` at its ramified places, these data are `x ↦ χ⁻¹ (det)` of the matrix with
-the rows of `z` and `x` ordered by `e`, and `x ↦ χ⁻¹ (det (z * x))`. -/
-theorem exists_standardExchangeAt_sum_of_realSlice (D : X.Splitting W₁ b) [IsBaseAdapted D] {t : a → ℤˣ}
-    {t' : b → ℤˣ} {W : Space E a t} (D₁ : W₁.Splitting W Unit) [IsBaseAdapted D₁]
+/-- At the infinite places, restrict the frame bump to the first block and weight it
+by the squared determinant powers with exponent `halfRank + μ(w).toNat`. -/
+noncomputable def standardExchangeSliceDensity
+    (bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ) (μ : InfinitePlace E → ℤ) :
+    (InfinitePlace E × b × b → ℂ) → ℝ :=
+  frameBumpDensity bump (fun w ↦ Fintype.card n / 2 + (μ w).toNat) ∘ placeMatrices E b b
+
+/-- The small-rank section for a Witt bump has the normalized weighted bump as its slice density. -/
+noncomputable def standardExchangeLowerSection (D : X.Splitting W₁ b) [IsBaseAdapted D]
+    {t' : b → ℤˣ} (V' : Space E b t') (bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ)
+    (μ : InfinitePlace E → ℤ) (v : PairFock E s t') : PairFock E r t' :=
+  normalizedRealSection D V' (standardExchangeSliceDensity bump μ) v
+
+/-- The large-rank section for the same density uses the unitary that moves the Witt frame. -/
+noncomputable def standardExchangeUpperSection (D : X.Splitting W₁ b) [IsBaseAdapted D]
+    {t' : b → ℤˣ} (V' : Space E b t')
+    (gramInverse : Matrix b b ℂ → Matrix b b ℂ) (k : Matrix (b ⊕ n) b ℂ → USign (t' ⊕ᵥ s))
+    (bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ)
+    (μ : InfinitePlace E → ℤ) (v : PairFock E s t') (v₁ : PairFock E s s) : PairFock E r (t' ⊕ᵥ s) :=
+  let τ := standardExchangeSliceDensity bump μ
+  exchangeSliceSection D V' bump k (frameProjection (t' := t') (s := s) gramInverse)
+    (Fintype.card n / 2)
+    (Int.toNat ∘ μ) (realSliceScale D V' τ) v v₁
+
+/-- The lower section recovers `v` at the opposite zero slice. Both sections are Schwartz and
+satisfy the standard exchange with the real frame weight of the same Witt bump. -/
+theorem IsWittBump.standardExchangeAt_spec {t' : b → ℤˣ}
+    {gramInverse : Matrix b b ℂ → Matrix b b ℂ} {k : Matrix (b ⊕ n) b ℂ → USign (t' ⊕ᵥ s)}
+    {bump : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ}
+    (hW : IsWittBump (signMatrix (t' ⊕ᵥ s)) (fromRows 1 0) gramInverse k bump)
+    (D : X.Splitting W₁ b) [IsBaseAdapted D] {t : a → ℤˣ} {W : Space E a t}
+    (D₁ : W₁.Splitting W Unit) [IsBaseAdapted D₁]
     (V' : Space E b t') (e : b ⊕ b ⊕ n ≃ m) (hn : 2 ∣ Fintype.card n) (μ : InfinitePlace E → ℤ)
     {v : PairFock E s t'} {v₁ : PairFock E s s} (hv : IsSchwartzVector v)
     (hv₁ : IsSchwartzVector v₁) :
-    ∃ (Φ : PairFock E r (t' ⊕ᵥ s)) (Λ : PairFock E r t') (ρ : GInf E (t' ⊕ᵥ s) → ℝ),
-      realSlice D.symm V' 0 Λ = v ∧ IsSchwartzVector Φ ∧ IsSchwartzVector Λ ∧
-      0 < periodExchangeScale D V' ρ ∧
+    realSlice D.symm V' 0 (standardExchangeLowerSection D V' bump μ v) = v ∧
+      IsSchwartzVector (standardExchangeUpperSection D V' gramInverse k bump μ v v₁) ∧
+      IsSchwartzVector (standardExchangeLowerSection D V' bump μ v) ∧
+      0 < periodExchangeScale D V' (realFramePeriodWeight gramInverse bump) ∧
       ∀ 𝔠 : SplitTameChar E μ,
-        let c := periodExchangeCoefficient D V' 𝔠 e ρ
+        let c := periodExchangeCoefficient D V' 𝔠 e (realFramePeriodWeight gramInverse bump)
           (ramifiedThetaIntegral W₁ W₁ 𝔠 v₁ (stdColDatum 𝔠.semilocalChar 1) 1)
-        (periodExchangeScale D V' ρ)⁻¹ ^ 2 * ‖c‖ ^ 2 =
+        (periodExchangeScale D V' (realFramePeriodWeight gramInverse bump))⁻¹ ^ 2 * ‖c‖ ^ 2 =
           lValueProdInt 𝔠 (targetRankSubHalfCommonRank (Fintype.card m) (Fintype.card (b ⊕ n))) *
             normalizedEqualRankPeriod W₁ 𝔠 v₁ ∧
-        StandardExchangeAt X (V'.sum W₁) V' 𝔠 e Φ Λ c := by
+        StandardExchangeAt X (V'.sum W₁) V' 𝔠 e
+          (standardExchangeUpperSection D V' gramInverse k bump μ v v₁)
+          (standardExchangeLowerSection D V' bump μ v) c := by
   -- A smooth unitary `k y` moves the span of `x₀ = fromRows 1 0` onto that of a nearby frame `y`.
   -- The vectors have bump functions as slices, the one for `V' ⊕ W₁` twisted by `k`, and
   -- `norm_sq_and_standardExchangeAt_of_periodIdentity` compares periods.
-  obtain ⟨halfRank, hj⟩ : ∃ halfRank : ℕ, Fintype.card n = 2 * halfRank := exists_eq_mul_right_of_dvd hn
-  obtain ⟨gramInverse, k, bump, hW⟩ := exists_contDiff_witt_and_bump (ι := InfinitePlace E)
-    (J := signMatrix (t' ⊕ᵥ s)) (x₀ := fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ)) isHermitian
-    (by simp [gram_signMatrix_fromRows_one_zero, IsHermitianInvolution.det_ne_zero])
+  let halfRank := Fintype.card n / 2
+  have hj : Fintype.card n = 2 * halfRank := (Nat.mul_div_cancel' hn).symm
   let z : Matrix (b ⊕ n) b ℂ → Matrix (b ⊕ n) b ℂ := frameProjection (t' := t') (s := s) gramInverse
   have γ_smooth : ContDiff ℝ ∞ gramInverse := hW.contDiff_inv
   have z_smooth : ContDiff ℝ ∞ z := by fun_prop [frameProjection]
@@ -1114,15 +934,15 @@ theorem exists_standardExchangeAt_sum_of_realSlice (D : X.Splitting W₁ b) [IsB
   have h_vanish : SlicesVanishOutside D (V'.sum W₁) t' Φ := fun x hx w ↦ by
     have hσ : bump (z ∘ atRealPlace x) ≠ 0 := fun h₀ ↦ hx (by simp [Φ_slice, exchangeSection, h₀])
     exact ⟨wittFrameCoefficient gramInverse k (atRealPlace x w), (hW.wittFrameCoefficient_spec hσ w).2.trans (gram_atRealPlace _ w)⟩
-  let ρ (h : GInf E (t' ⊕ᵥ s)) : ℝ := bump (z ∘ fun w ↦
-    (↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * (fromRows 1 0 : Matrix (b ⊕ n) b ℂ))
+  let ρ : GInf E (t' ⊕ᵥ s) → ℝ := realFramePeriodWeight gramInverse bump
   have h_period (𝔠 : SplitTameChar E μ) :
       IsPeriodIdentity X D V' 𝔠 Φ Λ ρ (ramifiedThetaIntegral W₁ W₁ 𝔠 v₁ (stdColDatum 𝔠.semilocalChar 1)
         1) := by
     lift μ to InfinitePlace E → ℕ using fun w ↦ (𝔠.weight_pos w).le
     exact hW.isPeriodIdentity D D₁ V' hj 𝔠 hv₁ Φ_slice Λ_slice
   obtain ⟨hρ_int, hρ_inv⟩ := hW.integrable_and_invariant_periodWeight
-  exact ⟨Φ, Λ, ρ, Λ_zero, hΦ, hΛ, norm_sq_and_standardExchangeAt_of_periodIdentity X D D₁ V' _ hn (fun _ ↦ hW.bump_nonneg _)
+  exact ⟨Λ_zero, hΦ, hΛ,
+    norm_sq_and_standardExchangeAt_of_periodIdentity X D D₁ V' _ hn (fun _ ↦ hW.bump_nonneg _)
     hW.eventually_bump_frameProjection_ne_zero hρ_int hρ_inv hΦ hΛ h_period (.inl h_vanish)⟩
 
 end New.Exchange

@@ -725,7 +725,7 @@ lemma stdClassSum_thirdExchangeKernel_productDatum (bases : D.ShortRowBases) {a 
   · -- the polynomials: the stacked determinants are the sum over the coordinates of
     -- `paddedMinorProd`
     simpa [signOrder, Prod.map_comp_map, ← comp_assoc] using!
-      renameRowsCols_stackedDetProd_eq_sum (bases := bases) j _ inl (inr ∘ inr)
+      renameRowsCols_stackedDetProd_eq_sum j _ (D.shortRows (bases := bases) _) inl (inr ∘ inr)
   · -- the points, entry by entry
     apply G.ext_adeleMatrix
     simp [← ext_iff, Prod.ext_iff, funext_iff, New.U.sum, regroupEquiv, Matrix.one_apply]

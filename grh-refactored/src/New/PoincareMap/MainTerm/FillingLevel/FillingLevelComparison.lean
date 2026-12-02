@@ -11,17 +11,20 @@ character are expressed using the projected coordinates at the selected places.
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open NumberField MeasureTheory Matrix ENNReal Fintype Floors FloorGroups Function
   ComplexOrder SemilocalField Measure Filter Complex Set
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape}
 
-variable {S : Filling E 𝔰} {T : Finset (FinPlace E)} [T.StarStable] {x : S.GFin}
+variable {S : BesselSeriesData E 𝔰} {T : Finset (FinPlace E)} [T.StarStable] {x : S.GFin}
 
 variable [P : IntegralPlace (LocProd T)]
-  {F : PlaceData (Fin (𝔰.k - (6 * 𝔰.ϱ + 13))) (S.latticeMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5)}
+  {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+    (finitePlaceHyperbolicPairs 𝔰)}
 
 /-- Let `F` be a filling datum at `T` (`hF`): a large lattice datum on the completions at `T` whose
 modulus `F.levelUnit` is the component of `M = p₀p₁ = S.ideleM`. Let `M⁻¹` be integral off `T`
@@ -59,4 +62,4 @@ theorem IsFillingData.psi_simpleRootSum_eq_unipotentChar [hF : S.IsFillingData T
       simp [hF.levelUnit_eq, hF.psi_eq, simpleRootSum, toPlaces]
     _ = _ := S.charOnPlaces_evalPlaces T h_int
 
-end New.Filling
+end New.BesselSeriesData

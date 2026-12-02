@@ -1,16 +1,18 @@
 ## grh-snapshot：一変数 `New.CMLattice.exponentAtRoot_spec` から多変数 `New.Parameters.hasNormalForm_atRoot` へ
 
-この段の New の宣言 168（一変数の正規形は除く）。モジュールごと：
+この段の New の宣言 169（一変数の正規形は除く）。モジュールごと：
 
 | モジュール | 宣言 | 行数 |
 |---|---:|---:|
-| `ThetaFunction.FormalGroup.Exponent` | 49 | 526 |
+| `ThetaFunction.FormalGroup.Exponent` | 49 | 527 |
 | `ThetaFunction.FormalGroup.ThetaProducts` | 16 | 360 |
 | `ThetaFunction.FormalGroup.FrobeniusCongruence` | 15 | 214 |
-| `Setting.FieldsAndPlaces` | 43 | 212 |
-| `NumberTheory.Fields.PrimeDecomposition` | 22 | 171 |
-| `ThetaFunction.FormalGroup.Resolution` | 12 | 100 |
+| `Setting.FieldTower` | 28 | 128 |
+| `ThetaFunction.FormalGroup.Resolution` | 13 | 106 |
+| `NumberTheory.Fields.CyclotomicDifferent` | 15 | 105 |
+| `Setting.FieldsAndPlaces` | 15 | 84 |
 | `ThetaFunction.FormalGroup.NormalForm` | 9 | 79 |
+| `NumberTheory.Fields.PrimeDecomposition` | 7 | 66 |
 | `NumberTheory.Fields.PrimePartners` | 1 | 7 |
 | `Setting.CMConstants.CMCurve` | 1 | 4 |
 
@@ -27,12 +29,12 @@
 | `isOpen_ker_cyclotomicCharMod` | Lib.ClassField.Places.DecompositionCyclotomic | 8 | `Parameters.irreducible_cyclotomic` |
 | `isEquiv_placeOfEmb` | Lib.ClassField.Places.ValuationSubrings | 7 | `IsIntegralAbove.norm_le_one` |
 | `algebraMap_mem_Ô` | Lib.Adelic.FiniteAdeles.Basic | 7 | `IsIntegralAbove.coprimeDenominator_spec` |
-| `mem_Ô` | Lib.Adelic.FiniteAdeles.Basic | 6 | `finiteAdeleCoprimeDenominator_spec` |
+| `mem_Ô` | Lib.Adelic.FiniteAdeles.Basic | 6 | `div_pow_padicValNat_coprime_and_mul_mem_Ô` |
 | `instIsAlgClosureΩOfCharZero` | Lib.ClassField.Places.ProfiniteGalois | 6 | `Parameters.irreducible_cyclotomic` |
 | `Variety.IsAbsIntegrallyClosedLocal.toIsLocalRing` | Lib.General.Algebra.AbsIntegrallyClosed | 5 | `coeff_subst_linearSeries` |
 | `instIsGaloisGroupRingOfIntegers_lib` | Lib.ClassField.Places.ValuationSubrings | 4 | `Parameters.forall_map_galOfPlaceInt_eq_pow_iff` |
 | `CMLattice.hasSubst_translatedY_subst` | Lib.CM.Integrality.LogTheta | 4 | `CMLattice.rescale_mem_range_of_mem_multiSeriesRing` |
 | `map_star_CM` | Lib.Adelic.FiniteAdeles.Basic | 4 | `Parameters.star_sqrtNegDInE` |
-| `v_algebraMap_eq_one` | Lib.Adelic.FiniteAdeles.Basic | 4 | `finiteAdeleCoprimeDenominator_spec` |
-| `CMType.toIsCMField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 4 | `Parameters.norm_conj_pow_sub_partner_le`、`Parameters.norm_pow_sub_conj_partner_le`、`Parameters.star_sqrtNegDInE` |
+| `v_algebraMap_eq_one` | Lib.Adelic.FiniteAdeles.Basic | 4 | `div_pow_padicValNat_coprime_and_mul_mem_Ô` |
+| `CMType.toIsCMField` | Lib.General.NumberTheory.NumberFieldEmbeddings | 4 | `Parameters.IsIdOrConjWithSign`、`Parameters.norm_conj_pow_sub_partner_le`、`Parameters.norm_pow_sub_conj_partner_le` |
 

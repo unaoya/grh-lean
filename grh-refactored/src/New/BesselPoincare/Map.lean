@@ -108,12 +108,6 @@ theorem poincare_eq_poincareMap_comp :
     D.poincare = D.filling_fits.poincareMap ∘ₗ D.sourceFormCoords.toLinearMap :=
   D.poincareAt_besselPoint_besselForm
 
-/-- The map `#Ḡ · e₀ s P` from all source forms to the target forms. Here `Ḡ = D.chosenGL`, the map
-`P = D.poincare` is the unscaled Poincaré map and `e₀ = D.e₀` projects onto the good forms. As `e₀`
-is central, it is the translate by `s` of `#Ḡ · e₀ P`. -/
-noncomputable def goodPoincare (s : D.chosenGL) : D.SourceForm →ₗ[ℂ] D.TargetForm :=
-  D.goodProjTranslate s ∘ₗ D.poincare
-
 end New.Data
 
 end

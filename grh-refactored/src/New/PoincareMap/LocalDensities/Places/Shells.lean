@@ -1,6 +1,6 @@
 module
 
-public import New.PoincareMap.LocalDensities.Places.Gains
+public import New.PoincareMap.LocalDensities.Places.FrameCorrelations
 
 /-!
 # The sum over the shells

@@ -1,8 +1,8 @@
 module
 
-public import New.GoodTwists.Denominators.ProjectionForLifts
+public import New.LowerBound.RegularFamily.ProjectionForLifts
 public import New.LowerBound.RegularFamily.MainSummands
-public import New.GoodTwists.Twisting.TwistingTheorem
+public import New.LowerBound.RegularFamily.Twisting.TwistingTheorem
 public import New.ThetaLift.HeckeValues.CentralAction
 public import New.GoodTwists.LocalExponents
 

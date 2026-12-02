@@ -14,15 +14,15 @@ space: one isotropic vector from each hyperbolic plane and the vector z of negat
 
 ## Main definitions and results
 
-* `New.Filling.boxCutoff`: the cutoff restricted to the set `New.Filling.boxedPoints`.
-* `New.Filling.besselCutNormSq`: the squared norm of the cut Bessel function.
-* `New.Filling.amplitudeMajorant_sq_le`: Cauchy–Schwarz with the weight `New.Filling.schurWeight`, a
+* `New.BesselSeriesData.boxCutoff`: the cutoff restricted to the set `New.BesselSeriesData.boxedPoints`.
+* `New.BesselSeriesData.besselCutNormSq`: the squared norm of the cut Bessel function.
+* `New.BesselSeriesData.amplitudeMajorant_sq_le`: Cauchy–Schwarz with the weight `New.BesselSeriesData.schurWeight`, a
   boxed cutoff times powers of `New.volumeRatio`, bounds the square of
-  `New.Filling.amplitudeMajorant` by a product of two integrals `New.Filling.schurIntegral`.
-* `New.Filling.lintegral_boxCutoff_le_of_average`: integration in stages.
+  `New.BesselSeriesData.amplitudeMajorant` by a product of two integrals `New.BesselSeriesData.schurIntegral`.
+* `New.BesselSeriesData.lintegral_boxCutoff_le_of_average`: integration in stages.
 
 Notions from other files:
-* `New.Filling.classCutoff`: the cutoff of a class at the infinite places.
+* `New.BesselSeriesData.classCutoff`: the cutoff of a class at the infinite places.
 * `besselU0`: the unipotent elements that fix the frame; `classUnipotent₀ c` is the group of
   rational such elements in the class `c`.
 -/
@@ -33,26 +33,28 @@ noncomputable section
 
 open MeasureTheory Fintype Subgroup
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 variable {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {𝔰 : Shape}
 
 /-- The cutoff of the class `c` at the infinite places, restricted to the boxed points: the reduced
 points with every component in the cut. -/
-def boxCutoff (S : Filling E 𝔰) (c : S.Classes) :
+def boxCutoff (S : BesselSeriesData E 𝔰) (c : S.Classes) :
     (NumberField.InfinitePlace E → 𝔰.G₁) → ENNReal :=
   S.boxedPoints.indicator (S.classCutoff c)
 
 /-- The squared norm of the cut Bessel function at a point `y` at the infinite places: the product
 over the places `v` of the squared norms of the local cut Bessel functions at `y v`. -/
-def besselCutNormSq (S : Filling E 𝔰) (y : NumberField.InfinitePlace E → 𝔰.G₁) : ENNReal :=
+def besselCutNormSq (S : BesselSeriesData E 𝔰) (y : NumberField.InfinitePlace E → 𝔰.G₁) : ENNReal :=
   ∏ v : NumberField.InfinitePlace E, ‖(S.besselSystem v).besselFn .cut (y v)‖ₑ ^ 2
 
 /-- The weight of Schur's test for the class `c` and the rational element `γ`: the product over the
 places `v` of `ν_v ^ (-(k + i))`, where `ν_v` is the ratio of the volumes of the projections of
 the frame of `γ` and of the standard frame to the negative space of `y v`, times the boxed cutoff of
 `c` at `γ⁻¹ y`. The natural number `i`, the shift, only changes this exponent. -/
-def schurWeight (S : Filling E 𝔰) (c : S.Classes) (γ : S.G E) (i : ℕ)
+def schurWeight (S : BesselSeriesData E 𝔰) (c : S.Classes) (γ : S.G E) (i : ℕ)
     (y : NumberField.InfinitePlace E → 𝔰.G₁) : ENNReal :=
   S.boxCutoff c ((S.ratToInf γ)⁻¹ * y) *
     ∏ v : NumberField.InfinitePlace E,
@@ -61,11 +63,11 @@ def schurWeight (S : Filling E 𝔰) (c : S.Classes) (γ : S.G E) (i : ℕ)
 /-- One of the two factors that the Cauchy–Schwarz inequality gives in Schur's test: the integral
 of the boxed cutoff of `c`, the squared norm of the cut Bessel function and the weight for `c'`
 and `γ` with shift `i`. -/
-def schurIntegral (S : Filling E 𝔰) (c c' : S.Classes) (γ : S.G E) (i : ℕ) : ENNReal :=
+def schurIntegral (S : BesselSeriesData E 𝔰) (c c' : S.Classes) (γ : S.G E) (i : ℕ) : ENNReal :=
   ∫⁻ y : NumberField.InfinitePlace E → 𝔰.G₁,
     S.boxCutoff c y * S.besselCutNormSq y * S.schurWeight c' γ i y
 
-variable {S : Filling E 𝔰}
+variable {S : BesselSeriesData E 𝔰}
 
 omit [HasPrimitiveRoot5040 E] in
 /-- Let `S` be data of the filling theorem over the CM field `E`, let `γ` be a rational element of
@@ -88,7 +90,7 @@ lemma inCut_of_besselKernel_ne_zero {γ : S.G E} {y : NumberField.InfinitePlace 
     ((S.besselSystem v).isCutPair.inCut_of_ne_zero _)
 
 @[fun_prop]
-lemma measurable_boxCutoff {c : S.Classes} [S.IsAdmissible] : Measurable (S.boxCutoff c) :=
+lemma measurable_boxCutoff {c : S.Classes} [S.HasLevelAndSizeBounds] : Measurable (S.boxCutoff c) :=
   (measurable_classCutoff c).indicator measurableSet_boxedPoints
 
 omit [HasPrimitiveRoot5040 E] in
@@ -98,7 +100,7 @@ lemma measurable_besselCutNormSq : Measurable S.besselCutNormSq := by
 
 /-- The weight of Schur's test is measurable. -/
 @[fun_prop]
-lemma measurable_schurWeight {c : S.Classes} {γ : S.G E} [S.IsAdmissible] (shift : ℕ) :
+lemma measurable_schurWeight {c : S.Classes} {γ : S.G E} [S.HasLevelAndSizeBounds] (shift : ℕ) :
     Measurable (S.schurWeight c γ shift) := by
   fun_prop [schurWeight]
 
@@ -108,7 +110,7 @@ the principal congruence subgroup, reduction is onto, and the size inequalities 
 be classes and `γ` a rational element of the unitary group. The square of the amplitude majorant
 (the integral of the cutoffs of `c` at `y` and of `c'` at `γ⁻¹ y` against the norm of the cut Bessel
 kernel) is at most the product of the Schur integrals for `(c, c', γ)` and `(c', c, γ⁻¹)`. -/
-lemma amplitudeMajorant_sq_le {c c' : S.Classes} {γ : S.G E} [S.IsAdmissible] (shift : ℕ) :
+lemma amplitudeMajorant_sq_le {c c' : S.Classes} {γ : S.G E} [S.HasLevelAndSizeBounds] (shift : ℕ) :
     S.amplitudeMajorant .cut c c' γ ^ 2 ≤
       S.schurIntegral c c' γ shift * S.schurIntegral c' c γ⁻¹ shift := by
   -- Cauchy–Schwarz, after the substitution `y ↦ γ⁻¹y` in `S.schurIntegral c' c γ⁻¹`.
@@ -209,7 +211,7 @@ unity of order `5040`, and let `S` be admissible. For every class `c`, the integ
 archimedean points `y` of `S.classCutoff c y` times `S.besselCutNormSq y` is at most
 `S.unipotentCovolume`, the common covolume of the unipotent groups of the classes, times the number
 `card S.BesselCoord` of Bessel coordinates. -/
-lemma lintegral_classCutoff_mul_sq_le [S.IsAdmissible] (c : S.Classes) :
+lemma lintegral_classCutoff_mul_sq_le [S.HasLevelAndSizeBounds] (c : S.Classes) :
     ∫⁻ y : NumberField.InfinitePlace E → 𝔰.G₁, S.classCutoff c y * S.besselCutNormSq y ≤
       ENNReal.ofReal S.unipotentCovolume * card S.BesselCoord := by
   have h_invariant (v : NumberField.InfinitePlace E) (u : 𝔰.G₁) (hu : u ∈ besselU) (y : 𝔰.G₁) :
@@ -253,7 +255,7 @@ with components in `besselU0` and all boxed points `y` the integral of `F (u * s
 `x ∈ B` is at most `m B * C`, then the integral of `F` against the boxed cutoff and
 `S.besselCutNormSq`, the product of the squared norms of the local cut Bessel functions, is at most
 `C` times `S.unipotentCovolume` times the cardinality of `S.BesselCoord`. -/
-lemma lintegral_boxCutoff_le_of_average {X : Type*} [MeasurableSpace X] [S.IsAdmissible]
+lemma lintegral_boxCutoff_le_of_average {X : Type*} [MeasurableSpace X] [S.HasLevelAndSizeBounds]
     (c : S.Classes) (m : Measure X) [SFinite m]
     {s : X → NumberField.InfinitePlace E → 𝔰.G₁} (s_meas : Measurable s)
     (hs : ∀ (x : X) (v : NumberField.InfinitePlace E), s x v ∈ besselU0)
@@ -327,6 +329,6 @@ lemma lintegral_boxCutoff_le_of_average {X : Type*} [MeasurableSpace X] [S.IsAdm
         simp only [cutoff_orbit, norm_orbit, mul_assoc, K]
   · simp [boxCutoff, box_orbit, ha]
 
-end New.Filling
+end New.BesselSeriesData
 
 end

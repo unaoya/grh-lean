@@ -30,21 +30,23 @@ Notions from other files:
 
 ## Main definitions and results
 
-* `New.Filling.IsOrthogonalLift`, `New.Filling.exists_orthogonal_lift`: orthogonal lifts of a basis
+* `New.BesselSeriesData.IsOrthogonalLift`, `New.BesselSeriesData.exists_orthogonal_lift`: orthogonal lifts of a basis
   of the link, and their existence for `γ` of cell rank `j`.
-* `New.Filling.abs_norm_det_gram_eq_abs_norm_subframeMinor_sq`,
-  `New.Filling.isotropicRowsIndex_mul_dvd_submoduleIndex`: the discriminant of the two lists, and
+* `New.BesselSeriesData.abs_norm_det_gram_eq_abs_norm_subframeMinor_sq`,
+  `New.BesselSeriesData.isotropicRowsIndex_mul_dvd_submoduleIndex`: the discriminant of the two lists, and
   a divisor of the index attached to the classes of the `e_a` and `k e_a`, `a < j`.
 -/
 
 @[expose] public section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open Matrix Fintype Equiv Fin Algebra Sum Submodule RingHom Pointwise
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {τ : Type}
-  {S : Filling E 𝔰} {c c' : S.Classes} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
+  {S : BesselSeriesData E 𝔰} {c c' : S.Classes} {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
 
 /-! ### A basis of `I` and lifts of a basis of the link -/
 
@@ -525,4 +527,4 @@ lemma isotropicRowsIndex_mul_dvd_submoduleIndex
 
 end Index
 
-end New.Filling
+end New.BesselSeriesData

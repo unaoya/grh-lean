@@ -2,7 +2,7 @@ module
 
 public import Lib.DiscreteSeries.Bessel.FrameFibre
 public import Lib.DiscreteSeries.ArchimedeanCells.FloorFibre
-public import Lib.DiscreteSeries.ArchimedeanCells.SphereFibres
+public import Lib.DiscreteSeries.ArchimedeanCells.SphereFibres -- shake: keep
 public import New.PoincareMap.RealPlace.Basic.BesselBasic
 public import New.PoincareMap.LocalDensities.Places.Correlations
 
@@ -33,8 +33,8 @@ and the docstrings call it a real place.
   The bound (`New.Floors.RealPlaceSizes.inv_groupMeasure_le`) compares two descriptions of the fibre
   measure of the Gram map on tuples `(y_0, y*_0, …, y_(ϱ-1), y*_(ϱ-1), y_ϱ)`: by Haar measure, and
   by choosing the vectors in turn.
-* `New.Floors.RealPlaceSizes.fixedKernelFrame`: common subspaces of two
-  points at `ℂ`, orthogonal to `n` given vectors, of each rank up to the free rank less `3 n`.
+* `New.Floors.RealPlaceSizes.commonVectorBound`: the measure bound obtained from an orthonormal
+  frame in the common kernel at two points of `G₁`.
 * `New.Floors.lengthAt`, `New.Floors.inducedLength`, `New.Floors.realDepth`: the Euclidean length at
   a point of `G₁`, the induced length on a quotient along the frame, and the depth of a frame vector
   as the infimum of |ζ|_g² + |ζ|_g'² over its duals ζ.
@@ -999,53 +999,6 @@ lemma RealPlaceSizes.fixedFrameMatrix_spec (hF : RealPlaceSizes 𝔰 ρ s b)
     refine ⟨hv, ?_⟩
     rintro g (rfl | rfl)
     exacts [hN _ hx, hN _ hxy]
-
-/-- The first `d` unitary eigenvectors that solve the common-frame equations. -/
-noncomputable def RealPlaceSizes.fixedKernelFrame (hF : RealPlaceSizes 𝔰 ρ s b)
-    (x y : 𝔰.G₁) {m : Type} [Fintype m] (v : Matrix m hF.complexData.FreeIndex ℂ)
-    (hm : card m ≤ 𝔰.n) {d : ℕ} (hd : d + 3 * 𝔰.n ≤ card hF.complexData.FreeIndex) :
-    Matrix hF.complexData.FreeIndex (Fin d) ℂ :=
-  let C := hF.fixedFrameMatrix x y v
-  let D := kernelEigenIndices C d
-  have h_rank := (hF.fixedFrameMatrix_spec x y v hm).1
-  have h_card : D.card = d := (kernelEigenFrame_spec C (by lia)).1
-  let σ := (D.equivFinOfCardEq h_card).symm
-  (kernelEigenFrame C d).submatrix id σ
-
-/-- Let `e = orthonormalPart` embed the span `X'` of the free orthonormal basis vectors of the place
-datum at `ℂ` into the space, let `x` and `y` be in `G₁`, and let `v` be a matrix with at most `n`
-rows. For every `d` up to the rank of `X'` less `3 n` there are `d` orthonormal vectors of `X'`, the
-columns of `O`, that are killed by `v` and carried by `x⁻¹ e` and by `(x y)⁻¹ e` into the space on
-which `J₁` is the identity. -/
-lemma RealPlaceSizes.fixedKernelFrame_spec (hF : RealPlaceSizes 𝔰 ρ s b)
-    (x y : 𝔰.G₁) {m : Type} [Fintype m] (v : Matrix m hF.complexData.FreeIndex ℂ)
-    (hm : card m ≤ 𝔰.n) {d : ℕ} (hd : d + 3 * 𝔰.n ≤ card hF.complexData.FreeIndex) :
-    let O := hF.fixedKernelFrame x y v hm hd
-    Oᴴ * O = 1 ∧ v * O = 0 ∧
-    ∀ g ∈ ({x⁻¹, (x * y)⁻¹} : Set 𝔰.G₁),
-      𝔰.J₁ * (g.val.val * hF.complexData.orthonormalPart * O) =
-        g.val.val * hF.complexData.orthonormalPart * O := by
-  let C := hF.fixedFrameMatrix x y v
-  obtain ⟨rank_le, hC⟩ := hF.fixedFrameMatrix_spec x y v hm
-  let D := kernelEigenIndices C d
-  have h_eigen : D.card = d ∧ C * kernelEigenFrame C d = 0 ∧
-      (kernelEigenFrame C d)ᴴ * kernelEigenFrame C d = 1 :=
-    kernelEigenFrame_spec C (by lia)
-  let σ := (D.equivFinOfCardEq h_eigen.1).symm
-  let O := hF.fixedKernelFrame x y v hm hd
-  have hCO : C * O = 0 := by
-    ext i j
-    exact congrFun₂ h_eigen.2.1 i (σ j)
-  have h_ker (t : Fin d → ℂ) : C *ᵥ O *ᵥ t = 0 := by rw [mulVec_mulVec, hCO, zero_mulVec]
-  refine ⟨?_, ?_, fun g hg ↦ ?_⟩
-  · change ((kernelEigenFrame C d).submatrix id σ)ᴴ *
-      ((kernelEigenFrame C d).submatrix id σ) = 1
-    rw [conjTranspose_submatrix, ← submatrix_mul _ _ _ _ _ Function.bijective_id, h_eigen.2.2]
-    exact submatrix_one _ σ.injective
-  · refine Matrix.ext_iff_mulVec.2 fun t ↦ ?_
-    rw [← mulVec_mulVec, (hC _ (h_ker t)).1, zero_mulVec]
-  · refine Matrix.ext_iff_mulVec.2 fun t ↦ ?_
-    simpa only [← mulVec_mulVec] using (hC _ (h_ker t)).2 g hg
 
 /-- The common measure bound read from the orthonormal kernel frame. -/
 noncomputable def RealPlaceSizes.commonVectorBound (hF : RealPlaceSizes 𝔰 ρ s b)

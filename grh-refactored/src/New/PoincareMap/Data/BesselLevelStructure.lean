@@ -1,6 +1,6 @@
 module
 
-public import New.PoincareMap.Data.IntegralBesselGroup
+public import New.PoincareMap.Data.IntegralBesselGroup -- shake: keep
 
 /-!
 # Strong approximation for the Bessel unipotent
@@ -16,8 +16,8 @@ noncomputable section
 /-!
 ## Strong approximation for 𝖴, rational terms of given reduction, and freeness
 
-* `New.Filling.unipotentChar_eq_of_mem_principalLevel`,
-  `New.Filling.classUnipotentApprox_spec`: approximation keeps the character
+* `New.BesselSeriesData.unipotentChar_eq_of_mem_principalLevel`,
+  `New.BesselSeriesData.classUnipotentApprox_spec`: approximation keeps the character
   `S.unipotentChar`.
 -/
 
@@ -43,14 +43,6 @@ lemma New.continuous_heisenbergElem_finAdele {T : 𝔰.Form (𝔸f E)} [IsHermit
   simp [comp_def, heisenbergElem, eichlerMap]
   fun_prop
 
-/-- The skew elements `t - t̄` with `t ∈ E` are dense in the skew finite adeles. -/
-lemma New.denseRange_skewPart_algebraMap :
-    DenseRange fun t : E ↦ skewPart (algebraMap E (𝔸f E) t) := by
-  -- A skew element `β` is the skew part of `τ β`, as `τ + τ̄ = 1`.
-  have h_onto : Surjective (skewPart : 𝔸f E → skewAdjoint (𝔸f E)) :=
-    fun β ↦ ⟨element * (β : 𝔸f E), by simp [skewPart, ← add_mul]⟩
-  exact h_onto.denseRange.comp denseRange_algebraMap_finAdele (by fun_prop)
-
 /-- Let `T` be an invertible hermitian middle block over `E`, and `T'` one over the finite adeles
 `𝔸f E` whose Gram matrix `T'.splitGram` is the image of `T.splitGram` (`hT`). Take `a < 𝔰.ϱ`, the
 index of a hyperbolic pair (e_a, e*_a). Let `v` be a vector on the basis indices `i` with
@@ -68,39 +60,6 @@ lemma New.map_heisenbergElem_finAdele {T : 𝔰.Form E} [IsHermitianUnit T] {T' 
   simp [heisenbergElem, eichlerMap, ← hT, vecMulVec, vecMul, dotProduct, mulVec,
     apply_ite (algebraMap E (𝔸f E)), apply_ite star, element, -sum_sum_type,
     -splitGram_eq_ite_oppositeIndex, Pi.single_apply, Matrix.one_apply]
-
-/-- Strong approximation for the unipotent group 𝖴 = `besselU` of the form made of ϱ hyperbolic
-planes and a middle block. Let `T` be an invertible hermitian middle block over `E`, and `T'` one
-over the finite adeles whose Gram matrix is the image of that of `T`. Then 𝖴(𝔸_f) lies in the
-closure of the image of 𝖴(E). -/
-lemma New.besselU_dense {T : 𝔰.Form E} [IsHermitianUnit T] {T' : 𝔰.Form (𝔸f E)}
-    (hT : T.splitGram.map (↑) = T'.splitGram) :
-    T'.besselU ≤ (T.besselU.map (U.map (algebraMap E (𝔸f E)) (h := hT))).topologicalClosure := by
-  have : IsHermitianUnit T'.splitGram := by
-    rw [← hT]
-    exact ⟨IsHermitian.map conjTranspose_eq _ fun _ ↦ by simp, isUnit.map (mapMatrix _)⟩
-  set C : Subgroup T'.G :=
-    (T.besselU.map (U.map (algebraMap E (𝔸f E)) (h := hT))).topologicalClosure
-  -- `besselU` is built floor by floor from the groups `floorUnipotent l`, so it is enough that each
-  -- of them lies in the closure.
-  suffices h_floor : ∀ l : ℕ, ∀ x ∈ floorUnipotent l, x ∈ C by
-    rw [← unipotentBelow_eq_besselU (l := 𝔰.ϱ) le_rfl]
-    exact unipotentBelow_induction (C := fun _ x ↦ x ∈ C) (one_mem C)
-      (fun l x hx y hy ↦ mul_mem (h_floor l x hx) hy) 𝔰.ϱ
-  intro l x hx
-  obtain hl | hl := le_or_gt 𝔰.ϱ l
-  · -- For `ϱ ≤ l` the group `floorUnipotent l` is trivial.
-    simp [eq_one_of_mem_floorGroup_inf hx (.inr hl)]
-  -- For `l < ϱ`, `x` is a Heisenberg element, and rational parameters are dense.
-  let a : Fin 𝔰.ϱ := ⟨l, hl⟩
-  obtain ⟨p, rfl⟩ : ∃ p, x = heisenbergElem a p := exists_eq_heisenbergElem_of_mem hx
-  have h_dense : DenseRange fun q : ({i : 𝔰.BesselIndex // a + 1 ≤ floorOf i} → E) × E ↦
-      (fun i ↦ (q.1 i : 𝔸f E), skewPart (q.2 : 𝔸f E)) :=
-    (DenseRange.piMap fun _ ↦ denseRange_algebraMap_finAdele).prodMap denseRange_skewPart_algebraMap
-  refine map_mem_closure (continuous_heisenbergElem_finAdele a) (h_dense p) ?_
-  rintro _ ⟨⟨v, t⟩, rfl⟩
-  obtain ⟨-, h_below⟩ := heisenbergElem_mem_floorUnipotent (T := T) a (v, skewPart t)
-  exact ⟨_, unipotentBelow_le_besselU h_below, map_heisenbergElem_finAdele hT a v t⟩
 
 abbrev BesselCoordinate (𝔰 : Shape) :=
   Σ a : Fin 𝔰.ϱ, Option {i : 𝔰.BesselIndex // a + 1 ≤ floorOf i}
@@ -187,9 +146,11 @@ private lemma besselWord_coordinates_top {T : 𝔰.Form (𝔸f E)} [IsHermitianU
 
 end Density
 
-namespace New.Filling
+namespace New.BesselSeriesData
 
-variable {𝔰 : Shape} {E : Type} [Field E] [CMType E] {S : Filling E 𝔰}
+open New.Filling
+
+variable {𝔰 : Shape} {E : Type} [Field E] [CMType E] {S : BesselSeriesData E 𝔰}
 
 @[simp]
 lemma unipotentChar_one : S.unipotentChar 1 = 1 := by
@@ -290,11 +251,11 @@ lemma mem_termsOver_reduction_iff {c d : S.Classes} {γ : S.G E} {k : S.latticeS
 
 /-- Let `c`, `d` be classes, that is, double cosets in U(X₀)(E⁺) \ U(X₀)(𝔸_f) / `S.sourceLevel`,
 with chosen representatives `h_c = S.classRep c` and `h_d`. Let `S` satisfy the standing hypotheses
-`S.IsAdmissible`; they include that `S.sourceLevel` is the preimage in U(X₀)(𝔸_f) of the principal
+`S.HasLevelAndSizeBounds`; they include that `S.sourceLevel` is the preimage in U(X₀)(𝔸_f) of the principal
 congruence subgroup `K(M) = S.principalLevel`. Let `γ` be a rational element of the Bessel subgroup
 `besselS`. If `S.translateByClassReps c d γ = h_c⁻¹ γ h_d` lies in `K(M)`, then `c = d` and `γ` lies
 in `S.classUnipotent c`, the group of rational unipotent `u` with `h_c⁻¹ u h_c ∈ K(M)`. -/
-lemma eq_and_mem_classUnipotent_of_besselS [hS : S.IsAdmissible] {c d : S.Classes}
+lemma eq_and_mem_classUnipotent_of_besselS [hS : S.HasLevelAndSizeBounds] {c d : S.Classes}
     {γ : (S.ratMiddle E).G} (hγ_bes : γ ∈ besselS)
     (hγ_level : S.translateByClassReps c d γ ∈ S.principalLevel) :
     c = d ∧ γ ∈ S.classUnipotent c := by
@@ -324,7 +285,7 @@ noncomputable def classUnipotentApprox {k : ℕ} (basis : Module.Basis (Fin k) �
   besselUApprox basis ((besselS_le_normalizer_besselU (classRep_mem_besselS c) u).1 hu) (S.classRep c)
 
 /-- The approximating point preserves the character as well as the congruence. -/
-lemma classUnipotentApprox_spec [_hS : S.IsAdmissible] {k : ℕ}
+lemma classUnipotentApprox_spec [_hS : S.HasLevelAndSizeBounds] {k : ℕ}
     (basis : Module.Basis (Fin k) ℤ (𝓞 E)) (c : S.Classes) {u : S.GFin} (hu : u ∈ besselU) :
     let u₀ := classUnipotentApprox basis c hu
     u₀ ∈ besselU ∧ u⁻¹ * S.translateByClassReps c c u₀ ∈ S.principalLevel ∧
@@ -340,13 +301,13 @@ lemma classUnipotentApprox_spec [_hS : S.IsAdmissible] {k : ℕ}
   exact ⟨hu₀, h_level,
     unipotentChar_eq_of_mem_principalLevel hu (ratToFin_mem_besselU_iff.2 hu₀) c.out h_level⟩
 
-/-- Let `S` satisfy the standing hypotheses `S.IsAdmissible`. They include that `S.sourceLevel` is
+/-- Let `S` satisfy the standing hypotheses `S.HasLevelAndSizeBounds`. They include that `S.sourceLevel` is
 the preimage in U(X₀)(𝔸_f) of `S.principalLevel`, the kernel of reduction at the chosen places. Let
 `s` in `S.ResidueGL`, the product of the general linear groups over the residue fields at these
 places, be the reduction of an integral finite adelic element of the Bessel subgroup `besselS`. For
 each class `c`, a double coset in U(X₀)(E⁺) \ U(X₀)(𝔸_f) / `S.sourceLevel`, there are a class `d`
 and a rational `γ ∈ besselS` with `γ ∈ S.termsOver c s d`. -/
-lemma exists_besselS_mem_termsOver [hS : S.IsAdmissible] (c : S.Classes) {s : S.ResidueGL}
+lemma exists_besselS_mem_termsOver [hS : S.HasLevelAndSizeBounds] (c : S.Classes) {s : S.ResidueGL}
     (hs : s ∈ S.reducedImage besselS) :
     ∃ (d : S.Classes) (γ : S.G E), γ ∈ besselS ∧ γ ∈ S.termsOver c s d := by
   obtain ⟨k, hk, rfl⟩ := hs
@@ -378,11 +339,11 @@ lemma exists_besselS_mem_termsOver [hS : S.IsAdmissible] (c : S.Classes) {s : S.
 
 /-- Freeness in rank at most `𝔰.k`, the rank of the definite space X₀. Let `E` be a CM field that
 contains a primitive 5040th root of unity, and let the filling data `S` over `E` satisfy the
-standing hypotheses `S.IsAdmissible`. For `i = 0, 1`, `S.chosenPlaces i` is the chosen set of finite
+standing hypotheses `S.HasLevelAndSizeBounds`. For `i = 0, 1`, `S.chosenPlaces i` is the chosen set of finite
 places of `E` of norm the prime `S.levelPrime i`. Let `γ` be a rational point of the standard
 unitary group in `n` variables, `|n| ≤ 𝔰.k`, and `g` a finite adelic point. If `g⁻¹ γ g` is integral
 (lies in `stdLevel E n`) and reduces to `1` at every place of `S.chosenPlaces i`, then `γ = 1`. -/
-lemma eq_one_of_reduceAt_eq_one [_hS : S.IsAdmissible] [HasPrimitiveRoot5040 E] {n : Type}
+lemma eq_one_of_reduceAt_eq_one [_hS : S.HasLevelAndSizeBounds] [HasPrimitiveRoot5040 E] {n : Type}
     [Fintype n] [DecidableEq n] (hn : card n ≤ 𝔰.k) (i : Fin 2) {γ : U (stdSpace E n).J}
     {g : Gf E n} (h_int : g⁻¹ * (stdSpace E n).embFin γ * g ∈ stdLevel E n)
     (h_red : ∀ w : S.chosenPlaces i,
@@ -402,7 +363,7 @@ lemma eq_one_of_reduceAt_eq_one [_hS : S.IsAdmissible] [HasPrimitiveRoot5040 E] 
     gcongr
   exact Variety.eq_one_of_reduceAt_eq_one Subtype.val_injective h_prod h_int h_red
 
-end New.Filling
+end New.BesselSeriesData
 
 end UnipotentApproximation
 

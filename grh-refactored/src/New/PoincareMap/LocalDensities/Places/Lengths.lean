@@ -31,8 +31,8 @@ to 12 prepare.
    subgroup. `New.Floors.IntegralPlace.IsLargeLatticeData.enorm_floorForm_le`,
    `New.Floors.IntegralPlace.IsLargeLatticeData.massIntegral_le_main_add_error`.
 5. The gain in the mass from the fixed vectors, and the resulting system.
-   `New.Filling.IsFillingData.vectorFixerOnPlaces_spec`,
-   `New.Filling.IsFillingData.sieveSystem_vectorFixerOnPlaces`.
+   `New.BesselSeriesData.IsFillingData.vectorFixerOnPlaces_spec`,
+   `New.BesselSeriesData.IsFillingData.sieveSystem_vectorFixerOnPlaces`.
 6. The mass at a real place, against the uncut Bessel function.
    `New.Floors.IsCutBessel.norm_floorForm_zero_le`.
 7. Plancherel's formula on a quadric, for the pivots and for the vectors after them.
@@ -88,7 +88,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.Spanning.MainTerm.EnergyEstimate` for related work.
+See `New.PoincareMap.MainTerm.OpenCellMoment` for the global estimate.
 -/
 
 @[expose] public section

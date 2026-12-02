@@ -15,14 +15,14 @@ So the discriminant of this part, times the torsion index `S.torsionIndex`, the 
 the projection to the complement of the intersection and a gain `x` from the places where the
 residue meets, is at most the gauge `S.levelGauge` of the term (`nonempty_linkSplitting` below).
 
-* `New.Filling.HasCellRank.abs_norm_minor_gram_linkVectors_mul_le`,
-  `New.Filling.minorNorm_sq_le_linkDiscSq_mul`: the cost of the cut, in the three cases of rank
+* `New.BesselSeriesData.HasCellRank.abs_norm_minor_gram_linkVectors_mul_le`,
+  `New.BesselSeriesData.minorNorm_sq_le_linkDiscSq_mul`: the cost of the cut, in the three cases of rank
   `0`, `1` and `2`. The first bounds the principal minors of the Gram matrix of the two vectors;
   the second is the resulting lower bound for the discriminant of a lattice in the link on whose
   span the `z`-forms are injective.
-* `New.Filling.LinkSplitting`, `New.Filling.nonempty_linkSplitting`: the splitting of a link along
+* `New.BesselSeriesData.LinkSplitting`, `New.BesselSeriesData.nonempty_linkSplitting`: the splitting of a link along
   its intersection with a second link.
-* `New.Filling.HasIntegralLifts.isIntMatrix_linkForm`: for two terms over one block, the form
+* `New.BesselSeriesData.HasIntegralLifts.isIntMatrix_linkForm`: for two terms over one block, the form
   `S.linkForm / M` is integral on pairs of lifts.
 
 Notions from other files:
@@ -30,12 +30,12 @@ Notions from other files:
 * `New.link γ`: the space of pairs (class of `y`, class of `γ⁻¹ y`) in `(A^⊥ / A)²`, with `y`
   orthogonal to `A` and `γ A`. Here `A^⊥ / A = X₀ ⊥ E z` with `z` of norm `-N`, and the link is
   the graph of an isometry `Υ_γ` of `X₀ ⊥ E z⁺`, with `z⁺` of norm `N`.
-* `New.Filling.linkDiscSq`: for a rational basis `v` and an adelic change of basis `e`,
+* `New.BesselSeriesData.linkDiscSq`: for a rational basis `v` and an adelic change of basis `e`,
   `S.linkDiscSq v e` is the squared discriminant of the lattice `v e` for `S.linkMetric`, which on
   the link is the form of `X₀ ⊥ E z⁺`.
-* `New.Filling.HasIntegralLifts`, `New.Filling.HasLevelLifts`: the columns of a matrix are the
+* `New.BesselSeriesData.HasIntegralLifts`, `New.BesselSeriesData.HasLevelLifts`: the columns of a matrix are the
   images in the link of vectors of `Λ` orthogonal to `A` and `γ A`, respectively lie in `L⁺_γ`.
-* `New.Filling.termsOver`: `S.termsOver c s c'` is the block of rational `γ` whose matrix in the
+* `New.BesselSeriesData.termsOver`: `S.termsOver c s c'` is the block of rational `γ` whose matrix in the
   bases of the lattices of `c` and `c'` is integral with reduction `s`.
 -/
 
@@ -43,10 +43,12 @@ Notions from other files:
 
 open Matrix Submodule Module Finset Fin Fintype Pointwise
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 variable {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {𝔰 : Shape} {τ : Type}
-  {S : Filling E 𝔰}
+  {S : BesselSeriesData E 𝔰}
 
 section
 
@@ -523,7 +525,8 @@ lemma HasCellRank.finrank_link_inf_eq_add_two {γ γ' : S.G E} {j : Fin (𝔰.ϱ
 omit [CMType E] in
 /-- Let `y` extend `x` to a basis of `L` by `r` columns in the kernel of `A` (`IsKernelExtension`).
 Then the numbers of columns of `x` and `y` add up to the dimension of `L`. -/
-lemma IsKernelExtension.card_add_eq_finrank [Fintype τ] {P : Type} [Fintype P] [DecidableEq τ]
+lemma _root_.New.Filling.IsKernelExtension.card_add_eq_finrank
+    [Fintype τ] {P : Type} [Fintype P] [DecidableEq τ]
     {A : Matrix τ P E} {x : Matrix P τ E} {L : Submodule E (P → E)} {r : ℕ} {y : Matrix P (Fin r) E}
     (h_ext : IsKernelExtension A x L y) : Fintype.card τ + r = finrank E L := by
   rw [← h_ext.colSpan_fromCols, ← card_eq_finrank_colSpan h_ext.hasLeftInv, card_sum,
@@ -715,4 +718,4 @@ lemma HasIntegralLifts.isIntMatrix_linkForm {c c' : S.Classes} {s : S.ResidueGL}
   rw [h_pairing]
   exact ((hn_int.conjTranspose.mul hJ_int).mul (hk_congr.mul hn'_int)).neg
 
-end New.Filling
+end New.BesselSeriesData

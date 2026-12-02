@@ -156,33 +156,6 @@ lemma integrableKernelBound_spec {A : Space E n' s'} {U₁ : Space E n₁ s₁}
   have h_cont : Continuous F := by fun_prop
   exact ⟨.of_bound h_cont.aestronglyMeasurable _ (.of_forall h_bound), h_bound⟩
 
-omit [WeilData E] in
-/-- Let `s` be any sign vector and `fockSpace s` its Fock space. For `v` in it with finite moment
-`fockMoment N v = ∫ (1 + ‖z‖) ^ N * |v z| dz`, let `K v` be a continuous kernel on `U₁ ⊕ U₂` and
-`A`, bounded by a multiple of that moment times a power of the height on `U₁ ⊕ U₂`, uniformly in the
-variable of `A`. Let `φ₁`, `φ₂` be rapidly decreasing functions on the adelic unitary groups of
-`U₁`, `U₂`, and `ν₀` a character of `[U(1)]`. Then `φ₁ g₁ * φ₂ g₂ * ν₀ (det g₂) * K v (g₁ ⊕ g₂) z`,
-as a function on `(U₁ × U₂) × A`, is integrable and bounded by a constant times a moment of `v`. -/
-lemma exists_integrable_kernel_bound {A : Space E n' s'} {U₁ : Space E n₁ s₁}
-    {U₂ : Space E n₂ s₂} {φ₁ : G E s₁ → ℂ} {φ₂ : G E s₂ → ℂ} (hφ₁ : φ₁ ∈ U₁.RapidAutomorphicForm)
-    (hφ₂ : φ₂ ∈ U₂.RapidAutomorphicForm) (ν₀ : AutChar E)
-    {K : fockSpace s → G E (s₁ ⊕ᵥ s₂) → G E s' → ℂ}
-    (hK_le : ∃ (B N : ℕ) (C : ℝ), ∀ (v : fockSpace s) (g : G E (s₁ ⊕ᵥ s₂)) (z : G E s'),
-      fockMoment N v ≠ ⊤ → ‖K v g z‖ ≤ C * realFockMoment N v * (U₁.sum U₂).height g ^ B)
-    (hK_cont : ∀ v : fockSpace s, Continuous ↿(K v)) :
-    ∃ (N : ℕ) (C : ℝ), ∀ v : fockSpace s, fockMoment N v ≠ ⊤ →
-      let F : (G E s₁ × G E s₂) × G E s' → ℂ := fun ((g₁, g₂), z) ↦
-        φ₁ g₁ * φ₂ g₂ * (ν₀.val g₂.det * K v (G.sum (g₁, g₂)) z)
-      Integrable F ((U₁.quotMeasure.prod U₂.quotMeasure).prod A.quotMeasure) ∧
-      ∀ q : (G E s₁ × G E s₂) × G E s', ‖F q‖ ≤ C * realFockMoment N v := by
-  obtain ⟨B, N, C, h_le⟩ := hK_le
-  obtain ⟨⟨hφ₁_cont, -⟩, hφ₁_decay⟩ := hφ₁
-  obtain ⟨⟨hφ₂_cont, -⟩, hφ₂_decay⟩ := hφ₂
-  obtain ⟨D, hD⟩ := hφ₁_decay B
-  obtain ⟨D', hD'⟩ := hφ₂_decay B
-  exact ⟨N, integrableKernelBound C D D',
-    integrableKernelBound_spec hφ₁_cont hφ₂_cont ν₀ hD hD' h_le hK_cont⟩
-
 /-- Let `s` be a sign vector on a finite index type `n`, so that a polynomial `P` in variables
 indexed by `n` has a Fock vector `polyVector s P`. Let numbers `Λ j v` depend on a Fock vector `v`,
 each being Lipschitz for one moment `fockMoment N v = ∫ (1 + ‖z‖) ^ N * |v z| dz`. If, for every
@@ -295,7 +268,8 @@ lemma upIntegrand_sub (f₁ : G E s₁ → ℂ) (f₂ : G E s₂ → ℂ) (x : M
       upIntegrand A U₁ U₂ ν₀ γ b f₁ f₂ x v - upIntegrand A U₁ U₂ ν₀ γ b f₁ f₂ x w := by
   rw [eq_sub_iff_add_eq, ← upIntegrand_add, sub_add_cancel]
 
-/-- The least upper bound of the weighted norm of a rapidly decreasing function. -/
+/-- The supremum of `‖f g‖ * U.height g ^ B` over the adelic unitary group of `U`.
+Rapid decay ensures that these values are bounded above. -/
 noncomputable def rapidDecayBound (U : Space E n s) (f : G E s → ℂ) (B : ℕ) : ℝ :=
   sSup (Set.range fun g : G E s ↦ ‖f g‖ * U.height g ^ B)
 
@@ -398,9 +372,10 @@ lemma integrable_downIntegrand (h𝔪 : Nonempty 𝔪.places) (hf₁ : f₁ ∈ 
       ‖K v g h‖ ≤ C * realFockMoment N v * (U₁.sum U₂).height g ^ B := by
     simpa only [pow_zero, mul_one] using pairTheta_modDatum_decay A' (U₁.sum U₂) b γ
       (Ψ := Pi.single y 1) h𝔪 (by simpa using hy) 0
-  obtain ⟨N, D, h_bound⟩ :=
-    exists_integrable_kernel_bound (A := A') hf₁ hf₂ ν₀ (K := K) h_le fun v ↦ by fun_prop
-  exact (h_bound w (hw N)).left
+  obtain ⟨B, N, C, h_decay⟩ := h_le
+  exact (integrableKernelBound_spec (A := A') hf₁.1.1 hf₂.1.1 ν₀
+    (rapidDecayBound_spec U₁ hf₁ B) (rapidDecayBound_spec U₂ hf₂ B)
+    h_decay (fun v ↦ by fun_prop) w (hw N)).1
 
 /-- Let `b₂ * ν₀ = b₁`, let `x` be a matrix modulo `𝔪` and let `P₁`, `P₂` be polynomials on the
 pairs `(U₁, A)`, `(U₂, A)`. `upIntegrand` is `f₁ g₁ * f₂ g₂ * ν₀ (det g₂)` times the theta kernel of

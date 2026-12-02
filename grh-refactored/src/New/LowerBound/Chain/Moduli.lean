@@ -64,7 +64,7 @@ public import New.NumberTheory.LValues.TwistRatio.CriticalPairRatio
 public import New.NumberTheory.LValues.TwistRatio.HeckeValueNormRatios
 public import New.ThetaLift.GoodLifts.TwistGoodLifts
 public import New.NumberTheory.Fields.ChosenPlaces.CriticalPairRamification
-public import New.GoodTwists.RegularFamily
+public import New.LowerBound.RegularFamily
 public import New.ThetaLift.HeckeValues.CharacterLiftNorm
 public import New.ThetaLift.Descent.PointForms
 public import New.ThetaLift.Descent.FalseLifts

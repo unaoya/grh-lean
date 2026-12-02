@@ -32,11 +32,13 @@ Notions from other files:
 
 noncomputable section
 
-namespace New.Filling
+namespace New.BesselSeriesData
+
+open New.Filling
 
 open NumberField Matrix Module Pointwise
 
-variable {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {𝔰 : Shape} (S : Filling E 𝔰)
+variable {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {𝔰 : Shape} (S : BesselSeriesData E 𝔰)
   (j : Fin (𝔰.ϱ + 2)) (c c' : S.Classes) (γ γ' : S.G E)
 
 /-- The lattice `Λ ∩ X₀` of the class `c`, in rational coordinates: the vectors that
@@ -157,6 +159,6 @@ lemma one_le_latticeDisc (V : Submodule E (𝔰.κ → E)) : 1 ≤ S.latticeDisc
   one_le_sublatticeDiscriminant (S.gram_classCoordX₀ c) V
     fun _m hm ↦ isIntMatrix_conjTranspose_mul_of_classCoordX₀ hm hm
 
-end New.Filling
+end New.BesselSeriesData
 
 end
