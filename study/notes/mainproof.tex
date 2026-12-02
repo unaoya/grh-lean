@@ -1743,9 +1743,9 @@ jet の評価 ①・③ & 任意のヤング図形 $\kappa$ & 一般のヤング
 
 \textbf{記号。}$D$ を許容されるデータとし、記号 $a = xb$、$k$、$t$、$m$、$\Phi_a$、$w(\tau)$ は定義~\ref{def:mainrem} のものとする。上の列の空間 $X_j$ の階数を $n_j = k + j(t+1)$、間隔を $\Delta = 2r^8$（\lean{gap}。\ref{sec:younggap}）とし、$j$ 本目の持ち上げ $X_{j-1} \to X_j$ に使う指標の重さの符号を変えたものを
 \[
-  w_j(\tau) = w(\tau) + \bigl(j + \tfrac12\bigr)\Delta\qquad(\text{\lean{liftWeight}})
+  w_j(\tau) = w(\tau) + \bigl(j + \tfrac12\bigr)\Delta
 \]
-とする（ひねらない持ち上げの指標 \lean{untwistedLiftChar} の重さが $-w_j$ である。\lean{untwistedLiftChar_hasWeight}）。特に $w_1(\tau) = w(\tau) + \tfrac32\Delta$。
+とする（\lean{liftWeight}。ひねらない持ち上げの指標 \lean{untwistedLiftChar} の重さが $-w_j$ である。\lean{untwistedLiftChar_hasWeight}）。特に $w_1(\tau) = w(\tau) + \tfrac32\Delta$。
 
 \begin{definition}[ヤング図形 $\kappa_X$]\label{def:columncount}
 \leanhead{\lean{columnCount}}{New/YoungDiagram/Weights.lean:52}
