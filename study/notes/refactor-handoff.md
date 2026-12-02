@@ -1147,6 +1147,10 @@ code-quality.md の 7.3.1（仮定の数から、結論の数を出す）の適�
 
 **名前と文字**（段 3 のついでに。code-quality.md 7.5）：同じものの二つの名前（`TwistedLattice.volume` と `chainDeterminant`、`lRatioProd` と `CriticalPair.ratio` の積）、文字 `p` が組を指す所（素数は `p`）、使い道から付けた名前（`integral_forms_long`、`IsAuxiliaryForm`、`turnRatio`、`HasSmallRatios` など）。GoodTwists の素数の文字 `ℓ`・`κ` は、レーン A に。
 
+**追記（2026-12-02。人が決めた。定理 C の文書 `study/notes/theoremC.tex` を書いていて出たもの）**
+- **同じ形のものを、一つの定義に揃える。** 定理 C の入力に出てくるスカラーは、どれも「ヘッケの L 値の比 |L^{MQ}(z, (νϑ)⁻¹)| / |L^M(z, ν⁻¹)| の、z = 1, …, t についての積」で、指標 ν とひねりの冪だけが違う：`quotientRatio i j ϑ`（ν = χ_j/χ_i、ひねり ϑ^(j−i)）、`turnRatio i j ϑ`（ν = χ_{i+1}χ_{j+1}、ひねり ϑ^(j+1)）、`HasSmallRatios` の中の `CriticalPair.ratio`（組 (ν, z) とひねり ϑ^j、符号 s）。定義が二つ（`lRatioProd`＝積、`CriticalPair.ratio`＝一つの z、符号つき）に分かれていて、同じものであることが主張から読めない。一つの定義（一つの z での比）と、その積、に揃え、`quotientRatio`・`turnRatio`・`HasSmallRatios`・`IsRamifiedRatio` を、それで述べる。
+- **持ち上げ一本の費用の出口を、二つに分ける。** `exists_hasSmallRatios_heightLe_liftDeterminant_div` は、「条件を満たす族 θ がある」（良いひねりの出口 `exists_isRegularFamily`）と、「その条件を満たすどの族についても、Z_j(1)/Z_j の高さは…以下」（`heightLe_liftDeterminant_ratio`）を、一つの存在定理にまとめている。まとめた定理をやめ、定理 C の組み立ての中で、二つを順に使う：出口は、(a) 良いひねり：`exists_isRegularFamily`、(b) 持ち上げ一本の費用：`heightLe_liftDeterminant_ratio`（仮定は `IsRegularFamily θ`）。鎖の行列式の出口 `heightLe_chainDeterminant_one_div` は、もう「族と、各 j の高さを仮定に取る」形なので、そのまま。
+
 条件：五つの主定理と Statements は不変。`star_inequality` の主張も不変。外から使われる宣言の主張を変える時は、署名を先に報告。
 
 ### そのほか
