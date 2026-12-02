@@ -213,7 +213,7 @@ $g_\iota \in \prod_{\tau}GL_{n_j}(\bar{\mathbb{Q}}_p)$ は、$g$ の成分に、
 
 \subsection{写像}
 
-\noindent\textbf{Lean のファイル}：\src{New/PoincareMap/PoincareSeries/BesselPeriod.lean}、\src{New/PoincareMap/PoincareSeries/SeriesPeriod.lean}、\src{New/ThetaLift/RowChain.lean}、\src{New/ThetaLift/Chain/RowChainLift.lean}、\src{Lib/Adelic/AutomorphicForms/PAdicGauge.lean}、\src{New/NumberTheory/Size/LocalPrimeSums.lean}、\src{New/NumberTheory/Size/PrimeLossBounds.lean}、\src{New/UpperBound/NormalizedPoincare.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/PoincareMap/PoincareSeries/BesselPeriod.lean}、\src{New/PoincareMap/PoincareSeries/SeriesPeriod.lean}、\src{New/ThetaLift/RowChain.lean}、\src{New/ThetaLift/Chain/RowChainLift.lean}、\src{Lib/Adelic/AutomorphicForms/PAdicGauge.lean}、\src{New/NumberTheory/Size/LocalPrimeSums.lean}、\src{New/NumberTheory/Size/PrimeLossBounds.lean}、\src{New/UpperBound/ProjectedPoincare.lean}。
 
 \begin{definition}[ポアンカレ写像]\label{def:poincare}
 \leanhead{\lean{poincareAt}、\lean{Data.poincare}、\lean{besselPoint}、\lean{besselForm}}{New/PoincareMap/PoincareSeries/BesselPeriod.lean:134、New/PoincareMap/PoincareSeries/SeriesPeriod.lean:830、New/PoincareMap/PoincareSeries/SeriesPeriod.lean:783、New/PoincareMap/PoincareSeries/SeriesPeriod.lean:786}
@@ -231,36 +231,33 @@ $g \in G_\infty(Y_0)$（$Y_0$ のユニタリ群の実の点）と、線形形�
 \end{enumerate}
 \end{definition}
 
-\begin{definition}[定数 $c_B$ と、正規化したポアンカレ写像]\label{def:maps}
-\leanhead{\lean{localPrimeSum}、\lean{Data.gain}、\lean{Data.loss}、\lean{allowedLoss}、\lean{gainExponent}、\lean{invGainFactor}、\lean{normalizedPoincare}}{New/NumberTheory/Size/LocalPrimeSums.lean:26、New/NumberTheory/Size/PrimeLossBounds.lean:36、New/NumberTheory/Size/PrimeLossBounds.lean:46、New/NumberTheory/Size/PrimeLossBounds.lean:199、New/NumberTheory/Size/PrimeLossBounds.lean:312、New/UpperBound/NormalizedPoincare.lean:32、New/UpperBound/NormalizedPoincare.lean:97}
+\begin{definition}[割り切れる指数 $g_p$ と、目標への写像]\label{def:maps}
+\leanhead{\lean{localPrimeSum}、\lean{Data.gain}、\lean{Data.loss}、\lean{allowedLoss}、\lean{gainExponent}、\lean{projectedPoincare}}{New/NumberTheory/Size/LocalPrimeSums.lean:26、New/NumberTheory/Size/PrimeLossBounds.lean:36、New/NumberTheory/Size/PrimeLossBounds.lean:46、New/NumberTheory/Size/PrimeLossBounds.lean:199、New/NumberTheory/Size/PrimeLossBounds.lean:312、New/UpperBound/ProjectedPoincare.lean:33}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\mathcal{P}_{\mathrm{ns}} = \{p \text{ 素数} : p < x_1,\ \chi_K(p) \ne 1\}$。素数 $p$ について、$v_p = \tfrac12$（$p = d$）、$v_p = 1$（$p \ne d$）、$I_p = \{e \ge 1 : e \text{ 奇数}\}$（$\chi_K(p) = -1$）、$I_p = \{e \ge 1\}$（$p = d$）、$I_p = \emptyset$（$\chi_K(p) = 1$）。
 \item 実数 $y$、$\tau \in \Phi$ について $s_p(y, \tau) = v_p\sum_{e \in I_p}\bigl(y/p^e - w(u(-p^e)\tau)\bigr)_+$。
 \item $\mathrm{gain}_p = m\Bigl(\sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_{\tau \in \Phi}s_p(w(\tau), \tau)\Bigr)$。
 \item $\mathrm{err}_p = 2f(\log b)^2\dfrac{a}{p}\,\epsilon_p$（$p \in \mathcal{P}_{\mathrm{ns}}$。$\epsilon_p = m$ if $p \equiv \pm1 \bmod m$、$\epsilon_p = 1$ otherwise）、$\mathrm{err}_N = 2mfb$、ほかの $p$ では $\mathrm{err}_p = 0$。
-\item $g_p = \lfloor\mathrm{gain}_p - \mathrm{err}_p\rfloor \in \mathbb{Z}$、$\displaystyle c_B = \prod_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}p^{-g_p} \in \mathbb{Q}_{>0}$。
+\item $g_p = \lfloor\mathrm{gain}_p - \mathrm{err}_p\rfloor \in \mathbb{Z}$。$p \notin \mathcal{P}_{\mathrm{ns}} \cup \{N\}$ では $g_p = 0$。
 \item $c_{\mathrm{ss}} \in \mathbb{C}^\times$ を、シーソー恒等式の定数とする（定義~\ref{def:css}。$\mathcal{P}$ だけで決まる、$0$ でない数）。
-\item $s \in \bar{\mathsf G}$ について、\textbf{正規化したポアンカレ写像}：
+\item $s \in \bar{\mathsf G}$ について、\textbf{目標への写像}：
 \[
-  s\mathfrak{p} : \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T},\qquad s\mathfrak{p}\,\varphi = c_B\cdot\tilde{e}_0\,s\,\bigl(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi\bigr) .
+  s\mathfrak{p} : \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T},\qquad s\mathfrak{p}\,\varphi = \tilde{e}_0\,s\,\bigl(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi\bigr) .
 \]
 \end{enumerate}
 \end{definition}
 
-\begin{interpretation}[$c_B$ の役割]\label{int:cB}
-$s\mathfrak{p}$ は、$c_B$ を掛ける前の写像 $\varphi \mapsto \tilde{e}_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$（Lean の \lean{projectedPoincare}）の、定数倍である。写像を定義するだけなら、掛ける数は何でもよい。$c_B$ について使われるのは、次の三つの性質で、(5) の式そのものが要るのは 2 と 3 だけである。
-\begin{enumerate}[leftmargin=*,nosep]
-\item \textbf{$c_B \in \mathbb{Q}_{>0}$。}$0$ でないので、$s\mathfrak{p}$ の像は、掛ける前の写像の像と同じ（\lean{range_normalizedPoincare}）。有理数で正なので、どの $\sigma \in \mathrm{Aut}\,\mathbb{C}$ でも $\sigma(c_B) = c_B$ で、
-\[
-  \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \;=\; c_B^2\cdot\bigl\|\Theta_1\bigl(\tilde{e}_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)\bigr)\bigr\|_{2,\sigma}^2\qquad(\forall\,\sigma)
-\]
-（\lean{normSqAt_normalizedPoincare}）。
-\item \textbf{無限素点での大きさ。}$\log c_B \le -\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + fa(\log b)^3 + b$（\lean{log_invGainFactor_le}）。定理 A(a) の証明が $c_B$ について使うのは、1 とこれだけで、それも最後の一行である（\ref{sec:assemble}）。
-\item \textbf{有限素点での大きさ。}素数 $p$ ごとに $|c_B|_p = p^{g_p}$（\lean{norm_invGainFactor}。$p \notin \mathcal{P}_{\mathrm{ns}} \cup \{N\}$ では $g_p = 0$ と読む）。定理 A(b)（整であること）が使う。
-\end{enumerate}
-だから、中身のある主張は、$c_B$ を掛ける前の写像についての二つである：大きさの上界 $\|\Theta_1(\tilde{e}_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi))\|_{2,\sigma}^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + \cdots)$ と、各素数 $p$ で $p^{g_p}$ で割り切れること。$c_B$ は、割り切れる分をちょうど打ち消す正の有理数である（正の有理数は、すべての素数での絶対値で決まるので、3 を満たすものは $c_B$ だけ）。それを掛けると、整のまま、大きさが $c_B^2$ 倍になる（2 により、$\mathrm{gain}_p$ の項が消える）。Lean にも、この二つが、$c_B$ を掛ける前の形の宣言としてある：大きさは定理~\ref{thm:Aapre}、割り切れ方は補題~\ref{lem:localint}。$c_B$ と $s\mathfrak{p}$ の定義は、一つのファイル（\textsf{UpperBound/NormalizedPoincare}）にまとめてあり、定理 A(a)、A(b) は、そこで、掛ける前の形から、上の三つの性質で導かれる。
+\begin{interpretation}[$\mathrm{gain}_p$ の行き先。前の形の定数 $c_B$]\label{int:cB}
+二つの定理は、同じ写像 $s\mathfrak{p}$ について、同じ数 $\mathrm{gain}_p$ を、別の側で言う。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{大きさ}（定理 A(a)）：$\|\Theta_1(s\mathfrak{p}\,\varphi)\|_{2,\sigma}^2$ の上界に、$+2\sum_{p}\mathrm{gain}_p\log p$ が入る（大きい）。
+\item \textbf{割り切れ方}（定理 A(b)）：素数 $p$ ごとに、$s\mathfrak{p}\,\varphi$ は、ほぼ $p^{g_p}$ で割り切れる（$p^{-g_p}\cdot s\mathfrak{p}\,\varphi$ が、余長の小さい範囲で整）。
+\end{itemize}
+二つが打ち消すのは、主不等式の証明の中で、素数についての和を取るときである：$\sum_p(\mathrm{gain}_p - g_p)\log p \le fa(\log b)^3 + b$（\lean{sum_gain_mul_log_sub_sum_gainExponent_mul_log_le}）。
 
-\textbf{$\#\bar{\mathsf G}$ も、同じ役割の数である。}$\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0$ の中の $\#\bar{\mathsf G}$ は、$e_0$ の係数の分母を払うためのもので、有限素点の側の事情である。大きさの側では、$e_0$ は中心の冪等元（直交射影）なので、$e_0\,s$ はノルムを増やさないはずで、$\#\bar{\mathsf G}$ を掛けた分だけ損をしている（補題~\ref{lem:goodproj} の $\exp(x^{99})$ の中に入る）。だから、$s\mathfrak{p}\,\varphi = (c_B\cdot\#\bar{\mathsf G})\cdot e_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$ と見て、\textbf{正規化の定数は $c_B\cdot\#\bar{\mathsf G}$ 一つ}、と考えるのがよい：正の有理数で、有限素点で余っている分（$p^{g_p}$）と、足りない分（$e_0$ の分母）を、一つにまとめたもの。$c_{\mathrm{ss}}$ は、$0$ でない複素数というだけ（有理数でなく、式でも与えられていない）なので、同じようには扱えない。Lean は、$\#\bar{\mathsf G}$ を $e_0$ の側に付けて持つ（\lean{goodProjTranslate}）ので、この文書の定義と補題は、$\tilde{e}_0$ で書く。
+\textbf{前の形。}以前の Lean は、正の有理数 $c_B = \prod_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}p^{-g_p}$ を掛けた写像 $c_B\cdot s\mathfrak{p}$（\lean{normalizedPoincare}）で、二つの定理を述べていた：$c_B$ を掛けると、大きさは $c_B^2$ 倍になって $\mathrm{gain}_p$ の項が消え、$|c_B|_p = p^{g_p}$ なので、整のままである。あらかじめ打ち消してから述べる形だった。今の形は、打ち消す前の量をそのまま述べ、割り切れる分は、負になりうる指数（定義~\ref{def:index}）で持つ。$c_B$ を掛けた版は、まだ Lean に残っているが、主不等式は使っていない。
+
+\textbf{$\#\bar{\mathsf G}$。}$\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0$ の中の $\#\bar{\mathsf G}$ は、$e_0$ の係数の分母を払うためのもので、有限素点の側の事情である。大きさの側では、その分だけ損をしている（補題~\ref{lem:goodproj} の $(\#\bar{\mathsf G})^4$）。$c_{\mathrm{ss}}$ は、$0$ でない複素数というだけなので、同じようには扱えない（解釈~\ref{int:cssuse}）。
 \end{interpretation}
 
 \begin{figure}[ht]
@@ -285,7 +282,7 @@ $s\mathfrak{p}$ は、$c_B$ を掛ける前の写像 $\varphi \mapsto \tilde{e}_
 
 \subsection{定理 A(a)：大きさ}\label{sec:stateAa}
 
-\noindent\textbf{Lean のファイル}：\src{Lib/Adelic/AutomorphicForms/PAdicGauge.lean}、\src{New/UpperBound/NormalizedPoincare.lean}、\src{New/UpperBound/TheoremASpanning.lean}。
+\noindent\textbf{Lean のファイル}：\src{Lib/Adelic/AutomorphicForms/PAdicGauge.lean}、\src{New/AutomorphicForm/RamifiedShortSpanning.lean}、\src{New/UpperBound/ProjectedPoincareNorm.lean}、\src{New/UpperBound/TheoremASpanning.lean}。
 
 \begin{definition}[二乗和のノルム]\label{def:norms}
 \leanhead{\lean{LevelPlaces.LevelForm.normSqAt}}{Lib/Adelic/AutomorphicForms/PAdicGauge.lean:400}
@@ -331,45 +328,52 @@ $\|\eta\|_{2,\sigma}$ & 保型形式 $\eta$ の二乗和のノルム & $\bigl(\s
 \item $\|\xi\|_{\iota,g}$ は別の系統（有限素点）で、この文書では「整」（$\le 1$）という条件にだけ出る。
 \end{itemize}
 
-\begin{theorem}[A(a)：持ち上げが短い保型形式が張る]\label{thm:Aa}
-\leanhead{\lean{span_short_integralRamified_eq_top}}{New/UpperBound/NormalizedPoincare.lean:123}
+\begin{definition}[しきい値と、類の定数]\label{def:Aaconst}
+\leanhead{\lean{shortSpanningThreshold}、\lean{projectedPoincareClassFactor}}{New/AutomorphicForm/RamifiedShortSpanning.lean:82、New/UpperBound/ProjectedPoincareNorm.lean:35}
 \[
-  \mathcal{A}_X^{\mathrm{short}} = \Bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} \;:\;
-  \begin{array}{l}
-  \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \le \exp\bigl(\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4\bigr) \\[2pt]
-  (\forall\,s \in \bar{\mathsf G},\ \forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})
-  \end{array}\Bigr\}
+  B_0 \;=\; 4^f\cdot\bigl(6\,q_1d\,(fk)^2\bigr)^{6(kf + fa)},\qquad K_{\mathrm{cl}} \;=\; \#\mathrm{Cl}(Y_m)\cdot(\#\bar{\mathsf G})^4 .
 \]
+$\mathrm{Cl}(Y_m)$ は、$\Theta_1$ の像のレベルについての類の集合（定義~\ref{def:norms}）。
+\end{definition}
+
+\begin{theorem}[A(a)：持ち上げが短い保型形式が張る]\label{thm:Aa}
+\leanhead{\lean{span_setOf_normSqAt_projectedPoincare_le_eq_top}}{New/UpperBound/TheoremASpanning.lean:24}
+$B \in \mathbb{R}$ を、$B_0 \le e^B$ を満たす実数とする。
+\begin{align*}
+  \mathcal{A}_X^{\mathrm{short}}(B) = \Bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} \;:\;
+  & \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \le K_{\mathrm{cl}}\cdot\exp\Bigl(\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p \\
+  & \qquad + fa(\log b)^3 + B\Bigr)\ \ (\forall\,s \in \bar{\mathsf G},\ \forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})\Bigr\}
+\end{align*}
 と置くと
 \[
-  \mathrm{span}_{\mathbb{C}}\,\mathcal{A}_X^{\mathrm{short}} = \mathcal{A}_X^{\mathrm{ram}} .
+  \mathrm{span}_{\mathbb{C}}\,\mathcal{A}_X^{\mathrm{short}}(B) = \mathcal{A}_X^{\mathrm{ram}} .
 \]
 \end{theorem}
 \begin{itemize}[leftmargin=*]
-\item $\mathcal{A}_X^{\mathrm{short}}$ の元を、\textbf{持ち上げが短い形式}と呼ぶ。測るのは、$\varphi$ そのものではなく、$\varphi$ を $s\mathfrak{p}$ で目標の側へ送り、下の列で $Y_m$ まで持ち上げたもの（図~\ref{fig:square} の、下へ行ってから右へ行く道）の、二乗和のノルムである。
+\item $\mathcal{A}_X^{\mathrm{short}}(B)$ の元を、\textbf{持ち上げが短い形式}と呼ぶ。測るのは、$\varphi$ そのものではなく、$\varphi$ を $s\mathfrak{p}$ で目標の側へ送り、下の列で $Y_m$ まで持ち上げたもの（図~\ref{fig:square} の、下へ行ってから右へ行く道）の、二乗和のノルムである。
 \item \textbf{部分空間ではなく、部分集合}である（大きさの条件なので、スカラー倍で閉じていない）。定理は、それが $\mathbb{C}$ の上で $\mathcal{A}_X^{\mathrm{ram}}$ を張る、と言う。
 \item \textbf{証明の中身は、二つのノルムの比較}である。値が小さい形式の集合
 \[
-  \mathcal{A}_X^{\mathrm{small}} = \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} : \|\varphi\|_{\infty,\sigma}^2 \le \exp\bigl(fa(\log b)^3\bigr)\ (\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})\bigr\}
+  \mathcal{A}_X^{\mathrm{small}}(B) = \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} : \|\varphi\|_{\infty,\sigma}^2 \le e^B\ (\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})\bigr\}
 \]
 （定義~\ref{def:valueshort}。$\varphi$ そのものの上限ノルムで測る）について、次の二つを示す：
 \[
-  \mathrm{span}_{\mathbb{C}}\,\mathcal{A}_X^{\mathrm{small}} = \mathcal{A}_X^{\mathrm{ram}} ,\qquad \mathcal{A}_X^{\mathrm{small}} \subset \mathcal{A}_X^{\mathrm{short}} .
+  \mathrm{span}_{\mathbb{C}}\,\mathcal{A}_X^{\mathrm{small}}(B) = \mathcal{A}_X^{\mathrm{ram}} ,\qquad \mathcal{A}_X^{\mathrm{small}}(B) \subset \mathcal{A}_X^{\mathrm{short}}(B) .
 \]
-前の等式が定理~\ref{thm:span}、後ろの包含が \ref{sec:assemble} である。
-後ろの包含は、「写像 $\varphi \mapsto \Theta_1(s\mathfrak{p}\,\varphi)$ は、上限ノルムの二乗が $\exp(fa(\log b)^3)$ 以下のものを、二乗和のノルムの二乗が $\exp(\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4)$ 以下のものに送る」という、この写像が大きさをどれだけ増やすかの上界である。
-\item $\mathrm{main}$ は、下界（定理 C）にも同じ形で現れて、最後に打ち消す。残る $-m\cdot\mathrm{rem}$ と、誤差が、主不等式 $m\cdot\mathrm{rem} \le fa(\log b)^5$ になる。この定理の誤差は $fa(\log b)^4$ で、指数が一つ小さい：主不等式の右辺の $fa(\log b)^5$ は、この誤差と、定理 A(b) の指数、定理 C の誤差（どれも $fa(\log b)^4$ の定数倍か、それに $\log(1 + 2b^2)$ を掛けた程度）を足し合わせ、次元で割ったものを、まとめて抑える数である。
+前の等式が定理~\ref{thm:span}（$B_0 \le e^B$ を使うのは、ここだけ）、後ろの包含が補題~\ref{lem:normimp}（どの $B$ でも成り立つ）である。後ろの包含は、「写像 $\varphi \mapsto \Theta_1(s\mathfrak{p}\,\varphi)$ は、上限ノルムの二乗を、二乗和のノルムの二乗に移して、高々 $K_{\mathrm{cl}}\cdot\exp(\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + fa(\log b)^3)$ 倍にする」という、作用素のノルムの上界である。
+\item \textbf{右辺の項。}$\mathrm{main}$ は、下界（定理 C）にも同じ形で現れて、最後に打ち消す。$2\sum_p\mathrm{gain}_p\log p$ は、定理 A(b) の側の $g_p$ と打ち消す（解釈~\ref{int:cB}）。残る $-m\cdot\mathrm{rem}$ と、誤差（$\log K_{\mathrm{cl}}$、$fa(\log b)^3$、$B$）が、主不等式 $m\cdot\mathrm{rem} \le fa(\log b)^5$ になる。
+\item \textbf{誤差の三つの項の出どころ。}$B$ は、源の形式の大きさ（しきい値）。$fa(\log b)^3$ は、上の列の持ち上げと制限の誤差を丸めた数（\ref{sec:step-restrict}）。$K_{\mathrm{cl}}$ は、上限ノルムから二乗和のノルムへの切り替え（類の数）と、$\tilde{e}_0\,s$（\ref{sec:step-cB}）。
 \end{itemize}
 
-\begin{theorem}[A(a)、$c_B$ を掛ける前の形]\label{thm:Aapre}
-\leanhead{\lean{span_setOf_normSqAt_projectedPoincare_le_eq_top}}{New/UpperBound/TheoremASpanning.lean:24}
+\begin{theorem}[A(a)、定数を丸めた形]\label{thm:Aapre}
+\leanhead{\lean{span_setOf_normSqAt_projectedPoincare_le_eq_top_of_errorUnit}、\lean{shortSpanningThreshold_le_exp_errorUnit}、\lean{projectedPoincareClassFactor_le_exp}}{New/UpperBound/TheoremASpanning.lean:41、New/AutomorphicForm/RamifiedShortSpanning.lean:120、New/UpperBound/ProjectedPoincareNorm.lean:93}
 \begin{align*}
   \mathrm{span}_{\mathbb{C}}\Bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} \;:\;
-  & \bigl\|\Theta_1\bigl(\tilde{e}_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)\bigr)\bigr\|_{2,\sigma}^2 \le \exp\Bigl(\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p \\
+  & \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \le \exp\Bigl(\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p \\
   & \qquad + x^{99} + 2fa(\log b)^3\Bigr)\ \ (\forall\,s \in \bar{\mathsf G},\ \forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})\Bigr\} \;=\; \mathcal{A}_X^{\mathrm{ram}} .
 \end{align*}
 \end{theorem}
-定理 A(a)（定理~\ref{thm:Aa}）は、これに、$c_B$ の二つの性質（解釈~\ref{int:cB} の 1、2）を合わせたものである：$c_B^2$ を掛けると、$2\sum_p\mathrm{gain}_p\log p$ が消える。持ち上げの中身を使うのは、こちらの定理である。
+定理~\ref{thm:Aa} で $B = fa(\log b)^3$ と取り、$B_0 \le \exp(fa(\log b)^3)$、$K_{\mathrm{cl}} \le \exp(x^{99})$ を使ったものである。主不等式は、丸める前の定理~\ref{thm:Aa} を、$B = \log B_0$ で使う。
 
 \subsection{定理 A(b)：割り切れ方}\label{sec:stateAb}
 
@@ -390,7 +394,7 @@ $\mathcal{T}_\iota$ は、$\mathcal{T}$ の $\mathcal{O}_\iota$ 部分加群で�
 \end{enumerate}
 \end{definition}
 \begin{interpretation}[指標を $\mathrm{Tw}^{(m)}$ に限るのは、定理 A のためではない]\label{int:mfold}
-定理 A(b) の証明は、(4) の条件を、$p \nmid q_\psi$ のすべての $\psi \in \mathrm{Tm}$ について示している（補題~\ref{lem:localint} の証明は、$\psi$ が $\mathrm{Tw}^{(m)}$ に入ることを使わない）。(4) で $\mathrm{Tw}^{(m)}$ に限ってあるのは、同じ $\mathcal{T}_\iota$ を使う下界（定理 C）の側の都合である。Lean の名前は \lean{MFoldTwist}（$m$ 重のひねり）。定理 A(a) は、$\psi = 1$ しか使わない。
+定理 A(b) の証明は、(4) の条件を、$p \nmid q_\psi$ のすべての $\psi \in \mathrm{Tm}$ について示している（補題~\ref{lem:localint} (1)。$\psi$ が $\mathrm{Tw}^{(m)}$ に入ることは使わない）。(4) で $\mathrm{Tw}^{(m)}$ に限ってあるのは、同じ $\mathcal{T}_\iota$ を使う下界（定理 C）の側の都合である。Lean の名前は \lean{MFoldTwist}（$m$ 重のひねり）。定理 A(a) は、$\psi = 1$ しか使わない。
 \end{interpretation}
 
 \begin{definition}[余長]\label{def:colength}
@@ -401,51 +405,49 @@ $\mathcal{O}$ を可換環、$V$ を $\mathcal{O}$ 加群、$M, M' \subset V$ �
 \]
 \end{definition}
 
-\begin{theorem}[A(b)、素数ごとの形：整な形式の像は、$p$ で、ほぼ整]\label{thm:Abp}
-\leanhead{\lean{indexLe_of_mem_image_normalizedPoincare}、\lean{localSourceModule_spec}、\lean{zpow_smul_projectedPoincare_mem_integralVectors}}{New/UpperBound/TheoremAIndex.lean:212、New/UpperBound/Divisibility/LocalDivisibility.lean:109、New/UpperBound/TheoremAIndex.lean:57}
-$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$s \in \bar{\mathsf G}$ とする。$\mathcal{A}_{X,\iota} = \{\varphi \in \mathcal{A}_X : \|\varphi(g)\|_{\iota,g} \le 1\ (\forall\,g \in G_0)\}$（$\iota$ で整な源の形式）と置く。自然数 $j \le \mathrm{err}_p\cdot\dim_{\mathbb{C}}\mathcal{A}_X$ があって、$\mathcal{O}_\iota$ 加群 $\mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}_{X,\iota}$ の中での
-\[
-  \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram}} \;:\; s\mathfrak{p}\,\varphi \in \mathcal{T}_\iota\bigr\}
-\]
-の余長は、$p^j$ を割る。
-\end{theorem}
-Lean では、この主張は、独立の宣言ではなく、下の定理~\ref{thm:Ab} の証明の中の一段である（素数ごとの形を、名前の付いた定理にする書き換えを、調べてもらっている）。
-
-\begin{interpretation}[$p$ での指数]\label{int:index}
-$\varphi_1, \dots, \varphi_n \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$、$y_i = s\mathfrak{p}\,\varphi_i$ とする。定理は、「行列 $u \in M_n(\mathcal{O}_\iota)$ で、$\det u \mid p^j$、$\sum_ku_{ik}y_k \in \mathcal{T}_\iota$（$\forall\,i$）となるものがある」と言う。族 $y = (y_i)$ の、\textbf{$\iota$ での指数}を
-\[
-  \mathrm{ind}_\iota(y) = \inf\Bigl\{v_p\bigl(\iota(\det u)\bigr) \;:\; u \in M_n(\mathcal{O}_\iota),\ \ \sum_ku_{ik}y_k \in \mathcal{T}_\iota\ (\forall\,i)\Bigr\} \in [0, \infty]
-\]
-と定義すると（Lean には、この量の定義は無い）、定理は $\mathrm{ind}_\iota(y) \le \mathrm{err}_p\cdot\dim\mathcal{A}_X$ である。$\mathrm{ind}_\iota(y)$ は、$y$ の張る格子の中で、整な部分がどれだけ小さいか（余長）を測る。$y$ がすべて $\mathcal{T}_\iota$ に入っていれば $0$。
-
-定理 A(a) は、無限素点の側で、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ ごとの主張だった。定理 A(b) は、有限素点の側で、$\iota$ ごとの主張である。$\mathrm{err}_p$ は、$c_B$ の定義に入っている数（定義~\ref{def:maps} (4)）で、「$c_B$ を掛けた後に、$p$ で整からずれうる分」が、次元あたり $\mathrm{err}_p$ まで、と読む。素点についての和を取るのは、二つの定理を使う側（主不等式）である。
-\end{interpretation}
-
-\begin{definition}[族の指数（素数についてまとめた形）]\label{def:index}
-\leanhead{\lean{PrimePadicIso.Carries}、\lean{TwistedLattice.IndexLe}}{New/Lattice/TwistedLattice.lean:78、New/Lattice/TwistedLattice.lean:161}
-$S$ を有限集合、$y = (y_k)_{k \in S}$ を $\mathcal{T}$ の元の族、$\delta \in \mathbb{R}$ とする。\textbf{$y$ の指数が $\delta$ 以下}とは、関数 $e : \{\text{素数}\} \to \mathbb{R}_{\ge 0}$ があって、次の二つが成り立つことである。
+\begin{definition}[族の、$\iota$ での指数]\label{def:index}
+\leanhead{\lean{PrimePadicIso.Carries}、\lean{TwistedLattice.IndexAtLe}、\lean{TwistedLattice.SignedIndexAtLe}}{New/Lattice/TwistedLattice.lean:78、New/Lattice/TwistedLattice.lean:161、New/Lattice/TwistedLattice.lean:175}
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$S$ を有限集合、$y = (y_k)_{k \in S}$ を $\mathcal{T}$ の元の族、$a \in \mathbb{R}$ とする。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item 素数の有限集合 $U$ ごとに $\sum_{p \in U}e_p\log p \le \delta$。
-\item 素数 $p$ と同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ ごとに、行列 $u \in M_S(\mathcal{O}_\iota)$ があって
+\item \textbf{$y$ の $\iota$ での指数が $a$ 以下}：行列 $u \in M_S(\mathcal{O}_\iota)$ があって
 \[
-  |\iota(\det u)|_p \ge p^{-e_p},\qquad \sum_{k \in S}u_{ik}\,y_k \in \mathcal{T}_\iota\quad(\forall\,i \in S) .
+  |\iota(\det u)|_p \ge p^{-a},\qquad \sum_{k \in S}u_{ik}\,y_k \in \mathcal{T}_\iota\quad(\forall\,i \in S) .
 \]
+\item \textbf{$y$ の $\iota$ での、符号つきの指数が $a$ 以下}：行列 $u \in M_S(\mathbb{C})$ があって、同じ二つの条件が成り立つ。
 \end{enumerate}
 \end{definition}
-解釈~\ref{int:index} の量で言えば、ほぼ「$\sum_p\bigl(\sup_{\iota}\mathrm{ind}_\iota(y)\bigr)\log p \le \delta$」である（下限を実現する行列があるとは限らないので、ちょうど等しい場合にだけ、差がある）。
+(1) では $|\iota(\det u)|_p \le 1$ なので、$a < 0$ では成り立たない。(2) は、成分に分母を許すので、$a$ が負でも成り立ちうる：族が、整であるだけでなく、$p$ の冪で割り切れることを、負の指数で表す。
 
-\begin{theorem}[A(b)、まとめた形：整な形式の像の指数]\label{thm:Ab}
-\leanhead{\lean{indexLe_normalizedPoincare}}{New/UpperBound/TheoremAIndex.lean:195}
-$t \subset \bar{\mathsf G}$ を有限集合、$n \in \mathbb{N}$、$y_1, \dots, y_n \in \mathcal{T}$ とする。各 $i$ について、$s \in t$ と $\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ があって $y_i = s\mathfrak{p}\,\varphi$ なら、族 $(y_i)_{i \le n}$ の指数は
+\begin{theorem}[A(b)：整な形式の像の、$\iota$ での符号つきの指数]\label{thm:Abp}
+\leanhead{\lean{signedIndexAtLe_projectedPoincare}、\lean{integralRamifiedAt}、\lean{localSourceExponent}、\lean{localSourceExponent_le_allowedLoss_mul_finrank}}{New/UpperBound/TheoremAIndex.lean:154、New/UpperBound/TheoremAIndex.lean:98、New/UpperBound/Divisibility/LocalDivisibility.lean:87、New/UpperBound/TheoremAIndex.lean:174}
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ とする。$\mathcal{A}_{X,\iota} = \{\varphi \in \mathcal{A}_X : \|\varphi(g)\|_{\iota,g} \le 1\ (\forall\,g \in G_0)\}$（$\iota$ で整な源の形式）と置く。$t \subset \bar{\mathsf G}$ を有限集合、$n \in \mathbb{N}$、$y_1, \dots, y_n \in \mathcal{T}$ とし、各 $i$ について、$s \in t$ と $\varphi \in \mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}_{X,\iota}$ があって $y_i = s\mathfrak{p}\,\varphi$ とする。このとき、族 $(y_i)_{i \le n}$ の、$\iota$ での符号つきの指数は
 \[
-  \#t\cdot\dim_{\mathbb{C}}\mathcal{A}_X^{\mathrm{ram}}\cdot 2fa(\log b)^3
+  \#t\cdot\mathrm{colen}_p \;-\; n\cdot g_p
 \]
-以下である。
+以下である。$\mathrm{colen}_p \in \mathbb{N}$ は、$p$ ごとに決まった数（定理~\ref{thm:localmodule}）で、$\mathrm{colen}_p \le \mathrm{err}_p\cdot\dim_{\mathbb{C}}\mathcal{A}_X$。
 \end{theorem}
-\begin{itemize}[leftmargin=*]
-\item \textbf{素数ごとの形から。}定理~\ref{thm:Abp} で、$e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p$ と取れる（$s \in t$ について足す）。$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$ と $\dim\mathcal{A}_X \le 2\dim\mathcal{A}_X^{\mathrm{ram}}$ で、まとめた形になる（\ref{sec:Ab-assemble}）。
-\item \textbf{$c_B$ が効くのは、ここである}（解釈~\ref{int:cB}）。$c_B$ を掛ける前の形式 $\tilde{e}_0\,s(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$ は、素数 $p$ ごとに、ほぼ $p^{g_p}$ で割り切れる。$c_B = \prod_p p^{-g_p}$ を掛けても、ほぼ整のままである。「ほぼ」の分が $\mathrm{err}_p$ である。
-\end{itemize}
+
+\begin{interpretation}[読み方。$\iota$ での指数の量]\label{int:index}
+族の元一つごとに $g_p$ だけ得をし（$p^{g_p}$ で割り切れる）、平行移動 $s \in t$ 一つごとに $\mathrm{colen}_p$ だけ損をする（整な側へ運ぶ行列の行列式）。中身は、次の主張である（補題~\ref{lem:localint}、定理~\ref{thm:localmodule}）：$\mathcal{O}_\iota$ 加群 $\mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}_{X,\iota}$ の中での
+\[
+  \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram}} \;:\; p^{-g_p}\cdot s\mathfrak{p}\,\varphi \in \mathcal{T}_\iota\bigr\}
+\]
+の余長は、$p^{\mathrm{colen}_p}$ を割る。
+
+量として書くなら
+\[
+  \mathrm{ind}_\iota(y) = \inf\Bigl\{v_p\bigl(\iota(\det u)\bigr) \;:\; u \in M_n(\mathbb{C}),\ \ \sum_ku_{ik}y_k \in \mathcal{T}_\iota\ (\forall\,i)\Bigr\} \in [-\infty, \infty]
+\]
+と定義して（Lean には、この量の定義は無い。述語だけがある）、定理は $\mathrm{ind}_\iota(y) \le \#t\cdot\mathrm{colen}_p - n\,g_p$ である。
+
+定理 A(a) は、無限素点の側で、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ ごとの主張だった。定理 A(b) は、有限素点の側で、$\iota$ ごとの主張である。素点についての和を取るのは、二つの定理を使う側（主不等式）である。
+\end{interpretation}
+
+\textbf{素数についての和（主不等式の証明の中）。}主不等式（\lean{star_inequality}）は、定理 A(b) を、すべての $\iota$ で使い、$e_p = \#t\cdot\dim_{\mathbb{C}}\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p$ と置いて、素数の有限集合 $U \supseteq \mathcal{P}_{\mathrm{ns}} \cup \{N\}$ について
+\[
+  \sum_{p \in U}e_p\log p \;\le\; \#t\cdot\dim_{\mathbb{C}}\mathcal{A}_X\cdot fa(\log b)^3 \;-\; n\sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}g_p\log p
+\]
+を出す（$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$。\lean{sum_allowedLoss_mul_log_le}）。これと、定理 A(a) から作る共体積の上界を、定理 C の、符号つきの指数の形（\lean{integral_forms_long_of_signedIndexAtLe}）に渡す。以前の「まとめた形」の定理（指数が $\#t\cdot\dim\mathcal{A}_X^{\mathrm{ram}}\cdot 2fa(\log b)^3$ 以下。$c_B$ を掛けた写像について）は、Lean に残っているが、主不等式は使っていない。
 
 \subsection{二つの証明の対応}\label{sec:compare}
 
@@ -465,25 +467,25 @@ $Y_m$ への制限 & ノルムの上界と、レベル $N$ の計算（定理~\r
 合成持ち上げ、糊付けの展開 & \multicolumn{2}{c}{共通（定義~\ref{def:composite}）} \\
 シーソー恒等式 & $\psi = 1$ だけ使う & $p \nmid q_\psi$ のすべての $\psi \in \mathrm{Tw}^{(m)}$ で使う（共通。定理~\ref{thm:seesaw}） \\
 源の形式の取り方 & 値が小さい形式が張る（定理~\ref{thm:span}） & 余長が小さい加群（定理~\ref{thm:localmodule}） \\
-$\tilde{e}_0\,s$ を掛ける & ノルムが $\exp(x^{99})$ 倍以下（補題~\ref{lem:goodproj}） & 整を保つ（補題~\ref{lem:goodprojint}） \\
-$c_B$ & 大きさが $c_B^2$ 倍 & $|c_B|_p = p^{g_p}$ が、割り切れる分を打ち消す（共通。解釈~\ref{int:cB}） \\
+$\tilde{e}_0\,s$ を掛ける & ノルムが $(\#\bar{\mathsf G})^4$ 倍以下（補題~\ref{lem:goodproj}） & 整を保つ（補題~\ref{lem:goodprojint}） \\
+$\mathrm{gain}_p$ の行き先 & 上界の中の $+2\sum_p\mathrm{gain}_p\log p$ & 符号つきの指数の中の $-n\,g_p$（打ち消すのは主不等式。解釈~\ref{int:cB}） \\
 \bottomrule
 \end{tabular}
 \end{center}
-\textbf{局所の議論と、大域の議論。}二つの定理は、どちらも、素点ごとの（局所の）主張である。大域の議論は、二つを使う側の、一か所だけにある。
+\textbf{局所の議論と、大域の議論。}二つの定理は、どちらも、素点ごとの（局所の）主張である。素点についてまとめるのは、二つを使う側である。
 \begin{center}\small
 \begin{tabular}{@{}p{0.36\linewidth}p{0.2\linewidth}p{0.38\linewidth}@{}}
 \toprule
 主張 & 局所か、大域か & どこにあるか \\
 \midrule
 $\sigma \in \mathrm{Aut}\,\mathbb{C}$ ごとに、$\|\Theta_1(s\mathfrak{p}\,\varphi)\|_{2,\sigma}$ の上界 & 局所（無限素点） & 定理 A(a)（定理~\ref{thm:Aa}） \\
-$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ ごとに、族を整な側へ運ぶ行列（$\iota$ での指数の上界） & 局所（有限素点） & 定理 A(b)、素数ごとの形（定理~\ref{thm:Abp}） \\
-$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$ & 数の計算（素数の和） & Lean では、定理 A(b) のまとめた形の証明の中 \\
+$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ ごとに、族を整な側へ運ぶ行列（$\iota$ での符号つきの指数の上界） & 局所（有限素点） & 定理 A(b)（定理~\ref{thm:Abp}） \\
+$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$、$\sum_p(\mathrm{gain}_p - g_p)\log p \le fa(\log b)^3 + b$ & 数の計算（素数の和） & 主不等式の証明の中 \\
 族のグラム行列式（$0$ でない代数的数）について、すべての素点での大きさを合わせる（積公式） & 大域 & 定理 C の証明の中（この文書では扱わない） \\
 \bottomrule
 \end{tabular}
 \end{center}
-主不等式の証明は、定理 A(a) から「共体積の上界」を、定理 A(b) から「指数の上界」を作り、定理 C の仮定として渡す。定理 C の証明は、渡された指数の上界を開いて、素数ごとの数 $e_p$ と、$\iota$ ごとの行列を、そのまま使う：$\iota$ ごとに、グラム行列式の $\iota$ での大きさを $p^{2e_p}$ で抑え、$\sigma$ ごとに、共体積で抑え、積公式で合わせる（Lean の \lean{TwistedLattice.covolume_add_index_nonneg} の本文による）。だから、定義~\ref{def:index} の「指数が $\delta$ 以下」は、見かけは一つの数についての条件だが、中身は、素数ごとの上界の組 $(e_p)_p$ を、定理 C へ運ぶ入れ物である。$\mathrm{main}$、$\mathrm{rem}$、$\sum_p\mathrm{gain}_p\log p$ が素数についての和であるのは、無限素点での上界の\textbf{値}が、そう書かれているということで、定理 A(a) が有限素点の議論をしているわけではない。その $\sum_p\mathrm{gain}_p\log p$ と、定理 A(b) の側の素数ごとの $\mathrm{gain}_p$ が打ち消すのが、大域の議論で、いまは、有理数 $c_B$ を掛けることで、あらかじめ打ち消してある（解釈~\ref{int:cB}）。
+主不等式の証明は、定理 A(a) から「共体積の上界」を、定理 A(b) から、素数ごとの数 $e_p$ と「$\iota$ ごとの、符号つきの指数の上界」を作り、定理 C の仮定として渡す。定理 C の証明は、$\iota$ ごとに、グラム行列式の $\iota$ での大きさを行列の行列式で抑え、$\sigma$ ごとに、共体積で抑え、積公式で合わせる（Lean の \lean{TwistedLattice.covolume_add_index_nonneg_of_signedIndexAtLe}。主張と注釈による）。$\mathrm{main}$、$\mathrm{rem}$、$\sum_p\mathrm{gain}_p\log p$ が素数についての和であるのは、無限素点での上界の\textbf{値}が、そう書かれているということで、定理 A(a) が有限素点の議論をしているわけではない。その $\sum_p\mathrm{gain}_p\log p$ と、定理 A(b) の側の素数ごとの $g_p$ が打ち消すのが、大域の議論の入口で、主不等式の証明の中にある（解釈~\ref{int:cB}）。
 
 定理 A(b) にだけある段が二つある：例外の素数（ヘッケ作用素と、単因子の定理（\ref{sec:elemdiv} 章）。\ref{sec:Ab-exceptional}）と、$p = N$（作用素 $U$ と、格子の比較。\ref{sec:Ab-levelN}）。どちらも、表の「源の形式の取り方」と「行列一つの評価」の中に入る。
 
@@ -700,7 +702,7 @@ Lean で \lean{seesawConst} を直接引くのは、定義のファイルの中�
 \begin{itemize}[leftmargin=*,nosep]
 \item 補題を使うのは二か所：定理 A(a) の側（$\psi = 1$）と、定理 A(b) の側（$p \nmid q_\psi$ のすべての $\psi$）。
 \item 定理 B は、$c_{\mathrm{ss}}$ の入らない写像 $\tilde{e}_0\,s\,\mathcal{P}$ の像について述べてある。主不等式は、「$0$ でない数を掛けても像は同じ」（\lean{range_normalizedPoincare}）でつなぐ。定理 C は、形式の族を受け取るだけで、$c_{\mathrm{ss}}$ を知らない。
-\item だから、$c_{\mathrm{ss}}$ について使われる性質は、「$0$ でない」ことと、「同じ一つの数で、A(a) の式と、A(b) のすべての $\psi$ の式が成り立つ」ことだけである。後者が本質で、$c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi$ が、すべての $\sigma$ で大きさが抑えられ、同時に、すべての $\iota$ で整になる。$c_{\mathrm{ss}}$ は、ただの複素数（代数的かどうかも分からない）なので、$c_B$ のように、積公式で打ち消して外へ出すことはできない。
+\item だから、$c_{\mathrm{ss}}$ について使われる性質は、「$0$ でない」ことと、「同じ一つの数で、A(a) の式と、A(b) のすべての $\psi$ の式が成り立つ」ことだけである。後者が本質で、$c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi$ が、すべての $\sigma$ で大きさが抑えられ、同時に、すべての $\iota$ で整になる。$c_{\mathrm{ss}}$ は、ただの複素数（代数的かどうかも分からない）なので、$\mathrm{gain}_p$ の分のように、素数についての和で打ち消すことはできない。
 \end{itemize}
 \end{interpretation}
 
@@ -1133,23 +1135,22 @@ Lean の主張は、添字の集合を $I \cong \mathrm{Exp} \times H$ と一般
 
 \section{定理 A(a) の証明}\label{sec:connect}
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の確かさ。}定理 A(a) の証明（\ref{sec:assemble}）と、定理~\ref{sub:thm:goal2}、\ref{sub:thm:glued} の証明は、Lean の本文を読んだ。ほかの定理と補題は、主張を Lean と照らした。補題~\ref{lem:goodproj}（$e_0\,s$ の評価）と、$c_B$ の大きさの証明も、本文を読んだ。値が小さい形式が張ること（部品 4）は、短い基底の補題を除いて、本文を読んだ。}}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の確かさ。}定理 A(a) の証明（\ref{sec:assemble}）と、定理~\ref{sub:thm:goal2}、\ref{sub:thm:glued} の証明は、Lean の本文を読んだ。ほかの定理と補題は、主張を Lean と照らした。補題~\ref{lem:goodproj}（$e_0\,s$ の評価）の証明も、本文を読んだ。印 snap-20261202-5 で主張の形が変わった所（しきい値 $B$、$K_{\mathrm{cl}}$、余りの箱の式）は、主張と、組み立ての本文を読み直した。値が小さい形式が張ること（部品 4）は、短い基底の補題を除いて、本文を読んだ。}}
 
-まず、上の列だけの定理（サブゴール。\ref{sec:subgoal}）を示す：$\Theta^X_\Psi$ が上限ノルムをどれだけ増やすかの上界である。これと、シーソー恒等式（\ref{sec:seesaw} 章）を合わせて、定理 A(a) を証明する。Lean の \textsf{UpperBound} の中で、定理 A(a) が使うのは、\textsf{Size} の 2 ファイル、\textsf{Seesaw}、$c_B$ を掛ける前の写像とノルムの含意（\textsf{ProjectedPoincare}、\textsf{ProjectedPoincareNorm}）、\textsf{TheoremASpanning}、\textsf{NormalizedPoincare} で、割り切れ方のフォルダ（\textsf{Divisibility}）は使わない。
+まず、上の列だけの定理（サブゴール。\ref{sec:subgoal}）を示す：$\Theta^X_\Psi$ が上限ノルムをどれだけ増やすかの上界である。これと、シーソー恒等式（\ref{sec:seesaw} 章）を合わせて、定理 A(a) を証明する。Lean の \textsf{UpperBound} の中で、定理 A(a) が使うのは、\textsf{Size} の 2 ファイル、\textsf{Seesaw}、目標への写像とノルムの含意（\textsf{ProjectedPoincare}、\textsf{ProjectedPoincareNorm}）、\textsf{TheoremASpanning} で、割り切れ方のフォルダ（\textsf{Divisibility}）は使わない。
 
 定理 A(a) まで、次の順に進む。ノルムは、4 までは上限ノルムで、5 で二乗和のノルムに切り替わる。
 \begin{enumerate}[leftmargin=*,nosep]
-\item 値が小さい形式 $\varphi \in \mathcal{A}_X^{\mathrm{small}}$ を取る（部品 4：そういう形式が張る）。$\|\varphi\|_{\infty,\sigma}^2 \le \exp(fa(\log b)^3)$。
+\item 値が小さい形式 $\varphi \in \mathcal{A}_X^{\mathrm{small}}(B)$ を取る（部品 4：$B_0 \le e^B$ なら、そういう形式が張る）。$\|\varphi\|_{\infty,\sigma}^2 \le e^B$。
 \item 上の列の反復持ち上げ（サブゴール。\ref{sec:subgoal}）：$X_m$ の上で、上限ノルムの評価。
 \item $Y_m$ への制限と、レベル $N$（部品 5）：$Y_m$ の上で、上限ノルムの評価。合成持ち上げ $\mathrm{L}_{1,\mathbf{c}}(\varphi)$ の大きさ。
 \item シーソー恒等式（\ref{sec:seesaw} 章）：$\mathrm{L}_{1,\mathbf{c}_1}(\varphi) = \Theta_1(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$。下の列の側の量の、上限ノルムの評価になる。
-\item 上限ノルムから、二乗和のノルムへ（類の数を掛ける）。$\tilde{e}_0\,s$ を掛ける（部品 6）：二乗和のノルムのまま。ここまでが、$c_B$ を掛ける前の形（定理~\ref{thm:Aapre}）。
-\item $c_B$ を掛ける（数の計算）：$\|\Theta_1(s\mathfrak{p}\,\varphi)\|_{2,\sigma}^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4)$。
+\item 上限ノルムから、二乗和のノルムへ（類の数を掛ける）。$\tilde{e}_0\,s$ を掛ける（部品 6）：二乗和のノルムのまま。合わせて $K_{\mathrm{cl}}$ 倍。これで、定理 A(a)（定理~\ref{thm:Aa}）。
 \end{enumerate}
 
 \subsection{図形の大きさと、行の勘定}\label{sec:rows}
 
-\noindent\textbf{Lean のファイル}：\src{New/YoungDiagram/RowSize.lean}、\src{New/NumberTheory/Size/PrimeSumRemainder.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/YoungDiagram/RowSize.lean}、\src{New/UpperBound/Size/ChainSize.lean}、\src{New/NumberTheory/Size/PrimeSumRemainder.lean}。
 
 サブゴールの右辺に出てくる量 $S_j$（図形の大きさ）を定義し、それを主な量 $\mathrm{main}$、$\mathrm{rem}$ と比べる。中身は、ヤング図形の箱の数え上げと、数の計算だけである。定理 A(b) では、割り切れ方の指数と $\mathrm{gain}_p$ の比較（定理~\ref{thm:divbound}）が、これに当たる。
 
@@ -1237,19 +1238,20 @@ $j < m$、$\tau \in \Phi$、$i \ge 0$ について $\ell_{\tau,i}(n_{j+1}) \le \
 実際の行の長さは、高々、次のとおりである（証明の本文による）：第 $0$ 行は $\kappa_{X,\tau}(1) + w_{j+1}(\tau)$、第 $1$ 行から第 $k - 1$ 行は $w_{j+1}(\tau)$、第 $k$ 行より下は $m\Delta$。ここで $w_{j+1}(\tau) = w(\tau) + (j + \tfrac32)\Delta$。
 
 \begin{lemma}[図形の大きさの勘定]\label{sub:thm:rows}
-\leanhead{\lean{sum_rowSizeSum_le}}{New/YoungDiagram/RowSize.lean:139}
+\leanhead{\lean{sum_rowSizeSum_le}、\lean{rowSizeBoxCost}、\lean{rowSizeSlack}、\lean{rowSizeSlack_le_errorUnit_div_two}}{New/YoungDiagram/RowSize.lean:137、New/YoungDiagram/RowSize.lean:128、New/YoungDiagram/RowSize.lean:133、New/UpperBound/Size/ChainSize.lean:132}
+$c_{\mathrm{box}} = \log(2a + 1) + \log(M/\Omega)$、$\mathrm{slack} = m\cdot f\cdot c_{\mathrm{box}}\cdot\bigl(b + \lfloor a/x_1\rfloor + n_m(\Delta/2)^2\bigr)$ と置く。
 \[
-  \sum_{j < m}S_j \;\le\; m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) + \tfrac12 fa(\log b)^3 .
+  \sum_{j < m}S_j \;\le\; m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) + \mathrm{slack},\qquad \mathrm{slack} \le \tfrac12 fa(\log b)^3 .
 \]
 \end{lemma}
-\textbf{$\tfrac12 fa(\log b)^3$ の出どころ}（Lean の証明の本文を読んだ）。余りの箱の大きさを、全部まとめて抑えた数である。
+\textbf{$\mathrm{slack}$ の出どころ}（Lean の証明の本文を読んだ）。余りの箱の大きさを、全部まとめたものである：（箱一つの値段 $c_{\mathrm{box}}$）$\times$（余りの箱の数）$\times$（素点の数 $f$）$\times$（持ち上げの本数 $m$）。
 \begin{enumerate}[leftmargin=*]
-\item \textbf{余りの箱一つの値段。}行が箱一つ長くなると、$s_\infty(\ell) = \log\ell! + \ell\log(M/\Omega)$ は、$\log(\ell + 1) + \log(M/\Omega)$ 増える。行の長さは $2a$ 以下で、$2a + 1 \le b^2$、$\log(M/\Omega)$ は $\log b$ の定数倍以下なので、箱一つにつき、高々 $25\log b$。だから、補題~\ref{sub:lem:rowmain} により
-$s_\infty(\ell_{\tau,i}(n_{j+1})) \le s_\infty(\ell^{\mathrm{main}}_{\tau,i}) + 25\log b\cdot\ell^{\mathrm{slack}}_i$。
+\item \textbf{余りの箱一つの値段。}行が箱一つ長くなると、$s_\infty(\ell) = \log\ell! + \ell\log(M/\Omega)$ は、$\log(\ell + 1) + \log(M/\Omega)$ 増える。行の長さは $2a$ 以下なので、箱一つにつき、高々 $c_{\mathrm{box}}$。だから、補題~\ref{sub:lem:rowmain} により
+$s_\infty(\ell_{\tau,i}(n_{j+1})) \le s_\infty(\ell^{\mathrm{main}}_{\tau,i}) + c_{\mathrm{box}}\cdot\ell^{\mathrm{slack}}_i$。$2a + 1 \le b^2$ で、$\log(M/\Omega)$ は $\log b$ の定数倍以下なので、$c_{\mathrm{box}} \le 25\log b$。
 \item \textbf{余りの箱の数。}一本の持ち上げ、一つの素点 $\tau$ について、余りを全部の行で足すと $b + \lfloor a/x_1\rfloor + n_j(\Delta/2)^2$。ほとんどが、第 $0$ 行の $b$ である（図~\ref{fig:rows} の、第 $0$ 行の左の部分）。
-\item \textbf{全部足す。}素点が $f$ 個、持ち上げが $m$ 本なので、誤差は $m\cdot f\cdot 25\log b\cdot\bigl(b + \lfloor a/x_1\rfloor + n_m(\Delta/2)^2\bigr)$ 以下。これは、$m\,f\,b\log b$ の程度の量で、$a = xb$ と、$m$ が $x$ よりずっと小さいことから、$\tfrac12 fa(\log b)^3$ 以下である。
+\item \textbf{全部足す。}素点が $f$ 個、持ち上げが $m$ 本なので、誤差は $\mathrm{slack}$ 以下。これは、$m\,f\,b\log b$ の程度の量で、$a = xb$ と、$m$ が $x$ よりずっと小さいことから、$\tfrac12 fa(\log b)^3$ 以下である。
 \end{enumerate}
-$fa(\log b)^3$ という形そのものに、意味は無い：Lean で「誤差の単位」（\lean{errorUnit}）と呼んでいる数で、あちこちの誤差を、その定数倍に丸めて揃えるのに使う。$\tfrac12$ にしてあるのは、制限の所の小さい項の $\tfrac12$ と足して、ちょうど $fa(\log b)^3$ にするためである（定理~\ref{sub:thm:goal2} の証明）。
+$fa(\log b)^3$ という形そのものに、意味は無い：Lean で「誤差の単位」（\lean{errorUnit}）と呼んでいる数で、あちこちの誤差を、その定数倍に丸めて揃えるのに使う。補題の主張は、丸める前の $\mathrm{slack}$ で述べてあり、丸めるのは、使う所（定理~\ref{sub:thm:goal2} の証明）である。$\tfrac12$ は、制限の所の小さい項の $\tfrac12$ と足して、ちょうど $fa(\log b)^3$ にするため。
 
 右辺の主な項で、短い行を $k - 1$ 本でなく $k$ 本と数えているのは、$s_\infty \ge 0$ なので、多く数えても上からの評価として正しいからである。第 $0$ 行にも、長さ $w(\tau)$ ほどの分が乗っている（それは余りに入れた）ので、長さ $w(\tau)$ ほどの行は、実質 $k$ 本ある。
 
@@ -1452,26 +1454,27 @@ $E'$ を CM 体、$f'$ をその無限素点の数、$n \ge 1$、$(\kappa, e)$ �
 \end{proof}
 
 \begin{theorem}[値が小さい形式が張る]\label{thm:span}
-\leanhead{\lean{span_isShort_ramifiedSourceForm_eq_top}、\lean{Data.span_isShort_eq_top}、\lean{IsShort.sub_translate}、\lean{isShort_ramifyingOp}}{New/AutomorphicForm/RamifiedShortSpanning.lean:100、New/AutomorphicForm/RamifiedShortSpanning.lean:82、New/AutomorphicForm/RamifiedShortSpanning.lean:24、New/AutomorphicForm/RamifiedShortSpanning.lean:68}
+\leanhead{\lean{span_isShort_ramifiedSourceForm_eq_top}、\lean{Data.span_isShort_eq_top}、\lean{shortSpanningThreshold}、\lean{IsShort.sub_translate}、\lean{isShort_ramifyingOp}}{New/AutomorphicForm/RamifiedShortSpanning.lean:101、New/AutomorphicForm/RamifiedShortSpanning.lean:88、New/AutomorphicForm/RamifiedShortSpanning.lean:82、New/AutomorphicForm/RamifiedShortSpanning.lean:24、New/AutomorphicForm/RamifiedShortSpanning.lean:68}
+実数 $B' \ge B_0$（定義~\ref{def:Aaconst}）について
 \[
-  \mathrm{span}_{\mathbb{C}}\bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram}} : \varphi \text{ は値が } \exp\bigl(fa(\log b)^3\bigr) \text{ 以下}\bigr\} \;=\; \mathcal{A}_X^{\mathrm{ram}} .
+  \mathrm{span}_{\mathbb{C}}\bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram}} : \varphi \text{ は値が } B' \text{ 以下}\bigr\} \;=\; \mathcal{A}_X^{\mathrm{ram}} .
 \]
 \end{theorem}
 \begin{proof}[証明（Lean の本文を読んだ）]
 \begin{enumerate}[leftmargin=*]
-\item \textbf{源の形式の全体について。}定理~\ref{thm:spangen} を、$E' = E$、$n = k$、重さ $\kappa_X$、$K = K_0$、$N_0 = q_1d$ で使う。箱の数は $fa$ 以下なので、$M_0 = kf + fa$ と取れる。$B = \exp(fa(\log b)^3)/4^f$ として、$4^f\cdot\bigl(6q_1d\,(fk)^2\bigr)^{6(kf + fa)} \le \exp\bigl(fa(\log b)^3\bigr)$（尺度の大小関係）。だから、値が $\exp(fa(\log b)^3)/4^f$ 以下の形式が、$\mathcal{A}_X$ を張る。
+\item \textbf{源の形式の全体について。}定理~\ref{thm:spangen} を、$E' = E$、$n = k$、重さ $\kappa_X$、$K = K_0$、$N_0 = q_1d$ で使う。箱の数は $fa$ 以下なので、$M_0 = kf + fa$ と取れる。$C = 6q_1d\,(fk)^2$ で、$B_0 = 4^f\cdot C^{6M_0}$ なので、$B'/4^f \ge C^{6M_0}$。だから、値が $B'/4^f$ 以下の形式が、$\mathcal{A}_X$ を張る。
 \item \textbf{整な点でずらして引くと、値は高々 $4$ 倍。}$\varphi$ が値が $B$ 以下で、$z \in G_0$ が整なら、$\varphi - R(z)\varphi$ は値が $4B$ 以下：整であることは保たれ、ノルムは、平行四辺形の等式 $\|u - v\|^2 \le 2\|u\|^2 + 2\|v\|^2$ による。
-\item \textbf{分岐した形式へ。}$\mathcal{A}_X^{\mathrm{ram}}$ は、作用素 $\prod_{w \in P_N}(1 - R(z_w))$ の像である（定義~\ref{def:forms} (3)）。素点は $f$ 個なので、この作用素は、値が $B$ 以下の形式を、値が $4^fB$ 以下の形式に送る。張る集合の像は、像の空間を張る。\qedhere
+\item \textbf{分岐した形式へ。}$\mathcal{A}_X^{\mathrm{ram}}$ は、作用素 $\prod_{w \in P_N}(1 - R(z_w))$ の像である（定義~\ref{def:forms} (3)）。素点は $f$ 個なので、この作用素は、値が $B'/4^f$ 以下の形式を、値が $B'$ 以下の形式に送る。張る集合の像は、像の空間を張る。\qedhere
 \end{enumerate}
 \end{proof}
 
 \begin{interpretation}[値が小さい形式の集合、しきい値、大域の議論]
-定理~\ref{thm:span} の左辺の集合を $\mathcal{A}_X^{\mathrm{small}}$ と書く：
+$e^B \ge B_0$ のとき、定理~\ref{thm:span}（$B' = e^B$）の左辺の集合が、定理 A(a) の所の $\mathcal{A}_X^{\mathrm{small}}(B)$ である：
 \[
-  \mathcal{A}_X^{\mathrm{small}} \;=\; \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} \;:\; \|\varphi\|_{\infty,\sigma}^2 \le \exp\bigl(fa(\log b)^3\bigr)\ \ (\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})\bigr\} .
+  \mathcal{A}_X^{\mathrm{small}}(B) \;=\; \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} \;:\; \|\varphi\|_{\infty,\sigma}^2 \le e^B\ \ (\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})\bigr\} .
 \]
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{しきい値は、一般の数でよい。}定理~\ref{thm:spangen} は、$C^{6M_0}$ 以上のどんな $B$ についても成り立つ。$\exp(fa(\log b)^3)$ は、$4^fC^{6M_0}$ より大きい、切りのよい数を取ったものである（$\log(4^fC^{6M_0})$ は、箱の数 $fa$ $\times$ $\log C$ の程度）。定理 A(a) の側でも、しきい値を $B$ にすれば、右辺の誤差に $\log B$ が加わるだけである（補題~\ref{lem:normimp} の証明は、仮定の数に、そのまま足す形で進む）。
+\item \textbf{しきい値 $B_0$ の中身。}$4^f$ は、分岐した形式へ移す作用素の分。$C^{6M_0}$ は、短い基底の成分の大きさ $C$ の、箱の数ほどの冪。$\log B_0$ は、$fa\log C$ の程度で、$B_0 \le \exp(fa(\log b)^3)$（\lean{shortSpanningThreshold_le_exp_errorUnit}）。以前の Lean は、しきい値を $\exp(fa(\log b)^3)$ に丸めて述べていた。
 \item \textbf{定理 A(a) の中で、大域の議論は、ここだけである。}補題~\ref{lem:shortbasis} の $Y$ は、有理的な行列で、「すべての有限素点で整」と「すべての無限素点（共役）で小さい」を、同時に満たす。格子の簡約理論（ミンコフスキーの定理と、その双対の形）が与える。ほかの部品（持ち上げの大きさ）は、$\sigma$ ごとの、無限素点だけの議論である。
 \item 源の空間だけの主張で、持ち上げは出てこない。Lean でも、保型形式のまとまり（\textsf{AutomorphicForm}）に置いてある。定理 A(b) の「余長が小さい加群」（定理~\ref{thm:localmodule}）に当たる段だが、こちらは、損なしに張る。
 \end{itemize}
@@ -1506,7 +1509,7 @@ $\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\
 \end{align*}
 \end{theorem}
 \begin{proof}[証明（Lean の本文を読んだ）]
-サブゴール（定理~\ref{sub:thm:goalA}）に、定理~\ref{sub:thm:restrict}、補題~\ref{sub:thm:rows}、補題~\ref{lem:numbers} (3) を合わせる。誤差は、補題~\ref{sub:thm:rows} の $\tfrac12 fa(\log b)^3$ と、小さい項 $x^{70} + \tfrac12 fm\Delta\log N + 2(m\,x^{30} + x^{60} + m\,x^{50}) + 32fa\log b \le \tfrac12 fa(\log b)^3$。
+サブゴール（定理~\ref{sub:thm:goalA}）に、定理~\ref{sub:thm:restrict}、補題~\ref{sub:thm:rows}、補題~\ref{lem:numbers} (3) を合わせる。誤差は、補題~\ref{sub:thm:rows} の $\mathrm{slack} \le \tfrac12 fa(\log b)^3$ と、小さい項 $x^{70} + \tfrac12 fm\Delta\log N + 2(m\,x^{30} + x^{60} + m\,x^{50}) + 32fa\log b \le \tfrac12 fa(\log b)^3$。
 \end{proof}
 
 \begin{theorem}[合成持ち上げの大きさ]\label{sub:thm:glued}
@@ -1560,7 +1563,7 @@ $\lambda : \bar{\mathsf G} \to G(Y_m)$ は、$\bar{\mathsf G}$ の元を $Y_m$ �
 \end{enumerate}
 \end{proof}
 \begin{itemize}[leftmargin=*]
-\item \textbf{同じノルムどうしの不等式}である。上限ノルムも、類の数も、出てこない。以前の Lean の形（仮定が点ごとの評価、結論が二乗和のノルムで、$\exp(x^{99})$ 倍）は、「上限ノルムから二乗和のノルムへの切り替え」と、この補題を、一つにしたものだった。その形の補題 \lean{normSqAt_goodProjTranslate_le} は、下界の側で使うので、残してある。
+\item \textbf{同じノルムどうしの不等式}である。上限ノルムも、類の数も、出てこない。定理 A(a) の定数 $K_{\mathrm{cl}} = \#\mathrm{Cl}(Y_m)\cdot(\#\bar{\mathsf G})^4$ は、「上限ノルムから二乗和のノルムへの切り替え」（類の数）と、この補題を、合わせたものである。$K_{\mathrm{cl}} \le \exp(x^{99})$。その形の補題 \lean{normSqAt_goodProjTranslate_le} は、下界の側で使うので、残してある。
 \item $e_0\,s$ は、直交射影と、ノルムを変えない作用の合成なので、ノルムを増やさないはずである。$(\#\bar{\mathsf G})^4$ のうち、$(\#\bar{\mathsf G})^2$ は、$\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0$ の $\#\bar{\mathsf G}$ から、残りの $(\#\bar{\mathsf G})^2$ は、和を項ごとに評価したことから来る（解釈~\ref{int:cB}）。
 \item 保型形式の話は、段 1、2。段 3 は有限群の表現論、段 4、5 は数え上げ。
 \end{itemize}
@@ -1569,61 +1572,41 @@ $\lambda : \bar{\mathsf G} \to G(Y_m)$ は、$\bar{\mathsf G}$ の元を $Y_m$ �
 
 \noindent\textbf{Lean のファイル}：\src{New/UpperBound/ProjectedPoincareNorm.lean}。
 
-\noindent\textbf{Lean のファイル}（ノルムの含意、$c_B$ を掛ける前の定理、$c_B$ と定理 A(a)）：\src{New/UpperBound/ProjectedPoincareNorm.lean}、\src{New/UpperBound/TheoremASpanning.lean}、\src{New/UpperBound/NormalizedPoincare.lean}。
+Lean の証明は、二つの宣言に分かれている（ノルムの含意、定理）。順に書く。
 
-Lean の証明は、三つの宣言に分かれている。順に書く。上限ノルムの形（各定理の後の解釈の形）で書く。Lean は、同じ段を、点ごとの形でたどる。
-
-\begin{lemma}[ノルムの含意：値が小さければ、$c_B$ を掛ける前の持ち上げは短い]\label{lem:normimp}
-\leanhead{\lean{normSqAt_projectedPoincare_le}、\lean{normSqAt_projectedPoincare_le_of_iSup_le}}{New/UpperBound/ProjectedPoincareNorm.lean:35、New/UpperBound/ProjectedPoincareNorm.lean:79}
-$\varphi \in \mathcal{A}_X^{\mathrm{ram}}$、$s \in \bar{\mathsf G}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ とする。$\|\sigma(\varphi(g))\|^2 \le \exp(fa(\log b)^3)$（$\forall\,g \in G_0$）なら
+\begin{lemma}[ノルムの含意：値が小さければ、持ち上げは短い]\label{lem:normimp}
+\leanhead{\lean{normSqAt_projectedPoincare_le}、\lean{normSqAt_projectedPoincare_le_of_iSup_le}}{New/UpperBound/ProjectedPoincareNorm.lean:42、New/UpperBound/ProjectedPoincareNorm.lean:79}
+$\varphi \in \mathcal{A}_X^{\mathrm{ram}}$、$s \in \bar{\mathsf G}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$B \in \mathbb{R}$ とする。$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら
 \[
-  \bigl\|\Theta_1\bigl(\tilde{e}_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)\bigr)\bigr\|_{2,\sigma}^2 \;\le\; \exp\Bigl(\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + x^{99} + 2fa(\log b)^3\Bigr) .
+  \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \;\le\; K_{\mathrm{cl}}\cdot\exp\Bigl(\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + fa(\log b)^3 + B\Bigr) .
 \]
 \end{lemma}
 \begin{proof}[証明（Lean の本文を読んだ）]
-$z = c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi \in \mathcal{A}^{\mathrm{pr}}(Y_0)$ と置く。整であることは、使わない。
+$z = c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi \in \mathcal{A}^{\mathrm{pr}}(Y_0)$ と置く。$s\mathfrak{p}\,\varphi = \tilde{e}_0\,s\,z$。整であることも、$B$ についての条件も、使わない。
 \begin{enumerate}[leftmargin=*]
 \item \textbf{シーソーで、上の列に移す。}定義~\ref{def:css} により $\Theta_1(z) = \mathrm{L}_{1,\mathbf{c}_1}(\varphi)$、$\mathbf{c}_1 \in \mathrm{Ch}_1$。
 \item \textbf{合成持ち上げの大きさ。}定理~\ref{sub:thm:glued} と、仮定から
 \[
-  \log\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma}^2 \;\le\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + 2fa(\log b)^3 .
+  \log\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma}^2 \;\le\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + fa(\log b)^3 + B .
 \]
-\item \textbf{上限ノルムから、二乗和のノルムへ。}$\#\mathrm{Cl}(Y_m) \le \exp(x^{30})$（\lean{card_stdClasses_le_exp}）なので、$\|\Theta_1(z)\|_{2,\sigma}^2 \le \exp(x^{30})\cdot\|\Theta_1(z)\|_{\infty,\sigma}^2$。
-\item \textbf{$\tilde{e}_0\,s$ を掛ける}（補題~\ref{lem:goodproj} (2)）：$\|\Theta_1(\tilde{e}_0\,s\,z)\|_{2,\sigma}^2 \le (\#\bar{\mathsf G})^4\cdot\|\Theta_1(z)\|_{2,\sigma}^2$。
-\item \textbf{合わせる。}$x^{30} + 4\log\#\bar{\mathsf G} \le x^{99}$（$\bar{\mathsf G}$ の位数の評価）。\qedhere
+\item \textbf{上限ノルムから、二乗和のノルムへ。}$\|\Theta_1(z)\|_{2,\sigma}^2 \le \#\mathrm{Cl}(Y_m)\cdot\|\Theta_1(z)\|_{\infty,\sigma}^2$。
+\item \textbf{$\tilde{e}_0\,s$ を掛ける}（補題~\ref{lem:goodproj} (2)）：$\|\Theta_1(\tilde{e}_0\,s\,z)\|_{2,\sigma}^2 \le (\#\bar{\mathsf G})^4\cdot\|\Theta_1(z)\|_{2,\sigma}^2$。3 と合わせて、$K_{\mathrm{cl}}$ 倍。\qedhere
 \end{enumerate}
-\end{proof}
-
-\begin{proof}[定理~\ref{thm:Aapre}（$c_B$ を掛ける前の形）の証明（Lean の本文を読んだ）]
-値が小さい形式の集合 $\mathcal{A}_X^{\mathrm{small}}$ は、$\mathcal{A}_X^{\mathrm{ram}}$ を張る（定理~\ref{thm:span}）。$\varphi \in \mathcal{A}_X^{\mathrm{small}}$ は、整で、補題~\ref{lem:normimp} の仮定を満たす。だから、定理の左辺の集合は、$\mathcal{A}_X^{\mathrm{small}}$ を含む。
 \end{proof}
 
 \begin{proof}[定理~\ref{thm:Aa} の証明（Lean の本文を読んだ）]
-定理~\ref{thm:Aapre} の左辺の集合が、$\mathcal{A}_X^{\mathrm{short}}$ に含まれることを言えばよい。二つの集合は、どちらも $\mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ の部分集合で、違うのはノルムの条件だけである。$\varphi$、$s$、$\sigma$ を取り、$z = c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi$ と置く。
-\begin{enumerate}[leftmargin=*]
-\item \textbf{$c_B$ を外に出す。}$s\mathfrak{p}\,\varphi = c_B\cdot\bigl(\tilde{e}_0\,s\,z\bigr)$。$\Theta_1$ は線形で、$c_B \in \mathbb{Q}_{>0}$ なので $\sigma(c_B) = c_B$。だから
-\[
-  \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \;=\; c_B^2\cdot\bigl\|\Theta_1(\tilde{e}_0\,s\,z)\bigr\|_{2,\sigma}^2 .
-\]
-\item \textbf{$c_B$ の大きさ。}定義（定義~\ref{def:maps} (5)）を開いて計算する。$g_p > \mathrm{gain}_p - \mathrm{err}_p - 1$、$\mathrm{gain}_N = 0$、$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$、$\sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}\log p \le b$ から
-\begin{align*}
-  \log c_B &\;=\; \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}(-g_p)\log p \\
-  &\;\le\; -\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + fa(\log b)^3 + b
-\end{align*}
-（\lean{log_invGainFactor_le}。数の計算で、保型形式は出てこない）。
-\item \textbf{合わせる。}
-\begin{align*}
-  \log\bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2
-  &\;\le\; 2\log c_B + \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + x^{99} + 2fa(\log b)^3 \\
-  &\;\le\; \mathrm{main} - m\cdot\mathrm{rem} + x^{99} + 4fa(\log b)^3 + 2b .
-\end{align*}
-$2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p$ と、$2\log c_B$ の中の $-2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p$ が、打ち消す。最後に、$x^{99} + 4fa(\log b)^3 + 2b \le fa(\log b)^4$（尺度の大小関係）。\qedhere
-\end{enumerate}
+$B_0 \le e^B$ なので、値が小さい形式の集合 $\mathcal{A}_X^{\mathrm{small}}(B)$ は、$\mathcal{A}_X^{\mathrm{ram}}$ を張る（定理~\ref{thm:span}）。$\varphi \in \mathcal{A}_X^{\mathrm{small}}(B)$ は、整で、補題~\ref{lem:normimp} の仮定を満たす。だから、$\mathcal{A}_X^{\mathrm{short}}(B)$ は、$\mathcal{A}_X^{\mathrm{small}}(B)$ を含む。
 \end{proof}
 
-\textbf{$c_B$ で割ってよい理由は、定理 A(a) の中には無い。}定理 A(a) は大きさだけの主張なので、勝手な小さい数を掛ければ、いくらでも小さくできる。意味があるのは、$c_B$ を掛けても $s\mathfrak{p}\,\varphi$ が\textbf{整のまま}だからで、それが定理 A(b) である（持ち上げた形式が、素数 $p$ ごとに $p^{g_p}$ で割り切れること）。
+\textbf{誤差の出どころを、一列に並べると。}定理 A(a) の右辺の、$\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p$ 以外の部分は
+\[
+  \underbrace{B}_{\text{源の形式（部品 4）}} \;+\; \underbrace{fa(\log b)^3}_{\text{上の列と制限（部品 5）}} \;+\; \underbrace{\log\#\mathrm{Cl}(Y_m)}_{\text{ノルムの切り替え}} \;+\; \underbrace{4\log\#\bar{\mathsf G}}_{\tilde{e}_0\,s\ \text{（部品 6）}}
+\]
+である。二つ目の $fa(\log b)^3$ は、まだ丸めた数で、中身は、$\mathrm{slack}$（余りの箱。補題~\ref{sub:thm:rows}）と、$x^{70} + \tfrac12 fm\Delta\log N + 2(m\,x^{30} + x^{60} + m\,x^{50}) + 32fa\log b$（\ref{sec:blockview} の数え上げの数と、制限の所の小さい項）である。
+
+\textbf{$\mathrm{gain}_p$ の項が残っていてよい理由は、定理 A(a) の中には無い。}右辺の $2\sum_p\mathrm{gain}_p\log p$ は大きい数で、このままでは、主不等式に足りない。意味があるのは、同じ形式が、有限素点の側で、$p^{g_p}$ で割り切れるからで、それが定理 A(b) である。
 \begin{interpretation}[大きさと割り切れ方の交換]
-同じ形式を、無限素点（大きさ）と有限素点（割り切れ方）の両方で測り、有限素点で余っている分 $c_B$ を、大きさの側に回している。
+同じ形式を、無限素点（大きさ）と有限素点（割り切れ方）の両方で測る。無限素点で余計に大きい分 $\sum_p\mathrm{gain}_p\log p$ と、有限素点で割り切れる分 $\sum_pg_p\log p$ が、素数についての和を取ると、ほぼ等しい。
 \end{interpretation}
 
 \section{定理 A(b) の証明}\label{sec:proofAb}
@@ -1636,9 +1619,9 @@ $2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p$ と、$2\log c_B$
 \item 上の列の反復持ち上げ（サブゴール。定理~\ref{thm:gaugechain}）：$X_m$ の上で、ゲージの評価。
 \item $Y_m$ への制限（補題~\ref{lem:gaugeres}）：$Y_m$ の上で、ゲージの評価。合成持ち上げ $\mathrm{L}_{\psi,\mathbf{c}}(\varphi)$ が $p^{\mathrm{gain}_p - \mathrm{err}_p}$ で割り切れる。
 \item シーソー恒等式（\ref{sec:seesaw} 章）：下の列の側の量 $\Theta_\psi(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$ の、ゲージの評価になる。
-\item $c_B$ を掛ける：$|c_B|_p = p^{g_p}$ が打ち消して、整になる。
-\item $\tilde{e}_0\,s$ を掛ける（補題~\ref{lem:goodprojint}）：整のまま。$s\mathfrak{p}\,\varphi \in \mathcal{T}_\iota$。
-\item ここまでが、素数ごとの形（定理~\ref{thm:Abp}）。最後に、余長を族の指数に直し、$s \in t$ と素数について足す（定理~\ref{thm:Ab}）。
+\item $p^{g_p}$ で割る：$g_p \le \mathrm{gain}_p - \mathrm{err}_p$ なので、$p^{-g_p}\cdot\Theta_\psi(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$ は整。
+\item $\tilde{e}_0\,s$ を掛ける（補題~\ref{lem:goodprojint}）：整のまま。$p^{-g_p}\cdot s\mathfrak{p}\,\varphi \in \mathcal{T}_\iota$（補題~\ref{lem:localint}）。
+\item 余長を、族の指数に直し、$s \in t$ について足して、$p^{-g_p}$ を行列の側へ移す（定理~\ref{thm:Abp}）。素数についての和は、取らない（主不等式の側）。
 \end{enumerate}
 
 \subsection{記号：基点つきのゲージ、損失、衝突}\label{sec:Ab-notation}
@@ -1791,7 +1774,7 @@ $p$ が例外（定義~\ref{def:exceptional}）でなければ、$m\cdot\mathrm{
 \end{enumerate}
 \end{theorem}
 \begin{interpretation}[A(a) との対応、場合分け]
-定理 A(a) では、源の形式を「値が小さい形式」に限り、その上で、合成持ち上げのノルムを抑えた（定理~\ref{sub:thm:glued}）。値が小さい形式は、全体を張る。定理 A(b) では、源の形式を加群 $S_p$ に限り、その上で、合成持ち上げが $p^{\mathrm{gain}_p - \mathrm{err}_p}$ で割り切れることを示す。$S_p$ は、整な形式の全体に近い（余長が小さい）。(3) の右辺の $\mathrm{gain}_p$ が、$c_B$ の中の $p^{g_p}$ と打ち消す。
+定理 A(a) では、源の形式を「値が小さい形式」に限り、その上で、合成持ち上げのノルムを抑えた（定理~\ref{sub:thm:glued}）。値が小さい形式は、全体を張る。定理 A(b) では、源の形式を加群 $S_p$ に限り、その上で、合成持ち上げが $p^{\mathrm{gain}_p - \mathrm{err}_p}$ で割り切れることを示す。$S_p$ は、整な形式の全体に近い（余長が小さい）。(3) の右辺の $\mathrm{gain}_p$ が、定理 A(b) の符号つきの指数の $-g_p$ になり、(2) の $\mathrm{colen}_p$ が、$+\mathrm{colen}_p$ になる。
 
 $\mathrm{colen}_p$ と $S_p$ は、素数の種類で、次のように定義されている（調査の報告による）。
 \begin{center}\small
@@ -1838,41 +1821,44 @@ $\psi \in \mathrm{Tm}$、$c \in \mathbb{C}$、$z \in \mathcal{A}^{\mathrm{pr}}(Y
 
 \noindent\textbf{Lean のファイル}：\src{New/UpperBound/TheoremAIndex.lean}。
 
-\begin{lemma}[一つの素数で、$c_B$ を掛ける前の形式は、$p^{g_p}$ で割り切れる]\label{lem:localint}
-\leanhead{\lean{zpow_smul_projectedPoincare_mem_integralVectors}}{New/UpperBound/TheoremAIndex.lean:57}
+\begin{lemma}[一つの素数で、目標への写像の像は、$p^{g_p}$ で割り切れる]\label{lem:localint}
+\leanhead{\lean{zpow_smul_lowerChainAtLevel_projectedPoincare_mem_integralForm}、\lean{zpow_smul_projectedPoincare_mem_integralVectors}}{New/UpperBound/TheoremAIndex.lean:25、New/UpperBound/TheoremAIndex.lean:57}
 素数 $p$、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$s \in \bar{\mathsf G}$、$\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ とする。すべての $\psi \in \mathrm{Tm}$、$\mathbf{c} \in \mathrm{Ch}_\psi$、$p \nmid q_\psi$ について
 \[
   \bigl\|\mathrm{L}_{\psi,\mathbf{c}}(\varphi)(h)\bigr\|_{\iota,h} \;\le\; p^{\,\mathrm{err}_p - \mathrm{gain}_p}\quad(\forall\,h \in G(Y_m))
 \]
-なら、$p^{-g_p}\cdot\tilde{e}_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi) \in \mathcal{T}_\iota$（$g_p = \lfloor\mathrm{gain}_p - \mathrm{err}_p\rfloor$）。したがって、$s\mathfrak{p}\,\varphi \in \mathcal{T}_\iota$。
+とする。このとき（$g_p = \lfloor\mathrm{gain}_p - \mathrm{err}_p\rfloor$）
+\begin{enumerate}[label=(\arabic*),nosep]
+\item すべての $\psi \in \mathrm{Tm}$、$p \nmid q_\psi$ について、$p^{-g_p}\cdot\Theta_\psi(s\mathfrak{p}\,\varphi)$ は $\iota$ で整。
+\item $p^{-g_p}\cdot s\mathfrak{p}\,\varphi \in \mathcal{T}_\iota$。
+\end{enumerate}
 \end{lemma}
 \begin{proof}[証明（Lean の本文を読んだ）]
-$\psi \in \mathrm{Tw}^{(m)}$、$p \nmid q_\psi$ を取る。$z = c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi$ と置く。
+$\psi \in \mathrm{Tm}$、$p \nmid q_\psi$ を取る。$z = c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi$ と置く。
 \begin{enumerate}[leftmargin=*,nosep]
 \item \textbf{シーソー恒等式}（解釈~\ref{int:seesawAb}）：$\mathbf{c}_\psi \in \mathrm{Ch}_\psi$ があって $\Theta_\psi(z) = \mathrm{L}_{\psi,\mathbf{c}_\psi}(\varphi)$。
 \item \textbf{割る。}$g_p \le \mathrm{gain}_p - \mathrm{err}_p$ なので、仮定により $p^{-g_p}\cdot\Theta_\psi(z)$ は $\iota$ で整。
-\item \textbf{$\tilde{e}_0\,s$ を掛ける}（補題~\ref{lem:goodprojint}。$c = p^{-g_p}$）：$p^{-g_p}\cdot\Theta_\psi(\tilde{e}_0\,s\,z)$ も $\iota$ で整。これが前半である。
-\item \textbf{$c_B$ に替える。}$|\iota(c_B)|_p = p^{g_p} = |\iota(p^{-g_p})|_p$（解釈~\ref{int:cB} の 3）なので、$c_B\cdot\Theta_\psi(\tilde{e}_0\,s\,z) = \Theta_\psi(s\mathfrak{p}\,\varphi)$ も $\iota$ で整。\qedhere
+\item \textbf{$\tilde{e}_0\,s$ を掛ける}（補題~\ref{lem:goodprojint}。$c = p^{-g_p}$）：$p^{-g_p}\cdot\Theta_\psi(\tilde{e}_0\,s\,z)$ も $\iota$ で整。これが (1)。
+\item (2) は、(1) を $\psi \in \mathrm{Tw}^{(m)} \subset \mathrm{Tm}$ に限ったものである（$\mathcal{T}_\iota$ の定義。$\Theta_\psi$ は線形）。\qedhere
 \end{enumerate}
 \end{proof}
-前半（$c_B$ の出てこない形）が、Lean の名前の付いた補題で、定理 A(b) のファイル（\textsf{UpperBound/TheoremAIndex}）にある。後半は、$c_B$ のファイル（\textsf{UpperBound/NormalizedPoincare}）の中の、補助の補題である。
 
-\begin{proof}[定理~\ref{thm:Abp}（素数ごとの形）の証明（Lean の本文を読んだ）]
-定理~\ref{thm:localmodule} の $\mathrm{colen}_p$、$S_p$ を取り、$j = \mathrm{colen}_p \le \mathrm{err}_p\cdot\dim\mathcal{A}_X$ とする。$\varphi_1, \dots, \varphi_n \in \mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}_{X,\iota}$ について、定理~\ref{thm:localmodule} (2) により、行列 $u \in M_n(\mathcal{O}_\iota)$ があって、$\det u \mid p^{j}$、$\sum_ku_{ik}\varphi_k \in S_p \cap \mathcal{A}_X^{\mathrm{ram}}$。定理~\ref{thm:localmodule} (3) と補題~\ref{lem:localint} により、$s\mathfrak{p}(\sum_ku_{ik}\varphi_k) \in \mathcal{T}_\iota$。
+\begin{proof}[定理~\ref{thm:Abp} の証明（Lean の本文を読んだ）]
+定理~\ref{thm:localmodule} の $\mathrm{colen}_p$、$S_p$ を取る。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{余長。}$\mathcal{O}_\iota$ 加群 $\mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}_{X,\iota}$ の中での $\{\varphi \in \mathcal{A}_X^{\mathrm{ram}} : p^{-g_p}\cdot s\mathfrak{p}\,\varphi \in \mathcal{T}_\iota\}$ の余長は、$p^{\mathrm{colen}_p}$ を割る：$\varphi_1, \dots, \varphi_n \in \mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}_{X,\iota}$ について、定理~\ref{thm:localmodule} (2) により、行列 $u \in M_n(\mathcal{O}_\iota)$ があって、$\det u \mid p^{\mathrm{colen}_p}$、$\sum_ku_{ik}\varphi_k \in S_p \cap \mathcal{A}_X^{\mathrm{ram}}$。定理~\ref{thm:localmodule} (3) と補題~\ref{lem:localint} (2) により、$p^{-g_p}\cdot s\mathfrak{p}(\sum_ku_{ik}\varphi_k) \in \mathcal{T}_\iota$。
+\item \textbf{$s$ を一つに固定した族。}$y_i = s\mathfrak{p}\,\varphi_i$ とすると、$s\mathfrak{p}$ は $\mathbb{C}$ 線形なので、1 は、「族 $(p^{-g_p}y_i)_i$ の $\iota$ での指数は、$\mathrm{colen}_p$ 以下」（定義~\ref{def:index} (1)）と言っている。
+\item \textbf{$s \in t$ について合わせる。}族を $s \in t$ ごとに分ける。指数は、族の合併について足し算になる（行列をブロック対角に並べる。\lean{TwistedLattice.indexAtLe_card_mul}）ので、族 $(p^{-g_p}y_i)_{i \le n}$ の $\iota$ での指数は、$\#t\cdot\mathrm{colen}_p$ 以下。
+\item \textbf{$p^{-g_p}$ を、行列の側へ。}3 の行列を $u \in M_n(\mathcal{O}_\iota)$ とし、$u' = p^{-g_p}u \in M_n(\mathbb{C})$ と置く。$\sum_ku'_{ik}y_k = \sum_ku_{ik}(p^{-g_p}y_k) \in \mathcal{T}_\iota$、$|\iota(\det u')|_p = p^{n g_p}\cdot|\iota(\det u)|_p \ge p^{-(\#t\cdot\mathrm{colen}_p - n g_p)}$（\lean{TwistedLattice.IndexAtLe.signedIndexAtLe_of_zpow_smul}）。\qedhere
+\end{enumerate}
 \end{proof}
 
-\begin{proof}[定理~\ref{thm:Ab}（まとめた形）の証明（Lean の本文を読んだ）]
-\textbf{$s$ を一つに固定した場合。}$y_i = s\mathfrak{p}\,\varphi_i$、$\varphi_i \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$（$i \le n$）とする。指数の定義（定義~\ref{def:index}）の $e$ を、$e_p = \dim_{\mathbb{C}}\mathcal{A}_X\cdot\mathrm{err}_p$ と取る。(2) は、定理~\ref{thm:Abp} である（$s\mathfrak{p}$ は $\mathbb{C}$ 線形なので、$\sum_ku_{ik}y_k = s\mathfrak{p}(\sum_ku_{ik}\varphi_k)$。$|\iota(\det u)|_p \ge p^{-j} \ge p^{-e_p}$）。(1) は、$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$（数の計算。主張だけ）と、$\dim\mathcal{A}_X \le 2\dim\mathcal{A}_X^{\mathrm{ram}}$（分岐した形式は、全体の半分以上）による。
-
-\textbf{一般の場合。}族を $s \in t$ ごとに分ける。指数は、族の合併について足し算になる（行列をブロック対角に並べる）ので、$\#t$ 倍。素数についての和を取るのは、この証明の (1) の一か所だけである。
-\end{proof}
-
-\textbf{二つの定理の組み立てを並べると。}定理 A(a)（\ref{sec:assemble}）は、$c_B^2$ を外に出し、$\tilde{e}_0\,s$、シーソー、合成持ち上げの大きさ、の順に内側へ進み、最後に $c_B$ の大きさ（$\log c_B \le -\sum_p\mathrm{gain}_p\log p + \cdots$）で $\mathrm{gain}_p$ を消した。定理 A(b) は、素数ごとに、合成持ち上げの割り切れ方、シーソー、$c_B$ の $p$ 進の大きさ（$|c_B|_p = p^{g_p}$）で $\mathrm{gain}_p$ を消し、$\tilde{e}_0\,s$ を掛ける。同じ $\mathrm{gain}_p$ が、一方では大きさの上界の中に、他方では割り切れ方の中に現れ、$c_B$ が、その二つを交換する（解釈~\ref{int:cB}）。
+\textbf{二つの定理の組み立てを並べると。}定理 A(a)（\ref{sec:assemble}）は、シーソー、合成持ち上げの大きさ、ノルムの切り替え、$\tilde{e}_0\,s$、の順に進み、$\mathrm{gain}_p$ は、上界の中に $+2\sum_p\mathrm{gain}_p\log p$ として残る。定理 A(b) は、素数ごとに、合成持ち上げの割り切れ方、シーソー、$\tilde{e}_0\,s$、の順に進み、同じ $\mathrm{gain}_p$ が、$p^{g_p}$ で割り切れる、という形で現れる。どちらの定理も、素点ごとの主張のままで終わる。二つを合わせて $\mathrm{gain}_p$ を消すのは、主不等式の証明の中の、素数についての和である（\ref{sec:stateAb} の終わり）。
 
 \section{確かめていない所}\label{sec:unverified}
 
 \begin{itemize}[leftmargin=*,nosep]
-\item シーソー恒等式（\ref{sec:seesaw} 章）の証明のうち、途中の補題の証明（\ref{sec:seesawproof} は、主な補題の主張と、組み立ての本文による）。部品 4（値が小さい形式が張る）のうち、短い基底（補題~\ref{lem:shortbasis}。格子の簡約理論）の証明。補題~\ref{lem:goodproj} の段 1（$\bar{\mathsf G}$ の作用が点のずらしになること）と、$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$ の証明。
+\item シーソー恒等式（\ref{sec:seesaw} 章）の証明のうち、途中の補題の証明（\ref{sec:seesawproof} は、主な補題の主張と、組み立ての本文による）。部品 4（値が小さい形式が張る）のうち、短い基底（補題~\ref{lem:shortbasis}。格子の簡約理論）の証明。補題~\ref{lem:goodproj} の段 1（$\bar{\mathsf G}$ の作用が点のずらしになること）。主不等式の側の数の計算（$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$、$\sum_p(\mathrm{gain}_p - g_p)\log p \le fa(\log b)^3 + b$）と、定理 C の符号つきの指数の形の証明。
 \item 部品 2 の、jet の評価 ① そのものの証明。
 \item 式を書いていない定義：$\mathcal{A}^{\mathrm{pr}}(Y_0)$、$\Theta_\psi$、$\theta_j(\phi)$、$\mathcal{P}_{g,t}$、$J_j(\phi)$、分岐の行列 $\mathsf{B}$、$e_0$。
 \item 定理 A(b) の側：\ref{sec:proofAb} 章の各定理は、主張を Lean と照らした。証明は、組み立て（\ref{sec:Ab-assemble}）と、サブゴール（定理~\ref{thm:gaugechain}）の本文を読んだ。素数ごとの加群（定理~\ref{thm:localmodule}）の場合分けと、例外の素数、$p = N$ の節は、調査の報告によるもので、自分では本文を読んでいない。
