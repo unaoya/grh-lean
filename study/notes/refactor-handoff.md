@@ -1425,6 +1425,32 @@ New/MainInequality/
 
 条件：五つの主定理、Statements は不変。上界・下界・良いひねり・主不等式が使う宣言の署名を変える時は、先に報告。走っている候補 119〜124 の移動と向きを合わせる（移行の途中の `Spanning`、下界の古い `Chain` が残っている）。
 
+### 候補 125 への追記：使っていない import（2026-12-02。送った）
+
+`ThetaFunction` の `GaloisConjugation` が `New.Lattice.GradedLattices` と `New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles` を import するが、宣言は使っていない（宣言の辺が 0。記法・インスタンスで要る可能性は残る）。`GradedLattices` を `AutomorphicForm` へ移す前に消す。そうしないと ThetaFunction → AutomorphicForm の逆向きの import になる。
+
+### 候補 128：テータ関数（New/ThetaFunction）の整理。曲線のテータ、空間のテータ、橋に分ける（2026-12-02。調査は `study/notes/findings-thetafunction-structure.md`。**案。人が見てから送る**）
+
+調べて分かったこと：テータ関数は二種類（曲線のテータ θ_C とその積 Θ_{μ,m}(z) = ∏_j θ_C(μ_j z)^{m_j}。空間のテータ f ↦ θ(ϱ(y)f) と整な真空 θ°）。二つの側の間に直接の辺は 0 本で、つなぐのは橋（`StandardDataProducts`・`StandardDataNormalForm`・`Scale`）だけ。p 進の議論は全部が曲線の側（D も P も取らない）、空間の側は無限素点の評価とガロアの作用（P だけ）。D を取るのは `ShortVectors` の 9 宣言だけ。
+
+**依頼（配置）。** 調査の 6 節の案（106 宣言を動かすと、依存のデータの上で逆向きの辺 0、ファイルの輪 0、曲線の側と空間の側の独立の違反 0。Lean では試していない）。
+- 一番上に出口のファイル四つ：jet の正規形（`hasNormalForm_jetSeries_atRoot`、`exists_jetSeries_map_eq_thetaProd_pow_mul`）、最小付値（`leastValLE_*` の三つ）、ガロア共役（`exists_isJetConjugation`、`IsJetConjugation.norm_map_intVacuum_le`）、整な真空（`norm_ringEquiv_intVacuum_le`、`exists_intVacuum_ne_zero` ほか）。
+- サブディレクトリは主題で：一般の冪級数、周期の定数（`chowlaSelbergUnit`・`periodFactor`・`jetScale`）、タイトフレーム、曲線のテータ、テータの積、最小付値、空間のテータ、ガロア、橋。いまの `FormalGroup/`（形式群の理論ではない。それは Lib にある）と `Vacuum/` という名前はやめる。
+- 混ざったファイルを分ける：`TightFrames`（周期の定数 18、フレームの算術 10、線に沿った jet 7、分解積 18）、`IntegralVacuum`（ガロアの jet 共役 9 は `GaloisConjugation` の側へ）、`ShortVectors`（P のフレーム 61 と D の 9）、`Scale`。
+- D の 9 宣言（`levelFrame*`、`shortPairedOrbit_spec`、`le_b_of_eq_dualResolutionFactor`、`hasLogUpper_pow_ceilLogQ₁`、`one_le_norm_phi_relDifferentGen`）は、使い手（jet の鋭さの D の当てはめ）の側へ。一般の形（`frameCopies_spec`、`pairedOrbitLength_spec`）はもうある。これで `ThetaFunction` は全部 D なし。
+- 上から降ろす：`JetEstimates` の `norm_jet_thetaProd_pow_mul_le_one`・`norm_jet_le_one_of_pderiv_mem`（`JetRing` の隣。逆に `JetRing` を `JetEstimates` へ上げる方がよいと見るなら報告）、`thetaProd_smul`・`isIntegralAbove_of_isIntegral_mul`、`ThetaLift` の `vacuumScale_pow_smul_vacuumDatum`（この 1 宣言だけ。同じファイルの残りは降ろせない）、`NumberTheory` の `vacuumRoot` と評価の二つ。
+- 外へ出す：`AdelicRepresentatives`（7。使い手はポアンカレ写像）→ `NumberTheory`（候補 125 のアデールの行列の部品と同じ所）。一般の冪級数 71、K の数論 約 20、タイトフレームの P の部分 71 は、行き先の案を報告してから（当面はフォルダの中のサブディレクトリでよい）。
+
+**依頼（中身。配置の後で）。**
+- 丸め：`IsJetConjugation.norm_map_intVacuum_le` の exp(constantBound·(q₁n+1)²)（丸める前は e^{C q₁² n}·e^{(2d+6)(q₁n+1)²}）、`norm_omega_vac_le` の exp((2d+6)(q₁n+1)²)、`vacuumBoundConst` = ⌈M⌉ + 2。`vacuumBoundConst` は `Setting` の `constantBound` に入っているので、外し方を報告。`norm_phi_dualVector_le`・`ceilLogQ₁_le` と、D の側の 6fb が丸めかどうかを報告。
+- 存在からの `choose`：`vacuumScale`（`vacuumBoundConst_spec` から）、`chowlaSelbergUnit`。値の式で定義できるかを報告（使われていない `isVacuumScale_weilFourierCoefficient` が候補）。
+- `IsThetaProduct` は `IsResolutionProduct` の特別な場合か（二重の定義なら一つに）。
+- 使われていない宣言 3（`padicInt_sum_four_squares`、`isVacuumScale_weilFourierCoefficient`、`isResolution_resolutionVectors_zeta_pow`）。
+
+**後に回すもの**：名前（`ShortVectors`、`OneCurve`、`Resolution`、`standardData`、`katz_divisibility_bound`、`IsJetConjugation` と Lib の `IsJetConjugate`）、文字の重なり（θ が三つのものを指す、ほか。調査の 7.4 節）。
+
+条件：五つの主定理、Statements は不変。`JetEstimates`（候補 124）と向きを合わせる。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
