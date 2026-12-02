@@ -1153,6 +1153,75 @@ code-quality.md の 7.3.1（仮定の数から、結論の数を出す）の適�
 
 条件：五つの主定理と Statements は不変。`star_inequality` の主張も不変。外から使われる宣言の主張を変える時は、署名を先に報告。
 
+### 候補 119 への返事：レーン D の二つの案（2026-12-02。人が見て決めた）
+
+- **`RATIO_D.md`（119-6。L 値の比の共通の定義）：承認。** 案のとおり進める。順序も案のとおり（数論に共通の定義 `AutChar.lValueNormRatio`・`lValueNormRatioProd` と `CriticalPair.ratio`＝レーン C → `HasSmallRatios.height_le`＝レーン A → `lRatioProd`・`quotientRatio`・`turnRatio`・`IsRamifiedRatio`＝レーン D）。移行のための別名は、使い手が無くなったら消す。
+- **`LOWERBOUND_LAYOUT_D.md`（119-3・4。配置）：骨組みを承認。** 一番上の四つ（`TheoremC`、`AuxiliaryFormSpanning`、`LiftDeterminantHeight`、`ChainDeterminantHeight`）、10 のサブフォルダ、依存の向き。下界の中だけで閉じる移動（`ChainDeterminants`、`GridPaths`、`AuxiliaryForms` の分割、`ComparisonGeometry`・`CarrierForms`・`ComparisonOperators`、`FalseLifts`、`HeckeValues`、一番上の四つ）は、進めてよい。
+- **交換・良いひねりに関わる所は、候補 120・121 と合わせて動かす**（それまで待つ）：
+  - `SquareExchanges`（いまの `LowerBound/Exchange`）：一般の部分は `New/Exchange/Squares` へ（D の案と、交換の調査が一致）。下界に残るのは、列・階数・指標を具体化する部分だけ。
+  - `CarrierClassSumIntegral`：D の案は `ComparisonGeometry`、交換の調査は「D も他の下界のファイルも使わないので `New/Exchange` へ」。宣言の単位で分ける：標準の空間の類の和の一般の部分（`CarrierFormExchanges` の `stdClassSumNegPhase` の類も）は `New/Exchange` へ、下界の組（`exchangePair j`、`heckeValueProd`、`firstFactor`）を使う組み立ては下界に残す。
+  - `TwistRatios`：共通の定義（119-6）が入った後に、残るものを見て、フォルダとして要るかを決める。一般の部分は `Lattice/Heights`・`NumberTheory/LValues/TwistRatio` へ、族の性質の系は `GoodTwists` へ（D の案のとおり）。
+- 名前（`ComparisonGeometry`、`CarrierForms` など）は、主題の言葉として適切かを、文書を書く時にもう一度見る。いまは案のままでよい。
+- `New/MainInequality.lean` の import は、`TheoremC` に合わせる（古いモジュール名の入口は残さない）。
+
+### 候補 120：交換（New/Exchange）の整理（2026-12-02。人が方針を決めた：ゴールのファイルを明確に、主題ごとのサブディレクトリ、別の所に移すべきものは移す。調査は `study/notes/findings-exchange-structure.md`。レーン D）
+
+交換は、D（`Data`）にも、ほかの New のまとまりにも依存しない（使うのは Lib だけ）。丸めも無い。整理は、配置と、定数の性質と、名前。
+
+**段 1：ゴールのファイルと、サブディレクトリ。**（調査の 4 節の表。まとまりの表は `study/tools/exchange-clusters.json`）
+- 一番上：`ExchangeIdentity.lean`（`exchange_identity`。いまの `TheoremForPartners` の末尾の節）、`DefiniteClassSums.lean`（定値の空間の類の和の形の出口：`exists_classSum_eq_thetaIntegral_up_to_scale`、`exists_mul_stdClassSum_modKernelStdSpace_eq_one`）、`Squares.lean`（下界から受け取る、正方形の交換の出口）。`Setup.lean`（全段で使う述語 `StandardExchangeAt`・`normalizedEqualRankPeriod` もここへ）。
+- サブディレクトリ（名前は案。主題の言葉で付け直してよい）：`MatchedFunctions/`（有限素点の、対の関数）、`TopOfTower/`（塔の頂上）、`PlaneDescent/`（平面を除く降下）、`EqualRankPeriod/`（等階数の周期の値）、`DefiniteSpace/`（定値の場合）、`Squares/`（正方形）。依存は一方向。
+- `TheoremForPartners`（1,204 行）を三つに分ける（段 3〜6 の組み立て、等階数の周期の値、出口）。`exchange_theorem` と `exchange_identity` は、一つにする（余分に返す量は、誰も使っていない）。
+- `FirstExchange` を定値の場所へ移して、(直下) ⇄ `ExplicitMatching` の読み合いを解く。
+
+**段 2：出すもの、入れるもの。**
+- 出す：`DeterminantProducts/`（行列の成分の多項式）→ `New/YoungDiagram`（`ProductsOfMinors` の隣）。`firstColsCoord` の類は、下界しか使わない。`modKernelStdSpace_embFin_mul` → `New/ThetaLift`。`PeriodAtOne`（交換の恒等式を使わない。使い手は `GoodTwists/Selmer/ClassSums` だけ）→ `New/GoodTwists`（候補 121 の配置の中へ）。`spaceChar_mul_spaceChar_eq_iff` → `New/NumberTheory`。
+- 入れる：下界の `Exchange/OneSquare`・`SquareLaw` の一般の部分、`CarrierClassSumIntegral` と `CarrierFormExchanges` の、D を使わない一般の部分（上の返事のとおり）。
+- 一般の解析・線形代数の補題（`apply_eq_zero_of_forall_fixed_eq_zero`、`exists_contDiff_witt`、`HasPosMellinTransform`、`sum_mul_addChar_lift_eq_zero` など）は、自然な置き場は Lib だが、Lib へは移さない。いまは、使う所の隣に残す。
+- 宣言の上で使われていない New の import（`TwoSidedSubstitution` の約 30 本ほか。`import-use-unused.tsv`）を外す。記法・instance だけで要るものは残す。
+
+**段 3：定数（code-quality.md 7.3）。**
+- `exists_mul_stdClassSum_modKernelStdSpace_eq_one`（`FirstExchange.lean:32`）は、`∃ C : ℝ` で、`C > 0` を主張に書いていない（結論の γ·Λ = 1 から従う）。そのため `GoodTwists/Selmer/ClassSums.lean:216–235` が、`C ≠ 0` を取り戻し、`detPeriodComparisonConstant` と名付け直している。`C > 0` を、生まれる所の主張に入れて、使う側の細工を消す。
+- `exists_classSum_eq_thetaIntegral_up_to_scale` の `C`（`0` でもよい。`C = |κ|²/K`）は、何の比かを主張か定義から読めるようにし、`exchange_identity` と向きを揃える（`|c|² = K · L` か `|c|² = C / L` か）。
+
+**段 4：名前と文字（7.5。docstring に前の名前を残す）。**
+- 使い道・順番で付いたファイル名（`FirstExchange`、`PeriodAtOne`、`TheoremForPartners`、`LargeTriple`、`NegativeIndices`、`RealVectors`）、宣言名（`exchangeWeight`、`exchangeIndex`、`ExchangeRange`）、名前空間 `New.Rows`。
+- 出口ごとに `χ` と `χ⁻¹`、`ν` と `α` の役が入れ替わる所を揃える。一つの文字の複数の意味（`p`、`Φ`、`σ`、`e`、`C`）。
+- Lib の中の名前空間 `New.Exchange` の宣言（605）は、今回は触らない（Lib は対象の外）。知らせだけ。
+
+条件：五つの主定理、Statements は不変。外（下界、良いひねり）から使われる宣言の主張を変える時は、署名を先に報告。候補 119 の、交換に関わる移動と同時に行う。
+
+### 候補 121：良いひねり（New/GoodTwists）の整理（2026-12-02。同じ方針。調査は `study/notes/findings-goodtwists-structure.md`。レーン A）
+
+57 ファイルのうち 38 ファイル（約 25,600 行）は、D を取らない一般の理論（セルマー群の降下とひねりの一般形、整 p 進ホッジ、リベの方法の代数、補助の素点のヘッケ環、偶の類とテイラー・ワイルズの素点）。D を取る 19 ファイルは、ほぼ「一般の定理の仮定を、D から確かめる」層。まとまりの表は `study/tools/goodtwists-clusters.json`（G0〜G10）。
+
+**段 1：出口。**（調査の 4.1・4.4 節）
+- 一番上：`Statement.lean`（出口の述語。定義だけ）、`RegularFamily.lean`（出口の定理 `exists_isRegularFamily`）、`TwistAtOnePrime.lean`（一つの ι での局所の定理。いまの `exists_mFoldTwist_hasDenominatorsLe`）、`LocalExponents.lean`（p ごとの数 `twistError`・`clearingBound`・`regularDenominatorBound` などの定義と、その素数についての和）。
+- **出口の述語を、局所と大域に分け、丸める前の数で渡す**（7.2、7.3.1、局所と大域）：族の条件は ι ごとの欄だけにし、素数についての和（族にも j にもよらない、D だけの事実）は、別の補題にする。丸める前の上界（`(4f+3) r log N_GL + 2`、S3 の和）を名前の付いた量にし、`x₁`・`denominatorBudget` への丸めは、使う側（下界、最後は主不等式）で。レーン A がすでに進めている「`IsRegularFamily` の欄の分割」を、この形に合わせる。
+- `ClearsProjection` に要らない `v_p(h₁)` を足して渡している所（`HasDenominatorsLe` の二つの欄に同じ β）は、欄ごとに要る数を渡す。
+- `HasSmallRatios.height_le` は、乗数を使わない高さ（`HeightLe.of_le`。H = 1、α = 0）で作っている。**`HeightLe` の定義の形は、人が議論中なので、いまは変えない**（`theoremC.tex` の 2.1 節）。119-6 の共通の定義への書き換えだけ行う。
+
+**段 2：D を取る中身を、三つのサブディレクトリに。**
+- `LiftRepresentations/`（持ち上げのガロア表現と主成分。いまの `GaloisRepresentations` と、`LocalLoss` の D の部分）、`Twisting/`（ひねりの定理の適用。いまの `Selmer/` のうち ClassSums・LValueSystems・MainSummands・TwistingTheorem）、`Denominators/`（射影の分母。いまの `FirstOrder/` のうち RibetElement・TraceRelations・HeckeStrings・DenominatorBound・ClearingBound の残り）。`Twisting` と `Denominators` は、互いに読まない。
+- `FitTwistsExist.lean` の五つの主題の補題を、それぞれの場所へ（調査の 4.2 節の表）。`LocalLoss/Basic` を、一般の部分と D の部分に分ける。`DenominatorBound.lean`（1,383 行）は、三つに分ける見込み。
+- 読み合いの原因の、使われていない import 4 本（`AttachedRepresentations`・`Selmer/ClassSums` → `Statement`・`FirstOrder/ClearingBound`）を外す。
+
+**段 3：一般の理論（38 ファイル）の置き場所。**
+- **いまは、良いひねりの中に、一般の理論のサブディレクトリとして、主題ごとに分けて置く**（D を取るものと、同じフォルダに混ぜない）：セルマー群を短くするひねり（G1・G2）、整 p 進ホッジとカップ積（G6。いまの `Lifting/`）、リベの方法の代数（G7）、補助の素点のヘッケ環（G8）、偶の類と三角の素点（G9）。**新しい第一層のまとまりを作るかは、人の判断待ち**。分けておけば、後で、フォルダごと移せる。
+- 小さいものは、いま移す：`denominatorBudget` → `New/Setting`（`errorUnit` の隣）、素数の和の一般の補題 3 つ（`sum_padicValNat_mul_log_le` ほか）→ `New/NumberTheory`。ThetaLift にある `Selmer.DenominatorLe`・`norm_inner_starProjection_le` は、使い手が良いひねりだけなので、置き場所を見直す（署名の報告を）。
+- 下界から受け取る：`TwistedValueHeightBound` の系、`HasSmallRatios.heightLe_inv_rpow_mul_prod` の系（候補 119 の返事のとおり）。交換から受け取る：`PeriodAtOne`（候補 120）。
+
+**段 4：丸め（7.3.1）と、使われていない宣言。**
+- 調査の 7.1 節の表：`x₁`、`denominatorBudget`、`27 b log b`、`x^30`、三つの別の上界を一つにした `twistError`、`clearingBound` にまとめる前の `sel + 2t′·ram + r′λ_p + η_p`。出どころごとの量のままにする。`defectBound` の 10⁶、`denominatorError` の h²² は、意味のある数か、任意に選んだ数かを、docstring に書く。
+- 使われていない宣言（調査の 5.4 節の 35 件。`sum_localDefectBound_mul_log_le` の e^180 の版など）を消す。属性・記法だけで使うものは残す。
+- 存在の形の定理が増えている件（362 → 383。監視の知らせ）：「構成と仕様を足して、存在の主張を系として残す」形なら、主張が二重になる。使う側が要る形を一つだけ残す（7.3）。
+
+**段 5：名前と文字（7.5）。**
+- 素数の文字を `p` に（いまは `ℓ`。`Lifting/` だけ `p`）。`p` を組に使っている所、`κ`・`ι`・`γ` の重なり。
+- 使い道から付けた名前：`IsRegularFamily`、`HasSmallRatios`、`HasDenominatorsLe`、`denominatorBudget`、`regularDenominatorBound`、`clearingBound`、`twistError`、`FitTwistsExist`、`IsMainSummand(Like)`、`oddClassBound`。主張の数学で付け直す。
+
+条件：五つの主定理、Statements は不変。下界が使う出口（`exists_isRegularFamily`、`Statement` の述語）の形を変える時は、署名を先に報告し、レーン D と合わせる。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
