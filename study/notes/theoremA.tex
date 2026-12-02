@@ -582,7 +582,7 @@ $\Psi \in \mathbb{C}^{(\mathrm{Tr})}$ が定義~\ref{sub:def:weak} の (d) を�
 \end{theorem}
 
 \begin{interpretation}[部品 1 は、二つのサブゴールの共通の出発点]
-Lean の主張（\lean{chainCombination_eq_sum}）は、一般の $\psi \in \mathrm{Tw}$ と、不変性 (d) を満たす一般のシュワルツ関数の族について述べてある。上は、$\psi = 1$、$\phi_{\mathbf{x},j}$ の場合である。値が、有限個の類と、$\Psi$ の台についての、ただの有限和になる。だから、大きさは三角不等式で、割り切れ方は超距離の不等式で、項一つの評価に帰着する。項一つは、$m$ 個の行列の積なので、行列一つの評価（大きさなら部品 2、割り切れ方なら \ref{sec:Ab-onestep}）を $m$ 回当てればよい。
+この式は、ブロック行列の積を、成分で展開したものである（保型形式を、類の代表での値を並べたブロックベクトルと見る。\ref{sec:blockview}）。Lean の主張（\lean{chainCombination_eq_sum}）は、一般の $\psi \in \mathrm{Tw}$ と、不変性 (d) を満たす一般のシュワルツ関数の族について述べてある。上は、$\psi = 1$、$\phi_{\mathbf{x},j}$ の場合である。値が、有限個の類と、$\Psi$ の台についての、ただの有限和になる。だから、大きさは三角不等式で、割り切れ方は超距離の不等式で、項一つの評価に帰着する。項一つは、$m$ 個の行列の積なので、行列一つの評価（大きさなら部品 2、割り切れ方なら \ref{sec:Ab-onestep}）を $m$ 回当てればよい。
 \end{interpretation}
 
 \subsection{合成持ち上げ}\label{sec:composite}
@@ -745,7 +745,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$c \in \mathbb{C
 \begin{interpretation}[二つの定理の対応と、使われ方]\label{int:jet}
 どちらも、「平行移動したデータの核の行列 $J_c(\omega(g, h)\phi)$ が、ベクトルの大きさを何倍にするか」の評価である。データの条件は、大きさの側が「係数の絶対値の和が、すべての共役で $B$ 以下」、割り切れ方の側が「係数が $p$ 進で整」。倍率の主な項は、大きさの側が、行の長さ $\ell$ ごとの $\tfrac12(\log\ell! + \ell\log(|\sigma(c)|^2/\Omega))$、割り切れ方の側が、列の数から決まる $\mathrm{D}_p$ である。
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{定理 A(a)}（当てはめの数は、調査の報告による）\textbf{。}$j$ 番目の持ち上げでは $c = \pi_M$ の類で $|\sigma(c)|^2 = M$、$B = 1$、$L = a + 1$。主な項が $\tfrac12\sum_{\tau,i}s_\infty(\ell_{\tau,i}) = S_j/2$（定義~\ref{def:diagramsize}）になり、残りが $x^{50}$ に入る。これが部品 2（定理~\ref{sub:thm:onekernel}）である。
+\item \textbf{定理 A(a)}（当てはめの数は、調査の報告による）\textbf{。}$j$ 番目の持ち上げでは $c = \pi_M$ の類で $|\sigma(c)|^2 = M$、$B = 1$、$L = a + 1$。主な項が $\tfrac12\sum_{\tau,i}s_\infty(\ell_{\tau,i}) = S_j/2$（定義~\ref{def:diagramsize}）になり、残りが $x^{50}$ に入る。これが部品 2（定理~\ref{sub:thm:onekernel}）である（項ごとの出どころは \ref{sec:blockview}）。
 \item \textbf{定理 A(b)。}(1) は、$p \nmid Nd\,q_\psi$ の場合（定理~\ref{thm:generic}）と、$p = N$ の枝で使う。(2) は、小さい非分裂の素数で使う：一段の割り切れ方の指数（定義~\ref{def:divbound}）は、$D_{p,j}(\emptyset) = \mathrm{D}_p(\kappa, n_{j+1}) - f\,n_{j+1}^3(1 + \log_p\max(\mathrm{B}(\kappa), 1))$ である。一般の $S$ では、$S$ の素点の高さ $1$ の列を除いた $\kappa$ についての $\mathrm{D}_p$ に、除いた箱の数 $\times\,\gamma_p$ を足す（$\gamma_p = v_p\sum_{e \in I_p}p^{-e}$）。その場合の評価（印の付いた素点を除く版）もあるが、ここには書かない。
 \item \textbf{仕組み}（調査の報告による）。大きさ：核の行列の成分を、多項式とテータ関数の、ガウスの重みでの積分に書き、共役なテータ関数の値を、格子によらない定数で抑える。割り切れ方：テータ関数のテイラー級数は、整な級数 $\times \exp(\text{素点 } \tau \text{ と相手の素点 } u(-p^e)\tau \text{ の変数の積の和})$ の形を持つ。方向を取り替えて $\exp$ の中を $p$ で割れるようにし、階乗の付値で、箱一つにつき $\gamma_p$ を得る。相手の素点との間で、取り替えに費用がかかる分が、$\mathrm{D}_p$ の中の引き算である。
 \end{itemize}
@@ -943,7 +943,7 @@ $\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\
 \begin{itemize}[leftmargin=*]
 \item $S_j$ は、持ち上げ $X_j \to X_{j+1}$ の重さの図形の、すべての行の大きさを足したもの（定義~\ref{def:diagramsize}）。式で書けている量だが、項が多い。それを、長い行と短い行だけの式で抑えるのが、補題~\ref{sub:thm:rows}（図形の大きさの勘定）である。
 \item \textbf{テータ持ち上げと jet だけの主張}である。ヤング図形 $\kappa_X$ がどんな形かは使わない（$S_j$ の定義に入っているだけ）。main も rem も、レベル $N$ も、割り切れ方も出てこない。
-\item 誤差の項 $2(m\,x^{30} + x^{60} + m\,x^{50})$ は、類の数（$x^{30}$）、係数の大きさ（$x^{60}$）、行列一つごとの定数（$x^{50}$）から来る。
+\item 誤差の項 $2(m\,x^{30} + x^{60} + m\,x^{50})$ は、類の数（$x^{30}$）、係数の大きさ（$x^{60}$）、行列一つごとの定数（$x^{50}$）から来る。出どころは \ref{sec:blockview} にまとめた。
 \end{itemize}
 \end{interpretation}
 
@@ -958,6 +958,7 @@ $j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\mathbf{x} \in \mathrm{Tr}$�
   \bigl\|\sigma\bigl(J_j(\omega(g, g')\phi_{\mathbf{x},j})\,\xi\bigr)\bigr\| \;\le\; \exp\bigl(x^{50} + \tfrac12 S_j\bigr)\cdot\|\sigma(\xi)\| .
 \]
 \end{theorem}
+行列の成分が何で、$x^{50}$ と $S_j/2$ がそれぞれ何から出るかは、\ref{sec:blockview} の「行列一つ」。
 
 \begin{proof}[定理~\ref{sub:thm:goalA}（サブゴール）の証明（Lean の証明の本文を読んだ）]
 \begin{enumerate}[leftmargin=*]
@@ -965,7 +966,7 @@ $j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\mathbf{x} \in \mathrm{Tr}$�
 \[
   \bigl\|\sigma\bigl(J_{m-1}\cdots J_0\,\varphi(g_{c_0})\bigr)\bigr\| \;\le\; \exp\bigl(m\,x^{50} + \tfrac12\sum_{j<m}S_j + \tfrac12 B\bigr) .
 \]
-\item \textbf{項の数と係数。}$\prod_{j<m}\#\mathrm{Cl}_j \le \exp(m\,x^{30})$（\lean{card_stdClasses_le_exp}）、$\sum_{\mathbf{x}}|\sigma(\Psi(\mathbf{x}))| \le \exp(x^{60})$（弱い係数の条件 (c)）。三角不等式で
+\item \textbf{項の数と係数}（何の数かは \ref{sec:blockview}）\textbf{。}$\prod_{j<m}\#\mathrm{Cl}_j \le \exp(m\,x^{30})$（\lean{card_stdClasses_le_exp}）、$\sum_{\mathbf{x}}|\sigma(\Psi(\mathbf{x}))| \le \exp(x^{60})$（弱い係数の条件 (c)）。三角不等式で
 \begin{align*}
   \bigl\|\sigma\bigl((\Theta^X_\Psi\varphi)(g_m)\bigr)\bigr\|
   &\;\le\; \exp\bigl(m\,x^{30}\bigr)\cdot\exp\bigl(x^{60}\bigr)\cdot\exp\bigl(m\,x^{50} + \tfrac12\sum_{j<m}S_j + \tfrac12 B\bigr) \\
@@ -973,6 +974,66 @@ $j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\mathbf{x} \in \mathrm{Tr}$�
 \end{align*}
 \end{enumerate}
 \end{proof}
+
+\subsection{サブゴールの読み方：ブロック行列の積と、誤差の出どころ}\label{sec:blockview}
+
+サブゴール（定理~\ref{sub:thm:goalA}）は、「ベクトルに、行列を繰り返し掛けたものの大きさ」の評価である。その見方と、右辺の四つの項 $\sum_jS_j$、$m\,x^{30}$、$x^{60}$、$m\,x^{50}$ の出どころを、ここにまとめる。主張は、Lean と照らしたものである。仕組みの説明のうち、行列一つの評価の中身は、コードの調査の報告による。
+
+\paragraph{保型形式は、ブロックベクトル。}$\mathrm{Cl}_j = \Gamma_j\backslash G_j/K_j$（定義~\ref{sub:def:classes}）は、$X_j$ の中のエルミート格子（どの素数でも、標準の格子と、レベルの構造つきで同型なもの）の、同型類の集合で、有限集合である。$N_j = \#\mathrm{Cl}_j$ と書く。保型形式 $F \in \mathcal{A}(X_j)^{K_j}$ は $F(\gamma gk) = \gamma F(g)$ を満たすので、類の代表 $g_c$ での値で決まる：
+\[
+  F \;\longleftrightarrow\; (F(g_c))_{c \in \mathrm{Cl}_j} ,\qquad F(g_c) \in V_j .
+\]
+$N_j$ 個のブロックを持つ縦ベクトルである。$N_j$ は、値を見るための代表の点の個数である。
+
+\paragraph{持ち上げは、ブロック行列。}持ち上げ $\theta_j(\phi)$ は、積分を類についての和に直すと
+\[
+  (\theta_j(\phi)F)(g') \;=\; \sum_{c \in \mathrm{Cl}_j}J_j\bigl(\omega(g_c, g')\phi\bigr)\,F(g_c)
+\]
+である。行のブロックが $\mathrm{Cl}_{j+1}$、列のブロックが $\mathrm{Cl}_j$ のブロック行列 $A_j(\phi)$ で、$(c', c)$ のブロックが、核の行列 $J_j(\omega(g_c, g_{c'})\phi) : V_j \to V_{j+1}$ である。$m$ 本の持ち上げは、積 $A_{m-1}\cdots A_1A_0$ で、成分で展開すると、途中の添字 $(c_1, \dots, c_{m-1})$ についての和になる。それが部品 1（定理~\ref{sub:thm:sum}）の式である：一つの項は、$X_0$ の代表の点 $g_{c_0}$ から、$X_1, \dots, X_{m-1}$ の代表の点を一つずつ経由して、終点 $g_m$ に着く道に沿った、$m$ 個の行列の積である。
+
+\paragraph{評価。}ブロックベクトルを、ブロックごとのノルムの最大（上限ノルム）で測る。小さい行列がどれも、ノルムを $r_j$ 倍以下にするなら、一行に $N_j$ 個のブロックが並ぶので、三角不等式で、$A_j$ は上限ノルムを $N_j\,r_j$ 倍以下にする。$m$ 個の積は
+\[
+  \prod_{j<m}N_j\cdot\prod_{j<m}r_j
+\]
+倍以下である。前の積は、道の数（項の数）である。
+
+\paragraph{係数 $\Psi$。}ブロック行列 $A_j(\phi)$ は、シュワルツ関数 $\phi \in \mathcal{S}_j$ について線形なので、$m$ 本の持ち上げは、テンソル積 $\mathcal{S}_0 \otimes \cdots \otimes \mathcal{S}_{m-1}$ の元を一つ選ぶと決まる。その元を、真空の平行移動 $\phi_{\mathbf{x},j} = T(x_j)\phi^\circ_j$ の積の一次結合 $\sum_{\mathbf{x}}\Psi(\mathbf{x})\bigotimes_j\phi_{\mathbf{x},j}$ で書いたときの係数が、$\Psi$ である（定義~\ref{sub:def:chain}）。持ち上げは、ブロック行列の積の一次結合
+\[
+  \Theta^X_\Psi \;=\; \sum_{\mathbf{x}}\Psi(\mathbf{x})\,A_{m-1}(\phi_{\mathbf{x},m-1})\cdots A_0(\phi_{\mathbf{x},0})
+\]
+で、三角不等式により、係数の絶対値の和 $\sum_{\mathbf{x}}|\sigma(\Psi(\mathbf{x}))|$ が、もう一つ掛かる。真空の平行移動で書くのは、行列一つの評価ができるのが、真空の平行移動についてだからである。
+
+\paragraph{行列一つ。}小さい行列 $J_j(\omega(g_c, g_{c'})\phi_{\mathbf{x},j})$ の成分は、$\phi_{\mathbf{x},j}$ のテータ関数の、$0$ でのテイラー係数を、重さ $\kappa_X$ で決まる多項式の形に組んだものである（定義~\ref{def:jetmatrix}）。図形の行の長さが $\ell$ なら、$\ell$ 階の微分が出る。その倍率（部品 2。定理~\ref{sub:thm:onekernel}。もとは定理~\ref{thm:jetsize}）は $r_j = \exp(x^{50} + S_j/2)$ で、中身は次のとおりである。
+\begin{center}\small
+\begin{tabular}{@{}p{0.34\linewidth}p{0.6\linewidth}@{}}
+\toprule
+項 & 何から出るか \\
+\midrule
+$\tfrac12\sum_{\text{行}}\bigl(\log\ell! + \ell\log(M/\Omega)\bigr) = S_j/2$ & $\ell$ 階のテイラー係数の大きさ。$\ell!$ は、$\ell$ 階の微分から。$\log(M/\Omega)$ は、変数の尺度（核の正規化の $M$ と、周期 $\Omega$）で、$\ell$ 乗で掛かる \\
+$C_P\,(q_1n_jn_{j+1} + 1)^2$ & テータ関数の値そのものの上界。平行移動にも、点にも、共役 $\sigma$ にもよらない \\
+$f\,n_jn_{j+1}\log(2a + 4)$ & テイラー係数を積分で書いて評価するとき、変数一つにつき出る因子。変数の数が $f\,n_jn_{j+1}$ \\
+$\tfrac12\sum_{\text{行}}\ell/(a + 1)$ & $\ell!$ を取り出すときの余り。行一本につき、高々定数 \\
+\bottomrule
+\end{tabular}
+\end{center}
+下の三つを合わせて、$x^{50}$ 以下に丸めてある。共役 $\sigma$ を当てたテイラー係数は、別の格子のテータ関数のテイラー係数になり、値の上界が格子によらないので、どの $\sigma$ でも同じ評価になる。
+
+\paragraph{四つの項のまとめ。}以上を掛け合わせ、二乗にしたものが、サブゴールの右辺である。
+\begin{center}\small
+\begin{tabular}{@{}p{0.13\linewidth}p{0.42\linewidth}p{0.37\linewidth}@{}}
+\toprule
+項 & 何か & 何で決まるか \\
+\midrule
+$\sum_jS_j$ & 行列一つの倍率の、主な部分 & ヤング図形の行の長さ（持ち上げの中身） \\
+$m\,x^{50}$ & 行列一つの倍率の、残りの定数 & 階数、変数の数 \\
+$m\,x^{30}$ & 道の数 $\prod_jN_j$（各 $N_j \le \exp(x^{30})$） & 体、階数、レベル（類数） \\
+$x^{60}$ & 係数の絶対値の和（条件として仮定する。定義~\ref{sub:def:weak} (c)） & レベルの素数、階数 \\
+\bottomrule
+\end{tabular}
+\end{center}
+持ち上げの中身を見ているのは、$S_j$ だけである。ほかの三つは、数え上げの数で、$x^{30}$、$x^{50}$、$x^{60}$ という指数そのものに意味は無い（それぞれの定数を、$x$ の冪で丸めたもの）。類の数は、一行のブロックを、ただ三角不等式で足した結果で、ブロックどうしの打ち消しは使っていない。係数の条件 (c) を満たす $\Psi$ が実際にあることは、シーソー恒等式の側で示される（定義~\ref{def:composite} (5) の (c) と、定理~\ref{sub:thm:glued} の証明）。
+
+割り切れ方のサブゴール（定理~\ref{thm:gaugechain}）も、同じブロック行列の積の評価である。$p$ 進のゲージは超距離なので、一行のブロックを足しても、係数を掛けて足しても、最大より大きくならない：類の数も、係数の絶対値の和も出てこず、行列一つの倍率の積だけが残る。
 
 \subsection{サブゴールの後：行の勘定を入れた形}\label{sub:sec:rowsB}
 
