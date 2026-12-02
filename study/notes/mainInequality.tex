@@ -3195,7 +3195,34 @@ $0$ でない代数的数の、すべての素点での大きさの対数の和�
 \item \textbf{量として定義するか。}指数も高さも、下限として量にできるが、下限が実現されるとは限らないので、使う側で、行列や乗数を取り直すことになる。Lean は、述語のままにしている。文書では、解釈の中でだけ、量の記号を使う。
 \end{enumerate}
 
-\paragraph{まだ確かめていないこと。}組み立ての段 2 の下（持ち上げ一本の体積の比の高さを作る証明）で、乗数 $H$ が何であり、ひねりの条件を、どこで使うか。ここが、定義の形を決めている本体である。
+\paragraph{調べて分かったこと：乗数 $H$ の正体。}高さを作る所と使う所の証明を、調査の担当が読んだ（報告は \texttt{study/notes/findings-lattice-structure.md} の 3〜5 節。書き手は、報告と、定義だけを読んだ）。
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{高さの述語を分解するのは、高さの計算の補題のファイルだけ。}外は、作る補題（\lean{HeightLe.of_mul_le}、\lean{HeightLe.of_le}、積、冪、単調性）と、使う所（補題~\ref{lem:C-product} の一つ）しか使わない。
+\item \textbf{$H \ne 1$ で作る所は、三つだけ。}ほかは、すべて $H = 1$、$\alpha = 0$（\lean{HeightLe.of_le}）で作る。
+\begin{center}\small
+\begin{tabular}{@{}p{0.3\linewidth}p{0.3\linewidth}p{0.32\linewidth}@{}}
+\toprule
+族 $u_\iota$ & 乗数 $H$ & $H$ の無限素点での評価 $\alpha$ \\
+\midrule
+$\det(\mathrm{pr}\,U_{\xi_\iota^j})/\det(\mathrm{pr}\,U_1)$ & $\det(\mathrm{pr}\,U_1)$（ひねらない比較作用素） & $d\cdot 3fmb\log^2 b$ \\
+定数の族 $\|\varphi\|^2$（ひねらない組の持ち上げ） & 整な代数的部分 $/\,\|\varphi\|^2$（分母を払う数） & $x^{33} + 8f - \sum_\tau\mathrm{jetSize}$ \\
+主な対の比（\lean{heightLe_inv_ratio} の中） & $c_0\bar c_0$（試験形式の定数） & $2(fmb/k + 3x^{34})$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+三つの $H$ は、どれも、$\iota$ にも、ひねりの族 $\xi$ にもよらない。合成すると $H$ は積になり、補題~\ref{lem:C-product} に入る乗数は $\prod_{j=1}^m\det(\mathrm{pr}\,U^{(j)}_1)\cdot\bigl(\prod_a\mathrm{mult}_a\,c_{0,a}\bar c_{0,a}\bigr)^{2d}$ の形である。
+\item \textbf{ひねった数は、自分の $\iota$ でしか測っていない。}無限素点の評価が付いているのは、乗数 $H$（ひねらない数）だけである。だから、「$\iota$ ごとに、一つの代数的数 $u_\iota$ の高さ」を立てることは、いまの入力ではできない。
+\item \textbf{有限素点の評価 $h_p$ は、$p$ の上のすべての $\iota$ に共通でなければならない。}積公式の証明が、$\mathbb{Q}$ へのノルムを取るからである。$\iota$ ごとの量の和にはならず、$p$ ごとの量（$\iota$ についての上限）の和になる。
+\item \textbf{量にすると、下限は $-\infty$ になりうる。}$H$ を自由に取れるので、族の高さの下限は、有限とは限らない（調査の担当の計算。Lean で確かめてはいない）。使う側は、上からの評価しか要らない。
+\item \textbf{単位が二つある。}作る補題の局所の評価は $e^{e_p}$（対数の尺度、符号は任意）、述語の中は $p^{h_p}$、$h_p \ge 0$。指数は $p^{e_p}$ で、符号つきである。
+\end{enumerate}
+
+\paragraph{読み取れること（書き手の考え）。}高さの述語には、性質の違う二つのものが入っている。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{局所の族の評価}（$H = 1$）：$|\iota(u_\iota)|_p \le p^{e_p}$ を、素数について足しただけのもの。指数と同じ型で、大域の内容は無い。
+\item \textbf{一つの数 $H$ の大きさ}：無限素点で $|\sigma(H)| \le e^{\alpha}$。$H\,u_\iota$ は、ひねった側だけの数になり、これは局所の族の評価で測る。
+\end{itemize}
+つまり、「比の高さ」と言っているものの中身は、「ひねらない数 $H$ は、無限素点でこれだけ」「ひねった数 $H\,u_\iota$ は、$\iota$ でこれだけ」という二つの主張で、比そのものは、どの素点でも測っていない。選べることの 2 と 4（局所の条件と和を分ける、二つの使い方を分ける）を取れば、定理 C の中の出口は、この二つの主張と、素数についての和（補題~\ref{lem:C-product} の中で一度だけ）に分かれる。
 
 \subsection{良いひねりの族（良いひねりのまとまりの出口）}\label{sec:C-goodtwists}
 
