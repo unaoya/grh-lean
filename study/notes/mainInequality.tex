@@ -4002,20 +4002,25 @@ $\varphi$ は、指標 $\nu\psi$ の、$U(1)$ からの持ち上げ。
 
 \begin{definition}[素数ごとの数]\label{def:C-localexp}
 \leanhead{\lean{twistedSelmerLengthBound}、\lean{defectBound}、\lean{localDefectBound}、\lean{denominatorError}、\lean{clearingBound}、\lean{regularRatioLogBound}、\lean{regularProjectionLogBound}、\lean{regularDenominatorBound}、\lean{chosenGroupOrder}}{New/LowerBound/RegularFamily/LocalExponents.lean:29、New/LowerBound/RegularFamily/LocalExponents.lean:43、New/LowerBound/RegularFamily/LocalExponents.lean:59、New/LowerBound/RegularFamily/LocalExponents.lean:64、New/LowerBound/RegularFamily/LocalExponents.lean:77、New/LowerBound/RegularFamily/LocalExponents.lean:104、New/LowerBound/RegularFamily/LocalExponents.lean:107、New/LowerBound/RegularFamily/LocalExponents.lean:110、New/NumberTheory/Fields/ChosenPlaces/ChosenResidueGroupOrders.lean:61}
-$N_{\mathrm{GL}}$ を、選んだ素点の剰余体の上の群 $GL_{rt}$ の位数の積、$h_1$ を、$U(1)$ の（選んだレベルについての）類数、$h_{\mathrm{odd}}$ を、奇の類の長さを抑える自然数（\lean{oddClassBound}）とする。素数 $p$ について
+$N_{\mathrm{GL}}$ を、選んだ素点の剰余体の上の群 $GL_{rt}$ の位数の積、$h_1$ を、$U(1)$ の（選んだレベルについての）類数、$h_{\mathrm{odd}}$ を、奇の類の長さを抑える自然数（\lean{oddClassBound}）とする。素数 $p$ について、$p_{i(p)}$ を、レベルの二つの素数 $p_0$、$p_1$ のうち、$p$ から離して選んだ方とする（\lean{offPrimeLevelIndex}）。
 \begin{align*}
-  e_p &= (4f + 3)\,r\,v_p(N_{\mathrm{GL}}) + 2^{-p}, \\
+  \mathrm{ram}_p &= 2^{-p}, \\
+  \mathrm{sel}_p &= (4f + 3)\,r\,v_p(N_{\mathrm{GL}}) + 2^{-p}, \\
+  r_p &= 4\,v_p\bigl(p_{i(p)} - 1\bigr) + 2^{-p}, \\
   \lambda_p &= 4f\cdot10^6\,\frac{m}{k}\Bigl(b\,v_p(M) + \mathrm{crys}_p\Bigr), \\
   \eta_p &= t\,v_p(h_{\mathrm{odd}}) + \Bigl(8ft + 2 + (4t + 1)\bigl(\tfrac{\Delta}{2}\bigr)^{22} + \tfrac{\Delta}{2}\Bigr)v_p(N_{\mathrm{GL}}), \\
-  c_p &= \lambda_p + (1 + 2t)\,e_p + \eta_p + v_p(N_{\mathrm{GL}})
+  c_p &= \lambda_p + \mathrm{sel}_p + 2t\cdot\mathrm{ram}_p + \eta_p + v_p(N_{\mathrm{GL}})
 \end{align*}
-（$\mathrm{crys}_p$ は、$p$ の上の、結晶的な損失 \lean{crystallineLoss}。$\Delta/2$ は、半分の隙間）。素数ごとの、三つの上界（対数の単位）を
+（$\mathrm{crys}_p$ は、$p$ の上の、結晶的な損失 \lean{crystallineLoss}。$\Delta/2$ は、半分の隙間。Lean の名前は、順に \lean{twistRamificationAllowance}、\lean{twistedSelmerLengthBound}、\lean{inverseRatioValuationBound}、\lean{localDefectBound}、\lean{denominatorError}、\lean{clearingBound}）。素数ごとの、三つの上界（対数の単位）を
 \[
-  \rho_p = e_p\log p,\qquad \pi_p = c_p\log p,\qquad d_p = \bigl(c_p + v_p(h_1)\bigr)\log p
+  \rho_p = r_p\log p,\qquad \pi_p = c_p\log p,\qquad d_p = \bigl(c_p + v_p(h_1)\bigr)\log p
 \]
 とする。
 \end{definition}
-$p \nmid N_{\mathrm{GL}}$ なら $e_p = 2^{-p}$ で、ほぼ $0$ である。$2^{-p}$ は、和が収束するように選んだ、任意の小さい数。どの数も、$\iota$ にも、ひねりにも、$j$ にもよらない。$\rho_p$ は $L$ 値の比、$\pi_p$ は、持ち上げ全体への射影、$d_p$ は、主な組への射影の内積（階数 $1$ の類数の分が足される）の上界である。
+
+\noindent\textbf{印 \texttt{snap-20261202-11} での変化}（定義を読んだ）。三つの役目に、別々の数が付いた。以前は、分岐、セルマー群の長さ、$L$ 値の比の付値に、同じ一つの数 $e_p = (4f + 3)r\,v_p(N_{\mathrm{GL}}) + 2^{-p}$ を使っていた。いまは、$L$ 値の比の上界は $r_p = 4v_p(p_{i(p)} - 1) + 2^{-p}$ で、これは、$L$ 値の比と群環の元の値を結ぶ不等式（補題~\ref{lem:C-bridge-Lineq}）の右辺 $4v(\mathrm{N}w - 1)$ の形そのものである。$c_p$ も、定理~\ref{thm:C-ribet} の (2) の四つの項を、そのまま足した形になった（以前は $(1 + 2t)e_p$ にまとめていた）。
+
+$p \nmid N_{\mathrm{GL}}$ なら $\mathrm{sel}_p = 2^{-p}$、$p \nmid p_{i(p)} - 1$ なら $r_p = 2^{-p}$ で、ほぼ $0$ である。$2^{-p}$ は、和が収束するように選んだ、任意の小さい数。どの数も、$\iota$ にも、ひねりにも、$j$ にもよらない。$\rho_p$ は $L$ 値の比、$\pi_p$ は、持ち上げ全体への射影、$d_p$ は、主な組への射影の内積（階数 $1$ の類数の分が足される）の上界である。
 
 \subsubsection{結論}\label{sec:C-twistthm}
 
@@ -4040,17 +4045,20 @@ $p \nmid N_{\mathrm{GL}}$ なら $e_p = 2^{-p}$ で、ほぼ $0$ である。$2^
 \leanhead{\lean{sum_regularRatioLogBound_le}、\lean{sum_regularProjectionLogBound_le}、\lean{sum_regularDenominatorBound_le}、\lean{regularRatioLogSumBound}、\lean{regularProjectionLogSumBound}、\lean{regularDenominatorLogSumBound}、\lean{HasSmallRatios.height_le}}{New/LowerBound/RegularFamily/LocalExponents.lean:278、New/LowerBound/RegularFamily/LocalExponents.lean:329、New/LowerBound/RegularFamily/LocalExponents.lean:363、New/LowerBound/RegularFamily/LocalExponents.lean:116、New/LowerBound/RegularFamily/LocalExponents.lean:124、New/LowerBound/RegularFamily/LocalExponents.lean:143、New/LowerBound/RegularFamily.lean:13}
 素数のすべての有限集合 $U$ について
 \begin{align*}
-  \sum_{p \in U}\rho_p &\;\le\; R := (4f + 3)\,r\,\log N_{\mathrm{GL}} + 2, \\
-  \sum_{p \in U}\pi_p &\;\le\; \Pi := 4\cdot10^6\cdot27\cdot f\,\frac{m}{k}\,b\log b \;+\; A\log N_{\mathrm{GL}} \;+\; t\Bigl(4(N_{\mathrm{cyc}} + t + 3)^{27}\log 2 + x^{30}\Bigr) \;+\; 2(1 + 2t), \\
-  \sum_{p \in U}d_p &\;\le\; \Pi + x^{30},
+  \sum_{p \in U}\rho_p &\;\le\; R := 4\bigl(\log(p_0 - 1) + \log(p_1 - 1)\bigr) + 2, \\
+  \sum_{p \in U}\pi_p &\;\le\; \Pi := 4\cdot10^6\,f\,\frac{m}{k}\bigl(b\log M + \log C_{\mathrm{crys}}\bigr) \;+\; A\log N_{\mathrm{GL}} \;+\; t\bigl(4(N_{\mathrm{cyc}} + t + 3)^{27}\log 2 + \log h_E\bigr) \;+\; 2(1 + 2t), \\
+  \sum_{p \in U}d_p &\;\le\; \Pi + \log h_1,
 \end{align*}
-$A = (1 + 2t)(4f + 3)r + 8ft + 3 + (4t + 1)(\Delta/2)^{22} + \Delta/2$、$N_{\mathrm{cyc}}$ は、$E$ を含む円分体の導手。したがって、$\rho$ について比が小さい族では、$\bigl(\varrho(\nu, z; \xi_\iota^{\,j}, s)^{-1}\bigr)_\iota$ の高さは $R$ 以下（乗数を使わない高さ）。
+$A = (4f + 3)r + 8ft + 3 + (4t + 1)(\Delta/2)^{22} + \Delta/2$、$C_{\mathrm{crys}}$ は、結晶的な損失をまとめた自然数（\lean{crystallineLossInteger}。$\sum_p\mathrm{crys}_p\log p \le \log C_{\mathrm{crys}}$ の形で使う、と読んだ）、$N_{\mathrm{cyc}}$ は、$E$ を含む円分体の導手、$h_E$ は $E$ の類数。したがって、$\rho$ について比が小さい族では、$\bigl(\varrho(\nu, z; \xi_\iota^{\,j}, s)^{-1}\bigr)_\iota$ の高さは $R$ 以下（乗数を使わない高さ）。
 \end{lemma}
+
+\noindent\textbf{印 \texttt{snap-20261202-11} での変化}（定義を読んだ。和の補題の証明は読んでいない）。右辺が、丸める前の形になった：$27\,b\log b$ は $b\log M + \log C_{\mathrm{crys}}$ に、$x^{30}$ は $\log h_E$、$\log h_1$ に戻った。$R$ は、レベルの二つの素数の対数の和である（$p_i \le b^{11}$ なので、$R \le 88\log b + 2$）。以前の $R = (4f + 3)r\log N_{\mathrm{GL}} + 2$ より、ずっと小さい。
+
 下界の側は、これを、データの大きさの比べで、$R \le x_1$、$\Pi \le \mathcal{B}$、$\Pi + x^{30} \le \mathcal{B}$ に丸めて使う（\lean{regularRatioLogSumBound_le_x₁}、\lean{regularProjectionLogSumBound_le_denominatorBudget}、\lean{regularDenominatorLogSumBound_le_denominatorBudget}。$\mathcal{B} = fa(\log b)^3/(mk)$ は、定義~\ref{def:C-errors} のもの）。
 
 \begin{interpretation}[何を言っているか]\label{int:C-goodtwists}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{局所の条件と、和。}$\iota$ ごとの条件は三つ：導手が $p$ と素、$L$ 値の比が $p$ でほとんど割れない（$e^{\rho_p} = p^{e_p}$ まで）、射影の分母が小さい（$\pi_p$、$d_p$ まで）。印 \texttt{snap-20261202-8} から、族の条件は、この局所の三つだけになり、素数についての和（補題~\ref{lem:C-sums}）は、族にも $j$ にもよらない、データだけの事実として、別に述べてある。和の右辺 $R$、$\Pi$ は、丸める前の式である。
+\item \textbf{局所の条件と、和。}$\iota$ ごとの条件は三つ：導手が $p$ と素、$L$ 値の比が $p$ でほとんど割れない（$e^{\rho_p} = p^{r_p}$ まで）、射影の分母が小さい（$\pi_p$、$d_p$ まで）。印 \texttt{snap-20261202-8} から、族の条件は、この局所の三つだけになり、素数についての和（補題~\ref{lem:C-sums}）は、族にも $j$ にもよらない、データだけの事実として、別に述べてある。和の右辺 $R$、$\Pi$ は、丸める前の式である。
 \item \textbf{$\Pi$ の主な項は、$f\,\tfrac{m}{k}\,b\log b$ の定数倍である}（局所の損 $\lambda_p$ の和。$\sum_pv_p(M)\log p = \log M \approx 21\log b$ から）。持ち上げ一本の費用では、これに $r$ が掛かり、$m$ 本ぶんで、$f\,m^2\,b\log b\cdot(r/k)$ の定数倍。主不等式の組み立ての部（\ref{sec:MI-origins}）で「予算の割り振り」と書いた項 $r\,\mathcal{B}$ の、本当の大きさが、これである：$f\,m^2\,b$ の大きさの誤差の、三つめ。ただし、$\lambda_p$ の中の $10^6\,m/k$ が、丸めかどうかは、まだ見ていない。
 \item \textbf{ひねりは、$\iota$ ごとに別である。}証明は、素数 $p$ と $\iota$ を一つ決めて、それに合わせたひねりを作る（調査の報告による）。無限素点は、出てこない。
 \item \textbf{一つのひねりの、最初の $m$ 個の冪が、同時に良い。}条件は、$\xi_\iota, \xi_\iota^2, \dots, \xi_\iota^m$ の全部についてである。
@@ -4065,8 +4073,8 @@ $A = (1 + 2t)(4f + 3)r + 8ft + 3 + (4t + 1)(\Delta/2)^{22} + \Delta/2$、$N_{\ma
 
 定理~\ref{thm:C-goodtwists} の証明は、四つの段でできている。
 \begin{enumerate}[leftmargin=*]
-\item \textbf{一つの $\iota$ で、ひねりを作る}（局所の定理。\lean{exists_mFoldTwist_hasDenominatorsLe}）。素数 $p$ と $\iota$ を決めて、$m$ 重のひねり $\xi$ で、$p \nmid q_\xi$、$L$ 値の比の逆数が $\iota$ で $p^{e_p}$ 以下、分母が $d_p$ 以下、となるものを作る。これが本体である。
-\item \textbf{$L$ 値の側の費用の和}：$\sum_pe_p\log p \le (4f + 3)\,r\log N_{\mathrm{GL}} + 2$（数の計算。$p \nmid N_{\mathrm{GL}}$ なら $e_p = 2^{-p}$ なので、和は、$N_{\mathrm{GL}}$ の素因数の分と、収束する級数の分になる）。
+\item \textbf{一つの $\iota$ で、ひねりを作る}（局所の定理。\lean{exists_mFoldTwist_hasDenominatorsLe}）。素数 $p$ と $\iota$ を決めて、$m$ 重のひねり $\xi$ で、$p \nmid q_\xi$、$L$ 値の比の逆数が $\iota$ で $p^{r_p}$ 以下、分母が $d_p$ 以下、となるものを作る。これが本体である。
+\item \textbf{$L$ 値の側の費用の和}：$\sum_pr_p\log p \le 4\bigl(\log(p_0 - 1) + \log(p_1 - 1)\bigr) + 2$（数の計算。和は、$p_i - 1$ の素因数の分と、収束する級数 $\sum_p2^{-p}\log p$ の分になる）。
 \item \textbf{分母の側の費用の和}：$\sum_pd_p \le \mathcal{B}$（同じ仕組みの、数の計算）。
 \item \textbf{まとめる。}$\iota$ ごとに選んだひねりを並べて族にし、2、3 と合わせて、正則な族の条件にする。
 \end{enumerate}
@@ -4135,7 +4143,7 @@ $S_0$、$g_0$、$\mathcal{O}$ を定義~\ref{def:C-auxset} のとおりとし、
 \item \textbf{同時に効く。}有限個のデータと系に、一つの指標の、最初の $m$ 個の冪が、同時に効く。定理 C で、鎖の $m$ 本の持ち上げを、一つのひねりで扱えるのは、このためである。
 \item \textbf{素数 $p$ は、はじめから固定である。}格子は $p$ 進の格子、付値は $p$ 進の付値、指標は $p$ 冪の位数。
 \item \textbf{証明の道具}（冒頭と注釈による）。指標を $\psi = \prod_{\mathfrak{q} \in Q}\zeta_{\mathfrak{q}}^{\lambda_{\mathfrak{q}}}$（$\zeta_{\mathfrak{q}}$ は $1$ の冪根、$\lambda_{\mathfrak{q}}$ は準同型）の形に限ると、セルマー群の長さと $L$ 値の付値が、変数 $\zeta_{\mathfrak{q}} - 1$ についての多項式の値の付値で抑えられる（\lean{exists_twistPolynomials}。セルマー群を、素点を足して小さくしていく降下は、ここに入る）。有限個の多項式が、同時に、付値の小さい値を取る $1$ の冪根がある（\lean{exists_rootsOfUnity_ellVal_eval_le}）。
-\item \textbf{定理 C への当てはめ}（調査の報告による。まだ読んでいない）。$T_i$ は、持ち上げの空間の固有系のガロア表現の主成分から作り、$\beta_{T_i} \le (4f + 3)\,r\,v_p(N_{\mathrm{GL}})$。$Y_k$ は、ひねったヘッケの $L$ 値を補間する群環の元から作る。$\varepsilon = 2^{-p}$ と取ると、(2)〜(4) が、$e_p = (4f + 3)\,r\,v_p(N_{\mathrm{GL}}) + 2^{-p}$ になる。
+\item \textbf{定理 C への当てはめ}（調査の報告による。まだ読んでいない）。$T_i$ は、持ち上げの空間の固有系のガロア表現の主成分から作り、$\beta_{T_i} \le (4f + 3)\,r\,v_p(N_{\mathrm{GL}})$。$Y_k$ は、ひねったヘッケの $L$ 値を補間する群環の元から作る。$\varepsilon = 2^{-p}$ と取ると、(2) のセルマー群の長さの上界が $\mathrm{sel}_p = (4f + 3)\,r\,v_p(N_{\mathrm{GL}}) + 2^{-p}$、(4) の分岐の上界が $\mathrm{ram}_p = 2^{-p}$ になる（印 \texttt{snap-20261202-11} の定義による読み。(3) の $L$ 値の側は $r_p$）。
 \end{itemize}
 \end{interpretation}
 
@@ -4198,7 +4206,15 @@ $\vartheta$ が、悪い素点について補助的で、分岐が $\mathrm{ram}
 
 \begin{theorem}[分母の上界、出口の形]\label{thm:C-ribetexit}
 \leanhead{\lean{denominatorLe_clearingBound_of_admissibleData}、\lean{denominatorLe_clearingBound}}{New/LowerBound/RegularFamily/DenominatorForLifts.lean:338、New/GoodTwists/Denominators/DenominatorBound.lean:448}
-定理~\ref{thm:C-ribet} で $\mathrm{ram} = \mathrm{sel} = e_p$ のとき、$\mathcal{Z}$ への射影の分母は、$\iota$ で $c_p\log p$ 以下である（$e_p$、$c_p$ は定義~\ref{def:C-localexp}）。
+$\vartheta$ の分岐が $\mathrm{ram}_p = 2^{-p}$ 以下で（\lean{twistRamificationAllowance}）、$\mathcal{Z}$ が、セルマー群の長さの上界を
+\[
+  \mathrm{sel}_p \;=\; (4f + 3)\,r\,v_p(N_{\mathrm{GL}}) + 2^{-p}
+\]
+とした持ち上げの生成元で張られるとする（\lean{twistedSelmerLengthBound}）。このとき、$\mathcal{Z}$ への射影の分母は、$\iota$ で $c_p\log p$ 以下である。ここで
+\[
+  c_p \;=\; \lambda_p + \mathrm{sel}_p + 2t\cdot\mathrm{ram}_p + \eta_p + v_p(N_{\mathrm{GL}})
+\]
+（\lean{clearingBound}）。
 \end{theorem}
 
 \noindent\textbf{Lean での分かれ方}（印 \texttt{snap-20261202-10} から。主張を読んだ）。定理~\ref{thm:C-ribet} は、Lean では二つの宣言を合わせたものである。
@@ -4208,9 +4224,11 @@ $\vartheta$ が、悪い素点について補助的で、分岐が $\mathrm{ram}
 \end{itemize}
 出口（定理~\ref{thm:C-ribetexit}）も同じ形に分かれた：データを取らない \lean{denominatorLe_clearingBound}（$\Lambda$、固有値の付値の上界、類の安定化群の位数の公倍数から、分母の述語を出す。仮定は、付値の上界 $+\,v_p(\text{公倍数}) \le r'\cdot\beta$）と、データへの当てはめ \lean{denominatorLe_clearingBound_of_admissibleData}。良いひねりのまとまりからデータを外す依頼（候補 122）の結果である。
 
+\noindent\textbf{印 \texttt{snap-20261202-11} での変化}（定義を読んだ）。出口の数 $c_p$ は、定理~\ref{thm:C-ribet} の (2) の右辺の四つの項を、そのまま足した形になった：セルマー群の長さ $\mathrm{sel}_p$、分岐 $2t\cdot\mathrm{ram}_p$、局所の損 $\lambda_p$、誤差 $\eta_p$。最後の $v_p(N_{\mathrm{GL}})$ は、類の安定化群の位数を払う分。以前は、$\mathrm{sel}$ と $\mathrm{ram}$ に同じ数を入れていた。定義~\ref{def:C-localexp} を、この形に直した。
+
 \begin{interpretation}[何を言っているか、どういう仕組みか]\label{int:C-ribet}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{出どころの見える形は、定理~\ref{thm:C-ribet} の (2) である。}右辺の四つの項は、順に、ひねった主成分のセルマー群の長さ、ひねりの新しい素点での分岐（$2t'$ 倍）、$p$ の上の局所の損（階数 $r'$ 倍）、そのほかの誤差。出口の $c_p = \lambda_p + (1 + 2t)e_p + \eta_p + v_p(N_{\mathrm{GL}})$ は、$\mathrm{sel} = \mathrm{ram} = e_p$ を入れ、$r' \le r$、$t' \le t$ で階数 $1$ あたりに直し、(ii) のために $N_{\mathrm{GL}}$ を掛けた分を足したものである。
+\item \textbf{出どころの見える形は、定理~\ref{thm:C-ribet} の (2) である。}右辺の四つの項は、順に、ひねった主成分のセルマー群の長さ、ひねりの新しい素点での分岐（$2t'$ 倍）、$p$ の上の局所の損（階数 $r'$ 倍）、そのほかの誤差。出口の $c_p = \lambda_p + \mathrm{sel}_p + 2t\,\mathrm{ram}_p + \eta_p + v_p(N_{\mathrm{GL}})$ は、$r' \le r$、$t' \le t$ で階数 $1$ あたりに直し、(ii) のために $N_{\mathrm{GL}}$ を掛けた分を足したものである。
 \item \textbf{仕組み}（ファイルの冒頭の解説による。証明は追っていない）。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item 持ち上げに付随する表現は、定義~\ref{def:C-liftgen} の (4) の形で、可約である。だから、すべての $g$ で $\det(1 - u(g)) = 0$（$u$ は正規化した表現）。逆に、この条件を満たす固有形式（弱い持ち上げ）では、分裂する素点でのヘッケ多項式が、根の鎖 $X_0, X_0q, \dots, X_0q^{t'-1}$ を持つ（\lean{isRoot_hecke_chain}）。
@@ -4228,8 +4246,8 @@ $\vartheta$ が、悪い素点について補助的で、分岐が $\mathrm{ram}
 \begin{interpretation}[書いていて分かったこと]\label{int:C-ribet-notes}
 \begin{itemize}[leftmargin=*,nosep]
 \item 流れの三つの段は、仮定と結論でつながっている：(a) の出口（主成分）と (b) の出口（セルマー群の長さ）が、定義~\ref{def:C-liftgen} の (4)、(5) として、(c) の仮定に入る。良いひねりの族の二つの条件のうち、比が小さいことは (b) から、分母は (c) から出る。
-\item (c) の主張は、すでに持ち上げ一つ（対 $O$、部分空間 $\mathcal{Z}$、ひねり $\vartheta$）についての形である。データから引いているのは、悪い素点の集合と、数 $e_p$、$\lambda_p$、$\eta_p$、$N_{\mathrm{GL}}$ だけである。機械の集計では、出口の閉包の 1,266 宣言のうち 1,000 はデータを取らない。データから使う条件は、階数の関係、レベルの二つの素数、数の間の不等式（$3t \le \Delta/2$ など。主に局所の損の所）、重さの二つの値。
-\item 丸める前の上界（定理~\ref{thm:C-ribet} の (2)）のほうが、何がどこから出るかが読める。出口は、$\mathrm{sel}$ と $\mathrm{ram}$ に同じ数 $e_p$ を入れて、一つの数 $c_p$ にしている。
+\item (c) の主張は、すでに持ち上げ一つ（対 $O$、部分空間 $\mathcal{Z}$、ひねり $\vartheta$）についての形である。データから引いているのは、悪い素点の集合と、数 $\mathrm{sel}_p$、$\mathrm{ram}_p$、$\lambda_p$、$\eta_p$、$N_{\mathrm{GL}}$ だけである。機械の集計では、出口の閉包の 1,266 宣言のうち 1,000 はデータを取らない。データから使う条件は、階数の関係、レベルの二つの素数、数の間の不等式（$3t \le \Delta/2$ など。主に局所の損の所）、重さの二つの値。
+\item 丸める前の上界（定理~\ref{thm:C-ribet} の (2)）のほうが、何がどこから出るかが読める。印 \texttt{snap-20261202-11} から、出口の $c_p$ も、$\mathrm{sel}_p$ と $\mathrm{ram}_p$ を分けて足した形になった。
 \item (ii)（$p$ の上のすべての埋め込みで整な形式との内積）が、どこで要るかは、まだ見ていない。
 \end{itemize}
 \end{interpretation}
