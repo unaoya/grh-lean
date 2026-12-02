@@ -1357,6 +1357,74 @@ New/MainInequality/
 - 出し直した署名の形（図形 κ・重さ W・場所の集合・相手の置換・枠・核と、名前の付いた条件）で、進めてよい。
 - 一点だけ直す：`le_divisibilityBound_for_diagrams` から、外の数 `loss` と `m` を外す。仮定 `hloss : diagramComparisonLoss … ≤ loss / m` をやめ、結論を `… − diagramComparisonLoss d p N κ pr S x₁ ε ≤ diagramDivisibilityAt …` と、定義した損の量のまま書く（code-quality.md 7.3.1）。`loss / m` と比べるのは、当てはめの側。
 
+### 候補 125：`New/Lattice` を解いて、主題ごとの場所へ。高さとひねった格子は一つのフォルダに（2026-12-02。人が決めた。調査は `study/notes/findings-lattice-structure.md`。レーンは監視が割り当てる）
+
+人の考え：`Lattice` は、互いに使い合わない六つの主題の寄せ集め（主題の間の辺は 75 本、うち 74 本が「ひねった格子 → 高さ」）。三つの「格子」（ひねった格子、次数付きの格子、部分格子）は、共通の格子の概念の上に立っていない。対象も環も別（𝒪_ι の上の構造体 `TwistedLattice`、Ô の上の具体的な基底の行列、Ô の部分加群）。だからフォルダ `Lattice` はやめる。ひねった格子・高さ・指数・余体積・積公式（素数ごとの情報をまとめる話）は、この証明の大事な道具なので、ひとまとまりにする。
+
+**依頼（配置）。**
+
+| いまの場所（`New/Lattice/`） | 行き先 | 理由 |
+|---|---|---|
+| `Heights`、`Heights/ModulusPowers`、`TwistedLatticeIndex`、`TwistedLattice` | 新しい第一層のフォルダ（仮の名前 `New/Heights`。名前は案を出してほしい） | 主不等式・上界・下界・良いひねりが共通に使う。D なし |
+| `Colength` | 同じフォルダ（`indexAtLe_of_colengthDvd` が使う。ほかの使い手は単因子、上界の割り切れ方、保型形式）。別の置き場所がよいと見るなら報告 | 余長は、指数を作る入口 |
+| `ValuationMatrices`、`CoordinateRestriction` | `New/LinearAlgebra` | 使い手は単因子だけ。`Colength` の宣言は使っていない |
+| `ParahoricCosets`、`RootSubgroups`、`FlagCount` | 単因子の設定のそば（候補 126 の General。`AutomorphicForm/HeckeEdges` の D なしの 43 宣言も同じ所へ。候補 127） | 使い手は単因子とヘッケの辺 |
+| `GradedLattices`、`StandardLines`、`GluedLevel` | `AutomorphicForm` の、空間・レベルの定義の下（D なしの一般の部分として） | 使い手は `AutomorphicForm/Spaces`（17）、`ThetaLift/EdgePairs`（10）、`BesselPoincare`（4）、シーソー（2）。シーソーだけではない |
+| `Sandwich` | 上界の `Seesaw` | 使い手はシーソーだけ（8） |
+| `FiniteZeroTermLattice`、`Frequency` | `ThetaLift`（辺の対の評価のそば） | ヴェイユ表現の定数項。使い手は `ThetaLift/EdgePairs`（41）とシーソー（5） |
+| `Sublattices/SiegelLemma`、`Sublattices/Discriminants` | `PoincareMap`（残りの項の数え上げのそば） | 使い手はポアンカレ写像だけ |
+| `Sublattices/AdelicMatrices`、`IntegralMatrixScaling` | `NumberTheory`（アデールの行列の部品） | `finAdeleMatrix` はポアンカレ写像が 94 本使う共通の部品 |
+
+**新しいフォルダの中**（調査の 6 節の案。依存のデータの上で逆向きの辺 0）：一番上に出口（積公式の補題 `covolume_add_index_nonneg_of_signedIndexAtLe`、`volume`、アダマールの評価）。下に、`PrimePadicIso`（`place`・`integers`・`conj`・`norm_place`・`inv_pow_le_norm_of_dvd`。いま `TwistedLatticeIndex.lean` にある）、高さ（`HeightLe` と計算）、積公式（`log_product_formula` ほか。いま `Heights` にあり、使うのは `TwistedLattice` だけ）、構造体、指数（`IndexAtLe`・`SignedIndexAtLe`）、余体積（`CovolumeLe`・`normSqAt`）。
+
+**ほかから、ここへ集めるもの（まず一覧を報告）。** `NumberTheory`・`LowerBound`・`GoodTwists`・`UpperBound` の中の、主張が「素点ごとの族の高さ」「p 進のノルムの評価を素数について集める」「積公式」であって、D を取らない宣言。分かっている例：`LowerBound/TwistRatios/TwistedValueHeightBound`（`HeightLe.of_eq_zpow_mul_of_coprime` を一行で包むだけ）。grep では `NumberTheory` に `HeightLe`・`PrimePadicIso` を使うファイルは無かった（`Fields/PadicPlaces` は別の型 `PadicPlace`）。`PadicPlace` と `PrimePadicIso` の関係も報告に。
+
+**変えないもの。** `HeightLe` の定義の形は変えない（人が検討中。材料は調査の 3〜5 節）。定義・主張は動かすだけ。使っていない import は消す（`Frequency` の約 35、`ValuationMatrices → Colength`）。名前空間 `Filling`・`Seesaw`・`FrobeniusCycle`（`dvd_of_forall_dvd_mul_inv_apply`）が中身と合わない所は、一覧を報告（付け替えは後）。
+
+条件：五つの主定理、Statements は不変。候補 126・127 と、`New/LinearAlgebra`（候補 123 への追加）の移動と向きを合わせる。
+
+### 候補 126：単因子の定理（New/ElementaryDivisors）の並べ直しと、一般の代数の切り出し（2026-12-02。人が決めた。調査は `study/notes/findings-elementarydivisors-structure.md`。候補 108 の続き）
+
+人の考え：基本は一つのゴール（`elementary_divisors`）のための準備。並べ方を直す。設定（`FrobeniusCycle`）に触れない一般の代数は、外に出せるものは出す。
+
+**依頼（配置）。** 調査の 6 節の案（43 宣言を動かすと、依存のデータの上で逆向きの辺 0、独立の違反 0、ファイルの輪 0。Lean では試していない）。
+- 一番上に `ElementaryDivisorTheorem.lean`（ゴールの二つ：`elementary_divisors_edgeHeckeOperator`、`elementary_divisors`）。
+- サブディレクトリ：`Setting`（ひねった作用・深さ・欠損、大きさの仮定、辺の座標、作用素の定義）、`Pairing`、`Pieri`（根の補題）、互いに独立な三つ `DeepForms`・`BoundedDefect`・`Averaging`、`Factorization`（組み立て）。
+- 一般の代数 140 宣言（重さつきのフィルター、レビのシューア代数と不変な平均、ピエリの錐と層の体積、ブロック行列 9、ほか）：行き先の案を報告してから動かす。候補は、ブロック行列とフィルター → `New/LinearAlgebra` か `NumberTheory/Polynomials`、ピエリの錐 → `YoungDiagram` の近く。行き先が決まらないものは `ElementaryDivisors/General/` に。
+- `Lattice` から来るもの（候補 125）：`ValuationMatrices`・`CoordinateRestriction` は `New/LinearAlgebra`、`ParahoricCosets`・`RootSubgroups`・`FlagCount` は General のそば。
+- `FrobeniusCycle` だけについての事実（調査の 2 節の一覧）→ `NumberTheory/Fields/FrobeniusCycles.lean`。名前空間 `FrobeniusCycle` にあるのに T を使わない宣言（`entryRow`、`entryCol`、`shallowTranslation`、`X_mem_gaussFiltration`、`one_add_val_sub_one_sub`）は、名前空間を直す。
+
+**依頼（中身。配置の後で）。**
+- 出口を、丸めない形 c_div + 2N c₀ + θ m に（`elementary_divisors_edgeHeckeOperator`）。3 c_div は系。使い手 `MarkOperator.three_mul_divisorConstant_le` に響くので、署名は先に報告（候補 108 の第三段と同じ）。
+- 四つの丸め（調査の 5 節：`sum_deepIndicator_div_le` の 1/2 と r ≤ r²、対の重さの k² log_p q への水増し、(1 + θ)、N c₀ ≤ c_div）と、`IsLargeDegree` のまとめた仮定：出どころの量のままにできるかを報告。
+- `IsEdgeCondition.pow_dvd_mul_sub_smul_one` は、`hC` の全体でなく、使う一つの性質だけを取る。
+- フォルダの名前：狭い意味の単因子の定理（スミスの標準形）は `ValuationMatrices` と Lib にある。このフォルダの主定理は「ヘッケ作用素の像の余長の評価」。主張の数学に合う名前の案を報告（付け替えは人が決めてから）。
+
+条件：五つの主定理、Statements は不変。
+
+### 候補 127：テータ持ち上げ（New/ThetaLift）と保型形式（New/AutomorphicForm）の整理。一般の理論と D への当てはめを分ける（2026-12-02。人が決めた。調査は `study/notes/findings-thetalift-automorphicform-structure.md`）
+
+人の考え：一般の話と D を使う話を分ける。できるだけ D を使わない。保型形式の空間・レベル・形式の空間も、D からデータを取らないと定義できないわけではないはず。D を使わないでよい所は使わない（code-quality.md 7.2）。
+
+**依頼（配置。段 1）。** 調査の 6 節の案（65 宣言を動かすと、依存のデータの上で逆向きの辺 0、ファイルの輪 0。Lean では試していない）。
+- `ThetaLift`：一番上に出口のファイル五つ（補助の持ち上げ `SingleLift`、組の持ち上げ `PairLift`、下の列 `LowerChain`、上の列 `UpperChain`、辺の対 `EdgePairs`）。サブディレクトリは主題で八つ（`Chains`・`Kernels`・`DescentPair`・`EdgePairs`・`PairLifts`・`SingleLifts`・`LowerRow`・`UpperRow`）。いまの `Chain/`（四つの主題）、`Norms/`（三つ）、`HeckeValues/`、`SecondMoment/` は解く。
+- 混ざったファイルを分ける：`Norms/AdjointThetaLift`（一般の `DescentPair.thetaLift` ほか 32 宣言 ／ D のラリス）、`ColumnLiftData`（一般の 14 宣言 ／ 上の列）、`RowLiftData`（W_j → V_j の対の 15 宣言 ／ Y の列）、`RowChain`、`RamificationProjection`。
+- `AutomorphicForm`：一番上に出口のファイル四つ（空間、形式の空間、次元、ポアンカレ写像の定義）。サブディレクトリ五つ（D なしの一般、`Spaces`、`Levels`、`FormSpaces`、`SourceForms`）。
+- 境目：`FormY`・`ConjFormY`・`isHCParam_paramY` → `AutomorphicForm` の空間の定義（`FormX` と並べる）。`diagonalWeight` → `ThetaLift` の核。`Chain/WeightedTriangleChains`（33 宣言。New を import しない）→ `New/LinearAlgebra`。`HeckeEdges`（D なし 43）→ 放物的な剰余類の隣（候補 125・126）。X_j・V_j の空間に名前を付けて、四種類の空間が一か所で読めるように。
+- `Lattice` から来るもの（候補 125）：次数付きの基底とグラム行列 → `AutomorphicForm`、定数項 → `ThetaLift`。
+- 残る違反 1 本（`thetaKernelY_omega_pointDatumY_eq_smul` が `descentPair.tame_eq_one` を使う）は、「`liftTamePart` は `levelPlaces` の外で自明」の補題を `liftTamePart` の隣に置いて解く。`liftChar`・`chainChar`・`liftTamePart`（いま `NumberTheory`）の置き場所は、使い手を数えて報告。
+
+**依頼（中身。段 2。まず表と署名の案を報告）。**
+- `AutomorphicForm` の定義の層（D を取る 209 宣言。空間 `spaceY`・`spaceW`、レベル、`PrincipalForm`・`GoodForm`・`TargetForm`・`SourceForm` ほか）：定義ごとに、D から実際に使っている成分（体、添字と符号、レベルの素数、選んだ素点、型）の表を作る。その成分だけを引数に取る定義にできるか、D からの当てはめを薄い層にできるかを報告。束ね方は、主題と使う場所ごとの小さな束（大きな一つの構造体にしない）。
+- ラリスの公式の D 版（`adjoint_singleLift_comp_eq`）を、一般の `DescentPair` についての定理に（調査者の推測：仮定は `FitsParams`、2 #r < #n、`isSharp_blockDatum`）。組の持ち上げの側（`LValueData.inner_pairLift_self_eq_L` は一般、`CriticalPair.*` が D）と同じ形に。
+- 上の列（T9・T10、D が 86%・57%）、下の列（T11、98%）、ヘッケ固有系（A7）、良い形式の重複度（A6）、分岐した源の形式（A5）：どこまで「一般の定理＋ D から仮定を確かめる」にできるかを報告。D を体 `D.E` のためだけに取る 42 宣言は、体を引数に。
+- 丸め（調査の 7.1 節）：exp(x⁹⁹ + B)、exp(x⁶⁰)（構造体 `IsWeakChainDatum` の欄の定数）、M^{3fmn²}（`IsChainDatum` の欄）、exp(x³⁴)・exp(x³³)・exp(x³⁰)・exp(x²⁹(1 + log G))、b⁻⁸、2 倍の往復、exp x₁·A·B。出どころの量のままに。`gluedDoubleLiftChainFactor_spec` の N^{mfb} と、±4f が丸めかどうかを報告。
+- 使われていない宣言（調査の 7.2 節、15 前後）を消す。
+
+**後に回すもの**：名前（`AuxiliaryPair.lean`、`LValueData`、`DescentPair`、名前空間 `Seesaw`・`Selmer`・`Exchange`・`Rows`・`Columns`、略記の揺れ）、文字の重なり（調査の 7.3・7.4 節）。
+
+条件：五つの主定理、Statements は不変。上界・下界・良いひねり・主不等式が使う宣言の署名を変える時は、先に報告。走っている候補 119〜124 の移動と向きを合わせる（移行の途中の `Spanning`、下界の古い `Chain` が残っている）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
