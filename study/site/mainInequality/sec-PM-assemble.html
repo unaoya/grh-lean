@@ -7,7 +7,7 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="part-PM.html">3 ポアンカレ写像：ほぼ等長と、二次モーメント</a></div>
 <h2 id="sec:PM-assemble"><span class="secno" data-lv="1">3.8</span> 組み立て</h2>
 <p><span class="anchor"></span></p>
-<h3 id="zztok1422zz-ほぼ等長"><span class="secno" data-lv="2">3.8.1</span> ほぼ等長</h3>
+<h3 id="zztok1426zz-ほぼ等長"><span class="secno" data-lv="2">3.8.1</span> ほぼ等長</h3>
 <p><span class="anchor" id="sec:PM-isometry"></span></p>
 <p>出口の主張は、定理 <a class="ref" href="sec-PM-exits.html#thm:PM-isometry">3.1.6</a>。三段である。</p>
 <ol class="ol-plain">
@@ -15,7 +15,7 @@
 <li><p><strong>射影 <span class="math inline">\(e_0\)</span> は、あまり削らない</strong>：<span class="math inline">\(\|(1 - \rho(e_0))P\|_{\mathrm{HS}}^2 \le 4\,b^{-4}D_X\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry.lean#L108"><code>BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_one_sub_piTensorElem_comp_sq_le</code></a>）。素数 <span class="math inline">\(p_i\)</span> ごとに、冪等元 <span class="math inline">\(g_i\)</span> の条件と、残りの項の評価を使う。データへの当てはめでは、<span class="math inline">\(g_i\)</span> の条件は、「悪い型が少ない」（有限体の上の一般線形群の表現の数え上げ）から出る。</p></li>
 <li><p><strong>抽象の補題</strong>：<span class="math inline">\(\|A^*A - 1\|_{\mathrm{HS}}^2 \le \varepsilon^2\dim\)</span> なら、<span class="math inline">\(A\)</span> は誤差 <span class="math inline">\(\varepsilon\)</span> でほぼ等長（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/HilbertSchmidt.lean#L142"><code>isNearIsometry_of_hilbertSchmidtNorm_le</code></a>）。1、2 と合わせて、<span class="math inline">\(5\,b^{-4}\)</span>。</p></li>
 </ol>
-<h3 id="zztok1429zz-二次モーメント"><span class="secno" data-lv="2">3.8.2</span> 二次モーメント</h3>
+<h3 id="zztok1433zz-二次モーメント"><span class="secno" data-lv="2">3.8.2</span> 二次モーメント</h3>
 <p><span class="anchor" id="sec:PM-moment"></span></p>
 <p>出口の主張は、定理 <a class="ref" href="sec-PM-exits.html#thm:PM-moment">3.1.7</a>。<span class="math inline">\(s \mapsto \|P_s\|_{\mathrm{HS}}^2\)</span> が、<span class="math inline">\(\bar{\mathsf G}\)</span> の上の、正型の関数であることを使う。固定する素点を一つずつ増やしながら、残りの項（<a class="ref" href="sec-PM-remaining.html#sec:PM-remaining">3.6</a>）と、主項（<a class="ref" href="sec-PM-main.html#sec:PM-main">3.7</a>）を当てはめる。</p>
 

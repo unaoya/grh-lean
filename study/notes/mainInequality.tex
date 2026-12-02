@@ -1807,12 +1807,12 @@ $C_P$ は、パラメータだけで決まる定数、$\Omega$ は、定義~\ref
   a_\tau = \sum_{h < n',\ h = 1}\kappa_\tau(h),\qquad a'_\tau = \sum_{h < n',\ h \ne 1}\kappa_\tau(h),\qquad l_\tau = \sum_{h < n',\ h \ne 1}h\,\kappa_\tau(h)
 \]
 （高さ $1$ の列の数、それ以外の列の数、その箱の数）と置き、$e \ge 0$ について $\tau^{(e)} = u(-p^e)\,\tau$ と書く。
-\begin{align*}
-  \mathrm{D}_p(\kappa, n') \;=\;& v_p\sum_{e \in I_p}\sum_{\tau \in \Phi}\Bigl[\Bigl(\frac{a_\tau}{p^e} - a_{\tau^{(e)}} - a'_{\tau^{(e)}}\Bigr)_+ + \Bigl(\frac{l_\tau}{p^e} - l_{\tau^{(e)}}\Bigr)_+ - \frac{a'_\tau}{p^e}\Bigr] \\
-  & - [p = d]\cdot\frac12\sum_{\tau \in \Phi}\Bigl(\min\bigl(a_\tau,\ a_{\tau^{(0)}} + a'_{\tau^{(0)}}\bigr) + a'_\tau + \min\bigl(l_\tau,\ l_{\tau^{(0)}}\bigr)\Bigr) .
-\end{align*}
-$v_p$、$I_p$ は定義~\ref{def:maps} (1) のもの。
+\[
+  \mathrm{D}_p(\kappa, n') \;=\; \gamma_p\cdot\mathrm{B}(\kappa, n') \;-\; v_p\sum_{e \in I_p^{\circ}}\ \sum_{\tau \in \Phi}\Bigl[\min\Bigl(\frac{a_\tau}{p^e},\ a_{\tau^{(e)}} + a'_{\tau^{(e)}}\Bigr) + \frac{a'_\tau}{p^e} + \min\Bigl(\frac{l_\tau}{p^e},\ l_{\tau^{(e)}}\Bigr)\Bigr] .
+\]
+$\mathrm{B}(\kappa, n')$ は、高さ $n'$ 未満の列の箱の数、$\gamma_p$ は箱一つあたりの利得（\lean{gammaPrime}。$\tfrac{1}{p - 1}$ から、$\varpi_p$ の付値を引いたもの）、$v_p$ は定義~\ref{def:maps} (1) のもの。$I_p^{\circ}$ は、相手の指数の集合（\lean{partnerExponents}）：$p = d$ ならすべての $e \ge 0$、$\chi_K(p) = -1$ なら奇数の $e$、ほかは空。
 \end{definition}
+\textbf{「箱の利得 $-$ 控除」の形である}（印 \texttt{snap-20261202-10} から、これが定義。候補 47）。一つめの項は、箱一つごとの利得。二つめは、素点 $\tau$ と相手 $\tau^{(e)}$ の、列と箱の重なりの分の控除（\lean{columnBoxOverlapBound}、\lean{deductionAt}）。以前の定義は、利得と控除を、指数 $e$ ごとに合わせて正の部分を取った式だった。値が同じであることは、書き手は確かめていない（定義の本文と注釈を読んだ）。
 
 \begin{theorem}[割り切れ方：標準のデータは、ゲージを高々これだけ増やす]\label{thm:jetdiv}
 \leanhead{\lean{mem_raises_of_standardData}、\lean{mem_raises_predictedDivisibility}}{New/ThetaLift/Chain/SchurJetGauge.lean:138、New/ThetaLift/Chain/SchurJetGauge.lean:197}
