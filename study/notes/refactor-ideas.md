@@ -1128,3 +1128,4 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 - 存在なのは、実質、数一つ：補題 `exists_lowerChainUpTo_poincareAt_eq` は Θ_ψ(𝒫φ) = c₀·res(θ_ψ(Φ_ψ)φ) で、Φ_ψ = `seesawDatum ϑ` は定義されたテンソル。定理の「∃ Ψ」は、決まったテンソル c⁻¹c₀Φ_ψ を、真空の平行移動の座標で書いただけ。c₀ は、無限素点の積分でできた数だが、Lean では何段かの存在（線形形式 l、積分を切る関数 β）から取り出している。c は一意でもない（条件を保つ有理数倍の自由がある）。
 - 案：述語「c はシーソーの定数である」（∀ ϑ, ∃ Ψ, IsChainDatum ϑ Ψ ∧ ∀ φ, lowerChain ϑ (𝒫 φ) = c • compositeLift ϑ Ψ φ。名前は主張から付ける）を置き、`seesawConst`・`scaledInclusion`・`projectedPoincare`・`normalizedPoincare` を、c を引数に取る形にする。定理 A(a)・A(b) は「この述語を満たす、どの c ≠ 0 でも」の形。主不等式の証明の頭で `obtain ⟨c, hc⟩ := seesaw_identity …` として使う。主不等式の主張には写像が出ないので、外から見える主張は変わらない。定理 B・定理 C は c を知らないので、触らない。
 - 順序：`NormalizedPoincare.lean` に触るので、候補 109（三段）の後。
+- 2026-12-02（同じ日）：人が決めた：コードは、いったん置く（依頼しない）。文書には、定理の後に「存在なのは c 一つ、**c** は c から決まる」の解釈を足した。

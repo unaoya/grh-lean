@@ -654,6 +654,18 @@ $g \in G_\infty(Y_0)$、$t \in V_0^{\vee}$ とする。定数 $c \in \mathbb{C}^
   \Theta_\psi\bigl(\mathcal{P}_{g,t}\,\varphi\bigr) \;=\; c\cdot\mathrm{L}_{\psi,\mathbf{c}}(\varphi) .
 \]
 \end{theorem}
+\begin{interpretation}[存在なのは、定数 $c$ 一つ。$\mathbf{c}$ は $c$ から決まる]\label{int:cdet}
+定理は「$c$ があって、$\psi$ ごとに $\mathbf{c}$ があって」の形だが、動いているのは $c$ だけである。証明（補題~\ref{lem:ss-pre}）が出すのは
+\[
+  \Theta_\psi(\mathcal{P}_{g,t}\,\varphi) \;=\; c_0\cdot\mathrm{res}\bigl(\theta_\psi(\Phi_\psi)\,\varphi\bigr)
+\]
+で、$\Phi_\psi$ は、$\psi$ ごとに定義されたテンソル（定義~\ref{def:ss-datum}）、$c_0$ は、無限素点の積分でできた数である。$c$ を決めると、$\mathbf{c}$ の糊付けしたテンソルは
+\[
+  \sum_{\mathbf{x}}\mathbf{c}(\mathbf{x})\bigotimes_{i \le \varrho}\mathrm{Gl}_i\bigl(\phi_{\mathbf{x},2i} \otimes \phi_{\mathbf{x},2i+1}\bigr) \;=\; c^{-1}c_0\,\Phi_\psi
+\]
+と決まる。$\mathbf{c}$ が存在の形なのは、このテンソルを真空の平行移動で書く座標が、一通りでないからにすぎない。$c$ のほうは、等式からは決まらない（$c$ を変えると、$\mathbf{c}$ が $c^{-1}$ 倍で変わる）。$\mathrm{Ch}_\psi$ の条件を保つ範囲で、取り方に自由がある。
+\end{interpretation}
+
 \subsection{シーソーの定数と、二つの定理で使う形}\label{sec:css}
 
 \noindent\textbf{Lean のファイル}：\src{New/UpperBound/ProjectedPoincare.lean}。
