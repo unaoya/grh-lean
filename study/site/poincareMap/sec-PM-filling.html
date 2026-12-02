@@ -13,8 +13,8 @@
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L52"><code>Filling</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L521"><code>Filling.IsAdmissible</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/General/Groups/BesselGroups.lean#L42"><code>Shape</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L52"><span class="src">New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:52</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L521"><span class="src">New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:521</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/General/Groups/BesselGroups.lean#L42"><span class="src">Lib/General/Groups/BesselGroups.lean:42</span></a></p>
 <p><span class="math inline">\(E\)</span> を CM 体（無限素点の数 <span class="math inline">\(f\)</span>、根判別式 <span class="math inline">\(\mathrm{rd}_E\)</span>）、<span class="math inline">\(\mathfrak{s}\)</span> を形（数 <span class="math inline">\(\varrho\)</span>、<span class="math inline">\(k\)</span>。<span class="math inline">\(n = \varrho + 1\)</span>）とする。<strong>充填データ</strong> <span class="math inline">\(S\)</span> は、次の組である。</p>
 <ul>
-<li><p>素数 <span class="math inline">\(N\)</span> と、<span class="math inline">\(\pi\bar\pi = N\)</span> となる有限イデール <span class="math inline">\(\pi\)</span>。<span class="math inline">\(N\)</span> は <span class="math inline">\(E\)</span> で分裂する。</p></li>
-<li><p>二つの素数 <span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span>（<span class="math inline">\(N\)</span> と異なる。<span class="math inline">\(M = p_0p_1\)</span>）と、それぞれの上の、選んだ素点の集合（個数は <span class="math inline">\(f\)</span>。共役は選ばない）。</p></li>
+<li><p>素数 <span class="math inline">\(p_N\)</span> と、<span class="math inline">\(\pi\bar\pi = p_N\)</span> となる有限イデール <span class="math inline">\(\pi\)</span>。<span class="math inline">\(p_N\)</span> は <span class="math inline">\(E\)</span> で分裂する。</p></li>
+<li><p>二つの素数 <span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span>（<span class="math inline">\(p_N\)</span> と異なる。<span class="math inline">\(M = p_0p_1\)</span>）と、それぞれの上の、選んだ素点の集合（個数は <span class="math inline">\(f\)</span>。共役は選ばない）。</p></li>
 <li><p>実数 <span class="math inline">\(b\)</span>（大きさを、その冪で測る数）。</p></li>
 <li><p>定値のユニタリ群 <span class="math inline">\(U(X_0)\)</span>（階数 <span class="math inline">\(k\)</span>）のレベル（自由：有理点と、どの共役も、自明にしか交わらない）。</p></li>
 <li><p>各無限素点 <span class="math inline">\(v\)</span> での、ベッセル系（<span class="math inline">\(b\)</span> についての）と、重さ <span class="math inline">\(\kappa_v\)</span>。</p></li>
@@ -47,8 +47,8 @@
 <td style="text-align: left;"><span class="math inline">\(1 \le |\kappa_v| \le b^{23}\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><span class="math inline">\(N\)</span> と <span class="math inline">\(b\)</span>、<span class="math inline">\(\varrho\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(5 \le N \le b^{60(\varrho + 1)}\)</span>、<span class="math inline">\(\ (N^k/b)^f \le\)</span>（格子の安定化群の指数）</td>
+<td style="text-align: left;"><span class="math inline">\(p_N\)</span> と <span class="math inline">\(b\)</span>、<span class="math inline">\(\varrho\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5 \le p_N \le b^{60(\varrho + 1)}\)</span>、<span class="math inline">\(\ (p_N^k/b)^f \le\)</span>（格子の安定化群の指数）</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\varrho\)</span> と <span class="math inline">\(b\)</span></td>

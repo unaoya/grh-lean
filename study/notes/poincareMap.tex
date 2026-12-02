@@ -96,8 +96,8 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 \leanhead{\lean{Filling}、\lean{Filling.IsAdmissible}、\lean{Shape}}{New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:52、New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:521、Lib/General/Groups/BesselGroups.lean:42}
 $E$ を CM 体（無限素点の数 $f$、根判別式 $\mathrm{rd}_E$）、$\mathfrak{s}$ を形（数 $\varrho$、$k$。$n = \varrho + 1$）とする。\textbf{充填データ} $S$ は、次の組である。
 \begin{itemize}[nosep]
-\item 素数 $N$ と、$\pi\bar\pi = N$ となる有限イデール $\pi$。$N$ は $E$ で分裂する。
-\item 二つの素数 $p_0$、$p_1$（$N$ と異なる。$M = p_0p_1$）と、それぞれの上の、選んだ素点の集合（個数は $f$。共役は選ばない）。
+\item 素数 $p_N$ と、$\pi\bar\pi = p_N$ となる有限イデール $\pi$。$p_N$ は $E$ で分裂する。
+\item 二つの素数 $p_0$、$p_1$（$p_N$ と異なる。$M = p_0p_1$）と、それぞれの上の、選んだ素点の集合（個数は $f$。共役は選ばない）。
 \item 実数 $b$（大きさを、その冪で測る数）。
 \item 定値のユニタリ群 $U(X_0)$（階数 $k$）のレベル（自由：有理点と、どの共役も、自明にしか交わらない）。
 \item 各無限素点 $v$ での、ベッセル系（$b$ についての）と、重さ $\kappa_v$。
@@ -113,7 +113,7 @@ $E$ を CM 体（無限素点の数 $f$、根判別式 $\mathrm{rd}_E$）、$\ma
 レベルの素数と $b$ & $b^{10} \le p_i \le b^{11}$、$\ b^{19} \le M \le b^{23}$ \\
 体と $b$ & $(200\,f\,k\,\mathrm{rd}_E)^{1000} \le b$、$\ f \le b/1000$、$\ \mathrm{rd}_E \le b$、$\ |\varpi|_v \le b$ \\
 重さと $b$ & $1 \le |\kappa_v| \le b^{23}$ \\
-$N$ と $b$、$\varrho$ & $5 \le N \le b^{60(\varrho + 1)}$、$\ (N^k/b)^f \le$（格子の安定化群の指数） \\
+$p_N$ と $b$、$\varrho$ & $5 \le p_N \le b^{60(\varrho + 1)}$、$\ (p_N^k/b)^f \le$（格子の安定化群の指数） \\
 $\varrho$ と $b$ & $10^5 \le \varrho$、$\ 2^{-\varrho} \le b^{-6}$、$\ \varrho + 1 \le b$ \\
 $\varrho$ と $k$ & $1000(2\varrho + 2)^9 \le k$、$\ (\varrho + 1)^7 \le k$、$\ k \le f$、$\ k \le b$ \\
 二次モーメントの比 & $b^{11kf}\,\mathcal{D}_{\mathrm{id}} \le \mathcal{D}_{\mathrm{main}} \le (M/b^6)^{kf}\,\mathcal{D}_{\mathrm{id}}$ \\
@@ -208,8 +208,8 @@ $S$、$\rho$、$P$ を、定理~\ref{thm:PM-isometry} のとおりとする（$g
 
 \begin{interpretation}[書いていて分かったこと]\label{int:PM-notes}
 \begin{itemize}[leftmargin=*,nosep]
-\item 充填データには、$m$ という数は無いが、形の数 $\varrho$ がある。データへの当てはめでは $m = 2\varrho + 2$ なので、条件 $2^{-\varrho} \le b^{-6}$、$1000(2\varrho + 2)^9 \le k$、$N \le b^{60(\varrho + 1)}$ は、$m$ についての条件になる：$m$ は $\log b$ の定数倍以上、$k \ge 1000\,m^9$、$N \le b^{30m}$。どれも、$m$ を下から、または、ほかの数を $m$ に比べて大きく、という向きで、$m$ を上から抑える条件は無い（当てはめの所は、確かめていない）。
-\item 素数 $N$ が、充填データに入っている。源の形式がレベル $N$ であること（$X_0 \oplus Ez$ の格子の取り方）によるらしいが、役目は読んでいない。主不等式の文書で見たとおり、$N$ は $b^{22m}$ の大きさに取る数なので、$N \le b^{60(\varrho + 1)} = b^{30m}$ は、それと、つじつまが合う。
+\item 充填データには、$m$ という数は無いが、形の数 $\varrho$ がある。データへの当てはめでは $m = 2\varrho + 2$ なので、条件 $2^{-\varrho} \le b^{-6}$、$1000(2\varrho + 2)^9 \le k$、$p_N \le b^{60(\varrho + 1)}$ は、$m$ についての条件になる：$m$ は $\log b$ の定数倍以上、$k \ge 1000\,m^9$、$p_N \le b^{30m}$。どれも、$m$ を下から、または、ほかの数を $m$ に比べて大きく、という向きで、$m$ を上から抑える条件は無い（当てはめの所は、確かめていない）。
+\item 素数 $p_N$ が、充填データに入っている。源の形式がレベル $p_N$ であること（$X_0 \oplus Ez$ の格子の取り方）によるらしいが、役目は読んでいない。主不等式の文書で見たとおり、$p_N$ は $b^{22m}$ の大きさに取る数なので、$p_N \le b^{60(\varrho + 1)} = b^{30m}$ は、それと、つじつまが合う。
 \item 出口の定理二つは、ポアンカレ写像そのものではなく、「振幅の区画を持つ $(\rho, P)$」についての主張である。主題は、振幅の和 $A(c, s, c')$ の評価で、保型形式の空間は、展開の一段でしか出てこない。
 \end{itemize}
 \end{interpretation}

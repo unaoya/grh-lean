@@ -327,7 +327,7 @@ $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき�
   \item b-places $\Phi_b \subset \Phi$：どの元も $\equiv -1 \pmod{q_0}$、$\#\Phi_a \le \#\Phi_b\cdot\log b$、かつ素数 $\ell \le (r+1-m)\cdot 5r$ について疎（\lean{IsSparse}）。
   \item 重み $\kappa : \Phi \to \mathbb{N}$：$\kappa(\tau) = b$（$\tau \in \Phi_b$）、$a/x_1$（それ以外）。
   \item 素数 $p_0 \ne p_1$：$\equiv 1 \pmod{q_2^2}$（$q_2 = (q_0 d)^{s+6}$）、$[b^{10}, b^{11}]$ の中、$p_0p_1 = \alpha\bar\alpha$ となる $\alpha \in \mathcal{O}_K$。
-  \item 素数 $N$：$\equiv 1 \pmod{q_2^2}$、$\log N \in [\log N_-, \log N_- + \sqrt{\log b}]$（$N_-$ は $\kappa$、$m$、$p_0p_1$、$E$ の判別式、$b$ から決まる下限）、$N = \beta\bar\beta$ となる $\beta \in \mathcal{O}_E$。
+  \item 素数 $p_N$：$\equiv 1 \pmod{q_2^2}$、$\log p_N \in [\log p_N^-, \log p_N^- + \sqrt{\log b}]$（$p_N^-$ は $\kappa$、$m$、$p_0p_1$、$E$ の判別式、$b$ から決まる下限）、$p_N = \beta\bar\beta$ となる $\beta \in \mathcal{O}_E$。
 \end{enumerate}
 \end{definition}
 構造体 \lean{New.Data P}（フィールド \lean{natX}、\lean{natX₁}、\lean{natB}、\lean{m}、\lean{r}、\lean{towerExp}、\lean{bPlaces}、\lean{weight}、\lean{levelPrime}、\lean{piMBar}、\lean{N}、\lean{piN} と、その条件）。
@@ -590,7 +590,7 @@ $0 < \varepsilon < 1/100$ とする。十分大きいどの整数 $x$ にも、�
 \end{proposition}
 
 \begin{remark}[構成]
-ファイルの冒頭の説明による。スケール、$m$、$r$、$s$、体 $E$ は $x$ から上のとおり決まる。b-places は $-g^e$（$g = 1 + 3l_0q_0$、$e$ は \textbf{Behrend 型の集合}。\lean{behrendExponents_spec}、Shapira 2006）の形の素点。素数 $p_0, p_1, N$ は算術級数の素数の窓（\lean{exists_prime_modEq_one_log_mem}、\textbf{ジーゲル–ウォルフィッツの定理}の帰結）から、$p_0p_1 = \alpha\bar\alpha$ の $\alpha$ は $K$ の類群での鳩の巣論法から、$N = \beta\bar\beta$ の $\beta$ は二平方和の議論から得る。定数が実効的でなくても、十分大きい $x$ での存在だけを使うので差し支えない。
+ファイルの冒頭の説明による。スケール、$m$、$r$、$s$、体 $E$ は $x$ から上のとおり決まる。b-places は $-g^e$（$g = 1 + 3l_0q_0$、$e$ は \textbf{Behrend 型の集合}。\lean{behrendExponents_spec}、Shapira 2006）の形の素点。素数 $p_0, p_1, p_N$ は算術級数の素数の窓（\lean{exists_prime_modEq_one_log_mem}、\textbf{ジーゲル–ウォルフィッツの定理}の帰結）から、$p_0p_1 = \alpha\bar\alpha$ の $\alpha$ は $K$ の類群での鳩の巣論法から、$p_N = \beta\bar\beta$ の $\beta$ は二平方和の議論から得る。定数が実効的でなくても、十分大きい $x$ での存在だけを使うので差し支えない。
 \end{remark}
 
 \begin{corollary}[]\label{cor:scales}
@@ -916,7 +916,7 @@ compact 版（\src{grh-compact/}）も同じ骨格だが、
   \item 補題~\ref{lem:polar} の留数の式の導き方、定理~\ref{thm:pnt} のタウバー型の証明。
   \item 命題~\ref{prop:exists} の構成の細部（Behrend 型の集合、素数の窓、類群）。
   \item 補題~\ref{lem:landau} と補題~\ref{lem:choose-d} の証明。
-  \item 定理~\ref{thm:star}（主不等式）の証明。b-places が疎であること、$N$ の窓の狭さなど、データの条件がどこで要るか。
+  \item 定理~\ref{thm:star}（主不等式）の証明。b-places が疎であること、$p_N$ の窓の狭さなど、データの条件がどこで要るか。
 \end{itemize}
 
 \end{document}

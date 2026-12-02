@@ -102,7 +102,7 @@ $d$、$n$ & 目標の次元 $d = \dim\mathcal{T}$、作る族の個数 \\
 $u$ & 誤差の単位 $u = f\,a\,(\log b)^3$ \\
 $L$ & $L = f\,a\,(\log b)^4 = u\log b$ \\
 $\mathcal{B}$ & $\mathcal{B} = u/(mk)$ \\
-$\mathcal{P}_{\mathrm{ns}}$、$N$ & 利得のある素数：$x_1$ より小さい非分裂の素数の集合と、レベルの素数 \\
+$\mathcal{P}_{\mathrm{ns}}$、$p_N$ & 利得のある素数：$x_1$ より小さい非分裂の素数の集合と、レベルの素数 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -134,21 +134,21 @@ $\mathcal{P}_{\mathrm{ns}}$、$N$ & 利得のある素数：$x_1$ より小さ�
 \item \textbf{$m$ だけが、$\mathrm{rem}$ と独立である。}$m$ は、テータ持ち上げを繰り返す回数で、$\mathrm{rem}$ の定義には現れない（$\mathrm{rem}$ は、$x$、$x_1$、パラメータ $q_0$、$d$ と、素点の個数、$a$ だけで決まる。補題~\ref{lem:MI-remeq}）。主不等式は「$m$ 倍しても、まだ右辺以下」と言うので、$m$ を大きく取れるほど、$\mathrm{rem}$ の評価は強くなる。
 \item \textbf{しかし、$m$ は、いくらでも大きくできるわけではない。}持ち上げを繰り返すこと自体は、何回でもできる。制約は、誤差の側から来る：誤差の中に、$m^2$ に比例するもの（大きさ $f\,m^2\,b$）があり、許される誤差は $f\,a = f\,x\,b$ の大きさなので、$m^2 \lesssim x = a/b$。つまり、$m$ は $\sqrt{x} = \sqrt{a/b}$ の程度までしか取れない（$a = xb$ なので、$x$ は $a/b$。$m$ は、その平方根まで）。
 \item \textbf{主不等式は、「$m$ が $\sqrt{x}$ の程度でも、成り立つ」と言っている。}これで、$\mathrm{rem}$ の相対的な大きさが $x^{-1/2}$ の程度になり、後の議論（片側の評価から、零点が無いこと）に使える。
-\item \textbf{許容されるデータの条件は、そのためにある。}$m \approx \sqrt{x}$ という、ぎりぎりの設定で、定理 A・B・C の準備が、全部、整うように、ほかの数（$r$、$k$、$t$、$f$、$b$、$x_1$、レベルの素数 $M$、$N$）の大きさを決めてある。
-\item \textbf{$m^2 \lesssim x$ の制約が効く所}（いま分かっている範囲。\ref{sec:MI-origins}）：定理 A の側では、レベルの素数 $N$ での指数（$N$ は、$m$ 本の持ち上げの、無限素点での大きさの超過を払うために、$b^{22m}$ の大きさに取ってあり、そこでの損が $m^2$ に比例する）。定理 C の側では、比較作用素の分母（持ち上げ一本の分母の指数が $m$ に比例し、それが $m$ 本）。定理 B からは、$m$ を上から抑える制約は来ない。
+\item \textbf{許容されるデータの条件は、そのためにある。}$m \approx \sqrt{x}$ という、ぎりぎりの設定で、定理 A・B・C の準備が、全部、整うように、ほかの数（$r$、$k$、$t$、$f$、$b$、$x_1$、レベルの素数 $M$、$p_N$）の大きさを決めてある。
+\item \textbf{$m^2 \lesssim x$ の制約が効く所}（いま分かっている範囲。\ref{sec:MI-origins}）：定理 A の側では、レベルの素数 $p_N$ での指数（$p_N$ は、$m$ 本の持ち上げの、無限素点での大きさの超過を払うために、$b^{22m}$ の大きさに取ってあり、そこでの損が $m^2$ に比例する）。定理 C の側では、比較作用素の分母（持ち上げ一本の分母の指数が $m$ に比例し、それが $m$ 本）。定理 B からは、$m$ を上から抑える制約は来ない。
 \begin{center}\small
 \begin{tabular}{@{}p{0.1\linewidth}p{0.8\linewidth}@{}}
 \toprule
 定理 & $m^2$ の制約が効く所 \\
 \midrule
-A & レベルの素数 $N$ での指数（$\mathrm{err}_N\log N \approx 44\,f\,m^2\,b\log b$） \\
-B & 上からの制約は無い。仮定には、$\varrho = (m - 2)/2$ を通して、$m$ の下からの条件（$2^{-\varrho} \le b^{-6}$）と、$1000\,m^9 \le k$、$N \le b^{30m}$ が入る（充填データの条件。当てはめの所は確かめていない） \\
+A & レベルの素数 $p_N$ での指数（$\mathrm{err}_{p_N}\log p_N \approx 44\,f\,m^2\,b\log b$） \\
+B & 上からの制約は無い。仮定には、$\varrho = (m - 2)/2$ を通して、$m$ の下からの条件（$2^{-\varrho} \le b^{-6}$）と、$1000\,m^9 \le k$、$p_N \le b^{30m}$ が入る（充填データの条件。当てはめの所は確かめていない） \\
 C & 比較作用素の分母（$m$ 本ぶんで、$f\,m^2\,b\log b$ の定数倍） \\
 \bottomrule
 \end{tabular}
 \end{center}
 確かめたのは、この二つである。ほかに、$m^2$ に比例する誤差が隠れていないかは、丸めを外さないと分からない（定理 A(a) の合成持ち上げの誤差 $E_{\mathrm{comp}}$、良いひねりの分母の和は、中を見ていない）。
-\item \textbf{打ち消し合う量が、いくつもある。}主な量 $\mathrm{main}$（上界と下界の間）、利得（大きさと指数の間）、無限素点での超過（持ち上げ $m$ 本と、レベル $N$ の間）、そして $f$、$a$、$b$（$\mathrm{rem}$ と右辺の間）。主不等式が成り立つのは、これらが、ちょうど打ち消すように、データを設定できるからである。\textbf{打ち消しには、二種類ある。}構造から、自動的に起きるもの（$\mathrm{main}$、利得、$f$・$a$・$b$）と、データの大きさを合わせて、起こすもの（無限素点での超過：$\log N \approx m\log(\bar\kappa M\,\mathrm{rd}_E/2\pi)$ と、$N$ を選ぶ）。後者の代償が、$N$ での、$m^2$ に比例する誤差である。打ち消した後に残る誤差が、$m^2 \lesssim x$ の制約を作る。
+\item \textbf{打ち消し合う量が、いくつもある。}主な量 $\mathrm{main}$（上界と下界の間）、利得（大きさと指数の間）、無限素点での超過（持ち上げ $m$ 本と、レベル $p_N$ の間）、そして $f$、$a$、$b$（$\mathrm{rem}$ と右辺の間）。主不等式が成り立つのは、これらが、ちょうど打ち消すように、データを設定できるからである。\textbf{打ち消しには、二種類ある。}構造から、自動的に起きるもの（$\mathrm{main}$、利得、$f$・$a$・$b$）と、データの大きさを合わせて、起こすもの（無限素点での超過：$\log p_N \approx m\log(\bar\kappa M\,\mathrm{rd}_E/2\pi)$ と、$p_N$ を選ぶ）。後者の代償が、$p_N$ での、$m^2$ に比例する誤差である。打ち消した後に残る誤差が、$m^2 \lesssim x$ の制約を作る。
 \end{enumerate}
 \end{interpretation}
 
@@ -216,7 +216,7 @@ $\Phi_a$、$\Phi_b$ を、$a$ の素点、$b$ の素点の集合とすると
 \end{center}
 ここで
 \[
-  G = \sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p,\qquad \hat{G} = \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}g_p\log p
+  G = \sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p,\qquad \hat{G} = \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}g_p\log p
 \]
 （$\mathrm{gain}_p$ は利得、$g_p \in \mathbb{Z}$ は、それを整数に丸めた、割り切れる指数）。ほかに、目標の次元 $d > 0$（\lean{targetDim_pos}）と、$\mathrm{main} \ge 0$（\lean{mainAmount_nonneg}）を使う。
 
@@ -241,7 +241,7 @@ $\Phi_a$、$\Phi_b$ を、$a$ の素点、$b$ の素点の集合とすると
 \toprule
 記号 & 意味 \\
 \midrule
-$\mathcal{A}_X$、$\mathcal{A}_X^{\mathrm{ram}}$ & 源の保型形式の空間（$X_0$ の上、レベル $N$）と、その部分空間（分岐した源の形式：$N$ の上の各素点での、巡回的な平均が消えるもの） \\
+$\mathcal{A}_X$、$\mathcal{A}_X^{\mathrm{ram}}$ & 源の保型形式の空間（$X_0$ の上、レベル $p_N$）と、その部分空間（分岐した源の形式：$p_N$ の上の各素点での、巡回的な平均が消えるもの） \\
 $\mathcal{A}(Y_0)$ & $Y_0$ の上の保型形式の空間（型 $\kappa_W$、選んだレベル） \\
 $\bar{\mathsf G}$ & 有限群 $\prod_wGL_r(k_w)$（$w$ は、レベルの二つの素数 $p_0$、$p_1$ の上の、選んだ素点）。$\mathcal{A}(Y_0)$ に、ユニタリに働く（$\rho$） \\
 $e_0$ & $\bar{\mathsf G}$ の群環の、中心的な冪等元。$\rho(e_0)$ は直交射影 \\
@@ -354,13 +354,13 @@ $\Gamma = \bar{\mathsf G}$、$T = \mathcal{A}(Y_0)$、$\mathrm{pr}_0 = \rho(e_0)
 \[
   \#t\cdot\dim\mathcal{A}_X \;\le\; \frac52\Bigl(1 + \log\frac{b^2}{2}\Bigr)d,\qquad \Bigl(1 - \frac{2}{b^2}\Bigr)d \;\le\; \dim\sum_{s \in t}\mathcal{P}_s(\mathcal{A}_X) .
 \]
-\item \textbf{源を、分岐した形式に制限する}。補題~\ref{lem:B-restrict} で、損は $\#t\cdot\bigl(\dim\mathcal{A}_X - \dim\mathcal{A}_X^{\mathrm{ram}}\bigr)$ 以下。余次元は $\tfrac{f}{N - 1}\dim\mathcal{A}_X$ 以下（\lean{Data.le_finrank_ramifiedSourceForm}）なので、3 と合わせて、損は $\tfrac{f}{N-1}\cdot\tfrac52(1 + \log\tfrac{b^2}{2})\,d$ 以下。
+\item \textbf{源を、分岐した形式に制限する}。補題~\ref{lem:B-restrict} で、損は $\#t\cdot\bigl(\dim\mathcal{A}_X - \dim\mathcal{A}_X^{\mathrm{ram}}\bigr)$ 以下。余次元は $\tfrac{f}{p_N - 1}\dim\mathcal{A}_X$ 以下（\lean{Data.le_finrank_ramifiedSourceForm}）なので、3 と合わせて、損は $\tfrac{f}{p_N-1}\cdot\tfrac52(1 + \log\tfrac{b^2}{2})\,d$ 以下。
 \end{enumerate}
 定理~\ref{thm:B} の二つの数は、ここから、丸めて出る：
 \[
-  \frac52\Bigl(1 + \log\frac{b^2}{2}\Bigr) \le 5\log(1 + 2b^2),\qquad \frac{2}{b^2} + \frac{f}{N - 1}\cdot5\log(1 + 2b^2) \;\le\; \frac{2}{b^2} + \frac{2}{b^2} = \frac{4}{b^2}
+  \frac52\Bigl(1 + \log\frac{b^2}{2}\Bigr) \le 5\log(1 + 2b^2),\qquad \frac{2}{b^2} + \frac{f}{p_N - 1}\cdot5\log(1 + 2b^2) \;\le\; \frac{2}{b^2} + \frac{2}{b^2} = \frac{4}{b^2}
 \]
-（$\tfrac{f}{N-1} \le b^{-8}$ を使う）。一つめの不等式は、$\dim\mathcal{A}_X^{\mathrm{ram}} \le \dim\mathcal{A}_X$ で弱めた形で渡している。
+（$\tfrac{f}{p_N-1} \le b^{-8}$ を使う）。一つめの不等式は、$\dim\mathcal{A}_X^{\mathrm{ram}} \le \dim\mathcal{A}_X$ で弱めた形で渡している。
 
 \begin{interpretation}[丸めについて]\label{int:B-rounding}
 丸める前の量は、次のとおりである（調査の報告による）。
@@ -390,9 +390,9 @@ $\Gamma = \bar{\mathsf G}$、$T = \mathcal{A}(Y_0)$、$\mathrm{pr}_0 = \rho(e_0)
 （定理~\ref{thm:B-one}、定理~\ref{thm:B-few}、補題~\ref{lem:B-restrict} を、この順につなぐ。）
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{仮定は三つの数}：ほぼ等長の誤差、二次モーメントの誤差（どちらも $\varepsilon$ 以下であればよい）、$U$ の余次元。結論の二つの数は、それらの式である。
-\item \textbf{データへの当てはめ}は、仮定を埋めることだけである：$\Gamma = \bar{\mathsf G}$、$T_0 = \mathcal{T}$、$B = P$、$U = \mathcal{A}_X^{\mathrm{ram}}$、ほぼ等長の誤差 $5b^{-4}$（定理~\ref{thm:B-isometry}）、二次モーメントの誤差 $6b^{-4}$（定理~\ref{thm:B-moment}）、余次元 $\le \tfrac{f}{N-1}\dim\mathcal{A}_X$。$\varepsilon = 6b^{-4}$ と取れば
+\item \textbf{データへの当てはめ}は、仮定を埋めることだけである：$\Gamma = \bar{\mathsf G}$、$T_0 = \mathcal{T}$、$B = P$、$U = \mathcal{A}_X^{\mathrm{ram}}$、ほぼ等長の誤差 $5b^{-4}$（定理~\ref{thm:B-isometry}）、二次モーメントの誤差 $6b^{-4}$（定理~\ref{thm:B-moment}）、余次元 $\le \tfrac{f}{p_N-1}\dim\mathcal{A}_X$。$\varepsilon = 6b^{-4}$ と取れば
 \[
-  \#t\cdot\dim\mathcal{A}_X \le \frac52\Bigl(1 + \log\frac{b^4}{96}\Bigr)d,\qquad \Bigl(1 - \frac{96}{b^4}\Bigr)d - \#t\cdot\frac{f}{N-1}\dim\mathcal{A}_X \;\le\; \dim\sum_{s \in t}\mathcal{P}_s(\mathcal{A}_X^{\mathrm{ram}}) .
+  \#t\cdot\dim\mathcal{A}_X \le \frac52\Bigl(1 + \log\frac{b^4}{96}\Bigr)d,\qquad \Bigl(1 - \frac{96}{b^4}\Bigr)d - \#t\cdot\frac{f}{p_N-1}\dim\mathcal{A}_X \;\le\; \dim\sum_{s \in t}\mathcal{P}_s(\mathcal{A}_X^{\mathrm{ram}}) .
 \]
 \item \textbf{当てはめる場所}は、主不等式の組み立ての所がよい（人が決めた方針：データが現れるのは、最後の組み立てだけ）。そこで初めて、「$b$ がこれだけ大きければ、$16\varepsilon$ と余次元の損が、補助の形式で補える範囲に収まる」という、数の選び方が見える。
 \end{itemize}
@@ -583,11 +583,11 @@ $x^{99} + x^{202}b^2 \le 2x_1^2b^2$ & $x_1 \ge x^{101}$ \\
   e \;\approx\; 3m\cdot f\cdot(b + \cdots)
 \]
 （\lean{M_pow_denominatorExponent_sq_mul_le_exp}、\lean{firstFactorSize_sq_le_exp}。$f(b + \cdots)$ は箱の数の程度、$3m$ は、分解 $V_j = V'' \oplus V^{\circ}$ の片方の階数の程度）。$\log M \approx 21\log b$ なので、丸める前の大きさは、$f\,m\,b\,\log b$ の定数倍。持ち上げが $m$ 本あるので、一次元あたり、$f\,m^2\,b\,\log b$ の定数倍。
-\item \textbf{レベルの素数 $N$ での指数（上界。本当の釣り合い）。}$N$ での損は $\mathrm{err}_N = 2mfb$。レベル $N$ は、データの条件で
+\item \textbf{レベルの素数 $p_N$ での指数（上界。本当の釣り合い）。}$p_N$ での損は $\mathrm{err}_{p_N} = 2mfb$。レベル $p_N$ は、データの条件で
 \[
-  \log N \;\approx\; m\log\bar\kappa + (m - 1)\log\frac{M\,\mathrm{rd}_E}{2\pi} - \tfrac{15}{2}\log b \;\approx\; 22\,m\log b
+  \log p_N \;\approx\; m\log\bar\kappa + (m - 1)\log\frac{M\,\mathrm{rd}_E}{2\pi} - \tfrac{15}{2}\log b \;\approx\; 22\,m\log b
 \]
-と決められている（\lean{logLevelMin}。$\bar\kappa$ は重さの幾何平均、$\mathrm{rd}_E$ は根判別式。$N \approx b^{22m}$）。だから $\mathrm{err}_N\log N \approx 44\,f\,m^2\,b\,\log b$。これが、指数の和 $\sum_p\mathrm{err}_p\log p \le u$ の中に入っている。
+と決められている（\lean{logLevelMin}。$\bar\kappa$ は重さの幾何平均、$\mathrm{rd}_E$ は根判別式。$p_N \approx b^{22m}$）。だから $\mathrm{err}_{p_N}\log p_N \approx 44\,f\,m^2\,b\,\log b$。これが、指数の和 $\sum_p\mathrm{err}_p\log p \le u$ の中に入っている。
 \item \textbf{主な組の、試験形式の乗数（下界。丸めの作りもの）。}上界 $\tfrac{fm}{k}\,b$ の、丸める前の式は
 \[
   12f\log M + 2f\,n\log(2b + n) + 12\,C\,q_1^2,\qquad n = \lceil 6b/k\rceil
@@ -601,20 +601,20 @@ $x^{99} + x^{202}b^2 \le 2x_1^2b^2$ & $x_1 \ge x^{101}$ \\
 
 \begin{interpretation}[$m$ が $\sqrt{x}$ である理由（いま分かっている範囲）]\label{int:MI-sqrt}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{$f\,m^2\,b$ の大きさの誤差が、少なくとも二つある}（上の (a)、(b)）。どちらも、「一つあたり $m$ に比例する費用が、$m$ 個ぶん」という形である：(a) は、持ち上げ一本の比較の分母の指数が $m$ に比例し、持ち上げが $m$ 本。(b) は、$N$ での損が持ち上げの本数 $m$ に比例し、$\log N$ も $m$ に比例する。
+\item \textbf{$f\,m^2\,b$ の大きさの誤差が、少なくとも二つある}（上の (a)、(b)）。どちらも、「一つあたり $m$ に比例する費用が、$m$ 個ぶん」という形である：(a) は、持ち上げ一本の比較の分母の指数が $m$ に比例し、持ち上げが $m$ 本。(b) は、$p_N$ での損が持ち上げの本数 $m$ に比例し、$\log p_N$ も $m$ に比例する。
 \item \textbf{許される誤差は、$fa(\log b)^5 = f\,x\,b\,(\log b)^5$。}$a = xb$ は、長い行の長さである。だから、$m^2\,b$ は、$a = x\,b$ の、$\log b$ の冪倍までしか取れない：$m^2 \lesssim x$。
 \item \textbf{一方、結論は、$m$ が大きいほど強い。}主不等式は $\mathrm{rem} \le fa(\log b)^5/m$。$\mathrm{rem}$ は、$f$ に比例する個数の素点についての和なので、一素点あたりの、素数の和のずれは、$a(\log b)^5/m$ の定数倍以下。素数の和の主項は $a$ の大きさなので、相対的な誤差は $(\log b)^5/m$。
 \item \textbf{合わせると、}$m \approx \sqrt{x}$ が、取れる最大で、相対的な誤差は $x^{-1/2}(\log b)^5$ になる。「$x$ までの素数の和の誤差が、$\sqrt{x}$ の程度」という、リーマン予想の強さの評価に当たる（この読みは、主張の形からの解釈で、主不等式からリーマン予想までの文書の議論と、照らし合わせてはいない）。
-\item \textbf{レベル $N$ が $b^{22m}$ の大きさである理由}（定理 A(a) の、大きさの勘定。主張と、証明の注釈を読んだ）。持ち上げ一本の、長い行（$a$ の素点の、長さ $a$ の行）の大きさは $s_\infty(a) = \log a! + a\log(M/\Omega)$。一方、素数の和の主項は $s_{\mathrm{main}} = a(\log(a/\bar\kappa) + c_1)$。差は
+\item \textbf{レベル $p_N$ が $b^{22m}$ の大きさである理由}（定理 A(a) の、大きさの勘定。主張と、証明の注釈を読んだ）。持ち上げ一本の、長い行（$a$ の素点の、長さ $a$ の行）の大きさは $s_\infty(a) = \log a! + a\log(M/\Omega)$。一方、素数の和の主項は $s_{\mathrm{main}} = a(\log(a/\bar\kappa) + c_1)$。差は
 \[
   s_\infty(a) - s_{\mathrm{main}} \;\le\; a\log\frac{\bar\kappa\,M\,\mathrm{rd}_E}{2\pi} + 1 + \tfrac12\log a
 \]
-（\lean{jetSize_sub_mainPrimeSum_le}。「持ち上げ一本の超過」）。$m$ 本ぶんの超過 $m\,a\log(\bar\kappa M\mathrm{rd}_E/2\pi)$ を、源の形式がレベル $N$ で分岐していることから来る利得 $a\log N$ で打ち消す：
+（\lean{jetSize_sub_mainPrimeSum_le}。「持ち上げ一本の超過」）。$m$ 本ぶんの超過 $m\,a\log(\bar\kappa M\mathrm{rd}_E/2\pi)$ を、源の形式がレベル $p_N$ で分岐していることから来る利得 $a\log p_N$ で打ち消す：
 \[
-  m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr) - a\log N \;\le\; 32\,a\log b
+  m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr) - a\log p_N \;\le\; 32\,a\log b
 \]
-（\lean{mul_jetSize_sub_mainPrimeSum_sub_le}）。そのために、$\log N \approx m\log(\bar\kappa M\mathrm{rd}_E/2\pi)$ と取ってある。つまり、\textbf{$N$ は、$m$ 本の持ち上げの、無限素点での大きさの超過を、一つの素数で払うための数}で、その代わりに、$p = N$ での指数の損が、$m^2$ に比例して出る（上の (b)）。
-\item \textbf{まだ分からないこと。}(a) で、分解の片方の階数が $3m$ の程度になる理由。(b) で、$N$ での損が $2mfb$ である理由（定理 A の文書の、$p = N$ の節は、まだ書いていない）。超過 $a\log(\bar\kappa M\mathrm{rd}_E/2\pi)$ が、なぜ出るのか（$M$ は、レベルの二つの素数の積。$s_\infty$ の中の $\log(M/\Omega)$ から来る）。
+（\lean{mul_jetSize_sub_mainPrimeSum_sub_le}）。そのために、$\log p_N \approx m\log(\bar\kappa M\mathrm{rd}_E/2\pi)$ と取ってある。つまり、\textbf{$p_N$ は、$m$ 本の持ち上げの、無限素点での大きさの超過を、一つの素数で払うための数}で、その代わりに、$p = p_N$ での指数の損が、$m^2$ に比例して出る（上の (b)）。
+\item \textbf{まだ分からないこと。}(a) で、分解の片方の階数が $3m$ の程度になる理由。(b) で、$p_N$ での損が $2mfb$ である理由（定理 A の文書の、$p = p_N$ の節は、まだ書いていない）。超過 $a\log(\bar\kappa M\mathrm{rd}_E/2\pi)$ が、なぜ出るのか（$M$ は、レベルの二つの素数の積。$s_\infty$ の中の $\log(M/\Omega)$ から来る）。
 \end{itemize}
 \end{interpretation}
 
@@ -633,7 +633,7 @@ $x^{99} + x^{202}b^2 \le 2x_1^2b^2$ & $x_1 \ge x^{101}$ \\
 
 \begin{interpretation}[書いていて分かったこと（この章）]\label{int:MI-notes2}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{見かけの釣り合いは三つ、確かめた本当の釣り合いは二つ。}主不等式の証明の中で、冪がちょうど釣り合う不等式は三つあるが、出どころを読むと、一つは丸めの作りもの、一つは予算の割り振りだった。本当に $f\,m^2\,b$ の大きさなのは、比較作用素の分母と、レベルの素数 $N$ での指数（後者は、主不等式の証明の中には見えず、入力の側の丸めの中に隠れている）。
+\item \textbf{見かけの釣り合いは三つ、確かめた本当の釣り合いは二つ。}主不等式の証明の中で、冪がちょうど釣り合う不等式は三つあるが、出どころを読むと、一つは丸めの作りもの、一つは予算の割り振りだった。本当に $f\,m^2\,b$ の大きさなのは、比較作用素の分母と、レベルの素数 $p_N$ での指数（後者は、主不等式の証明の中には見えず、入力の側の丸めの中に隠れている）。
 \item \textbf{丸めた数を見て、釣り合いを論じるのは危ない。}丸めた上界 $\tfrac{fm}{k}b$ は、予算に合うように $m$ を掛けた形になっていて、そこから「$m^2 \lesssim x$ が要る」と読むと、間違う。丸める前の式まで戻って、初めて分かる。
 \item \textbf{丸めた形で、いちばん大きい誤差は、指数の項 $4I = 40\log(1 + 2b^2)\,u$}（$\approx 80L$）。下界と上界の側の $8L$ より大きい。ただし、どちらも丸めた後の数なので、本当の大きさの順は、分からない。
 \item \textbf{自動の比べは、便利だが、理由を隠す。}Lean の証明は、「大きさを比べれば分かる」としか言わない。上の (i) のような、ちょうどの釣り合いと、(iii) のような、大きな余裕が、同じ一行で書かれている。丸めを外して、(i) の種類の不等式だけを、名前の付いた仮定として主張に出せば、データの選び方の理由が、主張から読める。

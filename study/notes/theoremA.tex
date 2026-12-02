@@ -104,17 +104,17 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 \[
   \Phi_a = \{\tau \in \Phi : \tau \equiv 1 \bmod q_0\}\quad(\text{a-place の集合}),\qquad \Phi_b \subset \Phi\quad(\text{b-place の集合}) .
 \]
-\item \textbf{数。}自然数 $m$（持ち上げの本数）、$r$、$x$、$b$、実数 $x_1$、素数 $N$（レベル）、$M = p_0p_1$（二つの素数の積）。
+\item \textbf{数。}自然数 $m$（持ち上げの本数）、$r$、$x$、$b$、実数 $x_1$、素数 $p_N$（レベル）、$M = p_0p_1$（二つの素数の積）。
 \[
   k = r + 1 - m,\quad t = 5r,\quad \Delta = 2r^8,\quad a = xb,\quad n_j = k + j(t + 1)\ (j \ge 0) .
 \]
 \item \textbf{重さ。}$w : \Phi \to \mathbb{N}$、$w(\tau) = b$（$\tau \in \Phi_b$）、$w(\tau) = \lfloor a/x_1\rfloor$（$\tau \notin \Phi_b$）。$j \ge 1$ について $w_j(\tau) = w(\tau) + (j + \tfrac12)\Delta$。
-\item \textbf{レベル $N$ の大きさ。}$\bar{w} = \exp\bigl(\tfrac1f\sum_{\tau \in \Phi}\log w(\tau)\bigr)$（重さの幾何平均）、$\mathrm{rd}_E$ を $E$ の根判別式とし、$N_- = \bar{w}^{\,m}\,(M\,\mathrm{rd}_E/2\pi)^{m-1}\,b^{-15/2}$ と置く。$N$ は
+\item \textbf{レベル $p_N$ の大きさ。}$\bar{w} = \exp\bigl(\tfrac1f\sum_{\tau \in \Phi}\log w(\tau)\bigr)$（重さの幾何平均）、$\mathrm{rd}_E$ を $E$ の根判別式とし、$p_N^- = \bar{w}^{\,m}\,(M\,\mathrm{rd}_E/2\pi)^{m-1}\,b^{-15/2}$ と置く。$p_N$ は
 \[
-  \log N_- \;\le\; \log N \;\le\; \log N_- + \sqrt{\log b}
+  \log p_N^- \;\le\; \log p_N \;\le\; \log p_N^- + \sqrt{\log b}
 \]
 を満たす素数である（$D$ の条件の一つ）。
-\item \textbf{整数。}$\pi_N \in \mathcal{O}_E$、$\pi_N\bar\pi_N = N$。$\pi_M \in \mathcal{O}_K$、$\pi_M\bar\pi_M = M$。$P_N = \{w : w \text{ は } E \text{ の素点で } w \mid \pi_N\}$。
+\item \textbf{整数。}$\pi_N \in \mathcal{O}_E$、$\pi_N\bar\pi_N = p_N$。$\pi_M \in \mathcal{O}_K$、$\pi_M\bar\pi_M = M$。$P_N = \{w : w \text{ は } E \text{ の素点で } w \mid \pi_N\}$。
 \end{enumerate}
 \end{definition}
 
@@ -184,10 +184,10 @@ $0 \le j \le m$ とする。
   K_j = \bigl\{g \in G_j : g \text{ は整},\ \ g \equiv 1 \bmod w\ (\forall\,w \mid \pi_M),\ \ (g \text{ の最後の行}) \equiv (0, \dots, 0, 1) \bmod \pi_N\bigr\} .
 \]
 \item \textbf{源の保型形式}の空間：$\mathcal{A}_X = \mathcal{A}(X_0)^{K_0} = \{\varphi \in \mathcal{A}(X_0) : \varphi(gk) = \varphi(g)\ (\forall\,g \in G_0,\ k \in K_0)\}$。
-\item \textbf{分岐した源の保型形式。}$w \in P_N$ ごとに、ノルム $1$ の有限イデール $z_w$ が決まっている：$z_w$ は整、$\{w, \bar{w}\}$ の外で $1$、$w$ を法として位数 $N - 1$。$(R(z_w)\varphi)(g) = \varphi(g\,z_w)$（スカラー行列 $z_w$ による右移動）と置く。
+\item \textbf{分岐した源の保型形式。}$w \in P_N$ ごとに、ノルム $1$ の有限イデール $z_w$ が決まっている：$z_w$ は整、$\{w, \bar{w}\}$ の外で $1$、$w$ を法として位数 $p_N - 1$。$(R(z_w)\varphi)(g) = \varphi(g\,z_w)$（スカラー行列 $z_w$ による右移動）と置く。
 \begin{align*}
-  \mathcal{A}_X^{\mathrm{ram}} &= \Bigl\{\varphi \in \mathcal{A}_X \;:\; \sum_{i=0}^{N-2}R(z_w)^i\varphi = 0\ \ (\forall\,w \in P_N)\Bigr\} \\
-  &= \prod_{w \in P_N}\Bigl(1 - \frac{1}{N-1}\sum_{i=0}^{N-2}R(z_w)^i\Bigr)\,\mathcal{A}_X .
+  \mathcal{A}_X^{\mathrm{ram}} &= \Bigl\{\varphi \in \mathcal{A}_X \;:\; \sum_{i=0}^{p_N-2}R(z_w)^i\varphi = 0\ \ (\forall\,w \in P_N)\Bigr\} \\
+  &= \prod_{w \in P_N}\Bigl(1 - \frac{1}{p_N-1}\sum_{i=0}^{p_N-2}R(z_w)^i\Bigr)\,\mathcal{A}_X .
 \end{align*}
 \item \textbf{ゲージ。}素数 $p$、同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$g \in G_j$、$\xi \in V_j$ について
 \[
@@ -237,8 +237,8 @@ $g \in G_\infty(Y_0)$（$Y_0$ のユニタリ群の実の点）と、線形形�
 \item $\mathcal{P}_{\mathrm{ns}} = \{p \text{ 素数} : p < x_1,\ \chi_K(p) \ne 1\}$。素数 $p$ について、$v_p = \tfrac12$（$p = d$）、$v_p = 1$（$p \ne d$）、$I_p = \{e \ge 1 : e \text{ 奇数}\}$（$\chi_K(p) = -1$）、$I_p = \{e \ge 1\}$（$p = d$）、$I_p = \emptyset$（$\chi_K(p) = 1$）。
 \item 実数 $y$、$\tau \in \Phi$ について $s_p(y, \tau) = v_p\sum_{e \in I_p}\bigl(y/p^e - w(u(-p^e)\tau)\bigr)_+$。
 \item $\mathrm{gain}_p = m\Bigl(\sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_{\tau \in \Phi}s_p(w(\tau), \tau)\Bigr)$。
-\item $\mathrm{err}_p = 2f(\log b)^2\dfrac{a}{p}\,\epsilon_p$（$p \in \mathcal{P}_{\mathrm{ns}}$。$\epsilon_p = m$ if $p \equiv \pm1 \bmod m$、$\epsilon_p = 1$ otherwise）、$\mathrm{err}_N = 2mfb$、ほかの $p$ では $\mathrm{err}_p = 0$。
-\item $g_p = \lfloor\mathrm{gain}_p - \mathrm{err}_p\rfloor \in \mathbb{Z}$。$p \notin \mathcal{P}_{\mathrm{ns}} \cup \{N\}$ では $g_p = 0$。
+\item $\mathrm{err}_p = 2f(\log b)^2\dfrac{a}{p}\,\epsilon_p$（$p \in \mathcal{P}_{\mathrm{ns}}$。$\epsilon_p = m$ if $p \equiv \pm1 \bmod m$、$\epsilon_p = 1$ otherwise）、$\mathrm{err}_{p_N} = 2mfb$、ほかの $p$ では $\mathrm{err}_p = 0$。
+\item $g_p = \lfloor\mathrm{gain}_p - \mathrm{err}_p\rfloor \in \mathbb{Z}$。$p \notin \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}$ では $g_p = 0$。
 \item $c_{\mathrm{ss}} \in \mathbb{C}^\times$ を、シーソー恒等式の定数とする（定義~\ref{def:css}。$\mathcal{P}$ だけで決まる、$0$ でない数）。
 \item $s \in \bar{\mathsf G}$ について、\textbf{目標への写像}：
 \[
@@ -255,7 +255,7 @@ $g \in G_\infty(Y_0)$（$Y_0$ のユニタリ群の実の点）と、線形形�
 \end{itemize}
 二つが打ち消すのは、主不等式の証明の中で、素数についての和を取るときである：$\sum_p(\mathrm{gain}_p - g_p)\log p \le fa(\log b)^3 + b$（\lean{sum_gain_mul_log_sub_sum_gainExponent_mul_log_le}）。
 
-\textbf{前の形。}以前の Lean は、正の有理数 $c_B = \prod_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}p^{-g_p}$ を掛けた写像 $c_B\cdot s\mathfrak{p}$（「正規化したポアンカレ写像」）で、二つの定理を述べていた：$c_B$ を掛けると、大きさは $c_B^2$ 倍になって $\mathrm{gain}_p$ の項が消え、$|c_B|_p = p^{g_p}$ なので、整のままである。あらかじめ打ち消してから述べる形だった。今の形は、打ち消す前の量をそのまま述べ、割り切れる分は、負になりうる指数（定義~\ref{def:index}）で持つ。$c_B$ を掛けた版は、主不等式が使わないので、Lean から消した。
+\textbf{前の形。}以前の Lean は、正の有理数 $c_B = \prod_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}p^{-g_p}$ を掛けた写像 $c_B\cdot s\mathfrak{p}$（「正規化したポアンカレ写像」）で、二つの定理を述べていた：$c_B$ を掛けると、大きさは $c_B^2$ 倍になって $\mathrm{gain}_p$ の項が消え、$|c_B|_p = p^{g_p}$ なので、整のままである。あらかじめ打ち消してから述べる形だった。今の形は、打ち消す前の量をそのまま述べ、割り切れる分は、負になりうる指数（定義~\ref{def:index}）で持つ。$c_B$ を掛けた版は、主不等式が使わないので、Lean から消した。
 
 \textbf{$\#\bar{\mathsf G}$。}$\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0$ の中の $\#\bar{\mathsf G}$ は、$e_0$ の係数の分母を払うためのもので、有限素点の側の事情である。大きさの側では、その分だけ損をしている（補題~\ref{lem:goodproj} の $(\#\bar{\mathsf G})^4$）。$c_{\mathrm{ss}}$ は、$0$ でない複素数というだけなので、同じようには扱えない（解釈~\ref{int:cssuse}）。
 \end{interpretation}
@@ -441,9 +441,9 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ とする。$\math
 定理 A(a) は、無限素点の側で、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ ごとの主張だった。定理 A(b) は、有限素点の側で、$\iota$ ごとの主張である。素点についての和を取るのは、二つの定理を使う側（主不等式）である。
 \end{interpretation}
 
-\textbf{素数についての和（主不等式の証明の中）。}主不等式（\lean{star_inequality}）は、定理 A(b) を、すべての $\iota$ で使い、$e_p = \#t\cdot\dim_{\mathbb{C}}\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p$ と置いて、素数の有限集合 $U \supseteq \mathcal{P}_{\mathrm{ns}} \cup \{N\}$ について
+\textbf{素数についての和（主不等式の証明の中）。}主不等式（\lean{star_inequality}）は、定理 A(b) を、すべての $\iota$ で使い、$e_p = \#t\cdot\dim_{\mathbb{C}}\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p$ と置いて、素数の有限集合 $U \supseteq \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}$ について
 \[
-  \sum_{p \in U}e_p\log p \;\le\; \#t\cdot\dim_{\mathbb{C}}\mathcal{A}_X\cdot fa(\log b)^3 \;-\; n\sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{N\}}g_p\log p
+  \sum_{p \in U}e_p\log p \;\le\; \#t\cdot\dim_{\mathbb{C}}\mathcal{A}_X\cdot fa(\log b)^3 \;-\; n\sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}g_p\log p
 \]
 を出す（$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$。\lean{sum_allowedLoss_mul_log_le}）。これと、定理 A(a) から作る共体積の上界を、定理 C の、符号つきの指数の形（\lean{integral_forms_long_of_signedIndexAtLe}）に渡す。以前の「まとめた形」の定理（指数が $\#t\cdot\dim\mathcal{A}_X^{\mathrm{ram}}\cdot 2fa(\log b)^3$ 以下。$c_B$ を掛けた写像について）は、主不等式が使わないので、Lean から消した。
 
@@ -461,7 +461,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ とする。$\math
 サブゴール & ノルムが $\exp(\sum_jS_j + \cdots)$ 倍以下（定理~\ref{sub:thm:goalA}） & ゲージが $p^{\sum_jr_j}$ 倍以下（定理~\ref{thm:gaugechain}） \\
 行列一つの評価 & jet の大きさ ①（定理~\ref{sub:thm:onekernel}。もとは定理~\ref{thm:jetsize}） & jet の割り切れ方（\ref{sec:Ab-onestep}。もとは定理~\ref{thm:jetdiv}） \\
 足し上げ & 図形の大きさと、行の勘定（補題~\ref{sub:thm:rows}） & 割り切れ方の指数と、$\mathrm{gain}_p$ による評価（定理~\ref{thm:divbound}） \\
-$Y_m$ への制限 & ノルムの上界と、レベル $N$ の計算（定理~\ref{sub:thm:restrict}） & $p \ne N$ ならゲージは増えない（補題~\ref{lem:gaugeres}）。$p = N$ は別の枝 \\
+$Y_m$ への制限 & ノルムの上界と、レベル $p_N$ の計算（定理~\ref{sub:thm:restrict}） & $p \ne p_N$ ならゲージは増えない（補題~\ref{lem:gaugeres}）。$p = p_N$ は別の枝 \\
 合成持ち上げ、糊付けの展開 & \multicolumn{2}{c}{共通（定義~\ref{def:composite}）} \\
 シーソー恒等式 & $\psi = 1$ だけ使う & $p \nmid q_\psi$ のすべての $\psi \in \mathrm{Tw}^{(m)}$ で使う（共通。定理~\ref{thm:seesaw}） \\
 源の形式の取り方 & 値が小さい形式が張る（定理~\ref{thm:span}） & 余長が小さい加群（定理~\ref{thm:localmodule}） \\
@@ -485,7 +485,7 @@ $\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$、$\sum_p(\mathrm{gain}_p - g_p)\l
 \end{center}
 主不等式の証明は、定理 A(a) から「共体積の上界」を、定理 A(b) から、素数ごとの数 $e_p$ と「$\iota$ ごとの、符号つきの指数の上界」を作り、定理 C の仮定として渡す。定理 C の証明は、$\iota$ ごとに、グラム行列式の $\iota$ での大きさを行列の行列式で抑え、$\sigma$ ごとに、共体積で抑え、積公式で合わせる（Lean の \lean{TwistedLattice.covolume_add_index_nonneg_of_signedIndexAtLe}。主張と注釈による）。$\mathrm{main}$、$\mathrm{rem}$、$\sum_p\mathrm{gain}_p\log p$ が素数についての和であるのは、無限素点での上界の\textbf{値}が、そう書かれているということで、定理 A(a) が有限素点の議論をしているわけではない。その $\sum_p\mathrm{gain}_p\log p$ と、定理 A(b) の側の素数ごとの $g_p$ が打ち消すのが、大域の議論の入口で、主不等式の証明の中にある（解釈~\ref{int:cB}）。
 
-定理 A(b) にだけある段が二つある：例外の素数（ヘッケ作用素と、単因子の定理（\ref{sec:elemdiv} 章）。\ref{sec:Ab-exceptional}）と、$p = N$（作用素 $U$ と、格子の比較。\ref{sec:Ab-levelN}）。どちらも、表の「源の形式の取り方」と「行列一つの評価」の中に入る。
+定理 A(b) にだけある段が二つある：例外の素数（ヘッケ作用素と、単因子の定理（\ref{sec:elemdiv} 章）。\ref{sec:Ab-exceptional}）と、$p = p_N$（作用素 $U$ と、格子の比較。\ref{sec:Ab-levelN}）。どちらも、表の「源の形式の取り方」と「行列一つの評価」の中に入る。
 
 \section{上の列の反復持ち上げ（二つの証明に共通）}\label{sec:chain}
 
@@ -555,7 +555,7 @@ $\Theta^X_\Psi = \Theta^X_{1,\Psi}$ と書く。
 \leanhead{\lean{IsWeakChainDatum}}{New/ThetaLift/ColumnLiftData.lean:655}
 $\psi = (\psi, Q) \in \mathrm{Tm}$ について、$\mathrm{Ch}^{\mathrm{w}}_\psi = \{\Psi \in \mathbb{C}^{(\mathrm{Tr})} : \text{(a)〜(d)}\}$。$\mathrm{Ch}^{\mathrm{w}} = \mathrm{Ch}^{\mathrm{w}}_1$ と書く。
 \begin{itemize}[nosep]
-\item[(a)] $\Psi(\mathbf{x}) \ne 0$ なら、すべての $j < m$ で、$\bar\pi_M x_j$ は、$N q_\psi$ と素な素点で整。
+\item[(a)] $\Psi(\mathbf{x}) \ne 0$ なら、すべての $j < m$ で、$\bar\pi_M x_j$ は、$p_N q_\psi$ と素な素点で整。
 \item[(b)] $|\iota(\Psi(\mathbf{x}))|_p \le 1\quad(\forall\,\mathbf{x} \in \mathrm{Tr},\ \forall\,p \nmid q_\psi,\ \forall\,\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p)$。
 \item[(c)] $Q = \emptyset$ なら $\sum_{\mathbf{x} \in \mathrm{Tr}}|\sigma(\Psi(\mathbf{x}))| \le e^{C}\quad(\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})$。$C \in \mathbb{R}$ は、条件の引数で、$\mathrm{Ch}^{\mathrm{w}}_\psi(C)$ と書く。$C$ を書かないときは、$C = x^{60}$。
 \item[(d)] すべての $(k_j)_{j \le m}$、$k_j \in K_j$（$j < m$）、$k_m = 1$ について、$\mathcal{S}_0 \otimes \cdots \otimes \mathcal{S}_{m-1}$ の中で
@@ -617,9 +617,9 @@ $m = 2\varrho + 2$ と書く。$P$ を、$\pi_N$ を割る $E$ の素点の集�
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{糊付け。}$i \le \varrho$ について、二本の持ち上げ $X_{2i} \to X_{2i+1} \to X_{2i+2}$ のシュワルツ関数の組に働く作用素
 \[
-  \mathrm{Gl}_i(\phi \otimes \phi') \;=\; \sum_{y \in (\mathbb{Z}/N)^{n_{2i+1} \times P}} T\bigl(\mathrm{col}(-y/N)\bigr)\phi \;\otimes\; T\bigl(\mathrm{row}(-\bar{y}/N)\bigr)\phi' .
+  \mathrm{Gl}_i(\phi \otimes \phi') \;=\; \sum_{y \in (\mathbb{Z}/p_N)^{n_{2i+1} \times P}} T\bigl(\mathrm{col}(-y/p_N)\bigr)\phi \;\otimes\; T\bigl(\mathrm{row}(-\bar{y}/p_N)\bigr)\phi' .
 \]
-$\mathrm{col}(-y/N)$ は、最後の列が $-y/N$（$P$ の素点で）、ほかは $0$ の $n_{2i+1} \times n_{2i}$ 行列。$\mathrm{row}(-\bar{y}/N)$ は、最後の行が $-\bar{y}/N$（$\bar{P}$ の素点で）、ほかは $0$ の $n_{2i+2} \times n_{2i+1}$ 行列。
+$\mathrm{col}(-y/p_N)$ は、最後の列が $-y/p_N$（$P$ の素点で）、ほかは $0$ の $n_{2i+1} \times n_{2i}$ 行列。$\mathrm{row}(-\bar{y}/p_N)$ は、最後の行が $-\bar{y}/p_N$（$\bar{P}$ の素点で）、ほかは $0$ の $n_{2i+2} \times n_{2i+1}$ 行列。
 \item \textbf{糊付けした反復持ち上げ。}$\psi \in \mathrm{Tm}$、$\mathbf{c} \in \mathbb{C}^{(\mathrm{Tr})}$ について
 \begin{align*}
   \Theta^{X,\mathrm{gl}}_{\psi,\mathbf{c}} &\;=\; \sum_{\mathbf{x} \in \mathrm{Tr}}\mathbf{c}(\mathbf{x})\;\theta_\psi\Bigl(\bigotimes_{i \le \varrho}\mathrm{Gl}_i\bigl(\phi_{\mathbf{x},2i} \otimes \phi_{\mathbf{x},2i+1}\bigr)\Bigr) \\
@@ -630,7 +630,7 @@ $\theta_\psi(\phi_0 \otimes \cdots \otimes \phi_{m-1}) = \theta_{\psi,m-1}(\phi_
 \[
   (\mathrm{res}\,F)(h) \;=\; \prod_{\tau \in \Phi}\tau(\bar\pi_N)^{-n_\tau}\cdot \mathsf{B}\,F\bigl(\mathrm{diag}(h, 1)\bigr)\qquad(h \in G(Y_m)) .
 \]
-$Y_m$ は $X_m$ の最後の基底を除いた定値の空間、$\mathsf{B}$ は整数成分の行列（分岐の行列。$X_m$ の重さのワイル加群から、$Y_m$ の重さのワイル加群へ）、$\pi_N\bar\pi_N = N$、$\sum_\tau n_\tau = \#\Phi_a\cdot a - fm\Delta/2$。
+$Y_m$ は $X_m$ の最後の基底を除いた定値の空間、$\mathsf{B}$ は整数成分の行列（分岐の行列。$X_m$ の重さのワイル加群から、$Y_m$ の重さのワイル加群へ）、$\pi_N\bar\pi_N = p_N$、$\sum_\tau n_\tau = \#\Phi_a\cdot a - fm\Delta/2$。
 \item \textbf{合成持ち上げ}：
 \[
   \mathrm{L}_{\psi,\mathbf{c}} \;=\; \mathrm{res}\circ\Theta^{X,\mathrm{gl}}_{\psi,\mathbf{c}}\big|_{\mathcal{A}_X} \;:\; \mathcal{A}_X \to \mathcal{A}(Y_m) .
@@ -1047,7 +1047,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$c \in \mathbb{C
 どちらも、「平行移動したデータの核の行列 $J_c(\omega(g, h)\phi)$ が、ベクトルの大きさを何倍にするか」の評価である。データの条件は、大きさの側が「係数の絶対値の和が、すべての共役で $B$ 以下」、割り切れ方の側が「係数が $p$ 進で整」。倍率の主な項は、大きさの側が、行の長さ $\ell$ ごとの $\tfrac12(\log\ell! + \ell\log(|\sigma(c)|^2/\Omega))$、割り切れ方の側が、列の数から決まる $\mathrm{D}_p$ である。
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{定理 A(a)}（当てはめの数は、調査の報告による）\textbf{。}$j$ 番目の持ち上げでは $c = \pi_M$ の類で $|\sigma(c)|^2 = M$、$B = 1$、$L = a + 1$。主な項が $\tfrac12\sum_{\tau,i}s_\infty(\ell_{\tau,i}) = S_j/2$（定義~\ref{def:diagramsize}）になり、残りが $x^{50}$ に入る。これが部品 2（定理~\ref{sub:thm:onekernel}）である（項ごとの出どころは \ref{sec:blockview}）。
-\item \textbf{定理 A(b)。}(1) は、$p \nmid Nd\,q_\psi$ の場合（定理~\ref{thm:generic}）と、$p = N$ の枝で使う。(2) は、小さい非分裂の素数で使う：一段の割り切れ方の指数（定義~\ref{def:divbound}）は、$D_{p,j}(\emptyset) = \mathrm{D}_p(\kappa, n_{j+1}) - f\,n_{j+1}^3(1 + \log_p\max(\mathrm{B}(\kappa), 1))$ である。一般の $S$ では、$S$ の素点の高さ $1$ の列を除いた $\kappa$ についての $\mathrm{D}_p$ に、除いた箱の数 $\times\,\gamma_p$ を足す（$\gamma_p = v_p\sum_{e \in I_p}p^{-e}$）。その場合の評価（印の付いた素点を除く版）もあるが、ここには書かない。
+\item \textbf{定理 A(b)。}(1) は、$p \nmid Nd\,q_\psi$ の場合（定理~\ref{thm:generic}）と、$p = p_N$ の枝で使う。(2) は、小さい非分裂の素数で使う：一段の割り切れ方の指数（定義~\ref{def:divbound}）は、$D_{p,j}(\emptyset) = \mathrm{D}_p(\kappa, n_{j+1}) - f\,n_{j+1}^3(1 + \log_p\max(\mathrm{B}(\kappa), 1))$ である。一般の $S$ では、$S$ の素点の高さ $1$ の列を除いた $\kappa$ についての $\mathrm{D}_p$ に、除いた箱の数 $\times\,\gamma_p$ を足す（$\gamma_p = v_p\sum_{e \in I_p}p^{-e}$）。その場合の評価（印の付いた素点を除く版）もあるが、ここには書かない。
 \item \textbf{仕組み}（調査の報告による）。大きさ：核の行列の成分を、多項式とテータ関数の、ガウスの重みでの積分に書き、共役なテータ関数の値を、格子によらない定数で抑える。割り切れ方：テータ関数のテイラー級数は、整な級数 $\times \exp(\text{素点 } \tau \text{ と相手の素点 } u(-p^e)\tau \text{ の変数の積の和})$ の形を持つ。方向を取り替えて $\exp$ の中を $p$ で割れるようにし、階乗の付値で、箱一つにつき $\gamma_p$ を得る。相手の素点との間で、取り替えに費用がかかる分が、$\mathrm{D}_p$ の中の引き算である。
 \end{itemize}
 
@@ -1066,9 +1066,9 @@ $W$ を局所環（極大イデアル $\mathfrak{m}$）、$O$ を可換環、$N 
 \begin{enumerate}[label=(\arabic*),nosep]
 \item 次の組 $\mathsf{T}$ を取る：素数 $p$、自然数 $f_0$（$P = p^{f_0}$ と置く）、環準同型 $\iota_s : W \to O$（$s \in \mathbb{Z}/N$）、偶奇 $\varepsilon_s \in \{\text{偶}, \text{奇}\}$（$s \in \mathbb{Z}/N$）、元 $w \in O$。条件：
 \[
-  P \ge 5,\qquad w^2 = p,\qquad p \mid \iota_{s+1}(x) - \iota_s(x)^P\ \ (\forall\,s,\ x),\qquad \varepsilon_{s+1} \ne \varepsilon_s,\qquad \#(W/\mathfrak{m}) = P^N .
+  P \ge 5,\qquad w^2 = p,\qquad p \mid \iota_{s+1}(x) - \iota_s(x)^P\ \ (\forall\,s,\ x),\qquad \varepsilon_{s+1} \ne \varepsilon_s,\qquad \#(W/\mathfrak{m}) = P^p_N .
 \]
-$q = P^N$ と書く。
+$q = P^p_N$ と書く。
 \item $g \in GL_k(W)$、$s \in \mathbb{Z}/N$ について、$g_s = \iota_s(g)$（$\varepsilon_s$ が偶）、$g_s = \iota_s\bigl((g^{-1})^{\mathsf{T}}\bigr)$（奇）。
 \item $n \ge 0$ について、指数の集合 $\mathrm{Exp} = \{\beta = (\beta_s)_{s \in \mathbb{Z}/N} : \beta_s \in \mathbb{N}^k,\ |\beta_s| = n\}$。\textbf{ひねった表現}：
 \[
@@ -1141,7 +1141,7 @@ Lean の主張は、添字の集合を $I \cong \mathrm{Exp} \times H$ と一般
 \begin{enumerate}[leftmargin=*,nosep]
 \item 値が小さい形式 $\varphi \in \mathcal{A}_X^{\mathrm{small}}(B)$ を取る（部品 4：$B_0 \le e^B$ なら、そういう形式が張る）。$\|\varphi\|_{\infty,\sigma}^2 \le e^B$。
 \item 上の列の反復持ち上げ（サブゴール。\ref{sec:subgoal}）：$X_m$ の上で、上限ノルムの評価。
-\item $Y_m$ への制限と、レベル $N$（部品 5）：$Y_m$ の上で、上限ノルムの評価。合成持ち上げ $\mathrm{L}_{1,\mathbf{c}}(\varphi)$ の大きさ。
+\item $Y_m$ への制限と、レベル $p_N$（部品 5）：$Y_m$ の上で、上限ノルムの評価。合成持ち上げ $\mathrm{L}_{1,\mathbf{c}}(\varphi)$ の大きさ。
 \item シーソー恒等式（\ref{sec:seesaw} 章）：$\mathrm{L}_{1,\mathbf{c}_1}(\varphi) = \Theta_1(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$。下の列の側の量の、上限ノルムの評価になる。
 \item 上限ノルムから、二乗和のノルムへ（類の数を掛ける）。$\tilde{e}_0\,s$ を掛ける（部品 6）：二乗和のノルムのまま。合わせて $K_{\mathrm{cl}}$ 倍。これで、定理 A(a)（定理~\ref{thm:Aa}）。
 \end{enumerate}
@@ -1262,9 +1262,9 @@ $fa(\log b)^3$ という形そのものに、意味は無い：Lean で「誤差
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\displaystyle 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p \;=\; m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau) + m\,k\sum_{\tau \in \Phi}s_{\mathrm{fin}}\bigl(w(\tau), \tau\bigr)$。
 \item $\displaystyle \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p \;=\; m\Bigl(\#\Phi_a\cdot s_{\mathrm{main}} + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr)$。
-\item $\displaystyle m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr) - a\log N \;\le\; 32\,a\log b$。したがって
+\item $\displaystyle m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr) - a\log p_N \;\le\; 32\,a\log b$。したがって
 \begin{align*}
-  & m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) - \#\Phi_a\,a\log N \\
+  & m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) - \#\Phi_a\,a\log p_N \\
   &\qquad\le\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + 32fa\log b .
 \end{align*}
 \end{enumerate}
@@ -1272,7 +1272,7 @@ $fa(\log b)^3$ という形そのものに、意味は無い：Lean で「誤差
 \begin{itemize}[leftmargin=*]
 \item \textbf{保型形式も、テータ関数も、出てこない。}定義~\ref{def:data}、\ref{def:quantities}、\ref{def:maps} の数の間の関係で、使うのは、定義と、$D$ の条件と、初等的な計算だけである（Lean で、使う宣言を全部たどって確かめた：データの定義と、素数の和の定義だけ）。
 \item (1) は、素数ごとの $s_p$ を、素数について足すと $s_{\mathrm{fin}}$ になる、という和の並べ替え（$\Lambda(p^e) = \log p$）。(2) は、(1) と、main、rem の定義から。
-\item \textbf{(3) は、$N$ の大きさの条件が、何のためにあるかを示す。}スターリングの公式で $s_\infty(a) - s_{\mathrm{main}} \le a\log(\bar{w}\,M\,\mathrm{rd}_E/2\pi) + 1 + \tfrac12\log a$（$a\log a$ と定数 $c_1$ は打ち消す）。これの $m$ 倍は、$a$ に比例する大きい量である。$\log N \ge \log N_- = m\log\bar{w} + (m - 1)\log(M\,\mathrm{rd}_E/2\pi) - \tfrac{15}{2}\log b$ なので、$a\log N$ を引くと、大きい項が打ち消して、$a\log b$ の定数倍が残る。つまり、\textbf{$N$ は、長い行の大きさ $m\,s_\infty(a)$ が、素数の和の期待値 $m\,s_{\mathrm{main}}$ より余る分を、$N^{-a}$ で打ち消す大きさに選んである}。使うのは、窓の下の端だけ（証明の本文を読んだ）。
+\item \textbf{(3) は、$p_N$ の大きさの条件が、何のためにあるかを示す。}スターリングの公式で $s_\infty(a) - s_{\mathrm{main}} \le a\log(\bar{w}\,M\,\mathrm{rd}_E/2\pi) + 1 + \tfrac12\log a$（$a\log a$ と定数 $c_1$ は打ち消す）。これの $m$ 倍は、$a$ に比例する大きい量である。$\log p_N \ge \log p_N^- = m\log\bar{w} + (m - 1)\log(M\,\mathrm{rd}_E/2\pi) - \tfrac{15}{2}\log b$ なので、$a\log p_N$ を引くと、大きい項が打ち消して、$a\log b$ の定数倍が残る。つまり、\textbf{$p_N$ は、長い行の大きさ $m\,s_\infty(a)$ が、素数の和の期待値 $m\,s_{\mathrm{main}}$ より余る分を、$p_N^{-a}$ で打ち消す大きさに選んである}。使うのは、窓の下の端だけ（証明の本文を読んだ）。
 \end{itemize}
 
 \subsection{サブゴール：上の列の反復持ち上げの大きさ}\label{sec:subgoal}
@@ -1307,7 +1307,7 @@ $C \in \mathbb{R}$、$\Psi \in \mathrm{Ch}^{\mathrm{w}}_1(C)$、$\sigma \in \mat
 \]
 \begin{itemize}[leftmargin=*]
 \item $S_j$ は、持ち上げ $X_j \to X_{j+1}$ の重さの図形の、すべての行の大きさを足したもの（定義~\ref{def:diagramsize}）。式で書けている量だが、項が多い。それを、長い行と短い行だけの式で抑えるのが、補題~\ref{sub:thm:rows}（図形の大きさの勘定）である。
-\item \textbf{テータ持ち上げと jet だけの主張}である。ヤング図形 $\kappa_X$ がどんな形かは使わない（$S_j$ の定義に入っているだけ）。main も rem も、レベル $N$ も、割り切れ方も出てこない。
+\item \textbf{テータ持ち上げと jet だけの主張}である。ヤング図形 $\kappa_X$ がどんな形かは使わない（$S_j$ の定義に入っているだけ）。main も rem も、レベル $p_N$ も、割り切れ方も出てこない。
 \item \textbf{誤差 $E_{\mathrm{chain}}(C)$ は、丸めていない。}三つの項は、類の数（項の数）、係数の和の上界 $C$、行列一つごとの倍率のうち行の長さ以外の部分、である。出どころは \ref{sec:blockview} にまとめた。以前の Lean は、これを $2(m\,x^{30} + x^{60} + m\,x^{50})$ に丸めて述べていた：$\#\mathrm{Cl}_j \le \exp(x^{30})$、$C = x^{60}$、$\gamma_j - \tfrac12S_j \le x^{50}$（今は、補題 \lean{chainCombinationLogError_le} が、この丸めを言う）。
 \end{itemize}
 \end{interpretation}
@@ -1484,7 +1484,7 @@ $e^B \ge B_0$ のとき、定理~\ref{thm:span}（$B' = e^B$）の左辺の集�
 \end{itemize}
 \end{interpretation}
 
-\subsection{部品 5：合成持ち上げの大きさ（制限、レベル $N$、糊付け）}\label{sec:step-restrict}
+\subsection{部品 5：合成持ち上げの大きさ（制限、レベル $p_N$、糊付け）}\label{sec:step-restrict}
 
 \noindent\textbf{Lean のファイル}：\src{New/ThetaLift/ColumnLiftData.lean}、\src{New/UpperBound/Size/CompositeLiftSize.lean}、\src{New/ThetaLift/ChainDatumExpansion.lean}、\src{New/YoungDiagram/Weights.lean}。
 
@@ -1492,31 +1492,31 @@ $e^B \ge B_0$ のとき、定理~\ref{thm:span}（$B' = e^B$）の左辺の集�
 \leanhead{\lean{tallColumnBoxBound}、\lean{branchingLogNormSqBound}、\lean{restrictionLogError}、\lean{stirlingLevelExcess}、\lean{expandedTranslationLogBound}、\lean{compositeLiftLogError}}{New/ThetaLift/ColumnLiftData.lean:354、New/ThetaLift/ColumnLiftData.lean:357、New/UpperBound/Size/CompositeLiftSize.lean:112、New/UpperBound/Size/CompositeLiftSize.lean:117、New/ThetaLift/ChainDatumExpansion.lean:374、New/UpperBound/Size/CompositeLiftSize.lean:122}
 \begin{align*}
   l &= f\,n_m^2\,\Delta,\qquad E_{\mathrm{br}} = 6\,l\log l, \\
-  E_{\mathrm{res}} &= E_{\mathrm{br}} + f\,m\,\tfrac{\Delta}{2}\,\log N, \\
-  E_{\mathrm{St}} &= \#\Phi_a\cdot\bigl(m\,(s_\infty(a) - s_{\mathrm{main}}) - a\log N\bigr), \\
-  C_{\mathrm{exp}} &= \log\bigl(M^{3fmn_m^2}\cdot N^{fmn_m}\bigr), \\
+  E_{\mathrm{res}} &= E_{\mathrm{br}} + f\,m\,\tfrac{\Delta}{2}\,\log p_N, \\
+  E_{\mathrm{St}} &= \#\Phi_a\cdot\bigl(m\,(s_\infty(a) - s_{\mathrm{main}}) - a\log p_N\bigr), \\
+  C_{\mathrm{exp}} &= \log\bigl(M^{3fmn_m^2}\cdot p_N^{fmn_m}\bigr), \\
   E_{\mathrm{comp}} &= \mathrm{slack} + E_{\mathrm{chain}}(C_{\mathrm{exp}}) + E_{\mathrm{res}} + E_{\mathrm{St}} .
 \end{align*}
 \end{definition}
-$E_{\mathrm{comp}}$ の四つの項：$\mathrm{slack}$ は、余りの箱（補題~\ref{sub:thm:rows}）。$E_{\mathrm{chain}}$ は、上の列の数え上げ（定義~\ref{def:chainerr}）。$E_{\mathrm{res}}$ は、制限（分岐の行列の大きさ $E_{\mathrm{br}}$ と、重さの差の分）。$E_{\mathrm{St}}$ は、長い行の大きさから、期待値とレベルの分を引いた残り。$C_{\mathrm{exp}}$ は、糊付けを展開した後の、係数の和の上界の対数（もとの係数の $M^{3fmn_m^2}$ と、糊付けの $N^{fmn_m}$）。
+$E_{\mathrm{comp}}$ の四つの項：$\mathrm{slack}$ は、余りの箱（補題~\ref{sub:thm:rows}）。$E_{\mathrm{chain}}$ は、上の列の数え上げ（定義~\ref{def:chainerr}）。$E_{\mathrm{res}}$ は、制限（分岐の行列の大きさ $E_{\mathrm{br}}$ と、重さの差の分）。$E_{\mathrm{St}}$ は、長い行の大きさから、期待値とレベルの分を引いた残り。$C_{\mathrm{exp}}$ は、糊付けを展開した後の、係数の和の上界の対数（もとの係数の $M^{3fmn_m^2}$ と、糊付けの $p_N^{fmn_m}$）。
 
 \begin{theorem}[制限の大きさ]\label{sub:thm:restrict}
 \leanhead{\lean{weylNormSq_restrictToY_le}、\lean{sum_branchExponent}、\lean{weylNormSq_smul_mulVec_le_of_mul_star}}{New/UpperBound/Size/CompositeLiftSize.lean:86、New/YoungDiagram/Weights.lean:643、New/UpperBound/Size/CompositeLiftSize.lean:34}
 $F \in \mathcal{A}(X_m)$、$h \in G(Y_m)$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
 \[
-  \bigl\|\sigma\bigl((\mathrm{res}\,F)(h)\bigr)\bigr\|^2 \;\le\; \exp\Bigl(E_{\mathrm{br}} - \Bigl(\sum_{\tau \in \Phi}n_\tau\Bigr)\log N\Bigr)\cdot\bigl\|\sigma\bigl(F(\mathrm{diag}(h, 1))\bigr)\bigr\|^2 ,
+  \bigl\|\sigma\bigl((\mathrm{res}\,F)(h)\bigr)\bigr\|^2 \;\le\; \exp\Bigl(E_{\mathrm{br}} - \Bigl(\sum_{\tau \in \Phi}n_\tau\Bigr)\log p_N\Bigr)\cdot\bigl\|\sigma\bigl(F(\mathrm{diag}(h, 1))\bigr)\bigr\|^2 ,
 \]
 $\sum_{\tau}n_\tau = \#\Phi_a\cdot a - fm\Delta/2$。
 \end{theorem}
 \begin{interpretation}[制限のノルム]
-定理~\ref{sub:thm:restrict} は、制限が上限ノルムをどれだけ変えるかの上界である：$\|\mathrm{res}\,F\|_{\infty,\sigma}^2 \le \exp\bigl(E_{\mathrm{br}} - (\#\Phi_a\cdot a - fm\Delta/2)\log N\bigr)\cdot\|F\|_{\infty,\sigma}^2$。定理は点ごとの形で、これより強い（右辺が、対応する一点での値）。上限ノルムの形は、Lean では \lean{iSup_weylNormSq_restrictToY_le}。Lean の証明は、一般の補題（数 $\pi$ で $\pi\bar\pi = N$ となるものと、ノルムの倍率が分かっている整数成分の行列について）に、今の $\pi_N$ と分岐の行列を入れている。$E_{\mathrm{br}} \le x^{70}$。
+定理~\ref{sub:thm:restrict} は、制限が上限ノルムをどれだけ変えるかの上界である：$\|\mathrm{res}\,F\|_{\infty,\sigma}^2 \le \exp\bigl(E_{\mathrm{br}} - (\#\Phi_a\cdot a - fm\Delta/2)\log p_N\bigr)\cdot\|F\|_{\infty,\sigma}^2$。定理は点ごとの形で、これより強い（右辺が、対応する一点での値）。上限ノルムの形は、Lean では \lean{iSup_weylNormSq_restrictToY_le}。Lean の証明は、一般の補題（数 $\pi$ で $\pi\bar\pi = p_N$ となるものと、ノルムの倍率が分かっている整数成分の行列について）に、今の $\pi_N$ と分岐の行列を入れている。$E_{\mathrm{br}} \le x^{70}$。
 \end{interpretation}
 
-$Y_m$ の重さには、高さ $1$ の列が無い：長い行は、$Y_m$ に制限すると消える。消えた箱一つにつき $\bar\pi_N$ で一回割るので、長い行一本（箱 $a$ 個）につき、ノルムの二乗が $N^{-a}$ 倍になる。
+$Y_m$ の重さには、高さ $1$ の列が無い：長い行は、$Y_m$ に制限すると消える。消えた箱一つにつき $\bar\pi_N$ で一回割るので、長い行一本（箱 $a$ 個）につき、ノルムの二乗が $p_N^{-a}$ 倍になる。
 
-\textbf{長い行の釣り合い。}サブゴールの右辺の行の和の中で、長い行の大きさ $m\,\#\Phi_a\,s_\infty(a)$ は、とても大きい。制限で $N^{-\#\Phi_a\,a}$ 倍になる分と合わせると、補題~\ref{lem:numbers} により
+\textbf{長い行の釣り合い。}サブゴールの右辺の行の和の中で、長い行の大きさ $m\,\#\Phi_a\,s_\infty(a)$ は、とても大きい。制限で $p_N^{-\#\Phi_a\,a}$ 倍になる分と合わせると、補題~\ref{lem:numbers} により
 \[
-  m\Bigl(\#\Phi_a\,s_\infty(a) + k\sum_\tau s_\infty(w(\tau))\Bigr) - \#\Phi_a\,a\log N \;=\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + E_{\mathrm{St}}
+  m\Bigl(\#\Phi_a\,s_\infty(a) + k\sum_\tau s_\infty(w(\tau))\Bigr) - \#\Phi_a\,a\log p_N \;=\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + E_{\mathrm{St}}
 \]
 （等式）。主不等式の左辺の $-m\cdot\mathrm{rem}$ は、ここから出る。
 
@@ -1631,7 +1631,7 @@ $B_0 \le e^B$ なので、値が小さい形式の集合 $\mathcal{A}_X^{\mathrm
 
 \section{定理 A(b) の証明}\label{sec:proofAb}
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の確かさ（書きかけ）。}定理と補題の主張は、Lean と照らした。証明は、サブゴール（定理~\ref{thm:gaugechain}）、例外でない素数での足し上げ（定理~\ref{thm:nonexc}）、組み立て（\ref{sec:Ab-assemble}）の本文を読んだ。素数ごとの加群（定理~\ref{thm:localmodule}）の場合分けの中身と、例外の素数（\ref{sec:Ab-exceptional}）、$p = N$（\ref{sec:Ab-levelN}）は、コードの調査の報告によるもので、自分では本文を読んでいない。その二つの節は、骨組みだけを書いてある。}}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の確かさ（書きかけ）。}定理と補題の主張は、Lean と照らした。証明は、サブゴール（定理~\ref{thm:gaugechain}）、例外でない素数での足し上げ（定理~\ref{thm:nonexc}）、組み立て（\ref{sec:Ab-assemble}）の本文を読んだ。素数ごとの加群（定理~\ref{thm:localmodule}）の場合分けの中身と、例外の素数（\ref{sec:Ab-exceptional}）、$p = p_N$（\ref{sec:Ab-levelN}）は、コードの調査の報告によるもので、自分では本文を読んでいない。その二つの節は、骨組みだけを書いてある。}}
 
 定理 A(a) の証明（\ref{sec:connect} 章）と同じ順に進む。違いは、測るものが $p$ 進のゲージであることと、素数 $p$ ごとに議論が分かれることである。この章では、素数 $p$ と同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ を取り、ゲージ $\|\xi\|_{\iota,g}$（定義~\ref{def:forms} (4)）で測る。
 \begin{enumerate}[leftmargin=*,nosep]
@@ -1658,7 +1658,7 @@ $S$ を $X_j$（$0 \le j \le m$）か $Y_m$、$G_S$ をそのユニタリ群の�
 \end{definition}
 
 \begin{interpretation}[ゲージの上界は、$p$ 進の上限ノルム]
-基点が $d = 1$ のとき、(1) は $\sup_g\|F(g)\|_{\iota,g} \le c$ で、解釈~\ref{int:sup} の上限ノルムの、$p$ 進版である。$c = p^{-v}$ なら、「$F$ は $p^v$ で割り切れる」と読む。基点 $d$ を動かすのは、$p = N$ の枝（\ref{sec:Ab-levelN}）で、格子を標準のものから取り替えるためである。ほかの枝では $d = 1$。
+基点が $d = 1$ のとき、(1) は $\sup_g\|F(g)\|_{\iota,g} \le c$ で、解釈~\ref{int:sup} の上限ノルムの、$p$ 進版である。$c = p^{-v}$ なら、「$F$ は $p^v$ で割り切れる」と読む。基点 $d$ を動かすのは、$p = p_N$ の枝（\ref{sec:Ab-levelN}）で、格子を標準のものから取り替えるためである。ほかの枝では $d = 1$。
 \end{interpretation}
 
 \begin{definition}[損失、衝突の和]\label{def:collision}
@@ -1720,7 +1720,7 @@ $m$ 段で & 積 $\times$ 項の数の評価（三角不等式）：$\exp(\sum_j
 \bottomrule
 \end{tabular}
 \end{center}
-Lean の形の違いが二つある。一つ：大きさの側は、一段の評価（部品 2）を定理の中に取り込んでいるが、割り切れ方の側は、仮定 (b) として外に出してある。素数の種類によって、一段の評価が違うからである（\ref{sec:Ab-onestep}）。二つ：割り切れ方の側には、作用素 $t_j$ と基点 $d_j$ が入っている。例外の素数（$t_j$ がヘッケ作用素から来る）と、$p = N$（$d_j$ が格子の取り替え）で使う。ほかの素数では $t_j = 1$、$d_j = 1$。
+Lean の形の違いが二つある。一つ：大きさの側は、一段の評価（部品 2）を定理の中に取り込んでいるが、割り切れ方の側は、仮定 (b) として外に出してある。素数の種類によって、一段の評価が違うからである（\ref{sec:Ab-onestep}）。二つ：割り切れ方の側には、作用素 $t_j$ と基点 $d_j$ が入っている。例外の素数（$t_j$ がヘッケ作用素から来る）と、$p = p_N$（$d_j$ が格子の取り替え）で使う。ほかの素数では $t_j = 1$、$d_j = 1$。
 \end{interpretation}
 \begin{proof}[証明（Lean の本文を読んだ）]
 (a) により、$\sum_{\mathbf{x}}\Psi(\mathbf{x})\bigotimes_jt_j\phi_{\mathbf{x},j}$ は、$\Psi$ の条件 (d) と同じ不変性を持つ。部品 1（定理~\ref{sub:thm:sum} の、一般のシュワルツ関数の族についての形）により、値は、類の組と $\mathbf{x} \in \mathrm{supp}\,\Psi$ についての有限和で、項は $\Psi(\mathbf{x})$ 掛ける、$m$ 個の行列の積を $\varphi$ の値に当てたものである。項一つのゲージは、(b) を $m$ 回と (c) により $\prod_{j<m}p^{r_j}$ 以下、係数は $|\iota(\Psi(\mathbf{x}))|_p \le 1$（$\Psi$ の条件 (b)。$p \nmid q_\psi$）。ゲージは超距離なので、和も同じ上界を持つ。
@@ -1728,9 +1728,9 @@ Lean の形の違いが二つある。一つ：大きさの側は、一段の評
 
 \begin{lemma}[制限は、ゲージを増やさない]\label{lem:gaugeres}
 \leanhead{\lean{GaugeLe.restrictToY}}{New/ThetaLift/Chain/ChainValuation.lean:246}
-$p \ne N$、$c \in \mathbb{R}$、$F \in \mathcal{A}(X_m)$ とする。$\|F(g)\|_{\iota,g} \le c$（$\forall\,g \in G_m$）なら、$\|(\mathrm{res}\,F)(h)\|_{\iota,h} \le c$（$\forall\,h \in G(Y_m)$）。
+$p \ne p_N$、$c \in \mathbb{R}$、$F \in \mathcal{A}(X_m)$ とする。$\|F(g)\|_{\iota,g} \le c$（$\forall\,g \in G_m$）なら、$\|(\mathrm{res}\,F)(h)\|_{\iota,h} \le c$（$\forall\,h \in G(Y_m)$）。
 \end{lemma}
-定理 A(a) の定理~\ref{sub:thm:restrict}（制限の大きさ）に当たる。あちらでは、制限で $N^{-(\#\Phi_a\cdot a - fm\Delta/2)}$ 倍を得する。こちらでは、$p \ne N$ なら、制限の式の中の $\tau(\bar\pi_N)$ も、行列 $\mathsf{B}$ も、$p$ 進の大きさを変えない。$p = N$ は、\ref{sec:Ab-levelN}。
+定理 A(a) の定理~\ref{sub:thm:restrict}（制限の大きさ）に当たる。あちらでは、制限で $p_N^{-(\#\Phi_a\cdot a - fm\Delta/2)}$ 倍を得する。こちらでは、$p \ne p_N$ なら、制限の式の中の $\tau(\bar\pi_N)$ も、行列 $\mathsf{B}$ も、$p$ 進の大きさを変えない。$p = p_N$ は、\ref{sec:Ab-levelN}。
 
 \subsection{一段の割り切れ方と、足し上げ}\label{sec:Ab-onestep}
 
@@ -1740,7 +1740,7 @@ $p \ne N$、$c \in \mathbb{R}$、$F \in \mathcal{A}(X_m)$ とする。$\|F(g)\|_
 
 \begin{theorem}[$p \nmid Nd\,q_\psi$ では、整を保つ]\label{thm:generic}
 \leanhead{\lean{IsWeakChainDatum.gaugeLe_restrictedChain_one}}{New/UpperBound/Divisibility/RestrictedChainValuation.lean:40}
-$\psi \in \mathrm{Tm}$、$\Psi \in \mathrm{Ch}^{\mathrm{w}}_\psi$、$p \nmid q_\psi$、$p \ne N$、$p \ne d$、$v \in \mathcal{A}_{X,\iota}$ とする。このとき $\|(\mathrm{res}\,\Theta^X_{\psi,\Psi}v)(h)\|_{\iota,h} \le 1$（$\forall\,h \in G(Y_m)$）。
+$\psi \in \mathrm{Tm}$、$\Psi \in \mathrm{Ch}^{\mathrm{w}}_\psi$、$p \nmid q_\psi$、$p \ne p_N$、$p \ne d$、$v \in \mathcal{A}_{X,\iota}$ とする。このとき $\|(\mathrm{res}\,\Theta^X_{\psi,\Psi}v)(h)\|_{\iota,h} \le 1$（$\forall\,h \in G(Y_m)$）。
 \end{theorem}
 
 \begin{definition}[一段の割り切れ方の指数]\label{def:divbound}
@@ -1772,7 +1772,7 @@ $\psi \in \mathrm{Tm}$、$\Psi \in \mathrm{Ch}^{\mathrm{w}}_\psi$、$p \in \math
 $p$ が例外（定義~\ref{def:exceptional}）でなければ、$m\cdot\mathrm{coll}_p(\emptyset) \le \mathrm{loss}_p$ で、右辺は $p^{\mathrm{err}_p - \mathrm{gain}_p}$ 以下。
 \end{theorem}
 \begin{proof}[証明（前半は、Lean の本文を読んだ）]
-一段の評価：$\mathbf{x} \in \mathrm{supp}\,\Psi$、$j < m$ について $\phi_{\mathbf{x},j} \in \mathcal{R}_{\psi,j}(1, 1; p^{-D_{p,j}(\emptyset)})$（jet の割り切れ方。主張だけ）。定理~\ref{thm:divbound} を $S = \emptyset$ で使うと $-D_{p,j}(\emptyset) \le \mathrm{coll}_p(\emptyset) + (\mathrm{loss}_p - \mathrm{gain}_p)/m$。サブゴール（定理~\ref{thm:gaugechain}。$t_j = 1$、$d_j = 1$）で $j < m$ について足し、補題~\ref{lem:gaugeres} で制限する（$p \in \mathcal{P}_{\mathrm{ns}}$ なら $p \ne N$）。後半の $m\cdot\mathrm{coll}_p(\emptyset) \le \mathrm{loss}_p$ は、数の計算（主張だけ）。
+一段の評価：$\mathbf{x} \in \mathrm{supp}\,\Psi$、$j < m$ について $\phi_{\mathbf{x},j} \in \mathcal{R}_{\psi,j}(1, 1; p^{-D_{p,j}(\emptyset)})$（jet の割り切れ方。主張だけ）。定理~\ref{thm:divbound} を $S = \emptyset$ で使うと $-D_{p,j}(\emptyset) \le \mathrm{coll}_p(\emptyset) + (\mathrm{loss}_p - \mathrm{gain}_p)/m$。サブゴール（定理~\ref{thm:gaugechain}。$t_j = 1$、$d_j = 1$）で $j < m$ について足し、補題~\ref{lem:gaugeres} で制限する（$p \in \mathcal{P}_{\mathrm{ns}}$ なら $p \ne p_N$）。後半の $m\cdot\mathrm{coll}_p(\emptyset) \le \mathrm{loss}_p$ は、数の計算（主張だけ）。
 \end{proof}
 
 \subsection{素数ごとの加群：出口}\label{sec:Ab-localmodule}
@@ -1802,14 +1802,14 @@ $\mathrm{colen}_p$ と $S_p$ は、素数の種類で、次のように定義さ
 \toprule
 $p$ & $S_p$ & $\mathrm{colen}_p$ & (3) の出どころ \\
 \midrule
-$p \notin \mathcal{P}_{\mathrm{ns}}$、$p \ne N$ & $\mathcal{A}_{X,\iota}$ & $0$ & 定理~\ref{thm:generic}（$\mathrm{gain}_p = \mathrm{err}_p = 0$） \\
+$p \notin \mathcal{P}_{\mathrm{ns}}$、$p \ne p_N$ & $\mathcal{A}_{X,\iota}$ & $0$ & 定理~\ref{thm:generic}（$\mathrm{gain}_p = \mathrm{err}_p = 0$） \\
 $p \in \mathcal{P}_{\mathrm{ns}}$、例外でない & $\mathcal{A}_{X,\iota}$ & $0$ & 定理~\ref{thm:nonexc} \\
 $p \in \mathcal{P}_{\mathrm{ns}}$、例外 & $Y^m\mathcal{A}_{X,\iota} + p^{j_p}\mathcal{A}_{X,\iota}$ & $\lfloor\mathrm{loss}_p\cdot\dim\mathcal{A}_X\rfloor$ & \ref{sec:Ab-exceptional} \\
-$p = N$ & $(U^{m/2})^{-1}(\mathcal{A}^{L}_{X,\iota})$ & $\le mfb\cdot\dim\mathcal{A}_X$ & \ref{sec:Ab-levelN} \\
+$p = p_N$ & $(U^{m/2})^{-1}(\mathcal{A}^{L}_{X,\iota})$ & $\le mfb\cdot\dim\mathcal{A}_X$ & \ref{sec:Ab-levelN} \\
 \bottomrule
 \end{tabular}
 \end{center}
-どの場合も、$\mathbf{c} \in \mathrm{Ch}_\psi$ を、糊付けを展開して $\mathrm{Ch}^{\mathrm{w}}_\psi$ の元に直してから使う（定理~\ref{sub:thm:glued} の証明と同じ展開。$p \ne N$ の三つの場合）。分岐の条件 $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ を使うのは、$p = N$ の場合だけである。ひねりの条件は、どの場合にも使わず、主張は、$\mathrm{Tm}$ の指標について述べてある。
+どの場合も、$\mathbf{c} \in \mathrm{Ch}_\psi$ を、糊付けを展開して $\mathrm{Ch}^{\mathrm{w}}_\psi$ の元に直してから使う（定理~\ref{sub:thm:glued} の証明と同じ展開。$p \ne p_N$ の三つの場合）。分岐の条件 $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ を使うのは、$p = p_N$ の場合だけである。ひねりの条件は、どの場合にも使わず、主張は、$\mathrm{Tm}$ の指標について述べてある。
 \end{interpretation}
 
 \subsection{例外の素数（骨組みだけ）}\label{sec:Ab-exceptional}
@@ -1823,9 +1823,9 @@ $p = N$ & $(U^{m/2})^{-1}(\mathcal{A}^{L}_{X,\iota})$ & $\le mfb\cdot\dim\mathca
 
 \todo{この節は、調査の報告による骨組みで、定義と定理を Lean の形で書くのは、これからである。骨組み：例外の素数 $p$ では、$p$ の上の $E$ の素点 $\mathfrak{l}$ は共役 $\bar{\mathfrak{l}}$ と異なり、$\Phi_a$ の素点が誘導する素点は、共役の対に分かれる。対から一つずつ選んだ集合 $\Lambda$ を取ると、衝突が起きない：$\mathrm{coll}_p(\{\tau : \mathfrak{l}_\tau \in \Lambda\}) = 0$。$\mathfrak{l} \in \Lambda$ ごとに、ヘッケ作用素を $p$ の冪でスケールした $Y_{\mathfrak{l}} = p^{A_{\mathfrak{l}}}T_{\mathfrak{l},\mathfrak{r}}$（$\mathfrak{r} = \lceil\log_pm\rceil$、$A_{\mathfrak{l}} = a\cdot\#\{\tau \in \Phi_a : \mathfrak{l}_\tau = \mathfrak{l}\}$）を取り、$Y = \prod_{\mathfrak{l} \in \Lambda}Y_{\mathfrak{l}}$、$S_p = Y^m\mathcal{A}_{X,\iota} + p^{j_p}\mathcal{A}_{X,\iota}$（$j_p = \lceil 2mfa/p\rceil$）と置く。出口は二つで、互いに独立である。(i) 作用素の側：$Y_{\mathfrak{l}}$ は $\mathcal{A}_{X,\iota}$ を保ち、像は、余長が小さい範囲で全体（ヘッケ作用素を、格子の隣どうしの組の和に書き、単因子の定理に渡す。ひねりも係数も出てこない）。(ii) 持ち上げの側：$Y^m$ の像の上で、反復持ち上げのゲージが $p^{2\mathrm{loss}_p - \mathrm{gain}_p}$ 以下（ヘッケ作用素を持ち上げの鎖に通す等式 $T(U)(\theta\varphi) = R(U)\cdot\theta(T(z^{t+1}U)\varphi)$ と、サブゴールの $t_j$ つきの形、定理~\ref{thm:divbound} の $S = \{\tau : \mathfrak{l}_\tau \in \Lambda\}$ の場合）。}
 
-\subsection{$p = N$（骨組みだけ）}\label{sec:Ab-levelN}
+\subsection{$p = p_N$（骨組みだけ）}\label{sec:Ab-levelN}
 
-\todo{この節も、調査の報告による骨組みである。骨組み：$N$ の上の素点の半分（共役の対から一つずつ）で、格子を、標準のものから $L_j$（最後の座標が $\pi_N$ で割れるもの）に取り替える。取り替える点を $\delta_j \in G_j$ とする（サブゴールの基点 $d_j = \delta_j$）。作用素 $U$（$N$ でのヘッケ作用素の一種）を取り、$S_N = \{\varphi \in \mathcal{A}_X : U^{m/2}\varphi \text{ が } L_0 \text{ について整}\}$ と置く。出口は二つ。(i) 余長：三つの加群（標準の格子、$L_0$、$L_0$ の双対について整な形式）の比較から、$\mathrm{colen}_N = \mu\cdot(m/2 + 1) \le mfb\cdot\dim\mathcal{A}_X$（$\mu$ は、重さの箱の数の平均から決まる自然数）。(ii) 割り切れ方：分岐した $\varphi$ では、糊付けした二重の持ち上げの鎖 $=$ スカラー $\times$（$U^{m/2}$ の後の、直接の持ち上げの鎖）。スカラーの $N$ 進の大きさは $N^{mfb}$ 以下、直接の持ち上げは一段につき $N^{fb}$ 以下で、合わせて $N^{2mfb} = N^{\mathrm{err}_N}$。分岐の条件は、この等式の中で、和の余計な項を消すために使う。定理 A(a) では、同じ素数 $N$ が、制限で大きさを得する側に働いた（定理~\ref{sub:thm:restrict}、補題~\ref{lem:numbers} (3)）。}
+\todo{この節も、調査の報告による骨組みである。骨組み：$p_N$ の上の素点の半分（共役の対から一つずつ）で、格子を、標準のものから $L_j$（最後の座標が $\pi_N$ で割れるもの）に取り替える。取り替える点を $\delta_j \in G_j$ とする（サブゴールの基点 $d_j = \delta_j$）。作用素 $U$（$p_N$ でのヘッケ作用素の一種）を取り、$S_N = \{\varphi \in \mathcal{A}_X : U^{m/2}\varphi \text{ が } L_0 \text{ について整}\}$ と置く。出口は二つ。(i) 余長：三つの加群（標準の格子、$L_0$、$L_0$ の双対について整な形式）の比較から、$\mathrm{colen}_N = \mu\cdot(m/2 + 1) \le mfb\cdot\dim\mathcal{A}_X$（$\mu$ は、重さの箱の数の平均から決まる自然数）。(ii) 割り切れ方：分岐した $\varphi$ では、糊付けした二重の持ち上げの鎖 $=$ スカラー $\times$（$U^{m/2}$ の後の、直接の持ち上げの鎖）。スカラーの $p_N$ 進の大きさは $p_N^{mfb}$ 以下、直接の持ち上げは一段につき $p_N^{fb}$ 以下で、合わせて $p_N^{2mfb} = p_N^{\mathrm{err}_{p_N}}$。分岐の条件は、この等式の中で、和の余計な項を消すために使う。定理 A(a) では、同じ素数 $p_N$ が、制限で大きさを得する側に働いた（定理~\ref{sub:thm:restrict}、補題~\ref{lem:numbers} (3)）。}
 
 \subsection{$\tilde{e}_0\,s$ を掛ける}\label{sec:Ab-goodproj}
 
@@ -1881,7 +1881,7 @@ $\psi \in \mathrm{Tm}$、$p \nmid q_\psi$ を取る。$z = c_{\mathrm{ss}}^{-1}\
 \item シーソー恒等式（\ref{sec:seesaw} 章）の証明のうち、途中の補題の証明（\ref{sec:seesawproof} は、主な補題の主張と、組み立ての本文による）。部品 4（値が小さい形式が張る）のうち、短い基底（補題~\ref{lem:shortbasis}。格子の簡約理論）の証明。補題~\ref{lem:goodproj} の段 1（$\bar{\mathsf G}$ の作用が点のずらしになること）。主不等式の側の数の計算（$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$、$\sum_p(\mathrm{gain}_p - g_p)\log p \le fa(\log b)^3 + b$）と、定理 C の符号つきの指数の形の証明。
 \item 部品 2 の、jet の評価 ① そのものの証明。
 \item 式を書いていない定義：$\mathcal{A}^{\mathrm{pr}}(Y_0)$、$\Theta_\psi$、$\theta_j(\phi)$、$\mathcal{P}_{g,t}$、$J_j(\phi)$、分岐の行列 $\mathsf{B}$、$e_0$。
-\item 定理 A(b) の側：\ref{sec:proofAb} 章の各定理は、主張を Lean と照らした。証明は、組み立て（\ref{sec:Ab-assemble}）と、サブゴール（定理~\ref{thm:gaugechain}）の本文を読んだ。素数ごとの加群（定理~\ref{thm:localmodule}）の場合分けと、例外の素数、$p = N$ の節は、調査の報告によるもので、自分では本文を読んでいない。
+\item 定理 A(b) の側：\ref{sec:proofAb} 章の各定理は、主張を Lean と照らした。証明は、組み立て（\ref{sec:Ab-assemble}）と、サブゴール（定理~\ref{thm:gaugechain}）の本文を読んだ。素数ごとの加群（定理~\ref{thm:localmodule}）の場合分けと、例外の素数、$p = p_N$ の節は、調査の報告によるもので、自分では本文を読んでいない。
 \end{itemize}
 
 \end{document}
