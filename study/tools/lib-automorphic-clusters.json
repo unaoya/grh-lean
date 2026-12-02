@@ -1,0 +1,20 @@
+{
+ "L1 数体とアデール（広い）": ["Lib.Adelic.FiniteAdeles","Lib.Adelic.Adeles"],
+ "L2 群・測度・ヘッケの一般の道具（広い）": ["Lib.Adelic.QuotientMeasure","Lib.Adelic.Hecke","Lib.Adelic.AdelicMatrixSpaces"],
+ "L3 エルミート空間とアデールのユニタリ群（広い）": ["Lib.Adelic.Unitary","Lib.Adelic.UnitaryArithmetic","Lib.Adelic.HermitianIsometries","Lib.Adelic.Reduction","Lib.Weil.MixedModel.IsotropicSplitting"],
+ "L4 半局所の解析（PoincareMap・交換）": ["Lib.Adelic.SemilocalAnalysis"],
+ "L5 保型形式とヘッケ作用素（広い）": ["Lib.Adelic.AutomorphicForms","Lib.GLn.Dual","Lib.Weil.Unramified.SplitHecke","Lib.Weil.Unramified.HeckeGL","Lib.DiscreteSeries.CuspKernel"],
+ "L6 跡公式（AutomorphicForm だけ）": ["Lib.Adelic.TraceFormula"],
+ "L7 シューア加群（広い）": ["Lib.GLn.SchurModule"],
+ "L8 GL の分岐（下界・ThetaLift）": ["Lib.GLn.Branching"],
+ "L9 実の U(J) の解析と離散系列（広い）": ["Lib.DiscreteSeries.Haar","Lib.DiscreteSeries.UnitaryLieActions","Lib.DiscreteSeries.HighestWeightCoefficients","Lib.DiscreteSeries.HarishChandra","Lib.DiscreteSeries.FlenstedJensen","Lib.DiscreteSeries.FlagIntegrals","Lib.DiscreteSeries.Rigidity","Lib.Weil.Construction.MatrixRepresentations"],
+ "L10 指標と軌道積分（跡公式の下）": ["Lib.DiscreteSeries.Character"],
+ "L11 ヴェイユ表現の構成（広い）": ["Lib.Weil.HeisenbergRepresentation","Lib.Weil.Construction","Lib.Weil.OscillatorData","Lib.Weil.ThetaFunctionals"],
+ "L12 フォック模型と局所テータ対応（広い）": ["Lib.Weil.Fock","Lib.DiscreteSeries.OscillatorActions","Lib.DiscreteSeries.Theta"],
+ "L13 双対対とテータ核（広い・交換・下界）": ["Lib.Weil.DualPair","Lib.Weil.MixedModel","Lib.Weil.DualPairIntegrals"],
+ "L14 テータ持ち上げ・シーソー・ラリス（下界・ThetaLift）": ["Lib.Weil.Lift","Lib.Weil.Seesaw","Lib.Weil.CompactLift","Lib.Weil.HolomorphicTheta","Lib.Weil.Unramified.HeckeTransfer","Lib.DiscreteSeries.Holomorphic","Lib.SiegelWeil.Formula","Lib.SiegelWeil.RallisInner","Lib.SiegelWeil.UnramifiedSeries","Lib.SiegelWeil.LatticeNeighbours"],
+ "L15 ベッセル周期と次数つき格子（上界・PoincareMap・EdgePairs）": ["Lib.Weil.Periods"],
+ "L16 交換だけ": ["Lib.SiegelWeil.Tower","Lib.SiegelWeil.SingularForms","Lib.SiegelWeil.LineParabolics","Lib.SiegelWeil.Formula.StrongApproximation","Lib.Weil.LineSlices","Lib.Weil.TameGaussSum"],
+ "L17 ポアンカレ写像だけ": ["Lib.DiscreteSeries.Bessel","Lib.DiscreteSeries.Bruhat","Lib.DiscreteSeries.ArchimedeanCells","Lib.SiegelWeil.OneVector","Lib.SiegelWeil.Mass","Lib.Adelic.Reduction.LatticeCovolumes"],
+ "L18 テータ関数と jet だけ": ["Lib.CM","Lib.Weil.ThetaExpansions","Lib.Weil.DualPair.GaloisLaw","Lib.Weil.Construction.AlgebraicMultiplier","Lib.Weil.Construction.TightFrames","Lib.Weil.Construction.RealThetaFunctions"]
+}
