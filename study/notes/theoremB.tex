@@ -1,0 +1,267 @@
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage{fontspec}
+\directlua{luaotfload.add_fallback("leanfallback", {"DejaVuSans.ttf:mode=node;", "STIXTwoMath-Regular.otf:mode=node;"})}
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.84,RawFeature={fallback=leanfallback}]
+\ltjdefcharrange{100}{"03D0-"03FF, "2B00-"2BFF, "2070-"209F, "2100-"214F, "2190-"21FF, "2200-"22FF, "1D00-"1DBF, "2308-"230B, "27E8-"27E9}
+\ltjsetparameter{jacharrange={-100}}
+\usepackage{amsmath,amssymb,amsthm}
+\PassOptionsToPackage{mathlines}{lineno}% fvextra が lineno を読むので、その前に
+\usepackage{fvextra}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\fvset{fontsize=\footnotesize,breaklines=true,breakanywhere=true,frame=leftline,framerule=0.6pt,rulecolor=\color{gray},xleftmargin=1em}
+\usepackage{url}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\/\do\:}
+\makeatother
+% Lean の名前。空白を含むものは \texttt を使う（\lean の中の空白は消える）。
+\DeclareUrlCommand\lean{\def\UrlFont{\ttfamily}}
+\DeclareUrlCommand\src{\def\UrlFont{\small\sffamily}}
+\newcommand{\leanat}[1]{\par\smallskip\noindent{\small Lean の場所：\src{#1}}\par}
+% 定理環境の先頭に置く：見出しの次の行から、小さい字で Lean の宣言と場所
+\newcommand{\leanhead}[2]{\leavevmode\par\nobreak\vspace{-0.2\baselineskip}%
+  {\small\raggedright\noindent Lean の宣言：#1\par\nobreak
+  \def\leanheadtmp{#2}\ifx\leanheadtmp\empty\else\noindent Lean の場所：{\src{#2}}\par\fi}\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\interp}{\textbf{解釈}（推測を含む）：}
+\newcommand{\rel}[2]{\par\smallskip\noindent{\small\textbf{使うもの}：#1\quad\textbf{使われる所}：#2}\par}
+\newcommand{\io}[2]{\par\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{入力}：#1\\\textbf{出力}：#2}}\par\medskip}
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\todo}[1]{\par\smallskip\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{これから書く}：#1}}\par\smallskip}
+
+% 定理環境：すうがくぶんか講座の共通の様式（sgkthm.sty。このフォルダに写しを置いた）。番号は「節.番号」の通し
+\usepackage{sgkthm}
+\renewcommand{\thedefinition}{\thesection.\arabic{definition}}
+\theoremstyle{colthm}
+\newtheorem*{proposition*}{命題}
+\tcolorboxenvironment{proposition*}{sgkbar={1.6pt}{thmcol}}
+% 解釈：定理・定義（Lean の形）のすぐ後に置く。人がどう考えるとよいかを書く。Lean に書かれていないことも書いてよい
+\theoremstyle{colex}
+\newtheorem{interpretation}[definition]{解釈}
+\tcolorboxenvironment{interpretation}{sgkbar={0.8pt}{excol}}
+\theoremstyle{plain}
+% 行番号（定理環境の中には付けない）
+\usepackage{lineno}% mathlines は fvextra より前で渡してある
+\setlength{\linenumbersep}{2.5em}
+\renewcommand{\linenumberfont}{\normalfont\footnotesize\sffamily}
+% 定理環境の中には行番号を付けない（名前と番号で指せるので）。箱そのものが外側で一行と数えられるので、その一回分を飛ばす
+\makeatletter
+\newif\ifsgk@skipLN
+\let\sgk@origMakeLineNo\MakeLineNo
+\def\MakeLineNo{\ifsgk@skipLN\global\advance\c@linenumber\m@ne
+  \begingroup\def\makeLineNumber{}\sgk@origMakeLineNo\endgroup\else\sgk@origMakeLineNo\fi}
+% （箱がページをまたぐと、切れ端ごとに一行と数えられる。箱の始めから終わりまで飛ばす）
+\tcbset{sgkbar/.append style={before upper app={\global\sgk@skipLNtrue},
+  after={\par\global\sgk@skipLNfalse\addvspace{0.9\baselineskip}}}}
+\makeatother
+
+\title{定理 B：少ない平行移動で、目標をほぼ張る\\[2pt]\large 張ること（grh-lean の grh 版）}
+\author{Naoya Umezaki \and Claude}
+\date{2026年12月2日から}
+
+\begin{document}
+\maketitle
+\linenumbers
+
+\begin{center}
+\fbox{\parbox{0.9\linewidth}{\small この文書の文章は、すべて Claude（AI）が作成した。人間の著者は、内容をすべて理解・確認しているわけではない。}}
+\end{center}
+
+\section*{この文書について}
+
+Lean で形式化された、Levent Alpöge による一般リーマン予想の証明（grh-lean）のうち、\textbf{定理 B}（ポアンカレ写像の、少ない個数の平行移動の像が、目標の空間をほぼ張る）を書くための文書である。いまは、定理 B の主張、それに要る最小限の定義、証明の組み立てまでを書いてある。組み立てが引く二つの入力（ほぼ等長、二次モーメント）の証明は、まだ書いていない。
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではない。この文書は、その Lean のコードを読んで整理した記録である。
+\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-7}）のもの。張ること（\src{New/Spanning}）とポアンカレ写像（\src{New/PoincareMap}）は、配置と、数の丸めを外す書き換えを依頼してある。返ってきたら、この文書の主張の数と場所が変わる。
+\item \textbf{確かさ。}定義と定理の主張は、Lean の定義と主張を読んで書いた。証明の組み立て（\ref{sec:B-assembly}）は、調査の報告（定理 B の証明の本文と、その下の一層を読んだもの）による。読んでいない所は、その場に書く。
+\end{itemize}
+
+\section{定理 B の主張}\label{sec:stateB}
+
+\subsection{記号}\label{sec:B-notation}
+
+\noindent\textbf{Lean のファイル}：\src{New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean}、\src{New/YoungDiagram/LiftIndicesAndLabels.lean}、\src{New/AutomorphicForm/Forms.lean}、\src{New/AutomorphicForm/RamifiedSourceForms/RamificationProjection.lean}。
+
+定理 A の文書の記号を、そのまま使う。この章で要るものだけ、並べる。
+
+\begin{center}
+\begin{tabular}{@{}p{0.2\linewidth}p{0.74\linewidth}@{}}
+\toprule
+記号 & 意味 \\
+\midrule
+$\mathcal{A}_X$、$\mathcal{A}_X^{\mathrm{ram}}$ & 源の保型形式の空間（$X_0$ の上、レベル $N$）と、その部分空間（分岐した源の形式：$N$ の上の各素点での、巡回的な平均が消えるもの） \\
+$\mathcal{A}(Y_0)$ & $Y_0$ の上の保型形式の空間（型 $\kappa_W$、選んだレベル） \\
+$\bar{\mathsf G}$ & 有限群 $\prod_wGL_r(k_w)$（$w$ は、レベルの二つの素数 $p_0$、$p_1$ の上の、選んだ素点）。$\mathcal{A}(Y_0)$ に、ユニタリに働く（$\rho$） \\
+$e_0$ & $\bar{\mathsf G}$ の群環の、中心的な冪等元。$\rho(e_0)$ は直交射影 \\
+$\mathcal{T}$、$d$ & 目標の保型形式の空間 $\mathcal{T} = \rho(e_0)\,\mathcal{A}(Y_0)$（良い形式）、その次元 $d = \dim_{\mathbb{C}}\mathcal{T}$ \\
+$\mathcal{P}$ & ポアンカレ写像 $\mathcal{A}_X \to \mathcal{A}(Y_0)$ \\
+$b$ & データの大きさの一つ（定理 A の文書） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{definition}[平行移動して、目標に射影したポアンカレ写像]\label{def:B-maps}
+\leanhead{\lean{Data.goodPoincare}、\lean{Data.chosenGL}、\lean{Data.TargetForm}、\lean{Data.targetDim}、\lean{Data.RamifiedSourceForm}}{New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean:28、New/YoungDiagram/LiftIndicesAndLabels.lean:305、New/AutomorphicForm/Forms.lean:62、New/AutomorphicForm/Forms.lean:65、New/AutomorphicForm/RamifiedSourceForms/RamificationProjection.lean:358}
+$s \in \bar{\mathsf G}$ について
+\[
+  \mathcal{P}_s \;=\; \#\bar{\mathsf G}\cdot\rho(e_0)\circ\rho(s)\circ\mathcal{P}\ :\ \mathcal{A}_X \longrightarrow \mathcal{T} .
+\]
+\end{definition}
+定理 A の文書の写像 $s\mathfrak{p}$（定義「目標への写像」）とは、$0$ でない定数倍だけ違う（あちらは、シーソーの定数で割ってある）。像は同じである。
+
+\subsection{定理 B}\label{sec:B-thm}
+
+\noindent\textbf{Lean のファイル}：\src{New/Spanning/EnoughForms.lean}。
+
+\begin{theorem}[定理 B]\label{thm:B}
+\leanhead{\lean{Data.exists_le_finrank_iSup_map_goodPoincare}}{New/Spanning/EnoughForms.lean:77}
+有限集合 $t \subset \bar{\mathsf G}$ があって
+\begin{align*}
+  \#t\cdot\dim\mathcal{A}_X^{\mathrm{ram}} &\;\le\; 5\,d\,\log(1 + 2b^2), \\
+  \Bigl(1 - \frac{4}{b^2}\Bigr)\,d &\;\le\; \dim\sum_{s \in t}\mathcal{P}_s\bigl(\mathcal{A}_X^{\mathrm{ram}}\bigr) .
+\end{align*}
+\end{theorem}
+
+\begin{interpretation}[何を言っているか]\label{int:B}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{大域の主張である。}素数ごとの主張ではない。$\bar{\mathsf G}$ は、素点ごとの群の積だが、一つの有限群として扱う。
+\item \textbf{二つの数。}一つめは、平行移動の個数が少ないこと：$\#t$ は、$d/\dim\mathcal{A}_X^{\mathrm{ram}}$（一つの像で張れる割合の逆数）の、$\log b$ 倍程度。二つめは、像の和が、目標の、割合 $1 - 4/b^2$ 以上を張ること。
+\item \textbf{主不等式での使われ方。}定理 B が与えるのは、平行移動の集合 $t$ である。定理 A(a) は、$s \in t$ ごとの像の中に、短い整な形式が張るだけあることを言い、二つめの不等式と合わせて、独立な族 $y_1, \dots, y_n$（$n \ge (1 - 4/b^2)d$）を作る。$d - n \le 4b^{-2}d$ が、定理 C で、補助の形式で補う個数である。一つめの不等式は、定理 A(b) の指数 $\#t\cdot\mathrm{colen}_p$ を、素数について足すときに使う。
+\item \textbf{丸めた数である}（調査の報告による）。二つの数 $5\log(1 + 2b^2)$ と $4/b^2$ は、証明の中の量を丸めたものである。丸める前の形は、\ref{sec:B-assembly} に書く。主不等式は、$\#t\cdot\dim\mathcal{A}_X$ が欲しいので、$\dim\mathcal{A}_X \le 2\dim\mathcal{A}_X^{\mathrm{ram}}$ を使って、一つめの不等式に戻している（証明の中には、$\#t\cdot\dim\mathcal{A}_X$ の評価がある）。
+\end{itemize}
+\end{interpretation}
+
+\section{証明の組み立て}\label{sec:B-assembly}
+
+定理 B は、有限次元の線形代数の定理（少ない個数の写像の像で、ほぼ張れる）を、$\mathcal{P}_s$ に当てはめたものである。数論は、その仮定を確かめる所（二次モーメント）にだけ入る。
+
+\subsection{一般の定理（データによらない）}\label{sec:B-general}
+
+\noindent\textbf{Lean のファイル}：\src{New/Spanning/Abstract/FewTranslates.lean}、\src{New/PoincareMap/Abstract/HilbertSchmidt.lean}。
+
+$V$、$W$ を有限次元の複素ベクトル空間、$(B_s)_{s \in \Theta}$ を線形写像 $V \to W$ の族とする。内積のある空間の間の線形写像 $A$ について、$\|A\|_{\mathrm{HS}}$ をヒルベルト・シュミットのノルム、$\mathrm{pr}_U$ を部分空間 $U$ への直交射影とする。
+
+\begin{definition}[広がっている族、ほぼ等長]\label{def:B-spread}
+\leanhead{\lean{IsSpread}、\lean{IsNearIsometry}}{New/Spanning/Abstract/FewTranslates.lean:33、New/PoincareMap/Abstract/HilbertSchmidt.lean:124}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item 族 $(B_s)_s$ が\textbf{誤差 $\eta$ で広がっている}とは：$W$ のすべての部分空間 $F$ について、$\alpha = \dim F/\dim W$ として
+\[
+  \exists\,s \in \Theta,\qquad \dim B_s^{-1}(F) \;\le\; \Bigl(\frac{1 + \alpha}{2} + \eta\Bigr)\dim V .
+\]
+\item $A : S \to T$ が\textbf{誤差 $\varepsilon$ でほぼ等長}とは：$S$ のすべての部分空間 $U$ について
+\[
+  \dim U - \varepsilon\,\dim S \;\le\; \|A\circ\mathrm{pr}_U\|_{\mathrm{HS}}^2 .
+\]
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[一つの平行移動]\label{thm:B-one}
+\leanhead{\lean{isSpread_of_second_moment}}{New/Spanning/Abstract/FewTranslates.lean:105}
+有限群 $\Gamma$ が、内積のある有限次元の空間 $T$ に、$\rho$ でユニタリに働くとする。$\mathrm{pr}_0$ を、すべての $\rho(s)$ と可換な直交射影、$T_0$ をその像、$B : S \to T$ を線形写像、$\varepsilon \ge 0$ とする。
+\begin{enumerate}[label=(\roman*),nosep]
+\item $\mathrm{pr}_0\circ B$ は、誤差 $\varepsilon$ でほぼ等長、
+\item $\displaystyle\dim T_0\cdot\sum_{s \in \Gamma}\|B^*\rho(s)B\|_{\mathrm{HS}}^2 \;\le\; \#\Gamma\cdot(1 + \varepsilon)\,(\dim S)^2$
+\end{enumerate}
+なら、族 $\bigl(\mathrm{pr}_0\circ\rho(s)\circ B : S \to T_0\bigr)_{s \in \Gamma}$ は、誤差 $\tfrac32\varepsilon$ で広がっている。
+\end{theorem}
+
+\begin{theorem}[少ない個数で、ほぼ張る]\label{thm:B-few}
+\leanhead{\lean{IsSpread.exists_few_le_finrank_iSup_range}}{New/Spanning/Abstract/FewTranslates.lean:270}
+$V \ne 0$、$W \ne 0$、$0 < \varepsilon < \tfrac1{16}$ とし、族 $(B_s)_{s \in \Theta}$ が、誤差 $\tfrac32\varepsilon$ で広がっているとする。このとき、有限集合 $t \subset \Theta$ があって
+\[
+  \#t\cdot\dim V \;\le\; \frac52\Bigl(1 + \log\frac{1}{16\varepsilon}\Bigr)\dim W,\qquad (1 - 16\varepsilon)\dim W \;\le\; \dim\sum_{s \in t}\mathrm{im}\,B_s .
+\]
+\end{theorem}
+
+\begin{lemma}[源を制限する損]\label{lem:B-restrict}
+\leanhead{\lean{finrank_biSup_range_le}}{New/Spanning/Abstract/FewTranslates.lean:330}
+$U \subset V$ を部分空間、$t \subset \Theta$ を有限集合とすると
+\[
+  \dim\sum_{s \in t}\mathrm{im}\,B_s \;\le\; \dim\sum_{s \in t}B_s(U) \;+\; \#t\cdot(\dim V - \dim U) .
+\]
+\end{lemma}
+
+\begin{interpretation}[三つの主張の意味]\label{int:B-general}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{どれも、仮定の数から結論の数を出す形である。}外からの定数は入っていない。
+\item \textbf{(ii) は、二次モーメントの条件である。}左辺の和を $\#\Gamma$ で割ったものは、平均の作用素 $\mathbb{E}_s\,\rho(s)BB^*\rho(s)^{-1}$ のヒルベルト・シュミットのノルムの二乗に等しい。(ii) は、この作用素が、$T_0$ の上で、スカラーに近い（像が、偏らずに広がっている）ことを言う（調査の報告の読み）。
+\item \textbf{定理~\ref{thm:B-few} は、貪欲に選ぶ。}足りない部分の割合が $16\varepsilon$ より大きいうちは、一つ選ぶごとに、その割合が $\bigl(1 - \tfrac{2\dim V}{5\dim W}\bigr)$ 倍以下になる。$\log\tfrac{1}{16\varepsilon}$ は、その段数から出る。
+\item \textbf{文献}（Lean の注釈に挙がっているもの。中身は確かめていない）。二次モーメントからの階数の評価は Welch 1974、対数の損のある貪欲な被覆は Wolsey 1982。この形の定理そのものは New。
+\end{itemize}
+\end{interpretation}
+
+\subsection{当てはめ}\label{sec:B-apply}
+
+$\Gamma = \bar{\mathsf G}$、$T = \mathcal{A}(Y_0)$、$\mathrm{pr}_0 = \rho(e_0)$、$T_0 = \mathcal{T}$、$S = \mathcal{A}_X$（座標を取ったもの）、$B = P$（$\mathcal{P}$ の定数倍。定義~\ref{def:B-scaled}）とする。段は四つである（調査の報告による）。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{二つの入力}（\ref{sec:B-inputs}）。$\rho(e_0)P$ は誤差 $5b^{-4}$ でほぼ等長（定理~\ref{thm:B-isometry}）。$d\cdot\sum_s\|P^*\rho(s)P\|^2 \le \#\bar{\mathsf G}\,(1 + 6b^{-4})(\dim\mathcal{A}_X)^2$（定理~\ref{thm:B-moment} と、次元の式）。
+\item \textbf{一つの平行移動}（\lean{Data.isSpread_goodPoincare}）。$\varepsilon = (8b^2)^{-1}$ と置く。$5b^{-4} \le \varepsilon$、$6b^{-4} \le \varepsilon$ なので、定理~\ref{thm:B-one} から、族 $(\mathcal{P}_s)_s$ は、誤差 $\tfrac32\varepsilon$ で広がっている（逆像は、座標と、$0$ でない定数倍では変わらない）。
+\item \textbf{少ない個数}。定理~\ref{thm:B-few} を、$V = \mathcal{A}_X$、$W = \mathcal{T}$ で使う：
+\[
+  \#t\cdot\dim\mathcal{A}_X \;\le\; \frac52\Bigl(1 + \log\frac{b^2}{2}\Bigr)d,\qquad \Bigl(1 - \frac{2}{b^2}\Bigr)d \;\le\; \dim\sum_{s \in t}\mathcal{P}_s(\mathcal{A}_X) .
+\]
+\item \textbf{源を、分岐した形式に制限する}。補題~\ref{lem:B-restrict} で、損は $\#t\cdot\bigl(\dim\mathcal{A}_X - \dim\mathcal{A}_X^{\mathrm{ram}}\bigr)$ 以下。余次元は $\tfrac{f}{N - 1}\dim\mathcal{A}_X$ 以下（\lean{Data.le_finrank_ramifiedSourceForm}）なので、3 と合わせて、損は $\tfrac{f}{N-1}\cdot\tfrac52(1 + \log\tfrac{b^2}{2})\,d$ 以下。
+\end{enumerate}
+定理~\ref{thm:B} の二つの数は、ここから、丸めて出る：
+\[
+  \frac52\Bigl(1 + \log\frac{b^2}{2}\Bigr) \le 5\log(1 + 2b^2),\qquad \frac{2}{b^2} + \frac{f}{N - 1}\cdot5\log(1 + 2b^2) \;\le\; \frac{2}{b^2} + \frac{2}{b^2} = \frac{4}{b^2}
+\]
+（$\tfrac{f}{N-1} \le b^{-8}$ を使う）。一つめの不等式は、$\dim\mathcal{A}_X^{\mathrm{ram}} \le \dim\mathcal{A}_X$ で弱めた形で渡している。
+
+\begin{interpretation}[丸めについて]\label{int:B-rounding}
+丸める前の量は、次のとおりである（調査の報告による）。
+\begin{itemize}[leftmargin=*,nosep]
+\item 個数：$\#t\cdot\dim\mathcal{A}_X \le \tfrac52\bigl(1 + \log\tfrac{1}{16\varepsilon}\bigr)d$。
+\item 不足：$16\varepsilon\,d + \#t\cdot\mathrm{codim}\,\mathcal{A}_X^{\mathrm{ram}}$。
+\item $\varepsilon$ は、二つの入力の誤差（$5b^{-4}$、$6b^{-4}$）の上界であればよい。いまの $\varepsilon = (8b^2)^{-1}$ は、$b^{-4}$ の大きさの誤差を、$b^{-2}$ に丸めている。
+\end{itemize}
+\textbf{Lean の側。}定理 B を、「誤差 $\varepsilon$ と余次元から、結論の数を出す」形にし、$\#t\cdot\dim\mathcal{A}_X$ のまま渡す依頼を出してある（候補 123）。
+\end{interpretation}
+
+\subsection{二つの入力}\label{sec:B-inputs}
+
+\noindent\textbf{Lean のファイル}：\src{New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean}、\src{New/Spanning/SecondMoment/SpanningTheorem.lean}。
+
+\begin{definition}[定数倍したポアンカレ写像]\label{def:B-scaled}
+\leanhead{\lean{Data.scaledPoincare}、\lean{Data.poincareScale}}{New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean:71、New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean:61}
+$P = c\cdot\mathcal{P}\circ(\text{座標})^{-1}$。$c = (\mathrm{vol}(J)\,\nu)^{-1/2} > 0$ は、$P$ がほぼ等長になるように選んだ定数（$J$ はレベル、$\nu$ は充填データの数。定義は、これから書く）。
+\end{definition}
+
+\begin{theorem}[ほぼ等長]\label{thm:B-isometry}
+\leanhead{\lean{Data.isNearIsometry_e₀_comp_scaledPoincare}}{New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean:166}
+$\rho(e_0)\circ P$ は、誤差 $5\,b^{-4}$ でほぼ等長である。
+\end{theorem}
+
+\begin{theorem}[二次モーメント]\label{thm:B-moment}
+\leanhead{\lean{Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le}}{New/Spanning/SecondMoment/SpanningTheorem.lean:99}
+\[
+  d\cdot\sum_{s \in \bar{\mathsf G}}\|P^*\rho(s)P\|_{\mathrm{HS}}^2 \;\le\; \#\bar{\mathsf G}\cdot(1 + 6\,b^{-4})\,(\dim\mathcal{A}_X)^2 .
+\]
+\end{theorem}
+どちらも、ポアンカレ級数の内積を、項の和に展開して評価する（主項と、残りの項）。証明は、ポアンカレ写像のまとまりの中の、充填データの上の一般の定理（データによらない。全体の 97\%）と、その当てはめでできている。$5b^{-4}$、$6b^{-4}$ は丸めた数である。中身は、これから書く。
+
+\begin{interpretation}[書いていて分かったこと]\label{int:B-notes}
+\begin{itemize}[leftmargin=*,nosep]
+\item 定理 B の証明のうち、定理 B に固有なのは、\ref{sec:B-general} の線形代数（一般の定理三つ）と、\ref{sec:B-apply} の当てはめだけである。重い部分（二つの入力）は、ポアンカレ級数の二次モーメントの理論で、定理 B の主張とは独立に述べられる。
+\item 一般の定理は、仮定の数 $\varepsilon$ から結論の数を出す形に、すでになっている。丸めは、当てはめの所（$\varepsilon = (8b^2)^{-1}$、$5\log(1 + 2b^2)$、$4/b^2$）で起きている。
+\item 定理 A の写像 $s\mathfrak{p}$ と、定理 B の写像 $\mathcal{P}_s$ は、定数倍が違う。主不等式は、像だけを使うので、支障はないが、同じ写像を二つの正規化で持っている。
+\end{itemize}
+\end{interpretation}
+
+\section{ほぼ等長}\label{sec:B-isometry}
+
+出口の主張は、定理~\ref{thm:B-isometry}。証明の段は、これから書く。
+
+\section{二次モーメント}\label{sec:B-moment}
+
+出口の主張は、定理~\ref{thm:B-moment}。証明の段（主項、残りの項）は、これから書く。
+
+\end{document}

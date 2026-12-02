@@ -14,7 +14,7 @@ T=study/tools; OUT=study/site
 mkdir -p "$OUT"
 # mainproof は、2026-12-02 で更新を止めた（古い版）。作り直すと、今の版の宣言でリンクを引き直してしまうので、回さない。
 # どうしても作り直すときは：sh study/tools/build_site.sh <版> <URL> mainproof
-for d in ${3:-endgame-grh theoremA theoremC}; do
+for d in ${3:-endgame-grh theoremA theoremB theoremC}; do
   PYTHONHASHSEED=0 python3 -P -s $T/tex_to_html.py study/notes/$d.tex $OUT/$d --edition "$ED" ${URL:+--source-url "$URL"} --pdf ../notes/$d.pdf --home ../ || exit 1
 done
 echo "作った：$OUT/mainproof、$OUT/endgame-grh、$OUT/theoremA（入口のページ $OUT/index.html は手で書いたもの。この道具は触らない）"
