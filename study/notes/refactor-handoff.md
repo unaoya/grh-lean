@@ -901,6 +901,73 @@ New の中で、素数を表す束縛変数が、ファイルによって `p` �
 **すること**：素数を表す変数を、宣言の引数・束縛変数・注釈の中の式とも、`p` に揃える（`hl` → `hp`、`ι ∣ l` → `ι ∣ p`、`δ_l` → `δ_p`、`e l` → `e p` など）。同じ宣言の中で `p` が別の意味で使われている所は、その別のものの名前を変える（何をどう変えたかを報告に書く）。`E` の素点を表す `l`（例外の素数の枝の `l ∈ Λ`、`inducedPlace` の値）は素数ではないので、対象の外（こちらは、後の名前の付け直しで扱う）。Lib は、今回は触らない（Lib の中の文字の揃え方は別に決める）。
 **順序**：機械的だが多くのファイルに触るので、候補 103 の後、印を付ける前に。**受け入れ**：主定理の主張（束縛変数の名前を除いて）と公理は不変。宣言の名前は変えない。
 
+### 依頼：jet の評価のフォルダの整理（候補 107。2026-12-02、人が決めた。候補 103 の後に）
+
+対象は `New/JetEstimates`（17 ファイル、約 8,500 行）。行番号は snap-20261202-3。調査の全部（数学の中身、宣言ごとの置き場所、行番号）は `study/notes/refactor-ideas.md` の「候補 107」。**順序**：候補 103（割り切れ方）が、このフォルダへ宣言を移し、`ThetaLiftGauge`・`MinorJetDivisibility` の使い手も動かすので、その後。**Lib には上げない。** 置き場所は、主張に出てくる対象で決める（「jet の評価を使って示す話」は、jet の評価ではない）。
+
+**第一段：jet の評価でないものを、外へ出す**
+- ヤング図形へ：`heightOneColumns`・`lowColumnCount`・`lowBoxCount`・`eraseHeightOne`・`eraseHeightOne_empty`・`boxes_eq_sum`（`MinorJetDivisibility` 405〜476 行）、`minorProd_eq_sum`。
+- 数論へ：`norm_prod_factorial_le`（ルジャンドル）、`absNorm_span_natCast_eq_pow_numInfPlaces`・`Modulus.card_residueRing_le`、付値環の上の行の消去（`NullFrames` 44〜160 行）、`Sharpness/NearPairs.lean`（素点の相手、階乗の付値。jet もテータも出てこない。`ne_d_of_placeClass_eq` は Fields、`summable_posPart_sub_weight` は `LocalPrimeSums`）。
+- テータ関数へ：標準のデータの安定性（`IntegralJetsAndStandardData` 226〜340 行：`norm_finMultiplier_eq_one` ほか。`ThetaLiftGauge` の `pairWeil_mem_standardData`）、データを平行移動の和に書く補題（`ThetaLiftGauge` 440〜570 行）、`jetRing` とその補題（`IntegralJetsAndStandardData` 82〜200 行）、`hasNormalForm_jetSeries_atRoot`・`isIntegralAbove_of_finiteImage_mem`、`GaloisJetBounds` の 66〜536 行（jet の共役を実現する半線形写像、真空とその共役の値の一様な評価）、`Sharpness` の `OneCurve`・`LeastValuation`・`Couplings`（形式群と、テータ積の係数の付値。→ `ThetaFunction/FormalGroup`）。
+- 持ち上げへ：`Kernel.raises`・`smul_mem_raises`・`omega_mem_raises_iff`（定義と基本）、`Kernels/DefiniteKernelSize.lean`（核の移動の法則、ブロック和、正規化の定数 `modKernelScale`・`IsModKernelScale`）、`HeckeValues/` の 2 ファイルと `AlgebraicPartIntegrality.lean`（→ `ThetaLift/HeckeValues`）。`Kernels/Substitutions.lean`（定義一つ）は `Exchange/DeterminantProducts/TwoSidedSubstitution` の隣。`diagonalWeight` は AutomorphicForm。
+- 残す：斉次の jet の評価、連鎖律（`MinorJetDivisibility` の B3・B4）、主定理、シューアの成分への橋、標準のデータの jet の評価（`Vacuum/Divisibility` の評価の部分）、jet からゲージへの橋（`mem_raises_of_standardData` ほか）、jet の大きさ（`GaloisJetBounds` 540 行〜）。`predictedDivisibility`・`deductionTerm`・`IsExemptPair`・`deductionAt` 系は、定義だけの独立したファイルに（`UpperBound/Divisibility/JetExponent` が、これだけを読めばよくなる）。`Sharpness` の `Cases`・`BoundAttained` は、残すか下界の側か、import の向きで決めてよい。
+- import：`PairLiftGaloisEquivariance` の 7〜19 行（同じファイルが import している `GaloisJetBounds` の並びの写し）、`NearPairs` の 49 行、`ThetaLiftGauge` の 17 行のうち 10、`GaloisJetBounds` の 14 行の一部。`NullFrames` の `Lib.Cohomology.Etale.Basic` は、補題一つのため。`GaloisJetBounds` を import していて宣言を使っていないファイルが 5 つ（`Seesaw/GoodDatum`、`Size/CompositeLiftSize`、`Spanning/EnoughForms`、`PoincareSeries/FillingAdmissible`、`ComparisonOperator/ProductsSpan`）。
+
+**第二段：畳む**（確度が高いと報告されたもの。ビルドでは試していない）
+- `New.weylGauge_add_le_max`（`ThetaLiftGauge` 82 行）は、Lib の `New.Rows.weylGauge_add_le_max` と同じ。
+- 同じ三つの数え上げが 5 か所：`deductionTerm` の中（166〜168 行）、`coveringCongruenceChoice` とその spec の let、`heightOneColumns` ほか、`JetExponent` の `lowColumns`・`lowBoxes`。一度だけ定義する。
+- `norm_jet_minorProd_le_of_charges` の、仮定を緩めた分（684〜692 行の w'、`fillingCharge_congr`）は、使う側が使っていない。`_of_isChargeExponent` と一つに。
+- 一度しか使われない一本の鎖：`mem_raises_predictedDivisibility` → `omega_mem_raises_of_jet_minorProd_le` → `norm_jet_minorProd_jetSeries_le` → `norm_jet_minorProd_le_of_hasNormalForm`。
+- `exists_congruenceDirectionInputs`（∃ root indices の後で choose）。`hasNormalForm_jetSeries_atRoot` を存在の形にすれば `jetCouplingScale` が消える。
+- 大きさの側：`IsJetConjugation.exists_map_schrodingerOp`（293〜310 行）は未使用で、同じ中身が `norm_map_intVacuum_le` と `PairLiftGaloisEquivariance` に手書き。使われない仮定 `hA`（642、764 行）。定数 C_P(q₁|n'×n|+1)² が 13 か所。`jetSizeBound` は使い手が皆 unfold している（形を一つに決め、`jetSizeBound_eq` を畳む）。証明の中だけで使う定義（`renamedFiniteJet`、`conjugatedJet`、`jetConjugationToFinitePart`、`archSquaredLength`）。
+- `Kernel.raises` の素数 p を、明示の引数に（使う側がいつも `(p := …)` と書いている）。
+
+**第三段：大きさの側を、割り切れ方の側と同じ形に**（候補 104 の具体形）
+```lean
+def New.Kernel.conjGrowth (k : Kernel n n' κ e ea K S) (σ : ℂ ≃+* ℂ) (c : ℝ) : Set S :=
+  {Φ | ∀ g h ξ, √(weylNormSq (σ ∘ k.jetMap (k.ω (g, h) Φ) ξ)) ≤ c * √(weylNormSq (σ ∘ ξ))}
+```
+（名前は、主張に合わせて決めてよい。）和（c + c'）とスカラー倍の補題、「真空の平行移動一つは、jetSizeBound(1, …) で入る」を置く。`UpperBound/Size/ChainSize` の `sqrt_weylNormSq_jetMap_le` を `translateDatum t j ∈ (liftKernel 1 j).conjGrowth σ (exp (x^50 + rowSizeSum j / 2))` の形にし、サブゴール `weylNormSq_chainCombination_le` を、「各段のデータがこの集合に入るなら、反復持ち上げは、ノルムを（係数の絶対値の和）× ∏c_j 倍以下にする」という一般の補題の系にする（`ChainValuation` の `gaugeLe_chainCombination` と並ぶ形）。`IsVacuumCombination` が要らなくなるなら、消す。できない所は、理由を付けて戻す。
+
+**後に回すもの**：名前（`NullFrames`、`deductionTerm`、charge、partner、raises、standardData、`predictedDivisibility`、`lowColumnCount`、名前空間 `New.Rows`）。主定理を、一般の素点の集合と相手の関数で述べること。
+
+**受け入れ**：主定理の主張と公理は不変。Lib に変更なし（Lib の補題を使うのはよい）。段ごとに印を打ってよい。
+
+### 依頼：単因子の定理のフォルダの整理（候補 108。2026-12-02、人が決めた。ほかと並行でよい）
+
+対象は `New/ElementaryDivisors`（11 ファイル、約 9,400 行）。行番号は snap-20261202-3。調査の全部（主定理の述べ直し、証明の組み立て、宣言ごとの一覧、切れ目の行番号）は `study/notes/refactor-ideas.md` の「候補 108」。New の中で、このフォルダが使うのは `Lattice/Colength` だけ、使うのは `UpperBound/Divisibility/ExceptionalPrimes` の 2 ファイルだけなので、**ほかの依頼と並行で進めてよい**。ただし `HeckeEdges.lean` の移動は、候補 103 にも入れてある（重なる所は、先に手を付けた方に合わせる）。**Lib には上げない。**
+
+**第一段：一般論を、主題のファイルに切り出す**（フォルダの中か、New の中の主張に合う所）
+- 付値環の上の行列：`Edges` 101〜173、527〜532 行、`ElementaryDivisorTheorem` 68〜271 行（直和因子を法とする Smith 形、中山、追加の生成元）。`colengthDvd_mul_mul_of_smul_top_le` は `Lattice/Colength` へ。
+- フィルター：`RootLemma` 88〜195 行（`IsRealFiltration`、`adicFiltration`、`gaussFiltration`、代入の補題）と、`FrobeniusFactors` 311〜371、484〜504 行の一般の補題。4 ファイルが使う基礎なので、独立のファイルに。
+- 多項式と線形代数の一般の補題：`stepanov_count`、`det_X_pow_ne_zero`、`finrank_le_card_of_forall_exists_ne_zero`、`mul_sum_exponentOf`、`totalDegree_polyAction_le`。
+- 群：`rootSL`・`rootSL_le_levi`、`index_borel_le`・`index_mul_relIndex_le`（T を、剰余体の元の数に替える）。
+- `PieriCone.lean` はそのまま。`DefectCount` 918〜977 行（層の体積、単項式の数）を迎える。
+- `InvariantAverage.lean`（全部が一般論）を切る：多項係数の付値と随伴な重さ（63〜184 行。`Edges` も使う）、局所環の上の稠密性（309〜371 行）、共役と不変性（185〜307 行）とレビのシューア代数（373〜743 行）、トレースと出口（745 行〜）。
+- 一次形式のテンソル積（`AveragingMap` 76〜239 行）。
+- `HeckeEdges.lean`：前半（23〜551 行。格子、ヘッケ作用素を剰余類の和に書く）→ AutomorphicForm。後半（`smul_transpose_map_eq_letterMatrix`、`kroneckerPi_symPowMatrix_eq_letterRep`）→ 使う側（`ExceptionalPrimes` の橋渡し）のそば。import は、`ElementaryDivisorTheorem` 丸ごとでなく、要る定義のファイルだけに。
+- 1,000 行を超える 4 ファイル（`ElementaryDivisorTheorem`、`DefectCount`、`RootLemma`、`InvariantAverage`）を、報告の切れ目で切る（依存は、どれも一方向）。
+- `FrobeniusCycle` だけの事実（`card_isEven_add_self`、`two_le_card_letters`、`sqrtPrime_mem_maximalIdeal`、`charP_residueField`、`multinomialExponent` とその評価）は、定義のファイルへ。
+
+**第二段：消す・畳む**（確度が高いと報告されたもの。ビルドでは試していない）
+- `ops : Option EdgeFactorizationOps` の一式：`EdgeFactorizationOps`・`ofValuationSubring`・`split`、6 つの補題の引数と `match ops`、`depthScalingAdjustment(_spec)`、使う側（`ExceptionalPrimes/HeckeEdges` 366 行）の引数。結論はどれも存在の主張で、ops は主張に現れない。
+- 未使用：`elementary_divisors_length`（中身は、余長の一般の補題）、構造体の欄 `IsEdgeCondition.pow_smul_mem`、`exists_basis_det_dvd` の結論の ⊇ の向き（`mulVec_mulVec_eq_self_of_mem_originFunctions` も）。
+- 「最小のものを取る」細工：`packingKey`・`packingKey_injective`・`firstPackingTerm`（`DefectCount` 302〜344 行）、`blockExponentKey`・`firstExceptionalExponent`（`AveragingMap` 196〜228 行）。空でない集合の任意の元で足りる（code-quality 7.3）。
+- 存在の主張をばらした定義を、主張に戻す：`edgeRightIndex` ほか 5 つ、`smithSupplementGenerators`、`edgePairingColengthExponent`、`minimumDefectMonomialHeight`、`deepFormMaxWeight`、`sourceMonomials`、`defectSlabDegrees`、`defectShiftInteger`。docstring が昔の存在定理の文のままの所（`edgeRightIndex` 692〜707 行、`defectSlabDegrees` 837〜855 行、`defectShiftInteger`）を直す。
+- 定義の本体を証明の中で書き直して `change` で合わせている所：`defectConeShift_spec`、`defectSlabDegrees_spec`、`nonzeroColumnPolynomial_spec`、`permStepDetFactor_spec`、`edgeConditionData_spec`。
+- 同じ式の繰り返し：深い変数の指数と費用（`DeepForms` 109、119、615、640、711、764、846、851、878 行）、高さの式（`DefectCount` の仮定 `h_height` と `defectOrderWeight`）、利得 `20⁻¹` の直書き（任意の ε を引数に）、T の説明文（`DefectCount` の 5 つ以上の docstring）、随伴の等式（`Edges` 367 行と `ElementaryDivisorTheorem` 832 行）。
+- 仮定を、使っているだけに：`AveragingMap` の `IsEdgePairing`（反変であることだけ）、`exists_basis_det_dvd`（0 < r と 2r ≤ k）、`pow_dvd_mul_sub_smul_one`（対の合同だけ）。`divisorConstant` は、T でなく N・P・k・n・r の関数に（`divisorConstant_map` が消える）。
+- 古い説明：もう無いモジュール名 `New.UpperBound.ElementaryDivisors.…`（`TwistingData` 50、`Edges` 53、`PieriCone` 26・35、`DeepForms` 42、`InvariantAverage` 47 行）。主定理のファイルと `FrobeniusFactors` に、文献の節を置く（ほかのファイルが挙げているもの：Green 1980、Benson–Doty 2009、Donkin 1986、Bombieri 1973、Forrester–Zhang 2021、Okounkov 1996 など。主定理そのものに当たる文献が分からなければ、そう書く）。
+
+**第三段：出口を細くする**
+- 主定理を、作用素 `edgeHeckeOperator` そのものについて述べる（`f`・`Y`・`J` を外し、全射で絡む写像に沿って余長を運ぶ所は、`Lattice/Colength` の一般の補題に）。今の形は、その系として残してよい。
+- 上界を c_div + 2N c₀ + θm の形で述べ、3c_div は系に（出どころが読めるように。使う側 `MarkOperator` の `three_mul_divisorConstant_le` に響くので、主張の変更は報告に書く）。
+- 使う側が埋める定義（`FrobeniusCycle` の欄、`EdgeCoordinates` の欄）は変えないでよいが、使う側が知らなくてよい小さい補題（`block_pos`、`two_mul_block_le` など）は、外に見せない形にできるなら、そうする。
+
+**後に回すもの**：名前（letter、depth、defect、edge、deep、slab、`FrobeniusCycle`、`IsAverage`、`stepanov_count` ほか。普通の数学の言葉の案は、候補 108 の記録にある）。c_div を、証明が実際に与える値 N n (P^{-2r}/2 + r/(kP)) に強めること。
+
+**受け入れ**：`elementary_divisors` を使う側（`isOntoUpToColength_scaledHeckeOperator`）の主張と、主定理の公理は不変。Lib に変更なし。段ごとに印を打ってよい。できない所は、理由を付けて戻す。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。

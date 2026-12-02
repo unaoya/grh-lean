@@ -988,7 +988,7 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 
 **後に回すもの**：名前（mark、edge、letter、collision、partner、transfer、…Factor、…Point、`mirabolic` は普通の意味と違う、`FrobeniusCycle`）。Λ を使わない述べ方への一般化（作用素の側は「例外の素数の上の、a-素点が誘導する素点 l」だけで述べられる見込み）。係数の四段（`liftTransferCoeff` → … → `heckeTransferCoeff`）を減らすこと。
 
-## 2026-12-02 の追記：候補 104（二つのサブゴールの形を揃える。まだ依頼していない）
+## 2026-12-02 の追記：候補 104（二つのサブゴールの形を揃える。候補 107 の第三段として依頼した）
 
 定理 A の文書に A(b) を書き足して、A(a) と並べたら、Lean の二つのサブゴールの形が揃っていないことが見えた。
 - 大きさ：`weylNormSq_chainCombination_le` は、ψ = 1 だけ、データは `translateDatum` だけ、一段の評価（jet の大きさ ①）を定理の中に取り込んだ形。
@@ -1006,7 +1006,7 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 
 定理 A の文書で、素数の文字が p と l に分かれていたのを、人の指摘で p に揃えた。Lean も、ファイルによって `p`（37 ファイル）と `l`（12 ファイル。`TwistedLattice`、`TheoremAIndex`、`RamifiedSources`、`PrimeLossBounds` の一部など）に分かれている。人が決めた：p にする。Lean も直す。候補 103 の後に、束縛変数と注釈を揃える依頼を出した。`E` の素点の `l` と、Lib は対象の外。
 
-## 2026-12-02 の追記：候補 107（jet の評価のフォルダの整理。まだ依頼していない。人が読んでから決める）
+## 2026-12-02 の追記：候補 107（jet の評価のフォルダの整理。同じ日に依頼した。103 の後に）
 
 `New/JetEstimates`（17 ファイル、約 8,500 行）を、二本の調査で読んだ（割り切れ方の側の 5 ファイル／大きさの側の 3 ファイルと、残りの置き場所。snap-20261202-3）。固定データ `D` に依る宣言は、割り切れ方の側には一つも無い（`Parameters` か、もっと一般）。
 
@@ -1038,7 +1038,7 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 
 **後に回すもの**：名前（NullFrames、deductionTerm、charge、partner、raises、standardData、predictedDivisibility、`New.Rows` という名前空間、`lowColumnCount` は高さ 2 以上も入る）。主定理を、一般の素点の集合と相手の関数で述べること。
 
-## 2026-12-02 の追記：候補 108（単因子の定理のフォルダの整理。まだ依頼していない。人が読んでから決める）
+## 2026-12-02 の追記：候補 108（単因子の定理のフォルダの整理。同じ日に依頼した。並行でよい）
 
 `New/ElementaryDivisors`（11 ファイル、約 9,400 行）を、三本の調査で読んだ（定義と主定理／数え上げの側／平均化の側。snap-20261202-3）。New の中で使っているのは `Lattice/Colength` だけ。使うのは `UpperBound/Divisibility/ExceptionalPrimes` の 2 ファイルだけで、定理として使うのは `elementary_divisors` 一つ。
 
