@@ -1696,6 +1696,42 @@ New/MainInequality/
 
 **注意。** 書き換えは、報告を見て、人が一つずつ決める。下調べの見立ては、名前と定義の行を grep で照らしただけで、補題の主張の同値までは確かめていない。
 
+### 候補 137：`New/Setting`・`New/NumberTheory`・`New/YoungDiagram` の中を主題ごとに分ける（置き場所だけ）。中身の書き換えは、設計の案だけ（2026-12-03。人が決めた。送った。レーンと順番は監視に任せる）
+
+**これまでの「この三つは、まだ触らない」は、置き場所だけの移動については外す。**中身の書き換え（定義から D を外すなど）は、まだ実施しない。
+
+**向かう先（人と相談中の方向。名前と細部は未定。朝に、Lib と New を通した対応表の案をこちらで作って見せる）。**
+
+- D が途中の定理から外れると、`Setting` を読むのは最後の当てはめだけになる（`code-quality.md` 7.2）。その時 `Setting` は、依存の順で一番下でなく一番上（主不等式の当てはめの隣）に来る。中身は、D の定義、D から束を作る射影、D の存在。P（体の塔）は `Setting` から出して、体の算術へ。
+- `NumberTheory` は、フォルダとしては無くす。一般の部分は数体と素点の土台と線形代数へ（Lib の General と合わせる）。体の算術は「虚二次体と、その上の円分体」の主題へ。レベルは保型形式のレベルへ。ひねりと指標はひねりの主題へ。素数の和・損失・印を付けた素点は、主不等式の量として一つの主題へ。零点・素数定理・D の存在は、主不等式の後の側へ（Lib の素数定理と合わせる）。
+- `YoungDiagram` は、一般の部分を外へ（急なパラメータと中心の系は離散系列、有限体上の GL の型は有限体上の GL の指標、一般の図形の勘定と行列の成分の多項式はシューア加群の側）。D の部分（添字と符号、重さ、図形の大きさ、二つのグリッド）は、「持ち上げの塔の添字と重さ」の一つの主題として残し、四種類の空間（X、Y、W、V）の添字と重さをここへ集める。
+- 束（体、階数、重さ、長い行、レベル、尺度、b 素点）は、一か所にまとめず、それぞれの主題に置く（一か所にまとめると、新しい `Setting` になる）。尺度と大きさの仕組みは、最後の当てはめの側。
+
+**頼むこと 1（実施してよい。置き場所だけ。主張・証明・名前・名前空間は変えない）。**下調べの配置の案のとおり、三つのフォルダの中を主題ごとのサブフォルダに分ける。フォルダごと行き先へ動かすのは後なので、いまは三つのフォルダの中で分ければよい。
+
+- `Setting` と `NumberTheory`：`study/notes/findings-setting-numbertheory-structure.md` の 7 節。案と、動かす 49 宣言の一覧は `study/drafts/bottom-layout/setting-numbertheory/`（`layout-sn2.json`、`split-sn-out.tsv`）。サブフォルダは General、Zeros、Field、Places、Levels/LevelM、Levels/LevelN、Twists、Sizes、PrimeSums、Marked、DataExistence。
+- `YoungDiagram`：`study/notes/findings-youngdiagram-structure.md` の 6 節。案と、動かす 43 宣言の一覧は `study/drafts/bottom-layout/youngdiagram/`（`layout-yd.json`、`split-yd.tsv`）。サブフォルダは General、Parameters、FiniteGL、Indices、Weights、Sizes、Grids。
+- 外へ出すもの：`IsSteep` と補題 → `New/DiscreteSeries`。`chosenGL`・`e₀` の系 6 → AutomorphicForm（`goodIdempotentAbove` の隣）。`CMConstants` → ThetaFunction。`vacuumRoot` → ThetaFunction。`liftChar` の類と `LevelPrimeCharacters` → ThetaLift。`targetParameter` の 3 宣言 → YoungDiagram。
+- 上から降ろすもの（YoungDiagram の報告の 5.2 節の表）は、候補 127 の段 2、131 とぶつからないものだけ。ぶつかるものは飛ばして、報告に書く。
+- Lib の下調べが「下ろすべき」と挙げた `IsSplitLevel`、`IsSplitSquarefree`、`spaceChar_mul_spaceChar_eq_iff` は、Levels/LevelN と Twists の中で、D も P も取らないファイルに分けておく（Lib と合わせるのは後）。
+
+どの案も、依存のデータの上で逆向きの辺を数えただけで、Lean では試していない。案の印は snap-20261202-12 なので、その後の移動（候補 125〜128）で場所が変わったものは、いまの場所に読み替えてほしい。不自然な所は、案に従わずに判断して、報告に書く。
+
+**頼むこと 2（設計の案だけ。本体は変えない。実験の枝は構わない）。**
+
+1. **束の署名。**階数（$k, t, m$ と偶奇）、重さ（$\Phi$、$\kappa$、$\Delta/2$）、長い行（$\Phi_a$、$a$）、レベル（M の側と N の側。`TameChar` の `coprime` を二つに分けられるか）、体（P と $s$）、b 素点、尺度。候補 127 の段 2、131、132 の、その時点の形と合うように。束にせず、引数と仮定で取る方がよい所は、そう書く。
+2. **`YoungDiagram` の定義を、D でなく束（または数と関数）で書く形。**報告の 4 節の表が出発点。大きさの不等式は、使う定理の仮定に置く。
+3. **P を、体の束（虚二次体と、その上の円分体）にする形。**候補 133 の報告（`PARAMETERS_B.md`）と合わせる。
+4. **D の存在を、束ごとの段に分ける形**（階数 → 尺度 → b 素点・レベル M → レベル N。`log_N_mem` の窓の扱い）。
+5. **「ℂ ≅ ℚ̄_p」の定義が三つある件**（Lib の `PadicIso`・`PadicPlace`、`New/ProductFormula` の `PrimePadicIso`、`NumberTheory` の p 進の素点の移送）と、**付値環の上のエルミート形・スミス形が三か所にある件**（`Lib/General/LinearAlgebra`、`New/LinearAlgebra/ValuationMatrices`、`NumberTheory` の行基本変形）：一つにまとめる形の案。
+6. 書き換えの順番と大きさの見積もり。候補 132 の書き換えと、どちらを先にするか。
+
+**まだしないこと。**フォルダの名前の付け替え、`Setting` を上へ移すこと、`NumberTheory` をフォルダごと配ること、Lib と一つのフォルダに合わせること。これらは、書き換えと、朝の対応表の後で、人が決める。
+
+**報告。**動かしたもの、案と変えた所と理由、飛ばしたもの。設計の案は、署名を Lean の形で。五つの主定理と Statements は不変。
+
+**調整。**三つのフォルダは、ほぼ全部のファイルが import している。候補 135（Lib の移動）と合わせて、import の行のぶつかりが増える。どのレーンが、いつ行うか、候補 135 とどちらを先にするかは、監視が決めてよい。重ければ、頼むこと 2（設計の案）を先にして、移動を後に回してよい。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
