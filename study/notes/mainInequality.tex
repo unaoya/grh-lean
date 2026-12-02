@@ -3217,6 +3217,14 @@ $\det(\mathrm{pr}\,U_{\xi_\iota^j})/\det(\mathrm{pr}\,U_1)$ & $\det(\mathrm{pr}\
 \item \textbf{単位が二つある。}作る補題の局所の評価は $e^{e_p}$（対数の尺度、符号は任意）、述語の中は $p^{h_p}$、$h_p \ge 0$。指数は $p^{e_p}$ で、符号つきである。
 \end{enumerate}
 
+\paragraph{代数性は、どこにあるか。}（定義と、積公式の補題の証明の冒頭を読んだ。）
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{数。}積公式の補題（\lean{HeightLe.nonneg_of_norm_le_of_sum_mul_log_le}）の仮定に、「代数的」は無い。証明の最初に、次の事実で代数性を出す：複素数 $x$ について、一つの素数 $\ell$ で、すべての同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_\ell$ にわたって $|\iota(x)|_\ell$ が一様に有界なら、$x$ は $\mathbb{Q}$ の上で代数的（\lean{isAlgebraic_of_norm_complexToCp_le}、Lib。超越数は、$\iota$ を取り替えれば、ノルムがいくらでも大きい超越元に送れる）。「すべての $\iota$ で」評価する、という述語の形そのものが、代数性を含んでいる。あとは、$\mathbb{Q}$ へのノルムを取って、有理数の積公式に帰着する。
+\item \textbf{加群。}「$\iota$ で整な形式」は、$\mathbb{C}$ に値を持つ形式のうち、値のゲージが $\iota$ で $1$ 以下のもので、$\mathcal{O}_\iota = \{x \in \mathbb{C} : |\iota(x)|_p \le 1\}$ の上の加群である。$\mathcal{O}_\iota$ は離散付値環でない。数体の上の模型は、使っていない。余長と指数が、行列の存在の形（\lean{ColengthDvd}）で述べてあるのは、このためである。離散付値環の上では、この述語が本当の長さを抑える、という補題（\lean{ColengthDvd.relLength_le}）はある（主不等式の道筋が使うかは、見ていない）。
+\item \textbf{書き手の見立て（Lean では確かめていない）。}目標の空間 $Y_m$ は定値で、その上の形式は、有限集合の上の、代数的な表現に値を持つ関数だから、形式の空間には数体の上の構造があり、整な形式は、その整数環の上の有限生成の加群のはずである。その模型の上なら、指数は普通の長さになる。Lean がそうしないのは、定義体を名指ししないで済ませるため（ひねりは $\iota$ ごとに選ぶ。ヘッケの固有分解もする）、と推測する。
+\item \textbf{定義の案への意味。}局所の述語を切り出す時、「$p$ の上のすべての $\iota$ で」を、ひとまとまりに保つ必要がある。$\iota$ 一つずつにばらすと、代数性が出なくなる。上の 4（$h_p$ は $p$ の上の $\iota$ に共通）と、同じことの別の面である。
+\end{itemize}
+
 \paragraph{読み取れること（書き手の考え）。}高さの述語には、性質の違う二つのものが入っている。
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{局所の族の評価}（$H = 1$）：$|\iota(u_\iota)|_p \le p^{e_p}$ を、素数について足しただけのもの。指数と同じ型で、大域の内容は無い。
