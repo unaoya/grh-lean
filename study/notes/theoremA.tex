@@ -136,7 +136,7 @@ $\Lambda$ をフォン・マンゴルトの関数、$\Lambda_K(\nu) = \Lambda(\n
 
 \subsection{空間と、保型形式}
 
-\noindent\textbf{Lean のファイル}：\src{New/YoungDiagram/LiftIndicesAndLabels.lean}、\src{New/YoungDiagram/Weights.lean}、\src{Lib/GLn/SchurModule/GramMatrix.lean}、\src{Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean}、\src{New/AutomorphicForm/SourceForms.lean}、\src{New/AutomorphicForm/Levels/SourceLevel.lean}、\src{New/AutomorphicForm/RamifiedSourceForms/RamificationProjection.lean}、\src{New/AutomorphicForm/RamifiedSourceForms/Integrality.lean}、\src{New/AutomorphicForm/Spaces/GradedLiftSpaces.lean}、\src{New/AutomorphicForm/Forms.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/YoungDiagram/LiftIndicesAndLabels.lean}、\src{New/YoungDiagram/Weights.lean}、\src{Lib/GLn/SchurModule/GramMatrix.lean}、\src{Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean}、\src{New/AutomorphicForm/SourceForms.lean}、\src{New/AutomorphicForm/Levels/SourceLevel.lean}、\src{New/AutomorphicForm/RamifiedSourceForms/RamificationProjection.lean}、\src{New/AutomorphicForm/RamifiedSourceForms/Integrality.lean}、\src{New/AutomorphicForm/Spaces/GradedLiftSpaces.lean}、\src{New/AutomorphicForm/Forms.lean}、\src{New/AutomorphicForm/GoodProjection.lean}。
 
 \begin{definition}[上の列の空間と、ワイル加群]\label{sub:def:forms}
 \leanhead{\lean{Data.X}、\lean{columnCount}、\lean{lastEntry}、\lean{weylNormSq}、\lean{AlgForm}、\lean{FormX}}{New/YoungDiagram/LiftIndicesAndLabels.lean:229、New/YoungDiagram/Weights.lean:52、New/YoungDiagram/Weights.lean:72、Lib/GLn/SchurModule/GramMatrix.lean:287、Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:126、New/AutomorphicForm/SourceForms.lean:25}
@@ -202,11 +202,11 @@ $g_\iota \in \prod_{\tau}GL_{n_j}(\bar{\mathbb{Q}}_p)$ は、$g$ の成分に、
 \end{definition}
 
 \begin{definition}[下の列と、目標の保型形式]\label{def:target}
-\leanhead{\lean{Data.spaceY}、\lean{PrincipalForm}、\lean{chosenGL}、\lean{Data.e₀}、\lean{TargetForm}}{New/AutomorphicForm/Spaces/GradedLiftSpaces.lean:118、New/AutomorphicForm/Forms.lean:40、New/YoungDiagram/LiftIndicesAndLabels.lean:314、New/YoungDiagram/LiftIndicesAndLabels.lean:347、New/AutomorphicForm/Forms.lean:62}
+\leanhead{\lean{Data.spaceY}、\lean{PrincipalForm}、\lean{chosenGL}、\lean{Data.e₀}、\lean{goodProjTranslate}、\lean{TargetForm}}{New/AutomorphicForm/Spaces/GradedLiftSpaces.lean:118、New/AutomorphicForm/Forms.lean:40、New/YoungDiagram/LiftIndicesAndLabels.lean:314、New/YoungDiagram/LiftIndicesAndLabels.lean:347、New/AutomorphicForm/GoodProjection.lean:60、New/AutomorphicForm/Forms.lean:62}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $Y_0$ を、$E$ の上の階数 $r$ のエルミート空間（定値でない。符号は、データで決まる）、$Y_m$ を、$X_m$ の最後の基底を除いた、階数 $n_m - 1$ の定値のエルミート空間とする。$G(Y_m) = U(Y_m)(\mathbb{A}_f)$。
 \item $\mathcal{A}^{\mathrm{pr}}(Y_0)$ を、$U(Y_0)(\mathbb{A})$ の上の保型形式で、無限素点での型がデータで決まるパラメータ $\varsigma$、レベルが $K^{\mathrm{pr}} = \{g : g \text{ は整},\ g \equiv 1 \bmod w\ (\forall\,w \mid \pi_M)\}$ のものの空間とする（式は、ここでは書いていない）。
-\item $\bar{\mathsf G} = \prod_{w \mid \pi_M}GL_r(\mathbb{F}_w)$（有限群。$\mathbb{F}_w$ は $w$ の剰余体）。$\bar{\mathsf G}$ は $\mathcal{A}^{\mathrm{pr}}(Y_0)$ に働く。$e_0 \in \mathbb{C}[\bar{\mathsf G}]$ を、決まった中心の冪等元（良い型の冪等元の和）とする。
+\item $\bar{\mathsf G} = \prod_{w \mid \pi_M}GL_r(\mathbb{F}_w)$（有限群。$\mathbb{F}_w$ は $w$ の剰余体）。$\bar{\mathsf G}$ は $\mathcal{A}^{\mathrm{pr}}(Y_0)$ に働く。$e_0 \in \mathbb{C}[\bar{\mathsf G}]$ を、決まった中心の冪等元（良い型の冪等元の和）とする。$\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0 \in \mathbb{C}[\bar{\mathsf G}]$ と置く：$e_0$ の係数の分母を払ったもので、係数 $\tilde{e}_0(t)$（$t \in \bar{\mathsf G}$）は代数的整数である（$\tilde{e}_0$ は、$\bar{\mathsf G}$ の表現の指標から決まる元）。$s \in \bar{\mathsf G}$ について、$\tilde{e}_0\,s$ は、$s$ の作用の後に $\tilde{e}_0$ を当てる写像 $\mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{T}$。
 \item \textbf{目標の保型形式}の空間：$\mathcal{T} = e_0\,\mathcal{A}^{\mathrm{pr}}(Y_0)$。
 \end{enumerate}
 \end{definition}
@@ -242,23 +242,25 @@ $g \in G_\infty(Y_0)$（$Y_0$ のユニタリ群の実の点）と、線形形�
 \item $c_{\mathrm{ss}} \in \mathbb{C}^\times$ を、シーソー恒等式の定数とする（定義~\ref{def:css}。$\mathcal{P}$ だけで決まる、$0$ でない数）。
 \item $s \in \bar{\mathsf G}$ について、\textbf{正規化したポアンカレ写像}：
 \[
-  s\mathfrak{p} : \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T},\qquad s\mathfrak{p}\,\varphi = c_B\cdot\#\bar{\mathsf G}\cdot e_0\,s\,\bigl(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi\bigr) .
+  s\mathfrak{p} : \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T},\qquad s\mathfrak{p}\,\varphi = c_B\cdot\tilde{e}_0\,s\,\bigl(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi\bigr) .
 \]
 \end{enumerate}
 \end{definition}
 
 \begin{interpretation}[$c_B$ の役割]\label{int:cB}
-$s\mathfrak{p}$ は、$c_B$ を掛ける前の写像 $\varphi \mapsto \#\bar{\mathsf G}\cdot e_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$（Lean の \lean{projectedPoincare}）の、定数倍である。写像を定義するだけなら、掛ける数は何でもよい。$c_B$ について使われるのは、次の三つの性質で、(5) の式そのものが要るのは 2 と 3 だけである。
+$s\mathfrak{p}$ は、$c_B$ を掛ける前の写像 $\varphi \mapsto \tilde{e}_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$（Lean の \lean{projectedPoincare}）の、定数倍である。写像を定義するだけなら、掛ける数は何でもよい。$c_B$ について使われるのは、次の三つの性質で、(5) の式そのものが要るのは 2 と 3 だけである。
 \begin{enumerate}[leftmargin=*,nosep]
 \item \textbf{$c_B \in \mathbb{Q}_{>0}$。}$0$ でないので、$s\mathfrak{p}$ の像は、掛ける前の写像の像と同じ（\lean{range_normalizedPoincare}）。有理数で正なので、どの $\sigma \in \mathrm{Aut}\,\mathbb{C}$ でも $\sigma(c_B) = c_B$ で、
 \[
-  \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \;=\; c_B^2\cdot\bigl\|\Theta_1\bigl(\#\bar{\mathsf G}\cdot e_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)\bigr)\bigr\|_{2,\sigma}^2\qquad(\forall\,\sigma)
+  \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \;=\; c_B^2\cdot\bigl\|\Theta_1\bigl(\tilde{e}_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)\bigr)\bigr\|_{2,\sigma}^2\qquad(\forall\,\sigma)
 \]
 （\lean{normSqAt_normalizedPoincare}）。
 \item \textbf{無限素点での大きさ。}$\log c_B \le -\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + fa(\log b)^3 + b$（\lean{log_invGainFactor_le}）。定理 A(a) の証明が $c_B$ について使うのは、1 とこれだけで、それも最後の一行である（\ref{sec:assemble}）。
 \item \textbf{有限素点での大きさ。}素数 $p$ ごとに $|c_B|_p = p^{g_p}$（\lean{norm_invGainFactor}。$p \notin \mathcal{P}_{\mathrm{ns}} \cup \{N\}$ では $g_p = 0$ と読む）。定理 A(b)（整であること）が使う。
 \end{enumerate}
-だから、中身のある主張は、$c_B$ を掛ける前の写像についての二つである：大きさの上界 $\|\Theta_1(\#\bar{\mathsf G}\, e_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi))\|_{2,\sigma}^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + \cdots)$ と、各素数 $p$ で $p^{g_p}$ で割り切れること。$c_B$ は、割り切れる分をちょうど打ち消す正の有理数である（正の有理数は、すべての素数での絶対値で決まるので、3 を満たすものは $c_B$ だけ）。それを掛けると、整のまま、大きさが $c_B^2$ 倍になる（2 により、$\mathrm{gain}_p$ の項が消える）。Lean は、この二つを $c_B$ を掛けた後の形でだけ述べている（定理 A(a)、A(b)）。掛ける前の形は、証明の途中にある。
+だから、中身のある主張は、$c_B$ を掛ける前の写像についての二つである：大きさの上界 $\|\Theta_1(\tilde{e}_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi))\|_{2,\sigma}^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + \cdots)$ と、各素数 $p$ で $p^{g_p}$ で割り切れること。$c_B$ は、割り切れる分をちょうど打ち消す正の有理数である（正の有理数は、すべての素数での絶対値で決まるので、3 を満たすものは $c_B$ だけ）。それを掛けると、整のまま、大きさが $c_B^2$ 倍になる（2 により、$\mathrm{gain}_p$ の項が消える）。Lean は、この二つを $c_B$ を掛けた後の形でだけ述べている（定理 A(a)、A(b)）。掛ける前の形は、証明の途中にある。
+
+\textbf{$\#\bar{\mathsf G}$ も、同じ役割の数である。}$\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0$ の中の $\#\bar{\mathsf G}$ は、$e_0$ の係数の分母を払うためのもので、有限素点の側の事情である。大きさの側では、$e_0$ は中心の冪等元（直交射影）なので、$e_0\,s$ はノルムを増やさないはずで、$\#\bar{\mathsf G}$ を掛けた分だけ損をしている（補題~\ref{lem:goodproj} の $\exp(x^{99})$ の中に入る）。だから、$s\mathfrak{p}\,\varphi = (c_B\cdot\#\bar{\mathsf G})\cdot e_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$ と見て、\textbf{正規化の定数は $c_B\cdot\#\bar{\mathsf G}$ 一つ}、と考えるのがよい：正の有理数で、有限素点で余っている分（$p^{g_p}$）と、足りない分（$e_0$ の分母）を、一つにまとめたもの。$c_{\mathrm{ss}}$ は、$0$ でない複素数というだけ（有理数でなく、式でも与えられていない）なので、同じようには扱えない。Lean は、$\#\bar{\mathsf G}$ を $e_0$ の側に付けて持つ（\lean{goodProjTranslate}）ので、この文書の定義と補題は、$\tilde{e}_0$ で書く。
 \end{interpretation}
 
 \begin{figure}[ht]
@@ -324,7 +326,7 @@ $\|\eta\|_{2,\sigma}$ & 保型形式 $\eta$ の二乗和のノルム & $\bigl(\s
 \begin{itemize}[leftmargin=*]
 \item $\sigma$ は体の自己同型で、連続ではないので、$\|\sigma(\xi)\|$ と $\|\xi\|$ は別の数である。$\mathsf{G}_j$ が整数成分なので、「$\sigma$ を当ててからノルムを取る」ことに意味がある。
 \item \textbf{上限ノルム}は、点ごとの値の大きさの上限。\textbf{二乗和のノルム}は、それを類について二乗和にしたもので、$\sigma = \mathrm{id}$ のとき、ペーターソン内積のノルム。
-\item \textbf{証明は、上限ノルムで進み、最後に二乗和のノルムに切り替わる。}値が小さい形式の仮定、サブゴール、合成持ち上げの大きさ（定理~\ref{sub:thm:glued}）までは $\|\cdot\|_{\infty,\sigma}$。補題~\ref{lem:goodproj}（$\#\bar{\mathsf G}\,e_0\,s$ を掛ける）で $\|\cdot\|_{2,\sigma}$ に切り替わる。定理 A(a) は $\|\cdot\|_{2,\sigma}$ で述べてある。
+\item \textbf{証明は、上限ノルムで進み、最後に二乗和のノルムに切り替わる。}値が小さい形式の仮定、サブゴール、合成持ち上げの大きさ（定理~\ref{sub:thm:glued}）までは $\|\cdot\|_{\infty,\sigma}$。補題~\ref{lem:goodproj}（$\tilde{e}_0\,s$ を掛ける）で $\|\cdot\|_{2,\sigma}$ に切り替わる。定理 A(a) は $\|\cdot\|_{2,\sigma}$ で述べてある。
 \item \textbf{すべての $\sigma$ について評価する理由。}主不等式で使うのは、ひねり付きの格子の余体積で、それは、すべての共役についてのグラム行列式で測る。だから、一つの埋め込みでの大きさでなく、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ について同じ評価が要る。
 \item $\|\xi\|_{\iota,g}$ は別の系統（有限素点）で、この文書では「整」（$\le 1$）という条件にだけ出る。
 \end{itemize}
@@ -406,7 +408,7 @@ $t \subset \bar{\mathsf G}$ を有限集合、$n \in \mathbb{N}$、$y_1, \dots, 
 \end{theorem}
 \begin{itemize}[leftmargin=*]
 \item \textbf{A(a) との対応。}A(a) は「$\Theta_1(s\mathfrak{p}\,\varphi)$ のノルムが小さい $\varphi$ が、たくさんある（張る）」、A(b) は「$s\mathfrak{p}\,\varphi$ の形の族は、整に近い（指数が小さい）」。どちらも、$s\mathfrak{p}$ の像についての主張で、無限素点で測るか、有限素点で測るかが違う。
-\item \textbf{$c_B$ が効くのは、ここである}（解釈~\ref{int:cB}）。$c_B$ を掛ける前の形式 $\#\bar{\mathsf G}\,e_0\,s(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$ は、素数 $p$ ごとに、ほぼ $p^{g_p}$ で割り切れる。$c_B = \prod_p p^{-g_p}$ を掛けても、ほぼ整のままである。「ほぼ」の分が、指数の上界 $2fa(\log b)^3$（次元あたり）になる。
+\item \textbf{$c_B$ が効くのは、ここである}（解釈~\ref{int:cB}）。$c_B$ を掛ける前の形式 $\tilde{e}_0\,s(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$ は、素数 $p$ ごとに、ほぼ $p^{g_p}$ で割り切れる。$c_B = \prod_p p^{-g_p}$ を掛けても、ほぼ整のままである。「ほぼ」の分が、指数の上界 $2fa(\log b)^3$（次元あたり）になる。
 \item 上界は、$\varphi$ の個数 $n$ によらず、$\#t$ と、源の空間の次元だけで決まる。
 \end{itemize}
 
@@ -428,7 +430,7 @@ $Y_m$ への制限 & ノルムの上界と、レベル $N$ の計算（定理~\r
 合成持ち上げ、糊付けの展開 & \multicolumn{2}{c}{共通（定義~\ref{def:composite}）} \\
 シーソー恒等式 & $\psi = 1$ だけ使う & $l \nmid q_\psi$ のすべての $\psi \in \mathrm{Tw}^{(m)}$ で使う（共通。定理~\ref{thm:seesaw}） \\
 源の形式の取り方 & 値が小さい形式が張る（定理~\ref{thm:span}） & 余長が小さい加群（定理~\ref{thm:localmodule}） \\
-$\#\bar{\mathsf G}\,e_0\,s$ を掛ける & ノルムが $\exp(x^{99})$ 倍以下（補題~\ref{lem:goodproj}） & 整を保つ（補題~\ref{lem:goodprojint}） \\
+$\tilde{e}_0\,s$ を掛ける & ノルムが $\exp(x^{99})$ 倍以下（補題~\ref{lem:goodproj}） & 整を保つ（補題~\ref{lem:goodprojint}） \\
 $c_B$ & 大きさが $c_B^2$ 倍 & $|c_B|_p = p^{g_p}$ が、割り切れる分を打ち消す（共通。解釈~\ref{int:cB}） \\
 \bottomrule
 \end{tabular}
@@ -642,7 +644,7 @@ $c_{\mathrm{ss}} \in \mathbb{C}^\times$ を、$(g, t) = (g_{\mathrm{B}}, t_{\mat
 \item 上の列の反復持ち上げ（サブゴール。\ref{sec:subgoal}）：$X_m$ の上で、上限ノルムの評価。
 \item $Y_m$ への制限と、レベル $N$（部品 5）：$Y_m$ の上で、上限ノルムの評価。合成持ち上げ $\mathrm{L}_{1,\mathbf{c}}(\varphi)$ の大きさ。
 \item シーソー恒等式（\ref{sec:seesaw} 章）：$\mathrm{L}_{1,\mathbf{c}_1}(\varphi) = \Theta_1(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$。下の列の側の量の、上限ノルムの評価になる。
-\item $\#\bar{\mathsf G}\,e_0\,s$ を掛ける（部品 6）：上限ノルムから、二乗和のノルムへ。
+\item $\tilde{e}_0\,s$ を掛ける（部品 6）：上限ノルムから、二乗和のノルムへ。
 \item $c_B$ を掛ける（数の計算）：$\|\Theta_1(s\mathfrak{p}\,\varphi)\|_{2,\sigma}^2 \le \exp(\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4)$。
 \end{enumerate}
 
@@ -877,37 +879,37 @@ $\mathbf{c} \in \mathrm{Ch}_1$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varph
 定理~\ref{sub:thm:goal2} も、$\mathrm{res}\circ\Theta^X_\Psi$ についての同じ形の上界である。
 \end{interpretation}
 
-\subsection{部品 6：$\#\bar{\mathsf G}\,e_0\,s$ を掛ける}\label{sec:step-cB}
+\subsection{部品 6：$\tilde{e}_0\,s$ を掛ける}\label{sec:step-cB}
 
 \noindent\textbf{Lean のファイル}：\src{New/ThetaLift/GoodProjectionLifts.lean}。
 
-\begin{lemma}[$\#\bar{\mathsf G}\,e_0\,s$ を掛けても、大きさはあまり増えない]\label{lem:goodproj}
+\begin{lemma}[$\tilde{e}_0\,s$ を掛けても、大きさはあまり増えない]\label{lem:goodproj}
 \leanhead{\lean{normSqAt_goodProjTranslate_le}}{New/ThetaLift/GoodProjectionLifts.lean:66}
 $z \in \mathcal{A}^{\mathrm{pr}}(Y_0)$、$s \in \bar{\mathsf G}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$B \in \mathbb{R}$ とする。
 \[
-  \bigl\|\sigma\bigl(\Theta_1(z)(h)\bigr)\bigr\|^2 \le e^B\ \ (\forall\,h \in G(Y_m))\quad\Longrightarrow\quad \bigl\|\Theta_1\bigl(\#\bar{\mathsf G}\cdot e_0\,s\,z\bigr)\bigr\|_{2,\sigma}^2 \le \exp\bigl(x^{99} + B\bigr) .
+  \bigl\|\sigma\bigl(\Theta_1(z)(h)\bigr)\bigr\|^2 \le e^B\ \ (\forall\,h \in G(Y_m))\quad\Longrightarrow\quad \bigl\|\Theta_1\bigl(\tilde{e}_0\,s\,z\bigr)\bigr\|_{2,\sigma}^2 \le \exp\bigl(x^{99} + B\bigr) .
 \]
 \end{lemma}
 \begin{interpretation}[二つのノルムの比較]
-補題~\ref{lem:goodproj} は、二つのノルムの間の不等式である：$\|\Theta_1(\#\bar{\mathsf G}\cdot e_0\,s\,z)\|_{2,\sigma}^2 \le \exp(x^{99})\cdot\|\Theta_1(z)\|_{\infty,\sigma}^2$（左が二乗和のノルム、右が上限ノルム）。下の証明は、この形で書く。
+補題~\ref{lem:goodproj} は、二つのノルムの間の不等式である：$\|\Theta_1(\tilde{e}_0\,s\,z)\|_{2,\sigma}^2 \le \exp(x^{99})\cdot\|\Theta_1(z)\|_{\infty,\sigma}^2$（左が二乗和のノルム、右が上限ノルム）。下の証明は、この形で書く。
 \end{interpretation}
 
 \begin{proof}[証明の概略（Lean の本文を読んだ。段 1 は、主張だけ）]
 \begin{enumerate}[leftmargin=*]
 \item \textbf{$\bar{\mathsf G}$ の作用は、持ち上げの向こう側では、点のずらしになる}（\lean{lowerChain_goodProjTranslate_apply}）。$e_0 = \sum_{t \in \bar{\mathsf G}}e_0(t)\,t$（$e_0(t) \in \mathbb{C}$）と展開すると、$h \in G(Y_m)$ について
 \[
-  \Theta_1\bigl(\#\bar{\mathsf G}\cdot e_0\,s\,z\bigr)(h) \;=\; \sum_{t \in \bar{\mathsf G}}\#\bar{\mathsf G}\cdot e_0(t)\cdot\Theta_1(z)\bigl(h\,\lambda(ts)\bigr) .
+  \Theta_1\bigl(\tilde{e}_0\,s\,z\bigr)(h) \;=\; \sum_{t \in \bar{\mathsf G}}\tilde{e}_0(t)\cdot\Theta_1(z)\bigl(h\,\lambda(ts)\bigr) .
 \]
 $\lambda : \bar{\mathsf G} \to G(Y_m)$ は、$\bar{\mathsf G}$ の元を $Y_m$ の群の元に持ち上げる写像（式は、ここでは書いていない）。$\Theta_1$ が $\bar{\mathsf G}$ の作用と可換であることによる。
-\item \textbf{冪等元の係数は、すべての共役で絶対値 $1$ 以下}：$|\sigma(e_0(t))| \le 1$（$\forall\,t \in \bar{\mathsf G}$）。$e_0$ は中心の冪等元なので、$\#\bar{\mathsf G}\cdot e_0$ は、次元が $\#\bar{\mathsf G}$ 以下の表現の指標で、その値は、共役を取っても、絶対値が次元以下である。
+\item \textbf{冪等元の係数は、すべての共役で絶対値 $1$ 以下}：$|\sigma(e_0(t))| \le 1$（$\forall\,t \in \bar{\mathsf G}$）。$e_0$ は中心の冪等元なので、$\tilde{e}_0$ は、次元が $\#\bar{\mathsf G}$ 以下の表現の指標で、その値は、共役を取っても、絶対値が次元以下である。
 \item \textbf{上限ノルム。}1 の和（$\#\bar{\mathsf G}$ 項）に三角不等式を当て、2 を使う。右辺は上限ノルムなので、ずらした点 $h\,\lambda(ts)$ での値も、それで抑えられる：
 \[
-  \bigl\|\Theta_1(\#\bar{\mathsf G}\cdot e_0\,s\,z)\bigr\|_{\infty,\sigma} \;\le\; (\#\bar{\mathsf G})^2\cdot\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma} .
+  \bigl\|\Theta_1(\tilde{e}_0\,s\,z)\bigr\|_{\infty,\sigma} \;\le\; (\#\bar{\mathsf G})^2\cdot\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma} .
 \]
 \item \textbf{上限ノルムから、二乗和のノルムへ}（定義~\ref{def:norms} (3)）。$\#\mathrm{Cl}(Y_m) \le \exp(x^{30})$（\lean{card_stdClasses_le_exp}）：
 \begin{align*}
-  \bigl\|\Theta_1(\#\bar{\mathsf G}\cdot e_0\,s\,z)\bigr\|_{2,\sigma}^2
-  &\;\le\; \#\mathrm{Cl}(Y_m)\cdot\bigl\|\Theta_1(\#\bar{\mathsf G}\cdot e_0\,s\,z)\bigr\|_{\infty,\sigma}^2 \\
+  \bigl\|\Theta_1(\tilde{e}_0\,s\,z)\bigr\|_{2,\sigma}^2
+  &\;\le\; \#\mathrm{Cl}(Y_m)\cdot\bigl\|\Theta_1(\tilde{e}_0\,s\,z)\bigr\|_{\infty,\sigma}^2 \\
   &\;\le\; \exp(x^{30})\cdot(\#\bar{\mathsf G})^4\cdot\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma}^2 \\
   &\;\le\; \exp\bigl(x^{99}\bigr)\cdot\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma}^2 .
 \end{align*}
@@ -915,7 +917,7 @@ $\lambda : \bar{\mathsf G} \to G(Y_m)$ は、$\bar{\mathsf G}$ の元を $Y_m$ �
 \end{enumerate}
 \end{proof}
 \begin{itemize}[leftmargin=*]
-\item \textbf{この証明は、点ごとに進むので、右辺が上限ノルムになっている}（段 1 で点がずれても、上限なら使える）。数学としては、上限ノルムは要らないはずである：$\Theta_1(z)$ のレベルは、$\lambda(ts)$ で正規化されるので、$h \mapsto h\,\lambda(ts)$ は類の置換を引き起こし、二乗和のノルムは変わらない。それを使えば、$\|\Theta_1(\#\bar{\mathsf G}\,e_0\,s\,z)\|_{2,\sigma} \le (\#\bar{\mathsf G})^2\cdot\|\Theta_1(z)\|_{2,\sigma}$ と、同じノルムどうしの不等式になる（\interp Lean では確かめていない。この形に書き換えられるかを調べる依頼を出してある）。その場合、上限ノルムから二乗和のノルムへの切り替え（類の数を掛ける）は、別の一段になる。
+\item \textbf{この証明は、点ごとに進むので、右辺が上限ノルムになっている}（段 1 で点がずれても、上限なら使える）。数学としては、上限ノルムは要らないはずである：$\Theta_1(z)$ のレベルは、$\lambda(ts)$ で正規化されるので、$h \mapsto h\,\lambda(ts)$ は類の置換を引き起こし、二乗和のノルムは変わらない。それを使えば、$\|\Theta_1(\tilde{e}_0\,s\,z)\|_{2,\sigma} \le (\#\bar{\mathsf G})^2\cdot\|\Theta_1(z)\|_{2,\sigma}$ と、同じノルムどうしの不等式になる（\interp Lean では確かめていない。この形に書き換えられるかを調べる依頼を出してある）。その場合、上限ノルムから二乗和のノルムへの切り替え（類の数を掛ける）は、別の一段になる。
 \item 保型形式の話は、段 1 だけ。段 2 は有限群の表現論、段 3、4 は数え上げ。上限ノルムから二乗和のノルムへの切り替えは、段 4 で起きる。
 \end{itemize}
 
@@ -933,14 +935,14 @@ $\lambda : \bar{\mathsf G} \to G(Y_m)$ は、$\bar{\mathsf G}$ の元を $Y_m$ �
 \end{align*}
 以下、そういう $\varphi$、$s$、$\sigma$ を取り、$z = c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi \in \mathcal{A}^{\mathrm{pr}}(Y_0)$ と置く。
 \begin{enumerate}[leftmargin=*]
-\item \textbf{$c_B$ を外に出す。}$s\mathfrak{p}$ の定義から $s\mathfrak{p}\,\varphi = c_B\cdot\bigl(\#\bar{\mathsf G}\,e_0\,s\,z\bigr)$。$\Theta_1$ は線形で、$c_B \in \mathbb{Q}_{>0}$ なので $\sigma(c_B) = c_B$。だから
+\item \textbf{$c_B$ を外に出す。}$s\mathfrak{p}$ の定義から $s\mathfrak{p}\,\varphi = c_B\cdot\bigl(\tilde{e}_0\,s\,z\bigr)$。$\Theta_1$ は線形で、$c_B \in \mathbb{Q}_{>0}$ なので $\sigma(c_B) = c_B$。だから
 \[
-  \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \;=\; c_B^2\cdot\bigl\|\Theta_1(\#\bar{\mathsf G}\,e_0\,s\,z)\bigr\|_{2,\sigma}^2 .
+  \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \;=\; c_B^2\cdot\bigl\|\Theta_1(\tilde{e}_0\,s\,z)\bigr\|_{2,\sigma}^2 .
 \]
 残りは、右辺の二つの因子を、別々に抑えることである。
-\item \textbf{$\#\bar{\mathsf G}\,e_0\,s$ を外す。}補題~\ref{lem:goodproj} により、$\Theta_1(z)$ の上限ノルムを抑えればよい：
+\item \textbf{$\tilde{e}_0\,s$ を外す。}補題~\ref{lem:goodproj} により、$\Theta_1(z)$ の上限ノルムを抑えればよい：
 \[
-  \bigl\|\Theta_1(\#\bar{\mathsf G}\,e_0\,s\,z)\bigr\|_{2,\sigma}^2 \;\le\; \exp(x^{99})\cdot\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma}^2 .
+  \bigl\|\Theta_1(\tilde{e}_0\,s\,z)\bigr\|_{2,\sigma}^2 \;\le\; \exp(x^{99})\cdot\bigl\|\Theta_1(z)\bigr\|_{\infty,\sigma}^2 .
 \]
 \item \textbf{シーソーで、上の列に移す。}定義~\ref{def:css} により $\Theta_1(z) = \mathrm{L}_{1,\mathbf{c}_1}(\varphi)$、$\mathbf{c}_1 \in \mathrm{Ch}_1$。
 \item \textbf{合成持ち上げの大きさ。}定理~\ref{sub:thm:glued} と、仮定 $\|\varphi\|_{\infty,\sigma}^2 \le \exp(fa(\log b)^3)$ から
@@ -981,7 +983,7 @@ $\lambda : \bar{\mathsf G} \to G(Y_m)$ は、$\bar{\mathsf G}$ の元を $Y_m$ �
 \item $Y_m$ への制限（補題~\ref{lem:gaugeres}）：$Y_m$ の上で、ゲージの評価。合成持ち上げ $\mathrm{L}_{\psi,\mathbf{c}}(\varphi)$ が $p^{\mathrm{gain}_p - \mathrm{err}_p}$ で割り切れる。
 \item シーソー恒等式（\ref{sec:seesaw} 章）：下の列の側の量 $\Theta_\psi(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$ の、ゲージの評価になる。
 \item $c_B$ を掛ける：$|c_B|_p = p^{g_p}$ が打ち消して、整になる。
-\item $\#\bar{\mathsf G}\,e_0\,s$ を掛ける（補題~\ref{lem:goodprojint}）：整のまま。$s\mathfrak{p}\,\varphi \in \mathcal{T}_\iota$。
+\item $\tilde{e}_0\,s$ を掛ける（補題~\ref{lem:goodprojint}）：整のまま。$s\mathfrak{p}\,\varphi \in \mathcal{T}_\iota$。
 \item 余長を、族の指数に直し、素数と $s \in t$ について足す。
 \end{enumerate}
 
@@ -1172,15 +1174,15 @@ $p = N$ & $(U^{m/2})^{-1}(\mathcal{A}^{L}_{X,\iota})$ & $\le mfb\cdot\dim\mathca
 
 \todo{この節も、調査の報告による骨組みである。骨組み：$N$ の上の素点の半分（共役の対から一つずつ）で、格子を、標準のものから $L_j$（最後の座標が $\pi_N$ で割れるもの）に取り替える。取り替える点を $\delta_j \in G_j$ とする（サブゴールの基点 $d_j = \delta_j$）。作用素 $U$（$N$ でのヘッケ作用素の一種）を取り、$S_N = \{\varphi \in \mathcal{A}_X : U^{m/2}\varphi \text{ が } L_0 \text{ について整}\}$ と置く。出口は二つ。(i) 余長：三つの加群（標準の格子、$L_0$、$L_0$ の双対について整な形式）の比較から、$l_N = l\cdot(m/2 + 1) \le mfb\cdot\dim\mathcal{A}_X$（$l$ は、重さの箱の数の平均から決まる数）。(ii) 割り切れ方：分岐した $\varphi$ では、糊付けした二重の持ち上げの鎖 $=$ スカラー $\times$（$U^{m/2}$ の後の、直接の持ち上げの鎖）。スカラーの $N$ 進の大きさは $N^{mfb}$ 以下、直接の持ち上げは一段につき $N^{fb}$ 以下で、合わせて $N^{2mfb} = N^{\mathrm{err}_N}$。分岐の条件は、この等式の中で、和の余計な項を消すために使う。定理 A(a) では、同じ素数 $N$ が、制限で大きさを得する側に働いた（定理~\ref{sub:thm:restrict}、補題~\ref{lem:numbers} (3)）。}
 
-\subsection{$\#\bar{\mathsf G}\,e_0\,s$ を掛ける}\label{sec:Ab-goodproj}
+\subsection{$\tilde{e}_0\,s$ を掛ける}\label{sec:Ab-goodproj}
 
 \noindent\textbf{Lean のファイル}：\src{New/ThetaLift/GoodProjectionLifts.lean}。
 
-\begin{lemma}[$\#\bar{\mathsf G}\,e_0\,s$ を掛けても、整のまま]\label{lem:goodprojint}
+\begin{lemma}[$\tilde{e}_0\,s$ を掛けても、整のまま]\label{lem:goodprojint}
 \leanhead{\lean{goodProjTranslate_mem_integralForm}}{New/ThetaLift/GoodProjectionLifts.lean:37}
-$\psi \in \mathrm{Tw}$、$c \in \mathbb{C}$、$z \in \mathcal{A}^{\mathrm{pr}}(Y_0)$、$s \in \bar{\mathsf G}$ とする。$c\cdot\Theta_\psi(z)$ が $\iota$ で整なら、$c\cdot\Theta_\psi(\#\bar{\mathsf G}\cdot e_0\,s\,z)$ も $\iota$ で整である。
+$\psi \in \mathrm{Tw}$、$c \in \mathbb{C}$、$z \in \mathcal{A}^{\mathrm{pr}}(Y_0)$、$s \in \bar{\mathsf G}$ とする。$c\cdot\Theta_\psi(z)$ が $\iota$ で整なら、$c\cdot\Theta_\psi(\tilde{e}_0\,s\,z)$ も $\iota$ で整である。
 \end{lemma}
-補題~\ref{lem:goodproj}（大きさが $\exp(x^{99})$ 倍以下）に当たる。証明の入口は同じで、$\Theta_\psi(\#\bar{\mathsf G}\,e_0\,s\,z)(h) = \sum_{t \in \bar{\mathsf G}}\#\bar{\mathsf G}\cdot e_0(t)\cdot\Theta_\psi(z)(h\,\lambda(ts))$（補題~\ref{lem:goodproj} の証明の段 1）。あちらでは、係数の絶対値が $1$ 以下であることと、三角不等式を使った。こちらでは、係数 $\#\bar{\mathsf G}\cdot e_0(t)$ が代数的整数であることと、ずらす点 $\lambda(ts)$ が整であること、超距離の不等式を使う（Lean の証明の注釈による）。Lean の主張は、ひねりの条件の無い指標について述べてある。
+補題~\ref{lem:goodproj}（大きさが $\exp(x^{99})$ 倍以下）に当たる。証明の入口は同じで、$\Theta_\psi(\tilde{e}_0\,s\,z)(h) = \sum_{t \in \bar{\mathsf G}}\tilde{e}_0(t)\cdot\Theta_\psi(z)(h\,\lambda(ts))$（補題~\ref{lem:goodproj} の証明の段 1）。あちらでは、係数の絶対値が $1$ 以下であることと、三角不等式を使った。こちらでは、係数 $\tilde{e}_0(t)$ が代数的整数であることと、ずらす点 $\lambda(ts)$ が整であること、超距離の不等式を使う（Lean の証明の注釈による）。Lean の主張は、ひねりの条件の無い指標について述べてある。
 
 \subsection{組み立て：定理 A(b) の証明}\label{sec:Ab-assemble}
 
@@ -1199,7 +1201,7 @@ $\psi \in \mathrm{Tw}^{(m)}$、$l \nmid q_\psi$ を取る。$\Theta_\psi(s\mathf
 \begin{enumerate}[leftmargin=*,nosep]
 \item \textbf{シーソー恒等式}（解釈~\ref{int:seesawAb}）：$\mathbf{c}_\psi \in \mathrm{Ch}_\psi$ があって $\Theta_\psi(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi) = \mathrm{L}_{\psi,\mathbf{c}_\psi}(\varphi)$。
 \item \textbf{$c_B$ が打ち消す。}$g_l = \lfloor\mathrm{gain}_l - \mathrm{err}_l\rfloor \le \mathrm{gain}_l - \mathrm{err}_l$ なので、仮定により $l^{-g_l}\cdot\mathrm{L}_{\psi,\mathbf{c}_\psi}(\varphi)$ は $\iota$ で整。$|\iota(c_B)|_l = l^{g_l} = |\iota(l^{-g_l})|_l$（解釈~\ref{int:cB} の 3）なので、$c_B\cdot\Theta_\psi(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$ も $\iota$ で整。
-\item \textbf{$\#\bar{\mathsf G}\,e_0\,s$ を掛ける}（補題~\ref{lem:goodprojint}。$c = c_B$、$z = c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi$）：$c_B\cdot\Theta_\psi(\#\bar{\mathsf G}\,e_0\,s(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)) = \Theta_\psi(s\mathfrak{p}\,\varphi)$ も $\iota$ で整。\qedhere
+\item \textbf{$\tilde{e}_0\,s$ を掛ける}（補題~\ref{lem:goodprojint}。$c = c_B$、$z = c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi$）：$c_B\cdot\Theta_\psi(\tilde{e}_0\,s(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)) = \Theta_\psi(s\mathfrak{p}\,\varphi)$ も $\iota$ で整。\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -1214,7 +1216,7 @@ $\psi \in \mathrm{Tw}^{(m)}$、$l \nmid q_\psi$ を取る。$\Theta_\psi(s\mathf
 \textbf{一般の場合。}族を $s \in t$ ごとに分ける。指数は、族の合併について足し算になる（行列をブロック対角に並べる）ので、$\#t$ 倍。
 \end{proof}
 
-\textbf{二つの定理の組み立てを並べると。}定理 A(a)（\ref{sec:assemble}）は、$c_B^2$ を外に出し、$\#\bar{\mathsf G}\,e_0\,s$、シーソー、合成持ち上げの大きさ、の順に内側へ進み、最後に $c_B$ の大きさ（$\log c_B \le -\sum_p\mathrm{gain}_p\log p + \cdots$）で $\mathrm{gain}_p$ を消した。定理 A(b) は、素数ごとに、合成持ち上げの割り切れ方、シーソー、$c_B$ の $l$ 進の大きさ（$|c_B|_l = l^{g_l}$）で $\mathrm{gain}_l$ を消し、$\#\bar{\mathsf G}\,e_0\,s$ を掛ける。同じ $\mathrm{gain}_p$ が、一方では大きさの上界の中に、他方では割り切れ方の中に現れ、$c_B$ が、その二つを交換する（解釈~\ref{int:cB}）。
+\textbf{二つの定理の組み立てを並べると。}定理 A(a)（\ref{sec:assemble}）は、$c_B^2$ を外に出し、$\tilde{e}_0\,s$、シーソー、合成持ち上げの大きさ、の順に内側へ進み、最後に $c_B$ の大きさ（$\log c_B \le -\sum_p\mathrm{gain}_p\log p + \cdots$）で $\mathrm{gain}_p$ を消した。定理 A(b) は、素数ごとに、合成持ち上げの割り切れ方、シーソー、$c_B$ の $l$ 進の大きさ（$|c_B|_l = l^{g_l}$）で $\mathrm{gain}_l$ を消し、$\tilde{e}_0\,s$ を掛ける。同じ $\mathrm{gain}_p$ が、一方では大きさの上界の中に、他方では割り切れ方の中に現れ、$c_B$ が、その二つを交換する（解釈~\ref{int:cB}）。
 
 \section{確かめていない所}\label{sec:unverified}
 
