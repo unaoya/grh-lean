@@ -44,7 +44,7 @@ theorem IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark (hΨ : IsWeakChai
   -- `loss p / m`, pays for the low columns (`lowColumnCount`) and for the powers
   -- `p ^ transferExponent p`.
   have h_lift (j : ℕ) (hj : j ∈ range D.m) :
-      #Λ * D.transferExponent p + liftLoss Λ j ≤ (2 * D.loss p - D.gain p) / D.m := by
+      #Λ * D.transferExponent p + neighborLiftGaugeExponent Λ j ≤ (2 * D.loss p - D.gain p) / D.m := by
     have h_bound : D.gain p / D.m + #(D.aPlaces ∩ placesInducing Λ) * (D.a / D.x₁) -
         D.loss p / D.m ≤ D.divisibilityBound p j (placesInducing Λ) := by
       have h_ne : p ≠ P.d := ne_of_chiK_ne_zero (by simp [hΛ.isExceptional.chiK_eq_neg_one])
@@ -54,7 +54,7 @@ theorem IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark (hΨ : IsWeakChai
           lowColumnCount D.columnCount (D.n (j + 1)) σ ≤
         D.loss p / D.m + #(D.aPlaces ∩ placesInducing Λ) * (D.a / D.x₁) :=
       hΛ.card_mul_transferExponent_add_sum_lowColumns_le (mem_range.1 hj)
-    rw [liftLoss, sub_div, mul_div_assoc]
+    rw [neighborLiftGaugeExponent, sub_div, mul_div_assoc]
     linarith
   exact (hΨ.gaugeLe_scaledHeckeOperator_pow hQ hΛ.toIsMarked hv).rpow_mono
     (sum_range_le_of_le_div hm_pos.ne' h_lift)

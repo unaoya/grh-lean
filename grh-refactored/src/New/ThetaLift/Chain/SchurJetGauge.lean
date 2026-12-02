@@ -32,10 +32,10 @@ Notions from other files:
   the translates of the integral vacuum `intVacuum V = vacuumScale ^ card n • V.vacElem` by the
   vectors that `δ` makes integral above `p`.
 
-## Relation to the literature
+## Related modules
 
 See `New.UpperBound.Divisibility.LocalDivisibility` and
-`New.JetEstimates.Kernels.GaloisJetBounds` for related work.
+`New.JetEstimates.Size` for the local lift bounds and the conjugate size bounds, respectively.
 -/
 
 /-! ## Standard data and the p-adic gauge of a theta kernel -/
@@ -164,6 +164,28 @@ lemma mem_raises_of_standardData {c : ℂ} {K : Subgroup (Gf (P.E s) n)}
   rw [h_entry, diagonalWeight_one, one_mul]
   simpa only [map_div₀, norm_div] using norm_jet_jetSeries_le_pow hδ hf c hQ
 
+/-- At the identity, the Schur jet estimate gives the kernel gauge with the exact factorial loss. -/
+lemma mem_raises_predictedDivisibility_factorialLoss {c : ℂ} {K : Subgroup (Gf (P.E s) n)}
+    {a b : AutChar (E P s)} {ψ ψ' : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}
+    {ha : a.HasWeight ea ψ} {hb : b.HasWeight eb ψ'}
+    {p : ℕ} [Fact p.Prime] [PadicPlace p] {hκ : IsLiftWeight n n' κ eb e}
+    (hp : chiK P.d p ≠ 1) (hc : ‖ιₚ c‖ ≤ 1)
+    {Φ : ↥((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')).finitePart}
+    (hΦ : Φ.val ∈ standardData ((stdSpace (E P s) n).hom (stdSpace (E P s) n')) 1) :
+    let N : ℕ := card n'
+    Φ ∈ (thetaKernel hκ (c * P.jetScale s) ha hb K).raises 1 1
+      (p ^ (-(predictedDivisibility P.d p (P.partner s p) κ N -
+        directionJetFactorialLoss p (card (P.Φ s)) N (boxes κ N)) : ℝ)) := by
+  -- Apply the Schur entry bound with every column retained and no charges.
+  intro N
+  have h_one : (thetaKernel hκ (c * P.jetScale s) ha hb K).ω (1, 1 * 1 * 1) Φ = Φ := by
+    simp [Prod.mk_one_one]
+  rw [← h_one]
+  refine omega_mem_raises_of_schurJet_le hΦ (one_mem _) (one_mem _) (d := 1) (u := 1) (by simp)
+    fun f hf i' i ↦ ?_
+  simpa [N, diagonalWeight_one, eraseHeightOne_empty, fillingCharge_zero] using
+    norm_schurJet_jetSeries_le_of_charges_factorialLoss hp hκ.1 hf hc ∅ 0 (by simp [IsChargeExponent]) i' i
+
 /-- One lift at a prime `p` that is not split in `P.K = ℚ(√(-P.d))`. Take the theta kernel
 (`New.thetaKernel`) of weight `(κ, e)` and scale `c * P.jetScale s`, with `c` integral at `p`, at
 any level `K`. A standard datum `Φ` for `δ = 1` multiplies the `p`-adic gauge by at most
@@ -183,15 +205,18 @@ lemma mem_raises_predictedDivisibility {c : ℂ} {K : Subgroup (Gf (P.E s) n)}
     Φ ∈ (thetaKernel hκ (c * P.jetScale s) ha hb K).raises 1 1
       (p ^ (-(predictedDivisibility P.d p (P.partner s p) κ N -
         card (P.Φ s) * N ^ 3 * (1 + Real.logb p (max (boxes κ N) 1 : ℕ))) : ℝ)) := by
-  -- Apply the Schur entry bound with every column retained and no charges.
   intro N
-  have h_one : (thetaKernel hκ (c * P.jetScale s) ha hb K).ω (1, 1 * 1 * 1) Φ = Φ := by
-    simp [Prod.mk_one_one]
-  rw [← h_one]
-  refine omega_mem_raises_of_schurJet_le hΦ (one_mem _) (one_mem _) (d := 1) (u := 1) (by simp)
-    fun f hf i' i ↦ ?_
-  simpa [N, diagonalWeight_one, eraseHeightOne_empty, fillingCharge_zero] using
-    norm_schurJet_jetSeries_le_of_charges hp hκ.1 hf hc ∅ 0 (by simp [IsChargeExponent]) i' i
+  have hExact := mem_raises_predictedDivisibility_factorialLoss
+    (K := K) (ha := ha) (hb := hb) (hκ := hκ) hp hc hΦ
+  have hBound : (p : ℝ) ^ (-(predictedDivisibility P.d p (P.partner s p) κ N -
+      directionJetFactorialLoss p (card (P.Φ s)) N (boxes κ N))) ≤
+      p ^ (-(predictedDivisibility P.d p (P.partner s p) κ N -
+        card (P.Φ s) * N ^ 3 * (1 + Real.logb p (max (boxes κ N) 1 : ℕ)))) := by
+    apply Real.rpow_le_rpow_of_exponent_le (mod_cast Nat.Prime.one_le Fact.out)
+    linarith [directionJetFactorialLoss_le p (card (P.Φ s)) N (boxes κ N)]
+  simpa only [one_smul] using
+    (thetaKernel hκ (c * P.jetScale s) ha hb K).smul_mem_raises (z := 1) hExact
+      (by simpa only [map_one, norm_one, one_mul] using hBound)
 
 /-- Take the theta kernel (`New.thetaKernel`) of weight `(κ, e)`, with `κ` giving the column numbers
 of the diagrams, and of scale `c * P.jetScale s`, where `P.jetScale s` is the scale of Taylor series

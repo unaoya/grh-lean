@@ -17,14 +17,10 @@ namespace New.Selmer
 open Polynomial Fintype Module Filter Patching Isotypic Real LinearMap LevelPlaces.LevelForm
   Submodule IsLiftSetting NeZero OddPart PadicInt Units
 
-/-- The bound `sel + 2 t′ ram + r′ loc + err` for the valuations of the eigenvalues of the operator
-that clears denominators. Here `r′ = card r`, `t′ = O.rankDiff`, `loc = localDefectBound D ℓ` and
-`err = denominatorError D ℓ`; `ram` bounds the ramification of the twist and `sel` the lengths of
-the Selmer groups. -/
-noncomputable def liftValuationBound {P : Parameters} {D : Data P} (ℓ : ℕ) [ThePrime ℓ]
-    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] (O : DescentPair D.E r n)
-    (ram sel : ENNReal) : ENNReal :=
-  sel + 2 * O.rankDiff * ram + card r * localDefectBound D ℓ + denominatorError D ℓ
+/-- The valuation budget is `sel + 2 * stringLength * ram + rank * localDefect + error`. -/
+noncomputable def liftValuationBound (rank stringLength : ℕ)
+    (ram sel localDefect error : ENNReal) : ENNReal :=
+  sel + 2 * stringLength * ram + rank * localDefect + error
 
 /-- A continuous representation of a compact group over `ℚ̄_ℓ` keeps a lattice, so its
 characteristic polynomials have integral coefficients. -/
@@ -103,10 +99,10 @@ lemma primePowDivisibilityBound_spec {ℓ : ℕ} [ThePrime ℓ] {b : EllAdicInte
 
 /-- The character `normalizingAvatar O` is unramified away from `ℓ`, so it is trivial at the tame
 generator of a place `A` over `w ∤ ℓ`. -/
-lemma normalizingAvatar_tameGenerator {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
+lemma normalizingAvatar_tameGenerator {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E] {ℓ : ℕ} [ThePrime ℓ]
     [PadicIso ℓ]
-    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] (O : DescentPair D.E r n)
-    {w : FinPlace D.E} {A : ClosurePlace} (hA : IsPlaceOver A w) (hw : ↑ℓ ∉ w.asIdeal) :
+    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] (O : DescentPair E r n)
+    {w : FinPlace E} {A : ClosurePlace} (hA : IsPlaceOver A w) (hw : ↑ℓ ∉ w.asIdeal) :
     (normalizingAvatar O hA.tameGenerator : PadicAlgCl ℓ) = 1 := by
   rw [normalizingAvatar_eq_of_isFrob_inv hA hw 0 (inv_mem hA.tameGenerator.prop), pow_zero]
 
@@ -124,12 +120,12 @@ the `N x`, and the traces of the relations, with polynomials `e j` of value `1` 
 `tame j` to `φ j` (`IsTraceIdeal`). Then one family `f` of polynomials in the `X j` multiplies every
 family `x ↦ det (1 - N x g)` into `𝒥`, has on `𝓧` no monomial properly dividing `∏ X j`, and has at
 `x₀` a coefficient `d` of `∏ X j` with `D.chosenGroupOrder ^ 2 * d` of valuation at most
-`liftValuationBound ℓ O ram sel`. -/
+`liftValuationBound`. -/
 lemma exists_isCommonRibetElement_ellVal_le {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
     [PadicIso ℓ] {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {O : DescentPair D.E r n} {ϑ : D.Twist}
     {c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]} (hc : AdmissibleLiftSetting O c ϑ)
-    {ram : ENNReal} (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar ram)
+    {ram : ENNReal} (hϑ : IsAuxTwist (admissibleBadPlaces D ℓ) ϑ.Q ϑ.invAvatar ram)
     {J : Type} [Fintype J] [LinearOrder J] {ν h : ℕ} {w : J → FinPlace D.E} {tame φ : J → AbsGal D}
     {exponent : J →o {e : Fin O.rankDiff // 0 < (e : ℕ)}} {g₀ : AbsGal D}
     (h_le : h ≤ padicValNat ℓ D.chosenGroupOrder)
@@ -152,7 +148,8 @@ lemma exists_isCommonRibetElement_ellVal_le {P : Parameters} {D : Data P} {ℓ :
     ∃ d : PadicAlgCl ℓ,
       IsCommonRibetElement 𝒥
         (fun (g : AbsGal D) (x : Y) ↦ (1 - (normalisedRep O (sys x).galRep g).val).det) x₀ d ∧
-      ellVal (ℓ := ℓ) (D.chosenGroupOrder ^ 2 * d) ≤ liftValuationBound ℓ O ram sel := by
+      ellVal (ℓ := ℓ) (D.chosenGroupOrder ^ 2 * d) ≤ liftValuationBound (card r) O.rankDiff ram sel
+          (localDefectBound D ℓ) (denominatorError D ℓ) := by
   choose jumps R hR h_trace γ y h_lattice h_selmer using
     fun x : sys ⁻¹' 𝓧 ↦ h_lift (sys x) x.prop
   obtain ⟨d, hd, hd_le⟩ :=
@@ -163,16 +160,18 @@ lemma exists_isCommonRibetElement_ellVal_le {P : Parameters} {D : Data P} {ℓ :
       ≤ ellVal ((D.chosenGroupOrder : PadicAlgCl ℓ) ^ 2) + ellVal d := ellVal_mul_le
     _ = ellVal d + 2 * padicValNat ℓ D.chosenGroupOrder := by
         rw [ellVal_pow, ellVal_natCast (NeZero.ne _), add_comm, Nat.cast_ofNat]
-    _ ≤ liftValuationBound ℓ O ram sel := hd_le
+    _ ≤ liftValuationBound (card r) O.rankDiff ram sel
+          (localDefectBound D ℓ) (denominatorError D ℓ) := hd_le
 
 /-- The operator at a base system `x₀ ∈ 𝓧`. Let the types `c` form a lift setting for the pair `O`
 and the twist `ϑ`, of ramification at most `ram`. Let each system in `𝓧` lift a row with a twisted
 lattice, the Selmer length for `x₀` being at most the finite `sel`. Let `B` be base data. At every
-level made of places outside `badPlaces D ℓ`, let each system of `B` have as normalised
+level made of places outside `admissibleBadPlaces D ℓ`, let each system of `B` have as normalised
 representation `N x` one of the weights `wt` and the type made from `c` (`IsRepOfType`), with
 `(N x g - ϑ.invAvatar g) (N x g - 1)` zero on inertia above `ϑ.Q` and its conjugate. Then at some
 level `L` there are eigenvalues `s` such that: (a) `D.chosenGroupOrder ^ 2 * s x₀` has valuation at
-most `liftValuationBound ℓ O ram sel = sel + 2 * O.rankDiff * ram + card r * localDefectBound D
+most `liftValuationBound (card r) O.rankDiff ram sel
+          (localDefectBound D ℓ) (denominatorError D ℓ) = sel + 2 * O.rankDiff * ram + card r * localDefectBound D
 ℓ + denominatorError D ℓ`; (b) if `l` and `y` are forms of base level, `D.chosenGroupOrder • l` is
 integral, `y` is supported on `𝓧` and `l`, `y` have the same components outside the base systems
 that are not weak lifts (weak lift: all characteristic polynomials have the root `1`), then
@@ -184,18 +183,18 @@ lemma exists_ellVal_le_and_diagOp_mem_ellIntegralForm {P : Parameters} {D : Data
     [PadicIso ℓ] {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] [Nonempty n]
     {O : DescentPair D.E r n} {ϑ : D.Twist}
     {c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]} (hc : AdmissibleLiftSetting O c ϑ)
-    {ram : ENNReal} (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar ram)
+    {ram : ENNReal} (hϑ : IsAuxTwist (admissibleBadPlaces D ℓ) ϑ.Q ϑ.invAvatar ram)
     {𝓧 : Set (Isotypic (stdSpace D.E n) (O.columnCount, O.detExp))} {sel : ENNReal}
     {x₀ : Isotypic (stdSpace D.E n) (O.columnCount, O.detExp)}
     (h_lift : ∀ x ∈ 𝓧, IsLiftWithTwistedLattice O ϑ sel x₀ x)
     (h_sel_ne_top : sel ≠ ⊤) {wt : (D.E →+* ℂ) → Multiset ℤ}
     (B : BaseLevel (stdSpace D.E n) (O.columnCount, O.detExp) D.chosenGroupOrder)
     (h_isRepOfType : ∀ (K : Type) [Finite K] (u : K → FinPlace D.E),
-      (∀ k : K, u k ∉ badPlaces D ℓ) →
+      (∀ k : K, u k ∉ admissibleBadPlaces D ℓ) →
       ∀ x ∈ B.Eigensystem u, IsRepOfType (placesAboveM D) O O.rankDiff wt
         (fun i : O.ChosenIndex ↦ scaledTypePoly O c i * (X - 1) ^ O.rankDiff)
         (Set.conjClosure ϑ.Q ∪ (Set.range u).conjClosure) (normalisedRep O x.galRep))
-    (h_quad : ∀ (K : Type) [Finite K] (u : K → FinPlace D.E), (∀ k : K, u k ∉ badPlaces D ℓ) →
+    (h_quad : ∀ (K : Type) [Finite K] (u : K → FinPlace D.E), (∀ k : K, u k ∉ admissibleBadPlaces D ℓ) →
       ∀ x ∈ B.Eigensystem u, ∀ g ∈ inertiaAbove (Set.conjClosure ϑ.Q),
         ((normalisedRep O x.galRep g).val - ϑ.invAvatar g • 1) *
           ((normalisedRep O x.galRep g).val - 1) = 0)
@@ -203,7 +202,8 @@ lemma exists_ellVal_le_and_diagOp_mem_ellIntegralForm {P : Parameters} {D : Data
     ∃ J : Type, ∃ (_ : Finite J) (L : J → FinPlace D.E) (s : B.Eigensystem L → PadicAlgCl ℓ),
       -- (a)
       (∀ x : B.Eigensystem L, x.val = x₀ →
-        ellVal (ℓ := ℓ) (D.chosenGroupOrder ^ 2 * s x) ≤ liftValuationBound ℓ O ram sel) ∧
+        ellVal (ℓ := ℓ) (D.chosenGroupOrder ^ 2 * s x) ≤ liftValuationBound (card r) O.rankDiff ram sel
+          (localDefectBound D ℓ) (denominatorError D ℓ)) ∧
       -- (b)
       ∀ l ∈ B.FormOfLevel ![], D.chosenGroupOrder • l ∈ BaseLevel.EllIntegralForm →
         ∀ y ∈ B.FormOfLevel ![],
@@ -218,7 +218,7 @@ lemma exists_ellVal_le_and_diagOp_mem_ellIntegralForm {P : Parameters} {D : Data
   -- lifts.
   let N (x : Isotypic (stdSpace D.E n) (O.columnCount, O.detExp)) : GalRep ℓ D.E n :=
     normalisedRep O x.galRep
-  have h_int {K : Type} [Finite K] {u : K → FinPlace D.E} (hu : ∀ k : K, u k ∉ badPlaces D ℓ)
+  have h_int {K : Type} [Finite K] {u : K → FinPlace D.E} (hu : ∀ k : K, u k ∉ admissibleBadPlaces D ℓ)
       (x : B.Eigensystem u) (g : Gal(Ω/D.E)) (i : ℕ) : ‖(N x g).val.charpoly.coeff i‖ ≤ 1 :=
     norm_charpoly_coeff_le_one_of_continuous (h_isRepOfType K u hu x x.prop).continuous g i
   have h_int_base : ∀ (x : B.Eigensystem ![]) (g : Gal(Ω/D.E)) (i : ℕ),
@@ -277,7 +277,8 @@ lemma exists_ellVal_le_and_diagOp_mem_ellIntegralForm {P : Parameters} {D : Data
         (fun j ↦ j) e) :
       ∃ d : PadicAlgCl ℓ, IsCommonRibetElement 𝒥
           (fun (g : Gal(Ω/D.E)) (x : B.Eigensystem Q.place) ↦ (1 - (N x.val g).val).det) x₁ d ∧
-        ellVal (ℓ := ℓ) (D.chosenGroupOrder ^ 2 * d) ≤ liftValuationBound ℓ O ram sel :=
+        ellVal (ℓ := ℓ) (D.chosenGroupOrder ^ 2 * d) ≤ liftValuationBound (card r) O.rankDiff ram sel
+          (localDefectBound D ℓ) (denominatorError D ℓ) :=
     exists_isCommonRibetElement_ellVal_le hc hϑ h_le h_tri (𝓧 := 𝓧)
       (sys := fun x : B.Eigensystem Q.place ↦ x.val)
       (fun x ↦ h_isRepOfType J Q.place h_good x x.prop) (fun x ↦ h_quad J Q.place h_good x x.prop)

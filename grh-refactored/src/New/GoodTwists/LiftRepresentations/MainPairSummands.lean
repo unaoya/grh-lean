@@ -3,7 +3,7 @@ module
 public import New.GoodTwists.LiftRepresentations.RowsFromEigensystems
 
 /-!
-# Main summands of rank-one lifts
+# The trivial representation in rank one
 -/
 
 @[expose] public section
@@ -42,36 +42,3 @@ lemma New.Selmer.isRepOfType_one {E : Type} [Field E] [CMType E] [WeilData E]
   -- the only root of the label `X - 1` is `1`
   rw [← C_1, aroots_X_sub_C]
   simpa using h_kills A s
-
-/-- The representation for a main pair is the rank-one twist of the trivial representation. -/
-noncomputable def New.Selmer.mainPairSummandRep {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
-    (ι : PadicIso ℓ) (p : {p : D.CriticalPair × D.LiftIndex // p.1.IsMainPair p.2}) :
-    GalRep ℓ D.E Unit :=
-  mainSummandRep ι (p.val.1.lValueData p.prop.hasLiftRank (1 : D.Twist)).descentPair 1
-
-/-- A critical pair `(ν, z)` is a main pair for an index `1 ≤ j ≤ m` if `m < z ≤ r`, the tame part
-of `ν` is `D.chiMLocal ^ j`, and the weight `-c` of `ν` has `w + r - t ≤ c ≤ w` at each infinite
-place, for `w = D.liftWeight j`. Here `m` is the number of lifts, `r = D.r`, `t = D.t`, and
-`D.chiMLocal` is the fixed family of residue characters that is trivial off the chosen places. The
-data `lValueData` describe the theta lift of `ν`, untwisted, from `U(1)` to `U(2 z)`. Then there is
-an `ℓ`-adic representation `T` of rank one that is a main summand (`IsMainSummand`) for this lift
-and the constant system `1` of Hecke eigenvalues: `T` satisfies `IsMainSummandLike`, and for every
-twist of the lift the Galois representations attached to lifted eigenforms have, up to
-normalisation, the trace of the twisted `T` plus a string of characters. -/
-lemma New.Selmer.mainPairSummandRep_spec {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
-    {ι : PadicIso ℓ} (p : {p : D.CriticalPair × D.LiftIndex // p.1.IsMainPair p.2}) :
-    AdmissibleMainSummand (p.val.1.lValueData p.prop.hasLiftRank (1 : D.Twist)).descentPair 1
-      (mainPairSummandRep ι p) := by
-  obtain ⟨⟨q, j⟩, hq : q.IsMainPair j⟩ := p
-  -- the main summand comes from the trivial representation, whose only jump is `0`
-  refine mainSummandRep_spec ι (isLiftSetting_mainPair 1 hq) 1 (fun _ ↦ {0}) 1
-    (isRepOfType_one (placesAboveM D) _) (by simp) ?_
-  -- the shifted jump is that of `isMainSummandWeights_mainPair`
-  obtain ⟨h_card, hz_large⟩ : Fintype.card (RankOneIndex q.z) = 2 * q.z ∧ 2 ≤ q.z :=
-    hq.hasLiftRank
-  have h_weight (v : D.Φ) : q.negWeight v - q.z + 2 * q.z / 2 = q.negWeight v := by
-    grind [q.le_negWeight v]
-  have h_shift : ((1 : ℕ) - (2 * q.z - 1 : ℕ) : ℤ) / 2 = 1 - q.z := by omega
-  have h_jump (s c z : ℤ) : 0 - (1 - z - s * -c) = z - 1 - s * c := by ring
-  simpa only [DescentPair.rankDiff, Fintype.card_unit, h_card, h_weight, h_shift,
-    Multiset.map_singleton, h_jump] using isMainSummandWeights_mainPair hq

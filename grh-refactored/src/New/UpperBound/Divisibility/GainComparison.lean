@@ -47,20 +47,21 @@ variable {P : Parameters} {D : Data P}
 /-- The divisibility bound at `p` of stage `j`, for a set `ev` of places. Remove the columns of
 height one at the places of `ev` from the diagrams `D.columnCount`, read at heights below
 `n = D.n (j + 1)`. The bound is the predicted divisibility of what remains, plus the full gain
-`γ_p = gammaPrime P.d p` for each removed box, less `f n ^ 3 (1 + log_p (max B 1))`. Here `B` is the
+`γ_p = gammaPrime P.d p` for each removed box, less `directionJetFactorialLoss p f n B`. Here `B` is the
 number of boxes before the removal. -/
 noncomputable def divisibilityBound (p j : ℕ) (ev : Finset D.Φ) : ℝ :=
   predictedDivisibility P.d p (P.partner D.towerExp p) (eraseHeightOne D.columnCount ev)
     (D.n (j + 1)) +
     gammaPrime P.d p * (boxes D.columnCount (D.n (j + 1)) - boxes (eraseHeightOne D.columnCount ev)
       (D.n (j + 1))) -
-    D.f * D.n (j + 1) ^ 3 * (1 + logb p (max (boxes D.columnCount (D.n (j + 1))) 1 : ℕ))
+    directionJetFactorialLoss p D.f (D.n (j + 1)) (boxes D.columnCount (D.n (j + 1)))
 
 /-- The term of the place `τ` and the exponent `e` in the predicted divisibility of stage `j`, after
 removing the long rows at the places of `ev` and without the factor `v(π_p)`. It is zero unless
 `e ∈ I_p = positivePartnerExponents P.d p`, and `P.partner D.towerExp p e τ` is the place
-`(-p ^ e) τ`. -/
-noncomputable def partnerTerm (p j : ℕ) (ev : Finset D.Φ) (τ : D.Φ) (e : ℕ) : ℝ :=
+`(-p ^ e) τ`.
+The former name `partnerTerm` referred to the comparison with the partner place. -/
+noncomputable def partnerDiagramDivisibilityTerm (p j : ℕ) (ev : Finset D.Φ) (τ : D.Φ) (e : ℕ) : ℝ :=
   let r := D.n (j + 1)
   let τ' := P.partner D.towerExp p e τ
   let rows := heightOneColumns (eraseHeightOne D.columnCount ev) r
@@ -73,12 +74,12 @@ noncomputable def partnerTerm (p j : ℕ) (ev : Finset D.Φ) (τ : D.Φ) (e : �
 
 variable {p : ℕ} [q : Fact p.Prime]
 
-/-- The terms `partnerTerm p j S τ e = (L τ / p ^ e - L τ' - c τ')₊ + (l τ / p ^ e - l τ')₊ - c
+/-- The terms `partnerDiagramDivisibilityTerm p j S τ e = (L τ / p ^ e - L τ' - c τ')₊ + (l τ / p ^ e - l τ')₊ - c
 τ / p ^ e`, are summable over `e`. Here `τ' = (-p ^ e) τ`. Below height `n_{j+1}`, `L` counts
 the surviving columns of height one, `c` the other columns, and `l` the boxes in those other columns.
 The term is zero outside `positivePartnerExponents P.d p`. -/
-lemma summable_partnerTerm (j : ℕ) (S : Finset D.Φ) (τ : D.Φ) :
-    Summable (partnerTerm p j S τ) := by
+lemma summable_partnerDiagramDivisibilityTerm (j : ℕ) (S : Finset D.Φ) (τ : D.Φ) :
+    Summable (partnerDiagramDivisibilityTerm p j S τ) := by
   -- Each term is bounded in absolute value by a constant times `1 / p ^ e`.
   refine (hasSum_div_pow_positivePartnerExponents P.d p
     ((heightOneColumns (eraseHeightOne D.columnCount S) (D.n (j + 1)) τ : ℝ)
@@ -86,7 +87,7 @@ lemma summable_partnerTerm (j : ℕ) (S : Finset D.Φ) (τ : D.Φ) :
       + lowColumnCount D.columnCount (D.n (j + 1)) τ)).summable.of_norm_bounded fun e ↦ ?_
   have h_abs {a a' b b' c : ℝ} (ha : 0 ≤ a) (ha' : 0 ≤ a') (hb : 0 ≤ b) (hb' : 0 ≤ b')
       (hc : 0 ≤ c) : |(a - a')⁺ + (b - b')⁺ - c| ≤ a + b + c := by grind [posPart_def]
-  simp only [partnerTerm]
+  simp only [partnerDiagramDivisibilityTerm]
   rw [sub_sub, add_div, add_div, norm_eq_abs]
   split_ifs
   · apply h_abs <;> positivity
@@ -186,18 +187,18 @@ lemma min_longRow_add_lowColumns_add_min_lowBoxes_le (hj : j < D.m) (S : Finset 
 Remove from the diagrams `D.columnCount` the columns of height one at the places of `S`, and read
 them at heights below `n_{j+1}`. Their `predictedDivisibility` at `p`, for the partner map
 `P.partner D.towerExp p e τ = (-p ^ e) τ`, is by definition `v(π_p) = piPrimeValuation P.d p` times
-the sum over all `e` and `τ` of `partnerTerm p j S τ e`, the term that compares the diagram at `τ`
+the sum over all `e` and `τ` of `partnerDiagramDivisibilityTerm p j S τ e`, the term that compares the diagram at `τ`
 with that at its partner, less a correction if `p = d`. The correction is at most `2 a / (p m)` for
 each of the `f` places, where `a = D.a` is the length of a long row. -/
 lemma sub_le_predictedDivisibility (hj : j < D.m) (S : Finset D.Φ) :
-    piPrimeValuation P.d p * ∑ τ : D.Φ, ∑' e : ℕ, partnerTerm p j S τ e -
+    piPrimeValuation P.d p * ∑ τ : D.Φ, ∑' e : ℕ, partnerDiagramDivisibilityTerm p j S τ e -
         D.f * (2 * (D.a / p / D.m)) ≤
       predictedDivisibility P.d p (P.partner D.towerExp p) (eraseHeightOne D.columnCount S)
         (D.n (j + 1)) := by
   simp only [predictedDivisibility,
     lowColumnCount_eraseHeightOne, lowBoxCount_eraseHeightOne]
-  rw [← Summable.tsum_finsetSum fun τ _ ↦ summable_partnerTerm j S τ]
-  refine sub_le_sub (by simp only [partnerTerm, sum_ite_irrel, sum_const_zero, le_refl]) ?_
+  rw [← Summable.tsum_finsetSum fun τ _ ↦ summable_partnerDiagramDivisibilityTerm j S τ]
+  refine sub_le_sub (by simp only [partnerDiagramDivisibilityTerm, sum_ite_irrel, sum_const_zero, le_refl]) ?_
   split_ifs with h_ramified
   · subst h_ramified
     grw [sum_le_card_nsmul univ _ _ fun τ _ ↦
@@ -230,15 +231,15 @@ left side is the share of `τ` in `gain p / m`, namely `s_p(a, τ)` (for an a-pl
 class `1` modulo `q₀`) plus `k s_p(w(τ), τ)` with `k` the rank of the source, increased by
 `v a / x₁` if `τ` is an a-place in `S`. It is at most `v` times the sum of three terms, plus `γ_p`
 times the number of columns of height below `n_{j+1}` other than `1`, plus `γ_p a`
-if `τ` is an a-place in `S`. The three terms are the series of `partnerTerm p j S τ e`, the series
+if `τ` is an a-place in `S`. The three terms are the series of `partnerDiagramDivisibilityTerm p j S τ e`, the series
 of `a / p ^ e` over the `e ∈ I_p` such that `τ` and `(-p ^ e) τ` are a-places outside `S`
 (collisions), and `2 x ^ 60` for each of the `clog p ⌈x₁⌉₊` exponents `e` with `p ^ e < x₁`. -/
-lemma localPrimeSum_add_le_mul_tsum_partnerTerm_add (hj : j < D.m) (hp : D.IsSmallNonsplit p)
+lemma localPrimeSum_add_le_mul_tsum_partnerDiagramDivisibilityTerm_add (hj : j < D.m) (hp : D.IsSmallNonsplit p)
     (S : Finset D.Φ) (τ : D.Φ) :
     (if τ ∈ D.aPlaces then D.localPrimeSum p D.a τ else 0) +
         D.k * D.localPrimeSum p (D.weight τ) τ +
         piPrimeValuation P.d p * (if τ ∈ D.aPlaces ∩ S then D.a / D.x₁ else 0) ≤
-      piPrimeValuation P.d p * ((∑' e : ℕ, partnerTerm p j S τ e) +
+      piPrimeValuation P.d p * ((∑' e : ℕ, partnerDiagramDivisibilityTerm p j S τ e) +
           (∑' e : ℕ, if D.IsCollision p S τ e then (D.a / p ^ e : ℝ) else 0) +
           clog p ⌈D.x₁⌉₊ * (2 * D.x ^ 60)) +
         gammaPrime P.d p * (lowColumnCount D.columnCount (D.n (j + 1)) τ +
@@ -250,7 +251,7 @@ lemma localPrimeSum_add_le_mul_tsum_partnerTerm_add (hj : j < D.m) (hp : D.IsSma
       (if τ ∈ D.aPlaces then 1 else 0) * (D.localPrimeSum p D.a τ / piPrimeValuation P.d p) +
           D.k * (D.localPrimeSum p (D.weight τ) τ / piPrimeValuation P.d p) +
           (if τ ∈ D.aPlaces ∩ S then D.a / D.x₁ else 0) ≤
-        ∑' e : ℕ, partnerTerm p j S τ e +
+        ∑' e : ℕ, partnerDiagramDivisibilityTerm p j S τ e +
           (lowColumnCount D.columnCount (D.n (j + 1)) τ +
           if τ ∈ D.aPlaces ∩ S then (D.a : ℝ) else 0) * gammaPrime P.d p /
             piPrimeValuation P.d p +
@@ -290,13 +291,13 @@ lemma localPrimeSum_add_le_mul_tsum_partnerTerm_add (hj : j < D.m) (hp : D.IsSma
     simp [sum_ite_of_true]
   refine hasSum_le (fun e ↦ ?_)
     ((((h_gain D.a).mul_left _).add ((h_gain (D.weight τ)).mul_left _)).add h_surplus)
-    ((((summable_partnerTerm j S τ).hasSum.add h_full).add h_coll.hasSum).add h_err)
+    ((((summable_partnerDiagramDivisibilityTerm j S τ).hasSum.add h_full).add h_coll.hasSum).add h_err)
   by_cases he : e ∈ positivePartnerExponents P.d p
   swap
   · have h_ne : e ≠ 1 := fun h_one ↦
       he (by simpa [h_one] using one_mem_positivePartnerExponents hp.2)
-    simpa [partnerTerm, IsCollision, he, h_ne] using by positivity
-  simp only [partnerTerm, he, ite_true, add_div, ite_div, zero_div, ite_mul, one_mul, zero_mul,
+    simpa [partnerDiagramDivisibilityTerm, IsCollision, he, h_ne] using by positivity
+  simp only [partnerDiagramDivisibilityTerm, he, ite_true, add_div, ite_div, zero_div, ite_mul, one_mul, zero_mul,
     ← ite_and, Parameters.partner]
   by_cases h_small : e ∈ range (clog p ⌈D.x₁⌉₊)
   · rw [ite_eq_left h_small]
@@ -348,16 +349,16 @@ lemma le_divisibilityBound (hj : j < D.m) (hp : D.IsSmallNonsplit p) (S : Finset
       (if τ ∈ D.aPlaces then D.localPrimeSum p D.a τ else 0) +
           D.k * D.localPrimeSum p (D.weight τ) τ +
           v * (if τ ∈ D.aPlaces ∩ S then D.a / D.x₁ else 0) ≤
-        v * ∑' e, partnerTerm p j S τ e + γ * (if τ ∈ D.aPlaces ∩ S then (D.a : ℝ) else 0) +
+        v * ∑' e, partnerDiagramDivisibilityTerm p j S τ e + γ * (if τ ∈ D.aPlaces ∩ S then (D.a : ℝ) else 0) +
           (∑' e : ℕ, if D.IsCollision p S τ e then (D.a / p ^ e : ℝ) else 0) + 2 * u := by
     -- A collision costs at most `v ≤ 1` times its term.
-    linarith [localPrimeSum_add_le_mul_tsum_partnerTerm_add hj hp S τ,
+    linarith [localPrimeSum_add_le_mul_tsum_partnerDiagramDivisibilityTerm_add hj hp S τ,
       gammaPrime_mul_lowColumns_le (p := p) hj τ,
       mul_le_of_le_one_left (tsum_nonneg fun e ↦ by positivity :
         0 ≤ ∑' e : ℕ, if D.IsCollision p S τ e then (D.a / p ^ e : ℝ) else 0) hv_le]
   have h_sum : ∑ τ ∈ D.aPlaces, D.localPrimeSum p D.a τ + D.k * D.localPrimeSumTotal p +
         v * #(D.aPlaces ∩ S) * (D.a / D.x₁) ≤
-      v * ∑ τ, ∑' e, partnerTerm p j S τ e + γ * (#(D.aPlaces ∩ S) * D.a) + D.collisionSum p S +
+      v * ∑ τ, ∑' e, partnerDiagramDivisibilityTerm p j S τ e + γ * (#(D.aPlaces ∩ S) * D.a) + D.collisionSum p S +
         D.f * (2 * u) := by
     simpa [sum_add_distrib, ← mul_sum, localPrimeSumTotal, collisionSum, mul_assoc, mul_left_comm,
       f,
@@ -367,17 +368,23 @@ lemma le_divisibilityBound (hj : j < D.m) (hp : D.IsSmallNonsplit p) (S : Finset
     u := by
     grw [one_add_logb_boxes_le hj]
     exact D.le_of_hasLogBound
+  have h_jetError : directionJetFactorialLoss p D.f (D.n (j + 1))
+      (boxes D.columnCount (D.n (j + 1))) ≤ D.f * u := by
+    refine (directionJetFactorialLoss_le ..).trans ?_
+    calc
+      _ = D.f * (D.n (j + 1) ^ 3 * (1 + logb p (max (boxes D.columnCount (D.n (j + 1))) 1 : ℕ))) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left h_count (D.f.cast_nonneg (α := ℝ))
   have h_losses : D.f * (5 * u) ≤ D.loss p / D.m := by
     calc D.f * (5 * u) ≤ D.f * D.logB ^ 2 * (D.a / p) / D.m := by
           grw [mul_div_assoc, mul_assoc, ← hu, (D.le_of_hasLogBound : 5 ≤ D.logB ^ 2)]
       _ ≤ D.loss p / D.m := div_le_div_of_nonneg_right (D.le_loss p) (HasLogBound.pos D).le
   rw [divisibilityBound, boxes_sub_boxes_eraseHeightOne hj, gain,
-    mul_div_cancel_left₀ _ (HasLogBound.pos D).ne', mul_assoc (D.f : ℝ) (_ ^ 3)]
-  have h_predicted : v * ∑ τ, ∑' e, partnerTerm p j S τ e - D.f * (2 * u) ≤
+    mul_div_cancel_left₀ _ (HasLogBound.pos D).ne']
+  have h_predicted : v * ∑ τ, ∑' e, partnerDiagramDivisibilityTerm p j S τ e - D.f * (2 * u) ≤
       predictedDivisibility P.d p (P.partner D.towerExp p) (eraseHeightOne D.columnCount S)
         (D.n (j + 1)) :=
     sub_le_predictedDivisibility (p := p) hj S
-  linarith [mul_le_mul_of_nonneg_left h_count (D.f.cast_nonneg (α := ℝ))]
+  linarith
 
 end DivisibilityBound
 

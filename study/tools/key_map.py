@@ -52,7 +52,7 @@ KEYS = [
     ("lift1", "一本の持ち上げの体積の比", "New.Data.heightLe_liftDeterminant_ratio", "下界", "lbchain", "比較作用素とヘッケ値"),
     ("ratio", "主な組の L 値の比", "New.Data.heightLe_inv_ratio", "下界", "lbchain", "四つの因子。② と ④ を使う"),
     ("twist", "良いひねりの族", "New.exists_isRegularFamily", "下界", "galoisarith", "合同が少ないひねりが、素数ごとにある"),
-    ("aux", "補助の保型形式", "New.Data.exists_span_isAuxiliaryForm_eq_top", "下界", "lbchain", "族を基底に補う"),
+    ("aux", "補助の保型形式", "New.Data.span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer", "下界", "lbchain", "族を基底に補う"),
     ("e1", "① 大きさの上界", "New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination", "jet の評価", "e1proof", "核の行列の、共役のノルム"),
     ("e2", "② 大きさ ＝ L 値", "New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize", "jet の評価", "e2proof", "階数 1 の持ち上げのノルム"),
     ("e3p", "③′ 持ち上げ一本の付値", "New.Parameters.mem_raises_predictedDivisibility", "jet の評価", "e3", "核の行列の、p 進のゲージ"),

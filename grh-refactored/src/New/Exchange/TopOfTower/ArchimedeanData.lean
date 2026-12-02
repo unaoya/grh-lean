@@ -546,20 +546,23 @@ lemma exchangeSliceSection_spec (D : X.Splitting W₁ b) [IsBaseAdapted D] {t' :
   replace hk : ContDiff ℝ ∞ S := hk
   let w (x : InfinitePlace E → Matrix (b ⊕ n) b ℂ) := unitaryMovedFrame k (z ∘ x) x
   -- The scalar of the section, times the determinant factor of `realPairWeil`.
-  let τ (x : InfinitePlace E → Matrix (b ⊕ n) b ℂ) : ℂ := (bump (z ∘ x) * bump (w x)) •
-    ((∏ p, star (w x p).toRows₁.det ^ (naturalWeight p * 2)) * sliceScale *
-      ((∏ p, (S (z (x p))).det ^ halfRank) * ∏ p, star (S (z (x p))).det ^ naturalWeight p))
+  let τ := exchangeSliceDensity bump k z halfRank naturalWeight sliceScale
   have section_eq (x : InfinitePlace E → Matrix (b ⊕ n) b ℂ) :
       exchangeSection bump k halfRank naturalWeight sliceScale v v₁ (z ∘ x) x = τ x • realWeil (pairHomInf (1, k ∘ z ∘ x))
         (realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl)) v v₁) := by
-    simp [exchangeSection, τ, w, S, realPairWeil, ← smul_assoc, -real_smul, zpow_sub₀, division_def,
+    simp [exchangeSection, τ, exchangeSliceDensity, realPairWeil, ← smul_assoc, -real_smul, zpow_sub₀, division_def,
       inv_eq_conj, GeneralLinearGroup.det_ne_zero, prod_mul_distrib]
   -- `τ` is `bump * bump` times a polynomial in the entries of `x` and `k (z x)` and their conjugates.
   have τ_smooth : ContDiff ℝ ∞ (τ ∘ C) := by
-    have w_eq (x : InfinitePlace E → Matrix (b ⊕ n) b ℂ) : w x = fun p ↦
+    have w_eq (x : InfinitePlace E → Matrix (b ⊕ n) b ℂ) :
+        unitaryMovedFrame k (z ∘ x) x = fun p ↦
         signMatrix (t' ⊕ᵥ s) * (S (z (x p)))ᴴ * signMatrix (t' ⊕ᵥ s) * x p :=
       funext fun p ↦ congrArg (· * x p) (U.coe_inv IsHermitianInvolution.mul_self _)
-    simp [τ, w_eq, comp_def, det_apply, -real_smul, Matrix.mul_assoc]
+    have k_matrix (y : Matrix (b ⊕ n) b ℂ) :
+        (k y : Matrix (b ⊕ n) (b ⊕ n) ℂ) = S y := rfl
+    simp only [τ, comp_def]
+    simp only [exchangeSliceDensity, w_eq, k_matrix]
+    simp [comp_def, det_apply, -real_smul, Matrix.mul_assoc]
     fun_prop
   -- On the support, `x = k y * w x` with `y = z ∘ x` and `w x` in the support of `bump`.
   have τ_cpt : HasCompactSupport (τ ∘ C) := by
@@ -580,7 +583,7 @@ lemma exchangeSliceSection_spec (D : X.Splitting W₁ b) [IsBaseAdapted D] {t' :
     (isAdapted_homSource D (V'.sum W₁)).mixedModel
     τ_smooth τ_cpt u_smooth (isSchwartzVector_realBoxProd _ hv hv₁)
   refine ⟨hΦ, fun x ↦ ?_⟩
-  change realSlice D (V'.sum W₁) x ((isAdapted_homSource D (V'.sum W₁)).mixedModel.sliceSection (τ ∘ C) _ _) = _
+  simp only [exchangeSliceSection]
   rw [realSlice_eq_slice_placeMatrices_symm, hΦ_slice, section_eq, Function.comp_apply,
     C.apply_symm_apply]
 

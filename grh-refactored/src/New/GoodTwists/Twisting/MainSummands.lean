@@ -307,7 +307,7 @@ suitable inertia elements `g` above `p₀ p₁`. Let `w` be a chosen place above
 `ℓ`, and `γ` the chosen generator of tame inertia at `w`.
 
 Over all large coefficient rings `O` there is a Selmer datum `T` for `γ` and the places
-`badPlaces D ℓ` dividing `ℓ p₀ p₁` or the level `D.N`, such that `T.ρ` is a lattice in `R`, and
+`admissibleBadPlaces D ℓ` dividing `ℓ p₀ p₁` or the level `D.N`, such that `T.ρ` is a lattice in `R`, and
 `T.places` consists of the places above `ℓ p₀ p₁`; the linear relations `T.localRelations` that hold
 on the allowed cocycles are those that hold on the crystalline cocycles at the places above `ℓ`
 (`crysRelations`); and `T.β` has normalised length `O.normLength T.β` at most `(4 f + 3) · card n`
@@ -316,7 +316,7 @@ places. -/
 theorem IsMainSummandLike.eventually_exists_selmerDatum (hrow : AdmissibleMainSummandLike D t J R)
     {w : FinPlace D.E} (hw_chosen : D.IsChosen w) (hw : w ∈ placesAboveM D \ placesDividing D.E ℓ) :
     ∀ᶠ O : CoeffRing ℓ in .atTop,
-      ∃ T : SelmerDatum ℓ (badPlaces D ℓ) w.isPlaceOver_placeOver.tameGenerator O n,
+      ∃ T : SelmerDatum ℓ (admissibleBadPlaces D ℓ) w.isPlaceOver_placeOver.tameGenerator O n,
         IsLatticeIn R T.ρ ∧
         ↑T.places = placesDividing D.E ℓ ∪ placesAboveM D ∧
         T.localRelations = crysRelations T.ρ ∧
@@ -329,8 +329,8 @@ theorem IsMainSummandLike.eventually_exists_selmerDatum (hrow : AdmissibleMainSu
     h_span_scalar u hu
   obtain ⟨γ, ⟨v, ⟨hv_M, hv_ℓ⟩, hγ⟩, ζ, hζ : u γ = ζ • 1, h_unit : IsUnit (ζ ^ 2 - 1)⟩ :=
     hrow.exists_mem_inertiaAbove_eq_smul_one_isUnit hu
-  have h_bad : placesDividing D.E ℓ ∪ placesAboveM D ⊆ badPlaces D ℓ :=
-    placesDividing_union_subset_badPlaces D ℓ
+  have h_bad : placesDividing D.E ℓ ∪ placesAboveM D ⊆ admissibleBadPlaces D ℓ :=
+    placesDividing_union_subset_admissibleBadPlaces D ℓ
   let S : Finset (FinPlace D.E) := ((finite_toSet _).subset h_bad).toFinset
   have hS : ↑S = placesDividing D.E ℓ ∪ placesAboveM D := Set.Finite.coe_toFinset _
   have h_global : O.normLength (congruenceTerm ℓ u) ≤ card n * padicValNat ℓ D.chosenGroupOrder :=
@@ -343,7 +343,7 @@ theorem IsMainSummandLike.eventually_exists_selmerDatum (hrow : AdmissibleMainSu
   have hζ' : u (conjGal γ)⁻¹ = ζ • 1 := by
     simp [hrow.conjGal_inv_eq_smul_one hu h_span_top hζ, cyclotomicInv,
       cyclotomicChar_eq_one_of_mem_inertiaAbove ⟨v, hv_ℓ, hγ⟩]
-  let T : SelmerDatum ℓ (badPlaces D ℓ) w.isPlaceOver_placeOver.tameGenerator O n :=
+  let T : SelmerDatum ℓ (admissibleBadPlaces D ℓ) w.isPlaceOver_placeOver.tameGenerator O n :=
     { nonempty := hrow.nonempty
       ρ := u
       isLocallyConstant M s := (isOpen_discrete s).preimage

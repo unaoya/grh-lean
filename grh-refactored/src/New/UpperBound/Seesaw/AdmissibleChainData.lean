@@ -168,14 +168,14 @@ variable {P : Parameters} (D : Data P)
 the standard definite spaces of rank `D.n j`, for `j ≤ D.m = 2 D.ϱ + 2`, and let `i ≤ D.ϱ`. The
 numbers of matrices modulo `D.piM` of the three shapes `Y (2 i + 1) × Y (2 i)`,
 `Y (2 i + 2) × Y (2 i + 1)` and `(X (2 i) ⊕ X (2 i + 2)) × X (2 i + 1)` multiply to a divisor of
-`D.residueMatrixCount ^ 4`, where `D.residueMatrixCount` is the norm of `D.piM` to the power
+`D.residueMatrixCardBound ^ 4`, where `D.residueMatrixCardBound` is the norm of `D.piM` to the power
 `D.n D.m ^ 2`. -/
-lemma absNorm_pow_mul_card_dvd_residueMatrixCount_pow {i : ℕ} (hi : i ≤ D.ϱ) :
+lemma absNorm_pow_mul_card_dvd_residueMatrixCardBound_pow {i : ℕ} (hi : i ≤ D.ϱ) :
     absNorm (span {D.piM}) ^ Fintype.card (D.Y (2 * i + 1) × D.Y (2 * i)) *
         absNorm (span {D.piM}) ^ Fintype.card (D.Y (2 * i + 2) × D.Y (2 * i + 1)) *
         Nat.card (PairIndex (D.InitIndex (2 * i)) (D.InitIndex (2 * i + 2)) × D.X (2 * i + 1) →
           Ô D.E ⧸ span {algebraMap (𝓞 D.E) (Ô D.E) D.piM}) ∣
-      D.residueMatrixCount ^ 4 := by
+      D.residueMatrixCardBound ^ 4 := by
   -- All three are powers of the norm of `D.piM`, and all ranks are at most `D.n D.m`.
   have h_m : D.m = 2 * D.ϱ + 2 := D.m_eq_two_mul_varrho_add_two
   let r : ℕ := D.n D.m
@@ -191,8 +191,8 @@ lemma absNorm_pow_mul_card_dvd_residueMatrixCount_pow {i : ℕ} (hi : i ≤ D.ϱ
       _ ≤ r * r + r * r + (r + r) * r := by
         gcongr <;> first | exact hY _ (by lia) | exact hX _ (by lia)
       _ = r ^ 2 * 4 := by ring
-  have h_bound : D.residueMatrixCount ^ 4 = absNorm (span {D.piM}) ^ (r ^ 2 * 4) := by
-    rw [absNorm_piM, ← pow_mul, ← pow_mul, mul_assoc]
+  have h_bound : D.residueMatrixCardBound ^ 4 = absNorm (span {D.piM}) ^ (r ^ 2 * 4) := by
+    rw [residueMatrixCardBound, absNorm_piM, ← pow_mul, ← pow_mul, mul_assoc]
   rw [Nat.card_fun, card_Ô_quot_span D.piM_ne_zero, Nat.card_eq_fintype_card, ← pow_add,
     ← pow_add, h_bound]
   exact pow_dvd_pow _ <| by
@@ -241,7 +241,7 @@ vectors `C • gluedTranslate D.N D.piNPlaces (t₁, t₂)`. The matrices `t₁`
 bases `D.X j` of the standard definite spaces and have denominator `star D.piM` away from `q`.
 Here `gluedTranslate` is the sum over simple poles at the places `D.piNPlaces` above the prime `D.N`
 (`doubleLiftGluing`) applied to the tensor of the two vacua translated by `t₁` and `t₂`. The
-coefficients times `D.residueMatrixCount ^ 4`, a power of the norm of `D.piM`, are integral away
+coefficients times `D.residueMatrixCardBound ^ 4`, a power of the norm of `D.piM`, are integral away
 from `q`, and if `ϑ.Q` is empty the absolute sum of their images under any automorphism of `ℂ` is at
 most `1`. -/
 lemma evaluatedDatumScale_spec {i : ℕ} (hi : i ≤ D.ϱ) :
@@ -253,7 +253,7 @@ lemma evaluatedDatumScale_spec {i : ℕ} (hi : i ≤ D.ϱ) :
             D.evaluatedDatumScale i • gluedTranslate D.N D.piNPlaces t)
           (translations (D.X (2 * i + 1) × D.X (2 * i)) ϑ.normQ (star (D.piM : 𝔸f D.E)) ×ˢ
             translations (D.X (2 * i + 2) × D.X (2 * i + 1)) ϑ.normQ (star (D.piM : 𝔸f D.E)))
-          ϑ.normQ (D.residueMatrixCount ^ 4) (ϑ.Q = ∅) 1 (evaluatedDatum ϑ y i) := by
+          ϑ.normQ (D.residueMatrixCardBound ^ 4) (ϑ.Q = ∅) 1 (evaluatedDatum ϑ y i) := by
   -- The product of the two data is a combination of translates `V.finHeisenbergOp z V.vacElem` of
   -- the vacuum of `V = Hom(Y (2 i + 1), (Y (2 i))⁻ ⊕ Y (2 i + 2))`, and the evaluation takes each
   -- of these to a combination of the vectors `C • gluedTranslate …`. Substitute the latter.
@@ -273,7 +273,7 @@ lemma evaluatedDatumScale_spec {i : ℕ} (hi : i ≤ D.ϱ) :
     (D.isAdmissibleCombination_arrowProduct_translatedPointDatumY ϑ hy (2 * i)).map
       (D.doubleLiftEvalY i)
   exact h_product.bind _ 1 (h_eval ϑ.normQ (ϑ.Q = ∅) h_coprime)
-    (D.absNorm_pow_mul_card_dvd_residueMatrixCount_pow hi)
+    (D.absNorm_pow_mul_card_dvd_residueMatrixCardBound_pow hi)
     fun _ ↦ by simp
 
 /-- Integral vacuum scale on one edge of the upper chain. -/
@@ -291,7 +291,7 @@ the finite set of places `ϑ.Q`, let `q = ϑ.normQ` be the product of their norm
 `y k` of the unitary groups of the `Y k` be integral away from `q`. Then the pure tensor of the
 vectors `evaluatedDatum ϑ y i` for `i ≤ D.ϱ` is a finite combination of the vectors
 `C • D.gluedVacuum t`, where `t` is a tuple of matrices with denominator `star D.piM` away from `q`.
-The coefficients times `D.residueMatrixCount ^ (2 * D.m)`, a power of the norm of `D.piM`, are
+The coefficients times `D.residueMatrixCardBound ^ (2 * D.m)`, a power of the norm of `D.piM`, are
 integral away from `q`, and if `ϑ.Q` is empty the absolute sum of their images under any
 automorphism of `ℂ` is at most `1`. -/
 lemma gluedVacuumScale_spec :
@@ -300,7 +300,7 @@ lemma gluedVacuumScale_spec :
         IsAdmissibleCombination
           (fun t : D.Translations ↦ D.gluedVacuumScale • D.gluedVacuum t)
           (admissibleTranslations ϑ.normQ)
-          ϑ.normQ (D.residueMatrixCount ^ (2 * D.m)) (ϑ.Q = ∅) 1
+          ϑ.normQ (D.residueMatrixCardBound ^ (2 * D.m)) (ϑ.Q = ∅) 1
           (pure (evaluatedDatum ϑ y) (D.ϱ + 1)) := by
   -- Tensor the combinations of the pairs, and divide each constant by the factors `edgeVacuumScale` that relate
   -- the integral vacuum to the vacuum.
@@ -323,17 +323,17 @@ lemma gluedVacuumScale_spec :
   have h_pure (t : D.Translations) : pure (fun i ↦ C i • glued i t) (D.ϱ + 1) =
       (∏ i ∈ range (D.ϱ + 1), c i) • D.gluedVacuum t :=
     pure_smul _ c _ fun i _ ↦ h_factor t i
-  have h_den : (D.residueMatrixCount ^ 4) ^ (D.ϱ + 1) = D.residueMatrixCount ^ (2 * D.m) := by
+  have h_den : (D.residueMatrixCardBound ^ 4) ^ (D.ϱ + 1) = D.residueMatrixCardBound ^ (2 * D.m) := by
     rw [← pow_mul, D.m_eq_two_mul_varrho_add_two]
     ring
   intro ϑ y hy
   have h_tensor :
       IsAdmissibleCombination (fun t : D.Translations ↦ pure (fun i ↦ C i • glued i t) (D.ϱ + 1))
-        (admissibleTranslations ϑ.normQ) ϑ.normQ ((D.residueMatrixCount ^ 4) ^ (D.ϱ + 1)) (ϑ.Q = ∅)
+        (admissibleTranslations ϑ.normQ) ϑ.normQ ((D.residueMatrixCardBound ^ 4) ^ (D.ϱ + 1)) (ϑ.Q = ∅)
         (|1| ^ (D.ϱ + 1)) (pure (evaluatedDatum ϑ y) (D.ϱ + 1)) :=
     .pure (v := fun i x ↦ C i • gluedTranslate D.N D.piNPlaces x)
       (A := fun j ↦ translations (D.X (j + 1) × D.X j) ϑ.normQ (star (D.piM : 𝔸f D.E)))
-      (D.residueMatrixCount ^ 4) 1 (D.ϱ + 1) fun i hi ↦ hC i (Nat.le_of_lt_succ hi) ϑ y hy
+      (D.residueMatrixCardBound ^ 4) 1 (D.ϱ + 1) fun i hi ↦ hC i (Nat.le_of_lt_succ hi) ϑ y hy
   simpa only [gluedVacuumScale, h_pure, c, C, h_den, abs_one, one_pow] using h_tensor
 
 noncomputable section
@@ -365,7 +365,7 @@ def seesawDatum (ϑ : D.TameChar) (cuts : PositiveStageCuts ϑ) : D.ChainTensor 
 jointly invariant for `ϑ` (`IsInvariant`): it is fixed
 by every tuple `b` with `b j` in the level `D.levelX j` of `X_j` and `b m = 1`. -/
 lemma isInvariant_seesawDatum (ϑ : D.TameChar) (cuts : PositiveStageCuts ϑ)
-    (h_cuts : ∀ k hk, IsStageCut ϑ (k + 1) hk (cuts k hk)) :
+    (h_cuts : ∀ k hk, IsIntegralBoundedOrbitCover ϑ (k + 1) hk (cuts k hk)) :
     (seesawDatum ϑ cuts).IsInvariant ϑ := by
   -- Translating the cut variables by the images of the tuple `b` does not change the weighted sum,
   -- and evaluation turns this translation into the joint action of `b`.
@@ -397,7 +397,7 @@ lemma isInvariant_seesawDatum (ϑ : D.TameChar) (cuts : PositiveStageCuts ϑ)
 /-- The tensor `φ_ξ = seesawDatum ϑ cuts` of data for the upper chain is a combination of translated
 vacuum data, with bounds. There is one number `C` as follows for every tame character `ϑ`. Let `ϑ.Q`
 be its modulus, a finite set of finite places, and `q = ϑ.normQ` the product of their norms. Let
-`m = 2 ϱ + 2` be the number of lifts and `B = D.residueMatrixCount = D.M ^ (D.f * D.n D.m ^ 2)`,
+`m = 2 ϱ + 2` be the number of lifts and `B = D.residueMatrixCardBound = D.M ^ (D.f * D.n D.m ^ 2)`,
 with `D.M` the principal level and `D.n D.m` the rank of `X_m`. An element `x` of `Translations` is
 a tuple of finite adelic matrices, one for each lift, and `D.gluedVacuum x` is the tensor of the
 integral vacuum data translated by `x`. Then `φ_ξ` is a finite sum `∑ r x • C • D.gluedVacuum x`,
@@ -405,11 +405,11 @@ with coefficients `r x`, over `x` in `admissibleTranslations q`. Each `B ^ (2 m)
 at the primes not dividing `q`. If `ϑ.Q = ∅`, then `∑ ‖σ (r x)‖ ≤ B ^ (2 ϱ + 2)` for every
 automorphism `σ` of `ℂ`. -/
 lemma gluedVacuumScale_seesawDatum_spec (D : Data P) (ϑ : D.TameChar)
-    (cuts : PositiveStageCuts ϑ) (h_cuts : ∀ k hk, IsStageCut ϑ (k + 1) hk (cuts k hk)) :
+    (cuts : PositiveStageCuts ϑ) (h_cuts : ∀ k hk, IsIntegralBoundedOrbitCover ϑ (k + 1) hk (cuts k hk)) :
     let C := D.gluedVacuumScale
     IsAdmissibleCombination (fun x : Translations (P := P) (D := D) ↦ C • D.gluedVacuum x)
         (admissibleTranslations ϑ.normQ)
-        ϑ.normQ (D.residueMatrixCount ^ (2 * D.m)) (ϑ.Q = ∅) (D.residueMatrixCount ^ (2 * D.ϱ + 2))
+        ϑ.normQ (D.residueMatrixCardBound ^ (2 * D.m)) (ϑ.Q = ∅) (D.residueMatrixCardBound ^ (2 * D.ϱ + 2))
       (seesawDatum ϑ cuts) := by
   let C := D.gluedVacuumScale
   have h_comb := D.gluedVacuumScale_spec
@@ -417,7 +417,7 @@ lemma gluedVacuumScale_seesawDatum_spec (D : Data P) (ϑ : D.TameChar)
   -- `seesawDatum ϑ cuts` is an admissible combination of these values.
   have h_value (y : ∀ i : ℕ, localLevel (D.Y i) {w : FinPlace D.E | ↑ϑ.normQ ∉ w.asIdeal}) :
       IsAdmissibleCombination (fun x : Translations (P := P) (D := D) ↦ C • D.gluedVacuum x)
-        (admissibleTranslations ϑ.normQ) ϑ.normQ (D.residueMatrixCount ^ (2 * D.m)) (ϑ.Q = ∅) 1
+        (admissibleTranslations ϑ.normQ) ϑ.normQ (D.residueMatrixCardBound ^ (2 * D.m)) (ϑ.Q = ∅) 1
         (evaluatedTensor ϑ fun i : ℕ ↦ ⟦(y i).val⟧) := by
     simpa [evaluatedTensor_mk] using h_comb ϑ _ fun i ↦ (y i).2
   exact (isAdmissibleCombination_cutSum ϑ cuts h_cuts _ le_rfl _).bind _ 1

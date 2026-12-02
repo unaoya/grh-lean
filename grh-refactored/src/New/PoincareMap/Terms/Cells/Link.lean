@@ -1,7 +1,7 @@
 module
 
 public import Lib.DiscreteSeries.Bruhat.BigCell
-public import New.PoincareMap.BesselFunctions.Basic.FrameDiscriminant
+public import New.PoincareMap.RealPlace.Basic.FrameDiscriminant
 public import New.PoincareMap.Terms.Cells.Terms
 
 /-!

@@ -366,7 +366,7 @@ kernel of (W^add, V″) with both characters ν″ = `firstFactorChar` and the d
 with the short basis `D.shortRows` at the class h♭ of `i`. The first kernel has characters
 `upsilonU1 ^ j` (υ on the norm-one ideles) and ν″, and `blockSumOne` forms the block diagonal point
 (1, h♭, h′). -/
-def leftSideSeries (i : ChoiceIndex j) (h : Gf D.E (FirstFactorIndex j))
+def leftSideSeries (bases : D.ShortRowBases) (i : ChoiceIndex j) (h : Gf D.E (FirstFactorIndex j))
     (l : WeylIndexFamily (fun _ : NumberField.InfinitePlace D.E ↦ FirstFactorIndex j)
       (untwistedDescentPair j).colsPlus) : ℂ :=
   modKernelStdSpace (stdSpace D.E (Fin j)).neg (upsilonU1 ^ j.val) (firstFactorChar ϑ j)
@@ -376,7 +376,7 @@ def leftSideSeries (i : ChoiceIndex j) (h : Gf D.E (FirstFactorIndex j))
       carrierCoeff D.m (twistedChiMPow ϑ j) c *
         modKernelStdSpace (stdSpace D.E (AddedIndex j)) (firstFactorChar ϑ j) (firstFactorChar ϑ j)
           (D.twistModulus ϑ 2)
-          (addedDatum ϑ j i.matrix) (stackedDetProdCoords j i.rowChoice (D.shortRows i.rowChoice) l)
+          (addedDatum ϑ j i.matrix) (stackedDetProdCoords j i.rowChoice (D.shortRows (bases := bases) i.rowChoice) l)
           (1, blockSumOne (1, blockSumOne (i.rowChoice.classRep, c))) h
 
 end LineDefs

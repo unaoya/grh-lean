@@ -2,14 +2,13 @@ module
 
 public import New.LowerBound.TheoremC
 public import New.Spanning.EnoughForms
-public import New.PoincareMap.NearIsometry.ReductionNearIsometry
+public import New.BesselPoincare.NearIsometry
 public import New.UpperBound.TheoremASpanning
 public import New.UpperBound.ProjectedPoincareIndex
 public import New.UpperBound.GainExponentBounds
 public import New.ThetaLift.TargetLattice
 public import New.ThetaLift.Chain.RowChainLift
 public import New.Lattice.TwistedLattice
-public import New.PoincareMap.NearIsometry.SecondMomentNearIsometry
 public import New.ThetaLift.RowChain
 public import New.NumberTheory.Size.PrimeSumRemainder
 
@@ -34,8 +33,9 @@ Notions from other files:
   scales `x`, `x₁`, `b` in prescribed ranges (`D.logB = log b`), the number `D.m` of lifts, a set
   of places of the CM field `D.E`, the `b`-places, which carry the weight `b`, and primes for the
   levels. `D.a = x b`, and `D.f` is the number of infinite places of `D.E`.
-* `D.projectedPoincare scale g`: the projected translate of the Poincaré map from the ramified source
-  `D.RamifiedSourceForm` to the good target `D.TargetForm`, scaled by the inverse seesaw constant.
+* `D.projectedPoincareAt D.besselPoint D.besselForm scale s`: the projected translate from the
+  ramified source `D.RamifiedSourceForm` to the good target `D.TargetForm`, scaled by the
+  inverse seesaw constant.
 * `D.integralRamified`: the source forms that are integral at every `ι : PrimePadicIso`.
 * `D.errorUnit`: the unit of loss `f a log³ b`.
 
@@ -105,11 +105,15 @@ theorem star_inequality {P : Parameters} (D : Data P) :
   -- Choose many independent images of short integral forms, bound their covolume and index from
   -- above, and compare with the signed-index form of Theorem C.
   obtain ⟨scale, h_scale⟩ := seesaw_identity D.besselForm D.besselPoint
+  let projected := D.projectedPoincareAt D.besselPoint D.besselForm scale
+  have h_range (s : D.chosenGL) :
+      (projected s).range = D.RamifiedSourceForm.map (D.goodPoincare s) :=
+    D.range_projectedPoincareAt D.besselPoint D.besselForm scale s
   have h_dim_pos := D.targetDim_pos
   obtain ⟨t, ht_card, h_fill_raw⟩ := D.exists_le_finrank_iSup_map_goodPoincare
   have h_fill : (1 - 4 / D.b ^ 2) * D.targetDim ≤
-      finrank ℂ ↥(⨆ g ∈ t, (D.projectedPoincare scale g).range) := by
-    rw [iSup_congr fun g ↦ iSup_congr fun _ ↦ D.range_projectedPoincare scale g]
+      finrank ℂ ↥(⨆ g ∈ t, (projected g).range) := by
+    rw [iSup_congr fun g ↦ iSup_congr fun _ ↦ h_range g]
     exact h_fill_raw
   let loss : ℝ := D.f * D.a * D.logB ^ 4
   let gainPrimes : Finset ℕ := D.smallNonsplitPrimes ∪ {D.N}
@@ -123,17 +127,17 @@ theorem star_inequality {P : Parameters} (D : Data P) :
   let indexPerDim : ℝ := 10 * log (1 + 2 * D.b ^ 2) * D.errorUnit
   let short : Set D.RamifiedSourceForm :=
     {φ ∈ D.integralRamified | ∀ (g : D.chosenGL) (σ : ℂ ≃+* ℂ),
-      (D.Θ 1 (D.projectedPoincare scale g φ)).normSqAt σ ≤ exp logNormSq}
+      (D.Θ 1 (projected g φ)).normSqAt σ ≤ exp logNormSq}
   have hB : exp B = D.shortSpanningThreshold := exp_log D.shortSpanningThreshold_pos
   have h_span : span ℂ short = ⊤ :=
     D.span_setOf_normSqAt_projectedPoincare_le_eq_top h_scale B hB.ge
-  -- The family: among the forms `D.projectedPoincare scale g φ` with `g ∈ t` and `φ` short, a basis of
+  -- The family: among the forms `projected g φ` with `g ∈ t` and `φ` short, a basis of
   -- their span.
   obtain ⟨n, y, h_indep, h_many, hy⟩ : ∃ (n : ℕ) (y : Fin n → D.TargetForm),
       LinearIndependent ℂ y ∧ (1 - 4 / D.b ^ 2) * D.targetDim ≤ n ∧
-      ∀ i : Fin n, ∃ g ∈ t, y i ∈ D.projectedPoincare scale g '' short := by
-    let images : Set D.TargetForm := ⋃ g ∈ t, D.projectedPoincare scale g '' short
-    have span_eq : span ℂ images = ⨆ g ∈ t, (D.projectedPoincare scale g).range := by
+      ∀ i : Fin n, ∃ g ∈ t, y i ∈ projected g '' short := by
+    let images : Set D.TargetForm := ⋃ g ∈ t, projected g '' short
+    have span_eq : span ℂ images = ⨆ g ∈ t, (projected g).range := by
       simp only [images, span_iUnion₂, span_image, h_span, Submodule.map_top]
     obtain ⟨y, hy_mem, -, h_indep⟩ := exists_fun_fin_finrank_span_eq ℂ images
     refine ⟨finrank ℂ (span ℂ images), y, h_indep, by rwa [span_eq], fun i ↦ ?_⟩
@@ -155,7 +159,7 @@ theorem star_inequality {P : Parameters} (D : Data P) :
     · dsimp only [e]
       apply sub_le_sub_right
       rw [mul_comm (finrank ℂ D.SourceForm : ℝ)]
-      exact mul_le_mul_of_nonneg_left (D.localSourceExponent_le_allowedLoss_mul_finrank ι)
+      exact mul_le_mul_of_nonneg_left (D.localSourceColengthExponent_le_allowedLoss_mul_finrank ι)
         (by positivity)
   -- Sum the indices over primes. Every allowed set contains all the gain contributions.
   have he_sum (U : Finset ℕ) (hU : ∀ p ∈ U, p.Prime) (h_sub : gainPrimes ⊆ U) :

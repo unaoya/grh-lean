@@ -90,19 +90,15 @@ lemma IntegralFrame.rowDatumScalar_spec (A : IntegralFrame F n m b) (σ : b ⊕ 
     rw [invOnUnits_eq_mul_of_unit h_unit]
     simp [IntegralFrame.rowDatumScalar, IntegralFrame.orderedBasisMatrix, P, hL'K, hL'I, hL'L, ↓fromRows_mul_fromCols, ← det_mul, ← submatrix_mul]
 
-/-- The least exponent giving translation invariance on integral matrices. -/
-noncomputable def matchedTranslationExponent (Ψ : Matrix n b F → ℂ) : ℕ :=
-  sInf {c : ℕ | ∀ t : Matrix n b F, IsIntMatrix O t →
-    ∀ y : Matrix n b F, Ψ (V.ϖ ^ c • t + y) = Ψ y}
-
 /-- Let χ be tame (χ⁻¹ on the units of O is a primitive character of the finite ring O/ϖO) and let Ψ
 be locally constant with a matched function Φ for χ over O (`AreMatched`: for k in GL_n(O), Φ at the
 rows a of k⁻¹ is χ(det k) times Ψ at the columns b of k, in the order e, and both vanish
 elsewhere). Then for some c, the function Ψ is invariant under translation by ϖ ^ c times integral
-matrices. The exponent is specified by `matchedTranslationExponent`. -/
-lemma matchedTranslationExponent_spec (hΨ : IsLocallyConstant Ψ) (hΦΨ : AreMatched V.O e χ Φ Ψ) :
-    ∀ t : Matrix n b F, IsIntMatrix O t →
-      ∀ y : Matrix n b F, Ψ (V.ϖ ^ matchedTranslationExponent Ψ • t + y) = Ψ y := by
+matrices. The former `matchedTranslationExponent_spec` used the least such exponent. -/
+lemma exists_pow_smul_translation_invariant (hΨ : IsLocallyConstant Ψ)
+    (hΦΨ : AreMatched V.O e χ Φ Ψ) :
+    ∃ c : ℕ, ∀ t : Matrix n b F, IsIntMatrix O t →
+      ∀ y : Matrix n b F, Ψ (V.ϖ ^ c • t + y) = Ψ y := by
   classical
   -- `Ψ` is locally constant with compact support, so the `t` that fix it form an open set. It
   -- contains `0`; the integral matrices are compact and `ϖ ^ c` tends to `0`.
@@ -113,10 +109,7 @@ lemma matchedTranslationExponent_spec (hΨ : IsLocallyConstant Ψ) (hΦΨ : AreM
       (SetLike.coe V.O).matrix {t | (fun y ↦ Ψ (t + y)) = Ψ} :=
     (V.isTopologicallyNilpotent_ϖ.smul_const (.id _)).eventually <| ContinuousMap.eventually_mapsTo
       isCompact_O.matrix (h_translate.isOpen_fiber Ψ) (by simp_intro _ _)
-  have h_nonempty : {c : ℕ | ∀ t : Matrix n b F, IsIntMatrix O t →
-      ∀ y : Matrix n b F, Ψ (V.ϖ ^ c • t + y) = Ψ y}.Nonempty :=
-    h_maps.exists.imp fun c hc t ht ↦ congrFun (hc ht)
-  exact Nat.sInf_mem h_nonempty
+  exact h_maps.exists.imp fun c hc t ht ↦ congrFun (hc ht)
 
 /-- Let χ be tame (χ⁻¹ on the units of O is a primitive character of the finite ring O/ϖO), let Φ be
 a matched function of Ψ for χ over O (`AreMatched`: Φ at the rows a of k⁻¹ is χ(det k) times Ψ at
@@ -161,7 +154,8 @@ lemma match_mul_stdColDatum_translate (hΦΨ : AreMatched V.O e χ Φ Ψ) {p : M
   rw [hΨy, h_value]
   simp [h_norm, field]
 
-/-- The matrix that keeps `x` fixed and scales the kernel of `s`. -/
+/-- When `s * x = 1`, the matrix `D₀ = 1 - x * (s - ϖ ^ c • s)` satisfies
+`D₀ * x = ϖ ^ c • x`. It fixes each vector in the kernel of `s`. -/
 noncomputable def matchingDatumDilationMatrix (c : ℕ) (x : Matrix n b F) (s : Matrix b n F) :
     Matrix n n F :=
   1 - x * (s - V.ϖ ^ c • s)
@@ -171,7 +165,9 @@ lemma isUnit_det_matchingDatumDilationMatrix (c : ℕ) {x : Matrix n b F}
     {s : Matrix b n F} (hsx : s * x = 1) : IsUnit (matchingDatumDilationMatrix c x s).det := by
   simp [matchingDatumDilationMatrix, ↓det_one_sub_mul_comm x, hsx, Matrix.sub_mul]
 
-/-- The dilation in the averaging argument for the standard datum. -/
+/-- The dilation in the averaging argument for the standard datum is
+`(ϖ ^ c)⁻¹ • D₀`, with `D₀ = matchingDatumDilationMatrix c x s`.
+It fixes `x` and scales each vector in the kernel of `s` by `(ϖ ^ c)⁻¹`. -/
 noncomputable def matchingDatumDilation (c : ℕ) {x : Matrix n b F} {s : Matrix b n F}
     (hsx : s * x = 1) : GL n F :=
   (V.ϖ ^ c)⁻¹ • GeneralLinearGroup.mk'' (matchingDatumDilationMatrix c x s)
@@ -194,8 +190,7 @@ lemma match_mem_of_stdColDatum
   -- Average the translates `p (d * k * ·)` over `k` in `intGL n O` with weights `Ψ (k⁻¹ * x)`. Here
   -- `d` fixes `x` and expands the kernel of `s` by `ϖ ^ (-c)`, where `Ψ` is invariant mod `ϖ ^ c`.
   -- The average lies in `P` and is a positive multiple of `Ψ`.
-  let c := matchedTranslationExponent Ψ
-  have hc := matchedTranslationExponent_spec hΨ hΦΨ
+  obtain ⟨c, hc⟩ := exists_pow_smul_translation_invariant hΨ hΦΨ
   let d := matchingDatumDilation c hsx
   have hd : d.val = (V.ϖ ^ c)⁻¹ • (1 - x * (s - V.ϖ ^ c • s)) := rfl
   have : CompactSpace (intGL n V.O) := isCompact_iff_compactSpace.1 (isCompact_intGL isCompact_O)

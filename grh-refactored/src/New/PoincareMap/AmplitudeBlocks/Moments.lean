@@ -2,9 +2,9 @@ module
 
 public import Lib.General.Groups.CharacterTheory
 public import New.PoincareMap.LocalDensities.FinitePlaces.FiniteShells
-public import New.PoincareMap.Terms.Setting.FillingLevel.FillingLevelComparison
-public import New.PoincareMap.Terms.Setting.FillingLevel.FillingChosenPlaces
-public import New.PoincareMap.Abstract.HilbertSchmidt
+public import New.PoincareMap.MainTerm.FillingLevel.FillingLevelComparison
+public import New.PoincareMap.MainTerm.FillingLevel.FillingChosenPlaces
+public import New.LinearAlgebra.HilbertSchmidt
 public import New.PoincareMap.Terms.Cutoffs.SecondMoment
 public import New.PoincareMap.RemainingTerms.SquareExpansion
 public import New.PoincareMap.Terms.Contributing.ReducedGroups

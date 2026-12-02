@@ -23,8 +23,9 @@ Notions from other files:
 * `IsOrthogonalToFalseLifts O D.e₀ Z φ` says that the form `φ` is orthogonal to the false lifts: the
   forms that satisfy the conditions on a lift from `D.e₀` and lie in `Z`, here the complement of the
   lifts.
-* `glue j ϑ` is the gluing map `glue_ϑ` from tuples of forms on `V°` (`FormTuple j`) to forms on
-  `V_j`; `periodLift j` is `twistFactor j 1` times its adjoint after the lift, at the trivial twist.
+* `glue j ϑ L` is the gluing map `glue_ϑ` from tuples of forms on `V°` (`FormTuple j`) to forms on
+  `V_j`. The period map `periodLift j L c₁` is `c₁` times the adjoint of gluing after the lift at
+  the trivial twist, for a lattice family `L` and a third-exchange coefficient `c₁`.
   Here `V°` is the standard definite space with basis `D.SecondFactorIndex`.
 * `heckeValueProd j ϑ` is a product of three real numbers `Exchange.lValueProd` (norms of places
   times squared moduli of partial Hecke `L`-values at integers), for the three characters of
@@ -92,12 +93,14 @@ lemma heightLe_liftDeterminant_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ 
       ∑ p ∈ T, D.regularProjectionLogBound p ≤ D.denominatorBudget :=
     (D.sum_regularProjectionLogBound_le T hT).trans D.regularProjectionLogSumBound_le_denominatorBudget
   rw [D.targetDim_eq_finrank_goodForm_spaceW j]
-  have hU : IsComparisonOperator j (comparisonOp j) := isComparisonOperator_comparisonOp j
+  obtain ⟨bases, h_bases⟩ := D.exists_shortRowBases
+  obtain ⟨L, hL⟩ := exists_gluingLattices j
+  have hU : IsComparisonOperator j (comparisonOp (bases := bases) j L) := isComparisonOperator_comparisonOp (bases := bases) (h_bases := h_bases) j L hL
   set d : ℕ := finrank ℂ (D.GoodForm (D.spaceW j))
-  let C := comparisonDet j (comparisonOp j)
+  let C := comparisonDet j (comparisonOp (bases := bases) j L)
   obtain ⟨hC, h_cancel⟩ := hU.comparisonDet_spec
   set A : ℝ := D.f * D.m * D.b * D.logB ^ 2
-  let Δ (ϑ : D.Twist) : ℂ := (liftCompression (comparisonOp j) ϑ).det
+  let Δ (ϑ : D.Twist) : ℂ := (liftCompression (comparisonOp (bases := bases) j L) ϑ).det
   have h_ratio : ∀ ϑ : D.Twist, heckeValueProd j ϑ / heckeValueProd j 1 ≠ 0 := hU.ratio_ne_zero
   have hΔ_ne (ϑ : D.Twist) : Δ ϑ ≠ 0 :=
     right_ne_zero_of_mul ((h_cancel ϑ).trans_ne (mul_ne_zero hC (pow_ne_zero d (h_ratio ϑ))))

@@ -112,19 +112,24 @@ lemma New.schur_mulVec_coeff_nablaBasis {Φ : Type} [Fintype Φ] [DecidableEq Φ
   rw [fockPairing_monomial, fockPairing_monomial, ← sum_schur_smul_nablaBasis (by simp)] at pairing
   simpa [coeff_sum, mulVec, dotProduct, factorial_ne_zero] using pairing
 
-/-- Let `X` be lift data from `U(1)` to a definite unitary group with index set `n`. They give a
-natural number `X.rowLength τ` for each infinite place `τ`, and the weight of the lift at `τ` is the
-partition with one row of that length. Let `α` be the exponent of a monomial in `r` rows, placed in
-`n` by `e`, of degree `X.rowLength τ` at each `τ`. Then there is an integer vector `v` such that
-`fockPoly` of its complex conjugate is `∏_τ (X.rowLength τ)! / α!` times that monomial in the rows
-`e`. Over every field of characteristic zero, `weylRep` fixes `v` under every family `g` whose
-columns `e` are those of the identity. -/
+/-- The exponent obtained from `α` by sending `(τ, i, ())` to the variable in row `e i`,
+column zero, at `τ`. -/
 noncomputable def New.Rows.weylColumnExponent {Φ n : Type} {r : ℕ} (e : Fin r ↪ n)
     (α : Φ × Fin r × Unit →₀ ℕ) : (Σ _ : Φ, n) × ℕ →₀ ℕ :=
   (α.mapDomain (Prod.map id (Prod.map e id))).mapDomain fun c ↦ (⟨c.1, c.2.1⟩, 0)
 
-/-- The coefficients of the column monomial in the integral Weyl basis. -/
+/-- Moving an exponent to the rows `e` and column zero preserves the product of its factors,
+with each factor read at its new index. -/
+lemma New.Rows.prod_weylColumnExponent {Φ n : Type} {M : Type*} [CommMonoid M] {r : ℕ}
+    (e : Fin r ↪ n) (α : Φ × Fin r × Unit →₀ ℕ)
+    (f : (Σ _ : Φ, n) × ℕ → ℕ → M) :
+    (New.Rows.weylColumnExponent e α).prod f = α.prod fun c k ↦ f (⟨c.1, e c.2.1⟩, 0) k := by
+  let ι (c : Φ × n × Unit) : (Σ _ : Φ, n) × ℕ := (⟨c.1, c.2.1⟩, 0)
+  have hι : Injective ι := fun c c' h ↦ by simpa [ι, Prod.ext_iff] using h
+  exact (Finsupp.prod_mapDomain_index_inj hι).trans <|
+    Finsupp.prod_mapDomain_index_inj (injective_id.prodMap (e.injective.prodMap injective_id))
 
+/-- The coefficients of the column monomial in the integral Weyl basis. -/
 noncomputable def New.Rows.integralWeylCoefficients {P : Parameters}
     {D : Data P} {n : Type}
     [Fintype n] [DecidableEq n] (X : LValueData D.E n) {r : ℕ} (e : Fin r ↪ n)
@@ -150,21 +155,14 @@ lemma New.Rows.integralWeylCoefficients_spec {P : Parameters}
           X.descentPair.detExp g *ᵥ ((↑) ∘ v) = (↑) ∘ v := by
   -- Let `δ` be the exponent of the monomial moved to the rows `e` and column `0`; the vector
   -- lists the coefficients of `δ` in the basis polynomials `nablaBasis`.
+  dsimp only [New.Rows.integralWeylCoefficients]
   let ι (c : D.Φ × n × Unit) : (Σ _ : D.Φ, n) × ℕ := (⟨c.1, c.2.1⟩, 0)
   have hι : Injective ι := fun c c' h ↦ by simpa [ι, Prod.ext_iff] using h
-  let δ : (Σ _ : D.Φ, n) × ℕ →₀ ℕ := (α.mapDomain (Prod.map id (Prod.map e id))).mapDomain ι
+  set δ := New.Rows.weylColumnExponent e α
   have prod_δ {M : Type} [CommMonoid M] (f : (Σ _ : D.Φ, n) × ℕ → ℕ → M) :
       δ.prod f = α.prod fun c k ↦ f (⟨c.1, e c.2.1⟩, 0) k :=
-    (Finsupp.prod_mapDomain_index_inj hι).trans <|
-      Finsupp.prod_mapDomain_index_inj (injective_id.prodMap (e.injective.prodMap injective_id))
-  let κ : D.Φ → ℕ → ℕ := mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus
-  change X.descentPair.fockPoly (star ((↑) ∘ ((·.coeff δ) ∘ nablaBasis ℤ (fun _ ↦ n) κ))) =
-        ((∏ τ : D.Φ, (X.rowLength τ)!) / α.prod fun _ (k : ℕ) ↦ (k ! : ℂ)) •
-          renameRowsCols e id (monomial α 1) ∧
-      ∀ {R : Type} [Field R] [CharZero R] {g : D.Φ → GL n R},
-        (∀ (τ : D.Φ) (a : Fin r) (b : n), (g τ).val b (e a) = if b = e a then 1 else 0) →
-        weylRep (mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus)
-          X.descentPair.detExp g *ᵥ ((↑) ∘ ((·.coeff δ) ∘ nablaBasis ℤ (fun _ ↦ n) κ)) = (↑) ∘ ((·.coeff δ) ∘ nablaBasis ℤ (fun _ ↦ n) κ)
+    New.Rows.prod_weylColumnExponent e α f
+  set κ : D.Φ → ℕ → ℕ := mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus
   refine ⟨?_, fun {R _ _ g} hg ↦ ?_⟩
   · -- the variables lie in column `0` and the degree at `τ` is `X.rowLength τ`, so the monomial is
     -- semi-invariant
@@ -184,7 +182,7 @@ lemma New.Rows.integralWeylCoefficients_spec {P : Parameters}
     apply rename_injective ι hι
     rw [← X.toPoly_eq_rename_fockPoly, star_eq, toPoly_coeff_nablaBasis mem, prod_δ, map_smul,
       rename_monomial, rename_monomial]
-    simp [κ, δ, X.hookNumber_eq_prod_factorial]
+    simp [κ, δ, New.Rows.weylColumnExponent, ι, X.hookNumber_eq_prod_factorial]
   · -- the transpose of `g` fixes the monomial, and `X.descentPair.detExp` vanishes
     have fixed : rowSubst (fun τ ↦ (g τ).val.transpose) (monomial δ 1) = monomial δ (1 : R) := by
       simp [monomial_eq, prod_δ, rowSubst, hg]
@@ -192,7 +190,9 @@ lemma New.Rows.integralWeylCoefficients_spec {P : Parameters}
         (·.coeff δ) ∘ nablaBasis R (fun _ ↦ n) κ :=
       funext fun i ↦ by simp only [comp_def, ← map_nablaBasis (Int.castRingHom R), coeff_map,
         eq_intCast]
-    simpa [cast_eq, weylRep] using schur_mulVec_coeff_nablaBasis (κ := κ) fixed
+    have h_fixed := schur_mulVec_coeff_nablaBasis (κ := κ) fixed
+    rw [← cast_eq] at h_fixed
+    simpa [weylRep, κ] using h_fixed
 
 end MonomialCoefficientVector
 

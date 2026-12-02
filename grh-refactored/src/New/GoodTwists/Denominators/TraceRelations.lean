@@ -498,7 +498,7 @@ and their conjugates, and let `T` be unramified outside `ℓ p₀ p₁`, `Q` and
 cocycles in `T` modulo `ℓ ^ m` that obey the linear relations among the `u x g - 1`. Those that
 vanish at `γ`, at the `τ j` and at the inverses of their conjugates have length at most
 `crystallineColength T u m`, the length of all of them modulo those obeying the crystalline
-relations above `ℓ`, plus the length of the Selmer cocycles `selmerCocycles T Q m γ`. -/
+relations above `ℓ`, plus the length of the Selmer cocycles `selmerCocycles (placesAboveM D) T Q m γ`. -/
 lemma length_ribetCocyclesVanishingOn_le [Fintype Y] (hw : IsTameGeneratorFamily ν w τ φ)
     {Q : Finset (FinPlace D.E)}
     {u : Y → AbsGal D →* Matrix n n O} (hu_cont : ∀ x : Y, Continuous (u x))
@@ -508,14 +508,14 @@ lemma length_ribetCocyclesVanishingOn_le [Fintype Y] (hw : IsTameGeneratorFamily
     (hT_unr : ∀ g ∈ inertiaAbove (placesDividing D.E ℓ ∪ placesAboveM D ∪ .conjClosure Q)ᶜ, T g = 1)
     (m : ℕ) (γ : AbsGal D) :
     length O (ribetCocyclesVanishingOn u T (QuotSpan (ℓ ^ m : ↑O)) (.range (withConjInv τ)) γ) ≤
-      crystallineColength T u m + length O (selmerCocycles T Q m γ) := by
+      crystallineColength T u m + length O (selmerCocycles (placesAboveM D) T Q m γ) := by
   set Z : Submodule O (AbsGal D → r → QuotSpan (ℓ ^ m : ↑O)) :=
     ribetCocyclesVanishingOn u T (QuotSpan (ℓ ^ m : ↑O)) (.range (withConjInv τ)) γ
   let Zf : Submodule O (AbsGal D → r → QuotSpan (ℓ ^ m : ↑O)) :=
     obeying (crysRelations T) (QuotSpan (ℓ ^ m : ↑O))
   -- A cocycle that kills the tame generators is unramified at the places `w j`; so the members of
   -- `Z` that lie in `H¹_f` above `ℓ` are Selmer cocycles.
-  have h_selmer : Z ⊓ Zf ≤ selmerCocycles T Q m γ := by
+  have h_selmer : Z ⊓ Zf ≤ selmerCocycles (placesAboveM D) T Q m γ := by
     rintro z ⟨hzZ, hz_crys⟩
     obtain ⟨hz, hzτ, hzγ⟩ := (mem_ribetCocyclesVanishingOn u).1 hzZ
     have hz_sel : z ∈ selmerModule T (placesDividing D.E ℓ ∪ placesAboveM D ∪
@@ -637,7 +637,8 @@ lemma isTameType_atLevelPrime {V : DescentPair D.E r n}
         (show (0 : Fin 2) ≠ 1 by decide) (D.levelPrime_injective (h_eq.trans hℓ.symm))
       simp [levelPrimeIndex, h_ne]
   refine ⟨((congrArg D.levelPrime hk_index).trans hℓ).symm, fun s hs ↦ ?_⟩
-  have hγ := (levelInertiaGenerator_spec n hc hk v.1.isPlaceOver_placeOver t).2
+  have hγ := (levelInertiaGenerator_spec n hc (fun _ _ h ↦ D.q_eq_levelPrime h)
+    (fun v _ h ↦ or_iff_not_imp_left.2 ((D.isChosen_star_iff h).2)) hk v.1.isPlaceOver_placeOver t).2
   obtain ⟨μ, hμ, -⟩ := hγ s ((localChart ℓ D.E v).isWeilPair_zero_iff.1 hs)
   refine isTameType_of_roots (M := μ) (by grw [hμ.card_eq, hc.rank_le.1, ht])
     (by
@@ -860,7 +861,8 @@ lemma pow_chosenGroupOrder_eq_one_of_mem_inertiaAbove {V : DescentPair D.E r n}
   obtain ⟨v, ⟨⟨i, hvi⟩, hvℓ⟩, A, hA : IsPlaceOver A v, hgA⟩ := hg
   -- `R g` is killed by `∏ (X - y)`, `y ∈ μ`, and the order of each `y` divides some
   -- `D.levelPrime i ^ d - 1`, which divides `chosenGroupOrder`
-  have hγ := (levelInertiaGenerator_spec n hc hvi hA t).2
+  have hγ := (levelInertiaGenerator_spec n hc (fun _ _ h ↦ D.q_eq_levelPrime h)
+    (fun v _ h ↦ or_iff_not_imp_left.2 ((D.isChosen_star_iff h).2)) hvi hA t).2
   obtain ⟨μ, hμ, -⟩ := hγ g hgA
   have h_root (y : PadicAlgCl ℓ) (hy : y ∈ μ) : y ^ D.chosenGroupOrder = 1 := by
     obtain ⟨d, ⟨hd_pos, hd_le⟩, hyd⟩ := hμ.pow_degree_spec y hy
@@ -888,7 +890,7 @@ lemma tameRelationPolynomial_eval_one {G : Type*} {O : Type*} [Group G] [CommRin
 
 /-- Let `V` with type polynomials `c i` form a lift setting (`IsLiftSetting`), and let `ψ` be an
 auxiliary twist (`IsAuxTwist`): it comes from the norm-one torus with modulus `Q`, the places of `Q`
-avoid the places `badPlaces D ℓ` that divide `ℓ p₀ p₁` or the level `D.N`, and the valuations of
+avoid the places `admissibleBadPlaces D ℓ` that divide `ℓ p₀ p₁` or the level `D.N`, and the valuations of
 `ψ - 1` at tame generators over `Q` add up to at most `ram`. Let the `u x` be representations of a
 type with the scaled type polynomials, on which inertia above `Q` and `Q̄` satisfies
 `(g - ψ g) (g - 1) = 0`, and let `u' x` and `ψ'` be models over `O`. Then there are finitely many
@@ -900,7 +902,7 @@ of infinite places of `E` and `N = D.chosenGroupOrder`. -/
 lemma exists_tame_relations {V : DescentPair D.E r n}
     {c : ∀ i : V.ChosenIndex, (ResField (V.chosenPlace i))[X]} {ϑ : D.Twist}
     (hc : AdmissibleLiftSetting V c ϑ) {ψ : AbsGal D →* PadicAlgCl ℓ}
-    {Q : Finset (FinPlace D.E)} {ram : ℝ≥0∞} (h_twist : IsAuxTwist (badPlaces D ℓ) Q ψ ram)
+    {Q : Finset (FinPlace D.E)} {ram : ℝ≥0∞} (h_twist : IsAuxTwist (admissibleBadPlaces D ℓ) Q ψ ram)
     {J : (D.E →+* ℂ) → Multiset ℤ} {S : Set (FinPlace D.E)} {u : Y → GalRep ℓ D.E n}
     (h_type : ∀ x : Y,
       IsRepOfType (placesAboveM D) V t J (fun i : V.ChosenIndex ↦ scaledTypePoly V c i * (X - 1) ^ t) S (u x))
@@ -920,8 +922,8 @@ lemma exists_tame_relations {V : DescentPair D.E r n}
     IsTameGeneratorFamily 0 Subtype.val σ 1,
     h_ram : ∑ k : Q, ellVal (ψ (σ k) - 1) ≤ ram⟩ := h_twist
   have h_fin : (placesAboveM D \ placesDividing D.E ℓ).Finite :=
-    (badPlaces D ℓ).finite_toSet.subset fun v hv ↦
-      placesDividing_union_subset_badPlaces D ℓ (.inr hv.1)
+    (admissibleBadPlaces D ℓ).finite_toSet.subset fun v hv ↦
+      placesDividing_union_subset_admissibleBadPlaces D ℓ (.inr hv.1)
   let M : Finset (FinPlace D.E) := h_fin.toFinset
   have hM (v : M) : v.1 ∈ placesAboveM D \ placesDividing D.E ℓ := h_fin.mem_toFinset.1 v.2
   let q : Q ⊕ M → FinPlace D.E := Sum.elim (↑) (↑)

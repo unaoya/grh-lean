@@ -38,7 +38,8 @@ are the level `D.M`, the order `D.q₁` of the root of unity that generates `E` 
 * `New.Data.span_short_lifts_eq_top`: the space of forms on `Y₀` is spanned by forms with two
   properties: for every twist their scaled lifts are integral at the primes not dividing `Nm Q`, and
   for the trivial twist the conjugates of their lifts are small. The passage to target forms is
-  `New.Data.exists_span_isAuxiliaryForm_eq_top`, in `New.LowerBound.Twist.LongForms`.
+  `New.Data.span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer`, in
+  `New.LowerBound.AuxiliaryFormSpanning`.
 
 Notions from other files:
 * `New.Data.lastPathPeriod Ψ y`: the sum over the tuples of matrices `S` of `Ψ S` times the pairing

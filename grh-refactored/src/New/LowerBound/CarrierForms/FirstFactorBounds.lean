@@ -31,14 +31,14 @@ positive indices of W_j, the space of the `j`-th lift with indices `D.RowIndex`.
 indices `AddedIndex j` of W^add. The result equals the sum over `l` of the products of two factors:
 the letter polynomial (`New.letterPoly`) of the `l`-th unit vector in the letters of sign `1`,
 renamed by `f`, and the `l`-th coordinate `New.Data.stackedDetProdCoords`, renamed by `g`. -/
-lemma New.Data.renameRowsCols_stackedDetProd_eq_sum {P : Parameters} {D : Data P}
+lemma New.Data.renameRowsCols_stackedDetProd_eq_sum {P : Parameters} {D : Data P} (bases : D.ShortRowBases)
     (j : D.LiftIndex) (i : D.RowChoice) {n : Type*} (f : D.RowIndex → n) (g : AddedIndex j → n) :
     renameRowsCols id (f ∘ D.rowIndexOfNumber ∘ Fin.val ⊕ᵥ g)
-        (stackedDetProd (posEquiv j) (constantRows j i (D.shortRows i))) =
+        (stackedDetProd (posEquiv j) (constantRows j i (D.shortRows (bases := bases) i))) =
       ∑ l : WeylIndex (FirstFactorIndex j) (untwistedDescentPair j).colsPlus,
         renameRowsCols id f (letterPoly (D.signsW j) (untwistedDescentPair j).numbering 1
             (untwistedDescentPair j).colsPlus (Pi.single l 1)) *
-          renameRowsCols id g (stackedDetProdCoords j i (D.shortRows i) l) := by
+          renameRowsCols id g (stackedDetProdCoords j i (D.shortRows (bases := bases) i) l) := by
   -- The renaming factors through `inFirstCols`: the first columns go to the letters of sign `1` on
   -- `D.RowIndex`, placed by `f`, and the coefficients to the variables on `AddedIndex j`, placed by
   -- `g`.
@@ -235,26 +235,27 @@ lemma modKernelBilin_stackedDetProdCoords_equivariant (j : D.LiftIndex) (i : D.R
 /-- Let `i` be a class with its short basis, whose vectors are the rows of `D.shortRows i`, and let
 `γ` be a rational unitary point that moves the representative of the class into the points integral
 above `p`. Then the entries of `D.shortRows i * γᵀ` are `p`-integral under every embedding `σ`. -/
-lemma norm_shortRows_mul_transpose_le_one (i : D.RowChoice) {p : ℕ} [Fact p.Prime]
+lemma norm_shortRows_mul_transpose_le_one (bases : D.ShortRowBases)
+    (h_bases : bases.IsShort) (i : D.RowChoice) {p : ℕ} [Fact p.Prime]
     (σ : D.E →+* ℂ_[p]) {γ : U (stdSpace D.E D.FlatIndex).J}
     (hγ : (stdSpace D.E D.FlatIndex).embFin γ * i.classRep ∈ integralAbove D.FlatIndex p)
     (x z : D.FlatIndex) :
-    ‖σ ((D.shortRows i * (γ : Matrix D.FlatIndex D.FlatIndex D.E)ᵀ) x z)‖ ≤ 1 := by
+    ‖σ ((D.shortRows (bases := bases) i * (γ : Matrix D.FlatIndex D.FlatIndex D.E)ᵀ) x z)‖ ≤ 1 := by
   -- With Y = `D.shortRows i`, the matrix γ Yᵀ = (γ g)(g⁻¹ Yᵀ) is a product of integral matrices.
   -- Here g is the representative of the class, and `Z` is g⁻¹ Yᵀ.
   let Z : Matrix D.FlatIndex D.FlatIndex (𝔸f D.E) :=
     ((i.classRep⁻¹ : Gf D.E D.FlatIndex) : Matrix D.FlatIndex D.FlatIndex (𝔸f D.E)) *
-      (D.shortRows i)ᵀ.map (algebraMap D.E (𝔸f D.E))
+      (D.shortRows (bases := bases) i)ᵀ.map (algebraMap D.E (𝔸f D.E))
   have hZ_int : IsIntMatrix (Ô D.E) Z :=
-    (Space.exists_short_basis_stdSpace P.conductor_mem_differentIdeal i.classRep).choose_spec.left
+    by simpa [Z, shortRows, RowChoice.classRep] using (h_bases i.1).1
   have hZ_map : IsIntMatrix NormedField.valuation.integer (Z.map (adeleExtension σ)) :=
     fun a b ↦ norm_adeleExtension_le_one σ (hZ_int a b)
   have h_prod : IsIntMatrix NormedField.valuation.integer
-      (((γ : Matrix D.FlatIndex D.FlatIndex D.E) * (D.shortRows i)ᵀ).map σ) := by
+      (((γ : Matrix D.FlatIndex D.FlatIndex D.E) * (D.shortRows (bases := bases) i)ᵀ).map σ) := by
     simpa [Z, ← Matrix.map_mul, mul_assoc, Function.comp_def] using
       (adeleExtension_mem_intGL σ hγ).isIntMatrix.mul hZ_map
   have h_entry :
-      ‖σ (((γ : Matrix D.FlatIndex D.FlatIndex D.E) * (D.shortRows i)ᵀ) z x)‖ ≤ 1 := h_prod z x
+      ‖σ (((γ : Matrix D.FlatIndex D.FlatIndex D.E) * (D.shortRows (bases := bases) i)ᵀ) z x)‖ ≤ 1 := h_prod z x
   simpa [Matrix.mul_apply, mul_comm] using h_entry
 
 /-- Let v(Y, g, h) be the vector l ↦ conj (c 𝖪[H·ζ_l](g, h)). Here ζ = `stackedDetProdCoords j i Y`,
@@ -267,7 +268,8 @@ under `ιₚ ∘ conj`. Let g be the block diagonal point (`U.blockSumOne`) with
 representative in U(W♭) of the class of `i`, and `w` in U(E^{3m}). Then v(`D.shortRows i`, g, h) has
 gauge at most one at every `h` (`weylGauge`): all coordinates of h⁻¹ · ιₚ(v) have norm at most
 one. -/
-lemma weylGauge_modKernelBilin_stackedDetProdCoords_le_one (j : D.LiftIndex) (i : D.RowChoice)
+lemma weylGauge_modKernelBilin_stackedDetProdCoords_le_one (bases : D.ShortRowBases)
+    (h_bases : bases.IsShort) (j : D.LiftIndex) (i : D.RowChoice)
     {𝔪 : Modulus D.E} (Ψ : Matrix (FirstFactorIndex j) (AddedIndex j) 𝔪.ResidueRing → ℂ)
     {p : ℕ} [Fact p.Prime] [PadicPlace p] (c : ℂ) (H : ℤ)
     (h_int : ∀ g' ∈ integralAbove (AddedIndex j) p, ∀ h' ∈ integralAbove (FirstFactorIndex j) p,
@@ -281,7 +283,7 @@ lemma weylGauge_modKernelBilin_stackedDetProdCoords_le_one (j : D.LiftIndex) (i 
       (star (c • modKernelBilin (stdSpace D.E (AddedIndex j)) (stdSpace D.E (FirstFactorIndex j))
         (firstFactorChar ϑ j) (firstFactorChar ϑ j) 𝔪
           (1, U.blockSumOne (1, U.blockSumOne (i.classRep, w))) (1, h)
-        Ψ ∘ (H • stackedDetProdCoords j i (D.shortRows i)))) ≤ 1 := by
+        Ψ ∘ (H • stackedDetProdCoords j i (D.shortRows (bases := bases) i)))) ≤ 1 := by
   -- Weak approximation: rational points move the two blocks and h into the integral points.
   obtain ⟨γ₁, hγ₁, -⟩ := exists_mul_mem_integralAbove p i.classRep 1 (stdSpace D.E D.FlatIndex)
   obtain ⟨γ₂, hγ₂, -⟩ := exists_mul_mem_integralAbove p w 1 (stdSpace D.E D.CarrierIndex)
@@ -290,15 +292,15 @@ lemma weylGauge_modKernelBilin_stackedDetProdCoords_le_one (j : D.LiftIndex) (i 
   let g : Gf D.E (AddedIndex j) := U.blockSumOne (1, U.blockSumOne (i.classRep, w))
   let Γ : U (stdSpace D.E (AddedIndex j)).J := U.blockSumOne (1, U.blockSumOne (γ₁, γ₂))
   let Y' : Matrix D.FlatIndex D.FlatIndex D.E :=
-    D.shortRows i * (γ₁ : Matrix D.FlatIndex D.FlatIndex D.E)ᵀ
+    D.shortRows (bases := bases) i * (γ₁ : Matrix D.FlatIndex D.FlatIndex D.E)ᵀ
   have hΓ : (stdSpace D.E (AddedIndex j)).embFin Γ * g ∈ integralAbove (AddedIndex j) p :=
     blockSumOne_mul_mem_integralAbove (γ := 1) (by simp) (blockSumOne_mul_mem_integralAbove hγ₁ hγ₂)
   have h_rows : constantRows j i Y' = fun (τ : D.Φ) (k : DetIndex j τ) ↦
-      constantRows j i (D.shortRows i) τ k *
+      constantRows j i (D.shortRows (bases := bases) i) τ k *
         (fromBlocks 1 0 0 ((Γ : Matrix (AddedIndex j) (AddedIndex j) D.E).map (Φ τ)))ᵀ :=
     constantRows_mul_transpose_eq_mul_fromBlocks ..
   have hY' (τ : D.Φ) (x z : D.FlatIndex) : ‖ιₚ (conj (Φ τ (Y' x z)))‖ ≤ 1 :=
-    norm_shortRows_mul_transpose_le_one i ((ιₚ.comp conj).comp (Φ τ)) hγ₁ x z
+    norm_shortRows_mul_transpose_le_one (bases := bases) (h_bases := h_bases) i ((ιₚ.comp conj).comp (Φ τ)) hγ₁ x z
   -- By equivariance the gauge at h is the gauge of the vector for Y' at the integral point γ' h,
   -- where gauge ≤ 1 means that all coordinates are integral.
   rw [← modKernelBilin_stackedDetProdCoords_equivariant j i Ψ Γ γ' g h c H h_rows,
@@ -354,23 +356,24 @@ of determinants, polynomials in variables indexed by an infinite place in `D.Φ`
 `σ`-conjugates are at most `M ^ 4`, where `M = D.M`, and apply `σ`. If `q` bounds the total number
 of determinants, the root of the squared norm (`New.weylNormSq`) of the result is at most
 `√(H ^ 2 (M ^ 9) ^ ((12 m + 1) q))`, with `m = D.m`. -/
-lemma sqrt_weylNormSq_smul_eval_stackedDetProdCoords_le (j : D.LiftIndex) (i : D.RowChoice) {q : ℕ}
+lemma sqrt_weylNormSq_smul_eval_stackedDetProdCoords_le (bases : D.ShortRowBases)
+    (h_bases : bases.IsShort) (j : D.LiftIndex) (i : D.RowChoice) {q : ℕ}
     (hq : ∑ τ : D.Φ, card (DetIndex j τ) ≤ q) (H : ℤ) (σ : ℂ ≃+* ℂ)
     {z : D.Φ × FirstFactorIndex j × AddedIndex j → ℂ}
     (hz : ∀ x : D.Φ × FirstFactorIndex j × AddedIndex j, ‖σ (z x)‖ ≤ D.M ^ 4) :
-    √(weylNormSq (σ ∘ eval z ∘ (H • stackedDetProdCoords j i (D.shortRows i)))) ≤
+    √(weylNormSq (σ ∘ eval z ∘ (H • stackedDetProdCoords j i (D.shortRows (bases := bases) i)))) ≤
       √((H : ℝ) ^ 2 * (D.M ^ 9) ^ ((12 * D.m + 1) * q)) := by
   -- The rows `D.shortRows i` form a short basis, so their entries are small too.
   have hY_small (ψ : D.E →+* ℂ) (x y : D.FlatIndex) :
-      ‖ψ (D.shortRows i x y)‖ ≤ Space.shortBasisConst D.E D.FlatIndex (P.q₁ D.towerExp * P.d) :=
-    (Space.exists_short_basis_stdSpace P.conductor_mem_differentIdeal i.1.out).choose_spec.2 ψ y x
-  have hY_le (τ : D.Φ) (x y : D.FlatIndex) : ‖σ (Φ τ (D.shortRows i x y))‖ ≤ D.M ^ 4 :=
+      ‖ψ (D.shortRows (bases := bases) i x y)‖ ≤ Space.shortBasisConst D.E D.FlatIndex (P.q₁ D.towerExp * P.d) :=
+    by simpa [shortRows] using (h_bases i.1).2 ψ y x
+  have hY_le (τ : D.Φ) (x y : D.FlatIndex) : ‖σ (Φ τ (D.shortRows (bases := bases) i x y))‖ ≤ D.M ^ 4 :=
     (hY_small (.comp σ (Φ τ)) x y).trans (by simpa using D.le_of_hasLogBound)
-  have h_coords : weylNormSq ((σ : ℂ →+* ℂ) ∘ eval z ∘ stackedDetProdCoords j i (D.shortRows i)) ≤
+  have h_coords : weylNormSq ((σ : ℂ →+* ℂ) ∘ eval z ∘ stackedDetProdCoords j i (D.shortRows (bases := bases) i)) ≤
       ↑(D.M ^ 9) ^ ((12 * D.m + 1) * ∑ τ : D.Φ, card (DetIndex j τ)) :=
-    weylNormSq_comp_eval_stackedDetProdCoords_le j i (D.shortRows i) hY_le hz
-  have h_smul : eval z ∘ (H • stackedDetProdCoords j i (D.shortRows i)) =
-      (H : ℂ) • eval z ∘ stackedDetProdCoords j i (D.shortRows i) := by simp [funext_iff]
+    weylNormSq_comp_eval_stackedDetProdCoords_le j i (D.shortRows (bases := bases) i) hY_le hz
+  have h_smul : eval z ∘ (H • stackedDetProdCoords j i (D.shortRows (bases := bases) i)) =
+      (H : ℂ) • eval z ∘ stackedDetProdCoords j i (D.shortRows (bases := bases) i) := by simp [funext_iff]
   -- The scalar `H` multiplies the squared norm by `H ^ 2`, and `M ^ 9 ≥ 1` lets `q` replace the
   -- number of determinants.
   grw (transparency := default) [h_smul, weylNormSq_comp_smul, h_coords, hq]
@@ -545,7 +548,7 @@ are the spaces on `FirstFactorIndex j` and `AddedIndex j`, and the last two kern
 indicator of the matrix of the inclusion E^j → V″ (`inclMatrix`), and `b'` is the inverse of the
 character `firstFactorChar ϑ j` times the power rank V″ of `upsilonU1` (υ on the norm-one ideles).
 The scalars `c₀`, `c₁`, `c₂` and the integer `H` are arbitrary. -/
-lemma leftSidePhase_spec (j : D.LiftIndex) :
+lemma leftSidePhase_spec (bases : D.ShortRowBases) (j : D.LiftIndex) :
     let c := leftSidePhase j
     ‖c‖ = 1 ∧ ∀ (c₀ c₁ c₂ : ℂ) (H : ℤ)
       (u : Matrix D.CarrierIndex (FirstFactorIndex j) (D.untwistedModulus 2).ResidueRing)
@@ -561,7 +564,7 @@ lemma leftSidePhase_spec (j : D.LiftIndex) :
       let k₁ : ℂ := c₁ * modKernelStdSpace (stdSpace D.E (Fin j)) 1 b' (D.twistModulus ϑ 2) Ψ 1
         (1, 1) h
       star ((D.chosenGroupOrder * D.chosenGroupOrder * c₂ * H * c₀ * conj c₁ * c : ℂ) •
-          leftSideSeries ϑ j (u, i) h) =
+          leftSideSeries (bases := bases) ϑ j (u, i) h) =
         (D.chosenGroupOrder ^ 2 : ℂ) •
           stdClassSum (stdLevel D.E D.CarrierIndex) fun w : Gf D.E D.CarrierIndex ↦
             stdClassSum (stdLevel D.E (Fin D.m)) fun v : Gf D.E (Fin D.m) ↦
@@ -570,7 +573,7 @@ lemma leftSidePhase_spec (j : D.LiftIndex) :
                   (firstFactorChar ϑ j) (firstFactorChar ϑ j) (D.twistModulus ϑ 2)
                   (1, U.blockSumOne (1, U.blockSumOne (i.classRep, w))) (1, h)
                   (addedDatum ϑ j u) ∘
-                (H • stackedDetProdCoords j i (D.shortRows i))) := by
+                (H • stackedDetProdCoords j i (D.shortRows (bases := bases) i))) := by
   -- The first factor of Υ, a kernel of ((E^j)⁻, V″), is a multiple of conj k₁. The other factor is
   -- a double class sum once `carrierCoeff` is expanded. Then conjugate term by term.
   intro c
@@ -591,9 +594,9 @@ lemma leftSidePhase_spec (j : D.LiftIndex) :
   -- `θ w` is the kernel of (W^add, V″) at the coordinate `l` of ζ.
   let θ (w : Gf D.E D.CarrierIndex) : ℂ :=
     modKernelStdSpace (stdSpace D.E (AddedIndex j)) (firstFactorChar ϑ j) (firstFactorChar ϑ j)
-      (D.twistModulus ϑ 2) (addedDatum ϑ j u) (stackedDetProdCoords j i (D.shortRows i) l)
+      (D.twistModulus ϑ 2) (addedDatum ϑ j u) (stackedDetProdCoords j i (D.shortRows (bases := bases) i) l)
       (1, U.blockSumOne (1, U.blockSumOne (i.classRep, w))) h
-  have h_series : c₂ * H * c₀ * conj c₁ * c * leftSideSeries ϑ j (u, i) h l =
+  have h_series : c₂ * H * c₀ * conj c₁ * c * leftSideSeries (bases := bases) ϑ j (u, i) h l =
       stdClassSum (stdLevel D.E D.CarrierIndex) fun w : Gf D.E D.CarrierIndex ↦
         stdClassSum (stdLevel D.E (Fin D.m)) fun v : Gf D.E (Fin D.m) ↦
           k₀ v w * conj k₁ * (c₂ * (H * θ w)) := by
@@ -605,8 +608,8 @@ lemma leftSidePhase_spec (j : D.LiftIndex) :
       stdClassSum (stdLevel D.E n) F l = stdClassSum (stdLevel D.E n) fun g : Gf D.E n ↦ F g l :=
     map_classSum (Pi.evalAddMonoidHom (fun _ ↦ ℂ) l) F
   have h_scalar : D.chosenGroupOrder * D.chosenGroupOrder * c₂ * H * c₀ * conj c₁ * c *
-      leftSideSeries ϑ j (u, i) h l =
-        D.chosenGroupOrder ^ 2 * (c₂ * H * c₀ * conj c₁ * c * leftSideSeries ϑ j (u, i) h l) := by
+      leftSideSeries (bases := bases) ϑ j (u, i) h l =
+        D.chosenGroupOrder ^ 2 * (c₂ * H * c₀ * conj c₁ * c * leftSideSeries (bases := bases) ϑ j (u, i) h l) := by
     ring
   rw [Pi.star_apply, Pi.smul_apply, smul_eq_mul, h_scalar, h_series]
   simp [h_coord, map_classSum, θ, ← Int.cast_smul_eq_zsmul ℂ H]
@@ -619,6 +622,18 @@ noncomputable def leftSideSeriesScale (j : D.LiftIndex) : ℂ :=
   D.chosenGroupOrder * D.chosenGroupOrder * c₂ * stackedMinorDenominator j * c₀ * conj c₁ *
     leftSidePhase j
 
+/-- The normalization of the first-factor series is nonzero because the three kernel scales,
+the polynomial denominator, and the conjugation phase are nonzero. -/
+lemma leftSideSeriesScale_ne_zero (j : D.LiftIndex) : leftSideSeriesScale j ≠ 0 := by
+  have h_phase : ‖leftSidePhase j‖ = 1 :=
+    (conj_modKernel_eq_mul_modKernel_neg (stdSpace D.E (Fin j))
+      (stdSpace D.E (FirstFactorIndex j))).1
+  have h_denom : 0 < stackedMinorDenominator j := (stackedMinorDegreeAndDenominator_spec j).2.1
+  have h₀ := (modKernelScale_spec (Fin D.m) D.CarrierIndex D 0).1
+  have h₁ := (modKernelScale_spec (Fin j) (FirstFactorIndex j) D 0).1
+  have h₂ := (modKernelScale_spec (AddedIndex j) (FirstFactorIndex j) D (stackedMinorDegree j)).1
+  simp [leftSideSeriesScale, h_denom.ne', ne, ← norm_pos_iff, h_phase, h₀, h₁, h₂]
+
 /-- For 1 ≤ j ≤ m there is one c ≠ 0, independent of i, ϑ and h, such that every vector y = conj
 (c · Υ) is integral and small in the sense of `New.Data.IsIntegralAndSmall`: for every prime p that
 does not divide `ϑ.normQ`, the product of the norms of the places in `ϑ.Q`, the coordinates of
@@ -627,9 +642,10 @@ h⁻¹ · ιₚ(y) are `p`-integral (`New.weylGauge` ≤ 1), and if `ϑ.Q = ∅`
 places, m = `D.m`, the weight b = `D.b` and log b = `D.logB`.
 The proof uses `stackedMinorDegreeAndDenominator`.
 The proof uses `modKernelScale_spec`. -/
-lemma leftSideSeriesScale_spec (j : D.LiftIndex) :
+lemma leftSideSeriesScale_spec (bases : D.ShortRowBases)
+    (h_bases : bases.IsShort) (j : D.LiftIndex) :
     leftSideSeriesScale j ≠ 0 ∧ ∀ (i : ChoiceIndex j) (ϑ : D.TameChar) (h : Gf D.E (FirstFactorIndex j)),
-      IsIntegralAndSmall ϑ j h (star (leftSideSeriesScale j • leftSideSeries ϑ j i h)) := by
+      IsIntegralAndSmall ϑ j h (star (leftSideSeriesScale j • leftSideSeries (bases := bases) ϑ j i h)) := by
   -- Write the vector y as a double class sum of terms conj(k₀ · conj k₁ · k₂), three kernels of
   -- definite pairs, each made integral by a constant from `modKernelScale_spec`;
   -- the last is evaluated on H·`stackedDetProdCoords`. Integrality: move the classes into the
@@ -651,20 +667,19 @@ lemma leftSideSeriesScale_spec (j : D.LiftIndex) :
   -- The constants of the three kernels: by `K₀`, `K₁`, `K₂`, cᵢ times the kernel is integral at
   -- p-integral points and has bounded conjugates.
   let c₀ := modKernelScale (Fin D.m) D.CarrierIndex D 0
-  obtain ⟨hc₀, K₀⟩ := modKernelScale_spec (Fin D.m) D.CarrierIndex D 0
+  obtain ⟨-, K₀⟩ := modKernelScale_spec (Fin D.m) D.CarrierIndex D 0
   let c₁ := modKernelScale (Fin j) (FirstFactorIndex j) D 0
-  obtain ⟨hc₁, K₁⟩ := modKernelScale_spec (Fin j) (FirstFactorIndex j) D 0
+  obtain ⟨-, K₁⟩ := modKernelScale_spec (Fin j) (FirstFactorIndex j) D 0
   let c₂ := modKernelScale (AddedIndex j) (FirstFactorIndex j) D
     n
-  obtain ⟨hc₂, K₂⟩ := modKernelScale_spec (AddedIndex j) (FirstFactorIndex j) D
+  obtain ⟨-, K₂⟩ := modKernelScale_spec (AddedIndex j) (FirstFactorIndex j) D
     n
   let c := leftSidePhase j
-  obtain ⟨hc, h_expand⟩ := leftSidePhase_spec j
-  change ‖c‖ = 1 at hc
+  have h_expand := (leftSidePhase_spec (bases := bases) j).2
   let scale : ℂ := D.chosenGroupOrder * D.chosenGroupOrder * c₂ * H * c₀ * conj c₁ * c
-  change scale ≠ 0 ∧ ∀ i ϑ h, IsIntegralAndSmall ϑ j h (star (scale • leftSideSeries ϑ j i h))
+  change scale ≠ 0 ∧ ∀ i ϑ h, IsIntegralAndSmall ϑ j h (star (scale • leftSideSeries (bases := bases) ϑ j i h))
   constructor
-  · simp [scale, H_pos.ne', ne, ← norm_pos_iff, hc, c₀, c₁, c₂, hc₀, hc₁, hc₂]
+  · exact leftSideSeriesScale_ne_zero j
   intro ⟨u, i⟩ ϑ h
   -- The characters and the data of the kernels; the data are integral away from `ϑ.normQ`.
   let 𝔪 : Modulus D.E := D.twistModulus ϑ 2
@@ -692,11 +707,11 @@ lemma leftSideSeriesScale_spec (j : D.LiftIndex) :
       (firstFactorChar ϑ j)
       (firstFactorChar ϑ j) 𝔪 (1, U.blockSumOne (1, U.blockSumOne (i.classRep, w))) (1, h)
       (addedDatum ϑ j u)
-  have hy : star (scale • leftSideSeries ϑ j (u, i) h) =
+  have hy : star (scale • leftSideSeries (bases := bases) ϑ j (u, i) h) =
       (D.chosenGroupOrder ^ 2 : ℂ) •
         stdClassSum (stdLevel D.E D.CarrierIndex) fun w ↦
           stdClassSum (stdLevel D.E (Fin D.m)) fun v ↦
-          star ((k₀ v w * conj k₁) • c₂ • θ w ∘ (H • stackedDetProdCoords j i (D.shortRows i))) :=
+          star ((k₀ v w * conj k₁) • c₂ • θ w ∘ (H • stackedDetProdCoords j i (D.shortRows (bases := bases) i))) :=
     h_expand c₀ c₁ c₂ H u i ϑ h
   rw [hy]
   refine ⟨fun p _ _ hp ↦ ?_, fun hQ_empty φ ↦ ?_⟩
@@ -709,8 +724,8 @@ lemma leftSideSeriesScale_spec (j : D.LiftIndex) :
       norm_mul_modKernelStdSpace_twistedChiMPow_le_one K₀ v w
     have int₁ : ‖ιₚ k₁‖ ≤ 1 := norm_mul_modKernelStdSpace_one_le_one K₁ hb' h𝔪 hΨ hp h
     have gauge₂ : weylGauge (untwistedDescentPair j).colsPlus 0 h
-        (star (c₂ • θ w ∘ (H • stackedDetProdCoords j i (D.shortRows i)))) ≤ 1 := by
-      refine weylGauge_modKernelBilin_stackedDetProdCoords_le_one j i _ c₂ H
+        (star (c₂ • θ w ∘ (H • stackedDetProdCoords j i (D.shortRows (bases := bases) i)))) ≤ 1 := by
+      refine weylGauge_modKernelBilin_stackedDetProdCoords_le_one (bases := bases) (h_bases := h_bases) j i _ c₂ H
         (fun g' hg' h' hh' Y hY l ↦ ?_) w h
       let _ : PadicPlace p := ⟨ι⟩
       exact K₂.norm_le_one hb hb h𝔪 (addedDatum_mem_integralAway j u · ϑ.normQ)
@@ -740,8 +755,8 @@ lemma leftSideSeriesScale_spec (j : D.LiftIndex) :
     refine weylNormSq_stdClassSum_stdClassSum_le rfl hn hn_le_M H_pos H_le φ fun w v ↦
       sqrt_weylNormSq_comp_le_of_eval_le σ ((k₀ v w * conj k₁) • c₂ • θ w)
         (S := {z | ∀ x, ‖σ (z x)‖ ≤ D.M ^ 4})
-        (fun l ↦ isHomogeneous_iff_aeval_smul_X.2 (h_denom i (D.shortRows i) l).aeval_smul_X)
-        (fun z hz ↦ sqrt_weylNormSq_smul_eval_stackedDetProdCoords_le j i h_detCount H σ hz)
+        (fun l ↦ isHomogeneous_iff_aeval_smul_X.2 (h_denom i (D.shortRows (bases := bases) i) l).aeval_smul_X)
+        (fun z hz ↦ sqrt_weylNormSq_smul_eval_stackedDetProdCoords_le (bases := bases) (h_bases := h_bases) j i h_detCount H σ hz)
         fun Q hQ_hom hQ_le ↦ ?_
     have size₂ : ‖σ (c₂ * θ w Q)‖ ≤ rexp D.x₁ * N * B :=
       K₂.norm_map_le h_added h_first hn_le_M hb hb h𝔪 (norm_map_addedDatum_le j u) hQ_hom σ hQ_le

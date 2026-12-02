@@ -25,8 +25,9 @@ open Fact Finset Real Polynomial SiegelWeil Gf Parameters Kernel
 
 /-- The loss of the lift from `X_j` to `X_{j+1}` evaluated at a neighbor: `𝔯 = D.ceilLogLifts p` for
 each low column (height below `n_{j+1}` and different from one) at a place of `placesInducing Λ`,
-less the divisibility bound for the set `placesInducing Λ`. -/
-noncomputable def liftLoss (Λ : Finset (FinPlace D.E)) (j : ℕ) : ℝ :=
+less the divisibility bound for the set `placesInducing Λ`.
+The former name `liftLoss` referred to the valuation loss in the neighbouring lattice. -/
+noncomputable def neighborLiftGaugeExponent (Λ : Finset (FinPlace D.E)) (j : ℕ) : ℝ :=
   D.ceilLogLifts p * ∑ σ ∈ placesInducing Λ,
     lowColumnCount D.columnCount (D.n (j + 1)) σ - D.divisibilityBound p j (placesInducing Λ)
 
@@ -129,15 +130,17 @@ lemma IsMarked.neighborCharge_ne_zero_or_partner (hΛ : D.IsMarked Λ) {ι : Typ
     · exact .inl (h_marked hτ hb 1)
     · exact .inr (h_unmarked h_partner (by rwa [h_same (.inr hτ)]))
 
-/-- The first `i` indices in the supplied numbering for a neighbouring lattice. -/
-def neighborPrefix {ι : Type} [Fintype ι] (order : ι ≃ Fin (Fintype.card ι))
+/-- The first `i` indices in the supplied numbering for a neighbouring lattice.
+The former name `neighborPrefix` referred to the use of the initial indices for a neighbouring lattice. -/
+def initialIndices {ι : Type} [Fintype ι] (order : ι ≃ Fin (Fintype.card ι))
     (i : ℕ) (hi : i ≤ Fintype.card ι) : Finset ι :=
   univ.map ((Fin.castLEEmb hi).trans order.symm.toEmbedding)
 
+/-- Mapping the indices of `Fin i` through the numbering produces exactly `i` elements. -/
 @[simp]
-lemma card_neighborPrefix {ι : Type} [Fintype ι] (order : ι ≃ Fin (Fintype.card ι))
-    (i : ℕ) (hi : i ≤ Fintype.card ι) : #(neighborPrefix order i hi) = i := by
-  simp [neighborPrefix]
+lemma card_initialIndices {ι : Type} [Fintype ι] (order : ι ≃ Fin (Fintype.card ι))
+    (i : ℕ) (hi : i ≤ Fintype.card ι) : #(initialIndices order i hi) = i := by
+  simp [initialIndices]
 
 /-- Suppose that each component `g l` lies in the double coset `basicDoubleCoset ι l i` of
 `diag(ϖ 1_i, 1)` under the group `localIntGL` of integral invertible matrices, for some `i ≤ 𝔯`.
@@ -158,7 +161,7 @@ lemma IsMarked.exists_eq_mul_neighborDiagonal_mul (hΛ : D.IsMarked Λ) {ι : Ty
   have h_card (l : Λ) : i l ≤ Fintype.card ι := le_card_of_mem_basicDoubleCoset (hg' l)
   refine Trunc.induction_on (Fintype.truncEquivFin ι) fun order ↦ ?_
   let J (l : FinPlace D.E) : Finset ι :=
-    if hl : l ∈ Λ then neighborPrefix order (i ⟨l, hl⟩) (h_card ⟨l, hl⟩) else ∅
+    if hl : l ∈ Λ then initialIndices order (i ⟨l, hl⟩) (h_card ⟨l, hl⟩) else ∅
   have hJ (l : FinPlace D.E) (hl : l ∈ Λ) : #(J l) = i ⟨l, hl⟩ := by
     simp [J, hl]
   have h_coset (l : Λ) :
@@ -270,16 +273,16 @@ one: a `p`-integral combination of translates of the integral vacuum by points i
 Let the component of `g` at each `l ∈ Λ` lie in the double coset `basicDoubleCoset` of
 `diag(ϖ 1_i, 1)` for some `i ≤ 𝔯`, with `𝔯 = D.ceilLogLifts p`, the least exponent with `m ≤ p ^ 𝔯`
 for `m = D.m` the number of lifts. Then the kernel of the datum `ω (1, g) φ` multiplies `p`-adic
-gauges of weight vectors by at most `p ^ (∑ l ∈ Λ, heckeScalingExponent l + liftLoss Λ j)`
+gauges of weight vectors by at most `p ^ (∑ l ∈ Λ, heckeScalingExponent l + neighborLiftGaugeExponent Λ j)`
 (`Kernel.raises`). Here `heckeScalingExponent l` is `D.a` times the number of places in `D.aPlaces`
-that induce `l`, and `liftLoss Λ j` is `𝔯` times the number of columns of height below `n_{j+1}` and
+that induce `l`, and `neighborLiftGaugeExponent Λ j` is `𝔯` times the number of columns of height below `n_{j+1}` and
 different from one at the places inducing a prime of `Λ`, less `D.divisibilityBound`. -/
 lemma IsMarked.ω_ofSplitPlaces_mem_raises (hΛ : D.IsMarked Λ) (ϑ : D.TameChar) {j : ℕ}
     {φ : (D.homX j).finitePart} (hφ : φ.val ∈ standardData (D.homX j) 1)
     {g : (l : Λ) → GL (D.X (j + 1)) (LocField l.val)}
     (hg : ∀ l : Λ, ∃ i ≤ D.ceilLogLifts p, g l ∈ basicDoubleCoset (D.X (j + 1)) l.val i) :
     (D.liftKernel ϑ j).ω (1, ofSplitPlaces hΛ.star_notMem g) φ ∈
-      (D.liftKernel ϑ j).raises 1 1 (p ^ (∑ l ∈ Λ, heckeScalingExponent l + liftLoss Λ j)) := by
+      (D.liftKernel ϑ j).raises 1 1 (p ^ (∑ l ∈ Λ, heckeScalingExponent l + neighborLiftGaugeExponent Λ j)) := by
   -- Up to integral elements `g` is diagonal, so it suffices to bound the jets weighted by its
   -- entries. The count with charges bounds the jets, and the rest is counted by boxes.
   classical
@@ -304,7 +307,7 @@ lemma IsMarked.ω_ofSplitPlaces_mem_raises (hΛ : D.IsMarked Λ) (ϑ : D.TameCha
       p ^ ((∑ τ, ∑ h, ∑ c, ∑ b, charge τ h.1 ((rowFilling τ).1 h c b) : ℕ) -
         D.divisibilityBound p j (placesInducing Λ)) := by
     simp_rw [divisibilityBound, ← card_X]
-    exact norm_schurJet_jetSeries_le_of_charges hΛ.isSmallNonsplit.2 (isLiftWeight_columnCount j).1
+    exact norm_schurJet_jetSeries_le_of_charges_factorialLoss hΛ.isSmallNonsplit.2 (isLiftWeight_columnCount j).1
       hf norm_star_piMBar_le_one _ _ (hΛ.neighborCharge_ne_zero_or_partner J) rowFilling colFilling
   -- The boxes with their exponents and charges are counted by the long rows and low columns.
   have h_cost : (∑ τ, ∑ h, ∑ c, ∑ b, ((neighborExponent Λ J τ ((rowFilling τ).1 h c b) : ℝ) +
@@ -324,9 +327,9 @@ lemma IsMarked.ω_ofSplitPlaces_mem_raises (hΛ : D.IsMarked Λ) (ϑ : D.TameCha
   have h_exponent : (∑ τ, ∑ h, ∑ c, ∑ b, (neighborExponent Λ J τ ((rowFilling τ).1 h c b) : ℝ)) +
       ((∑ τ, ∑ h, ∑ c, ∑ b, charge τ h.1 ((rowFilling τ).1 h c b) : ℕ) -
         D.divisibilityBound p j (placesInducing Λ)) ≤
-      (∑ l ∈ Λ, heckeScalingExponent l : ℕ) + liftLoss Λ j := by
+      (∑ l ∈ Λ, heckeScalingExponent l : ℕ) + neighborLiftGaugeExponent Λ j := by
     simp only [sum_add_distrib] at h_cost
-    push_cast [liftLoss] at h_cost ⊢
+    push_cast [neighborLiftGaugeExponent] at h_cost ⊢
     linarith
   grw [h_weight, h_jet, ← rpow_add hp_pos]
   exact rpow_le_rpow_of_exponent_le (mod_cast hp.1.pos) h_exponent

@@ -36,24 +36,27 @@ structure IsAuxiliaryForm (γ : D.MFoldTwist → ℂ) (B : ℝ) (y : D.TargetFor
 /-- The logarithmic bound for the conjugates of an auxiliary form's squared norm. -/
 noncomputable def auxiliaryFormLogNormSqBound (D : Data P) : ℝ := D.x ^ 99 + D.x ^ 202 * D.b ^ 2
 
-variable (D) in
-/-- **Auxiliary forms.** There are an integer `e` and numbers `γ ϑ ≠ 0`, for the `m`-fold twists
-`ϑ`, such that `γ 1 = 1`, the absolute value of `γ ϑ` is the norm `ϑ.normQ` of the modulus of `ϑ` to
-the power `e / 2` times the numbers `D.turnRatio i j ϑ` for `0 ≤ i, j < m`, and the space
-`D.TargetForm` is spanned by the forms `y` that are auxiliary for `γ`: each lift `γ ϑ • D.Θ ϑ y` is
-integral at the primes not dividing `ϑ.normQ`, and every conjugate of `D.Θ 1 y` has squared norm at
-most `exp D.auxiliaryFormLogNormSqBound`. -/
-theorem exists_span_isAuxiliaryForm_eq_top :
-    ∃ (e : ℤ) (γ : D.MFoldTwist → ℂ),
-      (∀ ϑ : D.MFoldTwist, γ ϑ ≠ 0) ∧
-      γ 1 = 1 ∧
-      (∀ ϑ : D.MFoldTwist, ‖γ ϑ‖ = (ϑ.normQ : ℝ) ^ (e / 2 : ℝ) *
-        ∏ i ∈ Finset.range D.m, ∏ j ∈ Finset.range D.m, D.turnRatio i j ϑ) ∧
-      span ℂ {y : D.TargetForm | D.IsAuxiliaryForm γ D.auxiliaryFormLogNormSqBound y} = ⊤ := by
+/-- The first-path scalar at a twist divided by its value at the trivial twist. -/
+noncomputable def firstPathScalarRatio (scalar : D.MFoldTwist → ℂˣ) (ϑ : D.MFoldTwist) : ℂ :=
+  (scalar ϑ : ℂ) / (scalar 1 : ℂ)
+
+/-- The normalized first-path scalar is nonzero, is one at the trivial twist, and has the
+prescribed modulus. Its auxiliary forms span the target space. The former
+`exists_span_isAuxiliaryForm_eq_top` bundled the scalar and exponent into the spanning statement. -/
+theorem span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer
+    {scalar : D.MFoldTwist → ℂˣ} {e : ℤ} {β : ℂ}
+    (h_modulus : D.HasAbsUpToNormPower (fun ϑ ↦ (scalar ϑ : ℂ))
+      (∏ i ∈ Finset.range D.m, ∏ j ∈ Finset.range D.m, D.turnRatio i j) e)
+    (h_transfer : D.IsFirstPathPeriodTransfer scalar β) :
+    (∀ ϑ : D.MFoldTwist, firstPathScalarRatio scalar ϑ ≠ 0) ∧
+    firstPathScalarRatio scalar 1 = 1 ∧
+    (∀ ϑ : D.MFoldTwist, ‖firstPathScalarRatio scalar ϑ‖ = (ϑ.normQ : ℝ) ^ (e / 2 : ℝ) *
+      ∏ i ∈ Finset.range D.m, ∏ j ∈ Finset.range D.m, D.turnRatio i j ϑ) ∧
+    span ℂ {y : D.TargetForm |
+      D.IsAuxiliaryForm (firstPathScalarRatio scalar) D.auxiliaryFormLogNormSqBound y} = ⊤ := by
   -- Apply `D.goodProjTranslate 1`, a multiple of the projection to the target, to the spanning
   -- forms on `Y₀` with short lifts. The lifts stay integral, and the logarithms of their squared
   -- norms are at most `x ^ 99 + x ^ 202 b²`.
-  obtain ⟨scalar, ⟨e, h_modulus⟩, β, h_transfer⟩ := D.exists_firstPathPeriodTransfer
   have h_span := D.span_short_lifts_eq_top h_transfer
   set F : D.MFoldTwist → ℝ := ∏ i ∈ Finset.range D.m, ∏ j ∈ Finset.range D.m, D.turnRatio i j
   have hF (ϑ : D.MFoldTwist) :
@@ -71,9 +74,8 @@ theorem exists_span_isAuxiliaryForm_eq_top :
   have hγ_norm (ϑ : D.MFoldTwist) : ‖(scalar ϑ / scalar 1 : ℂ)‖ = (ϑ.normQ : ℝ) ^ (e / 2 : ℝ) *
       ∏ i ∈ Finset.range D.m, ∏ j ∈ Finset.range D.m, D.turnRatio i j ϑ := by
     rw [he, hF]
-  refine ⟨e, fun ϑ ↦ scalar ϑ / scalar 1,
-    fun ϑ ↦ div_ne_zero (scalar ϑ).ne_zero (scalar 1).ne_zero, div_self (scalar 1).ne_zero,
-    hγ_norm, ?_⟩
+  refine ⟨fun ϑ ↦ div_ne_zero (scalar ϑ).ne_zero (scalar 1).ne_zero,
+    div_self (scalar 1).ne_zero, hγ_norm, ?_⟩
   -- The projection is onto, so it maps a spanning set to a spanning set.
   have h_onto : Submodule.map (D.goodProjTranslate 1) ⊤ = ⊤ := by
     simp [range_smul, NeZero.ne, End.one_eq_id]

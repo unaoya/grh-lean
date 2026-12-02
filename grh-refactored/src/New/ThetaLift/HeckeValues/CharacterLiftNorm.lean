@@ -1,5 +1,6 @@
 module
 
+public meta import Mathlib.Tactic.Eqns
 public import New.ThetaLift.Norms.AdjointThetaLift
 public import New.NumberTheory.Fields.CriticalPairs
 public import New.ThetaLift.HeckeValues.CriticalCharacterPairLift
@@ -102,6 +103,11 @@ abbrev lValueData : LValueData D.E n where
   one_lt_card := by lia
   unramified := by simp_all [levelPlaces, ϑ.tamePart_eq_one, tamePart_eq_one, range_chosenPlace]
 
+/-- At rank `rank` the scalar of the critical lift is `vacuumScale ^ rank` times
+`(star piMBar * jetScale) ^ p.rowLengthSum`, with `piMBar` the chosen integer of norm `D.M`. -/
+noncomputable abbrev algPartLiftScale (p : D.CriticalPair) (rank : ℕ) : ℂ :=
+  P.vacuumScale D.towerExp ^ rank * (star (D.piMBar : ℂ) * P.jetScale D.towerExp) ^ p.rowLengthSum
+
 /-- The lift `φ` of `ν ϑ`, an algebraic form on the definite `U(n)` with the weight, level and level
 character of the descent datum `(lValueData H ϑ).descentPair` (the space `New.DescentPair.FormV`).
 It is the lift for the data `lValueData H ϑ`, multiplied by `vacuumScale ^ card n`, which makes the
@@ -109,9 +115,16 @@ vacuum integral, and by the power `rowLengthSum` of the scale `star piMBar * jet
 derivatives. Both scales are taken at `towerExp = D.towerExp`, the exponent that selects the field
 `D.E = P.E towerExp`. -/
 def normalizedPairLift : (lValueData H ϑ).descentPair.FormV :=
-  (P.vacuumScale D.towerExp ^ card n *
-      (star (D.piMBar : ℂ) * P.jetScale D.towerExp) ^ p.rowLengthSum) •
-    (lValueData H ϑ).pairLift
+  p.algPartLiftScale (card n) • (lValueData H ϑ).pairLift
+
+/-- The normalized lift is scaled by the explicit powers of the vacuum and derivative scales. -/
+lemma normalizedPairLift_eq_scale_smul :
+    normalizedPairLift H ϑ =
+      (P.vacuumScale D.towerExp ^ card n *
+        (star (D.piMBar : ℂ) * P.jetScale D.towerExp) ^ p.rowLengthSum) •
+        (lValueData H ϑ).pairLift := rfl
+
+attribute [eqns normalizedPairLift_eq_scale_smul] normalizedPairLift
 
 /-- The algebraic part `L^alg(z, ν ϑ) = ‖φ‖ ^ 2 / N(Q) ^ (2 z - 1)`, viewed in `ℂ`: the squared norm
 of the lift `φ = normalizedPairLift H ϑ`, divided by a power of the product `N(Q)` of the norms of the

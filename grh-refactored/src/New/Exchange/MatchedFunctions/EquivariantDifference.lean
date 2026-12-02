@@ -126,7 +126,8 @@ lemma ramifiedThetaIntegral_translate_mul (σ : b ⊕ a ≃ n) (hn : 2 ∣ card 
             Φ (y * (atPlaces 𝔠.ramifiedPlaces g⁻¹).val)) (x * (1, g)) =
       ramifiedThetaIntegral W V 𝔠 v Φ x / localChar 𝔠.ramifiedPlaces υ 1 (atPlaces 𝔠.ramifiedPlaces g).val.det
         ^ card b := by
-  obtain ⟨⟨h_sb, -⟩, -⟩ := sameSectionPairs.translate_mem _ σ hp (atPlaces 𝔠.ramifiedPlaces g⁻¹)
+  have h_translated := sameSectionPairs.translate_mem _ σ hp (atPlaces 𝔠.ramifiedPlaces g⁻¹)
+  have h_sb := (mem_sameSectionPairs_iff.1 h_translated).1
   have h_char : (rankTwist 𝔠.character⁻¹ n).spaceChar (card a) = 𝔠.character⁻¹.baseChange * υ ^ card
     b := by
     rw [← spaceChar_rankTwist (n := n) hn]
@@ -271,7 +272,7 @@ lemma exists_linear_ramifiedThetaIntegral (σ : b ⊕ a ≃ n) (hn : 2 ∣ card 
   -- so `Λ (D Φ) = T Ψ` on same-section pairs, for a linear `T`
   obtain ⟨T, hT⟩ := sameSectionPairs.exists_linear_factor _ σ (Λ ∘ₗ D) h_invariant
   refine ⟨T, fun Φ Ψ hp ↦ (hT Φ Ψ hp).trans (hΛ ?_)⟩
-  obtain ⟨⟨h_sb, -⟩, -⟩ := hp
+  have h_sb := (mem_sameSectionPairs_iff.1 hp).1
   exact 𝔠.readsAt.isTargetBounded hv h_sb
 
 /-- The second members of the same-section pairs form the domain of the equivariant lift. -/
@@ -320,7 +321,8 @@ lemma exists_equivariantLift_for_ramifiedThetaDifference (σ : b ⊕ a ≃ n) (h
   have h_sb {Φ : Matrix a n (LocProd 𝔠.ramifiedPlaces) → ℂ}
     {Ψ : Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ}
       (hp : (Φ, Ψ) ∈ sameSectionPairs χ σ) : (Φ ∈ schwartzBruhat fun x ↦ HasLeftInv xᵀ) ∧
-        Ψ ∈ schwartzBruhat HasLeftInv := (Submodule.mem_inf.1 hp).1
+        Ψ ∈ schwartzBruhat HasLeftInv :=
+    ⟨(mem_sameSectionPairs_iff.1 hp).1, (mem_sameSectionPairs_iff.1 hp).2.1⟩
   have h_diff {Φ : Matrix a n (LocProd 𝔠.ramifiedPlaces) → ℂ}
     {Ψ : Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ}
       (hp : (Φ, Ψ) ∈ sameSectionPairs χ σ) :

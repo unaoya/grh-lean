@@ -1,6 +1,6 @@
 module
 
-public import New.PoincareMap.BesselFunctions.Orthonormality
+public import New.PoincareMap.RealPlace.Orthonormality
 public import New.PoincareMap.Terms.Cutoffs.CutoffIntegral
 
 /-!

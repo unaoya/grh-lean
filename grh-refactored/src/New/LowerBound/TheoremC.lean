@@ -68,7 +68,10 @@ theorem integral_forms_long_of_signedIndexAtLe {n : ℕ} {y : Fin n → D.Target
         (D.auxiliaryFormLogNormSqBound + D.auxiliaryScalarInverseNormSqHeightBound) := by
   -- Complete `y` to a basis by auxiliary forms `z` and take a twist for each prime.
   obtain ⟨θ, hθ⟩ := exists_isRegularFamily D
-  obtain ⟨twistExponents, γ, hγ_ne, -, hγ_norm, h_span⟩ := D.exists_span_isAuxiliaryForm_eq_top
+  obtain ⟨scalar, ⟨twistExponents, h_modulus⟩, β, h_transfer⟩ := D.exists_firstPathPeriodTransfer
+  let γ := firstPathScalarRatio scalar
+  obtain ⟨hγ_ne, -, hγ_norm, h_span⟩ :=
+    span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer h_modulus h_transfer
   obtain ⟨n', z, hz, h_indep, h_card⟩ := exists_extend_basis_of_span_eq_top hy h_span
   have hz_aux (i : Fin n') : D.IsAuxiliaryForm γ D.auxiliaryFormLogNormSqBound (z i) := hz i
   have hz_int (i : Fin n') (ι : PrimePadicIso) (ϑ : D.MFoldTwist)

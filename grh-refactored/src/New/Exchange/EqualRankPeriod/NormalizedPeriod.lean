@@ -406,12 +406,16 @@ lemma exists_normalizedEqualRankPeriod_add_plane {W : Space E n s} (μ : Infinit
   obtain ⟨d, hd⟩ : ∃ d : ℕ, card n = 2 * d := exists_eq_mul_right_of_dvd h_even
   have hd' : card n' = 2 * (d + 1) := by simp [A.card_eq, hd, mul_add, add_comm]
   have h_idx : targetRankSubHalfCommonRank (card n) (card n) = d := by unfold targetRankSubHalfCommonRank; omega
-  obtain ⟨C, hC, h_plane⟩ :=
-    exists_planeExchange_size A A (emptySum Empty n) (emptySum Empty n') h_even μ
+  obtain ⟨f₀, hf₀, h₀, h_top⟩ := exists_lineStabilizerTest (E := E) (t' := s')
+  let measureFactor := lineStabilizerMeasureFactor A f₀
+  let C := planeExchangeSize A A measureFactor
+  obtain ⟨hC, h_plane⟩ :=
+    planeExchangeSize_spec A A (emptySum Empty n) (emptySum Empty n') h_even μ f₀ hf₀ h₀ h_top
   obtain ⟨v', hv', h_cone⟩ :=
     exists_cone_preserving_ramifiedThetaIntegral A A μ (emptySum Empty n) h_even (z := d + 1) (by positivity) hv
   refine ⟨v', hv', C, hC, fun 𝔠 ↦ ?_⟩
-  obtain ⟨κ, -, hκ, h_all⟩ := h_plane 𝔠
+  let κ := planeExchangeFactor A A (emptySum Empty n) (emptySum Empty n') 𝔠 measureFactor
+  obtain ⟨-, hκ, h_all⟩ := h_plane 𝔠
   rw [h_idx] at hκ
   have h_term : planeConstantTerm 𝔠 W' A (emptySum Empty n') v' 0 1 1 =
       κ * ramifiedThetaIntegral W W 𝔠 (cone A A μ (d + 1) v')

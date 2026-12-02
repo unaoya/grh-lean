@@ -2,7 +2,7 @@ module
 
 public import New.PoincareMap.RemainingTerms.Schur.OneRealPlace
 public import New.PoincareMap.Terms.Cutoffs.AmplitudeSums
-public import New.PoincareMap.Terms.Setting.Box.BoxMeasurability
+public import New.PoincareMap.Data.Box.BoxMeasurability
 
 /-!
 # Schur's test: Cauchy–Schwarz and integration in stages

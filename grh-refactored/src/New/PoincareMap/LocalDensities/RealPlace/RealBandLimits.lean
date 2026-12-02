@@ -47,7 +47,7 @@ Notions from other files:
 ## Relation to the literature
 
 The estimates supply the local bounds of the Bessel systems built in
-`New.PoincareMap.PoincareSeries.FillingData`.
+`New.BesselPoincare.LocalBesselSystems`.
 -/
 
 @[expose] public section

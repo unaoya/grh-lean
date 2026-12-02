@@ -5,12 +5,13 @@ public import New.YoungDiagram.ProductsOfMinors
 public import New.NumberTheory.Size.FactorialValuation
 public import New.JetEstimates.Divisibility.NullFrames
 public import New.ThetaFunction.FormalGroup.ThetaProducts
+public import New.JetEstimates.Divisibility.MinorDirectionJets
+public import New.JetEstimates.Divisibility.DeductionSum
+public import New.JetEstimates.Divisibility.SchurEntryBounds
 
 /-!
 # Divisibility of the jets of a series with the normal form along products of minors
 
-* `New.norm_jet_le_of_isHomogeneous`: Legendre's bound for the jet of an integral series along a
-  homogeneous integral polynomial.
 * `New.minorProd`, `New.predictedDivisibility`: products of minors, and the divisibility predicted
   by their shape.
 * `New.Parameters.norm_jet_minorProd_le_of_charges`: the count with charges. The columns of height
@@ -23,7 +24,7 @@ public import New.ThetaFunction.FormalGroup.ThetaProducts
 A linear substitution makes the couplings that matter in the degree of the jet divisible by `π_p`,
 so that the series becomes integral in that degree. Legendre's bound applies, and the chain rule
 gives the factor whose valuation is deducted. Each box gains about `γ_p`, and the deduction is
-`v(π_p)` times a sum of numbers `New.deductionTerm`. The argument is carried out once, with charges
+`v(π_p)` times a sum of numbers `New.columnBoxOverlapBound`. The argument is carried out once, with charges
 (`New.Parameters.norm_jet_minorProd_le_of_charges`), including the case with no marked places
 and zero charge exponents.
 
@@ -35,7 +36,7 @@ Notions from other files:
   of a diagram at the place `τ`. The standard fillings of these diagrams index the Schur matrix of a
   family of matrices `z_τ`, and `schurJet κ F` is the matrix of jets of `F` along its entries.
 * `New.coupling pr e`: the series `Γ_e = ∑ z_(τ, c) ^ p ^ e * z_(pr e τ, c)`, where `pr e τ` is the
-  partner of the place `τ`. `New.deductionTerm p κ N marked τ τ' e` is the real number
+  partner of the place `τ`. `New.columnBoxOverlapBound p κ N marked τ τ' e` is the real number
   `min (t / p ^ e) (r' + t') + r / p ^ e + min (B / p ^ e) B'`. Only heights below `N` count: `t`
   is the number of columns of height one at `τ` (zero if `τ ∈ marked`), `r` that of the low columns
   (the other ones) and `B` that of their boxes. The primed letters refer to `τ'`.
@@ -65,154 +66,34 @@ open Finset MvPolynomial Matrix Fintype
 
 namespace New
 
-section Factorials
-variable {p : ℕ} [Fact p.Prime] {σ : Type} [Fintype σ]
-
-/-- If the coefficients of degree `l` of the series `G` are integral and `Q` is a homogeneous
-polynomial of degree `l` with integral coefficients, then the jet `(Q(∂) G)(0)` has valuation at
-least `l / (p - 1) - card σ * (1 + ⌊log_p l⌋)`.
-
-A consequence of the lower bound `v(m!) ≥ m / (p - 1) - (1 + ⌊log_p m⌋)` given by Legendre's
-formula, applied to each exponent of each monomial of `Q`. -/
-lemma norm_jet_le_of_isHomogeneous {G : MvPowerSeries σ ℂ_[p]} {l : ℕ}
-    (hG : ∀ d : σ →₀ ℕ, d.degree = l → ‖G.coeff d‖ ≤ 1) {Q : MvPolynomial σ (valRingCp p)}
-    (hQ : Q.IsHomogeneous l) :
-    ‖jet ℂ_[p] (Q.map (valRingCp p).subtype) G‖ ≤
-      p ^ (card σ * (p.log l + 1) - l / (p - 1) : ℝ) := by
-  rw [Q.as_sum, map_sum, map_sum, LinearMap.sum_apply]
-  refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (by positivity) fun d hd ↦ ?_
-  have h_deg : d.degree = l := by_contra fun h_ne ↦ mem_support_iff.1 hd (hQ.coeff_eq_zero h_ne)
-  rw [map_monomial, jet_monomial, norm_mul, norm_mul, ← h_deg]
-  grw [show ‖(valRingCp p).subtype (Q.coeff d)‖ ≤ 1 from (Q.coeff d).property, hG d h_deg,
-    norm_prod_factorial_le, one_mul, mul_one]
-
-end Factorials
-
-section Directions
-variable {Φ n n' R : Type} [Fintype Φ] [Fintype n] [Fintype n'] [DecidableEq n']
-  [CommRing R] {κ : Φ → ℕ → ℕ}
-
-/-- The index type of the new variables `s_(τ h k b)`: an index `(⟨h, k⟩, τ, b)` consists of a
-height `h < N`, a direction `k < h` of that height, a place `τ` and a row `b`. -/
-abbrev DirectionVar (Φ n' : Type) (N : ℕ) : Type := (Σ h : Fin N, Fin h) × Φ × n'
-
-omit [DecidableEq n'] in
-/-- The number of direction variables is `(∑ h < N, h) * card Φ * card n'`. -/
-lemma card_directionVar (N : ℕ) :
-    card (DirectionVar Φ n' N) = (∑ h ∈ range N, h) * (card Φ * card n') := by
-  simp [DirectionVar, Fintype.card_sigma, sum_range]
-
-omit [DecidableEq n'] in
-/-- At height cutoff `card n'`, there are at most `card Φ * card n' ^ 3` direction variables. -/
-lemma card_directionVar_le : card (DirectionVar Φ n' (card n')) ≤ card Φ * card n' ^ 3 := by
-  rw [card_directionVar]
-  have h_pairs : ∑ h ∈ range (card n'), h ≤ card n' * card n' := by
-    calc
-      _ ≤ ∑ _ ∈ range (card n'), card n' := sum_le_sum fun _ h ↦ (mem_range.1 h).le
-      _ = _ := by simp
-  exact (Nat.mul_le_mul_right _ h_pairs).trans_eq (by ring)
-
-/-- The matrix of the linear substitution `z(s)` with row factors `c` and directions `β`: row `b`
-of `z_τ(s)` is `∑_(h, k) c_(τ h b) s_(τ h k b) β_(τ h k)`. So the entry at `x = (τ, b, a)` and
-`o = (⟨h, k⟩, τ', b')` is `c τ h b * β τ h k a` if `(τ', b') = (τ, b)`, and zero otherwise. -/
-noncomputable def directionSubst [DecidableEq Φ]
-    {N : ℕ} (c : Φ → ℕ → n' → R) (β : Φ → ∀ h : ℕ, Fin h → n → R) :
-    Matrix (Φ × n' × n) (DirectionVar Φ n' N) R := open Classical in
-  of fun (x : Φ × n' × n) (o : DirectionVar Φ n' N) ↦
-    if o.2 = (x.1, x.2.1) then c x.1 o.1.1 x.2.1 * β x.1 o.1.1 o.1.2 x.2.2 else 0
-
-/-- The map `linSubst M` sends each variable `X o` to `∑_x M x o • X x`. For the matrix `M` of the
-substitution `z(s)` it sends `s_(τ h k b)` to `c_(τ h b)` times the linear form
-`∑_a β_(τ h k a) z_(τ b a)`. -/
-lemma linSubst_directionSubst_X [DecidableEq Φ]
-    {N : ℕ} (c : Φ → ℕ → n' → R) (β : Φ → ∀ h : ℕ, Fin h → n → R)
-    (h : Fin N) (k : Fin h) (τ : Φ) (b : n') :
-    linSubst (directionSubst c β) (X (⟨h, k⟩, τ, b)) =
-      C (c τ h b) * ∑ a : n, C (β τ h k a) * X (τ, b, a) := by
-  simp [directionSubst, linSubst, sum_prod_type, smul_eq_C_mul, mul_sum, ite_and,
-    mul_assoc]
-
-variable (R) in
-/-- The polynomial `P_*` in the new variables: the product, over the places `τ` and the columns `j`
-of height `h < card n'` of the diagram `κ τ`, of the determinants `det (s_(τ h k b))`, with `k < h`
-and `b` among the rows that the filling `i'` puts into the column. -/
-noncomputable def columnDetProd (i' : WeylIndex n' κ) :
-    MvPolynomial (DirectionVar Φ n' (card n')) R :=
-  ∏ τ : Φ, ∏ h : Fin (card n'), ∏ j : Fin (κ τ h),
-    (of fun b k : Fin h ↦ X (⟨h, k⟩, τ, (i' τ).1 h j b)).det
-
-/-- The polynomial `columnDetProd R i'` is compatible with change of the coefficient ring. -/
-lemma map_columnDetProd {R' : Type} [CommRing R'] (φ : R →+* R') (i' : WeylIndex n' κ) :
-    (columnDetProd R i').map φ = columnDetProd R' i' := by
-  simp [columnDetProd, RingHom.map_det, Matrix.map]
-
-omit [Fintype Φ] [Fintype n'] [DecidableEq n'] in
-/-- The determinant of the `h × h` matrix of the variables `s_(τ h k b) = X (⟨h, k⟩, τ, I b)` of
-`MvPolynomial (DirectionVar Φ n' N) R`, with rows `I b` and directions `k < h`, is homogeneous of
-degree `h`. -/
-lemma isHomogeneous_det_directionVar {N : ℕ} (τ : Φ) (h : Fin N) (I : Fin h → n') :
-    IsHomogeneous (of fun b k : Fin h ↦
-      (X (⟨h, k⟩, τ, I b) : MvPolynomial (DirectionVar Φ n' N) R)).det h := by
-  have h_term (σ : Equiv.Perm (Fin h)) : IsHomogeneous
-      (∏ k : Fin h, (X (⟨h, k⟩, τ, I (σ k)) : MvPolynomial (DirectionVar Φ n' N) R)) h := by
-    simpa using IsHomogeneous.prod univ _ (fun _ ↦ 1) fun k _ ↦
-      isHomogeneous_X R ((⟨h, k⟩, τ, I (σ k)) : DirectionVar Φ n' N)
-  rw [det_apply']
-  refine IsHomogeneous.sum univ _ h fun σ _ ↦ ?_
-  simpa only [map_intCast, of_apply] using (h_term σ).C_mul ((Equiv.Perm.sign σ : ℤ) : R)
-
-/-- The product `columnDetProd R i'` of the determinants of the columns of `κ` is homogeneous. Its
-degree `boxes κ (card n')` is the number of boxes in the columns of height below `card n'`. -/
-lemma isHomogeneous_columnDetProd (i' : WeylIndex n' κ) :
-    (columnDetProd R i').IsHomogeneous (boxes κ (card n')) := by
-  have h_boxes : boxes κ (card n') = ∑ τ : Φ, ∑ h : Fin (card n'), ∑ _ : Fin (κ τ h), (h : ℕ) := by
-    simp [boxes, sum_range, mul_comm]
-  rw [h_boxes, columnDetProd]
-  exact .prod univ _ _ fun τ _ ↦ .prod univ _ _ fun h _ ↦ .prod univ _ _ fun j _ ↦
-    isHomogeneous_det_directionVar τ h ((i' τ).1 h j)
-
-/-- The chain rule for the substitution `z(s)` along the polynomial `P_* = columnDetProd R i'`. The
-filling `i'` puts the row `(i' τ).1 h j b` into box `b` of column `j` of height `h` at the place
-`τ`. With new variables `s_(τ h k r)`, `P_*` is the product over all `τ`, `h`, `j` of the
-determinants `det (s_(τ h k r))`, with `k < h` and `r` among the rows of the column. The matrix
-`directionSubst c (newDirection g y)` defines the substitution `z_(τ r a) = ∑_(h, k) c_(τ h r) *
-β_(τ h k a) * s_(τ h k r)`, where `β_(τ h k a)` is the new direction
-`∑_k' (g τ h)_(k k') y_(τ a k')`. The jet of `F(z(s))` along `P_*` is the jet of `F` along the
-product of minors `minorProd i' y`, times `det (g τ h)` for each column and `c_(τ h r)` for each
-box, `r` being its row. -/
-lemma jet_columnDetProd_subst [DecidableEq Φ] (i' : WeylIndex n' κ) (c : Φ → ℕ → n' → R)
-    (g : Φ → ∀ h : ℕ, Matrix (Fin h) (Fin h) R) (y : Φ → n → ℕ → R)
-    (F : MvPowerSeries (Φ × n' × n) R) :
-    jet R (columnDetProd R i')
-        (F.subst fun x : Φ × n' × n ↦ linearSeries (directionSubst c (newDirection g y) x)) =
-      (∏ τ : Φ, ∏ h : Fin (card n'), ∏ j : Fin (κ τ h),
-        ((g τ h).det * ∏ b : Fin h, c τ h ((i' τ).1 h j b))) *
-        jet R (minorProd i' y) F := by
-  -- For one column, the matrix of derivatives along the `β` is that along the `y` times `gᵀ`,
-  -- with the rows scaled by the `c`.
-  have h_column (τ : Φ) (h : Fin (card n')) (I : Fin h → n') :
-      (linSubst (directionSubst c (newDirection g y))).mapMatrix
-          (of fun b k : Fin h ↦ X (⟨h, k⟩, τ, I b)) =
-        diagonal (fun b ↦ C (c τ h (I b))) *
-          (of fun b k : Fin h ↦ ∑ a : n, y τ a k • X (τ, I b, a)) * C.mapMatrix (g τ h)ᵀ := by
-    ext b k : 1
-    rw [Matrix.mul_assoc, diagonal_mul, AlgHom.mapMatrix_apply, map_apply, of_apply,
-      linSubst_directionSubst_X]
-    simp only [newDirection, dotProduct, mul_apply, of_apply, RingHom.mapMatrix_apply, map_apply,
-      transpose_apply, map_sum, map_mul, smul_eq_C_mul, sum_mul]
-    exact congrArg _ (sum_comm.trans (sum_congr rfl fun k' _ ↦ sum_congr rfl fun a _ ↦ by ring))
-  have h_poly : linSubst (directionSubst c (newDirection g y)) (columnDetProd R i') =
-      (∏ τ : Φ, ∏ h : Fin (card n'), ∏ j : Fin (κ τ h),
-        ((g τ h).det * ∏ b : Fin h, c τ h ((i' τ).1 h j b))) • minorProd i' y := by
-    rw [columnDetProd, minorProd, smul_eq_C_mul]
-    simp only [map_prod, ← prod_mul_distrib]
-    refine prod_congr rfl fun τ _ ↦ prod_congr rfl fun h _ ↦ prod_congr rfl fun j _ ↦ ?_
-    rw [AlgHom.map_det, h_column, det_mul, det_mul, det_diagonal, ← RingHom.map_det, det_transpose,
-      map_mul, map_prod]
-    ring
-  rw [jet_subst_linearSeries, h_poly, LinearMap.map_smul₂, smul_eq_mul]
-
-end Directions
+/-- If the coefficients of `X_o ^ (p ^ e) * X_q` are divisible by `π` after replacing
+each `(∑_o z x o * X_o) ^ (p ^ e)` by the sum of its individual powers, then the original
+sum of products of linear forms is divisible by `π`. The congruence uses `π ∣ p`. -/
+lemma dvd_sum_linearSeries_pow_mul_of_dvd_coefficients
+    {R X ι : Type*} [CommRing R] [Fintype X] [Fintype ι]
+    {p : ℕ} [Fact p.Prime] {π : R} (hπ : π ∣ (p : R)) (e : ℕ)
+    (partner : X → X) (z : X → ι → R)
+    (hz : ∀ o q : ι, π ∣ ∑ x : X, z x o ^ p ^ e * z (partner x) q) :
+    MvPowerSeries.C π ∣ ∑ x : X, linearSeries (z x) ^ p ^ e * linearSeries (z (partner x)) := by
+  classical
+  have hp : MvPowerSeries.C π ∣ (p : MvPowerSeries ι (R)) := by
+    simpa using map_dvd MvPowerSeries.C hπ
+  have h_pow (x : X) : MvPowerSeries.C π ∣
+      linearSeries (z x) ^ p ^ e - ∑ o, (z x o • MvPowerSeries.X o) ^ p ^ e :=
+    dvd_sum_pow_sub_sum hp _ _ e
+  have h_expand :
+      ∑ x, (∑ o, (z x o • MvPowerSeries.X o) ^ p ^ e) * linearSeries (z (partner x)) =
+        ∑ o, ∑ q, (∑ x, z x o ^ p ^ e * z (partner x) q) •
+          (MvPowerSeries.X o ^ p ^ e * MvPowerSeries.X q) := by
+    simp only [linearSeries, Finset.sum_mul_sum, smul_pow, smul_mul_smul_comm, sum_smul]
+    exact sum_comm.trans (sum_congr rfl fun o _ ↦ sum_comm)
+  have h_comb : MvPowerSeries.C π ∣
+      ∑ x, (∑ o, (z x o • MvPowerSeries.X o) ^ p ^ e) * linearSeries (z (partner x)) := by
+    rw [h_expand]
+    exact dvd_sum fun o _ ↦ dvd_sum fun q _ ↦ by
+      simpa only [MvPowerSeries.smul_eq_C_mul] using (map_dvd _ (hz o q)).mul_right _
+  rw [← dvd_sub_left h_comb, ← sum_sub_distrib]
+  simpa only [← sub_mul] using dvd_sum fun x (_ : x ∈ univ) ↦ (h_pow x).mul_right _
 
 section Couplings
 variable {p : ℕ} [Fact p.Prime] {Φ n n' : Type} [Fintype Φ] [DecidableEq Φ] [Fintype n] [Fintype n']
@@ -228,26 +109,8 @@ lemma dvd_subst_coupling {α ι : Type} [Fintype α] [Fintype ι] (hπ : π ∣ 
     (hz : ∀ o q : ι, π ∣ ∑ x : Φ × α, z x o ^ p ^ e * z (pr e x.1, x.2) q) :
     MvPowerSeries.C π ∣ (coupling pr e : MvPowerSeries (Φ × α) (valRingCp p)).subst
       fun x : Φ × α ↦ linearSeries (z x) := by
-  classical
-  have hp : MvPowerSeries.C π ∣ (p : MvPowerSeries ι (valRingCp p)) := by
-    simpa using map_dvd MvPowerSeries.C hπ
-  have h_pow (x : Φ × α) : MvPowerSeries.C π ∣
-      linearSeries (z x) ^ p ^ e - ∑ o, (z x o • MvPowerSeries.X o) ^ p ^ e :=
-    dvd_sum_pow_sub_sum hp _ _ e
-  have h_expand :
-      ∑ x, (∑ o, (z x o • MvPowerSeries.X o) ^ p ^ e) * linearSeries (z (pr e x.1, x.2)) =
-        ∑ o, ∑ q, (∑ x, z x o ^ p ^ e * z (pr e x.1, x.2) q) •
-          (MvPowerSeries.X o ^ p ^ e * MvPowerSeries.X q) := by
-    simp only [linearSeries, Finset.sum_mul_sum, smul_pow, smul_mul_smul_comm, sum_smul]
-    exact sum_comm.trans (sum_congr rfl fun o _ ↦ sum_comm)
-  have h_comb : MvPowerSeries.C π ∣
-      ∑ x, (∑ o, (z x o • MvPowerSeries.X o) ^ p ^ e) * linearSeries (z (pr e x.1, x.2)) := by
-    rw [h_expand]
-    exact dvd_sum fun o _ ↦ dvd_sum fun q _ ↦ by
-      simpa only [MvPowerSeries.smul_eq_C_mul] using (map_dvd _ (hz o q)).mul_right _
-  rw [subst_coupling (MvPowerSeries.hasSubst_of_constantCoeff_zero (by simp [linearSeries])),
-    ← dvd_sub_left h_comb, ← sum_sub_distrib]
-  simpa only [← sub_mul] using dvd_sum fun x (_ : x ∈ univ) ↦ (h_pow x).mul_right _
+  rw [subst_coupling (MvPowerSeries.hasSubst_of_constantCoeff_zero (by simp [linearSeries]))]
+  exact dvd_sum_linearSeries_pow_mul_of_dvd_coefficients hπ e (fun x ↦ (pr e x.1, x.2)) z hz
 
 /-- Let `π` divide `p`. The source variables `s_(τ h k b)` are indexed by a height `h < N`, a
 direction `k < h`, a place `τ` and a row `b`. The matrix `directionSubst c β` defines the
@@ -336,132 +199,25 @@ lemma norm_jet_columnDetProd_subst {κ : Φ → ℕ → ℕ} (i' : WeylIndex n' 
     (ϖ : ℂ_[p]) (F : MvPowerSeries (Φ × n' × n) ℂ_[p]) :
     ‖jet ℂ_[p] (columnDetProd ℂ_[p] i') (F.subst fun x : Φ × n' × n ↦ ϖ • seriesToCp
         (linearSeries (directionSubst (fun (τ : Φ) (h : ℕ) (b : n') ↦ p ^ w τ h b)
-          (newDirection g y) x)))‖ =
+          (directionRowCombination g y) x)))‖ =
       ‖ϖ‖ ^ boxes κ (card n') * (p : ℝ)⁻¹ ^ fillingCharge w i' *
         (∏ τ : Φ, ∏ h : Fin (card n'), ‖((g τ h).det : ℂ_[p])‖ ^ κ τ h) *
         ‖jet ℂ_[p] (minorProd i' fun (τ : Φ) (a : n) (k : ℕ) ↦ (y τ a k : ℂ_[p])) F‖ := by
   let g' (τ : Φ) (h : ℕ) : Matrix (Fin h) (Fin h) ℂ_[p] := (valRingCp p).subtype.mapMatrix (g τ h)
   have h_subst (x : Φ × n' × n) : ϖ • seriesToCp
-      (linearSeries (directionSubst (fun τ h b ↦ p ^ w τ h b) (newDirection g y) x)) =
+      (linearSeries (directionSubst (fun τ h b ↦ p ^ w τ h b) (directionRowCombination g y) x)) =
       linearSeries (directionSubst (N := card n') (fun τ h b ↦ ϖ * p ^ w τ h b)
-        (newDirection g' fun τ a k ↦ (y τ a k : ℂ_[p])) x) := by
+        (directionRowCombination g' fun τ a k ↦ (y τ a k : ℂ_[p])) x) := by
     simp only [linearSeries, map_sum, seriesToCp_smul, MvPowerSeries.map_X, smul_sum, smul_smul]
     refine sum_congr rfl fun o _ ↦ congrArg (· • _) ?_
     simp only [directionSubst, of_apply]
-    split_ifs <;> simp [g', newDirection, dotProduct, mul_assoc]
+    split_ifs <;> simp [g', directionRowCombination, dotProduct, mul_assoc]
   simp only [h_subst, jet_columnDetProd_subst, g', ← RingHom.map_det, Subring.subtype_apply, boxes,
     sum_range, fillingCharge, norm_prod, norm_mul, norm_pow, norm_p_eq_inv, prod_mul_distrib,
     prod_const, card_univ, Fintype.card_fin, ← pow_mul, prod_pow_eq_pow_sum]
   ring
 
 end Couplings
-
-section Predicted
-
-variable {Φ : Type} [Fintype Φ] [DecidableEq Φ] (d p : ℕ) (pr : ℕ → Φ → Φ) (κ : Φ → ℕ → ℕ) (N : ℕ)
-
-omit [Fintype Φ] in
-/-- The deduction term without marked places, in terms of the numbers of columns of height one, of
-low columns (those of other height) and of boxes in the low columns. -/
-lemma deductionTerm_empty (τ τ' : Φ) (e : ℕ) :
-    deductionTerm p κ N ∅ τ τ' e =
-      min (heightOneColumns κ N τ / p ^ e : ℝ) (heightOneColumns κ N τ' + lowColumnCount κ N τ') +
-        lowColumnCount κ N τ / p ^ e +
-        min (lowBoxCount κ N τ / p ^ e : ℝ) (lowBoxCount κ N τ') := by
-  simp only [deductionTerm, eraseHeightOne_empty, add_comm]
-
-omit [Fintype Φ] in
-/-- Marking the places of `marked` has the same effect on the deduction terms as removing their
-columns of height one. -/
-lemma deductionTerm_eraseHeightOne (marked : Finset Φ) (τ τ' : Φ) (e : ℕ) :
-    deductionTerm p (eraseHeightOne κ marked) N ∅ τ τ' e = deductionTerm p κ N marked τ τ' e := by
-  have h_low (σ : Φ) (h : ℕ) : (if h = 1 then 0 else eraseHeightOne κ marked σ h) =
-      if h = 1 then 0 else κ σ h := by grind [eraseHeightOne]
-  simp only [deductionTerm, eraseHeightOne_empty, lowColumnCount, lowBoxCount, h_low]
-
-lemma deductionAt_nonneg [Fact d.Prime] (e : ℕ) : 0 ≤ deductionAt d p pr κ N e := by
-  simp only [deductionAt, deductionTerm_empty]
-  positivity
-
-/-- The sums of deduction terms are summable over `e`: they are bounded by a constant times `p⁻ᵉ`.
-The term `deductionAt d p pr κ N e` is the sum over `τ` of `deductionTerm p κ N ∅ τ (pr e τ) e` if
-`e ∈ partnerExponents d p` (odd if `p` is inert in `ℚ(√-d)`, arbitrary if `p = d`, none if `p`
-splits), and zero otherwise. -/
-lemma summable_deductionAt [Fact p.Prime] [Fact d.Prime] :
-    Summable (deductionAt d p pr κ N) := by
-  have hp : (1 : ℝ) < p := mod_cast Nat.Prime.one_lt Fact.out
-  let c : ℝ := ∑ τ : Φ, (heightOneColumns κ N τ + lowColumnCount κ N τ + lowBoxCount κ N τ : ℝ)
-  -- Term by term the count at `e` is at most `c / p ^ e`, a geometric series.
-  refine ((summable_geometric_of_lt_one (by positivity) (inv_lt_one_of_one_lt₀ hp)).mul_left c
-    ).of_nonneg_of_le (deductionAt_nonneg d p pr κ N) fun e ↦ ?_
-  rw [deductionAt]
-  split_ifs
-  · rw [inv_pow, ← div_eq_mul_inv, sum_div]
-    refine sum_le_sum fun τ _ ↦ ?_
-    rw [deductionTerm_empty, add_div, add_div]
-    gcongr <;> exact min_le_left _ _
-  · positivity
-
-/-- The deduction is `γ_p B` less the predicted divisibility. Here `d` is the prime of `ℚ(√-d)`, `p`
-the prime at which one counts, `pr e τ` the partner of the place `τ`, `κ τ h` the number of columns
-of height `h` at `τ`, `B` the number of boxes in the columns of height below `N`, and as usual
-`v(π_p) = piPrimeValuation d p`, `γ_p = gammaPrime d p`. -/
-lemma mul_tsum_deductionAt [Fact p.Prime] [Fact d.Prime] :
-    piPrimeValuation d p * ∑' e : ℕ, deductionAt d p pr κ N e =
-      gammaPrime d p * boxes κ N - predictedDivisibility d p pr κ N := by
-  unfold predictedDivisibility
-  extract_lets a a' l
-  -- `a`, `a'`, `l` count columns of height one, low columns and their boxes. `zerothTerm` is the
-  -- count at `e = 0`. Term by term, `u - min (u, u') = (u - u')₊`.
-  let zerothTerm : ℝ := if p = d then
-    ∑ τ : Φ, (min (a τ) (a (pr 0 τ) + a' (pr 0 τ)) + a' τ + min (l τ) (l (pr 0 τ))) else 0
-  have h_posPart (u u' : ℝ) : (u - u')⁺ = u - min u u' := by
-    rw [posPart_def, ← max_sub_sub_left, sub_self, max_comm]
-  have h_term (e : ℕ) : (if e ∈ positivePartnerExponents d p then ∑ τ : Φ,
-      ((a τ / p ^ e - a (pr e τ) - a' (pr e τ))⁺ + (l τ / p ^ e - l (pr e τ))⁺ - a' τ / p ^ e)
-      else 0) =
-      (if e ∈ positivePartnerExponents d p then (boxes κ N / p ^ e : ℝ) else 0) +
-        (if e = 0 then zerothTerm else 0) - deductionAt d p pr κ N e := by
-    simp only [deductionAt, deductionTerm_empty, boxes_eq_sum, sum_div, sub_sub, h_posPart,
-      mem_positivePartnerExponents]
-    obtain rfl | he := e.eq_zero_or_pos
-    · simp [zerothTerm, a, a', l, mem_partnerExponents]
-    · simp only [he, he.ne', true_and, ite_false, add_zero]
-      split_ifs
-      · rw [← sum_sub_distrib]
-        exact sum_congr rfl fun τ _ ↦ by ring
-      · rw [sub_zero]
-  have h_sum : HasSum (fun e : ℕ ↦
-      (if e ∈ positivePartnerExponents d p then (boxes κ N / p ^ e : ℝ) else 0) +
-        (if e = 0 then zerothTerm else 0) - deductionAt d p pr κ N e)
-      (boxes κ N * gammaPrime d p / piPrimeValuation d p + zerothTerm -
-        ∑' e : ℕ, deductionAt d p pr κ N e) :=
-    ((hasSum_div_pow_positivePartnerExponents d p (boxes κ N)).add (hasSum_ite_eq 0 zerothTerm)).sub
-      (summable_deductionAt d p pr κ N).hasSum
-  rw [tsum_congr h_term, h_sum.tsum_eq]
-  simp only [zerothTerm, piPrimeValuation]
-  split_ifs <;> ring
-
-/-- Let `d` and `p` be primes, `pr e τ` the partner of the place `τ` and `κ τ h` the number of
-columns of height `h` at `τ`; only heights below `N` count. The deduction for the set `marked` of
-places is `v(π_p) = piPrimeValuation d p` times the sum of `deductionTerm p κ N marked τ (pr e τ) e`
-over all `τ` and the `e ≤ e₀` in `I_p° = partnerExponents d p`. It is at most `γ_p B°` less the
-predicted divisibility of `κ° = eraseHeightOne κ marked`, which is `κ` without its columns of height
-one at the marked places. Here `B°` is the number of boxes of `κ°` and `γ_p = gammaPrime d p`. -/
-lemma mul_sum_deductionTerm_le [Fact p.Prime] [Fact d.Prime] (marked : Finset Φ) (e₀ : ℕ) :
-    piPrimeValuation d p *
-        ∑ e ≤ e₀ with e ∈ partnerExponents d p, ∑ τ : Φ, deductionTerm p κ N marked τ (pr e τ) e ≤
-      gammaPrime d p * boxes (eraseHeightOne κ marked) N -
-        predictedDivisibility d p pr (eraseHeightOne κ marked) N := by
-  rw [← mul_tsum_deductionAt]
-  refine mul_le_mul_of_nonneg_left ?_ (piPrimeValuation_pos d p).le
-  calc
-    _ = ∑ e ≤ e₀, deductionAt d p pr (eraseHeightOne κ marked) N e := by
-      simp only [sum_filter, deductionAt, deductionTerm_eraseHeightOne]
-    _ ≤ _ := (summable_deductionAt d p pr _ N).sum_le_tsum (Iic e₀)
-      fun e _ ↦ deductionAt_nonneg d p pr _ N e
-
-end Predicted
 
 namespace Parameters
 variable (P : Parameters) (s : ℕ) {p : ℕ} [Fact p.Prime] [PadicPlace p] {n n' : Type} [Fintype n]
@@ -483,9 +239,9 @@ columns of height one at the places of `marked`. Let charges `p ^ w` be given su
 the valuation of the
 jet of `F` along `P_y`, plus the sum `fillingCharge w i'` of the exponents over the boxes, is at
 least the predicted divisibility of `κ°`, plus `γ_p = gammaPrime P.d p` for each removed box, less
-`f N ^ 3 (1 + log_p max (B, 1))`. Here `f` is the number of infinite places, `N` the number of rows
-and `B` the number of boxes of `κ` in columns of height below `N`. -/
-theorem norm_jet_minorProd_le_of_charges [DecidableEq n'] (hp : chiK P.d p ≠ 1)
+`directionJetFactorialLoss p f N B`. Here `f` is the number of infinite places, `N` the number of
+rows and `B` the number of boxes of `κ` in columns of height below `N`. -/
+theorem norm_jet_minorProd_le_of_charges_factorialLoss [DecidableEq n'] (hp : chiK P.d p ≠ 1)
     (hϖ : ‖ϖ‖ = p ^ (-varpiValuation P.d p))
     (hF : HasNormalForm (partnerExponents P.d p) (P.partner s p) ϖ l F)
     (marked : Finset (P.Φ s)) (w : P.Φ s → ℕ → n' → ℕ)
@@ -497,15 +253,15 @@ theorem norm_jet_minorProd_le_of_charges [DecidableEq n'] (hp : chiK P.d p ≠ 1
       p ^ (fillingCharge w i' -
         (predictedDivisibility P.d p (P.partner s p) (eraseHeightOne κ marked) N +
           gammaPrime P.d p * (B - boxes (eraseHeightOne κ marked) N) -
-          card (P.Φ s) * N ^ 3 * (1 + Real.logb p (max B 1 : ℕ))) : ℝ) := by
+          directionJetFactorialLoss p (card (P.Φ s)) N B) : ℝ) := by
   classical
   intro N B
   have h_raw :
       ‖jet ℂ_[p] (minorProd i' fun (τ : P.Φ s) (a : n) (k : ℕ) ↦ (y τ a k : ℂ_[p])) F‖ ≤
         p ^ (fillingCharge w i' - (gammaPrime P.d p * B -
           piPrimeValuation P.d p * ∑ e ≤ p.log B with e ∈ partnerExponents P.d p,
-            ∑ τ : P.Φ s, deductionTerm p κ N marked τ (P.partner s p e τ) e -
-          card (P.Φ s) * N ^ 3 * (p.log B + 1)) : ℝ) := by
+            ∑ τ : P.Φ s, columnBoxOverlapBound p κ N marked τ (P.partner s p e τ) e -
+          directionJetFactorialLoss p (card (P.Φ s)) N B) : ℝ) := by
     set m : ℕ := fillingCharge w i'
     have hp_pos : (0 : ℝ) < p := mod_cast Nat.Prime.pos Fact.out
     let π : valRingCp p := piPrimeInt P.d
@@ -513,10 +269,10 @@ theorem norm_jet_minorProd_le_of_charges [DecidableEq n'] (hp : chiK P.d p ≠ 1
     have hπ : ‖(π : ℂ_[p])‖ = p ^ (-piPrimeValuation P.d p) := norm_piPrimeInt P.d
     -- Step 1: new directions, and the chain rule.
     let S : Finset ℕ := {e ≤ p.log B | e ∈ partnerExponents P.d p}
-    let D : ℝ := ∑ e ∈ S, ∑ τ : P.Φ s, deductionTerm p κ N marked τ (P.partner s p e τ) e
+    let D : ℝ := ∑ e ∈ S, ∑ τ : P.Φ s, columnBoxOverlapBound p κ N marked τ (P.partner s p e τ) e
     obtain ⟨g, h_pair, h_det⟩ :=
       exists_congruenceDirectionInputs hπ_dvd (P.partner s p) S N κ marked y
-    let z := directionSubst (N := N) (fun τ h b ↦ (p : valRingCp p) ^ w τ h b) (newDirection g y)
+    let z := directionSubst (N := N) (fun τ h b ↦ (p : valRingCp p) ^ w τ h b) (directionRowCombination g y)
     let G : MvPowerSeries (DirectionVar (P.Φ s) n' N) ℂ_[p] :=
       F.subst fun x ↦ ϖ • seriesToCp (linearSeries (z x))
     let c : ℝ := ‖ϖ‖ ^ B * (p : ℝ)⁻¹ ^ m * ∏ τ, ∏ h : Fin N, ‖((g τ h).det : ℂ_[p])‖ ^ κ τ h
@@ -530,113 +286,46 @@ theorem norm_jet_minorProd_le_of_charges [DecidableEq n'] (hp : chiK P.d p ≠ 1
           hπ_dvd (hw e he) (h_pair e (by simpa [S] using And.intro he_le he))) hd.le
     -- Step 3: Legendre's bound for `G`, divided by the factor `c` of the chain rule.
     have h_legendre : ‖jet ℂ_[p] (columnDetProd ℂ_[p] i') G‖ ≤
-        p ^ (card (P.Φ s) * N ^ 3 * (p.log B + 1) - B / (p - 1) : ℝ) := by
+        p ^ (directionJetFactorialLoss p (card (P.Φ s)) N B - B / (p - 1) : ℝ) := by
       rw [← map_columnDetProd (valRingCp p).subtype]
-      refine (norm_jet_le_of_isHomogeneous hG (isHomogeneous_columnDetProd i')).trans ?_
-      gcongr
-      exacts [mod_cast Nat.Prime.one_le Fact.out, mod_cast card_directionVar_le]
+      simpa only [directionJetFactorialLoss, card_directionVar] using
+        norm_jet_le_of_isHomogeneous hG (isHomogeneous_columnDetProd i')
     have h_factor : p ^ (-varpiValuation P.d p * B - m + -piPrimeValuation P.d p * D : ℝ) ≤ c := by
       rw [Real.rpow_add hp_pos, Real.rpow_sub hp_pos, Real.rpow_mul_natCast hp_pos.le, ← hϖ,
         Real.rpow_natCast, div_eq_mul_inv, ← inv_pow, Real.rpow_mul hp_pos.le, ← hπ]
       exact mul_le_mul_of_nonneg_left h_det (by positivity)
     refine le_of_mul_le_mul_left ?_ (h_factor.trans_lt' (by positivity))
     calc
-      _ ≤ (p : ℝ) ^ (card (P.Φ s) * N ^ 3 * (p.log B + 1) - B / (p - 1) : ℝ) :=
+      _ ≤ (p : ℝ) ^ (directionJetFactorialLoss p (card (P.Φ s)) N B - B / (p - 1) : ℝ) :=
         h_chain.symm.trans_le h_legendre
       _ = p ^ (-varpiValuation P.d p * B - m + -piPrimeValuation P.d p * D : ℝ) *
           p ^ (m - (gammaPrime P.d p * B - piPrimeValuation P.d p * D -
-            card (P.Φ s) * N ^ 3 * (p.log B + 1)) : ℝ) := by
+            directionJetFactorialLoss p (card (P.Φ s)) N B) : ℝ) := by
         rw [← Real.rpow_add hp_pos, gammaPrime]
         ring_nf
       _ ≤ _ := by gcongr
-  have h_error : (card (P.Φ s) * N ^ 3 * (p.log B + 1) : ℝ) ≤
-      card (P.Φ s) * N ^ 3 * (1 + Real.logb p (max B 1 : ℕ)) := by
-    grw [Nat.log_mono_right (le_max_left B 1), Real.natLog_le_logb, add_comm]
   refine h_raw.trans (Real.rpow_le_rpow_of_exponent_le (mod_cast Nat.Prime.one_le Fact.out) ?_)
-  linarith [h_error, mul_sum_deductionTerm_le P.d p (P.partner s p) κ N marked (p.log B)]
+  linarith [mul_sum_columnBoxOverlapBound_le P.d p (P.partner s p) κ N marked (p.log B)]
+
+/-- The bound for a product of minors with the numerical upper bound on the factorial loss. -/
+theorem norm_jet_minorProd_le_of_charges [DecidableEq n'] (hp : chiK P.d p ≠ 1)
+    (hϖ : ‖ϖ‖ = p ^ (-varpiValuation P.d p))
+    (hF : HasNormalForm (partnerExponents P.d p) (P.partner s p) ϖ l F)
+    (marked : Finset (P.Φ s)) (w : P.Φ s → ℕ → n' → ℕ)
+    (hw : ∀ e ∈ partnerExponents P.d p, IsChargeExponent (P.partner s p e) marked w)
+    (i' : WeylIndex n' κ) (y : P.Φ s → n → ℕ → valRingCp p) :
+    let N : ℕ := card n'
+    let B : ℕ := boxes κ N
+    ‖jet ℂ_[p] (minorProd i' fun (τ : P.Φ s) (a : n) (k : ℕ) ↦ (y τ a k : ℂ_[p])) F‖ ≤
+      p ^ (fillingCharge w i' -
+        (predictedDivisibility P.d p (P.partner s p) (eraseHeightOne κ marked) N +
+          gammaPrime P.d p * (B - boxes (eraseHeightOne κ marked) N) -
+          card (P.Φ s) * N ^ 3 * (1 + Real.logb p (max B 1 : ℕ))) : ℝ) := by
+  intro N B
+  refine (P.norm_jet_minorProd_le_of_charges_factorialLoss s hp hϖ hF marked w hw i' y).trans
+    (Real.rpow_le_rpow_of_exponent_le (mod_cast Nat.Prime.one_le Fact.out) ?_)
+  linarith [directionJetFactorialLoss_le p (card (P.Φ s)) N B]
 
 end Parameters
-
-/-! ## From entries of the Schur matrix to products of minors -/
-
-section SchurEntries
-variable {p : ℕ} [Fact p.Prime] {Φ n n' R : Type} [Fintype Φ] [DecidableEq Φ] [Fintype n]
-  [DecidableEq n] [Fintype n'] [DecidableEq n'] [CommRing R] {κ : Φ → ℕ → ℕ}
-
-/-- A uniform weighted upper bound on evaluations also bounds every coefficient in a
-family that stays linearly independent after reduction. -/
-lemma mul_norm_le_of_norm_sum_mul_eval_le {ι σ : Type} [Fintype ι]
-    {b : ι → MvPolynomial σ (valRingCp p)}
-    (hb : LinearIndependent (IsLocalRing.ResidueField (valRingCp p))
-      fun t : ι ↦ (b t).map (IsLocalRing.residue (valRingCp p)))
-    (α : ι → ℂ_[p]) (t₁ : ι) {c B : ℝ} (hc : 0 ≤ c)
-    (h_bound : ∀ y : σ → valRingCp p,
-      c * ‖∑ t : ι, α t * (eval y (b t) : valRingCp p)‖ ≤ B) :
-    c * ‖α t₁‖ ≤ B := by
-  have : Nonempty ι := ⟨t₁⟩
-  obtain ⟨t₀, h_max⟩ := Finite.exists_max fun t ↦ ‖α t‖
-  by_cases h_zero : α t₀ = 0
-  · have h_zero' : ‖α t₁‖ = 0 :=
-      le_antisymm ((h_max t₁).trans (by simp [h_zero])) (norm_nonneg _)
-    rw [h_zero', mul_zero]
-    exact (mul_nonneg hc (norm_nonneg _)).trans (h_bound 0)
-  let β (t : ι) : valRingCp p :=
-    ⟨α t / α t₀, (norm_div _ _).trans_le (div_le_one_of_le₀ (h_max t) (norm_nonneg _))⟩
-  have hβ : β t₀ = 1 := Subtype.ext (div_self h_zero)
-  let Q : MvPolynomial σ (valRingCp p) := ∑ t, β t • b t
-  let red := IsLocalRing.residue (valRingCp p)
-  have h_ne : Q.map red ≠ 0 := fun h_map ↦ by
-    simpa [hβ] using Fintype.linearIndependent_iff.1 hb (fun t ↦ red (β t))
-      (by simpa only [Q, map_sum, smul_eq_C_mul, map_mul, map_C] using h_map) t₀
-  have : IsAlgClosed (IsLocalRing.ResidueField (valRingCp p)) :=
-    ((Variety.IsAbsIntegrallyClosed.of_isIntegrallyClosedIn ℂ_[p]).of_surjective
-      IsLocalRing.residue_surjective).isAlgClosed
-  by_contra! h_large
-  apply h_ne
-  apply MvPolynomial.funext
-  intro x
-  obtain ⟨y, rfl⟩ := IsLocalRing.residue_surjective.comp_left x
-  rw [map_zero, ← map_eval]
-  by_contra h_eval
-  have h_unit : IsUnit (eval y Q) := (IsLocalRing.residue_ne_zero_iff_isUnit _).1 h_eval
-  have h_eq : ∑ t, α t * (eval y (b t) : valRingCp p) =
-      α t₀ * (eval y Q : valRingCp p) := by
-    simp [Q, β, mul_sum, smul_eval, ← mul_assoc, mul_div_cancel₀ _ h_zero]
-  have h_le := h_bound y
-  rw [h_eq, norm_mul, isUnit_integer_iff_norm_eq_one.1 h_unit, mul_one] at h_le
-  exact h_large.not_ge ((mul_le_mul_of_nonneg_left (h_max t₁) hc).trans h_le)
-
-/-- A uniform bound for jets along products of minors bounds each weighted Schur entry. -/
-lemma mul_norm_schurJet_le_of_minorProd_bound
-    (hκ : FitsRanks (fun _ : Φ ↦ n) (fun _ : Φ ↦ n') κ)
-    (F : MvPowerSeries (Φ × n' × n) ℂ_[p]) (i' : WeylIndex n' κ) (i : WeylIndex n κ)
-    {c B : ℝ} (hc : 0 ≤ c)
-    (h_bound : ∀ y : Φ → n → ℕ → valRingCp p,
-      c * ‖jet ℂ_[p]
-        (minorProd i' fun (τ : Φ) (a : n) (k : ℕ) ↦ (y τ a k : ℂ_[p])) F‖ ≤ B) :
-    c * ‖schurJet κ F i' i‖ ≤ B := by
-  let b (t : WeylIndex n κ) : MatrixPoly (Σ _ : Φ, n) (valRingCp p) :=
-    nablaBasis (valRingCp p) (fun _ ↦ n) κ t *
-      detPow (valRingCp p) (fun _ ↦ n) (schurDetExp (fun _ ↦ n) (fun _ ↦ n') κ)
-  have hb : LinearIndependent (IsLocalRing.ResidueField (valRingCp p))
-      fun t ↦ (b t).map (IsLocalRing.residue (valRingCp p)) := by
-    simpa only [b, map_mul, map_nablaBasis, map_detPow] using
-      GL.linearIndependent_nablaBasis_mul_detPow (schurDetExp (fun _ ↦ n) (fun _ ↦ n') κ)
-  refine mul_norm_le_of_norm_sum_mul_eval_le hb (schurJet κ F i') i hc fun y ↦ ?_
-  have h_eq : ∑ t, schurJet κ F i' t * (eval y (b t) : valRingCp p) =
-      jet ℂ_[p] (minorProd i' fun τ a k ↦ (y (⟨τ, a⟩, k) : ℂ_[p])) F := by
-    have h_eval (t : WeylIndex n κ) : ((eval y (b t) : valRingCp p) : ℂ_[p]) =
-        eval (fun x ↦ (y x : ℂ_[p])) ((b t).map (valRingCp p).subtype) :=
-      map_eval (valRingCp p).subtype y (b t)
-    have h_entry (t : WeylIndex n κ) : schurJet κ F i' t =
-        jet ℂ_[p] (schur κ (fun τ : Φ ↦ of fun (r : n') (a : n) ↦ X (τ, r, a)) i' t) F := rfl
-    rw [minorProd_eq_sum hκ i' fun x ↦ (y x : ℂ_[p]), map_sum, LinearMap.sum_apply]
-    refine sum_congr rfl fun t _ ↦ ?_
-    rw [LinearMap.map_smul₂, smul_eq_mul, mul_comm, h_entry, h_eval, map_mul, map_nablaBasis,
-      map_detPow]
-  rw [h_eq]
-  exact h_bound fun τ a k ↦ y (⟨τ, a⟩, k)
-
-end SchurEntries
 
 end New

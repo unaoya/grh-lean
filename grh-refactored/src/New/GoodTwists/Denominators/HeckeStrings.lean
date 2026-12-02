@@ -418,18 +418,18 @@ section HeckeStableSubspaces
 
 open Patching LevelPlaces.LevelForm Submodule
 
-/-- Let `O` be a descent pair over the CM field E = `D.E` of admissible data `D`, and `Z` a subspace
+/-- Let `O` be a descent pair over the CM field `E`, and `Z` a subspace
 of `O.FormV`, the forms of the level and weight of `O` on its definite space, with their inner
 product. For a split place w the operator `O.heckePolyOnForms` is the Hecke polynomial
 ∑ᵢ (−X)^i q^(i(i−1)/2) T_{w,i}, evaluated at the complex number `X`. If `Z` is stable under these
 operators for all X at all split w off the places of `O` and their conjugates, then so is its
 orthogonal complement. -/
-lemma orthogonal_mem_invtSubmodule_heckePolyOnForms {P : Parameters} {D : Data P} {r n : Type}
-    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair D.E r n}
+lemma orthogonal_mem_invtSubmodule_heckePolyOnForms {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E] {r n : Type}
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair E r n}
     {Z : Submodule ℂ O.FormV}
-    (hZ_stable : ∀ (w : FinPlace D.E) (hw : star w ≠ w) (hS : w ∉ O.places.conjClosure) (X : ℂ),
+    (hZ_stable : ∀ (w : FinPlace E) (hw : star w ≠ w) (hS : w ∉ O.places.conjClosure) (X : ℂ),
       Z ∈ (O.heckePolyOnForms (w := w) hw hS X).invtSubmodule)
-    (w : FinPlace D.E) (hw : star w ≠ w) (hS : w ∉ O.places.conjClosure) (X : ℂ) :
+    (w : FinPlace E) (hw : star w ≠ w) (hS : w ∉ O.places.conjClosure) (X : ℂ) :
     Zᗮ ∈ (O.heckePolyOnForms (w := w) hw hS X).invtSubmodule := by
   -- The adjoint of a Hecke operator at `w` is a Hecke operator at `star w`, and it preserves `Z`.
   rw [Module.End.mem_invtSubmodule_iff_forall_mem_of_mem]
@@ -441,28 +441,28 @@ lemma orthogonal_mem_invtSubmodule_heckePolyOnForms {P : Parameters} {D : Data P
   rw [inner_eq_zero_symm, h_adj, inner_eq_zero_symm]
   exact (mem_orthogonal Z y).1 hy _ (hZ_stable (star w) (star_injective.ne hw) hS' (star X) hz)
 
-/-- Let `O` be a descent pair over the CM field E = `D.E` of admissible data `D`, and `Z`, `N`
+/-- Let `O` be a descent pair over the CM field `E`, and `Z`, `N`
 subspaces of `O.FormV`, the forms of the level and weight of `O` on its definite space
-V = `stdSpace D.E n`. Let `Z` be stable under the Hecke polynomial operators `O.heckePolyOnForms`,
+V = `stdSpace E n`. Let `Z` be stable under the Hecke polynomial operators `O.heckePolyOnForms`,
 evaluated at any complex X, at all split places off the places of `O` and their conjugates. If every
 form of `Z` that, viewed as a smooth form on V, is nonzero and lies in an isotypic space lies in
 `N`, then `Z ≤ N`. -/
-lemma le_of_isotypic_mem {P : Parameters} {D : Data P} {r n : Type} [Fintype r] [DecidableEq r]
-    [Fintype n] [DecidableEq n] {O : DescentPair D.E r n} {Z N : Submodule ℂ O.FormV}
-    (hZ_stable : ∀ (w : FinPlace D.E) (hw : star w ≠ w) (hS : w ∉ O.places.conjClosure) (X : ℂ),
+lemma le_of_isotypic_mem {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E] {r n : Type} [Fintype r] [DecidableEq r]
+    [Fintype n] [DecidableEq n] {O : DescentPair E r n} {Z N : Submodule ℂ O.FormV}
+    (hZ_stable : ∀ (w : FinPlace E) (hw : star w ≠ w) (hS : w ∉ O.places.conjClosure) (X : ℂ),
       Z ∈ (O.heckePolyOnForms (w := w) hw hS X).invtSubmodule)
-    (h_iso : ∀ x : Isotypic (stdSpace D.E n) (O.columnCount, O.detExp), ∀ v : O.FormV, v ∈ Z →
+    (h_iso : ∀ x : Isotypic (stdSpace E n) (O.columnCount, O.detExp), ∀ v : O.FormV, v ∈ Z →
       v.toSmoothForm ∈ x.val ∧ v.toSmoothForm ≠ 0 → v ∈ N) : Z ≤ N := by
   classical
   -- View the forms as smooth forms. The image `Z'` of `Z` is spherical off the chosen places `S`
   -- and stable under the Hecke operators off `S` and its conjugate, so it is spanned by eigenforms;
   -- these lie in `N`.
-  let S : Finset (FinPlace D.E) := Finset.univ.image O.placeAt
-  have hS : (S : Set (FinPlace D.E)) = O.places := by simp [S]
-  let Z' : Submodule ℂ ((stdSpace D.E n).AlgebraicForm (O.columnCount, O.detExp)) := Z.map toSmoothForm
-  let τ : Representation ℂ _ ((stdSpace D.E n).AlgebraicForm (O.columnCount, O.detExp)) :=
-    (stdSpace D.E n).formTranslation (O.columnCount, O.detExp)
-  have h_sph : Z' ≤ levelSpace τ (stdLevel D.E n ⊓ Gf.trivialOn n S) := by
+  let S : Finset (FinPlace E) := Finset.univ.image O.placeAt
+  have hS : (S : Set (FinPlace E)) = O.places := by simp [S]
+  let Z' : Submodule ℂ ((stdSpace E n).AlgebraicForm (O.columnCount, O.detExp)) := Z.map toSmoothForm
+  let τ : Representation ℂ _ ((stdSpace E n).AlgebraicForm (O.columnCount, O.detExp)) :=
+    (stdSpace E n).formTranslation (O.columnCount, O.detExp)
+  have h_sph : Z' ≤ levelSpace τ (stdLevel E n ⊓ Gf.trivialOn n S) := by
     -- An integral point `g` that is trivial at `S` lies in the level, so it fixes every form.
     rintro _ ⟨y, -, rfl⟩
     refine mem_levelSpace.2 fun ⟨g, hg⟩ ↦ ?_
@@ -470,7 +470,7 @@ lemma le_of_isotypic_mem {P : Parameters} {D : Data P} {r n : Type} [Fintype r] 
     have h_fix : τ g (toSmoothForm y) = toSmoothForm y :=
       Subtype.ext (congrArg Subtype.val (y.algFormRep_eq_self_of_mem h_level))
     simpa using h_fix
-  have h_stable (w : FinPlace D.E) (hw : star w ≠ w) (h_out : w ∉ S) (h_out' : star w ∉ S)
+  have h_stable (w : FinPlace E) (hw : star w ≠ w) (h_out : w ∉ S) (h_out' : star w ∉ S)
       (i : ℕ) : ∀ f ∈ Z', heckeSplit τ (w := w) hw i f ∈ Z' := by
     rintro _ ⟨y, hy, rfl⟩
     have h_off : w ∉ O.places.conjClosure := by simp [← hS, h_out, h_out']

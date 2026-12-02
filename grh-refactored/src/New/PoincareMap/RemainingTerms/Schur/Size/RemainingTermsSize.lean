@@ -1,7 +1,7 @@
 module
 
 public import New.PoincareMap.Terms.Cutoffs.SecondMoment
-public import New.PoincareMap.RemainingTerms.OpenCell.OpenCellPairing
+public import New.PoincareMap.RealPlace.OpenCell.OpenCellPairing
 public import New.PoincareMap.RemainingTerms.Schur.SchurOrbit
 public import New.PoincareMap.Terms.Contributing.TermStructure
 

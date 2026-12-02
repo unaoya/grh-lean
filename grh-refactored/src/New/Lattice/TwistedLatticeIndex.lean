@@ -47,8 +47,9 @@ lemma inv_pow_le_norm_of_dvd {x : ι.integers} {j : ℕ} (hx : x ∣ ((ι.prime 
     (Valuation.valuationSubring.integers _).le_of_dvd hx
 
 /-- The square matrix `u` over `𝒪_ι` carries the family `y` into `M` with loss `a`: the combinations
-`∑ u_ik y_k` lie in `M`, and the valuation of `det u` at `ι` is at most `a`. -/
-structure Carries {S W : Type} [Fintype S] [DecidableEq S] [AddCommGroup W] [Module ι.integers W]
+`∑ u_ik y_k` lie in `M`, and the valuation of `det u` at `ι` is at most `a`.
+The former name `Carries` referred to sending all vectors of the family into the submodule. -/
+structure MapsIntoSubmoduleWithDetNormBound {S W : Type} [Fintype S] [DecidableEq S] [AddCommGroup W] [Module ι.integers W]
     (u : Matrix S S ι.integers) (y : S → W) (M : Submodule ι.integers W) (a : ℝ) : Prop where
   /-- `‖ι (det u)‖ ≥ p ^ (-a)`: the valuation of `det u` at `ι ∣ p` is at most `a`. -/
   le_norm_det : ((ι.prime : ℕ) : ℝ) ^ (-a) ≤ ‖ι.iso (u.det : ℂ)‖
@@ -59,12 +60,12 @@ structure Carries {S W : Type} [Fintype S] [DecidableEq S] [AddCommGroup W] [Mod
 ring of complex numbers `x` with `‖ι x‖ ≤ 1`. If `u` carries `y` into `M` with loss `a` and `u'`
 carries `y'` into `M` with loss `a'`, then the block diagonal matrix with blocks `u` and `u'`
 carries the union of the two families into `M` with loss `a + a'`. -/
-lemma Carries.fromBlocks {ι : PrimePadicIso} {S S' W : Type} [Fintype S] [Fintype S']
+lemma MapsIntoSubmoduleWithDetNormBound.fromBlocks {ι : PrimePadicIso} {S S' W : Type} [Fintype S] [Fintype S']
     [DecidableEq S] [DecidableEq S'] [AddCommGroup W] [Module ι.integers W]
     {M : Submodule ι.integers W} {u : Matrix S S ι.integers} {u' : Matrix S' S' ι.integers}
     {y : S → W} {y' : S' → W} {a a' : ℝ}
-    (hu : ι.Carries u y M a) (hu' : ι.Carries u' y' M a') :
-    ι.Carries (fromBlocks u 0 0 u') (Sum.elim y y') M (a + a') := by
+    (hu : ι.MapsIntoSubmoduleWithDetNormBound u y M a) (hu' : ι.MapsIntoSubmoduleWithDetNormBound u' y' M a') :
+    ι.MapsIntoSubmoduleWithDetNormBound (fromBlocks u 0 0 u') (Sum.elim y y') M (a + a') := by
   constructor
   · rw [det_fromBlocks_zero₂₁, neg_add, rpow_add (mod_cast ι.prime.prop.pos), MulMemClass.coe_mul,
       map_mul, norm_mul]
@@ -132,7 +133,7 @@ variable {S S' : Type} [Fintype S] [Fintype S'] [DecidableEq S] [DecidableEq S']
 /-- The family `y` has index at most `a` at `ι` if a matrix over `𝒪_ι` whose determinant has
 valuation at most `a` carries it into the vectors integral at `ι`. -/
 def IndexAtLe (ι : PrimePadicIso) (y : S → V) (a : ℝ) : Prop :=
-  ∃ u : Matrix S S ι.integers, ι.Carries u y (L.integralVectors ι) a
+  ∃ u : Matrix S S ι.integers, ι.MapsIntoSubmoduleWithDetNormBound u y (L.integralVectors ι) a
 
 /-- Complex matrices may carry a family into the integral vectors with a negative determinant
 valuation. -/

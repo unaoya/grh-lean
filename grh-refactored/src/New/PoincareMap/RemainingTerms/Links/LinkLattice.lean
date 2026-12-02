@@ -1,6 +1,6 @@
 module
 
-public import New.PoincareMap.RemainingTerms.Lattices.Discriminants
+public import New.Lattice.Sublattices.Discriminants
 public import New.PoincareMap.RemainingTerms.Links.OrthogonalLifts
 public import New.PoincareMap.Terms.Cutoffs.ReducedPoints
 

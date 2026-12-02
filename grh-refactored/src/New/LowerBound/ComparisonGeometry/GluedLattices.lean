@@ -563,12 +563,11 @@ lemma congruenceTranslation_spec (V : DividedSplitting N m a O z)
     (Y : Matrix r r O.chosenModulusSq.ResidueRing) (hY : V.genResidue • Y = 0) :
     (V.congruenceTranslation Y hY)⁻¹.val.val = 1 - Y := rfl
 
-open scoped Classical in
-/-- Invert the indicated square block for matrices satisfying the gluing congruence. -/
-noncomputable def blockNormalizer (V : DividedSplitting N m a O z)
-    (x : Matrix n r O.chosenModulusSq.ResidueRing) : V.congruenceGroup :=
-  let Y := 1 - x.submatrix (V.ε ∘ inr ∘ z) id
-  if h : V.genResidue • Y = 0 then V.congruenceTranslation Y h else 1
+/-- Invert the indicated square block of `x` when its reduction modulo `ϖ` is the identity. -/
+def blockNormalizer (V : DividedSplitting N m a O z)
+    (x : Matrix n r O.chosenModulusSq.ResidueRing)
+    (hx : V.genResidue • (1 - x.submatrix (V.ε ∘ inr ∘ z) id) = 0) : V.congruenceGroup :=
+  V.congruenceTranslation (1 - x.submatrix (V.ε ∘ inr ∘ z) id) hx
 
 /-- `L` is glued for `s`. With `γ = L.point`, the congruence `γ⁻¹ x ≡ (1; 0)` modulo `ϖ`, written as
 `(ϖ γ⁻¹) x ≡ ϖ (1; 0)` modulo `ϖ²`, holds exactly when `x Y` satisfies the conditions on the two
@@ -579,11 +578,11 @@ index set `N` of `V″`. -/
 structure IsGlued (V : DividedSplitting N m a O z)
     (s : Matrix a N O.chosenModulusSq.ResidueRing) (L : DividedLattice O) : Prop where
   /-- If `γ⁻¹ x ≡ (1; 0)` modulo `ϖ`, then for exactly one `Y` that is `1` modulo `ϖ` the translate
-  `x Y` satisfies the conditions on the two blocks. -/
-  blockNormalizer_spec (x : Matrix n r O.chosenModulusSq.ResidueRing)
+  `x Y` satisfies the conditions on the two blocks. The former `blockNormalizer_spec`
+  expressed these same conditions with the normalizer written out in the result. -/
+  existsUnique_isBlockNormalised (x : Matrix n r O.chosenModulusSq.ResidueRing)
     (hx : L.reducedInverse * x = V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl) :
-    V.IsBlockNormalised s (x * (V.blockNormalizer x).val.val) ∧
-      ∀ Y : V.congruenceGroup, V.IsBlockNormalised s (x * Y.val.val) → Y = V.blockNormalizer x
+    ∃! Y : V.congruenceGroup, V.IsBlockNormalised s (x * Y.val.val)
   /-- Conversely, a matrix with such a translate satisfies the congruence. -/
   mul_eq_of_isBlockNormalised (x : Matrix n r O.chosenModulusSq.ResidueRing) (Y : V.congruenceGroup)
     (hY : V.IsBlockNormalised s
@@ -611,8 +610,7 @@ lemma IsGlued.indicator_eq_sum {V : DividedSplitting N m a O z}
         then c else 0 := by
   split_ifs with hx
   · -- Exactly one `Y` contributes to the sum.
-    let Y := V.blockNormalizer x
-    obtain ⟨hY, h_unique⟩ := hL.blockNormalizer_spec x hx
+    obtain ⟨Y, hY, h_unique⟩ := hL.existsUnique_isBlockNormalised x hx
     rw [Fintype.sum_eq_single Y fun Y' h_ne ↦ ite_eq_right (mt (h_unique Y') h_ne), ite_eq_left hY]
   · -- No `Y` contributes to the sum.
     rw [sum_eq_zero fun Y _ ↦ ite_eq_right (mt (hL.mul_eq_of_isBlockNormalised x Y) hx)]
@@ -892,6 +890,81 @@ lemma gluingChangeMatrix_spec (V : DividedSplitting N m a O z) {B D : Matrix N N
   · ext i j
     by_cases i ∈ Set.range z <;> simp_all [diagonal_apply, Matrix.one_apply]
 
+/-- Construct the lattice from the Hermite factors in the supplied basis order. This is the
+lattice expression formerly inside `exists_isGlued`. -/
+def gluedLatticeFromFactors (V : DividedSplitting N m a O z)
+    {B D : Matrix N N (Ô E)} (hBD : B * D = O.genIntAdele • 1)
+    (ε' : N ⊕ m ≃ n) : DividedLattice O :=
+  DividedLattice.reducedInverseLattice
+    (reindex V.ε ε' (V.gluingChangeMatrix B))
+    (reindex ε' V.ε (glueMatrix O z V.fixedEmb D)) (by
+      simp [V.gluingChangeMatrix_spec hBD, submatrix_smul])
+
+/-- The lattice from the Hermite factors satisfies the gluing conditions for the residue matrix
+of the lift. This is the specification from `exists_isGlued` with the lift, orders and basis
+permutation supplied. -/
+lemma isGlued_gluedLatticeFromFactors (V : DividedSplitting N m a O z)
+    (s : Matrix a N O.chosenModulusSq.ResidueRing) (t : Matrix a N (Ô E))
+    (ht : t.map O.chosenModulusSq.reduction = s)
+    (rows : List a) (cols : List N) (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols)
+    (hnr : rows.Nodup) (hn : cols.Nodup)
+    (entries : List O.chosenModulusSq.ResidueRing) (h_entries : ∀ i, i ∈ entries)
+    (ε' : N ⊕ m ≃ n) (hε' : ∀ i : r, ε' (inr (z i)) = O.incl i) :
+    V.IsGlued s (V.gluedLatticeFromFactors
+      (V.stackOverGenScalarFactors_spec rows cols hr hc hn t).1 ε') := by
+  classical
+  let D := stackOverGenScalarDivisor (O := O) rows cols t
+  obtain ⟨-, hP, hQ⟩ := V.stackOverGenScalarFactors_spec rows cols hr hc hn t
+  rw [ht] at hP hQ
+  have h_rows (X Y : Matrix N r O.chosenModulusSq.ResidueRing) :
+      V.stackOverGenScalar s * X = V.stackOverGenScalar s * Y ↔
+        D.map O.chosenModulusSq.reduction * X = D.map O.chosenModulusSq.reduction * Y :=
+    ⟨fun h ↦ by rw [hQ, Matrix.mul_assoc, h, Matrix.mul_assoc],
+      fun h ↦ by rw [hP, Matrix.mul_assoc, h, Matrix.mul_assoc]⟩
+  let G : Matrix (N ⊕ m) (N ⊕ m) (Ô E) := glueMatrix O z V.fixedEmb D
+  let L := V.gluedLatticeFromFactors
+    (V.stackOverGenScalarFactors_spec rows cols hr hc hn t).1 ε'
+  have hL : (V.gluedLatticeFromFactors
+      (V.stackOverGenScalarFactors_spec rows cols hr hc hn t).1 ε').reducedInverse =
+      (reindex ε' V.ε G).map O.chosenModulusSq.reduction :=
+    DividedLattice.reducedInverseLattice_spec _ _ _
+  have h_blockNormalised_iff (x : Matrix n r O.chosenModulusSq.ResidueRing)
+      (Y : V.congruenceGroup) :
+      V.IsBlockNormalised s (x * Y.val.val) ↔
+        x.submatrix (V.ε ∘ inr ∘ z) id = Y⁻¹.val.val ∧
+          L.reducedInverse * x = V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl :=
+    V.isBlockNormalised_mul_iff s hε' hL h_rows x Y
+  refine
+    { existsUnique_isBlockNormalised := fun x hx ↦ ?_
+      mul_eq_of_isBlockNormalised := fun x Y hY ↦ ((h_blockNormalised_iff x Y).1 hY).2
+      exists_cols_eq_zero := ?_ }
+  · -- The rows `z` show that the top block of `x` on `V°` is `1` modulo `ϖ`; `Y` is its inverse,
+    -- and this determines it.
+    have h_one : V.genResidue • (1 - x.submatrix (V.ε ∘ inr ∘ z) id) = 0 := by
+      ext i j
+      simpa [G, glueMatrix, apply_ite, mul_apply, diagonal_apply, mul_sub,
+        Matrix.one_apply, sub_eq_zero] using
+        congrFun₂ ((V.reducedInverse_mul_eq_iff hε' hL x).1 hx).symm (inr (z i)) j
+    let Y := V.blockNormalizer x h_one
+    have hY : Y⁻¹.val.val = x.submatrix (V.ε ∘ inr ∘ z) id := by
+      simp only [Y, blockNormalizer, congruenceTranslation_spec, sub_sub_cancel]
+    refine ⟨Y, (h_blockNormalised_iff x Y).2 ⟨hY.symm, hx⟩,
+      fun Y' hY' ↦ inv_injective (Subtype.ext (Units.ext ?_))⟩
+    rw [hY, ((h_blockNormalised_iff x Y').1 hY').1]
+  · -- The columns of `glueMatrix` in `V″` are `(D; 0)`, and `D` is a left multiple of the stacked
+    -- rows.
+    let K := V.clearStackOverGenScalar entries h_entries cols rows s
+    have hK (i : a ⊕ N) (y : N) (hy : y ∉ range V.dividedEmb) :
+        V.genResidue * (V.stackOverGenScalar s * K.val) i y = 0 :=
+      V.clearStackOverGenScalar_spec entries h_entries cols rows hc hr hnr s i y hy
+    have h_cols (x y : N) (hy : y ∉ range V.dividedEmb) :
+        V.genResidue * (D.map O.chosenModulusSq.reduction * K.val) x y = 0 := by
+      rw [hQ, Matrix.mul_assoc, mul_apply]
+      simp [mul_add, mul_sum, mul_left_comm V.genResidue, hK _ y hy]
+    refine ⟨K, ?_⟩
+    simpa [hL, G, glueMatrix, ← submatrix_map, ε'.surjective.forall, mul_apply, -map_apply,
+      fromBlocks_map] using h_cols
+
 /-- Let `V.ε : N ⊕ m ≃ n` split the indices, let `ϖ` generate the product of the chosen places of
 `O`, and write `ι_e` for the inclusion matrix of `e`. For every `a × N` matrix `s` modulo `ϖ²` there
 is a divided lattice `L` (a unitary point `γ` at the chosen places with `ϖ γ⁻¹` integral) that is
@@ -905,72 +978,18 @@ lemma exists_isGlued (V : DividedSplitting N m a O z)
     (s : Matrix a N O.chosenModulusSq.ResidueRing) :
     ∃ L : DividedLattice O, V.IsGlued s L := by
   classical
-  -- Take a Hermite form `D` of `V.stackOverGenScalar s`. At the chosen places `ϖ γ⁻¹` will be
-  -- `glueMatrix` for `D`, up to the order of the rows, and `γ` the matrix `C` below, up to the
-  -- order of the columns.
   obtain ⟨t, ht⟩ : ∃ t : Matrix a N (Ô E), t.map O.chosenModulusSq.reduction = s := by
     exact ((reduction_surjective O.chosenModulusSq).comp_left.comp_left) s
   obtain ⟨rows, hnr, hr⟩ := ValuationPairOps.exists_fullOrder a
   obtain ⟨cols, hn, hc⟩ := ValuationPairOps.exists_fullOrder N
-  let B := stackOverGenScalarCofactor (O := O) rows cols t
-  let D := stackOverGenScalarDivisor (O := O) rows cols t
-  obtain ⟨hBD, hP, hQ⟩ := V.stackOverGenScalarFactors_spec rows cols hr hc hn t
-  rw [ht] at hP hQ
-  have h_rows (X Y : Matrix N r O.chosenModulusSq.ResidueRing) :
-      V.stackOverGenScalar s * X = V.stackOverGenScalar s * Y ↔
-        D.map O.chosenModulusSq.reduction * X = D.map O.chosenModulusSq.reduction * Y :=
-    ⟨fun h ↦ by rw [hQ, Matrix.mul_assoc, h, Matrix.mul_assoc],
-      fun h ↦ by rw [hP, Matrix.mul_assoc, h, Matrix.mul_assoc]⟩
-  let G : Matrix (N ⊕ m) (N ⊕ m) (Ô E) := glueMatrix O z V.fixedEmb D
-  let C := V.gluingChangeMatrix B
-  have hCG : C * G = O.genIntAdele • 1 := V.gluingChangeMatrix_spec hBD
-  -- Reorder the basis of the lattice so that the indices `z` of `V°` go to the indices `O.incl`.
   obtain ⟨σ, hσ⟩ := Equiv.Perm.exists_extending_pair (f := V.ε ∘ inr ∘ z) (g := O.incl)
     (V.ε.injective.comp (inr_injective.comp z.injective)) O.incl.injective
   let ε' : N ⊕ m ≃ n := V.ε.trans σ
   have hε' : ∀ i : r, ε' (inr (z i)) = O.incl i := hσ
-
-  let L : DividedLattice O := DividedLattice.reducedInverseLattice
-    (reindex V.ε ε' C) (reindex ε' V.ε G) (by simp [hCG, submatrix_smul])
-  have hL : L.reducedInverse = (reindex ε' V.ε G).map O.chosenModulusSq.reduction :=
-    DividedLattice.reducedInverseLattice_spec _ _ _
-  have h_blockNormalised_iff (x : Matrix n r O.chosenModulusSq.ResidueRing)
-      (Y : V.congruenceGroup) :
-      V.IsBlockNormalised s (x * Y.val.val) ↔
-        x.submatrix (V.ε ∘ inr ∘ z) id = Y⁻¹.val.val ∧
-          L.reducedInverse * x = V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl :=
-    V.isBlockNormalised_mul_iff s hε' hL h_rows x Y
-  refine ⟨L,
-    { blockNormalizer_spec := fun x hx ↦ ?_
-      mul_eq_of_isBlockNormalised := fun x Y hY ↦ ((h_blockNormalised_iff x Y).1 hY).2
-      exists_cols_eq_zero := ?_ }⟩
-  · -- The rows `z` show that the top block of `x` on `V°` is `1` modulo `ϖ`; `Y` is its inverse,
-    -- and this determines it.
-    have h_one : V.genResidue • (1 - x.submatrix (V.ε ∘ inr ∘ z) id) = 0 := by
-      ext i j
-      simpa [G, glueMatrix, apply_ite, mul_apply, diagonal_apply, mul_sub,
-        Matrix.one_apply, sub_eq_zero] using
-        congrFun₂ ((V.reducedInverse_mul_eq_iff hε' hL x).1 hx).symm (inr (z i)) j
-    have hY : (V.blockNormalizer x)⁻¹.val.val = x.submatrix (V.ε ∘ inr ∘ z) id := by
-      simp only [blockNormalizer, dite_eq_left h_one, congruenceTranslation_spec, sub_sub_cancel]
-    refine ⟨(h_blockNormalised_iff x _).2 ⟨hY.symm, hx⟩,
-      fun Y' hY' ↦ inv_injective (Subtype.ext (Units.ext ?_))⟩
-    rw [hY, ((h_blockNormalised_iff x Y').1 hY').1]
-  · -- The columns of `glueMatrix` in `V″` are `(D; 0)`, and `D` is a left multiple of the stacked
-    -- rows.
-    obtain ⟨entries, -, h_entries⟩ :=
-      ValuationPairOps.exists_fullOrder O.chosenModulusSq.ResidueRing
-    let K := V.clearStackOverGenScalar entries h_entries cols rows s
-    have hK (i : a ⊕ N) (y : N) (hy : y ∉ range V.dividedEmb) :
-        V.genResidue * (V.stackOverGenScalar s * K.val) i y = 0 :=
-      V.clearStackOverGenScalar_spec entries h_entries cols rows hc hr hnr s i y hy
-    have h_cols (x y : N) (hy : y ∉ range V.dividedEmb) :
-        V.genResidue * (D.map O.chosenModulusSq.reduction * K.val) x y = 0 := by
-      rw [hQ, Matrix.mul_assoc, mul_apply]
-      simp [mul_add, mul_sum, mul_left_comm V.genResidue, hK _ y hy]
-    refine ⟨K, ?_⟩
-    simpa [hL, G, glueMatrix, ← submatrix_map, ε'.surjective.forall, mul_apply, -map_apply,
-      fromBlocks_map] using h_cols
+  obtain ⟨entries, -, h_entries⟩ :=
+    ValuationPairOps.exists_fullOrder O.chosenModulusSq.ResidueRing
+  exact ⟨_, V.isGlued_gluedLatticeFromFactors s t ht rows cols hr hc hnr hn entries h_entries ε'
+    hε'⟩
 
 end DividedSplitting
 

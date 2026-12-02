@@ -14,8 +14,9 @@ open Finset
 `ev` is the set of marked places. Let `t σ` be the number of columns of height one (`0` if `σ` is
 marked), `r σ` the number of columns of height other than one, and `B σ` the sum of their heights,
 that is, their number of boxes. The term is the real number
-`min (t σ / p ^ e) (r σ' + t σ') + r σ / p ^ e + min (B σ / p ^ e) (B σ')`. -/
-noncomputable def New.deductionTerm {Φ : Type*} [DecidableEq Φ] (p : ℕ) (κ : Φ → ℕ → ℕ) (n' : ℕ)
+`min (t σ / p ^ e) (r σ' + t σ') + r σ / p ^ e + min (B σ / p ^ e) (B σ')`.
+The former name `deductionTerm` referred to the term's role in the total valuation deduction. -/
+noncomputable def New.columnBoxOverlapBound {Φ : Type*} [DecidableEq Φ] (p : ℕ) (κ : Φ → ℕ → ℕ) (n' : ℕ)
     (ev : Finset Φ) (σ σ' : Φ) (e : ℕ) : ℝ :=
   let t (σ : Φ) : ℕ := New.heightOneColumns (New.eraseHeightOne κ ev) n' σ
   let r (σ : Φ) : ℕ := New.lowColumnCount κ n' σ
@@ -53,6 +54,6 @@ noncomputable def predictedDivisibility [Fact d.Prime] : ℝ :=
 /-- The sum of the deduction terms for the couplings of the places `τ` with their partners `pr e τ`,
 without marked places; it is zero unless `e` lies in `I_p° = partnerExponents d p`. -/
 noncomputable def deductionAt [Fact d.Prime] (e : ℕ) : ℝ :=
-  if e ∈ partnerExponents d p then ∑ τ : Φ, deductionTerm p κ N ∅ τ (pr e τ) e else 0
+  if e ∈ partnerExponents d p then ∑ τ : Φ, columnBoxOverlapBound p κ N ∅ τ (pr e τ) e else 0
 
 end New

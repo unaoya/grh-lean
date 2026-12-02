@@ -4,7 +4,7 @@ public import Lib.DiscreteSeries.ArchimedeanCells.ComplexPlace
 public import New.ThetaLift.TranslationSupport
 public import New.UpperBound.Seesaw.WeightedLevelClasses
 public import New.UpperBound.Seesaw.AdmissibleChainData
-public import New.PoincareMap.PoincareSeries.BesselPeriod
+public import New.AutomorphicForm.BesselPeriod
 public import New.ThetaLift.FinalRestriction
 public import New.UpperBound.Seesaw.UnfoldingStages
 
@@ -207,7 +207,7 @@ lemma lowerChainCutScale_spec
     ∀ (β : ∀ i, New.G D.E (D.signsY i) → ENNReal)
       (_hβ : ∀ i (hi : i ≤ k), IsCutoff (Measure.haar : Measure (D.gradingY i (hi.trans hk)).besselGroup) (β i))
       (ϑ : D.TameChar) (cuts : PositiveStageCuts ϑ)
-      (_h_cuts : ∀ j hj, IsStageCut ϑ (j + 1) hj (cuts j hj))
+      (_h_cuts : ∀ j hj, IsIntegralBoundedOrbitCover ϑ (j + 1) hj (cuts j hj))
       (φ : D.RamifiedSourceForm) (z : D.ConjFormY (k + 1))
       (S : (∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i) → ℂ)
       (_h_period : ∀ (ξ : ∀ i : ℕ, GInf D.E (D.signsY i)) (y : ∀ i : ℕ, Gf D.E (D.Y i)),
@@ -251,7 +251,7 @@ lemma lowerChainCutScale_spec
     refine (integral_mul_liftY ϑ (lt_m_of_le hk) z _).trans
       (hc ϑ cuts h_cuts φ z' _ fun ξ y hy_zero hy_top ↦ ?_)
     let f : New.G D.E (D.signsY (k + 1)) → ℂ := unfoldStage ϑ t φ ξ y k (by omega) Y₀ * z'.1
-    have h_cut : IsStageCut ϑ (k + 1) hk (cutPoints ϑ cuts (k + 1) hk) := h_cuts k hk
+    have h_cut : IsIntegralBoundedOrbitCover ϑ (k + 1) hk (cutPoints ϑ cuts (k + 1) hk) := h_cuts k hk
     have h_fix : Y₀.ratBessel.FixesLeft f := fun γ hγ x ↦ by
       simp only [f, Pi.mul_apply, fixesLeft_ratBessel_unfoldStage ϑ t φ ξ y k _ Y₀ γ hγ,
         hz'.rat_mul γ hγ.1]
@@ -356,13 +356,14 @@ theorem seesaw_identity {P : Parameters} {D : Data P}
   -- `u` is the inverse of `c₀ C / d`, with `d` the denominator of the combination. If this number
   -- is `0`, then `u = 1` and the rescaled tensor is zero. In both cases the rescaled tensor comes
   -- from a chain datum.
-  let u := normUnit (c₀ * D.gluedVacuumScale / (D.residueMatrixCount ^ (2 * D.m) : ℕ))
+  let u := normUnit (c₀ * D.gluedVacuumScale / (D.residueMatrixCardBound ^ (2 * D.m) : ℕ))
   refine ⟨u⁻¹, fun ϑ ↦ ?_⟩
   have h_rescaled : IsAdmissibleCombination D.gluedVacuum (admissibleTranslations ϑ.normQ)
-      ϑ.normQ 1 (ϑ.Q = ∅) ((D.residueMatrixCount ^ (2 * D.m) : ℕ) * D.residueMatrixCount ^
+      ϑ.normQ 1 (ϑ.Q = ∅) ((D.residueMatrixCardBound ^ (2 * D.m) : ℕ) * D.residueMatrixCardBound ^
         (2 * D.ϱ + 2))
       ((u : ℂ) • c₀ • seesawDatum ϑ (cuts ϑ)) :=
-    (D.gluedVacuumScale_seesawDatum_spec ϑ (cuts ϑ) (h_cuts ϑ)).normUnit_smul c₀ NeZero.out
+    (D.gluedVacuumScale_seesawDatum_spec ϑ (cuts ϑ) (h_cuts ϑ)).normUnit_smul c₀
+      (by simp [residueMatrixCardBound, NeZero.ne D.M])
   -- Each translation may be replaced by a supported one with the same glued vacuum.
   obtain ⟨Ψ, h_adm, h_glued : (u : ℂ) • c₀ • seesawDatum ϑ (cuts ϑ) = gluedTensor Ψ⟩ :=
     h_rescaled.of_eq_isOfFinOrder_smul
@@ -370,10 +371,9 @@ theorem seesaw_identity {P : Parameters} {D : Data P}
       (v' := D.gluedVacuum) fun x hx ↦ by
         obtain ⟨hx', h_eq⟩ := D.restrictTranslation_spec hx
         exact ⟨1, .one, D.restrictTranslation ϑ.normQ x, hx', by simp only [one_smul, gluedVacuum, h_eq]⟩
-  have h_size : (↑(D.residueMatrixCount ^ (2 * D.m)) * D.residueMatrixCount ^ (2 * D.ϱ + 2) : ℝ) =
+  have h_size : (↑(D.residueMatrixCardBound ^ (2 * D.m)) * D.residueMatrixCardBound ^ (2 * D.ϱ + 2) : ℝ) =
       D.M ^ (3 * D.f * D.m * D.n D.m ^ 2) := by
-    rw [← D.m_eq_two_mul_varrho_add_two]
-    -- `D.residueMatrixCount = D.M ^ (D.f * D.n D.m ^ 2)` by definition.
+    rw [residueMatrixCardBound, ← D.m_eq_two_mul_varrho_add_two]
     push_cast
     ring
   rw [h_size] at h_adm

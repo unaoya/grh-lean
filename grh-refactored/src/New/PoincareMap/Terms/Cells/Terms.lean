@@ -1,13 +1,13 @@
 module
 
-public import New.PoincareMap.Terms.Setting.Box.UnfoldingBox
-public import New.PoincareMap.Terms.Setting.AdelicMatrices
+public import New.PoincareMap.Data.Box.UnfoldingBox
+public import New.Lattice.Sublattices.AdelicMatrices
 public import New.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.BesselFiniteDepth
-public import New.PoincareMap.LocalDensities.FinitePlaces.StandardLevel.BesselStandardLevel
-public import New.PoincareMap.Terms.Setting.BesselLevelStructure
+public import New.PoincareMap.RealPlace.Basic.FrameLattice
+public import New.PoincareMap.Data.BesselLevelStructure
 public import Lib.Adelic.SemilocalAnalysis.LocalFactors
 public import Lib.Shimura.HeckeTower.HeckeData
-public import New.PoincareMap.Terms.Setting.FillingDataAndTerms
+public import New.PoincareMap.Data.FillingDataAndTerms
 public import New.ThetaFunction.Vacuum.AdelicRepresentatives
 
 /-!

@@ -3,6 +3,7 @@ module
 public import Lib.GaloisRep.LocalGlobal.LabelCompatibility
 public import Lib.GaloisRep.Main.DivisibleSelmerModules
 public import New.GoodTwists.LiftRepresentations.MainSummandWeights
+public import New.GoodTwists.LiftRepresentations.LevelAndWeights
 public import New.ThetaLift.Descent.FalseLifts
 public import Lib.LocalGL.Shintani.LabelCharacters
 public import New.ThetaLift.AuxiliaryPair
@@ -80,23 +81,32 @@ abbrev AbsGal : Type := Gal(Ω/D.E)
 
 /-- The set of finite places of E above one of the two primes p₀, p₁ of the data. -/
 def placesAboveM : Set (FinPlace D.E) :=
-  {v : FinPlace D.E | ∃ i : Fin 2, ↑(D.levelPrime i) ∈ v.asIdeal}
+  placesAbovePrimes D.E D.levelPrime
 
-/-- The finite set of places of E dividing `ℓ p₀ p₁ N`, with `N` the level of the data; these are
-the bad places. -/
-noncomputable def badPlaces : Finset (FinPlace D.E) :=
-  (finite_natCast_mem (K := D.E) (ℓ * (D.M * D.N))).toFinset
+/-- The finite places dividing the supplied nonzero modulus. -/
+noncomputable def badPlaces (E : Type) [Field E] [NumberField E] (modulus : ℕ)
+    [NeZero modulus] : Finset (FinPlace E) :=
+  (finite_natCast_mem (K := E) modulus).toFinset
 
-/-- The places dividing `ℓ` and the places above `p₀` or `p₁` are bad places. -/
-lemma placesDividing_union_subset_badPlaces :
-    placesDividing D.E ℓ ∪ placesAboveM D ⊆ badPlaces D ℓ := by
+/-- Places above the coefficient prime or either level prime divide the full modulus. -/
+lemma placesDividing_union_subset_badPlaces {E : Type} [Field E] [NumberField E]
+    (p : ℕ) (prime : Fin 2 → ℕ) (N : ℕ) [NeZero (p * (prime 0 * prime 1 * N))] :
+    placesDividing E p ∪ placesAbovePrimes E prime ⊆ badPlaces E (p * (prime 0 * prime 1 * N)) := by
   intro w hw
-  -- A prime ideal contains `ℓ p₀ p₁ N` as soon as it contains one of the factors.
-  suffices h_mem : ↑(ℓ * (D.M * D.N)) ∈ w.asIdeal by simpa [badPlaces] using h_mem
-  obtain hℓ | ⟨i, hi⟩ := hw
-  · simpa using w.asIdeal.mul_mem_right _ hℓ
-  · have h_dvd : D.levelPrime i ∣ D.M := by fin_cases i <;> simp [Data.M]
-    exact w.asIdeal.mem_of_dvd (Nat.cast_dvd_cast ((h_dvd.mul_right D.N).mul_left ℓ)) hi
+  suffices h_mem : ↑(p * (prime 0 * prime 1 * N)) ∈ w.asIdeal by simpa [badPlaces] using h_mem
+  obtain hp | ⟨i, hi⟩ := hw
+  · simpa using w.asIdeal.mul_mem_right _ hp
+  · have h_dvd : prime i ∣ prime 0 * prime 1 := by fin_cases i <;> simp
+    exact w.asIdeal.mem_of_dvd (Nat.cast_dvd_cast ((h_dvd.mul_right N).mul_left p)) hi
+
+/-- Bad places for the principal and auxiliary levels of the admissible data. -/
+noncomputable abbrev admissibleBadPlaces : Finset (FinPlace D.E) :=
+  badPlaces D.E (ℓ * (D.M * D.N))
+
+/-- The coefficient prime and the two principal level primes occur in the bad places. -/
+lemma placesDividing_union_subset_admissibleBadPlaces :
+    placesDividing D.E ℓ ∪ placesAboveM D ⊆ admissibleBadPlaces D ℓ :=
+  placesDividing_union_subset_badPlaces ℓ D.levelPrime D.N
 
 variable {D ℓ}
 
@@ -108,7 +118,7 @@ lemma _root_.New.Data.IsChosen.mem_placesAboveM {v : FinPlace D.E} (hv : D.IsCho
 
 @[simp, grind =]
 lemma star_mem_placesAboveM {v : FinPlace D.E} : star v ∈ placesAboveM D ↔ v ∈ placesAboveM D := by
-  simp [placesAboveM]
+  simp [placesAboveM, placesAbovePrimes]
 
 /-- Two distinct `N`-th roots of unity in `ℚ̄_ℓ` have distance at least `‖N‖`. -/
 lemma norm_natCast_le_norm_sub_of_pow_eq_one {x y : PadicAlgCl ℓ} {N : ℕ} :
@@ -368,26 +378,24 @@ section RowColumnDefs
 
 open Fintype GaloisRep Set
 
-variable {ℓ : ℕ} [ThePrime ℓ] {P : Parameters} {D : Data P} [PadicIso ℓ]
-  {n : Type} [Fintype n] [DecidableEq n]
-  (t : ℕ) (J : (D.E →+* ℂ) → Multiset ℤ) (ψ : AbsGal D →* PadicAlgCl ℓ) (S : Set (FinPlace D.E))
-  (R : GalRep ℓ D.E n)
+variable {E : Type} [Field E] [CMFieldWithRoot5040 E] {ℓ : ℕ} [ThePrime ℓ]
+  {n : Type} [Fintype n] [DecidableEq n] (ramifiedPlaces : Set (FinPlace E))
 
 /-- The Selmer group of a lattice `ρ` modulo `ℓ ^ m`: the continuous cocycles that are unramified
-off `ℓ p₀ p₁`, `Q` and `Q̄`, lie in `H¹_f` above `ℓ` and vanish at the given element `γ`. The last
+off the places above `ℓ`, `ramifiedPlaces`, `Q` and `Q̄`, lie in `H¹_f` above `ℓ` and vanish at the given element `γ`. The last
 condition singles out one cocycle in each class when `ρ γ - 1` is invertible. -/
-noncomputable def selmerCocycles {O : CoeffRing ℓ} (ρ : AbsGal D →* Matrix n n O)
-    (Q : Finset (FinPlace D.E)) (m : ℕ)
-    (γ : AbsGal D) : Submodule O (AbsGal D → n → QuotSpan (ℓ ^ m : ↑O)) :=
-  selmerModule ρ (placesDividing D.E ℓ ∪ placesAboveM D ∪ .conjClosure Q) (crysRelations ρ)
+noncomputable def selmerCocycles {O : CoeffRing ℓ} (ρ : Gal(Ω/E) →* Matrix n n O)
+    (Q : Finset (FinPlace E)) (m : ℕ)
+    (γ : Gal(Ω/E)) : Submodule O (Gal(Ω/E) → n → QuotSpan (ℓ ^ m : ↑O)) :=
+  selmerModule ρ (placesDividing E ℓ ∪ ramifiedPlaces ∪ .conjClosure Q) (crysRelations ρ)
     (QuotSpan (ℓ ^ m : ↑O)) ⊓ (LinearMap.proj γ).ker
 
 /-- The length of the Selmer group of a lattice `ρ` with coefficients in `Frac(O) / O`: the
-continuous cocycles that are unramified off `ℓ p₀ p₁`, `Q` and `Q̄`, lie in `H¹_f` above `ℓ` and
+continuous cocycles that are unramified off the places above `ℓ`, `ramifiedPlaces`, `Q` and `Q̄`, lie in `H¹_f` above `ℓ` and
 vanish at `γ`. -/
 noncomputable def crystallineSelmerLength {n : Type} [Fintype n] [DecidableEq n] {O : CoeffRing ℓ}
-    (ρ : AbsGal D →* Matrix n n O) (Q : Finset (FinPlace D.E)) (γ : AbsGal D) : ℕ∞ :=
-  divisibleSelmerLength ρ (placesDividing D.E ℓ ∪ placesAboveM D ∪ .conjClosure Q)
+    (ρ : Gal(Ω/E) →* Matrix n n O) (Q : Finset (FinPlace E)) (γ : Gal(Ω/E)) : ℕ∞ :=
+  divisibleSelmerLength ρ (placesDividing E ℓ ∪ ramifiedPlaces ∪ .conjClosure Q)
     (crysRelations ρ ∪ {Finsupp.single γ 1})
 
 /-- Over all large coefficient rings `O` there are models `u`, `ψ'` and `ζ'` of `R`, `ψ` and `ζ`
@@ -395,26 +403,25 @@ such that `γ` acts on the twisted lattice `ψ' u` by the scalar `ζ'` (see `IsT
 Selmer group of `ψ' u` with coefficients in `Frac(O) / O` has length at most `sel`, normalised by
 `len O / ℓ = 1`. -/
 def HasDivisibleSelmerLengthLe {n : Type} [Fintype n] [DecidableEq n]
-    (ψ : AbsGal D →* PadicAlgCl ℓ) (R : GalRep ℓ D.E n) (Q : Finset (FinPlace D.E)) (γ : AbsGal D)
+    (ψ : Gal(Ω/E) →* PadicAlgCl ℓ) (R : GalRep ℓ E n) (Q : Finset (FinPlace E)) (γ : Gal(Ω/E))
     (ζ : intQpBar ℓ) (sel : ENNReal) : Prop :=
   ∀ᶠ O : CoeffRing ℓ in Filter.atTop,
-    ∃ (u : AbsGal D →* Matrix n n O) (ψ' : AbsGal D →* O) (ζ' : ↑O),
+    ∃ (u : Gal(Ω/E) →* Matrix n n O) (ψ' : Gal(Ω/E) →* O) (ζ' : ↑O),
       IsTwistedLattice ψ R γ ζ u ψ' ζ' ∧
-      O.normLength (crystallineSelmerLength (twistRep (.id O) ψ' u) Q γ) ≤ sel
+      O.normLength (crystallineSelmerLength ramifiedPlaces (twistRep (.id O) ψ' u) Q γ) ≤ sel
 
-omit [PadicIso ℓ] in
-/-- Let `ρ` be a matrix representation over `O` of the absolute Galois group of `E = D.E`, `Q` a
+/-- Let `ρ` be a matrix representation over `O` of the absolute Galois group of `E`, `Q` a
 finite set of places of `E` and `γ` an element of the Galois group. Consider the locally constant
-cocycles for `ρ` that are unramified at the places prime to `ℓ p₀ p₁` and outside `Q` and `Q̄`, obey
+cocycles for `ρ` that are unramified away from the places above `ℓ`, `ramifiedPlaces`, `Q` and `Q̄`, obey
 the relations of the crystalline cocycles above `ℓ` (`crysRelations ρ`) and vanish at `γ`. The
 module of those with coefficients in `O / ℓ ^ M` (`selmerCocycles`) is at most as long as the module
 of those with coefficients in `Frac(O) / O`, whose length is `crystallineSelmerLength`. -/
 lemma length_selmerCocycles_le_crystallineSelmerLength {n : Type} [Fintype n] [DecidableEq n]
-    {O : CoeffRing ℓ} (ρ : AbsGal D →* Matrix n n O) (Q : Finset (FinPlace D.E)) (M : ℕ)
-    (γ : AbsGal D) :
-    Module.length O (selmerCocycles ρ Q M γ) ≤ crystallineSelmerLength ρ Q γ := by
-  have h_sub : selmerCocycles ρ Q M γ ≤
-      selmerModule ρ (placesDividing D.E ℓ ∪ placesAboveM D ∪ .conjClosure Q)
+    {O : CoeffRing ℓ} (ρ : Gal(Ω/E) →* Matrix n n O) (Q : Finset (FinPlace E)) (M : ℕ)
+    (γ : Gal(Ω/E)) :
+    Module.length O (selmerCocycles ramifiedPlaces ρ Q M γ) ≤ crystallineSelmerLength ramifiedPlaces ρ Q γ := by
+  have h_sub : selmerCocycles ramifiedPlaces ρ Q M γ ≤
+      selmerModule ρ (placesDividing E ℓ ∪ ramifiedPlaces ∪ .conjClosure Q)
         (crysRelations ρ ∪ {Finsupp.single γ 1}) (QuotSpan (ℓ ^ M : ↑O)) := by
     rintro z ⟨⟨hz_obey, hz_const⟩, hzγ⟩
     refine ⟨mem_obeying.2 ?_, hz_const⟩
@@ -424,20 +431,20 @@ lemma length_selmerCocycles_le_crystallineSelmerLength {n : Type} [Fintype n] [D
     · simpa using hzγ
   exact (length_mono h_sub).trans (length_le_divisibleSelmerLength (NeZero.ne _))
 
-omit [PadicIso ℓ] in
+variable {ramifiedPlaces} in
 /-- A bound for the Selmer group with divisible coefficients comes with a twisted lattice. -/
 lemma HasDivisibleSelmerLengthLe.hasTwistedLattice {n : Type} [Fintype n] [DecidableEq n]
-    {ψ : AbsGal D →* PadicAlgCl ℓ} {R : GalRep ℓ D.E n} {Q : Finset (FinPlace D.E)} {γ : AbsGal D}
-    {ζ : intQpBar ℓ} {sel : ENNReal} (h : HasDivisibleSelmerLengthLe ψ R Q γ ζ sel) :
+    {ψ : Gal(Ω/E) →* PadicAlgCl ℓ} {R : GalRep ℓ E n} {Q : Finset (FinPlace E)} {γ : Gal(Ω/E)}
+    {ζ : intQpBar ℓ} {sel : ENNReal} (h : HasDivisibleSelmerLengthLe ramifiedPlaces ψ R Q γ ζ sel) :
     HasTwistedLattice ψ R γ ζ :=
   Filter.Eventually.mono h fun _ ⟨u, ψ', ζ', h_lattice, _⟩ ↦ ⟨u, ψ', ζ', h_lattice⟩
 
-omit [PadicIso ℓ] in
+variable {ramifiedPlaces} in
 /-- A bound for the Selmer group with divisible coefficients holds for every larger bound. -/
 lemma HasDivisibleSelmerLengthLe.mono {n : Type} [Fintype n] [DecidableEq n]
-    {ψ : AbsGal D →* PadicAlgCl ℓ} {R : GalRep ℓ D.E n} {Q : Finset (FinPlace D.E)} {γ : AbsGal D}
-    {ζ : intQpBar ℓ} {sel sel' : ENNReal} (h : HasDivisibleSelmerLengthLe ψ R Q γ ζ sel)
-    (h_le : sel ≤ sel') : HasDivisibleSelmerLengthLe ψ R Q γ ζ sel' :=
+    {ψ : Gal(Ω/E) →* PadicAlgCl ℓ} {R : GalRep ℓ E n} {Q : Finset (FinPlace E)} {γ : Gal(Ω/E)}
+    {ζ : intQpBar ℓ} {sel sel' : ENNReal} (h : HasDivisibleSelmerLengthLe ramifiedPlaces ψ R Q γ ζ sel)
+    (h_le : sel ≤ sel') : HasDivisibleSelmerLengthLe ramifiedPlaces ψ R Q γ ζ sel' :=
   Filter.Eventually.mono h fun _ ⟨u, ψ', ζ', h_lattice, h_len⟩ ↦
     ⟨u, ψ', ζ', h_lattice, h_len.trans h_le⟩
 
@@ -473,22 +480,21 @@ def levelInertiaExponent (q rank : ℕ) : ℕ := q ^ rank.factorial - 1
 prime to the place kills the image of inertia and two determinants have bounded valuation. The image
 of a lattice spans all matrices, and it contains a scalar with prescribed cyclotomic character. Some
 inertia element acts by a scalar of large order modulo the maximal ideal. -/
-structure IsMainSummandLike (ramifiedPlaces chosenPlaces : Set (FinPlace E))
-    (levelPrime : Fin 2 → ℕ) (chosenGroupOrder maxRank maxString liftCount bottomRank halfGap : ℕ)
-    (weight : ℕ → NumberField.InfinitePlace E → ℕ) (t : ℕ)
+structure IsMainSummandLike (ramifiedPlaces : Set (FinPlace E)) (level : LiftLevel E)
+    (chosenGroupOrder : ℕ) (ranks : LiftRankBounds) (weights : LiftWeightSchedule E) (t : ℕ)
     (J : (E →+* ℂ) → Multiset ℤ) (R : GalRep ℓ E n) :
     Prop extends IsConjSelfDualOfLevel ramifiedPlaces t J ∅ R,
-  IsMainSummandWeights maxRank maxString liftCount bottomRank halfGap weight (card n) t J where
+  IsMainSummandWeights ranks.r ranks.t ranks.m ranks.k weights.halfGap weights.weight (card n) t J where
   /-- At every `A` over a place `v ∣ p₀ p₁` prime to `ℓ`, put
-  `γ = levelInertiaGenerator (· ∈ chosenPlaces) hA` and `N = v.q ^ (card n)! - 1`. Then `N` is prime to `v`,
+  `γ = levelInertiaGenerator (· ∈ level.chosenPlaces) hA` and `N = v.q ^ (card n)! - 1`. Then `N` is prime to `v`,
   `R` is trivial on the `N`-th powers of inertia, and
   `det (R γ - 1)` and `det (R (γ^c)⁻¹ - 1)` have valuation at most `card n` times that of
   `chosenGroupOrder`. If `v` is a chosen place, `γ` is the tame generator `hA.tameGenerator`. -/
   inertia_above_M_spec : ∀ v ∈ ramifiedPlaces \ placesDividing E ℓ,
     ∀ ⦃A : ClosurePlace⦄ (hA : IsPlaceOver A v),
-    let γ := levelInertiaGenerator (· ∈ chosenPlaces) hA
+    let γ := levelInertiaGenerator (· ∈ level.chosenPlaces) hA
     let N := levelInertiaExponent v.q (card n)
-    (v ∈ chosenPlaces → γ = hA.tameGenerator) ∧
+    (v ∈ level.chosenPlaces → γ = hA.tameGenerator) ∧
     A.valuation N.cast = 1 ∧
     (∀ s ∈ inertiaGroup Gal(Ω/E) A, R (s ^ N) = 1) ∧
     ellVal ((R γ).val - 1).det ≤ card n * padicValNat ℓ chosenGroupOrder ∧
@@ -502,27 +508,25 @@ structure IsMainSummandLike (ramifiedPlaces chosenPlaces : Set (FinPlace E))
   exists_scalar_cyclotomicChar : ∀ᶠ O : CoeffRing ℓ in Filter.atTop,
     ∀ u : Gal(Ω/E) →* Matrix n n O, IsLatticeIn R u →
     ∃ (g : Gal(Ω/E)) (i : Fin 2) (α : ↑O),
-      (cyclotomicChar Ω ℓ g).val = levelPrime i ^ card n ∧ u g = α • 1
+      (cyclotomicChar Ω ℓ g).val = level.levelPrime i ^ card n ∧ u g = α • 1
   /-- Some inertia element at a place above `p₀` or `p₁` and prime to `ℓ` acts by a scalar `y` such
   that `y ^ (ℓ ^ a * j) - 1` is a unit for all `a` and `1 ≤ j ≤ 4 * card n + 2`. -/
   exists_scalar_inertia :
       ∃ᵉ (γ ∈ inertiaAbove (ramifiedPlaces \ placesDividing E ℓ)) (y : PadicAlgCl ℓ),
         (R γ).val = y • 1 ∧ ∀ᵉ (a : ℕ) (j ∈ Icc 1 (4 * card n + 2)), ‖y ^ (ℓ ^ a * j) - 1‖ = 1
 
-variable {ramifiedPlaces chosenPlaces : Set (FinPlace E)} {levelPrime : Fin 2 → ℕ}
-  {chosenGroupOrder maxRank maxString liftCount bottomRank halfGap t : ℕ}
-  {weight : ℕ → NumberField.InfinitePlace E → ℕ} {J : (E →+* ℂ) → Multiset ℤ} {R : GalRep ℓ E n}
+variable {ramifiedPlaces : Set (FinPlace E)} {level : LiftLevel E} {ranks : LiftRankBounds}
+  {chosenGroupOrder t : ℕ} {weights : LiftWeightSchedule E} {J : (E →+* ℂ) → Multiset ℤ} {R : GalRep ℓ E n}
 
 /-- Let `R` be a main summand (`IsMainSummandLike`) of rank `card n`. For all large coefficient
 rings `O`, the image of every lattice `u` in `R` spans all matrices over `O`, and some `g` with
 cyclotomic character `p₀ ^ card n` or `p₁ ^ card n` acts on `u` by a scalar. -/
 theorem IsMainSummandLike.eventually_span_eq_top_and_exists_eq_smul_one
-    (hR : IsMainSummandLike ramifiedPlaces chosenPlaces levelPrime chosenGroupOrder
-      maxRank maxString liftCount bottomRank halfGap weight t J R) :
+    (hR : IsMainSummandLike ramifiedPlaces level chosenGroupOrder ranks weights t J R) :
     ∀ᶠ O : CoeffRing ℓ in Filter.atTop, ∀ u : Gal(Ω/E) →* Matrix n n O, IsLatticeIn R u →
       Submodule.span O (Set.range u) = ⊤ ∧
       ∃ (g : Gal(Ω/E)) (i : Fin 2) (α : ↑O),
-        (cyclotomicChar Ω ℓ g).val = levelPrime i ^ card n ∧ u g = α • 1 := by
+        (cyclotomicChar Ω ℓ g).val = level.levelPrime i ^ card n ∧ u g = α • 1 := by
   filter_upwards [hR.span_eq_top, hR.exists_scalar_cyclotomicChar] with O h_span h_scalar u hu
   exact ⟨h_span u hu, h_scalar u hu⟩
 
@@ -532,8 +536,7 @@ of each lattice over a large coefficient ring `O` spans all matrices. Then the s
 unique up to scalars, for all large `O`: if `R` has matrices `u g` over `O` in the basis `Q` and
 `u' g` over `O` in the basis `Q'`, then `Q' = α Q k` with a scalar `α` and `k` in `GL_n(O)`. -/
 theorem IsMainSummandLike.eventually_lattice_unique
-    (hR : IsMainSummandLike ramifiedPlaces chosenPlaces levelPrime chosenGroupOrder
-      maxRank maxString liftCount bottomRank halfGap weight t J R) :
+    (hR : IsMainSummandLike ramifiedPlaces level chosenGroupOrder ranks weights t J R) :
     ∀ᶠ O : CoeffRing ℓ in Filter.atTop,
       ∀ (u u' : Gal(Ω/E) →* Matrix n n O) (Q Q' : GL n (PadicAlgCl ℓ)),
         (∀ g : Gal(Ω/E), (Q⁻¹ * R g * Q).val = (u g).map O.val.val) →
@@ -552,8 +555,8 @@ theorem IsMainSummandLike.eventually_lattice_unique
 abbrev AdmissibleMainSummandLike {P : Parameters} (D : Data P)
     {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {n : Type} [Fintype n] [DecidableEq n]
     (t : ℕ) (J : (D.E →+* ℂ) → Multiset ℤ) (R : GalRep ℓ D.E n) : Prop :=
-  IsMainSummandLike (placesAboveM D) {w | D.IsChosen w} D.levelPrime D.chosenGroupOrder
-    D.r D.t D.m D.k D.halfGap D.liftWeight t J R
+  IsMainSummandLike (placesAboveM D) ⟨D.levelPrime, {w | D.IsChosen w}⟩ D.chosenGroupOrder
+    ⟨D.r, D.t, D.m, D.k⟩ ⟨D.halfGap, D.liftWeight⟩ t J R
 
 end MainSummands
 
@@ -703,6 +706,17 @@ structure IsLiftSetting (levelPrime : Fin 2 → ℕ) (chosenPlaces : Set (FinPla
   /-- The scaled local label does not vanish at one. -/
   not_isRoot_scaledTypePoly (i : O.ChosenIndex) : ¬(scaledTypePoly O c i).IsRoot 1
 
+omit [WeilData E] [DecidableEq n] in
+/-- Each chosen place of the pair belongs to the specified set. -/
+lemma IsLiftSetting.chosenPlace_mem
+    {levelPrime : Fin 2 → ℕ} {chosenPlaces : Set (FinPlace E)}
+    {tamePart ψ : (w : FinPlace E) → MulChar (ResField w) ℂ} {liftCount maxRank maxString : ℕ}
+    {O : DescentPair E r n} {c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]}
+    {L : LevelPlaces E} (h : IsLiftSetting levelPrime chosenPlaces tamePart liftCount maxRank maxString O c L ψ)
+    (i : O.ChosenIndex) : O.chosenPlace i ∈ chosenPlaces := by
+  rw [← h.chosenPlaces_eq]
+  exact mem_range_self i
+
 end LiftSettings
 
 section AptTupleDefs
@@ -738,12 +752,11 @@ variable {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E]
 /-- A main summand for the eigensystem `z` gives the traces of lifted eigenforms for every
 weight-zero twist of the descent character. The attached representation has the trace of the
 twisted summand plus the first `V.rankDiff` powers of the inverse cyclotomic character. -/
-def IsMainSummand (ramifiedPlaces chosenPlaces : Set (FinPlace E))
-    (levelPrime : Fin 2 → ℕ) (chosenGroupOrder maxRank maxString liftCount bottomRank halfGap : ℕ)
-    (weight : ℕ → NumberField.InfinitePlace E → ℕ) (O : DescentPair E r n)
+def IsMainSummand (ramifiedPlaces : Set (FinPlace E)) (level : LiftLevel E)
+    (chosenGroupOrder : ℕ) (ranks : LiftRankBounds) (weights : LiftWeightSchedule E)
+    (O : DescentPair E r n)
     (z : FinPlace E → ℕ → ℂ) (R : GalRep ℓ E r) : Prop :=
-  (∃ τ : (E →+* ℂ) → Multiset ℤ, IsMainSummandLike ramifiedPlaces chosenPlaces levelPrime
-    chosenGroupOrder maxRank maxString liftCount bottomRank halfGap weight O.rankDiff τ R) ∧
+  (∃ τ : (E →+* ℂ) → Multiset ℤ, IsMainSummandLike ramifiedPlaces level chosenGroupOrder ranks weights O.rankDiff τ R) ∧
   ∀ {ϑ : AutChar E} {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}
     (hϑ : ϑ.HasWeight 0 ψ) {V : DescentPair E r n} {y : V.FormV} {H : FinPlace E → ℂ[X]}
     {S : GalRep ℓ E n},
@@ -754,8 +767,15 @@ def IsMainSummand (ramifiedPlaces chosenPlaces : Set (FinPlace E))
 /-- The main-summand trace criterion for the level and weights of the admissible data. -/
 abbrev AdmissibleMainSummand {P : Parameters} {D : Data P} (O : DescentPair D.E r n)
     (z : FinPlace D.E → ℕ → ℂ) (R : GalRep ℓ D.E r) : Prop :=
-  IsMainSummand (placesAboveM D) {w | D.IsChosen w} D.levelPrime D.chosenGroupOrder
-    D.r D.t D.m D.k D.halfGap D.liftWeight O z R
+  IsMainSummand (placesAboveM D) ⟨D.levelPrime, {w | D.IsChosen w}⟩ D.chosenGroupOrder
+    ⟨D.r, D.t, D.m, D.k⟩ ⟨D.halfGap, D.liftWeight⟩ O z R
+
+/-- Local conditions for a descent pair and labels at the specified level and rank bounds. -/
+abbrev LiftLevel.IsLiftSetting (level : LiftLevel E) (ranks : LiftRankBounds)
+    (ω : (w : FinPlace E) → MulChar (ResField w) ℂ)
+    (O : DescentPair E r n) (c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X])
+    (L : LevelPlaces E) (ψ : (w : FinPlace E) → MulChar (ResField w) ℂ) : Prop :=
+  New.Selmer.IsLiftSetting level.levelPrime level.chosenPlaces ω ranks.m ranks.r ranks.t O c L ψ
 
 end MainSummandTraces
 
@@ -798,10 +818,19 @@ lemma IsLiftSetting.card_le (hc : AdmissibleLiftSetting O c ϑ) : card n ≤ 2 *
 place `O.chosenPlace i` of the descent pair is chosen in the sense of `New.Data.IsChosen`. -/
 lemma IsLiftSetting.isChosen_chosenPlace (hc : AdmissibleLiftSetting O c ϑ) (i : O.ChosenIndex) :
     D.IsChosen (O.chosenPlace i) := by
-  have hmem : O.chosenPlace i ∈ {w | D.IsChosen w} := by
-    rw [← hc.chosenPlaces_eq]
-    exact Set.mem_range_self i
-  exact hmem
+  exact hc.chosenPlace_mem i
+
+end Labels
+
+end AptTuples
+
+section LabelIdempotents
+
+open Fintype GaloisRep Gf Module.End LinearMap Polynomial
+
+variable {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E]
+  {r n : Type} [Fintype r] [DecidableEq r] [Fintype n]
+  {O : DescentPair E r n} {c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]}
 
 open scoped Classical in
 /-- The idempotent `typeProjection O c`, by which the tuple of labels `c` acts on the forms on the
@@ -809,14 +838,14 @@ space `V` of the descent pair `O`, is self-adjoint. -/
 lemma IsLiftSetting.isSymmetric_typeProjection [DecidableEq n] : (typeProjection O c).IsSymmetric :=
   O.innerAt_groupAlgAction (isCentralProj_tupleIdem c) _
 
+omit [WeilData E] in
 open scoped Classical in
 /-- The idempotent `typeProjection O c` fixes every form `y` in its range. -/
 lemma IsLiftSetting.typeProjection_eq_self_of_mem_range [DecidableEq n] {y : O.FormV}
     (hy : y ∈ (typeProjection O c).range) : typeProjection O c y = y :=
   (LinearMap.IsIdempotentElem.mem_range_iff ((isCentralProj_tupleIdem c).1.map _)).1 hy
 
-end Labels
-
+omit [WeilData E] in
 /-- Let `c` be a tuple of polynomials over the residue fields at the chosen places of the descent
 pair `O`, and `typeProjection O c` the idempotent by which the tensor product of their label
 idempotents (`New.tupleIdem`) acts on the forms on `V`. Let `w` be a split place such that neither
@@ -824,9 +853,9 @@ idempotents (`New.tupleIdem`) acts on the forms on `V`. Let `w` be a split place
 `typeProjection O c` is stable under the Hecke polynomial at `w` evaluated at `x`, the operator
 `∑_{i ≤ card n} (-x) ^ i q ^ (i (i - 1) / 2) T_{w,i}`, with `q` the norm of `w` and `T_{w,i}` the
 Hecke operators at `w`. -/
-lemma IsLiftSetting.range_typeProjection_mem_invtSubmodule {O : DescentPair D.E r n}
+lemma IsLiftSetting.range_typeProjection_mem_invtSubmodule {O : DescentPair E r n}
     {c : (i : O.ChosenIndex) → Polynomial (ResField (O.chosenPlace i))} [DecidableEq n]
-    {w : FinPlace D.E} (hw : star w ≠ w) (hw_places : w ∉ O.places.conjClosure) (x : ℂ) :
+    {w : FinPlace E} (hw : star w ≠ w) (hw_places : w ∉ O.places.conjClosure) (x : ℂ) :
     (typeProjection O c).range ∈ (O.heckePolyOnForms hw hw_places x).invtSubmodule := by
   -- It suffices that the action of each group element `g` on forms commutes with the Hecke
   -- polynomial. Up to a scalar it is translation by an element that is trivial at `w` and `star w`;
@@ -835,14 +864,14 @@ lemma IsLiftSetting.range_typeProjection_mem_invtSubmodule {O : DescentPair D.E 
   refine O.range_groupAlgAction_mem_invtSubmodule fun g ↦ LinearMap.ext fun y ↦ Subtype.ext ?_
   have h_off : ↑(liftResidue (firstBlockHom O.toLevelPlaces O.incl g)) ∈ trivialOn n {w} := by
     grind [liftResidue, mem_trivialOn, mem_supportedOn]
-  have h_comm (u : Gf D.E n) (hu : u ∈ supportedOn n {w}) :
+  have h_comm (u : Gf E n) (hu : u ∈ supportedOn n {w}) :
       Commute u ↑(liftResidue (firstBlockHom O.toLevelPlaces O.incl g)) :=
     commute_supportedOn_trivialOn hu h_off
   -- The action of `g` is a scalar multiple of this translation, so both pass through the operator.
   refine (map_smul ..).trans (congrArg _ (map_heckePolyOp (algFormRep _ _ _) x fun u hu ↦ ?_).symm)
   rw [← mul_apply, ← (h_comm u hu).map, mul_apply]
 
-end AptTuples
+end LabelIdempotents
 
 end New.Selmer
 

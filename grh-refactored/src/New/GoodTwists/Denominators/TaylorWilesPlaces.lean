@@ -118,15 +118,15 @@ lemma exists_cyclotomicGenerator_pow_sub_one_dvd {P : Parameters} (D : Data P) (
 
 /-- The system `x` (an isotypic space of forms for the descent pair `O`) is a weak lift: at every
 Galois element the characteristic polynomial of its normalised representation has the root `1`. -/
-def IsWeakLift {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {r n : Type}
-    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] (O : DescentPair D.E r n)
-    (x : Isotypic (stdSpace D.E n) (O.columnCount, O.detExp)) : Prop :=
-  ∀ g : AbsGal D, (normalisedRep O x.galRep g).val.charpoly.IsRoot 1
+def IsWeakLift {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E] {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {r n : Type}
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] (O : DescentPair E r n)
+    (x : Isotypic (stdSpace E n) (O.columnCount, O.detExp)) : Prop :=
+  ∀ g : Gal(Ω/E), (normalisedRep O x.galRep g).val.charpoly.IsRoot 1
 
 /-- The form `v` of the descent pair `O` is a nonzero form of the isotypic space `x`. -/
-structure IsNonzeroIn {P : Parameters} {D : Data P} {r n : Type} [Fintype r] [DecidableEq r]
-    [Fintype n] [DecidableEq n] {O : DescentPair D.E r n} (v : O.FormV)
-    (x : Isotypic (stdSpace D.E n) (O.columnCount, O.detExp)) : Prop where
+structure IsNonzeroIn {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E] {r n : Type} [Fintype r] [DecidableEq r]
+    [Fintype n] [DecidableEq n] {O : DescentPair E r n} (v : O.FormV)
+    (x : Isotypic (stdSpace E n) (O.columnCount, O.detExp)) : Prop where
   /-- The algebraic form `v.toSmoothForm` of `v` lies in `x`. -/
   mem : v.toSmoothForm ∈ x.val
   /-- The algebraic form `v.toSmoothForm` of `v` is not zero. -/
@@ -145,27 +145,27 @@ abbrev IsLiftWithTwistedLattice {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePr
     AdmissibleMainSummandLike (n := r) D O.rankDiff wt R ∧
     HasLiftTrace ϑ.invAvatar R O.rankDiff (normalisedRep O x.galRep) ∧
     ∃ (γ : Gal(Ω/D.E)) (y : intQpBar ℓ), HasTwistedLattice ϑ.invAvatar R γ y ∧
-      (x = x₀ → HasDivisibleSelmerLengthLe ϑ.invAvatar R ϑ.Q γ y sel)
+      (x = x₀ → HasDivisibleSelmerLengthLe (placesAboveM D) ϑ.invAvatar R ϑ.Q γ y sel)
 
 
 /-- Let `ϑ` be an auxiliary twist of the data `D`, with ramification at most `ram` (`IsAuxTwist`):
-the places of `ϑ.Q` and their conjugates avoid `badPlaces D ℓ`, and `ϑ.invAvatar`, the `ℓ`-adic
+the places of `ϑ.Q` and their conjugates avoid `admissibleBadPlaces D ℓ`, and `ϑ.invAvatar`, the `ℓ`-adic
 Galois character of `ϑ⁻¹`, is anticyclotomic with modulus `ϑ.Q`. Then `ϑ.invAvatar` kills the
 inertia groups at the places in `placesAboveM D`, those above the two primes `D.levelPrime i`. -/
 lemma invAvatar_eq_one_of_mem_inertiaAbove {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
     [PadicIso ℓ] {ϑ : D.Twist} {ram : ENNReal}
-    (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar ram) {γ : AbsGal D}
+    (hϑ : IsAuxTwist (admissibleBadPlaces D ℓ) ϑ.Q ϑ.invAvatar ram) {γ : AbsGal D}
     (hγ : γ ∈ inertiaAbove (placesAboveM D)) : ϑ.invAvatar γ = 1 := by
   obtain ⟨v, hv, h_inertia⟩ := hγ
-  obtain ⟨h_aux : IsAuxiliary (badPlaces D ℓ) ϑ.Q,
+  obtain ⟨h_aux : IsAuxiliary (admissibleBadPlaces D ℓ) ϑ.Q,
     h_anti : IsFromU1 (placesDividing D.E ℓ) ϑ.Q ϑ.invAvatar, -⟩ := hϑ
   -- The place `v` is bad, and neither a place of an auxiliary set nor its conjugate is.
-  have h_bad : v ∈ badPlaces D ℓ := placesDividing_union_subset_badPlaces D ℓ (.inr hv)
+  have h_bad : v ∈ admissibleBadPlaces D ℓ := placesDividing_union_subset_admissibleBadPlaces D ℓ (.inr hv)
   have h_off : v ∉ Set.conjClosure (ϑ.Q : Set (FinPlace D.E)) := by
     rintro (h_mem | h_mem_star)
-    · obtain ⟨h_notMem : v ∉ badPlaces D ℓ, -⟩ := h_aux v h_mem
+    · obtain ⟨h_notMem : v ∉ admissibleBadPlaces D ℓ, -⟩ := h_aux v h_mem
       exact h_notMem h_bad
-    · obtain ⟨-, -, -, h_notMem : star (star v) ∉ badPlaces D ℓ⟩ := h_aux (star v) h_mem_star
+    · obtain ⟨-, -, -, h_notMem : star (star v) ∉ admissibleBadPlaces D ℓ⟩ := h_aux (star v) h_mem_star
       exact h_notMem (by rwa [star_star])
   exact h_anti.eq_one_of_mem_inertiaAbove γ ⟨v, h_off, h_inertia⟩
 
@@ -174,7 +174,7 @@ Hecke eigenspaces of level `![]`, have normalised Galois representations with in
 characteristic polynomials. Let `R` be a row of weights `wt` (`IsMainSummandLike`). For every `ν`
 and `g` there is `δ` with trivial cyclotomic character such that, along the filter `mostFrobeniiAt`
 at `δ ^ ℓ ^ ν * g`, a place `y.place` with Frobenius `y.frob` satisfies: (a) the place avoids
-`badPlaces D ℓ` and is off the base level; (b) if the system `x` is a weak lift and its polynomial
+`admissibleBadPlaces D ℓ` and is off the base level; (b) if the system `x` is a weak lift and its polynomial
 at the Frobenius is congruent to `∏ (X - cyclotomicInv φ ^ i)`, `φ = y.frob`, `i < O.rankDiff`,
 times some `S` with `1 ≤ ‖S 1‖`, then its Hecke polynomial at the place, with the variable rescaled
 by `normalizingAvatar O φ` read in `ℂ` by the fixed isomorphism `ιℓ`, is the chain `∏ (X - q ^ i)`,
@@ -185,7 +185,7 @@ lemma exists_eventually_hasRootChain_mostFrobeniiAt {P : Parameters} {D : Data P
     [ThePrime ℓ]
     [PadicIso ℓ] {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] [Nonempty n]
     {O : DescentPair D.E r n} {ϑ : D.Twist} {ram : ENNReal}
-    (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar ram)
+    (hϑ : IsAuxTwist (admissibleBadPlaces D ℓ) ϑ.Q ϑ.invAvatar ram)
     (B : BaseLevel (stdSpace D.E n) (O.columnCount, O.detExp) D.chosenGroupOrder)
     (h_int : ∀ (x : B.Eigensystem ![]) (g : Gal(Ω/D.E)) (i : ℕ),
       ‖(normalisedRep O x.val.galRep g).val.charpoly.coeff i‖ ≤ 1)
@@ -194,7 +194,7 @@ lemma exists_eventually_hasRootChain_mostFrobeniiAt {P : Parameters} {D : Data P
     ∃ δ : Gal(Ω/D.E), cyclotomicChar Ω ℓ δ = 1 ∧
       ∀ᶠ y : FrobeniusDatum D.E in mostFrobeniiAt D.E (δ ^ ℓ ^ ν * g),
         -- (a)
-        y.place ∉ badPlaces D ℓ ∧
+        y.place ∉ admissibleBadPlaces D ℓ ∧
         B.IsOffLevel ![] y.place ∧
         -- (b)
         (∀ x : B.Eigensystem ![], IsWeakLift O x.val →
@@ -232,8 +232,8 @@ lemma exists_eventually_hasRootChain_mostFrobeniiAt {P : Parameters} {D : Data P
     eventually_rootAvoidingIndex_spec hT_cont _ hT_scale (hy ν)
   let F : Filter (FrobeniusDatum D.E) := mostFrobeniiAt D.E ((γ ^ i) ^ ℓ ^ ν * g)
   have hF : F ≤ mostFrobenii D.E := inf_le_left
-  have h_good : ∀ᶠ z : FrobeniusDatum D.E in F, z.place ∉ badPlaces D ℓ :=
-    hF (eventually_mostFrobenii (badPlaces D ℓ).eventually_cofinite_notMem fun _ hz ↦ hz)
+  have h_good : ∀ᶠ z : FrobeniusDatum D.E in F, z.place ∉ admissibleBadPlaces D ℓ :=
+    hF (eventually_mostFrobenii (admissibleBadPlaces D ℓ).eventually_cofinite_notMem fun _ hz ↦ hz)
   have h_offLevel : ∀ᶠ z : FrobeniusDatum D.E in F, B.IsOffLevel ![] z.place :=
     hF (eventually_mostFrobenii B.eventually_isOffLevel fun _ hz ↦ hz)
   have h_away : ∀ᶠ z : FrobeniusDatum D.E in F, 1 ≤ ‖(T z.frob).charpoly.eval 1‖ :=
@@ -257,7 +257,7 @@ places `Q` of norm `1` modulo `ℓ ^ ν`, indexed by `J`, satisfy: (a) they form
 generator `g₁⁻¹` (`IsPrimeTriangle`): the Frobenius elements of exponent `e` and finitely many test
 points detect the Galois cohomology classes of twist `-e` unramified off `ℓ`, the powers `u ^ e`
 being separated up to `ℓ ^ (D.halfGap * h)`, with total loss `D.halfGap ^ 22 * h`; (b) they avoid
-`badPlaces D ℓ` and are off the base level, so are unramified for the forms of `B`; (c) for every
+`admissibleBadPlaces D ℓ` and are off the base level, so are unramified for the forms of `B`; (c) for every
 weak lift `x` of base level congruent to `x₀`, the Hecke polynomial at the place of index `j` and
 norm `q`, with the variable rescaled by the normalising character, is the chain `∏ (X - q ^ i)`,
 `i < O.rankDiff`, times a divisor of an integral `e j` that has value `1` at `1` and does not depend
@@ -266,7 +266,7 @@ lemma exists_taylorWilesPlaces_hasRootChain {P : Parameters} {D : Data P} {ℓ :
     [PadicIso ℓ] {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] [Nonempty n]
     {O : DescentPair D.E r n} {ϑ : D.Twist}
     {c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]} (hc : AdmissibleLiftSetting O c ϑ)
-    {ram : ENNReal} (hϑ : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar ram)
+    {ram : ENNReal} (hϑ : IsAuxTwist (admissibleBadPlaces D ℓ) ϑ.Q ϑ.invAvatar ram)
     (B : BaseLevel (stdSpace D.E n) (O.columnCount, O.detExp) D.chosenGroupOrder)
     (h_int : ∀ (x : B.Eigensystem ![]) (g : Gal(Ω/D.E)) (i : ℕ),
       ‖(normalisedRep O x.val.galRep g).val.charpoly.coeff i‖ ≤ 1)
@@ -284,7 +284,7 @@ lemma exists_taylorWilesPlaces_hasRootChain {P : Parameters} {D : Data P} {ℓ :
         (fun j : J ↦ (Q.frobData j).frob) g₁⁻¹ O.rankDiff exponent (D.halfGap * h)
         (D.halfGap ^ 22 * h) ∧
       -- (b)
-      (∀ j : J, Q.place j ∉ badPlaces D ℓ) ∧
+      (∀ j : J, Q.place j ∉ admissibleBadPlaces D ℓ) ∧
       (∀ j : J, B.IsOffLevel ![] (Q.place j)) ∧
       -- (c)
       ∃ e : J → EllAdicIntegers[X], (∀ j : J, (e j).eval 1 = 1) ∧
@@ -308,7 +308,7 @@ lemma exists_taylorWilesPlaces_hasRootChain {P : Parameters} {D : Data P} {ℓ :
   let HasShape (x : B.Eigensystem ![]) (y : FrobeniusDatum D.E) (e : EllAdicIntegers[X]) : Prop :=
     HasRootChain (x.val.heckePolyAt y.place) (e.map (algebraMap EllAdicIntegers ℂ)) y.place.q
       (ιℓ.symm (normalizingAvatar O y.frob).val)⁻¹ O.rankDiff
-  let W : Set (FrobeniusDatum D.E) := {y | y.place ∉ badPlaces D ℓ ∧ B.IsOffLevel ![] y.place ∧
+  let W : Set (FrobeniusDatum D.E) := {y | y.place ∉ admissibleBadPlaces D ℓ ∧ B.IsOffLevel ![] y.place ∧
     (∀ x : B.Eigensystem ![], IsWeakLift O x.val → ∀ S : (PadicAlgCl ℓ)[X], 1 ≤ ‖S.eval 1‖ →
       (∀ k : ℕ, ‖(χ x y.frob).coeff k - (S * chain y.frob).coeff k‖ < 1) →
       ∃ e : EllAdicIntegers[X], HasShape x y e ∧ e.eval 1 = 1) ∧
@@ -333,7 +333,7 @@ lemma exists_taylorWilesPlaces_hasRootChain {P : Parameters} {D : Data P} {ℓ :
   have hx₀ (g : AbsGal D) : χ x₀ g = twisted g * chain g := by
     refine charpoly_eq_mul_of_trace_pow_add _ _ _ fun k ↦ ?_
     simpa [_root_.smul_pow, pow_right_comm] using h_trace (g ^ k)
-  have h_good (j : J) : Q.place j ∉ badPlaces D ℓ := by
+  have h_good (j : J) : Q.place j ∉ admissibleBadPlaces D ℓ := by
     obtain ⟨h_notMem, -⟩ := hQ j
     exact h_notMem
   have h_offLevel (j : J) : B.IsOffLevel ![] (Q.place j) := by

@@ -1,9 +1,8 @@
 module
 
-public import New.PoincareMap.NearIsometry.ReductionNearIsometry
+public import New.BesselPoincare.NearIsometry
 public import New.Spanning.SecondMoment.SpanningTheorem
-public import New.PoincareMap.NearIsometry.SecondMomentNearIsometry
-public import New.Spanning.Abstract.FewTranslates
+public import New.MainInequality.LinearAlgebra.FewTranslates
 public import New.AutomorphicForm.RamifiedSourceForms.RamificationProjection
 public import New.YoungDiagram.LiftIndicesAndLabels
 public import New.AutomorphicForm.Levels.SourceLevel

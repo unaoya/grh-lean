@@ -43,7 +43,7 @@ row, the exponents below are built from the following numbers.
 * `New.Data.IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow`: this power keeps the integral
   source forms and is onto modulo `p ^ j_p` up to a small colength.
 * `New.Data.localSourceModule_spec`: the explicit local source module has colength dividing
-  `p ^ localSourceExponent p` and gives the valuation bound `gain p - allowedLoss p` on its
+  `p ^ localSourceColengthExponent p` and gives the valuation bound `gain p - allowedLoss p` on its
   ramified source forms.
 
 Notions from other files:
@@ -85,8 +85,9 @@ namespace New.Data
 open scoped Classical in
 /-- The exponent of `p` in the colength bound for `localSourceModule`. It is
 `⌊loss p * dim(SourceForm)⌋₊` at small exceptional non-split primes, `upIntegralExponent` at
-`N`, and zero otherwise. -/
-noncomputable def localSourceExponent {P : Parameters} (D : Data P) (p : ℕ) : ℕ :=
+`N`, and zero otherwise.
+The former name `localSourceExponent` referred to the local source module whose colength is bounded. -/
+noncomputable def localSourceColengthExponent {P : Parameters} (D : Data P) (p : ℕ) : ℕ :=
   if p ∈ D.smallNonsplitPrimes then
     if D.IsExceptional p then ⌊D.loss p * finrank ℂ D.SourceForm⌋₊ else 0
   else if p = D.N then D.upIntegralExponent else 0
@@ -107,13 +108,13 @@ noncomputable def localSourceModule {P : Parameters} (D : Data P) (p : ℕ) [hp 
     | _, rfl, _, _ => D.UpIntegralForm.comap (D.SourceForm.subtype.restrictScalars embValRing)
   else D.IntegralSourceForm
 
-/-- Let `l = localSourceExponent p` and `S = localSourceModule p`. The exponent satisfies
+/-- Let `l = localSourceColengthExponent p` and `S = localSourceModule p`. The exponent satisfies
 `l ≤ allowedLoss p * dim(SourceForm)` and `ColengthDvd IntegralSourceForm S (p ^ l)`.
 For each twist of level prime to `p` and each chain datum, the composite lift of a ramified source
 form in `S` has valuation at least `gain p - allowedLoss p`. -/
 theorem localSourceModule_spec {P : Parameters} {D : Data P} {p : ℕ}
     [hp : Fact p.Prime] [PadicPlace p] :
-    let l := D.localSourceExponent p
+    let l := D.localSourceColengthExponent p
     let S := D.localSourceModule p
     l ≤ D.allowedLoss p * finrank ℂ D.SourceForm ∧
     ColengthDvd D.IntegralSourceForm S (p ^ l) ∧
@@ -132,7 +133,7 @@ theorem localSourceModule_spec {P : Parameters} {D : Data P} {p : ℕ}
     tauto
   obtain ⟨h_mem, hN⟩ | ⟨h_mem, h_exc⟩ | ⟨h_mem, h_exc⟩ | ⟨h_mem, hN⟩ := h_cases
   · -- `p ≠ N` is split or at least `x₁`, so it differs from `d` and has no gain.
-    simp only [allowedLoss, localSourceExponent, localSourceModule, h_mem, hN, ite_false, dite_false]
+    simp only [allowedLoss, localSourceColengthExponent, localSourceModule, h_mem, hN, ite_false, dite_false]
     have hd : p ≠ P.d := by
       rintro rfl
       exact h_mem (mem_smallNonsplitPrimes_iff_isSmallNonsplit.2
@@ -143,7 +144,7 @@ theorem localSourceModule_spec {P : Parameters} {D : Data P} {p : ℕ}
       rpow_zero]
     exact hΨ'.gaugeLe_restrictedChain_one hQ hφ hN hd
   · -- `p < x₁` is not exceptional: the loss pays for the collisions on all integral source forms.
-    simp only [allowedLoss, localSourceExponent, localSourceModule, h_mem, h_exc, ite_true, ite_false, dite_true, dite_false]
+    simp only [allowedLoss, localSourceColengthExponent, localSourceModule, h_mem, h_exc, ite_true, ite_false, dite_true, dite_false]
     have h_nonsplit : D.IsSmallNonsplit p := mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 h_mem
     have h_paid : D.m * D.collisionSum p ∅ ≤ D.loss p :=
       mul_collisionSum_le_loss h_nonsplit h_exc
@@ -154,7 +155,7 @@ theorem localSourceModule_spec {P : Parameters} {D : Data P} {p : ℕ}
     exact (hΨ'.gaugeLe_restrictedChain_collisionSum hQ hφ h_nonsplit).rpow_mono (by linarith)
   · -- `p < x₁` is exceptional: for a full mark `Λ` with operator `Y`, the module is
     -- `Y ^ m M + p ^ j_p M`, where `M` is the module of integral source forms.
-    simp only [allowedLoss, localSourceExponent, localSourceModule, h_mem, h_exc, ite_true, dite_true]
+    simp only [allowedLoss, localSourceColengthExponent, localSourceModule, h_mem, h_exc, ite_true, dite_true]
     let Λ := D.fullMark (p := p)
     have hΛ : D.IsFullMark Λ :=
       D.fullMark_spec (mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 h_mem).1 h_exc
@@ -171,7 +172,7 @@ theorem localSourceModule_spec {P : Parameters} {D : Data P} {p : ℕ}
   · -- `p = N`: the module consists of the source forms in `UpIntegralForm`, and `x₁ ≤ N` makes the
     -- gain zero.
     subst hN
-    simp only [localSourceModule, localSourceExponent, allowedLoss, h_mem, ite_false,
+    simp only [localSourceModule, localSourceColengthExponent, allowedLoss, h_mem, ite_false,
       ite_true, ↓reduceDIte]
     have h_size : 0 ≤ D.m * D.f * D.b := (HasLogBound.pos D).le
     let l := D.upIntegralExponent

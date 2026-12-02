@@ -14,9 +14,9 @@ matrix is primitive (`New.IsPrimitiveMatrix O`) if it is integral with an integr
 
 * `New.Exchange.areMatched_blockDeterminantFns`: the block determinant functions `New.Exchange.blockDeterminantRowFn` and
   `New.Exchange.blockDeterminantColFn` are matched functions.
-* `New.Exchange.localSection χ y`: a linear functional that is the sum of χ(det g) Ψ(y g) over
-  representatives g of GL_b(F)/GL_b(O) (`New.Exchange.IsCommonCosetRep`,
-  `New.Exchange.commonCosetSum_eq_sum`) when that sum is finite;
+* `New.Exchange.localSection χ y`: the sum of χ(det g) Ψ(y g) over representatives g of
+  GL_b(F)/GL_b(O). It is linear on Schwartz–Bruhat functions supported on matrices with a left
+  inverse when y has a left inverse (`New.Exchange.finite_support_cosetEval`);
   `New.Exchange.primitiveCosetSection_spec` computes it for Ψ with primitive support.
 * `New.Exchange.sameSectionPairs`: the pairs (Φ, Ψ) of Schwartz–Bruhat functions, Φ(x) zero unless xᵀ has a
   left inverse and Ψ(y) zero unless y has one, such that the section of y ↦ Φ(yᵀ) at x_kᵀ is χ(det
@@ -130,207 +130,10 @@ end BlockPartners
 
 namespace New.Exchange
 
-open Matrix schwartzBruhat SemilocalField Finsupp
+open Matrix schwartzBruhat SemilocalField
 
 variable {F : Type} [SemilocalField F]
   {a b n : Type} [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] [Fintype n] [DecidableEq n]
-
-/-- On the complex functions on a type `ι` there is a linear functional equal to `f ↦ ∑ i, f i` on
-the functions with finitely many nonzero values. -/
-lemma exists_linearMap_eq_sum (ι : Type*) :
-    ∃ ℓ : (ι → ℂ) →ₗ[ℂ] ℂ,
-      ∀ (t : Finset ι) (f : ι → ℂ), (∀ i : ι, f i ≠ 0 → i ∈ t) → ℓ f = ∑ i ∈ t, f i := by
-  -- Extend the sum of all values from finitely supported functions to all functions.
-  obtain ⟨ℓ, hℓ⟩ : ∃ ℓ : (ι → ℂ) →ₗ[ℂ] ℂ, ℓ ∘ₗ lcoeFun = linearCombination ℂ 1 :=
-    lcoeFun.dualMap_surjective_of_injective DFunLike.coe_injective (linearCombination ℂ 1)
-  refine ⟨ℓ, fun t f hf ↦ ?_⟩
-  simpa [linearCombination_onFinset] using LinearMap.congr_fun hℓ (onFinset t f hf)
-
-variable (n) in
-/-- Let `O` be the ring of integers of the semilocal field `F` (`SemilocalField.O`), and `intGL b O`
-the subgroup `GL_b(O)` of `GL_b(F)`. The matrices `r q` represent the cosets `q` in
-`GL_b(F)/GL_b(O)`, and each `n × b` matrix `y` with a left inverse has `y * r q` primitive (entries
-in `O`, with a left inverse over `O`) for exactly one `q`, and likewise `y * (r q)⁻¹`. -/
-structure IsCommonCosetRep (r : GL b F ⧸ intGL b (O : Subring F) → GL b F) : Prop where
-  /-- `r q` lies in the coset `q`. -/
-  coe_eq (q : GL b F ⧸ intGL b O) : (r q : GL b F ⧸ intGL b O) = q
-  /-- If `y` has a left inverse, exactly one representative makes `y * r q` primitive. -/
-  existsUnique_mul (y : Matrix n b F) (hy : HasLeftInv y) :
-    ∃! q : GL b F ⧸ intGL b O, IsPrimitiveMatrix O (y * (r q).val)
-  /-- If `y` has a left inverse, exactly one representative makes `y * (r q)⁻¹` primitive. -/
-  existsUnique_mul_inv (y : Matrix n b F) (hy : HasLeftInv y) :
-    ∃! q : GL b F ⧸ intGL b O, IsPrimitiveMatrix O (y * (r q).val⁻¹)
-
-variable (F b n) in
-/-- For a semilocal field `F` with ring of integers `O` there are representatives `r q` of the
-cosets `q` in `GL_b(F)/GL_b(O)` such that, for every `n × b` matrix `y` with a left inverse, exactly
-one `q` makes `y * r q` primitive and exactly one makes `y * (r q)⁻¹` primitive
-(`IsCommonCosetRep n r`). -/
-lemma exists_isCommonCosetRep : ∃ r : GL b F ⧸ intGL b O → GL b F, IsCommonCosetRep n r := by
-  -- Each left coset has a symmetric representative `r q` (`exists_invTransposeGL_inv_eq`). On
-  -- these, inversion agrees with the inverse transpose `invTransposeGL`, which permutes the left
-  -- cosets.
-  have exists_symm (q : GL b F ⧸ intGL b O) :
-      ∃ g : GL b F, (g : GL b F ⧸ intGL b O) = q ∧ (invTransposeGL g)⁻¹ = g := by
-    obtain ⟨k, hk, h_symm⟩ :
-        ∃ k ∈ intGL b O, invTransposeGL q.out⁻¹ = invTransposeGL k * q.out * k :=
-      exists_invTransposeGL_inv_eq isValuationPair q.out
-    refine ⟨q.out * k, by simp [hk], ?_⟩
-    rw [map_mul, _root_.mul_inv_rev, ← map_inv _ q.out, h_symm, mul_assoc, inv_mul_cancel_left]
-  choose r r_mk r_symm using exists_symm
-  -- Some `y * u` is primitive, and then `y * g` is primitive exactly for `g` in the coset of `u`.
-  have exists_coset (y : Matrix n b F) (hy : HasLeftInv y) : ∃ u : GL b F, ∀ g : GL b F,
-      IsPrimitiveMatrix O (y * g.val) ↔ u⁻¹ * g ∈ intGL b O := by
-    obtain ⟨u, -, hu⟩ := isValuationPair.exists_isPrimitiveMatrix_mul hy
-    refine ⟨u, fun g ↦ ?_⟩
-    simpa [y.mul_assoc] using hu.mul_iff.trans (isPrimitiveMatrix_iff_mem_intGL (u⁻¹ * g))
-  refine ⟨r, r_mk, fun y hy ↦ ?_, fun y hy ↦ ?_⟩
-  · obtain ⟨u, prim_iff⟩ := exists_coset y hy
-    have mul_iff (q : GL b F ⧸ intGL b O) : IsPrimitiveMatrix O (y * (r q).val) ↔ q = ↑u := by
-      rw [prim_iff, ← QuotientGroup.eq, r_mk, eq_comm]
-    simp only [mul_iff, existsUnique_eq]
-  · -- Apply `invTransposeGL` to `u⁻¹ * (r q)⁻¹`: the condition says that `r q` lies in the coset
-    -- of `invTransposeGL u`.
-    obtain ⟨u, prim_iff⟩ := exists_coset y hy
-    have mul_inv_iff (q : GL b F ⧸ intGL b O) :
-        IsPrimitiveMatrix O (y * (r q).val⁻¹) ↔ q = ↑(invTransposeGL u) := by
-      rw [← coe_units_inv, prim_iff, ← invTransposeGL_mem_intGL, map_mul, map_inv, map_inv, r_symm,
-        ← QuotientGroup.eq, r_mk, eq_comm]
-    simp only [mul_inv_iff, existsUnique_eq]
-
-variable (F b n) in
-/-- The representatives satisfying the two primitive-matrix tests. -/
-def commonCosetRep : GL b F ⧸ intGL b O → GL b F :=
-  (exists_isCommonCosetRep F b n).choose
-
-variable (F b n) in
-/-- Extend summation to all functions on the quotient and evaluate at `commonCosetRep`. -/
-def commonCosetSum : (GL b F → ℂ) →ₗ[ℂ] ℂ :=
-  (exists_linearMap_eq_sum (GL b F ⧸ intGL b O)).choose ∘ₗ
-    LinearMap.funLeft ℂ ℂ (commonCosetRep F b n)
-
-/-- `commonCosetSum f` is the sum of the values of `f` at the representatives, when the nonzero
-values are indexed by a finite set `t` of cosets. -/
-lemma commonCosetSum_eq_sum (f : GL b F → ℂ) (t : Finset (GL b F ⧸ intGL b O))
-    (ht : ∀ q : GL b F ⧸ intGL b O, f (commonCosetRep F b n q) ≠ 0 → q ∈ t) :
-    commonCosetSum F b n f = ∑ q ∈ t, f (commonCosetRep F b n q) :=
-  (exists_linearMap_eq_sum _).choose_spec t (fun q ↦ f (commonCosetRep F b n q)) ht
-
-/-- The chosen matrices `commonCosetRep` represent the cosets of `GL_b(O)` in `GL_b(F)`. For each
-`n × b` matrix `y` with a left inverse, exactly one of them, `r`, makes `y * r` primitive, and
-exactly one makes `y * r⁻¹` primitive (`IsCommonCosetRep`). -/
-lemma isCommonCosetRep_commonCosetRep : IsCommonCosetRep n (commonCosetRep F b n) :=
-  (exists_isCommonCosetRep F b n).choose_spec
-
-/-- For `y` with a left inverse, exactly one of the chosen coset representatives `r` makes `y * r`
-primitive (integral with an integral left inverse). -/
-lemma existsUnique_isPrimitiveMatrix_mul_commonCosetRep {y : Matrix n b F} (hy : HasLeftInv y) :
-    ∃! q : GL b F ⧸ intGL b O, IsPrimitiveMatrix O (y * (commonCosetRep F b n q).val) :=
-  isCommonCosetRep_commonCosetRep.existsUnique_mul y hy
-
-/-- For `y` with a left inverse (`HasLeftInv y`), exactly one coset `q` of `GL b O` in `GL b F`
-makes `y * (commonCosetRep F b n q)⁻¹` primitive (entries in `O`, with a left inverse that has
-entries in `O`). -/
-lemma existsUnique_isPrimitiveMatrix_mul_inv_commonCosetRep {y : Matrix n b F} (hy : HasLeftInv y) :
-    ∃! q : GL b F ⧸ intGL b O, IsPrimitiveMatrix O (y * (commonCosetRep F b n q).val⁻¹) :=
-  isCommonCosetRep_commonCosetRep.existsUnique_mul_inv y hy
-
-/-- For a character `χ` of `F` and an `n × b` matrix `y`, the section at `y` is the functional
-sending `Ψ` to `commonCosetSum` of `g ↦ χ (det g) * Ψ (y * g)` on `GL b F`, that is, to the sum of
-this function over representatives of `GL_b(F)/GL_b(O)` when the sum is finite
-(`localSection_eq_sum`). -/
-def localSection (χ : MulChar F ℂ) (y : Matrix n b F) : (Matrix n b F → ℂ) →ₗ[ℂ] ℂ :=
-  commonCosetSum F b n ∘ₗ LinearMap.mulLeft ℂ (fun g : GL b F ↦ χ g.val.det) ∘ₗ
-    LinearMap.funLeft ℂ ℂ fun g : GL b F ↦ y * g.val
-
-/-- The section of `Ψ` at `y` is the sum of `χ (det r) * Ψ (y * r)` over the chosen matrices `r`
-indexed by `GL_b(F)/GL_b(O)` (`commonCosetRep`), when the indices with `Ψ (y * r) ≠ 0` lie in a
-finite set `t`. -/
-lemma localSection_eq_sum (χ : MulChar F ℂ) (y : Matrix n b F) (Ψ : Matrix n b F → ℂ)
-    (t : Finset (GL b F ⧸ intGL b O))
-    (ht : ∀ q : GL b F ⧸ intGL b O, Ψ (y * (commonCosetRep F b n q).val) ≠ 0 → q ∈ t) :
-    localSection χ y Ψ =
-      ∑ q ∈ t, χ (commonCosetRep F b n q).val.det * Ψ (y * (commonCosetRep F b n q).val) :=
-  commonCosetSum_eq_sum (fun g : GL b F ↦ χ g.val.det * Ψ (y * g.val)) t fun q hq ↦
-    ht q (right_ne_zero_of_mul hq)
-
-/-- Same-section pairs (compare matched functions, `AreMatched`): pairs `(Φ, Ψ)` of
-Schwartz–Bruhat functions, on the matrices `x` such that `xᵀ` has a left inverse and on the matrices
-with a left inverse, such that for every `k` the section of `y ↦ Φ yᵀ` at `(invLastRows e k)ᵀ` is
-`χ (det k)` times the section of `Ψ` at `firstCols e k` (`mem_sameSectionPairs_iff`). -/
-def sameSectionPairs (χ : MulChar F ℂ) (e : b ⊕ a ≃ n) :
-    Submodule ℂ ((Matrix a n F → ℂ) × (Matrix n b F → ℂ)) :=
-  Submodule.prod (schwartzBruhat fun x : Matrix a n F ↦ HasLeftInv xᵀ)
-      (schwartzBruhat HasLeftInv) ⊓
-    (LinearMap.pi fun k : GL n F ↦
-      (localSection χ (invLastRows e k)ᵀ ∘ₗ LinearMap.funLeft ℂ ℂ transpose).coprod
-        (-(χ k.val.det • localSection χ (firstCols e k)))).ker
-
-/-- `(Φ, Ψ)` is a same-section pair if and only if both functions are locally constant with compact
-support, `Φ` in the `x` such that `xᵀ` has a left inverse and `Ψ` in the `y` with a left inverse,
-and for each `k` the coset sum `localSection` of `y ↦ Φ yᵀ` at the transposed last rows of `k⁻¹` is
-`χ (det k)` times that of `Ψ` at the first columns of `k`. -/
-lemma mem_sameSectionPairs_iff {χ : MulChar F ℂ} {e : b ⊕ a ≃ n} {Φ : Matrix a n F → ℂ}
-    {Ψ : Matrix n b F → ℂ} :
-    (Φ, Ψ) ∈ sameSectionPairs χ e ↔
-      Φ ∈ schwartzBruhat (fun x : Matrix a n F ↦ HasLeftInv xᵀ) ∧
-      Ψ ∈ schwartzBruhat HasLeftInv ∧
-      ∀ k : GL n F, localSection χ (invLastRows e k)ᵀ (fun y : Matrix n a F ↦ Φ yᵀ) =
-        χ k.val.det * localSection χ (firstCols e k) Ψ := by
-  simp [sameSectionPairs, LinearMap.ker_pi, add_neg_eq_zero, LinearMap.funLeft, Function.comp_def,
-    and_assoc]
-
-omit [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] in
-/-- Multiplying the columns `b` of `k` on the left by `g` gives the columns `b` of `g * k`. -/
-lemma mul_firstCols (e : b ⊕ a ≃ n) (g k : GL n F) :
-    g.val * firstCols e k = firstCols e (g * k) := rfl
-
-/-- Translation by `g` in `GL n F` preserves the same-section pairs of a character `χ` of `F` and a
-splitting `e` of the indices: if `(Φ, Ψ)` is one, then so is
-`(x ↦ χ (det g) * Φ (x * g), y ↦ Ψ (g⁻¹ * y))`. -/
-lemma sameSectionPairs.translate_mem (χ : MulChar F ℂ) (e : b ⊕ a ≃ n)
-    {Φ : Matrix a n F → ℂ} {Ψ : Matrix n b F → ℂ}
-    (h_pair : (Φ, Ψ) ∈ sameSectionPairs χ e) (g : GL n F) :
-    (χ g.val.det • fun x : Matrix a n F ↦ Φ (x * g.val),
-      fun y : Matrix n b F ↦ Ψ (g⁻¹.val * y)) ∈ sameSectionPairs χ e := by
-  obtain ⟨hΦ, hΨ, h_match⟩ := mem_sameSectionPairs_iff.1 h_pair
-  refine mem_sameSectionPairs_iff.2 ⟨Submodule.smul_mem _ _ ?_, ?_, fun k ↦ ?_⟩
-  · -- If `L` is a left inverse of `xᵀ`, then `L gᵀ` is one of `(x g⁻¹)ᵀ`.
-    exact schwartzBruhat.comp hΦ (fun x ↦ x * g⁻¹.val) (fun x ↦ by simp) fun x ⟨L, hL⟩ ↦
-      ⟨L * g.valᵀ, by simpa [← transpose_mul, Matrix.mul_assoc] using hL⟩
-  · -- If `L` is a left inverse of `y`, then `L g⁻¹` is one of `g y`.
-    exact schwartzBruhat.comp hΨ (fun y ↦ g.val * y) (fun y ↦ by simp) fun y ⟨L, hL⟩ ↦
-      ⟨L * g⁻¹.val, by simpa [Matrix.mul_assoc] using hL⟩
-  · -- The matching identity at `k` is `χ (det g)` times that of `(Φ, Ψ)` at `g⁻¹ k`.
-    have h_det : χ g.val.det * χ (g⁻¹ * k).val.det = χ k.val.det := by
-      simp [← map_mul, ← det_mul]
-    calc localSection χ (invLastRows e k)ᵀ (χ g.val.det • fun y ↦ Φ (yᵀ * g.val))
-      _ = χ g.val.det * localSection χ (invLastRows e (g⁻¹ * k))ᵀ (fun y ↦ Φ yᵀ) := by
-        simp [invLastRows, localSection, Pi.mul_def, Matrix.mul_assoc]
-      _ = χ k.val.det * localSection χ (firstCols e (g⁻¹ * k)) Ψ := by
-        rw [h_match, ← mul_assoc, h_det]
-      _ = χ k.val.det * localSection χ (firstCols e k) fun y ↦ Ψ (g⁻¹.val * y) := by
-        simp [← mul_firstCols, localSection, Pi.mul_def, Matrix.mul_assoc]
-
-/-- A character-weighted section term at a supplied primitive coset. -/
-def primitiveCosetSection (χ : MulChar F ℂ) (y : Matrix n b F)
-    (q : GL b F ⧸ intGL b O) (Ψ : Matrix n b F → ℂ) : ℂ :=
-  let g := commonCosetRep F b n q
-  χ g.val.det * Ψ (y * g.val)
-
-/-- If the representative of `q` makes `y` primitive, only that coset contributes to
-`localSection` on functions supported on primitive matrices. -/
-lemma primitiveCosetSection_spec (χ : MulChar F ℂ) (y : Matrix n b F)
-    (hy : HasLeftInv y) {q : GL b F ⧸ intGL b O}
-    (hq : IsPrimitiveMatrix O (y * (commonCosetRep F b n q).val))
-    (Ψ : Matrix n b F → ℂ) (hΨ : ∀ x, Ψ x ≠ 0 → IsPrimitiveMatrix O x) :
-    localSection χ y Ψ = primitiveCosetSection χ y q Ψ := by
-  have h_unique (p : GL b F ⧸ intGL b O)
-      (hp : IsPrimitiveMatrix O (y * (commonCosetRep F b n p).val)) : p = q := by
-    obtain ⟨q₀, _, hu⟩ := existsUnique_isPrimitiveMatrix_mul_commonCosetRep (n := n) hy
-    exact (hu p hp).trans (hu q hq).symm
-  simpa [primitiveCosetSection] using localSection_eq_sum χ y Ψ {q} fun p hp ↦
-    by simp [h_unique p (hΨ _ hp)]
 
 /-- In a semilocal field with ring of integers `O` and uniformiser `ϖ`, the element `1 - ϖ t` is a
 unit of `O` for every `t` in `O`. -/
@@ -391,6 +194,265 @@ lemma isClopen_setOf_isPrimitiveMatrix : IsClopen {y : Matrix n a F | IsPrimitiv
       isPrimitiveMatrix_iff_int_and_unit_det.2 ⟨L_int.mul z_int, hz⟩
     exact ⟨z_int, L' * L, L'_int.mul L_int, by rwa [L'.mul_assoc]⟩
 
+variable (n) in
+/-- Let `O` be the ring of integers of the semilocal field `F` (`SemilocalField.O`), and `intGL b O`
+the subgroup `GL_b(O)` of `GL_b(F)`. The matrices `r q` represent the cosets `q` in
+`GL_b(F)/GL_b(O)`, and each `n × b` matrix `y` with a left inverse has `y * r q` primitive (entries
+in `O`, with a left inverse over `O`) for exactly one `q`, and likewise `y * (r q)⁻¹`. -/
+structure IsCommonCosetRep (r : GL b F ⧸ intGL b (O : Subring F) → GL b F) : Prop where
+  /-- `r q` lies in the coset `q`. -/
+  coe_eq (q : GL b F ⧸ intGL b O) : (r q : GL b F ⧸ intGL b O) = q
+  /-- If `y` has a left inverse, exactly one representative makes `y * r q` primitive. -/
+  existsUnique_mul (y : Matrix n b F) (hy : HasLeftInv y) :
+    ∃! q : GL b F ⧸ intGL b O, IsPrimitiveMatrix O (y * (r q).val)
+  /-- If `y` has a left inverse, exactly one representative makes `y * (r q)⁻¹` primitive. -/
+  existsUnique_mul_inv (y : Matrix n b F) (hy : HasLeftInv y) :
+    ∃! q : GL b F ⧸ intGL b O, IsPrimitiveMatrix O (y * (r q).val⁻¹)
+
+variable (F b n) in
+/-- For a semilocal field `F` with ring of integers `O` there are representatives `r q` of the
+cosets `q` in `GL_b(F)/GL_b(O)` such that, for every `n × b` matrix `y` with a left inverse, exactly
+one `q` makes `y * r q` primitive and exactly one makes `y * (r q)⁻¹` primitive
+(`IsCommonCosetRep n r`). -/
+lemma exists_isCommonCosetRep : ∃ r : GL b F ⧸ intGL b O → GL b F, IsCommonCosetRep n r := by
+  -- Each left coset has a symmetric representative `r q` (`exists_invTransposeGL_inv_eq`). On
+  -- these, inversion agrees with the inverse transpose `invTransposeGL`, which permutes the left
+  -- cosets.
+  have exists_symm (q : GL b F ⧸ intGL b O) :
+      ∃ g : GL b F, (g : GL b F ⧸ intGL b O) = q ∧ (invTransposeGL g)⁻¹ = g := by
+    obtain ⟨k, hk, h_symm⟩ :
+        ∃ k ∈ intGL b O, invTransposeGL q.out⁻¹ = invTransposeGL k * q.out * k :=
+      exists_invTransposeGL_inv_eq isValuationPair q.out
+    refine ⟨q.out * k, by simp [hk], ?_⟩
+    rw [map_mul, _root_.mul_inv_rev, ← map_inv _ q.out, h_symm, mul_assoc, inv_mul_cancel_left]
+  choose r r_mk r_symm using exists_symm
+  -- Some `y * u` is primitive, and then `y * g` is primitive exactly for `g` in the coset of `u`.
+  have exists_coset (y : Matrix n b F) (hy : HasLeftInv y) : ∃ u : GL b F, ∀ g : GL b F,
+      IsPrimitiveMatrix O (y * g.val) ↔ u⁻¹ * g ∈ intGL b O := by
+    obtain ⟨u, -, hu⟩ := isValuationPair.exists_isPrimitiveMatrix_mul hy
+    refine ⟨u, fun g ↦ ?_⟩
+    simpa [y.mul_assoc] using hu.mul_iff.trans (isPrimitiveMatrix_iff_mem_intGL (u⁻¹ * g))
+  refine ⟨r, r_mk, fun y hy ↦ ?_, fun y hy ↦ ?_⟩
+  · obtain ⟨u, prim_iff⟩ := exists_coset y hy
+    have mul_iff (q : GL b F ⧸ intGL b O) : IsPrimitiveMatrix O (y * (r q).val) ↔ q = ↑u := by
+      rw [prim_iff, ← QuotientGroup.eq, r_mk, eq_comm]
+    simp only [mul_iff, existsUnique_eq]
+  · -- Apply `invTransposeGL` to `u⁻¹ * (r q)⁻¹`: the condition says that `r q` lies in the coset
+    -- of `invTransposeGL u`.
+    obtain ⟨u, prim_iff⟩ := exists_coset y hy
+    have mul_inv_iff (q : GL b F ⧸ intGL b O) :
+        IsPrimitiveMatrix O (y * (r q).val⁻¹) ↔ q = ↑(invTransposeGL u) := by
+      rw [← coe_units_inv, prim_iff, ← invTransposeGL_mem_intGL, map_mul, map_inv, map_inv, r_symm,
+        ← QuotientGroup.eq, r_mk, eq_comm]
+    simp only [mul_inv_iff, existsUnique_eq]
+
+variable (F b n) in
+/-- The representatives satisfying the two primitive-matrix tests. -/
+def commonCosetRep : GL b F ⧸ intGL b O → GL b F :=
+  (exists_isCommonCosetRep F b n).choose
+
+/-- The chosen matrices `commonCosetRep` represent the cosets of `GL_b(O)` in `GL_b(F)`. For each
+`n × b` matrix `y` with a left inverse, exactly one of them, `r`, makes `y * r` primitive, and
+exactly one makes `y * r⁻¹` primitive (`IsCommonCosetRep`). -/
+lemma isCommonCosetRep_commonCosetRep : IsCommonCosetRep n (commonCosetRep F b n) :=
+  (exists_isCommonCosetRep F b n).choose_spec
+
+/-- For `y` with a left inverse, exactly one of the chosen coset representatives `r` makes `y * r`
+primitive (integral with an integral left inverse). -/
+lemma existsUnique_isPrimitiveMatrix_mul_commonCosetRep {y : Matrix n b F} (hy : HasLeftInv y) :
+    ∃! q : GL b F ⧸ intGL b O, IsPrimitiveMatrix O (y * (commonCosetRep F b n q).val) :=
+  isCommonCosetRep_commonCosetRep.existsUnique_mul y hy
+
+/-- For `y` with a left inverse (`HasLeftInv y`), exactly one coset `q` of `GL b O` in `GL b F`
+makes `y * (commonCosetRep F b n q)⁻¹` primitive (entries in `O`, with a left inverse that has
+entries in `O`). -/
+lemma existsUnique_isPrimitiveMatrix_mul_inv_commonCosetRep {y : Matrix n b F} (hy : HasLeftInv y) :
+    ∃! q : GL b F ⧸ intGL b O, IsPrimitiveMatrix O (y * (commonCosetRep F b n q).val⁻¹) :=
+  isCommonCosetRep_commonCosetRep.existsUnique_mul_inv y hy
+
+/-- The coset evaluation of a Schwartz–Bruhat function on matrices with a left inverse has
+finite support along the orbit of a matrix with a left inverse. -/
+lemma finite_support_cosetEval (y : Matrix n b F) (hy : HasLeftInv y)
+    {Ψ : Matrix n b F → ℂ} (hΨ : Ψ ∈ schwartzBruhat HasLeftInv) :
+    (Function.support fun q : GL b F ⧸ intGL b O ↦
+      Ψ (y * (commonCosetRep F b n q).val)).Finite := by
+  classical
+  obtain ⟨L, hL⟩ := hy
+  obtain ⟨h_const, h_compact, h_support⟩ := hΨ
+  let r : GL b F ⧸ intGL b O → GL b F := commonCosetRep F b n
+  let K : Set (Matrix n b F) := Ψ.support ∩ {x | y * (L * x) = x}
+  let U (q : GL b F ⧸ intGL b O) : Set (Matrix n b F) :=
+    {x | IsPrimitiveMatrix O (((r q)⁻¹).val * (L * x))}
+  have hK : IsCompact K :=
+    (h_compact.of_isClosed_subset (h_const {0}).isClosed_compl (subset_tsupport Ψ)).inter_right
+      (isClosed_eq (by fun_prop) continuous_id)
+  have h_rep := isCommonCosetRep_commonCosetRep (F := F) (n := n) (b := b)
+  have hU (q : GL b F ⧸ intGL b O) (g : GL b F) (x : Matrix n b F)
+      (hg : g.val = L * x) : x ∈ U q ↔ (g : GL b F ⧸ intGL b O) = q := by
+    have h_test : x ∈ U q ↔ IsPrimitiveMatrix O ((r q)⁻¹ * g).val := by
+      simp only [U, Set.mem_ofPred_eq, Units.val_mul, hg]
+    rw [h_test, isPrimitiveMatrix_iff_mem_intGL, ← QuotientGroup.eq, h_rep.coe_eq, eq_comm]
+  obtain ⟨t, ht⟩ := hK.elim_finite_subcover U
+    (fun q ↦ isClopen_setOf_isPrimitiveMatrix.isOpen.preimage (by fun_prop)) fun x hx ↦ by
+      obtain ⟨L', hL'⟩ := h_support hx.1
+      have h_inv : (L' * y) * (L * x) = 1 := by
+        rw [Matrix.mul_assoc, hx.2, hL']
+      let g : GL b F := ⟨L * x, L' * y, mul_eq_one_comm.1 h_inv, h_inv⟩
+      exact Set.mem_iUnion.2 ⟨(g : GL b F ⧸ intGL b O), (hU _ g x rfl).2 rfl⟩
+  refine t.finite_toSet.subset fun q hq ↦ ?_
+  let g := r q
+  have h_calc : L * (y * g.val) = g.val := by rw [← Matrix.mul_assoc, hL, Matrix.one_mul]
+  have hx : y * g.val ∈ K := ⟨hq, congrArg (y * ·) h_calc⟩
+  obtain ⟨p, hp⟩ := Set.mem_iUnion.1 (ht hx)
+  obtain ⟨hpt, hp⟩ := Set.mem_iUnion.1 hp
+  have h_eq : q = p := (h_rep.coe_eq q).symm.trans ((hU p g _ h_calc.symm).1 hp)
+  exact h_eq.symm ▸ hpt
+
+/-- For a character `χ` and a matrix `y`, sum `χ (det g) * Ψ (y * g)` over the representatives
+`commonCosetRep` of `GL_b(F)/GL_b(O)`. On Schwartz–Bruhat functions supported on matrices with
+a left inverse and at such a `y`, only finitely many cosets contribute
+(`finite_support_cosetEval`). -/
+def localSection (χ : MulChar F ℂ) (y : Matrix n b F) (Ψ : Matrix n b F → ℂ) : ℂ :=
+  ∑ᶠ q : GL b F ⧸ intGL b O,
+    χ (commonCosetRep F b n q).val.det * Ψ (y * (commonCosetRep F b n q).val)
+
+/-- Evaluate the section by a finite sum over any finite set containing the contributing cosets.
+This is the finite evaluation previously named `commonCosetSum_eq_sum` for coset functions. -/
+lemma localSection_eq_sum (χ : MulChar F ℂ) (y : Matrix n b F) (Ψ : Matrix n b F → ℂ)
+    (t : Finset (GL b F ⧸ intGL b O))
+    (ht : ∀ q : GL b F ⧸ intGL b O, Ψ (y * (commonCosetRep F b n q).val) ≠ 0 → q ∈ t) :
+    localSection χ y Ψ =
+      ∑ q ∈ t, χ (commonCosetRep F b n q).val.det * Ψ (y * (commonCosetRep F b n q).val) :=
+  finsum_eq_sum_of_support_subset _ fun q hq ↦ ht q (right_ne_zero_of_mul hq)
+
+/-- Sections add on Schwartz–Bruhat functions supported on matrices with a left inverse. -/
+lemma localSection_add (χ : MulChar F ℂ) (y : Matrix n b F) (hy : HasLeftInv y)
+    {Φ Ψ : Matrix n b F → ℂ} (hΦ : Φ ∈ schwartzBruhat HasLeftInv)
+    (hΨ : Ψ ∈ schwartzBruhat HasLeftInv) :
+    localSection χ y (Φ + Ψ) = localSection χ y Φ + localSection χ y Ψ := by
+  have h_finite {f : Matrix n b F → ℂ} (hf : f ∈ schwartzBruhat HasLeftInv) :
+      (Function.support fun q : GL b F ⧸ intGL b O ↦
+        χ (commonCosetRep F b n q).val.det * f (y * (commonCosetRep F b n q).val)).Finite :=
+    (finite_support_cosetEval y hy hf).subset fun _ hq ↦ right_ne_zero_of_mul hq
+  simpa only [localSection, Pi.add_apply, mul_add] using
+    finsum_add_distrib (h_finite hΦ) (h_finite hΨ)
+
+/-- Multiplying the matrix function by a scalar multiplies its coset section by that scalar. -/
+lemma localSection_smul (χ : MulChar F ℂ) (y : Matrix n b F)
+    (c : ℂ) (Ψ : Matrix n b F → ℂ) :
+    localSection χ y (c • Ψ) = c * localSection χ y Ψ := by
+  unfold localSection
+  rw [mul_finsum]
+  exact congrArg finsum (funext fun q ↦ by simp [Pi.smul_apply, smul_eq_mul, mul_left_comm])
+
+/-- The coset section as a linear functional on Schwartz–Bruhat functions supported on
+matrices with a left inverse, evaluated at a matrix with a left inverse. -/
+def localSectionOnSchwartz (χ : MulChar F ℂ) (y : Matrix n b F) (hy : HasLeftInv y) :
+    schwartzBruhat (fun y : Matrix n b F ↦ HasLeftInv y) →ₗ[ℂ] ℂ where
+  toFun Ψ := localSection χ y Ψ
+  map_add' Φ Ψ := localSection_add χ y hy Φ.2 Ψ.2
+  map_smul' c Ψ := localSection_smul χ y c Ψ
+
+/-- Same-section pairs (compare matched functions, `AreMatched`): pairs `(Φ, Ψ)` of
+Schwartz–Bruhat functions, on the matrices `x` such that `xᵀ` has a left inverse and on the matrices
+with a left inverse, such that for every `k` the section of `y ↦ Φ yᵀ` at `(invLastRows e k)ᵀ` is
+`χ (det k)` times the section of `Ψ` at `firstCols e k` (`mem_sameSectionPairs_iff`). -/
+def sameSectionPairs (χ : MulChar F ℂ) (e : b ⊕ a ≃ n) :
+    Submodule ℂ ((Matrix a n F → ℂ) × (Matrix n b F → ℂ)) where
+  carrier := {p | p.1 ∈ schwartzBruhat (fun x : Matrix a n F ↦ HasLeftInv xᵀ) ∧
+    p.2 ∈ schwartzBruhat HasLeftInv ∧
+    ∀ k : GL n F, localSection χ (invLastRows e k)ᵀ (fun y : Matrix n a F ↦ p.1 yᵀ) =
+      χ k.val.det * localSection χ (firstCols e k) p.2}
+  zero_mem' := ⟨Submodule.zero_mem _, Submodule.zero_mem _, fun _ ↦ by simp [localSection]⟩
+  add_mem' := by
+    rintro ⟨Φ, Ψ⟩ ⟨Φ', Ψ'⟩ ⟨hΦ, hΨ, h⟩ ⟨hΦ', hΨ', h'⟩
+    refine ⟨Submodule.add_mem _ hΦ hΦ', Submodule.add_mem _ hΨ hΨ', fun k ↦ ?_⟩
+    have h_left := hasLeftInv_invLastRows_transpose e k
+    have h_right : HasLeftInv (firstCols e k) := ⟨invFirstRows e k, invFirstRows_mul_firstCols e k⟩
+    have hΦt : (fun y : Matrix n a F ↦ Φ yᵀ) ∈ schwartzBruhat HasLeftInv :=
+      schwartzBruhat.comp hΦ transpose transpose_transpose fun _ hx ↦ hx
+    have hΦ't : (fun y : Matrix n a F ↦ Φ' yᵀ) ∈ schwartzBruhat HasLeftInv :=
+      schwartzBruhat.comp hΦ' transpose transpose_transpose fun _ hx ↦ hx
+    calc
+      _ = localSection χ (invLastRows e k)ᵀ (fun y : Matrix n a F ↦ Φ yᵀ) +
+          localSection χ (invLastRows e k)ᵀ (fun y : Matrix n a F ↦ Φ' yᵀ) :=
+        localSection_add χ _ h_left hΦt hΦ't
+      _ = χ k.val.det * localSection χ (firstCols e k) (Ψ + Ψ') := by
+        rw [h k, h' k, localSection_add χ _ h_right hΨ hΨ', mul_add]
+  smul_mem' := by
+    rintro c ⟨Φ, Ψ⟩ ⟨hΦ, hΨ, h⟩
+    refine ⟨Submodule.smul_mem _ c hΦ, Submodule.smul_mem _ c hΨ, fun k ↦ ?_⟩
+    calc
+      _ = c * localSection χ (invLastRows e k)ᵀ (fun y : Matrix n a F ↦ Φ yᵀ) :=
+        localSection_smul χ _ c _
+      _ = χ k.val.det * localSection χ (firstCols e k) (c • Ψ) := by
+        rw [h k, localSection_smul, mul_left_comm]
+
+/-- `(Φ, Ψ)` is a same-section pair if and only if both functions are locally constant with compact
+support, `Φ` in the `x` such that `xᵀ` has a left inverse and `Ψ` in the `y` with a left inverse,
+and for each `k` the coset sum `localSection` of `y ↦ Φ yᵀ` at the transposed last rows of `k⁻¹` is
+`χ (det k)` times that of `Ψ` at the first columns of `k`. -/
+lemma mem_sameSectionPairs_iff {χ : MulChar F ℂ} {e : b ⊕ a ≃ n} {Φ : Matrix a n F → ℂ}
+    {Ψ : Matrix n b F → ℂ} :
+    (Φ, Ψ) ∈ sameSectionPairs χ e ↔
+      Φ ∈ schwartzBruhat (fun x : Matrix a n F ↦ HasLeftInv xᵀ) ∧
+      Ψ ∈ schwartzBruhat HasLeftInv ∧
+      ∀ k : GL n F, localSection χ (invLastRows e k)ᵀ (fun y : Matrix n a F ↦ Φ yᵀ) =
+        χ k.val.det * localSection χ (firstCols e k) Ψ :=
+  Iff.rfl
+
+omit [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] in
+/-- Multiplying the columns `b` of `k` on the left by `g` gives the columns `b` of `g * k`. -/
+lemma mul_firstCols (e : b ⊕ a ≃ n) (g k : GL n F) :
+    g.val * firstCols e k = firstCols e (g * k) := rfl
+
+/-- Translation by `g` in `GL n F` preserves the same-section pairs of a character `χ` of `F` and a
+splitting `e` of the indices: if `(Φ, Ψ)` is one, then so is
+`(x ↦ χ (det g) * Φ (x * g), y ↦ Ψ (g⁻¹ * y))`. -/
+lemma sameSectionPairs.translate_mem (χ : MulChar F ℂ) (e : b ⊕ a ≃ n)
+    {Φ : Matrix a n F → ℂ} {Ψ : Matrix n b F → ℂ}
+    (h_pair : (Φ, Ψ) ∈ sameSectionPairs χ e) (g : GL n F) :
+    (χ g.val.det • fun x : Matrix a n F ↦ Φ (x * g.val),
+      fun y : Matrix n b F ↦ Ψ (g⁻¹.val * y)) ∈ sameSectionPairs χ e := by
+  obtain ⟨hΦ, hΨ, h_match⟩ := mem_sameSectionPairs_iff.1 h_pair
+  refine mem_sameSectionPairs_iff.2 ⟨Submodule.smul_mem _ _ ?_, ?_, fun k ↦ ?_⟩
+  · -- If `L` is a left inverse of `xᵀ`, then `L gᵀ` is one of `(x g⁻¹)ᵀ`.
+    exact schwartzBruhat.comp hΦ (fun x ↦ x * g⁻¹.val) (fun x ↦ by simp) fun x ⟨L, hL⟩ ↦
+      ⟨L * g.valᵀ, by simpa [← transpose_mul, Matrix.mul_assoc] using hL⟩
+  · -- If `L` is a left inverse of `y`, then `L g⁻¹` is one of `g y`.
+    exact schwartzBruhat.comp hΨ (fun y ↦ g.val * y) (fun y ↦ by simp) fun y ⟨L, hL⟩ ↦
+      ⟨L * g⁻¹.val, by simpa [Matrix.mul_assoc] using hL⟩
+  · -- The matching identity at `k` is `χ (det g)` times that of `(Φ, Ψ)` at `g⁻¹ k`.
+    have h_det : χ g.val.det * χ (g⁻¹ * k).val.det = χ k.val.det := by
+      simp [← map_mul, ← det_mul]
+    calc localSection χ (invLastRows e k)ᵀ (χ g.val.det • fun y ↦ Φ (yᵀ * g.val))
+      _ = χ g.val.det * localSection χ (invLastRows e (g⁻¹ * k))ᵀ (fun y ↦ Φ yᵀ) := by
+        simp [invLastRows, localSection, mul_finsum, Matrix.mul_assoc, mul_left_comm]
+      _ = χ k.val.det * localSection χ (firstCols e (g⁻¹ * k)) Ψ := by
+        rw [h_match, ← mul_assoc, h_det]
+      _ = χ k.val.det * localSection χ (firstCols e k) fun y ↦ Ψ (g⁻¹.val * y) := by
+        simp [← mul_firstCols, localSection, Matrix.mul_assoc]
+
+/-- A character-weighted section term at a supplied primitive coset. -/
+def primitiveCosetSection (χ : MulChar F ℂ) (y : Matrix n b F)
+    (q : GL b F ⧸ intGL b O) (Ψ : Matrix n b F → ℂ) : ℂ :=
+  let g := commonCosetRep F b n q
+  χ g.val.det * Ψ (y * g.val)
+
+/-- If the representative of `q` makes `y` primitive, only that coset contributes to
+`localSection` on functions supported on primitive matrices. -/
+lemma primitiveCosetSection_spec (χ : MulChar F ℂ) (y : Matrix n b F)
+    (hy : HasLeftInv y) {q : GL b F ⧸ intGL b O}
+    (hq : IsPrimitiveMatrix O (y * (commonCosetRep F b n q).val))
+    (Ψ : Matrix n b F → ℂ) (hΨ : ∀ x, Ψ x ≠ 0 → IsPrimitiveMatrix O x) :
+    localSection χ y Ψ = primitiveCosetSection χ y q Ψ := by
+  have h_unique (p : GL b F ⧸ intGL b O)
+      (hp : IsPrimitiveMatrix O (y * (commonCosetRep F b n p).val)) : p = q := by
+    obtain ⟨q₀, _, hu⟩ := existsUnique_isPrimitiveMatrix_mul_commonCosetRep (n := n) hy
+    exact (hu p hp).trans (hu q hq).symm
+  simpa [primitiveCosetSection] using localSection_eq_sum χ y Ψ {q} fun p hp ↦
+    by simp [h_unique p (hΨ _ hp)]
+
 /-- A matrix `x` consists of the rows `a` of `k⁻¹` (`invLastRows`) for some `k` in `GL n O` exactly
 when `xᵀ` is primitive (integral, with an integral left inverse). -/
 lemma exists_eq_invLastRows_iff_isPrimitiveMatrix (e : b ⊕ a ≃ n) (x : Matrix a n F) :
@@ -420,9 +482,12 @@ open scoped Classical in
 /-- Recover the function on primitive rows using supplied matrix completions. -/
 def sameSectionRecovery (χ : MulChar F ℂ) (e : b ⊕ a ≃ n)
     (k : Matrix a n F → GL n F) :
-    (Matrix n b F → ℂ) →ₗ[ℂ] Matrix a n F → ℂ :=
+    schwartzBruhat (fun y : Matrix n b F ↦ HasLeftInv y) →ₗ[ℂ] Matrix a n F → ℂ :=
   LinearMap.pi fun x ↦
-    if IsPrimitiveMatrix O xᵀ then χ (k x).val.det • localSection χ (firstCols e (k x)) else 0
+    if IsPrimitiveMatrix O xᵀ then
+      χ (k x).val.det • localSectionOnSchwartz χ (firstCols e (k x))
+        ⟨invFirstRows e (k x), invFirstRows_mul_firstCols e (k x)⟩
+    else 0
 
 /-- On pairs giving the same sections, the recovery followed by the invariant functional reads
 the value on the first member. -/
@@ -433,11 +498,13 @@ lemma sameSectionPairs.recovery_spec (χ : MulChar F ℂ) (e : b ⊕ a ≃ n) {X
     (hΛ : ∀ g : GL a F, ∀ Φ ∈ schwartzBruhat fun x : Matrix a n F ↦ HasLeftInv xᵀ,
       χ g.val.det • Λ (fun x : Matrix a n F ↦ Φ (g.val * x)) = Λ Φ) :
     ∀ (Φ : Matrix a n F → ℂ) (Ψ : Matrix n b F → ℂ),
-      (Φ, Ψ) ∈ sameSectionPairs χ e → Λ (sameSectionRecovery χ e k Ψ) = Λ Φ := by
+      (h_pair : (Φ, Ψ) ∈ sameSectionPairs χ e) →
+        Λ (sameSectionRecovery χ e k ⟨Ψ, (mem_sameSectionPairs_iff.1 h_pair).2.1⟩) = Λ Φ := by
   classical
   intro Φ Ψ h_pair
   let recover := sameSectionRecovery χ e k
-  obtain ⟨hΦ, -, h_match⟩ := mem_sameSectionPairs_iff.1 h_pair
+  obtain ⟨hΦ, hΨ, h_match⟩ := mem_sameSectionPairs_iff.1 h_pair
+  let ψ : schwartzBruhat (fun y : Matrix n b F ↦ HasLeftInv y) := ⟨Ψ, hΨ⟩
   have ⟨hΦ_const, hΦ_compact, hΦ_supp⟩ := hΦ
   let r : GL a F ⧸ intGL a O → GL a F := commonCosetRep F a n
   let piece (q : GL a F ⧸ intGL a O) (x : Matrix a n F) : ℂ :=
@@ -471,16 +538,17 @@ lemma sameSectionPairs.recovery_spec (χ : MulChar F ℂ) (e : b ⊕ a ≃ n) {X
   -- The recovered function is the sum of the pieces, each moved to primitive `xᵀ` and weighted by
   -- `χ (det (r q))`: `moved q x` is `Φ ((r q)ᵀ * x)` if `xᵀ` is primitive, and `0` otherwise.
   let moved (q : GL a F ⧸ intGL a O) (x : Matrix a n F) : ℂ := piece q ((r q).valᵀ * x)
-  have h_recover : recover Ψ = ∑ q ∈ t, χ (transposeGL (r q)).val.det • moved q := by
+  have h_recover : recover ψ = ∑ q ∈ t, χ (transposeGL (r q)).val.det • moved q := by
     ext x
     by_cases hx : IsPrimitiveMatrix O xᵀ
-    · calc recover Ψ x
-        _ = χ (k x).val.det * localSection χ (firstCols e (k x)) Ψ := by simp [recover, sameSectionRecovery, hx]
+    · calc recover ψ x
+        _ = χ (k x).val.det * localSection χ (firstCols e (k x)) Ψ := by
+          simp [recover, sameSectionRecovery, localSectionOnSchwartz, ψ, hx]
         _ = localSection χ xᵀ (fun y ↦ Φ yᵀ) := by rw [← h_match, ← hk x hx]
         _ = (∑ q ∈ t, χ (transposeGL (r q)).val.det • moved q) x := by
           simp [h_section x hx, moved, piece, hx]
     · simp [recover, sameSectionRecovery, moved, piece, hx]
-  calc Λ (recover Ψ)
+  calc Λ (recover ψ)
     _ = ∑ q ∈ t, χ (transposeGL (r q)).val.det • Λ (moved q) := by simp [h_recover]
     _ = ∑ q ∈ t, Λ (piece q) := Finset.sum_congr rfl fun q _ ↦ hΛ _ _ (piece_mem q)
     _ = Λ Φ := by rw [← map_sum, ← h_pieces]
@@ -500,7 +568,10 @@ lemma sameSectionPairs.exists_linear_factor (χ : MulChar F ℂ) (e : b ⊕ a �
       ∃ k ∈ intGL n O, x = invLastRows e k :=
     (exists_eq_invLastRows_iff_isPrimitiveMatrix e x).2 hx
   choose! k _ hk using exists_rows
-  exact ⟨Λ ∘ₗ sameSectionRecovery χ e k, sameSectionPairs.recovery_spec χ e k hk Λ hΛ⟩
+  obtain ⟨T, hT⟩ := (Λ ∘ₗ sameSectionRecovery χ e k).exists_extend
+  refine ⟨T, fun Φ Ψ h_pair ↦ ?_⟩
+  have h_eval := LinearMap.congr_fun hT ⟨Ψ, (mem_sameSectionPairs_iff.1 h_pair).2.1⟩
+  exact h_eval.trans (sameSectionPairs.recovery_spec χ e k hk Λ hΛ Φ Ψ h_pair)
 
 end New.Exchange
 

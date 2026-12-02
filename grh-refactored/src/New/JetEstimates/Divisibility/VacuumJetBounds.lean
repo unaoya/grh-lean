@@ -154,7 +154,35 @@ and `τ' ∈ erasedPlaces`, then `chargeExp τ 1 b` or `chargeExp τ' h b` is no
 below `N`. Then the sum `fillingCharge chargeExp i'` of the exponents over the boxes of the filling
 `i'`, plus the valuation of the derivative, is at least the predicted divisibility of the remaining
 diagrams, plus the gain `gammaPrime P.d p` for each removed box among these `B`, less
-`f₀ * N ^ 3 * (1 + log_p max (B, 1))`, where `f₀` is the number of infinite places. -/
+`directionJetFactorialLoss p f₀ N B`, where `f₀` is the number of infinite places. -/
+theorem norm_schurJet_jetSeries_le_of_charges_factorialLoss
+    {f : 𝒮 ((stdSpace (E P s) n).hom (stdSpace (E P s) n'))} {c : ℂ}
+    (hp_nonsplit : chiK P.d p ≠ 1) (hκ : FitsRanks (fun _ : P.Φ s ↦ n) (fun _ : P.Φ s ↦ n') κ)
+    (hf : f ∈ standardData ((stdSpace (E P s) n).hom (stdSpace (E P s) n')) 1) (hc : ‖ιₚ c‖ ≤ 1)
+    (erasedPlaces : Finset (P.Φ s)) (chargeExp : P.Φ s → ℕ → n' → ℕ)
+    (h_charge : ∀ e ∈ partnerExponents P.d p,
+      IsChargeExponent (P.partner s p e) erasedPlaces chargeExp)
+    (i' : WeylIndex n' κ) (i : WeylIndex n κ) :
+    let N : ℕ := card n'
+    let B : ℕ := boxes κ N
+    ‖ιₚ (schurJet κ (((stdSpace (E P s) n).hom (stdSpace (E P s) n')).jetSeries
+        (c * P.jetScale s) f) i' i)‖ ≤
+      p ^ (fillingCharge chargeExp i' -
+        (predictedDivisibility P.d p (P.partner s p) (eraseHeightOne κ erasedPlaces) N +
+          gammaPrime P.d p * (B - boxes (eraseHeightOne κ erasedPlaces) N) -
+          directionJetFactorialLoss p (card (P.Φ s)) N B) : ℝ) := by
+  -- Bound the Schur entry by a derivative along a product of minors, then use the normal form.
+  obtain ⟨ϖ, h_root⟩ := P.cmCurve.exists_formalParamScale (p := p)
+  obtain ⟨hϖ, coeff, h_form⟩ := hasNormalForm_jetSeries_atRoot hp_nonsplit hf hc h_root
+  set F : MvPowerSeries (P.Φ s × n' × n) ℂ :=
+    ((stdSpace (E P s) n).hom (stdSpace (E P s) n')).jetSeries (c * P.jetScale s) f
+  rw [map_schurJet_apply_of_fitsRanks hκ ιₚ F i' i]
+  simpa only [one_mul] using
+    (mul_norm_schurJet_le_of_minorProd_bound hκ (F.map ιₚ) i' i (c := 1) zero_le_one fun y ↦
+      (one_mul _).trans_le (P.norm_jet_minorProd_le_of_charges_factorialLoss s hp_nonsplit hϖ h_form
+        erasedPlaces chargeExp h_charge i' y))
+
+/-- The bound for Schur entries with the numerical upper bound on the factorial loss. -/
 theorem norm_schurJet_jetSeries_le_of_charges
     {f : 𝒮 ((stdSpace (E P s) n).hom (stdSpace (E P s) n'))} {c : ℂ}
     (hp_nonsplit : chiK P.d p ≠ 1) (hκ : FitsRanks (fun _ : P.Φ s ↦ n) (fun _ : P.Φ s ↦ n') κ)
@@ -171,18 +199,11 @@ theorem norm_schurJet_jetSeries_le_of_charges
         (predictedDivisibility P.d p (P.partner s p) (eraseHeightOne κ erasedPlaces) N +
           gammaPrime P.d p * (B - boxes (eraseHeightOne κ erasedPlaces) N) -
           card (P.Φ s) * N ^ 3 * (1 + Real.logb p (max B 1 : ℕ))) : ℝ) := by
-  -- Bound the Schur entry by a derivative along a product of minors, then use the normal form.
-  obtain ⟨ϖ, h_root⟩ := P.cmCurve.exists_formalParamScale (p := p)
-  obtain ⟨hϖ, coeff, h_form⟩ := hasNormalForm_jetSeries_atRoot hp_nonsplit hf hc h_root
-  set F : MvPowerSeries (P.Φ s × n' × n) ℂ :=
-    ((stdSpace (E P s) n).hom (stdSpace (E P s) n')).jetSeries (c * P.jetScale s) f
-  rw [show ιₚ (schurJet κ F i' i) = schurJet κ (F.map ιₚ) i' i by
-    simp [schurJet, map_jet, map_schur hκ]]
-  simpa only [one_mul] using
-    (mul_norm_schurJet_le_of_minorProd_bound hκ (F.map ιₚ) i' i (c := 1) zero_le_one fun y ↦
-      (one_mul _).trans_le (P.norm_jet_minorProd_le_of_charges s hp_nonsplit hϖ h_form
-        erasedPlaces chargeExp h_charge i' y))
-
+  intro N B
+  refine (norm_schurJet_jetSeries_le_of_charges_factorialLoss hp_nonsplit hκ hf hc
+    erasedPlaces chargeExp h_charge i' i).trans
+    (Real.rpow_le_rpow_of_exponent_le (mod_cast Nat.Prime.one_le Fact.out) ?_)
+  linarith [directionJetFactorialLoss_le p (card (P.Φ s)) N B]
 
 end New.Parameters
 

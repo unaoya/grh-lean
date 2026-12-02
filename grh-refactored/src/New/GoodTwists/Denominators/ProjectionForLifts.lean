@@ -2,6 +2,7 @@ module
 
 public import New.GoodTwists.Denominators.DenominatorBound
 public import New.GoodTwists.LiftRepresentations.RowsFromEigensystems
+public import New.LowerBound.RegularFamily.LiftSettings
 public import New.ThetaLift.GoodLifts.ChainGoodLifts
 public import New.AutomorphicForm.GoodFormMultiplicities
 public import New.ThetaLift.GoodLifts.LiftHeckePolynomials
@@ -70,13 +71,13 @@ norm at least `ℓ ^ (-(dim Z · r · clearingBound D ℓ))` clears the denomina
 (`DenominatorLe`). -/
 lemma New.Selmer.denominatorLe_range_goodLift {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
     (ι : PadicIso ℓ) {ϑ : D.Twist} (j : D.LiftIndex)
-    (h_aux : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D))
+    (h_aux : IsAuxTwist (admissibleBadPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D))
     (h_summand : ∀ q : FinPlace D.E × ℕ → ℂ,
       D.GoodForm (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) q ≠ ⊥ →
       ∃ R : GalRep ℓ D.E D.RowIndex,
         AdmissibleMainSummand (D.descentPair TameChar.one j) (fun (w : FinPlace D.E) (i : ℕ) ↦ q (w, i)) R ∧
         ∃ (γ : AbsGal D) (ζ : intQpBar ℓ),
-          HasDivisibleSelmerLengthLe ϑ.invAvatar R ϑ.Q γ ζ (twistError ℓ D)) :
+          HasDivisibleSelmerLengthLe (placesAboveM D) ϑ.invAvatar R ϑ.Q γ ζ (twistError ℓ D)) :
     DenominatorLe ι.ιℓ (D.descentPair ϑ j) D.e₀ (D.goodLift ϑ j).range
       (clearingBound D ℓ * log ℓ) := by
   have h_char : (D.descentPair ϑ j).u1Char = (D.descentPair TameChar.one j).u1Char *
@@ -102,10 +103,10 @@ projection to the line of `pairLift` on integral forms orthogonal to the false l
 idempotent of the labels `X - 1` at the chosen places (`DenominatorLe`). -/
 lemma New.Selmer.denominatorLe_span_pairLift {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
     (ι : PadicIso ℓ) {ϑ : D.Twist} {p : D.CriticalPair} {j : ℕ} (hp : p.IsMainPair j)
-    (h_aux : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D)) {R : GalRep ℓ D.E Unit}
+    (h_aux : IsAuxTwist (admissibleBadPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D)) {R : GalRep ℓ D.E Unit}
     (hR : AdmissibleMainSummand (p.lValueData hp.hasLiftRank (1 : D.Twist)).descentPair 1 R)
     (h_selmer : ∃ (γ : AbsGal D) (ζ : intQpBar ℓ),
-      HasDivisibleSelmerLengthLe ϑ.invAvatar R ϑ.Q γ ζ (twistError ℓ D)) :
+      HasDivisibleSelmerLengthLe (placesAboveM D) ϑ.invAvatar R ϑ.Q γ ζ (twistError ℓ D)) :
     open scoped Classical in
     DenominatorLe ι.ιℓ (p.lValueData hp.hasLiftRank ϑ).descentPair
       (tupleIdem Unit fun _ : (p.lValueData hp.hasLiftRank ϑ).descentPair.ChosenIndex ↦

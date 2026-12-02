@@ -478,49 +478,78 @@ noncomputable def removePlaneVector {V : Space E r t} {V' : Space E r' t'}
   | .ofNat z => Exchange.cone A targetSplit μ (z + 1) x
   | .negSucc z => Exchange.dualCone A targetSplit μ (z + 1) x
 
+/-- The character-independent squared multiplier of the one-plane constant term.
+The signed rank index selects the cone or the dual cone. -/
+noncomputable def planeExchangeSize
+    {V' : Space E r' t'} (A : W'.Splitting W Unit) [IsBaseAdapted A]
+    {V : Space E r t} (targetSplit : V'.Splitting V Unit) [IsBaseAdapted targetSplit]
+    (measureFactor : ℝ) : ℝ :=
+  match targetRankSubHalfCommonRank (card n) (card r) with
+  | .ofNat z => planeConstantTermModulus A targetSplit measureFactor true z ^ 2
+  | .negSucc z => planeConstantTermModulus A targetSplit measureFactor false z ^ 2
+
+/-- The coefficient of the lower theta integral in the one-plane constant term. -/
+noncomputable def planeExchangeFactor
+    {V' : Space E r' t'} (A : W'.Splitting W Unit) [IsBaseAdapted A]
+    {V : Space E r t} (targetSplit : V'.Splitting V Unit) [IsBaseAdapted targetSplit]
+    (σ : b ⊕ r ≃ n) (σ' : b ⊕ r' ≃ n') {μ : NumberField.InfinitePlace E → ℤ}
+    (𝔠 : SplitTameChar E μ) (measureFactor : ℝ) : ℂ :=
+  match targetRankSubHalfCommonRank (card n) (card r) with
+  | .ofNat z => planeConstantTermFactor A targetSplit σ' σ 𝔠 measureFactor true z
+  | .negSucc z => planeConstantTermFactor A targetSplit σ' σ 𝔠 measureFactor false z
+
 /-- The constant term on the upper pair is the lower theta integral times a nonzero
 coefficient. Its squared norm changes the L-value factor by one step with a fixed positive scale.
-The selected integral uses the cone or dual cone according to the signed rank index. -/
-lemma exists_planeExchange_size
+The former name `exists_planeExchange_size` stated existence of the size before recording the
+constant-term identity and the recurrence for the L-value product. -/
+lemma planeExchangeSize_spec
     {V' : Space E r' t'} (A : W'.Splitting W Unit) [IsBaseAdapted A]
     {V : Space E r t} (targetSplit : V'.Splitting V Unit) [IsBaseAdapted targetSplit]
     (σ : b ⊕ r ≃ n) (σ' : b ⊕ r' ≃ n') (hn_even : 2 ∣ card n)
-    (μ : NumberField.InfinitePlace E → ℤ) :
-    ∃ planeSize > (0 : ℝ), ∀ 𝔠 : SplitTameChar E μ, ∃ γ ≠ (0 : ℂ),
+    (μ : NumberField.InfinitePlace E → ℤ)
+    (f₀ : G E t' → ENNReal) (hf₀ : Measurable f₀)
+    (h₀ : (∫⁻ g, f₀ g) ≠ 0) (h_top : (∫⁻ g, f₀ g) ≠ ⊤) :
+    let c := lineStabilizerMeasureFactor targetSplit f₀
+    let planeSize := planeExchangeSize A targetSplit c
+    0 < planeSize ∧ ∀ 𝔠 : SplitTameChar E μ,
+      let γ := planeExchangeFactor A targetSplit σ σ' 𝔠 c
+      γ ≠ 0 ∧
       ‖γ‖ ^ 2 * lValueProdInt 𝔠 (targetRankSubHalfCommonRank (card n) (card r)) =
         planeSize * lValueProdInt 𝔠 (targetRankSubHalfCommonRank (card n) (card r) + 1) ∧
       ∀ (x : PairFock E s' t'), IsSchwartzVector x →
         ∀ w : Matrix b n (LocProd 𝔠.ramifiedPlaces), IsIntMatrix SemilocalField.O w →
           ∀ g : G E s, planeConstantTerm 𝔠 V' A σ' x w 1 g =
             γ * ramifiedThetaIntegral W V 𝔠 (removePlaneVector A targetSplit μ x) (stdRowDatum σ 𝔠.semilocalChar w) g := by
-  obtain ⟨f₀, hf₀, h₀, h_top⟩ := exists_lineStabilizerTest (E := E) (t' := t')
   let c := lineStabilizerMeasureFactor targetSplit f₀
   cases h_rank : targetRankSubHalfCommonRank (card n) (card r) with
   | ofNat z =>
+    simp only [planeExchangeSize, planeExchangeFactor, h_rank]
     let C := planeConstantTermModulus A targetSplit c true z
     obtain ⟨hC_pos, h_plane⟩ :=
       planeConstantTerm_eq_thetaLarge_cone_of_test A targetSplit σ' σ hn_even μ h_rank f₀ hf₀ h₀ h_top
-    refine ⟨C ^ 2, sq_pos_of_ne_zero hC_pos.ne', fun 𝔠 ↦ ?_⟩
+    refine ⟨sq_pos_of_ne_zero hC_pos.ne', fun 𝔠 ↦ ?_⟩
     let γ := planeConstantTermFactor A targetSplit σ' σ 𝔠 c true z
     obtain ⟨hγ : ‖γ‖ = C * lSharp 𝔠 (z + 1), h_term⟩ := h_plane 𝔠
     have hγ_pos : 0 < ‖γ‖ := (mul_pos hC_pos (lSharp_pos 𝔠 (by simp))).trans_eq hγ.symm
-    refine ⟨γ, norm_pos_iff.1 hγ_pos, ?_, fun x hx w hw g ↦ ?_⟩
-    · change ‖γ‖ ^ 2 * lValueProdInt 𝔠 (z : ℤ) =
-        C ^ 2 * lValueProdInt 𝔠 ((z : ℤ) + 1)
-      rw [hγ, lValueProdInt_succ]
-      ring
+    refine ⟨norm_pos_iff.1 hγ_pos, ?_, fun x hx w hw g ↦ ?_⟩
+    · have h_ratio : ‖γ‖ ^ 2 * lValueProdInt 𝔠 (z : ℤ) =
+          C ^ 2 * lValueProdInt 𝔠 ((z : ℤ) + 1) := by
+        rw [hγ, lValueProdInt_succ]
+        ring
+      exact h_ratio
     · simpa only [removePlaneVector, h_rank] using h_term x hx w hw 1 g (.inl rfl)
   | negSucc z =>
+    simp only [planeExchangeSize, planeExchangeFactor, h_rank]
     have h_rank' : targetRankSubHalfCommonRank (card n) (card r) = -(z + 1) :=
       h_rank.trans (Int.negSucc_eq z)
     let C := planeConstantTermModulus A targetSplit c false z
     obtain ⟨hC_pos, h_plane⟩ :=
       planeConstantTerm_eq_thetaLarge_dualCone_of_test A targetSplit σ' σ hn_even μ h_rank' f₀ hf₀ h₀ h_top
-    refine ⟨C ^ 2, sq_pos_of_ne_zero hC_pos.ne', fun 𝔠 ↦ ?_⟩
+    refine ⟨sq_pos_of_ne_zero hC_pos.ne', fun 𝔠 ↦ ?_⟩
     let γ := planeConstantTermFactor A targetSplit σ' σ 𝔠 c false z
     obtain ⟨hγ : ‖γ‖ = C * lSharp 𝔠 (z + 1), h_term⟩ := h_plane 𝔠
     have hγ_pos : 0 < ‖γ‖ := (mul_pos hC_pos (lSharp_pos 𝔠 (by simp))).trans_eq hγ.symm
-    refine ⟨γ, norm_pos_iff.1 hγ_pos, ?_, fun x hx w hw g ↦ ?_⟩
+    refine ⟨norm_pos_iff.1 hγ_pos, ?_, fun x hx w hw g ↦ ?_⟩
     · have h_ratio : ‖γ‖ ^ 2 * lValueProdInt 𝔠 (-(z + 1)) = C ^ 2 * lValueProdInt 𝔠 (-z) := by
         rw [hγ, lValueProdInt_neg]
         ring
@@ -626,7 +655,10 @@ lemma exists_standardExchangeAt_removePlane (U : Space E b u) (V' : Space E r' t
   have h_card : card r' = card r + 2 * card Unit := by
     grind [A.card_eq, card_congr σ, card_congr σ', card_sum]
   obtain ⟨V₁, targetSplit, _⟩ := exists_isBaseAdapted Unit V t' h_card (by simp [h_negCount])
-  obtain ⟨planeSize, h_size, h_plane⟩ := exists_planeExchange_size A targetSplit σ σ' hn_even μ
+  obtain ⟨f₀, hf₀, h₀, h_top⟩ := exists_lineStabilizerTest (E := E) (t' := t')
+  let measureFactor := lineStabilizerMeasureFactor targetSplit f₀
+  let planeSize := planeExchangeSize A targetSplit measureFactor
+  obtain ⟨h_size, h_plane⟩ := planeExchangeSize_spec A targetSplit σ σ' hn_even μ f₀ hf₀ h₀ h_top
   let vacuum : ℂˣ := vacuumFactor (isAdapted_homSource A U)
   refine ⟨removePlaneVector A targetSplit μ x, planeSize / ‖(vacuum : ℂ)‖ ^ 2,
     div_pos h_size (sq_pos_of_ne_zero (norm_ne_zero_iff.mpr (Units.ne_zero vacuum))),
@@ -634,7 +666,8 @@ lemma exists_standardExchangeAt_removePlane (U : Space E b u) (V' : Space E r' t
     fun 𝔠 ↦ ?_⟩
   obtain ⟨c, hc, h_eq⟩ := h_rel 𝔠
   obtain ⟨a, h_eq₁⟩ := h_eq.exists_of_same_signs U V₁
-  obtain ⟨γ, hγ_ne, hγ, h_const⟩ := h_plane 𝔠
+  let γ := planeExchangeFactor A targetSplit σ σ' 𝔠 measureFactor
+  obtain ⟨hγ_ne, hγ, h_const⟩ := h_plane 𝔠
   have hc₁ : denominator * ‖(a : ℂ) * c‖ ^ 2 =
       lValueProdInt 𝔠 (targetRankSubHalfCommonRank (card n') (card r')) * ℓ 𝔠 := by
     simpa [Circle.norm_coe] using hc

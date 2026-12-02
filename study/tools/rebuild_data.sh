@@ -104,7 +104,7 @@ run c-inputs $PY $T/direct_inputs.py $ED $LO --marks $MK --min-closure 500 --out
 run volratio-inputs $PY $T/direct_inputs.py $ED New.Data.heightLe_chainDeterminant_one_div --marks $MK --min-closure 500 --out volratio-inputs
 run single-inputs $PY $T/direct_inputs.py $ED New.Data.heightLe_liftDeterminant_ratio --marks $MK --min-closure 500 --out single-inputs
 run cost-inputs $PY $T/direct_inputs.py $ED New.Data.heightLe_liftDeterminant_ratio --marks $MK --min-closure 500 --out cost-inputs
-run aux-inputs $PY $T/direct_inputs.py $ED New.Data.exists_span_isAuxiliaryForm_eq_top --marks $MK --min-closure 500 --out aux-inputs
+run aux-inputs $PY $T/direct_inputs.py $ED New.Data.span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer --marks $MK --min-closure 500 --out aux-inputs
 
 # 主要な量が主張に現れる宣言（量と注記は quantities.json）
 run quantities $PY $T/quantity_uses.py $ED

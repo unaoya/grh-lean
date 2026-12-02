@@ -47,8 +47,9 @@ lemma lt_m_of_le {j : ℕ} (hj : j ≤ 2 * D.ϱ + 1) : j < D.m := by
 modulo the level `levelY ϑ j`, used to write integrals over `R_j \ G_j` as finite sums. Here `R_j`
 is the finite Bessel subgroup `(D.gradingY j hj).besselFin`. The multiplicity of a class is the
 number of translates of `T` under `R_j / (R_j ∩ stdLevel)` that contain it, `stdLevel` the lattice
-stabiliser. -/
-structure IsStageCut (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) (T : Finset (Gf D.E (D.Y j) ⧸ levelY ϑ j)) :
+stabiliser.
+The former name `IsStageCut` referred to restricting the integral in a single stage to a finite set of classes. -/
+structure IsIntegralBoundedOrbitCover (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) (T : Finset (Gf D.E (D.Y j) ⧸ levelY ϑ j)) :
     Prop where
   /-- The group `R_j ∩ stdLevel` permutes `T`. -/
   mem_iff_smul_mem : ∀ p : (D.gradingY j hj).besselFin,
@@ -68,7 +69,7 @@ structure IsStageCut (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) (T : Finset (Gf D.E (D.
 open scoped Pointwise in
 /-- The saturation `coverCut` of supplied orbit representatives is a cut modulo `levelY ϑ j`.
 The compact set meeting the bounded orbits is `C * stdLevel D.E (D.Y j)`. -/
-lemma isStageCut_coverCut (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) {C : Set (Gf D.E (D.Y j))}
+lemma isIntegralBoundedOrbitCover_coverCut (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) {C : Set (Gf D.E (D.Y j))}
     (hC_finite : C.Finite) (hC_supp : C ⊆ Gf.supportedOn (D.Y j) (ϑ.Q : Set (FinPlace D.E)))
     (hC_meets : ∀ x : Gf D.E (D.Y j),
       (D.gradingY j hj).HasBoundedOrbit (twistIdele ϑ).val j x →
@@ -78,7 +79,7 @@ lemma isStageCut_coverCut (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) {C : Set (Gf D.E (
     (h_reps : Set.BijOn (orbit (D.gradingY j hj).besselFin) R
       (orbit (D.gradingY j hj).besselFin ''
         (QuotientGroup.mk (s := levelY ϑ j) '' (C * (stdLevel D.E (D.Y j) : Set _))))) :
-    IsStageCut ϑ j hj (coverCut (S := (D.gradingY j hj).besselFin) (A := stdLevel D.E (D.Y j))
+    IsIntegralBoundedOrbitCover ϑ j hj (coverCut (S := (D.gradingY j hj).besselFin) (A := stdLevel D.E (D.Y j))
       (hC_finite.isCompact.mul isCompact_stdLevel) hR) := by
   have h_off : ∀ x ∈ C * (stdLevel D.E (D.Y j) : Set (Gf D.E (D.Y j))), ∀ w : FinPlace D.E,
       ¬(w ∈ ϑ.Q ∨ star w ∈ ϑ.Q) → x.atPlace w ∈ localIntGL (D.Y j) w := by
@@ -101,11 +102,11 @@ abbrev PositiveStageCuts :=
   ∀ (k : ℕ), k + 1 ≤ 2 * D.ϱ + 1 → Finset (Gf D.E (D.Y (k + 1)) ⧸ levelY ϑ (k + 1))
 
 open scoped Pointwise in
-/-- There is a family of finite cuts satisfying `IsStageCut` at every positive stage. -/
+/-- There is a family of finite cuts satisfying `IsIntegralBoundedOrbitCover` at every positive stage. -/
 lemma exists_positiveStageCuts :
-    ∃ cuts : PositiveStageCuts ϑ, ∀ k hk, IsStageCut ϑ (k + 1) hk (cuts k hk) := by
+    ∃ cuts : PositiveStageCuts ϑ, ∀ k hk, IsIntegralBoundedOrbitCover ϑ (k + 1) hk (cuts k hk) := by
   have h_stage (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) :
-      ∃ T, IsStageCut ϑ j hj T := by
+      ∃ T, IsIntegralBoundedOrbitCover ϑ j hj T := by
     -- Finitely many cosets `c stdLevel`, with `c` supported on `Q ∪ Q̄`, meet all orbits with the
     -- bounds.
     obtain ⟨C, hC_finite, hC_supp, hC_meets⟩ :=
@@ -116,7 +117,7 @@ lemma exists_positiveStageCuts :
     let S := (D.gradingY j hj).besselFin
     let classes := QuotientGroup.mk (s := levelY ϑ j) '' (C * (A : Set (Gf D.E (D.Y j))))
     obtain ⟨R, hR, h_reps⟩ := Set.exists_subset_bijOn classes (orbit S)
-    exact ⟨_, isStageCut_coverCut ϑ j hj hC_finite hC_supp hC_meets hR h_reps⟩
+    exact ⟨_, isIntegralBoundedOrbitCover_coverCut ϑ j hj hC_finite hC_supp hC_meets hR h_reps⟩
   let K := {k : ℕ // k + 1 ≤ 2 * D.ϱ + 1}
   obtain ⟨sets, h_sets⟩ := Classical.axiomOfChoice fun k : K ↦ h_stage (k + 1) k.2
   exact ⟨fun k hk ↦ sets ⟨k, hk⟩, fun k hk ↦ h_sets ⟨k, hk⟩⟩
@@ -141,7 +142,7 @@ def cutMultiplicity : ∀ j : ℕ, j ≤ 2 * D.ϱ + 1 → Gf D.E (D.Y j) ⧸ lev
   | k + 1, hk => coverMultiplicity (D.gradingY (k + 1) hk).besselFin (stdLevel D.E (D.Y (k + 1)))
       (cutPoints ϑ cuts (k + 1) hk)
 
-variable (h_cuts : ∀ k hk, IsStageCut ϑ (k + 1) hk (cuts k hk))
+variable (h_cuts : ∀ k hk, IsIntegralBoundedOrbitCover ϑ (k + 1) hk (cuts k hk))
 
 /-- The set `initialCutPoints ϑ` consists of the classes modulo `levelY ϑ 0` of the elements of
 `D.chosenLevel`, the integral points that reduce to `1` at every prime divisor of `D.piM`: the class
@@ -207,13 +208,13 @@ variable {ϑ} in
 /-- Suppose that the modulus `ϑ.Q` of `ϑ` is empty (`hQ`) and that `k < D.m`. Let `T` be a finite
 set of classes of `Gf D.E (D.Y k)` modulo `levelY ϑ k`, and suppose (`hT`) that every point over `T`
 lies in `localLevel` at the places not dividing `ϑ.normQ = 1`. Then `T` has at most
-`D.residueMatrixCount = M ^ (f n²)` elements, where `M = D.M = p₀ p₁` (the primes of `D`), `f = D.f`
+`D.residueMatrixCardBound = M ^ (f n²)` elements, where `M = D.M = p₀ p₁` (the primes of `D`), `f = D.f`
 is the number of infinite places of `E`, and `n = D.n D.m`. -/
-lemma card_le_residueMatrixCount (hQ : ϑ.Q = ∅) {k : ℕ} (hk : k < D.m)
+lemma card_le_residueMatrixCardBound (hQ : ϑ.Q = ∅) {k : ℕ} (hk : k < D.m)
     {T : Finset (Gf D.E (D.Y k) ⧸ levelY ϑ k)}
     (hT : ∀ x : Gf D.E (D.Y k),
       ↑x ∈ T → x ∈ localLevel (D.Y k) {w : FinPlace D.E | ↑ϑ.normQ ∉ w.asIdeal}) :
-    T.card ≤ D.residueMatrixCount := by
+    T.card ≤ D.residueMatrixCardBound := by
   -- As `Q = ∅`, the points over `T` lie in `stdLevel` and the principal level of `D.piM` lies in
   -- `levelY ϑ k`. So `T` injects into `stdLevel` modulo that principal level.
   have h_out (t : T) : t.val.out ∈ stdLevel D.E (D.Y k) := by
@@ -234,7 +235,7 @@ lemma card_le_residueMatrixCount (hQ : ϑ.Q = ∅) {k : ℕ} (hk : k < D.m)
     _ = D.M ^ (D.f * Fintype.card (D.Y k) ^ 2) := by rw [absNorm_piM, ← pow_mul]
     _ ≤ D.M ^ (D.f * D.n D.m ^ 2) :=
       Nat.pow_le_pow_right NeZero.one_le (by grw [D.card_Y_le hk.le])
-    _ = D.residueMatrixCount := rfl
+    _ = D.residueMatrixCardBound := rfl
 
 /-! ### Sums over the cuts -/
 
@@ -319,7 +320,7 @@ divide `q = ϑ.normQ`. Let `cutSumAt` be the sum of `S` over the tuples got from
 `k`-th coordinate run over the finite set `cutPoints ϑ cuts k`, each term divided by the multiplicity of
 that coordinate. It is an admissible combination of the values of `S` at all such tuples `y'`: a
 finite linear combination with coefficients integral away from `q` (denominator `1`) that, if the
-modulus `ϑ.Q` is empty, have absolute sum at most `D.residueMatrixCount` under every automorphism of
+modulus `ϑ.Q` is empty, have absolute sum at most `D.residueMatrixCardBound` under every automorphism of
 `ℂ`. -/
 lemma isAdmissibleCombination_cutSumAt {k : ℕ} (hk : k ≤ 2 * D.ϱ + 1)
     (S : (∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i) → M)
@@ -327,7 +328,7 @@ lemma isAdmissibleCombination_cutSumAt {k : ℕ} (hk : k ≤ 2 * D.ϱ + 1)
     IsAdmissibleCombination
       (fun y' : ∀ i : ℕ, localLevel (D.Y i) {w : FinPlace D.E | ↑ϑ.normQ ∉ w.asIdeal} ↦
         S fun i : ℕ ↦ ⟦(y' i).val⟧)
-      Set.univ ϑ.normQ 1 (ϑ.Q = ∅) D.residueMatrixCount
+      Set.univ ϑ.normQ 1 (ϑ.Q = ∅) D.residueMatrixCardBound
       (cutSumAt ϑ cuts k hk S fun i : ℕ ↦ ⟦(y i).val⟧) := by
   have h_integral : ∀ c ∈ cutPoints ϑ cuts k hk,
       ((1 : ℕ) : ℂ) * (cutMultiplicity ϑ cuts k hk c : ℂ)⁻¹ ∈ integralAway ϑ.normQ := by
@@ -336,9 +337,9 @@ lemma isAdmissibleCombination_cutSumAt {k : ℕ} (hk : k ≤ 2 * D.ϱ + 1)
     have hn := cutMultiplicity_dvd_explicit_pow ϑ cuts h_cuts hc
     simpa [div_eq_mul_inv] using div_mem_integralAway (hn.mul_left 1)
   have h_size (hQ : ϑ.Q = ∅) (σ : ℂ ≃+* ℂ) :
-      ∑ c ∈ cutPoints ϑ cuts k hk, ‖σ (cutMultiplicity ϑ cuts k hk c : ℂ)⁻¹‖ ≤ D.residueMatrixCount := by
-    have h_card : (cutPoints ϑ cuts k hk).card ≤ D.residueMatrixCount :=
-      card_le_residueMatrixCount hQ (lt_m_of_le hk) fun x ↦ mem_localLevel_of_mem_cutPoints ϑ cuts h_cuts
+      ∑ c ∈ cutPoints ϑ cuts k hk, ‖σ (cutMultiplicity ϑ cuts k hk c : ℂ)⁻¹‖ ≤ D.residueMatrixCardBound := by
+    have h_card : (cutPoints ϑ cuts k hk).card ≤ D.residueMatrixCardBound :=
+      card_le_residueMatrixCardBound hQ (lt_m_of_le hk) fun x ↦ mem_localLevel_of_mem_cutPoints ϑ cuts h_cuts
     grw [sum_le_card_nsmul _ _ (1 : ℝ) (by simp [Nat.cast_inv_le_one]), nsmul_one, h_card]
   refine .of_eq_isOfFinOrder_smul (.of_sum h_integral h_size) fun c hc ↦ ?_
   -- Each term is `1` times the value of `S` at `y` updated by a point `x` integral away from `q`.
@@ -355,17 +356,17 @@ include h_cuts in
 coordinates being the class of `1`. It is an admissible combination of the values of `S` at all
 tuples of points integral at the places that do not divide `q = ϑ.normQ`: a finite linear
 combination with coefficients integral away from `q` (denominator `1`) that, if the modulus `ϑ.Q` is
-empty, have absolute sum at most `D.residueMatrixCount ^ k` under every automorphism of `ℂ`. -/
+empty, have absolute sum at most `D.residueMatrixCardBound ^ k` under every automorphism of `ℂ`. -/
 lemma isAdmissibleCombination_cutSum (k : ℕ) (hk : k ≤ 2 * D.ϱ + 2)
     (S : (∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i) → M) :
     IsAdmissibleCombination
       (fun y : ∀ i : ℕ, localLevel (D.Y i) {w : FinPlace D.E | ↑ϑ.normQ ∉ w.asIdeal} ↦
         S fun i : ℕ ↦ ⟦(y i).val⟧)
-      Set.univ ϑ.normQ 1 (ϑ.Q = ∅) (D.residueMatrixCount ^ k) (cutSum ϑ cuts k hk S) := by
+      Set.univ ϑ.normQ 1 (ϑ.Q = ∅) (D.residueMatrixCardBound ^ k) (cutSum ϑ cuts k hk S) := by
   induction k generalizing S with
   | zero => simpa only [pow_zero, cutSum] using .single 1 (Set.mem_univ 1)
   | succ k ih =>
-    exact (ih (by omega) (cutSumAt ϑ cuts k (by omega) S)).bind 1 D.residueMatrixCount
+    exact (ih (by omega) (cutSumAt ϑ cuts k (by omega) S)).bind 1 D.residueMatrixCardBound
       (fun y _ ↦ isAdmissibleCombination_cutSumAt ϑ cuts h_cuts (by omega) S y) (one_mul 1).dvd
       fun _ ↦ by rw [Nat.abs_cast, pow_succ]
 

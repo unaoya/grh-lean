@@ -188,10 +188,9 @@ lemma SelmerDatum.apply_γ_eq_one {ℓ : ℕ} [ThePrime ℓ] {E O n : Type} [Fie
     exact hv_notMem (by rwa [star_star])
   exact hψ.eq_one_of_mem_inertiaAbove T.γ ⟨v, by simp [Set.conjClosure, hvQ, hv'Q], hγ⟩
 
-/-- Let `D` be admissible data, with CM field `D.E`, primes `p₀, p₁` and level `D.N`;
-`badPlaces D ℓ` is the set of places dividing `ℓ p₀ p₁ D.N`. Let `R` be an `ℓ`-adic representation
-of the Galois group of `D.E`, and `T` a Selmer datum over `O` whose representation `T.ρ` is
-conjugate to `R` over `ℚ̄_ℓ`, whose places are those above `ℓ p₀ p₁` and whose local conditions are
+/-- Let `R` be an `ℓ`-adic representation of the Galois group of `E`, and `T` a Selmer datum over
+`O` whose representation `T.ρ` is conjugate to `R` over `ℚ̄_ℓ`, whose places are those above `ℓ`
+and `ramifiedPlaces` and whose local conditions are
 the crystalline ones; the inertial element `T.γ` acts by the scalar `T.ζ`. Let the places of `Q`
 have prime norm, with `Q`, `Q̄` and the bad places pairwise disjoint, and let `ψ` come by
 `x ↦ x / x̄` from an idele class character of modulus `Q` trivial above `ℓ`. Suppose that for all
@@ -199,26 +198,27 @@ large coefficient rings `O' ⊇ O` the character `ψ` has values in `O'` and `Se
 most `b`, where `O' / ℓ` has length `1`. Then for all large `O'` there is a lattice in `ψ R` on
 which `T.γ` acts by `T.ζ` and whose crystalline Selmer group for `Q` and `T.γ` has length at most
 `b`. -/
-lemma SelmerDatum.TwistedLengthLe.hasDivisibleSelmerLengthLe {ℓ : ℕ} [ThePrime ℓ] {P : Parameters}
-    {D : Data P} {n : Type} [Fintype n] [DecidableEq n]
-    {O : CoeffRing ℓ} {g₀ : AbsGal D} {T : SelmerDatum ℓ (badPlaces D ℓ) g₀ O n}
-    {Q : Finset (FinPlace D.E)} {ψ : AbsGal D →* PadicAlgCl ℓ} {b : ℝ≥0∞}
-    (hT_length : T.TwistedLengthLe Q ψ b) {R : GalRep ℓ D.E n} (h_lattice : IsLatticeIn R T.ρ)
-    (hT_places : (T.places : Set (FinPlace D.E)) = placesDividing D.E ℓ ∪ placesAboveM D)
-    (hT_crys : T.localRelations = crysRelations T.ρ) (hQ : IsAuxiliary (badPlaces D ℓ) Q)
-    (hψ : IsFromU1 (placesDividing D.E ℓ) Q ψ) :
-    HasDivisibleSelmerLengthLe ψ R Q T.γ (O.toIntQpBar T.ζ) b := by
+lemma SelmerDatum.TwistedLengthLe.hasDivisibleSelmerLengthLe {ℓ : ℕ} [ThePrime ℓ]
+    {E : Type} [Field E] [CMFieldWithRoot5040 E] {badPlaces : Finset (FinPlace E)}
+    {ramifiedPlaces : Set (FinPlace E)} {n : Type} [Fintype n] [DecidableEq n]
+    {O : CoeffRing ℓ} {g₀ : Gal(Ω/E)} {T : SelmerDatum ℓ badPlaces g₀ O n}
+    {Q : Finset (FinPlace E)} {ψ : Gal(Ω/E) →* PadicAlgCl ℓ} {b : ℝ≥0∞}
+    (hT_length : T.TwistedLengthLe Q ψ b) {R : GalRep ℓ E n} (h_lattice : IsLatticeIn R T.ρ)
+    (hT_places : (T.places : Set (FinPlace E)) = placesDividing E ℓ ∪ ramifiedPlaces)
+    (hT_crys : T.localRelations = crysRelations T.ρ) (hQ : IsAuxiliary badPlaces Q)
+    (hψ : IsFromU1 (placesDividing E ℓ) Q ψ) :
+    HasDivisibleSelmerLengthLe ramifiedPlaces ψ R Q T.γ (O.toIntQpBar T.ζ) b := by
   refine Eventually.mono hT_length fun O' ⟨hO, ψ', hψ', h_le⟩ ↦ ?_
   let e : O →+* O' := (inclusion hO).toRingHom
   have hψ'γ : ψ' T.γ = 1 := Subtype.ext ((hψ' T.γ).trans (T.apply_γ_eq_one hQ hψ))
   obtain ⟨v, ⟨-, hvℓ⟩, hγ⟩ := T.γ_mem_inertiaAbove
-  have hψ'ℓ : ∀ w ∈ placesDividing D.E ℓ, ∀ g ∈ decompGroup (AbsGal D) (placeOver w), ψ' g = 1 :=
+  have hψ'ℓ : ∀ w ∈ placesDividing E ℓ, ∀ g ∈ decompGroup Gal(Ω/E) (placeOver w), ψ' g = 1 :=
     fun w hw g hg ↦
       Subtype.ext ((hψ' g).trans (hψ.eq_one_of_mem_decompGroup hw w.isPlaceOver_placeOver hg))
-  have h_places : placesDividing D.E ℓ ∪ placesAboveM D ∪ Set.conjClosure Q =
-      (unionWithConj T.places Q : Set (FinPlace D.E)) := by
+  have h_places : placesDividing E ℓ ∪ ramifiedPlaces ∪ Set.conjClosure Q =
+      (unionWithConj T.places Q : Set (FinPlace E)) := by
     simp [unionWithConj, hT_places, Set.conjClosure]
-  let u : AbsGal D →* Matrix n n O' := e.mapMatrix.toMonoidHom.comp T.ρ
+  let u : Gal(Ω/E) →* Matrix n n O' := e.mapMatrix.toMonoidHom.comp T.ρ
   have h_rel : mapRel e '' T.classRelations ⊆
       crysRelations (twistRep (.id O') ψ' u) ∪ {Finsupp.single T.γ 1} := by
     rintro _ ⟨f, hf | rfl, rfl⟩
@@ -238,7 +238,7 @@ lemma SelmerDatum.TwistedLengthLe.hasDivisibleSelmerLengthLe {ℓ : ℕ} [ThePri
       isUnit_sub_one := by simpa using T.isUnit_ζ_sub_one.map e
       mem_inertiaAbove := ⟨v, hvℓ, hγ⟩ }
   have h_length :
-      crystallineSelmerLength (twistRep (.id O') ψ' u) Q T.γ ≤ T.divisibleLength Q e ψ' :=
+      crystallineSelmerLength ramifiedPlaces (twistRep (.id O') ψ' u) Q T.γ ≤ T.divisibleLength Q e ψ' :=
     divisibleSelmerLength_le_divisibleLength T rfl h_places h_rel
   exact ⟨u, ψ', e T.ζ, h_twisted, (normLength_mono h_length).trans h_le⟩
 
@@ -288,7 +288,7 @@ lemma tamePart_ne_one_of_invAvatar_ne_one {ℓ : ℕ} [ThePrime ℓ] {P : Parame
   simp [invAvatar_eq_of_artinMap_eq h_global, h_unr x hx]
 
 open IsDiscreteValuationRing in
-/-- Let `D` be admissible data, with CM field `D.E` and primes `p₀, p₁`, and let `badPlaces D ℓ` be
+/-- Let `D` be admissible data, with CM field `D.E` and primes `p₀, p₁`, and let `admissibleBadPlaces D ℓ` be
 the places dividing `ℓ p₀ p₁ D.N`. Fix an isomorphism `ℂ ≃ ℚ̄_ℓ` and finitely many `ℓ`-adic
 representations `R i` of the Galois group of `D.E` that satisfy `IsMainSummandLike`. Let `w` be a
 chosen place, that is, one dividing the factor `D.piM` of `p₀ p₁`, prime to `ℓ`. Let
@@ -308,7 +308,7 @@ lemma exists_selmerData_isTorsionLevel {ℓ : ℕ} [ThePrime ℓ] {P : Parameter
     {w : FinPlace D.E} (hw : D.IsChosen w) (hwℓ : w ∈ placesAboveM D \ placesDividing D.E ℓ)
     {c : ℕ} (hc : c = (4 * D.f + 3) * D.r * padicValNat ℓ D.chosenGroupOrder) :
     ∃ (O : CoeffRing ℓ) (T : ∀ i : I,
-        SelmerDatum ℓ (badPlaces D ℓ) w.isPlaceOver_placeOver.tameGenerator O (r i)),
+        SelmerDatum ℓ (admissibleBadPlaces D ℓ) w.isPlaceOver_placeOver.tameGenerator O (r i)),
       (∀ i : I, IsLatticeIn (R i) (T i).ρ) ∧
       (∀ i : I, ((T i).places : Set (FinPlace D.E)) = placesDividing D.E ℓ ∪ placesAboveM D) ∧
       (∀ i : I, (T i).localRelations = crysRelations (T i).ρ) ∧
@@ -318,7 +318,7 @@ lemma exists_selmerData_isTorsionLevel {ℓ : ℕ} [ThePrime ℓ] {P : Parameter
   have h_rank (i : I) : Fintype.card (r i) ≤ D.r := (h_main i).rank_mem.2
   -- All large rings carry the data, and arbitrarily large ones have a large residue field.
   have h_large : ∀ᶠ O : CoeffRing ℓ in atTop, ∀ i : I,
-      ∃ T : SelmerDatum ℓ (badPlaces D ℓ) w.isPlaceOver_placeOver.tameGenerator O (r i),
+      ∃ T : SelmerDatum ℓ (admissibleBadPlaces D ℓ) w.isPlaceOver_placeOver.tameGenerator O (r i),
         IsLatticeIn (R i) T.ρ ∧
         ↑T.places = placesDividing D.E ℓ ∪ placesAboveM D ∧
         T.localRelations = crysRelations T.ρ ∧
@@ -374,10 +374,10 @@ theorem exists_mFoldTwist_hasDivisibleSelmerLengthLe {P : Parameters} (D : Data 
     ∃ τ : D.MFoldTwist, ∀ j : D.LiftIndex,
       let ξ : D.Twist := τ.powTwist j
       -- The ramification is auxiliary and small.
-      IsAuxTwist (badPlaces D ℓ) ξ.Q ξ.invAvatar (twistError ℓ D) ∧
+      IsAuxTwist (admissibleBadPlaces D ℓ) ξ.Q ξ.invAvatar (twistError ℓ D) ∧
       -- The Selmer groups of the twisted representations are short.
       (∀ i : I, ∃ (γ : AbsGal D) (ζ : intQpBar ℓ),
-        HasDivisibleSelmerLengthLe ξ.invAvatar (R i) ξ.Q γ ζ (twistError ℓ D)) ∧
+        HasDivisibleSelmerLengthLe (placesAboveM D) ξ.invAvatar (R i) ξ.Q γ ζ (twistError ℓ D)) ∧
       -- The ratios of `L`-values have small valuation.
       ∀ (p : D.CriticalPair) (s : ℤˣ), p.IsRamified →
         ellVal (ιℓ (p.ratio ξ s)) ≤ twistError ℓ D := by
@@ -387,11 +387,11 @@ theorem exists_mFoldTwist_hasDivisibleSelmerLengthLe {P : Parameters} (D : Data 
   let i₀ := offPrimeLevelIndex D ℓ
   have ⟨hw₀, hw₀ℓ, hq⟩ := offPrimeChosenPlace_spec D ℓ
   obtain ⟨hw₀_above, hw₀_notMem⟩ := hw₀ℓ
-  have hS₀ : placesDividing D.E ℓ ⊆ badPlaces D ℓ :=
-    Set.subset_union_left.trans (placesDividing_union_subset_badPlaces D ℓ)
+  have hS₀ : placesDividing D.E ℓ ⊆ admissibleBadPlaces D ℓ :=
+    Set.subset_union_left.trans (placesDividing_union_subset_admissibleBadPlaces D ℓ)
   let g₀ : AbsGal D := w₀.isPlaceOver_placeOver.tameGenerator
-  have hg₀ : g₀ ∈ inertiaAbove (badPlaces D ℓ \ placesDividing D.E ℓ) :=
-    ⟨w₀, ⟨placesDividing_union_subset_badPlaces D ℓ (.inr hw₀_above), hw₀_notMem⟩,
+  have hg₀ : g₀ ∈ inertiaAbove (admissibleBadPlaces D ℓ \ placesDividing D.E ℓ) :=
+    ⟨w₀, ⟨placesDividing_union_subset_admissibleBadPlaces D ℓ (.inr hw₀_above), hw₀_notMem⟩,
       placeOver w₀, w₀.isPlaceOver_placeOver, Subtype.property _⟩
   have hm : 1 ≤ D.m := D.nat_le_of_hasLogBound
   have h_one : 1 ∈ D.LiftIndex := ⟨le_rfl, hm⟩
@@ -399,7 +399,7 @@ theorem exists_mFoldTwist_hasDivisibleSelmerLengthLe {P : Parameters} (D : Data 
   let ε : ℝ≥0 := (1 / 2) ^ ℓ
   have h_error : (twistError ℓ D : ℝ≥0∞) = c + ε := by simp [twistError, c, ε]
   obtain ⟨O, T, h_lattice, h_places, h_crys, hβ_le, h_level⟩ :
-      ∃ (O : CoeffRing ℓ) (T : ∀ i : I, SelmerDatum ℓ (badPlaces D ℓ) g₀ O (r i)),
+      ∃ (O : CoeffRing ℓ) (T : ∀ i : I, SelmerDatum ℓ (admissibleBadPlaces D ℓ) g₀ O (r i)),
         (∀ i : I, IsLatticeIn (R i) (T i).ρ) ∧
         (∀ i : I, ((T i).places : Set (FinPlace D.E)) = placesDividing D.E ℓ ∪ placesAboveM D) ∧
         (∀ i : I, (T i).localRelations = crysRelations (T i).ρ) ∧
@@ -407,8 +407,8 @@ theorem exists_mFoldTwist_hasDivisibleSelmerLengthLe {P : Parameters} (D : Data 
         IsTorsionLevel T (c + 2) :=
     exists_selmerData_isTorsionLevel hR hw₀ ⟨hw₀_above, hw₀_notMem⟩ rfl
   have h_systems (k : {p : D.CriticalPair // p.IsRamified} × ℤˣ) :
-      ∃ Y : StickelbergerSystem ℓ (badPlaces D ℓ) g₀, ∀ ξ : D.Twist,
-        IsAuxiliary (badPlaces D ℓ) ξ.Q → IsFromU1 (placesDividing D.E ℓ) ξ.Q ξ.invAvatar →
+      ∃ Y : StickelbergerSystem ℓ (admissibleBadPlaces D ℓ) g₀, ∀ ξ : D.Twist,
+        IsAuxiliary (admissibleBadPlaces D ℓ) ξ.Q → IsFromU1 (placesDividing D.E ℓ) ξ.Q ξ.invAvatar →
         ∀ b : ℝ≥0∞, ellVal (groupRingEval ξ.invAvatar (Y.element ξ.Q)) ≤ Y.β + b →
           ellVal (ιℓ ((k.1 : D.CriticalPair).ratio ξ k.2)) ≤
             4 * ellVal (w₀.q - 1 : PadicAlgCl ℓ) + b :=
@@ -416,7 +416,7 @@ theorem exists_mFoldTwist_hasDivisibleSelmerLengthLe {P : Parameters} (D : Data 
   choose Y hY using h_systems
   obtain ⟨Q, ψ, g, hQ, hψ⟩ : ∃ (Q : Finset (FinPlace D.E)) (ψ : AbsGal D →* PadicAlgCl ℓ)
       (g : Q → AbsGal D),
-      IsAuxiliary (badPlaces D ℓ) Q ∧ ∀ j ∈ D.LiftIndex, IsSmallTwist T Y ε Q (ψ ^ j) g :=
+      IsAuxiliary (admissibleBadPlaces D ℓ) Q ∧ ∀ j ∈ D.LiftIndex, IsSmallTwist T Y ε Q (ψ ^ j) g :=
     exists_anticyclotomic_twist T Y hS₀ hg₀ h_level hm (by positivity)
   -- `ψ` is the avatar of the inverse of a tame character `τ`, an `m`-fold twist because
   -- `ψ, …, ψ ^ m` ramify at all primes of `Q`.
@@ -481,11 +481,11 @@ lemma New.Selmer.exists_mFoldTwist_selmerLengthLe_inv_ratio_le {P : Parameters} 
     (hR₁ : ∀ b : B, ∃ (t : ℕ) (J : (D.E →+* ℂ) → Multiset ℤ), AdmissibleMainSummandLike D t J (R₁ b)) :
     ∃ τ : D.MFoldTwist, ∀ j : D.LiftIndex,
       let ϑ : D.Twist := τ.powTwist j
-      IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D) ∧
+      IsAuxTwist (admissibleBadPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistError ℓ D) ∧
       (∀ a : A, ∃ (γ : AbsGal D) (ζ : intQpBar ℓ),
-        HasDivisibleSelmerLengthLe ϑ.invAvatar (R a) ϑ.Q γ ζ (twistError ℓ D)) ∧
+        HasDivisibleSelmerLengthLe (placesAboveM D) ϑ.invAvatar (R a) ϑ.Q γ ζ (twistError ℓ D)) ∧
       (∀ b : B, ∃ (γ : AbsGal D) (ζ : intQpBar ℓ),
-        HasDivisibleSelmerLengthLe ϑ.invAvatar (R₁ b) ϑ.Q γ ζ (twistError ℓ D)) ∧
+        HasDivisibleSelmerLengthLe (placesAboveM D) ϑ.invAvatar (R₁ b) ϑ.Q γ ζ (twistError ℓ D)) ∧
       ∀ (p : D.CriticalPair) (s : ℤˣ), p.IsRamified →
         ‖ι.ιℓ (p.ratio ϑ s)⁻¹‖ ≤ exp (twistError ℓ D * log ℓ) := by
   -- join the families over `A ⊕ B`; `SummandCoordIndex` is the index type `D.RowIndex` on the left

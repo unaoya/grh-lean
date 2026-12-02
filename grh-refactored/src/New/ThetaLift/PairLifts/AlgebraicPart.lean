@@ -77,9 +77,8 @@ lemma cast_chosenGroupOrder_mul_denomBound_sq_ne_zero (p : D.CriticalPair) :
 p.rowLengthSum` is nonzero. It is the scalar by which `normalizedPairLift` is a multiple of the unscaled
 lift, for an index set with `k` elements. -/
 lemma vacuumScale_pow_mul_pow_rowLengthSum_ne_zero (p : D.CriticalPair) (k : ℕ) :
-    P.vacuumScale D.towerExp ^ k * (star (D.piMBar : ℂ) * P.jetScale D.towerExp) ^ p.rowLengthSum ≠
-      0 := by
-  simp
+    p.algPartLiftScale k ≠ 0 := by
+  simp [algPartLiftScale]
 
 /-- Let `p = (ν, z)` be a critical pair with `z ≥ 2` and `ϑ` a tame character. The lift
 `normalizedPairLift H ϑ` of the character `ν ϑ`, from U(1) to the definite `U(2 z)`, is nonzero. -/
@@ -105,10 +104,6 @@ lemma algPart_pos (H : p.HasLiftRank n) (ϑ : D.TameChar) : 0 < algPart H ϑ := 
   have h_level : 0 < ϑ.normQ := Nat.pos_of_ne_zero (by simp [Finset.prod_eq_zero_iff])
   rw [algPart_eq_norm_sq_div]
   exact_mod_cast (show (0 : ℝ) < ‖normalizedPairLift H ϑ‖ ^ 2 / ϑ.normQ ^ (card n - 1) by positivity)
-
-/-- Scale of a critical lift at the given rank. -/
-noncomputable def algPartLiftScale (p : D.CriticalPair) (rank : ℕ) : ℂ :=
-  P.vacuumScale D.towerExp ^ rank * (star (D.piMBar : ℂ) * P.jetScale D.towerExp) ^ p.rowLengthSum
 
 /-- The multiplier of the algebraic part. -/
 noncomputable def algPartMultiplier (H : p.HasLiftRank n) : ℂ :=

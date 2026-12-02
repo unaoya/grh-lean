@@ -84,8 +84,9 @@ namespace New.Parameters
 
 variable (P : Parameters) (s : ℕ)
 
-/-- The number `u` chosen in the Chowla–Selberg formula `CMLattice.chowla_selberg` for
-`cmCurve`. See `norm_iota_chowlaSelbergUnit` and `area_mul_norm_chowlaSelbergUnit_sq`. -/
+/-- The fixed denominator in `periodFactor`, chosen by the Chowla–Selberg formula for
+`cmCurve`. It has norm one at every finite place and satisfies the conjugate area equation
+`area_mul_norm_chowlaSelbergUnit_sq`. -/
 def chowlaSelbergUnit : ℂ := P.cmCurve.chowla_selberg.choose
 
 lemma norm_iota_chowlaSelbergUnit (p : ℕ) [Fact p.Prime] [PadicPlace p] :
@@ -332,27 +333,38 @@ lemma span_vacuumRoot_eq (τ : P.Φ s) :
       (h_ratio y).trans_le (norm_adeleExtension_le_one φ hy)
     exact Submodule.mem_span_singleton.2 ⟨⟨_, h_mem⟩, div_mul_cancel₀ (conj (Φ τ y)) h_root⟩
 
+/-- Dividing `vacuumRoot` by a `p`-adic unit preserves its norm, the inverse norm of the
+finite idele `α` at the place of `weightEmbedding ιₚ τ`. -/
+lemma norm_iota_vacuumRoot_div (τ : P.Φ s) {u : ℂ} (hu : ‖ιₚ u‖ = 1) :
+    ‖ιₚ (P.vacuumRoot s / u)‖ = ‖adeleExtension (weightEmbedding ιₚ τ) (P.α s).val‖⁻¹ := by
+  rw [map_div₀, norm_div, hu, div_one, norm_iota_vacuumRoot τ]
+
 /-- At a `p`-adic place `ιₚ` of `ℂ`, the absolute value of `periodFactor` equals that of
 `vacuumRoot`. It is the inverse of the absolute value of the idele `P.α s` of the Weil data at the
 place of `weightEmbedding ιₚ τ : y ↦ ιₚ (τ ȳ)`. -/
 lemma norm_iota_periodFactor (τ : P.Φ s) :
-    ‖ιₚ (P.periodFactor s)‖ = ‖adeleExtension (weightEmbedding ιₚ τ) (P.α s).val‖⁻¹ := by
-  rw [periodFactor, map_div₀, norm_div, norm_iota_chowlaSelbergUnit, div_one,
-    norm_iota_vacuumRoot τ]
+    ‖ιₚ (P.periodFactor s)‖ = ‖adeleExtension (weightEmbedding ιₚ τ) (P.α s).val‖⁻¹ :=
+  norm_iota_vacuumRoot_div τ (P.norm_iota_chowlaSelbergUnit p)
+
+/-- If `α⁻¹ y` is integral, then `(vacuumRoot / u) * conj (τ y)` is integral at any
+`p`-adic place at which `u` is a unit. -/
+lemma norm_vacuumRoot_div_mul_conj_le_one {y : P.E s} (hy : finiteImage id y ∈ Ô (P.E s))
+    (τ : P.Φ s) {u : ℂ} (hu : ‖ιₚ u‖ = 1) : ‖ιₚ ((P.vacuumRoot s / u) * conj (Φ τ y))‖ ≤ 1 := by
+  rw [map_mul, norm_mul, norm_iota_vacuumRoot_div τ hu]
+  simpa [finiteImage_id_eq_inv_alpha_mul, starRingEnd_apply y] using
+    norm_adeleExtension_le_one (weightEmbedding ιₚ τ) hy
 
 /-- For `y` in `𝔞₀` (that is, `α⁻¹ y` is an integral adele) the coefficients
 `periodFactor * conj (τ y)` of the linear form `z ↦ periodFactor * y† z` are integral at the
 `p`-adic place `ιₚ` of `ℂ`. -/
 lemma norm_periodFactor_mul_conj_le_one {y : P.E s} (hy : finiteImage id y ∈ Ô (P.E s))
-    (τ : P.Φ s) : ‖ιₚ (P.periodFactor s * conj (Φ τ y))‖ ≤ 1 := by
-  -- The left side is the absolute value of `α⁻¹ y` at the place of `weightEmbedding ιₚ τ`.
-  simpa [finiteImage_id_eq_inv_alpha_mul, norm_iota_periodFactor τ, starRingEnd_apply y] using
-    norm_adeleExtension_le_one (weightEmbedding ιₚ τ) hy
+    (τ : P.Φ s) : ‖ιₚ (P.periodFactor s * conj (Φ τ y))‖ ≤ 1 :=
+  norm_vacuumRoot_div_mul_conj_le_one hy τ (P.norm_iota_chowlaSelbergUnit p)
 
 variable (P s) in
 /-- If the prime `p` does not divide `q₁ = P.q₁ s`, the order of the roots of unity that generate
-`E = P.E s` over `K`, then `periodFactor` is a unit at the `p`-adic place `ιₚ` of `ℂ`. -/
-lemma norm_iota_periodFactor_eq_one (hp : ¬p ∣ P.q₁ s) : ‖ιₚ (P.periodFactor s)‖ = 1 := by
+`E = P.E s` over `K`, then `vacuumRoot` is a unit at the `p`-adic place `ιₚ` of `ℂ`. -/
+lemma norm_iota_vacuumRoot_eq_one (hp : ¬p ∣ P.q₁ s) : ‖ιₚ (P.vacuumRoot s)‖ = 1 := by
   -- With `τ = Φ 1`, the number `vacuumRoot` generates the module spanned by the `τ ȳ` with `y` in
   -- `𝔞₀⁻¹`. The integrality of `α⁻¹` gives `𝔞₀⁻¹ ⊆ 𝓞 E`. Separately, the ideal `𝔞₀⁻¹`
   -- contains `q₁`, which has norm one at `p`.
@@ -379,8 +391,14 @@ lemma norm_iota_periodFactor_eq_one (hp : ¬p ∣ P.q₁ s) : ‖ιₚ (P.period
     calc 1 = ‖ιₚ c‖ * ‖ιₚ (P.vacuumRoot s)‖ := by
           rw [← norm_mul, ← map_mul, ← smul_eq_mul, ← Subring.smul_def, hc, map_natCast, h_norm_q₁]
       _ ≤ ‖ιₚ (P.vacuumRoot s)‖ := mul_le_of_le_one_left (norm_nonneg _) c.prop
-  rw [periodFactor, map_div₀, norm_div, norm_iota_chowlaSelbergUnit, div_one]
   exact h_le.antisymm h_ge
+
+variable (P s) in
+/-- If the prime `p` does not divide `q₁ = P.q₁ s`, the order of the roots of unity that generate
+`E = P.E s` over `K`, then `periodFactor` is a unit at the `p`-adic place `ιₚ` of `ℂ`. -/
+lemma norm_iota_periodFactor_eq_one (hp : ¬p ∣ P.q₁ s) : ‖ιₚ (P.periodFactor s)‖ = 1 := by
+  rw [periodFactor, map_div₀, norm_div, norm_iota_chowlaSelbergUnit, div_one]
+  exact P.norm_iota_vacuumRoot_eq_one s hp
 
 /-- The integers of `P.E s` have integral finite image: for `a` in the ring of integers `𝓞 (P.E s)`,
 the finite adele `α⁻¹ a` (`finiteImage id a`) lies in `Ô (P.E s)`. -/
@@ -832,8 +850,20 @@ lemma normalizedShift_prod_comp_of_mem_lattice
 
 end FrameProduct
 
-/-- Reconstruct the product using the two representative systems at the same period. -/
-lemma exists_isResolutionProduct_of_fourierRepresentatives (V : Space (P.E s) n ε) [hV : V.IsStd] {M N : ℕ}
+/-- Reconstruct the Weil vector of the product of the monomial sections
+`C.monomialSection (x i)` composed with the frame forms `resolutionLinearForm (b / P.areaScale) w i`,
+using the representatives `reps` and `periods` and the reference point `q`. -/
+noncomputable def resolutionProductReconstruction (V : Space (P.E s) n ε)
+    {I Y Γ : Type} [Fintype I] [Fintype Y] [Fintype Γ]
+    (C : CMLattice P.d) (b : ℂ) (w : I → P.E s) (x : I × n → ℕ × ℕ × ℕ)
+    (reps : Y → n → P.E s) (periods : Γ → n → P.E s) (N : ℕ)
+    (q : InfinitePlace (P.E s) × n → ℂ) : 𝒮 V :=
+  V.thetaFourierReconstruction reps periods N
+    (∏ i : I × n, C.monomialSection (x i) ∘ resolutionLinearForm (b / P.areaScale) w i) q
+
+/-- The Fourier reconstruction is the resolution product, has integral values and
+satisfies the theta translation law for the lattice scaled by the conjugate of `δ`. -/
+lemma resolutionProductReconstruction_spec (V : Space (P.E s) n ε) [hV : V.IsStd] {M N : ℕ}
     {I : Type} [Fintype I] {w : I → P.E s} {m : I → ℕ} (δ : 𝓞 P.K) (hN_ne : N ≠ 0)
     (hN : δ * conj (δ : ℂ) = N) (hw : IsTightFrame w m M) (x : I × n → ℕ × ℕ × ℕ)
     (hx : ∀ i : I × n, CMLattice.monomialDeg (x i) = m i.1)
@@ -844,11 +874,11 @@ lemma exists_isResolutionProduct_of_fourierRepresentatives (V : Space (P.E s) n 
     (h_periods : IsRepresentativeSystem periods (idealLattice (P.E s) n)
       (star (algebraMap P.K (P.E s) δ) • idealLattice (P.E s) n))
     {q : InfinitePlace (P.E s) × n → ℂ} (hq : entireTheta V.vacElem q ≠ 0) :
-    ∃ F : 𝒮 V,
-      IsResolutionProduct V C (a / conj (δ : ℂ)) w m (fun i : I × n ↦ C.monomialSection (x i)) F ∧
-      (∀ (p : ℕ) [Fact p.Prime] [PadicPlace p] (y : n → 𝔸f (P.E s)), ‖ιₚ (F (finVec y))‖ ≤ 1) ∧
-      IsThetaFunction (star (algebraMap P.K (P.E s) δ) • idealLattice (P.E s) n)
-        (entireTheta F) := by
+    let F := resolutionProductReconstruction V C (a / conj (δ : ℂ)) w x reps periods N q
+    IsResolutionProduct V C (a / conj (δ : ℂ)) w m (fun i : I × n ↦ C.monomialSection (x i)) F ∧
+    (∀ (p : ℕ) [Fact p.Prime] [PadicPlace p] (y : n → 𝔸f (P.E s)), ‖ιₚ (F (finVec y))‖ ≤ 1) ∧
+    IsThetaFunction (star (algebraMap P.K (P.E s) δ) • idealLattice (P.E s) n)
+      (entireTheta F) := by
   -- The product `S` of the monomial sections, pulled back along the linear forms `A i`, is fixed
   -- by the signed translations along `δ̄ 𝔞₀ⁿ`, so by Fourier inversion it is `entireTheta F` for a
   -- vector `F`. Values of `F` are products of torsion values of monomials, which are integral.
@@ -908,9 +938,10 @@ lemma exists_isResolutionProduct_of_fourierRepresentatives (V : Space (P.E s) n 
   have h_int (p : ℕ) [Fact p.Prime] [PadicPlace p] (y : n → 𝔸f (P.E s)) :
       ‖ιₚ (F (finVec y))‖ ≤ 1 :=
     h_prod.norm_iota_apply_le_one hN_ne hN hw.finiteImage_mem hx ha y
-  refine ⟨F, h_prod, h_int, ?_⟩
-  rw [hΘ]
-  exact hS_theta
+  have h_Ftheta : IsThetaFunction (star (algebraMap P.K (P.E s) δ) • idealLattice (P.E s) n)
+      (entireTheta F) := by
+    rwa [hΘ]
+  exact ⟨h_prod, h_int, h_Ftheta⟩
 
 /-- Let `V` be a standard space (signs `1`, point the identity). Let `δ δ̄ = N ≠ 0` for an integer
 `δ` of `K`, and let `w` be a tight frame of length `M` with multiplicities `m`. Let
@@ -943,8 +974,8 @@ lemma exists_isResolutionProduct_of_isTightFrame (V : Space (P.E s) n ε) [hV : 
   obtain ⟨Y, _, reps, h_reps⟩ := exists_isRepresentativeSystem_inv_smul (n := n) hδ_int hN_ne hN_E
   obtain ⟨Γ, _, periods, h_periods⟩ := exists_isRepresentativeSystem_star_smul (n := n) hδ_int hN_ne hN_E
   obtain ⟨q, hq⟩ := Function.ne_iff.1 V.entireTheta_vacElem_ne_zero
-  exact exists_isResolutionProduct_of_fourierRepresentatives V δ hN_ne hN hw x hx ha h_area
-    h_reps h_periods hq
+  exact ⟨_, resolutionProductReconstruction_spec V δ hN_ne hN hw x hx ha h_area
+    h_reps h_periods hq⟩
 
 end New.Parameters
 

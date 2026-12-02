@@ -20,7 +20,9 @@ namespace New.Data
 open Submodule Module Real Finset LevelPlaces.LevelForm Parameters
 
 variable {P : Parameters} (D : Data P) {scale : ℂˣ}
-variable (h_scale : IsSeesawScale D.besselForm D.besselPoint scale)
+variable {g₀ : GInf D.E (D.signsY 0)}
+  {t₀ : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ}
+  (h_scale : IsSeesawScale t₀ g₀ scale)
 
 include h_scale in
 /-- Integral ramified forms whose projected lifts have squared norm at most
@@ -30,7 +32,7 @@ complex conjugate span the ramified source when `exp B` covers the short-basis t
 theorem span_setOf_normSqAt_projectedPoincare_le_eq_top (B : ℝ)
     (hB : D.shortSpanningThreshold ≤ exp B) :
     span ℂ {φ ∈ D.integralRamified | ∀ (s : D.chosenGL) (σ : ℂ ≃+* ℂ),
-      (D.Θ 1 (D.projectedPoincare scale s φ)).normSqAt σ ≤
+      (D.Θ 1 (D.projectedPoincareAt g₀ t₀ scale s φ)).normSqAt σ ≤
         exp (D.mainAmount - D.m * D.totalRemainder +
           2 * (∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p) + B + D.compositeLiftLogError +
           log D.projectedPoincareClassFactor)} = ⊤ := by

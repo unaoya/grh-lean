@@ -84,7 +84,7 @@
  },
  "aux": {
   "label": "補助の保型形式",
-  "name": "New.Data.exists_span_isAuxiliaryForm_eq_top",
+  "name": "New.Data.span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer",
   "group": "下界"
  },
  "e1": {
@@ -301,7 +301,7 @@
   "label": "",
   "name": "New.Parameters.squareFrameVector_spec",
   "editions": {
-   "grh": "New.Parameters.exists_coprime_isTightFrame_sq"
+   "grh": "New.Parameters.isTightFrame_sumElim_inv_pow_orbit"
   },
   "note": "置き換えの候補：squareFrameBase、squareFrameIndex、squareFrameVector、squareFrameVector_spec"
  },
@@ -309,7 +309,7 @@
   "label": "",
   "name": "New.Parameters.finHeisenbergOp_rho_eq_smul",
   "editions": {
-   "grh": "New.Parameters.exists_finHeisenbergOp_rho_eq_smul"
+   "grh": "New.Parameters.finHeisenbergOp_rho_eq_smul"
   },
   "note": "置き換えの候補：New.Parameters.finHeisenbergOp_rho_eq_smul、New.Parameters.heisenbergTranslationPhase"
  },
@@ -317,9 +317,9 @@
   "label": "",
   "name": "New.Parameters.hasNormalForm_jetSeries_atRoot"
  },
- "exists_intVacuum_eq_sum_of_fourierRepresentatives": {
+ "intVacuum_eq_sum_of_fourierRepresentatives": {
   "label": "",
-  "name": "New.Parameters.exists_intVacuum_eq_sum_of_fourierRepresentatives"
+  "name": "New.Parameters.intVacuum_eq_sum_of_fourierRepresentatives"
  },
  "exists_isResolutionProduct_of_isTightFrame": {
   "label": "",
@@ -327,7 +327,7 @@
  },
  "exists_rho_finiteImage_eq_and_mem_integralAfter": {
   "label": "",
-  "name": "New.Parameters.exists_rho_finiteImage_eq_and_mem_integralAfter"
+  "name": "New.Parameters.exists_rho_finiteImage_family_eq_and_mem_integralAfter"
  },
  "finiteImage_resolutionVectors_mem": {
   "label": "",

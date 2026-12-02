@@ -10,56 +10,73 @@ public import New.ThetaLift.AuxiliaryPair
 
 namespace New.Selmer
 
-/-- Numerical and local hypotheses for the representation attached to a theta lift.
-
-The weights are indexed by the lifts. The two level primes specify which places may ramify;
-the chosen places and the character order control the eigenvalues of tame inertia.
--/
-structure LiftRepresentationData (E : Type*) [Field E] [CMType E] where
+/-- The ranks and number of lifts that enter the bounds on the jumps of a main summand. -/
+structure LiftRankBounds where
+  /-- The maximal rank of the main summand. -/
   r : ℕ
+  /-- The maximal length of the cyclotomic string. -/
   t : ℕ
+  /-- The number of lifts. -/
   m : ℕ
+  /-- The bottom rank used in the bound on the number of low jumps. -/
   k : ℕ
-  halfGap : ℕ
-  weight : ℕ → NumberField.InfinitePlace E → ℕ
-  rank_add_one : r + 1 = k + m
-  r_pos : 0 < r
-  k_pos : 0 < k
-  r_odd : Odd r
-  t_odd : Odd t
-  k_even : Even k
-  r_add_six_le_t : r + 6 ≤ t
-  k_add_t_add_one_le_halfGap : k + t + 1 ≤ halfGap
-  hundred_mul_m_le_k : 100 * m ≤ k
-  levelPrime : Fin 2 → ℕ
-  levelPrime_prime : ∀ i, (levelPrime i).Prime
-  levelPrime_injective : Function.Injective levelPrime
-  chosenPlaces : Finset (FinPlace E)
-  chosen_conj_disjoint : ∀ w ∈ chosenPlaces, star w ∉ chosenPlaces
-  chosen_above_level : ∀ w ∈ chosenPlaces, ∃ i, ↑(levelPrime i) ∈ w.asIdeal
-  above_level_chosen_or_conj : ∀ w i, ↑(levelPrime i) ∈ w.asIdeal →
-    w ∈ chosenPlaces ∨ star w ∈ chosenPlaces
-  norm_eq_levelPrime : ∀ (w : FinPlace E) i, ↑(levelPrime i) ∈ w.asIdeal → w.q = levelPrime i
-  chosenRepresentative : Fin 2 → FinPlace E
-  chosenRepresentative_mem : ∀ i, chosenRepresentative i ∈ chosenPlaces
-  chosenRepresentative_above : ∀ i, ↑(levelPrime i) ∈ (chosenRepresentative i).asIdeal
-  tamePart : (w : FinPlace E) → MulChar (ResField w) ℂ
-  characterOrder : ℕ
-  tamePart_eq_one : ∀ w ∉ chosenPlaces, tamePart w = 1
-  orderOf_tamePart : ∀ w ∈ chosenPlaces, orderOf (tamePart w) = characterOrder
-  three_dvd_characterOrder : 3 ∣ characterOrder
-  characterOrder_sq_dvd : ∀ i, characterOrder ^ 2 ∣ levelPrime i - 1
-  rank_is_pow_three : ∃ a : ℕ, r = 3 ^ (a + 1)
-  characterOrder_not_dvd : ∀ p : ℕ, p.Prime → ∀ j ∈ Set.Icc 1 m,
-    ∀ u ∈ Set.Icc 1 (4 * r + 2), ∀ b : ℕ, ¬characterOrder ∣ j * (p ^ b * u)
-  chosenGroupOrder : ℕ
-  chosenGroupOrder_pos : 0 < chosenGroupOrder
-  levelPrime_pow_sub_one_dvd : ∀ i d, 1 ≤ d → d ≤ r →
-    levelPrime i ^ d - 1 ∣ chosenGroupOrder
 
-/-- The separation between consecutive lift weights. -/
-def LiftRepresentationData.gap {E : Type*} [Field E] [CMType E]
-    (A : LiftRepresentationData E) : ℕ :=
-  2 * A.halfGap
+/-- The high Hodge–Tate weights of the lifts and their separation. -/
+structure LiftWeightSchedule (E : Type*) [Field E] where
+  /-- Half the separation between consecutive lift weights. -/
+  halfGap : ℕ
+  /-- The high weight of each lift at each infinite place. -/
+  weight : ℕ → NumberField.InfinitePlace E → ℕ
+
+/-- The two principal level primes and the finite places chosen above them. -/
+structure LiftLevel (E : Type*) [Field E] [NumberField E] where
+  levelPrime : Fin 2 → ℕ
+  chosenPlaces : Set (FinPlace E)
+
+/-- The finite places above either of two specified rational primes. -/
+def placesAbovePrimes (E : Type) [Field E] [NumberField E] (prime : Fin 2 → ℕ) : Set (FinPlace E) :=
+  {v : FinPlace E | ∃ i : Fin 2, ↑(prime i) ∈ v.asIdeal}
+
+@[simp, grind =]
+lemma star_mem_placesAbovePrimes {E : Type} [Field E] [CMType E] (prime : Fin 2 → ℕ)
+    {v : FinPlace E} : star v ∈ placesAbovePrimes E prime ↔ v ∈ placesAbovePrimes E prime := by
+  simp [placesAbovePrimes]
+
+/-- The finite places above the principal level primes. -/
+def LiftLevel.placesAboveLevel {E : Type} [Field E] [NumberField E] (level : LiftLevel E) :
+    Set (FinPlace E) :=
+  placesAbovePrimes E level.levelPrime
+
+/-- The principal level consists of distinct split primes with one place from each conjugate pair. -/
+structure LiftLevel.IsSplit {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E]
+    (level : LiftLevel E) : Prop where
+  levelPrime_prime : ∀ i, (level.levelPrime i).Prime
+  levelPrime_injective : Function.Injective level.levelPrime
+  chosen_conj_disjoint : ∀ w ∈ level.chosenPlaces, star w ∉ level.chosenPlaces
+  chosen_above_level : level.chosenPlaces ⊆ level.placesAboveLevel
+  above_level_chosen_or_conj : ∀ w i, ↑(level.levelPrime i) ∈ w.asIdeal →
+    w ∈ level.chosenPlaces ∨ star w ∈ level.chosenPlaces
+  norm_eq_levelPrime : ∀ (w : FinPlace E) i, ↑(level.levelPrime i) ∈ w.asIdeal →
+    w.q = level.levelPrime i
+
+/-- The common order of the chosen tame characters divides the residue field orders with the
+multiplicities needed for scaling primitive polynomials. -/
+structure HasLiftTameOrder {E : Type} [Field E] [NumberField E] (level : LiftLevel E)
+    (ω : (w : FinPlace E) → MulChar (ResField w) ℂ) (order : ℕ) : Prop where
+  orderOf_at_chosen : ∀ w ∈ level.chosenPlaces, orderOf (ω w) = order
+  three_dvd : 3 ∣ order
+  sq_dvd_levelPrime : ∀ i, order ^ 2 ∣ level.levelPrime i - 1
+
+/-- A positive integer divisible by the orders that occur in tame inertia in the specified ranks. -/
+structure LiftLevel.IsCommonInertiaOrder {E : Type} [Field E] [NumberField E]
+    (level : LiftLevel E) (maxRank groupOrder : ℕ) : Prop where
+  pos : 0 < groupOrder
+  pow_sub_one_dvd : ∀ i d, 1 ≤ d → d ≤ maxRank → level.levelPrime i ^ d - 1 ∣ groupOrder
+
+/-- Multiplying by a lift index and any power of the coefficient prime cannot make a short
+positive exponent divisible by the tame character order. -/
+def AvoidsShortTamePowers (order ℓ maxRank liftCount : ℕ) : Prop :=
+  ∀ j ∈ Set.Icc 1 liftCount, ∀ u ∈ Set.Icc 1 (4 * maxRank + 2), ∀ b : ℕ,
+    ¬order ∣ j * (ℓ ^ b * u)
 
 end New.Selmer

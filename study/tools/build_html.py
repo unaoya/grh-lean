@@ -883,7 +883,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <p class="lead">下界の依存のグラフでは C が ① にも依存し、しかも二本の道を通る。その道を橋として取り出した {TAG['der']}（<code>study/tools/upper_to_e3.py</code>、根 C、目標 ①）。</p>
 <ul class="how">
 <li><b>道 1：L 値の比の高さ</b>（grh）：C → 良いひねりの族（<code>heightLe_liftDeterminant_ratio</code>）→ … → <code>heightLe_inv_ratio</code> → 対が小さい形式 <code>exists_isTestForm_le_norm_inner_trivialLift</code> → 代数的部分の積の根 <code>exists_root_prod_integralAlgebraicPart</code> → 平坦な組の代数的部分のすべての共役の評価 <code>norm_map_integralAlgebraicPart_le</code> → 平坦な組のテータ核の値の評価 <code>sqrt_weylNormSq_pointKernel_le</code> → ①。高さを抑えるには、L 値の代数的部分（代数的な数）のすべての共役が小さいことが要り、その評価にテータ核の値の大きさとして ① を使う（重さ 0、平坦な組）。② と ④ に届く鎖と同じ道の途中から分かれる。</li>
-<li><b>道 2：補助形式</b>（grh）：C → 補助形式 <code>exists_span_isAuxiliaryForm_eq_top</code> → 整で小さい持ち上げを持つ補助形式が全体を張る <code>span_short_lifts_eq_top</code> → 下の鎖の持ち上げが整で小さい <code>lowerChain_integral_and_weylNormSq_le</code> → 最後の道の周期の共役 <code>norm_lastPathPeriod_le</code> → 最後の道の核の大きさ <code>sqrt_weylNormSq_lastPathKernel_le</code> → ①。上界の A(a)（整で小さい形式が張る）と同じ形の議論を、下界の側の補助形式について行う。</li>
+<li><b>道 2：補助形式</b>（grh）：C → 補助形式 <code>span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer</code> → 整で小さい持ち上げを持つ補助形式が全体を張る <code>span_short_lifts_eq_top</code> → 下の鎖の持ち上げが整で小さい <code>lowerChain_integral_and_weylNormSq_le</code> → 最後の道の周期の共役 <code>norm_lastPathPeriod_le</code> → 最後の道の核の大きさ <code>sqrt_weylNormSq_lastPathKernel_le</code> → ①。上界の A(a)（整で小さい形式が張る）と同じ形の議論を、下界の側の補助形式について行う。</li>
 <li>{TAG['ai']} ① は「すべての共役での大きさ」の評価なので、高さ（積公式）の議論があればどこでも使われる。上界では A(a) の一か所だけだが、下界では L 値の代数的部分の高さと、補助形式の整で小さい持ち上げの二か所で使われる。</li>
 </ul>
 <div class="md">{md_block(c['lower2e1_md'].split(chr(10), 2)[-1])}</div>
@@ -892,7 +892,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <section id="lowerinputs"><h2>下界 C の直接の入力：体積の比と、その下</h2>
 <p class="lead">下界 C（<code>integral_forms_long</code>）の証明が直接使う定理を並べ、それぞれの下にある New の宣言の数と、① ② ④・良いひねりの族の存在に届くかを数えた {TAG['der']}（<code>study/tools/direct_inputs.py</code>）。橋（上の二つの節）が「jet の評価がどこで使われるか」を見るのに対して、ここは「C の証明の量が、どの入力の下にあるか」を見る。</p>
 <ul class="how">
-<li><b>C が直接使う定理は、実質五つ</b>：良いひねりでの一本の持ち上げ（<code>heightLe_liftDeterminant_ratio</code>）、補助の保型形式（<code>exists_span_isAuxiliaryForm_eq_top</code>）、体積の比（<code>heightLe_chainDeterminant_one_div</code>）、持ち上げの単射性（<code>injective_lift_targetLattice</code>）、積公式のまとめ（<code>covolume_add_index_nonneg</code>）。ほかの直接の入力は、定義と小さな補題。</li>
+<li><b>C が直接使う定理は、実質五つ</b>：良いひねりでの一本の持ち上げ（<code>heightLe_liftDeterminant_ratio</code>）、補助の保型形式（<code>span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer</code>）、体積の比（<code>heightLe_chainDeterminant_one_div</code>）、持ち上げの単射性（<code>injective_lift_targetLattice</code>）、積公式のまとめ（<code>covolume_add_index_nonneg</code>）。ほかの直接の入力は、定義と小さな補題。</li>
 <li><b>体積の比の補題の下は小さい</b>。この補題は、一本ずつの体積の比の高さを<b>仮定</b>に取り、鎖の体積の比の高さを出す。下にあるのは、鎖を一本ずつに分ける等式（<code>exists_chainDeterminant_one_div_eq</code>）だけで、jet の評価にも、良いひねりの存在にも届かない。体積の比を評価する仕事の大部分は、仮定を満たす側（一本の持ち上げ）にある。</li>
 <li><b>一本の持ち上げの下に、三つの塊がある</b>：比較作用素の性質（<code>isComparisonOperator_comparisonOp</code>。一番大きい。① ② ④ に届かない）、良いひねりの族の存在（<code>exists_isRegularFamily</code>。① ② ④ に届かない）、L 値の積の比（<code>heightLe_inv_heckeValueProd_div</code>。① ② ④ に届くのはここだけ）。</li>
 <li>列「この入力だけ」は、根の閉包のうち、ほかの直接の入力からは届かない New の宣言の数。「閉包」が大きくても「この入力だけ」が小さい入力は、ほかの入力と土台を共有している。</li>
@@ -905,7 +905,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="md">{md_block(c['singleinputs_md'].split(chr(10), 2)[-1])}</div>
 <h3>一本の持ち上げの費用（<code>heightLe_liftDeterminant_ratio</code>）の直接の入力</h3>
 <div class="md">{md_block(c['costinputs_md'].split(chr(10), 2)[-1])}</div>
-<h3>補助の保型形式（<code>exists_span_isAuxiliaryForm_eq_top</code>）の直接の入力</h3>
+<h3>補助の保型形式（<code>span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer</code>）の直接の入力</h3>
 <div class="md">{md_block(c['auxinputs_md'].split(chr(10), 2)[-1])}</div>
 </section>
 

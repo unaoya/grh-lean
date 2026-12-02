@@ -3,7 +3,7 @@ module
 public import Lib.SiegelWeil.OneVector.StandardQuadrics
 public import New.PoincareMap.LocalDensities.Places.QuadricPlancherel
 public import New.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.BesselFiniteDepth -- shake: keep
-public import New.PoincareMap.LocalDensities.FinitePlaces.StandardLevel.BesselStandardLevel
+public import New.PoincareMap.RealPlace.Basic.FrameLattice
 public import Lib.Adelic.SemilocalAnalysis.LocalFactors
 
 /-!

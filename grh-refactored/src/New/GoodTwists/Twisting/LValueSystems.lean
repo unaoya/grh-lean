@@ -19,7 +19,7 @@ Notions from other files:
   with a norm relation. Its number `β` is `v(1(Θ_∅)) + ∑_e 2 v(ϑ(g) - 1)`, over the exponents `e`,
   where `g` is the Galois element of the system and `v` is `ellVal`, the `ℓ`-adic valuation
   truncated below at `0`.
-* `badPlaces D ℓ`: for the data `D` (a number field `E` and primes `p₀`, `p₁`, `N`), the finite
+* `admissibleBadPlaces D ℓ`: for the data `D` (a number field `E` and primes `p₀`, `p₁`, `N`), the finite
   set of places of `E` dividing `ℓ p₀ p₁ N`. A modulus is auxiliary if its places have prime norm
   and it is disjoint from this set, from the conjugate of this set and from its own conjugate.
 * `New.Data.CriticalPair.ratio`: the ratio |L(z, (ντ^δ)⁻¹)| / |L(z, ν⁻¹)| for a tame character τ and
@@ -46,13 +46,13 @@ variable {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
 
 omit [PadicIso ℓ] in
 /-- Let `p₀`, `p₁` and `N` be the three primes of the data `D` and `E` its number field. A place `v`
-of `E` outside `badPlaces D ℓ`, the finite set of places dividing `ℓ p₀ p₁ N`, does not lie over
+of `E` outside `admissibleBadPlaces D ℓ`, the finite set of places dividing `ℓ p₀ p₁ N`, does not lie over
 `ℓ`, and neither `v` nor its conjugate is chosen (the chosen places divide a fixed integer of norm
 `p₀ p₁`). -/
-lemma not_isChosen_of_notMem_badPlaces {v : FinPlace D.E} (hv : v ∉ badPlaces D ℓ) :
+lemma not_isChosen_of_notMem_badPlaces {v : FinPlace D.E} (hv : v ∉ admissibleBadPlaces D ℓ) :
     (ℓ : 𝓞 D.E) ∉ v.asIdeal ∧ ¬D.IsChosen v ∧ ¬D.IsChosen (star v) := by
   have h_bad : v ∉ placesDividing D.E ℓ ∪ placesAboveM D :=
-    fun h ↦ hv (placesDividing_union_subset_badPlaces D ℓ h)
+    fun h ↦ hv (placesDividing_union_subset_admissibleBadPlaces D ℓ h)
   exact ⟨fun h ↦ h_bad (.inl h), fun h ↦ h_bad (.inr h.mem_placesAboveM),
     fun h ↦ h_bad (.inr (star_mem_placesAboveM.1 h.mem_placesAboveM))⟩
 
@@ -66,10 +66,10 @@ noncomputable def _root_.New.Data.CriticalPair.stickelbergerChar (p : D.Critical
 omit [PadicIso ℓ] in
 /-- Let `p = (ν, z)` be a pair, so that the residue characters of `ν` are trivial outside the chosen
 places, and `δ` a sign. The algebraic Hecke character of the base change of `ν ^ (-δ)` to the field
-`E` of the data `D` is unramified at every place outside `badPlaces D ℓ`, the places dividing
+`E` of the data `D` is unramified at every place outside `admissibleBadPlaces D ℓ`, the places dividing
 `ℓ p₀ p₁ N`, where `p₀`, `p₁` and `N` are the three primes of `D`. -/
 lemma charUnramifiedAt_zpow_neg_of_notMem_badPlaces (p : D.CriticalPair) (δ : ℤˣ) {v : FinPlace D.E}
-    (hv : v ∉ badPlaces D ℓ) :
+    (hv : v ∉ admissibleBadPlaces D ℓ) :
     CharUnramifiedAt ((p.hasWeight.zpow (-δ : ℤˣ)).toAlgebraic 0 0).character v := by
   obtain ⟨-, hv_not_chosen, hv_star_not_chosen⟩ := not_isChosen_of_notMem_badPlaces hv
   exact (p.hasWeight.zpow _).charUnramifiedAt_toAlgebraic
@@ -78,10 +78,10 @@ lemma charUnramifiedAt_zpow_neg_of_notMem_badPlaces (p : D.CriticalPair) (δ : �
 
 /-- Let `ℓ` be a prime, `p = (ν, z)` a pair and `δ` a sign, and let `ϑ = p.stickelbergerChar δ` be
 the `ℓ`-adic Galois character attached to the base change of `ν ^ (-δ)` to the field `E` of the data
-`D`. Then `ϑ` is trivial on the inertia groups at all places outside `badPlaces D ℓ`, the places
+`D`. Then `ϑ` is trivial on the inertia groups at all places outside `admissibleBadPlaces D ℓ`, the places
 dividing `ℓ p₀ p₁ N`, where `p₀`, `p₁` and `N` are the three primes of `D`. -/
 lemma stickelbergerChar_eq_one_of_mem_inertiaAbove (p : D.CriticalPair) (δ : ℤˣ) {g : AbsGal D}
-    (hg : g ∈ inertiaAbove (badPlaces D ℓ : Set (FinPlace D.E))ᶜ) :
+    (hg : g ∈ inertiaAbove (admissibleBadPlaces D ℓ : Set (FinPlace D.E))ᶜ) :
     p.stickelbergerChar (ℓ := ℓ) δ g = 1 := by
   obtain ⟨v, hv, A, hA, hg⟩ := hg
   -- The class of `g` is the local Artin symbol of a unit `x` at `v`.
@@ -133,7 +133,7 @@ element at a place `A` over `v`. Then `ϑ(φ) ψ(φ) = ι(y) ^ δ`, where `ι` i
 uniformiser at `v`. -/
 lemma stickelbergerChar_mul_invAvatar_frob (p : D.CriticalPair) (δ : ℤˣ) (τ : D.TameChar)
     {v : FinPlace D.E}
-    (hv : v ∉ badPlaces D ℓ) (hvQ : v ∉ τ.Q) (hv'Q : star v ∉ τ.Q) {A : ClosurePlace}
+    (hv : v ∉ admissibleBadPlaces D ℓ) (hvQ : v ∉ τ.Q) (hv'Q : star v ∉ τ.Q) {A : ClosurePlace}
     (hA : IsPlaceOver A v) {φ : AbsGal D} (hφ : IsFrob A v.q φ) :
     (p.stickelbergerChar δ φ : PadicAlgCl ℓ) * τ.invAvatar φ =
       ιℓ ((p.character * τ.toAutChar ^ δ.1).baseChange.atUniformizer v) ^ δ.1 := by
@@ -185,7 +185,7 @@ omit [PadicIso ℓ] in
 /-- The power `τ ^ δ` of a tame character `τ`, as a tame character of modulus `I`, where `I` is an
 auxiliary set outside which the residue characters of `τ` are trivial. -/
 noncomputable abbrev _root_.New.Data.TameChar.zpowOfAuxiliary (τ : D.TameChar) (δ : ℤˣ)
-    {I : Finset (FinPlace D.E)} (hI : IsAuxiliary (badPlaces D ℓ) I)
+    {I : Finset (FinPlace D.E)} (hI : IsAuxiliary (admissibleBadPlaces D ℓ) I)
     (hτ : ∀ v : FinPlace D.E, v ∉ I → τ.tamePart v = 1) : D.TameChar :=
   tameCharOfAuxiliary I hI (⟨(τ.toAutChar, τ.tamePart), τ.hasWeight, hτ⟩ ^ δ.1)
 
@@ -210,34 +210,34 @@ lemma exists_groupRingEval_eq_of_isIntegralMeasure {F : D.TameChar → ℂ}
     (hF : ∀ τ : D.TameChar, τ.IsIntegralMeasure F) (δ : ℤˣ) :
     ∃ Θ : ∀ I : Finset (FinPlace D.E), MonoidAlgebra (intQpBar ℓ) (U1ClassGroup I),
       groupRingEval (1 : AbsGal D →* PadicAlgCl ℓ) (Θ ∅) = ιℓ (F .one) ∧
-      ∀ (I : Finset (FinPlace D.E)) (hI : IsAuxiliary (badPlaces D ℓ) I) (τ : D.TameChar)
+      ∀ (I : Finset (FinPlace D.E)) (hI : IsAuxiliary (admissibleBadPlaces D ℓ) I) (τ : D.TameChar)
         (hτ : ∀ v : FinPlace D.E, v ∉ I → τ.tamePart v = 1),
         IsFromU1 (placesDividing D.E ℓ) I τ.invAvatar →
           groupRingEval τ.invAvatar (Θ I) = ιℓ (F (τ.zpowOfAuxiliary δ hI hτ)) := by
   classical
   -- At an auxiliary modulus `I`, the measure is given by points `u j` and coefficients `α j`.
-  have h_meas (I : Finset (FinPlace D.E)) (hI : IsAuxiliary (badPlaces D ℓ) I) :
+  have h_meas (I : Finset (FinPlace D.E)) (hI : IsAuxiliary (admissibleBadPlaces D ℓ) I) :
       ∃ (J : Type) (_ : Fintype J) (u : J → unitary (𝔸 D.E)) (α : J → ℂ),
         (∀ j, α j ∈ Seesaw.integralAway (∏ v ∈ I, v.q)) ∧
         ∀ τ : D.TameChar, τ.Q = I → F τ = ∑ j, α j * τ.toAutChar.1 (u j) :=
     hF (tameCharOfAuxiliary I hI 1)
   choose J _ u α hα h_sum using h_meas
   -- The coefficients are integral at `ιℓ`, since the places of `I` have norm prime to `ℓ`.
-  have hα_int (I : Finset (FinPlace D.E)) (hI : IsAuxiliary (badPlaces D ℓ) I) (j : J I hI) :
+  have hα_int (I : Finset (FinPlace D.E)) (hI : IsAuxiliary (admissibleBadPlaces D ℓ) I) (j : J I hI) :
       ‖ιℓ (α I hI j)‖ ≤ 1 := by
     simpa using hα I hI j ℓ (coprime_prod_q_of_isAuxiliary hI).1 (complexToCp ιℓ)
   -- `Θ I` is the image of the combination of points under `u ↦ u ^ (-δ)`.
   let Θ (I : Finset (FinPlace D.E)) : MonoidAlgebra (intQpBar ℓ) (U1ClassGroup I) :=
-    if hI : IsAuxiliary (badPlaces D ℓ) I then
+    if hI : IsAuxiliary (admissibleBadPlaces D ℓ) I then
       measureAtAuxiliaryModulus I δ (u I hI) (fun j ↦ ⟨ιℓ (α I hI j), hα_int I hI j⟩)
     else 0
-  have hΘ (I : Finset (FinPlace D.E)) (hI : IsAuxiliary (badPlaces D ℓ) I)
+  have hΘ (I : Finset (FinPlace D.E)) (hI : IsAuxiliary (admissibleBadPlaces D ℓ) I)
       (ψ : AbsGal D →* PadicAlgCl ℓ) : groupRingEval ψ (Θ I) =
         ∑ j, ιℓ (α I hI j) * ψ (galoisLift (finiteUnitaryClass I (u I hI j ^ (-δ.1)))) := by
     simp only [Θ, dite_eq_left hI, measureAtAuxiliaryModulus, groupRingEval_sum_single]
     rfl
   refine ⟨Θ, ?_, fun I hI τ hτ hψ ↦ ?_⟩
-  · simp [hΘ ∅ (nofun : IsAuxiliary (badPlaces D ℓ) ∅), h_sum ∅ nofun,
+  · simp [hΘ ∅ (nofun : IsAuxiliary (admissibleBadPlaces D ℓ) ∅), h_sum ∅ nofun,
       toAutChar_one_and_toTwist_one_and_Q_one]
   · have h_lift (z : (𝔸f D.E)ˣ) : τ.invAvatar (galoisLift (divStarClass I z)) =
         ιℓ (τ.toAutChar.baseChange.finPart z)⁻¹ :=
@@ -281,8 +281,8 @@ over `e ∈ K` and both signs. Here `a = ϑ(φ) ψ(φ)`, where `ϑ = p.stickelbe
 `ψ = τ.invAvatar` are the `ℓ`-adic Galois characters attached to `ν ^ (-δ)` and `τ⁻¹`. -/
 lemma apply_insert_eq_mul_eulerFactor {p : D.CriticalPair} {K : Finset ℕ} {m : ℕ}
     {F : D.TameChar → ℂ} (hF : p.IsTwistMeasure K m F) (δ : ℤˣ) (τ : D.TameChar) {v : FinPlace D.E}
-    (hv : v ∉ τ.Q) (hQ : IsAuxiliary (badPlaces D ℓ) τ.Q)
-    (hQ_insert : IsAuxiliary (badPlaces D ℓ) (insert v τ.Q))
+    (hv : v ∉ τ.Q) (hQ : IsAuxiliary (admissibleBadPlaces D ℓ) τ.Q)
+    (hQ_insert : IsAuxiliary (admissibleBadPlaces D ℓ) (insert v τ.Q))
     (hτ : ∀ u : FinPlace D.E, u ∉ insert v τ.Q → τ.tamePart u = 1)
     {A : ClosurePlace} (hA : IsPlaceOver A v) {φ : AbsGal D} (hφ : IsFrob A v.q φ) :
     ιℓ (F (τ.zpowOfAuxiliary δ hQ_insert hτ)) =
@@ -307,7 +307,7 @@ the norm of `ι F(ξ ^ δ)` is that of `ι F(1)` times the `(m + 1)`-th power of
 the ratio `r(ξ ^ δ)`. -/
 lemma norm_apply_twist {p : D.CriticalPair} {K : Finset ℕ} {m : ℕ} {F : D.TameChar → ℂ}
     (hF : p.IsTwistMeasure K m F) (δ : ℤˣ) (ξ : D.Twist)
-    (hξ : IsAuxiliary (badPlaces D ℓ) ξ.Q) :
+    (hξ : IsAuxiliary (admissibleBadPlaces D ℓ) ξ.Q) :
     ‖ιℓ (F (ξ.toTameChar.zpowOfAuxiliary δ hξ ξ.tamePart_eq_one))‖ =
       ‖ιℓ (F .one)‖ * ‖ιℓ (p.ratio ξ δ)‖ ^ (m + 1) := by
   -- `ξ ^ δ` is again a twist.
@@ -327,11 +327,11 @@ noncomputable def stickelbergerOfTwistMeasure {w : FinPlace D.E} (hw : D.IsChose
     {F : D.TameChar → ℂ} {K : Finset ℕ} {m : ℕ} (hF : p.IsTwistMeasure K m F)
     (Θ : ∀ I : Finset (FinPlace D.E), MonoidAlgebra (intQpBar ℓ) (U1ClassGroup I))
     (hΘ_one : groupRingEval (1 : AbsGal D →* PadicAlgCl ℓ) (Θ ∅) = ιℓ (F .one))
-    (hΘ : ∀ (I : Finset (FinPlace D.E)) (hI : IsAuxiliary (badPlaces D ℓ) I) (τ : D.TameChar)
+    (hΘ : ∀ (I : Finset (FinPlace D.E)) (hI : IsAuxiliary (admissibleBadPlaces D ℓ) I) (τ : D.TameChar)
       (hτ : ∀ v : FinPlace D.E, v ∉ I → τ.tamePart v = 1),
       IsFromU1 (placesDividing D.E ℓ) I τ.invAvatar →
         groupRingEval τ.invAvatar (Θ I) = ιℓ (F (τ.zpowOfAuxiliary δ hI hτ))) :
-    StickelbergerSystem ℓ (badPlaces D ℓ) w.isPlaceOver_placeOver.tameGenerator where
+    StickelbergerSystem ℓ (admissibleBadPlaces D ℓ) w.isPlaceOver_placeOver.tameGenerator where
   twistChar := p.stickelbergerChar δ
   continuous_twistChar := continuous_avatar _
   unramified := fun _ ↦ stickelbergerChar_eq_one_of_mem_inertiaAbove p δ
@@ -340,7 +340,7 @@ noncomputable def stickelbergerOfTwistMeasure {w : FinPlace D.E} (hw : D.IsChose
   element := Θ
   one_element_empty_ne_zero := by simpa [hΘ_one] using hF.apply_one_ne_zero
   element_insert Q v hv hQ_insert ψ hψ A hA φ hφ := by
-    have hQ : IsAuxiliary (badPlaces D ℓ) Q := hQ_insert.mono (subset_insert v Q)
+    have hQ : IsAuxiliary (admissibleBadPlaces D ℓ) Q := hQ_insert.mono (subset_insert v Q)
     obtain ⟨τ, rfl, rfl⟩ := exists_tameChar_invAvatar_eq hQ hψ
     have hτ : ∀ u ∉ insert v τ.Q, τ.tamePart u = 1 := by simp +contextual [τ.tamePart_eq_one]
     rw [hΘ _ hQ_insert τ hτ (hψ.mono (coe_subset.2 (subset_insert v τ.Q))),
@@ -352,7 +352,7 @@ a sign, and `p = (ν, z)` a ramified pair: the residue characters of the charact
 are nontrivial exactly at the chosen places, which divide a fixed integer of norm `p₀ p₁`. Let `w`
 be a chosen place not above `ℓ` and `g₀` its tame generator, an inertia element.
 
-Then there is a Stickelberger system for `badPlaces D ℓ` and `g₀`: a Galois character `ϑ`, exponents
+Then there is a Stickelberger system for `admissibleBadPlaces D ℓ` and `g₀`: a Galois character `ϑ`, exponents
 `e`, and for every finite set `Q` of places an element `Θ_Q` of the group ring of the class group
 `Cl_Q` of `U(1)` of modulus `Q`, such that adding a place to `Q` multiplies the values by Euler
 factors in `ϑ` and the `e`. Its number `β = v(1(Θ_∅)) + ∑_e 2 v(ϑ(g₀) - 1)`, with `v = ellVal` the
@@ -365,10 +365,10 @@ character of `ξ⁻¹`, is a character for `Q`. Let `r = p.ratio ξ δ`, the rat
 `‖ψ(Θ_Q)‖ = ‖1(Θ_∅)‖ ‖ιℓ(r)‖ ^ i`, where `i = 2` if `z = 1` and `i = 1` otherwise. -/
 theorem exists_stickelbergerSystem_β_le_and_norm_eq {w : FinPlace D.E} (hw : D.IsChosen w)
     (hℓ : w ∉ placesDividing D.E ℓ) {p : D.CriticalPair} (hp : p.IsRamified) (δ : ℤˣ) :
-    ∃ Y : StickelbergerSystem ℓ (badPlaces D ℓ) w.isPlaceOver_placeOver.tameGenerator,
+    ∃ Y : StickelbergerSystem ℓ (admissibleBadPlaces D ℓ) w.isPlaceOver_placeOver.tameGenerator,
       Y.β ≤ ellVal (groupRingEval (1 : AbsGal D →* PadicAlgCl ℓ) (Y.element ∅)) +
         4 * ellVal (w.q - 1 : PadicAlgCl ℓ) ∧
-      ∀ ξ : D.Twist, IsAuxiliary (badPlaces D ℓ) ξ.Q →
+      ∀ ξ : D.Twist, IsAuxiliary (admissibleBadPlaces D ℓ) ξ.Q →
         IsFromU1 (placesDividing D.E ℓ) ξ.Q ξ.invAvatar →
         ‖groupRingEval ξ.invAvatar (Y.element ξ.Q)‖ =
           ‖groupRingEval (1 : AbsGal D →* PadicAlgCl ℓ) (Y.element ∅)‖ *
@@ -443,8 +443,8 @@ character `ψ` of `ξ⁻¹` is a character for `Q`. If `v(ψ(Θ_Q)) ≤ β + c`,
 above, at `Q` (`p.ratio ξ δ`). -/
 lemma exists_stickelbergerSystem_ellVal_ratio_le {w : FinPlace D.E} (hw : D.IsChosen w)
     (hℓ : w ∉ placesDividing D.E ℓ) {p : D.CriticalPair} (hp : p.IsRamified) (δ : ℤˣ) :
-    ∃ Y : StickelbergerSystem ℓ (badPlaces D ℓ) w.isPlaceOver_placeOver.tameGenerator,
-      ∀ ξ : D.Twist, IsAuxiliary (badPlaces D ℓ) ξ.Q →
+    ∃ Y : StickelbergerSystem ℓ (admissibleBadPlaces D ℓ) w.isPlaceOver_placeOver.tameGenerator,
+      ∀ ξ : D.Twist, IsAuxiliary (admissibleBadPlaces D ℓ) ξ.Q →
         IsFromU1 (placesDividing D.E ℓ) ξ.Q ξ.invAvatar → ∀ c : ENNReal,
         ellVal (groupRingEval ξ.invAvatar (Y.element ξ.Q)) ≤ Y.β + c →
         ellVal (ιℓ (p.ratio ξ δ)) ≤ 4 * ellVal (w.q - 1 : PadicAlgCl ℓ) + c := by

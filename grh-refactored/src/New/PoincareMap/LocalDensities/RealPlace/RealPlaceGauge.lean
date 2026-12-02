@@ -3,7 +3,7 @@ module
 public import Lib.DiscreteSeries.Bessel.FrameFibre
 public import Lib.DiscreteSeries.ArchimedeanCells.FloorFibre
 public import Lib.DiscreteSeries.ArchimedeanCells.SphereFibres
-public import New.PoincareMap.BesselFunctions.Basic.BesselBasic
+public import New.PoincareMap.RealPlace.Basic.BesselBasic
 public import New.PoincareMap.LocalDensities.Places.Correlations
 
 /-!

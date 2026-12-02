@@ -144,10 +144,50 @@ abbrev RowChoice : Type :=
   StdClasses (principalLevel D.FlatIndex (D.piM ^ 2)) ×
     (D.Φ → Fin D.reducedHalfGap → Fin (2 * D.m) → D.FlatIndex)
 
-/-- A chosen invertible matrix over E whose rows lie in the lattice at the class `i.1` and whose
-entries are small at every complex embedding (`New.Space.exists_short_basis_stdSpace`). -/
-def shortRows (i : D.RowChoice) : Matrix D.FlatIndex D.FlatIndex (P.E D.towerExp) :=
-  (Space.exists_short_basis_stdSpace P.conductor_mem_differentIdeal i.1.out).choose.valᵀ
+/-- Rational bases indexed by the classes of the standard definite space on `D.FlatIndex` at
+principal level `D.piM ^ 2`. -/
+abbrev ShortRowBases :=
+  StdClasses (principalLevel D.FlatIndex (D.piM ^ 2)) → GL D.FlatIndex D.E
+
+variable {D} in
+/-- The columns of every basis belong to the lattice of its class, and all their complex
+embeddings obey the short-basis bound. -/
+def ShortRowBases.IsShort (B : D.ShortRowBases) : Prop :=
+  ∀ c : StdClasses (principalLevel D.FlatIndex (D.piM ^ 2)), IsIntMatrix (Ô D.E)
+        (((c.out⁻¹).val.val : Matrix D.FlatIndex D.FlatIndex (𝔸f D.E)) *
+          (B c).val.map (algebraMap D.E (𝔸f D.E))) ∧
+      ∀ (φ : D.E →+* ℂ) (i j : D.FlatIndex),
+        ‖φ (B c i j)‖ ≤ Space.shortBasisConst D.E D.FlatIndex (P.q₁ D.towerExp * P.d)
+
+/-- Construct the finite family of short bases by extending the assignment by one class at a
+time, using the short-basis theorem for that class. -/
+lemma exists_shortRowBases : ∃ B : D.ShortRowBases, B.IsShort := by
+  classical
+  let C := StdClasses (principalLevel D.FlatIndex (D.piM ^ 2))
+  let _ : Fintype C := Fintype.ofFinite C
+  have h_fin (t : Finset C) : ∃ B : D.ShortRowBases, ∀ c ∈ t,
+      IsIntMatrix (Ô D.E)
+        (((c.out⁻¹).val.val : Matrix D.FlatIndex D.FlatIndex (𝔸f D.E)) *
+          (B c).val.map (algebraMap D.E (𝔸f D.E))) ∧
+      ∀ (φ : D.E →+* ℂ) (i j : D.FlatIndex),
+        ‖φ (B c i j)‖ ≤ Space.shortBasisConst D.E D.FlatIndex (P.q₁ D.towerExp * P.d) := by
+    induction t using Finset.induction_on with
+    | empty =>
+      exact ⟨fun _ ↦ 1, by simp⟩
+    | @insert c t hct ih =>
+      obtain ⟨B, hB⟩ := ih
+      obtain ⟨Y, hY⟩ := Space.exists_short_basis_stdSpace P.conductor_mem_differentIdeal c.out
+      refine ⟨Function.update B c Y, fun q hq ↦ ?_⟩
+      rcases Finset.mem_insert.1 hq with rfl | hq
+      · simpa using hY
+      · have h_ne : q ≠ c := fun he ↦ hct (he ▸ hq)
+        simpa [Function.update_of_ne h_ne] using hB q hq
+  obtain ⟨B, hB⟩ := h_fin Finset.univ
+  exact ⟨B, fun c ↦ hB c (Finset.mem_univ c)⟩
+
+/-- Write the basis of the class of `i` as rows. -/
+def shortRows (bases : D.ShortRowBases) (i : D.RowChoice) : Matrix D.FlatIndex D.FlatIndex D.E :=
+  (bases i.1).valᵀ
 
 variable {D} (ϑ : D.TameChar) (j : D.LiftIndex)
 
@@ -256,7 +296,7 @@ The finite datum is the additive character `traceChar Λ` of the matrices modulo
 polynomial is `P = New.Data.paddedMinorProd` on the padded `W_j` times the product of determinants
 `P♭ = New.pairedDetProd` on `W♭`, which pairs the chosen rows of `New.Data.shortRows` with the
 variables in the positive columns. -/
-def choiceFn (i : ChoiceIndex j) (g : New.G D.E (D.signsW j)) : ℂ :=
+def choiceFn (bases : D.ShortRowBases) (i : ChoiceIndex j) (g : New.G D.E (D.signsW j)) : ℂ :=
   ∫ x : New.G D.E (1 ⊕ᵥ -1), carrierForm D.E D.m x *
     modKernel (signedSpace D.E (1 ⊕ᵥ -1))
       -- the second space, with index set `FirstFactorIndex j`
@@ -266,7 +306,7 @@ def choiceFn (i : ChoiceIndex j) (g : New.G D.E (D.signsW j)) : ℂ :=
       (upsilonU1 ^ D.m) (carrierChar j) (D.untwistedModulus 2) (traceChar i.1)
       (renameRowsCols inl id (paddedMinorProd j) * renameRowsCols inr id
         (pairedDetProd (fun τ r c ↦ MvPolynomial.X ⟨τ, r, inl c⟩) fun w k ↦
-          ((D.shortRows i.2).map (Φ w)).submatrix (i.2.2 w k) id))
+          ((D.shortRows (bases := bases) i.2).map (Φ w)).submatrix (i.2.2 w k) id))
       x (G.sum (G.sum (g, 1), i.2.1.out)) ∂(signedSpace D.E (1 ⊕ᵥ -1)).quotMeasure
 
 end New.Data

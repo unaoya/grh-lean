@@ -83,8 +83,9 @@ lemma doubleLiftEvalY_of_eq (i : ℕ) (hi : D.ϱ = i) :
   exact (dite_eq_right (lt_irrefl D.ϱ)).trans (dite_eq_left rfl)
 
 /-- The natural number `M ^ (f n²)`, with `M = p₀ p₁`, `f` the number of infinite places of `E` and
-`n = n_m` the rank `D.n D.m`. -/
-abbrev residueMatrixCount : ℕ := D.M ^ (D.f * D.n D.m ^ 2)
+`n = n_m` the rank `D.n D.m`.
+The former name `residueMatrixCount` referred to counting matrices after reduction modulo the level. -/
+def residueMatrixCardBound : ℕ := D.M ^ (D.f * D.n D.m ^ 2)
 
 /-- The finite evaluation `New.Data.doubleLiftEvalY` of pair i on the data of lifts 2i+1 and 2i+2,
 moved by (y_{2i}, y_{2i+1}) and (y_{2i+1}, y_{2i+2}) as in `New.Data.translatedPointDatumY`. -/

@@ -212,7 +212,7 @@ noncomputable def mainLatticeDefect {O : CoeffRing ℓ} (T : AbsGal D →* Matri
 /-- The natural length bound is the defect plus the crystalline Selmer length. -/
 noncomputable def mainLatticeSelmerBound {O : CoeffRing ℓ}
     (T : AbsGal D →* Matrix r r O) (Q : Finset (FinPlace D.E)) (γ : AbsGal D) (loss : ℕ∞) : ℕ :=
-  (loss + crystallineSelmerLength T Q γ).toNat
+  (loss + crystallineSelmerLength (placesAboveM D) T Q γ).toNat
 
 /-- The losses at the lift, with divisible coefficients. Let the `w j` form a tame generator family:
 `w j` is not above `ℓ`, `τ j` is the chosen tame generator at a place over `w j`, and `φ j` fixes
@@ -222,7 +222,7 @@ of all `u x` and of the summands `summandRep T i`, which are `T` for `i = none` 
 `i = some e`. Let the defects `dualDefect` of these summands have normalised sum at most
 `card r * localDefectBound D ℓ`, an explicit bound (`eventually_exists_inClass_sum_dualDefect_le`).
 Let the `u x` be continuous and unramified off `ℓ p₀ p₁`, `Q`, the places `w j` and their
-conjugates, and `T` off `ℓ p₀ p₁`, `Q` and `Q̄`. Let `selT = crystallineSelmerLength T Q γ`, the
+conjugates, and `T` off `ℓ p₀ p₁`, `Q` and `Q̄`. Let `selT = crystallineSelmerLength (placesAboveM D) T Q γ`, the
 length of the Selmer group of `T` in `Frac(O) / O` of cocycles zero at `γ`, have normalised value at
 most `sel < ∞`. Then the cocycles of `T` in `Frac(O) / O` that obey the relations among the
 `u x g - 1` and vanish at the `τ j`, the inverses of their conjugates and `γ` have length at most a
@@ -246,12 +246,12 @@ lemma mainLatticeSelmerBound_spec {ν : ℕ} {w : K → FinPlace D.E}
     (hu_unr : ∀ g ∈ inertiaAbove (placesDividing D.E ℓ ∪ placesAboveM D ∪
       (.conjClosure Q ∪ (Set.range w).conjClosure))ᶜ, ∀ x : Y, u x g = 1)
     (hT_unr : ∀ g ∈ inertiaAbove (placesDividing D.E ℓ ∪ placesAboveM D ∪ .conjClosure Q)ᶜ, T g = 1)
-    (γ : AbsGal D) {sel : ℝ≥0∞} (h_selT : O.normLength (crystallineSelmerLength T Q γ) ≤ sel)
+    (γ : AbsGal D) {sel : ℝ≥0∞} (h_selT : O.normLength (crystallineSelmerLength (placesAboveM D) T Q γ) ≤ sel)
     (h_fin : sel ≠ ⊤) :
     let lossT := mainLatticeDefect T F C U
     let b₀ := mainLatticeSelmerBound T Q γ lossT
     length O (ribetCocyclesVanishingOn u T (DivisibleQuot O) (.range (withConjInv τ)) γ) ≤ b₀ ∧
-      (b₀ : ℕ∞) = lossT + crystallineSelmerLength T Q γ ∧
+      (b₀ : ℕ∞) = lossT + crystallineSelmerLength (placesAboveM D) T Q γ ∧
       O.normLength lossT +
           ∑ e : Fin t, O.normLength (crystallineColength (tateTwist ℓ D.E O e) u ν) ≤
         card r * localDefectBound D ℓ := by
@@ -267,16 +267,16 @@ lemma mainLatticeSelmerBound_spec {ν : ℕ} {w : K → FinPlace D.E}
       (crystallineColength_le_sum_dualDefect hu_cl (fun v ↦ hT_cl v (some e)) ν)
   -- modulo every `ℓ ^ M` the cocycles are counted by the loss and the Selmer group
   have h_main (M : ℕ) : length O (ribetCocyclesVanishingOn u T (QuotSpan (ℓ ^ M : ↑O))
-      (.range (withConjInv τ)) γ) ≤ lossT + crystallineSelmerLength T Q γ :=
+      (.range (withConjInv τ)) γ) ≤ lossT + crystallineSelmerLength (placesAboveM D) T Q γ :=
     (length_ribetCocyclesVanishingOn_le hw hu_cont hu_unr hT_unr M γ).trans
       (add_le_add (crystallineColength_le_sum_dualDefect hu_cl (fun v ↦ hT_cl v none) M)
-        (length_selmerCocycles_le_crystallineSelmerLength _ Q M γ))
+        (length_selmerCocycles_le_crystallineSelmerLength (placesAboveM D) _ Q M γ))
   -- both are finite, so the bound holds with divisible coefficients
   have h_ne {a : ℕ∞} {b : ℝ≥0∞} (hb : b ≠ ⊤) (hab : O.normLength a ≤ b) : a ≠ ⊤ :=
     fun ha ↦ hb (by simpa [ha, normLength_top] using hab)
-  have h_finite : lossT + crystallineSelmerLength T Q γ ≠ ⊤ :=
+  have h_finite : lossT + crystallineSelmerLength (placesAboveM D) T Q γ ≠ ⊤ :=
     WithTop.add_ne_top.2 ⟨h_ne (by finiteness) (le_self_add.trans h_loc), h_ne h_fin h_selT⟩
-  have hb₀ : (b₀ : ℕ∞) = lossT + crystallineSelmerLength T Q γ := ENat.natCast_toNat h_finite
+  have hb₀ : (b₀ : ℕ∞) = lossT + crystallineSelmerLength (placesAboveM D) T Q γ := ENat.natCast_toNat h_finite
   have hℓ_ne : (ℓ : ↑O) ≠ 0 := ne_zero_pow one_ne_zero (NeZero.ne _)
   have hℓ_unit : ¬IsUnit (ℓ : ↑O) := fun h ↦ by
     simpa [IsDiscreteValuationRing.addVal_eq_zero_iff.2 h] using normLength_addVal_pow (O := O) 1
@@ -309,7 +309,7 @@ lemma ribet_columns {ν : ℕ} {w : K → FinPlace D.E} {τ φ : K → AbsGal D}
     {c : ∀ i : V.ChosenIndex, (ResField (V.chosenPlace i))[X]} {ϑ : D.Twist}
     (hc : AdmissibleLiftSetting V c ϑ)
     {ψ : AbsGal D →* PadicAlgCl ℓ} {Q : Finset (FinPlace D.E)} {ram : ℝ≥0∞}
-    (h_twist : IsAuxTwist (badPlaces D ℓ) Q ψ ram)
+    (h_twist : IsAuxTwist (admissibleBadPlaces D ℓ) Q ψ ram)
     -- the triangle of new places
     [Fintype K] [LinearOrder K] {ty : K →o {e : Fin V.rankDiff // 0 < e.val}} {g₀ : AbsGal D}
     {h : ℕ} (h_le : h ≤ padicValNat ℓ D.chosenGroupOrder)
@@ -334,7 +334,7 @@ lemma ribet_columns {ν : ℕ} {w : K → FinPlace D.E} {τ φ : K → AbsGal D}
     (h𝒥 : IsTraceIdeal 𝒥 (fun (x : Y) (g : AbsGal D) ↦ (u x g).val) (ℓ ^ ν) τ φ id H)
     (hH : ∀ j : K, (H j).eval 1 = 1)
     -- the lift, and the Selmer group of its twisted main summand with divisible coefficients
-    (π : 𝓧) {sel : ℝ≥0∞} (h_sel : HasDivisibleSelmerLengthLe ψ (R π) Q (γ π) (ζ π) sel)
+    (π : 𝓧) {sel : ℝ≥0∞} (h_sel : HasDivisibleSelmerLengthLe (placesAboveM D) ψ (R π) Q (γ π) (ζ π) sel)
     (h_fin : sel ≠ ⊤) :
     ∃ d : PadicAlgCl ℓ,
       IsCommonRibetElement 𝒥 (fun (g : AbsGal D) (x : Y) ↦ (1 - (u x g).val).det) π d ∧
@@ -352,7 +352,7 @@ lemma ribet_columns {ν : ℕ} {w : K → FinPlace D.E} {τ φ : K → AbsGal D}
   have h_lat' (x : 𝓧) : ∀ᶠ O : CoeffRing ℓ in atTop,
       ∃ (u : AbsGal D →* Matrix r r O) (ψ' : AbsGal D →* O) (ζ' : ↑O),
         IsTwistedLattice ψ (R x) (γ x) (ζ x) u ψ' ζ' ∧
-        (x = π → O.normLength (crystallineSelmerLength (twistRep (.id O) ψ' u) Q (γ x)) ≤ sel) := by
+        (x = π → O.normLength (crystallineSelmerLength (placesAboveM D) (twistRep (.id O) ψ' u) Q (γ x)) ≤ sel) := by
     obtain rfl | hx := eq_or_ne x π
     · exact Eventually.mono h_sel fun _ ⟨u, ψ', ζ', h_tw, h_le⟩ ↦ ⟨u, ψ', ζ', h_tw, fun _ ↦ h_le⟩
     · exact Eventually.mono (h_lat x) fun _ ⟨u, ψ', ζ', h_tw⟩ ↦ ⟨u, ψ', ζ', h_tw, hx.elim⟩
@@ -375,7 +375,7 @@ lemma ribet_columns {ν : ℕ} {w : K → FinPlace D.E} {τ φ : K → AbsGal D}
     (hψ.eq_one_of_mem_decompGroup hv v.isPlaceOver_placeOver hg)
   obtain ⟨F, C, U, hu_cl, hT_cl, h_sum⟩ :=
     h_def (T π) (R₀ π) u' (hu'_block π) hu' (h_tw π).isLatticeIn hT_loc
-  replace h_selT : O.normLength (crystallineSelmerLength (T π) Q (γ π)) ≤ sel := h_selT π rfl
+  replace h_selT : O.normLength (crystallineSelmerLength (placesAboveM D) (T π) Q (γ π)) ≤ sel := h_selT π rfl
   have hw : IsTameGeneratorFamily ν w τ φ := h_tri.isTameGeneratorFamily
   let lossT := mainLatticeDefect (T π) F C U
   let b₀ := mainLatticeSelmerBound (T π) Q (γ π) lossT

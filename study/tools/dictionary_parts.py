@@ -21,18 +21,18 @@ PARTS = collections.OrderedDict([
     ("A 枠から θ の積の引き戻し", ("(a) 恒等式：タイトなフレームの一次写像で θ の積を引き戻し、テータ関数にして、ヴェイユのモデルのベクトル F を作る",
         ["New.Parameters.exists_isResolutionProduct_of_isTightFrame"])),
     ("B 真空の展開（フーリエ反転）", ("(a) 恒等式＋(b) 係数の整数性：整な真空を F の平行移動の p 整な一次結合に書く",
-        ["New.Parameters.exists_intVacuum_eq_sum_of_fourierRepresentatives"])),
+        ["New.Parameters.intVacuum_eq_sum_of_fourierRepresentatives"])),
     ("C 一つの曲線の整数性", ("(b) 整数性：θ の平行移動を δ̄ 倍した点で読むと θ^N × 整な級数",
         ["New.CMLattice.twistedTranslateThetaProdQuotient_spec"])),
     ("D フレームの存在（p と素な長さ）", ("(c) と前提：長さが p と素なタイトなフレーム",
-        ["New.Parameters.exists_coprime_isTightFrame_sq"])),
+        ["New.Parameters.isTightFrame_sumElim_inv_pow_orbit"])),
     ("E 分解の整数性", ("(c) 恒等の分解 u_j が p の上で整",
         ["New.Parameters.finiteImage_resolutionVectors_mem", "New.IsTightFrame.isResolution"])),
     ("F つなぎ", ("有理点への置き換え、周期への写り、thetaMultiples への所属",
-        ["New.Parameters.exists_rho_finiteImage_eq_and_mem_integralAfter",
+        ["New.Parameters.exists_rho_finiteImage_family_eq_and_mem_integralAfter",
          "New.Parameters.mul_neg_sum_mul_conj_mem_cmCurve_lattice",
          "New.Parameters.mem_thetaMultiples_of_jetSeries_eq_prod",
-         "New.Parameters.exists_finHeisenbergOp_rho_eq_smul"])),
+         "New.Parameters.finHeisenbergOp_rho_eq_smul"])),
 ])
 
 

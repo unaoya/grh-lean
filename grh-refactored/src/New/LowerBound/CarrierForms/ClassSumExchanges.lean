@@ -468,22 +468,22 @@ definite space on `FirstFactorIndex j`. The characters are `twistedChiMPow ϑ j 
 and the polynomial is `stackedDetProd` of the constant rows `constantRows` of `i`, read through the
 bijection `posEquiv j` between its column indices and the positive part of the basis. It is taken at
 the point `(h', g, 1, 1, h♭)` of `U(W)` and the point `h` of `U(V″)`. -/
-def thirdExchangeKernel (i : ChoiceIndex j) (g : New.G D.E (D.signsW j))
+def thirdExchangeKernel (bases : D.ShortRowBases) (i : ChoiceIndex j) (g : New.G D.E (D.signsW j))
     (Ψ : Matrix (FirstFactorIndex j) (D.CarrierIndex ⊕ FirstFactorIndex j)
       (D.twistModulus ϑ 2).ResidueRing → ℂ)
     (h' : Gf D.E D.CarrierIndex) (h : Gf D.E (FirstFactorIndex j)) : ℂ :=
   modKernelStdSpace ((stdSpace D.E D.CarrierIndex).sum (enlargedSpace j))
     (twistedChiMPow ϑ j * carrierChar j) (firstFactorChar ϑ j) (D.twistModulus ϑ 2) Ψ
     (renameRowsCols id (signOrder j ∘ inl)
-      (stackedDetProd (posEquiv j) (constantRows j i.rowChoice (D.shortRows i.rowChoice))))
+      (stackedDetProd (posEquiv j) (constantRows j i.rowChoice (D.shortRows (bases := bases) i.rowChoice))))
     (.sum ((1, h'), enlargedPoint j i g)) h
 
 /-- The left side of the third exchange: the class sum over `U(V″)` of the kernel with the datum
 `(x' x″) ↦ χ' (det x″) ψ^inv_Λ (x″⁻¹ x')`, summed over the classes `h'` of `E^{3m}` against the
 coefficients `carrierCoeff` at `h'`. -/
-def thirdExchangeLeftSide (i : ChoiceIndex j) (g : New.G D.E (D.signsW j)) : ℂ :=
+def thirdExchangeLeftSide (bases : D.ShortRowBases) (i : ChoiceIndex j) (g : New.G D.E (D.signsW j)) : ℂ :=
   stdClassSum (stdLevel D.E D.CarrierIndex) fun h' ↦ carrierCoeff D.m (twistedChiMPow ϑ j) h' *
-    stdClassSum (stdLevel D.E (FirstFactorIndex j)) (thirdExchangeKernel ϑ j i g (fun x ↦
+    stdClassSum (stdLevel D.E (FirstFactorIndex j)) (thirdExchangeKernel (bases := bases) ϑ j i g (fun x ↦
       twistedChiMod ϑ j x.toCols₂.det *
         invariantTraceChar ϑ j i.matrix (x.toCols₂⁻¹ * x.toCols₁)) h')
 
@@ -526,13 +526,13 @@ with small rows in the lattice of the class, read at `τ` by the embedding `Φ �
 `signedBlockDeterminantPoly` involves only the rows of `W'`: it is `paddedMinorProd j`, a product of minors in the
 rows of `W_j` and the padding, times the determinants `pairedDetProd` in the rows of `W♭`. The maps
 `renameRowsCols` place each factor in its block of rows. -/
-lemma matchedPoly_constantRows (i : D.RowChoice) :
-    signedBlockDeterminantPoly (.refl (Fin (2 * D.m) ⊕ Fin D.m)) (signOrder j) (constantRows j i (D.shortRows i)) =
+lemma matchedPoly_constantRows (bases : D.ShortRowBases) (i : D.RowChoice) :
+    signedBlockDeterminantPoly (.refl (Fin (2 * D.m) ⊕ Fin D.m)) (signOrder j) (constantRows j i (D.shortRows (bases := bases) i)) =
       renameRowsCols inr id (renameRowsCols inl id (paddedMinorProd j) * renameRowsCols inr id
         (pairedDetProd
           (fun (τ : InfinitePlace D.E) (r : D.FlatIndex) (c : Fin (2 * D.m)) ↦ .X ⟨τ, r, inl c⟩)
           fun (τ : InfinitePlace D.E) (k : Fin D.reducedHalfGap) ↦
-            ((D.shortRows i).map (Φ τ)).submatrix (i.rows τ k) id)) := by
+            ((D.shortRows (bases := bases) i).map (Φ τ)).submatrix (i.rows τ k) id)) := by
   simp [signOrder, signedBlockDeterminantPoly, pairedDetProd, variableMinor, ← mul_assoc, paddedMinorProd,
     prod_sigma,
     AlgHom.map_det, Matrix.map, ← Finset.prod_mul_distrib, negIndex, constantRows, regroupEquiv]
@@ -562,7 +562,7 @@ places of `ϑ`), is `ψ^inv_Λ = invariantTraceChar ϑ j Λ`, the sum of the tra
 character `ψ_Λ = traceChar Λ` under `GL_{3m}(𝒪/ϖ²)`. The function `choiceFn j i` is the same
 integral with the datum `ψ_Λ` modulo `ϖ²`, and the left side is `#GL_{3m}(𝒪/ϖ²)` times it: the
 carrier has full level, so every translate gives the same integral. -/
-lemma integral_carrierForm_mul_eq_card_mul_choiceFn (i : ChoiceIndex j)
+lemma integral_carrierForm_mul_eq_card_mul_choiceFn (bases : D.ShortRowBases) (i : ChoiceIndex j)
     (g : New.G D.E (D.signsW j)) :
     ∫ x : New.G D.E (1 ⊕ᵥ -1), carrierForm D.E D.m x *
       modKernel (signedSpace D.E (1 ⊕ᵥ -1)) (enlargedSpace j) (upsilonU1 ^ D.m) (carrierChar j)
@@ -570,9 +570,9 @@ lemma integral_carrierForm_mul_eq_card_mul_choiceFn (i : ChoiceIndex j)
         (renameRowsCols inl id (paddedMinorProd j) * renameRowsCols inr id (pairedDetProd
           (fun (τ : InfinitePlace D.E) (r : D.FlatIndex) (c : Fin (2 * D.m)) ↦ .X ⟨τ, r, inl c⟩)
           fun (τ : InfinitePlace D.E) (k : Fin D.reducedHalfGap) ↦
-            ((D.shortRows i.rowChoice).map (Φ τ)).submatrix (i.rowChoice.rows τ k) id))
+            ((D.shortRows (bases := bases) i.rowChoice).map (Φ τ)).submatrix (i.rowChoice.rows τ k) id))
         x (enlargedPoint j i g) ∂(signedSpace D.E (1 ⊕ᵥ -1)).quotMeasure =
-      card (GL D.CarrierIndex (D.untwistedModulus 2).ResidueRing) * choiceFn j i g := by
+      card (GL D.CarrierIndex (D.untwistedModulus 2).ResidueRing) * choiceFn (bases := bases) j i g := by
   obtain ⟨h_rapid, h_level⟩ :=
     (carrierForm_mem_rapidOfLevel_and_isAdelicHol D.m_even
       (isTameFor_twistedChiMPow (c := 2) j ϑ)).1 1
@@ -581,6 +581,11 @@ lemma integral_carrierForm_mul_eq_card_mul_choiceFn (i : ChoiceIndex j)
   exact integral_mul_modKernel_sum_translates _ (enlargedSpace j) (carrierChar_hasWeight j) h_rapid
     h_full (𝔪' := D.twistModulus ϑ 2) levelModulus_ideal_le (traceChar i.matrix) _ _
 
+/-- The third exchange coefficient from the two comparison steps. Its product was formerly
+written inside `exists_mul_thirdExchangeLeftSide_eq_choiceFn`. -/
+private def thirdExchangeFactor (N : ℕ) (κ ζ c₁₂ : ℂ) : ℂ :=
+  κ / ζ * (c₁₂ / N)
+
 /-- The third exchange. There are a constant `C` and numbers `c ϑ`, one for each twist `ϑ`, with two
 properties. First, `‖c ϑ‖ ^ 2` is `C` divided by `heckeValueProd j ϑ`, the product over the three
 pairs `(ν, z)` of `exchangePair j` of the squared `L`-values at `1, …, z` of `(ν ϑ ^ (± 1))⁻¹`,
@@ -588,10 +593,10 @@ without the factors at the chosen places and `ϑ.Q`, and of powers of the norms 
 Second, for every choice `i : ChoiceIndex j` and every point `g` of the adelic unitary group of
 `W_j = D.spaceW j`, the product of `c ϑ` and `thirdExchangeLeftSide ϑ j i g` is `choiceFn j i g`,
 the integral of the carrier `carrierForm` against a theta kernel. -/
-lemma exists_mul_thirdExchangeLeftSide_eq_choiceFn : ∃ (C : ℂ) (c : D.Twist → ℂ), ∀ ϑ : D.Twist,
+lemma exists_mul_thirdExchangeLeftSide_eq_choiceFn (bases : D.ShortRowBases) : ∃ (C : ℂ) (c : D.Twist → ℂ), ∀ ϑ : D.Twist,
     ‖c ϑ‖ ^ 2 = C / heckeValueProd j ϑ ∧
     ∀ (i : ChoiceIndex j) (g : New.G D.E (D.signsW j)),
-      c ϑ * thirdExchangeLeftSide ϑ j i g = choiceFn j i g := by
+      c ϑ * thirdExchangeLeftSide (bases := bases) ϑ j i g = choiceFn (bases := bases) j i g := by
   -- Apply `exists_classSum_eq_thetaIntegral_up_to_scale` to `W = E^{3m} ⊕ W'`, `V″` and the space
   -- of signature `(2m, m)`, and sum it over the classes of `E^{3m}`;
   -- `exists_mul_stdClassSum_eq_carrierForm` turns the square kernel of the latter space into the
@@ -621,24 +626,30 @@ lemma exists_mul_thirdExchangeLeftSide_eq_choiceFn : ∃ (C : ℂ) (c : D.Twist 
       D.mainPairPoint := by
     simp only [c₃, C₃, norm_div, div_pow, hζ₃_norm, div_div]
   refine ⟨C₃ * (C₁₂ / N ^ 2),
-    fun ϑ ↦ c₃ ϑ * (c₁₂ (h_tame ϑ) / N), fun ϑ ↦ ⟨?_, fun i g ↦ ?_⟩⟩
-  · -- the three products of Hecke values are the three factors of `heckeValueProd`
-    simp [← Complex.ofReal_pow, mul_pow, div_pow, heckeValueProd, places_twistModulus,
-      exchangePair, hc₃_norm, hc₁₂_norm, signPoint, ← division_def, div_right_comm _ (_ * _),
-      div_mul_div_comm]
-    -- what is left are the characters of the three pairs
-    rw [carrierChar_inv_div_twistedChiMPow_mul_upsilonU1_pow, twistedChiMPow_inv_mul_upsilonU1_pow,
-      twistedChiMPow_mul_upsilonU1_pow]
+    fun ϑ ↦ thirdExchangeFactor N κ₃ (ζ₃ ϑ) (c₁₂ (h_tame ϑ)),
+    fun ϑ ↦ ⟨?_, fun i g ↦ ?_⟩⟩
+  · -- The three products of Hecke values are the three factors of `heckeValueProd`.
+    calc
+      _ = (‖c₃ ϑ * (c₁₂ (h_tame ϑ) / N)‖ : ℂ) ^ 2 := rfl
+      _ = _ := by
+        simp [← Complex.ofReal_pow, mul_pow, div_pow, heckeValueProd, places_twistModulus,
+          exchangePair, hc₃_norm, hc₁₂_norm, signPoint, ← division_def, div_right_comm _ (_ * _),
+          div_mul_div_comm]
+        rw [carrierChar_inv_div_twistedChiMPow_mul_upsilonU1_pow,
+          twistedChiMPow_inv_mul_upsilonU1_pow, twistedChiMPow_mul_upsilonU1_pow]
   · have hN : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.2 card_ne_zero
-    suffices h_mul : c₃ ϑ * c₁₂ (h_tame ϑ) * thirdExchangeLeftSide ϑ j i g =
-        N * choiceFn j i g by
-      simp only [← mul_div_assoc, div_mul_eq_mul_div, h_mul, mul_div_cancel_left₀ _ hN]
-    rw [← integral_carrierForm_mul_eq_card_mul_choiceFn ϑ]
+    suffices h_mul : c₃ ϑ * c₁₂ (h_tame ϑ) * thirdExchangeLeftSide (bases := bases) ϑ j i g =
+        N * choiceFn (bases := bases) j i g by
+      calc
+        _ = c₃ ϑ * (c₁₂ (h_tame ϑ) / N) * thirdExchangeLeftSide (bases := bases) ϑ j i g := rfl
+        _ = _ := by
+          simp only [← mul_div_assoc, div_mul_eq_mul_div, h_mul, mul_div_cancel_left₀ _ hN]
+    rw [← integral_carrierForm_mul_eq_card_mul_choiceFn (bases := bases) ϑ]
     refine mul_stdClassSum_eq_integral_mul_modKernel _ (enlargedSpace j) (h_tame ϑ).1
       (h_carrier (h_tame ϑ))
-      (invariantTraceChar_mul ϑ j i.matrix) (K := thirdExchangeKernel ϑ j i g) fun Φ Ψ hΦΨ h' ↦ ?_
+      (invariantTraceChar_mul ϑ j i.matrix) (K := thirdExchangeKernel (bases := bases) ϑ j i g) fun Φ Ψ hΦΨ h' ↦ ?_
     rw [← matchedPoly_constantRows, eq_div_of_mul_eq'' (firstFactorChar_mul_upsilonU1_pow ϑ j)]
-    exact h_third ϑ (constantRows j i.rowChoice (D.shortRows i.rowChoice)) hΦΨ _ _
+    exact h_third ϑ (constantRows j i.rowChoice (D.shortRows (bases := bases) i.rowChoice)) hΦΨ _ _
 
 /-- The product datum `Ψ^×` at `x = (x' x″)`, with `x″` square: the datum `columnDatum` of the rows
 `w` on the columns of `x″` at `W_j`, times `ψ^inv_Λ (x')` if the other columns of `x″` are those of
@@ -671,21 +682,21 @@ that lift times a power of the splitting character), its datum is `columnDatum` 
 polynomial is `letterPoly` of the vector `leftSideSeries ϑ j i h` of the Weyl module with column
 counts `colsPlus`. The coordinates of this vector are formed from the kernels at `h` of the summands
 of `W` other than `W_j`. -/
-lemma stdClassSum_thirdExchangeKernel_productDatum {a : Type} [Fintype a]
+lemma stdClassSum_thirdExchangeKernel_productDatum (bases : D.ShortRowBases) {a : Type} [Fintype a]
     (w : Matrix a (FirstFactorIndex j) (D.untwistedModulus 2).ResidueRing) (i : ChoiceIndex j)
     (g : New.G D.E (D.signsW j)) (h : Gf D.E (FirstFactorIndex j)) :
     stdClassSum (stdLevel D.E D.CarrierIndex) (fun h' : Gf D.E D.CarrierIndex ↦ carrierCoeff D.m
-      (twistedChiMPow ϑ j) h' * thirdExchangeKernel ϑ j i g (productDatum ϑ j w i.matrix) h' h) =
+      (twistedChiMPow ϑ j) h' * thirdExchangeKernel (bases := bases) ϑ j i g (productDatum ϑ j w i.matrix) h' h) =
     modKernelStdSpace (D.spaceW j) (D.descentPair ϑ j).charW (firstFactorChar ϑ j)
       (D.twistModulus ϑ 2)
       (columnDatum (twistedChiMod ϑ j) (forgetTwist ϑ.toTameChar) w (.trans .inl .inl))
       (letterPoly (D.signsW j) (untwistedDescentPair j).numbering 1
         (untwistedDescentPair j).colsPlus
-        (leftSideSeries ϑ j i h)) g h := by
+        (leftSideSeries (bases := bases) ϑ j i h)) g h := by
   -- Expand `leftSideSeries` in coordinates. Each term on the right is then one kernel on the index
   -- set of `W_j ⊕ (E^j)⁻ ⊕ W^add`, with `W^add` the definite space on `AddedIndex j`, and
   -- `regroupEquiv j` relabels the left side to match.
-  rw [pi_eq_sum_univ' (leftSideSeries ϑ j i h), modKernelStdSpace, ← modKernelBilin_apply]
+  rw [pi_eq_sum_univ' (leftSideSeries (bases := bases) ϑ j i h), modKernelStdSpace, ← modKernelBilin_apply]
   simp [thirdExchangeKernel, ← firstFactorChar_mul_upsilonU1_pow, leftSideSeries, modKernelStdSpace,
     mul_classSum,
     ← classSum_sum, mul_left_comm (modKernel ..), mul_assoc, -mul_ite, ← Finset.mul_sum,
@@ -714,7 +725,7 @@ lemma stdClassSum_thirdExchangeKernel_productDatum {a : Type} [Fintype a]
   · -- the polynomials: the stacked determinants are the sum over the coordinates of
     -- `paddedMinorProd`
     simpa [signOrder, Prod.map_comp_map, ← comp_assoc] using!
-      renameRowsCols_stackedDetProd_eq_sum j _ inl (inr ∘ inr)
+      renameRowsCols_stackedDetProd_eq_sum (bases := bases) j _ inl (inr ∘ inr)
   · -- the points, entry by entry
     apply G.ext_adeleMatrix
     simp [← ext_iff, Prod.ext_iff, funext_iff, New.U.sum, regroupEquiv, Matrix.one_apply]
@@ -734,17 +745,17 @@ is the sum of the translates of the additive character `traceChar Λ` under `GL_
 right the level is `rowFixingLevel`, cut out by the matrices that are `1` in the columns outside
 `W_j` and fix `w`, and the datum `productDatum` is `columnDatum` of `w` on the columns of `x″` at
 `W_j` times `ψ^inv_Λ (x')` if the other columns of `x″` are those of `1`, and `0` otherwise. -/
-lemma stdClassSum_thirdExchangeKernel_eq_productDatum {a : Type} [Fintype a]
+lemma stdClassSum_thirdExchangeKernel_eq_productDatum (bases : D.ShortRowBases) {a : Type} [Fintype a]
     {w : Matrix a (FirstFactorIndex j) (D.untwistedModulus 2).ResidueRing} {i : ChoiceIndex j}
     {u : Matrix D.CarrierIndex a (D.untwistedModulus 2).ResidueRing} (hw : u * w = i.matrix)
     (g : New.G D.E (D.signsW j)) (h' : Gf D.E D.CarrierIndex) :
-    stdClassSum (stdLevel D.E (FirstFactorIndex j)) (thirdExchangeKernel ϑ j i g
+    stdClassSum (stdLevel D.E (FirstFactorIndex j)) (thirdExchangeKernel (bases := bases) ϑ j i g
       (fun x : Matrix (FirstFactorIndex j) (D.CarrierIndex ⊕ FirstFactorIndex j)
         (D.twistModulus ϑ 2).ResidueRing ↦
         twistedChiMod ϑ j x.toCols₂.det *
           invariantTraceChar ϑ j i.matrix (x.toCols₂⁻¹ * x.toCols₁)) h') =
     stdClassSum (rowFixingLevel (D.levelPlaces ϑ) w (r := D.RowIndex) (.trans .inl .inl))
-      (thirdExchangeKernel ϑ j i g (productDatum ϑ j w i.matrix) h') := by
+      (thirdExchangeKernel (bases := bases) ϑ j i g (productDatum ϑ j w i.matrix) h') := by
   -- `ψ^inv_Λ` is invariant under the matrices that fix the rows `w`, hence those of `Λ`.
   have h_inv (A : GL (FirstFactorIndex j) (D.twistModulus ϑ 2).ResidueRing)
       (hA : A ∈ rowStabilizer (forgetTwist ϑ.toTameChar) w (r := D.RowIndex) (.trans .inl .inl))
@@ -760,14 +771,14 @@ lemma stdClassSum_thirdExchangeKernel_eq_productDatum {a : Type} [Fintype a]
 /-- If `u * w` is the matrix `Λ` of `i`, the left side of the third exchange is the theta
 series `kernelClassSum` on `U(W_j)`: the class sum, at the level cut out by the rows `w`, of kernels
 with the vectors `leftSideSeries ϑ j i h`. -/
-lemma thirdExchangeLeftSide_eq_kernelClassSum {a : Type} [Fintype a]
+lemma thirdExchangeLeftSide_eq_kernelClassSum (bases : D.ShortRowBases) {a : Type} [Fintype a]
     {w : Matrix a (FirstFactorIndex j) (D.untwistedModulus 2).ResidueRing} {i : ChoiceIndex j}
     {u : Matrix D.CarrierIndex a (D.untwistedModulus 2).ResidueRing} (hw : u * w = i.matrix)
     (g : New.G D.E (D.signsW j)) :
-    thirdExchangeLeftSide ϑ j i g = kernelClassSum (D.descentPair ϑ j) (firstFactorChar ϑ j) w
+    thirdExchangeLeftSide (bases := bases) ϑ j i g = kernelClassSum (D.descentPair ϑ j) (firstFactorChar ϑ j) w
       (.trans .inl .inl)
-      (leftSideSeries ϑ j i) g := by
-  simp_rw [thirdExchangeLeftSide, stdClassSum_thirdExchangeKernel_eq_productDatum ϑ j hw,
+      (leftSideSeries (bases := bases) ϑ j i) g := by
+  simp_rw [thirdExchangeLeftSide, stdClassSum_thirdExchangeKernel_eq_productDatum (bases := bases) ϑ j hw,
     mul_classSum,
     classSum_comm (G := Gf D.E D.CarrierIndex), stdClassSum_thirdExchangeKernel_productDatum]
   rfl
@@ -837,20 +848,20 @@ lemma polyVector_letterPoly_mem_holomorphicData (ξ : WeylIndexFamily
 
 /-- The function `𝖥_i = choiceFn j i` on `U(W_j)` is a multiple of the theta series
 `kernelClassSum` for the trivial twist, at the level cut out by the rows of `Λ = i.matrix`. -/
-lemma exists_choiceFn_eq_mul_kernelClassSum (i : ChoiceIndex j) :
-    ∃ c : ℂ, choiceFn j i = fun g : New.G D.E (D.signsW j) ↦
+lemma exists_choiceFn_eq_mul_kernelClassSum (bases : D.ShortRowBases) (i : ChoiceIndex j) :
+    ∃ c : ℂ, choiceFn (bases := bases) j i = fun g : New.G D.E (D.signsW j) ↦
       c * kernelClassSum (D.descentPair (1 : D.Twist) j) (firstFactorChar (1 : D.Twist) j) i.matrix
-        (.trans .inl .inl) (leftSideSeries (1 : D.Twist) j i) g := by
-  obtain ⟨C, c, h_third⟩ := exists_mul_thirdExchangeLeftSide_eq_choiceFn j
+        (.trans .inl .inl) (leftSideSeries (bases := bases) (1 : D.Twist) j i) g := by
+  obtain ⟨C, c, h_third⟩ := exists_mul_thirdExchangeLeftSide_eq_choiceFn (bases := bases) j
   refine ⟨c 1, funext fun g ↦ ?_⟩
-  rw [← (h_third 1).2 i g, thirdExchangeLeftSide_eq_kernelClassSum 1 j i.matrix.one_mul]
+  rw [← (h_third 1).2 i g, thirdExchangeLeftSide_eq_kernelClassSum (bases := bases) 1 j i.matrix.one_mul]
 
 /-- For a good form `F` on `W_j`, the product of `F` with the function `choiceFn j i` on `U(W_j)`
 is automorphic of level `D.piM ^ 2` and rapidly decreasing. -/
-lemma mul_choiceFn_mem_rapidOfLevel (F : D.GoodForm (D.spaceW j)) (i : ChoiceIndex j) :
-    (F : New.G D.E (D.signsW j) → ℂ) * choiceFn j i ∈ rapidOfLevel (D.spaceW j) (D.piM ^ 2) := by
+lemma mul_choiceFn_mem_rapidOfLevel (bases : D.ShortRowBases) (F : D.GoodForm (D.spaceW j)) (i : ChoiceIndex j) :
+    (F : New.G D.E (D.signsW j) → ℂ) * choiceFn (bases := bases) j i ∈ rapidOfLevel (D.spaceW j) (D.piM ^ 2) := by
   -- `𝖥_i` is a finite combination of kernels of `(W_j, V″)` with data modulo `ϖ²`.
-  obtain ⟨c, h_series⟩ := exists_choiceFn_eq_mul_kernelClassSum i
+  obtain ⟨c, h_series⟩ := exists_choiceFn_eq_mul_kernelClassSum (bases := bases) i
   simp only [h_series, kernelClassSum, classSum, finsum_eq_sum_of_fintype,
     Rat.smul_def, Finset.mul_sum, ← mul_assoc]
   refine mul_sum_mem_rapidOfLevel fun _ ↦ mul_modKernel_mem_rapidOfLevel
@@ -861,11 +872,11 @@ lemma mul_choiceFn_mem_rapidOfLevel (F : D.GoodForm (D.spaceW j)) (i : ChoiceInd
 
 /-- The function `choiceFn j i` on `U(W_j)` is holomorphic for the order `orderW j`, of weight
 `u″ = u - u°`. Here `u = conjHolomorphicWeight j` and `u° = kernelWeight j`. -/
-lemma isAdelicHol_choiceFn (i : ChoiceIndex j) :
-    IsAdelicHol (orderW j) (conjHolomorphicWeight j - kernelWeight j) (choiceFn j i) := by
+lemma isAdelicHol_choiceFn (bases : D.ShortRowBases) (i : ChoiceIndex j) :
+    IsAdelicHol (orderW j) (conjHolomorphicWeight j - kernelWeight j) (choiceFn (bases := bases) j i) := by
   -- `𝖥_i` is a finite combination of kernels of `(W_j, V″)` with polynomials in the positive
   -- letters, and each of these kernels is holomorphic.
-  obtain ⟨c, h_series⟩ := exists_choiceFn_eq_mul_kernelClassSum i
+  obtain ⟨c, h_series⟩ := exists_choiceFn_eq_mul_kernelClassSum (bases := bases) i
   simp only [h_series, kernelClassSum, classSum, finsum_eq_sum_of_fintype,
     Rat.smul_def, Finset.mul_sum, ← mul_assoc]
   exact fun g ↦ .sum _ fun _ ↦ isAdelicHol_pairTheta (polyVector_letterPoly_mem_holomorphicData _) g

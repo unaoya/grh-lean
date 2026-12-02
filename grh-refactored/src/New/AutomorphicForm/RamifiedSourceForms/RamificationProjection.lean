@@ -154,69 +154,102 @@ off `w` and its conjugate. -/
 def IsScalingAt {P : Parameters} (D : Data P) (w : D.piNPlaces) (z : unitary (𝔸f D.E)) : Prop :=
   z.val ∈ Ô D.E ∧ ∀ u : FinPlace D.E, u ≠ w.val → star u ≠ w.val → z.val u = 1
 
-/-- The scaling `z` at a split prime `w` with `v (z.val w ^ i - 1) < 1 ↔ D.N - 1 ∣ i`.
-It is formed by lifting the least positive residue of full multiplicative order to a rational
-integer and dividing the resulting idele by its conjugate. -/
-def scalingGeneratorWithSpec {P : Parameters} (D : Data P) (w : D.piNPlaces) :
-    {z : unitary (𝔸f D.E) // D.IsScalingAt w z ∧
-      ∀ i : ℕ, v (z.val w ^ i - 1) < 1 ↔ D.N - 1 ∣ i} := by
-  classical
+/-- In a field of prime cardinality `q`, some natural residue less than `q` has the full
+multiplicative order of the unit group. -/
+lemma exists_natCast_orderOf_eq_natCard_units {F : Type*} [Field F] [Fintype F]
+    {q : ℕ} (hq : q.Prime) (h_card : Fintype.card F = q) :
+    ∃ a : ℕ, a < q ∧ (a : F) ≠ 0 ∧ orderOf (a : F) = Nat.card Fˣ := by
+  let _ : NeZero q := ⟨hq.ne_zero⟩
+  let e := ZMod.ringEquivOfPrime F hq h_card
+  obtain ⟨u, hu⟩ := IsCyclic.exists_ofOrder_eq_natCard (α := Fˣ)
+  let t := e.symm (u : F)
+  have ht : (t.val : F) = u := by
+    calc (t.val : F) = e (t.val : ZMod q) := (map_natCast e _).symm
+      _ = u := by simp [t]
+  exact ⟨t.val, t.val_lt, ht ▸ u.ne_zero, by rw [ht, orderOf_units, hu]⟩
+
+/-- A natural number whose residue at `w` is nonzero defines a local unit with that value. -/
+noncomputable def localUnitOfNatResidueNeZero (w : FinPlace E) (a : ℕ) (ha : (a : ResField w) ≠ 0) :
+    (LocInt w).unitGroup :=
+  let h_unit : IsUnit (a : LocInt w) := (IsLocalRing.residue_ne_zero_iff_isUnit _).mp
+    (by rw [map_natCast]; exact ha)
+  (LocInt w).unitGroupMulEquiv.symm h_unit.unit
+
+/-- The image of the natural-number local unit in the residue-field unit group has the order of
+the original residue. -/
+lemma orderOf_localUnitOfNatResidueNeZero (w : FinPlace E) (a : ℕ) (ha : (a : ResField w) ≠ 0) :
+    orderOf ((LocInt w).unitGroupToResidueFieldUnits (localUnitOfNatResidueNeZero w a ha)) =
+      orderOf (a : ResField w) := by
+  rw [← orderOf_units]
+  simp only [ValuationSubring.coe_unitGroupToResidueFieldUnits_apply, localUnitOfNatResidueNeZero,
+    MulEquiv.apply_symm_apply, IsUnit.unit_spec, map_natCast]
+  rfl
+
+/-- Dividing the idele of a local unit by its conjugate gives an integral adele with value one
+away from the indicated place and its conjugate. -/
+lemma divStar_locIdele_mem_Ô_and_eq_one (w : FinPlace E) (x : (LocInt w).unitGroup) :
+    (divStar (locIdele w x)).val ∈ Ô E ∧
+      ∀ u : FinPlace E, u ≠ w → star u ≠ w → (divStar (locIdele w x)).val u = 1 := by
+  have h_idele {y : (LocField w)ˣ} (hy : v y.val = 1) (u : FinPlace E) :
+      v ((locIdele w y).val u) = 1 :=
+    mem_idelesUnitOff.1 (locIdele_mem_idelesUnitOff (S := ∅) hy) u (Set.notMem_empty u)
+  refine ⟨?_, fun u hu hu_star ↦ ?_⟩
+  · simp [coe_divStar, ← map_inv, mem_Ô, h_idele, (v.mem_unitGroup_iff _ _).1 x.property]
+  · simp [coe_divStar, ← map_inv, hu, hu_star]
+
+/-- At a split place `w`, the local component of the norm-one idele from `x` has the same order
+modulo `w` as the residue of `x`. -/
+lemma valuation_divStar_locIdele_pow_sub_one_lt_one_iff (w : FinPlace E)
+    (x : (LocInt w).unitGroup) (h_split : star w ≠ w) (i : ℕ) :
+    v ((divStar (locIdele w x)).val w ^ i - 1) < 1 ↔
+      orderOf ((LocInt w).unitGroupToResidueFieldUnits x) ∣ i := by
+  have h_order : v (((x : (LocField w)ˣ) : LocField w) ^ i - 1) < 1 ↔
+      orderOf ((LocInt w).unitGroupToResidueFieldUnits x) ∣ i := by
+    rw [orderOf_dvd_iff_pow_eq_one]
+    exact ⟨fun h ↦ Units.ext (residue_eq_iff_valuation_sub_lt_one.2 h),
+      fun h ↦ residue_eq_iff_valuation_sub_lt_one.1 (Units.ext_iff.1 h)⟩
+  simpa [coe_divStar, ← map_inv, h_split, ← WithZero.exp_add] using h_order
+
+open scoped Classical in
+/-- The least natural representative modulo `D.N` with full multiplicative order at `w`. -/
+noncomputable def scalingResidue {P : Parameters} (D : Data P) (w : D.piNPlaces) : ℕ :=
   letI : Fintype (ResField w.val) := Fintype.ofFinite _
   have h_card : Fintype.card (ResField w.val) = D.N := by
     rw [Fintype.card_eq_nat_card, card_ResField, D.isSplitLevel_piNPlaces.q_eq w w.property]
-  let e := ZMod.ringEquivOfPrime (ResField w.val) D.N_prime h_card
-  have h_gen : ∃ n : ℕ, n < D.N ∧ (n : ResField w.val) ≠ 0 ∧
-      orderOf (n : ResField w.val) = Nat.card (ResField w.val)ˣ := by
-    obtain ⟨u, hu⟩ := IsCyclic.exists_ofOrder_eq_natCard (α := (ResField w.val)ˣ)
-    let t := e.symm (u : ResField w.val)
-    have ht : (t.val : ResField w.val) = u := by
-      calc (t.val : ResField w.val) = e (t.val : ZMod D.N) := (map_natCast e _).symm
-           _ = u := by simp [t]
-    exact ⟨t.val, t.val_lt, ht ▸ u.ne_zero, by rw [ht, orderOf_units, hu]⟩
-  let n := Nat.find h_gen
-  have hn : (n : ResField w.val) ≠ 0 ∧ orderOf (n : ResField w.val) = Nat.card (ResField w.val)ˣ :=
-    (Nat.find_spec h_gen).2
-  have hunit : IsUnit (n : LocInt w.val) := (IsLocalRing.residue_ne_zero_iff_isUnit _).mp
-    (by rw [map_natCast]; exact hn.1)
-  let x := (LocInt w.val).unitGroupMulEquiv.symm hunit.unit
-  have hx : orderOf ((LocInt w.val).unitGroupToResidueFieldUnits x) = Nat.card (ResField w.val)ˣ := by
-    rw [← orderOf_units]
-    rw [ValuationSubring.coe_unitGroupToResidueFieldUnits_apply, show (LocInt w.val).unitGroupMulEquiv x = hunit.unit from (LocInt w.val).unitGroupMulEquiv.apply_symm_apply _, IsUnit.unit_spec, map_natCast]
-    exact hn.2
-  have h_split : star w.val ≠ w :=
-    (ne_of_mem_of_not_mem w.property (D.isSplitLevel_piNPlaces.star_notMem w w.property)).symm
-  have h_order (i : ℕ) : v (((x : (LocField w.val)ˣ) : LocField w.val) ^ i - 1) < 1 ↔
-      D.N - 1 ∣ i := by
-    rw [← D.isSplitLevel_piNPlaces.q_eq w w.property, ← card_ResField, ← Nat.card_units, ← hx,
-      orderOf_dvd_iff_pow_eq_one]
-    exact ⟨fun h ↦ Units.ext (residue_eq_iff_valuation_sub_lt_one.2 h),
-      fun h ↦ residue_eq_iff_valuation_sub_lt_one.1 (Units.ext_iff.1 h)⟩
-  have h_idele {y : (LocField w.val)ˣ} (hy : v y.val = 1) (u : FinPlace D.E) :
-      v ((locIdele w.val y).val u) = 1 :=
-    mem_idelesUnitOff.1 (locIdele_mem_idelesUnitOff (S := ∅) hy) u (Set.notMem_empty u)
-  refine ⟨divStar (locIdele w x), ⟨?_, fun u hu hu_star ↦ ?_⟩, fun i ↦ ?_⟩
-  · simp [coe_divStar, ← map_inv, mem_Ô, h_idele, (v.mem_unitGroup_iff _ _).1 x.property]
-  · simp [coe_divStar, ← map_inv, hu, hu_star]
-  · -- As `w` splits, the component at `w` is `x`.
-    simpa [coe_divStar, ← map_inv, h_split, ← WithZero.exp_add] using h_order i
+  Nat.find (exists_natCast_orderOf_eq_natCard_units D.N_prime h_card)
 
-/-- A chosen scaling `z_w` at a prime `w` dividing `π`: it is integral, it is `1` off `w` and its
-conjugate, and its component at `w` has order `N - 1` modulo `w`, so it reduces to a generator of
-the units of the residue field. -/
+open scoped Classical in
+/-- The fixed residue is less than `D.N`, is nonzero at `w`, and generates the residue-field
+unit group. -/
+lemma scalingResidue_spec {P : Parameters} (D : Data P) (w : D.piNPlaces) :
+    D.scalingResidue w < D.N ∧ (D.scalingResidue w : ResField w.val) ≠ 0 ∧
+      orderOf (D.scalingResidue w : ResField w.val) = Nat.card (ResField w.val)ˣ := by
+  let _ : Fintype (ResField w.val) := Fintype.ofFinite _
+  have h_card : Fintype.card (ResField w.val) = D.N := by
+    rw [Fintype.card_eq_nat_card, card_ResField, D.isSplitLevel_piNPlaces.q_eq w w.property]
+  exact Nat.find_spec (exists_natCast_orderOf_eq_natCard_units D.N_prime h_card)
+
+/-- The norm-one idele from the local unit given by the least residue of full order at `w`.
+Its values off `w` and its conjugate are one. -/
 def scalingGenerator {P : Parameters} (D : Data P) (w : D.piNPlaces) : unitary (𝔸f D.E) :=
-  (D.scalingGeneratorWithSpec w).val
+  divStar (locIdele w (localUnitOfNatResidueNeZero w.val (D.scalingResidue w)
+    (D.scalingResidue_spec w).2.1))
 
-/-- The rewritten scaling is supported at the indicated conjugate pair. -/
+/-- The scaling is integral and supported at the indicated conjugate pair. -/
 lemma isScalingAt_scalingGenerator {P : Parameters} (D : Data P) (w : D.piNPlaces) :
     D.IsScalingAt w (D.scalingGenerator w) :=
-  (D.scalingGeneratorWithSpec w).property.1
+  divStar_locIdele_mem_Ô_and_eq_one w.val _
 
-/-- The `i`-th power of the component at `w` of the chosen scaling `z_w = D.scalingGenerator w` is
-congruent to `1` modulo `w` if and only if `N - 1` divides `i`. -/
+/-- The `i`-th power of the component at `w` is congruent to one modulo `w`
+if and only if `D.N - 1` divides `i`. -/
 lemma valuation_scalingGenerator_pow_sub_one_lt_one_iff {P : Parameters} (D : Data P)
     (w : D.piNPlaces) (i : ℕ) :
-    v ((D.scalingGenerator w).val w ^ i - 1) < 1 ↔ D.N - 1 ∣ i :=
-  (D.scalingGeneratorWithSpec w).property.2 i
+    v ((D.scalingGenerator w).val w ^ i - 1) < 1 ↔ D.N - 1 ∣ i := by
+  have h_split : star w.val ≠ w.val :=
+    (ne_of_mem_of_not_mem w.property (D.isSplitLevel_piNPlaces.star_notMem w w.property)).symm
+  rw [scalingGenerator, valuation_divStar_locIdele_pow_sub_one_lt_one_iff _ _ h_split,
+    orderOf_localUnitOfNatResidueNeZero, (D.scalingResidue_spec w).2.2, Nat.card_units,
+    card_ResField, D.isSplitLevel_piNPlaces.q_eq w w.property]
 
 /-- The scalar matrix of a scaling `z` at `w` (integral, and `1` off `w` and its conjugate) lies in
 the maximal compact subgroup at `w`. -/

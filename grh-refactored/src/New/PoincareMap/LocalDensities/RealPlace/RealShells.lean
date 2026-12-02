@@ -1,6 +1,6 @@
 module
 
-public import New.PoincareMap.BesselFunctions.Orthonormality
+public import New.PoincareMap.RealPlace.Orthonormality
 public import New.PoincareMap.LocalDensities.RealPlace.RealPlaceGauge
 public import New.PoincareMap.LocalDensities.Places.Shells
 

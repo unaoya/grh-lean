@@ -23,7 +23,9 @@ namespace New.Data
 open Real Finset LevelPlaces.LevelForm Parameters
 
 variable {P : Parameters} (D : Data P) {scale : ℂˣ}
-variable (h_scale : IsSeesawScale D.besselForm D.besselPoint scale)
+variable {g₀ : GInf D.E (D.signsY 0)}
+  {t₀ : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ}
+  (h_scale : IsSeesawScale t₀ g₀ scale)
 
 /-- A pointwise bound on the squared Gram norm gives a bound on the class sum. -/
 private lemma normSqAt_lowerChainAtLevel_le_card_mul {z : D.PrincipalForm (D.spaceY 0)}
@@ -50,24 +52,24 @@ lemma normSqAt_projectedPoincare_le (s : D.chosenGL) (σ : ℂ ≃+* ℂ) {φ : 
     (B : ℝ)
     (h_size : ∀ g : Gf D.E (D.X 0),
       weylNormSq (σ ∘ ((φ : D.SourceForm) : D.FormX 0).val g) ≤ exp B) :
-    (D.Θ 1 (D.projectedPoincare scale s φ)).normSqAt σ ≤
+    (D.Θ 1 (D.projectedPoincareAt g₀ t₀ scale s φ)).normSqAt σ ≤
       exp (D.mainAmount - D.m * D.totalRemainder +
         2 * (∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p) + B + D.compositeLiftLogError +
         log D.projectedPoincareClassFactor) := by
   obtain ⟨Ψ, hΨ, h_seesaw⟩ : ∃ Ψ : D.Translations →₀ ℂ,
       IsChainDatum (1 : D.MFoldTwist).toTameChar Ψ ∧ ∀ φ : D.RamifiedSourceForm,
-        D.lowerChain .one (D.poincare (D.scaledInclusion scale φ)) = compositeLift .one Ψ φ :=
+        D.lowerChain .one (D.poincareAt g₀ t₀ (D.scaledInclusion scale φ)) = compositeLift .one Ψ φ :=
     D.exists_lowerChain_poincare_eq scale h_scale .one
   set β : ℝ := D.mainAmount - D.m * D.totalRemainder +
     2 * (∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p) + D.compositeLiftLogError with β_def
   -- The values of `ι₁ z = B₁ φ`, for `z = c_ss⁻¹ 𝒫 φ`, are bounded by the sizes of `φ` and the
   -- chain.
   have h_chain (g : Gf D.E (D.Y D.m)) :
-      weylNormSq (σ ∘ (D.lowerChain .one (D.poincare (D.scaledInclusion scale φ))).val g) ≤
+      weylNormSq (σ ∘ (D.lowerChain .one (D.poincareAt g₀ t₀ (D.scaledInclusion scale φ))).val g) ≤
         exp (B + β) := by
     rw [h_seesaw φ]
     simpa only [β_def, add_assoc] using weylNormSq_compositeLift_le hΨ h_size g
-  let z := D.poincare (D.scaledInclusion scale φ)
+  let z := D.poincareAt g₀ t₀ (D.scaledInclusion scale φ)
   have h_source := normSqAt_lowerChainAtLevel_le_card_mul D σ (exp_nonneg (B + β)) h_chain
   calc
     _ ≤ (Nat.card D.chosenGL : ℝ) ^ 4 * (D.lowerChainAtLevel TameChar.one z).normSqAt σ :=
@@ -90,7 +92,7 @@ lemma normSqAt_projectedPoincare_le_of_iSup_le (s : D.chosenGL) (σ : ℂ ≃+* 
     (h_size : (⨆ g : Gf D.E (D.X 0),
       ENNReal.ofReal (weylNormSq (σ ∘ ((φ : D.SourceForm) : D.FormX 0).val g))) ≤
         ENNReal.ofReal (exp B)) :
-    (D.Θ 1 (D.projectedPoincare scale s φ)).normSqAt σ ≤
+    (D.Θ 1 (D.projectedPoincareAt g₀ t₀ scale s φ)).normSqAt σ ≤
       exp (D.mainAmount - D.m * D.totalRemainder +
         2 * (∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p) + B + D.compositeLiftLogError +
         log D.projectedPoincareClassFactor) :=

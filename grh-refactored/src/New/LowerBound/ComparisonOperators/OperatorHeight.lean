@@ -171,77 +171,84 @@ structure IsComparisonOperator (j : D.LiftIndex)
   normSqAt_le (φ : (D.descentPair (1 : D.Twist) j).FormV) (σ : ℂ ≃+* ℂ) :
     (U 1 φ).normSqAt σ ≤ exp (3 * (D.f * D.m * D.b * D.logB ^ 2)) ^ 2 * φ.normSqAt σ
 
-/-- The operator `U_ϑ = n_Aut hk² glue_ϑ glue_ϑ*` on the forms on `V_j`. Here `glue_ϑ = glue j ϑ`
+/-- The operator `U_ϑ = n_Aut hk² glue_ϑ glue_ϑ*` on the forms on `V_j`. Here `glue_ϑ = glue j ϑ L`
 is the linear map that builds a form on `V_j` from a tuple of forms on `V°`,
 `hk = hookNumberMinus j` is the hook number of the diagram `μ⁻` (the weight of the forms on `V°`),
 and `n_Aut = D.chosenGroupOrder` is a multiple of the orders of all stabilisers. -/
-noncomputable def comparisonOp (j : D.LiftIndex) (ϑ : D.Twist) : End ℂ (D.descentPair ϑ j).FormV :=
+noncomputable def comparisonOp (bases : D.ShortRowBases) (j : D.LiftIndex) (L : GluingLattices j) (ϑ : D.Twist) : End ℂ (D.descentPair ϑ j).FormV :=
   (D.chosenGroupOrder * hookNumberMinus j ^ 2 : ℂ) •
-    glue j ϑ ∘ₗ (glue j ϑ).adjoint
+    glue (bases := bases) j ϑ L ∘ₗ (glue (bases := bases) j ϑ L).adjoint
 
-/-- The ratio of the twisted to the untwisted product of Hecke values (`heckeValueProd`) is
-`|c′_1|² / |c′_ϑ|²`, where `c′_ϑ = twistFactor j ϑ` is the nonzero scalar that normalises the
-series of the gluing at the twist `ϑ`. The normalising factor is evaluated at the trivial twist. -/
-lemma heckeValueProd_div_eq (j : D.LiftIndex) (ϑ : D.Twist) :
-    heckeValueProd j ϑ / heckeValueProd j 1 =
-      ‖Rows.twistFactor j 1‖ ^ 2 / ‖Rows.twistFactor j ϑ‖ ^ 2 := by
-  let C : ℂ := (‖Rows.twistFactor j 1‖ : ℂ) ^ 2 * heckeValueProd j 1
-  have hC (ϑ : D.Twist) : (‖Rows.twistFactor j ϑ‖ : ℂ) ^ 2 = C / heckeValueProd j ϑ :=
-    norm_twistFactor_sq_eq j ϑ
-  have hC_ne : C ≠ 0 := fun h ↦ by simpa [h, twistFactor_ne_zero] using hC 1
-  rw [hC, hC, div_div_div_cancel_left' _ _ hC_ne]
+/-- The ratio of Hecke products is the inverse ratio of the squared norms of the supplied
+third-exchange coefficients. -/
+lemma heckeValueProd_div_eq (j : D.LiftIndex) (ϑ : D.Twist) {C : ℂ} {c : D.Twist → ℂ}
+    (h_norm : ∀ ϑ : D.Twist, (‖c ϑ‖ : ℂ) ^ 2 = C / heckeValueProd j ϑ)
+    (h_one : c 1 ≠ 0) :
+    heckeValueProd j ϑ / heckeValueProd j 1 = (‖c 1‖ : ℂ) ^ 2 / (‖c ϑ‖ : ℂ) ^ 2 := by
+  have hC : C ≠ 0 := fun h ↦ by simpa [h, h_one] using h_norm 1
+  rw [h_norm, h_norm, div_div_div_cancel_left' _ _ hC]
 
-/-- The adjoint of the gluing map `glue j ϑ` takes the lift of `y` at the twist `ϑ` to
-`c′_ϑ⁻¹ Θ° y`, where `c′_ϑ = twistFactor j ϑ` and `Θ° = periodLift j`. -/
-lemma adjoint_glue_goodLift (j : D.LiftIndex) (ϑ : D.Twist) (y : D.GoodForm (D.spaceW j)) :
-    (glue j ϑ).adjoint (D.goodLift ϑ j y) = (Rows.twistFactor j ϑ)⁻¹ • periodLift j y := by
-  rw [eq_inv_smul_iff₀ (twistFactor_ne_zero j ϑ)]
-  exact LinearMap.congr_fun (twistFactor_smul_adjoint_glue_comp j ϑ) y
+/-- The adjoint gluing map takes the lift of `y` at `ϑ` to the period map multiplied by the
+inverse of the supplied third-exchange coefficient. -/
+lemma adjoint_glue_goodLift (bases : D.ShortRowBases) (j : D.LiftIndex) (ϑ : D.Twist) (L : GluingLattices j)
+    (hL : ∀ s, (splittingV j 1).IsGlued s (L s)) {c : D.Twist → ℂ}
+    (h_series : ∀ (ϑ : D.Twist) (i : ChoiceIndex j) (g : G D.E (D.signsW j)),
+      c ϑ * thirdExchangeLeftSide (bases := bases) ϑ j i g = choiceFn (bases := bases) j i g)
+    (y : D.GoodForm (D.spaceW j)) :
+    (glue (bases := bases) j ϑ L).adjoint (D.goodLift ϑ j y) = (c ϑ)⁻¹ • periodLift (bases := bases) j L (c 1) y := by
+  rw [eq_inv_smul_iff₀ (twistFactor_ne_zero (bases := bases) j ϑ L hL h_series)]
+  exact LinearMap.congr_fun (twistFactor_smul_adjoint_glue_comp (bases := bases) j ϑ L hL h_series) y
 
 end Operator
 
 /-- Let `D` be the data of the chain of lifts, `1 ≤ j ≤ D.m`, `ϑ` a twist, and `y'`, `y` good forms
 on the hermitian space `W_j = D.spaceW j`. Let `Θ_ϑ = D.goodLift ϑ j` be the theta lift to forms on
-the definite space `V_j`, and `glue_ϑ = glue j ϑ` the linear map that builds a form on `V_j` from a
+the definite space `V_j`, and `glue_ϑ = glue j ϑ L` the linear map that builds a form on `V_j` from a
 tuple of forms on the smaller definite space `V°`, with adjoint `glue_ϑ*`. For
-`U_ϑ = comparisonOp j ϑ = n_Aut hk² glue_ϑ glue_ϑ*` we have `⟨Θ_ϑ y', U_ϑ Θ_ϑ y⟩ = n_Aut hk²
+`U_ϑ = comparisonOp j L ϑ = n_Aut hk² glue_ϑ glue_ϑ*` we have `⟨Θ_ϑ y', U_ϑ Θ_ϑ y⟩ = n_Aut hk²
 |c′_ϑ|⁻² ⟨Θ° y', Θ° y⟩`. Here `n_Aut = D.chosenGroupOrder` is a multiple of the orders of all
 stabilisers, `hk = hookNumberMinus j` is the hook number of the weight of the forms on `V°`, and
-`c′_ϑ = twistFactor j ϑ` is the nonzero scalar for which `c′_ϑ glue_ϑ* Θ_ϑ` does not depend on `ϑ`;
-this common map is `Θ° = periodLift j`. -/
-lemma inner_goodLift_comparisonOp {P : Parameters} {D : Data P} (j : D.LiftIndex) (ϑ : D.Twist)
+`c′_ϑ = c ϑ` is the supplied third-exchange coefficient. The common map is
+`Θ° = periodLift j L (c 1)`. -/
+lemma inner_goodLift_comparisonOp {P : Parameters} {D : Data P} (bases : D.ShortRowBases) (j : D.LiftIndex) (ϑ : D.Twist)
+    (L : GluingLattices j) (hL : ∀ s, (splittingV j 1).IsGlued s (L s)) {c : D.Twist → ℂ}
+    (h_series : ∀ (ϑ : D.Twist) (i : ChoiceIndex j) (g : G D.E (D.signsW j)),
+      c ϑ * thirdExchangeLeftSide (bases := bases) ϑ j i g = choiceFn (bases := bases) j i g)
     (y' y : D.GoodForm (D.spaceW j)) :
-    inner ℂ (D.goodLift ϑ j y') (comparisonOp j ϑ (D.goodLift ϑ j y)) =
-      D.chosenGroupOrder * hookNumberMinus j ^ 2 / ‖Rows.twistFactor j ϑ‖ ^ 2 *
-        inner ℂ (periodLift j y') (periodLift j y) := by
+    inner ℂ (D.goodLift ϑ j y') (comparisonOp (bases := bases) j L ϑ (D.goodLift ϑ j y)) =
+      D.chosenGroupOrder * hookNumberMinus j ^ 2 / ‖c ϑ‖ ^ 2 *
+        inner ℂ (periodLift (bases := bases) j L (c 1) y') (periodLift (bases := bases) j L (c 1) y) := by
   calc
     _ = D.chosenGroupOrder * hookNumberMinus j ^ 2 *
-        inner ℂ ((glue j ϑ).adjoint (D.goodLift ϑ j y'))
-          ((glue j ϑ).adjoint (D.goodLift ϑ j y)) := by
+        inner ℂ ((glue (bases := bases) j ϑ L).adjoint (D.goodLift ϑ j y'))
+          ((glue (bases := bases) j ϑ L).adjoint (D.goodLift ϑ j y)) := by
       simp only [comparisonOp, LinearMap.smul_apply, inner_smul_right, LinearMap.comp_apply,
         adjoint_inner_left]
     _ = _ := by
-      rw [adjoint_glue_goodLift, adjoint_glue_goodLift, inner_smul_left,
+      rw [adjoint_glue_goodLift (bases := bases) j ϑ L hL h_series, adjoint_glue_goodLift (bases := bases) j ϑ L hL h_series, inner_smul_left,
         inner_smul_right, ← Complex.conj_mul', map_inv₀]
       ring
 
 /-- Let `D` be the data of the chain of lifts, `1 ≤ j ≤ D.m` and `ϑ` a twist. Let `z` be a lift: a
 form on `V_j` in the range of the theta lift `D.goodLift ϑ j` of the good forms on `W_j`;
-`D.descentPair ϑ j` is the datum of this lift. Then the image of `z` under `comparisonOp j ϑ`, a
-positive multiple of the gluing map `glue j ϑ` after its adjoint, is orthogonal to the false
+`D.descentPair ϑ j` is the datum of this lift. Then the image of `z` under `comparisonOp j L ϑ`, a
+positive multiple of the gluing map `glue j ϑ L` after its adjoint, is orthogonal to the false
 lifts. -/
-lemma isOrthogonalToFalseLifts_comparisonOp {P : Parameters} {D : Data P} {j : D.LiftIndex}
-    {ϑ : D.Twist} (z : (D.goodLift ϑ j).range) :
+lemma isOrthogonalToFalseLifts_comparisonOp {P : Parameters} {D : Data P} (bases : D.ShortRowBases) {j : D.LiftIndex}
+    {ϑ : D.Twist} (L : GluingLattices j) (hL : ∀ s, (splittingV j 1).IsGlued s (L s)) {c : D.Twist → ℂ}
+    (h_series : ∀ (ϑ : D.Twist) (i : ChoiceIndex j) (g : G D.E (D.signsW j)),
+      c ϑ * thirdExchangeLeftSide (bases := bases) ϑ j i g = choiceFn (bases := bases) j i g)
+    (z : (D.goodLift ϑ j).range) :
     IsOrthogonalToFalseLifts (D.descentPair ϑ j) D.e₀ (D.goodLift ϑ j).rangeᗮ
-      (comparisonOp j ϑ z) := by
+      (comparisonOp (bases := bases) j L ϑ z) := by
   obtain ⟨y, hy⟩ := LinearMap.mem_range.1 z.2
-  have h_op : comparisonOp j ϑ z = ((D.chosenGroupOrder : ℂ) * hookNumberMinus j ^ 2 *
-      (Rows.twistFactor j ϑ)⁻¹) • glue j ϑ (periodLift j y) := by
-    rw [← hy, comparisonOp, LinearMap.smul_apply, LinearMap.comp_apply, adjoint_glue_goodLift,
-      map_smul, smul_smul]
+  have h_op : comparisonOp (bases := bases) j L ϑ z = ((D.chosenGroupOrder : ℂ) * hookNumberMinus j ^ 2 *
+      (c ϑ)⁻¹) • glue (bases := bases) j ϑ L (periodLift (bases := bases) j L (c 1) y) := by
+    rw [← hy, comparisonOp, LinearMap.smul_apply, LinearMap.comp_apply,
+      adjoint_glue_goodLift (bases := bases) j ϑ L hL h_series, map_smul, smul_smul]
   intro w hw hS
   rw [h_op]
-  exact Submodule.smul_mem _ _ (isOrthogonalToFalseLifts_glue_periodLift j ϑ y w hw hS)
+  exact Submodule.smul_mem _ _ (isOrthogonalToFalseLifts_glue_periodLift (bases := bases) j ϑ L hL h_series y w hw hS)
 
 variable {P : Parameters} {D : Data P}
 
@@ -387,18 +394,18 @@ lemma tightFrameFormTuple_spec (j : D.LiftIndex)
   · rw [formTupleNormSq, Fintype.sum_eq_single a.1 fun b hb ↦ by simp [f, tightFrameFormTuple, hb, weylNormSq]]
     simpa [f, tightFrameFormTuple, η] using h_norm a.1 a.2 σ
 
-/-- The operator `U_ϑ = comparisonOp j ϑ` is a sum of operators of rank one: if the tuples `f a`
+/-- The operator `U_ϑ = comparisonOp j L ϑ` is a sum of operators of rank one: if the tuples `f a`
 satisfy `∑ a, ⟨f a, ζ⟩ f a = hk² ζ` for all tuples `ζ` of forms on `V°`, with the hook number
 `hk = hookNumberMinus j`, then `U_ϑ φ = ∑ n_Aut ⟨φ′, φ⟩ φ′`. Here `n_Aut = D.chosenGroupOrder` and
-`φ′` runs over the glued forms `glue_ϑ (f a) = glue j ϑ (f a)`. -/
-lemma comparisonOp_eq_sum {j : D.LiftIndex} {ϑ : D.Twist} {f : TightFrameIndex j → FormTuple j}
-    (h_frame : ∀ ζ : FormTuple j,
+`φ′` runs over the glued forms `glue_ϑ (f a) = glue j ϑ L (f a)`. -/
+lemma comparisonOp_eq_sum (bases : D.ShortRowBases) {j : D.LiftIndex} {ϑ : D.Twist} {f : TightFrameIndex j → FormTuple j}
+    (L : GluingLattices j) (h_frame : ∀ ζ : FormTuple j,
       ∑ a : TightFrameIndex j, inner ℂ (f a) ζ • f a = (hookNumberMinus j : ℂ) ^ 2 • ζ)
     (φ : (D.descentPair ϑ j).FormV) :
-    comparisonOp j ϑ φ = ∑ a : TightFrameIndex j,
-      (D.chosenGroupOrder • inner ℂ (glue j ϑ (f a)) φ) • glue j ϑ (f a) := by
-  have h_sum : ∑ a : TightFrameIndex j, inner ℂ (glue j ϑ (f a)) φ • glue j ϑ (f a) =
-      (hookNumberMinus j : ℂ) ^ 2 • glue j ϑ ((glue j ϑ).adjoint φ) := by
+    comparisonOp (bases := bases) j L ϑ φ = ∑ a : TightFrameIndex j,
+      (D.chosenGroupOrder • inner ℂ (glue (bases := bases) j ϑ L (f a)) φ) • glue (bases := bases) j ϑ L (f a) := by
+  have h_sum : ∑ a : TightFrameIndex j, inner ℂ (glue (bases := bases) j ϑ L (f a)) φ • glue (bases := bases) j ϑ L (f a) =
+      (hookNumberMinus j : ℂ) ^ 2 • glue (bases := bases) j ϑ L ((glue (bases := bases) j ϑ L).adjoint φ) := by
     simp only [← adjoint_inner_right, ← map_smul, ← map_sum, h_frame]
   simp [comparisonOp, mul_smul, nsmul_eq_mul, ← smul_sum, ← h_sum]
 
@@ -406,12 +413,13 @@ lemma comparisonOp_eq_sum {j : D.LiftIndex} {ϑ : D.Twist} {f : TightFrameIndex 
 prime that does not divide the product `ϑ.normQ` of the norms of the places in `Q`, and `ι` a ring
 homomorphism `ℂ → ℂ_[p]`. A form on `V_j`, the target of the `j`-th lift, is integral at `ι`
 (`IntegralForm ι`) if for every `g` the vector `g⁻¹ ι (φ g)` has coordinates of norm at most `1`.
-The operator `comparisonOp j ϑ`, an integer multiple of the gluing map `glue j ϑ` after its adjoint,
+The operator `comparisonOp j L ϑ`, an integer multiple of the gluing map `glue j ϑ L` after its adjoint,
 takes integral forms to integral forms. -/
-lemma comparisonOp_mem_integralForm {j : D.LiftIndex} {ϑ : D.Twist} {p : ℕ} [Fact p.Prime]
-    (ι : PadicPlace p) (hp : p.Coprime ϑ.normQ) {φ : (D.descentPair ϑ j).FormV}
+lemma comparisonOp_mem_integralForm (bases : D.ShortRowBases)
+    (h_bases : bases.IsShort) {j : D.LiftIndex} {ϑ : D.Twist} {p : ℕ} [Fact p.Prime]
+    (L : GluingLattices j) (hL : ∀ s, (splittingV j 1).IsGlued s (L s)) (ι : PadicPlace p) (hp : p.Coprime ϑ.normQ) {φ : (D.descentPair ϑ j).FormV}
     (hφ : φ ∈ IntegralForm ι) :
-    comparisonOp j ϑ φ ∈ IntegralForm ι := by
+    comparisonOp (bases := bases) j L ϑ φ ∈ IntegralForm ι := by
   -- Take the frame `f` at representatives that are integral above `p`. The forms `φ′ = glue (f a)`
   -- are integral at `ι` and at its conjugate, so the coefficients `n_Aut ⟨φ′, φ⟩` are integral.
   have h_exists (c : D.SecondFactorClasses) : ∃ γ : U (stdSpace D.E D.SecondFactorIndex).J,
@@ -421,17 +429,17 @@ lemma comparisonOp_mem_integralForm {j : D.LiftIndex} {ϑ : D.Twist} {p : ℕ} [
   let f := tightFrameFormTuple j δ
   obtain ⟨h_frame, h_coord, -⟩ := tightFrameFormTuple_spec j δ
   have h_int (ι' : PadicPlace p) (a : TightFrameIndex j) :
-      glue j ϑ (f a) ∈ IntegralForm ι' := by
-    refine glue_mem_integralForm j ϑ ι' hp fun b ↦ ?_
+      glue (bases := bases) j ϑ L (f a) ∈ IntegralForm ι' := by
+    refine glue_mem_integralForm (bases := bases) (h_bases := h_bases) j ϑ L hL ι' hp fun b ↦ ?_
     have hz := h_coord a b.1 b.2
     -- The gauge at a rational translate is the gauge of the translated vector.
     rw [← weylGauge_embFin, weylGauge_le_one_iff (ι := ⟨ι'.ιₚ.comp conj⟩) _ (hδ b.2), hz]
     simp [IsUltrametricDist.norm_intCast_le_one]
-  rw [comparisonOp_eq_sum h_frame]
+  rw [comparisonOp_eq_sum (bases := bases) L h_frame]
   refine sum_mem fun a _ ↦ ?_
-  have h_conj : glue j ϑ (f a) ∈ IntegralForm ⟨ι.ιₚ.comp conj⟩ := h_int _ a
-  have h_coeff : ‖ι.ιₚ (D.chosenGroupOrder • inner ℂ (glue j ϑ (f a)) φ)‖ ≤ 1 :=
-    (glue j ϑ (f a)).norm_nsmul_inner_le_one φ ι (D.card_classAut_dvd_chosenGroupOrder
+  have h_conj : glue (bases := bases) j ϑ L (f a) ∈ IntegralForm ⟨ι.ιₚ.comp conj⟩ := h_int _ a
+  have h_coeff : ‖ι.ιₚ (D.chosenGroupOrder • inner ℂ (glue (bases := bases) j ϑ L (f a)) φ)‖ ≤ 1 :=
+    (glue (bases := bases) j ϑ L (f a)).norm_nsmul_inner_le_one φ ι (D.card_classAut_dvd_chosenGroupOrder
       (card_rowIndex_sum_fin_le_two_mul_n D) levelOf_le_stdLevel) h_conj hφ
   exact (IntegralForm ι).smul_mem ⟨_, h_coeff⟩ (h_int ι a)
 
@@ -480,13 +488,15 @@ lemma card_prod_mul_card_tightFrameIndex_mul_sq_le (j : D.LiftIndex) :
 
 /-- Let `φ` be a form on `V_j`, the target of the `j`-th lift at the trivial twist `1`, and
 `φ.normSqAt σ` the weighted sum over classes of the squared norms of its values after applying an
-automorphism `σ` of `ℂ`. The operator `U_1 = comparisonOp j 1`, a multiple of the gluing map
-`glue j 1` after its adjoint, multiplies this number by at most `exp (6 f m b log² b)`. Here
+automorphism `σ` of `ℂ`. The operator `U_1 = comparisonOp j L 1`, a multiple of the gluing map
+`glue j 1 L` after its adjoint, multiplies this number by at most `exp (6 f m b log² b)`. Here
 `f = D.f` is the number of infinite places, `m = D.m` the number of lifts and `b = D.b` the weight
 parameter, with `log b = D.logB`. -/
-lemma normSqAt_comparisonOp_le (j : D.LiftIndex) (φ : (D.descentPair (1 : D.Twist) j).FormV)
+lemma normSqAt_comparisonOp_le (bases : D.ShortRowBases)
+    (h_bases : bases.IsShort) (j : D.LiftIndex) (L : GluingLattices j)
+    (φ : (D.descentPair (1 : D.Twist) j).FormV)
     (σ : ℂ ≃+* ℂ) :
-    (comparisonOp j 1 φ).normSqAt σ ≤
+    (comparisonOp (bases := bases) j L 1 φ).normSqAt σ ≤
       exp (3 * (D.f * D.m * D.b * D.logB ^ 2)) ^ 2 * φ.normSqAt σ := by
   -- `U_1 φ` is glued from the tuple `∑ c a • f a` with `c a = n_Aut ⟨glue (f a), φ⟩`.
   -- Cauchy–Schwarz bounds `σ (c a)`, and there are few terms.
@@ -495,16 +505,16 @@ lemma normSqAt_comparisonOp_le (j : D.LiftIndex) (φ : (D.descentPair (1 : D.Twi
   obtain ⟨h_frame, -, h_norm⟩ := tightFrameFormTuple_spec j 1
   -- `formTupleNormSq` is the sum of the Gram norms `weylNormSq` of the values of a tuple.
   let hk : ℝ := hookNumberMinus j
-  let c (a : TightFrameIndex j) : ℂ := D.chosenGroupOrder • inner ℂ (glue j 1 (f a)) φ
+  let c (a : TightFrameIndex j) : ℂ := D.chosenGroupOrder • inner ℂ (glue (bases := bases) j 1 L (f a)) φ
   let S : ℝ := exp (2 * A) * φ.normSqAt σ
   have h_hook : 0 < hk := Int.cast_pos.2 hookNumber_pos
   have h_normSq_nonneg : 0 ≤ φ.normSqAt σ := φ.normSqAt_nonneg σ
   have h_coeff (a : TightFrameIndex j) : ‖σ (c a)‖ ≤ D.chosenGroupOrder * (√S * hk) := by
     calc ‖σ (c a)‖
-      _ = D.chosenGroupOrder * ‖σ (inner ℂ (glue j 1 (f a)) φ)‖ := by
+      _ = D.chosenGroupOrder * ‖σ (inner ℂ (glue (bases := bases) j 1 L (f a)) φ)‖ := by
         rw [map_nsmul, nsmul_eq_mul, norm_mul, Complex.norm_natCast]
       _ ≤ D.chosenGroupOrder * (√(φ.normSqAt σ) * √(exp (2 * A) * hk ^ 2)) := by
-        grw [norm_map_inner_le, normSqAt_glue_le, h_norm]
+        grw [norm_map_inner_le, normSqAt_glue_le (bases := bases) (h_bases := h_bases), h_norm]
       _ = _ := by
         rw [sqrt_mul (exp_pos _).le, sqrt_mul (exp_pos _).le, sqrt_sq h_hook.le]
         ring
@@ -531,16 +541,16 @@ lemma normSqAt_comparisonOp_le (j : D.LiftIndex) (φ : (D.descentPair (1 : D.Twi
     refine sum_le_card_nsmul _ _ _ fun b _ ↦ ?_
     grw [(sqrt_le_left (by positivity)).1 (h_value b), mul_pow, sq_sqrt (by positivity)]
   calc
-    _ = (glue j 1 (∑ a : TightFrameIndex j, c a • f a)).normSqAt σ := by
-      simp only [comparisonOp_eq_sum h_frame, map_sum, map_smul, c, f]
+    _ = (glue (bases := bases) j 1 L (∑ a : TightFrameIndex j, c a • f a)).normSqAt σ := by
+      simp only [comparisonOp_eq_sum (bases := bases) L h_frame, map_sum, map_smul, c, f]
     _ ≤ exp (2 * A) * (exp (2 * A) * S) := by
-      grw [normSqAt_glue_le, h_tupleNormSq, card_prod_mul_card_tightFrameIndex_mul_sq_le]
+      grw [normSqAt_glue_le (bases := bases) (h_bases := h_bases), h_tupleNormSq, card_prod_mul_card_tightFrameIndex_mul_sq_le]
     _ = _ := by
       simp only [S, ← exp_nat_mul, ← mul_assoc, ← exp_add]
       ring_nf
 
-/-- The operators `U_ϑ = comparisonOp j ϑ = n_Aut hk² glue_ϑ glue_ϑ*` on the forms on `V_j`, one for
-each twist `ϑ`, satisfy `IsComparisonOperator`. Here `glue_ϑ = glue j ϑ` builds a form on `V_j` from
+/-- The operators `U_ϑ = comparisonOp j L ϑ = n_Aut hk² glue_ϑ glue_ϑ*` on the forms on `V_j`, one for
+each twist `ϑ`, satisfy `IsComparisonOperator`. Here `glue_ϑ = glue j ϑ L` builds a form on `V_j` from
 a tuple of forms on `V°`, `n_Aut = D.chosenGroupOrder` and `hk = hookNumberMinus j`. That is, for
 the theta lift `Θ_ϑ = D.goodLift ϑ j` and the nonzero ratio
 `ρ_ϑ = heckeValueProd j ϑ / heckeValueProd j 1` of Hecke values,
@@ -549,31 +559,39 @@ the theta lift `Θ_ϑ = D.goodLift ϑ j` and the nonzero ratio
 lifts with the same idempotent and Hecke conditions at a split place. `U_ϑ` keeps integrality above
 the primes that do not divide `ϑ.normQ`, and `U_1` multiplies norms by at most
 `exp (3 f m b log² b)`, with `f = D.f`, `m = D.m` and `b = D.b`. -/
-theorem isComparisonOperator_comparisonOp (j : D.LiftIndex) :
-    IsComparisonOperator j (comparisonOp j) where
-  ratio_ne_zero ϑ := by simp [heckeValueProd_div_eq, twistFactor_ne_zero]
-  untwistedComparison_spec := by
-    have h_untwisted (y' y : D.GoodForm (D.spaceW j)) :
-        inner ℂ y' (untwistedComparison j (comparisonOp j) y) =
-          inner ℂ (D.goodLift (1 : D.Twist) j y') (comparisonOp j 1 (D.goodLift (1 : D.Twist) j y)) :=
-      (D.goodLift (1 : D.Twist) j).adjoint_inner_right _ _
-    refine ⟨fun y hy ↦ ?_, fun ϑ y' y ↦ ?_⟩
-    · rw [h_untwisted, inner_goodLift_comparisonOp, inner_self_eq_norm_sq_to_K]
-      have h_norm : 0 < ‖periodLift j y‖ :=
-        norm_pos_iff.2 ((map_ne_zero_iff _ (periodLift_injective j)).2 hy)
-      have h_scale : 0 < (D.chosenGroupOrder * hookNumberMinus j ^ 2 / ‖Rows.twistFactor j 1‖ ^ 2 : ℝ) :=
-        div_pos (mul_pos (Nat.cast_pos.2 (NeZero.pos _))
-          (sq_pos_of_pos (Int.cast_pos.2 hookNumber_pos))) (by simp [twistFactor_ne_zero])
-      have h_pos := Complex.zero_lt_real.2 (mul_pos h_scale (pow_pos h_norm 2))
-      push_cast at h_pos
-      exact h_pos
-    · rw [h_untwisted, inner_goodLift_comparisonOp, inner_goodLift_comparisonOp,
-        heckeValueProd_div_eq]
-      have h_ne : (‖Rows.twistFactor j 1‖ : ℂ) ≠ 0 := by simp [twistFactor_ne_zero]
-      field_simp
-  isOrthogonalToFalseLifts _ := isOrthogonalToFalseLifts_comparisonOp
-  mem_integralForm ϑ p _ ι hp φ hφ := comparisonOp_mem_integralForm ι hp hφ
-  normSqAt_le := normSqAt_comparisonOp_le j
+theorem isComparisonOperator_comparisonOp (bases : D.ShortRowBases)
+    (h_bases : bases.IsShort) (j : D.LiftIndex) (L : GluingLattices j)
+    (hL : ∀ s, (splittingV j 1).IsGlued s (L s)) :
+    IsComparisonOperator j (comparisonOp (bases := bases) j L) := by
+  obtain ⟨C, c, hc⟩ := exists_mul_thirdExchangeLeftSide_eq_choiceFn (bases := bases) j
+  have h_series ϑ := (hc ϑ).2
+  have h_norm ϑ := (hc ϑ).1
+  have h_ne ϑ := twistFactor_ne_zero (bases := bases) j ϑ L hL h_series
+  refine
+    { ratio_ne_zero := fun ϑ ↦ by simp [heckeValueProd_div_eq j ϑ h_norm (h_ne 1), h_ne]
+      untwistedComparison_spec := ?_
+      isOrthogonalToFalseLifts := fun _ ↦ isOrthogonalToFalseLifts_comparisonOp (bases := bases) L hL h_series
+      mem_integralForm := fun ϑ p _ ι hp φ hφ ↦ comparisonOp_mem_integralForm (bases := bases) (h_bases := h_bases) L hL ι hp hφ
+      normSqAt_le := normSqAt_comparisonOp_le (bases := bases) (h_bases := h_bases) j L }
+
+  have h_untwisted (y' y : D.GoodForm (D.spaceW j)) :
+      inner ℂ y' (untwistedComparison j (comparisonOp (bases := bases) j L) y) =
+        inner ℂ (D.goodLift (1 : D.Twist) j y') (comparisonOp (bases := bases) j L 1 (D.goodLift (1 : D.Twist) j y)) :=
+    (D.goodLift (1 : D.Twist) j).adjoint_inner_right _ _
+  refine ⟨fun y hy ↦ ?_, fun ϑ y' y ↦ ?_⟩
+  · rw [h_untwisted, inner_goodLift_comparisonOp (bases := bases) j 1 L hL h_series, inner_self_eq_norm_sq_to_K]
+    have h_norm : 0 < ‖periodLift (bases := bases) j L (c 1) y‖ :=
+      norm_pos_iff.2 ((map_ne_zero_iff _ (periodLift_injective (bases := bases) j L hL h_series)).2 hy)
+    have h_scale : 0 < (D.chosenGroupOrder * hookNumberMinus j ^ 2 / ‖c 1‖ ^ 2 : ℝ) :=
+      div_pos (mul_pos (Nat.cast_pos.2 (NeZero.pos _))
+        (sq_pos_of_pos (Int.cast_pos.2 hookNumber_pos))) (by simp [h_ne])
+    have h_pos := Complex.zero_lt_real.2 (mul_pos h_scale (pow_pos h_norm 2))
+    push_cast at h_pos
+    exact h_pos
+  · rw [h_untwisted, inner_goodLift_comparisonOp (bases := bases) j ϑ L hL h_series, inner_goodLift_comparisonOp (bases := bases) j 1 L hL h_series,
+      heckeValueProd_div_eq j ϑ h_norm (h_ne 1)]
+    have h_norm_ne : (‖c 1‖ : ℂ) ≠ 0 := by simp [h_ne]
+    field_simp
 
 end Gluing
 
