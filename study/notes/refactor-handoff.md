@@ -1470,6 +1470,41 @@ New/MainInequality/
 
 条件：`sum_rowSizeSum_le`、`rowSizeSlack` の主張は変えない（変える方がよいと見るなら、先に報告）。五つの主定理、Statements は不変。
 
+### 候補 131：高さ・指数・余長を、存在を含む述語でなく、名指しした数と量で運ぶ（2026-12-02。人が決めた。送った。レーンは監視に任せる。高さ・ひねった格子・積公式を持つレーン D を勧める）
+
+人の考え：「…以下」という述語（乗数や行列の存在を含む）で運んでいる数を、途中の段も含めて、本当の量で運びたい。出口の見かけだけを変えても仕方がない。調査は四つ（独立に二人ずつ）：`study/notes/findings-quantities-C-1.md`・`C-2.md`（定理 C の側）、`findings-quantities-AB-1.md`・`AB-2.md`（定理 A・B の側）。その前の調査 `findings-index-quantity-1.md`・`-2.md`。Lean の案（**コンパイルしていない。参考の材料**）は `study/drafts/quantities/{C1,C2,AB1,AB2}/` と `study/drafts/index-quantity/{1,2}/`。文書の論点は `study/notes/mainInequality.tex` の「高さと、積公式」の章。
+
+**順番は、人が決めた：段 1 → 段 2。段 3 は、全部終わってから、やるかどうかを改めて検討する。**`HeightLe` の形は変えない、という保留は、この依頼で外す（変えるのでなく、無くす）。
+
+**段 1：高さを無くす（定理 C の側）。**
+- `HeightLe` を結論に持つ宣言（`Heights.lean` の外に 10〜11）を、三種類の主張に分ける。
+  - **無限**：ひねらない名指しした数 $H$ について、$\forall\sigma$、$|\sigma H|\le e^{\alpha}$。ひねりも $\iota$ も出ない。
+  - **局所**：一つの $\iota$ と、$\iota$ で良い一つのひねり $\vartheta$ について、$|\iota(\cdot)|_p\le p^{t_p}$。ひねりの族 $\theta$ は出ない。
+  - **等式**：すべてのひねりで成り立つもの。
+- 調査 C-2 の形を勧める：ひねりの関数 $F$（正規化した体積の逆数）を名指しする。$F(\vartheta)\,Z(\vartheta)=K$（$K$ は $\vartheta$ によらない）、$|\sigma F(1)|\le e^\alpha$、$|\iota F(\vartheta)|_p\le e^{\ell}$。$H\ne1$ の三か所（比較作用素の行列式、分母を払う数、試験形式の定数 $c_0$）は、どれも $H=F(1)$、$H y_\iota=F(\xi_\iota)$ の形（C-2 の 1 節）。比 $Z(1)/Z(\xi_\iota)$ は主張に出さない。
+- 積公式の補題 `covolume_add_index_nonneg_of_signedIndexAtLe` は、一つの数 $W=F(1)\cdot\mathrm{Gram}(1)$ についての主張に（案は `C1/ProductFormulaLemma.lean`、`C2/ProductFormulaNamed.lean`）。`nonneg_of_norm_le_of_sum_mul_log_le` に直接渡す。代数性は今と同じ所（一つの素数で、$p$ の上のすべての $\iota$ について一様）から。**局所の仮定は「$p$ の上のすべての $\iota$ で、同じ上界」の形を保つ。**
+- 素数についての和と、ひねりの族 $\theta$ は、定理 C（`integral_forms_long_of_signedIndexAtLe`）の証明の中で一度だけ。**定理 C の主張、主不等式、数は変えない。**
+- 消える見込み：`HeightLe`、計算の補題 9、`neg_le_of_norm_map_le_mul_of_local_norm_le`、包み（`HasSmallRatios.height_le`、`heightLe_of_eq_zpow_mul`、private の `heightLe_det_liftCompression_div`）、$Z(1)$ で割った等式二つ。
+- **先に報告すること**：(a) $F$ が、存在定理から取ったもの（短い行の基底、貼り合わせの格子、$c_0$）による所を、引数にするか定義にするか。(b) 宣言ごとの新しい主張の一覧。(c) 上限の量 $\sup_\sigma$、$\sup_{\iota\mid p}$ を定義として入れるかは、どちらでもよい（調査は二つとも「Lean の主張は $\forall$ のままが軽い」）。
+- 量にしない：`ClearsProjection`・`DenominatorLe`、セルマーの長さの述語（調査の理由のとおり）。
+
+**段 2：指数と余長を、小行列式の大きさで運ぶ（定理 A・B の側）。**順は、(ア) → 一般論と目標の座標 → (イ) → (オ) → (ウ)。
+- **(ア) ひねりごとに運ぶ。**`integralVectors`（全部のひねりの共通部分 $\mathcal T_\iota$）をやめ、ひねり一つの格子 $\Theta_\vartheta^{-1}\Lambda_{\vartheta,\iota}$ で運ぶ。「全部のひねりに共通の行列」は、どこも使っていない。
+- **量**：座標 $c$（線形。単射は仮定しない案が AB-2）で $\Lambda=c^{-1}(\mathcal O_\iota^J)$ と書ける格子について、族 $w$ の座標の行列の、小行列式の $\iota$ での大きさの最大 $N_c(w)$（と、すべての大きさの小行列式の最大 $\nu_c(w)$）。存在を含まない。最大はクラメルの公式で実現される。主張 B（有限生成でねじれなし ⇒ 自由）は要らない。
+- **目標の側の座標**：「$\iota$ で整 ⟺ $p$ の上で整な類の代表での値の座標が整」。源の側の `range_sourceFormOfValues` の、指標つきの版。Lean に無い。**候補 129 の ②（類の上の関数との同型 `freeLevelEquiv`）と同じ所に置く。**
+- **(イ) 小行列式で運ぶ。**規則：定数倍（等式）、ブロック $N(w\sqcup w')\le N(w)N(w')$、「送る」（$f(\Lambda_c\cap U)\subset\Lambda_{c'}$ なら $\nu_{c'}(fw)\le\nu_c(w)$）、グラム行列式 $|\iota\det\mathrm{Gram}|\le N_\iota N_{\bar\iota}$。**共役の素点 $\bar\iota$ でも、$\iota$ のために選んだひねり $\xi_\iota$ で測る。**レベルの素数 $p_N$ の段も同じ道具で（AB-2 の 3 節）。
+- **(オ) 定理 A(b) の出口を三つに。**(i) 元についての主張（$S_p$ の元の持ち上げは、許されるどのひねりでも $p^{g_p}$ で割れる）、(ii) 源の余長（ひねりにも $\iota$ にもよらない一つの数）$\le$（許される損）×（次元）、(iii) 目標の指数 $N_{\iota,\vartheta}(y)\le p^{\#t\cdot\mathrm{colen}_p-n\,g_p}$。丸め（自然数 $l$、`localSourceColengthExponent` の床）は消える。
+- **(ウ) 単因子の定理は、出口の主張まで。**切り詰めた余長 $\tau_m(A)=\sum_i\min(v(d_i),m)$（$[A\mid p^m\cdot1]$ の最大次の小行列式の付値の最小）で、`elementary_divisors_edgeHeckeOperator` と、その当てはめの出口を述べる。候補 126 の「丸めない出口 $c_{\mathrm{div}}+2Nc_0+\theta m$」と一緒に。
+- 消える見込み：`IndexAtLe`、`SignedIndexAtLe`、`MapsIntoSubmoduleWithDetNormBound`、`integralVectors`、`indexAtLe_*`、`IsOntoUpToColength`（主張から）。
+- 使われていない規則（`ColengthDvd.relLength_le`、`colengthExponent`、`colengthExponent_spec`、`IndexAtLe.mono`）は消す。
+- **先に報告すること**：小行列式の一般論と座標の定義の署名、定理 A(b) の三つの主張、積公式の補題・定理 C・主不等式の仮定の新しい形。グラム行列式だけを出口にする道は不可（反例が AB-1 にある）。
+
+**段 3（いまは行わない）：単因子の定理の証明の中（`colengthDvd_mul_mul_of_smul_top_le` と下の補題）から `ColengthDvd` を無くすか。**段 1・2 が済んでから、人と改めて検討する。それまで、`ColengthDvd` は証明の道具として残してよい。
+
+定理 B の側（`IsNearIsometry`、`IsSpread`）は、存在を隠していないので、変えない。
+
+条件：五つの主定理、Statements、`star_inequality`、定理 C の主張は不変。段ごとに印を打ってよい。候補 125（`Lattice` を解く。新しいフォルダの中身がこの依頼で変わる）、126、129 と向きを合わせる。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
