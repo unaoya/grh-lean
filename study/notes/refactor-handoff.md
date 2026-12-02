@@ -1325,6 +1325,25 @@ New/MainInequality/
 - ポアンカレ写像の D への当てはめ（107 宣言）は、上界が写像の定義を使う間は、ここへは上げられない。いまは候補 123 の段 2 のとおり（PoincareMap の上、上界の下の小さなフォルダ）。上界から D が外れたら、Application へ移す。
 - `Criterion.lean`、`OneSidedBound.lean`、`Main.lean`（主不等式からリーマン予想まで）は、今回は触らない。
 
+### 三つの案への返事（2026-12-02。人が見て決めた。印 snap-20261202-8 の POINCARE_LAYOUT_B.md、GOODTWISTS_GENERAL_A.md・GOODTWISTS_EXIT_A.md、JET_GENERAL_E.md）
+
+**B（候補 123-2）。**
+- 配置の案は承認：`New/BesselPoincare`（D への当てはめ。薄く。いずれ主不等式の側へ上げる前提）、ベッセル周期の定義と `poincareAt` は `AutomorphicForm`、`SeriesPeriod` の一般の部分は `PoincareMap/Series`、Spanning 固有のものは Spanning（のち主不等式のフォルダ）。`goodIdempotentAbove` を `YoungDiagram` へ置く件は、署名の報告を待つ。
+- (i) 上界を、任意の (g, t) とスケールの `projectedPoincareAt` で述べる：進める。下流の署名は、付け替える前に報告。
+- (ii) 目標の次元 > 0 を、ほぼ等長を通さずに出す道（有限群の作用が自由 → 単位元以外の跡が 0 → 悪い型の像の次元 = 係数 × 全体の次元）：**人は「いい話なので検討したい」。配置が終わったら、同じレーン B が、引き続き行う。** まず、鍵の跡の補題の主張を報告。
+
+**A（候補 122、121-1）。**
+- 方向は承認。出口（`IsRegularFamily` が素数ごとの三つの上界を引数に取り、素数についての和は別の補題）も承認。
+- **35 欄を一つの構造体にまとめない（人：「一気にまとめたら、D でやるのと一緒」）。** まとめるなら、内容と、使う場所で分ける：たとえば、階数と偶奇／レベルの二つの素数・選んだ素点・指標の位数／重さと隙間。(c) の追加分も同じく、主題ごと（円分語の間隔、結晶的な損失の窓、安定化群の位数）。一つの定理が受け取るのは、その定理が要るまとまりだけ。
+- 述語（`IsMainSummandWeights`、`IsRepOfType`、`IsLiftSetting` など）が、要る数と集合だけを引数に取る形は、そのままでよい。引数が十を超える述語（`IsMainSummandLike`、`IsMainSummand`）は、上の小さなまとまりを引数にして、短くする。
+- 出口は、`sel` と `ram` を分けたままの形（`liftValuationBound`）で渡す。
+
+**E（候補 124-2）。**
+- 条件の表は採用する。
+- **署名の案は採らない。** 実数の配列についての足し算の補題（`le_divisibilityBound_of_local_estimates`）や、`w * z ≤ p ^ C` の類の算術の補題は、証明の途中の算術を切り出したもので、数学の対象についての主張になっていない（仮定 `hlocal` に中身が全部入り、定理が何を言うかが主張から読めない）。
+- 欲しい形：出口の定理ごとに、**数学の対象**（ヤング図形の列の数 κ、重さ、素数 p、相手の置換、場所の集合 S、枠と指数、核、臨界の組など）と、その間の**名前の付いた関係**（不等式・偶奇・素数の条件）を仮定に取り、**いまと同じ数学の結論**を出す。たとえば `le_divisibilityBound` は、D の代わりに (κ, 重さ w, a, m, x₁) と、要る不等式を取って、「予想の値 + γ_p·(除いた箱) − … ≥ 利得 − 衝突の和 − …」を言う。`sharpnessVacuumScale_spec`、`modKernelScale_spec`、`mem_raises_neg_divisibilityBound`、`ω_ofSplitPlaces_mem_raises`、`schrodingerOpAtN_directDatum_mem_raises`、`norm_map_integralAlgebraicPart_le` も同じ。
+- その形の署名の案を、出し直してほしい。算術の小さな補題を証明の中で使うのは構わないが、出口にしない。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
