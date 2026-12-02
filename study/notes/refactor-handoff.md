@@ -1015,6 +1015,31 @@ theorem indexAtLe_normalizedPoincare (ι : PrimePadicIso) (t : Finset D.chosenGL
 
 **順序**：候補 103 の後（`TheoremAIndex`・`RamifiedSources` に触る）。A の 1 と 3 は、`Lattice` と `LowerBound` の側なので、先に進めてよい。**受け入れ**：`star_inequality` の主張と公理は不変。A(b) の素数ごとの定理が、名前の付いた宣言になっている。
 
+### 依頼：指数を素点ごとに、和は主不等式で、符号つきの指数で c_B を外す（候補 109 の最終形。2026-12-02、人が決めた。レーン D の報告 `INDEX109_D_REPORT.md` の三段を、三つとも実施）
+
+上の「候補 109 の改訂」を、D の報告に合わせて、次の三段に置き換える。**主定理（`Main.lean`、`Statements.lean` の五つ）の主張と公理は不変。Lib に変更なし。** 段ごとに印を打ってよい。できない所は、理由を付けて戻す。
+
+**第一段：素点ごとの述語と、ι ごとの A(b)**（報告の 1・2 節）
+- `IndexAtLe L ι y a := ∃ u : Matrix S S ι.integers, ι.Carries u y (L.integralVectors ι) a` を定義にし、`IndexLe` を、これを使って書き直す。`IndexAtLe.sumElim`、`indexAtLe_of_colengthDvd`、移動の集合ごとに分ける版を置き、今の補題は、その系に。数値の下限（`localIndex` など）は、**置かない**（報告の B1：述語で足りる）。
+- `integralRamifiedAt ι`、`colengthDvd_comap_normalizedPoincare`、`indexAtLe_normalizedPoincare`（ι ごとの A(b)。上界は `#t * D.localSourceExponent ι.prime`）を置く。今の `indexLe_normalizedPoincare` は、系として残す。
+- **あわせて、候補 110**：局所の補題 `zpow_smul_projectedPoincare_mem_integralVectors` を、「ι の素数と素な導手の、すべての `TameChar` ϑ について、p^(−g_p) • Θ_ϑ(projectedPoincare s φ) は ι で整」という形でも述べる（証明は、`ϑ : MFoldTwist` を取ってすぐ `ϑ.toTameChar` に直しており、m 重であることを使っていない）。`integralVectors` に入ることは、その系。定理 A(b) の中身から、ひねりを外す。`targetLattice` の定義は変えない。
+
+**第二段：素数についての和を、主不等式の証明に移す**（報告の 3 節の案 (ii)）
+- `indexLe_of_indexAtLe`（素数ごとの上界 e と、その和の評価から `IndexLe`）を置く。
+- `star_inequality` が、ι ごとの A(b) と、数の補題（`sum_allowedLoss_mul_log_le`、`finrank_sourceForm_le_two_mul`、移動の数の評価）から `IndexLe` を組み立てて、定理 C に渡す。**定理 C（`integral_forms_long`、`covolume_add_index_nonneg`）の主張は変えない。** 素数についての和を取るのが、`star_inequality` の中の一か所として読めるようにする。
+
+**第三段：符号つきの指数で、c_B と `normalizedPoincare` を、主不等式の証明から外す**（報告の 5 節と、改訂 B2。試作 `exp-simplify` の `705601c` を土台に）
+- `SignedIndexAtLe L ι y a`（成分が ℂ の行列で、行列式の ι での絶対値が p^(−a) 以上、族を `integralVectors ι` に運ぶ。a は負でもよい）を定義する。
+- 試作で通った二つを入れる：必須の有限集合 S を含む積公式（`neg_le_of_norm_map_le_mul_of_local_norm_le` の類。今の `HeightLe.nonneg_of_one` は、S = ∅ の系として残す）、符号つきの局所の指数を受け取る `covolume_add_index_nonneg` の別形。
+- 符号つきの A(b)：`signedIndexAtLe_projectedPoincare`（`projectedPoincare s` の像の族について、ι での指数は `#t * D.localSourceExponent p − n * D.gainExponent p` 以下。n は族の本数）。
+- 定理 C の別形（符号つきの指数と、S ⊆ U での和の評価を受け取る）を置き、`star_inequality` を、**`projectedPoincare` の像の族**について、`span_setOf_normSqAt_projectedPoincare_le_eq_top`（A(a) の、c_B を掛ける前の形）と、符号つきの A(b) から証明する形に付け替える。A(a) の側の 2n·Σ gain_p·log p と、有限素点の側の −2n·Σ g_p·log p が、定理 C の積公式の中で打ち消す。残る 2n·Σ(gain_p − g_p)·log p ≤ 2n·(errorUnit + b) は、今 `log_invGainFactor_le` が払っているのと同じ量。
+- `invGainFactor`・`normalizedPoincare`・`span_short_integralRamified_eq_top`・`indexLe_normalizedPoincare` は、主不等式が使わなくなったら、残すか消すかを報告に書く（`Statements.lean` が引いていれば、残す）。
+- **あわせて、候補 105**：`goodProjTranslate` の中の #Ḡ（`(Nat.card D.chosenGL : ℂ) •`）も、同じ仕組みで外せるかを、この段で調べる。符号つきの指数なら、「e₀ s は、ι での指数を高々 n·v_p(#Ḡ) 増やす」と述べられ、大きさの側は `normSqAt_lowerChainAtLevel_goodProjTranslate_le` の (#Ḡ)⁴ が (#Ḡ)² になるはず。定理 B の側（`goodPoincare` の像）は、0 でない定数倍なので、主張は変わらない見込み。難しければ、理由を付けて、c_B だけ先に。
+
+**文書との関係**：定理 A の文書は、A(b) を素数ごとの形で書き、c_B を「あらかじめ打ち消すための有理数。本来は、定理 C の積公式で合わせる」と解釈に書いてある。第一段で「Lean では証明の中の一段」という断り書きが外れ、第三段で、c_B の定義と解釈を書き直す。
+
+**順序**：候補 107・108 と並行でよい（触るのは `Lattice/TwistedLattice`、`Lattice/Heights`、`UpperBound` の直下、`LowerBound/Twist/LongForms`、`MainInequality`）。第三段は、第二段の後。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
