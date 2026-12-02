@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.7 R から S — 元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</a><ol><li><a href="sec-lit.html" class=""><span class="no">1</span>文献の一覧</a><ol><li><a href="sec-lit-a.html" class=""><span class="no">1.1</span>A から B</a></li><li><a href="sec-lit-c.html" class=""><span class="no">1.2</span>C から D</a></li><li><a href="sec-lit-e.html" class=""><span class="no">1.3</span>E から G</a></li><li><a href="sec-lit-h.html" class=""><span class="no">1.4</span>H から J</a></li><li><a href="sec-lit-k.html" class=""><span class="no">1.5</span>K から L</a></li><li><a href="sec-lit-m.html" class=""><span class="no">1.6</span>M から P</a></li><li><a href="sec-lit-r.html" class="cur"><span class="no">1.7</span>R から S</a></li><li><a href="sec-lit-t.html" class=""><span class="no">1.8</span>T から Z</a></li></ol></li><li><a href="sec-topics.html" class=""><span class="no">2</span>主題ごとの一覧</a></li><li><a href="sec-contrast.html" class=""><span class="no">3</span>「既知」と言っている所と、「ここで足している」と言っている所</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-lit.html">1 文献の一覧</a></div>
+<h2 id="sec:lit-r"><span class="secno" data-lv="1">1.7</span> R から S</h2>
+<p><span class="anchor"></span></p>
+<p>74 件。</p>
+<ul>
+<li><p><strong>exposition A. Raghuram, Notes on the arithmetic of Hecke L-functions, arXiv:2207.03399, §4</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/ClassField/Global/CMSplittingCharacters.lean:38</span> 「Source」：A₀ 型のヘッケ指標と、CM 体の二次指標の延長。 <span>原文：Known result: Type A₀ Hecke characters and extension of a CM field’s quadratic character.</span></span></p></li>
+</ul></li>
+<li><p><strong>S. Rallis, Injectivity properties of liftings associated to Weil representations, Compositio 52 (1984)</strong> ／ <strong>Rallis, Injectivity properties of liftings associated to Weil representations, 1984</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/SiegelWeil/RallisInner/SharpData.lean:51</span> 「Source」：doubling による Rallis の内積公式。 <span>原文：Rallis inner product formula by doubling.</span></span></p></li>
+<li><p><span><span class="src">src/New/Determinant/Norms/AdjointThetaLift.lean:42</span> 「Related work」：収束する範囲での Rallis の内積と、小さい台のデータがレベルでの単射性を与えることは既知。 <span>原文：The Rallis inner product in the convergent range, with small-support data giving injectivity at a level, is known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>S. Rallis, L-functions and the oscillator representation, LNM 1245 (1987)</strong> ／ <strong>Rallis, L-functions and the oscillator representation, 1987</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/SiegelWeil/RallisInner/Doubling.lean:36</span> 「Source」：doubling による Rallis の内積公式。 <span>原文：Rallis inner product formula by doubling.</span></span></p></li>
+<li><p><span><span class="src">src/New/Determinant/Norms/AdjointThetaLift.lean:42</span> 「Related work」：収束する範囲での Rallis の内積と、小さい台のデータがレベルでの単射性を与えることは既知。 <span>原文：The Rallis inner product in the convergent range, with small-support data giving injectivity at a level, is known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>S. Rallis, Langlands’ functoriality and the Weil representation, Amer. J. Math. 104 (1982)</strong> ／ <strong>S. Rallis, Langlands’ functoriality and the Weil representation, 1982</strong> ／ <strong>Rallis, Langlands’ functoriality and the Weil representation, 1982</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Weil/Unramified/HeckeTransfer.lean:38</span> （文中）：GL_n についての不分岐テータ対応（作用素について述べる）。 <span>原文：Known result: the unramified theta correspondence for GL_n, stated for operators.</span></span></p></li>
+<li><p><span><span class="src">src/New/Congruences/GaloisRepresentations/RowsFromEigensystems.lean:40</span> 「Related work」：この形は、不分岐のテータ対応から従う。 <span>原文：This shape follows from the unramified theta correspondence.</span></span></p></li>
+<li><p><span><span class="src">src/New/UpperBound/Divisibility/LocalDivisibility.lean:60</span> 「Related work」：ヘッケ作用素がテータ持ち上げを通ること、重さによる p べきのスケール、通常の p での p に合わせた持ち上げは既知。 <span>原文：Hecke operators passing through theta lifts, p-power scaling by weight and p-adapted lifts at ordinary p are known in the literature.</span></span></p></li>
+<li><p><span><span class="src">src/New/UpperBound/Divisibility/ValuationAtLevel.lean:32</span> 「Related work」：レベルの素数 N での分母を、作用素 Up と引き換えにする。 <span>原文：Denominators at the level prime N are traded for the operator <code>Up</code>.</span></span></p></li>
+</ul></li>
+<li><p><strong>S. Rallis, On the Howe duality conjecture, Compositio Math. 51 (1984), Thm I.1.1</strong> ／ <strong>S. Rallis, On the Howe duality conjecture, Compositio Math. 51 (1984) 333–399</strong> ／ <strong>Rallis, On the Howe duality conjecture, 1984</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/SiegelWeil/Tower/LargeSideConstantTerm.lean:43</span> 「Source」：等方的な直線に沿った、テータ持ち上げの定数項についての塔の性質。 <span>原文：Known result: the tower property for the constant term of a theta lift along an isotropic line.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/Weil/Periods/DescentVanishing.lean:40</span> 「Source」：テータ持ち上げのフーリエ係数を、固定部分群の上の周期として表す。 <span>原文：Known result: Fourier coefficients of theta lifts as periods over stabilisers.</span></span></p></li>
+<li><p><span><span class="src">src/New/OneLift/FalseLifts/PeriodsOfFalseLifts.lean:53</span> 「Related work」：テータの塔で持ち上げが消えると、部分群の上のテータ周期が消えることは既知。 <span>原文：It is known that vanishing of lifts in a theta tower kills theta periods on a subgroup.</span></span></p></li>
+</ul></li>
+<li><p><strong>Ramachandra and Robert</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/CM/Integrality/IntegralSections.lean:30</span> 「Source」 <span>原文：Known result: for a lattice with complex multiplication, the value of the Siegel function at a torsion point is a unit if two different prime ideals divide the annihilator of the point.</span></span></p></li>
+</ul></li>
+<li><p><strong>survey A. Rapinchuk, MSRI Publ. 61 (2013)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/SiegelWeil/Formula/StrongApproximation.lean:35</span> 「Source」：特殊ユニタリ群の強近似の、弱い代用。 <span>原文：A weak substitute for strong approximation for special unitary groups.</span></span></p></li>
+</ul></li>
+<li><p><strong>H. Reiter, Metaplectic Groups and Segal Algebras, LNM 1382 (1989) (space of data, after H. Feichtinger, On a new Segal algebra, Monatsh. Math. 92 (1981))</strong> ／ <strong>H. Reiter, Metaplectic Groups and Segal Algebras, LNM 1382 (1989)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Weil/Fock/OscillatorPair.lean:42</span> 「Source」：U(p,q) の調和（振動子）表現の Bargmann–Fock 模型。 <span>原文：Known result: Bargmann–Fock model of the harmonic (oscillator) representation of U(p,q).</span></span></p></li>
+<li><p><span><span class="src">src/Lib/Weil/MixedModel/ThetaInvariance.lean:38</span> 「Source」 <span>原文：Known result: Adelic Weil representation of a unitary group and the invariant theta functional.</span></span></p></li>
+</ul></li>
+<li><p><strong>Robinson and Rawnsley, Mem. AMS 410 (1989) (real normalisation)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Weil/MixedModel/ThetaInvariance.lean:38</span> 「Source」 <span>原文：Known result: Adelic Weil representation of a unitary group and the invariant theta functional.</span></span></p></li>
+</ul></li>
+<li><p><strong>R. Rouquier, Caractérisation des caractères et pseudo-caractères, J. Algebra 180 (1996)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean:31</span> 「Source」：トレースの恒等式を満たす関数は表現のトレース（擬指標）。行列環を張る族で安定な格子。 <span>原文：Known result: a function obeying the trace identities is the trace of a representation (pseudocharacters), and the lattice stable under a family spanning the matrix algebra is unique up to scalars.</span></span></p></li>
+</ul></li>
+<li><p><strong>K. Rubin, Euler Systems, 2000, III.4, Thm 4.6</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cyclotomic/Kolyvagin/ReciprocityComponentBounds.lean:43</span> 「Source」：Stickelberger による消去と、ひねった奇の成分についての Kolyvagin–Rubin の評価。 <span>原文：Known result: Stickelberger annihilation and the Kolyvagin–Rubin bound for odd twisted components.</span></span></p></li>
+</ul></li>
+<li><p><strong>K. Rubin, Kolyvagin’s system of Gauss sums, Arithmetic Algebraic Geometry (Texel 1989), Progr. Math. 89, 1991, 309-324</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cyclotomic/Kolyvagin/DerivativeCocycles.lean:33</span> 「Source」：ガウス和のオイラー系の、Kolyvagin の微分類。 <span>原文：Known result: Kolyvagin’s derivative classes of the Euler system of Gauss sums.</span></span></p></li>
+</ul></li>
+<li><p><strong>I. Satake, Caractérisation de l’espace des Spitzenformen, Sém. H. Cartan 10 (1957/58), exp. 9 bis</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Adelic/AutomorphicForms/Cuspidality.lean:51</span> 「Sources」：尖点形式は急減少し、型とレベルを固定したものは有限次元の空間をなす。 <span>原文：Known results: cusp forms decay rapidly, and those of a fixed type and level make up a space of finite dimension.</span></span></p></li>
+</ul></li>
+<li><p><strong>Schmid, Ann. of Math. 102 (1975) 535-564</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/DiscreteSeries/Rigidity/HighestVectorsAndFiltration.lean:44</span> 「Source」：最低 K 型と Casimir の値が、離散系列の係数を決める（解析的ベクトルを通して）。 <span>原文：Known result: Lowest K-type and Casimir value determine a discrete series coefficient, via analytic vectors.</span></span></p></li>
+</ul></li>
+<li><p><strong>Schneider–Teitelbaum, p-adic Fourier theory, 2001</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Derivatives/Sharpness/BoundAttained.lean:33</span> 「Related work」：一つの曲線についての最良性（傾き p/(p²−1)、無限個の次数で達成）は既知。 <span>原文：Sharpness for one curve (slope <code>p / (p² - 1)</code>, attained in infinitely many degrees) is known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>Scholl, Motives for modular forms, 1990, Invent. Math. 100, §4.2.3, through Katz–Messing, Some consequences of the Riemann hypothesis for varieties over finite fields, 1974, Invent. Math. 23, Thm 2(2)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicComparison/CrystallineFrobenius.lean:71</span> 「Source」：クリスタリンフロベニウスの合同関係式。 <span>原文：Known result: Congruence relation for the crystalline Frobenius.</span></span></p></li>
+</ul></li>
+<li><p><strong>local matching after P. Scholze, The Langlands-Kottwitz approach for some simple Shimura varieties, 2013, Prop. 2.1 (norms inverted inside O[γ]) and J.-P. Labesse, Fonctions élémentaires et lemme fondamental pour le changement de base stable, Duke Math. J. 61, 1990</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/GaloisRep/BaseChange/PrimeDegreeTransfer.lean:30</span> 「Source」：定符号ユニタリ群の、素数次の巡回底変換（弱い持ち上げ、局所的な対応）。 <span>原文：Known result: Cyclic base change of prime degree for definite unitary groups (weak lift, local matching).</span></span></p></li>
+</ul></li>
+<li><p><strong>P. Scholze, p-adic Hodge theory for rigid-analytic varieties, Forum Math. Pi 1 (2013), Lemmas 4.5 and 5.5</strong> ／ <strong>P. Scholze, p-adic Hodge theory for rigid-analytic varieties, Forum Math. Pi 1 (2013), Thm 1.3 and 5.1</strong> ／ <strong>Scholze, p-adic Hodge theory for rigid-analytic varieties, Forum Math. Pi 1 (2013), Cor. 1.8</strong> ／ <strong>Scholze, p-adic Hodge theory for rigid-analytic varieties</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cohomology/ProjectiveLine/ConstantLineFormula.lean:37</span> 「Source」：ℤ/ℓ 係数の射影直線の公式（二次の類は、Kummer 列が与える O(1) の Chern 類）。 <span>原文：Known result: the projective line formula for ℤ/ℓ coefficients, where the degree two class is the Chern class of O(1) given by the Kummer sequence.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/PadicComparison/HodgeTate/PeriodMap.lean:30</span> 「Source」：primitive 比較定理と、周期同型。 <span>原文：Known result: The primitive comparison theorem and the period isomorphism.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/PadicComparison/HodgeTate/PeriodMap.lean:30</span> 「Source」 <span>原文：Known result: The Hodge–Tate map from Hodge cohomology to p-adic étale cohomology.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/PadicComparison/ToricTower.lean:47</span> 「Source」：Faltings のトーリックな塔と、その Koszul 複体。 <span>原文：Known result: Faltings’ toric towers and their Koszul complexes.</span></span></p></li>
+</ul></li>
+<li><p><strong>P. Scholze, Perfectoid spaces, Publ. Math. IHES 116 (2012), Theorem 5.2</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicComparison/Descent/TestCovers.lean:43</span> 「Source」：O_C 上のパーフェクトイド付値環の積の、tilt と untilt。 <span>原文：Known result: Tilting and untilting for products of perfectoid valuation rings over O_C.</span></span></p></li>
+</ul></li>
+<li><p><strong>reduction to spaces of places as in Scholze, Étale cohomology of diamonds (2017), Thm 19.2 and Lemma 19.4, after Huber, Math. Ann. 295 (1993)</strong> ／ <strong>P. Scholze, Étale cohomology of diamonds, arXiv 1709.07343 (2017), Theorem 8.7, Proposition 8.8</strong> ／ <strong>Scholze, Étale cohomology of diamonds, 7.15-7.16</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cohomology/Etale/FilteredLimits.lean:40</span> 「Source」：ねじれ係数のエタールコホモロジーの、v 被覆に沿った降下（切除、移送、極限つき）。 <span>原文：Known result: Descent of torsion étale cohomology along v-covers, with excision, transfer and limits.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/Cohomology/ProperBaseChange/Theorem.lean:57</span> 「Source」：固有底変換と、代数閉体の拡大での不変性。 <span>原文：Known result: Proper base change and invariance under extension of algebraically closed fields.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/PadicComparison/Descent/AlmostDescent.lean:35</span> 「Source」：v 位相での構造層の almost 非輪状性。 <span>原文：Known result: Almost acyclicity of the structure sheaf for the v-topology.</span></span></p></li>
+</ul></li>
+<li><p><strong>Scholze 2013 Thm 1.1</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicComparison/Primitive/ComparisonTheorem.lean:36</span> 「Source」：p 進エタールコホモロジーの有限性と、ガロア作用の連続性。 <span>原文：Known result: Finiteness and Galois continuity of p-adic étale cohomology.</span></span></p></li>
+</ul></li>
+<li><p><strong>Scholze, Berkovich Motives, arXiv 2412.03382 (2024), Thm 4.1 and Lemmas 4.7, 4.8 (descent and limits from finitary functors on test rings)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cohomology/Etale/FilteredLimits.lean:40</span> 「Source」：ねじれ係数のエタールコホモロジーの、v 被覆に沿った降下（切除、移送、極限つき）。 <span>原文：Known result: Descent of torsion étale cohomology along v-covers, with excision, transfer and limits.</span></span></p></li>
+</ul></li>
+<li><p><strong>T. Sekiguchi, J. Math. Soc. Japan 29 (1977) for characteristic p</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Shimura/ThetaNormality/RiemannRelation.lean:38</span> 「Source」：アーベル多様体の上の切断の正規生成（よい還元で保たれる）。 <span>原文：Known result: Normal generation of sections on abelian varieties, kept under good reduction.</span></span></p></li>
+</ul></li>
+<li><p><strong>A. Selberg, S. Chowla, On Epstein’s zeta-function, J. reine angew. Math. 227 (1967) 86-110</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/CM/ChowlaSelberg.lean:40</span> 「Source」 <span>原文：Known result: The formula of Lerch and of Chowla and Selberg for the geometric mean of area · |disc|^(1/6) over the ideal classes (<code>New.CMLattice.sum_kronecker_terms</code>).</span></span></p></li>
+</ul></li>
+<li><p><strong>Sen, Ann. of Math. 97 (1973)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/GaloisRep/Main/CuspidalTypes.lean:44</span> 「Source」：Hodge–Tate コキャラクターは、代数的モノドロミー群に入る。 <span>原文：Known result: The Hodge-Tate cocharacter lies in the algebraic monodromy group.</span></span></p></li>
+</ul></li>
+<li><p><strong>Serban, An infinitesimal p-adic multiplicative Manin–Mumford conjecture, 2018</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Congruences/Selmer/RootsOfUnity.lean:21</span> 「Related work」：一つの元について、ある ℓ べきの 1 の根での、次数によらない評価は既知。 <span>原文：A degree-free bound at some <code>ℓ</code>-power root of unity for one element is known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>J.-P. Serre, Abelian ℓ-adic representations and elliptic curves, 1968, II–III (locally algebraic = Hodge–Tate, Tate’s theorem)</strong> ／ <strong>J.-P. Serre, Abelian l-adic representations (1968), III, Appendix</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/ClassField/Avatar/LocalGlobalCompatibility.lean:27</span> 「Source」：代数的ヘッケ指標の ℓ 進 avatar の存在と、その局所的な振る舞い。 <span>原文：Known result: the existence of the ℓ-adic avatar of an algebraic Hecke character and its local behaviour.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/PadicHodge/Characters.lean:51</span> 「Source」：惰性群の上で有限な像を持つ指標は、重さ 0 の潜在的クリスタリン。 <span>原文：Known result: Characters with finite image on inertia are potentially crystalline of weight 0.</span></span></p></li>
+</ul></li>
+<li><p><strong>J.-P. Serre, Corps locaux, 1962, Ch. X §1 Prop. 3 and Ch. V §2</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/GaloisRep/Hilbert90/TameActions.lean:26</span> 「Source」：GL_n についての Hilbert 90 と、単数の上のノルムの全射性、巡回作用、合同レベル。 <span>原文：Known result: Hilbert 90 for GL_n and norm surjectivity on units, cyclic action, congruence level.</span></span></p></li>
+</ul></li>
+<li><p><strong>J.-P. Serre, Galois Cohomology (1997), II §5.2 Thm 2 and §5.7</strong> ／ <strong>J.-P. Serre, Galois Cohomology (1997)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/ClassField/GaloisCohomology/KummerCyclicClasses.lean:51</span> 「Source」：次数 2 以下のガロアコホモロジー：カップ積、Hilbert 90、Kummer コサイクル、巡回拡大の記号。 <span>原文：Known result: the parts of Galois cohomology in degrees ≤ 2 listed above, namely cup products, Hilbert 90, Kummer cocycles and the symbols of cyclic extensions.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/ClassField/LocalDuality/CrystallineDuality.lean:46</span> 「Source」：次数 1 の局所 Tate 双対性（直交するコサイクル群の上界として）。 <span>原文：Known result: Local Tate duality in degree 1 as an upper bound for orthogonal cocycle groups.</span></span></p></li>
+</ul></li>
+<li><p><strong>J.-P. Serre, Linear Representations of Finite Groups (1977), Thm 35</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/General/Algebra/CartanMap.lean:28</span> 「Source」：Cartan 写像の余核は有限。 <span>原文：Known result: The Cartan map has finite cokernel.</span></span></p></li>
+</ul></li>
+<li><p><strong>J.-P. Serre, Local Fields, 1979, I §7, IV §2</strong> ／ <strong>J.-P. Serre, Local Fields (1979), XII–XIV</strong> ／ <strong>Serre, Local Fields, Chapter II</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/ClassField/Local/ArtinMap.lean:49</span> 「Source」：局所類体論（Brauer 不変量、Artin 写像、ノルム、tame 記号）。 <span>原文：Known result: Local class field theory, with Brauer invariant, Artin map, norms and tame symbol.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/ClassField/Places/LocalFields.lean:41</span> 「Source」：無限次ガロア拡大の Hilbert の分岐理論（局所体について）。 <span>原文：Known result: Hilbert ramification theory for infinite Galois extensions, here for local fields.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/General/NumberTheory/PadicLimitsValuation.lean:33</span> 「Source」：べきの極限としての Teichmüller 代表元。 <span>原文：Known result: Teichmüller representatives as limits of powers.</span></span></p></li>
+</ul></li>
+<li><p><strong>Serre, Groupes algébriques associés aux modules de Hodge-Tate, Astérisque 65 (1979), §1</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/GaloisRep/Main/CuspidalTypes.lean:44</span> 「Source」：Hodge–Tate コキャラクターは、代数的モノドロミー群に入る。 <span>原文：Known result: The Hodge-Tate cocharacter lies in the algebraic monodromy group.</span></span></p></li>
+</ul></li>
+<li><p><strong>SGA 4 XVI, SGA 4½ Finitude/Dualité</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicComparison/Duality/GoodPairs.lean:33</span> 「Sources for the theorems」：双対性による、コホモロジー理論の比較（P¹ の積の上の対角の核を通して）。 <span>原文：Known result: Comparison of cohomology theories by duality, via a diagonal kernel on products of P¹.</span></span></p></li>
+</ul></li>
+<li><p><strong>SGA 4 XVII 5.4.3</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cohomology/ProjectiveLine/TiltedLineFormula.lean:46</span> 「Source」：体の上の mod ℓ エタールコホモロジーの Künneth 公式（Leray–Hirsch の形）。 <span>原文：Known result: Künneth formula over a field for mod-ℓ étale cohomology, in Leray–Hirsch form.</span></span></p></li>
+</ul></li>
+<li><p><strong>SGA 4, Exp. XIV (Artin), finiteness for proper morphisms</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicComparison/Primitive/ComparisonTheorem.lean:36</span> 「Source」：p 進エタールコホモロジーの有限性と、ガロア作用の連続性。 <span>原文：Known result: Finiteness and Galois continuity of p-adic étale cohomology.</span></span></p></li>
+</ul></li>
+<li><p><strong>SGA 4½ [Cycle]</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cohomology/ProjectiveLine/ConstantLineFormula.lean:37</span> 「Source」：ℤ/ℓ 係数の射影直線の公式（二次の類は、Kummer 列が与える O(1) の Chern 類）。 <span>原文：Known result: the projective line formula for ℤ/ℓ coefficients, where the degree two class is the Chern class of O(1) given by the Kummer sequence.</span></span></p></li>
+</ul></li>
+<li><p><strong>SGA 5 (Jouanolou)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cohomology/ProjectiveLine/ConstantLineFormula.lean:37</span> 「Source」：ℤ/ℓ 係数の射影直線の公式（二次の類は、Kummer 列が与える O(1) の Chern 類）。 <span>原文：Known result: the projective line formula for ℤ/ℓ coefficients, where the degree two class is the Chern class of O(1) given by the Kummer sequence.</span></span></p></li>
+</ul></li>
+<li><p><strong>SGA 5 VII (projective bundle formula)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cohomology/LerayHirsch.lean:27</span> 「Source」：Leray–Hirsch の定理（コホモロジー類の局所的な基底は大域的な基底）。 <span>原文：Known result: Leray–Hirsch theorem that a local basis of cohomology classes is a global basis.</span></span></p></li>
+</ul></li>
+<li><p><strong>SGA5 III 6.12</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cohomology/WoodsHole.lean:66</span> 「Source」：正則 Lefschetz（Woods Hole）公式の半分（h 形式と対応について）。 <span>原文：Known result: Half of the holomorphic Lefschetz (Woods Hole) formula for h-forms and correspondences.</span></span></p></li>
+</ul></li>
+<li><p><strong>Shapira, Behrend-type constructions for sets of linear equations, Acta Arith. 2006 (after Behrend, PNAS 32, 1946)</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Reduction/Data/Existence.lean:31</span> 「Source」：既知：いくつかの方程式を同時に扱う Behrend の構成。ここの形：与えられた上限までのすべての重さを、整数を法として同時に避ける。 <span>原文：Known result: Behrend’s construction for several equations at once.</span></span></p></li>
+</ul></li>
+<li><p><strong>G. Shimura, Arithmetic of unitary groups, Ann. of Math. 79 (1964)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/SiegelWeil/Formula/StrongApproximation.lean:35</span> 「Source」：特殊ユニタリ群の強近似の、弱い代用。 <span>原文：A weak substitute for strong approximation for special unitary groups.</span></span></p></li>
+</ul></li>
+<li><p><strong>G. Shimura, On analytic families of polarized abelian varieties and automorphic functions, Ann. Math. 78 (1963)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Shimura/Uniformisation/AppellHumbert.lean:38</span> 「Source」：Appell–Humbert の定理（PEL アーベル多様体の複素一意化の一段）。 <span>原文：Known result: Appell–Humbert theorem, a step in the complex uniformisation of PEL abelian varieties.</span></span></p></li>
+</ul></li>
+<li><p><strong>G. Shimura, On some arithmetic properties of modular forms of one and several variables, Ann. of Math. 102 (1975)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/SiegelWeil/RallisInner/SharpData.lean:51</span> 「Source」 <span>原文：Critical Hecke L-values of CM fields as squared norms of theta lifts from U(1).</span></span></p></li>
+</ul></li>
+<li><p><strong>G. Shimura, Theta functions with complex multiplication, Duke Math. J. 43 (1976) 673-696</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Weil/DualPair/GaloisLaw.lean:31</span> 「Source」：CM テータ関数と有限 Weil 表現へのガロア作用。 <span>原文：Known result: Galois action on CM theta functions and on the finite Weil representation.</span></span></p></li>
+</ul></li>
+<li><p><strong>Shimura 1997</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean:851</span> （宣言の docstring）：数をエルミート形式で表すことについての Siegel の公式。 <span>原文：This is an approximate form of the mass formula for unitary groups (Shimura 1997).</span></span></p></li>
+</ul></li>
+<li><p><strong>Shimura, Introduction to the arithmetic theory of automorphic functions, 1971, ch. 3 and 7–8</strong> ／ <strong>G. Shimura, Introduction to the Arithmetic Theory of Automorphic Functions (1971), Thm 5.4</strong> ／ <strong>Shimura, Introduction to the arithmetic theory of automorphic functions, 1971, Theorem 5.4</strong> ／ <strong>G. Shimura, Introduction to the Arithmetic Theory of Automorphic Functions (1971), ch. 3</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Adelic/Hecke/ClassSums.lean:35</span> 「Source」：対 (G,K) の重みつきの類の和（抽象的なヘッケ作用素と代数的保型形式の理論のもの）。 <span>原文：Known result: weighted class sums for a pair (G,K), as in the theory of abstract Hecke operators and of algebraic modular forms.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/CM/ChowlaSelberg.lean:40</span> 「Source」 <span>原文：Known result: The main theorem of complex multiplication for elliptic curves, without the reciprocity law.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/CM/ChowlaSelberg.lean:362</span> （宣言の docstring）：判別式が素数の虚二次体の類数は奇数。二次体の Dedekind ゼータ関数の分解。Lerch と Chowla–Selberg の公式。 <span>原文：A case of the main theorem of complex multiplication (Shimura, Introduction to the arithmetic theory of automorphic functions, 1971, Theorem 5.4), without the reciprocity law.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/Shimura/HeckeTower/Model.lean:41</span> 「Source」：対のヘッケ環が、塔の底に対応として作用する。 <span>原文：Known result: Hecke algebra of a pair acting by correspondences on the base of a tower.</span></span></p></li>
+</ul></li>
+<li><p><strong>S. W. Shin, Abelian varieties and Weil representations, Algebra Number Theory 6 (2012), Prop. 2.12 (over a base)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Shimura/IntegralModel/UniversalFamily.lean:44</span> 「Source」：アーベル多様体の上の豊富な直線束の切断は、テータ関数で張られる。 <span>原文：Known result: the sections of an ample line bundle on an abelian variety are spanned by theta functions.</span></span></p></li>
+</ul></li>
+<li><p><strong>T. Shintani, J. Math. Soc. Japan 28 (1976) 396-414</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean:43</span> 「Source」：GL_n(F_q) の指標の、拡大体への新谷持ち上げ（Green の指標について持ち上げを特定）。 <span>原文：Known result: Shintani lifting of characters of GL_n(F_q) to an extension field, with the lift identified for Green’s characters.</span></span></p></li>
+</ul></li>
+<li><p><strong>C. L. Siegel, Lectures on Advanced Analytic Number Theory (1961), Chapter I, Theorem 1</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/CM/KroneckerLimit.lean:20</span> 「Source」：Kronecker の第一極限公式。 <span>原文：Known result: Kronecker’s first limit formula.</span></span></p></li>
+</ul></li>
+<li><p><strong>classically, C. L. Siegel, Ann. of Math. 36 (1935), and H. Braun, Zur Theorie der hermitischen Formen, Abh. Math. Sem. Hamburg 14 (1941)</strong> ／ <strong>C. L. Siegel, Über die analytische Theorie der quadratischen Formen, Ann. of Math. 36 (1935)</strong> ／ <strong>Siegel, Über die analytische Theorie der quadratischen Formen, Ann. of Math. 36 (1935)</strong> ／ <strong>Siegel, Über die analytische Theorie der quadratischen Formen, 1935</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/DiscreteSeries/Bessel/FrameFibre.lean:31</span> （文中）：ベクトルの組の上のグラム写像のファイバー測度（ユニタリ群のハール測度で表す）。 <span>原文：Known result: the fibre measure of the Gram map on tuples of vectors, in terms of Haar measure of the unitary group.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/DiscreteSeries/Haar/GramFibre.lean:30</span> 「Source」：グラム行列を固定したベクトルの組の上の不変測度 dY/dT。 <span>原文：Known result: the invariant measure <code>dY / dT</code> on tuples of vectors with a given Gram matrix.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/DiscreteSeries/Haar/GramPolar.lean:28</span> 「Source」：グラム行列を固定したベクトルの組の上の不変測度 dY/dT。 <span>原文：Known result: the invariant measure <code>dY / dT</code> on tuples of vectors with a given Gram matrix.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean:38</span> 「Source」：数をエルミート形式で表すことについての Siegel の公式。 <span>原文：Known result: Siegel’s formula for representing a number by a hermitian form.</span></span></p></li>
+<li><p><span><span class="src">src/New/Spanning/Bessel/MeanValue.lean:44</span> （文中）：実素点でのベッセル積分の、開いた胞の上の評価の一部。グラム写像のファイバー測度は Siegel と比べよ、とある。 <span>原文：For fibre measures of the Gram map compare Siegel, Über die analytische Theorie der quadratischen Formen, Ann. of Math. 36 (1935).</span></span></p></li>
+<li><p><span><span class="src">src/New/Spanning/MainTerm/EnergyEstimate.lean:35</span> 「Related work」：局所軌道積分としての Kloosterman 和、ベッセル両側剰余類の標準形、Siegel の公式は既知。 <span>原文：Kloosterman sums as local orbital integrals, normal forms for Bessel double cosets and Siegel’s formula are known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>A. Silberger and E.-W. Zink, J. Algebra 319 (2008) 4147-4176, Thm 5.1</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean:43</span> 「Source」：GL_n(F_q) の指標の、拡大体への新谷持ち上げ（Green の指標について持ち上げを特定）。 <span>原文：Known result: Shintani lifting of characters of GL_n(F_q) to an extension field, with the lift identified for Green’s characters.</span></span></p></li>
+</ul></li>
+<li><p><strong>J. Silverman, The Arithmetic of Elliptic Curves, VI, and Advanced Topics (1994), I.5</strong> ／ <strong>Silverman, Advanced topics in the arithmetic of elliptic curves, Chapter II</strong> ／ <strong>Silverman, Advanced topics in the arithmetic of elliptic curves</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/CM/FiniteLattices.lean:26</span> 「Source」：O_K による虚数乗法を持つ格子（相似を除く）は、イデアル類に対応する。 <span>原文：Known result: lattices with complex multiplication by <code>𝓞_K</code> up to homothety correspond to the ideal classes.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/CM/GoodReduction.lean:36</span> 「Source」：O_K で安定な格子は、分数イデアルの定数倍。 <span>原文：Known result: lattices stable under <code>𝓞 K</code> are the multiples of fractional ideals.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/CM/Sigma/Basic.lean:41</span> 「Source」：格子のシグマ関数とテータ関数、その加法公式と倍角公式、一意化。 <span>原文：Known result: Sigma and theta functions of a lattice, their addition and doubling formulas, and uniformisation.</span></span></p></li>
+</ul></li>
+<li><p><strong>Silverman, *The Arithmetic of Dynamical Systems* (GTM 241, Springer, 2007), Chapters 2 and 6</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/CM/Integrality/Doubling.lean:33</span> 「Source」 <span>原文：Known result: good reduction of the duplication map on the <code>x</code>-coordinate of an elliptic curve.</span></span></p></li>
+</ul></li>
+<li><p><strong>Silverman, The Arithmetic of Elliptic Curves, IV.1 and IV.2</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/CM/Integrality/LogTheta.lean:36</span> 「Source」：テータ関数の対数の二階微分は、定数を除いて Weierstrass の関数。 <span>原文：Known result: the second logarithmic derivative of a theta function is a Weierstrass function up to a constant.</span></span></p></li>
+</ul></li>
+<li><p><strong>Snitz, Theta correspondence of automorphic characters, J. Number Theory 122 (2007), arXiv math/0509486</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Determinant/Exchange/TheoremForPartners.lean:47</span> 「Related work」：相補的な群の指標のテータ持ち上げが等しいことは、自明な指標（Siegel–Weil）と、O(3)、O(1) から Mp(2) への場合に既知。 <span>原文：Equal theta lifts of characters of complementary groups are known for trivial characters (Siegel–Weil) and for O(3), O(1) to Mp(2).</span></span></p></li>
+</ul></li>
+<li><p><strong>A. Speiser 1919</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/GaloisRep/Hilbert90/TameActions.lean:26</span> 「Source」：GL_n についての Hilbert 90 と、単数の上のノルムの全射性、巡回作用、合同レベル。 <span>原文：Known result: Hilbert 90 for GL_n and norm surjectivity on units, cyclic action, congruence level.</span></span></p></li>
+</ul></li>
+<li><p><strong>T. A. Springer, Sém. Bourbaki 441 (1973/74), 1.1-1.7</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/LocalGL/Green/CuspidalFunctions.lean:39</span> 「Source」：Brauer 持ち上げは仮想指標。尖点的 × Steinberg は、トーラスからの誘導。 <span>原文：Known result: Brauer lift is a virtual character; cuspidal times Steinberg is induced from a torus.</span></span></p></li>
+</ul></li>
+<li><p><strong>V. Srinivas, Gysin maps and cycle classes for Hodge cohomology, Proc. Indian Acad. Sci. Math. Sci. 103 (1993) 209-247</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cohomology/Hodge/FixedPointFormula.lean:54</span> 「Source」：Hodge コホモロジーでの不動点公式（局所項は Grothendieck 記号で計算）。 <span>原文：Known result: the fixed point formula in Hodge cohomology, with local terms computed by Grothendieck symbols.</span></span></p></li>
+</ul></li>
+<li><p><strong>Stacks Project 091N, 091P, 0G1U, 09BA, 0CQY</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicComparison/Completion.lean:39</span> 「Source」：単項イデアルについての導来完備性（中山、有限性、完備化した底変換）。 <span>原文：Known result: Derived completeness for a principal ideal, covering Nakayama, finiteness and completed base change.</span></span></p></li>
+</ul></li>
+<li><p><strong>Stacks Project Tag 095S</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cohomology/ProperBaseChange/Theorem.lean:57</span> 「Source」：固有底変換と、代数閉体の拡大での不変性。 <span>原文：Known result: Proper base change and invariance under extension of algebraically closed fields.</span></span></p></li>
+</ul></li>
+<li><p><strong>Stacks Project Tag 0EYQ</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cohomology/SmoothBaseChange.lean:33</span> 「Source」：滑らかな底変換（生成ファイバーへの制限がコホモロジーで全単射）。 <span>原文：Known result: Smooth base change, with restriction to the generic fibre bijective on cohomology.</span></span></p></li>
+</ul></li>
+<li><p><strong>Stacks Project, Tag 07ZA</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/General/Algebra/FittingIdealsAndLengths.lean:30</span> （文中）：Fitting イデアルの標準的な三つの性質を、使う場合について証明する（底変換、ほか）。 <span>原文：Three standard properties of Fitting ideals are proved in the cases that are used, for fixed generators: base change (Stacks Project, Tag 07ZA), the product rule for an exact sequence, and the bound by a length.</span></span></p></li>
+</ul></li>
+<li><p><strong>Stacks Project, tag 09EE</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/ClassField/Places/LocalFields.lean:41</span> 「Source」：無限次ガロア拡大の Hilbert の分岐理論（局所体について）。 <span>原文：Known result: Hilbert ramification theory for infinite Galois extensions, here for local fields.</span></span></p></li>
+</ul></li>
+<li><p><strong>Stacks project, Tag 09YQ</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cohomology/Etale/FilteredLimits.lean:40</span> 「Source」：ねじれ係数のエタールコホモロジーの、v 被覆に沿った降下（切除、移送、極限つき）。 <span>原文：Known result: Descent of torsion étale cohomology along v-covers, with excision, transfer and limits.</span></span></p></li>
+</ul></li>
+<li><p><strong>Stacks project, tag 0EBS</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicComparison/ToricTower.lean:47</span> 「Source」：Faltings のトーリックな塔と、その Koszul 複体。 <span>原文：Known result: Faltings’ toric towers and their Koszul complexes.</span></span></p></li>
+</ul></li>
+<li><p><strong>Stacks Project, tags 0BEC (Künneth) and 0G82 (Gysin maps)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cohomology/Hodge/FixedPointFormula.lean:54</span> 「Source」：Hodge コホモロジーでの不動点公式（局所項は Grothendieck 記号で計算）。 <span>原文：Known result: the fixed point formula in Hodge cohomology, with local terms computed by Grothendieck symbols.</span></span></p></li>
+</ul></li>
+<li><p><strong>Stacks project, Tags 0GKD (SGA4 XVI 2.2) and 03SN (SGA5 XV)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Shimura/CongruenceRelation/EichlerShimura.lean:32</span> 「Source」：滑らかで固有な還元は、不分岐な ℓ 進コホモロジーを与え、フロベニウスの関係がそこへ移る。 <span>原文：Known result: Smooth proper reduction gives unramified ℓ-adic cohomology, and Frobenius relations pass to it.</span></span></p></li>
+</ul></li>
+<li><p><strong>The Stacks project, Section 0BF9</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Shimura/AbelianScheme/IsogenyFlatness.lean:22</span> 「Source」：同種を通る分解。アーベルスキームの準有限な全射準同型は、有限平坦。 <span>原文：Known result: Factorisation through an isogeny, and quasi-finite surjective homomorphisms of abelian schemes are finite flat.</span></span></p></li>
+</ul></li>
+<li><p><strong>Stevenhagen–Lenstra, Chebotarëv and his density theorem, Math. Intelligencer 18 (1996)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/ClassField/Global/Chebotarev.lean:15</span> 「Source」：Chebotarev の密度定理（存在の形）。 <span>原文：Known result: Chebotarev’s density theorem, existence form.</span></span></p></li>
+</ul></li>
+<li><p><strong>B. Sun, Matrix coefficients of cohomologically induced representations, Compositio Math. 143 (2007), Thm 1.1 (arXiv math/0403440)</strong> ／ <strong>B. Sun, Matrix coefficients of cohomologically induced representations, 2007</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/DiscreteSeries/FlenstedJensen/PsiKTypes.lean:36</span> 「Source」：U(p,q) の上の Flensted-Jensen の関数 c_λ（古典的には、離散系列の最低 K 型の係数）と、その最初の性質。 <span>原文：Known result: Flensted-Jensen’s function c_λ on U(p,q), classically the coefficient of the lowest K-type of a discrete series, its first properties and its projections to K-types.</span></span></p></li>
+<li><p><span><span class="src">src/New/Appendix/DiscreteSeries/Periods.lean:46</span> 「Related work」：係数の積分公式、周期の非消滅、階数を固定したときのコヒーレント状態の漸近は既知。 <span>原文：The integral formula for coefficients, non-vanishing of periods and fixed-rank asymptotics for coherent states are known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>for transfer, Suslin–Voevodsky, Singular homology of abstract algebraic varieties, Invent. Math. 123 (1996), §§4–6</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cohomology/PointClass/LinearIndependence.lean:38</span> 「Source」：点の類の Hodge–Tate 像は 0 でなく、0 サイクルの次数を検出する。 <span>原文：Known result: Hodge–Tate images of point classes are non-zero and detect degrees of zero-cycles.</span></span></p></li>
+</ul></li>
+<li><p><strong>for uniformisation, A. Sutherland, 18.783 Lecture 15 (2023), Cor. 15.12</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/CM/Sigma/Basic.lean:41</span> 「Source」：格子のシグマ関数とテータ関数、その加法公式と倍角公式、一意化。 <span>原文：Known result: Sigma and theta functions of a lattice, their addition and doubling formulas, and uniformisation.</span></span></p></li>
+</ul></li>
+<li><p><strong>M. Suzuki, On variants of Chebyshev’s conjecture, arXiv 2411.07436, 2024</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Reduction/Zeros/Criterion.lean:20</span> 「Related work」：文献では：q を法として 1 に合同な素数の上の重みつきの和の片側の評価は、実零点が無ければ、零点の無い半平面を与える。 <span>原文：In the literature: a one-sided bound for a weighted sum over primes <code>≡ 1</code> modulo <code>q</code> gives a zero-free half-plane if there are no real zeros.</span></span></p></li>
+</ul></li>
+<li><p><strong>Sweeting, Bloch–Kato conjecture for four-dimensional symplectic representations, 2025</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Congruences/FirstOrder/TraceRelations.lean:46</span> 「Related work」：ねじれのクリスタリン類が、クリスタリン類の還元から、有界な欠損（重さが小さければ消える）だけずれうることは既知。 <span>原文：It is known that torsion crystalline classes can miss reductions of crystalline ones by a bounded defect that vanishes for small weights.</span></span></p></li>
+</ul></li>
+</ul>
+
+<div class="pager"><span><a href="sec-lit-m.html">← 1.6 M から P</a></span><span><a href="sec-lit-t.html">1.8 T から Z →</a></span></div></main></div></body></html>

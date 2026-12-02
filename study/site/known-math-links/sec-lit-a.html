@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.1 A から B — 元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</a><ol><li><a href="sec-lit.html" class=""><span class="no">1</span>文献の一覧</a><ol><li><a href="sec-lit-a.html" class="cur"><span class="no">1.1</span>A から B</a></li><li><a href="sec-lit-c.html" class=""><span class="no">1.2</span>C から D</a></li><li><a href="sec-lit-e.html" class=""><span class="no">1.3</span>E から G</a></li><li><a href="sec-lit-h.html" class=""><span class="no">1.4</span>H から J</a></li><li><a href="sec-lit-k.html" class=""><span class="no">1.5</span>K から L</a></li><li><a href="sec-lit-m.html" class=""><span class="no">1.6</span>M から P</a></li><li><a href="sec-lit-r.html" class=""><span class="no">1.7</span>R から S</a></li><li><a href="sec-lit-t.html" class=""><span class="no">1.8</span>T から Z</a></li></ol></li><li><a href="sec-topics.html" class=""><span class="no">2</span>主題ごとの一覧</a></li><li><a href="sec-contrast.html" class=""><span class="no">3</span>「既知」と言っている所と、「ここで足している」と言っている所</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-lit.html">1 文献の一覧</a></div>
+<h2 id="sec:lit-a"><span class="secno" data-lv="1">1.1</span> A から B</h2>
+<p><span class="anchor"></span></p>
+<p>74 件。</p>
+<ul>
+<li><p><strong>Akin, Buchsbaum, Weyman, Schur functors and Schur complexes, Adv. Math. 44 (1982), II.2.16, II.4.11</strong> ／ <strong>Akin, Buchsbaum and Weyman, Schur functors and Schur complexes</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/GLn/SchurModule/MinorBasis.lean:38</span> 「Source」：任意の環の上の Schur（双対 Weyl）加群の標準基底定理と、その指標。 <span>原文：Known result: The standard basis theorem for Schur (dual Weyl) modules over any ring, with their character.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/GLn/SchurModule/TensorModel.lean:35</span> 「Source」：ℤ 上の Weyl 加群は、外積べきのテンソル積の、ℤ 加群としての直和因子。 <span>原文：Known result: the Weyl module over <code>ℤ</code> as a direct summand as a ℤ-module of a tensor product of exterior powers.</span></span></p></li>
+</ul></li>
+<li><p><strong>Alon, Combinatorial Nullstellensatz (1999)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/General/Algebra/MultivariatePolynomials.lean:31</span> 「Source」：すべて既知。重複度つきの組合せ的零点定理の一つの形、など。 <span>原文：All results are known.</span></span></p></li>
+</ul></li>
+<li><p><strong>compare Alon–Shapira, A characterization of easily testable induced subgraphs (2006), Lemma 4.1 (preprint numbering)</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Reduction/Data/Existence.lean:31</span> 「Source」：既知：いくつかの方程式を同時に扱う Behrend の構成。ここの形：与えられた上限までのすべての重さを、整数を法として同時に避ける。 <span>原文：Known result: Behrend’s construction for several equations at once.</span></span></p></li>
+</ul></li>
+<li><p><strong>S. A. Amitsur, On the characteristic polynomial of a sum of matrices, Linear and Multilinear Algebra 8 (1980), no. 3, 177-182</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/General/LinearAlgebra/Eigenvalues.lean:25</span> 「Source」：Amitsur の定理：張る集合の上で特性多項式が整なら、代数全体でも整。 <span>原文：Known result: Amitsur’s theorem that integral characteristic polynomials on a spanning set give them on the whole algebra.</span></span></p></li>
+</ul></li>
+<li><p><strong>for the line lemma, Andreatta–Brinon, Acyclicité géométrique de B_cris relatif, 2013, Comment. Math. Helv. 88</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicComparison/Crystalline/ComparisonMap.lean:55</span> 「Source」：よい還元を持つ場合の、p 進エタールコホモロジーのクリスタリン比較。 <span>原文：Known result: Crystalline comparison for p-adic étale cohomology with good reduction.</span></span></p></li>
+</ul></li>
+<li><p><strong>the method of proof follows Andrianov (1979), Harris (1981), and P. Garrett, The Siegel-Weil formula in the convergent range (notes, 2005)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/SiegelWeil/Formula/WeilRange.lean:42</span> 「Source」：収束する範囲での Siegel–Weil 公式。 <span>原文：Siegel–Weil formula in the convergent range.</span></span></p></li>
+</ul></li>
+<li><p><strong>Arias-de-Reyna–Dieulefait–Shin–Wiese, Compatible systems of symplectic Galois representations III, 2015</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Congruences/GaloisRepresentations/RowsFromEigensystems.lean:40</span> 「Related work」：この形は、不分岐のテータ対応から従う。 <span>原文：This shape follows from the unramified theta correspondence.</span></span></p></li>
+</ul></li>
+<li><p><strong>Arsovski, Limiting measures of supersingularities, 2019</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/UpperBound/Divisibility/MarkOperator.lean:32</span> 「Related work」：ℚ 上の GL(2) と正則な p について T_p の傾きがおよそ k/(p+1) 以下であること、ヘッケ作用素の整なスケールは既知。 <span>原文：Slopes of T_p of at most about k/(p+1) for GL(2) over Q and regular p, and integral scalings of Hecke operators, are known.</span></span></p></li>
+</ul></li>
+<li><p><strong>Arthur and Clozel (1989), ch. 1, Lemmas 2.4-2.6</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Adelic/TraceFormula/TraceComparison.lean:45</span> 「Source」：実素点でだけ違うユニタリ群の、単純跡公式の比較。 <span>原文：Comparison of simple trace formulas for unitary groups that differ only at real places.</span></span></p></li>
+</ul></li>
+<li><p><strong>Arthur and Clozel, Simple algebras, base change and the advanced theory of the trace formula (1989), ch. 1 §2, after Deligne and Kazhdan</strong> ／ <strong>J. Arthur and L. Clozel, Simple algebras, base change, and the advanced theory of the trace formula, Ann. Math. Studies 120, 1989</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/GaloisRep/BaseChange/PrimeDegreeTransfer.lean:30</span> 「Source」：定符号ユニタリ群の、素数次の巡回底変換（弱い持ち上げ、局所的な対応）。 <span>原文：Known result: Cyclic base change of prime degree for definite unitary groups (weak lift, local matching).</span></span></p></li>
+<li><p><span><span class="src">src/Lib/Shimura/TraceFormula/MarkedDefiniteSums.lean:34</span> 「Source」：定符号の群の上の単純跡公式（楕円的でない項は消える）。 <span>原文：Known result: Simple trace formula on a definite group, with vanishing non-elliptic terms.</span></span></p></li>
+</ul></li>
+<li><p><strong>Artin, SGA 4 Exp. XII 5.1, 5.4, 5.5 (1973)</strong> ／ <strong>Artin, SGA 4 Exp. XV 2.1, XVI 1.2 (1973)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cohomology/ProperBaseChange/Theorem.lean:57</span> 「Source」：固有底変換と、代数閉体の拡大での不変性。 <span>原文：Known result: Proper base change and invariance under extension of algebraically closed fields.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/Cohomology/SmoothBaseChange.lean:33</span> 「Source」：滑らかな底変換（生成ファイバーへの制限がコホモロジーで全単射）。 <span>原文：Known result: Smooth base change, with restriction to the generic fibre bijective on cohomology.</span></span></p></li>
+</ul></li>
+<li><p><strong>Artin–Tate, Class Field Theory (1968), ch. X</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/ClassField/Grunwald.lean:55</span> 「Source」：素数の指数での Grunwald–Wang の定理。 <span>原文：Known result: Grunwald–Wang theorem in prime exponent.</span></span></p></li>
+</ul></li>
+<li><p><strong>Atiyah–Wall in Cassels–Fröhlich (1967), IV §8</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/ClassField/GaloisCohomology/KummerCyclicClasses.lean:51</span> 「Source」：次数 2 以下のガロアコホモロジー：カップ積、Hilbert 90、Kummer コサイクル、巡回拡大の記号。 <span>原文：Known result: the parts of Galois cohomology in degrees ≤ 2 listed above, namely cup products, Hilbert 90, Kummer cocycles and the symbols of cyclic extensions.</span></span></p></li>
+</ul></li>
+<li><p><strong>M. F. Atiyah, R. Bott, A Lefschetz fixed point formula for elliptic complexes II, Ann. of Math. 88 (1968) 451-491</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cohomology/WoodsHole.lean:66</span> 「Source」：正則 Lefschetz（Woods Hole）公式の半分（h 形式と対応について）。 <span>原文：Known result: Half of the holomorphic Lefschetz (Woods Hole) formula for h-forms and correspondences.</span></span></p></li>
+</ul></li>
+<li><p><strong>J. Ax, Zeros of polynomials over local fields: the Galois action, J. Algebra 15 (1970)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicHodge/TateSen.lean:30</span> 「Source」：Ax–Sen–Tate の定理と、C_p(i) の不変元の消滅（Tate）。 <span>原文：Known result: The Ax–Sen–Tate theorem and Tate’s vanishing of the invariants of C_p(i).</span></span></p></li>
+</ul></li>
+<li><p><strong>Ball–Serra, Punctured combinatorial Nullstellensätze (2009)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/General/Algebra/MultivariatePolynomials.lean:31</span> 「Source」：すべて既知。重複度つきの組合せ的零点定理の一つの形、など。 <span>原文：All results are known.</span></span></p></li>
+</ul></li>
+<li><p><strong>sharp forms in Banaszczyk, Math. Ann. 296 (1993), and Miller-Stephens-Davidowitz, Kissing numbers and transference theorems from generalized tail bounds, SIAM J. Discrete Math. 33 (2019)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean:40</span> 「Source」：格子の被覆半径と、双対格子の第一最小との間の移送定理。 <span>原文：Known result: Transference theorem for the covering radius of a lattice against its dual’s first minimum.</span></span></p></li>
+</ul></li>
+<li><p><strong>Bannai and Kobayashi, Algebraic theta functions and the p-adic interpolation of Eisenstein-Kronecker numbers, Duke Math. J. 153 (2010), 229-295, after Norman and Mazur–Tate</strong> ／ <strong>Bannai–Kobayashi, Algebraic theta functions and the p-adic interpolation of Eisenstein–Kronecker numbers (first arXiv version, Theorem 4.1)</strong> ／ <strong>Bannai–Kobayashi, Algebraic theta functions and the p-adic interpolation of Eisenstein–Kronecker numbers, 2010</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/CM/Integrality/IntegralSections.lean:30</span> 「Source」：CM 楕円曲線のテータ関数の整な展開（通常素数 p ≥ 5 で）。 <span>原文：Known result: integral expansions of theta functions of CM elliptic curves, at ordinary primes <code>p ≥ 5</code>.</span></span></p></li>
+<li><p><span><span class="src">src/New/Derivatives/FormalGroup/Exponent.lean:37</span> 「Earlier bounds for one curve at inert primes, which are not used」：惰性する素数での、一つの曲線についての以前の評価（ここでは使わない）。 <span>原文：Earlier bounds for one curve at inert primes, which are not used.</span></span></p></li>
+<li><p><span><span class="src">src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean:45</span> 「Related work」：虚数乗法を持つテータ関数と有限 Weil 表現へのガロア作用は既知（出典は Lib.Weil.DualPair.KernelLaws）。 <span>原文：The Galois action on theta functions with complex multiplication and on the finite Weil representation is known; see <code>Lib.Weil.DualPair.KernelLaws</code> for sources.</span></span></p></li>
+</ul></li>
+<li><p><strong>Bannai–Kobayashi, Algebraic theta functions and the p-adic interpolation of Eisenstein–Kronecker numbers (arXiv v1), 2006</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Derivatives/Sharpness/BoundAttained.lean:33</span> 「Related work」：一つの曲線についての最良性（傾き p/(p²−1)、無限個の次数で達成）は既知。 <span>原文：Sharpness for one curve (slope <code>p / (p² - 1)</code>, attained in infinitely many degrees) is known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>Bannai–Kobayashi, Integral structures on p-adic Fourier theory, 2016</strong> ／ <strong>Bannai–Kobayashi, Integral structures on p-adic Fourier theory</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Derivatives/FormalGroup/Exponent.lean:37</span> 「Earlier bounds for one curve at inert primes, which are not used」：惰性する素数での、一つの曲線についての以前の評価（ここでは使わない）。 <span>原文：Earlier bounds for one curve at inert primes, which are not used.</span></span></p></li>
+<li><p><span><span class="src">src/New/Derivatives/Sharpness/BoundAttained.lean:33</span> 「Related work」：一つの曲線についての最良性（傾き p/(p²−1)、無限個の次数で達成）は既知。 <span>原文：Sharpness for one curve (slope <code>p / (p² - 1)</code>, attained in infinitely many degrees) is known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>Bannai–Kobayashi–Yasuda, Radius of convergence of the p-adic sigma function, 2017</strong> ／ <strong>Bannai–Kobayashi–Yasuda, The radius of convergence of the p-adic sigma function</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Derivatives/Divisibility/Count.lean:48</span> 「Related work」：虚二次体の上の、惰性する p での、一変数・二変数の可除性は既知。 <span>原文：One- and two-variable divisibility at inert <code>p</code> over an imaginary quadratic field is known in the literature.</span></span></p></li>
+<li><p><span><span class="src">src/New/Derivatives/FormalGroup/Exponent.lean:37</span> 「Earlier bounds for one curve at inert primes, which are not used」：惰性する素数での、一つの曲線についての以前の評価（ここでは使わない）。 <span>原文：Earlier bounds for one curve at inert primes, which are not used.</span></span></p></li>
+<li><p><span><span class="src">src/New/Derivatives/Sharpness/BoundAttained.lean:33</span> 「Related work」：一つの曲線についての最良性（傾き p/(p²−1)、無限個の次数で達成）は既知。 <span>原文：Sharpness for one curve (slope <code>p / (p² - 1)</code>, attained in infinitely many degrees) is known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>the closest to the proof here are B. Barnes, Proc. Edinburgh Math. Soc. 23 (1980), and A. Valette, Math. Ann. 294 (1992) 277-287</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/DiscreteSeries/CuspKernel.lean:23</span> 「Source」：可積分な離散系列の係数は尖点形式。 <span>原文：Known result: coefficients of integrable discrete series are cusp forms.</span></span></p></li>
+</ul></li>
+<li><p><strong>Barnet-Lamb, Gee, Geraghty, Taylor, Local-global compatibility for l = p, II (2014), Thm 1.1</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean:41</span> 「Source」：tame なレベルでの局所大域整合性（ℓ の外と ℓ で）。 <span>原文：Known result: Local-global compatibility at tame level, away from ℓ and at ℓ.</span></span></p></li>
+</ul></li>
+<li><p><strong>Baruch, Bessel distributions on the open cell, 2001–2004</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Spanning/Bessel/FillingData.lean:34</span> 「Related work」：階数 1 は古典的。ベッセル核は GL(n) と GSp(4) について調べられている。 <span>原文：Rank one is classical, and Bessel kernels are studied for GL(n) and GSp(4).</span></span></p></li>
+</ul></li>
+<li><p><strong>Beauville, Theta functions, old and new, Theorem 3.5</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Weil/Construction/ThetaDictionary.lean:35</span> 「Source」：Weil 表現の Fock 模型と、古典的なテータ関数との間の移行。 <span>原文：Known result: the passage between the Fock model of the Weil representation and classical theta functions.</span></span></p></li>
+</ul></li>
+<li><p><strong>Bellaïche–Chenevier, Families of Galois representations and Selmer groups, 2009</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Congruences/FirstOrder/RibetElement.lean:47</span> 「Related work」：Ribet の方法の Fitting イデアルの形は、任意の階数で直和因子が相異なる場合と、階数 2 で指標が合同な場合に既知。 <span>原文：Fitting-ideal forms of Ribet’s method are known for distinct summands in any rank and for congruent characters in rank 2.</span></span></p></li>
+</ul></li>
+<li><p><strong>J. Bellaïche, An introduction to the conjecture of Bloch and Kato, Clay Summer School notes (2009), Prop. 2.8, Thm 2.1</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicHodge/BlochKato.lean:47</span> 「Source」：Bloch–Kato の有限な局所条件、階数の公式。 <span>原文：Known result: Bloch–Kato finite local condition, rank formula.</span></span></p></li>
+</ul></li>
+<li><p><strong>Benedetto–Fickus, Finite normalized tight frames, 2003</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Spanning/SecondMoment/SpanningTheorem.lean:40</span> 「Related work」：ポアンカレ級数で張ることと、最小の二次モーメントとタイトフレームの関係は既知。 <span>原文：Spanning by Poincaré series and the link between least second moment and tight frames are known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>Benson–Doty, Schur–Weyl duality over finite fields, 2009</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/UpperBound/ElementaryDivisors/AveragingMap.lean:55</span> 「Related work」：一般行列の多項式の双対としての Schur 代数、低い次数で有限個の点がそれを張ること、重さによる切り落としは既知。 <span>原文：The Schur algebra as dual of polynomials in a generic matrix, its spanning by finite points in low degree, and truncation by weights are known in the literature.</span></span></p></li>
+<li><p><span><span class="src">src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean:47</span> 「Source」：既知：Schur 代数と、体の大きさ未満の次数で群の元がそれを張ること。ここでは、局所環の上の Levi 部分群について、d + k が剰余体の大きさ以下の次数 d で証明する。 <span>原文：Known result: the Schur algebra, and that group elements span it in degrees below the size of the field.</span></span></p></li>
+</ul></li>
+<li><p><strong>Berger, Arithmetic properties of similitude theta lifts, 2009</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/UpperBound/Divisibility/LocalDivisibility.lean:60</span> 「Related work」：テータ持ち上げ一回の p 整性は既知。 <span>原文：p-integrality of single theta lifts is known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>L. Berger, Limites de représentations cristallines, Compositio Math. 140 (2004), 1473–1498, §III</strong> ／ <strong>L. Berger, Limites de représentations cristallines, Compositio Math. 140 (2004) 1473–1498</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicHodge/Kisin/Modules.lean:46</span> 「Source」：Kisin 加群の Hodge–Tate 重さ。 <span>原文：Known result: Hodge–Tate weights of Kisin modules.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/PadicHodge/Limit/TraceLimit.lean:70</span> 「Source」：重さが有界なクリスタリン表現の極限は、クリスタリン。 <span>原文：Known result: Limits of crystalline representations with bounded weights are crystalline.</span></span></p></li>
+</ul></li>
+<li><p><strong>Bernstein, P-invariant distributions on GL(N), LNM 1041 (1983) for the inequality at the ends of segments</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/LocalGL/SphericalChainLemma.lean:29</span> 「Source」：GL_N のユニタリな不分岐表現の佐武パラメータは、鎖になる。 <span>原文：Known result: the Satake parameters of unitary unramified representations of GL_N come in chains.</span></span></p></li>
+</ul></li>
+<li><p><strong>for the ramified base, Berthelot–Ogus, F-isocrystals and de Rham cohomology I, 1983, Invent. Math. 72</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicComparison/CrystallineFrobenius.lean:71</span> 「Source」：クリスタリンフロベニウスの合同関係式。 <span>原文：Known result: Congruence relation for the crystalline Frobenius.</span></span></p></li>
+</ul></li>
+<li><p><strong>construction as theta elements: Bertolini, Darmon, Invent. Math. 126 (1996), adelic form Chida, Hsieh, J. reine angew. Math. 741 (2018)</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Congruences/Selmer/ClassSums.lean:40</span> 「Source」：既知：ひねったヘッケ L 値を補間する、整な群環の元（ノルム関係つき）。ここの形は、法を固定した tame な反円分的ひねりについてで、法の外のすべての素数で同時に整。2 以上の整数では U(1) からのテータ持ち上げのノルムの二乗、1 では U(2) の上のテータ周期とその共役の積。 <span>原文：Known result: Integral group-ring elements interpolating twisted Hecke L-values, with norm relations.</span></span></p></li>
+</ul></li>
+<li><p><strong>R. Beuzart-Plessis, Astérisque 418 (2020)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/DiscreteSeries/Bessel/UnipotentHaarMeasure.lean:38</span> 「Source for the setting」：ここではベッセル模型は作らない。 <span>原文：No Bessel model is constructed here.</span></span></p></li>
+</ul></li>
+<li><p><strong>B. Bhatt, P. Scholze, Prismatic F-crystals and crystalline Galois representations (2023), proof of Thm 5.6</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicHodge/RadiusLemma.lean:26</span> 「Source」：Dwork の技法（分母が一様な、整なクリスタリン比較を与える）。 <span>原文：Known result: Dwork’s trick, giving an integral crystalline comparison with a uniform denominator.</span></span></p></li>
+</ul></li>
+<li><p><strong>B. Bhatt, Torsion completions are bounded, JPAA (2019)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicComparison/Completion.lean:39</span> 「Source」：単項イデアルについての導来完備性（中山、有限性、完備化した底変換）。 <span>原文：Known result: Derived completeness for a principal ideal, covering Nakayama, finiteness and completed base change.</span></span></p></li>
+</ul></li>
+<li><p><strong>Bhatt, Mathew, The arc-topology, Duke Math. J. 170 (2021), Prop 5.2, Thm 5.4</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cohomology/Etale/FilteredLimits.lean:40</span> 「Source」：ねじれ係数のエタールコホモロジーの、v 被覆に沿った降下（切除、移送、極限つき）。 <span>原文：Known result: Descent of torsion étale cohomology along v-covers, with excision, transfer and limits.</span></span></p></li>
+</ul></li>
+<li><p><strong>Bhatt, Morrow, Scholze, Integral p-adic Hodge theory, 2018, Publ. IHÉS 128, Thm 1.1(i) (first proved in Faltings, Crystalline cohomology and p-adic Galois representations, 1989)</strong> ／ <strong>B. Bhatt, M. Morrow, P. Scholze, Integral p-adic Hodge theory, Publ. Math. IHES 128 (2018), Lemma 3.10</strong> ／ <strong>Bhatt–Morrow–Scholze, Integral p-adic Hodge theory, Publ. IHÉS 128 (2018), 4.26–4.34</strong> ／ <strong>Bhatt, Morrow, Scholze 2018, Lemma 7.3</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicComparison/Crystalline/ComparisonMap.lean:55</span> 「Source」：よい還元を持つ場合の、p 進エタールコホモロジーのクリスタリン比較。 <span>原文：Known result: Crystalline comparison for p-adic étale cohomology with good reduction.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/PadicComparison/Descent/TestCovers.lean:43</span> 「Source」：O_C 上のパーフェクトイド付値環の積の、tilt と untilt。 <span>原文：Known result: Tilting and untilting for products of perfectoid valuation rings over O_C.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/PadicComparison/ToricTower.lean:47</span> 「Source」：Faltings のトーリックな塔と、その Koszul 複体。 <span>原文：Known result: Faltings’ toric towers and their Koszul complexes.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean:30</span> 「Source」：クリスタリン格子の Kisin 格子（Breuil–Kisin 加群）。 <span>原文：Known result: Kisin lattice (Breuil–Kisin module) of a crystalline lattice.</span></span></p></li>
+</ul></li>
+<li><p><strong>Bhatt–Morrow–Scholze 2018, Lemma 4.26</strong> ／ <strong>Bhatt–Morrow–Scholze 2018</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicHodge/Kisin/FrameTheorem.lean:46</span> （冒頭の注釈の別の節） <span>原文：This is a substitute, in the form needed here, for part of Kisin’s theorem on the module of a crystalline lattice (Kisin 2006; Bhatt–Morrow–Scholze 2018).</span></span></p></li>
+<li><p><span><span class="src">src/Lib/PadicHodge/Kisin/FrameTheorem.lean:842</span> （宣言の docstring） <span>原文：This is a case of the comparison over <code>A_inf[1/μ]</code> for Breuil–Kisin–Fargues modules (Bhatt–Morrow–Scholze 2018, Lemma 4.26), before the Frobenius twist.</span></span></p></li>
+</ul></li>
+<li><p><strong>for perfect rings B. Bhatt, P. Scholze, Projectivity of the Witt vector affine Grassmannian, Invent. Math. 209 (2017), Theorem 4.1</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicComparison/Descent/AlmostDescent.lean:35</span> 「Source」：v 位相での構造層の almost 非輪状性。 <span>原文：Known result: Almost acyclicity of the structure sheaf for the v-topology.</span></span></p></li>
+</ul></li>
+<li><p><strong>for the site, Bhatt, Prismatic F-gauges, 2022, Rem. 2.5.12</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicComparison/Crystalline/ComparisonMap.lean:55</span> 「Source」：よい還元を持つ場合の、p 進エタールコホモロジーのクリスタリン比較。 <span>原文：Known result: Crystalline comparison for p-adic étale cohomology with good reduction.</span></span></p></li>
+</ul></li>
+<li><p><strong>the construction follows Bhatt, The Hodge–Tate decomposition via perfectoid spaces, Arizona Winter School 2017, §3.4</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicComparison/HodgeTate/PeriodMap.lean:30</span> 「Source」 <span>原文：Known result: The Hodge–Tate map from Hodge cohomology to p-adic étale cohomology.</span></span></p></li>
+</ul></li>
+<li><p><strong>Birch, Weber’s class invariants, 1969</strong> ／ <strong>Birch, *Weber’s class invariants*</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/CM/GoodReduction.lean:36</span> 「Source」 <span>原文：Up to sign the numbers <code>s(u)</code> are the 24-th powers of Weber’s functions.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/CM/Integrality/TorsionValues.lean:34</span> 「Source」：判別式 −d（d ≡ 7 mod 8）の Weber 不変量は整。 <span>原文：Known result: the Weber invariants of discriminant <code>-d</code> with <code>d ≡ 7 mod 8</code> are integral.</span></span></p></li>
+</ul></li>
+<li><p><strong>Birkenhake–Lange, Complex Abelian Varieties, 3.2.7, 4.1.5, 6.4</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Shimura/ComplexTheta/DimensionFormula.lean:33</span> 「Source」：Frobenius の次元公式と、テータ群の既約性。 <span>原文：Frobenius’ dimension formula and irreducibility of the theta group.</span></span></p></li>
+</ul></li>
+<li><p><strong>Blake, A Deuring criterion for abelian varieties, arXiv 1311.5454, Theorem 1.1</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/CM/FormalGroup/InseparableDegree.lean:25</span> 「Sources」：同種の還元の非分離次数は、次数以下。 <span>原文：Known result: the inseparable degree of the reduction of an isogeny is at most its degree.</span></span></p></li>
+</ul></li>
+<li><p><strong>Blanc and Brylinski, Cyclic homology and the Selberg principle, J. Funct. Anal. 109 (1992)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Adelic/TraceFormula/TraceComparison.lean:45</span> 「Source」 <span>原文：Selberg principle that orbital integrals of an idempotent vanish off the elliptic set.</span></span></p></li>
+</ul></li>
+<li><p><strong>Blasius, Rogawski, Motives for Hilbert modular forms, Invent. Math. 114 (1993) and Shin, Ann. of Math. 173 (2011) for the idea (endoscopic transfer to odd rank)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/GaloisRep/Main/ThetaLift.lean:24</span> 「Source」：大きい階数へのテータ持ち上げ（偶数階数を奇数階数に帰着する段）。 <span>原文：Known result: Theta lift to larger rank, the step that reduces even rank to odd rank.</span></span></p></li>
+</ul></li>
+<li><p><strong>S. Bloch, K. Kato, L-functions and Tamagawa numbers of motives, Grothendieck Festschrift I (1990), Prop. 3.8, Cor. 3.8.4</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicHodge/BlochKato.lean:47</span> 「Source」：Bloch–Kato の有限な局所条件、階数の公式。 <span>原文：Known result: Bloch–Kato finite local condition, rank formula.</span></span></p></li>
+</ul></li>
+<li><p><strong>Blomer, Density theorems for GL(n), 2023</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Spanning/RemainingTerms/Sum.lean:41</span> 「Related work」：Petersson 型の公式と相対跡公式の、小さい胞と非対角の項を、合同と個数で捨てることは既知。 <span>原文：Discarding small cells and off-diagonal terms of Petersson-type and relative trace formulas by congruences and counts is known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>Blomer–Buttcane, Global decomposition of GL(3) Kloosterman sums and the spectral large sieve, 2015</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Spanning/MainTerm/GlobalSieve.lean:44</span> 「Related work」：Kloosterman 積分の帰納的なフーリエ変換と、定数または X^ε を失うスペクトル大篩は既知。 <span>原文：Inductive Fourier transforms of Kloosterman integrals and spectral large sieves losing a constant or X^ε are known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>Bluher, Formal groups, elliptic curves, and some theorems of Couveignes, ANTS-III, LNCS 1423 (1998), 3.2 and 6.1 (numbering of arXiv math/9708215)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/CM/FormalGroup/InseparableDegree.lean:25</span> 「Sources」：同種の還元の非分離次数は、次数以下。 <span>原文：Known result: the inseparable degree of the reduction of an isogeny is at most its degree.</span></span></p></li>
+</ul></li>
+<li><p><strong>Böcherer, Siegel modular forms and theta series, 1989</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/OneLift/ComparisonOperator/ProductsSpan.lean:54</span> （文中）：これは basis problem（形式の空間をテータ級数で張る問題：Eichler、Waldspurger、Böcherer）である。安定域のテータ核がすべての形式に届くこと、形式の最大値が尖点を避けること、GL(2) で積が張ることは既知。 <span>原文：It is a basis problem, the spanning of a space of forms by theta series (Eichler, The basis problem for modular forms and the traces of the Hecke operators, 1973; Waldspurger, Engendrement par des séries thêta de certains espaces de formes modulaires, 1978/79; Böcherer, Siegel modular forms and theta series, 1989).</span></span></p></li>
+</ul></li>
+<li><p><strong>Böcherer–Dummigan–Schulze-Pillot, Yoshida lifts and Selmer groups, 2012</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/OneLift/ComparisonOperator/GluingMaps.lean:35</span> 「Related work」：持ち上げとの対が明示的な L 値になる整な形式（引き戻し、シーソー）は、低い階数で既知。 <span>原文：Integral forms pairing with a lift to an explicit L-value (pullback, seesaw) are known in the literature in low rank.</span></span></p></li>
+<li><p><span><span class="src">src/New/OneLift/LiftVolumeHeight.lean:32</span> 「Related work」：持ち上げのノルムを、整な形式と合同の分母で抑えることは、固有形式一つについて既知。 <span>原文：Bounding the norm of a lift by an integral form and a congruence denominator is known in the literature for one eigenform.</span></span></p></li>
+</ul></li>
+<li><p><strong>Böcherer–Schmidt, p-adic measures attached to Siegel modular forms, 2000</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/OneLift/ComparisonOperator/FirstFactors.lean:38</span> 「Related work」：階数 1 の場合（持ち上げは、絶対値の二乗が L 値であるスカラー）、正方形のブロックの上でのひねり、整なテータのデータは既知。 <span>原文：The rank one case (the lift is a scalar of square modulus an L-value), twisting on a square block and integral theta data are known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>Böcherer–Schulze-Pillot, Siegel modular forms and theta series attached to quaternion algebras, 1991</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Determinant/Exchange/ExplicitMatching.lean:42</span> 「Related work」：相補的な空間のテータ積分の間の first term identity と、行列式で与えられる調和多項式は既知。 <span>原文：The first term identity between theta integrals of complementary spaces and the harmonic polynomials given by determinants are known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>S. Böcherer, Über die Fourier-Jacobi-Entwicklung Siegelscher Eisensteinreihen, Math. Z. 183 (1983)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/SiegelWeil/Reproduction.lean:37</span> 「Source」：安定域での basis problem（再生公式として）。 <span>原文：Known result: Basis problem in the stable range, as a reproducing formula.</span></span></p></li>
+</ul></li>
+<li><p><strong>M. Bolognesi, A. Massarenti, Comment. Math. Helv. 91 (2016), Lemma 4.1 (odd type)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Shimura/IntegralModel/UniversalFamily.lean:44</span> 「Source」：アーベル多様体の上の豊富な直線束の切断は、テータ関数で張られる。 <span>原文：Known result: the sections of an ample line bundle on an abelian variety are spanned by theta functions.</span></span></p></li>
+</ul></li>
+<li><p><strong>Bombieri, Counting points on curves over finite fields, Sém. Bourbaki 430, 1973</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Reduction/MainInequality.lean:69</span> 「Earlier bounds for sums over primes by size against divisibility」：素数の上の和を、大きさと可除性の比較で抑える、以前の評価。 <span>原文：Earlier bounds for sums over primes by size against divisibility.</span></span></p></li>
+<li><p><span><span class="src">src/New/UpperBound/ElementaryDivisors/DefectCount.lean:53</span> 「Related work」：interlacing の領域の体積、フロベニウスによる増幅、旗に沿った先頭項による数え上げは既知。 <span>原文：Volumes of interlacing regions, Frobenius amplification and counting by leading terms along flags are known in the literature.</span></span></p></li>
+<li><p><span><span class="src">src/New/UpperBound/ElementaryDivisors/RootLemma.lean:43</span> 「Related work」：対称べきのフロベニウスひねりの上の、ひねった Dickson 形式、Lang 写像による重さの不等式、次数に対する零点の個数の評価は既知。 <span>原文：Twisted Dickson forms on Frobenius twists of symmetric powers, weight inequalities via the Lang map, and the count of zeros against degree are known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>Bombieri–Gubler, Heights in Diophantine Geometry, ch. 1, 2006</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Reduction/Lattices/Heights.lean:18</span> 「Related work」：乗数 H、したがって無限での評価は ι によらないが、y ι はよりうる。だから、素数ごとに別のひねりを使える。 <span>原文：The multiplier H, and so the bound at infinity, does not depend on ι, while y ι may; so each prime may use its own twist.</span></span></p></li>
+</ul></li>
+<li><p><strong>E. Bombieri, J. Vaaler, On Siegel’s lemma, Invent. Math. 73 (1983)</strong> ／ <strong>Bombieri-Vaaler, On Siegel’s lemma, Invent. Math. 73 (1983)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Adelic/Reduction/FiniteVolume.lean:38</span> 「Source」：アデール群の簡約理論（Mahler と Godement のコンパクト性の判定法、有限な余体積）と、Weil の収束の判定法。 <span>原文：Known results: reduction theory for adele groups (the compactness criterion of Mahler and Godement, finite covolume) and Weil’s convergence criterion.</span></span></p></li>
+<li><p><span><span class="src">src/New/Spanning/RemainingTerms/SiegelLemma.lean:31</span> 「Source」：既知：数体の上の Siegel の補題（Bombieri–Vaaler）。安定的に不分岐な CM 体の上の、標準エルミート格子の種の格子について述べる。 <span>原文：Known result: Siegel’s lemma over number fields (Bombieri–Vaaler).</span></span></p></li>
+</ul></li>
+<li><p><strong>A. Borel, Automorphic forms on reductive groups (Park City lectures), IAS/Park City Math. Ser. 12 (2007) 7-39, sections 7.6-7.9 and 8.3-8.4</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Adelic/AutomorphicForms/Cuspidality.lean:51</span> 「Sources」：尖点形式は急減少し、型とレベルを固定したものは有限次元の空間をなす。 <span>原文：Known results: cusp forms decay rapidly, and those of a fixed type and level make up a space of finite dimension.</span></span></p></li>
+</ul></li>
+<li><p><strong>A. Borel, Introduction to automorphic forms, Proc. Sympos. Pure Math. 9 (1966) (Poincaré series)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean:40</span> 「Sources」：二つの既知の理論に属する：ユニタリ群の等方的な旗と、ベッセル部分群に沿ったポアンカレ級数。 <span>原文：The file belongs to two known theories: isotropic flags in unitary groups (see <code>Lib.DiscreteSeries.Bruhat.ComplexPlace</code>), and Poincaré series along a Bessel subgroup with their unfolding, for which it supplies the groups.</span></span></p></li>
+</ul></li>
+<li><p><strong>A. Borel, Some finiteness properties of adele groups over number fields, Publ. IHES 16 (1963), 4.5-5.8</strong> ／ <strong>A. Borel, Some finiteness properties of adele groups over number fields, Publ. IHES 16 (1963)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Adelic/Reduction/FiniteVolume.lean:38</span> 「Source」：アデール群の簡約理論（Mahler と Godement のコンパクト性の判定法、有限な余体積）と、Weil の収束の判定法。 <span>原文：Known results: reduction theory for adele groups (the compactness criterion of Mahler and Godement, finite covolume) and Weil’s convergence criterion.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/Shimura/Uniformisation/AppellHumbert.lean:38</span> 「Source」：Appell–Humbert の定理（PEL アーベル多様体の複素一意化の一段）。 <span>原文：Known result: Appell–Humbert theorem, a step in the complex uniformisation of PEL abelian varieties.</span></span></p></li>
+</ul></li>
+<li><p><strong>Bosch, Güntzer and Remmert, *Non-Archimedean Analysis*</strong> ／ <strong>Bosch, Güntzer, Remmert, Non-Archimedean Analysis</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/General/Algebra/SeriesBounds.lean:36</span> 「Source」：代数閉な付値体の上で、Gauss ノルムは単位多重円板の上の上限ノルムに等しい。 <span>原文：Known result: the Gauss norm equals the supremum norm on the unit polydisc over an algebraically closed valued field.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/General/NumberTheory/GaussValuation.lean:26</span> 「Source」：ℚ̄_ℓ の整な元の上の多項式についての Gauss ノルムと Gauss の補題。 <span>原文：Known result: Gauss norms and Gauss’s lemma for polynomials over the integral elements of ℚ̄_ℓ.</span></span></p></li>
+</ul></li>
+<li><p><strong>S. Bosch, W. Lütkebohmert, M. Raynaud, Néron Models (1990), 1.2/8 and 4.4/1</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Shimura/ArcExtension.lean:42</span> 「Source」：アーベルスキームの準同型と直線束は、生成ファイバーから延びる。 <span>原文：Known result: Homomorphisms and line bundles of abelian schemes extend from the generic fibre.</span></span></p></li>
+</ul></li>
+<li><p><strong>Bost, Algebraic leaves of algebraic foliations over number fields, 2001</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Reduction/Lattices/TwistedLattice.lean:34</span> 「Related work」：行列式についての、大きさ対可除性の評価は既知。 <span>原文：Size-versus-divisibility bounds for a determinant are known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>Boston–Lenstra–Ribet 1991</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/GaloisRep/KillingPolynomials.lean:34</span> 「Related work」：フロベニウスの多項式の関係から、階数 n と特性多項式を得る。 <span>原文：Known result: Rank n and characteristic polynomials from Frobenius polynomial relations.</span></span></p></li>
+</ul></li>
+<li><p><strong>Bourbaki, Algebra II, Chapter IV</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/General/Algebra/SeriesCongruences.lean:26</span> 「Source」：標数 p のべき級数の初等的な事実。 <span>原文：Known result: elementary facts on power series in characteristic <code>p</code>.</span></span></p></li>
+</ul></li>
+<li><p><strong>for the classical form, N. Bourbaki, Intégration VII, 1963</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Adelic/QuotientMeasure/Basic.lean:28</span> 「Source」：商の上の不変積分（Weil の公式）、展開（unfolding）、ユニモジュラー性。 <span>原文：Known result: Invariant integration on a quotient (Weil’s formula), unfolding and unimodularity.</span></span></p></li>
+</ul></li>
+<li><p><strong>L. Breen, Fonctions thêta et théorème du cube, LNM 980 (1983)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Shimura/Uniformisation/AppellHumbert.lean:38</span> 「Source」：Appell–Humbert の定理（PEL アーベル多様体の複素一意化の一段）。 <span>原文：Known result: Appell–Humbert theorem, a step in the complex uniformisation of PEL abelian varieties.</span></span></p></li>
+</ul></li>
+<li><p><strong>O. Brinon, B. Conrad, CMI Summer School notes on p-adic Hodge theory (2009), 2.3.1, 5.2.1, 6.3, 9.1–9.3</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicHodge/Crystalline/Regularity.lean:35</span> 「Source」：潜在的クリスタリン表現、Hodge–Tate 重さ、Weil–Deligne フロベニウス。 <span>原文：Known result: Potentially crystalline representations, Hodge–Tate weights and Weil–Deligne Frobenius.</span></span></p></li>
+</ul></li>
+<li><p><strong>Bruinier–Funke, Injectivity of the Kudla–Millson lift, 2010</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Determinant/Chain/ChainNorms.lean:53</span> 「Related work」：尖点的なテータ持ち上げ一回のノルムと単射性は、Weil の範囲より下でも既知。 <span>原文：The norm and injectivity of a single cuspidal theta lift, also below Weil’s range, are known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>survey of proofs in D. Bump, A. Pekker, Proc. AMS 130 (2002) 3473–3481</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Shimura/ComplexTheta/DimensionFormula.lean:33</span> 「Source」：Frobenius の次元公式と、テータ群の既約性。 <span>原文：Frobenius’ dimension formula and irreducibility of the theta group.</span></span></p></li>
+</ul></li>
+</ul>
+
+<div class="pager"><span><a href="sec-lit.html">← 1 文献の一覧</a></span><span><a href="sec-lit-c.html">1.2 C から D →</a></span></div></main></div></body></html>

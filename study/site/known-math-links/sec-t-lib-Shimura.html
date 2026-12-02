@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.24 Lib/Shimura — 元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</a><ol><li><a href="sec-lit.html" class=""><span class="no">1</span>文献の一覧</a></li><li><a href="sec-topics.html" class=""><span class="no">2</span>主題ごとの一覧</a><ol><li><a href="sec-libnew.html" class=""><span class="no">2.1</span>二つのフォルダ Lib と New：元の版の文書の言い方</a></li><li><a href="sec-t-new-Reduction.html" class=""><span class="no">2.2</span>New/Reduction</a></li><li><a href="sec-t-new-Derivatives.html" class=""><span class="no">2.3</span>New/Derivatives</a></li><li><a href="sec-t-new-UpperBound.html" class=""><span class="no">2.4</span>New/UpperBound</a></li><li><a href="sec-t-new-Spanning.html" class=""><span class="no">2.5</span>New/Spanning</a></li><li><a href="sec-t-new-Determinant.html" class=""><span class="no">2.6</span>New/Determinant</a></li><li><a href="sec-t-new-OneLift.html" class=""><span class="no">2.7</span>New/OneLift</a></li><li><a href="sec-t-new-Congruences.html" class=""><span class="no">2.8</span>New/Congruences</a></li><li><a href="sec-t-new-Appendix.html" class=""><span class="no">2.9</span>New/Appendix</a></li><li><a href="sec-t-lib.html" class=""><span class="no">2.10</span>Lib の全体</a></li><li><a href="sec-t-lib-Adelic.html" class=""><span class="no">2.11</span>Lib/Adelic</a></li><li><a href="sec-t-lib-Analytic.html" class=""><span class="no">2.12</span>Lib/Analytic</a></li><li><a href="sec-t-lib-CM.html" class=""><span class="no">2.13</span>Lib/CM</a></li><li><a href="sec-t-lib-ClassField.html" class=""><span class="no">2.14</span>Lib/ClassField</a></li><li><a href="sec-t-lib-Cohomology.html" class=""><span class="no">2.15</span>Lib/Cohomology</a></li><li><a href="sec-t-lib-Cyclotomic.html" class=""><span class="no">2.16</span>Lib/Cyclotomic</a></li><li><a href="sec-t-lib-DiscreteSeries.html" class=""><span class="no">2.17</span>Lib/DiscreteSeries</a></li><li><a href="sec-t-lib-GLn.html" class=""><span class="no">2.18</span>Lib/GLn</a></li><li><a href="sec-t-lib-GaloisRep.html" class=""><span class="no">2.19</span>Lib/GaloisRep</a></li><li><a href="sec-t-lib-General.html" class=""><span class="no">2.20</span>Lib/General</a></li><li><a href="sec-t-lib-LocalGL.html" class=""><span class="no">2.21</span>Lib/LocalGL</a></li><li><a href="sec-t-lib-PadicComparison.html" class=""><span class="no">2.22</span>Lib/PadicComparison</a></li><li><a href="sec-t-lib-PadicHodge.html" class=""><span class="no">2.23</span>Lib/PadicHodge</a></li><li><a href="sec-t-lib-Shimura.html" class="cur"><span class="no">2.24</span>Lib/Shimura</a></li><li><a href="sec-t-lib-SiegelWeil.html" class=""><span class="no">2.25</span>Lib/SiegelWeil</a></li><li><a href="sec-t-lib-Weil.html" class=""><span class="no">2.26</span>Lib/Weil</a></li><li><a href="sec-kw.html" class=""><span class="no">2.27</span>名前からの索引 (1)：主な語が現れるフォルダ</a></li><li><a href="sec-eponym.html" class=""><span class="no">2.28</span>名前からの索引 (2)：人名の付いた定理・補題・公式</a></li><li><a href="sec-dash.html" class=""><span class="no">2.29</span>名前からの索引 (3)：ダッシュでつないだ人名</a></li></ol></li><li><a href="sec-contrast.html" class=""><span class="no">3</span>「既知」と言っている所と、「ここで足している」と言っている所</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-topics.html">2 主題ごとの一覧</a></div>
+<h2 id="sec:t-lib-Shimura"><span class="secno" data-lv="1">2.24</span> Lib/Shimura</h2>
+<p><span class="anchor"></span></p>
+<p>志村多様体：PEL アーベル多様体、テータ関数によるモジュライ（Mumford）、Appell–Humbert、整な久賀–佐藤模型、Eichler–Shimura の合同関係式、内部形式の間の移送。</p>
+<p>Lean ファイル 43 個。注釈に中身のあるもの 17 個を、表にする。ほかのファイルを指すだけの注釈（「Known; see … for sources.」の形）は 26 個で、表に入れていない。</p>
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 39%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所</th>
+<th style="text-align: left;">原文（冒頭の文）</th>
+<th style="text-align: left;">日本語の一言</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/AbelianScheme/IsogenyFlatness.lean:22</span></td>
+<td style="text-align: left;"><span>Known result: Factorisation through an isogeny, and quasi-finite surjective homomorphisms of abelian schemes are finite flat.</span></td>
+<td style="text-align: left;">同種を通る分解。アーベルスキームの準有限な全射準同型は、有限平坦。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/ArcExtension.lean:42</span></td>
+<td style="text-align: left;"><span>Known result: Homomorphisms and line bundles of abelian schemes extend from the generic fibre.</span></td>
+<td style="text-align: left;">アーベルスキームの準同型と直線束は、生成ファイバーから延びる。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/ComplexTheta/DimensionFormula.lean:33</span></td>
+<td style="text-align: left;"><span>Frobenius’ dimension formula and irreducibility of the theta group.</span></td>
+<td style="text-align: left;">Frobenius の次元公式と、テータ群の既約性。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/CongruenceRelation/EichlerShimura.lean:32</span></td>
+<td style="text-align: left;"><span>Known result: Smooth proper reduction gives unramified ℓ-adic cohomology, and Frobenius relations pass to it.</span></td>
+<td style="text-align: left;">滑らかで固有な還元は、不分岐な ℓ 進コホモロジーを与え、フロベニウスの関係がそこへ移る。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/CongruenceRelation/HeckeNeighbours.lean:36</span></td>
+<td style="text-align: left;"><span>Known result: Pointwise step of the Eichler–Shimura congruence relation for GU(1,n−1) at a split place.</span></td>
+<td style="text-align: left;">分裂素点での、GU(1,n−1) の Eichler–Shimura 合同関係式の、点ごとの段。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/Deformation/TangentBound.lean:40</span></td>
+<td style="text-align: left;"><span>Known result: Deformations of the PEL object have at most n - 1 parameters, where n is the size of the index set <code>D.Index</code>.</span></td>
+<td style="text-align: left;">PEL 対象の変形のパラメータは、高々 n − 1 個。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/Eigenspace.lean:94</span></td>
+<td style="text-align: left;"><span>Known result: Galois representation cut out of cohomology by a Hecke eigensystem, and the Eichler-Shimura relation.</span></td>
+<td style="text-align: left;">ヘッケ固有系がコホモロジーから切り出すガロア表現と、Eichler–Shimura の関係式。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/GoodReduction/MultiplicativeNorm.lean:38</span></td>
+<td style="text-align: left;"><span>Known result: Good reduction of unitary PEL abelian varieties, in analytic form without toric degeneration.</span></td>
+<td style="text-align: left;">ユニタリ PEL アーベル多様体のよい還元（トーラス的退化を使わない、解析的な形）。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/HeckeTower/Model.lean:41</span></td>
+<td style="text-align: left;"><span>Known result: Hecke algebra of a pair acting by correspondences on the base of a tower.</span></td>
+<td style="text-align: left;">対のヘッケ環が、塔の底に対応として作用する。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/IntegralModel/TowerExistence.lean:33</span></td>
+<td style="text-align: left;"><span>Known result: Integral Kuga–Sato models for GU(1,n−1) with level covers and the congruence relation.</span></td>
+<td style="text-align: left;">GU(1,n−1) の整な久賀–佐藤模型（レベルの被覆と合同関係式つき）。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/IntegralModel/UniversalFamily.lean:44</span></td>
+<td style="text-align: left;"><span>Known result: the sections of an ample line bundle on an abelian variety are spanned by theta functions.</span></td>
+<td style="text-align: left;">アーベル多様体の上の豊富な直線束の切断は、テータ関数で張られる。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/ThetaModuli/UniversalFamily.lean:38</span></td>
+<td style="text-align: left;"><span>Known result: Moduli of abelian varieties by theta values via theta-null embedding and universal family.</span></td>
+<td style="text-align: left;">テータ値によるアーベル多様体のモジュライ（テータ零値の埋め込みと普遍族）。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/ThetaNormality/NormalGeneration.lean:39</span></td>
+<td style="text-align: left;"><span>Known result: Schur orthogonality for the theta group of a polarised complex torus.</span></td>
+<td style="text-align: left;">偏極つき複素トーラスのテータ群の Schur 直交性。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/ThetaNormality/RiemannRelation.lean:38</span></td>
+<td style="text-align: left;"><span>Known result: Normal generation of sections on abelian varieties, kept under good reduction. ／ Known result: Riemann’s theta relations.</span></td>
+<td style="text-align: left;">アーベル多様体の上の切断の正規生成（よい還元で保たれる）。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/TraceFormula/MarkedDefiniteSums.lean:34</span></td>
+<td style="text-align: left;"><span>Known result: Simple trace formula on a definite group, with vanishing non-elliptic terms.</span></td>
+<td style="text-align: left;">定符号の群の上の単純跡公式（楕円的でない項は消える）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/Transfer/WeightOccurs.lean:33</span></td>
+<td style="text-align: left;"><span>Known result: Transfer of eigensystems between unitary inner forms differing at a real place.</span></td>
+<td style="text-align: left;">一つの実素点で違うユニタリ内部形式の間の、固有系の移送。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/Uniformisation/AppellHumbert.lean:38</span></td>
+<td style="text-align: left;"><span>Known result: Appell–Humbert theorem, a step in the complex uniformisation of PEL abelian varieties.</span></td>
+<td style="text-align: left;">Appell–Humbert の定理（PEL アーベル多様体の複素一意化の一段）。</td>
+</tr>
+</tbody>
+</table></div>
+
+<div class="pager"><span><a href="sec-t-lib-PadicHodge.html">← 2.23 Lib/PadicHodge</a></span><span><a href="sec-t-lib-SiegelWeil.html">2.25 Lib/SiegelWeil →</a></span></div></main></div></body></html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.14 Lib/ClassField — 元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</a><ol><li><a href="sec-lit.html" class=""><span class="no">1</span>文献の一覧</a></li><li><a href="sec-topics.html" class=""><span class="no">2</span>主題ごとの一覧</a><ol><li><a href="sec-libnew.html" class=""><span class="no">2.1</span>二つのフォルダ Lib と New：元の版の文書の言い方</a></li><li><a href="sec-t-new-Reduction.html" class=""><span class="no">2.2</span>New/Reduction</a></li><li><a href="sec-t-new-Derivatives.html" class=""><span class="no">2.3</span>New/Derivatives</a></li><li><a href="sec-t-new-UpperBound.html" class=""><span class="no">2.4</span>New/UpperBound</a></li><li><a href="sec-t-new-Spanning.html" class=""><span class="no">2.5</span>New/Spanning</a></li><li><a href="sec-t-new-Determinant.html" class=""><span class="no">2.6</span>New/Determinant</a></li><li><a href="sec-t-new-OneLift.html" class=""><span class="no">2.7</span>New/OneLift</a></li><li><a href="sec-t-new-Congruences.html" class=""><span class="no">2.8</span>New/Congruences</a></li><li><a href="sec-t-new-Appendix.html" class=""><span class="no">2.9</span>New/Appendix</a></li><li><a href="sec-t-lib.html" class=""><span class="no">2.10</span>Lib の全体</a></li><li><a href="sec-t-lib-Adelic.html" class=""><span class="no">2.11</span>Lib/Adelic</a></li><li><a href="sec-t-lib-Analytic.html" class=""><span class="no">2.12</span>Lib/Analytic</a></li><li><a href="sec-t-lib-CM.html" class=""><span class="no">2.13</span>Lib/CM</a></li><li><a href="sec-t-lib-ClassField.html" class="cur"><span class="no">2.14</span>Lib/ClassField</a></li><li><a href="sec-t-lib-Cohomology.html" class=""><span class="no">2.15</span>Lib/Cohomology</a></li><li><a href="sec-t-lib-Cyclotomic.html" class=""><span class="no">2.16</span>Lib/Cyclotomic</a></li><li><a href="sec-t-lib-DiscreteSeries.html" class=""><span class="no">2.17</span>Lib/DiscreteSeries</a></li><li><a href="sec-t-lib-GLn.html" class=""><span class="no">2.18</span>Lib/GLn</a></li><li><a href="sec-t-lib-GaloisRep.html" class=""><span class="no">2.19</span>Lib/GaloisRep</a></li><li><a href="sec-t-lib-General.html" class=""><span class="no">2.20</span>Lib/General</a></li><li><a href="sec-t-lib-LocalGL.html" class=""><span class="no">2.21</span>Lib/LocalGL</a></li><li><a href="sec-t-lib-PadicComparison.html" class=""><span class="no">2.22</span>Lib/PadicComparison</a></li><li><a href="sec-t-lib-PadicHodge.html" class=""><span class="no">2.23</span>Lib/PadicHodge</a></li><li><a href="sec-t-lib-Shimura.html" class=""><span class="no">2.24</span>Lib/Shimura</a></li><li><a href="sec-t-lib-SiegelWeil.html" class=""><span class="no">2.25</span>Lib/SiegelWeil</a></li><li><a href="sec-t-lib-Weil.html" class=""><span class="no">2.26</span>Lib/Weil</a></li><li><a href="sec-kw.html" class=""><span class="no">2.27</span>名前からの索引 (1)：主な語が現れるフォルダ</a></li><li><a href="sec-eponym.html" class=""><span class="no">2.28</span>名前からの索引 (2)：人名の付いた定理・補題・公式</a></li><li><a href="sec-dash.html" class=""><span class="no">2.29</span>名前からの索引 (3)：ダッシュでつないだ人名</a></li></ol></li><li><a href="sec-contrast.html" class=""><span class="no">3</span>「既知」と言っている所と、「ここで足している」と言っている所</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-topics.html">2 主題ごとの一覧</a></div>
+<h2 id="sec:t-lib-ClassField"><span class="secno" data-lv="1">2.14</span> Lib/ClassField</h2>
+<p><span class="anchor"></span></p>
+<p>類体論（局所・大域）、ガロアコホモロジー、Chebotarev、Grunwald–Wang、A₀ 型のヘッケ指標とその ℓ 進 avatar、ヘッケ L 関数、局所 Tate 双対性、Greenberg–Wiles の公式。</p>
+<p>Lean ファイル 42 個。注釈に中身のあるもの 14 個を、表にする。ほかのファイルを指すだけの注釈（「Known; see … for sources.」の形）は 28 個で、表に入れていない。</p>
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 39%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所</th>
+<th style="text-align: left;">原文（冒頭の文）</th>
+<th style="text-align: left;">日本語の一言</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/Avatar/LocalGlobalCompatibility.lean:27</span></td>
+<td style="text-align: left;"><span>Known result: the existence of the ℓ-adic avatar of an algebraic Hecke character and its local behaviour.</span></td>
+<td style="text-align: left;">代数的ヘッケ指標の ℓ 進 avatar の存在と、その局所的な振る舞い。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/GaloisCohomology/KummerCyclicClasses.lean:51</span></td>
+<td style="text-align: left;"><span>Known result: the parts of Galois cohomology in degrees ≤ 2 listed above, namely cup products, Hilbert 90, Kummer cocycles and the symbols of cyclic extensions.</span></td>
+<td style="text-align: left;">次数 2 以下のガロアコホモロジー：カップ積、Hilbert 90、Kummer コサイクル、巡回拡大の記号。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/Global/AlbertBrauerHasseNoether.lean:39</span></td>
+<td style="text-align: left;"><span>Known result: Global class field theory, comprising Albert–Brauer–Hasse–Noether, reciprocity, existence and norms.</span></td>
+<td style="text-align: left;">大域類体論（Albert–Brauer–Hasse–Noether、相互法則、存在定理、ノルム）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/Global/CMSplittingCharacters.lean:38</span></td>
+<td style="text-align: left;"><span>Known result: Type A₀ Hecke characters and extension of a CM field’s quadratic character.</span></td>
+<td style="text-align: left;">A₀ 型のヘッケ指標と、CM 体の二次指標の延長。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/Global/Chebotarev.lean:15</span></td>
+<td style="text-align: left;"><span>Known result: Chebotarev’s density theorem, existence form.</span></td>
+<td style="text-align: left;">Chebotarev の密度定理（存在の形）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/GreenbergWiles/CocycleCounts.lean:34</span></td>
+<td style="text-align: left;"><span>An upper bound of the kind the Greenberg–Wiles formula gives when the dual Selmer group vanishes; the hypothesis on the Frobenii <code>s.φ i</code> takes the place of that vanishing.</span></td>
+<td style="text-align: left;">双対セルマー群が消えるときに Greenberg–Wiles の公式が与える種類の上界。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/GreenbergWiles/Relations.lean:32</span></td>
+<td style="text-align: left;"><span>Part of a known result: Greenberg–Wiles formula, as a lower bound for the dual side.</span></td>
+<td style="text-align: left;">既知の結果の一部：Greenberg–Wiles の公式（双対の側の下界として）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/Grunwald.lean:55</span></td>
+<td style="text-align: left;"><span>Known result: Grunwald–Wang theorem in prime exponent.</span></td>
+<td style="text-align: left;">素数の指数での Grunwald–Wang の定理。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/HeckeCharacter/AlgebraicValues.lean:39</span></td>
+<td style="text-align: left;"><span>Known result: the values of characters of type A₀.</span></td>
+<td style="text-align: left;">A₀ 型の指標の値。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/HeckeCharacter/SplittingCharacters.lean:14</span></td>
+<td style="text-align: left;"><span>Known result: splitting characters of a CM extension, described through Hilbert’s Theorem 90.</span></td>
+<td style="text-align: left;">CM 拡大の分裂指標（Hilbert の定理 90 を通して記述）。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/HeckeL/ContinuationAtOne.lean:42</span></td>
+<td style="text-align: left;"><span>Known result: Hecke L-functions with Euler product, continuation to s = 1, non-vanishing and prime densities.</span></td>
+<td style="text-align: left;">ヘッケ L 関数：オイラー積、s = 1 への接続、非消滅、素数の密度。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/Local/ArtinMap.lean:49</span></td>
+<td style="text-align: left;"><span>Known result: Local class field theory, with Brauer invariant, Artin map, norms and tame symbol.</span></td>
+<td style="text-align: left;">局所類体論（Brauer 不変量、Artin 写像、ノルム、tame 記号）。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/LocalDuality/CrystallineDuality.lean:46</span></td>
+<td style="text-align: left;"><span>Known result: Local Tate duality in degree 1 as an upper bound for orthogonal cocycle groups.</span></td>
+<td style="text-align: left;">次数 1 の局所 Tate 双対性（直交するコサイクル群の上界として）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/Places/LocalFields.lean:41</span></td>
+<td style="text-align: left;"><span>Known result: Hilbert ramification theory for infinite Galois extensions, here for local fields.</span></td>
+<td style="text-align: left;">無限次ガロア拡大の Hilbert の分岐理論（局所体について）。</td>
+</tr>
+</tbody>
+</table></div>
+
+<div class="pager"><span><a href="sec-t-lib-CM.html">← 2.13 Lib/CM</a></span><span><a href="sec-t-lib-Cohomology.html">2.15 Lib/Cohomology →</a></span></div></main></div></body></html>

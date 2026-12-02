@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.8 New/Congruences：Lower bound: congruences — 元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</a><ol><li><a href="sec-lit.html" class=""><span class="no">1</span>文献の一覧</a></li><li><a href="sec-topics.html" class=""><span class="no">2</span>主題ごとの一覧</a></li><li><a href="sec-contrast.html" class=""><span class="no">3</span>「既知」と言っている所と、「ここで足している」と言っている所</a><ol><li><a href="sec-c-how.html" class=""><span class="no">3.1</span>読み方</a></li><li><a href="sec-c-Reduction.html" class=""><span class="no">3.2</span>New/Reduction：The theorem and its reduction</a></li><li><a href="sec-c-Derivatives.html" class=""><span class="no">3.3</span>New/Derivatives：Derivatives of theta functions</a></li><li><a href="sec-c-UpperBound.html" class=""><span class="no">3.4</span>New/UpperBound：Upper bound: a composite lift</a></li><li><a href="sec-c-Spanning.html" class=""><span class="no">3.5</span>New/Spanning：Spanning: a second moment</a></li><li><a href="sec-c-Determinant.html" class=""><span class="no">3.6</span>New/Determinant：Lower bound: the determinant</a></li><li><a href="sec-c-OneLift.html" class=""><span class="no">3.7</span>New/OneLift：Lower bound: one lift</a></li><li><a href="sec-c-Congruences.html" class="cur"><span class="no">3.8</span>New/Congruences：Lower bound: congruences</a></li><li><a href="sec-c-Appendix.html" class=""><span class="no">3.9</span>New/Appendix：Supplement</a></li><li><a href="sec-c-Main.html" class=""><span class="no">3.10</span>New/Main.lean（New の直下）</a></li></ol></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-contrast.html">3 「既知」と言っている所と、「ここで足している」と言っている所</a></div>
+<h2 id="sec:c-Congruences"><span class="secno" data-lv="1">3.8</span> New/Congruences：Lower bound: congruences</h2>
+<p><span class="anchor"></span></p>
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 33%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所と、挙げている文献</th>
+<th style="text-align: left;">既知と言っている所</th>
+<th style="text-align: left;">ここで足していると言っている所</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><p><span class="src">src/New/Congruences/FirstOrder/AuxiliaryPrimeTie.lean:44</span></p>
+<p><span>関連研究：Wiles；Lecouturier；Dotto–Thorne</span></p></td>
+<td style="text-align: left;"><p>補助の tame なレベルと、ダイヤモンド作用素についての一階の微分は、別の設定で文献に現れる。</p>
+<p><span>Auxiliary tame level and first-order derivatives in diamond operators occur in the literature in other settings.</span></p></td>
+<td style="text-align: left;"><p>深い補助レベルから元のレベルへのノルム写像を、素点ごとに一つのパラメータ（tame な惰性とフロベニウスを結ぶ）で変形する。Ribet のヘッケ元の最高次の係数が、持ち上げへの射影の分母を、既知の因子を除いて払う。偶の類の位数は評価に入らない。</p>
+<p><span>The norm map from one deep auxiliary level to the base level is deformed in parameters, one per place, that tie tame inertia to Frobenius. The top coefficient of Ribet’s Hecke element, a polynomial in these parameters, clears the denominator of the projection to lifts up to a known factor; the orders of the even classes do not enter the bound.</span></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><span class="src">src/New/Congruences/FirstOrder/AuxiliaryPrimeTie.lean:44</span></p>
+<p><span>関連研究：Tadić；Casselman；Clozel–Harris–Taylor</span></p></td>
+<td style="text-align: left;"><p>文献では、鎖の補題は、球ユニタリ双対と Jacquet 加群から従う。</p>
+<p><span>In the literature the chain lemma follows from the spherical unitary dual and Jacquet modules.</span></p></td>
+<td style="text-align: left;"><p>適当なフロベニウス元で、弱い持ち上げのヘッケ多項式は、根の完全な鎖と、正規化すれば整な因子との積。鎖の補題と合わせて、足した素点ごとに、惰性とフロベニウスの結び付きが成り立ち、弱い持ち上げを動かさない、整な作用素を得る。</p>
+<p><span>At a suitable Frobenius element, the Hecke polynomial of a weak lift is a full chain of roots times a factor that is integral once normalised. With the chain lemma this gives, at each added place, an integral operator on forms under which the tie of inertia to Frobenius holds and weak lifts do not move.</span></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><span class="src">src/New/Congruences/FirstOrder/DenominatorBound.lean:42</span></p>
+<p><span>関連研究：Dasgupta–Kakde–Silliman–Wang；Dotto–Thorne；Martin–Wakatsuki</span></p></td>
+<td style="text-align: left;"><p>Ribet 型の評価、剰余的に可約な場合の Taylor–Wiles 素数、質量公式の場合は、挙げた文献で扱われている。</p>
+<p><span>Ribet-type bounds, Taylor–Wiles primes in the residually reducible case and the mass formula case are treated in the following works.</span></p></td>
+<td style="text-align: left;"><p>セルマー群の短いひねりについて、ℓ 進付値が有界な作用素が、偽の持ち上げに直交する整な形式の上で、テータ持ち上げへの射影の分母を払う。評価が数えるのは、局所の損失、類数、レベル、奇の類、指標の間の合同。偶の類の位数（Vandiver 予想のある所）は入らない。</p>
+<p><span>For a twist with short Selmer groups, an operator of bounded ℓ-adic valuation clears the denominator of the projection to theta lifts on integral forms orthogonal to the false lifts. The bound counts local losses, class number, level, odd classes and congruences between the characters; the orders of the even classes, where Vandiver’s conjecture lives, do not enter.</span></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><span class="src">src/New/Congruences/FirstOrder/RibetElement.lean:47</span></p>
+<p><span>関連研究：Dasgupta–Kakde–Silliman–Wang；Bellaïche–Chenevier；Urban</span></p></td>
+<td style="text-align: left;"><p>Ribet の方法の Fitting イデアルの形は、任意の階数で直和因子が相異なる場合と、階数 2 で指標が合同な場合に既知。</p>
+<p><span>Fitting-ideal forms of Ribet’s method are known for distinct summands in any rank and for congruent characters in rank 2.</span></p></td>
+<td style="text-align: left;"><p>任意の階数での Ribet の方法（合同な直和因子と、結ばれた素数つき）が、結び付きのパラメータの多項式であるヘッケ元を与え、それが結び付きを法としてすべての行列式 det(1 − u g) を消す。持ち上げの上では、全パラメータの積を真に割る項が無く、その積の係数の付値は有界。偶の類の位数は入らない。</p>
+<p><span>Ribet’s method in any rank, with congruent summands and tied primes, gives a Hecke element, polynomial in the tie parameters, that kills all determinants det (1 - u g) modulo the ties. On lifts it has no term properly dividing the product of all parameters, and the coefficient of that product has bounded valuation; the orders of the even classes do not enter.</span></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><span class="src">src/New/Congruences/FirstOrder/TraceRelations.lean:46</span></p>
+<p><span>関連研究：Sweeting；Chang–Diamond；T. Liu</span></p></td>
+<td style="text-align: left;"><p>ねじれのクリスタリン類が、クリスタリン類の還元から、有界な欠損（重さが小さければ消える）だけずれうることは既知。</p>
+<p><span>It is known that torsion crystalline classes can miss reductions of crystalline ones by a bounded defect that vanishes for small weights.</span></p></td>
+<td style="text-align: left;"><p>Ribet の方法が持ち上げのガロア表現の直和因子に作るねじれコサイクルは、クリスタリンなものの還元とは限らない。局所双対性と ℓ についての場合分けで、クリスタリン条件からの距離の総和を、明示的に抑える。</p>
+<p><span>The torsion cocycles that Ribet’s method produces in the summands of a lift’s Galois representation need not reduce from crystalline ones. Local duality and a case analysis on ℓ bound their total distance from the crystalline condition, over all summands and places above ℓ, by an explicit bound.</span></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><span class="src">src/New/Congruences/FirstOrder/TrianglePrimes.lean:56</span></p>
+<p><span>関連研究：Gras–Munnier；Hajir–Maire–Ramakrishna；Taylor–Wiles；Darmon–Diamond–Taylor；Dotto–Thorne</span></p></td>
+<td style="text-align: left;"><p>単数の Kummer 体のフロベニウスが支配する tame な分岐と、各レベルでの素数の帰納的な選び方は既知。</p>
+<p><span>Tame ramification governed by Frobenius in the Kummer field of units and the inductive choice of primes at every level are known.</span></p></td>
+<td style="text-align: left;"><p>Taylor–Wiles 素数を、ℓ べきの各レベルで同じ個数、三角の形に選ぶ。実部分体の上での数え上げ（Tate ひねりの偶の類の相互法則を与える）による。新しいフロベニウスは、前の Kummer 写像を消し、新しいものは消さない。偶の類の評価は要らない。小さい ℓ では、ひねりの間の合同が、素数ごとに ℓ のべきの損になる。</p>
+<p><span>Taylor–Wiles primes, equally many at every ℓ-power level, are chosen in triangular form by means of a count over the real subfield, which gives reciprocity laws for even classes in Tate twists. Each new Frobenius kills the earlier Kummer maps but not the new one, and their reciprocity laws remove the even classes. No bound for the even classes is needed; for small ℓ congruences between the twists cost a power of ℓ for each prime.</span></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><span class="src">src/New/Congruences/FitTwistsExist.lean:34</span></p>
+<p><span>関連研究：Prasanna；Klosin；Mazur–Rubin</span></p></td>
+<td style="text-align: left;"><p>持ち上げへの射影の分母がセルマー類を与えること、ひねりがセルマー階数を下げることは既知。</p>
+<p><span>It is known that denominators of projections to lifts give Selmer classes and that twisting lowers Selmer ranks.</span></p></td>
+<td style="text-align: left;"><p>各素数 ℓ と、ℂ と ℚ_ℓ の代数閉包の同一視ごとに、最初の m 個のべきが合同を少ししか持たないひねりがある。それらについて、テータ持ち上げへの射影の分母と、ヘッケ値の比の可除性を全 ℓ で足すと、高さが許す範囲に収まる。</p>
+<p><span>For each prime ℓ and each identification of the complex numbers with the algebraic closure of the ℓ-adic numbers, there is a twist whose first m powers have few congruences. For these twists, the denominators of projections to theta lifts and the divisibility of ratios of Hecke values sum over all ℓ to a total that the heights afford.</span></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><span class="src">src/New/Congruences/GaloisRepresentations/RowsFromEigensystems.lean:40</span></p>
+<p><span>関連研究：Rallis；Khare–Larsen–Savin；Arias-de-Reyna–Dieulefait–Shin–Wiese</span></p></td>
+<td style="text-align: left;"><p>この形は、不分岐のテータ対応から従う。</p>
+<p><span>This shape follows from the unramified theta correspondence.</span></p></td>
+<td style="text-align: left;"><p>テータ持ち上げの空間の各固有形式のガロア表現は、ひねったブロックのトレース（ひねりによらない）と、円分指標の逆のべきの並びの和をトレースに持つ。</p>
+<p><span>The Galois representation of each eigenform in a space of theta lifts has the trace of a twisted block, which does not depend on the twist, plus a string of powers of the inverse cyclotomic character.</span></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><span class="src">src/New/Congruences/Lifting/CupOrthogonalityBounds.lean:40</span></p>
+<p><span>関連研究：Iovita–Marmora；Nekovář；Le–Le Hung–Levin–Morra</span></p></td>
+<td style="text-align: left;"><p>小さい分岐、tame な潜在的 Barsotti–Tate の場合、一般的な tame 型の降下データつき Kisin 加群は、文献で扱われている。</p>
+<p><span>Small ramification, the tame potentially Barsotti–Tate case and Kisin modules with descent data for generic tame types are treated in the literature.</span></p></td>
+<td style="text-align: left;"><p>ℚ_p の上で、tame な惰性型を持つ潜在的にクリスタリンな格子（重さは p に比べて小さい二つの窓）について、p のべきを掛けると、Bloch–Kato 類と、合同な双対格子の類とのカップ積が 0 になる。指数は、型と窓の大きさによるが、分岐指数によらない。</p>
+<p><span>Over Q_p, take potentially crystalline lattices of tame inertial type with weights in two windows small against p. For these, a power of p makes Bloch–Kato classes cup to zero with those of congruent dual lattices. The exponent, used in the Selmer bound, depends on the sizes of the types and windows but not on the ramification index.</span></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><span class="src">src/New/Congruences/Lifting/CupOrthogonalityBounds.lean:40</span></p>
+<p><span>関連研究：Iovita–Marmora；Čoupek–Gazaki–Marmora；Gao–Liu</span></p></td>
+<td style="text-align: left;"><p>重さが p−1 未満なら損失が無いこと、符号が一つの重さでの Breuil–Kisin の完全列、p を法とする重さによるねじれの位置は既知。</p>
+<p><span>No loss for weights below p−1, exact Breuil–Kisin sequences for weights of one sign, and torsion located by weights modulo p are known in the literature.</span></p></td>
+<td style="text-align: left;"><p>p ≥ 5 の不分岐な p 進体の上で、クリスタリン類を、合同な双対格子とのカップ積が 0 のもので割った商の長さを抑える（低い重さごとに O(1 + 大きい重さ/p)、など）。小さい負の重さが無ければ長さ 0。セルマーの評価の、p の上での損失を抑える。</p>
+<p><span>Work over unramified p-adic fields with p ≥ 5, where p divides no non-zero integer near 0 or the large weights. There, crystalline classes modulo those cupping to zero with congruent dual lattices have length O(1 + large weight/p) per low weight plus O(rank × (window width + 1)), times the residue degree and the length of O/p, and zero length absent small negative weights. This bounds the loss above p in the Selmer bound.</span></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><span class="src">src/New/Congruences/Lifting/CutExponentBounds.lean:55</span></p>
+<p><span>関連研究：Gao–Liu；Iovita–Marmora；Y. Min</span></p></td>
+<td style="text-align: left;"><p>重さが小さい場合と、Sen 作用素による、階数によらない階乗型のねじれの評価は既知。</p>
+<p><span>The case of small weights and a rank-free factorial torsion bound by Sen operators are known in the literature.</span></p></td>
+<td style="text-align: left;"><p>重さが 0 の近くと大きい重さの近くの短い窓にあるクリスタリン格子について（三つの場合）、階数によらない明示的な p のべきを掛けると、クリスタリン類と合同な双対格子の類とのカップ積が 0 になる。セルマーの評価の、p の上の素点での損失を抑える。</p>
+<p><span>Take crystalline lattices with weights in short windows near 0 and near large weights, in the cases of no small negative weight, two sizes, or sparse large weights. For these, an explicit power of p, independent of the rank, makes crystalline classes cup to zero with those of congruent dual lattices. This bounds the loss at the places above p in the Selmer bound.</span></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><span class="src">src/New/Congruences/Lifting/SafeMoves.lean:39</span></p>
+<p><span>関連研究：Čoupek–Gazaki–Marmora；Gao–Liu；Chang–Diamond</span></p></td>
+<td style="text-align: left;"><p>符号が一つの重さでの余核の消滅、Ext によるカップ積、Sen 作用素によるねじれの評価は既知。</p>
+<p><span>Zero cokernel for weights of one sign, cup products via Ext and torsion bounds by Sen operators are known in the literature.</span></p></td>
+<td style="text-align: left;"><p>p と Eisenstein 多項式の明示的なべきが、クリスタリンな拡大の上で Kisin 加群の余核を消す。ガロア作用素で、分かった費用で可除性を買う。フロベニウス軌道に沿った歩みで、クリスタリン類のカップ積を p のべきを除いて消す。</p>
+<p><span>Explicit powers of p and of the Eisenstein polynomial kill cokernels of Kisin modules on crystalline extensions, and Galois operators buy divisibility at known cost. A walk along Frobenius orbits makes cup products of crystalline classes vanish up to powers of p, and these tools bound the loss above p in the Selmer bound.</span></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><span class="src">src/New/Congruences/Selmer/Descent.lean:46</span></p>
+<p><span>関連研究：Fakhruddin–Khare–Patrikis；Mazur–Rubin；Darmon–Diamond–Taylor</span></p></td>
+<td style="text-align: left;"><p>フロベニウスが自明な Chebotarev 素数に新しい局所条件を置いて、ℓ^n を法とするセルマー群を下げることは既知。</p>
+<p><span>Lowering Selmer groups mod ℓ^n by new local conditions at Chebotarev primes with trivial Frobenius is known in the literature.</span></p></td>
+<td style="text-align: left;">（結果の説明は無い。既知の事実と関連研究だけ）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><span class="src">src/New/Congruences/Selmer/RootsOfUnity.lean:21</span></p>
+<p><span>関連研究：Kriz–Nordentoft；Serban；Kurihara</span></p></td>
+<td style="text-align: left;"><p>一つの元について、ある ℓ べきの 1 の根での、次数によらない評価は既知。</p>
+<p><span>A degree-free bound at some <code>ℓ</code>-power root of unity for one element is known in the literature.</span></p></td>
+<td style="text-align: left;"><p>任意の次数の有限個の整係数多項式が、付値が正の与えられた点で少ししか割れないなら、ℓ べき位数の 1 の根 ζ による一つの組 ζ − 1 でもそうである。</p>
+<p><span>Finitely many integral polynomials of any degree that are little divisible at given points of positive valuation remain so at a single tuple of <code>ζ - 1</code>, with <code>ζ</code> roots of unity of <code>ℓ</code>-power order.</span></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><span class="src">src/New/Congruences/Selmer/TwistingTheorem.lean:33</span></p>
+<p><span>関連研究：Mazur–Rubin；Kriz–Nordentoft；Hida</span></p></td>
+<td style="text-align: left;"><p>新しい素数での ℓ べき位数のひねりで、セルマー群を消す、あるいは L 値をほとんど割れないままに保つものは既知。</p>
+<p><span>Twists of ℓ-power order at new primes that kill a Selmer group or keep L-values barely divisible are known in the literature.</span></p></td>
+<td style="text-align: left;"><p>持ち上げのガロア表現の有限個の主な直和因子について、新しい素数で分岐する有限位数の反円分的なひねり一つが、その最初の m 個のべきのそれぞれで、すべてのセルマー群を短くし、ひねった／ひねらないヘッケ値の比を ℓ でほとんど割れなくする。これが合同を制限する。</p>
+<p><span>For finitely many main summands of Galois representations of lifts, one finite-order anticyclotomic twist ramified at new primes makes, for each of its first m powers, all Selmer groups short and the ratios of twisted to untwisted Hecke values barely divisible by ℓ. This limits congruences.</span></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>このフォルダの中で、内容を既知・出典つきと書いている所</strong>（原文は、節の全文）：</p>
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 43%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所</th>
+<th style="text-align: left;">原文</th>
+<th style="text-align: left;">日本語の一言</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/New/Congruences/Selmer/ClassSums.lean:40</span></td>
+<td style="text-align: left;"><span>Known result: Integral group-ring elements interpolating twisted Hecke L-values, with norm relations. The form proved here concerns tame anticyclotomic twists of a fixed modulus, and the elements are integral at every prime away from it at once. At integers from 2 on, the element is the squared norm of a theta lift from U(1); at 1 it is a theta period on U(2) times its conjugate and gives the squared value. Adding a place multiplies the element by Euler factors. Source: N. Katz, p-adic L-functions for CM fields, Invent. Math. 49 (1978); construction as theta elements: Bertolini, Darmon, Invent. Math. 126 (1996), adelic form Chida, Hsieh, J. reine angew. Math. 741 (2018); Euler factor: Tamagawa, Ann. of Math. 77 (1963).</span></td>
+<td style="text-align: left;">既知：ひねったヘッケ L 値を補間する、整な群環の元（ノルム関係つき）。ここの形は、法を固定した tame な反円分的ひねりについてで、法の外のすべての素数で同時に整。2 以上の整数では U(1) からのテータ持ち上げのノルムの二乗、1 では U(2) の上のテータ周期とその共役の積。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/New/Congruences/Selmer/SelmerData.lean:34</span></td>
+<td style="text-align: left;"><span>Known result: Sah’s lemma, by which cocycles vanishing at an element that acts by a scalar <code>ζ</code> with <code>ζ - 1</code> a unit are detected on commutators. See <code>New.Congruences.Selmer.Descent</code> for related work.</span></td>
+<td style="text-align: left;">既知：Sah の補題（スカラー ζ で作用し ζ − 1 が単数である元で消えるコサイクルは、交換子で検出される）。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ほかのファイルを指すだけの注釈</strong>：25 個。指し先（括弧の中は、指しているファイルの数）：<code>New.Congruences.Selmer.TwistingTheorem</code>（7）、<code>New.Congruences.FirstOrder.RibetElement</code>（4）、<code>New.Congruences.Lifting.SafeMoves</code>（3）、<code>New.Congruences.Lifting.CupOrthogonalityBounds</code>（3）、<code>New.Congruences.GaloisRepresentations.RowsFromEigensystems</code>（2）、<code>Lib.PadicHodge.Kisin.PeriodMatrixFrame</code>（2）、<code>New.Congruences.Lifting.CutExponentBounds</code>（2）、<code>Lib.PadicHodge.BlochKato</code>（2）、<code>New.Congruences.Selmer.Descent</code>（2）、<code>New.Congruences.FirstOrder.AuxiliaryPrimeTie</code>（1）、<code>Lib.GaloisRep.Main.OddRank</code>（1）、<code>Lib.PadicHodge.Crystalline.Regularity</code>（1）、<code>Lib.ClassField.Avatar.LocalGlobalCompatibility</code>（1）、<code>New.Congruences.Lifting.FewLowJumps</code>（1）、<code>Lib.ClassField.Places.LocalFields</code>（1）、<code>New.Congruences.LocalLoss.CrystallineDefect</code>（1）。</p>
+
+<div class="pager"><span><a href="sec-c-OneLift.html">← 3.7 New/OneLift：Lower bound: one lift</a></span><span><a href="sec-c-Appendix.html">3.9 New/Appendix：Supplement →</a></span></div></main></div></body></html>

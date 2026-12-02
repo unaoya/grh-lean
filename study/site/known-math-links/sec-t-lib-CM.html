@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.13 Lib/CM — 元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</a><ol><li><a href="sec-lit.html" class=""><span class="no">1</span>文献の一覧</a></li><li><a href="sec-topics.html" class=""><span class="no">2</span>主題ごとの一覧</a><ol><li><a href="sec-libnew.html" class=""><span class="no">2.1</span>二つのフォルダ Lib と New：元の版の文書の言い方</a></li><li><a href="sec-t-new-Reduction.html" class=""><span class="no">2.2</span>New/Reduction</a></li><li><a href="sec-t-new-Derivatives.html" class=""><span class="no">2.3</span>New/Derivatives</a></li><li><a href="sec-t-new-UpperBound.html" class=""><span class="no">2.4</span>New/UpperBound</a></li><li><a href="sec-t-new-Spanning.html" class=""><span class="no">2.5</span>New/Spanning</a></li><li><a href="sec-t-new-Determinant.html" class=""><span class="no">2.6</span>New/Determinant</a></li><li><a href="sec-t-new-OneLift.html" class=""><span class="no">2.7</span>New/OneLift</a></li><li><a href="sec-t-new-Congruences.html" class=""><span class="no">2.8</span>New/Congruences</a></li><li><a href="sec-t-new-Appendix.html" class=""><span class="no">2.9</span>New/Appendix</a></li><li><a href="sec-t-lib.html" class=""><span class="no">2.10</span>Lib の全体</a></li><li><a href="sec-t-lib-Adelic.html" class=""><span class="no">2.11</span>Lib/Adelic</a></li><li><a href="sec-t-lib-Analytic.html" class=""><span class="no">2.12</span>Lib/Analytic</a></li><li><a href="sec-t-lib-CM.html" class="cur"><span class="no">2.13</span>Lib/CM</a></li><li><a href="sec-t-lib-ClassField.html" class=""><span class="no">2.14</span>Lib/ClassField</a></li><li><a href="sec-t-lib-Cohomology.html" class=""><span class="no">2.15</span>Lib/Cohomology</a></li><li><a href="sec-t-lib-Cyclotomic.html" class=""><span class="no">2.16</span>Lib/Cyclotomic</a></li><li><a href="sec-t-lib-DiscreteSeries.html" class=""><span class="no">2.17</span>Lib/DiscreteSeries</a></li><li><a href="sec-t-lib-GLn.html" class=""><span class="no">2.18</span>Lib/GLn</a></li><li><a href="sec-t-lib-GaloisRep.html" class=""><span class="no">2.19</span>Lib/GaloisRep</a></li><li><a href="sec-t-lib-General.html" class=""><span class="no">2.20</span>Lib/General</a></li><li><a href="sec-t-lib-LocalGL.html" class=""><span class="no">2.21</span>Lib/LocalGL</a></li><li><a href="sec-t-lib-PadicComparison.html" class=""><span class="no">2.22</span>Lib/PadicComparison</a></li><li><a href="sec-t-lib-PadicHodge.html" class=""><span class="no">2.23</span>Lib/PadicHodge</a></li><li><a href="sec-t-lib-Shimura.html" class=""><span class="no">2.24</span>Lib/Shimura</a></li><li><a href="sec-t-lib-SiegelWeil.html" class=""><span class="no">2.25</span>Lib/SiegelWeil</a></li><li><a href="sec-t-lib-Weil.html" class=""><span class="no">2.26</span>Lib/Weil</a></li><li><a href="sec-kw.html" class=""><span class="no">2.27</span>名前からの索引 (1)：主な語が現れるフォルダ</a></li><li><a href="sec-eponym.html" class=""><span class="no">2.28</span>名前からの索引 (2)：人名の付いた定理・補題・公式</a></li><li><a href="sec-dash.html" class=""><span class="no">2.29</span>名前からの索引 (3)：ダッシュでつないだ人名</a></li></ol></li><li><a href="sec-contrast.html" class=""><span class="no">3</span>「既知」と言っている所と、「ここで足している」と言っている所</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-topics.html">2 主題ごとの一覧</a></div>
+<h2 id="sec:t-lib-CM"><span class="secno" data-lv="1">2.13</span> Lib/CM</h2>
+<p><span class="anchor"></span></p>
+<p>虚数乗法：CM 楕円曲線、形式群（Lubin–Tate）、テータ関数・シグマ関数の整性、Weber 不変量、Kronecker の極限公式、Chowla–Selberg の公式。</p>
+<p>Lean ファイル 16 個。注釈に中身のあるもの 16 個を、表にする。ほかのファイルを指すだけの注釈（「Known; see … for sources.」の形）は 0 個で、表に入れていない。</p>
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 39%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所</th>
+<th style="text-align: left;">原文（冒頭の文）</th>
+<th style="text-align: left;">日本語の一言</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/CM/ChowlaSelberg.lean:40</span></td>
+<td style="text-align: left;"><span>Known result: The class number of an imaginary quadratic field of prime discriminant is odd. ／ Known result: The Dedekind zeta function of a quadratic field is the product of the Riemann zeta function and the L-function of its character, and the sum of the zeta functions of its ideal classes. ／ Known result: The formula of Lerch and of Chowla and Selberg for the geometric mean of area · |disc|^(1/6) over the ideal classes (<code>New.CMLattice.sum_kronecker_terms</code>). ／ Known result: The main theorem of complex multiplication for elliptic curves, without the reciprocity law.</span></td>
+<td style="text-align: left;">判別式が素数の虚二次体の類数は奇数。二次体の Dedekind ゼータ関数の分解。Lerch と Chowla–Selberg の公式。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/CM/ConjugateCurve.lean:43</span></td>
+<td style="text-align: left;"><span>Part of a known result: Main theorem of complex multiplication for elliptic curves, soft form.</span></td>
+<td style="text-align: left;">既知の結果の一部：楕円曲線の虚数乗法の主定理（弱い形）。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/CM/FiniteLattices.lean:26</span></td>
+<td style="text-align: left;"><span>Known result: lattices with complex multiplication by <code>𝓞_K</code> up to homothety correspond to the ideal classes.</span></td>
+<td style="text-align: left;">O_K による虚数乗法を持つ格子（相似を除く）は、イデアル類に対応する。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/CM/FormalGroup/FormalParameter.lean:29</span></td>
+<td style="text-align: left;"><span>Known result: multiplication by <code>π_p</code> on the formal group of a curve with complex multiplication is an endomorphism in the sense of Lubin and Tate.</span></td>
+<td style="text-align: left;">CM 曲線の形式群の上で、π_p 倍は Lubin と Tate の意味の自己準同型。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/CM/FormalGroup/InseparableDegree.lean:25</span></td>
+<td style="text-align: left;"><span>Known result: the inseparable degree of the reduction of an isogeny is at most its degree.</span></td>
+<td style="text-align: left;">同種の還元の非分離次数は、次数以下。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/CM/FormalGroup/IntegralParameter.lean:41</span></td>
+<td style="text-align: left;"><span>Known result: elementary facts on power series; the induction is that of the functional equation of a Lubin–Tate group.</span></td>
+<td style="text-align: left;">べき級数の初等的な事実。帰納法は Lubin–Tate 群の関数等式のもの。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/CM/FormalGroup/PrimeNotation.lean:36</span></td>
+<td style="text-align: left;"><span>Known result: decomposition of primes in <code>ℚ(√-d)</code> and elements of prime-power norm at split primes.</span></td>
+<td style="text-align: left;">ℚ(√−d) での素数の分解と、分裂素数でのノルムが素数べきの元。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/CM/GoodReduction.lean:36</span></td>
+<td style="text-align: left;"><span>Known result: lattices stable under <code>𝓞 K</code> are the multiples of fractional ideals. ／ Known result: Siegel units. ／ Up to sign the numbers <code>s(u)</code> are the 24-th powers of Weber’s functions.</span></td>
+<td style="text-align: left;">O_K で安定な格子は、分数イデアルの定数倍。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/CM/Integrality/Doubling.lean:33</span></td>
+<td style="text-align: left;"><span>Known result: the duplication formulas for theta and sigma functions. ／ Known result: good reduction of the duplication map on the <code>x</code>-coordinate of an elliptic curve.</span></td>
+<td style="text-align: left;">テータ関数とシグマ関数の倍角公式。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/CM/Integrality/IntegralSections.lean:30</span></td>
+<td style="text-align: left;"><span>Known result: integral expansions of theta functions of CM elliptic curves, at ordinary primes <code>p ≥ 5</code>. ／ Known result: for a lattice with complex multiplication, the value of the Siegel function at a torsion point is a unit if two different prime ideals divide the annihilator of the point.</span></td>
+<td style="text-align: left;">CM 楕円曲線のテータ関数の整な展開（通常素数 p ≥ 5 で）。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/CM/Integrality/IsogenyIntegrality.lean:26</span></td>
+<td style="text-align: left;"><span>Known result: an isogeny of elliptic curves with good reduction acts on the formal groups by an integral power series.</span></td>
+<td style="text-align: left;">よい還元を持つ楕円曲線の同種は、形式群に整なべき級数で作用する。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/CM/Integrality/LogTheta.lean:36</span></td>
+<td style="text-align: left;"><span>Known result: the second logarithmic derivative of a theta function is a Weierstrass function up to a constant.</span></td>
+<td style="text-align: left;">テータ関数の対数の二階微分は、定数を除いて Weierstrass の関数。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/CM/Integrality/TorsionValues.lean:34</span></td>
+<td style="text-align: left;"><span>Known result: the Weber invariants of discriminant <code>-d</code> with <code>d ≡ 7 mod 8</code> are integral. ／ Known result: the integrality of Siegel functions at torsion points.</span></td>
+<td style="text-align: left;">判別式 −d（d ≡ 7 mod 8）の Weber 不変量は整。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/CM/KroneckerLimit.lean:20</span></td>
+<td style="text-align: left;"><span>Known result: Kronecker’s first limit formula.</span></td>
+<td style="text-align: left;">Kronecker の第一極限公式。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/CM/Sigma/Basic.lean:41</span></td>
+<td style="text-align: left;"><span>Known result: Sigma and theta functions of a lattice, their addition and doubling formulas, and uniformisation.</span></td>
+<td style="text-align: left;">格子のシグマ関数とテータ関数、その加法公式と倍角公式、一意化。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/CM/Sigma/ThetaSections.lean:47</span></td>
+<td style="text-align: left;"><span>Known results: sigma and theta functions of a lattice, their addition formulas, the Weierstrass equation and the elliptic functions with poles at one point are classical.</span></td>
+<td style="text-align: left;">格子のシグマ関数・テータ関数、加法公式、Weierstrass の方程式、一点に極を持つ楕円関数。</td>
+</tr>
+</tbody>
+</table></div>
+
+<div class="pager"><span><a href="sec-t-lib-Analytic.html">← 2.12 Lib/Analytic</a></span><span><a href="sec-t-lib-ClassField.html">2.14 Lib/ClassField →</a></span></div></main></div></body></html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.22 Lib/PadicComparison — 元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</a><ol><li><a href="sec-lit.html" class=""><span class="no">1</span>文献の一覧</a></li><li><a href="sec-topics.html" class=""><span class="no">2</span>主題ごとの一覧</a><ol><li><a href="sec-libnew.html" class=""><span class="no">2.1</span>二つのフォルダ Lib と New：元の版の文書の言い方</a></li><li><a href="sec-t-new-Reduction.html" class=""><span class="no">2.2</span>New/Reduction</a></li><li><a href="sec-t-new-Derivatives.html" class=""><span class="no">2.3</span>New/Derivatives</a></li><li><a href="sec-t-new-UpperBound.html" class=""><span class="no">2.4</span>New/UpperBound</a></li><li><a href="sec-t-new-Spanning.html" class=""><span class="no">2.5</span>New/Spanning</a></li><li><a href="sec-t-new-Determinant.html" class=""><span class="no">2.6</span>New/Determinant</a></li><li><a href="sec-t-new-OneLift.html" class=""><span class="no">2.7</span>New/OneLift</a></li><li><a href="sec-t-new-Congruences.html" class=""><span class="no">2.8</span>New/Congruences</a></li><li><a href="sec-t-new-Appendix.html" class=""><span class="no">2.9</span>New/Appendix</a></li><li><a href="sec-t-lib.html" class=""><span class="no">2.10</span>Lib の全体</a></li><li><a href="sec-t-lib-Adelic.html" class=""><span class="no">2.11</span>Lib/Adelic</a></li><li><a href="sec-t-lib-Analytic.html" class=""><span class="no">2.12</span>Lib/Analytic</a></li><li><a href="sec-t-lib-CM.html" class=""><span class="no">2.13</span>Lib/CM</a></li><li><a href="sec-t-lib-ClassField.html" class=""><span class="no">2.14</span>Lib/ClassField</a></li><li><a href="sec-t-lib-Cohomology.html" class=""><span class="no">2.15</span>Lib/Cohomology</a></li><li><a href="sec-t-lib-Cyclotomic.html" class=""><span class="no">2.16</span>Lib/Cyclotomic</a></li><li><a href="sec-t-lib-DiscreteSeries.html" class=""><span class="no">2.17</span>Lib/DiscreteSeries</a></li><li><a href="sec-t-lib-GLn.html" class=""><span class="no">2.18</span>Lib/GLn</a></li><li><a href="sec-t-lib-GaloisRep.html" class=""><span class="no">2.19</span>Lib/GaloisRep</a></li><li><a href="sec-t-lib-General.html" class=""><span class="no">2.20</span>Lib/General</a></li><li><a href="sec-t-lib-LocalGL.html" class=""><span class="no">2.21</span>Lib/LocalGL</a></li><li><a href="sec-t-lib-PadicComparison.html" class="cur"><span class="no">2.22</span>Lib/PadicComparison</a></li><li><a href="sec-t-lib-PadicHodge.html" class=""><span class="no">2.23</span>Lib/PadicHodge</a></li><li><a href="sec-t-lib-Shimura.html" class=""><span class="no">2.24</span>Lib/Shimura</a></li><li><a href="sec-t-lib-SiegelWeil.html" class=""><span class="no">2.25</span>Lib/SiegelWeil</a></li><li><a href="sec-t-lib-Weil.html" class=""><span class="no">2.26</span>Lib/Weil</a></li><li><a href="sec-kw.html" class=""><span class="no">2.27</span>名前からの索引 (1)：主な語が現れるフォルダ</a></li><li><a href="sec-eponym.html" class=""><span class="no">2.28</span>名前からの索引 (2)：人名の付いた定理・補題・公式</a></li><li><a href="sec-dash.html" class=""><span class="no">2.29</span>名前からの索引 (3)：ダッシュでつないだ人名</a></li></ol></li><li><a href="sec-contrast.html" class=""><span class="no">3</span>「既知」と言っている所と、「ここで足している」と言っている所</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-topics.html">2 主題ごとの一覧</a></div>
+<h2 id="sec:t-lib-PadicComparison"><span class="secno" data-lv="1">2.22</span> Lib/PadicComparison</h2>
+<p><span class="anchor"></span></p>
+<p>p 進比較定理：primitive 比較、Hodge–Tate、クリスタリン比較、パーフェクトイドと v 降下、Faltings のトーリックな塔。</p>
+<p>Lean ファイル 18 個。注釈に中身のあるもの 9 個を、表にする。ほかのファイルを指すだけの注釈（「Known; see … for sources.」の形）は 9 個で、表に入れていない。</p>
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 39%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所</th>
+<th style="text-align: left;">原文（冒頭の文）</th>
+<th style="text-align: left;">日本語の一言</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/PadicComparison/Completion.lean:39</span></td>
+<td style="text-align: left;"><span>Known result: Derived completeness for a principal ideal, covering Nakayama, finiteness and completed base change.</span></td>
+<td style="text-align: left;">単項イデアルについての導来完備性（中山、有限性、完備化した底変換）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/PadicComparison/Crystalline/ComparisonMap.lean:55</span></td>
+<td style="text-align: left;"><span>Known result: Crystalline comparison for p-adic étale cohomology with good reduction.</span></td>
+<td style="text-align: left;">よい還元を持つ場合の、p 進エタールコホモロジーのクリスタリン比較。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/PadicComparison/CrystallineFrobenius.lean:71</span></td>
+<td style="text-align: left;"><span>Known result: Congruence relation for the crystalline Frobenius.</span></td>
+<td style="text-align: left;">クリスタリンフロベニウスの合同関係式。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/PadicComparison/Descent/AlmostDescent.lean:35</span></td>
+<td style="text-align: left;"><span>Known result: Almost acyclicity of the structure sheaf for the v-topology.</span></td>
+<td style="text-align: left;">v 位相での構造層の almost 非輪状性。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/PadicComparison/Descent/TestCovers.lean:43</span></td>
+<td style="text-align: left;"><span>Known result: Tilting and untilting for products of perfectoid valuation rings over O_C.</span></td>
+<td style="text-align: left;">O_C 上のパーフェクトイド付値環の積の、tilt と untilt。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/PadicComparison/Duality/GoodPairs.lean:33</span></td>
+<td style="text-align: left;"><span>Known result: Comparison of cohomology theories by duality, via a diagonal kernel on products of P¹.</span></td>
+<td style="text-align: left;">双対性による、コホモロジー理論の比較（P¹ の積の上の対角の核を通して）。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/PadicComparison/HodgeTate/PeriodMap.lean:30</span></td>
+<td style="text-align: left;"><span>Known result: The primitive comparison theorem and the period isomorphism. ／ Known result: The Hodge–Tate map from Hodge cohomology to p-adic étale cohomology.</span></td>
+<td style="text-align: left;">primitive 比較定理と、周期同型。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/PadicComparison/Primitive/ComparisonTheorem.lean:36</span></td>
+<td style="text-align: left;"><span>Known result: Finiteness and Galois continuity of p-adic étale cohomology.</span></td>
+<td style="text-align: left;">p 進エタールコホモロジーの有限性と、ガロア作用の連続性。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/PadicComparison/ToricTower.lean:47</span></td>
+<td style="text-align: left;"><span>Known result: Faltings’ toric towers and their Koszul complexes.</span></td>
+<td style="text-align: left;">Faltings のトーリックな塔と、その Koszul 複体。</td>
+</tr>
+</tbody>
+</table></div>
+
+<div class="pager"><span><a href="sec-t-lib-LocalGL.html">← 2.21 Lib/LocalGL</a></span><span><a href="sec-t-lib-PadicHodge.html">2.23 Lib/PadicHodge →</a></span></div></main></div></body></html>

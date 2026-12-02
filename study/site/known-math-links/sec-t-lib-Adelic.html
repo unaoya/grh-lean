@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.11 Lib/Adelic — 元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</a><ol><li><a href="sec-lit.html" class=""><span class="no">1</span>文献の一覧</a></li><li><a href="sec-topics.html" class=""><span class="no">2</span>主題ごとの一覧</a><ol><li><a href="sec-libnew.html" class=""><span class="no">2.1</span>二つのフォルダ Lib と New：元の版の文書の言い方</a></li><li><a href="sec-t-new-Reduction.html" class=""><span class="no">2.2</span>New/Reduction</a></li><li><a href="sec-t-new-Derivatives.html" class=""><span class="no">2.3</span>New/Derivatives</a></li><li><a href="sec-t-new-UpperBound.html" class=""><span class="no">2.4</span>New/UpperBound</a></li><li><a href="sec-t-new-Spanning.html" class=""><span class="no">2.5</span>New/Spanning</a></li><li><a href="sec-t-new-Determinant.html" class=""><span class="no">2.6</span>New/Determinant</a></li><li><a href="sec-t-new-OneLift.html" class=""><span class="no">2.7</span>New/OneLift</a></li><li><a href="sec-t-new-Congruences.html" class=""><span class="no">2.8</span>New/Congruences</a></li><li><a href="sec-t-new-Appendix.html" class=""><span class="no">2.9</span>New/Appendix</a></li><li><a href="sec-t-lib.html" class=""><span class="no">2.10</span>Lib の全体</a></li><li><a href="sec-t-lib-Adelic.html" class="cur"><span class="no">2.11</span>Lib/Adelic</a></li><li><a href="sec-t-lib-Analytic.html" class=""><span class="no">2.12</span>Lib/Analytic</a></li><li><a href="sec-t-lib-CM.html" class=""><span class="no">2.13</span>Lib/CM</a></li><li><a href="sec-t-lib-ClassField.html" class=""><span class="no">2.14</span>Lib/ClassField</a></li><li><a href="sec-t-lib-Cohomology.html" class=""><span class="no">2.15</span>Lib/Cohomology</a></li><li><a href="sec-t-lib-Cyclotomic.html" class=""><span class="no">2.16</span>Lib/Cyclotomic</a></li><li><a href="sec-t-lib-DiscreteSeries.html" class=""><span class="no">2.17</span>Lib/DiscreteSeries</a></li><li><a href="sec-t-lib-GLn.html" class=""><span class="no">2.18</span>Lib/GLn</a></li><li><a href="sec-t-lib-GaloisRep.html" class=""><span class="no">2.19</span>Lib/GaloisRep</a></li><li><a href="sec-t-lib-General.html" class=""><span class="no">2.20</span>Lib/General</a></li><li><a href="sec-t-lib-LocalGL.html" class=""><span class="no">2.21</span>Lib/LocalGL</a></li><li><a href="sec-t-lib-PadicComparison.html" class=""><span class="no">2.22</span>Lib/PadicComparison</a></li><li><a href="sec-t-lib-PadicHodge.html" class=""><span class="no">2.23</span>Lib/PadicHodge</a></li><li><a href="sec-t-lib-Shimura.html" class=""><span class="no">2.24</span>Lib/Shimura</a></li><li><a href="sec-t-lib-SiegelWeil.html" class=""><span class="no">2.25</span>Lib/SiegelWeil</a></li><li><a href="sec-t-lib-Weil.html" class=""><span class="no">2.26</span>Lib/Weil</a></li><li><a href="sec-kw.html" class=""><span class="no">2.27</span>名前からの索引 (1)：主な語が現れるフォルダ</a></li><li><a href="sec-eponym.html" class=""><span class="no">2.28</span>名前からの索引 (2)：人名の付いた定理・補題・公式</a></li><li><a href="sec-dash.html" class=""><span class="no">2.29</span>名前からの索引 (3)：ダッシュでつないだ人名</a></li></ol></li><li><a href="sec-contrast.html" class=""><span class="no">3</span>「既知」と言っている所と、「ここで足している」と言っている所</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-topics.html">2 主題ごとの一覧</a></div>
+<h2 id="sec:t-lib-Adelic"><span class="secno" data-lv="1">2.11</span> Lib/Adelic</h2>
+<p><span class="anchor"></span></p>
+<p>アデールとイデール、強近似・弱近似、ユニタリ群の上の保型形式と代数的保型形式（Gross）、ヘッケ作用素、商の上の不変積分（Weil の公式）、簡約理論（Mahler、Godement、Minkowski）、単純跡公式、Witt の拡張定理、岩澤分解、Landherr の Hasse 原理。</p>
+<p>Lean ファイル 54 個。注釈に中身のあるもの 32 個を、表にする。ほかのファイルを指すだけの注釈（「Known; see … for sources.」の形）は 14 個で、表に入れていない。</p>
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 39%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所</th>
+<th style="text-align: left;">原文（冒頭の文）</th>
+<th style="text-align: left;">日本語の一言</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Adeles/AdditiveCharacter.lean:35</span></td>
+<td style="text-align: left;"><span>For totally complex <code>E</code> the file proves a known result: a number field is a discrete subgroup of its adeles with compact quotient, here with a measure for which the covolume is one.</span></td>
+<td style="text-align: left;">総複素な E について：数体はアデールの離散部分群で、商はコンパクト（余体積が 1 の測度で）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Adeles/Basic.lean:30</span></td>
+<td style="text-align: left;"><span>Known result: the topology of the finite adeles of a number field, strong approximation and base change.</span></td>
+<td style="text-align: left;">数体の有限アデールの位相、強近似、底変換。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Adeles/IdeleModulus.lean:40</span></td>
+<td style="text-align: left;"><span>Known result: the module of an idele, the product formula and the scaling of Haar measure.</span></td>
+<td style="text-align: left;">イデールの module、積公式、ハール測度のスケール。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Adeles/StrongApproximation.lean:40</span></td>
+<td style="text-align: left;"><span>Known result: Self-duality of a number field in its adeles, strong approximation and a Poisson inequality.</span></td>
+<td style="text-align: left;">数体のアデールでの自己双対性、強近似、ポアソンの不等式。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/AutomorphicForms/AutomorphicAsAlgebraic.lean:44</span></td>
+<td style="text-align: left;"><span>Known result: algebraic modular forms as functions on the adelic group.</span></td>
+<td style="text-align: left;">アデール群の上の関数としての代数的保型形式。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/AutomorphicForms/Basic.lean:39</span></td>
+<td style="text-align: left;"><span>Known result: automorphic forms on unitary groups and their rapid decay.</span></td>
+<td style="text-align: left;">ユニタリ群の上の保型形式と、その急減少。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/AutomorphicForms/Cuspidality.lean:51</span></td>
+<td style="text-align: left;"><span>Known results: cusp forms decay rapidly, and those of a fixed type and level make up a space of finite dimension.</span></td>
+<td style="text-align: left;">尖点形式は急減少し、型とレベルを固定したものは有限次元の空間をなす。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean:40</span></td>
+<td style="text-align: left;"><span>Known result: Finite dimension of spaces of algebraic modular forms and the Hecke eigenforms spanning them.</span></td>
+<td style="text-align: left;">代数的保型形式の空間の有限次元性と、それを張るヘッケ固有形式。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/AutomorphicForms/RealConvolution.lean:45</span></td>
+<td style="text-align: left;"><span>Known result: convolution over real points, cusp kernels, the Petersson product and Poincaré series projected to forms, from the theory of cusp forms.</span></td>
+<td style="text-align: left;">実点の上の畳み込み、尖点核、Petersson 積、形式に射影したポアンカレ級数（尖点形式の理論から）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:45</span></td>
+<td style="text-align: left;"><span>Known result: algebraic modular forms on definite unitary groups, their invariant pairing and Harish-Chandra parameters.</span></td>
+<td style="text-align: left;">定符号ユニタリ群の上の代数的保型形式、その不変な対、Harish-Chandra パラメータ。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Hecke/ClassSums.lean:35</span></td>
+<td style="text-align: left;"><span>Known result: weighted class sums for a pair (G,K), as in the theory of abstract Hecke operators and of algebraic modular forms.</span></td>
+<td style="text-align: left;">対 (G,K) の重みつきの類の和（抽象的なヘッケ作用素と代数的保型形式の理論のもの）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Landherr.lean:38</span></td>
+<td style="text-align: left;"><span>Known result: Landherr’s Hasse principle for hermitian forms.</span></td>
+<td style="text-align: left;">エルミート形式についての Landherr の Hasse 原理。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/QuotientMeasure/Basic.lean:28</span></td>
+<td style="text-align: left;"><span>Known result: Invariant integration on a quotient (Weil’s formula), unfolding and unimodularity.</span></td>
+<td style="text-align: left;">商の上の不変積分（Weil の公式）、展開（unfolding）、ユニモジュラー性。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/QuotientMeasure/IwasawaUnfolding.lean:27</span></td>
+<td style="text-align: left;"><span>Known result: The unfolding trick and the integration formula in Iwasawa coordinates on a quotient by a discrete subgroup.</span></td>
+<td style="text-align: left;">展開の技法と、離散部分群による商の上の、岩澤座標での積分公式。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/QuotientMeasure/MovingTheQuotient.lean:15</span></td>
+<td style="text-align: left;"><span>A consequence of a known result: the integral over a quotient does not depend on the cutoff.</span></td>
+<td style="text-align: left;">既知の結果の帰結：商の上の積分は切り落とし関数によらない。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Reduction/FiniteVolume.lean:38</span></td>
+<td style="text-align: left;"><span>Known results: reduction theory for adele groups (the compactness criterion of Mahler and Godement, finite covolume) and Weil’s convergence criterion.</span></td>
+<td style="text-align: left;">アデール群の簡約理論（Mahler と Godement のコンパクト性の判定法、有限な余体積）と、Weil の収束の判定法。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean:40</span></td>
+<td style="text-align: left;"><span>Known result: Transference theorem for the covering radius of a lattice against its dual’s first minimum.</span></td>
+<td style="text-align: left;">格子の被覆半径と、双対格子の第一最小との間の移送定理。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Reduction/MinkowskiTheorems.lean:38</span></td>
+<td style="text-align: left;"><span>Part of a known result: Reduction theory, here the adelic Minkowski theorems.</span></td>
+<td style="text-align: left;">既知の結果の一部：簡約理論、ここではアデール的な Minkowski の定理。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/TraceFormula/CoprimeFactors.lean:39</span></td>
+<td style="text-align: left;"><span>Part of a known result: in a simple trace formula with a cuspidal test function the terms that are not elliptic vanish (Deligne and Kazhdan).</span></td>
+<td style="text-align: left;">既知の結果の一部：尖点的な試験関数つきの単純跡公式で、楕円的でない項は消える（Deligne と Kazhdan）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/TraceFormula/CuspidalType.lean:28</span></td>
+<td style="text-align: left;"><span>The finite-field input is part of Green’s theory of the characters of <code>GL_n(F_q)</code>; see <code>Lib.LocalGL.Green.TauFunctions</code>.</span></td>
+<td style="text-align: left;">有限体の入力は、GL_n(F_q) の指標についての Green の理論の一部。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/TraceFormula/FibreIntegral.lean:26</span></td>
+<td style="text-align: left;"><span>Known result: descent of invariant distributions to a slice, after Harish-Chandra.</span></td>
+<td style="text-align: left;">不変超関数のスライスへの降下（Harish-Chandra にならう）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/TraceFormula/KernelBound.lean:30</span></td>
+<td style="text-align: left;"><span>Known result: Sum over the rational points of a majorant of a test function, bounded by a power of the height.</span></td>
+<td style="text-align: left;">試験関数の優関数の、有理点の上の和を、高さのべきで抑える。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/TraceFormula/LevelAlgebra.lean:14</span></td>
+<td style="text-align: left;"><span>Known result: the elements of a group algebra that keep the vectors fixed by a subgroup, and their action on these vectors.</span></td>
+<td style="text-align: left;">部分群の固定ベクトルを保つ群環の元と、そのベクトルへの作用。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/TraceFormula/LineCount.lean:17</span></td>
+<td style="text-align: left;"><span>Standard linear algebra.</span></td>
+<td style="text-align: left;">標準的な線形代数。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/TraceFormula/LineStabiliser.lean:31</span></td>
+<td style="text-align: left;"><span>A relation in the Hecke algebra of a parahoric subgroup of <code>GL_n</code>, proved by a direct count of cosets.</span></td>
+<td style="text-align: left;">GL_n のパラホリック部分群のヘッケ環の関係式（剰余類を直接数えて証明）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/TraceFormula/OffPlace.lean:27</span></td>
+<td style="text-align: left;"><span>Known result: Test functions with a deeper level at an auxiliary split place, by removing the components there.</span></td>
+<td style="text-align: left;">補助の分裂素点でレベルを深くした試験関数（そこの成分を除いて作る）。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/TraceFormula/TraceComparison.lean:45</span></td>
+<td style="text-align: left;"><span>Comparison of simple trace formulas for unitary groups that differ only at real places. ／ Selberg principle that orbital integrals of an idempotent vanish off the elliptic set.</span></td>
+<td style="text-align: left;">実素点でだけ違うユニタリ群の、単純跡公式の比較。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Unitary/CongruenceLevels.lean:39</span></td>
+<td style="text-align: left;"><span>Known result: Congruence subgroups and level structures of adelic groups.</span></td>
+<td style="text-align: left;">アデール群の合同部分群とレベル構造。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Unitary/RationalPoints.lean:28</span></td>
+<td style="text-align: left;"><span>Witt’s extension theorem for hermitian forms is classical; <code>New.Space.witt</code> is its matrix form <code>New.witt</code> applied to the matrix of a space.</span></td>
+<td style="text-align: left;">エルミート形式の Witt の拡張定理は古典的。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Unitary/WeakApproximation.lean:37</span></td>
+<td style="text-align: left;"><span>Known result: weak approximation for unitary groups.</span></td>
+<td style="text-align: left;">ユニタリ群の弱近似。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Witt/IwasawaDecomposition.lean:40</span></td>
+<td style="text-align: left;"><span>Known results: Witt’s extension theorem for hermitian forms and for unimodular hermitian lattices, and the Iwasawa decomposition.</span></td>
+<td style="text-align: left;">エルミート形式とユニモジュラーなエルミート格子についての Witt の拡張定理、岩澤分解。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Witt/SmoothWitt.lean:17</span></td>
+<td style="text-align: left;"><span>Known result: Witt’s extension theorem for hermitian forms, here in a smooth local form for isotropic vectors.</span></td>
+<td style="text-align: left;">エルミート形式の Witt の拡張定理（等方ベクトルについての、滑らかな局所的な形）。</td>
+</tr>
+</tbody>
+</table></div>
+
+<div class="pager"><span><a href="sec-t-lib.html">← 2.10 Lib の全体</a></span><span><a href="sec-t-lib-Analytic.html">2.12 Lib/Analytic →</a></span></div></main></div></body></html>

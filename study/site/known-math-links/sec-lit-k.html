@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.5 K から L — 元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</a><ol><li><a href="sec-lit.html" class=""><span class="no">1</span>文献の一覧</a><ol><li><a href="sec-lit-a.html" class=""><span class="no">1.1</span>A から B</a></li><li><a href="sec-lit-c.html" class=""><span class="no">1.2</span>C から D</a></li><li><a href="sec-lit-e.html" class=""><span class="no">1.3</span>E から G</a></li><li><a href="sec-lit-h.html" class=""><span class="no">1.4</span>H から J</a></li><li><a href="sec-lit-k.html" class="cur"><span class="no">1.5</span>K から L</a></li><li><a href="sec-lit-m.html" class=""><span class="no">1.6</span>M から P</a></li><li><a href="sec-lit-r.html" class=""><span class="no">1.7</span>R から S</a></li><li><a href="sec-lit-t.html" class=""><span class="no">1.8</span>T から Z</a></li></ol></li><li><a href="sec-topics.html" class=""><span class="no">2</span>主題ごとの一覧</a></li><li><a href="sec-contrast.html" class=""><span class="no">3</span>「既知」と言っている所と、「ここで足している」と言っている所</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-lit.html">1 文献の一覧</a></div>
+<h2 id="sec:lit-k"><span class="secno" data-lv="1">1.5</span> K から L</h2>
+<p><span class="anchor"></span></p>
+<p>61 件。</p>
+<ul>
+<li><p><strong>O. Kallenberg, Invariant measures and disintegrations with applications to Palm and related kernels, Probab. Theory Related Fields 139 (2007) 285-310 (as cited in D. Gentner, G. Last, Math. Z. 267 (2011), §2)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Adelic/QuotientMeasure/Basic.lean:28</span> 「Source」：商の上の不変積分（Weil の公式）、展開（unfolding）、ユニモジュラー性。 <span>原文：Known result: Invariant integration on a quotient (Weil’s formula), unfolding and unimodularity.</span></span></p></li>
+</ul></li>
+<li><p><strong>Kaplansky, The Weierstrass theorem in fields with valuations (1950)</strong> ／ <strong>Kaplansky, Proc. AMS 1 (1950)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/GaloisRep/WeightCongruence.lean:44</span> 「Source」：加群についての非アルキメデス的な Stone–Weierstrass の定理（局所化の形）。 <span>原文：Known result: Non-archimedean Stone–Weierstrass theorem for modules (localisation form).</span></span></p></li>
+<li><p><span><span class="src">src/Lib/GaloisRep/WeightCongruence.lean:44</span> 「Source」 <span>原文：Known result: Density of algebraic vectors, congruences to supercuspidal types, and limits of eigensystems.</span></span></p></li>
+</ul></li>
+<li><p><strong>M. Kashiwara, M. Vergne, On the Segal–Shale–Weil representations and harmonic polynomials, Invent. Math. 44 (1978) 1–48, III 6.3, 7.2</strong> ／ <strong>Kashiwara–Vergne, On the Segal–Shale–Weil representations and harmonic polynomials, 1978</strong> ／ <strong>Kashiwara–Vergne 1978</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Weil/CompactLift/DefiniteThetaLift.lean:35</span> 「Source」：定符号のユニタリ対のテータ持ち上げ（代数的保型形式の上の類の和として）。 <span>原文：Known result: Theta lift for a definite unitary pair as a class sum on algebraic modular forms.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/Weil/DualPair/HolomorphicData.lean:37</span> 「Source」：(U(p,q), U(n)) の調和的な最高ベクトルは、正則なベクトルを与える。 <span>原文：Known result: Harmonic highest vectors for (U(p,q), U(n)) give holomorphic vectors.</span></span></p></li>
+<li><p><span><span class="src">src/New/Determinant/Exchange/ExplicitMatching.lean:42</span> 「Related work」：相補的な空間のテータ積分の間の first term identity と、行列式で与えられる調和多項式は既知。 <span>原文：The first term identity between theta integrals of complementary spaces and the harmonic polynomials given by determinants are known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>Katz, Divisibilities, congruences, and Cartier duality, 1981</strong> ／ <strong>Katz, Divisibilities, congruences, and Cartier duality</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Derivatives/Divisibility/Count.lean:48</span> 「Related work」：虚二次体の上の、惰性する p での、一変数・二変数の可除性は既知。 <span>原文：One- and two-variable divisibility at inert <code>p</code> over an imaginary quadratic field is known in the literature.</span></span></p></li>
+<li><p><span><span class="src">src/New/Derivatives/Sharpness/OneCurve.lean:28</span> （文中）：惰性する素数での率 γ_p は、Katz のもの。 <span>原文：At inert primes the rate <code>γ_p</code> is that of Katz, Divisibilities, congruences, and Cartier duality.</span></span></p></li>
+</ul></li>
+<li><p><strong>N. Katz, p-adic L-functions for CM fields, Invent. Math. 49 (1978)</strong> ／ <strong>Katz, p-adic L-functions for CM fields, 1978</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Congruences/Selmer/ClassSums.lean:40</span> 「Source」：既知：ひねったヘッケ L 値を補間する、整な群環の元（ノルム関係つき）。ここの形は、法を固定した tame な反円分的ひねりについてで、法の外のすべての素数で同時に整。2 以上の整数では U(1) からのテータ持ち上げのノルムの二乗、1 では U(2) の上のテータ周期とその共役の積。 <span>原文：Known result: Integral group-ring elements interpolating twisted Hecke L-values, with norm relations.</span></span></p></li>
+<li><p><span><span class="src">src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean:45</span> 「Related work」：虚数乗法を持つテータ関数と有限 Weil 表現へのガロア作用は既知（出典は Lib.Weil.DualPair.KernelLaws）。 <span>原文：The Galois action on theta functions with complex multiplication and on the finite Weil representation is known; see <code>Lib.Weil.DualPair.KernelLaws</code> for sources.</span></span></p></li>
+</ul></li>
+<li><p><strong>N. Katz, Serre–Tate local moduli, LNM 868 (1981), §1 (Drinfeld’s lemma)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Shimura/Deformation/TangentBound.lean:40</span> 「Source」：PEL 対象の変形のパラメータは、高々 n − 1 個。 <span>原文：Known result: Deformations of the PEL object have at most n - 1 parameters, where n is the size of the index set <code>D.Index</code>.</span></span></p></li>
+</ul></li>
+<li><p><strong>the method follows Katz–Mazur 1985 ch. 13 and Harris–Taylor 2001 III.4</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Shimura/CongruenceRelation/HeckeNeighbours.lean:36</span> 「Source」：分裂素点での、GU(1,n−1) の Eichler–Shimura 合同関係式の、点ごとの段。 <span>原文：Known result: Pointwise step of the Eichler–Shimura congruence relation for GU(1,n−1) at a split place.</span></span></p></li>
+</ul></li>
+<li><p><strong>G. Kempf, Linear systems on abelian varieties, Amer. J. Math. 111 (1989) 65–94</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Shimura/ThetaNormality/RiemannRelation.lean:38</span> 「Source」 <span>原文：Known result: Riemann’s theta relations.</span></span></p></li>
+</ul></li>
+<li><p><strong>G. Kempf, Multiplication over abelian varieties, Amer. J. Math. 110 (1988)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Shimura/ThetaNormality/RiemannRelation.lean:38</span> 「Source」：アーベル多様体の上の切断の正規生成（よい還元で保たれる）。 <span>原文：Known result: Normal generation of sections on abelian varieties, kept under good reduction.</span></span></p></li>
+</ul></li>
+<li><p><strong>Khare–Larsen–Savin, Functoriality and the inverse Galois problem, 2008</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Congruences/GaloisRepresentations/RowsFromEigensystems.lean:40</span> 「Related work」：この形は、不分岐のテータ対応から従う。 <span>原文：This shape follows from the unramified theta correspondence.</span></span></p></li>
+</ul></li>
+<li><p><strong>Khuri-Makdisi, Moduli interpretation of Eisenstein series, 2012</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/OneLift/ComparisonOperator/ProductsSpan.lean:54</span> 「Related work」：これは basis problem（形式の空間をテータ級数で張る問題：Eichler、Waldspurger、Böcherer）である。安定域のテータ核がすべての形式に届くこと、形式の最大値が尖点を避けること、GL(2) で積が張ることは既知。 <span>原文：It is a basis problem, the spanning of a space of forms by theta series (Eichler, The basis problem for modular forms and the traces of the Hecke operators, 1973; Waldspurger, Engendrement par des séries thêta de certains espaces de formes modulaires, 1978/79; Böcherer, Siegel modular forms and theta series, 1989). It is known that stable-range theta kernels reach all forms, that maxima of forms avoid the cusps, and that products span for GL(2).</span></span></p></li>
+</ul></li>
+<li><p><strong>Kings–Sprang, Eisenstein–Kronecker classes and integrality of critical values, 2019</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean:45</span> 「Related work」：虚数乗法を持つテータ関数と有限 Weil 表現へのガロア作用は既知（出典は Lib.Weil.DualPair.KernelLaws）。 <span>原文：The Galois action on theta functions with complex multiplication and on the finite Weil representation is known; see <code>Lib.Weil.DualPair.KernelLaws</code> for sources.</span></span></p></li>
+</ul></li>
+<li><p><strong>M. Kirschmer, Definite quadratic and hermitian forms with small class number (2016), 4.2.7, 4.2.9</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean:38</span> 「Source」 <span>原文：Known result: Mass formula for unimodular hermitian lattices, as the ratio of consecutive masses.</span></span></p></li>
+</ul></li>
+<li><p><strong>M. Kisin, Crystalline representations and F-crystals, Progr. Math. 253 (2006), Lemma 1.2.6</strong> ／ <strong>M. Kisin, Crystalline representations and F-crystals, Progr. Math. 253 (2006), 459–496</strong> ／ <strong>Kisin 2006</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicHodge/Kisin/FrameTheorem.lean:46</span> （冒頭の注釈の別の節） <span>原文：This is a substitute, in the form needed here, for part of Kisin’s theorem on the module of a crystalline lattice (Kisin 2006; Bhatt–Morrow–Scholze 2018).</span></span></p></li>
+<li><p><span><span class="src">src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean:30</span> 「Source」：クリスタリン格子の Kisin 格子（Breuil–Kisin 加群）。 <span>原文：Known result: Kisin lattice (Breuil–Kisin module) of a crystalline lattice.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/PadicHodge/RadiusLemma.lean:26</span> 「Source」：Dwork の技法（分母が一様な、整なクリスタリン比較を与える）。 <span>原文：Known result: Dwork’s trick, giving an integral crystalline comparison with a uniform denominator.</span></span></p></li>
+</ul></li>
+<li><p><strong>M. Kisin, Potentially semi-stable deformation rings, JAMS 21 (2008), Lemma 2.2</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicHodge/RadiusLemma.lean:26</span> 「Source」：Dwork の技法（分母が一様な、整なクリスタリン比較を与える）。 <span>原文：Known result: Dwork’s trick, giving an integral crystalline comparison with a uniform denominator.</span></span></p></li>
+</ul></li>
+<li><p><strong>Klosin, Congruences among modular forms on U(2,2) and the Bloch–Kato conjecture, 2009</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Congruences/FitTwistsExist.lean:34</span> 「Related work」：持ち上げへの射影の分母がセルマー類を与えること、ひねりがセルマー階数を下げることは既知。 <span>原文：It is known that denominators of projections to lifts give Selmer classes and that twisting lowers Selmer ranks.</span></span></p></li>
+</ul></li>
+<li><p><strong>A. Knapp, Representation Theory of Semisimple Groups (1986), ch. IX</strong> ／ <strong>Knapp, Representation Theory of Semisimple Groups (1986), Thm 12.7</strong> ／ <strong>A. Knapp (1986)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/DiscreteSeries/Character/FormalDegree.lean:33</span> 「Source」：軌道積分による、コンパクト Cartan の上の離散系列の指標と、形式次数。 <span>原文：Known result: Discrete series character on the compact Cartan via orbital integrals, and formal degree.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/DiscreteSeries/FlenstedJensen/PsiKTypes.lean:36</span> 「Source」：U(p,q) の上の Flensted-Jensen の関数 c_λ（古典的には、離散系列の最低 K 型の係数）と、その最初の性質。 <span>原文：Known result: Flensted-Jensen’s function c_λ on U(p,q), classically the coefficient of the lowest K-type of a discrete series, its first properties and its projections to K-types.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean:42</span> 「Source」：正則離散系列表現の最高ベクトルの係数と、その再生性。 <span>原文：Known result: the coefficient of the highest vector of a holomorphic discrete series representation and its reproducing property.</span></span></p></li>
+</ul></li>
+<li><p><strong>Knapp, Lie Groups Beyond an Introduction</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/DiscreteSeries/Bruhat/ComplexPlace.lean:33</span> 「Source」：ℂ^κ の極座標、階数 1 のユニタリ群の Cartan 分解、双曲面 h(v, v) = −1 の不変測度。 <span>原文：Known results: polar coordinates on ℂ^κ, the Cartan decomposition of a unitary group of rank one, and the invariant measure of the hyperboloid h(v, v) = −1, here written in the coordinates of the top floor.</span></span></p></li>
+</ul></li>
+<li><p><strong>M. Kneser, Lectures on Galois cohomology of classical groups, TIFR 47 (1969), §5.5</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Adelic/Landherr.lean:38</span> 「Source」：エルミート形式についての Landherr の Hasse 原理。 <span>原文：Known result: Landherr’s Hasse principle for hermitian forms.</span></span></p></li>
+</ul></li>
+<li><p><strong>M. Kneser, Starke Approximation in algebraischen Gruppen I, J. reine angew. Math. 218 (1965)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/SiegelWeil/Formula/StrongApproximation.lean:35</span> 「Source」：特殊ユニタリ群の強近似の、弱い代用。 <span>原文：A weak substitute for strong approximation for special unitary groups.</span></span></p></li>
+</ul></li>
+<li><p><strong>integrable test functions as in Knightly and Li, Traces of Hecke operators (2006)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Adelic/TraceFormula/TraceComparison.lean:45</span> 「Source」：実素点でだけ違うユニタリ群の、単純跡公式の比較。 <span>原文：Comparison of simple trace formulas for unitary groups that differ only at real places.</span></span></p></li>
+</ul></li>
+<li><p><strong>S. Koizumi, Theta relations and projective normality of abelian varieties, Amer. J. Math. 98 (1976)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Shimura/ThetaNormality/RiemannRelation.lean:38</span> 「Source」：アーベル多様体の上の切断の正規生成（よい還元で保たれる）。 <span>原文：Known result: Normal generation of sections on abelian varieties, kept under good reduction.</span></span></p></li>
+</ul></li>
+<li><p><strong>T. Kondo, On Gaussian sums attached to the general linear groups over finite fields, J. Math. Soc. Japan 15 (1963) 244–255</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Weil/TameGaussSum.lean:36</span> 「Source」：行列環の上の、行列式の指標のガウス和。 <span>原文：Known result: Gauss sums of a character of the determinant over matrix rings.</span></span></p></li>
+</ul></li>
+<li><p><strong>G. Kondyrev, A. Prikhodko, Holomorphic Atiyah-Bott formula for correspondences, Arnold Math. J. (2022)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cohomology/WoodsHole.lean:66</span> 「Source」：正則 Lefschetz（Woods Hole）公式の半分（h 形式と対応について）。 <span>原文：Known result: Half of the holomorphic Lefschetz (Woods Hole) formula for h-forms and correspondences.</span></span></p></li>
+</ul></li>
+<li><p><strong>A. Koranyi, A simplified approach to the holomorphic discrete series, arXiv 2312.16350</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean:42</span> 「Source」：正則離散系列表現の最高ベクトルの係数と、その再生性。 <span>原文：Known result: the coefficient of the highest vector of a holomorphic discrete series representation and its reproducing property.</span></span></p></li>
+</ul></li>
+<li><p><strong>R. Kottwitz, Points on some Shimura varieties over finite fields, J. Amer. Math. Soc. 5 (1992), §5 (division algebra case)</strong> ／ <strong>R. Kottwitz, Points on some Shimura varieties over finite fields, J. AMS 5 (1992) §8</strong> ／ <strong>Kottwitz, Points on some Shimura varieties over finite fields, JAMS 5 (1992), §5</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Shimura/GoodReduction/MultiplicativeNorm.lean:38</span> 「Source」：ユニタリ PEL アーベル多様体のよい還元（トーラス的退化を使わない、解析的な形）。 <span>原文：Known result: Good reduction of unitary PEL abelian varieties, in analytic form without toric degeneration.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/Shimura/IntegralModel/TowerExistence.lean:33</span> 「Source」：GU(1,n−1) の整な久賀–佐藤模型（レベルの被覆と合同関係式つき）。 <span>原文：Known result: Integral Kuga–Sato models for GU(1,n−1) with level covers and the congruence relation.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/Shimura/Uniformisation/AppellHumbert.lean:38</span> 「Source」：Appell–Humbert の定理（PEL アーベル多様体の複素一意化の一段）。 <span>原文：Known result: Appell–Humbert theorem, a step in the complex uniformisation of PEL abelian varieties.</span></span></p></li>
+</ul></li>
+<li><p><strong>Kowalski–Saha–Tsimerman, Local spectral equidistribution for Siegel modular forms, 2012</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Spanning/RemainingTerms/Sum.lean:41</span> 「Related work」：Petersson 型の公式と相対跡公式の、小さい胞と非対角の項を、合同と個数で捨てることは既知。 <span>原文：Discarding small cells and off-diagonal terms of Petersson-type and relative trace formulas by congruences and counts is known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>Kriz–Nordentoft, Horizontal p-adic L-functions, 2023</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Congruences/Selmer/RootsOfUnity.lean:21</span> 「Related work」：一つの元について、ある ℓ べきの 1 の根での、次数によらない評価は既知。 <span>原文：A degree-free bound at some <code>ℓ</code>-power root of unity for one element is known in the literature.</span></span></p></li>
+<li><p><span><span class="src">src/New/Congruences/Selmer/TwistingTheorem.lean:33</span> 「Related work」：新しい素数での ℓ べき位数のひねりで、セルマー群を消す、あるいは L 値をほとんど割れないままに保つものは既知。 <span>原文：Twists of ℓ-power order at new primes that kill a Selmer group or keep L-values barely divisible are known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>Kubert and Lang, *Modular Units*</strong> ／ <strong>Kubert, Lang, Modular Units</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/CM/GoodReduction.lean:36</span> 「Source」 <span>原文：Known result: Siegel units.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/CM/Integrality/IntegralSections.lean:30</span> 「Source」 <span>原文：Known result: for a lattice with complex multiplication, the value of the Siegel function at a torsion point is a unit if two different prime ideals divide the annihilator of the point.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/CM/Integrality/TorsionValues.lean:34</span> 「Source」 <span>原文：Known result: the integrality of Siegel functions at torsion points.</span></span></p></li>
+</ul></li>
+<li><p><strong>for decay, Kudla, Rallis, A regularized Siegel-Weil formula: the first term identity, Ann. Math. 140 (1994)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Weil/DualPair/KernelDecay.lean:40</span> 「Source」：ユニタリ双対対のテータ核（関手性、シーソー、増大度、急減少）は既知。 <span>原文：Theta kernels of unitary dual pairs, with functoriality, seesaw, growth and rapid decay, are known.</span></span></p></li>
+</ul></li>
+<li><p><strong>Kudla</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Weil/Construction/WeilOperators.lean:32</span> 「Sources」：ユニタリ群のアデール的な Weil 表現と、不変なテータ汎関数に寄与する。 <span>原文：This file contributes to the adelic Weil representation of a unitary group and the invariant theta functional.</span></span></p></li>
+</ul></li>
+<li><p><strong>S. Kudla, On the local theta-correspondence, Invent. Math. 83 (1986)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Weil/Unramified/HeckeTransfer.lean:38</span> （文中）：GL_n についての不分岐テータ対応（作用素について述べる）。 <span>原文：Known result: the unramified theta correspondence for GL_n, stated for operators.</span></span></p></li>
+</ul></li>
+<li><p><strong>S. Kudla, Seesaw dual reductive pairs, in Automorphic forms of several variables (Katata 1983), Progr. Math. 46, Birkhäuser 1984, 244–268</strong> ／ <strong>S. Kudla, Seesaw dual reductive pairs, Progr. Math. 46 (1984)</strong> ／ <strong>Kudla, Seesaw dual reductive pairs, 1984</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Weil/DualPair/KernelDecay.lean:40</span> 「Source」：ユニタリ双対対のテータ核（関手性、シーソー、増大度、急減少）は既知。 <span>原文：Theta kernels of unitary dual pairs, with functoriality, seesaw, growth and rapid decay, are known.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/Weil/Seesaw.lean:53</span> 「Source」：テータ持ち上げの周期についてのシーソー恒等式。 <span>原文：Known result: Seesaw identity for periods of theta lifts.</span></span></p></li>
+<li><p><span><span class="src">src/New/Determinant/Exchange/OneSquare.lean:37</span> 「Related work」：シーソーの原理と、階数 1 での周期の交換は既知。 <span>原文：The seesaw principle and a rank-one exchange of periods are known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>S. Kudla, Splitting metaplectic covers of dual reductive pairs, Israel J. Math. 87 (1994) 361-401</strong> ／ <strong>S. Kudla, Splitting metaplectic covers of dual reductive pairs, Israel J. Math. 87 (1994) 361–401</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Weil/MixedModel/ThetaInvariance.lean:38</span> 「Source」：Weil 表現の Schrödinger 模型と混合模型、放物部分群の作用。 <span>原文：Known result: Schrödinger and mixed models of the Weil representation and the action of parabolic subgroups.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/Weil/MixedModel/ThetaInvariance.lean:38</span> 「Source」 <span>原文：Known result: Adelic Weil representation of a unitary group and the invariant theta functional.</span></span></p></li>
+</ul></li>
+<li><p><strong>Kurihara, The structure of Selmer groups of elliptic curves and modular symbols, 2014</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Congruences/Selmer/RootsOfUnity.lean:21</span> 「Related work」：一つの元について、ある ℓ べきの 1 の根での、次数によらない評価は既知。 <span>原文：A degree-free bound at some <code>ℓ</code>-power root of unity for one element is known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>J.-P. Labesse, Changement de base CM et séries discrètes, in On the stabilization of the trace formula, 2011, Cor. 5.3, and Cohomologie, stabilisation et changement de base, Astérisque 257, 1999</strong> ／ <strong>with Labesse, Changement de base CM et séries discrètes (2011), Cor. 5.3, and Barnet-Lamb, Gee, Geraghty, Taylor, Potential automorphy and change of weight (2014), Thm 2.1.1</strong> ／ <strong>Labesse, Changement de base CM et séries discrètes (2011), Thms 5.4, 5.5 and their proofs</strong> ／ <strong>Labesse, Changement de base CM et séries discrètes (2011), Thm 5.4</strong> ／ <strong>Labesse, Changement de base CM et séries discrètes, 2011</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Adelic/TraceFormula/TraceComparison.lean:45</span> 「Source」：実素点でだけ違うユニタリ群の、単純跡公式の比較。 <span>原文：Comparison of simple trace formulas for unitary groups that differ only at real places.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/GaloisRep/BaseChange/PrimeDegreeTransfer.lean:30</span> 「Source」：定符号ユニタリ群の、素数次の巡回底変換（弱い持ち上げ、局所的な対応）。 <span>原文：Known result: Cyclic base change of prime degree for definite unitary groups (weak lift, local matching).</span></span></p></li>
+<li><p><span><span class="src">src/Lib/GaloisRep/Main/OddRank.lean:40</span> 「Source」：定符号ユニタリ群の上の形式に付随するガロア表現。 <span>原文：Galois representations attached to forms on definite unitary groups.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/Shimura/Transfer/WeightOccurs.lean:33</span> 「Source」：一つの実素点で違うユニタリ内部形式の間の、固有系の移送。 <span>原文：Known result: Transfer of eigensystems between unitary inner forms differing at a real place.</span></span></p></li>
+<li><p><span><span class="src">src/New/Spanning/Multiplicities/EqualMultiplicities.lean:37</span> 「Related work」：トレースの等式は、ちょうど実素点で分岐する四元数環についての Jacquet–Langlands 対応の類似である（と注釈は言う）。 <span>原文：The equality of traces is the analogue of the Jacquet–Langlands correspondence for a quaternion algebra that is ramified exactly at the real places.</span></span></p></li>
+</ul></li>
+<li><p><strong>V. Lafforgue, Estimées pour les valuations p-adiques des valeurs propres des opérateurs de Hecke, 2011</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/UpperBound/Divisibility/LocalDivisibility.lean:60</span> 「Related work」：ヘッケ作用素がテータ持ち上げを通ること、重さによる p べきのスケール、通常の p での p に合わせた持ち上げは既知。 <span>原文：Hecke operators passing through theta lifts, p-power scaling by weight and p-adapted lifts at ordinary p are known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>Lagarias-Lenstra-Schnorr, Korkin-Zolotarev bases and successive minima of a lattice and its reciprocal lattice, Combinatorica 10 (1990)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean:40</span> 「Source」：格子の被覆半径と、双対格子の第一最小との間の移送定理。 <span>原文：Known result: Transference theorem for the covering radius of a lattice against its dual’s first minimum.</span></span></p></li>
+</ul></li>
+<li><p><strong>for the scalar case over finite rings, E. Lamprecht, Math. Nachr. 9 (1953), see K. Conrad, Gauss and Jacobi sums on finite fields and Z/mZ, §4</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Weil/TameGaussSum.lean:36</span> 「Source」：行列環の上の、行列式の指標のガウス和。 <span>原文：Known result: Gauss sums of a character of the determinant over matrix rings.</span></span></p></li>
+</ul></li>
+<li><p><strong>K.-W. Lan, Elevators for degenerations of PEL structures, Math. Res. Lett. 18 (2011)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Shimura/GoodReduction/MultiplicativeNorm.lean:38</span> 「Source」：ユニタリ PEL アーベル多様体のよい還元（トーラス的退化を使わない、解析的な形）。 <span>原文：Known result: Good reduction of unitary PEL abelian varieties, in analytic form without toric degeneration.</span></span></p></li>
+</ul></li>
+<li><p><strong>Landau, Über einen Satz von Tschebyschef, 1905</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Reduction/Zeros/Criterion.lean:20</span> 「Related work」：文献では：q を法として 1 に合同な素数の上の重みつきの和の片側の評価は、実零点が無ければ、零点の無い半平面を与える。 <span>原文：In the literature: a one-sided bound for a weighted sum over primes <code>≡ 1</code> modulo <code>q</code> gives a zero-free half-plane if there are no real zeros.</span></span></p></li>
+</ul></li>
+<li><p><strong>W. Landherr, Äquivalenz Hermitescher Formen über einem beliebigen algebraischen Zahlkörper, Abh. Math. Sem. Hamburg 11 (1936) 245-248</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Adelic/Landherr.lean:38</span> 「Source」：エルミート形式についての Landherr の Hasse 原理。 <span>原文：Known result: Landherr’s Hasse principle for hermitian forms.</span></span></p></li>
+</ul></li>
+<li><p><strong>S. Lang, Algebraic Number Theory (non-vanishing)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/ClassField/HeckeL/ContinuationAtOne.lean:42</span> 「Source」：ヘッケ L 関数：オイラー積、s = 1 への接続、非消滅、素数の密度。 <span>原文：Known result: Hecke L-functions with Euler product, continuation to s = 1, non-vanishing and prime densities.</span></span></p></li>
+</ul></li>
+<li><p><strong>Laurent, Linear forms in two logarithms and interpolation determinants, 1994</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Reduction/Lattices/TwistedLattice.lean:34</span> 「Related work」：行列式についての、大きさ対可除性の評価は既知。 <span>原文：Size-versus-divisibility bounds for a determinant are known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>Le–Le Hung–Levin–Morra, Local models for Galois deformation rings, 2023</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Congruences/Lifting/CupOrthogonalityBounds.lean:40</span> 「Related work」：小さい分岐、tame な潜在的 Barsotti–Tate の場合、一般的な tame 型の降下データつき Kisin 加群は、文献で扱われている。 <span>原文：Small ramification, the tame potentially Barsotti–Tate case and Kisin modules with descent data for generic tame types are treated in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>Lecouturier, Mazur–Tate conjecture for prime conductor, 2019</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Congruences/FirstOrder/AuxiliaryPrimeTie.lean:44</span> 「Related work」：補助の tame なレベルと、ダイヤモンド作用素についての一階の微分は、別の設定で文献に現れる。 <span>原文：Auxiliary tame level and first-order derivatives in diamond operators occur in the literature in other settings.</span></span></p></li>
+</ul></li>
+<li><p><strong>Y.-S. Lee, Hida family of theta lift from U(1) to definite U(2), 2024</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/OneLift/ComparisonOperator/GluingMaps.lean:35</span> 「Related work」：持ち上げとの対が明示的な L 値になる整な形式（引き戻し、シーソー）は、低い階数で既知。 <span>原文：Integral forms pairing with a lift to an explicit L-value (pullback, seesaw) are known in the literature in low rank.</span></span></p></li>
+<li><p><span><span class="src">src/New/OneLift/HeckeValues/TwistedValueHeights.lean:53</span> 「Related work」：ヘッケ指標の持ち上げのノルムが L 値であること、合同によるその可除性、惰性する素数での可除性は既知。 <span>原文：Norms of lifts of Hecke characters as L-values, their divisibility via congruences, and divisibility at inert primes are known from the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>Leray, Hirsch</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Cohomology/LerayHirsch.lean:27</span> 「Source」：Leray–Hirsch の定理（コホモロジー類の局所的な基底は大域的な基底）。 <span>原文：Known result: Leray–Hirsch theorem that a local basis of cohomology classes is a global basis.</span></span></p></li>
+</ul></li>
+<li><p><strong>C. Li, Geometric and arithmetic theta correspondences (§2.4–2.5), 2024</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/OneLift/ComparisonOperator/ThreeExchanges.lean:47</span> 「Related work」：これは、指標についての、等しい階数 2e での Rallis の公式である（中心値は、関数等式で、1,…,e でのヘッケ L 値と導手のべきに折り畳まれる）。分岐した局所データは明示的に計算してある。 <span>原文：It is Rallis’s formula at equal rank 2e for a character, whose central value folds by the functional equation into Hecke L-values at 1,…,e and a conductor power, with the ramified local data computed explicitly.</span></span></p></li>
+</ul></li>
+<li><p><strong>J.-S. Li, Non-vanishing theorems for the cohomology of certain arithmetic quotients, Crelle 428 (1992)</strong> ／ <strong>J.-S. Li, Non-vanishing theorems for the cohomology of certain arithmetic quotients, 1992</strong> ／ <strong>J.-S. Li, Crelle 428 (1992)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/SiegelWeil/RallisInner/Doubling.lean:36</span> 「Source」：doubling による Rallis の内積公式。 <span>原文：Rallis inner product formula by doubling.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/SiegelWeil/RallisInner/SharpData.lean:51</span> 「Source」：doubling による Rallis の内積公式。 <span>原文：Rallis inner product formula by doubling.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/SiegelWeil/Reproduction.lean:37</span> 「Source」：安定域での basis problem（再生公式として）。 <span>原文：Known result: Basis problem in the stable range, as a reproducing formula.</span></span></p></li>
+<li><p><span><span class="src">src/New/Determinant/Norms/AdjointThetaLift.lean:42</span> 「Related work」：収束する範囲での Rallis の内積と、小さい台のデータがレベルでの単射性を与えることは既知。 <span>原文：The Rallis inner product in the convergent range, with small-support data giving injectivity at a level, is known in the literature.</span></span></p></li>
+<li><p><span><span class="src">src/New/OneLift/ComparisonOperator/ProductsSpan.lean:54</span> 「Related work」：これは basis problem（形式の空間をテータ級数で張る問題：Eichler、Waldspurger、Böcherer）である。安定域のテータ核がすべての形式に届くこと、形式の最大値が尖点を避けること、GL(2) で積が張ることは既知。 <span>原文：It is a basis problem, the spanning of a space of forms by theta series (Eichler, The basis problem for modular forms and the traces of the Hecke operators, 1973; Waldspurger, Engendrement par des séries thêta de certains espaces de formes modulaires, 1978/79; Böcherer, Siegel modular forms and theta series, 1989). It is known that stable-range theta kernels reach all forms, that maxima of forms avoid the cusps, and that products span for GL(2).</span></span></p></li>
+<li><p><span><span class="src">src/New/OneLift/ComparisonOperator/ThreeExchanges.lean:47</span> 「Related work」：指標の、安定域でのテータ持ち上げの非消滅と正則性は既知。 <span>原文：Non-vanishing and holomorphy of the stable-range theta lift of a character are known in the literature.</span></span></p></li>
+</ul></li>
+<li><p><strong>J.-S. Li, Theta lifting for unitary representations with nonzero cohomology, Duke Math. J. 61 (1990) 913-937</strong> ／ <strong>J.-S. Li, Theta lifting for unitary representations with nonzero cohomology, Duke Math. J. 61 (1990)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/DiscreteSeries/Theta/BlockRule.lean:25</span> 「Sources」：離散系列のパラメータのテータ対応の形。 <span>原文：Known result: the shape of the theta correspondence of discrete series parameters.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/DiscreteSeries/Theta/LocalCorrespondence.lean:48</span> 「Source」：実ユニタリ双対対についての、離散系列のテータ対応（joint harmonics つき）。 <span>原文：Known result: Theta correspondence of discrete series for real unitary dual pairs, with joint harmonics.</span></span></p></li>
+<li><p><span><span class="src">src/Lib/Weil/Lift.lean:48</span> 「Source」：joint harmonics と、離散系列型の間の大域テータ持ち上げ。 <span>原文：Known result: Joint harmonics and global theta lifts between discrete series types.</span></span></p></li>
+</ul></li>
+<li><p><strong>Li–Reinecke–Zavyalov, arXiv 2410.08200, §6.4</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicComparison/HodgeTate/PeriodMap.lean:30</span> 「Source」：primitive 比較定理と、周期同型。 <span>原文：Known result: The primitive comparison theorem and the period isomorphism.</span></span></p></li>
+</ul></li>
+<li><p><strong>see also J.-S. Li, Automorphic forms with degenerate Fourier coefficients, Amer. J. Math. 119 (1997)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/SiegelWeil/SingularForms/UnimodularCoefficients.lean:44</span> 「Source」：特異形式は、ユニモジュラーな添字での係数で決まる。 <span>原文：Known result: Singular forms are governed by their coefficients at unimodular indices.</span></span></p></li>
+</ul></li>
+<li><p><strong>Lidl–Niederreiter, Finite Fields, ch. 3, 1983</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Spanning/MainTerm/BadTypes.lean:25</span> 「Related work」：群 GL_r(F_q) の積の正則表現で、よくない型の占める割合は、因子ごとに 1/q の定数倍と、因子の数について指数的に減る項との和以下。Green の次数公式と、F_q 上の無平方・原始多項式の個数から Plancherel の割合を計算し、因子について和集合の評価をする。 <span>原文：In the regular representation of a product of groups GL_r(F_q), types that are not good have share at most a multiple of 1/q per factor plus a term decaying exponentially in the number of factors.</span></span></p></li>
+</ul></li>
+<li><p><strong>Liu–Truong–Xiao–Zhao, Slopes of modular forms and geometry of eigencurves, 2023</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/UpperBound/Divisibility/MarkOperator.lean:32</span> 「Related work」：ℚ 上の GL(2) と正則な p について T_p の傾きがおよそ k/(p+1) 以下であること、ヘッケ作用素の整なスケールは既知。 <span>原文：Slopes of T_p of at most about k/(p+1) for GL(2) over Q and regular p, and integral scalings of Hecke operators, are known.</span></span></p></li>
+</ul></li>
+<li><p><strong>T. Liu, Torsion p-adic Galois representations and a conjecture of Fontaine, Ann. Sci. ENS 40 (2007) 633–674</strong> ／ <strong>T. Liu, Torsion p-adic Galois representations and a conjecture of Fontaine, 2007</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/PadicHodge/Limit/TraceLimit.lean:70</span> 「Source」：重さが有界なクリスタリン表現の極限は、クリスタリン。 <span>原文：Known result: Limits of crystalline representations with bounded weights are crystalline.</span></span></p></li>
+<li><p><span><span class="src">src/New/Congruences/FirstOrder/TraceRelations.lean:46</span> 「Related work」：ねじれのクリスタリン類が、クリスタリン類の還元から、有界な欠損（重さが小さければ消える）だけずれうることは既知。 <span>原文：It is known that torsion crystalline classes can miss reductions of crystalline ones by a bounded defect that vanishes for small weights.</span></span></p></li>
+</ul></li>
+<li><p><strong>the unitary unfolding is written out in Y. Liu (2011) Prop 2.3 and Eischen–Harris–Li–Skinner 4.1.4</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/SiegelWeil/RallisInner/Doubling.lean:36</span> 「Source」：doubling による Rallis の内積公式。 <span>原文：Rallis inner product formula by doubling.</span></span></p></li>
+</ul></li>
+<li><p><strong>Y. Liu, Relative trace formulae toward Bessel and Fourier–Jacobi periods, 2014</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/Spanning/MainTerm/EnergyEstimate.lean:35</span> 「Related work」：局所軌道積分としての Kloosterman 和、ベッセル両側剰余類の標準形、Siegel の公式は既知。 <span>原文：Kloosterman sums as local orbital integrals, normal forms for Bessel double cosets and Siegel’s formula are known in the literature.</span></span></p></li>
+<li><p><span><span class="src">src/New/Spanning/Unfolding/Climbing.lean:44</span> 「Related work」：ポアンカレ級数のべき単指標とその共役が一致する有理元について、標準のフレームとその像が共有するベクトルは、ノルム 1 の対を生じさせる。行列式 δ が有限イデールなら、f の張る空間と kf の張る空間が交わる M の上の素数の積のノルムは、δÔ の Ô での指数以下。これで、展開した二次モーメントの項を仕分ける。 <span>原文：Take a rational element under which the unipotent character of the Poincaré series agrees with its conjugate.</span></span></p></li>
+</ul></li>
+<li><p><strong>Z. Liu, Test Schwartz functions at p for theta lifts of Hida families, arXiv 2510.21644, 2025</strong></p>
+<ul>
+<li><p><span><span class="src">src/New/UpperBound/Divisibility/LocalDivisibility.lean:60</span> 「Related work」：ヘッケ作用素がテータ持ち上げを通ること、重さによる p べきのスケール、通常の p での p に合わせた持ち上げは既知。 <span>原文：Hecke operators passing through theta lifts, p-power scaling by weight and p-adapted lifts at ordinary p are known in the literature.</span></span></p></li>
+<li><p><span><span class="src">src/New/UpperBound/Divisibility/ValuationAtLevel.lean:32</span> 「Related work」：レベルの素数 N での分母を、作用素 Up と引き換えにする。 <span>原文：Denominators at the level prime N are traded for the operator <code>Up</code>.</span></span></p></li>
+</ul></li>
+<li><p><strong>J. Lubin, J. Tate, Formal moduli for one-parameter formal Lie groups, Bull. SMF 94 (1966)</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/Shimura/Deformation/TangentBound.lean:40</span> 「Source」：PEL 対象の変形のパラメータは、高々 n − 1 個。 <span>原文：Known result: Deformations of the PEL object have at most n - 1 parameters, where n is the size of the index set <code>D.Index</code>.</span></span></p></li>
+</ul></li>
+<li><p><strong>Lubin–Tate, Formal complex multiplication in local fields</strong></p>
+<ul>
+<li><p><span><span class="src">src/Lib/CM/FormalGroup/IntegralParameter.lean:41</span> 「Source」：べき級数の初等的な事実。帰納法は Lubin–Tate 群の関数等式のもの。 <span>原文：Known result: elementary facts on power series; the induction is that of the functional equation of a Lubin–Tate group.</span></span></p></li>
+</ul></li>
+</ul>
+
+<div class="pager"><span><a href="sec-lit-h.html">← 1.4 H から J</a></span><span><a href="sec-lit-m.html">1.6 M から P →</a></span></div></main></div></body></html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.5 New/Spanning：Spanning: a second moment — 元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</a><ol><li><a href="sec-lit.html" class=""><span class="no">1</span>文献の一覧</a></li><li><a href="sec-topics.html" class=""><span class="no">2</span>主題ごとの一覧</a></li><li><a href="sec-contrast.html" class=""><span class="no">3</span>「既知」と言っている所と、「ここで足している」と言っている所</a><ol><li><a href="sec-c-how.html" class=""><span class="no">3.1</span>読み方</a></li><li><a href="sec-c-Reduction.html" class=""><span class="no">3.2</span>New/Reduction：The theorem and its reduction</a></li><li><a href="sec-c-Derivatives.html" class=""><span class="no">3.3</span>New/Derivatives：Derivatives of theta functions</a></li><li><a href="sec-c-UpperBound.html" class=""><span class="no">3.4</span>New/UpperBound：Upper bound: a composite lift</a></li><li><a href="sec-c-Spanning.html" class="cur"><span class="no">3.5</span>New/Spanning：Spanning: a second moment</a></li><li><a href="sec-c-Determinant.html" class=""><span class="no">3.6</span>New/Determinant：Lower bound: the determinant</a></li><li><a href="sec-c-OneLift.html" class=""><span class="no">3.7</span>New/OneLift：Lower bound: one lift</a></li><li><a href="sec-c-Congruences.html" class=""><span class="no">3.8</span>New/Congruences：Lower bound: congruences</a></li><li><a href="sec-c-Appendix.html" class=""><span class="no">3.9</span>New/Appendix：Supplement</a></li><li><a href="sec-c-Main.html" class=""><span class="no">3.10</span>New/Main.lean（New の直下）</a></li></ol></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-contrast.html">3 「既知」と言っている所と、「ここで足している」と言っている所</a></div>
+<h2 id="sec:c-Spanning"><span class="secno" data-lv="1">3.5</span> New/Spanning：Spanning: a second moment</h2>
+<p><span class="anchor"></span></p>
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 33%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所と、挙げている文献</th>
+<th style="text-align: left;">既知と言っている所</th>
+<th style="text-align: left;">ここで足していると言っている所</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><p><span class="src">src/New/Spanning/Bessel/CutTailBound.lean:30</span></p>
+<p><span>関連研究：Muić；Miličić；Wallach</span></p></td>
+<td style="text-align: left;">（「既知」の文は無い）</td>
+<td style="text-align: left;"><p>実素点でのベッセル関数（離散系列の係数の、大きい周期積分つきの平均）は、係数の減衰を受け継ぐ。正規化してスカラーの切り落としを掛けると、L² で近く、べき単群を法としてコンパクト台の、連続な近似が得られる（尾の評価は明示的）。</p>
+<p><span>A Bessel function at a real place, an average of a discrete series coefficient with a large period integral, inherits the coefficient’s decay. Normalised and multiplied by a scalar cut-off, it gives a continuous approximant, close in L² and compactly supported modulo the unipotent group, with an explicit tail bound.</span></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><span class="src">src/New/Spanning/Bessel/FillingData.lean:34</span></p>
+<p><span>関連研究：Petersson；NIST DLMF §10.22；Baruch；Comtat et al.</span></p></td>
+<td style="text-align: left;"><p>階数 1 は古典的。ベッセル核は GL(n) と GSp(4) について調べられている。</p>
+<p><span>Rank one is classical, and Bessel kernels are studied for GL(n) and GSp(4).</span></p></td>
+<td style="text-align: left;"><p>実素点で、不定符号のユニタリ群の上のベッセル関数と、その平行移動との積分は、帯の外で減衰するフーリエ変換を持つ。この積分が、少数の平行移動で目標の形式がほぼ張られることを示す所で、Petersson の J ベッセル核の代わりをする。</p>
+<p><span>At a real place, integrals of a Bessel function on an indefinite unitary group against its translates have Fourier transforms decaying beyond a band; the bounds themselves are proved in the imported files. These integrals replace Petersson’s J-Bessel kernel in showing that few translates almost span the target forms.</span></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><span class="src">src/New/Spanning/MainTerm/BadTypes.lean:25</span></p>
+<p><span>関連研究：Green；Dudko；Lidl–Niederreiter</span></p></td>
+<td style="text-align: left;">（「既知」の文は無い）</td>
+<td style="text-align: left;"><p>群 GL_r(F_q) の積の正則表現で、よくない型の占める割合は、因子ごとに 1/q の定数倍と、因子の数について指数的に減る項との和以下。Green の次数公式と、F_q 上の無平方・原始多項式の個数から Plancherel の割合を計算し、因子について和集合の評価をする。</p>
+<p><span>In the regular representation of a product of groups GL_r(F_q), types that are not good have share at most a multiple of 1/q per factor plus a term decaying exponentially in the number of factors. So the projection to good types discards little when translates of the Poincaré series fill the rows. It computes the Plancherel shares for GL_r(F_q) from Green’s degree formula and counts of squarefree and primitive polynomials over F_q, followed by a union bound over the factors.</span></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><span class="src">src/New/Spanning/MainTerm/EnergyEstimate.lean:35</span></p>
+<p><span>関連研究：Jacquet–Ye；Y. Liu；Siegel</span></p></td>
+<td style="text-align: left;"><p>局所軌道積分としての Kloosterman 和、ベッセル両側剰余類の標準形、Siegel の公式は既知。</p>
+<p><span>Kloosterman sums as local orbital integrals, normal forms for Bessel double cosets and Siegel’s formula are known in the literature.</span></p></td>
+<td style="text-align: left;"><p>ポアンカレ級数の、展開した二次モーメントで、主項の和は、有限個の素数での局所ベッセル（軌道）積分の正の核の二次形式で、1 に近い定数つきで抑えられる。篩と合わせて、主項を上から抑える。</p>
+<p><span>In the unfolded second moment of the Poincaré series, the summed main terms are dominated by the quadratic form of a positive kernel of local Bessel (orbital) integrals at a finite set of primes, with a constant close to one. With the sieve this bounds the main term above.</span></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><span class="src">src/New/Spanning/MainTerm/GlobalSieve.lean:44</span></p>
+<p><span>関連研究：Jacquet；Jacquet；Blomer–Buttcane；Deshouillers–Iwaniec</span></p></td>
+<td style="text-align: left;"><p>Kloosterman 積分の帰納的なフーリエ変換と、定数または X^ε を失うスペクトル大篩は既知。</p>
+<p><span>Inductive Fourier transforms of Kloosterman integrals and spectral large sieves losing a constant or X^ε are known in the literature.</span></p></td>
+<td style="text-align: left;"><p>正の核の系（アルキメデス素点と有限素点で同じ形）で、各核が、次の核を共通の最後の成分について積分したもの。系は素点について積になり、成分ごとの片側のポアソン和公式が、有理点の上の和を、質量 × 1 に近い因子で抑える。</p>
+<p><span>A system of positive kernels, of one kind at archimedean and finite places, has each kernel the integral of the next over a common last entry. Systems multiply over places, and one-sided Poisson summation, entry by entry, bounds the sum over rational points by the mass times a factor near 1, up to the constants of summation and a small error, as the main term of the second moment requires.</span></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><span class="src">src/New/Spanning/Multiplicities/EqualMultiplicities.lean:37</span></p>
+<p><span>関連研究：Harris–Labesse；Labesse</span></p></td>
+<td style="text-align: left;"><p>トレースの等式は、ちょうど実素点で分岐する四元数環についての Jacquet–Langlands 対応の類似である（と注釈は言う）。</p>
+<p><span>The equality of traces is the analogue of the Jacquet–Langlands correspondence for a quaternion algebra that is ramified exactly at the real places.</span></p></td>
+<td style="text-align: left;">（結果の説明は無い。既知の事実と関連研究だけ）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><span class="src">src/New/Spanning/RemainingTerms/Sum.lean:41</span></p>
+<p><span>関連研究：Michel–Ramakrishnan–Yang；Kowalski–Saha–Tsimerman；Blomer</span></p></td>
+<td style="text-align: left;"><p>Petersson 型の公式と相対跡公式の、小さい胞と非対角の項を、合同と個数で捨てることは既知。</p>
+<p><span>Discarding small cells and off-diagonal terms of Petersson-type and relative trace formulas by congruences and counts is known in the literature.</span></p></td>
+<td style="text-align: left;"><p>ポアンカレ級数の二次モーメントは、M を法として合同な有理元の対の上に展開される。判別式の利得、格子点の個数、重みつきの Schur の判定法で、退化した項と、結び方の違う対は無視でき、残りの項は、フレームが M を法として交わる所で小さくなる。これで主項が取り出せる。</p>
+<p><span>The second moment of the Poincaré series expands over pairs of rational elements congruent mod <code>M</code>. Discriminant gains, lattice counts and a weighted Schur test show that degenerate terms and pairs with different links are negligible, and that the remaining terms shrink where frames meet mod <code>M</code>, which isolates the main term.</span></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><span class="src">src/New/Spanning/SecondMoment/SpanningTheorem.lean:40</span></p>
+<p><span>関連研究：Petersson；Benedetto–Fickus；Muić</span></p></td>
+<td style="text-align: left;"><p>ポアンカレ級数で張ることと、最小の二次モーメントとタイトフレームの関係は既知。</p>
+<p><span>Spanning by Poincaré series and the link between least second moment and tight frames are known in the literature.</span></p></td>
+<td style="text-align: left;"><p>目標の形式のすべての空間 F（次元の割合 α）について、ある平行移動 s e₀ P の、F を法とした階数が、ほぼ (1 − α)/2 × 源の次元以上。</p>
+<p><span>For every space <code>F</code> of target forms, with share <code>α</code> of the dimension, some translate <code>s e₀ P</code> has rank modulo <code>F</code> at least nearly <code>(1 - α) / 2</code> times the dimension of the source.</span></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><span class="src">src/New/Spanning/Unfolding/Climbing.lean:44</span></p>
+<p><span>関連研究：Friedberg；Y. Liu；Furusawa–Shalika</span></p></td>
+<td style="text-align: left;">（「既知」の文は無い）</td>
+<td style="text-align: left;"><p>ポアンカレ級数のべき単指標とその共役が一致する有理元について、標準のフレームとその像が共有するベクトルは、ノルム 1 の対を生じさせる。行列式 δ が有限イデールなら、f の張る空間と kf の張る空間が交わる M の上の素数の積のノルムは、δÔ の Ô での指数以下。これで、展開した二次モーメントの項を仕分ける。</p>
+<p><span>Take a rational element under which the unipotent character of the Poincaré series agrees with its conjugate. For such an element, a vector shared by the standard frame and its image forces a norm-one pair to occur. Take an integral adelic element k whose reduction modulo M agrees, and two integral vectors orthogonal, in the standard form, to all vectors of f and kf but the last of each (f is the frame). If the determinant δ of their products with these two last vectors is a finite idele, the norm of the product of the primes over M where the span of f meets that of kf is at most the index of δÔ in Ô (<code>New.Filling.meetNorm_le_genIndex_det</code>). This sorts the terms of the unfolded second moment.</span></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><span class="src">src/New/Spanning/Unfolding/Moments.lean:40</span></p>
+<p><span>関連研究：Herman；Iwaniec–Li；Michel–Ramakrishnan–Yang</span></p></td>
+<td style="text-align: left;"><p>階数 1 で、二つの Kloosterman 側の積の上でのポアソン和公式（鋭い対角項つき）は既知。</p>
+<p><span>In rank one, Poisson summation on a product of two Kloosterman sides with a sharp diagonal term is known in the literature.</span></p></td>
+<td style="text-align: left;"><p>正規化したポアンカレ写像 P について、レベルの平行移動 s の上での ‖P* s P‖² の平均は、ほぼ D_X² / D₀ 以下（D₀ は目標の期待される次元）。悪い型は P のわずかしか担わない。</p>
+<p><span>For the normalised Poincaré map <code>P</code>, the mean over level translates <code>s</code> of <code>‖P* s P‖²</code> is at most nearly <code>D_X² / D₀</code>, with <code>D₀</code> the expected dimension of the target, and bad types carry little of <code>P</code>.</span></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>このフォルダの中で、内容を既知・出典つきと書いている所</strong>（原文は、節の全文）：</p>
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 43%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所</th>
+<th style="text-align: left;">原文</th>
+<th style="text-align: left;">日本語の一言</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/New/Spanning/Bessel/MeanValue.lean:44</span></td>
+<td style="text-align: left;"><span>Part of the bound on the open cell for the Bessel integrals at a real place; see <code>New.Spanning.Bessel.FillingData</code>. For fibre measures of the Gram map compare Siegel, Über die analytische Theorie der quadratischen Formen, Ann. of Math. 36 (1935).</span></td>
+<td style="text-align: left;">実素点でのベッセル積分の、開いた胞の上の評価の一部。グラム写像のファイバー測度は Siegel と比べよ、とある。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/New/Spanning/Bessel/SchurBound.lean:31</span></td>
+<td style="text-align: left;"><span>Known result: Smoothness and Schur’s orthogonality relations for vectors of a discrete series representation (Harish-Chandra).</span></td>
+<td style="text-align: left;">既知：離散系列表現のベクトルの滑らかさと、Schur の直交関係（Harish-Chandra）。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/New/Spanning/Frames/RealBandLimits.lean:46</span></td>
+<td style="text-align: left;"><span>The estimates supply the local bounds of the Bessel systems built in <code>New.Spanning.Bessel.FillingData</code>.</span></td>
+<td style="text-align: left;">ここの評価は、FillingData で作るベッセル系の局所的な評価を与える。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/New/Spanning/RemainingTerms/SiegelLemma.lean:31</span></td>
+<td style="text-align: left;"><span>Known result: Siegel’s lemma over number fields (Bombieri–Vaaler). It is stated for lattices in the genus of the standard hermitian lattice over a stably unramified CM field (<code>New.HasPrimitiveRoot5040</code>: <code>E</code> contains a primitive <code>5040</code>-th root of unity). A subspace is cut out by lattice vectors; a power of the product of their norms is bounded by an explicit constant, depending on the degree, the codimension and the root discriminant, times its discriminant. Source: E. Bombieri, J. Vaaler, On Siegel’s lemma, Invent. Math. 73 (1983).</span></td>
+<td style="text-align: left;">既知：数体の上の Siegel の補題（Bombieri–Vaaler）。安定的に不分岐な CM 体の上の、標準エルミート格子の種の格子について述べる。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/New/Spanning/SecondMoment/FewTranslates.lean:20</span></td>
+<td style="text-align: left;"><span>Rank bounds from second moments: Welch 1974. Greedy covering with a logarithmic loss: Wolsey, Greedy algorithm for the submodular set covering problem, 1982.</span></td>
+<td style="text-align: left;">二次モーメントからの階数の評価（Welch）と、対数の損つきの貪欲な被覆（Wolsey）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/New/Spanning/Unfolding/AmplitudeSums.lean:49</span></td>
+<td style="text-align: left;"><span>The results on block sums belong to two steps: the bound for the second moment of the Poincaré series (<code>New.Spanning.Unfolding.Moments</code>, which lists related work) and the bound for degenerate terms and pairs with different links (<code>New.Spanning.RemainingTerms.Sum</code>).</span></td>
+<td style="text-align: left;">ブロック和の結果は二つの段に属する：ポアンカレ級数の二次モーメントの評価と、退化した項・結び方の違う対の評価。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/New/Spanning/Unfolding/PoincareSeries.lean:47</span></td>
+<td style="text-align: left;"><span>The file also contains known results stated on this proof’s data: Poincaré series along a Bessel subgroup and their unfolding. See <code>Lib.DiscreteSeries.Bruhat.FloorGroups</code>.</span></td>
+<td style="text-align: left;">この証明のデータの上で述べた既知の結果を含む：ベッセル部分群に沿ったポアンカレ級数と、その展開。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/New/Spanning/Unfolding/SeriesPeriod.lean:42</span></td>
+<td style="text-align: left;"><span>Unfolding a Poincaré series against an automorphic form is standard.</span></td>
+<td style="text-align: left;">ポアンカレ級数を保型形式に対して展開するのは標準的。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ほかのファイルを指すだけの注釈</strong>：36 個。指し先（括弧の中は、指しているファイルの数）：<code>New.Spanning.MainTerm.EnergyEstimate</code>（20）、<code>New.Spanning.Bessel.FillingData</code>（4）、<code>New.Spanning.RemainingTerms.Sum</code>（3）、<code>Lib.DiscreteSeries.Bessel.UnipotentHaarMeasure</code>（2）、<code>New.Spanning.Bessel.CutTailBound</code>（2）、<code>New.Spanning.Unfolding.Moments</code>（2）、<code>New.Appendix.DiscreteSeries.Periods</code>（1）、<code>Lib.DiscreteSeries.Bruhat.ComplexPlace</code>（1）、<code>New.Spanning.MainTerm.GlobalSieve</code>（1）、<code>Lib.DiscreteSeries.Bruhat.FloorGroups</code>（1）、<code>New.Spanning.Unfolding.Climbing</code>（1）。</p>
+
+<div class="pager"><span><a href="sec-c-UpperBound.html">← 3.4 New/UpperBound：Upper bound: a composite lift</a></span><span><a href="sec-c-Determinant.html">3.6 New/Determinant：Lower bound: the determinant →</a></span></div></main></div></body></html>

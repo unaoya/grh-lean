@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.28 名前からの索引 (2)：人名の付いた定理・補題・公式 — 元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</a><ol><li><a href="sec-lit.html" class=""><span class="no">1</span>文献の一覧</a></li><li><a href="sec-topics.html" class=""><span class="no">2</span>主題ごとの一覧</a><ol><li><a href="sec-libnew.html" class=""><span class="no">2.1</span>二つのフォルダ Lib と New：元の版の文書の言い方</a></li><li><a href="sec-t-new-Reduction.html" class=""><span class="no">2.2</span>New/Reduction</a></li><li><a href="sec-t-new-Derivatives.html" class=""><span class="no">2.3</span>New/Derivatives</a></li><li><a href="sec-t-new-UpperBound.html" class=""><span class="no">2.4</span>New/UpperBound</a></li><li><a href="sec-t-new-Spanning.html" class=""><span class="no">2.5</span>New/Spanning</a></li><li><a href="sec-t-new-Determinant.html" class=""><span class="no">2.6</span>New/Determinant</a></li><li><a href="sec-t-new-OneLift.html" class=""><span class="no">2.7</span>New/OneLift</a></li><li><a href="sec-t-new-Congruences.html" class=""><span class="no">2.8</span>New/Congruences</a></li><li><a href="sec-t-new-Appendix.html" class=""><span class="no">2.9</span>New/Appendix</a></li><li><a href="sec-t-lib.html" class=""><span class="no">2.10</span>Lib の全体</a></li><li><a href="sec-t-lib-Adelic.html" class=""><span class="no">2.11</span>Lib/Adelic</a></li><li><a href="sec-t-lib-Analytic.html" class=""><span class="no">2.12</span>Lib/Analytic</a></li><li><a href="sec-t-lib-CM.html" class=""><span class="no">2.13</span>Lib/CM</a></li><li><a href="sec-t-lib-ClassField.html" class=""><span class="no">2.14</span>Lib/ClassField</a></li><li><a href="sec-t-lib-Cohomology.html" class=""><span class="no">2.15</span>Lib/Cohomology</a></li><li><a href="sec-t-lib-Cyclotomic.html" class=""><span class="no">2.16</span>Lib/Cyclotomic</a></li><li><a href="sec-t-lib-DiscreteSeries.html" class=""><span class="no">2.17</span>Lib/DiscreteSeries</a></li><li><a href="sec-t-lib-GLn.html" class=""><span class="no">2.18</span>Lib/GLn</a></li><li><a href="sec-t-lib-GaloisRep.html" class=""><span class="no">2.19</span>Lib/GaloisRep</a></li><li><a href="sec-t-lib-General.html" class=""><span class="no">2.20</span>Lib/General</a></li><li><a href="sec-t-lib-LocalGL.html" class=""><span class="no">2.21</span>Lib/LocalGL</a></li><li><a href="sec-t-lib-PadicComparison.html" class=""><span class="no">2.22</span>Lib/PadicComparison</a></li><li><a href="sec-t-lib-PadicHodge.html" class=""><span class="no">2.23</span>Lib/PadicHodge</a></li><li><a href="sec-t-lib-Shimura.html" class=""><span class="no">2.24</span>Lib/Shimura</a></li><li><a href="sec-t-lib-SiegelWeil.html" class=""><span class="no">2.25</span>Lib/SiegelWeil</a></li><li><a href="sec-t-lib-Weil.html" class=""><span class="no">2.26</span>Lib/Weil</a></li><li><a href="sec-kw.html" class=""><span class="no">2.27</span>名前からの索引 (1)：主な語が現れるフォルダ</a></li><li><a href="sec-eponym.html" class="cur"><span class="no">2.28</span>名前からの索引 (2)：人名の付いた定理・補題・公式</a></li><li><a href="sec-dash.html" class=""><span class="no">2.29</span>名前からの索引 (3)：ダッシュでつないだ人名</a></li></ol></li><li><a href="sec-contrast.html" class=""><span class="no">3</span>「既知」と言っている所と、「ここで足している」と言っている所</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-topics.html">2 主題ごとの一覧</a></div>
+<h2 id="sec:eponym"><span class="secno" data-lv="1">2.28</span> 名前からの索引 (2)：人名の付いた定理・補題・公式</h2>
+<p><span class="anchor"></span></p>
+<p>注釈（冒頭の注釈、docstring、行の注釈）の中の、「人名’s theorem」「人名’s lemma」「人名’s formula」などの形を、機械的に拾った。数は、その形が現れるファイルの数。場所は、多くて四つまで載せた。この形でない言い方（「the theorem of …」「… inequality」など）は入っていない。</p>
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 7%" />
+<col style="width: 56%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">名前</th>
+<th style="text-align: left;">数</th>
+<th style="text-align: left;">場所（四つまで）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Witt’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Unitary/RationalPoints.lean</span>、<span class="src">src/Lib/Adelic/Witt/IwasawaDecomposition.lean</span>、<span class="src">src/Lib/Adelic/Witt/WittTheorem.lean</span>、<span class="src">src/Lib/DiscreteSeries/Haar/TotalMass.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fubini’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/AutomorphicForms/RealConvolution.lean</span>、<span class="src">src/Lib/Adelic/QuotientMeasure/Basic.lean</span>、<span class="src">src/Lib/Adelic/QuotientMeasure/UnfoldingInStages.lean</span>、<span class="src">src/Lib/Adelic/TraceFormula/OrbitalUnfolding.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cramer’s rule</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Witt/WittTheorem.lean</span>、<span class="src">src/Lib/General/LinearAlgebra/MatrixNormBounds.lean</span>、<span class="src">src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean</span>、<span class="src">src/New/Congruences/FirstOrder/RibetMethod.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Schur’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Character/WeylCharacterFormula.lean</span>、<span class="src">src/Lib/GLn/SchurModule/GramMatrix.lean</span>、<span class="src">src/Lib/GLn/SchurModule/SchurOrthogonality.lean</span>、<span class="src">src/Lib/GLn/SchurModule/WeylKernel.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nakayama’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean</span>、<span class="src">src/Lib/General/Algebra/MultivariatePolynomials.lean</span>、<span class="src">src/Lib/Shimura/AbelianScheme/TangentCoordinates.lean</span>、<span class="src">src/New/Congruences/FirstOrder/TrianglePrimes.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Jacobi’s identity</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/GLn/Dual.lean</span>、<span class="src">src/Lib/General/LinearAlgebra/HermitianMatrices.lean</span>、<span class="src">src/Lib/General/LinearAlgebra/MinorProducts.lean</span>、<span class="src">src/Lib/General/NumberTheory/LatticeCovolumes.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Poisson’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/SiegelWeil/Tower/FiniteTateIntegral.lean</span>、<span class="src">src/Lib/SiegelWeil/Tower/FunctionalEquation.lean</span>、<span class="src">src/Lib/SiegelWeil/Tower/LargeSideConstantTerm.lean</span>、<span class="src">src/Lib/SiegelWeil/Tower/LineTerms.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ribet’s method</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Congruences/FirstOrder/DenominatorBound.lean</span>、<span class="src">src/New/Congruences/FirstOrder/FittingBlock.lean</span>、<span class="src">src/New/Congruences/FirstOrder/RibetElement.lean</span>、<span class="src">src/New/Congruences/FirstOrder/RibetLemma.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Landherr’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Landherr.lean</span>、<span class="src">src/Lib/Adelic/Witt/IwasawaDecomposition.lean</span>、<span class="src">src/Lib/Weil/Construction/AdelicRepresentation.lean</span>、<span class="src">src/Lib/Weil/Construction/CanonicalTheta.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Legendre’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/Algebra/IntegralPowerSeries.lean</span>、<span class="src">src/Lib/General/Algebra/SeriesBounds.lean</span>、<span class="src">src/New/Congruences/Lifting/CupProductBound.lean</span>、<span class="src">src/New/Congruences/Lifting/FewLowJumps.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plancherel’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Spanning/Frames/Correlations.lean</span>、<span class="src">src/New/Spanning/Frames/FiniteShells.lean</span>、<span class="src">src/New/Spanning/Frames/Gains.lean</span>、<span class="src">src/New/Spanning/Frames/Lengths.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rallis’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/GaloisRep/Main/ThetaLift.lean</span>、<span class="src">src/New/Determinant/Chain/NormOfChain.lean</span>、<span class="src">src/New/Determinant/Chain/TriangleLifts.lean</span>、<span class="src">src/New/Determinant/Norms/AdjointThetaLift.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Schur’s bound</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Bessel/SchurBound.lean</span>、<span class="src">src/New/Spanning/Bessel/Basic.lean</span>、<span class="src">src/New/Spanning/Bessel/FillingData.lean</span>、<span class="src">src/New/Spanning/Bessel/OpenCellBound.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Siegel’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/SiegelWeil/Mass.lean</span>、<span class="src">src/Lib/SiegelWeil/OneVector/ClassGaussSums.lean</span>、<span class="src">src/Lib/SiegelWeil/OneVector/SemilocalDensityBounds.lean</span>、<span class="src">src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mahler’s criterion</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Reduction/DefiniteClassSums.lean</span>、<span class="src">src/Lib/Adelic/Reduction/FiniteVolume.lean</span>、<span class="src">src/Lib/Shimura/TraceFormula/DefiniteTrace.lean</span>、<span class="src">src/Lib/SiegelWeil/Formula/WeilRange.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tate’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/Avatar/LocalGlobalCompatibility.lean</span>、<span class="src">src/Lib/PadicHodge/BlochKato.lean</span>、<span class="src">src/Lib/PadicHodge/Limit/TraceLimit.lean</span>、<span class="src">src/Lib/PadicHodge/TateSen.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Witt’s extension theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Unitary/RationalPoints.lean</span>、<span class="src">src/Lib/Adelic/Witt/IwasawaDecomposition.lean</span>、<span class="src">src/Lib/Adelic/Witt/SmoothWitt.lean</span>、<span class="src">src/Lib/Adelic/Witt/WittTheorem.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Artin’s law</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/Global/ArtinReciprocity.lean</span>、<span class="src">src/Lib/ClassField/Global/ExistenceTheorem.lean</span>、<span class="src">src/Lib/ClassField/GreenbergWiles/SplitPrimeReciprocity.lean</span>、<span class="src">src/Lib/Cyclotomic/Kolyvagin/ReciprocityComponentBounds.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ax’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/PadicHodge/Kisin/Charts.lean</span>、<span class="src">src/Lib/PadicHodge/Limit/TraceLimit.lean</span>、<span class="src">src/Lib/PadicHodge/PeriodRings/AxTheorem.lean</span>、<span class="src">src/Lib/PadicHodge/TateSen.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chebotarev’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/Global/Chebotarev.lean</span>、<span class="src">src/Lib/Cyclotomic/Kolyvagin/ReciprocityComponentBounds.lean</span>、<span class="src">src/New/Congruences/FirstOrder/TrianglePrimes.lean</span>、<span class="src">src/New/Congruences/Selmer/AuxiliaryPrimes.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Flensted-Jensen’s function</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/FlenstedJensen/CasimirEigenfunction.lean</span>、<span class="src">src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean</span>、<span class="src">src/Lib/DiscreteSeries/FlenstedJensen/PsiKTypes.lean</span>、<span class="src">src/New/Appendix/DiscreteSeries/Localization.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Frobenius’s dimension formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/CM/Sigma/Basic.lean</span>、<span class="src">src/Lib/CM/Sigma/ThetaSections.lean</span>、<span class="src">src/Lib/Shimura/ComplexTheta/DimensionFormula.lean</span>、<span class="src">src/Lib/Weil/Construction/ThetaDictionary.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hadamard’s inequality</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/LinearAlgebra/GramDeterminant.lean</span>、<span class="src">src/Lib/General/LinearAlgebra/MinorProducts.lean</span>、<span class="src">src/New/OneLift/ComparisonOperator/LineCoordinates.lean</span>、<span class="src">src/New/Reduction/Lattices/TwistedLattice.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hasse’s norm theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Landherr.lean</span>、<span class="src">src/Lib/ClassField/Global/AlbertBrauerHasseNoether.lean</span>、<span class="src">src/Lib/ClassField/Global/NormTheorems.lean</span>、<span class="src">src/Lib/GaloisRep/BaseChange/GlobalRoot.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hensel’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/CM/FormalGroup/IntegralParameter.lean</span>、<span class="src">src/Lib/ClassField/LocalDuality/KummerFiniteness.lean</span>、<span class="src">src/Lib/Cohomology/ProperBaseChange/LineCharts.lean</span>、<span class="src">src/Lib/General/Algebra/MultivariatePolynomials.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Higman’s criterion</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/GreenbergWiles/CocycleCounts.lean</span>、<span class="src">src/Lib/ClassField/GreenbergWiles/RelationsModL.lean</span>、<span class="src">src/Lib/GaloisRep/TaylorWiles.lean</span>、<span class="src">src/Lib/General/Algebra/CartanMap.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Laplace’s method</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Appendix/DiscreteSeries/Localization.lean</span>、<span class="src">src/New/Appendix/DiscreteSeries/Periods.lean</span>、<span class="src">src/New/Appendix/DiscreteSeries/PositionGroup.lean</span>、<span class="src">src/New/Appendix/DiscreteSeries/SteepParameters.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Plancherel’s inequality</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean</span>、<span class="src">src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean</span>、<span class="src">src/New/Spanning/Frames/QuadricPlancherel.lean</span>、<span class="src">src/New/Spanning/MainTerm/FillingLevel.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ribet’s element</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Congruences/FirstOrder/AuxiliaryPrimeTie.lean</span>、<span class="src">src/New/Congruences/FirstOrder/RibetElement.lean</span>、<span class="src">src/New/Congruences/FirstOrder/RibetLemma.lean</span>、<span class="src">src/New/Congruences/FirstOrder/RibetMethod.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Schur’s test</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Spanning/RemainingTerms/OneRealPlace.lean</span>、<span class="src">src/New/Spanning/RemainingTerms/SchurOrbit.lean</span>、<span class="src">src/New/Spanning/RemainingTerms/SchurTest.lean</span>、<span class="src">src/New/Spanning/RemainingTerms/Size.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Weil’s range</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/SiegelWeil/Formula/WeilRange.lean</span>、<span class="src">src/Lib/SiegelWeil/RallisInner/Doubling.lean</span>、<span class="src">src/Lib/SiegelWeil/RallisInner/SharpData.lean</span>、<span class="src">src/New/Determinant/Chain/ChainNorms.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Weyl’s character formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Character/FormalDegree.lean</span>、<span class="src">src/Lib/DiscreteSeries/Character/WeylCharacterFormula.lean</span>、<span class="src">src/Lib/GLn/SchurModule/SchurMatrix.lean</span>、<span class="src">src/Lib/Shimura/Transfer/WeightOccurs.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Auerbach’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean</span>、<span class="src">src/Lib/General/LinearAlgebra/MatrixNormBounds.lean</span>、<span class="src">src/New/Congruences/Lifting/HodgeExpansion.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fatou’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean</span>、<span class="src">src/Lib/General/Measure/FibreMeasure.lean</span>、<span class="src">src/New/Spanning/MainTerm/SieveSystem.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fischer’s inequality</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/FlenstedJensen/SquareIntegrability.lean</span>、<span class="src">src/Lib/General/LinearAlgebra/MinorProducts.lean</span>、<span class="src">src/New/Reduction/Lattices/TwistedLattice.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gauss’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/GaloisRep/KillingPolynomials.lean</span>、<span class="src">src/Lib/GaloisRep/Main/AttachedRepresentations.lean</span>、<span class="src">src/Lib/General/NumberTheory/GaussValuation.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Grunwald’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/Grunwald.lean</span>、<span class="src">src/Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean</span>、<span class="src">src/Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Harish-Chandra’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/TraceFormula/TraceComparison.lean</span>、<span class="src">src/Lib/DiscreteSeries/Character/FormalDegree.lean</span>、<span class="src">src/Lib/DiscreteSeries/Character/MultiplicityOrbitalIntegral.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kisin’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/PadicHodge/Kisin/FrameTheorem.lean</span>、<span class="src">src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean</span>、<span class="src">src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kronecker’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/HeckeCharacter/Basic.lean</span>、<span class="src">src/Lib/Cyclotomic/Stickelberger.lean</span>、<span class="src">src/New/Spanning/Unfolding/SquareExpansion.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Minkowski’s inequality</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Weil/Fock/WeightedNorms.lean</span>、<span class="src">src/New/Spanning/Frames/RealBandLimits.lean</span>、<span class="src">src/New/Spanning/RemainingTerms/Size.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Minkowski’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/HeckeTower/HeckeData.lean</span>、<span class="src">src/New/Congruences/Selmer/ClassSums.lean</span>、<span class="src">src/New/UpperBound/Objects/LiftChains.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Parseval’s inequality</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Spanning/Frames/Gains.lean</span>、<span class="src">src/New/Spanning/Frames/OneFrame.lean</span>、<span class="src">src/New/Spanning/Frames/QuadricPlancherel.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ribet’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/Algebra/BlockFittingBound.lean</span>、<span class="src">src/New/Congruences/FirstOrder/RibetElement.lean</span>、<span class="src">src/New/Congruences/FirstOrder/RibetLemma.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sah’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/Places/DecompositionCompletion.lean</span>、<span class="src">src/Lib/Cyclotomic/Kolyvagin/ReciprocityComponentBounds.lean</span>、<span class="src">src/New/Congruences/Selmer/SelmerData.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Schur’s orthogonality relations</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean</span>、<span class="src">src/Lib/GLn/SchurModule/SchurOrthogonality.lean</span>、<span class="src">src/New/Determinant/AuxiliaryForms/SpanningForms.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Shapiro’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/GaloisCohomology/KummerCyclicClasses.lean</span>、<span class="src">src/Lib/ClassField/GaloisCohomology/ShapiroCorestriction.lean</span>、<span class="src">src/Lib/ClassField/LocalDuality/DualityInequality.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Stickelberger’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Cyclotomic/Kolyvagin/ReciprocityComponentBounds.lean</span>、<span class="src">src/Lib/Cyclotomic/OddSha.lean</span>、<span class="src">src/Lib/Cyclotomic/Stickelberger.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sylvester’s law</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/TraceFormula/TraceComparison.lean</span>、<span class="src">src/Lib/General/LinearAlgebra/Eigenvalues.lean</span>、<span class="src">src/Lib/Weil/MixedModel/IsotropicSplitting.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Taylor’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/PadicComparison/Crystalline/DividedPowerEnvelope.lean</span>、<span class="src">src/Lib/PadicHodge/Crystalline/FixedRatios.lean</span>、<span class="src">src/New/Congruences/Lifting/ExponentLattices.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Weil’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/QuotientMeasure/Basic.lean</span>、<span class="src">src/Lib/Adelic/QuotientMeasure/IwasawaUnfolding.lean</span>、<span class="src">src/Lib/ClassField/HeckeL/ContinuationAtOne.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Weyl’s dimension formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Character/WeylCharacterFormula.lean</span>、<span class="src">src/New/Appendix/DiscreteSeries/GaussianShape.lean</span>、<span class="src">src/New/Spanning/SecondMoment/SpanningTheorem.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Weyl’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Character/FormalDegree.lean</span>、<span class="src">src/Lib/DiscreteSeries/Character/MultiplicityOrbitalIntegral.lean</span>、<span class="src">src/Lib/Shimura/Transfer/WeightOccurs.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wiener’s bound</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Weil/Construction/AdelicRepresentation.lean</span>、<span class="src">src/Lib/Weil/Construction/WeilOperators.lean</span>、<span class="src">src/Lib/Weil/MixedModel/ZeroTerm.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Zorn’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Cohomology/Etale/ProperFunctors.lean</span>、<span class="src">src/Lib/Cohomology/ProperBaseChange/Theorem.lean</span>、<span class="src">src/Lib/PadicComparison/Descent/AlmostDescent.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Amitsur’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/LinearAlgebra/Eigenvalues.lean</span>、<span class="src">src/New/Congruences/FirstOrder/RibetMethod.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Artin’s reciprocity</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/Global/ArtinReciprocity.lean</span>、<span class="src">src/Lib/ClassField/GreenbergWiles/Relations.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Baire’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean</span>、<span class="src">src/Lib/General/Geometry/GaloisCovers.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Dirichlet’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/GreenbergWiles/SelmerLevels.lean</span>、<span class="src">src/New/Reduction/OneSidedBound.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dwork’s trick</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/PadicHodge/Limit/CrystallineLimit.lean</span>、<span class="src">src/Lib/PadicHodge/RadiusLemma.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Euler’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/CM/Integrality/LogTheta.lean</span>、<span class="src">src/New/Derivatives/Vacuum/ShortVectors.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gelfand’s trick</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/LinearAlgebra/IntegralLattices.lean</span>、<span class="src">src/Lib/Weil/Unramified/SplitHecke.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Green’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/LocalGL/Green/LabelCharacters.lean</span>、<span class="src">src/Lib/LocalGL/Green/TauFunctions.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Green’s function</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/LocalGL/Green/LabelCharacters.lean</span>、<span class="src">src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Green’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/LocalGL/Green/LabelCharacters.lean</span>、<span class="src">src/Lib/LocalGL/Shintani/CosetDescent.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Harish-Chandra’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/AutomorphicForms/UnipotentRadical.lean</span>、<span class="src">src/Lib/DiscreteSeries/CuspKernel.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Howe’s argument</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Theta/FockDualPair.lean</span>、<span class="src">src/Lib/DiscreteSeries/Theta/LocalCorrespondence.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Jacobi’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/GLn/Dual.lean</span>、<span class="src">src/Lib/General/LinearAlgebra/MatricesNearIdentity.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lagrange’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Derivatives/Sharpness/LeastValuation.lean</span>、<span class="src">src/New/Determinant/Chain/ChainNorms.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Landau’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Analytic/Landau.lean</span>、<span class="src">src/New/Reduction/Zeros/Criterion.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Legendre’s bound</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Derivatives/Divisibility/Count.lean</span>、<span class="src">src/New/Derivatives/Sharpness/OneCurve.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Leibniz’s rule</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Theta/FockDualPair.lean</span>、<span class="src">src/Lib/General/Analysis/MeanValueAndTaylor.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Liouville’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/ComplexTheta/AppellHumbertData.lean</span>、<span class="src">src/Lib/Shimura/ComplexTheta/DimensionFormula.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Minkowski’s bound</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean</span>、<span class="src">src/Lib/General/NumberTheory/SUnitsAndClassNumber.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Minkowski’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Reduction/FiniteVolume.lean</span>、<span class="src">src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Parseval’s identity</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/Groups/CharacterTheory.lean</span>、<span class="src">src/New/Derivatives/FormalGroup/Resolution.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plancherel’s bound</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Spanning/Frames/Gains.lean</span>、<span class="src">src/New/Spanning/Frames/QuadricPlancherel.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Riemann’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Analytic/DirichletTheta.lean</span>、<span class="src">src/Lib/Analytic/QuadraticTwist.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Riemann’s relation</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/ThetaModuli/FamilyFromPoints.lean</span>、<span class="src">src/Lib/Shimura/ThetaNormality/RiemannRelation.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Satake’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean</span>、<span class="src">src/Lib/LocalGL/Iwahori/HeckeDegrees.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Schur’s relation</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean</span>、<span class="src">src/Lib/DiscreteSeries/FlenstedJensen/PsiKTypes.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Schwarz’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean</span>、<span class="src">src/New/Appendix/DiscreteSeries/MinorSecondOrder.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Serre’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/Geometry/SerreTheorem.lean</span>、<span class="src">src/Lib/Shimura/IntegralModel/UniversalFamily.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Siegel’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Reduction/FiniteVolume.lean</span>、<span class="src">src/New/Spanning/RemainingTerms/SiegelLemma.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tate’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/Global/AlbertBrauerHasseNoether.lean</span>、<span class="src">src/Lib/ClassField/Local/InvariantMap.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tonelli’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Bruhat/QuadricBlocks.lean</span>、<span class="src">src/Lib/General/Measure/IntegralOperators.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Vieta’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean</span>、<span class="src">src/Lib/General/Combinatorics.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wedderburn’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean</span>、<span class="src">src/Lib/General/Groups/CharacterTheory.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Weyl’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/GLn/SchurModule/Polarisation.lean</span>、<span class="src">src/Lib/GLn/SchurModule/WeylKernel.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Amitsur’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/LinearAlgebra/Eigenvalues.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Artin’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/Global/ArtinReciprocity.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Behrend’s construction</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Reduction/Data/Existence.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bernoulli’s inequality</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/Analysis/PackingAndSobolev.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bessel’s inequality</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Character/MultiplicityOrbitalIntegral.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Blattner’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/FlenstedJensen/PsiKTypes.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Blichfeldt’s argument</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Reduction/MinkowskiTheorems.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Blichfeldt’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/HeckeL/IdelicThetaSum.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Brauer’s rule</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Character/MultiplicityOrbitalIntegral.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Burnside’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cartier’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/CongruenceRelation/KernelReduction.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cauchy’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/Analysis/HolomorphicIntegrals.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cauchy’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/Algebra/CartanMap.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Chebotarev’s density theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/Global/Chebotarev.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chebyshev’s bound</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Reduction/Zeros/PrimeNumberTheorem.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Chebyshev’s conjecture</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Reduction/Zeros/Criterion.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chebyshev’s inequality</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Spanning/Bessel/CutTailBound.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Clifford’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Crapo’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/LocalGL/Green/CuspidalFunctions.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Crapo’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/LocalGL/Green/CuspidalFunctions.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dedekind’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/GaloisCohomology/KummerCyclicClasses.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Deuring’s criterion</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/CM/FormalGroup/InseparableDegree.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dickson’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/Algebra/MultivariatePolynomials.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Dirichlet’s S-unit theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/NumberTheory/SUnitsAndClassNumber.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dirichlet’s unit theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/NumberTheory/SUnitsAndClassNumber.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Drinfeld’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Shimura/Deformation/TangentBound.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Eichler’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Spanning/Unfolding/ReducedPoints.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Eisenstein’s criterion</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/Places/TameInertia.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Epstein’s zeta-function</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/CM/ChowlaSelberg.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Euler’s criterion</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Euler’s function</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/NumberTheory/GaussValuation.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Euler’s identity</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Weil/Fock/OscillatorPair.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fischer’s argument</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Theta/FockDualPair.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fischer’s decomposition</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Theta/LocalCorrespondence.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Flensted-Jensen’s construction</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/FlenstedJensen/SquareIntegrability.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fontaine’s criterion</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/PadicHodge/Crystalline/Regularity.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fontaine’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/PadicHodge/Crystalline/FixedRatios.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Frobenius’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Weil/Construction/FourierInversion.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Green’s degree formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Spanning/MainTerm/BadTypes.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Green’s theory</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/TraceFormula/CuspidalType.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hadamard’s bound</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Reduction/MainInequality.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hall’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/LocalGL/Green/CuspidalFunctions.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Harish-Chandra’s character formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Character/FormalDegree.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hecke’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/HeckeL/ContinuationAtOne.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hermite’s identity</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Cyclotomic/Stickelberger.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hey’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Spanning/RemainingTerms/Discriminants.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hilbert’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/GaloisRep/Hilbert90/TameActions.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hölder’s inequality</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/Measure/IdempotentKernel.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Howe’s duality</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Theta/LocalCorrespondence.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hua’s bound</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/Analysis/HolomorphicIntegrals.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hurwitz’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Cyclotomic/Voronoi.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Jacobi’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/LinearAlgebra/HermitianMatrices.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kronecker’s first limit formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/CM/KroneckerLimit.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kronecker’s limit formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/CM/ChowlaSelberg.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lagrange’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/Algebra/ResidueSums.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lang’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/PadicHodge/Characters.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Liouville’s inequality</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Spanning/RemainingTerms/Gain.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Liu’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/PadicHodge/Limit/TraceLimit.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mackey’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/LocalGL/Green/HallAlgebra.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Müntz’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/HeckeL/ContinuationAtOne.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Newman’s method</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Analytic/Primes.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nikulin’s criterion</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/UpperBound/Seesaw/GluedLevel.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Parseval’s formula</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Spanning/Frames/OneFrame.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Parthasarathy’s criterion</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Rigidity/KernelFixes.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pascal’s rule</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/PadicComparison/HodgeTate/Map.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sah’s argument</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Congruences/Selmer/Mirror.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sah’s identity</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Congruences/Selmer/SelmerData.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Scheffé’s trick</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Weil/Construction/HeisenbergModel.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Schur’s orthogonality relation</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Bessel/SchurBound.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Siegel’s argument</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sobolev’s inequality</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Spanning/Bessel/SobolevBound.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Steinitz’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/Geometry/GaloisCovers.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Stepanov’s count</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/UpperBound/ElementaryDivisors/RootLemma.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sylow’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/GaloisCohomology/ShapiroCorestriction.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tate’s argument</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/SiegelWeil/Tower/FunctionalEquation.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tate’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/ClassField/Local/ArtinMap.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tietze’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Weil/Periods/DescentVanishing.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Vandiver’s conjecture</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/New/Congruences/FirstOrder/DenominatorBound.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Weierstrass’s theorem</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/CM/Sigma/ThetaSections.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Weil’s construction</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/PadicHodge/Characters.lean</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Weil’s criterion</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/Adelic/Reduction/FiniteVolume.lean</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Zariski’s lemma</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="src">src/Lib/General/Algebra/MultivariatePolynomials.lean</span></td>
+</tr>
+</tbody>
+</table></div>
+
+<div class="pager"><span><a href="sec-kw.html">← 2.27 名前からの索引 (1)：主な語が現れるフォルダ</a></span><span><a href="sec-dash.html">2.29 名前からの索引 (3)：ダッシュでつないだ人名 →</a></span></div></main></div></body></html>

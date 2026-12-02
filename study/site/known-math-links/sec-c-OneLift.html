@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.7 New/OneLift：Lower bound: one lift — 元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</a><ol><li><a href="sec-lit.html" class=""><span class="no">1</span>文献の一覧</a></li><li><a href="sec-topics.html" class=""><span class="no">2</span>主題ごとの一覧</a></li><li><a href="sec-contrast.html" class=""><span class="no">3</span>「既知」と言っている所と、「ここで足している」と言っている所</a><ol><li><a href="sec-c-how.html" class=""><span class="no">3.1</span>読み方</a></li><li><a href="sec-c-Reduction.html" class=""><span class="no">3.2</span>New/Reduction：The theorem and its reduction</a></li><li><a href="sec-c-Derivatives.html" class=""><span class="no">3.3</span>New/Derivatives：Derivatives of theta functions</a></li><li><a href="sec-c-UpperBound.html" class=""><span class="no">3.4</span>New/UpperBound：Upper bound: a composite lift</a></li><li><a href="sec-c-Spanning.html" class=""><span class="no">3.5</span>New/Spanning：Spanning: a second moment</a></li><li><a href="sec-c-Determinant.html" class=""><span class="no">3.6</span>New/Determinant：Lower bound: the determinant</a></li><li><a href="sec-c-OneLift.html" class="cur"><span class="no">3.7</span>New/OneLift：Lower bound: one lift</a></li><li><a href="sec-c-Congruences.html" class=""><span class="no">3.8</span>New/Congruences：Lower bound: congruences</a></li><li><a href="sec-c-Appendix.html" class=""><span class="no">3.9</span>New/Appendix：Supplement</a></li><li><a href="sec-c-Main.html" class=""><span class="no">3.10</span>New/Main.lean（New の直下）</a></li></ol></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-contrast.html">3 「既知」と言っている所と、「ここで足している」と言っている所</a></div>
+<h2 id="sec:c-OneLift"><span class="secno" data-lv="1">3.7</span> New/OneLift：Lower bound: one lift</h2>
+<p><span class="anchor"></span></p>
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 33%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所と、挙げている文献</th>
+<th style="text-align: left;">既知と言っている所</th>
+<th style="text-align: left;">ここで足していると言っている所</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><p><span class="src">src/New/OneLift/ComparisonOperator/FirstFactors.lean:38</span></p>
+<p><span>関連研究：T. Yang；Böcherer–Schmidt；Harris–Li–Skinner</span></p></td>
+<td style="text-align: left;"><p>階数 1 の場合（持ち上げは、絶対値の二乗が L 値であるスカラー）、正方形のブロックの上でのひねり、整なテータのデータは既知。</p>
+<p><span>The rank one case (the lift is a scalar of square modulus an L-value), twisting on a square block and integral theta data are known in the literature.</span></p></td>
+<td style="text-align: left;"><p>U(W_j) の上の、ひねったテータ形式と、ひねりの無いものとの比較に入る「最初の因子」が、導手の外で整で、ひねらないときに小さいことを示す。（比較：各ひねりについて、明示的なテータ形式に数を掛けるとひねりによらない関数になり、その数の絶対値の二乗は、ひねりによらない定数を、ヘッケ L 値の二乗と素点のノルムのべきの積で割ったもの。）</p>
+<p><span>The first factors enter the comparison of twisted theta forms on U(W_j) with twist-free ones, <code>New.Data.exists_mul_thirdExchangeLeftSide_eq_choiceFn</code> in <code>New.OneLift.ComparisonOperator.ThreeExchanges</code>: for every twist, an explicit theta form times a number is a twist-free function, and the squared modulus of the number is a constant independent of the twist divided by a product of squared Hecke L-values and powers of norms of places. This file proves that the first factors are integral off the conductor and small when untwisted.</span></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><span class="src">src/New/OneLift/ComparisonOperator/GluingMaps.lean:35</span></p>
+<p><span>関連研究：Böcherer–Dummigan–Schulze-Pillot；Y.-S. Lee；Prasanna</span></p></td>
+<td style="text-align: left;"><p>持ち上げとの対が明示的な L 値になる整な形式（引き戻し、シーソー）は、低い階数で既知。</p>
+<p><span>Integral forms pairing with a lift to an explicit L-value (pullback, seesaw) are known in the literature in low rank.</span></p></td>
+<td style="text-align: left;">（結果の説明は無い。既知の事実と関連研究だけ）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><span class="src">src/New/OneLift/ComparisonOperator/ProductsSpan.lean:54</span></p>
+<p><span>関連研究：J.-S. Li；Poor–Yuen；Khuri-Makdisi</span></p></td>
+<td style="text-align: left;"><p>これは basis problem（形式の空間をテータ級数で張る問題：Eichler、Waldspurger、Böcherer）である。安定域のテータ核がすべての形式に届くこと、形式の最大値が尖点を避けること、GL(2) で積が張ることは既知。</p>
+<p><span>It is a basis problem, the spanning of a space of forms by theta series (Eichler, The basis problem for modular forms and the traces of the Hecke operators, 1973; Waldspurger, Engendrement par des séries thêta de certains espaces de formes modulaires, 1978/79; Böcherer, Siegel modular forms and theta series, 1989). It is known that stable-range theta kernels reach all forms, that maxima of forms avoid the cusps, and that products span for GL(2).</span></p></td>
+<td style="text-align: left;"><p>小さい整なデータを持つ有限個の選び方について、ひねりの無いテータ形式と相補的なブロックのテータ核との積すべてに直交する、U(W_j) の上のよい形式は 0。これで、よい形式の上の写像 Θ° が単射になる。</p>
+<p><span>For a finite family of choices with small integral data, a good form on U(W_j) orthogonal to all products of the twist-free theta forms with theta kernels of the complementary block is zero. This makes the map Θ° on good forms injective.</span></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><span class="src">src/New/OneLift/ComparisonOperator/ThreeExchanges.lean:47</span></p>
+<p><span>関連研究：J.-S. Li；Gan–Qiu–Takeda；T. Yang</span></p></td>
+<td style="text-align: left;"><p>指標の、安定域でのテータ持ち上げの非消滅と正則性は既知。</p>
+<p><span>Non-vanishing and holomorphy of the stable-range theta lift of a character are known in the literature.</span></p></td>
+<td style="text-align: left;"><p>階数の等しい不定符号と定符号のユニタリ群のひねったテータ核を、明示的な形式に対して和を取ると、偶数の m について、レベル 1 の、0 でない、正則で急減少な、一つの固定された形式の、0 でない定数倍になる。因子の絶対値はヘッケ L 値で与えられ、ひねりは数としてだけ残る。</p>
+<p><span>The twisted theta kernel of an indefinite and a definite unitary group of equal rank, summed against an explicit form, is a non-zero multiple of one fixed non-zero holomorphic, rapidly decreasing form of level one, for even m. The factor has modulus given by Hecke L-values, so the twist survives only as a number.</span></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><span class="src">src/New/OneLift/ComparisonOperator/ThreeExchanges.lean:47</span></p>
+<p><span>関連研究：Yamana；C. Li；Yang</span></p></td>
+<td style="text-align: left;"><p>これは、指標についての、等しい階数 2e での Rallis の公式である（中心値は、関数等式で、1,…,e でのヘッケ L 値と導手のべきに折り畳まれる）。分岐した局所データは明示的に計算してある。</p>
+<p><span>It is Rallis’s formula at equal rank 2e for a character, whose central value folds by the functional equation into Hecke L-values at 1,…,e and a conductor power, with the ramified local data computed explicitly.</span></p></td>
+<td style="text-align: left;"><p>同じ偶数の階数 2e の定符号のユニタリ群二つのテータ核（行列式のデータつき）を、一方の群の類の上で和を取ると、0 でない定数になり、その絶対値は、固定された因子と導手のノルムを除いて、1,…,e でのヘッケ L 値の積。ひねりを数に変える最初の段。</p>
+<p><span>The theta kernel of two definite unitary groups of the same even rank 2e with determinant data, summed over the classes of one group, is a non-zero constant whose modulus, up to a fixed factor and conductor norms, is a product of Hecke L-values at 1,…,e. This is the first step in turning the twist into a number.</span></p></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><span class="src">src/New/OneLift/FalseLifts/PeriodsOfFalseLifts.lean:53</span></p>
+<p><span>関連研究：C. Wu；Ginzburg–Jiang–Soudry；Jiang–Wu；Rallis</span></p></td>
+<td style="text-align: left;"><p>テータの塔で持ち上げが消えると、部分群の上のテータ周期が消えることは既知。</p>
+<p><span>It is known that vanishing of lifts in a theta tower kills theta periods on a subgroup.</span></p></td>
+<td style="text-align: left;"><p>V = V₁ ⊕ V₂（V₁ は小さい階数）とし、定符号の U(V) の上の形式が、テータ降下、選んだ素点での超平面の和、分裂する一つの素点でのヘッケ多項式（持ち上げの最小の根で）に消されるなら、U(V₂) の上のテータ周期は 0。だから、これらの核から作った形式は、それに直交する。</p>
+<p><span>Let V=V₁⊕V₂ with V₁ of small rank, and take a form on a definite U(V) that is killed by theta descent, by the hyperplane sums at the chosen places (as good forms are), and by a Hecke polynomial at one split place at the smallest root of lifts. Then it has zero theta periods over U(V₂), so the forms built from these kernels are orthogonal to it.</span></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><span class="src">src/New/OneLift/HeckeValues/TwistedValueHeights.lean:53</span></p>
+<p><span>関連研究：Prasanna；Coates–Liang–Sujatha；Y.-S. Lee</span></p></td>
+<td style="text-align: left;"><p>ヘッケ指標の持ち上げのノルムが L 値であること、合同によるその可除性、惰性する素数での可除性は既知。</p>
+<p><span>Norms of lifts of Hecke characters as L-values, their divisibility via congruences, and divisibility at inert primes are known from the literature.</span></p></td>
+<td style="text-align: left;">（結果の説明は無い。既知の事実と関連研究だけ）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><span class="src">src/New/OneLift/LiftVolumeHeight.lean:32</span></p>
+<p><span>関連研究：Böcherer–Dummigan–Schulze-Pillot；X. Zhang；Hida</span></p></td>
+<td style="text-align: left;"><p>持ち上げのノルムを、整な形式と合同の分母で抑えることは、固有形式一つについて既知。</p>
+<p><span>Bounding the norm of a lift by an integral form and a congruence denominator is known in the literature for one eigenform.</span></p></td>
+<td style="text-align: left;">（結果の説明は無い。既知の事実と関連研究だけ）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>このフォルダの中で、内容を既知・出典つきと書いている所</strong>（原文は、節の全文）：</p>
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 43%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所</th>
+<th style="text-align: left;">原文</th>
+<th style="text-align: left;">日本語の一言</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/New/OneLift/HeckeValues/AlgebraicPartIntegrality.lean:37</span></td>
+<td style="text-align: left;"><span>This file proves, for this data, versions of known results: integral group-ring elements that interpolate twisted values of Hecke L-functions (see <code>New.Congruences.Selmer.ClassSums</code>), which are squared norms of theta lifts from U(1) (see <code>Lib.SiegelWeil.RallisInner.SharpData</code>). Here only the side of the squared norms is treated.</span></td>
+<td style="text-align: left;">既知の結果の、このデータについての版：ひねったヘッケ L 値を補間する整な群環の元、それが U(1) からのテータ持ち上げのノルムの二乗であること。ここでは、ノルムの二乗の側だけを扱う。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/New/OneLift/HeckeValues/AlgebraicPartSize.lean:32</span></td>
+<td style="text-align: left;"><span>Critical Hecke L-values of CM fields as squared norms of theta lifts from U(1). See <code>Lib.SiegelWeil.RallisInner.SharpData</code> for sources.</span></td>
+<td style="text-align: left;">CM 体の臨界的なヘッケ L 値を、U(1) からのテータ持ち上げのノルムの二乗として表す。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/New/OneLift/HeckeValues/CharacterLift.lean:46</span></td>
+<td style="text-align: left;"><span>Known; see <code>Lib.SiegelWeil.RallisInner.SharpData</code> for sources. The sections "The lift and the descent" and "The parameter of the line and a Hecke operator" set up, for the data <code>New.LValueData</code>, steps of the known expression of critical Hecke L-values of CM fields as squared norms of theta lifts from U(1).</span></td>
+<td style="text-align: left;">既知。CM 体の臨界的なヘッケ L 値を U(1) からのテータ持ち上げのノルムの二乗として表す既知の式の段を、データ New.LValueData について組み立てる。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ほかのファイルを指すだけの注釈</strong>：10 個。指し先（括弧の中は、指しているファイルの数）：<code>New.OneLift.ComparisonOperator.GluingMaps</code>（3）、<code>New.OneLift.ComparisonOperator.FirstFactors</code>（3）、<code>Lib.SiegelWeil.RallisInner.SharpData</code>（2）、<code>New.Determinant.Exchange.ExplicitMatching</code>（1）、<code>New.OneLift.ComparisonOperator.ProductsSpan</code>（1）、<code>Lib.Weil.DualPair.ThetaLiftConvergence</code>（1）、<code>Lib.Adelic.Reduction.FiniteVolume</code>（1）、<code>New.OneLift.FalseLifts.PeriodsOfFalseLifts</code>（1）、<code>New.OneLift.HeckeValues.TwistedValueHeights</code>（1）、<code>New.Congruences.Selmer.ClassSums</code>（1）、<code>New.OneLift.LiftVolumeHeight</code>（1）。</p>
+
+<div class="pager"><span><a href="sec-c-Determinant.html">← 3.6 New/Determinant：Lower bound: the determinant</a></span><span><a href="sec-c-Congruences.html">3.8 New/Congruences：Lower bound: congruences →</a></span></div></main></div></body></html>

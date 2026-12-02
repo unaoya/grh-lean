@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.15 Lib/Cohomology — 元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</a><ol><li><a href="sec-lit.html" class=""><span class="no">1</span>文献の一覧</a></li><li><a href="sec-topics.html" class=""><span class="no">2</span>主題ごとの一覧</a><ol><li><a href="sec-libnew.html" class=""><span class="no">2.1</span>二つのフォルダ Lib と New：元の版の文書の言い方</a></li><li><a href="sec-t-new-Reduction.html" class=""><span class="no">2.2</span>New/Reduction</a></li><li><a href="sec-t-new-Derivatives.html" class=""><span class="no">2.3</span>New/Derivatives</a></li><li><a href="sec-t-new-UpperBound.html" class=""><span class="no">2.4</span>New/UpperBound</a></li><li><a href="sec-t-new-Spanning.html" class=""><span class="no">2.5</span>New/Spanning</a></li><li><a href="sec-t-new-Determinant.html" class=""><span class="no">2.6</span>New/Determinant</a></li><li><a href="sec-t-new-OneLift.html" class=""><span class="no">2.7</span>New/OneLift</a></li><li><a href="sec-t-new-Congruences.html" class=""><span class="no">2.8</span>New/Congruences</a></li><li><a href="sec-t-new-Appendix.html" class=""><span class="no">2.9</span>New/Appendix</a></li><li><a href="sec-t-lib.html" class=""><span class="no">2.10</span>Lib の全体</a></li><li><a href="sec-t-lib-Adelic.html" class=""><span class="no">2.11</span>Lib/Adelic</a></li><li><a href="sec-t-lib-Analytic.html" class=""><span class="no">2.12</span>Lib/Analytic</a></li><li><a href="sec-t-lib-CM.html" class=""><span class="no">2.13</span>Lib/CM</a></li><li><a href="sec-t-lib-ClassField.html" class=""><span class="no">2.14</span>Lib/ClassField</a></li><li><a href="sec-t-lib-Cohomology.html" class="cur"><span class="no">2.15</span>Lib/Cohomology</a></li><li><a href="sec-t-lib-Cyclotomic.html" class=""><span class="no">2.16</span>Lib/Cyclotomic</a></li><li><a href="sec-t-lib-DiscreteSeries.html" class=""><span class="no">2.17</span>Lib/DiscreteSeries</a></li><li><a href="sec-t-lib-GLn.html" class=""><span class="no">2.18</span>Lib/GLn</a></li><li><a href="sec-t-lib-GaloisRep.html" class=""><span class="no">2.19</span>Lib/GaloisRep</a></li><li><a href="sec-t-lib-General.html" class=""><span class="no">2.20</span>Lib/General</a></li><li><a href="sec-t-lib-LocalGL.html" class=""><span class="no">2.21</span>Lib/LocalGL</a></li><li><a href="sec-t-lib-PadicComparison.html" class=""><span class="no">2.22</span>Lib/PadicComparison</a></li><li><a href="sec-t-lib-PadicHodge.html" class=""><span class="no">2.23</span>Lib/PadicHodge</a></li><li><a href="sec-t-lib-Shimura.html" class=""><span class="no">2.24</span>Lib/Shimura</a></li><li><a href="sec-t-lib-SiegelWeil.html" class=""><span class="no">2.25</span>Lib/SiegelWeil</a></li><li><a href="sec-t-lib-Weil.html" class=""><span class="no">2.26</span>Lib/Weil</a></li><li><a href="sec-kw.html" class=""><span class="no">2.27</span>名前からの索引 (1)：主な語が現れるフォルダ</a></li><li><a href="sec-eponym.html" class=""><span class="no">2.28</span>名前からの索引 (2)：人名の付いた定理・補題・公式</a></li><li><a href="sec-dash.html" class=""><span class="no">2.29</span>名前からの索引 (3)：ダッシュでつないだ人名</a></li></ol></li><li><a href="sec-contrast.html" class=""><span class="no">3</span>「既知」と言っている所と、「ここで足している」と言っている所</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-topics.html">2 主題ごとの一覧</a></div>
+<h2 id="sec:t-lib-Cohomology"><span class="secno" data-lv="1">2.15</span> Lib/Cohomology</h2>
+<p><span class="anchor"></span></p>
+<p>エタールコホモロジー（固有底変換、滑らかな底変換、Leray–Hirsch、射影直線の公式）、Hodge コホモロジーの不動点公式、Woods Hole 公式。</p>
+<p>Lean ファイル 30 個。注釈に中身のあるもの 10 個を、表にする。ほかのファイルを指すだけの注釈（「Known; see … for sources.」の形）は 20 個で、表に入れていない。</p>
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 39%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所</th>
+<th style="text-align: left;">原文（冒頭の文）</th>
+<th style="text-align: left;">日本語の一言</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Cohomology/Etale/FilteredLimits.lean:40</span></td>
+<td style="text-align: left;"><span>Known result: Descent of torsion étale cohomology along v-covers, with excision, transfer and limits.</span></td>
+<td style="text-align: left;">ねじれ係数のエタールコホモロジーの、v 被覆に沿った降下（切除、移送、極限つき）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Cohomology/Hodge/FixedPointFormula.lean:54</span></td>
+<td style="text-align: left;"><span>Known result: the fixed point formula in Hodge cohomology, with local terms computed by Grothendieck symbols.</span></td>
+<td style="text-align: left;">Hodge コホモロジーでの不動点公式（局所項は Grothendieck 記号で計算）。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Cohomology/LerayHirsch.lean:27</span></td>
+<td style="text-align: left;"><span>Known result: Leray–Hirsch theorem that a local basis of cohomology classes is a global basis.</span></td>
+<td style="text-align: left;">Leray–Hirsch の定理（コホモロジー類の局所的な基底は大域的な基底）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Cohomology/PointClass/LinearIndependence.lean:38</span></td>
+<td style="text-align: left;"><span>Known result: Hodge–Tate images of point classes are non-zero and detect degrees of zero-cycles.</span></td>
+<td style="text-align: left;">点の類の Hodge–Tate 像は 0 でなく、0 サイクルの次数を検出する。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Cohomology/ProjectiveLine/ConstantLineFormula.lean:37</span></td>
+<td style="text-align: left;"><span>Known result: the projective line formula for ℤ/ℓ coefficients, where the degree two class is the Chern class of O(1) given by the Kummer sequence.</span></td>
+<td style="text-align: left;">ℤ/ℓ 係数の射影直線の公式（二次の類は、Kummer 列が与える O(1) の Chern 類）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Cohomology/ProjectiveLine/TiltedLineFormula.lean:46</span></td>
+<td style="text-align: left;"><span>Known result: Künneth formula over a field for mod-ℓ étale cohomology, in Leray–Hirsch form.</span></td>
+<td style="text-align: left;">体の上の mod ℓ エタールコホモロジーの Künneth 公式（Leray–Hirsch の形）。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Cohomology/ProperBaseChange/Theorem.lean:57</span></td>
+<td style="text-align: left;"><span>Known result: Proper base change and invariance under extension of algebraically closed fields.</span></td>
+<td style="text-align: left;">固有底変換と、代数閉体の拡大での不変性。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Cohomology/SmoothBaseChange.lean:33</span></td>
+<td style="text-align: left;"><span>Known result: Smooth base change, with restriction to the generic fibre bijective on cohomology.</span></td>
+<td style="text-align: left;">滑らかな底変換（生成ファイバーへの制限がコホモロジーで全単射）。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/Cohomology/TorsionTheories.lean:55</span></td>
+<td style="text-align: left;"><span>Known result: Cup product with a degree-two class and closed supports, for mod-ℓ cohomology as Ext.</span></td>
+<td style="text-align: left;">二次の類とのカップ積と閉じた台（Ext としての mod ℓ コホモロジーについて）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/Cohomology/WoodsHole.lean:66</span></td>
+<td style="text-align: left;"><span>Known result: Half of the holomorphic Lefschetz (Woods Hole) formula for h-forms and correspondences.</span></td>
+<td style="text-align: left;">正則 Lefschetz（Woods Hole）公式の半分（h 形式と対応について）。</td>
+</tr>
+</tbody>
+</table></div>
+
+<div class="pager"><span><a href="sec-t-lib-ClassField.html">← 2.14 Lib/ClassField</a></span><span><a href="sec-t-lib-Cyclotomic.html">2.16 Lib/Cyclotomic →</a></span></div></main></div></body></html>

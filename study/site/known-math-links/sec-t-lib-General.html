@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.20 Lib/General — 元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</a><ol><li><a href="sec-lit.html" class=""><span class="no">1</span>文献の一覧</a></li><li><a href="sec-topics.html" class=""><span class="no">2</span>主題ごとの一覧</a><ol><li><a href="sec-libnew.html" class=""><span class="no">2.1</span>二つのフォルダ Lib と New：元の版の文書の言い方</a></li><li><a href="sec-t-new-Reduction.html" class=""><span class="no">2.2</span>New/Reduction</a></li><li><a href="sec-t-new-Derivatives.html" class=""><span class="no">2.3</span>New/Derivatives</a></li><li><a href="sec-t-new-UpperBound.html" class=""><span class="no">2.4</span>New/UpperBound</a></li><li><a href="sec-t-new-Spanning.html" class=""><span class="no">2.5</span>New/Spanning</a></li><li><a href="sec-t-new-Determinant.html" class=""><span class="no">2.6</span>New/Determinant</a></li><li><a href="sec-t-new-OneLift.html" class=""><span class="no">2.7</span>New/OneLift</a></li><li><a href="sec-t-new-Congruences.html" class=""><span class="no">2.8</span>New/Congruences</a></li><li><a href="sec-t-new-Appendix.html" class=""><span class="no">2.9</span>New/Appendix</a></li><li><a href="sec-t-lib.html" class=""><span class="no">2.10</span>Lib の全体</a></li><li><a href="sec-t-lib-Adelic.html" class=""><span class="no">2.11</span>Lib/Adelic</a></li><li><a href="sec-t-lib-Analytic.html" class=""><span class="no">2.12</span>Lib/Analytic</a></li><li><a href="sec-t-lib-CM.html" class=""><span class="no">2.13</span>Lib/CM</a></li><li><a href="sec-t-lib-ClassField.html" class=""><span class="no">2.14</span>Lib/ClassField</a></li><li><a href="sec-t-lib-Cohomology.html" class=""><span class="no">2.15</span>Lib/Cohomology</a></li><li><a href="sec-t-lib-Cyclotomic.html" class=""><span class="no">2.16</span>Lib/Cyclotomic</a></li><li><a href="sec-t-lib-DiscreteSeries.html" class=""><span class="no">2.17</span>Lib/DiscreteSeries</a></li><li><a href="sec-t-lib-GLn.html" class=""><span class="no">2.18</span>Lib/GLn</a></li><li><a href="sec-t-lib-GaloisRep.html" class=""><span class="no">2.19</span>Lib/GaloisRep</a></li><li><a href="sec-t-lib-General.html" class="cur"><span class="no">2.20</span>Lib/General</a></li><li><a href="sec-t-lib-LocalGL.html" class=""><span class="no">2.21</span>Lib/LocalGL</a></li><li><a href="sec-t-lib-PadicComparison.html" class=""><span class="no">2.22</span>Lib/PadicComparison</a></li><li><a href="sec-t-lib-PadicHodge.html" class=""><span class="no">2.23</span>Lib/PadicHodge</a></li><li><a href="sec-t-lib-Shimura.html" class=""><span class="no">2.24</span>Lib/Shimura</a></li><li><a href="sec-t-lib-SiegelWeil.html" class=""><span class="no">2.25</span>Lib/SiegelWeil</a></li><li><a href="sec-t-lib-Weil.html" class=""><span class="no">2.26</span>Lib/Weil</a></li><li><a href="sec-kw.html" class=""><span class="no">2.27</span>名前からの索引 (1)：主な語が現れるフォルダ</a></li><li><a href="sec-eponym.html" class=""><span class="no">2.28</span>名前からの索引 (2)：人名の付いた定理・補題・公式</a></li><li><a href="sec-dash.html" class=""><span class="no">2.29</span>名前からの索引 (3)：ダッシュでつないだ人名</a></li></ol></li><li><a href="sec-contrast.html" class=""><span class="no">3</span>「既知」と言っている所と、「ここで足している」と言っている所</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-topics.html">2 主題ごとの一覧</a></div>
+<h2 id="sec:t-lib-General"><span class="secno" data-lv="1">2.20</span> Lib/General</h2>
+<p><span class="anchor"></span></p>
+<p>一般の補題：線形代数（単因子、Smith 標準形、Fitting イデアル）、べき級数、解析（フーリエ変換、ガウス積分）、測度、幾何（直線束、Serre の定理）、初等整数論。</p>
+<p>Lean ファイル 68 個。注釈に中身のあるもの 29 個を、表にする。ほかのファイルを指すだけの注釈（「Known; see … for sources.」の形）は 11 個で、表に入れていない。</p>
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 39%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所</th>
+<th style="text-align: left;">原文（冒頭の文）</th>
+<th style="text-align: left;">日本語の一言</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/General/Algebra/BlockFittingBound.lean:24</span></td>
+<td style="text-align: left;"><span>General linear algebra over a discrete valuation ring (elementary divisors).</span></td>
+<td style="text-align: left;">離散付値環の上の一般の線形代数（単因子）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/General/Algebra/CartanMap.lean:28</span></td>
+<td style="text-align: left;"><span>Known result: The Cartan map has finite cokernel.</span></td>
+<td style="text-align: left;">Cartan 写像の余核は有限。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/General/Algebra/CohomologyBaseChange.lean:39</span></td>
+<td style="text-align: left;"><span>The arguments are the usual ones: the Yoneda lemma, exactness of tensoring with a flat module, and the tensor-hom adjunction.</span></td>
+<td style="text-align: left;">いつもの議論：米田の補題、平坦加群とのテンソルの完全性、テンソルと Hom の随伴。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/General/Algebra/FittingIdealsAndLengths.lean:30</span></td>
+<td style="text-align: left;"><span>Three standard properties of Fitting ideals are proved in the cases that are used, for fixed generators: base change (Stacks Project, Tag 07ZA), the product rule for an exact sequence, and the bound by a length.</span></td>
+<td style="text-align: left;">Fitting イデアルの標準的な三つの性質を、使う場合について証明する（底変換、ほか）。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/General/Algebra/IntegralPowerSeries.lean:30</span></td>
+<td style="text-align: left;"><span>Known results: the chain rule and the functional equation of the exponential for formal power series, and Legendre’s formula for the valuation of a factorial.</span></td>
+<td style="text-align: left;">形式的べき級数の連鎖律と指数関数の関数等式、階乗の付値についての Legendre の公式。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/General/Algebra/MultivariatePolynomials.lean:31</span></td>
+<td style="text-align: left;"><span>All results are known.</span></td>
+<td style="text-align: left;">すべて既知。重複度つきの組合せ的零点定理の一つの形、など。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/General/Algebra/ResidueSums.lean:18</span></td>
+<td style="text-align: left;"><span>The residue sums rest on Lagrange interpolation.</span></td>
+<td style="text-align: left;">留数の和は Lagrange 補間による。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/General/Algebra/SeriesBounds.lean:36</span></td>
+<td style="text-align: left;"><span>Known result: the Gauss norm equals the supremum norm on the unit polydisc over an algebraically closed valued field.</span></td>
+<td style="text-align: left;">代数閉な付値体の上で、Gauss ノルムは単位多重円板の上の上限ノルムに等しい。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/General/Algebra/SeriesCongruences.lean:26</span></td>
+<td style="text-align: left;"><span>Known result: elementary facts on power series in characteristic <code>p</code>.</span></td>
+<td style="text-align: left;">標数 p のべき級数の初等的な事実。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/General/Algebra/SharpMinors.lean:22</span></td>
+<td style="text-align: left;"><span>Known result: Length of a matrix kernel modulo <code>a</code> over a discrete valuation ring via maximal minors.</span></td>
+<td style="text-align: left;">離散付値環の上で、a を法とした行列の核の長さを、最大の小行列式で表す。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/General/Analysis/FourierTransforms.lean:25</span></td>
+<td style="text-align: left;"><span>The results of this file include the Stone–Weierstrass theorem for a monoid of functions, Fourier inversion on a compact quotient of an abelian group, and the decay of Fourier transforms by integration by parts.</span></td>
+<td style="text-align: left;">関数のモノイドについての Stone–Weierstrass の定理、アーベル群のコンパクトな商の上のフーリエ反転、など。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/General/Analysis/GaussianIntegral.lean:26</span></td>
+<td style="text-align: left;"><span>The Ostrowski–Taussky inequality and the complex Gaussian integral are known results.</span></td>
+<td style="text-align: left;">Ostrowski–Taussky の不等式と、複素ガウス積分は既知。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/General/Analysis/HolomorphicIntegrals.lean:33</span></td>
+<td style="text-align: left;"><span>Known result: an upper bound for Hua’s determinant integral.</span></td>
+<td style="text-align: left;">Hua の行列式の積分の上界。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/General/Analysis/MeanValueAndTaylor.lean:27</span></td>
+<td style="text-align: left;"><span>The results of this file include the mean value property of holomorphic functions and the fact that an entire function is determined by its Taylor series at 0.</span></td>
+<td style="text-align: left;">正則関数の平均値の性質、整関数が 0 での Taylor 級数で決まること、など。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/General/Combinatorics.lean:28</span></td>
+<td style="text-align: left;"><span>Known results: the q-binomial theorem, counted over the subspaces of a finite vector space, and the bialternant formula for Schur polynomials.</span></td>
+<td style="text-align: left;">q 二項定理（有限ベクトル空間の部分空間の上で数える）と、Schur 多項式の bialternant 公式。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/General/Geometry/GaloisCovers.lean:45</span></td>
+<td style="text-align: left;"><span>The isomorphisms of fields come from Steinitz’s theorem, and the étaleness criterion is that of Chase–Harrison–Rosenberg.</span></td>
+<td style="text-align: left;">体の同型は Steinitz の定理から。エタール性の判定法は Chase–Harrison–Rosenberg のもの。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/General/Geometry/LineBundles.lean:29</span></td>
+<td style="text-align: left;"><span>These are standard facts on line bundles and faithfully flat descent, in the language of ring-valued points.</span></td>
+<td style="text-align: left;">直線束と忠実平坦降下の標準的な事実（環に値を取る点の言葉で）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/General/Geometry/SerreTheorem.lean:35</span></td>
+<td style="text-align: left;"><span>Known result: a case of the surjectivity half of Serre’s theorem on sections of powers of a projective embedding.</span></td>
+<td style="text-align: left;">射影埋め込みのべきの切断についての Serre の定理の、全射性の半分の場合。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/General/Groups/IndexOfProduct.lean:9</span></td>
+<td style="text-align: left;"><span>Known result: the index of a product of subgroups in a finite product of groups is the product of the indices.</span></td>
+<td style="text-align: left;">群の有限積の中の、部分群の積の指数は、指数の積。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/General/LinearAlgebra/Eigenvalues.lean:25</span></td>
+<td style="text-align: left;"><span>Known result: Amitsur’s theorem that integral characteristic polynomials on a spanning set give them on the whole algebra.</span></td>
+<td style="text-align: left;">Amitsur の定理：張る集合の上で特性多項式が整なら、代数全体でも整。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/General/LinearAlgebra/HermiteForm.lean:30</span></td>
+<td style="text-align: left;"><span>The property <code>New.IsValuationPair</code> and the Smith normal form are in <code>Lib.General.LinearAlgebra.IntegralLattices</code>.</span></td>
+<td style="text-align: left;">Smith 標準形は Lib.General.LinearAlgebra.IntegralLattices にある、とある。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/General/LinearAlgebra/IntegralLattices.lean:38</span></td>
+<td style="text-align: left;"><span>Known result: Commutativity of the spherical Hecke algebra of GL_n.</span></td>
+<td style="text-align: left;">GL_n の球ヘッケ環の可換性。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/General/LinearAlgebra/MatrixNormBounds.lean:21</span></td>
+<td style="text-align: left;"><span>Known result: Auerbach’s lemma, here for a compact family of linear forms.</span></td>
+<td style="text-align: left;">Auerbach の補題（線形形式のコンパクトな族について）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/General/Measure/FibreMeasure.lean:21</span></td>
+<td style="text-align: left;"><span>Fibre measures: Weil, Sur la formule de Siegel dans la théorie des groupes classiques, no. 6.</span></td>
+<td style="text-align: left;">ファイバー測度：Weil の論文の no. 6。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/General/Measure/IdempotentKernel.lean:22</span></td>
+<td style="text-align: left;"><span>The results of this file are standard.</span></td>
+<td style="text-align: left;">標準的な結果。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/General/NumberTheory/FrobeniusOrbits.lean:35</span></td>
+<td style="text-align: left;"><span>Known: standard facts on finite fields and on residue fields of CM fields.</span></td>
+<td style="text-align: left;">有限体と、CM 体の剰余体の標準的な事実。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/General/NumberTheory/GaussValuation.lean:26</span></td>
+<td style="text-align: left;"><span>Known result: Gauss norms and Gauss’s lemma for polynomials over the integral elements of ℚ̄_ℓ.</span></td>
+<td style="text-align: left;">ℚ̄_ℓ の整な元の上の多項式についての Gauss ノルムと Gauss の補題。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/General/NumberTheory/PadicLimitsValuation.lean:33</span></td>
+<td style="text-align: left;"><span>Known result: Teichmüller representatives as limits of powers.</span></td>
+<td style="text-align: left;">べきの極限としての Teichmüller 代表元。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/General/NumberTheory/SUnitsAndClassNumber.lean:34</span></td>
+<td style="text-align: left;"><span>Dirichlet’s <code>S</code>-unit theorem is deduced from the unit theorem in Mathlib, and the class number bound is a crude explicit form of the finiteness of the class number, deduced from Minkowski’s bound in Mathlib.</span></td>
+<td style="text-align: left;">Dirichlet の S 単数定理（Mathlib の単数定理から導く）と、類数の有限性の粗い明示的な形。</td>
+</tr>
+</tbody>
+</table></div>
+
+<div class="pager"><span><a href="sec-t-lib-GaloisRep.html">← 2.19 Lib/GaloisRep</a></span><span><a href="sec-t-lib-LocalGL.html">2.21 Lib/LocalGL →</a></span></div></main></div></body></html>

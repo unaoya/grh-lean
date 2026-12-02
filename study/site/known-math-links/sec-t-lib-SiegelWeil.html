@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.25 Lib/SiegelWeil — 元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</a><ol><li><a href="sec-lit.html" class=""><span class="no">1</span>文献の一覧</a></li><li><a href="sec-topics.html" class=""><span class="no">2</span>主題ごとの一覧</a><ol><li><a href="sec-libnew.html" class=""><span class="no">2.1</span>二つのフォルダ Lib と New：元の版の文書の言い方</a></li><li><a href="sec-t-new-Reduction.html" class=""><span class="no">2.2</span>New/Reduction</a></li><li><a href="sec-t-new-Derivatives.html" class=""><span class="no">2.3</span>New/Derivatives</a></li><li><a href="sec-t-new-UpperBound.html" class=""><span class="no">2.4</span>New/UpperBound</a></li><li><a href="sec-t-new-Spanning.html" class=""><span class="no">2.5</span>New/Spanning</a></li><li><a href="sec-t-new-Determinant.html" class=""><span class="no">2.6</span>New/Determinant</a></li><li><a href="sec-t-new-OneLift.html" class=""><span class="no">2.7</span>New/OneLift</a></li><li><a href="sec-t-new-Congruences.html" class=""><span class="no">2.8</span>New/Congruences</a></li><li><a href="sec-t-new-Appendix.html" class=""><span class="no">2.9</span>New/Appendix</a></li><li><a href="sec-t-lib.html" class=""><span class="no">2.10</span>Lib の全体</a></li><li><a href="sec-t-lib-Adelic.html" class=""><span class="no">2.11</span>Lib/Adelic</a></li><li><a href="sec-t-lib-Analytic.html" class=""><span class="no">2.12</span>Lib/Analytic</a></li><li><a href="sec-t-lib-CM.html" class=""><span class="no">2.13</span>Lib/CM</a></li><li><a href="sec-t-lib-ClassField.html" class=""><span class="no">2.14</span>Lib/ClassField</a></li><li><a href="sec-t-lib-Cohomology.html" class=""><span class="no">2.15</span>Lib/Cohomology</a></li><li><a href="sec-t-lib-Cyclotomic.html" class=""><span class="no">2.16</span>Lib/Cyclotomic</a></li><li><a href="sec-t-lib-DiscreteSeries.html" class=""><span class="no">2.17</span>Lib/DiscreteSeries</a></li><li><a href="sec-t-lib-GLn.html" class=""><span class="no">2.18</span>Lib/GLn</a></li><li><a href="sec-t-lib-GaloisRep.html" class=""><span class="no">2.19</span>Lib/GaloisRep</a></li><li><a href="sec-t-lib-General.html" class=""><span class="no">2.20</span>Lib/General</a></li><li><a href="sec-t-lib-LocalGL.html" class=""><span class="no">2.21</span>Lib/LocalGL</a></li><li><a href="sec-t-lib-PadicComparison.html" class=""><span class="no">2.22</span>Lib/PadicComparison</a></li><li><a href="sec-t-lib-PadicHodge.html" class=""><span class="no">2.23</span>Lib/PadicHodge</a></li><li><a href="sec-t-lib-Shimura.html" class=""><span class="no">2.24</span>Lib/Shimura</a></li><li><a href="sec-t-lib-SiegelWeil.html" class="cur"><span class="no">2.25</span>Lib/SiegelWeil</a></li><li><a href="sec-t-lib-Weil.html" class=""><span class="no">2.26</span>Lib/Weil</a></li><li><a href="sec-kw.html" class=""><span class="no">2.27</span>名前からの索引 (1)：主な語が現れるフォルダ</a></li><li><a href="sec-eponym.html" class=""><span class="no">2.28</span>名前からの索引 (2)：人名の付いた定理・補題・公式</a></li><li><a href="sec-dash.html" class=""><span class="no">2.29</span>名前からの索引 (3)：ダッシュでつないだ人名</a></li></ol></li><li><a href="sec-contrast.html" class=""><span class="no">3</span>「既知」と言っている所と、「ここで足している」と言っている所</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-topics.html">2 主題ごとの一覧</a></div>
+<h2 id="sec:t-lib-SiegelWeil"><span class="secno" data-lv="1">2.25</span> Lib/SiegelWeil</h2>
+<p><span class="anchor"></span></p>
+<p>Siegel–Weil 公式、Rallis の内積公式（doubling）、Siegel の公式と局所密度、質量公式、Kneser の隣接格子、basis problem、テータの塔。</p>
+<p>Lean ファイル 27 個。注釈に中身のあるもの 16 個を、表にする。ほかのファイルを指すだけの注釈（「Known; see … for sources.」の形）は 8 個で、表に入れていない。</p>
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 39%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所</th>
+<th style="text-align: left;">原文（冒頭の文）</th>
+<th style="text-align: left;">日本語の一言</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/SiegelWeil/Formula/StrongApproximation.lean:35</span></td>
+<td style="text-align: left;"><span>A weak substitute for strong approximation for special unitary groups.</span></td>
+<td style="text-align: left;">特殊ユニタリ群の強近似の、弱い代用。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/SiegelWeil/Formula/WeilRange.lean:42</span></td>
+<td style="text-align: left;"><span>Siegel–Weil formula in the convergent range.</span></td>
+<td style="text-align: left;">収束する範囲での Siegel–Weil 公式。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/SiegelWeil/Mass.lean:32</span></td>
+<td style="text-align: left;"><span>Part of a known result, the mass formula for unimodular hermitian lattices: masses in consecutive ranks are compared through the class sums of norm one vectors.</span></td>
+<td style="text-align: left;">既知の結果の一部：ユニモジュラーなエルミート格子の質量公式（隣り合う階数の質量を比べる）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/SiegelWeil/NeighbourLattices.lean:44</span></td>
+<td style="text-align: left;"><span>Known result: Kneser’s neighbours.</span></td>
+<td style="text-align: left;">Kneser の隣接格子。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/SiegelWeil/OneVector/ClassGaussSums.lean:31</span></td>
+<td style="text-align: left;"><span>Known result: bounds for local densities of hermitian forms by Gauss sums, part of Siegel’s formula for representing a number by a hermitian form.</span></td>
+<td style="text-align: left;">ガウス和による、エルミート形式の局所密度の評価（数をエルミート形式で表す Siegel の公式の一部）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/SiegelWeil/OneVector/SemilocalDensityBounds.lean:28</span></td>
+<td style="text-align: left;"><span>Known result: bounds for local densities of hermitian forms by Gauss sums, part of Siegel’s formula for representing a number by a hermitian form.</span></td>
+<td style="text-align: left;">ガウス和による、エルミート形式の局所密度の評価（Siegel の公式の一部）。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean:38</span></td>
+<td style="text-align: left;"><span>Known result: Siegel’s formula for representing a number by a hermitian form. ／ Known result: Mass formula for unimodular hermitian lattices, as the ratio of consecutive masses.</span></td>
+<td style="text-align: left;">数をエルミート形式で表すことについての Siegel の公式。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/SiegelWeil/OneVector/StandardQuadrics.lean:23</span></td>
+<td style="text-align: left;"><span>Known result: a local density bound for hermitian forms.</span></td>
+<td style="text-align: left;">エルミート形式の局所密度の評価。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/SiegelWeil/RallisInner/Doubling.lean:36</span></td>
+<td style="text-align: left;"><span>Rallis inner product formula by doubling.</span></td>
+<td style="text-align: left;">doubling による Rallis の内積公式。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/SiegelWeil/RallisInner/SharpData.lean:51</span></td>
+<td style="text-align: left;"><span>Rallis inner product formula by doubling. ／ Critical Hecke L-values of CM fields as squared norms of theta lifts from U(1).</span></td>
+<td style="text-align: left;">doubling による Rallis の内積公式。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/SiegelWeil/Reproduction.lean:37</span></td>
+<td style="text-align: left;"><span>Known result: Basis problem in the stable range, as a reproducing formula.</span></td>
+<td style="text-align: left;">安定域での basis problem（再生公式として）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/SiegelWeil/SingularForms/UnimodularCoefficients.lean:44</span></td>
+<td style="text-align: left;"><span>Known result: Singular forms are governed by their coefficients at unimodular indices.</span></td>
+<td style="text-align: left;">特異形式は、ユニモジュラーな添字での係数で決まる。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/SiegelWeil/Tower/FunctionalEquation.lean:26</span></td>
+<td style="text-align: left;"><span>Known result: analytic continuation and functional equation of Hecke <code>L</code>-functions.</span></td>
+<td style="text-align: left;">ヘッケ L 関数の解析接続と関数等式。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/SiegelWeil/Tower/LargeSideConstantTerm.lean:43</span></td>
+<td style="text-align: left;"><span>Known result: the tower property for the constant term of a theta lift along an isotropic line.</span></td>
+<td style="text-align: left;">等方的な直線に沿った、テータ持ち上げの定数項についての塔の性質。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/SiegelWeil/Tower/TestVector.lean:27</span></td>
+<td style="text-align: left;"><span>Known; see <code>Lib.Weil.MixedModel.ZeroTerm</code> for sources.</span></td>
+<td style="text-align: left;">既知の結果の一部：ヘッケ L 関数の解析接続と関数等式。試験関数は、変数のスケールを除いて Tate のもの。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/SiegelWeil/UnramifiedSeries/RallisSeries.lean:56</span></td>
+<td style="text-align: left;"><span>Part of a known result: non-vanishing of theta lifts in large rank.</span></td>
+<td style="text-align: left;">既知の結果の一部：大きい階数でのテータ持ち上げの非消滅。</td>
+</tr>
+</tbody>
+</table></div>
+
+<div class="pager"><span><a href="sec-t-lib-Shimura.html">← 2.24 Lib/Shimura</a></span><span><a href="sec-t-lib-Weil.html">2.26 Lib/Weil →</a></span></div></main></div></body></html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.3 New/Derivatives：Derivatives of theta functions — 元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</a><ol><li><a href="sec-lit.html" class=""><span class="no">1</span>文献の一覧</a></li><li><a href="sec-topics.html" class=""><span class="no">2</span>主題ごとの一覧</a></li><li><a href="sec-contrast.html" class=""><span class="no">3</span>「既知」と言っている所と、「ここで足している」と言っている所</a><ol><li><a href="sec-c-how.html" class=""><span class="no">3.1</span>読み方</a></li><li><a href="sec-c-Reduction.html" class=""><span class="no">3.2</span>New/Reduction：The theorem and its reduction</a></li><li><a href="sec-c-Derivatives.html" class="cur"><span class="no">3.3</span>New/Derivatives：Derivatives of theta functions</a></li><li><a href="sec-c-UpperBound.html" class=""><span class="no">3.4</span>New/UpperBound：Upper bound: a composite lift</a></li><li><a href="sec-c-Spanning.html" class=""><span class="no">3.5</span>New/Spanning：Spanning: a second moment</a></li><li><a href="sec-c-Determinant.html" class=""><span class="no">3.6</span>New/Determinant：Lower bound: the determinant</a></li><li><a href="sec-c-OneLift.html" class=""><span class="no">3.7</span>New/OneLift：Lower bound: one lift</a></li><li><a href="sec-c-Congruences.html" class=""><span class="no">3.8</span>New/Congruences：Lower bound: congruences</a></li><li><a href="sec-c-Appendix.html" class=""><span class="no">3.9</span>New/Appendix：Supplement</a></li><li><a href="sec-c-Main.html" class=""><span class="no">3.10</span>New/Main.lean（New の直下）</a></li></ol></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-contrast.html">3 「既知」と言っている所と、「ここで足している」と言っている所</a></div>
+<h2 id="sec:c-Derivatives"><span class="secno" data-lv="1">3.3</span> New/Derivatives：Derivatives of theta functions</h2>
+<p><span class="anchor"></span></p>
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 33%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所と、挙げている文献</th>
+<th style="text-align: left;">既知と言っている所</th>
+<th style="text-align: left;">ここで足していると言っている所</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><p><span class="src">src/New/Derivatives/Divisibility/Count.lean:48</span></p>
+<p><span>関連研究：Katz；Chellali；Fujiwara；Bannai–Kobayashi–Yasuda</span></p></td>
+<td style="text-align: left;"><p>虚二次体の上の、惰性する p での、一変数・二変数の可除性は既知。</p>
+<p><span>One- and two-variable divisibility at inert <code>p</code> over an imaginary quadratic field is known in the literature.</span></p></td>
+<td style="text-align: left;">（結果の説明は無い。既知の事実と関連研究だけ）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><span class="src">src/New/Derivatives/FormalGroup/Exponent.lean:37</span></p>
+<p><span>以前の評価：Bannai–Kobayashi；Bannai–Kobayashi；Bannai–Kobayashi–Yasuda；Fujiwara</span></p></td>
+<td style="text-align: left;"><p>惰性する素数での、一つの曲線についての以前の評価（ここでは使わない）。</p>
+<p><span>Earlier bounds for one curve at inert primes, which are not used.</span></p></td>
+<td style="text-align: left;">（結果の説明は無い。既知の事実と関連研究だけ）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><p><span class="src">src/New/Derivatives/Sharpness/BoundAttained.lean:33</span></p>
+<p><span>関連研究：Bannai–Kobayashi；Bannai–Kobayashi–Yasuda；Schneider–Teitelbaum；Bannai–Kobayashi</span></p></td>
+<td style="text-align: left;"><p>一つの曲線についての最良性（傾き p/(p²−1)、無限個の次数で達成）は既知。</p>
+<p><span>Sharpness for one curve (slope <code>p / (p² - 1)</code>, attained in infinitely many degrees) is known in the literature.</span></p></td>
+<td style="text-align: left;">（結果の説明は無い。既知の事実と関連研究だけ）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p><span class="src">src/New/Derivatives/Vacuum/TightFrames.lean:56</span></p>
+<p><span>関連研究：Conway–Sloane；Finis；Mumford</span></p></td>
+<td style="text-align: left;"><p>eutactic な星（タイトフレームをなすベクトルの集合）、テータ関数の同種公式、ねじれ点での値による整性は既知。</p>
+<p><span>Eutactic stars (sets of vectors that form a tight frame), the isogeny formula for theta functions and integrality via torsion values are known from the literature.</span></p></td>
+<td style="text-align: left;"><p>CM 曲線の単項式の切断の積を、スケール a/δ̄ のタイトフレームで引き戻すと、フーリエ反転により、有限部分のあるベクトルのテータ関数になる。そのテータ値と、有理点での平行移動の jet 級数は、切断ごとのものの積。ベクトルの値は単項式のねじれ点での値の積なので、すべての p 進素点で整。</p>
+<p><span>A product of monomial sections of a CM curve, pulled back along a tight frame at scale <code>a / δ̄</code>, for an integer <code>δ</code> of <code>K</code> and a point <code>a</code> of the lattice of the curve, is the theta function of a vector of the finite part, by Fourier inversion. The theta value and the jet series of each rational translate are the products of those of the translated sections. The values of the vector are products of torsion values of monomials, so they are integral at every <code>p</code>-adic place.</span></p></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>このフォルダの中で、内容を既知・出典つきと書いている所</strong>（原文は、節の全文）：</p>
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 43%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所</th>
+<th style="text-align: left;">原文</th>
+<th style="text-align: left;">日本語の一言</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/New/Derivatives/FormalGroup/Resolution.lean:36</span></td>
+<td style="text-align: left;"><span>A resolution of the identity is a Parseval frame.</span></td>
+<td style="text-align: left;">単位の分解は Parseval フレームである。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/New/Derivatives/Sharpness/NearPairs.lean:42</span></td>
+<td style="text-align: left;"><span>Legendre’s formula for <code>v(n!)</code> is classical.</span></td>
+<td style="text-align: left;">v(n!) についての Legendre の公式は古典的。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/New/Derivatives/Sharpness/OneCurve.lean:28</span></td>
+<td style="text-align: left;"><span>At inert primes the rate <code>γ_p</code> is that of Katz, Divisibilities, congruences, and Cartier duality.</span></td>
+<td style="text-align: left;">惰性する素数での率 γ_p は、Katz のもの。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/New/Derivatives/Vacuum/Scale.lean:29</span></td>
+<td style="text-align: left;"><span>The modulus of <code>jetScale</code> is computed from the formula of Chowla and Selberg, <code>New.CMLattice.chowla_selberg</code>.</span></td>
+<td style="text-align: left;">jetScale の絶対値は、Chowla と Selberg の公式から計算される。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+
+<div class="pager"><span><a href="sec-c-Reduction.html">← 3.2 New/Reduction：The theorem and its reduction</a></span><span><a href="sec-c-UpperBound.html">3.4 New/UpperBound：Upper bound: a composite lift →</a></span></div></main></div></body></html>

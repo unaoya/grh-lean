@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.17 Lib/DiscreteSeries — 元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">元の版 grh の注釈から集めた、既知の数学とのつながり 文献、既知の理論の名前、「既知」と「ここで足している」の対照（資料）</a><ol><li><a href="sec-lit.html" class=""><span class="no">1</span>文献の一覧</a></li><li><a href="sec-topics.html" class=""><span class="no">2</span>主題ごとの一覧</a><ol><li><a href="sec-libnew.html" class=""><span class="no">2.1</span>二つのフォルダ Lib と New：元の版の文書の言い方</a></li><li><a href="sec-t-new-Reduction.html" class=""><span class="no">2.2</span>New/Reduction</a></li><li><a href="sec-t-new-Derivatives.html" class=""><span class="no">2.3</span>New/Derivatives</a></li><li><a href="sec-t-new-UpperBound.html" class=""><span class="no">2.4</span>New/UpperBound</a></li><li><a href="sec-t-new-Spanning.html" class=""><span class="no">2.5</span>New/Spanning</a></li><li><a href="sec-t-new-Determinant.html" class=""><span class="no">2.6</span>New/Determinant</a></li><li><a href="sec-t-new-OneLift.html" class=""><span class="no">2.7</span>New/OneLift</a></li><li><a href="sec-t-new-Congruences.html" class=""><span class="no">2.8</span>New/Congruences</a></li><li><a href="sec-t-new-Appendix.html" class=""><span class="no">2.9</span>New/Appendix</a></li><li><a href="sec-t-lib.html" class=""><span class="no">2.10</span>Lib の全体</a></li><li><a href="sec-t-lib-Adelic.html" class=""><span class="no">2.11</span>Lib/Adelic</a></li><li><a href="sec-t-lib-Analytic.html" class=""><span class="no">2.12</span>Lib/Analytic</a></li><li><a href="sec-t-lib-CM.html" class=""><span class="no">2.13</span>Lib/CM</a></li><li><a href="sec-t-lib-ClassField.html" class=""><span class="no">2.14</span>Lib/ClassField</a></li><li><a href="sec-t-lib-Cohomology.html" class=""><span class="no">2.15</span>Lib/Cohomology</a></li><li><a href="sec-t-lib-Cyclotomic.html" class=""><span class="no">2.16</span>Lib/Cyclotomic</a></li><li><a href="sec-t-lib-DiscreteSeries.html" class="cur"><span class="no">2.17</span>Lib/DiscreteSeries</a></li><li><a href="sec-t-lib-GLn.html" class=""><span class="no">2.18</span>Lib/GLn</a></li><li><a href="sec-t-lib-GaloisRep.html" class=""><span class="no">2.19</span>Lib/GaloisRep</a></li><li><a href="sec-t-lib-General.html" class=""><span class="no">2.20</span>Lib/General</a></li><li><a href="sec-t-lib-LocalGL.html" class=""><span class="no">2.21</span>Lib/LocalGL</a></li><li><a href="sec-t-lib-PadicComparison.html" class=""><span class="no">2.22</span>Lib/PadicComparison</a></li><li><a href="sec-t-lib-PadicHodge.html" class=""><span class="no">2.23</span>Lib/PadicHodge</a></li><li><a href="sec-t-lib-Shimura.html" class=""><span class="no">2.24</span>Lib/Shimura</a></li><li><a href="sec-t-lib-SiegelWeil.html" class=""><span class="no">2.25</span>Lib/SiegelWeil</a></li><li><a href="sec-t-lib-Weil.html" class=""><span class="no">2.26</span>Lib/Weil</a></li><li><a href="sec-kw.html" class=""><span class="no">2.27</span>名前からの索引 (1)：主な語が現れるフォルダ</a></li><li><a href="sec-eponym.html" class=""><span class="no">2.28</span>名前からの索引 (2)：人名の付いた定理・補題・公式</a></li><li><a href="sec-dash.html" class=""><span class="no">2.29</span>名前からの索引 (3)：ダッシュでつないだ人名</a></li></ol></li><li><a href="sec-contrast.html" class=""><span class="no">3</span>「既知」と言っている所と、「ここで足している」と言っている所</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-topics.html">2 主題ごとの一覧</a></div>
+<h2 id="sec:t-lib-DiscreteSeries"><span class="secno" data-lv="1">2.17</span> Lib/DiscreteSeries</h2>
+<p><span class="anchor"></span></p>
+<p>実ユニタリ群の離散系列：指標と形式次数（Harish-Chandra）、Flensted-Jensen の関数、正則離散系列、ハール測度、Bruhat 分解、離散系列のテータ対応、ベッセル部分群。</p>
+<p>Lean ファイル 40 個。注釈に中身のあるもの 26 個を、表にする。ほかのファイルを指すだけの注釈（「Known; see … for sources.」の形）は 13 個で、表に入れていない。</p>
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 39%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所</th>
+<th style="text-align: left;">原文（冒頭の文）</th>
+<th style="text-align: left;">日本語の一言</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Bessel/FrameFibre.lean:31</span></td>
+<td style="text-align: left;"><span>Known result: the fibre measure of the Gram map on tuples of vectors, in terms of Haar measure of the unitary group.</span></td>
+<td style="text-align: left;">ベクトルの組の上のグラム写像のファイバー測度（ユニタリ群のハール測度で表す）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Bessel/UnipotentHaarMeasure.lean:38</span></td>
+<td style="text-align: left;"><span>No Bessel model is constructed here.</span></td>
+<td style="text-align: left;">ここではベッセル模型は作らない。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Bruhat/BigCell.lean:32</span></td>
+<td style="text-align: left;"><span>This is a case of the known Bruhat decomposition of a unitary group on its big cell.</span></td>
+<td style="text-align: left;">ユニタリ群の、大きい胞の上の Bruhat 分解の場合。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Bruhat/ComplexPlace.lean:33</span></td>
+<td style="text-align: left;"><span>Known results: polar coordinates on ℂ^κ, the Cartan decomposition of a unitary group of rank one, and the invariant measure of the hyperboloid h(v, v) = −1, here written in the coordinates of the top floor.</span></td>
+<td style="text-align: left;">ℂ^κ の極座標、階数 1 のユニタリ群の Cartan 分解、双曲面 h(v, v) = −1 の不変測度。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean:40</span></td>
+<td style="text-align: left;"><span>The file belongs to two known theories: isotropic flags in unitary groups (see <code>Lib.DiscreteSeries.Bruhat.ComplexPlace</code>), and Poincaré series along a Bessel subgroup with their unfolding, for which it supplies the groups.</span></td>
+<td style="text-align: left;">二つの既知の理論に属する：ユニタリ群の等方的な旗と、ベッセル部分群に沿ったポアンカレ級数。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean:28</span></td>
+<td style="text-align: left;"><span>Standard consequences of Fubini’s theorem and the inequalities of Cauchy–Schwarz and Plancherel.</span></td>
+<td style="text-align: left;">Fubini の定理と、Cauchy–Schwarz・Plancherel の不等式の標準的な帰結。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Bruhat/QuadricBlocks.lean:34</span></td>
+<td style="text-align: left;"><span>Elementary: Tonelli’s theorem and the invariance of Haar measure.</span></td>
+<td style="text-align: left;">初等的：Tonelli の定理とハール測度の不変性。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Bruhat/SphereFibres.lean:19</span></td>
+<td style="text-align: left;"><span>Elementary: polar coordinates.</span></td>
+<td style="text-align: left;">初等的：極座標。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Character/FormalDegree.lean:33</span></td>
+<td style="text-align: left;"><span>Known result: Discrete series character on the compact Cartan via orbital integrals, and formal degree.</span></td>
+<td style="text-align: left;">軌道積分による、コンパクト Cartan の上の離散系列の指標と、形式次数。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Character/OpenOrbitIntegral.lean:40</span></td>
+<td style="text-align: left;"><span>This is part of the known computation of the discrete series character on the compact Cartan subgroup by orbital integrals, see <code>Lib.DiscreteSeries.Character.FormalDegree</code>.</span></td>
+<td style="text-align: left;">軌道積分による、コンパクト Cartan 部分群の上の離散系列指標の既知の計算の一部。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Character/WeylCharacterFormula.lean:37</span></td>
+<td style="text-align: left;"><span>Known result: Weyl character formula for U(n) and products of unitary groups.</span></td>
+<td style="text-align: left;">U(n) とユニタリ群の積についての Weyl の指標公式。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/CuspKernel.lean:23</span></td>
+<td style="text-align: left;"><span>Known result: coefficients of integrable discrete series are cusp forms.</span></td>
+<td style="text-align: left;">可積分な離散系列の係数は尖点形式。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean:39</span></td>
+<td style="text-align: left;"><span>The definitions are part of three known results, each treated in another file: * Flensted-Jensen’s function as the coefficient of the lowest K-type of a discrete series, in <code>Lib.DiscreteSeries.FlenstedJensen.PsiKTypes</code>; * the lowest K-type and the Casimir value determine a discrete series coefficient, in […]</span></td>
+<td style="text-align: left;">定義は三つの既知の結果の一部（Flensted-Jensen の関数＝離散系列の最低 K 型の係数、ほか）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/FlenstedJensen/PsiKTypes.lean:36</span></td>
+<td style="text-align: left;"><span>Known result: Flensted-Jensen’s function c_λ on U(p,q), classically the coefficient of the lowest K-type of a discrete series, its first properties and its projections to K-types.</span></td>
+<td style="text-align: left;">U(p,q) の上の Flensted-Jensen の関数 c_λ（古典的には、離散系列の最低 K 型の係数）と、その最初の性質。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/FlenstedJensen/RightDerivatives.lean:35</span></td>
+<td style="text-align: left;"><span>They are used for the function of Flensted-Jensen, the coefficient of the lowest K-type of a discrete series (see <code>Lib.DiscreteSeries.FlenstedJensen.PsiKTypes</code>), and for two known results: Schur orthogonality, and the fact that coefficients of integrable discrete series are cusp forms (see <code>Lib.DiscreteSeries.CuspKernel</code>).</span></td>
+<td style="text-align: left;">Flensted-Jensen の関数（離散系列の最低 K 型の係数）のために使う。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Haar/CayleyChart.lean:33</span></td>
+<td style="text-align: left;"><span>Part of a known result: the Haar measure of U(J) in Cayley coordinates.</span></td>
+<td style="text-align: left;">既知の結果の一部：Cayley 座標での U(J) のハール測度。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Haar/GramFibre.lean:30</span></td>
+<td style="text-align: left;"><span>Known result: the invariant measure <code>dY / dT</code> on tuples of vectors with a given Gram matrix.</span></td>
+<td style="text-align: left;">グラム行列を固定したベクトルの組の上の不変測度 dY/dT。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Haar/GramPolar.lean:28</span></td>
+<td style="text-align: left;"><span>Known result: the invariant measure <code>dY / dT</code> on tuples of vectors with a given Gram matrix.</span></td>
+<td style="text-align: left;">グラム行列を固定したベクトルの組の上の不変測度 dY/dT。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Haar/TotalMass.lean:37</span></td>
+<td style="text-align: left;"><span>Known result: volume of U(n), polynomial volume growth of U(J).</span></td>
+<td style="text-align: left;">U(n) の体積と、U(J) の体積の多項式的な増大。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean:42</span></td>
+<td style="text-align: left;"><span>Known result: the coefficient of the highest vector of a holomorphic discrete series representation and its reproducing property.</span></td>
+<td style="text-align: left;">正則離散系列表現の最高ベクトルの係数と、その再生性。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean:42</span></td>
+<td style="text-align: left;"><span>Known result: Siegel’s argument that a cusp form is large only away from the cusps.</span></td>
+<td style="text-align: left;">尖点形式が大きいのは尖点から離れた所だけ、という Siegel の議論。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Rigidity/HighestVectorsAndFiltration.lean:44</span></td>
+<td style="text-align: left;"><span>Known result: Lowest K-type and Casimir value determine a discrete series coefficient, via analytic vectors.</span></td>
+<td style="text-align: left;">最低 K 型と Casimir の値が、離散系列の係数を決める（解析的ベクトルを通して）。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Rigidity/RepresentationsAndCasimirs.lean:33</span></td>
+<td style="text-align: left;"><span>Lowest K-type and Casimir value are known to determine a discrete series coefficient, via analytic vectors.</span></td>
+<td style="text-align: left;">最低 K 型と Casimir の値が、離散系列の係数を決めることは既知（解析的ベクトルを通して）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Theta/BlockRule.lean:25</span></td>
+<td style="text-align: left;"><span>Known result: the shape of the theta correspondence of discrete series parameters.</span></td>
+<td style="text-align: left;">離散系列のパラメータのテータ対応の形。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Theta/CasimirComparison.lean:30</span></td>
+<td style="text-align: left;"><span>Known result: the constant difference of the centred Casimir elements of the two groups of an oscillator pair, a case of the correspondence of infinitesimal characters.</span></td>
+<td style="text-align: left;">振動子の対の二つの群の、中心化した Casimir 元の差が定数であること（無限小指標の対応の場合）。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="src">src/Lib/DiscreteSeries/Theta/LocalCorrespondence.lean:48</span></td>
+<td style="text-align: left;"><span>Known result: Theta correspondence of discrete series for real unitary dual pairs, with joint harmonics.</span></td>
+<td style="text-align: left;">実ユニタリ双対対についての、離散系列のテータ対応（joint harmonics つき）。</td>
+</tr>
+</tbody>
+</table></div>
+
+<div class="pager"><span><a href="sec-t-lib-Cyclotomic.html">← 2.16 Lib/Cyclotomic</a></span><span><a href="sec-t-lib-GLn.html">2.18 Lib/GLn →</a></span></div></main></div></body></html>
