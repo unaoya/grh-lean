@@ -98,7 +98,7 @@
 ## 今の状態
 
 - **2026-12-02：レーン D の作業フォルダ `grh-edit` は、`grh-par-d` に名前が変わった（枝は `par-d`）。この文書の下の方に残る `grh-edit` は、`grh-par-d` と読み替える。**差分メモ `SNAPSHOTS.md` と印ごとの表は `grh-export/` を読む。公開用の写しの取り出しは `zsh study/tools/publish_refactored.sh grh-export <印>`（`grh-export` が印を持つ）。メインが読むのは、途中は `grh-par-verified/`、区切りは印（`grh-export/` → `grh-snapshot/`）。
-- メインが最後に取り込んだ印：`snap-20261202-11`（コミット `5e19c1f`。2026-12-02 に取り込んだ。起点は `snap-20261202-10`）。次の差分の起点は、この印。
+- メインが最後に取り込んだ印：`snap-20261202-12`（コミット `89dca16`。2026-12-02 に取り込んだ。起点は `snap-20261202-11`）。次の差分の起点は、この印。
 - 調査用のフォルダ `grh-snapshot/`：この印の時点。`grh-export/` を写したもの（ビルドの成果物は無い。Lean の表は `grh-export/snapshots/<印>/tables/` を `rebuild_data.sh --tables` で取り込む）。
 - PDF（`mainproof`、`endgame-grh`）：宣言の名前と場所は、この印に合わせた。名前の付け替えは 111（道具で 68、手で 43：形式の空間の名前、組の持ち上げの名前、交換の係数の補題など）。文書が名前で引く宣言のうち、主張が変わったもの 133 個と、無くなった `RowColExchangeIdentity` について、**文書の記述を新しい主張に合わせる作業は、これから**（レーン D の書き換え——積分、出口と段、組、定理 ②——が、主張を弱くしていないか・名前が中身に合っているかも、そのとき見る）。
 - `grh-refactored/`：この印で取り出し直した（951 ファイル）。`CONTENTS.md` は、行数・題を合わせ、無くなったファイルの行を消し、新しいファイルの行を足し、Lib の新しい二段めのフォルダ 19 個（37 ファイル）の見出しと一行の説明を書いた。`INDEX.md` は、動いたファイルのパス 36 か所を付け替えた。
@@ -1567,6 +1567,29 @@ New/MainInequality/
 3. P の三つの条件を、役目ごとに名前の付いた性質にする案（調査の 6 節の束：「$q$ の素因子は $K$ で分解」「$d \nmid q$」「$d$ の冪が $q_0$ を法として $-1$ にならない」「$d \equiv 7 \pmod 8$」）。P を作るのは `OneSidedBound` の当てはめだけ、を目標に。
 
 **注意。** `HasPrimitiveRoot5040` は Lib にあり、Lib の中で広く使われている（約 40 ファイル）。Lib に手を入れてよいか、どこまでかは、報告を見て人が決める。実験は Lib を触ってよいが、本体への変更は、返事の後で。五つの主定理と Statements は不変（`Main`・`Criterion`・`OneSidedBound` が $q_0 = 18480q$ と取っている所に響くなら、それも報告）。
+
+### 五つの報告への返事（2026-12-02。人が見て決めた。印 snap-20261202-12 の QUANTITIES_C_D.md、QUANTITIES_AB_D.md、DATA_FREE_AC_A.md、THETAFUNCTION_LAYOUT_B.md、ELEMDIV_LAYOUT_E.md。送った）
+
+**D（候補 131。署名の案）。二つとも承認。進めてよい。**
+- 段 1（`QUANTITIES_C_D.md`）：正規化した逆体積 $F$ を式で定め、等式・無限・局所の三種類の主張に分ける。$F$ が依る材料（短い行の基底、貼り合わせの格子、比較作用素 $U$、真空の点 $y$、試験形式の係数 $c_0$、空の行の対、鎖の指数 $e$）は、新しく「選ぶ」定義を作らず、引数で受け取る。上限の量は定義せず、$\forall\sigma$・$\forall\iota$ のまま。定理 C の主張・主不等式・数は不変。`norm_padic_normalizedMainPairReciprocal_le` の仮定 `h_test`（試験形式の存在）は、報告のとおり、局所の補題を直接使って省けるなら省く。
+- 段 2（`QUANTITIES_AB_D.md`）：小行列式の大きさ `maximalMinorNorm`・`allMinorNorm`、座標は線形写像（単射を仮定しない）、`colengthNorm`、定理 A(b) の三つの出口、切り詰めた余長 `truncatedColength`、定理 C の入口。担当の割り振り（D／C の目標の座標＝129 の ②／E の定理 A(b)・単因子の出口）は、監視に任せる。
+- 段 1 の主張には、いまの丸めた定数（$x^{33} + 8f$、$3fmb\log^2 b$、$fmb/k + 3x^{34}$）と D が残る。今回の範囲ではない（候補 132 の書き換えで）。足さなくてよい。
+
+**A（候補 132。調査）。順番の案と、束の方向は承認。二点を出し直し。**
+- 承認：手戻りの少ない順（131 の段 1・2 と 127 の段 2 の型を並行して確定 → 一般の空間・レベル・持ち上げ → 書き換えは A(a)、A(b)、下界の三つの入力、C の順 → 当てはめを `New/MainInequality/Application` で確かめる）。束は小さく分け、大きな構造体を作らない。
+- **出し直し 1：定理 A(a) の署名。**案は「短い形式が張る（`ShortIntegralWeylSpans`）」と「像のノルムは源のノルムの K 倍以下（`ControlsProjectedNormSq`）」を仮定して、結論を出す形。これは仮定を並べれば出る包み直しで、`code-quality.md` 7.2 の「D を外す時の形」(3)（仮定に中身が全部入っている補題を、出口にしない）に当たる。知りたいのは、**その仮定を示す本当の中身の定理**（シーソー恒等式、合成持ち上げの大きさの評価、制限、図形の大きさ、短い形式が張ること）を、D なしで、どんな対象と束を取って述べるか。A(b)・下界の三つの入力・C についても、同じ見方で：一般の定理の仮定が、その定理の中身の全部になっていないか。
+- **出し直し 2：大きさの比べの一覧。**「候補 132 への追加」で頼んだもの（比べを使う所ごとの、両辺の式と、S1〜S5 のうち実際に要る条件。条件を減らして試す実験。比べの分類。`HasLogBound` を尺度の束だけで動く形にする案）が、印 12 の `DATA_FREE_AC_A.md` には入っていなかった。別の文書にあるなら、場所を。材料は `study/notes/findings-comparisons-theoremAa.md`（定理 A(a) の道筋は 27 か所。主な定理には無い。残る仮定は九個の関係）。全部が重ければ、上界の出口の道筋から。
+
+**B（候補 128-3）。**
+- 二次体の素点の算術 → `New/NumberTheory/Fields/QuadraticPrimeValuations`：承認。
+- 円分体のタイトフレーム → `New/NumberTheory/Fields/CyclotomicFrames`（有限像とトレースを先に分け、周期を使う部分は ThetaFunction に残す）：承認。
+- **一般の冪級数は、いまは Lib へ出さない。**`ThetaFunction/General` に置いたまま。Lib をどう扱うかは、候補 133 の報告が戻った時に、人がまとめて決める。`norm_adeleExtension_le_one_iff` を NumberTheory の有限アデールの近くへ、は承認。
+
+**E（候補 126-2 と、フォルダの名前）。**
+- 重さつきの多項式フィルター → `New/NumberTheory/Polynomials/`：承認。レビのシューア代数と不変な線形形式 → `New/LinearAlgebra/LeviSchur/`：承認。ブロック行列 → `New/LinearAlgebra/BlockMatrices.lean`：承認。
+- 交錯する座標の錐と、層の体積 → **`New/LinearAlgebra/InterlacingGeometry/`**（YoungDiagram の下ではなく。`study/notes/findings-youngdiagram-structure.md` の評価：図形が出てこないので主題として弱い。YoungDiagram は、これから分け直す）。
+- フォルダの名前は **`New/HeckeColength` に決める。ただし、付け替えは候補 131 の段 2（単因子の出口を、切り詰めた余長で述べ直す）の後。**それまでは `New/ElementaryDivisors` のまま。
+- 混ざったファイルの追加の候補、`FrobeniusCycle` だけの事実は、報告のとおり、切れ目を確かめてから。
 
 ### そのほか
 
