@@ -1,0 +1,12 @@
+{
+ "K1 組み立て": ["New.LowerBound.Twist"],
+ "K2 鎖の行列式": ["New.LowerBound.Chain.ChainDeterminant","New.LowerBound.Chain.ChainNorms","New.LowerBound.Chain.TriangleLifts","New.LowerBound.Chain.TriangleNorms","New.LowerBound.Multiplicities"],
+ "K3 交換の正方形": ["New.LowerBound.Exchange"],
+ "K4 格子の道": ["New.LowerBound.Chain.GridPaths","New.LowerBound.Chain.PathData"],
+ "K5 ひねりの関数": ["New.LowerBound.Chain.Moduli"],
+ "K6 補助の保型形式": ["New.LowerBound.AuxiliaryForms"],
+ "K7 持ち上げ一本の費用": ["New.LowerBound.ComparisonHeights"],
+ "K8 比較作用素": ["New.LowerBound.ComparisonData","New.LowerBound.ComparisonOperator"],
+ "K9 偽の持ち上げ": ["New.LowerBound.FalseLifts","New.LowerBound.ComparisonOperator.PeriodsOfFalseLifts"],
+ "K10 ヘッケ値の比": ["New.LowerBound.HeckeValues","New.LowerBound.TwistRatios"]
+}

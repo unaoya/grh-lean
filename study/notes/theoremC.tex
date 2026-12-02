@@ -1,0 +1,164 @@
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage{fontspec}
+\directlua{luaotfload.add_fallback("leanfallback", {"DejaVuSans.ttf:mode=node;", "STIXTwoMath-Regular.otf:mode=node;"})}
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.84,RawFeature={fallback=leanfallback}]
+\ltjdefcharrange{100}{"03D0-"03FF, "2B00-"2BFF, "2070-"209F, "2100-"214F, "2190-"21FF, "2200-"22FF, "1D00-"1DBF, "2308-"230B, "27E8-"27E9}
+\ltjsetparameter{jacharrange={-100}}
+\usepackage{amsmath,amssymb,amsthm}
+\PassOptionsToPackage{mathlines}{lineno}% fvextra が lineno を読むので、その前に
+\usepackage{fvextra}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\fvset{fontsize=\footnotesize,breaklines=true,breakanywhere=true,frame=leftline,framerule=0.6pt,rulecolor=\color{gray},xleftmargin=1em}
+\usepackage{url}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\/\do\:}
+\makeatother
+% Lean の名前。空白を含むものは \texttt を使う（\lean の中の空白は消える）。
+\DeclareUrlCommand\lean{\def\UrlFont{\ttfamily}}
+\DeclareUrlCommand\src{\def\UrlFont{\small\sffamily}}
+\newcommand{\leanat}[1]{\par\smallskip\noindent{\small Lean の場所：\src{#1}}\par}
+% 定理環境の先頭に置く：見出しの次の行から、小さい字で Lean の宣言と場所
+\newcommand{\leanhead}[2]{\leavevmode\par\nobreak\vspace{-0.2\baselineskip}%
+  {\small\raggedright\noindent Lean の宣言：#1\par\nobreak
+  \def\leanheadtmp{#2}\ifx\leanheadtmp\empty\else\noindent Lean の場所：{\src{#2}}\par\fi}\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\interp}{\textbf{解釈}（推測を含む）：}
+\newcommand{\rel}[2]{\par\smallskip\noindent{\small\textbf{使うもの}：#1\quad\textbf{使われる所}：#2}\par}
+\newcommand{\io}[2]{\par\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{入力}：#1\\\textbf{出力}：#2}}\par\medskip}
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\todo}[1]{\par\smallskip\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{これから書く}：#1}}\par\smallskip}
+
+% 定理環境：すうがくぶんか講座の共通の様式（sgkthm.sty。このフォルダに写しを置いた）。番号は「節.番号」の通し
+\usepackage{sgkthm}
+\renewcommand{\thedefinition}{\thesection.\arabic{definition}}
+\theoremstyle{colthm}
+\newtheorem*{proposition*}{命題}
+\tcolorboxenvironment{proposition*}{sgkbar={1.6pt}{thmcol}}
+% 解釈：定理・定義（Lean の形）のすぐ後に置く。人がどう考えるとよいかを書く。Lean に書かれていないことも書いてよい
+\theoremstyle{colex}
+\newtheorem{interpretation}[definition]{解釈}
+\tcolorboxenvironment{interpretation}{sgkbar={0.8pt}{excol}}
+\theoremstyle{plain}
+% 行番号（定理環境の中には付けない）
+\usepackage{lineno}% mathlines は fvextra より前で渡してある
+\setlength{\linenumbersep}{2.5em}
+\renewcommand{\linenumberfont}{\normalfont\footnotesize\sffamily}
+% 定理環境の中には行番号を付けない（名前と番号で指せるので）。箱そのものが外側で一行と数えられるので、その一回分を飛ばす
+\makeatletter
+\newif\ifsgk@skipLN
+\let\sgk@origMakeLineNo\MakeLineNo
+\def\MakeLineNo{\ifsgk@skipLN\global\advance\c@linenumber\m@ne
+  \begingroup\def\makeLineNumber{}\sgk@origMakeLineNo\endgroup\else\sgk@origMakeLineNo\fi}
+% （箱がページをまたぐと、切れ端ごとに一行と数えられる。箱の始めから終わりまで飛ばす）
+\tcbset{sgkbar/.append style={before upper app={\global\sgk@skipLNtrue},
+  after={\par\global\sgk@skipLNfalse\addvspace{0.9\baselineskip}}}}
+\makeatother
+
+\title{定理 C：共体積と指数の下界\\[2pt]\large 下界、交換の恒等式、良いひねり（grh-lean の grh 版）}
+\author{Naoya Umezaki \and Claude}
+\date{2026年12月2日から}
+
+\begin{document}
+\maketitle
+\linenumbers
+
+\begin{center}
+\fbox{\parbox{0.9\linewidth}{\small この文書の文章は、すべて Claude（AI）が作成した。人間の著者は、内容をすべて理解・確認しているわけではない。}}
+\end{center}
+
+\section*{この文書について}
+
+Lean で形式化された、Levent Alpöge による一般リーマン予想の証明（grh-lean）のうち、\textbf{定理 C}（下界）と、その証明が使う二つのまとまり（交換の恒等式、良いひねり）を書くための文書である。いまは、定理 C の主張だけを書いてある。上界の側（定理 A）は、別の文書「定理 A：持ち上げた保型形式の、大きさと割り切れ方」にある。データ、空間、写像の記号は、そちらと同じものを使う。
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではない。この文書は、その Lean のコードを読んで整理した記録である。
+\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-6}）のもの。
+\item \textbf{確かさ。}定義と定理の主張は、Lean の定義と主張を読んで書いた。読んでいない所は、その場に書く。
+\end{itemize}
+
+\section{定理 C の主張}\label{sec:stateC}
+
+\subsection{記号}\label{sec:C-notation}
+
+定理 A の文書の記号を、そのまま使う。この章で要るものだけ、並べる。
+\begin{center}\small
+\begin{tabular}{@{}lp{0.72\linewidth}@{}}
+\toprule
+記号 & 意味 \\
+\midrule
+$f$、$m$、$k$、$a$、$b$ & データの数：$E$ の無限素点の数、持ち上げの本数、源の階数、長い行の長さ、$b$ の素点の重さ \\
+$\Phi$、$w(\tau)$ & $E$ の無限素点の集合、素点 $\tau$ の重さ \\
+$\mathcal{T}$、$d$ & 目標の保型形式の空間（$Y_0$ の上）、その次元 $d = \dim_{\mathbb{C}}\mathcal{T}$ \\
+$\mathrm{Tw}^{(m)}$、$q_\psi$ & $m$ 重のひねりの集合、ひねり $\psi$ の導手のノルム \\
+$\Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m)$ & 下の列に沿った、$\psi$ でひねった持ち上げ（$m$ 本の合成）。$\Theta_1$ は、ひねらないもの \\
+$\sigma$、$\iota$ & $\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$（$p$ は素数）。$\mathcal{O}_\iota = \{z \in \mathbb{C} : |\iota(z)|_p \le 1\}$ \\
+$\mathcal{T}_\iota$ & $\iota$ で整な目標の形式：$\{y \in \mathcal{T} : \Theta_\psi(y) \text{ は } \iota \text{ で整}\ (\forall\,\psi \in \mathrm{Tw}^{(m)},\ p \nmid q_\psi)\}$ \\
+$s_\infty$、$s_{\mathrm{fin}}$ & jet の大きさ $s_\infty(j) = \log j! + j\log(M/\Omega)$、素数の和 $s_{\mathrm{fin}}(y, \tau) = \sum_{1 \le \nu \le a}\Lambda_K(\nu)\bigl(y/\nu - w(-\nu\tau)\bigr)_+$ \\
+$\mathrm{main}$ & 主項：$\mathrm{main} = m\,k\sum_{\tau \in \Phi}\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{共体積と、指数}\label{sec:C-defs}
+
+\noindent\textbf{Lean のファイル}：\src{New/Lattice/TwistedLattice.lean}、\src{New/ThetaLift/TargetLattice.lean}。
+
+\begin{definition}[共役のグラム行列、共体積]\label{def:C-covolume}
+\leanhead{\lean{TwistedLattice.conjCoord}、\lean{TwistedLattice.CovolumeLe}、\lean{targetLattice}}{New/Lattice/TwistedLattice.lean:373、New/Lattice/TwistedLattice.lean:381、New/ThetaLift/TargetLattice.lean:45}
+$\mathcal{A}(Y_m)$ のうち $\Theta_1$ の像が入る空間は、類の代表での値という座標と、その座標で内積を与える、有理数成分の正定値の行列 $\mathsf{G}$ を持つ。$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\eta, \eta' \in \Theta_1(\mathcal{T})$ について
+\[
+  \langle\eta, \eta'\rangle_\sigma \;=\; \overline{\sigma(\mathrm{coord}\,\eta)}^{\,t}\;\mathsf{G}\;\sigma(\mathrm{coord}\,\eta')
+\]
+と置く（座標ごとに $\sigma$ を当ててから、$\mathsf{G}$ で対を取る。$\langle\eta, \eta\rangle_\sigma$ は、定理 A の文書の $\|\eta\|_{2,\sigma}^2$）。$S$ を有限集合、$y = (y_i)_{i \in S}$ を $\mathcal{T}$ の元の族、$c \in \mathbb{R}$ とする。\textbf{$y$ の共体積が $c$ 以下}とは
+\[
+  \Bigl|\det\bigl(\langle\Theta_1y_i, \Theta_1y_k\rangle_\sigma\bigr)_{i,k \in S}\Bigr| \;\le\; e^{c}\qquad(\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}) .
+\]
+\end{definition}
+
+\begin{definition}[$\iota$ での、符号つきの指数]\label{def:C-index}
+\leanhead{\lean{TwistedLattice.SignedIndexAtLe}、\lean{TwistedLattice.integralVectors}}{New/Lattice/TwistedLattice.lean:175、New/Lattice/TwistedLattice.lean:149}
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$y = (y_i)_{i \in S}$ を $\mathcal{T}$ の元の族、$e \in \mathbb{R}$ とする。\textbf{$y$ の $\iota$ での、符号つきの指数が $e$ 以下}とは：行列 $u \in M_S(\mathbb{C})$ があって
+\[
+  |\iota(\det u)|_p \ge p^{-e},\qquad \sum_{k \in S}u_{ik}\,y_k \in \mathcal{T}_\iota\quad(\forall\,i \in S) .
+\]
+\end{definition}
+
+\subsection{定理 C}\label{sec:C-thm}
+
+\noindent\textbf{Lean のファイル}：\src{New/LowerBound/Twist/LongForms.lean}。
+
+\begin{theorem}[定理 C]\label{thm:C}
+\leanhead{\lean{integral_forms_long_of_signedIndexAtLe}}{New/LowerBound/Twist/LongForms.lean:221}
+$n \in \mathbb{N}$、$y_1, \dots, y_n \in \mathcal{T}$、$c, \delta \in \mathbb{R}$ とし、素数ごとの実数 $(e_p)_p$ と、素数の有限集合 $S$ を取る。次の五つを仮定する。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $y_1, \dots, y_n$ は、$\mathbb{C}$ の上で一次独立。
+\item $n \ge \bigl(1 - 4/b^2\bigr)\,d$。
+\item すべての素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ について、$y$ の $\iota$ での符号つきの指数は、$e_p$ 以下。
+\item $S$ を含む、素数のすべての有限集合 $U$ について、$\displaystyle\sum_{p \in U}e_p\log p \le \delta$。
+\item $y$ の共体積は、$c$ 以下。
+\end{enumerate}
+このとき
+\[
+  d\cdot\Bigl(\mathrm{main} - \bigl(fa(\log b)^4 + 2b\bigr)\Bigr) \;\le\; c + 2\delta .
+\]
+\end{theorem}
+
+\begin{interpretation}[読み方]\label{int:C}
+目標の空間のほとんどを張る族（(1)、(2)）について、「無限素点での大きさ」（共体積 $c$。$\sigma$ ごとの条件）と、「有限素点での、整からのずれ」（指数 $e_p$。$\iota$ ごとの条件。素数についての重みつきの和が $\delta$）の合計は、$d\cdot\mathrm{main}$ より、ほぼ小さくなれない。
+\begin{itemize}[leftmargin=*,nosep]
+\item (3) と (5) は、素点ごとの（局所の）条件、(4) は、素数についての和である。
+\item 主不等式の証明は、$c$ を定理 A(a) から、$e_p$ を定理 A(b) から作り、$S = \mathcal{P}_{\mathrm{ns}} \cup \{N\}$ として、この定理に渡す。
+\item 右辺の誤差 $fa(\log b)^4 + 2b$ は、丸めた数である（中身は、証明を書くときに並べる）。
+\item Lean には、指数を「成分が整な行列」で述べた、もとの形の定理（\lean{integral_forms_long}）も残っているが、主不等式は使っていない。
+\end{itemize}
+\end{interpretation}
+
+\end{document}
