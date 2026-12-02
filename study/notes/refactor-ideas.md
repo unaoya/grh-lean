@@ -1163,3 +1163,7 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 - 上界：`IsWeakChainDatum` の上界の引数の既定値 `exp (D.x ^ 60)`（引数にはなった。既定値を使う所が残っているかは未確認）。`branchingLogNormSqBound = 6 l log l`（l = f n_m² Δ）は式。
 - 下界：`auxiliaryFormLogNormSqBound = x^99 + x^202 b²`（x^99 は類の定数の丸め、x^202 b² は補助の形式の大きさの丸め）。`mainPairInverseRatioLogError` の中の `x^33 + 8f`、`3 x^34`、`2 x₁`。`liftDeterminantRatioLogError` の中の `3 f m b (log b)²`、`10 m x₁`。`HasSmallRatios` の中の `x₁`、`IsRegularFamily` の中の `denominatorBudget`（候補 121 の対象）。
 - 定理 C は、仮定「n ≥ (1 − 4/b²) d」が無くなり、右辺に (d − n)(b_aux + b_γ) が出る形になった（丸めは主不等式へ）。
+
+## 2026-12-02 の追記：候補 122（良いひねりから D を外す）
+
+人の考え：ガロア表現 (a)・ひねりの定理 (b)・リベの方法 (c) は、持ち上げ一つについての一般の話で、D は最後の当てはめだけに使う。道具 `data_dependence.py` で出口の閉包を調べた：対象（`DescentPair`、`Attached`）はすでに D なし。(a) が D から使うのは、階数の関係、レベル M の二つの素数と選んだ素点、重さの隙間。(c) はそれに加えて、数の間の不等式（主に `CrystallineDefect`）、重さの二つの値と b の素点、`chosenGroupOrder`。レベル N はほぼ使わない。依頼の文は `refactor-handoff.md` の候補 122（まだ送っていない）。当てはめを下界へ移す案 (ア) と、GoodTwists の出口に残す案 (イ) がある。

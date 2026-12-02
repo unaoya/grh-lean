@@ -1222,6 +1222,25 @@ code-quality.md の 7.3.1（仮定の数から、結論の数を出す）の適�
 
 条件：五つの主定理、Statements は不変。下界が使う出口（`exists_isRegularFamily`、`Statement` の述語）の形を変える時は、署名を先に報告し、レーン D と合わせる。
 
+### 候補 122：良いひねりの中身から D を外す。D を使うのは最後の当てはめだけ（2026-12-02。人が決めた。候補 121 の段 2 に足す。レーン A。**まだ送っていない。人に見せてから**）
+
+人の考え：ガロア表現を作る所 (a)、ひねりの定理 (b)、リベの方法 (c) は、どれも「CM 体と、条件を満たす持ち上げ一つ」についての話で、D の全体は要らない。必要な仮定だけを入れた一般の定理にして、D は最後に当てはめる時だけ使う。
+
+調べたこと（`study/tools/data_dependence.py`。出口の閉包のうち GoodTwists の中の宣言。主張と定義は読んだ。証明は読んでいない）：
+- 対象はすでに D を取らない：持ち上げ一つは `DescentPair E r n`、付随は `Attached`、固有形式は `IsEigenform`。(a) の出口 `IsMainSummand O z T`・`IsRepOfType`、(c) の出口 `denominatorLe_clearingBound`・`exists_operator_ellVal_le_liftValuationBound` は、対 `O` 一つ（と部分空間 `Z`、ひねり `ϑ`）についての主張。(b) はもう一般の定理。
+- (a) の閉包（100 宣言）が D から使うもの：階数の関係と偶奇（`r_add_one`、`r_odd`、`t_odd`、`k_even`、`r_add_six_le_t`、`k_add_t_add_one_le_halfGap`、`hundred_mul_m_le_k`）、レベル M の二つの素数と選んだ素点（素数、≡ 1 mod q₂²、`orderOf_chiMLocal`、`IsChosen.not_star`、選んだ素点で ϑ が自明）、重さの隙間（`hasGap_signsY_paramW`）。大きさの比較は 4 宣言の 6 か所。レベル N と b の素点は 0。
+- (c) の閉包（1,266 宣言のうち D を取らないもの 1,000。定理は 753 対 198）が、(a) に加えて使うもの：数の間の不等式（`3t ≤ halfGap`、`2mΔ ≤ halfGap²`、`#Hom(E,ℂ) ≤ halfGap`、`cyclotomicConductor + rankDiff < halfGap`、`halfGap³ ≤ 2^{12·towerExp}`、遠い窓の端 + … < `levelPrime n` など。多くは `LocalLoss/CrystallineDefect`）、重さが b の素点とそれ以外で二つの値を取ること（`weight_eq_ite`、`sparse`、`placeClass_of_mem_bPlaces`。`cmSign_eq_of_mem_bPlaces`、`notMem_bPlaces_of_short_arc`）、`chosenGroupOrder`、レベルの素数 ≡ 1 mod q₁d。レベル N は `Fact N.Prime` を一度だけ。
+
+依頼：
+1. 仮定を、D を取らない構造体にまとめる（「持ち上げ一つと、その周りの数」。D の縮小版にしない。成分は数学の対象と、仮定の不等式）：CM 体 E と CM 型、数 r・t・m・k・Δ、j ごとの重さ w_j（と、その二つの値の形が要るなら、その条件）、レベルの二つの素数・選んだ素点・指標 χ（位数 q₂）、上の不等式と偶奇。不等式は、使う所で要る形のまま欄にする（7.3.1。外の定数を入れない）。(a) と (c) で要る仮定が違うなら、構造体を二段にする（(c) の分は (a) の分を拡張）。
+2. `IsLiftSetting`、`IsMainSummand(Like)`、`IsMainSummandWeights`、`IsRepOfType`、`badPlaces`、`twistError`、`clearingBound`、`liftValuationBound` と、(a)・(c) の定理を、この構造体の上に書き直す。
+3. D を使うのは、「D（と j）からこの構造体を作る」定理と、その先の当てはめだけにする。当てはめの置き場所は二つの案がある。**勧めるのは (ア)**：
+   - (ア) 良いひねり（GoodTwists）は全部 D なしにし、出口は一般の定理。D への当てはめ（いまの `FitTwistsExist` の組み立て、`Selmer/` のうち D の主成分をセルマー・データにする所、D の数の素数の和）は、下界（LowerBound）の、正則な族のサブフォルダへ移す。
+   - (イ) 当てはめを、GoodTwists の一番上の出口のファイルに残す（下界は、いままで通り `exists_isRegularFamily (D)` を使う）。
+4. 先に報告してほしいこと（署名を変える前に）：構造体の欄の一覧、(a) と (c) の出口の新しい署名、当てはめの側に残る行数の見込み（薄い一枚で済むか）。当てはめが薄くならない所（D の空間の列 `D.spaceW`、`GoodForm`、`targetParameter` を主張に含むもの）は、どれかを挙げる。
+
+条件：五つの主定理、Statements は不変。`HeightLe` の定義は変えない。候補 121 の段 2 の分け直しと同時に行ってよい。量が多い（(a) だけで D を取る宣言 184）ので、(a) → (c) の順に、段ごとに印を。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
