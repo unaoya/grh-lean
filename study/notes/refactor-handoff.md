@@ -1357,7 +1357,7 @@ New/MainInequality/
 - 出し直した署名の形（図形 κ・重さ W・場所の集合・相手の置換・枠・核と、名前の付いた条件）で、進めてよい。
 - 一点だけ直す：`le_divisibilityBound_for_diagrams` から、外の数 `loss` と `m` を外す。仮定 `hloss : diagramComparisonLoss … ≤ loss / m` をやめ、結論を `… − diagramComparisonLoss d p N κ pr S x₁ ε ≤ diagramDivisibilityAt …` と、定義した損の量のまま書く（code-quality.md 7.3.1）。`loss / m` と比べるのは、当てはめの側。
 
-### 候補 125：`New/Lattice` を解いて、主題ごとの場所へ。高さとひねった格子は一つのフォルダに（2026-12-02。人が決めた。調査は `study/notes/findings-lattice-structure.md`。レーンは監視が割り当てる）
+### 候補 125：`New/Lattice` を解いて、主題ごとの場所へ。高さとひねった格子は一つのフォルダに（2026-12-02。人が決めた。調査は `study/notes/findings-lattice-structure.md`。レーンは監視が割り当てる。送った）
 
 人の考え：`Lattice` は、互いに使い合わない六つの主題の寄せ集め（主題の間の辺は 75 本、うち 74 本が「ひねった格子 → 高さ」）。三つの「格子」（ひねった格子、次数付きの格子、部分格子）は、共通の格子の概念の上に立っていない。対象も環も別（𝒪_ι の上の構造体 `TwistedLattice`、Ô の上の具体的な基底の行列、Ô の部分加群）。だからフォルダ `Lattice` はやめる。ひねった格子・高さ・指数・余体積・積公式（素数ごとの情報をまとめる話）は、この証明の大事な道具なので、ひとまとまりにする。
 
@@ -1366,7 +1366,7 @@ New/MainInequality/
 | いまの場所（`New/Lattice/`） | 行き先 | 理由 |
 |---|---|---|
 | `Heights`、`Heights/ModulusPowers`、`TwistedLatticeIndex`、`TwistedLattice` | 新しい第一層のフォルダ（仮の名前 `New/Heights`。名前は案を出してほしい） | 主不等式・上界・下界・良いひねりが共通に使う。D なし |
-| `Colength` | 同じフォルダ（`indexAtLe_of_colengthDvd` が使う。ほかの使い手は単因子、上界の割り切れ方、保型形式）。別の置き場所がよいと見るなら報告 | 余長は、指数を作る入口 |
+| `Colength` | 同じフォルダ（人が決めた。`indexAtLe_of_colengthDvd` が使う。ほかの使い手は単因子、上界の割り切れ方、保型形式） | 余長は、指数を作る入口 |
 | `ValuationMatrices`、`CoordinateRestriction` | `New/LinearAlgebra` | 使い手は単因子だけ。`Colength` の宣言は使っていない |
 | `ParahoricCosets`、`RootSubgroups`、`FlagCount` | 単因子の設定のそば（候補 126 の General。`AutomorphicForm/HeckeEdges` の D なしの 43 宣言も同じ所へ。候補 127） | 使い手は単因子とヘッケの辺 |
 | `GradedLattices`、`StandardLines`、`GluedLevel` | `AutomorphicForm` の、空間・レベルの定義の下（D なしの一般の部分として） | 使い手は `AutomorphicForm/Spaces`（17）、`ThetaLift/EdgePairs`（10）、`BesselPoincare`（4）、シーソー（2）。シーソーだけではない |

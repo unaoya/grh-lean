@@ -1184,7 +1184,7 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 
 人が決めた：`New/MainInequality/` を作り、線形代数の補題（定理 B の一般の形）、D への当てはめ、最後の不等式、に分ける。`New/Spanning` は無くなる。ほかのまとまりの当てはめも、D が外れるにつれて、ここへ上げていく。
 
-## 2026-12-02 の追記：候補 125・126・127（基礎の三つの調査から。依頼の文は書いた。送るのは人が見てから）
+## 2026-12-02 の追記：候補 125・126・127（基礎の三つの調査から。依頼の文は書いて、人が見て、送った。余長 `Colength` は高さのフォルダに、と人が決めた）
 
 三つの調査（`findings-lattice-structure.md`、`findings-elementarydivisors-structure.md`、`findings-thetalift-automorphicform-structure.md`）を見て、人が決めた。
 - 候補 125：`New/Lattice` を解く。三つの「格子」（構造体 `TwistedLattice`、次数付きの基底の行列、Ô の部分加群）は共通の概念の上に無い（定義を読んで確かめた）。高さ・ひねった格子・指数・余体積・積公式は一つのフォルダに（この証明の大事な道具。素数ごとの情報をまとめる話）。行列の標準形は `New/LinearAlgebra`、次数付きの基底は保型形式（使い手はシーソーだけではなかった）、`Sandwich` はシーソー、定数項は持ち上げ、ジーゲルの補題はポアンカレ写像、アデールの行列は数論。ほかのフォルダから高さ・積公式の周りへ集めるものは、一覧を報告させる。`HeightLe` の形は変えない。
