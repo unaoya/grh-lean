@@ -68,8 +68,8 @@ lemma mul_eq_zero_of_colSpan_le_ker [Fintype τ] {y : Matrix P τ k} {A : Matrix
 
 /-- The columns of `y` lie in `L` and in the kernel of `A`, and together with the columns of `x`
 they form a basis of `L`. `colSpan` is the span of the columns, and `HasLeftInv` says that there is
-a left inverse. -/
-structure IsKernelExtension (A : Matrix σ P k) (x : Matrix P σ k) (L : Submodule k (P → k)) {s : ℕ}
+a left inverse. The name `IsKernelExtension` referred to adjoining the kernel columns. -/
+structure IsBasisExtensionByKernelColumns (A : Matrix σ P k) (x : Matrix P σ k) (L : Submodule k (P → k)) {s : ℕ}
     (y : Matrix P (Fin s) k) : Prop where
   /-- The number of columns of `y` is the dimension of `L ⊓ ker A`. -/
   finrank_eq : finrank k ↥(L ⊓ A.mulVecLin.ker) = s
@@ -115,7 +115,7 @@ noncomputable def kernelExtensionColumns (A : Matrix σ P k) (L : Submodule k (P
 extend to a basis of `L` by the columns of a matrix `y`, a basis of `L ⊓ ker A`. -/
 lemma kernelExtensionColumns_spec {A : Matrix σ P k} {x : Matrix P σ k} (h_det : (A * x).det ≠ 0)
     {L : Submodule k (P → k)} (hL : colSpan x ≤ L) :
-    IsKernelExtension A x L (kernelExtensionColumns A L) := by
+    IsBasisExtensionByKernelColumns A x L (kernelExtensionColumns A L) := by
   classical
   -- Take for `y` a basis of `L ⊓ ker A`, with left inverse `l`. As `A * y = 0`, the matrix
   -- `C = (A * x)⁻¹ * A` reads off the `x`-coordinates of a combination of the columns of `x` and
@@ -155,7 +155,7 @@ lemma kernelExtensionColumns_spec {A : Matrix σ P k} {x : Matrix P σ k} (h_det
 /-- Existential form of the kernel extension for proofs that abstract the dimension. -/
 lemma exists_isKernelExtension {A : Matrix σ P k} {x : Matrix P σ k} (h_det : (A * x).det ≠ 0)
     {L : Submodule k (P → k)} (hL : colSpan x ≤ L) :
-    ∃ᵉ (s : ℕ) (y : Matrix P (Fin s) k), IsKernelExtension A x L y :=
+    ∃ᵉ (s : ℕ) (y : Matrix P (Fin s) k), IsBasisExtensionByKernelColumns A x L y :=
   ⟨_, kernelExtensionColumns A L, kernelExtensionColumns_spec h_det hL⟩
 
 /-! ### The discriminant of the integral points of a subspace -/
@@ -215,33 +215,36 @@ def sublatticeDiscriminant (hLH : L * H = 1) (V : Submodule E (σ → E)) : ℝ 
 
 /-- The index of `K ∩ M` in `M` (`0` if infinite), where `M` is the `Ô`-span of the columns of
 `Y H m` and `m = New.Filling.sublatticeBasis hLH V` is the basis of the points of `V` that `H`
-makes integral. -/
-abbrev sublatticeIndex (hLH : L * H = 1) (V : Submodule E (σ → E)) (Y : Matrix τ P (𝔸f E))
+makes integral. The name `sublatticeIndex` referred to the index in this mapped lattice. -/
+abbrev mappedLatticeIntersectionIndex (hLH : L * H = 1) (V : Submodule E (σ → E)) (Y : Matrix τ P (𝔸f E))
     (K : Submodule (Ô E) (τ → 𝔸f E)) : ℕ :=
   submoduleIndex K (colLattice (Ô E) (Y * (H * (sublatticeBasis hLH V))))
 
-/-- Coordinates of an `E`-basis in the chosen basis of `V`. -/
-noncomputable def sublatticeCoordinateMatrix {V : Submodule E (σ → E)}
+/-- Apply the chosen left inverse of the basis matrix of `V` to the supplied columns.
+For columns in `V` this gives their coordinates in that basis.
+The name `sublatticeCoordinateMatrix` referred to the use of these coordinates for a lattice in
+the subspace. -/
+noncomputable def subspaceBasisCoordinateMatrix {V : Submodule E (σ → E)}
     (x : Matrix σ (Fin (finrank E V)) E) : Matrix (Fin (finrank E V)) (Fin (finrank E V)) E :=
   columnPreimages (subspaceColumnLeftInverse V).mulVecLin x
 
 omit [NumberField E] [IsCMField E] [DecidableEq σ] [HasPrimitiveRoot5040 E] in
-private lemma sublatticeCoordinateMatrix_spec {V : Submodule E (σ → E)}
+private lemma subspaceBasisCoordinateMatrix_spec {V : Submodule E (σ → E)}
     {x : Matrix σ (Fin (finrank E V)) E} (hx : colSpan x ≤ V) :
-    subspaceColumnBasis V * sublatticeCoordinateMatrix x = x := by
+    subspaceColumnBasis V * subspaceBasisCoordinateMatrix x = x := by
   obtain ⟨hl, hy⟩ := subspaceColumnBasis_spec V
   exact columnPreimages_spec (subspaceColumnLeftInverse V).mulVecLin
     (by simp [mulVec_mulVec, hl]) fun i ↦ hy.ge (hx ⟨Pi.single i 1, x.mulVec_single_one i⟩)
 
 omit [DecidableEq σ] [HasPrimitiveRoot5040 E] in
-lemma sublatticeCoordinateMatrix_det_ne_zero {V : Submodule E (σ → E)}
+lemma subspaceBasisCoordinateMatrix_det_ne_zero {V : Submodule E (σ → E)}
     {x : Matrix σ (Fin (finrank E V)) E} (hx : colSpan x ≤ V) (hx_det : (xᴴ * x).det ≠ 0) :
-    (sublatticeCoordinateMatrix x).det ≠ 0 := by
-  have h_gram : xᴴ * x = (sublatticeCoordinateMatrix x)ᴴ *
-      ((subspaceColumnBasis V)ᴴ * subspaceColumnBasis V) * sublatticeCoordinateMatrix x := by
-    calc xᴴ * x = (subspaceColumnBasis V * sublatticeCoordinateMatrix x)ᴴ *
-          (subspaceColumnBasis V * sublatticeCoordinateMatrix x) := by
-          rw [sublatticeCoordinateMatrix_spec hx]
+    (subspaceBasisCoordinateMatrix x).det ≠ 0 := by
+  have h_gram : xᴴ * x = (subspaceBasisCoordinateMatrix x)ᴴ *
+      ((subspaceColumnBasis V)ᴴ * subspaceColumnBasis V) * subspaceBasisCoordinateMatrix x := by
+    calc xᴴ * x = (subspaceColumnBasis V * subspaceBasisCoordinateMatrix x)ᴴ *
+          (subspaceColumnBasis V * subspaceBasisCoordinateMatrix x) := by
+          rw [subspaceBasisCoordinateMatrix_spec hx]
       _ = _ := by simp [Matrix.mul_assoc]
   exact fun h ↦ hx_det (by rw [h_gram, det_mul, h, mul_zero])
 
@@ -249,8 +252,8 @@ lemma sublatticeCoordinateMatrix_det_ne_zero {V : Submodule E (σ → E)}
 noncomputable def sublatticeCoordinateChange (hLH : L * H = 1) {V : Submodule E (σ → E)}
     {x : Matrix σ (Fin (finrank E V)) E} (hx : colSpan x ≤ V) (hx_det : (xᴴ * x).det ≠ 0)
     (w : GL (Fin (finrank E V)) (𝔸f E)) : GL (Fin (finrank E V)) (𝔸f E) :=
-  let B := GeneralLinearGroup.mk'' (sublatticeCoordinateMatrix x)
-    (sublatticeCoordinateMatrix_det_ne_zero hx hx_det).isUnit
+  let B := GeneralLinearGroup.mk'' (subspaceBasisCoordinateMatrix x)
+    (subspaceBasisCoordinateMatrix_det_ne_zero hx hx_det).isUnit
   (sublatticeMultiplier hLH V)⁻¹ * GeneralLinearGroup.map (algebraMap E (𝔸f E)) B * w
 
 omit [HasPrimitiveRoot5040 E] in
@@ -265,14 +268,14 @@ lemma sublatticeCoordinateChange_spec (hLH : L * H = 1) {V : Submodule E (σ →
     finAdeleMatrix x * w.val = (sublatticeBasis hLH V) *
       (sublatticeCoordinateChange hLH hx hx_det w).val := by
   rw [sublatticeBasis_eq]
-  change finAdeleMatrix x * w.val = _ * (_ * finAdeleMatrix (sublatticeCoordinateMatrix x) * w.val)
+  change finAdeleMatrix x * w.val = _ * (_ * finAdeleMatrix (subspaceBasisCoordinateMatrix x) * w.val)
   let b := sublatticeMultiplier hLH V
-  let B := finAdeleMatrix (sublatticeCoordinateMatrix x)
+  let B := finAdeleMatrix (subspaceBasisCoordinateMatrix x)
   change finAdeleMatrix x * w.val =
     (finAdeleMatrix (subspaceColumnBasis V) * b.val) * (b⁻¹.val * B * w.val)
   rw [Matrix.mul_assoc, ← Matrix.mul_assoc b.val (b⁻¹.val * B) w.val,
     ← Matrix.mul_assoc b.val b⁻¹.val B, Units.mul_inv, Matrix.one_mul,
-    ← Matrix.mul_assoc, ← Matrix.map_mul, sublatticeCoordinateMatrix_spec hx]
+    ← Matrix.mul_assoc, ← Matrix.map_mul, subspaceBasisCoordinateMatrix_spec hx]
 
 /-- Let `E` be a CM field containing a primitive `5040`-th root of unity, and let the finite adelic
 matrix `H` have a left inverse `L`. Let `m = sublatticeBasis hLH V` be the chosen `Ô`-basis of the
@@ -318,7 +321,7 @@ lemma sublatticeDiscriminant_pos (hLH : L * H = 1) {V : Submodule E (σ → E)}
 /-- Let `E` be a CM field containing a primitive `5040`-th root of unity, and let the finite adelic
 matrix `H` have a left inverse `L`. Let `δ` be the discriminant `sublatticeDiscriminant` of the
 lattice `Λ` of adelic points of `V` that `H` makes integral. Let `Y` be a finite adelic matrix and
-`K` an `Ô`-module in the target of `Y`. The index `i = sublatticeIndex hLH V Y K` is that of
+`K` an `Ô`-module in the target of `Y`. The index `i = mappedLatticeIntersectionIndex hLH V Y K` is that of
 `K ∩ Y H Λ` in `Y H Λ`, the image of `Λ` under `Y H`. Let `x` have `s = dim V` columns, all in `V`,
 with `det xᴴ x ≠ 0`, and let `w ∈ GL_s(𝔸_f)`. Suppose `H x w` is integral and the columns of
 `Y H x w` lie in `K`. Then `(δ i)² ≤ [det xᴴ x] [det w]²`, with `[·]` the generalised index
@@ -329,10 +332,10 @@ lemma sublatticeDiscriminant_mul_index_sq_le (hLH : L * H = 1) (V : Submodule E 
     (h_int : IsIntMatrix (Ô E) (H * (finAdeleMatrix x * w.val))) (Y : Matrix τ P (𝔸f E))
     {K : Submodule (Ô E) (τ → 𝔸f E)}
     (h_mem : ∀ j : Fin s, (Y * (H * (finAdeleMatrix x * w.val))).col j ∈ K) :
-    (sublatticeDiscriminant hLH V * sublatticeIndex hLH V Y K) ^ 2 ≤
+    (sublatticeDiscriminant hLH V * mappedLatticeIntersectionIndex hLH V Y K) ^ 2 ≤
         genIndex (finAdeleMatrix (xᴴ * x)).det * genIndex w.val.det ^ 2 ∧
       0 < sublatticeDiscriminant hLH V ∧
-      1 ≤ sublatticeIndex hLH V Y K := by
+      1 ≤ mappedLatticeIntersectionIndex hLH V Y K := by
   classical
   -- Write `x w = m A` with `m` the chosen basis. The right side is `δ² [det A]²`, and `[det A]` is
   -- the index of the column lattice of `A` in `Ô ^ s`. It bounds `i`, since `Y H m` maps that
@@ -355,7 +358,7 @@ lemma sublatticeDiscriminant_mul_index_sq_le (hLH : L * H = 1) (V : Submodule E 
       colLattice (Ô E) A.val ≤ K.comap ((Y * (H * m)).mulVecLin.restrictScalars (Ô E)) :=
     colLattice_le fun j ↦ show (Y * (H * m) * A.val).col j ∈ K by
       simpa only [Matrix.mul_assoc] using h_mem j
-  have h_dvd : sublatticeIndex hLH V Y K ∣ n := submoduleIndex_dvd_of_le _ h_maps le_sup_left
+  have h_dvd : mappedLatticeIntersectionIndex hLH V Y K ∣ n := submoduleIndex_dvd_of_le _ h_maps le_sup_left
   obtain ⟨hi_ne, hi_le⟩ := ne_zero_and_le_of_dvd hn_ne h_dvd
   refine ⟨?_, sublatticeDiscriminant_pos hLH hx hx_det, hi_ne.pos⟩
   grw [mul_pow, hi_le, hn]
@@ -578,8 +581,9 @@ end Steps
 variable {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {κ : Type} [Fintype κ]
   [DecidableEq κ]
 
-/-- Express each supplied short vector in the columns of the Hermitian complement. -/
-def siegelFrame {s : ℕ} (y : Matrix κ (Fin s) E) (B : Matrix (Fin s) (Fin s) E) :
+/-- The matrix whose row `i` is the combination `y *ᵥ B i` of the columns of `y`.
+The name `siegelFrame` referred to the resulting rows in the application of Siegel's lemma. -/
+def rowwiseBasisCombination {s : ℕ} (y : Matrix κ (Fin s) E) (B : Matrix (Fin s) (Fin s) E) :
     Matrix (Fin s) κ E :=
   fun i ↦ y *ᵥ B i
 
@@ -639,7 +643,7 @@ lemma siegel_lemma (u : Gf E κ) {T : Submodule E (κ → E)} {s : ℕ}
   -- bounded product of the lengths of the `r⁻¹ B i`, which are those of the `y B i`.
   obtain ⟨B, hB_det, haB, h_mink⟩ := exists_det_ne_zero_prod_frameLength_le r a
   simp only [frameLength_mkAdelicGL, ← norm_archCoords_mulVec u hr] at h_mink
-  refine ⟨siegelFrame y B, ?_, fun i ↦ ⟨?_, fun h_zero : y *ᵥ B i = 0 ↦ ?_⟩, ?_⟩
+  refine ⟨rowwiseBasisCombination y B, ?_, fun i ↦ ⟨?_, fun h_zero : y *ᵥ B i = 0 ↦ ?_⟩, ?_⟩
   · exact (ker_conjTranspose_mul_transpose hy hB_det).trans hx
   · -- `u⁻¹ y Bᵀ = (u⁻¹ y a) (a⁻¹ Bᵀ)` is a product of integral matrices.
     obtain ⟨hy_int, -⟩ := hy_prim
@@ -647,7 +651,7 @@ lemma siegel_lemma (u : Gf E κ) {T : Submodule E (κ → E)} {s : ℕ}
   · have hBi : B i = 0 := by simpa [hl] using congrArg (l *ᵥ ·) h_zero
     exact hB_det (det_eq_zero_of_row_eq_zero i (congrFun hBi))
   · -- Trade the determinant of `(r, a)` for the discriminant by `h_vol`.
-    simp only [siegelFrame]
+    simp only [rowwiseBasisCombination]
     have h_rootDiscr_pos : 0 < rootDiscr E := rootDiscr_pos E
     calc
       _ ≤ (ideleAbs (mkAdelicGL (r, a)).det *

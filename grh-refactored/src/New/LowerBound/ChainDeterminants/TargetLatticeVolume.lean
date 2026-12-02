@@ -28,9 +28,8 @@ lemma volume_targetLattice (ϑ : D.MFoldTwist) : D.targetLattice.volume ϑ = D.c
 /-- For every `m`-fold twist `ϑ`, the map `D.targetLattice.lift ϑ` is injective on the target forms
 `D.TargetForm`. -/
 lemma injective_lift_targetLattice (ϑ : D.MFoldTwist) :
-    Function.Injective (D.targetLattice.lift ϑ) := by
-  change Function.Injective (D.lowerChainAtLevel ϑ ∘ D.TargetForm.subtype)
-  exact (D.lowerChainAtLevel_injective ϑ).comp D.TargetForm.injective_subtype
+    Function.Injective (D.targetLattice.lift ϑ) :=
+  D.injective_Θ ϑ
 
 end New.Data
 

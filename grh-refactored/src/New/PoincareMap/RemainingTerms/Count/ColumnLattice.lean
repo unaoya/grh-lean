@@ -185,16 +185,17 @@ lemma span_columnLattice {E : Type} [Field E] [CMType E] {𝔰 : Shape} {ι : Ty
   rw [← Submodule.dense_iff_topologicalClosure_eq_top.1 h_dense,
     (Submodule.closed_of_finiteDimensional _).submodule_topologicalClosure_eq]
 
-/-- The integer part of the real sum of the chosen embeddings of `x`. -/
-noncomputable def intSumEmbeddingRe {E : Type} [Field E] [CMType E] (x : E) : ℤ :=
+/-- The floor of half the rational trace of `x`.
+The name `intSumEmbeddingRe` referred to the sum of real parts over the infinite places. -/
+noncomputable def floorHalfTrace {E : Type} [Field E] [CMType E] (x : E) : ℤ :=
   ⌊∑ v : InfinitePlace E, (Φ v x).re⌋
 
 /-- Let the CM field `E` contain a primitive root of unity of order `5040`, hence a square root of
 `-1`. For an algebraic integer `x` of `E`, the sum over the infinite places `v` of the real parts of
 the images `Φ v x` under the chosen embeddings, which is half the trace of `x`, is an integer. -/
-lemma intSumEmbeddingRe_spec {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {x : E}
+lemma floorHalfTrace_spec {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {x : E}
     (hx : IsIntegral ℤ x) :
-    ∑ v : InfinitePlace E, (Φ v x).re = intSumEmbeddingRe x := by
+    ∑ v : InfinitePlace E, (Φ v x).re = floorHalfTrace x := by
   -- Let `i² = -1` in `E`, and let `t v` be the image of `x` under the embedding at `v` that sends
   -- `i` to `I`. The sum of the `t v` is an algebraic integer equal to `(p - q I) / 2`, for the
   -- traces `p` of `x` and `q` of `i x`. So its squared absolute value `(p² + q²) / 4` is an
@@ -247,7 +248,7 @@ lemma intSumEmbeddingRe_spec {E : Type} [Field E] [CMType E] [HasPrimitiveRoot50
   rw [← Finset.mul_sum] at hp
   push_cast at hp
   have h_sum_re : ∑ v : InfinitePlace E, (Φ v x).re = (n : ℝ) := by linarith
-  rw [intSumEmbeddingRe, h_sum_re, Int.floor_intCast]
+  rw [floorHalfTrace, h_sum_re, Int.floor_intCast]
 
 /-- The standard real coordinates of the tuple of complex columns. -/
 noncomputable def columnLatticeCoordinateBasis (E : Type) [Field E] [CMType E]
@@ -310,7 +311,7 @@ theorem columnLatticeDomain_spec {E : Type} [Field E] [CMType E] {𝔰 : Shape}
   obtain ⟨q', hq', rfl⟩ := mem_columnLattice.1 hy
   have h_int : IsIntegral ℤ (∑ l : ι, (qᴴ * q') l l) :=
     .sum _ fun l _ ↦ isIntegral_conjTranspose_mul hq hq' l l
-  refine ⟨intSumEmbeddingRe (∑ l : ι, (qᴴ * q') l l), .trans ?_ (intSumEmbeddingRe_spec h_int)⟩
+  refine ⟨floorHalfTrace (∑ l : ι, (qᴴ * q') l l), .trans ?_ (floorHalfTrace_spec h_int)⟩
   simp [e, columnLatticeCoordinateBasis, Fintype.sum_sigma, mul_apply, Finset.sum_add_distrib]
 
 end New.BesselSeriesData

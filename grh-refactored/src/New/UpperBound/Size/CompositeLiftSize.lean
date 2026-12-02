@@ -2,6 +2,7 @@ module
 
 public import New.ThetaLift.UpperRow.ChainDatumExpansion
 public import New.UpperBound.Size.ChainSize
+public import New.UpperBound.Seesaw.EdgePairEvaluation
 public import New.NumberTheory.Size.PrimeLossBounds
 public import New.NumberTheory.Size.PrimeSumRemainder
 public import New.AutomorphicForm.General.ExponentialSupremum
@@ -111,6 +112,10 @@ the contribution of the level is `#aPlaces * (m * (jetSize a - mainPrimeSum) - a
 noncomputable def stirlingLevelExcess {P : Parameters} (D : Data P) : ℝ :=
   #D.aPlaces * (D.m * (D.jetSize D.a - D.mainPrimeSum) - D.a * log D.N)
 
+/-- The logarithm of the seesaw coefficient bound after expanding the gluing. -/
+noncomputable def expandedTranslationLogBound {P : Parameters} (D : Data P) : ℝ :=
+  log (D.seesawChainCoeffBound * (D.N : ℝ) ^ (D.f * D.m * D.n D.m))
+
 /-- The four terms of the squared-norm exponent of the composite lift beyond its main term:
 row slack, chain expansion, restriction, and the excess of the long-row size. -/
 noncomputable def compositeLiftLogError {P : Parameters} (D : Data P) : ℝ :=
@@ -168,7 +173,8 @@ lemma iSup_weylNormSq_restrictedChain_le {P : Parameters} {D : Data P} {Ψ : D.T
 /-- The squared norm of the composite lift at a finite adelic point is at most
 `exp (B + mainAmount - m * totalRemainder + 2 * ∑ p, gain p * log p + compositeLiftLogError)`. -/
 theorem weylNormSq_compositeLift_le {P : Parameters} {D : Data P}
-    {Ψ : D.Translations →₀ ℂ} (hΨ : D.IsChainDatum .one Ψ) {σ : ℂ ≃+* ℂ} {φ : D.SourceForm} {B : ℝ}
+    {Ψ : D.Translations →₀ ℂ} (hΨ : D.IsChainDatum .one Ψ D.seesawChainCoeffBound)
+    {σ : ℂ ≃+* ℂ} {φ : D.SourceForm} {B : ℝ}
     (hB : ∀ g : Gf D.E (D.X 0), weylNormSq (σ ∘ (φ : D.FormX 0).val g) ≤ exp B)
     (y : Gf D.E (D.Y D.m)) :
     weylNormSq (σ ∘ (compositeLift TameChar.one Ψ φ).val y) ≤
@@ -176,11 +182,19 @@ theorem weylNormSq_compositeLift_le {P : Parameters} {D : Data P}
         2 * (∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p)) + D.compositeLiftLogError) := by
   obtain ⟨h_weak, h_eq⟩ := hΨ.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq
   rw [h_eq φ]
-  exact weylNormSq_restrictedChain_le h_weak hB y
+  have h_pos : 0 < D.seesawChainCoeffBound * (D.N : ℝ) ^ (D.f * D.m * D.n D.m) := by
+    have hM : (0 : ℕ) < D.M := NeZero.pos D.M
+    have hR : 0 < D.residueMatrixCardBound := pow_pos hM _
+    have hN : 0 < D.N := D.N_prime.pos
+    unfold seesawChainCoeffBound
+    positivity
+  exact weylNormSq_restrictedChain_le (C := D.expandedTranslationLogBound)
+    (by rwa [expandedTranslationLogBound, exp_log h_pos]) hB y
 
 /-- The supremum bound for the composite lift with its four explicit error terms. -/
 lemma iSup_weylNormSq_compositeLift_le {P : Parameters} {D : Data P}
-    {Ψ : D.Translations →₀ ℂ} (hΨ : D.IsChainDatum .one Ψ) (σ : ℂ ≃+* ℂ) (φ : D.SourceForm) :
+    {Ψ : D.Translations →₀ ℂ} (hΨ : D.IsChainDatum .one Ψ D.seesawChainCoeffBound)
+    (σ : ℂ ≃+* ℂ) (φ : D.SourceForm) :
     (⨆ g : Gf D.E (D.Y D.m),
       ENNReal.ofReal (weylNormSq (σ ∘ (compositeLift TameChar.one Ψ φ).val g))) ≤
       ENNReal.ofReal (exp (D.mainAmount - D.m * D.totalRemainder +
@@ -189,6 +203,16 @@ lemma iSup_weylNormSq_compositeLift_le {P : Parameters} {D : Data P}
   apply (forall_le_exp_add_iff_iSup_ofReal_le _ _ _).mp
   intro B hB g
   simpa only [add_assoc] using weylNormSq_compositeLift_le hΨ hB g
+
+/-- The expanded seesaw coefficients fit the archimedean budget for the chain. -/
+lemma expandedTranslationLogBound_le {P : Parameters} (D : Data P) :
+    D.expandedTranslationLogBound ≤ D.x ^ 60 := by
+  have h_size : D.seesawChainCoeffBound = (D.M : ℝ) ^ (3 * D.f * D.m * D.n D.m ^ 2) := by
+    rw [seesawChainCoeffBound, residueMatrixCardBound, ← D.m_eq_two_mul_varrho_add_two]
+    push_cast
+    ring
+  rw [expandedTranslationLogBound, h_size]
+  exact D.le_of_hasLogBound
 
 /-- The four errors of the squared-norm exponent together are at most `errorUnit`. -/
 lemma compositeLiftLogError_le_errorUnit {P : Parameters} (D : Data P) :

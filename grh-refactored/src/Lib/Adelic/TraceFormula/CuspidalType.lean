@@ -1,8 +1,8 @@
 module
 
 public import Lib.Adelic.TraceFormula.TestFunction
-public import Lib.LocalGL.Shintani.LabelCharacters
-public import Lib.LocalGL.Green.TauFunctions
+public import Lib.General.FiniteGL.Shintani.LabelCharacters
+public import Lib.General.FiniteGL.Green.TauFunctions
 
 /-!
 # An irreducible label in a tuple gives a cuspidal test function

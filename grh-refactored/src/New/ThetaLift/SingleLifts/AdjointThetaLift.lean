@@ -1,5 +1,6 @@
 module
 
+public import New.ThetaLift.DescentPair.RallisOperator
 public import New.ThetaLift.DescentPair.ThetaLift
 public import Lib.General.Groups.IndexOfProduct
 public import Lib.SiegelWeil.RallisInner.SharpData
@@ -13,9 +14,9 @@ public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import Lib.Weil.Seesaw
 public import New.ThetaLift.DescentPair.AuxiliaryPair
 public import New.ThetaFunction.SpaceTheta.VacuumData
-public import New.YoungDiagram.LiftIndicesAndLabels
+public import New.YoungDiagram.Indices.RowIndices
 public import New.NumberTheory.Fields.SplitLevel.Residues
-public import New.YoungDiagram.LiftRanks
+public import New.YoungDiagram.Indices.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.Levels.SourceForms
 public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
@@ -35,11 +36,11 @@ public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
 public import New.Setting.ScaleAndTowerBounds
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
-public import Lib.LocalGL.Shintani.LabelCharacters
+public import Lib.General.FiniteGL.Shintani.LabelCharacters
 public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
-public import New.YoungDiagram.Weights
+public import New.YoungDiagram.Weights.Weights
 public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
 public import New.AutomorphicForm.Spaces.GradedLattices
 public import New.ThetaLift.Chains.AdmissibleTranslateCombinations
@@ -77,8 +78,7 @@ for `j` outside `1, …, m`. -/
 noncomputable def Data.singleLift (j : ℕ) :
     D.PrincipalForm (D.spaceW j) →ₗ[ℂ] (D.descentPair ϑ j).FormV :=
   if hj : j ∈ D.LiftIndex then
-    ((D.descentPair ϑ j).thetaLift (D.fitsParams_descentPair ϑ ⟨j, hj⟩)).domRestrict
-      (D.PrincipalForm (D.spaceW j))
+    (D.descentPair ϑ j).thetaLiftAtPrincipalLevel (D.fitsParams_descentPair ϑ ⟨j, hj⟩)
   else 0
 
 /-- For `1 ≤ j ≤ m`, the lift `D.singleLift ϑ j` is the theta lift of the pair
@@ -163,39 +163,18 @@ lemma hasSum_cosetTerm_of_eq_liftSeries {s : D.RowIndex → ℤˣ} {j : ℕ}
     (hz : ⇑z.val = D.liftSeries ϑ j ⇑y.val) :
     HasSum (cosetTerm (card (D.Y 1)) (D.descentPair ϑ j).charV
       (D.twistModulus ϑ 1).places.conjClosureᶜ x.val y.val)
-      (inner ℂ x z) := by
-  have h_inner : inner ℂ x z = V.petersson x.val (D.liftSeries ϑ j y.val) :=
-    congrArg (V.petersson x.val) hz
-  -- The Petersson product with the series may be taken term by term.
-  have h_series := hasSum_petersson_rallisSeries (S := V) D.two_mul_card_rowIndex_lt
-    (D.descentPair ϑ j).charV (D.twistModulus ϑ 1).places.conjClosureᶜ
-      y.val.property.isBoundedMeasurable
-    (x.val.property.memLp.integrable one_le_two) 1
-  simp only [mul_one] at h_series
-  rwa [h_inner]
+      (inner ℂ x z) :=
+  V.hasSum_cosetTerm_of_eq_rallisSeries (D.descentPair ϑ j).charV
+    (D.twistModulus ϑ 1).places.conjClosureᶜ D.two_mul_card_rowIndex_lt x hz
 
 /-- The rank-`r` Rallis operator at level J_M. The underlying function is the lift series. -/
 def rallisOperator {s : D.RowIndex → ℤˣ} (j : ℕ) (V : Space D.E D.RowIndex s) :
     Module.End ℂ (D.PrincipalForm V) :=
-  let seriesForm (y : D.PrincipalForm V) : D.PrincipalForm V :=
-    ⟨⟨D.liftSeries ϑ j ⇑y.val, (D.liftSeries_spec ϑ j y).1⟩,
-      mem_levelSpace_formRep_iff.2 (D.liftSeries_spec ϑ j y).2⟩
-  -- The form `seriesForm y` is determined by its inner products, which are sums of terms linear
-  -- in `y`.
-  have h_sum (x y : D.PrincipalForm V) : HasSum
-      (cosetTerm (card (D.Y 1)) (D.descentPair ϑ j).charV (D.twistModulus ϑ 1).places.conjClosureᶜ
-        x.val y.val)
-      (inner ℂ x (seriesForm y)) :=
-    D.hasSum_cosetTerm_of_eq_liftSeries ϑ x (y := y) (z := seriesForm y) rfl
-  { toFun := seriesForm
-    map_add' := fun y y' ↦ ext_inner_left ℂ fun x ↦ by
-      rw [inner_add_right]
-      refine (h_sum x (y + y')).unique (((h_sum x y).add (h_sum x y')).congr_fun fun γ ↦ ?_)
-      rw [Submodule.coe_add, cosetTerm, cosetTerm, cosetTerm, map_add, inner_add_right, mul_add]
-    map_smul' := fun a y ↦ ext_inner_left ℂ fun x ↦ by
-      rw [RingHom.id_apply, inner_smul_right x (seriesForm y) a]
-      refine (h_sum x (a • y)).unique (((h_sum x y).mul_left a).congr_fun fun γ ↦ ?_)
-      rw [Submodule.coe_smul, cosetTerm, cosetTerm, map_smul, inner_smul_right, mul_left_comm] }
+  let O := D.descentPair ϑ j
+  let h_sharp := O.isSharp_blockDatum (.inr nonempty_modulus_places)
+  V.rallisOperatorAtLevel _ _ O.charV (D.twistModulus ϑ 1).places.conjClosureᶜ
+    D.two_mul_card_rowIndex_lt h_sharp.isUnramifiedOn h_sharp.inf_supportedOn_le
+      (levelOf_le_stdLevel.trans stdLevel_le_localLevel)
 
 /-- The underlying function of `D.rallisOperator ϑ j V y` is `D.liftSeries ϑ j ⇑y.val`. -/
 lemma coe_rallisOperator_apply {s : D.RowIndex → ℤˣ} (j : ℕ) (V : Space D.E D.RowIndex s)
@@ -312,6 +291,13 @@ noncomputable def singleLiftPeterssonRallisFactor (j : D.LiftIndex) : ℂ :=
     (fun w ↦ (Fintype.card (D.RowIndex ⊕ Fin D.t) / 2 : ℕ) + O.weight w)
     (typeKernel D.paramW O.signs) (O.fockPoly (highestVector O.columnCount O.paramV))
 
+private lemma rallisGramFactor_descentPair_eq (ϑ : D.TameChar) (j : D.LiftIndex) :
+    (D.descentPair ϑ j).rallisGramFactor D.paramW =
+      D.singleLiftRallisFactor j (D.singleLiftPeterssonRallisFactor j) *
+        (stdLevelIndex (D.descentPair ϑ j).levelGroup * (D.descentPair ϑ j).blockMass) := by
+  rw [← mul_assoc]
+  rfl
+
 /-- For `1 ≤ j ≤ m` there is a constant `A ≠ 0` such that for every tame character `ϑ` the Gram form
 `⟨Θ_j x, Θ_j y⟩` of the theta lift `Θ_j = D.singleLift ϑ j` on the forms of level `J_M` on `W_j` is
 `A` times `gramFactor` times the sum over `γ` of `mc(γ)⟨x, γ y⟩ / #matrices`. Here
@@ -327,43 +313,35 @@ theorem hasSum_rallisTerm_inner_singleLift (j : D.LiftIndex) :
         (D.twistModulus ϑ 1).places.conjClosureᶜ ↦
           A * (D.descentPair ϑ j).gramFactor * D.rallisTerm ϑ j (D.spaceW j) x y γ)
         (inner ℂ (D.singleLift ϑ j x) (D.singleLift ϑ j y)) := by
-  -- The block datum is sharp for `J_M`, so Rallis' formula gives the Gram form of the lift `L`.
-  -- The constant `C` depends only on the real data, which do not involve `ϑ`, as `ϑ` has weight
-  -- `0`; they are written for the trivial character.
   intro A
-  let V₀ := stdSpace D.E (D.RowIndex ⊕ Fin D.t)
-  let C := D.singleLiftPeterssonRallisFactor j
-  obtain ⟨hC, h_rallis⟩ := rallis_inner_product_cosetTerm_spec (S := D.spaceW j)
-    (T := V₀) (D.fitsParams_descentPair .one j).isEdge D.two_mul_card_rowIndex_lt
-  let dim : ℂ := card (WeylIndex (D.Y 1) (D.descentPair .one j).columnCount)
+  have hC : D.singleLiftPeterssonRallisFactor j ≠ 0 :=
+    (rallis_inner_product_cosetTerm_spec (S := D.spaceW j)
+      (T := stdSpace D.E (D.RowIndex ⊕ Fin D.t)) (D.fitsParams_descentPair .one j).isEdge
+      D.two_mul_card_rowIndex_lt).1
   refine ⟨mul_ne_zero hC NeZero.out, fun ϑ x y ↦ ?_⟩
-  let O : DescentPair D.E D.RowIndex (D.RowIndex ⊕ Fin D.t) := D.descentPair ϑ j
-  let V : Space D.E (D.RowIndex ⊕ Fin D.t) 1 := stdSpace D.E (D.RowIndex ⊕ Fin D.t)
-  let L : O.FormW D.paramW →ₗ[ℂ] V.Form (typeKernel O.paramV 1) :=
-    formLift O.pairThetaKernel (typeKernel D.paramW O.signs) (typeKernel O.paramV 1)
-      (O.fockDatum (highestVector O.columnCount O.paramV))
-  let term : Gf D.E D.RowIndex ⧸ localLevel D.RowIndex (D.twistModulus ϑ 1).places.conjClosureᶜ →
-    ℂ :=
-    cosetTerm (card (D.Y 1)) O.charV (D.twistModulus ϑ 1).places.conjClosureᶜ x.val y.val
-  have h_gram : HasSum (fun γ ↦ C * O.blockMass * term γ) (V.petersson (L x.val) (L y.val)) :=
-    (h_rallis O.charW O.charV (O.isSharp_blockDatum (.inr nonempty_modulus_places)) y.val
-      (mem_levelSpace_formRep_iff.1 y.property)).right x.val
-  -- The class sum product is index · dimension · `⟨L x, L y⟩`.
-  have h_inner : inner ℂ (D.singleLift ϑ j x) (D.singleLift ϑ j y) =
-      stdLevelIndex O.levelGroup * dim * V.petersson (L x.val) (L y.val) := by
-    rw [LevelForm.inner_eq_petersson V O.isHCParam_paramV (D.singleLift ϑ j x),
-      D.ofAlgForm_singleLift ϑ x, D.ofAlgForm_singleLift ϑ y]
+  let O := D.descentPair ϑ j
+  have h_lift : D.singleLift ϑ j =
+      O.thetaLiftAtPrincipalLevel (D.fitsParams_descentPair ϑ j) := dite_eq_left j.property
+  rw [h_lift]
+  have h_gram := O.hasSum_inner_thetaLiftAtPrincipalLevel (D.fitsParams_descentPair ϑ j)
+    D.two_mul_card_rowIndex_lt (O.isSharp_blockDatum (.inr nonempty_modulus_places)) x y
+  refine h_gram.congr_fun fun q ↦ ?_
+  rw [D.rallisGramFactor_descentPair_eq ϑ j, O.stdLevelIndex_mul_blockMass]
+  dsimp [A, rallisTerm]
+  have h_rank : card (D.Y 1) = card (D.RowIndex ⊕ Fin D.t) := by
+    simp only [← Nat.card_eq_fintype_card]
     rfl
-  have h_mass : stdLevelIndex O.levelGroup * O.blockMass =
-      O.gramFactor / card (D.Y 1 × D.RowIndex → (D.twistModulus ϑ 1).ResidueRing) :=
-        O.stdLevelIndex_mul_blockMass
-  rw [h_inner]
-  refine (h_gram.mul_left _).congr_fun fun γ ↦ ?_
-  calc C * dim * O.gramFactor * D.rallisTerm ϑ j (D.spaceW j) x y γ
-      = C * dim * (O.gramFactor / card (D.Y 1 × D.RowIndex → (D.twistModulus ϑ 1).ResidueRing)) *
-        term γ := by
-        rw [rallisTerm]; ring
-    _ = stdLevelIndex O.levelGroup * dim * (C * O.blockMass * term γ) := by rw [← h_mass]; ring
+  have h_count : card (D.Y 1 × D.RowIndex → (D.twistModulus ϑ 1).ResidueRing) =
+      card ((D.RowIndex ⊕ Fin D.t) × D.RowIndex → (O.levelModulus 1).ResidueRing) := by
+    simp only [← Nat.card_eq_fintype_card]
+    rfl
+  have h_term : cosetTerm (card (D.RowIndex ⊕ Fin D.t)) O.charV
+        (D.twistModulus ϑ 1).places.conjClosureᶜ x.val y.val q =
+      cosetTerm (card (D.RowIndex ⊕ Fin D.t)) O.charV
+        (O.levelModulus 1).places.conjClosureᶜ x.val y.val q := rfl
+  rw [h_rank, h_count, h_term]
+  simp only [div_eq_mul_inv, ← mul_assoc]
+  exact mul_right_comm (A * O.gramFactor) _ _
 
 /-- Multiply the supplied Rallis factor by the factor at the fixed places. -/
 def singleLiftGramFactor (j : D.LiftIndex) (A : ℂ) : ℂ :=
@@ -431,10 +409,27 @@ theorem adjoint_singleLift_comp_eq (j : D.LiftIndex) :
       (D.singleLift ϑ j).adjoint ∘ₗ D.singleLift ϑ j =
         (c * (D.descentPair ϑ j).twistFactor) • D.rallisOperator ϑ j (D.spaceW j) := by
   intro c
-  obtain ⟨hc, h_gram⟩ := D.hasSum_inner_singleLift j
-  refine ⟨hc, fun ϑ ↦ LinearMap.ext fun y ↦ ext_inner_left ℂ fun x ↦ ?_⟩
-  rw [LinearMap.comp_apply, LinearMap.adjoint_inner_right, LinearMap.smul_apply, inner_smul_right]
-  exact (h_gram ϑ x y).unique ((D.hasSum_inner_rallisOperator ϑ j (D.spaceW j) x y).mul_left _)
+  refine ⟨(D.hasSum_inner_singleLift j).1, fun ϑ ↦ ?_⟩
+  let O := D.descentPair ϑ j
+  let : Module.Finite ℂ (O.PrincipalFormW D.paramW) :=
+    (inferInstance : Module.Finite ℂ (D.PrincipalForm (D.spaceW j)))
+  let h_sharp := O.isSharp_blockDatum (.inr nonempty_modulus_places)
+  have h_lift : D.singleLift ϑ j =
+      O.thetaLiftAtPrincipalLevel (D.fitsParams_descentPair ϑ j) := dite_eq_left j.property
+  have h_factor : O.rallisGramFactor D.paramW = c * O.twistFactor := by
+    rw [D.rallisGramFactor_descentPair_eq ϑ j, O.stdLevelIndex_mul_blockMass, O.gramFactor_div_card]
+    exact (mul_assoc _ _ _).symm
+  have h_comp : (D.singleLift ϑ j).adjoint ∘ₗ D.singleLift ϑ j =
+      (O.thetaLiftAtPrincipalLevel (D.fitsParams_descentPair ϑ j)).adjoint ∘ₗ
+        O.thetaLiftAtPrincipalLevel (D.fitsParams_descentPair ϑ j) :=
+    congrArg (fun L : D.PrincipalForm (D.spaceW j) →ₗ[ℂ] O.FormV ↦ L.adjoint ∘ₗ L) h_lift
+  have h_right : O.rallisGramFactor D.paramW • O.rallisOperator D.paramW
+        D.two_mul_card_rowIndex_lt h_sharp =
+      (c * O.twistFactor) • D.rallisOperator ϑ j (D.spaceW j) := by
+    rw [h_factor]
+    rfl
+  exact h_comp.trans ((O.adjoint_thetaLiftAtPrincipalLevel_comp_eq (D.fitsParams_descentPair ϑ j)
+    D.two_mul_card_rowIndex_lt h_sharp).trans h_right)
 
 /-- The lift `D.singleLift ϑ j` commutes with the finite group `D.chosenGL = ∏ GL_r(k_w)` of the
 chosen places, which acts on the forms on `W_j` by `New.Data.principalRep` and on the forms on `V_j`

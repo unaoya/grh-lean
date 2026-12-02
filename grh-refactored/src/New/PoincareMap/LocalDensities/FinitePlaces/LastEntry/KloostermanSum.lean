@@ -11,7 +11,7 @@ character of `𝖴`. The finite Bessel function `χ` is `ψ_𝖴(u)` on `u K(M)`
 
 * `New.Floors.PlaceData.kloostermanSum`: the sum of `ψ_𝖴(u) conj ψ_𝖴(u')` over the pairs `u`, `u'`
   in `𝖴 / (𝖴 ∩ K(M))` with `u⁻¹ x u' ∈ s K(M)`.
-* `New.Floors.IntegralPlace.IsLargeLatticeData.besselOrbitalIntegral_besselVector_apply`: the entry
+* `New.Floors.IntegralPlace.IsLargeLatticeData.leftTranslateCorrelation_besselVector_apply`: the entry
   `(a, b)` of the orbital integral of the finite Bessel vector at `x` is the volume of `K(M)` times
   the Kloosterman sum of `x` at `s = a b⁻¹`.
 
@@ -26,7 +26,7 @@ Notions from other files:
 * `New.Floors.IntegralPlace.extendedBesselChar`: the finite Bessel function `χ`.
 * `New.Floors.PlaceData.IntermediateGroup.besselVector`: for a group `Z` between `K(M)` and the
   integral points, the vector of the translates of `χ` by the cosets of `K(M)` in `Z`.
-* `New.besselOrbitalIntegral μ W x`: the orbital integral of `W(y) ⊗ W(x⁻¹ y)^*` over `y`.
+* `New.leftTranslateCorrelation μ W x`: the orbital integral of `W(y) ⊗ W(x⁻¹ y)^*` over `y`.
 
 ## Relation to the literature
 
@@ -221,10 +221,10 @@ points, and `a`, `b` cosets of `K(M)` in `Z` whose representatives satisfy `a b�
 be the Bessel vector of `Z`, with coordinates `W_a(y) = χ(y a⁻¹)` for the finite Bessel function
 `χ = extendedBesselChar F.levelUnit`. Then `∫ W_a(y) conj W_b(x⁻¹ y) dμ(y)` is `μ(K(M))` times the
 Kloosterman sum of `x` at `s`. -/
-theorem IntegralPlace.IsLargeLatticeData.besselOrbitalIntegral_besselVector_apply
+theorem IntegralPlace.IsLargeLatticeData.leftTranslateCorrelation_besselVector_apply
     [hF : P.IsLargeLatticeData F] (Z : F.IntermediateGroup) (x : T.G) {s : T.G} {a b : Z.Cosets}
     (hab : s⁻¹ * (a.out : T.G) * (b.out : T.G)⁻¹ ∈ F.congruenceSubgroup) :
-    besselOrbitalIntegral F.groupMeasure Z.besselVector x (a, b) =
+    leftTranslateCorrelation F.groupMeasure Z.besselVector x (a, b) =
       F.groupMeasure.real F.congruenceSubgroup • F.kloostermanSum x s := by
   have hZ : (Z : Subgroup T.G) ≤ unitaryLevel P.integers 1 T.splitGram := Z.property.2
   have hs : s ∈ unitaryLevel P.integers 1 T.splitGram :=
@@ -248,7 +248,7 @@ theorem IntegralPlace.IsLargeLatticeData.besselOrbitalIntegral_besselVector_appl
   calc
     _ = ∫ y : T.G, extendedBesselChar F.levelUnit (y * (a.out : T.G)⁻¹) *
           star (extendedBesselChar F.levelUnit (x⁻¹ * y * (b.out : T.G)⁻¹)) ∂F.groupMeasure := by
-      simp [besselOrbitalIntegral, IntermediateGroup.besselVector]
+      simp [leftTranslateCorrelation, IntermediateGroup.besselVector]
     _ = ∫ y : T.G, extendedBesselChar F.levelUnit (y * (b.out : T.G) * (a.out : T.G)⁻¹) *
           star (extendedBesselChar F.levelUnit (x⁻¹ * y)) ∂F.groupMeasure := by
       rw [← integral_mul_right_eq_self _ (b.out : T.G)]

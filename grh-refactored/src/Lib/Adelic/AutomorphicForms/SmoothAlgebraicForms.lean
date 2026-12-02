@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.Reduction.DefiniteClassSums
 public import Lib.GLn.SchurModule.WeightRepresentation
-public import Lib.Adelic.Hecke.WeightsAndPolynomials
+public import Lib.General.LinearAlgebra.WeightsAndPolynomials
 public import Lib.Weil.ThetaExpansions.ThetaJets
 public import Lib.Adelic.Unitary.StandardSpaces
 

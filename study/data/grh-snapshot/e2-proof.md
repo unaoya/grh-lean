@@ -1,186 +1,186 @@
 ## grh-snapshot：② の証明（New の部分）
 
-根 `New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（New.ThetaLift.PairLifts.PairLiftConjugateNorm:277）。閉包：New の宣言 488（定理 311、行数の合計 5253）、Lib の宣言 5477、New のモジュール：`AutomorphicForm.Levels.TwistLevels`、`NumberTheory.Fields.AdelicRepresentatives`、`NumberTheory.Fields.ChosenPlaces`、`NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm`、`NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily`、`NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders`、`NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces`、`NumberTheory.Fields.CriticalPairs`、`NumberTheory.Fields.CyclotomicDifferent`、`NumberTheory.Fields.CyclotomicFrames`、`NumberTheory.Fields.FiniteImageTrace`、`NumberTheory.Fields.InfinitePlacePermutation`、`NumberTheory.Fields.LiftWeightsLevelsAndTwists`、`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.SplitPrimePlaces`、`NumberTheory.Fields.WeilData`、`Setting.AdmissibleData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldTower`、`Setting.FieldsAndPlaces`、`Setting.Magnitudes`、`ThetaFunction.Galois.ConjugateTranslates`、`ThetaFunction.Galois.JetConjugationData`、`ThetaFunction.GaloisConjugation`、`ThetaFunction.JetScale.Periods`、`ThetaFunction.JetScale.VacuumRoot`、`ThetaFunction.SpaceTheta.JetLines`、`ThetaFunction.SpaceTheta.ResolutionProducts`、`ThetaFunction.SpaceTheta.VacuumData`、`ThetaLift.DescentPair.AuxiliaryPair`、`ThetaLift.DescentPair.ThetaLift`、`ThetaLift.DescentPair.VectorKernel`、`ThetaLift.PairLifts.CharacterLiftNorm`、`ThetaLift.PairLifts.CriticalCharacterPairLift`、`ThetaLift.PairLifts.PairLiftConjugateNorm`、`ThetaLift.PairLifts.PairLiftGaloisEquivariance`。
+根 `New.Data.CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq`（New.ThetaLift.PairLifts.PairLiftConjugateNorm:333）。閉包：New の宣言 489（定理 313、行数の合計 5255）、Lib の宣言 5477、New のモジュール：`AutomorphicForm.Levels.TwistLevels`、`NumberTheory.Fields.AdelicRepresentatives`、`NumberTheory.Fields.ChosenPlaces`、`NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm`、`NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily`、`NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders`、`NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces`、`NumberTheory.Fields.CriticalPairs`、`NumberTheory.Fields.CyclotomicDifferent`、`NumberTheory.Fields.CyclotomicFrames`、`NumberTheory.Fields.FiniteImageTrace`、`NumberTheory.Fields.InfinitePlacePermutation`、`NumberTheory.Fields.LiftWeightsLevelsAndTwists`、`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.SplitPrimePlaces`、`NumberTheory.Fields.WeilData`、`Setting.AdmissibleData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldTower`、`Setting.FieldsAndPlaces`、`Setting.Magnitudes`、`ThetaFunction.Galois.ConjugateTranslates`、`ThetaFunction.Galois.JetConjugationData`、`ThetaFunction.GaloisConjugation`、`ThetaFunction.JetScale.Periods`、`ThetaFunction.JetScale.VacuumRoot`、`ThetaFunction.SpaceTheta.JetLines`、`ThetaFunction.SpaceTheta.ResolutionProducts`、`ThetaFunction.SpaceTheta.VacuumData`、`ThetaLift.DescentPair.AuxiliaryPair`、`ThetaLift.DescentPair.ThetaLift`、`ThetaLift.DescentPair.VectorKernel`、`ThetaLift.PairLifts.CharacterLiftNorm`、`ThetaLift.PairLifts.CriticalCharacterPairLift`、`ThetaLift.PairLifts.PairLiftConjugateNorm`、`ThetaLift.PairLifts.PairLiftGaloisEquivariance`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
 ```mermaid
 flowchart TD
   subgraph s0["CyclotomicDifferent：The different of E and an imaginary generator"]
-    d37["map_differentIdeal_adjoin_eq_span"]
-    d47["zetaFactorPhase_spec"]
+    d36["map_differentIdeal_adjoin_eq_span"]
+    d46["zetaFactorPhase_spec"]
   end
   subgraph s1["FiniteImageTrace：準備"]
-    d41["sum_mul_conj_mem_quadInt"]
+    d40["sum_mul_conj_mem_quadInt"]
   end
   subgraph s2["PrimeDecomposition：Decomposition of rational primes in E"]
-    d35["forall_map_galOfPlaceInt_eq_pow_iff"]
-    d38["map_galOfPlaceInt_eq_pow_iff_eq_frobElem_pow"]
+    d34["forall_map_galOfPlaceInt_eq_pow_iff"]
+    d37["map_galOfPlaceInt_eq_pow_iff_eq_frobElem_pow"]
   end
   subgraph s3["WeilData：The idele α and the Weil data of E"]
-    d45["zetaCorrectionUnit_spec"]
+    d44["zetaCorrectionUnit_spec"]
   end
   subgraph s4["FieldTower：準備"]
-    d36["irreducible_cyclotomic"]
+    d35["irreducible_cyclotomic"]
   end
   subgraph s5["FieldsAndPlaces：Roots of unity of E and norms to K"]
-    d46["zetaExponent_spec"]
+    d45["zetaExponent_spec"]
   end
   subgraph s6["ConjugateTranslates：準備"]
-    d30["IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq"]
-    d31["IsThetaProduct.isJetConjugate_translates_of_taylorVia"]
-    d32["exists_isJetConjugate_translates"]
-    d34["exists_rational_translate_eq_and_rel"]
+    d29["IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq"]
+    d30["IsThetaProduct.isJetConjugate_translates_of_taylorVia"]
+    d31["exists_isJetConjugate_translates"]
+    d33["exists_rational_translate_eq_and_rel"]
   end
   subgraph s7["JetConjugationData：準備"]
-    d27["IsJetConjugation.exists_map_schrodingerOp"]
-    d50["Space.map_selfDualAddChar_of_isJetConjugate"]
+    d26["IsJetConjugation.exists_map_schrodingerOp"]
+    d49["Space.map_selfDualAddChar_of_isJetConjugate"]
   end
   subgraph s8["GaloisConjugation：準備"]
-    d33["exists_isJetConjugation"]
+    d32["exists_isJetConjugation"]
   end
   subgraph s9["VacuumRoot：準備"]
-    d39["norm_gal_vacuumRoot"]
+    d38["norm_gal_vacuumRoot"]
   end
   subgraph s10["JetLines：準備"]
-    d48["Space.iteratedDeriv_integral_exp_mul_realVac"]
-    d49["Space.jetSeries_eq_prod_of_entireTheta_smul"]
-    d51["Space.taylor_line_eq_subst_jetSeries"]
+    d47["Space.iteratedDeriv_integral_exp_mul_realVac"]
+    d48["Space.jetSeries_eq_prod_of_entireTheta_smul"]
+    d50["Space.taylor_line_eq_subst_jetSeries"]
   end
   subgraph s11["ResolutionProducts：Vectors built from sections along a tight frame"]
-    d28["IsResolutionProduct.jetSeries_translate"]
-    d29["IsResolutionProduct.norm_iota_apply_le_one"]
-    d40["resolutionProductReconstruction_spec"]
-    d42["sum_pullForm_resolutionLinearForm_apply"]
+    d27["IsResolutionProduct.jetSeries_translate"]
+    d28["IsResolutionProduct.norm_iota_apply_le_one"]
+    d39["resolutionProductReconstruction_spec"]
+    d41["sum_pullForm_resolutionLinearForm_apply"]
   end
   subgraph s12["VacuumData：The integral vacuum in rank one"]
-    d43["vacuumBounds_of_fourierExpansion"]
-    d44["weilFourierCoefficient_vacuumExpansion"]
+    d42["vacuumBounds_of_fourierExpansion"]
+    d43["weilFourierCoefficient_vacuumExpansion"]
   end
   subgraph s13["AuxiliaryPair：The block datum as a sum of translates, and the action of the level on it"]
-    d10["DescentPair.omega_blockDatum_eq_smul"]
-    d11["DescentPair.residueBlockDatum_inv_mul_mul"]
+    d9["DescentPair.omega_blockDatum_eq_smul"]
+    d10["DescentPair.residueBlockDatum_inv_mul_mul"]
   end
   subgraph s14["AuxiliaryPair：The real datum and the normalized descent"]
-    d3["DescentPair.FitsParams.isJointHighest_productOfMinors"]
-    d4["DescentPair.FitsParams.lowestKType_eq_staircaseWeight"]
-    d6["DescentPair.conjKernel_equivariant"]
-    d9["DescentPair.normalizedDescent_eq_smul_star_lift_swap"]
+    d2["DescentPair.FitsParams.isJointHighest_productOfMinors"]
+    d3["DescentPair.FitsParams.lowestKType_eq_staircaseWeight"]
+    d5["DescentPair.conjKernel_equivariant"]
+    d8["DescentPair.normalizedDescent_eq_smul_star_lift_swap"]
   end
   subgraph s15["ThetaLift：Formulas for lift and descent, and the block datum"]
-    d5["DescentPair.blockFn_normSq"]
-    d7["DescentPair.exists_reductionGL_eq_submatrix_of_blockFn_ne_zero"]
-    d8["DescentPair.isSharpFn_blockFn"]
+    d4["DescentPair.blockFn_normSq"]
+    d6["DescentPair.exists_reductionGL_eq_submatrix_of_blockFn_ne_zero"]
+    d7["DescentPair.isSharpFn_blockFn"]
   end
   subgraph s16["VectorKernel：準備"]
-    d12["DescentPair.vectorKernel_equivariant"]
+    d11["DescentPair.vectorKernel_equivariant"]
   end
   subgraph s17["CharacterLiftNorm：The lift of the constant function and the squared norm"]
-    d13["LValueData.blockMass_eq_blockMeanSquare_div"]
-    d14["LValueData.blockMeanSquare_mul_relIndex_mul_prod_eq_pow"]
-    d16["LValueData.eulerProd_indicator_placeSign"]
-    d17["LValueData.fockPairing_fockPoly_highestVector"]
-    d19["LValueData.inner_pairLift_self_eq_L"]
-    d20["LValueData.inner_thetaLift_constForm_self"]
-    d21["LValueData.integral_fockInner_realPairWeil"]
-    d24["LValueData.pairLift_eq_smul_thetaLiftOfOne"]
+    d12["LValueData.blockMass_eq_blockMeanSquare_div"]
+    d13["LValueData.blockMeanSquare_mul_relIndex_mul_prod_eq_pow"]
+    d15["LValueData.eulerProd_indicator_placeSign"]
+    d16["LValueData.fockPairing_fockPoly_highestVector"]
+    d18["LValueData.inner_pairLift_self_eq_L"]
+    d19["LValueData.inner_thetaLift_constForm_self"]
+    d20["LValueData.integral_fockInner_realPairWeil"]
+    d23["LValueData.pairLift_eq_smul_thetaLiftOfOne"]
   end
   subgraph s18["CriticalCharacterPairLift：The lift and the descent"]
-    d18["LValueData.fockPoly_eq_schurCoeffPoly"]
-    d25["LValueData.pairLift_eq_stdClassSum_translate"]
-    d26["LValueData.theta_pairThetaKernel_omega_fockDatum"]
+    d17["LValueData.fockPoly_eq_schurCoeffPoly"]
+    d24["LValueData.pairLift_eq_stdClassSum_translate"]
+    d25["LValueData.theta_pairThetaKernel_omega_fockDatum"]
   end
   subgraph s19["CriticalCharacterPairLift：Galois conjugates of the lift"]
-    d23["LValueData.map_pairWeilFinite_blockDatum"]
+    d22["LValueData.map_pairWeilFinite_blockDatum"]
   end
   subgraph s20["PairLiftConjugateNorm：準備"]
-    d0[["Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize"]]
-    d1["Data.CriticalPair.exists_map_inner_jetScaledPairLift_eq_mul"]
-    d2["Data.pairLiftLogConstant_spec"]
-    d15["LValueData.conj_starConjugateEmbedding"]
+    d0["Data.CriticalPair.exists_map_inner_jetScaledPairLift_eq_mul"]
+    d1[["Data.CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq"]]
+    d14["LValueData.conj_starConjugateEmbedding"]
+    d51["pairLiftLogConstant_spec"]
+    d52["_private.New.ThetaLift.PairLifts.PairLiftConjugateNorm.0.New.Data.CriticalPair.exists_common_log_norm_term"]
   end
   subgraph s21["PairLiftGaloisEquivariance：Galois conjugates of the lift"]
-    d22["LValueData.map_pairLift"]
+    d21["LValueData.map_pairLift"]
   end
-  d0 --> d1
-  d0 --> d2
-  d0 --> d43
-  d1 --> d15
-  d1 --> d22
-  d1 --> d38
-  d2 --> d19
-  d2 --> d37
-  d2 --> d45
-  d4 --> d3
-  d6 --> d10
+  d0 --> d14
+  d0 --> d21
+  d0 --> d37
+  d1 --> d52
+  d3 --> d2
+  d5 --> d9
+  d7 --> d4
+  d7 --> d6
+  d7 --> d9
   d8 --> d5
-  d8 --> d7
-  d8 --> d10
-  d9 --> d6
-  d10 --> d11
-  d12 --> d6
-  d19 --> d14
-  d19 --> d16
+  d9 --> d10
+  d11 --> d5
+  d18 --> d13
+  d18 --> d15
+  d18 --> d19
+  d18 --> d23
+  d19 --> d3
+  d19 --> d7
+  d19 --> d12
   d19 --> d20
-  d19 --> d24
-  d20 --> d4
-  d20 --> d8
-  d20 --> d13
-  d20 --> d21
-  d21 --> d17
-  d21 --> d18
-  d22 --> d23
-  d22 --> d25
-  d22 --> d27
-  d22 --> d33
-  d23 --> d37
-  d23 --> d45
-  d24 --> d4
+  d20 --> d16
+  d20 --> d17
+  d21 --> d22
+  d21 --> d24
+  d21 --> d26
+  d21 --> d32
+  d22 --> d36
+  d22 --> d44
+  d23 --> d3
+  d23 --> d8
+  d23 --> d11
+  d23 --> d24
+  d23 --> d25
   d24 --> d9
-  d24 --> d12
-  d24 --> d25
-  d24 --> d26
-  d25 --> d10
-  d26 --> d10
-  d26 --> d18
-  d27 --> d39
-  d27 --> d51
-  d28 --> d37
-  d28 --> d45
-  d28 --> d49
-  d29 --> d41
-  d30 --> d37
-  d30 --> d45
+  d25 --> d9
+  d25 --> d17
+  d26 --> d38
+  d26 --> d50
+  d27 --> d36
+  d27 --> d44
+  d27 --> d48
+  d28 --> d40
+  d29 --> d36
+  d29 --> d44
+  d30 --> d29
+  d30 --> d33
+  d31 --> d27
   d31 --> d30
-  d31 --> d34
-  d32 --> d28
+  d31 --> d38
+  d31 --> d39
+  d31 --> d43
   d32 --> d31
-  d32 --> d39
-  d32 --> d40
-  d32 --> d44
-  d33 --> d32
-  d33 --> d50
-  d34 --> d37
-  d34 --> d45
-  d35 --> d36
-  d35 --> d37
-  d38 --> d35
-  d39 --> d37
-  d39 --> d45
-  d39 --> d47
-  d40 --> d29
-  d40 --> d42
-  d41 --> d37
-  d41 --> d45
-  d42 --> d37
-  d42 --> d45
-  d43 --> d37
-  d43 --> d45
-  d45 --> d46
-  d46 --> d36
-  d49 --> d51
-  d50 --> d51
-  d51 --> d48
+  d32 --> d49
+  d33 --> d36
+  d33 --> d44
+  d34 --> d35
+  d34 --> d36
+  d37 --> d34
+  d38 --> d36
+  d38 --> d44
+  d38 --> d46
+  d39 --> d28
+  d39 --> d41
+  d40 --> d36
+  d40 --> d44
+  d41 --> d36
+  d41 --> d44
+  d42 --> d36
+  d42 --> d44
+  d44 --> d45
+  d45 --> d35
+  d48 --> d50
+  d49 --> d50
+  d50 --> d47
+  d51 --> d18
+  d52 --> d0
+  d52 --> d42
+  d52 --> d51
 ```
 
 図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 436 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
@@ -236,11 +236,12 @@ flowchart TD
 | `LValueData.map_pairWeilFinite_blockDatum` | ThetaLift.PairLifts.CriticalCharacterPairLift:569 | thm | 112 | Let `L` be a `σ`-semilinear map on the Schwartz space of `stdLineHom`, the space `Hom(W, V)` of columns for the standard spaces `W`, `V` of ranks `1` and `card n = 2 * m`. |
 | `LValueData.conj_starConjugateEmbedding` | ThetaLift.PairLifts.PairLiftConjugateNorm:45 | thm | 49 | Conjugation by `σ` and by `star ∘ σ ∘ star` give the same lift data. |
 | `Data.CriticalPair.exists_map_inner_jetScaledPairLift_eq_mul` | ThetaLift.PairLifts.PairLiftConjugateNorm:120 | thm | 64 | The Galois conjugate of the self-pairing of the jet-scaled lift. |
-| `Data.pairLiftLogConstant_spec` | ThetaLift.PairLifts.PairLiftConjugateNorm:226 | thm | 50 | The squared norm of an untwisted pair lift of rank `2 * k` with `2 ≤ k` is nonzero. |
-| `Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize` | ThetaLift.PairLifts.PairLiftConjugateNorm:277 | thm | 60 | Size of the conjugates of `‖φ‖²`, where `φ = normalizedPairLift H .one` is the normalised theta lift to the definite `U(n)` of the character `ν` of a pair `p = (ν, z)`, without twist. |
+| `pairLiftLogConstant_spec` | ThetaLift.PairLifts.PairLiftConjugateNorm:255 | thm | 31 | The squared norm of a pair lift of rank `2 * k` with `2 ≤ k` and no twist places is nonzero. |
+| `_private.New.ThetaLift.PairLifts.PairLiftConjugateNorm.0.New.Data.CriticalPair.exists_common_log_norm_term` | ThetaLift.PairLifts.PairLiftConjugateNorm:287 | thm | 45 | The additive term common to the logarithms for one embedding, rank and level. |
+| `Data.CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq` | ThetaLift.PairLifts.PairLiftConjugateNorm:333 | thm | 16 | The logarithmic difference of normalized untwisted lifts of the same rank. |
 | `LValueData.map_pairLift` | ThetaLift.PairLifts.PairLiftGaloisEquivariance:35 | thm | 87 | Conjugates of the lift. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 717。フォルダごと：`Lib.Adelic.AutomorphicForms`（70）、`Lib.Weil.Construction`（61）、`Lib.General.NumberTheory`（58）、`Lib.Weil.DualPair`（57）、`Lib.GLn.SchurModule`（55）、`Lib.Adelic.FiniteAdeles`（48）、`Lib.Adelic.Unitary`（34）、`Lib.Weil.ThetaExpansions`（32）、`Lib.Adelic.Hecke`（25）、`Lib.CM.Sigma`（21）
+Lib の入り口：New の宣言が直接使う Lib の宣言 717。フォルダごと：`Lib.Adelic.AutomorphicForms`（70）、`Lib.Weil.Construction`（61）、`Lib.General.NumberTheory`（58）、`Lib.Weil.DualPair`（57）、`Lib.GLn.SchurModule`（55）、`Lib.Adelic.FiniteAdeles`（48）、`Lib.Adelic.Unitary`（34）、`Lib.Weil.ThetaExpansions`（32）、`Lib.General.LinearAlgebra`（24）、`Lib.CM.Sigma`（21）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|

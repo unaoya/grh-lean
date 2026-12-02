@@ -2,7 +2,7 @@ module
 
 public import New.ThetaLift.DescentPair.AuxiliaryPair
 public import New.ThetaLift.PairLifts.CriticalCharacterPairLift
-public import New.YoungDiagram.RegularParameters.CompatibleDiagramBoxes
+public import New.YoungDiagram.General.RegularParameters.CompatibleDiagramBoxes
 public import New.ThetaFunction.GaloisConjugation
 
 /-!

@@ -4,6 +4,7 @@ public import Lib.Adelic.Unitary.GramMatrix
 public import Lib.ClassField.Global.CMSplittingCharacters
 public import Lib.General.Topology
 public import Lib.Adelic.Adeles.IdeleModulus
+public import Lib.Adelic.Unitary.GaloisAction
 
 /-!
 # Sums of two squares, Landherr's theorem and the Hasse principle for unitary cocycles

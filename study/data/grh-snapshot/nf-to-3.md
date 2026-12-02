@@ -59,9 +59,9 @@ flowchart TD
       o17[/"NormalForm（1、7）"/]
       o18[/"Resolution（5、6）"/]
     end
-    subgraph f10["YoungDiagram"]
-      o19[/"ProductsOfMinors（1、1）"/]
-      o20[/"TruncatedDiagramCounts（1、1）"/]
+    subgraph f10["YoungDiagram.General"]
+      o19[/"ColumnCounts（1、1）"/]
+      o20[/"ProductsOfMinors（1、1）"/]
     end
   end
   a1 --> a5
@@ -182,6 +182,6 @@ flowchart TD
 | `IsResolution` | ThetaFunction.ThetaProducts.Resolution:59 | def | 2 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot |
 | `daggerForms` | ThetaFunction.ThetaProducts.Resolution:154 | def | 2 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot |
 | `map_rescale` | ThetaFunction.ThetaProducts.Resolution:208 | thm | 1 | hasNormalForm_jetSeries_atRoot |
-| `minorProd` | YoungDiagram.ProductsOfMinors:18 | def | 1 | norm_jet_minorProd_le_of_charges_factorialLoss、norm_schurJet_jetSeries_le_of_charges_factorialLoss |
-| `eraseHeightOne` | YoungDiagram.TruncatedDiagramCounts:37 | def | 1 | norm_jet_minorProd_le_of_charges_factorialLoss、norm_schurJet_jetSeries_le_of_charges、norm_schurJet_jetSeries_le_of_charges_factorialLoss |
+| `eraseHeightOne` | YoungDiagram.General.ColumnCounts:29 | def | 1 | norm_jet_minorProd_le_of_charges_factorialLoss、norm_schurJet_jetSeries_le_of_charges、norm_schurJet_jetSeries_le_of_charges_factorialLoss |
+| `minorProd` | YoungDiagram.General.ProductsOfMinors:18 | def | 1 | norm_jet_minorProd_le_of_charges_factorialLoss、norm_schurJet_jetSeries_le_of_charges_factorialLoss |
 

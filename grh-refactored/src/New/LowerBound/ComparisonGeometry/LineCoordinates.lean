@@ -1,6 +1,6 @@
 module
 
-public import New.YoungDiagram.DeterminantProducts.TwoSidedSubstitution
+public import New.YoungDiagram.General.DeterminantProducts.TwoSidedSubstitution
 public import New.LowerBound.ComparisonGeometry.GluedLattices
 public import New.LowerBound.ComparisonGeometry.ComparisonData
 
@@ -136,17 +136,13 @@ lemma New.eval_weylKernel_single_eq_det {N : Type} [Fintype N] [DecidableEq N] (
     Fin.val_eq_val _ ⟨h, h_lt⟩, Pi.single_apply, ite_apply, apply_ite]
 
 open Matrix in
-/-- Let a function `F` of `h` columns be the sum, over the `h`-subsets `S` of `N`, of the minor on
-`S` times the value of `F` at the unit columns on `S`. Take the weight whose diagram is one column
-of height `h < card N` at the place `τ` in `Φ` and is empty at the other places; `WeylIndex` indexes
-a basis of its Weyl module. Then `F` is the polynomial `toPoly ξ` = ∑ (G ξ)ᵢ bᵢ of a vector `ξ`,
-where G is the Gram matrix and the bᵢ are the basis products of minors, and the squared norm
-`weylNormSq ξ` = ξ* G ξ is the sum of the squared moduli of these values. -/
+/-- At every place, put the unit columns indexed by `S` in the first `h` columns.
+All later columns are zero. -/
 noncomputable def New.singleColumnUnit {N : Type} [Fintype N] [LinearOrder N] [DecidableEq N] {h : ℕ} (S : Set.powersetCard N h) : (Σ _ : Φ, N) × ℕ → ℂ := fun (⟨_, u⟩, a) ↦
     if ha : a < h then (1 : Matrix N N ℂ) u (enumSubset S ⟨a, ha⟩) else 0
 
-/-- The single-column Weyl vector is a sum indexed by evaluations on standard columns. -/
-
+/-- The Weyl vector of a single column of height `h` at `τ` is the sum of the
+evaluation vectors at the unit columns `S`, weighted by `F` on those columns. -/
 noncomputable def New.singleColumnCoefficients {N : Type} [Fintype N] [LinearOrder N] [DecidableEq N]
     (τ : Φ) {h : ℕ} (F : Matrix N (Fin h) ℂ → ℂ) :
     WeylIndex N (Pi.single τ (Pi.single h 1) : Φ → ℕ → ℕ) → ℂ :=
@@ -166,37 +162,31 @@ lemma New.singleColumnCoefficients_spec {N : Type} [Fintype N] [LinearOrder N] [
           F (.of fun (u : N) (a : Fin h) ↦ x (⟨τ, u⟩, a))) ∧
       weylNormSq ξ = ∑ S : Set.powersetCard N h,
         ‖F ((1 : Matrix N N ℂ).submatrix id (enumSubset S))‖ ^ 2 := by
-  -- `unit S` is the array of the unit columns on `S`; evaluation at it has the minor on `S` as its
-  -- polynomial. The vector `ξ` combines these evaluations with the values `c S` of `F`.
+  intro ξ
   let κ : Φ → ℕ → ℕ := Pi.single τ (Pi.single h 1)
-  let unit (S : Set.powersetCard N h) : (Σ _ : Φ, N) × ℕ → ℂ := fun (⟨_, u⟩, a) ↦
-    if ha : a < h then (1 : Matrix N N ℂ) u (enumSubset S ⟨a, ha⟩) else 0
+  let c (S : Set.powersetCard N h) : ℂ := F ((1 : Matrix N N ℂ).submatrix id (enumSubset S))
+  have h_coeff : ξ = ∑ S, c S • weylEval (fun _ ↦ N) κ (New.singleColumnUnit S) := rfl
   have h_minor (S : Set.powersetCard N h) (x : (Σ _ : Φ, N) × ℕ → ℂ) :
-      (weylKernel (fun _ ↦ N) κ (unit S)).eval x =
+      (weylKernel (fun _ ↦ N) κ (New.singleColumnUnit S)).eval x =
         ((of fun u (a : Fin h) ↦ x (⟨τ, u⟩, a)).submatrix (enumSubset S) id).det := by
     rw [eval_weylKernel_single_eq_det τ h_lt]
-    simp [unit, one_apply, Matrix.submatrix]
-  let c (S : Set.powersetCard N h) : ℂ := F ((1 : Matrix N N ℂ).submatrix id (enumSubset S))
-  let ξ : WeylIndex N κ → ℂ := ∑ S, c S • weylEval (fun _ ↦ N) κ (unit S)
+    simp [New.singleColumnUnit, one_apply, Matrix.submatrix]
   have h_eval (x : (Σ _ : Φ, N) × ℕ → ℂ) :
       (toPoly (fun _ ↦ N) κ ξ).eval x = F (.of fun u a ↦ x (⟨τ, u⟩, a)) := by
-    rw [h_expand]
-    simp [ξ, c, toPoly_weylEval, MvPolynomial.smul_eval, h_minor, mul_comm]
-  change (∀ x : (Σ _ : Φ, N) × ℕ → ℂ,
-        (toPoly (fun _ : Φ ↦ N) (Pi.single τ (Pi.single h 1)) ξ).eval x =
-          F (.of fun (u : N) (a : Fin h) ↦ x (⟨τ, u⟩, a))) ∧
-      weylNormSq ξ = ∑ S : Set.powersetCard N h,
-        ‖F ((1 : Matrix N N ℂ).submatrix id (enumSubset S))‖ ^ 2
+    rw [h_expand, h_coeff]
+    simp [c, toPoly_weylEval, MvPolynomial.smul_eval, h_minor, mul_comm]
   refine ⟨h_eval, ?_⟩
-  -- The pairing of `ξ` with evaluation at `unit S` is the value `c S` of its polynomial there.
+  -- Pairing with the evaluation vector on the unit columns gives the value `c S` there.
   have h_pair (S : Set.powersetCard N h) :
-      weylEval (fun _ ↦ N) κ (unit S) ⬝ᵥ (weylGram (fun _ ↦ N) κ).map (↑) *ᵥ ξ = c S := by
-    simp [← GL.eval_toPoly, h_eval, c, unit, Matrix.submatrix, Matrix.one_apply]
-  have h_unit (S : Set.powersetCard N h) : star (unit S) = unit S := by
+      weylEval (fun _ ↦ N) κ (New.singleColumnUnit S) ⬝ᵥ (weylGram (fun _ ↦ N) κ).map (↑) *ᵥ ξ = c S := by
+    simp [← GL.eval_toPoly, h_eval, c, New.singleColumnUnit, Matrix.submatrix, Matrix.one_apply]
+  have h_unit (S : Set.powersetCard N h) :
+      star (New.singleColumnUnit (Φ := Φ) S) = New.singleColumnUnit S := by
     ext ⟨⟨τ', u⟩, a⟩
-    simp [unit, one_apply, apply_dite (starRingEnd ℂ), apply_ite (starRingEnd ℂ)]
-  have h_star : star ξ = ∑ S, star (c S) • weylEval (fun _ ↦ N) κ (unit S) := by
-    simp_rw [ξ, star_sum, star_smul, GL.star_weylEval, h_unit]
+    simp [New.singleColumnUnit, one_apply, apply_dite (starRingEnd ℂ), apply_ite (starRingEnd ℂ)]
+  have h_star : star ξ = ∑ S, star (c S) • weylEval (fun _ ↦ N) κ (New.singleColumnUnit S) := by
+    rw [h_coeff]
+    simp_rw [star_sum, star_smul, GL.star_weylEval, h_unit]
   have h_sum : star ξ ⬝ᵥ (weylGram (fun _ ↦ N) κ).map (↑) *ᵥ ξ = ∑ S, star (c S) * c S := by
     simp_rw [h_star, sum_dotProduct, smul_dotProduct, h_pair, smul_eq_mul]
   rw [weylNormSq, h_sum]

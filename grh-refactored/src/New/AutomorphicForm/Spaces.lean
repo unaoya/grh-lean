@@ -12,7 +12,7 @@ public import New.AutomorphicForm.Spaces.Forms
 | `W_j` | `Data.spaceW`, on `Data.RowIndex` with signs `Data.signsW j` and doubled parameter `Data.paramW`. |
 | `V_j` | `Data.spaceV`, the definite space on `Data.RowIndex ⊕ Fin D.t`, common to all `j`. |
 
-The index types and signs are defined in `New.YoungDiagram.LiftIndicesAndLabels`
+The index types and signs are defined in `New.YoungDiagram.Indices.RowIndices`
 and `New.YoungDiagram.Parameters`. The graded models for `Y_j` are in
 `New.AutomorphicForm.Spaces.GradedLiftSpaces` and
 `New.AutomorphicForm.Spaces.LiftTowerGrading`.

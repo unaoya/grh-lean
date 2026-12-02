@@ -4,6 +4,7 @@ public import Lib.GaloisRep.BaseChange.PrimeDegreeTransfer
 public import Lib.GaloisRep.LocalGlobal.LocalFormTypes
 public import Lib.LocalGL.Iwahori.HeckeDegrees
 public import Lib.GaloisRep.Main.Defs
+public import Lib.Adelic.FiniteAdeles.ProfiniteRing
 
 /-!
 # Hilbert 90 for the pro-p Iwahori group and base change of Iwahori eigenforms

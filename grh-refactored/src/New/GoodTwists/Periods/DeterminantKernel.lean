@@ -2,7 +2,7 @@ module
 
 public import Lib.ClassField.HeckeCharacter.TameModulus
 public import Lib.Weil.Unramified.HeckeTransfer
-public import New.YoungDiagram.DeterminantProducts.TwoSidedSubstitution
+public import New.YoungDiagram.General.DeterminantProducts.TwoSidedSubstitution
 public import New.ThetaLift.Kernels.StandardKernelTranslation
 public import New.ThetaLift.Kernels.DefiniteKernelSize
 

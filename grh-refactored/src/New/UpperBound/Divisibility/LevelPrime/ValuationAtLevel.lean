@@ -39,7 +39,8 @@ variable {P : Parameters} (D : Data P) [PadicPlace D.N]
 
 /-- At `N` the composite lift is bounded by the norm of the scalar from removing gluing times
 `N ^ directLiftExponentSum D.m D.f D.n`. The source is integral after applying the Up operator. -/
-lemma gaugeLe_compositeLift_at_N_mul {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ} (hΨ : IsChainDatum ϑ Ψ)
+lemma gaugeLe_compositeLift_at_N_mul {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
+    {bound : ℝ} (hΨ : IsChainDatum ϑ Ψ bound)
     {φ : D.SourceForm} (hφ_ramified : φ ∈ D.RamifiedSourceForm)
     (hφ_integral : φ.val ∈ D.UpIntegralForm) :
     GaugeLe (p := D.N) 1
@@ -72,7 +73,7 @@ lemma gaugeLe_compositeLift_at_N_mul {ϑ : D.TameChar} {Ψ : D.Translations →�
       (chainCombination ϑ Ψ direct D.m ψ) := by
     unfold directLiftExponentSum
     exact
-      hΨ.isWeakChainDatum_of_exp.gaugeLe_chain ϑ.coprime.coprime_mul_left
+      hΨ.isWeakChainDatum.gaugeLe_chain ϑ.coprime.coprime_mul_left
         (fun j ↦ D.schrodingerOpAtN ϑ j directDatum)
         (fun j _ _ a b hb ↦ D.omega_schrodingerOpAtN_directDatum ϑ j _ a ⟨b, hb⟩) D.diagPointN
         (fun x _ j _ ↦ by
@@ -98,7 +99,8 @@ tensor is fixed by the levels of `X_0, …, X_{m-1}`. Let `φ` be a ramified sou
 values integral for the lattice `L_0`. The composite lift of `φ` is the chain of double lifts by the
 glued tensor of `Ψ`, restricted from `X_m` to `Y_m`. Then at every point `g` its value, moved by
 `g⁻¹`, has coordinates of `N`-adic absolute value at most `N ^ (2 m f b)`. -/
-lemma gaugeLe_compositeLift_at_N {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ} (hΨ : IsChainDatum ϑ Ψ)
+lemma gaugeLe_compositeLift_at_N {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
+    {bound : ℝ} (hΨ : IsChainDatum ϑ Ψ bound)
     {φ : D.SourceForm} (hφ_ramified : φ ∈ D.RamifiedSourceForm)
     (hφ_integral : φ.val ∈ D.UpIntegralForm) :
     GaugeLe (p := D.N) 1 (D.N ^ (2 * D.m * D.f * D.b)) (compositeLift ϑ Ψ φ) := by

@@ -422,6 +422,20 @@ variable {E : Type} [Field E] [CMType E] [H : WeilData E] {a b m n : Type} [Fint
   [DecidableEq a] [Fintype b] [DecidableEq b] [Fintype m] [DecidableEq m] [Fintype n]
   [DecidableEq n]
 
+omit H [DecidableEq b] in
+/-- The stabiliser of an adelic frame is closed, as the inverse image of the frame
+under its continuous orbit map. -/
+private lemma isClosed_adelicFrameStabilizer {s : n → ℤˣ} (x' : Matrix n b (𝔸 E)) :
+    IsClosed ((stabilizer (G E s) x') : Set (G E s)) :=
+  isClosed_singleton.preimage (f := fun h : G E s ↦ G.adeleMatrix h * x') (by fun_prop)
+
+omit H in
+/-- The conjugate of the maximal compact group meets a closed subgroup in a compact subgroup. -/
+private lemma isCompact_conjMaxCompact_subgroupOf {s : n → ℤˣ} {S : Subgroup (G E s)}
+    (hS : IsClosed (S : Set (G E s))) (w : G E s) :
+    IsCompact (((ConjAct.toConjAct w • maxCompact E s).subgroupOf S) : Set S) :=
+  (isCompact_maxCompact.smul _).preimage_val hS
+
 omit [DecidableEq b] in
 /-- Let `C` be the elements of the stabiliser of an adelic frame `x'` that lie in the conjugate of
 `maxCompact E s` by `u⁻¹` at the real place `τ`, with an invariant probability measure `κ`. Suppose
@@ -446,9 +460,8 @@ lemma New.Exchange.integral_theta_pairWeil_stabilizer_eq_zero {s : n → ℤˣ} 
   let S : Subgroup (G E s) := stabilizer (G E s) x'
   let w : G E s := (mulSingle τ u⁻¹, 1)
   let C : Subgroup S := (ConjAct.toConjAct w • maxCompact E s).subgroupOf S
-  have hS : IsClosed (S : Set (G E s)) :=
-    isClosed_singleton.preimage (f := fun h : G E s ↦ G.adeleMatrix h * x') (by fun_prop)
-  have hC : IsCompact (C : Set S) := (isCompact_maxCompact.smul _).preimage_val
+  have hS : IsClosed (S : Set (G E s)) := isClosed_adelicFrameStabilizer x'
+  have hC : IsCompact (C : Set S) := isCompact_conjMaxCompact_subgroupOf hS w
   have : CompactSpace C := isCompact_iff_compactSpace.1 hC
   let A (c : C) : 𝒮 (Z.hom Y) →L[ℂ] ℂ := θ (Z.hom Y) ∘L pairWeil Z Y ν δ (1, k * (c * w))
   have hA (f : 𝒮 (Z.hom Y)) : Continuous fun c : C ↦ A c f := by
@@ -530,8 +543,7 @@ lemma New.Exchange.centreCoeff_eq_zero_of_not_representedBy {r : m → ℤˣ} {�
   · rw [D.centreCoeff_integral_eq_tsum h_int continuous_const T, tsum_empty]
   let x' : Matrix n b (𝔸 E) := Y.x⁻¹.val * x.map toAdele
   let S : Subgroup (G E s) := stabilizer (G E s) x'
-  have hS : IsClosed (S : Set (G E s)) :=
-    isClosed_singleton.preimage (f := fun h : G E s ↦ G.adeleMatrix h * x') (by fun_prop)
+  have hS : IsClosed (S : Set (G E s)) := isClosed_adelicFrameStabilizer x'
   have hΓS : Y.ratStabilizer x ≤ S := by
     rintro _ ⟨γ, hγ : (γ : Matrix n n E) * x = x, rfl⟩
     exact (Y.ratMap_mul_toAdele Y γ x).trans (by simp [x', hγ])
@@ -545,7 +557,7 @@ lemma New.Exchange.centreCoeff_eq_zero_of_not_representedBy {r : m → ℤˣ} {�
   -- `C` is the intersection of `S` with a conjugate of the maximal compact subgroup
   let w : G E s := (mulSingle τ u⁻¹, 1)
   let C : Subgroup S := (ConjAct.toConjAct w • maxCompact E s).subgroupOf S
-  have hC : IsCompact (C : Set S) := (isCompact_maxCompact.smul _).preimage_val
+  have hC : IsCompact (C : Set S) := isCompact_conjMaxCompact_subgroupOf hS w
   have : CompactSpace C := isCompact_iff_compactSpace.1 hC
   have : IsClosed (C : Set S) := hC.isClosed
   let κ : Measure C := (haar (Set.univ : Set C))⁻¹ • haar

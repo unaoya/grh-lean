@@ -8,7 +8,7 @@ public import New.LinearAlgebra.TheoremB
 public import New.BesselPoincare.NearIsometry
 public import New.AutomorphicForm.FormSpaces.GoodLevelDimension
 public import New.UpperBound.TheoremASpanning
-public import New.UpperBound.ProjectedPoincareIndex
+public import New.UpperBound.ProjectedPoincareLocalBounds
 public import New.UpperBound.GainExponentBounds
 public import New.ThetaLift.LowerRow.TargetLattice
 public import New.ThetaLift.LowerRow.RowChainLift
@@ -23,8 +23,8 @@ One covolume, corrected by an index, is bounded from both sides. Write `dim` for
 the target (`targetDim`), `mainAmount` for the main amount and `rem` for the total remainder
 (`totalRemainder`), weighted sums over primes less their expected values. Theorems A and B give a
 family of `n ≤ dim` target forms, a bound `V` for the logarithm of the squared covolume of its lifts
-(`TwistedLattice.CovolumeLe`) and bounds for its index at each finite place
-(`TwistedLattice.SignedIndexAtLe`), whose prime-weighted sum is at most `δ` on finite
+(`TwistedLattice.CovolumeLe`) and bounds `p ^ e p` for the full-family minor norms
+(`targetIndexNorm`) at the allowed twists. The sum of `e p * log p` is at most `δ` on finite
 sets containing the gain primes. Up to errors,
 
     mainAmount ≤ (V + 2 δ) / dim ≤ mainAmount - (n / dim) m rem,
@@ -46,12 +46,12 @@ Notions from other files:
 ## The inputs
 
 * Theorem A: (a) `span_setOf_normSqAt_projectedPoincare_le_eq_top` (size) and
-  (b) `signedIndexAtLe_projectedPoincare` (index).
+  (b) `exists_targetMinorCoordinates_projectedPoincare` (minor norms and source colength).
 * Target dimension: `targetDim_pos`.
 * Theorem B: `exists_few_translates_finrank_map_ge` applied to the scaled Poincaré map.
-* Theorem C: `integral_forms_long_of_signedIndexAtLe`, from a twist for each prime
-  (`TwistedLattice.covolume_add_index_nonneg_of_signedIndexAtLe`) and the height of `Z(1) / Z(ξ_ι)`
-  (`heightLe_chainDeterminant_one_div`).
+* Theorem C: `integral_forms_long_of_targetIndexNorm_le`, from the product formula for
+  the trivial-twist Gram determinant times `F 1`, with `F` the normalized chain volume
+  reciprocal. The identity `F(ξ) Z(ξ) = F(1) Z(1)` gives the bound at a twist of coprime modulus.
 * Hadamard's bound for the covolume: `TwistedLattice.covolumeLe_of_normSqAt_le`.
 * The sign of the main amount: `mainAmount_nonneg`.
 
@@ -268,18 +268,23 @@ theorem star_inequality {P : Parameters} (D : Data P) :
     obtain ⟨g, -, φ, ⟨-, hφ_short⟩, hφ_eq⟩ := hy i
     rw [normSqAt_targetLattice, ← hφ_eq]
     exact hφ_short g σ
-  -- Each translate contributes its local colength, and each vector contributes a gain.
+  -- Each translate contributes its source colength, and each vector contributes a gain.
+  obtain ⟨κ, coords, h_colength, h_minors⟩ :=
+    D.exists_targetMinorCoordinates_projectedPoincare h_scale translateSet (y := y)
+      (fun ι i ↦ by
+        obtain ⟨g, hg, φ, ⟨hφ_int, -⟩, hφ_eq⟩ := hy i
+        exact ⟨g, hg, φ, D.integralRamified_subset_integralRamifiedAt ι hφ_int, hφ_eq⟩)
   let e (p : ℕ) : ℝ :=
     #translateSet * (finrank ℂ D.SourceForm * D.allowedLoss p) - n * (D.gainExponent p : ℝ)
-  have he (ι : PrimePadicIso) : D.targetLattice.SignedIndexAtLe ι y (e ι.prime) := by
-    refine (D.signedIndexAtLe_projectedPoincare h_scale ι translateSet (fun i ↦ ?_)).mono ?_
-    · obtain ⟨g, hg, φ, ⟨hφ_int, -⟩, hφ_eq⟩ := hy i
-      exact ⟨g, hg, φ, D.integralRamified_subset_integralRamifiedAt ι hφ_int, hφ_eq⟩
-    · dsimp only [e]
-      apply sub_le_sub_right
-      rw [mul_comm (finrank ℂ D.SourceForm : ℝ)]
-      exact mul_le_mul_of_nonneg_left (D.localSourceColengthExponent_le_allowedLoss_mul_finrank ι)
-        (by positivity)
+  have he (ι : PrimePadicIso) (ϑ : D.MFoldTwist) (hϑ : Nat.Coprime ι.prime ϑ.normQ) :
+      (D.targetIndexNorm ι ϑ (coords ϑ ι.prime) y : ℝ) ≤
+        ((ι.prime : ℕ) : ℝ) ^ e ι.prime := by
+    refine (h_minors ι ϑ hϑ).2.trans
+      (Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast ι.prime.prop.one_le) ?_)
+    dsimp only [e]
+    apply sub_le_sub_right
+    rw [mul_comm (finrank ℂ D.SourceForm : ℝ)]
+    exact mul_le_mul_of_nonneg_left (h_colength ι.prime) (by positivity)
   -- Sum the indices over primes. Every allowed set contains all the gain contributions.
   have he_sum (U : Finset ℕ) (hU : ∀ p ∈ U, p.Prime) (h_sub : gainPrimes ⊆ U) :
       ∑ p ∈ U, e p * log p ≤ D.targetDim * indexPerDim - n * roundedGainSum := by
@@ -304,8 +309,9 @@ theorem star_inequality {P : Parameters} (D : Data P) :
         n * roundedGainSum := by rw [← mul_sum, h_gain]
     simp only [e, sub_mul, sum_sub_distrib, mul_assoc (n : ℝ), h_gain_sum]
     exact sub_le_sub_right h_loss_sum _
-  have h_signed_raw := integral_forms_long_of_signedIndexAtLe h_indep gainPrimes
-    (fun p hp ↦ D.prime_of_mem_smallNonsplitPrimes_union hp) he he_sum h_cov
+  have h_signed_raw := integral_forms_long_of_targetIndexNorm_le h_indep gainPrimes
+    (fun p hp ↦ D.prime_of_mem_smallNonsplitPrimes_union hp) coords
+    (fun ι ϑ hϑ ↦ (h_minors ι ϑ hϑ).1) he he_sum h_cov
   -- Round the contributions from the lower bound after assembling them in Theorem C.
   have h_signed :
       D.targetDim * (D.mainAmount - (loss + 2 * D.b)) ≤
@@ -347,15 +353,15 @@ theorem star_inequality {P : Parameters} (D : Data P) :
     have h_aux_norm : D.auxiliaryFormLogNormSqBound ≤ 2 * D.x₁ ^ 2 * D.b ^ 2 := by
       unfold auxiliaryFormLogNormSqBound
       exact D.le_of_hasLogBound
-    have h_aux_denom : D.auxiliaryScalarInverseNormSqHeightBound ≤ D.b := by
-      unfold auxiliaryScalarInverseNormSqHeightBound
+    have h_aux_denom : D.auxiliaryScalarInverseNormSqLogBound ≤ D.b := by
+      unfold auxiliaryScalarInverseNormSqLogBound
       exact D.le_of_hasLogBound
     have h_few : (D.targetDim : ℝ) - n ≤ 4 / D.b ^ 2 * D.targetDim := by
       linarith [h_many, h_missing]
     have h_cost : 4 * (2 * D.x₁ ^ 2 + D.b⁻¹) ≤ D.b := D.le_of_hasLogBound
     have h_completion :
         ((D.targetDim : ℝ) - n) *
-          (D.auxiliaryFormLogNormSqBound + D.auxiliaryScalarInverseNormSqHeightBound) ≤
+          (D.auxiliaryFormLogNormSqBound + D.auxiliaryScalarInverseNormSqLogBound) ≤
         D.targetDim * D.b := by
       calc
         _ ≤ ((D.targetDim : ℝ) - n) * (2 * D.x₁ ^ 2 * D.b ^ 2 + D.b) :=

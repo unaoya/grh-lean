@@ -1,6 +1,6 @@
 module
 
-public import New.YoungDiagram.RegularParameters.WeightsOfRegularParameters
+public import New.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
 public import New.AutomorphicForm.FormSpaces.GoodFormMultiplicities
 public import New.AutomorphicForm.FormSpaces.PrincipalLevelDimension
 public import Lib.Adelic.TraceFormula.CuspidalComparison

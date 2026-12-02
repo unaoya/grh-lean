@@ -1,10 +1,10 @@
 module
 
 public import New.LowerBound.AuxiliaryFormSpanning
-public import New.LowerBound.ChainDeterminantHeight
+public import New.LowerBound.ChainVolumeReciprocal
 public import New.LowerBound.RegularFamily
 public import New.LowerBound.AuxiliaryForms.SpanningForms
-public import New.LowerBound.LiftDeterminantHeight
+public import New.LowerBound.SingleLiftVolumeReciprocal
 public import New.ThetaLift.LowerRow.TargetLattice
 public import New.LowerBound.ChainDeterminants.TargetLatticeVolume
 public import New.LowerBound.ChainDeterminants.RallisProductDeterminant
@@ -18,8 +18,8 @@ public import New.NumberTheory.Size.PrimeSumRemainder
 /-!
 # Theorem C: a lower bound for covolume and signed index
 
-Theorem C (`New.Data.integral_forms_long_of_signedIndexAtLe`) bounds the covolume plus twice the
-signed index of a family that spans almost all of the target. Complete the family to a basis
+Theorem C (`New.Data.integral_forms_long_of_targetIndexNorm_le`) gives a lower bound for the
+covolume plus twice the prime-weighted minor exponents of a family. Complete the family to a basis
 using auxiliary forms. Apply the product formula to the product of the trivial-twist Gram
 determinant and the trivial-twist value of the normalized reciprocal `F`. The equality
 `F(ξ) Z(ξ) = F(1) Z(1)` gives the finite-place bound at a twist of coprime modulus.
@@ -31,7 +31,7 @@ of the data `D`; inequalities between them come from `New.Data.le_of_hasLogBound
 Notions from other files:
 * `D.targetLattice`: the target forms as a twisted lattice, with the lifts `Θ_ξ = D.Θ ξ` indexed by
   the `m`-fold twists `ξ`; the modulus `Q(ξ)` has norm `ξ.normQ`.
-* `D.chainDeterminant ξ` is `Z(ξ) = det (Θ_ξ* Θ_ξ)`, and `D.liftDeterminant ξ j` is `Z_j(ξ ^ j)`,
+* `D.chainDeterminant ξ` is `Z(ξ) = det (Θ_ξ* Θ_ξ)`, and `D.singleLiftDeterminant χ j` is `Z_j(χ)`,
   the same determinant for the `j`-th single lift.
 * `D.HasCoprimeModuliAndInverseRatioBounds θ`: the `m`-fold twists `ξ_ι = θ ι` have `Nm Q(ξ_ι)` prime to the prime of `ι`
   and primewise bounds for the inverse ratios of Hecke values.
@@ -70,9 +70,9 @@ private noncomputable def auxiliaryScalarLocalExponent (D : Data P) (p : ℕ) : 
   2 * (D.m * D.m * (D.t * D.regularRatioLogBound p))
 
 private lemma sum_auxiliaryScalarLocalExponent_le (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) :
-    ∑ p ∈ T, auxiliaryScalarLocalExponent D p ≤ D.auxiliaryScalarInverseNormSqHeightBound := by
+    ∑ p ∈ T, auxiliaryScalarLocalExponent D p ≤ D.auxiliaryScalarInverseNormSqLogBound := by
   have h_ratio := (D.sum_regularRatioLogBound_le T hT).trans D.regularRatioLogSumBound_le_x₁
-  simp only [auxiliaryScalarLocalExponent, auxiliaryScalarInverseNormSqHeightBound, ← mul_sum]
+  simp only [auxiliaryScalarLocalExponent, auxiliaryScalarInverseNormSqLogBound, ← mul_sum]
   gcongr
 
 /-- Sum the finite-place costs and combine the prime sum with the archimedean jet sizes. -/
@@ -101,23 +101,28 @@ private lemma chainReciprocalExponent_add_sum_le (T : Finset ℕ) (hT : ∀ p �
         sum_sub_distrib]
       ring
 
-/-- Theorem C with a signed local index. The prime-weighted bounds for the carrying matrices
-sum to at most `δ` on finite sets of primes containing `S`. The lower bound for `c + 2 δ`
-includes the individual lift determinant errors, the scalar in the chain determinant and
-the norm and denominator bounds of the forms that complete the family to a basis.
-In the former version `integral_forms_long`, the word “long” meant that the covolume and twice
-the index have a lower bound. -/
-theorem integral_forms_long_of_signedIndexAtLe {n : ℕ} {y : Fin n → D.TargetForm} {δ c : ℝ}
+/-- Theorem C. At each allowed twist, the full-family minor norm is at most `p ^ e p`.
+The prime-weighted exponents sum to at most `δ` on finite sets containing `S`.
+The lower bound for `c + 2 δ` includes the lift determinant errors, the chain scalar, and
+the norm and denominator bounds of the auxiliary forms.
+Formerly `integral_forms_long_of_signedIndexAtLe`, which used carrying matrices. -/
+theorem integral_forms_long_of_targetIndexNorm_le {n : ℕ} {y : Fin n → D.TargetForm} {δ c : ℝ}
     (hy : LinearIndependent ℂ y)
     {e : ℕ → ℝ} (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime)
-    (he : ∀ ι : PrimePadicIso, D.targetLattice.SignedIndexAtLe ι y (e ι.prime))
+    {J : D.MFoldTwist → Nat.Primes → Type} [∀ ϑ p, Fintype (J ϑ p)]
+    (coords : ∀ ϑ p, D.targetLattice.Space ϑ →ₗ[ℂ] J ϑ p → ℂ)
+    (h_coords : ∀ (ι : PrimePadicIso) (ϑ : D.MFoldTwist), Nat.Coprime ι.prime ϑ.normQ →
+      coordinateLattice ι (coords ϑ ι.prime) = D.targetLattice.lattice ϑ ι)
+    (he : ∀ (ι : PrimePadicIso) (ϑ : D.MFoldTwist), Nat.Coprime ι.prime ϑ.normQ →
+      (D.targetIndexNorm ι ϑ (coords ϑ ι.prime) y : ℝ) ≤
+        ((ι.prime : ℕ) : ℝ) ^ e ι.prime)
     (he_sum : ∀ U : Finset ℕ, (∀ p ∈ U, p.Prime) → S ⊆ U →
       ∑ p ∈ U, e p * log p ≤ δ)
     (hc : D.targetLattice.CovolumeLe y c) :
     D.targetDim * (D.mainAmount -
       (D.m * D.liftDeterminantRatioLogError + D.chainDeterminantRatioScalarLogBound)) ≤
       c + 2 * δ + ((D.targetDim : ℝ) - n) *
-        (D.auxiliaryFormLogNormSqBound + D.auxiliaryScalarInverseNormSqHeightBound) := by
+        (D.auxiliaryFormLogNormSqBound + D.auxiliaryScalarInverseNormSqLogBound) := by
   -- Complete `y` to a basis by auxiliary forms `z` and take a twist for each prime.
   obtain ⟨θ, hθ⟩ := exists_isRegularFamily D
   obtain ⟨scalar, ⟨twistExponents, h_modulus⟩, β, h_transfer⟩ := D.exists_firstPathPeriodTransfer
@@ -195,7 +200,8 @@ theorem integral_forms_long_of_signedIndexAtLe {n : ℕ} {y : Fin n → D.Target
     exact norm_padic_normalizedLiftVolumeReciprocal_le j (hU j) (G := G j) ι ((θ ι).powTwist j) (hθ.coprime ι)
       (hθ.hasDenominatorsLe j ι).clearsProjection
       (fun a ↦ norm_padic_normalizedMainPairReciprocal_le (hp j a) (mainPairEmptyRow_hasEmptyRow (hp j a))
-        hq₂ y₀ hy₀ ι ((θ ι).powTwist j) (hθ.coprime ι) (hθ.hasDenominatorsLe j ι)
+        hq₂ y₀ hy₀ ι ((θ ι).powTwist j) (hθ.coprime ι)
+        ((hθ.hasDenominatorsLe j ι).mainPair _ (hp j a))
         (h_ram ι j q₂ 1 hq₂_ram))
       (fun b _ ↦ h_ram ι j (heckeRamifiedPair j b) (heckeRatioSign b) ((heckeValueRatioFactors_spec j).2.2.2.1 b))
   have hγ_loc (ι : PrimePadicIso) :
@@ -233,10 +239,12 @@ theorem integral_forms_long_of_signedIndexAtLe {n : ℕ} {y : Fin n → D.Target
     rw [rpow_def_of_pos (mod_cast ι.prime.prop.pos), mul_comm (log _), hb _ ι.prime.prop]
     simpa only [W, Gram, mul_assoc] using
       D.targetLattice.norm_padic_mul_det_gram_one_le_of_volume_mul_eq h_card ι (θ ι) (hθ.coprime ι)
-        (hF (θ ι)) (he ι) (he ι.conj) (hγ_ne _)
+        (hF (θ ι)) (coords (θ ι) ι.prime) (coords (θ ι) ι.prime)
+        (h_coords ι (θ ι) (hθ.coprime ι)) (h_coords ι.conj (θ ι) (hθ.coprime ι))
+        (he ι (θ ι) (hθ.coprime ι)) (he ι.conj (θ ι) (hθ.coprime ι)) (hγ_ne _)
         (fun i ↦ hz_int i ι (θ ι) (hθ.coprime ι)) (fun i ↦ hz_int i ι.conj (θ ι) (hθ.coprime ι))
         (hF_loc ι) (hγ_loc ι)
-  have h_nonneg : 0 ≤ c + 2 * δ + n' * (D.auxiliaryFormLogNormSqBound + D.auxiliaryScalarInverseNormSqHeightBound) +
+  have h_nonneg : 0 ≤ c + 2 * δ + n' * (D.auxiliaryFormLogNormSqBound + D.auxiliaryScalarInverseNormSqLogBound) +
       D.targetDim * (D.m * D.liftDeterminantRatioLogError + D.chainDeterminantRatioScalarLogBound - D.mainAmount) := by
     refine nonneg_of_norm_le_of_sum_mul_log_le S hS hW h_arch h_loc fun T hT hST ↦ ?_
     rw [sum_congr rfl (fun p hp ↦ hb p (hT p hp))]

@@ -1,6 +1,6 @@
 module
 
-public import Lib.LocalGL.Shintani.LabelCharacters
+public import Lib.General.FiniteGL.Shintani.LabelCharacters
 public import New.ThetaLift.DescentPair.AuxiliaryPair
 public import New.NumberTheory.Fields.PadicPlaces
 public import New.ThetaLift.DescentPair.PointForms

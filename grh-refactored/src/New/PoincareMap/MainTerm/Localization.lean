@@ -129,35 +129,46 @@ theorem IsFillingData.card_reducedImage_mul_measure_congruenceSubgroup_eq [hF : 
     Nat.card (S.reducedImage B) * μ F.congruenceSubgroup =
       μ (unitaryLevel P.integers 1 (S.latticeMiddle (LocProd T)).splitGram) := by
   classical
-  -- Choose lifts `k s ∈ B ∩ K` of the `s ∈ S.reducedImage B`. Almost everywhere, the integral
-  -- points are the disjoint union of the cosets `C s = K(M) (k s)⁻¹`, all of measure `μ K(M)`.
-  have h_lift (s : S.reducedImage B) :
-      ∃ k : S.latticeStabilizer, k.val ∈ B ∧ S.reduction k = s := s.2
-  choose k hkB hk_red using h_lift
+  -- Index the measurable pieces by reductions and use any lift only to compute one piece.
   let C (s : S.reducedImage B) : Set (U (S.latticeMiddle (LocProd T)).splitGram) :=
-    (· * S.toPlaces T (k s)) ⁻¹' F.congruenceSubgroup
-  have hC_meas (s : S.reducedImage B) : MeasurableSet (C s) :=
-    measurable_mul_const _ P.measurableSet_unitaryLevel
-  have hC_vol (s : S.reducedImage B) : μ (C s) = μ F.congruenceSubgroup := by
-    nth_rw 2 [← h_inv _ (hkB s)]
+    {z | ∃ k : S.latticeStabilizer, k.val ∈ B ∧ S.reduction k = s ∧
+      z * S.toPlaces T k ∈ F.congruenceSubgroup}
+  have h_piece (s : S.reducedImage B) (k : S.latticeStabilizer)
+      (hk : k.val ∈ B) (h_red : S.reduction k = s) :
+      C s = (· * S.toPlaces T k) ⁻¹' F.congruenceSubgroup := by
+    ext z
+    constructor
+    · rintro ⟨l, -, hl_red, hl⟩
+      have h_same := (hF.reduction_eq_iff l k).1 (hl_red.trans h_red.symm)
+      simpa [mul_assoc] using mul_mem hl h_same
+    · exact fun hz ↦ ⟨k, hk, h_red, hz⟩
+  have h_meas_vol (s : S.reducedImage B) : MeasurableSet (C s) ∧
+      μ (C s) = μ F.congruenceSubgroup := by
+    obtain ⟨k, hk, h_red⟩ := s.prop
+    rw [h_piece s k hk h_red]
+    refine ⟨measurable_mul_const _ P.measurableSet_unitaryLevel, ?_⟩
+    nth_rw 2 [← h_inv _ hk]
     rw [μ.mconv_dirac, μ.map_apply (by fun_prop) P.measurableSet_unitaryLevel]
+    rfl
   have hC_disj : Pairwise (onFun Disjoint C) := by
-    refine fun s t hst ↦ disjoint_left.2 fun z hs ht ↦ hst (Subtype.ext ?_)
-    rw [← hk_red s, ← hk_red t, hF.reduction_eq_iff]
-    simpa using mul_mem (inv_mem hs.out) ht.out
+    refine fun s t hst ↦ disjoint_left.2 fun z hz hz' ↦ hst (Subtype.ext ?_)
+    obtain ⟨k, -, hk_red, hk⟩ := hz
+    obtain ⟨l, -, hl_red, hl⟩ := hz'
+    rw [← hk_red, ← hl_red, hF.reduction_eq_iff]
+    simpa using mul_mem (inv_mem hk) hl
   have h_cover : ⋃ s, C s =ᵐ[μ]
       (unitaryLevel P.integers 1 (S.latticeMiddle (LocProd T)).splitGram : Set _) := by
     refine eventuallyEqSet_iff.2 (h_supp.mono ?_)
     rintro _ ⟨x, hx, rfl, hx_off⟩
     refine mem_iUnion.trans ⟨fun ⟨s, hs⟩ ↦ ?_, fun hxK ↦ ?_⟩
-    · exact (mul_mem_cancel_right (mem_latticeStabilizer_iff.1 (k s).prop).2).1
-        (P.unitaryLevel_le_unitaryLevel_one hs)
-    · -- The point `x` lies in `S.latticeStabilizer`; take for `s` the reduction of `x⁻¹`.
-      lift x to S.latticeStabilizer using mem_latticeStabilizer_iff.2 ⟨hx_off, hxK⟩
-      refine ⟨⟨S.reduction x⁻¹, x⁻¹, inv_mem hx, rfl⟩, ?_⟩
-      simpa [C] using (hF.reduction_eq_iff x⁻¹ _).1 (by simp [hk_red])
-  rw [← measure_congr h_cover, measure_iUnion hC_disj hC_meas]
-  simp [hC_vol, Nat.card_eq_fintype_card]
+    · obtain ⟨k, -, -, hk⟩ := hs
+      exact (mul_mem_cancel_right (mem_latticeStabilizer_iff.1 k.prop).2).1
+        (P.unitaryLevel_le_unitaryLevel_one hk)
+    · lift x to S.latticeStabilizer using mem_latticeStabilizer_iff.2 ⟨hx_off, hxK⟩
+      refine ⟨⟨S.reduction x⁻¹, x⁻¹, inv_mem hx, rfl⟩, x⁻¹, inv_mem hx, rfl, ?_⟩
+      simpa only [Subgroup.coe_inv, map_inv, mul_inv_cancel] using (one_mem F.congruenceSubgroup)
+  rw [← measure_congr h_cover, measure_iUnion hC_disj (fun s ↦ (h_meas_vol s).1)]
+  simp [(h_meas_vol _).2, Nat.card_eq_fintype_card]
 
 /-! ### Double cosets and the Kloosterman sum -/
 
@@ -169,7 +180,7 @@ exactly one in each of the cosets `u 𝖴_c(M)` and `u' 𝖴_c'(M)` for which `u
 `W = S.besselFn side` be the full or the cut Bessel function on the points at infinity. Then the sum
 `cosetAmplitude` of the amplitudes of the terms `u γ u'⁻¹` is the sum, over the pairs of
 representatives that give a term `δ`, of the orbital integrals `∫ W(y) ⊗ W(δ⁻¹ y)^* dy`. -/
-lemma hasSum_besselOrbitalIntegral_cosetAmplitude [WeilData E]
+lemma hasSum_leftTranslateCorrelation_cosetAmplitude [WeilData E]
     [S.HasLevelAndSizeBounds] {side : FullOrCut} {σ : S.G E}
     (hσ : σ ∈ floorGroup 𝔰.ϱ) (p : ℕ → Eˣ) {c c' : S.Classes} {s : S.ResidueGL} {ι ι' : Type}
     {r : ι → S.G E} {r' : ι' → S.G E} (hr : ∀ w : ι, r w ∈ besselU) (hr' : ∀ w : ι', r' w ∈ besselU)
@@ -180,7 +191,7 @@ lemma hasSum_besselOrbitalIntegral_cosetAmplitude [WeilData E]
         ∃! v' : S.classUnipotent c', u' * v'.val⁻¹ ∈ range r') :
     HasSum
       (fun w : ι × ι' ↦ (S.termsOver c s c').indicator
-        (fun δ : S.G E ↦ besselOrbitalIntegral volume
+        (fun δ : S.G E ↦ leftTranslateCorrelation volume
           (fun y : InfinitePlace E → 𝔰.G₁ ↦ WithLp.toLp 2 (S.besselFn side y)) (S.ratToInf δ))
         ((r w.1)⁻¹ * (weylElem 𝔰.ϱ p * σ) * r' w.2))
       (S.cosetAmplitude side c s c' (weylElem 𝔰.ϱ p * σ)) := by
@@ -235,7 +246,7 @@ lemma hasSum_besselOrbitalIntegral_cosetAmplitude [WeilData E]
     rw [indicator_of_mem hw, Function.comp_apply, indicator_of_mem h_mem]
     ext i
     rw [eval_integral_piLp (h_int ⟨δ w, h_mem⟩).eval_piLp i]
-    simp [besselOrbitalIntegral, besselKernel]
+    simp [leftTranslateCorrelation, besselKernel]
   · rw [indicator_of_notMem hw, Function.comp_apply, indicator_of_notMem fun h ↦ hw h.2]
 
 /-- Let `F` be a filling datum at `T` (`hF`), that is, a large lattice datum on the completions at
@@ -347,17 +358,17 @@ lemma IsFillingData.extendedBesselChar_toPlaces_translateByClassReps [hF : S.IsF
 omit P in
 /-- Phases at the infinite places. Let `W = S.besselFn side` be the full or the cut Bessel function
 at infinity (`side : FullOrCut`), and `J(γ) = ∫ W(y) ⊗ W(γ⁻¹ y)^* dy` the orbital integral
-`besselOrbitalIntegral`. Let `u`, `u'` be rational points of the group 𝖴 = `besselU` of block upper
+`leftTranslateCorrelation`. Let `u`, `u'` be rational points of the group 𝖴 = `besselU` of block upper
 unitriangular isometries, and let `γ` be rational. Then `J(S.ratToInf (u⁻¹ γ u')) = ψ(u) conj ψ(u')
 J(S.ratToInf γ)`, where `ψ(u) = S.unipotentChar (S.ratToFin u)` is the character of 𝖴 at the image
 of `u` at the finite places. -/
-lemma besselOrbitalIntegral_ratToInf_besselU_mul {side : FullOrCut} {u u' : S.G E}
+lemma leftTranslateCorrelation_ratToInf_besselU_mul {side : FullOrCut} {u u' : S.G E}
     (hu : u ∈ besselU) (hu' : u' ∈ besselU) (γ : S.G E) :
-    besselOrbitalIntegral volume (fun y : InfinitePlace E → 𝔰.G₁ ↦
+    leftTranslateCorrelation volume (fun y : InfinitePlace E → 𝔰.G₁ ↦
       WithLp.toLp 2 (S.besselFn side y))
         (S.ratToInf (u⁻¹ * γ * u')) =
       (S.unipotentChar (S.ratToFin u) * star (S.unipotentChar (S.ratToFin u'))) •
-        besselOrbitalIntegral volume
+        leftTranslateCorrelation volume
           (fun y : InfinitePlace E → 𝔰.G₁ ↦ WithLp.toLp 2 (S.besselFn side y)) (S.ratToInf γ) := by
   let χ : ℂ := S.unipotentChar (S.ratToFin u) * star (S.unipotentChar (S.ratToFin u'))
   have h_norm (x : S.GFin) : ‖S.unipotentChar x‖ = 1 := norm_selfDualChar
@@ -397,7 +408,7 @@ theorem IsFillingData.cosetAmplitude_eq_kloostermanSum_smul [hF : S.IsFillingDat
     S.cosetAmplitude side c (S.reduction k) c' (weylElem 𝔰.ϱ p * σ) =
       F.kloostermanSum (S.toPlaces T (S.translateByClassReps c c' (weylElem 𝔰.ϱ p * σ)))
         (S.toPlaces T k) •
-        besselOrbitalIntegral volume
+        leftTranslateCorrelation volume
           (fun y : InfinitePlace E → 𝔰.G₁ ↦ WithLp.toLp 2 (S.besselFn side y))
           (S.ratToInf (weylElem 𝔰.ϱ p * σ)) := by
   classical
@@ -418,7 +429,7 @@ theorem IsFillingData.cosetAmplitude_eq_kloostermanSum_smul [hF : S.IsFillingDat
     rw [hl, translateByClassReps_inv_mul_mul] at h_all
     exact ⟨h_left, (mul_mem_cancel_left (mul_mem (inv_mem h_left) h_off)).1 h_all⟩
   -- Unfolding: each double coset gives one orbital integral at the infinite places.
-  have h_sum := hasSum_besselOrbitalIntegral_cosetAmplitude (side := side) hσ p hr hr' r_inj r'_inj
+  have h_sum := hasSum_leftTranslateCorrelation_cosetAmplitude (side := side) hσ p hr hr' r_inj r'_inj
     fun u hu u' hu' h_over ↦ (h_int u hu u' hu' h_over).imp (r_rep u hu) (r'_rep u' hu')
   -- Rational and local pairs: `(r w)⁻¹ γ (r' w')` is a term over `(c, k̄, c')` exactly when
   -- `(w, w')` is a pair in the sum at `T`.
@@ -450,7 +461,7 @@ theorem IsFillingData.cosetAmplitude_eq_kloostermanSum_smul [hF : S.IsFillingDat
   refine ((EuclideanSpace.proj i).hasSum h_sum).tsum_eq.symm.trans (tsum_congr fun w ↦ ?_)
   by_cases hw : (r w.1)⁻¹ * γ * r' w.2 ∈ S.termsOver c (S.reduction k) c'
   · rw [indicator_of_mem hw, ite_eq_left ((h_pair w.1 w.2).1 hw),
-      besselOrbitalIntegral_ratToInf_besselU_mul (hr _) (hr' _),
+      leftTranslateCorrelation_ratToInf_besselU_mul (hr _) (hr' _),
       h_phase (hr _) (r_off _) (r_level _), h_phase (hr' _) (r'_off _) (r'_level _)]
     rfl
   · rw [indicator_of_notMem hw, ite_eq_right (mt (h_pair w.1 w.2).2 hw), map_zero, zero_mul]
@@ -466,7 +477,7 @@ the cosets `a`, `b` of `Z.Cosets` satisfy `k⁻¹ a b⁻¹ ∈ K(M)`. Let `q` an
 `T` of `p` and of `h_c⁻¹ σ h_c'`, and let `κ = F.headDensity 𝔰.ϱ q 1` be the density, a product of
 powers of the `P.modulus (q i)`, `i < ϱ`. Then `F.scaledOrbitalIntegral Z q l⁻¹` is `κ` times the
 orbital integral of the finite Bessel vector of `Z` at `w_q l`. Its entry `(a, b)` times the
-integral `New.besselOrbitalIntegral` of `γ` at the infinite places is `κ` times the measure of
+integral `New.leftTranslateCorrelation` of `γ` at the infinite places is `κ` times the measure of
 `K(M)` times the orbit sum `New.BesselSeriesData.cosetAmplitude` of `γ` over `(c, k̄, c')`, with `k̄` the
 reduction of `k`. -/
 theorem IsFillingData.scaledOrbitalIntegral_smul_eq_cosetAmplitude [hF : S.IsFillingData T F]
@@ -478,7 +489,7 @@ theorem IsFillingData.scaledOrbitalIntegral_smul_eq_cosetAmplitude [hF : S.IsFil
     let q : ℕ → (LocProd T)ˣ := Units.map (ratToPlaces T) ∘ p
     let γ : S.G E := weylElem 𝔰.ϱ p * σ
     F.scaledOrbitalIntegral Z q (S.toPlaces T (S.translateByClassReps c c' σ))⁻¹ (a, b) •
-        besselOrbitalIntegral volume (fun y : InfinitePlace E → 𝔰.G₁ ↦
+        leftTranslateCorrelation volume (fun y : InfinitePlace E → 𝔰.G₁ ↦
           WithLp.toLp 2 (S.besselFn side y)) (S.ratToInf γ) =
       (F.headDensity 𝔰.ϱ q 1).toReal • F.groupMeasure.real F.congruenceSubgroup •
         S.cosetAmplitude side c (S.reduction k) c' γ := by
@@ -486,7 +497,7 @@ theorem IsFillingData.scaledOrbitalIntegral_smul_eq_cosetAmplitude [hF : S.IsFil
   intro q γ
   rw [PlaceData.scaledOrbitalIntegral, inv_inv, ← toPlaces_translateByClassReps_weylElem_mul,
     PiLp.smul_apply, smul_assoc,
-    IntegralPlace.IsLargeLatticeData.besselOrbitalIntegral_besselVector_apply Z _ hab, smul_assoc,
+    IntegralPlace.IsLargeLatticeData.leftTranslateCorrelation_besselVector_apply Z _ hab, smul_assoc,
     hF.cosetAmplitude_eq_kloostermanSum_smul k hσ hp h_off]
 
 end New.BesselSeriesData

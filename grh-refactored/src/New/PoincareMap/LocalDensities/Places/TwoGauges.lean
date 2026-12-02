@@ -16,7 +16,7 @@ Notions from other files:
   of whose entries have size i.
 * Y^(l): the vectors orthogonal to e_0, …, e_(l-1) (`IsOrthogonalBelow l`) modulo the span of these
   (`CongrBelow l`). The basis vectors e_a and e*_a have the indices `inl a` and `eStar a`.
-* `S.GaugesDifferLe r g g' l t`: for each ω orthogonal to e_0, …, e_(l-1) with g⁻¹ ω of size i, the
+* `S.HasCongruentLiftsWithSizeBound r g g' l t`: for each ω orthogonal to e_0, …, e_(l-1) with g⁻¹ ω of size i, the
   class of ω in Y^(l) has a lift ω' such that (g⁻¹ ω - g'⁻¹ ω') / r has size i + t.
 * R^(l) = `partialUnitriangularGroup l`: the isometries that change each frame vector of index below
   l by a combination of the earlier ones. U_(<l) = `unipotentBelow l`: the isometries that are
@@ -26,9 +26,9 @@ Notions from other files:
 
 ## Main definitions and results
 
-* `New.Floors.Size.GaugesDifferLe.of_succ`,
-  `New.Floors.Size.GaugesDifferLe.on_whole_space_of_hasShortDual`: the recursion down the quotients.
-* `New.Floors.Size.GaugesDifferLe.hasMatrixSize_sub_one`: a bound on the whole space bounds the
+* `New.Floors.Size.HasCongruentLiftsWithSizeBound.of_succ`,
+  `New.Floors.Size.HasCongruentLiftsWithSizeBound.on_whole_space_of_hasShortDual`: the recursion down the quotients.
+* `New.Floors.Size.HasCongruentLiftsWithSizeBound.hasMatrixSize_sub_one`: a bound on the whole space bounds the
   matrix `(x - 1) / r`.
 * `New.Floors.Size.leadingMinor_mem_ofSize`, `New.Floors.Size.head_products_mem_ofSize`: the leading
   minors have bounded size.
@@ -100,10 +100,10 @@ that e_a has a short dual ζ in Y^(a): ⟨e_a, ζ⟩ = 1, and g⁻¹ ζ and (g�
 for some lift ζ' of ζ. Suppose the lengths at g and g' differ by at most L^t modulo r on Y^(a+1):
 each class [ω] with g⁻¹ ω of size i has a lift ω' with (g⁻¹ ω - g'⁻¹ ω') / r of size i + t. Then
 they differ by at most L^(t + 4 c + 12) modulo r on Y^(a). -/
-lemma GaugesDifferLe.of_succ {g' : T.G} {t : ℕ} (hr_star : star r.val = r)
+lemma HasCongruentLiftsWithSizeBound.of_succ {g' : T.G} {t : ℕ} (hr_star : star r.val = r)
     (hr_size : ↑r ∈ S.ofSize 1) (hg : S.InducedLengthLe g a c (Pi.single (inl a) 1))
     (hg' : S.InducedLengthLe g' a c (Pi.single (inl a) 1)) (h_dual : S.HasShortDual r g g' a c)
-    (h : S.GaugesDifferLe r g g' (a + 1) t) : S.GaugesDifferLe r g g' a (t + (4 * c + 12)) := by
+    (h : S.HasCongruentLiftsWithSizeBound r g g' (a + 1) t) : S.HasCongruentLiftsWithSizeBound r g g' a (t + (4 * c + 12)) := by
   -- Write ω = α ζ + ω₀ with α = ⟨e_a, ω⟩, so that ω₀ is orthogonal to e_a. The class of ω₀ in
   -- Y^(a+1) has a lift ω₀' with g'⁻¹ ω₀' close to g⁻¹ ω₀ modulo r. Pairing with the dual ζ bounds
   -- μ / r, where μ is the coefficient of e_a in ω₀' - ω₀, and α ζ' + ω₀' - μ f' is the lift of ω,
@@ -113,7 +113,7 @@ lemma GaugesDifferLe.of_succ {g' : T.G} {t : ℕ} (hr_star : star r.val = r)
   obtain ⟨f', hf', hf'_len⟩ :
       ∃ f', CongrBelow a (Pi.single (inl a) 1) f' ∧ S.LengthLeAt g' c f' := hg'
   obtain ⟨ζ, hζ, hζ_one, hζ_len, ζ', hζ', hζ_agree⟩ : ∃ ζ, IsOrthogonalBelow a ζ ∧ ζ (eStar a) = 1 ∧
-      S.LengthLeAt g c ζ ∧ S.AgreesModulo r g g' a c ζ := h_dual
+      S.LengthLeAt g c ζ ∧ S.HasCongruentLiftOfSize r g g' a c ζ := h_dual
   set α : A := ω (eStar a) with hα
   have hα_size : α ∈ S.ofSize (c + i + 3) := by
     have h_form : star (g⁻¹.val.val *ᵥ f) ⬝ᵥ T.splitGram *ᵥ g⁻¹.val.val *ᵥ ω = α := by
@@ -129,7 +129,7 @@ lemma GaugesDifferLe.of_succ {g' : T.G} {t : ℕ} (hr_star : star r.val = r)
   have hω₀_len : S.LengthLeAt g (c + i + 3 + c + 1) ω₀ := by
     simpa only [LengthLeAt, hω₀, mulVec_sub, mulVec_smul] using
       sub_mem_vecsOfSize (mem_vecsOfSize_mono hω_len) (smul_mem_vecsOfSize hα_size hζ_len)
-  obtain ⟨ω₀', hω₀', hω₀_agree⟩ : S.AgreesModulo r g g' (a + 1) (c + i + 3 + c + 1 + t) ω₀ :=
+  obtain ⟨ω₀', hω₀', hω₀_agree⟩ : S.HasCongruentLiftOfSize r g g' (a + 1) (c + i + 3 + c + 1 + t) ω₀ :=
     h _ ω₀ hω₀_orth hω₀_len
   set μ : A := ω₀' (inl a) - ω₀ (inl a) with hμ
   have hμ_size : r⁻¹.val * μ ∈ S.ofSize (c + (c + i + 3 + c + 1 + t) + 6) := by
@@ -163,28 +163,28 @@ e_a also have a short dual ζ in Y^(a): ⟨e_a, ζ⟩ = 1, and g⁻¹ ζ and (g�
 for some lift ζ' of ζ. Suppose the lengths at g and g' differ by at most L^t modulo r on Y^(j): each
 class [ω] with g⁻¹ ω of size i has a lift ω' with (g⁻¹ ω - g'⁻¹ ω') / r of size i + t. Then they
 differ by at most L^(t + (4 c + 12) j) modulo r on Y^(0), the whole space. -/
-lemma GaugesDifferLe.on_whole_space_of_hasShortDual {g' : T.G} {t : ℕ} (hr_star : star r.val = r)
+lemma HasCongruentLiftsWithSizeBound.on_whole_space_of_hasShortDual {g' : T.G} {t : ℕ} (hr_star : star r.val = r)
     (hr_size : ↑r ∈ S.ofSize 1) (hj : j ≤ 𝔰.ϱ)
     (hg : ∀ a : Fin 𝔰.ϱ, a.val < j → S.InducedLengthLe g a c (Pi.single (inl a) 1))
     (hg' : ∀ a : Fin 𝔰.ϱ, a.val < j → S.InducedLengthLe g' a c (Pi.single (inl a) 1))
     (h_dual : ∀ a : Fin 𝔰.ϱ, a.val < j → S.HasShortDual r g g' a c)
-    (h : S.GaugesDifferLe r g g' j t) : S.GaugesDifferLe r g g' 0 (t + (4 * c + 12) * j) := by
+    (h : S.HasCongruentLiftsWithSizeBound r g g' j t) : S.HasCongruentLiftsWithSizeBound r g g' 0 (t + (4 * c + 12) * j) := by
   induction j generalizing t with
   | zero => simpa using h
   | succ j ih =>
     lift j to Fin 𝔰.ϱ using hj
     have hj_lt : j.val < j.val + 1 := j.val.lt_succ_self
-    have h_step : S.GaugesDifferLe r g g' j (t + (4 * c + 12)) :=
+    have h_step : S.HasCongruentLiftsWithSizeBound r g g' j (t + (4 * c + 12)) :=
       h.of_succ hr_star hr_size (hg j hj_lt) (hg' j hj_lt) (h_dual j hj_lt)
     rw [show t + (4 * c + 12) * (j.val + 1) = t + (4 * c + 12) + (4 * c + 12) * j.val by ring]
     exact ih j.is_lt.le (fun a ha ↦ hg a (ha.trans hj_lt)) (fun a ha ↦ hg' a (ha.trans hj_lt))
       (fun a ha ↦ h_dual a (ha.trans hj_lt)) h_step
 
-/-- Let g, x be isometries and r a unit with star r = r. Suppose `S.GaugesDifferLe r g (g * x) 0 i`:
+/-- Let g, x be isometries and r a unit with star r = r. Suppose `S.HasCongruentLiftsWithSizeBound r g (g * x) 0 i`:
 the lengths at g and g x differ by at most L^i modulo r on the whole space. Then r⁻¹ • (x - 1) has
 size i + 4. Size i means entries in `S.ofSize i`, for the scale L of `S`. -/
-lemma GaugesDifferLe.hasMatrixSize_sub_one (hr_star : star r.val = r)
-    (h : S.GaugesDifferLe r g (g * x) 0 i) :
+lemma HasCongruentLiftsWithSizeBound.hasMatrixSize_sub_one (hr_star : star r.val = r)
+    (h : S.HasCongruentLiftsWithSizeBound r g (g * x) 0 i) :
     S.HasMatrixSize (i + 4) (r⁻¹.val • ((x : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) - 1)) := by
   -- On the whole space a class has one lift, so the columns of g give those of (1 - x⁻¹) / r. The
   -- matrix (x - 1) / r is the adjoint, for the form, of N = (x⁻¹ - 1) / r.
@@ -192,7 +192,7 @@ lemma GaugesDifferLe.hasMatrixSize_sub_one (hr_star : star r.val = r)
   have h_col (k n : 𝔰.BesselIndex) : N n k ∈ S.ofSize i := by
     set ω : 𝔰.BesselIndex → A := g.val.val *ᵥ Pi.single k 1 with hω
     have hω_len : S.LengthLeAt g 0 ω := lengthLeAt_mulVec_iff.mpr (single_mem_vecsOfSize k)
-    obtain ⟨ω', h_congr, h_agree⟩ : S.AgreesModulo r g (g * x) 0 (0 + i) ω :=
+    obtain ⟨ω', h_congr, h_agree⟩ : S.HasCongruentLiftOfSize r g (g * x) 0 (0 + i) ω :=
       h 0 ω (fun b hb ↦ absurd hb b.val.not_lt_zero) hω_len
     obtain rfl : ω = ω' := funext fun m ↦ (h_congr m (Nat.zero_le _)).symm
     have h_entry : N n k = -(r⁻¹.val • (g⁻¹.val.val *ᵥ ω - (g * x)⁻¹.val.val *ᵥ ω)) n := by
@@ -376,7 +376,7 @@ lemma hasMatrixSize_inv_of_mem_unipotentBelow {d : ℕ} (hj : j ≤ 𝔰.ϱ)
   -- Compare the gauges at 1 and at 1 * s⁻¹. They agree on Y^(j), where s acts as 1, and the e*_a
   -- are short duals as the columns s e*_a have size d. This bounds s⁻¹ - 1.
   set c : ℕ := d + 1
-  have h_top : S.GaugesDifferLe 1 (1 : T.G) (1 * s⁻¹) j 0 := by
+  have h_top : S.HasCongruentLiftsWithSizeBound 1 (1 : T.G) (1 * s⁻¹) j 0 := by
     intro i ω hω _
     refine ⟨s⁻¹.val.val *ᵥ ω, hω.congrBelow_mulVec (inv_mem hs_unip), ?_⟩
     simp [vecsOfSize, zero_one_mem_ofSize]
@@ -394,7 +394,7 @@ lemma hasMatrixSize_inv_of_mem_unipotentBelow {d : ℕ} (hj : j ≤ 𝔰.ϱ)
     exact ⟨Pi.single (eStar a) 1, fun b hb ↦ Pi.single_eq_of_ne (by grind) 1, by simp,
       lengthLeAt_one_iff.2 (single_mem_vecsOfSize (eStar a)), Pi.single (eStar a) 1, .refl _ _,
       by simpa using h_diff⟩
-  have h_differ : S.GaugesDifferLe 1 (1 : T.G) (1 * s⁻¹) 0 (0 + (4 * c + 12) * j) :=
+  have h_differ : S.HasCongruentLiftsWithSizeBound 1 (1 : T.G) (1 * s⁻¹) 0 (0 + (4 * c + 12) * j) :=
     h_top.on_whole_space_of_hasShortDual (by simp) (S.zero_one_mem_ofSize 1).right hj
       (fun a _ ↦ ⟨_, .refl _ _, lengthLeAt_one_iff.2 (single_mem_vecsOfSize (inl a))⟩) h_lift h_dual
   have h_one_sub : S.HasMatrixSize ((4 * c + 12) * j + 4) (1 - s⁻¹.val.val) := fun a b ↦ by

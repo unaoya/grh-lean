@@ -39,9 +39,13 @@ lemma _root_.New.normDet_sq_eq_pow_mul_det [Module.Finite ℂ U] (u : U →ₗ[�
     ext fun y ↦ ext_inner_left ℂ fun x ↦ by simp [adjoint_inner_right, inner_smul_right, h_gram]
   simpa [← normDet_sq] using congrArg LinearMap.det h_adjoint_comp
 
-/-- The volume `liftDeterminant ϑ j` = det(u* u) = `u.normDet ^ 2` of the lift u = `singleLift` at
-`j` for the twist ϑ^j, restricted to the good forms on U(W_j) (`New.Data.goodLift`). -/
-def liftDeterminant (ϑ : D.MFoldTwist) (j : ℕ) : ℂ := ((D.goodLift (ϑ.pow j) j).normDet : ℂ) ^ 2
+/-- The volume `det(u* u) = u.normDet ^ 2` of the `j`-th lift `u` with character `χ`,
+restricted to the good forms on `U(W_j)`. The character is the one used by the lift itself.
+This is `liftDeterminant` with its character argument supplied directly. -/
+def singleLiftDeterminant (χ : D.TameChar) (j : ℕ) : ℂ := ((D.goodLift χ j).normDet : ℂ) ^ 2
+
+/-- The volume of the `j`-th lift along the chain for `ϑ`, whose character is `ϑ.pow j`. -/
+def liftDeterminant (ϑ : D.MFoldTwist) (j : ℕ) : ℂ := D.singleLiftDeterminant (ϑ.pow j) j
 
 /-- For `1 ≤ j ≤ m` and every tame character `ϑ`, the volume `det(u* u) = u.normDet ^ 2` is
 positive, where `u` is the lift from `W_j` for `ϑ`, restricted to the good forms: the lift is
@@ -55,13 +59,18 @@ open scoped ComplexOrder in
 /-- For `1 ≤ j ≤ m` the volume of the lift from `W_j` for the twist `ϑ ^ j`, restricted to the good
 forms, is a positive real number. -/
 theorem liftDeterminant_pos (ϑ : D.MFoldTwist) (j : D.LiftIndex) : 0 < D.liftDeterminant ϑ j := by
-  rw [liftDeterminant]
+  rw [liftDeterminant, singleLiftDeterminant]
   exact_mod_cast D.normDet_goodLift_sq_pos (ϑ.pow j) j
 
 /-- The volume `chainDeterminant ϑ` = det(u*u) of u = ι_ϑ (`New.Data.lowerChainAtLevel`), the map
 from forms of principal level on Y₀ to forms on Y_m, restricted to the target forms (the good forms
 on Y₀). -/
 def chainDeterminant (ϑ : D.MFoldTwist) : ℂ := ((D.Θ ϑ).normDet : ℂ) ^ 2
+
+/-- For every `m`-fold twist, the chain of theta lifts is injective on the target forms,
+since the unrestricted chain and the inclusion of the good forms are both injective. -/
+theorem injective_Θ (ϑ : D.MFoldTwist) : Function.Injective (D.Θ ϑ) :=
+  (D.lowerChainAtLevel_injective ϑ).comp D.TargetForm.injective_subtype
 
 open scoped ComplexOrder in
 /-- For every m-fold twist `ϑ : D.MFoldTwist`, `D.chainDeterminant ϑ` is a positive real number.
@@ -70,7 +79,7 @@ target forms. So this map is injective. -/
 theorem chainDeterminant_pos (ϑ : D.MFoldTwist) : 0 < D.chainDeterminant ϑ := by
   rw [chainDeterminant, ← Complex.ofReal_pow, Complex.zero_lt_real, sq_pos_iff, Ne,
     normDet_eq_zero_iff_ker_ne_bot, not_not, ker_eq_bot]
-  exact (D.lowerChainAtLevel_injective ϑ).comp D.TargetForm.injective_subtype
+  exact D.injective_Θ ϑ
 
 /-- For `j : D.LiftIndex`, so `1 ≤ j ≤ m`, there is a constant `A ≠ 0` with the following property.
 For every tame character `ϑ`, let `u = D.goodLift ϑ j` be the lift `singleLift` restricted to the
@@ -304,13 +313,11 @@ theorem exists_adjoint_chain_comp_eq_smul_rallisProduct (D : Data P) :
   obtain ⟨c, ⟨e, h_modulus⟩, h_gram⟩ := D.exists_inner_chain_eq
   let ratio (ϑ : D.MFoldTwist) : ℝ := ∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j ϑ
   by_cases hc_one : c 1 = 0
-  · have h_injective : Function.Injective (D.Θ 1) :=
-      (D.lowerChainAtLevel_injective 1).comp D.TargetForm.injective_subtype
-    have h_forms_zero (y : D.TargetForm) : y = 0 := by
+  · have h_forms_zero (y : D.TargetForm) : y = 0 := by
       have h_inner : inner ℂ (D.Θ 1 y) (D.Θ 1 y) = 0 := by
         rw [h_gram, hc_one, zero_mul, zero_mul]
       have h_image : D.Θ 1 y = 0 := inner_self_eq_zero.1 h_inner
-      exact (map_eq_zero_iff (D.Θ 1) h_injective).1 h_image
+      exact (map_eq_zero_iff (D.Θ 1) (D.injective_Θ 1)).1 h_image
     have h_end (S : End ℂ D.TargetForm) : S = 0 := LinearMap.ext fun y ↦ h_forms_zero (S y)
     have h_norm (ϑ : D.MFoldTwist) :
         ‖(ratio ϑ : ℂ)‖ = 1 * ((ϑ.normQ : ℝ) ^ ((0 : ℤ) / 2 : ℝ) * ratio ϑ) := by
@@ -339,8 +346,8 @@ def chainDeterminantFactor (C : ℝ) (A : Fin D.m → ℂ) : ℝ :=
 Θ) = (C (Nm Q) ^ (e / 2) ∏_{1 ≤ i < j ≤ m} quotientRatio i j ϑ) ^ d ∏_{1 ≤ j ≤ m} λ_j`. Here
 `Θ = D.Θ ϑ` is the chain of lifts from forms on `Y₀` to forms on `Y_m`, restricted to the target
 forms (the good forms on `Y₀`, of dimension `d = D.targetDim`), and `det (Θ* Θ)` is
-`D.chainDeterminant ϑ`. The number `λ_j = D.liftDeterminant ϑ j` is `det (u* u)` for the `j`-th
-single lift `u` at `ϑ ^ j` on the good forms (`goodLift`), `Nm Q = ϑ.normQ` is the product of the
+`D.chainDeterminant ϑ`. The factor
+`λ_j = D.singleLiftDeterminant (ϑ.pow j) j` is `det (u* u)` for the `j`-th single lift `u` at `ϑ ^ j` on the good forms (`goodLift`), `Nm Q = ϑ.normQ` is the product of the
 norms of the places of `ϑ`, and `quotientRatio i j ϑ` is the product of the ratios of Hecke values
 of the quotient of the `j`-th and `i`-th lift characters at `ϑ ^ (j - i)`. -/
 lemma exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant :
@@ -348,7 +355,7 @@ lemma exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant :
       D.chainDeterminant ϑ =
         ((C * ((ϑ.normQ : ℝ) ^ (e / 2 : ℝ) *
             ∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j ϑ) : ℝ) : ℂ) ^ D.targetDim *
-          ∏ j ∈ Icc 1 D.m, D.liftDeterminant ϑ j := by
+          ∏ j ∈ Icc 1 D.m, D.singleLiftDeterminant (ϑ.pow j) j := by
   -- Take determinants in the norms of the chain and of the single lifts. The determinants of the
   -- series and the factor `c_Q` cancel.
   obtain ⟨C, e, c, hC, hc, h_chain⟩ := D.exists_adjoint_chain_comp_eq_smul_rallisProduct
@@ -361,17 +368,18 @@ lemma exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant :
   let rallisDet (i : ℕ) : ℂ := (D.rallisOnGood (D.spaceY 0) (ϑ.pow (i + 1)) (i + 1)).det
   -- The powers of `ϑ` have the same modulus `Q`, hence the same `c_Q`.
   have h_liftDet (i : Fin D.m) :
-      D.liftDeterminant ϑ (i + 1) = (A i * cQ) ^ D.targetDim * rallisDet i :=
+      D.singleLiftDeterminant (ϑ.pow (i + 1)) (i + 1) = (A i * cQ) ^ D.targetDim * rallisDet i :=
     (D.normDet_goodLift_sq_eq (index i)).2 (ϑ.pow (i + 1))
   have h_det : (D.rallisProduct ϑ).det = ∏ i : Fin D.m, rallisDet i := by
     simp [rallisProduct, rallisDet, map_list_prod, Function.comp_def, prod_range,
       ← List.prod_toFinset _ List.nodup_range, List.toFinset_range]
-  have h_prod : ∏ j ∈ Icc 1 D.m, D.liftDeterminant ϑ j = ∏ i : Fin D.m,
-    D.liftDeterminant ϑ (i + 1) := by
-    rw [← prod_range fun i ↦ D.liftDeterminant ϑ (i + 1), range_eq_Ico, prod_Ico_add',
+  have h_prod : ∏ j ∈ Icc 1 D.m, D.singleLiftDeterminant (ϑ.pow j) j = ∏ i : Fin D.m,
+    D.singleLiftDeterminant (ϑ.pow (i + 1)) (i + 1) := by
+    rw [← prod_range fun i ↦ D.singleLiftDeterminant (ϑ.pow (i + 1)) (i + 1), range_eq_Ico,
+      prod_Ico_add' (fun j ↦ D.singleLiftDeterminant (ϑ.pow j) j) 0 D.m 1,
       zero_add, Ico_add_one_right_eq_Icc]
   have h_eq : D.chainDeterminant ϑ =
-      (c ϑ * (∏ i, A i)⁻¹) ^ D.targetDim * ∏ j ∈ Icc 1 D.m, D.liftDeterminant ϑ j := by
+      (c ϑ * (∏ i, A i)⁻¹) ^ D.targetDim * ∏ j ∈ Icc 1 D.m, D.singleLiftDeterminant (ϑ.pow j) j := by
     calc D.chainDeterminant ϑ = ((D.Θ ϑ).adjoint ∘ₗ D.Θ ϑ).det := by
           simpa [chainDeterminant] using (D.Θ ϑ).normDet_sq
       _ = (c ϑ * cQ ^ D.m) ^ D.targetDim * ∏ i : Fin D.m, rallisDet i := by
@@ -383,7 +391,7 @@ lemma exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant :
       _ = _ := by simp_rw [h_prod, h_liftDet]
   -- The determinants are squares of real numbers, so they equal their norms.
   rw [mul_right_comm, ← hc]
-  simpa [chainDeterminant, liftDeterminant] using congrArg (fun z : ℂ ↦ (‖z‖ : ℂ)) h_eq
+  simpa [chainDeterminant, singleLiftDeterminant] using congrArg (fun z : ℂ ↦ (‖z‖ : ℂ)) h_eq
 
 
 end

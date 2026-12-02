@@ -2,7 +2,7 @@ module
 
 public import Lib.General.Measure.IntegralOperators
 public import New.NumberTheory.Polynomials.HomogeneousExponentPacking
-public import Lib.LocalGL.Green.CuspidalFunctions
+public import Lib.General.FiniteGL.Green.CuspidalFunctions
 public import New.LinearAlgebra.InterlacingGeometry.PieriCone
 public import New.ElementaryDivisors.Pieri.RootLemma
 public import New.ElementaryDivisors.General.FlagCount

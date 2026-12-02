@@ -11,13 +11,15 @@ Size, gain and count are combined: pairs of terms that do not lie in the same li
 at most `b ^ (-k f) 𝒟_id`, and pairs in the same link class gain the norm of the places at which the
 block meets.
 
-* `New.BesselSeriesData.sum_termSize_mul_le`: sets of near pairs, one for each two classes, with
+* `New.BesselSeriesData.sum_orbitBoundAtMaxGauge_mul_le`: sets of near pairs, one for each two classes, with
   `τ ^ (l + 6) D η ^ (-k) ≤ B` contribute at most `τ B` in all. Here `l` is the corank of the common
   lattice, the gain `η` is such that `(d η)²` is at most the product of the two gauges for the
   discriminant `d` of that lattice, and `D` bounds the second moments of both cell ranks.
-* `New.BesselSeriesData.sum_termSize_mul_not_inSameLinkClass_le`: pairs with different links, or with equal
+* `New.BesselSeriesData.sum_orbitBoundAtMaxGauge_mul_not_inSameLinkClass_le`: pairs with different
+  links, or with equal
   links and `𝗀 = 0`, contribute at most `b ^ (-k f) 𝒟_id`.
-* `New.BesselSeriesData.sum_termSize_mul_inSameLinkClass_le`: pairs with equal links and `𝗀 ≠ 0` over blocks
+* `New.BesselSeriesData.sum_orbitBoundAtMaxGauge_mul_inSameLinkClass_le`: pairs with equal
+  links and `𝗀 ≠ 0` over blocks
   that meet at places of total norm at least `z` contribute at most `(b ^ (2 f) / z) ^ k 𝒟_main`.
 * `New.BesselSeriesData.secondMoment_remainingTerms_le`, `New.BesselSeriesData.linkSecondMoment_le_of_le_meetNorm`:
   the resulting bounds for the second moment of the remaining terms.
@@ -36,8 +38,8 @@ Notions from other files:
   (`S.Agrees s`).
 * `S.pairDiscriminant c c' γ γ'`: the discriminant of the common lattice `L₁₂` of two terms, a
   lattice in `commonLink γ γ'`; its corank is `k - finrank E (commonLink γ γ')`.
-* `S.termSize c c' γ`: the bound `τ² (D_j / (n_p G ^ k)) ^ (1 / 2)` for the orbit of `γ`, with the
-  second moment `D_j = S.cellRankSecondMoment j`, the gauge `G = S.levelGauge j c c' γ` and
+* `S.orbitBoundAtMaxGauge c c' γ`: the bound `τ² (D_j / (n_p G ^ k)) ^ (1 / 2)` for the orbit of `γ`, with the
+  second moment `D_j = S.cellRankSecondMoment j`, the gauge `G = S.congruenceScaledGauge j c c' γ` and
   `n_p = S.pairCountScale`.
 
 ## Relation to the literature
@@ -131,9 +133,9 @@ function, the Bessel function times a cutoff in the length `besselLength` at eac
 near representative of `T` over `(c, s, c')` is a `γ ∈ T` over `(c, s, c')` that is near (some
 archimedean point `y` and `γ⁻¹ y` are both reduced and of bounded size, `S.boxedPoints`), is the
 chosen element of its double coset under the groups `S.classUnipotent₀` and has a cell rank; there
-are none unless `S.Agrees s`. The size `S.termSize c c' γ` is `τ² (D_j / (n_p G ^ k)) ^ (1 / 2)`,
+are none unless `S.Agrees s`. The size `S.orbitBoundAtMaxGauge c c' γ` is `τ² (D_j / (n_p G ^ k)) ^ (1 / 2)`,
 where `j = S.cellRank γ` is the index of the cell of `γ`, `D_j = S.cellRankSecondMoment j`,
-`G = S.levelGauge j c c' γ` is its gauge, `n_p = S.pairCountScale` and `τ = S.tailScale`. -/
+`G = S.congruenceScaledGauge j c c' γ` is its gauge, `n_p = S.pairCountScale` and `τ = S.tailScale`. -/
 lemma enorm_amplitudeSum_mul_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
     [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {c c' : S.Classes} {T T' : Set (S.G E)}
     (hT : S.IsStable T) (hT' : S.IsStable T')
@@ -141,13 +143,13 @@ lemma enorm_amplitudeSum_mul_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {
     ‖S.amplitudeSum .cut T c s c'‖ₑ * ‖S.amplitudeSum .cut T' c s c'‖ₑ ≤
       ∑' q : S.nearRepresentativesOver T c s c' × S.nearRepresentativesOver T' c s c',
         .ofReal (S.unipotentCovolume ^ 2) *
-        .ofReal (S.termSize c c' q.1 * S.termSize c c' q.2) := by
-  grw [enorm_amplitudeSum_le_tsum_termSize hT h_sub,
-    enorm_amplitudeSum_le_tsum_termSize hT' h_sub']
+        .ofReal (S.orbitBoundAtMaxGauge c c' q.1 * S.orbitBoundAtMaxGauge c c' q.2) := by
+  grw [enorm_amplitudeSum_le_tsum_orbitBoundAtMaxGauge hT h_sub,
+    enorm_amplitudeSum_le_tsum_orbitBoundAtMaxGauge hT' h_sub']
   simp_rw [← ENNReal.tsum_mul_right, ← ENNReal.tsum_mul_left, ← ENNReal.tsum_prod]
   refine ENNReal.tsum_le_tsum fun ⟨p, p'⟩ ↦ le_of_eq ?_
-  have h_size : 0 ≤ S.termSize c c' p := by
-    unfold termSize orbitBound
+  have h_size : 0 ≤ S.orbitBoundAtMaxGauge c c' p := by
+    unfold orbitBoundAtMaxGauge orbitBound
     positivity
   simp only [ofReal_mul S.unipotentCovolume_pos.le, ofReal_pow S.unipotentCovolume_pos.le,
     ofReal_mul h_size]
@@ -188,9 +190,9 @@ archimedean points `y` of `β_c(y) β_c'(γ⁻¹ y) W(y) ⊗ W(γ⁻¹ y)^*`, wh
 each infinite place. A near representative of `T` over `(c, s, c')` is a `γ ∈ T` over `(c, s, c')`
 that is near (some archimedean point `y` and `γ⁻¹ y` are both reduced and of bounded size,
 `S.boxedPoints`), is the chosen element of its double coset under the groups `S.classUnipotent₀` and
-has a cell rank; there are none unless `S.Agrees s`. The size `S.termSize c c' γ` is
+has a cell rank; there are none unless `S.Agrees s`. The size `S.orbitBoundAtMaxGauge c c' γ` is
 `τ² (D_j / (n_p G ^ k)) ^ (1 / 2)`, where `j = S.cellRank γ` is the index of the cell of `γ`,
-`D_j = S.cellRankSecondMoment j`, `G = S.levelGauge j c c' γ` is its gauge, `n_p = S.pairCountScale`
+`D_j = S.cellRankSecondMoment j`, `G = S.congruenceScaledGauge j c c' γ` is its gauge, `n_p = S.pairCountScale`
 and `τ = S.tailScale`. -/
 lemma enorm_amplitudeSum_sq_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
     [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {c c' : S.Classes} {T : Set (S.G E)}
@@ -202,7 +204,8 @@ lemma enorm_amplitudeSum_sq_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S
         ∑' q : {q ∈ S.nearRepresentativesOver T c s c' ×ˢ S.nearRepresentativesOver T c s c' |
             ¬S.InSameLinkClass q.1 q.2},
           .ofReal
-            (S.termSize c c' (q : S.G E × S.G E).1 * S.termSize c c' (q : S.G E × S.G E).2) := by
+            (S.orbitBoundAtMaxGauge c c' (q : S.G E × S.G E).1 *
+              S.orbitBoundAtMaxGauge c c' (q : S.G E × S.G E).2) := by
   -- Expand the square into pairs of pieces. The squares of the pieces with `𝗀 ≠ 0` stay; every
   -- other product is bounded by the sizes of pairs of near representatives that do not lie in the
   -- same link class.
@@ -235,11 +238,12 @@ lemma enorm_amplitudeSum_sq_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S
       (h_right.symm.trans (h_piece q'.prop))⟩
   have h_others : ∑' p : ↥diagonalᶜ, product p ≤
       .ofReal (S.unipotentCovolume ^ 2) * ∑' q : apart, .ofReal
-        (S.termSize c c' (q : S.G E × S.G E).1 * S.termSize c c' (q : S.G E × S.G E).2) := by
+        (S.orbitBoundAtMaxGauge c c' (q : S.G E × S.G E).1 *
+          S.orbitBoundAtMaxGauge c c' (q : S.G E × S.G E).2) := by
     let terms (p : ↥diagonalᶜ) : nearRepsOfPiece p.val.1 × nearRepsOfPiece p.val.2 →
         S.G E × S.G E := Prod.map Subtype.val Subtype.val
     let size (q : S.G E × S.G E) : ℝ≥0∞ :=
-      .ofReal (S.unipotentCovolume ^ 2) * .ofReal (S.termSize c c' q.1 * S.termSize c c' q.2)
+      .ofReal (S.unipotentCovolume ^ 2) * .ofReal (S.orbitBoundAtMaxGauge c c' q.1 * S.orbitBoundAtMaxGauge c c' q.2)
     have h_label {p p' : ↥diagonalᶜ} {q : nearRepsOfPiece p.val.1 × nearRepsOfPiece p.val.2}
         {q' : nearRepsOfPiece p'.val.1 × nearRepsOfPiece p'.val.2} (h : terms p q = terms p' q') :
         p = p' := by
@@ -279,7 +283,7 @@ theorem secondMoment_remainingTerms_le {E : Type} [Field E] [CMType E] {𝔰 : S
     secondMoment (S.amplitudeSum .cut S.remainingTerms) Ω ≤
       w + S.identitySecondMoment / S.b ^ (𝔰.k * numInfPlaces E) := by
   -- Bound each block by `enorm_amplitudeSum_sq_le`, and sum over the pairs that do not satisfy
-  -- `InSameLinkClass` by `sum_termSize_mul_not_inSameLinkClass_le`.
+  -- `InSameLinkClass` by `sum_orbitBoundAtMaxGauge_mul_not_inSameLinkClass_le`.
   classical
   set T : Set (S.G E) := S.remainingTerms with hT
   have h_inter : T ∩ {γ | S.termDisc γ ≠ 0} = {γ | S.termDisc γ ≠ 0} :=
@@ -289,7 +293,7 @@ theorem secondMoment_remainingTerms_le {E : Type} [Field E] [CMType E] {𝔰 : S
   have hν : 0 < S.unipotentCovolume := S.unipotentCovolume_pos
   have hb_pos : 0 < S.b := b_pos
   let size (c c' : S.Classes) (q : S.G E × S.G E) : ℝ≥0∞ :=
-    .ofReal (S.termSize c c' q.1 * S.termSize c c' q.2)
+    .ofReal (S.orbitBoundAtMaxGauge c c' q.1 * S.orbitBoundAtMaxGauge c c' q.2)
   let apartOver (c : S.Classes) (s : S.ResidueGL) (c' : S.Classes) : Set (S.G E × S.G E) :=
     {q ∈ S.nearRepresentativesOver T c s c' ×ˢ S.nearRepresentativesOver T c s c' |
       ¬S.InSameLinkClass q.1 q.2}
@@ -329,7 +333,7 @@ theorem secondMoment_remainingTerms_le {E : Type} [Field E] [CMType E] {𝔰 : S
         .ofReal (S.identitySecondMoment / S.b ^ (𝔰.k * numInfPlaces E)) := by
       grw [h_blocks, h_linkMoment]
       gcongr
-      exact sum_termSize_mul_not_inSameLinkClass_le
+      exact sum_orbitBoundAtMaxGauge_mul_not_inSameLinkClass_le
     _ = _ := by
       rw [add_mul, ofReal_add (by positivity) (by positivity),
         mul_comm (S.identitySecondMoment / _), ofReal_mul (sq_nonneg S.unipotentCovolume)]
@@ -371,7 +375,7 @@ theorem linkSecondMoment_le_of_le_meetNorm {E : Type} [Field E] [CMType E]
     {q : S.G E × S.G E | S.IsNearPairOverAgreeingBlock c c' q ∧ S.InSameLinkClass q.1 q.2 ∧
       ∃ s : S.ResidueGL, z ≤ S.meetNorm s ∧ q.1 ∈ S.termsOver c s c'}
   let size (c c' : S.Classes) (q : S.G E × S.G E) : ℝ≥0∞ :=
-    .ofReal (S.termSize c c' q.1 * S.termSize c c' q.2)
+    .ofReal (S.orbitBoundAtMaxGauge c c' q.1 * S.orbitBoundAtMaxGauge c c' q.2)
   have h_mem {c c' : S.Classes} (p : Ω × Link) (q q' : nearRepsInLink c c' p) :
       (q.val, q'.val) ∈ sameLinkPairs c c' := by
     obtain ⟨⟨s, hs⟩, Λ⟩ := p
@@ -421,7 +425,7 @@ theorem linkSecondMoment_le_of_le_meetNorm {E : Type} [Field E] [CMType E]
     _ ≤ .ofReal (S.unipotentCovolume ^ 2) *
         .ofReal ((S.b ^ (2 * numInfPlaces E) / z) ^ 𝔰.k * S.mainSecondMoment) := by
       gcongr
-      exact sum_termSize_mul_inSameLinkClass_le hz
+      exact sum_orbitBoundAtMaxGauge_mul_inSameLinkClass_le hz
     _ = _ := by rw [mul_comm _ (S.unipotentCovolume ^ 2), ofReal_mul (sq_nonneg _)]
 
 end New.BesselSeriesData

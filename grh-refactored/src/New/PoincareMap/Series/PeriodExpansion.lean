@@ -21,8 +21,8 @@ sum, because `[R] / J'` is the disjoint union of the `U_c \ R(F_∞)`.
 Notions from other files:
 * `S.MatchesGradedSpace V l kw Y η fitScale fitChange`: the space `V` with the grading `Y` and the central element `η` fits the
   filling data `S`; it identifies the adelic group of `V` with that of `S`.
-* `h.poincareSeries φ`: the series `g ↦ ∑_a φ_a ∑_{γ ∈ G(F)} h.cutBessel a (γ g)`, where `a` runs
-  over the pairs `(c, i)` of a class and a coordinate, and `h.cutBessel (c, i)` is `β_c` times the
+* `h.poincareSeries φ`: the series `g ↦ ∑_a φ_a ∑_{γ ∈ G(F)} h.classSupportedBesselCoord a (γ g)`, where `a` runs
+  over the pairs `(c, i)` of a class and a coordinate, and `h.classSupportedBesselCoord (c, i)` is `β_c` times the
   `i`-th coordinate of the Bessel function on `G(F_∞) × h_c J` and zero elsewhere.
 * `Y.besselGroup`, `Y.unipotent`, `Y.inclX`: the group `R(𝔸)`, its unipotent radical and the
   inclusion of `H(𝔸)`, the unitary group of the form on the part `𝔰.κ` of the basis;
@@ -246,8 +246,9 @@ lemma tsum_classCutoff_realHomeomorph [WeilData E]
     exact h.realHomeomorph_mul (h.ratEquiv u) (x, 1)
   simp only [h_inf, tsum_classCutoff_eq_one]
 
-/-- The finite translation of the class point by the class unipotent element. -/
-noncomputable def classPointCorrection
+/-- Conjugate the finite component of the class unipotent element by the class point,
+using `h_c⁻¹ u_f h_c`. The name `classPointCorrection` referred to this change of coordinates. -/
+noncomputable def classPointConjFinite
     (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {c : S.Classes}
     (u : S.classUnipotent c) : Y.besselFin :=
   ⟨(h.classPoint c)⁻¹ * ((h.ratEquiv u : New.G E ε).2 * h.classPoint c),
@@ -257,14 +258,14 @@ noncomputable def classPointCorrection
 
 /-- An element `u` of `U_c` moves `(x, h_c)` to `(u_∞ x, h_c)` up to the right factor
 `h_c⁻¹ u_fin h_c` in the principal level. -/
-lemma classPointCorrection_spec (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {c : S.Classes}
+lemma classPointConjFinite_spec (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {c : S.Classes}
     (u : S.classUnipotent c) :
-    (h.classPointCorrection u : Gf E 𝔰.BesselIndex) ∈ S.stdPrincipalLevel ∧
+    (h.classPointConjFinite u : Gf E 𝔰.BesselIndex) ∈ S.stdPrincipalLevel ∧
       ∀ x : GInf E ε, (h.ratEquiv u : New.G E ε) * (x, h.classPoint c) =
         (h.classUnipotentToReal c u * x, h.classPoint c) *
-          (1, (h.classPointCorrection u : Gf E 𝔰.BesselIndex)) := by
+          (1, (h.classPointConjFinite u : Gf E 𝔰.BesselIndex)) := by
   obtain ⟨-, hu_level⟩ := mem_inf.mp u.2
-  refine ⟨?_, fun x ↦ by simp [classPointCorrection, classUnipotentToReal, Prod.mul_def]⟩
+  refine ⟨?_, fun x ↦ by simp [classPointConjFinite, classUnipotentToReal, Prod.mul_def]⟩
   change (h.classPoint c)⁻¹ * ((h.ratEquiv u : New.G E ε).2 * h.classPoint c) ∈ S.stdPrincipalLevel
   rw [inv_classPoint_mul_mem_iff, map_mul, finiteEquiv_eq_conj_adelicToFin, adelicEquiv_ratEquiv]
   simpa [classPoint, ratToFin, mul_assoc] using hu_level
@@ -351,8 +352,8 @@ lemma integral_classCutoff_integral_mul [WeilData E]
   have hy_cont : Continuous y := hy.continuous
   have hF_inv (u : S.classUnipotent c) (s : Y.besselReal) (x : GInf E ε) :
       F (h.classUnipotentToReal c u * s, h.classUnipotentToReal c u * x) = F (s, x) := by
-    let k := h.classPointCorrection u
-    obtain ⟨hk, h_eq⟩ := h.classPointCorrection_spec u
+    let k := h.classPointConjFinite u
+    obtain ⟨hk, h_eq⟩ := h.classPointConjFinite_spec u
     have hy_inv : y (h.classUnipotentToReal c u * x, h.classPoint c) = y (x, h.classPoint c) := by
       rw [← hy_level k hk, ← h_eq, hy.rat_mul _ (h.ratEquiv u).2]
     simp [F, hW_inv, hy_inv, mul_assoc]
@@ -386,22 +387,24 @@ lemma adelicToFin_adelicEquiv_mem_besselU
     (hu : u ∈ Y.unipotent) : S.adelicToFin (h.adelicEquiv u) ∈ besselU :=
   toLatticeBasis_mem_besselU.mpr ((h.mem_unipotent_iff_mem_besselU.mp hu).map_mem_agreeWithOneOn _)
 
-/-- Suppose `V` fits `S` (`h`). Let `k` be a point of `Y.besselFin` that lies in the principal level
-`S.stdPrincipalLevel`. Then `(1, k) = u * Y.inclX (1, a)` for some `a` in the level `S.sourceLevel`
-and some `u` in the unipotent subgroup `Y.unipotent` of the grading with `h.besselChar u = 1`. -/
-noncomputable def principalLeviFactor {k : Gf E 𝔰.BesselIndex} (hk : k ∈ Y.besselFin) : Gf E 𝔰.κ :=
+/-- The finite component of the Levi projection of `(1, k)`.
+The name `principalLeviFactor` referred to the principal-level application in
+`principalLevelFactors_spec`. -/
+noncomputable def finiteLeviFactor {k : Gf E 𝔰.BesselIndex} (hk : k ∈ Y.besselFin) : Gf E 𝔰.κ :=
   (Y.leviPart ⟨(1, k), hk⟩).2
 
-/-- Unipotent part of the decomposition from `exists_eq_unipotent_mul_inclX`. -/
-noncomputable def principalUnipotentFactor {k : Gf E 𝔰.BesselIndex} (hk : k ∈ Y.besselFin) : New.G E ε :=
-  (1, k * (Y.inclXFin (principalLeviFactor hk))⁻¹)
+/-- Remove the Levi factor of `k` on the right and adjoin the real identity.
+The name `principalUnipotentFactor` referred to the principal-level application in
+`principalLevelFactors_spec`. -/
+noncomputable def finiteUnipotentFactor {k : Gf E 𝔰.BesselIndex} (hk : k ∈ Y.besselFin) : New.G E ε :=
+  (1, k * (Y.inclXFin (finiteLeviFactor hk))⁻¹)
 
 /-- Component identities from `exists_eq_unipotent_mul_inclX`. -/
 lemma principalLevelFactors_spec
     (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) [S.HasLevelAndSizeBounds]
     {k : Gf E 𝔰.BesselIndex} (hk : k ∈ Y.besselFin) (hk_level : k ∈ S.stdPrincipalLevel) :
-    let a := principalLeviFactor hk
-    let u := principalUnipotentFactor hk
+    let a := finiteLeviFactor hk
+    let u := finiteUnipotentFactor hk
     u ∈ Y.unipotent ∧ a ∈ S.sourceLevel ∧
       h.besselChar u = 1 ∧ ((1, k) : New.G E ε) = u * Y.inclX (1, a) := by
   -- Take the finite parts of the two factors of `(1, k)` in `R = U ⋊ H`.
@@ -451,8 +454,8 @@ lemma sourceFn_mul_of_mem_stdPrincipalLevel [WeilData E]
     Y.sourceFn t (algFormRep kw 0 η ψ.1) (r * Y.besselProdEquiv (1, k)) =
       Y.sourceFn t (algFormRep kw 0 η ψ.1) r := by
   have spec := h.principalLevelFactors_spec k.2 hk
-  set a := principalLeviFactor k.2
-  set u := principalUnipotentFactor k.2
+  set a := finiteLeviFactor k.2
+  set u := finiteUnipotentFactor k.2
   obtain ⟨hu, ha, h_char, h_eq⟩ := spec
   let u' : Y.besselGroup := ⟨u, Y.unipotent_le_besselGroup hu⟩
   have h_split : Y.besselProdEquiv (1, k) = u' * ⟨_, Y.inclX_mem_besselGroup (1, a)⟩ :=
@@ -575,8 +578,8 @@ lemma isCutoff_sum_classWeight
     exact ⟨rfl, u, Subtype.ext (Subtype.ext hu)⟩
   have h_term (u : S.classUnipotent d) : h.classWeight d (ι u • r) =
       S.classCutoff d (h.realHomeomorph (h.classUnipotentToReal d u * (r : New.G E ε).1)) := by
-    let k := h.classPointCorrection u
-    obtain ⟨hk, h_eq⟩ := h.classPointCorrection_spec u
+    let k := h.classPointConjFinite u
+    obtain ⟨hk, h_eq⟩ := h.classPointConjFinite_spec u
     have h_fin : (h.ratEquiv u : New.G E ε).2 * h.classPoint d = h.classPoint d * k :=
       congrArg Prod.snd (h_eq 1)
     have h_mem : (h.classPoint d)⁻¹ * ((h.ratEquiv u : New.G E ε).2 * (r : New.G E ε).2) ∈

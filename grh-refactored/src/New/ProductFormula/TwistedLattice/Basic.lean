@@ -4,10 +4,9 @@ public import New.ProductFormula.PrimePadicIso
 public import Lib.General.MatrixMinors.GramDeterminant
 
 /-!
-# Twisted lattices and integral vectors
+# Twisted lattices
 
-Each twist gives a linear lift. Vectors are integral at a place if they belong to the inverse images
-of the integral modules of all allowed twists.
+Each twist gives a linear lift and an integral submodule of the lift space at each finite place.
 -/
 
 @[expose] public section
@@ -55,22 +54,6 @@ structure TwistedLattice (V T : Type) [AddCommGroup V] [Module ℂ V] [One T] wh
 namespace TwistedLattice
 
 attribute [instance] normedAddCommGroup innerProductSpace fintypeCoord
-
-section IntegralVectors
-
-variable {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (L : TwistedLattice V T)
-
-/-- The vectors of `V` that are integral at `ι ∣ p`: those `y` for which `Θ_ξ y` is integral at `ι`
-for every twist `ξ` allowed at `p`. -/
-def integralVectors (ι : PrimePadicIso) : Submodule ι.integers V :=
-  ⨅ (ξ : T) (_ : L.IsAllowed ι.prime ξ),
-    (L.lattice ξ ι).comap ((L.lift ξ).restrictScalars ι.integers)
-
-lemma mem_integralVectors {L : TwistedLattice V T} {ι : PrimePadicIso} {y : V} :
-    y ∈ L.integralVectors ι ↔ ∀ ξ : T, L.IsAllowed ι.prime ξ → L.lift ξ y ∈ L.lattice ξ ι := by
-  simp [integralVectors]
-
-end IntegralVectors
 
 end TwistedLattice
 

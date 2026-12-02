@@ -22,16 +22,17 @@ namespace New.Selmer
 
 open GaloisRep
 
-variable {P : Parameters} {D : Data P} {r n : Type} [Fintype r] [DecidableEq r] [Fintype n]
+variable {E r n : Type} [Field E] [CMType E]
+  [Fintype r] [DecidableEq r] [Fintype n]
 
 /-- Infinitely many places of `E` are split and are, with their conjugates, outside the places of
 the descent pair `O`. -/
-lemma frequently_isSplit_notMem_places (O : DescentPair D.E r n) :
-    ∃ᶠ w : FinPlace D.E in Filter.cofinite, w.IsSplit ∧ w ∉ O.places.conjClosure := by
+lemma frequently_isSplit_notMem_places (O : DescentPair E r n) :
+    ∃ᶠ w : FinPlace E in Filter.cofinite, w.IsSplit ∧ w ∉ O.places.conjClosure := by
   classical
-  -- Places of prime norm are split and infinite in number; finitely many lie in
-  -- `O.places.conjClosure`.
-  exact frequently_prime_q.mp ((eventually_notMem_star_notMem 1 O.places.toFinset).mono
-    fun w h_off h_prime ↦ ⟨isSplit_of_q_prime h_prime, by grind⟩)
+  refine frequently_prime_q.mp ?_
+  filter_upwards [(finite_prime_q_star_eq E).eventually_cofinite_notMem,
+    eventually_notMem_star_notMem 1 O.places.toFinset] with w h_split h_off h_prime
+  exact ⟨fun hw ↦ h_split ⟨h_prime, hw⟩, by grind⟩
 
 end New.Selmer

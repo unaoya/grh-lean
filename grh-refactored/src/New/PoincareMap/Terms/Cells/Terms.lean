@@ -27,14 +27,14 @@ algebraic integers.
 
 * `New.BesselSeriesData.CharsAgree`, `New.PairOccursAt`, `New.BesselSeriesData.HasCellRank`: the terms that respect
   the unipotent character, the vectors common to the two flags of a term, and its cell rank.
-* `New.BesselSeriesData.IsNear`: `γ` is near if some boxed point `y` (`New.BesselSeriesData.boxedPoints`) has `γ⁻¹ y`
-  boxed.
+* `New.BesselSeriesData.HasBoxOverlap`: the box `New.BesselSeriesData.boxedPoints` meets its
+  translate by `γ`.
 * `New.BesselSeriesData.map_termDisc_eq_norm`: a norm identity, which
   makes `S.termDisc γ` real and nonnegative at every infinite place. So `S.termDisc γ` is totally
   positive or zero (`New.BesselSeriesData.termDisc_pos_or_eq_zero`).
-* `New.BesselSeriesData.IsNear.norm_frameProducts_le`, `New.BesselSeriesData.IsNear.norm_map_leadingMinor_sq_le`: for
-  a near term, the Gram entries and the leading minors are bounded by powers of the size parameter
-  `S.b`.
+* `New.BesselSeriesData.HasBoxOverlap.norm_frameProducts_le` and
+  `New.BesselSeriesData.HasBoxOverlap.norm_map_leadingMinor_sq_le` bound the Gram entries and the
+  leading minors for a near term by powers of the size parameter `S.b`.
 
 Notions from other files:
 * `New.BesselSeriesData.G`: for a commutative ring R with involution, the unitary group over R of ϱ
@@ -143,9 +143,9 @@ the embeddings `Φ v` of `S.termDisc γ` = |D_{ϱ+1}|² − N²|D_ϱ|², where D
 order l of `S.frameProducts γ`. -/
 def termDiscNorm (γ : S.G E) : ℝ := ∏ v : InfinitePlace E, ‖Φ v (S.termDisc γ)‖
 
-/-- The rational element γ is near: there is an archimedean point y such that both y and γ⁻¹y
-lie in the set `New.BesselSeriesData.boxedPoints` of boxed points. -/
-def IsNear (γ : S.G E) : Prop :=
+/-- The archimedean box of `S` meets its translate by the rational element `γ`.
+The name `IsNear` referred to a term that joins two points of the box. -/
+def HasBoxOverlap (γ : S.G E) : Prop :=
   ∃ y ∈ S.boxedPoints, (S.ratToInf γ)⁻¹ * y ∈ S.boxedPoints
 
 /-- The finite character `New.BesselSeriesData.unipotentChar` takes the same value at u and at γ⁻¹uγ for
@@ -467,9 +467,9 @@ lemma frameGram_translateByClassReps :
 
 /-- If γ is near, that is, γ joins two boxed archimedean points, then so is u γ u' for rational u
 and u' in the group besselU0 of Bessel unipotent elements that fix the frame. -/
-lemma IsNear.mul_of_mem_besselU0 {u' : (S.ratMiddle E).G} (h_near : S.IsNear γ)
+lemma HasBoxOverlap.mul_of_mem_besselU0 {u' : (S.ratMiddle E).G} (h_near : S.HasBoxOverlap γ)
     (hu : u ∈ besselU0) (hu' : u' ∈ besselU0) :
-    S.IsNear (u * γ * u') := by
+    S.HasBoxOverlap (u * γ * u') := by
   -- if y witnesses that γ is near, then the image of u times y does so for u γ u'
   obtain ⟨y, hy, hy'⟩ := h_near
   refine ⟨S.ratToInf u * y,
@@ -546,13 +546,11 @@ lemma mul_sq_le_cube (S : BesselSeriesData E 𝔰) {C : ℕ} (hC : C ≤ 10 ^ 5)
   rw [pow_succ' _ 2]
   exact Nat.mul_le_mul_right _ (hC.trans (S.ten_pow_five_le_varrho.trans 𝔰.ϱ.le_succ))
 
-/-- Let the data be admissible, with size parameter `b = S.b`, and let `γ` be near: some archimedean
-point `y` has both `y` and `γ⁻¹ y` in `boxedPoints`. Then the products of the frame vectors with
-their images under `γ`, the entries of `S.frameProducts γ`, have absolute value at most
-`b ^ (134 n)`, `n = ϱ + 1`, at every infinite place `w`. -/
-lemma IsNear.norm_frameProducts_le [S.HasLevelAndSizeBounds] (w : InfinitePlace E)
-    (i j : Fin (𝔰.ϱ + 1)) (h_near : S.IsNear γ) :
-    ‖Φ w (S.frameProducts γ i j)‖ ≤ S.b ^ (134 * 𝔰.n) := by
+/-- The product of the two frame-box radii and the lattice level bounds each entry of the
+matrix of products of the standard frame with its image under a near term. -/
+lemma HasBoxOverlap.norm_frameProducts_le_level_mul_radius_sq [S.HasLevelAndSizeBounds] (w : InfinitePlace E)
+    (i j : Fin (𝔰.ϱ + 1)) (h_near : S.HasBoxOverlap γ) :
+    ‖Φ w (S.frameProducts γ i j)‖ ≤ S.N * S.frameBoxRadius ^ 2 := by
   obtain ⟨y, hy, hy'⟩ := h_near
   have h_box : ‖frameVector (y w) i‖ ≤ S.frameBoxRadius := mem_frameBox_of_mem_boxedPoints hy w i
   have h_box' : ‖frameVector (((S.ratToInf γ)⁻¹ * y) w) j‖ ≤ S.frameBoxRadius :=
@@ -565,25 +563,49 @@ lemma IsNear.norm_frameProducts_le [S.HasLevelAndSizeBounds] (w : InfinitePlace 
   have h_entry : |S.realM w| ^ (𝔰.ϱ - i + (𝔰.ϱ - j)) * ‖Φ w (S.frameProducts γ i j)‖ ≤
       S.N * ‖frameVector (y w) i‖ * ‖frameVector (((S.ratToInf γ)⁻¹ * y) w) j‖ := by
     simpa [field, ← pow_add] using norm_realFrameGram_le_mul (S.ratToInf γ w) (y w) i j
-  -- Both norms are at most `frameBoxRadius = b ^ (37 n)`, and `N ≤ b ^ (60 n)`.
-  grw [← one_le_abs_realM, one_pow, one_mul, h_box, frameBoxRadius, h_box', frameBoxRadius, N_le,
-    ← pow_add, ← pow_add] at h_entry
-  exact h_entry.trans_eq (by ring)
+  have h_radius : 0 ≤ S.frameBoxRadius := by
+    unfold frameBoxRadius
+    positivity
+  grw [← one_le_abs_realM, one_pow, one_mul, h_box, h_box'] at h_entry
+  simpa only [pow_two, mul_assoc] using h_entry
 
-/-- For admissible data with size parameter `b = S.b` and a near term `γ` (see `IsNear`), the
+/-- The lattice level contributes `60 n` to the exponent and each box radius contributes `37 n`. -/
+lemma level_mul_frameBoxRadius_sq_le [S.HasLevelAndSizeBounds] :
+    (S.N : ℝ) * S.frameBoxRadius ^ 2 ≤ S.b ^ (134 * 𝔰.n) := by
+  grw [N_le, frameBoxRadius, ← pow_mul, ← pow_add]
+  exact le_of_eq (by ring_nf)
+
+/-- Let the data be admissible, with size parameter `b = S.b`, and let `γ` be near: some archimedean
+point `y` has both `y` and `γ⁻¹ y` in `boxedPoints`. Then the products of the frame vectors with
+their images under `γ`, the entries of `S.frameProducts γ`, have absolute value at most
+`b ^ (134 n)`, `n = ϱ + 1`, at every infinite place `w`. -/
+lemma HasBoxOverlap.norm_frameProducts_le [S.HasLevelAndSizeBounds] (w : InfinitePlace E)
+    (i j : Fin (𝔰.ϱ + 1)) (h_near : S.HasBoxOverlap γ) :
+    ‖Φ w (S.frameProducts γ i j)‖ ≤ S.b ^ (134 * 𝔰.n) :=
+  (h_near.norm_frameProducts_le_level_mul_radius_sq w i j).trans level_mul_frameBoxRadius_sq_le
+
+/-- The determinant expansion has at most `l!` terms, each with `l` entries bounded by the
+lattice level times the square of the frame-box radius. -/
+lemma HasBoxOverlap.norm_map_leadingMinor_sq_le_factorial [S.HasLevelAndSizeBounds] (l : Fin (𝔰.ϱ + 1 + 1))
+    (w : InfinitePlace E) (h_near : S.HasBoxOverlap γ) :
+    ‖Φ w (leadingMinor (S.frameProducts γ) l)‖ ^ 2 ≤
+      ((l.val.factorial : ℝ) * (S.N * S.frameBoxRadius ^ 2) ^ l.val) ^ 2 := by
+  gcongr
+  grw [← place_apply, leadingMinor,
+    det_le (by bound [h_near.norm_frameProducts_le_level_mul_radius_sq w])]
+  simp [nsmul_eq_mul]
+
+/-- For admissible data with size parameter `b = S.b` and a near term `γ` (see `HasBoxOverlap`), the
 leading minors of the matrix `S.frameProducts γ` of products of the frame with its image under `γ`
 have squared absolute value at most `b ^ (270 n²)`, `n = ϱ + 1`, at every infinite place `w`. -/
-lemma IsNear.norm_map_leadingMinor_sq_le [S.HasLevelAndSizeBounds] (l : Fin (𝔰.ϱ + 1 + 1))
-    (w : InfinitePlace E) (h_near : S.IsNear γ) :
+lemma HasBoxOverlap.norm_map_leadingMinor_sq_le [S.HasLevelAndSizeBounds] (l : Fin (𝔰.ϱ + 1 + 1))
+    (w : InfinitePlace E) (h_near : S.HasBoxOverlap γ) :
     ‖Φ w (leadingMinor (S.frameProducts γ) l)‖ ^ 2 ≤ S.b ^ (270 * 𝔰.n ^ 2) := by
   have hb : 0 < S.b := b_pos
-  -- the minor is a sum of at most `l ^ l` products of `l` entries, each bounded by
-  -- `norm_frameProducts_le`
-  have h_det : ‖Φ w (leadingMinor (S.frameProducts γ) l)‖ ≤
-      (l : ℝ) ^ l.val * S.b ^ (134 * 𝔰.n * l.val) := by
-    grw [← place_apply, leadingMinor, det_le (by bound [h_near.norm_frameProducts_le w]),
-      Nat.factorial_le_pow]
-    simp [← pow_mul]
+  have h_det : ‖Φ w (leadingMinor (S.frameProducts γ) l)‖ ^ 2 ≤
+      ((l : ℝ) ^ l.val * S.b ^ (134 * 𝔰.n * l.val)) ^ 2 := by
+    refine (h_near.norm_map_leadingMinor_sq_le_factorial l w).trans ?_
+    grw [level_mul_frameBoxRadius_sq_le, Nat.factorial_le_pow, Nat.cast_pow, ← pow_mul]
   -- by `l ≤ ϱ + 1 ≤ b` the left side is at most a power of `b`; compare the exponents
   have hl : (l : ℝ) ≤ S.b := by grw [l.is_le, S.succ_le_b]
   have h_exponent : (l.val + 134 * 𝔰.n * l.val) * 2 ≤ 270 * 𝔰.n ^ 2 := by

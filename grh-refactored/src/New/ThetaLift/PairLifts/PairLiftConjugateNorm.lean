@@ -9,7 +9,7 @@ public import Lib.GLn.SchurModule.SchurOrthogonality
 /-!
 # Galois conjugates of the squared norm of a pair lift
 
-`New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize` estimates the
+`New.Data.CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq` estimates the
 absolute values of the conjugates under `Aut(ℂ/K)` of the squared norm of the lift for the trivial
 twist. A conjugate of the squared norm is a multiple of the squared norm of the lift for the
 conjugate character, and this is an `L`-value times explicit factors.
@@ -21,7 +21,7 @@ noncomputable section
 
 section AlgebraicPartConjugates
 
-open Real Fintype New Parameters LValueData
+open Real Fintype New Parameters LValueData NumberField Module
 
 /-- For `σ ∈ Aut(ℂ/K)` the map `star ∘ σ ∘ star` lies in `Aut(ℂ/K)`, and it permutes the infinite
 places of `P.E s`, the CM field of index `s` in the tower over `K`, as `σ` does (`placePerm`). -/
@@ -210,93 +210,92 @@ noncomputable def pairLiftLogError {E n : Type} [Field E] [CMType E] [WeilData E
     [Fintype n] [DecidableEq n] (Y : LValueData E n) (k : ℕ) : ℝ :=
   log (Fintype.card (WeylIndex n Y.descentPair.columnCount)) + log ‖Y.u1Char⁻¹.L Y.places k‖
 
+/-- The Euler-product bound for the logarithm of a Hecke (L)-value at the integer (k). -/
+def New.pairLiftEulerLogBound (E : Type) [Field E] [NumberField E] (k : ℕ) : ℝ :=
+  2 * (finrank ℚ E : ℝ) * (2 : ℝ) ^ (2 - (k : ℝ))
+
+/-- The partial (L)-value is nonzero for (k ge 2). Its logarithm bounds the error from below,
+and for a zero weight the Weyl dimension is one, giving the corresponding upper bound. -/
+lemma New.pairLiftLogError_spec {E n : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype n] [DecidableEq n] (Y : New.LValueData E n) {k : ℕ} (hk : 2 ≤ k) :
+    Y.u1Char⁻¹.L Y.places k ≠ 0 ∧
+      -pairLiftEulerLogBound E k ≤ pairLiftLogError Y k ∧
+        ((∀ τ : InfinitePlace E, Y.rowLength τ = 0) →
+          pairLiftLogError Y k ≤ pairLiftEulerLogBound E k) := by
+  let ℓ : ℂ := Y.u1Char⁻¹.L Y.places k
+  let d : ℕ := card (WeylIndex n Y.descentPair.columnCount)
+  have hd_pos : 0 < d := NeZero.pos _
+  obtain ⟨hℓ_ne : ℓ ≠ 0, h_log⟩ :=
+    eulerProd_ne_zero_and_abs_log_norm_le Y.hasWeight.inv.isHeckeOfType.norm_heckeCoeff_le
+      (σ := (k : ℝ)) (by exact_mod_cast hk) le_rfl
+  obtain ⟨h_log_ge, h_log_le⟩ :
+      -pairLiftEulerLogBound E k ≤ log ‖ℓ‖ ∧ log ‖ℓ‖ ≤ pairLiftEulerLogBound E k :=
+    abs_le.1 h_log
+  refine ⟨hℓ_ne, ?_, fun h_zero ↦ ?_⟩
+  · change -pairLiftEulerLogBound E k ≤ log d + log ‖ℓ‖
+    linarith [log_natCast_nonneg d]
+  · have hd_le : d ≤ 1 := card_le_one_iff.2 fun _ _ ↦
+      linearIndependent_nablaBasis (R := ℂ).injective (by simp [Exchange.nablaBasis_eq_one, h_zero])
+    change log d + log ‖ℓ‖ ≤ _
+    simpa [hd_le.antisymm hd_pos] using h_log_le
+
 /-- The volume factor in the squared norm of an unnormalized pair lift from `U(1)` to `U(n)`.
 It is the product of the two quotient volumes on the standard spaces, divided by the Euler product
 of `placeSign` evaluated at `card n / 2`. -/
-noncomputable def New.Data.pairLiftVolumeFactor {P : Parameters} (D : Data P)
+noncomputable def New.pairLiftVolumeFactor (E : Type) [Field E] [CMType E]
     (n : Type) [Fintype n] [DecidableEq n] : ℂ :=
-  (stdSpace D.E n).quotMeasure.real ⊤ * (stdSpace D.E Unit).quotMeasure.real ⊤ /
-    eulerProd (K := D.E) placeSign (card n / 2 : ℕ)
+  (stdSpace E n).quotMeasure.real ⊤ * (stdSpace E Unit).quotMeasure.real ⊤ /
+    eulerProd (K := E) placeSign (card n / 2 : ℕ)
 
 /-- The constant term in the logarithm of the squared norm of the pair lift. -/
-noncomputable def New.Data.pairLiftLogConstant {P : Parameters} (D : Data P)
-    (n : Type) [Fintype n] [DecidableEq n] (S : LevelPlaces D.E) : ℝ :=
-  log ‖D.pairLiftVolumeFactor n‖ + log (∏ i : S.ChosenIndex, ((S.chosenPlace i).q - 1) : ℕ)
+noncomputable def New.pairLiftLogConstant {E : Type} [Field E] [CMType E]
+    (n : Type) [Fintype n] [DecidableEq n] (S : LevelPlaces E) : ℝ :=
+  log ‖pairLiftVolumeFactor E n‖ + log (∏ i : S.ChosenIndex, ((S.chosenPlace i).q - 1) : ℕ)
 
-/-- The squared norm of an untwisted pair lift of rank `2 * k` with `2 ≤ k` is nonzero.
-Its logarithm is the constant term for the rank and level places, plus the error
-`pairLiftLogError` and the sum of the logarithms of the row-length factorials. The error
-is at least `-4 * D.f` and at most `4 * D.f` when every row length is zero. -/
-lemma New.Data.pairLiftLogConstant_spec {P : Parameters} (D : Data P) (n : Type)
-    [Fintype n] [DecidableEq n] (S : LevelPlaces D.E) (hS : IsEmpty S.TwistIndex) :
-    ∀ (Y : LValueData D.E n) (k : ℕ), Y.toLevelPlaces = S → card n = 2 * k → 2 ≤ k →
+/-- The squared norm of a pair lift of rank `2 * k` with `2 ≤ k` and no twist places is nonzero.
+Its logarithm is the constant for the rank and level places, plus the Weyl and (L)-value error
+and the sum of the logarithms of the row-length factorials. -/
+lemma New.pairLiftLogConstant_spec {E : Type} [Field E] [CMType E] [WeilData E] (n : Type)
+    [Fintype n] [DecidableEq n] (S : LevelPlaces E) (hS : IsEmpty S.TwistIndex) :
+    ∀ (Y : LValueData E n) (k : ℕ), Y.toLevelPlaces = S → card n = 2 * k → 2 ≤ k →
       inner ℂ Y.pairLift Y.pairLift ≠ 0 ∧
-      -(4 * D.f) ≤ pairLiftLogError Y k ∧
-        ((∀ τ : D.Φ, Y.rowLength τ = 0) → pairLiftLogError Y k ≤ 4 * D.f) ∧
         log ‖inner ℂ Y.pairLift Y.pairLift‖ =
-          D.pairLiftLogConstant n S + pairLiftLogError Y k + ∑ τ : D.Φ, log (Y.rowLength τ).factorial := by
-  -- In `LValueData.inner_pairLift_self_eq_L` the factors `C` and `unitsCard` depend on `n` and
-  -- `S` only, and `r` is the logarithm of the dimension `d` times the `L`-value `ℓ`.
-  let C : ℂ :=
-    (stdSpace D.E n).quotMeasure.real ⊤ * (stdSpace D.E Unit).quotMeasure.real ⊤ /
-      eulerProd (K := D.E) placeSign (card n / 2 : ℕ)
+          pairLiftLogConstant n S + pairLiftLogError Y k +
+            ∑ τ : InfinitePlace E, log (Y.rowLength τ).factorial := by
+  let C := pairLiftVolumeFactor E n
   let unitsCard : ℕ := ∏ i : S.ChosenIndex, ((S.chosenPlace i).q - 1)
-  unfold pairLiftLogConstant pairLiftVolumeFactor
   rintro Y k rfl h_card hk
   let ℓ : ℂ := Y.u1Char⁻¹.L Y.places k
   let d : ℕ := card (WeylIndex n Y.descentPair.columnCount)
   have h_unitsCard_pos : 0 < unitsCard := by simp [unitsCard]
   have hd_pos : 0 < d := NeZero.pos _
+  have hℓ_ne : ℓ ≠ 0 := (pairLiftLogError_spec Y hk).1
   obtain ⟨hC_ne, h_inner⟩ : C ≠ 0 ∧ inner ℂ Y.pairLift Y.pairLift =
       C * unitsCard * hookNumber Y.descentPair.columnCount (rankAt fun _ ↦ n) * d * ℓ *
         (∏ i : Y.TwistIndex, (Y.twistPlace i).q : ℕ) ^ (card n - 1) :=
     Y.inner_pairLift_self_eq_L h_card.symm hk
-  -- The `L`-value is taken at `k ≥ 2`, where the Euler product is bounded.
-  obtain ⟨hℓ_ne : ℓ ≠ 0, h_log⟩ :=
-    eulerProd_ne_zero_and_abs_log_norm_le Y.hasWeight.inv.isHeckeOfType.norm_heckeCoeff_le le_rfl
-      (mod_cast hk : (2 : ℝ) ≤ k)
-  obtain ⟨h_log_ge, h_log_le⟩ : -(4 * D.f) ≤ log ‖ℓ‖ ∧ log ‖ℓ‖ ≤ 4 * D.f :=
-    abs_le.1 <| h_log.trans_eq <| by
-      norm_num [finrank_eq_two_mul_card_infinitePlace, ← mul_assoc]
   have h_norm : ‖inner ℂ Y.pairLift Y.pairLift‖ =
-      ‖C‖ * unitsCard * (∏ τ : D.Φ, (Y.rowLength τ).factorial : ℝ) * d * ‖ℓ‖ := by
+      ‖C‖ * unitsCard * (∏ τ : InfinitePlace E, (Y.rowLength τ).factorial : ℝ) * d * ‖ℓ‖ := by
     rw [h_inner, hookNumber_eq_prod_factorial, prod_empty fun i ↦ (Y.twistPlace i).q]
     simp
-  refine ⟨norm_pos_iff.1 (by rw [h_norm]; positivity),
-    by change -(4 * D.f) ≤ log d + log ‖ℓ‖; linarith [log_natCast_nonneg d], fun h_zero ↦ ?_, ?_⟩
-  · -- In degree zero all basis polynomials are `1`, so the weight has dimension one.
-    have hd_le : d ≤ 1 := card_le_one_iff.2 fun _ _ ↦
-      linearIndependent_nablaBasis (R := ℂ).injective (by simp [Exchange.nablaBasis_eq_one, h_zero])
-    change log d + log ‖ℓ‖ ≤ _
-    simpa [hd_le.antisymm hd_pos] using h_log_le
-  · change log _ = _ + (log d + log ‖ℓ‖) + _
-    rw [h_norm, ← log_prod (fun _ _ ↦ by positivity)]
-    simp (disch := positivity) only [log_mul]
-    ring
+  refine ⟨norm_pos_iff.1 (by rw [h_norm]; positivity), ?_⟩
+  change log _ = (log ‖C‖ + log unitsCard) + (log d + log ‖ℓ‖) + _
+  rw [h_norm, ← log_prod (fun _ _ ↦ by positivity)]
+  simp (disch := positivity) only [log_mul]
+  ring
 
-/-- Size of the conjugates of `‖φ‖²`, where `φ = normalizedPairLift H .one` is the normalised theta lift to
-the definite `U(n)` of the character `ν` of a pair `p = (ν, z)`, without twist. Let `K P = ℚ(i√d)`
-be the imaginary quadratic field of the parameters. For `σ ∈ Aut(ℂ/K)` there is a constant `c` such
-that for every critical pair `p` with `card n = 2 z ≥ 4` and `ν` of weight `-p.negWeight`,
-the error `r = pairLiftLogError ((lValueData H .one).conj σ) p.z` satisfies (a) `-4 f ≤ r`,
-(b) `r ≤ 4 f` if `p.negWeight τ = z` for all `τ` (`HasEmptyRow`), and
-(c) `log ‖σ ‖φ‖²‖ = c + r + ∑ τ, jetSize (p.negWeight τ - z)`. Here
-`jetSize j = log j! + j log (M / Ω)` with `M = D.M` and `Ω = P.bigOmega D.towerExp`, and `f` is the
-number of infinite places `τ`. -/
-lemma New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize
-    {P : Parameters} (D : Data P) (n : Type)
+/-- The additive term common to the logarithms for one embedding, rank and level. -/
+private lemma New.Data.CriticalPair.exists_common_log_norm_term {P : Parameters} (D : Data P) (n : Type)
     [Fintype n] [DecidableEq n] (σ : Gal(ℂ/K P)) :
     ∃ c : ℝ, ∀ (p : D.CriticalPair) (H : p.HasLiftRank n),
-      let r := pairLiftLogError ((lValueData H TameChar.one).conj σ) p.z;
-      -(4 * D.f) ≤ r ∧
-      (p.HasEmptyRow n → r ≤ 4 * D.f) ∧
-      log ‖σ (‖normalizedPairLift H TameChar.one‖ ^ 2)‖ = c + r + ∑ τ : D.Φ,
-        D.jetSize (p.negWeight τ - p.z) := by
+      log ‖σ (‖normalizedPairLift H TameChar.one‖ ^ 2)‖ =
+        c + pairLiftLogError ((lValueData H TameChar.one).conj σ) p.z +
+          ∑ τ : D.Φ, D.jetSize (p.negWeight τ - p.z) := by
   -- `‖φ‖²` is an explicit multiple of `⟪A, A⟫`, whose conjugate is a multiple of the squared norm
   -- of the lift for conjugate data `Y`.
   obtain ⟨a, ha_pos : 0 < a, h_conj⟩ := exists_norm_map_inner_jetScaledPairLift_eq_mul D n σ
-  let c := D.pairLiftLogConstant n (D.levelPlaces .one)
-  have h_size := D.pairLiftLogConstant_spec n (D.levelPlaces .one) ⟨nofun⟩
+  let c := pairLiftLogConstant n (D.levelPlaces .one)
+  have h_size := pairLiftLogConstant_spec n (D.levelPlaces .one) ⟨nofun⟩
   let vacuumFactor : ℝ := ‖σ (‖P.vacuumScale D.towerExp ^ card n‖ ^ 2 : ℝ)‖
   have h_vacuumFactor_pos : 0 < vacuumFactor := by simp [vacuumFactor]
   refine ⟨log vacuumFactor + log a + c, fun p H ↦ ?_⟩
@@ -308,13 +307,9 @@ lemma New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_ad
   have h_inner : ‖σ (inner ℂ X.jetScaledPairLift X.jetScaledPairLift)‖ =
       (√(P.bigOmega D.towerExp))⁻¹ ^ (2 * p.rowLengthSum) * a * N := h_conj p H
   let r := pairLiftLogError Y p.z
-  obtain ⟨h_ne, hr_ge : -(4 * D.f) ≤ r, hr_le : (∀ τ : D.Φ, Y.rowLength τ = 0) → r ≤ 4 * D.f,
-    h_log : log N = c + r + ∑ τ : D.Φ, log (Y.rowLength τ).factorial⟩ :=
+  obtain ⟨h_ne, h_log : log N = c + r + ∑ τ : D.Φ, log (Y.rowLength τ).factorial⟩ :=
     h_size Y p.z rfl H.1 H.2
   have hN_pos : 0 < N := norm_pos_iff.2 h_ne
-  refine ⟨hr_ge, fun ⟨h_flat, _⟩ ↦ hr_le fun τ ↦ ?_, ?_⟩
-  · obtain ⟨τ, rfl⟩ := (placePerm D.towerExp σ).surjective τ
-    rw [h_deg, h_flat, Nat.sub_self]
   have h_norm : ‖σ (‖normalizedPairLift H .one‖ ^ 2)‖ =
       vacuumFactor * D.M ^ p.rowLengthSum *
         ((√(P.bigOmega D.towerExp))⁻¹ ^ (2 * p.rowLengthSum) * a * N) := by
@@ -333,6 +328,23 @@ lemma New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_ad
   rw [h_norm, h_jet]
   simp (disch := positivity) only [log_mul, log_pow, log_inv, log_sqrt, h_log, h_fact]
   push_cast
+  ring
+
+/-- The logarithmic difference of normalized untwisted lifts of the same rank. The common
+rank-dependent term in `exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`
+cancels in the difference. -/
+lemma New.Data.CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq
+    {P : Parameters} (D : Data P) (n : Type)
+    [Fintype n] [DecidableEq n] (σ : Gal(ℂ/K P)) (p q : D.CriticalPair)
+    (hp : p.HasLiftRank n) (hq : q.HasLiftRank n) :
+    log ‖σ (‖normalizedPairLift hp TameChar.one‖ ^ 2)‖ -
+        log ‖σ (‖normalizedPairLift hq TameChar.one‖ ^ 2)‖ =
+      (pairLiftLogError ((lValueData hp TameChar.one).conj σ) p.z -
+        pairLiftLogError ((lValueData hq TameChar.one).conj σ) q.z) +
+      ((∑ τ : D.Φ, D.jetSize (p.negWeight τ - p.z)) -
+        ∑ τ : D.Φ, D.jetSize (q.negWeight τ - q.z)) := by
+  obtain ⟨c, h⟩ := exists_common_log_norm_term D n σ
+  rw [h p hp, h q hq]
   ring
 
 end AlgebraicPartConjugates

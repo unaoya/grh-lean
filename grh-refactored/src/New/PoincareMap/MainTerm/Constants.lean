@@ -62,13 +62,13 @@ lemma one_add_pow_six_mul_add_pow_ten_le_one_add_pow_four {u : ℝ} (hu : 0 ≤ 
     _ ≤ 1 + u ^ 4 := by linarith
 
 /-- Assume `S.HasLevelAndSizeBounds` and `𝔰.k = kPred + 1`. The product of the Poisson summation constants
-`S.poissonConst i` over `i < 𝔰.n` is `S.normalizingConst kPred ^ 2` times
+`S.poissonConst i` over `i < 𝔰.n` is `S.frameScaleProductOverBesselCard kPred ^ 2` times
 `volÔ E ^ 𝔰.n (dim / Λ) ^ 2 / c_G ^ f`, where `dim = Fintype.card S.BesselCoord` is the number of
 Bessel coordinates, `Λ = S.frameScaleProd`, `c_G = 𝔰.openCellConst` and `f` is the number of
 infinite places. -/
 lemma prod_poissonConst_eq [S.HasLevelAndSizeBounds] {kPred : ℕ} (hk : 𝔰.k = kPred + 1) :
     ∏ i ∈ Finset.range 𝔰.n, S.poissonConst i =
-      S.normalizingConst kPred ^ 2 *
+      S.frameScaleProductOverBesselCard kPred ^ 2 *
         (volÔ E ^ 𝔰.n * (Fintype.card S.BesselCoord / S.frameScaleProd) ^ 2 /
           𝔰.openCellConst ^ Core.numInfPlaces E) := by
   have h_scale (v : NumberField.InfinitePlace E) (a : ℕ) : S.frameScaleSq v a ≠ 0 :=
@@ -82,7 +82,7 @@ lemma prod_poissonConst_eq [S.HasLevelAndSizeBounds] {kPred : ℕ} (hk : 𝔰.k 
     rw [Finset.prod_comm (s := univ) (t := univ) (f := fun (a : Fin 𝔰.n) v ↦ S.frameScaleSq v a)]
     simp only [frameScaleProd, hk, ← prod_mul_distrib, ← pow_succ, Fin.val_rev, Nat.succ_sub_succ,
       add_right_comm kPred 1]
-  simp only [poissonConst, normalizingConst, prod_range, prod_div_distrib, prod_const, card_univ,
+  simp only [poissonConst, frameScaleProductOverBesselCard, prod_range, prod_div_distrib, prod_const, card_univ,
     card_range, prod_mul_distrib, prod_pow, h_prod, div_pow, mul_pow, ← pow_mul, mul_comm _ 2]
   rw [pow_mul √𝔰.openCellConst, sq_sqrt 𝔰.openCellConst_pos.le]
   field [prod_eq_zero_iff, h_scale]
@@ -95,13 +95,13 @@ coordinates. The left side has three factors: the constant `scaledSiegelConst` o
 quotient `vol(Ô) ^ n (dim / Λ)² / c_G ^ f` of the constants of Poisson summation by the squared
 normalising constant, where `Λ = frameScaleProd` is a product of powers of the squared scales of the
 frame vectors and `c_G = openCellConst = vol U(k)² / (vol U(k + 2ϱ + 1) vol U(k - 1))`; and
-`decayConst`, the product over the infinite places `v` of a volume ratio of the shape times
+`archimedeanDecayFactor`, the product over the infinite places `v` of a volume ratio of the shape times
 `(|κ_v| ^ (2ϱ + 1) / (M N)) ^ (k - n⁷)` with `κ_v = S.realM v`. It is at most `b ^ (n⁹ f)` times
 `dim * identitySecondMoment * unipotentCovolume²`. Here `identitySecondMoment` is the order of the
 reduction of the Bessel subgroup times the number of classes times `dim`. -/
-lemma scaledSiegelConst_mul_decayConst_le [S.HasLevelAndSizeBounds] :
+lemma scaledSiegelConst_mul_archimedeanDecayFactor_le [S.HasLevelAndSizeBounds] :
     S.scaledSiegelConst * (volÔ E ^ 𝔰.n * (Fintype.card S.BesselCoord / S.frameScaleProd) ^ 2 /
-        𝔰.openCellConst ^ Core.numInfPlaces E) * S.decayConst ≤
+        𝔰.openCellConst ^ Core.numInfPlaces E) * S.archimedeanDecayFactor ≤
       S.b ^ (𝔰.n ^ 9 * Core.numInfPlaces E) *
         (Fintype.card S.BesselCoord * S.identitySecondMoment * S.unipotentCovolume ^ 2) := by
   -- Apart from the common factor `c`, both sides are `f`-th powers, of `A` and of `b ^ n⁹ * B`.
@@ -131,9 +131,9 @@ lemma scaledSiegelConst_mul_decayConst_le [S.HasLevelAndSizeBounds] :
   have h_vol : (volÔ E : ℝ) = (2 / s ^ 2) ^ Core.numInfPlaces E := by
     rw [volÔ_eq, hs_sq, ← inv_pow, inv_div]
   have h_left : S.scaledSiegelConst * (volÔ E ^ 𝔰.n * (card S.BesselCoord / S.frameScaleProd) ^ 2 /
-      𝔰.openCellConst ^ Core.numInfPlaces E) * S.decayConst = c * A ^ Core.numInfPlaces E := by
+      𝔰.openCellConst ^ Core.numInfPlaces E) * S.archimedeanDecayFactor = c * A ^ Core.numInfPlaces E := by
     rw [scaledSiegelConst, unipotentOrder, Nat.cast_pow]
-    simp only [siegelConst, decayConst, show 𝔰.k - 𝔰.n ^ 7 = K by lia, prod_mul_distrib, prod_pow,
+    simp only [siegelConst, archimedeanDecayFactor, show 𝔰.k - 𝔰.n ^ 7 = K by lia, prod_mul_distrib, prod_pow,
       prod_div_distrib, prod_const, card_univ, h_kappa, h_disc, h_vol, A, c, x, D, mul_pow, div_pow]
     ring
   have h_right : card S.BesselCoord * S.identitySecondMoment * S.unipotentCovolume ^ 2 =
@@ -183,10 +183,11 @@ of places at which vectors are fixed be at most `f`, the number of infinite plac
 (1 + b⁻¹⁰) / deg v) * m + ε)`. Here `poissonConst i`, the constant of Poisson summation in entry
 `i`, is vol(Ô) over the Jacobian of the scaling at the infinite places; `deg v` is the degree of the
 Bessel system at `v`; `m` bounds the mass at the finite places; and
-`ε = b^(2403 𝔰.n⁹ f) * decayConst` is the error, `decayConst` being the product of the constants in
+`ε = b^(2403 𝔰.n⁹ f) * archimedeanDecayFactor` is the error factor. Here
+`archimedeanDecayFactor` is the product of the constants in
 the decay at the infinite places. For `m = (1 + b⁻⁶) / b^(6 𝔰.k numSieved)`, this bound times the
 constant `(1 + b⁻⁶) * scaledSiegelConst` of Siegel's step is at most `r² (1 + b⁻⁴) b^(-6 𝔰.k
-numSieved) * mainSecondMoment * unipotentCovolume²`, where `r = S.normalizingConst kPred` and
+numSieved) * mainSecondMoment * unipotentCovolume²`, where `r = S.frameScaleProductOverBesselCard kPred` and
 `mainSecondMoment = sourceDim² / ((∏ v, deg v) * mass)`, with the mass of the genus of the standard
 Hermitian lattice of rank `𝔰.r`. -/
 lemma sieve_constant_le [S.HasLevelAndSizeBounds] {kPred numSieved : ℕ} (hk : 𝔰.k = kPred + 1)
@@ -195,8 +196,8 @@ lemma sieve_constant_le [S.HasLevelAndSizeBounds] {kPred numSieved : ℕ} (hk : 
         ((∏ i ∈ Finset.range 𝔰.n, S.poissonConst i) *
           ((∏ v : NumberField.InfinitePlace E, (1 + S.b⁻¹ ^ 10) / (S.besselSystem v).deg) *
               ((1 + S.b⁻¹ ^ 6) / (S.b ^ (6 * 𝔰.k)) ^ numSieved) +
-            S.b ^ (2403 * 𝔰.n ^ 9 * Core.numInfPlaces E) * S.decayConst)) ≤
-      S.normalizingConst kPred ^ 2 *
+            S.b ^ (2403 * 𝔰.n ^ 9 * Core.numInfPlaces E) * S.archimedeanDecayFactor)) ≤
+      S.frameScaleProductOverBesselCard kPred ^ 2 *
         ((1 + (S.b ^ 4)⁻¹) * (S.b ^ (6 * 𝔰.k))⁻¹ ^ numSieved * S.mainSecondMoment *
           S.unipotentCovolume ^ 2) := by
   have hb : 1 ≤ S.b := S.one_le_b
@@ -206,7 +207,7 @@ lemma sieve_constant_le [S.HasLevelAndSizeBounds] {kPred numSieved : ℕ} (hk : 
   have h_cell : 0 < 𝔰.openCellConst := 𝔰.openCellConst_pos
   rw [prod_poissonConst_eq hk]
   set f : ℕ := Core.numInfPlaces E
-  set r : ℝ := S.normalizingConst kPred
+  set r : ℝ := S.frameScaleProductOverBesselCard kPred
   set w : ℝ := volÔ E ^ 𝔰.n * (card S.BesselCoord / S.frameScaleProd) ^ 2 / 𝔰.openCellConst ^ f
   set y : ℝ := (S.b ^ (6 * 𝔰.k))⁻¹ ^ numSieved * S.mainSecondMoment * S.unipotentCovolume ^ 2
   -- The masses: the constants make up the main second moment.
@@ -226,19 +227,19 @@ lemma sieve_constant_le [S.HasLevelAndSizeBounds] {kPred numSieved : ℕ} (hk : 
     simp only [y, f, inv_pow (S.b ^ (6 * 𝔰.k))]
     field_simp
   let decayFactor := S.b ^ (2403 * 𝔰.n ^ 9 * f) * S.b ^ (𝔰.n ^ 9 * f)
-  have h_error : S.scaledSiegelConst * w * (S.b ^ (2403 * 𝔰.n ^ 9 * f) * S.decayConst) ≤
+  have h_error : S.scaledSiegelConst * w * (S.b ^ (2403 * 𝔰.n ^ 9 * f) * S.archimedeanDecayFactor) ≤
       decayFactor * (card S.BesselCoord * S.identitySecondMoment * S.unipotentCovolume ^ 2) := by
     calc
-      _ = S.b ^ (2403 * 𝔰.n ^ 9 * f) * (S.scaledSiegelConst * w * S.decayConst) := by ring
+      _ = S.b ^ (2403 * 𝔰.n ^ 9 * f) * (S.scaledSiegelConst * w * S.archimedeanDecayFactor) := by ring
       _ ≤ S.b ^ (2403 * 𝔰.n ^ 9 * f) * (S.b ^ (𝔰.n ^ 9 * f) *
           (card S.BesselCoord * S.identitySecondMoment * S.unipotentCovolume ^ 2)) := by
-        grw [scaledSiegelConst_mul_decayConst_le]
+        grw [scaledSiegelConst_mul_archimedeanDecayFactor_le]
       _ = _ := by dsimp only [decayFactor]; ring
   calc
     _ = r ^ 2 * ((1 + S.b⁻¹ ^ 6) *
         (S.scaledSiegelConst * w * ((∏ v, (1 + S.b⁻¹ ^ 10) / (S.besselSystem v).deg) *
           ((1 + S.b⁻¹ ^ 6) / (S.b ^ (6 * 𝔰.k)) ^ numSieved)) +
-        S.scaledSiegelConst * w * (S.b ^ (2403 * 𝔰.n ^ 9 * f) * S.decayConst))) := by ring
+        S.scaledSiegelConst * w * (S.b ^ (2403 * 𝔰.n ^ 9 * f) * S.archimedeanDecayFactor))) := by ring
     _ ≤ r ^ 2 * ((1 + S.b⁻¹ ^ 6) *
         ((1 + S.b⁻¹ ^ 9) * (1 + S.b⁻¹ ^ 10) ^ f * (1 + S.b⁻¹ ^ 6) * y +
           decayFactor * (card S.BesselCoord * S.identitySecondMoment * S.unipotentCovolume ^ 2))) := by
@@ -273,13 +274,13 @@ lemma sieve_constant_le [S.HasLevelAndSizeBounds] {kPred numSieved : ℕ} (hk : 
     _ = _ := by ring
 
 /-- The square of the normalising constant is positive. -/
-lemma normalizingConst_sq_pos [S.HasLevelAndSizeBounds] (kPred : ℕ) :
-    0 < S.normalizingConst kPred ^ 2 := by
+lemma frameScaleProductOverBesselCard_sq_pos [S.HasLevelAndSizeBounds] (kPred : ℕ) :
+    0 < S.frameScaleProductOverBesselCard kPred ^ 2 := by
   have h_prod : 0 < ∏ v : NumberField.InfinitePlace E,
       √𝔰.openCellConst * ∏ a : Fin 𝔰.n, S.frameScaleSq v a ^ (kPred + 2 * a.rev) :=
     prod_pos fun v _ ↦ mul_pos (Real.sqrt_pos.2 𝔰.openCellConst_pos)
       (prod_pos fun a _ ↦ pow_pos (S.frameScaleSq_pos v a) _)
-  unfold normalizingConst
+  unfold frameScaleProductOverBesselCard
   positivity
 
 end New.BesselSeriesData

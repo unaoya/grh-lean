@@ -1,5 +1,6 @@
 module
 
+public import New.YoungDiagram.FiniteGL.Labels
 public import New.GoodTwists.LiftRepresentations.AttachedRepresentations
 public import New.GoodTwists.Auxiliary.PrimeSets
 
@@ -487,38 +488,32 @@ lemma IsLiftSetting.commonRootExponent_spec (hc : level.IsLiftSetting ranks ω O
       simp [commonRootExponent, h_card], h_y]
     exact hc.commonRootPower_of_eq_X_sub_one (h_order.orderOf_at_chosen _ (hc.chosenPlace_mem i)) h_card h_eq h_tamePart
 
-/-- Let `c` be a lift setting for the descent pair `O` and the twist `ϑ`. Let `R` be a rank `card r`
-representation of `Gal(Ω/E)` over `ℚ̄_p` of empty level whose inertia at each chosen
-place acts through the roots of `scaledTypePoly O c i` (`IsRepOfType`), these being the roots of
-`c i` times the element naming `O.tamePart⁻¹`. Let the place `A` of `Ω = ℚ̄` lie over
-`O.chosenPlace i` and not over `p`. There are `s` in inertia at `A` and an injective multiplicative
-map `τ` from the algebraic closure of the residue field to `ℚ̄_p` such that `R s` is killed by every
-polynomial that vanishes on the images of the roots of the scaled type polynomial, and one image
-`τ ξ`, a root of unity, is an eigenvalue of `R s`. -/
-lemma IsRepOfType.exists_inertia_isRoot_charpoly (hc : level.IsLiftSetting ranks ω O c L ψ) {R : GalRep p E r}
+/-- At a specified inertia element with tame exponent one, every polynomial vanishing
+on the images of the scaled type roots kills the representation. One of those images is
+an eigenvalue and has finite order. -/
+private lemma IsRepOfType.inertia_charpoly_of_tameExponent_one
+    (hc : level.IsLiftSetting ranks ω O c L ψ) {R : GalRep p E r}
     {k : ℕ} {J : (E →+* ℂ) → Multiset ℤ}
-    (hR : IsRepOfType (m := r) level.placesAboveLevel O k J (Selmer.scaledTypePoly O c) ∅ R) {i : O.ChosenIndex}
-    {A : ClosurePlace} (hA : IsPlaceOver A (O.chosenPlace i)) (h_val : A.valuation p = 1) :
-    ∃ (s : inertiaGroup Gal(Ω/E) A)
-      (τ : AlgebraicClosure (ResField (O.chosenPlace i)) →* PadicAlgCl p),
-      Function.Injective τ ∧
-      (∀ poly : (PadicAlgCl p)[X],
-        (∀ η ∈ (Selmer.scaledTypePoly O c i).aroots (AlgebraicClosure (ResField (O.chosenPlace i))),
-          poly.IsRoot (τ η)) → aeval (R s).val poly = 0) ∧
-      ∃ ξ ∈ (Selmer.scaledTypePoly O c i).aroots (AlgebraicClosure (ResField (O.chosenPlace i))),
-        (R s).val.charpoly.IsRoot (τ ξ) ∧ IsOfFinOrder (τ ξ) := by
-  -- `s` has tame exponent `1`, and `τ` is the faithful character followed by `ιℓ`
+    (hR : IsRepOfType (m := r) level.placesAboveLevel O k J (Selmer.scaledTypePoly O c) ∅ R)
+    {i : O.ChosenIndex} {A : ClosurePlace} (hA : IsPlaceOver A (O.chosenPlace i))
+    (h_val : A.valuation p = 1) {s : inertiaGroup Gal(Ω/E) A}
+    (hs : IsTameExponent (O.chosenPlace i) A (faithfulChar (ResField (O.chosenPlace i)))
+      (card r).factorial s.val 1) :
+    let K := AlgebraicClosure (ResField (O.chosenPlace i))
+    let τ := inertiaLabelCharacter (p := p) (faithfulChar (ResField (O.chosenPlace i)))
+    let Z := (Selmer.scaledTypePoly O c i).aroots K
+    (∀ poly : (PadicAlgCl p)[X], (∀ η ∈ Z, poly.IsRoot (τ η)) → aeval (R s).val poly = 0) ∧
+      ∃ ξ ∈ Z, (R s).val.charpoly.IsRoot (τ ξ) ∧ IsOfFinOrder (τ ξ) := by
   let K : Type := AlgebraicClosure (ResField (O.chosenPlace i))
   let T : MulChar K ℂ := faithfulChar _
-  let τ := inertiaLabelCharacter T
+  let τ := inertiaLabelCharacter (p := p) T
   let Z : Multiset K := (Selmer.scaledTypePoly O c i).aroots K
-  obtain ⟨⟨s, hs⟩, -⟩ := GaloisRep.exists_isTameExponent T hA (card r)
   have h_poly : PolyKillsAt R A s (Z.map fun ξ ↦ X - C (τ ξ)).prod := by
     simpa [τ, inertiaLabelCharacter] using hR.labelled hs
   have h_root (x : PadicAlgCl p) (hx : (Z.map fun ξ ↦ X - C (τ ξ)).prod.IsRoot x) :
       ∃ ξ ∈ Z, x = τ ξ := by
     simpa [eval_multiset_prod, sub_eq_zero] using hx
-  refine ⟨s, τ, ιℓ.injective.comp IsFaithfulMulChar.injective, fun poly hp_root ↦ ?_, ?_⟩
+  refine ⟨fun poly hp_root ↦ ?_, ?_⟩
   · have h_fin : IsFiniteTypeAt R A := (hR.local_conditions _ (by simp) hA).1
     refine h_fin.aeval_eq_zero_of_roots h_val s.prop h_poly poly fun x hx ↦ ?_
     obtain ⟨ξ, hξ, rfl⟩ := h_root x hx
@@ -530,28 +525,20 @@ lemma IsRepOfType.exists_inertia_isRoot_charpoly (hc : level.IsLiftSetting ranks
       (isOfFinOrder_iff_pow_eq_one.2 ⟨_, by simp [FinPlace.one_lt_q, NeZero.ne], h_pow⟩)⟩
 
 omit [CMType E] [PadicIso p] in
-/-- Let `A` be a place of `Ω = ℚ̄`, not over `p`, over the place `w` dividing `levelPrime l`, with
-residue field of order `q`. Let the representation `R` of rank `card r` have finite type at `A` and
-be trivial on the `N`-th powers of inertia, `N` a unit at `A`. Let `s` in inertia have
-`R (s ^ q ^ card r) = R s` and an eigenvalue `ζ`, a root of unity, whose conjugates `ζ ^ q ^ a`,
-`a < card r`, are pairwise incongruent. Then over all large coefficient rings the image of a lattice
-in `R` spans all matrices and has a scalar matrix at an element of cyclotomic character
-`levelPrime m ^ card r` for some `m`. -/
-lemma eventually_span_eq_top_and_exists_scalar_of_tame_pair {R : GalRep p E r} {l : Fin 2}
-    {levelPrime : Fin 2 → ℕ}
-    {w : FinPlace E} (hq : w.q = levelPrime l) {A : ClosurePlace}
-    (hA : IsPlaceOver A w) (h_val : A.valuation p = 1) (h_fin : IsFiniteTypeAt R A) {N : ℕ}
+/-- If the conjugate eigenvalues of the tame inertia element are pairwise separated by
+norm one, then the lattice matrices span all matrices. The specified Frobenius `φ`
+acts by a scalar after raising it to the rank `card r`. -/
+private lemma eventually_span_eq_top_and_scalar_frobenius_of_tame_pair {R : GalRep p E r}
+    {w : FinPlace E} {A : ClosurePlace} (hA : IsPlaceOver A w) {φ : Gal(Ω/E)} (hφ : IsFrob A w.q φ)
+    (h_val : A.valuation p = 1) (h_fin : IsFiniteTypeAt R A) {N : ℕ}
     (hN : A.valuation (N : Ω) = 1) (hRN : ∀ s ∈ inertiaGroup Gal(Ω/E) A, R (s ^ N) = 1)
     {s : inertiaGroup Gal(Ω/E) A} {ζ : PadicAlgCl p} (h_ord : IsOfFinOrder ζ)
     (h_eigen : (R s).val.charpoly.IsRoot ζ) (h_fix : R (s ^ w.q ^ card r) = R s)
     (h_dist : ∀ a < card r, ∀ b < card r, a ≠ b → ‖ζ ^ w.q ^ a - ζ ^ w.q ^ b‖ = 1) :
     ∀ᶠ 𝒪 : CoeffRing p in Filter.atTop, ∀ u : Gal(Ω/E) →* Matrix r r 𝒪,
       IsLatticeIn R u →
-      Submodule.span 𝒪 (Set.range u) = ⊤ ∧
-      ∃ (g : Gal(Ω/E)) (m : Fin 2) (α : ↑𝒪),
-        (cyclotomicChar Ω p g).val = levelPrime m ^ card r ∧ u g = α • 1 := by
-  -- conjugation by a Frobenius `φ` raises `R s` to the `q`-th power
-  obtain ⟨φ, hφ⟩ := hA.exists_isFrob Gal(Ω/E)
+      Submodule.span 𝒪 (Set.range u) = ⊤ ∧ ∃ α : ↑𝒪, u (φ ^ card r) = α • 1 := by
+  -- Conjugation by Frobenius raises the image of inertia to the `q`-th power.
   have h_frob : R s ^ w.q = R (φ * s * φ⁻¹) :=
     ((hA.tame_inertia R (h_fin.1 h_val) hN (by simpa using hRN) s).2 w.q φ hφ).symm
   filter_upwards [CoeffRing.eventually_mem h_ord.norm_eq_one.le] with 𝒪 h_mem u hu
@@ -559,8 +546,7 @@ lemma eventually_span_eq_top_and_exists_scalar_of_tame_pair {R : GalRep p E r} {
   obtain ⟨h_span, α, hα⟩ :=
     hu.span_range_eq_top_of_map_pow_eq_map_conj (ζ := ⟨ζ, h_mem⟩) (φ := φ⁻¹) h_frob h_dist
       h_eigen h_fix
-  refine ⟨h_span, φ ^ card r, l, α, ?_, by rwa [inv_inv] at hα⟩
-  simp [hφ.cyclotomicChar_eq p h_val, hq]
+  exact ⟨h_span, α, by rwa [inv_inv] at hα⟩
 
 /-- Let `c` be a lift setting for the descent pair `O` and the twist `ϑ`, and let
 `M = level.levelPrime 0 * level.levelPrime 1`. Let `R` be a representation of a type of rank `card r` and
@@ -603,8 +589,12 @@ lemma IsRepOfType.isMainSummandLike (hc : level.IsLiftSetting ranks ω O c L ψ)
     fun hw ↦ hl ((FinPlace.charP_quotient w hli).eq _ (FinPlace.charP_quotient w hw))
   have hwM : w ∈ level.placesAboveLevel := ⟨l, hli⟩
   have h_val : A.valuation p = 1 := hA.valuation_natCast_eq_one_iff.2 hwℓ
-  -- `τ ξ` is an eigenvalue of `R s`
-  obtain ⟨s, τ, hτ, h_kill, ξ, hξ, h_eigen, h_ord⟩ := hR.exists_inertia_isRoot_charpoly hc hA h_val
+  -- Choose an inertia element of exponent one and its eigenvalue `τ ξ`.
+  let T := faithfulChar (ResField (O.chosenPlace i))
+  let τ := inertiaLabelCharacter (p := p) T
+  have hτ : Function.Injective τ := ιℓ.injective.comp IsFaithfulMulChar.injective
+  obtain ⟨s, hs⟩ := (GaloisRep.exists_isTameExponent T hA (card r)).1
+  obtain ⟨h_kill, ξ, hξ, h_eigen, h_ord⟩ := hR.inertia_charpoly_of_tameExponent_one hc hA h_val hs
   have h_fin : IsFiniteTypeAt R A := (hR.local_conditions w (by simp) hA).1
   have h_fix : R (s ^ w.q ^ card r) = R s := by
     have h_aeval : aeval (R s).val (X ^ w.q ^ card r - X : (PadicAlgCl p)[X]) = 0 := by
@@ -616,13 +606,15 @@ lemma IsRepOfType.isMainSummandLike (hc : level.IsLiftSetting ranks ω O c L ψ)
     norm_pow_sub_pow_eq_one h_ord _ _ fun u hu ↦
       hab (hy.injOn_pow ξ hξ u ha hb (hτ (by simpa using hu)))
   obtain ⟨-, hN, hRN, -⟩ := hR.levelInertiaExponent_spec hc h_level h_groupOrder hwM hwℓ hA
-  have h_large := eventually_span_eq_top_and_exists_scalar_of_tame_pair
-    (levelPrime := level.levelPrime) (h_level.norm_eq_levelPrime w l hli) hA h_val h_fin hN hRN
-    h_ord h_eigen h_fix h_dist
+  obtain ⟨φ, hφ⟩ := hA.exists_isFrob Gal(Ω/E)
+  have h_large := eventually_span_eq_top_and_scalar_frobenius_of_tame_pair hA hφ
+    h_val h_fin hN hRN h_ord h_eigen h_fix h_dist
+  have h_cyclotomic : (cyclotomicChar Ω p (φ ^ card r)).val = level.levelPrime l ^ card r := by
+    simp [hφ.cyclotomicChar_eq p h_val, h_level.norm_eq_levelPrime w l hli]
   -- the scalar is `R (s ^ e) = τ y`, as `X ^ e - τ y` kills `R s`
   have h_scalar : (R ↑(s ^ e)).val = τ y • 1 := by
     have h_aeval : aeval (R s).val (X ^ e - C (τ y) : (PadicAlgCl p)[X]) = 0 :=
-      h_kill _ fun η hη ↦ by simp [← map_pow, hy.pow_eq η hη]
+      h_kill _ fun η hη ↦ by simp [τ, T, ← map_pow, hy.pow_eq η hη]
     simpa [Algebra.smul_def, sub_eq_zero] using h_aeval
   -- `y ^ (p ^ a * t)` does not have `p`-power order, as `order` does not divide `j * p ^ b * t`
   have h_unit (a t : ℕ) (ht : t ∈ Set.Icc 1 (4 * card r + 2)) :
@@ -643,7 +635,9 @@ lemma IsRepOfType.isMainSummandLike (hc : level.IsLiftSetting ranks ω O c L ψ)
       inertia_above_M_spec := fun _ ⟨hvM, hvℓ⟩ _ hB ↦
         hR.levelInertiaExponent_spec hc h_level h_groupOrder hvM hvℓ hB
       span_eq_top := h_large.mono fun 𝒪 h𝒪 u hu ↦ (h𝒪 u hu).1
-      exists_scalar_cyclotomicChar := h_large.mono fun 𝒪 h𝒪 u hu ↦ (h𝒪 u hu).2
+      exists_scalar_cyclotomicChar := h_large.mono fun 𝒪 h𝒪 u hu ↦ by
+        obtain ⟨α, hα⟩ := (h𝒪 u hu).2
+        exact ⟨φ ^ card r, l, α, h_cyclotomic, hα⟩
       exists_scalar_inertia := ⟨↑(s ^ e), h_inertia, τ y, h_scalar, h_unit⟩ }
 
 end MainSummandInertia

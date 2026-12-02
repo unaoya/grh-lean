@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
 public import New.AutomorphicForm.Spaces.LiftTowerGrading
-public import New.YoungDiagram.Weights
+public import New.YoungDiagram.Weights.Weights
 
 /-!
 # Forms on the column and row spaces

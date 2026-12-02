@@ -2,7 +2,7 @@ module
 
 public import Lib.Weil.Lift
 public import Lib.Adelic.Unitary.NegativeSignCounts
-public import New.YoungDiagram.LiftIndicesAndLabels
+public import New.YoungDiagram.Indices.RowIndices
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 
 /-!
@@ -49,12 +49,6 @@ listed by its block index and its position within the block. -/
 def gridBlockEquiv {z : Bool} {i : ℕ} : D.GridIndex z i j ≃
     (Fin (D.r + z.toNat) ⊕ Fin i × Fin (D.t + z.toNat)) ⊕ Fin j × Fin (D.t - z.toNat) :=
   equivSum (equivSum (D.gridNumber z) i) j
-
-/-- The sign `entrySign o j a` is `-1` if `o + a + min (a - o) j` is odd and `1` otherwise, the
-subtraction being truncated at `0`. -/
-lemma entrySign_eq_ite (j a : ℕ) :
-    entrySign o j a = (if (o + a + min (a - o) j) % 2 = 1 then -1 else 1) := by
-  grind [entrySign_eq_neg_one_pow, neg_one_pow_eq_ite]
 
 /-- The signs at the node `(i, j)` with offset `o`; the grids are the case `o = 0`, the triangles
 the case `i = 0`. The base index with number `n` has the sign `entrySign o j (n + 1 - k)`, and the

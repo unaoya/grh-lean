@@ -1,7 +1,7 @@
 module
 
 public import Lib.GLn.Dual
-public import New.YoungDiagram.SourceDiagramBoxes
+public import New.YoungDiagram.Weights.SourceDiagramBoxes
 public import New.ProductFormula.Colength
 public import New.NumberTheory.Fields.WeilData
 public import New.AutomorphicForm.SourceForms.LevelPrimeSourceForms

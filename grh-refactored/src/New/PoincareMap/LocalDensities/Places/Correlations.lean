@@ -102,8 +102,8 @@ def invDepthWeight : T.G → ℝ≥0∞ :=
   {z : T.G | F.IsNear j z}.indicator fun z : T.G ↦ (F.depthWeight j z x)⁻¹
 
 /-- The integral over the σ in floor j of the modulus of the correlation of σ g and σ y from floor
-j + 1 on. -/
-def pivotL1Norm : ℝ≥0∞ :=
+j + 1 on. The name `pivotL1Norm` referred to the transition from floor `j + 1` to floor `j`. -/
+def floorCorrelationL1Norm : ℝ≥0∞ :=
   ∫⁻ σ : T.G, ‖F.partialCorrelation (j + 1) k (σ * g) (σ * y)‖ₑ ∂F.floorMeasure j
 
 /-- The weight of length j times the squared modulus of the correlation from floor j + 1 on, both
@@ -506,10 +506,10 @@ lemma partialCorrelation_eq_integral_floorMeasure (hk : F.IsPairingKernel j k d)
       simp only [partialCorrelation, mul_assoc]
 
 /-- For a pairing kernel `k`, the modulus of the correlation from floor `l` on is at most
-`F.pivotL1Norm l k g y`, the integral over floor `l` of the modulus of the correlation from floor
+`F.floorCorrelationL1Norm l k g y`, the integral over floor `l` of the modulus of the correlation from floor
 `l + 1` on. -/
 lemma enorm_partialCorrelation_le (hk : F.IsPairingKernel j k d) :
-    ‖F.partialCorrelation l k g y‖ₑ ≤ F.pivotL1Norm l k g y := by
+    ‖F.partialCorrelation l k g y‖ₑ ≤ F.floorCorrelationL1Norm l k g y := by
   rw [hk.partialCorrelation_eq_integral_floorMeasure]
   exact enorm_integral_le_lintegral_enorm _
 

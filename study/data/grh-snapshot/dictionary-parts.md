@@ -6,7 +6,7 @@
 
 ## 主張だけで要る部分と、証明だけで要る部分
 
-主張（型）の閉包：New 164、Lib 2357（主な Lib：Lib.ClassField.Places 250、Lib.Weil.Construction 223、Lib.Adelic.FiniteAdeles 178、Lib.CM.Sigma 149、Lib.ClassField.GaloisCohomology 120、Lib.Weil.HeisenbergRepresentation 113、Lib.CM.Integrality 109、Lib.Weil.ThetaExpansions 107）。
+主張（型）の閉包：New 164、Lib 2357（主な Lib：Lib.ClassField.Places 250、Lib.Weil.Construction 223、Lib.Adelic.FiniteAdeles 179、Lib.CM.Sigma 149、Lib.ClassField.GaloisCohomology 120、Lib.Weil.HeisenbergRepresentation 113、Lib.CM.Integrality 109、Lib.Weil.ThetaExpansions 107）。
 
 証明だけで要る部分（閉包 − 主張の閉包）：New 103、Lib 394（主な Lib：Lib.Weil.MixedModel 170、Lib.CM.Integrality 68、Lib.Weil.Construction 31、Lib.Adelic.HermitianIsometries 28、Lib.Adelic.Unitary 20、Lib.General.Groups 14、Lib.Adelic.UnitaryArithmetic 13、Lib.General.LinearAlgebra 11、Lib.Weil.HeisenbergRepresentation 10、Lib.Adelic.FiniteAdeles 10）。どんな別の証明に変えても、閉包から外せるのはこの部分だけ。
 
@@ -51,14 +51,14 @@ A と B を両方外すと：New 2、Lib 0 減る（主な Lib：）。
 
 直接使う宣言（2）：`New.Parameters.hasNormalForm_jetSeries_atRoot`（New.ThetaFunction.JetNormalForm）、`New.Parameters.norm_jet_jetSeries_le_one`（New.JetEstimates.Divisibility.VacuumJetBounds）
 
-辞書に依存する宣言の数（逆向きの閉包）：91（New 91）。
+辞書に依存する宣言の数（逆向きの閉包）：95（New 95）。
 
 | モジュール | 依存する宣言 |
 |---|---:|
 | New.ThetaLift.PairLifts.AlgebraicPartIntegrality | 10 |
 | New.LowerBound.ComparisonOperators.OperatorHeight | 6 |
 | Main | 5 |
-| New.LowerBound.AuxiliaryForms.SpanningForms | 4 |
+| New.LowerBound.AuxiliaryForms.SpanningForms | 5 |
 | New.LowerBound.RegularFamily.Twisting.ClassSums | 4 |
 | New.ThetaLift.Kernels.DefiniteKernelSize | 4 |
 | New.JetEstimates.Divisibility.VacuumJetBounds | 4 |
@@ -69,7 +69,7 @@ A と B を両方外すと：New 2、Lib 0 減る（主な Lib：）。
 | New.UpperBound.Divisibility.RestrictedChainValuation | 3 |
 | New.LowerBound.ComparisonOperators.FirstFactorPairings | 3 |
 | New.LowerBound.ComparisonOperators.GluingMapBounds | 3 |
-| New.UpperBound.ProjectedPoincareIndex | 3 |
+| New.LowerBound.RegularFamily.Twisting.LValueSystems | 2 |
 
 直接の利用者を使う宣言：
 

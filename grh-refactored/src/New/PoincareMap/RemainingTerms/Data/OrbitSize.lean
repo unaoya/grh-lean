@@ -20,7 +20,8 @@ Here `k = |κ|`, `f` is the number of infinite places and `τ = b^(kf/4)`.
 * `New.BesselSeriesData.orbitBound`: the bound allotted to a near orbit, as a function of its cell rank j and
   of its gauge x. It is τ² (D_j / (n_p (M^(2j'f) x)^k))^(1/2) with j' = min ϱ j, in units of the
   covolume ν.
-* `New.BesselSeriesData.IsNear.inv_pow_le_orbitBound`, `New.BesselSeriesData.prod_pairingBoundSq_le`: the two bounds
+* `New.BesselSeriesData.HasBoxOverlap.inv_pow_le_orbitBound` and
+  `New.BesselSeriesData.prod_pairingBoundSq_le`: the two bounds
   by the orbit bound at the top cell rank, for the tail and for the open-cell term.
 
 Notions from other files:
@@ -30,7 +31,7 @@ Notions from other files:
   sourceDim² / (besselDegree · mass), with the mass of the genus of the standard lattice, and
   sourceDim times the order of the reduced image of the Bessel subgroup `besselS`.
 * `New.BesselSeriesData.unipotentCovolume`: the number ν that serves as covolume of the unipotent group.
-* `New.BesselSeriesData.IsNear` (from `New.PoincareMap.Terms.Cells.Terms`): `γ` joins two boxed archimedean
+* `New.BesselSeriesData.HasBoxOverlap` (from `New.PoincareMap.Terms.Cells.Terms`): `γ` joins two boxed archimedean
   points.
 * `New.BesselSeriesData.termDiscNorm`, `New.BesselSeriesData.pairCountScale` (from `New.PoincareMap.Terms.Cells.Terms`):
   the product over the infinite places of |𝗀(γ)|_v, and the number n_p = #R̄₀ n_X N^(−kf).
@@ -79,14 +80,24 @@ lemma norm_map_termDisc_le (v : NumberField.InfinitePlace E) :
     simp [frameDisc, Complex.mul_conj', mul_pow]
   exact h_eq.le.trans (sub_le_self _ (sq_nonneg _))
 
-/-- For admissible data with size parameter `b = S.b` and a near term `γ` (see `IsNear`), the
+/-- The product of the squared norms of one leading minor over all infinite places. -/
+lemma HasBoxOverlap.prod_norm_map_leadingMinor_sq_le [S.HasLevelAndSizeBounds]
+    (h_near : S.HasBoxOverlap γ) (l : Fin (𝔰.ϱ + 2)) :
+    ∏ v : NumberField.InfinitePlace E, ‖Φ v (leadingMinor (S.frameProducts γ) l)‖ ^ 2 ≤
+      S.b ^ (270 * 𝔰.n ^ 2 * numInfPlaces E) := by
+  rw [pow_mul]
+  exact (Finset.prod_le_prod₀ (fun _ _ ↦ by positivity) fun v _ ↦
+    h_near.norm_map_leadingMinor_sq_le l v).trans_eq (by rw [prod_const, Finset.card_univ])
+
+/-- For admissible data with size parameter `b = S.b` and a near term `γ` (see `HasBoxOverlap`), the
 product of the absolute values of `S.termDisc γ` over the `f` infinite places is at most
-`b ^ (270 n² f)`, `n = ϱ + 1`. -/
-lemma IsNear.termDiscNorm_le [S.HasLevelAndSizeBounds] (h_near : S.IsNear γ) :
+`b ^ (270 n² f)`, `n = ϱ + 1`. The local exponent is the squared leading-minor bound
+`HasBoxOverlap.norm_map_leadingMinor_sq_le`; the product over infinite places supplies the factor `f`. -/
+lemma HasBoxOverlap.termDiscNorm_le [S.HasLevelAndSizeBounds] (h_near : S.HasBoxOverlap γ) :
     S.termDiscNorm γ ≤ S.b ^ (270 * 𝔰.n ^ 2 * numInfPlaces E) := by
-  grw [termDiscNorm, Finset.prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) fun v _ ↦
-    (norm_map_termDisc_le v).trans (h_near.norm_map_leadingMinor_sq_le ⊤ v)]
-  rw [prod_const, Finset.card_univ, ← pow_mul]
+  rw [termDiscNorm]
+  exact (Finset.prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) fun v _ ↦ norm_map_termDisc_le v).trans
+    (h_near.prod_norm_map_leadingMinor_sq_le ⊤)
 
 /-- The second moment `D_j` against which the size of a term of cell rank `j` is measured is
 nonnegative. -/
@@ -118,7 +129,7 @@ lemma pairCountScale_le_mainSecondMoment [S.HasLevelAndSizeBounds] :
 archimedean point `y` has both `y` and `γ⁻¹ y` in `boxedPoints`, and let `x = termDiscNorm γ` be the
 product of the absolute values of `termDisc γ` over the infinite places. If `1 ≤ x`, then the bound
 `orbitBound ⊤ x` allotted to an orbit of the top cell rank `ϱ + 1` is at least `b ^ (-k³ f)`. -/
-lemma IsNear.inv_pow_le_orbitBound [S.HasLevelAndSizeBounds] (h_near : S.IsNear γ)
+lemma HasBoxOverlap.inv_pow_le_orbitBound [S.HasLevelAndSizeBounds] (h_near : S.HasBoxOverlap γ)
     (h_one_le : 1 ≤ S.termDiscNorm γ) :
     (S.b ^ (𝔰.k ^ 3 * numInfPlaces E))⁻¹ ≤ S.orbitBound ⊤ (S.termDiscNorm γ) := by
   have hb : 1 ≤ S.b := S.one_le_b

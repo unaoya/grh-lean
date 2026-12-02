@@ -224,21 +224,17 @@ lemma IsPathDatum.sum_lastPathPairing_mul_level (hΨ : IsPathDatum N (TwoGridPat
 
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.univ in
-/-- Let `Ψ` be a path datum whose values are sums of at most `N` roots of unity, and let the forms
-`y` have the levels at the outer ends. Let `σ` be a homomorphism from `ℂ` to a normed field. Let
-`IsReached z j g v` be a property of a vector `v` at a finite point `g` of the node `(z, j, m)`,
-such as membership in a set that contains all vectors reached by the lifts: it holds at `j = 0` for
-the values of the two forms and is preserved by the kernels. Suppose that `‖σ (M * a)‖ ≤ R`, for a
-fixed number `M`, for each pairing `a` of vectors with this property at corresponding points `g` and
-`lastPathBlockPoint g` of `Y^m_m` and `Ỹ^m_m`.
-
-Then the sum `Ξ = lastPathPeriod Ψ y` over the last path is a sum of numbers with this bound. The
-number of summands is `L` times the product of the numbers of classes (`StdClasses`) of the
-`2 * m + 1` levels that occur, for some `L ≤ N * edgeMatrixCountBound ^ (2 * m)`. -/
+/-- The tuple count `L = N * (tuplesOn ϑ (TwoGridPath.last D.m).edges).card` includes the
+allowance of `N` roots of unity for each edge tuple. The class counts enter separately in
+`lastPathPeriodTermCount_spec`. -/
 noncomputable def lastPathPeriodTermCount (ϑ : D.MFoldTwist) (N : ℕ) : ℕ :=
   N * (tuplesOn ϑ (TwoGridPath.last D.m).edges).card
 
-/-- The last-path period lies in the scaled module and has norm bounded using the tuple count. -/
+/-- If the initial values satisfy `IsReached` and each lift preserves it, suppose the terminal
+pairings `a` satisfy `‖σ (M * a)‖ ≤ R`. The last-path period is in the repeated sum of
+`{a | ‖σ (M * a)‖ ≤ R}`, with number of summands `L` times the product of the `2 * D.m + 1`
+level class counts. Here `L = lastPathPeriodTermCount ϑ N` is at most
+`N * edgeMatrixCountBound ϑ ^ (2 * D.m)`. -/
 lemma lastPathPeriodTermCount_spec {ϑ : D.MFoldTwist} {N : ℕ} {Ψ : EdgeTuple ϑ → ℂ}
     (hΨ : IsPathDatum N (TwoGridPath.last D.m).edges Ψ)
     {y : ∀ z : Bool, D.GridForm z 0 D.m} (hy : FixedByOuterLevels ϑ y)

@@ -86,8 +86,10 @@ theorem span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer
   · exact goodProjTranslate_mem_integralForm ι.place (h_int ϑ ι.1 ι.place hϑ) 1
   · exact normSqAt_goodProjTranslate_le (h_short σ)
 
-/-- The summed logarithmic bound for the inverse squared norm of the auxiliary-form scalar. -/
-noncomputable def auxiliaryScalarInverseNormSqHeightBound (D : Data P) : ℝ :=
+/-- The bound `2 * (D.m * D.m * (D.t * D.x₁))` on the prime sum of logarithmic
+allowances for the inverse squared auxiliary-form scalar.
+Formerly `auxiliaryScalarInverseNormSqHeightBound`. -/
+noncomputable def auxiliaryScalarInverseNormSqLogBound (D : Data P) : ℝ :=
   2 * (D.m * D.m * (D.t * D.x₁))
 
 end New.Data

@@ -63,23 +63,22 @@ open Finset Parameters Space
 
 variable {P : Parameters} (D : Data P) {p : ℕ} [Fact p.Prime]
 
-variable {D} {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
+variable {D} {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ} {bound : ℝ}
 
-/-- Let `Ψ` be a weak chain datum for the twist `ϑ`; only the support condition is used: each tuple
-`x` in the support of `Ψ` is integral, up to the factor `star D.piM`, at the places prime to
+/-- An admissible translate is integral, up to the factor `star D.piM`, at the places prime to
 `ϑ.normQ * N`. For a prime `p ≠ N` coprime to `ϑ.normQ`, the datum of `x` at `j` lies in
 `New.Parameters.standardData` (the span of the translates of the integral vacuum by points that `δ`
 makes integral above `p`) for `δ = D.piMBar`, and for every `δ` if `p` does not divide
 `D.M = p₀ p₁`. -/
-lemma IsWeakChainDatum.translateDatum_mem_standardData (h_weak : IsWeakChainDatum ϑ Ψ)
+lemma translateDatum_mem_standardData
     [PadicPlace p] (hQ : p.Coprime ϑ.normQ) (hp : p ≠ D.N) {x : D.Translations}
-    (hx : x ∈ Ψ.support) (j : ℕ) {δ : NumberField.RingOfIntegers P.K}
+    (hx : x ∈ D.admissibleTranslations (ϑ.normQ * D.N)) (j : ℕ) {δ : NumberField.RingOfIntegers P.K}
     (hδ : δ = D.piMBar ∨ ¬p ∣ D.M) :
     (D.translateDatum x j).val ∈ Parameters.standardData (homX j) δ := by
   -- The datum is the translate of the vacuum by `x j`, which `δ` has to make integral above `p`.
   suffices h_int : x j ∈ Parameters.integralAfter δ fun w ↦ ↑p ∈ w.asIdeal from
     Submodule.subset_span ⟨x j, h_int, rfl⟩
-  refine D.mem_integralAfter_of_mem_admissibleTranslations (h_weak.support_subset x hx) fun w hw ↦
+  refine D.mem_integralAfter_of_mem_admissibleTranslations hx fun w hw ↦
     ⟨?_, ?_⟩
   · -- `w` lies above `p`, which is prime to `ϑ.normQ` and to `N`
     rw [Nat.cast_mul, w.2.mul_mem_iff_mem_or_mem, not_or]
@@ -88,6 +87,14 @@ lemma IsWeakChainDatum.translateDatum_mem_standardData (h_weak : IsWeakChainDatu
   -- as `M = piM * star piM`, a chosen `star w` above `p` forces `p ∣ M`
   refine hδ.imp_right fun h ↦ ?_
   simp_all [← piM_mul_star, IsChosen, ← w.natCast_mem_iff_dvd, w.2.mul_mem_iff_mem_or_mem]
+
+/-- The translates in the support of a weak chain datum have standard data at the indicated primes. -/
+lemma IsWeakChainDatum.translateDatum_mem_standardData (h_weak : IsWeakChainDatum ϑ Ψ bound)
+    [PadicPlace p] (hQ : p.Coprime ϑ.normQ) (hp : p ≠ D.N) {x : D.Translations}
+    (hx : x ∈ Ψ.support) (j : ℕ) {δ : NumberField.RingOfIntegers P.K}
+    (hδ : δ = D.piMBar ∨ ¬p ∣ D.M) :
+    (D.translateDatum x j).val ∈ Parameters.standardData (homX j) δ := by
+  exact New.Data.translateDatum_mem_standardData (ϑ := ϑ) hQ hp (h_weak.support_subset x hx) j hδ
 
 end StandardData
 
@@ -103,7 +110,7 @@ open Finset Real
 
 variable {P : Parameters} {D : Data P}
   {p : ℕ} [Fact p.Prime] [PadicPlace p]
-  {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
+  {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ} {bound : ℝ}
 
 /-- Let the tensor of data `∑ x, Ψ x • ⊗ⱼ Φ x j` be jointly invariant: it is unchanged when `Φ x j`
 is moved by `(D.liftKernel ϑ j).ω (a j, a (j + 1))`, for `a j` in the level `D.levelX j` and
@@ -135,9 +142,8 @@ lemma gaugeLe_chainCombination {Φ : D.Translations → ∀ j : ℕ, (D.homX j).
   grw [weylGauge_smul, h_term, h_int]
   simp [rpow_nonneg, rpow_sum_of_pos, NeZero.pos]
 
-/-- Let `Ψ` be a weak chain datum for the twist `ϑ`: the tensor `∑ x, Ψ x • ⊗ⱼ D.translateDatum x j`
-is invariant under the joint action of the levels `D.levelX j`, `j < m = D.m`, and the `Ψ x` are
-integral at the primes that do not divide `ϑ.normQ`, such as `p` (`hQ`). Let `t j` be linear
+/-- Suppose the tensor `∑ x, Ψ x • ⊗ⱼ D.translateDatum x j` is jointly invariant under the levels
+and the coefficients `Ψ x` are integral at `p`. Let `t j` be linear
 operators on the finite part of `D.homX j`, and let `d j` be base points. Suppose that (a) the `t j`
 commute with the action of `D.levelX j × D.levelX (j + 1)` on the data `D.translateDatum x j`, `x`
 in the support of `Ψ`; (b) the theta kernel of each `t j (D.translateDatum x j)` sends vectors of
@@ -145,7 +151,10 @@ gauge at most `c` at `g * d j` to vectors of gauge at most `p ^ r j * c` at `g' 
 (`raises`); (c) the source form `φ` has gauge at most `1` at `d 0`. Then the `Ψ`-combination of the
 chains of `m` lifts with data `t j (D.translateDatum x j)` sends `φ` to a form of gauge at most
 `p ^ ∑ j < m, r j` at `d m`. -/
-lemma IsWeakChainDatum.gaugeLe_chain (h_weak : IsWeakChainDatum ϑ Ψ) (hQ : p.Coprime ϑ.normQ)
+lemma gaugeLe_chain_of_commute
+    (h_joint : IsJointlyInvariant (D.liftKernel ϑ) D.m Ψ.support
+      (fun x : D.Translations ↦ Ψ x • LinearMap.id) D.translateDatum)
+    (h_int : ∀ x : D.Translations, ‖ιₚ (Ψ x)‖ ≤ 1)
     (t : ∀ j : ℕ, Module.End ℂ (D.homX j).finitePart)
     (ht : ∀ j : ℕ, ∀ x ∈ Ψ.support, ∀ a : D.levelX j, ∀ b ∈ D.levelX (j + 1),
       (D.liftKernel ϑ j).ω (a, b) (t j (D.translateDatum x j)) =
@@ -162,9 +171,24 @@ lemma IsWeakChainDatum.gaugeLe_chain (h_weak : IsWeakChainDatum ϑ Ψ) (hQ : p.C
       (fun x ↦ Ψ x • LinearMap.id) fun x j ↦ t j (D.translateDatum x j) := fun a ha β ↦ by
     -- apply the invariance of the original data to `β` composed with the tensor of the `t j`
     simpa +contextual [*] using
-      h_weak.isJointlyInvariant a ha (β ∘ₗ TensorChain.map (fun j ↦ t j) D.m)
-  exact gaugeLe_chainCombination h_inv (fun x ↦ by simpa using h_weak.integral x p hQ ιₚ) d h_raise
-    hφ
+      h_joint a ha (β ∘ₗ TensorChain.map (fun j ↦ t j) D.m)
+  exact gaugeLe_chainCombination h_inv h_int d h_raise hφ
+
+/-- For a weak chain datum at a prime coprime to the twist, apply the gauge estimate for commuting operators. -/
+lemma IsWeakChainDatum.gaugeLe_chain (h_weak : IsWeakChainDatum ϑ Ψ bound) (hQ : p.Coprime ϑ.normQ)
+    (t : ∀ j : ℕ, Module.End ℂ (D.homX j).finitePart)
+    (ht : ∀ j : ℕ, ∀ x ∈ Ψ.support, ∀ a : D.levelX j, ∀ b ∈ D.levelX (j + 1),
+      (D.liftKernel ϑ j).ω (a, b) (t j (D.translateDatum x j)) =
+        t j ((D.liftKernel ϑ j).ω (a, b) (D.translateDatum x j)))
+    (d : ∀ j : ℕ, Gf D.E (D.X j)) {r : ℕ → ℝ}
+    (h_raise : ∀ x ∈ Ψ.support, ∀ j < D.m,
+      t j (D.translateDatum x j) ∈ (D.liftKernel ϑ j).raises (d j) (d (j + 1)) (p ^ r j))
+    {φ : D.SourceForm} (hφ : GaugeLe (d 0) 1 φ.val) :
+    GaugeLe (d D.m) (p ^ ∑ j ∈ range D.m, r j)
+      (chainCombination ϑ Ψ (fun (x : D.Translations) (j : ℕ) ↦ t j (D.translateDatum x j))
+        D.m φ) := by
+  exact gaugeLe_chain_of_commute h_weak.isJointlyInvariant
+    (fun x ↦ by simpa using h_weak.integral x p hQ ιₚ) t ht d h_raise hφ
 
 end ChainValuation
 

@@ -25,9 +25,10 @@ Notions from other files:
 
 ## Main definitions and results
 
-* `New.BesselSeriesData.framePartX₀Move`: every row `η` of vectors of `Λ ∩ X₀` gives a
+* `New.BesselSeriesData.eichlerElementOfX₀Columns`: every row `η` of vectors of `Λ ∩ X₀` gives a
   move, which subtracts `M η Ξ₀` from the part in `X₀` of a frame.
-* `New.BesselSeriesData.exists_isLift`, `New.BesselSeriesData.rowProductVectors_spec`: if `L` lies in
+* `New.BesselSeriesData.exists_isIntegralOrthogonalLift` and
+  `New.BesselSeriesData.vectorsWithGramProducts_spec`: if `L` lies in
   the lattice of a term, it lifts linearly to vectors orthogonal to the frame; two lifts in one
   coset of the products with vectors of `L` differ by the products with a rational row `η`.
 * `New.BesselSeriesData.complementLattice`: the lattice `P = Λ ∩ X₀ ∩ L^⊥`, which has the corank of `L` as
@@ -280,18 +281,19 @@ lemma apply_inr_besselFrame_eq {γ γ' : S.G E} (hZ : S.frameProducts γ' = S.fr
   · simpa [frameProducts_top_apply, S.N_prime.ne_zero] using congrFun₂ hZ 𝔰.top a
   · simpa [frameProducts_castSucc_apply] using congrFun₂ hZ i.castSucc a
 
-/-- The Eichler move associated with columns in the definite summand. -/
-noncomputable def framePartX₀Move (S : BesselSeriesData E 𝔰) (η : Matrix 𝔰.κ (Fin 𝔰.ϱ) E)
+/-- The Eichler element obtained by placing the columns `η` in the definite summand.
+The name `framePartX₀Move` referred to its action on the `X₀)-part of the frame. -/
+noncomputable def eichlerElementOfX₀Columns (S : BesselSeriesData E 𝔰) (η : Matrix 𝔰.κ (Fin 𝔰.ϱ) E)
     (ζ : 𝓞 E) (hζ : IsPrimitiveRoot ζ 5040) : S.G E :=
   let v : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ) E := fromRows 0 ((η.fromRows 0).fromRows 0)
   S.classEichlerElement id v 0 ζ hζ (by simp [v]) (by simp)
 
 omit [HasPrimitiveRoot5040 E] in
 /-- The Eichler move fixes the frame and subtracts the indicated product on the definite summand. -/
-lemma framePartX₀Move_spec (c : S.Classes) {η : Matrix 𝔰.κ (Fin 𝔰.ϱ) E}
+lemma eichlerElementOfX₀Columns_spec (c : S.Classes) {η : Matrix 𝔰.κ (Fin 𝔰.ϱ) E}
     (ζ : 𝓞 E) (hζ : IsPrimitiveRoot ζ 5040)
     (hη : IsIntMatrix (Ô E) (S.classCoordX₀ c * finAdeleMatrix η)) :
-    let u := S.framePartX₀Move η ζ hζ
+    let u := S.eichlerElementOfX₀Columns η ζ hζ
     u ∈ S.classUnipotent₀ c ∧ ∀ γ : S.G E,
       framePartX₀ (u * γ) = framePartX₀ γ - (S.M : E) •
         (η * isotropicRows (S.frameProducts γ)) := by
@@ -304,7 +306,7 @@ lemma framePartX₀Move_spec (c : S.Classes) {η : Matrix 𝔰.κ (Fin 𝔰.ϱ) 
       (vᴴ * S.ratGram) b (𝔰.besselFrame a) = 0 := by
     cases a using Fin.lastCases <;> simp [v, Shape.Form.splitGram, Shape.middleGram, mul_apply]
   have hzero : ∀ (a : Fin 𝔰.ϱ) (b b' : Fin 𝔰.ϱ), a ≤ id b' → v (eStar a) b = 0 := by simp [v]
-  let u := S.framePartX₀Move η ζ hζ
+  let u := S.eichlerElementOfX₀Columns η ζ hζ
   obtain ⟨-, hu, hu_eq⟩ :=
     S.classEichlerElement_spec ζ hζ c id v 0 hzero (by simp) hv_int
       (x := x) (by simp [IsIntMatrix]) rfl
@@ -383,8 +385,9 @@ lemma col_framePartX₀_sub_mem {c c' c'' : S.Classes} {s s' : S.ResidueGL} {γ 
 /-- Let `L` be the lattice with the basis `y a`, where `y` is rational and `a` is adelic, let
 `e_1, …, e_ϱ` be the basis of the isotropic space `A` and of the lattice `Λ ∩ A`, and let `M = S.M`.
 The matrix `w` gives a linear map from `L` to `M (Λ ∩ A)`, namely `y t ↦ M ∑ e_i (w t)_i`, such that
-each vector of `L` plus its image is orthogonal to the frame of `γ`. -/
-structure IsLift {r : ℕ} (γ : S.G E) (y : Matrix 𝔰.κ (Fin r) E) (a : GL (Fin r) (𝔸f E))
+each vector of `L` plus its image is orthogonal to the frame of `γ`.
+The name `IsLift` referred to lifting each vector of `L` by its isotropic component. -/
+structure IsIntegralOrthogonalLift {r : ℕ} (γ : S.G E) (y : Matrix 𝔰.κ (Fin r) E) (a : GL (Fin r) (𝔸f E))
     (w : Matrix (Fin 𝔰.ϱ) (Fin r) E) : Prop where
   /-- The map takes the basis `y a` into `M (Λ ∩ A)`. -/
   isIntMatrix : IsIntMatrix (Ô E) (finAdeleMatrix w * a.val)
@@ -396,10 +399,10 @@ omit [HasPrimitiveRoot5040 E] in
 vector of `v + M (Λ ∩ A)` is orthogonal to the frame of `γ`. If the lattice spanned by the columns
 of `y a` lies in `L_γ`, then it has a rational lift: a linear map to `M (Λ ∩ A)`, given by a
 rational matrix `w`, such that each vector plus its image is orthogonal to the frame of `γ`. -/
-lemma exists_isLift {c c' : S.Classes} {γ : S.G E} {r : ℕ} {y : Matrix 𝔰.κ (Fin r) E}
+lemma exists_isIntegralOrthogonalLift {c c' : S.Classes} {γ : S.G E} {r : ℕ} {y : Matrix 𝔰.κ (Fin r) E}
     {a : GL (Fin r) (𝔸f E)}
     (h_le : colLattice (Ô E) (finAdeleMatrix y * a.val) ≤ S.termLattice c c' γ) :
-    ∃ w : Matrix (Fin 𝔰.ϱ) (Fin r) E, IsLift γ y a w := by
+    ∃ w : Matrix (Fin 𝔰.ϱ) (Fin r) E, IsIntegralOrthogonalLift γ y a w := by
   -- By the definition of `L_γ`, each vector of the basis `y a` has a lift over the finite adeles.
   let lift : Matrix (Fin (𝔰.ϱ + 1)) (Fin 𝔰.ϱ) E := (S.M : E) • (isotropicRows (S.frameProducts γ))ᴴ
   obtain ⟨W, hW_int, hW⟩ : ∃ W : Matrix (Fin 𝔰.ϱ) (Fin r) (𝔸f E), IsIntMatrix (Ô E) W ∧
@@ -439,8 +442,10 @@ lemma submoduleIndex_gram_eq_discriminant_sq {c : S.Classes} {r : ℕ} {y : Matr
   exact submoduleIndex_colLattice_gram_transpose hy a
     (isIntMatrix_conjTranspose_mul_of_classCoordX₀ h_int h_int)
 
-/-- The matrix of vectors in the span of the columns of `y` with prescribed products `w`. -/
-noncomputable def rowProductVectors {r : ℕ} (y : Matrix 𝔰.κ (Fin r) E)
+/-- The matrix `y (yᴴ y)⁻¹ wᴴ`, whose columns have Gram products `w` with the columns of
+`y` when `yᴴ y` is invertible.
+The name `rowProductVectors` referred to the rows of prescribed products in `w`. -/
+noncomputable def vectorsWithGramProducts {r : ℕ} (y : Matrix 𝔰.κ (Fin r) E)
     (w : Matrix (Fin 𝔰.ϱ) (Fin r) E) : Matrix 𝔰.κ (Fin 𝔰.ϱ) E :=
   y * (yᴴ * y)⁻¹ * wᴴ
 
@@ -450,13 +455,13 @@ the columns of the rational matrix `y` are independent. Let `w` be a rational ma
 row of `w a` is an integral combination of the rows of the Gram matrix `mᴴ m`; that is, the map
 `y t ↦ w t` is given by products with vectors of `L` over the finite adeles. Then it is given by the
 products with a row `η` of rational vectors of `Λ ∩ X₀`. -/
-lemma rowProductVectors_spec {c : S.Classes} {r : ℕ} {y : Matrix 𝔰.κ (Fin r) E}
+lemma vectorsWithGramProducts_spec {c : S.Classes} {r : ℕ} {y : Matrix 𝔰.κ (Fin r) E}
     {a : GL (Fin r) (𝔸f E)} {w : Matrix (Fin 𝔰.ϱ) (Fin r) E} (hy : HasLeftInv y)
     (h_le : colLattice (Ô E) (finAdeleMatrix y * a.val) ≤ S.classLatticeX₀ c)
     (h_rows : ∀ i : Fin 𝔰.ϱ, (finAdeleMatrix w * a.val) i ∈
       colLattice (Ô E) ((finAdeleMatrix y * a.val)ᴴ * (finAdeleMatrix y * a.val))ᵀ) :
-    IsIntMatrix (Ô E) (S.classCoordX₀ c * finAdeleMatrix (rowProductVectors y w)) ∧
-      (rowProductVectors y w)ᴴ * y = w := by
+    IsIntMatrix (Ô E) (S.classCoordX₀ c * finAdeleMatrix (vectorsWithGramProducts y w)) ∧
+      (vectorsWithGramProducts y w)ᴴ * y = w := by
   -- The row `η = y (yᴴ y)⁻¹ wᴴ` is rational and has the products `w`. If `w a = tᴴ mᴴ m` with `t`
   -- integral, then `η = m t` over the finite adeles, so `η` lies in `L`.
   let m : Matrix 𝔰.κ (Fin r) (𝔸f E) := finAdeleMatrix y * a.val
@@ -469,12 +474,12 @@ lemma rowProductVectors_spec {c : S.Classes} {r : ℕ} {y : Matrix 𝔰.κ (Fin 
     refine a.val.mul_left_inj_of_invertible.1 ?_
     rw [← transpose_transpose (finAdeleMatrix w * a.val), ← hT, transpose_mul, transpose_transpose,
       conjTranspose_mul m, conjTranspose_conjTranspose, Matrix.mul_assoc, Matrix.mul_assoc]
-  let η := rowProductVectors y w
+  let η := vectorsWithGramProducts y w
   have h_adelic : finAdeleMatrix η = m * t :=
     calc finAdeleMatrix η
         = finAdeleMatrix (y * (yᴴ * y)⁻¹) * ((finAdeleMatrix y)ᴴ * (m * t)) := by
-          change finAdeleMatrix (rowProductVectors y w) = _
-          rw [rowProductVectors, finAdeleMatrix_mul, finAdeleMatrix_conjTranspose w, h_products,
+          change finAdeleMatrix (vectorsWithGramProducts y w) = _
+          rw [vectorsWithGramProducts, finAdeleMatrix_mul, finAdeleMatrix_conjTranspose w, h_products,
             conjTranspose_mul,
             conjTranspose_conjTranspose]
       _ = finAdeleMatrix (y * ((yᴴ * y)⁻¹ * (yᴴ * y))) * a.val * t := by
@@ -485,7 +490,7 @@ lemma rowProductVectors_spec {c : S.Classes} {r : ℕ} {y : Matrix 𝔰.κ (Fin 
   constructor
   · rw [h_adelic, ← Matrix.mul_assoc]
     exact (colLattice_le_preimageLattice_iff.1 h_le).mul hT_int.transpose.conjTranspose
-  · simp [η, rowProductVectors, conjTranspose_nonsing_inv, Matrix.mul_assoc, nonsing_inv_mul _ h_unit]
+  · simp [η, vectorsWithGramProducts, conjTranspose_nonsing_inv, Matrix.mul_assoc, nonsing_inv_mul _ h_unit]
 
 /-- Let `L ⊆ Λ ∩ X₀` have the basis `m = y a`, with `Λ` the lattice of the class `c` and the columns
 of `y` independent. Let `M = S.M` be the congruence level, let `Ξ₀` be the first `ϱ` rows of the
@@ -493,10 +498,10 @@ matrix of products of the standard frame with its image under `γ`, and write `F
 for the coordinates in `X₀` of that image. Let `w` be a lift of `L` for `γ`: the matrix `w a` is
 integral and `F(γ)ᴴ y + M Ξ₀ᴴ w = 0`. Let each row of `w' a - w a` be an integral combination of the
 rows of `mᴴ m`. Then `F(u γ)ᴴ y = -M Ξ₀ᴴ w'` for some move `u ∈ S.classUnipotent₀ c`. -/
-lemma IsLift.exists_conjTranspose_framePartX₀_mul_eq_neg {c : S.Classes} {r : ℕ}
+lemma IsIntegralOrthogonalLift.exists_conjTranspose_framePartX₀_mul_eq_neg {c : S.Classes} {r : ℕ}
     {y : Matrix 𝔰.κ (Fin r) E} {γ : S.G E} {a : GL (Fin r) (𝔸f E)}
     {w w' : Matrix (Fin 𝔰.ϱ) (Fin r) E}
-    (hw : IsLift γ y a w) (hy : HasLeftInv y)
+    (hw : IsIntegralOrthogonalLift γ y a w) (hy : HasLeftInv y)
     (h_le : colLattice (Ô E) (finAdeleMatrix y * a.val) ≤ S.classLatticeX₀ c)
     (h_congr : ∀ i : Fin 𝔰.ϱ, (finAdeleMatrix w' * a.val) i - (finAdeleMatrix w * a.val) i ∈
       colLattice (Ô E) ((finAdeleMatrix y * a.val)ᴴ * (finAdeleMatrix y * a.val))ᵀ) :
@@ -504,15 +509,15 @@ lemma IsLift.exists_conjTranspose_framePartX₀_mul_eq_neg {c : S.Classes} {r : 
       (framePartX₀ (u * γ))ᴴ * y = -((S.M : E) • ((isotropicRows (S.frameProducts γ))ᴴ * w')) := by
   have h_sub : finAdeleMatrix (w' - w) = finAdeleMatrix w' - finAdeleMatrix w :=
     Matrix.map_sub _ (map_sub (algebraMap E (𝔸f E))) w' w
-  let η := rowProductVectors y (w' - w)
+  let η := vectorsWithGramProducts y (w' - w)
   obtain ⟨hη, h_product⟩ :
       IsIntMatrix (Ô E) (S.classCoordX₀ c * finAdeleMatrix η) ∧ ηᴴ * y = w' - w := by
-    refine rowProductVectors_spec hy h_le fun i ↦ ?_
+    refine vectorsWithGramProducts_spec hy h_le fun i ↦ ?_
     rw [h_sub, Matrix.sub_mul]
     exact h_congr i
   obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
-  let u := S.framePartX₀Move η hζ.toInteger hζ.toInteger_isPrimitiveRoot
-  obtain ⟨hu, h_moved⟩ := framePartX₀Move_spec c hζ.toInteger hζ.toInteger_isPrimitiveRoot hη
+  let u := S.eichlerElementOfX₀Columns η hζ.toInteger hζ.toInteger_isPrimitiveRoot
+  obtain ⟨hu, h_moved⟩ := eichlerElementOfX₀Columns_spec c hζ.toInteger hζ.toInteger_isPrimitiveRoot hη
   change ∀ γ : S.G E,
     framePartX₀ (u * γ) = framePartX₀ γ - (S.M : E) • (η * isotropicRows (S.frameProducts γ)) at h_moved
   have h_orth : (framePartX₀ γ)ᴴ * y = -((S.M : E) • ((isotropicRows (S.frameProducts γ))ᴴ * w)) :=
@@ -670,8 +675,8 @@ lemma HasCellRank.exists_framePartX₀_mul_eq_of_sub_mem {d : (𝔸f E)ˣ} (hγ 
         framePartX₀ γ' - framePartX₀ γ = (S.M : E) • (η * isotropicRows (S.frameProducts γ)) :=
     hγ.frameDifferenceColumns_spec hγ' hZ hd hZ_int h_congr
   obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
-  let u := S.framePartX₀Move η hζ.toInteger hζ.toInteger_isPrimitiveRoot
-  obtain ⟨hu, h_moved⟩ := framePartX₀Move_spec c hζ.toInteger hζ.toInteger_isPrimitiveRoot hη
+  let u := S.eichlerElementOfX₀Columns η hζ.toInteger hζ.toInteger_isPrimitiveRoot
+  obtain ⟨hu, h_moved⟩ := eichlerElementOfX₀Columns_spec c hζ.toInteger hζ.toInteger_isPrimitiveRoot hη
   change ∀ γ : S.G E,
     framePartX₀ (u * γ) = framePartX₀ γ - (S.M : E) • (η * isotropicRows (S.frameProducts γ)) at h_moved
   exact ⟨u, hu, by rw [h_moved, hZ, ← h_diff, _root_.sub_sub_cancel]⟩
@@ -696,7 +701,7 @@ be near: for some archimedean point `y`, both `y` and `γ⁻¹ y` lie in `S.boxe
 `δ = leadingMinor (S.frameProducts γ) j` be the leading minor of order `j ≤ ϱ + 1` of the matrix of
 products of the standard frame with its image under `γ`. The generalised index of `M δ`, the
 absolute value of its norm to `ℚ`, is at most `b ^ (2 n³ f)`. -/
-lemma IsNear.genIndex_M_mul_leadingMinor_le {γ : S.G E} (j : Fin (𝔰.ϱ + 2)) (h_near : S.IsNear γ) :
+lemma HasBoxOverlap.genIndex_M_mul_leadingMinor_le {γ : S.G E} (j : Fin (𝔰.ϱ + 2)) (h_near : S.HasBoxOverlap γ) :
     genIndex ((S.M * leadingMinor (S.frameProducts γ) j : E) : 𝔸f E) ≤
       S.b ^ (2 * 𝔰.n ^ 3 * numInfPlaces E) := by
   have h_exponent : 23 * 2 + 270 * 𝔰.n ^ 2 ≤ 2 * 𝔰.n ^ 3 := by
@@ -730,7 +735,7 @@ point `y`, both `y` and `γ⁻¹ y` lie in `S.boxedPoints`. Let `δ` be the lead
 `j ≤ ϱ + 1` of the matrix of products of the standard frame with its image under `γ`. The modulus
 `S.frameModulus` is `M δ star δ`. Its generalised index, the absolute value of its norm to `ℚ`, is
 at most `b ^ (2 n³ f)`. -/
-lemma IsNear.genIndex_frameModulus_le {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} (h_near : S.IsNear γ) :
+lemma HasBoxOverlap.genIndex_frameModulus_le {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} (h_near : S.HasBoxOverlap γ) :
     genIndex (S.frameModulus j (S.frameProducts γ) : 𝔸f E) ≤
       S.b ^ (2 * 𝔰.n ^ 3 * numInfPlaces E) := by
   have h_exponent : 23 * 2 + 270 * 𝔰.n ^ 2 * 2 ≤ 2 * 𝔰.n ^ 3 := by

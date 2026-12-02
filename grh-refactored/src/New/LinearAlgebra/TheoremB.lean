@@ -50,8 +50,8 @@ theorem exists_few_translates_finrank_map_ge
           #t * (finrank ℂ S - finrank ℂ U : ℝ) ≤
         finrank ℂ ↥(⨆ s ∈ t, U.map (pr₀.rangeRestrict ∘ₗ ρ s ∘ₗ B)) := by
   let translates (s : Γ) := pr₀.rangeRestrict ∘ₗ ρ s ∘ₗ B
-  have h_spread : IsSpread translates (3 / 2 * ε) :=
-    isSpread_of_second_moment hρ hpr₀ h_comm hε.le h_isom h_moment
+  have h_spread : HasSmallPreimageFinrank translates (3 / 2 * ε) :=
+    hasSmallPreimageFinrank_of_second_moment hρ hpr₀ h_comm hε.le h_isom h_moment
   obtain ⟨t, h_count, h_rank⟩ := h_spread.exists_few_le_finrank_iSup_range hT₀ hε hε_lt
   exact ⟨t, h_count, sub_le_iff_le_add.mpr (h_rank.trans (finrank_biSup_range_le translates t U))⟩
 

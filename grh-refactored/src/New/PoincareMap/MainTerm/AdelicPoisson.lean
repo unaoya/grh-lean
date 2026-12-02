@@ -53,8 +53,9 @@ lemma continuous_globalChar : Continuous (S.globalChar T) :=
 
 /-- The decay factor at the places of `T` for a transform at the frequency `ξ`: the number
 `[O : ξ O] ^ ((k - n⁷) / 2) / [O : O ∩ ξ⁻¹ O] ^ 3 * b ^ (n⁹ f)`, with `f` the number of infinite
-places of `E`. -/
-noncomputable def frequencyDecay (ξ : LocProd T) : ℝ :=
+places of `E`.
+The name `frequencyDecay` referred to the inverse cube of the denominator index. -/
+noncomputable def finiteFrequencyIndexBound (ξ : LocProd T) : ℝ :=
   √(genIndex ξ) ^ (𝔰.k - 𝔰.n ^ 7) / denomIndex O ξ ^ 3 * S.b ^ (𝔰.n ^ 9 * numInfPlaces E)
 
 /-- The number `t`, read at the infinite places with the scales `l v` and at `T`: the point with

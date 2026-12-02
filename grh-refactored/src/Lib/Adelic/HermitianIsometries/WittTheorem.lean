@@ -3,9 +3,10 @@ module
 public import Lib.Adelic.Adeles.AdelicPairSplitCore
 public import Lib.General.LinearAlgebra.SmithAlgorithm
 public import Lib.Adelic.Adeles.IdeleModulus
-public import Lib.GaloisRep.Hilbert90.UnitaryGroups
+public import Lib.Adelic.Unitary.Hilbert90
 public import Lib.General.LinearAlgebra.IntegralLattices
 public import Lib.General.LinearAlgebra.HermitianMatrices
+public import Lib.Adelic.FiniteAdeles.ProfiniteRing
 
 /-!
 # Witt's theorem over fields and over Ô; quasi-reflections, Eichler maps, frames

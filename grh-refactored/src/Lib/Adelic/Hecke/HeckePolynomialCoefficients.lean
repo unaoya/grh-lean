@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Hecke.WeightsAndPolynomials
+public import Lib.General.LinearAlgebra.WeightsAndPolynomials
 public import Lib.General.NumberTheory.NumberFieldEmbeddings
 
 /-! # Hecke polynomial coefficients and jumps of weights at complex embeddings -/

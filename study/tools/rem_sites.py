@@ -14,7 +14,7 @@ from depgraph import base, Graph, md_table  # noqa: E402
 
 ROOTS = {
     "grh": {"主": "New.star_inequality", "上界": "New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top",
-            "下界": "New.Data.integral_forms_long_of_signedIndexAtLe"},
+            "下界": "New.Data.integral_forms_long_of_targetIndexNorm_le"},
     "grh-compact": {"主": "star_inequality", "上界": "Data.short_forms", "下界": "Data.integral_forms_long"},
 }
 

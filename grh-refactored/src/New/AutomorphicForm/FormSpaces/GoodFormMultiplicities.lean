@@ -1,7 +1,7 @@
 module
 
-public import Lib.Adelic.TraceFormula.CuspidalComparison
-public import Lib.Adelic.TraceFormula.CuspidalType
+public import New.AutomorphicForm.General.TraceTupleIdempotent
+public import New.LinearAlgebra.TraceEigenspaceProjection
 public import New.AutomorphicForm.FormSpaces.HeckeEigensystems
 
 /-!
@@ -92,11 +92,10 @@ lemma trace_mul_tupleIdem_eq [hs : ∀ v : D.Φ, (toHCParam s (D.paramW v)).HasG
   have h_rank : 2 ≤ Fintype.card D.RowIndex := D.nat_le_of_hasLogBound
   have h_gap : gapThreshold D.RowIndex (10 * Fintype.card D.RowIndex ^ 5) ≤ D.gap :=
     D.nat_le_of_hasLogBound
-  have h_cusp : IsCuspidalAt (D.isConjApart_chosenPlace.star_ne x x)
-      (convIndicator isOpen_levelOf (IsLevel.isCompact (K := D.chosenLevel)) f) :=
-    isCuspidalAt_convIndicator_tupleIdem h_label h_irr _
-  exact trace_eq_of_isCuspidalAt D.f_even h_rank V V' (fun v ↦ (hs v).mono h_gap)
-    (fun v ↦ (hs' v).mono h_gap) hf_mem _ h_cusp (hf_acts V) (hf_acts V')
+  exact trace_eq_of_mul_lift_tupleIdem (w := D.chosenPlace) (l := D.paramW) (x := x)
+    D.f_even h_rank V V' (fun v ↦ (hs v).mono h_gap)
+    (fun v ↦ (hs' v).mono h_gap) (mapDomain D.offLevelGroup.subtype a) h_label h_irr
+    hf_mem (hf_acts V) (hf_acts V')
 
 /-- Let the parameter `D.paramW` have gap `D.gap` for the signs of `V` and of `V'`. Then a spherical
 Hecke operator away from `M` has the same trace on the good forms of `V` and of `V'`. -/
@@ -134,18 +133,9 @@ lemma trace_heckeOnGood_eq_finrank [hs : ∀ v : D.Φ, (toHCParam s (D.paramW v)
     (hT : ∀ d : FinPlace D.E × ℕ → ℂ, ∀ y ∈ D.eigenPart V d, T.val V y = if d = q then y else 0) :
     trace ℂ (D.GoodForm V) (D.heckeOnGood V T) =
       finrank ℂ (D.GoodForm V ⊓ D.eigenPart V q : Submodule ℂ (D.PrincipalForm V)) := by
-  -- `T` maps each eigenpart into the `q`-part, and the eigenparts span.
-  have h_le : ⨆ d, D.eigenPart V d ≤ (D.eigenPart V q).comap (T.val V) := by
-    refine iSup_le fun d y hy ↦ ?_
-    rw [mem_comap, hT d y hy]
-    aesop
-  have h_proj : IsProj ((D.GoodForm V ⊓ D.eigenPart V q).comap (D.GoodForm V).subtype)
-      (D.heckeOnGood V T) := by
-    refine ⟨fun y ↦ mem_inf.2 ⟨(D.heckeOnGood V T y).prop,
-      h_le ((D.iSup_eigenPart_eq_top V).ge mem_top)⟩,
-      fun y ⟨_, hy_eigen⟩ ↦ Subtype.ext ?_⟩
-    rw [coe_heckeOnGood_apply, hT q y hy_eigen, ite_eq_left rfl]
-  rw [h_proj.trace, (comapSubtypeEquivOfLe inf_le_left).finrank_eq]
+  exact trace_restrict_eq_finrank_inf_of_eigenspaceProjection (D.eigenPart V)
+    (D.iSup_eigenPart_eq_top V) (D.GoodForm V) (T.val V)
+    (fun y hy ↦ (D.heckeOnGood V T ⟨y, hy⟩).prop) q hT
 
 /-- Let `V`, `V'` be hermitian spaces with signs `s`, `s'`, which may differ, and let the parameter
 `D.paramW` have gap `D.gap` for both. For each eigensystem `q`, the good forms with eigensystem `q`

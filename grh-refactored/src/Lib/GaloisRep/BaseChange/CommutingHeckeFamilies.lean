@@ -4,6 +4,7 @@ public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Weil.Unramified.SplitHecke
 public import Lib.ClassField.Places.CMExtensions
 public import Lib.ClassField.Places.CMBaseChangeSteps
+public import Lib.GaloisRep.BaseChange.Defs
 
 /-!
 # Steps E'/E of base change and commuting families of Hecke operators

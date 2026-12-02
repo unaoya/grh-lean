@@ -353,14 +353,15 @@ private lemma inv_norm_div_frameScaleSq_le [S.HasLevelAndSizeBounds] (v : Infini
 /-- The product over the infinite places of the constants in the decay: `scaledVolumeRatio`, a
 constant of the shape, times the power `k - n⁷` of `|κ_v| ^ (2 ϱ + 1) / (M N)`, where
 `κ_v = S.realM v` is the real number `M * Φ v ϖ / (2πi)`. For admissible `S`, the base of this power
-bounds the inverses of the scales of the frequencies in `BoundsDecay`. -/
-noncomputable def decayConst : ℝ :=
+bounds the inverses of the scales of the frequencies in `BoundsDecay`.
+The name `decayConst` referred to the constant contribution to the decay bound at infinity. -/
+noncomputable def archimedeanDecayFactor : ℝ :=
   ∏ v : InfinitePlace E,
     𝔰.scaledVolumeRatio * (|S.realM v| ^ (2 * 𝔰.ϱ + 1) / (S.M * S.N)) ^ (𝔰.k - 𝔰.n ^ 7)
 
-lemma decayConst_nonneg : 0 ≤ S.decayConst := by
+lemma archimedeanDecayFactor_nonneg : 0 ≤ S.archimedeanDecayFactor := by
   have ratio_pos : 0 < 𝔰.scaledVolumeRatio := by simp [Shape.scaledVolumeRatio, pi_pos]
-  unfold decayConst
+  unfold archimedeanDecayFactor
   positivity
 
 omit [T.StarStable] in
@@ -372,8 +373,8 @@ private lemma boundsDecay_prod_of_frequencyScaleBound_le [S.HasLevelAndSizeBound
     S.BoundsDecay T
       (fun ξ : (InfinitePlace E → ℂ) × LocProd T ↦
         (∏ v : InfinitePlace E, 𝔰.scaledVolumeRatio * S.b ^ (2000 * 𝔰.n ^ 9) *
-          dampedPower (𝔰.k - 𝔰.n ^ 7) ‖ξ.1 v‖⁻¹) * S.frequencyDecay T ξ.2)
-      (S.decayConst * ((S.b ^ (2000 * 𝔰.n ^ 9) * (S.b * B ^ 2) ^ 3) ^ numInfPlaces E *
+          dampedPower (𝔰.k - 𝔰.n ^ 7) ‖ξ.1 v‖⁻¹) * S.finiteFrequencyIndexBound T ξ.2)
+      (S.archimedeanDecayFactor * ((S.b ^ (2000 * 𝔰.n ^ 9) * (S.b * B ^ 2) ^ 3) ^ numInfPlaces E *
         S.b ^ (𝔰.n ^ 9 * numInfPlaces E))) := by
   intro a c hc X hX₀ hXT
   have hb : 1 ≤ S.b := S.one_le_b
@@ -391,9 +392,9 @@ private lemma boundsDecay_prod_of_frequencyScaleBound_le [S.HasLevelAndSizeBound
   have h_sum := S.sum_frequencies_le T B (𝔰.k - 𝔰.n ^ 7) X
     (fun v ↦ c v / S.frameScaleSq v a) S.frequencyScaleBound hB lower upper hX₀ hXT
   simp only [abs_x] at h_sum
-  simp_rw [ratPoint, frequencyDecay, prod_mul_distrib, mul_assoc, ← mul_sum, ← mul_assoc, ← sum_mul]
+  simp_rw [ratPoint, finiteFrequencyIndexBound, prod_mul_distrib, mul_assoc, ← mul_sum, ← mul_assoc, ← sum_mul]
   grw [h_sum]
-  simp only [decayConst, frequencyScaleBound, prod_mul_distrib, prod_const, card_univ, mul_pow]
+  simp only [archimedeanDecayFactor, frequencyScaleBound, prod_mul_distrib, prod_const, card_univ, mul_pow]
   exact le_of_eq (by ring)
 
 private lemma frequencyScaleBound_le_pow [S.HasLevelAndSizeBounds] (v : InfinitePlace E) :
@@ -402,7 +403,7 @@ private lemma frequencyScaleBound_le_pow [S.HasLevelAndSizeBounds] (v : Infinite
   unfold frequencyScaleBound
   grw [div_le_self (by positivity) (mod_cast hMN), S.abs_realM_le]
 
-private lemma frequencyDecayFactor_pow_le [S.HasLevelAndSizeBounds] :
+private lemma finiteFrequencyIndexCoefficient_pow_le [S.HasLevelAndSizeBounds] :
     (S.b ^ (2000 * 𝔰.n ^ 9) * (S.b * ((S.b ^ 23) ^ (2 * 𝔰.ϱ + 1)) ^ 2) ^ 3) ^ numInfPlaces E *
         S.b ^ (𝔰.n ^ 9 * numInfPlaces E) ≤
       S.b ^ (2002 * 𝔰.n ^ 9 * numInfPlaces E) := by
@@ -694,7 +695,7 @@ and let `f` be the number of infinite places. Let `U ⊆ A`, and let `1 / M` and
 satisfy the axioms of the sieve (`SieveSystem`) in length `ϱ`: for `i ≤ ϱ`, `J_T i` is the integral
 of `J_T (i + 1)` over a common entry at position `i`, read as a unit (`unitOrOne`); the top form
 `J_T n` is continuous, and positive semidefinite on heads with a common entry at position `ϱ`; the
-mass `J_T 0` has modulus at most `mass_T`; and the decay `frequencyDecay` times the weights
+mass `J_T 0` has modulus at most `mass_T`; and the decay `finiteFrequencyIndexBound` times the weights
 `finHeadWeight` bounds the transforms for `S.charOnPlaces T` and the forms at heads with entries
 `w`, `w'` whose frequency `(1 / w - 1 / w') / M` is a unit. Multiply `J_T` by the forms `bandLimit`
 that are part of the Bessel systems `S.besselSystem v` at the infinite places: they satisfy the same
@@ -703,11 +704,11 @@ axioms over `ℂ`, with mass at most `(1 + b ^ (-10)) / deg`.
 The real part of the sum of the products of the top forms `bandLimit n` and `J_T n` over all pairs
 of heads with entries in `A` and a common last entry in `U` is at most the product of the constants
 of Poisson summation times the sum of the product of the bounds for the masses and of the error
-`b ^ (2403 n⁹ f) * decayConst`. The heads have first entries `p`, then `t`, then `1` (`padTuple`).
+`b ^ (2403 n⁹ f) * archimedeanDecayFactor`. The heads have first entries `p`, then `t`, then `1` (`padTuple`).
 At `T` they are `y p t`; at the infinite place `v` they are `x v p t`, with the entry `i` scaled by
 `frameScaleSq v i = κ_v ^ (2 (ϱ - i)) / N`, where `κ_v = S.realM v`. The constants are `poissonConst
 i = volÔ E / ∏ v, frameScaleSq v i ^ 2`, with `volÔ E` the volume of the integral finite adeles, and
-`decayConst = ∏ v, scaledVolumeRatio * (|κ_v| ^ (2 ϱ + 1) / (M N)) ^ (k - n⁷)`.
+`archimedeanDecayFactor = ∏ v, scaledVolumeRatio * (|κ_v| ^ (2 ϱ + 1) / (M N)) ^ (k - n⁷)`.
 The former name `sieve` denoted this bound on the sum of the sieve forms. -/
 theorem re_sum_bandLimit_mul_sieveForm_le [S.HasLevelAndSizeBounds]
     (h_bessel_bounds : S.HasBesselLocalBounds) {A : Finset Eˣ}
@@ -716,7 +717,7 @@ theorem re_sum_bandLimit_mul_sieveForm_le [S.HasLevelAndSizeBounds]
     {J_T : ℕ → (ℕ → (LocProd T)ˣ) → (ℕ → (LocProd T)ˣ) → ℂ} {mass_T : ℝ} {U : Finset Eˣ}
     (hJ_T : SieveSystem unitOrOne
       (fun w : (LocProd T)ˣ ↦ ratToPlaces T (S.M : E)⁻¹ * ((w⁻¹ : (LocProd T)ˣ) : LocProd T))
-      𝔰.ϱ J_T (S.charOnPlaces T) mass_T (finHeadWeight (𝔰.n ^ 6)) (S.frequencyDecay T))
+      𝔰.ϱ J_T (S.charOnPlaces T) mass_T (finHeadWeight (𝔰.n ^ 6)) (S.finiteFrequencyIndexBound T))
     (hU : U ⊆ A) :
     -- the heads at the infinite place `v`
     let x (v : InfinitePlace E) (p : Fin 𝔰.ϱ → A) (t : Eˣ) (i : ℕ) : ℂˣ :=
@@ -729,12 +730,12 @@ theorem re_sum_bandLimit_mul_sieveForm_le [S.HasLevelAndSizeBounds]
           J_T 𝔰.n (y p t) (y q t)).re ≤
       (∏ i ∈ range 𝔰.n, S.poissonConst i) *
         ((∏ v : InfinitePlace E, (1 + S.b⁻¹ ^ 10) / (S.besselSystem v).deg) * mass_T +
-          S.b ^ (2403 * 𝔰.n ^ 9 * numInfPlaces E) * S.decayConst) := by
+          S.b ^ (2403 * 𝔰.n ^ 9 * numInfPlaces E) * S.archimedeanDecayFactor) := by
   -- Remove all entries in the product system. The error is `2 n Γ ε`: here `ε` bounds the decay
   -- summed over the nonzero frequencies, and `Γ` times the product of the first `i` constants of
   -- Poisson summation bounds the squared sum of the weights of the heads of length `i`.
   have hb : 1 ≤ S.b := S.one_le_b
-  have h_decay : 0 ≤ S.decayConst := S.decayConst_nonneg
+  have h_decay : 0 ≤ S.archimedeanDecayFactor := S.archimedeanDecayFactor_nonneg
   intro x y
   let J (i : ℕ) (p q : GlobalHead T) : ℂ :=
     (∏ v, (S.besselSystem v).bandLimit i ((·.1 v) ∘ p) ((·.1 v) ∘ q)) *
@@ -742,12 +743,12 @@ theorem re_sum_bandLimit_mul_sieveForm_le [S.HasLevelAndSizeBounds]
   let massBound : ℝ := (∏ v, (1 + S.b⁻¹ ^ 10) / (S.besselSystem v).deg) * mass_T
   let Γ : ℝ := S.b ^ (400 * 𝔰.n ^ 9 * numInfPlaces E)
   let B : ℝ := (S.b ^ 23) ^ (2 * 𝔰.ϱ + 1)
-  let ε : ℝ := S.decayConst * ((S.b ^ (2000 * 𝔰.n ^ 9) * (S.b * B ^ 2) ^ 3) ^ numInfPlaces E *
+  let ε : ℝ := S.archimedeanDecayFactor * ((S.b ^ (2000 * 𝔰.n ^ 9) * (S.b * B ^ 2) ^ 3) ^ numInfPlaces E *
     S.b ^ (𝔰.n ^ 9 * numInfPlaces E))
   have hB : 1 ≤ B := one_le_pow₀ (one_le_pow₀ hb)
   have K : S.IsGlobalSieveSystem T 𝔰.ϱ J massBound (S.globalWeight T) fun ξ ↦
       (∏ v, 𝔰.scaledVolumeRatio * S.b ^ (2000 * 𝔰.n ^ 9) * dampedPower (𝔰.k - 𝔰.n ^ 7) ‖ξ.1 v‖⁻¹) *
-        S.frequencyDecay T ξ.2 :=
+        S.finiteFrequencyIndexBound T ξ.2 :=
     hJ_T.pi fun v ↦ (h_bessel_bounds v).1
   have hx (v : InfinitePlace E) (p : Fin 𝔰.ϱ → A) (t : Eˣ) :
       (·.1 v) ∘ S.scaledHead T p t = x v p t := rfl
@@ -771,9 +772,9 @@ theorem re_sum_bandLimit_mul_sieveForm_le [S.HasLevelAndSizeBounds]
         (by positivity) (S.globalWeight_nonneg T) (fun i ↦ S.sq_sum_globalWeight_le T fun t ht ↦ (hA t ht).1) le_rfl
     _ ≤ (∏ a ∈ range 𝔰.n, S.poissonConst a) *
         (massBound + S.b ^ (𝔰.n ^ 9 * numInfPlaces E) * Γ *
-          (S.decayConst * S.b ^ (2002 * 𝔰.n ^ 9 * numInfPlaces E))) := by
-      have hε : ε ≤ S.decayConst * S.b ^ (2002 * 𝔰.n ^ 9 * numInfPlaces E) :=
-        mul_le_mul_of_nonneg_left S.frequencyDecayFactor_pow_le h_decay
+          (S.archimedeanDecayFactor * S.b ^ (2002 * 𝔰.n ^ 9 * numInfPlaces E))) := by
+      have hε : ε ≤ S.archimedeanDecayFactor * S.b ^ (2002 * 𝔰.n ^ 9 * numInfPlaces E) :=
+        mul_le_mul_of_nonneg_left S.finiteFrequencyIndexCoefficient_pow_le h_decay
       have h_poisson : 0 ≤ ∏ a ∈ range 𝔰.n, S.poissonConst a :=
         prod_nonneg fun a _ ↦ S.poissonConst_nonneg a
       grw [len_le, hε]

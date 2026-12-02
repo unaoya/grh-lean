@@ -28,7 +28,7 @@ Notions from other files:
 ## Main definitions and results
 
 * `New.BesselSeriesData.tsum_orbit_le_of_isLatticeTranslate`: the frames of an orbit lie in at most
-  `isotropicRowsIndex ^ k` cosets of a lattice.
+  `leadingIsotropicRowsIndex ^ k` cosets of a lattice.
 * `New.BesselSeriesData.schurProductMajorant_spec`: from cosets to the lattice.
 * `New.BesselSeriesData.tsum_schurIntegral_le`: from the lattice to an integral.
 * `New.BesselSeriesData.sq_tsum_amplitudeMajorant_doubleCoset_le`,
@@ -137,18 +137,18 @@ class `c` and `A` the span of the isotropic vectors `e_a` of the frame. A term `
 translate of `p₀` by `l` if `l` has columns in `Λ ∩ X₀` and, modulo `A`, the frame of `p` is that of
 `p₀` moved in `X₀` by `M l` times the first `min ϱ j` rows of products of `γ`. If the sum of `w` is
 at most `bound` over every subset `B` of the orbit of `γ` that consists of translates of one of its
-points, then the sum over the orbit is at most `isotropicRowsIndex ^ k * bound`, as the orbit falls
-into at most `isotropicRowsIndex ^ k` such sets. -/
+points, then the sum over the orbit is at most `leadingIsotropicRowsIndex ^ k * bound`, as the orbit falls
+into at most `leadingIsotropicRowsIndex ^ k` such sets. -/
 lemma tsum_orbit_le_of_isLatticeTranslate (h_over : γ ∈ S.termsOver c s c')
     (h_rank : S.HasCellRank j γ) (w : S.G E → ℝ≥0∞) (bound : ℝ≥0∞)
     (h_coset : ∀ B : Set (S.G E), B ⊆ doubleCoset γ (S.classUnipotent₀ c) (S.classUnipotent₀ c') →
       ∀ p₀ ∈ B, ∀ l : S.G E → Matrix 𝔰.κ (Fin (min 𝔰.ϱ j)) E,
         (∀ p ∈ B, IsLatticeTranslate c γ p₀ p (l p)) → ∑' p : B, w p ≤ bound) :
     ∑' p : doubleCoset γ (S.classUnipotent₀ c) (S.classUnipotent₀ c'), w p ≤
-      .ofReal (S.isotropicRowsIndex j (S.translateByClassReps c c' γ) ^ 𝔰.k) * bound := by
+      .ofReal (S.leadingIsotropicRowsIndex j (S.translateByClassReps c c' γ) ^ 𝔰.k) * bound := by
   classical
   -- The middle parts of the frames differ by `k` rows in a basis of `Λ ∩ X₀`. These rows lie in `M`
-  -- times the larger lattice in the definition of `isotropicRowsIndex`; colour them modulo `M`
+  -- times the larger lattice in the definition of `leadingIsotropicRowsIndex`; colour them modulo `M`
   -- times the smaller one. `a` is a basis of `Λ ∩ X₀`, and `Q` is an integral left inverse of its
   -- coordinates.
   obtain ⟨rows, -, hr⟩ := ValuationPairOps.exists_fullOrder 𝔰.MiddleIndex
@@ -169,15 +169,15 @@ lemma tsum_orbit_le_of_isLatticeTranslate (h_over : γ ∈ S.termsOver c s c')
   let Z : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) (𝔸f E) :=
     (S.latticeMiddle (𝔸f E)).frameGram (S.translateByClassReps c c' γ)
   let latticeBelow : Submodule (Ô E) (Fin (𝔰.ϱ + 1) → 𝔸f E) :=
-    colLattice (Ô E) (Z.submatrix (fun b : IndexBelow j ↦ b.1.castSucc) _root_.id)ᴴ
+    colLattice (Ô E) (Z.submatrix (fun b : IsotropicIndexBelow j ↦ b.1.castSucc) _root_.id)ᴴ
   have h_index : relIndex (S.ideleM • latticeBelow.toAddSubgroup)
       (S.ideleM • (colLattice (Ô E) (isotropicRows Z)ᴴ).toAddSubgroup) ≠ 0 :=
-    ((relIndex_pointwise_smul S.ideleM ..).trans_gt (isotropicRowsIndex_pos h_over h_rank)).ne'
+    ((relIndex_pointwise_smul S.ideleM ..).trans_gt (leadingIsotropicRowsIndex_pos h_over h_rank)).ne'
   have h_mem_all (p : S.G E) (hp : p ∈ doubleCoset γ (S.classUnipotent₀ c) (S.classUnipotent₀ c'))
       (i : 𝔰.κ) : (Q * D p)ᴴ.col i ∈ S.ideleM • colLattice (Ô E) (isotropicRows Z)ᴴ :=
     col_conjTranspose_mul_mem hQ (col_frameMiddle_sub_mem hp) i
   have h_card : card 𝔰.κ = 𝔰.k := by simp
-  rw [isotropicRowsIndex, submoduleIndex, ← relIndex_pointwise_smul S.ideleM, ← h_card]
+  rw [leadingIsotropicRowsIndex, submoduleIndex, ← relIndex_pointwise_smul S.ideleM, ← h_card]
   refine tsum_le_relIndex_pow_mul (fun p ↦ (Q * D p)ᴴ.col) h_index h_mem_all w bound
     fun B hB p₀ hp₀ h_colour ↦ ?_
   have hZ {p : S.G E} (hp : p ∈ B) : S.frameProducts p = S.frameProducts γ :=
@@ -503,21 +503,21 @@ omit [HasPrimitiveRoot5040 E] in
 /-- Let `γ` be a term of cell rank `j ≥ 1` over the block `(c, s, c')` and let `i = min ϱ j`. The
 number `kernelBound j γ v` bounds the integral over `X₀ ^ i` of the kernel of Schur's test at the
 place `v`. Its product over the `f` infinite places is at most
-`tailScale * (b ^ 13 / M²) ^ (i k f) * minorNorm ^ (-k / 2)`, where `minorNorm` is the absolute norm
+`tailScale * (b ^ 13 / M²) ^ (i k f) * normalizedLeadingMinorNorm ^ (-k / 2)`, where `normalizedLeadingMinorNorm` is the absolute norm
 of the leading minor of order `j` of `S.frameProducts γ`, divided by `N ^ (2 f)` if `j = ϱ + 1`. -/
 lemma prod_kernelBound_le (h_over : γ ∈ S.termsOver c s c') (h_rank : S.HasCellRank j γ)
     (hj : j ≠ 0) :
     ∏ v : NumberField.InfinitePlace E, S.kernelBound j γ v ≤
       S.tailScale * (S.b ^ 13 / S.M ^ 2) ^ (min 𝔰.ϱ j * 𝔰.k * numInfPlaces E) *
-        (√(S.minorNorm j γ))⁻¹ ^ 𝔰.k := by
+        (√(S.normalizedLeadingMinorNorm j γ))⁻¹ ^ 𝔰.k := by
   have hb : 2 ≤ S.b := two_le_b
   have hN : 0 < S.N := S.N_prime.pos
   set P : ℝ := ∏ v, ‖Φ v (leadingMinor (S.frameProducts γ) j)‖ with hP
   -- The minor is a nonzero integer of `E`.
   have h_one_le : 1 ≤ P := one_le_prod_norm_Φ (.det fun a b ↦ isIntegral_frameProducts h_over ..)
     h_rank.leadingMinor_ne_zero
-  have h_sqrt : √(S.minorNorm j γ) = P / (S.N ^ (j - 𝔰.ϱ)) ^ numInfPlaces E := by
-    rw [minorNorm, abs_norm_eq_prod_norm_sq, prod_pow, mul_assoc, pow_mul', ← div_pow,
+  have h_sqrt : √(S.normalizedLeadingMinorNorm j γ) = P / (S.N ^ (j - 𝔰.ϱ)) ^ numInfPlaces E := by
+    rw [normalizedLeadingMinorNorm, abs_norm_eq_prod_norm_sq, prod_pow, mul_assoc, pow_mul', ← div_pow,
       sqrt_sq (by positivity), pow_mul]
   have h_small : (((2 * S.frameBoxRadius ^ 2) ^ (min 𝔰.ϱ j + 1) * S.N ^ j.1) ^ numInfPlaces E / P) ^
       min 𝔰.ϱ j ≤ S.tailScale := by
@@ -578,9 +578,9 @@ set_option synthInstance.maxHeartbeats 200000 in
 One factor `schurIntegral` of Schur's test (the integral of the box cutoff of `c` times the squared
 norm of the cut Bessel function times `schurWeight`), summed over the orbit of `γ`, is at most
 `unipotentCovolume * #BesselCoord` times `tailScale² (b ^ 13 / M²) ^ (i k f)
-(isotropicRowsIndex / √minorNorm) ^ k`. Here `i = min ϱ j`, `k = |κ|` and `f` is the number of
+(leadingIsotropicRowsIndex / √normalizedLeadingMinorNorm) ^ k`. Here `i = min ϱ j`, `k = |κ|` and `f` is the number of
 infinite places. Let `Λ` be the lattice of `c` and `A` the span of the isotropic vectors `e_a`. Then
-`isotropicRowsIndex` is the index, in the lattice of the rows of products of `Λ ∩ A` with the frame
+`leadingIsotropicRowsIndex` is the index, in the lattice of the rows of products of `Λ ∩ A` with the frame
 of `translateByClassReps c c' γ = h_c⁻¹ γ h_c'`, of the part that comes from the `e_a` with
 `a < j`. -/
 lemma tsum_schurIntegral_le (h_over : γ ∈ S.termsOver c s c') (h_rank : S.HasCellRank j γ)
@@ -589,9 +589,10 @@ lemma tsum_schurIntegral_le (h_over : γ ∈ S.termsOver c s c') (h_rank : S.Has
         S.schurIntegral c c' δ (min 𝔰.ϱ j) ≤
       .ofReal (S.unipotentCovolume * (card S.BesselCoord * S.tailScale ^ 2 *
         (S.b ^ 13 / S.M ^ 2) ^ (min 𝔰.ϱ j * 𝔰.k * numInfPlaces E) *
-        (S.isotropicRowsIndex j (S.translateByClassReps c c' γ) / √(S.minorNorm j γ)) ^ 𝔰.k)) := by
+        (S.leadingIsotropicRowsIndex j (S.translateByClassReps c c' γ) /
+          √(S.normalizedLeadingMinorNorm j γ)) ^ 𝔰.k)) := by
   -- Integrate in stages, averaging over the shifts with parameter in a fundamental domain `D` of
-  -- the lattice. On each of the `isotropicRowsIndex ^ k` cosets the mean of the sum of the weights
+  -- the lattice. On each of the `leadingIsotropicRowsIndex ^ k` cosets the mean of the sum of the weights
   -- is at most `tailScale` times the integral of the kernel divided by the volume of `D`, which is
   -- at least `1`.
   have hτ : 2 ≤ S.tailScale := two_le_tailScale
@@ -602,7 +603,7 @@ lemma tsum_schurIntegral_le (h_over : γ ∈ S.termsOver c s c') (h_rank : S.Has
     S.columnLatticeDomain_spec (Fin (min 𝔰.ϱ j)) c
   set d : ℕ := min 𝔰.ϱ j * 𝔰.k * numInfPlaces E with hd
   set orbit : Set (S.G E) := doubleCoset γ (S.classUnipotent₀ c) (S.classUnipotent₀ c')
-  set index : ℕ := S.isotropicRowsIndex j (S.translateByClassReps c c' γ)
+  set index : ℕ := S.leadingIsotropicRowsIndex j (S.translateByClassReps c c' γ)
   -- Instance search finds this only when it is asked directly.
   have : Measure.IsAddHaarMeasure
       (volume : Measure (NumberField.InfinitePlace E → Fin (min 𝔰.ϱ j) → 𝔰.κ → ℂ)) := inferInstance
@@ -642,7 +643,7 @@ lemma tsum_schurIntegral_le (h_over : γ ∈ S.termsOver c s c') (h_rank : S.Has
       lintegral_boxCutoff_le_of_average c volume measurable_eichlerShift eichlerShift_mem
         (by fun_prop) h_inv D h_pos hD_finite h_mean
     _ ≤ .ofReal (index ^ 𝔰.k * (S.tailScale * (S.tailScale *
-          (S.b ^ 13 / S.M ^ 2) ^ d * (√(S.minorNorm j γ))⁻¹ ^ 𝔰.k)) *
+          (S.b ^ 13 / S.M ^ 2) ^ d * (√(S.normalizedLeadingMinorNorm j γ))⁻¹ ^ 𝔰.k)) *
           (S.unipotentCovolume * card S.BesselCoord)) := by
       grw [hC, ← ofReal_prod_of_nonneg fun v _ ↦ kernelBound_nonneg hb.le v,
         prod_kernelBound_le h_over h_rank hj, ← ofReal_natCast]
@@ -656,18 +657,18 @@ lemma tsum_schurIntegral_le (h_over : γ ∈ S.termsOver c s c') (h_rank : S.Has
 unity, with size parameter `b`, `M = p₀ p₁` and `k = dim X₀`. Let `γ` have cell rank `j ≥ 1` and lie
 over the block `(c, s, c')`. The square of the sum over its orbit of the absolute amplitudes, taken
 with the cut Bessel functions `W♭` (`.cut`), is at most
-`(V d τ² (b ^ 13 / M²) ^ (i k f))² (N ^ f / minorGauge) ^ k`.
+`(V d τ² (b ^ 13 / M²) ^ (i k f))² (N ^ f / indexNormalizedBorderedMinorNorm) ^ k`.
 Here `i = min ϱ j`, `V` is `unipotentCovolume`, the common covolume of the
 unipotent groups of the classes, `d` is the number of Bessel coordinates, `τ = tailScale`, `f` is
-the number of infinite places, and the gauge `minorGauge` is `N ^ f * minorNorm` divided by the two
-indices `isotropicRowsIndex` of the term. -/
+the number of infinite places, and the gauge `indexNormalizedBorderedMinorNorm` is `N ^ f * normalizedLeadingMinorNorm` divided by the two
+indices `leadingIsotropicRowsIndex` of the term. -/
 theorem sq_tsum_amplitudeMajorant_doubleCoset_le (h_over : γ ∈ S.termsOver c s c')
     (h_rank : S.HasCellRank j γ) (hj : j ≠ 0) :
     (∑' δ : doubleCoset γ (S.classUnipotent₀ c) (S.classUnipotent₀ c'),
       S.amplitudeMajorant .cut c c' δ) ^ 2 ≤
       .ofReal ((S.unipotentCovolume * card S.BesselCoord * S.tailScale ^ 2 *
           (S.b ^ 13 / S.M ^ 2) ^ (min 𝔰.ϱ j * 𝔰.k * numInfPlaces E)) ^ 2 *
-        (S.N ^ numInfPlaces E / S.minorGauge j c c' γ) ^ 𝔰.k) := by
+        (S.N ^ numInfPlaces E / S.indexNormalizedBorderedMinorNorm j c c' γ) ^ 𝔰.k) := by
   -- By Cauchy–Schwarz the square is at most the product of the sums of the two factors, for `γ`
   -- and for `γ⁻¹`.
   have hN : 0 < S.N := S.N_prime.pos
@@ -690,13 +691,15 @@ theorem sq_tsum_amplitudeMajorant_doubleCoset_le (h_over : γ ∈ S.termsOver c 
     simp [h_orbit, doubleCoset, mul_assoc, -Set.mul_singleton, -Set.singleton_mul]
   have h_translate_inv : S.translateByClassReps c' c γ⁻¹ = (S.translateByClassReps c c' γ)⁻¹ := by
     simp [translateByClassReps, mul_assoc]
-  have h_ratio : S.N ^ numInfPlaces E / S.minorGauge j c c' γ =
-      S.isotropicRowsIndex j (S.translateByClassReps c c' γ) / √(S.minorNorm j γ) *
-        (S.isotropicRowsIndex j (S.translateByClassReps c c' γ)⁻¹ / √(S.minorNorm j γ)) := by
-    rw [h_rank.minorGauge_eq, div_mul_div_comm, mul_self_sqrt h_rank.minorNorm_pos.le,
+  have h_ratio : S.N ^ numInfPlaces E / S.indexNormalizedBorderedMinorNorm j c c' γ =
+      S.leadingIsotropicRowsIndex j (S.translateByClassReps c c' γ) / √(S.normalizedLeadingMinorNorm j γ) *
+        (S.leadingIsotropicRowsIndex j (S.translateByClassReps c c' γ)⁻¹ /
+          √(S.normalizedLeadingMinorNorm j γ)) := by
+    rw [h_rank.indexNormalizedBorderedMinorNorm_eq, div_mul_div_comm,
+      mul_self_sqrt h_rank.normalizedLeadingMinorNorm_pos.le,
       div_div_eq_mul_div, mul_div_mul_left _ _ (by positivity)]
   grw [h_schur, h_inverse, tsum_schurIntegral_le h_over h_rank hj,
-    tsum_schurIntegral_le (termsOver.inv h_over) h_rank.inv hj, minorNorm_inv, h_translate_inv,
+    tsum_schurIntegral_le (termsOver.inv h_over) h_rank.inv hj, normalizedLeadingMinorNorm_inv, h_translate_inv,
     ← ofReal_mul (by positivity), h_ratio, mul_pow _ _ 𝔰.k]
   exact ofReal_le_ofReal (le_of_eq (by ring))
 
@@ -742,27 +745,28 @@ lemma b_pow_div_M_sq_le : S.b ^ 13 / (S.M : ℝ) ^ 2 ≤ (S.b ^ 4 * S.M)⁻¹ :=
   exact h_pow
 
 /-- Let `γ` lie over the block `(c, s, c')` and have cell rank `j ≥ 1`, and let
-`termDiscNorm γ ≤ N ^ f * minorNorm j γ`, so that `maxGauge` equals `minorGauge` at `γ`. Then the
+`termDiscNorm γ ≤ N ^ f * normalizedLeadingMinorNorm j γ`, so that `maxMinorGaugeAndDiscNorm` equals `indexNormalizedBorderedMinorNorm` at `γ`. Then the
 absolute amplitudes of the terms of its orbit, taken with the cut Bessel functions `W♭` (`.cut`),
 add up to at most `unipotentCovolume` times `orbitBound`, which is
-`α² √(D_j / (n_p (M ^ (2 i f) x) ^ k))` at the gauge `x = maxGauge`. Here `i = min ϱ j`,
+`α² √(D_j / (n_p (M ^ (2 i f) x) ^ k))` at the gauge `x = maxMinorGaugeAndDiscNorm`. Here `i = min ϱ j`,
 `k = dim X₀`, `D_j` is the second moment `cellRankSecondMoment j`, `n_p = pairCountScale` and
 `α = tailScale`. -/
 lemma tsum_amplitudeMajorant_orbit_le (h_over : γ ∈ S.termsOver c s c')
     (h_rank : S.HasCellRank j γ) (hj : j ≠ 0)
-    (h_disc_le : S.termDiscNorm γ ≤ S.N ^ numInfPlaces E * S.minorNorm j γ) :
+    (h_disc_le : S.termDiscNorm γ ≤ S.N ^ numInfPlaces E * S.normalizedLeadingMinorNorm j γ) :
     ∑' δ : doubleCoset γ (S.classUnipotent₀ c) (S.classUnipotent₀ c'),
       S.amplitudeMajorant .cut c c' δ ≤
-      .ofReal (S.unipotentCovolume * S.orbitBound j (S.maxGauge j c c' γ)) := by
+      .ofReal (S.unipotentCovolume * S.orbitBound j (S.maxMinorGaugeAndDiscNorm j c c' γ)) := by
   classical
   have hτ : 2 ≤ S.tailScale := two_le_tailScale
   have h_identityMoment_nonneg : 0 ≤ S.identitySecondMoment := identitySecondMoment_nonneg
   have h_rankMoment_nonneg : 0 ≤ S.cellRankSecondMoment j := cellRankSecondMoment_nonneg j
   have hV : 0 < S.unipotentCovolume := S.unipotentCovolume_pos
   have hb_pos : 0 < S.b := b_pos
-  have h_gauge : S.maxGauge j c c' γ = S.minorGauge j c c' γ := by
-    rw [h_rank.maxGauge_eq, max_eq_right h_disc_le, h_rank.minorGauge_eq]
-  have h_pos : 0 < S.minorGauge j c c' γ := (maxGauge_pos h_over h_rank).trans_eq h_gauge
+  have h_gauge : S.maxMinorGaugeAndDiscNorm j c c' γ = S.indexNormalizedBorderedMinorNorm j c c' γ := by
+    rw [h_rank.maxMinorGaugeAndDiscNorm_eq, max_eq_right h_disc_le, h_rank.indexNormalizedBorderedMinorNorm_eq]
+  have h_pos : 0 < S.indexNormalizedBorderedMinorNorm j c c' γ :=
+    (maxMinorGaugeAndDiscNorm_pos h_over h_rank).trans_eq h_gauge
   rw [← ENNReal.pow_le_pow_left_iff two_ne_zero, orbitBound, ← ofReal_pow (by positivity)]
   refine (sq_tsum_amplitudeMajorant_doubleCoset_le h_over h_rank hj).trans (ofReal_le_ofReal ?_)
   -- One factor `card S.BesselCoord` is at most `b ^ (2 k f) = tailScale ^ 8`; the other is part

@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
-public import New.YoungDiagram.LiftIndicesAndLabels
+public import New.YoungDiagram.Indices.RowIndices
 
 /-! # Numbering the blocks of an iterated sum -/
 

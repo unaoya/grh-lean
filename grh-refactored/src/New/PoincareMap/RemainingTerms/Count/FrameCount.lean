@@ -13,7 +13,7 @@ uniformly independent, so the vectors shared by the two frames of a near term ar
 
 ## Main definitions and results
 
-* `New.BesselSeriesData.IsNearTermAt.eq_of_frameImage_eq`: near terms moved by elements of
+* `New.BesselSeriesData.IsNearCellRepresentativeWithBesselFactor.eq_of_frameImage_eq`: near terms moved by elements of
   `New.BesselSeriesData.classUnipotent₀` are determined by their frames.
 * `New.BesselSeriesData.HasCellRank.mulVec_eStar_eq_zero_and_sum_indexX₀_le`,
   `New.BesselSeriesData.col_eq_zero_of_norm_lt_one`: certain vectors have a short `X₀`-part, and a short
@@ -30,7 +30,7 @@ Notions from other files:
   discriminant `termDisc` of γ is nonzero exactly when j = ϱ + 1.
 * `New.BesselSeriesData.classUnipotent₀`: the rational unipotent elements of level M for the class c that fix
   every vector of the frame.
-* `New.BesselSeriesData.IsNear`: γ is near if y and γ⁻¹y are both boxed points for some archimedean y.
+* `New.BesselSeriesData.HasBoxOverlap`: γ is near if y and γ⁻¹y are both boxed points for some archimedean y.
 
 ## Relation to the literature
 
@@ -41,7 +41,7 @@ See `New.PoincareMap.RemainingTerms.Sum` for related work.
 ## Short vectors of terms with a cell rank, and near terms with equal frames
 
 Throughout, "`γ` has cell rank `j`" means `S.HasCellRank j γ` (this is not the level `M = S.M`). In
-this section only `IsNearTermAt.eq_of_frameImage_eq` assumes `S.HasLevelAndSizeBounds`, and no lemma assumes
+this section only `IsNearCellRepresentativeWithBesselFactor.eq_of_frameImage_eq` assumes `S.HasLevelAndSizeBounds`, and no lemma assumes
 a primitive 5040th root of unity in `E`.
 -/
 
@@ -122,12 +122,13 @@ lemma col_eq_zero_of_norm_lt_one {n : Type} {l : Matrix 𝔰.κ n E}
 /-- Let `S` satisfy the standing hypotheses `S.HasLevelAndSizeBounds` on the level and the sizes. Let `u` and
 `u'` be in `U⁰_c = S.classUnipotent₀ c`, the rational unipotent elements of level `S.M` for the
 class `c` that fix the standard frame. Let `p = (c', γ)` and `p' = (c'', γ')` be near terms for `c`
-at the same position `t` (`IsNearTermAt`). If `u γ` and `u' γ'` have the same frame image
+at the same position `t` (`IsNearCellRepresentativeWithBesselFactor`). If `u γ` and `u' γ'` have the same frame image
 (`frameImage`), then `p = p'`. -/
-lemma IsNearTermAt.eq_of_frameImage_eq [S.HasLevelAndSizeBounds]
+lemma IsNearCellRepresentativeWithBesselFactor.eq_of_frameImage_eq [S.HasLevelAndSizeBounds]
     {t : S.reducedImage besselS} {p p' : S.Classes × S.G E}
     {u u' : S.G E} (hu : u ∈ S.classUnipotent₀ c) (hu' : u' ∈ S.classUnipotent₀ c)
-    (hp : S.IsNearTermAt c t p) (hp' : S.IsNearTermAt c t p')
+    (hp : S.IsNearCellRepresentativeWithBesselFactor c t p)
+    (hp' : S.IsNearCellRepresentativeWithBesselFactor c t p')
     (h_frame : frameImage (u * p.2).val.val = frameImage (u' * p'.2).val.val) :
     p = p' := by
   obtain ⟨⟨⟨-, hp_rep⟩, -⟩, s, hs, rfl⟩ := hp
@@ -310,12 +311,12 @@ lemma norm_sum_div_basisScale_smul_frameVector_le [S.HasLevelAndSizeBounds] {z :
   exact le_of_eq (by ring)
 
 /-- Assume `S.HasLevelAndSizeBounds`, the standing hypotheses on the level and the sizes. Let `γ` be near
-(`S.IsNear γ`): for some point `y` of `𝔰.G₁` at each infinite place, both `y` and `γ⁻¹ y` lie in
+(`S.HasBoxOverlap γ`): for some point `y` of `𝔰.G₁` at each infinite place, both `y` and `γ⁻¹ y` lie in
 `boxedPoints`. Let `Y` be the first `j` rows of the matrix `S.frameProducts γ` of products
 `h(f_i, γ f_l)`, completed by rows of the identity matrix. At every infinite place `v`, with
 embedding `Φ v`, the entries of the adjugate of `Y` have norm at most
 `S.b ^ ((2 + 134 𝔰.n) 𝔰.ϱ)`. -/
-lemma IsNear.norm_adjugate_paddedLeading_le [S.HasLevelAndSizeBounds] {γ : S.G E} (h_near : S.IsNear γ)
+lemma HasBoxOverlap.norm_adjugate_paddedLeading_le [S.HasLevelAndSizeBounds] {γ : S.G E} (h_near : S.HasBoxOverlap γ)
     (j : Fin (𝔰.ϱ + 2)) (v : InfinitePlace E) (k l : Fin (𝔰.ϱ + 1)) :
     ‖Φ v ((paddedLeading j (S.frameProducts γ)).adjugate k l)‖ ≤
       S.b ^ ((2 + 134 * 𝔰.n) * 𝔰.ϱ) := by
@@ -333,8 +334,9 @@ lemma IsNear.norm_adjugate_paddedLeading_le [S.HasLevelAndSizeBounds] {γ : S.G 
 `γ f · adj Y`, where `f` is the frame, `γ f = frameImage γ`, and `Y` consists of the first `j` rows
 of the matrix of products completed by rows of `1`; the columns `k < j` are set to `0`. For `γ` of
 cell rank `j` these columns lie both in the span of `f` and in the span of `γ f`. There are none
-when `j = ϱ + 1`. -/
-noncomputable def sharedVectors (S : BesselSeriesData E 𝔰) (j : Fin (𝔰.ϱ + 2)) (γ : S.G E) :
+when `j = ϱ + 1`.
+The name `sharedVectors` referred to these columns lying in both frame spans at cell rank `j`. -/
+noncomputable def sharedIsotropicCoords (S : BesselSeriesData E 𝔰) (j : Fin (𝔰.ϱ + 2)) (γ : S.G E) :
     Matrix (Fin 𝔰.ϱ) (Fin (𝔰.ϱ + 1)) E :=
   of fun (a : Fin 𝔰.ϱ) (k : Fin (𝔰.ϱ + 1)) ↦
     if j.val ≤ k.val then
@@ -378,13 +380,13 @@ lemma frameProducts_mul_of_mem_besselU0 {S : BesselSeriesData E 𝔰} {u : S.G E
 
 /-- Let `γ` have cell rank `j` (`S.HasCellRank j γ`) and let `u` be in `besselU0`, the unipotent
 elements that fix each vector of the frame `f`. Then `u γ` and `γ` have the same shared vectors (the
-first `ϱ` coordinates of the columns `k ≥ j` of `γ f · adj Y`, see `sharedVectors`), as these
+first `ϱ` coordinates of the columns `k ≥ j` of `γ f · adj Y`, see `sharedIsotropicCoords`), as these
 columns lie in the span of `f`. -/
-lemma HasCellRank.sharedVectors_mul_of_mem_besselU0 {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E]
+lemma HasCellRank.sharedIsotropicCoords_mul_of_mem_besselU0 {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E]
     {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} (h : S.HasCellRank j γ) {u : S.G E} (hu : u ∈ besselU0) :
-    S.sharedVectors j (u * γ) = S.sharedVectors j γ := by
+    S.sharedIsotropicCoords j (u * γ) = S.sharedIsotropicCoords j γ := by
   ext a k
-  simp only [sharedVectors, of_apply, frameProducts_mul_of_mem_besselU0 hu]
+  simp only [sharedIsotropicCoords, of_apply, frameProducts_mul_of_mem_besselU0 hu]
   split_ifs with hk
   · set Y : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E := paddedLeading j (S.frameProducts γ)
     have hw : frameImage 1 *ᵥ sharedAdjugateFrameCoords j γ k = frameImage γ *ᵥ Y.adjugate.col k :=
@@ -399,18 +401,18 @@ lemma HasCellRank.sharedVectors_mul_of_mem_besselU0 {S : BesselSeriesData E 𝔰
 
 /-- Let `S` satisfy the standing hypotheses `S.HasLevelAndSizeBounds` on the level and the sizes. Let `γ`
 have cell rank `j`. Let `γ` also be near. Let `Y` be the first `j` rows of `S.frameProducts γ`
-completed by rows of `1`. If `j ≤ k`, column `k` of `S.sharedVectors j γ` consists of the
+completed by rows of `1`. If `j ≤ k`, column `k` of `S.sharedIsotropicCoords j γ` consists of the
 coordinates along `e₁, …, e_ϱ` of column `k` of `γ f · adj Y`, which lies in the spans of both the
 frame `f` and `γ f`. If `k < j`, the column is zero. All these entries have norm at most
 `S.b ^ (182 n²)` under the embedding `Φ v` of every infinite place `v`, where `n = ϱ + 1`. -/
-lemma HasCellRank.norm_sharedVectors_le [S.HasLevelAndSizeBounds] [HasPrimitiveRoot5040 E]
-    {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} (h : S.HasCellRank j γ) (h_near : S.IsNear γ)
+lemma HasCellRank.norm_sharedIsotropicCoords_le [S.HasLevelAndSizeBounds] [HasPrimitiveRoot5040 E]
+    {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} (h : S.HasCellRank j γ) (h_near : S.HasBoxOverlap γ)
     (v : InfinitePlace E) (a : Fin 𝔰.ϱ) (k : Fin (𝔰.ϱ + 1)) :
-    ‖Φ v (S.sharedVectors j γ a k)‖ ≤ S.b ^ (182 * 𝔰.n ^ 2) := by
+    ‖Φ v (S.sharedIsotropicCoords j γ a k)‖ ≤ S.b ^ (182 * 𝔰.n ^ 2) := by
   -- The vector is `γ f x = f w` with `x` a column of the adjugate of `Y`. At the boxed point
   -- `γ⁻¹ y` its length is bounded because `x` is; at the boxed point `y` this bounds `w`.
   have hb : 1 ≤ S.b := S.one_le_b
-  rw [sharedVectors, of_apply]
+  rw [sharedIsotropicCoords, of_apply]
   split_ifs with hk
   swap
   · simpa using pow_nonneg (zero_le_one.trans hb) _
@@ -643,20 +645,20 @@ lemma conjTranspose_mul_isotropicRows_eq_neg {γ γ' : S.G E} {ξ : Matrix (Fin 
   exact eq_neg_of_add_eq_zero_right h_gram
 
 /-- Let `γ` and `γ'` have the same matrix of products `S.frameProducts` and the same shared vectors
-`S.sharedVectors j`. Here `Y = paddedLeading j (S.frameProducts γ)` is the first `j` rows of the
+`S.sharedIsotropicCoords j`. Here `Y = paddedLeading j (S.frameProducts γ)` is the first `j` rows of the
 matrix of products completed by rows of `1`. Let `ξ` be the first block of rows (`toRows₁`) of
 `frameImage γ' - frameImage γ`, the difference of the images `γ' f`, `γ f` of the frame. Then the
 columns `k ≥ j` of `ξ adj Y` vanish. -/
 lemma frameImage_sub_mul_adjugate_apply_eq_zero {γ γ' : S.G E}
     (hZ : S.frameProducts γ' = S.frameProducts γ)
-    (h_shared : S.sharedVectors j γ' = S.sharedVectors j γ) (i : Fin 𝔰.ϱ) {k : Fin (𝔰.ϱ + 1)}
+    (h_shared : S.sharedIsotropicCoords j γ' = S.sharedIsotropicCoords j γ) (i : Fin 𝔰.ϱ) {k : Fin (𝔰.ϱ + 1)}
     (hk : j.val ≤ k.val) :
     ((frameImage γ'.val.val - frameImage γ.val.val).toRows₁ *
       (paddedLeading j (S.frameProducts γ)).adjugate) i k = 0 := by
   set Y : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) E := paddedLeading j (S.frameProducts γ)
   change ((frameImage γ'.val.val - frameImage γ.val.val) * Y.adjugate) (.inl i) k = 0
   rw [Matrix.sub_mul, Matrix.sub_apply, sub_eq_zero]
-  simpa only [sharedVectors, of_apply, ite_eq_left hk, hZ] using congrFun₂ h_shared i k
+  simpa only [sharedIsotropicCoords, of_apply, ite_eq_left hk, hZ] using congrFun₂ h_shared i k
 
 /-- Add the skew shear on the rows of the isotropic subspace of the frame. -/
 noncomputable def frameRowShearMatrix (S : BesselSeriesData E 𝔰) (σ : Matrix (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) E) :
@@ -713,7 +715,7 @@ lemma frameRowShear_spec [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds]
 
 /-- Let `S` satisfy the standing hypotheses `S.HasLevelAndSizeBounds` on the level and the sizes. Let `γ` and
 `γ'` have the same integral matrix of products `Z = S.frameProducts γ` with nonzero leading minor of
-order `j`, and the same shared vectors `S.sharedVectors j`. Let `Y` be the first `j` rows of `Z`
+order `j`, and the same shared vectors `S.sharedIsotropicCoords j`. Let `Y` be the first `j` rows of `Z`
 completed by rows of `1`. If the two frames agree outside the isotropic space and differ there by
 `S.frameModulus j Z = M det (Y Yᴴ)` times an integral matrix `X`, then a move, an element of the
 unipotent group `S.classUnipotent₀ c` of level `M = S.M` fixing the standard frame, carries the
@@ -723,7 +725,7 @@ lemma exists_mem_classUnipotent₀_frameImage_mul_eq [HasPrimitiveRoot5040 E] {�
     (hZ : S.frameProducts γ' = S.frameProducts γ)
     (hZ_int : ∀ a b : Fin (𝔰.ϱ + 1), IsIntegral ℤ (S.frameProducts γ a b))
     (h_minor : leadingMinor (S.frameProducts γ) j ≠ 0)
-    (h_shared : S.sharedVectors j γ' = S.sharedVectors j γ)
+    (h_shared : S.sharedIsotropicCoords j γ' = S.sharedIsotropicCoords j γ)
     (h_rows : ∀ (i : 𝔰.MiddleIndex ⊕ Fin 𝔰.ϱ) (a : Fin (𝔰.ϱ + 1)),
       γ'.val (.inr i) (𝔰.besselFrame a) = γ.val (.inr i) (𝔰.besselFrame a))
     {X : Matrix (Fin 𝔰.ϱ) (Fin (𝔰.ϱ + 1)) E}

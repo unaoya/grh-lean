@@ -11,7 +11,7 @@
  },
  "Ab": {
   "label": "A(b) 指数",
-  "name": "New.Data.signedIndexAtLe_projectedPoincare",
+  "name": "New.Data.targetIndexNorm_projectedPoincare_le",
   "group": "上界"
  },
  "B": {
@@ -54,7 +54,7 @@
  },
  "C": {
   "label": "下界 C",
-  "name": "New.Data.integral_forms_long_of_signedIndexAtLe",
+  "name": "New.Data.integral_forms_long_of_targetIndexNorm_le",
   "group": "下界"
  },
  "covol": {
@@ -94,7 +94,7 @@
  },
  "e2": {
   "label": "② 大きさ ＝ L 値",
-  "name": "New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize",
+  "name": "New.Data.CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq",
   "group": "jet の評価",
   "editions": {
    "grh": "New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize"
@@ -407,7 +407,7 @@
  },
  "trivialLiftLValue": {
   "label": "ひねらない持ち上げのノルムと L 値",
-  "name": "New.Data.pairLiftLogConstant_spec",
+  "name": "New.pairLiftLogConstant_spec",
   "editions": {
    "grh": "New.Data.exists_log_norm_inner_trivialLift_eq",
    "snap-20261201-1": "New.Data.trivialLiftLogConstant_spec"

@@ -2,7 +2,7 @@ module
 
 public import New.AutomorphicForm.Spaces.Forms
 public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
-public import New.YoungDiagram.Weights
+public import New.YoungDiagram.Weights.Weights
 public import New.AutomorphicForm.Levels.SourceLevel
 
 /-!

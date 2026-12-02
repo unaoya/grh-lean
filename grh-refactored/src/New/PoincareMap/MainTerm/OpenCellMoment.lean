@@ -5,8 +5,8 @@ public import New.PoincareMap.MainTerm.Constants
 public import New.PoincareMap.MainTerm.FiniteSieve.SieveSystem
 public import New.PoincareMap.Terms.Cutoffs.SecondMoment
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
-public import New.YoungDiagram.LiftIndicesAndLabels
-public import Lib.LocalGL.Shintani.LabelCharacters
+public import New.YoungDiagram.Indices.RowIndices
+public import Lib.General.FiniteGL.Shintani.LabelCharacters
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 
 /-!
@@ -26,7 +26,7 @@ the open reductions that fix the vectors at `Sg`.
 * `New.BesselSeriesData.sum_norm_sum_cosetAmplitude_sq_le`: the estimate for finitely many distinct classes
   whose reductions fix the vectors at `Sg`. The bound is (1 + b⁻⁴) b^(−6 𝔰.k |Sg|) times the main
   second moment times `unipotentCovolume`².
-* `New.BesselSeriesData.linkSecondMoment_isOpenElement_le`: the squared norms of the class sums of the cut
+* `New.BesselSeriesData.linkSecondMoment_openCell_le`: the squared norms of the class sums of the cut
   function add up to at most the same bound. The sum runs over all links, pairs of classes and
   reductions s that are open and fix the vectors at `Sg`; only terms with `termDisc γ ≠ 0` enter.
 
@@ -115,7 +115,7 @@ lemma sum_norm_sum_cosetAmplitude_sq_le [S.HasLevelAndSizeBounds]
   let topSum : ℝ := (∑ t' ∈ univ.image t, ∑ p : Fin 𝔰.ϱ → T₀, ∑ q : Fin 𝔰.ϱ → T₀,
     (∏ v, (S.besselSystem v).bandLimit 𝔰.n (x v p t') (x v q t')) *
       (G.lastEntryDensity (S.piNAt T) Y (y p t') (y q t') / Y.massRatio.toReal)).re
-  have h_siegel : S.normalizingConst kPred ^ 2 * ∑ i : ι, ‖∑ p : Fin 𝔰.ϱ → T₀,
+  have h_siegel : S.frameScaleProductOverBesselCard kPred ^ 2 * ∑ i : ι, ‖∑ p : Fin 𝔰.ϱ → T₀,
       S.cosetAmplitude .cut (c i) (S.reduction (n i)) (c' i)
         (Floors.FloorGroups.weylElem 𝔰.ϱ (padTuple (fun a ↦ (p a).val) (t i)) * σ i)‖ ^ 2 ≤
       (1 + S.b⁻¹ ^ 6) * S.scaledSiegelConst * topSum :=
@@ -124,7 +124,7 @@ lemma sum_norm_sum_cosetAmplitude_sq_le [S.HasLevelAndSizeBounds]
   have h_sieve : topSum ≤ (∏ i ∈ range 𝔰.n, S.poissonConst i) *
       ((∏ v, (1 + S.b⁻¹ ^ 10) / (S.besselSystem v).deg) *
           ((1 + S.b⁻¹ ^ 6) / (S.b ^ (6 * 𝔰.k)) ^ #Sg) +
-        S.b ^ (2403 * 𝔰.n ^ 9 * Core.numInfPlaces E) * S.decayConst) := by
+        S.b ^ (2403 * 𝔰.n ^ 9 * Core.numInfPlaces E) * S.archimedeanDecayFactor) := by
     have h_top_index : ¬𝔰.n ≤ 𝔰.ϱ := Nat.not_succ_le_self 𝔰.ϱ
     simpa only [ite_eq_right h_top_index] using
       S.re_sum_bandLimit_mul_sieveForm_le T h_bessel_bounds hT₀ hT_M.out hY_sys
@@ -133,7 +133,7 @@ lemma sum_norm_sum_cosetAmplitude_sq_le [S.HasLevelAndSizeBounds]
     unfold scaledSiegelConst siegelConst
     positivity
   have hSg : #Sg ≤ Core.numInfPlaces E := Sg.card_le_univ.trans_eq (S.card_chosenPlaces 0)
-  refine le_of_mul_le_mul_left (h_siegel.trans ?_) (normalizingConst_sq_pos kPred)
+  refine le_of_mul_le_mul_left (h_siegel.trans ?_) (frameScaleProductOverBesselCard_sq_pos kPred)
   exact (mul_le_mul_of_nonneg_left h_sieve h_coeff).trans (sieve_constant_le hk hSg)
 
 /-- Let `S` be an admissible filling of shape `𝔰` over a CM field `E` with Weil data, `Sg` a set of
@@ -149,12 +149,14 @@ size ϱ of the frame products of `γ`. The bound is `(1 + b⁻⁴) b^(-6 𝔰.k 
 size parameter of `S`, `𝔰.k` is the rank of X₀, `mass` is the mass of the genus of the standard
 Hermitian lattice of rank `𝔰.r`, and `unipotentCovolume` is an explicit number which, if `E`
 contains a primitive 5040th root of unity, is the integral of the cutoff `S.classCutoff c` over the
-real unipotent group, for every class `c` (`lintegral_classCutoff_eq_unipotentCovolume`). -/
-theorem linkSecondMoment_isOpenElement_le [S.HasLevelAndSizeBounds]
+real unipotent group, for every class `c` (`lintegral_classCutoff_eq_unipotentCovolume`).
+The name `linkSecondMoment_isOpenElement_le` referred to the open-cell condition on the
+residue element. -/
+theorem linkSecondMoment_openCell_le [S.HasLevelAndSizeBounds]
     (h_bessel_bounds : S.HasBesselLocalBounds) (Sg : Finset (S.chosenPlaces 0))
     (fixedVectors : ∀ w : S.chosenPlaces 0, S.FrameVector w) :
     linkSecondMoment {γ : S.G E | S.termDisc γ ≠ 0}
-      {s : S.ResidueGL | s ∈ S.fixer Sg fixedVectors ∧ S.IsOpenElement s} ≤
+      {s : S.ResidueGL | s ∈ S.fixer Sg fixedVectors ∧ S.HasNonzeroLeadingFrameMinorsAtSomePlace s} ≤
       .ofReal ((1 + (S.b ^ 4)⁻¹) * (S.b ^ (6 * 𝔰.k))⁻¹ ^ #Sg * S.mainSecondMoment *
         S.unipotentCovolume ^ 2) := by
   -- The left side is a sum of squared norms of blocks. It suffices to bound finite sums `F` of
@@ -167,7 +169,8 @@ theorem linkSecondMoment_isOpenElement_le [S.HasLevelAndSizeBounds]
   simp_rw [linkSecondMoment, ← ENNReal.tsum_prod]
   refine (tsum_subtype_support _).ge.trans (ENNReal.summable.tsum_le_of_sum_le fun F ↦ ?_)
   -- a block `j` has two classes, a reduction and a link
-  let block (j : F) : S.Classes × S.Classes × {s | s ∈ S.fixer Sg fixedVectors ∧ S.IsOpenElement s} ×
+  let block (j : F) : S.Classes × S.Classes ×
+      {s | s ∈ S.fixer Sg fixedVectors ∧ S.HasNonzeroLeadingFrameMinorsAtSomePlace s} ×
       Submodule E (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → E) := j.val.val
   let c (j : F) : S.Classes := (block j).fst
   let c' (j : F) : S.Classes := (block j).snd.fst
@@ -175,7 +178,8 @@ theorem linkSecondMoment_isOpenElement_le [S.HasLevelAndSizeBounds]
   let Λ (j : F) : Submodule E (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → E) := (block j).snd.snd.snd
   let classSum (j : F) : EuclideanSpace ℂ (S.BesselCoord × S.BesselCoord) :=
     S.amplitudeSum .cut (S.termsOfLink (Λ j)) (c j) (s j) (c' j)
-  have hs (j : F) : s j ∈ S.fixer Sg fixedVectors ∧ S.IsOpenElement (s j) := (block j).snd.snd.fst.prop
+  have hs (j : F) : s j ∈ S.fixer Sg fixedVectors ∧
+      S.HasNonzeroLeadingFrameMinorsAtSomePlace (s j) := (block j).snd.snd.fst.prop
   have h_ne (j : F) : classSum j ≠ 0 := by simpa using show ‖classSum j‖ₑ ^ 2 ≠ 0 from j.val.prop
   have h_class (j : F) : ∃ (t : Eˣ) (σ : S.G E) (n : S.latticeStabilizer),
       S.IsBigCellLinkRepresentative T (c j) (s j) (c' j) (Λ j) t σ n ∧

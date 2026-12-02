@@ -58,6 +58,20 @@ noncomputable def maximalMinorAnnihilatingRow {μ : n → LocField w} {b : r}
     have h_pos : 0 < v (μ (ι b)) := (Valuation.pos_iff _).2 h_ne
     simp [mem_LocInt, div_le_one₀ h_pos, h_max]⟩
 
+omit [Fintype r] [Fintype n] [DecidableEq r] [DecidableEq n] in
+/-- The normalized row over the local field has entry `μ a / μ (ι b)` in column `a`. -/
+lemma maximalMinorAnnihilatingRow_coe {μ : n → LocField w} {b : r}
+    (h_ne : μ (ι b) ≠ 0) (h_max : ∀ a : n, v (μ a) ≤ v (μ (ι b))) (a : n) :
+    (maximalMinorAnnihilatingRow h_ne h_max a).val = μ a / μ (ι b) :=
+  rfl
+
+omit [Fintype r] [Fintype n] [DecidableEq r] [DecidableEq n] in
+/-- Division by the pivot makes the entry in column `ι b` equal to one. -/
+lemma maximalMinorAnnihilatingRow_pivot {μ : n → LocField w} {b : r}
+    (h_ne : μ (ι b) ≠ 0) (h_max : ∀ a : n, v (μ a) ≤ v (μ (ι b))) :
+    maximalMinorAnnihilatingRow h_ne h_max (ι b) = 1 :=
+  Subtype.ext ((maximalMinorAnnihilatingRow_coe h_ne h_max (ι b)).trans (div_self h_ne))
+
 omit [Fintype r] [DecidableEq r] [DecidableEq n] in
 /-- The normalized row from a maximal pivot is an annihilating row for the matrix. -/
 lemma maximalMinorAnnihilatingRow_spec {μ : n → LocField w} (hμ : μ ᵥ* x = 0) {b : r}
@@ -65,15 +79,16 @@ lemma maximalMinorAnnihilatingRow_spec {μ : n → LocField w} (hμ : μ ᵥ* x 
     (h_lt : ¬chosen → ∀ a : n, a ∉ Set.range ι → v (μ a) < v (μ (ι b))) :
     let l := maximalMinorAnnihilatingRow h_ne h_max
     IsAnnihilatingRow ι chosen x l := by
-  have h_pos : 0 < v (μ (ι b)) := (Valuation.pos_iff _).2 h_ne
-  let l (a : n) : LocInt w := ⟨μ a / μ (ι b), by simp [mem_LocInt, div_le_one₀ h_pos, h_max]⟩
-  change IsAnnihilatingRow ι chosen x l
+  intro l
   refine ⟨?_, fun h_zero ↦ ?_, fun h_not a ha ↦ ?_⟩
-  · have h_row : (fun a : n ↦ (l a).val) = (μ (ι b))⁻¹ • μ := funext fun a ↦ div_eq_inv_mul _ _
+  · have h_row : (fun a : n ↦ (l a).val) = (μ (ι b))⁻¹ • μ := funext fun a ↦
+      (maximalMinorAnnihilatingRow_coe h_ne h_max a).trans (div_eq_inv_mul _ _)
     rw [h_row, smul_vecMul, hμ, smul_zero]
-  · have h_one : l (ι b) = 1 := Subtype.ext (div_self h_ne)
+  · have h_one : l (ι b) = 1 := maximalMinorAnnihilatingRow_pivot h_ne h_max
     simpa [h_one] using congrFun h_zero b
-  · have h_small : v (l a).val < 1 := by simpa [l, div_lt_one₀ h_pos] using h_lt h_not a ha
+  · have h_pos : 0 < v (μ (ι b)) := (Valuation.pos_iff _).2 h_ne
+    have h_small : v (l a).val < 1 := by
+      simpa [l, maximalMinorAnnihilatingRow_coe, div_lt_one₀ h_pos] using h_lt h_not a ha
     rw [← residueOrZero_coe, residueOrZero_eq_zero.2 h_small.ne]
 
 /-- The first column of greatest valuation in the supplied order. -/

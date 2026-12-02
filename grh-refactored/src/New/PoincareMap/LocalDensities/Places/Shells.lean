@@ -64,9 +64,9 @@ structure Gauge.IsShell (Γ : Gauge F) (j : ℕ) (p q : ℕ → Aˣ) (W : T.G �
     S ⊆ ⋃ Γ' ∈ 𝒢, Γ'.positionsOfSize ∧ ∀ Γ' ∈ 𝒢, Γ'.loss ≤ Γ.loss * height ^ 2
   /-- Far means deep: if `σ < 1` and `Γ.loss ^ (1200 n²) ≤ σ^(400 n²) height`, every active point
   has a vector of depth at least `σ⁻²` after the head. -/
-  hasDeepVector : ∀ x ∈ S, ∀ σ : ℝ≥0∞, σ < 1 → Γ.loss ^ (1200 * 𝔰.n ^ 2) ≤ σ ^ (400 * 𝔰.n ^ 2) *
+  hasInverseVolumeLowerBound : ∀ x ∈ S, ∀ σ : ℝ≥0∞, σ < 1 → Γ.loss ^ (1200 * 𝔰.n ^ 2) ≤ σ ^ (400 * 𝔰.n ^ 2) *
     height →
-    F.HasDeepVector j p q W x (σ ^ 2)⁻¹
+    F.HasInverseVolumeLowerBound j p q W x (σ ^ 2)⁻¹
 
 /-- A shell lies in the set `F.positions` of positions of the level. -/
 lemma Gauge.IsShell.subset_positions {Γ : Gauge F} {j : ℕ} {p q : ℕ → Aˣ}
@@ -164,8 +164,8 @@ theorem Gauge.IsShell.setLIntegral_formMajorant_le {S : Set T.G} {height τ : �
           exact h_remote.le
       _ = (τ ^ (400 * 𝔰.n ^ 2) * height) ^ 2 := by ring
   refine hS.setLIntegral_le hW hj hq fun x hx ↦ ?_
-  have h_deep : F.HasDeepVector j p q W x (τ ^ 2)⁻¹ := hS.hasDeepVector x hx τ τ_lt h_root
-  grw [Γ.formMajorant_sq_le_of_hasDeepVector hW hj hp (hS.subset_positions hx) h_mass hV h_deep]
+  have h_deep : F.HasInverseVolumeLowerBound j p q W x (τ ^ 2)⁻¹ := hS.hasInverseVolumeLowerBound x hx τ τ_lt h_root
+  grw [Γ.formMajorant_sq_le_of_hasInverseVolumeLowerBound hW hj hp (hS.subset_positions hx) h_mass hV h_deep]
   exact le_of_eq (by ring)
 
 /-- Let `S` be a shell of height `height` for `Γ` and `p`, `q`. Let `j ≤ 𝔰.ϱ`, and let `p`, `q` be

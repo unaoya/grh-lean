@@ -12,9 +12,9 @@ public import New.YoungDiagram.TargetParameter
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.AutomorphicForm.FormSpaces.PrincipalForms
 public import New.ThetaLift.LowerRow.RowLiftData
-public import New.YoungDiagram.LiftIndicesAndLabels
+public import New.YoungDiagram.Indices.RowIndices
 public import New.NumberTheory.Fields.SplitLevel.Residues
-public import New.YoungDiagram.LiftRanks
+public import New.YoungDiagram.Indices.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.Levels.SourceForms
 public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
@@ -24,7 +24,7 @@ public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
 public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
-public import New.YoungDiagram.Weights
+public import New.YoungDiagram.Weights.Weights
 public import New.AutomorphicForm.Spaces.GradedLattices
 public import Lib.Weil.Periods.Grading
 public import New.YoungDiagram.Parameters

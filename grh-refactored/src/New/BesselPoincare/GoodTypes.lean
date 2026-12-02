@@ -1,7 +1,7 @@
 module
 
 public import New.BesselPoincare.AmplitudeBlocks
-public import New.YoungDiagram.BadTypeCoefficients
+public import New.YoungDiagram.FiniteGL.BadTypeCoefficients
 
 /-!
 # Good types on the two residue groups

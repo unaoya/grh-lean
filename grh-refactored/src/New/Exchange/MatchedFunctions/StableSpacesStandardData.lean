@@ -21,7 +21,7 @@ otherwise.
 * `New.Exchange.IsEquivariantLift.shearInvariant_stdColDatum`: the partial means
   (`New.Space.Splitting.partialMean`) of the coefficients of the image of the standard datum of the
   frame are invariant under the local shears along one more isotropic line.
-* `New.Exchange.IsSelfDualTestPair`, `New.Space.Splitting.VanishesAtSelfDual`: the pairs of an index
+* `New.Exchange.IsSelfDualOrNonrepresentedPair`, `New.Space.Splitting.VanishesAtSelfDual`: the pairs of an index
   and a Levi component at which vanishing at self-dual lattices is tested, and that vanishing.
 * `New.Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched`: `𝒟` vanishes on every locally
   constant datum with a matched function, once the image of the standard datum of the frame vanishes
@@ -545,8 +545,8 @@ and adelic frame `V'.x`. Either (a) `T = V'.J` and `q = scaleIdele E • V'.x * 
 the idele of `WeilData E` that makes `Ô` self-dual), where the finite part of `Y` times some
 `k ∈ GL_b(Ô)` is unitary for the form `1` (`U 1`), so that the columns of `V'.x * Y` span a lattice
 that is self-dual for `T`; or (b) `T` is invertible and not of the form `aᴴ diag(t') a` at some
-infinite place, and `q` is arbitrary. -/
-def New.Exchange.IsSelfDualTestPair {E : Type} [Field E] [CMType E] [H : WeilData E]
+infinite place, and `q` is arbitrary. Formerly `IsSelfDualTestPair`. -/
+def New.Exchange.IsSelfDualOrNonrepresentedPair {E : Type} [Field E] [CMType E] [H : WeilData E]
     {b : Type} [Fintype b] [DecidableEq b] {t' : b → ℤˣ} (V' : Space E b t') (T : Matrix b b E)
     (q : GL b (𝔸 E)) : Prop :=
   (∃ Y : GL b (𝔸 E), ∃ k ∈ intGL b (Ô E),
@@ -560,7 +560,7 @@ if its Fourier coefficient along the centre of the unipotent radical of the para
 index `j • T` (`j` is the fixed skew element of `WeilData E`), vanishes at each point
 `D.radicalElement c z * D.levi (q, g)` of that parabolic (a radical element times the Levi element
 of `q ∈ GL_b(𝔸)` and `g ∈ U(W₁)`) for which `(T, q)` is a test pair for `V'`
-(`IsSelfDualTestPair`). -/
+(`IsSelfDualOrNonrepresentedPair`). -/
 def New.Space.Splitting.VanishesAtSelfDual
     {E : Type} [Field E] [CMType E] [H : WeilData E] {n b m : Type}
     [Fintype n] [DecidableEq n] [Fintype b] [DecidableEq b] [Fintype m] [DecidableEq m]
@@ -568,7 +568,7 @@ def New.Space.Splitting.VanishesAtSelfDual
     (D : X.Splitting W₁ b) {t' : b → ℤˣ} (V' : Space E b t') (f : G E r → ℂ) : Prop :=
   ∀ (T : Matrix b b E) (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (q : GL b (𝔸 E))
       (g : G E s),
-    IsSelfDualTestPair V' T q → D.centreCoeff (H.j • T) f (D.radicalElement c z * D.levi (q, g)) = 0
+    IsSelfDualOrNonrepresentedPair V' T q → D.centreCoeff (H.j • T) f (D.radicalElement c z * D.levi (q, g)) = 0
 
 /-- Let `D` be a splitting of `X` over `W₁` along `b` lines, let `j` be the fixed skew element of
 `WeilData E` and `scaleIdele E` its idele that makes `Ô` self-dual. Let `f` be an automorphic

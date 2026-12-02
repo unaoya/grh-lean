@@ -3,6 +3,7 @@ module
 public import Lib.Adelic.Reduction.FiniteVolume
 public import Lib.Adelic.Reduction.FirstMinimumShortBases
 public import Lib.DiscreteSeries.Haar.TotalMass
+public import Lib.Adelic.Hecke.ClassSums
 
 /-!
 # Mahler's criterion for hermitian spaces and class sums for definite spaces

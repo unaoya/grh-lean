@@ -1,6 +1,7 @@
 module
 
 public import New.ThetaLift.LowerRow.RowChainLift
+public import New.ProductFormula.CoordinateMinors
 public import New.ProductFormula.ProductFormula
 
 /-!
@@ -71,15 +72,12 @@ def targetLattice : TwistedLattice D.TargetForm D.MFoldTwist where
   posDef_gramMatrix := posDef_valueMetric
   inner_eq := inner_eq_valueCoord (classAut_lastResidueLevel_eq_bot _)
 
-/-- Let `y` be a target form: an automorphic form on the unitary group of the space `Y_0`, of
-principal level at the chosen places, in the image of the idempotent `D.e₀`. Let `ι : ℂ ≃ ℚ̄_p`,
-where `p = ι.prime`, and let `ι.place` be the embedding `ℂ → ℂ_p` that it gives. Then `y` is an
-integral vector of the twisted lattice at `ι` if and only if `Θ_ϑ y` is integral at `ι.place` for
-every `ϑ` with `ϑ.normQ` prime to `p`. -/
-lemma mem_integralVectors_targetLattice {ι : PrimePadicIso} {y : D.TargetForm} :
-    y ∈ D.targetLattice.integralVectors ι ↔
-      ∀ ϑ : D.MFoldTwist, Nat.Coprime ι.prime ϑ.normQ → D.Θ ϑ y ∈ IntegralForm ι.place :=
-  TwistedLattice.mem_integralVectors
+open scoped NNReal in
+/-- The largest full-family minor norm of the coordinates of the lifts at a single twist. -/
+def targetIndexNorm (ι : PrimePadicIso) (ϑ : D.MFoldTwist)
+    {J : Type} [Fintype J] (c : D.targetLattice.Space ϑ →ₗ[ℂ] J → ℂ)
+    {n : ℕ} (y : Fin n → D.TargetForm) : ℝ≥0 :=
+  coordinateMinorNorm ι (c.comp (D.targetLattice.lift ϑ)) y
 
 /-- Let `y` be a target form, `σ ∈ Aut ℂ`, and `φ = Θ₁ y` the lift of `y` to an algebraic form on
 `Y_m` for the trivial twist, of level `K`. The coordinates of `y` in the twisted lattice are those

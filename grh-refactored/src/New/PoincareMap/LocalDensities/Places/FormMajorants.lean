@@ -126,27 +126,27 @@ to the `y` at which the vector of floor `a` has depth at least `D`. -/
 def PlaceData.deepModulus (F : PlaceData ι T m) (x : T.G) (D : ℝ≥0∞) (k : T.G → T.G → ℂ)
     (a : Fin 𝔰.ϱ) :
     T.G → ℝ≥0∞ :=
-  {y : T.G | D ≤ F.depth a y x}.indicator fun y : T.G ↦ ‖F.partialCorrelation (a + 1) k y (y * x)‖ₑ
+  {y : T.G | D ≤ F.invStableProductVolume a y x}.indicator fun y : T.G ↦ ‖F.partialCorrelation (a + 1) k y (y * x)‖ₑ
 
 /-- For a pairing kernel `k`, the cut modulus `F.deepModulus x D k a` is measurable. -/
 @[fun_prop]
 lemma PlaceData.IsPairingKernel.measurable_deepModulus {k : T.G → T.G → ℂ} {d : T.G}
     (hK : F.IsPairingKernel j k d) (D : ℝ≥0∞) (a : Fin 𝔰.ϱ) :
     Measurable (F.deepModulus x D k a) := by
-  have h_deep : MeasurableSet {y : T.G | D ≤ F.depth a y x} :=
+  have h_deep : MeasurableSet {y : T.G | D ≤ F.invStableProductVolume a y x} :=
     measurableSet_le measurable_const (by fun_prop)
   exact Measurable.indicator (by fun_prop) h_deep
 
 /-- **The cut at the first deep vector.** Let `k` be a pairing kernel (`F.IsPairingKernel`), and
 suppose that for each `σ` in `floorGroup l` with k(σ g, σ g x) ≠ 0 some vector from floor `l` on has
-depth at least `D` at `σ g`. Then `F.pivotL1Norm l k g (g * x)`, the integral over floor `l` of the
+depth at least `D` at `σ g`. Then `F.floorCorrelationL1Norm l k g (g * x)`, the integral over floor `l` of the
 modulus of the correlation from floor `l + 1` on, is at most a sum of pieces, one for each floor `a`
 with `l ≤ a < ϱ`: the integral of `F.deepModulus x D k a` over the floors from `l` to `a`. -/
-theorem PlaceData.IsPairingKernel.pivotL1Norm_le_sum_deepModulus {k : T.G → T.G → ℂ} {d g : T.G}
+theorem PlaceData.IsPairingKernel.floorCorrelationL1Norm_le_sum_deepModulus {k : T.G → T.G → ℂ} {d g : T.G}
     {D : ℝ≥0∞} {l : ℕ} (hK : F.IsPairingKernel j k d)
     (h_deep : ∀ σ ∈ floorGroup l, k (σ * g) (σ * (g * x)) ≠ 0 →
-      ∃ a : Fin 𝔰.ϱ, l ≤ a ∧ D ≤ F.depth a (σ * g) x) :
-    F.pivotL1Norm l k g (g * x) ≤ ∑ a : Fin 𝔰.ϱ with l ≤ a.val,
+      ∃ a : Fin 𝔰.ϱ, l ≤ a ∧ D ≤ F.invStableProductVolume a (σ * g) x) :
+    F.floorCorrelationL1Norm l k g (g * x) ≤ ∑ a : Fin 𝔰.ϱ with l ≤ a.val,
       ∫⁻ σ : T.G, F.deepModulus x D k a (σ * g) ∂descConv F.floorMeasure l (a - l + 1) := by
   -- Downward induction on `l`: a frame is deep on floor `l`, or its first deep vector comes later.
   induction h_gap : 𝔰.ϱ - l generalizing l g with
@@ -155,9 +155,9 @@ theorem PlaceData.IsPairingKernel.pivotL1Norm_le_sum_deepModulus {k : T.G → T.
     have h_vanish : ∀ σ ∈ floorGroup l, k (σ * g) (σ * (g * x)) = 0 := by
       intro σ hσ
       by_contra h_ne
-      obtain ⟨a, hla, -⟩ : ∃ a : Fin 𝔰.ϱ, l ≤ a ∧ D ≤ F.depth a (σ * g) x := h_deep σ hσ h_ne
+      obtain ⟨a, hla, -⟩ : ∃ a : Fin 𝔰.ϱ, l ≤ a ∧ D ≤ F.invStableProductVolume a (σ * g) x := h_deep σ hσ h_ne
       lia
-    simp [pivotL1Norm_eq_zero_of_vanishes h_vanish]
+    simp [floorCorrelationL1Norm_eq_zero_of_vanishes h_vanish]
   | succ i ih =>
     lift l to Fin 𝔰.ϱ using (by lia)
     -- Each piece is an integral over floor `l` of an integral over the floors from `l + 1` to `a`.
@@ -168,26 +168,26 @@ theorem PlaceData.IsPairingKernel.pivotL1Norm_le_sum_deepModulus {k : T.G → T.
       have h_meas : Measurable fun σ : T.G ↦ F.deepModulus x D k a (σ * g) := by fun_prop
       simp only [descConv, lintegral_mconv_symm h_meas, mul_assoc]
     rw [Finset.sum_congr rfl fun a _ ↦ h_piece a, ← lintegral_finsetSum _ (by fun_prop)]
-    rw [pivotL1Norm]
+    rw [floorCorrelationL1Norm]
     refine lintegral_mono_ae (ae_floorMeasure_mem.mono fun σ hσ ↦ ?_)
-    by_cases h_first : D ≤ F.depth l (σ * g) x
+    by_cases h_first : D ≤ F.invStableProductVolume l (σ * g) x
     · -- The integrand is the term `a = l` of the sum.
       refine le_trans (le_of_eq ?_) (single_le_sum (fun _ _ ↦ zero_le) (a := l) (by simp))
       simp [descConv, deepModulus, h_first, mul_assoc]
     · -- The depth on floor `l` is the same at all `τ * (σ * g)`, so a later vector is deep.
       have h_later : ∀ τ ∈ floorGroup (l + 1), k (τ * (σ * g)) (τ * (σ * g * x)) ≠ 0 →
-          ∃ a : Fin 𝔰.ϱ, l.val + 1 ≤ a ∧ D ≤ F.depth a (τ * (σ * g)) x := by
+          ∃ a : Fin 𝔰.ϱ, l.val + 1 ≤ a ∧ D ≤ F.invStableProductVolume a (τ * (σ * g)) x := by
         intro τ hτ h_ne
         have h_mem : τ * σ ∈ floorGroup l.val := mul_mem (floorGroup_anti l.val.le_succ hτ) hσ
-        have h_same : F.depth l (τ * (σ * g)) x = F.depth l (σ * g) x :=
-          depth_mul_left (mem_partialUnitriangularGroup_of_mem_floorGroup hτ)
-        obtain ⟨a, hla, h_depth⟩ : ∃ a : Fin 𝔰.ϱ, l.val ≤ a ∧ D ≤ F.depth a (τ * (σ * g)) x := by
+        have h_same : F.invStableProductVolume l (τ * (σ * g)) x = F.invStableProductVolume l (σ * g) x :=
+          invStableProductVolume_mul_left (mem_partialUnitriangularGroup_of_mem_floorGroup hτ)
+        obtain ⟨a, hla, h_depth⟩ : ∃ a : Fin 𝔰.ϱ, l.val ≤ a ∧ D ≤ F.invStableProductVolume a (τ * (σ * g)) x := by
           simpa only [mul_assoc] using h_deep (τ * σ) h_mem (by simpa only [mul_assoc] using h_ne)
         refine ⟨a, Nat.lt_of_le_of_ne hla fun h_eq ↦ h_first ?_, h_depth⟩
         rwa [← Fin.ext h_eq, h_same] at h_depth
       have h_len (a : Fin 𝔰.ϱ) (ha : l.val + 1 ≤ a) : a.val - (l + 1) + 1 = a - l := by lia
       calc ‖F.partialCorrelation (l + 1) k (σ * g) (σ * (g * x))‖ₑ
-          ≤ F.pivotL1Norm (l + 1) k (σ * g) (σ * g * x) := by
+          ≤ F.floorCorrelationL1Norm (l + 1) k (σ * g) (σ * g * x) := by
             grw [hK.enorm_partialCorrelation_le, mul_assoc]
         _ ≤ ∑ a : Fin 𝔰.ϱ with l.val + 1 ≤ a.val, ∫⁻ τ, F.deepModulus x D k a (τ * (σ * g))
               ∂descConv F.floorMeasure (l + 1) (a - l) :=
@@ -210,21 +210,21 @@ lemma Gauge.lintegral_deepModulus_sq_le {x : T.G} (Γ : Gauge F) {k : T.G → T.
       ε ^ F.volumeExponent * (Γ.loss ^ (10 ^ 4 * 𝔰.n)) ^ 𝔰.ϱ *
         (F.weightedSquareSum k x l g / F.depthWeight l g x) := by
   -- Cauchy–Schwarz against the inverse weight of length `a + 1`, whose integral is bounded by a
-  -- power of Λ times `(F.depthWeight l g x)⁻¹`. The gain ε^s comes from `1 ≤ ε * F.depth a y x`,
+  -- power of Λ times `(F.depthWeight l g x)⁻¹`. The gain ε^s comes from `1 ≤ ε * F.invStableProductVolume a y x`,
   -- which holds where the deep modulus is not zero.
   have h_point (y : T.G) : F.deepModulus x ε⁻¹ k a y ^ 2 ≤
       ε ^ F.volumeExponent * F.invDepthWeight (a + 1) x y * F.weightedSquare a k x y := by
     by_cases h_zero : F.deepModulus x ε⁻¹ k a y = 0
     · simp [h_zero]
-    obtain ⟨h_depth, h_ne⟩ : ε⁻¹ ≤ F.depth a y x ∧ F.partialCorrelation (a + 1) k y (y * x) ≠
+    obtain ⟨h_depth, h_ne⟩ : ε⁻¹ ≤ F.invStableProductVolume a y x ∧ F.partialCorrelation (a + 1) k y (y * x) ≠
       0 := by
       simpa [deepModulus] using h_zero
     have h_inv : F.invDepthWeight (a + 1) x y = (F.depthWeight (a + 1) y x)⁻¹ := by
       simp [invDepthWeight, hK.isNear_of_partialCorrelation_ne_zero h_ne]
-    have h_gain : 1 ≤ ε * F.depth a y x := by
-      rwa [ENNReal.inv_le_iff_le_mul (by simp [depth_ne_top]) (by simp [depth_ne_zero])] at h_depth
+    have h_gain : 1 ≤ ε * F.invStableProductVolume a y x := by
+      rwa [ENNReal.inv_le_iff_le_mul (by simp [invStableProductVolume_ne_top]) (by simp [invStableProductVolume_ne_zero])] at h_depth
     calc F.deepModulus x ε⁻¹ k a y ^ 2
-        ≤ (ε * F.depth a y x) ^ F.volumeExponent * ‖F.partialCorrelation (a + 1) k y (y * x)‖ₑ ^
+        ≤ (ε * F.invStableProductVolume a y x) ^ F.volumeExponent * ‖F.partialCorrelation (a + 1) k y (y * x)‖ₑ ^
           2 := by
           grw [← h_gain]
           simp [deepModulus, h_depth]
@@ -258,15 +258,15 @@ lemma Gauge.lintegral_deepModulus_sq_le {x : T.G} (Γ : Gauge F) {k : T.G → T.
 
 /-- **Gain from a deep vector.** Let `x` be a position and `k` a pairing kernel
 (`F.IsPairingKernel`), and suppose that for each `σ` in `floorGroup l` with k(σ g, σ g x) ≠ 0 some
-vector from floor `l` on has depth at least `ε⁻¹` at `σ g`. Then the square of `F.pivotL1Norm`, the
+vector from floor `l` on has depth at least `ε⁻¹` at `σ g`. Then the square of `F.floorCorrelationL1Norm`, the
 integral over floor `l` of the modulus of the correlation from floor `l + 1` on, is at most
 `ε ^ F.volumeExponent` times `Γ.floorsConst` times the sum of the weighted squared correlations from
 floor `l` on, divided by the weight `F.depthWeight` of length `l`. -/
-theorem Gauge.pivotL1Norm_sq_le_of_deep {k : T.G → T.G → ℂ} {d g : T.G} {ε : ℝ≥0∞} {l : ℕ}
+theorem Gauge.floorCorrelationL1Norm_sq_le_of_deep {k : T.G → T.G → ℂ} {d g : T.G} {ε : ℝ≥0∞} {l : ℕ}
     (hK : F.IsPairingKernel j k d) (hx : x ∈ F.positions)
     (h_deep : ∀ σ ∈ floorGroup l, k (σ * g) (σ * (g * x)) ≠ 0 →
-      ∃ a : Fin 𝔰.ϱ, l ≤ a ∧ ε⁻¹ ≤ F.depth a (σ * g) x) :
-    F.pivotL1Norm l k g (g * x) ^ 2 ≤ ε ^ F.volumeExponent * Γ.floorsConst *
+      ∃ a : Fin 𝔰.ϱ, l ≤ a ∧ ε⁻¹ ≤ F.invStableProductVolume a (σ * g) x) :
+    F.floorCorrelationL1Norm l k g (g * x) ^ 2 ≤ ε ^ F.volumeExponent * Γ.floorsConst *
       (F.weightedSquareSum k x l g / F.depthWeight l g x) := by
   -- Cut into at most `𝔰.ϱ` pieces, each at most the square root of `B`.
   let B : ℝ≥0∞ := ε ^ F.volumeExponent * (Γ.loss ^ (10 ^ 4 * 𝔰.n)) ^ 𝔰.ϱ *
@@ -275,11 +275,11 @@ theorem Gauge.pivotL1Norm_sq_le_of_deep {k : T.G → T.G → ℂ} {d g : T.G} {�
       ∫⁻ σ, F.deepModulus x ε⁻¹ k a (σ * g) ∂descConv F.floorMeasure l (a - l + 1) ≤
         B ^ (2 : ℝ)⁻¹ :=
     (le_rpow_inv_iff two_pos).2 (mod_cast Γ.lintegral_deepModulus_sq_le hK hx hla ε g)
-  have h_sum : F.pivotL1Norm l k g (g * x) ≤ 𝔰.ϱ * B ^ (2 : ℝ)⁻¹ := by
-    calc F.pivotL1Norm l k g (g * x)
+  have h_sum : F.floorCorrelationL1Norm l k g (g * x) ≤ 𝔰.ϱ * B ^ (2 : ℝ)⁻¹ := by
+    calc F.floorCorrelationL1Norm l k g (g * x)
         ≤ ∑ a : Fin 𝔰.ϱ with l ≤ a.val,
             ∫⁻ σ, F.deepModulus x ε⁻¹ k a (σ * g) ∂descConv F.floorMeasure l (a - l + 1) :=
-          hK.pivotL1Norm_le_sum_deepModulus h_deep
+          hK.floorCorrelationL1Norm_le_sum_deepModulus h_deep
       _ ≤ ∑ a : Fin 𝔰.ϱ with l ≤ a.val, B ^ (2 : ℝ)⁻¹ :=
           sum_le_sum fun a ha ↦ h_piece a (mem_filter.1 ha).2
       _ ≤ 𝔰.ϱ * B ^ (2 : ℝ)⁻¹ := by grw [sum_const, nsmul_eq_mul, card_finset_fin_le]
@@ -290,7 +290,7 @@ theorem Gauge.pivotL1Norm_sq_le_of_deep {k : T.G → T.G → ℂ} {d g : T.G} {�
     have h_exp : 𝔰.ϱ * 2 + 10 ^ 4 * 𝔰.n * 𝔰.ϱ ≤ 10 ^ 6 * 𝔰.n ^ 3 := by lia
     rw [← pow_mul, ← pow_mul, ← pow_add]
     exact pow_le_pow_right₀ Γ.one_le_loss h_exp
-  calc F.pivotL1Norm l k g (g * x) ^ 2
+  calc F.floorCorrelationL1Norm l k g (g * x) ^ 2
       ≤ (Γ.loss ^ 𝔰.ϱ) ^ 2 * (B ^ (2 : ℝ)⁻¹) ^ 2 := by grw [h_sum, h_count, mul_pow]
     _ = (Γ.loss ^ 𝔰.ϱ) ^ 2 * B := by
         have h_sq : (B ^ (2 : ℝ)⁻¹) ^ 2 = B := rpow_inv_natCast_pow two_ne_zero B
@@ -304,7 +304,7 @@ theorem Gauge.pivotL1Norm_sq_le_of_deep {k : T.G → T.G → ℂ} {d g : T.G} {�
 /-- One position, no gain. Let `W` be a cut Bessel function, `p` a head of length j ≤ ϱ, `q` any
 sequence of units, `x` a position and `F.groupMeasure` a Haar measure. Let `V` bound the mass of
 floor `j`: for every g, the τ with τ g near at j + 1 have `F.floorMeasure j`-measure at most `V`.
-Then Cauchy–Schwarz on floor `j` for each of the two factors `F.pivotL1Norm` gives `F.formMajorant
+Then Cauchy–Schwarz on floor `j` for each of the two factors `F.floorCorrelationL1Norm` gives `F.formMajorant
 j p q W x ^ 2 ≤ V ^ 2 * Γ.weightedSquareProduct j p q W x`. -/
 theorem Gauge.formMajorant_sq_le_of_floorMassLe (hk : F.IsCut W) (hj : j ≤ 𝔰.ϱ)
     (hp : Γ.IsHead j p) (hx : x ∈ F.positions) [F.groupMeasure.IsHaarMeasure] {V : ℝ≥0∞}
@@ -316,11 +316,11 @@ theorem Gauge.formMajorant_sq_le_of_floorMassLe (hk : F.IsCut W) (hj : j ≤ �
   let k₂ : T.G → T.G → ℂ := frameCorrelation W (weylRatio j p q)
   let z : T.G := (weylElem j p)⁻¹ * y
   have h_pivot {k : T.G → T.G → ℂ} {d : T.G} (hK : F.IsPairingKernel j k d) (g : T.G) :
-      F.pivotL1Norm j k g (g * x) ^ 2 ≤
+      F.floorCorrelationL1Norm j k g (g * x) ^ 2 ≤
         V * (F.weightedSquareSum k x j g / F.depthWeight j g x) := by
-    grw [hK.pivotL1Norm_sq_le_of_floorMassLe_one h_vol, lintegral_partialCorrelation_sq_le hj]
+    grw [hK.floorCorrelationL1Norm_sq_le_of_floorMassLe_one h_vol, lintegral_partialCorrelation_sq_le hj]
   have h_const : 1 ≤ Γ.floorsConst := one_le_pow₀ Γ.one_le_loss
-  calc (F.pivotL1Norm j k₁ y (y * x) * F.pivotL1Norm j k₂ z (z * x)) ^ 2
+  calc (F.floorCorrelationL1Norm j k₁ y (y * x) * F.floorCorrelationL1Norm j k₂ z (z * x)) ^ 2
       ≤ V * (F.weightedSquareSum k₁ x j y / F.depthWeight j y x) *
           (V * (F.weightedSquareSum k₂ x j z / F.depthWeight j z x)) := by
         grw [mul_pow, h_pivot (Γ.isPairingKernel_frameCorrelation_one hk j),
@@ -332,13 +332,13 @@ theorem Gauge.formMajorant_sq_le_of_floorMassLe (hk : F.IsCut W) (hj : j ≤ �
 /-- Let `W` be a cut Bessel function, `p` a head of length j ≤ ϱ, `q` a second sequence of units,
 `x` a position and `F.groupMeasure` a Haar measure. Let `V ≥ 1` bound the mass of floor `j`: for
 every g, the τ with τ g near at j + 1 have `F.floorMeasure j`-measure at most `V`. Suppose that
-every active point g has a floor a ≥ j with `σ⁻¹ ≤ F.depth a g x`. Then the square of the majorant
+every active point g has a floor a ≥ j with `σ⁻¹ ≤ F.invStableProductVolume a g x`. Then the square of the majorant
 `F.formMajorant j p q W x` of the form at `x` is at most `σ ^ F.volumeExponent * V ^ 2` times
 `Γ.weightedSquareProduct`, the product of the second moments of the two correlations with its
 constants. -/
-theorem Gauge.formMajorant_sq_le_of_hasDeepVector (hk : F.IsCut W) (hj : j ≤ 𝔰.ϱ)
+theorem Gauge.formMajorant_sq_le_of_hasInverseVolumeLowerBound (hk : F.IsCut W) (hj : j ≤ 𝔰.ϱ)
     (hp : Γ.IsHead j p) (hx : x ∈ F.positions) [F.groupMeasure.IsHaarMeasure] {σ V : ℝ≥0∞}
-    (h_vol : F.FloorMassLe j V 1) (hV : 1 ≤ V) (h_deep : F.HasDeepVector j p q W x σ⁻¹) :
+    (h_vol : F.FloorMassLe j V 1) (hV : 1 ≤ V) (h_deep : F.HasInverseVolumeLowerBound j p q W x σ⁻¹) :
     F.formMajorant j p q W x ^ 2 ≤
       σ ^ F.volumeExponent * V ^ 2 * Γ.weightedSquareProduct j p q W x := by
   -- The second pivot is bounded by the mass `V`, the first by the lemma on a deep vector.
@@ -347,13 +347,13 @@ theorem Gauge.formMajorant_sq_le_of_hasDeepVector (hk : F.IsCut W) (hj : j ≤ �
     Γ.isPairingKernel_frameCorrelation_one hk j
   have ker₂ : F.IsPairingKernel j (frameCorrelation W (weylRatio j p q)) (weylRatio j p q) :=
     Γ.isPairingKernel_frameCorrelation hk j p q
-  grw [mul_pow, ker₂.pivotL1Norm_sq_le_of_floorMassLe_one h_vol,
+  grw [mul_pow, ker₂.floorCorrelationL1Norm_sq_le_of_floorMassLe_one h_vol,
     lintegral_partialCorrelation_sq_le hj]
   -- The second modulus is not zero, so for some `τ` the function `W` vanishes at neither of the
   -- translates by `τ` of the two points.
   obtain ⟨τ, hτ, hτ_ne⟩ : ∃ τ ∈ floorGroup j, frameCorrelation W (weylRatio j p q)
       (τ * ((weylElem j p)⁻¹ * y)) (τ * ((weylElem j p)⁻¹ * y * x)) ≠ 0 :=
-    exists_ne_zero_of_pivotL1Norm_ne_zero (right_ne_zero_of_mul h_ne)
+    exists_ne_zero_of_floorCorrelationL1Norm_ne_zero (right_ne_zero_of_mul h_ne)
   have h_ne_p : W (τ * ((weylElem j p)⁻¹ * y)) ≠ 0 := fun h ↦ hτ_ne (by simp [h])
   have h_ne_q : W (τ * ((weylElem j q)⁻¹ * (y * x))) ≠ 0 := fun h ↦
     hτ_ne (by simp [weylRatio, weylElem_mul_left_comm hτ, h, mul_assoc])
@@ -364,45 +364,45 @@ theorem Gauge.formMajorant_sq_le_of_hasDeepVector (hk : F.IsCut W) (hj : j ≤ �
     simpa [weylElem_mul_left_comm hρ, div_eq_mul_inv, mul_assoc] using hz
   have h_deep_orbit (ρ : T.G) (hρ : ρ ∈ floorGroup j)
       (h_pair : frameCorrelation W 1 (ρ * y) (ρ * (y * x)) ≠ 0) :
-      ∃ a : Fin 𝔰.ϱ, j ≤ a ∧ σ⁻¹ ≤ F.depth a (ρ * y) x := by
+      ∃ a : Fin 𝔰.ϱ, j ≤ a ∧ σ⁻¹ ≤ F.invStableProductVolume a (ρ * y) x := by
     have h_inner : ⟪W (ρ * y), W (ρ * y * x)⟫_ℂ ≠ 0 := by simpa [mul_assoc] using h_pair
     have h_near_q : F.IsNear j ((weylElem j q)⁻¹ * (ρ * y * x)) := by
       simpa only [mul_assoc] using h_near hρ h_ne_q
     exact h_deep (ρ * y) ⟨h_inner, h_near hρ h_ne_p, h_near_q⟩
-  grw [Γ.pivotL1Norm_sq_le_of_deep ker₁ hx h_deep_orbit, ← le_self_pow hV two_ne_zero]
+  grw [Γ.floorCorrelationL1Norm_sq_le_of_deep ker₁ hx h_deep_orbit, ← le_self_pow hV two_ne_zero]
   exact le_of_eq (by ring)
 
 /-- Let `W` be a cut Bessel function, `p` a head of length j ≤ ϱ, `x` a position, `F.groupMeasure` a
 Haar measure and `V ≥ 1` a bound for the mass of floor `j`. Write w_p = `weylElem j p` and
 w_q = `weylElem j q`. Suppose that, if `σ < 1`, every active point g has a floor a ≥ j with
-`σ⁻¹ ≤ F.depth a g x`; g is active when ⟨W g, W (g x)⟩ ≠ 0 and w_p⁻¹ g, w_q⁻¹ g x are near at j.
+`σ⁻¹ ≤ F.invStableProductVolume a g x`; g is active when ⟨W g, W (g x)⟩ ≠ 0 and w_p⁻¹ g, w_q⁻¹ g x are near at j.
 Then the square of the majorant of the form at `x` is at most `σ ^ F.volumeExponent * V ^ 2` times
 `Γ.weightedSquareProduct`, the product of the second moments of the two correlations with its
 constants. -/
 theorem Gauge.formMajorant_sq_le (hk : F.IsCut W) (hj : j ≤ 𝔰.ϱ) (hp : Γ.IsHead j p)
     (hx : x ∈ F.positions) [F.groupMeasure.IsHaarMeasure] {σ V : ℝ≥0∞}
     (h_vol : F.FloorMassLe j V 1) (hV : 1 ≤ V)
-    (h_deep : σ < 1 → F.HasDeepVector j p q W x σ⁻¹) :
+    (h_deep : σ < 1 → F.HasInverseVolumeLowerBound j p q W x σ⁻¹) :
     F.formMajorant j p q W x ^ 2 ≤
       σ ^ F.volumeExponent * V ^ 2 * Γ.weightedSquareProduct j p q W x := by
   rcases lt_or_ge σ 1 with hσ | hσ
-  · exact Γ.formMajorant_sq_le_of_hasDeepVector hk hj hp hx h_vol hV (h_deep hσ)
+  · exact Γ.formMajorant_sq_le_of_hasInverseVolumeLowerBound hk hj hp hx h_vol hV (h_deep hσ)
   · grw [Γ.formMajorant_sq_le_of_floorMassLe hk hj hp hx h_vol, ← hσ, one_pow, one_mul]
 
 /-- With no head, both pivots give the same integral: the majorant of floor `0` for the heads `1`,
-`1` is the square of the integral `F.pivotL1Norm` over the pivot of the kernel ⟨W y, W y'⟩ at
+`1` is the square of the integral `F.floorCorrelationL1Norm` over the pivot of the kernel ⟨W y, W y'⟩ at
 the points `1`, `x`. -/
 lemma PlaceData.formMajorant_zero_eq :
-    F.formMajorant 0 1 1 W x = F.pivotL1Norm 0 (frameCorrelation W 1) 1 x ^ 2 := by
+    F.formMajorant 0 1 1 W x = F.floorCorrelationL1Norm 0 (frameCorrelation W 1) 1 x ^ 2 := by
   simp [formMajorant, descConv, weylRatio, sq]
 
 /-- One position, no head. Let `W` be a cut Bessel function and `x` a position, and take both
 sequences p, q equal to the constant `1`. Suppose every active point g has a floor a with
-`σ⁻¹ ≤ F.depth a g x`; at floor `0`, g is active when ⟨W g, W (g x)⟩ ≠ 0. Then
+`σ⁻¹ ≤ F.invStableProductVolume a g x`; at floor `0`, g is active when ⟨W g, W (g x)⟩ ≠ 0. Then
 `F.formMajorant 0 1 1 W x ^ 2` is at most `(σ ^ F.volumeExponent) ^ 2` times
 `Γ.weightedSquareProduct 0 1 1 W x`, the product of the second moments with its constants. -/
-theorem Gauge.formMajorant_zero_sq_le_of_hasDeepVector (hk : F.IsCut W) (hx : x ∈ F.positions)
-    {σ : ℝ≥0∞} (h_deep : F.HasDeepVector 0 1 1 W x σ⁻¹) :
+theorem Gauge.formMajorant_zero_sq_le_of_hasInverseVolumeLowerBound (hk : F.IsCut W) (hx : x ∈ F.positions)
+    {σ : ℝ≥0∞} (h_deep : F.HasInverseVolumeLowerBound 0 1 1 W x σ⁻¹) :
     F.formMajorant 0 1 1 W x ^ 2 ≤ (σ ^ F.volumeExponent) ^ 2 * Γ.weightedSquareProduct 0 1 1 W
       x := by
   let k : T.G → T.G → ℂ := frameCorrelation W 1
@@ -412,15 +412,15 @@ theorem Gauge.formMajorant_zero_sq_le_of_hasDeepVector (hk : F.IsCut W) (hx : x 
     obtain ⟨u, -, hu_box⟩ : ∃ u ∈ T.besselU, u * y ∈ F.boxSet := hk.exists_mul_mem_box hy
     exact ⟨u * y * z⁻¹, by simp, by simpa using hu_box⟩
   have h_deep_orbit (y : T.G) (_ : y ∈ floorGroup 0) (hy : k (y * 1) (y * (1 * x)) ≠ 0) :
-      ∃ a : Fin 𝔰.ϱ, 0 ≤ a.val ∧ σ⁻¹ ≤ F.depth a (y * 1) x := by
+      ∃ a : Fin 𝔰.ϱ, 0 ≤ a.val ∧ σ⁻¹ ≤ F.invStableProductVolume a (y * 1) x := by
     have h_pair : ⟪W y, W (y * x)⟫_ℂ ≠ 0 := by simpa [k] using hy
     have h_ne : W y ≠ 0 := fun h ↦ h_pair (by simp [h])
     simpa using h_deep y ⟨h_pair, h_near y h_ne, h_near y h_ne⟩
   -- The gain for one pivot; the weight of length `0` is `1`.
-  have h_pivot_le : F.pivotL1Norm 0 k 1 x ^ 2 ≤
+  have h_pivot_le : F.floorCorrelationL1Norm 0 k 1 x ^ 2 ≤
       σ ^ F.volumeExponent * Γ.floorsConst * F.weightedSquareSum k x 0 1 := by
     have ker : F.IsPairingKernel 0 k 1 := Γ.isPairingKernel_frameCorrelation_one hk 0
-    simpa [depthWeight] using Γ.pivotL1Norm_sq_le_of_deep (l := 0) (g := 1) ker hx h_deep_orbit
+    simpa [depthWeight] using Γ.floorCorrelationL1Norm_sq_le_of_deep (l := 0) (g := 1) ker hx h_deep_orbit
   have h_norm : Γ.weightedSquareProduct 0 1 1 W x =
       Γ.floorsConst ^ 3 * F.weightedSquareSum k x 0 1 ^ 2 := by
     simp [k, descConv, weylRatio, Gauge.weightedSquareProduct, PlaceData.weightedSquareIntegral,
@@ -428,7 +428,7 @@ theorem Gauge.formMajorant_zero_sq_le_of_hasDeepVector (hk : F.IsCut W) (hx : x 
   have h_const : Γ.floorsConst ^ 2 ≤ Γ.floorsConst ^ 3 :=
     pow_le_pow_right₀ (one_le_pow₀ Γ.one_le_loss) (by norm_num)
   calc F.formMajorant 0 1 1 W x ^ 2
-      = (F.pivotL1Norm 0 k 1 x ^ 2) ^ 2 := by rw [formMajorant_zero_eq]
+      = (F.floorCorrelationL1Norm 0 k 1 x ^ 2) ^ 2 := by rw [formMajorant_zero_eq]
     _ ≤ (σ ^ F.volumeExponent * Γ.floorsConst * F.weightedSquareSum k x 0 1) ^ 2 := by
         grw [h_pivot_le]
     _ = (σ ^ F.volumeExponent) ^ 2 *

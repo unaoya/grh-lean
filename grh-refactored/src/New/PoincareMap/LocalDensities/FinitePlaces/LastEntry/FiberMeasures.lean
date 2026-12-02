@@ -249,6 +249,26 @@ lemma IntegralPlace.normFiberMeasure_eq_map (h_rank : 2 ≤ card κ)
   (P.isDisintegration_normFiberMeasure h_rank).unique
     (P.isDisintegration_of_hyperbolic_basis h_rank hB)
 
+omit [DecidableEq κ] in
+private lemma standardQuadricKernel_eq_map_flatChart
+    (B : Matrix κ (Fin 2 ⊕ Fin (card κ - 2)) A) (b : skewAdjoint A) :
+    P.standardQuadricKernel B b = (volume.prod P.skewMeasure).map
+      (fun p : (A × (Fin (card κ - 2) → A)) × skewAdjoint A ↦ B *ᵥ flatChart 1 b p) := by
+  unfold IntegralPlace.standardQuadricKernel
+  exact familyMapKernel_apply _ (K := standardQuadricChart B) (by
+    unfold standardQuadricChart
+    fun_prop) b
+
+/-- At a finite place, each fiber measure of the standard form equals the evaluation of
+the quadric kernel in any supplied hyperbolic basis. -/
+lemma IntegralPlace.normFiberMeasure_eq_standardQuadricKernel (h_rank : 2 ≤ card κ)
+    {B : Matrix κ (Fin 2 ⊕ Fin (card κ - 2)) A} (hB : Bᴴ * B = planeSumGram 1)
+    (b : skewAdjoint A) :
+    P.normFiberMeasure κ b = P.standardQuadricKernel B b := by
+  rw [P.normFiberMeasure_eq_map h_rank hB, standardQuadricKernel_eq_map_flatChart, quadricMeasure,
+    Measure.map_map (by fun_prop) (by fun_prop)]
+  rfl
+
 /-- At a finite place and in rank at least two, let the columns of `B` have Gram matrix
 `planeSumGram 1` for the standard form `x ↦ x* x`: a hyperbolic pair, then orthonormal vectors. In
 this basis `flatChart 1 b` sends coordinates `p = ((t, w), a)`, with `a` skew, to a point of the
@@ -258,11 +278,9 @@ quadric of norm `δ⁻¹ b` whenever `t` is a unit. The fiber measure `P.normFib
 lemma IntegralPlace.normFiberMeasure_eq_map_flatChart (h_rank : 2 ≤ card κ)
     {B : Matrix κ (Fin 2 ⊕ Fin (card κ - 2)) A} (hB : Bᴴ * B = planeSumGram 1) (b : skewAdjoint A) :
     P.normFiberMeasure κ b = (volume.prod P.skewMeasure).map
-      fun p : (A × (Fin (card κ - 2) → A)) × skewAdjoint A ↦ B *ᵥ flatChart 1 b p := by
-  have hB_meas : Measurable (B *ᵥ ·) := by fun_prop
-  have h_chart_meas : Measurable (flatChart (1 : Matrix (Fin (card κ - 2)) _ A) b) := by fun_prop
-  rw [P.normFiberMeasure_eq_map h_rank hB, quadricMeasure, Measure.map_map hB_meas h_chart_meas]
-  rfl
+      fun p : (A × (Fin (card κ - 2) → A)) × skewAdjoint A ↦ B *ᵥ flatChart 1 b p :=
+  (P.normFiberMeasure_eq_standardQuadricKernel h_rank hB b).trans
+    (standardQuadricKernel_eq_map_flatChart B b)
 
 /-- At the finite place `P`, if `κ` has at least two elements, the fiber measure
 `P.normFiberMeasure κ b` of `x ↦ x* x` on `κ → A` lives on the quadric `x* x = δ⁻¹ b`, where

@@ -5,6 +5,7 @@ public import Lib.Adelic.Hecke.ClassSums
 public import Lib.General.LinearAlgebra.HermiteForm
 public import Lib.Adelic.Unitary.Defs
 public import Lib.Adelic.AdelicMatrixSpaces.MatrixConstructions
+public import Lib.General.Groups.TameActionDefs
 
 /-!
 # Parahoric and pro-p Iwahori subgroups of GL_n over a local field and U_t operators
@@ -55,24 +56,6 @@ See also `Lib.LocalGL.Iwahori.HeckeDegrees`.
 -/
 
 @[expose] public section
-
-namespace New
-
-universe u_2
-
-variable {R : Type u_2} [CommRing R] (σ : R →+* R) (p : ℕ)
-
-/-- The ring endomorphism `σ` acts tamely at level `m`: (a) `σ m = m`; (b) some `e` has trace
-`∑ i < p, (σ ^ i) e` congruent to `1` modulo `m`; (c) `σ ^ p = 1`; (d) `0 < p`; (e) for `0 < i < p`,
-every prime ideal `P` modulo which `σ ^ i` is the identity contains `m`, so there is no inertia at
-the primes that do not contain `m`. -/
-def IsTameAtLevel (m : R) : Prop :=
-  σ m = m ∧
-  (∃ e : R, m ∣ ∑ i ∈ Finset.range p, (σ ^ i) e - 1) ∧
-  σ ^ p = 1 ∧ 0 < p ∧
-  ∀ i ∈ Set.Ioo 0 p, ∀ (P : Ideal R) [Ideal.IsPrime P], (∀ x : R, (σ ^ i) x - x ∈ P) → m ∈ P
-
-end New
 
 noncomputable section
 

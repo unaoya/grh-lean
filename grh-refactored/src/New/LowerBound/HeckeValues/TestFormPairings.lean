@@ -13,13 +13,13 @@ public import New.LowerBound.RegularFamily.Statement
 public import New.ThetaLift.PairLifts.CharacterLiftNorm
 public import New.ThetaLift.DescentPair.PointForms
 public import New.ThetaLift.DescentPair.FalseLifts
-public import Lib.LocalGL.Shintani.LabelCharacters
+public import Lib.General.FiniteGL.Shintani.LabelCharacters
 public import New.ThetaLift.DescentPair.AuxiliaryPair
 public import New.ProductFormula.PrimePadicIso
 public import New.NumberTheory.Size.PrimeSumBounds
 public import New.LowerBound.FalseLifts.PeriodVanishing -- shake: keep
 public import New.ThetaLift.PairLifts.AlgebraicPartJetBounds
-public import New.LowerBound.HeckeValues.UntwistedLiftNormHeight
+public import New.LowerBound.HeckeValues.UntwistedPairNorm
 public import New.ThetaLift.PairLifts.AlgebraicPartIntegrality
 public import New.ThetaLift.PairLifts.AlgebraicPart
 public import New.NumberTheory.LValues.TwistRatio.LValueRatios
@@ -742,8 +742,8 @@ noncomputable def testFormMultiplier (p : D.CriticalPair)
     (y : Fin 12 × Unit → 𝔸f D.E) (twistBlockValue lastBlockMean : ℂ) : ℂ :=
   D.sharpnessVacuumScale (fun τ ↦ p.negWeight τ - p.z) y * twistBlockValue * lastBlockMean
 
-/-- The coefficient in the test-form pairing, for a supplied vacuum point `y`.
-This is the coefficient of `exists_isTestForm_le_norm_inner_normalizedPairLift`. -/
+/-- At the supplied point `y`, the test-form coefficient is the product of the sharpness
+vacuum scale, the untwisted empty-row block value, and the character mean of the last two blocks. -/
 noncomputable def mainPairTestCoefficient {j : D.LiftIndex} {mainPair q₂ : D.CriticalPair}
     (hMainPair : mainPair.IsMainPair j) (hq₂ : q₂.HasEmptyRow (Fin 4))
     (y : Fin 12 × Unit → 𝔸f D.E) : ℂ :=

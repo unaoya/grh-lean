@@ -584,8 +584,9 @@ lemma IsFillingData.levelUnit_eq_map_evalFiber (h : S.IsFillingData T F)
   rw [h.levelUnit_eq, (h' i).levelUnit_eq]
   rfl
 
-/-- The factor comparing Haar measure at `T` with the product of the Haar measures on the fibres. -/
-noncomputable def massIntegralPiFactor
+/-- The factor comparing Haar measure at `T` with the product of the Haar measures on the fibres.
+The name `massIntegralPiFactor` referred to the use of this factor in the mass integral. -/
+noncomputable def productHaarPushforwardScale
     (F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
       (finitePlaceHyperbolicPairs 𝔰))
     (F' : ∀ i : ι, PlaceData (FinitePlaceOrthonormalIndex 𝔰)
@@ -604,7 +605,7 @@ product of the volumes `(F' i).groupMeasure (Y i)`. The mass integral, `F.massIn
 This factor is `t ^ 3` for finite `t`. -/
 lemma IsFillingData.massIntegral_pi_eq (h : S.IsFillingData T F)
     (h' : ∀ i : ι, S.IsFillingData (placeFiber T blk i) (F' i)) :
-    let t := massIntegralPiFactor blk F F'
+    let t := productHaarPushforwardScale blk F F'
     ∀ Y : ∀ i : ι, Subgroup (S.latticeMiddle (LocProd (placeFiber T blk i))).G,
       F.massIntegral ((Subgroup.pi .univ Y).comap (S.toFibers T blk)) =
         ‖t.toReal‖ₑ ^ 2 * t * ∏ i : ι, (F' i).massIntegral (Y i) ∧
@@ -624,7 +625,7 @@ lemma IsFillingData.massIntegral_pi_eq (h : S.IsFillingData T F)
     exact ((h_emb.measurable.measurePreserving _).of_semiconj h_right
       (fun y ↦ map_mul (S.toFibers T blk) y x) (by fun_prop)).map_eq
   let μ := Measure.pi fun i : ι ↦ (F' i).groupMeasure
-  let t := massIntegralPiFactor blk F F'
+  let t := productHaarPushforwardScale blk F F'
   have ht : F.groupMeasure.map (S.toFibers T blk) = t • μ := rightHaarScale_spec μ h_inv
   dsimp only
   intro Y
@@ -673,7 +674,7 @@ lemma IsFillingData.massIntegral_pi_mul_le (h : S.IsFillingData T F)
       F.massIntegral ((Subgroup.pi .univ W).comap (S.toFibers T blk)) *
         F.groupMeasure ((Subgroup.pi .univ Y).comap (S.toFibers T blk)) := by
   -- Mass integral and volume of a product are products, up to constants that agree on both sides.
-  let t := massIntegralPiFactor blk F F'
+  let t := productHaarPushforwardScale blk F F'
   have h_prod := h.massIntegral_pi_eq blk h'
   calc F.massIntegral ((Subgroup.pi .univ Y).comap (S.toFibers T blk)) *
         F.groupMeasure ((Subgroup.pi .univ W).comap (S.toFibers T blk)) * ∏ i : ι, c i

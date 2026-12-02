@@ -51,7 +51,7 @@ variable (X) in
 open scoped Classical in
 /-- For admissible filling data, the linear map from source forms φ to forms of type
 `typeKernel l ε` and level `S.stdPrincipalLevel` that sends the basis vector at a to the form
-g ↦ ∑_{γ∈Γ} `X.cutBessel a` (γg). It sends φ to the Poincaré series of φ, by
+g ↦ ∑_{γ∈Γ} `X.classSupportedBesselCoord a` (γg). It sends φ to the Poincaré series of φ, by
 `New.BesselSeriesData.MatchesGradedSpace.coe_poincareMap`. The basis images now use the series itself in place of
 forms selected from the existence theorem. -/
 def poincareMap :
@@ -70,12 +70,12 @@ theorem coe_poincareMap
     (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) [S.HasLevelAndSizeBounds]
     (φ : EuclideanSpace ℂ (S.Classes × S.BesselCoord)) :
     ⇑(X.poincareMap φ : V.Form (FormKernel.ofHC l ε)) = X.poincareSeries φ := by
-  -- The series of each `X.cutBessel a` is a form `y a`, and `X.poincareMap φ = ∑_a φ_a y a`.
+  -- The series of each `X.classSupportedBesselCoord a` is a form `y a`, and `X.poincareMap φ = ∑_a φ_a y a`.
   let y (a : S.Classes × S.BesselCoord) :
       levelSpace (V.formRep (typeKernel l ε)) S.stdPrincipalLevel :=
     X.poincareBasisForm a
   have hy (a : S.Classes × S.BesselCoord) (g : New.G E ε) :
-      ∑' γ : V.Γ, X.cutBessel a (γ * g) = (y a : V.Form (typeKernel l ε)) g :=
+      ∑' γ : V.Γ, X.classSupportedBesselCoord a (γ * g) = (y a : V.Form (typeKernel l ε)) g :=
     rfl
   have h_sum : X.poincareMap φ = ∑ a : S.Classes × S.BesselCoord, φ a • y a := by
     simp [poincareMap, y]
@@ -129,15 +129,15 @@ theorem petersson_poincare {S : BesselSeriesData E 𝔰} {V : Space E 𝔰.Besse
     obtain ⟨hk_mem, hk_red⟩ := (X.reduction_finiteEquiv_iff k s).2 ⟨k.property, hs⟩
     have h_one : (S.classRep c)⁻¹ * S.classRep c ∈ S.principalLevel := by simp
     have h_term (γ : S.G E) :
-        X.cutBessel (c', i') ((X.ratEquiv γ⁻¹ : New.G E ε) * ((x, X.classPoint c) * (1, k.1))) =
+        X.classSupportedBesselCoord (c', i') ((X.ratEquiv γ⁻¹ : New.G E ε) * ((x, X.classPoint c) * (1, k.1))) =
           if γ ∈ S.termsOver c s c' then
             (S.classCutoff c' ((S.ratToInf γ)⁻¹ * X.realHomeomorph x)).toReal •
               S.besselFn .full ((S.ratToInf γ)⁻¹ * X.realHomeomorph x) i' else 0 := by
-      rw [cutBessel_ratEquiv_mul]
+      rw [classSupportedBesselCoord_ratEquiv_mul]
       simp [← mem_principalLevel_iff_mem_termsOver c' h_one hk_red γ, classPoint, mul_assoc]
     calc
       _ = ∑' γ : S.G E,
-          X.cutBessel (c', i')
+          X.classSupportedBesselCoord (c', i')
             ((X.ratEquiv γ⁻¹ : New.G E ε) * ((x, X.classPoint c) * (1, k.1))) := by
         change (X.poincareMap (.single (c', i') 1)).val ((x, X.classPoint c) * (1, k.1)) = _
         rw [X.coe_poincareMap]
@@ -233,8 +233,8 @@ theorem integral_poincareSeries_eq_period_of_average
     (integrable_of_isCocompact Y.isCocompact_ratBessel hW_cont hW_rat)
   have hW_inv (c : S.Classes) (u : S.classUnipotent c) (s : Y.besselReal) :
       W (h.classSection c (h.classUnipotentToReal c u * s)) = W (h.classSection c s) := by
-    let k := h.classPointCorrection u
-    obtain ⟨hk, h_eq⟩ := h.classPointCorrection_spec u
+    let k := h.classPointConjFinite u
+    obtain ⟨hk, h_eq⟩ := h.classPointConjFinite_spec u
     let γ : Y.besselGroup := ⟨h.ratEquiv u, h.ratEquiv_classUnipotent_mem_besselGroup u⟩
     have h_move : γ * h.classSection c s = h.classSection c (h.classUnipotentToReal c u * s) *
         Y.besselProdEquiv (1, k) := Subtype.ext (h_eq s)

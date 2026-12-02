@@ -16,7 +16,7 @@ public import New.ThetaLift.UpperRow.RankTwistSpaceCharacter
 
 namespace New.Data
 
-variable {P : Parameters} {D : Data P} {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
+variable {P : Parameters} {D : Data P} {ϑ : D.TameChar}
   {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] {Λ : Finset (FinPlace D.E)}
 
 open Fact Finset Real Polynomial SiegelWeil Gf Parameters Kernel
@@ -37,20 +37,18 @@ lemma IsMarked.charUnramifiedAt_rankTwist (hQ : p.Coprime ϑ.normQ)
   apply D.hasWeight_liftChar.hasWeight_rankTwist.charUnramifiedAt <;>
     simp_all [liftTamePart, IsChosen, TameChar.pow, ϑ.tamePart_eq_one]
 
-/-- Let `Ψ` be a weak chain datum for `ϑ`, let `Λ` be a marked set of primes above `p`, a prime
-coprime to the norm of `ϑ.Q`, and let `x` be in the support of `Ψ`. At a prime `l` of `Λ` the data
-`D.translateDatum x j` of the lifts are the vacuum: the projection to the vacuum at `l` fixes
-them. -/
-lemma IsWeakChainDatum.projOn_translateDatum_eq_self (H : IsWeakChainDatum ϑ Ψ) {p : ℕ}
+/-- At a marked prime `l` above a prime coprime to the level of the twist, projection to the
+vacuum fixes the lift data of an admissible translate. -/
+lemma projOn_translateDatum_eq_self {p : ℕ}
     [hp : Fact p.Prime] [PadicPlace p] (hQ : p.Coprime ϑ.normQ) {Λ : Finset (FinPlace D.E)}
     (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ)
-    {x : D.Translations} (hx : x ∈ Ψ.support) (j : ℕ) :
+    {x : D.Translations} (hx : x ∈ D.admissibleTranslations (ϑ.normQ * D.N)) (j : ℕ) :
     Space.projOn (homX j) {l} (D.translateDatum x j).val = (D.translateDatum x j).val := by
   have hl_split : star l ≠ l := hΛ.isSplit hl
   obtain ⟨h_level, h_piM, h_piMBar, h_N⟩ := hΛ.notMem_asIdeal hQ hl
   -- It suffices that `l` and `star l` avoid the level, and that neither is a chosen place.
   refine D.projOn_translateDatum (D.mem_integralAfter_of_mem_admissibleTranslations
-    (H.support_subset _ hx) ?_)
+    hx ?_)
   simp_all [star_eq_iff_star_eq, IsChosen, l.isPrime.mul_mem_iff_mem_or_mem]
 
 /-- Let `Λ` be a marked set of primes of `E = D.E` above `p`, for the `p`-adic place `ιₚ : ℂ → ℂ_p`,
@@ -96,15 +94,8 @@ lemma IsMarked.norm_baseChange_atUniformizer (hΛ : D.IsMarked Λ) {l : FinPlace
 
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.univ in
-/-- Let `ϑ` be a twist and `Ψ` a weak chain datum for `ϑ`: the coefficients, on tuples `x = (x_j)`
-of finite adelic matrices, of a jointly invariant sum of the tensors `⊗_j D.translateDatum x j`. Let
-`p` be a prime coprime to the norm of `ϑ.Q`, and let `Λ` be a marked set of primes of `E = D.E`
-above `p`. Let `l ∈ Λ` have norm `q = z ^ 2`. Write `T(U) = ∑ i, (-U) ^ i q ^ (i choose 2) T_i` for
-the Hecke polynomial `heckePolyOp`. Let `Θ` be the theta lift from forms on `X_e` to forms on
-`X_{e+1}` with datum `D.translateDatum x e`, for `x` in the support of `Ψ`. There is a polynomial
-`R`, independent of `x`, with `R(0) = 1` and coefficients `p`-integral (in `embValRing`, the complex
-numbers integral at the `p`-adic place), such that `Θ` takes each form `φ` spherical at `l` to a
-form spherical at `l`, and `T(U) (Θ φ) = R(U) • Θ (T(z ^ (t + 1) U) φ)` for all complex `U`. -/
+/-- The transfer polynomial at a marked prime of norm `z ^ 2`. Its coefficients are integral
+at the given `p`-adic place. -/
 noncomputable def IsMarked.liftHeckePolynomial {p : ℕ} [hp : Fact p.Prime] [PadicPlace p]
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ)
     (ϑ : D.TameChar) (z e : ℕ) : embValRing[X] :=
@@ -115,12 +106,11 @@ noncomputable def IsMarked.liftHeckePolynomial {p : ℕ} [hp : Fact p.Prime] [Pa
 /-- The polynomial `R = liftHeckePolynomial` has constant term `1` and describes the action of
 the Hecke polynomial on the spherical lift after rescaling the source argument by
 `z ^ (D.t + 1)`. -/
-lemma IsWeakChainDatum.liftHeckePolynomial_spec (H : IsWeakChainDatum ϑ Ψ)
-    {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] (hQ : p.Coprime ϑ.normQ)
+lemma liftHeckePolynomial_spec {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] (hQ : p.Coprime ϑ.normQ)
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ)
     {z : ℕ} (hq : l.q = z ^ 2) (e : ℕ) :
     let R := hΛ.liftHeckePolynomial hl ϑ z e
-    R.coeff 0 = 1 ∧ ∀ x ∈ Ψ.support,
+    R.coeff 0 = 1 ∧ ∀ x ∈ D.admissibleTranslations (ϑ.normQ * D.N),
       ∀ φ ∈ sphericalAt (algFormRep D.columnCount (D.lastEntry e) (n := D.X e)) l,
         (D.liftKernel ϑ e).lift (D.translateDatum x e) φ ∈
           sphericalAt (algFormRep D.columnCount (D.lastEntry (e + 1))) l ∧
@@ -141,7 +131,7 @@ lemma IsWeakChainDatum.liftHeckePolynomial_spec (H : IsWeakChainDatum ϑ Ψ)
     hΛ.charUnramifiedAt_rankTwist hQ hl (e + 1) k
   have h_vacuum : Space.projOn (homX e) {l} (D.translateDatum x e).val =
       (D.translateDatum x e).val :=
-    H.projOn_translateDatum_eq_self hQ hΛ hl hx e
+    projOn_translateDatum_eq_self (ϑ := ϑ) hQ hΛ hl hx e
   have h_equivariant (g : Gf D.E (D.X e)) (g' : Gf D.E (D.X (e + 1))) (v : D.FormX e) :
       algFormRep D.columnCount (D.lastEntry (e + 1)) g'
           ((D.liftKernel ϑ e).lift (D.translateDatum x e) v) =
@@ -188,26 +178,14 @@ noncomputable def IsMarked.liftTransferCoeff {p : ℕ} [Fact p.Prime] [PadicPlac
   (-1) ^ i * (heckeInverseCoeff (hΛ.liftHeckePolynomial hl ϑ z e) i j *
     ((-1) ^ j * l.q ^ j.choose 2))
 
-/-- **One lift.** Let `ϑ` be a twist and `Ψ` a weak chain datum for `ϑ`: the coefficients, on tuples
-`x = (x_j)` of finite adelic matrices, of a jointly invariant sum of the tensors
-`⊗_j D.translateDatum x j`, where `D.translateDatum x j` is the integral vacuum of
-`Hom(X_j, X_{j+1})` translated by `x_j`. Let `p` be a prime coprime to the norm of `ϑ.Q`, and let
-`Λ` be a marked set of primes of `E = D.E` above `p`. Let `l ∈ Λ` have norm `q = z ^ 2`. Forms on
-the definite hermitian space `X_e` of rank `n_e` are algebraic forms of the weight given by
-`D.columnCount` and `D.lastEntry e`, with the finite adelic unitary group acting by right
-translation (`algFormRep`); spherical at `l` means fixed by the maximal compact group at `l`. Let
-`Θ` be the theta lift from forms on `X_e` to forms on `X_{e+1}` with datum `D.translateDatum x e`,
-for `x` in the support of `Ψ`; `T_i = heckeSplit … i` is the Hecke operator of the double coset of
-`diag(ϖ 1_i, 1)` at the split prime `l`. On forms spherical at `l`, the values of `Θ` are spherical,
-and for `i ≤ n_e` the number `z ^ ((t + 1) i) * q ^ i.choose 2`, with `t = D.t`, times `Θ T_i` is a
-combination of the `T_{i'} Θ` with `i' ≤ i` and coefficients that are independent of `x` and
-`p`-integral. -/
-lemma IsWeakChainDatum.liftTransferCoeff_spec (H : IsWeakChainDatum ϑ Ψ)
-    {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] (hQ : p.Coprime ϑ.normQ)
+/-- Transfer of `T_i` through one lift with admissible translation data at a marked prime of norm
+`z ^ 2`. On spherical forms, for `i ≤ D.n e`, the factor `z ^ ((D.t + 1) * i) * l.q ^ i.choose 2`
+makes the moved operator a combination of the `T_{i'}` for `i' ≤ i` with `p`-integral coefficients. -/
+lemma liftTransferCoeff_spec {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] (hQ : p.Coprime ϑ.normQ)
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ)
     {z : ℕ} (hq : l.q = z ^ 2) (e : ℕ) :
     let c := hΛ.liftTransferCoeff hl ϑ z e
-    ∀ x ∈ Ψ.support,
+    ∀ x ∈ D.admissibleTranslations (ϑ.normQ * D.N),
       ∀ φ ∈ sphericalAt (algFormRep D.columnCount (D.lastEntry e) (n := D.X e)) l,
         (D.liftKernel ϑ e).lift (D.translateDatum x e) φ ∈
           sphericalAt (algFormRep D.columnCount (D.lastEntry (e + 1))) l ∧
@@ -220,7 +198,7 @@ lemma IsWeakChainDatum.liftTransferCoeff_spec (H : IsWeakChainDatum ϑ Ψ)
                 (heckeSplit (algFormRep D.columnCount (D.lastEntry e)) (hΛ.isSplit hl) i φ) := by
   -- Divide the identity for the Hecke polynomial by `R` in power series and compare the
   -- coefficients of degree `i`.
-  have spec := H.liftHeckePolynomial_spec hQ hΛ hl hq e
+  have spec := liftHeckePolynomial_spec (ϑ := ϑ) hQ hΛ hl hq e
   set R := hΛ.liftHeckePolynomial hl ϑ z e
   obtain ⟨hR, h_transfer⟩ := spec
   -- `b i i'` is the coefficient of degree `i` of `R⁻¹ X ^ i'`. In `c` it is multiplied by the
@@ -292,23 +270,13 @@ noncomputable def IsMarked.scaledLiftTransferCoeff {p : ℕ} [Fact p.Prime] [Pad
     (ϑ : D.TameChar) (e i j : ℕ) : embValRing :=
   D.heckeTransferQuotient p l i * hΛ.liftTransferCoeff hl ϑ (p ^ D.markedHalfDegree p) e i j
 
-/-- **The cost of one lift.** Let `ϑ` be a twist and `Ψ` a weak chain datum for `ϑ`: the
-coefficients, on tuples `x = (x_j)` of finite adelic matrices, of a jointly invariant sum of the
-tensors `⊗_j D.translateDatum x j`. Let `p` be a prime coprime to the norm of `ϑ.Q`, and let `Λ` be
-a marked set of primes of `E = D.E` above `p`. Let `l ∈ Λ` and `𝔯 = D.ceilLogLifts p`, the least
-exponent with `m ≤ p ^ 𝔯` for `m = D.m` the number of lifts; `f = D.f` is the number of infinite
-places of `E` and the rank grows by `t + 1` at each lift, `t = D.t`. Let `Θ` be the theta lift from
-forms on `X_e` to forms on `X_{e+1}` with datum `D.translateDatum x e`, for `x` in the support of
-`Ψ`; `T_i = heckeSplit … i` is the Hecke operator of the double coset of `diag(ϖ 1_i, 1)` at the
-split prime `l`. On forms spherical at `l`, the values of `Θ` are spherical, and for `i ≤ 𝔯` the
-operator `p ^ (f 𝔯 t) Θ T_i` is a combination of the `T_{i'} Θ` with `i' ≤ i` and coefficients that
-are independent of `x` and `p`-integral. -/
-lemma IsWeakChainDatum.scaledLiftTransferCoeff_spec (H : IsWeakChainDatum ϑ Ψ)
-    {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] (hQ : p.Coprime ϑ.normQ)
+/-- Transfer of the first `D.ceilLogLifts p` Hecke operators through one lift. The uniform
+factor `p ^ (D.f * D.ceilLogLifts p * D.t)` gives integral coefficients on spherical forms. -/
+lemma scaledLiftTransferCoeff_spec {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] (hQ : p.Coprime ϑ.normQ)
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ)
     (e : ℕ) :
     let c := hΛ.scaledLiftTransferCoeff hl ϑ e
-    ∀ x ∈ Ψ.support,
+    ∀ x ∈ D.admissibleTranslations (ϑ.normQ * D.N),
       ∀ φ ∈ sphericalAt (algFormRep D.columnCount (D.lastEntry e) (n := D.X e)) l,
         (D.liftKernel ϑ e).lift (D.translateDatum x e) φ ∈
           sphericalAt (algFormRep D.columnCount (D.lastEntry (e + 1))) l ∧
@@ -323,7 +291,7 @@ lemma IsWeakChainDatum.scaledLiftTransferCoeff_spec (H : IsWeakChainDatum ϑ Ψ)
   let halfDeg := D.markedHalfDegree p
   obtain ⟨hq, h_le_f⟩ := hΛ.markedHalfDegree_spec hl
   let c := hΛ.liftTransferCoeff hl ϑ (p ^ halfDeg) e
-  have h_transfer := H.liftTransferCoeff_spec hQ hΛ hl hq e
+  have h_transfer := liftTransferCoeff_spec (ϑ := ϑ) hQ hΛ hl hq e
   have h_le_t : D.ceilLogLifts p ≤ D.t := D.nat_le_of_hasLogBound
   have h_le_k : D.ceilLogLifts p ≤ D.k := D.nat_le_of_hasLogBound
   let factor := D.heckeTransferDenominator p l
@@ -332,7 +300,8 @@ lemma IsWeakChainDatum.scaledLiftTransferCoeff_spec (H : IsWeakChainDatum ϑ Ψ)
       p ^ (D.f * D.ceilLogLifts p * D.t) = a i * factor i := by
     apply (Nat.div_mul_cancel _).symm
     simpa [factor, heckeTransferDenominator, hq] using pow_mul_pow_choose_two_dvd (p := p) h_le_f hi h_le_t
-  change ∀ x ∈ Ψ.support, ∀ φ ∈ _, _ ∧ ∀ i ≤ _, ∑ i' ≤ i, (↑(a i * c i i' : embValRing) : ℂ) • _ = _
+  change ∀ x ∈ D.admissibleTranslations (ϑ.normQ * D.N),
+    ∀ φ ∈ _, _ ∧ ∀ i ≤ _, ∑ i' ≤ i, (↑(a i * c i i' : embValRing) : ℂ) • _ = _
   intro x hx φ hφ
   obtain ⟨h_sph, h_lift⟩ := h_transfer x hx φ hφ
   refine ⟨h_sph, fun i hi ↦ ?_⟩
@@ -350,23 +319,14 @@ noncomputable def IsMarked.chainTransferCoeff {p : ℕ} [Fact p.Prime] [PadicPla
   | e + 1 => fun j ↦ ∑ i ∈ Icc j (D.ceilLogLifts p),
       hΛ.chainTransferCoeff hl ϑ e i * hΛ.scaledLiftTransferCoeff hl ϑ e i j
 
-/-- **Iteration over the lifts.** Let `ϑ` be a twist and `Ψ` a weak chain datum for `ϑ`: the
-coefficients, on tuples `x = (x_j)` of finite adelic matrices, of a jointly invariant sum of the
-tensors `⊗_j D.translateDatum x j`. Let `p` be a prime coprime to the norm of `ϑ.Q`, and let `Λ` be
-a marked set of primes of `E = D.E` above `p`. Let `l ∈ Λ` and `𝔯 = D.ceilLogLifts p`, the least
-exponent with `m ≤ p ^ 𝔯` for `m = D.m` the number of lifts; `f = D.f` is the number of infinite
-places of `E` and the rank grows by `t + 1` at each lift, `t = D.t`. Let `F` be the composite
-`chain` of the first `e` theta lifts with data `D.translateDatum x j`, for `x` in the support of
-`Ψ`; `T_i = heckeSplit … i` is the Hecke operator of the double coset of `diag(ϖ 1_i, 1)` at the
-split prime `l`. On forms spherical at `l`, the values of `F` are spherical, and
-`p ^ (e f 𝔯 t) F T_𝔯` is a combination of the `T_i F` with `i ≤ 𝔯` and coefficients that are
-independent of `x` and `p`-integral. -/
-lemma IsWeakChainDatum.chainTransferCoeff_spec (H : IsWeakChainDatum ϑ Ψ)
-    {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] (hQ : p.Coprime ϑ.normQ)
+/-- Transfer through the first `e` lifts with admissible translation data. The coefficients
+are the convolution of the single-lift coefficients, and the factor is
+`p ^ (e * (D.f * D.ceilLogLifts p * D.t))`. -/
+lemma chainTransferCoeff_spec {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] (hQ : p.Coprime ϑ.normQ)
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ)
     (e : ℕ) :
     let c := hΛ.chainTransferCoeff hl ϑ e
-    ∀ x ∈ Ψ.support,
+    ∀ x ∈ D.admissibleTranslations (ϑ.normQ * D.N),
       ∀ φ ∈ sphericalAt (algFormRep D.columnCount (D.lastEntry 0) (n := D.X 0)) l,
         chain (D.liftKernel ϑ) (D.translateDatum x) e φ ∈
           sphericalAt (algFormRep D.columnCount (D.lastEntry e)) l ∧
@@ -391,7 +351,7 @@ lemma IsWeakChainDatum.chainTransferCoeff_spec (H : IsWeakChainDatum ϑ Ψ)
     let c := hΛ.chainTransferCoeff hl ϑ e
     have h_chain := ih
     let d := hΛ.scaledLiftTransferCoeff hl ϑ e
-    have h_lift := H.scaledLiftTransferCoeff_spec hQ hΛ hl e
+    have h_lift := scaledLiftTransferCoeff_spec (ϑ := ϑ) hQ hΛ hl e
     intro x hx φ hφ
     obtain ⟨h_sph, h_chain⟩ := h_chain x hx φ hφ
     obtain ⟨h_sph', h_lift⟩ := h_lift x hx _ h_sph
@@ -422,17 +382,13 @@ lemma mul_le_transferExponent {j : ℕ} (hj : j ≤ D.m) :
   calc j * (D.f * D.ceilLogLifts p * D.t) = D.ceilLogLifts p * D.f * (j * D.t) := by ring
     _ ≤ D.transferExponent p := Nat.mul_le_mul_left _ (h_rank.trans le_self_add)
 
-/-- Let `ϑ` be a twist and `Ψ` a weak chain datum for `ϑ`: the coefficients, on tuples `x = (x_j)`
-of finite adelic matrices, of a jointly invariant sum of the tensors `⊗_j D.translateDatum x j`. Let
-`p` be a prime coprime to the norm of `ϑ.Q`, and let `Λ` be a marked set of primes of `E = D.E`
-above `p`. Let `l ∈ Λ` and let `x` be in the support of `Ψ`. The datum `D.translateDatum x j` of the
-theta lift `D.liftKernel ϑ j` from `X_j` to `X_{j+1}` is spherical at `l` for the finite adelic
-unitary group `Gf` of `X_{j+1}`: under the twisted Weil action, `ω (1, b)` fixes it for every `b` in
-the maximal compact group at `l`. -/
-lemma IsWeakChainDatum.liftKernel_omega_translateDatum_of_mem_maxCompactAt
-    (H : IsWeakChainDatum ϑ Ψ) {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] (hQ : p.Coprime ϑ.normQ)
+/-- At a marked prime `l` above a prime coprime to the level of the twist, the target maximal
+compact group fixes the lift data of an admissible translate. -/
+lemma liftKernel_omega_translateDatum_of_mem_maxCompactAt
+    {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] (hQ : p.Coprime ϑ.normQ)
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ)
-    {x : D.Translations} (hx : x ∈ Ψ.support) (j : ℕ) {b : Gf D.E (D.X (j + 1))}
+    {x : D.Translations} (hx : x ∈ D.admissibleTranslations (ϑ.normQ * D.N)) (j : ℕ)
+    {b : Gf D.E (D.X (j + 1))}
     (hb : b ∈ maxCompactAt (D.X (j + 1)) l) :
     (D.liftKernel ϑ j).ω (1, b) (D.translateDatum x j) = D.translateDatum x j := by
   -- The datum is the vacuum at `l`, so `b` acts by a character of its determinant. The scalar is
@@ -443,7 +399,7 @@ lemma IsWeakChainDatum.liftKernel_omega_translateDatum_of_mem_maxCompactAt
   refine Subtype.ext ?_
   rw [liftKernel_ω]
   refine (pairWeil_eq_smul_of_projOn_eq {l}
-    (H.projOn_translateDatum_eq_self hQ hΛ hl hx j) (one_mem _) hb).trans ?_
+    (projOn_translateDatum_eq_self (ϑ := ϑ) hQ hΛ hl hx j) (one_mem _) hb).trans ?_
   simp [h_unram.det_maxCompactAt_eq_one (hΛ.isSplit hl) hb, Prod.mk_one_one]
 
 /-- The coefficient transferring the Hecke action through the first `j + 1` lifts. -/
@@ -453,16 +409,52 @@ noncomputable def IsMarked.heckeTransferCoeff {p : ℕ} [Fact p.Prime] [PadicPla
   (p : ℂ) ^ ((D.transferExponent p : ℤ) - ((j + 1) * (D.f * D.ceilLogLifts p * D.t) : ℕ)) *
     hΛ.chainTransferCoeff hl ϑ (j + 1) i
 
-/-- **Hecke transfer.** Let `ϑ` be a twist and `Ψ` a weak chain datum for `ϑ`: the coefficients, on
-tuples `x = (x_j)` of finite adelic matrices, of a jointly invariant sum of the tensors
-`⊗_j D.translateDatum x j`. Let `p` be a prime coprime to the norm of `ϑ.Q`, and let `Λ` be a marked
-set of primes of `E = D.E` above `p`. Let `l ∈ Λ` and `𝔯 = D.ceilLogLifts p`, the least exponent
-with `m ≤ p ^ 𝔯` for `m = D.m` the number of lifts. Further, `T_i = heckeSplit … i` is the Hecke
-operator of the double coset of `diag(ϖ 1_i, 1)` at the split prime `l`.
-* There are numbers `c i`, independent of `x` and `p`-integral if `j < m`, such that on forms
-  spherical at `l` the operator `∑ i ≤ 𝔯, c i • T_i` after the composite `chain` of the first
-  `j + 1` lifts is `p ^ D.transferExponent p` times the chain after `T_𝔯`. -/
-lemma IsWeakChainDatum.heckeTransferCoeff_spec (H : IsWeakChainDatum ϑ Ψ) {p : ℕ} [hp : Fact p.Prime]
+/-- Transfer of the Hecke operator of the double coset of `diag(ϖ 1_𝔯, 1)` at a marked prime
+`l` through the first `j + 1` lifts. On forms spherical at `l`, the transfer coefficients give
+the identity for every admissible translate, with the factor `p ^ D.transferExponent p`.
+The coefficients are `p`-integral when `j < D.m`. -/
+lemma heckeTransferCoeff_spec {p : ℕ} [hp : Fact p.Prime] [PadicPlace p]
+    (hQ : p.Coprime ϑ.normQ) {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ)
+    (l : FinPlace D.E) (hl : l ∈ Λ) (j : ℕ) :
+    let c := hΛ.heckeTransferCoeff hl ϑ j
+    (j < D.m → ∀ i : ℕ, c i ∈ embValRing) ∧
+      ∀ x ∈ D.admissibleTranslations (ϑ.normQ * D.N),
+        ∀ φ ∈ sphericalAt (algFormRep D.columnCount (D.lastEntry 0) (n := D.X 0)) l,
+          ∑ i ≤ D.ceilLogLifts p, c i •
+              heckeSplit (algFormRep D.columnCount (D.lastEntry (j + 1))) (hΛ.isSplit hl) i
+                (chain (D.liftKernel ϑ) (D.translateDatum x) (j + 1) φ) =
+            (p : ℂ) ^ D.transferExponent p • chain (D.liftKernel ϑ) (D.translateDatum x) (j + 1)
+              (heckeSplit (algFormRep D.columnCount (D.lastEntry 0)) (hΛ.isSplit hl)
+                (D.ceilLogLifts p) φ) := by
+  -- Multiply the identity for the chain by the missing power of `p`. Its exponent is taken in `ℤ`;
+  -- it is nonnegative, and the power integral, if `j < m`.
+  let c := hΛ.chainTransferCoeff hl ϑ (j + 1)
+  have h_chain := chainTransferCoeff_spec (ϑ := ϑ) hQ hΛ hl (j + 1)
+  set u : ℕ := (j + 1) * (D.f * D.ceilLogLifts p * D.t)
+  change (j < D.m → ∀ i, (p : ℂ) ^ (D.transferExponent p - u : ℤ) * c i ∈ embValRing) ∧ _
+  refine ⟨fun hj i ↦ ?_, fun x hx φ hφ ↦ ?_⟩
+  · rw [← Nat.cast_sub (mul_le_transferExponent hj), zpow_natCast]
+    exact mul_mem (pow_mem (natCast_mem _ p) _) (c i).property
+  · obtain ⟨-, h_chain⟩ := h_chain x hx φ hφ
+    have h_power : (p : ℂ) ^ D.transferExponent p = p ^ (D.transferExponent p - u : ℤ) * p ^ u := by
+      rw [← zpow_natCast, ← zpow_natCast, ← zpow_add₀ (NeZero.ne _), sub_add_cancel]
+    simp [IsMarked.heckeTransferCoeff, h_power, mul_smul, ← h_chain, smul_sum, u]
+
+variable {Ψ : D.Translations →₀ ℂ} {bound : ℝ}
+
+/-- At a marked prime, the translates in the support of a weak chain datum are fixed by the
+target maximal compact group. -/
+lemma IsWeakChainDatum.liftKernel_omega_translateDatum_of_mem_maxCompactAt
+    (H : IsWeakChainDatum ϑ Ψ bound) {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] (hQ : p.Coprime ϑ.normQ)
+    {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ)
+    {x : D.Translations} (hx : x ∈ Ψ.support) (j : ℕ) {b : Gf D.E (D.X (j + 1))}
+    (hb : b ∈ maxCompactAt (D.X (j + 1)) l) :
+    (D.liftKernel ϑ j).ω (1, b) (D.translateDatum x j) = D.translateDatum x j := by
+  exact New.Data.liftKernel_omega_translateDatum_of_mem_maxCompactAt (ϑ := ϑ) hQ hΛ hl
+    (H.support_subset x hx) j hb
+
+/-- The marked-prime transfer identity on the translates in the support of a weak chain datum. -/
+lemma IsWeakChainDatum.heckeTransferCoeff_spec (H : IsWeakChainDatum ϑ Ψ bound) {p : ℕ} [hp : Fact p.Prime]
     [PadicPlace p] (hQ : p.Coprime ϑ.normQ) {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ)
     (l : FinPlace D.E) (hl : l ∈ Λ) (j : ℕ) :
     let c := hΛ.heckeTransferCoeff hl ϑ j
@@ -475,19 +467,8 @@ lemma IsWeakChainDatum.heckeTransferCoeff_spec (H : IsWeakChainDatum ϑ Ψ) {p :
             (p : ℂ) ^ D.transferExponent p • chain (D.liftKernel ϑ) (D.translateDatum x) (j + 1)
               (heckeSplit (algFormRep D.columnCount (D.lastEntry 0)) (hΛ.isSplit hl)
                 (D.ceilLogLifts p) φ) := by
-  -- Multiply the identity for the chain by the missing power of `p`. Its exponent is taken in `ℤ`;
-  -- it is nonnegative, and the power integral, if `j < m`.
-  let c := hΛ.chainTransferCoeff hl ϑ (j + 1)
-  have h_chain := H.chainTransferCoeff_spec hQ hΛ hl (j + 1)
-  set u : ℕ := (j + 1) * (D.f * D.ceilLogLifts p * D.t)
-  change (j < D.m → ∀ i, (p : ℂ) ^ (D.transferExponent p - u : ℤ) * c i ∈ embValRing) ∧ _
-  refine ⟨fun hj i ↦ ?_, fun x hx φ hφ ↦ ?_⟩
-  · rw [← Nat.cast_sub (mul_le_transferExponent hj), zpow_natCast]
-    exact mul_mem (pow_mem (natCast_mem _ p) _) (c i).property
-  · obtain ⟨-, h_chain⟩ := h_chain x hx φ hφ
-    have h_power : (p : ℂ) ^ D.transferExponent p = p ^ (D.transferExponent p - u : ℤ) * p ^ u := by
-      rw [← zpow_natCast, ← zpow_natCast, ← zpow_add₀ (NeZero.ne _), sub_add_cancel]
-    simp [IsMarked.heckeTransferCoeff, h_power, mul_smul, ← h_chain, smul_sum, u]
+  obtain ⟨h_integral, h_transfer⟩ := New.Data.heckeTransferCoeff_spec (ϑ := ϑ) hQ hΛ l hl j
+  exact ⟨h_integral, fun x hx ↦ h_transfer x (H.support_subset x hx)⟩
 
 end New.Data
 

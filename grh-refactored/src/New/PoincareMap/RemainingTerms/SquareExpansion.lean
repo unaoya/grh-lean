@@ -173,8 +173,10 @@ lemma val_reduction_of_eq_smul_one {z : S.latticeStabilizer} {ζ : Ô E}
   change New.reduceAt (w : FinPlace E) ⟨((z : S.GFin) : GL 𝔰.BesselIndex (𝔸f E)).val a b, _⟩ = _
   by_cases hab : a = b <;> simp [hz, hab, ← ZeroMemClass.zero_def]
 
-/-- The scalar on the first frame vector of a term with norm-one pairs from level zero. -/
-def firstFrameScalar (γ : S.G E) : E :=
+/-- The diagonal entry of `γ` indexed by the first frame vector.
+The name `firstFrameScalar` referred to the scalar on that vector for a term with a norm-one pair
+from level zero. -/
+def firstFrameDiagonalEntry (γ : S.G E) : E :=
   γ.val.val (𝔰.besselFrame 0) (𝔰.besselFrame 0)
 
 /-- The classes `c`, `c'` are double cosets of the unitary group of the middle space `X₀`, with
@@ -184,9 +186,9 @@ level `0`: for one `ζ` with `ζ ζ̄ = 1`, the frame and its image under `γ` h
 leading coefficients `ζ`, `1` at every index. Then there is an integral `ζ` with `ζ ζ̄ = 1` such
 that `γ` lies in `ζ` times the Bessel subgroup and `s` in `ζ` times the reduction of the Bessel
 subgroup (`InScalarCoset`). -/
-lemma firstFrameScalar_spec {γ : S.G E} {c c' : S.Classes} {s : S.ResidueGL}
+lemma firstFrameDiagonalEntry_spec {γ : S.G E} {c c' : S.Classes} {s : S.ResidueGL}
     (hγ : γ ∈ S.termsOver c s c') (h_pair : NormOnePairOccursFrom 0 γ) :
-    let ζ := firstFrameScalar γ
+    let ζ := firstFrameDiagonalEntry γ
     ∃ (hζ : ζ * star ζ = 1) (h_int : (ζ : 𝔸f E) ∈ Ô E),
       (scalarIsometry (S.ratMiddle E).splitGram ζ hζ)⁻¹ * γ ∈ besselS ∧
         S.InScalarCoset ⟨ζ, h_int⟩ s := by
@@ -195,7 +197,7 @@ lemma firstFrameScalar_spec {γ : S.G E} {c c' : S.Classes} {s : S.ResidueGL}
       hγ
   obtain ⟨ζ, hζ, h_flag⟩ : ∃ ζ : E, ζ * star ζ = 1 ∧
     ∀ a : Fin (𝔰.ϱ + 1), 0 ≤ a.val → PairOccursAt γ ζ 1 a := h_pair
-  have h_entry : firstFrameScalar γ = ζ := (h_flag 0 bot_le).apply_besselFrame_zero
+  have h_entry : firstFrameDiagonalEntry γ = ζ := (h_flag 0 bot_le).apply_besselFrame_zero
   dsimp only
   rw [h_entry]
   -- `ζ` is the coefficient of `γ e₁ = ζ e₁`, an entry of the integral matrix `k`.
@@ -261,11 +263,11 @@ lemma meetsAt_of_eq_of_mem_reducedImage {s t : S.ResidueGL} (ht : t ∈ S.reduce
   · simp [h_col, ← Submonoid.one_def, Matrix.one_apply]
   · simp [hj, h_col, ← ZeroMemClass.zero_def]
 
-/-- An element `s` of `ζ` times the reduction of the Bessel subgroup is not open (`IsOpenElement`):
-at every chosen place the leading minor of size `1` of the products of the frame with its image
-under `s` vanishes. -/
-lemma InScalarCoset.not_isOpenElement {ζ : Ô E} {s : S.ResidueGL} (hs : S.InScalarCoset ζ s) :
-    ¬S.IsOpenElement s := by
+/-- For an element `s` of `ζ` times the reduction of the Bessel subgroup, the leading minor of
+size `1` of the frame products vanishes at every chosen place. -/
+lemma InScalarCoset.not_hasNonzeroLeadingFrameMinorsAtSomePlace {ζ : Ô E} {s : S.ResidueGL}
+    (hs : S.InScalarCoset ζ s) :
+    ¬S.HasNonzeroLeadingFrameMinorsAtSomePlace s := by
   rintro ⟨w, hw⟩
   obtain ⟨t, ht, h_eq⟩ : ∃ t ∈ S.reducedImage besselS, ∀ (i : Fin 2) (v : S.chosenPlaces i),
     (s i v).val = New.reduceAt (v : FinPlace E) ζ • (t i v).val := hs
@@ -335,8 +337,8 @@ lemma AvoidsScalarCosets.not_normOnePairOccursFrom_zero {Ω : Set S.ResidueGL}
     (γ : S.G E) (h_off : γ ∈ ((S.ratMiddle E).besselS : Set (S.G E))ᶜ) (c c' : S.Classes)
     (s : S.ResidueGL) (hs : s ∈ Ω) (hγ : γ ∈ S.termsOver c s c') : ¬NormOnePairOccursFrom 0 γ := by
   intro h_pair
-  obtain ⟨hζ, h_int, hγ₀, h_coset⟩ := firstFrameScalar_spec hγ h_pair
-  have h_one : firstFrameScalar γ = 1 :=
+  obtain ⟨hζ, h_int, hγ₀, h_coset⟩ := firstFrameDiagonalEntry_spec hγ h_pair
+  have h_one : firstFrameDiagonalEntry γ = 1 :=
     by_contra fun h_ne ↦ hΩ _ h_int hζ h_ne s hs h_coset
   exact h_off (by simpa [h_one, scalarIsometry_one] using hγ₀)
 

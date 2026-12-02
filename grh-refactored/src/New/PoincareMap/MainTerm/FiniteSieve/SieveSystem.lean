@@ -132,7 +132,7 @@ Let `Z` lie between `K(g)` and the integral points, `j ≤ ϱ`, let `p`, `q` be 
 of the place and `G x` the matrix of products of the frame with its image under `x`, or the constant
 `1` with `j = i + 1` and `ξ = g⁻¹ * ((p i)⁻¹ - (q i)⁻¹)`. Take the orbital integral
 `F.floorForm j p q` of floor `j` of `Z.besselVector` and divide it by `Z.massRatio = vol(Z)
-vol(K(g)) / F.unipotentMass ^ 2`. The norm is at most `S.frequencyDecay T ξ = [O : ξ O] ^ ((k -
+vol(K(g)) / F.unipotentMass ^ 2`. The norm is at most `S.finiteFrequencyIndexBound T ξ = [O : ξ O] ^ ((k -
 n⁷) / 2) / [O : O ∩ ξ⁻¹ O] ^ 3 * b ^ (n⁹ f)` times the weights `finHeadWeight (n ^ 6) j` of `p` and
 `q`; that of `p` is the product over `l < j` of `[O : D O] ^ (n⁶ / 2)` for `D = p 0 * ⋯ * p l`, and
 `0` if some `D` is not integral. Here `n = 𝔰.n = ϱ + 1`, `k = 𝔰.k`, `b = S.b`, `f` is the number of
@@ -149,7 +149,7 @@ lemma IsFillingData.norm_floorForm_div_massRatio_le {E : Type} {𝔰 : Shape} [F
         P.ψ (ξ * ((S.latticeMiddle (LocProd T)).frameGram x.1.1).diag ⟨j, by lia⟩)) ∨
       ∃ i : ℕ, j = i + 1 ∧ ω = 1 ∧ ξ = F.levelUnit⁻¹.1 * ((p i)⁻¹.1 - (q i)⁻¹.1)) :
     ‖F.floorForm j p q Z.besselVector ω / Z.massRatio.toReal‖ ≤
-      S.frequencyDecay T ξ * (finHeadWeight (𝔰.n ^ 6) j p * finHeadWeight (𝔰.n ^ 6) j q) := by
+      S.finiteFrequencyIndexBound T ξ * (finHeadWeight (𝔰.n ^ 6) j p * finHeadWeight (𝔰.n ^ 6) j q) := by
   obtain ⟨pow_four_le, half_pow_le_inv_pow_six, pow_seven_le⟩ : 10 ^ 10 * 𝔰.n ^ 4 ≤ 𝔰.n ^ 6 ∧
     3 * 𝔰.n ^ 6 + 12 ≤ 𝔰.n ^ 7 ∧ 𝔰.n ^ 7 ≤ 𝔰.k := S.pow_chain
   have h_bound : ‖F.floorForm j p q Z.besselVector ω‖ₑ ≤ Z.massRatio *
@@ -157,14 +157,14 @@ lemma IsFillingData.norm_floorForm_div_massRatio_le {E : Type} {𝔰 : Shape} [F
         (2 / P.modulus F.levelUnit) ^ 𝔰.n ^ 6 *
           .ofReal (finHeadWeight (𝔰.n ^ 6) j p * finHeadWeight (𝔰.n ^ 6) j q)) :=
     enorm_floorForm_le (ξ := hξ.unit) Z (𝔰.k - 𝔰.n ^ 7) hj (by omega) pow_four_le hω
-  -- `frequencyDecay` keeps only the third power of the index of the denominator
+  -- `finiteFrequencyIndexBound` keeps only the third power of the index of the denominator
   have h_cube : (denomIndex P.integers ξ : ℝ≥0∞)⁻¹ ^ 6 ≤ (denomIndex P.integers ξ : ℝ≥0∞)⁻¹ ^ 3 :=
     pow_le_pow_right_of_le_one' (by simp [Nat.one_le_iff_ne_zero, denomIndex_ne_zero]) (by norm_num)
   grw [h_cube] at h_bound
   grw [norm_div_massRatio_le Z (by simp [denomIndex_ne_zero, mul_eq_top, div_eq_top]) h_bound]
   -- the factors agree one by one, except the power of `2 / modulus F.levelUnit = 2 (S.M ^ f) ^ 2`
   -- (`modulus_levelUnit`), which is bounded by `two_mul_M_pow_sq_pow_le`
-  simp (disch := positivity) [-Nat.cast_mul, modulus_levelUnit, frequencyDecay, finHeadWeight,
+  simp (disch := positivity) [-Nat.cast_mul, modulus_levelUnit, finiteFrequencyIndexBound, finHeadWeight,
     -map_prod]
   gcongr _ * ?_ * _
   exact S.two_mul_M_pow_sq_pow_le
@@ -306,7 +306,7 @@ orbital integral `F.floorForm j` for `j ≤ ϱ` (the number of hyperbolic planes
 volumes `Z.massRatio`, are a `SieveSystem`. That is: `J j` is the integral of `J (j + 1)` over a
 common entry `unitOrOne c` at position `j ≤ ϱ`; the same integral twisted by `ψ (ξ * c)` at a unit
 `ξ`, and also `J (j + 1) p q` if `j < ϱ` and `ξ = M⁻¹ (p j)⁻¹ - M⁻¹ (q j)⁻¹` is a unit, are bounded
-by `S.frequencyDecay T ξ` times the weights `finHeadWeight (n ^ 6)` of `p` and `q`; `J (ϱ + 1)` is
+by `S.finiteFrequencyIndexBound T ξ` times the weights `finHeadWeight (n ^ 6)` of `p` and `q`; `J (ϱ + 1)` is
 continuous, and positive semidefinite on sequences with a common entry at `ϱ`; and
 `‖J 0 p q‖ ≤ (1 + b⁻¹ ^ 6) / (b ^ (6 k)) ^ #Sg`. Here `ψ = S.charOnPlaces T` is the additive
 character of `S` restricted to `T`, `b = S.b` is the size parameter, `n = 𝔰.n = ϱ + 1` and `k = 𝔰.k`
@@ -324,7 +324,7 @@ lemma IsFillingData.sieveSystem_vectorFixerOnPlaces {E : Type} {𝔰 : Shape} [F
         (fun (j : ℕ) (p q : ℕ → (LocProd T)ˣ) ↦ (if j ≤ 𝔰.ϱ then F.floorForm j p q Z.besselVector 1
           else F.lastEntryDensity (S.piNAt T) Z p q) / Z.massRatio.toReal)
         (S.charOnPlaces T) ((1 + S.b⁻¹ ^ 6) / (S.b ^ (6 * 𝔰.k)) ^ #Sg)
-        (finHeadWeight (𝔰.n ^ 6)) (S.frequencyDecay T) := by
+        (finHeadWeight (𝔰.n ^ 6)) (S.finiteFrequencyIndexBound T) := by
   -- `Z` and the bottom bound come from the bound of floor `0`; the steps are the descent of the
   -- floors below the top and `integral_lastEntryDensity` at the top.
   let Z : F.IntermediateGroup := ⟨vectorFixerOnPlaces T Sg d,

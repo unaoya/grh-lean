@@ -5,6 +5,7 @@ public import Lib.Adelic.Unitary.ResidueData
 public import Lib.Adelic.AdelicMatrixSpaces.MatrixConstructions
 public import Lib.Adelic.UnitaryArithmetic.ComponentsAndBlockSums
 public import Lib.Adelic.UnitaryArithmetic.OpenCongruenceLevels
+public import Lib.LocalGL.Iwahori.ParahoricStructure
 
 /-!
 # Hecke operators of GL_n at a finite place and local criteria for principal level

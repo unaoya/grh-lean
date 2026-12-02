@@ -29,7 +29,7 @@ Notions from other files:
 * `IsAdmissibleCombination v A q d p B z`: `z = ∑ x, r x • v x` with `r` supported in `A`, each
   `d * r x` integral away from `q` and, if `p` holds, all conjugates of `r` of `ℓ¹`-norm at most
   `B`.
-* `IsChainDatum ϑ Ψ`, `IsWeakChainDatum ϑ Ψ B`: admissible coefficients whose glued, respectively
+* `IsChainDatum ϑ Ψ B`, `IsWeakChainDatum ϑ Ψ B`: admissible coefficients whose glued, respectively
   plain, tensor is jointly invariant under the levels `D.levelX j`; the conditions on support and
   sum of norms are weaker for a weak chain datum.
 
@@ -354,7 +354,7 @@ fixed scalar multiple of the vacuum vector of `Hom(X_j, X_{j+1})`) translated by
 `x + gluingTuple y`. There are at most `N ^ (f m n_m / 2)` classes `y`, and the tuples
 `gluingTuple y` vanish at the places not above `N`. -/
 lemma IsChainDatum.gluedTensor_eq_sum_translates {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
-    (hΨ : IsChainDatum ϑ Ψ) :
+    {bound : ℝ} (hΨ : IsChainDatum ϑ Ψ bound) :
     (gluedTensor Ψ = Ψ.sum fun (x : D.Translations) (c : ℂ) ↦
       c • ∑ y : D.GluingClasses, D.ungluedVacuum (x + gluingTuple y)) ∧
     Fintype.card D.GluingClasses ≤ D.N ^ (D.f * D.m * D.n D.m / 2) ∧
@@ -371,34 +371,24 @@ lemma IsChainDatum.gluedTensor_eq_sum_translates {ϑ : D.TameChar} {Ψ : D.Trans
 noncomputable def expandedChainDatum (Ψ : D.Translations →₀ ℂ) : D.Translations →₀ ℂ :=
   IsAdmissibleCombination.bindCoeffs Ψ D.gluingClassCoeffs
 
-/-- The logarithm of the coefficient bound for the expansion of the glued tensor. The source
-datum contributes `M ^ (3 f m n_m²)` and the gluing contributes `N ^ (f m n_m)`. -/
-noncomputable def expandedTranslationLogBound (D : Data P) : ℝ :=
-  Real.log (D.M ^ (3 * D.f * D.m * D.n D.m ^ 2) * D.N ^ (D.f * D.m * D.n D.m) : ℝ)
-
 /-- Every chain datum `Ψ` has a weak chain datum `Ψ'`, obtained by expanding the gluing, such that
 on every source form `φ` (a form on `X_0` of level `D.levelX 0`) the two composite lifts agree:
 `compositeLift ϑ Ψ φ`, which lifts `φ` through the double lifts with the glued tensor of `Ψ` as data
 and restricts the result from `X_m` to its subspace `Y_m`, equals `restrictedChain ϑ Ψ' φ`, the
 combination `Ψ'` of chains of `m` single lifts, restricted in the same way. -/
 lemma IsChainDatum.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq {ϑ : D.TameChar}
-    {Ψ : D.Translations →₀ ℂ} (hΨ : IsChainDatum ϑ Ψ) :
+    {Ψ : D.Translations →₀ ℂ} {bound : ℝ} (hΨ : IsChainDatum ϑ Ψ bound) :
     let Ψ' := expandedChainDatum Ψ
-    IsWeakChainDatum ϑ Ψ' (Real.exp D.expandedTranslationLogBound) ∧
+    IsWeakChainDatum ϑ Ψ' (bound * (D.N : ℝ) ^ (D.f * D.m * D.n D.m)) ∧
       ∀ φ : D.SourceForm, compositeLift ϑ Ψ φ = restrictedChain ϑ Ψ' φ := by
   classical
-  have hM : (0 : ℝ) < D.M := HasLogBound.pos D
-  have hN : (0 : ℝ) < D.N := Nat.cast_pos.2 D.N_prime.pos
-  have h_pos : (0 : ℝ) < D.M ^ (3 * D.f * D.m * D.n D.m ^ 2) *
-      D.N ^ (D.f * D.m * D.n D.m) := mul_pos (pow_pos hM _) (pow_pos hN _)
   let Ψ' := expandedChainDatum Ψ
   have hinner (x) (hx : x ∈ Ψ.support) :=
     D.gluingClassCoeffs_spec (Set.inter_subset_left (hΨ.toIsAdmissibleCoeffs.support_subset x hx)) (ϑ.Q = ∅)
   obtain ⟨h_adm, h_expand⟩ := IsAdmissibleCombination.bindCoeffs_spec (r := D.gluingClassCoeffs)
     hΨ.toIsAdmissibleCoeffs (fun x hx ↦ (hinner x hx).1) (fun x hx ↦ (hinner x hx).2)
-    (e := 1) (by simp) (C := Real.exp D.expandedTranslationLogBound) (fun _ ↦ by
-      simp only [expandedTranslationLogBound, Real.exp_log h_pos,
-        abs_of_nonneg (pow_nonneg hN.le _), le_refl])
+    (e := 1) (by simp) (C := bound * (D.N : ℝ) ^ (D.f * D.m * D.n D.m))
+    (fun _ ↦ by rw [abs_of_nonneg (pow_nonneg (Nat.cast_nonneg _) _)])
   have h_sum := hΨ.gluedTensor_eq_sum_translates.left.trans h_expand
   have h_eq : gluedTensor Ψ = plainTensor Ψ' := by
     rw [plainTensor_eq_sum_ungluedVacuum]
@@ -411,28 +401,13 @@ lemma IsChainDatum.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq {ϑ 
   rw [compositeLift, h_eq, h_chain]
   exact restrictToYOfEq_apply _ fun j ↦ chainCombination ϑ Ψ' D.translateDatum j φ
 
-/-- The coefficient bound for the expansion fits the exponential budget `exp (x ^ 60)`. -/
-lemma expandedTranslationLogBound_le (D : Data P) : D.expandedTranslationLogBound ≤ D.x ^ 60 := by
-  unfold expandedTranslationLogBound
-  exact D.le_of_hasLogBound
-
-/-- The glued expansion also satisfies the coefficient budget used for the valuation of weak
-chain data. -/
-lemma IsChainDatum.expandedChainDatum_spec {ϑ : D.TameChar}
-    {Ψ : D.Translations →₀ ℂ} (hΨ : IsChainDatum ϑ Ψ) :
-    let Ψ' := expandedChainDatum Ψ
-    IsWeakChainDatum ϑ Ψ' ∧
-      ∀ φ : D.SourceForm, compositeLift ϑ Ψ φ = restrictedChain ϑ Ψ' φ := by
-  obtain ⟨h_weak, h_eq⟩ := hΨ.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq
-  exact ⟨h_weak.mono_bound (Real.exp_le_exp.2 D.expandedTranslationLogBound_le), h_eq⟩
-
 /-- Let `ϑ` be a twist and `Ψ` a chain datum for `ϑ`: coefficients on tuples `x` of translation
 matrices whose glued tensor is invariant. Then the plain tensor
 `φ♭ = ∑ x, Ψ x • ⊗ⱼ translateDatum x j` of the translated integral vacua is invariant too: under the
 Weil actions of the theta kernels `D.liftKernel ϑ`, every tuple `b j ∈ D.levelX j` with `b m = 1`
 fixes it. -/
 lemma IsChainDatum.isInvariant_plainTensor {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
-    (hΨ : IsChainDatum ϑ Ψ) : (plainTensor Ψ).IsInvariant ϑ := by
+    {bound : ℝ} (hΨ : IsChainDatum ϑ Ψ bound) : (plainTensor Ψ).IsInvariant ϑ := by
   let pr : D.ChainTensor →ₗ[ℂ] D.ChainTensor := TensorChain.map
     (fun i ↦ map (vacuumProjFinPart (D.homX (2 * i)) D.piNPlaces)
       (vacuumProjFinPart (D.homX (2 * i + 1)) D.piNPlaces)) (D.ϱ + 1)
@@ -459,12 +434,12 @@ lemma IsChainDatum.isInvariant_plainTensor {ϑ : D.TameChar} {Ψ : D.Translation
 weight-`0` character whose tame part is non-trivial exactly at the places of the finite set `ϑ.Q`.
 Also `q = ϑ.normQ`, the product of their norms. A chain datum `Ψ` for `ϑ` is a weak chain datum.
 That is: the tuples of translations in its support are admissible for `q N`, its values are integral
-away from `q`, their conjugates have `ℓ¹`-norm at most `M ^ (3 f m n_m²)` if `ϑ.Q` is empty, and its
+away from `q`, their conjugates have `ℓ¹`-norm at most `bound` if `ϑ.Q` is empty, and its
 plain tensor `∑ x, Ψ x • ⊗ⱼ translateDatum x j`, with no gluing, is invariant under all the levels
 `D.levelX j` at once. -/
 lemma IsChainDatum.isWeakChainDatum {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
-    (hΨ : IsChainDatum ϑ Ψ) :
-    IsWeakChainDatum ϑ Ψ (D.M ^ (3 * D.f * D.m * D.n D.m ^ 2)) where
+    {bound : ℝ} (hΨ : IsChainDatum ϑ Ψ bound) :
+    IsWeakChainDatum ϑ Ψ bound where
   support_subset x hx j k w hw :=
     -- A place prime to `q N` is prime to `q`.
     hΨ.mem_admissibleTranslations hx j k w fun h_mem ↦
@@ -472,13 +447,5 @@ lemma IsChainDatum.isWeakChainDatum {ϑ : D.TameChar} {Ψ : D.Translations →�
   integral := hΨ.integral
   sum_norm_le := hΨ.sum_norm_le
   isJointlyInvariant := isJointlyInvariant_of_plainTensor hΨ.isInvariant_plainTensor
-
-/-- An unexpanded chain datum also satisfies the coefficient budget used for the valuation of
-weak chain data. -/
-lemma IsChainDatum.isWeakChainDatum_of_exp {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
-    (hΨ : IsChainDatum ϑ Ψ) : IsWeakChainDatum ϑ Ψ := by
-  have h_log : Real.log (D.M ^ (3 * D.f * D.m * D.n D.m ^ 2)) ≤ D.x ^ 60 := by
-    simpa using D.le_of_hasLogBound
-  exact hΨ.isWeakChainDatum.mono_bound (Real.le_exp_of_log_le h_log)
 
 end New.Data

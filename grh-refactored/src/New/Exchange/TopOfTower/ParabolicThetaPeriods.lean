@@ -93,7 +93,7 @@ theorem equalRankRamifiedThetaIntegral_isConstant [IsBaseAdapted D₁] {v : Pair
       ⟨d, hd⟩ μ (z := d) (by dsimp [d]; omega) f₀ hf₀ h₀ h_top
     have h_value := (h_plane.2 𝔠).2 v hv 0 nofun
     exact (h_value u x (.inr rfl)).trans (h_value 1 x (.inl rfl)).symm
-  let M := equivariantDifferenceDomain 𝔠 σ
+  let M := sameSectionSecondProjection 𝔠 σ
   obtain ⟨𝒟, h𝒟, h_diff⟩ :=
     exists_equivariantLift_for_ramifiedThetaDifference W₁ W₁ (stdSpace E Empty) 𝔠 σ hn hv
       Fock.isSchwartzVector_vacVector 0
@@ -917,7 +917,7 @@ lemma centreCoeff_eq_mul_of_isPeriodIdentity {σ' : b ⊕ b ⊕ n ≃ m}
       t' = -1 ∧ (∃ i : n, s i = 1) ∧ 2 * negCount s ≤ card n)
     {I₀ : ℂ} (h_period : IsPeriodIdentity X D V' 𝔠 v v' ρ I₀)
     (T : Matrix b b E) (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (q : GL b (𝔸 E))
-    (g : G E s) (hT : IsSelfDualTestPair V' T q) :
+    (g : G E s) (hT : IsSelfDualOrNonrepresentedPair V' T q) :
     D.centreCoeff ((j : E) • T)
         (ramifiedThetaIntegral X (V'.sum W₁) 𝔠 v
           (stdRowDatum σ' 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL))
@@ -955,7 +955,7 @@ lemma standardExchangeAt_of_periodIdentity [IsBaseAdapted D₁] {σ' : b ⊕ b �
   -- standard data by `IsEquivariantLift.apply_eq_zero_of_areMatched`.
   let C := periodExchangeCoefficient D V' 𝔠 σ' ρ I₀
   have hm : 2 ∣ card m := (dvd_add hn (dvd_mul_right 2 _)).trans D.card_eq.symm.dvd
-  let M := equivariantDifferenceDomain 𝔠 σ'
+  let M := sameSectionSecondProjection 𝔠 σ'
   obtain ⟨𝒟, h_rep, h𝒟⟩ := exists_equivariantLift_for_ramifiedThetaDifference X (V'.sum W₁) V' 𝔠 σ'
     hm hv hv' C
   have 𝒟_std {z : Matrix b m (LocProd 𝔠.ramifiedPlaces)} (hz : IsIntMatrix O z) :

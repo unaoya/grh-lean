@@ -6,7 +6,7 @@ public import New.PoincareMap.RemainingTerms.Links.CommonLinkLattice
 # The gain: a discriminant bound for the common lattice of two terms over one block
 
 Take two terms `γ`, `γ'` over one block `(c, s, c')` whose `s` agrees. The square of the
-discriminant of their common lattice `L₁₂` is at most the product of their values of `S.levelGauge`,
+discriminant of their common lattice `L₁₂` is at most the product of their values of `S.congruenceScaledGauge`,
 divided by a power of `M / 2` if the links differ, and by the square of the norm of the places at
 which `s` meets if the links are equal and `S.termDisc` does not vanish
 (`New.BesselSeriesData.pairDiscriminant_sq_le`). A block is a pair of classes `c`, `c'` with an element `s`
@@ -15,20 +15,21 @@ the same value on any two integral unipotents `u`, `u'` whose reductions satisfy
 
 The proof descends from the lattice `L⁺_γ` of each link in three steps.
 
-* The congruence (`New.BesselSeriesData.LinkSplitting.one_le_mul_linkDiscSq`): passing to the intersection of
+* The congruence (`New.BesselSeriesData.LinkComplementLattice.one_le_mul_linkDiscSq`): passing to the intersection of
   the two links gains a power of `M / 2`, as `γ γ'⁻¹` is `1` modulo `M` on `Λ`.
-* The cut (`New.BesselSeriesData.nonempty_linkSplitting`): passing to `commonLink γ γ'`, the vectors of `X₀`
+* The cut (`New.BesselSeriesData.nonempty_linkComplementLattice`): passing to `commonLink γ γ'`, the vectors of `X₀`
   that both links send to one vector of `X₀`. This gives
-  `New.BesselSeriesData.torsionIndex_mul_discriminant_commonPart_le`, a bound for the parts `S.commonPart` of
+  `New.BesselSeriesData.framePairSaturationIndex_mul_discriminant_leftTermLatticeInCommonLink_le`,
+  a bound for the lattices `S.leftTermLatticeInCommonLink` cut out by the common link in
   the lattices of the two terms, with the torsion indices saved.
-* The index (`New.BesselSeriesData.submoduleIndex_pairLattice_dvd_torsionIndex`): passing to `L₁₂` costs at
+* The index (`New.BesselSeriesData.submoduleIndex_pairLattice_dvd_framePairSaturationIndex`): passing to `L₁₂` costs at
   most the torsion index of the other term.
 
 Here `A` is the span of `e₁, …, e_ϱ`, `Λ` is the lattice of the class `c`, `M` is the level and
 `L_γ = S.termLattice c c' γ`. The lattice `L⁺_γ` consists of the vectors of the link of `γ` with an
 integral lift whose part in `A` is divisible by `M` (`New.BesselSeriesData.HasLevelLifts`). The space `X₀`
 and the line `E z` make up the middle space of the frame, and `X₀ ⊥ E z⁺` is positive definite, with
-`z⁺` of norm `S.N`. The torsion index of `γ` is `S.torsionIndex (S.translateByClassReps c c' γ)`.
+`z⁺` of norm `S.N`. The torsion index of `γ` is `S.framePairSaturationIndex (S.translateByClassReps c c' γ)`.
 
 Notions from other files:
 * `link γ`: the pairs of classes in `A^⊥ / A` of `t` and `γ⁻¹ t`, for `t` orthogonal to `A + γ A`.
@@ -36,7 +37,7 @@ Notions from other files:
 * `S.termsOver c s c'`: the rational `γ` with `h_c⁻¹ γ h_c'` in the stabilizer of the lattice and
   reducing to `s`; this product is `S.translateByClassReps c c' γ`.
 * `S.HasCellRank j γ`: `γ` has cell rank `j ≤ ϱ + 1`, the top one exactly if `S.termDisc γ ≠ 0`.
-* `S.levelGauge j c c' γ`: the gauge `𝗀*` of the term, a positive real bound for discriminants.
+* `S.congruenceScaledGauge j c c' γ`: the gauge `𝗀*` of the term, a positive real bound for discriminants.
 -/
 
 @[expose] public section
@@ -180,14 +181,14 @@ lemma conjTranspose_mul_mul_apply_eq_dotProduct {m σ : Type} [Fintype m] (Q : M
 
 omit [HasPrimitiveRoot5040 E] in
 /-- Let `y` be a matrix whose columns span a submodule of `link γ`. Its Gram matrix for
-`S.linkMetric`, the positive form on pairs of middle vectors, equals the Gram matrix for
+`S.positivePairGram`, the positive form on pairs of middle vectors, equals the Gram matrix for
 `S.positiveGram` of the vectors `sourceCols y` of `X₀ ⊥ E z⁺`. -/
-lemma gram_linkMetric_eq_gram_sourceCols {i : ℕ}
+lemma gram_positivePairGram_eq_gram_sourceCols {i : ℕ}
     {y : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) (Fin i) E} (hy : colSpan y ≤ link γ) :
-    yᴴ * S.linkMetric * y = (sourceCols y)ᴴ * S.positiveGram * sourceCols y := by
+    yᴴ * S.positivePairGram * y = (sourceCols y)ᴴ * S.positiveGram * sourceCols y := by
   ext a a'
   simp only [conjTranspose_mul_mul_apply_eq_dotProduct]
-  exact linkMetric_form_of_mem_link (col_mem_of_colSpan_le hy a) (col_mem_of_colSpan_le hy a')
+  exact positivePairGram_form_of_mem_link (col_mem_of_colSpan_le hy a) (col_mem_of_colSpan_le hy a')
 
 omit [HasPrimitiveRoot5040 E] in
 /-- A pair of middle vectors `(y₀ + λ' z, y₀' + λ z)` has the source `y₀ + λ z⁺` and the target
@@ -255,8 +256,8 @@ lemma one_le_mul_linkDiscSq {i : ℕ} {y y' : Matrix (𝔰.MiddleIndex ⊕ 𝔰.
     liouville_gram positiveGram_posDef ((S.M⁻¹ : E) • a) (b - ub) v v' h_det'
       zero_le_one (one_le_genIndex h_int.det_mem)
   have h_scalar (w : InfinitePlace E) : ‖Φ w ((S.M⁻¹ : E) ^ 2)‖ = (S.M : ℝ)⁻¹ ^ 2 := by simp
-  rw [linkDiscSq, linkDiscSq, gram_linkMetric_eq_gram_sourceCols hy,
-    gram_linkMetric_eq_gram_sourceCols hy']
+  rw [linkDiscSq, linkDiscSq, gram_positivePairGram_eq_gram_sourceCols hy,
+    gram_positivePairGram_eq_gram_sourceCols hy']
   calc
     (1 : ℝ) = 1 ^ 2 := (one_pow 2).symm
     _ ≤ _ := h_liouville
@@ -313,17 +314,17 @@ lemma gram_finAdeleMatrix_mul {n σ τ ι : Type} [Fintype n] [Fintype σ] [Fint
   simp [finAdeleMatrix_conjTranspose, Matrix.mul_assoc]
 
 /-- **The congruence.** Let `γ`, `γ'` lie in `S.termsOver c s c'`.
-`D : S.LinkSplitting c c' j x γ γ' i` splits the link of `γ` into its intersection with the link of
+`D : S.LinkComplementLattice c c' j x γ γ' i` splits the link of `γ` into its intersection with the link of
 `γ'` and a complement of rank `i` with a lattice. `D'` does the same for `γ'`, with `j'`, `x'`. The
 two lattices are paired nondegenerately by `S.linkForm`, the difference of the forms on the two
 middle vectors of a pair, with values in `M Ô` for `M = S.M`. So the product of their squared
 discriminants `S.linkDiscSq` is at least `(M / 2) ^ (4 i f)`, where `f = numInfPlaces E` is the
 number of infinite places. -/
-lemma LinkSplitting.one_le_mul_linkDiscSq {x' i : ℕ} (D : S.LinkSplitting c c' j x γ γ' i)
-    (D' : S.LinkSplitting c c' j' x' γ' γ i) (h_over : γ ∈ S.termsOver c s c')
+lemma LinkComplementLattice.one_le_mul_linkDiscSq {x' i : ℕ} (D : S.LinkComplementLattice c c' j x γ γ' i)
+    (D' : S.LinkComplementLattice c c' j' x' γ' γ i) (h_over : γ ∈ S.termsOver c s c')
     (h_over' : γ' ∈ S.termsOver c s c') :
     1 ≤ ((2 / S.M : ℝ) ^ (2 * i * numInfPlaces E)) ^ 2 *
-      (S.linkDiscSq D.complCols D.complLattice * S.linkDiscSq D'.complCols D'.complLattice) := by
+      (S.linkDiscSq D.complCols D.complementBasisChange * S.linkDiscSq D'.complCols D'.complementBasisChange) := by
   classical
   let _ : Fintype D.CommonIndex := D.fintypeCommonIndex
   let _ : Fintype D'.CommonIndex := D'.fintypeCommonIndex
@@ -340,11 +341,11 @@ lemma LinkSplitting.one_le_mul_linkDiscSq {x' i : ℕ} (D : S.LinkSplitting c c'
       D'.eq_zero_of_mulVec_mem) ?_
   have h_pair : IsIntMatrix (Ô E)
       ((finAdeleMatrix D.commonCols * D.complShear +
-            finAdeleMatrix D.complCols * D.complLattice.val)ᴴ *
+            finAdeleMatrix D.complCols * D.complementBasisChange.val)ᴴ *
           finAdeleMatrix ((S.M⁻¹ : E) • S.linkForm) *
         (finAdeleMatrix D'.commonCols * D'.complShear +
-          finAdeleMatrix D'.complCols * D'.complLattice.val)) :=
-    D.hasIntegralLifts.isIntMatrix_linkForm h_over h_over' D'.hasIntegralLifts
+          finAdeleMatrix D'.complCols * D'.complementBasisChange.val)) :=
+    D.hasIntegralOrthogonalLinkLifts.isIntMatrix_linkForm h_over h_over' D'.hasIntegralOrthogonalLinkLifts
   simp only [conjTranspose_add, Matrix.add_mul, Matrix.mul_add, gram_finAdeleMatrix_mul,
     h_common_common, h_common_compl, h_compl_common] at h_pair
   simpa using h_pair
@@ -352,12 +353,12 @@ lemma LinkSplitting.one_le_mul_linkDiscSq {x' i : ℕ} (D : S.LinkSplitting c c'
 /-! ### The congruence and the cut together -/
 
 /-- If `γ` is a term over `(c, s, c')` (it lies in `S.termsOver c s c'`) and has cell rank `j`, then
-its gauge `S.levelGauge j c c' γ` is positive. -/
-lemma levelGauge_pos (h_over : γ ∈ S.termsOver c s c') (h_cell : S.HasCellRank j γ) :
-    0 < S.levelGauge j c c' γ := by
-  have h_gauge : 0 < S.maxGauge j c c' γ := maxGauge_pos h_over h_cell
+its gauge `S.congruenceScaledGauge j c c' γ` is positive. -/
+lemma congruenceScaledGauge_pos (h_over : γ ∈ S.termsOver c s c') (h_cell : S.HasCellRank j γ) :
+    0 < S.congruenceScaledGauge j c c' γ := by
+  have h_gauge : 0 < S.maxMinorGaugeAndDiscNorm j c c' γ := maxMinorGaugeAndDiscNorm_pos h_over h_cell
   have hM : 0 < S.M := Nat.pos_of_ne_zero (by simp [Nat.Prime.ne_zero])
-  unfold levelGauge
+  unfold congruenceScaledGauge
   positivity
 
 -- Keeps definitional checks from unfolding the finite sums.
@@ -367,26 +368,26 @@ be at most `S.meetNorm s`, the product of the norms of the places at which `s` m
 `j'` be the cell ranks of the terms: `S.HasCellRank j γ` puts `γ` in normal form from the index `j`
 on, with a nonzero leading minor of order `j` in the products of the frame with its image.
 
-For each term multiply its torsion index `S.torsionIndex`, the index of `Λ ∩ A + k (Λ ∩ A)` in
-`Λ ∩ (A + k A)` for `k = S.translateByClassReps c c' γ`, by the discriminant of `S.commonPart`, the
+For each term multiply its torsion index `S.framePairSaturationIndex`, the index of `Λ ∩ A + k (Λ ∩ A)` in
+`Λ ∩ (A + k A)` for `k = S.translateByClassReps c c' γ`, by the discriminant of `S.leftTermLatticeInCommonLink`, the
 part of its lattice in `commonLink γ γ'`, the subspace of `X₀` common to the two links. The product
-of these two numbers is at most `(2 / M) ^ (2 c⁺ f)` times the product of the gauges `S.levelGauge`:
-the gauge is the larger of `S.N ^ f * minorNorm` and `termDiscNorm` of the term, divided by its two
+of these two numbers is at most `(2 / M) ^ (2 c⁺ f)` times the product of the gauges `S.congruenceScaledGauge`:
+the gauge is the larger of `S.N ^ f * normalizedLeadingMinorNorm` and `termDiscNorm` of the term, divided by its two
 isotropic row indices, times `M ^ (2 min(ϱ, j) f)`, `j'` for `γ'`. Here `M = S.M` is the level,
 `c⁺ = S.linkCorank γ γ'` is the codimension of the intersection of the links in each and `f` is the
 number of infinite places. The bound may be divided by `x ^ 2` if `c⁺ = 0` and `γ` has the top rank
 `𝔰.ϱ < j`. -/
-lemma torsionIndex_mul_discriminant_commonPart_le (h_agrees : S.Agrees s)
+lemma framePairSaturationIndex_mul_discriminant_leftTermLatticeInCommonLink_le (h_agrees : S.Agrees s)
     (h_meet : x ≤ S.meetNorm s) (h_over : γ ∈ S.termsOver c s c')
     (h_over' : γ' ∈ S.termsOver c s c')
     (h_cell : S.HasCellRank j γ) (h_cell' : S.HasCellRank j' γ') :
-    S.torsionIndex (S.translateByClassReps c c' γ) *
-          discriminant (finrank E (commonLink γ γ')) (S.commonPart c c' γ γ') *
-        (S.torsionIndex (S.translateByClassReps c c' γ') *
-          discriminant (finrank E (commonLink γ' γ)) (S.commonPart c c' γ' γ)) *
+    S.framePairSaturationIndex (S.translateByClassReps c c' γ) *
+          discriminant (finrank E (commonLink γ γ')) (S.leftTermLatticeInCommonLink c c' γ γ') *
+        (S.framePairSaturationIndex (S.translateByClassReps c c' γ') *
+          discriminant (finrank E (commonLink γ' γ)) (S.leftTermLatticeInCommonLink c c' γ' γ)) *
         (if 𝔰.ϱ < j ∧ S.linkCorank γ γ' = 0 then x else 1 : ℕ) ^ 2 ≤
       (2 / S.M) ^ (2 * S.linkCorank γ γ' * numInfPlaces E) *
-        (S.levelGauge j c c' γ * S.levelGauge j' c c' γ') := by
+        (S.congruenceScaledGauge j c c' γ * S.congruenceScaledGauge j' c c' γ') := by
   -- Split both links along their intersection. The complements are paired nondegenerately by
   -- `S.linkForm`, and their lattices are paired integrally by `S.linkForm / M`, so the product of
   -- their discriminants is bounded below. In each splitting, the discriminant of the complement
@@ -408,34 +409,34 @@ lemma torsionIndex_mul_discriminant_commonPart_le (h_agrees : S.Agrees s)
     exact h_cell'.lt_iff_termDisc_ne_zero.2 h_disc
   have h_corank' (h_ne : X ≠ 1) : S.linkCorank γ' γ = 0 :=
     linkCorank_eq_zero_iff.2 (h_link h_ne).symm
-  obtain ⟨D⟩ : Nonempty (S.LinkSplitting c c' j X γ γ' (S.linkCorank γ γ')) :=
-    nonempty_linkSplitting h_agrees h_over h_cell γ' hX_le h_top h_corank
-  obtain ⟨D'⟩ : Nonempty (S.LinkSplitting c c' j' X γ' γ (S.linkCorank γ γ')) := by
+  obtain ⟨D⟩ : Nonempty (S.LinkComplementLattice c c' j X γ γ' (S.linkCorank γ γ')) :=
+    nonempty_linkComplementLattice h_agrees h_over h_cell γ' hX_le h_top h_corank
+  obtain ⟨D'⟩ : Nonempty (S.LinkComplementLattice c c' j' X γ' γ (S.linkCorank γ γ')) := by
     rw [linkCorank_comm]
-    exact nonempty_linkSplitting h_agrees h_over' h_cell' γ hX_le h_top' h_corank'
+    exact nonempty_linkComplementLattice h_agrees h_over' h_cell' γ hX_le h_top' h_corank'
   have h_congruence : 1 ≤ ((2 / S.M : ℝ) ^ (2 * S.linkCorank γ γ' * numInfPlaces E)) ^ 2 *
-      (S.linkDiscSq D.complCols D.complLattice * S.linkDiscSq D'.complCols D'.complLattice) :=
+      (S.linkDiscSq D.complCols D.complementBasisChange * S.linkDiscSq D'.complCols D'.complementBasisChange) :=
     D.one_le_mul_linkDiscSq D' h_over h_over'
-  have h_pos : 0 < S.levelGauge j c c' γ := levelGauge_pos h_over h_cell
-  have h_pos' : 0 < S.levelGauge j' c c' γ' := levelGauge_pos h_over' h_cell'
-  set d : ℝ := S.torsionIndex (S.translateByClassReps c c' γ) *
-    discriminant (finrank E (commonLink γ γ')) (S.commonPart c c' γ γ')
-  set d' : ℝ := S.torsionIndex (S.translateByClassReps c c' γ') *
-    discriminant (finrank E (commonLink γ' γ)) (S.commonPart c c' γ' γ)
-  have h_nonneg : 0 ≤ S.linkDiscSq D'.complCols D'.complLattice := by
+  have h_pos : 0 < S.congruenceScaledGauge j c c' γ := congruenceScaledGauge_pos h_over h_cell
+  have h_pos' : 0 < S.congruenceScaledGauge j' c c' γ' := congruenceScaledGauge_pos h_over' h_cell'
+  set d : ℝ := S.framePairSaturationIndex (S.translateByClassReps c c' γ) *
+    discriminant (finrank E (commonLink γ γ')) (S.leftTermLatticeInCommonLink c c' γ γ')
+  set d' : ℝ := S.framePairSaturationIndex (S.translateByClassReps c c' γ') *
+    discriminant (finrank E (commonLink γ' γ)) (S.leftTermLatticeInCommonLink c c' γ' γ)
+  have h_nonneg : 0 ≤ S.linkDiscSq D'.complCols D'.complementBasisChange := by
     rw [linkDiscSq]
     positivity
   refine le_of_sq_le_sq ?_ (by positivity)
   calc
     _ ≤ (d * d' * X ^ 2) ^ 2 *
         (((2 / S.M) ^ (2 * S.linkCorank γ γ' * numInfPlaces E)) ^ 2 *
-          (S.linkDiscSq D.complCols D.complLattice * S.linkDiscSq D'.complCols D'.complLattice)) :=
+          (S.linkDiscSq D.complCols D.complementBasisChange * S.linkDiscSq D'.complCols D'.complementBasisChange)) :=
       le_mul_of_one_le_right (sq_nonneg _) h_congruence
     _ = ((2 / S.M) ^ (2 * S.linkCorank γ γ' * numInfPlaces E)) ^ 2 *
-        ((d * X) ^ 2 * S.linkDiscSq D.complCols D.complLattice *
-          ((d' * X) ^ 2 * S.linkDiscSq D'.complCols D'.complLattice)) := by ring
+        ((d * X) ^ 2 * S.linkDiscSq D.complCols D.complementBasisChange *
+          ((d' * X) ^ 2 * S.linkDiscSq D'.complCols D'.complementBasisChange)) := by ring
     _ ≤ ((2 / S.M) ^ (2 * S.linkCorank γ γ' * numInfPlaces E)) ^ 2 *
-        (S.levelGauge j c c' γ ^ 2 * S.levelGauge j' c c' γ' ^ 2) := by
+        (S.congruenceScaledGauge j c c' γ ^ 2 * S.congruenceScaledGauge j' c c' γ' ^ 2) := by
       gcongr
       exacts [D.discriminant_sq_mul_le, D'.discriminant_sq_mul_le]
     _ = _ := by ring
@@ -518,8 +519,9 @@ lemma mulVec_sub_mem_colSpan_isotropicFramePair {a : Fin 𝔰.ϱ → E} {v : �
 /-- Coefficients `W, Z` for `D = F * W + Z * Q`, where `D = (γ' * γ⁻¹ - 1) * P`,
 `F = isotropicFramePair γ'` and `Q = frameImage γᴴ * S.ratGram * P`.
 For a generalized inverse `qInv`, the projection `1 - qInv.toMatrix' * Q` has image in the
-kernel of `Q`. Apply `pairInv` to the columns of `D` on that projection to obtain `W`. -/
-noncomputable def framePairComparison {r : ℕ}
+kernel of `Q`. Apply `pairInv` to the columns of `D` on that projection to obtain `W`.
+The name `framePairComparison` referred to the difference between the two frame translates. -/
+noncomputable def frameDifferenceCoefficients {r : ℕ}
     (P : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ ⊕ Fin r) E)
     (qInv : ((Fin (𝔰.ϱ + 1)) → E) →ₗ[E] (Fin 𝔰.ϱ ⊕ Fin r) → E)
     (pairInv : (𝔰.BesselIndex → E) →ₗ[E] (Fin 𝔰.ϱ ⊕ Fin 𝔰.ϱ) → E) :
@@ -530,7 +532,7 @@ noncomputable def framePairComparison {r : ℕ}
   (columnPreimages pairInv (D * (1 - qInv.toMatrix' * Q)), D * qInv.toMatrix')
 
 omit [HasPrimitiveRoot5040 E] in
-lemma framePairComparison_spec {r : ℕ} {p : Matrix 𝔰.κ (Fin r) E}
+lemma frameDifferenceCoefficients_spec {r : ℕ} {p : Matrix 𝔰.κ (Fin r) E}
     (hp : colSpan p ≤ commonLink γ γ')
     (P : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ ⊕ Fin r) E)
     (qInv : ((Fin (𝔰.ϱ + 1)) → E) →ₗ[E] (Fin 𝔰.ϱ ⊕ Fin r) → E)
@@ -540,7 +542,7 @@ lemma framePairComparison_spec {r : ℕ} {p : Matrix 𝔰.κ (Fin r) E}
       Q *ᵥ qInv (Q *ᵥ v) = Q *ᵥ v)
     (h_pairInv : ∀ v, isotropicFramePair γ' *ᵥ pairInv (isotropicFramePair γ' *ᵥ v) =
       isotropicFramePair γ' *ᵥ v) :
-    let C := framePairComparison (γ := γ) (γ' := γ') P qInv pairInv
+    let C := frameDifferenceCoefficients (γ := γ) (γ' := γ') P qInv pairInv
     ((↑(γ' * γ⁻¹ : S.G E) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) - 1) * P =
       isotropicFramePair γ' * C.1 +
         C.2 * ((frameImage (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E))ᴴ * S.ratGram * P) := by
@@ -596,8 +598,8 @@ lemma exists_sub_one_mul_eq_isotropicFramePair_mul_add {r : ℕ} {p : Matrix �
   let Q := (frameImage (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E))ᴴ * S.ratGram * P
   obtain ⟨qInv, hq⟩ := exists_generalized_inverse Q.mulVecLin
   obtain ⟨pairInv, hpInv⟩ := exists_generalized_inverse (isotropicFramePair γ').mulVecLin
-  let C := framePairComparison (γ := γ) (γ' := γ') P qInv pairInv
-  exact ⟨C.1, C.2, framePairComparison_spec hp P qInv pairInv hP hq hpInv⟩
+  let C := frameDifferenceCoefficients (γ := γ) (γ' := γ') P qInv pairInv
+  exact ⟨C.1, C.2, frameDifferenceCoefficients_spec hp P qInv pairInv hP hq hpInv⟩
 
 omit [HasPrimitiveRoot5040 E] in
 /-- The matrix `S.classCoord c`, which passes to the coordinates of the lattice of `c`, intertwines
@@ -669,13 +671,13 @@ lemma sub_one_mulVec_mem_colSpan_isotropicFramePair {a : Fin 𝔰.ϱ → 𝔸f E
 omit [HasPrimitiveRoot5040 E] in
 /-- Let `γ` and `γ'` lie in `S.termsOver c s c'`: rational elements with `h_c⁻¹ γ h_c'` in `K` that
 reduce to `s`. Work in the coordinates in which the lattice `Λ` of `c` is that of the integral
-vectors and `γ'` acts by `k = S.translateByClassReps c c' γ'`. Take `v` in `S.commonPart c c' γ γ'`,
+vectors and `γ'` acts by `k = S.translateByClassReps c c' γ'`. Take `v` in `S.leftTermLatticeInCommonLink c c' γ γ'`,
 the part of `L_γ = S.termLattice c c' γ` in `commonLink γ γ'`. Its products with the frame
 `(k e₁, …, k e_ϱ, k z)` are `M` times those of a vector of `Λ ∩ (A + k A)` plus `M` times those of a
 vector of `Λ ∩ A`. So the image of the common part under this pairing lies in the sum of the two
 lattices on the right. -/
-lemma map_commonPart_le (h_over : γ ∈ S.termsOver c s c') (h_over' : γ' ∈ S.termsOver c s c') :
-    (S.commonPart c c' γ γ').map
+lemma map_leftTermLatticeInCommonLink_le (h_over : γ ∈ S.termsOver c s c') (h_over' : γ' ∈ S.termsOver c s c') :
+    (S.leftTermLatticeInCommonLink c c' γ γ').map
         (((frameMiddle (S.translateByClassReps c c' γ' :
           Matrix 𝔰.BesselIndex 𝔰.BesselIndex (𝔸f E)))ᴴ *
           S.latticeMiddle (𝔸f E) * S.classCoordX₀ c).mulVecLin.restrictScalars (Ô E)) ≤
@@ -748,25 +750,25 @@ lemma map_commonPart_le (h_over : γ ∈ S.termsOver c s c') (h_over' : γ' ∈ 
   abel
 
 omit [HasPrimitiveRoot5040 E] in
-lemma pairLattice_eq_commonPart_inf :
-    S.pairLattice c c' γ γ' = S.commonPart c c' γ γ' ⊓ S.termLattice c c' γ' := by
-  rw [pairLattice, commonPart, inf_assoc]
+lemma pairLattice_eq_leftTermLatticeInCommonLink_inf :
+    S.pairLattice c c' γ γ' = S.leftTermLatticeInCommonLink c c' γ γ' ⊓ S.termLattice c c' γ' := by
+  rw [pairLattice, leftTermLatticeInCommonLink, inf_assoc]
 
 /-- **The index.** Let `γ`, `γ'` both lie in `S.termsOver c s c'`, with lattices `L_γ`, `L_γ'` given
-by `S.termLattice`. The part of `L_γ` in `commonLink γ γ'` is `S.commonPart c c' γ γ'`, and it
+by `S.termLattice`. The part of `L_γ` in `commonLink γ γ'` is `S.leftTermLatticeInCommonLink c c' γ γ'`, and it
 contains the common lattice `L₁₂ = S.pairLattice c c' γ γ'`, the part of `L_γ ∩ L_γ'` in that space.
 The index of `L₁₂` in it (`submoduleIndex`) divides the torsion index of `γ'`: the index
-`S.torsionIndex` of `Λ ∩ A + k (Λ ∩ A)` in `Λ ∩ (A + k A)`, for the standard lattice `Λ`, the
+`S.framePairSaturationIndex` of `Λ ∩ A + k (Λ ∩ A)` in `Λ ∩ (A + k A)`, for the standard lattice `Λ`, the
 isotropic space `A` and `k = S.translateByClassReps c c' γ'`. -/
-lemma submoduleIndex_pairLattice_dvd_torsionIndex (h_over : γ ∈ S.termsOver c s c')
+lemma submoduleIndex_pairLattice_dvd_framePairSaturationIndex (h_over : γ ∈ S.termsOver c s c')
     (h_over' : γ' ∈ S.termsOver c s c') :
-    submoduleIndex (S.pairLattice c c' γ γ') (S.commonPart c c' γ γ') ∣
-      S.torsionIndex (S.translateByClassReps c c' γ') := by
-  have h_le : S.commonPart c c' γ γ' ≤ preimageLattice (Ô E) (S.classCoordX₀ c) :=
+    submoduleIndex (S.pairLattice c c' γ γ') (S.leftTermLatticeInCommonLink c c' γ γ') ∣
+      S.framePairSaturationIndex (S.translateByClassReps c c' γ') := by
+  have h_le : S.leftTermLatticeInCommonLink c c' γ γ' ≤ preimageLattice (Ô E) (S.classCoordX₀ c) :=
     inf_le_left.trans (saturatedLattice_le _ _)
-  rw [pairLattice_eq_commonPart_inf, submoduleIndex_inf_of_le le_rfl, termLattice, classLatticeX₀,
+  rw [pairLattice_eq_leftTermLatticeInCommonLink_inf, submoduleIndex_inf_of_le le_rfl, termLattice, classLatticeX₀,
     submoduleIndex_inf_comap _ h_le]
-  refine submoduleIndex_dvd_of_le _ (colLattice_le ?_) (map_commonPart_le h_over h_over')
+  refine submoduleIndex_dvd_of_le _ (colLattice_le ?_) (map_leftTermLatticeInCommonLink_le h_over h_over')
   let k : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (𝔸f E) := S.translateByClassReps c c' γ'
   rintro (a | a)
   · -- The products of `e_a` with the frame are a column of the matrix that spans the lattice.
@@ -799,7 +801,7 @@ lemma submoduleIndex_pairLattice_dvd_torsionIndex (h_over : γ ∈ S.termsOver c
 /-- Let `γ`, `γ'` lie in `S.termsOver c s c'` and have cell ranks `j`, `j'` (`S.HasCellRank`), where
 `s` agrees (`S.Agrees`, a condition on the unipotent character). Then
 `L₁₂ = S.pairLattice c c' γ γ'`, the part of `L_γ ∩ L_γ'` in `commonLink γ γ'`, is a full lattice in
-that subspace, and its discriminant `S.pairDiscriminant` is at most that of `S.commonPart`, the part
+that subspace, and its discriminant `S.pairDiscriminant` is at most that of `S.leftTermLatticeInCommonLink`, the part
 of `L_γ` there, times the torsion index of `γ'`, the index of `Λ ∩ A + k (Λ ∩ A)` in `Λ ∩ (A + k A)`
 for `k = S.translateByClassReps c c' γ'`. -/
 lemma isLatticeOfRank_and_pairDiscriminant_le (h_agrees : S.Agrees s)
@@ -808,20 +810,20 @@ lemma isLatticeOfRank_and_pairDiscriminant_le (h_agrees : S.Agrees s)
     (h_cell' : S.HasCellRank j' γ') :
     IsLatticeOfRank (finrank E (commonLink γ γ')) (S.pairLattice c c' γ γ') ∧
     S.pairDiscriminant c c' γ γ' ≤
-      discriminant (finrank E (commonLink γ γ')) (S.commonPart c c' γ γ') *
-        S.torsionIndex (S.translateByClassReps c c' γ') := by
-  obtain ⟨D⟩ : Nonempty (S.LinkSplitting c c' j 1 γ γ' (S.linkCorank γ γ')) :=
-    nonempty_linkSplitting h_agrees h_over h_cell γ' (one_le_meetNorm s) (absurd rfl) (absurd rfl)
-  have h_part : IsLatticeOfRank (finrank E (commonLink γ γ')) (S.commonPart c c' γ γ') :=
-    D.isLatticeOfRank_commonPart
+      discriminant (finrank E (commonLink γ γ')) (S.leftTermLatticeInCommonLink c c' γ γ') *
+        S.framePairSaturationIndex (S.translateByClassReps c c' γ') := by
+  obtain ⟨D⟩ : Nonempty (S.LinkComplementLattice c c' j 1 γ γ' (S.linkCorank γ γ')) :=
+    nonempty_linkComplementLattice h_agrees h_over h_cell γ' (one_le_meetNorm s) (absurd rfl) (absurd rfl)
+  have h_part : IsLatticeOfRank (finrank E (commonLink γ γ')) (S.leftTermLatticeInCommonLink c c' γ γ') :=
+    D.isLatticeOfRank_leftTermLatticeInCommonLink
   obtain ⟨h_ne, h_le⟩ :
-      submoduleIndex (S.pairLattice c c' γ γ') (S.commonPart c c' γ γ') ≠ 0 ∧
-        submoduleIndex (S.pairLattice c c' γ γ') (S.commonPart c c' γ γ') ≤
-          S.torsionIndex (S.translateByClassReps c c' γ') :=
-    ne_zero_and_le_of_dvd (torsionIndex_pos h_over' h_cell').ne'
-      (submoduleIndex_pairLattice_dvd_torsionIndex h_over h_over')
-  have h_pair_le : S.pairLattice c c' γ γ' ≤ S.commonPart c c' γ γ' :=
-    pairLattice_eq_commonPart_inf.trans_le inf_le_left
+      submoduleIndex (S.pairLattice c c' γ γ') (S.leftTermLatticeInCommonLink c c' γ γ') ≠ 0 ∧
+        submoduleIndex (S.pairLattice c c' γ γ') (S.leftTermLatticeInCommonLink c c' γ γ') ≤
+          S.framePairSaturationIndex (S.translateByClassReps c c' γ') :=
+    ne_zero_and_le_of_dvd (framePairSaturationIndex_pos h_over' h_cell').ne'
+      (submoduleIndex_pairLattice_dvd_framePairSaturationIndex h_over h_over')
+  have h_pair_le : S.pairLattice c c' γ γ' ≤ S.leftTermLatticeInCommonLink c c' γ γ' :=
+    pairLattice_eq_leftTermLatticeInCommonLink_inf.trans_le inf_le_left
   obtain ⟨h_lattice, h_disc⟩ := h_part.of_le_and_discriminant_eq_mul_index h_pair_le h_ne
   refine ⟨h_lattice, ?_⟩
   rw [pairDiscriminant, h_disc]
@@ -869,7 +871,7 @@ places at which `s` meets (modulo such a place the spans of the frame and of its
 share a nonzero vector). The common lattice `S.pairLattice` is the part of `L_γ ∩ L_γ'` in
 `commonLink γ γ'`, the subspace of `X₀` common to the two links, for the lattices `L_γ`, `L_γ'` of
 the terms. Its discriminant is at most `(2 / M) ^ (c⁺ f)` times the geometric mean of the gauges
-`S.levelGauge`, each the larger of `S.N ^ f * minorNorm` and `termDiscNorm`, divided by the two
+`S.congruenceScaledGauge`, each the larger of `S.N ^ f * normalizedLeadingMinorNorm` and `termDiscNorm`, divided by the two
 isotropic row indices, times `M ^ (2 min(ϱ, j) f)`, `j'` for `γ'`. Here `M = S.M` is the level,
 `c⁺ = S.linkCorank γ γ'` is the codimension in each link of the intersection of the two, and `f` is
 the number of infinite places. The bound may be divided by `x` if `c⁺ = 0` and `γ` has the top rank
@@ -880,29 +882,30 @@ theorem pairDiscriminant_sq_le (h_agrees : S.Agrees s) (h_meet : x ≤ S.meetNor
     (S.pairDiscriminant c c' γ γ' *
         (if 𝔰.ϱ < j ∧ S.linkCorank γ γ' = 0 then x else 1 : ℕ)) ^ 2 ≤
       (2 / S.M) ^ (2 * S.linkCorank γ γ' * numInfPlaces E) *
-        (S.levelGauge j c c' γ * S.levelGauge j' c c' γ') := by
+        (S.congruenceScaledGauge j c c' γ * S.congruenceScaledGauge j' c c' γ') := by
   -- Bound the index of the common lattice once from each term; the torsion indices change places.
   have h_first : S.pairDiscriminant c c' γ γ' ≤
-      discriminant (finrank E (commonLink γ γ')) (S.commonPart c c' γ γ') *
-        S.torsionIndex (S.translateByClassReps c c' γ') :=
+      discriminant (finrank E (commonLink γ γ')) (S.leftTermLatticeInCommonLink c c' γ γ') *
+        S.framePairSaturationIndex (S.translateByClassReps c c' γ') :=
     (isLatticeOfRank_and_pairDiscriminant_le h_agrees h_over h_over' h_cell h_cell').2
   have h_second : S.pairDiscriminant c c' γ' γ ≤
-      discriminant (finrank E (commonLink γ' γ)) (S.commonPart c c' γ' γ) *
-        S.torsionIndex (S.translateByClassReps c c' γ) :=
+      discriminant (finrank E (commonLink γ' γ)) (S.leftTermLatticeInCommonLink c c' γ' γ) *
+        S.framePairSaturationIndex (S.translateByClassReps c c' γ) :=
     (isLatticeOfRank_and_pairDiscriminant_le h_agrees h_over' h_over h_cell' h_cell).2
   rw [pairDiscriminant_comm] at h_second
   have h_nonneg : 0 ≤ S.pairDiscriminant c c' γ γ' :=
     zero_le_one.trans (one_le_pairDiscriminant h_agrees h_over h_over' h_cell h_cell')
   refine le_trans ?_
-    (torsionIndex_mul_discriminant_commonPart_le h_agrees h_meet h_over h_over' h_cell h_cell')
+    (framePairSaturationIndex_mul_discriminant_leftTermLatticeInCommonLink_le
+      h_agrees h_meet h_over h_over' h_cell h_cell')
   rw [mul_pow, sq (S.pairDiscriminant c c' γ γ')]
   refine mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
   calc
     S.pairDiscriminant c c' γ γ' * S.pairDiscriminant c c' γ γ'
-      ≤ (discriminant (finrank E (commonLink γ γ')) (S.commonPart c c' γ γ') *
-          S.torsionIndex (S.translateByClassReps c c' γ')) *
-        (discriminant (finrank E (commonLink γ' γ)) (S.commonPart c c' γ' γ) *
-          S.torsionIndex (S.translateByClassReps c c' γ)) :=
+      ≤ (discriminant (finrank E (commonLink γ γ')) (S.leftTermLatticeInCommonLink c c' γ γ') *
+          S.framePairSaturationIndex (S.translateByClassReps c c' γ')) *
+        (discriminant (finrank E (commonLink γ' γ)) (S.leftTermLatticeInCommonLink c c' γ' γ) *
+          S.framePairSaturationIndex (S.translateByClassReps c c' γ)) :=
       mul_le_mul h_first h_second h_nonneg (h_nonneg.trans h_first)
     _ = _ := by ring
 
@@ -911,42 +914,36 @@ theorem pairDiscriminant_sq_le (h_agrees : S.Agrees s) (h_meet : x ≤ S.meetNor
 /-- Let the data satisfy the standing hypotheses `S.HasLevelAndSizeBounds`. Let `γ` be a term of cell rank
 `j` over a block. Let `γ` be near: some archimedean point `y` and `γ⁻¹ y` both lie in
 `S.boxedPoints`, the reduced points of bounded Bessel length at every infinite place. Then the gauge
-`S.levelGauge`, the larger of `S.N ^ f * S.minorNorm j γ` and `S.termDiscNorm γ`, divided by its two
+`S.congruenceScaledGauge`, the larger of `S.N ^ f * S.normalizedLeadingMinorNorm j γ` and `S.termDiscNorm γ`, divided by its two
 isotropic row indices, times `M ^ (2 min(ϱ, j) f)`, is at most `S.discriminantBound = b ^ (n³ f)`.
 Here `M` is the congruence level, `b = S.b` the size bound, `n = ϱ + 1` and `f` the number of
 infinite places. -/
-lemma IsNear.levelGauge_le [S.HasLevelAndSizeBounds] (h_near : S.IsNear γ) (h_over : γ ∈ S.termsOver c s c')
-    (h_cell : S.HasCellRank j γ) : S.levelGauge j c c' γ ≤ S.discriminantBound := by
+lemma HasBoxOverlap.congruenceScaledGauge_le [S.HasLevelAndSizeBounds]
+    (h_near : S.HasBoxOverlap γ) (h_over : γ ∈ S.termsOver c s c')
+    (h_cell : S.HasCellRank j γ) : S.congruenceScaledGauge j c c' γ ≤ S.discriminantBound := by
   -- The squares of the minors of the matrix of products are at most `b ^ (270 n²)` at every place;
   -- the powers of `M` and `N` are of lower order.
   have hb : 1 ≤ S.b := S.one_le_b
-  have h_prod (l : Fin (𝔰.ϱ + 2)) :
-      ∏ v, ‖Φ v (leadingMinor (S.frameProducts γ) l)‖ ^ 2 ≤
-        S.b ^ (270 * 𝔰.n ^ 2 * numInfPlaces E) := by
-    rw [pow_mul]
-    refine (Finset.prod_le_prod₀ (fun _ _ ↦ by positivity)
-      fun v _ ↦ h_near.norm_map_leadingMinor_sq_le l v).trans_eq ?_
-    rw [Finset.prod_const, Finset.card_univ]
   have h_disc : S.termDiscNorm γ ≤ S.b ^ (270 * 𝔰.n ^ 2 * numInfPlaces E) := h_near.termDiscNorm_le
   have hN : (1 : ℝ) ≤ S.N := Nat.one_le_cast.2 S.N_prime.one_le
-  have h_minor : S.minorNorm j γ ≤ S.b ^ (270 * 𝔰.n ^ 2 * numInfPlaces E) := by
-    rw [minorNorm, abs_norm_eq_prod_norm_sq]
-    exact (div_le_self (by positivity) (one_le_pow₀ hN)).trans (h_prod j)
-  have h_index : (1 : ℝ) ≤ S.isotropicRowsIndex j (S.translateByClassReps c c' γ) :=
-    Nat.one_le_cast.2 (isotropicRowsIndex_pos h_over h_cell)
-  have h_index_inv : (1 : ℝ) ≤ S.isotropicRowsIndex j (S.translateByClassReps c c' γ)⁻¹ :=
-    Nat.one_le_cast.2 (isotropicRowsIndex_inv_pos h_over h_cell)
-  have h_minor_pos : 0 < S.minorNorm j γ := h_cell.minorNorm_pos
-  have h_max : S.termDiscNorm γ ⊔ S.N ^ numInfPlaces E * S.minorNorm j γ ≤
+  have h_minor : S.normalizedLeadingMinorNorm j γ ≤ S.b ^ (270 * 𝔰.n ^ 2 * numInfPlaces E) := by
+    rw [normalizedLeadingMinorNorm, abs_norm_eq_prod_norm_sq]
+    exact (div_le_self (by positivity) (one_le_pow₀ hN)).trans (h_near.prod_norm_map_leadingMinor_sq_le j)
+  have h_index : (1 : ℝ) ≤ S.leadingIsotropicRowsIndex j (S.translateByClassReps c c' γ) :=
+    Nat.one_le_cast.2 (leadingIsotropicRowsIndex_pos h_over h_cell)
+  have h_index_inv : (1 : ℝ) ≤ S.leadingIsotropicRowsIndex j (S.translateByClassReps c c' γ)⁻¹ :=
+    Nat.one_le_cast.2 (leadingIsotropicRowsIndex_inv_pos h_over h_cell)
+  have h_minor_pos : 0 < S.normalizedLeadingMinorNorm j γ := h_cell.normalizedLeadingMinorNorm_pos
+  have h_max : S.termDiscNorm γ ⊔ S.N ^ numInfPlaces E * S.normalizedLeadingMinorNorm j γ ≤
       (S.b ^ (60 * 𝔰.n)) ^ numInfPlaces E * S.b ^ (270 * 𝔰.n ^ 2 * numInfPlaces E) := by
     refine sup_le ?_ ?_
     · exact h_disc.trans (le_mul_of_one_le_left (by positivity) (one_le_pow₀ (one_le_pow₀ hb)))
     · gcongr
       exact S.N_le
-  have h_gauge : S.maxGauge j c c' γ ≤
+  have h_gauge : S.maxMinorGaugeAndDiscNorm j c c' γ ≤
       (S.b ^ (60 * 𝔰.n)) ^ numInfPlaces E * S.b ^ (270 * 𝔰.n ^ 2 * numInfPlaces E) := by
     -- The two indices in the denominator of the gauge are at least `1`.
-    rw [h_cell.maxGauge_eq]
+    rw [h_cell.maxMinorGaugeAndDiscNorm_eq]
     exact (div_le_self (le_sup_of_le_right (by positivity))
       (one_le_mul_of_one_le_of_one_le h_index h_index_inv)).trans h_max
   have h_exponent : 23 * (2 * min 𝔰.ϱ j * numInfPlaces E) +
@@ -959,10 +956,10 @@ lemma IsNear.levelGauge_le [S.HasLevelAndSizeBounds] (h_near : S.IsNear γ) (h_o
       _ = (46 * min 𝔰.ϱ j + 60 * 𝔰.n + 270 * 𝔰.n ^ 2) * numInfPlaces E := by ring
       _ ≤ _ := Nat.mul_le_mul_right _ (by linarith)
   calc
-    S.levelGauge j c c' γ ≤ (S.b ^ 23) ^ (2 * min 𝔰.ϱ j * numInfPlaces E) *
+    S.congruenceScaledGauge j c c' γ ≤ (S.b ^ 23) ^ (2 * min 𝔰.ϱ j * numInfPlaces E) *
         ((S.b ^ (60 * 𝔰.n)) ^ numInfPlaces E * S.b ^ (270 * 𝔰.n ^ 2 * numInfPlaces E)) := by
-      have h_pos : 0 < S.maxGauge j c c' γ := maxGauge_pos h_over h_cell
-      rw [levelGauge]
+      have h_pos : 0 < S.maxMinorGaugeAndDiscNorm j c c' γ := maxMinorGaugeAndDiscNorm_pos h_over h_cell
+      rw [congruenceScaledGauge]
       gcongr
       exact S.M_le_b_pow
     _ ≤ S.discriminantBound := by

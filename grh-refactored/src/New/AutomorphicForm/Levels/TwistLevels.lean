@@ -13,8 +13,8 @@ public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
 public import New.Setting.ScaleAndTowerBounds
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
-public import New.YoungDiagram.LiftIndicesAndLabels
-public import Lib.LocalGL.Shintani.LabelCharacters
+public import New.YoungDiagram.Indices.RowIndices
+public import Lib.General.FiniteGL.Shintani.LabelCharacters
 public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains

@@ -1,13 +1,14 @@
 module
 
+public import New.ThetaLift.LowerRow.InclusionPointDatum
 public import New.AutomorphicForm.Spaces.Forms
 public import Lib.Weil.Seesaw
 public import New.ThetaLift.DescentPair.AuxiliaryPair
 public import New.YoungDiagram.Parameters
 public import New.ThetaFunction.SpaceTheta.VacuumData
-public import New.YoungDiagram.LiftIndicesAndLabels
+public import New.YoungDiagram.Indices.RowIndices
 public import New.NumberTheory.Fields.SplitLevel.Residues
-public import New.YoungDiagram.LiftRanks
+public import New.YoungDiagram.Indices.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.Levels.SourceForms
 public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
@@ -27,11 +28,11 @@ public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
 public import New.Setting.ScaleAndTowerBounds
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
-public import Lib.LocalGL.Shintani.LabelCharacters
+public import Lib.General.FiniteGL.Shintani.LabelCharacters
 public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
-public import New.YoungDiagram.Weights
+public import New.YoungDiagram.Weights.Weights
 public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
 public import New.AutomorphicForm.Spaces.GradedLattices
 public import New.ThetaLift.Chains.AdmissibleTranslateCombinations
@@ -84,8 +85,7 @@ abbrev LevelReductionsY : Type :=
 `ϑ.Q`) it is the indicator function of the inclusion matrix modulo their product, and at the other
 finite places it is the vacuum (`New.vacuumDatum`). -/
 def pointDatumY : ((D.spaceY j).hom (D.spaceY (j + 1))).finitePart :=
-  delta% vacuumDatum (D.spaceY j) (D.spaceY (j + 1)) (D.twistModulus ϑ 1)
-    (Pi.single (inclMatrix (D.twistModulus ϑ 1).ResidueRing (D.inclY j)) 1)
+  inclusionPointDatum (D.spaceY j) (D.spaceY (j + 1)) (D.twistModulus ϑ 1) (D.inclY j)
 
 /-- The Weil representation of U(Y_j) × U(Y_{j+1}) on data on Hom(Y_j, Y_{j+1}), with splitting
 characters νυ^⌊n/2⌋ for the two ranks n, ν = μ⁰_{j+1}ϑ^{j+1}. -/
@@ -118,29 +118,6 @@ lemma thetaKernelY_omega_pointDatumY_eq_smul {k : stdLevel D.E (D.Y j)}
             chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x) (g x).val.det) •
         pointDatumY ϑ j := by
   subst hk hk'
-  let 𝔪 : Modulus D.E := D.twistModulus ϑ 1
-  -- `(k, k')` fixes the inclusion matrix modulo `𝔪`: check it at each place.
-  have h_fixes :
-      inclMatrix 𝔪.ResidueRing (D.inclY j) =
-        (𝔪.reductionGL k')⁻¹.val * inclMatrix 𝔪.ResidueRing (D.inclY j) *
-          (𝔪.reductionGL k).val := by
-    refine (Modulus.matrix_eq_iff_map_modulusResidue_eq (𝔪 := D.twistModulus ϑ 1)
-      (D.levelPlaces ϑ).apart.injective (D.levelPlaces ϑ).ideal_levelModulus_one).2 fun x ↦ ?_
-    let w : New.FinPlace D.E := (D.levelPlaces ϑ).placeAt x
-    have h_comm :
-        inclMatrix (ResField w) (D.inclY j) * (stdLevel.reduceAt w k).val =
-          (stdLevel.reduceAt w k').val * inclMatrix (ResField w) (D.inclY j) := by
-      rw [mul_inclMatrix]
-      exact (h_incl x).symm
-    have h_place : inclMatrix (ResField w) (D.inclY j) = (stdLevel.reduceAt w k'⁻¹).val *
-        (inclMatrix (ResField w) (D.inclY j) * (stdLevel.reduceAt w k).val) := by
-      simp [h_comm]
-    simpa [𝔪, ← map_inv, map_inclMatrix, Matrix.mul_assoc] using h_place
-  have h_datum :
-      (pointDatumY ϑ j : 𝒮 ((D.spaceY j).hom (D.spaceY (j + 1)))) =
-        modDatum (D.spaceY j) (D.spaceY (j + 1)) 𝔪
-          (Pi.single (inclMatrix 𝔪.ResidueRing (D.inclY j)) 1) Fock.vacVector :=
-    (modDatum_vacVector (D.spaceY j) (D.spaceY (j + 1)) _).symm
   -- The tame part of the character is trivial away from the level places, so on integral points
   -- the character of the determinant is the product of the tame parts at the level places.
   have h_tame : ∀ u ∉ Set.range (D.levelPlaces ϑ).placeAt, chainTamePart ϑ j u = 1 :=
@@ -157,8 +134,12 @@ lemma thetaKernelY_omega_pointDatumY_eq_smul {k : stdLevel D.E (D.Y j)}
     rw [Finset.prod_div_distrib]
     simp [D.hasWeight_liftChar.hasWeight_rankTwist.apply_det_eq_prod
       (D.levelPlaces ϑ).apart.injective h_tame, reduceFamily, chainTamePart, div_eq_mul_inv]
-  rw [← h_char, h_datum]
-  exact Exchange.pairWeil_modDatum_single k k' h_fixes
+  rw [← h_char]
+  exact pairWeil_inclusionPointDatum_eq_smul (D.spaceY j) (D.spaceY (j + 1))
+    (D.twistModulus ϑ 1) (D.inclY j) (D.levelPlaces ϑ).apart.injective
+    (D.levelPlaces ϑ).ideal_levelModulus_one fun x ↦ by
+      rw [mul_inclMatrix]
+      exact h_incl x
 
 end ChainData
 

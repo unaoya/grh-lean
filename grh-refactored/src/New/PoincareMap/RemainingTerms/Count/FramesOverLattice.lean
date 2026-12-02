@@ -7,8 +7,8 @@ public import New.NumberTheory.Fields.IntegralVectorCounts
 # Counting frames over a lattice of small discriminant
 
 Modulo moves, few frames of near terms have a lattice `L_γ^M` that contains a given lattice `L` of
-small discriminant (`New.BesselSeriesData.IsFrameSet.encard_le`, and for the terms of one label
-`New.BesselSeriesData.encard_setOf_isNearTermAt_and_le_termLattice_le`). After the cell rank and the matrix
+small discriminant (`New.BesselSeriesData.HasDistinctFrameOrbits.encard_le`, and for the terms of one label
+`New.BesselSeriesData.encard_nearTermsWithBesselFactor_overLattice_le`). After the cell rank and the matrix
 of products are fixed, the frames are sorted in three rounds: by the lift of `L`, by the part in
 `X₀`, and by the part in the isotropic space.
 
@@ -22,7 +22,7 @@ Notions from other files:
   of `f` and `γ f` share vectors whose two leading coefficients have the same norm, and the leading
   minor of order `j` of the matrix of products is nonzero; a further condition singles out
   `j = ϱ + 1`.
-* `S.sharedVectors j γ`: the matrix whose columns `k ≥ j` are the coordinates in the isotropic
+* `S.sharedIsotropicCoords j γ`: the matrix whose columns `k ≥ j` are the coordinates in the isotropic
   space of the columns of `γ f · adj Y`, the others being `0`. Here `Y` consists of the first `j`
   rows of the matrix of products completed by rows of `1`; for `γ` of cell rank `j` these columns
   lie in the spans of both frames.
@@ -57,8 +57,9 @@ lemma encard_le_of_encard_range_le {α β : Type} {A : Set α} {R : α → α �
 vectors of finite adeles over the ring `Ô E` of integral finite adeles, with `K ∩ K'` of finite
 index in `K'`. Attach to each element of `A` a family `f a`, indexed by `ι`, of vectors of `K'`. If
 every nonempty subset of `A` whose families are congruent modulo `K` has at most `x` elements, then
-`A` has at most `[K' : K ∩ K'] ^ card ι * x` elements. -/
-lemma encard_le_of_colouring {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E]
+`A` has at most `[K' : K ∩ K'] ^ card ι * x` elements.
+The name `encard_le_of_colouring` regarded the congruence classes of the families as colours. -/
+lemma encard_le_of_congruenceClass_bound {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E]
     {α ι σ : Type} [Fintype ι] {A : Set α} (f : α → ι → σ → 𝔸f E)
     {K K' : Submodule (Ô E) (σ → 𝔸f E)} (h_index : submoduleIndex K K' ≠ 0)
     (hf : ∀ a ∈ A, ∀ i : ι, f a i ∈ K') {x : ℝ≥0∞}
@@ -124,10 +125,11 @@ private lemma frameTermReduction_spec {c c' : S.Classes} {γ : S.G E} {s : S.Res
 variable (S) in
 /-- A frame set for the class `c`: a set of near terms `(c', γ)` over blocks `(c, s, c')`, for any
 `s`, whose frames are different modulo moves, the elements of the unipotent group of level `M`
-that fix the standard frame. -/
-structure IsFrameSet (c : S.Classes) (B : Set (S.Classes × S.G E)) : Prop where
+that fix the standard frame.
+The name `IsFrameSet` referred to a set of terms distinguished by their frame orbits. -/
+structure HasDistinctFrameOrbits (c : S.Classes) (B : Set (S.Classes × S.G E)) : Prop where
   /-- The terms are near. -/
-  near : ∀ p ∈ B, S.IsNear p.2
+  near : ∀ p ∈ B, S.HasBoxOverlap p.2
   /-- The terms lie over the blocks given by their reductions. -/
   termsOver_spec : ∀ p ∈ B, p.2 ∈ S.termsOver c (frameTermReduction c p.1 p.2) p.1
   /-- Terms whose frames agree after moves are equal. -/
@@ -135,8 +137,8 @@ structure IsFrameSet (c : S.Classes) (B : Set (S.Classes × S.G E)) : Prop where
     frameImage (u * p.2).val.val = frameImage (u' * q.2).val.val → p = q
 
 /-- A subset of a frame set is a frame set. -/
-lemma IsFrameSet.mono {c : S.Classes} {B : Set (S.Classes × S.G E)} (hB : S.IsFrameSet c B)
-    {D : Set (S.Classes × S.G E)} (hD : D ⊆ B) : S.IsFrameSet c D where
+lemma HasDistinctFrameOrbits.mono {c : S.Classes} {B : Set (S.Classes × S.G E)} (hB : S.HasDistinctFrameOrbits c B)
+    {D : Set (S.Classes × S.G E)} (hD : D ⊆ B) : S.HasDistinctFrameOrbits c D where
   near p hp := hB.near p (hD hp)
   termsOver_spec p hp := hB.termsOver_spec p (hD hp)
   separated p hp q hq := hB.separated p (hD hp) q (hD hq)
@@ -145,31 +147,36 @@ variable [S.HasLevelAndSizeBounds] {c : S.Classes} {B : Set (S.Classes × S.G E)
 
 /-- The matrix of products of the standard frame with the frame of a term of a frame set has
 integral entries. -/
-lemma IsFrameSet.isIntegral_frameProducts (hB : S.IsFrameSet c B) {p : S.Classes × S.G E}
+lemma HasDistinctFrameOrbits.isIntegral_frameProducts (hB : S.HasDistinctFrameOrbits c B) {p : S.Classes × S.G E}
     (hp : p ∈ B) (a b : Fin (𝔰.ϱ + 1)) : IsIntegral ℤ (S.frameProducts p.2 a b) := by
   have h_over := hB.termsOver_spec p hp
   exact BesselSeriesData.isIntegral_frameProducts h_over a b
+
+/-- Count the integral product matrices using the box bound for each entry at each infinite place.
+Each of the `n² f` complex coordinates contributes two real coordinates to the packing estimate. -/
+lemma HasDistinctFrameOrbits.encard_range_frameProducts_le_box (hB : S.HasDistinctFrameOrbits c B) :
+    (Set.range fun p : B ↦ S.frameProducts p.val.2).encard ≤ ENNReal.ofReal
+      ((1 + 2 * (S.N * S.frameBoxRadius ^ 2)) ^
+        (card (Fin 𝔰.n × Fin 𝔰.n) * numInfPlaces E * 2)) := by
+  refine encard_le_of_isIntegral_norm_le Function.uncurry (by positivity) ?_
+    Function.uncurry_injective.injOn
+  rintro _ ⟨⟨p, hp⟩, rfl⟩ ⟨a, b⟩
+  exact ⟨hB.isIntegral_frameProducts hp a b,
+    fun v ↦ (hB.near p hp).norm_frameProducts_le_level_mul_radius_sq v a b⟩
 
 /-- Let `E` be a CM field, `S` admissible filling data over `E`, and `c` a class. Let `B` be a frame
 set for `c`: near terms over blocks with the first class `c`, whose frames differ modulo moves, the
 unipotent elements of level `M` that fix the standard frame. The terms of `B` have at most
 `b ^ (270 n³ f)` matrices of products of the standard frame with their frame. Here `b = S.b` is the
 size parameter of `S`, `n` is the length of the frame and `f` the number of infinite places. -/
-lemma IsFrameSet.encard_range_frameProducts_le (hB : S.IsFrameSet c B) :
+lemma HasDistinctFrameOrbits.encard_range_frameProducts_le (hB : S.HasDistinctFrameOrbits c B) :
     (Set.range fun p : B ↦ S.frameProducts p.val.2).encard ≤
       ENNReal.ofReal (S.b ^ (270 * 𝔰.n ^ 3 * numInfPlaces E)) := by
-  -- The entries are integral and bounded at every infinite place.
   have hb : 1000 ≤ S.b := S.thousand_le_b
-  have h_packing : (Set.range fun p : B ↦ S.frameProducts p.val.2).encard ≤ ENNReal.ofReal
-      ((1 + 2 * S.b ^ (134 * 𝔰.n)) ^ (card (Fin 𝔰.n × Fin 𝔰.n) * numInfPlaces E * 2)) := by
-    refine encard_le_of_isIntegral_norm_le Function.uncurry (by positivity) ?_
-      Function.uncurry_injective.injOn
-    rintro _ ⟨⟨p, hp⟩, rfl⟩ ⟨a, b⟩
-    exact ⟨hB.isIntegral_frameProducts hp a b,
-      fun v ↦ (hB.near p hp).norm_frameProducts_le v a b⟩
   have h_radius : 1 + 2 * S.b ^ (134 * 𝔰.n) ≤ S.b ^ (135 * 𝔰.n) :=
     one_add_two_mul_pow_le_pow (by linarith) (by lia)
-  grw [h_packing, h_radius, ← pow_mul, card_prod, Fintype.card_fin]
+  grw [hB.encard_range_frameProducts_le_box, level_mul_frameBoxRadius_sq_le, h_radius,
+    ← pow_mul, card_prod, Fintype.card_fin]
   exact le_of_eq (by ring_nf)
 
 omit [S.HasLevelAndSizeBounds] in
@@ -195,9 +202,9 @@ variable {j : Fin (𝔰.ϱ + 2)} {c : S.Classes} {B : Set (S.Classes × S.G E)}
 /-- Let `γ` be a term over the block `(c, s, c')`: a rational element such that `h_c⁻¹ γ h_c'`, for
 the representatives of the classes `c` and `c'`, is integral with reduction `s`. The entries of its
 matrix of shared vectors for the index `j` are algebraic integers. -/
-lemma isIntegral_sharedVectors {γ : S.G E} {s : S.ResidueGL} {c' : S.Classes}
+lemma isIntegral_sharedIsotropicCoords {γ : S.G E} {s : S.ResidueGL} {c' : S.Classes}
     (h_over : γ ∈ S.termsOver c s c') (a : Fin 𝔰.ϱ) (k : Fin (𝔰.ϱ + 1)) :
-    IsIntegral ℤ (S.sharedVectors j γ a k) := by
+    IsIntegral ℤ (S.sharedIsotropicCoords j γ a k) := by
   let O : Subring E := (Ô E).comap (algebraMap E (𝔸f E))
   have hY : IsIntMatrix O (paddedLeading j (S.frameProducts γ)) :=
     isIntMatrix_paddedLeading (isIntegral_frameProducts h_over)
@@ -208,7 +215,7 @@ lemma isIntegral_sharedVectors {γ : S.G E} {s : S.ResidueGL} {c' : S.Classes}
     -- The change to the lattice basis keeps the coordinates in the isotropic space.
     rw [frameImage_translateByClassReps, classCoord_eq_fromBlocks] at h_entry
     simpa [O, mul_apply, Matrix.one_apply] using h_entry
-  rw [sharedVectors, of_apply]
+  rw [sharedIsotropicCoords, of_apply]
   split_ifs
   · exact algebraMap_mem_Ô.1 (h_frame.mul hY.adjugate a k)
   · exact isIntegral_zero
@@ -216,22 +223,22 @@ lemma isIntegral_sharedVectors {γ : S.G E} {s : S.ResidueGL} {c' : S.Classes}
 /-- Let `B` be a frame set whose terms all have cell rank `j`: from the index `j` on, the flags of
 the standard frame `f` and of the frame `γ f` share vectors, and the leading minor of order `j` of
 their matrix of products is nonzero. Then there are at most `b ^ (366 n⁴ f')` matrices
-`S.sharedVectors j γ`. Here `b = S.b` is the size parameter of `S`, `n = ϱ + 1` the length of the
+`S.sharedIsotropicCoords j γ`. Here `b = S.b` is the size parameter of `S`, `n = ϱ + 1` the length of the
 frame and `f'` the number of infinite places. -/
-lemma IsFrameSet.encard_range_sharedVectors_le (hB : S.IsFrameSet c B)
+lemma HasDistinctFrameOrbits.encard_range_sharedIsotropicCoords_le (hB : S.HasDistinctFrameOrbits c B)
     (h_cellRank : ∀ p ∈ B, S.HasCellRank j p.2) :
-    (Set.range fun p : B ↦ S.sharedVectors j p.val.2).encard ≤
+    (Set.range fun p : B ↦ S.sharedIsotropicCoords j p.val.2).encard ≤
       ENNReal.ofReal (S.b ^ (366 * 𝔰.n ^ 4 * numInfPlaces E)) := by
   -- The entries are integral and bounded at every infinite place.
   have hb : 1000 ≤ S.b := S.thousand_le_b
-  have h_packing : (Set.range fun p : B ↦ S.sharedVectors j p.val.2).encard ≤ ENNReal.ofReal
+  have h_packing : (Set.range fun p : B ↦ S.sharedIsotropicCoords j p.val.2).encard ≤ ENNReal.ofReal
       ((1 + 2 * S.b ^ (182 * 𝔰.n ^ 2)) ^ (card (Fin 𝔰.ϱ × Fin 𝔰.n) * numInfPlaces E * 2)) := by
     refine encard_le_of_isIntegral_norm_le Function.uncurry (by positivity) ?_
       Function.uncurry_injective.injOn
     rintro _ ⟨⟨p, hp⟩, rfl⟩ ⟨a, k⟩
     have h_over := hB.termsOver_spec p hp
-    exact ⟨isIntegral_sharedVectors h_over a k,
-      fun v ↦ (h_cellRank p hp).norm_sharedVectors_le (hB.near p hp) v a k⟩
+    exact ⟨isIntegral_sharedIsotropicCoords h_over a k,
+      fun v ↦ (h_cellRank p hp).norm_sharedIsotropicCoords_le (hB.near p hp) v a k⟩
   have h_radius : 1 + 2 * S.b ^ (182 * 𝔰.n ^ 2) ≤ S.b ^ (183 * 𝔰.n ^ 2) :=
     one_add_two_mul_pow_le_pow (by linarith) (by lia)
   have h_exponent : 183 * 𝔰.n ^ 2 * (card (Fin 𝔰.ϱ × Fin 𝔰.n) * numInfPlaces E * 2) ≤
@@ -250,7 +257,7 @@ then some `u ∈ S.classUnipotent₀ c`, a move for `c`, carries the frame of `�
 private lemma exists_frameImage_mul_eq_of_sub_mem {γ γ' : S.G E} {c' c'' : S.Classes}
     (hγ : S.frameProducts γ = Z) (hγ' : S.frameProducts γ' = Z)
     (hZ_int : ∀ a b : Fin (𝔰.ϱ + 1), IsIntegral ℤ (Z a b)) (h_minor : leadingMinor Z j ≠ 0)
-    (h_shared : S.sharedVectors j γ' = S.sharedVectors j γ)
+    (h_shared : S.sharedIsotropicCoords j γ' = S.sharedIsotropicCoords j γ)
     (h_part : framePartX₀ γ' = framePartX₀ γ)
     {d : (𝔸f E)ˣ} (hd : d.val = ((S.frameModulus j Z : E) : 𝔸f E))
     (h_congr : ∀ i : Fin 𝔰.ϱ, (frameImage (S.translateByClassReps c c'' γ').val.val).toRows₁ i -
@@ -292,9 +299,9 @@ which lie in the spans of both frames) and that their frames have one part in th
 `X₀` after the moves `u`, unipotent elements of level `M` that fix the standard frame. Let
 `d = M det (Y Yᴴ)`. Then there are at most `[d] ^ (n ϱ)` terms, where `[d]` is the generalised
 index and `n = ϱ + 1`. -/
-lemma IsFrameSet.encard_le_of_sharedVectors_eq (hB : S.IsFrameSet c B)
+lemma HasDistinctFrameOrbits.encard_le_of_sharedIsotropicCoords_eq (hB : S.HasDistinctFrameOrbits c B)
     (h_cellRank : ∀ p ∈ B, S.HasCellRank j p.2) (hZ : ∀ p ∈ B, S.frameProducts p.2 = Z)
-    (h_shared : ∀ p ∈ B, ∀ q ∈ B, S.sharedVectors j p.2 = S.sharedVectors j q.2)
+    (h_shared : ∀ p ∈ B, ∀ q ∈ B, S.sharedIsotropicCoords j p.2 = S.sharedIsotropicCoords j q.2)
     {u : S.Classes × S.G E → S.G E} (hu : ∀ p ∈ B, u p ∈ S.classUnipotent₀ c)
     (h_part : ∀ p ∈ B, ∀ q ∈ B, framePartX₀ (u p * p.2) = framePartX₀ (u q * q.2))
     {d : (𝔸f E)ˣ} (hd : d.val = ((S.frameModulus j Z : E) : 𝔸f E)) :
@@ -322,9 +329,9 @@ lemma IsFrameSet.encard_le_of_sharedVectors_eq (hB : S.IsFrameSet c B)
   have h_unique (p : S.Classes × S.G E) (hp : p ∈ B) (q : S.Classes × S.G E) (hq : q ∈ B)
       (h_congr : ∀ i : Fin 𝔰.ϱ, block q i - block p i ∈ d • intVectors (Ô E) (Fin 𝔰.n)) :
       p = q := by
-    have h_shared_moved : S.sharedVectors j (u q * q.2) = S.sharedVectors j (u p * p.2) := by
-      rw [(h_cellRank q hq).sharedVectors_mul_of_mem_besselU0 (h_fix q hq),
-        (h_cellRank p hp).sharedVectors_mul_of_mem_besselU0 (h_fix p hp), h_shared q hq p hp]
+    have h_shared_moved : S.sharedIsotropicCoords j (u q * q.2) = S.sharedIsotropicCoords j (u p * p.2) := by
+      rw [(h_cellRank q hq).sharedIsotropicCoords_mul_of_mem_besselU0 (h_fix q hq),
+        (h_cellRank p hp).sharedIsotropicCoords_mul_of_mem_besselU0 (h_fix p hp), h_shared q hq p hp]
     obtain ⟨v, hv, h_frame⟩ : ∃ v ∈ S.classUnipotent₀ c,
         frameImage (v * (u p * p.2)).val.val = frameImage (u q * q.2).val.val :=
       exists_frameImage_mul_eq_of_sub_mem (hZ_moved p hp) (hZ_moved q hq) hZ_int
@@ -334,7 +341,7 @@ lemma IsFrameSet.encard_le_of_sharedVectors_eq (hB : S.IsFrameSet c B)
   calc (B.encard : ℝ≥0∞)
       ≤ ENNReal.ofReal (submoduleIndex (d • intVectors (Ô E) (Fin 𝔰.n))
           (intVectors (Ô E) (Fin 𝔰.n)) ^ card (Fin 𝔰.ϱ)) * 1 := by
-        refine encard_le_of_colouring block (submoduleIndex_smul_ne_zero hd_int) h_block_int
+        refine encard_le_of_congruenceClass_bound block (submoduleIndex_smul_ne_zero hd_int) h_block_int
           fun C hC _ _ h_congr ↦ ?_
         exact_mod_cast Set.encard_le_one_iff.2 fun p q hp hq ↦
           h_unique p (hC hp) q (hC hq) (h_congr q hq p hp)
@@ -354,18 +361,18 @@ space `X₀`. Then `B` has at most `b ^ (366 n⁴ f) · [d] ^ (n ϱ)` terms. Her
 is the length of the frame and `f` the number of infinite places. `[d]` is the generalised index of
 `d = S.frameModulus j Z = M det(Y Yᴴ)`, where `Y` is the first `j` rows of `Z` completed by rows of
 `1`. -/
-lemma IsFrameSet.encard_le_of_framePartX₀_eq (hB : S.IsFrameSet c B)
+lemma HasDistinctFrameOrbits.encard_le_of_framePartX₀_eq (hB : S.HasDistinctFrameOrbits c B)
     (h_cellRank : ∀ p ∈ B, S.HasCellRank j p.2) (hZ : ∀ p ∈ B, S.frameProducts p.2 = Z)
     {u : S.Classes × S.G E → S.G E} (hu : ∀ p ∈ B, u p ∈ S.classUnipotent₀ c)
     (h_part : ∀ p ∈ B, ∀ q ∈ B, framePartX₀ (u p * p.2) = framePartX₀ (u q * q.2))
     {d : (𝔸f E)ˣ} (hd : d.val = ((S.frameModulus j Z : E) : 𝔸f E)) :
     B.encard ≤ ENNReal.ofReal (S.b ^ (366 * 𝔰.n ^ 4 * numInfPlaces E)) *
       ENNReal.ofReal ((genIndex d.val ^ 𝔰.n) ^ 𝔰.ϱ) := by
-  refine encard_le_of_encard_range_le (fun p : B ↦ S.sharedVectors j p.val.2)
-    (hB.encard_range_sharedVectors_le h_cellRank)
-    (R := fun p q ↦ S.sharedVectors j p.2 = S.sharedVectors j q.2) (fun _ _ h ↦ h) ?_
+  refine encard_le_of_encard_range_le (fun p : B ↦ S.sharedIsotropicCoords j p.val.2)
+    (hB.encard_range_sharedIsotropicCoords_le h_cellRank)
+    (R := fun p q ↦ S.sharedIsotropicCoords j p.2 = S.sharedIsotropicCoords j q.2) (fun _ _ h ↦ h) ?_
   intro D hD _ _ h_shared
-  exact (hB.mono hD).encard_le_of_sharedVectors_eq (fun p hp ↦ h_cellRank p (hD hp))
+  exact (hB.mono hD).encard_le_of_sharedIsotropicCoords_eq (fun p hp ↦ h_cellRank p (hD hp))
     (fun p hp ↦ hZ p (hD hp)) h_shared (fun p hp ↦ hu p (hD hp))
     (fun p hp q hq ↦ h_part p (hD hp) q (hD hq)) hd
 
@@ -377,7 +384,7 @@ independent columns of `y`, and `r + l = k`, the rank of `X₀`. Then there are 
 `[d] ^ (l n) · b ^ (366 n⁴ f) · [d'] ^ (n ϱ)` terms, where `d = M δ`, `d' = S.frameModulus j Z`,
 `[·]` is the generalised index, `b = S.b`, `n = ϱ + 1` the length of the frame and `f` the number of
 infinite places. -/
-lemma IsFrameSet.encard_le_of_conjTranspose_mul_eq (hB : S.IsFrameSet c B)
+lemma HasDistinctFrameOrbits.encard_le_of_conjTranspose_mul_eq (hB : S.HasDistinctFrameOrbits c B)
     (h_cellRank : ∀ p ∈ B, S.HasCellRank j p.2) (hZ : ∀ p ∈ B, S.frameProducts p.2 = Z)
     {p₀ : S.Classes × S.G E} (hp₀ : p₀ ∈ B) (hy : HasLeftInv y) (h_rank : r + l = 𝔰.k)
     {u : S.Classes × S.G E → S.G E} (hu : ∀ p ∈ B, u p ∈ S.classUnipotent₀ c)
@@ -420,7 +427,7 @@ lemma IsFrameSet.encard_le_of_conjTranspose_mul_eq (hB : S.IsFrameSet c B)
       ENNReal.ofReal ((submoduleIndex (d • P) P : ℝ) ^ card (Fin 𝔰.n)) := by
     rw [h_index, Fintype.card_fin]
   rw [h_factor]
-  refine encard_le_of_colouring (fun p i ↦ ((↑) : E → 𝔸f E) ∘ (x p - x p₀).col i) h_index_ne h_mem
+  refine encard_le_of_congruenceClass_bound (fun p i ↦ ((↑) : E → 𝔸f E) ∘ (x p - x p₀).col i) h_index_ne h_mem
     fun D hD p₁ hp₁ h_congr ↦ ?_
   -- In one class `D` the parts in `X₀` are congruent modulo `d`; a move removes the difference.
   have h_join : ∀ p ∈ D, ∃ u' ∈ S.classUnipotent₀ c, framePartX₀ (u' * p.2) = x p₁ := by
@@ -452,7 +459,7 @@ corank `l` with the basis `y a`. Let `d` be `M` times the leading minor of order
 f) · [d'] ^ (n ϱ)` terms. Here `[d] = genIndex d` is the inverse of the factor by which `d` scales
 Haar measure, `disc(L)` is the square root of the generalised index of the Gram determinant of a
 basis of `L`, `b = S.b`, `n = ϱ + 1` and `f` is the number of infinite places. -/
-lemma IsFrameSet.encard_le_of_le_termLattice (hB : S.IsFrameSet c B)
+lemma HasDistinctFrameOrbits.encard_le_of_le_termLattice (hB : S.HasDistinctFrameOrbits c B)
     (h_cellRank : ∀ p ∈ B, S.HasCellRank j p.2) (hZ : ∀ p ∈ B, S.frameProducts p.2 = Z)
     (hy : HasLeftInv y) (h_rank : r + l = 𝔰.k) {a : GL (Fin r) (𝔸f E)}
     (h_le_classLattice : colLattice (Ô E) (finAdeleMatrix y * a.val) ≤ S.classLatticeX₀ c)
@@ -467,8 +474,8 @@ lemma IsFrameSet.encard_le_of_le_termLattice (hB : S.IsFrameSet c B)
             ENNReal.ofReal ((genIndex d'.val ^ 𝔰.n) ^ 𝔰.ϱ))) := by
   -- Sort the rows of the lifts modulo the lattice `K` spanned by the Gram matrix of the basis of
   -- `L`; its index is the square of the discriminant.
-  have h_lift : ∀ p ∈ B, ∃ w : Matrix (Fin 𝔰.ϱ) (Fin r) E, IsLift p.2 y a w :=
-    fun p hp ↦ exists_isLift (h_le_termLattice p hp)
+  have h_lift : ∀ p ∈ B, ∃ w : Matrix (Fin 𝔰.ϱ) (Fin r) E, IsIntegralOrthogonalLift p.2 y a w :=
+    fun p hp ↦ exists_isIntegralOrthogonalLift (h_le_termLattice p hp)
   choose! w hw using h_lift
   let K : Submodule (Ô E) (Fin r → 𝔸f E) :=
     colLattice (Ô E) ((finAdeleMatrix y * a.val)ᴴ * (finAdeleMatrix y * a.val))ᵀ
@@ -483,7 +490,7 @@ lemma IsFrameSet.encard_le_of_le_termLattice (hB : S.IsFrameSet c B)
         ENNReal.ofReal ((submoduleIndex K (intVectors (Ô E) (Fin r)) : ℝ) ^ card (Fin 𝔰.ϱ)) := by
     rw [h_index, Fintype.card_fin]
   rw [h_factor]
-  refine encard_le_of_colouring (fun p i ↦ (finAdeleMatrix (w p) * a.val) i) h_index_ne
+  refine encard_le_of_congruenceClass_bound (fun p i ↦ (finAdeleMatrix (w p) * a.val) i) h_index_ne
     (fun p hp i ↦ (hw p hp).isIntMatrix i) fun D hD p₁ hp₁ h_congr ↦ ?_
   -- In one class `D` a move gives every frame the lift of `p₁`.
   have h_join : ∀ p ∈ D, ∃ u ∈ S.classUnipotent₀ c,
@@ -502,7 +509,7 @@ lemma IsFrameSet.encard_le_of_le_termLattice (hB : S.IsFrameSet c B)
 `L_γ^M` contain a lattice `L` of corank `l` and discriminant at most `b ^ (n³ f)`, number at most
 `b ^ ((366 n⁴ + 2 n³ (ϱ + l n + n ϱ)) f)`; here `n = ϱ + 1` is the length of the frame and `f` the
 number of infinite places. -/
-private lemma IsFrameSet.encard_le_of_frameProducts_eq (hB : S.IsFrameSet c B)
+private lemma HasDistinctFrameOrbits.encard_le_of_frameProducts_eq (hB : S.HasDistinctFrameOrbits c B)
     (h_cellRank : ∀ p ∈ B, S.HasCellRank j p.2) {p₀ : S.Classes × S.G E} (hp₀ : p₀ ∈ B)
     (hZ : ∀ p ∈ B, S.frameProducts p.2 = S.frameProducts p₀.2) (hy : HasLeftInv y)
     (h_rank : r + l = 𝔰.k) {a : GL (Fin r) (𝔸f E)}
@@ -545,13 +552,15 @@ modulo moves. Suppose that each term has a cell rank `j` and that `L ⊆ L_γ^M`
 vector of `v + M (Λ ∩ X)` is orthogonal to the frame of `γ`, where `Λ` is the lattice of `c`, `X`
 the isotropic and `X₀` the anisotropic space; `b = S.b` is the size parameter, `n` the length of the
 frame and `f` the number of infinite places. -/
-theorem IsFrameSet.encard_le (hB : S.IsFrameSet c B)
+theorem HasDistinctFrameOrbits.encard_le (hB : S.HasDistinctFrameOrbits c B)
     (h_cellRank : ∀ p ∈ B, ∃ j : Fin (𝔰.ϱ + 2), S.HasCellRank j p.2)
     (h_rank : r + l = 𝔰.k) {L : Submodule (Ô E) (𝔰.κ → 𝔸f E)} (hL : IsLatticeOfRank r L)
     (h_le_classLattice : L ≤ S.classLatticeX₀ c) (h_disc : discriminant r L ≤ S.discriminantBound)
     (h_le_termLattice : ∀ p ∈ B, L ≤ S.termLattice c p.1 p.2) :
     B.encard ≤ ENNReal.ofReal (S.b ^ (2000 * 𝔰.n ^ 6 * (l + 1) * numInfPlaces E)) := by
-  -- Fix the cell rank and the matrix of products; then sort in three rounds.
+  -- The product of three bounds counts the cell ranks, the matrices of frame products and the
+  -- terms for one rank and matrix. The last count uses the three congruence comparisons in
+  -- `encard_le_of_frameProducts_eq`.
   have hb : 1 ≤ S.b := S.one_le_b
   obtain ⟨y, a, hy, rfl⟩ : ∃ (y : Matrix 𝔰.κ (Fin r) E) (a : GL (Fin r) (𝔸f E)),
       HasLeftInv y ∧ colLattice (Ô E) (finAdeleMatrix y * a.val) = L := hL
@@ -563,11 +572,11 @@ theorem IsFrameSet.encard_le (hB : S.IsFrameSet c B)
       ENNReal.ofReal (S.b ^ (2 * numInfPlaces E)) := by
     grw [Set.encard_le_card, ← varrho_add_two_le_b_pow, ofReal_natCast]
     simp
-  let count : ℝ≥0∞ := ENNReal.ofReal (S.b ^ ((366 * 𝔰.n ^ 4 +
+  let countAtFixedRankAndProducts : ℝ≥0∞ := ENNReal.ofReal (S.b ^ ((366 * 𝔰.n ^ 4 +
     2 * 𝔰.n ^ 3 * (𝔰.ϱ + l * 𝔰.n + 𝔰.n * 𝔰.ϱ)) * numInfPlaces E))
   have h_one_rank (j : Fin (𝔰.ϱ + 2)) (D : Set (S.Classes × S.G E)) (hD : D ⊆ B)
       (h_cellRank : ∀ p ∈ D, S.HasCellRank j p.2) :
-      D.encard ≤ ENNReal.ofReal (S.b ^ (270 * 𝔰.n ^ 3 * numInfPlaces E)) * count := by
+      D.encard ≤ ENNReal.ofReal (S.b ^ (270 * 𝔰.n ^ 3 * numInfPlaces E)) * countAtFixedRankAndProducts := by
     refine encard_le_of_encard_range_le (fun p : D ↦ S.frameProducts p.val.2)
       (hB.mono hD).encard_range_frameProducts_le
       (R := fun p q ↦ S.frameProducts p.2 = S.frameProducts q.2) (fun _ _ h ↦ h) ?_
@@ -577,7 +586,7 @@ theorem IsFrameSet.encard_le (hB : S.IsFrameSet c B)
       h_le_classLattice h_disc fun p hp ↦ h_le_termLattice p (hD (hC hp))
   calc (B.encard : ℝ≥0∞)
       ≤ ENNReal.ofReal (S.b ^ (2 * numInfPlaces E)) *
-          (ENNReal.ofReal (S.b ^ (270 * 𝔰.n ^ 3 * numInfPlaces E)) * count) := by
+          (ENNReal.ofReal (S.b ^ (270 * 𝔰.n ^ 3 * numInfPlaces E)) * countAtFixedRankAndProducts) := by
         refine encard_le_of_encard_range_le (fun p : B ↦ rankOf p) h_ranks
           (R := fun p q ↦ rankOf p = rankOf q) (fun _ _ h ↦ h) ?_
         intro D hD p₀ hp₀ h_same
@@ -586,7 +595,7 @@ theorem IsFrameSet.encard_le (hB : S.IsFrameSet c B)
         exact h_rankOf p (hD hp)
     _ = ENNReal.ofReal (S.b ^ ((2 + 270 * 𝔰.n ^ 3 + (366 * 𝔰.n ^ 4 +
           2 * 𝔰.n ^ 3 * (𝔰.ϱ + l * 𝔰.n + 𝔰.n * 𝔰.ϱ))) * numInfPlaces E)) := by
-        simp (disch := positivity) only [count, ← ofReal_mul, ← pow_add]
+        simp (disch := positivity) only [countAtFixedRankAndProducts, ← ofReal_mul, ← pow_add]
         ring_nf
     _ ≤ ENNReal.ofReal (S.b ^ (2000 * 𝔰.n ^ 6 * (l + 1) * numInfPlaces E)) :=
         ofReal_le_ofReal (pow_le_pow_right₀ hb (Nat.mul_le_mul_right _ (by lia)))
@@ -598,23 +607,25 @@ over `E`, of level `M = p₀ p₁` (`S.M`) and size parameter `b = S.b`. Let `Λ
 class `c`, `X₀` the anisotropic space (of dimension `𝔰.k`), `X` the isotropic space, `n` the length
 of the frame and `f` the number of infinite places. Let `L ⊆ Λ ∩ X₀` be a lattice of rank `r`, with
 `r + l = 𝔰.k`, and discriminant at most `b ^ (n³ f)`. Then at most `b ^ (2000 n⁶ (l + 1) f)` pairs
-`p = (c', γ)` with `S.IsNearTermAt c t p` have `L ⊆ S.termLattice c c' γ`. The condition
-`S.IsNearTermAt c t p` says three things. First, `γ` is a near term from `c'` to `c` and is the
+`p = (c', γ)` with `S.IsNearCellRepresentativeWithBesselFactor c t p` have `L ⊆ S.termLattice c c' γ`. The condition
+`S.IsNearCellRepresentativeWithBesselFactor c t p` says three things. First, `γ` is a near term from `c'` to `c` and is the
 representative picked in its double coset. Second, `γ` has some cell rank `j`: from the index `j`
 on, the flags of the standard frame and of `γ`'s frame share vectors, and the leading minor of order
 `j` of their matrix of products is nonzero. Third, `γ` has label `t`, the position of its reduction
 in its coset of `S.reducedImage besselS`, the image in `S.ResidueGL` of the integral points of the
-Bessel group. -/
-theorem encard_setOf_isNearTermAt_and_le_termLattice_le {c : S.Classes} {r l : ℕ}
+Bessel group. The name `encard_setOf_isNearTermAt_and_le_termLattice_le` described the set by
+its two membership conditions. -/
+theorem encard_nearTermsWithBesselFactor_overLattice_le {c : S.Classes} {r l : ℕ}
     (t : S.reducedImage besselS)
     (h_rank : r + l = 𝔰.k) {L : Submodule (Ô E) (𝔰.κ → 𝔸f E)} (hL : IsLatticeOfRank r L)
     (h_le_classLattice : L ≤ S.classLatticeX₀ c)
     (h_disc : discriminant r L ≤ S.discriminantBound) :
-    {p : S.Classes × S.G E | S.IsNearTermAt c t p ∧ L ≤ S.termLattice c p.1 p.2}.encard ≤
+    {p : S.Classes × S.G E | S.IsNearCellRepresentativeWithBesselFactor c t p ∧
+      L ≤ S.termLattice c p.1 p.2}.encard ≤
       ENNReal.ofReal (S.b ^ (2000 * 𝔰.n ^ 6 * (l + 1) * numInfPlaces E)) := by
   let B : Set (S.Classes × S.G E) :=
-    {p : S.Classes × S.G E | S.IsNearTermAt c t p ∧ L ≤ S.termLattice c p.1 p.2}
-  have h_near : ∀ p ∈ B, S.IsNear p.2 := by
+    {p : S.Classes × S.G E | S.IsNearCellRepresentativeWithBesselFactor c t p ∧ L ≤ S.termLattice c p.1 p.2}
+  have h_near : ∀ p ∈ B, S.HasBoxOverlap p.2 := by
     rintro p ⟨⟨⟨⟨h_near, -⟩, -⟩, -⟩, -⟩
     exact h_near
   have h_over : ∀ p ∈ B, p.2 ∈ S.termsOver c (frameTermReduction c p.1 p.2) p.1 := by
@@ -624,7 +635,7 @@ theorem encard_setOf_isNearTermAt_and_le_termLattice_le {c : S.Classes} {r l : �
     rintro p ⟨⟨⟨-, h_cellRank⟩, -⟩, -⟩
     exact h_cellRank
   -- Terms of one label are determined by their frames modulo moves.
-  have h_frames : S.IsFrameSet c B :=
+  have h_frames : S.HasDistinctFrameOrbits c B :=
     ⟨h_near, h_over, fun p hp q hq u hu u' hu' ↦ hp.1.eq_of_frameImage_eq hu hu' hq.1⟩
   exact h_frames.encard_le h_cellRank h_rank hL h_le_classLattice h_disc fun p hp ↦ hp.2
 

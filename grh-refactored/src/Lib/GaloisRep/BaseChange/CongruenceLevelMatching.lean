@@ -3,6 +3,7 @@ module
 public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
 public import Lib.ClassField.Local.ArtinMap
 public import Lib.GaloisRep.BaseChange.CommutingHeckeFamilies
+public import Lib.Adelic.FiniteAdeles.ProfiniteRing
 
 /-!
 # Matching unit pairs at congruence levels and at unramified places of a step

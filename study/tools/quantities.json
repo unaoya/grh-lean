@@ -55,7 +55,7 @@
   "New.Data.mul_jetSize_sub_mainPrimeSum_sub_le": {"group": "upper", "stmt": "m·( s_∞(a) − s_main ) − a·log N ≤ 32·a·log b", "role": "長い行の超過 m 本分を、レベル N が打ち消す。N の大きさはこのために選んである"},
   "New.Data.card_aPlaces_mul_excess_le": {"group": "upper", "stmt": "#Φ_a·( m·(s_∞(a) − s_main) − a·log N ) ≤ 32·f·a·log b", "role": "上を a-place について足したもの"},
   "New.Data.sum_range_jetSize_add_eq": {"group": "upper", "stmt": "j 本目の図形の、素点 τ の行についての和：Σ_i ( s_∞(主な長さ_i) + 25·log b·余り_i ) = s_∞(一行目の長さ) + (k−1)·s_∞(w(τ)) + 25·log b·( b + a/x₁ + n_j·r^16 )", "role": "図形の行を、主な長さ（一行目と、次の k−1 行の w(τ)）と余りに分けて数える。chainSize の形が出る"},
-  "New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize": {"group": "lower", "stmt": "σ ごとに定数 c_σ があって、組 p = (ν, z) の持ち上げ φ について log|σ‖φ‖²| = c_σ + r + Σ_τ s_∞(c(τ) − z)、r ≥ −4f（空の行を持つ組では r ≤ 4f）", "role": "②。s_∞ が、階数 1 の持ち上げのノルム（L 値）の大きさとして、等式で現れる"},
+  "New.Data.CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq": {"group": "lower", "stmt": "σ ごとに定数 c_σ があって、組 p = (ν, z) の持ち上げ φ について log|σ‖φ‖²| = c_σ + r + Σ_τ s_∞(c(τ) − z)、r ≥ −4f（空の行を持つ組では r ≤ 4f）", "role": "②。s_∞ が、階数 1 の持ち上げのノルム（L 値）の大きさとして、等式で現れる"},
   "New.Data.norm_padic_untwistedNormMultiplier_mul_norm_sq_le_one": {"group": "lower", "stmt": "主な組について、‖φ₁‖² の高さ ≤ budget − Σ_τ s_∞(w(τ))", "role": "② を高さの評価にする。main の大きさの部分がここで出る"},
   "New.Data.sum_localPrimeSumTotal_mul_log_le": {"group": "lower", "stmt": "素数の有限集合 T について Σ_{p∈T} 2·F(p)·log p ≤ Σ_τ s_fin(w(τ), τ)", "role": "④ が素数ごとに与える S_p = F(p) を足すと、短い行の素数の和で抑えられる。main の整除性の部分がここで出る"},
   "New.Data.norm_padic_normalizedMainPairReciprocal_le": {"group": "lower", "stmt": "主な組の L 値の比の逆数の族の高さ ≤ 6·budget − dir", "role": "② と ④ を合わせて、dir（短い行の「大きさ − 整除性」）を一つの組について出す"},
@@ -63,6 +63,6 @@
   "New.Data.norm_padic_normalizedLiftVolumeReciprocal_le": {"group": "lower", "stmt": "一本の持ち上げの体積の比 Z_j(1)/Z_j(ϑ_ι^j) の高さ ≤ d·k·( log b·budget − dir )", "role": "dir が d 倍になる"},
   "New.Data.norm_padic_normalizedLiftVolumeReciprocal_le": {"group": "lower", "stmt": "良いひねりの族があって、Z_j(1)/Z_j(ϑ_ι^j) の高さ ≤ d·( f·a·(log b)^4/m − k·dir )", "role": "良いひねりの族に当てはめた形"},
   "New.Data.norm_padic_normalizedChainVolumeReciprocal_le": {"group": "lower", "stmt": "（上を仮定して）鎖の体積の比 Z(1)/Z(ϑ_ι) の高さ ≤ d·( b + f·a·(log b)^4 − main )", "role": "m 本分を足して、m·k·dir = main になる"},
-  "New.Data.integral_forms_long_of_signedIndexAtLe": {"group": "lower", "stmt": "一次独立な族（本数 n ≥ (1 − 4/b²)·d、余体積 ≤ c、指数 ≤ δ）について c + 2δ ≥ d·( main − 3·f·a·(log b)^4 )", "role": "定理 C。main が下界として現れる。rem は現れない"}
+  "New.Data.integral_forms_long_of_targetIndexNorm_le": {"group": "lower", "stmt": "一次独立な族（本数 n ≥ (1 − 4/b²)·d、余体積 ≤ c、指数 ≤ δ）について c + 2δ ≥ d·( main − 3·f·a·(log b)^4 )", "role": "定理 C。main が下界として現れる。rem は現れない"}
  }
 }

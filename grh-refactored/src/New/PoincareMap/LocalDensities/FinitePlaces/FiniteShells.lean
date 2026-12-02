@@ -17,7 +17,7 @@ Notions from other files:
   `2 / modulus α`.
 * `New.Floors.Size.IsHead`: `p` is a head of length `j` if the inverses of the products
   `p 0 ⋯ p (l - 1)`, `l ≤ j`, have size 1.
-* `New.Floors.PlaceData.HasDeepVector`: at a given position, every active point has a vector after
+* `New.Floors.PlaceData.HasInverseVolumeLowerBound`: at a given position, every active point has a vector after
   the head of at least the given depth.
 * `New.Floors.PlaceData.formIntegrandL1Norm`, `New.Floors.PlaceData.formMajorant`: the modulus of
   the integrand of the form of floor `j` at a position, and a majorant of it that does not depend on
@@ -159,16 +159,16 @@ with level unit `g = F.levelUnit`, and let `Γ = h.gauge α` be the gauge of sca
 be heads of length `j ≤ 𝔰.ϱ` for `Γ`, and let `g⁻¹` have size 1 if `j ≠ 0`. Let `x` lie in the shell
 `F.idealShell J` of the ideal `J` of `R = P.integers`. Suppose `σ < 1` and
 `Γ.loss ^ (990 𝔰.n²) ≤ σ ^ (400 𝔰.n²) · J.cardQuot`. Then
-`F.HasDeepVector j p q Z.besselVector x (σ²)⁻¹` holds: at every point `y` that is active at `x` for
-the Bessel vector of `Z`, the depth `F.depth a y x` is at least `σ⁻²` for some index `a ≥ j`. -/
-theorem hasDeepVector_of_mem_idealShell {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
+`F.HasInverseVolumeLowerBound j p q Z.besselVector x (σ²)⁻¹` holds: at every point `y` that is active at `x` for
+the Bessel vector of `Z`, the depth `F.invStableProductVolume a y x` is at least `σ⁻²` for some index `a ≥ j`. -/
+theorem hasInverseVolumeLowerBound_of_mem_idealShell {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
     [h : IsLargeLatticeData F] {j : ℕ} {p q : ℕ → Aˣ} {Γ : Gauge F} (hj : j ≤ 𝔰.ϱ)
     {α : Aˣ} {hα : α.val ∈ integers} {hα_star : star α.val = α} (hΓ : Γ = h.gauge α hα hα_star)
     (hp_head : Γ.IsHead j p) (hq_head : Γ.IsHead j q)
     (hg_size : j ≠ 0 → F.levelUnit⁻¹.val ∈ Γ.ofSize 1)
     {J : Ideal P.integers} {x : T.G} (hx : x ∈ F.idealShell J) {σ : ℝ≥0∞} (hσ_lt : σ < 1)
     (hσ : Γ.loss ^ (10 * 𝔰.n * (99 * 𝔰.n)) ≤ σ ^ (400 * 𝔰.n ^ 2) * J.cardQuot) :
-    F.HasDeepVector j p q Z.besselVector x (σ ^ 2)⁻¹ := by
+    F.HasInverseVolumeLowerBound j p q Z.besselVector x (σ ^ 2)⁻¹ := by
   obtain ⟨c, -, h_card, hJ_eq⟩ :
       ∃ c : Aˣ, c.val ∈ integers ∧ J.cardQuot = (P.modulus c)⁻¹ ∧
         integers.subtype '' J = {ε : A | c⁻¹.val * ε ∈ integers} :=
@@ -181,7 +181,7 @@ theorem hasDeepVector_of_mem_idealShell {F : PlaceData ι T (m + 1)} (Z : F.Inte
       (h_den : ∀ i k : 𝔰.BesselIndex, ε * (F.levelUnit⁻¹.val • (x.val.val - 1)) i k ∈ integers) :
       c⁻¹.val * ε ∈ integers :=
     (hx_den.trans hJ_eq).subset ⟨hε, h_den⟩
-  refine hasDeepVector_inv_iff.2 fun y ⟨hy, h_near_p, h_near_q⟩ ↦ ?_
+  refine hasInverseVolumeLowerBound_inv_iff.2 fun y ⟨hy, h_near_p, h_near_q⟩ ↦ ?_
   have h_index :=
     smallStableProductIndices_nonempty Z hj hΓ hp_head hq_head hg_size hσ_lt h_root h_dvd hy h_near_p
       h_near_q
@@ -304,7 +304,7 @@ theorem isShell_dyadicShell {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGrou
         _ ≤ 2 * (σ ^ (400 * 𝔰.n ^ 2) * J.cardQuot) := by grw [hσ, h_half, mul_left_comm]
     have h_large : Γ.loss ^ (10 * 𝔰.n * (99 * 𝔰.n)) ≤ σ ^ (400 * 𝔰.n ^ 2) * J.cardQuot := by
       rwa [ENNReal.mul_le_mul_iff_right two_ne_zero ofNat_ne_top] at h_double
-    exact hasDeepVector_of_mem_idealShell Z hj hΓ hp_head hq_head hg_size hxJ hσ_lt h_large
+    exact hasInverseVolumeLowerBound_of_mem_idealShell Z hj hΓ hp_head hq_head hg_size hxJ hσ_lt h_large
 
 /-- The sum over the shells at the finite places. Let `F` be a large lattice datum with level unit
 `g = F.levelUnit`, let `Γ = h.gauge α` be the gauge of scale `α`, let `p`, `q` be heads of length
@@ -660,16 +660,16 @@ theorem modulus_le_volume_nonunits {A : Type} [SemilocalField A] [StarRing A] [P
 K(g) = `F.congruenceSubgroup`, let `Z` be an integral group that contains K(g), and let `e` bound
 the modulus of every integral unit of `A` whose inverse is not integral. If the point `x` of the
 group `T.G` is not in K(g), every point `y` that is active at `x` has an index `a` with
-`e⁻¹ ≤ F.depth a y x`. -/
-theorem hasDeepVector_of_notMem_congruenceSubgroup {F : PlaceData ι T (m + 1)} {x : T.G}
+`e⁻¹ ≤ F.invStableProductVolume a y x`. -/
+theorem hasInverseVolumeLowerBound_of_notMem_congruenceSubgroup {F : PlaceData ι T (m + 1)} {x : T.G}
     (Z : F.IntermediateGroup) [h : IsLargeLatticeData F] {e : ℝ≥0∞}
     (he : ∀ c : Aˣ, c.val ∈ integers → c⁻¹.val ∉ integers → P.modulus c ≤ e)
     (hx : x ∉ F.congruenceSubgroup)
     (ops : Option (ValuationPairOps P.integers) := none) :
-    F.HasDeepVector 0 1 1 Z.besselVector x e⁻¹ := by
+    F.HasInverseVolumeLowerBound 0 1 1 Z.besselVector x e⁻¹ := by
   -- Otherwise each set `F.stableProducts a y x` contains a unit of `R`, and `(x - 1) / g` is
   -- integral.
-  refine hasDeepVector_inv_iff.2 fun y ⟨hy, h_near_p, h_near_q⟩ ↦ ?_
+  refine hasInverseVolumeLowerBound_inv_iff.2 fun y ⟨hy, h_near_p, h_near_q⟩ ↦ ?_
   by_contra! h_big : ∀ a : Fin 𝔰.ϱ, 0 ≤ a.val → e < volume (F.stableProducts a y x)
   let Γ : Gauge F := h.gauge 1 (one_mem integers) (star_one A)
   have h_head : Γ.IsHead 0 1 := by simp [IsHead, Γ]
@@ -716,8 +716,8 @@ theorem setLIntegral_compl_congruenceSubgroup_le_pow {F : PlaceData ι T (m + 1)
       f x ^ 2 ≤ (e ^ F.volumeExponent) ^ 2 * Γ.weightedSquareProduct 0 1 1 Z.besselVector x := by
     by_cases hx_level : x ∈ F.congruenceSubgroup
     · simp [f, hx_level]
-    · simpa [f, hx_level] using Γ.formMajorant_zero_sq_le_of_hasDeepVector (isCut_besselVector Z)
-        hx (hasDeepVector_of_notMem_congruenceSubgroup Z he hx_level ops)
+    · simpa [f, hx_level] using Γ.formMajorant_zero_sq_le_of_hasInverseVolumeLowerBound (isCut_besselVector Z)
+        hx (hasInverseVolumeLowerBound_of_notMem_congruenceSubgroup Z he hx_level ops)
   have h_major {x : T.G} : f x ≤ F.formMajorant 0 1 1 Z.besselVector x :=
     Set.indicator_le_self _ _ x
   have h_shell : ∫⁻ x : T.G, f x ∂F.groupMeasure ≤

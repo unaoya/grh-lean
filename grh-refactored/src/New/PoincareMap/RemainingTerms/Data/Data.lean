@@ -25,7 +25,7 @@ Notions from other files:
 * `New.link γ`: the pairs of middle coordinates (in `X₀ ⊕ E z`) of `t` and `γ⁻¹ t`, for `t`
   orthogonal to `A` and `γ A`. `New.commonLink γ γ'`: the vectors `x` of `X₀` such that some pair
   `(x, y)` lies in both links, with `x` and `y` orthogonal to `z`.
-* `S.maxGauge j c c' γ`: the larger of the gauge `𝗀♯` and `Nm 𝗀`, for a term in the cell `j`.
+* `S.maxMinorGaugeAndDiscNorm j c c' γ`: the larger of the gauge `𝗀♯` and `Nm 𝗀`, for a term in the cell `j`.
 -/
 
 @[expose] public section
@@ -57,8 +57,9 @@ def termLattice : Submodule (Ô E) (𝔰.κ → 𝔸f E) :=
         S.classCoordX₀ c).mulVecLin.restrictScalars (Ô E))
 
 /-- The part of the lattice `L_γ` of the term `γ` in `commonLink γ γ'`, the vectors of `X₀` that
-are the first entry of a pair, orthogonal to `z`, lying in both links. -/
-def commonPart : Submodule (Ô E) (𝔰.κ → 𝔸f E) :=
+are the first entry of a pair, orthogonal to `z`, lying in both links.
+The name `commonPart` referred to the part of the left term lattice in the common link. -/
+def leftTermLatticeInCommonLink : Submodule (Ô E) (𝔰.κ → 𝔸f E) :=
   saturatedLattice (S.gram_classCoordX₀ c) (commonLink γ γ') ⊓ S.termLattice c c' γ
 
 /-- The common lattice `L₁₂` of two terms: the part of `L_γ ∩ L_γ'` in `commonLink γ γ'`, the
@@ -74,10 +75,11 @@ def pairDiscriminant : ℝ := discriminant (finrank E (commonLink γ γ')) (S.pa
 having the dimension `k + 1`. -/
 def linkCorank : ℕ := 𝔰.k + 1 - finrank E ↥(link γ ⊓ link γ')
 
-/-- The gauge `𝗀*` of a term in the cell `j`: `S.maxGauge` times the factor `M ^ (2 j' f)`,
-`j' = min ϱ j`, that is due to the congruence level `M`. Here `f` is the number of infinite
-places. -/
-def levelGauge : ℝ := S.M ^ (2 * min 𝔰.ϱ j * numInfPlaces E) * S.maxGauge j c c' γ
+/-- The gauge `𝗀*` of a term in the cell `j`: `S.maxMinorGaugeAndDiscNorm` times
+`M ^ (2 j' f)`, where `j' = min ϱ j` and `f` is the number of infinite places.
+The name `levelGauge` referred to the factor from the congruence level `M`. -/
+def congruenceScaledGauge : ℝ :=
+  S.M ^ (2 * min 𝔰.ϱ j * numInfPlaces E) * S.maxMinorGaugeAndDiscNorm j c c' γ
 
 /-- The bound `b ^ (n³ f)` for the gauges of near terms and for the discriminants of the pairs
 that are counted, where `f` is the number of infinite places. -/
@@ -102,9 +104,10 @@ def IsNearPairOverAgreeingBlock (q : S.G E × S.G E) : Prop :=
   S.IsNearRepresentativeAtCellRank c c' q.1 ∧ S.IsNearRepresentativeAtCellRank c c' q.2 ∧
     ∃ s : S.ResidueGL, S.Agrees s ∧ q.1 ∈ S.termsOver c s c' ∧ q.2 ∈ S.termsOver c s c'
 
-/-- The size of a term: `S.orbitBound` at the cell rank and the gauge `S.maxGauge` of the term. -/
-def termSize : ℝ :=
-  S.orbitBound (S.cellRank γ) (S.maxGauge (S.cellRank γ) c c' γ)
+/-- Evaluate `S.orbitBound` at the cell rank and at `S.maxMinorGaugeAndDiscNorm` of the term.
+The name `termSize` referred to the resulting bound on the contribution of that term. -/
+def orbitBoundAtMaxGauge : ℝ :=
+  S.orbitBound (S.cellRank γ) (S.maxMinorGaugeAndDiscNorm (S.cellRank γ) c c' γ)
 
 /-- The near representatives of `T` over the block `(c, s, c')`, that is, with `h_c⁻¹ γ h_c'`
 integral and of reduction `s`; there are none unless `s` agrees. -/

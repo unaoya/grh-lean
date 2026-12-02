@@ -2,8 +2,8 @@ module
 
 public import New.YoungDiagram.Parameters
 public import New.YoungDiagram.SteepParameters
-public import New.YoungDiagram.LiftIndicesAndLabels
-public import New.YoungDiagram.LiftRanks
+public import New.YoungDiagram.Indices.RowIndices
+public import New.YoungDiagram.Indices.LiftRanks
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 
 /-!

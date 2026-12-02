@@ -13,7 +13,7 @@ U_(<l), Y^(l) are those of the head of `New.PoincareMap.LocalDensities.Places.Le
 
 ## Main definitions and results
 
-* `New.Floors.PlaceData.IsPairingKernel.pivotL1Norm_sq_le`: Cauchy–Schwarz for a pivot whose range
+* `New.Floors.PlaceData.IsPairingKernel.floorCorrelationL1Norm_sq_le`: Cauchy–Schwarz for a pivot whose range
   has small mass.
 * `New.Floors.Gauge.lintegral_cutSquare_le`: one step above the pivot.
 * `New.Floors.Gauge.lintegral_weightedSquare_le`,
@@ -48,10 +48,10 @@ variable {R ι : Type} {𝔰 : Shape} [CommRing R] [StarRing R] [TopologicalSpac
 /-! ### Estimates for pairing kernels -/
 
 /-- If the kernel vanishes along the floor orbit, its pivot integral is zero. -/
-lemma pivotL1Norm_eq_zero_of_vanishes
+lemma floorCorrelationL1Norm_eq_zero_of_vanishes
     (h_zero : ∀ x ∈ floorGroup l, k (x * g) (x * y) = 0) :
-    F.pivotL1Norm l k g y = 0 := by
-  rw [pivotL1Norm]
+    F.floorCorrelationL1Norm l k g y = 0 := by
+  rw [floorCorrelationL1Norm]
   refine lintegral_eq_zero_of_ae_eq_zero (ae_floorMeasure_mem.mono fun σ hσ ↦ ?_)
   have h_integrand (x : T.G) (hx : x ∈ floorGroup (l + 1)) :
       k (x * (σ * g)) (x * (σ * y)) = 0 := by
@@ -62,10 +62,10 @@ lemma pivotL1Norm_eq_zero_of_vanishes
   rw [h_correlation, enorm_zero]
 
 /-- If the pivot integral is nonzero, the kernel is nonzero at some point of the floor orbit. -/
-lemma exists_ne_zero_of_pivotL1Norm_ne_zero (h : F.pivotL1Norm l k g y ≠ 0) :
+lemma exists_ne_zero_of_floorCorrelationL1Norm_ne_zero (h : F.floorCorrelationL1Norm l k g y ≠ 0) :
     ∃ x ∈ floorGroup l, k (x * g) (x * y) ≠ 0 := by
   by_contra! h_zero
-  exact h (pivotL1Norm_eq_zero_of_vanishes h_zero)
+  exact h (floorCorrelationL1Norm_eq_zero_of_vanishes h_zero)
 
 /-- For `l ≤ 𝔰.ϱ`, the integral over σ against θ_l = `F.floorMeasure l` of the squared modulus of
 the correlation `F.partialCorrelation (l + 1) k` from floor l + 1 on, taken at (σ g, σ (g x)), is at
@@ -173,14 +173,14 @@ lemma fixesLeft_weightedSquareSum_and_eq_zero (hk : F.IsPairingKernel j k d) (x 
 /-- Cauchy–Schwarz on floor `l` for a pairing kernel `k`. Suppose that for every point z the
 θ_l-integral of u(σz) over the σ with σz near at `l + 1` is at most `K`, and that ‖k_{l+1}(σg,
 σy)‖² ≤ u(σg)·v(σ) for σ in `floorGroup l`, with `u` and `v` measurable. Then the square of
-`F.pivotL1Norm l k g y`, the θ_l-integral of ‖k_{l+1}(σg, σy)‖, is at most `K` times the
+`F.floorCorrelationL1Norm l k g y`, the θ_l-integral of ‖k_{l+1}(σg, σy)‖, is at most `K` times the
 θ_l-integral of `v`. -/
-lemma pivotL1Norm_sq_le (hk : F.IsPairingKernel j k d) {u v : T.G → ENNReal}
+lemma floorCorrelationL1Norm_sq_le (hk : F.IsPairingKernel j k d) {u v : T.G → ENNReal}
     (h_mass : F.FloorMassLe l K u)
     (h_bound : ∀ σ ∈ floorGroup l,
       ‖F.partialCorrelation (l + 1) k (σ * g) (σ * y)‖ₑ ^ 2 ≤ u (σ * g) * v σ)
     (hu : Measurable u := by fun_prop) (hv : Measurable v := by fun_prop) :
-    F.pivotL1Norm l k g y ^ 2 ≤ K * ∫⁻ σ : T.G, v σ ∂F.floorMeasure l := by
+    F.floorCorrelationL1Norm l k g y ^ 2 ≤ K * ∫⁻ σ : T.G, v σ ∂F.floorMeasure l := by
   classical
   -- `F.floorMeasure l` lives on `floorGroup l`, so the integrand may be cut to that group; the cut
   -- function `f` vanishes outside the set `N` on which `h_mass` bounds the integral of `u`.
@@ -196,22 +196,22 @@ lemma pivotL1Norm_sq_le (hk : F.IsPairingKernel j k d) {u v : T.G → ENNReal}
     · simpa [f, hσ] using h_bound σ hσ
     · simp [f, hσ]
   calc
-    F.pivotL1Norm l k g y ^ 2 = (∫⁻ σ in N, f σ ∂F.floorMeasure l) ^ 2 := by
+    F.floorCorrelationL1Norm l k g y ^ 2 = (∫⁻ σ in N, f σ ∂F.floorMeasure l) ^ 2 := by
       rw [setLIntegral_eq_of_support_subset h_supp, lintegral_floorMeasure_congr rfl eqOn_indicator,
-        pivotL1Norm]
+        floorCorrelationL1Norm]
     _ ≤ (∫⁻ σ in N, u (σ * g) ∂F.floorMeasure l) * ∫⁻ σ in N, v σ ∂F.floorMeasure l :=
       sq_lintegral_le (by fun_prop) (by fun_prop) h_sq
     _ ≤ K * ∫⁻ σ, v σ ∂F.floorMeasure l := by grw [h_mass g, setLIntegral_le_lintegral]
 
 /-- Cauchy–Schwarz on floor `l` for a pairing kernel `k`, without a weight: if for every `g` the σ
 with σ g near at `l + 1` have θ_l-mass at most `K` (`F.FloorMassLe l K 1`), where
-θ_l = `F.floorMeasure l`, then the square of `F.pivotL1Norm l k g y` is at most `K` times the
+θ_l = `F.floorMeasure l`, then the square of `F.floorCorrelationL1Norm l k g y` is at most `K` times the
 θ_l-integral of ‖`F.partialCorrelation (l + 1) k (σ * g) (σ * y)`‖². -/
-lemma pivotL1Norm_sq_le_of_floorMassLe_one (hk : F.IsPairingKernel j k d)
+lemma floorCorrelationL1Norm_sq_le_of_floorMassLe_one (hk : F.IsPairingKernel j k d)
     (h_mass : F.FloorMassLe l K 1) :
-    F.pivotL1Norm l k g y ^ 2 ≤
+    F.floorCorrelationL1Norm l k g y ^ 2 ≤
       K * ∫⁻ σ : T.G, ‖F.partialCorrelation (l + 1) k (σ * g) (σ * y)‖ₑ ^ 2 ∂F.floorMeasure l :=
-  hk.pivotL1Norm_sq_le h_mass fun _ _ ↦ (one_mul _).ge
+  hk.floorCorrelationL1Norm_sq_le h_mass fun _ _ ↦ (one_mul _).ge
 
 /-- Let `k` be a pairing kernel at any floor `j`, and let `l ≤ 𝔰.ϱ`. Then
 `F.weightedSquareIntegral l k x`, the integral of `F.weightedSquareSum k x l` against θ_{l−1} ∗ ⋯ ∗
@@ -271,17 +271,17 @@ lemma Gauge.lintegral_invDepthWeight_floorMeasure_le {x : T.G} (Γ : Gauge F) (h
     measurable_mul_const g measurableSet_isNear
   have h_eq : ∀ σ ∈ floorGroup a.val, F.invDepthWeight (a + 1) x (σ * g) =
       {σ : T.G | F.IsNear (a + 1) (σ * g)}.indicator
-        (fun σ : T.G ↦ F.depth a (σ * g) x ^ F.volumeExponent * F.invDepthWeight a x g) σ := by
+        (fun σ : T.G ↦ F.invStableProductVolume a (σ * g) x ^ F.volumeExponent * F.invDepthWeight a x g) σ := by
     intro σ hσ
     by_cases h_near : F.IsNear (a + 1) (σ * g)
     · simp [invDepthWeight, h_near, h_near.of_floorGroup_mul hσ, depthWeight_succ, ENNReal.mul_inv,
-        mem_partialUnitriangularGroup_of_mem_floorGroup hσ, depth_ne_zero, depth_ne_top,
+        mem_partialUnitriangularGroup_of_mem_floorGroup hσ, invStableProductVolume_ne_zero, invStableProductVolume_ne_top,
           ENNReal.inv_pow,
         mul_comm]
     · simp [invDepthWeight, h_near]
   rw [lintegral_floorMeasure_congr rfl h_eq, lintegral_indicator h_set,
     lintegral_mul_const _ (by fun_prop)]
-  grw [Γ.floorMassLe_depth_pow a hx g]
+  grw [Γ.floorMassLe_invStableProductVolume_pow a hx g]
 
 /-- Deep vectors are rare, several floors. Let `Γ` be a gauge for the place datum `F`, with constant
 Λ = `Γ.loss`, let n = `𝔰.n` and `l + i ≤ ϱ`, and let `x` lie in `F.positions`. The inverse depth
@@ -560,7 +560,7 @@ lemma Gauge.lintegral_cutSquare_le (Γ : Gauge F) {k : T.G → T.G → ℂ} {d :
       -- Without `Subtype.exists` both sets keep the same form.
       simpa [IsNear, hl_top, -Subtype.exists] using h_le
     grw [heisenbergMeasure_eq_dirac_one (by lia),
-      ← hK.pivotL1Norm_sq_le_of_floorMassLe_one h_vol, ← hK.enorm_partialCorrelation_le]
+      ← hK.floorCorrelationL1Norm_sq_le_of_floorMassLe_one h_vol, ← hK.enorm_partialCorrelation_le]
     simp
 
 /-- Convolve the measure on the top floor with the Heisenberg measures of the indicated floors. -/

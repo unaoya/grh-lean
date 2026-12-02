@@ -2,15 +2,15 @@ module
 
 public import New.GoodTwists.LiftRepresentations.RowsAndColumnsFromLabels
 public import New.GoodTwists.LiftRepresentations.JumpBounds
-public import New.YoungDiagram.LabelsAndIndexTypes
+public import New.YoungDiagram.Indices.LabelsAndIndexTypes
 public import New.YoungDiagram.TargetParameter
 public import New.AutomorphicForm.Levels.TwistLevels
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.AutomorphicForm.FormSpaces.PrincipalForms
 public import New.ThetaLift.LowerRow.RowLiftData
 public import New.ThetaLift.DescentPair.AuxiliaryPair
-public import New.YoungDiagram.LiftIndicesAndLabels
-public import New.YoungDiagram.LiftRanks
+public import New.YoungDiagram.Indices.RowIndices
+public import New.YoungDiagram.Indices.LiftRanks
 public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
 public import Lib.ClassField.Avatar.HeckeBaseChange
 public import Lib.ClassField.HeckeCharacter.TameModulus
@@ -18,12 +18,12 @@ public import New.AutomorphicForm.Levels.ChosenLevel
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
-public import Lib.LocalGL.Shintani.LabelCharacters
+public import Lib.General.FiniteGL.Shintani.LabelCharacters
 public import Lib.General.LinearAlgebra.TensorChains
 public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import New.YoungDiagram.Parameters
 public import New.ThetaLift.SingleLifts.ParamWOrdering
-public import New.YoungDiagram.RegularParameters.WeightsOfRegularParameters
+public import New.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
 public import New.AutomorphicForm.FormSpaces.HeckeEigensystems
 
 /-!
@@ -228,7 +228,8 @@ lemma IsRepOfType.isMainSummandLike_twistByChar [PadicIso p]
   simp only [h_type] at h_twist_type
   exact h_twist_type.isMainSummandLike hO h_level h_order h_rank h_short h_groupOrder hJ
 
-/-- Twist the representation by the inverse descent character with the rank shift. -/
+/-- Multiply `R` by the avatar of the inverse descent character with exponent
+`(card r - O.rankDiff) / 2` on the norm. -/
 noncomputable def mainSummandRep (ι : PadicIso p) (O : DescentPair E r n)
     (R : GalRep p E r) : GalRep p E r :=
   twistByChar (O.hasWeight.inv.toAlgebraic 0 ((Fintype.card r - O.rankDiff : ℤ) / 2)).avatar R

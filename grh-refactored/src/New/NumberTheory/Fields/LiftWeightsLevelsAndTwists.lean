@@ -15,8 +15,6 @@ powers of exponent `1, …, m` are all twists.
 
 ## Main definitions and results
 
-* `New.Data.targetParameter`: the row parameter, a sequence of integers at each infinite place.
-  `New.Data.targetParameter_eq` writes its later entries as `Δ / 2 - κ_j`.
 * `New.Data.logLevelTarget`: the logarithm of the lower end of the range for the level, between
   `m log b` and `24 m log b`. `New.Data.log_N_mem_Icc_logLevelTarget` puts `log N` within `√(log b)`
   above it, so `log N` lies between `m log b` and `30 m log b`. `New.Data.N_modEq_one` gives `N ≡ 1`
@@ -144,7 +142,7 @@ end Weights
 namespace New.Data
 
 /-!
-## The row parameter, the level N, twists and the characters of the lifts
+## The level N, twists and the characters of the lifts
 
 `New.Data.le_of_hasLogBound` proves an inequality by comparing bounds `New.Data.HasLogBound`, so
 sizes are recorded here as instances.
@@ -155,37 +153,6 @@ section Level
 open NumberField Set Nat WeilData Parameters
 
 variable {P : Parameters} (D : Data P)
-
-/-- The row parameter `(k/2 - 1, k/2 - 2, …; -κ_{1/2}, -κ_{3/2}, …)` at the infinite place `v` of
-`E`, the sequence from which the Harish-Chandra parameters at `v` of the unitary groups in the chain
-of lifts are read off. Entries are numbered from `0`, with `k - 1` entries before the semicolon.
-Here `k = D.k = r + 1 - m` is the rank of the source, for the rank `r = D.r` of the target and the
-number `m = D.m` of lifts; `k/2` is integer division; and `κ_s = D.shiftedWeight (2 s) v` is the
-shifted weight `κ + (s + 1/2) Δ`. The rank `k` is even (`New.Data.k_even`). -/
-def targetParameter (v : D.Φ) (i : ℕ) : ℤ :=
-  if i + 1 < D.k then D.k / 2 - 1 - i else -D.shiftedWeight (2 * (i + 1 - D.k) + 1) v
-
-/-- A formula for entry `i` of the row parameter `D.targetParameter v`, the integer sequence
-`(k/2 - 1, k/2 - 2, …, 1 - k/2; -κ_{1/2}, -κ_{3/2}, …)` at the infinite place `v` of `E = D.E` from
-which the Harish-Chandra parameters in the chain of lifts are read off. The entries with
-`i < k - 1` are `k/2 - 1 - i`, and entry `i ≥ k - 1` is `Δ / 2 - κ_j` with `j = i + 2 - k`. Here the
-rank `k = D.k` of the source is even (`New.Data.k_even`), so the division `k / 2` is exact;
-`Δ / 2 = D.halfGap` is half the gap; and `κ_j = D.liftWeight j v = κ + (j + 1/2) Δ` is the shifted
-weight, for the weight `κ` of `v`. -/
-lemma targetParameter_eq (v : D.Φ) (i : ℕ) :
-    D.targetParameter v i =
-      if i + 1 < D.k then (D.k / 2 - 1 - i : ℤ) else D.halfGap - D.liftWeight (i + 2 - D.k) v := by
-  rw [targetParameter]
-  split_ifs with hi
-  · rfl
-  · rw [liftWeight, shiftedWeight, shiftedWeight, show i + 2 - D.k = i + 1 - D.k + 1 by omega]
-    push_cast
-    ring
-
-/-- The entry `D.k - 1 + a` of `D.targetParameter τ` is `D.halfGap - D.liftWeight (a + 1) τ`. -/
-lemma targetParameter_sub_one_add (τ : D.Φ) (a : ℕ) :
-    D.targetParameter τ (D.k - 1 + a) = D.halfGap - D.liftWeight (a + 1) τ := by
-  grind [targetParameter_eq, D.k_pos]
 
 /-- The size of `Ω = exp (γ - Re L'/L(1, χ_K)) * (2 π / rd_E)`: one has `x⁻¹³ ≤ Ω ≤ 1` (upper bound
 for `u` true, lower for `u` false). Here `γ` is Euler's constant, `χ_K` is the quadratic character

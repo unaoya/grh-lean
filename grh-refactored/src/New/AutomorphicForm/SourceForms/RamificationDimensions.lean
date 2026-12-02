@@ -14,6 +14,17 @@ namespace New.Data
 
 open Finset Module
 
+/-- The ramified subspace loses at most the sum of the reciprocals of the actual relative
+indices of the scalar enlargements. -/
+lemma le_finrank_ramifiedSourceForm_of_scalingIndices {P : Parameters} (D : Data P) :
+    (1 - ∑ w : D.piNPlaces, (D.scalingRelIndex w : ℝ)⁻¹) * finrank ℂ D.SourceForm ≤
+      finrank ℂ D.RamifiedSourceForm := by
+  have h_rank : (finrank ℂ D.RamifiedSourceForm + finrank ℂ (D.ramifyingOp univ).ker : ℝ) =
+      finrank ℂ D.SourceForm := by
+    rw [ramifiedSourceForm_eq_range, ← Nat.cast_add, LinearMap.finrank_range_add_finrank_ker]
+  have h_ker := D.finrank_ker_ramifyingOp_le_sum univ
+  linarith
+
 /-- The ramified source forms have dimension at least `1 - f / (N - 1)` times the dimension of all
 source forms, where `f` is the number of infinite places of `E`. -/
 lemma le_finrank_ramifiedSourceForm {P : Parameters} (D : Data P) :

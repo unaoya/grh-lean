@@ -16,12 +16,12 @@ from depgraph import base, Graph, md_table  # noqa: E402
 STAR = {"grh": "New.star_inequality", "grh-compact": "star_inequality"}
 UPPER = {
     # grh では上界をまとめた宣言が無く、主不等式の証明の中で A(a)・A(b)・B を組み合わせる
-    "grh": ["New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top", "New.Data.signedIndexAtLe_projectedPoincare",
+    "grh": ["New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top", "New.Data.targetIndexNorm_projectedPoincare_le",
             "New.exists_few_translates_finrank_map_ge"],
     # compact では A と B を一つの補題にまとめてある
     "grh-compact": ["Data.exists_family_covolumeSq_le"],
 }
-LOWER = {"grh": ["New.Data.integral_forms_long_of_signedIndexAtLe"], "grh-compact": ["Data.integral_forms_long"]}
+LOWER = {"grh": ["New.Data.integral_forms_long_of_targetIndexNorm_le"], "grh-compact": ["Data.integral_forms_long"]}
 
 
 def main():

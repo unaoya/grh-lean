@@ -11,8 +11,8 @@ public import New.AutomorphicForm.Levels.ChosenLevel
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.ThetaLift.LowerRow.RowLiftData
 public import New.ThetaLift.SingleLifts.ParamWOrdering
-public import New.YoungDiagram.LiftIndicesAndLabels
-public import New.YoungDiagram.RegularParameters.WeightsOfRegularParameters
+public import New.YoungDiagram.Indices.RowIndices
+public import New.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
 public import Lib.Adelic.UnitaryArithmetic.CongruenceLevels
 
 /-!

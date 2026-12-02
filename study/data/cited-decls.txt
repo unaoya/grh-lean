@@ -19,7 +19,6 @@ New.BesselSeriesData.HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp
 New.BesselSeriesData.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le
 New.BesselSeriesData.IsDiscreteSeriesBessel
 New.BesselSeriesData.IsFillingData.cosetAmplitude_eq_kloostermanSum_smul
-New.BesselSeriesData.IsOpenElement
 New.BesselSeriesData.MatchesGradedSpace.sourceFormCoords
 New.BesselSeriesData.N
 New.BesselSeriesData.amplitude
@@ -32,7 +31,6 @@ New.BesselSeriesData.hasAmplitudeBlocks_smul_of_inner_eq
 New.BesselSeriesData.identitySecondMoment
 New.BesselSeriesData.levelPrime
 New.BesselSeriesData.linkSecondMoment
-New.BesselSeriesData.linkSecondMoment_isOpenElement_le
 New.BesselSeriesData.linkSecondMoment_le_of_le_meetNorm
 New.BesselSeriesData.mainSecondMoment
 New.BesselSeriesData.piN
@@ -42,7 +40,6 @@ New.BesselSeriesData.reducedImage
 New.BesselSeriesData.remainingTerms
 New.BesselSeriesData.secondMoment
 New.BesselSeriesData.secondMoment_compl_besselS_le
-New.BesselSeriesData.secondMoment_fixer_isOpenElement_le
 New.BesselSeriesData.secondMoment_remainingTerms_le
 New.BesselSeriesData.sourceDim
 New.BesselSeriesData.sqrt_secondMoment_compl_besselS_le
@@ -135,7 +132,6 @@ New.Data.CriticalPair.criticalTwistMeasure
 New.Data.CriticalPair.criticalTwistMeasure_spec
 New.Data.CriticalPair.denomBound
 New.Data.CriticalPair.detPeriodScale_spec
-New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize
 New.Data.CriticalPair.exists_map_inner_jetScaledPairLift_eq_mul
 New.Data.CriticalPair.exists_norm_map_inner_jetScaledPairLift_eq_mul
 New.Data.CriticalPair.hasAbsUpToNormPower_of_norm_sq_eq_lValueProd
@@ -144,6 +140,7 @@ New.Data.CriticalPair.isTwistMeasure_detPeriodMeasure
 New.Data.CriticalPair.isTwistMeasure_integralAlgebraicPart
 New.Data.CriticalPair.lValueData
 New.Data.CriticalPair.le_negWeight
+New.Data.CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq
 New.Data.CriticalPair.lowerPoint
 New.Data.CriticalPair.negWeight
 New.Data.CriticalPair.negWeight_le
@@ -175,7 +172,6 @@ New.Data.InitIndex
 New.Data.IntegralSourceForm
 New.Data.IsAuxiliaryForm
 New.Data.IsChainDatum
-New.Data.IsChainDatum.expandedChainDatum_spec
 New.Data.IsChainDatum.gaugeLe_compositeLift_of_isFullMark
 New.Data.IsChainDatum.gluedTensor_eq_sum_translates
 New.Data.IsChainDatum.isWeakChainDatum
@@ -382,7 +378,7 @@ New.Data.inner_lowerChainAtLevel
 New.Data.inner_poincareAt
 New.Data.inner_pointForm_kernelForm
 New.Data.integralRamified
-New.Data.integral_forms_long_of_signedIndexAtLe
+New.Data.integral_forms_long_of_targetIndexNorm_le
 New.Data.integral_unfoldStageOn
 New.Data.isComparisonOperator_comparisonOp
 New.Data.isCuspKernel_typeKernel_paramW
@@ -476,7 +472,6 @@ New.Data.mainAmount_sub_add_two_mul_sum_gain
 New.Data.mainPairPoint
 New.Data.mainPrimeSum
 New.Data.mem_aPlaces_iff_of_mul_mem_bPlaces
-New.Data.mem_integralVectors_targetLattice
 New.Data.mem_raises_neg_divisibilityBound
 New.Data.monomialKernelTestForm
 New.Data.monomialKernelTestForm_spec
@@ -505,9 +500,6 @@ New.Data.norm_padic_untwistedNormMultiplier_mul_norm_sq_le_one
 New.Data.ofAlgForm_lowerChainAtLevel
 New.Data.offWeight
 New.Data.o₀
-New.Data.pairLiftLogConstant
-New.Data.pairLiftLogConstant_spec
-New.Data.pairLiftVolumeFactor
 New.Data.paramW
 New.Data.paramX
 New.Data.piMBar
@@ -555,7 +547,6 @@ New.Data.sharpnessVacuumScale_spec
 New.Data.shiftedWeight
 New.Data.shortRows
 New.Data.signPoint
-New.Data.signedIndexAtLe_projectedPoincare
 New.Data.signsW
 New.Data.signsY
 New.Data.singleLift
@@ -588,6 +579,7 @@ New.Data.targetDim_eq_finrank_goodForm_spaceW
 New.Data.targetDim_le_card_mul_besselDegree_mul_mass
 New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le
 New.Data.targetDim_pos
+New.Data.targetIndexNorm_projectedPoincare_le
 New.Data.targetLattice
 New.Data.targetParameter
 New.Data.ternaryPowerIndex_spec
@@ -653,6 +645,7 @@ New.DescentPair.gramFactor_div_card
 New.DescentPair.identityBlockIndicator
 New.DescentPair.liftHeckeRoot
 New.DescentPair.normalizedDescent
+New.DescentPair.rallisOperator
 New.DescentPair.rankDiff
 New.DescentPair.thetaLift
 New.DescentPair.twistFactor
@@ -833,8 +826,6 @@ New.IsResolution
 New.IsSeriesGenerator.expSubst_mem_of_pow_mem
 New.IsSeriesGenerator.mem_of_expSubst_smul_eq
 New.IsSplitLevel.upOperator
-New.IsSpread
-New.IsSpread.exists_few_le_finrank_iSup_range
 New.IsTableauBasis
 New.IsTightFrame
 New.IsTightFrame.isResolution
@@ -1086,7 +1077,6 @@ New.TwistedLattice.CovolumeLe
 New.TwistedLattice.CovolumeLe.sumElim
 New.TwistedLattice.conjCoord
 New.TwistedLattice.covolumeLe_of_normSqAt_le
-New.TwistedLattice.integralVectors
 New.TwistedLattice.normSqAt
 New.TwistedLattice.norm_padic_mul_det_gram_one_le_of_volume_mul_eq
 New.TwistedLattice.volume
@@ -1178,7 +1168,6 @@ New.integral_stages_eq_cosetIntegral_mul
 New.invLastRows
 New.isNearIsometry_of_hilbertSchmidtNorm_le
 New.isPolar_primeRemainder
-New.isSpread_of_second_moment
 New.isThetaLift_thetaKernel
 New.isUnit_of_piPrimeInt_dvd_sub
 New.jet
@@ -1218,6 +1207,9 @@ New.norm_realVac
 New.norm_sub_le_of_norm_one_sub_mul_sub_le
 New.normalPrefactor
 New.ofAlgForm
+New.pairLiftLogConstant
+New.pairLiftLogConstant_spec
+New.pairLiftVolumeFactor
 New.pairTheta
 New.pairWeil
 New.pairWeilFinite

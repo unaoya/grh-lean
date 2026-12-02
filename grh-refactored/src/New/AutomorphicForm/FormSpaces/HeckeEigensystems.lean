@@ -9,9 +9,9 @@ public import New.AutomorphicForm.Levels.TwistLevels
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.AutomorphicForm.FormSpaces.PrincipalForms
 public import Lib.Weil.Seesaw
-public import New.YoungDiagram.LiftIndicesAndLabels
+public import New.YoungDiagram.Indices.RowIndices
 public import New.NumberTheory.Fields.SplitLevel.Residues
-public import New.YoungDiagram.LiftRanks
+public import New.YoungDiagram.Indices.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.Levels.SourceForms
 public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
@@ -30,11 +30,11 @@ public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
 public import New.Setting.ScaleAndTowerBounds
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
-public import Lib.LocalGL.Shintani.LabelCharacters
+public import Lib.General.FiniteGL.Shintani.LabelCharacters
 public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
-public import New.YoungDiagram.Weights
+public import New.YoungDiagram.Weights.Weights
 public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
 public import New.AutomorphicForm.Spaces.GradedLattices
 public import Lib.Weil.Periods.Grading
@@ -59,6 +59,53 @@ noncomputable section
 namespace New
 
 open Submodule MonoidAlgebra Representation Gf Module ComplexOrder
+
+open scoped Classical in
+/-- A finite list of coordinates separates one function from the other functions in the finite
+set. The product of normalized differences is its indicator on this set. -/
+lemma exists_separatingCoordinateProduct {I K : Type*} [Field K]
+    (q : I → K) (F : Finset (I → K)) :
+    ∃ coordinates : List ((I → K) × I), ∀ d ∈ insert q F,
+      (coordinates.map (fun (e, x) ↦ (q x - e x)⁻¹ * (d x - e x))).prod =
+        if d = q then 1 else 0 := by
+  have h_list (F : Finset (I → K)) :
+      ∃ coordinates : List ((I → K) × I),
+        (∀ e x, (e, x) ∈ coordinates → q x ≠ e x) ∧
+        ∀ e ∈ F, e ≠ q → ∃ x, (e, x) ∈ coordinates := by
+    induction F using Finset.induction with
+    | empty => exact ⟨[], by simp⟩
+    | insert e F _ ih =>
+      obtain ⟨coordinates, h_ne, h_cover⟩ := ih
+      by_cases he : e = q
+      · exact ⟨coordinates, h_ne, fun d hd hdq ↦ h_cover d
+          ((Finset.mem_insert.mp hd).resolve_left (fun h ↦ hdq (h.trans he))) hdq⟩
+      obtain ⟨x, hx⟩ := Function.ne_iff.1 (Ne.symm he)
+      refine ⟨(e, x) :: coordinates, ?_, ?_⟩
+      · intro d t ht
+        rcases List.mem_cons.mp ht with h | h
+        · cases h
+          exact hx
+        · exact h_ne d t h
+      · intro d hd hdq
+        rcases Finset.mem_insert.mp hd with rfl | hd
+        · exact ⟨x, List.mem_cons_self ..⟩
+        · obtain ⟨t, ht⟩ := h_cover d hd hdq
+          exact ⟨t, List.mem_cons_of_mem _ ht⟩
+  obtain ⟨coordinates, h_ne, h_cover⟩ := h_list F
+  refine ⟨coordinates, fun d hd ↦ ?_⟩
+  split_ifs with hdq
+  · subst d
+    have h_one : (coordinates.map (fun (e, x) ↦ (q x - e x)⁻¹ * (q x - e x))).prod = 1 := by
+      apply List.prod_eq_one
+      rintro _ h
+      obtain ⟨⟨e, x⟩, hx, rfl⟩ := List.mem_map.mp h
+      exact inv_mul_cancel₀ (sub_ne_zero.2 (h_ne e x hx))
+    exact h_one
+  · obtain ⟨x, hx⟩ := h_cover d ((Finset.mem_insert.mp hd).resolve_left hdq) hdq
+    have h_zero : (0 : K) ∈
+        coordinates.map (fun (e, t) ↦ (q t - e t)⁻¹ * (d t - e t)) :=
+      List.mem_map.mpr ⟨(d, x), hx, by simp⟩
+    exact List.prod_eq_zero h_zero
 
 namespace Data
 
@@ -131,45 +178,10 @@ lemma exists_heckeProjection_coordinates (q : FinPlace D.E × ℕ → ℂ) (F : 
     ∃ coordinates : List ((FinPlace D.E × ℕ → ℂ) × (FinPlace D.E × ℕ)), ∀ d ∈ insert q F,
       ∀ {s : D.RowIndex → ℤˣ} {V : Space D.E D.RowIndex s}, ∀ y ∈ D.eigenPart V d,
         (D.heckeProjection q coordinates).val V y = if d = q then y else 0 := by
-  have h_list (F : Finset (FinPlace D.E × ℕ → ℂ)) :
-      ∃ coordinates : List ((FinPlace D.E × ℕ → ℂ) × (FinPlace D.E × ℕ)),
-        (∀ e x, (e, x) ∈ coordinates → q x ≠ e x) ∧
-        ∀ e ∈ F, e ≠ q → ∃ x, (e, x) ∈ coordinates := by
-    induction F using Finset.induction with
-    | empty => exact ⟨[], by simp⟩
-    | insert e F _ ih =>
-      obtain ⟨coordinates, h_ne, h_cover⟩ := ih
-      by_cases he : e = q
-      · exact ⟨coordinates, h_ne, fun d hd hdq ↦ h_cover d
-          ((Finset.mem_insert.mp hd).resolve_left (fun h ↦ hdq (h.trans he))) hdq⟩
-      obtain ⟨x, hx⟩ := Function.ne_iff.1 (Ne.symm he)
-      refine ⟨(e, x) :: coordinates, ?_, ?_⟩
-      · intro d t ht
-        rcases List.mem_cons.mp ht with h | h
-        · cases h
-          exact hx
-        · exact h_ne d t h
-      · intro d hd hdq
-        rcases Finset.mem_insert.mp hd with rfl | hd
-        · exact ⟨x, List.mem_cons_self ..⟩
-        · obtain ⟨t, ht⟩ := h_cover d hd hdq
-          exact ⟨t, List.mem_cons_of_mem _ ht⟩
-  obtain ⟨coordinates, h_ne, h_cover⟩ := h_list F
+  obtain ⟨coordinates, h_coordinates⟩ := exists_separatingCoordinateProduct q F
   refine ⟨coordinates, fun d hd s V y hy ↦ ?_⟩
-  rw [D.heckeProjection_apply_eigenPart V hy]
-  split_ifs with hdq
-  · subst d
-    have h_one : (coordinates.map (fun (e, x) ↦ (q x - e x)⁻¹ * (q x - e x))).prod = 1 := by
-      apply List.prod_eq_one
-      rintro _ h
-      obtain ⟨⟨e, x⟩, hx, rfl⟩ := List.mem_map.mp h
-      exact inv_mul_cancel₀ (sub_ne_zero.2 (h_ne e x hx))
-    rw [h_one, one_smul]
-  · obtain ⟨x, hx⟩ := h_cover d ((Finset.mem_insert.mp hd).resolve_left hdq) hdq
-    have h_zero : (0 : ℂ) ∈
-        coordinates.map (fun (e, t) ↦ (q t - e t)⁻¹ * (d t - e t)) :=
-      List.mem_map.mpr ⟨(d, x), hx, by simp⟩
-    rw [List.prod_eq_zero h_zero, zero_smul]
+  rw [D.heckeProjection_apply_eigenPart V hy, h_coordinates d hd]
+  split_ifs <;> simp
 
 /-- The forms of principal level with eigensystem `p` are stable under the group algebra of
 `D.chosenGL`. -/

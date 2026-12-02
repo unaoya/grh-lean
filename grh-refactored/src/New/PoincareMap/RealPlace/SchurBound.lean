@@ -68,10 +68,11 @@ lemma norm_frame_conj_single (i j : 𝔰.BesselIndex) :
     norm_mem_unitary_mul _ (Unitary.star_mem p.mem_unitary)]
   simp [l2_opNorm_single]
 
-/-- Apply the conjugated matrix units of a word to the discrete-series generator. -/
-noncomputable def smearWordVector (l : HCParam ε) : List (𝔰.BesselIndex × 𝔰.BesselIndex) → l.DsModule
+/-- Apply the conjugated matrix units of a word to the discrete-series generator.
+The name `smearWordVector` referred to the vector represented by the corresponding convolution. -/
+noncomputable def matrixUnitWordAction (l : HCParam ε) : List (𝔰.BesselIndex × 𝔰.BesselIndex) → l.DsModule
   | [] => l.dsGenerator
-  | q :: w => l.dsAction (p.matrix⁻¹.val * .single q.1 q.2 1 * p.matrix) (smearWordVector l w)
+  | q :: w => l.dsAction (p.matrix⁻¹.val * .single q.1 q.2 1 * p.matrix) (matrixUnitWordAction l w)
 
 /-- Let `l = 2λ` be a doubled Harish-Chandra parameter with `l.HasLargeGap A` (gap `500 r³ + A`) and
 entries bounded by `L`. Let `β` be a bump function whose convolution (`smear`) with `c_λ` is `c_λ`,
@@ -80,11 +81,11 @@ acting through `adTwist p.matrix⁻¹`. The convolution of `c_λ` with the deriv
 is a vector `x` of step `s` of the filtration of `U(𝔤) c_λ`, with
 `‖x‖ ≤ ((r + 1) ^ 4 (L + r + 1 + s)) ^ s`. Here `r = 𝔰.r` is the size of the matrices, and `‖x‖` is
 the `L²` norm of `x` times the square root of the formal degree. -/
-lemma smearWordVector_spec (h_gap : l.HasLargeGap A)
+lemma matrixUnitWordAction_spec (h_gap : l.HasLargeGap A)
     (hL : ∀ a : 𝔰.BesselIndex, |l a| ≤ L) {β : Bumps ε}
     (hβ : (smear l.dsCoeffSmooth.val) β = (l.dsGenerator : USign ε → ℂ))
     (w : List (𝔰.BesselIndex × 𝔰.BesselIndex)) :
-    let x := smearWordVector (p := p) l w
+    let x := matrixUnitWordAction (p := p) l w
     x ∈ l.dsAction.filtration ε l.dsGenerator w.length ∧
       ‖x‖ ≤ ((𝔰.r + 1) ^ 4 * (L + 𝔰.r + 1 + w.length)) ^ w.length ∧
       (smear l.dsCoeffSmooth.val) ((bumpDeriv.adTwist p.matrix⁻¹).word w β) =
@@ -94,7 +95,7 @@ lemma smearWordVector_spec (h_gap : l.HasLargeGap A)
   induction w with
   | nil => exact ⟨GlModule.self_mem_filtration, h_gap.norm_dsGenerator.le, hβ⟩
   | cons q w ih =>
-    let x := smearWordVector (p := p) l w
+    let x := matrixUnitWordAction (p := p) l w
     obtain ⟨x_mem, x_le, x_eq⟩ := ih
     -- Apply the conjugated matrix unit of the first letter of the word to `x`.
     let M : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ := p.matrix⁻¹.val * .single q.1 q.2 1 * p.matrix
@@ -162,7 +163,7 @@ lemma HCParam.HasLargeGap.norm_sq_eq_formalDegree_mul_integral (h_gap : l.HasLar
 /-- The kernel given by the discrete-series vector obtained from a word of matrix units. -/
 noncomputable def derivativeKernel (l : HCParam ε) (w : List (𝔰.BesselIndex × 𝔰.BesselIndex))
     (g : 𝔰.G₁) : ℂ :=
-  l.formalDegree * (smearWordVector (p := p) l w : USign ε → ℂ) (frameEquiv g)
+  l.formalDegree * (matrixUnitWordAction (p := p) l w : USign ε → ℂ) (frameEquiv g)
 
 omit [DecidableEq I] in
 /-- Let `l = 2λ` be a doubled Harish-Chandra parameter of large gap with entries bounded by `L`,
@@ -214,8 +215,8 @@ theorem derivativeKernel_spec (h_gap : l.HasLargeGap A)
   have X_nil : X [] = idem := funext fun g ↦ congrArg (_ * ·) (congrFun hβ (π g))
   have hX : derivativeKernel (p := p) l = X := by
     funext w g
-    obtain ⟨-, -, hw⟩ := smearWordVector_spec (p := p) h_gap hL hβ w
-    change _ * (smearWordVector (p := p) l w : USign ε → ℂ) (π g) =
+    obtain ⟨-, -, hw⟩ := matrixUnitWordAction_spec (p := p) h_gap hL hβ w
+    change _ * (matrixUnitWordAction (p := p) l w : USign ε → ℂ) (π g) =
       _ * smearCoeff (bump w) (π g)
     exact congrArg (fun f : USign ε → ℂ ↦ l.formalDegree * f (π g)) hw.symm
   dsimp only
@@ -225,9 +226,9 @@ theorem derivativeKernel_spec (h_gap : l.HasLargeGap A)
     exact integrable_convolve idem_int (bump_int w)
   · rw [X_nil, ← X_eq, ← idem_bdd.convolve_assoc idem_int (bump_int w),
       convolve_formalDegree_mul_dsCoeffInFrame_self h_gap]
-  · let x := smearWordVector (p := p) l w
+  · let x := matrixUnitWordAction (p := p) l w
     obtain ⟨-, x_le, x_eq : smearCoeff (bump w) = (x : USign ε → ℂ)⟩ :=
-      smearWordVector_spec (p := p) h_gap hL hβ w
+      matrixUnitWordAction_spec (p := p) h_gap hL hβ w
     have norm_sq : ‖x‖ ^ 2 = (∫ g : 𝔰.G₁, ‖X w g‖ ^ 2) / l.formalDegree := by
       rw [h_gap.norm_sq_eq_formalDegree_mul_integral, ← integral_comp_frameEquiv (J := 𝔰.J₁)]
       simp [X, π, x_eq, field, mul_pow, integral_const_mul]

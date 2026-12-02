@@ -2,8 +2,8 @@
 
 使い方：python3 -I study/tools/slice_report.py <版のデータのフォルダ> <名前空間> <主張に現れたら拾う定義（カンマ区切り）> <入口の宣言（カンマ区切り）> <出力の Markdown>
 例：python3 -I study/tools/slice_report.py study/data/grh New.TwistedLattice \
-      New.TwistedLattice.CovolumeLe,New.TwistedLattice.SignedIndexAtLe,New.TwistedLattice.volume \
-      New.star_inequality,New.Data.integral_forms_long_of_signedIndexAtLe,New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top \
+      New.TwistedLattice.CovolumeLe,New.Data.targetIndexNorm,New.TwistedLattice.volume \
+      New.star_inequality,New.Data.integral_forms_long_of_targetIndexNorm_le,New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top \
       study/data/grh/slice-twisted-lattice.md
 
 出すもの：

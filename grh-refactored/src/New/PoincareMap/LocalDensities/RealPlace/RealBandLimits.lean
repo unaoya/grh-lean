@@ -81,7 +81,7 @@ noncomputable def normalizedCellIntegral (p : ℕ → ℂˣ) : EuclideanSpace �
 list `p` of units. -/
 lemma IsCutBessel.continuous_normalizedCellIntegral (hF : IsCutBessel F rep ρ s b W f) :
     Continuous (normalizedCellIntegral F) := by
-  -- Near `p` all `c` are heads for one gauge `Γ`, so the integrand of `besselOrbitalIntegral` is
+  -- Near `p` all `c` are heads for one gauge `Γ`, so the integrand of `leftTranslateCorrelation` is
   -- supported in a fixed compact set, and it is jointly continuous.
   refine continuous_iff_continuousAt.2 fun p ↦ ?_
   let L := headGaugeRadius ρ p p 𝔰.ϱ
@@ -105,7 +105,7 @@ lemma IsCutBessel.continuous_normalizedCellIntegral (hF : IsCutBessel F rep ρ s
       simp)
     exact norm_cont.eventually_le_const p_lt
   have J_cont :
-      ContinuousOn (fun c ↦ besselOrbitalIntegral volume F
+      ContinuousOn (fun c ↦ leftTranslateCorrelation volume F
         (weylElem 𝔰.ϱ c * cellChart 𝔰 𝔰.ϱ (c 𝔰.ϱ)))
         {c | Γ.IsHead 𝔰.ϱ c} := by
     refine (PiLp.continuous_toLp ..).comp_continuousOn (continuousOn_pi.2 fun i ↦
@@ -117,7 +117,7 @@ lemma IsCutBessel.continuous_normalizedCellIntegral (hF : IsCutBessel F rep ρ s
       exact y_large
         (Γ.hasMatrixSize_of_ne_zero hF.isCut_complexData hc cellChart_mem_floorGroup hy hy')
     rcases h_zero with h | h <;> rw [h] <;> simp
-  -- `normalizedCellIntegral` is `besselOrbitalIntegral` times a continuous real factor.
+  -- `normalizedCellIntegral` is `leftTranslateCorrelation` times a continuous real factor.
   exact .smul (M := ℝ) (by fun_prop) (J_cont.continuousAt heads)
 
 /-- The compact group U(κ), embedded in G₁ by `embedH`, acts on the values of a cut Bessel function
@@ -152,7 +152,7 @@ lemma IsCutBessel.inner_normalizedCellIntegral_eq_of_last_entry [Nonempty I]
   -- Both sides have the same normalising factors and are double integrals.
   simp only [normalizedCellIntegral, normalizedOrbitalIntegral, hq, inner_smul_left_eq_smul,
     inner_smul_right_eq_smul, hσ, cellChart_mem_floorGroup,
-    inner_besselOrbitalIntegral _ hF.isCut_complexData F.continuous_toFun head_p head_q]
+    inner_leftTranslateCorrelation _ hF.isCut_complexData F.continuous_toFun head_p head_q]
   congr 2
   -- On the right-hand side, multiply both variables on the left by `k`, which commutes with the
   -- Weyl elements.
@@ -251,7 +251,7 @@ lemma IsCutBessel.descent_last_entry_of_norm_le_one [Nonempty I] (hF : IsCutBess
       prod_mul_distrib]
     grind [formConst, toReal_ne_zero, Shape.openCellConst, 𝔰.openCellConst_pos, pow_right_comm]
   -- Both sides are φ z times the constant times the integral.
-  simp [normalizedCellIntegral, inner_besselOrbitalIntegral _ hF.isCut_complexData
+  simp [normalizedCellIntegral, inner_leftTranslateCorrelation _ hF.isCut_complexData
     F.continuous_toFun head_p
       head_q, prod_smul_left, prod_smul_right,
     realFrameGram_cellChart norm_z, mul_left_comm _ (φ _), ← mul_assoc _ _ (integral ..),

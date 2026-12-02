@@ -1,6 +1,7 @@
 module
 
-public import Lib.Adelic.TraceFormula.LevelAlgebra
+public import New.AutomorphicForm.General.SphericalHeckeAction
+public import New.AutomorphicForm.General.SphericalHeckeAtSplitPlace
 public import New.AutomorphicForm.FormSpaces.PrincipalForms
 
 /-!
@@ -76,41 +77,14 @@ namespace Data
 
 variable {P : Parameters} (D : Data P) {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s)
 
-/-- The level `M` is the product of the two primes `D.levelPrime 0` and `D.levelPrime 1`, and the
-places `D.chosenPlace x` are the chosen places of `D.E` above them. The Hecke operators are read at
-the finite places `w` that are split (`star w ≠ w`, where `star w` is the complex conjugate) and are
-neither a chosen place nor the conjugate of one. In this file, "not above `M`" and "away from `M`"
-refer to the places that are neither chosen nor conjugate to a chosen one. -/
-structure IsSplitOffLevel (w : FinPlace D.E) : Prop where
-  /-- The place `w` differs from its conjugate. -/
-  isSplit : w.IsSplit
-  /-- The place `w` is neither a chosen place nor the conjugate of one. -/
-  notMem_conjClosure : w ∉ (Set.range D.chosenPlace).conjClosure
-
-/-- If the place `w` is split and neither it nor its conjugate is a chosen place above the level
-`M`, then the same holds of the conjugate `star w`. -/
-protected lemma IsSplitOffLevel.star {D : Data P} {w : FinPlace D.E}
-    (hw : D.IsSplitOffLevel w) : D.IsSplitOffLevel (star w) where
-  isSplit h_eq := hw.isSplit (star_injective h_eq)
-  notMem_conjClosure h_mem := hw.notMem_conjClosure <| by
-    simpa only [Set.mem_union, Set.mem_preimage, star_star, or_comm] using h_mem
+/-- A split place of `D.E` away from the chosen places and their conjugates. -/
+abbrev IsSplitOffLevel (w : FinPlace D.E) : Prop :=
+  New.IsSplitOffLevel (Set.range D.chosenPlace) w
 
 /-- The group `G^M` of the elements of the finite adelic unitary group `G_f` that have component
 `1` at the chosen places above `M`. -/
 abbrev offLevelGroup : Subgroup (Gf D.E D.RowIndex) :=
   trivialOn D.RowIndex (Set.range D.chosenPlace)
-
-/-- If `w` is split and neither it nor its conjugate is a chosen place above the level `M`, the
-embedding `ofSplitPlace` of `GL(E_w)` in the finite adelic unitary group `G_f`, at the places `w`
-and `star w`, has its image in the group `G^M = D.offLevelGroup` of the elements that are `1` at
-every chosen place. -/
-lemma IsSplitOffLevel.ofSplitPlace_mem {D : Data P} {w : FinPlace D.E} (hw : D.IsSplitOffLevel w)
-    (g : GL D.RowIndex (LocField w)) : ofSplitPlace hw.isSplit g ∈ D.offLevelGroup := by
-  obtain ⟨hw_off, hw_star_off⟩ : w ∉ Set.range D.chosenPlace ∧ star w ∉ Set.range
-    D.chosenPlace := by
-    simpa only [Set.mem_union, Set.mem_preimage, not_or] using hw.notMem_conjClosure
-  exact mem_trivialOn.2 fun u hu ↦ atPlace_ofSplitPlace_of_ne hw.isSplit g
-    (ne_of_mem_of_not_mem hu hw_off) fun h_eq ↦ hw_star_off (by simpa [← h_eq] using hu)
 
 /-- If `w` is split and not above `M`, the forms of principal level are spherical at `w`, that is,
 fixed by the part of `K₀` supported at `w` and its conjugate. -/
@@ -130,8 +104,8 @@ lemma heckeSplit_mem_principalForm {w : FinPlace D.E} (hw : D.IsSplitOffLevel w)
 split place `w` such that neither it nor its conjugate is a chosen place above the level `M`. -/
 def principalHeckeSplit {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) (i : ℕ) :
     End ℂ (D.PrincipalForm V) :=
-  (heckeSplit (V.formRep (typeKernel D.paramW s)) hw.isSplit i).restrict
-    fun _ hy ↦ D.heckeSplit_mem_principalForm V hw i hy
+  heckeSplitAtLevel (V.formRep (typeKernel D.paramW s)) D.chosenLevel
+    levelOf_le_stdLevel (maxCompactAt_le_levelOf hw.notMem_conjClosure) hw.isSplit i
 
 /-- The value of the restricted split Hecke operator is the value of `heckeSplit`
 on the ambient form. -/
@@ -144,7 +118,7 @@ lemma coe_principalHeckeSplit_apply {w : FinPlace D.E} (hw : D.IsSplitOffLevel w
 `G^M = D.offLevelGroup` that keep the vectors fixed by the principal level `J_M = D.chosenLevel` in
 every representation of `G_f`. -/
 def sphericalAlgebra : Subalgebra ℂ ℂ[D.offLevelGroup] :=
-  (universalLevelAlgebra D.chosenLevel).comap (mapDomainAlgHom ℂ ℂ D.offLevelGroup.subtype)
+  sphericalAlgebraAtLevel D.offLevelGroup D.chosenLevel
 
 /-- An element is spherical when its image under the inclusion of the off-level group preserves
 the chosen level in every representation. -/
@@ -166,10 +140,7 @@ with the given rows and weight. -/
 def sphericalHeckeAction : D.sphericalAlgebra →ₐ[ℂ]
     (∀ {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s), End ℂ (D.PrincipalForm V)) :=
   AlgHom.pi fun s ↦ AlgHom.pi fun V ↦
-    (levelAction (V.formRep (typeKernel D.paramW s)) D.chosenLevel).comp
-      (((mapDomainAlgHom ℂ ℂ D.offLevelGroup.subtype).comp D.sphericalAlgebra.val).codRestrict
-        (levelAlgebra (V.formRep (typeKernel D.paramW s)) D.chosenLevel)
-        (fun a ↦ universalLevelAlgebra_le _ _ (D.mem_sphericalAlgebra.1 a.2)))
+    sphericalHeckeActionOn D.offLevelGroup D.chosenLevel (V.formRep (typeKernel D.paramW s))
 
 /-- The Hecke algebra away from the level is the image of the spherical group-ring action. -/
 def heckeAlgebra : Subalgebra ℂ
@@ -215,9 +186,7 @@ above the level `M`, and let `G^M = D.offLevelGroup` be the elements of the fini
 group `G_f` that are `1` at the chosen places. One element `a ∈ ℂ[G^M]` acts as the Hecke operator
 `T_{w,i}` in every representation `ρ` of `G_f`, on any complex vector space `W`. -/
 noncomputable def splitHeckeElement {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) (i : ℕ) : ℂ[D.offLevelGroup] :=
-  let ι : GL D.RowIndex (LocField w) →* D.offLevelGroup :=
-    (ofSplitPlace hw.isSplit).codRestrict D.offLevelGroup hw.ofSplitPlace_mem
-  heckeGL ((leftRegular ℂ D.offLevelGroup).comp ι) i 1
+  New.splitHeckeElement D.RowIndex hw i
 
 /-- The split Hecke element acts by the split Hecke operator in every representation. -/
 lemma splitHeckeElement_spec {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) (i : ℕ) :
@@ -225,14 +194,7 @@ lemma splitHeckeElement_spec {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) (i : 
     ∀ (W : Type) [AddCommGroup W] [Module ℂ W]
       (ρ : Representation ℂ (Gf D.E D.RowIndex) W),
       ρ.asAlgebraHom (mapDomain D.offLevelGroup.subtype a) = heckeSplit ρ hw.isSplit i := by
-  -- Apply the operator of the regular representation of `G^M` to `1`.
-  let ι : GL D.RowIndex (LocField w) →* D.offLevelGroup :=
-    (ofSplitPlace hw.isSplit).codRestrict D.offLevelGroup hw.ofSplitPlace_mem
-  dsimp only [splitHeckeElement]
-  refine fun M _ _ ρ ↦ LinearMap.ext fun y ↦ ?_
-  rw [asAlgebraHom_mapDomain]
-  -- Both sides are the sum of `ρ (ofSplitPlace g) y` over the cosets `g K_w` in the double coset.
-  simp [heckeSplit, heckeGL, heckeFun_eq_sum_toFinset, one_def]
+  exact fun _ _ _ ρ ↦ New.splitHeckeElement_spec ρ hw i
 
 /-- Let `w` be a split place of `D.E` such that neither `w` nor its conjugate is a chosen place
 above the level `M`, and let `T_{w,i}` be the Hecke operator of the double coset of

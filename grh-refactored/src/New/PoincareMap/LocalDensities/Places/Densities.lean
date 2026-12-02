@@ -31,7 +31,7 @@ Notions from other files:
 * `New.Floors.PlaceData.IsCut`, `New.Floors.PlaceData.floorForm`,
   `New.Floors.PlaceData.formIntegrandL1Norm`, `New.Floors.PlaceData.formMajorant`: the forms and
   their majorants.
-* `New.Floors.Gauge.inner_besselOrbitalIntegral`: the product of two orbital integrals as a double
+* `New.Floors.Gauge.inner_leftTranslateCorrelation`: the product of two orbital integrals as a double
   integral.
 * `New.Floors.Gauge.isPairingKernel_frameCorrelation`: the rules for correlations.
 * `New.Floors.PlaceData.floorForm_zero_eq_integral`: the mass: the form of floor 0 is the integral
@@ -119,12 +119,12 @@ def PlaceData.formIntegrandL1Norm (ω : T.G → ℂ) : ℝ≥0∞ :=
   ∫⁻ g : T.G, ‖F.formIntegrand j p q W x ω g‖ₑ ∂F.partialGroupMeasure 0 j
 
 /-- The majorant of the form at the position `x`: the integral against
-𝗆_j = `F.partialGroupMeasure 0 j` of the product of two factors `F.pivotL1Norm j`, one for each
+𝗆_j = `F.partialGroupMeasure 0 j` of the product of two factors `F.floorCorrelationL1Norm j`, one for each
 kernel, each the integral over floor j of the modulus of the partial correlation from floor j + 1
 on. -/
 def PlaceData.formMajorant : ℝ≥0∞ :=
-  ∫⁻ g : T.G, F.pivotL1Norm j (frameCorrelation W 1) g (g * x) *
-    F.pivotL1Norm j (frameCorrelation W (weylRatio j p q)) ((weylElem j p)⁻¹ * g)
+  ∫⁻ g : T.G, F.floorCorrelationL1Norm j (frameCorrelation W 1) g (g * x) *
+    F.floorCorrelationL1Norm j (frameCorrelation W (weylRatio j p q)) ((weylElem j p)⁻¹ * g)
       ((weylElem j p)⁻¹ * g * x) ∂F.partialGroupMeasure 0 j
 
 /-- The product of the second moments `F.weightedSquareIntegral` of the two correlations at `x`,
@@ -146,20 +146,21 @@ structure PlaceData.IsActive (y : T.G) : Prop where
   /-- The point `w_q⁻¹ y x` is near at `j`. -/
   isNear_right : F.IsNear j ((weylElem j q)⁻¹ * (y * x))
 
-/-- At the position `x`, every active point `y` has a frame vector e_a with `j ≤ a` whose depth
-`F.depth a y x` is at least `D`. -/
-def PlaceData.HasDeepVector (D : ℝ≥0∞) : Prop :=
-  ∀ y : T.G, F.IsActive j p q W x y → ∃ a : Fin 𝔰.ϱ, j ≤ a ∧ D ≤ F.depth a y x
+/-- At the position `x`, every active point `y` has a frame vector `e_a` with `j ≤ a` for which
+the inverse volume of stable products is at least `D`.
+The name `HasDeepVector` identified such a vector by the small volume of its stable products. -/
+def PlaceData.HasInverseVolumeLowerBound (D : ℝ≥0∞) : Prop :=
+  ∀ y : T.G, F.IsActive j p q W x y → ∃ a : Fin 𝔰.ϱ, j ≤ a ∧ D ≤ F.invStableProductVolume a y x
 
 variable {j p q W x}
 
 /-- Every active point `y` at the position `x` has a frame vector e_a with `j ≤ a` of depth at least
 `σ⁻¹` if and only if it has such a vector whose set of products `F.stableProducts a y x` has volume
 at most `σ`. -/
-lemma PlaceData.hasDeepVector_inv_iff {σ : ℝ≥0∞} : F.HasDeepVector j p q W x σ⁻¹ ↔
+lemma PlaceData.hasInverseVolumeLowerBound_inv_iff {σ : ℝ≥0∞} : F.HasInverseVolumeLowerBound j p q W x σ⁻¹ ↔
     ∀ y : T.G, F.IsActive j p q W x y →
       ∃ a : Fin 𝔰.ϱ, j ≤ a ∧ volume (F.stableProducts a y x) ≤ σ := by
-  simp only [HasDeepVector, le_depth_iff, inv_inv]
+  simp only [HasInverseVolumeLowerBound, le_invStableProductVolume_iff, inv_inv]
 
 omit [TopologicalSpace A] [MeasureSpace A] [Place A] [IsHermitianUnit T.splitGram] in
 /-- For b ≤ ϱ, let x be in both R^(b+1) = `partialUnitriangularGroup (b + 1)` and G^(b) =
@@ -238,7 +239,7 @@ theorem PlaceData.IsCut.formIntegrandL1Norm_le_formMajorant {W : T.G → Euclide
   have hW_meas : StronglyMeasurable W := hW.stronglyMeasurable
   rw [formIntegrandL1Norm, formMajorant]
   refine lintegral_mono fun g : T.G ↦ ?_
-  -- The integrands of the two factors `pivotL1Norm` in `formMajorant`.
+  -- The integrands of the two factors `floorCorrelationL1Norm` in `formMajorant`.
   let plain (σ : T.G) : ℝ≥0∞ :=
     ‖F.partialCorrelation (j + 1) (frameCorrelation W 1) (σ * g) (σ * (g * x))‖ₑ
   let twisted (τ : T.G) : ℝ≥0∞ :=
@@ -263,9 +264,9 @@ theorem PlaceData.IsCut.formIntegrandL1Norm_le_formMajorant {W : T.G → Euclide
       lintegral_congr fun σ ↦ lintegral_const_mul' _ _ enorm_ne_top
     _ = (∫⁻ σ : T.G, plain σ ∂F.floorMeasure j) * ∫⁻ τ : T.G, twisted τ ∂F.floorMeasure j :=
       lintegral_mul_const _ h_plain_meas
-    _ = F.pivotL1Norm j (frameCorrelation W 1) g (g * x) *
-        F.pivotL1Norm j (frameCorrelation W (weylRatio j p q)) ((weylElem j p)⁻¹ * g)
-          ((weylElem j p)⁻¹ * g * x) := by rw [pivotL1Norm, pivotL1Norm]
+    _ = F.floorCorrelationL1Norm j (frameCorrelation W 1) g (g * x) *
+        F.floorCorrelationL1Norm j (frameCorrelation W (weylRatio j p q)) ((weylElem j p)⁻¹ * g)
+          ((weylElem j p)⁻¹ * g * x) := by rw [floorCorrelationL1Norm, floorCorrelationL1Norm]
 
 /-- Compact support of the orbital integrals, with a bound. Let W be a cut Bessel function, p a head
 of length ϱ for the gauge Γ, with Weyl element w_p = `weylElem 𝔰.ϱ p`, and x in
@@ -293,17 +294,17 @@ theorem Gauge.hasMatrixSize_of_ne_zero {p : ℕ → Aˣ} {W : T.G → EuclideanS
 a gauge for the place datum F and μ a Haar measure. Let W be a continuous cut Bessel function, that
 is a Bessel function that vanishes off the 𝖴-translates of the box of F. Let p and q be heads of
 length ϱ for Γ, with Weyl elements w_p = `weylElem 𝔰.ϱ p` and w_q, and let x be in the subgroup
-G^(ϱ) = `floorGroup 𝔰.ϱ`. Write J(γ) = ∫ W(y) ⊗ W(γ⁻¹y)^* dμ(y) for `besselOrbitalIntegral μ W γ`.
+G^(ϱ) = `floorGroup 𝔰.ϱ`. Write J(γ) = ∫ W(y) ⊗ W(γ⁻¹y)^* dμ(y) for `leftTranslateCorrelation μ W γ`.
 Then ⟨J(w_p x), J(w_q x)⟩ is the μ×μ-integral over (y, y') of ⟨Wy, Wy'⟩ times the conjugate of
 ⟨W((w_p x)⁻¹y), W((w_q x)⁻¹y')⟩. -/
-theorem Gauge.inner_besselOrbitalIntegral {p q : ℕ → Aˣ} {W : T.G → EuclideanSpace ℂ I} {x : T.G}
+theorem Gauge.inner_leftTranslateCorrelation {p q : ℕ → Aˣ} {W : T.G → EuclideanSpace ℂ I} {x : T.G}
     (Γ : Gauge F) (hk : F.IsCut W) {μ : Measure T.G} [IsHaarMeasure μ] (hW : Continuous W)
     (hp : Γ.IsHead 𝔰.ϱ p) (hq : Γ.IsHead 𝔰.ϱ q) (hx_top : x ∈ floorGroup 𝔰.ϱ) :
-    ⟪besselOrbitalIntegral μ W (weylElem 𝔰.ϱ p * x),
-      besselOrbitalIntegral μ W (weylElem 𝔰.ϱ q * x)⟫_ℂ =
+    ⟪leftTranslateCorrelation μ W (weylElem 𝔰.ϱ p * x),
+      leftTranslateCorrelation μ W (weylElem 𝔰.ϱ q * x)⟫_ℂ =
       ∫ z : T.G × T.G, ⟪W z.1, W z.2⟫_ℂ *
         conj ⟪W ((weylElem 𝔰.ϱ p * x)⁻¹ * z.1), W ((weylElem 𝔰.ϱ q * x)⁻¹ * z.2)⟫_ℂ ∂μ.prod μ := by
-  -- The coordinate `i` of `besselOrbitalIntegral μ W (weylElem 𝔰.ϱ r * x)` is the integral of
+  -- The coordinate `i` of `leftTranslateCorrelation μ W (weylElem 𝔰.ϱ r * x)` is the integral of
   -- `f r i`.
   let f (r : ℕ → Aˣ) (i : I × I) (y : T.G) : ℂ :=
     W y i.1 * conj (W ((weylElem 𝔰.ϱ r * x)⁻¹ * y) i.2)
@@ -322,10 +323,10 @@ theorem Gauge.inner_besselOrbitalIntegral {p q : ℕ → Aˣ} {W : T.G → Eucli
   have h_integrable_prod (i : I × I) :
       Integrable (fun z : T.G × T.G ↦ conj (f p i z.1) * f q i z.2) (μ.prod μ) :=
     (Complex.conjCLE.integrable_comp_iff.2 (h_integrable hp i)).mul_prod (h_integrable hq i)
-  calc ⟪besselOrbitalIntegral μ W (weylElem 𝔰.ϱ p * x),
-         besselOrbitalIntegral μ W (weylElem 𝔰.ϱ q * x)⟫_ℂ
+  calc ⟪leftTranslateCorrelation μ W (weylElem 𝔰.ϱ p * x),
+         leftTranslateCorrelation μ W (weylElem 𝔰.ϱ q * x)⟫_ℂ
     _ = ∑ i : I × I, conj (∫ y : T.G, f p i y ∂μ) * ∫ y : T.G, f q i y ∂μ := by
-      simp only [PiLp.inner_apply, inner_apply', besselOrbitalIntegral, f]
+      simp only [PiLp.inner_apply, inner_apply', leftTranslateCorrelation, f]
     _ = ∑ i : I × I, ∫ z : T.G × T.G, conj (f p i z.1) * f q i z.2 ∂μ.prod μ := by
       simp only [← integral_conj, ← integral_prod_mul]
     _ = ∫ z : T.G × T.G, ∑ i : I × I, conj (f p i z.1) * f q i z.2 ∂μ.prod μ :=
@@ -570,8 +571,8 @@ lemma PlaceData.integrable_and_integral_succ_eq_mul_floorForm {W : T.G → Eucli
     refine lintegral_mono fun x ↦ lintegral_mono fun g ↦ ?_
     simp only [formTerm, enorm_mul]
     grw [hχ_le]
-    -- The remaining double integral over floor `b` splits into the two factors `pivotL1Norm`.
-    simp only [one_mul, pivotL1Norm, partialCorrelationProduct, enorm_mul, enorm_conj,
+    -- The remaining double integral over floor `b` splits into the two factors `floorCorrelationL1Norm`.
+    simp only [one_mul, floorCorrelationL1Norm, partialCorrelationProduct, enorm_mul, enorm_conj,
       _root_.mul_inv_rev,
       inv_inv, mul_assoc, inv_mul_cancel_left]
     exact (lintegral_lintegral_mul (by fun_prop) (by fun_prop)).le

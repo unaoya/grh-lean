@@ -4,6 +4,7 @@ public import Lib.Adelic.TraceFormula.FibreIntegral
 public import Lib.General.LinearAlgebra.Eigenvalues
 public import Lib.General.LinearAlgebra.SmithAlgorithm
 public import Lib.Adelic.Adeles.AdelicPairSplitCore
+public import Lib.Adelic.Unitary.IntegralPermutationMatrices
 
 /-!
 # Coprime factors

@@ -1,11 +1,12 @@
 module
 
+public import New.YoungDiagram.FiniteGL.Labels
 public import Lib.GaloisRep.LocalGlobal.LabelCompatibility
 public import Lib.GaloisRep.Main.DivisibleSelmerModules
 public import New.GoodTwists.LiftRepresentations.MainSummandWeights
 public import New.GoodTwists.LiftRepresentations.LevelAndWeights
 public import New.ThetaLift.DescentPair.FalseLifts
-public import Lib.LocalGL.Shintani.LabelCharacters
+public import Lib.General.FiniteGL.Shintani.LabelCharacters
 public import New.ThetaLift.DescentPair.AuxiliaryPair
 public import New.Setting.CyclotomicPlaceOrder
 public import New.AutomorphicForm.Levels.ChosenLevelPlaces

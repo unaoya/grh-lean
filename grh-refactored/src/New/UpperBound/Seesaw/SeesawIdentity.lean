@@ -290,7 +290,7 @@ when it gives the identity with a chain datum for every tame character. -/
 def IsSeesawScale {P : Parameters} {D : Data P}
     (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ)
     (g : GInf D.E (D.signsY 0)) (scale : ℂˣ) : Prop :=
-  ∀ ϑ : D.TameChar, ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ ∧
+  ∀ ϑ : D.TameChar, ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ D.seesawChainCoeffBound ∧
     ∀ φ : D.RamifiedSourceForm,
       lowerChain ϑ (D.poincareAt g t φ) = (scale : ℂ) • compositeLift ϑ Ψ φ
 
@@ -360,8 +360,7 @@ theorem seesaw_identity {P : Parameters} {D : Data P}
   let u := normUnit (c₀ * D.gluedVacuumScale / (D.residueMatrixCardBound ^ (2 * D.m) : ℕ))
   refine ⟨u⁻¹, fun ϑ ↦ ?_⟩
   have h_rescaled : IsAdmissibleCombination D.gluedVacuum (admissibleTranslations ϑ.normQ)
-      ϑ.normQ 1 (ϑ.Q = ∅) ((D.residueMatrixCardBound ^ (2 * D.m) : ℕ) * D.residueMatrixCardBound ^
-        (2 * D.ϱ + 2))
+      ϑ.normQ 1 (ϑ.Q = ∅) D.seesawChainCoeffBound
       ((u : ℂ) • c₀ • seesawDatum ϑ (cuts ϑ)) :=
     (D.gluedVacuumScale_seesawDatum_spec ϑ (cuts ϑ) (h_cuts ϑ)).normUnit_smul c₀
       (by simp [residueMatrixCardBound, NeZero.ne D.M])
@@ -372,12 +371,6 @@ theorem seesaw_identity {P : Parameters} {D : Data P}
       (v' := D.gluedVacuum) fun x hx ↦ by
         obtain ⟨hx', h_eq⟩ := D.restrictTranslation_spec hx
         exact ⟨1, .one, D.restrictTranslation ϑ.normQ x, hx', by simp only [one_smul, gluedVacuum, h_eq]⟩
-  have h_size : (↑(D.residueMatrixCardBound ^ (2 * D.m)) * D.residueMatrixCardBound ^ (2 * D.ϱ + 2) : ℝ) =
-      D.M ^ (3 * D.f * D.m * D.n D.m ^ 2) := by
-    rw [residueMatrixCardBound, ← D.m_eq_two_mul_varrho_add_two]
-    push_cast
-    ring
-  rw [h_size] at h_adm
   refine ⟨Ψ, ⟨h_adm, fun b hb ↦ ?_⟩, fun φ ↦ ?_⟩
   · simp only [← h_glued, _root_.map_smul, isInvariant_seesawDatum ϑ (cuts ϑ) (h_cuts ϑ) b hb]
   have h_scaled : lowerChain ϑ ((u : ℂ) • D.poincareAt g t φ) = compositeLift ϑ Ψ φ := by

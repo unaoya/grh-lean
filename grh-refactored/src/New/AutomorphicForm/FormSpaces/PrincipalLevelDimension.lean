@@ -4,7 +4,7 @@ public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
 public import Lib.SiegelWeil.Mass
 public import New.AutomorphicForm.FormSpaces.PrincipalForms
 public import New.AutomorphicForm.Levels.ChosenLevel
-public import New.YoungDiagram.RegularParameters.WeightsOfRegularParameters
+public import New.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
 public import New.YoungDiagram.TargetParameter
 
 /-!

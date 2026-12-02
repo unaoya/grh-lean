@@ -1,6 +1,6 @@
 ## grh-snapshot：② が使う L 値・保型形式の Lib の定理
 
-根 `Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`。閉包の New の宣言が直接使う、`Lib.SiegelWeil`・`Lib.ClassField.HeckeL`・`Lib.DiscreteSeries`・`Lib.Adelic.AutomorphicForms`・`Lib.Weil.CompactLift.RallisFormula` の定理：46。閉包の大きい順。
+根 `Data.CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq`。閉包の New の宣言が直接使う、`Lib.SiegelWeil`・`Lib.ClassField.HeckeL`・`Lib.DiscreteSeries`・`Lib.Adelic.AutomorphicForms`・`Lib.Weil.CompactLift.RallisFormula` の定理：46。閉包の大きい順。
 
 | Lib の定理 | モジュール | 閉包 | 使う New の宣言 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
@@ -29,11 +29,11 @@
 | `Space.IsAutomorphic.rat_mul` | Adelic.AutomorphicForms.Basic | 119 | `pairLift_eq_smul_thetaLiftOfOne` |  |
 | `IsJointHarmonic.exists_eq_smul_of_row_weight` | DiscreteSeries.Theta.FockJointHarmonics | 112 | `lowestKType_eq_staircaseWeight` | Let `Φ` be a joint harmonic for `T`, `l`, `l'`: a nonzero polynomial, with `l` and `l'` matching, that is `K`-highest for the row and column actions with the weights of the two lowest `K`-types, and termwise harmonic for `T` and `T.swap`. |
 | `LevelPlaces.isOfFinOrder_level_char` | Adelic.AutomorphicForms.LevelForms | 108 | `conjKernel_equivariant`、`vectorKernel_equivariant` | The character `χ` of the finite group `H`, read on the level, has values of finite order. |
-| `IsHeckeOfType.norm_heckeCoeff_le` | ClassField.HeckeL.ContinuationAtOne | 95 | `pairLiftLogConstant_spec` |  |
+| `IsHeckeOfType.norm_heckeCoeff_le` | ClassField.HeckeL.ContinuationAtOne | 95 | `pairLiftLogError_spec` |  |
 | `IsMatch.exists_isJointHarmonic` | DiscreteSeries.Theta.LocalCorrespondence | 86 | `lowestKType_eq_staircaseWeight` | If the parameters `l = 2λ`, `l' = 2λ'` match, there is a joint harmonic. |
 | `IsJointHarmonic.isJointHighest` | DiscreteSeries.OscillatorActions.FockDualPair | 40 | `lowestKType_eq_staircaseWeight` |  |
 | `FockDualPair.IsJointHighest.isKHighest_cols` | DiscreteSeries.OscillatorActions.FockDualPair | 32 | `lowestKType_eq_staircaseWeight` |  |
-| `eulerProd_ne_zero_and_abs_log_norm_le` | ClassField.HeckeL.EulerProduct | 22 | `pairLiftLogConstant_spec` | If `‖a v‖ ≤ 1` for all `v` and `s ≥ σ ≥ 2` are real, the Euler product with coefficients `a` is nonzero at `s`, and the logarithm of its modulus has absolute value at most `2 * [K : ℚ] * 2 ^ (2 - σ)`. |
+| `eulerProd_ne_zero_and_abs_log_norm_le` | ClassField.HeckeL.EulerProduct | 22 | `pairLiftLogError_spec` | If `‖a v‖ ≤ 1` for all `v` and `s ≥ σ ≥ 2` are real, the Euler product with coefficients `a` is nonzero at `s`, and the logarithm of its modulus has absolute value at most `2 * [K : ℚ] * 2 ^ (2 - σ)`. |
 | `eulerProd_erase` | ClassField.HeckeL.EulerProduct | 21 | `eulerProd_indicator_placeSign` | For `‖a v‖ ≤ 1`, a finite set `Q` of primes and `P s = ∏ w ∈ Q, (1 - a w * q_w ^ (-s))`: `P` is analytic at the real point `1`, `P 1 ≠ 0`, and for real `s > 1` setting the coefficients at `Q` to zero multiplies the Euler product by `P s`. |
 | `eulerProd_eq_exp_neg_tsum_log_of_norm_le_one` | ClassField.HeckeL.EulerProduct | 18 | `eulerProd_placeSign_ne_zero` | For `‖a v‖ ≤ 1` and real `s > 1`, `New.eulerProd a s` is the exponential of minus the sum of the logarithms of the Euler factors `1 - a v * q ^ (-s)`. |
 | `IsHCParam.lowestKType_eq` | Adelic.AutomorphicForms.SmoothAlgebraicForms | 16 | `isJointHighest_productOfMinors` | Let `κ` give column multiplicities at each place w (κ_w(h) columns of height h) and let `e` give an integer e_w at each w, and suppose l is twice the Harish-Chandra parameter of the weight (κ, e). |

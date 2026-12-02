@@ -88,6 +88,10 @@ lemma doubleLiftEvalY_of_eq (i : ℕ) (hi : D.ϱ = i) :
 The former name `residueMatrixCount` referred to counting matrices after reduction modulo the level. -/
 def residueMatrixCardBound : ℕ := D.M ^ (D.f * D.n D.m ^ 2)
 
+/-- The coefficient bound from rescaling the seesaw combination to denominator one. -/
+def seesawChainCoeffBound (D : Data P) : ℝ :=
+  (D.residueMatrixCardBound ^ (2 * D.m) : ℕ) * D.residueMatrixCardBound ^ (2 * D.ϱ + 2)
+
 /-- The finite evaluation `New.Data.doubleLiftEvalY` of pair i on the data of lifts 2i+1 and 2i+2,
 moved by (y_{2i}, y_{2i+1}) and (y_{2i+1}, y_{2i+2}) as in `New.Data.translatedPointDatumY`. -/
 def evaluatedDatum (ϑ : D.TameChar) y (i : ℕ) :=

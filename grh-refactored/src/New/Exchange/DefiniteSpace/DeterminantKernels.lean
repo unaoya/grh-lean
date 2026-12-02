@@ -4,7 +4,7 @@ public import Lib.Adelic.AutomorphicForms.LevelForms
 public import Lib.Adelic.Reduction.DefiniteClassSums
 public import Lib.GLn.SchurModule.Polarisation
 public import New.Exchange.ExchangeIdentity
-public import New.YoungDiagram.DeterminantProducts.TwoSidedSubstitution
+public import New.YoungDiagram.General.DeterminantProducts.TwoSidedSubstitution
 public import New.Exchange.DefiniteSpace.ModifiedKernelDecay -- shake: keep
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import New.Exchange.MatchedFunctions.MatchingPartners

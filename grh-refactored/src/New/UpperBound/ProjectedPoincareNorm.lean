@@ -57,7 +57,7 @@ lemma normSqAt_projectedPoincare_le (s : D.chosenGL) (σ : ℂ ≃+* ℂ) {φ : 
         2 * (∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p) + B + D.compositeLiftLogError +
         log D.projectedPoincareClassFactor) := by
   obtain ⟨Ψ, hΨ, h_seesaw⟩ : ∃ Ψ : D.Translations →₀ ℂ,
-      IsChainDatum (1 : D.MFoldTwist).toTameChar Ψ ∧ ∀ φ : D.RamifiedSourceForm,
+      IsChainDatum (1 : D.MFoldTwist).toTameChar Ψ D.seesawChainCoeffBound ∧ ∀ φ : D.RamifiedSourceForm,
         D.lowerChain .one (D.poincareAt g₀ t₀ (D.scaledInclusion scale φ)) = compositeLift .one Ψ φ :=
     D.exists_lowerChain_poincare_eq scale h_scale .one
   set β : ℝ := D.mainAmount - D.m * D.totalRemainder +

@@ -2,7 +2,7 @@ module
 
 public import Lib.ClassField.Places.KummerCyclicClasses
 public import Lib.ClassField.Places.Ideles
-public import Lib.GaloisRep.Hilbert90.UnitaryGroups
+public import Lib.Adelic.FiniteAdeles.Hilbert90
 
 /-!
 # Characters of U(1) of a CM field: existence, weights and conjugates

@@ -103,13 +103,13 @@ theorem sum_secondMoment_le [S.HasLevelAndSizeBounds] {V : Type*} [NormedAddComm
       ← le_div_iff₀' (by positivity)] at h_le
     rw [sum_subgroup_filter _ (· ∈ S.vectorFixer w d)]
     simpa only [mass, mem_fixer_insert hw] using h_le
-  have h_other : ∑ s : S.fixer places vectors with ¬S.IsOpenElement s.1, β s.1 ≤
+  have h_other : ∑ s : S.fixer places vectors with ¬S.HasNonzeroLeadingFrameMinorsAtSomePlace s.1, β s.1 ≤
       (S.b ^ 4)⁻¹ * mass places vectors := by
     rw [mass_eq] at h_stab ⊢
-    exact sum_not_isOpenElement_le h_nonneg h_posType h_stab
-  have h_open : ∑ s : S.fixer places vectors with S.IsOpenElement s.1, β s.1 ≤
+    exact sum_outsideOpenCell_le h_nonneg h_posType h_stab
+  have h_open : ∑ s : S.fixer places vectors with S.HasNonzeroLeadingFrameMinorsAtSomePlace s.1, β s.1 ≤
       (1 + 4 / S.b ^ 4) * (stabFactor⁻¹ ^ #places * S.mainSecondMoment) := by
-    refine le_trans (le_of_eq ?_) (secondMoment_fixer_isOpenElement_le h_bessel_bounds places vectors)
+    refine le_trans (le_of_eq ?_) (secondMoment_fixer_openCell_le h_bessel_bounds places vectors)
     rw [sum_subgroup_filter, secondMoment_eq_sum_secondMoment_singleton]
     congr!
   have h_split : mass places vectors ≤

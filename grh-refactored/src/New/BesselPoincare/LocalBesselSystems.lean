@@ -1,11 +1,12 @@
 module
 
+public import New.YoungDiagram.Indices.IndexCounts
 public import New.PoincareMap.Data.BesselLocalBounds
 public import Lib.DiscreteSeries.Character.FormalDegree -- shake: keep
 public import New.YoungDiagram.SteepNumbering
-public import New.YoungDiagram.LiftIndicesAndLabels
+public import New.YoungDiagram.Indices.RowIndices
 public import New.NumberTheory.Fields.SplitLevel.Residues
-public import New.YoungDiagram.LiftRanks
+public import New.YoungDiagram.Indices.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
 public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
 public import New.ThetaLift.UpperRow.ColumnLiftData
@@ -14,7 +15,7 @@ public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
 public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
-public import New.YoungDiagram.Weights
+public import New.YoungDiagram.Weights.Weights
 public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
 public import New.AutomorphicForm.Spaces.GradedLattices
 public import Lib.Weil.Periods.Grading
@@ -84,8 +85,6 @@ open MeasureTheory Matrix Finset Fintype Filling BesselSeriesData RealPlace Disc
   MatrixOrder ConjAct
 
 variable {P : Parameters} (D : Data P)
-
-lemma card_X₀ : Fintype.card (D.X 0) = D.k := by grind [card_X, n]
 
 /-- An orthonormal frame with the signs of `Y₀`, using the order of its initial indices. -/
 noncomputable instance unitarySignFrameY : UnitarySignFrame D.shape (D.signsY 0 ·) :=

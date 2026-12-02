@@ -1,10 +1,10 @@
 module
 
 public import Lib.General.Algebra.FockPolynomialOperations
-public import Lib.Adelic.Hecke.MatrixWeightsAndSubstitutions
+public import Lib.General.LinearAlgebra.MatrixWeightsAndSubstitutions
 public import Lib.Base
 public import Lib.General.Algebra.PolynomialOperators
-public import Lib.Adelic.Hecke.WeightsAndPolynomials
+public import Lib.General.LinearAlgebra.WeightsAndPolynomials
 
 /-!
 # Schur modules: semi-invariants, minors, Fock pairing, Schur and Gram matrices

@@ -63,14 +63,14 @@ lemma two_mul_count_exponent_le {n f l : ℕ} (hn : 0 < n) (hl : l ≤ n ^ 3) :
 
 variable (S) in
 /-- The terms `γ` and `γ'` from the class `c'` to the class `c` both have the label `t`
-(`S.IsNearTermAt`), and their common lattice `S.pairLattice c c' γ γ'` is a lattice in `Λ ∩ X₀` that
+(`S.IsNearCellRepresentativeWithBesselFactor`), and their common lattice `S.pairLattice c c' γ γ'` is a lattice in `Λ ∩ X₀` that
 lies in the lattices `S.termLattice` of both terms and whose rank is the dimension of
 `commonLink γ γ'`, the subspace of `X₀` that the terms share. -/
 structure IsLabelledPair (c c' : S.Classes) (t : S.reducedImage besselS) (γ γ' : S.G E) : Prop where
   /-- The first term is near and has the label `t`. -/
-  isNearTermAt_left : S.IsNearTermAt c t (c', γ)
+  isNearCellRepresentative_left : S.IsNearCellRepresentativeWithBesselFactor c t (c', γ)
   /-- The second term is near and has the label `t`. -/
-  isNearTermAt_right : S.IsNearTermAt c t (c', γ')
+  isNearCellRepresentative_right : S.IsNearCellRepresentativeWithBesselFactor c t (c', γ')
   /-- The common lattice lies in the lattice of the first term. -/
   le_termLattice_left : S.pairLattice c c' γ γ' ≤ S.termLattice c c' γ
   /-- The common lattice lies in the lattice of the second term. -/
@@ -80,10 +80,6 @@ structure IsLabelledPair (c c' : S.Classes) (t : S.reducedImage besselS) (γ γ'
   /-- The rank of the common lattice is the dimension of the subspace that the terms share. -/
   isLatticeOfRank : IsLatticeOfRank (finrank E (commonLink γ γ')) (S.pairLattice c c' γ γ')
 
-/-- The label attached to a residue block. -/
-noncomputable def residueBlockLabel (s : S.ResidueGL) : S.reducedImage besselS :=
-  (Subgroup.groupEquivQuotientProdSubgroup s).2
-
 /-- Let `E` be a CM field with a primitive 5040th root of unity, `S` admissible filling data of
 shape `𝔰` over `E`, and `c`, `c'` classes. A near pair consists of two rational isometries `γ`, `γ'`
 that are near, chosen in their double cosets and of some cell rank, and lie over one block
@@ -91,12 +87,12 @@ that are near, chosen in their double cosets and of some cell rank, and lie over
 which agrees (`S.Agrees s`). Such a pair has a common label `t`, and the lattices `S.termLattice` of
 both terms contain their common lattice `S.pairLattice c c' γ γ'`. This is a lattice in
 `Λ ∩ X₀ = S.classLatticeX₀ c`. -/
-lemma residueBlockLabel_spec [S.HasLevelAndSizeBounds] {c c' : S.Classes}
+lemma reducedBesselSubgroupFactor_spec [S.HasLevelAndSizeBounds] {c c' : S.Classes}
     {γ γ' : S.G E} {s : S.ResidueGL}
     (h_left : S.IsNearRepresentativeAtCellRank c c' γ)
     (h_right : S.IsNearRepresentativeAtCellRank c c' γ')
     (hs : S.Agrees s) (h_over : γ ∈ S.termsOver c s c') (h_over' : γ' ∈ S.termsOver c s c') :
-    S.IsLabelledPair c c' (residueBlockLabel s) γ γ' := by
+    S.IsLabelledPair c c' (reducedBesselSubgroupFactor s) γ γ' := by
   obtain ⟨h_near, h_level⟩ := h_left
   obtain ⟨h_near', h_level'⟩ := h_right
   -- The label is that of the block `(c, s, c')` over which both terms lie. The common lattice is
@@ -104,8 +100,8 @@ lemma residueBlockLabel_spec [S.HasLevelAndSizeBounds] {c c' : S.Classes}
   have h_le_inf : S.pairLattice c c' γ γ' ≤ S.termLattice c c' γ ⊓ S.termLattice c c' γ' :=
     inf_le_right
   exact
-    { isNearTermAt_left := ⟨⟨h_near, _, h_level⟩, s, h_over, rfl⟩
-      isNearTermAt_right := ⟨⟨h_near', _, h_level'⟩, s, h_over', rfl⟩
+    { isNearCellRepresentative_left := ⟨⟨h_near, _, h_level⟩, s, h_over, rfl⟩
+      isNearCellRepresentative_right := ⟨⟨h_near', _, h_level'⟩, s, h_over', rfl⟩
       le_termLattice_left := h_le_inf.trans inf_le_left
       le_termLattice_right := h_le_inf.trans inf_le_right
       le_classLatticeX₀ := (h_le_inf.trans inf_le_left).trans inf_le_left
@@ -147,7 +143,7 @@ lemma sum_pairDiscriminant_inv_le_tsum [S.HasLevelAndSizeBounds] {c : S.Classes}
   -- Send a pair to its label and common lattice. Both of its terms then lie in the set `terms` of
   -- this label and lattice, so each fibre has at most as many elements as the square of that set.
   let terms : S.reducedImage besselS × S.ClassBoundedDiscLattice c r → Set (S.Classes × S.G E) :=
-    fun (t, L) ↦ {p | S.IsNearTermAt c t p ∧ L.val ≤ S.termLattice c p.1 p.2}
+    fun (t, L) ↦ {p | S.IsNearCellRepresentativeWithBesselFactor c t p ∧ L.val ≤ S.termLattice c p.1 p.2}
   let termPair : (Σ c' : S.Classes, S.boundedDiscNearPairs l c c') →
       (S.Classes × S.G E) × S.Classes × S.G E
     | ⟨c', (γ, γ'), _⟩ => ((c', γ), (c', γ'))
@@ -164,13 +160,13 @@ lemma sum_pairDiscriminant_inv_le_tsum [S.HasLevelAndSizeBounds] {c : S.Classes}
     rintro ⟨c', ⟨γ, γ'⟩, h_pair, h_link, h_disc⟩
     obtain rfl : r = finrank E (commonLink γ γ') := Nat.add_right_cancel (h_rank.trans h_link.symm)
     obtain ⟨h_left, h_right, s, hs, h_over, h_over'⟩ := h_pair
-    let t := residueBlockLabel s
+    let t := reducedBesselSubgroupFactor s
     have ht : S.IsLabelledPair c c' t γ γ' :=
-      residueBlockLabel_spec h_left h_right hs h_over h_over'
+      reducedBesselSubgroupFactor_spec h_left h_right hs h_over h_over'
     let L : S.ClassBoundedDiscLattice c (finrank E (commonLink γ γ')) :=
       ⟨S.pairLattice c c' γ γ', ht.isLatticeOfRank, ht.le_classLatticeX₀, h_disc⟩
-    have h_left : (c', γ) ∈ terms (t, L) := ⟨ht.isNearTermAt_left, ht.le_termLattice_left⟩
-    have h_right : (c', γ') ∈ terms (t, L) := ⟨ht.isNearTermAt_right, ht.le_termLattice_right⟩
+    have h_left : (c', γ) ∈ terms (t, L) := ⟨ht.isNearCellRepresentative_left, ht.le_termLattice_left⟩
+    have h_right : (c', γ') ∈ terms (t, L) := ⟨ht.isNearCellRepresentative_right, ht.le_termLattice_right⟩
     exact ⟨(t, L), Set.mk_mem_prod h_left h_right, rfl⟩
   · -- The number of choices for both terms is at most the square of the count over a lattice.
     rintro ⟨t, L, hL, h_le, h_disc⟩
@@ -179,7 +175,7 @@ lemma sum_pairDiscriminant_inv_le_tsum [S.HasLevelAndSizeBounds] {c : S.Classes}
     have h_exponent : 2 * exponent ≤ 10 ^ 5 * 𝔰.n ^ 9 * numInfPlaces E :=
       two_mul_count_exponent_le 𝔰.ϱ.succ_pos hl_le
     have h_terms : termsOverL.encard ≤ ENNReal.ofReal (S.b ^ exponent) :=
-      encard_setOf_isNearTermAt_and_le_termLattice_le t h_rank hL h_le h_disc
+      encard_nearTermsWithBesselFactor_overLattice_le t h_rank hL h_le h_disc
     calc ((termPair ⁻¹' (termsOverL ×ˢ termsOverL)).encard : ℝ≥0∞)
         ≤ (termsOverL ×ˢ termsOverL).encard := mod_cast Set.encard_le_encard_of_injOn
           (Set.mapsTo_preimage termPair (termsOverL ×ˢ termsOverL)) h_inj.injOn

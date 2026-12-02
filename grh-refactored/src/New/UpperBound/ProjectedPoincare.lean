@@ -54,7 +54,7 @@ whose composite lift equals the lower chain of the normalized Poincaré image on
 forms. -/
 lemma exists_lowerChain_poincare_eq
     (h_scale : IsSeesawScale t₀ g₀ scale) (ϑ : D.TameChar) :
-    ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ ∧ ∀ φ : D.RamifiedSourceForm,
+    ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ D.seesawChainCoeffBound ∧ ∀ φ : D.RamifiedSourceForm,
       D.lowerChain ϑ (D.poincareAt g₀ t₀ (D.scaledInclusion scale φ)) =
         compositeLift ϑ Ψ φ := by
   obtain ⟨Ψ, hΨ, h_eq⟩ := h_scale ϑ

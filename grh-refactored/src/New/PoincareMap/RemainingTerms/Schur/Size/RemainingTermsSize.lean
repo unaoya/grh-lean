@@ -31,7 +31,7 @@ the orbit bounds of the near orbits.
   rank `j` (`New.BesselSeriesData.HasCellRank`), none of cell rank `0` over the block. Terms with large
   `New.BesselSeriesData.termDiscNorm` use the open cell, the others are summed by
   `New.BesselSeriesData.tsum_amplitudeMajorant_orbit_le`.
-* `New.BesselSeriesData.enorm_amplitudeSum_le_tsum_termSize`: a cut block of a stable subset of
+* `New.BesselSeriesData.enorm_amplitudeSum_le_tsum_orbitBoundAtMaxGauge`: a cut block of a stable subset of
   `New.BesselSeriesData.remainingTerms` is at most `ν` times the sum of the sizes of its near
   representatives.
 
@@ -42,7 +42,7 @@ Notions from other files:
   the residue fields at the chosen places.
 * `New.BesselSeriesData.termDisc`: The element 𝗀(γ) = |D_{ϱ+1}|² − N²|D_ϱ|² of E, formed from the last two
   leading minors of the matrix of products between the frame and its image under γ; N = S.N.
-* `New.BesselSeriesData.IsNear`: Some archimedean point y has both y and γ⁻¹ y among the boxed points;
+* `New.BesselSeriesData.HasBoxOverlap`: Some archimedean point y has both y and γ⁻¹ y among the boxed points;
   `New.BesselSeriesData.IsNearRepresentative` says also that γ is the chosen element of its orbit.
 * `New.BesselSeriesData.HasLevelAndSizeBounds`: The standing hypotheses on the filling data, mostly size inequalities
   between its parameters.
@@ -294,7 +294,7 @@ the squared local pairing, in terms of the local value of `𝗀`, the radius `ρ
 the dimension of the Bessel system `S.besselSystem v`. Then the integral of `ω` times the cut kernel
 has norm at most `ε` plus the integral of `ω` times the norm of the difference of the full and the
 cut kernel. -/
-theorem enorm_integral_besselKernel_le [HasPrimitiveRoot5040 E] {γ : S.G E} (h_near : S.IsNear γ)
+theorem enorm_integral_besselKernel_le [HasPrimitiveRoot5040 E] {γ : S.G E} (h_near : S.HasBoxOverlap γ)
     (h_disc : S.termDisc γ ≠ 0) {ω : (NumberField.InfinitePlace E → 𝔰.G₁) → ℝ≥0∞}
     (ω_meas : Measurable ω) (ω_le : ∀ y : NumberField.InfinitePlace E → 𝔰.G₁, ω y ≤ 1)
     (ω_inv : ∀ t y : NumberField.InfinitePlace E → 𝔰.G₁,
@@ -357,7 +357,7 @@ noncomputable def nearRepresentativeOfTranslate (c c' : S.Classes) (γ u : S.G E
 
 omit [S.HasLevelAndSizeBounds] in
 lemma nearRepresentativeOfTranslate_spec {c c' : S.Classes} {γ u : S.G E}
-    (hu : u ∈ S.classUnipotent c') (h_near : S.IsNear (γ * u⁻¹)) :
+    (hu : u ∈ S.classUnipotent c') (h_near : S.HasBoxOverlap (γ * u⁻¹)) :
     let δ := nearRepresentativeOfTranslate c c' γ u
     S.IsNearRepresentative c c' δ ∧
       DoubleCoset.mk (S.classUnipotent₀ c) (S.classUnipotent c') δ =
@@ -392,7 +392,7 @@ lemma exists_isNearRepresentative_of_besselKernel_ne_zero [HasPrimitiveRoot5040 
   obtain ⟨u, hu, u_box⟩ : ∃ u ∈ S.classUnipotent c',
       S.ratToInf u * ((S.ratToInf γ)⁻¹ * y) ∈ S.boxedPoints :=
     exists_classUnipotent_mul_mem_boxedPoints c' fun v ↦ (h_cut v).2
-  have h_near : S.IsNear (γ * u⁻¹) :=
+  have h_near : S.HasBoxOverlap (γ * u⁻¹) :=
     ⟨y, mem_boxedPoints_of_reducedIndicator_ne_zero h_reduced fun v ↦ (h_cut v).1,
       by simpa [mul_assoc] using u_box⟩
   let δ := nearRepresentativeOfTranslate c c' γ u
@@ -541,10 +541,10 @@ lemma enorm_amplitudeSum_le_orbitBound_top (hT : S.IsStable T)
     simp [ω, toReal_smul_besselKernel_eq_zero h_none]
 
 /-- If the majorant `S.amplitudeMajorant .cut c c' γ` of the amplitude of `γ` over the classes `c`,
-`c'` is nonzero, then `γ` is near (`S.IsNear γ`): some archimedean point `y` has both `y` and
+`c'` is nonzero, then `γ` is near (`S.HasBoxOverlap γ`): some archimedean point `y` has both `y` and
 `γ⁻¹ y` in `S.boxedPoints`. -/
-lemma isNear_of_amplitudeMajorant_ne_zero {c c' : S.Classes} {γ : S.G E}
-    (hγ : S.amplitudeMajorant .cut c c' γ ≠ 0) : S.IsNear γ := by
+lemma hasBoxOverlap_of_amplitudeMajorant_ne_zero {c c' : S.Classes} {γ : S.G E}
+    (hγ : S.amplitudeMajorant .cut c c' γ ≠ 0) : S.HasBoxOverlap γ := by
   by_contra h_far
   -- If `γ` is not near, the boxed cutoffs at `y` and at `γ⁻¹ y` are never both nonzero, so the
   -- first factor in the bound of Schur's test vanishes.
@@ -568,21 +568,21 @@ open scoped Classical in
 products of the frame with its image under `γ`, and `f` for the number of infinite places. Let `T`
 be stable under the rational unipotent group on both sides, with all elements of cell rank `j`: the
 two flags share vectors from the index `j` on, `D_j ≠ 0`, and `𝗀 = termDisc` is nonzero exactly if
-`j = ϱ + 1`. Suppose that on `T` the norm `termDiscNorm` of `𝗀` is at most `N ^ f * minorNorm j`,
-where `minorNorm j` is the norm of `D_j`, divided by `N ^ (2 f)` at the top rank, and that no
+`j = ϱ + 1`. Suppose that on `T` the norm `termDiscNorm` of `𝗀` is at most `N ^ f * normalizedLeadingMinorNorm j`,
+where `normalizedLeadingMinorNorm j` is the norm of `D_j`, divided by `N ^ (2 f)` at the top rank, and that no
 element of `T` over `(c, s, c')` has cell rank `0`. Then the cut block is at most the covolume
 `ν = unipotentCovolume` times a sum over the near terms `γ` that are the chosen element of their
 double coset `U⁰_c γ U⁰_c'` under the frame-fixing unipotent groups. The summand is
 `orbitBound j x`, an explicit constant depending on `j` times `x ^ (-k / 2)`, at
-`x = maxGauge j c c' γ`. -/
+`x = maxMinorGaugeAndDiscNorm j c c' γ`. -/
 lemma enorm_amplitudeSum_le_of_termDiscNorm_le (hT : S.IsStable T) {j : Fin (𝔰.ϱ + 2)}
     (h_cell : ∀ γ ∈ T, S.HasCellRank j γ)
-    (h_disc_le : ∀ γ ∈ T, S.termDiscNorm γ ≤ S.N ^ numInfPlaces E * S.minorNorm j γ)
+    (h_disc_le : ∀ γ ∈ T, S.termDiscNorm γ ≤ S.N ^ numInfPlaces E * S.normalizedLeadingMinorNorm j γ)
     {c : S.Classes} {s : S.ResidueGL} {c' : S.Classes}
     (h_not_rank_zero : ∀ γ ∈ T ∩ S.termsOver c s c', ¬S.HasCellRank 0 γ) :
     ‖S.amplitudeSum .cut T c s c'‖ₑ ≤ ∑' γ : ↥(T ∩ S.termsOver c s c'),
       if S.IsNearRepresentative c c' γ then
-        ENNReal.ofReal (S.unipotentCovolume * S.orbitBound j (S.maxGauge j c c' γ))
+        ENNReal.ofReal (S.unipotentCovolume * S.orbitBound j (S.maxMinorGaugeAndDiscNorm j c c' γ))
       else 0 := by
   -- Sum the absolute amplitudes orbit by orbit.
   set X : Set (S.G E) := T ∩ S.termsOver c s c'
@@ -601,14 +601,14 @@ lemma enorm_amplitudeSum_le_of_termDiscNorm_le (hT : S.IsStable T) {j : Fin (�
   let rep (γ : X) : X := ⟨u γ * γ.1 * v γ, rep_mem γ⟩
   have fibre_le (δ : X) : ∑' γ : rep ⁻¹' {δ}, S.amplitudeMajorant .cut c c' γ ≤
       if S.IsNearRepresentative c c' δ then
-        ENNReal.ofReal (S.unipotentCovolume * S.orbitBound j (S.maxGauge j c c' δ))
+        ENNReal.ofReal (S.unipotentCovolume * S.orbitBound j (S.maxMinorGaugeAndDiscNorm j c c' δ))
       else 0 := by
     by_cases h_zero : ∑' γ : rep ⁻¹' {δ}, S.amplitudeMajorant .cut c c' γ = 0
     · simp [h_zero]
     -- If the sum is nonzero, some `γ` in the orbit has a nonzero amplitude majorant, so it is near.
     obtain ⟨⟨γ, rfl⟩, hγ⟩ := ENNReal.summable.tsum_ne_zero_iff.1 h_zero
     have h_nearRep : S.IsNearRepresentative c c' (rep γ) :=
-      ⟨(isNear_of_amplitudeMajorant_ne_zero hγ).mul_of_mem_besselU0 (hu γ).2 (hv γ).2,
+      ⟨(hasBoxOverlap_of_amplitudeMajorant_ne_zero hγ).mul_of_mem_besselU0 (hu γ).2 (hv γ).2,
         by simp [rep, ← out_eq]⟩
     obtain ⟨hδT, hδ_over⟩ := rep_mem γ
     have hj : j ≠ 0 := fun hj ↦ h_not_rank_zero γ γ.2 (by simpa [hj] using h_cell γ γ.2.1)
@@ -637,8 +637,8 @@ with no element of cell rank `0` over `(c, s, c')`. Then the cut block is at mos
 `ν = unipotentCovolume` times a sum over the near terms `γ` that are the chosen element of their
 double coset `U⁰_c γ U⁰_c'` under the frame-fixing unipotent groups. The summand is
 `orbitBound j x`, an explicit constant depending on `j` times `x ^ (-k / 2)`, at
-`x = maxGauge j c c' γ`. This is the larger of the norm `termDiscNorm` of `𝗀` and
-`N ^ f * minorNorm j`, divided by the lattice indices `isotropicRowsIndex j` at `h_c⁻¹ γ h_c'` and
+`x = maxMinorGaugeAndDiscNorm j c c' γ`. This is the larger of the norm `termDiscNorm` of `𝗀` and
+`N ^ f * normalizedLeadingMinorNorm j`, divided by the lattice indices `leadingIsotropicRowsIndex j` at `h_c⁻¹ γ h_c'` and
 at its inverse. The sum is empty, and the block is `0`, unless `s` agrees: integral unipotent `u`,
 `u'` whose reductions satisfy `u s = s u'` have the same value of the character `unipotentChar`. -/
 lemma enorm_amplitudeSum_le_orbitBound (hT : S.IsStable T) {j : Fin (𝔰.ϱ + 2)}
@@ -646,19 +646,19 @@ lemma enorm_amplitudeSum_le_orbitBound (hT : S.IsStable T) {j : Fin (𝔰.ϱ + 2
     (h_not_rank_zero : ∀ γ ∈ T ∩ S.termsOver c s c', ¬S.HasCellRank 0 γ) :
     ‖S.amplitudeSum .cut T c s c'‖ₑ ≤
       ∑' γ : {γ ∈ T ∩ S.termsOver c s c' | S.Agrees s ∧ S.IsNearRepresentative c c' γ},
-        ENNReal.ofReal (S.unipotentCovolume * S.orbitBound j (S.maxGauge j c c' γ)) := by
+        ENNReal.ofReal (S.unipotentCovolume * S.orbitBound j (S.maxMinorGaugeAndDiscNorm j c c' γ)) := by
   classical
-  -- On the set `K` of terms where the norm of `𝗀` exceeds `N ^ f * minorNorm j` use the open cell;
+  -- On the set `K` of terms where the norm of `𝗀` exceeds `N ^ f * normalizedLeadingMinorNorm j` use the open cell;
   -- off `K` use Schur's test.
   by_cases! hs : ¬S.Agrees s
   · simp [amplitudeSum_eq_zero_of_not_agrees, hT, hs]
   let bound (γ : S.G E) : ℝ≥0∞ :=
     if S.IsNearRepresentative c c' γ then .ofReal
-      (S.unipotentCovolume * S.orbitBound j (S.maxGauge j c c' γ))
+      (S.unipotentCovolume * S.orbitBound j (S.maxMinorGaugeAndDiscNorm j c c' γ))
     else 0
-  let K : Set (S.G E) := {γ | S.N ^ numInfPlaces E * S.minorNorm j γ < S.termDiscNorm γ}
+  let K : Set (S.G E) := {γ | S.N ^ numInfPlaces E * S.normalizedLeadingMinorNorm j γ < S.termDiscNorm γ}
   have K_stable : S.IsStable K := by
-    simp +contextual [IsStable, K, minorNorm, termDiscNorm,
+    simp +contextual [IsStable, K, normalizedLeadingMinorNorm, termDiscNorm,
       frameDisc_frameGram_inv_mul_mul_of_mem_besselU,
       leadingMinor_frameGram_besselU_mul]
   have on_stable : S.IsStable (T ∩ K) := fun u hu u' hu' γ ↦
@@ -666,7 +666,7 @@ lemma enorm_amplitudeSum_le_orbitBound (hT : S.IsStable T) {j : Fin (𝔰.ϱ + 2
   have off_stable : S.IsStable (T ∩ Kᶜ) := fun u hu u' hu' γ ↦
     and_congr (hT u hu u' hu' γ) (K_stable u hu u' hu' γ).not
   have disc_ne (γ : S.G E) (hγ : γ ∈ K) : S.termDisc γ ≠ 0 := fun h_zero ↦ hγ.out.not_ge <| by
-    rw [show S.termDiscNorm γ = 0 by simp [termDiscNorm, h_zero], minorNorm]
+    rw [show S.termDiscNorm γ = 0 by simp [termDiscNorm, h_zero], normalizedLeadingMinorNorm]
     positivity
   have on_K : ‖S.amplitudeSum .cut (T ∩ K) c s c'‖ₑ ≤
       ∑' γ : ↥(T ∩ K ∩ S.termsOver c s c'), bound γ := by
@@ -675,7 +675,7 @@ lemma enorm_amplitudeSum_le_orbitBound (hT : S.IsStable T) {j : Fin (𝔰.ϱ + 2
     -- A term with `𝗀 ≠ 0` has the top cell rank, where the indices are `1`.
     have h_ne : S.termDisc γ ≠ 0 := disc_ne γ hγK
     obtain rfl : j = ⊤ := by grind [HasCellRank]
-    simp [bound, (h_cell γ hγT).maxGauge_eq, isotropicRowsIndex_top, hγK.out.le]
+    simp [bound, (h_cell γ hγT).maxMinorGaugeAndDiscNorm_eq, leadingIsotropicRowsIndex_top, hγK.out.le]
   have off_K : ‖S.amplitudeSum .cut (T ∩ Kᶜ) c s c'‖ₑ ≤
       ∑' γ : ↥(T ∩ Kᶜ ∩ S.termsOver c s c'), bound γ :=
     enorm_amplitudeSum_le_of_termDiscNorm_le off_stable (fun γ hγ ↦ h_cell γ hγ.1)
@@ -689,7 +689,7 @@ lemma enorm_amplitudeSum_le_orbitBound (hT : S.IsStable T) {j : Fin (𝔰.ϱ + 2
     _ = _ := by
       rw [_root_.tsum_subtype _ bound,
         _root_.tsum_subtype _ fun γ ↦
-          ENNReal.ofReal (S.unipotentCovolume * S.orbitBound j (S.maxGauge j c c' γ))]
+          ENNReal.ofReal (S.unipotentCovolume * S.orbitBound j (S.maxMinorGaugeAndDiscNorm j c c' γ))]
       -- Both sums agree, as `s` agrees and `bound` vanishes unless `IsNearRepresentative` holds.
       exact tsum_congr fun γ ↦ by grind [indicator]
 
@@ -733,13 +733,13 @@ and a reduction `s`. The norm of the cut block is at most the covolume `unipoten
 sum of the sizes of the near representatives. These are the terms of `T` over the block that are
 near, are the chosen element of their orbit `U⁰_c γ U⁰_c'` and have a cell rank `j ≤ ϱ + 1`,
 provided `s` agrees; otherwise there are none. -/
-theorem enorm_amplitudeSum_le_tsum_termSize (hT : S.IsStable T) (h_sub : T ⊆ S.remainingTerms)
+theorem enorm_amplitudeSum_le_tsum_orbitBoundAtMaxGauge (hT : S.IsStable T) (h_sub : T ⊆ S.remainingTerms)
     (c : S.Classes) (s : S.ResidueGL) (c' : S.Classes) :
     ‖S.amplitudeSum .cut T c s c'‖ₑ ≤
       ∑' γ : S.nearRepresentativesOver T c s c',
-        .ofReal (S.unipotentCovolume * S.termSize c c' γ) := by
+        .ofReal (S.unipotentCovolume * S.orbitBoundAtMaxGauge c c' γ) := by
   -- Sort the terms by their cell rank and bound each part.
-  let size (γ : S.G E) : ℝ≥0∞ := .ofReal (S.unipotentCovolume * S.termSize c c' γ)
+  let size (γ : S.G E) : ℝ≥0∞ := .ofReal (S.unipotentCovolume * S.orbitBoundAtMaxGauge c c' γ)
   grw [enorm_amplitudeSum_le_tsum_fibre S.cellRank c s c', ← ENNReal.tsum_fiberwise _
     fun γ : S.nearRepresentativesOver T c s c' ↦ S.cellRank γ]
   refine ENNReal.tsum_le_tsum fun j ↦ ?_
@@ -767,7 +767,7 @@ theorem enorm_amplitudeSum_le_tsum_termSize (hT : S.IsStable T) (h_sub : T ⊆ S
     ⟨⟨γ, near_mem γ⟩, near_rank γ⟩
   have incl_injective : incl.Injective := fun γ γ' h ↦ by grind
   calc
-    _ = ∑' γ : near, size γ := tsum_congr fun γ ↦ by simp only [size, termSize, near_rank γ]
+    _ = ∑' γ : near, size γ := tsum_congr fun γ ↦ by simp only [size, orbitBoundAtMaxGauge, near_rank γ]
     _ ≤ _ := tsum_comp_le_tsum_of_injective incl_injective fun γ ↦ size γ.1
 
 end New.BesselSeriesData

@@ -31,8 +31,10 @@ variable {Θ V : Type} [AddCommGroup V] [Module ℂ V]
 
 /-- The maps `B s` spread: for every subspace `F` of `W`, with share `α` of the dimension, the
 preimage of `F` under one of them has dimension at most `((1 + α) / 2 + η) dim V`. The share is the
-quotient of the two values of `finrank`, so it is `0` if `finrank W = 0`. -/
-def IsSpread {W : Type*} [AddCommMonoid W] [Module ℂ W] (B : Θ → V →ₗ[ℂ] W) (η : ℝ) : Prop :=
+quotient of the two values of `finrank`, so it is `0` if `finrank W = 0`.
+The name `IsSpread` referred to the family of images avoiding concentration in a subspace. -/
+def HasSmallPreimageFinrank {W : Type*} [AddCommMonoid W] [Module ℂ W]
+    (B : Θ → V →ₗ[ℂ] W) (η : ℝ) : Prop :=
   ∀ F : Submodule ℂ W, let α : ℝ := finrank ℂ F / finrank ℂ W
   ∃ s : Θ, finrank ℂ (comap (B s) F) ≤ ((1 + α) / 2 + η) * finrank ℂ V
 
@@ -82,16 +84,17 @@ lemma sq_sum_hilbertSchmidtNorm_orthoProj_comp_le [Fintype Γ]
 /-- **One translate.** Let a finite group `Γ` act unitarily on `T` by `ρ`, and let `pr₀` be the
 orthogonal projection onto a stable subspace `T₀`, so that `pr₀ s = s pr₀`. Suppose that `pr₀ B` is
 almost an isometry in mean square with the error `ε`, and that `dim T₀` times the mean of
-`‖B* s B‖²` is at most `(1 + ε) (dim S)²`. Then the maps `pr₀ s B` spread (`IsSpread`): for every
-subspace `W` of `T₀`, of dimension `α dim T₀`, the preimage of `W` under some `pr₀ s B` has
-dimension at most `(1 + α + 3 ε) / 2 · dim S`. -/
-theorem isSpread_of_second_moment [Fintype Γ]
+`‖B* s B‖²` is at most `(1 + ε) (dim S)²`. Then `HasSmallPreimageFinrank` holds for the maps `pr₀ s B`.
+For every subspace `W` of `T₀`, of dimension `α dim T₀`, the preimage of `W` under some `pr₀ s B` has
+dimension at most `(1 + α + 3 ε) / 2 · dim S`.
+The name `isSpread_of_second_moment` described this bound on concentration from a second moment. -/
+theorem hasSmallPreimageFinrank_of_second_moment [Fintype Γ]
     (hρ : ∀ (s : Γ) (x y : T), ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ) {pr₀ : T →ₗ[ℂ] T}
     (hpr₀ : pr₀.IsSymmetricProjection) (h_comm : ∀ s : Γ, Commute pr₀ (ρ s)) {B : S →ₗ[ℂ] T}
     {ε : ℝ} (hε : 0 ≤ ε) (h_isom : IsNearIsometry (pr₀ ∘ₗ B) ε)
     (h_moment : finrank ℂ (range pr₀) * ∑ s : Γ, hilbertSchmidtNorm (B.adjoint ∘ₗ ρ s ∘ₗ B) ^ 2 ≤
       Fintype.card Γ * ((1 + ε) * finrank ℂ S ^ 2)) :
-    IsSpread (fun s : Γ ↦ pr₀.rangeRestrict ∘ₗ ρ s ∘ₗ B) (3 / 2 * ε) := by
+    HasSmallPreimageFinrank (fun s : Γ ↦ pr₀.rangeRestrict ∘ₗ ρ s ∘ₗ B) (3 / 2 * ε) := by
   -- Cauchy–Schwarz bounds the mean of `‖pr_W s B‖²`, so for some `s` this squared norm is within
   -- that bound. For this `s` the near isometry, applied to the preimage of `W`, bounds the
   -- dimension of that preimage. Here `W₀` is `W` inside `T₀`, and `α = dim W / dim T₀`.
@@ -176,8 +179,8 @@ variable {B : Θ → V →ₗ[ℂ] W} {ε : ℝ}
 /-- One step of the greedy choice. Let `W` be nonzero and suppose that the maps `B s` spread with
 the error `3 ε / 2`. If `F` misses more than a share `16 ε` of the dimensions of `W`, then adding
 some image `range (B s)` to `F` multiplies the codimension by at most `1 - 2 dim V / (5 dim W)`. -/
-lemma IsSpread.exists_codim_le (h_spread : IsSpread B (3 / 2 * ε)) (F : Submodule ℂ W)
-    (hW : 0 < finrank ℂ W) (hF : 16 * ε * finrank ℂ W < (finrank ℂ W - finrank ℂ F : ℝ)) :
+lemma HasSmallPreimageFinrank.exists_codim_le (h_spread : HasSmallPreimageFinrank B (3 / 2 * ε))
+    (F : Submodule ℂ W) (hW : 0 < finrank ℂ W) (hF : 16 * ε * finrank ℂ W < (finrank ℂ W - finrank ℂ F : ℝ)) :
     ∃ s : Θ, (finrank ℂ W - finrank ℂ ↥(F ⊔ range (B s)) : ℝ) ≤
       (1 - 2 * finrank ℂ V / (5 * finrank ℂ W)) * (finrank ℂ W - finrank ℂ F) := by
   obtain ⟨s, hs⟩ := h_spread F
@@ -204,7 +207,8 @@ lemma IsSpread.exists_codim_le (h_spread : IsSpread B (3 / 2 * ε)) (F : Submodu
 the error `3 ε / 2`. Then the span of the images of at most `l` of them misses at most a share
 `max (16 ε) (exp (-l rate))` of the dimensions of `W`, where `rate = 2 dim V / (5 dim W)`: each step
 removes at least that share of what is missing. -/
-lemma IsSpread.exists_codim_le_max (h_spread : IsSpread B (3 / 2 * ε)) (hW : 0 < finrank ℂ W)
+lemma HasSmallPreimageFinrank.exists_codim_le_max
+    (h_spread : HasSmallPreimageFinrank B (3 / 2 * ε)) (hW : 0 < finrank ℂ W)
     (l : ℕ) :
     ∃ t : Finset Θ, #t ≤ l ∧ (finrank ℂ W - finrank ℂ ↥(⨆ s ∈ t, range (B s)) : ℝ) ≤
       max (16 * ε) (exp (-(l * (2 * finrank ℂ V / (5 * finrank ℂ W))))) * finrank ℂ W := by
@@ -248,7 +252,8 @@ lemma IsSpread.exists_codim_le_max (h_spread : IsSpread B (3 / 2 * ε)) (hW : 0 
 `0 < ε < 1 / 16`, and let the maps `B s : V → W` spread with the error `3 ε / 2`. Then the images of
 at most `(5/2) (1 + log (1 / (16 ε))) dim W / dim V` of them span a subspace of dimension at least
 `(1 - 16 ε) dim W`. -/
-theorem IsSpread.exists_few_le_finrank_iSup_range [Nontrivial V] (h_spread : IsSpread B (3 / 2 * ε))
+theorem HasSmallPreimageFinrank.exists_few_le_finrank_iSup_range [Nontrivial V]
+    (h_spread : HasSmallPreimageFinrank B (3 / 2 * ε))
     (hW : 0 < finrank ℂ W) (hε : 0 < ε) (hε_lt : ε < 1 / 16) :
     ∃ t : Finset Θ,
       #t * finrank ℂ V ≤ 5 / 2 * (1 + log (16 * ε)⁻¹) * finrank ℂ W ∧

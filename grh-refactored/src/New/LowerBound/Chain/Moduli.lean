@@ -1,10 +1,10 @@
 module
 
 public import New.LowerBound.GridPaths.Paths
-public import New.YoungDiagram.DeterminantProducts.StackedDeterminant
+public import New.YoungDiagram.General.DeterminantProducts.StackedDeterminant
 public import New.LowerBound.ComparisonGeometry.ComparisonData
 public import New.AutomorphicForm.Levels.ExchangeModuli
-public import New.YoungDiagram.LabelsAndIndexTypes
+public import New.YoungDiagram.Indices.LabelsAndIndexTypes
 public import Lib.Weil.HolomorphicTheta.HolomorphicData
 public import New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces
 public import New.NumberTheory.Fields.ChosenIdeles
@@ -16,10 +16,10 @@ public import New.ThetaLift.LowerRow.RowLiftData
 public import Lib.Weil.Seesaw
 public import New.ThetaLift.DescentPair.AuxiliaryPair
 public import New.ThetaFunction.SpaceTheta.VacuumData
-public import New.YoungDiagram.LiftIndicesAndLabels
+public import New.YoungDiagram.Indices.RowIndices
 public import New.ThetaLift.UpperRow.LiftLawsModuloN
 public import New.NumberTheory.Fields.SplitLevel.Residues
-public import New.YoungDiagram.LiftRanks
+public import New.YoungDiagram.Indices.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.Levels.SourceForms
 public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
@@ -40,11 +40,11 @@ public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
 public import New.Setting.ScaleAndTowerBounds
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
-public import Lib.LocalGL.Shintani.LabelCharacters
+public import Lib.General.FiniteGL.Shintani.LabelCharacters
 public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
-public import New.YoungDiagram.Weights
+public import New.YoungDiagram.Weights.Weights
 public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
 public import New.AutomorphicForm.Spaces.GradedLattices
 public import New.ThetaLift.Chains.AdmissibleTranslateCombinations
@@ -261,9 +261,9 @@ def IsRamifiedRatio (F : D.MFoldTwist → ℝ) : Prop :=
       let ξ := ϑ.pow n
       F ϑ = p.character.lValueNormRatioProd ξ.toAutChar {w : FinPlace D.E | D.IsChosen w} ξ.Q p.z
 
-/-- At a single place and a twist of coprime modulus, a product of signed reciprocal
-L-value ratios is bounded in terms of the number of factors. The rational power of the modulus
-has norm one. This is the local bound formerly used in `heightLe_inv_rpow_mul_prod`. -/
+/-- At a twist of coprime modulus, each reciprocal ratio indexed by `s` contributes
+at most `exp (D.t * ρ)`, and the modulus power contributes norm one.
+The product is bounded by `exp (s.card * (D.t * ρ))`. -/
 lemma norm_padic_inv_rpow_mul_prod_le {A : Type} {s : Finset A}
     {R : A → D.MFoldTwist → ℝ} (hR : ∀ a ∈ s, D.IsRamifiedRatio (R a))
     (ι : PrimePadicIso) (ϑ : D.MFoldTwist) (hϑ : (ι.prime : ℕ).Coprime ϑ.normQ)

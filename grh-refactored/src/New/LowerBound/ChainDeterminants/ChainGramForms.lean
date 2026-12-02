@@ -766,8 +766,8 @@ lemma stdLevelIndex_lastLevel_eq_prod {P : Parameters} (D : Data P) (ϑ : D.MFol
         ∏ w : (D.levelPlaces ϑ).TwistIndex,
           (parabolic (R := ResField ((D.levelPlaces ϑ).twistPlace w))
             (blockNumber (R := D.RowIndex) (T := Fin D.t) D.m)).index := by
-  simp +instances [lastResidueLevel, relIndex_levelOf, Seesaw.index_pi_univ, placeAt,
-    -Nat.card_eq_fintype_card]
+  simp +instances [lastResidueLevel, blockParabolicResidueLevel, relIndex_levelOf,
+    Seesaw.index_pi_univ, placeAt, -Nat.card_eq_fintype_card]
 
 /-- The weight `triangleGLCard false ϑ n` is the product of the orders of the general linear group
 of the node `(0, n)` over the residue fields at the chosen places and at the places of ϑ. -/

@@ -6,6 +6,7 @@ public import Lib.Weil.Unramified.HeckeGL
 public import Lib.Adelic.Unitary.Defs
 public import Lib.Adelic.FiniteAdeles.Basic
 public import Lib.Adelic.Unitary.SphericalVectors
+public import Lib.Adelic.Hecke.ClassSums
 
 /-!
 # Hecke operators and Hecke polynomials at split places; spherical eigenvectors

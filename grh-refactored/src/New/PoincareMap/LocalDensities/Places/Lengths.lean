@@ -24,7 +24,7 @@ to 12 prepare.
    `New.Floors.Size.IsBalanced`.
 2. A density is an integral over a position and two frames. `New.Floors.PlaceData.floorForm`,
    `New.Floors.Gauge.integral_psi_mul_floorForm_succ`,
-   `New.Floors.Gauge.inner_besselOrbitalIntegral`.
+   `New.Floors.Gauge.inner_leftTranslateCorrelation`.
 3. The positions are cut into shells by their height; a few factors of the gain pay for the sum over
    the shells. `New.Floors.Gauge.IsShell`, `New.Floors.Gauge.lintegral_le_of_shells`.
 4. The finite places, taken together: the decay in the frequency and the mass on the congruence
@@ -39,10 +39,10 @@ to 12 prepare.
    `New.Floors.Gauge.fourierSqNormLe_floorQuadricMeasure`, `New.Floors.Gauge.lintegral_section_le`,
    `New.Floors.Gauge.parseval_heisenbergMeasure_le`.
 8. Depth, and a subspace of large rank that looks the same from both points.
-   `New.Floors.PlaceData.depth`, `New.Floors.PlaceData.depthWeight`,
+   `New.Floors.PlaceData.invStableProductVolume`, `New.Floors.PlaceData.depthWeight`,
    `New.Floors.PlaceData.commonVectors`.
 9. Deep vectors are rare, and long coordinates force depth.
-   `New.Floors.Gauge.floorMassLe_depth_pow`,
+   `New.Floors.Gauge.floorMassLe_invStableProductVolume_pow`,
    `New.Floors.Gauge.lintegral_heisenbergMeasure_inv_depth_le`.
 10. A position of large height has a deep vector after the head.
     `New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts`,
@@ -54,7 +54,7 @@ to 12 prepare.
 13. The gains at one position: a frequency, two heads, a deep vector.
     `New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_char`,
     `New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads`,
-    `New.Floors.Gauge.formMajorant_sq_le_of_hasDeepVector`.
+    `New.Floors.Gauge.formMajorant_sq_le_of_hasInverseVolumeLowerBound`.
 
 The equation of a quadric is solved in a block of orthonormal coordinates, in the same way at both
 kinds of place (`New.Floors.Place.IsSolvedIn`, `New.Floors.Gauge.exists_blockKernel`). Both pivots
@@ -69,7 +69,7 @@ formula acts on the orthonormal coordinates off both blocks.
 * `New.Floors.IsOrthogonalBelow`, `New.Floors.CongrBelow`: the vectors of Y^(l) and their lifts.
 * `New.Floors.Size.LengthLeAt`, `New.Floors.Size.InducedLengthLe`, `New.Floors.Size.IsBalanced`:
   lengths at a point, induced lengths, balanced vectors.
-* `New.Floors.Size.GaugesDifferLe`, `New.Floors.Size.HasShortDual`, `New.Floors.Size.IsHead`: the
+* `New.Floors.Size.HasCongruentLiftsWithSizeBound`, `New.Floors.Size.HasShortDual`, `New.Floors.Size.IsHead`: the
   notions compared in `New.PoincareMap.LocalDensities.Places.TwoGauges`.
 
 Notions from other files:
@@ -407,25 +407,26 @@ structure IsBalanced (g : T.G) (a : Fin 𝔰.ϱ) (i : ℕ) (ζ : 𝔰.BesselInde
   dual_spec : IsOrthogonalBelow a ζ ∧ ζ (eStar a) = 1 ∧ S.LengthLeAt g i ζ
 
 /-- The vector ω read at g agrees modulo r with a vector ω' read at g', where ω' is congruent to ω
-modulo the e_b, b < l: the vector (g⁻¹ ω - g'⁻¹ ω') / r has size i. -/
-def AgreesModulo (r : Aˣ) (g g' : T.G) (l i : ℕ) (ω : 𝔰.BesselIndex → A) : Prop :=
+modulo the e_b, b < l: the vector (g⁻¹ ω - g'⁻¹ ω') / r has size i.
+The name `AgreesModulo` referred to the relation of the two lifts in the quotient by those vectors. -/
+def HasCongruentLiftOfSize (r : Aˣ) (g g' : T.G) (l i : ℕ) (ω : 𝔰.BesselIndex → A) : Prop :=
   ∃ ω' : 𝔰.BesselIndex → A, CongrBelow l ω ω' ∧
     r⁻¹.val • (g⁻¹.val.val *ᵥ ω - g'⁻¹.val.val *ᵥ ω') ∈ S.vecsOfSize i
 
 /-- The lengths at g and g' on Y^(l) differ by at most L^t, modulo r: a vector orthogonal to the
 e_b, b < l, of length at most L^i at g agrees modulo r, up to size i + t, with a lift of its class
-read at g'. For r = 1 the class then has length at most L^(i+t+1) at g'. The comparison goes from g
-to g' only, and for general r it asks for a congruence, not only for a bound on lengths. -/
-def GaugesDifferLe (r : Aˣ) (g g' : T.G) (l t : ℕ) : Prop :=
+read at g'. For r = 1 the class then has length at most L^(i+t+1) at g'.
+The name `GaugesDifferLe` referred to this directed comparison of lengths after taking lifts. -/
+def HasCongruentLiftsWithSizeBound (r : Aˣ) (g g' : T.G) (l t : ℕ) : Prop :=
   ∀ (i : ℕ) (ω : 𝔰.BesselIndex → A),
-    IsOrthogonalBelow l ω → S.LengthLeAt g i ω → S.AgreesModulo r g g' l (i + t) ω
+    IsOrthogonalBelow l ω → S.LengthLeAt g i ω → S.HasCongruentLiftOfSize r g g' l (i + t) ω
 
 /-- The vector e_a has a short dual ζ for the points g and g': ζ is orthogonal to the e_b, b < a,
 ⟨e_a, ζ⟩ = 1, the length of ζ at g is at most L^i, and ζ read at g agrees modulo r, up to size i,
 with a lift of its class in Y^(a) read at g'. -/
 def HasShortDual (r : Aˣ) (g g' : T.G) (a : Fin 𝔰.ϱ) (i : ℕ) : Prop :=
   ∃ ζ : 𝔰.BesselIndex → A,
-    IsOrthogonalBelow a ζ ∧ ζ (eStar a) = 1 ∧ S.LengthLeAt g i ζ ∧ S.AgreesModulo r g g' a i ζ
+    IsOrthogonalBelow a ζ ∧ ζ (eStar a) = 1 ∧ S.LengthLeAt g i ζ ∧ S.HasCongruentLiftOfSize r g g' a i ζ
 
 /-- The head p of length j, a sequence of units p₀, …, p_(j-1), is adapted to the scale: the
 inverses of the products p₀ ⋯ p_(l-1), l ≤ j, have size 1. -/

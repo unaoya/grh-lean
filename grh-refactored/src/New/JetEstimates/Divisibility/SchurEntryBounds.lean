@@ -1,7 +1,7 @@
 module
 
 public import Lib.General.Algebra.AbsIntegrallyClosedLocalInstances
-public import New.YoungDiagram.ProductsOfMinors
+public import New.YoungDiagram.General.ProductsOfMinors
 public import New.ThetaFunction.ThetaProducts.NormalForm
 
 /-! # Bounds on Schur jet entries from bounds on products of minors -/

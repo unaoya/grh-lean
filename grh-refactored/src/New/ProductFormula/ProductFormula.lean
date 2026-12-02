@@ -1,7 +1,7 @@
 module
 
 public import Lib.General.MatrixMinors.GramDeterminant
-public import New.ProductFormula.TwistedLattice.Index
+public import New.ProductFormula.CoordinateGram
 public import New.ProductFormula.TwistedLattice.Covolume
 public import New.ProductFormula.RationalProductFormula
 
@@ -12,14 +12,14 @@ A twisted lattice on a complex vector space `V` is a family of linear maps `Θ_�
 product spaces, one for each twist `ξ`, with a module of integral vectors at every `ι ∣ p` in each
 of these spaces, and coordinates on the space for the trivial twist in which the inner product
 has a rational matrix. A twist is a member of an index type `T`, the trivial twist is `1`, and for
-each prime `p` some twists are called allowed at `p` (`IsAllowed`). A vector of `V` is integral at
-`ι ∣ p` if its images for all twists allowed at `p` are (`integralVectors`), while the covolume
-refers to the trivial twist alone. An inner product on `V` and its finite dimension are assumed only
-from the definition of the number `Z(ξ)` on.
+each prime `p` some twists are called allowed at `p` (`IsAllowed`). At an allowed twist the
+finite-place bounds use the integral lattice in its lift space. The covolume uses the trivial twist.
+The definition of `Z(ξ)` assumes that `V` has a finite-dimensional inner product.
 
-* `New.TwistedLattice.IndexAtLe`, `New.TwistedLattice.SignedIndexAtLe`,
-  `New.TwistedLattice.CovolumeLe`, `New.TwistedLattice.volume`: index
-  and covolume of a family in `V`, and the number `Z(ξ) = det (Θ_ξ* Θ_ξ)`.
+* `New.TwistedLattice.CovolumeLe`, `New.TwistedLattice.volume`: the covolume of a family in `V`
+  and the number `Z(ξ) = det (Θ_ξ* Θ_ξ)`.
+* `New.TwistedLattice.nnnorm_padic_scaled_det_gram_le_minorNorm_mul`: bound a scaled Gram
+  determinant by the product of full-family minor norms at conjugate embeddings.
 * `New.TwistedLattice.CovolumeLe.norm_map_det_gram_le`, `New.TwistedLattice.CovolumeLe.sumElim`,
   `New.TwistedLattice.norm_det_mul_det_gram_le_one`: conjugates of Gram determinants, adjoining
   vectors, and valuations of Gram determinants.
@@ -80,6 +80,76 @@ lemma norm_det_mul_det_gram_le_one {ι : PrimePadicIso} {ξ : T} (hξ : L.IsAllo
   exact norm_det_mul_det_gram_mul_det_le_one ι.iso.toRingHom fun i k ↦
     L.norm_inner_le_one ι hξ _ (hu' i) _ (hu k)
 
+/-- Estimate the Gram determinant using the coordinates of the lifted family at one
+allowed twist. Both coordinate lattices refer to that same twist. -/
+lemma nnnorm_padic_det_gram_le_minorNorm_mul
+    {ι : PrimePadicIso} {ξ : T} (hξ : L.IsAllowed ι.prime ξ)
+    {S J J' : Type} [Fintype S] [DecidableEq S] [Fintype J] [Fintype J']
+    (c : L.Space ξ →ₗ[ℂ] J → ℂ) (c' : L.Space ξ →ₗ[ℂ] J' → ℂ)
+    (h_coord : coordinateLattice ι c = L.lattice ξ ι)
+    (h_coord' : coordinateLattice ι.conj c' = L.lattice ξ ι.conj) (w : S → V) :
+    ‖ι.iso (gram ℂ (L.lift ξ ∘ w)).det‖₊ ≤
+      coordinateMinorNorm ι (c.comp (L.lift ξ)) w *
+        coordinateMinorNorm ι.conj (c'.comp (L.lift ξ)) w :=
+  nnnorm_padic_det_gram_le_coordinateMinorNorm_mul ι c c'
+    (fun u hu v hv ↦ L.norm_inner_le_one ι hξ u (h_coord' ▸ hu) v (h_coord ▸ hv))
+    (L.lift ξ ∘ w)
+
+/-- Complete the family with rows that become integral after multiplication by a single scalar.
+At the two conjugate embeddings, only the maximal minor norms of the original family remain. -/
+lemma nnnorm_padic_scaled_det_gram_le_minorNorm_mul
+    {ι : PrimePadicIso} {ξ : T} (hξ : L.IsAllowed ι.prime ξ)
+    {n n' : ℕ} {J J' : Type} [Fintype J] [Fintype J']
+    (c : L.Space ξ →ₗ[ℂ] J → ℂ) (c' : L.Space ξ →ₗ[ℂ] J' → ℂ)
+    (h_coord : coordinateLattice ι c = L.lattice ξ ι)
+    (h_coord' : coordinateLattice ι.conj c' = L.lattice ξ ι.conj)
+    (y : Fin n → V) (z : Fin n' → V) {γ : ℂ}
+    (hz : ∀ i, γ • L.lift ξ (z i) ∈ L.lattice ξ ι)
+    (hz' : ∀ i, γ • L.lift ξ (z i) ∈ L.lattice ξ ι.conj) :
+    ‖ι.iso (((‖γ‖ : ℂ) ^ 2) ^ n' * (gram ℂ (L.lift ξ ∘ Sum.elim y z)).det)‖₊ ≤
+      coordinateMinorNorm ι (c.comp (L.lift ξ)) y *
+        coordinateMinorNorm ι.conj (c'.comp (L.lift ξ)) y := by
+  have h_block {K : Type} [Fintype K] (μ : PrimePadicIso) (d : L.Space ξ →ₗ[ℂ] K → ℂ) :
+      coordinateMinorNorm μ (d.comp (L.lift ξ)) (Sum.elim y z) ≤
+        coordinateMinorNorm μ (d.comp (L.lift ξ)) y *
+          coordinateMinorNorm μ (d.comp (L.lift ξ)) z := by
+    let f := d.comp (L.lift ξ)
+    have h : coordinateMatrix f (Sum.elim y z) =
+        fromRows (coordinateMatrix f y) (coordinateMatrix f z) := by
+      ext (i | i) j <;> rfl
+    simpa only [coordinateMinorNorm, h, f] using
+      maximalMinorNorm_fromRows_le μ (coordinateMatrix f y) (coordinateMatrix f z)
+  have h_short {K : Type} [Fintype K] (μ : PrimePadicIso) (d : L.Space ξ →ₗ[ℂ] K → ℂ)
+      (hd : coordinateLattice μ d = L.lattice ξ μ)
+      (h : ∀ i, γ • L.lift ξ (z i) ∈ L.lattice ξ μ) :
+      ‖μ.iso γ‖₊ ^ n' * coordinateMinorNorm μ (d.comp (L.lift ξ)) z ≤ 1 := by
+    unfold coordinateMinorNorm
+    have h_scaled := maximalMinorNorm_smul μ γ (coordinateMatrix (d.comp (L.lift ξ)) z)
+    rw [Fintype.card_fin] at h_scaled
+    rw [← h_scaled]
+    refine maximalMinorNorm_le_one μ fun i j ↦ ?_
+    have hi := (coordinateLattice_mem_iff μ d _).1 (hd.symm ▸ h i) j
+    simpa only [LinearMap.map_smul, coordinateMatrix, Matrix.of_apply, Matrix.smul_apply,
+      LinearMap.comp_apply, Pi.smul_apply] using hi
+  let v := Sum.elim y z
+  have h_gram := (nnnorm_padic_det_gram_le_minorNorm_mul hξ c c' h_coord h_coord' v).trans
+    (mul_le_mul_of_nonneg (h_block ι c) (h_block ι.conj c') zero_le zero_le)
+  have h_γ : (‖γ‖ : ℂ) ^ 2 = starRingEnd ℂ γ * γ := (Complex.conj_mul' γ).symm
+  let Ny := coordinateMinorNorm ι (c.comp (L.lift ξ)) y
+  let Nz := coordinateMinorNorm ι (c.comp (L.lift ξ)) z
+  let Ny' := coordinateMinorNorm ι.conj (c'.comp (L.lift ξ)) y
+  let Nz' := coordinateMinorNorm ι.conj (c'.comp (L.lift ξ)) z
+  calc
+    _ = (‖ι.conj.iso γ‖₊ ^ n' * ‖ι.iso γ‖₊ ^ n') * ‖ι.iso (gram ℂ (L.lift ξ ∘ v)).det‖₊ := by
+      simp only [h_γ, map_mul, map_pow, nnnorm_mul, nnnorm_pow, mul_pow, ← ι.conj_snd_apply, v]
+    _ ≤ (‖ι.conj.iso γ‖₊ ^ n' * ‖ι.iso γ‖₊ ^ n') * ((Ny * Nz) * (Ny' * Nz')) :=
+      mul_le_mul_of_nonneg_left h_gram zero_le
+    _ = (Ny * Ny') * ((‖ι.iso γ‖₊ ^ n' * Nz) * (‖ι.conj.iso γ‖₊ ^ n' * Nz')) := by ac_rfl
+    _ ≤ _ := by
+      have h_short_mul := mul_le_mul_of_nonneg (h_short ι c h_coord hz)
+        (h_short ι.conj c' h_coord' hz') zero_le zero_le
+      exact mul_le_of_le_one_right zero_le (h_short_mul.trans_eq (one_mul _))
+
 /-- The Gram determinant bound also applies to complex matrices carrying the family to integral
 vectors. Their bound `a` on the determinant valuation may be negative. -/
 lemma norm_pow_mul_det_gram_le_of_complex_matrix {n n' : ℕ} {y : Fin n → V}
@@ -132,38 +202,25 @@ lemma norm_pow_mul_det_gram_le_of_complex_matrix {n n' : ℕ} {y : Fin n → V}
 
 end
 
-omit [Module.Finite ℂ V] in
-/-- Use the signed index at a place and its conjugate to bound the scaled Gram determinant.
-Both integral families are evaluated at the same allowed twist. -/
-private lemma norm_padic_scaled_gram_le_of_signedIndexAtLe
-    {n n' : ℕ} {y : Fin n → V} {z : Fin n' → V}
-    {ι : PrimePadicIso} {ξ : T} (hξ : L.IsAllowed ι.prime ξ) {e : ℝ}
-    (he : L.SignedIndexAtLe ι y e) (he_conj : L.SignedIndexAtLe ι.conj y e) {γ : ℂ}
-    (hz : ∀ i : Fin n', γ • L.lift ξ (z i) ∈ L.lattice ξ ι)
-    (hz_conj : ∀ i : Fin n', γ • L.lift ξ (z i) ∈ L.lattice ξ ι.conj) :
-    ‖ι.iso (((‖γ‖ : ℂ) ^ 2) ^ n' * (gram ℂ (L.lift ξ ∘ Sum.elim y z)).det)‖ ≤
-      exp (2 * (e * log ι.prime)) := by
-  obtain ⟨u, hu_det, hu_mem⟩ := he
-  obtain ⟨u', hu'_det, hu'_mem⟩ := he_conj
-  have h_int (μ : PrimePadicIso) (w : Matrix (Fin n) (Fin n) ℂ)
-      (h_allowed : L.IsAllowed μ.prime ξ)
-      (hw : ∀ i : Fin n, ∑ k : Fin n, w i k • y k ∈ L.integralVectors μ) :
-      ∀ i : Fin n, ∑ k : Fin n, w i k • L.lift ξ (y k) ∈ L.lattice ξ μ := fun i ↦ by
-    simpa using (mem_integralVectors.1 (hw i)) ξ h_allowed
-  exact norm_pow_mul_det_gram_le_of_complex_matrix hξ hu_det hu'_det
-    (h_int ι u hξ hu_mem) (h_int ι.conj u' hξ hu'_mem) hz hz_conj
-
 /-- Bound the Gram determinant at the trivial twist multiplied by `F 1`, using
 the value of `F` at a single allowed twist. The equality of the normalized volumes
-`F ξ * L.volume ξ = F 1 * L.volume 1` lets both local estimates use the same twist.
-This is the local estimate in `covolume_add_index_nonneg_of_signedIndexAtLe`. -/
+`F ξ * L.volume ξ = F 1 * L.volume 1` allows the Gram determinant and reciprocal
+bounds to be evaluated at the same twist. For the Gram bound, take the product of the
+full-family minor bounds at the two conjugate embeddings. -/
 lemma norm_padic_mul_det_gram_one_le_of_volume_mul_eq
     {n n' : ℕ} {y : Fin n → V} {z : Fin n' → V}
     (h_card : finrank ℂ V = n + n')
     (ι : PrimePadicIso) (ξ : T) (hξ : L.IsAllowed ι.prime ξ)
     {F γ : T → ℂ} (hF : F ξ * L.volume ξ = F 1 * L.volume 1)
     {e a g : ℝ}
-    (he : L.SignedIndexAtLe ι y e) (he_conj : L.SignedIndexAtLe ι.conj y e)
+    {J J' : Type} [Fintype J] [Fintype J']
+    (coords : L.Space ξ →ₗ[ℂ] J → ℂ) (coords_conj : L.Space ξ →ₗ[ℂ] J' → ℂ)
+    (h_coords : coordinateLattice ι coords = L.lattice ξ ι)
+    (h_coords_conj : coordinateLattice ι.conj coords_conj = L.lattice ξ ι.conj)
+    (he : (coordinateMinorNorm ι (coords.comp (L.lift ξ)) y : ℝ) ≤
+      ((ι.prime : ℕ) : ℝ) ^ e)
+    (he_conj : (coordinateMinorNorm ι.conj (coords_conj.comp (L.lift ξ)) y : ℝ) ≤
+      ((ι.prime : ℕ) : ℝ) ^ e)
     (hγ_ne : γ ξ ≠ 0)
     (hz_int : ∀ i : Fin n', γ ξ • L.lift ξ (z i) ∈ L.lattice ξ ι)
     (hz_int_conj : ∀ i : Fin n', γ ξ • L.lift ξ (z i) ∈ L.lattice ξ ι.conj)
@@ -182,7 +239,20 @@ lemma norm_padic_mul_det_gram_one_le_of_volume_mul_eq
   have h_expanded : F ξ * Gram ξ = (c ^ n' * Gram ξ) * (c⁻¹ ^ n' * F ξ) := by
     calc _ = (c ^ n' * c⁻¹ ^ n') * (F ξ * Gram ξ) := by rw [h_cancel, one_mul]
       _ = _ := by ac_rfl
-  have h_scaled := norm_padic_scaled_gram_le_of_signedIndexAtLe hξ he he_conj hz_int hz_int_conj
+  have h_minors := nnnorm_padic_scaled_det_gram_le_minorNorm_mul hξ coords coords_conj
+    h_coords h_coords_conj y z hz_int hz_int_conj
+  have hp : 0 < ((ι.prime : ℕ) : ℝ) := by exact_mod_cast ι.prime.prop.pos
+  have h_scaled : ‖ι.iso (c ^ n' * Gram ξ)‖ ≤ exp (2 * (e * log ι.prime)) := by
+    calc
+      _ ≤ (coordinateMinorNorm ι (coords.comp (L.lift ξ)) y : ℝ) *
+          (coordinateMinorNorm ι.conj (coords_conj.comp (L.lift ξ)) y : ℝ) := by
+            simpa only [NNReal.coe_mul, coe_nnnorm, c, Gram] using (NNReal.coe_le_coe.mpr h_minors)
+      _ ≤ ((ι.prime : ℕ) : ℝ) ^ e * ((ι.prime : ℕ) : ℝ) ^ e :=
+        mul_le_mul he he_conj (by positivity) (by positivity)
+      _ = _ := by
+        simp only [rpow_def_of_pos hp, ← exp_add]
+        congr 1
+        ring
   calc ‖ι.iso (F 1 * Gram 1)‖ =
       ‖ι.iso (c ^ n' * Gram ξ)‖ * (‖ι.iso c⁻¹‖ ^ n' * ‖ι.iso (F ξ)‖) := by
         simp only [h_equal, h_expanded, map_mul, norm_mul, map_pow, norm_pow]

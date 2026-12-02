@@ -134,11 +134,11 @@ lemma mem_fixer_insert {places : Finset (S.chosenPlaces 0)} {w : S.chosenPlaces 
   rw [mem_fixer, mem_fixer, forall_mem_insert, update_self, and_comm]
   exact and_congr_left' (forall₂_congr fun v hv ↦ by rw [update_of_ne (ne_of_mem_of_not_mem hv hw)])
 
-/-- The element `s` is open: at some chosen place `w` above the first level prime, the leading
-principal minors of order less than `𝔰.n = ϱ + 1` of the matrix `(h(f_j, s f_l))` are all nonzero.
-Here `f` is the frame, which has `𝔰.n` vectors, `h` is the form in the lattice basis modulo `w`
-(its middle block is `S.latticeMiddle`), and `frameGram` is this matrix of products. -/
-def IsOpenElement (s : S.ResidueGL) : Prop :=
+/-- At some chosen place above the first level prime, the leading principal minors of order
+less than `𝔰.n = ϱ + 1` of the frame product matrix `(h(f_j, s f_l))` are all nonzero.
+Here `h` is the reduced form in the lattice basis. The name `IsOpenElement` referred to the
+open condition given by the nonvanishing of these minors at that place. -/
+def HasNonzeroLeadingFrameMinorsAtSomePlace (s : S.ResidueGL) : Prop :=
   ∃ w : S.chosenPlaces 0, ∀ l : Fin 𝔰.n,
     leadingMinor ((S.latticeMiddle (ResField (w : FinPlace E))).frameGram (s 0 w).val) l.castSucc ≠
       0

@@ -550,10 +550,15 @@ lemma IsFillingData.exists_step_sum_fiberPairing (hF : S.IsFillingData T F)
         Ψ (k.val.val *ᵥ x) = Ψ x) ∧
       ∀ e ∈ lastVectorQuadric (S.latticeMiddle (LocProd T)),
         Ψ e = ENNReal.ofReal (∑ p : J, ∑ q : J, R p q * F.fiberPairing Z (ω p) (ω q) e).re := by
-  let u (p q : J) := localMultiplier (fiberPairingMultipliers_mem_nhds Z (ω p) (ω q))
-  have hu (p q : J) : FiberPairingStepScale Z (ω p) (ω q) (u p q) :=
-    fiberPairingStepScale_of_mem Z (ω p) (ω q) (localMultiplier_mem _)
-  exact ⟨stepSumFiberPairing Z R ω u, hF.stepSumFiberPairing_spec Z R ω hu⟩
+  have h_small : ∀ᶠ u : LocProd T in 𝓝 0, ∀ p q : J,
+      u ∈ fiberPairingMultipliers Z (ω p) (ω q) :=
+    eventually_all.2 fun p ↦ eventually_all.2 fun q ↦
+      fiberPairingMultipliers_mem_nhds Z (ω p) (ω q)
+  obtain ⟨_, ⟨u, rfl⟩, hu⟩ : ∃ u : LocProd T, IsUnit u ∧ ∀ p q : J,
+      u ∈ fiberPairingMultipliers Z (ω p) (ω q) :=
+    (Measure.dense_of_ae P.ae_isUnit).inter_nhds_nonempty h_small
+  exact ⟨stepSumFiberPairing Z R ω (fun _ _ ↦ u),
+    hF.stepSumFiberPairing_spec Z R ω (fun p q ↦ fiberPairingStepScale_of_mem Z (ω p) (ω q) (hu p q))⟩
 
 /-- Let the inverse of the level `M = S.ideleM` be integral off `T`, and let `F` be a filling datum
 at `T`. Let `Z` be a group between the congruence group `F.congruenceSubgroup` and the integral
@@ -561,15 +566,15 @@ isometries at `T`. The heads `a p` (`p : J`) are sequences in `Eˣ`, with Weyl e
 `w_p = weylElem 𝔰.ϱ (a p)` and entries below `ϱ` that are units off `T`; `F.headDensity` is a
 product of powers of the moduli of these entries at `T`. Let `W = S.besselFn side` be the Bessel
 function at the infinite places or its cut, as `side` says, and let `R` be the Gram matrix of the
-tensors `ρ p • ∫ W(y) ⊗ W((w_p γ)⁻¹ y)^* dy` (`besselOrbitalIntegral`). Let `ρ p` times the head
+tensors `ρ p • ∫ W(y) ⊗ W((w_p γ)⁻¹ y)^* dy` (`leftTranslateCorrelation`). Let `ρ p` times the head
 density be the same number `w` for all `p`. Let the integral elements `n i` (`i : ι`) lie in `Z` at
 `T` and have distinct reductions `s i`. Then the squared norms of
 `∑ p, S.cosetAmplitude side c (s i) c' (w_p γ)`, times `w ^ 2`, the number of cosets of
 `F.congruenceSubgroup` in `Z` and the squared volume of `F.congruenceSubgroup`, add up to at most
-`F.headSumNormSq` at `g⁻¹`, where `g = S.toPlaces T (S.translateByClassReps c c' γ)` for
+`F.weightedOrbitalPairingSum` at `g⁻¹`, where `g = S.toPlaces T (S.translateByClassReps c c' γ)` for
 `γ ∈ floorGroup 𝔰.ϱ` whose translate is integral off `T`: the pairings of the orbital integrals
 `F.scaledOrbitalIntegral` at `T` of two heads, summed against `R`. -/
-lemma IsFillingData.sum_sq_norm_sum_cosetAmplitude_le_headSumNormSq [WeilData E]
+lemma IsFillingData.sum_sq_norm_sum_cosetAmplitude_le_weightedOrbitalPairingSum [WeilData E]
     (hF : S.IsFillingData T F) {side : FullOrCut} {Z : F.IntermediateGroup}
     {ι J : Type} [Fintype ι] [Fintype J] {c c' : S.Classes} {γ : S.G E} (hγ : γ ∈ floorGroup 𝔰.ϱ)
     {n : ι → S.latticeStabilizer} (h_inj : (fun i : ι ↦ S.reduction (n i)).Injective)
@@ -579,13 +584,13 @@ lemma IsFillingData.sum_sq_norm_sum_cosetAmplitude_le_headSumNormSq [WeilData E]
     (h_off : S.IsIntegralOff T (S.translateByClassReps c c' γ))
     (h_head : ∀ p : J, ∀ l < 𝔰.ϱ,
       (a p l : E) ∈ ratIntegralOff T ∧ ((a p l)⁻¹ : Eˣ).val ∈ ratIntegralOff T) :
-    let R : Matrix J J ℂ := .gram ℂ fun p : J ↦ ρ p • besselOrbitalIntegral volume
+    let R : Matrix J J ℂ := .gram ℂ fun p : J ↦ ρ p • leftTranslateCorrelation volume
       (fun g : InfinitePlace E → 𝔰.G₁ ↦ .toLp 2 (S.besselFn side g))
       (S.ratToInf (weylElem 𝔰.ϱ (a p) * γ))
     F.groupMeasure F.congruenceSubgroup ^ 2 * card Z.Cosets *
         ∑ i : ι, ENNReal.ofReal (w ^ 2 * ‖∑ p : J, S.cosetAmplitude side c (S.reduction (n i)) c'
           (weylElem 𝔰.ϱ (a p) * γ)‖ ^ 2) ≤
-      ENNReal.ofReal (F.headSumNormSq Z R (fun p : J ↦ Units.map (ratToPlaces T) ∘ a p)
+      ENNReal.ofReal (F.weightedOrbitalPairingSum Z R (fun p : J ↦ Units.map (ratToPlaces T) ∘ a p)
         (S.toPlaces T (S.translateByClassReps c c' γ))⁻¹).re := by
   classical
   -- The entry `(b, A i b)` of the sum over the heads, with `A i b` the coset of `(n i)⁻¹ * b`, is,
@@ -605,7 +610,7 @@ lemma IsFillingData.sum_sq_norm_sum_cosetAmplitude_le_headSumNormSq [WeilData E]
       F.groupMeasure F.congruenceSubgroup ^ 2 * .ofReal (w ^ 2 * ‖∑ p, S.cosetAmplitude side c
         (S.reduction (n i)) c' (weylElem 𝔰.ϱ (a p) * γ)‖ ^ 2) := by
     -- by unfolding, the tensor behind the entry is `w` times the mass of `K(M)` times the class sum
-    have h_tensor : ∑ p, v (b, A i b) p • (ρ p • besselOrbitalIntegral volume
+    have h_tensor : ∑ p, v (b, A i b) p • (ρ p • leftTranslateCorrelation volume
           (fun g : InfinitePlace E → 𝔰.G₁ ↦ .toLp 2 (S.besselFn side g))
           (S.ratToInf (weylElem 𝔰.ϱ (a p) * γ))) =
         w • F.groupMeasure.real F.congruenceSubgroup • ∑ p, S.cosetAmplitude side c
@@ -632,7 +637,7 @@ lemma IsFillingData.sum_sq_norm_sum_cosetAmplitude_le_headSumNormSq [WeilData E]
       rw [← sum_image (f := fun x ↦ ENNReal.ofReal (star (v x) ⬝ᵥ R *ᵥ v x).re) h_distinct.injOn]
       exact sum_le_sum_of_subset (Finset.subset_univ _)
     _ = _ := by
-      rw [PlaceData.headSumNormSq_eq_sum, Complex.re_sum, ofReal_sum_of_nonneg fun x _ ↦ h_nonneg x]
+      rw [PlaceData.weightedOrbitalPairingSum_eq_sum, Complex.re_sum, ofReal_sum_of_nonneg fun x _ ↦ h_nonneg x]
 
 /-- The terms over one point `e`. Let the inverse of the level `M = S.ideleM` be integral off `T`,
 and let `F` be a filling datum at `T`. Let `Z` be a group between the congruence group
@@ -670,7 +675,7 @@ lemma IsFillingData.mul_sum_norm_sum_cosetAmplitude_sq_le_fiberPairing [WeilData
     (he : ∀ i : ι, orbitPoint 𝔰.top (S.toPlaces T (S.translateByClassReps (c i) (c' i) (γ i)))⁻¹ =
       e)
     {a : J → ℕ → Eˣ} {R : Matrix J J ℂ} (R_psd : R.PosSemidef) {ρ : J → ℝ} {w : ℝ}
-    (hR : ∀ i : ι, R = .gram ℂ fun p : J ↦ ρ p • besselOrbitalIntegral volume
+    (hR : ∀ i : ι, R = .gram ℂ fun p : J ↦ ρ p • leftTranslateCorrelation volume
       (fun g : InfinitePlace E → 𝔰.G₁ ↦ .toLp 2 (S.besselFn side g))
       (S.ratToInf (weylElem 𝔰.ϱ (a p) * γ i)))
     (h_weight : ∀ p : J, ρ p * (F.headDensity 𝔰.ϱ (Units.map (ratToPlaces T) ∘ a p) 1).toReal = w)
@@ -683,7 +688,7 @@ lemma IsFillingData.mul_sum_norm_sum_cosetAmplitude_sq_le_fiberPairing [WeilData
       .ofReal (∑ p : J, ∑ q : J, R p q * F.fiberPairing Z (ω p) (ω q) e).re := by
   classical
   -- Group the classes by the pair of the right class and the rational element, and bound each
-  -- group by `sum_sq_norm_sum_cosetAmplitude_le_headSumNormSq`. Different pairs have positions in
+  -- group by `sum_sq_norm_sum_cosetAmplitude_le_weightedOrbitalPairingSum`. Different pairs have positions in
   -- different cosets of `F.congruenceSubgroup`.
   intro ω
   obtain _ | ⟨⟨i₀⟩⟩ := isEmpty_or_nonempty ι
@@ -704,7 +709,7 @@ lemma IsFillingData.mul_sum_norm_sum_cosetAmplitude_sq_le_fiberPairing [WeilData
     exact Subtype.ext (Prod.ext_iff.2 (hF.classes_eq_and_eq_of_inv_mul_mem_congruenceSubgroup rfl
       (hγ i) (hγ k)
       (h_tail i k) (h_col i k) (h_off i) (h_off k) (by simpa [pos, pair] using hK)))
-  refine .trans ?_ (sum_headSumNormSq_le_fiberPairing Z R_psd ω h_point h_sep)
+  refine .trans ?_ (sum_weightedOrbitalPairingSum_le_fiberPairing Z R_psd ω h_point h_sep)
   rw [mul_assoc, ← Finset.sum_fiberwise univ (Set.rangeFactorization pair), mul_sum]
   gcongr with x
   obtain ⟨_, k, rfl⟩ := x
@@ -712,7 +717,7 @@ lemma IsFillingData.mul_sum_norm_sum_cosetAmplitude_sq_le_fiberPairing [WeilData
   have h_inj_fiber : (fun i : {i // pair i = pair k} ↦ S.reduction (n i)).Injective :=
     fun i i' h ↦ Subtype.ext (h_inj (by simp [h_same i, h_same i', h]))
   rw [hR k]
-  refine .trans (le_of_eq ?_) (hF.sum_sq_norm_sum_cosetAmplitude_le_headSumNormSq (hγ k)
+  refine .trans (le_of_eq ?_) (hF.sum_sq_norm_sum_cosetAmplitude_le_weightedOrbitalPairingSum (hγ k)
     h_inj_fiber (fun i ↦ hn i) h_weight (h_off k) h_head)
   rw [sum_subtype (F := inferInstance) (p := (pair · = pair k)) _ (by simp [Subtype.ext_iff])]
   simp only [h_same, pair]
@@ -858,7 +863,7 @@ hyperbolic pairs (`floorGroup 𝔰.ϱ`) and with `⟨z, γ i z⟩ = t`, translat
 representatives integral off `T` and `n i` in `Z` at `T`; there is at least one term, `i₀`. Let
 `N < ‖t‖` at all infinite places, and let the heads have entry `t` at `ϱ`. Assume that `R` is, for
 every `i`, the Gram matrix of the tensors `ρ p • ∫ W(y) ⊗ W((w_p γ i)⁻¹ y)^* dy`
-(`besselOrbitalIntegral`), and that `ρ p` times the head density is `r * √G`, where
+(`leftTranslateCorrelation`), and that `ρ p` times the head density is `r * √G`, where
 `G = (∏ v, (‖t‖_v² - N²)) ^ (k - 1)`. Then the squared norms of the sums over `p` of
 `S.cosetAmplitude` at `w_p γ i`, times `r ^ 2`, add up to at most
 `(1 + S.b⁻⁶) * S.scaledSiegelConst` times the real part of
@@ -881,7 +886,7 @@ theorem IsFillingData.sum_mul_norm_sum_cosetAmplitude_sq_le_lastEntryDensity
     (h_head : ∀ p : J, ∀ l < 𝔰.ϱ,
       (a p l : E) ∈ ratIntegralOff T ∧ ((a p l)⁻¹ : Eˣ).val ∈ ratIntegralOff T)
     {R : Matrix J J ℂ} {ρ : J → ℝ} {r : ℝ}
-    (hR : ∀ i : j, R = .gram ℂ fun p : J ↦ ρ p • besselOrbitalIntegral volume
+    (hR : ∀ i : j, R = .gram ℂ fun p : J ↦ ρ p • leftTranslateCorrelation volume
       (fun g : InfinitePlace E → 𝔰.G₁ ↦ .toLp 2 (S.besselFn side g))
       (S.ratToInf (weylElem 𝔰.ϱ (a p) * γ i)))
     (h_weight : ∀ p : J, ρ p * (F.headDensity 𝔰.ϱ (Units.map (ratToPlaces T) ∘ a p) 1).toReal =

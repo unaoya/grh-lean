@@ -1,9 +1,9 @@
 module
 
-public import Lib.Adelic.Hecke.MatrixWeightsAndSubstitutions
+public import Lib.General.LinearAlgebra.MatrixWeightsAndSubstitutions
 public import Lib.DiscreteSeries.FlenstedJensen.PsiKTypes
 public import Lib.GLn.SchurModule.GramMatrix
-public import Lib.Adelic.Hecke.WeightsAndPolynomials
+public import Lib.General.LinearAlgebra.WeightsAndPolynomials
 public import Lib.Adelic.QuotientMeasure.Basic
 
 /-!

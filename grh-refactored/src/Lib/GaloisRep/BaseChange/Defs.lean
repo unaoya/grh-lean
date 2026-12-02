@@ -47,14 +47,6 @@ namespace New
 
 /-! ## Twisted norms, tame actions and profinite rings -/
 
-/-- A form of profiniteness that allows passing to the limit. Every sequence `x` has exactly one `L`
-such that, for each natural number `M ≠ 0`, `M` divides `x N - L` for all `N` in a set of the
-hyperfilter (a fixed ultrafilter on `ℕ` that contains the cofinite sets). For the topology given by
-the ideals `(M)`, existence of `L` is a form of compactness and uniqueness says that only `0` is
-divisible by every `M ≠ 0`. -/
-def IsProfiniteRing (R : Type*) [CommRing R] : Prop :=
-  ∀ x : ℕ → R, ∃! L : R, ∀ M ≠ (0 : ℕ), ∀ᶠ N : ℕ in Filter.hyperfilter ℕ, Nat.cast M ∣ x N - L
-
 /-!
 ## Matching pairs and split cocycles
 

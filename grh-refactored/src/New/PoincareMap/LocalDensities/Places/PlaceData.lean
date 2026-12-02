@@ -28,7 +28,7 @@ Notions from other files:
 * `New.Floors.PlaceData`, `New.Floors.PlaceData.floorMeasure`, `New.Floors.PlaceData.groupMeasure`:
   the data and the measures.
 * `New.Floors.PlaceData.IsNear`, `New.Floors.PlaceData.IsStable`,
-  `New.Floors.PlaceData.stableProducts`, `New.Floors.PlaceData.depth`,
+  `New.Floors.PlaceData.stableProducts`, `New.Floors.PlaceData.invStableProductVolume`,
   `New.Floors.PlaceData.depthWeight`: points near K, stable vectors, their products with e_a, depth
   and the weight.
 * `New.Floors.PlaceData.measurePreserving_orbitPoint`: a floor measure maps to the measure of the
@@ -219,8 +219,9 @@ def stableProducts (a : Fin 𝔰.ϱ) (x y : T.G) : Set A :=
 /-- The depth of the vector e_a at the points x and x y: the inverse of the volume of 𝔡_a. In the
 place data that are used it is as follows. At the finite places it is the index of the ideal 𝔡_a if
 x is near at a + 1. At a real place it is 1 / π times the infimum of |ζ|² at x plus |ζ|² at x y over
-the duals ζ of e_a in Y^(a) (`New.Floors.RealPlaceSizes.depth_eq`). -/
-def depth (a : Fin 𝔰.ϱ) (x y : T.G) : ℝ≥0∞ := (volume (F.stableProducts a x y))⁻¹
+the duals ζ of e_a in Y^(a) (`New.Floors.RealPlaceSizes.invStableProductVolume_eq`).
+The name `depth` referred to smaller stable-product sets giving larger inverse volumes. -/
+def invStableProductVolume (a : Fin 𝔰.ϱ) (x y : T.G) : ℝ≥0∞ := (volume (F.stableProducts a x y))⁻¹
 
 /-- The exponent s of the depths in `depthWeight`: the rank of X' minus (3 n + 1 + m). -/
 abbrev volumeExponent : ℕ := card F.FreeIndex - (3 * 𝔰.n + 1 + m)
@@ -228,7 +229,7 @@ abbrev volumeExponent : ℕ := card F.FreeIndex - (3 * 𝔰.n + 1 + m)
 /-- The weight of length j at the points x and x y: the product of the powers depth^(-s),
 s = `F.volumeExponent`, over the first j vectors e_a. -/
 def depthWeight (j : ℕ) (x y : T.G) : ℝ≥0∞ :=
-  ∏ a : Fin 𝔰.ϱ with a.val < j, (F.depth a x y)⁻¹ ^ F.volumeExponent
+  ∏ a : Fin 𝔰.ϱ with a.val < j, (F.invStableProductVolume a x y)⁻¹ ^ F.volumeExponent
 
 /-- The common vectors: the ω in X' that are killed by the rows of v and are short from g
 and g z. -/

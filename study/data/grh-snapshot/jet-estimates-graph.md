@@ -152,9 +152,9 @@ flowchart TD
 | `hasConjugateGrowth_schurCoeffPoly` | JetEstimates.Size.GaloisJetBounds:293 | 38 | 27 |  |
 | `instNumberFieldE` | Setting.FieldTower:166 | 1 | 9 |  |
 
-### ② 大きさ = s_∞（L 値）：`CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（New.ThetaLift.PairLifts.PairLiftConjugateNorm:277）
+### ② 大きさ = s_∞（L 値）：`CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq`（New.ThetaLift.PairLifts.PairLiftConjugateNorm:333）
 
-閉包：New の宣言 488（定理 311、行数の合計 5253）、Lib の宣言 5477、New のモジュール 37。別の評価は使わない。
+閉包：New の宣言 489（定理 313、行数の合計 5255）、Lib の宣言 5477、New のモジュール 37。別の評価は使わない。
 
 ```mermaid
 flowchart TD
@@ -164,7 +164,7 @@ flowchart TD
   subgraph f1["NumberTheory.Fields"]
     m1["AdelicRepresentatives（7）"]
     m2["ChosenPlaces（11）"]
-    m7["CriticalPairs（11）"]
+    m7["CriticalPairs（10）"]
     m8["CyclotomicDifferent（44）"]
     m9["CyclotomicFrames（5）"]
     m10["FiniteImageTrace（5）"]
@@ -181,7 +181,7 @@ flowchart TD
     m6["TwistConductorPlaces（1）"]
   end
   subgraph f3["Setting"]
-    m16["AdmissibleData（27）"]
+    m16["AdmissibleData（26）"]
     m19["FieldTower（34）"]
     m20["FieldsAndPlaces（23）"]
     m21["Magnitudes（1）"]
@@ -214,7 +214,7 @@ flowchart TD
   subgraph f10["ThetaLift.PairLifts"]
     m33["CharacterLiftNorm（25）"]
     m34["CriticalCharacterPairLift（39）"]
-    m35[["② PairLiftConjugateNorm（11）"]]
+    m35[["② PairLiftConjugateNorm（14）"]]
     m36["PairLiftGaloisEquivariance（1）"]
   end
   m0 --> m5
@@ -281,15 +281,8 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `CriticalPair.exists_norm_map_inner_jetScaledPairLift_eq_mul` | ThetaLift.PairLifts.PairLiftConjugateNorm:185 | 21 | 365 |  |
-| `CriticalPair.norm_normalizedPairLift_sq_eq_mul_inner` | ThetaLift.PairLifts.PairLiftConjugateNorm:95 | 24 | 309 |  |
-| `pairLiftLogConstant_spec` | ThetaLift.PairLifts.PairLiftConjugateNorm:226 | 50 | 255 |  |
-| `vacuumScale_ne_zero` | ThetaFunction.SpaceTheta.VacuumData:465 | 2 | 161 |  |
-| `instIsCMFieldE` | Setting.AdmissibleData:188 | 1 | 50 |  |
-| `instNeZeroNatM` | Setting.AdmissibleData:249 | 1 | 50 |  |
+| `_private.New.ThetaLift.PairLifts.PairLiftConjugateNorm.0.New.Data.CriticalPair.exists_common_log_norm_term` | ThetaLift.PairLifts.PairLiftConjugateNorm:287 | 45 | 488 |  |
 | `instNumberFieldE` | Setting.AdmissibleData:188 | 1 | 48 |  |
-| `apply_Phi_eq_Phi_placePerm` | NumberTheory.Fields.InfinitePlacePermutation:36 | 11 | 28 |  |
-| `bigOmega_pos` | Setting.FieldTower:220 | 4 | 16 |  |
 
 ### ③ jet の付値 ≥ s_fin：`norm_schurJet_jetSeries_le_of_charges`（New.JetEstimates.Divisibility.VacuumJetBounds:185）
 
@@ -357,22 +350,22 @@ flowchart TD
     m34(["⓪ NormalForm（14）"])
     m35["Resolution（14）"]
   end
-  subgraph f12["YoungDiagram"]
-    m36["ProductsOfMinors（2）"]
-    m37["TruncatedDiagramCounts（5）"]
+  subgraph f12["YoungDiagram.General"]
+    m36["ColumnCounts（5）"]
+    m37["ProductsOfMinors（2）"]
   end
   m0 --> m5
   m1 --> m5
   m2 --> m4
   m2 --> m16
-  m2 --> m36
+  m2 --> m37
   m3 --> m1
   m3 --> m2
   m3 --> m34
   m4 --> m0
   m4 --> m17
-  m5 --> m37
-  m6 --> m36
+  m5 --> m36
+  m6 --> m37
   m7 --> m3
   m7 --> m6
   m7 --> m27
@@ -497,22 +490,22 @@ flowchart TD
     m39["KernelGauge（2）"]
     m40[["③′ SchurJetGauge（3）"]]
   end
-  subgraph f13["YoungDiagram"]
-    m41["ProductsOfMinors（2）"]
-    m42["TruncatedDiagramCounts（5）"]
+  subgraph f13["YoungDiagram.General"]
+    m41["ColumnCounts（5）"]
+    m42["ProductsOfMinors（2）"]
   end
   m0 --> m5
   m1 --> m5
   m2 --> m4
   m2 --> m16
-  m2 --> m41
+  m2 --> m42
   m3 --> m1
   m3 --> m2
   m3 --> m36
   m4 --> m0
   m4 --> m17
-  m5 --> m42
-  m6 --> m41
+  m5 --> m41
+  m6 --> m42
   m7 --> m3
   m7 --> m6
   m7 --> m28

@@ -138,9 +138,8 @@ lemma heckeValueRatioFactors_spec (j : D.LiftIndex) :
     Option.getD, ← prod_Ioc_consecutive _ zero_le le_self_add]
   ring
 
-/-- The inverse Hecke value with the normalized main-pair values supplied as `G`.
-The remaining factors are the inverse ratios of the ramified lower points. This replaces
-the Hecke-value part of `heightLe_inv_heckeValueProd_div`. -/
+/-- Square the product of the main-pair reciprocals `G a ϑ` and the reciprocals of
+the signed ramified ratios. Multiply by `((ϑ.normQ : ℂ) ^ heckeRatioExponent j)⁻¹`. -/
 noncomputable def normalizedHeckeValueReciprocal (j : D.LiftIndex)
     (G : ↥(heckeMainIndices D) → D.Twist → ℂ) (ϑ : D.Twist) : ℂ :=
   ((ϑ.normQ : ℂ) ^ heckeRatioExponent j)⁻¹ *

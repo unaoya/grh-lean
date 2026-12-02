@@ -8,7 +8,7 @@
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `sharpnessVacuumScale_spec_of_degreeConditions` | JetEstimates.Sharpness.AdmissibleData:307 | 34 | 783 | 8010 | 3232 | 626 | 2940 | `Lib.Weil.Construction`（298）、`Lib.CM.Integrality`（266）、`Lib.ClassField.Places`（230）、`Lib.Adelic.FiniteAdeles`（186） | Sharpness with explicit local degree conditions and the multiplicative conjugate bound. |
+| `sharpnessVacuumScale_spec_of_degreeConditions` | JetEstimates.Sharpness.AdmissibleData:307 | 34 | 783 | 8010 | 3232 | 626 | 2940 | `Lib.Weil.Construction`（298）、`Lib.CM.Integrality`（266）、`Lib.ClassField.Places`（230）、`Lib.Adelic.FiniteAdeles`（187） | Sharpness with explicit local degree conditions and the multiplicative conjugate bound. |
 | `IsDegreeInWeightInterval.toSharpnessDegreeConditions` | JetEstimates.Sharpness.AdmissibleData:39 | 7 | 147 | 728 | 292 | 13 | 0 |  | The uniform degree window supplies the local conditions for the sharpness argument. |
 | `sharpnessVacuumConjugateBound_le` | JetEstimates.Sharpness.AdmissibleData:271 | 35 | 133 | 719 | 292 | 3 | 0 |  | Degrees at most `2 b` give the numerical exponential bound. |
 
@@ -55,16 +55,16 @@
 | `Lib.Weil.Construction` | 298 |
 | `Lib.CM.Integrality` | 275 |
 | `Lib.ClassField.Places` | 257 |
-| `Lib.Adelic.FiniteAdeles` | 187 |
+| `Lib.Adelic.FiniteAdeles` | 188 |
 | `Lib.Weil.MixedModel` | 179 |
 | `Lib.CM.Sigma` | 152 |
 | `Lib.General.NumberTheory` | 130 |
 | `Lib.Weil.HeisenbergRepresentation` | 123 |
 | `Lib.ClassField.GaloisCohomology` | 120 |
+| `Lib.Adelic.Unitary` | 115 |
+| `Lib.General.Groups` | 112 |
 | `Lib.Weil.ThetaExpansions` | 108 |
 | `Lib.CM.FormalGroup` | 107 |
-| `Lib.Adelic.Unitary` | 102 |
 | `Lib.General.LinearAlgebra` | 98 |
 | `Lib.ClassField.Global` | 95 |
-| `Lib.General.Algebra` | 92 |
 

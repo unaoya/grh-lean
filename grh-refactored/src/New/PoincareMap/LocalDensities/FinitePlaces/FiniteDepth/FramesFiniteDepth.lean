@@ -245,17 +245,17 @@ theorem prod_mem_of_formMajorant_ne_zero (Z : F.IntermediateGroup) {j : ℕ}
   -- of the Weyl elements of `p` and of `q` respectively are near at `j`.
   obtain ⟨y, -, hy⟩ :
       ∃ y ∈ floorGroup 0,
-        F.pivotL1Norm j (frameCorrelation Z.besselVector 1) y (y * x) *
-          F.pivotL1Norm j (frameCorrelation Z.besselVector (weylRatio j p q))
+        F.floorCorrelationL1Norm j (frameCorrelation Z.besselVector 1) y (y * x) *
+          F.floorCorrelationL1Norm j (frameCorrelation Z.besselVector (weylRatio j p q))
             ((weylElem j p)⁻¹ * y) ((weylElem j p)⁻¹ * y * x) ≠ 0 :=
     exists_ne_zero_of_ae ae_partialGroupMeasure_mem hx
   obtain ⟨σ, hσ, h_first⟩ : ∃ σ ∈ floorGroup j,
       ⟪Z.besselVector (σ * y), Z.besselVector (1 * (σ * (y * x)))⟫_ℂ ≠ 0 :=
-    exists_ne_zero_of_pivotL1Norm_ne_zero (left_ne_zero_of_mul hy)
+    exists_ne_zero_of_floorCorrelationL1Norm_ne_zero (left_ne_zero_of_mul hy)
   obtain ⟨τ, hτ, h_second⟩ : ∃ τ ∈ floorGroup j,
       ⟪Z.besselVector (τ * ((weylElem j p)⁻¹ * y)),
         Z.besselVector (weylRatio j p q * (τ * ((weylElem j p)⁻¹ * y * x)))⟫_ℂ ≠ 0 :=
-    exists_ne_zero_of_pivotL1Norm_ne_zero (right_ne_zero_of_mul hy)
+    exists_ne_zero_of_floorCorrelationL1Norm_ne_zero (right_ne_zero_of_mul hy)
   have h_near {ρ z : T.G} (hρ : ρ ∈ floorGroup j) (hz : Z.besselVector (ρ * z) ≠ 0) :
       F.IsNear j z :=
     ((isCut_besselVector Z).isNear_of_ne_zero hz).of_floorGroup_mul hρ le_rfl
@@ -469,13 +469,13 @@ theorem mem_positions_of_formMajorant_ne_zero {F : PlaceData ι T (m + 1)} {x : 
   -- position.
   obtain ⟨y, -, hy⟩ :
       ∃ y ∈ floorGroup 0,
-        F.pivotL1Norm j (frameCorrelation Z.besselVector 1) y (y * x) *
-          F.pivotL1Norm j (frameCorrelation Z.besselVector (weylRatio j p q))
+        F.floorCorrelationL1Norm j (frameCorrelation Z.besselVector 1) y (y * x) *
+          F.floorCorrelationL1Norm j (frameCorrelation Z.besselVector (weylRatio j p q))
             ((weylElem j p)⁻¹ * y) ((weylElem j p)⁻¹ * y * x) ≠ 0 :=
     exists_ne_zero_of_ae ae_partialGroupMeasure_mem hx
   obtain ⟨σ, -, h_pair⟩ :
       ∃ σ ∈ floorGroup j, ⟪Z.besselVector (σ * y), Z.besselVector (1 * (σ * (y * x)))⟫_ℂ ≠ 0 :=
-    exists_ne_zero_of_pivotL1Norm_ne_zero (left_ne_zero_of_mul hy)
+    exists_ne_zero_of_floorCorrelationL1Norm_ne_zero (left_ne_zero_of_mul hy)
   rw [one_mul] at h_pair
   obtain ⟨u, hu, v, hv, -, h_lev⟩ :
       ∃ u ∈ besselU, ∃ v ∈ besselU,

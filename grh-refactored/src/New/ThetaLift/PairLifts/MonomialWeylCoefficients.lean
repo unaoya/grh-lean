@@ -3,7 +3,7 @@ module
 public import New.ThetaLift.PairLifts.CriticalCharacterPairLift
 public import Lib.Weil.CompactLift.DefiniteThetaLift
 public import New.ThetaLift.DescentPair.VectorKernel
-public import New.YoungDiagram.RegularParameters.CompatibleDiagramBoxes
+public import New.YoungDiagram.General.RegularParameters.CompatibleDiagramBoxes
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.DualPair.GaloisLaw
@@ -26,9 +26,9 @@ public import New.AutomorphicForm.FormSpaces.PrincipalForms
 public import Lib.Weil.Seesaw
 public import New.ThetaLift.DescentPair.AuxiliaryPair
 public import New.ThetaFunction.SpaceTheta.VacuumData
-public import New.YoungDiagram.LiftIndicesAndLabels
+public import New.YoungDiagram.Indices.RowIndices
 public import New.NumberTheory.Fields.SplitLevel.Residues
-public import New.YoungDiagram.LiftRanks
+public import New.YoungDiagram.Indices.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.Levels.SourceForms
 public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
@@ -47,9 +47,9 @@ public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
 public import New.Setting.ScaleAndTowerBounds
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
-public import Lib.LocalGL.Shintani.LabelCharacters
+public import Lib.General.FiniteGL.Shintani.LabelCharacters
 public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
-public import New.YoungDiagram.Weights
+public import New.YoungDiagram.Weights.Weights
 public import New.YoungDiagram.Parameters
 
 /-!
@@ -65,7 +65,7 @@ noncomputable section
 
 section MonomialCoefficientVector
 
-open Nat Matrix Fintype MvPolynomial New Finset Function
+open Nat Matrix Fintype MvPolynomial New Finset Function NumberField
 
 /-- For each `τ` in `Φ` take variables in rows `n τ` and columns `ℕ`, and the partition with `κ τ h`
 columns of height `h < rankAt n τ = card (n τ)`. The space `nablaFamily ℂ n κ` of polynomials that
@@ -127,39 +127,37 @@ lemma New.Rows.prod_weylColumnExponent {Φ n : Type} {M : Type*} [CommMonoid M] 
     Finsupp.prod_mapDomain_index_inj (injective_id.prodMap (e.injective.prodMap injective_id))
 
 /-- The coefficients of the column monomial in the integral Weyl basis. -/
-noncomputable def New.Rows.integralWeylCoefficients {P : Parameters}
-    {D : Data P} {n : Type}
-    [Fintype n] [DecidableEq n] (X : LValueData D.E n) {r : ℕ} (e : Fin r ↪ n)
-    (α : D.Φ × Fin r × Unit →₀ ℕ) :
+noncomputable def New.Rows.integralWeylCoefficients {E n : Type} [Field E] [CMType E]
+    [Fintype n] [DecidableEq n] (X : LValueData E n) {r : ℕ} (e : Fin r ↪ n)
+    (α : InfinitePlace E × Fin r × Unit →₀ ℕ) :
     WeylIndex n (mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus) → ℤ :=
   (·.coeff (New.Rows.weylColumnExponent e α)) ∘
     nablaBasis ℤ (fun _ ↦ n) (mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus)
 
 /-- The integral Weyl coefficients represent the prescribed monomial in the indicated rows. -/
-lemma New.Rows.integralWeylCoefficients_spec {P : Parameters}
-    {D : Data P} {n : Type}
-    [Fintype n] [DecidableEq n] (X : LValueData D.E n) {r : ℕ} (e : Fin r ↪ n)
-    {α : D.Φ × Fin r × Unit →₀ ℕ} (hα : ∀ τ : D.Φ, ∑ i : Fin r, α (τ, i, ()) = X.rowLength τ) :
+lemma New.Rows.integralWeylCoefficients_spec {E n : Type} [Field E] [CMType E]
+    [Fintype n] [DecidableEq n] (X : LValueData E n) {r : ℕ} (e : Fin r ↪ n)
+    {α : InfinitePlace E × Fin r × Unit →₀ ℕ} (hα : ∀ τ : InfinitePlace E, ∑ i : Fin r, α (τ, i, ()) = X.rowLength τ) :
     let v := New.Rows.integralWeylCoefficients X e α
     -- (a) the polynomial of `v` is a multiple of the monomial, moved to the rows `e`
     X.descentPair.fockPoly (star ((↑) ∘ v)) =
-        ((∏ τ : D.Φ, (X.rowLength τ)!) / α.prod fun _ (k : ℕ) ↦ (k ! : ℂ)) •
+        ((∏ τ : InfinitePlace E, (X.rowLength τ)!) / α.prod fun _ (k : ℕ) ↦ (k ! : ℂ)) •
           renameRowsCols e id (monomial α 1) ∧
       -- (b) `v` is fixed by every `g` whose columns `e` are those of `1`
-      ∀ {R : Type} [Field R] [CharZero R] {g : D.Φ → GL n R},
-        (∀ (τ : D.Φ) (a : Fin r) (b : n), (g τ).val b (e a) = if b = e a then 1 else 0) →
+      ∀ {R : Type} [Field R] [CharZero R] {g : InfinitePlace E → GL n R},
+        (∀ (τ : InfinitePlace E) (a : Fin r) (b : n), (g τ).val b (e a) = if b = e a then 1 else 0) →
         weylRep (mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus)
           X.descentPair.detExp g *ᵥ ((↑) ∘ v) = (↑) ∘ v := by
   -- Let `δ` be the exponent of the monomial moved to the rows `e` and column `0`; the vector
   -- lists the coefficients of `δ` in the basis polynomials `nablaBasis`.
   dsimp only [New.Rows.integralWeylCoefficients]
-  let ι (c : D.Φ × n × Unit) : (Σ _ : D.Φ, n) × ℕ := (⟨c.1, c.2.1⟩, 0)
+  let ι (c : InfinitePlace E × n × Unit) : (Σ _ : InfinitePlace E, n) × ℕ := (⟨c.1, c.2.1⟩, 0)
   have hι : Injective ι := fun c c' h ↦ by simpa [ι, Prod.ext_iff] using h
   set δ := New.Rows.weylColumnExponent e α
-  have prod_δ {M : Type} [CommMonoid M] (f : (Σ _ : D.Φ, n) × ℕ → ℕ → M) :
+  have prod_δ {M : Type} [CommMonoid M] (f : (Σ _ : InfinitePlace E, n) × ℕ → ℕ → M) :
       δ.prod f = α.prod fun c k ↦ f (⟨c.1, e c.2.1⟩, 0) k :=
     New.Rows.prod_weylColumnExponent e α f
-  set κ : D.Φ → ℕ → ℕ := mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus
+  set κ : InfinitePlace E → ℕ → ℕ := mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus
   refine ⟨?_, fun {R _ _ g} hg ↦ ?_⟩
   · -- the variables lie in column `0` and the degree at `τ` is `X.rowLength τ`, so the monomial is
     -- semi-invariant

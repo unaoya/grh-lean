@@ -19,13 +19,13 @@ public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
 public import New.Setting.ScaleAndTowerBounds
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
-public import New.YoungDiagram.LiftIndicesAndLabels
-public import Lib.LocalGL.Shintani.LabelCharacters
+public import New.YoungDiagram.Indices.RowIndices
+public import Lib.General.FiniteGL.Shintani.LabelCharacters
 public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
 public import New.ThetaLift.UpperRow.LiftLawsModuloN
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
-public import New.YoungDiagram.Weights
+public import New.YoungDiagram.Weights.Weights
 public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
 public import New.AutomorphicForm.Spaces.GradedLattices
 public import New.ThetaLift.Chains.AdmissibleTranslateCombinations
@@ -255,7 +255,8 @@ theorem chainCombination_eq_sum {ϑ : D.TameChar} {Ψ : D.Translations →₀ �
 
 /-- The combination `Ψ` of the chains of `m` lifts whose data are translates of the integral vacuum,
 followed by the restriction to `Y_m`. The composite lift of a chain datum has this form, with `Ψ`
-obtained by expanding its glued tensor (`IsChainDatum.expandedChainDatum_spec`). -/
+obtained by expanding its glued tensor
+(`IsChainDatum.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq`). -/
 def restrictedChain (Ψ : D.Translations →₀ ℂ) :
     D.SourceForm →ₗ[ℂ] AlgForm (E := D.E) (D.Y D.m) D.columnsY (D.lastEntry D.m) :=
   D.restrictToY ∘ₗ chainCombination ϑ Ψ D.translateDatum D.m ∘ₗ D.SourceForm.subtype
@@ -317,18 +318,18 @@ def supportedTranslations (q : ℕ) : Set D.Translations :=
 on the finite set `ϑ.Q`. Let `q` be the product of their norms and `M` the
 principal level `D.M`. The translations in the support of `Ψ` vanish at the places prime to `M q`
 and lie in `admissibleTranslations q`; the values of `Ψ` are integral away from `q`, with
-denominator `1`; if `ϑ.Q` is empty, then `∑ x, |σ (Ψ x)| ≤ M ^ (3 f m n_m²)` for every automorphism
+denominator `1`; if `ϑ.Q` is empty, then `∑ x, |σ (Ψ x)| ≤ bound` for every automorphism
 `σ` of `ℂ`; and the glued tensor is jointly invariant. -/
-structure IsChainDatum (Ψ : D.Translations →₀ ℂ) : Prop extends IsAdmissibleCoeffs
+structure IsChainDatum (Ψ : D.Translations →₀ ℂ) (bound : ℝ) : Prop extends IsAdmissibleCoeffs
     (D.admissibleTranslations ϑ.normQ ∩ D.supportedTranslations (D.M * ϑ.normQ))
-    ϑ.normQ 1 (ϑ.Q = ∅) (D.M ^ (3 * D.f * D.m * D.n D.m ^ 2)) Ψ where
+    ϑ.normQ 1 (ϑ.Q = ∅) bound Ψ where
   /-- The glued tensor is jointly invariant. -/
   isInvariant : (gluedTensor Ψ).IsInvariant ϑ
 
 /-- The translations in the support of a chain datum for `ϑ` are admissible for the norm of its
 set `Q` of places: times the conjugate of `D.piM` they are integral away from that norm. -/
 lemma IsChainDatum.mem_admissibleTranslations {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
-    (hΨ : IsChainDatum ϑ Ψ) {x : D.Translations} (hx : x ∈ Ψ.support) :
+    {bound : ℝ} (hΨ : IsChainDatum ϑ Ψ bound) {x : D.Translations} (hx : x ∈ Ψ.support) :
     x ∈ D.admissibleTranslations ϑ.normQ :=
   Set.inter_subset_left (hΨ.support_subset x hx)
 
@@ -358,10 +359,8 @@ noncomputable def compositeLift (ϑ : D.TameChar) (Ψ : D.Translations →₀ �
 /-- A weak chain datum: the coefficients `Ψ` of a jointly invariant sum of translates of the
 integral vacuum. The conditions are those of a chain datum, but there is no gluing, the translations
 need not vanish anywhere and may have denominators above `N`, and the coefficient norm is at most
-`bound` if `ϑ.Q` is empty. The default `exp (D.x ^ 60)` bounds both the original coefficients and
-their expansion after gluing. -/
-structure IsWeakChainDatum (Ψ : D.Translations →₀ ℂ)
-    (bound : ℝ := Real.exp (D.x ^ 60)) : Prop extends
+`bound` if `ϑ.Q` is empty. -/
+structure IsWeakChainDatum (Ψ : D.Translations →₀ ℂ) (bound : ℝ) : Prop extends
     IsAdmissibleCoeffs (D.admissibleTranslations (ϑ.normQ * D.N)) ϑ.normQ 1 (ϑ.Q = ∅)
       bound Ψ where
   /-- The tensor `∑ x, Ψ x • ⊗ⱼ translateDatum x j` is jointly invariant. -/

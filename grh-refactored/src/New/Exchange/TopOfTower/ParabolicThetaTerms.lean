@@ -115,7 +115,8 @@ the image of the frame of D. Let v be a real Schwartz vector and
 Schwartz–Bruhat with support in a set Ω; here χ⁻¹ is `invOnUnits χ`, zero off the units of O. Then,
 for any characters β, γ of the norm-one ideles in the Weil representation, the terms of the theta
 kernel of v ⊗ Φ (vacuum at the other finite places) at n(c, z) m(q, g) are integrable over
-[U(V)]. -/
+[U(V)]. Where `Φ` is nonzero, `det (y (K|I) N)` is an integral unit. The inverse of
+`y (K|I) N`, multiplied on the left by `N`, gives a right inverse for `y (K|I)`. -/
 lemma hasIntegrableTerms_localDatum_of_eq_stdDatum (hπ : ReadsAt A π) (β γ : AutChar E)
     (hΦ : Φ ∈ schwartzBruhat Ω)
     (hΦ_std : Φ = (adaptedFrame hπ D).stdDatum fun y : Matrix a (b ⊕ n) (LocProd P) ↦
@@ -151,7 +152,8 @@ and x' q = `scaleIdele E` • Y, with `scaleIdele E` the normalising idele of th
 the splitting Hecke character of the Weil data and `upsilonU1` its restriction to the norm-one
 ideles, and put β' = β `upsilonU1`^b, where b is the size of the isotropic frame. At the point
 (`D.radicalElement c z * D.levi (q, g)`, k), the term of x in the theta kernel of v ⊗ Φ with
-characters β' and γ is the product of ψ(½ tr(z xᴴJx)) χ_V(det q)⁻¹ |det q|^(a/2), where J = `V.J` is
+characters β' and γ is `phase * parabolicLeviFactor * finiteVacuumSlice * thetaOnRealData`.
+The first two factors together are ψ(½ tr(z xᴴJx)) χ_V(det q)⁻¹ |det q|^(a/2), where J = `V.J` is
 the form of V, a is the rank of V and χ_V = `γ.spaceChar a` is the Hecke character u ↦ γ(u/ū)
 υ(u)^(-a);
 * `vacuumFactor`, the non-zero constant in the formula for the slices of the vacuum, if y, the

@@ -3,7 +3,7 @@ module
 public import Lib.General.LinearAlgebra.ComplexUnitaryMatrices
 public import Lib.DiscreteSeries.Haar.CayleyChart
 public import Lib.General.LinearAlgebra.HermitianMatrices
-public import Lib.Adelic.Hecke.WeightsAndPolynomials
+public import Lib.General.LinearAlgebra.WeightsAndPolynomials
 public import Lib.Adelic.Unitary.NegativeSignCounts
 
 /-!

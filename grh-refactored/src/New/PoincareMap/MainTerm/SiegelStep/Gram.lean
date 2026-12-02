@@ -68,8 +68,10 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 
 
 /-- The normalising constant `r` of the main term, used with `k = 𝔰.k - 1`: the product over the
 infinite places of √`openCellConst` and powers of the squared scales `frameScaleSq` of the frame
-vectors, divided by the number of Bessel coordinates. -/
-noncomputable abbrev normalizingConst (S : BesselSeriesData E 𝔰) [S.HasLevelAndSizeBounds] (k : ℕ) : ℝ :=
+vectors, divided by the number of Bessel coordinates.
+The name `normalizingConst` referred to this factor in the normalization of the main term. -/
+noncomputable abbrev frameScaleProductOverBesselCard (S : BesselSeriesData E 𝔰)
+    [S.HasLevelAndSizeBounds] (k : ℕ) : ℝ :=
   (∏ v : NumberField.InfinitePlace E,
     √𝔰.openCellConst * ∏ a : Fin 𝔰.n, S.frameScaleSq v a ^ (k + 2 * a.rev)) /
       Fintype.card S.BesselCoord
@@ -82,7 +84,8 @@ filling datum for it. Let the head have ϱ first entries `p`, units off `T`, and
 `normalizedOrbitalIntegral` at `x v`; in it `openCellConst` is a ratio of volumes of compact unitary
 groups and `(S.besselSystem v).Index` indexes a basis of the value space of the Bessel functions at
 `v`. The second factor `G.headDensity` is a product of powers of the moduli of `p` for `P`. Their
-product is `S.normalizingConst kPred`, with `kPred = 𝔰.k - 1`, times the square root of (∏ (‖t‖² -
+product is `S.frameScaleProductOverBesselCard kPred`, with `kPred = 𝔰.k - 1`, times the square root
+of (∏ (‖t‖² -
 N²))^(𝔰.k - 1). By the product formula the powers of `p` cancel; the constant collects
 √`openCellConst`, the powers of the squared scales and the numbers of indices. -/
 lemma gramScalar_mul_headDensity [WeilData E]
@@ -99,7 +102,7 @@ lemma gramScalar_mul_headDensity [WeilData E]
         ∏ a ∈ Finset.range 𝔰.ϱ, ‖(x v a).val‖ ^ (𝔰.k + 1 + 2 * (𝔰.ϱ - (a + 1)))) *
       (G.headDensity 𝔰.ϱ (Units.map (ratToPlaces T) ∘ padTuple (fun b : Fin 𝔰.ϱ ↦ (p b).val) t)
         1).toReal =
-      S.normalizingConst kPred *
+      S.frameScaleProductOverBesselCard kPred *
         √((∏ v : NumberField.InfinitePlace E, (‖Φ v t.val‖ ^ 2 - S.N ^ 2)) ^ (𝔰.k - 1)) := by
   intro x
   have h_sqrt : √((∏ v : NumberField.InfinitePlace E, (‖Φ v t.val‖ ^ 2 - S.N ^ 2)) ^ (𝔰.k - 1)) =
@@ -113,11 +116,11 @@ lemma gramScalar_mul_headDensity [WeilData E]
   have h_scale (v : NumberField.InfinitePlace E) (a : ℕ) : S.frameScaleSq v a ≠ 0 :=
     (S.frameScaleSq_pos v a).ne'
   -- In the normalising constant, split off the scale of the last frame vector.
-  have h_const : S.normalizingConst kPred =
+  have h_const : S.frameScaleProductOverBesselCard kPred =
       (∏ v : NumberField.InfinitePlace E, √𝔰.openCellConst *
         ((∏ a : Fin 𝔰.ϱ, S.frameScaleSq v a ^ (kPred + 2 * (a.rev + 1))) *
           S.frameScaleSq v 𝔰.ϱ ^ kPred)) / Fintype.card S.BesselCoord := by
-    simp only [normalizingConst, Fin.prod_univ_castSucc, Fin.rev_castSucc, Fin.rev_last,
+    simp only [frameScaleProductOverBesselCard, Fin.prod_univ_castSucc, Fin.rev_castSucc, Fin.rev_last,
       Fin.val_castSucc, Fin.val_succ, Fin.val_last, Fin.val_zero, mul_zero, add_zero]
   rw [h_sqrt, h_const]
   simp [x, frameScaleSq.eq_1 S _ 𝔰.ϱ, div_pow, div_mul_eq_mul_div, div_sub_one, -one_div, hk,
@@ -133,7 +136,7 @@ index `a` under the embedding `Φ v`, times the squared scale `S.frameScaleSq v 
 vector `a` at `v`. The Weyl element `w_p` of the head sends `e_a` to `p_a e*_a` and `e*_a` to
 `e_a / p̄_a` for `a < ϱ`. Let `W = S.besselFn .cut` be the product over the infinite places of the
 cut Bessel functions W♭, which have bounded support modulo the Bessel subgroup, and let
-`besselOrbitalIntegral volume W γ` be the tensor ∫ W(g) ⊗ W(γ⁻¹ g)^* dg. Let `R p q` be the product
+`leftTranslateCorrelation volume W γ` be the tensor ∫ W(g) ⊗ W(γ⁻¹ g)^* dg. Let `R p q` be the product
 over `v` of `bandLimit 𝔰.n`, the top one of the forms on pairs of heads that the Bessel system at
 `v` provides for the sieve. Then `R` is the Gram matrix of the orbital integrals at `γ = w_p σ`,
 each weighted by the product over `v` of the scalar of `normalizedOrbitalIntegral`, √c_G · (|x_ϱ|² -
@@ -150,7 +153,7 @@ lemma prod_bandLimit_eq_gram [S.HasLevelAndSizeBounds] (h_bessel_bounds : S.HasB
       (∏ v : NumberField.InfinitePlace E, √𝔰.openCellConst *
           √(‖(x v p 𝔰.ϱ).val‖ ^ 2 - 1) ^ (𝔰.k - 1) / Fintype.card (S.besselSystem v).Index *
           ∏ a ∈ Finset.range 𝔰.ϱ, ‖(x v p a).val‖ ^ (𝔰.k + 1 + 2 * (𝔰.ϱ - (a + 1)))) •
-        besselOrbitalIntegral volume
+        leftTranslateCorrelation volume
           (fun g : NumberField.InfinitePlace E → 𝔰.G₁ ↦ WithLp.toLp 2 (S.besselFn .cut g))
           (S.ratToInf
             (Floors.FloorGroups.weylElem 𝔰.ϱ (padTuple (fun a : Fin 𝔰.ϱ ↦ (p a).val) t) * σ)) := by
@@ -173,7 +176,7 @@ lemma prod_bandLimit_eq_gram [S.HasLevelAndSizeBounds] (h_bessel_bounds : S.HasB
   -- the scaled orbital integrals of the product vector are the products of the local ones
   simp_rw [normalizedOrbitalIntegral, gram_apply, inner_smul_left_eq_smul, inner_smul_right_eq_smul,
     real_smul]
-  simp only [inner, besselFn, besselOrbitalIntegral, Pi.mul_apply, Pi.inv_apply, Complex.star_def,
+  simp only [inner, besselFn, leftTranslateCorrelation, Pi.mul_apply, Pi.inv_apply, Complex.star_def,
     prod_univ_sum, ratToInf_weylElem_mul, prod_mul_distrib, ← map_prod, sum_prod_type,
     ← integral_fintype_prod_volume_eq_prod, ← ofReal_prod]
   rfl'
@@ -213,7 +216,7 @@ lemma IsFillingData.mul_sum_norm_sum_cosetAmplitude_sq_le [S.HasLevelAndSizeBoun
     (hT_basis : S.latticeBasis ∈ intGL 𝔰.BesselIndex (integralOff T))
     (hT_N : (S.N : E)⁻¹ ∈ ratIntegralOff T)
     (h_off : ∀ i : ι, S.IsIntegralOff T (S.translateByClassReps (c i) (c' i) (σ i))) :
-    let r : ℝ := S.normalizingConst kPred
+    let r : ℝ := S.frameScaleProductOverBesselCard kPred
     -- the heads at the infinite place `v` and at `T`
     let x (v : NumberField.InfinitePlace E) (p : Fin 𝔰.ϱ → T₀) (t : Eˣ) (a : ℕ) : ℂˣ :=
       unitOrOne (S.frameScaleSq v a * Φ v (padTuple (fun b : Fin 𝔰.ϱ ↦ (p b).val) t a).val)
@@ -252,7 +255,7 @@ lemma IsFillingData.mul_sum_norm_sum_cosetAmplitude_sq_le [S.HasLevelAndSizeBoun
     have h_fiber_tail (j : {j // t j = t i}) : S.frameProducts (σ j) 𝔰.top 𝔰.top = t i := by
       rw [h_tail j, j.2]
     have h_fiber_gram (j : {j // t j = t i}) : R (t i) = .gram ℂ fun p : Fin 𝔰.ϱ → T₀ ↦
-        ρ (t i) p • besselOrbitalIntegral volume (fun g ↦ .toLp 2 (S.besselFn .cut g))
+        ρ (t i) p • leftTranslateCorrelation volume (fun g ↦ .toLp 2 (S.besselFn .cut g))
           (S.ratToInf
             (Floors.FloorGroups.weylElem 𝔰.ϱ (padTuple (fun a ↦ (p a).1) (t i)) * σ j)) :=
       prod_bandLimit_eq_gram h_bessel_bounds (hσ j) (h_fiber_tail j)

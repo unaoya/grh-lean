@@ -5,6 +5,7 @@ public import Lib.DiscreteSeries.ArchimedeanCells.FloorFibre
 public import Lib.DiscreteSeries.ArchimedeanCells.SphereFibres -- shake: keep
 public import New.PoincareMap.RealPlace.Basic.BesselBasic
 public import New.PoincareMap.LocalDensities.Places.Correlations
+public import New.PoincareMap.LocalDensities.RealPlace.HeisenbergHaar
 
 /-!
 # Floor measures at the complex place: Haar measure, place datum and gauge
@@ -19,11 +20,6 @@ and the docstrings call it a real place.
 
 ## Main definitions and results
 
-* `New.Floors.ascConv_heisenbergMeasure_eq_besselHaar`: the convolution of the measures
-  `New.Floors.Place.heisenbergMeasure` on the Heisenberg groups of the floors is
-  `New.Shape.besselHaar`, Lebesgue measure in the free entries of the unipotent group
-  `New.Shape.Form.besselU`. Both are invariant, and the Gaussian `New.Floors.dualColumnGaussian`
-  fixes the constant.
 * `New.Floors.RealPlaceSizes.complexData`, `New.Floors.RealPlaceSizes.gauge`: the place datum and
   the gauge at `ℂ`.
 * `New.Floors.RealPlaceSizes.haarRatio`,
@@ -33,14 +29,8 @@ and the docstrings call it a real place.
   The bound (`New.Floors.RealPlaceSizes.inv_groupMeasure_le`) compares two descriptions of the fibre
   measure of the Gram map on tuples `(y_0, y*_0, …, y_(ϱ-1), y*_(ϱ-1), y_ϱ)`: by Haar measure, and
   by choosing the vectors in turn.
-* `New.Floors.RealPlaceSizes.commonVectorBound`: the measure bound obtained from an orthonormal
+* `New.Floors.RealPlaceSizes.scaledInvKernelProjectionNormSq`: the measure bound obtained from an orthonormal
   frame in the common kernel at two points of `G₁`.
-* `New.Floors.lengthAt`, `New.Floors.inducedLength`, `New.Floors.realDepth`: the Euclidean length at
-  a point of `G₁`, the induced length on a quotient along the frame, and the depth of a frame vector
-  as the infimum of |ζ|_g² + |ζ|_g'² over its duals ζ.
-* `New.Floors.RealPlaceSizes.stableProducts_eq`, `New.Floors.RealPlaceSizes.depth_eq`: the set 𝔡_a
-  (`New.Floors.PlaceData.stableProducts`) is a disc, and its inverse area
-  `New.Floors.PlaceData.depth` is `New.Floors.realDepth` divided by π.
 
 Notions from other files:
 * `New.Floors.complexPlace`: The place `ℂ`: `τ = 1/2`, `δ = i/2`, `ν` the image of Lebesgue measure
@@ -63,211 +53,6 @@ See `Lib.DiscreteSeries.Bruhat.ComplexPlace` for sources.
 @[expose] public section
 
 noncomputable section
-
-/-!
-## Convolution of the measures of the Heisenberg groups
-
-The pair of index `a` has floor `a`, `z` has floor `ϱ` and the `x_i` have floor `ϱ + 1`
-(`New.Floors.FloorGroups.floorOf`).
--/
-
-namespace New.Floors
-
-open Matrix MeasureTheory Measure RealPlace Fintype Real FloorGroups Finset
-
-variable {𝔰 : Shape}
-
-/-- The Gaussian exp(−π Σ_{b<l}(Σ_i |g_{i,e*_b}|² + (Im g_{e_b,e*_b})²)) on G₁, the inner sum over
-the indices i of floor greater than b. -/
-noncomputable abbrev dualColumnGaussian (l : ℕ) (g : 𝔰.G₁) : ENNReal :=
-  ‖rexp
-    (-π *
-      ∑ b : Fin 𝔰.ϱ with b.val < l,
-        let w : 𝔰.BesselIndex → ℂ := g.val.val *ᵥ Pi.single (eStar b) 1
-        ∑ i : 𝔰.BesselIndex with b < floorOf i, ‖w i‖ ^ 2 + (w (Sum.inl b)).im ^ 2)‖ₑ
-
-/-- The Heisenberg element of floor `a` with vector `v` (on the floors above `a`) and skew parameter
-`β` sends `e*_a` to `e*_a + v + (β - τ h(v, v)) e_a`, where `v` is extended by zero. -/
-lemma heisenbergElem_mulVec_single_eStar (a : Fin 𝔰.ϱ)
-    (v : {i : 𝔰.BesselIndex // a + 1 ≤ floorOf i} → ℂ) (β : skewAdjoint ℂ) :
-    ((TraceOne.heisenbergElem a (v, β) : 𝔰.G₁) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) *ᵥ
-        Pi.single (eStar a) 1 =
-      Pi.single (eStar a) 1 + inclMatrix ℂ Subtype.val *ᵥ v +
-        (β - TraceOne.element * star (inclMatrix ℂ Subtype.val *ᵥ v) ⬝ᵥ
-          𝔰.J₁ *ᵥ inclMatrix ℂ Subtype.val *ᵥ v) • Pi.single (Sum.inl a) 1 := by
-  rw [heisenbergElem_mulVec]
-  simp [inclMatrix_val_mulVec]
-
-/-- A Heisenberg element of floor `a` fixes the basis vectors `e*_b` with `b < a`. -/
-lemma heisenbergElem_mulVec_single_eStar_of_lt {a b : Fin 𝔰.ϱ} (hb : b < a)
-    (v : {i : 𝔰.BesselIndex // a + 1 ≤ floorOf i} → ℂ) (β : skewAdjoint ℂ) :
-    ((TraceOne.heisenbergElem a (v, β) : 𝔰.G₁) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) *ᵥ
-        Pi.single (eStar b) 1 =
-      Pi.single (eStar b) 1 := by
-  rw [heisenbergElem_mulVec]
-  simp [inclMatrix_val_mulVec, hb.ne', hb.not_gt]
-
-/-- Let `ν` lie in the unitriangular group `unipotentBelow a` of the floors below `a`, and let `n`
-be the Heisenberg element of floor `a` with vector `v` and skew parameter `β`. The Gaussian
-`dualColumnGaussian` in the free entries of the columns `e*_b`, `b ≤ a`, of `ν n` is
-`exp (-π (|v|² + (Im β)²))` times the Gaussian in those of the columns `e*_b`, `b < a`, of `ν`. -/
-lemma dualColumnGaussian_succ_mul_heisenbergElem {a : Fin 𝔰.ϱ} {ν : 𝔰.G₁}
-    (hν : ν ∈ unipotentBelow a)
-    (v : {i : 𝔰.BesselIndex // a + 1 ≤ floorOf i} → ℂ) (β : skewAdjoint ℂ) :
-    dualColumnGaussian (a + 1) (ν * TraceOne.heisenbergElem a (v, β)) =
-      ‖rexp (-π * (∑ i : {i : 𝔰.BesselIndex // a + 1 ≤ floorOf i}, ‖v i‖ ^ 2 +
-        (β : ℂ).im ^ 2))‖ₑ * dualColumnGaussian a ν := by
-  -- The element `n` puts `v` and `Im β` into the free entries of column `e*_a` and fixes the
-  -- earlier vectors `e*_b`; the element `ν` keeps the free entries of column `e*_a`.
-  let col : 𝔰.BesselIndex → ℂ :=
-    ((TraceOne.heisenbergElem a (v, β) : 𝔰.G₁) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) *ᵥ
-      Pi.single (eStar a) 1
-  have col_free (i : {i : 𝔰.BesselIndex // a + 1 ≤ floorOf i}) : col i = v i := by
-    have h_ne (j : 𝔰.BesselIndex) (hj : floorOf j = a) : i.val ≠ j :=
-      fun h ↦ by simpa [h, hj] using i.property
-    simp only [col, heisenbergElem_mulVec_single_eStar]
-    simp [inclMatrix_val_mulVec, i.property, h_ne (.inl a) rfl, h_ne (eStar a) rfl]
-  have col_im : (col (.inl a)).im = (β : ℂ).im := by
-    have form_real (w : 𝔰.BesselIndex → ℂ) : (star w ⬝ᵥ 𝔰.J₁ *ᵥ w).im = 0 :=
-      Complex.conj_eq_iff_im.1 (star_dotProduct_mulVec_comm IsHermitianUnit.conjTranspose_eq w w)
-    simp only [col, heisenbergElem_mulVec_single_eStar]
-    simp [inclMatrix_val_mulVec, -mulVec_mulVec, form_real]
-  have col_zero (b : Fin 𝔰.ϱ) (hb : b.val < a) : col (eStar b) = 0 := by
-    simp only [col, heisenbergElem_mulVec_single_eStar]
-    simp [inclMatrix_val_mulVec, Fin.ne_of_lt hb, Fin.not_lt.2 hb.le]
-  have col_kept (i : 𝔰.BesselIndex) (hi : a ≤ floorOf i) : (ν *ᵥ col) i = col i :=
-    unipotentBelow_mulVec_apply hν col_zero i (.inl hi)
-  have h_erase : ({b : Fin 𝔰.ϱ | b.val < a + 1} : Finset (Fin 𝔰.ϱ)).erase a =
-      ({b : Fin 𝔰.ϱ | b.val < a} : Finset (Fin 𝔰.ϱ)) := by grind
-  push_cast [dualColumnGaussian, ← mulVec_mulVec]
-  -- Split off the term of column `e*_a` and compare the summands.
-  rw [← add_sum_erase (a := a) _ _ (by simp), h_erase, mul_add, exp_add, enorm_mul,
-    ← sum_subtype_eq_sum_filter, subtype_univ]
-  congr 4
-  · congr 1
-    · exact sum_congr rfl fun i _ ↦ by rw [col_kept i i.property.le, col_free]
-    · rw [col_kept (.inl a) le_rfl, col_im]
-  · exact sum_congr rfl fun b hb ↦ by
-      rw [heisenbergElem_mulVec_single_eStar_of_lt (by simpa using hb)]
-
-/-- At the place `ℂ` the measure `heisenbergMeasure a` on the Heisenberg group of floor `a < ϱ` is
-the image of Lebesgue measure in `(v, r)` under the map to the Heisenberg element with vector `v`
-and skew parameter `r i`. -/
-lemma lintegral_heisenbergMeasure_complex (a : Fin 𝔰.ϱ) {f : 𝔰.G₁ → ENNReal} (hf : Measurable f) :
-    ∫⁻ g : 𝔰.G₁, f g ∂complexPlace.heisenbergMeasure a =
-      ∫⁻ x : ({i : 𝔰.BesselIndex // a + 1 ≤ floorOf i} → ℂ) × ℝ,
-        f (TraceOne.heisenbergElem a (x.1, ⟨x.2 * .I, by simp [skewAdjoint.mem_iff]⟩)) := by
-  let skew (r : ℝ) : skewAdjoint ℂ := ⟨r * .I, by simp [skewAdjoint.mem_iff]⟩
-  have h_skew : MeasurePreserving skew volume complexPlace.skewMeasure := ⟨by fun_prop, rfl⟩
-  rw [Place.heisenbergMeasure, dite_eq_left a.is_lt, lintegral_map hf (by fun_prop)]
-  exact (((MeasurePreserving.id volume).prod h_skew).lintegral_comp (by fun_prop)).symm
-
-/-- Let `l ≤ ϱ`. The Gaussian `dualColumnGaussian l` has integral `1` against the convolution
-`η_0 ∗ ⋯ ∗ η_(l-1)` of the measures `heisenbergMeasure` of the floors below `l`. -/
-lemma lintegral_dualColumnGaussian_ascConv {l : ℕ} (hl : l ≤ 𝔰.ϱ) :
-    ∫⁻ ν : 𝔰.G₁, dualColumnGaussian l ν ∂ascConv complexPlace.heisenbergMeasure l = 1 := by
-  -- Induction on `l`: the Gaussian factors into a standard Gaussian on the Heisenberg group of the
-  -- last floor and the Gaussian of the lower floors.
-  induction l with
-  | zero => simp [ascConv, dualColumnGaussian]
-  | succ a ih =>
-    lift a to Fin 𝔰.ϱ using hl
-    let η : Measure 𝔰.G₁ := ascConv complexPlace.heisenbergMeasure a
-    let n (x : ({i : 𝔰.BesselIndex // a + 1 ≤ floorOf i} → ℂ) × ℝ) : 𝔰.G₁ :=
-      TraceOne.heisenbergElem a (x.1, ⟨x.2 * .I, by simp [skewAdjoint.mem_iff]⟩)
-    let gauss (x : ({i : 𝔰.BesselIndex // a + 1 ≤ floorOf i} → ℂ) × ℝ) : ENNReal :=
-      ‖rexp (-π * (∑ i : {i : 𝔰.BesselIndex // a + 1 ≤ floorOf i}, ‖x.1 i‖ ^ 2 + x.2 ^ 2))‖ₑ
-    calc
-      ∫⁻ ν, dualColumnGaussian (a + 1) ν ∂η ∗ₘ complexPlace.heisenbergMeasure a
-        = ∫⁻ x, ∫⁻ ν, dualColumnGaussian (a + 1) (ν * n x) ∂η := by
-        rw [lintegral_mconv_symm (by fun_prop),
-          lintegral_heisenbergMeasure_complex a (by fun_prop)]
-      _ = ∫⁻ x, ∫⁻ ν, gauss x * dualColumnGaussian a ν ∂η := by
-        refine lintegral_congr fun x ↦
-          lintegral_congr_of_ae_imp ae_ascConv_mem_unipotentBelow fun ν hν ↦ ?_
-        rw [dualColumnGaussian_succ_mul_heisenbergElem hν]
-        simp [gauss]
-      _ = (∫⁻ x, gauss x) * ∫⁻ ν, dualColumnGaussian a ν ∂η :=
-        lintegral_lintegral_mul (by fun_prop) (by fun_prop)
-      _ = 1 := by rw [lintegral_gaussian_eq_one, ih a.is_lt.le, one_mul]
-
-open scoped Classical in
-/-- For `y` in G₁, the Gaussian `dualColumnGaussian ϱ` at `y⁻¹` is the standard Gaussian in the
-entries of `y` in the rows `e_a`: the complex entries at the positions `IsFreeEntry` (column `e_b`
-or `e*_b` with `b > a`, or a middle column) and the imaginary parts of the entries at
-`(e_a, e*_a)`. -/
-lemma dualColumnGaussian_inv (y : 𝔰.G₁) :
-    dualColumnGaussian 𝔰.ϱ y⁻¹ =
-      ‖rexp (-π *
-        (∑ p : Fin 𝔰.ϱ × 𝔰.BesselIndex with IsFreeEntry p,
-            ‖(y : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) (Sum.inl p.1) p.2‖ ^ 2 +
-          ∑ a : Fin 𝔰.ϱ,
-            ((y : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) (Sum.inl a) (eStar a)).im ^ 2))‖ₑ := by
-  -- Since `y⁻¹ = J y* J`, column `e*_a` of `y⁻¹` is row `e_a` of `y` up to conjugation, signs and
-  -- the exchange of `e_b` with `e*_b`.
-  rw [dualColumnGaussian, U.coe_inv IsHermitianInvolution.mul_self]
-  congr 3
-  simp [sum_filter, sum_prod_type, splitGram, middleGram, mul_apply, Matrix.one_apply,
-    sum_add_distrib]
-  ring
-
-/-- The function `y ↦ dualColumnGaussian ϱ y⁻¹` has integral `1` against the Haar measure
-`besselHaar` of the unipotent group 𝖴 = `besselU`. -/
-lemma lintegral_dualColumnGaussian_inv_besselHaar :
-    ∫⁻ y : (𝔰.middleGram (1 : ℂ)).besselU,
-      dualColumnGaussian 𝔰.ϱ (y : 𝔰.G₁)⁻¹ ∂𝔰.besselHaar = 1 := by
-  classical
-  -- The free entries carry `besselHaar` to Lebesgue measure.
-  let gauss (x : (Subtype (IsFreeEntry (𝔰 := 𝔰)) → ℂ) × (Fin 𝔰.ϱ → ℝ)) : ENNReal :=
-    ‖rexp (-π * (∑ p, ‖x.1 p‖ ^ 2 + ∑ a, x.2 a ^ 2))‖ₑ
-  calc
-    ∫⁻ y : (𝔰.middleGram (1 : ℂ)).besselU, dualColumnGaussian 𝔰.ϱ (y : 𝔰.G₁)⁻¹ ∂𝔰.besselHaar
-      = ∫⁻ y, gauss (freeEntries IsFreeEntry (y : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ))
-          ∂𝔰.besselHaar := by
-      refine lintegral_congr fun y ↦ ?_
-      rw [dualColumnGaussian_inv, ← sum_subtype_eq_sum_filter, subtype_univ]
-      simp [gauss]
-    _ = ∫⁻ x, gauss x := measurePreserving_freeEntries_besselHaar.lintegral_comp (by fun_prop)
-    _ = 1 := lintegral_gaussian_eq_one
-
-/-- The Haar measure `New.Shape.besselHaar` of the unipotent group 𝖴 = `besselU`, carried to G₁ by
-the inclusion, is the convolution η₀ ∗ ⋯ ∗ η_{ϱ−1} of the measures
-`New.Floors.Place.heisenbergMeasure` on the Heisenberg groups of the floors. -/
-lemma ascConv_heisenbergMeasure_eq_besselHaar :
-    ascConv complexPlace.heisenbergMeasure 𝔰.ϱ = 𝔰.besselHaar.map .val := by
-  -- Both measures are invariant under translation by `𝖴` and give a Gaussian the integral `1`.
-  refine ext_of_lintegral _ fun f hf ↦ ?_
-  set η : Measure 𝔰.G₁ := ascConv complexPlace.heisenbergMeasure 𝔰.ϱ
-  have h_gauss_η : ∫⁻ x : 𝔰.G₁, dualColumnGaussian 𝔰.ϱ x ∂η = 1 :=
-    lintegral_dualColumnGaussian_ascConv le_rfl
-  have h_gauss_haar : ∫⁻ y : (𝔰.middleGram 1).besselU,
-    dualColumnGaussian 𝔰.ϱ y⁻¹.val ∂𝔰.besselHaar = 1 :=
-    lintegral_dualColumnGaussian_inv_besselHaar
-  have h_inv (y : (𝔰.middleGram 1).besselU) : η ∗ₘ dirac y.val = η ∧ dirac y.val ∗ₘ η = η :=
-    ascConv_heisenbergMeasure_invariant ((unipotentBelow_eq_besselU le_rfl).ge y.property)
-  have h_right (y : (𝔰.middleGram (1 : ℂ)).besselU) :
-      ∫⁻ x : 𝔰.G₁, f (x * y) ∂η = ∫⁻ x : 𝔰.G₁, f x ∂η := by
-    simp (disch := fun_prop) only [← lintegral_mconv_dirac, h_inv]
-  have h_left (y : (𝔰.middleGram (1 : ℂ)).besselU) :
-      ∫⁻ x : 𝔰.G₁, dualColumnGaussian 𝔰.ϱ (y⁻¹.val * x) ∂η = 1 := by
-    simp (disch := fun_prop) only [← lintegral_dirac_mconv, h_inv, h_gauss_η]
-  calc
-    ∫⁻ x, f x ∂η = ∫⁻ y, ∫⁻ x, dualColumnGaussian 𝔰.ϱ y⁻¹.val * f (x * y) ∂η ∂𝔰.besselHaar := by
-      simp (disch := fun_prop) only [lintegral_const_mul, h_right, lintegral_mul_const,
-        h_gauss_haar, one_mul]
-    _ = ∫⁻ x, ∫⁻ y, dualColumnGaussian 𝔰.ϱ y⁻¹.val * f (x * y) ∂𝔰.besselHaar ∂η :=
-      lintegral_lintegral_swap (by fun_prop)
-    _ = ∫⁻ x, ∫⁻ y, dualColumnGaussian 𝔰.ϱ (y⁻¹.val * x) * f y ∂𝔰.besselHaar ∂η := by
-      -- almost every `x` lies in `𝖴`; substitute `x * y` for `y`
-      refine lintegral_congr_of_ae_imp ae_ascConv_mem_unipotentBelow fun x hx ↦ ?_
-      simpa using lintegral_mul_left_eq_self (μ := 𝔰.besselHaar)
-        (fun y ↦ dualColumnGaussian 𝔰.ϱ (y⁻¹.val * x) * f y) ⟨x, unipotentBelow_le_besselU hx⟩
-    _ = ∫⁻ y, ∫⁻ x, dualColumnGaussian 𝔰.ϱ (y⁻¹.val * x) * f y ∂η ∂𝔰.besselHaar :=
-      lintegral_lintegral_swap (by fun_prop)
-    _ = ∫⁻ x, f x ∂𝔰.besselHaar.map Subtype.val := by
-      simp (disch := fun_prop) only [lintegral_mul_const, h_left, one_mul, lintegral_map]
-
-end New.Floors
 
 /-!
 ## The place datum and the gauge at the complex place
@@ -1000,8 +785,10 @@ lemma RealPlaceSizes.fixedFrameMatrix_spec (hF : RealPlaceSizes 𝔰 ρ s b)
     rintro g (rfl | rfl)
     exacts [hN _ hx, hN _ hxy]
 
-/-- The common measure bound read from the orthonormal kernel frame. -/
-noncomputable def RealPlaceSizes.commonVectorBound (hF : RealPlaceSizes 𝔰 ρ s b)
+/-- The reciprocal of `‖Oᴴ u‖² / 36` in `ℝ≥0∞`, where `O` is an orthonormal kernel frame.
+The constant `36` allows the same bound for the two disk area estimates.
+The name `commonVectorBound` referred to these estimates for the common vectors. -/
+noncomputable def RealPlaceSizes.scaledInvKernelProjectionNormSq (hF : RealPlaceSizes 𝔰 ρ s b)
     (x y : 𝔰.G₁) (v : Matrix (Fin 𝔰.ϱ) hF.complexData.FreeIndex ℂ)
     (u : hF.complexData.FreeIndex → ℂ) : ℝ≥0∞ :=
   let O := kernelEigenFrame (hF.fixedFrameMatrix x y v) (s + 1)
@@ -1009,16 +796,16 @@ noncomputable def RealPlaceSizes.commonVectorBound (hF : RealPlaceSizes 𝔰 ρ 
 
 /-- Let `L ≥ ρ`, and let `S` be the size in which size `j` means modulus at most `L ^ j`. Let
 `W = commonVectors x y v` be the set of the `w` with `v w = 0` and `|x⁻¹ w|² + |(x y)⁻¹ w|² < 1`.
-The function `φ = commonVectorBound x y v` is a measurable common bound with constant `L²`.
+The function `φ = scaledInvKernelProjectionNormSq x y v` is a measurable common bound with constant `L²`.
 The value `φ u` bounds the inverse area of `⟨u, W⟩` and the area of the numbers `c` with
 `⟨c u, W⟩` inside `productDifferences`, a subset of
 the unit disc, and the integral of `φ ^ volumeExponent` over the vectors of size `j` is at most
 `(L²) ^ (99 n (j + 1))`. -/
-lemma RealPlaceSizes.commonVectorBound_spec (hF : RealPlaceSizes 𝔰 ρ s b) (hρ : ρ ≤ L)
+lemma RealPlaceSizes.scaledInvKernelProjectionNormSq_spec (hF : RealPlaceSizes 𝔰 ρ s b) (hρ : ρ ≤ L)
     {S : Size (𝔰.middleGram (1 : ℂ))} (hS : ∀ j : ℕ, S.ofSize j = {c : ℂ | ‖c‖ ≤ L ^ j})
     (x y : 𝔰.G₁) (v : Matrix (Fin 𝔰.ϱ) hF.complexData.FreeIndex ℂ) :
     hF.complexData.IsCommonBound S (ENNReal.ofReal L ^ 2)
-      (hF.complexData.commonVectors x y v) (hF.commonVectorBound x y v) := by
+      (hF.complexData.commonVectors x y v) (hF.scaledInvKernelProjectionNormSq x y v) := by
   -- At most `3 n` linear conditions on `w` give `v w = 0` and put `x⁻¹ w` and `(x y)⁻¹ w` into the
   -- space on which `J₁` is the identity; the columns of `O` are orthonormal solutions, and
   -- `φ u = 36 / |Oᴴ u|²`.
@@ -1139,8 +926,8 @@ def RealPlaceSizes.gauge (hρ : ρ ≤ L := by rfl) : Gauge hF.complexData := by
       volume_ofSize_le := ?vol
       two_mul_blockRank_le := by simp [hk, PlaceData.blockRank]
       exists_blockKernel := ?block
-      exists_commonBound x _ y _ v := ⟨hF.commonVectorBound x y v,
-        hF.commonVectorBound_spec hρ (fun _ ↦ rfl) x y v⟩ }
+      exists_commonBound x _ y _ v := ⟨hF.scaledInvKernelProjectionNormSq x y v,
+        hF.scaledInvKernelProjectionNormSq_spec hρ (fun _ ↦ rfl) x y v⟩ }
   case block =>
     -- the spheres of ℂ² have mass at most `4 π² L ^ (2 j)` in size `j`
     obtain ⟨l, h_finite, h_dis, h_mass⟩ :=
@@ -1189,132 +976,6 @@ def RealPlaceSizes.gauge (hρ : ρ ≤ L := by rfl) : Gauge hF.complexData := by
     bound
   case box =>
     simp +contextual [HasMatrixSize, (norm_apply_le_l2_opNorm ..).trans, hρ.trans']
-
-/-! ### Lengths and the depth at the complex place -/
-
-/-- The length of the vector y at the point g: the Euclidean length of g⁻¹ y. -/
-def lengthAt (g : 𝔰.G₁) (y : 𝔰.BesselIndex → ℂ) : ℝ := ‖toLp 2 (g⁻¹.val.val *ᵥ y)‖
-
-/-- The length at the point g of the class of y modulo the e_b, b < l: the infimum of the lengths
-at g of its lifts. -/
-def inducedLength (g : 𝔰.G₁) (l : ℕ) (y : 𝔰.BesselIndex → ℂ) : ℝ :=
-  ⨅ y' : {y' : 𝔰.BesselIndex → ℂ // CongrBelow l y y'}, lengthAt g y'
-
-/-- The depth of e_a at the points g and g': the infimum of |ζ|_g² + |ζ|_g'², for the lengths
-`inducedLength` modulo the e_b, b < a, over the ζ orthogonal to these e_b with ⟨e_a, ζ⟩ = 1. The
-product ⟨e_a, ζ⟩ is the coordinate of ζ at e*_a. -/
-def realDepth (a : Fin 𝔰.ϱ) (g g' : 𝔰.G₁) : ℝ :=
-  ⨅ ζ : {ζ : 𝔰.BesselIndex → ℂ // IsOrthogonalBelow a ζ ∧ ζ (eStar a) = 1},
-    inducedLength g a ζ ^ 2 + inducedLength g' a ζ ^ 2
-
-section Depth
-
-variable {a : Fin 𝔰.ϱ} {g g' : 𝔰.G₁} {l : ℕ} {y : 𝔰.BesselIndex → ℂ} {t : ℝ}
-
-lemma lengthAt_nonneg : 0 ≤ lengthAt g y := norm_nonneg _
-
-lemma lengthAt_smul (c : ℂ) : lengthAt g (c • y) = ‖c‖ * lengthAt g y := by
-  simp [lengthAt, norm_smul, mulVec_smul]
-
-lemma inducedLength_nonneg : 0 ≤ inducedLength g l y := Real.iInf_nonneg fun _ ↦ lengthAt_nonneg
-
-lemma realDepth_nonneg : 0 ≤ realDepth a g g' := Real.iInf_nonneg fun _ ↦ by positivity
-
-/-- The squared induced length of y at g is below t exactly if some lift y' of its class modulo the
-e_b, b < l, has squared length below t at g. -/
-lemma inducedLength_sq_lt_iff :
-    inducedLength g l y ^ 2 < t ↔
-      ∃ y' : 𝔰.BesselIndex → ℂ, CongrBelow l y y' ∧ lengthAt g y' ^ 2 < t := by
-  have : Nonempty {y' : 𝔰.BesselIndex → ℂ // CongrBelow l y y'} := ⟨y, .refl l y⟩
-  rw [← lt_sqrt inducedLength_nonneg, inducedLength,
-    ciInf_lt_iff ⟨0, forall_mem_range.2 fun _ ↦ lengthAt_nonneg⟩]
-  simp [lt_sqrt lengthAt_nonneg]
-
-/-- The depth of the basis vector e_a at the points g and g' is below t exactly if there are a
-vector ζ orthogonal to the e_b, b < a, with ⟨e_a, ζ⟩ = 1 and a vector ζ' congruent to ζ modulo these
-e_b such that |g⁻¹ ζ|² + |g'⁻¹ ζ'|² < t in the Euclidean length. -/
-lemma realDepth_lt_iff {a : Fin 𝔰.ϱ} {g g' : 𝔰.G₁} {t : ℝ} :
-    realDepth a g g' < t ↔
-      ∃ ζ ζ' : 𝔰.BesselIndex → ℂ, IsOrthogonalBelow a ζ ∧ ζ (eStar a) = 1 ∧ CongrBelow a ζ ζ' ∧
-        lengthAt g ζ ^ 2 + lengthAt g' ζ' ^ 2 < t := by
-  have : Nonempty {ζ : 𝔰.BesselIndex → ℂ // IsOrthogonalBelow a ζ ∧ ζ (eStar a) = 1} :=
-    ⟨Pi.single (eStar a) 1, fun b hb ↦ by simp [Fin.ne_of_lt hb], by simp⟩
-  have h_bdd : BddBelow (range
-      fun ζ : {ζ : 𝔰.BesselIndex → ℂ // IsOrthogonalBelow a ζ ∧ ζ (eStar a) = 1} ↦
-        inducedLength g a ζ ^ 2 + inducedLength g' a ζ ^ 2) :=
-    ⟨0, forall_mem_range.2 fun _ ↦ by positivity⟩
-  rw [realDepth, ciInf_lt_iff h_bdd]
-  constructor
-  · -- Choose a lift `ζ₁` at `g`, then a lift `ζ₂` at `g'`.
-    rintro ⟨⟨ζ, h_orth, h_one⟩, h_lt⟩
-    obtain ⟨ζ₁, h₁, h_lt₁⟩ : ∃ ζ₁ : 𝔰.BesselIndex → ℂ, CongrBelow a ζ ζ₁ ∧
-        lengthAt g ζ₁ ^ 2 < t - inducedLength g' a ζ ^ 2 :=
-      inducedLength_sq_lt_iff.1 (lt_sub_iff_add_lt.2 h_lt)
-    obtain ⟨ζ₂, h₂, h_lt₂⟩ : ∃ ζ₂ : 𝔰.BesselIndex → ℂ, CongrBelow a ζ ζ₂ ∧
-        lengthAt g' ζ₂ ^ 2 < t - lengthAt g ζ₁ ^ 2 :=
-      inducedLength_sq_lt_iff.1 (lt_sub_comm.1 h_lt₁)
-    have h_orth₁ : IsOrthogonalBelow a ζ₁ := h_orth.of_congrBelow h₁ a.isLt.le
-    have h_one₁ : ζ₁ (eStar a) = 1 := (h₁.apply_eStar a.isLt.le a).trans h_one
-    exact ⟨ζ₁, ζ₂, h_orth₁, h_one₁, h₁.symm.trans h₂, lt_sub_iff_add_lt'.1 h_lt₂⟩
-  · rintro ⟨ζ, ζ', h_orth, h_one, h_congr, h_lt⟩
-    have h_lt₂ : inducedLength g' a ζ ^ 2 < t - lengthAt g ζ ^ 2 :=
-      inducedLength_sq_lt_iff.2 ⟨ζ', h_congr, lt_sub_iff_add_lt'.2 h_lt⟩
-    have h_lt₁ : inducedLength g a ζ ^ 2 < t - inducedLength g' a ζ ^ 2 :=
-      inducedLength_sq_lt_iff.2 ⟨ζ, .refl a ζ, lt_sub_comm.1 h_lt₂⟩
-    exact ⟨⟨ζ, h_orth, h_one⟩, lt_sub_iff_add_lt.1 h_lt₁⟩
-
-/-- At ℂ a number c lies in `stableProducts a x y` exactly if c = ⟨e_a, ω⟩ for a vector ω orthogonal
-to the e_b, b < a, whose class modulo these e_b has a lift ω' with |ω|_x² + |ω'|_{x y}² < 1. -/
-lemma RealPlaceSizes.mem_stableProducts_iff (hF : RealPlaceSizes 𝔰 ρ s b) {a : Fin 𝔰.ϱ} {x y : 𝔰.G₁}
-    {c : ℂ} :
-    c ∈ hF.complexData.stableProducts a x y ↔
-      ∃ ω ω' : 𝔰.BesselIndex → ℂ, IsOrthogonalBelow a ω ∧ ω (eStar a) = c ∧ CongrBelow a ω ω' ∧
-        lengthAt x ω ^ 2 + lengthAt (x * y) ω' ^ 2 < 1 := by
-  simp only [PlaceData.stableProducts, PlaceData.IsStable, complexData_closePairs, lengthAt,
-    mem_image,
-    mem_ofPred_eq]
-  tauto
-
-/-- Assume the numerical hypotheses `hF`. For the place datum `complexData` at ℂ, the set
-`stableProducts a x y` of products with e_a (see `mem_stableProducts_iff`) is the disc of the c ∈ ℂ
-with ‖c‖² d < 1. Here d = `realDepth a x (x * y)` is the depth of e_a at the points x and x y. -/
-lemma RealPlaceSizes.stableProducts_eq (hF : RealPlaceSizes 𝔰 ρ s b) (a : Fin 𝔰.ϱ) (x y : 𝔰.G₁) :
-    hF.complexData.stableProducts a x y = {c : ℂ | ‖c‖ ^ 2 * realDepth a x (x * y) < 1} := by
-  -- For c ≠ 0 write ω = c ζ with ⟨e_a, ζ⟩ = 1; the bound 1 on the squared lengths becomes 1 / |c|².
-  ext c
-  rw [hF.mem_stableProducts_iff, mem_ofPred_eq]
-  obtain rfl | hc := eq_or_ne c 0
-  · exact iff_of_true ⟨0, 0, fun _ _ ↦ rfl, rfl, .refl a 0, by simp [lengthAt]⟩ (by simp)
-  have hc_pos : 0 < ‖c‖ ^ 2 := by positivity
-  rw [← lt_div_iff₀' hc_pos, realDepth_lt_iff]
-  constructor
-  · rintro ⟨ω, ω', h_orth, h_val, h_congr, h_lt⟩
-    refine ⟨c⁻¹ • ω, c⁻¹ • ω', h_orth.smul _, by simp [h_val, hc], h_congr.smul _, ?_⟩
-    rw [lengthAt_smul, lengthAt_smul, lt_div_iff₀' hc_pos, norm_inv]
-    field_simp
-    exact h_lt
-  · rintro ⟨ζ, ζ', h_orth, h_val, h_congr, h_lt⟩
-    refine ⟨c • ζ, c • ζ', h_orth.smul _, by simp [h_val], h_congr.smul _, ?_⟩
-    rwa [lengthAt_smul, lengthAt_smul, mul_pow, mul_pow, ← mul_add, ← lt_div_iff₀' hc_pos]
-
-/-- At ℂ the depth `PlaceData.depth a x y`, the inverse area of the set `stableProducts a x y`, is
-the depth `realDepth` of e_a at the points x and x y, divided by π. -/
-lemma RealPlaceSizes.depth_eq (hF : RealPlaceSizes 𝔰 ρ s b) (a : Fin 𝔰.ϱ) (x y : 𝔰.G₁) :
-    hF.complexData.depth a x y = ENNReal.ofReal (realDepth a x (x * y) / π) := by
-  rw [PlaceData.depth, hF.stableProducts_eq]
-  set d : ℝ := realDepth a x (x * y)
-  obtain h_zero | h_pos : 0 = d ∨ 0 < d :=
-    (realDepth_nonneg (a := a) (g := x) (g' := x * y)).eq_or_lt
-  · simp [← h_zero]
-  have h_ball : {c : ℂ | ‖c‖ ^ 2 * d < 1} = ball 0 √(1 / d) := by
-    ext c
-    rw [mem_ball_zero_iff, lt_sqrt (norm_nonneg c), lt_div_iff₀ h_pos, mem_ofPred_eq]
-  have h_area : volume (ball (0 : ℂ) √(1 / d)) = ENNReal.ofReal (π / d) := by
-    rw [← addHaar_closedBall_eq_addHaar_ball, volume_closedBall_eq_ofReal_pi_mul_sq (sqrt_nonneg _),
-      sq_sqrt (by positivity), mul_one_div]
-  rw [h_ball, h_area, ← ofReal_inv_of_pos (by positivity), inv_div]
-
-end Depth
 
 end New.Floors
 

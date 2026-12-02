@@ -8,8 +8,8 @@
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `norm_jet_le_of_isVacuumCombination` | JetEstimates.Size.GaloisJetBounds:190 | 63 | 254 | 2784 | 3057 | 230 | 2997 | `Lib.Weil.Construction`（319）、`Lib.ClassField.Places`（239）、`Lib.Adelic.FiniteAdeles`（191）、`Lib.Weil.MixedModel`（177） | Size of jets. |
-| `hasConjugateGrowth_schurCoeffPoly` | JetEstimates.Size.GaloisJetBounds:293 | 38 | 27 | 170 | 218 | 3 | 158 | `Lib.GLn.SchurModule`（142）、`Lib.Adelic.Hecke`（8）、`Lib.Weil.CompactLift`（3）、`Lib.General.MatrixMinors`（3） | Growth of the matrix coefficients `z ↦ y ⬝ᵥ schur κ z *ᵥ ξ` of the Schur matrix of a lift weight `κ`. |
+| `norm_jet_le_of_isVacuumCombination` | JetEstimates.Size.GaloisJetBounds:190 | 63 | 254 | 2784 | 3057 | 230 | 2997 | `Lib.Weil.Construction`（319）、`Lib.ClassField.Places`（239）、`Lib.Adelic.FiniteAdeles`（195）、`Lib.Weil.MixedModel`（177） | Size of jets. |
+| `hasConjugateGrowth_schurCoeffPoly` | JetEstimates.Size.GaloisJetBounds:293 | 38 | 27 | 170 | 218 | 3 | 158 | `Lib.GLn.SchurModule`（142）、`Lib.General.LinearAlgebra`（8）、`Lib.Weil.CompactLift`（3）、`Lib.General.MatrixMinors`（3） | Growth of the matrix coefficients `z ↦ y ⬝ᵥ schur κ z *ᵥ ξ` of the Schur matrix of a lift weight `κ`. |
 
 主張の材料（直接使う定義・構造体）：`E`、`IsVacuumCombination`、`Parameters`、`bigOmega`、`jetScale`、`jetSizeBound`、`schurGrowthExponent`、`Φ`
 
@@ -70,7 +70,7 @@
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `IsJetConjugation.norm_map_intVacuum_le_packing` | ThetaFunction.GaloisConjugation:86 | 36 | 211 | 2050 | 3010 | 176 | 2946 | `Lib.Weil.Construction`（318）、`Lib.ClassField.Places`（224）、`Lib.Adelic.FiniteAdeles`（185）、`Lib.Weil.MixedModel`（177） | The conjugate of a translated integral vacuum, with the rank and packing contributions in the exponent. |
+| `IsJetConjugation.norm_map_intVacuum_le_packing` | ThetaFunction.GaloisConjugation:86 | 36 | 211 | 2050 | 3010 | 176 | 2946 | `Lib.Weil.Construction`（318）、`Lib.ClassField.Places`（224）、`Lib.Adelic.FiniteAdeles`（189）、`Lib.Weil.MixedModel`（177） | The conjugate of a translated integral vacuum, with the rank and packing contributions in the exponent. |
 | `omegaVacuumPackingExponent_le` | ThetaFunction.Galois.JetConjugationData:281 | 22 | 37 | 217 | 64 | 2 | 0 |  | The packing estimate is bounded by the exponent using the order of the root of unity. |
 
 主張の材料（直接使う定義・構造体）：`E`、`IsJetConjugation`、`K`、`Parameters`、`constantBound`、`d`、`intVacuum`、`omegaVacuumPackingExponent`、`q₀`、`q₁`、`vacuumBoundConst`、`vacuumConjugateExponent`
@@ -95,7 +95,7 @@
 |---|---:|
 | `Lib.Weil.Construction` | 319 |
 | `Lib.ClassField.Places` | 251 |
-| `Lib.Adelic.FiniteAdeles` | 191 |
+| `Lib.Adelic.FiniteAdeles` | 195 |
 | `Lib.Weil.MixedModel` | 177 |
 | `Lib.CM.Integrality` | 174 |
 | `Lib.CM.Sigma` | 152 |
@@ -103,9 +103,9 @@
 | `Lib.Weil.HeisenbergRepresentation` | 123 |
 | `Lib.General.NumberTheory` | 121 |
 | `Lib.ClassField.GaloisCohomology` | 120 |
+| `Lib.Adelic.Unitary` | 116 |
+| `Lib.General.Groups` | 112 |
 | `Lib.Weil.ThetaExpansions` | 111 |
-| `Lib.Adelic.Unitary` | 103 |
-| `Lib.General.LinearAlgebra` | 99 |
+| `Lib.General.LinearAlgebra` | 107 |
 | `Lib.ClassField.Global` | 95 |
-| `Lib.Shimura.ComplexTheta` | 86 |
 

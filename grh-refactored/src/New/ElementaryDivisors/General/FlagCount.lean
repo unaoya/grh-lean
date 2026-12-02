@@ -1,7 +1,7 @@
 module
 
 public import New.ElementaryDivisors.General.ParahoricCosets
-public import Lib.LocalGL.Green.CuspidalFunctions
+public import Lib.General.FiniteGL.Green.CuspidalFunctions
 
 /-!
 # Counting flags over finite residue fields

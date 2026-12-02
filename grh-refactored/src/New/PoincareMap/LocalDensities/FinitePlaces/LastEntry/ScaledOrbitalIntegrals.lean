@@ -199,30 +199,30 @@ theorem stepFunctionExtension_spec {A n : Type} [SemilocalField A] [StarRing A]
       rw [Φ_zero x h_near, h_zero]
 
 /-- The coordinate `(i, j)` of the orbital integral tensor `∫ W y ⊗ (W (γ⁻¹ * y))^* ∂μ`. -/
-lemma besselOrbitalIntegral_apply {G I : Type*} [Group G] [MeasurableSpace G] (μ : Measure G)
+lemma leftTranslateCorrelation_apply {G I : Type*} [Group G] [MeasurableSpace G] (μ : Measure G)
     (W : G → EuclideanSpace ℂ I) (γ : G) (i j : I) :
-    besselOrbitalIntegral μ W γ (i, j) = ∫ y : G, W y i * starRingEnd ℂ (W (γ⁻¹ * y) j) ∂μ :=
+    leftTranslateCorrelation μ W γ (i, j) = ∫ y : G, W y i * starRingEnd ℂ (W (γ⁻¹ * y) j) ∂μ :=
   rfl
 
 /-- The orbital integral tensor `∫ W y ⊗ (W (γ⁻¹ * y))^* ∂μ` depends only on the values
 `W (γ⁻¹ * y)` at the points `y` with `W y ≠ 0`. -/
-lemma besselOrbitalIntegral_congr {G I : Type*} [Group G] [MeasurableSpace G] (μ : Measure G)
+lemma leftTranslateCorrelation_congr {G I : Type*} [Group G] [MeasurableSpace G] (μ : Measure G)
     {W : G → EuclideanSpace ℂ I} {γ γ' : G}
     (h_eq : ∀ y : G, W y ≠ 0 → W (γ⁻¹ * y) = W (γ'⁻¹ * y)) :
-    besselOrbitalIntegral μ W γ = besselOrbitalIntegral μ W γ' := by
+    leftTranslateCorrelation μ W γ = leftTranslateCorrelation μ W γ' := by
   ext ⟨i, j⟩
-  rw [besselOrbitalIntegral_apply, besselOrbitalIntegral_apply]
+  rw [leftTranslateCorrelation_apply, leftTranslateCorrelation_apply]
   refine integral_congr_ae (.of_forall fun y ↦ ?_)
   by_cases hy : W y = 0
   · simp [hy]
   · simp only [h_eq y hy]
 
 /-- The orbital integral vanishes if the two translates of the support do not meet. -/
-lemma besselOrbitalIntegral_eq_zero_of_disjoint_support {G I : Type*} [Group G] [MeasurableSpace G]
+lemma leftTranslateCorrelation_eq_zero_of_disjoint_support {G I : Type*} [Group G] [MeasurableSpace G]
     {μ : Measure G} {W : G → EuclideanSpace ℂ I} {γ : G}
-    (h_zero : ∀ y, W y ≠ 0 → W (γ⁻¹ * y) = 0) : besselOrbitalIntegral μ W γ = 0 := by
+    (h_zero : ∀ y, W y ≠ 0 → W (γ⁻¹ * y) = 0) : leftTranslateCorrelation μ W γ = 0 := by
   refine PiLp.ext fun (i, j) ↦ ?_
-  rw [besselOrbitalIntegral_apply]
+  rw [leftTranslateCorrelation_apply]
   refine integral_eq_zero_of_ae (.of_forall fun y ↦ ?_)
   by_cases hy : W y = 0
   · simp [hy]
@@ -257,7 +257,7 @@ correlations of the finite Bessel vector of `Z` with its translate by `w_p l⁻�
 cosets. Functions of the link are written below as functions of its inverse `l`. -/
 def PlaceData.scaledOrbitalIntegral (l : T.G) : EuclideanSpace ℂ (Z.Cosets × Z.Cosets) :=
   (F.headDensity 𝔰.ϱ p 1).toReal •
-    besselOrbitalIntegral F.groupMeasure Z.besselVector (weylElem 𝔰.ϱ p * l⁻¹)
+    leftTranslateCorrelation F.groupMeasure Z.besselVector (weylElem 𝔰.ϱ p * l⁻¹)
 
 /-- The coordinate of the finite Bessel vector of `Z` at a coset `c` of `F.congruenceSubgroup` in
 `Z`, in terms of the chosen representative `c.out`. -/
@@ -432,7 +432,7 @@ lemma eventually_scaledOrbitalIntegral_mul_eq_self {F : PlaceData ι T (m + 1)}
       group
     exact h_ne (by rw [h_arg, besselVector_mul_right Z _ (h_cong y hC)])
   rw [scaledOrbitalIntegral, scaledOrbitalIntegral, density_eq,
-    besselOrbitalIntegral_congr F.groupMeasure W_eq]
+    leftTranslateCorrelation_congr F.groupMeasure W_eq]
 
 /-- The closed support of the scaled orbital integral restricted to the last floor. -/
 def scaledOrbitalSupport {F : PlaceData ι T (m + 1)} (Z : F.IntermediateGroup)
@@ -459,10 +459,10 @@ lemma scaledOrbitalSupport_spec {F : PlaceData ι T (m + 1)}
   rintro l ⟨hl, h_ne⟩
   by_contra h_out
   have h_integral_ne :
-      besselOrbitalIntegral F.groupMeasure Z.besselVector (weylElem 𝔰.ϱ p * l⁻¹) ≠ 0 :=
+      leftTranslateCorrelation F.groupMeasure Z.besselVector (weylElem 𝔰.ϱ p * l⁻¹) ≠ 0 :=
     right_ne_zero_of_smul h_ne
   apply h_integral_ne
-  refine besselOrbitalIntegral_eq_zero_of_disjoint_support fun y hy ↦ ?_
+  refine leftTranslateCorrelation_eq_zero_of_disjoint_support fun y hy ↦ ?_
   by_contra hy'
   apply h_out
   have y_mem : y ∈ S := Γ.hasMatrixSize_of_ne_zero h_cut hp (inv_mem hl) hy hy'
@@ -485,11 +485,11 @@ lemma inner_scaledOrbitalIntegral {F : PlaceData ι T (m + 1)} (Z : F.Intermedia
   have h_density : ((F.headDensity 𝔰.ϱ p q).toReal : ℂ) =
       (F.headDensity 𝔰.ϱ p 1).toReal * (F.headDensity 𝔰.ϱ q 1).toReal := by
     simp [headDensity, mul_rpow_of_nonneg, mul_pow, prod_mul_distrib]
-  have h_inner : ⟪besselOrbitalIntegral F.groupMeasure Z.besselVector (weylElem 𝔰.ϱ p * l⁻¹),
-      besselOrbitalIntegral F.groupMeasure Z.besselVector (weylElem 𝔰.ϱ q * l⁻¹)⟫_ℂ =
+  have h_inner : ⟪leftTranslateCorrelation F.groupMeasure Z.besselVector (weylElem 𝔰.ϱ p * l⁻¹),
+      leftTranslateCorrelation F.groupMeasure Z.besselVector (weylElem 𝔰.ϱ q * l⁻¹)⟫_ℂ =
         ∫ y : T.G × T.G, unfoldedPairing Z p q l y ∂F.groupMeasure.prod F.groupMeasure := by
     simpa only [unfoldedPairing, inner_conj_symm] using
-      Γ.inner_besselOrbitalIntegral (μ := F.groupMeasure) (isCut_besselVector Z)
+      Γ.inner_leftTranslateCorrelation (μ := F.groupMeasure) (isCut_besselVector Z)
         (continuous_besselVector Z) hp.self_of_nhds hq.self_of_nhds (inv_mem hl)
   rw [scaledOrbitalIntegral, scaledOrbitalIntegral, inner_smul_left_eq_smul,
     inner_smul_right_eq_smul, h_inner,

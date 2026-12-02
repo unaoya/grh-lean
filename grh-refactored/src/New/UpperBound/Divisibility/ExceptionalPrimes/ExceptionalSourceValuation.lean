@@ -21,7 +21,7 @@ section FixedPrime
 variable {P : Parameters} {D : Data P} {p : ℕ} [hp : Fact p.Prime] [PadicPlace p]
   {Λ : Finset (FinPlace D.E)}
 
-variable {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
+variable {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ} {bound : ℝ}
 
 /-- **Valuation.** Let `Ψ` be a weak chain datum for the twist `ϑ` (`New.Data.IsWeakChainDatum`) and
 let `p` be prime to the norm of the level of `ϑ`. Let `Λ` be a full mark: a set of primes above `p`,
@@ -34,7 +34,7 @@ For an integral source form `v`, the image of `(Y ^ m) v` under the combination
 `restrictedChain ϑ Ψ` of chains of `m` theta lifts has valuation at least `gain p - 2 * loss p`,
 that is, `p`-adic gauge at most `p ^ (2 * loss p - gain p)`. Here `gain p` is the divisibility asked
 of the chain and `loss p = f a (log b)² / p`, times `m` if `p ≡ ±1` modulo `m`. -/
-theorem IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark (hΨ : IsWeakChainDatum ϑ Ψ)
+theorem IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark (hΨ : IsWeakChainDatum ϑ Ψ bound)
     (hQ : p.Coprime ϑ.normQ)
     {v : D.SourceForm} (hv : v ∈ D.IntegralSourceForm) (hΛ : D.IsFullMark Λ) :
     GaugeLe 1 (p ^ (2 * D.loss p - D.gain p))
@@ -102,13 +102,13 @@ complex numbers that are `p`-integral under `ιₚ`, and `j_p = collisionExponen
 The composite lift passes a source form through `m` theta lifts with the glued tensor of `Ψ` as data
 and restricts the result from `X_m` to `Y_m`. For a source form in `Y ^ m M + p ^ j_p M` it has
 valuation at least `gain p - 2 * loss p`. -/
-lemma IsChainDatum.gaugeLe_compositeLift_of_isFullMark (hΨ : IsChainDatum ϑ Ψ)
+lemma IsChainDatum.gaugeLe_compositeLift_of_isFullMark (hΨ : IsChainDatum ϑ Ψ bound)
     (hQ : p.Coprime ϑ.normQ) (hΛ : D.IsFullMark Λ) {φ : D.SourceForm}
     (hφ : φ ∈ D.IntegralSourceForm.map (hΛ.scaledHeckeOperatorProduct ^ D.m) ⊔
       (p : embValRing) ^ D.collisionExponent p • D.IntegralSourceForm) :
     GaugeLe 1 (p ^ (2 * D.loss p - D.gain p)) (compositeLift ϑ Ψ φ) := by
   have h_loss : 0 ≤ D.loss p := le_trans (by positivity) (D.le_loss p)
-  obtain ⟨hΨ', h_eq⟩ := hΨ.expandedChainDatum_spec
+  obtain ⟨hΨ', h_eq⟩ := hΨ.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq
   obtain ⟨u, hu, v, hv, rfl⟩ : ∃ u ∈ D.IntegralSourceForm, ∃ v ∈ D.IntegralSourceForm,
       (hΛ.scaledHeckeOperatorProduct ^ D.m) u +
         (p : ℂ) ^ D.collisionExponent p • v = φ := by

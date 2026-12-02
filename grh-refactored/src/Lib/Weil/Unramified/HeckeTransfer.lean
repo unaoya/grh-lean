@@ -6,7 +6,7 @@ public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Weil.DualPair.FiniteAction
 public import Lib.Weil.Lift
 public import Lib.General.Groups.CharacterTheory
-public import Lib.LocalGL.Green.TauFunctions
+public import Lib.General.FiniteGL.Green.TauFunctions
 
 /-!
 # Hecke polynomials pass through a theta lift

@@ -1,7 +1,8 @@
 module
 
 public import New.YoungDiagram.GridInterlacing
-public import New.YoungDiagram.InsertBlock
+public import New.YoungDiagram.Parameters.CentreSystem
+public import New.YoungDiagram.Parameters.GridBlocks
 
 /-!
 # Centres and parameter correspondence along grid steps
@@ -103,26 +104,6 @@ def gridCentres (z : Bool) : CentreSystem (ℕ ⊕ ℕ) where
   length := Sum.elim (fun _ : ℕ ↦ D.t + z.toNat) fun _ : ℕ ↦ D.t - z.toNat
   isUp := Sum.isLeft
   stem := (range (D.r + z.toNat)).image fun n : ℕ ↦ 2 * D.targetParameter τ n + z.toNat
-
-/-- The centres whose blocks are present at the node `(i, j)` with offset `o`: the up centres
-`l < i` and the down centres `o ≤ l < o + j`. -/
-def gridBlocks (o i j : ℕ) : Finset (ℕ ⊕ ℕ) := (range i).disjSum (Ico o (o + j))
-
-/-- The step from `(i, j)` to `(i + 1, j)` adds the up centre `i`. -/
-lemma gridBlocks_succ_left (o i j : ℕ) :
-    gridBlocks o (i + 1) j = insert (.inl i) (gridBlocks o i j) := by
-  ext (l | l) <;> grind [gridBlocks, inl_mem_disjSum, inr_mem_disjSum]
-
-/-- The step from `(i, j)` to `(i, j + 1)` adds the down centre `j + o`. -/
-lemma gridBlocks_succ_right (o i j : ℕ) :
-    gridBlocks o i (j + 1) = insert (.inr (j + o)) (gridBlocks o i j) := by
-  ext (l | l) <;> grind [gridBlocks, inl_mem_disjSum, inr_mem_disjSum]
-
-/-- The node `(i, j + 1)` with offset `o` has the centres of the node `(i, j)` with offset `o + 1`
-and the down centre `o`. -/
-lemma gridBlocks_succ_right_eq_insert_first (o i j : ℕ) :
-    gridBlocks o i (j + 1) = insert (.inr o) (gridBlocks (o + 1) i j) := by
-  ext (l | l) <;> grind [gridBlocks, inl_mem_disjSum, inr_mem_disjSum]
 
 lemma card_stem_gridCentres (z : Bool) : #(D.gridCentres τ z).stem = D.r + z.toNat := by
   have h_inj : Injective fun n : ℕ ↦ 2 * D.targetParameter τ n + z.toNat :=

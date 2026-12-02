@@ -5,6 +5,7 @@ public import Lib.Adelic.TraceFormula.TestFunction
 public import Lib.Adelic.Hecke.SpanProducts
 public import Lib.Adelic.Hecke.Basic
 public import Lib.Adelic.UnitaryArithmetic.OpenCongruenceLevels
+public import Lib.General.LinearAlgebra.HermiteForm
 
 /-!
 # The stabiliser of a line at a finite place

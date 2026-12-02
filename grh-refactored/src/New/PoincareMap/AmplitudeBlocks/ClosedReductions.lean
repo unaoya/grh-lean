@@ -119,14 +119,15 @@ all `a`, `b`, for a map `u` into an inner product space. Let `Γ` be a subgroup 
 modulo `w` or its conjugate, the elements of `Γ` that fix it (`vectorFixer`) carry at most a
 proportion `S.b^(-6k)` of the sum of `β` over `Γ`. Then the elements of `Γ` that are not open carry
 at most a proportion `S.b⁻⁴` of that sum. -/
-lemma sum_not_isOpenElement_le [S.HasLevelAndSizeBounds] {V : Type*} [NormedAddCommGroup V]
+lemma sum_outsideOpenCell_le [S.HasLevelAndSizeBounds] {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℂ V] {β : S.ResidueGL → ℝ} (h_nonneg : ∀ s : S.ResidueGL, 0 ≤ β s)
       {u : S.ResidueGL → V}
     (h_posType : ∀ a b : S.ResidueGL, ⟪u a, u b⟫_ℂ = β (a⁻¹ * b)) {Γ : Subgroup S.ResidueGL}
     {w : S.chosenPlaces 0}
     (h_stab : ∀ d : S.FrameVector w, ∑ s : Γ with s.val ∈ S.vectorFixer w d, β s.val ≤
       (∑ s : Γ, β s.val) / S.b ^ (6 * 𝔰.k)) :
-    ∑ s : Γ with ¬S.IsOpenElement s.val, β s.val ≤ (S.b ^ 4)⁻¹ * ∑ s : Γ, β s.val := by
+    ∑ s : Γ with ¬S.HasNonzeroLeadingFrameMinorsAtSomePlace s.val, β s.val ≤
+      (S.b ^ 4)⁻¹ * ∑ s : Γ, β s.val := by
   have hb : 1000 ≤ S.b := S.thousand_le_b
   have h_total_nonneg : 0 ≤ ∑ s : Γ, β s.1 := sum_nonneg fun s _ ↦ h_nonneg s
   let δ (l : Fin 𝔰.n) (s : S.ResidueGL) : ResField w.1 :=

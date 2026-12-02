@@ -2,8 +2,8 @@ module
 
 public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
 public import Lib.General.LinearAlgebra.BlockEmbeddings
-public import Lib.LocalGL.Shintani.LiftingGreenCharacters
-public import Lib.LocalGL.Green.TauFunctions
+public import Lib.General.FiniteGL.Shintani.LiftingGreenCharacters
+public import Lib.General.FiniteGL.Green.TauFunctions
 public import Lib.GaloisRep.Main.Defs
 public import Lib.Weil.Unramified.SplitHecke
 

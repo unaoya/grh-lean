@@ -43,8 +43,9 @@ variable {E : Type} [Field E] [CMType E] [WeilData E]
   (V : Space E a t) (V' : Space E b t') (𝔠 : SplitTameChar E μ)
 
 /-- Polynomial growth of the theta kernel on `U(W)`, uniform on `U(V)` (`IsTargetBounded`), is kept
-when the datum is moved by an element `k` of `U(V)`. -/
-lemma IsTargetBounded.pairWeil_one_left {W : Space E n s} {V : Space E a t} {f : 𝒮 (W.hom V)}
+when the datum is moved by `k` in the second factor `U(V)`. The former name `pairWeil_one_left`
+referred to the identity in the first factor. -/
+lemma IsTargetBounded.pairWeil_right {W : Space E n s} {V : Space E a t} {f : 𝒮 (W.hom V)}
     (hf : IsTargetBounded W V f) (α β : AutChar E) (k : G E t) :
     IsTargetBounded W V (pairWeil W V α β (1, k) f) := by
   obtain ⟨B, C, h_bound⟩ := hf
@@ -204,12 +205,19 @@ lemma conjugateRamifiedThetaIntegral_mul_of_mem_stdLevel (v' : PairFock E s t')
     atPlaces_eq_one_of_mem_trivialOn,
     atPlaces_star, hk_int, hk_triv]
 
+/-- The datum with the supplied real vector and the vacuum away from the places read by `hπ`,
+as a linear map of the finite function at those places. -/
+noncomputable def localDatumLinearMap {F : Type} [SemilocalField F]
+    {S : Set (FinPlace E)} {π : 𝔸f E →+* F} (v : PairFock E s t) (hπ : ReadsAt S π) :
+    (Matrix a n F → ℂ) →ₗ[ℂ] 𝒮 (W.hom V) :=
+  IsLinearMap.mk' (localDatum W V v · hπ)
+    ⟨by simp [localDatum, ← add_def], by simp [localDatum, ← Pi.smul_def, -smul_eq_mul]⟩
+
 /-- The small theta lift as a linear map from local data, given a linear theta integral. -/
 noncomputable def conjugateRamifiedThetaLinearMap (v' : PairFock E s t')
     (Λ : 𝒮 (W.hom V') →ₗ[ℂ] G E s → ℂ) :
     (Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E s → ℂ :=
-  Λ ∘ₗ IsLinearMap.mk' (fun Ψ ↦ localDatum W V' v' (fun y ↦ Ψ yᵀ) 𝔠.readsAt.star)
-    ⟨by simp [localDatum, ← add_def], by simp [localDatum, ← Pi.smul_def, -smul_eq_mul]⟩
+  Λ ∘ₗ localDatumLinearMap W V' v' 𝔠.readsAt.star ∘ₗ LinearMap.funLeft ℂ ℂ Matrix.transpose
 
 /-- A linear theta integral computes the small theta lift on the admissible local functions. -/
 lemma conjugateRamifiedThetaLinearMap_spec {v' : PairFock E s t'} (hv' : IsSchwartzVector v')
@@ -221,7 +229,7 @@ lemma conjugateRamifiedThetaLinearMap_spec {v' : PairFock E s t'} (hv' : IsSchwa
     conjugateRamifiedThetaLinearMap W V' 𝔠 v' Λ Ψ = conjugateRamifiedThetaIntegral W V' 𝔠 v' Ψ := by
   have h_bdd : IsTargetBounded W V' (localDatum W V' v' (fun y ↦ Ψ yᵀ) 𝔠.readsAt.star) :=
     𝔠.readsAt.star.isTargetBounded hv' hΨ.transpose_mem_schwartzBruhat
-  rw [conjugateRamifiedThetaIntegral, ← hΛ h_bdd, conjugateRamifiedThetaLinearMap, LinearMap.comp_apply, IsLinearMap.mk'_apply]
+  exact hΛ h_bdd
 
 /-- Let `rk W = rk V' + rk V` be even and `v` have all moments finite. Let `ν` be the character of
 `𝔠`, `S` its ramified places, and let `ramifiedThetaIntegral W V 𝔠 v Φ` be the theta integral over `[U(V)]` of
@@ -240,9 +248,7 @@ lemma exists_linear_ramifiedThetaIntegral (σ : b ⊕ a ≃ n) (hn : 2 ∣ card 
   let ρ : AutChar E := rankTwist 𝔠.character⁻¹ n
   -- `Λ` is linear and is the theta integral on data of polynomial growth
   obtain ⟨Λ, hΛ⟩ := exists_linear_thetaIntegral W V ρ ρ
-  let D : (Matrix a n (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] 𝒮 (W.hom V) :=
-    IsLinearMap.mk' (localDatum W V v · 𝔠.readsAt)
-      ⟨by simp [localDatum, ← add_def], by simp [localDatum, ← Pi.smul_def, -smul_eq_mul]⟩
+  let D := localDatumLinearMap W V v 𝔠.readsAt
   -- the theta integral does not see the action of `U(V)` on the datum
   have h_invariant (g : GL a (LocProd 𝔠.ramifiedPlaces))
       (Φ : Matrix a n (LocProd 𝔠.ramifiedPlaces) → ℂ)
@@ -260,15 +266,17 @@ lemma exists_linear_ramifiedThetaIntegral (σ : b ⊕ a ≃ n) (hn : 2 ∣ card 
             pairWeil_inv_localDatum W V 𝔠 hn v hΦ hk
     ext x
     rw [← map_smul, ← h_move, hΛ h_bdd, Prod.mk_one_one,
-      hΛ (h_bdd.pairWeil_one_left ρ ρ (1, k⁻¹)), thetaIntegral_pairWeil, mul_one]
+      hΛ (h_bdd.pairWeil_right ρ ρ (1, k⁻¹)), thetaIntegral_pairWeil, mul_one]
   -- so `Λ (D Φ) = T Ψ` on same-section pairs, for a linear `T`
   obtain ⟨T, hT⟩ := sameSectionPairs.exists_linear_factor _ σ (Λ ∘ₗ D) h_invariant
   refine ⟨T, fun Φ Ψ hp ↦ (hT Φ Ψ hp).trans (hΛ ?_)⟩
   have h_sb := (mem_sameSectionPairs_iff.1 hp).1
   exact 𝔠.readsAt.isTargetBounded hv h_sb
 
-/-- The second members of the same-section pairs form the domain of the equivariant lift. -/
-noncomputable def equivariantDifferenceDomain (σ : b ⊕ a ≃ n) :
+/-- The projection of the same-section subspace onto the second member of each pair.
+The former name `equivariantDifferenceDomain` referred to its use as the domain of the equivariant
+difference of theta integrals. -/
+noncomputable def sameSectionSecondProjection (σ : b ⊕ a ≃ n) :
     Submodule ℂ (Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ) :=
   (sameSectionPairs (localChar 𝔠.ramifiedPlaces 𝔠.character.baseChange (card n)) σ).map
     (.snd ℂ _ _)
@@ -282,7 +290,7 @@ def thetaLiftDifference
 /-- Let `𝔠` be a split tame character, with character `ν` of the norm-one ideles and finite set `S`
 of ramified places, and let `υ` be the splitting Hecke character of the Weil data. Let
 `rk W = rk V' + rk V` be even, `v`, `v'` real data with all moments finite, `c ∈ ℂ`. Put
-`M = equivariantDifferenceDomain 𝔠 σ`, the space of second members of same-section pairs.
+`M = sameSectionSecondProjection 𝔠 σ`, the space of second members of same-section pairs.
 There is a linear map `𝒟` on all functions with (a) and (b). (a) `M` consists of
 Schwartz–Bruhat functions and is stable under translation. `𝒟` maps `M` to automorphic functions on
 `U(W)`. It is equivariant at `S` for the inverse of `υ ^ card b |·| ^ (card b / 2)` of the
@@ -294,7 +302,7 @@ be locally constant with a matched function `Φ`: both are supported on blocks o
 lemma exists_equivariantLift_for_ramifiedThetaDifference (σ : b ⊕ a ≃ n) (hn : 2 ∣ card n)
     {v : PairFock E s t}
     {v' : PairFock E s t'} (hv : IsSchwartzVector v) (hv' : IsSchwartzVector v') (c : ℂ) :
-    let M := equivariantDifferenceDomain 𝔠 σ
+    let M := sameSectionSecondProjection 𝔠 σ
     ∃ 𝒟 : (Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E s → ℂ,
       -- (a) `𝒟` is an equivariant map from `M` to automorphic functions
       IsEquivariantLift 𝔠 W M 𝒟 ∧

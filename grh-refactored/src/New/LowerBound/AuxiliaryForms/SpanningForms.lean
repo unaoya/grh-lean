@@ -226,12 +226,11 @@ lemma lastPathPairingDenominator_spec :
 def lastPathPeriodDenominator : ℕ :=
   D.lastPathPairingDenominator * (D.liftDenominator ^ D.m * D.liftDenominator ^ D.m)
 
-/-- There is a natural number `0 < N ≤ exp (x ^ 99 * b ^ 2)`, with `x = D.x` and `b = D.b` the size
-parameters of the data, such that for every twist `ϑ`, path datum `Ψ` on the last path, pair of
-forms `y` fixed by the levels at the outer ends of the two halves and prime `p` prime to the norm
-`ϑ.normQ` of the places of `ϑ`: if both forms, read as algebraic forms by `lastPathToAlgForm`, have
-gauge at most `1` at every point, then `N * lastPathPeriod Ψ y` lies in `embValRing`, the ring of
-`p`-integral complex numbers. -/
+/-- The denominator `N = D.lastPathPeriodDenominator` multiplies the branching pairing
+denominator by `D.liftDenominator ^ D.m` twice. It is positive and at most
+`exp (D.x ^ 99 * D.b ^ 2)`. For every prime `p` coprime to `ϑ.normQ`, if the two forms `y`
+are fixed by the outer levels and their algebraic forms have gauge at most one at every point,
+then `N * lastPathPeriod Ψ y ∈ embValRing` for every last-path datum `Ψ`. -/
 lemma lastPathPeriodDenominator_spec :
     let N := D.lastPathPeriodDenominator;
     N ≠ 0 ∧
@@ -418,7 +417,8 @@ lemma norm_lastPathPeriod_le {Ψ : EdgeTuple (1 : D.MFoldTwist) → ℂ}
 
 /-! ### Going back through the turns -/
 
-/-- The last-path data obtained by moving the fixed first-path datum. -/
+/-- The last-path datum `D.firstLastPathDatum firstPathDatum`, obtained by transferring
+the fixed first-path datum through the turns of the grid. -/
 def lastPathDatumFromFirst (D : Data P) : D.GridPathDatum :=
   D.firstLastPathDatum firstPathDatum
 
@@ -710,6 +710,20 @@ open scoped Classical in
 def lowerChainIntegralScale (D : Data P) (β : ℂ) : ℂ :=
   if β = 0 then 1 else D.dualHook * D.lastPathPeriodDenominator / β
 
+/-- The integral scale is nonzero, including when the pairing coefficient is zero. -/
+lemma lowerChainIntegralScale_ne_zero (D : Data P) (β : ℂ) :
+    D.lowerChainIntegralScale β ≠ 0 := by
+  have hN : D.lastPathPeriodDenominator ≠ 0 := D.lastPathPeriodDenominator_spec.1
+  by_cases hβ : β = 0 <;> simp [lowerChainIntegralScale, hβ, hN]
+
+open scoped Classical in
+/-- Scaling the pairing coefficient gives the hook number times the period denominator
+when the coefficient is nonzero. At a zero coefficient the scaled pairing is zero. -/
+lemma lowerChainIntegralScale_mul (D : Data P) (β : ℂ) :
+    D.lowerChainIntegralScale β * β =
+      D.dualHook * ((if β = 0 then (0 : ℂ) else 1) * D.lastPathPeriodDenominator) := by
+  by_cases hβ : β = 0 <;> simp [lowerChainIntegralScale, hβ]
+
 /-- The explicit scale makes the chains of integral forms integral and bounds the conjugate norms
 for the trivial twist. -/
 lemma lowerChain_integral_and_weylNormSq_le (D : Data P) {c : D.MFoldTwist → ℂˣ} {β₀ : ℂ}
@@ -736,20 +750,11 @@ lemma lowerChain_integral_and_weylNormSq_le (D : Data P) {c : D.MFoldTwist → �
         β * lastPathPeriod (Ψ ϑ) (fun z : Bool ↦ z.rec (lastPathConjDelta ϑ x v) φ.val) :=
     D.dualPairing_eq_mul_lastPathPeriod h_transfer ϑ φ x v
   let N := D.lastPathPeriodDenominator
-  obtain ⟨hN_ne, hN_le, h_int⟩ := D.lastPathPeriodDenominator_spec
-  change N ≠ 0 at hN_ne
-  change (N : ℝ) ≤ _ at hN_le
-  -- If `β = 0` all pairings vanish and `s = 1`, `ε = 0` will do; otherwise `s` turns `β` into the
-  -- hook number times `N`.
+  obtain ⟨-, hN_le, h_int⟩ := D.lastPathPeriodDenominator_spec
   let ε : ℂ := if β = 0 then 0 else 1
-  have hs_ne : s ≠ 0 := by
-    change (if β = 0 then 1 else (D.dualHook : ℂ) * N / β) ≠ 0
-    by_cases hβ : β = 0 <;> simp [hβ, hN_ne]
   have hε : ε = 0 ∨ ε = 1 := by
     by_cases hβ : β = 0 <;> simp [ε, hβ]
-  have hs : s * β = D.dualHook * (ε * N) := by
-    change (if β = 0 then 1 else (D.dualHook : ℂ) * N / β) * β = D.dualHook * (ε * N)
-    by_cases hβ : β = 0 <;> simp [ε, hβ]
+  have hs : s * β = D.dualHook * (ε * N) := D.lowerChainIntegralScale_mul β
   let Ξ (ϑ : D.MFoldTwist) (φ : D.GridLevelForm D.m) (x : Gf D.E (D.Y D.m))
       (v : D.DualVector) : ℂ :=
     lastPathPeriod (Ψ ϑ) fun z ↦ z.rec (lastPathConjDelta ϑ x v) φ.1
@@ -761,7 +766,7 @@ lemma lowerChain_integral_and_weylNormSq_le (D : Data P) {c : D.MFoldTwist → �
       _ = s * β * Ξ ϑ φ x v := by
         simp [r, Ξ, ← h_value, mulVec_smul, mul_left_comm, mul_assoc]
       _ = _ := by rw [hs, mul_assoc, mul_assoc]
-  refine ⟨hs_ne, fun ϑ p _ _ φ hp hφ ↦ ?_, fun σ φ B hB x ↦ ?_⟩
+  refine ⟨D.lowerChainIntegralScale_ne_zero β, fun ϑ p _ _ φ hp hφ ↦ ?_, fun σ φ B hB x ↦ ?_⟩
   · -- (a) At integral points the delta forms of integral vectors are integral.
     have hε_int : ε ∈ embValRing := by rcases hε with h | h <;> simp [h]
     have hΞ_int {x : Gf D.E (D.Y D.m)} (hx : x ∈ integralAbove (D.Y D.m) p)

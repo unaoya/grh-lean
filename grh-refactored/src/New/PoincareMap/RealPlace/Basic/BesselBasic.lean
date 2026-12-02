@@ -679,8 +679,9 @@ def pairingBoundSq (y : 𝔰.G₁) (deg ρ d : ℝ) : ℝ :=
     (d ^ 2 / (deg * 𝔰.openCellConst * (gramDiscReal (realFrameGram y) / 2) ^ (𝔰.k - 1)))
 
 /-- The tensor J(γ) = ∫ W(y) ⊗ W(γ⁻¹y)^* dμ(y), with coordinates ∫ W_i(y) conj(W_j(γ⁻¹y)) dμ(y),
-for a vector-valued function W on a group G. -/
-def besselOrbitalIntegral {G I : Type*} [Group G] [MeasurableSpace G] (μ : Measure G)
+for a vector-valued function W on a group G.
+The name `besselOrbitalIntegral` referred to this integral for a Bessel function. -/
+def leftTranslateCorrelation {G I : Type*} [Group G] [MeasurableSpace G] (μ : Measure G)
     (W : G → EuclideanSpace ℂ I) (γ : G) :
     EuclideanSpace ℂ (I × I) :=
   WithLp.toLp 2 fun x ↦ ∫ y : G, W y x.1 * conj (W (γ⁻¹ * y) x.2) ∂μ
@@ -713,14 +714,14 @@ def RealPlace.HasSchurBound (W : 𝔰.G₁ → EuclideanSpace ℂ I)
       -- (c) Schur's bound for short words, at the price of `B ^ 2` for each letter
       (w.length ≤ 2 * 𝔰.n ^ 2 → SchurLe (V w) (ENNReal.ofReal (B ^ (2 * w.length)) * D))
 
-/-- The tensor J(w_p y) of `New.besselOrbitalIntegral` for W, times
+/-- The tensor J(w_p y) of `New.leftTranslateCorrelation` for W, times
 √c_G · (|p_ϱ|² − 1)^((k−1)/2) · |I|⁻¹ · ∏_{a<ϱ} |p_a|^(k+1+2(ϱ−a−1)), where k = |κ| and
 c_G = `New.Shape.openCellConst`. The Weyl element w_p = `weylElem ϱ p` maps e_a to p_a e*_a and e*_a
 to e_a/p̄_a for a < ϱ, and fixes the other basis vectors. -/
 def normalizedOrbitalIntegral (p : ℕ → ℂˣ) : EuclideanSpace ℂ (I × I) :=
   (√𝔰.openCellConst * √(‖(p 𝔰.ϱ).val‖ ^ 2 - 1) ^ (𝔰.k - 1) / card I *
       ∏ a ∈ Finset.range 𝔰.ϱ, ‖(p a).val‖ ^ (𝔰.k + 1 + 2 * (𝔰.ϱ - (a + 1)))) •
-    besselOrbitalIntegral volume W (weylElem 𝔰.ϱ p * y)
+    leftTranslateCorrelation volume W (weylElem 𝔰.ϱ p * y)
 
 /-- The two functions of a Bessel system: the Bessel function W (`full`) and its cut W♭ (`cut`). -/
 inductive FullOrCut

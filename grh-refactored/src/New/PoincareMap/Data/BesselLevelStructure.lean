@@ -61,12 +61,16 @@ lemma New.map_heisenbergElem_finAdele {T : 𝔰.Form E} [IsHermitianUnit T] {T' 
     apply_ite (algebraMap E (𝔸f E)), apply_ite star, element, -sum_sum_type,
     -splitGram_eq_ite_oppositeIndex, Pi.single_apply, Matrix.one_apply]
 
-abbrev BesselCoordinate (𝔰 : Shape) :=
+/-- An index for a Heisenberg floor and one of its parameters, with `none` indexing the
+central parameter and `some i` indexing the vector coordinate at `i`.
+The name `BesselCoordinate` referred to the coordinates of the Bessel unipotent element
+assembled from these floor parameters. -/
+abbrev HeisenbergFloorParameterIndex (𝔰 : Shape) :=
   Σ a : Fin 𝔰.ϱ, Option {i : 𝔰.BesselIndex // a + 1 ≤ floorOf i}
 
 /-- Multiply the inverse Heisenberg corrections from the first `j` floors, in descending order. -/
 def besselWord {A : Type} [CommRing A] [StarRing A] [TraceOne A]
-    {T : 𝔰.Form A} [IsHermitianUnit T.splitGram] (p : BesselCoordinate 𝔰 → A) :
+    {T : 𝔰.Form A} [IsHermitianUnit T.splitGram] (p : HeisenbergFloorParameterIndex 𝔰 → A) :
     ℕ → T.G
   | 0 => 1
   | j + 1 =>
@@ -76,7 +80,7 @@ def besselWord {A : Type} [CommRing A] [StarRing A] [TraceOne A]
     else besselWord p j
 
 private lemma besselWord_mem {A : Type} [CommRing A] [StarRing A] [TraceOne A]
-    {T : 𝔰.Form A} [IsHermitianUnit T.splitGram] (p : BesselCoordinate 𝔰 → A) (j : ℕ) :
+    {T : 𝔰.Form A} [IsHermitianUnit T.splitGram] (p : HeisenbergFloorParameterIndex 𝔰 → A) (j : ℕ) :
     besselWord (T := T) p j ∈ besselU := by
   induction j with
   | zero => exact one_mem _
@@ -87,25 +91,26 @@ private lemma besselWord_mem {A : Type} [CommRing A] [StarRing A] [TraceOne A]
     · simpa only [besselWord, dite_eq_right hj] using ih
 
 private lemma continuous_besselWord (T : 𝔰.Form (𝔸f E)) [IsHermitianUnit T.splitGram] (j : ℕ) :
-    Continuous (fun p : BesselCoordinate 𝔰 → 𝔸f E ↦ besselWord (T := T) p j) := by
+    Continuous (fun p : HeisenbergFloorParameterIndex 𝔰 → 𝔸f E ↦ besselWord (T := T) p j) := by
   induction j with
   | zero => exact continuous_const
   | succ j ih =>
     by_cases hj : j < 𝔰.ϱ
     · let a : Fin 𝔰.ϱ := ⟨j, hj⟩
       simp only [besselWord, dite_eq_left hj]
-      have h_vec : Continuous (fun p : BesselCoordinate 𝔰 → 𝔸f E ↦
+      have h_vec : Continuous (fun p : HeisenbergFloorParameterIndex 𝔰 → 𝔸f E ↦
           fun i : {i : 𝔰.BesselIndex // a + 1 ≤ floorOf i} ↦ p ⟨a, some i⟩) :=
-        continuous_pi fun i ↦ continuous_apply (⟨a, some i⟩ : BesselCoordinate 𝔰)
-      have h_skew : Continuous (fun p : BesselCoordinate 𝔰 → 𝔸f E ↦ skewPart (p ⟨a, none⟩)) :=
+        continuous_pi fun i ↦ continuous_apply (⟨a, some i⟩ : HeisenbergFloorParameterIndex 𝔰)
+      have h_skew : Continuous
+          (fun p : HeisenbergFloorParameterIndex 𝔰 → 𝔸f E ↦ skewPart (p ⟨a, none⟩)) :=
         (show Continuous (skewPart : 𝔸f E → skewAdjoint (𝔸f E)) by fun_prop).comp
-          (continuous_apply (⟨a, none⟩ : BesselCoordinate 𝔰))
+          (continuous_apply (⟨a, none⟩ : HeisenbergFloorParameterIndex 𝔰))
       exact ((continuous_heisenbergElem_finAdele (T := T) a).comp (h_vec.prodMk h_skew)).inv.mul ih
     · simpa only [besselWord, dite_eq_right hj] using ih
 
 private lemma map_besselWord {T : 𝔰.Form E} [IsHermitianUnit T]
     {T' : 𝔰.Form (𝔸f E)} [IsHermitianUnit T'.splitGram]
-    (hT : T.splitGram.map (↑) = T'.splitGram) (p : BesselCoordinate 𝔰 → E) (j : ℕ) :
+    (hT : T.splitGram.map (↑) = T'.splitGram) (p : HeisenbergFloorParameterIndex 𝔰 → E) (j : ℕ) :
     (U.map (algebraMap E (𝔸f E)) (h := hT)) (besselWord (T := T) p j) =
       besselWord (T := T') (fun i ↦ (p i : 𝔸f E)) j := by
   induction j with
@@ -116,7 +121,7 @@ private lemma map_besselWord {T : 𝔰.Form E} [IsHermitianUnit T]
     · simp only [besselWord, dite_eq_right hj, ih]
 
 def besselCoordinates {T : 𝔰.Form (𝔸f E)} [IsHermitianUnit T.splitGram]
-    (x : T.G) (i : BesselCoordinate 𝔰) : 𝔸f E :=
+    (x : T.G) (i : HeisenbergFloorParameterIndex 𝔰) : 𝔸f E :=
   let a := i.1
   let p := heisenbergParamsOfColumn a (floorFactors a x).1⁻¹ (eStar a) 1
   i.2.elim (element * (p.2 : 𝔸f E)) p.1
@@ -161,7 +166,7 @@ instance ratMiddleFinHermitian : IsHermitianUnit (S.ratMiddle (𝔸f E)).splitGr
   exact ⟨IsHermitian.map conjTranspose_eq _ fun _ ↦ by simp, isUnit.map (mapMatrix _)⟩
 
 /-- The Heisenberg coordinates whose associated point is in the prescribed congruence coset. -/
-def besselApproxNeighborhood (x y : S.GFin) : Set (BesselCoordinate 𝔰 → 𝔸f E) :=
+def besselApproxNeighborhood (x y : S.GFin) : Set (HeisenbergFloorParameterIndex 𝔰 → 𝔸f E) :=
   {p | y⁻¹ * (x⁻¹ * S.toLatticeBasis (besselWord p 𝔰.ϱ)) * y ∈ S.principalLevel}
 
 lemma besselApproxNeighborhood_mem_nhds {x : S.GFin} (hx : x ∈ besselU) (y : S.GFin) :

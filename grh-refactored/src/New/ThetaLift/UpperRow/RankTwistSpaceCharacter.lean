@@ -2,7 +2,7 @@ module
 
 public import Lib.ClassField.HeckeCharacter.TameModulus
 public import New.NumberTheory.Fields.WeilData
-public import New.YoungDiagram.LiftRanks
+public import New.YoungDiagram.Indices.LiftRanks
 
 /-!
 # Characters of definite lifts of even rank

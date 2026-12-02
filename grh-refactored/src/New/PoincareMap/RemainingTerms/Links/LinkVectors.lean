@@ -18,7 +18,7 @@ Let `γ` be an element of the unitary group, with the link isometry `Υ_γ` of t
   complex place.
 * `New.BesselSeriesData.linkVectorPairs`: the negatives of the two vectors, as pairs in the graph of `Υ_γ`;
   there they represent the products with `z` and `γ z`
-  (`New.BesselSeriesData.linkVectorPairs_mul_linkMetric_mul`).
+  (`New.BesselSeriesData.linkVectorPairs_mul_positivePairGram_mul`).
 
 Notions from other files:
 * `S.G E`: the unitary group of the form `S.ratGram` on the space with the basis `e₁, …, e_ϱ`, a
@@ -245,16 +245,16 @@ for `t` orthogonal to `A` and `γ A`. Write such a pair as `p = (y₀ + λ' z, y
 is the `z`-coordinate of the first class and `λ` that of the second; its source `linkSource E 𝔰 p`
 is `y₀ + λ z⁺`. The two columns of `linkVectorPairs γ` are the pairs with the sources `-Υ_γ⁻¹ z⁺`
 (column `inl ()`) and `-z⁺` (column `inr ()`). The product of column `a` with `p`, for the form
-`S.linkMetric` on pairs, is minus the product of column `zFormIndex a` of `linkVectors γ` with
+`S.positivePairGram` on pairs, is minus the product of column `zFormIndex a` of `linkVectors γ` with
 `y₀ + λ z⁺`, for the form `S.positiveGram` of `X₀ ⊥ E z⁺`. -/
 lemma conjTranspose_linkVectorPairs_mul_mulVec_apply {p : 𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → E}
     (hp : p ∈ link γ) (a : Unit ⊕ Unit) :
-    (((linkVectorPairs γ)ᴴ * S.linkMetric) *ᵥ p) a =
+    (((linkVectorPairs γ)ᴴ * S.positivePairGram) *ᵥ p) a =
       -(((linkVectors γ)ᴴ * S.positiveGram) *ᵥ linkSource E 𝔰 p) (zFormIndex a) := by
   rw [← mulVec_mulVec, ← mulVec_mulVec]
-  change star ((linkVectorPairs γ).col a) ⬝ᵥ S.linkMetric *ᵥ p =
+  change star ((linkVectorPairs γ).col a) ⬝ᵥ S.positivePairGram *ᵥ p =
     -(star ((linkVectors γ).col (zFormIndex a)) ⬝ᵥ S.positiveGram *ᵥ linkSource E 𝔰 p)
-  rw [linkMetric_form_of_mem_link (col_linkVectorPairs_mem γ a) hp, linkSource_col_linkVectorPairs,
+  rw [positivePairGram_form_of_mem_link (col_linkVectorPairs_mem γ a) hp, linkSource_col_linkVectorPairs,
     star_neg, neg_dotProduct]
 
 omit [CMType E] in
@@ -263,27 +263,27 @@ lemma col_mem_of_colSpan_le {m σ : Type} [Fintype σ] {y : Matrix m σ E} {V : 
   classical exact hy ⟨Pi.single a 1, y.mulVec_single_one a⟩
 
 /-- Let the columns of `w` lie in the link of `γ`. Their products with the columns of
-`linkVectorPairs γ` for `S.linkMetric` are the two rows `zRowBlockDiagonal (S.ratMiddle E)` applied
+`linkVectorPairs γ` for `S.positivePairGram` are the two rows `zRowBlockDiagonal (S.ratMiddle E)` applied
 to them: the products with `z` on each half of a pair. -/
-lemma linkVectorPairs_mul_linkMetric_mul {σ : Type} [Fintype σ]
+lemma linkVectorPairs_mul_positivePairGram_mul {σ : Type} [Fintype σ]
     {w : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) σ E} (hw : colSpan w ≤ link γ) :
-    (linkVectorPairs γ)ᴴ * S.linkMetric * w = zRowBlockDiagonal (S.ratMiddle E) * w := by
+    (linkVectorPairs γ)ᴴ * S.positivePairGram * w = zRowBlockDiagonal (S.ratMiddle E) * w := by
   ext a i
   have h_mem : w.col i ∈ link γ := col_mem_of_colSpan_le hw i
-  change (((linkVectorPairs γ)ᴴ * S.linkMetric) *ᵥ w.col i) a =
+  change (((linkVectorPairs γ)ᴴ * S.positivePairGram) *ᵥ w.col i) a =
     (zRowBlockDiagonal (S.ratMiddle E) *ᵥ w.col i) a
   rw [conjTranspose_linkVectorPairs_mul_mulVec_apply h_mem, linkVectors_mulVec,
     linkIsometry_linkSource h_mem]
   cases a <;> simp [zFormIndex, linkSource, linkTarget, Shape.middleGram, mulVec, dotProduct]
 
-/-- The Gram matrix of the two columns of `linkVectorPairs γ` for `S.linkMetric` equals the Gram
+/-- The Gram matrix of the two columns of `linkVectorPairs γ` for `S.positivePairGram` equals the Gram
 matrix of `Υ_γ⁻¹ z⁺` and `z⁺` for `S.positiveGram`: that is, the Gram matrix of the columns of
 `linkVectors γ`, reindexed by `zFormIndex`. -/
 lemma gram_linkVectorPairs (γ : S.G E) :
-    (linkVectorPairs γ)ᴴ * S.linkMetric * linkVectorPairs γ =
+    (linkVectorPairs γ)ᴴ * S.positivePairGram * linkVectorPairs γ =
       ((linkVectors γ)ᴴ * S.positiveGram * linkVectors γ).submatrix zFormIndex zFormIndex := by
   ext a b
-  change (((linkVectorPairs γ)ᴴ * S.linkMetric) *ᵥ (linkVectorPairs γ).col b) a =
+  change (((linkVectorPairs γ)ᴴ * S.positivePairGram) *ᵥ (linkVectorPairs γ).col b) a =
     (((linkVectors γ)ᴴ * S.positiveGram) *ᵥ (linkVectors γ).col (zFormIndex b)) (zFormIndex a)
   rw [conjTranspose_linkVectorPairs_mul_mulVec_apply (col_linkVectorPairs_mem γ b),
     linkSource_col_linkVectorPairs,

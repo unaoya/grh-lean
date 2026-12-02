@@ -1,10 +1,10 @@
 module
 
-public import Lib.Adelic.Hecke.WeightsAndPolynomials
+public import Lib.General.LinearAlgebra.WeightsAndPolynomials
 public import New.NumberTheory.Fields.FieldSizes.JetSizeBound
 public import New.NumberTheory.Size.PrimeSumRemainder
-public import New.YoungDiagram.LiftRanks
-public import New.YoungDiagram.Weights
+public import New.YoungDiagram.Indices.LiftRanks
+public import New.YoungDiagram.Weights.Weights
 
 /-!
 # Sizes of the rows of the lift diagrams

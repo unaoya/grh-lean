@@ -2,7 +2,7 @@ module
 
 public import Lib.GaloisRep.BaseChange.ShintaniLift
 public import Lib.GaloisRep.LocalGlobal.IwahoriCompatibility
-public import Lib.LocalGL.Green.TauFunctions
+public import Lib.General.FiniteGL.Green.TauFunctions
 public import Lib.ClassField.Grunwald
 
 /-!

@@ -63,6 +63,7 @@ lemma lineVector_ne_zero (w : InfinitePlace E) : lineVector targetSplit w ≠ 0 
   have h_entry (i : r') : (targetSplit.kAdelic i ()).1 w = 0 := congrFun h_zero i
   simp [mul_apply, Prod.fst_sum, h_entry] at h_dual
 
+/-- The positive-definite coordinate norm squared of the nonzero line vector at `w` is positive. -/
 lemma sum_norm_sq_lineVector_pos (w : InfinitePlace E) : 0 < ∑ i : r', ‖lineVector targetSplit w i‖ ^ 2 := by
   obtain ⟨i, hi⟩ : ∃ i, lineVector targetSplit w i ≠ 0 := Function.ne_iff.1 (lineVector_ne_zero targetSplit w)
   exact Finset.sum_pos' (fun _ _ ↦ sq_nonneg _) ⟨i, Finset.mem_univ i, by positivity⟩
@@ -85,27 +86,28 @@ variable [WeilData E]
 adelic unitary group for the signs `t'`. -/
 abbrev maxCompactInf (kCompact : maxCompact E t') : GInf E t' := (kCompact : G E t').1
 
-/-- The isotropic vector `kCompact⁻¹ x_B a` of `p = (kCompact, a)`, where `x_B` is the vector that spans the
-isotropic line of `targetSplit`, with components `lineVector targetSplit w` at the infinite places `w`. It is written in
-the coordinates of the slices along a line of the source: its entry at `(w, i, ())` is the `i`-th
-entry at the infinite place `w`. -/
-def conePoint (p : maxCompact E t' × (InfinitePlace E → ℂ)ˣ) : InfinitePlace E × r' × Unit → ℂ :=
+/-- The slice coordinate at `(w, i, ())` of `kCompact⁻¹ x_B a` is the `i`-th coordinate of
+the inverse maximal compact component at `w` acting on `a.val w • lineVector targetSplit w`.
+Here `x_B` spans the isotropic line of `targetSplit`. Formerly `conePoint`. -/
+def scaledIsotropicOrbitPoint (p : maxCompact E t' × (InfinitePlace E → ℂ)ˣ) : InfinitePlace E × r' × Unit → ℂ :=
   fun q ↦ ((↑(maxCompactInf p.1 q.1)⁻¹ : Matrix r' r' ℂ) *ᵥ p.2.val q.1 • lineVector targetSplit q.1) q.2.1
 
 omit [WeilData E] in
 /-- Let `lineVector targetSplit w` be the component at the infinite place `w` of the vector `x_B` that spans
-the isotropic line of `targetSplit`. The coordinates of `conePoint targetSplit (kCompact, a)` at `w` are those of
-`kCompact⁻¹ x_B a`, that is of `a w • lineVector targetSplit w` multiplied by the inverse of `kCompact` at `w`. -/
-lemma conePoint_apply (kCompact : maxCompact E t') (a : (InfinitePlace E → ℂ)ˣ) (w : InfinitePlace E)
-    (i : r') : conePoint targetSplit (kCompact, a) (w, i, ()) =
+the isotropic line of `targetSplit`. The coordinates of `scaledIsotropicOrbitPoint targetSplit (kCompact, a)` at `w` are those of
+`kCompact⁻¹ x_B a`, that is of `a w • lineVector targetSplit w` multiplied by the inverse of `kCompact` at `w`.
+Formerly `conePoint_apply`. -/
+lemma scaledIsotropicOrbitPoint_apply (kCompact : maxCompact E t') (a : (InfinitePlace E → ℂ)ˣ) (w : InfinitePlace E)
+    (i : r') : scaledIsotropicOrbitPoint targetSplit (kCompact, a) (w, i, ()) =
       ((↑(maxCompactInf kCompact w)⁻¹ : Matrix r' r' ℂ) *ᵥ a.val w • lineVector targetSplit w) i := rfl
 
 omit [WeilData E] in
-lemma continuous_conePoint : Continuous (conePoint targetSplit) := by
+/-- The coordinates of the scaled isotropic orbit vary continuously. Formerly `continuous_conePoint`. -/
+lemma continuous_scaledIsotropicOrbitPoint : Continuous (scaledIsotropicOrbitPoint targetSplit) := by
   refine continuous_pi fun q ↦ ?_
   have h_coord : Continuous fun p : maxCompact E t' × (InfinitePlace E → ℂ)ˣ ↦ p.2.val q.1 :=
     (continuous_apply q.1).comp Units.continuous_val.snd'
-  simp only [conePoint, mulVec, dotProduct, Pi.smul_apply]
+  simp only [scaledIsotropicOrbitPoint, mulVec, dotProduct, Pi.smul_apply]
   fun_prop
 
 omit [WeilData E] in
@@ -115,11 +117,12 @@ lemma maxCompact_fst_mem_maxCompactU (kCompact : maxCompact E t') (w : InfiniteP
 
 omit [WeilData E] in
 /-- Let `x_B` be the vector that spans the isotropic line of the splitting `targetSplit` of `V'`, with
-components `lineVector targetSplit w`, so that `conePoint targetSplit (kCompact, a)` is `kCompact⁻¹ x_B a`. A point `kCompact` of the
+components `lineVector targetSplit w`, so that `scaledIsotropicOrbitPoint targetSplit (kCompact, a)` is `kCompact⁻¹ x_B a`. A point `kCompact` of the
 maximal compact subgroup of `U(V')` keeps lengths: at each infinite place `w`, the squared length
-of `kCompact⁻¹ x_B a` is `‖a w‖ ^ 2` times that of `x_B`. -/
-lemma sum_norm_sq_conePoint (kCompact : maxCompact E t') (a : (InfinitePlace E → ℂ)ˣ)
-    (w : InfinitePlace E) : ∑ i : r', ‖conePoint targetSplit (kCompact, a) (w, i, ())‖ ^ 2 =
+of `kCompact⁻¹ x_B a` is `‖a w‖ ^ 2` times that of `x_B`.
+Formerly `sum_norm_sq_conePoint`. -/
+lemma sum_norm_sq_scaledIsotropicOrbitPoint (kCompact : maxCompact E t') (a : (InfinitePlace E → ℂ)ˣ)
+    (w : InfinitePlace E) : ∑ i : r', ‖scaledIsotropicOrbitPoint targetSplit (kCompact, a) (w, i, ())‖ ^ 2 =
       ‖a.val w‖ ^ 2 * ∑ i : r', ‖lineVector targetSplit w i‖ ^ 2 := by
   let K : Matrix r' r' ℂ := ↑(maxCompactInf kCompact w)⁻¹
   let y : r' → ℂ := a.val w • lineVector targetSplit w
@@ -136,15 +139,16 @@ line of `targetSplit`, with components `lineVector targetSplit w` at the infinit
 vector for `(W', V')` to its value, a vector for `(W, V')`, at a given adelic vector of `V'` in the
 mixed model attached to `A`. For `kCompact⁻¹ x_B a`, with `kCompact` replaced by its infinite component and `a`
 extended by `0` at the finite places, this is the slice of that mixed model at the point
-`conePoint targetSplit (kCompact, a)`, the coordinates of `kCompact⁻¹ x_B a` at the infinite places. -/
-lemma realSlice_eq_slice_conePoint [IsBaseAdapted A] (kCompact : maxCompact E t')
+`scaledIsotropicOrbitPoint targetSplit (kCompact, a)`, the coordinates of `kCompact⁻¹ x_B a` at the infinite places.
+Formerly `realSlice_eq_slice_conePoint`. -/
+lemma realSlice_eq_slice_scaledIsotropicOrbitPoint [IsBaseAdapted A] (kCompact : maxCompact E t')
     (a : (InfinitePlace E → ℂ)ˣ) :
     realSlice A V'
         (G.adeleMatrix ((maxCompactInf kCompact, 1) : G E t')⁻¹ * (((a.val, 0) : 𝔸 E) • targetSplit.kAdelic)) =
-      (isAdapted_homSource A V').mixedModel.slice (conePoint targetSplit (kCompact, a)) := by
+      (isAdapted_homSource A V').mixedModel.slice (scaledIsotropicOrbitPoint targetSplit (kCompact, a)) := by
   rw [realSlice]
   congr with q
-  simp [conePoint, matrixToVec, mul_apply, mulVec, dotProduct, lineVector, Prod.fst_sum,
+  simp [scaledIsotropicOrbitPoint, matrixToVec, mul_apply, mulVec, dotProduct, lineVector, Prod.fst_sum,
     G.adeleMatrix_fst]
 
 omit [WeilData E] in
@@ -168,16 +172,24 @@ lemma hasCompactSupport_of_norm_sq_mem_Icc {ρ : maxCompact E t' × (InfinitePla
   exact .of_support_subset_isCompact (isCompact_univ.prod h_compact)
     fun ⟨kCompact, a⟩ h_ne ↦ ⟨Set.mem_univ kCompact, fun w _ ↦ hρ kCompact a h_ne w⟩
 
+/-- The cone density at `p = (kCompact, a)` weighted by the `z`-th power of the idele norm of `a`. -/
+def coneMellinIntegrand (ρ : maxCompact E t' × (InfinitePlace E → ℂ)ˣ → ℝ) (z : ℝ)
+    (p : maxCompact E t' × (InfinitePlace E → ℂ)ˣ) : ℝ :=
+  ρ p * ideleAbs (realIdele p.2) ^ z
+
+/-- Integrate `ρ (kCompact, a) * ideleAbs (realIdele a) ^ z` against the product Haar measure
+on the maximal compact subgroup and the infinite-place units. -/
+def coneMellin (ρ : maxCompact E t' × (InfinitePlace E → ℂ)ˣ → ℝ) (z : ℝ) : ℝ :=
+  ∫ p, coneMellinIntegrand ρ z p ∂haar.prod haar
+
 /-- A real function `ρ` of the pairs `p = (kCompact, a)` has a positive Mellin transform if for all real
 `z` the integral of `ρ (kCompact, a) |a| ^ z` converges and is positive. Here `|a|` is the module of the
 idele that is `a` at the infinite places and `1` elsewhere. -/
 structure HasPosMellinTransform (ρ : maxCompact E t' × (InfinitePlace E → ℂ)ˣ → ℝ) : Prop where
   /-- The integral of `ρ (kCompact, a) |a| ^ z` converges. -/
-  integrable (z : ℝ) : Integrable (fun p : maxCompact E t' × (InfinitePlace E → ℂ)ˣ ↦
-    ρ p * ideleAbs (realIdele p.2) ^ z) (haar.prod haar)
-  /-- The integral of `ρ (kCompact, a) |a| ^ z` is positive. -/
-  integral_pos (z : ℝ) : 0 < ∫ p : maxCompact E t' × (InfinitePlace E → ℂ)ˣ,
-    ρ p * ideleAbs (realIdele p.2) ^ z ∂haar.prod haar
+  integrable (z : ℝ) : Integrable (coneMellinIntegrand ρ z) (haar.prod haar)
+  /-- The Mellin integral at every real exponent is positive. -/
+  integral_pos (z : ℝ) : 0 < coneMellin ρ z
 
 omit [WeilData E] in
 /-- Let `ρ` have a positive Mellin transform: for all real `z` the integral of `ρ (kCompact, a) |a| ^ z`
@@ -187,45 +199,47 @@ lemma HasPosMellinTransform.mul_sqrt_pow {ρ : maxCompact E t' × (InfinitePlace
     (hρ : HasPosMellinTransform ρ) (m : ℕ) :
     HasPosMellinTransform fun p : maxCompact E t' × (InfinitePlace E → ℂ)ˣ ↦
       ρ p * √(ideleAbs (realIdele p.2)) ^ m := by
-  have h_shift (z : ℝ) (p : maxCompact E t' × (InfinitePlace E → ℂ)ˣ) :
-      ρ p * √(ideleAbs (realIdele p.2)) ^ m * ideleAbs (realIdele p.2) ^ z =
-        ρ p * ideleAbs (realIdele p.2) ^ (m / 2 + z : ℝ) := by
+  have h_shift (z : ℝ) :
+      coneMellinIntegrand (fun p ↦ ρ p * √(ideleAbs (realIdele p.2)) ^ m) z =
+        coneMellinIntegrand ρ (m / 2 + z) := by
+    funext p
+    simp only [coneMellinIntegrand]
     rw [Real.rpow_add ideleAbs_pos, Real.sqrt_eq_rpow, ← Real.rpow_mul_natCast ideleAbs_pos.le,
       mul_assoc, one_div_mul_eq_div]
   exact ⟨fun z ↦ by simpa only [h_shift] using hρ.integrable (m / 2 + z),
-    fun z ↦ by simpa only [h_shift] using hρ.integral_pos (m / 2 + z)⟩
+    fun z ↦ by simpa only [coneMellin, h_shift] using hρ.integral_pos (m / 2 + z)⟩
 
 omit [WeilData E] in
 /-- Let `x_B` be the vector that spans the isotropic line of the splitting `targetSplit`, with components
-`lineVector targetSplit w`, so that `conePoint targetSplit (kCompact, a)` is `kCompact⁻¹ x_B a` for `kCompact` in the maximal compact
+`lineVector targetSplit w`, so that `scaledIsotropicOrbitPoint targetSplit (kCompact, a)` is `kCompact⁻¹ x_B a` for `kCompact` in the maximal compact
 subgroup `maxCompact E t'` of `U(V')`. Let `β ≥ 0` be continuous, non-zero at `x_B`, and zero unless
 the squared length at each infinite place is within a factor `2` of that of `x_B`. This chosen
 shell contains `x_B` in its interior and makes the pullback compactly supported. Then for all real
-`z` the integral of `β (kCompact⁻¹ x_B a) |a| ^ z` over the pairs `(kCompact, a)` converges and is positive. -/
-lemma hasPosMellinTransform_comp_conePoint {β : (InfinitePlace E × r' × Unit → ℂ) → ℝ}
+`z` the integral of `β (kCompact⁻¹ x_B a) |a| ^ z` over the pairs `(kCompact, a)` converges and is positive.
+Formerly `hasPosMellinTransform_comp_conePoint`. -/
+lemma hasPosMellinTransform_comp_scaledIsotropicOrbitPoint {β : (InfinitePlace E × r' × Unit → ℂ) → ℝ}
     (hβ : Continuous β) (hβ_nonneg : ∀ x : InfinitePlace E × r' × Unit → ℂ, 0 ≤ β x)
-    (hβ_ne_zero : β (conePoint targetSplit 1) ≠ 0)
+    (hβ_ne_zero : β (scaledIsotropicOrbitPoint targetSplit 1) ≠ 0)
     (hβ_shell : ∀ x : InfinitePlace E × r' × Unit → ℂ, β x ≠ 0 → ∀ w : InfinitePlace E,
       ∑ i : r', ‖x (w, i, ())‖ ^ 2 ∈ Set.Icc (2⁻¹ * ∑ i : r', ‖lineVector targetSplit w i‖ ^ 2)
         (2 * ∑ i : r', ‖lineVector targetSplit w i‖ ^ 2)) :
-    HasPosMellinTransform (β ∘ conePoint targetSplit) := by
-  let ρ (z : ℝ) (p : maxCompact E t' × (InfinitePlace E → ℂ)ˣ) : ℝ :=
-    β (conePoint targetSplit p) * ideleAbs (realIdele p.2) ^ z
-  have hρ_cont (z : ℝ) : Continuous (ρ z) := (hβ.comp (continuous_conePoint targetSplit)).mul
+    HasPosMellinTransform (β ∘ scaledIsotropicOrbitPoint targetSplit) := by
+  let ρ (z : ℝ) := coneMellinIntegrand (β ∘ scaledIsotropicOrbitPoint targetSplit) z
+  have hρ_cont (z : ℝ) : Continuous (ρ z) := (hβ.comp (continuous_scaledIsotropicOrbitPoint targetSplit)).mul
     (continuous_ideleAbs_realIdele.snd'.rpow_const fun _ ↦ .inl ideleAbs_pos.ne')
   have hρ_supp (z : ℝ) : HasCompactSupport (ρ z) := by
     refine hasCompactSupport_of_norm_sq_mem_Icc fun kCompact a h_ne w ↦ ?_
-    simpa only [sum_norm_sq_conePoint, Set.mem_Icc,
+    simpa only [sum_norm_sq_scaledIsotropicOrbitPoint, Set.mem_Icc,
       mul_le_mul_iff_left₀ (sum_norm_sq_lineVector_pos targetSplit w)] using
-      hβ_shell (conePoint targetSplit (kCompact, a)) (left_ne_zero_of_mul h_ne) w
+      hβ_shell (scaledIsotropicOrbitPoint targetSplit (kCompact, a)) (left_ne_zero_of_mul h_ne) w
   refine ⟨fun z ↦ (hρ_cont z).integrable_of_hasCompactSupport (hρ_supp z), fun z ↦ ?_⟩
   exact (hρ_cont z).integral_pos_of_hasCompactSupport_nonneg_nonzero (x := 1) (hρ_supp z)
     (fun _ ↦ mul_nonneg (hβ_nonneg _) (Real.rpow_nonneg ideleAbs_pos.le z))
-    (by simpa [ρ] using hβ_ne_zero)
+    (by simpa [coneMellinIntegrand] using hβ_ne_zero)
 
 omit [WeilData E] in
 /-- Let the splitting `targetSplit` of `V'` define the isotropic line spanned by `x_B`, with components
-`lineVector targetSplit w`, and write `conePoint targetSplit (kCompact, a) = kCompact⁻¹ x_B a` for `kCompact` in the maximal compact subgroup
+`lineVector targetSplit w`, and write `scaledIsotropicOrbitPoint targetSplit (kCompact, a) = kCompact⁻¹ x_B a` for `kCompact` in the maximal compact subgroup
 of the unitary group `U(V')`. There are a smooth compactly supported function `β` and a smooth
 family `k x` of real points of `U(V')` such that `ρ (kCompact, a) = β (kCompact⁻¹ x_B a)` has a positive Mellin
 transform and, for `x = kCompact⁻¹ x_B a` with `β x ≠ 0`, the point `kCompact * k x` multiplies `x_B` by `a` at
@@ -237,10 +251,10 @@ lemma exists_hasPosMellinTransform_mulVec_eq_smul :
       HasCompactSupport β ∧
       (∀ w : InfinitePlace E,
         ContDiff ℝ ∞ fun x : InfinitePlace E × r' × Unit → ℂ ↦ (k x w : Matrix r' r' ℂ)) ∧
-      HasPosMellinTransform (β ∘ conePoint targetSplit) ∧
-      ∀ (kCompact : maxCompact E t') (a : (InfinitePlace E → ℂ)ˣ), β (conePoint targetSplit (kCompact, a)) ≠ 0 →
+      HasPosMellinTransform (β ∘ scaledIsotropicOrbitPoint targetSplit) ∧
+      ∀ (kCompact : maxCompact E t') (a : (InfinitePlace E → ℂ)ˣ), β (scaledIsotropicOrbitPoint targetSplit (kCompact, a)) ≠ 0 →
         ∀ w : InfinitePlace E,
-          (↑(maxCompactInf kCompact w * k (conePoint targetSplit (kCompact, a)) w) : Matrix r' r' ℂ) *ᵥ lineVector targetSplit w =
+          (↑(maxCompactInf kCompact w * k (scaledIsotropicOrbitPoint targetSplit (kCompact, a)) w) : Matrix r' r' ℂ) *ᵥ lineVector targetSplit w =
             a.val w • lineVector targetSplit w := by
   -- Take the family place by place, and `β ≥ 0` supported where it carries `x_B` to `x` wherever
   -- `x` is isotropic and where the squared length at each place is within a factor `2` of that of
@@ -272,17 +286,17 @@ lemma exists_hasPosMellinTransform_mulVec_eq_smul :
       Carries w (k w (col w x)) (col w x) := (hβ_good (subset_closure hx) w).1
   have h_len (x : InfinitePlace E × r' × Unit → ℂ) (hx : β x ≠ 0) (w : InfinitePlace E) :
       len (col w x) ∈ shell w := (hβ_good (subset_closure hx) w).2
-  have h_base : conePoint targetSplit 1 = x₀ := funext fun q ↦ by simp [conePoint, maxCompactInf, x₀]
-  have h_mellin : HasPosMellinTransform (β ∘ conePoint targetSplit) :=
-    hasPosMellinTransform_comp_conePoint targetSplit hβ.continuous (fun x ↦ (hβ_range ⟨x, rfl⟩).1)
+  have h_base : scaledIsotropicOrbitPoint targetSplit 1 = x₀ := funext fun q ↦ by simp [scaledIsotropicOrbitPoint, maxCompactInf, x₀]
+  have h_mellin : HasPosMellinTransform (β ∘ scaledIsotropicOrbitPoint targetSplit) :=
+    hasPosMellinTransform_comp_scaledIsotropicOrbitPoint targetSplit hβ.continuous (fun x ↦ (hβ_range ⟨x, rfl⟩).1)
       (by simp [h_base, hβ_one]) h_len
   refine ⟨β, fun x w ↦ k w (col w x), hβ, hβ_supp, fun w ↦ (hk w).comp (by fun_prop), h_mellin,
     fun kCompact a h_ne w ↦ ?_⟩
   -- The point `x = kCompact⁻¹ x_B a` is isotropic, so `k x` carries `x_B` to it.
   let κw : USign t' := maxCompactInf kCompact w
-  let y : r' → ℂ := col w (conePoint targetSplit (kCompact, a))
+  let y : r' → ℂ := col w (scaledIsotropicOrbitPoint targetSplit (kCompact, a))
   have hy : y = (↑κw⁻¹ : Matrix r' r' ℂ) *ᵥ a.val w • lineVector targetSplit w :=
-    funext (conePoint_apply targetSplit kCompact a w)
+    funext (scaledIsotropicOrbitPoint_apply targetSplit kCompact a w)
   have h_back : (κw : Matrix r' r' ℂ) *ᵥ y = a.val w • lineVector targetSplit w := by
     rw [hy, mulVec_mulVec, Subgroup.coe_inv, Units.mul_inv, one_mulVec]
   have h_iso : star y ⬝ᵥ signMatrix t' *ᵥ y = 0 := by
@@ -291,7 +305,9 @@ lemma exists_hasPosMellinTransform_mulVec_eq_smul :
   have h_image : (k w y : Matrix r' r' ℂ) *ᵥ lineVector targetSplit w = y := h_carry _ h_ne w h_iso
   rw [Subgroup.coe_mul, Units.val_mul, ← mulVec_mulVec, h_image, h_back]
 
-/-- Prescribe the real pair-Weil slices by incorporating the target determinant into the density. -/
+/-- Form a slice section with density `β x • ∏ w, (k x w).det ^ weilWeight w` and real
+linear action `pairHomInf (1, k x)`. The determinant factor gives the twisted Weil action
+in `pairWeilSliceSection_spec`. -/
 noncomputable def pairWeilSliceSection [IsBaseAdapted A] (weilWeight : InfinitePlace E → ℤ)
     (β : (InfinitePlace E × r' × Unit → ℂ) → ℝ)
     (k : (InfinitePlace E × r' × Unit → ℂ) → GInf E t') (v : PairFock E s t') : PairFock E s' t' :=
@@ -299,7 +315,8 @@ noncomputable def pairWeilSliceSection [IsBaseAdapted A] (weilWeight : InfiniteP
     (fun x ↦ β x • ∏ w, (k x w : Matrix r' r' ℂ).det ^ weilWeight w)
     (fun x ↦ pairHomInf ((1 : GInf E s), k x)) v
 
-/-- Smooth data give a Schwartz vector with the prescribed pair-Weil slices. -/
+/-- Smooth data give a Schwartz vector whose slice at `x` equals
+`β x • realPairWeil weilWeight 0 (1, k x) v`. -/
 lemma pairWeilSliceSection_spec [IsBaseAdapted A] (weilWeight : InfinitePlace E → ℤ)
     {β : (InfinitePlace E × r' × Unit → ℂ) → ℝ} (hβ : ContDiff ℝ ∞ β)
     (hβ_supp : HasCompactSupport β) {k : (InfinitePlace E × r' × Unit → ℂ) → GInf E t'}
@@ -336,10 +353,11 @@ lemma pairWeilSliceSection_spec [IsBaseAdapted A] (weilWeight : InfinitePlace E 
       hβ_supp.smul_right h_family hv
   exact ⟨hv', fun x ↦ (h_slice x).trans (by simp [realPairWeil_apply_apply, mul_smul])⟩
 
-/-- Pull back a density to the cone and include the rank factor. -/
-def coneDensity (rank : ℕ) (β : (InfinitePlace E × r' × Unit → ℂ) → ℝ)
+/-- Pull back `β` along the isotropic orbit and multiply by
+`√(ideleAbs (realIdele a)) ^ rank` at `(kCompact, a)`. Formerly `coneDensity`. -/
+def rankWeightedConeDensity (rank : ℕ) (β : (InfinitePlace E × r' × Unit → ℂ) → ℝ)
     (p : maxCompact E t' × (InfinitePlace E → ℂ)ˣ) : ℝ :=
-  β (conePoint targetSplit p) * √(ideleAbs (realIdele p.2)) ^ rank
+  β (scaledIsotropicOrbitPoint targetSplit p) * √(ideleAbs (realIdele p.2)) ^ rank
 
 /-- The theta integral `ramifiedThetaIntegral W V 𝔠 v Φ`, a function of a point `g` of `U(W)`, is the integral
 over `[U(V)]` for the datum with real part `v` and component `Φ` at the ramified places of `𝔠`. It
@@ -390,15 +408,15 @@ lemma integral_coneKernel_eq_smul_of_coneSliceSection [IsBaseAdapted A] [IsBaseA
     (hk : ∀ w : InfinitePlace E,
       ContDiff ℝ ∞ fun x : InfinitePlace E × r' × Unit → ℂ ↦ (k x w : Matrix r' r' ℂ))
     (h_line : ∀ (kCompact : maxCompact E t') (a : (InfinitePlace E → ℂ)ˣ),
-      β (conePoint targetSplit (kCompact, a)) ≠ 0 → ∀ w : InfinitePlace E,
-        (↑(maxCompactInf kCompact w * k (conePoint targetSplit (kCompact, a)) w) :
+      β (scaledIsotropicOrbitPoint targetSplit (kCompact, a)) ≠ 0 → ∀ w : InfinitePlace E,
+        (↑(maxCompactInf kCompact w * k (scaledIsotropicOrbitPoint targetSplit (kCompact, a)) w) :
           Matrix r' r' ℂ) *ᵥ lineVector targetSplit w = a.val w • lineVector targetSplit w)
     {v : PairFock E s t} (hv : IsSchwartzVector v) (z : ℝ)
     (p : maxCompact E t' × (InfinitePlace E → ℂ)ˣ) (𝔠 : SplitTameChar E μ)
     (y : Matrix b n (LocProd 𝔠.ramifiedPlaces)) (g : G E s) :
     ∫ h, coneKernel 𝔠 A targetSplit σ (coneSliceSection A targetSplit μ β k v) y g true z (h, p)
         ∂V.quotMeasure =
-      (coneDensity targetSplit (card n) β p * ideleAbs (realIdele p.2) ^ z) •
+      (rankWeightedConeDensity targetSplit (card n) β p * ideleAbs (realIdele p.2) ^ z) •
         ramifiedThetaIntegral W V 𝔠 v (stdRowDatum σ 𝔠.semilocalChar y) g := by
   let weilWeight : InfinitePlace E → ℤ := rankTwistInverseWeight (card n) μ
   let vB := targetZeroSection (W := W) targetSplit v
@@ -408,10 +426,10 @@ lemma integral_coneKernel_eq_smul_of_coneSliceSection [IsBaseAdapted A] [IsBaseA
   rcases p with ⟨kCompact, a⟩
   have h_integrand : ∃ h : GInf E t,
       coneIntegrand A targetSplit μ true z v' (kCompact, a) =
-        (coneDensity targetSplit (card n) β (kCompact, a) * ideleAbs (realIdele a) ^ z) •
+        (rankWeightedConeDensity targetSplit (card n) β (kCompact, a) * ideleAbs (realIdele a) ^ z) •
           realPairWeil weilWeight 0 (1, h) v := by
     let κInf : GInf E t' := maxCompactInf kCompact
-    let x : InfinitePlace E × r' × Unit → ℂ := conePoint targetSplit (kCompact, a)
+    let x : InfinitePlace E × r' × Unit → ℂ := scaledIsotropicOrbitPoint targetSplit (kCompact, a)
     let N : ℝ := ideleAbs (realIdele a)
     let u (w : InfinitePlace E) : ℂ := a.val w / ‖a.val w‖
     have h_weight : targetWeight n' μ = fun w ↦ weilWeight w + 1 := by
@@ -425,13 +443,13 @@ lemma integral_coneKernel_eq_smul_of_coneSliceSection [IsBaseAdapted A] [IsBaseA
     have h_term : lineTermReal A targetSplit true a (realPairWeil (fun w ↦ weilWeight w + 1) 0 (1, κInf) v') =
         β x • realTargetZeroTerm W targetSplit (realPairWeil weilWeight 0 (1, κInf * k x) vB) := by
       rw [lineTermReal_true_eq_realTargetZeroTerm, realSlice_realPairWeil,
-        realSlice_eq_slice_conePoint,
+        realSlice_eq_slice_scaledIsotropicOrbitPoint,
         h_slice]
       simp only [ContinuousLinearMap.map_smul_of_tower, rep_apply_apply, Prod.mk_mul_mk, one_mul, x, vB]
     rw [coneIntegrand, h_weight, h_term]
     by_cases h_zero : β x = 0
-    · have h_zero' : β (conePoint targetSplit (kCompact, a)) = 0 := h_zero
-      exact ⟨1, by simp [coneDensity, h_zero, h_zero']⟩
+    · have h_zero' : β (scaledIsotropicOrbitPoint targetSplit (kCompact, a)) = 0 := h_zero
+      exact ⟨1, by simp [rankWeightedConeDensity, h_zero, h_zero']⟩
     -- The point `kCompact k x` multiplies `x_B` by `a`, so under the zero term it acts through `U(V)`, with
     -- a power of `|a|` and a phase that cancels the one in the integrand.
     let h := realTargetLeviElement targetSplit (h_line kCompact a h_zero)
@@ -457,10 +475,6 @@ lemma integral_coneKernel_eq_smul_of_coneSliceSection [IsBaseAdapted A] [IsBaseA
   exact congrArg (_ • ·) (ramifiedThetaIntegral_realPairWeil μ 𝔠 h v
     (stdRowDatum σ 𝔠.semilocalChar y) g)
 
-/-- The Mellin transform on the cone of a supplied density. -/
-def coneMellin (ρ : maxCompact E t' × (InfinitePlace E → ℂ)ˣ → ℝ) (z : ℝ) : ℝ :=
-  ∫ p, ρ p * ideleAbs (realIdele p.2) ^ z ∂haar.prod haar
-
 /-- For a supplied cone section, its theta integral is multiplied by the Mellin transform
 of the induced density. -/
 lemma ramifiedThetaIntegral_cone_eq_mul_of_coneSliceSection [IsBaseAdapted A] [IsBaseAdapted targetSplit]
@@ -471,17 +485,17 @@ lemma ramifiedThetaIntegral_cone_eq_mul_of_coneSliceSection [IsBaseAdapted A] [I
     (hk : ∀ w : InfinitePlace E,
       ContDiff ℝ ∞ fun x : InfinitePlace E × r' × Unit → ℂ ↦ (k x w : Matrix r' r' ℂ))
     (h_line : ∀ (kCompact : maxCompact E t') (a : (InfinitePlace E → ℂ)ˣ),
-      β (conePoint targetSplit (kCompact, a)) ≠ 0 → ∀ w : InfinitePlace E,
-        (↑(maxCompactInf kCompact w * k (conePoint targetSplit (kCompact, a)) w) :
+      β (scaledIsotropicOrbitPoint targetSplit (kCompact, a)) ≠ 0 → ∀ w : InfinitePlace E,
+        (↑(maxCompactInf kCompact w * k (scaledIsotropicOrbitPoint targetSplit (kCompact, a)) w) :
           Matrix r' r' ℂ) *ᵥ lineVector targetSplit w = a.val w • lineVector targetSplit w)
     {v : PairFock E s t} (hv : IsSchwartzVector v) {z : ℝ} (hz : 0 < z)
     (𝔠 : SplitTameChar E μ) (y : Matrix b n (LocProd 𝔠.ramifiedPlaces)) (g : G E s) :
     ramifiedThetaIntegral W V 𝔠
         (cone A targetSplit μ z (coneSliceSection A targetSplit μ β k v))
         (stdRowDatum σ 𝔠.semilocalChar y) g =
-      coneMellin (coneDensity targetSplit (card n) β) z *
+      coneMellin (rankWeightedConeDensity targetSplit (card n) β) z *
         ramifiedThetaIntegral W V 𝔠 v (stdRowDatum σ 𝔠.semilocalChar y) g := by
-  let ρ := coneDensity targetSplit (card n) β
+  let ρ := rankWeightedConeDensity targetSplit (card n) β
   let v' := coneSliceSection A targetSplit μ β k v
   have hv' : IsSchwartzVector v' :=
     isSchwartzVector_coneSliceSection A targetSplit μ hβ hβ_supp hk hv
@@ -517,7 +531,7 @@ theorem exists_cone_scaling_ramifiedThetaIntegral [IsBaseAdapted A] [IsBaseAdapt
             B z * ramifiedThetaIntegral W V 𝔠 v (stdRowDatum σ 𝔠.semilocalChar y) g := by
   obtain ⟨β, k, hβ, hβ_supp, hk, h_mellin, h_line⟩ :=
     exists_hasPosMellinTransform_mulVec_eq_smul targetSplit
-  let ρ := coneDensity targetSplit (card n) β
+  let ρ := rankWeightedConeDensity targetSplit (card n) β
   have hρ : HasPosMellinTransform ρ := h_mellin.mul_sqrt_pow (card n)
   refine ⟨coneMellin ρ, hρ.integral_pos,
     fun z _ ↦ ?_, fun v hv ↦ ?_⟩
@@ -528,7 +542,8 @@ theorem exists_cone_scaling_ramifiedThetaIntegral [IsBaseAdapted A] [IsBaseAdapt
     obtain ⟨-, -, h_strip⟩ := analyticOnNhd_integral_mul_rpow (fun _ ↦ ideleAbs_pos)
       (continuous_ideleAbs_realIdele.measurable.comp measurable_snd)
       (h_complex (z - 1)).hasFiniteIntegral (h_complex (z + 1))
-    simpa only [coneMellin, ← integral_complex_ofReal, Complex.ofReal_mul] using h_strip z (by simp)
+    simpa only [coneMellin, coneMellinIntegrand, ← integral_complex_ofReal, Complex.ofReal_mul]
+      using h_strip z (by simp)
   exact ⟨coneSliceSection A targetSplit μ β k v,
     isSchwartzVector_coneSliceSection A targetSplit μ hβ hβ_supp hk hv,
     fun _ hz 𝔠 y g ↦ ramifiedThetaIntegral_cone_eq_mul_of_coneSliceSection

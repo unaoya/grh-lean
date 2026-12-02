@@ -263,7 +263,7 @@ lemma leadingMinor_mem_boundedNonzeroIntegers [WeilData E]
   obtain ⟨u', hu', hu'_box⟩ :
       ∃ u' ∈ S.classUnipotent c', S.ratToInf u' * ((S.ratToInf γ)⁻¹ * y) ∈ S.boxedPoints :=
     exists_classUnipotent_mul_mem_boxedPoints c' (h_cut (star_ne_zero.1 (right_ne_zero_of_mul hi)))
-  have h_near : S.IsNear (u * γ * u'⁻¹) :=
+  have h_near : S.HasBoxOverlap (u * γ * u'⁻¹) :=
     ⟨S.ratToInf u * y, hu_box, by simpa [mul_assoc] using hu'_box⟩
   rw [← leadingMinor_frameGram_besselU_mul (inv_mem hu.1) (inv_mem hu'.1), inv_inv]
   exact h_near.norm_map_leadingMinor_sq_le _ _
@@ -568,6 +568,12 @@ noncomputable def integralFrameMinor (k : S.latticeStabilizer) (l : Fin (𝔰.n 
   let integralMatrix := intGL.toMatrix ((S.GFin.subtype.subgroupComap (intGL 𝔰.BesselIndex (Ô E))) k)
   leadingMinor ((S.latticeMiddle (Ô E)).frameGram integralMatrix) l
 
+private lemma integralFrameMinor_map {R : Type} [CommRing R] (φ : Ô E →+* R)
+    (k : S.latticeStabilizer) (l : Fin (𝔰.n + 1)) :
+    φ (integralFrameMinor k l) =
+      leadingMinor ((S.latticeMiddle R).frameGram ((S.integralUnitaryLift k).val.val.map φ)) l :=
+  (leadingMinor_frameGram_map φ _ l).symm
+
 /-- A term over a block gives an integral translate in the lattice stabilizer. -/
 noncomputable def termIntegralTranslate {c c' : S.Classes} {s : S.ResidueGL} {γ : S.G E}
     (hγ : γ ∈ S.termsOver c s c') : S.latticeStabilizer :=
@@ -585,32 +591,29 @@ lemma integralFrameMinor_spec {c c' : S.Classes} {s : S.ResidueGL} {γ : S.G E}
       algebraMap E (𝔸f E) (leadingMinor (S.frameProducts γ) l) ∧
     ∀ (i : Fin 2) (w : S.chosenPlaces i), reduceAt w.1 (integralFrameMinor (termIntegralTranslate hγ) l) =
         leadingMinor ((S.latticeMiddle (ResField w.1)).frameGram (s i w).1) l := by
-  -- The translate of `γ` by class representatives has an integral matrix with the frame products of
-  -- `γ` and reduction `s`.
-  let k' := termIntegralTranslate hγ
-  change (integralFrameMinor k' l).1 = _ ∧
-    ∀ (i : Fin 2) (w : S.chosenPlaces i), reduceAt w.1 (integralFrameMinor k' l) = _
-  obtain ⟨k, h_red, hk⟩ := hγ
-  have h_eq : k' = k := Subtype.ext hk.symm
-  rw [h_eq, ← h_red]
-  let X : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (Ô E) :=
-    intGL.toMatrix ((S.GFin.subtype.subgroupComap (intGL 𝔰.BesselIndex (Ô E))) k)
-  refine ⟨?_, fun i w ↦ ?_⟩
-  · change (leadingMinor ((S.latticeMiddle (Ô E)).frameGram X) l).1 = _
-    have h_gram : (S.latticeMiddle (𝔸f E)).frameGram (X.map (Ô E).subtype) =
+  have h_over := hγ
+  obtain ⟨k, h_red, hk⟩ := h_over
+  have h_translate : termIntegralTranslate hγ = k := Subtype.ext hk.symm
+  rw [h_translate, ← h_red]
+  constructor
+  · have h_matrix :
+        (S.integralUnitaryLift k).val.val.map (Ô E).subtype = k.val.val.val := rfl
+    have h_gram : (S.latticeMiddle (𝔸f E)).frameGram k.val.val.val =
         (S.frameProducts γ).map (algebraMap E (𝔸f E)) :=
       (congrArg (fun g : S.GFin ↦ (S.latticeMiddle (𝔸f E)).frameGram g.1.1) hk).trans
         frameGram_translateByClassReps
-    rw [← (Ô E).coe_subtype, ← leadingMinor_frameGram_map, h_gram, leadingMinor, leadingMinor,
+    rw [← (Ô E).coe_subtype, integralFrameMinor_map, h_matrix, h_gram, leadingMinor, leadingMinor,
       map_det, RingHom.mapMatrix_apply, submatrix_map]
-  · change reduceAt w.1 (leadingMinor ((S.latticeMiddle (Ô E)).frameGram X) l) = _
-    rw [show (S.reduction k i w).1 = X.map (reduceAt w.1) from rfl, leadingMinor_frameGram_map]
+  · intro i w
+    rw [integralFrameMinor_map]
+    rfl
 
 /-- If `s` is open, that is, at some chosen place above the first prime none of its proper leading
 minors of frame products vanishes, then for every term `γ` over a block `(c, s, c')` no proper
 leading minor of the frame products of `γ` vanishes: `γ` lies in the big cell. -/
-lemma IsOpenElement.leadingMinor_ne_zero {c c' : S.Classes} {s : S.ResidueGL}
-    (hs : S.IsOpenElement s) {γ : S.G E} (hγ : γ ∈ S.termsOver c s c') (l : Fin 𝔰.n) :
+lemma HasNonzeroLeadingFrameMinorsAtSomePlace.leadingMinor_ne_zero {c c' : S.Classes} {s : S.ResidueGL}
+    (hs : S.HasNonzeroLeadingFrameMinorsAtSomePlace s) {γ : S.G E}
+    (hγ : γ ∈ S.termsOver c s c') (l : Fin 𝔰.n) :
     leadingMinor (S.frameProducts γ) l.castSucc ≠ 0 := by
   obtain ⟨w, hw⟩ := hs
   let δ := integralFrameMinor (termIntegralTranslate hγ) l.castSucc

@@ -8,13 +8,13 @@
 - New から Lib へ出る辺 1980（Lib の宣言 410、出口の New の宣言 191）
 - New のフォルダ：New.NumberTheory.Fields 91、New.ThetaFunction.SpaceTheta 60、New.Setting.FieldTower 31、New.ThetaFunction.Galois 27、New.Setting.FieldsAndPlaces 17、New.JetEstimates.Size 14、New.ThetaFunction.JetScale 9、New.Setting.CMConstants 5
 
-### `New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（New.ThetaLift.PairLifts.PairLiftConjugateNorm）
+### `New.Data.CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq`（New.ThetaLift.PairLifts.PairLiftConjugateNorm）
 
-- 閉包 5972：New 488、Lib 5484、その他 0
-- New の部分：辺 4376、高さ 42（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 12 段
-- 段ごとの幅（New）：0:1 1:58 2:81 3:73 4:77 5:53 6:39 7:37 8:33 9:19 10:10 11:6 12:1
-- New から Lib へ出る辺 4809（Lib の宣言 719、出口の New の宣言 376）
-- New のフォルダ：New.NumberTheory.Fields 150、New.ThetaLift.DescentPair 93、New.ThetaLift.PairLifts 76、New.ThetaFunction.SpaceTheta 53、New.Setting.FieldTower 34、New.Setting.AdmissibleData 27、New.Setting.FieldsAndPlaces 23、New.ThetaFunction.Galois 15
+- 閉包 5973：New 489、Lib 5484、その他 0
+- New の部分：辺 4375、高さ 43（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 13 段
+- 段ごとの幅（New）：0:1 1:30 2:81 3:59 4:62 5:68 6:47 7:36 8:37 9:32 10:19 11:10 12:6 13:1
+- New から Lib へ出る辺 4823（Lib の宣言 719、出口の New の宣言 377）
+- New のフォルダ：New.NumberTheory.Fields 149、New.ThetaLift.DescentPair 93、New.ThetaLift.PairLifts 79、New.ThetaFunction.SpaceTheta 53、New.Setting.FieldTower 34、New.Setting.AdmissibleData 26、New.Setting.FieldsAndPlaces 23、New.ThetaFunction.Galois 15
 
 ### `New.Parameters.hasNormalForm_atRoot`（New.ThetaFunction.ThetaProducts.NormalForm）
 
@@ -50,21 +50,21 @@
 
 ### 閉包（New）の重なり：行の閉包のうち列の閉包にも入る数
 
-|  | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | hasNormalForm_atRoot | norm_schurJet_jetSeries_le_o | mem_raises_predictedDivisibi | sharpnessVacuumScale_spec |
+|  | sqrt_weylNormSq_schurJet_le_ | log_norm_map_norm_sq_normali | hasNormalForm_atRoot | norm_schurJet_jetSeries_le_o | mem_raises_predictedDivisibi | sharpnessVacuumScale_spec |
 |---|---:|---:|---:|---:|---:|---:|
 | sqrt_weylNormSq_schurJet_le_ | 258 | 217 | 55 | 179 | 179 | 194 |
-| exists_log_norm_map_norm_sq_ | 217 | 488 | 66 | 186 | 186 | 225 |
+| log_norm_map_norm_sq_normali | 217 | 489 | 66 | 186 | 186 | 224 |
 | hasNormalForm_atRoot | 55 | 66 | 190 | 190 | 190 | 190 |
 | norm_schurJet_jetSeries_le_o | 179 | 186 | 190 | 507 | 506 | 372 |
 | mem_raises_predictedDivisibi | 179 | 186 | 190 | 506 | 523 | 372 |
-| sharpnessVacuumScale_spec | 194 | 225 | 190 | 372 | 372 | 801 |
+| sharpnessVacuumScale_spec | 194 | 224 | 190 | 372 | 372 | 801 |
 
 ### 頂点どうし：行の頂点の閉包に列の頂点が入るか
 
-|  | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | hasNormalForm_atRoot | norm_schurJet_jetSeries_le_o | mem_raises_predictedDivisibi | sharpnessVacuumScale_spec |
+|  | sqrt_weylNormSq_schurJet_le_ | log_norm_map_norm_sq_normali | hasNormalForm_atRoot | norm_schurJet_jetSeries_le_o | mem_raises_predictedDivisibi | sharpnessVacuumScale_spec |
 |---|---:|---:|---:|---:|---:|---:|
 | sqrt_weylNormSq_schurJet_le_ |  |  |  |  |  |  |
-| exists_log_norm_map_norm_sq_ |  |  |  |  |  |  |
+| log_norm_map_norm_sq_normali |  |  |  |  |  |  |
 | hasNormalForm_atRoot |  |  |  |  |  |  |
 | norm_schurJet_jetSeries_le_o |  |  | ○ |  |  |  |
 | mem_raises_predictedDivisibi |  |  | ○ |  |  |  |

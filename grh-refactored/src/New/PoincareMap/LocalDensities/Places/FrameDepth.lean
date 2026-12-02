@@ -13,8 +13,8 @@ of `New.PoincareMap.LocalDensities.Places.PlaceData`.
 
 ## Main definitions and results
 
-* `New.Floors.PlaceData.IsCommonBound.depth_le`, `New.Floors.Gauge.floorMassLe_depth_pow`,
-  `New.Floors.Gauge.lintegral_depth_pow_section_le`: deep vectors are rare, also on a section.
+* `New.Floors.PlaceData.IsCommonBound.invStableProductVolume_le`, `New.Floors.Gauge.floorMassLe_invStableProductVolume_pow`,
+  `New.Floors.Gauge.lintegral_invStableProductVolume_pow_section_le`: deep vectors are rare, also on a section.
 * `New.Floors.Gauge.closeBelowLift_spec`,
   `New.Floors.Gauge.lintegral_heisenbergMeasure_inv_depth_le`: long coordinates force depth.
 * `New.Floors.Gauge.lintegral_invDepthWeight_le`, `New.Floors.Gauge.lintegral_depthWeight_le`: the
@@ -27,7 +27,7 @@ Notions from other files:
 * `F.IsStable l g g' ω`: ω is orthogonal to the e_b, b < l, and (g⁻¹ ω, g'⁻¹ ω') lies in
   `F.closePairs` for some ω' congruent to ω modulo these e_b.
 * `F.stableProducts a x y`: the set 𝔡_a of the products ⟨e_a, ω⟩ with the ω stable at x and x y.
-* `F.depth a x y`: the inverse of the volume of 𝔡_a.
+* `F.invStableProductVolume a x y`: the inverse of the volume of 𝔡_a.
 * `F.depthWeight j x y`: the product over a < j of the depth^(-s), s = `F.volumeExponent`.
 * `F.IsNear j g`: ξ g lies in the box `F.boxSet` for some ξ in `partialUnitriangularGroup j`.
 
@@ -137,30 +137,30 @@ lemma volume_stableProducts_ne_zero_ne_top :
     measure_ne_top_of_subset h_subset h_compact.measure_ne_top⟩
 
 /-- The depth, the inverse of the volume of 𝔡_a, is nonzero. -/
-lemma depth_ne_zero : F.depth a x y ≠ 0 :=
+lemma invStableProductVolume_ne_zero : F.invStableProductVolume a x y ≠ 0 :=
   ENNReal.inv_ne_zero.2 volume_stableProducts_ne_zero_ne_top.right
 
 /-- The depth, the inverse of the volume of 𝔡_a, is finite. -/
-lemma depth_ne_top : F.depth a x y ≠ ∞ :=
+lemma invStableProductVolume_ne_top : F.invStableProductVolume a x y ≠ ∞ :=
   ENNReal.inv_ne_top.2 volume_stableProducts_ne_zero_ne_top.left
 
 /-- The depth of e_a at the points x and x y does not change when both points are moved by an
 element ξ of `partialUnitriangularGroup (a + 1)`. -/
-lemma depth_mul_left (hξ : ξ ∈ partialUnitriangularGroup (a + 1)) :
-    F.depth a (ξ * x) y = F.depth a x y := by
-  rw [depth, depth, stableProducts_mul_left hξ]
+lemma invStableProductVolume_mul_left (hξ : ξ ∈ partialUnitriangularGroup (a + 1)) :
+    F.invStableProductVolume a (ξ * x) y = F.invStableProductVolume a x y := by
+  rw [invStableProductVolume, invStableProductVolume, stableProducts_mul_left hξ]
 
 /-- The depth of e_a at the points x and y does not change when y alone is moved by an element ν
 of `unipotentBelow a`. -/
-lemma depth_unipotentBelow_mul {ν : T.G} (hν : ν ∈ unipotentBelow a) :
-    F.depth a x (x⁻¹ * (ν * y)) = F.depth a x (x⁻¹ * y) := by
-  rw [depth, depth, stableProducts_unipotentBelow_mul hν]
+lemma invStableProductVolume_unipotentBelow_mul {ν : T.G} (hν : ν ∈ unipotentBelow a) :
+    F.invStableProductVolume a x (x⁻¹ * (ν * y)) = F.invStableProductVolume a x (x⁻¹ * y) := by
+  rw [invStableProductVolume, invStableProductVolume, stableProducts_unipotentBelow_mul hν]
 
-lemma le_depth_iff {D : ℝ≥0∞} : D ≤ F.depth a x y ↔ volume (F.stableProducts a x y) ≤ D⁻¹ :=
+lemma le_invStableProductVolume_iff {D : ℝ≥0∞} : D ≤ F.invStableProductVolume a x y ↔ volume (F.stableProducts a x y) ≤ D⁻¹ :=
   ENNReal.le_inv_iff_le_inv
 
 /-- The depth of e_a is a measurable function of the pair (x, y). -/
-@[fun_prop] lemma measurable_depth : Measurable ↿(F.depth a) :=
+@[fun_prop] lemma measurable_invStableProductVolume : Measurable ↿(F.invStableProductVolume a) :=
   (measurable_measure_prodMk_left isOpen_setOf_mem_stableProducts.measurableSet).inv
 
 open U in
@@ -170,12 +170,12 @@ inverse volume of ⟨u, W⟩, and let σ move W to vectors orthogonal to the e_b
 of e_a at σ g and σ g x, the inverse volume of `F.stableProducts a (σ * g) x`, is at most φ(y_X),
 where y = σ⁻¹ e_a = `orbitPoint a.castSucc σ` and y_X is the vector of the products of the basis
 vectors of X' with y. -/
-lemma IsCommonBound.depth_le {v : Matrix (Fin 𝔰.ϱ) F.FreeIndex A}
+lemma IsCommonBound.invStableProductVolume_le {v : Matrix (Fin 𝔰.ϱ) F.FreeIndex A}
     {φ : (F.FreeIndex → A) → ℝ≥0∞} {Λ : ℝ≥0∞} {S : Size T}
     (hφ : F.IsCommonBound S Λ (F.commonVectors g x v) φ)
     (h_orth : ∀ w ∈ F.commonVectors g x v,
       IsOrthogonalBelow a (σ *ᵥ F.orthonormalPart *ᵥ w : 𝔰.BesselIndex → A)) :
-    F.depth a (σ * g) x ≤ φ (F.orthonormalPartᴴ *ᵥ T.splitGram *ᵥ orbitPoint a.castSucc σ) := by
+    F.invStableProductVolume a (σ * g) x ≤ φ (F.orthonormalPartᴴ *ᵥ T.splitGram *ᵥ orbitPoint a.castSucc σ) := by
   -- For a common vector `w`, the vector `σ w` is stable, and `⟨e_a, σ w⟩ = ⟨y, w⟩`.
   have h_mem (w : F.FreeIndex → A) (hw : w ∈ F.commonVectors g x v) :
       star (F.orthonormalPartᴴ *ᵥ T.splitGram *ᵥ orbitPoint a.castSucc σ) ⬝ᵥ w ∈
@@ -193,7 +193,7 @@ lemma IsCommonBound.depth_le {v : Matrix (Fin 𝔰.ϱ) F.FreeIndex A}
     simp only [star_mulVec_dotProduct, conjTranspose_conjTranspose,
       IsHermitianUnit.conjTranspose_eq]
   refine le_trans ?_ (hφ.inv_volume_le _)
-  rw [depth]
+  rw [invStableProductVolume]
   gcongr
   rintro _ ⟨w, hw, rfl⟩
   exact h_mem w hw
@@ -201,18 +201,18 @@ lemma IsCommonBound.depth_le {v : Matrix (Fin 𝔰.ϱ) F.FreeIndex A}
 /-- The weight of length a + 1 is the weight of length a times depth^(-s) of e_a, where
 s = `F.volumeExponent`. -/
 lemma depthWeight_succ :
-    F.depthWeight (a + 1) x y = F.depthWeight a x y * (F.depth a x y)⁻¹ ^ F.volumeExponent := by
+    F.depthWeight (a + 1) x y = F.depthWeight a x y * (F.invStableProductVolume a x y)⁻¹ ^ F.volumeExponent := by
   simp [depthWeight, filter_gt_eq_Iio, prod_Iio_mul_eq_prod_Iic, filter_ge_eq_Iic]
 
 /-- The weight of length j, the product of the powers depth^(-s), is nonzero and finite. -/
 @[simp] lemma depthWeight_ne_zero_and_ne_top :
     F.depthWeight j x y ≠ 0 ∧ F.depthWeight j x y ≠ ∞ := by
-  simp [depthWeight, depth_ne_zero, depth_ne_top, prod_ne_top, prod_eq_zero_iff]
+  simp [depthWeight, invStableProductVolume_ne_zero, invStableProductVolume_ne_top, prod_ne_top, prod_eq_zero_iff]
 
 /-- The quotient of the weights of lengths a and a + 1 is the s-th power of the depth of e_a, where
 s = `F.volumeExponent`. -/
 lemma depthWeight_div_succ :
-    F.depthWeight a x y / F.depthWeight (a + 1) x y = F.depth a x y ^ F.volumeExponent := by
+    F.depthWeight a x y / F.depthWeight (a + 1) x y = F.invStableProductVolume a x y ^ F.volumeExponent := by
   simp [depthWeight_succ, division_def, ENNReal.mul_inv, ENNReal.mul_inv_cancel_left,
     ENNReal.inv_pow]
 
@@ -222,7 +222,7 @@ element ξ of `partialUnitriangularGroup j`. -/
     F.depthWeight j (ξ * x) y = F.depthWeight j x y := by
   refine prod_congr rfl fun a ha ↦ ?_
   have h_succ : ξ ∈ partialUnitriangularGroup (a + 1) := by grind
-  rw [depth_mul_left h_succ]
+  rw [invStableProductVolume_mul_left h_succ]
 
 /-- The function `F.invDepthWeight j x`, the inverse of the weight of length j on the points near at
 j and zero elsewhere, is left invariant under `partialUnitriangularGroup j`. -/
@@ -237,8 +237,8 @@ end PlaceData
 /-- The weight of length j is a measurable function of the pair (x, y). -/
 @[fun_prop] lemma measurable_depthWeight : Measurable ↿(F.depthWeight j) := by
   change Measurable fun r : T.G × T.G ↦
-    ∏ a : Fin 𝔰.ϱ with a.val < j, (F.depth a r.1 r.2)⁻¹ ^ F.volumeExponent
-  exact measurable_prod _ fun a _ ↦ (F.measurable_depth (a := a)).inv.pow_const _
+    ∏ a : Fin 𝔰.ϱ with a.val < j, (F.invStableProductVolume a r.1 r.2)⁻¹ ^ F.volumeExponent
+  exact measurable_prod _ fun a _ ↦ (F.measurable_invStableProductVolume (a := a)).inv.pow_const _
 
 /-- The function `F.invDepthWeight j x`, the inverse of the weight of length j on the points near at
 j and zero elsewhere, is measurable. -/
@@ -268,17 +268,17 @@ lemma isOrthogonalBelow_orthonormalPart_mulVec {l : ℕ} (w : F.FreeIndex → A)
 depth of e_a at σ g and σ g x. Integrate it for the measure `F.floorMeasure a` in σ, over the σ with
 σ g near at a + 1. The integral is at most Λ^(10⁴ n) (`F.FloorMassLe`), where Λ = `Γ.loss` is the
 constant of the gauge and n = `𝔰.n`. -/
-lemma floorMassLe_depth_pow (hx : x ∈ F.positions) :
-    F.FloorMassLe a (Γ.loss ^ (10 ^ 4 * 𝔰.n)) fun g : T.G ↦ F.depth a g x ^ F.volumeExponent := by
+lemma floorMassLe_invStableProductVolume_pow (hx : x ∈ F.positions) :
+    F.FloorMassLe a (Γ.loss ^ (10 ^ 4 * 𝔰.n)) fun g : T.G ↦ F.invStableProductVolume a g x ^ F.volumeExponent := by
   -- For `g` in the box `F.boxSet` the depth at `σ * g` is at most `φ(y_X)`, where `y = σ⁻¹ e_a`.
   refine Γ.floorMassLe_of_chart (b := a.castSucc) (fun ξ hξ g ↦ ?_) fun g hg ↦ ?_
-  · simp only [depth_mul_left hξ]
+  · simp only [invStableProductVolume_mul_left hξ]
   obtain ⟨φ, hφ⟩ : ∃ φ : (F.FreeIndex → A) → ℝ≥0∞,
       F.IsCommonBound Γ.toSize Γ.loss (F.commonVectors g x 0) φ := Γ.exists_commonBound g hg x hx 0
   have hφ_meas : Measurable φ := hφ.measurable
   have h_depth (σ : T.G) (hσ : σ ∈ floorGroup a) :
-      F.depth a (σ * g) x ≤ φ (F.orthonormalPartᴴ *ᵥ T.splitGram *ᵥ orbitPoint a.castSucc σ) :=
-    hφ.depth_le fun w _ ↦ (isOrthogonalBelow_orthonormalPart_mulVec w).mulVec
+      F.invStableProductVolume a (σ * g) x ≤ φ (F.orthonormalPartᴴ *ᵥ T.splitGram *ᵥ orbitPoint a.castSucc σ) :=
+    hφ.invStableProductVolume_le fun w _ ↦ (isOrthogonalBelow_orthonormalPart_mulVec w).mulVec
       (mem_partialUnitriangularGroup_of_mem_floorGroup hσ) le_rfl
   let Ψ : (𝔰.BesselIndex → A) → ℝ≥0∞ :=
     fun v ↦ φ (F.orthonormalPartᴴ *ᵥ T.splitGram *ᵥ v) ^ F.volumeExponent
@@ -312,14 +312,14 @@ lemma mulVec_apply_inl_of_mem_floorGroup {l : ℕ} {g : T.G} {c : Fin 𝔰.ϱ} (
 
 /-- Let the head p of length a + 1 be adapted (`Γ.IsHead`), x in `F.positions`, y in the box
 `F.boxSet` and ν in `unipotentBelow a`, and write w_p for the Weyl element `weylElem (a + 1) p`. The
-integral of the s-th power of the depth `F.depth a z x`, the inverse volume of
+integral of the s-th power of the depth `F.invStableProductVolume a z x`, the inverse volume of
 `F.stableProducts a z x`, at z = w_p n ν y, over the n in the Heisenberg group of floor a with z
 near at a + 1, is at most |p_a|^(-r-1/2) Λ^(10⁶ n²). Here Λ = `Γ.loss`, the first factor is
 `F.floorModulus a (p a)⁻¹`, and r = k + 1 + 2 (ϱ - a - 1). -/
-lemma lintegral_depth_pow_section_le {y ν : T.G} (hp : Γ.IsHead (a + 1) p) (hx : x ∈ F.positions)
+lemma lintegral_invStableProductVolume_pow_section_le {y ν : T.G} (hp : Γ.IsHead (a + 1) p) (hx : x ∈ F.positions)
     (hy : y ∈ F.boxSet) (hν : ν ∈ unipotentBelow a) :
     ∫⁻ n : T.G, {z : T.G | F.IsNear (a + 1) z}.indicator
-        (fun z : T.G ↦ F.depth a z x ^ F.volumeExponent) (weylElem (a + 1) p * (n * ν) * y)
+        (fun z : T.G ↦ F.invStableProductVolume a z x ^ F.volumeExponent) (weylElem (a + 1) p * (n * ν) * y)
       ∂heisenbergMeasure a ≤ F.floorModulus a (p a)⁻¹ * Γ.loss ^ (10 ^ 6 * (𝔰.n * 𝔰.n)) := by
   -- The vector `(w_p n ν)⁻¹ e_a` is a lift of a point `z` of the section `⟨e_a, z⟩ = star (p a)`.
   -- Its depth is at most `φ(z_X)`, for the common vectors orthogonal to the earlier vectors
@@ -331,7 +331,7 @@ lemma lintegral_depth_pow_section_le {y ν : T.G} (hp : Γ.IsHead (a + 1) p) (hx
   have hφ_meas : Measurable φ := hφ.measurable
   let c : Aˣ := star (p a)
   have h_depth (n : T.G) (hn : n ∈ floorUnipotent a) :
-      F.depth a (weylElem (a + 1) p * (n * ν) * y) x ≤
+      F.invStableProductVolume a (weylElem (a + 1) p * (n * ν) * y) x ≤
         φ (F.orthonormalPartᴴ *ᵥ T.splitGram *ᵥ sectionPoint a c.val n) := by
     have hn_floor : n ∈ floorGroup a := (Subgroup.mem_inf.1 hn).left
     have h_orth (w : F.FreeIndex → A) (hw : w ∈ F.commonVectors y x forms) :
@@ -348,14 +348,14 @@ lemma lintegral_depth_pow_section_le {y ν : T.G} (hp : Γ.IsHead (a + 1) p) (hx
         simp only [mulVec_mulVec, Subgroup.coe_mul, Units.val_mul, Matrix.mul_assoc]
       rw [h_assoc, weylElem_mulVec_eStar (hb.trans a.val.lt_succ_self),
         mulVec_apply_inl_of_mem_floorGroup hn_floor hb, h_zero, mul_zero]
-    exact (hφ.depth_le h_orth).trans_eq (congrArg φ
+    exact (hφ.invStableProductVolume_le h_orth).trans_eq (congrArg φ
       ((congrBelow_sectionPoint_orbitPoint hn_floor hν).orthonormalPart_conjTranspose_mulVec_eq
         a.is_lt.le))
   let Ψ : (𝔰.BesselIndex → A) → ℝ≥0∞ := (Γ.vecsOfSize (20 * 𝔰.n)).indicator fun z ↦
     φ (F.orthonormalPartᴴ *ᵥ T.splitGram *ᵥ z) ^ F.volumeExponent
   have hΨ : Measurable Ψ := .indicator (by fun_prop) measurableSet_vecsOfSize
   have h_point (n : T.G) (hn : n ∈ floorUnipotent a) :
-      {z : T.G | F.IsNear (a + 1) z}.indicator (fun z : T.G ↦ F.depth a z x ^ F.volumeExponent)
+      {z : T.G | F.IsNear (a + 1) z}.indicator (fun z : T.G ↦ F.invStableProductVolume a z x ^ F.volumeExponent)
         (weylElem (a + 1) p * (n * ν) * y) ≤ Ψ (sectionPoint a c.val n) := by
     refine indicator_apply_le' (fun h_near ↦ ?_) fun _ ↦ zero_le
     have h_size : sectionPoint a c.val n ∈ Γ.vecsOfSize (20 * 𝔰.n) :=
@@ -393,7 +393,7 @@ lemma lintegral_invDepthWeight_succ_le {y ν : T.G} (hp : Γ.IsHead (a + 1) p) (
   have h_split (n : T.G) (hn : n ∈ floorUnipotent a) :
       F.invDepthWeight (a + 1) x (weylElem (a + 1) p * (n * ν * y)) ≤
         F.invDepthWeight a x (weylElem a p * (ν * y)) * {z : T.G | F.IsNear (a + 1) z}.indicator
-          (fun z : T.G ↦ F.depth a z x ^ F.volumeExponent) (weylElem (a + 1) p * (n * ν) * y) := by
+          (fun z : T.G ↦ F.invStableProductVolume a z x ^ F.volumeExponent) (weylElem (a + 1) p * (n * ν) * y) := by
     rw [← mul_assoc]
     set z : T.G := weylElem (a + 1) p * (n * ν) * y with hz
     -- the weight of length `a` does not see the new Weyl and Heisenberg factors
@@ -405,7 +405,7 @@ lemma lintegral_invDepthWeight_succ_le {y ν : T.G} (hp : Γ.IsHead (a + 1) p) (
     · simp [invDepthWeight, h_near, h_near.anti a.val.le_succ, depthWeight_succ, ENNReal.mul_inv,
         ENNReal.inv_pow]
   grw [lintegral_le_of_ae_imp ae_mem_floorUnipotent h_split, lintegral_const_mul _ (by fun_prop),
-    Γ.lintegral_depth_pow_section_le a hp hx hy hν]
+    Γ.lintegral_invStableProductVolume_pow_section_le a hp hx hy hν]
 
 /-- The integral of the inverse weight. Let the head p of length j ≤ ϱ be adapted (`Γ.IsHead`), x a
 position and g near at j (ξ g lies in the box for some ξ in `partialUnitriangularGroup j`). Let
@@ -603,12 +603,12 @@ Consider the integral of depth^(-s) of e_a at the points g and n y, over the n i
 group of floor a (measure `heisenbergMeasure a`) with n y in `Γ.closeBelow a g`. It is at most
 |M|^(r+1/2) Λ^(4600 n), where the first factor is `F.floorModulus a`, Λ = `Γ.loss`, and the n in the
 exponent is `𝔰.n`. Here M = `F.levelUnit` is the level, s = `F.volumeExponent`, and r is the number
-of coordinates of the vector part of that group. The inverse depth `(F.depth a z x)⁻¹` is the volume
+of coordinates of the vector part of that group. The inverse depth `(F.invStableProductVolume a z x)⁻¹` is the volume
 of the products of e_a with the vectors that are stable at z and z x. -/
 lemma lintegral_heisenbergMeasure_inv_depth_le {g y : T.G} (hg : g ∈ F.boxSet)
     (hy : g⁻¹ * y ∈ Γ.positionsOfSize) :
     ∫⁻ n : T.G, (Γ.closeBelow a g).indicator
-        (fun z : T.G ↦ (F.depth a g (g⁻¹ * z))⁻¹ ^ F.volumeExponent) (n * y)
+        (fun z : T.G ↦ (F.invStableProductVolume a g (g⁻¹ * z))⁻¹ ^ F.volumeExponent) (n * y)
       ∂heisenbergMeasure a ≤ F.floorModulus a * Γ.loss ^ (4600 * 𝔰.n) := by
   -- Pair a stable vector with the vectors that are common to `g` and `y`: the inverse depth at `g`
   -- and `n(ω, β) y` is at most `φ(ω_X / M)`.
@@ -617,10 +617,10 @@ lemma lintegral_heisenbergMeasure_inv_depth_le {g y : T.G} (hg : g ∈ F.boxSet)
         Γ.exists_commonBound g hg _ hy.left 0
   have hφ_meas : Measurable φ := hφ.measurable
   have h_depth (t : ({i : 𝔰.BesselIndex // a + 1 ≤ floorOf i} → A) × skewAdjoint A) :
-      (F.depth a g (g⁻¹ * (P.heisenbergElem a t * y)))⁻¹ ≤
+      (F.invStableProductVolume a g (g⁻¹ * (P.heisenbergElem a t * y)))⁻¹ ≤
         φ (F.orthonormalPartᴴ *ᵥ T.splitGram *ᵥ F.levelUnit⁻¹.val • inclMatrix A Subtype.val *ᵥ
           t.1) := by
-    grw [depth, inv_inv, ← hφ.volume_le]
+    grw [invStableProductVolume, inv_inv, ← hφ.volume_le]
     gcongr
     rintro _ ⟨ζ, ⟨-, ζ', h_congr, h_close⟩, rfl⟩ u ⟨-, h_short⟩
     -- the two close pairs are those of the stable vector `ζ` and of the common vector `u`
@@ -646,7 +646,7 @@ lemma lintegral_heisenbergMeasure_inv_depth_le {g y : T.G} (hg : g ∈ F.boxSet)
   · grw [one_mul, indicator_of_mem h_close, h_depth t]
 
 /-- One floor of the weight `F.depthWeight`. The weight of length j is the product over the first j
-vectors e_l of depth^(-s), where s = `F.volumeExponent` and the depth `F.depth` is the inverse
+vectors e_l of depth^(-s), where s = `F.volumeExponent` and the depth `F.invStableProductVolume` is the inverse
 volume of 𝔡_l. Let g lie in the box `F.boxSet`. Suppose that C ≠ ∞ bounds, for all y, the integral
 of `Γ.positionsOfSize.indicator (F.depthWeight a g)` at g⁻¹ ν y over ν. The measure in ν is
 `ascConv heisenbergMeasure a`, the convolution of the Heisenberg measures of the floors below a.
@@ -671,7 +671,7 @@ lemma lintegral_depthWeight_succ_le {g : T.G} {C : ℝ≥0∞} (hg : g ∈ F.box
   have h_coset (z : T.G) :
       ∫⁻ ν : T.G, Γ.positionsOfSize.indicator (F.depthWeight (a + 1) g) (g⁻¹ * (ν * z))
         ∂ascConv heisenbergMeasure a ≤ C * (Γ.closeBelow a g).indicator
-          (fun z : T.G ↦ (F.depth a g (g⁻¹ * z))⁻¹ ^ F.volumeExponent) z := by
+          (fun z : T.G ↦ (F.invStableProductVolume a g (g⁻¹ * z))⁻¹ ^ F.volumeExponent) z := by
     by_cases hz_zero : ∫⁻ ν : T.G, Γ.positionsOfSize.indicator (F.depthWeight (a + 1) g)
         (g⁻¹ * (ν * z)) ∂ascConv heisenbergMeasure a = 0
     · exact hz_zero.trans_le zero_le
@@ -681,7 +681,7 @@ lemma lintegral_depthWeight_succ_le {g : T.G} {C : ℝ≥0∞} (hg : g ∈ F.box
     have hz : z ∈ Γ.closeBelow a g := ⟨ν₀, hν₀, mem_of_indicator_ne_zero h_ne⟩
     grw [indicator_of_mem hz, ← hC z, ← lintegral_mul_const _ (by fun_prop)]
     refine lintegral_le_of_ae_imp ae_ascConv_mem_unipotentBelow fun ν hν ↦ ?_
-    rw [← indicator_mul_const, ← depth_unipotentBelow_mul hν]
+    rw [← indicator_mul_const, ← invStableProductVolume_unipotentBelow_mul hν]
     exact indicator_le_indicator depthWeight_succ.le
   have h_right_inv : ascConv heisenbergMeasure (a + 1) ∗ₘ .dirac τ =
       ascConv heisenbergMeasure (a + 1) :=
@@ -696,7 +696,7 @@ lemma lintegral_depthWeight_succ_le {g : T.G} {C : ℝ≥0∞} (hg : g ∈ F.box
       rw [ascConv, lintegral_mconv_symm (by fun_prop)]
       simp only [mul_assoc]
     _ ≤ ∫⁻ n : T.G, C * (Γ.closeBelow a g).indicator
-          (fun z : T.G ↦ (F.depth a g (g⁻¹ * z))⁻¹ ^ F.volumeExponent) (n * (τ * y))
+          (fun z : T.G ↦ (F.invStableProductVolume a g (g⁻¹ * z))⁻¹ ^ F.volumeExponent) (n * (τ * y))
           ∂heisenbergMeasure a :=
       lintegral_mono fun n ↦ h_coset (n * (τ * y))
     _ ≤ C * (F.floorModulus a * Γ.loss ^ (4600 * 𝔰.n)) := by
@@ -806,13 +806,13 @@ lemma hasShortDual_of_mem_stableProducts {c : Aˣ} (hc : ↑c ∈ F.stableProduc
 
 /-- Let u x and v y lie in the box `F.boxSet`, with u, v in the Bessel unipotent group `T.besselU`,
 and let (v y - u x) / `F.levelUnit` have size 2 for Γ (`Γ.HasMatrixSize`). Then the lengths read at
-x and y differ by at most size 9 modulo the level `F.levelUnit` (`Γ.GaugesDifferLe`): if ω is
+x and y differ by at most size 9 modulo the level `F.levelUnit` (`Γ.HasCongruentLiftsWithSizeBound`): if ω is
 orthogonal to all e_b, b < ϱ, and x⁻¹ ω has size i, then (x⁻¹ ω - y⁻¹ ω') / `F.levelUnit` has size
 i + 9 for some ω' congruent to ω modulo the e_b. -/
-lemma gaugesDifferLe_last_quotient_of_close {u v : T.G} (hu : u ∈ T.besselU) (hv : v ∈ T.besselU)
+lemma hasCongruentLiftsWithSizeBound_last_quotient_of_close {u v : T.G} (hu : u ∈ T.besselU) (hv : v ∈ T.besselU)
     (_hx : u * x ∈ F.boxSet) (hy : v * y ∈ F.boxSet)
     (h_close : Γ.HasMatrixSize 2 (F.levelUnit⁻¹.val • ((v * y).val.val - (u * x).val.val))) :
-    Γ.GaugesDifferLe F.levelUnit x y 𝔰.ϱ 9 := by
+    Γ.HasCongruentLiftsWithSizeBound F.levelUnit x y 𝔰.ϱ 9 := by
   -- The lift is `v⁻¹ u ω`, and `x⁻¹ ω - y⁻¹ v⁻¹ u ω = (v y)⁻¹ (v y - u x) x⁻¹ ω`.
   intro i ω hω hω_len
   have h_mem : v⁻¹ * u ∈ unipotentBelow 𝔰.ϱ :=
@@ -842,10 +842,10 @@ lemma hasMatrixSize_sub_one_of_forall_stableProducts
   have h_dual (a : Fin 𝔰.ϱ) : Γ.HasShortDual F.levelUnit x (x * y) a 5 := by
     obtain ⟨c, hc, hc_size⟩ : ∃ c : Aˣ, ↑c ∈ F.stableProducts a x y ∧ ↑c⁻¹ ∈ Γ.ofSize 1 := h_unit a
     exact hasShortDual_of_mem_stableProducts hc hc_size
-  have h_top : Γ.GaugesDifferLe F.levelUnit x (x * y) 𝔰.ϱ 9 :=
-    gaugesDifferLe_last_quotient_of_close hu hv hx hy h_close
+  have h_top : Γ.HasCongruentLiftsWithSizeBound F.levelUnit x (x * y) 𝔰.ϱ 9 :=
+    hasCongruentLiftsWithSizeBound_last_quotient_of_close hu hv hx hy h_close
   -- Each floor costs `4 * 5 + 12`, and `9 + 32 ϱ` leaves room below `99 n`.
-  have h_differ : Γ.GaugesDifferLe F.levelUnit x (x * y) 0 (9 + (4 * 5 + 12) * 𝔰.ϱ) :=
+  have h_differ : Γ.HasCongruentLiftsWithSizeBound F.levelUnit x (x * y) 0 (9 + (4 * 5 + 12) * 𝔰.ϱ) :=
     h_top.on_whole_space_of_hasShortDual F.star_levelUnit Γ.levelUnit_mem_ofSize le_rfl
       (fun a ha ↦ (isBalanced_of_isNear (j := 𝔰.ϱ)
         (mem_partialUnitriangularGroup_of_mem_besselU hu) hx ha).inducedLengthLe)

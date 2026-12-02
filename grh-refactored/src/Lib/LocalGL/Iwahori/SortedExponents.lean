@@ -1,8 +1,8 @@
 module
 
 public import Lib.LocalGL.Iwahori.QuadraticRelation
-public import Lib.LocalGL.Shintani.LiftingGreenCharacters
-public import Lib.LocalGL.Green.TauFunctions
+public import Lib.General.FiniteGL.Shintani.LiftingGreenCharacters
+public import Lib.General.FiniteGL.Green.TauFunctions
 
 /-!
 # Sorted exponents at pro-p Iwahori level

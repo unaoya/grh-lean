@@ -437,27 +437,28 @@ lemma IsLatticeOfRank.discriminant_pos {L : Submodule (Ô E) (κ → 𝔸f E)}
   exact Real.sqrt_pos.2 (mul_pos (genIndex_pos h_unit.unit) (pow_pos (genIndex_pos a.det) 2))
 
 omit [IsCMField E] [HasPrimitiveRoot5040 E] in
-/-- The extra columns are indexed by the additive quotient of `M` by `colLattice (Ô E) C`. -/
-abbrev ExtraColumnIndex {n : Type} [Fintype n] (M : Submodule (Ô E) (n → 𝔸f E))
+/-- The additive quotient of `M` by its intersection with `colLattice (Ô E) C`.
+The name `ExtraColumnIndex` referred to this quotient indexing columns added to a lattice basis. -/
+abbrev ColumnLatticeQuotient {n : Type} [Fintype n] (M : Submodule (Ô E) (n → 𝔸f E))
     (C : Matrix n n (𝔸f E)) :=
   M.toAddSubgroup ⧸ (colLattice (Ô E) C).toAddSubgroup.addSubgroupOf M.toAddSubgroup
 
-/-- The column with index `q : ExtraColumnIndex M C` is the representative `q.out.val`
- of the corresponding coset of `colLattice (Ô E) C` in `M`. -/
-noncomputable def extraColumns {n : Type} [Fintype n] (M : Submodule (Ô E) (n → 𝔸f E))
-    (C : Matrix n n (𝔸f E)) : Matrix n (ExtraColumnIndex M C) (𝔸f E) :=
+/-- The column at each coset of the column lattice in `M` is its chosen representative.
+The name `extraColumns` referred to these columns extending the span to `M`. -/
+noncomputable def cosetRepresentativeColumns {n : Type} [Fintype n] (M : Submodule (Ô E) (n → 𝔸f E))
+    (C : Matrix n n (𝔸f E)) : Matrix n (ColumnLatticeQuotient M C) (𝔸f E) :=
   of fun i q ↦ q.out.val i
 
 omit [IsCMField E] [HasPrimitiveRoot5040 E] in
 /-- Let `E` be a number field, `𝔸f E` its finite adeles and `Ô E` the integral ones. If an
 `Ô E`-submodule `M` of `(𝔸f E) ^ n` contains the `Ô E`-span `colLattice (Ô E) C` of the columns of
 `C` with finite index (`submoduleIndex` is not `0`), then `M` is spanned by the columns of `C` and
-the columns of `extraColumns M C`. -/
-lemma colLattice_fromCols_extraColumns {n : Type} [Fintype n] {M : Submodule (Ô E) (n → 𝔸f E)}
+the columns of `cosetRepresentativeColumns M C`. -/
+lemma colLattice_fromCols_cosetRepresentativeColumns {n : Type} [Fintype n] {M : Submodule (Ô E) (n → 𝔸f E)}
     (C : Matrix n n (𝔸f E)) (h_le : colLattice (Ô E) C ≤ M)
     (h_index : submoduleIndex (colLattice (Ô E) C) M ≠ 0) :
-    letI : Fintype (ExtraColumnIndex M C) := AddSubgroup.fintypeOfIndexNeZero h_index
-    colLattice (Ô E) (fromCols C (extraColumns M C)) = M := by
+    letI : Fintype (ColumnLatticeQuotient M C) := AddSubgroup.fintypeOfIndexNeZero h_index
+    colLattice (Ô E) (fromCols C (cosetRepresentativeColumns M C)) = M := by
   classical
   let K : AddSubgroup M.toAddSubgroup := (colLattice (Ô E) C).toAddSubgroup.addSubgroupOf _
   let : Fintype (M.toAddSubgroup ⧸ K) := AddSubgroup.fintypeOfIndexNeZero h_index
@@ -519,10 +520,10 @@ noncomputable def finiteIndexBasisMatrix {n : Type} [Fintype n] [DecidableEq n]
     (h_index : submoduleIndex M (intVectors (Ô E) n) ≠ 0) : Matrix n n (𝔸f E) :=
   let C := indexScalarMatrix h_index
   letI := AddSubgroup.fintypeOfIndexNeZero (indexScalarMatrix_spec h_le h_index).2
-  let rows := List.ofFn (Fintype.equivFin (n ⊕ (n ⊕ ExtraColumnIndex M C.val))).symm
+  let rows := List.ofFn (Fintype.equivFin (n ⊕ (n ⊕ ColumnLatticeQuotient M C.val))).symm
   let cols := List.ofFn (Fintype.equivFin n).symm
   squareColLatticeMatrix (ValuationPairOps.finAdele (E := E)) rows cols
-    (fromCols C.val (extraColumns M C.val))
+    (fromCols C.val (cosetRepresentativeColumns M C.val))
 
 lemma finiteIndexBasisMatrix_spec {n : Type} [Fintype n] [DecidableEq n]
     {M : Submodule (Ô E) (n → 𝔸f E)} (h_le : M ≤ intVectors (Ô E) n)
@@ -533,8 +534,8 @@ lemma finiteIndexBasisMatrix_spec {n : Type} [Fintype n] [DecidableEq n]
   let C := indexScalarMatrix h_index
   have hC_le := (indexScalarMatrix_spec h_le h_index).1
   have h_index' := (indexScalarMatrix_spec h_le h_index).2
-  let : Fintype (ExtraColumnIndex M C.val) := AddSubgroup.fintypeOfIndexNeZero h_index'
-  let e := Fintype.equivFin (n ⊕ (n ⊕ ExtraColumnIndex M C.val))
+  let : Fintype (ColumnLatticeQuotient M C.val) := AddSubgroup.fintypeOfIndexNeZero h_index'
+  let e := Fintype.equivFin (n ⊕ (n ⊕ ColumnLatticeQuotient M C.val))
   let f := Fintype.equivFin n
   let D := finiteIndexBasisMatrix h_le h_index
   have hD : colLattice (Ô E) D = M := by
@@ -543,8 +544,8 @@ lemma finiteIndexBasisMatrix_spec {n : Type} [Fintype n] [DecidableEq n]
       (fun i ↦ List.mem_ofFn.2 (e.symm.surjective i))
       (fun i ↦ List.mem_ofFn.2 (f.symm.surjective i))
       (List.nodup_ofFn.2 f.symm.injective)
-      (fromCols C.val (extraColumns M C.val))).trans ?_
-    exact colLattice_fromCols_extraColumns C.val hC_le h_index'
+      (fromCols C.val (cosetRepresentativeColumns M C.val))).trans ?_
+    exact colLattice_fromCols_cosetRepresentativeColumns C.val hC_le h_index'
   have h_range := range_mulVecLin_le_of_colLattice_le (hC_le.trans hD.ge)
   refine ⟨hD, Matrix.mulVec_surjective_iff_isUnit.1 fun w ↦ ?_⟩
   exact h_range (Matrix.mulVec_surjective_iff_isUnit.2 C.isUnit w)

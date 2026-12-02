@@ -47,7 +47,7 @@ lemma IsNearPairOverAgreeingBlock.pairDiscriminant_sq_le {E : Type} [Field E] [C
     {c c' : S.Classes} {γ γ' : S.G E} (hq : S.IsNearPairOverAgreeingBlock c c' (γ, γ')) :
     S.pairDiscriminant c c' γ γ' ^ 2 ≤
       (2 / S.M) ^ (2 * S.linkCorank γ γ' * numInfPlaces E) *
-        (S.levelGauge (S.cellRank γ) c c' γ * S.levelGauge (S.cellRank γ') c c' γ') := by
+        (S.congruenceScaledGauge (S.cellRank γ) c c' γ * S.congruenceScaledGauge (S.cellRank γ') c c' γ') := by
   obtain ⟨⟨-, h_cell⟩, ⟨-, h_cell'⟩, s, h_agrees, h_over, h_over'⟩ := hq
   simpa only [ite_self, Nat.cast_one, mul_one] using
     BesselSeriesData.pairDiscriminant_sq_le h_agrees (one_le_meetNorm s) h_over h_over' h_cell h_cell'
@@ -68,13 +68,13 @@ lemma IsNearPairOverAgreeingBlock.corank_le_and_pairDiscriminant_le {E : Type} [
   set d : ℝ := S.pairDiscriminant c c' γ γ'
   have h_one_le_d : 1 ≤ d := hq.one_le_pairDiscriminant
   have h_gain : d ^ 2 ≤ (2 / S.M) ^ (2 * i * numInfPlaces E) *
-      (S.levelGauge j c c' γ * S.levelGauge j' c c' γ') := hq.pairDiscriminant_sq_le
+      (S.congruenceScaledGauge j c c' γ * S.congruenceScaledGauge j' c c' γ') := hq.pairDiscriminant_sq_le
   obtain ⟨⟨⟨h_near, -⟩, h_cell⟩, ⟨⟨h_near', -⟩, h_cell'⟩, s, -, h_over, h_over'⟩ := hq
   have h_corank : 𝔰.k ≤ finrank E (commonLink γ γ') + i + (j - 𝔰.ϱ) :=
     le_finrank_commonLink_add h_cell γ'
-  have h_gauge_pos' : 0 < S.levelGauge j' c c' γ' := levelGauge_pos h_over' h_cell'
+  have h_gauge_pos' : 0 < S.congruenceScaledGauge j' c c' γ' := congruenceScaledGauge_pos h_over' h_cell'
   have h_bound : 0 ≤ S.discriminantBound :=
-    h_gauge_pos'.le.trans (h_near'.levelGauge_le h_over' h_cell')
+    h_gauge_pos'.le.trans (h_near'.congruenceScaledGauge_le h_over' h_cell')
   have hM : 2 ≤ S.M := two_le_M
   have hb₂ : 2 ≤ S.b := two_le_b
   have h_ratio : (2 / S.M : ℝ) ≤ (S.b ^ 18)⁻¹ := by
@@ -88,8 +88,8 @@ lemma IsNearPairOverAgreeingBlock.corank_le_and_pairDiscriminant_le {E : Type} [
       _ = d ^ 2 * (S.b ^ 18) ^ (2 * i * numInfPlaces E) := by ring
       _ ≤ (S.b ^ 18)⁻¹ ^ (2 * i * numInfPlaces E) * (S.discriminantBound * S.discriminantBound) *
           (S.b ^ 18) ^ (2 * i * numInfPlaces E) := by
-        grw [h_gain, h_near.levelGauge_le h_over h_cell,
-          h_near'.levelGauge_le h_over' h_cell', h_ratio]
+        grw [h_gain, h_near.congruenceScaledGauge_le h_over h_cell,
+          h_near'.congruenceScaledGauge_le h_over' h_cell', h_ratio]
       _ = S.discriminantBound ^ 2 := by
         rw [inv_pow]
         field_simp
@@ -117,18 +117,18 @@ lemma IsNearPairOverAgreeingBlock.mem_boundedDiscNearPairs {E : Type} [Field E] 
 
 /-- Let `S` be data of the filling theorem that satisfy the standing hypotheses `S.HasLevelAndSizeBounds`.
 Let `c`, `c'` be classes and `γ` a rational point of cell rank `j = S.cellRank γ` whose gauge
-`G = S.levelGauge j c c' γ` is positive. If the constant `S.cellRankSecondMoment j` is at most `D`,
-then the square of the size `S.termSize c c' γ` is at most `τ⁴ D / (n_p G ^ k)`. -/
-lemma termSize_sq_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
+`G = S.congruenceScaledGauge j c c' γ` is positive. If the constant `S.cellRankSecondMoment j` is at most `D`,
+then the square of the size `S.orbitBoundAtMaxGauge c c' γ` is at most `τ⁴ D / (n_p G ^ k)`. -/
+lemma orbitBoundAtMaxGauge_sq_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
     [S.HasLevelAndSizeBounds] {c c' : S.Classes} {γ : S.G E} {D : ℝ}
-    (h_gauge_pos : 0 < S.levelGauge (S.cellRank γ) c c' γ)
+    (h_gauge_pos : 0 < S.congruenceScaledGauge (S.cellRank γ) c c' γ)
     (hD : S.cellRankSecondMoment (S.cellRank γ) ≤ D) :
-    S.termSize c c' γ ^ 2 ≤
-      S.tailScale ^ 4 * D / (S.pairCountScale * S.levelGauge (S.cellRank γ) c c' γ ^ 𝔰.k) := by
+    S.orbitBoundAtMaxGauge c c' γ ^ 2 ≤
+      S.tailScale ^ 4 * D / (S.pairCountScale * S.congruenceScaledGauge (S.cellRank γ) c c' γ ^ 𝔰.k) := by
   have h_pairCountScale_pos : 0 < S.pairCountScale := pairCountScale_pos
   have h_moment_nonneg : 0 ≤ S.cellRankSecondMoment (S.cellRank γ) :=
     cellRankSecondMoment_nonneg _
-  rw [termSize, orbitBound, ← levelGauge, mul_pow, Real.sq_sqrt (by positivity)]
+  rw [orbitBoundAtMaxGauge, orbitBound, ← congruenceScaledGauge, mul_pow, Real.sq_sqrt (by positivity)]
   grw [hD]
   exact le_of_eq (by ring)
 
@@ -138,32 +138,32 @@ seal Finset.univ in
 Let `(γ, γ')` be a near pair over the classes `c`, `c'` and `d` the discriminant of its common
 lattice `S.pairLattice`. Let `η > 0`. If `(d η)²` is at most the product of the two gauges and the
 constants `S.cellRankSecondMoment` of both cell ranks are at most `D`, then the product of the sizes
-`S.termSize` is at most `τ⁴ D η ^ (-k) d ^ (-k) / n_p`. -/
-lemma IsNearPairOverAgreeingBlock.termSize_mul_le {E : Type} [Field E] [CMType E]
+`S.orbitBoundAtMaxGauge` is at most `τ⁴ D η ^ (-k) d ^ (-k) / n_p`. -/
+lemma IsNearPairOverAgreeingBlock.orbitBoundAtMaxGauge_mul_le {E : Type} [Field E] [CMType E]
     {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {c c' : S.Classes}
     {γ γ' : S.G E} (hq : S.IsNearPairOverAgreeingBlock c c' (γ, γ')) {η D : ℝ} (hη : 0 < η)
     (h_gain : (S.pairDiscriminant c c' γ γ' * η) ^ 2 ≤
-      S.levelGauge (S.cellRank γ) c c' γ * S.levelGauge (S.cellRank γ') c c' γ')
+      S.congruenceScaledGauge (S.cellRank γ) c c' γ * S.congruenceScaledGauge (S.cellRank γ') c c' γ')
     (hD : S.cellRankSecondMoment (S.cellRank γ) ≤ D)
     (hD' : S.cellRankSecondMoment (S.cellRank γ') ≤ D) :
-    S.termSize c c' γ * S.termSize c c' γ' ≤
+    S.orbitBoundAtMaxGauge c c' γ * S.orbitBoundAtMaxGauge c c' γ' ≤
       S.tailScale ^ 4 * D / η ^ 𝔰.k / S.pairCountScale *
         (S.pairDiscriminant c c' γ γ' ^ 𝔰.k)⁻¹ := by
   set d : ℝ := S.pairDiscriminant c c' γ γ'
-  set G : ℝ := S.levelGauge (S.cellRank γ) c c' γ
-  set G' : ℝ := S.levelGauge (S.cellRank γ') c c' γ'
+  set G : ℝ := S.congruenceScaledGauge (S.cellRank γ) c c' γ
+  set G' : ℝ := S.congruenceScaledGauge (S.cellRank γ') c c' γ'
   have h_one_le_d : 1 ≤ d := hq.one_le_pairDiscriminant
   obtain ⟨⟨-, h_cell⟩, ⟨-, h_cell'⟩, s, -, h_over, h_over'⟩ := hq
   have hD₀ : 0 ≤ D := (cellRankSecondMoment_nonneg _).trans hD
   have h_pairCountScale_pos : 0 < S.pairCountScale := pairCountScale_pos
-  have hG : 0 < G := levelGauge_pos h_over h_cell
-  have hG' : 0 < G' := levelGauge_pos h_over' h_cell'
+  have hG : 0 < G := congruenceScaledGauge_pos h_over h_cell
+  have hG' : 0 < G' := congruenceScaledGauge_pos h_over' h_cell'
   refine le_of_sq_le_sq ?_ (by positivity)
   calc
-    _ = S.termSize c c' γ ^ 2 * S.termSize c c' γ' ^ 2 := mul_pow ..
+    _ = S.orbitBoundAtMaxGauge c c' γ ^ 2 * S.orbitBoundAtMaxGauge c c' γ' ^ 2 := mul_pow ..
     _ ≤ S.tailScale ^ 4 * D / (S.pairCountScale * G ^ 𝔰.k) *
         (S.tailScale ^ 4 * D / (S.pairCountScale * G' ^ 𝔰.k)) := by
-      grw [termSize_sq_le hG hD, termSize_sq_le hG' hD']
+      grw [orbitBoundAtMaxGauge_sq_le hG hD, orbitBoundAtMaxGauge_sq_le hG' hD']
     _ = (S.tailScale ^ 4 * D / S.pairCountScale) ^ 2 / (G * G') ^ 𝔰.k := by ring
     _ ≤ (S.tailScale ^ 4 * D / S.pairCountScale) ^ 2 / ((d * η) ^ 2) ^ 𝔰.k := by gcongr
     _ = _ := by ring
@@ -173,16 +173,16 @@ Let `(γ, γ')` be a near pair over the classes `c`, `c'`, whose common lattice 
 corank `l = k - finrank E (commonLink γ γ')` and discriminant `d = S.pairDiscriminant c c' γ γ'`.
 Let `η > 0`. Suppose that `(d η)²` is at most the product of the two gauges, `D` bounds the
 constants `S.cellRankSecondMoment` of both cell ranks, and `τ ^ (l + 6) D η ^ (-k) ≤ B`. Then the
-product of the sizes `S.termSize` is at most `B d ^ (-k) / (τ ^ (l + 2) n_p)`. -/
-lemma IsNearPairOverAgreeingBlock.ofReal_termSize_mul_le {E : Type} [Field E] [CMType E]
+product of the sizes `S.orbitBoundAtMaxGauge` is at most `B d ^ (-k) / (τ ^ (l + 2) n_p)`. -/
+lemma IsNearPairOverAgreeingBlock.ofReal_orbitBoundAtMaxGauge_mul_le {E : Type} [Field E] [CMType E]
     {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {c c' : S.Classes}
     {γ γ' : S.G E} (hq : S.IsNearPairOverAgreeingBlock c c' (γ, γ')) {η D B : ℝ} (hη : 0 < η)
     (h_gain : (S.pairDiscriminant c c' γ γ' * η) ^ 2 ≤
-      S.levelGauge (S.cellRank γ) c c' γ * S.levelGauge (S.cellRank γ') c c' γ')
+      S.congruenceScaledGauge (S.cellRank γ) c c' γ * S.congruenceScaledGauge (S.cellRank γ') c c' γ')
     (hD : S.cellRankSecondMoment (S.cellRank γ) ≤ D)
     (hD' : S.cellRankSecondMoment (S.cellRank γ') ≤ D)
     (h_budget : S.tailScale ^ (𝔰.k - finrank E (commonLink γ γ') + 6) * D / η ^ 𝔰.k ≤ B) :
-    ENNReal.ofReal (S.termSize c c' γ * S.termSize c c' γ') ≤
+    ENNReal.ofReal (S.orbitBoundAtMaxGauge c c' γ * S.orbitBoundAtMaxGauge c c' γ') ≤
       .ofReal (B / (S.tailScale ^ (𝔰.k - finrank E (commonLink γ γ') + 2) * S.pairCountScale)) *
         .ofReal (S.pairDiscriminant c c' γ γ' ^ 𝔰.k)⁻¹ := by
   set l : ℕ := 𝔰.k - finrank E (commonLink γ γ')
@@ -196,7 +196,7 @@ lemma IsNearPairOverAgreeingBlock.ofReal_termSize_mul_le {E : Type} [Field E] [C
         field_simp
         ring
       _ ≤ _ := by gcongr
-  grw [← ofReal_mul' (by positivity), hq.termSize_mul_le hη h_gain hD hD', h_const]
+  grw [← ofReal_mul' (by positivity), hq.orbitBoundAtMaxGauge_mul_le hη h_gain hD hD', h_const]
 
 /-- The number `n³ + 1` of possible coranks is at most `τ = S.tailScale`. -/
 lemma cube_add_one_le_tailScale {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : BesselSeriesData E 𝔰)
@@ -213,19 +213,19 @@ For all classes `c`, `c'` let `P c c'` be a set of near pairs over `c`, `c'`. Su
 pair, with a common lattice of corank `l` and discriminant `d`, there are `η > 0` and `D` such that
 `(d η)²` is at most the product of the two gauges, `D` bounds the constants `S.cellRankSecondMoment`
 of both cell ranks, and `τ ^ (l + 6) D η ^ (-k) ≤ B`, where `τ = S.tailScale`, `k = 𝔰.k` and
-`B ≥ 0`. Then the products of the sizes `S.termSize` of the two terms add up to at most `τ B`. -/
-lemma sum_termSize_mul_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
+`B ≥ 0`. Then the products of the sizes `S.orbitBoundAtMaxGauge` of the two terms add up to at most `τ B`. -/
+lemma sum_orbitBoundAtMaxGauge_mul_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
     [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] (P : S.Classes → S.Classes → Set (S.G E × S.G E))
     (h_nearPair : ∀ c c' : S.Classes, ∀ q ∈ P c c', S.IsNearPairOverAgreeingBlock c c' q)
     {B : ℝ} (hB : 0 ≤ B)
     (h_gain : ∀ (c c' : S.Classes) (γ γ' : S.G E), (γ, γ') ∈ P c c' → ∃ η D : ℝ, 0 < η ∧
       (S.pairDiscriminant c c' γ γ' * η) ^ 2 ≤
-        S.levelGauge (S.cellRank γ) c c' γ * S.levelGauge (S.cellRank γ') c c' γ' ∧
+        S.congruenceScaledGauge (S.cellRank γ) c c' γ * S.congruenceScaledGauge (S.cellRank γ') c c' γ' ∧
       S.cellRankSecondMoment (S.cellRank γ) ≤ D ∧
       S.cellRankSecondMoment (S.cellRank γ') ≤ D ∧
       S.tailScale ^ (𝔰.k - finrank E (commonLink γ γ') + 6) * D / η ^ 𝔰.k ≤ B) :
     ∑ c : S.Classes, ∑ c' : S.Classes, ∑' q : P c c', ENNReal.ofReal
-        (S.termSize c c' (q : S.G E × S.G E).1 * S.termSize c c' (q : S.G E × S.G E).2) ≤
+        (S.orbitBoundAtMaxGauge c c' (q : S.G E × S.G E).1 * S.orbitBoundAtMaxGauge c c' (q : S.G E × S.G E).2) ≤
       .ofReal (S.tailScale * B) := by
   -- Sort the pairs by the corank `l ≤ n³`. By the count each value of `l` contributes at most `B`.
   have hτ : 0 < S.tailScale := zero_lt_one.trans_le one_le_tailScale
@@ -234,14 +234,14 @@ lemma sum_termSize_mul_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : Be
     .ofReal (B / (S.tailScale ^ (l + 2) * S.pairCountScale)) *
       .ofReal (S.pairDiscriminant c c' q.1 q.2 ^ 𝔰.k)⁻¹
   have h_pair (c c' : S.Classes) (q : S.G E × S.G E) (hq : q ∈ P c c') :
-      ENNReal.ofReal (S.termSize c c' q.1 * S.termSize c c' q.2) ≤
+      ENNReal.ofReal (S.orbitBoundAtMaxGauge c c' q.1 * S.orbitBoundAtMaxGauge c c' q.2) ≤
         ∑ l ∈ range (𝔰.n ^ 3 + 1), (S.boundedDiscNearPairs l c c').indicator (weight l c c') q := by
     obtain ⟨η, D, hη, h_sq, hD, hD', h_budget⟩ := h_gain c c' q.1 q.2 hq
     have hq_near : S.IsNearPairOverAgreeingBlock c c' (q.1, q.2) := h_nearPair c c' q hq
     set l : ℕ := 𝔰.k - finrank E (commonLink q.1 q.2)
     have hl : l ≤ 𝔰.n ^ 3 := hq_near.corank_le_and_pairDiscriminant_le.left
     calc
-      _ ≤ weight l c c' q := hq_near.ofReal_termSize_mul_le hη h_sq hD hD' h_budget
+      _ ≤ weight l c c' q := hq_near.ofReal_orbitBoundAtMaxGauge_mul_le hη h_sq hD hD' h_budget
       _ = (S.boundedDiscNearPairs l c c').indicator (weight l c c') q :=
         (Set.indicator_of_mem hq_near.mem_boundedDiscNearPairs _).symm
       _ ≤ _ := single_le_sum (f := fun l ↦
@@ -350,15 +350,15 @@ primitive root of unity of order 5040, and let `S` be data of the filling theore
 satisfy the standing hypotheses `S.HasLevelAndSizeBounds`. Sum over all classes `c`, `c'` and all near pairs
 over them whose links (`New.link`) differ or for one of which `𝗀 = S.termDisc` vanishes. The
 products of the sizes of the two terms add up to at most `b ^ (-k f) 𝒟_id`. -/
-theorem sum_termSize_mul_not_inSameLinkClass_le {E : Type} [Field E] [CMType E]
+theorem sum_orbitBoundAtMaxGauge_mul_not_inSameLinkClass_le {E : Type} [Field E] [CMType E]
     {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] :
     ∑ c : S.Classes, ∑ c' : S.Classes,
       ∑' q : {q : S.G E × S.G E |
         S.IsNearPairOverAgreeingBlock c c' q ∧ ¬S.InSameLinkClass q.1 q.2},
         ENNReal.ofReal
-          (S.termSize c c' (q : S.G E × S.G E).1 * S.termSize c c' (q : S.G E × S.G E).2) ≤
+          (S.orbitBoundAtMaxGauge c c' (q : S.G E × S.G E).1 * S.orbitBoundAtMaxGauge c c' (q : S.G E × S.G E).2) ≤
       .ofReal (S.identitySecondMoment / S.b ^ (𝔰.k * numInfPlaces E)) := by
-  -- Apply `sum_termSize_mul_le` with `B = τ ^ (-10) 𝒟_id`, according to the corank of the links.
+  -- Apply `sum_orbitBoundAtMaxGauge_mul_le` with `B = τ ^ (-10) 𝒟_id`, according to the corank of the links.
   have hM : 2 ≤ S.M := two_le_M
   have hτ : 1 ≤ S.tailScale := one_le_tailScale
   have h_id : 0 ≤ S.identitySecondMoment := identitySecondMoment_nonneg
@@ -370,13 +370,13 @@ theorem sum_termSize_mul_not_inSameLinkClass_le {E : Type} [Field E] [CMType E]
         grw [pow_le_pow_right₀ hτ (by norm_num : 4 ≤ 9)]
       _ = _ := by rw [tailScale_pow_four]
   have hB : 0 ≤ S.identitySecondMoment / S.tailScale ^ 10 := by positivity
-  refine (sum_termSize_mul_le _ (fun c c' q hq ↦ hq.left) hB ?_).trans (ofReal_le_ofReal h_const)
+  refine (sum_orbitBoundAtMaxGauge_mul_le _ (fun c c' q hq ↦ hq.left) hB ?_).trans (ofReal_le_ofReal h_const)
   rintro c c' γ γ' ⟨hq, h_class : ¬S.InSameLinkClass γ γ'⟩
   set j : Fin (𝔰.ϱ + 2) := S.cellRank γ
   set j' : Fin (𝔰.ϱ + 2) := S.cellRank γ'
   set i : ℕ := S.linkCorank γ γ'
   have h_gain : S.pairDiscriminant c c' γ γ' ^ 2 ≤ (2 / S.M) ^ (2 * i * numInfPlaces E) *
-      (S.levelGauge j c c' γ * S.levelGauge j' c c' γ') := hq.pairDiscriminant_sq_le
+      (S.congruenceScaledGauge j c c' γ * S.congruenceScaledGauge j' c c' γ') := hq.pairDiscriminant_sq_le
   obtain ⟨⟨-, h_cell : S.HasCellRank j γ⟩, ⟨-, h_cell' : S.HasCellRank j' γ'⟩, -⟩ := hq
   have h_corank : 𝔰.k ≤ finrank E (commonLink γ γ') + i + (j - 𝔰.ϱ) :=
     le_finrank_commonLink_add h_cell γ'
@@ -392,7 +392,7 @@ theorem sum_termSize_mul_not_inSameLinkClass_le {E : Type} [Field E] [CMType E]
       h_cell'.lt_iff_termDisc_ne_zero.1 h_top (h_both.1 h_disc)
     have h_full : 𝔰.k - finrank E (commonLink γ γ') = 0 := by lia
     have h_one : (S.pairDiscriminant c c' γ γ' * 1) ^ 2 ≤
-        S.levelGauge j c c' γ * S.levelGauge j' c c' γ' := by simpa [hi] using h_gain
+        S.congruenceScaledGauge j c c' γ * S.congruenceScaledGauge j' c c' γ' := by simpa [hi] using h_gain
     have h_moment : S.cellRankSecondMoment j = S.identitySecondMoment / S.tailScale ^ 16 :=
       ite_eq_right h_low
     have h_moment' : S.cellRankSecondMoment j' = S.identitySecondMoment / S.tailScale ^ 16 :=
@@ -407,7 +407,8 @@ theorem sum_termSize_mul_not_inSameLinkClass_le {E : Type} [Field E] [CMType E]
       cellRankSecondMoment_le_mainSecondMoment j, cellRankSecondMoment_le_mainSecondMoment j',
         pow_mul_mainSecondMoment_div_le hi h_corank_le⟩
     calc
-      _ ≤ (2 / S.M) ^ (2 * i * numInfPlaces E) * (S.levelGauge j c c' γ * S.levelGauge j' c c' γ') *
+      _ ≤ (2 / S.M) ^ (2 * i * numInfPlaces E) *
+          (S.congruenceScaledGauge j c c' γ * S.congruenceScaledGauge j' c c' γ') *
           ((S.M / 2) ^ (i * numInfPlaces E)) ^ 2 := by grw [mul_pow, h_gain]
       _ = _ := by
         rw [← inv_div 2 (S.M : ℝ), inv_pow]
@@ -418,15 +419,15 @@ theorem sum_termSize_mul_not_inSameLinkClass_le {E : Type} [Field E] [CMType E]
 of unity of order 5040, and let `S` be data of the filling theorem over `E` that satisfy the
 standing hypotheses `S.HasLevelAndSizeBounds`. Let `z ≠ 0`. Sum over all classes `c`, `c'` and all near pairs
 over them with equal links (`New.link`), with `𝗀 = S.termDisc ≠ 0` for both terms, and whose
-reduction `s` has `z ≤ S.meetNorm s`. The products of the sizes `S.termSize` of the two terms add up
+reduction `s` has `z ≤ S.meetNorm s`. The products of the sizes `S.orbitBoundAtMaxGauge` of the two terms add up
 to at most `(b ^ (2 f) / z) ^ k 𝒟_main`. -/
-theorem sum_termSize_mul_inSameLinkClass_le {E : Type} [Field E] [CMType E]
+theorem sum_orbitBoundAtMaxGauge_mul_inSameLinkClass_le {E : Type} [Field E] [CMType E]
     {𝔰 : Shape} {S : BesselSeriesData E 𝔰} [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {z : ℕ} (hz : z ≠ 0) :
     ∑ c : S.Classes, ∑ c' : S.Classes,
       ∑' q : {q : S.G E × S.G E | S.IsNearPairOverAgreeingBlock c c' q ∧
         S.InSameLinkClass q.1 q.2 ∧ ∃ s : S.ResidueGL, z ≤ S.meetNorm s ∧ q.1 ∈ S.termsOver c s c'},
         ENNReal.ofReal
-          (S.termSize c c' (q : S.G E × S.G E).1 * S.termSize c c' (q : S.G E × S.G E).2) ≤
+          (S.orbitBoundAtMaxGauge c c' (q : S.G E × S.G E).1 * S.orbitBoundAtMaxGauge c c' (q : S.G E × S.G E).2) ≤
       .ofReal ((S.b ^ (2 * numInfPlaces E) / z) ^ 𝔰.k * S.mainSecondMoment) := by
   have hτ : 1 ≤ S.tailScale := one_le_tailScale
   have h_main : 0 ≤ S.mainSecondMoment := mainSecondMoment_nonneg
@@ -435,7 +436,7 @@ theorem sum_termSize_mul_inSameLinkClass_le {E : Type} [Field E] [CMType E]
     rw [div_pow, ← pow_mul, mul_assoc, mul_comm _ 𝔰.k, pow_mul', ← tailScale_pow_four]
     ring
   rw [← h_const]
-  refine sum_termSize_mul_le _ (fun c c' q hq ↦ hq.left) (by positivity) ?_
+  refine sum_orbitBoundAtMaxGauge_mul_le _ (fun c c' q hq ↦ hq.left) (by positivity) ?_
   rintro c c' γ γ' ⟨⟨⟨-, h_cell⟩, ⟨-, h_cell'⟩, s, h_agrees, h_over, h_over'⟩,
     ⟨h_disc, -, h_link⟩, s', h_meet, h_over_s'⟩
   obtain rfl : s' = s := eq_of_mem_termsOver h_over_s' h_over
@@ -443,7 +444,7 @@ theorem sum_termSize_mul_inSameLinkClass_le {E : Type} [Field E] [CMType E]
   have h_zero : S.linkCorank γ γ' = 0 := linkCorank_eq_zero_iff.2 h_link
   have h_top : 𝔰.ϱ < S.cellRank γ := h_cell.lt_iff_termDisc_ne_zero.2 h_disc
   have h_gain : (S.pairDiscriminant c c' γ γ' * z) ^ 2 ≤
-      S.levelGauge (S.cellRank γ) c c' γ * S.levelGauge (S.cellRank γ') c c' γ' := by
+      S.congruenceScaledGauge (S.cellRank γ) c c' γ * S.congruenceScaledGauge (S.cellRank γ') c c' γ' := by
     simpa [h_zero, h_top] using
       pairDiscriminant_sq_le h_agrees h_meet h_over h_over' h_cell h_cell'
   have h_corank : 𝔰.k - finrank E (commonLink γ γ') ≤ 1 := by

@@ -47,22 +47,22 @@ integral scalar (`InScalarCoset`), as only the residues of the scalar at the cho
 matter. -/
 lemma card_inScalarCoset_le : #{s : S.ResidueGL | ∃ ζ : Ô E, S.InScalarCoset ζ s} ≤
     S.M ^ Core.numInfPlaces E * Nat.card (S.reducedImage besselS) := by
-  -- An element `s = ζ t` is determined by the residues of `ζ` and by `t`.
-  have h_scalar (s : {s : S.ResidueGL // ∃ ζ : Ô E, S.InScalarCoset ζ s}) :
-      ∃ (ζ : Ô E) (t : S.ResidueGL), t ∈ S.reducedImage besselS ∧ ∀ (i : Fin 2)
-        (w : S.chosenPlaces i),
-        (s.1 i w).1 = New.reduceAt w.1 ζ • (t i w).1 := s.2
-  choose ζ t ht h_eq using h_scalar
-  let φ (s : {s : S.ResidueGL // ∃ ζ : Ô E, S.InScalarCoset ζ s}) :
-      (∀ (i : Fin 2) (w : S.chosenPlaces i), ResField w.1) × S.reducedImage besselS :=
-    (fun _ w ↦ New.reduceAt w.1 (ζ s), ⟨t s, ht s⟩)
-  have hφ : φ.Injective := fun s s' h ↦ by
-    obtain ⟨h_res, h_t⟩ := Prod.ext_iff.1 h
-    refine Subtype.ext (funext₂ fun i w ↦ Units.ext ?_)
-    rw [h_eq, h_eq, show New.reduceAt w.1 (ζ s) = New.reduceAt w.1 (ζ s') from congrFun₂ h_res i w,
-      show t s = t s' from congrArg Subtype.val h_t]
+  -- Multiply in the matrix spaces so that scalar families with zero components are allowed.
+  let act (r : (∀ (i : Fin 2) (w : S.chosenPlaces i), ResField w.1) × S.reducedImage besselS)
+      (i : Fin 2) (w : S.chosenPlaces i) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (ResField w.1) :=
+    r.1 i w • (r.2.val i w).val
+  let toRange (s : {s : S.ResidueGL // ∃ ζ : Ô E, S.InScalarCoset ζ s}) : Set.range act :=
+    ⟨fun i w ↦ (s.val i w).val, by
+      obtain ⟨ζ, t, ht, h_eq⟩ := s.prop
+      exact ⟨(fun _ w ↦ New.reduceAt w.1 ζ, ⟨t, ht⟩), funext₂ fun i w ↦ (h_eq i w).symm⟩⟩
+  have h_inj : toRange.Injective := fun s t h ↦
+    Subtype.ext (funext₂ fun i w ↦ Units.ext (congrFun₂ (congrArg Subtype.val h) i w))
+  have h_surj : (Set.rangeFactorization act).Surjective := by
+    rintro ⟨_, a, rfl⟩
+    exact ⟨a, rfl⟩
   rw [← Fintype.card_subtype, card_eq_nat_card]
-  refine (Nat.card_le_card_of_injective φ hφ).trans_eq ?_
+  refine ((Nat.card_le_card_of_injective toRange h_inj).trans
+    (Nat.card_le_card_of_surjective _ h_surj)).trans_eq ?_
   simp only [Nat.card_prod, Nat.card_pi, card_resField_eq_levelPrime, prod_const, card_univ,
     S.card_chosenPlaces, Fin.prod_univ_two, mul_pow]
 
@@ -211,12 +211,12 @@ lemma secondMoment_fixer_univ_le [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBoun
 `p₀` (`fixer`) we have `∑ ‖P_s‖² ≤ (1 + 4 b⁻⁴) b^(-6ka) 𝒟_main`. The element `s` is open if at some
 chosen place above `p₀` no leading minor of size less than `n = ϱ + 1` of `frameGram`, the matrix of
 the products of the frame with its image under `s`, vanishes. -/
-lemma secondMoment_fixer_isOpenElement_le [S.HasLevelAndSizeBounds] [WeilData E]
+lemma secondMoment_fixer_openCell_le [S.HasLevelAndSizeBounds] [WeilData E]
     (h_bessel_bounds : S.HasBesselLocalBounds)
     (places : Finset (S.chosenPlaces 0))
     (vectors : ∀ w : S.chosenPlaces 0, S.FrameVector w) :
     secondMoment (S.amplitudeSum .full Set.univ)
-        {s : S.ResidueGL | s ∈ S.fixer places vectors ∧ S.IsOpenElement s} ≤
+        {s : S.ResidueGL | s ∈ S.fixer places vectors ∧ S.HasNonzeroLeadingFrameMinorsAtSomePlace s} ≤
       (1 + 4 / S.b ^ 4) * ((S.b ^ (6 * 𝔰.k))⁻¹ ^ #places * S.mainSecondMoment) := by
   -- No open element lies in a scalar coset, so the expansion and the main term apply.
   have hb : 1000 ≤ S.b := S.thousand_le_b
@@ -225,11 +225,11 @@ lemma secondMoment_fixer_isOpenElement_le [S.HasLevelAndSizeBounds] [WeilData E]
   have h_id : S.identitySecondMoment ≤ target := (le_mul_of_one_le_left identitySecondMoment_nonneg
     (one_le_pow₀ hb₁)).trans (pow_mul_identitySecondMoment_le_mul_mainSecondMoment places)
   have h_target_nonneg : 0 ≤ target := identitySecondMoment_nonneg.trans h_id
-  set Ω : Set S.ResidueGL := {s | s ∈ S.fixer places vectors ∧ S.IsOpenElement s}
+  set Ω : Set S.ResidueGL := {s | s ∈ S.fixer places vectors ∧ S.HasNonzeroLeadingFrameMinorsAtSomePlace s}
   have h_avoid : S.AvoidsScalarCosets Ω :=
-    fun ζ h_int _ _ s hs h_coset ↦ h_coset.not_isOpenElement hs.2
+    fun ζ h_int _ _ s hs h_coset ↦ h_coset.not_hasNonzeroLeadingFrameMinorsAtSomePlace hs.2
   have h_off : ∀ s ∈ Ω, s ∉ S.reducedImage besselS :=
-    fun s hs h ↦ (inScalarCoset_one h).not_isOpenElement hs.2
+    fun s hs h ↦ (inScalarCoset_one h).not_hasNonzeroLeadingFrameMinorsAtSomePlace hs.2
   -- With `x = b⁻⁴` we have `(1 + x)^(1/2) ≤ 1 + x / 2` and `b⁻¹⁵ ≤ x / 2`.
   have hx₀ : 0 ≤ (S.b ^ 4)⁻¹ := by positivity
   have hx : (S.b ^ 4)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (one_le_pow₀ hb₁)
@@ -241,7 +241,7 @@ lemma secondMoment_fixer_isOpenElement_le [S.HasLevelAndSizeBounds] [WeilData E]
     calc _ ≤ √((1 + (S.b ^ 4)⁻¹) * target) + (S.b ^ 15)⁻¹ * √S.identitySecondMoment := by
           refine sqrt_secondMoment_compl_besselS_le h_avoid (by positivity) ?_
           rw [h_target_def, ← mul_assoc]
-          exact linkSecondMoment_isOpenElement_le h_bessel_bounds places vectors
+          exact linkSecondMoment_openCell_le h_bessel_bounds places vectors
       _ ≤ (1 + (S.b ^ 4)⁻¹ / 2) * √target + (S.b ^ 4)⁻¹ / 2 * √target := by
         grw [Real.sqrt_mul (by positivity), Real.sqrt_one_add_le (by linarith), h_small, h_id]
       _ = (1 + (S.b ^ 4)⁻¹) * √target := by ring

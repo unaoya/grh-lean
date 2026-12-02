@@ -8,7 +8,7 @@ public import New.NumberTheory.Fields.CriticalPairs
 public import New.ThetaLift.PairLifts.CriticalCharacterPairLift
 public import Lib.Weil.CompactLift.DefiniteThetaLift
 public import New.ThetaLift.DescentPair.VectorKernel
-public import New.YoungDiagram.RegularParameters.CompatibleDiagramBoxes
+public import New.YoungDiagram.General.RegularParameters.CompatibleDiagramBoxes
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.DualPair.GaloisLaw

@@ -215,7 +215,7 @@ lemma ramifiedThetaIntegral_eq_smul_of_areMatched (W : Space E n s) (V : Space E
     Ψ ∈ schwartzBruhat HasLeftInv ∧ ramifiedThetaIntegral W V 𝔠 v Φ = c • conjugateRamifiedThetaIntegral W V' 𝔠 y Ψ := by
   -- The difference `𝒟 Ψ` of the two sides is equivariant, so its kernel is a stable space; it
   -- contains a standard datum, which generates.
-  let M := equivariantDifferenceDomain 𝔠 σ
+  let M := sameSectionSecondProjection 𝔠 σ
   obtain ⟨𝒟, h𝒟, h_diff⟩ : ∃ 𝒟 : (Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E s → ℂ,
       IsEquivariantLift 𝔠 W M 𝒟 ∧
       ∀ {Φ : Matrix r n (LocProd 𝔠.ramifiedPlaces) → ℂ}

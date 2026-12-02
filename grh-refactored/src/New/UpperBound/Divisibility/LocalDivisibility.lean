@@ -118,8 +118,8 @@ theorem localSourceModule_spec {P : Parameters} {D : Data P} {p : ℕ}
     let S := D.localSourceModule p
     l ≤ D.allowedLoss p * finrank ℂ D.SourceForm ∧
     ColengthDvd D.IntegralSourceForm S (p ^ l) ∧
-    ∀ (ϑ : D.TameChar) (Ψ : D.Translations →₀ ℂ), IsChainDatum ϑ Ψ → p.Coprime ϑ.normQ →
-      ∀ φ ∈ S, φ ∈ D.RamifiedSourceForm →
+    ∀ (ϑ : D.TameChar) (Ψ : D.Translations →₀ ℂ) {bound : ℝ},
+      IsChainDatum ϑ Ψ bound → p.Coprime ϑ.normQ → ∀ φ ∈ S, φ ∈ D.RamifiedSourceForm →
         GaugeLe 1 (p ^ (D.allowedLoss p - D.gain p)) (compositeLift ϑ Ψ φ) := by
   -- There are four cases: `p ≠ N` split or at least `x₁`; `p < x₁` non-split and not exceptional;
   -- `p < x₁` exceptional; and `p = N`. Away from `N`, a chain datum expands into a weak chain
@@ -138,8 +138,8 @@ theorem localSourceModule_spec {P : Parameters} {D : Data P} {p : ℕ}
       rintro rfl
       exact h_mem (mem_smallNonsplitPrimes_iff_isSmallNonsplit.2
         ⟨D.lt_of_hasLogBound, by simp [chiK, ZMod.natCast_self]⟩)
-    refine ⟨by simp, .of_le le_rfl, fun ϑ Ψ hΨ hQ φ hφ _ ↦ ?_⟩
-    obtain ⟨hΨ', h_eq⟩ := hΨ.expandedChainDatum_spec
+    refine ⟨by simp, .of_le le_rfl, fun ϑ Ψ {_} hΨ hQ φ hφ _ ↦ ?_⟩
+    obtain ⟨hΨ', h_eq⟩ := hΨ.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq
     rw [h_eq, D.gain_eq_zero (chiK_eq_one_or_le_of_notMem_smallNonsplitPrimes h_mem), sub_zero,
       rpow_zero]
     exact hΨ'.gaugeLe_restrictedChain_one hQ hφ hN hd
@@ -149,8 +149,8 @@ theorem localSourceModule_spec {P : Parameters} {D : Data P} {p : ℕ}
     have h_paid : D.m * D.collisionSum p ∅ ≤ D.loss p :=
       mul_collisionSum_le_loss h_nonsplit h_exc
     refine ⟨mod_cast by positivity, .of_le le_rfl,
-      fun ϑ Ψ hΨ hQ φ hφ _ ↦ ?_⟩
-    obtain ⟨hΨ', h_eq⟩ := hΨ.expandedChainDatum_spec
+      fun ϑ Ψ {_} hΨ hQ φ hφ _ ↦ ?_⟩
+    obtain ⟨hΨ', h_eq⟩ := hΨ.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq
     rw [h_eq]
     exact (hΨ'.gaugeLe_restrictedChain_collisionSum hQ hφ h_nonsplit).rpow_mono (by linarith)
   · -- `p < x₁` is exceptional: for a full mark `Λ` with operator `Y`, the module is
@@ -167,7 +167,7 @@ theorem localSourceModule_spec {P : Parameters} {D : Data P} {p : ℕ}
       gcongr
       linarith
     exact ⟨(Nat.floor_le ((Nat.cast_nonneg l).trans hl)).trans h_le,
-      h_index.of_dvd (pow_dvd_pow _ (Nat.le_floor hl)), fun ϑ Ψ hΨ hQ φ hφ _ ↦
+      h_index.of_dvd (pow_dvd_pow _ (Nat.le_floor hl)), fun ϑ Ψ {_} hΨ hQ φ hφ _ ↦
       hΨ.gaugeLe_compositeLift_of_isFullMark hQ hΛ hφ⟩
   · -- `p = N`: the module consists of the source forms in `UpIntegralForm`, and `x₁ ≤ N` makes the
     -- gain zero.
@@ -196,7 +196,7 @@ theorem localSourceModule_spec {P : Parameters} {D : Data P} {p : ℕ}
       gcongr
       linarith
     refine ⟨hl.trans h_le, D.upIntegralExponent_spec.comap _ le_rfl fun _ _ ↦ mem_comap.2,
-      fun ϑ Ψ hΨ _ φ hφ h_ram ↦ ?_⟩
+      fun ϑ Ψ {_} hΨ _ φ hφ h_ram ↦ ?_⟩
     rw [D.gain_eq_zero (.inr D.le_of_hasLogBound), sub_zero]
     exact D.gaugeLe_compositeLift_at_N hΨ h_ram hφ
 

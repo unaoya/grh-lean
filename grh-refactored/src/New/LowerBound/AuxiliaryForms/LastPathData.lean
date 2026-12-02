@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.AutomorphicForms.BlockPeriods
 public import New.LowerBound.AuxiliaryForms.GridFirstColumns
-public import New.YoungDiagram.RegularParameters.WeightsOfRegularParameters
+public import New.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
 
 /-!
 # Interlacing weights and the last path datum
@@ -138,29 +138,27 @@ lemma interlacingColumns_spec {N : ℕ} (hN : 0 < N)
     γ + κ₁ = κ ∧
       (∀ τ : Φ, ∀ q ∈ Ioo 0 N, κ₀ τ q = κ₁ τ q + γ τ (q + 1)) ∧
       ∀ τ : Φ, e₀ τ = e τ + κ₁ τ N := by
-  -- `d τ q` is entry `q` of the highest weight `(κ₀, e₀)` less entry `q + 1` of `(κ, e)`; that
-  -- many of the `κ τ (q + 1)` columns of height `q + 1` keep their box.
-  let d (τ : Φ) (q : ℕ) : ℤ :=
-    e₀ τ + diagramWeight (fun _ ↦ N) κ₀ (τ, q) - (e τ + diagramWeight (fun _ ↦ N + 1) κ (τ, q + 1))
+  intro γ κ₁
+  -- The difference of adjacent highest weights counts the columns retaining their bottom box.
+  let d := interlacingWeightDifference N κ κ₀ e e₀
   have hd (τ : Φ) (q : ℕ) (hq : q < N) : 0 ≤ d τ q ∧ d τ q ≤ κ τ (q + 1) := by
-    simpa [d, diagramWeight_eq_add_succ τ (Nat.succ_lt_succ hq), sub_le_iff_le_add,
-      add_left_comm] using h_interlace τ q hq
-  let γ (τ : Φ) (q : ℕ) : ℕ := κ τ q - (d τ (q - 1)).toNat
-  let κ₁ (τ : Φ) (q : ℕ) : ℕ := min (κ τ q) (d τ (q - 1)).toNat
-  change γ + κ₁ = κ ∧ (∀ τ : Φ, ∀ q ∈ Ioo 0 N, κ₀ τ q = κ₁ τ q + γ τ (q + 1)) ∧ ∀ τ, e₀ τ = e τ + κ₁ τ N
+    simpa [d, interlacingWeightDifference, diagramWeight_eq_add_succ τ (Nat.succ_lt_succ hq),
+      sub_le_iff_le_add, add_left_comm] using h_interlace τ q hq
+  have h_removed (τ : Φ) (q : ℕ) : γ τ q = κ τ q - (d τ (q - 1)).toNat := rfl
+  have h_retained (τ : Φ) (q : ℕ) : κ₁ τ q = min (κ τ q) (d τ (q - 1)).toNat := rfl
   refine ⟨interlacingColumns_add N κ κ₀ e e₀, fun τ q hq ↦ ?_, fun τ ↦ ?_⟩
   · obtain _ | q := q
     · simp at hq
     have hq_lt : q + 1 < N := (mem_Ioo.1 hq).2
     have h_diff : d τ q - d τ (q + 1) = κ₀ τ (q + 1) - κ τ (q + 2) := by
-      simp only [d, diagramWeight_eq_add_succ τ hq_lt,
+      simp only [d, interlacingWeightDifference, diagramWeight_eq_add_succ τ hq_lt,
         diagramWeight_eq_add_succ τ (Nat.succ_lt_succ hq_lt)]
       lia
-    simp only [γ, κ₁, add_tsub_cancel_right]
+    simp only [h_removed, h_retained, add_tsub_cancel_right]
     grind [hd τ q, hd τ (q + 1)]
   · have h_diff : d τ (N - 1) = e₀ τ - e τ := by
-      simp (disch := lia) [d, diagramWeight_eq_zero_of_le_succ]
-    simp only [κ₁]
+      simp (disch := lia) [d, interlacingWeightDifference, diagramWeight_eq_zero_of_le_succ]
+    simp only [h_retained]
     grind [hd τ (N - 1)]
 
 end Interlacing
@@ -399,7 +397,10 @@ def lastPathColumns : D.Φ → ℕ → ℕ :=
 def lastPathDetExp (j : ℕ) (τ : D.Φ) : ℤ :=
   D.gridWeight z j (D.LastPathIndex z (j + 1)) τ + D.lastPathColumns z τ (card (D.LastPathIndex z j))
 
-/-- The rewritten explicit weights satisfy all lift and parameter laws along the last path. -/
+/-- The last-path columns and determinant powers satisfy the lift-weight law on every edge.
+At node `i`, the grid weight at the old rank equals `D.lastPathDetExp z (i + 1)`.
+For `i ≤ D.m`, the Harish-Chandra parameter of these columns and powers is
+`-D.gridParam z 0 i D.m`. -/
 theorem lastPathWeights_spec :
     (∀ i : ℕ, IsLiftWeight (D.LastPathIndex z i) (D.LastPathIndex z (i + 1)) (D.lastPathColumns z)
       (D.gridWeight z i (D.LastPathIndex z (i + 1))) (D.lastPathDetExp z i)) ∧

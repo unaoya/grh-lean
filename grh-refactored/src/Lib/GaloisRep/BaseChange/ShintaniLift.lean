@@ -1,7 +1,7 @@
 module
 
 public import Lib.GaloisRep.BaseChange.PrimeDegreeTransfer
-public import Lib.LocalGL.Shintani.LiftingGreenCharacters
+public import Lib.General.FiniteGL.Shintani.LiftingGreenCharacters
 public import Lib.GaloisRep.Main.Defs
 
 /-!

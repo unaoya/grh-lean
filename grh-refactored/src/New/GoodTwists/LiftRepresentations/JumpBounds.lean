@@ -22,6 +22,17 @@ lemma abs_descentPair_weight_add_liftWeight_le {k t w q : ℕ} {σ : E →+* ℂ
   have hσ : (cmSign σ : ℤ) = 1 ∨ (cmSign σ : ℤ) = -1 := Int.isUnit_iff.1 (cmSign σ).isUnit
   grind
 
+/-- If two values attached to each entry have nonnegative sum, at most one per entry is negative. -/
+private lemma countP_neg_map_add_le_card {α : Type*} (s : Multiset α) (f g : α → ℤ)
+    (h_sum : ∀ a ∈ s, 0 ≤ f a + g a) :
+    (s.map f).countP (· < 0) + (s.map g).countP (· < 0) ≤ s.card := by
+  have h_disjoint : s.filter (fun a ↦ f a < 0 ∧ g a < 0) = 0 :=
+    filter_eq_nil.2 fun a ha ⟨hf, hg⟩ ↦ by
+      have h := h_sum a ha
+      omega
+  rw [countP_map, countP_map, ← card_add, filter_add_filter, h_disjoint, add_zero]
+  exact card_le_card (filter_le (fun a ↦ f a < 0 ∨ g a < 0) s)
+
 variable {r k t m h : ℕ} {weight : ℕ → InfinitePlace E → ℕ}
   {parameter : InfinitePlace E → ℕ → ℤ}
 
@@ -126,14 +137,8 @@ lemma isMainSummandWeights_of_piecewiseParameter (hr : 0 < r) (hk : 0 < k) (hkr 
       dsimp [f, g]
       have ht : 0 ≤ (t : ℤ) / 2 := by positivity
       linarith
-    have h_count (n : ℕ) :
-        ((range n).map f).countP (· < 0) + ((range n).map g).countP (· < 0) ≤ n := by
-      induction n with
-      | zero => simp
-      | succ n ih =>
-        have h_nonneg := h_sum n
-        grind [range_succ, map_cons, countP_cons]
-    exact h_count r
+    simpa only [Multiset.card_range] using
+      countP_neg_map_add_le_card (range r) f g (fun q _ ↦ h_sum q)
 
 omit [IsTotallyComplex E] in
 /-- The single jump of the rank-one lift is within `t` of the signed reference weight.
@@ -166,7 +171,14 @@ lemma isMainSummandWeights_of_rankOne {z j : ℕ} (hz : 1 ≤ z) (hzr : z ≤ r)
       card_neg_le σ := ?_ }
   · have h_large := lt_natAbs_of_abs_add_liftWeight_le (hB_lt (InfinitePlace.mk σ)) (h_near σ)
     simp [countP_eq_zero.2, h_large]
-  · rw [InfinitePlace.mk_conjugate_eq σ, cmSign_star, Units.val_neg, ← cons_zero, ← cons_zero]
-    grind [countP_cons, countP_zero]
+  · rw [InfinitePlace.mk_conjugate_eq σ, cmSign_star, Units.val_neg]
+    let a : ℤ := (z : ℤ) - 1 - cmSign σ * c (InfinitePlace.mk σ)
+    let b : ℤ := (z : ℤ) - 1 - (-cmSign σ : ℤ) * c (InfinitePlace.mk σ)
+    have h_sum : 0 ≤ a + b := by
+      have hz' : 1 ≤ (z : ℤ) := by exact_mod_cast hz
+      dsimp [a, b]
+      linarith
+    simpa only [map_singleton, card_singleton] using
+      countP_neg_map_add_le_card ({()} : Multiset Unit) (fun _ ↦ a) (fun _ ↦ b) (fun _ _ ↦ h_sum)
 
 end New.Selmer

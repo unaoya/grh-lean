@@ -2,7 +2,7 @@ module
 
 public import New.PoincareMap.Abstract.SieveSystem
 public import New.PoincareMap.RealPlace.Orthonormality
-public import New.PoincareMap.LocalDensities.RealPlace.RealPlaceGauge
+public import New.PoincareMap.LocalDensities.RealPlace.DualLengths
 public import New.PoincareMap.LocalDensities.Places.Shells
 
 /-!
@@ -320,34 +320,36 @@ lemma floorForm_eq_zero_of_lt (hF : IsCutBessel F rep ρ s b F₀ f) (hj : j ≤
 /-! ### Deep vectors and dyadic shells -/
 
 open scoped Classical in
-/-- The indices at or above floor `j` whose depth reaches the squared threshold. -/
-noncomputable def realDepthIndices (j : ℕ) (T : ℝ) (y z : 𝔰.G₁) : Finset (Fin 𝔰.ϱ) :=
-  univ.filter fun a ↦ j ≤ a.val ∧ T ^ 2 ≤ realDepth a y z
+/-- The indices at or above floor `j` whose infimum of squared dual lengths is at least `T²`.
+The name `realDepthIndices` referred to the depth test at each index. -/
+noncomputable def dualNormLowerBoundIndices (j : ℕ) (T : ℝ) (y z : 𝔰.G₁) : Finset (Fin 𝔰.ϱ) :=
+  univ.filter fun a ↦ j ≤ a.val ∧ T ^ 2 ≤ infDualInducedNormSqSum a y z
 
-/-- The least index at or above floor `j` whose depth reaches the squared threshold. -/
-noncomputable def realDepthIndex {j : ℕ} {T : ℝ} {y z : 𝔰.G₁}
-    (h : (realDepthIndices j T y z).Nonempty) : Fin 𝔰.ϱ :=
-  (realDepthIndices j T y z).min' h
+/-- The least index at or above floor `j` whose infimum of squared dual lengths is at least `T²`.
+The name `realDepthIndex` referred to the first index passing the depth test. -/
+noncomputable def firstDualNormLowerBoundIndex {j : ℕ} {T : ℝ} {y z : 𝔰.G₁}
+    (h : (dualNormLowerBoundIndices j T y z).Nonempty) : Fin 𝔰.ϱ :=
+  (dualNormLowerBoundIndices j T y z).min' h
 
 /-- The index from the finite search satisfies both conditions of the search. -/
-lemma realDepthIndex_spec {j : ℕ} {T : ℝ} {y z : 𝔰.G₁}
-    (h : (realDepthIndices j T y z).Nonempty) :
-    j ≤ (realDepthIndex h).val ∧ T ^ 2 ≤ realDepth (realDepthIndex h) y z := by
-  simpa [realDepthIndices, realDepthIndex] using Finset.min'_mem (realDepthIndices j T y z) h
+lemma firstDualNormLowerBoundIndex_spec {j : ℕ} {T : ℝ} {y z : 𝔰.G₁}
+    (h : (dualNormLowerBoundIndices j T y z).Nonempty) :
+    j ≤ (firstDualNormLowerBoundIndex h).val ∧ T ^ 2 ≤ infDualInducedNormSqSum (firstDualNormLowerBoundIndex h) y z := by
+  simpa [dualNormLowerBoundIndices, firstDualNormLowerBoundIndex] using Finset.min'_mem (dualNormLowerBoundIndices j T y z) h
 
 /-- Let `F` be a cut Bessel function, `p`, `q` heads of length `j ≤ ϱ` for the gauge of size
 `L ≥ ρ`, and `x` not in the position ball at a scale `T ≥ L ^ (11 n)`. Suppose `⟪F y, F (y x)⟫ ≠ 0`
 and that `w_p⁻¹ y` and `w_q⁻¹ y x` are near at `j`, for the Weyl elements `weylElem j`. Then some
-e_a, `a ≥ j`, has `realDepth` at least `T ^ 2`: the infimum of the sum of the squared lengths at `y`
+e_a, `a ≥ j`, has `infDualInducedNormSqSum` at least `T ^ 2`: the infimum of the sum of the squared lengths at `y`
 and at `y x`, modulo the e_b with `b < a`, of the vectors ζ orthogonal to these e_b with h(e_a,
 ζ) = 1. -/
-lemma realDepthIndices_nonempty (hF : IsCutBessel F rep ρ s b F₀ f) (hj : j ≤ 𝔰.ϱ) {hL : ρ ≤ L}
+lemma dualNormLowerBoundIndices_nonempty (hF : IsCutBessel F rep ρ s b F₀ f) (hj : j ≤ 𝔰.ϱ) {hL : ρ ≤ L}
     (hp : (hF.gauge hL).IsHead j p) (hq : (hF.gauge hL).IsHead j q) {T : ℝ}
     (hT : L ^ (11 * 𝔰.n) ≤ T) {x y : 𝔰.G₁} (hx : x ∉ positionBall 𝔰 T)
     (hy : inner ℂ (F y) (F (y * x)) ≠ 0)
     (near_p : hF.complexData.IsNear j ((FloorGroups.weylElem j p)⁻¹ * y))
     (near_q : hF.complexData.IsNear j ((FloorGroups.weylElem j q)⁻¹ * (y * x))) :
-    (realDepthIndices j T y (y * x)).Nonempty := by
+    (dualNormLowerBoundIndices j T y (y * x)).Nonempty := by
   -- Otherwise `T⁻¹` lies in each of the discs 𝔡_a = `stableProducts a y x`, `a ≥ j`, and
   -- `hasMatrixSize_sub_one_of_stableProducts`, in the gauge of size `T`, puts `x` in the position
   -- ball.
@@ -358,9 +360,9 @@ lemma realDepthIndices_nonempty (hF : IsCutBessel F rep ρ s b F₀ f) (hj : j �
   have T_pos : 0 < T := by linarith
   let Γ : Gauge hF.complexData := hF.gauge (hL.trans L_le)
   by_contra h_empty
-  have h_shallow (a : Fin 𝔰.ϱ) (ha : j ≤ a) : realDepth a y (y * x) < T ^ 2 := by
+  have h_shallow (a : Fin 𝔰.ϱ) (ha : j ≤ a) : infDualInducedNormSqSum a y (y * x) < T ^ 2 := by
     refine lt_of_not_ge fun h_depth ↦ h_empty ⟨a, ?_⟩
-    simp [realDepthIndices, ha, h_depth]
+    simp [dualNormLowerBoundIndices, ha, h_depth]
   obtain ⟨u, hu, u_box⟩ := h_cut.exists_mul_mem_box (x := y) fun h ↦ hy (by simp [h])
   obtain ⟨v, hv, v_box⟩ := h_cut.exists_mul_mem_box (x := y * x) fun h ↦ hy (by simp [h])
   have h_level : ↑hF.complexData.levelUnit⁻¹ ∈ (hF.gauge hL).ofSize 1 := by
@@ -386,25 +388,25 @@ lemma realDepthIndices_nonempty (hF : IsCutBessel F rep ρ s b F₀ f) (hj : j �
 `w_q⁻¹ y x` are near at `j`. If `x` is not in `positionBall` at a scale `T ≥ L ^ (11 n)` and
 `T⁻¹ ≤ τ / 2`, then every active point has a vector e_a, `a ≥ j`, whose depth, the inverse area of
 the disc `stableProducts a`, is at least `τ⁻²`. -/
-lemma hasDeepVector_of_notMem (hF : IsCutBessel F rep ρ s b F₀ f) (hj : j ≤ 𝔰.ϱ) {hL : ρ ≤ L}
+lemma hasInverseVolumeLowerBound_of_notMem (hF : IsCutBessel F rep ρ s b F₀ f) (hj : j ≤ 𝔰.ϱ) {hL : ρ ≤ L}
     (hp : (hF.gauge hL).IsHead j p) (hq : (hF.gauge hL).IsHead j q) {T τ : ℝ}
     (hT : L ^ (11 * 𝔰.n) ≤ T) (hτ : T⁻¹ ≤ τ / 2) {x : 𝔰.G₁} (hx : x ∉ positionBall 𝔰 T) :
-    hF.complexData.HasDeepVector j p q F x (.ofReal τ ^ 2)⁻¹ := by
+    hF.complexData.HasInverseVolumeLowerBound j p q F x (.ofReal τ ^ 2)⁻¹ := by
   rintro y ⟨hy, near_p, near_q⟩
-  have h_indices := hF.realDepthIndices_nonempty hj hp hq hT hx hy near_p near_q
-  let a := realDepthIndex h_indices
-  obtain ⟨ha, h_depth⟩ : j ≤ a.val ∧ T ^ 2 ≤ realDepth a y (y * x) :=
-    realDepthIndex_spec h_indices
+  have h_indices := hF.dualNormLowerBoundIndices_nonempty hj hp hq hT hx hy near_p near_q
+  let a := firstDualNormLowerBoundIndex h_indices
+  obtain ⟨ha, h_depth⟩ : j ≤ a.val ∧ T ^ 2 ≤ infDualInducedNormSqSum a y (y * x) :=
+    firstDualNormLowerBoundIndex_spec h_indices
   have T_pos : 0 < T := (pow_pos (by linarith [hF.four_le]) _).trans_le hT
   have τ_pos : 0 < τ := by linarith [inv_pos.2 T_pos]
-  have h_le : (τ ^ 2)⁻¹ ≤ realDepth a y (y * x) / π :=
+  have h_le : (τ ^ 2)⁻¹ ≤ infDualInducedNormSqSum a y (y * x) / π :=
     calc (τ ^ 2)⁻¹ ≤ ((2 * T⁻¹) ^ 2)⁻¹ := by
           gcongr
           linarith
       _ = T ^ 2 / 4 := by field
-      _ ≤ realDepth a y (y * x) / π := div_le_div₀ realDepth_nonneg h_depth pi_pos pi_le_four
+      _ ≤ infDualInducedNormSqSum a y (y * x) / π := div_le_div₀ infDualInducedNormSqSum_nonneg h_depth pi_pos pi_le_four
   refine ⟨a, ha, ?_⟩
-  grw [hF.depth_eq, ← h_le, ← ofReal_pow τ_pos.le, ofReal_inv_of_pos (by positivity)]
+  grw [hF.invStableProductVolume_eq, ← h_le, ← ofReal_pow τ_pos.le, ofReal_inv_of_pos (by positivity)]
 
 /-- Let `F` be a cut Bessel function of box radius `ρ` and `j ≤ ϱ`. For every `g`, the set of `σ`
 with `σ g` near at `j + 1` (`New.Floors.PlaceData.IsNear`) has measure at most
@@ -498,7 +500,7 @@ lemma isShell_dyadicShell [Nonempty I]
     gcongr
     exact two_le_L.trans (le_self_pow₀ one_le_L (by lia))
   have pow_le : L ^ (11 * 𝔰.n) ≤ T := (pow_le_pow_right₀ one_le_L (by lia)).trans h_scale
-  simpa only [ofReal_coe_nnreal] using hF.hasDeepVector_of_notMem hj hp hq pow_le h_radius h_far
+  simpa only [ofReal_coe_nnreal] using hF.hasInverseVolumeLowerBound_of_notMem hj hp hq pow_le h_radius h_far
 
 /-! ### Summation over the shells -/
 
@@ -594,14 +596,14 @@ lemma formConst_mul_setLIntegral_compl_positionBall_le [Nonempty I]
     rw [mul_inv, div_eq_mul_inv]
     gcongr
     exact two_le_L.trans (le_self_pow₀ one_le_L (by lia))
-  have h_deep : hF.complexData.HasDeepVector j p q F x (.ofReal t⁻¹ ^ 2)⁻¹ :=
-    hF.hasDeepVector_of_notMem hj hp hq (le_mul_of_one_le_left (by positivity) ht) h_radius hx
+  have h_deep : hF.complexData.HasInverseVolumeLowerBound j p q F x (.ofReal t⁻¹ ^ 2)⁻¹ :=
+    hF.hasInverseVolumeLowerBound_of_notMem hj hp hq (le_mul_of_one_le_left (by positivity) ht) h_radius hx
   have ρ_pos : 0 < ρ := by linarith [hF.four_le]
   let V : ℝ := (π * ρ ^ 24) ^ 𝔰.k * ρ ^ (9999 * 𝔰.n)
   rw [Set.indicator_of_mem hx]
   calc hF.complexData.formMajorant j p q F x ^ 2
       ≤ (.ofReal t⁻¹ ^ 2) ^ s * .ofReal V ^ 2 * (hF.gauge hL).weightedSquareProduct j p q F x := by
-        simpa only [hF.volumeExponent_eq] using (hF.gauge hL).formMajorant_sq_le_of_hasDeepVector
+        simpa only [hF.volumeExponent_eq] using (hF.gauge hL).formMajorant_sq_le_of_hasInverseVolumeLowerBound
           hF.isCut_complexData hj hp ⟨⟩ (hF.floorMassLe hj) hF.one_le_massBound h_deep
     _ = .ofReal (V / t ^ s) ^ 2 * (hF.gauge hL).weightedSquareProduct j p q F x := by
         rw [div_eq_mul_inv, ← inv_pow, ofReal_mul (q := t⁻¹ ^ s) (by positivity),

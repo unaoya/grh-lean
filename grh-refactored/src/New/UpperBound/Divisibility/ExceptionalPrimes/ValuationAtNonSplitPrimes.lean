@@ -58,7 +58,7 @@ See `New.UpperBound.Divisibility.LevelPrime.ValuationAtLevel` for related work.
 
 namespace New.Data
 
-variable {P : Parameters} {D : Data P} {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
+variable {P : Parameters} {D : Data P} {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ} {bound : ℝ}
   {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] {Λ : Finset (FinPlace D.E)}
 
 open Fact Finset Real Polynomial SiegelWeil Gf Parameters Kernel
@@ -183,7 +183,7 @@ with `newDatum = t (D.translateDatum x j)`.
   multiplies `p`-adic gauges by at most `p ^ β` (`Kernel.raises`), where `β` is the sum of `∑ l ∈ L,
   (D.transferExponent p - heckeScalingExponent l)`, `∑ l ∈ Λ, heckeScalingExponent l` and
   `neighborLiftGaugeExponent Λ j`. -/
-lemma IsWeakChainDatum.datumTransferProduct_spec (H : IsWeakChainDatum ϑ Ψ)
+lemma IsWeakChainDatum.datumTransferProduct_spec (H : IsWeakChainDatum ϑ Ψ bound)
     {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] (hQ : p.Coprime ϑ.normQ)
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) (j : ℕ) {L : List Λ} (hL : L.Nodup) :
     let t := hΛ.datumTransferProduct ϑ j L
@@ -293,7 +293,7 @@ let `v` be an integral source form. Apply to `Y ^ m v` the combination `Ψ` of t
 `m = D.m` theta lifts with data `D.translateDatum x`, and restrict to the space indexed by `D.Y m`.
 Its gauge at the base point `1` is everywhere at most `p ^ c` (`GaugeLe`), where `c` is the sum over
 `j < m` of `#Λ * D.transferExponent p + neighborLiftGaugeExponent Λ j`. -/
-theorem IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow (H : IsWeakChainDatum ϑ Ψ)
+theorem IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow (H : IsWeakChainDatum ϑ Ψ bound)
     {p : ℕ} [hp : Fact p.Prime] [PadicPlace p] (hQ : p.Coprime ϑ.normQ)
     {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) {v : D.SourceForm}
     (hv : v ∈ D.IntegralSourceForm) :

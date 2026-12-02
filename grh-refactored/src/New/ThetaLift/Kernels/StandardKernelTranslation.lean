@@ -5,7 +5,7 @@ public import Lib.Weil.DualPair.KernelLaws
 public import Lib.GLn.SchurModule.SchurNorm
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists -- shake: keep
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
-public import New.YoungDiagram.DeterminantProducts.Substitutions
+public import New.YoungDiagram.General.DeterminantProducts.Substitutions
 
 /-! # Rational translation of the theta kernel on a standard space -/
 
