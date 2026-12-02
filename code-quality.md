@@ -324,12 +324,21 @@ naming・pr-review・doc の各手引きと、simp の解説）、(B) は手引�
 
 - **`Lib` は `New` を読み込まない。** 二段めのフォルダは、互いに読み合わない（一段めの主題どうしは、
   読み合ってよい）（利用者）。
-- **向かう先の並び（2026-12-03、人が決めた。名前は仮）。** `Lib` と `New` は、将来、区別しない。
+- **向かう先の並び（2026-12-03、人が決めた。層と主題の名前も、この形で人が了承した）。** `Lib` と `New` は、将来、区別しない。
   第一階層は層、その下に主題。層の順（下から）：土台 `Foundations` → 数論 `NumberTheory` →
   群と表現 `Representations` → 保型形式とテータの一般論 `AutomorphicTheory` → ガロア表現の理論
   `GaloisRepresentations` → 鍵になる定理 `KeyTheorems`（交換、ポアンカレ写像、ヘッケの余長、良いひねり。
   この証明のために示した、D を使わない定理）→ この証明の状況 `LiftTower`（塔の添字・レベル・指標／
   塔の上の形式と持ち上げ）→ 主な証明 `MainProof`。D を使うのは、最後の二つの層だけ。
+  主題の名前：`Foundations/{PowerSeries, LinearAlgebra, Analysis}`、
+  `NumberTheory/{NumberFields, ClassField, CyclotomicTower, ProductFormula}`、
+  `Representations/{FiniteGL, SchurModule, DiscreteSeries, UnitaryGroups}`、
+  `AutomorphicTheory/{AutomorphicForm, Weil, ThetaFunction, ThetaLift}`、
+  `GaloisRepresentations/{PadicHodge, Existence, Compatibility, Selmer}`、
+  `KeyTheorems/{Exchange, PoincareMap, HeckeColength, GoodTwists}`、
+  `LiftTower/{Indices, Lifts}`、
+  `MainProof/{UpperBound, LowerBound, PrimeSums, MainInequality, Endgame}`。
+  **名前空間 `New.` は、無くす**（人が決めた。何に替えるか、いつ行うかは、これから決める）。
   「ガロア表現の理論」は、`Lib` のガロアの部分の全部（既知の側）。「鍵になる定理」の良いひねりは、
   `New/GoodTwists` の全部（人が決めた。依存のデータで、層の順が成り立つことを確かめた：
   ガロア表現の理論は鍵の定理を使わず、鍵の定理の四つは、補題 2 つを下ろせば互いに独立）。
