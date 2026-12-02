@@ -1113,6 +1113,41 @@ code-quality.md の 7.3.1（仮定の数から、結論の数を出す）の適�
 - `Data` の定義（欄）は変えない。外から使われる宣言の主張は変えない。五つの主定理と Statements は不変。
 - 関連：レーン C の保留の案（`Data.weight` を定義にする）は、別の判断（`Data` の定義が変わる）なので、ここには入れない。
 
+### 候補 119：下界（LowerBound）の整理：使わない版を消す、主題ごとに分け直す、基礎の側へ移す、丸めを外す（2026-12-02。人が決めた。調査は `study/notes/findings-lowerbound-structure.md`。レーン D）
+
+上界でやった整理（候補 90〜116）を、定理 C の側に行う。四つの段。順に、一段ずつ検査を通す。
+
+**段 1：使わない版を消す。**
+- 主不等式が使うのは、符号つきの形 `integral_forms_long_of_signedIndexAtLe` だけ。もとの形 `integral_forms_long` と、それだけが通る `TwistedLattice.IndexLe`・`covolume_add_index_nonneg`・`heightLe_pow_mul_det_gram`・`norm_pow_mul_det_gram_le`・`eliminationMatrix` の類を消す（上界の正規化版＝候補 115 が `IndexLe` を使っているので、115 の後）。
+- 二つの積公式の補題（`TwistedLattice.lean` の 639–670 と 674–729。同じ証明を二度書いている）を、一つにする。
+- 「定理 C」は、符号つきの形を指すことにする。ファイルの冒頭の注釈、案内（GUIDE・INDEX）も合わせる。消した形は、docstring に一言残す（code-quality.md 7.5）。
+
+**段 2：不等式を丸めない形に（code-quality.md 7.3.1）。**
+- 丸めている所（調査の 6.2 節の表）：`heightLe_liftDeterminant_ratio`（丸める前は d(3A + r·budget + 10 m x₁ + k(6·budget − dir))）、`heightLe_inv_ratio`（6·budget）、`heightLe_chainDeterminant_one_div`（d b ← d·C(m,2)·t·x₁）、`h_scalar`（b ← 2 m² t x₁）、`mul_completion_cost_le`（d b）、構造体 `IsAuxiliaryForm` の欄の exp(2 x₁² b²)（← exp(x^99 + x^202 b²)）。
+- 定理 C を、出どころごとの名前の付いた量で述べる（積公式の補題 `covolume_add_index_nonneg_of_signedIndexAtLe` は、もう仮定の数から結論の数を出す形）。丸めるのは `star_inequality` の中で一度だけ。`IsAuxiliaryForm` の定数は、引数に出す。
+- `HasAbsUpToNormPower` と `normDivExponent`：存在に隠れた指数 k を、後で対数から復元している（7.3 の「細工」に当たる）。k を述語の引数に出して、そのまま運ぶ。
+
+**段 3：主題ごとに分け直す。** 調査は、依存から 10 のまとまりを出した（K1 組み立て、K2 鎖の行列式、K3 交換の正方形、K4 格子の道、K5 ひねりの関数、K6 補助の保型形式、K7 持ち上げ一本の費用、K8 比較作用素、K9 偽の持ち上げ、K10 ヘッケ値の比。表は `study/tools/lowerbound-clusters.json`、道具は `study/tools/cluster_deps.py`）。
+- `Chain/` を三つ（K2、K4、K5）に分ける。
+- `LongForms` の中間の 4 定理を、それぞれの主題へ（`exists_span_isAuxiliaryForm_eq_top` → K6、`exists_hasSmallRatios_heightLe_liftDeterminant_div` → K7、`exists_chainDeterminant_one_div_eq`・`heightLe_chainDeterminant_one_div` → K2）。
+- `ComparisonOperator/PeriodsOfFalseLifts` → 偽の持ち上げのフォルダへ。
+- `LowerBound/Exchange` は、外の `New/Exchange` と名前が重なる。主題（交換の正方形）で名前を付け直す。
+- 一ファイルのフォルダ（ComparisonHeights、Multiplicities、TwistRatios、Twist/TargetLatticeVolume）を、主題のフォルダへ。
+- `HeckeRatioHeightBounds`（1,215 行）を、局所の部分と、高さを組む部分に分ける。
+- **進め方**：調査は、K3・K4・K6・K8・K9 を冒頭の注釈までしか読んでいない。まず、レーン D に、まとまりの切り方とファイルの配置の案（表）を出してもらい、文書の側と人が見てから、動かす。
+
+**段 4：主題が下界でないものを、より基礎のまとまりへ移す。**（Lib へは移さない。）
+- `lowerChainAtLevel_injective`（下の列の持ち上げの単射性）→ ThetaLift。
+- 高さの一般の補題（`HasSmallRatios.heightLe_inv_rpow_mul_prod`、`IsRegularFamily.heightLe_of_eq_zpow_mul` の、`Data` によらない部分）→ `Lattice/Heights`。
+- `Rows.block_mem_stdLevel`・`Rows.map_stdLevel_block` → `stdLevel` の隣。
+- `TwistRatios` → GoodTwists か `Lattice/Heights`（主張で決める）。
+- `HasAbsUpToNormPower` は、ひねりの型によらない → 一般の形で、基礎の側へ。
+- ほかにも、主張が下界に固有でないものは、段 3 の案の中で挙げてもらう（上界で、シーソーの一般論を ThetaLift・Lattice へ出したのと同じ）。移し先がほかの定理からも使われる所なので、移す前に、移し先の持ち主のレーンと監視に知らせる。
+
+**名前と文字**（段 3 のついでに。code-quality.md 7.5）：同じものの二つの名前（`TwistedLattice.volume` と `chainDeterminant`、`lRatioProd` と `CriticalPair.ratio` の積）、文字 `p` が組を指す所（素数は `p`）、使い道から付けた名前（`integral_forms_long`、`IsAuxiliaryForm`、`turnRatio`、`HasSmallRatios` など）。GoodTwists の素数の文字 `ℓ`・`κ` は、レーン A に。
+
+条件：五つの主定理と Statements は不変。`star_inequality` の主張も不変。外から使われる宣言の主張を変える時は、署名を先に報告。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
