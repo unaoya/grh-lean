@@ -1133,3 +1133,7 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 ## 2026-12-02 の追記：候補 115（c_B を掛けた正規化版の一式を消す。監視の相談に返事した。人の方針は「基本は消す」）
 
 印 snap-20261202-5 で、主不等式が `projectedPoincare` と符号つきの指数だけを使うようになり、`invGainFactor`・`normalizedPoincare`・正規化版の定理 A(a)・A(b) は、互いに引き合うだけになった。文書の側の意見：消してよい。定理 A は `span_setOf_normSqAt_projectedPoincare_le_eq_top` と `signedIndexAtLe_projectedPoincare`（と局所の補題）で述べる。c_B は解釈に残す。詳しくは refactor-handoff.md の候補 115。
+
+## 2026-12-02 の追記：候補 116（制限と合成持ち上げの誤差を、部品ごとの量のままに。依頼した）
+
+候補 111 の続き。定理 A(a) の右辺に残る fa(log b)³ は、余りの箱、上の列の数え上げ、制限、数の計算、の四つの誤差をまとめて丸めた数。人の方針：外せるなら外す。どこから出た誤差か分かるように、部品ごとに持ち、まとめるのは最後（主不等式の中）。形は、出どころごとの名前の付いた量（`rowSizeSlack` と同じやり方）。割り切れ方の側の `allowedLoss` は、まず内訳の報告だけ。詳しくは refactor-handoff.md の候補 116。

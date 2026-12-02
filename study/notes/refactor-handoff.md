@@ -1081,6 +1081,16 @@ theorem indexAtLe_normalizedPoincare (ι : PrimePadicIso) (t : Finset D.chosenGL
 - **文書の側**：theoremA.tex は、定理 A を `projectedPoincare` についての主張（c_B を掛ける前、符号つきの指数）で述べる形に移す。c_B は、「解釈」に言葉と式で残す（Lean の宣言としては引かない）。だから、互換用に残してもらう必要は無い。
 - 検査：五定理の型と Statements は不変のはず。`Main.lean`・`Statements.lean` が四つを引いていないことは、監視が確かめた。
 
+### 候補 116：制限と合成持ち上げの誤差を、部品ごとの量のままに（2026-12-02。人の方針「外せるなら外す。どこから出た誤差か分かるように。まとめるのは最後」。候補 111 の続き）
+
+定理 A(a) の右辺の `errorUnit`（fa(log b)³）は、上の列の持ち上げから制限までの誤差を、全部まとめて丸めた数。源のしきい値 B、類の定数 `projectedPoincareClassFactor`、余りの箱 `rowSizeSlack` は、もう丸める前の形なので、残りも同じ方針にする。
+
+- **対象**：`weylNormSq_restrictToY_le`（x^70）、`weylNormSq_restrictedChain_le`・`weylNormSq_compositeLift_le`（`errorUnit`）、それを使う `normSqAt_projectedPoincare_le`・`span_setOf_normSqAt_projectedPoincare_le_eq_top`（`errorUnit + B`）。
+- **形**：誤差を、出どころごとの、名前の付いた量にする（`rowSizeSlack` と同じやり方：定義を式で書き、「errorUnit の何分の一以下」は別の補題）。出どころは四つ：(1) 余りの箱 `rowSizeSlack`、(2) 上の列の数え上げ（類の数の積、係数の和、行列一つの定数。いまは 2(m x^30 + x^60 + m x^50)。できれば `sqrt_weylNormSq_chainCombination_le`・`jetMapConjugateExponent` の量のまま）、(3) 制限（x^70 の中身と、½ f m Δ log N）、(4) 数の計算（`chainSize_sub_le` の 32 f a log b）。主張の右辺は、main − m·rem + 2Σgain_p log p + B +（四つの量の和）+ log(類の定数)。
+- **丸める所**：主不等式の中の一か所（`h_round` の所）だけ。丸めた形の系（`…_of_errorUnit`）は、主不等式が使わなければ置かない。
+- **割り切れ方の側**も、同じ目で見る：`allowedLoss`（2·loss_p、N では 2mfb）は、例外の素数の余長、衝突、p = N の比較、の合計を丸めたものに見える。こちらは、まず何の合計かを報告してもらう（主張は変えない）。
+- 主張が長くなる所は、量に名前を付けて短くする。五つの主定理と Statements は変えない。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
