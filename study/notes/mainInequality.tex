@@ -3225,6 +3225,27 @@ $\det(\mathrm{pr}\,U_{\xi_\iota^j})/\det(\mathrm{pr}\,U_1)$ & $\det(\mathrm{pr}\
 \item \textbf{定義の案への意味。}局所の述語を切り出す時、「$p$ の上のすべての $\iota$ で」を、ひとまとまりに保つ必要がある。$\iota$ 一つずつにばらすと、代数性が出なくなる。上の 4（$h_p$ は $p$ の上の $\iota$ に共通）と、同じことの別の面である。
 \end{itemize}
 
+\paragraph{案：ひねりを一つ決めれば、指数は量になる（書き手の議論。Lean には無い）。}
+Lean で確かめたこと：(a) 「$\iota$ で整」は、点 $g$ ごとに、値が自由な格子 $g\cdot\mathcal{O}_\iota^{N}$ に入ること（ゲージ \lean{weylGauge} は、座標の $p$ 進絶対値の最大）。(b) $\mathcal{T}_\iota$ は、$p \nmid q_\xi$ のすべてのひねり $\xi$ についての共通部分 $\bigcap_\xi\Theta_\xi^{-1}(\Lambda_{\xi,\iota})$（\lean{TwistedLattice.integralVectors}。$\Lambda_{\xi,\iota}$ は、行き先の整な形式）。(c) 補題~\ref{lem:C-product} の証明は、$u\,y \in \mathcal{T}_\iota$ から、$\Theta_{\xi_\iota}(u\,y) \in \Lambda_{\xi_\iota,\iota}$ だけを取り出す。共通部分のうち、ひねり一つ分しか使わない。
+
+議論：$p$、$\iota$、ひねり $\xi$ を固定する。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{主張 B。}付値環 $\mathcal{O}$ の上で、$\mathcal{O}^N$ と、次元 $n$ の部分空間 $V$ の共通部分は、階数 $n$ の自由加群で、直和因子である。離散付値は要らない（商が、有限生成でねじれが無いので、自由。完全列が分裂する）。
+\item \textbf{主張 A。}$\Lambda_{\xi,\iota}$ は、階数が次元に等しい自由加群である（定値の空間の上の形式は、有限個の類の代表での値で決まり、整な形式は、「自由な格子と、不変な部分空間の共通部分」の直和。主張 B を使う）。
+\item \textbf{帰結。}$y = (y_1, \dots, y_n)$ が一次独立で、$\Theta_\xi$ が単射なら、$V_y = \langle\Theta_\xi(y)\rangle$ について $\Lambda_{\xi,\iota} \cap V_y$ は階数 $n$ の自由加群。その基底 $b$ で $\Theta_\xi(y) = g\,b$ と書くと、$u\,y$ が整であることは $u\,g \in M_n(\mathcal{O}_\iota)$ と同値で、$v_p(\iota\det u)$ の最小値は $-v_p(\iota\det g)$、$u = g^{-1}$ で実現される。
+\end{itemize}
+そこで
+\[
+  \mathrm{ind}_{\iota,\xi}(y) \;:=\; -\,v_p\bigl(\iota(\det g)\bigr)
+\]
+と置ける。$\Theta_\xi(y)$ の張る格子と、整な格子 $\Lambda_{\xi,\iota} \cap V_y$ の、符号つきの相対的な指数の対数で、基底によらない数である（値は $\mathbb{Q}$ の中）。ひねり一つについては、「符号つきの指数が $e$ 以下」は、ちょうど $\mathrm{ind}_{\iota,\xi}(y) \le e$ になる。定理 A(b) の結論は「$p \nmid q_\xi$ のすべての $\xi$ で $\mathrm{ind}_{\iota,\xi}(y) \le \#t\cdot\mathrm{colen}_p - n\,g_p$」（いまの結論は、すべての $\xi$ に共通の $u$ を与えるので、これより強い）、補題~\ref{lem:C-product} の仮定は「$\mathrm{ind}_{\iota,\xi_\iota}(y) \le e_p$（$\bar\iota$ でも）」になり、段 3 は
+\[
+  v_p\bigl(\iota\det\mathrm{Gram}(\Theta_\xi y)\bigr) \;\ge\; -\bigl(\mathrm{ind}_{\iota,\xi}(y) + \mathrm{ind}_{\bar\iota,\xi}(y)\bigr)
+\]
+という、量の間の不等式になる。すべて、$p$ ごと、$\iota$ ごとに独立である。
+
+妨げだったのは、$\mathcal{O}_\iota$ が離散付値環でないことではなく、$\mathcal{T}_\iota$ が無限個のひねりについての共通部分であること、と書き手は考える。確かめていないこと：主張 A の分解が、Lean にどの形であるか。$\Theta_\xi(y)$ が、行き先の空間の数体の上の構造について有理的か（有理的なら、$\mathrm{ind}$ は、$p$ 進体の整数環の上の普通の長さになる。目標の空間 $\mathcal{T}$ は不定値の $Y_0$ の上の形式で、明らかな代数的な構造は無い）。
+
 \paragraph{読み取れること（書き手の考え）。}高さの述語には、性質の違う二つのものが入っている。
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{局所の族の評価}（$H = 1$）：$|\iota(u_\iota)|_p \le p^{e_p}$ を、素数について足しただけのもの。指数と同じ型で、大域の内容は無い。
