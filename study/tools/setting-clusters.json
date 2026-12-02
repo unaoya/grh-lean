@@ -1,0 +1,6 @@
+{
+ "S1 パラメータと体の塔（P、E = K(ζ)、Φ の群）": ["New.Setting.FieldTower","New.Setting.FieldsAndPlaces"],
+ "S2 CM 曲線の定数（P）": ["New.Setting.CMConstants"],
+ "S3 データ D の定義と派生の数": ["New.Setting.AdmissibleData","New.Setting.LiftIndices","New.Setting.CyclotomicPlaceOrder"],
+ "S4 大きさの仕組み（HasLogBound）と尺度・階数の関係": ["New.Setting.Magnitudes","New.Setting.ScaleAndTowerBounds","New.Setting.ResidueCharacterOrder"]
+}

@@ -1,0 +1,13 @@
+{
+ "N1 一般の数論・代数（D も P も無し）": ["New.NumberTheory.Fields.FrequencySums", "New.NumberTheory.Fields.FrobeniusCycles", "New.NumberTheory.Fields.IntegralVectorCounts", "New.NumberTheory.Fields.PadicPlaces", "New.NumberTheory.Polynomials", "New.NumberTheory.Size.ValuationRingRowOperations", "New.NumberTheory.Size.FactorialValuation", "New.NumberTheory.LValues.TwistRatio.HeckeValueNormRatios", "New.NumberTheory.LValues.TwistRatio.ModulusNormPowers", "New.NumberTheory.Twist.SpaceCharacters"],
+ "N2 体 E の算術（P だけ：差積、素数の分解、完全分解する素数）": ["New.NumberTheory.Fields.CyclotomicDifferent", "New.NumberTheory.Fields.PrimeDecomposition", "New.NumberTheory.Fields.SplitPrimePlaces", "New.NumberTheory.Fields.InfinitePlacePermutation", "New.NumberTheory.Fields.PrimePartners", "New.NumberTheory.Fields.ModulusCardinality"],
+ "N3 ヴェイユのデータと s₀（P）": ["New.NumberTheory.Fields.WeilData"],
+ "N4 D の存在": ["New.NumberTheory.Fields.DataExistence"],
+ "N5 D の大きさの表": ["New.NumberTheory.Fields.FieldSizes"],
+ "N6 レベル M：選んだ素点と剰余指標": ["New.NumberTheory.Fields.ChosenPlaces", "New.NumberTheory.Fields.ChosenIdeles", "New.NumberTheory.Fields.LevelPrimeCharacters", "New.NumberTheory.Fields.LevelPrimePlaces"],
+ "N7 レベル N：分裂したレベルと行列": ["New.NumberTheory.Fields.SplitLevel"],
+ "N8 持ち上げの重さ・指標・ひねり・臨界の組と L 値の比": ["New.NumberTheory.Fields.LiftWeightsLevelsAndTwists", "New.NumberTheory.Fields.CriticalPairs", "New.NumberTheory.Twist.TrivialTwist", "New.NumberTheory.LValues.TwistRatio.LValueRatios", "New.NumberTheory.LValues.TwistRatio.CriticalPairRatio"],
+ "N9 印を付けた素点と例外的な素数": ["New.NumberTheory.Fields.MarkedPlaces", "New.NumberTheory.Size.ExceptionalPrimeBounds"],
+ "N10 素数の和・主の量・余り・損失（主不等式の量）": ["New.NumberTheory.PrimeSums", "New.NumberTheory.Size.PrimeSumRemainder", "New.NumberTheory.Size.PrimeSumBounds", "New.NumberTheory.Size.LocalPrimeSums", "New.NumberTheory.Size.PrimeLossBounds", "New.NumberTheory.Size.NearPairs"],
+ "N11 零点と素数定理（R_q）": ["New.NumberTheory.Zeros"]
+}
