@@ -1092,6 +1092,27 @@ theorem indexAtLe_normalizedPoincare (ι : PrimePadicIso) (t : Finset D.chosenGL
 - 主張が長くなる所は、量に名前を付けて短くする。五つの主定理と Statements は変えない。
 - 2026-12-02 の追記（人の方針。code-quality.md の 7.3.1 に書いた）：不等式の評価は、全体に、丸めない方向にする。外からの定数を入れず、「仮定の数から結論の数を出す」形にできる所は、そうする。この候補の対象の外でも、書き換えで触る評価は、同じ方針で。
 
+### 候補 117：上界の評価を「一般の定理（仮定を明示）＋ D から仮定を確かめる補題」に分ける（2026-12-02。人が決めた。D への依存の調査 `study/notes/findings-data-dependence.md` から。候補 116 と同じ所に触るので、一緒に）
+
+code-quality.md の 7.3.1（仮定の数から、結論の数を出す）の適用。手本は、もうその形になっている `FrobeniusCycle.elementary_divisors`＋`isLargeDegree_of_le_card`、`New.span_isShort_eq_top`＋`Data.span_isShort_eq_top`、`sqrt_weylNormSq_chainCombination_le`＋`weylNormSq_chainCombination_le`。
+
+1. **類の数の評価**（`card_stdClasses_le_exp_mul_log`、`card_stdClasses_le_exp`。`AutomorphicForm/ClassNumberBounds`）。証明がすでに三段：一般の上界 c^(4fr²)·G^(2fr²) → x^29 に丸める（61・63 行）→ G = MN と x^30。一般の上界を、名前の付いた定理にする（要るのは、体、階数の上界、レベルだけ）。丸めた形は、その系。
+2. **弱い係数の条件の中の定数**（`IsWeakChainDatum` の、係数の和 ≤ exp(x^60)）。もとの上界は M^(3 f m n_m²) で、`IsChainDatum.isWeakChainDatum`（`ChainDatumExpansion` 452 行）で丸めている。`IsAdmissibleCoeffs` は上界を引数に取るので、`IsWeakChainDatum` も上界を引数にする（または、丸めない値にする）。サブゴール `weylNormSq_chainCombination_le` は、その引数のまま。
+3. **制限**（`weylNormSq_restrictToY_le`）。π π̄ = N となる π と、分岐の行列の倍率を仮定に取る、一般の補題にする。`IsBranchingMap` の定義の中の exp(x^70)（`tallColumnBoxBound_spec` の丸め）は、倍率を引数に出す。D の値を入れるのは、使う側。
+4. 1〜3 の後、`weylNormSq_restrictedChain_le`（120 行の丸め）は、候補 116 の形になる。
+- 触らないもの：割り切れ方の出口（`localSourceModule_spec`）は、素数の場合分けそのものが D の特殊な成分で決まるので、一般化の対象にしない。`chainCombination_eq_sum`（レベルの自由さを使う）は、本物の条件なので、そのまま。
+- 調査の数は依存のデータの上の見積もりで、Lean では試していない。書けない所があれば、そこで止めて知らせる。
+
+### 候補 118：階数の小さな関係を、尺度の条件から切り離す（2026-12-02。人が決めた。同じ調査から。基礎のレーン C の持ち場）
+
+`card (D.X j) = D.n j` のような、階数だけの事実が、尺度の五つの不等式の全部に依存している。理由：証明が `k_pos`（0 < k）などを `grind` の属性で暗に使い、それらを `nat_le_of_hasLogBound`（尺度の不等式の束を渡す）で出しているため。`0 < k` は r ≥ m で足り、`m = 2ϱ + 2` は m ≥ 2 で足りるのに、`ten_thousand_le_m` を通している。
+
+- 対象は、調査が挙げた 13 個の関係（`k_pos`、`k_even`、`m_eq_two_mul_varrho_add_two`、`r_add_one`、`hundred_mul_m_le_k`、`k_add_t_add_one_le_halfGap` など。一覧は `study/data/grh-snapshot/data-dependence.md` の「門」の節）。
+- やること：それぞれ、要る最小の仮定から出す（階数の間の関係だけで出るものは、尺度の条件を通さない）。本物の不等式（`100 m ≤ k` など、尺度から出るもの）は、そのまま、ただし「どの不等式から出るか」が分かる形で。
+- ねらい：ヤング図形の勘定など、階数の関係だけで足りる定理が、尺度の条件に依存して見えるのをやめる（見積もりで、71 定理。うち YoungDiagram 54）。
+- `Data` の定義（欄）は変えない。外から使われる宣言の主張は変えない。五つの主定理と Statements は不変。
+- 関連：レーン C の保留の案（`Data.weight` を定義にする）は、別の判断（`Data` の定義が変わる）なので、ここには入れない。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
