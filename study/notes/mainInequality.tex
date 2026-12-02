@@ -236,6 +236,8 @@ $\Phi_a$、$\Phi_b$ を、$a$ の素点、$b$ の素点の集合とすると
 
 \subsubsection{四種類の空間と、その符号}\label{sec:MI-m-spaces}
 
+\noindent\textbf{Lean のファイル}：\src{New/Setting/AdmissibleData.lean}、\src{New/Setting/LiftIndices.lean}、\src{New/YoungDiagram/LiftIndicesAndLabels.lean}、\src{New/YoungDiagram/Parameters.lean}、\src{New/AutomorphicForm/Spaces/GradedLiftSpaces.lean}、\src{New/ThetaLift/RowLiftData.lean}、\src{New/Setting/Magnitudes.lean}。
+
 出てくる空間は、どれも、CM 体 $E$ の上のエルミート空間である。符号は、基底のベクトルごとの $\pm1$（無限素点によらない）で与えられる。
 
 \begin{definition}[空間の添字と符号]\label{def:MI-spaces}
@@ -334,6 +336,14 @@ $R_j^{V}$ は、ラリスの公式の級数が定める作用素で、階数 $r$
 \]
 （$C_j \ne 0$ は $\psi$ によらない。$\Gamma_j$ は、$L$ 値の積）。$Z_j$ の比が、比較作用素の行列式の比と、$L$ 値の積の比に分かれる。もとになる性質は、$\langle u_\psi y', U_\psi u_\psi y\rangle = \tfrac{\Gamma_j(\psi)}{\Gamma_j(1)}\langle y', U^\circ y\rangle$（$U^\circ$ は、$\psi$ によらない正定値の作用素）。
 \end{enumerate}
+
+\textbf{(4) の補足：射影と、その分母。}持ち上げ $u_{j,\psi}$ の像を $\mathcal{Z}$（$V_j$ の上の形式の空間の中の、$d$ 次元の部分空間）、$\mathrm{pr}$ を、$\mathcal{Z}$ への直交射影（内積は、ペテルソン内積）とする。$\mathrm{pr}\,U_\psi$ は、$\mathcal{Z}$ の元に $U_\psi$ を当ててから、$\mathrm{pr}$ で $\mathcal{Z}$ に戻したもの（\lean{liftCompression}）。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{なぜ射影が出るか。}性質の式 $\langle u_\psi y', U_\psi u_\psi y\rangle = \cdots$ は、$U_\psi(u_\psi y)$ を、$\mathcal{Z}$ の元と内積している。$\mathcal{Z}$ の元との内積は、$\mathcal{Z}$ への射影にしかよらない。だから、行列式を取ると、$U_\psi$ そのものではなく、$\mathrm{pr}\,U_\psi$ の行列式が出る。
+\item \textbf{なぜ分母が問題か。}$U_\psi$ は、整な形式を、整な形式に移す。しかし、直交射影 $\mathrm{pr}$ は、複素数の上の内積で定めたもので、整な形式を移すと、$p$ の分母が出うる。だから、$\det(\mathrm{pr}\,U_\psi)$ が、$p$ 進で大きくなりうる。
+\item \textbf{良いひねりの条件 (ウ) の使われ方}（\lean{IsComparisonOperator.norm_padic_det_liftCompression_le}。注釈による）：$\mathcal{Z}$ の上の作用素 $\Lambda$ で、$|\iota(\det\Lambda)|_p \ge e^{-dr\beta}$、かつ、整で偽の持ち上げに直交する $y$ について $\Lambda(\mathrm{pr}\,y)$ が整、となるものがある。$U_\psi$ は、持ち上げを、偽の持ち上げに直交する整な形式に移すので、$\Lambda\,\mathrm{pr}\,U_\psi$ は、整な持ち上げを整な持ち上げに移し、$|\det(\Lambda\,\mathrm{pr}\,U_\psi)|_p \le 1$。したがって $|\det(\mathrm{pr}\,U_\psi)|_p \le e^{dr\beta}$。比較作用素の性質に、「偽の持ち上げに直交する形式に移す」が入っているのは、この仮定に合わせるためである。
+\item ガロア表現の側への言い換え（射影の分母は、セルマー群の長さで抑える。$L$ 値の比は、群環の元の値に等しい）は、定理 C の部の \ref{sec:C-bridge} に書く。
+\end{itemize}
 
 \textbf{比較作用素の作り。}$V_j$（定値、階数 $r + t$）を、$V'' \oplus V^{\circ}$ と分ける。$V''$ の添字は、$W_j$ の添字（$r$ 個）、詰め物（$3m$ 個）、定値の空間 $W^\flat$（$6m + 1$ 個）。$V^{\circ}$ は、残りの $t - 9m - 1$ 個。$U_\psi = n_{\mathrm{GL}}\cdot\mathrm{hk}^2\cdot\mathrm{glue}_\psi\circ\mathrm{glue}_\psi^*$（$\mathrm{glue}$ は、小さい空間の上の形式を、貼り合わせる写像）。
 \begin{itemize}[leftmargin=*,nosep]
@@ -3379,6 +3389,61 @@ $\vartheta$ が、悪い素点について補助的で、分岐が $\mathrm{ram}
 \end{itemize}
 \end{interpretation}
 \textbf{Lean の側。}良いひねりのまとまりの中を、データを取らない形にする依頼を出した（候補 122）。(a)、(c) の述語と定理を、「持ち上げ一つと、その周りの数と不等式」の構造体の上に書き直し、データへの当てはめは、下界の側で行う。出口は、$\mathrm{sel}$ と $\mathrm{ram}$ を分けたままの形（定理~\ref{thm:C-ribet}）で渡すのがよい。
+
+\subsubsection{二つの世界をつなぐ主張：$L$ 値の比と群環の元、射影の分母とセルマー群}\label{sec:C-bridge}
+
+\noindent\textbf{Lean のファイル}：\src{New/GoodTwists/Twisting/LValueSystems.lean}、\src{New/GoodTwists/Twisting/TwistingTheorem.lean}。
+
+良いひねりの条件は、保型形式の側の言葉（$L$ 値の比、射影の分母）で述べてある。証明は、それを、ガロア表現の側の言葉（群環の元の値、セルマー群の長さ）に直して行う。両方の言葉が、一つの主張に出てくる定理を、ここに並べる。主張と docstring は読んだ。証明は読んでいない。
+
+\begin{theorem}[$L$ 値の比は、群環の元の、指標での値である]\label{thm:C-bridge-L}
+\leanhead{\lean{exists_stickelbergerSystem_β_le_and_norm_eq}、\lean{CriticalPair.stickelbergerChar}}{New/GoodTwists/Twisting/LValueSystems.lean:350、New/GoodTwists/Twisting/LValueSystems.lean:59}
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$(\nu, z)$ を分岐した組、$\delta \in \{\pm1\}$、$w$ を、選んだ素点で $p$ の上にないもの、$g_0$ を、$w$ での馴分岐の惰性の生成元とする。このとき、$g_0$ についてのスティッケルベルガーの系 $Y$（定義~\ref{def:C-stickelberger}。群環の元 $\Theta_Q$ の族）があって
+\begin{enumerate}[label=(\arabic*),nosep]
+\item 系の数は $\beta_Y \le v\bigl(1(\Theta_\emptyset)\bigr) + 4\,v(\mathrm{N}w - 1)$。
+\item ひねり $\xi$ の導手 $Q$ が補助的で、$\psi$（$\xi^{-1}$ の $p$ 進のガロア指標）が $Q$ についての指標なら
+\[
+  \bigl|\psi(\Theta_Q)\bigr|_p \;=\; \bigl|1(\Theta_\emptyset)\bigr|_p\cdot\bigl|\iota\bigl(\varrho(\nu, z; \xi, \delta)\bigr)\bigr|_p^{\,i},\qquad i = \begin{cases}2 & (z = 1) \\ 1 & (z \ge 2)\end{cases}
+\]
+（$\varrho$ は、定義~\ref{def:C-lratio} の、$L$ 値の比）。
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}[不等式の形]\label{lem:C-bridge-Lineq}
+\leanhead{\lean{exists_stickelbergerSystem_ellVal_ratio_le}}{New/GoodTwists/Twisting/LValueSystems.lean:432}
+同じ設定で、スティッケルベルガーの系 $Y$ があって、上の $\xi$、$\psi$ と、すべての $c \ge 0$ について
+\[
+  v\bigl(\psi(\Theta_Q)\bigr) \le \beta_Y + c \quad\Longrightarrow\quad v\bigl(\iota(\varrho(\nu, z; \xi, \delta))\bigr) \le 4\,v(\mathrm{N}w - 1) + c .
+\]
+\end{lemma}
+
+\begin{lemma}[ひねりの定理の結論を、リベの方法の仮定の形に]\label{lem:C-bridge-sel}
+\leanhead{\lean{SelmerDatum.TwistedLengthLe.hasDivisibleSelmerLengthLe}}{New/GoodTwists/Twisting/TwistingTheorem.lean:191}
+$R$ を、$E$ のガロア群の $p$ 進表現、$T$ を、セルマーのデータ（定義~\ref{def:C-selmerdatum}）で、その表現が $\bar{\mathbb{Q}}_p$ の上で $R$ と共役、局所の条件がクリスタリンなものとする。$Q$ が補助的で、$\psi$ が $Q$ についての指標、十分大きいすべての係数の環で $\mathrm{len}\,\mathrm{Sel}_Q(T\psi) \le b$ なら、十分大きいすべての係数の環で、$\psi R$ の中の格子で、可除な係数のセルマー群の長さが $b$ 以下のものがある（持ち上げの生成元の条件 (5)。定義~\ref{def:C-liftgen}）。
+\end{lemma}
+
+\begin{interpretation}[対応の表と、形の違い]\label{int:C-bridge}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.24\linewidth}p{0.27\linewidth}p{0.25\linewidth}p{0.14\linewidth}@{}}
+\toprule
+保型形式の側 & ガロア表現の側 & つなぐ主張 & 形 \\
+\midrule
+$L$ 値の比 $\varrho$ の、$p$ 進の大きさ & 群環の元の値 $\psi(\Theta_Q)$ & 定理~\ref{thm:C-bridge-L} & 等式 \\
+持ち上げ全体への射影の分母 & ひねった主成分 $T\psi$ のセルマー群の長さ & 定理~\ref{thm:C-ribet}（リベの方法） & 片側の含意 \\
+主な組への射影の内積 & 同じ（階数 $1$ の場合） & 射影の分母の述語の、(ii) の条項（定義~\ref{def:C-denominatorLe}） & 片側の含意 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{ひねりは、一次元の表現である。}$\psi$ は、$U(1)$ の指標から $y \mapsto y/\bar{y}$ で来る、反円分的なガロア指標で、位数は $p$ の冪、新しい素点 $Q$ でだけ分岐する。主成分 $T$（階数 $r$ の $p$ 進表現の格子）に掛けて、$T\psi$ を作る。
+\item \textbf{$L$ 値の側は、等式である。}$L$ 値の比は、もともと、群環の元の、指標での値として計算できる量だからである。$\Theta_Q$ は、ひねった $L$ 値を、$\psi$ を動かしたときに一斉に与える（岩澤理論の型の対象）。
+\item \textbf{射影の側は、片側の含意である。}「セルマー群が短い $\Rightarrow$ 分母が小さい」だけで、逆は、Lean には無い（証明に要らない）。射影に $p^M$ の分母があるとは、持ち上げと、それ以外の固有形式の間に、$p^M$ を法とする合同があることで、合同が、$T\psi$ と円分指標の冪の間の、ねじれの拡大類を作る。それがセルマー群の元なので、$M$ は、セルマー群の長さ（と、局所の損などの誤差）以下になる。
+\item \textbf{流れ。}ひねりの定理（定理~\ref{thm:C-twistgeneral}）が、$v(\psi(\Theta_Q)) \le \beta + \varepsilon$ と $\mathrm{len}\,\mathrm{Sel}_Q(T\psi) \le \beta_T + \varepsilon$ を、同時に与える。前者は、補題~\ref{lem:C-bridge-Lineq} で、$L$ 値の比の条件になる。後者は、補題~\ref{lem:C-bridge-sel} と、リベの方法（定理~\ref{thm:C-ribet}）で、射影の分母の条件になる。
+\item \textbf{「ひねると良くなる」気持ち}（解釈。証明で確かめたものではない）。セルマー群の元は、すべての素点で、局所の条件を満たすコホモロジー類である。新しい素点 $P$ で分岐する指標を掛けると、$P$ での局所の条件が変わる。$P$ を、もとのセルマー群の元が $P$ で自明にならないように選べば、その元は、ひねった後のセルマー群に残れない。$L$ 値の側では、$P$ を足すと掛かるオイラー因子が、$p$ 進の単数になるように選ぶ。両方を同時に、最初の $m$ 個の冪について満たす $P$ が取れる、というのが、ひねりの定理の中身である。
+\item \textbf{素数ごとにしかできない理由。}$T$ は $p$ 進の表現、セルマー群は $p$ の冪を法とするコホモロジー、$\psi$ は位数が $p$ の冪の指標。別の素数では、別の表現、別のセルマー群、別の補助の素点になる。
+\end{itemize}
+\end{interpretation}
 
 \subsection{鎖の行列式}\label{sec:C-chain}
 

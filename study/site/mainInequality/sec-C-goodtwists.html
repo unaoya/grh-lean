@@ -8,7 +8,7 @@
 <h2 id="sec:C-goodtwists"><span class="secno" data-lv="1">4.3</span> 良いひねりの族（良いひねりのまとまりの出口）</h2>
 <p><span class="anchor"></span></p>
 <p>素数 <span class="math inline">\(p\)</span>（と <span class="math inline">\(\iota\)</span>）ごとに、<span class="math inline">\(p\)</span> に対して都合のよいひねりを一つ選べる、という存在定理が、このまとまりの結論である。ひねりの定義、条件、結論の順に書く。証明は、まだ書いていない。</p>
-<h3 id="zztok1468zz-ひねり"><span class="secno" data-lv="2">4.3.1</span> ひねり</h3>
+<h3 id="zztok1478zz-ひねり"><span class="secno" data-lv="2">4.3.1</span> ひねり</h3>
 <p><span class="anchor" id="sec:C-twists"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean"><span class="src">New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean</span></a>。</p>
 <div class="env def" data-num="4.3.1" id="def:C-twists"><p class="env-head"><span class="env-name">定義 4.3.1</span><span class="env-title">（指標、ひねり、<span class="math inline">\(m\)</span> 重のひねり、冪）</span></p>
@@ -23,7 +23,7 @@
 <p><span class="math inline">\(\psi\)</span> と書いて <span class="math inline">\((\psi, Q)\)</span> を表し、<span class="math inline">\(q_\psi = \prod_{w \in Q}\mathrm{N}w\)</span>（導手のノルム）。<span class="math inline">\(1 = (1, \emptyset)\)</span>。</p>
 </div>
 <p><span class="math inline">\(j\)</span> 本目の持ち上げは、<span class="math inline">\(\psi^{j}\)</span> でひねる。だから、鎖の全体を一つの <span class="math inline">\(\psi\)</span> でひねるには、最初の <span class="math inline">\(m\)</span> 個の冪 <span class="math inline">\(\psi, \psi^2, \dots, \psi^m\)</span> が、どれも <span class="math inline">\(Q\)</span> のすべての素点で分岐している必要がある。それが <span class="math inline">\(m\)</span> 重のひねりである。</p>
-<h3 id="zztok1480zz-条件"><span class="secno" data-lv="2">4.3.2</span> 条件</h3>
+<h3 id="zztok1490zz-条件"><span class="secno" data-lv="2">4.3.2</span> 条件</h3>
 <p><span class="anchor" id="sec:C-twistcond"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/LValues/TwistRatio/CriticalPairRatio.lean"><span class="src">New/NumberTheory/LValues/TwistRatio/CriticalPairRatio.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/LValues/TwistRatio/HeckeValueNormRatios.lean"><span class="src">New/NumberTheory/LValues/TwistRatio/HeckeValueNormRatios.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/Statement.lean"><span class="src">New/GoodTwists/Statement.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/Fields/CriticalPairs.lean"><span class="src">New/NumberTheory/Fields/CriticalPairs.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/LocalExponents.lean"><span class="src">New/GoodTwists/LocalExponents.lean</span></a>。</p>
 <div class="env def" data-num="4.3.2" id="def:C-lratio"><p class="env-head"><span class="env-name">定義 4.3.2</span><span class="env-title">（<span class="math inline">\(L\)</span> 値の比）</span></p>
@@ -63,7 +63,7 @@
   c_p &amp;= \lambda_p + (1 + 2t)\,e_p + \eta_p + v_p(N_{\mathrm{GL}})\end{aligned}\]</span> （<span class="math inline">\(\mathrm{crys}_p\)</span> は、<span class="math inline">\(p\)</span> の上の、結晶的な損失 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/LocalLoss/Basic.lean#L62"><code>crystallineLoss</code></a>。<span class="math inline">\(\Delta/2\)</span> は、半分の隙間）。素数ごとの、三つの上界（対数の単位）を <span class="math display">\[\rho_p = e_p\log p,\qquad \pi_p = c_p\log p,\qquad d_p = \bigl(c_p + v_p(h_1)\bigr)\log p\]</span> とする。</p>
 </div>
 <p><span class="math inline">\(p \nmid N_{\mathrm{GL}}\)</span> なら <span class="math inline">\(e_p = 2^{-p}\)</span> で、ほぼ <span class="math inline">\(0\)</span> である。<span class="math inline">\(2^{-p}\)</span> は、和が収束するように選んだ、任意の小さい数。どの数も、<span class="math inline">\(\iota\)</span> にも、ひねりにも、<span class="math inline">\(j\)</span> にもよらない。<span class="math inline">\(\rho_p\)</span> は <span class="math inline">\(L\)</span> 値の比、<span class="math inline">\(\pi_p\)</span> は、持ち上げ全体への射影、<span class="math inline">\(d_p\)</span> は、主な組への射影の内積（階数 <span class="math inline">\(1\)</span> の類数の分が足される）の上界である。</p>
-<h3 id="zztok1525zz-結論"><span class="secno" data-lv="2">4.3.3</span> 結論</h3>
+<h3 id="zztok1535zz-結論"><span class="secno" data-lv="2">4.3.3</span> 結論</h3>
 <p><span class="anchor" id="sec:C-twistthm"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/Statement.lean"><span class="src">New/GoodTwists/Statement.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/RegularFamily.lean"><span class="src">New/GoodTwists/RegularFamily.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/TwistAtOnePrime.lean"><span class="src">New/GoodTwists/TwistAtOnePrime.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/LocalExponents.lean"><span class="src">New/GoodTwists/LocalExponents.lean</span></a>。</p>
 <div class="env def" data-num="4.3.6" id="def:C-regular"><p class="env-head"><span class="env-name">定義 4.3.6</span><span class="env-title">（正則な族）</span></p>
@@ -101,7 +101,7 @@
 <li><p><strong>証明の二本の柱</strong>（調査の報告による。まだ読んでいない）。(a) ひねりの定理：新しい素点で分岐するひねりを取ると、セルマー群が短くなり、<span class="math inline">\(L\)</span> 値の比が、ほとんど割れなくなる。(b) リベの方法：射影に分母があると、持ち上げと偽の持ち上げの間に合同ができ、それがセルマー群の元を与える。だから、セルマー群が短ければ、分母は小さい。</p></li>
 </ul>
 </div>
-<h3 id="zztok1567zz-証明の流れ大まかに"><span class="secno" data-lv="2">4.3.4</span> 証明の流れ（大まかに）</h3>
+<h3 id="zztok1577zz-証明の流れ大まかに"><span class="secno" data-lv="2">4.3.4</span> 証明の流れ（大まかに）</h3>
 <p><span class="anchor" id="sec:C-twistflow"></span></p>
 <p class="note"><strong>この節の確かさ。</strong>調査の報告による。報告が証明の本文を読んだのは、出口の定理と、その下の二層までで、それより下（降下、リベの方法、整な <span class="math inline">\(p\)</span> 進ホッジ理論）は、注釈と主張だけである。文献の名前は、Lean の注釈に挙がっているもので、中身は確かめていない。</p>
 <p>定理 <a class="ref" href="#thm:C-goodtwists">4.3.7</a> の証明は、四つの段でできている。</p>
@@ -121,7 +121,7 @@
 <p>(b) から <span class="math inline">\(L\)</span> 値の比の条件が出て、(b) と (c) から分母の条件が出る。</p>
 <p><strong>議論の全体が、一つの <span class="math inline">\(p\)</span> について、<span class="math inline">\(p\)</span> 進の世界で行われる。</strong>(a) のガロア表現は <span class="math inline">\(p\)</span> 進の表現で、(b) のひねりは、<span class="math inline">\(p\)</span> を法とするセルマー群を小さくするように、<span class="math inline">\(p\)</span> に合わせて補助の素点を選び、(c) の合同も、<span class="math inline">\(p\)</span> を法とする合同である。別の素数については、別のガロア表現、別の補助の素点、別のひねりになる。定理 C で、ひねりを素点ごとに選ぶことになる理由は、ここにある（<a class="ref" href="sec-C-lattice.html#sec:C-defissue">4.2.1</a>）。</p>
 <p><strong>規模。</strong>Lean では、データによらない一般の理論が 38 ファイル（約 25,600 行。(b) の降下とひねりの一般形、(c) の代数、補助の素点のヘッケ環、整な <span class="math inline">\(p\)</span> 進ホッジ理論）、データへの当てはめが 19 ファイル（約 11,400 行。(a) と、(b)・(c) の仮定を確かめる所）。</p>
-<h3 id="zztok1574zz-ひねりの定理一般の形"><span class="secno" data-lv="2">4.3.5</span> ひねりの定理（一般の形）</h3>
+<h3 id="zztok1584zz-ひねりの定理一般の形"><span class="secno" data-lv="2">4.3.5</span> ひねりの定理（一般の形）</h3>
 <p><span class="anchor" id="sec:C-twistgeneral"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/Auxiliary/PrimeSets.lean"><span class="src">New/GoodTwists/Auxiliary/PrimeSets.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/General/NumberTheory/CoefficientRings.lean"><span class="src">Lib/General/NumberTheory/CoefficientRings.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/Selmer/SelmerData.lean"><span class="src">New/GoodTwists/Selmer/SelmerData.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/Selmer/StickelbergerSystems.lean"><span class="src">New/GoodTwists/Selmer/StickelbergerSystems.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/Selmer/GeneralTheorem.lean"><span class="src">New/GoodTwists/Selmer/GeneralTheorem.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/Selmer/Line.lean"><span class="src">New/GoodTwists/Selmer/Line.lean</span></a>。</p>
 <p>流れの (b) の、中心の定理である。データは出てこない。設定は、CM 体 <span class="math inline">\(E\)</span>、素数 <span class="math inline">\(p\)</span>、ガロア群 <span class="math inline">\(\Gamma_E = \mathrm{Gal}(\bar{\mathbb{Q}}/E)\)</span> だけである。<span class="math inline">\(v\)</span> を、<span class="math inline">\(\bar{\mathbb{Q}}_p\)</span> の付値で <span class="math inline">\(v(p) = 1\)</span> のものとする。定義と主張は、Lean の本文を読んだ。証明は、冒頭しか読んでいない。</p>
@@ -175,7 +175,7 @@
 <li><p><strong>定理 C への当てはめ</strong>（調査の報告による。まだ読んでいない）。<span class="math inline">\(T_i\)</span> は、持ち上げの空間の固有系のガロア表現の主成分から作り、<span class="math inline">\(\beta_{T_i} \le (4f + 3)\,r\,v_p(N_{\mathrm{GL}})\)</span>。<span class="math inline">\(Y_k\)</span> は、ひねったヘッケの <span class="math inline">\(L\)</span> 値を補間する群環の元から作る。<span class="math inline">\(\varepsilon = 2^{-p}\)</span> と取ると、(2)〜(4) が、<span class="math inline">\(e_p = (4f + 3)\,r\,v_p(N_{\mathrm{GL}}) + 2^{-p}\)</span> になる。</p></li>
 </ul>
 </div>
-<h3 id="zztok1610zz-リベの方法セルマー群が短ければ射影の分母は小さい"><span class="secno" data-lv="2">4.3.6</span> リベの方法：セルマー群が短ければ、射影の分母は小さい</h3>
+<h3 id="zztok1620zz-リベの方法セルマー群が短ければ射影の分母は小さい"><span class="secno" data-lv="2">4.3.6</span> リベの方法：セルマー群が短ければ、射影の分母は小さい</h3>
 <p><span class="anchor" id="sec:C-ribet"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/Descent/FalseLifts.lean"><span class="src">New/ThetaLift/Descent/FalseLifts.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/Denominators/DenominatorBound.lean"><span class="src">New/GoodTwists/Denominators/DenominatorBound.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/LiftRepresentations/SelmerHypotheses.lean"><span class="src">New/GoodTwists/LiftRepresentations/SelmerHypotheses.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/Denominators/TaylorWilesPlaces.lean"><span class="src">New/GoodTwists/Denominators/TaylorWilesPlaces.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/Selmer/AuxiliaryTwists.lean"><span class="src">New/GoodTwists/Selmer/AuxiliaryTwists.lean</span></a>。</p>
 <p>流れの (c) である。設定は、持ち上げ一つ：対 <span class="math inline">\(O\)</span>（階数 <span class="math inline">\(r&#39;\)</span> の空間 <span class="math inline">\(W\)</span> から、階数 <span class="math inline">\(n&#39;\)</span> の定値の空間 <span class="math inline">\(V\)</span> へ。<span class="math inline">\(t&#39; = n&#39; - r&#39;\)</span>）、素数 <span class="math inline">\(p\)</span> と <span class="math inline">\(\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p\)</span>、ひねり <span class="math inline">\(\vartheta\)</span>。<span class="math inline">\(\mathcal{A}(V)\)</span> を、<span class="math inline">\(V\)</span> の上の形式の空間とする。出口の定理の主張と、そこに出る定義は、Lean の本文を読んだ。証明は読んでいない（下の「仕組み」は、ファイルの冒頭の解説による）。</p>
@@ -247,5 +247,77 @@
 </ul>
 </div>
 <p><strong>Lean の側。</strong>良いひねりのまとまりの中を、データを取らない形にする依頼を出した（候補 122）。(a)、(c) の述語と定理を、「持ち上げ一つと、その周りの数と不等式」の構造体の上に書き直し、データへの当てはめは、下界の側で行う。出口は、<span class="math inline">\(\mathrm{sel}\)</span> と <span class="math inline">\(\mathrm{ram}\)</span> を分けたままの形（定理 <a class="ref" href="#thm:C-ribet">4.3.17</a>）で渡すのがよい。</p>
+<h3 id="zztok1670zz-二つの世界をつなぐ主張l-値の比と群環の元射影の分母とセルマー群"><span class="secno" data-lv="2">4.3.7</span> 二つの世界をつなぐ主張：<span class="math inline">\(L\)</span> 値の比と群環の元、射影の分母とセルマー群</h3>
+<p><span class="anchor" id="sec:C-bridge"></span></p>
+<p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/Twisting/LValueSystems.lean"><span class="src">New/GoodTwists/Twisting/LValueSystems.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/Twisting/TwistingTheorem.lean"><span class="src">New/GoodTwists/Twisting/TwistingTheorem.lean</span></a>。</p>
+<p>良いひねりの条件は、保型形式の側の言葉（<span class="math inline">\(L\)</span> 値の比、射影の分母）で述べてある。証明は、それを、ガロア表現の側の言葉（群環の元の値、セルマー群の長さ）に直して行う。両方の言葉が、一つの主張に出てくる定理を、ここに並べる。主張と docstring は読んだ。証明は読んでいない。</p>
+<div class="env thm" data-num="4.3.21" id="thm:C-bridge-L"><p class="env-head"><span class="env-name">定理 4.3.21</span><span class="env-title">（<span class="math inline">\(L\)</span> 値の比は、群環の元の、指標での値である）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/Twisting/LValueSystems.lean#L350"><code>exists_stickelbergerSystem_β_le_and_norm_eq</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/Twisting/LValueSystems.lean#L59"><code>CriticalPair.stickelbergerChar</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/Twisting/LValueSystems.lean#L350"><span class="src">New/GoodTwists/Twisting/LValueSystems.lean:350</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/Twisting/LValueSystems.lean#L59"><span class="src">New/GoodTwists/Twisting/LValueSystems.lean:59</span></a></p>
+<p><span class="math inline">\(p\)</span> を素数、<span class="math inline">\(\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p\)</span>、<span class="math inline">\((\nu, z)\)</span> を分岐した組、<span class="math inline">\(\delta \in \{\pm1\}\)</span>、<span class="math inline">\(w\)</span> を、選んだ素点で <span class="math inline">\(p\)</span> の上にないもの、<span class="math inline">\(g_0\)</span> を、<span class="math inline">\(w\)</span> での馴分岐の惰性の生成元とする。このとき、<span class="math inline">\(g_0\)</span> についてのスティッケルベルガーの系 <span class="math inline">\(Y\)</span>（定義 <a class="ref" href="#def:C-stickelberger">4.3.12</a>。群環の元 <span class="math inline">\(\Theta_Q\)</span> の族）があって</p>
+<ol class="ol-arabicparen">
+<li><p>系の数は <span class="math inline">\(\beta_Y \le v\bigl(1(\Theta_\emptyset)\bigr) + 4\,v(\mathrm{N}w - 1)\)</span>。</p></li>
+<li><p>ひねり <span class="math inline">\(\xi\)</span> の導手 <span class="math inline">\(Q\)</span> が補助的で、<span class="math inline">\(\psi\)</span>（<span class="math inline">\(\xi^{-1}\)</span> の <span class="math inline">\(p\)</span> 進のガロア指標）が <span class="math inline">\(Q\)</span> についての指標なら <span class="math display">\[\bigl|\psi(\Theta_Q)\bigr|_p \;=\; \bigl|1(\Theta_\emptyset)\bigr|_p\cdot\bigl|\iota\bigl(\varrho(\nu, z; \xi, \delta)\bigr)\bigr|_p^{\,i},\qquad i = \begin{cases}2 &amp; (z = 1) \\ 1 &amp; (z \ge 2)\end{cases}\]</span> （<span class="math inline">\(\varrho\)</span> は、定義 <a class="ref" href="#def:C-lratio">4.3.2</a> の、<span class="math inline">\(L\)</span> 値の比）。</p></li>
+</ol>
+</div>
+<div class="env thm" data-num="4.3.22" id="lem:C-bridge-Lineq"><p class="env-head"><span class="env-name">補題 4.3.22</span><span class="env-title">（不等式の形）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/Twisting/LValueSystems.lean#L432"><code>exists_stickelbergerSystem_ellVal_ratio_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/Twisting/LValueSystems.lean#L432"><span class="src">New/GoodTwists/Twisting/LValueSystems.lean:432</span></a></p>
+<p>同じ設定で、スティッケルベルガーの系 <span class="math inline">\(Y\)</span> があって、上の <span class="math inline">\(\xi\)</span>、<span class="math inline">\(\psi\)</span> と、すべての <span class="math inline">\(c \ge 0\)</span> について <span class="math display">\[v\bigl(\psi(\Theta_Q)\bigr) \le \beta_Y + c \quad\Longrightarrow\quad v\bigl(\iota(\varrho(\nu, z; \xi, \delta))\bigr) \le 4\,v(\mathrm{N}w - 1) + c .\]</span></p>
+</div>
+<div class="env thm" data-num="4.3.23" id="lem:C-bridge-sel"><p class="env-head"><span class="env-name">補題 4.3.23</span><span class="env-title">（ひねりの定理の結論を、リベの方法の仮定の形に）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/Twisting/TwistingTheorem.lean#L191"><code>SelmerDatum.TwistedLengthLe.hasDivisibleSelmerLengthLe</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/Twisting/TwistingTheorem.lean#L191"><span class="src">New/GoodTwists/Twisting/TwistingTheorem.lean:191</span></a></p>
+<p><span class="math inline">\(R\)</span> を、<span class="math inline">\(E\)</span> のガロア群の <span class="math inline">\(p\)</span> 進表現、<span class="math inline">\(T\)</span> を、セルマーのデータ（定義 <a class="ref" href="#def:C-selmerdatum">4.3.11</a>）で、その表現が <span class="math inline">\(\bar{\mathbb{Q}}_p\)</span> の上で <span class="math inline">\(R\)</span> と共役、局所の条件がクリスタリンなものとする。<span class="math inline">\(Q\)</span> が補助的で、<span class="math inline">\(\psi\)</span> が <span class="math inline">\(Q\)</span> についての指標、十分大きいすべての係数の環で <span class="math inline">\(\mathrm{len}\,\mathrm{Sel}_Q(T\psi) \le b\)</span> なら、十分大きいすべての係数の環で、<span class="math inline">\(\psi R\)</span> の中の格子で、可除な係数のセルマー群の長さが <span class="math inline">\(b\)</span> 以下のものがある（持ち上げの生成元の条件 (5)。定義 <a class="ref" href="#def:C-liftgen">4.3.16</a>）。</p>
+</div>
+<div class="env ex" data-num="4.3.24" id="int:C-bridge"><p class="env-head"><span class="env-name">解釈 4.3.24</span><span class="env-title">（対応の表と、形の違い）</span></p>
+
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 27%" />
+<col style="width: 25%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">保型形式の側</th>
+<th style="text-align: left;">ガロア表現の側</th>
+<th style="text-align: left;">つなぐ主張</th>
+<th style="text-align: left;">形</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(L\)</span> 値の比 <span class="math inline">\(\varrho\)</span> の、<span class="math inline">\(p\)</span> 進の大きさ</td>
+<td style="text-align: left;">群環の元の値 <span class="math inline">\(\psi(\Theta_Q)\)</span></td>
+<td style="text-align: left;">定理 <a class="ref" href="#thm:C-bridge-L">4.3.21</a></td>
+<td style="text-align: left;">等式</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">持ち上げ全体への射影の分母</td>
+<td style="text-align: left;">ひねった主成分 <span class="math inline">\(T\psi\)</span> のセルマー群の長さ</td>
+<td style="text-align: left;">定理 <a class="ref" href="#thm:C-ribet">4.3.17</a>（リベの方法）</td>
+<td style="text-align: left;">片側の含意</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">主な組への射影の内積</td>
+<td style="text-align: left;">同じ（階数 <span class="math inline">\(1\)</span> の場合）</td>
+<td style="text-align: left;">射影の分母の述語の、(ii) の条項（定義 <a class="ref" href="#def:C-denominatorLe">4.3.15</a>）</td>
+<td style="text-align: left;">片側の含意</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ul>
+<li><p><strong>ひねりは、一次元の表現である。</strong><span class="math inline">\(\psi\)</span> は、<span class="math inline">\(U(1)\)</span> の指標から <span class="math inline">\(y \mapsto y/\bar{y}\)</span> で来る、反円分的なガロア指標で、位数は <span class="math inline">\(p\)</span> の冪、新しい素点 <span class="math inline">\(Q\)</span> でだけ分岐する。主成分 <span class="math inline">\(T\)</span>（階数 <span class="math inline">\(r\)</span> の <span class="math inline">\(p\)</span> 進表現の格子）に掛けて、<span class="math inline">\(T\psi\)</span> を作る。</p></li>
+<li><p><strong><span class="math inline">\(L\)</span> 値の側は、等式である。</strong><span class="math inline">\(L\)</span> 値の比は、もともと、群環の元の、指標での値として計算できる量だからである。<span class="math inline">\(\Theta_Q\)</span> は、ひねった <span class="math inline">\(L\)</span> 値を、<span class="math inline">\(\psi\)</span> を動かしたときに一斉に与える（岩澤理論の型の対象）。</p></li>
+<li><p><strong>射影の側は、片側の含意である。</strong>「セルマー群が短い <span class="math inline">\(\Rightarrow\)</span> 分母が小さい」だけで、逆は、Lean には無い（証明に要らない）。射影に <span class="math inline">\(p^M\)</span> の分母があるとは、持ち上げと、それ以外の固有形式の間に、<span class="math inline">\(p^M\)</span> を法とする合同があることで、合同が、<span class="math inline">\(T\psi\)</span> と円分指標の冪の間の、ねじれの拡大類を作る。それがセルマー群の元なので、<span class="math inline">\(M\)</span> は、セルマー群の長さ（と、局所の損などの誤差）以下になる。</p></li>
+<li><p><strong>流れ。</strong>ひねりの定理（定理 <a class="ref" href="#thm:C-twistgeneral">4.3.13</a>）が、<span class="math inline">\(v(\psi(\Theta_Q)) \le \beta + \varepsilon\)</span> と <span class="math inline">\(\mathrm{len}\,\mathrm{Sel}_Q(T\psi) \le \beta_T + \varepsilon\)</span> を、同時に与える。前者は、補題 <a class="ref" href="#lem:C-bridge-Lineq">4.3.22</a> で、<span class="math inline">\(L\)</span> 値の比の条件になる。後者は、補題 <a class="ref" href="#lem:C-bridge-sel">4.3.23</a> と、リベの方法（定理 <a class="ref" href="#thm:C-ribet">4.3.17</a>）で、射影の分母の条件になる。</p></li>
+<li><p><strong>「ひねると良くなる」気持ち</strong>（解釈。証明で確かめたものではない）。セルマー群の元は、すべての素点で、局所の条件を満たすコホモロジー類である。新しい素点 <span class="math inline">\(P\)</span> で分岐する指標を掛けると、<span class="math inline">\(P\)</span> での局所の条件が変わる。<span class="math inline">\(P\)</span> を、もとのセルマー群の元が <span class="math inline">\(P\)</span> で自明にならないように選べば、その元は、ひねった後のセルマー群に残れない。<span class="math inline">\(L\)</span> 値の側では、<span class="math inline">\(P\)</span> を足すと掛かるオイラー因子が、<span class="math inline">\(p\)</span> 進の単数になるように選ぶ。両方を同時に、最初の <span class="math inline">\(m\)</span> 個の冪について満たす <span class="math inline">\(P\)</span> が取れる、というのが、ひねりの定理の中身である。</p></li>
+<li><p><strong>素数ごとにしかできない理由。</strong><span class="math inline">\(T\)</span> は <span class="math inline">\(p\)</span> 進の表現、セルマー群は <span class="math inline">\(p\)</span> の冪を法とするコホモロジー、<span class="math inline">\(\psi\)</span> は位数が <span class="math inline">\(p\)</span> の冪の指標。別の素数では、別の表現、別のセルマー群、別の補助の素点になる。</p></li>
+</ul>
+</div>
 
 <div class="pager"><span><a href="sec-C-lattice.html">← 4.2 高さと、積公式（格子のまとまり）</a></span><span><a href="sec-C-chain.html">4.4 鎖の行列式 →</a></span></div></main></div></body></html>

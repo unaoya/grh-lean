@@ -8,7 +8,7 @@
 <h2 id="sec:MI-spanning"><span class="secno" data-lv="1">1.4</span> 張ること（定理 B）：線形代数と、当てはめ</h2>
 <p><span class="anchor"></span></p>
 <p class="note"><strong>この章について。</strong>以前は、「定理 B」の文書として、別に書いていた内容である。定理 B は、線形代数の一般の定理（データも、保型形式も出てこない）と、その仮定を埋める、ポアンカレ写像の二つの定理（ほぼ等長、二次モーメント）でできている。前者と、当てはめは、主不等式の組み立ての一部なので、この文書に置く。後者は、ポアンカレ写像の部に書く。Lean では、まだ、データを取る形の定理 B が出口になっている（書き換えを依頼してある。候補 123）。</p>
-<h3 id="zztok135zz-記号"><span class="secno" data-lv="2">1.4.1</span> 記号</h3>
+<h3 id="zztok145zz-記号"><span class="secno" data-lv="2">1.4.1</span> 記号</h3>
 <p><span class="anchor" id="sec:B-notation"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/Map.lean"><span class="src">New/BesselPoincare/Map.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/LiftIndicesAndLabels.lean"><span class="src">New/YoungDiagram/LiftIndicesAndLabels.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/Forms.lean"><span class="src">New/AutomorphicForm/Forms.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/RamifiedSourceForms/RamificationProjection.lean"><span class="src">New/AutomorphicForm/RamifiedSourceForms/RamificationProjection.lean</span></a>。</p>
 <p>この章で要る記号を、並べる。</p>
@@ -62,7 +62,7 @@
 <p><span class="math inline">\(s \in \bar{\mathsf G}\)</span> について <span class="math display">\[\mathcal{P}_s \;=\; \#\bar{\mathsf G}\cdot\rho(e_0)\circ\rho(s)\circ\mathcal{P}\ :\ \mathcal{A}_X \longrightarrow \mathcal{T} .\]</span></p>
 </div>
 <p>定理 A の部の写像 <span class="math inline">\(s\mathfrak{p}\)</span>（定義「目標への写像」）とは、<span class="math inline">\(0\)</span> でない定数倍だけ違う（あちらは、シーソーの定数で割ってある）。像は同じである。</p>
-<h3 id="zztok152zz-定理-b"><span class="secno" data-lv="2">1.4.2</span> 定理 B</h3>
+<h3 id="zztok162zz-定理-b"><span class="secno" data-lv="2">1.4.2</span> 定理 B</h3>
 <p><span class="anchor" id="sec:B-thm"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/EnoughForms.lean"><span class="src">New/Spanning/EnoughForms.lean</span></a>。</p>
 <div class="env thm" data-num="1.4.2" id="thm:B"><p class="env-head"><span class="env-name">定理 1.4.2</span><span class="env-title">（定理 B）</span></p>
@@ -81,7 +81,7 @@
 <li><p><strong>丸めた数である</strong>（調査の報告による）。二つの数 <span class="math inline">\(5\log(1 + 2b^2)\)</span> と <span class="math inline">\(4/b^2\)</span> は、証明の中の量を丸めたものである。丸める前の形は、<a class="ref" href="#sec:B-assembly">1.4.3</a> に書く。主不等式は、<span class="math inline">\(\#t\cdot\dim\mathcal{A}_X\)</span> が欲しいので、<span class="math inline">\(\dim\mathcal{A}_X \le 2\dim\mathcal{A}_X^{\mathrm{ram}}\)</span> を使って、一つめの不等式に戻している（証明の中には、<span class="math inline">\(\#t\cdot\dim\mathcal{A}_X\)</span> の評価がある）。</p></li>
 </ul>
 </div>
-<h3 id="zztok160zz-証明の組み立て"><span class="secno" data-lv="2">1.4.3</span> 証明の組み立て</h3>
+<h3 id="zztok170zz-証明の組み立て"><span class="secno" data-lv="2">1.4.3</span> 証明の組み立て</h3>
 <p><span class="anchor" id="sec:B-assembly"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/LinearAlgebra/FewTranslates.lean"><span class="src">New/MainInequality/LinearAlgebra/FewTranslates.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/HilbertSchmidt.lean"><span class="src">New/LinearAlgebra/HilbertSchmidt.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/LinearAlgebra/TheoremB.lean"><span class="src">New/MainInequality/LinearAlgebra/TheoremB.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/AmplitudeBlocks.lean"><span class="src">New/BesselPoincare/AmplitudeBlocks.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/NearIsometry.lean"><span class="src">New/BesselPoincare/NearIsometry.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/SecondMoment/SpanningTheorem.lean"><span class="src">New/Spanning/SecondMoment/SpanningTheorem.lean</span></a>。</p>
 <p>定理 B は、有限次元の線形代数の定理（少ない個数の写像の像で、ほぼ張れる）を、<span class="math inline">\(\mathcal{P}_s\)</span> に当てはめたものである。数論は、その仮定を確かめる所（二次モーメント）にだけ入る。</p>
