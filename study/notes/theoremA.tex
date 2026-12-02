@@ -637,7 +637,7 @@ $Y_m$ は $X_m$ の最後の基底を除いた定値の空間、$\mathsf{B}$ は
 
 \section{シーソー恒等式}\label{sec:seesaw}
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の確かさ。}定義と、定理の主張は、Lean と照らした。シーソー恒等式の証明の中身は、読んでいない。}}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の確かさ。}定義と、定理の主張は、Lean と照らした。証明は、概略（\ref{sec:seesawproof}）を、主な補題の主張と、組み立ての本文から書いた。途中の補題の証明は、全部は読んでいない。}}
 
 図~\ref{fig:square} の四角形の、二つの道を比べる等式である。下へ行ってから右へ行く道（ポアンカレ写像 $\mathcal{P}$ の後に、下の列の持ち上げ $\Theta_\psi$）と、右へ行ってから下へ行く道（上の列の反復持ち上げの後に、$Y_m$ への制限）が、$0$ でない定数倍を除いて一致する。二つのサブゴール（\ref{sec:subgoal}、\ref{sec:Ab-subgoal}）は上の列の側の評価なので、この等式が、それを下の列の側の量 $\Theta_1(\mathcal{P}\varphi)$ の評価に移す。
 
@@ -671,7 +671,7 @@ $c_{\mathrm{ss}} \in \mathbb{C}^\times$ を、$(g, t) = (g_{\mathrm{B}}, t_{\mat
 \[
   \Theta_1\bigl(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi\bigr) \;=\; \mathrm{L}_{1,\mathbf{c}_1}(\varphi)\qquad(\forall\,\varphi \in \mathcal{A}_X^{\mathrm{ram}}) .
 \]
-左辺は、図~\ref{fig:square} の「下へ行ってから右へ行ったもの」、右辺は「右へ行ってから下へ行ったもの」（上の列の反復持ち上げを、$Y_m$ に制限したもの）である。証明は、ベッセル周期を、下の列に沿って一段ずつ運ぶ議論による（注釈による。本文は読んでいない）。
+左辺は、図~\ref{fig:square} の「下へ行ってから右へ行ったもの」、右辺は「右へ行ってから下へ行ったもの」（上の列の反復持ち上げを、$Y_m$ に制限したもの）である。証明は、ベッセル周期を、下の列に沿って一段ずつ運ぶ議論による（概略は \ref{sec:seesawproof}）。
 \end{interpretation}
 \begin{interpretation}[定理 A(b) で使う形]\label{int:seesawAb}
 定理 A(b) では、素数 $p$ ごとに、$p \nmid q_\psi$ のすべての $\psi \in \mathrm{Tw}^{(m)}$ で使う：$\mathbf{c}_\psi \in \mathrm{Ch}_\psi$ があって
@@ -679,6 +679,72 @@ $c_{\mathrm{ss}} \in \mathbb{C}^\times$ を、$(g, t) = (g_{\mathrm{B}}, t_{\mat
   \Theta_\psi\bigl(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi\bigr) \;=\; \mathrm{L}_{\psi,\mathbf{c}_\psi}(\varphi)\qquad(\forall\,\varphi \in \mathcal{A}_X^{\mathrm{ram}}) .
 \]
 定数 $c_{\mathrm{ss}}$ が $\psi$ によらないことが、ここで効く：左辺の $c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi$ は、$\psi$ によらない一つの形式で、それを、すべての $\psi$ で持ち上げて、整かどうかを見る（定義~\ref{def:integral} (4)）。
+\end{interpretation}
+
+\subsection{証明の概略}\label{sec:seesawproof}
+
+\noindent\textbf{確かさ。}組み立てのファイルの、主な補題の主張と、定理の証明の本文を読んだ。途中の補題の証明は、全部は読んでいない。
+
+\textbf{舞台。}下の列の空間 $Y_j$ は、上の列の空間 $X_j$ に、長さ $2\varrho + 1 - j$ の\textbf{弦}（等方的なベクトルの列）を足したものとして書ける（図~\ref{fig:strings}。$m = 2\varrho + 2$）。$j$ が一つ進むごとに、$X$ の部分が大きくなり、弦が一つ短くなる。$Y_m$ は、弦が無く、$X_m$ から基底を一つ除いたもので、定値である。弦に付随して、$U(Y_j)$ の中に\textbf{ベッセル群} $R_j$ がある：弦のベクトルを、自分より次数の高い弦のベクトルの和だけずらす元の群で、$U(X_j)$ と、冪単な群からできている。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \y/\xw/\sw/\lab/\xl/\sl in {0/2.2/5.0/{$Y_0$}/{$X_0$}/{弦：長さ $2\varrho + 1$},-1.1/3.4/3.8/{$Y_j$}/{$X_j$}/{弦：長さ $2\varrho + 1 - j$},-2.2/6.0/1.2/{$Y_{2\varrho+1}$}/{$X_{2\varrho+1}$}/{長さ $0$}} {
+  \node[left] at (-0.2,\y-0.3) {\lab};
+  \fill[blue!18] (0,\y) rectangle (\xw,\y-0.6);
+  \draw (0,\y) rectangle (\xw,\y-0.6);
+  \node at (\xw/2,\y-0.3) {\xl};
+  \ifdim\sw pt>1.5pt
+    \fill[orange!35] (\xw,\y) rectangle (\xw+\sw,\y-0.6);
+    \draw (\xw,\y) rectangle (\xw+\sw,\y-0.6);
+    \node at (\xw+\sw/2,\y-0.3) {\sl};
+  \fi
+}
+\node[left] at (-0.2,-3.6) {$Y_m$};
+\fill[blue!18] (0,-3.3) rectangle (6.6,-3.9);
+\draw (0,-3.3) rectangle (6.6,-3.9);
+\draw[densely dashed] (6.6,-3.3) rectangle (7.2,-3.9);
+\node at (3.3,-3.6) {$X_m$ から、基底を一つ除いたもの（定値）};
+\end{tikzpicture}
+\caption{下の列の空間 $Y_j$ は、上の列の空間 $X_j$（青）に、弦（橙）を足したもの。持ち上げを一本進むごとに、弦が一つ短くなる。}\label{fig:strings}
+\end{figure}
+
+\textbf{筋。}$Y_m$ の上の形式 $z$ を取り、内積 $\langle z, \Theta_\psi(\mathcal{P}\varphi)\rangle$ を計算する。すべての $z$ で右辺と一致すれば、形式として一致する。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{持ち上げを、一本ずつ $z$ の側へ移す。}持ち上げ $\theta_j$ は、テータ核を掛けて積分する作用素なので、$\langle z, \theta_jf\rangle = \langle\theta_j^{\mathsf{t}}z, f\rangle$（転置の持ち上げ）。$m$ 回使う。
+\item \textbf{一段ごとに、ほどく。}ポアンカレ級数は、ベッセル群に沿った和で作ってあるので、積分を、ベッセル群による商の上の積分に直せる。$k$ 段ほどいた後に残る関数を $\mathcal{W}_k$（$U(Y_k)$ のベッセル群の上の関数。$\mathcal{W}_0$ は $\varphi$ から作る）とすると、途中の点 $g_k \in U(Y_k)(\mathbb{A})$ ごとに
+\[
+  \int_{R_k}\mathcal{W}_k(r)\,(\theta_k^{\mathsf{t}}z)(r\,g_k)\,dr \;=\; (\text{レベルの指数})\cdot\int\mathcal{W}_{k+1}\cdot z
+\]
+（Lean の \lean{integral_unfoldStageOn_mul_transposedLiftY}）。一回の持ち上げで、ベッセル周期がどう移るか、という公式である。
+\item \textbf{二段ずつまとめると、上の列の持ち上げになる。}弦が二つ短くなるごとに、残る関数 $\mathcal{W}_{2i+2}$ を $X$ の部分で見ると、上の列の二本の持ち上げ $X_{2i} \to X_{2i+1} \to X_{2i+2}$ を当てたものの係数になっている。帰納法で、$\mathcal{W}_{2i}$ は、上の列の $2i$ 本の持ち上げを $\varphi$ に当てたものから作った関数である（\lean{exists_unfoldStage_eq_algFormCoeff}）。持ち上げを二本ずつ組にするのは、このためで、$m$ が偶数であることを使う。上の列の持ち上げに使うシュワルツ関数は、下の列のデータを、途中の点 $g_k$ で評価したものである。
+\item \textbf{頂上で、制限と比べる。}$Y_m$ では弦が無い。$X_m$ の上の形式の係数を、$Y_m$ の上で $z$ と積分すると、$Y_m$ に制限した形式と $z$ の内積の、定数倍になる（\lean{integral_eq_mul_inner_restrictToFormY}。定数は、$\varphi$ にも $\psi$ にもよらない）。
+\item \textbf{途中の点についての積分を、有限和にする。}途中の点 $g_k$ の、無限素点の成分についての積分は、定数にまとまる（これが $c$ の中身）。有限素点の成分についての積分は、有限個の類 $\Omega_k$ についての、重み（$1/$多重度）つきの和になる（\lean{lowerChainCutScale_spec}）。有限個で済むのは、$\mathcal{W}_{k+1}$ が $0$ でない点が、格子の言葉で有界な範囲に収まるからで、\textbf{ここで、$\varphi$ が分岐していることを使う}（\lean{hasLatticeBounds_of_unfoldStage_ne_zero}）。分岐の条件を使うのは、ここだけである。
+\end{enumerate}
+結果として、上の列の持ち上げに使うシュワルツ関数は、「類の組 $(c_0, \dots, c_{m-1}) \in \Omega_0 \times \cdots \times \Omega_{m-1}$ ごとに評価したデータのテンソル積を、重みつきで足したもの」という有限和になる（\lean{seesawDatum}）。これで、等式
+\[
+  \Theta_\psi(\mathcal{P}\varphi) \;=\; c_0\cdot\mathrm{res}\bigl(\text{上の列の持ち上げ（そのシュワルツ関数で）}\,\varphi\bigr)
+\]
+が出る（\lean{exists_lowerChainUpTo_poincareAt_eq}）。
+
+\textbf{係数の組の条件。}そのシュワルツ関数を、真空の平行移動の一次結合に書き、係数が $\mathrm{Ch}_\psi$ の条件を満たすことを示すのは、別の議論である。
+\begin{itemize}[leftmargin=*,nosep]
+\item 評価したデータは、真空の平行移動の一次結合で、係数は、$q_\psi$ の外で、分母が「選んだ素点を法とする行列の個数」$M^{fn_m^2}$ の冪を割る（\lean{gluedVacuumScale_spec}）。
+\item 類についての和の重みの分母は、$q_\psi$ の冪を割る。$Q = \emptyset$ のとき、類の数は、同じ「行列の個数」で抑えられる。合わせて、絶対値の和が $M^{3fmn_m^2}$ 以下。
+\item 不変性は、類の集合と重みが、$X_j$ のレベルの作用で変わらないことによる。
+\item 最後に、定数 $c_0$ と分母をまとめた数で全体を割って、係数の分母を $1$ にする。定理の $c$ は、その逆数である。
+\end{itemize}
+
+\begin{interpretation}[大域の議論と、局所の議論。文献]\label{int:seesawproof}
+等式そのものは、大域の議論である：段 1、2 は、有理点による商の上の積分を、積分の順序を入れ替えたり、ほどいたりして計算する。有理点についての和（ポアンカレ級数）と、アデールの点についての積分を行き来するので、素点ごとには分けられない。これに対して、係数の組の条件（整であること、大きさ）は、有限素点ごとの計算（データの評価、類の和）から出る。定数 $c$ が $\varphi$ にも $\psi$ にもよらないのは、無限素点の積分と、頂上の定数が、どちらにもよらず、$\psi$ による違いが、すべてシュワルツ関数の側（つまり $\mathbf{c}_\psi$）に入るからである。
+
+Lean の注釈が挙げる、関連する文献：
+\begin{itemize}[leftmargin=*,nosep]
+\item 一回のテータ持ち上げで、ベッセル周期（フーリエ・ヤコビ周期）がどう移るか（段 2 の一段分。局所でも、大域でも知られている）：B.~Wang, \textit{Global theta lifting and periods associated to nilpotent orbits}, 2025；Gomez--Zhu, \textit{Local theta lifting of generalized Whittaker models}, 2014；Gan--Ichino, \textit{The Gross--Prasad conjecture and local theta correspondence}, 2016。
+\item 周期が、小さいレベルの剰余類についての有限和で、重みが安定化群の指数の逆数になること（係数に、導手の外で新しい分母が出ないこと）：Gross, \textit{Algebraic modular forms}, 1999；Hsieh--Namikawa, \textit{Bessel periods and non-vanishing of Yoshida lifts modulo a prime}, 2015；X.~Zhang, \textit{Non-vanishing mod $p$ of theta lifts for $(O(2n+1), Mp(4n))$}, 2022。
+\end{itemize}
+注釈の立場では、ここで足しているのは、$m$ 段を通した組み立てと、定数が $\varphi$ と $\psi$ によらないこと、データの台と分母を抑えることである。文献の内容と、この対応は、自分では確かめていない。
 \end{interpretation}
 
 \section{jet の評価：持ち上げ一本の、大きさと割り切れ方}\label{sec:jet}
@@ -1579,7 +1645,7 @@ $\psi \in \mathrm{Tw}^{(m)}$、$p \nmid q_\psi$ を取る。$z = c_{\mathrm{ss}}
 \section{確かめていない所}\label{sec:unverified}
 
 \begin{itemize}[leftmargin=*,nosep]
-\item シーソー恒等式（\ref{sec:seesaw} 章）の、証明の中身。部品 4（値が小さい形式が張る）のうち、短い基底（補題~\ref{lem:shortbasis}。格子の簡約理論）の証明。補題~\ref{lem:goodproj} の段 1（$\bar{\mathsf G}$ の作用が点のずらしになること）と、$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$ の証明。
+\item シーソー恒等式（\ref{sec:seesaw} 章）の証明のうち、途中の補題の証明（\ref{sec:seesawproof} は、主な補題の主張と、組み立ての本文による）。部品 4（値が小さい形式が張る）のうち、短い基底（補題~\ref{lem:shortbasis}。格子の簡約理論）の証明。補題~\ref{lem:goodproj} の段 1（$\bar{\mathsf G}$ の作用が点のずらしになること）と、$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$ の証明。
 \item 部品 2 の、jet の評価 ① そのものの証明。
 \item 式を書いていない定義：$\mathcal{A}^{\mathrm{pr}}(Y_0)$、$\Theta_\psi$、$\theta_j(\phi)$、$\mathcal{P}_{g,t}$、$J_j(\phi)$、分岐の行列 $\mathsf{B}$、$e_0$。
 \item 定理 A(b) の側：\ref{sec:proofAb} 章の各定理は、主張を Lean と照らした。証明は、組み立て（\ref{sec:Ab-assemble}）と、サブゴール（定理~\ref{thm:gaugechain}）の本文を読んだ。素数ごとの加群（定理~\ref{thm:localmodule}）の場合分けと、例外の素数、$p = N$ の節は、調査の報告によるもので、自分では本文を読んでいない。
