@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.2 議論の流れ — 主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</a><ol><li><a href="part-assembly.html" class=""><span class="no">1</span>主不等式の組み立て</a></li><li><a href="part-A.html" class=""><span class="no">2</span>定理 A：持ち上げた保型形式の、大きさと割り切れ方</a></li><li><a href="part-PM.html" class=""><span class="no">3</span>ポアンカレ写像：ほぼ等長と、二次モーメント</a><ol><li><a href="sec-PM-exits.html" class=""><span class="no">3.1</span>出口の主張</a></li><li><a href="sec-PM-flow.html" class="cur"><span class="no">3.2</span>議論の流れ</a></li><li><a href="sec-PM-map-build.html" class=""><span class="no">3.3</span>写像を作る：ベッセル周期と、ポアンカレ級数</a></li><li><a href="sec-PM-unfold.html" class=""><span class="no">3.4</span>展開：内積を、有理点の和に</a></li><li><a href="sec-PM-split.html" class=""><span class="no">3.5</span>和を二つに分ける：ベッセル部分群の項と、残りの項</a></li><li><a href="sec-PM-remaining.html" class=""><span class="no">3.6</span>残りの項が小さいこと</a></li><li><a href="sec-PM-main.html" class=""><span class="no">3.7</span>主項</a></li><li><a href="sec-PM-assemble.html" class=""><span class="no">3.8</span>組み立て</a></li><li><a href="sec-PM-real.html" class=""><span class="no">3.9</span>実素点の入力：離散系列の係数の周期</a></li></ol></li><li><a href="part-C.html" class=""><span class="no">4</span>定理 C：共体積と指数の下界</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-PM.html">3 ポアンカレ写像：ほぼ等長と、二次モーメント</a></div>
+<h2 id="sec:PM-flow"><span class="secno" data-lv="1">3.2</span> 議論の流れ</h2>
+<p><span class="anchor"></span></p>
+<p class="note"><strong>この章と、以下の章の確かさ。</strong>出口の定理の主張（<a class="ref" href="sec-PM-exits.html#sec:PM-exits">3.1</a>）、途中の主な定理の主張、ファイルの冒頭の解説、調査の報告による。証明は読んでいない。「リンク」「枠」「近い項」などの言葉は、Lean の注釈の言葉で、正確な定義は、まだ読んでいない。各章は、いまは、何をする段かと、主な宣言を書いただけである。</p>
+<p>示したいのは、二つ：ポアンカレ写像（を定数倍したもの）が、長さをほぼ保つこと（ほぼ等長）と、有限群 <span class="math inline">\(\bar{\mathsf G}\)</span> で平行移動した像が、偏らずに広がっていること（二次モーメント）。議論は、次の段でできている。</p>
+<ol class="ol-plain">
+<li><p><strong>写像を作る</strong>（<a class="ref" href="sec-PM-map-build.html#sec:PM-map-build">3.3</a>）：ベッセル周期と、ポアンカレ級数。</p></li>
+<li><p><strong>展開</strong>（<a class="ref" href="sec-PM-unfold.html#sec:PM-unfold">3.4</a>）：二つのポアンカレ級数の内積を、有理点についての、積分の和に直す。ここから先は、保型形式は出てこない。</p></li>
+<li><p><strong>和を二つに分ける</strong>（<a class="ref" href="sec-PM-split.html#sec:PM-split">3.5</a>）：ベッセル部分群に入る項（ほぼ恒等写像）と、残りの項。</p></li>
+<li><p><strong>残りの項が小さい</strong>（<a class="ref" href="sec-PM-remaining.html#sec:PM-remaining">3.6</a>）：大きさ、利得、個数の三つの材料。二つの出口に共通の、本体。</p></li>
+<li><p><strong>主項</strong>（<a class="ref" href="sec-PM-main.html#sec:PM-main">3.7</a>）：二次モーメントだけが使う。</p></li>
+<li><p><strong>組み立て</strong>（<a class="ref" href="sec-PM-assemble.html#sec:PM-assemble">3.8</a>）：ほぼ等長と、二次モーメント。</p></li>
+<li><p><strong>実素点の入力</strong>（<a class="ref" href="sec-PM-real.html#sec:PM-real">3.9</a>）：離散系列の係数の周期。</p></li>
+</ol>
+<div class="env ex" data-num="3.2.1" id="int:PM-flow"><p class="env-head"><span class="env-name">解釈 3.2.1</span><span class="env-title">（全体の性格）</span></p>
+
+<ul>
+<li><p><strong>型としては、相対跡公式の、幾何の側の評価である。</strong>ポアンカレ級数の内積を、有理点の軌道の和に展開し、主項と、残りを分けて評価する。Lean の注釈が挙げる文献も、その系統（Petersson 1932、Jacquet–Ye 1999、Y. Liu 2014、Michel–Ramakrishnan–Yang 2023、Blomer 2023、Siegel 1935。中身は確かめていない）。</p></li>
+<li><p><strong>道具は、解析と、数の幾何である。</strong>ガロア表現も、<span class="math inline">\(L\)</span> 関数も、出てこない。定理 C の側（良いひねり）とは、道具がまったく違う。</p></li>
+<li><p><strong>レベル <span class="math inline">\(M\)</span> が効く</strong>（主張の形からの読み）。「<span class="math inline">\(M\)</span> を法として合同な有理点の対は、少ない」「合同だと、共通の格子の判別式が大きい」が、残りの項を小さくする仕組みである。誤差が、<span class="math inline">\(b^{-4}\)</span>、<span class="math inline">\(b^{-12}\)</span> のような、<span class="math inline">\(b\)</span> の負の冪で出るのは、<span class="math inline">\(M\)</span> を <span class="math inline">\(b\)</span> の <span class="math inline">\(20\)</span> 乗の程度に取ってあるからである。</p></li>
+<li><p><strong>量。</strong>二つの出口の証明に入る宣言は、ポアンカレ写像と、張ることのまとまりの中で、約 2,700（約 42,000 行）。そのうち約 2,200（約 31,000 行）が、二つに共通（残りの項）。ほぼ等長に固有の部分は、約 900 行。二次モーメントに固有の部分（主項）は、約 9,900 行（機械の集計）。</p></li>
+</ul>
+</div>
+
+<div class="pager"><span><a href="sec-PM-exits.html">← 3.1 出口の主張</a></span><span><a href="sec-PM-map-build.html">3.3 写像を作る：ベッセル周期と、ポアンカレ級数 →</a></span></div></main></div></body></html>

@@ -2818,18 +2818,119 @@ $S$、$\rho$、$P$ を、定理~\ref{thm:PM-isometry} のとおりとする（$g
 \end{itemize}
 \end{interpretation}
 
-\subsection{展開}\label{sec:PM-unfold}
+\subsection{議論の流れ}\label{sec:PM-flow}
 
-出口の主張は、定理~\ref{thm:PM-unfold}。「合う」の条件と、証明の段は、これから書く。
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章と、以下の章の確かさ。}出口の定理の主張（\ref{sec:PM-exits}）、途中の主な定理の主張、ファイルの冒頭の解説、調査の報告による。証明は読んでいない。「リンク」「枠」「近い項」などの言葉は、Lean の注釈の言葉で、正確な定義は、まだ読んでいない。各章は、いまは、何をする段かと、主な宣言を書いただけである。}}
 
-\subsection{ほぼ等長}\label{sec:PM-isometry}
+示したいのは、二つ：ポアンカレ写像（を定数倍したもの）が、長さをほぼ保つこと（ほぼ等長）と、有限群 $\bar{\mathsf G}$ で平行移動した像が、偏らずに広がっていること（二次モーメント）。議論は、次の段でできている。
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{写像を作る}（\ref{sec:PM-map-build}）：ベッセル周期と、ポアンカレ級数。
+\item \textbf{展開}（\ref{sec:PM-unfold}）：二つのポアンカレ級数の内積を、有理点についての、積分の和に直す。ここから先は、保型形式は出てこない。
+\item \textbf{和を二つに分ける}（\ref{sec:PM-split}）：ベッセル部分群に入る項（ほぼ恒等写像）と、残りの項。
+\item \textbf{残りの項が小さい}（\ref{sec:PM-remaining}）：大きさ、利得、個数の三つの材料。二つの出口に共通の、本体。
+\item \textbf{主項}（\ref{sec:PM-main}）：二次モーメントだけが使う。
+\item \textbf{組み立て}（\ref{sec:PM-assemble}）：ほぼ等長と、二次モーメント。
+\item \textbf{実素点の入力}（\ref{sec:PM-real}）：離散系列の係数の周期。
+\end{enumerate}
 
-出口の主張は、定理~\ref{thm:PM-isometry}。証明の段は、これから書く。
+\begin{interpretation}[全体の性格]\label{int:PM-flow}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{型としては、相対跡公式の、幾何の側の評価である。}ポアンカレ級数の内積を、有理点の軌道の和に展開し、主項と、残りを分けて評価する。Lean の注釈が挙げる文献も、その系統（Petersson 1932、Jacquet–Ye 1999、Y. Liu 2014、Michel–Ramakrishnan–Yang 2023、Blomer 2023、Siegel 1935。中身は確かめていない）。
+\item \textbf{道具は、解析と、数の幾何である。}ガロア表現も、$L$ 関数も、出てこない。定理 C の側（良いひねり）とは、道具がまったく違う。
+\item \textbf{レベル $M$ が効く}（主張の形からの読み）。「$M$ を法として合同な有理点の対は、少ない」「合同だと、共通の格子の判別式が大きい」が、残りの項を小さくする仕組みである。誤差が、$b^{-4}$、$b^{-12}$ のような、$b$ の負の冪で出るのは、$M$ を $b$ の $20$ 乗の程度に取ってあるからである。
+\item \textbf{量。}二つの出口の証明に入る宣言は、ポアンカレ写像と、張ることのまとまりの中で、約 2,700（約 42,000 行）。そのうち約 2,200（約 31,000 行）が、二つに共通（残りの項）。ほぼ等長に固有の部分は、約 900 行。二次モーメントに固有の部分（主項）は、約 9,900 行（機械の集計）。
+\end{itemize}
+\end{interpretation}
 
-\subsection{二次モーメント}\label{sec:PM-moment}
+\subsection{写像を作る：ベッセル周期と、ポアンカレ級数}\label{sec:PM-map-build}
 
-出口の主張は、定理~\ref{thm:PM-moment}。証明の段（主項、残りの項）は、これから書く。
+$Y_0$ は、$X_0$ に、$z$ と、$\varrho$ 個の双曲平面を足した空間である（主不等式の組み立ての部の、$m$ の章）。その中に、ベッセル部分群（$\varrho$ 段の冪単の部分と、$U(X_0)$ の積）がある。ポアンカレ写像は、「$Y_0$ の上の形式を、ベッセル部分群の上で積分して、$X_0$ の上の形式と比べる」という周期の、随伴として定義する。具体的には、ポアンカレ級数である：無限素点では、ベッセル関数（離散系列の表現の、行列係数から作る関数）、有限素点では、類の指示関数を取り、有理点 $\gamma$ について足し上げる。
+\begin{itemize}[leftmargin=*,nosep]
+\item 道具：離散系列の表現、ベッセル周期、ポアンカレ級数。
+\item 主な宣言：周期と写像の定義 \lean{besselPeriod}、\lean{poincareAt}。内積の式 \lean{inner_poincareAt}。一般の形（充填データに合う空間の上の）\lean{Filling.Fits.poincareMap}。データの写像が、一般の形と一致すること \lean{poincare_eq_poincareMap_comp}。
+\end{itemize}
+\todo{周期の定義、「合う」の条件、ベッセル関数の定義を、Lean の形で書く。}
 
+\subsection{展開：内積を、有理点の和に}\label{sec:PM-unfold}
+
+出口の主張は、定理~\ref{thm:PM-unfold}。二つのポアンカレ級数の内積 $\langle\kappa\cdot\mathcal{P}e_{a'}, \mathcal{P}e_a\rangle$ を、片方の級数をほどいて、有理点 $\gamma$ についての、積分の和（振幅の和 $A(c, s, c')$）に直す。$s \in \bar{\mathsf G}$ は、$\gamma$ が、$M$ を法として、どの剰余類に入るかを指定する。
+\begin{itemize}[leftmargin=*,nosep]
+\item 道具：ほどく計算（ペテルソンの方法）。和と積分の入れ替えのための、収束の評価。
+\item 主な宣言：\lean{Filling.Fits.petersson_poincare}、振幅の和 \lean{Filling.amplitudeSum}、翻訳の述語 \lean{Filling.HasAmplitudeBlocks}。
+\item ここから先の主題は、振幅の和の評価で、保型形式の空間は出てこない。「振幅の区画を持つ」は、写像 $P$ の言葉と、数 $A(c, s, c')$ の言葉をつなぐ、翻訳である。
+\end{itemize}
+\todo{項（有理点 $\gamma$ で、$h_c^{-1}\gamma h_{c'}$ が整、還元が $s$ のもの）、類の切り取りの関数、振幅の積分の定義を、Lean の形で書く。}
+
+\subsection{和を二つに分ける：ベッセル部分群の項と、残りの項}\label{sec:PM-split}
+
+振幅の和を、$\gamma$ がベッセル部分群に入る項と、それ以外（残りの項）に分ける。作用素で言うと、$P_s = P^*\rho(s)P$ を、ベッセル部分群の項だけで作った作用素 $r_\psi(s)$ と、差 $P_s - r_\psi(s)$ に分ける。$r_\psi(s)$ は、計算できる（$s$ がベッセル部分群の像 $\bar{R}_0$ に入るとき、ユニタリな作用素）。
+\begin{itemize}[leftmargin=*,nosep]
+\item 主な宣言：\lean{Filling.besselTranslate}（$r_\psi(s)$）。
+\item $\|P_s\|^2$ を扱うので、残りの項の評価は、有理点の\textbf{対} $(\gamma, \gamma')$ についての和になる。同じ $s$ を持つ対、つまり、$M$ を法として合同な対である。
+\end{itemize}
+\todo{ベッセル部分群、その像 $\bar{R}_0$、$r_\psi(s)$ の定義と、「ベッセル部分群の項が、ほぼ恒等写像になる」の主張。}
+
+\subsection{残りの項が小さいこと}\label{sec:PM-remaining}
+
+二つの出口に共通の、本体である（約 31,000 行）。出口は
+\[
+  \sum_{s}\bigl\|P_s - r_\psi(s)\bigr\|_{\mathrm{HS}}^2 \;\le\; b^{-12}\,\mathcal{D}_{\mathrm{id}}
+\]
+（和は、$p_i$ の上で、$\bar{R}_0$ の元と一致する $s$ について。\lean{Filling.secondMoment_compl_besselS_le}。主張は、振幅の和だけについての不等式で、$P$ も $\rho$ も出てこない）。対の和を、三つの材料で抑える。
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.1\linewidth}p{0.42\linewidth}p{0.4\linewidth}@{}}
+\toprule
+材料 & 何を言うか & 道具 \\
+\midrule
+大きさ & 一つの軌道の、振幅の積分の上界 & 実素点でのベッセル関数の評価、重み付きのシューアの判定法、ソボレフの評価 \\
+利得 & 二つの項が、$M$ を法として合同だと、共通の格子の判別式が大きい & 項ごとに決まる等方的な部分空間（リンク）と、その格子 \\
+個数 & そういう対の個数 & 数体上のジーゲルの補題、判別式の小さい格子の数え上げ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*,nosep]
+\item 準備：有理点 $\gamma$ ごとに、胞の階数（ブルハ分解の胞の番号）と、リンクを定める。「近い」項だけが寄与する。
+\item まとめ方（ファイルの冒頭の解説による）：リンクの違う対（と、退化した対）の寄与は、$b^{-kf}\,\mathcal{D}_{\mathrm{id}}$ 以下。リンクの同じ対は、ブロックが「出会う」素点のノルムの分だけ得をする。最後に、平方を展開して、$b^{-12}\,\mathcal{D}_{\mathrm{id}}$ にまとめる。
+\item 各素点での、軌道の測度（局所密度）の計算が、これらを支える。
+\end{itemize}
+\todo{項の分類（胞の階数、リンク、近い項）の定義。三つの材料の、それぞれの出口の主張。}
+
+\subsection{主項}\label{sec:PM-main}
+
+二次モーメントだけが使う（約 9,900 行）。ベッセル部分群から遠い $s$ では、残りの項ではなく、主な寄与そのものを評価する必要がある。
+\begin{enumerate}[leftmargin=*,nosep]
+\item 開いた胞（いちばん大きい胞）の上の和を、取り出す。
+\item それを、有限素点でのクルースターマン和と、無限素点での軌道積分の積に分ける（局所化）。
+\item ジーゲルの公式（格子点の和を、積分で置き換える）を、一段使う。
+\item 片側のポアソン和と、篩で、有限素点の条件を処理する。
+\item 定数を合わせる。
+\end{enumerate}
+\todo{五つの段の、出口の主張。}
+
+\subsection{組み立て}\label{sec:PM-assemble}
+
+\subsubsection{ほぼ等長}\label{sec:PM-isometry}
+
+出口の主張は、定理~\ref{thm:PM-isometry}。三段である。
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{$P^*P$ は、ほぼ恒等写像}：$\|P^*P - 1\|_{\mathrm{HS}}^2 \le b^{-12}D_X$（\lean{Filling.HasAmplitudeBlocks.hilbertSchmidtNorm_sub_one_sq_le}）。残りの項の評価（\ref{sec:PM-remaining}）から。$s \in \bar{R}_0$ では $P_s - r_\psi(s) = (P^*P - 1)\,r_\psi(s)$ で、これは $P^*P - 1$ と同じノルムを持つ。
+\item \textbf{射影 $e_0$ は、あまり削らない}：$\|(1 - \rho(e_0))P\|_{\mathrm{HS}}^2 \le 4\,b^{-4}D_X$（\lean{Filling.HasAmplitudeBlocks.hilbertSchmidtNorm_one_sub_piTensorElem_comp_sq_le}）。素数 $p_i$ ごとに、冪等元 $g_i$ の条件と、残りの項の評価を使う。データへの当てはめでは、$g_i$ の条件は、「悪い型が少ない」（有限体の上の一般線形群の表現の数え上げ）から出る。
+\item \textbf{抽象の補題}：$\|A^*A - 1\|_{\mathrm{HS}}^2 \le \varepsilon^2\dim$ なら、$A$ は誤差 $\varepsilon$ でほぼ等長（\lean{isNearIsometry_of_hilbertSchmidtNorm_le}）。1、2 と合わせて、$5\,b^{-4}$。
+\end{enumerate}
+
+\subsubsection{二次モーメント}\label{sec:PM-moment}
+
+出口の主張は、定理~\ref{thm:PM-moment}。$s \mapsto \|P_s\|_{\mathrm{HS}}^2$ が、$\bar{\mathsf G}$ の上の、正型の関数であることを使う。固定する素点を一つずつ増やしながら、残りの項（\ref{sec:PM-remaining}）と、主項（\ref{sec:PM-main}）を当てはめる。
+\todo{正型の関数についての補題、固定群についての最大の取り方、丸める前の上界 $\tfrac{1 + 4u}{1 - u}\,\mathcal{D}_{\mathrm{main}}$（$u = b^{-4}$）。}
+
+\subsection{実素点の入力：離散系列の係数の周期}\label{sec:PM-real}
+
+写像を作る段と、残りの項の「大きさ」で使う、ベッセル関数の性質（大きさ、周期の下界）は、離散系列の表現の行列係数を、ラプラスの方法（停留点のまわりの展開）で評価して出す。データも、充填データも取らない、一般の表現論である。Lean では、独立したまとまり（\src{New/DiscreteSeries}）になっている。下界（補助の形式）も、ここを使う。
+\begin{itemize}[leftmargin=*,nosep]
+\item 主な宣言：\lean{IsLaplaceDatum.laplace_method}、\lean{IsSteep.stationaryPeriodPoint_spec}。
+\end{itemize}
+\todo{出口の主張。}
 
 \section{定理 C：共体積と指数の下界}\label{part:C}
 

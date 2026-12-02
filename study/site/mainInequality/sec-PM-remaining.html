@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.6 残りの項が小さいこと — 主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</a><ol><li><a href="part-assembly.html" class=""><span class="no">1</span>主不等式の組み立て</a></li><li><a href="part-A.html" class=""><span class="no">2</span>定理 A：持ち上げた保型形式の、大きさと割り切れ方</a></li><li><a href="part-PM.html" class=""><span class="no">3</span>ポアンカレ写像：ほぼ等長と、二次モーメント</a><ol><li><a href="sec-PM-exits.html" class=""><span class="no">3.1</span>出口の主張</a></li><li><a href="sec-PM-flow.html" class=""><span class="no">3.2</span>議論の流れ</a></li><li><a href="sec-PM-map-build.html" class=""><span class="no">3.3</span>写像を作る：ベッセル周期と、ポアンカレ級数</a></li><li><a href="sec-PM-unfold.html" class=""><span class="no">3.4</span>展開：内積を、有理点の和に</a></li><li><a href="sec-PM-split.html" class=""><span class="no">3.5</span>和を二つに分ける：ベッセル部分群の項と、残りの項</a></li><li><a href="sec-PM-remaining.html" class="cur"><span class="no">3.6</span>残りの項が小さいこと</a></li><li><a href="sec-PM-main.html" class=""><span class="no">3.7</span>主項</a></li><li><a href="sec-PM-assemble.html" class=""><span class="no">3.8</span>組み立て</a></li><li><a href="sec-PM-real.html" class=""><span class="no">3.9</span>実素点の入力：離散系列の係数の周期</a></li></ol></li><li><a href="part-C.html" class=""><span class="no">4</span>定理 C：共体積と指数の下界</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-PM.html">3 ポアンカレ写像：ほぼ等長と、二次モーメント</a></div>
+<h2 id="sec:PM-remaining"><span class="secno" data-lv="1">3.6</span> 残りの項が小さいこと</h2>
+<p><span class="anchor"></span></p>
+<p>二つの出口に共通の、本体である（約 31,000 行）。出口は <span class="math display">\[\sum_{s}\bigl\|P_s - r_\psi(s)\bigr\|_{\mathrm{HS}}^2 \;\le\; b^{-12}\,\mathcal{D}_{\mathrm{id}}\]</span> （和は、<span class="math inline">\(p_i\)</span> の上で、<span class="math inline">\(\bar{R}_0\)</span> の元と一致する <span class="math inline">\(s\)</span> について。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/RemainingTerms/SquareExpansion.lean#L673"><code>Filling.secondMoment_compl_besselS_le</code></a>。主張は、振幅の和だけについての不等式で、<span class="math inline">\(P\)</span> も <span class="math inline">\(\rho\)</span> も出てこない）。対の和を、三つの材料で抑える。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 42%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">材料</th>
+<th style="text-align: left;">何を言うか</th>
+<th style="text-align: left;">道具</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">大きさ</td>
+<td style="text-align: left;">一つの軌道の、振幅の積分の上界</td>
+<td style="text-align: left;">実素点でのベッセル関数の評価、重み付きのシューアの判定法、ソボレフの評価</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">利得</td>
+<td style="text-align: left;">二つの項が、<span class="math inline">\(M\)</span> を法として合同だと、共通の格子の判別式が大きい</td>
+<td style="text-align: left;">項ごとに決まる等方的な部分空間（リンク）と、その格子</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">個数</td>
+<td style="text-align: left;">そういう対の個数</td>
+<td style="text-align: left;">数体上のジーゲルの補題、判別式の小さい格子の数え上げ</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ul>
+<li><p>準備：有理点 <span class="math inline">\(\gamma\)</span> ごとに、胞の階数（ブルハ分解の胞の番号）と、リンクを定める。「近い」項だけが寄与する。</p></li>
+<li><p>まとめ方（ファイルの冒頭の解説による）：リンクの違う対（と、退化した対）の寄与は、<span class="math inline">\(b^{-kf}\,\mathcal{D}_{\mathrm{id}}\)</span> 以下。リンクの同じ対は、ブロックが「出会う」素点のノルムの分だけ得をする。最後に、平方を展開して、<span class="math inline">\(b^{-12}\,\mathcal{D}_{\mathrm{id}}\)</span> にまとめる。</p></li>
+<li><p>各素点での、軌道の測度（局所密度）の計算が、これらを支える。</p></li>
+</ul>
+
+<div class="pager"><span><a href="sec-PM-split.html">← 3.5 和を二つに分ける：ベッセル部分群の項と、残りの項</a></span><span><a href="sec-PM-main.html">3.7 主項 →</a></span></div></main></div></body></html>

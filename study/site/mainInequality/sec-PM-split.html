@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.5 和を二つに分ける：ベッセル部分群の項と、残りの項 — 主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</a><ol><li><a href="part-assembly.html" class=""><span class="no">1</span>主不等式の組み立て</a></li><li><a href="part-A.html" class=""><span class="no">2</span>定理 A：持ち上げた保型形式の、大きさと割り切れ方</a></li><li><a href="part-PM.html" class=""><span class="no">3</span>ポアンカレ写像：ほぼ等長と、二次モーメント</a><ol><li><a href="sec-PM-exits.html" class=""><span class="no">3.1</span>出口の主張</a></li><li><a href="sec-PM-flow.html" class=""><span class="no">3.2</span>議論の流れ</a></li><li><a href="sec-PM-map-build.html" class=""><span class="no">3.3</span>写像を作る：ベッセル周期と、ポアンカレ級数</a></li><li><a href="sec-PM-unfold.html" class=""><span class="no">3.4</span>展開：内積を、有理点の和に</a></li><li><a href="sec-PM-split.html" class="cur"><span class="no">3.5</span>和を二つに分ける：ベッセル部分群の項と、残りの項</a></li><li><a href="sec-PM-remaining.html" class=""><span class="no">3.6</span>残りの項が小さいこと</a></li><li><a href="sec-PM-main.html" class=""><span class="no">3.7</span>主項</a></li><li><a href="sec-PM-assemble.html" class=""><span class="no">3.8</span>組み立て</a></li><li><a href="sec-PM-real.html" class=""><span class="no">3.9</span>実素点の入力：離散系列の係数の周期</a></li></ol></li><li><a href="part-C.html" class=""><span class="no">4</span>定理 C：共体積と指数の下界</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-PM.html">3 ポアンカレ写像：ほぼ等長と、二次モーメント</a></div>
+<h2 id="sec:PM-split"><span class="secno" data-lv="1">3.5</span> 和を二つに分ける：ベッセル部分群の項と、残りの項</h2>
+<p><span class="anchor"></span></p>
+<p>振幅の和を、<span class="math inline">\(\gamma\)</span> がベッセル部分群に入る項と、それ以外（残りの項）に分ける。作用素で言うと、<span class="math inline">\(P_s = P^*\rho(s)P\)</span> を、ベッセル部分群の項だけで作った作用素 <span class="math inline">\(r_\psi(s)\)</span> と、差 <span class="math inline">\(P_s - r_\psi(s)\)</span> に分ける。<span class="math inline">\(r_\psi(s)\)</span> は、計算できる（<span class="math inline">\(s\)</span> がベッセル部分群の像 <span class="math inline">\(\bar{R}_0\)</span> に入るとき、ユニタリな作用素）。</p>
+<ul>
+<li><p>主な宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/AmplitudeBlocks/Moments.lean#L85"><code>Filling.besselTranslate</code></a>（<span class="math inline">\(r_\psi(s)\)</span>）。</p></li>
+<li><p><span class="math inline">\(\|P_s\|^2\)</span> を扱うので、残りの項の評価は、有理点の<strong>対</strong> <span class="math inline">\((\gamma, \gamma&#39;)\)</span> についての和になる。同じ <span class="math inline">\(s\)</span> を持つ対、つまり、<span class="math inline">\(M\)</span> を法として合同な対である。</p></li>
+</ul>
+
+<div class="pager"><span><a href="sec-PM-unfold.html">← 3.4 展開：内積を、有理点の和に</a></span><span><a href="sec-PM-remaining.html">3.6 残りの項が小さいこと →</a></span></div></main></div></body></html>
