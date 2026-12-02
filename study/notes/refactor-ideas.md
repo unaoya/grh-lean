@@ -1171,3 +1171,7 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 ## 2026-12-02 の追記：候補 123（PoincareMap と Spanning の配置）
 
 二つの調査（`findings-poincaremap-structure.md`、`findings-spanning-structure.md`）から、人が決めた：境目は二次モーメント定理の外側（Spanning の主項・局所密度・組み立てを PoincareMap へ）。PoincareMap の中は全部 D なし（仮定は `Filling` とその条件で入れる）。Spanning は D を取ってよいが、最後だけにできるならそうする。D への当てはめ（7 ファイル・107 宣言）の置き場所は、レーンの案の報告を待つ。`Periods` の新しいフォルダは人の判断待ち。定理 B の丸めと 2 倍の往復を外す。`Filling` の欄の丸めは大きいので、まず表と規模の報告だけ。
+
+## 2026-12-02 の追記：候補 124（JetEstimates を、jet そのものの評価だけに）
+
+人と中身を見て決めた：フォルダの主題は jet（テータ関数のテイラー係数）の評価 ①・③・④ だけ。jet の評価を持ち上げの作用素の評価に直す議論は、共有されるものは `ThetaLift`、上界だけが使う場合分けは上界の `Divisibility`。数の不等式 `le_divisibilityBound` も上界へ。② は jet の評価を使っていない（閉包に JetEstimates の宣言が 0）ので、`ThetaLift/HeckeValues` のままでよい。配置の案は `study/notes/layout-jet.json`、依存のデータの上で逆向きの辺 0。依頼の文は `refactor-handoff.md` の候補 124（まだ送っていない）。

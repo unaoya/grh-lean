@@ -1274,6 +1274,31 @@ code-quality.md の 7.3.1（仮定の数から、結論の数を出す）の適�
 
 条件：五つの主定理、Statements は不変。上界・下界・主不等式が使う宣言の署名を変える時、D への当てはめの置き場所を決める時は、先に報告。段 1 → 2 → 3 → 4 の順に、段ごとに印を。候補 122（良いひねり）とは触る所が重ならない。
 
+### 候補 124：jet の評価（New/JetEstimates）を、jet そのものの評価だけにする（2026-12-02。人が決めた。レーンは監視が割り当てる。**まだ送っていない。人に見せてから**）
+
+人の考え：上界で要るのは「テータ持ち上げを jet の話に書き換え、jet の評価を使って、持ち上げの作用素の評価を出す」議論。その議論は、持ち上げの側か、上界に置く。jet の評価のフォルダでやる話ではない（大きさも、p 進も）。jet でも持ち上げでもないものは、ここに置かない。
+
+調べたこと（宣言の単位。道具 `study/tools/folder_exports.py`、`layout_check.py`。主張と docstring は読んだ。証明は読んでいない）：
+- 外から使われる宣言は 22。行き先で三つに分かれる：上界の A(b)（7）、大きさ（3。上界の A(a) と下界）、下界・良いひねりだけ（12）。
+- ファイルは、主張の主題で三つに分かれる。
+  1. **jet そのもの**（`ThetaLift` を一切使わない）：① 大きさ `Kernels/GaloisJetBounds`（D なし）、③ 付値の下界 `Divisibility/{PredictedDivisibility, NullFrames, MinorJetDivisibility}`・`Vacuum/*`（D なし）、④ 鋭さ `Sharpness/{Cases, BoundAttained}`（D を取るが、使うのは `Setting` の数だけ）。
+  2. **jet の評価を、持ち上げに当てはめたもの**（主張は、核・持ち上げについて）：`Kernels/ThetaLiftGauge`（ゲージへの橋 `Kernel.raises`。D なし）、`Kernels/DefiniteKernelSize`、`AlgebraicPartIntegrality`、`HeckeValues/AlgebraicPartJetBounds`、`Divisibility/StandardLiftValuation`、`Divisibility/NeighborLiftValuation`、`Kernels/LevelPrimeLiftValuation`。
+  3. **jet でも持ち上げでもないもの**：`Divisibility/JetExponent`（`divisibilityBound`、`le_divisibilityBound` と数の補題。割り切れ方の予想の値を、利得 g_p・衝突の和・loss_p と比べる）。
+- 以前の整理の ②（`exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`。`ThetaLift/HeckeValues/PairLiftConjugateNorm`）は、証明の閉包に JetEstimates の宣言が一つも無い。jet の評価ではなく、持ち上げのノルムの公式。いまの場所でよい。
+
+**依頼（配置）。**
+- `JetEstimates` に残す：上の 1（①・③・④）。一番上に、出口のファイルを三つ（① `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` と `jetSizeBound`・`schurGrowthExponent`、③ `norm_schurJet_jetSeries_le_of_charges`、④ `sharpnessVacuumScale_spec` とその定義）。サブディレクトリは主題で（大きさ、割り切れ方、鋭さ。`Kernels`・`Vacuum` という名前はやめる。`Vacuum/Divisibility` と `Divisibility/` の言葉の重なりを解く）。`ThetaLift`・`AutomorphicForm` を読まないので、フォルダの順は `ThetaFunction` のすぐ上、`ThetaLift` の下。
+- `ThetaLift` へ：`ThetaLiftGauge`（核のゲージ。上界・下界の両方が使う）、`DefiniteKernelSize`（下界・良いひねり・交換）、`AlgebraicPartIntegrality`・`AlgebraicPartJetBounds`（`ThetaLift/HeckeValues`、② の隣。良いひねりも使うので、下界には置けない）。`ThetaLift` の中では、jet の評価を使う部分が、使わない部分の上に来る。
+- 上界の `Divisibility` へ：`JetExponent`、`StandardLiftValuation`、`NeighborLiftValuation`、`LevelPrimeLiftValuation`（使い手は上界だけ。A(b) の場合分けと勘定）。
+- 確かめ：この配置で、依存のデータの上では逆向きの辺 0（`PYTHONHASHSEED=0 python3 -P -s study/tools/layout_check.py grh-snapshot study/notes/layout-jet.json --drop-shared-proofs`。順は 基礎 < jet < 保型形式・持ち上げ < 持ち上げへの当てはめ < 交換・ポアンカレ写像・張ること・良いひねり・下界 < 上界）。Lean では試していない。
+
+**依頼（中身。配置の後で）。**
+- ④（`Sharpness`、57 宣言のうち 45 が D を取る）と、上界へ移す 4 ファイル、`DefiniteKernelSize`、`AlgebraicPart*` を、D を取らない形に（code-quality.md 7.2。要る数と不等式を仮定に）。まず、どの条件を使うかの表と、署名の案を報告。
+- `le_divisibilityBound` は、「列の数と重さがこういう関係なら、予想の値はこれ以上」という数の不等式。仮定を明示した一般の形にできるかを報告。
+- 丸め（7.3.1）：`norm_map_integralAlgebraicPart_le` の exp(x³⁴)、`sharpnessVacuumScale_spec` の exp(f m b / k) と次数の範囲 κ ≤ l ≤ κ + x⁴²、`divisibilityBound` の f n³(1 + log_p B)。出どころの分かる量に。
+
+条件：五つの主定理、Statements は不変。上界・下界・良いひねり・交換が使う宣言の署名を変える時は、先に報告。候補 119（下界）・121・122（良いひねり）・120（交換）の移動と、import の向きを合わせる。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。

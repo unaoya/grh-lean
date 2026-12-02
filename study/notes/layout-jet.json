@@ -1,0 +1,14 @@
+{"order":["Base","Jet","Mid","LiftJet","Others","UpperBound","Main"],
+ "rules":[
+  ["^JetEstimates\\.Kernels\\.GaloisJetBounds$","Jet"],
+  ["^JetEstimates\\.Divisibility\\.(PredictedDivisibility|NullFrames|MinorJetDivisibility)$","Jet"],
+  ["^JetEstimates\\.Vacuum\\.","Jet"],
+  ["^JetEstimates\\.Sharpness\\.","Jet"],
+  ["^JetEstimates\\.Kernels\\.(ThetaLiftGauge|DefiniteKernelSize)$","LiftJet"],
+  ["^JetEstimates\\.(AlgebraicPartIntegrality|HeckeValues\\.AlgebraicPartJetBounds)$","LiftJet"],
+  ["^JetEstimates\\.","UpperBound"],
+  ["^(Setting|NumberTheory|YoungDiagram|Lattice|ElementaryDivisors|ThetaFunction)(\\.|$)","Base"],
+  ["^(AutomorphicForm|ThetaLift)(\\.|$)","Mid"],
+  ["^(Exchange|PoincareMap|Spanning|GoodTwists|LowerBound)(\\.|$)","Others"],
+  ["^UpperBound(\\.|$)","UpperBound"],
+  [".*","Main"]]}
