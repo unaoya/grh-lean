@@ -3496,7 +3496,7 @@ $\mathrm{sel} \in [0, \infty]$ とする。$y \in \mathcal{A}(V)$ が、$\mathca
 (4) は流れの (a) の出口、(5) は (b)（定理~\ref{thm:C-twistgeneral} の (2)）の出口の形である。
 
 \begin{theorem}[分母の上界]\label{thm:C-ribet}
-\leanhead{\lean{exists_operator_ellVal_le_liftValuationBound}、\lean{liftValuationBound}、\lean{IsAuxTwist}}{New/GoodTwists/Denominators/DenominatorBound.lean:363、New/GoodTwists/Denominators/RibetOperators.lean:20、New/GoodTwists/Selmer/AuxiliaryTwists.lean:30}
+\leanhead{\lean{exists_linearMap_eq_smul_mem_integralForm_of_admissibleData}、\lean{exists_operator_ellVal_le_liftValuationBound}、\lean{liftValuationBound}、\lean{IsAuxTwist}}{New/LowerBound/RegularFamily/DenominatorForLifts.lean:206、New/GoodTwists/Denominators/DenominatorBound.lean:363、New/GoodTwists/Denominators/RibetOperators.lean:20、New/GoodTwists/Selmer/AuxiliaryTwists.lean:30}
 $\vartheta$ が、悪い素点について補助的で、分岐が $\mathrm{ram}$ 以下とする（導手とその共役が悪い素点を避け、$\vartheta^{-1}$ の $p$ 進の指標が反円分的で、$\sum_wv(\vartheta^{-1}(\gamma_w) - 1) \le \mathrm{ram}$）。$\mathrm{sel} < \infty$、$\mathcal{Z} \subset \mathrm{span}_{\mathbb{C}}\{\mathcal{Z}$ の持ち上げの生成元$\}$ とする。このとき、$\Lambda \in \mathrm{End}_{\mathbb{C}}(\mathcal{Z})$ があって
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\Lambda$ は、ヘッケの固有空間を保つ。
@@ -3509,9 +3509,16 @@ $\vartheta$ が、悪い素点について補助的で、分岐が $\mathrm{ram}
 \end{theorem}
 
 \begin{theorem}[分母の上界、出口の形]\label{thm:C-ribetexit}
-\leanhead{\lean{denominatorLe_clearingBound}}{New/GoodTwists/Denominators/DenominatorBound.lean:448}
+\leanhead{\lean{denominatorLe_clearingBound_of_admissibleData}、\lean{denominatorLe_clearingBound}}{New/LowerBound/RegularFamily/DenominatorForLifts.lean:338、New/GoodTwists/Denominators/DenominatorBound.lean:448}
 定理~\ref{thm:C-ribet} で $\mathrm{ram} = \mathrm{sel} = e_p$ のとき、$\mathcal{Z}$ への射影の分母は、$\iota$ で $c_p\log p$ 以下である（$e_p$、$c_p$ は定義~\ref{def:C-localexp}）。
 \end{theorem}
+
+\noindent\textbf{Lean での分かれ方}（印 \texttt{snap-20261202-10} から。主張を読んだ）。定理~\ref{thm:C-ribet} は、Lean では二つの宣言を合わせたものである。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{生成元一つの作用素}（データを取る。下界の側 \src{New/LowerBound/RegularFamily/DenominatorForLifts.lean}。\lean{exists_linearMap_eq_smul_mem_integralForm_of_admissibleData}）：$\vartheta$ の仮定と、$0$ でない持ち上げの生成元 $v_0$（$\mathrm{sel} < \infty$）から、線形写像 $G$ を作る。どの生成元も $G$ の固有ベクトルで、$v_0$ での固有値の付値は (2) の右辺以下、整性 (3) が成り立つ。
+\item \textbf{組み立て}（データを取らない。良いひねりの側。\lean{exists_operator_ellVal_le_liftValuationBound}）：$\mathcal{Z}$ を張る集合 $A$ の元が、どれも持ち上げで、元ごとに上の形の $G$ があれば、$\mathcal{Z}$ の上の一つの作用素 $\Lambda$ で、(1)〜(3) を満たすものがある。数 $\mathrm{ram}$、$\mathrm{sel}$、局所の損、誤差は、引数である（$\lambda_p$、$\eta_p$ に限らない）。
+\end{itemize}
+出口（定理~\ref{thm:C-ribetexit}）も同じ形に分かれた：データを取らない \lean{denominatorLe_clearingBound}（$\Lambda$、固有値の付値の上界、類の安定化群の位数の公倍数から、分母の述語を出す。仮定は、付値の上界 $+\,v_p(\text{公倍数}) \le r'\cdot\beta$）と、データへの当てはめ \lean{denominatorLe_clearingBound_of_admissibleData}。良いひねりのまとまりからデータを外す依頼（候補 122）の結果である。
 
 \begin{interpretation}[何を言っているか、どういう仕組みか]\label{int:C-ribet}
 \begin{itemize}[leftmargin=*,nosep]
