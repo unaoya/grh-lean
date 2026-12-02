@@ -46,5 +46,64 @@
 <p>このとき <span class="math inline">\(0 \le c + 2\delta + n&#39;\,(b_{\mathrm{short}} + b_{\mathrm{denom}}) + b_{\mathrm{vol}}\)</span>。</p>
 </div>
 <p>定数は、すべて仮定の数で、丸めは無い。目標の空間に固有のことは使わず、「ひねりごとの線形写像と、整な部分加群」という一般の設定（Lean の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Lattice/TwistedLattice.lean#L110"><code>TwistedLattice</code></a>）で述べてある。</p>
+<div class="proof">
+<p><em>証明の骨組み（Lean の本文を読んだ。行列を掛けてグラム行列式を抑える補題は、主張だけ）.</em> <span class="math inline">\(v = (y_1, \dots, y_n, z_1, \dots, z_{n&#39;})\)</span> と書く。<span class="math inline">\(\psi \in \mathrm{Tw}^{(m)}\)</span> について <span class="math inline">\(w(\psi) = \det\bigl(\langle\Theta_\psi v_i, \Theta_\psi v_k\rangle\bigr)\)</span>（グラム行列式）と置き、<span class="math inline">\(w = w(1)\)</span> とする。<span class="math inline">\(v\)</span> は基底で <span class="math inline">\(\Theta_1\)</span> は単射なので、<span class="math inline">\(w \ne 0\)</span>。<span class="math inline">\(w\)</span> は、<span class="math inline">\(\iota\)</span> によらない一つの数である。この <span class="math inline">\(w\)</span> の大きさを、すべての素点で上から抑え、積公式に入れる。</p>
+<ol class="ol-plain">
+<li><p><strong>無限素点。</strong>仮定 (1) の共体積と、(3) から、<span class="math inline">\(|\sigma(w)| \le \exp\bigl(c + n&#39;\,b_{\mathrm{short}}\bigr)\)</span>（<span class="math inline">\(\forall\,\sigma\)</span>）。指数も高さも使わない。</p></li>
+<li><p><strong>有限素点では、<span class="math inline">\(w\)</span> を二つに分ける。</strong>グラム行列式は、体積と、基底の行列式の積である：<span class="math inline">\(w(\psi) = Z(\psi)\cdot\det\bigl(\langle v_i, v_k\rangle\bigr)\)</span>。だから、<span class="math inline">\(\iota\)</span> ごとに <span class="math display">\[w \;=\; X_\iota\cdot Y_\iota,\qquad X_\iota = |\gamma(\xi_\iota)|^{2n&#39;}\,w(\xi_\iota),\qquad Y_\iota = |\gamma(\xi_\iota)|^{-2n&#39;}\,\frac{Z(1)}{Z(\xi_\iota)} .\]</span> <span class="math inline">\(X_\iota\)</span> は、ひねった側のグラム行列式、<span class="math inline">\(Y_\iota\)</span> は、ひねらない体積とひねった体積の比である。</p></li>
+<li><p><strong><span class="math inline">\(X_\iota\)</span> に、指数を使う。</strong>仮定 (1) の指数から、<span class="math inline">\(\iota\)</span> と、その複素共役 <span class="math inline">\(\bar\iota\)</span> について、行列 <span class="math inline">\(u\)</span>、<span class="math inline">\(u&#39;\)</span> を取り出す。<span class="math inline">\(u\,y\)</span> は <span class="math inline">\(\mathcal{T}_\iota\)</span> に入るので、<span class="math inline">\(\Theta_{\xi_\iota}(u\,y)\)</span> は <span class="math inline">\(\iota\)</span> で整。<span class="math inline">\(\gamma(\xi_\iota)\,\Theta_{\xi_\iota}(z_i)\)</span> も整（仮定 (2)）。<span class="math inline">\(\bar\iota\)</span> で整なものと、<span class="math inline">\(\iota\)</span> で整なものの内積は、<span class="math inline">\(\iota\)</span> で整なので、取り直した族のグラム行列式は、<span class="math inline">\(\iota\)</span> で <span class="math inline">\(1\)</span> 以下。<span class="math inline">\(\det u\)</span>、<span class="math inline">\(\det u&#39;\)</span> の分を戻して <span class="math display">\[|\iota(X_\iota)|_p \;\le\; p^{2e_p} .\]</span></p></li>
+<li><p><strong><span class="math inline">\(Y_\iota\)</span> に、高さを使う。</strong>仮定 (4) と、高さの積の規則から、族 <span class="math inline">\((Y_\iota)_\iota\)</span> の高さは <span class="math inline">\(n&#39;\,b_{\mathrm{denom}} + b_{\mathrm{vol}}\)</span> 以下。つまり、数 <span class="math inline">\(H \ne 0\)</span>、<span class="math inline">\(\alpha\)</span>、<span class="math inline">\((h_p)\)</span> があって、<span class="math inline">\(|\sigma(H)| \le e^{\alpha}\)</span>、<span class="math inline">\(|\iota(H\,Y_\iota)|_p \le p^{h_p}\)</span>、<span class="math inline">\(\alpha + \sum_{p \in U}h_p\log p \le n&#39;\,b_{\mathrm{denom}} + b_{\mathrm{vol}}\)</span>。</p></li>
+<li><p><strong>積公式</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Lattice/Heights.lean#L247"><code>HeightLe.neg_le_of_norm_map_le_mul_of_local_norm_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Lattice/Heights.lean#L194"><code>HeightLe.nonneg_of_norm_le_of_sum_mul_log_le</code></a>）。<span class="math inline">\(0\)</span> でない数 <span class="math inline">\(H\,w\)</span> について <span class="math display">\[|\sigma(H\,w)| \le e^{\alpha}\cdot e^{c + n&#39; b_{\mathrm{short}}},\qquad |\iota(H\,w)|_p = |\iota(H\,Y_\iota)|_p\cdot|\iota(X_\iota)|_p \le p^{h_p + 2e_p} .\]</span> <span class="math inline">\(0\)</span> でない代数的数の、すべての素点での大きさの対数の和は <span class="math inline">\(0\)</span> なので <span class="math display">\[0 \;\le\; \bigl(\alpha + c + n&#39;\,b_{\mathrm{short}}\bigr) + \sum_{p \in U}(h_p + 2e_p)\log p \;\le\; c + 2\delta + n&#39;\,(b_{\mathrm{short}} + b_{\mathrm{denom}}) + b_{\mathrm{vol}}\]</span> （<span class="math inline">\(U\)</span> は、<span class="math inline">\(S\)</span> と、<span class="math inline">\(H\,w\)</span> のノルムの分子・分母に出る素数を含む、十分大きい有限集合）。</p></li>
+</ol>
+<p> ◻</p>
+</div>
+<div class="env ex" data-num="2.5" id="int:C-whydefs"><p class="env-head"><span class="env-name">解釈 2.5</span><span class="env-title">（指数と高さの定義が、あの形である理由）</span></p>
+<p> 証明できることは、素点の種類で分かれている：ひねらない量 <span class="math inline">\(\Theta_1\)</span> は、無限素点（<span class="math inline">\(\sigma\)</span>）でしか測れない。<span class="math inline">\(\xi_\iota\)</span> でひねった量は、<span class="math inline">\(\iota\)</span> でしか測れない（<span class="math inline">\(\xi_\iota\)</span> は <span class="math inline">\(\iota\)</span> ごとに選ぶので、無限素点には持っていけない）。積公式に乗せられるのは、<span class="math inline">\(\iota\)</span> によらない一つの数 <span class="math inline">\(w\)</span> だけである。そこで、<span class="math inline">\(\iota\)</span> ごとに <span class="math inline">\(w = X_\iota\,Y_\iota\)</span> と分ける。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">指数</th>
+<th style="text-align: left;">高さ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">抑えるもの</td>
+<td style="text-align: left;"><span class="math inline">\(X_\iota\)</span>（ひねった側のグラム行列式）</td>
+<td style="text-align: left;"><span class="math inline">\(Y_\iota\)</span>（ひねらない体積とひねった体積の比）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">掛けるもの</td>
+<td style="text-align: left;">行列 <span class="math inline">\(u\)</span>。<span class="math inline">\(\iota\)</span> ごとに別でよい</td>
+<td style="text-align: left;">乗数 <span class="math inline">\(H\)</span>。<span class="math inline">\(\iota\)</span> によらない一つの数</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">掛けると</td>
+<td style="text-align: left;">族が <span class="math inline">\(\mathcal{T}_\iota\)</span> に入り、グラム行列が <span class="math inline">\(\iota\)</span> で整になる</td>
+<td style="text-align: left;"><span class="math inline">\(H\,Y_\iota\)</span> が、ひねった側だけの量になり、<span class="math inline">\(\iota\)</span> で測れる</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">費用</td>
+<td style="text-align: left;"><span class="math inline">\(\det u\)</span> の <span class="math inline">\(\iota\)</span> での大きさ：<span class="math inline">\(p^{2e_p}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(H\)</span> の無限素点での大きさ <span class="math inline">\(e^{\alpha}\)</span> と、<span class="math inline">\(H\,Y_\iota\)</span> の <span class="math inline">\(\iota\)</span> での大きさ <span class="math inline">\(p^{h_p}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">無限素点との関係</td>
+<td style="text-align: left;">無い（完全に局所）</td>
+<td style="text-align: left;"><span class="math inline">\(H\)</span> を通して、つながる</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>指数が測っているのは、族 <span class="math inline">\(y\)</span> そのものではなく、<span class="math inline">\(y\)</span> を整な部分 <span class="math inline">\(\mathcal{T}_\iota\)</span> へ運ぶ行列の行列式である：<span class="math inline">\(y\)</span> の張る <span class="math inline">\(\mathcal{O}_\iota\)</span> 加群の中に、<span class="math inline">\(\mathcal{T}_\iota\)</span> に含まれる部分加群（<span class="math inline">\(u\,y\)</span> の張るもの）があって、取り替えの行列式の付値が <span class="math inline">\(e\)</span> 以下、という主張である。Lean は、指数や高さという量を定義せず、行列 <span class="math inline">\(u\)</span>、乗数 <span class="math inline">\(H\)</span> の存在の形で述べる。使う側が、<span class="math inline">\(u\)</span> と <span class="math inline">\(H\)</span> そのものを使う（掛ける）からである。</p>
+<p><strong>どこに出てくるか。</strong>指数は、定理 C の仮定として入ってきて（定理 A(b) が作る）、この補題の段 3 でだけ使われる。高さは、定理 C の外には出ない：<a class="ref" href="sec-C-goodtwists.html#sec:C-goodtwists">3</a>〜<a class="ref" href="sec-C-liftcost.html#sec:C-liftcost">6</a> 章の出口が高さの形で作り、この補題の段 4 で使う。なお、高さの述語は、乗数を使わない場合（<span class="math inline">\(H = 1\)</span>、<span class="math inline">\(\alpha = 0\)</span>。<span class="math inline">\(\iota\)</span> ごとの評価を、素数について足しただけのもの）にも使われている。良いひねりの族の条件（定義 <a class="ref" href="sec-C-goodtwists.html#def:C-smallratios">3.2</a> (2)）は、その形で作られる（調査の報告による）。</p>
+</div>
 
 <div class="pager"><span><a href="sec-C-assembly.html">← 1.4 定理 C の組み立て</a></span><span><a href="sec-C-goodtwists.html">3 良いひねりの族（良いひねりのまとまりの出口） →</a></span></div></main></div></body></html>

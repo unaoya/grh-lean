@@ -223,6 +223,52 @@ $y_1, \dots, y_n, z_1, \dots, z_{n'} \in \mathcal{T}$ が $\mathcal{T}$ の基�
 \end{lemma}
 定数は、すべて仮定の数で、丸めは無い。目標の空間に固有のことは使わず、「ひねりごとの線形写像と、整な部分加群」という一般の設定（Lean の \lean{TwistedLattice}）で述べてある。
 
+\begin{proof}[証明の骨組み（Lean の本文を読んだ。行列を掛けてグラム行列式を抑える補題は、主張だけ）]
+$v = (y_1, \dots, y_n, z_1, \dots, z_{n'})$ と書く。$\psi \in \mathrm{Tw}^{(m)}$ について $w(\psi) = \det\bigl(\langle\Theta_\psi v_i, \Theta_\psi v_k\rangle\bigr)$（グラム行列式）と置き、$w = w(1)$ とする。$v$ は基底で $\Theta_1$ は単射なので、$w \ne 0$。$w$ は、$\iota$ によらない一つの数である。この $w$ の大きさを、すべての素点で上から抑え、積公式に入れる。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{無限素点。}仮定 (1) の共体積と、(3) から、$|\sigma(w)| \le \exp\bigl(c + n'\,b_{\mathrm{short}}\bigr)$（$\forall\,\sigma$）。指数も高さも使わない。
+\item \textbf{有限素点では、$w$ を二つに分ける。}グラム行列式は、体積と、基底の行列式の積である：$w(\psi) = Z(\psi)\cdot\det\bigl(\langle v_i, v_k\rangle\bigr)$。だから、$\iota$ ごとに
+\[
+  w \;=\; X_\iota\cdot Y_\iota,\qquad X_\iota = |\gamma(\xi_\iota)|^{2n'}\,w(\xi_\iota),\qquad Y_\iota = |\gamma(\xi_\iota)|^{-2n'}\,\frac{Z(1)}{Z(\xi_\iota)} .
+\]
+$X_\iota$ は、ひねった側のグラム行列式、$Y_\iota$ は、ひねらない体積とひねった体積の比である。
+\item \textbf{$X_\iota$ に、指数を使う。}仮定 (1) の指数から、$\iota$ と、その複素共役 $\bar\iota$ について、行列 $u$、$u'$ を取り出す。$u\,y$ は $\mathcal{T}_\iota$ に入るので、$\Theta_{\xi_\iota}(u\,y)$ は $\iota$ で整。$\gamma(\xi_\iota)\,\Theta_{\xi_\iota}(z_i)$ も整（仮定 (2)）。$\bar\iota$ で整なものと、$\iota$ で整なものの内積は、$\iota$ で整なので、取り直した族のグラム行列式は、$\iota$ で $1$ 以下。$\det u$、$\det u'$ の分を戻して
+\[
+  |\iota(X_\iota)|_p \;\le\; p^{2e_p} .
+\]
+\item \textbf{$Y_\iota$ に、高さを使う。}仮定 (4) と、高さの積の規則から、族 $(Y_\iota)_\iota$ の高さは $n'\,b_{\mathrm{denom}} + b_{\mathrm{vol}}$ 以下。つまり、数 $H \ne 0$、$\alpha$、$(h_p)$ があって、$|\sigma(H)| \le e^{\alpha}$、$|\iota(H\,Y_\iota)|_p \le p^{h_p}$、$\alpha + \sum_{p \in U}h_p\log p \le n'\,b_{\mathrm{denom}} + b_{\mathrm{vol}}$。
+\item \textbf{積公式}（\lean{HeightLe.neg_le_of_norm_map_le_mul_of_local_norm_le}、\lean{HeightLe.nonneg_of_norm_le_of_sum_mul_log_le}）。$0$ でない数 $H\,w$ について
+\[
+  |\sigma(H\,w)| \le e^{\alpha}\cdot e^{c + n' b_{\mathrm{short}}},\qquad |\iota(H\,w)|_p = |\iota(H\,Y_\iota)|_p\cdot|\iota(X_\iota)|_p \le p^{h_p + 2e_p} .
+\]
+$0$ でない代数的数の、すべての素点での大きさの対数の和は $0$ なので
+\[
+  0 \;\le\; \bigl(\alpha + c + n'\,b_{\mathrm{short}}\bigr) + \sum_{p \in U}(h_p + 2e_p)\log p \;\le\; c + 2\delta + n'\,(b_{\mathrm{short}} + b_{\mathrm{denom}}) + b_{\mathrm{vol}}
+\]
+（$U$ は、$S$ と、$H\,w$ のノルムの分子・分母に出る素数を含む、十分大きい有限集合）。\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{interpretation}[指数と高さの定義が、あの形である理由]\label{int:C-whydefs}
+証明できることは、素点の種類で分かれている：ひねらない量 $\Theta_1$ は、無限素点（$\sigma$）でしか測れない。$\xi_\iota$ でひねった量は、$\iota$ でしか測れない（$\xi_\iota$ は $\iota$ ごとに選ぶので、無限素点には持っていけない）。積公式に乗せられるのは、$\iota$ によらない一つの数 $w$ だけである。そこで、$\iota$ ごとに $w = X_\iota\,Y_\iota$ と分ける。
+\begin{center}\small
+\begin{tabular}{@{}p{0.2\linewidth}p{0.36\linewidth}p{0.36\linewidth}@{}}
+\toprule
+ & 指数 & 高さ \\
+\midrule
+抑えるもの & $X_\iota$（ひねった側のグラム行列式） & $Y_\iota$（ひねらない体積とひねった体積の比） \\
+掛けるもの & 行列 $u$。$\iota$ ごとに別でよい & 乗数 $H$。$\iota$ によらない一つの数 \\
+掛けると & 族が $\mathcal{T}_\iota$ に入り、グラム行列が $\iota$ で整になる & $H\,Y_\iota$ が、ひねった側だけの量になり、$\iota$ で測れる \\
+費用 & $\det u$ の $\iota$ での大きさ：$p^{2e_p}$ & $H$ の無限素点での大きさ $e^{\alpha}$ と、$H\,Y_\iota$ の $\iota$ での大きさ $p^{h_p}$ \\
+無限素点との関係 & 無い（完全に局所） & $H$ を通して、つながる \\
+\bottomrule
+\end{tabular}
+\end{center}
+指数が測っているのは、族 $y$ そのものではなく、$y$ を整な部分 $\mathcal{T}_\iota$ へ運ぶ行列の行列式である：$y$ の張る $\mathcal{O}_\iota$ 加群の中に、$\mathcal{T}_\iota$ に含まれる部分加群（$u\,y$ の張るもの）があって、取り替えの行列式の付値が $e$ 以下、という主張である。Lean は、指数や高さという量を定義せず、行列 $u$、乗数 $H$ の存在の形で述べる。使う側が、$u$ と $H$ そのものを使う（掛ける）からである。
+
+\textbf{どこに出てくるか。}指数は、定理 C の仮定として入ってきて（定理 A(b) が作る）、この補題の段 3 でだけ使われる。高さは、定理 C の外には出ない：\ref{sec:C-goodtwists}〜\ref{sec:C-liftcost} 章の出口が高さの形で作り、この補題の段 4 で使う。なお、高さの述語は、乗数を使わない場合（$H = 1$、$\alpha = 0$。$\iota$ ごとの評価を、素数について足しただけのもの）にも使われている。良いひねりの族の条件（定義~\ref{def:C-smallratios} (2)）は、その形で作られる（調査の報告による）。
+\end{interpretation}
+
 \section{良いひねりの族（良いひねりのまとまりの出口）}\label{sec:C-goodtwists}
 
 定理 C の組み立てに出てくる条件だけを書く。族の存在の証明は、良いひねりのまとまりにある（これから書く）。
