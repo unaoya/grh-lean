@@ -381,7 +381,7 @@ $\|\eta\|_{2,\sigma}$ & 保型形式 $\eta$ の二乗和のノルム & $\bigl(\s
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\psi \in \mathrm{Tm}$（定義~\ref{def:twists}）について、$\Theta_\psi : \mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)$ を、下の列に沿って、$\psi$ でひねったテータ持ち上げを $m$ 回合成した線形写像とする（$\psi = 1$ のとき、定義~\ref{def:lower} の $\Theta_1$。構成は、この文書では書かない）。
 \item $\eta \in \mathcal{A}(Y_m)$ が \textbf{$\iota$ で整}：$\|\eta(h)\|_{\iota,h} \le 1\ \ (\forall\,h \in G(Y_m))$（ゲージは、定義~\ref{def:forms} (4) と同じ形。$Y_m$ の重さで読む）。
-\item $\mathrm{Tw}^{(m)}$ は、$m$ 重のひねりの集合（定義~\ref{def:twists}）。
+\item $\mathrm{Tw}^{(m)} = \{(\psi, Q) \in \mathrm{Tm} : \psi_w^{\,n} \ne 1\ \ (\forall\,w \in Q,\ 1 \le n \le m)\}$（定義~\ref{def:twists} の指標のうち、$Q$ の素点で、$m$ 乗までが自明でないもの）。
 \item \textbf{$\iota$ で整な、目標の形式}の集合：
 \[
   \mathcal{T}_\iota \;=\; \bigl\{y \in \mathcal{T} \;:\; \Theta_\psi(y) \text{ は } \iota \text{ で整}\ \ (\forall\,\psi \in \mathrm{Tw}^{(m)},\ p \nmid q_\psi)\bigr\} .
@@ -389,6 +389,9 @@ $\|\eta\|_{2,\sigma}$ & 保型形式 $\eta$ の二乗和のノルム & $\bigl(\s
 $\mathcal{T}_\iota$ は、$\mathcal{T}$ の $\mathcal{O}_\iota$ 部分加群である。
 \end{enumerate}
 \end{definition}
+\begin{interpretation}[指標を $\mathrm{Tw}^{(m)}$ に限るのは、定理 A のためではない]\label{int:mfold}
+定理 A(b) の証明は、(4) の条件を、$p \nmid q_\psi$ のすべての $\psi \in \mathrm{Tm}$ について示している（補題~\ref{lem:localint} の証明は、$\psi$ が $\mathrm{Tw}^{(m)}$ に入ることを使わない）。(4) で $\mathrm{Tw}^{(m)}$ に限ってあるのは、同じ $\mathcal{T}_\iota$ を使う下界（定理 C）の側の都合である。Lean の名前は \lean{MFoldTwist}（$m$ 重のひねり）。定理 A(a) は、$\psi = 1$ しか使わない。
+\end{interpretation}
 
 \begin{definition}[余長]\label{def:colength}
 \leanhead{\lean{ColengthDvd}}{New/Lattice/Colength.lean:35}
@@ -508,26 +511,20 @@ $\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$ & 数の計算（素数の和） &
 \caption{サブゴールの舞台。どの空間も定値である。}\label{fig:upper}
 \end{figure}
 
-\subsection{ひねり}
+\subsection{指標}
 
 \noindent\textbf{Lean のファイル}：\src{New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean}。
 
-\begin{definition}[指標と、ひねり]\label{def:twists}
-\leanhead{\lean{Data.TameChar}、\lean{Data.Twist}、\lean{MFoldTwist}}{New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean:262、New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean:284、New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean:375}
+\begin{definition}[指標]\label{def:twists}
+\leanhead{\lean{Data.TameChar}}{New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean:262}
 $\mathrm{Tm} = \{(\psi, Q) : \text{(a)〜(c)}\}$。
 \begin{itemize}[nosep]
 \item[(a)] $\psi$ は $U(1)(\mathbb{A})$ の保型指標で、重さ $0$。
 \item[(b)] $Q$ は $E$ の有限素点の有限集合で、$Q \cap \bar{Q} = \emptyset$、$\gcd\bigl(MN, \prod_{w \in Q}\mathrm{N}w\bigr) = 1$。
 \item[(c)] $\psi$ の従順な部分 $\psi_w$（素点 $w$ の剰余体の乗法群の指標）は、$w \notin Q$ で $\psi_w = 1$。
 \end{itemize}
-$\psi$ と書いて $(\psi, Q)$ を表し、$q_\psi = \prod_{w \in Q}\mathrm{N}w$ と置く。$1 = (1, \emptyset) \in \mathrm{Tm}$。\textbf{ひねり}の集合と、$m$ 重のひねりの集合：
-\[
-  \mathrm{Tw} = \{\psi \in \mathrm{Tm} : \psi_w \ne 1\ (\forall\,w \in Q)\},\qquad \mathrm{Tw}^{(m)} = \{\psi \in \mathrm{Tm} : \psi_w^{\,n} \ne 1\ (\forall\,w \in Q,\ 1 \le n \le m)\} .
-\]
-$\psi \in \mathrm{Tm}$ ごとに、ひねった持ち上げ $\theta_{\psi,j}(\phi) : \mathcal{A}(X_j) \to \mathcal{A}(X_{j+1})$（$j < m$）と、下の反復持ち上げ $\Theta_\psi : \mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)$ が決まる（構成は、この文書では書かない。$\psi = 1$ のとき、定義~\ref{sub:def:chain} の $\theta_j$ と、定義~\ref{def:lower} の $\Theta_1$）。
+$\psi$ と書いて $(\psi, Q)$ を表し、$q_\psi = \prod_{w \in Q}\mathrm{N}w$ と置く。$1 = (1, \emptyset) \in \mathrm{Tm}$。$\psi \in \mathrm{Tm}$ ごとに、ひねった持ち上げ $\theta_{\psi,j}(\phi) : \mathcal{A}(X_j) \to \mathcal{A}(X_{j+1})$（$j < m$）と、下の反復持ち上げ $\Theta_\psi : \mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)$ が決まる（構成は、この文書では書かない。$\psi = 1$ のとき、定義~\ref{sub:def:chain} の $\theta_j$ と、定義~\ref{def:lower} の $\Theta_1$）。
 \end{definition}
-上界の二つの定理（定理 A(a)、A(b)）の証明と、シーソー恒等式は、$\mathrm{Tm}$ の指標について述べてあり、ひねりの条件（$Q$ の素点で $\psi_w \ne 1$）は使わない。その条件を使うのは、下界と、良いひねりの存在の側である。
-
 \subsection{反復持ち上げと、係数}\label{sec:chaindef}
 
 \noindent\textbf{Lean のファイル}：\src{New/ThetaLift/ColumnLiftData.lean}。
