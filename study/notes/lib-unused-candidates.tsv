@@ -1,0 +1,238 @@
+module	decl	kind	class	survey
+Lib.Adelic.Adeles.AdelicPairSplit	New.ValuationPairOps.residueRing	def	誰も使わない 定義(def)	automorphic
+Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic	New.Space.algFormEquivOfChar	def	Lib の中だけで使われる 定義	automorphic
+Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic	New.Space.algFormEquivOfChar_comp_levelSpaceInclusion	thm	誰も使わない 定理	automorphic
+Lib.Adelic.AutomorphicForms.Basic	New.Space.LevelForm	def	Lib の中だけで使われる 定義	automorphic
+Lib.Adelic.AutomorphicForms.LevelForms	New.LevelPlaces.LevelForm.innerAt_eq_mul_map_petersson	thm	誰も使わない 定理	automorphic
+Lib.Adelic.AutomorphicForms.RealConvolution	New.IsCuspKernel.star	thm	Lib の中だけで使われる 定理	automorphic
+Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms	New.highestVector_cyclic	thm	誰も使わない 定理	automorphic
+Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms	New.smoothFormRep_apply_apply_coe	thm	誰も使わない 定理	automorphic
+Lib.Adelic.Hecke.Basic	New.ProjectedLevelForm	def	誰も使わない 定義(def)	automorphic
+Lib.Adelic.Hecke.Basic	New.instCoeFunRepForallEndV_lib	def	誰も使わない 定義(def)	automorphic
+Lib.Adelic.Hecke.Basic	New.levelSpaceInclusion	def	Lib の中だけで使われる 定義	automorphic
+Lib.Adelic.Hecke.Basic	New.levelSpaceInclusion_comp	thm	誰も使わない 定理	automorphic
+Lib.Adelic.Hecke.Basic	New.mem_projectedLevelSpace_iff	thm	誰も使わない 定理	automorphic
+Lib.Adelic.HermitianIsometries.IwasawaDecomposition	New.Space.Splitting.exists_mem_maxCompact_actsOnFrame_and_eq_one	thm	誰も使わない 定理	automorphic
+Lib.Adelic.HermitianIsometries.IwasawaDecomposition	New.exists_equiv_hyperbolicSigns	thm	誰も使わない 定理	automorphic
+Lib.Adelic.HermitianIsometries.Landherr	New.Core.exists_norm_eq_norm_one_add_mul	thm	誰も使わない 定理	automorphic
+Lib.Adelic.HermitianIsometries.Landherr	New.exists_norm_eq_sq_add_sq	thm	誰も使わない 定理	automorphic
+Lib.Adelic.HermitianIsometries.SmoothWitt	New.Exchange.exists_contDiff_mem_eventually_eq_self	thm	誰も使わない 定理	automorphic
+Lib.Adelic.HermitianIsometries.WittTheorem	New.exists_isUnit_add_Ô	thm	誰も使わない 定理	automorphic
+Lib.Adelic.HermitianIsometries.WittTheorem	New.exists_isUnit_mul_eq_and_conjTranspose_mul_eq	thm	誰も使わない 定理	automorphic
+Lib.Adelic.HermitianIsometries.WittTheorem	New.exists_mulVec_eq_single_det	thm	誰も使わない 定理	automorphic
+Lib.Adelic.QuotientMeasure.Basic	New.lintegral_chosenAddCutoff_vadd	thm	誰も使わない 定理	automorphic
+Lib.Adelic.QuotientMeasure.Basic	New.lintegral_chosenCutoff_smul	thm	誰も使わない 定理	automorphic
+Lib.Adelic.QuotientMeasure.Basic	New.measurable_chosenAddCutoff	thm	誰も使わない 定理	automorphic
+Lib.Adelic.QuotientMeasure.Basic	New.measurable_chosenCutoff	thm	誰も使わない 定理	automorphic
+Lib.Adelic.Reduction.FirstMinimumShortBases	New.Space.exists_archApproximationCandidate	thm	誰も使わない 定理	automorphic
+Lib.Adelic.Reduction.FirstMinimumShortBases	New.Space.firstArchApproximation	def	Lib の中だけで使われる 定義	automorphic
+Lib.Adelic.Reduction.FirstMinimumShortBases	New.Space.firstArchApproximation_spec	thm	誰も使わない 定理	automorphic
+Lib.Adelic.Reduction.LatticeCovolumes	New.exists_mulVec_eq_of_orthogonal	thm	誰も使わない 定理	automorphic
+Lib.Adelic.Reduction.MinkowskiTheorems	New.Core.extendSuccessiveMinima	def	Lib の中だけで使われる 定義	automorphic
+Lib.Adelic.Reduction.MinkowskiTheorems	New.Core.extendSuccessiveMinima_spec	thm	誰も使わない 定理	automorphic
+Lib.Adelic.Reduction.MinkowskiTheorems	New.Core.minimumLengthCandidate	def	Lib の中だけで使われる 定義	automorphic
+Lib.Adelic.Reduction.MinkowskiTheorems	New.Core.minimumLengthCandidate_spec	thm	Lib の中だけで使われる 定理	automorphic
+Lib.Adelic.Reduction.MinkowskiTheorems	_private.Lib.Adelic.Reduction.MinkowskiTheorems.0.New.Core.minimumLength_reached	thm	Lib の中だけで使われる 定理	automorphic
+Lib.Adelic.SemilocalAnalysis.SemilocalProducts	New.adeleOfLocal_apply	thm	誰も使わない 定理	automorphic
+Lib.Adelic.TraceFormula.CoprimeFactors	New.exists_columnSpace_eq_smul_coordProjector	thm	Lib の中だけで使われる 定理	automorphic
+Lib.Adelic.TraceFormula.CoprimeFactors	New.exists_mem_iwasawaSet_semiconjBy	thm	誰も使わない 定理	automorphic
+Lib.Adelic.TraceFormula.CoprimeFactors	New.exists_mul_mem_iwasawaSet	thm	誰も使わない 定理	automorphic
+Lib.Adelic.TraceFormula.FibreIntegral	New.TestFunction.eval_apply	thm	誰も使わない 定理	automorphic
+Lib.Adelic.TraceFormula.FibreIntegral	New.TestFunction.setIndicator_apply	thm	誰も使わない 定理	automorphic
+Lib.Adelic.TraceFormula.LevelCut	New.coe_cutInclusion_apply	thm	誰も使わない 定理	automorphic
+Lib.Adelic.TraceFormula.LevelCut	New.coe_cutInclusion_meanAt_apply	thm	誰も使わない 定理	automorphic
+Lib.Adelic.TraceFormula.LineStabiliser	New.asAlgebraHom_sphericalMeanElement	thm	誰も使わない 定理	automorphic
+Lib.Adelic.TraceFormula.OffPlace	New.offPlace_apply	thm	誰も使わない 定理	automorphic
+Lib.Adelic.TraceFormula.ReduciblePolynomials	New.Space.geometricSide_apply	thm	誰も使わない 定理	automorphic
+Lib.Adelic.Unitary.Defs	New.fieldSkewElement	def	Lib の中だけで使われる 定義	automorphic
+Lib.Adelic.Unitary.Defs	New.fieldSkewElement_spec	thm	誰も使わない 定理	automorphic
+Lib.Adelic.Unitary.Defs	New.skewBasisIndex	def	Lib の中だけで使われる 定義	automorphic
+Lib.Adelic.Unitary.Defs	New.skewBasisIndex_isSome	thm	Lib の中だけで使われる 定理	automorphic
+Lib.Adelic.UnitaryArithmetic.CongruenceLevels	New.liftLocalFamily	def	Lib の中だけで使われる 定義	automorphic
+Lib.Adelic.UnitaryArithmetic.CongruenceLevels	New.liftLocalFamily_spec	thm	誰も使わない 定理	automorphic
+Lib.Adelic.UnitaryArithmetic.RationalCoordinates	New.Space.ratCoordMatrix_eq	thm	誰も使わない 定理	automorphic
+Lib.Adelic.UnitaryArithmetic.RationalPoints	New.Space.wittTransport	def	Lib の中だけで使われる 定義	automorphic
+Lib.Adelic.UnitaryArithmetic.RationalPoints	New.Space.wittTransport_spec	thm	誰も使わない 定理	automorphic
+Lib.CM.ChowlaSelberg	New.CMLattice.IsComplexMultiplicationData.ideal_ne_bot	thm	誰も使わない 定理	automorphic
+Lib.CM.ChowlaSelberg	New.CMLattice.IsComplexMultiplicationData.mem_lattice_iff	thm	誰も使わない 定理	automorphic
+Lib.CM.Integrality.IntegralParameter	New.constantCoeff_seriesToCp	thm	誰も使わない 定理	automorphic
+Lib.CM.Integrality.IsogenyIntegrality	New.CMLattice.rescale_translatedY_mem_and_rescale_theta_eq	thm	誰も使わない 定理	automorphic
+Lib.CM.Sigma.Basic	New.IsAppellHumbert.thetaSpace_two_eq_span	thm	誰も使わない 定理	automorphic
+Lib.ClassField.GaloisCohomology.ProfiniteCharacters	New.QZ.exists_finiteExtensionCandidate		使われていない（thm）	general
+Lib.ClassField.GaloisCohomology.ProfiniteCharacters	New.QZ.finiteExtension		Lib の中の届かない所からだけ使われる	general
+Lib.ClassField.GaloisCohomology.ProfiniteCharacters	New.QZ.finiteExtension_spec		使われていない（thm）	general
+Lib.ClassField.GaloisCohomology.ProfiniteCharacters	New.QZChar.abelianization_ext_iff		使われていない（thm）	general
+Lib.ClassField.Global.CMSplittingCharacters	New.Cohomology.υ_star_eq_inv_and_apply_eq		使われていない（thm）	general
+Lib.ClassField.GreenbergWiles.CocycleCounts	New.IsLargeLevel.SplitPlaces.hasFewCocycles_of_isHigmanProjective		使われていない（thm）	general
+Lib.ClassField.GreenbergWiles.SelmerRelations	New.selmerZ1.exists_dvd_coprime_sup_idelesUnitOff_eq_top		使われていない（thm）	general
+Lib.ClassField.Grunwald	_private.Lib.ClassField.Grunwald.0.New.QZChar.symmetrise_val_apply		使われていない（thm）	general
+Lib.ClassField.HeckeCharacter.AlgebraicValues	New.AlgHeckeChar.conjugateBy		使われていない（def）	general
+Lib.ClassField.HeckeCharacter.AlgebraicValues	New.AlgHeckeChar.exists_pow_eq_prod		使われていない（thm）	general
+Lib.ClassField.HeckeCharacter.Basic	New.card_u1_classGroup_dvd_classNumber		使われていない（thm）	general
+Lib.ClassField.HeckeCharacter.Basic	New.divStar_mem_integralU1_empty		Lib の中の届かない所からだけ使われる	general
+Lib.ClassField.HeckeCharacter.SplittingCharacters	New.AutChar.spaceChar_eq_iff		Lib の中の届かない所からだけ使われる	general
+Lib.ClassField.HeckeCharacter.SplittingCharacters	New.AutChar.spaceChar_stdChar		使われていない（thm）	general
+Lib.ClassField.HeckeCharacter.SplittingCharacters	New.HeckeChar.IsSplitting		Lib の中の届かない所からだけ使われる	general
+Lib.ClassField.HeckeCharacter.SplittingCharacters	New.HeckeChar.exists_baseChange_eq		Lib の中の届かない所からだけ使われる	general
+Lib.ClassField.HeckeCharacter.SplittingCharacters	New.HeckeChar.exists_baseChange_iff		Lib の中の届かない所からだけ使われる	general
+Lib.ClassField.HeckeCharacter.SplittingCharacters	New.HeckeChar.isSplitting_iff		使われていない（thm）	general
+Lib.ClassField.HeckeCharacter.SplittingCharacters	New.divStar_eq_iff		Lib の中の届かない所からだけ使われる	general
+Lib.ClassField.HeckeCharacter.SplittingCharacters	New.divStar_eq_one_iff		Lib の中の届かない所からだけ使われる	general
+Lib.ClassField.LocalDuality.CrystallineDuality	New.Period.IsCupOrthogonal.exists_lift		使われていない（thm）	general
+Lib.ClassField.LocalDuality.CrystallineDuality	New.Period.IsCupOrthogonal.mem_Z1		使われていない（thm）	general
+Lib.ClassField.Places.DecompositionCompletion	New.IsPlaceOver.relIndex_decompGroup_eq		使われていない（thm）	general
+Lib.Cohomology.Etale.BijectiveComparisons	New.Variety.witnessed.cocycleClass_apply	thm	使われていない候補（行数 3）	galois
+Lib.Cohomology.Etale.BijectiveComparisons	New.Variety.witnessed.universalClass_succ	thm	使われていない候補（行数 4）	galois
+Lib.Cohomology.Etale.BijectiveComparisons	New.Variety.witnessed.universalClass_zero	thm	使われていない候補（行数 2）	galois
+Lib.Cohomology.Etale.DenseSubfunctors	_private.Lib.Cohomology.Etale.DenseSubfunctors.0.New.Variety.H.mapHom_apply	thm	使われていない候補（行数 2）	galois
+Lib.Cohomology.Etale.LongExactSequences	New.Variety.Comparison.pull_apply	thm	使われていない候補（行数 9）	galois
+Lib.Cohomology.Etale.RelativeChains	New.Variety.relFreeAb.π_map	thm	使われていない候補（行数 1）	galois
+Lib.Cohomology.Etale.RelativeChains	_private.Lib.Cohomology.Etale.RelativeChains.0.New.Variety.homOfLe_comp_homOfLe	thm	使われていない候補（行数 3）	galois
+Lib.Cohomology.Hodge.GrothendieckSymbol	New.Variety.map_cup_symbolClass_eq_map_symbolClass	thm	使われていない候補（行数 11）	galois
+Lib.Cohomology.Hodge.Site	_private.Lib.Cohomology.Hodge.Site.0.New.Variety.HodgeTest.baseProj_apply	thm	使われていない候補（行数 2）	galois
+Lib.Cohomology.Hodge.Site	_private.Lib.Cohomology.Hodge.Site.0.New.Variety.HodgeTest.comp_fst	thm	使われていない候補（行数 2）	galois
+Lib.Cohomology.Hodge.Site	_private.Lib.Cohomology.Hodge.Site.0.New.Variety.HodgeTest.id_fst	thm	使われていない候補（行数 1）	galois
+Lib.Cohomology.Hodge.Site	_private.Lib.Cohomology.Hodge.Site.0.New.Variety.HodgeTest.id_snd_apply	thm	使われていない候補（行数 2）	galois
+Lib.Cohomology.Hodge.Site	_private.Lib.Cohomology.Hodge.Site.0.New.Variety.HodgeTest.snd_sqZeroExt_map_apply	thm	使われていない候補（行数 2）	galois
+Lib.Cohomology.Hodge.Site	_private.Lib.Cohomology.Hodge.Site.0.New.Variety.HodgeTest.sqZeroExt_map_comp_baseProj	thm	使われていない候補（行数 2）	galois
+Lib.Cohomology.PointClass.ProjectiveSpace	New.Variety.projSpace.isUnit_and_exists_eq_affinePoint_of_mul_eq_zero	thm	使われていない候補（行数 12）	galois
+Lib.Cohomology.ProjectiveLine.PerfectLine	New.Variety.PerfectLine.pointOrTorus_false	thm	使われていない候補（行数 1）	galois
+Lib.Cohomology.ProjectiveLine.PerfectLine	New.Variety.PerfectLine.pointOrTorus_true	thm	使われていない候補（行数 1）	galois
+Lib.Cyclotomic.Stickelberger	New.OddPart.IsJacobiFamily.norm_eq_one		使われていない（thm）	general
+Lib.DiscreteSeries.Bessel.UnipotentHaarMeasure	New.RealPlace.injective_measurePreserving_freeEntries₀	thm	誰も使わない 定理	automorphic
+Lib.DiscreteSeries.Character.FormalDegree	New.Orbital.integrable_dsCoeff_conj	thm	誰も使わない 定理	automorphic
+Lib.DiscreteSeries.FlagIntegrals.FlagDensities	New.coe_signBlocksHom	thm	誰も使わない 定理	automorphic
+Lib.DiscreteSeries.FlenstedJensen.CasimirEigenfunction	New.analyticOnNhd_splitCoeff	thm	誰も使わない 定理	automorphic
+Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability	New.HCParam.HasLargeGap.isUnitaryCasimirGe_dsAction	thm	誰も使わない 定理	automorphic
+Lib.DiscreteSeries.Haar.GramCoordinates	New.mul_toCol	thm	誰も使わない 定理	automorphic
+Lib.DiscreteSeries.Haar.GramCoordinates	New.skewAddHerm_apply	thm	誰も使わない 定理	automorphic
+Lib.DiscreteSeries.Haar.GramCoordinates	New.toCorner_symm_apply	thm	誰も使わない 定理	automorphic
+Lib.DiscreteSeries.OscillatorActions.FockDualPair	New.FockDualPair.IsPreJointHarmonic.isCompactPrimitive_cols	thm	誰も使わない 定理	automorphic
+Lib.DiscreteSeries.OscillatorActions.FockDualPair	New.FockDualPair.IsPreJointHarmonic.isKHighest_rows	thm	誰も使わない 定理	automorphic
+Lib.DiscreteSeries.OscillatorActions.FockDualPair	New.FockDualPair.IsPreJointHarmonic.isLaplaceHarmonic	thm	誰も使わない 定理	automorphic
+Lib.DiscreteSeries.OscillatorActions.FockDualPair	New.FockDualPair.IsPreJointHarmonic.isLaplaceHarmonic_swap	thm	誰も使わない 定理	automorphic
+Lib.DiscreteSeries.OscillatorActions.FockDualPair	New.FockDualPair.IsPreJointHarmonic.ne_zero	thm	誰も使わない 定理	automorphic
+Lib.DiscreteSeries.Theta.FockJointHarmonics	New.IsJointHarmonic.exists_eq_smul_of_column_weight	thm	誰も使わない 定理	automorphic
+Lib.DiscreteSeries.UnitaryLieActions.RightDerivatives	New.rightDerivMatrix_apply_apply	thm	誰も使わない 定理	automorphic
+Lib.GLn.Dual	New.GL.IsDualIsometry.exists_inv	thm	誰も使わない 定理	automorphic
+Lib.GLn.SchurModule.Basic	New.sum_weylGram_smul_eq_weylKernel_of_exists	thm	誰も使わない 定理	automorphic
+Lib.GLn.SchurModule.GramMatrix	New.GL.comulMatrix_isometry_and_equivariant	thm	誰も使わない 定理	automorphic
+Lib.GLn.SchurModule.SchurMatrix	_private.Lib.GLn.SchurModule.SchurMatrix.0.New.schurDetExp_unit_eq	thm	誰も使わない 定理	automorphic
+Lib.GLn.SchurModule.TensorModel	New.span_fillingPoly	thm	誰も使わない 定理	automorphic
+Lib.GaloisRep.BaseChange.CommutingHeckeFamilies	New.atPlace_baseChangeGf	thm	使われていない候補（行数 5）	galois
+Lib.GaloisRep.Hilbert90.TameActions	New.IsTameAtLevel.exists_normWitnessOfList	thm	使われていない候補（行数 11）	galois
+Lib.GaloisRep.Hilbert90.TameActions	New.normWitnessOfList	def	使われていない候補（行数 5）	galois
+Lib.GaloisRep.Hilbert90.TameActions	New.normWitnessOfList_spec	thm	使われていない候補（行数 8）	galois
+Lib.GaloisRep.Main.SeedRepresentation	_private.Lib.GaloisRep.Main.SeedRepresentation.0.New.GaloisRep.invTransposeGL_ofSplitPlace_eq_conjAtSplit	thm	使われていない候補（行数 6）	galois
+Lib.GaloisRep.Pseudocharacter.Pseudorepresentations	New.Selmer.eq_bot_or_eq_top_of_span_eq_top	thm	使われていない候補（行数 32）	galois
+Lib.GaloisRep.Pseudocharacter.Pseudorepresentations	New.Selmer.exists_eq_smul_of_conj_eq	thm	使われていない候補（行数 60）	galois
+Lib.GaloisRep.Pseudocharacter.Pseudorepresentations	_private.Lib.GaloisRep.Pseudocharacter.Pseudorepresentations.0.Matrix.stdBasis_repr_apply	thm	使われていない候補（行数 4）	galois
+Lib.GaloisRep.Pseudocharacter.Pseudorepresentations	_private.Lib.GaloisRep.Pseudocharacter.Pseudorepresentations.0.New.newtonPoly_zero	thm	使われていない候補（行数 1）	galois
+Lib.GaloisRep.TaylorWiles	New.Patching.BaseLevel.exists_orbit_weight	thm	使われていない候補（行数 13）	galois
+Lib.GaloisRep.TaylorWiles	_private.Lib.GaloisRep.TaylorWiles.0.New.Patching.BaseLevel.residueRep_apply_coe	thm	使われていない候補（行数 5）	galois
+Lib.General.Algebra.AdicCompletion	New.shiftDiff_apply		使われていない（thm）	general
+Lib.General.Algebra.FittingIdealsAndLengths	New.Selmer.exists_pow_smul_notMem_and_succ_mem		使われていない（thm）	general
+Lib.General.Algebra.FittingIdealsAndLengths	New.Selmer.fittingIdeal.relativeClosure_pow_smul		使われていない（thm）	general
+Lib.General.Algebra.FittingIdealsAndLengths	New.exists_matrix_addVal_det_le_length		使われていない（thm）	general
+Lib.General.Algebra.MultivariatePolynomials	New.assembleJets		Lib の中の届かない所からだけ使われる	general
+Lib.General.Algebra.MultivariatePolynomials	New.assembleJets_spec		使われていない（thm）	general
+Lib.General.Algebra.SeriesBounds	New.integralEvalPointOfGrid_spec		使われていない（thm）	general
+Lib.General.LinearAlgebra.HermiteAlgorithm	New.ValuationPairOps.exists_hermiteFin		使われていない（thm）	general
+Lib.General.LinearAlgebra.HermiteAlgorithm	New.ValuationPairOps.hermiteFin		Lib の中の届かない所からだけ使われる	general
+Lib.General.LinearAlgebra.IntegralLattices	New.generalizedInverseOfFactors		Lib の中の届かない所からだけ使われる	general
+Lib.General.LinearAlgebra.IntegralLattices	New.generalizedInverseOfFactors_spec		使われていない（thm）	general
+Lib.General.LinearAlgebra.PairSplit	New.ValuationPairOps.isValuationPair		使われていない（thm）	general
+Lib.General.LinearAlgebra.PairSplit	New.ValuationPairOps.prodTop		使われていない（def）	general
+Lib.General.LinearAlgebra.RowElimination	New.ValuationPairOps.exists_clearCol		使われていない（thm）	general
+Lib.General.LinearAlgebra.RowElimination	New.ValuationPairOps.exists_rowOp		使われていない（thm）	general
+Lib.General.LinearAlgebra.SmithAlgorithm	New.ValuationPairOps.directed_smithPatch		使われていない（thm）	general
+Lib.General.LinearAlgebra.SmithAlgorithm	New.ValuationPairOps.exists_smithAssemble		使われていない（thm）	general
+Lib.General.LinearAlgebra.SmithAlgorithm	New.ValuationPairOps.exists_smithPivot		使われていない（thm）	general
+Lib.General.LinearAlgebra.SmithAlgorithm	New.ValuationPairOps.exists_smithPivotOfOrder		Lib の中の届かない所からだけ使われる	general
+Lib.General.Measure.HaarModulus	New.isAddLeftInvariant_measure_smul_neg		Lib の中の届かない所からだけ使われる	general
+Lib.General.Measure.HaarModulus	New.map_restrict_addHaar_eq		使われていない（thm）	general
+Lib.General.Measure.HaarModulus	New.map_restrict_haar_eq		使われていない（thm）	general
+Lib.General.NumberTheory.GaussValuation	New.Selmer.gaussEvalPointOfCandidates		Lib の中の届かない所からだけ使われる	general
+Lib.General.NumberTheory.GaussValuation	New.Selmer.gaussEvalPointOfCandidates_spec		使われていない（thm）	general
+Lib.General.NumberTheory.ImaginaryQuadraticField	New.FinPlace.firstOverPrime		Lib の中の届かない所からだけ使われる	general
+Lib.General.NumberTheory.ImaginaryQuadraticField	New.FinPlace.firstOverPrime_spec		使われていない（thm）	general
+Lib.General.Topology	MonoidHom.finiteCyclicExponent		Lib の中の届かない所からだけ使われる	general
+Lib.General.Topology	MonoidHom.finiteCyclicExponent_spec		Lib の中の届かない所からだけ使われる	general
+Lib.General.Topology	MonoidHom.finiteKernelComponent_spec		使われていない（thm）	general
+Lib.General.Topology	New.Selmer.finiteCyclotomicReduction_spec		使われていない（thm）	general
+Lib.PadicComparison.Descent.AlmostDescent	_private.Lib.PadicComparison.Descent.AlmostDescent.0.New.Variety.coeffMap_comp	thm	使われていない候補（行数 4）	galois
+Lib.PadicHodge.Characters	New.Period.isPotentiallyCrystalline_of_unramified_char	thm	使われていない候補（行数 19）	galois
+Lib.PadicHodge.Crystalline.Basic	New.Period.baseChange_eq_periodTensorMap	thm	使われていない候補（行数 1）	galois
+Lib.PadicHodge.Crystalline.Basic	_private.Lib.PadicHodge.Crystalline.Basic.0.New.Period.tensorAction_mk_one	thm	使われていない候補（行数 4）	galois
+Lib.PadicHodge.Kisin.FrameTheorem	New.Lift.KummerChart.JumpLattice.free_kisinModule	thm	使われていない候補（行数 8）	galois
+Lib.PadicHodge.Kisin.FrameTheorem	New.Lift.KummerChart.JumpLattice.valueFieldPoints_frobKisinAinf_eq_span	thm	使われていない候補（行数 16）	galois
+Lib.PadicHodge.Kisin.Modules	New.Lift.KummerChart.JumpLattice.smul_eq_val_smul	thm	使われていない候補（行数 2）	galois
+Lib.PadicHodge.Kisin.RadiusLemma	New.Lift.Chart.exists_E_pow_mul_eq_tau_pow_mul_iff	thm	使われていない候補（行数 16）	galois
+Lib.PadicHodge.Kisin.RadiusLemma	New.Lift.Chart.mem_S_of_E_pow_mul_mem_bicommutant	thm	使われていない候補（行数 14）	galois
+Lib.PadicHodge.KummerCharts.Bicommutant	New.Lift.Chart.adjoinEDivP	def	使われていない候補（行数 4）	galois
+Lib.PadicHodge.KummerCharts.Bicommutant	New.Lift.Chart.adjoinEDivPClosure	def	使われていない候補（行数 7）	galois
+Lib.PadicHodge.KummerCharts.Bicommutant	New.Lift.Chart.adjoinEDivPClosure_eq_bicommutant	thm	使われていない候補（行数 42）	galois
+Lib.PadicHodge.KummerCharts.Bicommutant	New.Lift.Chart.adjoinEDivP_le_bicommutant	thm	使われていない候補（行数 5）	galois
+Lib.PadicHodge.KummerCharts.Bicommutant	New.Lift.Chart.extendedCoord_oneIndex_aeval_mem_adjoinEDivP	thm	使われていない候補（行数 36）	galois
+Lib.PadicHodge.KummerCharts.Charts	New.Lift.Chart.coe_seriesEquiv_apply	thm	使われていない候補（行数 1）	galois
+Lib.PadicHodge.PeriodRings.DeRhamPeriods	New.Period.tPeriod_def	thm	使われていない候補（行数 1）	galois
+Lib.PadicHodge.PeriodRings.DeRhamPeriods	_private.Lib.PadicHodge.PeriodRings.DeRhamPeriods.0.New.Period.frobEnd_eq_smul	thm	使われていない候補（行数 5）	galois
+Lib.Shimura.HeckeTower.HeckeData	New.Variety.asAlgebraHom_eq_sum_support	thm	使われていない候補（行数 3）	galois
+Lib.Shimura.IntegralModel.UniversalFamily	New.ThetaObject.pointOf_proj_assoc	thm	使われていない候補（行数 1）	galois
+Lib.Shimura.ThetaFamilies.ThetaFamilyRigidity	New.ThetaObject.IsTangentLogAt.map_add	thm	使われていない候補（行数 1）	galois
+Lib.Shimura.ThetaFamilies.ThetaFamilyRigidity	New.ThetaObject.IsTangentLogAt.naturality	thm	使われていない候補（行数 1）	galois
+Lib.Shimura.ThetaModuli.PELThetaTori	New.PEL.HasClassLaws.parallelogramLaw	thm	使われていない候補（行数 1）	galois
+Lib.Shimura.Uniformisation.HolomorphicFamilies	New.atGeneric_eq	thm	使われていない候補（行数 4）	galois
+Lib.Shimura.Uniformisation.LieExponential	_private.Lib.Shimura.Uniformisation.LieExponential.0.New.concreteCategory_hom_eq_hom	thm	使われていない候補（行数 3）	galois
+Lib.SiegelWeil.OneVector.SemilocalDensityBounds	New.Floors.IntegralPlace.classGaussSum_one_zero_eq_one	thm	Lib の中だけで使われる 定理	automorphic
+Lib.SiegelWeil.OneVector.SemilocalDensityBounds	New.Floors.IntegralPlace.one_add_enorm_measure_intVectors_sub_one_le	thm	誰も使わない 定理	automorphic
+Lib.SiegelWeil.RallisInner.SharpData	New.SiegelWeil.IsSharpFn.le_stdLevel	thm	誰も使わない 定理	automorphic
+Lib.Weil.Construction.AdelicRepresentation	New.Space.apply_eq_rawTheta	thm	誰も使わない 定理	automorphic
+Lib.Weil.Construction.AlgebraicMultiplier	New.WeilData.chiFin_pow_eq_prod_of_principalFactor	thm	Lib の中だけで使われる 定理	automorphic
+Lib.Weil.Construction.AlgebraicMultiplier	New.WeilData.exists_chiFin_pow_eq_prod	thm	誰も使わない 定理	automorphic
+Lib.Weil.Construction.RealThetaFunctions	New.Space.eq_zero_of_integrated_eq_zero	thm	誰も使わない 定理	automorphic
+Lib.Weil.Construction.RealThetaFunctions	New.Space.theta_integrated_polyVector_eq_integral_entireTheta	thm	誰も使わない 定理	automorphic
+Lib.Weil.Construction.VacuumProjections	New.Space.exists_isOfFinOrder_finHeisenbergOp_eq_smul_rho	thm	誰も使わない 定理	automorphic
+Lib.Weil.Construction.VacuumProjections	_private.Lib.Weil.Construction.VacuumProjections.0.New.Space.adeleMatrix_map_snd	thm	誰も使わない 定理	automorphic
+Lib.Weil.DualPair.Defs	New.Modulus.IsGenerator.forall_smul_mem_iff	thm	誰も使わない 定理	automorphic
+Lib.Weil.DualPair.Defs	New.stdChar	def	Lib の中だけで使われる 定義	automorphic
+Lib.Weil.DualPair.Defs	New.stdChar_neg	thm	Lib の中だけで使われる 定理	automorphic
+Lib.Weil.DualPair.Defs	New.stdKernel	def	Lib の中だけで使われる 定義	automorphic
+Lib.Weil.DualPair.FiniteAction	New.normNegOne_inv	thm	誰も使わない 定理	automorphic
+Lib.Weil.DualPair.Flip	New.Seesaw.flipSpace_J	thm	誰も使わない 定理	automorphic
+Lib.Weil.DualPair.KernelLaws	New.stdKernel_neg_left	thm	誰も使わない 定理	automorphic
+Lib.Weil.DualPair.ShortIsotropicVectors	New.Space.shortLatticeVectors_finite	thm	誰も使わない 定理	automorphic
+Lib.Weil.DualPair.ThetaLiftConvergence	New.ThetaKernel.isLinearMap_petersson_lift	thm	Lib の中だけで使われる 定理	automorphic
+Lib.Weil.DualPair.ThetaLiftConvergence	New.ThetaKernel.isModerate_lift	thm	Lib の中だけで使われる 定理	automorphic
+Lib.Weil.DualPair.ThetaLiftConvergence	New.ThetaKernel.swap_θ	thm	誰も使わない 定理	automorphic
+Lib.Weil.DualPair.ThetaLiftConvergence	New.ThetaKernel.swap_ω	thm	誰も使わない 定理	automorphic
+Lib.Weil.DualPair.ThetaLiftConvergence	New.norm_realPairWeil_le	thm	誰も使わない 定理	automorphic
+Lib.Weil.DualPair.TwoEdges	_private.Lib.Weil.DualPair.TwoEdges.0.New.Seesaw.matrixToVec_fromRows_comp_inl	thm	誰も使わない 定理	automorphic
+Lib.Weil.DualPair.TwoEdges	_private.Lib.Weil.DualPair.TwoEdges.0.New.Seesaw.matrixToVec_fromRows_comp_inr	thm	誰も使わない 定理	automorphic
+Lib.Weil.DualPair.WeilAction	New.Space.dataInner_omega_of_mem_maxCompact	thm	誰も使わない 定理	automorphic
+Lib.Weil.DualPair.WeilAction	New.pairThetaKer_θ	thm	誰も使わない 定理	automorphic
+Lib.Weil.DualPair.WeilAction	New.pairThetaKer_ω	thm	誰も使わない 定理	automorphic
+Lib.Weil.DualPair.WeilAction	New.realPairWeil_vacVector	thm	誰も使わない 定理	automorphic
+Lib.Weil.DualPair.WeilAction	New.vacuumFn_mulVec_of_mem_maxCompact	thm	Lib の中だけで使われる 定理	automorphic
+Lib.Weil.DualPair.WeilAction	_private.Lib.Weil.DualPair.WeilAction.0.New.principalMinor_eq_det_toSquareBlock	thm	誰も使わない 定理	automorphic
+Lib.Weil.DualPairIntegrals.MixedModel	_private.Lib.Weil.DualPairIntegrals.MixedModel.0.New.Space.Splitting.upsilonU1_apply	thm	誰も使わない 定理	automorphic
+Lib.Weil.Fock.Basic	_private.Lib.Weil.Fock.Basic.0.MeasurableEquiv.curry_apply_eq	thm	誰も使わない 定理	automorphic
+Lib.Weil.Fock.PolynomialVectors	New.Fock.fockMatrixCoeff_raiseOp_lowerOp	thm	誰も使わない 定理	automorphic
+Lib.Weil.HeisenbergRepresentation.HeisenbergModel	New.Heisenberg.IsVacuum.form_eq_mul_modelInner	thm	誰も使わない 定理	automorphic
+Lib.Weil.Lift	New.IsEdge.petersson_lift_eq_mul_of_convolvers	thm	誰も使わない 定理	automorphic
+Lib.Weil.Lift	New.ParamsCorrespond.prod_eq_smul_jointHarmonic	thm	誰も使わない 定理	automorphic
+Lib.Weil.Lift	New.conjLevelForm	def	Lib の中だけで使われる 定義	automorphic
+Lib.Weil.Lift	New.peterssonLiftScale	def	Lib の中だけで使われる 定義	automorphic
+Lib.Weil.Lift	New.subtype_comp_conjLevelForm	thm	誰も使わない 定理	automorphic
+Lib.Weil.MixedModel.NamedData	New.Space.schrodingerOpFromRangeSection	def	Lib の中だけで使われる 定義	automorphic
+Lib.Weil.MixedModel.NamedData	New.Space.schrodingerOpFromRangeSection_spec	thm	誰も使わない 定理	automorphic
+Lib.Weil.MixedModel.RealTheta	New.Space.Splitting.vacuumPreservingFockSlice_vac	thm	誰も使わない 定理	automorphic
+Lib.Weil.MixedModel.ZeroTerm	New.Space.Splitting.IsAdapted.slice_omega_eq_integral	thm	誰も使わない 定理	automorphic
+Lib.Weil.Periods.ConstantTerm	New.Grading.hasSum_constTerm	thm	誰も使わない 定理	automorphic
+Lib.Weil.Periods.DescentVanishing	New.U.smul_matrix_eq_mul	thm	誰も使わない 定理	automorphic
+Lib.Weil.Periods.GradedLattice	New.Grading.exists_basis_hasDegreeGe	thm	誰も使わない 定理	automorphic
+Lib.Weil.Periods.PointLattice	New.Grading.exists_isPrimitiveMatrix_basis	thm	誰も使わない 定理	automorphic
+Lib.Weil.Seesaw	New.Exchange.isPairEdge_of_isJointHarmonic	thm	誰も使わない 定理	automorphic
+Lib.Weil.ThetaFunctionals.CanonicalTheta	_private.Lib.Weil.ThetaFunctionals.CanonicalTheta.0.Matrix.mulVec_col_apply_eq_mul_apply	thm	誰も使わない 定理	automorphic
+Lib.Weil.Unramified.HeckeTransfer	New.SiegelWeil.pairWeilSource_apply	thm	誰も使わない 定理	automorphic
+Lib.Weil.Unramified.HeckeTransfer	New.SiegelWeil.pairWeilTarget_apply	thm	誰も使わない 定理	automorphic

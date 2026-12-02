@@ -1633,6 +1633,69 @@ New/MainInequality/
 
 **注意。** 書き換えは、報告を見て人が決める。五つの主定理と Statements は不変。
 
+### 候補 135：Lib の、名前と使い手が合わない部品を動かす。段 1（どのレーンの作業とも離れている所だけ。置き場所の移動、中身は変えない）（2026-12-03。人が決めた。送った。レーンは監視に任せる）
+
+**きっかけ。** Lib の下調べ 3 本（`study/notes/findings-lib-{automorphic,galois,general}-structure.md`）。Lib の 12 フォルダが一つの輪になっているのは、下の部品が上のフォルダに紛れているため。3 本が別々に、同じ移動を指した。人の方針：Lib と New は将来は区別しない。主題と、どこで使われるか（広く使われる／特定の主題だけ）で並べる。いきなり全部はやらない。
+
+**頼むこと。置き場所の移動だけ（ファイルの移動、宣言の移動、import の付け替え）。主張も証明も名前も変えない。**名前空間もいまは変えない。
+
+1. **ヒルベルト 90 を土台へ。** `Lib/GaloisRep/Hilbert90` を、`Adelic` より下へ（使うのは General だけ、のはず）。`IsTameAtLevel`（`LocalGL/Iwahori/ParahoricStructure.lean:65`）と `IsProfiniteRing`（`GaloisRep/BaseChange/Defs.lean:50`）を一緒に。`unitary_hilbert90_at_level` は `U.mapEnd` を使うので、ユニタリ群の側へ。
+2. **有限体上の GL の指標を土台へ。** `Lib/LocalGL/Green`、`Shintani` を、`Adelic` より下へ（`Adelic/TraceFormula/CuspidalType`、New の YoungDiagram・AutomorphicForm・ThetaLift・BesselPoincare が使う）。
+3. **行列の多項式環を線形代数へ。** `Adelic/Hecke/{WeightsAndPolynomials,MatrixWeightsAndSubstitutions}`（GLn が 549 辺で使う）。
+4. **紛れている小さな部品を下ろす。**
+   - `Modulus`（`Weil/DualPair/Defs`。ClassField が使う）と、`WeilData` の算術の部分を、数体とアデールの層へ。
+   - `Weil/Unramified/HeckeGL`（$GL_n(\mathcal O_w)$ の局所ヘッケ）を LocalGL へ。
+   - `Weil/HeisenbergRepresentation/HeisenbergModel` にある ℂ の一般の instance、`coe_fourierChar_eq_exp`、`Variety.frameCoords` を、それぞれの土台へ。
+   - `Adelic/FiniteAdeles/AdditiveCharacter` にある $U(n)$ の位相の instance をユニタリ群の側へ。
+   - `Space.Splitting`（`Weil/MixedModel/IsotropicSplitting` の前半。エルミート空間の Witt 分解）を Adelic のエルミート空間へ。
+   - `Cohomology/Etale/PadicTestAlgebras` の `OC`、`tiltMap` を周期環へ。
+   - `AdelicTorsion`、`classLattice`、`numberedRoots`、`classAut_eq_bot`（Shimura にあって、Adelic と New が使う約 20 宣言）を Adelic へ。
+   - `ClassField/GaloisCohomology/ContinuousCocycles` にある局所体の語彙 16 宣言を、ガロア群と素点の側へ。
+5. **類体論の本体から、上の主題のための部分を出す。**`ClassField/Avatar`（と Grunwald の後半の `IsStepOfLocalChar` の 14 宣言）を GaloisRep の存在の層の上へ。`ClassField/LocalDuality/CrystallineDuality` を PadicHodge のキシン加群の側へ。`ClassField/HeckeCharacter/{TameModulus,SplitTameCharacters,SplittingCharacters}`（名前空間 `Exchange`）を Weil の上へ。
+6. **GLn を二つに。** 代数の部分（Basic、MinorBasis、SchurMatrix、WeylKernel、GramMatrix、TensorModel、LeadingRows）と、ユニタリ群の上の部分（Polarisation、SchurOrthogonality）。間に `DiscreteSeries/Haar`。
+
+**材料。** 下調べの配置の案と、動かす宣言の一覧が `study/drafts/lib-layout/{galois,general,automorphic}/` にある（`layout3.json`＋`split2.tsv`、`plan5.json`＋`split5.tsv`、`plan_clusters3.json`＋`split_clusters4.tsv`、`plan3.json`＋`split3.tsv`）。`layout_check_lib.py` は `study/tools/layout_check.py` を Lib にも規則が当たるようにした写し。**どれも依存のデータの上で逆向きの辺を数えただけで、Lean では試していない。**3 本の案は別々に作ったので、同じ宣言の行き先が食い違う所がありうる。数学として自然な置き場所かは、一つずつは見ていない（特に、機械的に足した FlatBaseChange の 16 宣言と AdelicTorsion の 20 宣言）。食い違いと、不自然な所は、こちらの案に従わずに判断して、報告に書いてほしい。
+
+**今回は触らない所。**
+
+- 一つの主題だけが使う大きな塊（交換の約 520、ポアンカレ写像の約 970、テータ関数の約 900、`General/Geometry`）を主題へ寄せるのは、段 2。候補 127、128、131 の報告の後で、主題ごとに頼む。
+- Lib と New の同じ主題を一つのフォルダに合わせるのは、段 3。フォルダの名前は、その時に人が決める。
+- `New/Setting`、`New/NumberTheory`、`New/YoungDiagram` は、まだ触らない（置き場所だけの移動も）。
+- 使われていない宣言の削除（この段の取り込みの後）と、Mathlib への寄せ（候補 136）は、別。
+
+**報告。** 動かしたもの、案と変えた所と理由、Lib のフォルダの間の依存がどうなったか（輪が残るなら、残る辺）、ビルドの時間の変化。フォルダの名前を新しく作る所（土台の置き場所）は、仮の名前でよいので、作る前に案を報告してほしい。五つの主定理と Statements は不変。
+
+**段 1 が取り込まれた後に頼む予定：使われていない宣言の削除。**候補の一覧は `study/notes/lib-unused-candidates.tsv`（237 宣言。下調べ 3 本の合計。自動生成の名前、simp・ext の補題、instance、構造体の欄は除いてある）。データに出ない使われ方（dsimp が使う rfl の補題、`@[simps]`、`to_additive`）を見落としている可能性があるので、消してビルドで確かめる形にする。注釈で主結果とされているのに使われていないもの（`PadicHodge/KummerCharts/Bicommutant` の $S[E/p]$ の閉包、`Kisin/RadiusLemma`、`HeckeCharacter/SplittingCharacters` の言い換えの理論）は、消す前に人が見る。
+
+### 候補 136：Mathlib と二重になっている定義。まず調査だけ（2026-12-03。人が決めた。送った。本体は変えない。レーンは監視に任せる）
+
+**きっかけ。** Lib の下調べ 3 本の 5 節。人の方針：Mathlib にあるものは Mathlib を使う。Mathlib の版を上げてもよい。
+
+**調べる定義。**
+
+| 自前 | Mathlib | 下調べの見立て |
+|---|---|---|
+| `instance : SMulCommClass ℂ ℝ ℂ := inferInstance`（`HeisenbergModel.lean:61`）ほか、`:= inferInstance` の写し | 推論で出る | 小さい。速さのための写しは残す |
+| `valRingCp`（General）、`OC`（`Cohomology/Etale/PadicTestAlgebras.lean:68`） | `PadicComplexInt` | 注釈が「同じ元」と書く |
+| `newtonPoly`、`Lift.Chart.weierstrassRemainder`、`LongExactSeq` と四・五の補題、`Selmer.gaussVal`、`eval_derivative_nodal`、`frobPow`、`IsSqZeroExt` | Newton の恒等式、`IsWeierstrassDivisionAt`、`ComposableArrows`、`Polynomial.gaussNorm`、`Lagrange.…`、`iterateFrobenius`、`TrivSqZeroExt` | 中くらい |
+| `BdRPlus` | `BDeRhamPlus` | 同型かは Lean で未確認 |
+| `decompGroup`、`inertiaGroup`、`IsFrob`、`IsProGalois` と無限ガロアの対応 | `ValuationSubring.decompositionSubgroup`・`inertiaSubgroup`、`AlgHom.IsArithFrobAt`、`InfiniteGalois` | 大きい。自前は抽象の群 Γ の上 |
+| `Z1`・`Z2`・`H2`・`DiscreteModule`、連続のヒルベルト 90、シャピロ | `ContinuousCohomology`、`groupCohomology` | 大きい。Mathlib の低次の道具が薄い |
+| `IsProfiniteRing`（hyperfilter で定義） | compact＋totally disconnected、`ProfiniteGrp` | 定義の形が独特 |
+| `𝔸 E := (InfinitePlace E → ℂ) × 𝔸f E`、`ideleAbs` | `NumberField.AdeleRing`、`IdeleGroup` | 一番大きい |
+| `U J`、`haarU`、`IsCutoff` と商の測度 | `Matrix.unitaryGroup`（$J = 1$ だけ）、`haar`、`IsFundamentalDomain` | Mathlib の側が足りない |
+| CM の形式群（`Lib/CM/FormalGroup`） | `RingTheory/FormalGroup` | 未調査 |
+| コーシー・ビネ、アダマールの不等式、$\det e^M = e^{\mathrm{tr} M}$、付値の対の上のスミス形 | grep では見当たらない | 版を上げると在るかもしれない |
+
+**頼むこと（読むだけ。実験の枝は構わない）。**定義ごとに次を報告。
+
+1. Mathlib のものと同じか（同値・同型を示せるか。示せるなら、その大きさの見積もり）。Mathlib の側に足りないもの。
+2. 使い手の数（直接と、閉包）。置き換えるときに触るファイルの数。
+3. Mathlib の版を上げると増えるもの（いまの版と最新の版の差）。版を上げること自体の手間の見積もり。
+4. 置き換える順番の案。小さいものから。置き換えない方がよいもの（Mathlib の形では証明が重くなる、など）は、理由と一緒に。
+
+**注意。** 書き換えは、報告を見て、人が一つずつ決める。下調べの見立ては、名前と定義の行を grep で照らしただけで、補題の主張の同値までは確かめていない。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。

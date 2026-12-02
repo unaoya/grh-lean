@@ -1,0 +1,60 @@
+宣言名	行き先のまとまり	行き先のファイル名の案
+New.IsTameAtLevel	H90	Lib.GaloisRep.Hilbert90.TameActions
+New.IsProfiniteRing	H90	Lib.GaloisRep.Hilbert90.TameActions
+New.instIsLocalRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_lib	LibLow	
+New.residue_eq_zero_iff_valuation_lt_one	LibLow	
+New.Variety.instNeZeroNatFactorial_lib	LibLow	
+New.Variety.locallyConstant_mem_of_indicator	LibLow	
+New.AdelicTorsion	LibOther	Lib.Adelic.AdelicTorsion
+New.instAddCommGroupAdelicTorsion	LibOther	Lib.Adelic.AdelicTorsion
+New.instModuleRingOfIntegersAdelicTorsion	LibOther	Lib.Adelic.AdelicTorsion
+New.Variety.torsionClass	LibOther	Lib.Adelic.AdelicTorsion
+New.torsionClass_eq_iff	LibOther	Lib.Adelic.AdelicTorsion
+New.torsionClass_eq_zero	LibOther	Lib.Adelic.AdelicTorsion
+New.Variety.toRealVectors	LibOther	Lib.Adelic.AdelicTorsion
+New.Variety.toRealVectors_apply	LibOther	Lib.Adelic.AdelicTorsion
+New.Variety.toRealVectors_injective	LibOther	Lib.Adelic.AdelicTorsion
+New.Variety.frameTorsionClass	LibOther	Lib.Adelic.AdelicTorsion
+New.Variety.frameTorsionClass_surjective	LibOther	Lib.Adelic.AdelicTorsion
+New.Variety.classLattice	LibOther	Lib.Adelic.AdelicTorsion
+New.Variety.mem_classLattice	LibOther	Lib.Adelic.AdelicTorsion
+New.Variety.instIsZLatticeRealClassLattice	LibOther	Lib.Adelic.AdelicTorsion
+New.Variety.instDiscreteTopologySubtypeMemSubmoduleIntClassLatticeBotAddSubgroupAdelicTorsion	LibOther	Lib.Adelic.AdelicTorsion
+New.Variety.numberedRoots	LibOther	Lib.Adelic.TraceFormula.NumberedRoots
+New.Variety.roots_map_eq_map_numberedRoots	LibOther	Lib.Adelic.TraceFormula.NumberedRoots
+New.AutChar.HasWeight.atUniformizer_star	LibOther	
+New.AutChar.HasWeight.charUnramifiedAt	LibOther	
+New.AutChar.L	LibOther	
+New.WeilData.charUnramifiedAt_upsilon	LibOther	
+New.Variety.Comparison.restrict	CohBase	Lib.Cohomology.Etale.FlatBaseChange
+New.Variety.IsAcyclicAt	CohBase	Lib.Cohomology.Etale.FlatBaseChange
+New.Variety.HasFlatBaseChange	CohBase	Lib.Cohomology.Etale.FlatBaseChange
+New.Variety.baseChangeMap	CohBase	Lib.Cohomology.Etale.FlatBaseChange
+New.Variety.tensorWith	CohBase	Lib.Cohomology.Etale.FlatBaseChange
+New.Variety.hasFlatBaseChange_freeAb_reprBy	CohBase	Lib.Cohomology.Etale.FlatBaseChange
+New.Variety.push_homReprEquiv_symm	CohBase	Lib.Cohomology.Etale.FlatBaseChange
+New.Variety.eq_of_tensorPush_eq	CohBase	Lib.Cohomology.Etale.FlatBaseChange
+New.Variety.HasFlatBaseChange.isClosedClass	CohBase	Lib.Cohomology.Etale.FlatBaseChange
+New.Variety.denseRange_frameCoords	LibOther	Lib.Adelic.AdelicTorsion
+New.isOpen_preimage_torsionClass	LibOther	Lib.Adelic.AdelicTorsion
+New.Variety.denseRange_toRealVectors	LibOther	Lib.Adelic.AdelicTorsion
+New.exists_nsmul_adelicTorsion_eq_zero	LibOther	Lib.Adelic.AdelicTorsion
+New.Variety.cmEmbedding	LibOther	Lib.Adelic.AdelicTorsion
+New.Variety.nonempty_embedding_complex	LibOther	Lib.Adelic.TraceFormula.NumberedRoots
+New.AutChar.HasWeight.L_ne_zero	LibOther	
+New.unitary_hilbert90_at_level	LibOther	Lib.Adelic.Unitary.Hilbert90
+New.Variety.tensorWith.mk_add	CohBase	Lib.Cohomology.Etale.FlatBaseChange
+New.Variety.tensorWith.mk_smul	CohBase	Lib.Cohomology.Etale.FlatBaseChange
+New.Variety.instIsScalarTower_lib	CohBase	Lib.Cohomology.Etale.FlatBaseChange
+New.Variety.tensorCoeffMap	CohBase	Lib.Cohomology.Etale.FlatBaseChange
+New.Variety.tensorPush	CohBase	Lib.Cohomology.Etale.FlatBaseChange
+New.Variety.HasBaseChange.devissage	CohBase	Lib.Cohomology.Etale.FlatBaseChange
+New.Variety.HasBaseChange.baseChangeMap_bijective_freeAb_reprBy	CohBase	Lib.Cohomology.Etale.FlatBaseChange
+New.Variety.HasBaseChange.baseChangeMap_lTensor_precompₗ	CohBase	
+New.Variety.HasBaseChange.tensoredSeq	CohBase	
+New.Variety.HasBaseChange.yonedaEquiv₀	CohBase	
+New.Variety.HasBaseChange.yonedaEquiv₀_apply	CohBase	
+New.Variety.baseChangeMap_tmul	CohBase	
+New.Variety.coeffMap	CohBase	
+New.torsionClass_induction	LibOther	
+New.Variety.HasBaseChange.precompₗ	CohBase	
