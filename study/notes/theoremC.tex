@@ -472,6 +472,62 @@ $\mathrm{Tw}^{(m)}$ の元の族 $\xi = (\xi_\iota)_\iota$（素数 $p$ と $\io
 
 \textbf{規模。}Lean では、データによらない一般の理論が 38 ファイル（約 25,600 行。(b) の降下とひねりの一般形、(c) の代数、補助の素点のヘッケ環、整な $p$ 進ホッジ理論）、データへの当てはめが 19 ファイル（約 11,400 行。(a) と、(b)・(c) の仮定を確かめる所）。
 
+\subsection{ひねりの定理（一般の形）}\label{sec:C-twistgeneral}
+
+\noindent\textbf{Lean のファイル}：\src{New/GoodTwists/Auxiliary/PrimeSets.lean}、\src{Lib/General/NumberTheory/CoefficientRings.lean}、\src{New/GoodTwists/Selmer/SelmerData.lean}、\src{New/GoodTwists/Selmer/StickelbergerSystems.lean}、\src{New/GoodTwists/Selmer/GeneralTheorem.lean}、\src{New/GoodTwists/Selmer/Line.lean}。
+
+流れの (b) の、中心の定理である。データは出てこない。設定は、CM 体 $E$、素数 $p$、ガロア群 $\Gamma_E = \mathrm{Gal}(\bar{\mathbb{Q}}/E)$ だけである。$v$ を、$\bar{\mathbb{Q}}_p$ の付値で $v(p) = 1$ のものとする。定義と主張は、Lean の本文を読んだ。証明は、冒頭しか読んでいない。
+
+\begin{definition}[土台、補助の素点の集合]\label{def:C-auxset}
+\leanhead{\lean{IsAuxiliary}、\lean{CoeffRing}}{New/GoodTwists/Auxiliary/PrimeSets.lean:15、Lib/General/NumberTheory/CoefficientRings.lean:115}
+$S_0$ を、$E$ の有限素点の有限集合で、$p$ の上の素点をすべて含むもの、$g_0 \in \Gamma_E$ を、$S_0$ の、$p$ と素な素点での惰性群の元、$\mathcal{O}$ を、$\mathbb{Q}_p$ の有限次ガロア拡大の整数環とする。$E$ の有限素点の有限集合 $Q$ が、\textbf{$S_0$ について補助的}とは：すべての $w \in Q$ について、$\mathrm{N}w$ は素数、$w \notin S_0$、$\bar{w} \notin S_0$、$\bar{w} \notin Q$。
+\end{definition}
+
+\begin{definition}[セルマーのデータ]\label{def:C-selmerdatum}
+\leanhead{\lean{SelmerDatum}、\lean{SelmerDatum.β}}{New/GoodTwists/Selmer/SelmerData.lean:104、New/GoodTwists/Selmer/SelmerData.lean:180}
+$S_0$、$g_0$、$\mathcal{O}$ についての\textbf{セルマーのデータ} $T$ とは、次の組である。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item 格子 $T = \mathcal{O}^n$（$n \ge 1$）と、連続な作用 $\rho : \Gamma_E \to M_n(\mathcal{O})$。$S_0$ の部分集合 $S$（$p$ の上の素点を含む）の外で、不分岐。
+\item $p$ の上の素点 $w$ ごとに、局所の条件 $Z_w$：分解群から $T$ への余輪体のなす、有限生成の $\mathcal{O}$ 部分加群で、余境界を含むもの。$\sum_{w \mid p}(\mathrm{rk}\,Z_w - n) \le f\,n$。
+\item $\rho(g)$（$g \in \Gamma_E$）は、$\mathcal{O}$ の上で、すべての行列を張る（$T/\varpi$ が絶対既約であること）。
+\item 元 $\gamma_* \in \Gamma_E$（$S$ の、$p$ と素な素点で惰性的）と $\zeta_* \in \mathcal{O}$ で、$\gamma_*$ とその共役の逆元が、$T$ に、スカラー $\zeta_*$ で働き、$\zeta_*^2 - 1$ が単元。
+\end{enumerate}
+データの数 $\beta_T \in \mathbb{N}$ を、次の三つの和とする（有限であることも、データの条件）：大域の項（$a \ne 0$ についての、$(\mathcal{O}/a)^n$ から、その共役双対への $\Gamma_E$ 準同型の加群の長さの上限）、$S$ の $p$ と素な素点での局所の項、$v\bigl(\det(\rho(g) - 1)\bigr)$（$g = g_0$ と、その共役の逆元）。
+\end{definition}
+
+\begin{definition}[スティッケルベルガーの系]\label{def:C-stickelberger}
+\leanhead{\lean{StickelbergerSystem}、\lean{StickelbergerSystem.β}}{New/GoodTwists/Selmer/StickelbergerSystems.lean:221、New/GoodTwists/Selmer/StickelbergerSystems.lean:256}
+$S_0$、$g_0$ についての\textbf{スティッケルベルガーの系} $Y$ とは：連続な指標 $\vartheta : \Gamma_E \to \bar{\mathbb{Q}}_p^\times$（$S_0$ の外で不分岐、$\vartheta(g_0) \ne 1$）、整数の有限列（指数）、素点の有限集合 $Q$ ごとの、類群 $\mathrm{Cl}_Q$ の群環（係数は $\bar{\mathbb{Z}}_p$）の元 $\Theta_Q$、の組で
+\begin{itemize}[nosep]
+\item 自明な指標での $\Theta_\emptyset$ の値は $0$ でない。
+\item \textbf{ノルムの関係}：$Q$ に素点 $P$ を足して、補助的なままなら、$Q$ についての指標 $\psi$ での値は、$\psi(\Theta_{Q \cup \{P\}}) = \psi(\Theta_Q)\cdot(\text{オイラー因子})$。オイラー因子は、$1 - (\vartheta\psi)(\mathrm{Frob}_P)^{\pm1}\,\mathrm{N}P^{-e}$ の、指数 $e$ と符号についての積。
+\end{itemize}
+系の数 $\beta \in \mathbb{R}_{\ge 0}$ は、$v\bigl(1(\Theta_\emptyset)\bigr)$ と、$v(\vartheta(g_0) - 1)$ の定数倍の和。
+\end{definition}
+セルマーのデータは、ガロア表現の側の対象、スティッケルベルガーの系は、$L$ 値の側の対象（ひねった $L$ 値を、指標での値として与える、群環の元）である。$\beta_T$ と $\beta$ は、ひねる前から決まっている数である。
+
+\begin{theorem}[ひねりの定理、一般の形]\label{thm:C-twistgeneral}
+\leanhead{\lean{exists_anticyclotomic_twist}、\lean{IsSmallTwist}、\lean{TwistedLengthLe}、\lean{IsTorsionLevel}}{New/GoodTwists/Selmer/GeneralTheorem.lean:416、New/GoodTwists/Selmer/GeneralTheorem.lean:65、New/GoodTwists/Selmer/Line.lean:154、New/GoodTwists/Selmer/Line.lean:507}
+$S_0$、$g_0$、$\mathcal{O}$ を定義~\ref{def:C-auxset} のとおりとし、有限個のセルマーのデータ $(T_i)_{i \in I}$ と、有限個のスティッケルベルガーの系 $(Y_k)_{k \in K}$ を取る。$\mathcal{O}$ は十分大きいとする（ある $M > \beta_{T_i} + 1$ について、剰余体の位数が $2\,\mathrm{rk}(T_i)\cdot\mathrm{len}(\mathcal{O}/p^M) + 1$ より大きい）。$m \ge 1$、$\varepsilon > 0$ とする。このとき、$S_0$ について補助的な集合 $Q$ と、指標 $\psi : \Gamma_E \to \bar{\mathbb{Q}}_p^\times$ があって、$\chi = \psi^j$（$1 \le j \le m$）のどれについても、次が成り立つ。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\chi$ は、$U(1)$ のイデール類指標（$Q$ で馴分岐、$p$ の上で自明）から、$y \mapsto y/\bar{y}$ で来る。位数は $p$ の冪。$Q$ の各素点で、惰性群の上で自明でない。
+\item $\mathrm{len}\,\mathrm{Sel}_Q(T_i\,\chi) \le \beta_{T_i} + \varepsilon\quad(\forall\,i \in I)$。$\mathrm{Sel}_Q(T_i\chi)$ は、$\chi$ でひねった格子の、係数 $\mathrm{Frac}/\mathcal{O}'$ のセルマー群（$Q \cup \bar{Q}$ での分岐を許す）。長さは、$\mathrm{len}(\mathcal{O}'/p) = 1$ と正規化し、十分大きいすべての係数の環 $\mathcal{O}'$ で測る。
+\item $v\bigl(\chi(\Theta_Q)\bigr) \le \beta + \varepsilon\quad(\forall\,k \in K$。$\Theta_Q$、$\beta$ は $Y_k$ のもの$)$。
+\item $\displaystyle\sum_{w \in Q \cup \bar{Q}}v\bigl(\chi(\gamma_w) - 1\bigr) \le \varepsilon$。$\gamma_w$ は、$w$ での馴分岐の惰性群の、任意の生成元。
+\end{enumerate}
+\end{theorem}
+
+\begin{interpretation}[何を言っているか]\label{int:C-twistgeneral}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{ひねっても、悪くならない。}ひねった後の、セルマー群の長さ（(2)）と、$L$ 値の付値（(3)）が、ひねる前から決まっている数 $\beta_T$、$\beta$ に、$\varepsilon$ を足したもので抑えられる。$\varepsilon$ は、いくらでも小さく取れる。
+\item \textbf{新しい素点での分岐の費用が、小さい。}(4) の $v(\chi(\gamma_w) - 1)$ は、$\chi(\gamma_w)$ が位数の大きい $1$ の冪根のとき、小さい（位数 $p^h$ の原始冪根 $\zeta$ では $v(\zeta - 1) = 1/(p^{h-1}(p-1))$）。Lean の注釈は、「馴分岐の生成元での値が、$1$ から遠い」と言う。
+\item \textbf{同時に効く。}有限個のデータと系に、一つの指標の、最初の $m$ 個の冪が、同時に効く。定理 C で、鎖の $m$ 本の持ち上げを、一つのひねりで扱えるのは、このためである。
+\item \textbf{素数 $p$ は、はじめから固定である。}格子は $p$ 進の格子、付値は $p$ 進の付値、指標は $p$ 冪の位数。
+\item \textbf{証明の道具}（冒頭と注釈による）。指標を $\psi = \prod_{\mathfrak{q} \in Q}\zeta_{\mathfrak{q}}^{\lambda_{\mathfrak{q}}}$（$\zeta_{\mathfrak{q}}$ は $1$ の冪根、$\lambda_{\mathfrak{q}}$ は準同型）の形に限ると、セルマー群の長さと $L$ 値の付値が、変数 $\zeta_{\mathfrak{q}} - 1$ についての多項式の値の付値で抑えられる（\lean{exists_twistPolynomials}。セルマー群を、素点を足して小さくしていく降下は、ここに入る）。有限個の多項式が、同時に、付値の小さい値を取る $1$ の冪根がある（\lean{exists_rootsOfUnity_ellVal_eval_le}）。
+\item \textbf{定理 C への当てはめ}（調査の報告による。まだ読んでいない）。$T_i$ は、持ち上げの空間の固有系のガロア表現の主成分から作り、$\beta_{T_i} \le (4f + 3)\,r\,v_p(N_{\mathrm{GL}})$。$Y_k$ は、ひねったヘッケの $L$ 値を補間する群環の元から作る。$\varepsilon = 2^{-p}$ と取ると、(2)〜(4) が、$e_p = (4f + 3)\,r\,v_p(N_{\mathrm{GL}}) + 2^{-p}$ になる。
+\end{itemize}
+\end{interpretation}
+
 \section{鎖の行列式}\label{sec:C-chain}
 
 $\Theta_\psi^{*}\Theta_\psi$ を、持ち上げ一本ずつの寄与に分解する。
