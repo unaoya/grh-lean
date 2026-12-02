@@ -1069,6 +1069,18 @@ theorem indexAtLe_normalizedPoincare (ι : PrimePadicIso) (t : Finset D.chosenGL
 - **順序**：定理 C のファイル（`LowerBound/Twist/LongForms.lean`）は、候補 109 の第三段で E が触る（定理 C の別形を足す）。**T1 は、109 が済んでから。** 109 の第三段で足す別形（符号つきの指数を受け取る形）も、丸めを外した右辺で述べる。
 - 主定理（`Main.lean`・`Statements.lean` の五つ）の主張と公理は不変。
 
+### 候補 115：c_B を掛けた正規化版の一式を消す（2026-12-02。人の方針「基本は消すでいい」。監視の相談への、文書の側の返事）
+
+印 snap-20261202-5 で、主不等式は `projectedPoincare` の像の族と、符号つきの指数（`signedIndexAtLe_projectedPoincare`、`integral_forms_long_of_signedIndexAtLe`）だけを使う。c_B を掛けた版は、互いに引き合うだけになった。
+
+- **消すもの**：`invGainFactor` とその補題（`invGainFactor_pos`、`log_invGainFactor_le`、`norm_invGainFactor`）、`normalizedPoincare` とその補題（`normSqAt_normalizedPoincare`、`range_normalizedPoincare`）、正規化版の定理 A(a)（`span_short_integralRamified_eq_top`、`…_of_errorUnit`）、正規化版の A(b)（`indexLe_normalizedPoincare`、`indexAtLe_normalizedPoincare`、`indexAtLe_normalizedPoincare_le_allowedLoss`、`indexAtLe_of_mem_image_normalizedPoincare`、`indexLe_of_mem_image_normalizedPoincare`、`colengthDvd_comap_normalizedPoincare`、`normalizedPoincare_mem_integralVectors`）。
+- **定理 A として残すもの**：A(a) は `span_setOf_normSqAt_projectedPoincare_le_eq_top`（しきい値 B の形）と `normSqAt_projectedPoincare_le`。A(b) は `signedIndexAtLe_projectedPoincare` と、その局所の補題 `zpow_smul_projectedPoincare_mem_integralVectors`（p ごと・ι ごと。候補 110 の形）、`integralRamifiedAt`、`localSourceExponent_le_allowedLoss_mul_finrank`。`IndexAtLe` の形の中間の補題は、文書は引かない。
+- **残して、置き場所を直すもの**：`gainExponent` と、主不等式が使う和の評価（`sum_gain_mul_log_sub_sum_gainExponent_mul_log_le` の類）。`NormalizedPoincare.lean` というファイル名は、中身と合わなくなるので、主張に合う名前のファイルへ。
+- **丸めた形**（`…_of_errorUnit`）：主不等式が使っていなければ、消す（候補 111 の方針：丸めは使う所で）。
+- **注釈**：code-quality.md 7.5 のとおり、残す宣言の docstring に、前の形（c_B = ∏ p^{-g_p} を掛けて整にしていたこと、`normalizedPoincare` という名前）を一言残す。案内の文書（GUIDE・INDEX）の「定理 A」の行も、新しい名前に。
+- **文書の側**：theoremA.tex は、定理 A を `projectedPoincare` についての主張（c_B を掛ける前、符号つきの指数）で述べる形に移す。c_B は、「解釈」に言葉と式で残す（Lean の宣言としては引かない）。だから、互換用に残してもらう必要は無い。
+- 検査：五定理の型と Statements は不変のはず。`Main.lean`・`Statements.lean` が四つを引いていないことは、監視が確かめた。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。

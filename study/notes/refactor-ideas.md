@@ -1129,3 +1129,7 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 - 案：述語「c はシーソーの定数である」（∀ ϑ, ∃ Ψ, IsChainDatum ϑ Ψ ∧ ∀ φ, lowerChain ϑ (𝒫 φ) = c • compositeLift ϑ Ψ φ。名前は主張から付ける）を置き、`seesawConst`・`scaledInclusion`・`projectedPoincare`・`normalizedPoincare` を、c を引数に取る形にする。定理 A(a)・A(b) は「この述語を満たす、どの c ≠ 0 でも」の形。主不等式の証明の頭で `obtain ⟨c, hc⟩ := seesaw_identity …` として使う。主不等式の主張には写像が出ないので、外から見える主張は変わらない。定理 B・定理 C は c を知らないので、触らない。
 - 順序：`NormalizedPoincare.lean` に触るので、候補 109（三段）の後。
 - 2026-12-02（同じ日）：人が決めた：コードは、いったん置く（依頼しない）。文書には、定理の後に「存在なのは c 一つ、**c** は c から決まる」の解釈を足した。
+
+## 2026-12-02 の追記：候補 115（c_B を掛けた正規化版の一式を消す。監視の相談に返事した。人の方針は「基本は消す」）
+
+印 snap-20261202-5 で、主不等式が `projectedPoincare` と符号つきの指数だけを使うようになり、`invGainFactor`・`normalizedPoincare`・正規化版の定理 A(a)・A(b) は、互いに引き合うだけになった。文書の側の意見：消してよい。定理 A は `span_setOf_normSqAt_projectedPoincare_le_eq_top` と `signedIndexAtLe_projectedPoincare`（と局所の補題）で述べる。c_B は解釈に残す。詳しくは refactor-handoff.md の候補 115。
