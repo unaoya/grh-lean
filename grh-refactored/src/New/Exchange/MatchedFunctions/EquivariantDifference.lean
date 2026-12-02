@@ -211,7 +211,7 @@ noncomputable def conjugateRamifiedThetaLinearMap (v' : PairFock E s t')
   Λ ∘ₗ IsLinearMap.mk' (fun Ψ ↦ localDatum W V' v' (fun y ↦ Ψ yᵀ) 𝔠.readsAt.star)
     ⟨by simp [localDatum, ← add_def], by simp [localDatum, ← Pi.smul_def, -smul_eq_mul]⟩
 
-/-- S linear theta integral computes the small theta lift on the admissible local functions. -/
+/-- A linear theta integral computes the small theta lift on the admissible local functions. -/
 lemma conjugateRamifiedThetaLinearMap_spec {v' : PairFock E s t'} (hv' : IsSchwartzVector v')
     {Λ : 𝒮 (W.hom V') →ₗ[ℂ] G E s → ℂ}
     (hΛ : ∀ {f : 𝒮 (W.hom V')}, IsTargetBounded W V' f →
@@ -223,17 +223,9 @@ lemma conjugateRamifiedThetaLinearMap_spec {v' : PairFock E s t'} (hv' : IsSchwa
     𝔠.readsAt.star.isTargetBounded hv' hΨ.transpose_mem_schwartzBruhat
   rw [conjugateRamifiedThetaIntegral, ← hΛ h_bdd, conjugateRamifiedThetaLinearMap, LinearMap.comp_apply, IsLinearMap.mk'_apply]
 
-/-- For `v'` with all moments finite, `conjugateRamifiedThetaIntegral` is linear on Schwartz–Bruhat functions. -/
-lemma exists_linear_conjugateRamifiedThetaIntegral {v' : PairFock E s t'} (hv' : IsSchwartzVector v') :
-    ∃ T : (Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E s → ℂ,
-      ∀ Ψ ∈ schwartzBruhat HasLeftInv, T Ψ = conjugateRamifiedThetaIntegral W V' 𝔠 v' Ψ := by
-  -- `Λ` is linear and is the theta integral on data of polynomial growth
-  obtain ⟨Λ, hΛ⟩ := exists_linear_thetaIntegral W V' (rankTwist 𝔠.character n) (upsilonU1 ^ card b)
-  exact ⟨conjugateRamifiedThetaLinearMap W V' 𝔠 v' Λ, conjugateRamifiedThetaLinearMap_spec W V' 𝔠 hv' hΛ⟩
-
 /-- Let `rk W = rk V' + rk V` be even and `v` have all moments finite. Let `ν` be the character of
 `𝔠`, `S` its ramified places, and let `ramifiedThetaIntegral W V 𝔠 v Φ` be the theta integral over `[U(V)]` of
-the datum `v` at the infinite places and `Φ` at `S`, as a function on `U(W)`. S same-section pair
+the datum `v` at the infinite places and `Φ` at `S`, as a function on `U(W)`. A same-section pair
 `(Φ, Ψ)` for `χ t = ν (t / t̄) |t| ^ (rk W / 2)` consists of Schwartz–Bruhat functions on `a × n`
 and `n × b` matrices at `S` whose coset sums `localSection χ` at complementary blocks of each
 invertible `k` differ by the factor `χ (det k)`. On these pairs `ramifiedThetaIntegral Φ` is a linear function
@@ -289,8 +281,9 @@ def thetaLiftDifference
 
 /-- Let `𝔠` be a split tame character, with character `ν` of the norm-one ideles and finite set `S`
 of ramified places, and let `υ` be the splitting Hecke character of the Weil data. Let
-`rk W = rk V' + rk V` be even, `v`, `v'` real data with all moments finite, `c ∈ ℂ`. There are a
-space `M` of functions on matrices at `S` and a linear map `𝒟` with (a) and (b). (a) `M` consists of
+`rk W = rk V' + rk V` be even, `v`, `v'` real data with all moments finite, `c ∈ ℂ`. Put
+`M = equivariantDifferenceDomain 𝔠 σ`, the space of second members of same-section pairs.
+There is a linear map `𝒟` on all functions with (a) and (b). (a) `M` consists of
 Schwartz–Bruhat functions and is stable under translation. `𝒟` maps `M` to automorphic functions on
 `U(W)`. It is equivariant at `S` for the inverse of `υ ^ card b |·| ^ (card b / 2)` of the
 determinant. It is invariant under the integral points elsewhere (`IsEquivariantLift`). (b) Let `Ψ`
@@ -301,8 +294,8 @@ be locally constant with a matched function `Φ`: both are supported on blocks o
 lemma exists_equivariantLift_for_ramifiedThetaDifference (σ : b ⊕ a ≃ n) (hn : 2 ∣ card n)
     {v : PairFock E s t}
     {v' : PairFock E s t'} (hv : IsSchwartzVector v) (hv' : IsSchwartzVector v') (c : ℂ) :
-    ∃ (M : Submodule ℂ (Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ))
-      (𝒟 : (Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E s → ℂ),
+    let M := equivariantDifferenceDomain 𝔠 σ
+    ∃ 𝒟 : (Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E s → ℂ,
       -- (a) `𝒟` is an equivariant map from `M` to automorphic functions
       IsEquivariantLift 𝔠 W M 𝒟 ∧
       -- (b) on the second member of a pair of matched functions it is the difference of the two
@@ -317,7 +310,9 @@ lemma exists_equivariantLift_for_ramifiedThetaDifference (σ : b ⊕ a ≃ n) (h
   let χ : MulChar (LocProd 𝔠.ramifiedPlaces) ℂ :=
     localChar 𝔠.ramifiedPlaces 𝔠.character.baseChange (card n)
   obtain ⟨T, hT⟩ := exists_linear_ramifiedThetaIntegral W V 𝔠 σ hn hv
-  obtain ⟨T', hT'⟩ := exists_linear_conjugateRamifiedThetaIntegral W V' 𝔠 hv'
+  obtain ⟨Λ, hΛ⟩ := exists_linear_thetaIntegral W V' (rankTwist 𝔠.character n) (upsilonU1 ^ card b)
+  let T' := conjugateRamifiedThetaLinearMap W V' 𝔠 v' Λ
+  have hT' := conjugateRamifiedThetaLinearMap_spec W V' 𝔠 hv' hΛ
   have h_sb {Φ : Matrix a n (LocProd 𝔠.ramifiedPlaces) → ℂ}
     {Ψ : Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ}
       (hp : (Φ, Ψ) ∈ sameSectionPairs χ σ) : (Φ ∈ schwartzBruhat fun x ↦ HasLeftInv xᵀ) ∧
@@ -329,7 +324,7 @@ lemma exists_equivariantLift_for_ramifiedThetaDifference (σ : b ⊕ a ≃ n) (h
       thetaLiftDifference 𝔠 T T' c Ψ = ramifiedThetaIntegral W V 𝔠 v Φ - c • conjugateRamifiedThetaIntegral W V' 𝔠 v' Ψ := by
     rw [thetaLiftDifference, LinearMap.sub_apply, LinearMap.smul_apply, hT Φ Ψ hp,
       hT' Ψ (h_sb hp).right]
-  refine ⟨equivariantDifferenceDomain 𝔠 σ, thetaLiftDifference 𝔠 T T' c, ⟨?_, ?_, ?_, ?_⟩,
+  refine ⟨thetaLiftDifference 𝔠 T T' c, ⟨?_, ?_, ?_, ?_⟩,
     fun {Φ Ψ} hΨ ⟨h_left, h_right, h_eq⟩ ↦ ?_⟩
   · rintro _ ⟨⟨Φ, Ψ⟩, hp, rfl⟩
     exact (h_sb hp).right

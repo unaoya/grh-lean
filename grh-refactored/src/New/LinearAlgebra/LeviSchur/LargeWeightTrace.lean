@@ -1,6 +1,6 @@
 module
 
-public import New.ElementaryDivisors.General.LeviSchurAlgebra
+public import New.LinearAlgebra.LeviSchur.LeviSchurAlgebra
 
 /-!
 # Trace on the large-weight submodule

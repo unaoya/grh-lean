@@ -1,6 +1,6 @@
 module
 
-public import New.ElementaryDivisors.General.PieriCone
+public import New.LinearAlgebra.InterlacingGeometry.PieriCone
 public import Lib.General.Measure.IntegralOperators
 public import Lib.GLn.SchurModule.Basic
 

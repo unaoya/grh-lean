@@ -1,8 +1,8 @@
 module
 
-public import New.ElementaryDivisors.General.PolynomialConjugation
-public import New.ElementaryDivisors.General.LocalPolynomialDensity
-public import New.ElementaryDivisors.General.AdjointWeights
+public import New.LinearAlgebra.LeviSchur.PolynomialConjugation
+public import New.LinearAlgebra.LeviSchur.LocalPolynomialDensity
+public import New.LinearAlgebra.LeviSchur.AdjointWeights
 
 /-!
 # The Schur algebra of a Levi subgroup

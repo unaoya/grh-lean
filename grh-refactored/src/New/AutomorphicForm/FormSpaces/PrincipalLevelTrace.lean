@@ -1,6 +1,7 @@
 module
 
 public import New.AutomorphicForm.FormSpaces.PrincipalLevelDimension
+public import New.AutomorphicForm.General.FreeLevelTrace
 public import New.AutomorphicForm.Levels.SourceForms
 
 /-!
@@ -81,10 +82,7 @@ theorem trace_principalRep_spaceW_eq_zero_of_eq_one_at_levelPrime
   let κ := Exchange.regularParameterColumns D.paramW
   let e := Exchange.regularParameterDetExp D.paramW
   let K : Subgroup (Gf D.E D.RowIndex) := D.chosenLevel
-  let C := StdClasses K
-  let W := WeylIndex D.RowIndex κ → ℂ
   let a : stdLevel D.E D.RowIndex := liftResidue (w := D.chosenPlace) s
-  let _ : Fintype C := Fintype.ofFinite C
   have ha : stdLevel.reduceFamily D.chosenPlace a = s := reduceFamily_liftResidue s
   have h_move (x : Gf D.E D.RowIndex) :
       DoubleCoset.mk stdRatPoints K x ≠ DoubleCoset.mk stdRatPoints K (x * a.val) :=
@@ -93,12 +91,7 @@ theorem trace_principalRep_spaceW_eq_zero_of_eq_one_at_levelPrime
     D.classAut_eq_bot_of_le_chosenLevel le_rfl D.nat_le_of_hasLogBound x
   have h_weight := Exchange.weightsOfRegularParameter_spec D.hasGap_signsY_paramW
   let analytic := Space.algFormEquiv V h_weight K
-  let free : levelSpace (algFormRep κ e) K ≃ₗ[ℂ] C → W :=
-    freeLevelEquiv (stdSpace D.E D.RowIndex).embFin
-      ((stdSpace D.E D.RowIndex).weightRep κ e) 1 h_free
-      (r := fun c ↦ c.out) DoubleCoset.out_eq'
-  let coords := analytic.symm.trans free
-  let action := coords.conj (D.principalRep V s)
+  let action := analytic.symm.conj (D.principalRep V s)
   have h_translate (φ : levelSpace (algFormRep κ e) K) (x : Gf D.E D.RowIndex) :
       (analytic.symm ((D.principalRep V s) (analytic φ))).val.val x = φ.val.val (x * a.val) := by
     change (V.toAlgForm h_weight
@@ -106,36 +99,11 @@ theorem trace_principalRep_spaceW_eq_zero_of_eq_one_at_levelPrime
     rw [Space.toAlgForm_formRep]
     change (analytic.symm (analytic φ)).val.val (x * a.val) = _
     rw [LinearEquiv.symm_apply_apply]
-  have h_diagonal (c : C) :
-      LinearMap.proj c ∘ₗ action ∘ₗ LinearMap.single ℂ (fun _ : C ↦ W) c = 0 := by
-    refine LinearMap.ext fun w ↦ ?_
-    let φ := free.symm (Pi.single c w)
-    change (analytic.symm (D.principalRep V s (analytic φ))).val.val c.out = 0
-    rw [h_translate]
-    let d : C := DoubleCoset.mk stdRatPoints K (c.out * a.val)
-    have h_cd : c ≠ d := by
-      simpa only [DoubleCoset.out_eq'] using h_move c.out
-    have h_class : DoubleCoset.mk stdRatPoints K d.out =
-        DoubleCoset.mk stdRatPoints K (c.out * a.val) := DoubleCoset.out_eq' d
-    obtain ⟨g, hg, k, hk, h_eq⟩ := DoubleCoset.eq.1 h_class
-    have hg' : g ∈ (stdSpace D.E D.RowIndex).embFin.range := hg
-    obtain ⟨γ, hγ⟩ := hg'
-    rw [← hγ] at h_eq
-    have h_zero : φ.val.val d.out = 0 := by
-      change (free (free.symm (Pi.single c w))) d = 0
-      rw [LinearEquiv.apply_symm_apply, Pi.single_eq_of_ne h_cd.symm]
-    rw [h_eq, levelSpace_smoothFormRep_apply φ.property γ d.out ⟨k, hk⟩, h_zero]
-    simp
-  rw [← LinearMap.trace_conj' _ coords]
-  change LinearMap.trace ℂ (C → W) action = 0
-  have h_split : action =
-      ∑ c : C, (action ∘ₗ LinearMap.single ℂ (fun _ : C ↦ W) c) ∘ₗ LinearMap.proj c := by
-    refine LinearMap.ext fun v ↦ ?_
-    simp only [LinearMap.sum_apply, LinearMap.comp_apply, LinearMap.proj_apply, LinearMap.single_apply]
-    rw [← map_sum, LinearMap.sum_single_apply]
-  rw [h_split, map_sum]
-  refine Finset.sum_eq_zero fun c _ ↦ ?_
-  rw [LinearMap.trace_comp_comm', h_diagonal c, map_zero]
+  exact (LinearMap.trace_conj' _ analytic.symm).symm.trans
+    (trace_eq_zero_of_rightTranslation_moves_classes
+      (e := (stdSpace D.E D.RowIndex).embFin)
+      (ρ := (stdSpace D.E D.RowIndex).weightRep κ e) (χ := 1)
+      h_free a.val h_move action h_translate)
 
 end New.Data
 

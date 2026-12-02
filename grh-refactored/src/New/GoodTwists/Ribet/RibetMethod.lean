@@ -1,6 +1,7 @@
 module
 
 public import Lib.General.LinearAlgebra.Eigenvalues
+public import New.GoodTwists.Ribet.TraceIdeals
 
 /-!
 # Amitsur's formula and Ribet's method for matrices over an algebra
@@ -295,6 +296,20 @@ noncomputable def Selmer.familyDeterminantPolynomial
     (a : S[G]) : S[X] :=
   (ρ (-a)).charpoly.toSubring S.toSubring (Selmer.charpoly_coeffs_subset_subalgebra ρ h_charpoly (-a))
 
+/-- Mapping the lifted polynomial into the family of coefficient rings recovers
+`(ρ (-a)).charpoly`. -/
+lemma Selmer.map_familyDeterminantPolynomial
+    (ρ : S[G] →ₐ[S] Matrix σ σ (Y → L))
+    (h_charpoly : ∀ (a : S[G]) (k : ℕ), (ρ a).charpoly.coeff k ∈ (algebraMap S (Y → L)).range)
+    (a : S[G]) :
+    (Selmer.familyDeterminantPolynomial ρ h_charpoly a).map (algebraMap S (Y → L)) =
+      (ρ (-a)).charpoly := by
+  apply Polynomial.ext
+  intro k
+  rw [Polynomial.coeff_map, S.algebraMap_apply]
+  exact Polynomial.coeff_toSubring _ S.toSubring
+    (Selmer.charpoly_coeffs_subset_subalgebra ρ h_charpoly (-a))
+
 /-- Let `u x` (`x : Y`) be representations of `O[G]` such that the coefficients of the
 characteristic polynomials of the group elements, as functions `Y → L` of `x`, lie in the subalgebra
 `S`, and let `κ : O → S` send an element of `O` to the constant function. Then the family lifts to
@@ -391,11 +406,7 @@ lemma Selmer.det_mem_of_coeff_mem (u : Y → O[G] →ₐ[O] Matrix σ σ O) (κ 
     simp [hρ, det_apply']
   let a := mapRingHom G κ w
   let F := Selmer.familyDeterminantPolynomial ρ h_charpoly a
-  have hF : F.map (algebraMap S (Y → L)) = (ρ (-a)).charpoly := by
-    apply Polynomial.ext
-    intro k
-    rw [Polynomial.coeff_map, S.algebraMap_apply]
-    exact Polynomial.coeff_toSubring _ S.toSubring (Selmer.charpoly_coeffs_subset_subalgebra ρ h_charpoly (-a))
+  have hF := Selmer.map_familyDeterminantPolynomial ρ h_charpoly a
   let D := F.coeff 0
   have hD : (ρ a).det = algebraMap S (Y → L) D := (adjugateOfCharpolyLift_spec ρ a hF).1
   rw [h_det, hD, S.algebraMap_apply]
@@ -425,10 +436,10 @@ lemma Selmer.trace_mul_mem_of_mem_span (u : Y → O[G] →ₐ[O] Matrix σ σ O)
     (ρ : S[G] →ₐ[S] Matrix σ σ (Y → L))
     (hρ : ∀ (x : Y) (r : O[G]) (i j : σ), ρ (mapRingHom G κ r) i j x = algebraMap O L (u x r i j))
     (𝒥 : Submodule S (Y → L)) {r : O[G]}
-    (hr : r ∈ span O[G] {w : O[G] | ∀ g : G,
-      (fun x : Y ↦ algebraMap O L (u x w * u x (.single g 1)).trace) ∈ 𝒥})
+    (hr : r ∈ Selmer.familyTraceLeftIdeal u 𝒥)
     (b : S[G]) :
     (ρ (b * mapRingHom G κ r)).trace ∈ 𝒥 := by
+  unfold Selmer.familyTraceLeftIdeal at hr
   induction hr using span_induction generalizing b with
   | mem r hr =>
     induction b using induction_on with
@@ -445,6 +456,31 @@ lemma Selmer.trace_mul_mem_of_mem_span (u : Y → O[G] →ₐ[O] Matrix σ σ O)
   | zero => simp
   | add r r' _ _ hr hr' => simpa [mul_add] using add_mem (hr b) (hr' b)
   | smul s r _ hr => simpa [mul_assoc] using hr (b * mapRingHom G κ s)
+
+/-- If `ρ` extends the family `u` along `κ`, membership in the trace left ideal of
+`O[G]` is equivalent to membership of the image in the trace ideal of `S[G]`. -/
+lemma Selmer.map_mem_traceIdeal_iff (u : Y → O[G] →ₐ[O] Matrix σ σ O) (κ : O →+* S)
+    (ρ : S[G] →ₐ[S] Matrix σ σ (Y → L))
+    (hρ : ∀ (x : Y) (r : O[G]) (i j : σ), ρ (mapRingHom G κ r) i j x = algebraMap O L (u x r i j))
+    (𝒥 : Submodule S (Y → L)) (r : O[G]) :
+    mapRingHom G κ r ∈ Selmer.traceIdeal ρ 𝒥 ↔ r ∈ Selmer.familyTraceLeftIdeal u 𝒥 := by
+  rw [Selmer.mem_traceIdeal]
+  constructor
+  · intro hr
+    apply subset_span
+    intro g
+    have h_eval (w : O[G]) : (ρ (mapRingHom G κ w)).trace =
+        fun x : Y ↦ algebraMap O L (u x w).trace := by
+      ext x
+      simp only [Matrix.trace, diag_apply, Finset.sum_apply, hρ, map_sum]
+    have h_trace : (ρ (mapRingHom G κ r * mapRingHom G κ (.single g 1))).trace =
+        fun x : Y ↦ algebraMap O L (u x r * u x (.single g 1)).trace := by
+      rw [← map_mul, h_eval]
+      simp only [map_mul]
+    exact h_trace ▸ hr (mapRingHom G κ (.single g 1))
+  · intro hr s
+    rw [map_mul, trace_mul_comm, ← map_mul]
+    exact Selmer.trace_mul_mem_of_mem_span u κ ρ hρ 𝒥 hr s
 
 /-- Where `ρ₁ ρ₀` acts as `0`, `ρ₁ P(ρ₀)` acts as `P(0) ρ₁`: at a point `x` where every entry of
 `ρ (ρ₁ ρ₀)` vanishes, the trace of `ρ (ρ₁ P(ρ₀))` is `P(0)` times the trace of `ρ ρ₁`. -/
@@ -477,11 +513,7 @@ lemma Selmer.familyDeterminantMultiple_spec (u : Y → O[G] →ₐ[O] Matrix σ 
   let F := Selmer.familyDeterminantPolynomial ρ h_charpoly a
   change ((F.coeff 0 : S) : Y → L) = _ ∧
     ρ (adjugateOfCharpolyLift F a * a) = _
-  have hF : F.map (algebraMap S (Y → L)) = (ρ (-a)).charpoly := by
-    apply Polynomial.ext
-    intro k
-    rw [Polynomial.coeff_map, S.algebraMap_apply]
-    exact Polynomial.coeff_toSubring _ S.toSubring (Selmer.charpoly_coeffs_subset_subalgebra ρ h_charpoly (-a))
+  have hF := Selmer.map_familyDeterminantPolynomial ρ h_charpoly a
   obtain ⟨hD, hv, -⟩ := adjugateOfCharpolyLift_spec ρ a hF
   refine ⟨funext fun x ↦ ?_, ?_⟩
   · simpa [a, hρ, det_apply'] using (congrFun hD x).symm
@@ -566,9 +598,7 @@ lemma Selmer.exists_ribet_element_of_tied_rows {r : Type*} [Fintype r] [Decidabl
   have h_rows (i : N) : ∃ a ∈ 𝔞, ∃ z ∈ span S[G] (Set.range (ι ∘ y)),
       (B.map ι *ᵥ ι ∘ y) i = a + z * ι ρ₀ := by
     obtain ⟨a, ha, z, hz, h_eq⟩ := hB_tied i
-    have h_a : ι a ∈ 𝔞 := (mem_𝔞 _).2 fun s ↦ by
-      rw [map_mul, trace_mul_comm, ← map_mul]
-      exact Selmer.trace_mul_mem_of_mem_span u κ ρ hρι 𝒥 ha s
+    have h_a : ι a ∈ 𝔞 := (Selmer.map_mem_traceIdeal_iff u κ ρ hρι 𝒥 a).2 ha
     refine ⟨ι a, h_a, ι z, h_span z hz, ?_⟩
     rw [← map_mul, ← map_add, ← h_eq]
     simp [mulVec, dotProduct]

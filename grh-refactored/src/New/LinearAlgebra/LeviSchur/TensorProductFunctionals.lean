@@ -1,6 +1,6 @@
 module
 
-public import New.ElementaryDivisors.General.PolynomialConjugation
+public import New.LinearAlgebra.LeviSchur.PolynomialConjugation
 
 /-!
 # Tensor products of linear forms on polynomial rings

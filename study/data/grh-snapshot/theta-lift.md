@@ -37,7 +37,7 @@
 | `liftKernel` | ThetaLift.UpperRow.ColumnLiftData:202 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
 | `liftAtN` | ThetaLift.UpperRow.LiftsAtLevelPrime:67 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
 
-### 2. 中心に依存する New の宣言（推移的）：255（New 全体 11747 の 2%）
+### 2. 中心に依存する New の宣言（推移的）：255（New 全体 11768 の 2%）
 
 | フォルダ（New） | 中心に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|

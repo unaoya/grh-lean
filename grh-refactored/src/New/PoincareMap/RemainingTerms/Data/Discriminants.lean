@@ -158,16 +158,19 @@ lemma submoduleZeta_prod_le (h_principal : ∀ I : Ideal R, I.cardQuot ≠ 0 →
     refine ⟨⟨I, M', c⟩, h_span.symm, ?_⟩
     rw [h_index, Nat.cast_mul, ENNReal.mul_inv (.inr (natCast_ne_top _)) (.inl (natCast_ne_top _)),
       mul_pow]
-  choose data h_build h_weight using h_data
-  have h_inj : Function.Injective data := fun M₁ M₂ h_eq ↦
-    Subtype.ext (by rw [← h_build, h_eq, h_build])
   -- Summing over the classes modulo `M'` lowers the exponent of `[N : M']` by one.
   have h_classes (M' : {M' : Submodule R N // M'.cardQuot ≠ 0}) :
       ∑' _ : N ⧸ M'.1, (M'.1.cardQuot : ℝ≥0∞)⁻¹ ^ (s + 1) = (M'.1.cardQuot : ℝ≥0∞)⁻¹ ^ s :=
     tsum_quotient_cardQuot_inv_pow M'.2 s
+  let finiteIndexData := {d : Data // (build d).cardQuot ≠ 0}
   calc submoduleZeta R (R × N) (s + 1)
-    _ = ∑' M, weight (data M) := tsum_congr fun M ↦ (h_weight M).symm
-    _ ≤ ∑' d, weight d := tsum_comp_le_tsum_of_injective h_inj weight
+    _ ≤ ∑' d : finiteIndexData, weight d.val := by
+      refine New.tsum_le_of_exists_preimage_weight_ge
+        (fun d : finiteIndexData ↦ ⟨build d.val, d.prop⟩) _ (fun d ↦ weight d.val) ?_
+      intro M
+      obtain ⟨d, h_build, h_weight⟩ := h_data M
+      exact ⟨⟨d, h_build.symm ▸ M.prop⟩, Subtype.ext h_build, h_weight.ge⟩
+    _ ≤ ∑' d, weight d := tsum_comp_le_tsum_of_injective Subtype.val_injective weight
     _ = submoduleZeta R R (s + 1) * submoduleZeta R N s := by
       simp only [Data, weight, ENNReal.tsum_sigma', ENNReal.tsum_mul_left, ENNReal.tsum_mul_right,
         submoduleZeta, h_classes]
@@ -607,17 +610,29 @@ lemma exists_colLattice_mul_eq_of_le {B : Matrix κ (Fin r) (𝔸f E)} (hB : Has
   · rw [colLattice_mul, hA, Submodule.map_comap_eq_self (h_le.trans LinearMap.map_le_range)]
   · rw [← h₀_index, ← hA, submoduleIndex_colLattice_intVectors hA_int]
 
+/-- An `Ô E`-submodule `M` of finite index in a lattice `L` of rank `r` is a lattice of the same
+rank, and its discriminant is the discriminant of `L` times the index `submoduleIndex M L` of `M` in
+`L`. -/
+lemma IsLatticeOfRank.of_le_and_discriminant_eq_mul_index {L M : Submodule (Ô E) (κ → 𝔸f E)}
+    (hL : IsLatticeOfRank r L) (h_le : M ≤ L) (h_index : submoduleIndex M L ≠ 0) :
+    IsLatticeOfRank r M ∧ discriminant r M = discriminant r L * submoduleIndex M L := by
+  obtain ⟨x, a, hx, rfl⟩ := hL
+  obtain ⟨A, hM, h_det⟩ :=
+    exists_colLattice_mul_eq_of_le (hasLeftInv_finAdeleMatrix_mul hx a) h_le h_index
+  have h_basis : finAdeleMatrix x * (a * A).val = finAdeleMatrix x * a.val * A.val :=
+    (Matrix.mul_assoc ..).symm
+  refine ⟨⟨x, a * A, hx, by rw [Units.val_mul, ← Matrix.mul_assoc, hM]⟩, ?_⟩
+  rw [h_det, ← hM, ← h_basis, discriminant_colLattice hx, discriminant_colLattice hx, h_basis,
+    sqrt_genIndex_det_gram_mul]
+
 /-- Let `E` be a CM field with a primitive 5040th root of unity, `𝔸f E` its finite adeles and `Ô E`
 the integral ones. A lattice of rank `r` is the `Ô E`-span in `(𝔸f E) ^ κ` of the columns of `x a`,
 with `r` independent columns of `x` over `E` and `a` invertible over `𝔸f E`. An `Ô E`-submodule `M`
 of finite index (`submoduleIndex M L` is not `0`) in such a lattice `L` is again one. -/
 lemma IsLatticeOfRank.of_submoduleIndex_ne_zero {L M : Submodule (Ô E) (κ → 𝔸f E)}
     (hL : IsLatticeOfRank r L) (h_le : M ≤ L) (h_index : submoduleIndex M L ≠ 0) :
-    IsLatticeOfRank r M := by
-  obtain ⟨x, a, hx, rfl⟩ := hL
-  obtain ⟨A, hM, -⟩ :=
-    exists_colLattice_mul_eq_of_le (hasLeftInv_finAdeleMatrix_mul hx a) h_le h_index
-  exact ⟨x, a * A, hx, by rw [Units.val_mul, ← Matrix.mul_assoc, hM]⟩
+    IsLatticeOfRank r M :=
+  (hL.of_le_and_discriminant_eq_mul_index h_le h_index).1
 
 /-- Let `E` be a CM field with a primitive 5040th root of unity, `𝔸f E` its finite adeles and `Ô E`
 the integral ones. Let `L` be a lattice of rank `r` in `(𝔸f E) ^ κ`: the `Ô E`-span of the columns
@@ -626,25 +641,8 @@ an `Ô E`-submodule of `L` of finite non-zero index `submoduleIndex M L`, then i
 that of `L` times this index. -/
 lemma IsLatticeOfRank.discriminant_eq_mul_submoduleIndex {L M : Submodule (Ô E) (κ → 𝔸f E)}
     (hL : IsLatticeOfRank r L) (h_le : M ≤ L) (h_index : submoduleIndex M L ≠ 0) :
-    discriminant r M = discriminant r L * submoduleIndex M L := by
-  -- If `x a` is a basis of `L`, then `x a A` is a basis of `M`, and the index is that of `det A`.
-  obtain ⟨x, a, hx, rfl⟩ := hL
-  obtain ⟨A, hM, h_det⟩ : ∃ A : GL (Fin r) (𝔸f E),
-      colLattice (Ô E) (finAdeleMatrix x * a.val * A.val) = M ∧
-      (submoduleIndex M (colLattice (Ô E) (finAdeleMatrix x * a.val)) : ℝ) = genIndex A.val.det :=
-    exists_colLattice_mul_eq_of_le (hasLeftInv_finAdeleMatrix_mul hx a) h_le h_index
-  have h_basis : finAdeleMatrix x * (a * A).val = finAdeleMatrix x * a.val * A.val :=
-    (Matrix.mul_assoc ..).symm
-  rw [h_det, ← hM, ← h_basis, discriminant_colLattice hx, discriminant_colLattice hx, h_basis,
-    sqrt_genIndex_det_gram_mul]
-
-/-- An `Ô E`-submodule `M` of finite index in a lattice `L` of rank `r` is a lattice of the same
-rank, and its discriminant is the discriminant of `L` times the index `submoduleIndex M L` of `M` in
-`L`. -/
-lemma IsLatticeOfRank.of_le_and_discriminant_eq_mul_index {L M : Submodule (Ô E) (κ → 𝔸f E)}
-    (hL : IsLatticeOfRank r L) (h_le : M ≤ L) (h_index : submoduleIndex M L ≠ 0) :
-    IsLatticeOfRank r M ∧ discriminant r M = discriminant r L * submoduleIndex M L :=
-  ⟨hL.of_submoduleIndex_ne_zero h_le h_index, hL.discriminant_eq_mul_submoduleIndex h_le h_index⟩
+    discriminant r M = discriminant r L * submoduleIndex M L :=
+  (hL.of_le_and_discriminant_eq_mul_index h_le h_index).2
 
 omit [IsCMField E] [HasPrimitiveRoot5040 E] in
 /-- The `Ô`-span `colLattice` of the columns of `B` lies in `preimageLattice (Ô E) H`, the vectors

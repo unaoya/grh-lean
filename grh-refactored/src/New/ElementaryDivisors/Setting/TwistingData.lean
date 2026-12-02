@@ -1,6 +1,7 @@
 module
 
 public import New.NumberTheory.Fields.FrobeniusCycleArithmetic
+public import New.NumberTheory.Polynomials.HomogeneousExponentPacking
 public import New.NumberTheory.Polynomials.LinearSubstitutionDegree
 public import New.ElementaryDivisors.General.ParahoricCosets
 public import Lib.GLn.SchurModule.Basic
@@ -60,10 +61,6 @@ noncomputable section
 namespace New
 
 open Fintype Finset MvPolynomial Matrix IsLocalRing Ideal
-
-/-- The exponents of the monomials that are homogeneous of degree `n` in each of the `N` letters,
-with `k` variables in each letter. -/
-abbrev Exponents (N k n : ℕ) : Type := ZMod N → Monomials (Fin k) n
 
 /-- The number `c* = 3 k c`, for the rank `k` and a precision `c` of congruences modulo powers of
 the square root of `p`. It is the unit in which later files state their thresholds for defects. -/
@@ -340,32 +337,6 @@ lemma totalDegree_polyAction_le (T : FrobeniusCycle N W R) (g : GL (Fin k) W)
   exact .sum _ _ 1 fun b _ ↦ isHomogeneous_C_mul_X _ (b, x.2)
 
 end FrobeniusCycle
-
-open Finsupp Nat in
-/-- By symmetry in the variables, the entry at any variable `x = (b, s)` has the mean `n / k` over
-all exponents (`New.Exponents`: `N`-tuples of exponents of monomials of degree `n` in `k` variables,
-read at `x` by `New.exponentOf`). -/
-lemma mul_sum_exponentOf {N k : ℕ} [NeZero N] (n : ℕ) (x : Fin k × ZMod N) :
-    k * ∑ β : Exponents N k n, (exponentOf β x : ℝ) =
-      Fintype.card (Monomials (Fin k) n) ^ N * n := by
-  -- Swapping two rows permutes the monomials.
-  have h_symm (a b : Fin k) (s : ZMod N) : ∑ β : Exponents N k n, (exponentOf β (a, s) : ℝ) =
-      ∑ β : Exponents N k n, (exponentOf β (b, s) : ℝ) := by
-    let swapRows : Equiv.Perm (Monomials (Fin k) n) :=
-      Equiv.Perm.subtypePerm (equivCongrLeft (Equiv.swap a b)).symm fun α ↦ by
-        simp only [mem_finsuppAntidiag']
-        simp
-    have h_swap (β : Exponents N k n) : exponentOf (swapRows ∘ β) (a, s) = exponentOf β (b, s) := by
-      simp [swapRows, exponentOf]
-    rw [← swapRows.bijective.comp_left.sum_comp]
-    simp only [h_swap]
-  calc k * ∑ β : Exponents N k n, (exponentOf β x : ℝ)
-      = ∑ b : Fin k, ∑ β : Exponents N k n, (exponentOf β (b, x.2) : ℝ) := by
-        simp [h_symm _ x.1]
-    _ = ∑ β : Exponents N k n, (n : ℝ) := by
-        simp [Finset.sum_comm (γ := Fin k), exponentOf, ← cast_sum, ← degree_eq_sum,
-          Monomials.degree_eq]
-    _ = Fintype.card (Monomials (Fin k) n) ^ N * n := by simp
 
 end New
 

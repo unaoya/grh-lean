@@ -212,7 +212,11 @@ lemma det_linearCombination_sub_one_eq_zero {r : Type} {t : ℕ} [NeZero t]
   refine det_eq_zero_of_column_eq_zero (blockEquiv (inr 0)) fun i ↦ ?_
   simp [Finsupp.linearCombination_apply, Finsupp.sum, Matrix.sum_apply, h_column]
 
-/-- The gluing. Let `u x` (`x : Y`) be matrix representations of the group `G` over `O`, with
+/-- A weighted sum of the trace-ideal multipliers for the tied row matrices
+multiplies every determinant of `∑ ω g (u x g - 1)` into `𝒥`. At `x ∈ 𝓧` its value is
+`∑ wt i μ₀ det (B₀ on the block) ∏ det (M i on ξ e)`.
+
+Let `u x` (`x : Y`) be matrix representations of the group `G` over `O`, with
 `u x g - 1 = ∑ z g i (u x (gen i) - 1)` for all `g` and `x` (`AreCoordinates`). On `𝓧`, `u x` is,
 after reindexing along `blockEquiv`, the block `ρ x` plus the characters `ξ e`, with `ξ 0 = 1`.
 Further let `S` be an algebra of families `Y → L[X j]`, where `L[X j]` is `MvPolynomial J L`, and
@@ -222,9 +226,7 @@ the ties (see below) times `g` (`IsTraceIdeal`). Representations act on `O[X j][
 `polyAction` and characters through `polyChar`. Let `k` be `1` on the characters and `0` on the
 blocks, and let `q₀` be `μ₀` on `ξ 0` and `0` on the other characters. Let `B₀` and the `M i`
 (`i : κ`) be matrices of tied rows for `ρ₀ = n + (1 - n) (a - 1)` with `n = c₁ (γ - 1)`
-(`tiedNormaliser`), and `wt i` weights. Then one `f : S` multiplies the determinants of all
-combinations `∑ ω g (u x g - 1)` into `𝒥`, and its value at `x ∈ 𝓧` is
-`∑ wt i μ₀ det (B₀ on the block) ∏ det (M i on ξ e)`. A row `r` over `O[X j][G]` is tied
+(`tiedNormaliser`), and `wt i` the weights. A row `r` over `O[X j][G]` is tied
 (`tiedRows`) if `∑ r i (gen i - 1)` lies in `tieIdeal`, the left ideal of `O[X j][G]` spanned by the
 elements that every `u x` kills, by `p I`, by the ties `τ l - 1 - X j * (ε j)(φ l) * (φ l - 1)` for
 `l = (j, b)`, and by `I ρ₀`; here `p : O`, the `τ l` and `φ l` are elements of `G`, the `ε j` are
@@ -282,12 +284,14 @@ lemma exists_traceIdeal_multiplier_eq_sum_det [Fintype J] {r : Type} [Fintype r]
       (exists_mulVec_eq_add_mul_of_mem_tiedRows u 𝒥 hz h𝒥 (h_tied i))
       ψ η (fun x ↦ polyAction_eq_reindex u blockEquiv (hu_block x)) hψ₁ hη₁ hη₀
   choose f hf_mem hf_eq using exists_f
-  refine ⟨∑ i, κS (wt i) * f i, fun ω ↦ ?_, fun x ↦ ?_⟩
-  · -- `det (∑ ω g (u x g - 1))` is the determinant of `w` acting through `u x`.
+  let weightedMultiplier : S := ∑ i, κS (wt i) * f i
+  refine ⟨weightedMultiplier, fun ω ↦ ?_, fun x ↦ ?_⟩
+  · -- The determinant of the linear combination is the determinant of `w` acting through `u x`.
     let w : Λ[G] := rowValue J gen (coordRows J ι (linearCombination O z ω))
     have hw : w ∈ span Λ[G] (Set.range gen_sub_one) := by
       simp only [w, rowValue, Fintype.linearCombination_apply]
       exact sum_mem fun j _ ↦ smul_mem _ _ (subset_span ⟨j, rfl⟩)
+    dsimp only [weightedMultiplier]
     rw [← det_polyAction_rowValue u hz, ← smul_eq_mul, ← Subalgebra.smul_def, Finset.sum_smul]
     refine sum_mem fun i _ ↦ ?_
     rw [mul_smul, Subalgebra.smul_def (f i), smul_eq_mul]
@@ -301,7 +305,7 @@ lemma exists_traceIdeal_multiplier_eq_sum_det [Fintype J] {r : Type} [Fintype r]
     have h_chars (i : κ) (e : Fin t) : ((1 - k) • B₀ + k • M i).map (η e) = (M i).map (η e) := by
       ext1
       simp [η, hkξ]
-    simp [hf_eq, hκS_apply, h_block, h_chars, map_sum, ψ, η, Λ]
+    simp [weightedMultiplier, hf_eq, hκS_apply, h_block, h_chars, map_sum, ψ, η, Λ]
 
 /-- The factor for one block of the character projector is a scalar multiple of
 `y - γ` with scalar the inverse of `y - 1`. -/
@@ -356,9 +360,9 @@ lemma exists_areCoordinates_ribetGenerators (u : Y → G →* Matrix σ σ O) [D
     refine iSup₂_le fun g hg ↦ ?_
     rw [span_singleton_le_iff_mem]
     exact ⟨Pi.single (inr (inl ⟨g, hg⟩)) 1, by simp [T, gen]⟩
-  have exists_z (g : G) : ∃ m : W ⊕ s₀ ⊕ s → O, T m = v g :=
-    LinearMap.mem_range.1 (hs₀.trans h_range (mem_iSup_of_mem g (mem_span_singleton_self _)))
-  choose z hz using exists_z
+  have h_cover (g : G) : v g ∈ T.range :=
+    hs₀.trans h_range (mem_iSup_of_mem g (mem_span_singleton_self _))
+  choose z hz using fun g ↦ LinearMap.mem_range.1 (h_cover g)
   exact ⟨s₀, z, hz⟩
 
 section CharacterRows
@@ -457,9 +461,6 @@ lemma exists_smul_eq_zero_of_mem_ribetCocyclesIn [DVR O] [Fintype Y] {r : Type} 
     (hc : c ∈ ribetCocyclesIn u ρ (DivisibleQuot O)) : ∃ a : O, a ≠ 0 ∧ a • c = 0 := by
   classical
   obtain ⟨-, h_rel⟩ := (mem_ribetCocyclesIn_iff u).1 hc
-  have exists_d (y : DivisibleQuot O) : ∃ d : O, d ≠ 0 ∧ d • y = 0 :=
-    exists_smul_eq_zero_divisibleQuot y
-  choose d hd_ne hd using exists_d
   obtain ⟨s₀, z, hz⟩ : ∃ (s₀ : Finset G) (z : G → Empty ⊕ s₀ ⊕ (∅ : Finset G) → O),
       AreCoordinates u (ribetGenerators Empty.elim s₀ ∅) z :=
         exists_areCoordinates_ribetGenerators u Empty.elim ∅
@@ -474,13 +475,18 @@ lemma exists_smul_eq_zero_of_mem_ribetCocyclesIn [DVR O] [Fintype Y] {r : Type} 
       simp [map_sub, map_sum, Finsupp.linearCombination_single, ← h_g,
         Fintype.linearCombination_apply]
     simpa [map_sub, map_sum, Finsupp.linearCombination_single, sub_eq_zero] using h_rel _ hθ
-  let a : O := ∏ i : Empty ⊕ s₀ ⊕ (∅ : Finset G), ∏ k : r, d (c (gen i) k)
+  -- Clear only the values at the generators, one denominator for each coefficient.
+  have exists_d (i : Empty ⊕ s₀ ⊕ (∅ : Finset G)) (k : r) :
+      ∃ d : O, d ≠ 0 ∧ d • c (gen i) k = 0 :=
+    exists_smul_eq_zero_divisibleQuot (c (gen i) k)
+  choose d hd_ne hd using exists_d
+  let a : O := ∏ i : Empty ⊕ s₀ ⊕ (∅ : Finset G), ∏ k : r, d i k
   refine ⟨a, by simp [a, Finset.prod_ne_zero_iff, hd_ne], funext fun g ↦ funext fun k ↦ ?_⟩
   simp only [Pi.smul_apply, Pi.zero_apply, h_val g, Finset.sum_apply, Finset.smul_sum]
   refine Finset.sum_eq_zero fun i _ ↦ ?_
-  obtain ⟨e, he⟩ : ∃ e : O, a = d (c (gen i) k) * e :=
+  obtain ⟨e, he⟩ : ∃ e : O, a = d i k * e :=
     (Finset.dvd_prod_of_mem _ (Finset.mem_univ k)).trans
-      (Finset.dvd_prod_of_mem (fun i ↦ ∏ k : r, d (c (gen i) k)) (Finset.mem_univ i))
+      (Finset.dvd_prod_of_mem (fun i ↦ ∏ k : r, d i k) (Finset.mem_univ i))
   rw [smul_comm, he, mul_comm, mul_smul, hd, smul_zero, smul_zero]
 
 /-- From coefficients modulo powers of `p` to coefficients in `K/O = Frac(O) / O`. Let `u x` be a
@@ -505,9 +511,12 @@ lemma length_ribetCocyclesVanishingOn_divisibleQuot_le [DVR O] [Fintype Y] {r : 
       (ribetCocyclesVanishingOn u ρ (QuotSpan a) T γ).map E := by
     rintro _ ⟨⟨c, hcV⟩, hc_tors, rfl⟩
     have hc_smul : a • c = 0 := congrArg Subtype.val ((mem_torsionBy_iff a _).1 hc_tors)
-    have exists_c' (g : G) (i : r) : ∃ x : QuotSpan a, divQuot a x = c g i :=
-      exists_divQuot_eq ha (congrFun₂ hc_smul g i)
-    choose c' hc' using exists_c'
+    let quotientEquiv := LinearEquiv.ofInjective (divQuot a) (divQuot_injective ha)
+    have h_range (g : G) (i : r) : c g i ∈ (divQuot a).range :=
+      LinearMap.mem_range.2 (exists_divQuot_eq ha (congrFun₂ hc_smul g i))
+    let c' (g : G) (i : r) : QuotSpan a := quotientEquiv.symm ⟨c g i, h_range g i⟩
+    have hc' (g : G) (i : r) : divQuot a (c' g i) = c g i :=
+      congrArg Subtype.val (quotientEquiv.apply_symm_apply ⟨c g i, h_range g i⟩)
     have h_zero {g : G} (hg : c g = 0) : c' g = 0 :=
       funext fun i ↦ divQuot_injective ha (by simp [hc', hg])
     obtain ⟨h_obey, h_T, h_γ⟩ : c ∈ ribetCocyclesIn u ρ (DivisibleQuot O) ∧

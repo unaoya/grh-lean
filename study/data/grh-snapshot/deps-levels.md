@@ -4,27 +4,27 @@
 
 ## 1. 宣言の依存は、import の推移閉包に入っているか
 
-- 宣言の辺から作ったモジュールの組：22708。import の推移閉包の組：211388（宣言で実際に使われる組の割合 10.7%）
+- 宣言の辺から作ったモジュールの組：22742。import の推移閉包の組：212169（宣言で実際に使われる組の割合 10.7%）
 - 閉包の外の組：1（0 でなければ材料の誤り）
 
 ## 2. 直接の import の分類（ファイルの水準）
 
-直接の import（本体どうし）：4532
+直接の import（本体どうし）：4545
 
 | 分類 | 本数 | 割合 |
 |---|---:|---:|
-| 直接使う | 3044 | 67.2% |
-| 経由で要る | 151 | 3.3% |
-| 要らない候補 | 1337 | 29.5% |
+| 直接使う | 3057 | 67.3% |
+| 経由で要る | 152 | 3.3% |
+| 要らない候補 | 1336 | 29.4% |
 
 「要らない候補」は、宣言の依存からは要らないが、記法・属性・`simp` の集合・インスタンスのためかもしれない。`lake shake` で確かめる前の候補。
 
-要らない候補の多いフォルダ（import する側）：`New.ThetaLift` 395、`New.LowerBound` 301、`New.AutomorphicForm` 245、`New.PoincareMap` 90、`Lib.General` 37、`New.GoodTwists` 34、`New.UpperBound` 30、`New.NumberTheory` 23、`New.ThetaFunction` 21、`Lib.Adelic` 20
+要らない候補の多いフォルダ（import する側）：`New.ThetaLift` 395、`New.LowerBound` 301、`New.AutomorphicForm` 244、`New.PoincareMap` 90、`Lib.General` 37、`New.GoodTwists` 34、`New.UpperBound` 30、`New.NumberTheory` 24、`Lib.Adelic` 20、`Lib.Weil` 20
 
 ## 3. ディレクトリの水準
 
-- フォルダ（2 段目）：41。import から作ったフォルダの辺：269。宣言から作った辺：304
-- import にだけある辺（その import を通って宣言を直接は使わない）：28。宣言にだけある辺（直接の import は無く、推移的に届いて使う）：63
+- フォルダ（2 段目）：41。import から作ったフォルダの辺：271。宣言から作った辺：307
+- import にだけある辺（その import を通って宣言を直接は使わない）：27。宣言にだけある辺（直接の import は無く、推移的に届いて使う）：63
 - 輪（2 つ以上のフォルダの強連結成分）：import の水準 1、宣言の水準 1
     - import：12 フォルダ：`Lib.Adelic`、`Lib.ClassField`、`Lib.Cohomology`、`Lib.DiscreteSeries`、`Lib.GLn`、`Lib.GaloisRep`、`Lib.LocalGL`、`Lib.PadicComparison`、`Lib.PadicHodge`、`Lib.Shimura`、`Lib.SiegelWeil`、`Lib.Weil`
     - 宣言：12 フォルダ：`Lib.Adelic`、`Lib.ClassField`、`Lib.Cohomology`、`Lib.DiscreteSeries`、`Lib.GLn`、`Lib.GaloisRep`、`Lib.LocalGL`、`Lib.PadicComparison`、`Lib.PadicHodge`、`Lib.Shimura`、`Lib.SiegelWeil`、`Lib.Weil`
@@ -40,6 +40,7 @@ import にだけある辺（上位 20。数は import の本数）：
 - `New.GoodTwists` → `New.Setting`：3
 - `Lib.Adelic` → `Lib.Cohomology`：2
 - `Lib.Cohomology` → `Lib.Adelic`：2
+- `New.LinearAlgebra` → `Lib.Base`：2
 - `Lib.Base` → `Lib.Speed`：1
 - `Lib.Adelic` → `Lib.SiegelWeil`：1
 - `Lib.GLn` → `Lib.Shimura`：1
@@ -50,7 +51,6 @@ import にだけある辺（上位 20。数は import の本数）：
 - `Lib.GaloisRep` → `Lib.PadicComparison`：1
 - `Lib.LocalGL` → `Lib.Shimura`：1
 - `Lib.ClassField` → `Lib.PadicComparison`：1
-- `Lib.Cyclotomic` → `Lib.PadicComparison`：1
 
 宣言にだけある辺（上位 20。数は宣言の辺の本数）：
 
@@ -73,5 +73,5 @@ import にだけある辺（上位 20。数は import の本数）：
 - `New.JetEstimates` → `Lib.GLn`：109
 - `New.UpperBound` → `New.ProductFormula`：99
 - `New.UpperBound` → `Lib.CM`：80
-- `New.Exchange` → `Lib.DiscreteSeries`：80
+- `New.Exchange` → `Lib.DiscreteSeries`：75
 

@@ -6,18 +6,18 @@
 
 | 頂点 | 側 | 閉包 |
 |---|---|---:|
-| `Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` | 上界 | 6542 |
-| `Data.signedIndexAtLe_projectedPoincare` | 上界 | 8267 |
+| `Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` | 上界 | 6543 |
+| `Data.signedIndexAtLe_projectedPoincare` | 上界 | 8268 |
 | `exists_few_translates_finrank_map_ge` | 上界 | 37 |
-| `Data.integral_forms_long_of_signedIndexAtLe` | 下界 | 21346 |
+| `Data.integral_forms_long_of_signedIndexAtLe` | 下界 | 21357 |
 
-上界の合併 8541、下界の合併 21346、上界だけ 1468、下界だけ 14273、共通 7073。
+上界の合併 8542、下界の合併 21357、上界だけ 1469、下界だけ 14284、共通 7073。
 
 ## 2. フォルダごと
 
 | フォルダ | `span_setOf_normSqAt_projectedPoincare_le_eq_top` | `signedIndexAtLe_projectedPoincare` | `exists_few_translates_finrank_map_ge` | `integral_forms_long_of_signedIndexAtLe` | 上界だけ | 下界だけ | 共通 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Lib.Adelic | 1058 | 1151 | 0 | 2012 | 4 | 856 | 1156 |
+| Lib.Adelic | 1058 | 1151 | 0 | 2011 | 5 | 856 | 1155 |
 | Lib.Analytic | 3 | 3 | 0 | 9 | 0 | 6 | 3 |
 | Lib.Base | 1 | 1 | 0 | 1 | 0 | 0 | 1 |
 | Lib.CM | 434 | 610 | 0 | 636 | 0 | 14 | 622 |
@@ -35,18 +35,18 @@
 | Lib.SiegelWeil | 0 | 0 | 0 | 595 | 0 | 595 | 0 |
 | Lib.Speed | 2 | 2 | 0 | 2 | 0 | 0 | 2 |
 | Lib.Weil | 1181 | 1226 | 0 | 1804 | 91 | 626 | 1178 |
-| New.AutomorphicForm | 116 | 152 | 0 | 143 | 114 | 86 | 57 |
+| New.AutomorphicForm | 117 | 153 | 0 | 146 | 114 | 88 | 58 |
 | New.DiscreteSeries | 0 | 0 | 0 | 315 | 0 | 315 | 0 |
-| New.ElementaryDivisors | 0 | 509 | 0 | 0 | 509 | 0 | 0 |
+| New.ElementaryDivisors | 0 | 359 | 0 | 0 | 359 | 0 | 0 |
 | New.Exchange | 0 | 0 | 0 | 458 | 0 | 458 | 0 |
-| New.GoodTwists | 0 | 0 | 0 | 1761 | 0 | 1761 | 0 |
+| New.GoodTwists | 0 | 0 | 0 | 1767 | 0 | 1767 | 0 |
 | New.JetEstimates | 14 | 70 | 0 | 92 | 68 | 76 | 16 |
-| New.LinearAlgebra | 0 | 12 | 28 | 33 | 40 | 33 | 0 |
+| New.LinearAlgebra | 0 | 133 | 28 | 35 | 161 | 35 | 0 |
 | New.LowerBound | 1 | 1 | 0 | 1466 | 0 | 1465 | 1 |
-| New.NumberTheory | 263 | 469 | 0 | 377 | 254 | 131 | 246 |
-| New.ProductFormula | 5 | 45 | 0 | 55 | 26 | 36 | 19 |
+| New.NumberTheory | 263 | 499 | 0 | 378 | 283 | 131 | 247 |
+| New.ProductFormula | 5 | 45 | 0 | 56 | 26 | 37 | 19 |
 | New.Setting | 230 | 240 | 0 | 252 | 4 | 9 | 243 |
-| New.ThetaFunction | 114 | 329 | 0 | 513 | 6 | 146 | 367 |
+| New.ThetaFunction | 114 | 328 | 0 | 512 | 6 | 146 | 366 |
 | New.ThetaLift | 131 | 236 | 0 | 502 | 158 | 416 | 86 |
 | New.UpperBound | 26 | 92 | 0 | 0 | 109 | 0 | 0 |
 | New.YoungDiagram | 176 | 174 | 0 | 234 | 45 | 85 | 149 |

@@ -99,20 +99,41 @@ lemma HasCellRank.exists_isotropic_inter_vector (hj : S.HasCellRank j γ) (d : F
     simpa using hx a.castSucc ha
   · exact ⟨0, 0, rfl, rfl, fun a ha ↦ by omega, by simp⟩
 
-/-- The product, link and dual-coordinate conditions of an orthogonal lift. -/
+/-- The three row blocks of the lift system: products with the frames of `A` and `γ A`,
+the map to the link, and products with the dual vectors `e*_b` for `b ≥ j`. -/
 noncomputable def orthogonalLiftSystem (j : Fin (𝔰.ϱ + 2)) (γ : S.G E) :
     Matrix (((Fin 𝔰.ϱ ⊕ Fin 𝔰.ϱ) ⊕ (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex)) ⊕ IndexNotBelow j)
       𝔰.BesselIndex E :=
   (((isotropicFramePair γ)ᴴ * S.ratGram).fromRows (linkMatrix γ)).fromRows
     ((eStarCols E j)ᴴ * S.ratGram)
 
-/-- Apply a supplied solver to the prescribed link and dual coordinates. -/
+/-- Apply a supplied solver to each column of the right-hand side with row blocks
+`0`, `(0 | v)`, and `(1 | 0)`. -/
 def orthogonalLiftOfSolve [DecidableEq τ] (j : Fin (𝔰.ϱ + 2))
     (v : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) τ E)
     (solve : ((((Fin 𝔰.ϱ ⊕ Fin 𝔰.ϱ) ⊕ (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex)) ⊕ IndexNotBelow j) → E)
       →ₗ[E] 𝔰.BesselIndex → E) :
     Matrix 𝔰.BesselIndex (IndexNotBelow j ⊕ τ) E :=
   columnPreimages solve ((fromRows 0 (fromCols 0 v)).fromRows (fromCols (diagonal 1) 0))
+
+/-- A solver that is right inverse on the image gives an orthogonal lift when every
+prescribed column belongs to that image. -/
+lemma orthogonalLiftOfSolve_spec [DecidableEq τ]
+    (v : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) τ E)
+    (solve : ((((Fin 𝔰.ϱ ⊕ Fin 𝔰.ϱ) ⊕ (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex)) ⊕ IndexNotBelow j) → E)
+      →ₗ[E] 𝔰.BesselIndex → E)
+    (h_solve : ∀ x, orthogonalLiftSystem j γ *ᵥ solve (orthogonalLiftSystem j γ *ᵥ x) =
+      orthogonalLiftSystem j γ *ᵥ x)
+    (h_col : ∀ b, ((fromRows 0 (fromCols 0 v)).fromRows (fromCols (diagonal 1) 0)).col b ∈
+      (orthogonalLiftSystem j γ).mulVecLin.range) :
+    IsOrthogonalLift j γ v (orthogonalLiftOfSolve j v solve) := by
+  have h_eq := columnPreimages_spec solve h_solve h_col
+  obtain ⟨⟨h_orth, h_link⟩, h_dual⟩ :
+      ((isotropicFramePair γ)ᴴ * S.ratGram * orthogonalLiftOfSolve j v solve = 0 ∧
+        linkMatrix γ * orthogonalLiftOfSolve j v solve = fromCols 0 v) ∧
+      (eStarCols E j)ᴴ * S.ratGram * orthogonalLiftOfSolve j v solve = fromCols 1 0 := by
+    simpa only [orthogonalLiftSystem, orthogonalLiftOfSolve, fromRows_mul, fromRows_ext_iff, diagonal_one'] using h_eq
+  exact ⟨h_orth, h_link, h_dual⟩
 
 /-- Let `A` be the span of the isotropic basis vectors `e₁, …, e_ϱ`, and let `e*_b` be the isotropic
 basis vector dual to `e_b`. If `γ` has cell rank `j` and the columns of `v` span its link, then `v`
@@ -169,18 +190,8 @@ lemma exists_orthogonal_lift [Fintype τ] [DecidableEq τ] (hj : S.HasCellRank j
     rw [mulVecLin_apply, fromRows_mulVec, fromRows_mulVec, h_orth,
       mulVec_add, h_link_zero, ht_link, add_zero, h_dual]
     ext ((a | a) | a) <;> rfl
-  let A := orthogonalLiftSystem j γ
-  obtain ⟨solve, h_solve⟩ := exists_generalized_inverse A.mulVecLin
-  let u := orthogonalLiftOfSolve j v solve
-  have hu : A * u = (fromRows 0 (fromCols 0 v)).fromRows (fromCols (diagonal 1) 0) :=
-    columnPreimages_spec solve h_solve hcol
-  change ((mᴴ * S.ratGram).fromRows (linkMatrix γ)).fromRows (sᴴ * S.ratGram) * u =
-    (fromRows 0 (fromCols 0 v)).fromRows (fromCols (diagonal 1) 0) at hu
-  obtain ⟨⟨h_orth, h_link⟩, h_dual⟩ :
-      (mᴴ * S.ratGram * u = 0 ∧ linkMatrix γ * u = fromCols 0 v) ∧
-        sᴴ * S.ratGram * u = fromCols (diagonal 1) 0 := by
-    simpa only [fromRows_mul, fromRows_ext_iff] using hu
-  exact ⟨u, h_orth, h_link, h_dual⟩
+  obtain ⟨solve, h_solve⟩ := exists_generalized_inverse (orthogonalLiftSystem j γ).mulVecLin
+  exact ⟨_, orthogonalLiftOfSolve_spec v solve h_solve hcol⟩
 
 section OrthogonalLift
 

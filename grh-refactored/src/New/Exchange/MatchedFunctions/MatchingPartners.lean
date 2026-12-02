@@ -496,6 +496,11 @@ lemma exists_finset_isPrimitiveMatrix_mul_inv_commonCosetRep {Φ : Matrix a n F 
   exact ⟨t, fun x hx ↦ by simpa [U] using ht hx⟩
 
 open scoped Classical in
+/-- Use the section of a row function at primitive rows and set it to zero elsewhere. -/
+def sectionOnPrimitiveRows (χ : MulChar F ℂ) (Φ : Matrix a n F → ℂ) (x : Matrix a n F) : ℂ :=
+  if IsPrimitiveMatrix O xᵀ then localSection χ xᵀ (fun y ↦ Φ yᵀ) else 0
+
+open scoped Classical in
 /-- Recover the function on primitive rows using supplied matrix completions. -/
 def sameSectionRecovery (χ : MulChar F ℂ) (e : b ⊕ a ≃ n)
     (k : Matrix a n F → GL n F) :
@@ -506,22 +511,15 @@ def sameSectionRecovery (χ : MulChar F ℂ) (e : b ⊕ a ≃ n)
         ⟨invFirstRows e (k x), invFirstRows_mul_firstCols e (k x)⟩
     else 0
 
-/-- On pairs giving the same sections, the recovery followed by the invariant functional reads
-the value on the first member. -/
-lemma sameSectionPairs.recovery_spec (χ : MulChar F ℂ) (e : b ⊕ a ≃ n) {X : Type*}
-    (k : Matrix a n F → GL n F)
-    (hk : ∀ x : Matrix a n F, IsPrimitiveMatrix O xᵀ → x = invLastRows e (k x))
+/-- An invariant linear map takes the same value on a Schwartz–Bruhat row function
+and on its section restricted to primitive rows. -/
+private lemma linearMap_sectionOnPrimitiveRows_eq (χ : MulChar F ℂ) {X : Type*}
     (Λ : (Matrix a n F → ℂ) →ₗ[ℂ] X → ℂ)
     (hΛ : ∀ g : GL a F, ∀ Φ ∈ schwartzBruhat fun x : Matrix a n F ↦ HasLeftInv xᵀ,
-      χ g.val.det • Λ (fun x : Matrix a n F ↦ Φ (g.val * x)) = Λ Φ) :
-    ∀ (Φ : Matrix a n F → ℂ) (Ψ : Matrix n b F → ℂ),
-      (h_pair : (Φ, Ψ) ∈ sameSectionPairs χ e) →
-        Λ (sameSectionRecovery χ e k ⟨Ψ, (mem_sameSectionPairs_iff.1 h_pair).2.1⟩) = Λ Φ := by
+      χ g.val.det • Λ (fun x : Matrix a n F ↦ Φ (g.val * x)) = Λ Φ)
+    (Φ : Matrix a n F → ℂ) (hΦ : Φ ∈ schwartzBruhat fun x : Matrix a n F ↦ HasLeftInv xᵀ) :
+    Λ (sectionOnPrimitiveRows χ Φ) = Λ Φ := by
   classical
-  intro Φ Ψ h_pair
-  let recover := sameSectionRecovery χ e k
-  obtain ⟨hΦ, hΨ, h_match⟩ := mem_sameSectionPairs_iff.1 h_pair
-  let ψ : schwartzBruhat (fun y : Matrix n b F ↦ HasLeftInv y) := ⟨Ψ, hΨ⟩
   have ⟨hΦ_const, hΦ_compact, hΦ_supp⟩ := hΦ
   let r : GL a F ⧸ intGL a O → GL a F := commonCosetRep F a n
   let piece (q : GL a F ⧸ intGL a O) (x : Matrix a n F) : ℂ :=
@@ -552,23 +550,44 @@ lemma sameSectionPairs.recovery_spec (χ : MulChar F ℂ) (e : b ⊕ a ≃ n) {X
     · simp only [r, transpose_mul, transpose_transpose]
     · obtain ⟨q', hq', h_prim⟩ := ht _ h_ne
       rwa [(h_coset _ h_ne).unique (y₁ := q) (by simpa [r] using hx) h_prim]
-  -- The recovered function is the sum of the pieces, each moved to primitive `xᵀ` and weighted by
+  -- The section is the sum of the pieces, each moved to primitive `xᵀ` and weighted by
   -- `χ (det (r q))`: `moved q x` is `Φ ((r q)ᵀ * x)` if `xᵀ` is primitive, and `0` otherwise.
   let moved (q : GL a F ⧸ intGL a O) (x : Matrix a n F) : ℂ := piece q ((r q).valᵀ * x)
-  have h_recover : recover ψ = ∑ q ∈ t, χ (transposeGL (r q)).val.det • moved q := by
+  have h_recover : sectionOnPrimitiveRows χ Φ = ∑ q ∈ t, χ (transposeGL (r q)).val.det • moved q := by
     ext x
     by_cases hx : IsPrimitiveMatrix O xᵀ
-    · calc recover ψ x
-        _ = χ (k x).val.det * localSection χ (firstCols e (k x)) Ψ := by
-          simp [recover, sameSectionRecovery, localSectionOnSchwartz, ψ, hx]
-        _ = localSection χ xᵀ (fun y ↦ Φ yᵀ) := by rw [← h_match, ← hk x hx]
-        _ = (∑ q ∈ t, χ (transposeGL (r q)).val.det • moved q) x := by
-          simp [h_section x hx, moved, piece, hx]
-    · simp [recover, sameSectionRecovery, moved, piece, hx]
-  calc Λ (recover ψ)
+    · simp [sectionOnPrimitiveRows, h_section x hx, moved, piece, hx]
+    · simp [sectionOnPrimitiveRows, moved, piece, hx]
+  calc Λ (sectionOnPrimitiveRows χ Φ)
     _ = ∑ q ∈ t, χ (transposeGL (r q)).val.det • Λ (moved q) := by simp [h_recover]
     _ = ∑ q ∈ t, Λ (piece q) := Finset.sum_congr rfl fun q _ ↦ hΛ _ _ (piece_mem q)
     _ = Λ Φ := by rw [← map_sum, ← h_pieces]
+
+/-- On pairs giving the same sections, the recovery followed by the invariant functional reads
+the value on the first member. -/
+lemma sameSectionPairs.recovery_spec (χ : MulChar F ℂ) (e : b ⊕ a ≃ n) {X : Type*}
+    (k : Matrix a n F → GL n F)
+    (hk : ∀ x : Matrix a n F, IsPrimitiveMatrix O xᵀ → x = invLastRows e (k x))
+    (Λ : (Matrix a n F → ℂ) →ₗ[ℂ] X → ℂ)
+    (hΛ : ∀ g : GL a F, ∀ Φ ∈ schwartzBruhat fun x : Matrix a n F ↦ HasLeftInv xᵀ,
+      χ g.val.det • Λ (fun x : Matrix a n F ↦ Φ (g.val * x)) = Λ Φ) :
+    ∀ (Φ : Matrix a n F → ℂ) (Ψ : Matrix n b F → ℂ),
+      (h_pair : (Φ, Ψ) ∈ sameSectionPairs χ e) →
+        Λ (sameSectionRecovery χ e k ⟨Ψ, (mem_sameSectionPairs_iff.1 h_pair).2.1⟩) = Λ Φ := by
+  classical
+  intro Φ Ψ h_pair
+  obtain ⟨hΦ, hΨ, h_match⟩ := mem_sameSectionPairs_iff.1 h_pair
+  have h_recover : sameSectionRecovery χ e k ⟨Ψ, hΨ⟩ = sectionOnPrimitiveRows χ Φ := by
+    ext x
+    by_cases hx : IsPrimitiveMatrix O xᵀ
+    · calc sameSectionRecovery χ e k ⟨Ψ, hΨ⟩ x
+        _ = χ (k x).val.det * localSection χ (firstCols e (k x)) Ψ := by
+          simp [sameSectionRecovery, localSectionOnSchwartz, hx]
+        _ = localSection χ xᵀ (fun y ↦ Φ yᵀ) := by rw [← h_match, ← hk x hx]
+        _ = sectionOnPrimitiveRows χ Φ x := (ite_eq_left hx).symm
+    · simp [sameSectionRecovery, sectionOnPrimitiveRows, hx]
+  rw [h_recover]
+  exact linearMap_sectionOnPrimitiveRows_eq χ Λ hΛ Φ hΦ
 
 /-- Let `χ` be a character of `F`, and let `Λ` be a linear map on functions of `a × n` matrices with
 `χ (det g) • Λ (x ↦ Φ (g * x)) = Λ Φ` for all `g` in `GL a F` and all locally constant `Φ` with
@@ -581,14 +600,34 @@ lemma sameSectionPairs.exists_linear_factor (χ : MulChar F ℂ) (e : b ⊕ a �
     ∃ T : (Matrix n b F → ℂ) →ₗ[ℂ] X → ℂ, ∀ (Φ : Matrix a n F → ℂ) (Ψ : Matrix n b F → ℂ),
       (Φ, Ψ) ∈ sameSectionPairs χ e → T Ψ = Λ Φ := by
   classical
-  have exists_rows (x : Matrix a n F) (hx : IsPrimitiveMatrix O xᵀ) :
-      ∃ k ∈ intGL n O, x = invLastRows e k :=
-    (exists_eq_invLastRows_iff_isPrimitiveMatrix e x).2 hx
-  choose! k _ hk using exists_rows
-  obtain ⟨T, hT⟩ := (Λ ∘ₗ sameSectionRecovery χ e k).exists_extend
+  let S := sameSectionPairs χ e
+  let q : S →ₗ[ℂ] (Matrix n b F → ℂ) := (LinearMap.snd ℂ _ _).comp S.subtype
+  let f : S →ₗ[ℂ] X → ℂ := Λ.comp ((LinearMap.fst ℂ _ _).comp S.subtype)
+  have h_ker : q.ker ≤ f.ker := by
+    rintro ⟨⟨Φ, Ψ⟩, h_pair⟩ h
+    have hΨ : Ψ = 0 := LinearMap.mem_ker.1 h
+    subst Ψ
+    obtain ⟨hΦ, -, h_match⟩ := mem_sameSectionPairs_iff.1 h_pair
+    have h_zero : sectionOnPrimitiveRows χ Φ = 0 := by
+      ext x
+      by_cases hx : IsPrimitiveMatrix O xᵀ
+      · obtain ⟨k, -, hk⟩ := (exists_eq_invLastRows_iff_isPrimitiveMatrix e x).2 hx
+        rw [sectionOnPrimitiveRows, ite_eq_left hx, hk, h_match]
+        simp [localSection]
+      · simp [sectionOnPrimitiveRows, hx]
+    exact LinearMap.mem_ker.2 ((linearMap_sectionOnPrimitiveRows_eq χ Λ hΛ Φ hΦ).symm.trans
+      ((congrArg Λ h_zero).trans (map_zero Λ)))
+  -- The value on a pair depends only on its second component. Descend to its range before extending.
+  let onRange := (q.ker.liftQ f h_ker).comp q.quotKerEquivRange.symm.toLinearMap
+  obtain ⟨T, hT⟩ := onRange.exists_extend
   refine ⟨T, fun Φ Ψ h_pair ↦ ?_⟩
-  have h_eval := LinearMap.congr_fun hT ⟨Ψ, (mem_sameSectionPairs_iff.1 h_pair).2.1⟩
-  exact h_eval.trans (sameSectionPairs.recovery_spec χ e k hk Λ hΛ Φ Ψ h_pair)
+  let p : S := ⟨(Φ, Ψ), h_pair⟩
+  have h_class : q.quotKerEquivRange.symm (q.rangeRestrict p) = q.ker.mkQ p :=
+    q.quotKerEquivRange_symm_apply_image p ⟨p, rfl⟩
+  calc T Ψ = onRange (q.rangeRestrict p) := LinearMap.congr_fun hT (q.rangeRestrict p)
+    _ = q.ker.liftQ f h_ker (q.quotKerEquivRange.symm (q.rangeRestrict p)) := rfl
+    _ = f p := by rw [h_class, Submodule.mkQ_apply, Submodule.liftQ_apply]
+    _ = Λ Φ := rfl
 
 end New.Exchange
 

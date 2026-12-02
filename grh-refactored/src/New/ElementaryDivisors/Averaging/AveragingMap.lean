@@ -2,8 +2,8 @@ module
 
 public import New.ElementaryDivisors.Pieri.LargeDefectDivisibility
 public import New.ElementaryDivisors.Averaging.FrobeniusFactors
-public import New.ElementaryDivisors.General.InvariantAverage
-public import New.ElementaryDivisors.General.TensorProductFunctionals
+public import New.LinearAlgebra.LeviSchur.InvariantAverage
+public import New.LinearAlgebra.LeviSchur.TensorProductFunctionals
 
 /-!
 # Averaging: removing the terms of large defect in all Levi translates at once

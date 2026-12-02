@@ -515,7 +515,10 @@ lemma mulVec_sub_mem_colSpan_isotropicFramePair {a : Fin 𝔰.ϱ → E} {v : �
     h_decomp]
   exact Submodule.add_mem_sup h_fst (Submodule.mem_map_of_mem h_snd)
 
-/-- The two coefficients of the frame comparison from generalized inverses of its product maps. -/
+/-- Coefficients `W, Z` for `D = F * W + Z * Q`, where `D = (γ' * γ⁻¹ - 1) * P`,
+`F = isotropicFramePair γ'` and `Q = frameImage γᴴ * S.ratGram * P`.
+For a generalized inverse `qInv`, the projection `1 - qInv.toMatrix' * Q` has image in the
+kernel of `Q`. Apply `pairInv` to the columns of `D` on that projection to obtain `W`. -/
 noncomputable def framePairComparison {r : ℕ}
     (P : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ ⊕ Fin r) E)
     (qInv : ((Fin (𝔰.ϱ + 1)) → E) →ₗ[E] (Fin 𝔰.ϱ ⊕ Fin r) → E)
@@ -523,10 +526,8 @@ noncomputable def framePairComparison {r : ℕ}
     Matrix (Fin 𝔰.ϱ ⊕ Fin 𝔰.ϱ) (Fin 𝔰.ϱ ⊕ Fin r) E ×
       Matrix 𝔰.BesselIndex (Fin (𝔰.ϱ + 1)) E :=
   let Q := (frameImage (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E))ᴴ * S.ratGram * P
-  let y := subspaceColumnBasis Q.mulVecLin.ker
-  let e := kernelComplementFactor Q qInv (subspaceColumnLeftInverse Q.mulVecLin.ker).mulVecLin
   let D := ((↑(γ' * γ⁻¹ : S.G E) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) - 1) * P
-  (columnPreimages pairInv (D * y) * e, D * qInv.toMatrix')
+  (columnPreimages pairInv (D * (1 - qInv.toMatrix' * Q)), D * qInv.toMatrix')
 
 omit [HasPrimitiveRoot5040 E] in
 lemma framePairComparison_spec {r : ℕ} {p : Matrix 𝔰.κ (Fin r) E}
@@ -546,40 +547,38 @@ lemma framePairComparison_spec {r : ℕ} {p : Matrix 𝔰.κ (Fin r) E}
   let m : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E := (γ' * γ⁻¹ : S.G E)
   set Q : Matrix (Fin (𝔰.ϱ + 1)) (Fin 𝔰.ϱ ⊕ Fin r) E :=
     (frameImage (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E))ᴴ * S.ratGram * P with hQ
-  let y := subspaceColumnBasis Q.mulVecLin.ker
-  let l := subspaceColumnLeftInverse Q.mulVecLin.ker
-  obtain ⟨hl, hy⟩ : l * y = 1 ∧ colSpan y = Q.mulVecLin.ker :=
-    subspaceColumnBasis_spec Q.mulVecLin.ker
-  let e := kernelComplementFactor Q qInv l.mulVecLin
-  have h_one : y * e + qInv.toMatrix' * Q = 1 :=
-    kernelComplementFactor_spec hy.ge qInv h_qInv l.mulVecLin (by simp [mulVec_mulVec, hl])
-  have h_col (i : Fin (finrank E Q.mulVecLin.ker)) :
-      ((m - 1) * P * y).col i ∈ colSpan (isotropicFramePair γ') := by
-    have h_mem_ker : y.col i ∈ Q.mulVecLin.ker := hy.le ⟨_, y.mulVec_single_one i⟩
-    have h_ker : Q *ᵥ y.col i = 0 := LinearMap.mem_ker.1 h_mem_ker
-    have hp_mem : p *ᵥ (y.col i ∘ Sum.inr) ∈ commonLink γ γ' :=
+  set K : Matrix (Fin 𝔰.ϱ ⊕ Fin r) (Fin 𝔰.ϱ ⊕ Fin r) E := 1 - qInv.toMatrix' * Q with hK
+  have h_col (i : Fin 𝔰.ϱ ⊕ Fin r) :
+      ((m - 1) * P * K).col i ∈ colSpan (isotropicFramePair γ') := by
+    have h_ker : Q *ᵥ K.col i = 0 := by
+      rw [hK, ← mulVec_single_one, sub_mulVec, one_mulVec,
+        ← mulVec_mulVec (Pi.single i 1) qInv.toMatrix' Q, LinearMap.toMatrix'_mulVec, mulVec_sub,
+        h_qInv, sub_self]
+    have hp_mem : p *ᵥ (K.col i ∘ Sum.inr) ∈ commonLink γ γ' :=
       hp (LinearMap.mem_range_self p.mulVecLin _)
-    have h_shape : P *ᵥ y.col i =
-        y.col i ∘ Sum.inl ⊕ᵥ ((p *ᵥ (y.col i ∘ Sum.inr) ⊕ᵥ 0) ⊕ᵥ 0) := by
+    have h_shape : P *ᵥ K.col i =
+        K.col i ∘ Sum.inl ⊕ᵥ ((p *ᵥ (K.col i ∘ Sum.inr) ⊕ᵥ 0) ⊕ᵥ 0) := by
       rw [hP, fromBlocks_mulVec, fromRows_mulVec, fromRows_mulVec]
       simp
     have h_orth : ((frameImage (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E))ᴴ * S.ratGram) *ᵥ
-        (P *ᵥ y.col i) = 0 := by
+        (P *ᵥ K.col i) = 0 := by
       rw [mulVec_mulVec, ← hQ, h_ker]
-    have h_mem : m *ᵥ P *ᵥ y.col i - P *ᵥ y.col i ∈ colSpan (isotropicFramePair γ') := by
+    have h_mem : m *ᵥ P *ᵥ K.col i - P *ᵥ K.col i ∈ colSpan (isotropicFramePair γ') := by
       have h_factor : m = (γ' : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) * (γ⁻¹ : S.G E) := rfl
       rw [h_factor, ← mulVec_mulVec]
       exact mulVec_sub_mem_colSpan_isotropicFramePair hp_mem h_shape h_orth
-    have h_eq : ((m - 1) * P * y).col i = (m - 1) *ᵥ P *ᵥ y.col i := by
+    have h_eq : ((m - 1) * P * K).col i = (m - 1) *ᵥ P *ᵥ K.col i := by
       rw [mulVec_mulVec]
       rfl
     rwa [h_eq, sub_mulVec, one_mulVec]
-  let w := columnPreimages pairInv ((m - 1) * P * y)
-  have hw : isotropicFramePair γ' * w = (m - 1) * P * y :=
+  let w := columnPreimages pairInv ((m - 1) * P * K)
+  have hw : isotropicFramePair γ' * w = (m - 1) * P * K :=
     columnPreimages_spec pairInv h_pairInv h_col
-  change (m - 1) * P = isotropicFramePair γ' * (w * e) + ((m - 1) * P * qInv.toMatrix') * Q
-  rw [← Matrix.mul_assoc, hw, Matrix.mul_assoc _ y, Matrix.mul_assoc _ qInv.toMatrix',
-    ← Matrix.mul_add, h_one, Matrix.mul_one]
+  calc
+    (m - 1) * P = ((m - 1) * P) * (K + qInv.toMatrix' * Q) := by
+      rw [hK, sub_add_cancel, Matrix.mul_one]
+    _ = isotropicFramePair γ' * w + ((m - 1) * P * qInv.toMatrix') * Q := by
+      rw [Matrix.mul_add, ← hw, ← Matrix.mul_assoc ((m - 1) * P) qInv.toMatrix' Q]
 
 omit [HasPrimitiveRoot5040 E] in
 /-- Let the columns of `p` lie in `commonLink γ γ'` and let those of `P` be the `e_a` and the

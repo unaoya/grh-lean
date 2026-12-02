@@ -1,7 +1,8 @@
 module
 
 public import New.ElementaryDivisors.Setting.TwistingData
-public import New.ElementaryDivisors.General.WeightedPolynomialFiltrations
+public import New.NumberTheory.Polynomials.ShiftCoefficients
+public import New.NumberTheory.Polynomials.WeightedPolynomialFiltrations
 public import New.NumberTheory.Polynomials.MultiplicityCount
 public import New.ElementaryDivisors.Pieri.RootSubstitutions
 
@@ -174,12 +175,6 @@ lemma frobeniusError_mul_X_mem {T : FrobeniusCycle N W R} {c : Fin k × ZMod N �
     (pow_dvd_pow T.sqrtPrime ?_).trans ((C_dvd_iff_dvd_coeff _ _).1 h_dvd β)
   -- The order asked for is `2` minus the weight `β () * ρ ≥ 0` of the monomial `β` in `t`.
   simpa [weight_single, β.weight_eq_sum _] using mul_nonneg (β ()).cast_nonneg hρ
-
-/-- The substitution `t ↦ t + x` in the coefficients. -/
-noncomputable def _root_.New.shiftCoeff (σ : Type*) (x : R) :
-    MvPolynomial σ (MvPolynomial Unit R) →ₐ[R] MvPolynomial σ (MvPolynomial Unit R) :=
-  mapAlgHom (((uniqueAlgEquiv R Unit).arrowCongr (uniqueAlgEquiv R Unit)).symm
-    (Polynomial.taylorAlgHom x))
 
 /-- The shift of `t` undoes the transvection in `D.swapTransvection r` up to Frobenius errors. For
 `a = D.fst`, `a' = D.snd` and a letter `s ∈ ℤ/N`, `X_s = D.varX s` is `(a, s)` for even and

@@ -1,7 +1,6 @@
 module
 
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
-public import New.AutomorphicForm.Levels.GluedLevel
 public import New.AutomorphicForm.Spaces.StandardLines
 
 /-!

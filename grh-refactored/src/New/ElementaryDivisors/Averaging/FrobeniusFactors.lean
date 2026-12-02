@@ -1,6 +1,7 @@
 module
 
 public import New.ElementaryDivisors.Pieri.RootLemma
+public import New.LinearAlgebra.InterlacingGeometry.RootVectors
 
 /-!
 # The substitution by Frobenius powers of generic matrices; weight and defect
@@ -125,12 +126,6 @@ omit [NeZero N] in
 lemma letterConj_one_apply (s : ZMod N) (M : Matrix (Fin k) (Fin k) O) :
     T.letterConj (1 : GL (Fin k) W) s M = M := by
   simp [letterConj_apply]
-
-/-- The integer vector `ρ = e_{a'} - e_a`: its entry at `a'` is `1`, at `a` it is `-1`, and the
-other entries are `0` (for `a ≠ a'`). For `a' = a + 1` it is minus the simple root
-`e_a - e_{a + 1}` of `GL_k`. -/
-def _root_.New.rootVector (a a' b : Fin k) : ℤ :=
-  (if b = a' then 1 else 0) - if b = a then 1 else 0
 
 /-- The weight of the index `b`: the entry at `b` of `ρ = New.rootVector a a'`, divided by
 `P ^ ℓ`. -/

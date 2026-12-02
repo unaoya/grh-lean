@@ -1,6 +1,6 @@
 module
 
-public import New.ElementaryDivisors.General.LargeWeightTrace
+public import New.LinearAlgebra.LeviSchur.LargeWeightTrace
 
 /-!
 # An average on polynomials in the entries of a matrix

@@ -1,10 +1,10 @@
 ## grh-snapshot：heightLe_liftDeterminant_ratio の直接の入力
 
-根 `heightLe_liftDeterminant_ratio`（LowerBound.LiftDeterminantHeight:80）。根の閉包（New の中の辺）：New の宣言 2873。直接使う New の宣言 102、Lib・Mathlib の宣言 20。
+根 `heightLe_liftDeterminant_ratio`（LowerBound.LiftDeterminantHeight:80）。根の閉包（New の中の辺）：New の宣言 2877。直接使う New の宣言 102、Lib・Mathlib の宣言 20。
 
 | 入力 | 場所 | 種類 | 閉包（New） | この入力だけ | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | sharpnessVacuumScale_spec | exists_isRegularFamily | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `isComparisonOperator_comparisonOp` | LowerBound.ComparisonOperators.OperatorHeight:553 | thm | 2029 | 711 |  |  |  |  | The operators `U_ϑ = comparisonOp j L ϑ = n_Aut hk² glue_ϑ glue_ϑ*` on the forms on `V_j`, one for each twist `ϑ`, satisfy `IsComparisonOperator`. |
+| `isComparisonOperator_comparisonOp` | LowerBound.ComparisonOperators.OperatorHeight:553 | thm | 2033 | 715 |  |  |  |  | The operators `U_ϑ = comparisonOp j L ϑ = n_Aut hk² glue_ϑ glue_ϑ*` on the forms on `V_j`, one for each twist `ϑ`, satisfy `IsComparisonOperator`. |
 | `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.InverseRatioHeight:200 | thm | 1861 | 638 | ○ | ○ | ○ |  | Let `θ ι` be `m`-fold twists, one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
 | `_private.New.LowerBound.LiftDeterminantHeight.0.New.Data.heightLe_det_liftCompression_div` | LowerBound.LiftDeterminantHeight:55 | thm | 653 | 53 |  |  |  |  | Assemble the archimedean bound of the fixed denominator and the projection bounds at each finite place into a height bound for the quotient. |
 | `HasPrimewiseTwistBounds.hasDenominatorsLe` | LowerBound.RegularFamily.Statement:88 | thm | 597 | 1 |  |  |  |  |  |

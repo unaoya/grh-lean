@@ -19,27 +19,36 @@ section Riesz
 variable {M F : Type*} [AddCommGroup M] [Module ℂ M] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [FiniteDimensional ℂ F]
 
-/-- On an inner product space `F` of finite dimension, every conjugate linear form is `y ↦ ⟨y, z⟩`
-for a unique vector `z` (Riesz). -/
-lemma bijective_flip_innerₛₗ : Function.Bijective (innerₛₗ ℂ (E := F)).flip := by
-  have : CompleteSpace F := FiniteDimensional.complete ℂ F
-  refine ⟨fun z z' h_eq ↦ ext_inner_left ℂ (LinearMap.congr_fun h_eq), fun l ↦ ?_⟩
-  -- Apply the Riesz theorem to the linear form `conj ∘ l`.
-  let z : F := (InnerProductSpace.toDual ℂ F).symm
-    ((starRingEnd ℂ).toSemilinearMap ∘ₛₗ l).toContinuousLinearMap
-  have hz (y : F) : inner ℂ z y = conj (l y) := InnerProductSpace.toDual_symm_apply
-  refine ⟨z, LinearMap.ext fun y ↦ ?_⟩
-  rw [LinearMap.flip_apply, innerₛₗ_apply_apply, ← inner_conj_symm, hz, Complex.conj_conj]
+/-- A vector represents the conjugate-linear functional given by taking its inner product
+with the argument in the first slot. -/
+def rieszEquiv : F ≃ₗ[ℂ] (F →ₗ⋆[ℂ] ℂ) := by
+  letI : CompleteSpace F := FiniteDimensional.complete ℂ F
+  let represent (l : F →ₗ⋆[ℂ] ℂ) : F :=
+    (InnerProductSpace.toDual ℂ F).symm
+      ((starRingEnd ℂ).toSemilinearMap ∘ₛₗ l).toContinuousLinearMap
+  have h_inner (l : F →ₗ⋆[ℂ] ℂ) (y : F) : inner ℂ y (represent l) = l y := by
+    have h_dual : inner ℂ (represent l) y = conj (l y) := InnerProductSpace.toDual_symm_apply
+    rw [← inner_conj_symm, h_dual, Complex.conj_conj]
+  exact {
+    toLinearMap := (innerₛₗ ℂ).flip
+    invFun := represent
+    left_inv := fun z ↦ ext_inner_left ℂ (h_inner ((innerₛₗ ℂ).flip z))
+    right_inv := fun l ↦ LinearMap.ext (h_inner l) }
+
+/-- On a finite-dimensional complex inner product space, taking the inner product with a vector
+in the second slot gives a bijection to the space of conjugate-linear functionals. -/
+lemma bijective_flip_innerₛₗ : Function.Bijective (innerₛₗ ℂ (E := F)).flip :=
+  rieszEquiv.bijective
 
 /-- The linear map that sends `x` to the vector representing the conjugate linear form `B x`. -/
 def rieszMap (B : M →ₗ[ℂ] F →ₗ⋆[ℂ] ℂ) : M →ₗ[ℂ] F :=
-  (LinearEquiv.ofBijective (innerₛₗ ℂ).flip bijective_flip_innerₛₗ).symm.toLinearMap ∘ₗ B
+  rieszEquiv.symm.toLinearMap ∘ₗ B
 
 /-- The inner product of `y` with `rieszMap B x` is `B x y`. -/
 lemma inner_rieszMap (B : M →ₗ[ℂ] F →ₗ⋆[ℂ] ℂ) (x : M) (y : F) :
     inner ℂ y (rieszMap B x) = B x y := by
   have h_flip : (innerₛₗ ℂ).flip (rieszMap B x) = B x :=
-    (LinearEquiv.ofBijective (innerₛₗ ℂ).flip bijective_flip_innerₛₗ).apply_symm_apply (B x)
+    rieszEquiv.apply_symm_apply (B x)
   rw [← h_flip, LinearMap.flip_apply, innerₛₗ_apply_apply]
 
 end Riesz
@@ -66,20 +75,42 @@ lemma Form.levelTrace_apply (J K : Subgroup (Gf E n)) [Fintype (K ⧸ J.subgroup
     z.levelTrace J K x = ∑ q : K ⧸ J.subgroupOf K, z (x * (1, (q.out : Gf E n))) := by
   exact (congrFun (Submodule.coe_sum ..) x).trans (Finset.sum_apply ..)
 
+/-- For a form fixed by the level `J`, any choice of representatives of
+`K / (J ∩ K)` gives the same sum of right translates. -/
+lemma Form.levelTrace_apply_of_representatives
+    (J K : Subgroup (Gf E n)) [Fintype (K ⧸ J.subgroupOf K)] {z : V.Form e}
+    (hz : HasLevel z J) (r : K ⧸ J.subgroupOf K → K)
+    (hr : ∀ q, (QuotientGroup.mk (r q) : K ⧸ J.subgroupOf K) = q) (x : G E s) :
+    z.levelTrace J K x = ∑ q : K ⧸ J.subgroupOf K, z (x * (1, (r q : Gf E n))) := by
+  rw [levelTrace_apply]
+  refine Finset.sum_congr rfl fun q _ ↦ ?_
+  obtain ⟨⟨j, hj⟩, h_rep⟩ := QuotientGroup.mk_out_eq_mul (J.subgroupOf K) (r q)
+  rw [hr q] at h_rep
+  have h_out : (q.out : Gf E n) = (r q : Gf E n) * j := congrArg Subtype.val h_rep
+  rw [h_out, ← hz j hj (x * (1, (r q : Gf E n)))]
+  simp only [mul_assoc, Prod.mk_mul_mk, mul_one]
+
 /-- If a form `z` is right invariant under `J`, then the sum of its translates under
 representatives of `K / (J ∩ K)` is right invariant under `K`. -/
 lemma Form.hasLevel_levelTrace {J : Subgroup (Gf E n)} (K : Subgroup (Gf E n))
     [Fintype (K ⧸ J.subgroupOf K)] {z : V.Form e} (hz : HasLevel z J) :
     HasLevel (z.levelTrace J K) K := by
   intro k hk x
-  rw [levelTrace_apply, levelTrace_apply]
-  -- Left multiplication by `k` permutes the cosets.
-  refine Fintype.sum_equiv (MulAction.toPerm (⟨k, hk⟩ : K)) _ _ fun q ↦ ?_
-  obtain ⟨⟨j, hj_mem⟩, hj⟩ := QuotientGroup.mk_out_eq_mul (J.subgroupOf K) (⟨k, hk⟩ * q.out)
-  have h_out : (((⟨k, hk⟩ : K) • q).out : Gf E n) = k * q.out * j := by
-    rw [← MulAction.Quotient.mk_smul_out, smul_eq_mul, hj, Subgroup.coe_mul, Subgroup.coe_mul]
-  rw [MulAction.toPerm_apply, h_out, ← hz j hj_mem (x * (1, k) * (1, (q.out : Gf E n)))]
-  simp only [mul_assoc, Prod.mk_mul_mk, mul_one]
+  let a : K := ⟨k, hk⟩
+  let r (q : K ⧸ J.subgroupOf K) : K := a * (a⁻¹ • q).out
+  have hr (q : K ⧸ J.subgroupOf K) : (QuotientGroup.mk (r q) : K ⧸ J.subgroupOf K) = q := by
+    have h_mk : (QuotientGroup.mk (a * (a⁻¹ • q).out) : K ⧸ J.subgroupOf K) = q := by
+      rw [← smul_eq_mul, MulAction.Quotient.mk_smul_out, smul_inv_smul]
+    exact h_mk
+  calc
+    (z.levelTrace J K) (x * (1, k)) =
+        ∑ q : K ⧸ J.subgroupOf K, z ((x * (1, k)) * (1, (q.out : Gf E n))) :=
+      levelTrace_apply J K z _
+    _ = ∑ q : K ⧸ J.subgroupOf K, z (x * (1, (r q : Gf E n))) := by
+      refine Fintype.sum_equiv (MulAction.toPerm a) _ _ fun q ↦ ?_
+      simp only [MulAction.toPerm_apply, r, inv_smul_smul, Subgroup.coe_mul, a,
+        mul_assoc, Prod.mk_mul_mk, mul_one]
+    _ = z.levelTrace J K x := (levelTrace_apply_of_representatives J K hz r hr x).symm
 
 /-- Let `y` be a form of level `K` and `z` any form. The integral against `y` of the sum of the
 translates of `z` under representatives of `K / (J ∩ K)` is `[K : J ∩ K]` times the integral of

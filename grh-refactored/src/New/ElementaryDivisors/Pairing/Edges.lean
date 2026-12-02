@@ -1,7 +1,7 @@
 module
 
 public import New.ElementaryDivisors.General.ParahoricCosets
-public import New.ElementaryDivisors.General.AdjointWeights
+public import New.LinearAlgebra.LeviSchur.AdjointWeights
 public import New.ElementaryDivisors.Setting.TwistingData
 public import New.LinearAlgebra.ValuationMatrices
 

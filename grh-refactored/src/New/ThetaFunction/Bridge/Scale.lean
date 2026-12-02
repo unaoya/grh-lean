@@ -1,7 +1,7 @@
 module
 
 public import New.ThetaFunction.SpaceTheta.JetLines
-public import New.ThetaFunction.General.AdelicNorms
+public import New.NumberTheory.Fields.AdelicNorms
 public import New.ThetaFunction.ThetaProducts.Resolution
 public import New.Setting.CMConstants.VacuumCMConstants
 public import New.ThetaFunction.SpaceTheta.VacuumData

@@ -73,7 +73,8 @@ variable {E : Type} [Field E] [CMType E] [WeilData E] {n a b m : Type} [Fintype 
 /-- Equal ranks: let `W₁` have even rank and let the adapted splitting `D₁` split a hyperbolic plane
 off `W₁`. For a tame character `𝔠`, the theta integral `ramifiedThetaIntegral` with both spaces equal to `W₁`,
 on a real Schwartz vector `v` and the datum `χ⁻¹ ∘ det` at the ramified places
-(`stdColDatum 𝔠.semilocalChar 1`), is constant on `U(W₁)`. -/
+(`stdColDatum 𝔠.semilocalChar 1`), is constant on `U(W₁)`.
+Its constant term along `D₁` is independent of the scalar variable, so it is evaluated at the identity. -/
 theorem equalRankRamifiedThetaIntegral_isConstant [IsBaseAdapted D₁] {v : PairFock E s s}
     (hn : 2 ∣ card n) (hv : IsSchwartzVector v) (g : G E s) :
     ramifiedThetaIntegral W₁ W₁ 𝔠 v (stdColDatum 𝔠.semilocalChar 1) g = ramifiedThetaIntegral W₁ W₁ 𝔠 v
@@ -81,16 +82,19 @@ theorem equalRankRamifiedThetaIntegral_isConstant [IsBaseAdapted D₁] {v : Pair
   -- The theta integral `F` is automorphic and right invariant at `𝔠.ramifiedPlaces` and under
   -- `stdLevel` off `𝔠.ramifiedPlaces`. Its constant term along `D₁` at `D₁.levi (u, x)` does not
   -- depend on `u`, so it is constant by `IsAutFunction.apply_eq_apply_one`.
-  obtain ⟨d, hd⟩ : ∃ d : ℕ, card a = 2 * d := ⟨card a / 2, by grind [D₁.card_eq]⟩
+  let d := card a / 2
+  have hd : card a = 2 * d := by grind [D₁.card_eq]
   let σ : Empty ⊕ n ≃ n := .emptySum Empty n
-  -- the constant term at `D₁.levi (u, x)` is a function `F₀` of `x` alone
-  obtain ⟨F₀, hF₀⟩ : ∃ F₀ : G E t → ℂ, ∀ (u : (𝔸 E)ˣ) (x : G E t),
+  let F₀ := planeConstantTerm 𝔠 W₁ D₁ σ v (0 : Matrix Empty a (LocProd 𝔠.ramifiedPlaces)) 1
+  have hF₀ (u : (𝔸 E)ˣ) (x : G E t) :
       planeConstantTerm 𝔠 W₁ D₁ σ v (0 : Matrix Empty a (LocProd 𝔠.ramifiedPlaces)) u x = F₀ x := by
     obtain ⟨f₀, hf₀, h₀, h_top⟩ := exists_lineStabilizerTest (E := E) (t' := s)
     have h_plane := planeConstantTerm_eq_thetaLarge_cone_of_test D₁ D₁ σ (.emptySum Empty a)
-      ⟨d, hd⟩ μ (z := d) (by omega) f₀ hf₀ h₀ h_top
-    exact ⟨_, fun u x ↦ (h_plane.2 𝔠).2 v hv 0 nofun u x (.inr rfl)⟩
-  obtain ⟨M, 𝒟, h𝒟, h_diff⟩ :=
+      ⟨d, hd⟩ μ (z := d) (by dsimp [d]; omega) f₀ hf₀ h₀ h_top
+    have h_value := (h_plane.2 𝔠).2 v hv 0 nofun
+    exact (h_value u x (.inr rfl)).trans (h_value 1 x (.inl rfl)).symm
+  let M := equivariantDifferenceDomain 𝔠 σ
+  obtain ⟨𝒟, h𝒟, h_diff⟩ :=
     exists_equivariantLift_for_ramifiedThetaDifference W₁ W₁ (stdSpace E Empty) 𝔠 σ hn hv
       Fock.isSchwartzVector_vacVector 0
   set F : G E s → ℂ := ramifiedThetaIntegral W₁ W₁ 𝔠 v (stdRowDatum σ 𝔠.semilocalChar 0) with hF
@@ -106,8 +110,9 @@ theorem equalRankRamifiedThetaIntegral_isConstant [IsBaseAdapted D₁] {v : Pair
   have h_off : HasLevel F (stdLevel E n ⊓ Gf.trivialOn n 𝔠.ramifiedPlaces) := by
     simpa only [h_val] using h𝒟.invariant_off _ h_mem
   have h_aut : IsAutFunction W₁ F := by simpa only [h_val] using h𝒟.isAutFunction h_mem
-  -- with no first block, the row datum of `F` is `stdColDatum 𝔠.semilocalChar 1` by definition
-  change F g = F 1
+  have h_datum : stdRowDatum σ 𝔠.semilocalChar (0 : Matrix Empty n (LocProd 𝔠.ramifiedPlaces)) =
+      stdColDatum 𝔠.semilocalChar (1 : Matrix n n (LocProd 𝔠.ramifiedPlaces)) := rfl
+  rw [← h_datum, ← hF]
   refine h_aut.apply_eq_apply_one D₁ 𝔠.nonempty h_on h_off (fun h_left ↦ ⟨F₀, fun u x ↦ ?_⟩) g
   -- If `F` is invariant under the radical, it equals its constant term.
   have h_scalar : GeneralLinearGroup.scalar Unit u.det = u := by ext : 2; simp
@@ -482,8 +487,9 @@ lemma adeleMatrix_inv_sum_mul_mul_fromRows (y : G E t') (y' : G E s) (k : G E (t
   simp [← map_inv, Matrix.mul_assoc, fromBlocks_mul_fromRows]
 
 open scoped Classical in
-/-- The real period weight on the adelic group, extended by zero off the finite block translates
-of the standard level. -/
+/-- Keep the real weight `ρ g.1` when a block diagonal left translate of the finite part `g.2`
+belongs to `stdLevel E (b ⊕ n)`. Set the weight to zero off that orbit. Its real part is
+nonnegative if `ρ` is, and is nonzero near the identity if `ρ` is. -/
 noncomputable def finiteLevelPeriodWeight (ρ : GInf E (t' ⊕ᵥ s) → ℝ)
     (g : G E (t' ⊕ᵥ s)) : ℂ :=
   if ∃ u₀ : Gf E b × Gf E n,
@@ -737,6 +743,11 @@ lemma conjugateRamifiedThetaIntegral_integrableTerms_and_centreCoeff_eq_zero {v'
   -- the Gram matrix of any `x` in `V'` is represented by `t'`
   exact ⟨h_int, fun T hT ↦ h_zero t' T hT fun x _ w ↦ ⟨atRealPlace x w, gram_atRealPlace x w⟩⟩
 
+/-- The integral of the real period weight cut off by the finite level orbit,
+on the left quotient by the block diagonal group `U(V') × U(W₁)`. -/
+noncomputable def periodUnfoldingFactor (ρ : GInf E (t' ⊕ᵥ s) → ℝ) : ℂ :=
+  ∫ g : G E (t' ⊕ᵥ s), finiteLevelPeriodWeight ρ g ∂cosetMeasure volume (volume.prod volume) G.sum
+
 variable {X} in
 /-- The complex exchange coefficient `R * (κ₀ * ε * ν^E(d₀) * I₀)` for period `I₀`.
 Here `R` is the unfolding factor of the cutoff weight, `κ₀` the vacuum factor, `ε` the frame's
@@ -747,8 +758,7 @@ The factor `R` is the integral of the cutoff weight for the left coset measure o
 noncomputable def periodExchangeCoefficient (D : X.Splitting W₁ b) [IsBaseAdapted D]
     (V' : Space E b t') (𝔠 : SplitTameChar E μ) (σ' : b ⊕ b ⊕ n ≃ m)
     (ρ : GInf E (t' ⊕ᵥ s) → ℝ) (I₀ : ℂ) : ℂ :=
-  (∫ g : G E (t' ⊕ᵥ s), finiteLevelPeriodWeight ρ g
-      ∂cosetMeasure volume (volume.prod volume) G.sum) *
+  periodUnfoldingFactor ρ *
     (periodVacuumFactor D V' * (adaptedFrame 𝔠.readsAt D).rowDatumScalar 𝔠.semilocalChar σ' *
       𝔠.character.baseChange.val (scaledPartnerDeterminant V') * I₀)
 
@@ -757,8 +767,7 @@ variable {X} in
 and period factors. -/
 lemma periodExchangeCoefficient_eq (σ' : b ⊕ b ⊕ n ≃ m) (ρ : GInf E (t' ⊕ᵥ s) → ℝ) (I₀ : ℂ) :
     periodExchangeCoefficient D V' 𝔠 σ' ρ I₀ =
-      (∫ g : G E (t' ⊕ᵥ s), finiteLevelPeriodWeight ρ g
-      ∂cosetMeasure volume (volume.prod volume) G.sum) *
+      periodUnfoldingFactor ρ *
         (periodVacuumFactor D V' * (adaptedFrame 𝔠.readsAt D).rowDatumScalar 𝔠.semilocalChar σ' *
           𝔠.character.baseChange.val (scaledPartnerDeterminant V') * I₀) := rfl
 
@@ -766,16 +775,14 @@ variable {X} in
 /-- The scale `‖R * κ₀‖` relating the norm of the exchange coefficient to the norm of the period. -/
 noncomputable def periodExchangeScale (D : X.Splitting W₁ b) [IsBaseAdapted D]
     (V' : Space E b t') (ρ : GInf E (t' ⊕ᵥ s) → ℝ) : ℝ :=
-  ‖(∫ g : G E (t' ⊕ᵥ s), finiteLevelPeriodWeight ρ g
-      ∂cosetMeasure volume (volume.prod volume) G.sum) *
+  ‖periodUnfoldingFactor ρ *
     periodVacuumFactor D V'‖
 
 variable {X} in
 /-- The scale is the norm of the product of the unfolding and vacuum factors. -/
 lemma periodExchangeScale_eq (ρ : GInf E (t' ⊕ᵥ s) → ℝ) :
     periodExchangeScale D V' ρ =
-      ‖(∫ g : G E (t' ⊕ᵥ s), finiteLevelPeriodWeight ρ g
-      ∂cosetMeasure volume (volume.prod volume) G.sum) *
+      ‖periodUnfoldingFactor ρ *
         periodVacuumFactor D V'‖ := rfl
 
 variable {X} in
@@ -948,7 +955,8 @@ lemma standardExchangeAt_of_periodIdentity [IsBaseAdapted D₁] {σ' : b ⊕ b �
   -- standard data by `IsEquivariantLift.apply_eq_zero_of_areMatched`.
   let C := periodExchangeCoefficient D V' 𝔠 σ' ρ I₀
   have hm : 2 ∣ card m := (dvd_add hn (dvd_mul_right 2 _)).trans D.card_eq.symm.dvd
-  obtain ⟨M, 𝒟, h_rep, h𝒟⟩ := exists_equivariantLift_for_ramifiedThetaDifference X (V'.sum W₁) V' 𝔠 σ'
+  let M := equivariantDifferenceDomain 𝔠 σ'
+  obtain ⟨𝒟, h_rep, h𝒟⟩ := exists_equivariantLift_for_ramifiedThetaDifference X (V'.sum W₁) V' 𝔠 σ'
     hm hv hv' C
   have 𝒟_std {z : Matrix b m (LocProd 𝔠.ramifiedPlaces)} (hz : IsIntMatrix O z) :
       stdColDatum 𝔠.semilocalChar z ∈ M ∧ 𝒟 (stdColDatum 𝔠.semilocalChar z) =

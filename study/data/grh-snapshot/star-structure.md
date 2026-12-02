@@ -4,9 +4,9 @@
 
 ## 1. 規模
 
-- `New.star_inequality` から New の中だけをたどって届く New の宣言：11292
-- New の葉（New の宣言を一つも使わず、Lib と Mathlib だけを使う）：1349
-- Lib を直接使う New の宣言：9037（80%）。Lib との境は下の端ではなく、全体に広がっている
+- `New.star_inequality` から New の中だけをたどって届く New の宣言：11305
+- New の葉（New の宣言を一つも使わず、Lib と Mathlib だけを使う）：1355
+- Lib を直接使う New の宣言：9041（80%）。Lib との境は下の端ではなく、全体に広がっている
 - New の中での高さ（New の葉まで下る最長の段数）：`New.star_inequality` が 65
 
 ## 2. 枝
@@ -17,12 +17,12 @@
 
 | 枝の頂点 | 役割 | 頂点 | 中の辺 | New へ（辺／相手） | Lib へ（辺／相手） | 深さ | 主な概念 | 主な Lib のフォルダ（辺） |
 |---|---|---:|---:|---:|---:|---:|---|---|
-| `New.Data.integral_forms_long_of_signedIndexAtLe` |  | 4596 | 27701 | 22321／614 | 70736／3358 | 64 |  | Adelic 17740、General 16253、PadicHodge 11367、ClassField 10751 |
+| `New.Data.integral_forms_long_of_signedIndexAtLe` |  | 4603 | 27724 | 22334／614 | 70673／3358 | 64 |  | Adelic 17712、General 16230、PadicHodge 11367、ClassField 10746 |
 | `New.Data.localSourceModule_spec` |  | 979 | 4696 | 4692／389 | 4391／489 | 55 |  | General 1657、Adelic 1443、Weil 573、GLn 446 |
 | `New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le` |  | 613 | 1636 | 4274／576 | 10088／608 | 51 |  | General 6365、Adelic 2042、DiscreteSeries 1224、SiegelWeil 389 |
-| `New.Data.seesaw_identity` | シーソー恒等式 | 481 | 1917 | 3464／215 | 7710／729 | 52 |  | Adelic 2901、Weil 2781、General 1908、ClassField 60 |
+| `New.Data.seesaw_identity` | シーソー恒等式 | 482 | 1920 | 3464／215 | 7722／729 | 52 |  | Adelic 2909、Weil 2781、General 1912、ClassField 60 |
 | `New.BesselSeriesData.enorm_amplitudeSum_mul_le` |  | 373 | 1152 | 1561／241 | 5115／310 | 40 |  | General 3927、DiscreteSeries 1022、Adelic 166 |
-| `New.BesselSeriesData.sum_termSize_mul_le` |  | 197 | 424 | 1320／192 | 2557／195 | 40 |  | General 1968、Adelic 551、DiscreteSeries 36、SiegelWeil 2 |
+| `New.BesselSeriesData.sum_termSize_mul_le` |  | 198 | 426 | 1320／192 | 2557／195 | 40 |  | General 1968、Adelic 551、DiscreteSeries 36、SiegelWeil 2 |
 | `New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective` |  | 195 | 410 | 166／36 | 629／111 | 19 |  | General 433、DiscreteSeries 187、Adelic 9 |
 | `New.Data.hasAmplitudeBlocks_scaledPoincare` |  | 82 | 177 | 1325／222 | 2603／278 | 49 |  | General 1265、Adelic 868、Weil 273、DiscreteSeries 165 |
 | `New.BesselSeriesData.nonempty_linkSplitting` |  | 74 | 132 | 719／172 | 1069／106 | 32 |  | General 852、Adelic 206、DiscreteSeries 11 |
@@ -49,7 +49,7 @@
 | `New.Data.signedIndexAtLe_projectedPoincare` |  | 16 | 19 | 355／86 | 114／36 | 57 |  | Adelic 74、General 33、GLn 7 |
 | `New.Parameters.norm_jet_jetSeries_le_one` |  | 16 | 25 | 41／28 | 184／83 | 45 |  | CM 84、General 74、Adelic 11、ClassField 8 |
 | `New.Floors.Gauge.lintegral_mul_invDepthWeight_le` |  | 15 | 19 | 127／55 | 338／80 | 17 |  | General 245、DiscreteSeries 92、Adelic 1 |
-| `New.BesselSeriesData.isLatticeOfRank_and_pairDiscriminant_le` |  | 14 | 15 | 201／84 | 265／56 | 33 |  | General 229、Adelic 30、DiscreteSeries 6 |
+| `New.BesselSeriesData.isLatticeOfRank_and_pairDiscriminant_le` |  | 14 | 15 | 196／84 | 262／54 | 33 |  | General 226、Adelic 30、DiscreteSeries 6 |
 | `New.Parameters.exists_isJetConjugation` |  | 13 | 13 | 168／44 | 185／77 | 36 |  | Weil 91、Adelic 36、General 34、CM 24 |
 | `New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts` |  | 13 | 20 | 49／19 | 187／42 | 9 |  | General 123、Adelic 38、SiegelWeil 22、DiscreteSeries 4 |
 | `New.BesselSeriesData.HasCellRank.finrank_linkedX₀_add_sub` |  | 12 | 12 | 87／36 | 166／23 | 29 |  | General 158、Adelic 7、DiscreteSeries 1 |
@@ -152,7 +152,7 @@
 
 ## 3. 共有の部分
 
-どの枝にも支配されない New の宣言 2827（小さい枝を含む）。二つ以上の枝から使われる。どの枝の組から届くかで分ける。
+どの枝にも支配されない New の宣言 2831（小さい枝を含む）。二つ以上の枝から使われる。どの枝の組から届くかで分ける。
 
 | 届く枝の組 | 宣言 | 主な概念 | 主な Lib のフォルダ |
 |---|---:|---|---|
@@ -160,11 +160,11 @@
 | ・・・・ | 79 |  | General 840、DiscreteSeries 275、GLn 65 |
 | ・シーソー恒等式・・ | 77 |  | Weil 96、Adelic 90、General 41 |
 | ・ | 73 |  | General 180、Adelic 101、GLn 12 |
-| ・・・・・・ | 73 |  | General 395、Adelic 134 |
 | ・・シーソー恒等式・・・ | 72 |  | Adelic 90、General 69、ClassField 41 |
+| ・・・・・・ | 71 |  | General 388、Adelic 129 |
 | ・・・・ | 61 |  | General 831、DiscreteSeries 133、Adelic 112 |
 | ・・・ | 59 |  | General 936、DiscreteSeries 218、Base 2 |
-| ・・・・・・・・ | 54 |  | General 473、Adelic 39、DiscreteSeries 3 |
+| ・・・・・・・・ | 55 |  | General 485、Adelic 39、DiscreteSeries 3 |
 | ・・ | 49 |  | General 577、Adelic 326、Weil 100 |
 | ・・・ | 49 |  | General 196、CM 106、ClassField 3 |
 | ・・・シーソー恒等式・・・・・・・・ | 49 |  | General 5 |
@@ -185,10 +185,10 @@
 | ・・・・・・・・・・ | 36 |  | General 379、Adelic 16、DiscreteSeries 1 |
 | ・・・シーソー恒等式・・・・・・・・・・ | 35 |  | General 11 |
 | ・・・シーソー恒等式・・・・・・・・・・・・・・・・・ | 34 |  | General 36、ClassField 21 |
-| ・・ | 33 |  | Adelic 243、General 48、Weil 29 |
+| ・・ | 34 |  | Adelic 249、General 48、Weil 29 |
+| （どの枝からも届かない：star_inequality が直接使う） | 32 |  | Adelic 132、General 47、GLn 14 |
 | ・シーソー恒等式・・ | 30 |  | Adelic 144、General 71、Weil 9 |
 | ・・シーソー恒等式・・・・・・ | 28 |  | DiscreteSeries 4 |
-| （どの枝からも届かない：star_inequality が直接使う） | 28 |  | Adelic 127、General 47、GLn 13 |
 | ・・・シーソー恒等式・・・・・・・・・ | 28 |  | General 1 |
 | ・・・・・・・ | 24 |  | General 285、Adelic 3 |
 | ・・シーソー恒等式・・・・ | 24 |  | General 6 |
@@ -409,7 +409,7 @@
 
 | 枝 | 共有の部分への辺 | 他の枝の頂点への辺 |
 |---|---:|---:|
-|  | 21992 | 329 |
+|  | 22005 | 329 |
 |  | 4636 | 56 |
 |  | 4261 | 13 |
 | シーソー恒等式 | 3399 | 65 |
@@ -441,7 +441,7 @@
 |  | 354 | 1 |
 |  | 38 | 3 |
 |  | 127 | 0 |
-|  | 200 | 1 |
+|  | 195 | 1 |
 |  | 161 | 7 |
 |  | 49 | 0 |
 |  | 87 | 0 |
@@ -510,12 +510,12 @@
 
 各行は、その枝の中で支配する宣言が 10 以上のもの。数は支配する New の宣言の数（自身を含む）。主張は docstring の先頭。
 
-### ：`New.Data.integral_forms_long_of_signedIndexAtLe`（4596）
+### ：`New.Data.integral_forms_long_of_signedIndexAtLe`（4603）
 
 | 段 | 宣言 | 支配 | モジュール | 主張（docstring の先頭） |
 |---:|---|---:|---|---|
-| 1 | `New.exists_isRegularFamily` | 1945 | LowerBound.RegularFamily | At every prime and embedding, the members of the family satisfy the specified local allowances for inverse ratios, projections to all lifts and main-pair pairings. |
-| 2 | `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` | 1944 | LowerBound.RegularFamily.TwistAtOnePrime | At the specified prime and embedding there is an `m`-fold twist with prime-to-`p` modulus, the inverse-ratio bound, and the separate bounds for the projection and the main-pair pairing. |
+| 1 | `New.exists_isRegularFamily` | 1951 | LowerBound.RegularFamily | At every prime and embedding, the members of the family satisfy the specified local allowances for inverse ratios, projections to all lifts and main-pair pairings. |
+| 2 | `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` | 1950 | LowerBound.RegularFamily.TwistAtOnePrime | At the specified prime and embedding there is an `m`-fold twist with prime-to-`p` modulus, the inverse-ratio bound, and the separate bounds for the projection and the main-pair pairing. |
 | 1 | `New.Data.heightLe_liftDeterminant_ratio` | 1003 | LowerBound.LiftDeterminantHeight | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `HasPrimewiseTwistBounds`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d (liftDeterminantRatioLogError - k directionAmount)`. Here `d = D.targetD… |
 | 2 | `New.Data.heightLe_inv_heckeValueProd_div` | 374 | LowerBound.HeckeValues.InverseRatioHeight | Let `θ ι` be `m`-fold twists, one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. Let them form a regular family (`HasPrimewiseTwistBounds`): the modulus is prime to `p`, the inverse ratios of `L`-values of ramified p… |
 | 2 | `New.Data.isComparisonOperator_comparisonOp` | 297 | LowerBound.ComparisonOperators.OperatorHeight | The operators `U_ϑ = comparisonOp j L ϑ = n_Aut hk² glue_ϑ glue_ϑ*` on the forms on `V_j`, one for each twist `ϑ`, satisfy `IsComparisonOperator`. Here `glue_ϑ = glue j ϑ L` builds a form on `V_j` from a tuple of forms o… |
@@ -524,9 +524,9 @@
 | 2 | `_private.New.LowerBound.LiftDeterminantHeight.0.New.Data.heightLe_det_liftCompression_div` | 24 | LowerBound.LiftDeterminantHeight | Assemble the archimedean bound of the fixed denominator and the projection bounds at each finite place into a height bound for the quotient. |
 | 1 | `New.Exchange.exchange_identity` | 300 | Exchange.ExchangeIdentity | Let `W`, `V`, `V'` have ranks `｜n｜ = ｜b｜ + ｜a｜` (split by `σ`), `｜a｜ = ｜b｜ + 2e`, `｜b｜`. Let `W` have as many negative signs `q` as `V` and `V'` together, with `2q + 2 ≤ ｜n｜ ≤ 2 μ + 2q`, and let `v` be a real Schwartz ve… |
 | 2 | `New.Exchange.exchange_of_matches` | 94 | Exchange.PlaneDescent.StandardExchange | Let `W₀ = H ⊕ W` with `H` a hyperbolic plane, and let `W` have even rank `rk V' + rk V` (`σ`, `h_even`) and as many negative signs as `V'` and `V` together (`h_signs`). Let `z` for `(W₀, W₀)` and `y` for `(V', W)` be rea… |
-| 2 | `New.Exchange.standardExchangeAt_of_periodIdentity` | 58 | Exchange.TopOfTower.ParabolicThetaPeriods | Let `D` split `X` as `W₁` plus a hyperbolic space, where `W₁` has even rank, and let `D₁` split `W₁` as `W` plus a hyperbolic plane. Let both splittings be adapted. Let `v`, `v'` be Schwartz vectors in the real (Fock) da… |
+| 2 | `New.Exchange.standardExchangeAt_of_periodIdentity` | 59 | Exchange.TopOfTower.ParabolicThetaPeriods | Let `D` split `X` as `W₁` plus a hyperbolic space, where `W₁` has even rank, and let `D₁` split `W₁` as `W` plus a hyperbolic plane. Let both splittings be adapted. Let `v`, `v'` be Schwartz vectors in the real (Fock) da… |
 | 2 | `New.Exchange.exists_normalizedEqualRankPeriod_eq_const` | 47 | Exchange.EqualRankPeriod.NormalizedPeriod | The value of the equal rank ratio. Let `rk W = 2 k + 2 q`, where `q` is the number of negative signs of `W`, and `k ≤ μ` at every infinite place. There are a Schwartz vector (all Fock moments finite) `v` for `(H ⊕ W, H ⊕… |
-| 2 | `New.Exchange.exists_equivariantLift_for_ramifiedThetaDifference` | 24 | Exchange.MatchedFunctions.EquivariantDifference | Let `𝔠` be a split tame character, with character `ν` of the norm-one ideles and finite set `S` of ramified places, and let `υ` be the splitting Hecke character of the Weil data. Let `rk W = rk V' + rk V` be even, `v`, `… |
+| 2 | `New.Exchange.exists_equivariantLift_for_ramifiedThetaDifference` | 21 | Exchange.MatchedFunctions.EquivariantDifference | Let `𝔠` be a split tame character, with character `ν` of the norm-one ideles and finite set `S` of ramified places, and let `υ` be the splitting Hecke character of the Weil data. Let `rk W = rk V' + rk V` be even, `v`, `… |
 | 1 | `New.Data.span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer` | 177 | LowerBound.AuxiliaryFormSpanning | The normalized first-path scalar is nonzero, is one at the trivial twist, and has the prescribed modulus. Its auxiliary forms span the target space. The former `exists_span_isAuxiliaryForm_eq_top` bundled the scalar and … |
 | 2 | `New.Data.span_short_lifts_eq_top` | 175 | LowerBound.AuxiliaryForms.SpanningForms | Short forms with integral lifts span the forms of principal level, for the given period transfer factors. |
 | 1 | `New.Data.exists_transfersPeriods_first_last` | 140 | LowerBound.AuxiliaryForms.DiagonalTurns | There are numbers `c ϑ ≠ 0` whose absolute value is the product over `i, j < m` of `turnRatio i j ϑ`, up to a constant and a power of `Nm Q`, with `Q` the modulus of the twist `ϑ`, such that path data `Ψ'` on the first p… |
@@ -543,7 +543,7 @@
 | 1 | `New.Data.isBranchingPairing_lastPathBranching` | 16 | LowerBound.AuxiliaryForms.LastPathData | The matrix `lastPathBranching` is a branching pairing for the weights and parameters at the nodes `(true, m, m)` and `(false, m, m)`. |
 | 1 | `New.LValueData.inner_pairLift_self_eq_L` | 16 | ThetaLift.PairLifts.CharacterLiftNorm | The squared norm of the lift `X.pairLift`. Here `X` consists of chosen and twist places, row lengths, and a character `μ = X.u1Char` of `U(1)(𝔸)` of weight `-(X.rowLength τ + k)` at each infinite place `τ`, whose tame pa… |
 | 1 | `New.Rows.modKernelScale_spec` | 16 | ThetaLift.Kernels.DefiniteKernelSize | The scale `c = modKernelScale L N D d` is nonzero and satisfies both estimates of `IsModKernelScale` for the theta kernel `modKernelStdSpace` on the standard spaces `I_L`, `I_N` over `D.E`, built from a function `Ψ` on m… |
-| 1 | `New.TwistedLattice.covolume_add_index_nonneg_of_signedIndexAtLe` | 15 | ProductFormula.ProductFormula | A signed local index bound contributes twice its logarithmic sum to the covolume inequality. Only finite sets of primes containing `S` enter this sum. |
+| 1 | `New.TwistedLattice.covolume_add_index_nonneg_of_signedIndexAtLe` | 16 | ProductFormula.ProductFormula | A signed local index bound contributes twice its logarithmic sum to the covolume inequality. Only finite sets of primes containing `S` enter this sum. |
 | 1 | `New.Data.triangleFirstLiftRallis_spec` | 13 | LowerBound.ChainDeterminants.FirstTriangleLift | Injectivity and inner product formula for `a = triangleFirstLift z ϑ i`, which copies a form from the corner `(0, 0)` of the triangle `z` to `(i, 0)` and lifts it to `(i, 1)`. Here `i < D.m`, the number of lifts of the d… |
 | 1 | `New.Data.exists_firstPathPeriodTransfer` | 11 | LowerBound.AuxiliaryForms.SpanningForms | The analytic period transfer provides the factors and the proportionality at the restriction point. |
 | 2 | `New.Data.isProportional_lastPathPeriod` | 10 | LowerBound.AuxiliaryForms.LastPathPeriods | The last-path period factors through the finite pairing sum with the explicit real coefficient. |
@@ -584,14 +584,15 @@
 
 頂点の直下のうち、支配する宣言が 10 未満のもの：1 個（計 2 宣言）。
 
-### シーソー恒等式：`New.Data.seesaw_identity`（481）
+### シーソー恒等式：`New.Data.seesaw_identity`（482）
 
 | 段 | 宣言 | 支配 | モジュール | 主張（docstring の先頭） |
 |---:|---|---:|---|---|
 | 1 | `New.Data.gluedVacuumScale_seesawDatum_spec` | 172 | UpperBound.Seesaw.AdmissibleChainData | The tensor `φ_ξ = seesawDatum ϑ cuts` of data for the upper chain is a combination of translated vacuum data, with bounds. There is one number `C` as follows for every tame character `ϑ`. Let `ϑ.Q` be its modulus, a fini… |
 | 2 | `New.Data.gluedVacuumScale_spec` | 163 | UpperBound.Seesaw.AdmissibleChainData | The chain of spaces `Y j = D.spaceY j` ends at `j = D.m = 2 D.ϱ + 2`. Let `C = D.gluedVacuumScale`, the product of the pairwise evaluation scales divided by the two edge vacuum scales at each pair. Let `ϑ` be a tame char… |
-| 1 | `New.Data.lowerChainCutScale_spec` | 101 | UpperBound.Seesaw.SeesawIdentity | The outer integrals of the seesaw, one at a time. Let `t` be a linear form on the values of forms on `X_0`, `g` an archimedean point of `U(Y_0)`, `k ≤ 2 ϱ + 1`, `Y` a grading of `Y_{k+1}` with a string of `s = 2 ϱ + 1 - … |
+| 1 | `New.Data.lowerChainCutScale_spec` | 102 | UpperBound.Seesaw.SeesawIdentity | The outer integrals of the seesaw, one at a time. Let `t` be a linear form on the values of forms on `X_0`, `g` an archimedean point of `U(Y_0)`, `k ≤ 2 ϱ + 1`, `Y` a grading of `Y_{k+1}` with a string of `s = 2 ϱ + 1 - … |
 | 2 | `New.Data.hasLatticeBounds_of_unfoldStage_ne_zero` | 70 | UpperBound.Seesaw.UnfoldingStages | **Support**. Let `j = k + 1 ≤ 2 ϱ + 1`, so that `D.gradingY j` presents the hermitian space `Y_j` as a definite part `X_j` of grade zero plus a string of `2 ϱ + 1 - j` graded basis vectors. Let `𝒲_j` be the function `unf… |
+| 2 | `New.Data.integral_mul_liftY_poincareAt` | 10 | UpperBound.Seesaw.SeesawIdentity | Let `ϑ` be a tame character, `t` a linear form on the values of forms on `X_0`, `g` an archimedean point of `U(Y_0)` and `𝒫 φ = D.poincareAt g t φ` the Poincaré series of `φ` on `Y_0`. Let `Y` be a grading of `Y_1` with … |
 | 1 | `New.Data.exists_unfoldStage_eq_algFormCoeff` | 24 | UpperBound.Seesaw.UnfoldingStageEvaluation | Let `R` be data for the two lifts `Y_{2i} → Y_{2i+1} → Y_{2i+2}`, the last space with a grading `Y` of definite part `X`. Suppose that `D.doubleLiftEvalY i`, the linear map that turns finite data for the spaces `Y_k` int… |
 | 2 | `New.Data.exists_unfoldStage_eq_algFormCoeff_of_sourceFn` | 22 | UpperBound.Seesaw.UnfoldingStageEvaluation | A double unfolding step. Let `R` be data for the two lifts `Y_{2i} → Y_{2i+1} → Y_{2i+2}`, the last space with a grading `Y` of definite part `X`. Suppose that `D.doubleLiftEvalY i`, the linear map that turns finite data… |
 | 1 | `New.Data.isInvariant_seesawDatum` | 12 | UpperBound.Seesaw.AdmissibleChainData | The tensor `φ_ξ = seesawDatum ϑ cuts` for the chain `X_0 → ⋯ → X_m`, with `m = 2 ϱ + 2`, is jointly invariant for `ϑ` (`IsInvariant`): it is fixed by every tuple `b` with `b j` in the level `D.levelX j` of `X_j` and `b m… |

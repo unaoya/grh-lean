@@ -99,7 +99,7 @@
 | `rowSizeSum` | YoungDiagram.RowSize:91 | The sum of `s_∞ = D.jetSize` over the lengths of the first `n_j = D.n j` rows, at all infinite places `τ`, of the Young diagrams of the weight of the lift from `X_j` to `X_{j+1}`. |
 | `columnsY` | YoungDiagram.WeightColumns:51 | The number of columns of height `h` at `τ` of the weight on `Y_m`, for `h < n_m - 1` (see `weightY_eq`): the kept columns of height `h`, and the columns of height `h + 1` of the weight on `X_m` that are not kept. |
 
-### 2. 図形に依存する宣言（推移的）：388（New 388、New 全体 11747 の 3%）
+### 2. 図形に依存する宣言（推移的）：388（New 388、New 全体 11768 の 3%）
 
 | フォルダ（New） | 図形に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
@@ -159,8 +159,8 @@
 | `AutomorphicForm.SourceForms` | 54 |
 | `LowerBound.ComparisonOperators` | 46 |
 | `ThetaLift.UpperRow` | 43 |
-| `ElementaryDivisors.General` | 37 |
 | `GoodTwists.AuxiliaryHecke` | 35 |
+| `LinearAlgebra.LeviSchur` | 34 |
 | `LowerBound.ComparisonGeometry` | 34 |
 | `GoodTwists.LiftRepresentations` | 28 |
 | `LowerBound.FalseLifts` | 24 |
@@ -174,5 +174,5 @@
 | `ThetaLift.LowerRow` | 16 |
 | `JetEstimates.Divisibility` | 15 |
 
-よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（1803）、`SchurOrthogonality`（193）、`GramMatrix`（141）、`SchurMatrix`（125）、`WeightRepresentation`（48）、`WeylKernel`（48）、`SchurNorm`（19）、`TensorModel`（17）、`Polarisation`（4）
+よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（1803）、`SchurOrthogonality`（193）、`GramMatrix`（141）、`SchurMatrix`（125）、`WeightRepresentation`（49）、`WeylKernel`（48）、`SchurNorm`（19）、`TensorModel`（17）、`Polarisation`（4）
 

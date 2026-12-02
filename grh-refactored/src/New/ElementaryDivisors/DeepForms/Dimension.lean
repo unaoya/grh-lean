@@ -1,6 +1,7 @@
 module
 
 public import Lib.General.Algebra.MultivariatePolynomials
+public import New.NumberTheory.Polynomials.HomogeneousExponentPacking
 public import New.ElementaryDivisors.Setting.TwistingData
 public import New.ElementaryDivisors.Setting.MeanDepthBound
 public import New.NumberTheory.Polynomials.MonomialDeterminants

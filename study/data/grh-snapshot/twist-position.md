@@ -79,7 +79,7 @@
 | `Corner.IsTurn` | LowerBound.AuxiliaryForms.TurnedPathData:86 | inductive | 35 | The conditions under which the corner is a turn of a path whose other edges are `w`, for the twist `ϑ`. |
 | `tuplesOn` | LowerBound.GridPaths.PathData:566 | def | 32 | The tuples of matrices, one for each edge in `w`, extended by zero to the other pairs. |
 
-### 4. ひねりに依存する宣言（推移的）：1073（New 1073、New 全体 11747 の 9%）
+### 4. ひねりに依存する宣言（推移的）：1073（New 1073、New 全体 11768 の 9%）
 
 | フォルダ | フォルダの宣言 | うち依存する | 割合（%） |
 |---|---:|---:|---:|
@@ -94,7 +94,7 @@
 | `ThetaLift.PairLifts` | 162 | 50 | 31 |
 | `LowerBound.ComparisonGeometry` | 186 | 46 | 25 |
 | `LowerBound.CarrierForms` | 64 | 41 | 64 |
-| `NumberTheory.Fields` | 696 | 36 | 5 |
+| `NumberTheory.Fields` | 697 | 36 | 5 |
 | `ThetaLift.SingleLifts` | 47 | 36 | 77 |
 | `LowerBound.Chain` | 31 | 28 | 90 |
 | `UpperBound.Divisibility` | 79 | 22 | 28 |
@@ -105,17 +105,17 @@
 | `ThetaLift.EdgePairs` | 262 | 0 | 0 |
 | `JetEstimates.Divisibility` | 80 | 0 | 0 |
 | `ThetaFunction.SpaceTheta` | 79 | 0 | 0 |
-| `ElementaryDivisors.Averaging` | 58 | 0 | 0 |
-| `PoincareMap.RemainingTerms` | 667 | 0 | 0 |
+| `ElementaryDivisors.Averaging` | 57 | 0 | 0 |
+| `PoincareMap.RemainingTerms` | 669 | 0 | 0 |
 | `GoodTwists.Denominators` | 110 | 0 | 0 |
 | `GoodTwists.AuxiliaryHecke` | 138 | 0 | 0 |
 | `NumberTheory.Size` | 132 | 0 | 0 |
-| `Exchange.MatchedFunctions` | 82 | 0 | 0 |
+| `Exchange.MatchedFunctions` | 84 | 0 | 0 |
 | `BesselPoincare.FrameMass` | 21 | 0 | 0 |
 | `ProductFormula.TwistedLattice` | 39 | 0 | 0 |
 | `ThetaLift.DescentPair` | 183 | 0 | 0 |
 | `ThetaLift.Chains` | 85 | 0 | 0 |
-| `ElementaryDivisors.General` | 190 | 0 | 0 |
+| `LinearAlgebra.LeviSchur` | 85 | 0 | 0 |
 | `GoodTwists.Selmer` | 463 | 0 | 0 |
 | `PoincareMap.MainTerm` | 255 | 0 | 0 |
 | `YoungDiagram.WeightParameters` | 32 | 0 | 0 |
@@ -128,12 +128,12 @@
 | `PoincareMap.RealPlace` | 425 | 0 | 0 |
 | `AutomorphicForm.Spaces` | 88 | 0 | 0 |
 | `JetEstimates.Sharpness` | 78 | 0 | 0 |
-| `Exchange.TopOfTower` | 135 | 0 | 0 |
+| `Exchange.TopOfTower` | 136 | 0 | 0 |
 | `ElementaryDivisors.DeepForms` | 42 | 0 | 0 |
 | `PoincareMap.Terms` | 492 | 0 | 0 |
 | `LinearAlgebra.HilbertSchmidt` | 25 | 0 | 0 |
 | `PoincareMap.Series` | 130 | 0 | 0 |
-| `GoodTwists.Ribet` | 151 | 0 | 0 |
+| `GoodTwists.Ribet` | 157 | 0 | 0 |
 | `ThetaFunction.CurveTheta` | 104 | 0 | 0 |
 | `GoodTwists.PrimeTriangles` | 146 | 0 | 0 |
 | `ProductFormula.Colength` | 20 | 0 | 0 |
@@ -144,12 +144,12 @@
 | `AutomorphicForm.SourceForms` | 87 | 0 | 0 |
 | `NumberTheory.Zeros` | 38 | 0 | 0 |
 | `Setting.Magnitudes` | 94 | 0 | 0 |
-| `ElementaryDivisors.Setting` | 65 | 0 | 0 |
-| `AutomorphicForm.FormSpaces` | 75 | 0 | 0 |
+| `ElementaryDivisors.Setting` | 63 | 0 | 0 |
+| `AutomorphicForm.FormSpaces` | 76 | 0 | 0 |
 | `YoungDiagram.LiftIndicesAndLabels` | 39 | 0 | 0 |
 | `DiscreteSeries.StationaryPeriod` | 36 | 0 | 0 |
 | `ThetaFunction.TightFrames` | 66 | 0 | 0 |
-| `ElementaryDivisors.BoundedDefect` | 32 | 0 | 0 |
+| `ElementaryDivisors.BoundedDefect` | 24 | 0 | 0 |
 | `ThetaLift.Kernels` | 37 | 0 | 0 |
 | `Exchange.DefiniteSpace` | 60 | 0 | 0 |
 | `ThetaFunction.Bridge` | 36 | 0 | 0 |
@@ -159,19 +159,22 @@
 | `Setting.AdmissibleData` | 84 | 0 | 0 |
 | `Exchange.Squares` | 94 | 0 | 0 |
 | `DiscreteSeries.Positions` | 106 | 0 | 0 |
-| `ThetaFunction.General` | 65 | 0 | 0 |
+| `ThetaFunction.General` | 64 | 0 | 0 |
 | `LowerBound.FalseLifts` | 154 | 0 | 0 |
 | `YoungDiagram.InsertBlock` | 41 | 0 | 0 |
+| `NumberTheory.Polynomials` | 32 | 0 | 0 |
 | `DiscreteSeries.LaplaceMethod` | 22 | 0 | 0 |
 | `ThetaFunction.LeastValuation` | 61 | 0 | 0 |
-| `ElementaryDivisors.Pieri` | 87 | 0 | 0 |
-| `AutomorphicForm.General` | 70 | 0 | 0 |
+| `ElementaryDivisors.Pieri` | 86 | 0 | 0 |
+| `AutomorphicForm.General` | 75 | 0 | 0 |
 | `BesselPoincare.LevelAndVolume` | 26 | 0 | 0 |
 | `YoungDiagram.GridNodes` | 27 | 0 | 0 |
 | `DiscreteSeries.Minors` | 83 | 0 | 0 |
+| `ElementaryDivisors.General` | 50 | 0 | 0 |
 | `Setting.FieldsAndPlaces` | 28 | 0 | 0 |
 | `ThetaFunction.ThetaProducts` | 45 | 0 | 0 |
 | `ElementaryDivisors.Pairing` | 28 | 0 | 0 |
+| `LinearAlgebra.InterlacingGeometry` | 29 | 0 | 0 |
 | `ThetaFunction.JetScale` | 26 | 0 | 0 |
 
 ### 5. 主な部品とひねり

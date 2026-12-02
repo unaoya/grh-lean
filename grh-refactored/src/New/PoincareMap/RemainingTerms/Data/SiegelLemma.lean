@@ -717,6 +717,19 @@ lemma exists_inv_sublatticeDiscriminant_pow_le_prod (u : Gf E κ) {T : Submodule
   obtain ⟨X, h_ker, hX, h_siegel⟩ := siegel_lemma u hs
   exact ⟨X, h_ker, hX, inv_sublatticeDiscriminant_pow_le_prod_of_frame u hs hX h_siegel⟩
 
+/-- If each target point has a preimage whose weight is at least its weight, the sum of the
+target weights is at most that of the source weights. -/
+theorem _root_.New.tsum_le_of_exists_preimage_weight_ge {α β : Type*}
+    (p : α → β) (w : β → ℝ≥0∞) (v : α → ℝ≥0∞)
+    (h : ∀ y, ∃ x, p x = y ∧ w y ≤ v x) :
+    ∑' y, w y ≤ ∑' x, v x := by
+  calc
+    _ ≤ ∑' y, ∑' x : p ⁻¹' {y}, v x := by
+      refine ENNReal.tsum_le_tsum fun y ↦ ?_
+      obtain ⟨x, hx, hw⟩ := h y
+      exact hw.trans (ENNReal.le_tsum (f := fun x : p ⁻¹' {y} ↦ v x) ⟨x, hx⟩)
+    _ = _ := ENNReal.tsum_fiberwise v p
+
 /-- The height zeta function of the subspaces of codimension `s` converges at `k + 1`, `k = #κ`.
 Then `∑ (d T)⁻¹ ^ (k + 1) ≤ (200 f k rd) ^ (f (k + 1) s)`, the sum over all subspaces `T` of `E^κ`
 of codimension `s`. Here `rd` is the root discriminant of `E` and `f = numInfPlaces E` the number of
@@ -758,16 +771,21 @@ lemma tsum_sublatticeDiscriminant_inv_le (u : Gf E κ) (s : ℕ) :
         (sublatticeDiscriminant u.val.val_inv T.val ^ (card κ + 1))⁻¹ ≤ ∏ i, wt (X i) := by
     obtain ⟨X, h_ker, hX, h_le⟩ := exists_inv_sublatticeDiscriminant_pow_le_prod u T.property
     exact ⟨fun i ↦ ⟨X i, hX i⟩, h_ker, h_le⟩
-  choose tuple h_ker h_le using h_term
-  -- A subspace is recovered from its tuple as the orthogonal.
-  have h_inj : Function.Injective tuple := fun T T' h_eq ↦
-    Subtype.ext (by rw [← h_ker T, ← h_ker T', h_eq])
+  let kerOf (X : Fin s → L) : Submodule E (κ → E) := (of fun i ↦ (X i).val)ᵀᴴ.mulVecLin.ker
+  let tuples := {X : Fin s → L // finrank E (kerOf X) + s = card κ}
+  let weight (X : Fin s → L) : ℝ≥0∞ := ∏ i, ENNReal.ofReal (wt (X i))
   calc
-    _ ≤ ∑' T, ∏ i, ENNReal.ofReal (wt (tuple T i)) := by
-      gcongr with T
-      grw [← ofReal_prod_of_nonneg fun i _ ↦ h_wt _, h_le]
-    _ ≤ ∑' X : Fin s → L, ∏ i, ENNReal.ofReal (wt (X i)) :=
-      tsum_comp_le_tsum_of_injective h_inj fun X : Fin s → L ↦ ∏ i, ENNReal.ofReal (wt (X i))
+    _ ≤ ∑' X : tuples, weight X.val := by
+      refine New.tsum_le_of_exists_preimage_weight_ge
+        (fun X : tuples ↦ ⟨kerOf X.val, X.prop⟩) _ (fun X ↦ weight X.val) ?_
+      intro T
+      obtain ⟨X, h_ker, h_le⟩ := h_term T
+      have h_ker_eq : kerOf X = T.val := h_ker
+      refine ⟨⟨X, h_ker_eq.symm ▸ T.prop⟩, Subtype.ext h_ker_eq, ?_⟩
+      exact (ENNReal.ofReal_le_ofReal h_le).trans_eq
+        (ofReal_prod_of_nonneg fun i _ ↦ h_wt (X i))
+    _ ≤ ∑' X : Fin s → L, weight X :=
+      tsum_comp_le_tsum_of_injective Subtype.val_injective weight
     _ ≤ ∏ _ : Fin s, ∑' x, ENNReal.ofReal (wt x) :=
       tsum_prod_le_prod_tsum fun x : L ↦ ENNReal.ofReal (wt x)
     _ ≤ _ := by grw [h_sum, Fin.prod_const, ← ofReal_pow (by positivity), ← pow_mul]

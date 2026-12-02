@@ -470,28 +470,20 @@ lemma New.Exchange.IsEquivariantLift.apply_eq_zero_of_centreCoeff_eq_zero
         D.centreCoeff T (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL)) (1, g) =
           0) :
     𝒟 Ψ = 0 := by
-  -- Apply `IntegralFrame.match_mem_of_isPrimitiveMatrix_vanishing` to `M ⊓ ker 𝒟`. Its functionals
-  -- are the coefficients: `Λ T x` agrees on `M` with the `T`-th coefficient of `𝒟` at `x`, and a
-  -- shear along the frame at `x` multiplies it by a value of the additive character.
-  choose Λ hΛ using h_lift.exists_linear_centreCoeff D
+  -- Apply `IntegralFrame.match_mem_of_isPrimitiveMatrix_vanishing` to `M ⊓ ker 𝒟`.
+  -- Each functional on the full function space is an extension of the coefficient on `M`
+  -- at the index and point where it is used.
   let Ψ₀ : Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ :=
     stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL
   let τ (T : Matrix b b E) : Matrix b b (LocProd 𝔠.ramifiedPlaces) :=
     ((invDifferentIdele E)⁻¹.val • T.map toAdele).map (componentsAt 𝔠)
-  have hΛ_eq (T : Matrix b b E) (x : G E r) {f : Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ}
-    (hf : f ∈ M) :
-      Λ T x f = D.centreCoeff T (𝒟 f) x := (hΛ T x f hf).1
-  have hΛ_shear (T : Matrix b b E) (x : G E r) (w : Matrix b b (LocProd 𝔠.ramifiedPlaces)) :
-      let Ψ' (y : Matrix m b (LocProd 𝔠.ramifiedPlaces)) : ℂ :=
-        Ψ₀ (y + (x⁻¹.adeleMatrix * D.kAdelic).map
-        (componentsAt 𝔠) * w * ((D.lCoord * x.adeleMatrix).map (componentsAt 𝔠) * y))
-      Ψ' ∈ M ∧ Λ T x Ψ' = 𝔠.readsAt.ψ (τ T * w).trace • Λ T x Ψ₀ := (hΛ T x _ h_frame).2 w
   refine ((adaptedFrame 𝔠.readsAt D.symm).match_mem_of_isPrimitiveMatrix_vanishing
     h_lift.comp_mul_mem_ker (fun _ hf ↦ h_lift.le_schwartzBruhat hf.1) hΨ hΦΨ
     𝔠.readsAt.hasIntegralConductor_psi (M := M) (fun w ↦ ?_) (fun f hf h_kill ↦ ⟨hf, ?_⟩)).2
   · -- The shears of the standard datum lie in `M`. The frame of `D.symm` is that of `D` with its
     -- two isotropic parts exchanged.
-    simpa [Ψ₀] using! (hΛ_shear 0 1 w).1
+    obtain ⟨Λ, hΛ⟩ := h_lift.exists_linear_centreCoeff D 0 1
+    simpa [Ψ₀] using! ((hΛ Ψ₀ h_frame).2 w).1
   -- By weak approximation it suffices that `𝒟 f` vanishes at `(1, g)`, `g` trivial at
   -- `𝔠.ramifiedPlaces`, and for that, that its coefficients vanish there.
   obtain ⟨h_cont, h_left⟩ := h_lift.isAutFunction hf
@@ -503,7 +495,8 @@ lemma New.Exchange.IsEquivariantLift.apply_eq_zero_of_centreCoeff_eq_zero
     (fun T h_per ↦ ?_) 0
   -- Hermitian matrices are periods of `D.radicalCentre`, so only skew-hermitian `T` are to be
   -- tested.
-  have hT : Tᴴ + T = 0 := by
+  have hT : Tᴴ = -T := by
+    apply eq_neg_of_add_eq_zero_left
     refine isDualFamily_ratMatrices.eq_zero_of_forall_eq_one _ fun Z ↦ ?_
     have h_period (x : Matrix b b (𝔸 E)) : D.radicalCentre (x + (Zᴴ + Z)) = D.radicalCentre x :=
       ext_adeleMatrix (by simp [add_sub_add_comm])
@@ -513,12 +506,13 @@ lemma New.Exchange.IsEquivariantLift.apply_eq_zero_of_centreCoeff_eq_zero
       ← stdAddChar_inv_two_mul_add_star (trace _), ← trace_conjTranspose, add_comm,
         Z.trace_mul_comm,
       Zᴴ.trace_mul_comm] using h_one
-  refine (hΛ_eq T _ hf).symm.trans (h_kill (τ T) _ (fun w ↦ ?_) fun hP ↦ ?_)
+  obtain ⟨Λ, hΛ⟩ := h_lift.exists_linear_centreCoeff D T (1, g)
+  refine (hΛ f hf).1.symm.trans (h_kill (τ T) Λ (fun w ↦ ?_) fun hP ↦ ?_)
   · -- `(1, g)` is `1` at `𝔠.ramifiedPlaces`, so the frame there is that of `D`.
     have h_components (x : G E r) :
         (adeleMatrix x).map (componentsAt 𝔠) = (atPlaces 𝔠.ramifiedPlaces x.2).val := rfl
-    simpa [Ψ₀, atPlaces_eq_one_of_mem_trivialOn hg, h_components] using! (hΛ_shear T (1, g) w).2
-  · exact (hΛ_eq T _ h_frame).trans (h_coeff T (eq_neg_of_add_eq_zero_left hT) hP g hg)
+    simpa [Ψ₀, atPlaces_eq_one_of_mem_trivialOn hg, h_components] using! ((hΛ Ψ₀ h_frame).2 w).2
+  · exact (hΛ Ψ₀ h_frame).1.trans (h_coeff T hT hP g hg)
 
 /-- Let `S` be the set of finite places outside `𝔠.ramifiedPlaces` and its conjugate and let `e` be
 the idempotent adele `idemAdele S.conjClosure`, which is `1` on `S` and `0` elsewhere. If `P` is
@@ -718,6 +712,19 @@ lemma New.Exchange.IsEquivariantLift.partialMean_lineShear
   rw [h_mean, ← partialMean_lineShift_symm_mul hD (h_lift.isAutFunction hΨ) (e • N) (ν⁻¹ * x),
     mul_inv_cancel_left]
 
+omit H in
+/-- If an adelic unitary point fixes the isotropic frame multiplied by `e`, right multiplication
+by that point fixes the dual coordinates multiplied by the conjugate `star e`. -/
+lemma New.Space.Splitting.star_smul_lCoord_eq_of_mem_frameStabilizer
+    (D : X.Splitting W₁ b) {e : 𝔸 E} {g : G E r} (hg : g ∈ D.frameStabilizer e) :
+    star e • D.lCoord = star e • (D.lCoord * g.adeleMatrix) := by
+  have h_conj : (g.adeleMatrix * e • D.kAdelic)ᴴ * (stdForm E r * g.adeleMatrix) =
+      (e • D.kAdelic)ᴴ * (stdForm E r * g.adeleMatrix) := by
+    rw [mem_frameStabilizer.1 hg]
+  rw [conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc g.adeleMatrixᴴ,
+    conjTranspose_adeleMatrix_mul_stdForm_mul_adeleMatrix] at h_conj
+  simpa only [conjTranspose_smul, Matrix.smul_mul, ← Matrix.mul_assoc, lCoord] using h_conj
+
 /-- Invariance under shears. Let `𝒟` be an equivariant lift on `M` and `f = 𝒟 Ψ₀`, where `Ψ₀ ∈ M` is
 the standard datum of the adapted splitting `D` (frame orthonormal at infinity and integral at the
 finite places): `y ↦ χ⁻¹(det (dualL y))` on integral `y` with unit determinant, 0 elsewhere, for the
@@ -748,15 +755,8 @@ lemma New.Exchange.IsEquivariantLift.shearInvariant_stdColDatum
   -- At `𝔠.ramifiedPlaces`, neither `g` nor `ν` changes the coordinates that the datum reads.
   let e : 𝔸 E := idemAdele S.conjClosure
   have lCoord_g : (1 - e) • D.lCoord = (1 - e) • (D.lCoord * g.adeleMatrix) := by
-    -- conjugate-transpose `g * (1 - e) • k = (1 - e) • k` and use that `g` is unitary
-    have h_conj : (g.adeleMatrix * (1 - e) • D.kAdelic)ᴴ * (stdForm E r * g.adeleMatrix) =
-        ((1 - e) • D.kAdelic)ᴴ * (stdForm E r * g.adeleMatrix) := by
-      rw [mem_frameStabilizer.1 hg]
-    rw [conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc g.adeleMatrixᴴ,
-      conjTranspose_adeleMatrix_mul_stdForm_mul_adeleMatrix] at h_conj
-    simpa only [e, conjTranspose_smul, star_sub, star_one, star_idemAdele_conjClosure,
-      Matrix.smul_mul,
-      ← Matrix.mul_assoc, lCoord] using h_conj
+    simpa only [e, star_sub, star_one, star_idemAdele_conjClosure] using
+      D.star_smul_lCoord_eq_of_mem_frameStabilizer hg
   have h_coord : D.lCoord = (removePlanes b W).lCoord * A.iCoord := lCoord_eq_lCoord_mul_iCoord hA
   have L'_eq :
       (adaptedFrame 𝔠.readsAt D).dualL = (D.lCoord * (ν * g).adeleMatrix).map (componentsAt 𝔠) := by

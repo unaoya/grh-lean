@@ -1,7 +1,7 @@
 module
 
 public import New.ElementaryDivisors.Factorization.EdgeConditions
-public import New.ElementaryDivisors.General.BlockMatrices
+public import New.LinearAlgebra.BlockMatrices
 
 /-!
 # The near inverse of the pairing on edges

@@ -57,12 +57,19 @@ namespace New.Data
 
 variable {P : Parameters} (D : Data P)
 
-/-- For s in 𝖦, the linear map from forms of parameter ς and level M on Y₀ to the image of the good
-idempotent e₀. It is the translation by s, followed by |𝖦| times the action of e₀. -/
+/-- The map `|𝖦| · e₀ ∘ ρ(s)` sends a form of principal level on `Y₀` to the image of
+the idempotent `e₀`. Here `ρ` is the principal-level action of the chosen finite group `𝖦`. -/
 abbrev goodProjTranslate (s : D.chosenGL) :
     ↥(D.PrincipalForm (D.spaceY 0)) →ₗ[ℂ]
       LinearMap.range ((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀) :=
   (Nat.card D.chosenGL : ℂ) •
     ((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀).rangeRestrict ∘ₗ D.principalRep (D.spaceY 0) s
+
+/-- The underlying principal-level form after translation and projection. -/
+lemma coe_goodProjTranslate_apply (s : D.chosenGL)
+    (z : D.PrincipalForm (D.spaceY 0)) :
+    (D.goodProjTranslate s z).val = (Nat.card D.chosenGL : ℂ) •
+      ((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀) (D.principalRep (D.spaceY 0) s z) :=
+  rfl
 
 end New.Data

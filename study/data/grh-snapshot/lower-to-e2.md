@@ -2,7 +2,7 @@
 
 根（上界の不等式）：`integral_forms_long_of_signedIndexAtLe`。目標（箱）：`CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（ThetaLift.PairLifts.PairLiftConjugateNorm:277）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 6177。そのうち**橋**（根から目標への道の上）5（行数 325）。目標に届く根：`integral_forms_long_of_signedIndexAtLe`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 6189。そのうち**橋**（根から目標への道の上）5（行数 325）。目標に届く根：`integral_forms_long_of_signedIndexAtLe`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -33,9 +33,9 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `LowerBound.RegularFamily` | 19 | 3595 | integral_forms_long_of_signedIndexAtLe |
-| `LowerBound.AuxiliaryFormSpanning` | 8 | 2515 | integral_forms_long_of_signedIndexAtLe |
-| `LowerBound.ComparisonOperators` | 11 | 2061 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.RegularFamily` | 19 | 3601 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.AuxiliaryFormSpanning` | 8 | 2516 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.ComparisonOperators` | 11 | 2065 | integral_forms_long_of_signedIndexAtLe |
 | `LowerBound.HeckeValues` | 12 | 1648 | integral_forms_long_of_signedIndexAtLe |
 | `LowerBound.AuxiliaryForms` | 3 | 1482 | integral_forms_long_of_signedIndexAtLe |
 | `LowerBound.ChainDeterminantHeight` | 2 | 1463 | integral_forms_long_of_signedIndexAtLe |
@@ -64,7 +64,7 @@ flowchart TD
 | `NumberTheory.PrimeSums` | 2 | 62 | integral_forms_long_of_signedIndexAtLe |
 | `YoungDiagram.WeightParameters` | 1 | 58 | integral_forms_long_of_signedIndexAtLe |
 | `Setting.RegularFamilyBudget` | 1 | 58 | integral_forms_long_of_signedIndexAtLe |
-| `ProductFormula.ProductFormula` | 2 | 47 | integral_forms_long_of_signedIndexAtLe |
+| `ProductFormula.ProductFormula` | 2 | 48 | integral_forms_long_of_signedIndexAtLe |
 | `ThetaLift.DescentPair` | 8 | 42 | integral_forms_long_of_signedIndexAtLe |
 | `Setting.FieldsAndPlaces` | 1 | 23 | integral_forms_long_of_signedIndexAtLe |
 | `ProductFormula.TwistedLattice` | 3 | 22 | integral_forms_long_of_signedIndexAtLe |

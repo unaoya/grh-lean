@@ -136,6 +136,66 @@ lemma norm_pow_mul_det_gram_le_of_complex_matrix {n n' : ℕ} {y : Fin n → V}
 
 end
 
+/-- Use the signed index at a place and its conjugate to bound the scaled Gram determinant.
+Both integral families are evaluated at the same allowed twist. -/
+private lemma norm_padic_scaled_gram_le_of_signedIndexAtLe
+    {n n' : ℕ} {y : Fin n → V} {z : Fin n' → V}
+    {ι : PrimePadicIso} {ξ : T} (hξ : L.IsAllowed ι.prime ξ) {e : ℝ}
+    (he : L.SignedIndexAtLe ι y e) (he_conj : L.SignedIndexAtLe ι.conj y e) {γ : ℂ}
+    (hz : ∀ i : Fin n', γ • L.lift ξ (z i) ∈ L.lattice ξ ι)
+    (hz_conj : ∀ i : Fin n', γ • L.lift ξ (z i) ∈ L.lattice ξ ι.conj) :
+    ‖ι.iso (((‖γ‖ : ℂ) ^ 2) ^ n' * (gram ℂ (L.lift ξ ∘ Sum.elim y z)).det)‖ ≤
+      exp (2 * (e * log ι.prime)) := by
+  obtain ⟨u, hu_det, hu_mem⟩ := he
+  obtain ⟨u', hu'_det, hu'_mem⟩ := he_conj
+  have h_int (μ : PrimePadicIso) (w : Matrix (Fin n) (Fin n) ℂ)
+      (h_allowed : L.IsAllowed μ.prime ξ)
+      (hw : ∀ i : Fin n, ∑ k : Fin n, w i k • y k ∈ L.integralVectors μ) :
+      ∀ i : Fin n, ∑ k : Fin n, w i k • L.lift ξ (y k) ∈ L.lattice ξ μ := fun i ↦ by
+    simpa using (mem_integralVectors.1 (hw i)) ξ h_allowed
+  exact norm_pow_mul_det_gram_le_of_complex_matrix hξ hu_det hu'_det
+    (h_int ι u hξ hu_mem) (h_int ι.conj u' hξ hu'_mem) hz hz_conj
+
+/-- Bound the Gram determinant at the trivial twist multiplied by `F 1`, using
+the value of `F` at a single allowed twist. The equality of the normalized volumes
+`F ξ * L.volume ξ = F 1 * L.volume 1` lets both local estimates use the same twist.
+This is the local estimate in `covolume_add_index_nonneg_of_signedIndexAtLe`. -/
+lemma norm_padic_mul_det_gram_one_le_of_volume_mul_eq
+    {n n' : ℕ} {y : Fin n → V} {z : Fin n' → V}
+    (h_card : finrank ℂ V = n + n')
+    (ι : PrimePadicIso) (ξ : T) (hξ : L.IsAllowed ι.prime ξ)
+    {F γ : T → ℂ} (hF : F ξ * L.volume ξ = F 1 * L.volume 1)
+    {e a g : ℝ}
+    (he : L.SignedIndexAtLe ι y e) (he_conj : L.SignedIndexAtLe ι.conj y e)
+    (hγ_ne : γ ξ ≠ 0)
+    (hz_int : ∀ i : Fin n', γ ξ • L.lift ξ (z i) ∈ L.lattice ξ ι)
+    (hz_int_conj : ∀ i : Fin n', γ ξ • L.lift ξ (z i) ∈ L.lattice ξ ι.conj)
+    (hF_loc : ‖ι.iso (F ξ)‖ ≤ exp a)
+    (hγ_loc : ‖ι.iso ((‖γ ξ‖ : ℂ) ^ 2)⁻¹‖ ≤ exp g) :
+    ‖ι.iso (F 1 * (gram ℂ (L.lift 1 ∘ Sum.elim y z)).det)‖ ≤
+      exp (2 * e * log ι.prime + n' * g + a) := by
+  let Gram (ζ : T) : ℂ := (gram ℂ (L.lift ζ ∘ Sum.elim y z)).det
+  have h_gram (ζ : T) : Gram ζ = L.volume ζ * (gram ℂ (Sum.elim y z)).det :=
+    det_gram_comp (L.lift ζ) _ (by simpa using h_card)
+  have h_equal : F 1 * Gram 1 = F ξ * Gram ξ := by
+    simpa only [h_gram, mul_assoc] using congrArg (· * (gram ℂ (Sum.elim y z)).det) hF.symm
+  let c : ℂ := (‖γ ξ‖ : ℂ) ^ 2
+  have hc : c ≠ 0 := by simp [c, hγ_ne]
+  have h_cancel : c ^ n' * c⁻¹ ^ n' = 1 := by rw [← mul_pow, mul_inv_cancel₀ hc, one_pow]
+  have h_expanded : F ξ * Gram ξ = (c ^ n' * Gram ξ) * (c⁻¹ ^ n' * F ξ) := by
+    calc _ = (c ^ n' * c⁻¹ ^ n') * (F ξ * Gram ξ) := by rw [h_cancel, one_mul]
+      _ = _ := by ac_rfl
+  have h_scaled := norm_padic_scaled_gram_le_of_signedIndexAtLe hξ he he_conj hz_int hz_int_conj
+  calc ‖ι.iso (F 1 * Gram 1)‖ =
+      ‖ι.iso (c ^ n' * Gram ξ)‖ * (‖ι.iso c⁻¹‖ ^ n' * ‖ι.iso (F ξ)‖) := by
+        simp only [h_equal, h_expanded, map_mul, norm_mul, map_pow, norm_pow]
+    _ ≤ exp (2 * (e * log ι.prime)) * (exp g ^ n' * exp a) := by
+      gcongr
+    _ = _ := by
+      rw [← exp_nat_mul, ← exp_add, ← exp_add]
+      congr 1
+      ring
+
 /-- A signed local index bound contributes twice its logarithmic sum to the covolume inequality.
 Only finite sets of primes containing `S` enter this sum. -/
 theorem covolume_add_index_nonneg_of_signedIndexAtLe {n n' : ℕ} {y : Fin n → V} {z : Fin n' → V}
@@ -166,22 +226,9 @@ theorem covolume_add_index_nonneg_of_signedIndexAtLe {n n' : ℕ} {y : Fin n →
   let Y (ι : PrimePadicIso) := ((‖γ (θ ι)‖ : ℂ) ^ 2)⁻¹ ^ n' *
     (L.volume 1 / L.volume (θ ι))
   have h_local (ι : PrimePadicIso) : ‖ι.iso (X ι)‖ ≤ ((ι.prime : ℕ) : ℝ) ^ (2 * e ι.prime) := by
-    obtain ⟨u, hu_det, hu_mem⟩ := he ι
-    obtain ⟨u', hu'_det, hu'_mem⟩ := he ι.conj
-    have h_int (μ : PrimePadicIso) (w : Matrix (Fin n) (Fin n) ℂ)
-        (h_allowed : L.IsAllowed μ.prime (θ ι))
-        (hw : ∀ i : Fin n, ∑ k : Fin n, w i k • y k ∈ L.integralVectors μ) :
-        ∀ i : Fin n, ∑ k : Fin n, w i k • L.lift (θ ι) (y k) ∈ L.lattice (θ ι) μ :=
-      fun i ↦ by
-        have hξ : ∀ ξ : T, L.IsAllowed μ.prime ξ →
-            L.lift ξ (∑ k : Fin n, w i k • y k) ∈ L.lattice ξ μ :=
-          mem_integralVectors.1 (hw i)
-        simpa using hξ (θ ι) h_allowed
-    have h_bound := norm_pow_mul_det_gram_le_of_complex_matrix (hθ ι) hu_det hu'_det
-      (h_int ι u (hθ ι) hu_mem) (h_int ι.conj u' (hθ ι) hu'_mem)
-      (fun i ↦ hz_int i ι (θ ι) (hθ ι)) (fun i ↦ hz_int i ι.conj (θ ι) (hθ ι))
     rw [rpow_def_of_pos (mod_cast ι.prime.prop.pos), mul_comm (log _), mul_assoc]
-    exact h_bound
+    exact norm_padic_scaled_gram_le_of_signedIndexAtLe (hθ ι) (he ι) (he ι.conj)
+      (fun i ↦ hz_int i ι (θ ι) (hθ ι)) (fun i ↦ hz_int i ι.conj (θ ι) (hθ ι))
   have hY : HeightLe (n' * b_denom + b_volume) Y := (hγ.pow n').mul hZ
   have h_ne : Gram 1 ≠ 0 :=
     det_gram_ne_zero_iff_linearIndependent.2 (h_indep.map_injOn _ (h_inj 1).injOn)

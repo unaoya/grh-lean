@@ -1,7 +1,7 @@
 module
 
 public import New.ElementaryDivisors.Setting.EdgeHeckeOperator
-public import New.ElementaryDivisors.General.BlockMatrices
+public import New.LinearAlgebra.BlockMatrices
 public import New.ElementaryDivisors.Pairing.Edges
 
 /-!

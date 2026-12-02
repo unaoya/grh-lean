@@ -12,7 +12,7 @@ This file studies the theta kernels `New.modKernelStdSpace` of a pair of standar
 `I_L`, `I_N`, whose real datum is determined by a polynomial `Q`. The kernels are evaluated at
 finite points. It bounds their finite-place valuations and the conjugates of homogeneous
 polynomial inputs on polydiscs, using the normalization in
-`New.ThetaLift.Norms.DefiniteKernelScale`.
+`New.ThetaLift.Kernels.DefiniteKernelScale`.
 
 ## Main definitions and results
 

@@ -2,7 +2,7 @@
 
 根（上界の不等式）：`integral_forms_long_of_signedIndexAtLe`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（JetEstimates.Size.GaloisJetBounds:332）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 6192。そのうち**橋**（根から目標への道の上）15（行数 864）。目標に届く根：`integral_forms_long_of_signedIndexAtLe`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 6204。そのうち**橋**（根から目標への道の上）15（行数 864）。目標に届く根：`integral_forms_long_of_signedIndexAtLe`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -58,15 +58,15 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `LowerBound.RegularFamily` | 19 | 3595 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.RegularFamily` | 19 | 3601 | integral_forms_long_of_signedIndexAtLe |
 | `LowerBound.AuxiliaryForms` | 48 | 2371 | integral_forms_long_of_signedIndexAtLe |
-| `LowerBound.ComparisonOperators` | 11 | 2061 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.ComparisonOperators` | 11 | 2065 | integral_forms_long_of_signedIndexAtLe |
 | `LowerBound.ChainDeterminantHeight` | 2 | 1463 | integral_forms_long_of_signedIndexAtLe |
 | `LowerBound.ChainDeterminants` | 2 | 1285 | integral_forms_long_of_signedIndexAtLe |
 | `LowerBound.HeckeValues` | 20 | 1187 | integral_forms_long_of_signedIndexAtLe |
 | `JetEstimates.Sharpness` | 5 | 800 | integral_forms_long_of_signedIndexAtLe |
 | `LowerBound.AuxiliaryFormSpanning` | 7 | 687 | integral_forms_long_of_signedIndexAtLe |
-| `ThetaLift.LowerRow` | 9 | 682 | integral_forms_long_of_signedIndexAtLe |
+| `ThetaLift.LowerRow` | 9 | 683 | integral_forms_long_of_signedIndexAtLe |
 | `LowerBound.LiftDeterminantHeight` | 2 | 657 | integral_forms_long_of_signedIndexAtLe |
 | `ThetaLift.PairLifts` | 37 | 639 | integral_forms_long_of_signedIndexAtLe |
 | `LowerBound.TwistRatios` | 1 | 621 | integral_forms_long_of_signedIndexAtLe |
@@ -97,7 +97,7 @@ flowchart TD
 | `YoungDiagram.WeightParameters` | 1 | 58 | integral_forms_long_of_signedIndexAtLe |
 | `Setting.LiftIndices` | 1 | 51 | integral_forms_long_of_signedIndexAtLe |
 | `ThetaLift.DescentPair` | 22 | 49 | integral_forms_long_of_signedIndexAtLe |
-| `ProductFormula.ProductFormula` | 2 | 47 | integral_forms_long_of_signedIndexAtLe |
+| `ProductFormula.ProductFormula` | 2 | 48 | integral_forms_long_of_signedIndexAtLe |
 | `Setting.FieldsAndPlaces` | 1 | 23 | integral_forms_long_of_signedIndexAtLe |
 | `ProductFormula.TwistedLattice` | 3 | 22 | integral_forms_long_of_signedIndexAtLe |
 | `JetEstimates.Size` | 2 | 21 | integral_forms_long_of_signedIndexAtLe |

@@ -3,6 +3,8 @@ module
 public import New.AutomorphicForm.FormSpaces.PrincipalLevelTrace
 public import New.AutomorphicForm.FormSpaces.GoodFormMultiplicities
 public import New.YoungDiagram.BadTypeCoefficients
+public import New.AutomorphicForm.General.FreeLevelCoordinates
+public import New.LinearAlgebra.CommutingProjections
 
 /-!
 # Positive dimension of the good level
@@ -28,11 +30,12 @@ private lemma finrank_principalForm_spaceW_pos :
   have h_free (x : Gf D.E D.RowIndex) :
       classAut (stdSpace D.E D.RowIndex).embFin.range D.chosenLevel x = ⊥ :=
     D.classAut_eq_bot_of_le_chosenLevel le_rfl D.nat_le_of_hasLogBound x
-  rw [← (Space.algFormEquiv (D.spaceW D.m) h_weight D.chosenLevel).finrank_eq,
-    Space.finrank_levelSpace_formTranslation (stdSpace D.E D.RowIndex)
-      (Exchange.regularParameterColumns D.paramW, Exchange.regularParameterDetExp D.paramW)
-      1 h_free]
-  exact Nat.mul_pos Nat.card_pos (finrank_pos_iff.2 inferInstance)
+  rw [← (Space.algFormEquiv (D.spaceW D.m) h_weight D.chosenLevel).finrank_eq]
+  exact finrank_levelSpace_smoothFormRep_pos
+    (e := (stdSpace D.E D.RowIndex).embFin)
+    (ρ := (stdSpace D.E D.RowIndex).weightRep
+      (Exchange.regularParameterColumns D.paramW) (Exchange.regularParameterDetExp D.paramW))
+    (χ := 1) h_free (finrank_pos_iff.2 inferInstance)
 
 /-- On the definite space the image of the product of the two good idempotents has positive
 dimension. Each complementary idempotent discards at most `b⁻⁸ / 2` of the dimension. -/
@@ -122,32 +125,23 @@ private lemma finrank_goodForm_spaceW_pos :
       fin_cases i <;> simp [first, second]
     rw [← h_factors 0, ← h_factors 1]
     exact (h_raw.map piTensorElem).map ρ.asAlgebraHom
-  have h_compl_comm : Commute (1 - proj 0) (1 - proj 1) :=
-    (Commute.one_right _).sub_right ((Commute.one_left _).sub_left h_comm)
   have h_idem (i : Fin 2) : IsIdempotentElem (proj i) := by
     have h : IsCentralProj (good i) := isCentralProj_sum_tupleIdem
     exact h.isIdempotentElem.map (primeRep i).asAlgebraHom
-  have h_compl_trace : 0 ≤ (LinearMap.trace ℂ W ((1 - proj 0) * (1 - proj 1))).re := by
-    have h : IsIdempotentElem ((1 - proj 0) * (1 - proj 1)) :=
-      IsIdempotentElem.mul_of_commute h_compl_comm (h_idem 0).one_sub (h_idem 1).one_sub
-    rw [(LinearMap.IsIdempotentElem.isProj_range _ h).trace]
-    simp
-  have h_dim_pos : 0 < (finrank ℂ W : ℝ) := Nat.cast_pos.2 D.finrank_principalForm_spaceW_pos
+  have h_loss_dim (i : Fin 2) :
+      (finrank ℂ (1 - proj i).range : ℝ) ≤ ((D.b ^ 8)⁻¹ / 2) * finrank ℂ W := by
+    simpa only [(h_idem i).one_sub.isProj_range.trace, Complex.natCast_re] using h_loss i
   have h_b : 1000 ≤ D.b := D.le_of_hasLogBound
   have h_bsmall : (D.b ^ 8)⁻¹ < 1 := by grw [← h_b]; norm_num
-  have h_expand : proj 0 * proj 1 =
-      1 - (1 - proj 0) - (1 - proj 1) + (1 - proj 0) * (1 - proj 1) := by noncomm_ring
-  have h_positive : 0 < (LinearMap.trace ℂ W (ρ₀.asAlgebraHom D.e₀)).re := by
-    rw [h_good, h_expand]
-    simp only [map_add, map_sub, LinearMap.trace_one, Complex.add_re, Complex.sub_re, Complex.natCast_re]
-    have h' (i : Fin 2) : (finrank ℂ W : ℝ) - (LinearMap.trace ℂ W (proj i)).re ≤
-        ((D.b ^ 8)⁻¹ / 2) * finrank ℂ W := by
-      simpa only [map_sub, LinearMap.trace_one, Complex.sub_re, Complex.natCast_re] using h_loss i
-    nlinarith only [h' 0, h' 1, h_compl_trace, mul_pos (sub_pos.2 h_bsmall) h_dim_pos]
-  have h_projector := LinearMap.IsIdempotentElem.isProj_range _
-    (D.isCentralProj_e₀.isIdempotentElem.map ρ₀.asAlgebraHom)
-  rw [h_projector.trace] at h_positive
-  exact Nat.cast_pos.1 (by simpa only [Complex.natCast_re] using h_positive)
+  have h_total_loss : (D.b ^ 8)⁻¹ / 2 + (D.b ^ 8)⁻¹ / 2 < 1 := by linarith only [h_bsmall]
+  have h_dim : 0 < finrank ℂ W := D.finrank_principalForm_spaceW_pos
+  have h_positive : 0 < finrank ℂ (proj 0 * proj 1).range :=
+    finrank_range_mul_pos_of_commuting_projections proj h_idem h_comm
+      (fun _ ↦ (D.b ^ 8)⁻¹ / 2) h_loss_dim h_total_loss h_dim
+  have h_good_dim : 0 < finrank ℂ (ρ₀.asAlgebraHom D.e₀).range := by
+    rw [h_good]
+    exact h_positive
+  exact h_good_dim
 
 /-- The good target forms have nonzero dimension. The definite-space comparison transfers the
 positive dimension obtained from the two prime projectors. -/

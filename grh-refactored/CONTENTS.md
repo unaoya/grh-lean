@@ -48,6 +48,7 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 - `New/NumberTheory/Fields/LevelPrimePlaces` (107): Places above the level prime
 - `New/NumberTheory/Fields/LevelPrimeCharacters` (99): Points at the level prime and values of lift characters
 - `New/NumberTheory/Fields/AdelicMatrices` (16): Matrices over the finite adeles
+- `New/NumberTheory/Fields/AdelicNorms` (13): The integral component of an adelic extension
 - `New/NumberTheory/Fields/AdelicRepresentatives` (67): Rational representatives for finite adelic congruences
 - `New/NumberTheory/Fields/FrequencySums` (248): Sums over frequencies
 - `New/NumberTheory/Fields/FrobeniusCycleArithmetic` (98): Arithmetic of a cycle of ring maps
@@ -184,7 +185,7 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 - `New/AutomorphicForm/Spaces/GradedLattices` (236): Graded lattice bases and Gram matrices
 - `New/AutomorphicForm/Spaces/GradedLiftSpaces` (163): Hermitian spaces for the lift and its target
 - `New/AutomorphicForm/Spaces/StandardLines` (423): The standard lattice of a graded space, line by line
-- `New/AutomorphicForm/Spaces/LiftTowerGrading` (96): Grading of the spaces in the lift tower
+- `New/AutomorphicForm/Spaces/LiftTowerGrading` (95): Grading of the spaces in the lift tower
 - `New/AutomorphicForm/Spaces/Forms` (58): Forms on the column and row spaces
 
 ### ThetaFunction: The formal group and the exponential factor, the integral vacuum
@@ -365,8 +366,8 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 **`RemainingTerms/Data`**
 
 - `New/PoincareMap/RemainingTerms/Data/OrbitSize` (277): Near terms in the filling theorem: the bound for an orbit, the tail and the open-cell term
-- `New/PoincareMap/RemainingTerms/Data/SiegelLemma` (537): Discriminants of sublattices, Siegel's lemma and a height zeta function of subspaces
-- `New/PoincareMap/RemainingTerms/Data/Discriminants` (670): Discriminants of lattices and sums over sublattices
+- `New/PoincareMap/RemainingTerms/Data/SiegelLemma` (553): Discriminants of sublattices, Siegel's lemma and a height zeta function of subspaces
+- `New/PoincareMap/RemainingTerms/Data/Discriminants` (669): Discriminants of lattices and sums over sublattices
 - `New/PoincareMap/RemainingTerms/Data/Data` (85): The data of a term and of a pair of terms
 
 **`RemainingTerms/Lattices`**
@@ -375,10 +376,10 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 **`RemainingTerms/Links`**
 
 - `New/PoincareMap/RemainingTerms/Links/LinkVectors` (186): The vectors `z⁺` and `Υ_γ⁻¹ z⁺`
-- `New/PoincareMap/RemainingTerms/Links/OrthogonalLifts` (372): Orthogonal lifts and the two isotropic lists of a link
+- `New/PoincareMap/RemainingTerms/Links/OrthogonalLifts` (378): Orthogonal lifts and the two isotropic lists of a link
 - `New/PoincareMap/RemainingTerms/Links/LinkLattice` (683): The lattice of a link
 - `New/PoincareMap/RemainingTerms/Links/CommonLinkLattice` (515): The cut: from the lattice of a link to the vectors common to two links
-- `New/PoincareMap/RemainingTerms/Links/Gain` (729): The gain: a discriminant bound for the common lattice of two terms over one block
+- `New/PoincareMap/RemainingTerms/Links/Gain` (725): The gain: a discriminant bound for the common lattice of two terms over one block
 
 **`RemainingTerms/OpenCell`**
 

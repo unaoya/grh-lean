@@ -2,7 +2,7 @@ module
 
 public import New.ElementaryDivisors.General.RootSubgroups
 public import New.ElementaryDivisors.Setting.TwistingData
-public import New.ElementaryDivisors.General.WeightedPolynomialFiltrations -- shake: keep
+public import New.NumberTheory.Polynomials.WeightedPolynomialFiltrations -- shake: keep
 
 /-!
 # Substitution data along a root

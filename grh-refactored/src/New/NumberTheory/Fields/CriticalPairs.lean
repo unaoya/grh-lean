@@ -19,7 +19,7 @@ A pair `(ν, z)` indexes a Hecke L-value at `z`. Its character has weight `-c` w
 
 ## Relation to the literature
 
-See `New.ThetaLift.HeckeValues.CriticalCharacterPairLift` for the theta lifts of the characters of pairs.
+See `New.ThetaLift.PairLifts.CriticalCharacterPairLift` for the theta lifts of the characters of pairs.
 -/
 
 @[expose] public section
@@ -38,7 +38,7 @@ the b-places.
 The lower bounds `1 ≤ z` and `z ≤ c(v)`, and the support of the tame part, specify the
 pair. The upper bounds `z ≤ t` and `c(v) ≤ 4b` restrict the range for the data `D`.
 `finite_criticalPair` uses both upper bounds. The product bounds in `Determinant.Chain.Moduli`
-and the logarithmic bound in `OneLift.HeckeValues.AlgebraicPartIntegrality` use `z ≤ t`.
+and the logarithmic bound in `New.ThetaLift.PairLifts.AlgebraicPartIntegrality` use `z ≤ t`.
 The proofs of these bounds travel with the index: the same values of this type index finite
 products and are passed to the lift, and `lowerPoint` returns another index of the same type. -/
 structure CriticalPair where
