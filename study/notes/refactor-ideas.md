@@ -1121,3 +1121,10 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 - `evaluatedDatum`・`evaluatedTensor`・`seesawDatum`・`movedDatum`：何を何で評価したか、が名前に無い。
 - `exists_unfoldStage_eq_algFormCoeff` は、二本の持ち上げのデータ R についての仮定（`hR`）の形で述べてあり、使うのは二つの場合（途中の組、最後の組）だけ。一般の形で持つ理由が注釈に無い。
 直すときは、code-quality.md 7.5 のとおり、前の名前と、それが何を思い描いていたかを docstring に残す。
+
+## 2026-12-02 の追記：候補 114（シーソーの定数を、定義でなく仮定に。まだ依頼していない）
+
+人の問い：定数 c_ss をわざわざ定義するのが嫌。使う所で「共通に取れるので、それを使うとこうなる」で済ませられないか。定理（シーソー恒等式）は、存在でしか言えないのか。
+- 存在なのは、実質、数一つ：補題 `exists_lowerChainUpTo_poincareAt_eq` は Θ_ψ(𝒫φ) = c₀·res(θ_ψ(Φ_ψ)φ) で、Φ_ψ = `seesawDatum ϑ` は定義されたテンソル。定理の「∃ Ψ」は、決まったテンソル c⁻¹c₀Φ_ψ を、真空の平行移動の座標で書いただけ。c₀ は、無限素点の積分でできた数だが、Lean では何段かの存在（線形形式 l、積分を切る関数 β）から取り出している。c は一意でもない（条件を保つ有理数倍の自由がある）。
+- 案：述語「c はシーソーの定数である」（∀ ϑ, ∃ Ψ, IsChainDatum ϑ Ψ ∧ ∀ φ, lowerChain ϑ (𝒫 φ) = c • compositeLift ϑ Ψ φ。名前は主張から付ける）を置き、`seesawConst`・`scaledInclusion`・`projectedPoincare`・`normalizedPoincare` を、c を引数に取る形にする。定理 A(a)・A(b) は「この述語を満たす、どの c ≠ 0 でも」の形。主不等式の証明の頭で `obtain ⟨c, hc⟩ := seesaw_identity …` として使う。主不等式の主張には写像が出ないので、外から見える主張は変わらない。定理 B・定理 C は c を知らないので、触らない。
+- 順序：`NormalizedPoincare.lean` に触るので、候補 109（三段）の後。
