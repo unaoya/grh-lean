@@ -1,30 +1,31 @@
 module
 
+public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.ThetaFunction.IntegralVacuum
-public import New.ThetaLift.HeckeValues.MonomialWeylCoefficients
-public import New.AutomorphicForm.ChosenLevelPlaces
+public import New.ThetaLift.PairLifts.MonomialWeylCoefficients
+public import New.AutomorphicForm.Levels.ChosenLevelPlaces
 public import New.JetEstimates.Sharpness
 public import New.LowerBound.CarrierForms.ClassSumExchanges
 public import New.NumberTheory.Twist.TrivialTwist
 public import New.NumberTheory.LValues.TwistRatio.CriticalPairRatio
 public import New.NumberTheory.Fields.ChosenPlaces.CriticalPairRamification
 public import New.LowerBound.RegularFamily.Statement
-public import New.ThetaLift.HeckeValues.CharacterLiftNorm
-public import New.ThetaLift.Descent.PointForms
-public import New.ThetaLift.Descent.FalseLifts
+public import New.ThetaLift.PairLifts.CharacterLiftNorm
+public import New.ThetaLift.DescentPair.PointForms
+public import New.ThetaLift.DescentPair.FalseLifts
 public import Lib.LocalGL.Shintani.LabelCharacters
-public import New.ThetaLift.AuxiliaryPair
-public import New.Heights.Basic
+public import New.ThetaLift.DescentPair.AuxiliaryPair
+public import New.ProductFormula.Basic
 public import New.NumberTheory.Size.PrimeSumBounds
 public import New.LowerBound.FalseLifts.PeriodVanishing -- shake: keep
-public import New.ThetaLift.HeckeValues.AlgebraicPartJetBounds
+public import New.ThetaLift.PairLifts.AlgebraicPartJetBounds
 public import New.LowerBound.HeckeValues.UntwistedLiftNormHeight
-public import New.ThetaLift.HeckeValues.AlgebraicPartIntegrality
+public import New.ThetaLift.PairLifts.AlgebraicPartIntegrality
 public import New.ThetaLift.PairLifts.AlgebraicPart
 public import New.NumberTheory.LValues.TwistRatio.LValueRatios
 public import New.LowerBound.TwistRatios.TwistedValueHeightBound
 public import Lib.SiegelWeil.Tower.FiniteTateIntegral
-public import New.ThetaLift.HeckeValues.CentralAction
+public import New.ThetaLift.PairLifts.CentralAction
 public import New.AutomorphicForm.General.StandardLevelBlocks
 
 /-!

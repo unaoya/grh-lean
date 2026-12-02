@@ -322,12 +322,12 @@ lemma X_mem_colon_nonDivisorIdeal [Fintype J] {t : ℕ} {ty : J → Fin t} {i : 
   rwa [mem_singleton.1 (support_monomial_subset hd')]
 
 /-- Let the variables `X j` of polynomials over the commutative ring `O` be indexed by a finite
-linear order `J`, and let `ty : J →o Fin t` be a monotone map that gives each variable a type.
+type `J`. The function `ty : J → Fin t` assigns each variable an index in `Fin t`.
 Suppose that `d e` is `Γ e * ∏ j with ty j = e, X j` up to an error `ζ e` that
 `∏ j with ty j < e, X j` multiplies into `nonDivisorIdeal O J`, the ideal spanned by the monomials
 that do not divide `∏ X j`. Then `F * ∏ d e` has no monomial properly dividing `∏ X j`, and the
 coefficient of `∏ X j` is the constant term of `F * ∏ Γ e`. -/
-lemma coeff_mul_prod_of_mem_colon [Fintype J] [LinearOrder J] {t : ℕ} (ty : J →o Fin t)
+lemma coeff_mul_prod_of_mem_colon [Fintype J] [DecidableEq J] {t : ℕ} (ty : J → Fin t)
     {d ζ Γ : Fin t → MvPolynomial J O}
     (hζ : ∀ e : Fin t, ζ e ∈ (nonDivisorIdeal O J).colon {∏ j : J with ty j < e, MvPolynomial.X j})
     (hdζ : ∀ e : Fin t, d e + ζ e = Γ e * ∏ j : J with ty j = e, MvPolynomial.X j)

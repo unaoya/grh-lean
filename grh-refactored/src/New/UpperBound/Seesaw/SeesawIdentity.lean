@@ -1,12 +1,12 @@
 module
 
-public import New.ThetaLift.RowChain
+public import New.ThetaLift.LowerRow.RowChain
 public import Lib.DiscreteSeries.ArchimedeanCells.ComplexPlace
-public import New.ThetaLift.TranslationSupport
+public import New.ThetaLift.UpperRow.TranslationSupport
 public import New.UpperBound.Seesaw.WeightedLevelClasses
 public import New.UpperBound.Seesaw.AdmissibleChainData
-public import New.AutomorphicForm.BesselPeriod
-public import New.ThetaLift.FinalRestriction
+public import New.AutomorphicForm.PoincareMap
+public import New.ThetaLift.UpperRow.FinalRestriction
 public import New.UpperBound.Seesaw.UnfoldingStages
 
 /-!

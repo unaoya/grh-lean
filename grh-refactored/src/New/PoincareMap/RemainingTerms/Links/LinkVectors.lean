@@ -1,5 +1,6 @@
 module
 
+public import New.PoincareMap.RealPlace.Basic.FrameLattice
 public import New.PoincareMap.RemainingTerms.Data.Data
 public import New.PoincareMap.Terms.Contributing.TermStructure
 
@@ -155,10 +156,11 @@ lemma HasCellRank.termDisc_eq_mul_linkIsometry_symm (hγ : S.HasCellRank j γ) :
     -- `y₀ + δ' z⁺` to `-(δ / N) z⁺` for some `y₀` in `X₀`, so `w = -(N / δ) (y₀ + δ' z⁺)`.
     obtain rfl : j = ⊤ := Fin.eq_last_of_not_lt (not_lt.2 (hγ.lt_iff_termDisc_ne_zero.2 h_disc))
     have hδ : (S.frameProducts γ).det ≠ 0 := ((termDisc_pos_or_eq_zero γ).resolve_right h_disc).2
-    obtain ⟨y, hy, hy_top⟩ : ∃ y : Fin (𝔰.ϱ + 1) → E,
+    let y := (S.frameProducts γ).adjugate.col 𝔰.top
+    obtain ⟨hy, hy_top⟩ :
         S.frameProducts γ *ᵥ y = Pi.single 𝔰.top (S.frameProducts γ).det ∧
-        y 𝔰.top = leadingMinor (S.frameProducts γ) 𝔰.top.castSucc :=
-      exists_mulVec_eq_single_det (S.frameProducts γ)
+          y 𝔰.top = leadingMinor (S.frameProducts γ) 𝔰.top.castSucc :=
+      adjugate_col_last_spec (S.frameProducts γ)
     have h_image : linkIsometry γ (-(S.N / (S.frameProducts γ).det) •
         (((frameImage γ *ᵥ y) ∘ 𝔰.indexX₀) ⊕ᵥ fun _ : Unit ↦ y 𝔰.top)) = Pi.single (inr ()) 1 := by
       rw [map_smul, linkIsometry_frameImage_mulVec hy]

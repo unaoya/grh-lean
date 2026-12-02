@@ -419,10 +419,10 @@ lemma det_eq_realIdele_mul_finIdeleIncl {B : GL b (𝔸 E)} {x : GL b (𝔸f E)}
 
 /-- The identity of periods over `[U W₁]` for a tame character `𝔠` of weight `μ` (an integer for
 each infinite place) and real data `v` of `(X, V' ⊕ W₁)` and `v'` of `(X, V')`, with weight function
-`ρ` and period `I₀`. For each real point `h` there is `p` in `U V' × U W₁` with the following
-property for all invertible `B`, characters `β`, vectors `f`, matrices `x` and points `g`, `y`. Take
-the slice of `v` at `(p h)⁻¹ (B, 0)`, where `p` is read at the infinite places, and move it by `p h`
-in the real Weil representation `realPairWeil`, in which `p h` acts by its Fock operator times
+`ρ` and period `I₀`. For each real point `h` there are real points `p₁` in `U V'` and `p₂` in
+`U W₁` with the following property for all invertible `B`, characters `β`, vectors `f`, matrices `x`
+and points `g`, `y`. Put `p = (p₁ ⊕ p₂) h`. Take the slice of `v` at `p⁻¹ (B, 0)` and move it
+by `p` in the real Weil representation `realPairWeil`, in which `p` acts by its Fock operator times
 `∏_w det ^ (⌊n / 2⌋ - μ w)`. Integrate over `u ∈ [U W₁]` its theta functional for the vector
 `f ⊠ (χ⁻¹ ∘ det)` at `(x, 0)` and `(g, y ⊕ u)`, with characters `rankCharacter` and `rankCharacter β`. The result is
 `ρ h * I₀ / (ν(z / z̄) |z|^(n/2))` times the theta functional for `f` at `x` and `(g, y)`, with
@@ -432,7 +432,8 @@ infinite places and to `1` at the finite places, `ν` is `𝔠.character`, `n` i
 def IsPeriodIdentity (v : PairFock E r (t' ⊕ᵥ s)) (v' : PairFock E r t')
     (ρ : GInf E (t' ⊕ᵥ s) → ℝ) (I₀ : ℂ) : Prop :=
   let rankCharacter : AutChar E := rankTwist 𝔠.character⁻¹ n
-  ∀ h : GInf E (t' ⊕ᵥ s), ∃ p : G E t' × G E s,
+  ∀ h : GInf E (t' ⊕ᵥ s), ∃ p : GInf E t' × GInf E s,
+    let p' : GInf E (t' ⊕ᵥ s) := (fun w ↦ U.sum (signMatrix_sum t' s) (p.1 w, p.2 w)) * h
     ∀ (B : GL b (𝔸 E)) (β : AutChar E) (f : 𝒮 (W₁.hom V')) (x : Matrix b n (𝔸 E)) (g : G E s)
       (y : G E t'),
       ∫ u : G E s, thetaOnRealData W₁ (V'.sum W₁) rankCharacter (rankCharacter * β)
@@ -440,8 +441,8 @@ def IsPeriodIdentity (v : PairFock E r (t' ⊕ᵥ s)) (v' : PairFock E r t')
             (namedVector W₁ W₁ (stdColDatum 𝔠.semilocalChar 1) 𝔠.readsAt))
           (fromRows x 0) (g, G.sum (y, u))
           (realPairWeil (rankTwistInverseWeight (card n) μ) 0
-            (1, (G.sum p).1 * h) (realSlice D (V'.sum W₁)
-              (G.adeleMatrix ((G.sum p).1 * h, 1)⁻¹ * fromRows B.val (0 : Matrix n b (𝔸 E))) v))
+            (1, p') (realSlice D (V'.sum W₁)
+              (G.adeleMatrix (p', 1)⁻¹ * fromRows B.val (0 : Matrix n b (𝔸 E))) v))
           ∂W₁.quotMeasure =
         ρ h * I₀ / (𝔠.character.baseChange.val (realIdele (infiniteDet B)) *
             √(ideleAbs (realIdele (infiniteDet B))) ^ card n) *
@@ -617,7 +618,7 @@ lemma exists_integral_thetaTerm_eq_of_periods {σ' : b ⊕ b ⊕ n ≃ m} {v : P
   -- each `y ∈ U V'`.
   obtain ⟨⟨δ₁, δ₂⟩, h_identity⟩ := h_period gInf
   obtain ⟨⟨u₁, u₂⟩, hu₀⟩ := hu
-  let k' : G E t' × G E s := ((δ₁.1, u₁), (δ₂.1, u₂))
+  let k' : G E t' × G E s := ((δ₁, u₁), (δ₂, u₂))
   use k'
   simp_rw [← integral_const_mul]
   congr with y
@@ -625,7 +626,8 @@ lemma exists_integral_thetaTerm_eq_of_periods {σ' : b ⊕ b ⊕ n ≃ m} {v : P
   let B : GL b (𝔸 E) := y⁻¹.toUnitary * Y
   let x : GL b (𝔸f E) := y.2⁻¹ * Y.map (RingHom.snd (NumberField.InfinitePlace E → ℂ) (𝔸f E))
   -- The standard datum is fixed by `stdLevel`, so the finite part of the translate drops out.
-  let w : G E (t' ⊕ᵥ s) := ((G.sum (δ₁, δ₂)).1 * gInf, 1)
+  let w : G E (t' ⊕ᵥ s) :=
+    ((fun τ ↦ U.sum (signMatrix_sum t' s) (δ₁ τ, δ₂ τ)) * gInf, 1)
   have h_translate (y' : G E s) : G.sum (y, y') * (G.sum k' * (gInf, u)) =
       G.sum (y, y') * w * (1, U.blockSumOne (u₁, u₂) * u) := by
     simp [w, k', G.sum]

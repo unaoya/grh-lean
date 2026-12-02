@@ -5,8 +5,8 @@ public import Lib.General.LinearAlgebra.HermiteAlgorithm
 public import New.Exchange.DefiniteSpace.CarrierClassSumIntegrals
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.General.LinearAlgebra.BlockEmbeddings
-public import New.ThetaLift.Descent.PointForms
-public import New.ThetaLift.AuxiliaryPair
+public import New.ThetaLift.DescentPair.PointForms
+public import New.ThetaLift.DescentPair.AuxiliaryPair
 
 /-!
 # Gluing: residue rings, divided lattices, the congruence group and glued lattices

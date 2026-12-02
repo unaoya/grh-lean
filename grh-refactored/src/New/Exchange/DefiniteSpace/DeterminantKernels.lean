@@ -295,7 +295,7 @@ matrix with entries `t`. The vector `Ω z` is `y` moved by the pair of this poin
 `z⁻¹` in U(`a`), times `z⁻¹ ^ (card a * ∑ τ, card (ι τ))`. There is a number `c'` such that, for
 every functional `ℓ` invariant under U(`a`), the mean of `ℓ (Ω z)` over the circle is `c'` times `ℓ`
 at the Fock vector (`posFockVector`) of `stackedDetProd e` for the standard frame. -/
-lemma exists_mul_eq_circle_mean (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m)
+private lemma exists_mul_eq_circle_mean (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m)
     {ι : InfinitePlace E → Type} [∀ τ : InfinitePlace E, Fintype (ι τ)] {weilWeight : InfinitePlace E → ℤ}
     (hγ : weilWeight = fun τ : InfinitePlace E ↦ (Fintype.card l - Fintype.card (ι τ) : ℤ))
     (y : PairFock E (blockSigns σW) (1 : a → ℤˣ)) :
@@ -374,6 +374,68 @@ lemma exists_mul_eq_circle_mean (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m)
   -- For the standard frame, `det (η; x)` is the minor of `x` in the columns `e ∘ inr`.
   simpa [mean_eq, η, stackedDet_standardFrame, stackedDetProd, det_apply', evalCols, cols,
     ↓variableMinor] using h_average.symm
+
+/-- The Fock vector of the determinant product with the standard frame in each factor. -/
+noncomputable def standardDeterminantVector (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m)
+    (ι : InfinitePlace E → Type) [∀ τ : InfinitePlace E, Fintype (ι τ)] :
+    PairFock E (blockSigns σW) (1 : a → ℤˣ) :=
+  posFockVector σW (stackedDetProd e fun (τ : InfinitePlace E) (_ : ι τ) ↦ standardFrame e)
+
+/-- Take the Fock pairing of the circle average of `v` with the standard determinant vector
+in the conjugate-linear slot, then divide by the vector's self-pairing. -/
+noncomputable def determinantCircleCoefficient (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m)
+    (ι : InfinitePlace E → Type) [∀ τ : InfinitePlace E, Fintype (ι τ)]
+    (weilWeight : InfinitePlace E → ℤ) (v : PairFock E (blockSigns σW) (1 : a → ℤˣ)) : ℂ :=
+  let v₀ := standardDeterminantVector σW e ι
+  ((2 * π)⁻¹ • ∫ θ : ℝ in 0..2 * π,
+    fockInner v₀ (standardDeterminantCircleOrbit σW e ι weilWeight v (Circle.exp θ))) /
+    fockInner v₀ v₀
+
+/-- The circle mean on every invariant functional is the determinant circle coefficient
+times the value of the functional at the standard determinant vector.
+The coefficient is evaluated using the Fock pairing in the former `exists_mul_eq_circle_mean`. -/
+lemma determinantCircleCoefficient_spec (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m)
+    {ι : InfinitePlace E → Type} [∀ τ : InfinitePlace E, Fintype (ι τ)] {weilWeight : InfinitePlace E → ℤ}
+    (hγ : weilWeight = fun τ : InfinitePlace E ↦ (card l - card (ι τ) : ℤ))
+    (v : PairFock E (blockSigns σW) (1 : a → ℤˣ))
+    (ℓ : PairFock E (blockSigns σW) (1 : a → ℤˣ) →L[ℂ] ℂ)
+    (hℓ : ∀ (u : GInf E (1 : a → ℤˣ)) (w : PairFock E (blockSigns σW) (1 : a → ℤˣ)),
+      ℓ (realPairWeil weilWeight 0 (1, u) w) = ℓ w) :
+    determinantCircleCoefficient σW e ι weilWeight v * ℓ (standardDeterminantVector σW e ι) =
+      (2 * π)⁻¹ • ∫ θ : ℝ in 0..2 * π,
+        ℓ (standardDeterminantCircleOrbit σW e ι weilWeight v (Circle.exp θ)) := by
+  let v₀ := standardDeterminantVector σW e ι
+  obtain ⟨c', hc'⟩ := exists_mul_eq_circle_mean σW e hγ v
+  by_cases h₀ : fockInner v₀ v₀ = 0
+  · have h_zero : standardDeterminantVector σW e ι = 0 :=
+      Heisenberg.IsVacuum.eq_zero_of_modelInner_self h₀
+    have h_mean := hc' ℓ hℓ
+    have h_eval : ℓ (standardDeterminantVector σW e ι) = 0 := by rw [h_zero, map_zero]
+    exact (mul_eq_zero_of_right _ h_eval).trans ((mul_eq_zero_of_right c' h_eval).symm.trans h_mean)
+  have h_fixed (u : GInf E (1 : a → ℤˣ)) : realPairWeil weilWeight 0 (1, u) v₀ = v₀ := by
+    simpa [v₀, standardDeterminantVector] using
+      realPairWeil_stackedDetProd σW e hγ (fun (τ : InfinitePlace E) (_ : ι τ) ↦ standardFrame e) 1 u
+  have h_invariant (u : GInf E (1 : a → ℤˣ)) (w : PairFock E (blockSigns σW) (1 : a → ℤˣ)) :
+      fockInner v₀ (realPairWeil weilWeight 0 (1, u) w) = fockInner v₀ w := by
+    let phase : ℂ := ∏ τ : InfinitePlace E, (u τ : Matrix a a ℂ).det ^ weilWeight τ
+    have h_phase : starRingEnd ℂ phase * phase = 1 := by
+      simp [phase, ← prod_mul_distrib, ← mul_zpow, Complex.conj_mul', U.norm_det]
+    have h_apply (z : PairFock E (blockSigns σW) (1 : a → ℤˣ)) :
+        realPairWeil weilWeight 0 (1, u) z = phase • realWeil (pairHomInf (1, u)) z := by
+      simp [realPairWeil, phase]
+    calc _ = fockInner (realPairWeil weilWeight 0 (1, u) v₀)
+          (realPairWeil weilWeight 0 (1, u) w) := by rw [h_fixed]
+      _ = _ := by simp [h_apply, ← mul_assoc, mul_comm phase (starRingEnd ℂ phase), h_phase]
+  have h_pair_mean :
+      c' * fockInner v₀ v₀ = (2 * π)⁻¹ • ∫ θ : ℝ in 0..2 * π,
+        fockInner v₀ (standardDeterminantCircleOrbit σW e ι weilWeight v (Circle.exp θ)) :=
+    hc' (fockInner v₀) h_invariant
+  have h_coeff : determinantCircleCoefficient σW e ι weilWeight v = c' := by
+    unfold determinantCircleCoefficient
+    dsimp only
+    rw [← h_pair_mean, mul_div_cancel_right₀ _ h₀]
+  rw [h_coeff]
+  exact hc' ℓ hℓ
 
 /-- The matrix obtained by eliminating the fixed rows of a stacked determinant. -/
 def evalStackedDetMatrix (e : p ⊕ a ≃ m) (rows : List p) (cols : List a)
@@ -465,7 +527,7 @@ lemma standardFrameDeterminantPoly_circleMean_and_eval (f : p ⊕ l ≃ b) (σW 
     (hγ : weilWeight = fun τ : InfinitePlace E ↦ (Fintype.card l - Fintype.card (ι τ) : ℤ))
     [DecidableEq b] [Nonempty a] :
     ∀ v : PairFock E (blockSigns σW) (1 : a → ℤˣ),
-      ∃ c' : ℂ,
+      let c' := determinantCircleCoefficient σW e ι weilWeight v
       (∀ ℓ : PairFock E (blockSigns σW) (1 : a → ℤˣ) →L[ℂ] ℂ,
         (∀ (u : GInf E (1 : a → ℤˣ)) (w : PairFock E (blockSigns σW) (1 : a → ℤˣ)),
           ℓ (realPairWeil weilWeight 0 (1, u) w) = ℓ w) →
@@ -496,9 +558,9 @@ lemma standardFrameDeterminantPoly_circleMean_and_eval (f : p ⊕ l ≃ b) (σW 
   let t : Circle → GInf E (1 : m → ℤˣ) := frameTorus E e
   let Ω := standardDeterminantCircleOrbit σW e ι weilWeight
   let c (τ : InfinitePlace E) : ℕ := card (ι τ)
-  refine fun v ↦
-    (exists_mul_eq_circle_mean σW e (ι := ι) hγ v).imp
-      fun c' hκ ↦ ⟨hκ, fun ℓ ℓ' hℓ h_match ↦ ?_⟩
+  intro v c'
+  have hκ := determinantCircleCoefficient_spec σW e (ι := ι) hγ v
+  refine ⟨hκ, fun ℓ ℓ' hℓ h_match ↦ ?_⟩
   -- The identity for the translate of `η` by a unitary `k`.
   have h_unitary (k : GInf E (1 : m → ℤˣ)) :
       let ξ (τ : InfinitePlace E) (i : ι τ) : Matrix p m ℂ := η τ i * (k τ : Matrix m m ℂ)ᵀ
@@ -680,7 +742,8 @@ lemma standardFrameDeterminantPoly_classSum (f : p ⊕ l ≃ b) (V' : Space E b 
     (σ : b ⊕ a ≃ n) (e : p ⊕ a ≃ m) (σW : m ⊕ l ≃ n) (W : Space E n (blockSigns σW))
     (ι : InfinitePlace E → Type) [∀ τ : InfinitePlace E, Fintype (ι τ)] [Nonempty a] :
     let Q₀ := standardFrameDeterminantPoly f σW e (ι := ι)
-    ∀ v : PairFock E (blockSigns σW) (1 : a → ℤˣ), ∃ c' : ℂ,
+    ∀ v : PairFock E (blockSigns σW) (1 : a → ℤˣ),
+      let c' := determinantCircleCoefficient σW e ι (fun τ ↦ card l - card (ι τ)) v
       (∀ ℓ : PairFock E (blockSigns σW) (1 : a → ℤˣ) →L[ℂ] ℂ,
         (∀ (u : GInf E (1 : a → ℤˣ)) (w : PairFock E (blockSigns σW) (1 : a → ℤˣ)),
           ℓ (realPairWeil (fun τ : InfinitePlace E ↦ (card l - card (ι τ) : ℤ)) 0 (1, u) w) = ℓ w) →
@@ -706,9 +769,10 @@ lemma standardFrameDeterminantPoly_classSum (f : p ⊕ l ≃ b) (V' : Space E b 
   -- `standardFrameDeterminantPoly` moves it from `v`, `Q₀` to the products of
   -- determinants. The integral over `U(I_a)` is then a class sum.
   classical
-  let Q₀ := standardFrameDeterminantPoly f σW e (ι := ι)
   have h_match_real := standardFrameDeterminantPoly_circleMean_and_eval f σW e (ι := ι) rfl
-  refine fun v ↦ (h_match_real v).imp fun c' ⟨h_mean, hc'⟩ ↦ ⟨h_mean, ?_⟩
+  intro Q₀ v c'
+  obtain ⟨h_mean, hc'⟩ := h_match_real v
+  refine ⟨h_mean, ?_⟩
   intro 𝔪 α χ h_tame Φ Ψ h_matched c h_exchange η g
   -- The two functionals: `L (g * (y, 1))` of the real datum on the left and `ℓ'` of the polynomial
   -- on the right. `h_weight` is the instance that `pairWeil_integrated` reads.
@@ -775,7 +839,9 @@ theorem exists_twistedClassSum_comparison (σW : m ⊕ l ≃ n) (W : Space E n (
     (hs₀ : card n = 2 * card l + 2 * s₀) (hs₀_pos : 1 ≤ s₀)
     (ι : InfinitePlace E → Type) [∀ τ : InfinitePlace E, Fintype (ι τ)] :
     ∃ K > (0 : ℝ),
-      ∃ (v : PairFock E (blockSigns σW) (1 : a → ℤˣ)) (κ : ℂ), IsSchwartzVector v ∧
+      ∃ v : PairFock E (blockSigns σW) (1 : a → ℤˣ),
+      let κ := determinantCircleCoefficient σW e ι (fun τ ↦ card l - card (ι τ)) v
+      IsSchwartzVector v ∧
       (∀ ℓ : PairFock E (blockSigns σW) (1 : a → ℤˣ) →L[ℂ] ℂ,
         (∀ (u : GInf E (1 : a → ℤˣ)) (w : PairFock E (blockSigns σW) (1 : a → ℤˣ)),
           ℓ (realPairWeil (fun τ : InfinitePlace E ↦ (card l - card (ι τ) : ℤ)) 0 (1, u) w) = ℓ w) →
@@ -812,8 +878,8 @@ theorem exists_twistedClassSum_comparison (σW : m ⊕ l ≃ n) (W : Space E n (
     exchange_identity W (stdSpace E a) V' σ (by simp [negCount]) hd
       (μ := fun τ : InfinitePlace E ↦ card (ι τ) + s₀) ⟨by omega, fun τ ↦ by omega⟩
       fun k : ℕ ↦ fockMoment_polyVector_ne_top k Q₀
-  obtain ⟨κ, h_mean, h_transfer_eq⟩ := h_transfer v
-  refine ⟨K, hK, v, κ, hv, h_mean, fun {𝔪 α χ} hα ↦ ?_⟩
+  obtain ⟨h_mean, h_transfer_eq⟩ := h_transfer v
+  refine ⟨K, hK, v, hv, h_mean, fun {𝔪 α χ} hα ↦ ?_⟩
   set ν : AutChar E := α / upsilonU1 ^ s₀ with hν
   have h_tame_inv : IsTameFor 𝔪 ν⁻¹ (fun τ : InfinitePlace E ↦ card (ι τ) + s₀) χ⁻¹ := by
     rw [hν, inv_div, div_eq_inv_mul]

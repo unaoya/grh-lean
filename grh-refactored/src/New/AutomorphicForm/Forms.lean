@@ -1,8 +1,8 @@
 module
 
 public import New.AutomorphicForm.FormSpaces.PrincipalForms
-public import New.AutomorphicForm.SourceForms
-public import New.AutomorphicForm.RamifiedSourceForms.RamificationProjection
+public import New.AutomorphicForm.Levels.SourceForms
+public import New.AutomorphicForm.SourceForms.RamificationProjection
 
 /-!
 # Principal, good, target and source forms

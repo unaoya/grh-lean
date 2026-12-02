@@ -1,5 +1,6 @@
 module
 
+public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.GoodTwists.LiftRepresentations.MainPairSummands
 public import New.GoodTwists.LiftRepresentations.JumpBounds
 public import New.LowerBound.RegularFamily.RepresentationData
@@ -8,8 +9,8 @@ public import New.AutomorphicForm.FormSpaces.PrincipalForms
 public import New.AutomorphicForm.FormSpaces.HeckeEigensystems
 public import New.AutomorphicForm.Levels.ChosenLevel
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
-public import New.ThetaLift.RowLiftData
-public import New.ThetaLift.SecondMoment.ParamWOrdering
+public import New.ThetaLift.LowerRow.RowLiftData
+public import New.ThetaLift.SingleLifts.ParamWOrdering
 public import New.YoungDiagram.LiftIndicesAndLabels
 public import New.YoungDiagram.RegularParameters.WeightsOfRegularParameters
 public import Lib.Adelic.UnitaryArithmetic.CongruenceLevels
@@ -49,8 +50,8 @@ lemma isMainSummandWeights_descentPair {j : ℕ} (hj : j ∈ D.LiftIndex) :
   · intro v
     exact D.nat_lt_of_hasLogBound
 
-/-- Let `p` be a main pair for `j` (`IsMainPair`): an integer `z = p.z` and a character of `U(1)` of
-weight `-c`, `c = p.negWeight`, with in particular `m < z ≤ r` and `w_j + r - t ≤ c ≤ w_j`, where
+/-- Let `pair` be a main pair for `j` (`IsMainPair`): an integer `z = pair.z` and a character of `U(1)` of
+weight `-c`, `c = pair.negWeight`, with in particular `m < z ≤ r` and `w_j + r - t ≤ c ≤ w_j`, where
 `w_j = D.liftWeight j` is minus the weight of the character of the `j`-th lift. At a complex
 embedding `σ` over the infinite place `v`, take the single jump (Hodge–Tate weight)
 `z - 1 - ε c v`, with `ε = cmSign σ` equal to `1` on the CM type and `-1` off it. These jumps
@@ -58,15 +59,15 @@ satisfy `IsMainSummandWeights`, the conditions on the jumps of a rank one
 representation that is paired with `2 z - 1` consecutive powers of the inverse cyclotomic character:
 each is low or within `t` of `-ε w_j`, few are small, and at most one at `σ` and its conjugate is
 negative. -/
-lemma isMainSummandWeights_mainPair {p : D.CriticalPair} {j : ℕ} (hp : p.IsMainPair j) :
-    IsMainSummandWeights D.r D.t D.m D.k D.halfGap D.liftWeight 1 (2 * p.z - 1) fun σ : D.E →+* ℂ ↦
-      {(p.z - 1 - cmSign σ * p.negWeight (InfinitePlace.mk σ) : ℤ)} := by
-  obtain ⟨hz_gt : D.m < p.z, hz_le : p.z ≤ D.r⟩ := hp.z_mem
-  have hzt : 2 * p.z - 1 ≤ D.t := by
+lemma isMainSummandWeights_mainPair {pair : D.CriticalPair} {j : ℕ} (hp : pair.IsMainPair j) :
+    IsMainSummandWeights D.r D.t D.m D.k D.halfGap D.liftWeight 1 (2 * pair.z - 1) fun σ : D.E →+* ℂ ↦
+      {(pair.z - 1 - cmSign σ * pair.negWeight (InfinitePlace.mk σ) : ℤ)} := by
+  obtain ⟨hz_gt : D.m < pair.z, hz_le : pair.z ≤ D.r⟩ := hp.z_mem
+  have hzt : 2 * pair.z - 1 ≤ D.t := by
     have ht : D.t = 5 * D.r := rfl
     omega
-  apply isMainSummandWeights_of_rankOne (z := p.z) (j := j) (by omega) hz_le hzt
-    (Nat.le_of_add_right_le D.r_add_six_le_t) hp.j_mem.2 p.negWeight hp.negWeight_le hp.le_negWeight
+  apply isMainSummandWeights_of_rankOne (z := pair.z) (j := j) (by omega) hz_le hzt
+    (Nat.le_of_add_right_le D.r_add_six_le_t) hp.j_mem.2 pair.negWeight hp.negWeight_le hp.le_negWeight
   intro v
   exact D.nat_lt_of_hasLogBound
 
@@ -112,19 +113,19 @@ theorem _root_.New.Data.isEigenform_of_hasHeckePolyAt
 
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.sum in
-/-- Let the Hecke eigenvalues `p (w, i)` occur in a nonzero good form on `D.spaceW D.m`: a form of
+/-- Let the Hecke eigenvalues `eigenvalues (w, i)` occur in a nonzero good form on `D.spaceW D.m`: a form of
 principal level at the chosen places, in the image of the idempotent `D.e₀`. Let `O` be the `j`-th
 descent pair of the trivial twist, `1 ≤ j ≤ m = D.m`: its two spaces have dimensions `r = D.r` and
 `r + t`, `t = D.t`, and its character has weight `-D.liftWeight j`. Then some `r`-dimensional
-`ℓ`-adic Galois representation `T` of `D.E` has `IsMainSummand O` for `p`. -/
-theorem exists_isMainSummand_descentPair {ℓ : ℕ} [ThePrime ℓ] (ι : PadicIso ℓ)
-    {p : FinPlace D.E × ℕ → ℂ}
-    (h_ne_bot : D.GoodForm (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) p ≠ ⊥) (j : D.LiftIndex) :
-    ∃ T : GalRep ℓ D.E D.RowIndex,
-      AdmissibleMainSummand (D.descentPair TameChar.one j) (fun (w : FinPlace D.E) (i : ℕ) ↦ p (w, i))
+`p`-adic Galois representation `T` of `D.E` has `IsConjSelfDualLiftTraceSummand O` for `eigenvalues`. -/
+theorem exists_isMainSummand_descentPair {p : ℕ} [ThePrime p] (ι : PadicIso p)
+    {eigenvalues : FinPlace D.E × ℕ → ℂ}
+    (h_ne_bot : D.GoodForm (D.spaceW D.m) ⊓ D.eigenPart (D.spaceW D.m) eigenvalues ≠ ⊥) (j : D.LiftIndex) :
+    ∃ T : GalRep p D.E D.RowIndex,
+      AdmissibleMainSummand (D.descentPair TameChar.one j) (fun (w : FinPlace D.E) (i : ℕ) ↦ eigenvalues (w, i))
         T := by
   classical
-  -- A nonzero good form `z` with system `p` is not killed by the idempotent of some good tuple `c`.
+  -- A nonzero good form `z` with system `eigenvalues` is not killed by the idempotent of some good tuple `c`.
   -- Its algebraic form `L z` is an eigenform with labels `c`; `mainSummandRep_spec`
   -- makes the main summand out of the attached representation.
   set W : Space D.E D.RowIndex (D.signsW D.m) := D.spaceW D.m
@@ -151,12 +152,12 @@ theorem exists_isMainSummand_descentPair {ℓ : ℕ} [ThePrime ℓ] (ι : PadicI
     simp [← L_equiv, mem_levelSpace.1 z.property]
   have h_form : L z ∈ (stdSpace D.E D.RowIndex).AlgebraicForm (d, κ) := (toAlgForm _ hκ z.val).property
   have h_eig : IsEigenform (L z) fun w : FinPlace D.E ↦
-      heckePoly w.q (card D.RowIndex) fun i : ℕ ↦ p (w, i) := by
+      heckePoly w.q (card D.RowIndex) fun i : ℕ ↦ eigenvalues (w, i) := by
     refine D.isEigenform_of_hasHeckePolyAt (by simpa [L]) fun w hw ↦
       ⟨levelSpace_anti (maxCompactAt_le_levelOf hw.notMem_conjClosure) h_level,
-        fun i ↦ p (w, i), rfl, fun i ↦ ?_⟩
-    -- `L` commutes with the Hecke operators, and these act on `z` by the scalars `p`
-    have h_scalar : heckeSplit (W.formRep _) hw.isSplit i z.val = p (w, i) • z.val := by
+        fun i ↦ eigenvalues (w, i), rfl, fun i ↦ ?_⟩
+    -- `L` commutes with the Hecke operators, and these act on `z` by the scalars `eigenvalues`
+    have h_scalar : heckeSplit (W.formRep _) hw.isSplit i z.val = eigenvalues (w, i) • z.val := by
       rw [← D.coe_heckeOperator_apply _ hw, (D.mem_eigenPart _).1 hz_eig, Submodule.coe_smul]
     rw [← map_heckeSplit hw.isSplit i L, h_scalar, map_smul]
   -- at a chosen place, `GL_r(O_w)` acts on `L z` through `π`: a parahoric type with one block
@@ -189,7 +190,7 @@ theorem exists_isMainSummand_descentPair {ℓ : ℕ} [ThePrime ℓ] (ι : PadicI
   have h_setting' : D.liftLevel.IsLiftSetting D.liftRankBounds D.chiMLocal O c (D.levelPlaces TameChar.one) 1 :=
     h_setting
   refine exists_isMainSummand_of_eigenform ι h_setting' D.liftLevel_isSplit D.hasLiftTameOrder
-    D.liftRank_pow_three (D.avoidsShortTamePowers ℓ)
+    D.liftRank_pow_three (D.avoidsShortTamePowers p)
     D.liftLevel_commonInertiaOrder (fun _ hw ↦ D.chiMLocal_eq_one_of_not_isChosen hw) h_form h_eig
     (fun v hv ↦ levelSpace_anti (maxCompactAt_le_levelOf hv) h_level) h_label ?_
   have h_weight (v : D.Φ) : O.weight v = -D.liftWeight j v := rfl
@@ -205,31 +206,31 @@ end New.Selmer
 open New Selmer Submodule Data GaloisRep Polynomial Multiset Finset Real
 
 /-- The representation for a main pair is the rank-one twist of the trivial representation. -/
-noncomputable def New.Selmer.mainPairSummandRep {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
-    (ι : PadicIso ℓ) (p : {p : D.CriticalPair × D.LiftIndex // p.1.IsMainPair p.2}) :
-    GalRep ℓ D.E Unit :=
-  mainSummandRep ι (p.val.1.lValueData p.prop.hasLiftRank (1 : D.Twist)).descentPair 1
+noncomputable def New.Selmer.mainPairSummandRep {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p]
+    (ι : PadicIso p) (pair : {pair : D.CriticalPair × D.LiftIndex // pair.1.IsMainPair pair.2}) :
+    GalRep p D.E Unit :=
+  mainSummandRep ι (pair.val.1.lValueData pair.prop.hasLiftRank (1 : D.Twist)).descentPair 1
 
 /-- A critical pair `(ν, z)` is a main pair for an index `1 ≤ j ≤ m` if `m < z ≤ r`, the tame part
 of `ν` is `D.chiMLocal ^ j`, and the weight `-c` of `ν` has `w + r - t ≤ c ≤ w` at each infinite
 place, for `w = D.liftWeight j`. Here `m` is the number of lifts, `r = D.r`, `t = D.t`, and
 `D.chiMLocal` is the fixed family of residue characters that is trivial off the chosen places. The
 data `lValueData` describe the theta lift of `ν`, untwisted, from `U(1)` to `U(2 z)`. Then there is
-an `ℓ`-adic representation `T` of rank one that is a main summand (`IsMainSummand`) for this lift
-and the constant system `1` of Hecke eigenvalues: `T` satisfies `IsMainSummandLike`, and for every
+an `p`-adic representation `T` of rank one that is a main summand (`IsConjSelfDualLiftTraceSummand`) for this lift
+and the constant system `1` of Hecke eigenvalues: `T` satisfies `IsConjSelfDualWithInertiaBounds`, and for every
 twist of the lift the Galois representations attached to lifted eigenforms have, up to
 normalisation, the trace of the twisted `T` plus a string of characters. -/
-lemma New.Selmer.mainPairSummandRep_spec {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
-    {ι : PadicIso ℓ} (p : {p : D.CriticalPair × D.LiftIndex // p.1.IsMainPair p.2}) :
-    AdmissibleMainSummand (p.val.1.lValueData p.prop.hasLiftRank (1 : D.Twist)).descentPair 1
-      (mainPairSummandRep ι p) := by
-  obtain ⟨⟨q, j⟩, hq : q.IsMainPair j⟩ := p
+lemma New.Selmer.mainPairSummandRep_spec {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p]
+    {ι : PadicIso p} (pair : {pair : D.CriticalPair × D.LiftIndex // pair.1.IsMainPair pair.2}) :
+    AdmissibleMainSummand (pair.val.1.lValueData pair.prop.hasLiftRank (1 : D.Twist)).descentPair 1
+      (mainPairSummandRep ι pair) := by
+  obtain ⟨⟨q, j⟩, hq : q.IsMainPair j⟩ := pair
   -- the main summand comes from the trivial representation, whose only jump is `0`
   let O := (q.lValueData hq.hasLiftRank (1 : D.Twist)).descentPair
   have h_lift : D.liftLevel.IsLiftSetting D.liftRankBounds D.chiMLocal O (fun _ ↦ Polynomial.X - 1) (D.levelPlaces TameChar.one) 1 :=
     isLiftSetting_mainPair 1 hq
   refine mainSummandRep_spec ι h_lift D.liftLevel_isSplit D.hasLiftTameOrder
-    D.liftRank_pow_three (D.avoidsShortTamePowers ℓ)
+    D.liftRank_pow_three (D.avoidsShortTamePowers p)
     D.liftLevel_commonInertiaOrder (fun _ hw ↦ D.chiMLocal_eq_one_of_not_isChosen hw) 1 (fun _ ↦ {0}) 1
     (isRepOfType_one (placesAboveM D) _) (by simp) ?_
   -- the shifted jump is that of `isMainSummandWeights_mainPair`

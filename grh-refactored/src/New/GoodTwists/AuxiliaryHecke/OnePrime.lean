@@ -235,21 +235,17 @@ Then `familyCoeff h𝒜 Nm der S` is the coefficient of `∏_{i ∈ S} α i` in 
 lemma familyCofactor_spec {𝒜 : J → Subring R}
     (h𝒜 : ∀ i j : J, i ≠ j → ∀ a ∈ 𝒜 i, ∀ b ∈ 𝒜 j, Commute a b) (Nm der : ∀ j : J, 𝒜 j)
     {j : J} {S : Finset J} (hj : j ∉ S) :
-    let N' := familyCofactor h𝒜 Nm der S j
-    familyCoeff h𝒜 Nm der S = N' * Nm j ∧
-      familyCoeff h𝒜 Nm der (insert j S) = N' * der j := by
+    familyCoeff h𝒜 Nm der S = familyCofactor h𝒜 Nm der S j * Nm j ∧
+      familyCoeff h𝒜 Nm der (insert j S) = familyCofactor h𝒜 Nm der S j * der j := by
   dsimp only [familyCofactor]
   constructor
   · rw [← commutingProd_update, ← piecewise_eq_of_notMem S der Nm hj, Function.update_eq_self,
       familyCoeff]
   · rw [← commutingProd_update, familyCoeff, piecewise_insert]
 
-/-- Let `ρ` map the product of the finite groups `Γ j` to the ring `R`. Let `𝒜 j` be pairwise
-commuting subrings that contain `der j` and the image of `Γ j`. Let `Nm j` be the sum of `ρ` over
-`Γ j`. There are elements `N S` that commute with every `t` commuting with all `𝒜 j`, such that
-`N ∅` is the sum of `ρ` over the whole group and, for `j ∉ S`, `N S = N' * Nm j` and
-`N (insert j S) = N' * der j` for some `N'`. One may take `N S` to be the coefficient of
-`∏_{j ∈ S} α j` in `∏ (Nm j + α j * der j)`. -/
+/-- The coefficient at a set `S` of variables in the product `∏ (Nm j + α j * der j)`.
+Here `Nm j` is the sum of `ρ` over the factor `Γ j`, and the two coefficients for each `j`
+lie in `𝒜 j`. Factors with distinct indices commute. -/
 noncomputable def normFamilyCoefficients (ρ : (∀ j : J, Γ j) →* R) (𝒜 : J → Subring R)
     (h𝒜 : ∀ i j : J, i ≠ j → ∀ a ∈ 𝒜 i, ∀ b ∈ 𝒜 j, Commute a b)
     (hρ : ∀ (j : J) (g : Γ j), ρ (Pi.mulSingle j g) ∈ 𝒜 j) {der : J → R}
@@ -267,25 +263,37 @@ noncomputable def normFamilyCofactor (ρ : (∀ j : J, Γ j) →* R) (𝒜 : J �
   let der' (j : J) : 𝒜 j := ⟨der j, h_der j⟩
   familyCofactor h𝒜 Nm der' S j
 
-/-- The norm coefficients satisfy `N ∅ = ∑ g, ρ g` and, for `j ∉ S`,
-`N S = N' * Nm j` and `N (insert j S) = N' * der j`, where `N'` is the cofactor at `j`.
-Each `N S` commutes with elements commuting with all the coefficient subrings. -/
-lemma normFamilyCoefficients_spec (ρ : (∀ j : J, Γ j) →* R) (𝒜 : J → Subring R)
+/-- An element that commutes with each coefficient subring commutes with every coefficient. -/
+lemma commute_normFamilyCoefficients
+    (ρ : (∀ j : J, Γ j) →* R) (𝒜 : J → Subring R)
+    (h𝒜 : ∀ i j : J, i ≠ j → ∀ a ∈ 𝒜 i, ∀ b ∈ 𝒜 j, Commute a b)
+    (hρ : ∀ (j : J) (g : Γ j), ρ (Pi.mulSingle j g) ∈ 𝒜 j) {der : J → R}
+    (h_der : ∀ j : J, der j ∈ 𝒜 j)
+    (x : R) (hx : ∀ j : J, ∀ a ∈ 𝒜 j, Commute x a) (S : Finset J) :
+    Commute x (normFamilyCoefficients ρ 𝒜 h𝒜 hρ h_der S) :=
+  commute_familyCoeff h𝒜 _ _ hx S
+
+/-- The empty coefficient is the norm of the representation of the product group. -/
+lemma normFamilyCoefficients_empty
+    (ρ : (∀ j : J, Γ j) →* R) (𝒜 : J → Subring R)
     (h𝒜 : ∀ i j : J, i ≠ j → ∀ a ∈ 𝒜 i, ∀ b ∈ 𝒜 j, Commute a b)
     (hρ : ∀ (j : J) (g : Γ j), ρ (Pi.mulSingle j g) ∈ 𝒜 j) {der : J → R}
     (h_der : ∀ j : J, der j ∈ 𝒜 j) :
-    let N := normFamilyCoefficients ρ 𝒜 h𝒜 hρ h_der
-    (∀ t : R, (∀ j : J, ∀ a ∈ 𝒜 j, Commute t a) → ∀ S : Finset J, Commute t (N S)) ∧
-      N ∅ = ∑ g : (j : J) → Γ j, ρ g ∧
-      ∀ (j : J) (S : Finset J), j ∉ S →
-        let N' := normFamilyCofactor ρ 𝒜 h𝒜 hρ h_der S j
+    normFamilyCoefficients ρ 𝒜 h𝒜 hρ h_der ∅ = ∑ g : (j : J) → Γ j, ρ g :=
+  familyCoeff_empty ρ h𝒜 hρ (fun _ ↦ rfl) _
 
-        N S = N' * ∑ g : Γ j, ρ (Pi.mulSingle j g) ∧ N (insert j S) = N' * der j := by
-  let Nm (j : J) : 𝒜 j := ⟨∑ g : Γ j, ρ (Pi.mulSingle j g), sum_mem fun g _ ↦ hρ j g⟩
-  let der' (j : J) : 𝒜 j := ⟨der j, h_der j⟩
-  exact ⟨fun t ht ↦ commute_familyCoeff h𝒜 Nm der' ht,
-    familyCoeff_empty ρ h𝒜 hρ (fun j ↦ rfl) der',
-    fun j S hj ↦ familyCofactor_spec h𝒜 Nm der' hj⟩
+/-- Inserting `j` replaces the norm of the factor `Γ j` by its derivative. -/
+lemma normFamilyCoefficients_cofactor
+    (ρ : (∀ j : J, Γ j) →* R) (𝒜 : J → Subring R)
+    (h𝒜 : ∀ i j : J, i ≠ j → ∀ a ∈ 𝒜 i, ∀ b ∈ 𝒜 j, Commute a b)
+    (hρ : ∀ (j : J) (g : Γ j), ρ (Pi.mulSingle j g) ∈ 𝒜 j) {der : J → R}
+    (h_der : ∀ j : J, der j ∈ 𝒜 j)
+    {j : J} {S : Finset J} (hj : j ∉ S) :
+    normFamilyCoefficients ρ 𝒜 h𝒜 hρ h_der S =
+        normFamilyCofactor ρ 𝒜 h𝒜 hρ h_der S j * ∑ g : Γ j, ρ (Pi.mulSingle j g) ∧
+      normFamilyCoefficients ρ 𝒜 h𝒜 hρ h_der (insert j S) =
+        normFamilyCofactor ρ 𝒜 h𝒜 hρ h_der S j * der j :=
+  familyCofactor_spec h𝒜 _ _ hj
 
 /-- For `j ∉ S`, the coefficient of `∏_{i ∈ S} X i` in `G (t - X j r)` is `t` times that in `G`. -/
 lemma coeff_mul_C_sub_X_mul_C_of_notMem {J T : Type*} [CommRing T] (G : MvPolynomial J T)
@@ -727,82 +735,90 @@ lemma weightedSum_mul (c : Γ →* Multiplicative (ZMod m)) (f : ZMod m → ℤ)
   exact Fintype.sum_equiv (.mulRight g) _ _ shift
 
 open scoped Classical in
-/-- The sum `∑ ρ h` over the fixed representatives `h` of `Γ / H`, namely the elements `η.out` that
-`Quotient.out` chooses in the cosets `η`. -/
-noncomputable def cosetNorm (H : Subgroup Γ) : R := ∑ η : Γ ⧸ H, ρ η.out
+/-- The sum `∑ ρ h` over the chosen representatives `h` of `Γ / H`. -/
+noncomputable def cosetNorm (H : Subgroup Γ) (reps : H.LeftTransversal := default) : R :=
+  ∑ η : Γ ⧸ H, ρ (reps.property.leftQuotientEquiv η : Γ)
 
 open scoped Classical in
-/-- The sum `∑ ρ h⁻¹` over the fixed representatives `h` of `Γ / H`. A sum `∑ f p ρ p` over `H`,
+/-- The sum `∑ ρ h⁻¹` over the chosen representatives `h` of `Γ / H`. A sum `∑ f p ρ p` over `H`,
 times this sum, is the sum over `Γ` in which `ρ (p h⁻¹)` has the weight `f p`. -/
-noncomputable def cosetNormInv (H : Subgroup Γ) : R := ∑ η : Γ ⧸ H, ρ η.out⁻¹
+noncomputable def cosetNormInv (H : Subgroup Γ) (reps : H.LeftTransversal := default) : R :=
+  ∑ η : Γ ⧸ H, ρ (reps.property.leftQuotientEquiv η : Γ)⁻¹
 
 /-- The derivative `∂ = -(∑ ρ h) B(valMinAbs) (∑ ρ h⁻¹)` attached to an additive map `B` on weights
-`ℤ/m → ℤ`, where `h` runs over the fixed representatives of `Γ / H`. For the weighted norm `B` of a
+`ℤ/m → ℤ`, where `h` runs over the chosen representatives of `Γ / H`. For the weighted norm `B` of a
 homomorphism `a : H → ℤ/m`, the middle factor is the logarithm of `a`. -/
-noncomputable def cosetDerivative (H : Subgroup Γ) (B : (ZMod m → ℤ) →+ R) : R :=
-  -(cosetNorm ρ H * B valMinAbs * cosetNormInv ρ H)
+noncomputable def cosetDerivative (H : Subgroup Γ) (B : (ZMod m → ℤ) →+ R)
+    (reps : H.LeftTransversal := default) : R :=
+  -(cosetNorm ρ H reps * B valMinAbs * cosetNormInv ρ H reps)
 
-/-- The element `p ∈ H` with `g x = h p`, where `h` is the fixed representative of the coset
+/-- The element `p ∈ H` with `g x = h p`, where `h` is the chosen representative of the coset
 `g x H`. -/
-noncomputable def cosetComponent (H : Subgroup Γ) (g x : Γ) : H :=
-  ⟨(g • x : Γ ⧸ H).out⁻¹ * (g * x), QuotientGroup.eq.1 (g • x : Γ ⧸ H).out_eq⟩
+noncomputable def cosetComponent (H : Subgroup Γ) (g x : Γ) (reps : H.LeftTransversal := default) : H :=
+  ⟨(reps.property.toLeftFun (g * x) : Γ)⁻¹ * (g * x),
+    reps.property.inv_toLeftFun_mul_mem (g * x)⟩
 
 variable {H : Subgroup Γ} [Fintype H]
 
 /-- Let `ρ` be a multiplicative map from a finite group `Γ` to a ring `R`, let `H` be a subgroup,
-and let `h` run over the representatives `η.out` that `Quotient.out` chooses for the cosets
-`η ∈ Γ / H`, so that `cosetNorm ρ H = ∑ ρ h`. For a weight `f : H → ℤ` and `x ∈ Γ`, the product
+and let `h` run over the chosen representatives for the cosets
+`η ∈ Γ / H`, so that `cosetNorm ρ H reps = ∑ ρ h`. For a weight `f : H → ℤ` and `x ∈ Γ`, the product
 `(∑ ρ h) (∑_{p ∈ H} f p ρ p) ρ x⁻¹` is the sum over `g ∈ Γ` of `f p ρ g` with
-`p = cosetComponent H g x`, the element of `H` in the unique factorisation `g = h p x⁻¹`. -/
-lemma cosetNorm_mul_sum_mul (f : H → ℤ) (x : Γ) :
-    cosetNorm ρ H * (∑ p : H, f p • ρ p) * ρ x⁻¹ = ∑ g : Γ, f (cosetComponent H g x) • ρ g := by
-  have component_eq (η : Γ ⧸ H) (p : H) : cosetComponent H (η.out * p * x⁻¹) x = p := by
-    simp [cosetComponent]
+`p = cosetComponent H g x reps`, the element of `H` in the unique factorisation `g = h p x⁻¹`. -/
+lemma cosetNorm_mul_sum_mul (f : H → ℤ) (x : Γ) (reps : H.LeftTransversal := default) :
+    cosetNorm ρ H reps * (∑ p : H, f p • ρ p) * ρ x⁻¹ = ∑ g : Γ, f (cosetComponent H g x reps) • ρ g := by
+  let r (η : Γ ⧸ H) : Γ := reps.property.leftQuotientEquiv η
+  have hη (η : Γ ⧸ H) (a : H) : (↑(r η * a) : Γ ⧸ H) = η :=
+    (QuotientGroup.mk_mul_of_mem _ a.property).trans (reps.property.quotientGroupMk_leftQuotientEquiv η)
+  have component_eq (η : Γ ⧸ H) (a : H) : cosetComponent H (r η * a * x⁻¹) x reps = a := by
+    apply Subtype.ext
+    simp [cosetComponent, toLeftFun, inv_mul_cancel_right, hη, r]
   rw [cosetNorm, sum_mul_sum, ← sum_product', sum_mul]
-  refine sum_nbij' (fun (η, p) ↦ η.out * p * x⁻¹) (fun g ↦ (↑(g * x), cosetComponent H g x))
-    (by simp) (by simp) (by simp [component_eq]) (by simp [cosetComponent]) ?_
-  rintro ⟨η, p⟩ -
-  simp only [component_eq, map_mul, mul_smul_comm, smul_mul_assoc]
+  refine sum_nbij' (fun (η, a) ↦ r η * a * x⁻¹) (fun g ↦ (↑(g * x), cosetComponent H g x reps))
+    (by simp) (by simp) (by simp [hη, component_eq]) (by simp [cosetComponent, toLeftFun, r]) ?_
+  rintro ⟨η, a⟩ -
+  simp only [component_eq, map_mul, mul_smul_comm, smul_mul_assoc, r]
 
-lemma cosetNorm_mul_norm : cosetNorm ρ H * ∑ p : H, ρ p = ∑ g : Γ, ρ g := by
-  simpa using cosetNorm_mul_sum_mul ρ (H := H) 1 1
+lemma cosetNorm_mul_norm (reps : H.LeftTransversal := default) :
+    cosetNorm ρ H reps * ∑ p : H, ρ p = ∑ g : Γ, ρ g := by
+  simpa using cosetNorm_mul_sum_mul ρ (H := H) 1 1 reps
 
 omit [Fintype H] in
 open scoped Classical in
-/-- The transfer of `a : H → A` at `g` is the product, over the fixed representatives `h` of
+/-- The transfer of `a : H → A` at `g` is the product, over the chosen representatives `h` of
 `Γ / H`, of the values of `a` at the components `p ∈ H` of `g h = h' p`. -/
-lemma transfer_eq_prod_cosetComponent {A : Type*} [CommGroup A] (a : H →* A) (g : Γ) :
-    a.transfer g = ∏ η : Γ ⧸ H, a (cosetComponent H g η.out) := by
-  have default_apply (η : Γ ⧸ H) :
-      ((default : H.LeftTransversal).property.leftQuotientEquiv η : Γ) = η.out :=
-    leftQuotientEquiv_apply Quotient.out_eq η
-  -- Compute the transfer with the transversals `g⁻¹ • default` and `default`.
-  rw [a.transfer_def (g⁻¹ • default), diff]
-  -- The factor at `η` comes from the representatives `(g • η).out` and `g * η.out` of `g • η`.
+lemma transfer_eq_prod_cosetComponent {A : Type*} [CommGroup A] (a : H →* A) (g : Γ)
+    (reps : H.LeftTransversal := default) :
+    a.transfer g = ∏ η : Γ ⧸ H, a (cosetComponent H g (reps.property.leftQuotientEquiv η : Γ) reps) := by
+  rw [a.transfer_def (g⁻¹ • reps), diff]
   congr! 3 with η
-  simp [cosetComponent, smul_apply_eq_smul_apply_inv_smul, default_apply, mul_assoc]
+  have hη : (↑(g * (reps.property.leftQuotientEquiv η : Γ)) : Γ ⧸ H) = g • η :=
+    congrArg (fun q : Γ ⧸ H ↦ g • q) (reps.property.quotientGroupMk_leftQuotientEquiv η)
+  simp [cosetComponent, toLeftFun, hη, smul_apply_eq_smul_apply_inv_smul, mul_assoc]
 
 /-- Let `ρ` map the finite group `Γ` to the ring `R`, and let `σ : R → S` be a ring map with `m = 0`
 in `S`. For a homomorphism `c` to `ℤ/m` let `L c = ∑ valMinAbs (c g) ρ g` be its logarithm, the
 `weightedSum` for the lift `valMinAbs : ℤ/m → ℤ`. For `a : H → ℤ/m` on a subgroup `H`, the elements
 `(∑ ρ h) (L a) (∑ ρ h⁻¹)` and `L a.transfer` have the same image under `σ`, where `h` runs over the
-fixed representatives of `Γ / H` and `a.transfer` is the transfer of `a` from `H` to `Γ`. -/
+chosen representatives of `Γ / H` and `a.transfer` is the transfer of `a` from `H` to `Γ`. -/
 lemma map_cosetNorm_mul_weightedSum_mul_cosetNormInv (hm : (m : S) = 0)
-    (a : H →* Multiplicative (ZMod m)) :
-    σ (cosetNorm ρ H * weightedSum (ρ.comp H.subtype) a valMinAbs * cosetNormInv ρ H) =
+    (a : H →* Multiplicative (ZMod m)) (reps : H.LeftTransversal := default) :
+    σ (cosetNorm ρ H reps * weightedSum (ρ.comp H.subtype) a valMinAbs * cosetNormInv ρ H reps) =
       σ (weightedSum ρ a.transfer valMinAbs) := by
   classical
   -- The coefficient of `g` on the left is the sum over the representatives `h` of the logarithms of
   -- the components of `g h`, which is congruent modulo `m` to the logarithm of the transfer.
   let C : (Γ → ℤ) →+ R := (Fintype.linearCombination ℤ ρ).toAddMonoidHom
-  let weight (η : Γ ⧸ H) (g : Γ) : ℤ := valMinAbs (a (cosetComponent H g η.out)).toAdd
+  let weight (η : Γ ⧸ H) (g : Γ) : ℤ :=
+    valMinAbs (a (cosetComponent H g (reps.property.leftQuotientEquiv η : Γ) reps)).toAdd
   have h_term (η : Γ ⧸ H) :
-      cosetNorm ρ H * weightedSum (ρ.comp H.subtype) a valMinAbs * ρ η.out⁻¹ = C (weight η) :=
-    cosetNorm_mul_sum_mul ρ (fun p ↦ valMinAbs (a p).toAdd) η.out
+      cosetNorm ρ H reps * weightedSum (ρ.comp H.subtype) a valMinAbs *
+        ρ (reps.property.leftQuotientEquiv η : Γ)⁻¹ = C (weight η) :=
+    cosetNorm_mul_sum_mul ρ (fun p ↦ valMinAbs (a p).toAdd) (reps.property.leftQuotientEquiv η : Γ) reps
   have h_weights (g : Γ) :
       (valMinAbs (a.transfer g).toAdd : ZMod m) = (∑ η : Γ ⧸ H, weight η) g := by
-    simp [weight, transfer_eq_prod_cosetComponent, toAdd_prod]
-  calc σ (cosetNorm ρ H * weightedSum (ρ.comp H.subtype) a valMinAbs * cosetNormInv ρ H)
+    simp [weight, transfer_eq_prod_cosetComponent a g reps, toAdd_prod]
+  calc σ (cosetNorm ρ H reps * weightedSum (ρ.comp H.subtype) a valMinAbs * cosetNormInv ρ H reps)
       = σ (C (∑ η : Γ ⧸ H, weight η)) := by
         simp only [cosetNormInv, map_sum C, mul_sum, h_term]
     _ = σ (weightedSum ρ a.transfer valMinAbs) := map_eq_of_weights_modEq hm C _ _ h_weights
@@ -827,26 +843,31 @@ in `S`. Let `a : H → ℤ/m` be a homomorphism on a subgroup `H`. Let `B` be an
 norm over `H` or a fixed left multiple of it. Then `B valMinAbs * (∑ ρ h⁻¹) * (ρ g - 1)` has the
 same image under `σ` as a right multiple `B 1 * Q` of the value of `B` at the constant weight `1`.
 Here `valMinAbs` is the weight sending `x` to its representative in `ℤ` of least absolute value, and
-`h` runs over the fixed representatives of `Γ / H`. -/
-noncomputable def cosetShiftMultiplier (a : H →* Multiplicative (ZMod m)) (g : Γ) : R :=
-  ∑ η : Γ ⧸ H, -(valMinAbs (a (cosetComponent H g η.out)).toAdd • ρ η.out⁻¹)
+`h` runs over the chosen representatives of `Γ / H`. -/
+noncomputable def cosetShiftMultiplier (a : H →* Multiplicative (ZMod m)) (g : Γ)
+    (reps : H.LeftTransversal := default) : R :=
+  ∑ η : Γ ⧸ H, -(valMinAbs (a (cosetComponent H g (reps.property.leftQuotientEquiv η : Γ) reps)).toAdd • ρ (reps.property.leftQuotientEquiv η : Γ)⁻¹)
 
 omit [Fintype H] in
-/-- After applying `σ`, the difference `B valMinAbs * cosetNormInv ρ H * (ρ g - 1)`
-equals `B 1 * cosetShiftMultiplier ρ a g`. -/
+/-- After applying `σ`, the difference `B valMinAbs * cosetNormInv ρ H reps * (ρ g - 1)`
+equals `B 1 * cosetShiftMultiplier ρ a g reps`. -/
 lemma cosetShiftMultiplier_spec (hm : (m : S) = 0) (a : H →* Multiplicative (ZMod m))
     (B : (ZMod m → ℤ) →+ R)
-    (hB : ∀ (f : ZMod m → ℤ) (p : H), B f * ρ p = B fun x : ZMod m ↦ f (x - (a p).toAdd)) (g : Γ) :
-    σ (B valMinAbs * cosetNormInv ρ H * (ρ g - 1)) = σ (B 1 * cosetShiftMultiplier ρ a g) := by
+    (hB : ∀ (f : ZMod m → ℤ) (p : H), B f * ρ p = B fun x : ZMod m ↦ f (x - (a p).toAdd)) (g : Γ)
+    (reps : H.LeftTransversal := default) :
+    σ (B valMinAbs * cosetNormInv ρ H reps * (ρ g - 1)) = σ (B 1 * cosetShiftMultiplier ρ a g reps) := by
   classical
   -- Right multiplication by `g` permutes the `h⁻¹` up to factors in `H`, which shift the weight
   -- by a constant.
-  let k (η : Γ ⧸ H) : ZMod m := (a (cosetComponent H g η.out)).toAdd
-  have permute : cosetNormInv ρ H * ρ g =
-      ∑ η : Γ ⧸ H, ρ (cosetComponent H g η.out) * ρ η.out⁻¹ := by
+  let representative (η : Γ ⧸ H) : Γ := reps.property.leftQuotientEquiv η
+  let k (η : Γ ⧸ H) : ZMod m := (a (cosetComponent H g (representative η) reps)).toAdd
+  have permute : cosetNormInv ρ H reps * ρ g =
+      ∑ η : Γ ⧸ H, ρ (cosetComponent H g (representative η) reps) * ρ (representative η)⁻¹ := by
     have term_eq (η : Γ ⧸ H) :
-        ρ (cosetComponent H g η.out) * ρ η.out⁻¹ = ρ (toPerm g η).out⁻¹ * ρ g := by
-      simp [cosetComponent, mul_assoc, ← map_mul]
+        ρ (cosetComponent H g (representative η) reps) * ρ (representative η)⁻¹ = ρ (representative (toPerm g η))⁻¹ * ρ g := by
+      have hη : (↑(g * (representative η)) : Γ ⧸ H) = g • η :=
+        congrArg (fun q : Γ ⧸ H ↦ g • q) (reps.property.quotientGroupMk_leftQuotientEquiv η)
+      simp [cosetComponent, toLeftFun, representative, hη, toPerm_apply, mul_assoc, ← map_mul]
     rw [cosetNormInv, sum_mul]
     exact (Fintype.sum_equiv (toPerm g) _ _ term_eq).symm
   have shift (y : ZMod m) :
@@ -854,14 +875,14 @@ lemma cosetShiftMultiplier_spec (hm : (m : S) = 0) (a : H →* Multiplicative (Z
     rw [← map_zsmul, ← map_sub]
     exact map_eq_of_weights_modEq hm B _ _ (by simp)
   have term_congr (η : Γ ⧸ H) :
-      σ (B valMinAbs * (ρ (cosetComponent H g η.out) * ρ η.out⁻¹ - ρ η.out⁻¹)) =
-        σ (B 1 * -(valMinAbs (k η) • ρ η.out⁻¹)) :=
-    calc σ (B valMinAbs * (ρ (cosetComponent H g η.out) * ρ η.out⁻¹ - ρ η.out⁻¹))
-        = (σ (B fun x ↦ valMinAbs (x - k η)) - σ (B valMinAbs)) * σ (ρ η.out⁻¹) := by
+      σ (B valMinAbs * (ρ (cosetComponent H g (representative η) reps) * ρ (representative η)⁻¹ - ρ (representative η)⁻¹)) =
+        σ (B 1 * -(valMinAbs (k η) • ρ (representative η)⁻¹)) :=
+    calc σ (B valMinAbs * (ρ (cosetComponent H g (representative η) reps) * ρ (representative η)⁻¹ - ρ (representative η)⁻¹))
+        = (σ (B fun x ↦ valMinAbs (x - k η)) - σ (B valMinAbs)) * σ (ρ (representative η)⁻¹) := by
           rw [mul_sub, ← mul_assoc, hB, ← sub_mul, map_mul, map_sub]
-      _ = σ (-(valMinAbs (k η) • B 1) * ρ η.out⁻¹) := by
+      _ = σ (-(valMinAbs (k η) • B 1) * ρ (representative η)⁻¹) := by
           rw [shift, ← map_sub, sub_sub_cancel_left, map_mul]
-      _ = σ (B 1 * -(valMinAbs (k η) • ρ η.out⁻¹)) := by
+      _ = σ (B 1 * -(valMinAbs (k η) • ρ (representative η)⁻¹)) := by
           rw [neg_mul, mul_neg, smul_mul_assoc, mul_smul_comm]
   unfold cosetShiftMultiplier
   rw [mul_assoc, mul_sub_one, permute, cosetNormInv, ← sum_sub_distrib, mul_sum, mul_sum,
@@ -890,13 +911,13 @@ lemma map_valMinAbs_eq_zero_of_shift {k : ℕ} (hσ : IsReductionMod σ m (2 * k
 /-- Let `ρ` map the finite group `Γ` to the ring `R`, and let `σ : R → S` be a ring map with `m = 0`
 in `S`. Let `a : H → ℤ/m` be a homomorphism on a subgroup `H`, let `B` be an additive map on weights
 `ℤ/m → ℤ` such that right multiplication by `p ∈ H` shifts the weight by `a p`, and let
-`∂ = cosetDerivative ρ H B` be `-(∑ h) B(valMinAbs) (∑ h⁻¹)`, with `h` running over the fixed
+`∂ = cosetDerivative ρ H B` be `-(∑ h) B(valMinAbs) (∑ h⁻¹)`, with `h` running over the chosen
 representatives of `Γ / H`. Let `H` fix `B 1` from the left, let `∑ p⁻¹ Ψ p = n` over `H`, and let
 `L g = L` for all `g` and `L (B 1) = 0`. If `R` has no `#H`-torsion, then `n ∂ (g - 1) ≡ Nm Z` for
 some `Z` with `L Z = 0`. -/
 noncomputable def cosetDerivativeFactor (a : H →* Multiplicative (ZMod m))
-    (B : (ZMod m → ℤ) →+ R) (Ψ : R) (g : Γ) : R :=
-  -(Ψ * B 1 * cosetShiftMultiplier ρ a g)
+    (B : (ZMod m → ℤ) →+ R) (Ψ : R) (g : Γ) (reps : H.LeftTransversal := default) : R :=
+  -(Ψ * B 1 * cosetShiftMultiplier ρ a g reps)
 
 /-- For `Z = cosetDerivativeFactor ρ a B Ψ g`, the congruence
 `σ (n • (∂ * (ρ g - 1))) = σ (Nm * Z)` holds and `L * Z = 0`. -/
@@ -905,25 +926,25 @@ lemma cosetDerivativeFactor_spec (hm : (m : S) = 0) (a : H →* Multiplicative (
     (hB : ∀ (f : ZMod m → ℤ) (p : H), B f * ρ p = B fun x : ZMod m ↦ f (x - (a p).toAdd))
     (hB_fixed : ∀ p : H, ρ p * B 1 = B 1) {Ψ L : R} {n : ℕ}
     (hΨ : ∑ p : H, ρ ↑p⁻¹ * Ψ * ρ p = n) (hL : ∀ g : Γ, L * ρ g = L) (hLB : L * B 1 = 0)
-    (h_regular : IsSMulRegular R (Fintype.card H)) (g : Γ) :
-    let Z := cosetDerivativeFactor ρ a B Ψ g
-    σ (n • (cosetDerivative ρ H B * (ρ g - 1))) = σ ((∑ k : Γ, ρ k) * Z) ∧
-      L * Z = 0 := by
-  let Q := cosetShiftMultiplier ρ a g
-  have hQ : σ (B valMinAbs * cosetNormInv ρ H * (ρ g - 1)) = σ (B 1 * Q) :=
-    cosetShiftMultiplier_spec ρ hm a B hB g
+    (h_regular : IsSMulRegular R (Fintype.card H)) (g : Γ) (reps : H.LeftTransversal := default) :
+    σ (n • (cosetDerivative ρ H B reps * (ρ g - 1))) =
+        σ ((∑ k : Γ, ρ k) * cosetDerivativeFactor ρ a B Ψ g reps) ∧
+      L * cosetDerivativeFactor ρ a B Ψ g reps = 0 := by
+  let Q := cosetShiftMultiplier ρ a g reps
+  have hQ : σ (B valMinAbs * cosetNormInv ρ H reps * (ρ g - 1)) = σ (B 1 * Q) :=
+    cosetShiftMultiplier_spec ρ hm a B hB g reps
   have nsmul_B_one : n • B 1 = (∑ p : H, ρ p) * Ψ * B 1 :=
     nsmul_eq_norm_mul (ρ.comp H.subtype) hΨ hB_fixed
   dsimp only [cosetDerivativeFactor]
   constructor
-  · calc σ (n • (cosetDerivative ρ H B * (ρ g - 1)))
-        = -(σ (cosetNorm ρ H) * n • σ (B valMinAbs * cosetNormInv ρ H * (ρ g - 1))) := by
+  · calc σ (n • (cosetDerivative ρ H B reps * (ρ g - 1)))
+        = -(σ (cosetNorm ρ H reps) * n • σ (B valMinAbs * cosetNormInv ρ H reps * (ρ g - 1))) := by
           simp only [cosetDerivative, neg_mul, smul_neg, map_neg, map_nsmul, map_mul,
             mul_smul_comm, mul_assoc]
-      _ = σ (-(cosetNorm ρ H * (n • B 1 * Q))) := by
+      _ = σ (-(cosetNorm ρ H reps * (n • B 1 * Q))) := by
           simp only [hQ, map_neg, map_nsmul, map_mul, smul_mul_assoc]
       _ = σ ((∑ g, ρ g) * -(Ψ * B 1 * Q)) := by
-          simp only [nsmul_B_one, ← cosetNorm_mul_norm ρ (H := H), mul_neg, mul_assoc]
+          simp only [nsmul_B_one, ← cosetNorm_mul_norm ρ (H := H) reps, mul_neg, mul_assoc]
   · have L_mul_eq_zero : L * (Ψ * B 1) = 0 := h_regular.right_eq_zero_of_smul <|
       calc Fintype.card H • (L * (Ψ * B 1)) = L * ((∑ p : H, ρ p) * Ψ * B 1) := by
             simp only [sum_mul, mul_sum, ← mul_assoc, hL, sum_const, card_univ]

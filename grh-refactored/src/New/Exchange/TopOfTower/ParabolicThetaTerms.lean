@@ -223,10 +223,11 @@ lemma centreCoeff_thetaIntegral_localDatum_eq_zero (hπ : ReadsAt A π) (β γ :
       D.thetaTerm V β γ f p x.val k = 0 by simp [h_sum, h_terms]
   rintro ⟨x, hx⟩ k
   -- write `q = scaleIdele E • q'` and put `Y = x' q'`, with `x'` the standard coordinates of `x`
-  obtain ⟨q', hq'⟩ : ∃ q' : GL b (𝔸 E), scaleIdele E • q' = q := MulAction.surjective _ q
+  let q' : GL b (𝔸 E) := (scaleIdele E)⁻¹ • q
+  have hq' : scaleIdele E • q' = q := smul_inv_smul (scaleIdele E) q
   let Y : Matrix a b (𝔸 E) := V.x⁻¹.val * x.map toAdele * q'.val
   have hY : V.x⁻¹.val * x.map toAdele * q.val = scaleIdele E • Y := by
-    subst hq'
+    rw [← hq']
     exact Matrix.mul_smul ..
   -- the Gram matrix of `k⁻¹ Y` is congruent to `T` by `q'`, so the real slice there is zero
   have h_gram : (k⁻¹.adeleMatrix * Y)ᴴ * stdForm E t * (k⁻¹.adeleMatrix * Y) =

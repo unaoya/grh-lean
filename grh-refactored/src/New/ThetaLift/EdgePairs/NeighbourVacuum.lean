@@ -1,6 +1,7 @@
 module
 
 public import New.ThetaLift.EdgePairs.NeighbourLattice
+public import New.ThetaLift.Chains.Gluing
 
 /-!
 # The vacuum of the neighbour lattice

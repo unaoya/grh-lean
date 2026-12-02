@@ -493,9 +493,11 @@ lemma conjTranspose_inclMatrix_mul_mul_inclMatrix {l m n : Type*} [Fintype n] [D
 /-- The Gram matrix of the frame `F = (e₁, …, e_ϱ, z)` for the form `𝔰.J₁` is
 `diagLast 0 - 1 = diag(0, …, 0, -1)`. -/
 lemma frameCols_gram_frameCols : 𝔰.frameColsᴴ * 𝔰.J₁ * 𝔰.frameCols = diagLast 0 - 1 := by
-  rw [conjTranspose_inclMatrix_mul_mul_inclMatrix]
-  simp [splitGram, middleGram, diagLast, ← ext_iff, Matrix.one_apply, diagonal_apply,
-    forall_fin_succ', Fin.ne_of_gt]
+  rw [frameCols_J₁_gram]
+  ext a b
+  cases a using lastCases <;> cases b using lastCases <;>
+    simp [diagLast, Matrix.one_apply, diagonal_apply,
+      (castSucc_lt_last _).ne']
 
 /-- The products for the form `𝔰.J₁` of the columns of `𝔰.frameCols` = (e₁, …, e_ϱ, z) with those of
 `𝔰.dualFrameCols` = (e*₁, …, e*_ϱ, x_{k₀}) form the matrix `diagLast 0 = diag(1, …, 1, 0)`, that is,
@@ -621,9 +623,8 @@ lemma gramSection_eventuallyEq {Z : 𝔰.FrameMatrix} (hZ : Z ∈ 𝔰.openCell)
 frame (e₁, …, e_ϱ, z) and `J₁ = 𝔰.J₁`. -/
 lemma realFrameGram_eq_conjTranspose_mul (γ : 𝔰.G₁) :
     realFrameGram γ = 𝔰.frameColsᴴ * 𝔰.J₁ *
-      (((γ : GL 𝔰.BesselIndex ℂ) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) * 𝔰.frameCols) := by
-  rw [← Matrix.mul_assoc, Matrix.mul_assoc 𝔰.frameColsᴴ,
-    conjTranspose_inclMatrix_mul_mul_inclMatrix, realFrameGram, frameGram]
+      (((γ : GL 𝔰.BesselIndex ℂ) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) * 𝔰.frameCols) :=
+  realFrameGram_eq γ
 
 /-- On Ω the map `Z ↦ γ_Z` is a section of `γ ↦ Z(γ) = Fᴴ J₁ γ F` (`realFrameGram`, with `F` the
 frame): `Z(γ_Z) = Z`. -/

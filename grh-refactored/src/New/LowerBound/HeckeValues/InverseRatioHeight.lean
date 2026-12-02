@@ -13,7 +13,7 @@ small valuation at `ℓ`. With the bound for the denominators of the projections
 lift, this bounds the valuation of the squared norm of the twisted lift from above. Here
 `New.HeightLe c y` says that the family `y ι`, one number for each `ι : ℂ ≃ ℚ̄_ℓ`, has height at
 most `c`; the file bounds the heights of inverse ratios of twisted to untwisted Hecke values, with
-twists along a family `θ` with `New.Data.IsRegularFamily`.
+twists along a family `θ` with `New.Data.HasPrimewiseTwistBounds`.
 
 ## Main definitions and results
 
@@ -40,7 +40,7 @@ Notions from other files:
 The data `D` over the parameters `P` supply the CM field `D.E`, with `f` infinite places and
 `D.towerExp` its index in the tower over `K = ℚ(i√d)`, the natural numbers `m`, `k`, `r`, `t`, `M`
 and `a`, and the reals `b`, `x`, `x₁` of the bounds. Here `M ^ f` is the norm of the product of the
-chosen places, `x` the length of the prime sum, `denominatorBudget = f a log³ b / (m k)` and
+chosen places, `x` the length of the prime sum, `projectionDenominatorLogBudget = f a log³ b / (m k)` and
 `directionAmount` the sum over the infinite places `σ` of `jetSize (κ σ) - primeSum (κ σ) σ`, where
 `κ = D.weight`, `jetSize` is the size of a derivative and `primeSum` measures its guaranteed
 divisibility.
@@ -71,20 +71,20 @@ variable {P : Parameters} {D : Data P}
 /-- The logarithmic errors for the untwisted norm, projection denominators, two auxiliary
 ratios and the two conjugate test-form multipliers in the inverse ratio of one main pair. -/
 def mainPairInverseRatioLogError (D : Data P) : ℝ :=
-  (D.x ^ 33 + 8 * D.f) + D.denominatorBudget + 2 * D.x₁ +
+  (D.x ^ 33 + 8 * D.f) + D.projectionDenominatorLogBudget + 2 * D.x₁ +
     2 * (D.f * D.m / D.k * D.b + 3 * D.x ^ 34)
 
 /-- Let `θ ι` be `m`-fold twists (characters of weight zero whose first `m` powers are ramified at
 every place of the modulus), one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. Let them form a
-regular family (`IsRegularFamily`): the modulus is prime to `p`, the inverse ratios of `L`-values of
+regular family (`HasPrimewiseTwistBounds`): the modulus is prime to `p`, the inverse ratios of `L`-values of
 ramified pairs have height at most the second cut-off `x₁ = D.x₁`, and the logarithmic denominators
-of projections to lifts add up over `p` to at most `denominatorBudget`. Let `mainPair = (ν, z)` be a main
+of projections to lifts add up over `p` to at most `projectionDenominatorLogBudget`. Let `mainPair = (ν, z)` be a main
 pair for `j` (`IsMainPair`) and `mainPair.ratio ϑ = |L(z, (ν ϑ)⁻¹)| / |L(z, ν⁻¹)|`, without the Euler
 factors at the level. Then the family over `ι` of the inverse ratios at `ϑ = (θ ι) ^ j` has height
 (`New.HeightLe`) at most `mainPairInverseRatioLogError - directionAmount`. Here
-`denominatorBudget = f a log³ b / (m k)`. -/
-theorem heightLe_inv_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegularFamily θ D.regularRatioLogBound
-      D.regularProjectionLogBound D.regularDenominatorBound)
+`projectionDenominatorLogBudget = f a log³ b / (m k)`. -/
+theorem heightLe_inv_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.HasPrimewiseTwistBounds θ D.regularRatioLogBound
+      D.regularProjectionLogBound D.mainPairProjectionPairingLogBound)
     (j : D.LiftIndex) (mainPair : D.CriticalPair) (hMainPair : mainPair.IsMainPair j) :
     HeightLe (D.mainPairInverseRatioLogError - D.directionAmount) fun ι : PrimePadicIso ↦
       (mainPair.ratio ((θ ι).powTwist j))⁻¹ := by
@@ -134,15 +134,12 @@ theorem heightLe_inv_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegu
   let projectedPairing (ι : PrimePadicIso) : ℂ :=
     inner ℂ ((ℂ ∙ φ ι).starProjection (Ξ ι)) ((ℂ ∙ φ ι).starProjection (Ξ' ι))
   have h_proj_local (ι : PrimePadicIso) :
-      ‖ι.iso (projectedPairing ι)‖ ≤ exp (D.regularDenominatorBound ι.prime) := by
-    have h_line : (ℂ ∙ (lValueData h_rank ((θ ι).powTwist j)).pairLift) = ℂ ∙ φ ι :=
-      (span_singleton_smul_eq
-        (left_ne_zero_of_smul (normalizedPairLift_ne_zero h_rank .one)).isUnit _).symm
-    simpa only [projectedPairing, h_line] using
+      ‖ι.iso (projectedPairing ι)‖ ≤ exp (D.mainPairProjectionPairingLogBound ι.prime) := by
+    simpa only [projectedPairing, φ] using
       (hθ.hasDenominatorsLe j ι).mainPair mainPair hMainPair (hΞ ι) (hΞ' ι)
-  have h_proj : HeightLe D.denominatorBudget projectedPairing :=
-    (HeightLe.of_le D.sum_regularDenominatorBound_le h_proj_local).mono
-      D.regularDenominatorLogSumBound_le_denominatorBudget fun _ ↦ le_rfl
+  have h_proj : HeightLe D.projectionDenominatorLogBudget projectedPairing :=
+    (HeightLe.of_le D.sum_mainPairProjectionPairingLogBound_le h_proj_local).mono
+      D.regularDenominatorLogSumBound_le_projectionDenominatorLogBudget fun _ ↦ le_rfl
   -- The two pairings give the finite-place estimate with the same multiplier at every place.
   let pairing (ι : PrimePadicIso) : ℂ := inner ℂ (Ξ ι) (φ ι) * inner ℂ (φ ι) (Ξ' ι)
   let primeCost (p : ℕ) : ℝ := 2 • (D.localPrimeSumTotal p * log p)
@@ -165,7 +162,7 @@ theorem heightLe_inv_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegu
       h_pair_arch h_pair_local fun T hT ↦
         add_le_add_right (D.sum_localPrimeSumTotal_mul_log_le T hT) _
   refine ((((heightLe_norm_normalizedPairLift_sq hMainPair).mul h_proj).mul
-    (((hθ.toHasSmallRatios.height_le j q₂ 1 h_ram).mono
+    (((hθ.toHasCoprimeModuliAndInverseRatioBounds.height_le j q₂ 1 h_ram).mono
       D.regularRatioLogSumBound_le_x₁ (fun _ ↦ le_rfl)).pow 2)).mul h_pair).mono ?_ fun ι ↦ ?_
   · rw [mainPairInverseRatioLogError, directionAmount, sum_sub_distrib]
     ring_nf
@@ -201,9 +198,9 @@ theorem heightLe_inv_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegu
   exact mul_le_of_le_one_left (norm_nonneg _) (norm_natCast_le_one ..)
 
 /-- Let `θ ι` be `m`-fold twists, one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. Let them
-form a regular family (`IsRegularFamily`): the modulus is prime to `p`, the inverse ratios of
+form a regular family (`HasPrimewiseTwistBounds`): the modulus is prime to `p`, the inverse ratios of
 `L`-values of ramified pairs have height at most the second cut-off `x₁ = D.x₁`, and the logarithmic
-denominators of projections to lifts add up over `p` to at most `denominatorBudget`. Let
+denominators of projections to lifts add up over `p` to at most `projectionDenominatorLogBudget`. Let
 `1 ≤ j ≤ m`, and let `heckeValueProd j ϑ` be the product of the Hecke values `lValueProd` of the
 three pairs `exchangePair j i`, twisted by `ϑ` or its inverse: the pair made from the character of
 the `j`-th lift, and two flat pairs of tame parts `D.chiMLocal ^ (± j)` at the points `m` and
@@ -211,8 +208,8 @@ the `j`-th lift, and two flat pairs of tame parts `D.chiMLocal ^ (± j)` at the 
 `1` has height (`New.HeightLe`) at most `10 m x₁ + k (mainPairInverseRatioLogError - directionAmount)`.
 The factorization is `heckeValueRatioFactors_spec`. -/
 theorem heightLe_inv_heckeValueProd_div {θ : PrimePadicIso → D.MFoldTwist}
-    (hθ : D.IsRegularFamily θ D.regularRatioLogBound
-      D.regularProjectionLogBound D.regularDenominatorBound) (j : D.LiftIndex) :
+    (hθ : D.HasPrimewiseTwistBounds θ D.regularRatioLogBound
+      D.regularProjectionLogBound D.mainPairProjectionPairingLogBound) (j : D.LiftIndex) :
     HeightLe (10 * D.m * D.x₁ + D.k * (D.mainPairInverseRatioLogError - D.directionAmount))
       fun ι : PrimePadicIso ↦ (heckeValueProd j ((θ ι).powTwist j) / heckeValueProd j 1)⁻¹ := by
   -- A main pair costs `mainPairInverseRatioLogError - directionAmount`, and a ramified pair costs `x₁`.
@@ -229,7 +226,7 @@ theorem heightLe_inv_heckeValueProd_div {θ : PrimePadicIso → D.MFoldTwist}
     HeightLe.prod fun a ha ↦ heightLe_inv_ratio hθ j _ (h_main a ha)
   have h_height_ram : HeightLe (∑ _b ∈ B, D.x₁)
       (∏ b ∈ B, fun ι ↦ ((q b).ratio ((θ ι).powTwist j) (s b))⁻¹) :=
-    HeightLe.prod fun b _ ↦ (hθ.toHasSmallRatios.height_le j _ _ (h_ram b)).mono
+    HeightLe.prod fun b _ ↦ (hθ.toHasCoprimeModuliAndInverseRatioBounds.height_le j _ _ (h_ram b)).mono
       D.regularRatioLogSumBound_le_x₁ fun _ ↦ le_rfl
   refine hθ.heightLe_of_eq_zpow_mul ((h_height_main.mul h_height_ram).pow 2) (le_of_eq ?_)
     fun ι h_ne ↦ ⟨-e, ?_⟩

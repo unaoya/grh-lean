@@ -7,11 +7,11 @@ public import New.GoodTwists.Selmer.AuxiliaryPrimes -- shake: keep
 /-!
 # Stickelberger systems
 
-A Stickelberger system consists of elements `Θ_Q` of the group rings over `ℤ̄_ℓ` of the class groups
+A Stickelberger system consists of elements `Θ_Q` of the group rings over `ℤ̄_p` of the class groups
 `Cl_Q` of norm-one finite ideles, one for each finite set `Q` of places. Their values under
 characters for `Q` change by Euler factors when `Q` grows to an auxiliary set. A character for
-`Q` is a Galois character with `IsFromU1 (placesDividing E ℓ) Q`; it is read on `Cl_Q` through
-`y / ȳ ↦ Art y`. Its order is not assumed to be a power of `ℓ`.
+`Q` is a Galois character with `IsFromU1 (placesDividing E p) Q`; it is read on `Cl_Q` through
+`y / ȳ ↦ Art y`. Its order is not assumed to be a power of `p`.
 
 * `New.Selmer.U1ClassGroup`, `New.Selmer.groupRingEval`: the group `Cl_Q`, and the value of a
   function on the Galois group at an element of its group ring.
@@ -28,8 +28,8 @@ Notions from other files:
   modulus `I` away from these places.
 * `New.IsAuxiliary S Q`: the places of `Q` have prime norm, neither they nor their conjugates lie in
   `S`, and their conjugates lie outside `Q`.
-* `New.ellVal`: the valuation `v` on `ℚ̄_ℓ` with `v ℓ = 1`, cut off below at `0`; `New.intQpBar ℓ`
-  is the ring `ℤ̄_ℓ` of integral elements.
+* `New.ellVal`: the valuation `v` on `ℚ̄_p` with `v p = 1`, cut off below at `0`; `New.intQpBar p`
+  is the ring `ℤ̄_p` of integral elements.
 * `New.artinMap`: the Artin map from the finite ideles to the abelianised Galois group.
 
 ## Relation to the literature
@@ -215,18 +215,18 @@ lemma eulerFactor_zpow_units (δ : ℤˣ) :
 
 end EulerFactor
 
-variable (ℓ : ℕ) [ThePrime ℓ] {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
+variable (p : ℕ) [ThePrime p] {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
 
 open scoped Classical in
 /-- A Stickelberger system for a finite set `S₀` of places of the CM field `E` and an element `g₀`
 of `Gal(Ω/E)` consists of a character `ϑ = twistChar` unramified outside `S₀` with `ϑ g₀ ≠ 1`, a
 list of integers `exponents`, and an element `Θ_Q = element Q` of the group ring of `Cl_Q` over
-`ℤ̄_ℓ` for every finite set `Q` of places, whose values under characters for `Q` change by Euler
+`ℤ̄_p` for every finite set `Q` of places, whose values under characters for `Q` change by Euler
 factors when a place is added to `Q` such that the enlarged set is auxiliary for `S₀`. -/
 structure StickelbergerSystem (S₀ : Finset (FinPlace E)) (g₀ : Gal(Ω/E)) where
   /-- The character `ϑ` by which the characters `ψ` are twisted in the Euler factors. -/
-  twistChar : Gal(Ω/E) →* (PadicAlgCl ℓ)ˣ
-  /-- `ϑ` is continuous; so its values are `ℓ`-adic units. -/
+  twistChar : Gal(Ω/E) →* (PadicAlgCl p)ˣ
+  /-- `ϑ` is continuous; so its values are `p`-adic units. -/
   continuous_twistChar : Continuous twistChar
   /-- `ϑ` is unramified outside `S₀`. -/
   unramified : ∀ g ∈ inertiaAbove (S₀ : Set (FinPlace E))ᶜ, twistChar g = 1
@@ -235,55 +235,55 @@ structure StickelbergerSystem (S₀ : Finset (FinPlace E)) (g₀ : Gal(Ω/E)) wh
   /-- The list of exponents `e` of `(N P)⁻¹` in the Euler factors. -/
   exponents : List ℤ
   /-- The element `Θ_Q` of the group ring of `Cl_Q` attached to a finite set `Q` of places. -/
-  element (Q : Finset (FinPlace E)) : MonoidAlgebra (intQpBar ℓ) (U1ClassGroup Q)
+  element (Q : Finset (FinPlace E)) : MonoidAlgebra (intQpBar p) (U1ClassGroup Q)
   /-- The trivial character does not vanish at the element for the empty set. -/
-  one_element_empty_ne_zero : groupRingEval (1 : Gal(Ω/E) →* PadicAlgCl ℓ) (element ∅) ≠ 0
+  one_element_empty_ne_zero : groupRingEval (1 : Gal(Ω/E) →* PadicAlgCl p) (element ∅) ≠ 0
   /-- The norm relation: for a character `ψ` for `Q`, adding a prime `P` to `Q` multiplies the
   value of `ψ` by the factors `1 - (ϑ ψ)(φ) ^ (±1) (N P) ^ (-e)`, where `φ` is any Frobenius
   element at `P`. As both signs occur, arithmetic and geometric Frobenius elements give the same
   product. -/
   element_insert (Q : Finset (FinPlace E)) (P : FinPlace E) (hP : P ∉ Q)
-    (hQ : IsAuxiliary S₀ (insert P Q)) (ψ : Gal(Ω/E) →* PadicAlgCl ℓ)
-    (hψ : IsFromU1 (placesDividing E ℓ) Q ψ) (A : ClosurePlace) (hA : IsPlaceOver A P)
+    (hQ : IsAuxiliary S₀ (insert P Q)) (ψ : Gal(Ω/E) →* PadicAlgCl p)
+    (hψ : IsFromU1 (placesDividing E p) Q ψ) (A : ClosurePlace) (hA : IsPlaceOver A P)
     (φ : Gal(Ω/E)) (hφ : IsFrob A P.q φ) :
     groupRingEval ψ (element (insert P Q)) =
-      groupRingEval ψ (element Q) * eulerFactor exponents ((twistChar φ : PadicAlgCl ℓ) * ψ φ) P.q
+      groupRingEval ψ (element Q) * eulerFactor exponents ((twistChar φ : PadicAlgCl p) * ψ φ) P.q
 
 namespace StickelbergerSystem
 
-variable {ℓ} {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)} (Y : StickelbergerSystem ℓ S₀ g₀)
+variable {p} {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)} (Y : StickelbergerSystem p S₀ g₀)
 
 /-- For a Stickelberger system `Y`, the number `β = v(1(Θ_∅)) + ∑_e 2 v(ϑ(g₀) - 1)`. Here `v` is
-the `ℓ`-adic valuation `ellVal`, `ϑ = Y.twistChar`, `g₀` is the Galois element at which the system
+the `p`-adic valuation `ellVal`, `ϑ = Y.twistChar`, `g₀` is the Galois element at which the system
 has `ϑ(g₀) ≠ 1`, `e` runs over the list `Y.exponents`, and `1(Θ_∅)` is the value of the trivial
 character at the group-ring element `Θ_∅ = Y.element ∅`. -/
 def β : ℝ≥0∞ :=
-  ellVal (groupRingEval (1 : Gal(Ω/E) →* PadicAlgCl ℓ) (Y.element ∅)) +
-    Y.exponents.length * (2 * ellVal (Y.twistChar g₀ - 1 : PadicAlgCl ℓ))
+  ellVal (groupRingEval (1 : Gal(Ω/E) →* PadicAlgCl p) (Y.element ∅)) +
+    Y.exponents.length * (2 * ellVal (Y.twistChar g₀ - 1 : PadicAlgCl p))
 
-/-- The values of the character `Y.twistChar` (written `ϑ`), read in `PadicAlgCl ℓ`, have norm one,
+/-- The values of the character `Y.twistChar` (written `ϑ`), read in `PadicAlgCl p`, have norm one,
 as `ϑ` is continuous on a compact group. -/
-lemma norm_twistChar (g : Gal(Ω/E)) : ‖(Y.twistChar g : PadicAlgCl ℓ)‖ = 1 :=
+lemma norm_twistChar (g : Gal(Ω/E)) : ‖(Y.twistChar g : PadicAlgCl p)‖ = 1 :=
   norm_eq_one_of_continuous Y.continuous_twistChar g
 
 /-- Let `Y` be a Stickelberger system, so `Θ_Q = Y.element Q` is an element of the group ring over
-`ℤ̄_ℓ` of the group `Cl_Q` of norm-one idele classes. The value of the trivial character at `Θ_Q`
-has norm at most one, as it is the image of an element of `ℤ̄_ℓ`. -/
+`ℤ̄_p` of the group `Cl_Q` of norm-one idele classes. The value of the trivial character at `Θ_Q`
+has norm at most one, as it is the image of an element of `ℤ̄_p`. -/
 lemma norm_groupRingEval_one_element_le_one (Q : Finset (FinPlace E)) :
-    ‖groupRingEval (1 : Gal(Ω/E) →* PadicAlgCl ℓ) (Y.element Q)‖ ≤ 1 := by
-  have h_coe : ((groupRingEval (fun _ ↦ 1) (Y.element Q) : intQpBar ℓ) : PadicAlgCl ℓ) =
-      groupRingEval (1 : Gal(Ω/E) →* PadicAlgCl ℓ) (Y.element Q) :=
-    map_groupRingEval (Algebra.linearMap (intQpBar ℓ) (PadicAlgCl ℓ)) (fun _ ↦ 1) (Y.element Q)
+    ‖groupRingEval (1 : Gal(Ω/E) →* PadicAlgCl p) (Y.element Q)‖ ≤ 1 := by
+  have h_coe : ((groupRingEval (fun _ ↦ 1) (Y.element Q) : intQpBar p) : PadicAlgCl p) =
+      groupRingEval (1 : Gal(Ω/E) →* PadicAlgCl p) (Y.element Q) :=
+    map_groupRingEval (Algebra.linearMap (intQpBar p) (PadicAlgCl p)) (fun _ ↦ 1) (Y.element Q)
   rw [← h_coe]
   exact norm_coe_le_one _
 
 /-- For a Stickelberger system `Y` for `S₀` and `g₀`, the number
-`β = v(1(Θ_∅)) + ∑_e 2 v(ϑ(g₀) - 1)` is finite. Here `v` is the `ℓ`-adic valuation, infinite only
+`β = v(1(Θ_∅)) + ∑_e 2 v(ϑ(g₀) - 1)` is finite. Here `v` is the `p`-adic valuation, infinite only
 at `0`, `ϑ = Y.twistChar`, `e` runs over `Y.exponents`, and `1(Θ_∅)` is the value of the trivial
 character at the group-ring element `Y.element ∅`; by the axioms of the system this value is not
 `0` and `ϑ(g₀) ≠ 1`. -/
 lemma β_ne_top : Y.β ≠ ⊤ := by
-  have h_ϑ : (Y.twistChar g₀ - 1 : PadicAlgCl ℓ) ≠ 0 :=
+  have h_ϑ : (Y.twistChar g₀ - 1 : PadicAlgCl p) ≠ 0 :=
     sub_ne_zero.2 (Units.val_eq_one.not.2 Y.twistChar_apply_ne_one)
   simp [β, ENNReal.mul_eq_top, ellVal_eq_top_iff, Y.one_element_empty_ne_zero, h_ϑ]
 
@@ -293,17 +293,17 @@ open scoped Classical in
 character `ϑ = Y.twistChar` unramified outside `S₀` with `ϑ g₀ ≠ 1`, a list `Y.exponents` of
 integers, and group-ring elements `Θ_Q = Y.element Q` with a norm relation. Let `Q` and `I` be
 disjoint with `Q ∪ I` auxiliary for `S₀`, let the Galois character `ψ` come from an idele class
-character of modulus `Q` trivial above `ℓ` (`IsFromU1`), and for `v` in `I`, of norm `v.q`, let
+character of modulus `Q` trivial above `p` (`IsFromU1`), and for `v` in `I`, of norm `v.q`, let
 `φ v` be a Frobenius element at a place (valuation subring) `A v : ClosurePlace` of `Ω` over `v`.
 Then the value of `ψ` at `Θ_{Q ∪ I}` is its value at `Θ_Q` times the factors
 `1 - (ϑ ψ)(φ v) ^ (±1) (v.q) ^ (-e)` for `v` in `I`, `e` in the list and both signs. -/
-lemma groupRingEval_element_union (Y : StickelbergerSystem ℓ S₀ g₀)
+lemma groupRingEval_element_union (Y : StickelbergerSystem p S₀ g₀)
     {Q I : Finset (FinPlace E)} (h_disj : Disjoint Q I) (h_aux : IsAuxiliary S₀ (Q ∪ I))
-    {ψ : Gal(Ω/E) →* PadicAlgCl ℓ} (hψ : IsFromU1 (placesDividing E ℓ) Q ψ)
+    {ψ : Gal(Ω/E) →* PadicAlgCl p} (hψ : IsFromU1 (placesDividing E p) Q ψ)
     {A : FinPlace E → ClosurePlace} (hA : ∀ v ∈ I, IsPlaceOver (A v) v)
     {φ : FinPlace E → Gal(Ω/E)} (hφ : ∀ v ∈ I, IsFrob (A v) v.q (φ v)) :
     groupRingEval ψ (Y.element (Q ∪ I)) = groupRingEval ψ (Y.element Q) *
-      ∏ v ∈ I, eulerFactor Y.exponents ((Y.twistChar (φ v) : PadicAlgCl ℓ) * ψ (φ v)) v.q := by
+      ∏ v ∈ I, eulerFactor Y.exponents ((Y.twistChar (φ v) : PadicAlgCl p) * ψ (φ v)) v.q := by
   induction I using Finset.induction_on with
   | empty => rw [union_empty, prod_empty, mul_one]
   | insert v I hv ih =>
@@ -313,7 +313,7 @@ lemma groupRingEval_element_union (Y : StickelbergerSystem ℓ S₀ g₀)
     rw [union_insert] at h_aux ⊢
     have h_insert : groupRingEval ψ (Y.element (insert v (Q ∪ I))) =
         groupRingEval ψ (Y.element (Q ∪ I)) *
-          eulerFactor Y.exponents ((Y.twistChar (φ v) : PadicAlgCl ℓ) * ψ (φ v)) v.q :=
+          eulerFactor Y.exponents ((Y.twistChar (φ v) : PadicAlgCl p) * ψ (φ v)) v.q :=
       Y.element_insert (Q ∪ I) v (notMem_union.2 ⟨hvQ, hv⟩) h_aux ψ
         (hψ.mono (coe_subset.2 subset_union_left)) (A v) hAv (φ v) hφv
     rw [h_insert, prod_insert hv, ih h_disj' (h_aux.mono (subset_insert _ _)) hA hφ]

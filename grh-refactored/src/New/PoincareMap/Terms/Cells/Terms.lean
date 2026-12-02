@@ -8,7 +8,7 @@ public import New.PoincareMap.Data.BesselLevelStructure
 public import Lib.Adelic.SemilocalAnalysis.LocalFactors
 public import Lib.Shimura.HeckeTower.HeckeData
 public import New.PoincareMap.Data.FillingDataAndTerms
-public import New.ThetaFunction.General.AdelicRepresentatives
+public import New.NumberTheory.Fields.AdelicRepresentatives
 
 /-!
 # Near terms in the filling theorem: frames, cell ranks, nearness and integrality
@@ -75,12 +75,18 @@ def commonLink (γ γ' : T.G) : Submodule R (𝔰.κ → R) :=
   (link γ ⊓ link γ' ⊓ (BesselSeriesData.zRowBlockDiagonal T).mulVecLin.ker).map
     (LinearMap.funLeft R R (Sum.inl ∘ .inl))
 
+/-- The two column flags admit a common combination supported at indices at most `j`,
+with coefficients `μ` and `μ'` at `j`. -/
+def PairOccursInColumnsAt {F ι : Type*} [CommSemiring F] {n : ℕ}
+    (P P' : Matrix ι (Fin (n + 1)) F) (μ μ' : F) (j : Fin (n + 1)) : Prop :=
+  ∃ x y : Fin (n + 1) → F, P *ᵥ x = P' *ᵥ y ∧ x j = μ ∧ y j = μ' ∧ ∀ b > j, x b = 0 ∧ y b = 0
+
 /-- The frame f = (e₁, …, e_ϱ, z) and its image γf satisfy fx = γfy for some coefficient vectors
 x, y that vanish at indices above a and have x_a = c, y_a = c'. -/
 def PairOccursAt (γ : T.G) (c c' : R) (a : Fin (𝔰.ϱ + 1)) : Prop :=
-  ∃ x y : Fin (𝔰.ϱ + 1) → R,
-    frameImage (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex R) *ᵥ x = frameImage γ.val.val *ᵥ y ∧
-    x a = c ∧ y a = c' ∧ ∀ b : Fin (𝔰.ϱ + 1), b > a → x b = 0 ∧ y b = 0
+  PairOccursInColumnsAt (frameImage (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex R))
+    (frameImage γ.val.val) c c' a
+
 
 /-- For some c with c c̄ = 1 and every index a ≥ j (counted from 0), the flags of f and γf share a
 vector with leading coefficients c and 1 at a. -/
@@ -301,10 +307,11 @@ lemma map_termDisc_eq_norm {γ : S.G E} (v : InfinitePlace E) :
   -- Cramer's rule gives `y` with `S.frameProducts γ *ᵥ y = (0, …, 0, det (S.frameProducts γ))` and
   -- last coordinate the leading `ϱ × ϱ` minor; then the norm identity writes
   -- `Φ v (S.termDisc γ)` as `N` times a sum of squares.
-  obtain ⟨y, hy, h_last⟩ : ∃ y : Fin (𝔰.ϱ + 1) → E,
+  let y := (S.frameProducts γ).adjugate.col 𝔰.top
+  obtain ⟨hy, h_last⟩ :
       S.frameProducts γ *ᵥ y = Pi.single 𝔰.top (S.frameProducts γ).det ∧
-      y 𝔰.top = leadingMinor (S.frameProducts γ) 𝔰.top.castSucc :=
-    exists_mulVec_eq_single_det (S.frameProducts γ)
+        y 𝔰.top = leadingMinor (S.frameProducts γ) 𝔰.top.castSucc :=
+    adjugate_col_last_spec (S.frameProducts γ)
   set q : ℝ := ‖Φ v (S.frameProducts γ).det‖ ^ 2 - (S.N * ‖Φ v (y 𝔰.top)‖) ^ 2 with hq
   have h_eq : S.N * ∑ i : 𝔰.κ, ‖Φ v ((frameImage γ.val.val *ᵥ y) (𝔰.indexX₀ i))‖ ^ 2 = q :=
     mul_sum_norm_sq_frameImage_mulVec_eq hy v

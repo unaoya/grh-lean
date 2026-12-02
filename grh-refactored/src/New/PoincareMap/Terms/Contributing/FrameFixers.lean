@@ -164,11 +164,6 @@ open Matrix Fin
 variable {F ι : Type*} [Field F] {n : ℕ} {P P' : Matrix ι (Fin (n + 1)) F}
   {x y : Fin (n + 1) → F} {μ μ' : F} {j l : Fin (n + 1)}
 
-/-- Some vector lies in the span of the columns of index at most `j` of both `P` and `P'`, and
-its coefficients at `j` are `μ` and `μ'`. -/
-def PairOccursInColumnsAt (P P' : Matrix ι (Fin (n + 1)) F) (μ μ' : F) (j : Fin (n + 1)) : Prop :=
-  ∃ x y : Fin (n + 1) → F, P *ᵥ x = P' *ᵥ y ∧ x j = μ ∧ y j = μ' ∧ ∀ b > j, x b = 0 ∧ y b = 0
-
 /-- The index `j` is the top index of the vector with coordinates `x` in one frame and `y` in the
 other: the least index above which both vanish. -/
 def IsTopIndex (x y : Fin (n + 1) → F) (j : Fin (n + 1)) : Prop :=

@@ -5,7 +5,6 @@ public import Lib.Weil.DualPair.LevelModulus
 public import New.JetEstimates.Sharpness.ResolutionForms
 public import New.JetEstimates.Sharpness.PowerSeriesCopies
 public import Lib.Weil.ThetaExpansions.FourierInversion
-public import New.ThetaFunction.TightFrames.ShortVectors
 
 /-!
 # Taylor coefficients of indicator data

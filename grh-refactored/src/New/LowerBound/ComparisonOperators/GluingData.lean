@@ -1,6 +1,7 @@
 module
 
-public import New.ThetaLift.GoodLifts.ChainGoodLifts
+public import New.ThetaLift.SingleLifts.DescentPairOfData
+public import New.ThetaLift.SingleLifts.ChainGoodLifts
 public import New.AutomorphicForm.FormSpaces.GoodFormMultiplicities
 public import New.LowerBound.ComparisonGeometry.GluedForms
 public import New.LowerBound.ComparisonOperators.ProductsSpan

@@ -22,10 +22,10 @@ open Polynomial Fintype Module Filter Patching Isotypic Real LinearMap LevelPlac
 `E`, that lifts a system with a main summand whose twist by `ϑ.invAvatar` has a Selmer group with
 divisible coefficients of length at most `sel` (`HasDivisibleSelmerLengthLe`).
 The parameter `d` specifies the labels, eigenvalues, main summand and twisted lattice data. -/
-structure IsLiftGenerator {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
+structure IsLiftGenerator {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p] [PadicIso p]
     (ϑ : D.Twist) {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     (O : DescentPair D.E r n) (E : MonoidAlgebra ℂ (O.ChosenGL r)) (Z : Submodule ℂ O.FormV)
-    (sel : ENNReal) (y : O.FormV) (d : LiftGeneratorData ℓ O) : Prop where
+    (sel : ENNReal) (y : O.FormV) (d : LiftGeneratorData p O) : Prop where
   /-- The form lies in `Z`. -/
   mem : y ∈ Z
   /-- The form belongs to the specified lift-setting type. -/
@@ -37,18 +37,18 @@ structure IsLiftGenerator {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime �
     HasDivisibleSelmerLengthLe (placesAboveM D) ϑ.invAvatar d.rep ϑ.Q d.inertiaElement d.scalar sel
 
 /-- The set of forms that admit lift generator data. -/
-def liftGenerators {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
+def liftGenerators {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p] [PadicIso p]
     (ϑ : D.Twist) {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     (O : DescentPair D.E r n) (E : MonoidAlgebra ℂ (O.ChosenGL r)) (Z : Submodule ℂ O.FormV)
     (sel : ENNReal) : Set O.FormV :=
-  {y | ∃ d : LiftGeneratorData ℓ O, IsLiftGenerator ϑ O E Z sel y d}
+  {y | ∃ d : LiftGeneratorData p O, IsLiftGenerator ϑ O E Z sel y d}
 
 /-- A lift generator for the bound `sel` on the length of its Selmer group is one for every larger
 bound. -/
-lemma IsLiftGenerator.mono {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
+lemma IsLiftGenerator.mono {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p] [PadicIso p]
     {ϑ : D.Twist} {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {O : DescentPair D.E r n} {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
-    {sel sel' : ENNReal} {y : O.FormV} {d : LiftGeneratorData ℓ O}
+    {sel sel' : ENNReal} {y : O.FormV} {d : LiftGeneratorData p O}
     (hy : IsLiftGenerator ϑ O E Z sel y d) (h_le : sel ≤ sel') :
     IsLiftGenerator ϑ O E Z sel' y d := by
   obtain ⟨hz, hR, hμ, h_sel⟩ := hy.hecke_spec
@@ -60,11 +60,11 @@ lemma IsLiftGenerator.mono {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime �
 rank-`r` main summand whose twisted Selmer group has length at most `sel`. Then for every `c`,
 either `typeProjection O c` kills `v`, or `v` lies in its range and is a nonzero form of some system
 `x`, a space of forms with given Hecke eigenvalues. -/
-lemma IsLiftGenerator.typeProjection_eq_zero_or_mem_range {P : Parameters} {D : Data P} {ℓ : ℕ}
-    [ThePrime ℓ] [PadicIso ℓ] {ϑ : D.Twist} {r n : Type} [Fintype r] [DecidableEq r] [Fintype n]
+lemma IsLiftGenerator.typeProjection_eq_zero_or_mem_range {P : Parameters} {D : Data P} {p : ℕ}
+    [ThePrime p] [PadicIso p] {ϑ : D.Twist} {r n : Type} [Fintype r] [DecidableEq r] [Fintype n]
     [DecidableEq n]
     {O : DescentPair D.E r n} {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
-    {sel : ENNReal} {v : O.FormV} {d : LiftGeneratorData ℓ O}
+    {sel : ENNReal} {v : O.FormV} {d : LiftGeneratorData p O}
     (hv : IsLiftGenerator ϑ O E Z sel v d)
     (c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]) :
     typeProjection O c v = 0 ∨
@@ -98,10 +98,10 @@ lemma IsLiftGenerator.typeProjection_eq_zero_or_mem_range {P : Parameters} {D : 
 /-- A nonzero form in the system `x` gives main-summand weights for `d.rep`.
 The normalised representation of `x` has the required lift trace, and the twisted main summand
 has the stated Selmer bound with the supplied inertia element and scalar. -/
-lemma IsLiftGenerator.exists_mainSummandWeights {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
-    [PadicIso ℓ] {ϑ : D.Twist} {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+lemma IsLiftGenerator.exists_mainSummandWeights {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p]
+    [PadicIso p] {ϑ : D.Twist} {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     [Nonempty n] {O : DescentPair D.E r n} {E : MonoidAlgebra ℂ (O.ChosenGL r)}
-    {Z : Submodule ℂ O.FormV} {sel : ENNReal} {v : O.FormV} {d : LiftGeneratorData ℓ O}
+    {Z : Submodule ℂ O.FormV} {sel : ENNReal} {v : O.FormV} {d : LiftGeneratorData p O}
     (hv : IsLiftGenerator ϑ O E Z sel v d)
     {x : Isotypic (stdSpace D.E n) (O.columnCount, O.detExp)} (hvx : IsNonzeroIn v x) :
     ∃ wt : (D.E →+* ℂ) → Multiset ℤ,
@@ -119,7 +119,7 @@ of the level of the pair `O`, and let `ξ` be any complex number. The Hecke poly
 `E`, that lift Hecke eigenvalues of a rank-`r` main summand whose twist has a Selmer group of length
 at most `sel`. -/
 lemma span_isLiftGenerator_mem_invtSubmodule_heckePolyOnForms {P : Parameters} {D : Data P}
-    {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {ϑ : D.Twist} {r n : Type} [Fintype r] [DecidableEq r]
+    {p : ℕ} [ThePrime p] [PadicIso p] {ϑ : D.Twist} {r n : Type} [Fintype r] [DecidableEq r]
     [Fintype n] [DecidableEq n] {O : DescentPair D.E r n} {E : MonoidAlgebra ℂ (O.ChosenGL r)}
     {Z : Submodule ℂ O.FormV} {sel : ENNReal} (w : FinPlace D.E) (hw : star w ≠ w)
     (hw_off : w ∉ O.places.conjClosure) (ξ : ℂ) :
@@ -134,8 +134,8 @@ preserves the span of the lift generators (`IsLiftGenerator`): the forms in `Z`,
 compatible with the twist `ϑ` (a lift setting) whose forms all lie in the image of `E`, that lift
 Hecke eigenvalues of a rank-`r` main summand whose twist has a Selmer group of length at most
 `sel`. -/
-lemma span_isLiftGenerator_mem_invtSubmodule_typeProjection {P : Parameters} {D : Data P} {ℓ : ℕ}
-    [ThePrime ℓ] [PadicIso ℓ] {ϑ : D.Twist} {r n : Type} [Fintype r] [DecidableEq r] [Fintype n]
+lemma span_isLiftGenerator_mem_invtSubmodule_typeProjection {P : Parameters} {D : Data P} {p : ℕ}
+    [ThePrime p] [PadicIso p] {ϑ : D.Twist} {r n : Type} [Fintype r] [DecidableEq r] [Fintype n]
     [DecidableEq n] {O : DescentPair D.E r n} {E : MonoidAlgebra ℂ (O.ChosenGL r)}
     {Z : Submodule ℂ O.FormV} {sel : ENNReal}
     (c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]) :
@@ -156,8 +156,8 @@ Hecke eigenvalues of a rank-`r` main summand whose twist has a Selmer group of l
 and every split place `w` (`star w ≠ w`) such that neither `w` nor its conjugate lies in
 `O.places`, the places of the level. It is also stable under `typeProjection O c`, the action on
 forms of the idempotent of the tuple of types `c`. -/
-lemma span_isLiftGenerator_mem_invtSubmodule {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
-    [PadicIso ℓ] {ϑ : D.Twist} {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+lemma span_isLiftGenerator_mem_invtSubmodule {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p]
+    [PadicIso p] {ϑ : D.Twist} {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {O : DescentPair D.E r n} {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
     {sel : ENNReal} (c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]) :
     (∀ (w : FinPlace D.E) (hw : star w ≠ w) (hS : w ∉ O.places.conjClosure) (ξ : ℂ),
@@ -169,21 +169,21 @@ lemma span_isLiftGenerator_mem_invtSubmodule {P : Parameters} {D : Data P} {ℓ 
 
 /-- Use the distinguished lift data at `x₀` and the ordinary lift data at other systems. -/
 def liftGeneratorDataAtSystem {E : Type} [Field E] [CMType E] [WeilData E]
-    [EmbeddedNumberField E] {ℓ : ℕ} [ThePrime ℓ]
+    [EmbeddedNumberField E] {p : ℕ} [ThePrime p]
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {O : DescentPair E r n} (x x₀ : Isotypic (stdSpace E n) (O.columnCount, O.detExp))
-    [Decidable (x = x₀)] (d₀ d : LiftGeneratorData ℓ O) : LiftGeneratorData ℓ O :=
+    [Decidable (x = x₀)] (d₀ d : LiftGeneratorData p O) : LiftGeneratorData p O :=
   if x = x₀ then d₀ else d
 
 /-- Use the distinguished lift generator's data at `x₀` and the current generator's data at the
 other systems. The chosen data give main-summand weights, the lift trace and a twisted lattice,
 with the Selmer bound at `x₀`. -/
 lemma IsLiftGenerator.exists_weights_hasTwistedLattice {P : Parameters} {D : Data P}
-    {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {ϑ : D.Twist} {r n : Type} [Fintype r] [DecidableEq r]
+    {p : ℕ} [ThePrime p] [PadicIso p] {ϑ : D.Twist} {r n : Type} [Fintype r] [DecidableEq r]
     [Fintype n] [DecidableEq n] [Nonempty n] {O : DescentPair D.E r n}
     {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV} {sel : ENNReal} {v₀ v : O.FormV}
     {x₀ x : Isotypic (stdSpace D.E n) (O.columnCount, O.detExp)}
-    {d₀ d : LiftGeneratorData ℓ O} [Decidable (x = x₀)]
+    {d₀ d : LiftGeneratorData p O} [Decidable (x = x₀)]
     (hv₀ : IsLiftGenerator ϑ O E Z sel v₀ d₀) (hx₀ : IsNonzeroIn v₀ x₀)
     (hv : IsLiftGenerator ϑ O E Z ⊤ v d) (hx : IsNonzeroIn v x) :
     let d' := liftGeneratorDataAtSystem x x₀ d₀ d
@@ -206,26 +206,26 @@ lemma IsLiftGenerator.exists_weights_hasTwistedLattice {P : Parameters} {D : Dat
 /-- An operator for one lift generator. Let `ϑ` have ramification at most `ram` (`IsAuxTwist`), let
 `Z` be spanned by lift generators for the bound `⊤`, and let `v₀ ≠ 0` be one for the finite `sel`.
 Then a linear map `G` from the forms `O.FormV` to their algebraic forms has every lift generator as
-an eigenvector, with an eigenvalue at `v₀` of `ℓ`-adic valuation at most
+an eigenvector, with an eigenvalue at `v₀` of `p`-adic valuation at most
 `liftValuationBound`, which is `sel + 2 * O.rankDiff * ram + card r * localDefectBound D
-ℓ + denominatorError D ℓ`. Let `y` be integral at `ιℓ` and orthogonal to the false lifts: the forms
+p + denominatorError D p`. Let `y` be integral at `ιℓ` and orthogonal to the false lifts: the forms
 in `Zᗮ` and the image of `E` that, at some split place, the Hecke polynomial at `O.liftHeckeRoot`
 kills. Then every form whose algebraic form is `G` of the projection of `y` to `Z` is integral at
 `ιℓ`. -/
-lemma exists_linearMap_eq_smul_mem_integralForm_of_admissibleData {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
-    [PadicIso ℓ] (ϑ : D.Twist) {ram sel : ENNReal}
-    (hϑ : IsAuxTwist (admissibleBadPlaces D ℓ) ϑ.Q ϑ.invAvatar ram) (h_sel_ne_top : sel ≠ ⊤)
+lemma exists_linearMap_eq_smul_mem_integralForm_of_admissibleData {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p]
+    [PadicIso p] (ϑ : D.Twist) {ram sel : ENNReal}
+    (hϑ : IsAuxTwist (admissibleBadPlaces D p) ϑ.Q ϑ.invAvatar ram) (h_sel_ne_top : sel ≠ ⊤)
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair D.E r n}
     {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
     (h_span : Z ≤ span ℂ (liftGenerators ϑ O E Z ⊤))
-    {v₀ : O.FormV} {d₀ : LiftGeneratorData ℓ O}
+    {v₀ : O.FormV} {d₀ : LiftGeneratorData p O}
     (hv₀ : IsLiftGenerator ϑ O E Z sel v₀ d₀) (hv₀_ne : v₀ ≠ 0) :
     ∃ G : O.FormV →ₗ[ℂ] (stdSpace D.E n).AlgebraicForm (O.columnCount, O.detExp),
-      (∀ (v : O.FormV) (d : LiftGeneratorData ℓ O),
+      (∀ (v : O.FormV) (d : LiftGeneratorData p O),
         IsLiftGenerator ϑ O E Z ⊤ v d → ∃ μ : ℂ, G v = μ • v.toSmoothForm) ∧
       (∀ μ : ℂ, G v₀ = μ • v₀.toSmoothForm →
-        ellVal (ℓ := ℓ) (ιℓ μ) ≤ liftValuationBound (card r) O.rankDiff ram sel
-          (localDefectBound D ℓ) (denominatorError D ℓ)) ∧
+        ellVal (ℓ := p) (ιℓ μ) ≤ liftValuationBound (card r) O.rankDiff ram sel
+          (localDefectBound D p) (denominatorError D p)) ∧
       ∀ y : O.FormV, y ∈ IntegralForm (PadicPlace.ofIso ιℓ) → O.IsOrthogonalToFalseLifts E Zᗮ y →
         ∀ w : O.FormV, w.toSmoothForm = G (Z.starProjection y) →
           w ∈ IntegralForm (PadicPlace.ofIso ιℓ) := by
@@ -262,7 +262,7 @@ lemma exists_linearMap_eq_smul_mem_integralForm_of_admissibleData {P : Parameter
   let h_aut (g : Gf D.E n) := D.card_classAut_dvd_chosenGroupOrder hc.card_le le_rfl g
   let B := baseLevelOfLabels O D.chosenGroupOrder c h_aut
   obtain ⟨h_base, h_int, h_rep⟩ := baseLevelOfLabels_spec
-    (fun _ ↦ star_mem_placesAboveM.2) h_chosen (placesDividing_union_subset_admissibleBadPlaces D ℓ)
+    (fun _ ↦ star_mem_placesAboveM.2) h_chosen (placesDividing_union_subset_admissibleBadPlaces D p)
     h_twistPlaces hϑ.1 ϑ.hasWeight ϑ.tamePart_eq_one ϑ.tamePart_ne_one h_tame
     hc.not_isRoot_scaledTypePoly h_dvd h_aut
   have hx₀_mem : x₀ ∈ 𝓧 := ⟨v₀, ⟨d₀, hv₀.mono le_top⟩, hx₀⟩
@@ -275,8 +275,8 @@ lemma exists_linearMap_eq_smul_mem_integralForm_of_admissibleData {P : Parameter
     ⟨Nat.pos_of_ne_zero (NeZero.ne _), fun _ _ hd hd_le ↦
       levelPrime_pow_sub_one_dvd_chosenGroupOrder D
         ⟨hd, hd_le.trans (D.nat_le_of_hasLogBound : D.r ≤ D.r * D.t)⟩⟩
-  obtain ⟨h_loss_le, h_small⟩ := cyclotomicLossExponent_spec ℓ (D.halfGap ^ 2) D.chosenGroupOrder
-  obtain ⟨g₁, hg₁_gen, hg₁_dvd⟩ := exists_cyclotomicGenerator_pow_sub_one_dvd D ℓ
+  obtain ⟨h_loss_le, h_small⟩ := cyclotomicLossExponent_spec p (D.halfGap ^ 2) D.chosenGroupOrder
+  obtain ⟨g₁, hg₁_gen, hg₁_dvd⟩ := exists_cyclotomicGenerator_pow_sub_one_dvd D p
   have h_rank : O.rankDiff ≤ D.t := hc.rank_le.2
   have h_gap : D.cyclotomicConductor + O.rankDiff < D.halfGap := by
     grw [h_rank]
@@ -284,34 +284,34 @@ lemma exists_linearMap_eq_smul_mem_integralForm_of_admissibleData {P : Parameter
   have h_inf : 4 ≤ D.f :=
     calc 4 ≤ D.m ^ 22 := D.nat_le_of_hasLogBound
       _ ≤ D.f := D.f_mem_Icc.1
-  have h_odd_length : ∀ᶠ A : CoeffRing ℓ in Filter.atTop, ∀ a < O.rankDiff, ∀ ν : ℕ,
-      Module.length A (shaOdd ℓ D.E A a ν) ≤
-        IsDiscreteValuationRing.addVal A (oddClassBound D) :=
-    (eventually_length_shaOdd_le D ℓ).mono fun _ h_odd a ha ν ↦ h_odd a (ha.trans_le h_rank) ν
+  have h_odd_length : ∀ᶠ A : CoeffRing p in Filter.atTop, ∀ a < O.rankDiff, ∀ ν : ℕ,
+      Module.length A (shaOdd p D.E A a ν) ≤
+        IsDiscreteValuationRing.addVal A (oddClassLengthBoundingInteger D) :=
+    (eventually_length_shaOdd_le D p).mono fun _ h_odd a ha ν ↦ h_odd a (ha.trans_le h_rank) ν
   have h_def (K : Type) [Finite K] (u : K → FinPlace D.E)
-      (hu : ∀ k, u k ∉ admissibleBadPlaces D ℓ)
-      (x : B.Eigensystem u) {wt : (D.E →+* ℂ) → Multiset ℤ} {R : GalRep ℓ D.E r}
+      (hu : ∀ k, u k ∉ admissibleBadPlaces D p)
+      (x : B.Eigensystem u) {wt : (D.E →+* ℂ) → Multiset ℤ} {R : GalRep p D.E r}
       (hR : AdmissibleMainSummandLike D O.rankDiff wt R)
       (ϵ : Sigma (SummandCoordIndex r (t := O.rankDiff)) ≃ n) :
       HasLiftLocalDefectBound (fun y : B.Eigensystem u ↦ normalisedRep O y.val.galRep)
-        R ϵ x (localDefectBound D ℓ) :=
+        R ϵ x (localDefectBound D p) :=
     eventually_exists_inClass_sum_dualDefect_le (level := level) (ranks := ranks) hc
       (fun _ _ hv ↦ D.q_eq_levelPrime hv)
       (fun _ _ hv ↦ or_iff_not_imp_left.2 ((D.isChosen_star_iff hv).2))
       D.levelPrime_prime D.levelPrime_injective hR.t_le hR.toIsConjSelfDualOfLevel
-      (fun y : B.Eigensystem u ↦ (h_rep K u hu y.val y.prop).1) ϵ x (defect := defectBound D ℓ)
-      (fun v ↦ summand_defect_le_at_place hR.toIsMainSummandWeights (localChart ℓ D.E v).inducesPlace.2)
+      (fun y : B.Eigensystem u ↦ (h_rep K u hu y.val y.prop).1) ϵ x (defect := defectBound D p)
+      (fun v ↦ summand_defect_le_at_place hR.toIsMainSummandWeights (localChart p D.E v).inducesPlace.2)
       (sum_index_mul_defectBound_le hR.rank_mem.1 hR.t_le)
   obtain ⟨J, _, L, s, h_val, h_op⟩ := exists_ellVal_le_and_diagOp_mem_ellIntegralForm
     (level := level) (ranks := ranks) (weights := weights) (levelPlaceCount := 4 * D.f)
-    (h := cyclotomicLossExponent ℓ (D.halfGap ^ 2) D.chosenGroupOrder)
+    (h := cyclotomicLossExponent p (D.halfGap ^ 2) D.chosenGroupOrder)
     hc (fun _ _ hv ↦ D.q_eq_levelPrime hv)
     (fun _ _ hv ↦ or_iff_not_imp_left.2 ((D.isChosen_star_iff hv).2)) h_groupOrder
-    (fun _ hv ↦ placesDividing_union_subset_admissibleBadPlaces D ℓ (.inr hv))
+    (fun _ hv ↦ placesDividing_union_subset_admissibleBadPlaces D p (.inr hv))
     (fun T hT ↦ card_le_of_subset_placesAboveM D (T := T) hT) hϑ
     D.algebraMap_mem_cycloField h_gap h_inf h_small hg₁_gen
     (fun a ha ↦ hg₁_dvd a (Set.Ioo_subset_Ioo_right h_rank ha))
-    (oddClassBound_ne_zero D) h_odd_length (𝓧 := 𝓧) (x₀ := x₀)
+    (oddClassLengthBoundingInteger_ne_zero D) h_odd_length (𝓧 := 𝓧) (x₀ := x₀)
     (fun x ⟨v, ⟨d, hd⟩, hvx⟩ ↦ by
       let _ : Decidable (x = x₀) := Classical.propDecidable _
       let d' := liftGeneratorDataAtSystem x x₀ d₀ d
@@ -319,10 +319,10 @@ lemma exists_linearMap_eq_smul_mem_integralForm_of_admissibleData {P : Parameter
       exact ⟨wt, d'.rep, hR, h_trace, d'.inertiaElement, d'.scalar, h_lat, h_sel⟩)
     h_sel_ne_top B (fun K _ u hu x hx ↦ (h_rep K u hu x hx).1)
       (fun K _ u hu x hx ↦ (h_rep K u hu x hx).2)
-      (localDefect := localDefectBound D ℓ) h_def hx₀_mem hx₀_base
+      (localDefect := localDefectBound D p) h_def hx₀_mem hx₀_base
   have h_val_old (x : B.Eigensystem L) (hx : x.val = x₀) :
-      ellVal (ℓ := ℓ) (D.chosenGroupOrder ^ 2 * s x) ≤
-        liftValuationBound (card r) O.rankDiff ram sel (localDefectBound D ℓ) (denominatorError D ℓ) := by
+      ellVal (ℓ := p) (D.chosenGroupOrder ^ 2 * s x) ≤
+        liftValuationBound (card r) O.rankDiff ram sel (localDefectBound D p) (denominatorError D p) := by
     refine (h_val x hx).trans ?_
     unfold liftValuationBound
     exact add_le_add le_rfl (Nat.cast_le.2 (ribetError_le_denominatorError h_rank h_loss_le))
@@ -336,49 +336,51 @@ lemma exists_linearMap_eq_smul_mem_integralForm_of_admissibleData {P : Parameter
   exact ⟨G, fun v d hv ↦ h_eig v ⟨d, hv⟩, h_val, h_integral⟩
 
 /-- Denominators for a good twist. Let `ι.ιℓ` be the isomorphism from `ℂ` to the algebraic closure
-of `ℚ_ℓ` that `ι` chooses, and `ψ = ϑ.invAvatar` the `ℓ`-adic avatar of `ϑ⁻¹` for it. Let
-`β = clearingBound D ℓ`, the sum of the local losses, the error terms and the valuation of
+of `ℚ_p` that `ι` chooses, and `ψ = ϑ.invAvatar` the `p`-adic avatar of `ϑ⁻¹` for it. Let
+`β = projectionDenominatorValuationBound D p`, the sum of the local losses, the error terms and the valuation of
 `D.chosenGroupOrder`. Assume: (i) the set
-`ϑ.Q` is auxiliary for `ψ` and the places above `ℓ` and the level (`admissibleBadPlaces D ℓ`), with
-ramification at most `twistRamificationAllowance ℓ` (`IsAuxTwist`); (ii) `Z` is spanned by lift generators
+`ϑ.Q` is auxiliary for `ψ` and the places above `p` and the level (`admissibleBadPlaces D p`), with
+ramification at most `twistRamificationAllowance p` (`IsAuxTwist`); (ii) `Z` is spanned by lift generators
 (`IsLiftGenerator`): vectors of `Z` of a type `c` that forms a lift setting inside the image of `E`,
 each lifting Hecke eigenvalues `z` with a main summand `R` for some pair `V` with
 `O.u1Char = V.u1Char * ϑ.toAutChar`, where the Selmer group of `ψ R` with divisible coefficients has
-length at most `twistedSelmerLengthBound ℓ D`. Then `DenominatorLe` holds for `E` and `Z` with exponent `β log ℓ`:
-some operator on `Z` with determinant of `ℓ`-adic norm at least
-`exp (-(finrank ℂ Z * (card r * (β * log ℓ))))` takes the projection to `Z` of each form integral at
+length at most `twistedSelmerLengthBound p D`. Then `DenominatorLe` holds for `E` and `Z` with exponent `β log p`:
+some operator on `Z` with determinant of `p`-adic norm at least
+`exp (-(finrank ℂ Z * (card r * (β * log p))))` takes the projection to `Z` of each form integral at
 `ι.ιℓ` and orthogonal to the false lifts to a form that is integral at `ι.ιℓ` and has integral
-pairings with the forms integral at all places above `ℓ`. -/
-theorem denominatorLe_clearingBound_of_admissibleData {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
-    (ι : PadicIso ℓ) (ϑ : D.Twist)
-    (hϑ : IsAuxTwist (admissibleBadPlaces D ℓ) ϑ.Q ϑ.invAvatar (twistRamificationAllowance ℓ))
+pairings with the forms integral at all places above `p`. -/
+theorem denominatorLe_projectionDenominatorValuationBound_of_admissibleData {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p]
+    (ι : PadicIso p) (ϑ : D.Twist)
+    (hϑ : IsAuxTwist (admissibleBadPlaces D p) ϑ.Q ϑ.invAvatar (twistRamificationAllowance p))
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair D.E r n}
     {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
-    (h_span : Z ≤ span ℂ (liftGenerators ϑ O E Z (twistedSelmerLengthBound ℓ D))) :
-    DenominatorLe ι.ιℓ O E Z (clearingBound D ℓ * log ℓ) := by
-  let _ : PadicIso ℓ := ι
+    (h_span : Z ≤ span ℂ (liftGenerators ϑ O E Z (twistedSelmerLengthBound p D))) :
+    DenominatorLe ι.ιℓ O E Z (projectionDenominatorValuationBound D p * log p) := by
+  let _ : PadicIso p := ι
   -- If no generator is nonzero, then `Z = ⊥` and the identity serves. Otherwise some generator
   -- exists; its lift-setting type bounds the rank and the automorphism groups, and
   -- `D.chosenGroupOrder • Λ` serves, with `Λ` of `exists_operator_ellVal_le_liftValuationBound`.
-  set A : Set O.FormV := liftGenerators ϑ O E Z (twistedSelmerLengthBound ℓ D)
+  set A : Set O.FormV := liftGenerators ϑ O E Z (twistedSelmerLengthBound p D)
   by_cases! h_gen : ∀ v ∈ A, v = 0
   · have h_bot : Z ≤ ⊥ := h_span.trans (span_eq_bot.2 h_gen).le
     have h_rank : finrank ℂ Z = 0 := Submodule.finrank_eq_zero.2 (eq_bot_iff.2 h_bot)
     have h_zero (z : Z) : (z : O.FormV) = 0 := (mem_bot ℂ).1 (h_bot z.prop)
-    refine ⟨1, by simp [h_rank], fun y' _ _ ↦ ⟨?_, fun y _ ↦ ?_⟩⟩
-    · rw [h_zero]
+    refine ⟨1, ⟨by simp [h_rank], ?_⟩, ?_⟩
+    · intro y' _ _
+      rw [h_zero]
       exact zero_mem _
-    · rw [h_zero, inner_zero_right, map_zero, norm_zero]
+    · intro y' _ _ y _
+      rw [h_zero, inner_zero_right, map_zero, norm_zero]
       exact zero_le_one
   obtain ⟨v, hv, -⟩ := h_gen
   obtain ⟨d, hd⟩ := hv
   have hc := hd.type_spec.2.1
   have h_rank_pos : 1 ≤ card r := hc.odd.1.pos
   have h_rankDiff_le := hc.rank_le.2
-  have h_budget : liftValuationBound (card r) O.rankDiff (twistRamificationAllowance ℓ) (twistedSelmerLengthBound ℓ D)
-      (localDefectBound D ℓ) (denominatorError D ℓ) +
-      padicValNat ℓ D.chosenGroupOrder ≤ card r * clearingBound D ℓ :=
-    add_denominatorError_le_mul_clearingBound h_rank_pos h_rankDiff_le le_rfl le_rfl
+  have h_budget : liftValuationBound (card r) O.rankDiff (twistRamificationAllowance p) (twistedSelmerLengthBound p D)
+      (localDefectBound D p) (denominatorError D p) +
+      padicValNat p D.chosenGroupOrder ≤ card r * projectionDenominatorValuationBound D p :=
+    add_denominatorError_le_mul_projectionDenominatorValuationBound h_rank_pos h_rankDiff_le le_rfl le_rfl
   have h_span_ne : Z ≤ span ℂ (A \ {0}) := by
     refine h_span.trans (span_le.2 fun v hv ↦ ?_)
     rcases eq_or_ne v 0 with rfl | hv_ne
@@ -388,15 +390,15 @@ theorem denominatorLe_clearingBound_of_admissibleData {P : Parameters} {D : Data
     h_span.trans (span_mono fun _ ⟨d, hd⟩ ↦ ⟨d, hd.mono le_top⟩)
   obtain ⟨Λ, -, h_eig, h_int⟩ :=
     exists_operator_ellVal_le_liftValuationBound (A := A \ {0}) (e := E)
-      (ram := twistRamificationAllowance ℓ) (sel := twistedSelmerLengthBound ℓ D)
-      (localDefect := localDefectBound D ℓ) (error := denominatorError D ℓ)
+      (ram := twistRamificationAllowance p) (sel := twistedSelmerLengthBound p D)
+      (localDefect := localDefectBound D p) (error := denominatorError D p)
       (fun _ ⟨⟨_, hd⟩, _⟩ ↦ hd.mem) h_span_ne
       (fun _ ⟨⟨d, hd⟩, _⟩ ↦ ⟨d.eigenvalues, hd.hecke_spec.1⟩)
       (fun _ ⟨⟨d, hd⟩, hv_ne⟩ ↦ by
         obtain ⟨G, hG_eig, hG_bound, hG_int⟩ :=
           exists_linearMap_eq_smul_mem_integralForm_of_admissibleData ϑ hϑ ENNReal.coe_ne_top h_span_top hd hv_ne
         exact ⟨G, fun v ⟨⟨d', hd'⟩, _⟩ ↦ hG_eig v d' (hd'.mono le_top), hG_bound, hG_int⟩)
-  exact denominatorLe_clearingBound ι (NeZero.ne _)
+  exact denominatorLe_projectionDenominatorValuationBound ι (NeZero.ne _)
     (D.card_classAut_dvd_chosenGroupOrder hc.card_le levelOf_le_stdLevel) Λ h_eig h_int h_budget
 
 end New.Selmer

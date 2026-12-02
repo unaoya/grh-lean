@@ -1,8 +1,8 @@
 module
 
 public import New.LowerBound.ChainDeterminants.RallisProductDeterminant
-public import New.ThetaLift.TargetLattice
-public import New.Heights.TwistedLattice
+public import New.ThetaLift.LowerRow.TargetLattice
+public import New.ProductFormula.ProductFormula
 
 /-!
 # Volume and injectivity for the target lattice

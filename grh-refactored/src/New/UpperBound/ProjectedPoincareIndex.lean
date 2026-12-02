@@ -1,10 +1,10 @@
 module
 
 public import New.UpperBound.ProjectedPoincare
-public import New.AutomorphicForm.RamifiedSourceForms.Integrality
+public import New.AutomorphicForm.SourceForms.Integrality
 public import New.UpperBound.Divisibility.LocalDivisibility
-public import New.ThetaLift.TargetLattice
-public import New.ThetaLift.GoodProjectionLifts
+public import New.ThetaLift.LowerRow.TargetLattice
+public import New.ThetaLift.LowerRow.GoodProjectionLifts
 
 /-!
 # Theorem A (b): the signed index of projected Poincaré forms

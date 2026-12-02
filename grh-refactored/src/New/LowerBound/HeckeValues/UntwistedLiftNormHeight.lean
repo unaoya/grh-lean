@@ -2,9 +2,9 @@ module
 
 public import New.LowerBound.RegularFamily.Statement
 public import New.ThetaLift.PairLifts.AlgebraicPart
-public import New.ThetaLift.HeckeValues.AlgebraicPartIntegrality
-public import New.ThetaLift.HeckeValues.AlgebraicPartJetBounds
-public import New.Heights.Basic
+public import New.ThetaLift.PairLifts.AlgebraicPartIntegrality
+public import New.ThetaLift.PairLifts.AlgebraicPartJetBounds
+public import New.ProductFormula.Basic
 
 /-!
 # Height of the normalized pair lift

@@ -6,9 +6,9 @@
 | ③ 正規形を持つこと | `hasNormalForm_jetSeries_atRoot` | ThetaFunction.JetNormalForm:116 | — | ○ |
 | ③ 辞書：(A) = (B)^N × 整な級数（ℂ_p で） | `exists_jetSeries_map_eq_thetaProd_pow_mul` | ThetaFunction.JetNormalForm:22 | — | ○ |
 | ③ 多変数の正規形 | `hasNormalForm_atRoot` | ThetaFunction.ThetaProducts.NormalForm:396 | — | ○ |
-| ③ 真空の展開 | `exists_isVacuumExpansion` | ThetaFunction.Bridge.StandardDataProducts:449 | — | ○ |
-| ① テータ積のベクトルがある：(A) = (B)（ℂ で、一つのベクトル） | `exists_isThetaProduct` | ThetaFunction.SpaceTheta.VacuumData:226 | ○ | 定義を通る道だけ |
-| θ° の尺度（choose） | `vacuumBoundConst_spec` | ThetaFunction.SpaceTheta.VacuumData:344 | 定義を通る道だけ | 定義を通る道だけ |
+| ③ 真空の展開 | `exists_isVacuumExpansion` | ThetaFunction.Bridge.StandardDataProducts:438 | — | ○ |
+| ① テータ積のベクトルがある：(A) = (B)（ℂ で、一つのベクトル） | `exists_isThetaProduct` | ThetaFunction.SpaceTheta.VacuumData:238 | ○ | 定義を通る道だけ |
+| θ° の尺度（choose） | `vacuumBoundConst_spec` | ThetaFunction.SpaceTheta.VacuumData:356 | 定義を通る道だけ | 定義を通る道だけ |
 | CM の主定理（Lib） | `exists_complexMultiplicationData` | CM.ChowlaSelberg:385 | ○ | — |
 | フレームから積の分解 | `exists_isResolutionProduct_of_isTightFrame` | ThetaFunction.IntegralVacuum:104 | — | — |
 | テータ関数が積なら jet の級数も積 | `jetSeries_eq_prod_of_entireTheta_smul` | ThetaFunction.SpaceTheta.JetLines:147 | ○ | ○ |

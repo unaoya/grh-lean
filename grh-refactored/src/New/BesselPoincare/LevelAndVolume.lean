@@ -1,5 +1,6 @@
 module
 
+public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.AutomorphicForm.FormSpaces.GoodProjection -- shake: keep
 public import Lib.General.Groups.IndexOfProduct
 public import New.BesselPoincare.FrameMass
@@ -10,12 +11,12 @@ public import New.NumberTheory.Fields.ChosenIdeles
 public import New.YoungDiagram.TargetParameter
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.AutomorphicForm.FormSpaces.PrincipalForms
-public import New.ThetaLift.RowLiftData
+public import New.ThetaLift.LowerRow.RowLiftData
 public import New.YoungDiagram.LiftIndicesAndLabels
 public import New.NumberTheory.Fields.SplitLevel.Residues
 public import New.YoungDiagram.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
-public import New.AutomorphicForm.SourceForms
+public import New.AutomorphicForm.Levels.SourceForms
 public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
 public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
@@ -27,7 +28,7 @@ public import New.YoungDiagram.Weights
 public import New.AutomorphicForm.Spaces.GradedLattices
 public import Lib.Weil.Periods.Grading
 public import New.YoungDiagram.Parameters
-public import New.AutomorphicForm.RamifiedSourceForms.RamificationProjection
+public import New.AutomorphicForm.SourceForms.RamificationProjection
 
 /-!
 # Filling data for admissible data: fit to Y₀, Bessel bounds, standing hypotheses

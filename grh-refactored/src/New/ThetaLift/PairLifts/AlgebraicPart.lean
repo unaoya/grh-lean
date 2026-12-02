@@ -2,7 +2,7 @@ module
 
 public import New.NumberTheory.Twist.TrivialTwist
 public import New.NumberTheory.LValues.TwistRatio.CriticalPairRatio
-public import New.ThetaLift.HeckeValues.CharacterLiftNorm
+public import New.ThetaLift.PairLifts.CharacterLiftNorm
 public import New.NumberTheory.LValues.TwistRatio.LValueRatios
 
 /-!

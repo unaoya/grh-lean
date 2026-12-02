@@ -18,7 +18,7 @@ In that application the data of `New.Selmer.exists_isCommonRibetElement_addVal_l
 The elements `τ (j, true)` and `φ (j, true)` are a tame generator and a Frobenius element at the new
 place `j`, and `τ (j, false)`, `φ (j, false)` are the inverses of their conjugates. The `δ v` are
 tame generators at the old places, `γ x` acts on the summand by a scalar `y x` with `y x - 1` a
-unit, `a` generates the cyclotomic quotient, `p` is `ℓ ^ ν`, and `C : O` is the cost of telling the
+unit, `a` generates the cyclotomic quotient, `p` is `p ^ ν`, and `C : O` is the cost of telling the
 characters apart. The `X j` are free variables; only the coefficients of the monomials that divide
 `∏ X j` are read.
 

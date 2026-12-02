@@ -1,6 +1,7 @@
 module
 
 public import New.NumberTheory.PrimeValuationSums
+public import New.ProductFormula.RationalProductFormula
 public import Lib.Cyclotomic.Kolyvagin.OddSha -- shake: keep
 public import New.LowerBound.RegularFamily.SelmerHypothesesData
 public import New.LowerBound.RegularFamily.LevelGroupOrders
@@ -38,7 +39,7 @@ the level prime used for the period comparison, chosen away from `p`. -/
 noncomputable def inverseRatioValuationBound (p : ℕ) (D : Data P) : NNReal :=
   4 * padicValNat p (D.levelPrime (offPrimeLevelIndex D p) - 1) + twistRamificationAllowance p
 
-variable (D : Data P) (ℓ : ℕ)
+variable (D : Data P) (p : ℕ)
 
 /-- The unit at `p` of the bound on the loss of a lift, for the data `D`:
 `10⁶ (m/k) (natB v_p(M) + crystallineLoss halfGap natB p)`, where `v_p` is the `p`-adic valuation
@@ -51,17 +52,19 @@ noncomputable def defectBound (p : ℕ) : NNReal :=
 open scoped Classical in
 /-- A positive integer, at most `2 ^ (4 (N + t + 3) ^ 27) h_E` for the conductor `N` and the class
 number `h_E`, whose valuation in large coefficient rings bounds, for each `0 < e < t`, the length of
-the odd classes (`shaOdd`) in `(O/ℓ^ν)(-e)`, and for `e = 0` the length of the unramified
-homomorphisms. -/
-noncomputable def oddClassBound : ℕ :=
+the odd classes (`shaOdd`) in `(O/p^ν)(-e)`, and for `e = 0` the length of the unramified
+homomorphisms.
+The former name `oddClassBound` referred to the integer whose valuations control the lengths of
+the odd class groups. -/
+noncomputable def oddClassLengthBoundingInteger : ℕ :=
   Nat.find (exists_length_shaOdd_le D.cyclotomicConductor D.t D.E D.algebraMap_mem_cycloField)
 
-/-- The number `loc_ℓ = 4 f defect_ℓ`: a bound, per unit of rank, for the local defect above `ℓ`.
-Here `f = D.f` is the number of infinite places of `E`, and `defect_ℓ = defectBound D ℓ` is an
-explicit number that depends only on `D` and `ℓ`. -/
-noncomputable def localDefectBound : NNReal := 4 * D.f * defectBound D ℓ
+/-- The number `loc_p = 4 f defect_p`: a bound, per unit of rank, for the local defect above `p`.
+Here `f = D.f` is the number of infinite places of `E`, and `defect_p = defectBound D p` is an
+explicit number that depends only on `D` and `p`. -/
+noncomputable def localDefectBound : NNReal := 4 * D.f * defectBound D p
 
-/-- The error term `e_ℓ`, with crude constants. Its four terms pay for the class group and the odd
+/-- The error term `e_p`, with crude constants. Its four terms pay for the class group and the odd
 classes, the places above `p₀ p₁` (the principal level `D.M`), the idempotent and the automorphisms,
 and the congruences between the characters `O(-e)`. Here `D.f` is the number of infinite places of
 `E`, `D.halfGap = D.r ^ 8`, and `D.chosenGroupOrder` is the product of the orders of
@@ -70,26 +73,28 @@ The exponent `22` bounds the cost of assembling a prime triangle: the multiplici
 `#J + testPoints.card + 1` in `IsPrimeTriangle` is bounded by `halfGap ^ 21`, and the
 cost at one place is bounded by `halfGap` times the cyclotomic valuation allowance. -/
 noncomputable def denominatorError : ℕ :=
-  D.t * padicValNat ℓ (oddClassBound D) + 8 * D.f * D.t * padicValNat ℓ D.chosenGroupOrder +
-    2 * padicValNat ℓ D.chosenGroupOrder +
-    ((4 * D.t + 1) * D.halfGap ^ 22 + D.halfGap) * padicValNat ℓ D.chosenGroupOrder
+  D.t * padicValNat p (oddClassLengthBoundingInteger D) + 8 * D.f * D.t * padicValNat p D.chosenGroupOrder +
+    2 * padicValNat p D.chosenGroupOrder +
+    ((4 * D.t + 1) * D.halfGap ^ 22 + D.halfGap) * padicValNat p D.chosenGroupOrder
 
 /-- The local-defect, twisted Selmer length, ramification, Ribet, and stabiliser allowances
 for a projection, per unit rank. The ramification allowance has coefficient `2 t`, one
-for each occurrence counted by the rank difference in the Ribet estimate. -/
-noncomputable def clearingBound : NNReal :=
-  localDefectBound D ℓ + twistedSelmerLengthBound ℓ D + 2 * D.t * twistRamificationAllowance ℓ +
-    denominatorError D ℓ + padicValNat ℓ D.chosenGroupOrder
+for each occurrence counted by the rank difference in the Ribet estimate.
+The former name `clearingBound` referred to clearing the projection denominators with an
+endomorphism. -/
+noncomputable def projectionDenominatorValuationBound : NNReal :=
+  localDefectBound D p + twistedSelmerLengthBound p D + 2 * D.t * twistRamificationAllowance p +
+    denominatorError D p + padicValNat p D.chosenGroupOrder
 
 open scoped Classical in
-/-- The odd-class bound `oddClassBound D` satisfies `oddClassBound D ≠ 0`. -/
-lemma oddClassBound_ne_zero : oddClassBound D ≠ 0 :=
+/-- The odd-class bound `oddClassLengthBoundingInteger D` satisfies `oddClassLengthBoundingInteger D ≠ 0`. -/
+lemma oddClassLengthBoundingInteger_ne_zero : oddClassLengthBoundingInteger D ≠ 0 :=
   (Nat.find_spec (exists_length_shaOdd_le D.cyclotomicConductor D.t D.E D.algebraMap_mem_cycloField)).1
 
 open scoped Classical in
 /-- The least bound for the odd classes is at most `2 ^ (4 (N + t + 3) ^ 27)` times the class
 number of `E`, where `N` is the conductor of the cyclotomic field that contains `E`. -/
-lemma oddClassBound_le : oddClassBound D ≤
+lemma oddClassLengthBoundingInteger_le : oddClassLengthBoundingInteger D ≤
     2 ^ (4 * (D.cyclotomicConductor + D.t + 3) ^ 27) * NumberField.classNumber D.E := by
   obtain ⟨-, h_size, -⟩ :=
     (Nat.find_spec (exists_length_shaOdd_le D.cyclotomicConductor D.t D.E D.algebraMap_mem_cycloField))
@@ -101,21 +106,23 @@ namespace New.Data
 
 variable {P : Parameters} (D : Data P)
 
-/-- The logarithmic allowance for an inverse ratio at the prime `ℓ`. -/
-noncomputable def regularRatioLogBound (ℓ : ℕ) : ℝ := inverseRatioValuationBound ℓ D * log ℓ
+/-- The logarithmic allowance for an inverse ratio at the prime `p`. -/
+noncomputable def regularRatioLogBound (p : ℕ) : ℝ := inverseRatioValuationBound p D * log p
 
-/-- The logarithmic allowance for clearing a projection at the prime `ℓ`. -/
-noncomputable def regularProjectionLogBound (ℓ : ℕ) : ℝ := clearingBound D ℓ * log ℓ
+/-- The logarithmic allowance for clearing a projection at the prime `p`. -/
+noncomputable def regularProjectionLogBound (p : ℕ) : ℝ := projectionDenominatorValuationBound D p * log p
 
 /-- The allowance for a main-pair projection pairing includes the valuation of the rank-one
-class number. -/
-noncomputable def regularDenominatorBound (ℓ : ℕ) : ℝ :=
-  ((clearingBound D ℓ : ℝ) +
-    padicValNat ℓ (Nat.card (StdClasses (n := Unit) D.chosenLevel))) * log ℓ
+class number.
+The former name `regularDenominatorBound` referred to the bound for the rank-one line in the
+family of twists. -/
+noncomputable def mainPairProjectionPairingLogBound (p : ℕ) : ℝ :=
+  ((projectionDenominatorValuationBound D p : ℝ) +
+    padicValNat p (Nat.card (StdClasses (n := Unit) D.chosenLevel))) * log p
 
-lemma regularDenominatorBound_eq_add (ℓ : ℕ) :
-    D.regularDenominatorBound ℓ = D.regularProjectionLogBound ℓ +
-      padicValNat ℓ (Nat.card (StdClasses (n := Unit) D.chosenLevel)) * log ℓ :=
+lemma mainPairProjectionPairingLogBound_eq_add (p : ℕ) :
+    D.mainPairProjectionPairingLogBound p = D.regularProjectionLogBound p +
+      padicValNat p (Nat.card (StdClasses (n := Unit) D.chosenLevel)) * log p :=
   add_mul _ _ _
 
 /-- The inverse ratio at each prime uses one of the two level primes; summing the
@@ -183,8 +190,8 @@ lemma New.Selmer.sum_defectBound_mul_log_le {P : Parameters} (D : Data P) (T : F
       ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (by
       simpa only [Data.localDefectLogSum, one_mul] using sum_mul_log_le_of_weighted_add T
-        (sum_padicValNat_mul_log_le T hT (a := D.M) le_rfl)
-        (sum_padicValNat_mul_log_le T hT (a := crystallineLossInteger D.halfGap D.natB) le_rfl)
+        (New.sum_padicValNat_mul_log_le T hT (a := D.M) le_rfl)
+        (New.sum_padicValNat_mul_log_le T hT (a := crystallineLossInteger D.halfGap D.natB) le_rfl)
         (c := D.natB) (d := 1) (by positivity) zero_le_one) (by positivity)
 
 /-- The weighted local-defect allowance includes the factor `4 f` for the local degrees. -/
@@ -260,13 +267,13 @@ private lemma log_defectProduct_le {P : Parameters} (D : Data P) :
   nlinarith [mul_le_mul_of_nonneg_left h_M h_b.le]
 
 /-- The odd-class bound has logarithm at most `4 (N + t + 3)²⁷ log 2 + log h_E`. -/
-private lemma log_oddClassBound_le {P : Parameters} (D : Data P) :
-    log (oddClassBound D) ≤ D.oddClassLogBound :=
+private lemma log_oddClassLengthBoundingInteger_le {P : Parameters} (D : Data P) :
+    log (oddClassLengthBoundingInteger D) ≤ D.oddClassLogBound :=
   calc
     _ ≤ log (2 ^ (4 * (D.cyclotomicConductor + D.t + 3) ^ 27) * NumberField.classNumber D.E : ℕ) := by
       rw [← log_of_nat_eq_posLog, ← log_of_nat_eq_posLog]
-      exact posLog_le_posLog (by linarith [Nat.cast_nonneg (α := ℝ) (oddClassBound D)])
-        (Nat.cast_le.2 (oddClassBound_le D))
+      exact posLog_le_posLog (by linarith [Nat.cast_nonneg (α := ℝ) (oddClassLengthBoundingInteger D)])
+        (Nat.cast_le.2 (oddClassLengthBoundingInteger_le D))
     _ = D.oddClassLogBound := by
       unfold Data.oddClassLogBound
       push_cast
@@ -288,8 +295,8 @@ lemma New.Data.sum_regularRatioLogBound_le {P : Parameters} (D : Data P) (T : Fi
   have h_pair : ∑ p ∈ T, (v₀ p + v₁ p) * log p ≤
       log (D.levelPrime 0 - 1 : ℕ) + log (D.levelPrime 1 - 1 : ℕ) := by
     simpa only [v₀, v₁, one_mul] using sum_mul_log_le_of_weighted_add T
-      (sum_padicValNat_mul_log_le T hT (a := D.levelPrime 0 - 1) le_rfl)
-      (sum_padicValNat_mul_log_le T hT (a := D.levelPrime 1 - 1) le_rfl)
+      (New.sum_padicValNat_mul_log_le T hT (a := D.levelPrime 0 - 1) le_rfl)
+      (New.sum_padicValNat_mul_log_le T hT (a := D.levelPrime 1 - 1) le_rfl)
       (c := 1) (d := 1) zero_le_one zero_le_one
   calc
     _ ≤ ∑ p ∈ T, (4 * (v₀ p + v₁ p) + (1 / 2 : ℝ) ^ p) * log p := by
@@ -340,17 +347,17 @@ lemma New.Data.sum_regularProjectionLogBound_le {P : Parameters} (D : Data P) (T
   have ha : 0 ≤ a := by
     unfold a Data.projectionGroupOrderLogCoefficient
     positivity
-  have h_group := sum_padicValNat_mul_log_le T hT (a := D.chosenGroupOrder) le_rfl
-  have h_odd := (sum_padicValNat_mul_log_le T hT (a := oddClassBound D) le_rfl).trans
-    (log_oddClassBound_le D)
+  have h_group := New.sum_padicValNat_mul_log_le T hT (a := D.chosenGroupOrder) le_rfl
+  have h_odd := (New.sum_padicValNat_mul_log_le T hT (a := oddClassLengthBoundingInteger D) le_rfl).trans
+    (log_oddClassLengthBoundingInteger_le D)
   calc
     _ = (∑ p ∈ T, (localDefectBound D p : ℝ) * log p) +
         a * (∑ p ∈ T, (padicValNat p D.chosenGroupOrder : ℝ) * log p) +
-        D.t * (∑ p ∈ T, (padicValNat p (oddClassBound D) : ℝ) * log p) +
+        D.t * (∑ p ∈ T, (padicValNat p (oddClassLengthBoundingInteger D) : ℝ) * log p) +
         (1 + 2 * D.t) * (∑ p ∈ T, (1 / 2 : ℝ) ^ p * log p) := by
       simp only [mul_sum, ← sum_add_distrib]
       refine sum_congr rfl fun p _ ↦ ?_
-      push_cast [Data.regularProjectionLogBound, clearingBound, denominatorError,
+      push_cast [Data.regularProjectionLogBound, projectionDenominatorValuationBound, denominatorError,
         twistedSelmerLengthBound, twistRamificationAllowance,
         a, Data.projectionGroupOrderLogCoefficient]
       ring
@@ -360,18 +367,18 @@ lemma New.Data.sum_regularProjectionLogBound_le {P : Parameters} (D : Data P) (T
     _ = D.regularProjectionLogSumBound := rfl
 
 /-- The main-pair allowances add the logarithmic valuations of the rank-one class number. -/
-lemma New.Data.sum_regularDenominatorBound_le {P : Parameters} (D : Data P) (T : Finset ℕ)
+lemma New.Data.sum_mainPairProjectionPairingLogBound_le {P : Parameters} (D : Data P) (T : Finset ℕ)
     (hT : ∀ p ∈ T, p.Prime) :
-    ∑ p ∈ T, D.regularDenominatorBound p ≤ D.regularDenominatorLogSumBound := by
+    ∑ p ∈ T, D.mainPairProjectionPairingLogBound p ≤ D.regularDenominatorLogSumBound := by
   let h₁ := Nat.card (StdClasses (n := Unit) D.chosenLevel)
-  have h_classes := sum_padicValNat_mul_log_le T hT (a := h₁) le_rfl
+  have h_classes := New.sum_padicValNat_mul_log_le T hT (a := h₁) le_rfl
   rw [Data.regularDenominatorLogSumBound]
-  simp only [Data.regularDenominatorBound_eq_add, sum_add_distrib]
+  simp only [Data.mainPairProjectionPairingLogBound_eq_add, sum_add_distrib]
   exact add_le_add (D.sum_regularProjectionLogBound_le T hT) h_classes
 
 /-- The numerical denominator budget bounds the sum allowed at the main pairs. -/
-lemma New.Data.regularDenominatorLogSumBound_le_denominatorBudget {P : Parameters} (D : Data P) :
-    D.regularDenominatorLogSumBound ≤ D.denominatorBudget := by
+lemma New.Data.regularDenominatorLogSumBound_le_projectionDenominatorLogBudget {P : Parameters} (D : Data P) :
+    D.regularDenominatorLogSumBound ≤ D.projectionDenominatorLogBudget := by
   let a : ℝ := (1 + 2 * D.t) * (4 * D.f + 3) * D.r + 8 * D.f * D.t + 3 +
     (4 * D.t + 1) * D.halfGap ^ 22 + D.halfGap
   have h_log : 0 ≤ log (D.chosenGroupOrder : ℝ) :=
@@ -393,14 +400,14 @@ lemma New.Data.regularDenominatorLogSumBound_le_denominatorBudget {P : Parameter
         a * log D.chosenGroupOrder +
         D.t * (4 * (D.cyclotomicConductor + D.t + 3) ^ 27 * log 2 + D.x ^ 30) +
         D.x ^ 30 + (1 + 2 * D.t) * 2 := by ring
-    _ ≤ D.denominatorBudget := by
+    _ ≤ D.projectionDenominatorLogBudget := by
       dsimp only [a, Data.projectionGroupOrderLogCoefficient]
       exact D.le_of_hasLogBound
 
 /-- The numerical denominator budget also bounds the projection allowance. -/
-lemma New.Data.regularProjectionLogSumBound_le_denominatorBudget {P : Parameters} (D : Data P) :
-    D.regularProjectionLogSumBound ≤ D.denominatorBudget :=
+lemma New.Data.regularProjectionLogSumBound_le_projectionDenominatorLogBudget {P : Parameters} (D : Data P) :
+    D.regularProjectionLogSumBound ≤ D.projectionDenominatorLogBudget :=
   (le_add_of_nonneg_right
     (log_nonneg (Nat.one_le_cast.mpr Nat.card_pos) :
       0 ≤ log (Nat.card (StdClasses (n := Unit) D.chosenLevel)))).trans
-    D.regularDenominatorLogSumBound_le_denominatorBudget
+    D.regularDenominatorLogSumBound_le_projectionDenominatorLogBudget

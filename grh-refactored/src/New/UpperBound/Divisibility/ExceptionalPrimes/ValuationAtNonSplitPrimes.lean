@@ -1,15 +1,15 @@
 module
 
-public import New.AutomorphicForm.RamifiedSourceForms.Integrality
+public import New.AutomorphicForm.SourceForms.Integrality
 public import Lib.Weil.Unramified.HeckeTransfer
 public import New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces
 public import New.NumberTheory.Fields.ChosenPlaces.PadicGeneratorNorm
-public import New.ThetaLift.Chain.ChainValuation
-public import New.AutomorphicForm.MarkedHeckeOperators
+public import New.ThetaLift.UpperRow.ChainValuation
+public import New.AutomorphicForm.SourceForms.MarkedHeckeOperators
 public import New.UpperBound.Divisibility.GainComparison
 public import New.ThetaLift.Kernels.SchurJetGauge
-public import New.ThetaLift.RankTwistSpaceCharacter
-public import New.ThetaLift.Chain.HeckeTransfer
+public import New.ThetaLift.UpperRow.RankTwistSpaceCharacter
+public import New.ThetaLift.UpperRow.HeckeTransfer
 public import New.UpperBound.Divisibility.NeighborLiftValuation
 
 /-!

@@ -1,5 +1,6 @@
 module
 
+public import New.PoincareMap.RealPlace.Basic.BesselBasic
 public import New.PoincareMap.Terms.Cells.BorderedDeterminant
 
 /-!
@@ -153,18 +154,6 @@ the basis given by the projection of `f`. -/
 lemma RealPlace.volumeRatio_eq_norm_det (y : 𝔰.G₁) :
     volumeRatio γ y = ‖(frameLeftInverse y * γ.val.val * 𝔰.frameCols).det‖ := by
   simp [volumeRatio, frameVolume, frameLeftInverse, Matrix.mul_assoc, div_eq_inv_mul]
-
-/-- The form on the span of the frame is minus the squared modulus of the coefficient of `z`. -/
-lemma RealPlace.frameCols_J₁_gram :
-    𝔰.frameColsᴴ * 𝔰.J₁ * 𝔰.frameCols = diagonal (Pi.single 𝔰.top (-1)) := by
-  ext a b
-  cases a using lastCases <;> cases b using lastCases <;>
-    simp [splitGram, middleGram, mul_apply, Matrix.one_apply, diagonal_apply,
-      (castSucc_lt_last _).ne']
-
-lemma RealPlace.realFrameGram_eq :
-    realFrameGram γ = 𝔰.frameColsᴴ * 𝔰.J₁ * (γ.val.val * 𝔰.frameCols) := by
-  simp [← Matrix.ext_iff, frameGram, mul_apply, Matrix.one_apply]
 
 /-- If the vector `frameCols x = γ frameCols x'` lies in the span of the frame `f` and in the span
 of `γ f`, then its products with the frame `γ f` are `(0, …, 0, -x' top)`. That is,

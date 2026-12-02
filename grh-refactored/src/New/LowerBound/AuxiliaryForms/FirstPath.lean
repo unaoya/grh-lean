@@ -1,5 +1,6 @@
 module
 
+public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.LowerBound.AuxiliaryForms.DeepLevelVanishing
 public import New.LowerBound.AuxiliaryForms.GridFirstColumns
 public import New.LowerBound.ChainDeterminants.ChainGramForms

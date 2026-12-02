@@ -56,6 +56,15 @@ def levelPlaces : LevelPlaces D.E where
         grind [D.isConjApart_chosenPlace.star_ne, → normQ_mem_and_notMem_of_mem_Q, Data.chosenPlace,
           ϑ.star_notMem, star_star] }
 
+/-- The tame part of the character of lift `j` is trivial outside the level places. -/
+lemma liftTamePart_eq_one_of_notMem_levelPlaces (hw : w ∉ (D.levelPlaces ϑ).places) :
+    D.liftTamePart ϑ j w = 1 := by
+  refine D.liftTamePart_eq_one ϑ j (fun h ↦ ?_) (fun h ↦ hw ⟨.inr ⟨w, h⟩, rfl⟩)
+  have hw' : w ∈ Set.range D.chosenPlace := by
+    simpa only [D.range_chosenPlace, Set.mem_ofPred_eq] using h
+  obtain ⟨x, rfl⟩ := hw'
+  exact hw ⟨.inl x, rfl⟩
+
 /-- The modulus `ϖ^c Q` if `b` is `true` (the default) and `ϖ^c` if `b` is `false`. Here `ϖ` is the
 product of the chosen places above p₀, p₁, and `Q` is the product of the places of the modulus of
 `ϑ` (`New.LevelPlaces.levelModulus`). -/

@@ -1,5 +1,6 @@
 module
 
+public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import Lib.SiegelWeil.RallisInner.SharpData
 public import New.LowerBound.ChainDeterminants.SignReversedThetaLifts
 
@@ -51,6 +52,19 @@ lemma triangleRep_apply (g : Gf D.E (D.GridIndex z 0 n)) (y : D.TriangleForm z i
       formRep (D.gridSpace i z 0 n) (typeKernel (D.gridParam z i 0 n) (D.gridSigns z i 0 n)) g y :=
   rfl
 
+/-- Finite data for an edge from a node in column `n` to a node in column `n'`. -/
+abbrev EdgeDatum (n' : ℕ) : Type :=
+  Matrix (D.GridIndex z 0 n') (D.GridIndex z 0 n) (triangleModulus z ϑ).ResidueRing → ℂ
+
+/-- The theta lift from the node `(i, n)` to the node `(i, n + 1)` with an arbitrary finite datum
+`Ψ`; `triangleLift` is the case of the point datum `pointDatum`. -/
+abbrev triangleDatumLift (Ψ : D.EdgeDatum z ϑ n (n + 1)) :
+    D.TriangleForm z i n →ₗ[ℂ] D.TriangleForm z i (n + 1) :=
+  modLift (D.gridSpace i z 0 n) (D.gridSpace i z 0 (n + 1)) (gridChar ϑ (!z) (n + i))
+    (D.gridHarmonic i false (!z) (n + i) z 0 n 0 (n + 1)) Ψ
+    (typeKernel (D.gridParam z i 0 n) (D.gridSigns z i 0 n))
+    (typeKernel (D.gridParam z i 0 (n + 1)) (D.gridSigns z i 0 (n + 1)))
+
 /-- The theta lift from the forms at position `(i, n)` of the triangle to those at `(i, n + 1)`,
 for the twist `ϑ`. It adds the block `n + i + 1`. Its character `gridChar ϑ (!z) (n + i)` is the
 character `liftChar` of index `n + i + 1`, twisted by `ϑ ^ (n + i + 1)` if `z` is false, times a
@@ -58,11 +72,7 @@ power of `upsilonU1`. Its polynomial at infinity `gridHarmonic` is the joint har
 weights of this character and the parameters of the two nodes, not negated (flag `false`). Its
 finite datum is the point datum `New.Exchange.pointDatum` modulo `New.Data.triangleModulus`. -/
 def triangleLift : D.TriangleForm z i n →ₗ[ℂ] D.TriangleForm z i (n + 1) :=
-  modLift (D.gridSpace i z 0 n) (D.gridSpace i z 0 (n + 1)) (D.gridChar ϑ (!z) (n + i))
-    (D.gridHarmonic i false (!z) (n + i) z 0 n 0 (n + 1))
-    (pointDatum (triangleModulus z ϑ).ResidueRing)
-    (typeKernel (D.gridParam z i 0 n) (D.gridSigns z i 0 n))
-    (typeKernel (D.gridParam z i 0 (n + 1)) (D.gridSigns z i 0 (n + 1)))
+  D.triangleDatumLift z ϑ i n (pointDatum (triangleModulus z ϑ).ResidueRing)
 
 /-- For each `i`, the linear isometric isomorphism from forms at `(0, 0)` to forms at `(i, 0)`,
 composed of `i` passages `New.formNegEquiv` to the opposite hermitian space. -/
@@ -315,20 +325,6 @@ lemma mem_triangleBase_of_inner_eq_inner_triangleFirstLift {P : Parameters} (D :
       simp [h_fixed, mul_comm _ (conj c), ← mul_assoc, conj_mul', hc]
     _ = ⟪v, π u x⟫ := (hv _).symm
 
-/-- For `i < D.m`, the first lift of row `i` is injective on `New.Data.triangleBase`. -/
-lemma eq_zero_of_triangleFirstLift_eq_zero {P : Parameters} (D : Data P) (z : Bool)
-    (ϑ : D.MFoldTwist) (i : ℕ) (hi : i < D.m) (y : D.triangleBase z)
-    (hy : D.triangleFirstLift z ϑ i y = 0) : y = 0 := by
-  -- The point datum `pointDatum` is sharp for a level that fixes the copy of `y`.
-  have h_rallis :=
-    (rallis_inner_product_cosetTerm_spec (S := D.gridSpace i z 0 0) (T := D.gridSpace i z 0 (0 + 1))
-      (D.paramsCorrespond_grid_succ_right z i 0 0 D.m.zero_le (by omega)
-        (.inr rfl)).isEdge_jointHarmonic
-      (D.two_mul_card_gridIndex_zero_lt z)).2
-  have h_copy : D.triangleNegEquiv z i y = 0 :=
-    (h_rallis _ _ (D.isSharp_pointDatum z ϑ i) _ (D.hasLevel_triangleNegEquiv z ϑ i y)).1 hy
-  simpa using h_copy
-
 /-- The first edge's Rallis factor is the Petersson factor of its joint harmonic `v`,
 with the two grid weights and the form type of the source. -/
 noncomputable def triangleFirstLiftRallisFactor {P : Parameters} (D : Data P) (z : Bool) (i : ℕ) : ℂ :=
@@ -338,40 +334,6 @@ noncomputable def triangleFirstLiftRallisFactor {P : Parameters} (D : Data P) (z
   let v := jointHarmonic γ γ' (D.gridParam z i 0 0) (D.gridParam z i 0 (0 + 1))
     (D.gridSigns z i 0 0) (D.gridSigns z i 0 (0 + 1))
   rallisPeterssonFactor (D.gridSpace i z 0 (0 + 1)) γ γ' e v
-
-/-- The inner product formula for `a = triangleFirstLift z ϑ i`, which copies a form from the corner
-`(0, 0)` of the triangle `z` to `(i, 0)` and lifts it to `(i, 1)`. Here `i < D.m`, the number of
-lifts of the data `D`. Put `C = triangleFirstLiftRallisFactor z i`. For every twist `ϑ` and form `y` at the
-corner fixed by the base level (`triangleBase`) and every form `x` at the corner, the series of the
-terms `C * triangleRallisTerm` converges to `triangleGLCard z ϑ 0 * ⟪a x, a y⟫`; the first factor is
-the order of the general linear group of the corner modulo `𝔪 = triangleModulus z ϑ`. -/
-lemma hasSum_triangleRallisTerm {P : Parameters} (D : Data P) (z : Bool) (i : ℕ)
-    (hi : i < D.m) :
-    ∀ (ϑ : D.MFoldTwist) (y : D.triangleBase z) (x : D.TriangleForm z 0 0),
-      HasSum (fun γ : D.TriangleCoset z ϑ ↦
-        D.triangleFirstLiftRallisFactor z i * D.triangleRallisTerm z ϑ i x y γ)
-        (triangleGLCard z ϑ 0 * ⟪D.triangleFirstLift z ϑ i x, D.triangleFirstLift z ϑ i y⟫) := by
-  -- Apply Rallis' inner product formula to the first edge of row `i` with the point datum
-  -- `pointDatum`, which is sharp for a level that fixes the copy of `y`.
-  intro ϑ y x
-  let C := D.triangleFirstLiftRallisFactor z i
-  have h_rallis :=
-    (rallis_inner_product_cosetTerm_spec (S := D.gridSpace i z 0 0) (T := D.gridSpace i z 0 (0 + 1))
-      (D.paramsCorrespond_grid_succ_right z i 0 0 D.m.zero_le (by omega)
-        (.inr rfl)).isEdge_jointHarmonic
-      (D.two_mul_card_gridIndex_zero_lt z)).2
-  let term (γ : D.TriangleCoset z ϑ) : ℂ :=
-    cosetTerm (card (D.GridIndex z 0 (0 + 1))) (D.gridChar ϑ (!z) (0 + i) (D.GridIndex z 0 (0 + 1)))
-      (triangleModulus z ϑ).places.conjClosureᶜ (D.triangleNegEquiv z i x)
-        (D.triangleNegEquiv z i y) γ
-  have h_sum : HasSum
-      (fun γ : D.TriangleCoset z ϑ ↦ C * (1 / card (D.GridIndex z 0 (0 + 1) × D.GridIndex z 0 0 →
-        (triangleModulus z ϑ).ResidueRing) / triangleGLCard z ϑ 0) * term γ)
-      ⟪D.triangleFirstLift z ϑ i x, D.triangleFirstLift z ϑ i y⟫ :=
-    (h_rallis _ _ (D.isSharp_pointDatum z ϑ i) _ (D.hasLevel_triangleNegEquiv z ϑ i y)).2 _
-  -- multiply by `triangleGLCard z ϑ 0`, which cancels against the mass of the datum
-  refine (h_sum.mul_left (triangleGLCard z ϑ 0 : ℂ)).congr_fun fun γ ↦ ?_
-  simp [term, cosetTerm, ← triangleNegEquiv_triangleRep, field, -Bool.cond_eq_ite]
 
 /-- Injectivity and inner product formula for `a = triangleFirstLift z ϑ i`, which copies a form
 from the corner `(0, 0)` of the triangle `z` to `(i, 0)` and lifts it to `(i, 1)`. Here `i < D.m`,
@@ -395,11 +357,36 @@ theorem triangleFirstLiftRallis_spec {P : Parameters} (D : Data P) (z : Bool) (i
         D.triangleFirstLiftRallisFactor z i * D.triangleRallisTerm z ϑ i x y γ)
           (triangleGLCard z ϑ 0 * ⟪D.triangleFirstLift z ϑ i x, D.triangleFirstLift z ϑ i y⟫) := by
   intro ϑ y
-  refine ⟨fun v hv ↦ ⟨?_, fun hv_zero ↦ ?_⟩, D.hasSum_triangleRallisTerm z i hi ϑ y⟩
-  · exact D.mem_triangleBase_of_inner_eq_inner_triangleFirstLift z ϑ i hi y hv
-  · -- if `v = 0` then the lift of `y` has norm zero
-    apply D.eq_zero_of_triangleFirstLift_eq_zero z ϑ i hi y
-    rw [← inner_self_eq_zero (𝕜 := ℂ), ← hv, hv_zero, inner_zero_left]
+  -- Apply Rallis' formula once to the point datum at the level fixing the copy of `y`.
+  have h_rallis :=
+    (rallis_inner_product_cosetTerm_spec (S := D.gridSpace i z 0 0) (T := D.gridSpace i z 0 (0 + 1))
+      (D.paramsCorrespond_grid_succ_right z i 0 0 D.m.zero_le (by omega)
+        (.inr rfl)).isEdge_jointHarmonic
+      (D.two_mul_card_gridIndex_zero_lt z)).2
+  obtain ⟨h_injective, h_series⟩ :=
+    h_rallis (D.gridChar ϑ (!z) (0 + i) (D.GridIndex z 0 0))
+      (D.gridChar ϑ (!z) (0 + i) (D.GridIndex z 0 (0 + 1)))
+      (D.isSharp_pointDatum z ϑ i) _ (D.hasLevel_triangleNegEquiv z ϑ i y)
+  refine ⟨fun v hv ↦ ⟨D.mem_triangleBase_of_inner_eq_inner_triangleFirstLift z ϑ i hi y hv, ?_⟩, ?_⟩
+  · intro hv_zero
+    have hy : D.triangleFirstLift z ϑ i y = 0 := by
+      rw [← inner_self_eq_zero (𝕜 := ℂ), ← hv, hv_zero, inner_zero_left]
+    have h_copy : D.triangleNegEquiv z i y = 0 := h_injective hy
+    simpa using h_copy
+  · intro x
+    let C := D.triangleFirstLiftRallisFactor z i
+    let term (γ : D.TriangleCoset z ϑ) : ℂ :=
+      cosetTerm (card (D.GridIndex z 0 (0 + 1))) (D.gridChar ϑ (!z) (0 + i) (D.GridIndex z 0 (0 + 1)))
+        (triangleModulus z ϑ).places.conjClosureᶜ (D.triangleNegEquiv z i x)
+          (D.triangleNegEquiv z i y) γ
+    have h_sum : HasSum
+        (fun γ : D.TriangleCoset z ϑ ↦ C * (1 / card (D.GridIndex z 0 (0 + 1) × D.GridIndex z 0 0 →
+          (triangleModulus z ϑ).ResidueRing) / triangleGLCard z ϑ 0) * term γ)
+        ⟪D.triangleFirstLift z ϑ i x, D.triangleFirstLift z ϑ i y⟫ :=
+      h_series (D.triangleNegEquiv z i x)
+    -- multiply by `triangleGLCard z ϑ 0`, which cancels against the mass of the datum
+    refine (h_sum.mul_left (triangleGLCard z ϑ 0 : ℂ)).congr_fun fun γ ↦ ?_
+    simp [term, cosetTerm, ← triangleNegEquiv_triangleRep, field, -Bool.cond_eq_ite]
 
 end Data
 

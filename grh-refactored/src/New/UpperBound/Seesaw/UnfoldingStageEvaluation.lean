@@ -1,10 +1,10 @@
 module
 
 public import Lib.Weil.Periods.Unfolding
-public import New.Lattice.Frequency
-public import New.Lattice.Sandwich
-public import New.ThetaLift.RowChain
-public import New.ThetaLift.RamifiedLiftVanishing
+public import New.ThetaLift.EdgePairs.ZeroTermLatticeMaps
+public import New.UpperBound.Seesaw.Sandwich
+public import New.ThetaLift.LowerRow.RowChain
+public import New.ThetaLift.UpperRow.RamifiedLiftVanishing
 public import New.ThetaLift.EdgePairs.CompositeThetaIntegral
 public import New.ThetaLift.EdgePairs.BesselConstantTerms
 public import New.UpperBound.Seesaw.EdgePairEvaluation
@@ -261,7 +261,6 @@ lemma zeroTerm_eq_integrated (ξ : ∀ k : ℕ, GInf D.E (D.signsY k))
   all_goals rfl
 
 set_option synthInstance.maxSize 512 in
-seal Finset.univ in
 /-- The even unfolding step is the double integral of the given source coefficient. -/
 private lemma unfoldStage_eq_doubleIntegral_of_sourceFn (ξ : ∀ k : ℕ, GInf D.E (D.signsY k))
     (i : ℕ) (hi : 2 * i < 2 * D.ϱ + 1)
@@ -301,7 +300,6 @@ private lemma unfoldStage_eq_doubleIntegral_of_sourceFn (ξ : ∀ k : ℕ, GInf 
 
 -- Without this, comparing the index types of neighbouring stages unfolds `Finset.univ`.
 set_option synthInstance.maxSize 512 in
-seal Finset.univ in
 /-- A double unfolding step. Let `R` be data for the two lifts `Y_{2i} → Y_{2i+1} → Y_{2i+2}`, the
 last space with a grading `Y` of definite part `X`. Suppose that `D.doubleLiftEvalY i`, the linear
 map that turns finite data for the spaces `Y_k` into finite data for their definite parts `X_k`, is
@@ -352,7 +350,6 @@ lemma exists_unfoldStage_eq_algFormCoeff_of_sourceFn (ξ : ∀ k : ℕ, GInf D.E
 
 -- Without this, comparing the index types of neighbouring stages unfolds `Finset.univ`.
 set_option synthInstance.maxSize 512 in
-seal Finset.univ in
 /-- At an even stage `2 i` there is a linear form `l`, independent of the tame character `ϑ`, the
 source form `φ` and the finite points `y`, such that the function `unfoldStageOn` that `2 i`
 unfolding steps leave on the Bessel group `R_{2i}` is `sourceFn l (Θ φ)`: it is equivariant for the
@@ -380,7 +377,6 @@ lemma exists_unfoldStageOn_even_eq_sourceFn (t : (WeylIndex (D.X 0) D.columnCoun
       ⟨D.ϱ - (i + 1), by omega⟩ (hl'' ϑ t φ y _ (hl ϑ φ y))⟩
 
 -- Without this, comparing the index types of neighbouring stages unfolds `Finset.univ`.
-seal Finset.univ in
 set_option synthInstance.maxSize 512 in
 /-- Let `R` be data for the two lifts `Y_{2i} → Y_{2i+1} → Y_{2i+2}`, the last space with a grading
 `Y` of definite part `X`. Suppose that `D.doubleLiftEvalY i`, the linear map that turns finite data

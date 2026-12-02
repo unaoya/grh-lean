@@ -2,7 +2,8 @@ module
 
 public import New.AutomorphicForm.Spaces.LiftTowerGrading
 public import New.ThetaLift.EdgePairs.Evaluation
-public import New.ThetaLift.RowLiftData
+public import New.ThetaLift.LowerRow.RowLiftData
+public import New.ThetaLift.UpperRow.ColumnLiftData
 
 /-!
 # Finite edge pair evaluation in the tower of spaces

@@ -12,18 +12,18 @@ public import New.YoungDiagram.TargetParameter
 public import New.AutomorphicForm.Levels.TwistLevels
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.AutomorphicForm.FormSpaces.PrincipalForms
-public import New.ThetaLift.RowLiftData
+public import New.ThetaLift.LowerRow.RowLiftData
 public import Lib.Weil.Seesaw
-public import New.ThetaLift.AuxiliaryPair
+public import New.ThetaLift.DescentPair.AuxiliaryPair
 public import New.ThetaFunction.SpaceTheta.VacuumData
 public import New.YoungDiagram.LiftIndicesAndLabels
-public import New.ThetaLift.LiftLawsModuloN
+public import New.ThetaLift.UpperRow.LiftLawsModuloN
 public import New.NumberTheory.Fields.SplitLevel.Residues
 public import New.YoungDiagram.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
-public import New.AutomorphicForm.SourceForms
+public import New.AutomorphicForm.Levels.SourceForms
 public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
-public import New.ThetaLift.ColumnLiftData
+public import New.ThetaLift.UpperRow.ColumnLiftData
 public import Lib.ClassField.Avatar.HeckeBaseChange
 public import Lib.ClassField.HeckeCharacter.TameModulus
 public import Lib.GLn.Branching.IntegralMap
@@ -32,7 +32,7 @@ public import New.AutomorphicForm.Levels.ChosenLevel
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
 public import New.Setting.ResidueCharacterOrder
 public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
-public import New.ThetaLift.LiftChains
+public import New.ThetaLift.Chains.LiftChains
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Weil.CompactLift.ThetaKernelDefs
@@ -47,7 +47,7 @@ public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights
 public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
 public import New.AutomorphicForm.Spaces.GradedLattices
-public import New.ThetaLift.AdmissibleTranslateCombinations
+public import New.ThetaLift.Chains.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.Adelic.Unitary.NegativeSignCounts
@@ -62,15 +62,15 @@ public import Lib.SiegelWeil.Tower.FiniteTateIntegral
 public import New.NumberTheory.Twist.TrivialTwist
 public import New.NumberTheory.LValues.TwistRatio.CriticalPairRatio
 public import New.NumberTheory.LValues.TwistRatio.HeckeValueNormRatios
-public import New.ThetaLift.GoodLifts.TwistGoodLifts
+public import New.ThetaLift.SingleLifts.TwistGoodLifts
 public import New.NumberTheory.Fields.ChosenPlaces.CriticalPairRamification
 public import New.LowerBound.RegularFamily
-public import New.ThetaLift.HeckeValues.CharacterLiftNorm
-public import New.ThetaLift.Descent.PointForms
-public import New.ThetaLift.Descent.FalseLifts
+public import New.ThetaLift.PairLifts.CharacterLiftNorm
+public import New.ThetaLift.DescentPair.PointForms
+public import New.ThetaLift.DescentPair.FalseLifts
 public import New.NumberTheory.Fields.PadicPlaces
-public import New.Heights.Basic
-public import New.Heights.ModulusPowers
+public import New.ProductFormula.Basic
+public import New.ProductFormula.ModulusPowers
 public import New.NumberTheory.LValues.TwistRatio.ModulusNormPowers
 
 /-!
@@ -268,9 +268,9 @@ and the inverse ratios of L-values of ramified pairs at their powers have height
 `D.x₁`. For `a` in a finite set `s`, let `F a` be a ramified ratio: `F a ϑ` is the product
 `AutChar.lValueNormRatioProd` of the ratios of Hecke values of a ramified pair at `ϑⁿ`, for a fixed `1 ≤ n ≤ m`. Then
 the family `((N ι) ^ (e / 2) ∏_{a ∈ s} F a (θ ι))⁻¹` has height at most `#s · t · x₁`. -/
-theorem HasSmallRatios.heightLe_inv_rpow_mul_prod {A : Type} {s : Finset A}
+theorem HasCoprimeModuliAndInverseRatioBounds.heightLe_inv_rpow_mul_prod {A : Type} {s : Finset A}
     {F : A → D.MFoldTwist → ℝ} {θ : PrimePadicIso → D.MFoldTwist}
-    (hθ : D.HasSmallRatios θ D.regularRatioLogBound) (e : ℤ) (hF : ∀ a ∈ s, D.IsRamifiedRatio (F a)) :
+    (hθ : D.HasCoprimeModuliAndInverseRatioBounds θ D.regularRatioLogBound) (e : ℤ) (hF : ∀ a ∈ s, D.IsRamifiedRatio (F a)) :
     HeightLe (#s * (D.t * D.x₁)) fun ι : PrimePadicIso ↦
       ((((θ ι).normQ : ℝ) ^ (e / 2 : ℝ) * ∏ a ∈ s, F a (θ ι) : ℝ) : ℂ)⁻¹ := by
   -- Each factor is a product of at most `t` ratios, whose inverses have height at most `x₁`.

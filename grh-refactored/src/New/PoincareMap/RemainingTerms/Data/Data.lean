@@ -133,6 +133,29 @@ lemma HasCellRank.hasCellRank_cellRank {j : Fin (𝔰.ϱ + 2)} {γ : S.G E}
     (Finset.mem_filter.mp (ranks.min'_mem hn)).2
 
 omit [HasPrimitiveRoot5040 E] in
+/-- If a term has cell rank `j`, then the least admissible rank is `j` by uniqueness. -/
+lemma HasCellRank.cellRank_eq {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} (h : S.HasCellRank j γ) :
+    S.cellRank γ = j :=
+  h.hasCellRank_cellRank.unique h
+
+omit [HasPrimitiveRoot5040 E] in
+/-- The cell rank is the top index `ϱ + 1` when the term discriminant is nonzero. -/
+lemma cellRank_eq_last {γ : S.G E} (h_disc : S.termDisc γ ≠ 0) :
+    S.cellRank γ = Fin.last (𝔰.ϱ + 1) :=
+  (hasCellRank_last h_disc).cellRank_eq
+
+omit [HasPrimitiveRoot5040 E] in
+/-- Multiplication by Bessel unipotents on both sides preserves the set of admissible ranks,
+and thus also preserves its least element and the default when it is empty. -/
+lemma cellRank_besselU_mul {γ u u' : S.G E} (hu : u ∈ besselU) (hu' : u' ∈ besselU) :
+    S.cellRank (u⁻¹ * γ * u') = S.cellRank γ := by
+  classical
+  apply congrArg (fun ranks : Finset (Fin (𝔰.ϱ + 2)) ↦ if h : ranks.Nonempty then ranks.min' h else 0)
+  ext i
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  exact S.isStable_hasCellRank i u hu u' hu' γ
+
+omit [HasPrimitiveRoot5040 E] in
 /-- Vectors of `Λ ∩ X₀`, for the lattice `Λ` of the class `c` in the definite space `X₀`, have
 integral products. Here `S.classCoordX₀ c` changes from an orthonormal basis of `X₀` to the
 coordinates of `Λ`, and integral means with entries in the ring `Ô E` of integral elements of the

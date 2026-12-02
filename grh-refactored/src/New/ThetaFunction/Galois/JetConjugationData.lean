@@ -4,6 +4,7 @@ public import New.ThetaFunction.Galois.ConjugateTranslates
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.DualPair.GaloisLaw
+public import New.Setting.AdmissibleData
 public import New.ThetaFunction.SpaceTheta.VacuumData
 public import New.ThetaFunction.TightFrames.ShortVectors
 
@@ -271,14 +272,39 @@ lemma New.sqrt_mul_sq_add_le_of_le {d M δ : ℕ} (hδ : δ ≤ 2 * M) :
   ring_nf
   positivity
 
-/-- In a definite space, given by a hermitian matrix and a point, the values of the vacuum moved
-by the Weil operator `ω g` are bounded by `exp ((2 d + 6) (q₁ n + 1)²)`, uniformly in `g` and
-in the argument. Here `n` is the rank, `g` is a point of the adelic unitary group for the signs
-`+1`, `K = ℚ(√-d)`, and `q₁ = P.q₁ s` is the order of the root of unity that generates `P.E s`
-over `K`. -/
-lemma New.Parameters.norm_omega_vac_le {P : Parameters} {s : ℕ} {n : Type} [Fintype n]
+/-- The exponent obtained by packing separated vectors in the real dimension of the definite
+space. Here the dimension is twice the rank times the number of infinite places of `P.E s`. -/
+noncomputable def New.Parameters.omegaVacuumPackingExponent (P : Parameters) (s rank : ℕ) : ℝ :=
+  let dim : ℝ := 2 * (Core.numInfPlaces (P.E s) * rank)
+  (√P.d * (dim + 1) ^ 2 + (log 3 + 1) * dim) / 2
+
+/-- The packing estimate is bounded by the exponent using the order of the root of unity. -/
+lemma New.Parameters.omegaVacuumPackingExponent_le (P : Parameters) (s rank : ℕ) :
+    P.omegaVacuumPackingExponent s rank ≤ (2 * P.d + 6) * (P.q₁ s * rank + 1) ^ 2 := by
+  let dim : ℕ := 2 * (Core.numInfPlaces (P.E s) * rank)
+  have h_dim : dim ≤ 2 * (P.q₁ s * rank) := by
+    dsimp [dim]
+    grw [numInfPlaces_E, Nat.totient_le, mul_comm (towerDeg s)]
+  have h_log : log (3 : ℝ) ≤ 2 :=
+    (log_le_iff_le_exp (by norm_num)).2 (by
+      have h_exp := add_one_le_exp (2 : ℝ)
+      norm_num at h_exp
+      exact h_exp)
+  have h_linear : (log 3 + 1) * (dim : ℝ) ≤ dim * 2 + dim := by
+    calc (log 3 + 1) * (dim : ℝ) ≤ (2 + 1) * (dim : ℝ) :=
+          mul_le_mul_of_nonneg_right (add_le_add_left h_log 1) (Nat.cast_nonneg dim)
+      _ = _ := by ring
+  have h := (add_le_add_right h_linear (√P.d * (dim + 1) ^ 2)).trans
+    (sqrt_mul_sq_add_le_of_le (d := P.d) h_dim)
+  unfold omegaVacuumPackingExponent
+  dsimp [dim] at h
+  push_cast at h ⊢
+  linarith
+
+/-- Bound a translate of the vacuum using the packing estimate in its real dimension. -/
+lemma New.Parameters.norm_omega_vac_le_packing {P : Parameters} {s : ℕ} {n : Type} [Fintype n]
     [DecidableEq n] (V : Space (E P s) n 1) (g : G (P.E s) (1 : n → ℤˣ)) (y : n → 𝔸 (P.E s)) :
-    ‖V.ω g V.vacElem y‖ ≤ exp ((2 * P.d + 6) * (P.q₁ s * card n + 1) ^ 2) := by
+    ‖V.ω g V.vacElem y‖ ≤ exp (P.omegaVacuumPackingExponent s (card n)) := by
   -- The squared modulus of the value is a theta series of matrix coefficients of the vacuum. These
   -- are Gaussians supported on a lattice of rational vectors whose squared lengths are integers,
   -- so a packing bound estimates the series.
@@ -310,21 +336,36 @@ lemma New.Parameters.norm_omega_vac_le {P : Parameters} {s : ℕ} {n : Type} [Fi
       exact mul_eq_zero_of_right _ (ite_eq_right hγ)
   have h_series : HasSum (fun γ : n → P.E s ↦ V.dataInner f (V.ϱ (V.vecAtPoint γ) f))
       (V.θ f * starRingEnd ℂ (V.θ f)) := hasSum_dataInner ..
-  have h_theta : ‖V.θ f‖ ^ 2 ≤ exp (√P.d * D ^ 2) * (exp 2 ^ dim * exp dim) :=
+  have h_theta : ‖V.θ f‖ ^ 2 ≤ exp (√P.d * D ^ 2) * ((3 : ℝ) ^ dim * exp dim) :=
     calc ‖V.θ f‖ ^ 2 = ‖V.θ f * starRingEnd ℂ (V.θ f)‖ := by simp [sq]
       _ ≤ exp (√P.d * D ^ 2) * ∑' γ : supp, exp ‖W.archCoords γ‖ ^ (-D) :=
         h_series.norm_le_of_bounded
           ((hasSum_extend_zero val_injective).2 (h_summable.hasSum.mul_left _)) h_coeff
-      _ ≤ _ := by grw [h_pack, div_one, mul_one, add_comm 1, add_one_le_exp]
-  -- Compare exponents: `dim` is `2 n` times the number of infinite places, which is at most
-  -- `P.q₁ s`.
-  have h_dim : dim ≤ 2 * (P.q₁ s * card n) := by
-    simp only [dim, finrank_real_of_complex, finrank_euclideanSpace, card_prod]
-    grw [← Core.numInfPlaces, numInfPlaces_E, Nat.totient_le, mul_comm (towerDeg s)]
+      _ ≤ _ := by
+        apply mul_le_mul_of_nonneg_left _ (exp_nonneg _)
+        norm_num at h_pack
+        exact h_pack
+  have h_dim : dim = 2 * (Core.numInfPlaces (P.E s) * card n) := by
+    simp [dim, finrank_real_of_complex, finrank_euclideanSpace, card_prod, Core.numInfPlaces]
+  have h_three_pow : (3 : ℝ) ^ dim = exp ((dim : ℝ) * log 3) := by
+    rw [exp_nat_mul, exp_log (by norm_num)]
   rw [show V.ω g V.vacElem y = V.θ f from (theta_rho ..).symm]
-  refine le_of_sq_le_sq (h_theta.trans ?_) (exp_nonneg _)
-  rw [← exp_nat_mul, ← exp_add, ← exp_add, ← exp_nat_mul, exp_le_exp]
-  simpa [D] using sqrt_mul_sq_add_le_of_le (d := P.d) h_dim
+  refine le_of_sq_le_sq (h_theta.trans_eq ?_) (exp_nonneg _)
+  rw [h_three_pow, ← exp_add, ← exp_add, ← exp_nat_mul]
+  congr 1
+  simp only [D, h_dim, omegaVacuumPackingExponent]
+  push_cast
+  ring
+
+/-- In a definite space, given by a hermitian matrix and a point, the values of the vacuum moved
+by the Weil operator `ω g` are bounded by `exp ((2 d + 6) (q₁ n + 1)²)`, uniformly in `g` and
+in the argument. Here `n` is the rank, `g` is a point of the adelic unitary group for the signs
+`+1`, `K = ℚ(√-d)`, and `q₁ = P.q₁ s` is the order of the root of unity that generates `P.E s`
+over `K`. -/
+lemma New.Parameters.norm_omega_vac_le {P : Parameters} {s : ℕ} {n : Type} [Fintype n]
+    [DecidableEq n] (V : Space (E P s) n 1) (g : G (P.E s) (1 : n → ℤˣ)) (y : n → 𝔸 (P.E s)) :
+    ‖V.ω g V.vacElem y‖ ≤ exp ((2 * P.d + 6) * (P.q₁ s * card n + 1) ^ 2) := by
+  exact (norm_omega_vac_le_packing V g y).trans (exp_le_exp.2 (P.omegaVacuumPackingExponent_le s _))
 
 /-- The exponent in the uniform archimedean bound for conjugates of the integral vacuum. -/
 noncomputable def New.Parameters.vacuumConjugateExponent (P : Parameters) (s rank : ℕ) : ℝ :=

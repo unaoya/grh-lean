@@ -12,33 +12,33 @@ public import New.GoodTwists.LiftRepresentations.AttachedRepresentations
 
 namespace New.Selmer
 
-variable {ℓ : ℕ} [ThePrime ℓ] {P : Parameters} {D : Data P}
+variable {p : ℕ} [ThePrime p] {P : Parameters} {D : Data P}
 
 /-- Let `D` be the data of the construction with parameters `P`, so that `D.m` is the number of
 lifts and `D.r` the rank of the target, and let `1 ≤ j ≤ D.m`, `1 ≤ t ≤ 4 * D.r + 2`. Let
 `s = D.towerExp`
 be the exponent with `2 ^ s = D.m ^ 22`. The number `P.q₂ s` is a multiple of `P.q₀ ^ s` and is the
 order of the fixed residue field characters `D.chiMLocal` at the chosen places of `D.E` above the
-level. It does not divide `j * t` times a power of `ℓ`. -/
+level. It does not divide `j * t` times a power of `p`. -/
 lemma not_q₂_dvd_mul_pow_mul {j t : ℕ} (hj : j ∈ Set.Icc 1 D.m)
-    (ht : t ∈ Set.Icc 1 (4 * D.r + 2)) (b : ℕ) : ¬P.q₂ D.towerExp ∣ j * (ℓ ^ b * t) := by
-  -- For a prime `p ≠ ℓ` dividing `q₀` we would get `p ^ D.towerExp ∣ j * t`, but
-  -- `0 < j * t < p ^ D.towerExp`.
+    (ht : t ∈ Set.Icc 1 (4 * D.r + 2)) (b : ℕ) : ¬P.q₂ D.towerExp ∣ j * (p ^ b * t) := by
+  -- For a prime `q ≠ p` dividing `q₀` we would get `q ^ D.towerExp ∣ j * t`, but
+  -- `0 < j * t < q ^ D.towerExp`.
   intro h_dvd
   -- one of the primes `2` and `5`, which divide `18480` and hence `q₀`
-  obtain ⟨p, hpℓ, hp_prime, hp_dvd⟩ : ∃ p : ℕ, p ≠ ℓ ∧ p.Prime ∧ p ∣ P.q₀ := by
-    by_cases h_two : 2 = ℓ
+  obtain ⟨q, hpℓ, hp_prime, hp_dvd⟩ : ∃ q : ℕ, q ≠ p ∧ q.Prime ∧ q ∣ P.q₀ := by
+    by_cases h_two : 2 = p
     · exact ⟨5, by omega, Nat.prime_five, Nat.dvd_trans (by norm_num) P.dvd_q₀⟩
     · exact ⟨2, h_two, Nat.prime_two, Nat.dvd_trans (by norm_num) P.dvd_q₀⟩
-  have h_lt : j * t < p ^ D.towerExp :=
+  have h_lt : j * t < q ^ D.towerExp :=
     calc j * t ≤ D.m * (4 * D.r + 2) := Nat.mul_le_mul hj.2 ht.2
       _ < 2 ^ D.towerExp := D.nat_lt_of_hasLogBound
-      _ ≤ p ^ D.towerExp := Nat.pow_le_pow_left hp_prime.two_le _
-  have h_pow_dvd : p ^ D.towerExp ∣ ℓ ^ b * (j * t) :=
-    calc p ^ D.towerExp ∣ P.q₂ D.towerExp := by
+      _ ≤ q ^ D.towerExp := Nat.pow_le_pow_left hp_prime.two_le _
+  have h_pow_dvd : q ^ D.towerExp ∣ p ^ b * (j * t) :=
+    calc q ^ D.towerExp ∣ P.q₂ D.towerExp := by
           grw [hp_dvd.mul_right P.d, Parameters.q₂, ← le_self_add]
-      _ ∣ j * (ℓ ^ b * t) := h_dvd
-      _ = ℓ ^ b * (j * t) := mul_left_comm _ _ _
+      _ ∣ j * (p ^ b * t) := h_dvd
+      _ = p ^ b * (j * t) := mul_left_comm _ _ _
   exact Nat.not_dvd_of_pos_of_lt (mul_pos hj.1 ht.1) h_lt
     ((Nat.coprime_pow_primes D.towerExp b hp_prime Fact.out hpℓ).dvd_mul_left.1 h_pow_dvd)
 
@@ -86,8 +86,8 @@ lemma liftLevel_commonInertiaOrder :
     levelPrime_pow_sub_one_dvd_chosenGroupOrder D
       ⟨hd, hd_le.trans (D.nat_le_of_hasLogBound : D.r ≤ D.r * D.t)⟩
 
-lemma avoidsShortTamePowers (ℓ : ℕ) [ThePrime ℓ] :
-    AvoidsShortTamePowers (P.q₂ D.towerExp) ℓ D.liftRankBounds.r D.liftRankBounds.m :=
+lemma avoidsShortTamePowers (p : ℕ) [ThePrime p] :
+    AvoidsShortTamePowers (P.q₂ D.towerExp) p D.liftRankBounds.r D.liftRankBounds.m :=
   fun _ hj _ hu b ↦ not_q₂_dvd_mul_pow_mul (D := D) hj hu b
 
 end New.Data

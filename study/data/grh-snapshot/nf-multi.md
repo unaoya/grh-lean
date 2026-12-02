@@ -358,12 +358,12 @@ flowchart TD
 | `dagger` | ThetaFunction.ThetaProducts.Resolution:54 | def | 4 | The coefficient at the coordinate `x = (w, c)` of the linear form `y† z = ∑ conj (Φ w (y c)) z (w, c)`, where `Φ w` is the embedding of the CM type at the infinite place `w` and the sum is over all pairs `(w, c)`. |
 | `IsResolution` | ThetaFunction.ThetaProducts.Resolution:59 | def | 8 | The vectors `u j` of `Eⁿ`, taken `m j` times, are a resolution of the identity: `z = ∑ m j (u j† z) u j` for all complex vectors `z` indexed by the pairs `(w, c)`, written in coordinates. |
 | `IsIntegralAbove` | ThetaFunction.ThetaProducts.Resolution:68 | def | 5 | The element `y` of the number field `E` is integral at all places above `p`. |
-| `div_pow_padicValNat_coprime_and_mul_mem_Ô` | ThetaFunction.ThetaProducts.Resolution:76 | thm | 25 | Removing the entire `p`-part of a nonzero common denominator `M` preserves its ability to clear a family of finite adeles integral at the places above `p`. |
-| `finiteAdeleCoprimeDenominator` | ThetaFunction.ThetaProducts.Resolution:102 | def | 5 | Remove the entire `p`-part of a common denominator of a finite family of finite adeles. |
-| `IsIntegralAbove.coprimeDenominator` | ThetaFunction.ThetaProducts.Resolution:116 | def | 3 | The prime-to-`p` denominator of a number field element. |
-| `daggerForms` | ThetaFunction.ThetaProducts.Resolution:143 | def | 4 | The coefficients of the linear forms `u_j† z` of a family of vectors, read in `ℂ_p` by `ιₚ`. |
-| `IsResolution.sum_smul_linearSeries` | ThetaFunction.ThetaProducts.Resolution:148 | thm | 16 | Let `∑ m_j u_j u_j† = 1` (`IsResolution u m`), where `u j` in `Eⁿ` is read as the complex vector with coordinates `Φ w (u j c)`, and fix `x = (w, c)`. |
-| `thetaProd` | ThetaFunction.ThetaProducts.Resolution:165 | def | 9 | The product `∏ θ(μ_j z) ^ m j` of copies of the theta function `C.θ` along linear forms `μ_j`, as a power series with coefficients in `ℂ_p`. |
+| `div_pow_padicValNat_coprime_and_mul_mem_Ô` | ThetaFunction.ThetaProducts.Resolution:87 | thm | 25 | Removing the entire `p`-part of a nonzero common denominator `M` preserves its ability to clear a family of finite adeles integral at the places above `p`. |
+| `finiteAdeleCoprimeDenominator` | ThetaFunction.ThetaProducts.Resolution:113 | def | 5 | Remove the entire `p`-part of a common denominator of a finite family of finite adeles. |
+| `IsIntegralAbove.coprimeDenominator` | ThetaFunction.ThetaProducts.Resolution:127 | def | 3 | The prime-to-`p` denominator of a number field element. |
+| `daggerForms` | ThetaFunction.ThetaProducts.Resolution:154 | def | 4 | The coefficients of the linear forms `u_j† z` of a family of vectors, read in `ℂ_p` by `ιₚ`. |
+| `IsResolution.sum_smul_linearSeries` | ThetaFunction.ThetaProducts.Resolution:159 | thm | 16 | Let `∑ m_j u_j u_j† = 1` (`IsResolution u m`), where `u j` in `Eⁿ` is read as the complex vector with coordinates `Φ w (u j c)`, and fix `x = (w, c)`. |
+| `thetaProd` | ThetaFunction.ThetaProducts.Resolution:176 | def | 9 | The product `∏ θ(μ_j z) ^ m j` of copies of the theta function `C.θ` along linear forms `μ_j`, as a power series with coefficients in `ℂ_p`. |
 
 Lib の入り口：New の宣言が直接使う Lib の宣言 192。フォルダごと：`Lib.CM.FormalGroup`（40）、`Lib.General.NumberTheory`（40）、`Lib.General.Algebra`（36）、`Lib.CM.Integrality`（34）、`Lib.CM.Sigma`（15）、`Lib.ClassField.Places`（11）、`Lib.Adelic.FiniteAdeles`（10）、`Lib.ClassField.GaloisActions`（4）、`Lib.General.Analysis`（2）
 

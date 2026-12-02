@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaLift.Chain.LiftsAtLevelPrime
+public import New.ThetaLift.UpperRow.LiftsAtLevelPrime
 public import New.ThetaLift.Kernels.SchurJetGauge
 
 /-!

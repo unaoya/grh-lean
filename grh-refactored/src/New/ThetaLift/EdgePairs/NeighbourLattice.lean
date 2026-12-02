@@ -13,18 +13,14 @@ public import New.YoungDiagram.TargetParameter
 public import New.AutomorphicForm.Levels.TwistLevels
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.AutomorphicForm.FormSpaces.PrincipalForms
-public import New.ThetaLift.RowLiftData
 public import Lib.Weil.Seesaw
-public import New.ThetaLift.AuxiliaryPair
 public import New.ThetaFunction.SpaceTheta.VacuumData
 public import New.YoungDiagram.LiftIndicesAndLabels
-public import New.ThetaLift.LiftLawsModuloN
 public import New.NumberTheory.Fields.SplitLevel.Residues
 public import New.YoungDiagram.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
-public import New.AutomorphicForm.SourceForms
+public import New.AutomorphicForm.Levels.SourceForms
 public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
-public import New.ThetaLift.ColumnLiftData
 public import Lib.ClassField.Avatar.HeckeBaseChange
 public import Lib.ClassField.HeckeCharacter.TameModulus
 public import Lib.GLn.Branching.IntegralMap
@@ -33,7 +29,7 @@ public import New.AutomorphicForm.Levels.ChosenLevel
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
 public import New.Setting.ResidueCharacterOrder
 public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
-public import New.ThetaLift.LiftChains
+public import New.ThetaLift.Chains.LiftChains
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Weil.CompactLift.ThetaKernelDefs
@@ -48,7 +44,7 @@ public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights
 public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
 public import New.AutomorphicForm.Spaces.GradedLattices
-public import New.ThetaLift.AdmissibleTranslateCombinations
+public import New.ThetaLift.Chains.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.Adelic.Unitary.NegativeSignCounts

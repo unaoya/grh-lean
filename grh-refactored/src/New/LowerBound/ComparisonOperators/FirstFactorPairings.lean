@@ -1,5 +1,6 @@
 module
 
+public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.LowerBound.ComparisonOperators.GluingData
 
 /-!

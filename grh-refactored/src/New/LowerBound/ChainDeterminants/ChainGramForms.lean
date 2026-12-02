@@ -1,5 +1,6 @@
 module
 
+public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.LowerBound.Chain.Moduli
 public import New.LowerBound.ChainDeterminants.TriangleLifts
 public import New.LowerBound.ChainDeterminants.BlockParabolicOrders
@@ -139,7 +140,7 @@ lemma gridChar_mul_leftPairChar {P : Parameters} (D : Data P) (z : Bool) (ϑ : D
   apply_fun Additive.ofMul
   cases z
   all_goals
-    simp [quotientPair, leftPairChar, rankTwist, gridChar, liftChar, untwistedLiftChar,
+    simp [quotientPair, leftPairChar_eq, rankTwist, gridChar, liftChar, untwistedLiftChar,
       TameChar.pow,
       toAutChar_one_and_toTwist_one_and_Q_one]
     match_scalars <;> grind

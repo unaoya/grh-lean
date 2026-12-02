@@ -21,9 +21,10 @@ open NumberField Matrix Finset Fintype Submodule Space Rows Norms.L2Operator MvP
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ}
 
-/-- A form φ is B-short if each value φ(g) is integral for Weyl's lattice at g at every p-adic
-embedding, and all conjugates of φ(g) under Aut(ℂ) have squared norm at most B. -/
-def IsShort (B : ℝ) (φ : AlgForm n κ e) : Prop :=
+/-- Each value of `φ` is integral for Weyl's lattice at every p-adic embedding, and the
+squared Weyl norm of each complex conjugate of every value is at most `B`.
+The former name `IsShort` referred to the short forms used to span a level space. -/
+def IsIntegralAndWeylNormSqLe (B : ℝ) (φ : AlgForm n κ e) : Prop :=
   (∀ (p : ℕ) [Fact p.Prime] [PadicPlace p], GaugeLe 1 1 φ) ∧
   ∀ (σ : ℂ ≃+* ℂ) (g : Gf E n), weylNormSq (σ ∘ φ.val g) ≤ B
 
@@ -177,7 +178,7 @@ every g, where Γ is the group of rational points. Let x be in G_f and let v be 
 of weight (κ, e). Suppose that for every prime p and every embedding ι of ℂ in ℂ_p the coordinates
 of x⁻¹·ι(v) have absolute value at most 1 (`New.weylGauge`), and that every conjugate of v under
 Aut(ℂ) has squared norm at most B (`New.weylNormSq`). Then the delta form at x made from v is
-B-short (`New.IsShort`): its values are integral at every p-adic embedding and their conjugates have
+B-short (`New.IsIntegralAndWeylNormSqLe`): its values are integral at every p-adic embedding and their conjugates have
 squared norm at most B. The delta form is supported on ΓxK, and its value at y is the sum of γ⁻¹·v
 over the rational γ with x⁻¹γy ∈ K. -/
 lemma isShort_deltaForm {K : Subgroup (Gf E n)} [IsLevel K]
@@ -185,7 +186,7 @@ lemma isShort_deltaForm {K : Subgroup (Gf E n)} [IsLevel K]
     {v : WeylIndex n κ → ℂ}
     (h_int : ∀ (p : ℕ) [Fact p.Prime] [PadicPlace p], weylGauge (p := p) κ e x v ≤ 1)
     (h_norm : ∀ σ : ℂ ≃+* ℂ, weylNormSq (σ ∘ v) ≤ B) :
-    IsShort B (deltaForm stdEmbFin ((stdSpace E n).weightRep κ e) (1 : K →* ℂ) x v).val := by
+    IsIntegralAndWeylNormSqLe B (deltaForm stdEmbFin ((stdSpace E n).weightRep κ e) (1 : K →* ℂ) x v).val := by
   set φ : AlgForm n κ e :=
     (deltaForm stdEmbFin ((stdSpace E n).weightRep κ e) (1 : K →* ℂ) x v).val
   have h_order (k : K) : IsOfFinOrder ((1 : K →* ℂ) k) := by simp
@@ -214,7 +215,7 @@ lemma span_isShort_eq_top {K : Subgroup (Gf E n)} [IsLevel K] [Nonempty n]
     {N M : ℕ} [NeZero N] (hN_diff : ↑N ∈ differentIdeal ℤ (𝓞 E))
     (hM : Fintype.card n * Fintype.card (InfinitePlace E) + boxes κ (Fintype.card n) ≤ M) {B : ℝ}
     (hB : (shortBasisConst E n N : ℝ) ^ (6 * M) ≤ B) :
-    span ℂ {φ : levelSpace (algFormRep κ e) K | IsShort B φ.val} = ⊤ := by
+    span ℂ {φ : levelSpace (algFormRep κ e) K | IsIntegralAndWeylNormSqLe B φ.val} = ⊤ := by
   -- At a free level a form is a sum of delta forms, one for each class `c`. So it suffices to
   -- find, for each `c`, a spanning set of vectors that are integral at `c` and short.
   refine top_unique fun φ _ ↦ ?_
@@ -251,7 +252,7 @@ lemma span_isShort_eq_top {K : Subgroup (Gf E n)} [IsLevel K] [Nonempty n]
     exact weylNormSq_det_smul_weylRep_mulVec_weylEval_le (Nat.cast_le.2 h_card) hM hB
       (fun τ ↦ hY_le _ (weightEmbedding σ τ)) (fun τ ↦ hY_le _ (weightEmbedding σ τ)) hy
   -- The evaluation vectors span (`GL.ext_weylEval`), and their images under `A` are short.
-  let S := span ℂ {φ : levelSpace (algFormRep κ e) K | IsShort B φ.val}
+  let S := span ℂ {φ : levelSpace (algFormRep κ e) K | IsIntegralAndWeylNormSqLe B φ.val}
   let δ : (WeylIndex n κ → ℂ) →ₗ[ℂ] levelSpace (algFormRep κ e) K :=
     deltaForm stdEmbFin ((stdSpace E n).weightRep κ e) (1 : K →* ℂ) c.out
   have h_zero : (mkQ S ∘ₗ δ) ∘ₗ (A (.id _)).mulVecLin = 0 := by

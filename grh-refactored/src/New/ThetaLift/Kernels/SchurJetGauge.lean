@@ -5,7 +5,7 @@ public import New.ThetaLift.Kernels.KernelGauge
 public import New.ThetaLift.Kernels.DiagonalWeight
 public import New.ThetaFunction.SpaceTheta.StandardDataStability
 public import New.JetEstimates.Divisibility
-public import New.ThetaLift.VacuumDatumCombinations
+public import New.ThetaLift.Chains.VacuumDatumCombinations
 
 /-!
 # p-adic gauge bounds for one theta lift

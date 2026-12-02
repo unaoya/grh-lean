@@ -667,8 +667,8 @@ lemma New.Exchange.IsEquivariantLift.partialMean_shear
   exact ⟨h_mem, by simp only [partialMean, centreCoeff, h_assoc]⟩
 
 /-- The linear form on the original submodule `M` sends `Ψ` to
-`A.partialMean B D T (𝒟 Ψ) x`. Its extension in `exists_linear_partialMean` is used to express
-the invariance under shears along the selected isotropic line. -/
+`A.partialMean B D T (𝒟 Ψ) x`. Invariance under an isotropic-line shear is expressed
+before extending the form to all functions. -/
 noncomputable def New.Exchange.IsEquivariantLift.partialMeanLinearForm
     {M : Submodule ℂ (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ)}
     {𝒟 : (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E r → ℂ}
@@ -681,31 +681,21 @@ noncomputable def New.Exchange.IsEquivariantLift.partialMeanLinearForm
     simpa using partialMean_add hD (h_lift.isAutFunction Ψ.2) (h_lift.isAutFunction Φ.2) x
   map_smul' := by simp [partialMean, centreCoeff, ← quotMean_const_mul, mul_left_comm]
 
-/-- Let `𝒟` be an equivariant lift on `M`. Let `A` split one isotropic line off `X`, `B` split `b`
-planes off what remains and `D` split `X` over `W₁`, and let the adelic isotropic frame `kAdelic` of
-`D` be the image under the embedding `A.iAdelic` of that of `B`. At each point `x`, the map
-`Ψ ↦ A.partialMean B D T (𝒟 Ψ) x` on `M` is the restriction of a linear form `L`, and `L` is
-invariant on `M` under composition with `y ↦ y + u w l y` for all rows `w`. Here `u` and `l` are the
-components at the ramified places of `x⁻¹ A.kAdelic` (the isotropic vector of `A`) and of
-`D.lCoord x`.
-The proof uses `partialMeanLinearForm`. -/
-lemma New.Exchange.IsEquivariantLift.exists_linear_partialMean
+/-- The partial mean on the domain `M` of an equivariant lift is fixed by the shear along
+the chosen isotropic line. The sheared datum also lies in `M`.
+This is the shear-invariance part of `exists_linear_partialMean` before linear extension. -/
+lemma New.Exchange.IsEquivariantLift.partialMean_lineShear
     {M : Submodule ℂ (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ)}
     {𝒟 : (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E r → ℂ}
     (h_lift : IsEquivariantLift 𝔠 X M 𝒟) {W₀ : Space E ((b ⊕ b) ⊕ a) (hyperbolicSigns b ⊕ᵥ t)}
     {A : X.Splitting W₀ Unit} {B : W₀.Splitting W b} {D : X.Splitting W₁ b}
-    (hD : D.kAdelic = A.iAdelic * B.kAdelic) (T : Matrix b b E) (x : G E r) :
-    ∃ L : (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] ℂ, ∀ Ψ ∈ M,
-      L Ψ = A.partialMean B D T (𝒟 Ψ) x ∧
-      ∀ w : Matrix Unit b (LocProd 𝔠.ramifiedPlaces),
-        L (fun y : Matrix m b (LocProd 𝔠.ramifiedPlaces) ↦
-          Ψ (y + (x⁻¹.adeleMatrix * A.kAdelic).map (componentsAt 𝔠) *
-            (w * ((D.lCoord * x.adeleMatrix).map (componentsAt 𝔠) * y)))) = L Ψ := by
-  let L₀ := h_lift.partialMeanLinearForm hD T x
-  obtain ⟨L, hL₀ : L ∘ₗ M.subtype = L₀⟩ := L₀.exists_extend
-  have hL (Ψ : Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) (hΨ : Ψ ∈ M) :
-      L Ψ = A.partialMean B D T (𝒟 Ψ) x := LinearMap.congr_fun hL₀ ⟨Ψ, hΨ⟩
-  refine ⟨L, fun Ψ hΨ ↦ ⟨hL Ψ hΨ, fun w ↦ ?_⟩⟩
+    (hD : D.kAdelic = A.iAdelic * B.kAdelic) (T : Matrix b b E) (x : G E r)
+    (Ψ : Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) (hΨ : Ψ ∈ M)
+    (w : Matrix Unit b (LocProd 𝔠.ramifiedPlaces)) :
+    let Ψ' (y : Matrix m b (LocProd 𝔠.ramifiedPlaces)) : ℂ :=
+      Ψ (y + (x⁻¹.adeleMatrix * A.kAdelic).map (componentsAt 𝔠) *
+        (w * ((D.lCoord * x.adeleMatrix).map (componentsAt 𝔠) * y)))
+    Ψ' ∈ M ∧ A.partialMean B D T (𝒟 Ψ') x = A.partialMean B D T (𝒟 Ψ) x := by
   -- Lift `w` to an adelic row `N`. The shift `ν` by the part of `N` on `𝔠.ramifiedPlaces` acts on
   -- the datum by the given map, and it fixes the partial mean.
   let N : Matrix Unit b (𝔸 E) := w.map (0, adeleOfLocal _ ·)
@@ -724,8 +714,8 @@ lemma New.Exchange.IsEquivariantLift.exists_linear_partialMean
     (by simp [h_coord, Matrix.mul_assoc]) x
   simp only [Matrix.mul_assoc N, Matrix.map_mul, Matrix.mul_assoc (N.map _)] at h_mem h_mean ⊢
   -- the shift `ν` fixes the partial mean
-  rw [hL _ h_mem, hL _ hΨ, h_mean,
-    ← partialMean_lineShift_symm_mul hD (h_lift.isAutFunction hΨ) (e • N) (ν⁻¹ * x),
+  refine ⟨h_mem, ?_⟩
+  rw [h_mean, ← partialMean_lineShift_symm_mul hD (h_lift.isAutFunction hΨ) (e • N) (ν⁻¹ * x),
     mul_inv_cancel_left]
 
 /-- Invariance under shears. Let `𝒟` be an equivariant lift on `M` and `f = 𝒟 Ψ₀`, where `Ψ₀ ∈ M` is
@@ -783,14 +773,21 @@ lemma New.Exchange.IsEquivariantLift.shearInvariant_stdColDatum
     ((ν * g)⁻¹.adeleMatrix * A.kAdelic).map (componentsAt 𝔠)
   let Ψ' (y : Matrix m b (LocProd 𝔠.ramifiedPlaces)) : ℂ :=
     Ψ (y + k * ((c * (ν * g).adeleMatrix).map (componentsAt 𝔠) * y))
-  obtain ⟨Λ, hΛ⟩ := h_lift.exists_linear_partialMean hA T (ν * g)
+  -- The averaging lemma takes a linear form on all functions. Use an extension here.
+  let L₀ := h_lift.partialMeanLinearForm hA T (ν * g)
+  obtain ⟨Λ, hΛ₀ : Λ ∘ₗ M.subtype = L₀⟩ := L₀.exists_extend
+  have hΛ (Φ : Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) (hΦ : Φ ∈ M) :
+      Λ Φ = A.partialMean (removePlanes b W) D T (𝒟 Φ) (ν * g) :=
+    LinearMap.congr_fun hΛ₀ ⟨Φ, hΦ⟩
   obtain ⟨Ψ'_mem : Ψ' ∈ M, mean_shear⟩ :=
     h_lift.partialMean_shear A (removePlanes b W) D T h_frame
       (by simpa [Prod.star_def, star_idem] using hν) hc (ν * g)
   have Λ_translate (Φ : Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) (hΦ : Φ ∈ M)
       (w : Matrix Unit b (LocProd 𝔠.ramifiedPlaces)) :
       Λ (fun y ↦ Φ (y + k * (w * ((adaptedFrame 𝔠.readsAt D).dualL * y)))) = Λ Φ := by
-    simpa only [L'_eq] using (hΛ Φ hΦ).2 w
+    rw [L'_eq]
+    obtain ⟨h_mem, h_mean⟩ := h_lift.partialMean_lineShear hA T (ν * g) Φ hΦ w
+    exact (hΛ _ h_mem).trans (h_mean.trans (hΛ Φ hΦ).symm)
   obtain ⟨L'_mul_k, c_mul_k⟩ : (adaptedFrame 𝔠.readsAt D).dualL * k = 0 ∧
       (c * (ν * g).adeleMatrix).map (componentsAt 𝔠) * k = 0 := by
     simp [k, L'_eq, h_coord, hc, ← Matrix.map_mul, ← adeleMatrix_mul, ← (adeleMatrix _).mul_assoc,
@@ -800,8 +797,8 @@ lemma New.Exchange.IsEquivariantLift.shearInvariant_stdColDatum
       c_mul_k
       h_lift.le_schwartzBruhat Λ_translate h_frame Ψ'_mem
   calc A.partialMean (removePlanes b W) D T (𝒟 Ψ) (ν * g)
-      = Λ Ψ' := by rw [Λ_shear, (hΛ Ψ h_frame).1]
-    _ = A.partialMean (removePlanes b W) D T (𝒟 Ψ') (ν * g) := (hΛ Ψ' Ψ'_mem).1
+      = Λ Ψ' := by rw [Λ_shear, hΛ Ψ h_frame]
+    _ = A.partialMean (removePlanes b W) D T (𝒟 Ψ') (ν * g) := hΛ Ψ' Ψ'_mem
     _ = A.partialMean (removePlanes b W) D T (𝒟 Ψ) (ν⁻¹ * (ν * g)) := mean_shear
     _ = _ := by rw [inv_mul_cancel_left]
 

@@ -3,7 +3,7 @@ module
 public import Lib.Shimura.HeckeTower.HeckeData
 public import New.PoincareMap.Data.FillingDataAndTerms
 public import New.PoincareMap.RealPlace.Basic.FrameLattice
-public import New.ThetaFunction.General.AdelicRepresentatives
+public import New.NumberTheory.Fields.AdelicRepresentatives
 
 /-!
 # Integral points and the level of the Bessel group
@@ -339,20 +339,28 @@ under `γ` of the same combination of the frame vectors. -/
 lemma frameImage_mulVec (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) (x : Fin (𝔰.ϱ + 1) → A) :
     frameImage (R := A) (𝔰 := 𝔰) γ *ᵥ x = γ *ᵥ frameImage 1 *ᵥ x := by simp [← mul_inclMatrix]
 
+/-- Multiply a row on the right by the matrix inverse. -/
+noncomputable def rowMulMatrixInv {ι A : Type*} [Fintype ι] [DecidableEq ι] [CommRing A]
+    (J : Matrix ι ι A) (l : ι → A) : ι → A := l ᵥ* J⁻¹
+
+/-- The row obtained using the inverse recovers the prescribed row. -/
+lemma rowMulMatrixInv_mul {ι A : Type*} [Fintype ι] [DecidableEq ι] [CommRing A]
+    (J : Matrix ι ι A) (l : ι → A) (hJ : IsUnit J) :
+    rowMulMatrixInv J l ᵥ* J = l := by
+  rw [rowMulMatrixInv, vecMul_vecMul, nonsing_inv_mul _ ((isUnit_iff_isUnit_det _).1 hJ), vecMul_one]
+
 variable [StarRing A]
 
 /-- The vector representing a row against an invertible Hermitian matrix.
 Extracted by multiplying the row by the inverse and conjugating. -/
 noncomputable def hermitianRowVector (J : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A)
-    [hJ : IsHermitianUnit J] (l : 𝔰.BesselIndex → A) : 𝔰.BesselIndex → A :=
-  star (l ᵥ* ↑hJ.isUnit.unit⁻¹)
+    [IsHermitianUnit J] (l : 𝔰.BesselIndex → A) : 𝔰.BesselIndex → A :=
+  star (rowMulMatrixInv J l)
 
 /-- For an invertible hermitian matrix `J`, every row vector is `vᴴ J` for some `v`. -/
 lemma hermitianRowVector_spec (J : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) [hJ : IsHermitianUnit J]
     (l : 𝔰.BesselIndex → A) : star (hermitianRowVector J l) ᵥ* J = l := by
-  unfold hermitianRowVector
-  -- `-coe_units_inv` keeps the inverse as a unit, so that it cancels `J`.
-  simp [-coe_units_inv]
+  simpa only [hermitianRowVector, star_star] using rowMulMatrixInv_mul J l hJ.isUnit
 
 lemma frameEichler_isometry {v : 𝔰.BesselIndex → A} [hJ : IsHermitianUnit T.splitGram]
     [TraceOne A] (a : Fin (𝔰.ϱ + 1)) (j : Fin (𝔰.ϱ + 1) → A) (r : A)

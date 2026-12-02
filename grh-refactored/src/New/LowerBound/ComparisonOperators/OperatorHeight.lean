@@ -1,6 +1,7 @@
 module
 
-public import New.ThetaLift.DescentPairSplitPlaces
+public import New.ThetaLift.SingleLifts.DescentPairOfData
+public import New.ThetaLift.DescentPair.DescentPairSplitPlaces
 public import New.LowerBound.ChainDeterminants.RallisProductDeterminant
 public import New.LowerBound.ComparisonOperators.GluingMaps
 public import New.LowerBound.HeckeValues.InverseRatioHeight
@@ -708,7 +709,7 @@ lemma IsComparisonOperator.norm_padic_det_liftCompression_le {j : D.LiftIndex}
     have h_norm : ‖algebraMap (PadicAlgCl ι.prime) ℂ_[ι.prime] (ι.iso α)‖ ≤ 1 := h_least α h_image
     simpa using h_norm
   rw [map_mul, map_mul, norm_mul, one_pow] at h_one
-  rw [finrank_range_goodLift] at h_det
+  rw [finrank_range_goodLift, D.card_rowIndex] at h_det
   set d : ℕ := finrank ℂ (D.GoodForm (D.spaceW j))
   have h_mul : exp (-(d * (D.r * β))) * ‖ι.iso (liftCompression U ϑ).det‖ ≤ 1 :=
     (mul_le_mul_of_nonneg_right h_det (norm_nonneg _)).trans h_one

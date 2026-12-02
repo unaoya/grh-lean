@@ -13,8 +13,8 @@ open Matrix Finset Topology NeZero Data FinPlace
 
 attribute [local instance low] Fintype.ofFinite
 
-variable {P : Parameters} (D : Data P) (ℓ : ℕ) [ThePrime ℓ]
-  {n : Type} [Fintype n] [DecidableEq n] {O : CoeffRing ℓ}
+variable {P : Parameters} (D : Data P) (p : ℕ) [ThePrime p]
+  {n : Type} [Fintype n] [DecidableEq n] {O : CoeffRing p}
 
 /-- For `1 ≤ d ≤ D.r * D.t` and each of the two primes `p_i = D.levelPrime i`, the number
 `p_i ^ d - 1` divides `D.chosenGroupOrder`. That number is the product, over the chosen places above
@@ -35,9 +35,9 @@ lemma levelPrime_pow_sub_one_dvd_chosenGroupOrder {i : Fin 2} {d : ℕ}
     _ ∣ D.chosenGroupOrder := D.card_GL_dvd_chosenGroupOrder (by simpa using hd.2)
 
 /-- For each of the two primes `p_i = D.levelPrime i` and each `d` with `1 ≤ d ≤ D.r * D.t`, the
-`ℓ`-adic valuation of `p_i ^ d - 1` is at most that of `D.chosenGroupOrder`. -/
+`p`-adic valuation of `p_i ^ d - 1` is at most that of `D.chosenGroupOrder`. -/
 lemma ellVal_levelPrime_pow_sub_one_le (i : Fin 2) {d : ℕ} (hd : d ∈ Set.Icc 1 (D.r * D.t)) :
-    ellVal (D.levelPrime i ^ d - 1 : PadicAlgCl ℓ) ≤ padicValNat ℓ D.chosenGroupOrder := by
+    ellVal (D.levelPrime i ^ d - 1 : PadicAlgCl p) ≤ padicValNat p D.chosenGroupOrder := by
   simpa [pos, ellVal_natCast, ne] using
     dvd_iff_ellVal_le.1 (levelPrime_pow_sub_one_dvd_chosenGroupOrder D hd).natCast
 
@@ -61,29 +61,29 @@ lemma card_le_of_subset_placesAboveM {T : Finset (FinPlace D.E)} (hT : ↑T ⊆ 
     card_le_card_of_surjOn place surj
   simpa [card_chosen, ← mul_assoc, ← two_mul] using h_le
 
-/-- The first level-prime index whose level prime differs from `ℓ`. -/
-def offPrimeLevelIndex {P : Parameters} (D : Data P) (ℓ : ℕ) : Fin 2 :=
-  if D.levelPrime 0 = ℓ then 1 else 0
+/-- The first level-prime index whose level prime differs from `p`. -/
+def offPrimeLevelIndex {P : Parameters} (D : Data P) (p : ℕ) : Fin 2 :=
+  if D.levelPrime 0 = p then 1 else 0
 
 /-- The chosen place with label `1` above the other level prime. -/
-noncomputable def offPrimeChosenPlace {P : Parameters} (D : Data P) (ℓ : ℕ) : FinPlace D.E :=
-  (D.chosenEquiv (offPrimeLevelIndex D ℓ) 1).val
+noncomputable def offPrimeChosenPlace {P : Parameters} (D : Data P) (p : ℕ) : FinPlace D.E :=
+  (D.chosenEquiv (offPrimeLevelIndex D p) 1).val
 
-/-- The chosen place is away from `ℓ` and has the norm of its level prime. -/
-lemma offPrimeChosenPlace_spec {P : Parameters} (D : Data P) (ℓ : ℕ) [ThePrime ℓ] :
-    D.IsChosen (offPrimeChosenPlace D ℓ) ∧
-      offPrimeChosenPlace D ℓ ∈ placesAboveM D \ placesDividing D.E ℓ ∧
-      (offPrimeChosenPlace D ℓ).q = D.levelPrime (offPrimeLevelIndex D ℓ) := by
-  let i := offPrimeLevelIndex D ℓ
+/-- The chosen place is away from `p` and has the norm of its level prime. -/
+lemma offPrimeChosenPlace_spec {P : Parameters} (D : Data P) (p : ℕ) [ThePrime p] :
+    D.IsChosen (offPrimeChosenPlace D p) ∧
+      offPrimeChosenPlace D p ∈ placesAboveM D \ placesDividing D.E p ∧
+      (offPrimeChosenPlace D p).q = D.levelPrime (offPrimeLevelIndex D p) := by
+  let i := offPrimeLevelIndex D p
   let w := D.chosenEquiv i 1
-  have hi : D.levelPrime i ≠ ℓ := by
+  have hi : D.levelPrime i ≠ p := by
     dsimp [i, offPrimeLevelIndex]
     split_ifs with h
     · intro h_one
       have h_index : (1 : Fin 2) = 0 := D.levelPrime_injective (h_one.trans h.symm)
       exact (by decide : (1 : Fin 2) ≠ 0) h_index
     · exact h
-  have h_off : w.val ∉ placesDividing D.E ℓ :=
+  have h_off : w.val ∉ placesDividing D.E p :=
     fun hℓ ↦ hi ((charP_quotient w.val w.prop.2).eq _ (charP_quotient w.val hℓ))
   exact ⟨w.prop.1, ⟨⟨i, w.prop.2⟩, h_off⟩, D.q_eq_levelPrime w.prop.2⟩
 

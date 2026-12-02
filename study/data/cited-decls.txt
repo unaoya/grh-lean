@@ -170,10 +170,9 @@ New.Data.GoodForm
 New.Data.GridForm
 New.Data.GridIndex
 New.Data.GridLevelForm
-New.Data.HasDenominatorsLe
+New.Data.HasCoprimeModuliAndInverseRatioBounds.heightLe_inv_rpow_mul_prod_turnRatio
 New.Data.HasLogBound.pos
-New.Data.HasSmallRatios
-New.Data.HasSmallRatios.heightLe_inv_rpow_mul_prod_turnRatio
+New.Data.HasPrimewiseTwistBounds.heightLe_of_eq_zpow_mul
 New.Data.InitIndex
 New.Data.IntegralSourceForm
 New.Data.IsAuxiliaryForm
@@ -199,8 +198,6 @@ New.Data.IsMarked.scaledHeckeOperator
 New.Data.IsPathDatum
 New.Data.IsRamifiedRatio.apply_one
 New.Data.IsRamifiedRatio.nonneg
-New.Data.IsRegularFamily
-New.Data.IsRegularFamily.heightLe_of_eq_zpow_mul
 New.Data.IsSmallNonsplit
 New.Data.IsSmallNonsplit.not_dvd_M_mul_N
 New.Data.IsWeakChainDatum
@@ -222,6 +219,7 @@ New.Data.PrincipalForm
 New.Data.RamifiedSourceForm
 New.Data.RankOneIndex
 New.Data.RowIndex
+New.Data.ShortRowBases.IsShort
 New.Data.SourceForm
 New.Data.TameChar
 New.Data.TameChar.invAvatar
@@ -298,7 +296,6 @@ New.Data.comparisonOp
 New.Data.compositeLift
 New.Data.constantBound_le
 New.Data.datumY
-New.Data.denominatorBudget
 New.Data.descentPair
 New.Data.det_rallisOnGood_eq
 New.Data.directionAmount
@@ -545,7 +542,6 @@ New.Data.rallisOperator
 New.Data.rallisProduct
 New.Data.ramifiedSourceForm_eq_range
 New.Data.reducedHalfGap
-New.Data.regularDenominatorBound
 New.Data.restrictToY
 New.Data.restrictedChain
 New.Data.rootDisc
@@ -846,7 +842,6 @@ New.IsPolar.landau
 New.IsResolution
 New.IsSeriesGenerator.expSubst_mem_of_pow_mem
 New.IsSeriesGenerator.mem_of_expSubst_smul_eq
-New.IsShort
 New.IsSplitLevel.upOperator
 New.IsSpread
 New.IsSpread.exists_few_le_finrank_iSup_range
@@ -1017,8 +1012,6 @@ New.Selmer.HasLiftTrace
 New.Selmer.IsAuxTwist
 New.Selmer.IsLiftGenerator
 New.Selmer.IsLiftSetting
-New.Selmer.IsMainSummand
-New.Selmer.IsMainSummandLike
 New.Selmer.IsMainSummandWeights
 New.Selmer.LiftLevel.IsLiftSetting
 New.Selmer.LiftLevel.levelPrime
@@ -1026,17 +1019,13 @@ New.Selmer.LiftRankBounds.m
 New.Selmer.LiftRankBounds.r
 New.Selmer.LiftWeightSchedule.halfGap
 New.Selmer.LiftWeightSchedule.weight
-New.Selmer.add_denominatorError_le_mul_clearingBound
 New.Selmer.badPlaces
-New.Selmer.clearingBound
 New.Selmer.coprime_prod_q_of_isAuxiliary
 New.Selmer.crystallineLoss
 New.Selmer.crystallineSelmerLength
 New.Selmer.defectBound
 New.Selmer.denominatorError
-New.Selmer.denominatorLe_clearingBound
 New.Selmer.denominatorLe_range_goodLift
-New.Selmer.denominatorLe_span_pairLift
 New.Selmer.exists_anticyclotomic_twist
 New.Selmer.exists_isMainSummand_descentPair
 New.Selmer.exists_mFoldTwist_hasDenominatorsLe
@@ -1048,11 +1037,9 @@ New.Selmer.le_natAbs_descentPair_jump_and_le
 New.Selmer.localDefectBound
 New.Selmer.mainPairSummandRep
 New.Selmer.mainPairSummandRep_spec
-New.Selmer.oddClassBound
 New.Selmer.range_goodLift_le_span_hasLiftHeckePolynomial
 New.Selmer.relLength_ribetCocycles_le
 New.Selmer.shaOdd
-New.Selmer.sum_padicValNat_mul_log_le
 New.SemilocalField
 New.Shape.r
 New.SiegelWeil.IsSharp.petersson_lift_eq_integral
@@ -1288,6 +1275,7 @@ New.stdLevel
 New.stdLevelIndex
 New.stdRowDatum
 New.stdSpace
+New.sum_padicValNat_mul_log_le
 New.tableauPoly
 New.taylorVia
 New.tendsto_logDerivMean_residue

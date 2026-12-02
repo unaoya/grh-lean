@@ -13,7 +13,7 @@ A lattice `T` is given by matrices `ρ g` over `O`, and `W = (O / a) ^ n` is its
 with `ζ_* ^ 2 - 1` a unit. A class in `H¹(E, W)` is identified with its cocycle that vanishes at
 `γ_*`.
 
-* `New.Selmer.SelmerDatum`: a lattice with modules `Z_w` of local cocycles above `ℓ`;
+* `New.Selmer.SelmerDatum`: a lattice with modules `Z_w` of local cocycles above `p`;
   `New.Selmer.SelmerDatum.β` is the sum of a global term and local terms.
 * `New.Selmer.SelmerDatum.localRelations`,
   `New.Selmer.SelmerDatum.length_localCocycles_le_finrank_mul`: the linear relations that hold on
@@ -26,7 +26,7 @@ with `ζ_* ^ 2 - 1` a unit. A class in `H¹(E, W)` is identified with its cocycl
 
 Notions from other files:
 * `New.Selmer.IsTiedPrimes`: a set `J` of auxiliary primes ("tied primes") with places, Frobenius
-  elements `φ`, tame generators `γ`, characters to `ℤ / ℓ ^ N` and slopes, and a first prime
+  elements `φ`, tame generators `γ`, characters to `ℤ / p ^ N` and slopes, and a first prime
   `P₀ ∈ J`.
 * `New.IsAuxPrimeDataAt`: for auxiliary data at a prime `P`, says that they consist of a place
   over `P`, a Frobenius, the tame generator `γ` and a character with value `1` at `γ` that is
@@ -53,22 +53,22 @@ section Data
 
 open IsDiscreteValuationRing Module Matrix.Module
 
-variable (ℓ : ℕ) [ThePrime ℓ] {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
+variable (p : ℕ) [ThePrime p] {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
 
 section Terms
 
-variable {O n : Type} [CommRing O] [PadicIntegerRing O ℓ] [Fintype n] [DecidableEq n]
+variable {O n : Type} [CommRing O] [PadicIntegerRing O p] [Fintype n] [DecidableEq n]
   (ρ : Gal(Ω/E) →* Matrix n n O)
 
 /-- The module `Hom_G(W, W^{*c})` for `G = Gal(Ω/E)` acting on `W = (O / a) ^ n` by the matrices
 `ρ g`. The dual `W^*` is the character module of `W`, on which `g` acts by `y ↦ cyc(g) · y ∘ g⁻¹`
-for the `ℓ`-adic cyclotomic character `cyc`; on `W^{*c}` the element `g` acts as its conjugate
+for the `p`-adic cyclotomic character `cyc`; on `W^{*c}` the element `g` acts as its conjugate
 `g^c = conjGal g` under complex conjugation. -/
 def conjDualHom (a : O) :
     Submodule O ((n → QuotSpan a) →ₗ[O] CharacterModule (n → QuotSpan a)) where
   carrier := {η : (n → QuotSpan a) →ₗ[O] CharacterModule (n → QuotSpan a) |
     ∀ (g : Gal(Ω/E)) (u m : n → QuotSpan a),
-    η (ρ g • u) m = η u ((cyclotomicCharIn O Ω ℓ (conjGal g) : O) • ρ (conjGal g)⁻¹ • m)}
+    η (ρ g • u) m = η u ((cyclotomicCharIn O Ω p (conjGal g) : O) • ρ (conjGal g)⁻¹ • m)}
   zero_mem' _ _ _ := rfl
   add_mem' {η η'} hη hη' g u m := by
     show η (ρ g • u) m + η' (ρ g • u) m = η u _ + η' u _
@@ -78,9 +78,9 @@ def conjDualHom (a : O) :
 /-- The global term of the lattice `O ^ n` with the action `ρ` of `G = Gal(Ω/E)`: the supremum
 over `a ≠ 0` of the lengths of the modules `Hom_G(W, W^{*c})` for `W = (O / a) ^ n`
 (`conjDualHom`). -/
-def congruenceTerm : ℕ∞ := ⨆ (a : O) (_ : a ≠ 0), length O (conjDualHom ℓ ρ a)
+def congruenceTerm : ℕ∞ := ⨆ (a : O) (_ : a ≠ 0), length O (conjDualHom p ρ a)
 
-/-- The local term at a place `v` (used for `v` prime to `ℓ`): the supremum over `a ≠ 0` of the
+/-- The local term at a place `v` (used for `v` prime to `p`): the supremum over `a ≠ 0` of the
 excess of the length of `localCocycles` (restrictions to the decomposition group of global
 cocycles, with no condition) over the length of `W = (O / a) ^ n`. For all cocycles of the
 decomposition group the excess is the length of `H⁰(E_v, W^*)`, by the local Euler characteristic
@@ -90,9 +90,9 @@ def localTerm (v : FinPlace E) : ℕ∞ :=
     length O (localCocycles ρ ∅ (placeOver v) (QuotSpan a)) - length O (n → QuotSpan a)
 
 open scoped Classical in
-/-- The sum of the local terms `localTerm ρ v` over the places `v` of `S` prime to `ℓ`. -/
+/-- The sum of the local terms `localTerm ρ v` over the places `v` of `S` prime to `p`. -/
 def placeTerms (S : Finset (FinPlace E)) : ℕ∞ :=
-  ∑ v ∈ S with v ∉ placesDividing E ℓ, localTerm ρ v
+  ∑ v ∈ S with v ∉ placesDividing E p, localTerm ρ v
 
 /-- The sum of `v(det(ρ g - 1))` over `g = g₀` and `g = g₀^{-c} = (conjGal g₀)⁻¹`, where `v` is the
 valuation of `O`. -/
@@ -103,52 +103,52 @@ end Terms
 
 /-- A Selmer datum for the set `S₀` of places and the element `g₀`: an action `ρ` on the lattice
 `T = O ^ n`, a set `S = places` of places outside which `T` is unramified, a module `Z_w` of local
-cocycles for each `w ∣ ℓ`, and an element `γ_*` that acts by a scalar. The set `S` lies in `S₀`, and
+cocycles for each `w ∣ p`, and an element `γ_*` that acts by a scalar. The set `S` lies in `S₀`, and
 `g₀` enters only through the local terms `v(det(ρ g - 1))` for `g = g₀, g₀^{-c}`, which are
 finite. -/
 structure SelmerDatum (S₀ : Finset (FinPlace E)) (g₀ : Gal(Ω/E)) (O : Type) [CommRing O]
-    [PadicIntegerRing O ℓ] (n : Type) [Fintype n] [DecidableEq n] where
+    [PadicIntegerRing O p] (n : Type) [Fintype n] [DecidableEq n] where
   /-- The rank of `T` is at least `1`. -/
   nonempty : Nonempty n
   /-- The action on the lattice `T = O ^ n`. -/
   ρ : Gal(Ω/E) →* Matrix n n O
-  /-- The action is continuous: its reductions modulo powers of `ℓ` are locally constant. -/
-  isLocallyConstant (M : ℕ) : IsLocallyConstant (reduceModPow ℓ M ρ)
+  /-- The action is continuous: its reductions modulo powers of `p` are locally constant. -/
+  isLocallyConstant (M : ℕ) : IsLocallyConstant (reduceModPow p M ρ)
   /-- The set `S` of places where `T` may ramify. -/
   places : Finset (FinPlace E)
   /-- `S` lies in `S₀`. -/
   subset : places ⊆ S₀
-  /-- `S` contains the places above `ℓ`. -/
-  placesDividing_subset : placesDividing E ℓ ⊆ places
+  /-- `S` contains the places above `p`. -/
+  placesDividing_subset : placesDividing E p ⊆ places
   /-- `T` is unramified outside `S`. -/
   unramified : ∀ g ∈ inertiaAbove placesᶜ, ρ g = 1
-  /-- The module `Z_w` of maps from the decomposition group at `w ∣ ℓ` to `T`. -/
-  Z (w : placesDividing E ℓ) : Submodule O (decompGroup Gal(Ω/E) (placeOver w.1) → n → O)
+  /-- The module `Z_w` of maps from the decomposition group at `w ∣ p` to `T`. -/
+  Z (w : placesDividing E p) : Submodule O (decompGroup Gal(Ω/E) (placeOver w.1) → n → O)
   /-- `Z_w` is finitely generated. -/
-  finite_Z (w : placesDividing E ℓ) : Module.Finite O (Z w)
+  finite_Z (w : placesDividing E p) : Module.Finite O (Z w)
   /-- The members of `Z_w` are cocycles. -/
-  apply_mul_of_mem_Z (w : placesDividing E ℓ) : ∀ z ∈ Z w,
+  apply_mul_of_mem_Z (w : placesDividing E p) : ∀ z ∈ Z w,
     ∀ g h : decompGroup Gal(Ω/E) (placeOver w.1), z (g * h) = z g + ρ g • z h
   /-- `Z_w` contains the coboundaries. -/
-  coboundary_mem_Z (w : placesDividing E ℓ) (b : n → O) :
+  coboundary_mem_Z (w : placesDividing E p) (b : n → O) :
     (fun g : decompGroup Gal(Ω/E) (placeOver w.1) ↦ ρ g • b - b) ∈ Z w
   /-- `T / ϖ` is absolutely irreducible, in Burnside's form: the matrices `ρ g` span all
   matrices. -/
   span_range_eq_top : Submodule.span O (Set.range ρ) = ⊤
-  /-- `∑ (rk Z_w - r') ≤ f r'`, summed over `w ∣ ℓ`, where `r'` is the rank of `T` and `f` is the
+  /-- `∑ (rk Z_w - r') ≤ f r'`, summed over `w ∣ p`, where `r'` is the rank of `T` and `f` is the
   number of infinite places. -/
-  sum_finrank_Z_le : ∑ w : placesDividing E ℓ, finrank O (Z w) ≤
-    (Fintype.card (placesDividing E ℓ) + Core.numInfPlaces E) * Fintype.card n
+  sum_finrank_Z_le : ∑ w : placesDividing E p, finrank O (Z w) ≤
+    (Fintype.card (placesDividing E p) + Core.numInfPlaces E) * Fintype.card n
   /-- The global term is finite. -/
-  congruenceTerm_ne_top : congruenceTerm ℓ ρ ≠ ⊤
+  congruenceTerm_ne_top : congruenceTerm p ρ ≠ ⊤
   /-- The sum of the local terms is finite. -/
-  localTerms_ne_top : placeTerms ℓ ρ places + firstPrimeTerms ℓ ρ g₀ ≠ ⊤
+  localTerms_ne_top : placeTerms p ρ places + firstPrimeTerms p ρ g₀ ≠ ⊤
   /-- The element `γ_*`. -/
   γ : Gal(Ω/E)
   /-- The scalar `ζ_*`. -/
   ζ : O
-  /-- `γ_*` is inertial at a place of `S` prime to `ℓ`. -/
-  γ_mem_inertiaAbove : γ ∈ inertiaAbove (places \ placesDividing E ℓ)
+  /-- `γ_*` is inertial at a place of `S` prime to `p`. -/
+  γ_mem_inertiaAbove : γ ∈ inertiaAbove (places \ placesDividing E p)
   /-- `γ_*` and `γ_*^{-c}` act on `T` by the scalar `ζ_*`. -/
   ρ_eq_smul_one (b : Bool) : ρ (idOrConjInv b γ) = ζ • 1
   /-- `ζ_* ^ 2 - 1` is a unit. -/
@@ -160,19 +160,19 @@ namespace SelmerDatum
 
 open IsDiscreteValuationRing Module Matrix.Module
 
-variable {ℓ : ℕ} [ThePrime ℓ] {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
-  {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)} {O n : Type} [CommRing O] [PadicIntegerRing O ℓ]
-  [Fintype n] [DecidableEq n] (T : SelmerDatum ℓ S₀ g₀ O n)
+variable {p : ℕ} [ThePrime p] {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
+  {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)} {O n : Type} [CommRing O] [PadicIntegerRing O p]
+  [Fintype n] [DecidableEq n] (T : SelmerDatum p S₀ g₀ O n)
 
 /-- The global term of the datum `T`: the supremum over `a ≠ 0` of the lengths of
 `Hom_G(W, W^{*c})` for `W = (O / a) ^ n` with the action `T.ρ`. -/
-abbrev globalTerm : ℕ∞ := congruenceTerm ℓ T.ρ
+abbrev globalTerm : ℕ∞ := congruenceTerm p T.ρ
 
-/-- The sum of the local terms of the datum `T` at the places of `T.places` prime to `ℓ`. -/
-abbrev placesTerm : ℕ∞ := placeTerms ℓ T.ρ T.places
+/-- The sum of the local terms of the datum `T` at the places of `T.places` prime to `p`. -/
+abbrev placesTerm : ℕ∞ := placeTerms p T.ρ T.places
 
 /-- The sum of the valuations of `det(T.ρ g - 1)` over `g = g₀` and `g = g₀^{-c}`. -/
-abbrev firstPrimeTerm : ℕ∞ := firstPrimeTerms ℓ T.ρ g₀
+abbrev firstPrimeTerm : ℕ∞ := firstPrimeTerms p T.ρ g₀
 
 /-- The sum of all local terms of the datum `T`: those at places and those from `g₀`. -/
 abbrev localTerms : ℕ∞ := T.placesTerm + T.firstPrimeTerm
@@ -188,25 +188,25 @@ lemma isUnit_ζ_sub_one : IsUnit (T.ζ - 1) :=
 
 /-- The local conditions of the datum `T` as linear equations that do not depend on the
 coefficients: the relations `∑ j, a j • z (g j) = 0`, with matrices `a j` and with `g j` in the
-decomposition group at some `w ∣ ℓ`, that hold for all `z` in `Z_w = T.Z w`. -/
+decomposition group at some `w ∣ p`, that hold for all `z` in `Z_w = T.Z w`. -/
 def localRelations : Set (Gal(Ω/E) →₀ Matrix n n O) :=
-  ⋃ w : placesDividing E ℓ, Finsupp.mapDomain Subtype.val '' relationsOn (T.Z w)
+  ⋃ w : placesDividing E p, Finsupp.mapDomain Subtype.val '' relationsOn (T.Z w)
 
 /-- A function `c` with values in `B ^ n` obeys a relation `f`, a finitely supported function to
 matrices over `O`, if `∑ g, f g • c g = 0`, where a matrix multiplies a column vector. It obeys
-the local conditions `T.localRelations` if and only if, at each `w ∣ ℓ`, its restriction to the
+the local conditions `T.localRelations` if and only if, at each `w ∣ p`, its restriction to the
 decomposition group obeys all the relations that the members of `Z_w = T.Z w` obey
 (`relationsOn`). -/
 lemma mem_obeying_localRelations_iff {B : Type} [AddCommGroup B] [Module O B]
     {c : Gal(Ω/E) → n → B} :
-    c ∈ obeying T.localRelations B ↔ ∀ w : placesDividing E ℓ,
+    c ∈ obeying T.localRelations B ↔ ∀ w : placesDividing E p,
       (fun g : decompGroup Gal(Ω/E) (placeOver w.1) ↦ c g) ∈ obeying (relationsOn (T.Z w)) B := by
   -- A relation pushed forward by `Finsupp.mapDomain` is evaluated on the restriction of `c`.
   simp [localRelations, obeying, forall_comm (α := _ →₀ _), Function.comp_def]
 
 /-- Let the Galois group act on `(O / a) ^ n` by the matrices `T.ρ g` of the Selmer datum `T`. The
 coboundary `g ↦ g b - b` of a vector `b` obeys the local conditions `T.localRelations`, the linear
-relations that hold on the modules `Z_w = T.Z w` of local cocycles at `w ∣ ℓ`: it lifts to a
+relations that hold on the modules `Z_w = T.Z w` of local cocycles at `w ∣ p`: it lifts to a
 coboundary with values in `O ^ n`, which lies in each `Z_w`. -/
 lemma coboundary_mem_obeying_localRelations (a : O) (b : n → QuotSpan a) :
     (fun g : Gal(Ω/E) ↦ T.ρ g • b - b) ∈ obeying (O := O) T.localRelations (QuotSpan a) := by
@@ -219,10 +219,10 @@ lemma coboundary_mem_obeying_localRelations (a : O) (b : n → QuotSpan a) :
     simp [Matrix.Module.smul_apply, hc, Algebra.smul_def]
   simpa only [h_red] using mkQ_mem_obeying_relationsOn _ (T.coboundary_mem_Z w c)
 
-/-- Let `T` be a Selmer datum and `w ∣ ℓ` a place. The restrictions to the decomposition group at
+/-- Let `T` be a Selmer datum and `w ∣ p` a place. The restrictions to the decomposition group at
 `w` of the cocycles for `T.ρ` with values in `(O / a) ^ n` that obey the local conditions
 `T.localRelations` form a module of length at most `rk (T.Z w) · len (O / a)`. -/
-lemma length_localCocycles_le_finrank_mul (a : O) (w : placesDividing E ℓ) :
+lemma length_localCocycles_le_finrank_mul (a : O) (w : placesDividing E p) :
     length O (localCocycles T.ρ T.localRelations (placeOver w.1) (QuotSpan a)) ≤
       finrank O (T.Z w) * length O (QuotSpan a) := by
   have : Module.Finite O (T.Z w) := T.finite_Z w
@@ -271,12 +271,12 @@ variable {E n O B : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMFie
 /-- The values of a function at `g` (coordinates `(true, i)`) and at `g^{-c} = (conjGal g)⁻¹`
 (coordinates `(false, i)`). -/
 def evalConjPair (g : Gal(Ω/E)) : (Gal(Ω/E) → n → B) →ₗ[O] Bool × n → B where
-  toFun z p := z (idOrConjInv p.1 g) p.2
+  toFun z index := z (idOrConjInv index.1 g) index.2
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-lemma evalConjPair_apply (g : Gal(Ω/E)) (z : Gal(Ω/E) → n → B) (p : Bool × n) :
-    evalConjPair (O := O) g z p = z (idOrConjInv p.1 g) p.2 := rfl
+lemma evalConjPair_apply (g : Gal(Ω/E)) (z : Gal(Ω/E) → n → B) (index : Bool × n) :
+    evalConjPair (O := O) g z index = z (idOrConjInv index.1 g) index.2 := rfl
 
 /-- Let `z ∈ selmerModule ρ S L B`: a locally constant cocycle that is unramified outside `S` and
 obeys the relations `L`. If `S ⊆ P ∪ Q` and `K ⊆ L`, then `z` is a Selmer cocycle (`New.selmerZ1`)
@@ -308,19 +308,19 @@ section Eligible
 
 open Matrix Module Set
 
-variable {ℓ : ℕ} {E ι O : Type} [Field E]
+variable {p : ℕ} {E ι O : Type} [Field E]
   [EmbeddedNumberField E] [NumberField.IsCMField E] [CommRing O]
   {V : ι → Gal(Ω/E) → Prop} {W : Set Gal(Ω/E)} {S₀ J : Finset (FinPlace E)} {N : ℕ}
-  {P₀ : FinPlace E} {x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)}
+  {P₀ : FinPlace E} {x : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O)}
 
 open scoped Classical in
-variable (ℓ S₀ V P₀ J x) in
-/-- The prime `P`, with the place, Frobenius element, tame generator and character to `ℤ / ℓ ^ N`
+variable (p S₀ V P₀ J x) in
+/-- The prime `P`, with the place, Frobenius element, tame generator and character to `ℤ / p ^ N`
 given by `l`, is a new auxiliary prime for datum `i` and the primes `J` chosen so far, of which `P₀`
 is the first: it may be added to them with a nonzero slope for datum `i`. Here `(x v).1` are the
 data of `v ∈ J`, `S₀` is the set of places to avoid, and `V i` is the property asked of the
 Frobenius elements at the primes where datum `i` has a nonzero slope. -/
-structure IsNewAuxiliaryPrime (i : ι) (P : FinPlace E) (l : AuxPrimeData E (ℓ ^ N)) : Prop where
+structure IsNewAuxiliaryPrime (i : ι) (P : FinPlace E) (l : AuxPrimeData E (p ^ N)) : Prop where
   /-- `P` has degree one: its absolute norm `P.q` is a prime number. -/
   prime_norm : P.q.Prime
   /-- `P` is a new prime. -/
@@ -334,9 +334,9 @@ structure IsNewAuxiliaryPrime (i : ι) (P : FinPlace E) (l : AuxPrimeData E (ℓ
   /-- `P` does not divide the absolute norm `P₀.q` of the first prime. -/
   notMem_placesDividing : P ∉ placesDividing E P₀.q
   /-- The data `l` are auxiliary prime data at `P` (`IsAuxPrimeDataAt`) relative to every set of
-  places above `ℓ` and primes of `J` other than `P₀`; so the character of `P` vanishes on their
+  places above `p` and primes of `J` other than `P₀`; so the character of `P` vanishes on their
   decomposition groups. -/
-  anticyclotomic : ∀ X : Set (FinPlace E), X ⊆ ↑(J.erase P₀) ∪ placesDividing E ℓ →
+  anticyclotomic : ∀ X : Set (FinPlace E), X ⊆ ↑(J.erase P₀) ∪ placesDividing E p →
     IsAuxPrimeDataAt X P l
   /-- The character of `P` vanishes at the Frobenius element of `P`. -/
   char_frob_eq_one : l.character l.frob = 1
@@ -349,8 +349,8 @@ structure IsNewAuxiliaryPrime (i : ι) (P : FinPlace E) (l : AuxPrimeData E (ℓ
 open scoped Classical in
 /-- Let `J` be a set of tied primes (`IsTiedPrimes`): primes of `E` outside `S₀`, no one of them
 conjugate to another or to itself. Then for `v, w ∈ J` the character of `w` takes the value
-`1 ∈ ℤ / ℓ ^ N` at the tame generator of `v` if `w = v`, and the value `0` otherwise. -/
-lemma IsTiedPrimes.character_tameGenerator_eq_ite (hJ : IsTiedPrimes ℓ S₀ V W N P₀ J x)
+`1 ∈ ℤ / p ^ N` at the tame generator of `v` if `w = v`, and the value `0` otherwise. -/
+lemma IsTiedPrimes.character_tameGenerator_eq_ite (hJ : IsTiedPrimes p S₀ V W N P₀ J x)
     {v : FinPlace E} (hv : v ∈ J) (w : FinPlace E) (hw : w ∈ J) :
     (x w).1.character (x v).1.tameGenerator = if w = v then Multiplicative.ofAdd 1 else 1 := by
   obtain ⟨h_inertia, h_char, -⟩ := (hJ.isAuxPrimeDataAt v hv).tame_gen
@@ -367,9 +367,9 @@ open scoped Classical in
 for datum `i` and slope `0` for the other data: the result is again a set of tied primes with first
 prime `P₀`. -/
 lemma IsTiedPrimes.insert_of_isNewAuxiliaryPrime [DecidableEq ι]
-    (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x) {i : ι} {P : FinPlace E} {l : AuxPrimeData E (ℓ ^ N)}
-    (hl : IsNewAuxiliaryPrime ℓ V S₀ J P₀ x i P l) (t : O) :
-    IsTiedPrimes ℓ S₀ V W N P₀ (insert P J) (Function.update x P (l, Pi.single i t)) := by
+    (hp : IsTiedPrimes p S₀ V W N P₀ J x) {i : ι} {P : FinPlace E} {l : AuxPrimeData E (p ^ N)}
+    (hl : IsNewAuxiliaryPrime p V S₀ J P₀ x i P l) (t : O) :
+    IsTiedPrimes p S₀ V W N P₀ (insert P J) (Function.update x P (l, Pi.single i t)) := by
   have h_old (v : FinPlace E) (hv : v ∈ J) : Function.update x P (l, Pi.single i t) v = x v :=
     Function.update_of_ne (ne_of_mem_of_not_mem hv hl.notMem) _ _
   -- The new character kills the decomposition groups at the old primes other than `P₀`.
@@ -444,9 +444,9 @@ lemma eq_top_of_stable_of_isUnit {O n : Type} [CommRing O] [Fintype n] [Decidabl
 
 namespace SelmerDatum
 
-variable {ℓ : ℕ} [ThePrime ℓ] {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
-  {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)} {O n : Type} [CommRing O] [PadicIntegerRing O ℓ]
-  [Fintype n] [DecidableEq n] (T : SelmerDatum ℓ S₀ g₀ O n)
+variable {p : ℕ} [ThePrime p] {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
+  {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)} {O n : Type} [CommRing O] [PadicIntegerRing O p]
+  [Fintype n] [DecidableEq n] (T : SelmerDatum p S₀ g₀ O n)
 
 /-- The element `γ_* = T.γ` acts on `T` by the scalar `ζ_* = T.ζ`. -/
 lemma ρ_γ : T.ρ T.γ = T.ζ • 1 := by simpa [idOrConjInv] using T.ρ_eq_smul_one true
@@ -455,9 +455,9 @@ lemma ρ_γ : T.ρ T.γ = T.ζ • 1 := by simpa [idOrConjInv] using T.ρ_eq_smu
 lemma ρ_conjGal_γ_inv : T.ρ (conjGal T.γ)⁻¹ = T.ζ • 1 := by
   simpa [idOrConjInv] using T.ρ_eq_smul_one false
 
-/-- The `ℓ`-adic cyclotomic character is `1` at `γ_* = T.γ`, which lies in an inertia group at a
-place prime to `ℓ`. -/
-lemma cyclotomicChar_γ : cyclotomicChar Ω ℓ T.γ = 1 := by
+/-- The `p`-adic cyclotomic character is `1` at `γ_* = T.γ`, which lies in an inertia group at a
+place prime to `p`. -/
+lemma cyclotomicChar_γ : cyclotomicChar Ω p T.γ = 1 := by
   obtain ⟨v, ⟨-, hvℓ⟩, A, hA, hγ⟩ := T.γ_mem_inertiaAbove
   exact cyclotomicChar_eq_one_of_mem_inertiaAbove ⟨v, hvℓ, A, hA, hγ⟩
 
@@ -515,12 +515,12 @@ lemma ρ_eq_one_of_mem_sahGroup {h : Gal(Ω/E)} (hh : h ∈ T.sahGroup) : T.ρ h
   · exact h_comm T.ρ_γ g
   · simpa using (h_comm T.ρ_conjGal_γ_inv g).inv_right
 
-/-- Let `R` contain the places of `T.places` prime to `ℓ` and their conjugates. Then `T.sahGroup`,
+/-- Let `R` contain the places of `T.places` prime to `p` and their conjugates. Then `T.sahGroup`,
 the group generated by the commutators with `γ_*` and with its complex conjugate
 `γ_*^c = conjGal T.γ`, lies in the normal subgroup generated by `inertiaAbove R`, the union of the
 inertia groups at places above `R`. -/
-lemma sahGroup_le_normalClosure {T : SelmerDatum ℓ S₀ g₀ O n} {R : Set (FinPlace E)}
-    (hR : ∀ v ∈ T.places, v ∉ placesDividing E ℓ → v ∈ R ∧ star v ∈ R) :
+lemma sahGroup_le_normalClosure {T : SelmerDatum p S₀ g₀ O n} {R : Set (FinPlace E)}
+    (hR : ∀ v ∈ T.places, v ∉ placesDividing E p → v ∈ R ∧ star v ∈ R) :
     T.sahGroup ≤ normalClosure (inertiaAbove R) := by
   obtain ⟨v, ⟨hv, hvℓ⟩, B, hB, hγ⟩ := T.γ_mem_inertiaAbove
   -- Both `γ_*` and `γ_*^c` lie in this normal subgroup.
@@ -538,7 +538,7 @@ variable {B : Type} [AddCommGroup B] [Module O B]
 
 /-- The map `b ↦ T.ρ T.γ • b - b` is bijective on `n → B`, since `γ_* = T.γ` acts by the scalar
 `ζ_* = T.ζ` and `ζ_* - 1` is a unit. -/
-lemma bijective_γ_smul_sub (T : SelmerDatum ℓ S₀ g₀ O n) {B : Type} [AddCommGroup B]
+lemma bijective_γ_smul_sub (T : SelmerDatum p S₀ g₀ O n) {B : Type} [AddCommGroup B]
     [Module O B] : Function.Bijective fun b : n → B ↦ T.ρ T.γ • b - b := by
   simpa [T.ρ_γ, sub_smul] using T.isUnit_ζ_sub_one.smul_bijective (β := n → B)
 
@@ -563,7 +563,7 @@ lemma cocycle_commutator_γ {z : Gal(Ω/E) → n → B}
 end Cocycles
 
 /-- The commutator with `γ_*` takes a unit coordinate to a unit coordinate at the same index. -/
-lemma commutator_γ_isUnit_apply {T : SelmerDatum ℓ S₀ g₀ O n} {a : O}
+lemma commutator_γ_isUnit_apply {T : SelmerDatum p S₀ g₀ O n} {a : O}
     {z : Gal(Ω/E) → n → QuotSpan a}
     (hz : ∀ g h : Gal(Ω/E), z (g * h) = z g + T.ρ g • z h) (hγ : z T.γ = 0)
     {g : Gal(Ω/E)} {j : n} (hj : IsUnit (z g j)) :
@@ -578,7 +578,7 @@ lemma commutator_γ_isUnit_apply {T : SelmerDatum ℓ S₀ g₀ O n} {a : O}
 /-- Let `z` be a cocycle for `T.ρ` with values in `W = (O / a) ^ n` that vanishes at `γ_*`. Suppose
 some value of `z` has a unit coordinate. Then `z(H)` spans `W`, where `H = T.sahGroup` is the group
 generated by the commutators with `γ_*` and with its conjugate `γ_*^c = conjGal T.γ`. -/
-lemma span_image_sahGroup_eq_top {T : SelmerDatum ℓ S₀ g₀ O n} {a : O}
+lemma span_image_sahGroup_eq_top {T : SelmerDatum p S₀ g₀ O n} {a : O}
     {z : Gal(Ω/E) → n → QuotSpan a}
     (hz : ∀ g h : Gal(Ω/E), z (g * h) = z g + T.ρ g • z h) (hγ : z T.γ = 0)
     (hz_unit : ∃ (g : Gal(Ω/E)) (j : n), IsUnit (z g j)) :
@@ -631,10 +631,10 @@ lemma span_range_smul_single_eq_top {G : Type} [Monoid G] {ρ : G →* Matrix n 
   exact eq_top_of_stable_of_isUnit hρ (Set.forall_mem_range.2 h_stable)
     (subset_span ⟨1, by simp⟩ : Pi.single i 1 ∈ X) (j := i) (by simp)
 
-/-- Let `O` be the integer ring of a finite extension of `ℚ_ℓ`, and let `X` be a finite `O`-module.
+/-- Let `O` be the integer ring of a finite extension of `ℚ_p`, and let `X` be a finite `O`-module.
 The `ε`-torsion of its character module `CharacterModule X` (the dual `Hom(X, ℚ/ℤ)`) has length at
 most that of the `ε`-torsion of `X`. -/
-lemma length_torsionBy_characterModule_le {ℓ : ℕ} [ThePrime ℓ] [PadicIntegerRing O ℓ] {X : Type}
+lemma length_torsionBy_characterModule_le {p : ℕ} [ThePrime p] [PadicIntegerRing O p] {X : Type}
     [AddCommGroup X] [Module O X] [Finite X] (ε : O) :
     length O (torsionBy O (CharacterModule X) ε) ≤ length O (torsionBy O X ε) := by
   -- A character killed by `ε` is a character of `X / ε X`, which has as many elements as `X[ε]`.
@@ -650,43 +650,43 @@ lemma length_torsionBy_characterModule_le {ℓ : ℕ} [ThePrime ℓ] [PadicInteg
   have h_card : Nat.card (CharacterModule (X ⧸ δ.range)) = Nat.card (torsionBy O X ε) :=
     (card_hom_QZ _).trans (AddSubgroup.index_range (f := δ.toAddMonoidHom))
   grw [length_le_of_le_map _ _ h_range, length_top]
-  exact length_le_of_card_dvd_or_le ℓ (.inl h_card.dvd)
+  exact length_le_of_card_dvd_or_le p (.inl h_card.dvd)
 
-variable {ℓ : ℕ} [ThePrime ℓ] [PadicIntegerRing O ℓ] {E : Type} [Field E]
+variable {p : ℕ} [ThePrime p] [PadicIntegerRing O p] {E : Type} [Field E]
   [EmbeddedNumberField E] [NumberField.IsCMField E] {ρ : Gal(Ω/E) →* Matrix n n O}
 
 /-- Let `g` act on `T = O ^ n` through `ρ` by the scalar `α` and let `g^{-c} = (conjGal g)⁻¹` act by
 `α'`, so that `g` acts on `T^{*c}` by `cyc(g^c) α'`. The difference `α - cyc(g^c) α'` annihilates
-every element of `conjDualHom ℓ ρ a`. -/
+every element of `conjDualHom p ρ a`. -/
 lemma smul_apply_eq_zero_of_mem_conjDualHom {g : Gal(Ω/E)} {α α' a : O} (hα : ρ g = α • 1)
     (hα' : ρ (conjGal g)⁻¹ = α' • 1)
-    {η : (n → QuotSpan a) →ₗ[O] CharacterModule (n → QuotSpan a)} (hη : η ∈ conjDualHom ℓ ρ a)
-    (u : n → QuotSpan a) : (α - cyclotomicCharIn O Ω ℓ (conjGal g) * α') • η u = 0 := by
+    {η : (n → QuotSpan a) →ₗ[O] CharacterModule (n → QuotSpan a)} (hη : η ∈ conjDualHom p ρ a)
+    (u : n → QuotSpan a) : (α - cyclotomicCharIn O Ω p (conjGal g) * α') • η u = 0 := by
   ext m
-  have h_comm : η u (α • m) = η u ((cyclotomicCharIn O Ω ℓ (conjGal g) * α') • m) := by
+  have h_comm : η u (α • m) = η u ((cyclotomicCharIn O Ω p (conjGal g) * α') • m) := by
     simpa only [hα, hα', smul_one_smul, map_smul, CharacterModule.smul_apply, mul_smul]
       using hη g u m
   rw [CharacterModule.smul_apply, sub_smul, map_sub, h_comm, sub_self]
   exact (AddMonoidHom.zero_apply m).symm
 
 /-- Let `g` act on `T = O ^ n` through `ρ` by the scalar `α`, and let `g^{-c} = (conjGal g)⁻¹` act
-by `α'`. Suppose the matrices in the range of `ρ` span all matrices. Then `congruenceTerm ℓ ρ` is at
-most `#n · addVal O (α - cyclotomicCharIn O Ω ℓ (conjGal g) * α')`. -/
+by `α'`. Suppose the matrices in the range of `ρ` span all matrices. Then `congruenceTerm p ρ` is at
+most `#n · addVal O (α - cyclotomicCharIn O Ω p (conjGal g) * α')`. -/
 lemma congruenceTerm_le [Nonempty n] (hρ : span O (Set.range ρ) = ⊤) {g : Gal(Ω/E)} {α α' : O}
     (hα : ρ g = α • 1) (hα' : ρ (conjGal g)⁻¹ = α' • 1) :
-    congruenceTerm ℓ ρ ≤ Fintype.card n * addVal O
-      (α - cyclotomicCharIn O Ω ℓ (conjGal g) * α') := by
+    congruenceTerm p ρ ≤ Fintype.card n * addVal O
+      (α - cyclotomicCharIn O Ω p (conjGal g) * α') := by
   refine iSup₂_le fun a ha ↦ ?_
   have : NeZero a := ⟨ha⟩
   obtain ⟨i⟩ : Nonempty n := inferInstance
   let e : n → QuotSpan a := Pi.single i 1
   let ev : ((n → QuotSpan a) →ₗ[O] CharacterModule (n → QuotSpan a)) →ₗ[O]
       CharacterModule (n → QuotSpan a) := LinearMap.applyₗ e
-  let Δ : O := α - cyclotomicCharIn O Ω ℓ (conjGal g) * α'
-  have h_maps : ∀ η ∈ conjDualHom ℓ ρ a, ev η ∈ torsionBy O _ Δ := fun η hη ↦
+  let Δ : O := α - cyclotomicCharIn O Ω p (conjGal g) * α'
+  have h_maps : ∀ η ∈ conjDualHom p ρ a, ev η ∈ torsionBy O _ Δ := fun η hη ↦
     (mem_torsionBy_iff Δ (ev η)).2 (smul_apply_eq_zero_of_mem_conjDualHom hα hα' hη e)
   -- A `G`-map that vanishes at `e` vanishes on the translates of `e`, which span `n → QuotSpan a`.
-  have h_inj : ∀ η ∈ conjDualHom ℓ ρ a, ev η = 0 → η = 0 := by
+  have h_inj : ∀ η ∈ conjDualHom p ρ a, ev η = 0 → η = 0 := by
     intro η hη (h_e : η e = 0)
     refine LinearMap.ext_on_range (span_range_smul_single_eq_top hρ a i) fun k ↦ ?_
     ext m
@@ -694,7 +694,7 @@ lemma congruenceTerm_le [Nonempty n] (hρ : span O (Set.range ρ) = ⊤) {g : Ga
   calc _ ≤ length O (torsionBy O (CharacterModule (n → QuotSpan a)) Δ) := by
         rw [← relLength_bot, ← relLength_bot]
         exact relLength_le_of_mapsTo ev h_maps h_inj
-    _ ≤ length O (torsionBy O (n → QuotSpan a) Δ) := length_torsionBy_characterModule_le (ℓ := ℓ) Δ
+    _ ≤ length O (torsionBy O (n → QuotSpan a) Δ) := length_torsionBy_characterModule_le (p := p) Δ
     _ ≤ Fintype.card n * addVal O Δ := length_torsionBy_pi_quot_le a Δ
 
 end Global

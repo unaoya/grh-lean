@@ -31,6 +31,8 @@ Finset.exists_list_nodup_eq	mainproof.tex
 Gammaℝ	endgame-grh.tex
 HasAbsUpToNormPower.mul	mainproof.tex
 HasAbsUpToNormPower.normDivExponent_spec	mainproof.tex
+HasDenominatorsLe	mainproof.tex
+HasSmallRatios	mainproof.tex
 HasSmallRatios.heightLe_inv_rpow_mul_prod_quotientRatio	mainproof.tex
 HeightLe.neg_le_of_norm_map_le	mainproof.tex
 IndexLe	mainproof.tex
@@ -38,7 +40,9 @@ IndexLe.mono	mainproof.tex
 IndexLe.sumElim	mainproof.tex
 IsChainDatum.exists_isWeakChainDatum_compositeLift_eq	mainproof.tex
 IsDenominatorBound	mainproof.tex
+IsMainSummandLike	mainproof.tex
 IsNegligible	mainproof.tex
+IsRegularFamily	mainproof.tex
 LFunction_changeLevel	endgame-grh.tex
 LFunction_ne_zero_of_one_le_re	endgame-grh.tex
 LinearIndependent.fintype_card_le_finrank	mainproof.tex
@@ -62,14 +66,20 @@ Real.le_exp_log	mainproof.tex
 RiemannHypothesis	endgame-grh.tex
 RiemannZetaZerosOnLine	endgame-grh.tex
 Rows.exists_mul_stdClassSum_modKernelStdSpace_eq_one	mainproof.tex
+Selmer.IsMainSummand	mainproof.tex
+Selmer.IsMainSummandLike	mainproof.tex
+Selmer.clearingBound	mainproof.tex
+Selmer.denominatorLe_clearingBound	mainproof.tex
 Selmer.sum_clearingBound_add_padicValNat_le	mainproof.tex
 Selmer.twistError	mainproof.tex
 TwistedLattice.IndexLe	mainproof.tex
 TwistedLattice.indexLe_card_mul	mainproof.tex
 _spec	mainproof.tex
+add_denominatorError_le_mul_clearingBound	mainproof.tex
 bad_types_rare	mainproof.tex
 bestGoodTranslateSubset	mainproof.tex
 c_P	data-roles.json
+clearingBound	mainproof.tex
 comap_scaledPoincare_eq_comap_goodPoincare	mainproof.tex
 commonCosetSum	mainproof.tex
 completedRiemannZeta	endgame-grh.tex
@@ -78,6 +88,9 @@ congruenceDirectionMatrices	mainproof.tex
 core_notes	twist-position.json
 covolume_add_index_nonneg	mainproof.tex
 deductionTerm	mainproof.tex
+denominatorBudget	mainproof.tex
+denominatorLe_clearingBound	mainproof.tex
+denominatorLe_span_pairLift	mainproof.tex
 detPeriodComparisonConstant	mainproof.tex
 diagramWeight_le_rowMainLength_add_rowSlack	mainproof.tex
 divisibilityError	mainproof.tex
@@ -150,6 +163,7 @@ norm_twistFactor_sq_eq	mainproof.tex
 normalisedJumps_eq_map_hcParameter	mainproof.tex
 normalizedPoincare	mainproof.tex
 normalizedPoincare_mem_integralVectors	mainproof.tex
+oddClassBound	mainproof.tex
 omega_mem_raises_of_jet_minorProd_le	mainproof.tex
 partnerTerm	mainproof.tex
 posPart_sub_weight_le_posPart_longRow	mainproof.tex
@@ -160,6 +174,7 @@ propext	endgame-grh.tex
 quotientRatio_add_eq_lRatioProd	mainproof.tex
 range_normalizedPoincare	mainproof.tex
 rd_E	data-roles.json
+regularDenominatorBound	mainproof.tex
 rename	mainproof.tex
 residueMatrixCount	mainproof.tex
 riemannHypothesis	endgame-grh.tex

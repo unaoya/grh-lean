@@ -1,10 +1,10 @@
 module
 
 public import New.LowerBound.AuxiliaryForms.SpanningForms
-public import New.ThetaLift.TargetLattice
-public import New.ThetaLift.GoodProjectionLifts
+public import New.ThetaLift.LowerRow.TargetLattice
+public import New.ThetaLift.LowerRow.GoodProjectionLifts
 public import New.AutomorphicForm.FormSpaces.GoodProjection
-public import New.ThetaLift.RowChain
+public import New.ThetaLift.LowerRow.RowChain
 
 /-!
 # Integral twists and norm bounds for auxiliary forms
@@ -91,8 +91,8 @@ has small ratios: `Nm Q(ξ_ι) = (θ ι).normQ` is prime to `p`, and the inverse
 L-values have height at most `x₁`. Let `e` be an integer. Then the inverse of the product of
 `Nm Q(ξ_ι) ^ (e / 2)` and the `m²` numbers `D.turnRatio i j ξ_ι` (for `i, j < m`) has height at most
 `m² t x₁`. -/
-lemma HasSmallRatios.heightLe_inv_rpow_mul_prod_turnRatio {θ : PrimePadicIso → D.MFoldTwist}
-    (hθ : D.HasSmallRatios θ D.regularRatioLogBound) (e : ℤ) :
+lemma HasCoprimeModuliAndInverseRatioBounds.heightLe_inv_rpow_mul_prod_turnRatio {θ : PrimePadicIso → D.MFoldTwist}
+    (hθ : D.HasCoprimeModuliAndInverseRatioBounds θ D.regularRatioLogBound) (e : ℤ) :
     HeightLe (D.m * D.m * (D.t * D.x₁)) fun ι : PrimePadicIso ↦
       ((((θ ι).normQ : ℝ) ^ (e / 2 : ℝ) *
         ∏ i ∈ Finset.range D.m, ∏ j ∈ Finset.range D.m, D.turnRatio i j (θ ι) : ℝ) : ℂ)⁻¹ := by

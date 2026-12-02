@@ -337,74 +337,9 @@ lemma pairWeilSliceSection_spec [IsBaseAdapted A] (weilWeight : InfinitePlace E 
   exact ⟨hv', fun x ↦ (h_slice x).trans (by simp [realPairWeil_apply_apply, mul_smul])⟩
 
 /-- Pull back a density to the cone and include the rank factor. -/
-def coneDensity (β : (InfinitePlace E × r' × Unit → ℂ) → ℝ)
+def coneDensity (rank : ℕ) (β : (InfinitePlace E × r' × Unit → ℂ) → ℝ)
     (p : maxCompact E t' × (InfinitePlace E → ℂ)ˣ) : ℝ :=
-  β (conePoint targetSplit p) * √(ideleAbs (realIdele p.2)) ^ card n
-
-/-- Let the splittings `A` and `targetSplit` be adapted and the rank of `W` even. There is a function `ρ` of
-`(kCompact, a)` such that `ρ (kCompact, a) |a| ^ z` has a positive integral for all real `z`, with the following
-property. Each Schwartz vector `v` for `(W, V)` has a Schwartz vector `v'` for `(W', V')` such that
-the integrand `coneIntegrand A targetSplit μ true z v'` of the cone integral of `v'`, with weight `μ` and
-exponent `z`, is at each `(kCompact, a)` the multiple `ρ (kCompact, a) |a| ^ z` of a translate of `v` by a real
-point `h` of `U(V)`. -/
-theorem exists_coneIntegrand_eq_smul [IsBaseAdapted A] [IsBaseAdapted targetSplit] (μ : InfinitePlace E → ℤ)
-    (hn : 2 ∣ card n) :
-    ∃ ρ : maxCompact E t' × (InfinitePlace E → ℂ)ˣ → ℝ,
-      HasPosMellinTransform ρ ∧
-      ∀ v : PairFock E s t, IsSchwartzVector v → ∃ v' : PairFock E s' t', IsSchwartzVector v' ∧
-        ∀ (z : ℝ) (kCompact : maxCompact E t') (a : (InfinitePlace E → ℂ)ˣ), ∃ h : GInf E t,
-          coneIntegrand A targetSplit μ true z v' (kCompact, a) =
-            (ρ (kCompact, a) * ideleAbs (realIdele a) ^ z) •
-              realPairWeil (rankTwistInverseWeight (card n) μ) 0 (1, h) v := by
-  -- Write `v` as the zero term of `vB` and prescribe the slices `β x • k x vB` of `v'`.
-  let weilWeight : InfinitePlace E → ℤ := rankTwistInverseWeight (card n) μ
-  obtain ⟨β, k, hβ, hβ_supp, hk, h_mellin, h_line⟩ := exists_hasPosMellinTransform_mulVec_eq_smul targetSplit
-  refine ⟨coneDensity targetSplit β,
-    h_mellin.mul_sqrt_pow (card n), fun v hv ↦ ?_⟩
-  let vB := targetZeroSection (W := W) targetSplit v
-  have ⟨hvB, h_zeroTerm⟩ := targetZeroSection_spec (W := W) targetSplit hv
-  let v' := pairWeilSliceSection (V' := V') A weilWeight β k vB
-  have ⟨hv', h_slice⟩ := pairWeilSliceSection_spec (V' := V') A weilWeight hβ hβ_supp hk hvB
-  refine ⟨v', hv', fun z kCompact a ↦ ?_⟩
-  let κInf : GInf E t' := maxCompactInf kCompact
-  let x : InfinitePlace E × r' × Unit → ℂ := conePoint targetSplit (kCompact, a)
-  let N : ℝ := ideleAbs (realIdele a)
-  let u (w : InfinitePlace E) : ℂ := a.val w / ‖a.val w‖
-  have h_weight : targetWeight n' μ = fun w ↦ weilWeight w + 1 := by
-    funext w
-    simp only [targetWeight, weilWeight, rankTwistInverseWeight, Pi.neg_apply]
-    have h_card := A.card_eq
-    simp only [card_unit, mul_one] at h_card
-    omega
-  -- For `x = kCompact⁻¹ x_B a`, the line term is the zero term along `Hom(W, B)` of the slice of `kCompact v'`
-  -- at `x_B a`, and this slice is `β x • kCompact k x vB`.
-  have h_term : lineTermReal A targetSplit true a (realPairWeil (fun w ↦ weilWeight w + 1) 0 (1, κInf) v') =
-      β x • realTargetZeroTerm W targetSplit (realPairWeil weilWeight 0 (1, κInf * k x) vB) := by
-    rw [lineTermReal_true_eq_realTargetZeroTerm, realSlice_realPairWeil,
-      realSlice_eq_slice_conePoint,
-      h_slice]
-    simp only [ContinuousLinearMap.map_smul_of_tower, rep_apply_apply, Prod.mk_mul_mk, one_mul, x, vB]
-  rw [coneIntegrand, h_weight, h_term]
-  by_cases h_zero : β x = 0
-  · have h_zero' : β (conePoint targetSplit (kCompact, a)) = 0 := h_zero
-    exact ⟨1, by simp [coneDensity, h_zero, h_zero']⟩
-  -- The point `kCompact k x` multiplies `x_B` by `a`, so under the zero term it acts through `U(V)`, with
-  -- a power of `|a|` and a phase that cancels the one in the integrand.
-  let h := realTargetLeviElement targetSplit (h_line kCompact a h_zero)
-  have h_levi (v : PairFock E s t') :
-      realTargetZeroTerm W targetSplit (realPairWeil weilWeight 0 (1, κInf * k x) v) =
-        ((∏ w, u w ^ (-2 * μ w)) * √N ^ card n) •
-          realPairWeil weilWeight 0 (1, h) (realTargetZeroTerm W targetSplit v) :=
-    realTargetZeroTerm_realPairWeil targetSplit hn μ (h_line kCompact a h_zero) v
-  have h_phase : (∏ w, u w ^ (2 * μ w)) * ∏ w, u w ^ (-2 * μ w) = 1 := by
-    simp [u, Finset.prod_ne_zero_iff, zpow_ne_zero, piUnits_val_apply_ne_zero]
-  have h_scalar : (∏ w, u w ^ (2 * μ w)) * (N ^ z : ℝ) * β x *
-      ((∏ w, u w ^ (-2 * μ w)) * √N ^ card n) = (β x * √N ^ card n * N ^ z : ℝ) := by
-    push_cast
-    linear_combination (N ^ z : ℝ) * β x * √N ^ card n * h_phase
-  refine ⟨h, ?_⟩
-  rw [h_levi, ← Complex.coe_smul, ← Complex.coe_smul, smul_smul, smul_smul, h_scalar, h_zeroTerm]
-  rfl
+  β (conePoint targetSplit p) * √(ideleAbs (realIdele p.2)) ^ rank
 
 /-- The theta integral `ramifiedThetaIntegral W V 𝔠 v Φ`, a function of a point `g` of `U(W)`, is the integral
 over `[U(V)]` for the datum with real part `v` and component `Φ` at the ramified places of `𝔠`. It
@@ -424,9 +359,144 @@ lemma ramifiedThetaIntegral_realPairWeil (μ : InfinitePlace E → ℤ) (𝔠 : 
   simpa +unfoldPartialApp only [pairWeil_integrated_right, mul_one, ramifiedThetaIntegral, localDatum, a, f,
     rankTwistInverseWeight, Pi.neg_apply, sub_eq_add_neg] using h_move
 
+
+/-- The cone section obtained from the zero-term section of `v` using the supplied density and
+real unitary sections. -/
+noncomputable def coneSliceSection [IsBaseAdapted A] [IsBaseAdapted targetSplit]
+    (μ : InfinitePlace E → ℤ) (β : (InfinitePlace E × r' × Unit → ℂ) → ℝ)
+    (k : (InfinitePlace E × r' × Unit → ℂ) → GInf E t') (v : PairFock E s t) : PairFock E s' t' :=
+  pairWeilSliceSection (V' := V') A (rankTwistInverseWeight (card n) μ) β k
+    (targetZeroSection (W := W) targetSplit v)
+
+/-- Smooth compactly supported slice data give a Schwartz vector. -/
+lemma isSchwartzVector_coneSliceSection [IsBaseAdapted A] [IsBaseAdapted targetSplit]
+    (μ : InfinitePlace E → ℤ) {β : (InfinitePlace E × r' × Unit → ℂ) → ℝ}
+    (hβ : ContDiff ℝ ∞ β) (hβ_supp : HasCompactSupport β)
+    {k : (InfinitePlace E × r' × Unit → ℂ) → GInf E t'}
+    (hk : ∀ w : InfinitePlace E,
+      ContDiff ℝ ∞ fun x : InfinitePlace E × r' × Unit → ℂ ↦ (k x w : Matrix r' r' ℂ))
+    {v : PairFock E s t} (hv : IsSchwartzVector v) :
+    IsSchwartzVector (coneSliceSection A targetSplit μ β k v) :=
+  (pairWeilSliceSection_spec (V' := V') A _ hβ hβ_supp hk
+    (targetZeroSection_spec (W := W) targetSplit hv).1).1
+
+/-- At a fixed cone point, integrate the cone kernel over the target quotient.
+The real unitary translation supplied by the slice fixes the theta integral. -/
+lemma integral_coneKernel_eq_smul_of_coneSliceSection [IsBaseAdapted A] [IsBaseAdapted targetSplit]
+    (μ : InfinitePlace E → ℤ) {b : Type} [Fintype b] [DecidableEq b] (σ : b ⊕ r ≃ n)
+    (hn : 2 ∣ card n) {β : (InfinitePlace E × r' × Unit → ℂ) → ℝ}
+    (hβ : ContDiff ℝ ∞ β) (hβ_supp : HasCompactSupport β)
+    {k : (InfinitePlace E × r' × Unit → ℂ) → GInf E t'}
+    (hk : ∀ w : InfinitePlace E,
+      ContDiff ℝ ∞ fun x : InfinitePlace E × r' × Unit → ℂ ↦ (k x w : Matrix r' r' ℂ))
+    (h_line : ∀ (kCompact : maxCompact E t') (a : (InfinitePlace E → ℂ)ˣ),
+      β (conePoint targetSplit (kCompact, a)) ≠ 0 → ∀ w : InfinitePlace E,
+        (↑(maxCompactInf kCompact w * k (conePoint targetSplit (kCompact, a)) w) :
+          Matrix r' r' ℂ) *ᵥ lineVector targetSplit w = a.val w • lineVector targetSplit w)
+    {v : PairFock E s t} (hv : IsSchwartzVector v) (z : ℝ)
+    (p : maxCompact E t' × (InfinitePlace E → ℂ)ˣ) (𝔠 : SplitTameChar E μ)
+    (y : Matrix b n (LocProd 𝔠.ramifiedPlaces)) (g : G E s) :
+    ∫ h, coneKernel 𝔠 A targetSplit σ (coneSliceSection A targetSplit μ β k v) y g true z (h, p)
+        ∂V.quotMeasure =
+      (coneDensity targetSplit (card n) β p * ideleAbs (realIdele p.2) ^ z) •
+        ramifiedThetaIntegral W V 𝔠 v (stdRowDatum σ 𝔠.semilocalChar y) g := by
+  let weilWeight : InfinitePlace E → ℤ := rankTwistInverseWeight (card n) μ
+  let vB := targetZeroSection (W := W) targetSplit v
+  obtain ⟨hvB, h_zeroTerm⟩ := targetZeroSection_spec (W := W) targetSplit hv
+  let v' := pairWeilSliceSection (V' := V') A weilWeight β k vB
+  obtain ⟨-, h_slice⟩ := pairWeilSliceSection_spec (V' := V') A weilWeight hβ hβ_supp hk hvB
+  rcases p with ⟨kCompact, a⟩
+  have h_integrand : ∃ h : GInf E t,
+      coneIntegrand A targetSplit μ true z v' (kCompact, a) =
+        (coneDensity targetSplit (card n) β (kCompact, a) * ideleAbs (realIdele a) ^ z) •
+          realPairWeil weilWeight 0 (1, h) v := by
+    let κInf : GInf E t' := maxCompactInf kCompact
+    let x : InfinitePlace E × r' × Unit → ℂ := conePoint targetSplit (kCompact, a)
+    let N : ℝ := ideleAbs (realIdele a)
+    let u (w : InfinitePlace E) : ℂ := a.val w / ‖a.val w‖
+    have h_weight : targetWeight n' μ = fun w ↦ weilWeight w + 1 := by
+      funext w
+      simp only [targetWeight, weilWeight, rankTwistInverseWeight, Pi.neg_apply]
+      have h_card := A.card_eq
+      simp only [card_unit, mul_one] at h_card
+      omega
+    -- For `x = kCompact⁻¹ x_B a`, the line term is the zero term along `Hom(W, B)` of the slice of `kCompact v'`
+    -- at `x_B a`, and this slice is `β x • kCompact k x vB`.
+    have h_term : lineTermReal A targetSplit true a (realPairWeil (fun w ↦ weilWeight w + 1) 0 (1, κInf) v') =
+        β x • realTargetZeroTerm W targetSplit (realPairWeil weilWeight 0 (1, κInf * k x) vB) := by
+      rw [lineTermReal_true_eq_realTargetZeroTerm, realSlice_realPairWeil,
+        realSlice_eq_slice_conePoint,
+        h_slice]
+      simp only [ContinuousLinearMap.map_smul_of_tower, rep_apply_apply, Prod.mk_mul_mk, one_mul, x, vB]
+    rw [coneIntegrand, h_weight, h_term]
+    by_cases h_zero : β x = 0
+    · have h_zero' : β (conePoint targetSplit (kCompact, a)) = 0 := h_zero
+      exact ⟨1, by simp [coneDensity, h_zero, h_zero']⟩
+    -- The point `kCompact k x` multiplies `x_B` by `a`, so under the zero term it acts through `U(V)`, with
+    -- a power of `|a|` and a phase that cancels the one in the integrand.
+    let h := realTargetLeviElement targetSplit (h_line kCompact a h_zero)
+    have h_levi (v : PairFock E s t') :
+        realTargetZeroTerm W targetSplit (realPairWeil weilWeight 0 (1, κInf * k x) v) =
+          ((∏ w, u w ^ (-2 * μ w)) * √N ^ card n) •
+            realPairWeil weilWeight 0 (1, h) (realTargetZeroTerm W targetSplit v) :=
+      realTargetZeroTerm_realPairWeil targetSplit hn μ (h_line kCompact a h_zero) v
+    have h_phase : (∏ w, u w ^ (2 * μ w)) * ∏ w, u w ^ (-2 * μ w) = 1 := by
+      simp [u, Finset.prod_ne_zero_iff, zpow_ne_zero, piUnits_val_apply_ne_zero]
+    have h_scalar : (∏ w, u w ^ (2 * μ w)) * (N ^ z : ℝ) * β x *
+        ((∏ w, u w ^ (-2 * μ w)) * √N ^ card n) = (β x * √N ^ card n * N ^ z : ℝ) := by
+      push_cast
+      linear_combination (N ^ z : ℝ) * β x * √N ^ card n * h_phase
+    refine ⟨h, ?_⟩
+    rw [h_levi, ← Complex.coe_smul, ← Complex.coe_smul, smul_smul, smul_smul, h_scalar, h_zeroTerm]
+    rfl
+  obtain ⟨h, h_eq⟩ := h_integrand
+  have h_section : coneSliceSection A targetSplit μ β k v = v' := rfl
+  rw [h_section]
+  simp only [coneKernel, h_eq, ContinuousLinearMap.map_smul_of_tower, integral_smul,
+    integral_stdKernelForm]
+  exact congrArg (_ • ·) (ramifiedThetaIntegral_realPairWeil μ 𝔠 h v
+    (stdRowDatum σ 𝔠.semilocalChar y) g)
+
 /-- The Mellin transform on the cone of a supplied density. -/
 def coneMellin (ρ : maxCompact E t' × (InfinitePlace E → ℂ)ˣ → ℝ) (z : ℝ) : ℝ :=
   ∫ p, ρ p * ideleAbs (realIdele p.2) ^ z ∂haar.prod haar
+
+/-- For a supplied cone section, its theta integral is multiplied by the Mellin transform
+of the induced density. -/
+lemma ramifiedThetaIntegral_cone_eq_mul_of_coneSliceSection [IsBaseAdapted A] [IsBaseAdapted targetSplit]
+    (μ : InfinitePlace E → ℤ) {b : Type} [Fintype b] [DecidableEq b] (σ : b ⊕ r ≃ n)
+    (hn : 2 ∣ card n) {β : (InfinitePlace E × r' × Unit → ℂ) → ℝ}
+    (hβ : ContDiff ℝ ∞ β) (hβ_supp : HasCompactSupport β)
+    {k : (InfinitePlace E × r' × Unit → ℂ) → GInf E t'}
+    (hk : ∀ w : InfinitePlace E,
+      ContDiff ℝ ∞ fun x : InfinitePlace E × r' × Unit → ℂ ↦ (k x w : Matrix r' r' ℂ))
+    (h_line : ∀ (kCompact : maxCompact E t') (a : (InfinitePlace E → ℂ)ˣ),
+      β (conePoint targetSplit (kCompact, a)) ≠ 0 → ∀ w : InfinitePlace E,
+        (↑(maxCompactInf kCompact w * k (conePoint targetSplit (kCompact, a)) w) :
+          Matrix r' r' ℂ) *ᵥ lineVector targetSplit w = a.val w • lineVector targetSplit w)
+    {v : PairFock E s t} (hv : IsSchwartzVector v) {z : ℝ} (hz : 0 < z)
+    (𝔠 : SplitTameChar E μ) (y : Matrix b n (LocProd 𝔠.ramifiedPlaces)) (g : G E s) :
+    ramifiedThetaIntegral W V 𝔠
+        (cone A targetSplit μ z (coneSliceSection A targetSplit μ β k v))
+        (stdRowDatum σ 𝔠.semilocalChar y) g =
+      coneMellin (coneDensity targetSplit (card n) β) z *
+        ramifiedThetaIntegral W V 𝔠 v (stdRowDatum σ 𝔠.semilocalChar y) g := by
+  let ρ := coneDensity targetSplit (card n) β
+  let v' := coneSliceSection A targetSplit μ β k v
+  have hv' : IsSchwartzVector v' :=
+    isSchwartzVector_coneSliceSection A targetSplit μ hβ hβ_supp hk hv
+  let Φ : Matrix r n (LocProd 𝔠.ramifiedPlaces) → ℂ := stdRowDatum σ 𝔠.semilocalChar y
+  have h_inner (p : maxCompact E t' × (InfinitePlace E → ℂ)ˣ) :
+      ∫ h, coneKernel 𝔠 A targetSplit σ v' y g true z (h, p) ∂V.quotMeasure =
+        (ρ p * ideleAbs (realIdele p.2) ^ z) • ramifiedThetaIntegral W V 𝔠 v Φ g :=
+    integral_coneKernel_eq_smul_of_coneSliceSection A targetSplit μ σ hn hβ hβ_supp hk
+      h_line hv z p 𝔠 y g
+  calc _ = ∫ p, coneKernel 𝔠 A targetSplit σ v' y g true z p ∂V.quotMeasure.prod (haar.prod haar) :=
+      (integral_coneKernel A targetSplit y g true hv' hz).symm
+    _ = ∫ p, (ρ p * ideleAbs (realIdele p.2) ^ z) • ramifiedThetaIntegral W V 𝔠 v Φ g ∂haar.prod haar := by
+      rw [integral_prod_symm _ (integrable_coneKernel A targetSplit y g true hv' hz), funext h_inner]
+    _ = (∫ p, ρ p * ideleAbs (realIdele p.2) ^ z ∂haar.prod haar : ℝ) * ramifiedThetaIntegral W V 𝔠 v Φ g := by
+      rw [integral_smul_const, Complex.real_smul]
 
 /-- Let `A` and `targetSplit` be adapted splittings `W' = W ⊕ H` and `V' = V ⊕ H` with `H` a hyperbolic plane,
 let the rank of `W` be even, and let `σ` identify `b ⊕ r` with the index set of `W`. There is a
@@ -445,7 +515,10 @@ theorem exists_cone_scaling_ramifiedThetaIntegral [IsBaseAdapted A] [IsBaseAdapt
           (g : G E s),
           ramifiedThetaIntegral W V 𝔠 (cone A targetSplit μ z v') (stdRowDatum σ 𝔠.semilocalChar y) g =
             B z * ramifiedThetaIntegral W V 𝔠 v (stdRowDatum σ 𝔠.semilocalChar y) g := by
-  obtain ⟨ρ, hρ, h_image⟩ := exists_coneIntegrand_eq_smul A targetSplit μ hn
+  obtain ⟨β, k, hβ, hβ_supp, hk, h_mellin, h_line⟩ :=
+    exists_hasPosMellinTransform_mulVec_eq_smul targetSplit
+  let ρ := coneDensity targetSplit (card n) β
+  have hρ : HasPosMellinTransform ρ := h_mellin.mul_sqrt_pow (card n)
   refine ⟨coneMellin ρ, hρ.integral_pos,
     fun z _ ↦ ?_, fun v hv ↦ ?_⟩
   · -- A Mellin transform that converges for every exponent is analytic.
@@ -456,25 +529,10 @@ theorem exists_cone_scaling_ramifiedThetaIntegral [IsBaseAdapted A] [IsBaseAdapt
       (continuous_ideleAbs_realIdele.measurable.comp measurable_snd)
       (h_complex (z - 1)).hasFiniteIntegral (h_complex (z + 1))
     simpa only [coneMellin, ← integral_complex_ofReal, Complex.ofReal_mul] using h_strip z (by simp)
-  -- Exchange the cone integral with the integral over `[U(V)]`, which takes the same value at
-  -- `v` and at its translates.
-  obtain ⟨v', hv', h_integrand⟩ := h_image v hv
-  refine ⟨v', hv', fun z hz 𝔠 y g ↦ ?_⟩
-  let Φ : Matrix r n (LocProd 𝔠.ramifiedPlaces) → ℂ := stdRowDatum σ 𝔠.semilocalChar y
-  have h_inner (p : maxCompact E t' × (InfinitePlace E → ℂ)ˣ) :
-      ∫ h, coneKernel 𝔠 A targetSplit σ v' y g true z (h, p) ∂V.quotMeasure =
-        (ρ p * ideleAbs (realIdele p.2) ^ z) • ramifiedThetaIntegral W V 𝔠 v Φ g := by
-    obtain ⟨h, h_eq⟩ : ∃ h : GInf E t, coneIntegrand A targetSplit μ true z v' p =
-        (ρ p * ideleAbs (realIdele p.2) ^ z) • realPairWeil (rankTwistInverseWeight (card n) μ) 0 (1, h) v :=
-      h_integrand z p.1 p.2
-    simp only [coneKernel, h_eq, ContinuousLinearMap.map_smul_of_tower, integral_smul,
-      integral_stdKernelForm, ramifiedThetaIntegral_realPairWeil, Φ]
-  calc _ = ∫ p, coneKernel 𝔠 A targetSplit σ v' y g true z p ∂V.quotMeasure.prod (haar.prod haar) :=
-      (integral_coneKernel A targetSplit y g true hv' hz).symm
-    _ = ∫ p, (ρ p * ideleAbs (realIdele p.2) ^ z) • ramifiedThetaIntegral W V 𝔠 v Φ g ∂haar.prod haar := by
-      rw [integral_prod_symm _ (integrable_coneKernel A targetSplit y g true hv' hz), funext h_inner]
-    _ = (∫ p, ρ p * ideleAbs (realIdele p.2) ^ z ∂haar.prod haar : ℝ) * ramifiedThetaIntegral W V 𝔠 v Φ g := by
-      rw [integral_smul_const, Complex.real_smul]
+  exact ⟨coneSliceSection A targetSplit μ β k v,
+    isSchwartzVector_coneSliceSection A targetSplit μ hβ hβ_supp hk hv,
+    fun _ hz 𝔠 y g ↦ ramifiedThetaIntegral_cone_eq_mul_of_coneSliceSection
+      A targetSplit μ σ hn hβ hβ_supp hk h_line hv hz 𝔠 y g⟩
 
 /-- Let the splittings `A` and `targetSplit` be adapted, the rank of `W` even and `0 < z`, and let `σ`
 identify `b ⊕ r` with the index set of `W`. Each Schwartz vector `v` for `(W, V)` has a Schwartz

@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaLift.AuxiliaryPair
+public import New.ThetaLift.DescentPair.AuxiliaryPair
 
 /-!
 # Ranks, weights and level for the main summand of a theta lift
@@ -75,8 +75,8 @@ structure LiftLevel.IsCommonInertiaOrder {E : Type} [Field E] [NumberField E]
 
 /-- Multiplying by a lift index and any power of the coefficient prime cannot make a short
 positive exponent divisible by the tame character order. -/
-def AvoidsShortTamePowers (order ℓ maxRank liftCount : ℕ) : Prop :=
+def AvoidsShortTamePowers (order p maxRank liftCount : ℕ) : Prop :=
   ∀ j ∈ Set.Icc 1 liftCount, ∀ u ∈ Set.Icc 1 (4 * maxRank + 2), ∀ b : ℕ,
-    ¬order ∣ j * (ℓ ^ b * u)
+    ¬order ∣ j * (p ^ b * u)
 
 end New.Selmer

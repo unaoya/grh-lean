@@ -8,7 +8,7 @@ public import New.NumberTheory.Fields.SplitLevel.Residues
 public import New.YoungDiagram.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
 public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
-public import New.ThetaLift.ColumnLiftData
+public import New.ThetaLift.UpperRow.ColumnLiftData
 public import New.AutomorphicForm.Levels.ChosenLevel
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists

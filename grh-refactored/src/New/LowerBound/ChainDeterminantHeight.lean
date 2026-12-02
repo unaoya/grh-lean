@@ -48,7 +48,7 @@ noncomputable def chainDeterminantRatioScalarLogBound (D : Data P) : ℝ :=
 `D.liftDeterminant 1 j / D.liftDeterminant ξ_ι j` of quotients of Gram determinants of the `j`-th
 single lift has height at most `d (D.liftDeterminantRatioLogError - k D.directionAmount)`.
 The chain bound adds the height of the scalar and the bounds for the `m` single lifts. -/
-lemma heightLe_chainDeterminant_one_div {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.HasSmallRatios θ D.regularRatioLogBound)
+lemma heightLe_chainDeterminant_one_div {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.HasCoprimeModuliAndInverseRatioBounds θ D.regularRatioLogBound)
     (h_single : ∀ j ∈ Icc 1 D.m,
       HeightLe (D.targetDim * (D.liftDeterminantRatioLogError - D.k * D.directionAmount))
         fun ι : PrimePadicIso ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j) :

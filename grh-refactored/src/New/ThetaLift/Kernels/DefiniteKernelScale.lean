@@ -1,7 +1,7 @@
 module
 
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
-public import New.ThetaLift.VacuumDatumCombinations
+public import New.ThetaLift.Chains.VacuumDatumCombinations
 public import New.ThetaFunction.Bridge.Scale
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 

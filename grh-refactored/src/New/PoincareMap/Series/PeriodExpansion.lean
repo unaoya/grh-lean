@@ -6,7 +6,7 @@ public import Lib.DiscreteSeries.ArchimedeanCells.ComplexPlace
 public import Lib.Weil.Periods.RealAndFinitePoints
 public import New.PoincareMap.Series.BesselFormula
 public import New.AutomorphicForm.General.LevelTrace
-public import New.ThetaFunction.General.AdelicRepresentatives
+public import New.NumberTheory.Fields.AdelicRepresentatives
 
 /-!
 # The Poincaré map as a Poincaré series of the Bessel function

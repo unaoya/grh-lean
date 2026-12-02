@@ -5,7 +5,7 @@ public import New.LowerBound.AuxiliaryForms.FirstPath
 public import New.LowerBound.AuxiliaryForms.LastPathPeriods
 public import New.AutomorphicForm.Levels.FirstFactorModulus
 public import New.NumberTheory.Twist.TrivialTwist
-public import New.ThetaLift.AuxiliaryPair
+public import New.ThetaLift.DescentPair.AuxiliaryPair
 public import New.ThetaLift.Kernels.DefiniteKernelSize -- shake: keep
 public import New.AutomorphicForm.FormSpaces.ClassNumberBounds
 public import New.AutomorphicForm.General.ClassCount
@@ -805,12 +805,12 @@ the half `true` of the last path, is spanned by the forms `φ` whose algebraic f
 the values have squared norm at most `exp (x ^ 99 * b ^ 2)`, with `x = D.x` the length of the prime
 sum and `b = D.b` the weight at the `b`-places. -/
 lemma span_isShort_eq_top_gridLevelForm : span ℂ {φ : D.GridLevelForm D.m |
-    IsShort (exp (D.x ^ 99 * D.b ^ 2)) (D.lastPathToAlgForm true φ.val)} = ⊤ := by
+    IsIntegralAndWeylNormSqLe (exp (D.x ^ 99 * D.b ^ 2)) (D.lastPathToAlgForm true φ.val)} = ⊤ := by
   have h_card : card (D.LastPathIndex true 0) ≤ 2 * D.n D.m := card_lastPathIndex_le true zero_le
   have h_alg : span ℂ {φ : levelSpace (algFormRep (D.lastPathColumns true)
     (D.lastPathDetExp true 0))
       (principalLevel (D.LastPathIndex true 0) D.gridLevelGen) |
-        IsShort (exp (D.x ^ 99 * D.b ^ 2)) φ.1} = ⊤ := by
+        IsIntegralAndWeylNormSqLe (exp (D.x ^ 99 * D.b ^ 2)) φ.1} = ⊤ := by
     refine New.span_isShort_eq_top
       (D.classAut_eq_bot_of_le_chosenLevel
         (D.principalLevel_le_chosenLevel piM_dvd_gridLevelGen) h_card)

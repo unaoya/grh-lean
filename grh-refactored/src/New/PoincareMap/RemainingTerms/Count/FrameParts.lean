@@ -1,7 +1,7 @@
 module
 
 public import New.PoincareMap.RemainingTerms.Data.Data
-public import New.ThetaFunction.General.AdelicRepresentatives
+public import New.NumberTheory.Fields.AdelicRepresentatives
 public import New.PoincareMap.RemainingTerms.Count.FrameCount
 
 /-!

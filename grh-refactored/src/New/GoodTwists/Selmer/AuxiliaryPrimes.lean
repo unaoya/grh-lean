@@ -26,8 +26,8 @@ auxiliary primes carrying such data.
 * `New.Selmer.exists_isAuxPrimeDataAt`: an auxiliary prime `P` of `E` of prime norm with data
   `New.Selmer.AuxPrimeData`. These include a Frobenius element close to a given element of the
   normal closure of the inertia groups at the places of a finite set `R` outside `S ∪ S̄` and not
-  above `ℓ`, and a character of `Gal(Ω/E)` to `ℤ/ℓ^N` that is trivial at this Frobenius element. The
-  data satisfy `New.IsAuxPrimeDataAt` for every `T` contained in `S ∪ {v ∣ ℓ}`.
+  above `p`, and a character of `Gal(Ω/E)` to `ℤ/p^N` that is trivial at this Frobenius element. The
+  data satisfy `New.IsAuxPrimeDataAt` for every `T` contained in `S ∪ {v ∣ p}`.
 * `New.Selmer.IsTiedPrimes`: a set `J` of auxiliary primes with their data (place, tame generator
   `γ = tameGenerator`, Frobenius `φ = frob`, character, slopes) and a first prime `P₀`.
 * `New.Selmer.tieRelations`: the relations `z γ = s • z φ` imposed on cocycles at the primes of `J`
@@ -101,7 +101,7 @@ end New
 ## An anticyclotomic character ramified at a new prime with prescribed Frobenius
 
 `P` comes from Chebotarev's theorem so that, for a suitable finite set `T` of places, all `T`-units
-are `ℓ^N`-th powers modulo `P`. The discrete logarithm at `P` then descends to idele classes.
+are `p^N`-th powers modulo `P`. The discrete logarithm at `P` then descends to idele classes.
 -/
 
 section AnticyclotomicChar
@@ -427,46 +427,46 @@ lemma New.Selmer.auxiliaryPrimeDataOfChar_spec {E : Type} [Field E]
     by simp [auxiliaryPrimeDataOfChar, hχ, ← ofAdd_nsmul]⟩
 
 /-- Chebotarev gives auxiliary primes with prescribed Frobenius. Let `E` be a CM field in `Ω`, the
-algebraic closure of `ℚ`, `ℓ` a prime (`New.ThePrime`), `S` and `R` finite sets of places of `E`,
+algebraic closure of `ℚ`, `p` a prime (`New.ThePrime`), `S` and `R` finite sets of places of `E`,
 and `W` a neighbourhood of an element `z` of the normal closure of the inertia groups at the places
-of `R` that are outside `S ∪ S̄` and not above `ℓ`. Then there are a prime `P ∉ R ∪ R̄` of prime
+of `R` that are outside `S ∪ S̄` and not above `p`. Then there are a prime `P ∉ R ∪ R̄` of prime
 norm and data `auxData`, made of a place `place` of `Ω`, elements `tameGenerator` and `frob` of
-`Gal(Ω/E)` and a `character` to `ℤ / ℓ ^ N`, such that (a) `frob ∈ W` and `character` is trivial at
-`frob`, and (b) `New.IsAuxPrimeDataAt` holds for every `T ⊆ S ∪ {v ∣ ℓ}`. -/
+`Gal(Ω/E)` and a `character` to `ℤ / p ^ N`, such that (a) `frob ∈ W` and `character` is trivial at
+`frob`, and (b) `New.IsAuxPrimeDataAt` holds for every `T ⊆ S ∪ {v ∣ p}`. -/
 lemma New.Selmer.exists_isAuxPrimeDataAt {E : Type} [Field E]
-    [EmbeddedNumberField E] [NumberField.IsCMField E] {ℓ : ℕ}
-    [ThePrime ℓ] (N : ℕ) (S : Finset (FinPlace E)) {R : Set (FinPlace E)} (hR_fin : R.Finite)
+    [EmbeddedNumberField E] [NumberField.IsCMField E] {p : ℕ}
+    [ThePrime p] (N : ℕ) (S : Finset (FinPlace E)) {R : Set (FinPlace E)} (hR_fin : R.Finite)
     {z : Gal(Ω/E)} {W : Set Gal(Ω/E)}
-    (hz_mem : z ∈ normalClosure (inertiaAbove (R \ (Set.conjClosure S ∪ placesDividing E ℓ))))
+    (hz_mem : z ∈ normalClosure (inertiaAbove (R \ (Set.conjClosure S ∪ placesDividing E p))))
     (hW : W ∈ nhds z) :
     ∃ P : FinPlace E, P ∉ R.conjClosure ∧
       P.q.Prime ∧
-      ∃ auxData : AuxPrimeData E (ℓ ^ N),
+      ∃ auxData : AuxPrimeData E (p ^ N),
         -- (a)
         auxData.frob ∈ W ∧ auxData.character auxData.frob = 1 ∧
         -- (b)
-        ∀ T : Set (FinPlace E), T ⊆ ↑S ∪ placesDividing E ℓ → IsAuxPrimeDataAt T P auxData := by
-  -- Take a finite `T` containing `S`, its conjugate and the places above `ℓ`, but no other place of
-  -- `R`, whose ideles map onto the idele classes. The open group `U` fixing the `ℓ ^ N`-th roots of
+        ∀ T : Set (FinPlace E), T ⊆ ↑S ∪ placesDividing E p → IsAuxPrimeDataAt T P auxData := by
+  -- Take a finite `T` containing `S`, its conjugate and the places above `p`, but no other place of
+  -- `R`, whose ideles map onto the idele classes. The open group `U` fixing the `p ^ N`-th roots of
   -- the `T`-units contains `z`; Chebotarev gives `P` with its Frobenii in `U` and in `W`. This
   -- gives the character `χ`; correct the Frobenius by tame inertia so that `χ` is trivial at it.
   obtain ⟨T, hT, hST, hRT, h_gen⟩ :=
-    exists_sup_idelesUnitOff_eq_top (↑S ∪ placesDividing E ℓ).toFinite.conjClosure R hR_fin
-  -- `ℓ` is a unit above the places off `T`
+    exists_sup_idelesUnitOff_eq_top (↑S ∪ placesDividing E p).toFinite.conjClosure R hR_fin
+  -- `p` is a unit above the places off `T`
   have hℓ {w : FinPlace E} {A : ClosurePlace} (hw : w ∉ T) (hA : IsPlaceOver A w) :
-      A (ℓ ^ N : ℕ) = 1 := by
-    have hℓw : ↑ℓ ∉ w.asIdeal := fun h ↦ hw (hST (.inl (.inr h)))
+      A (p ^ N : ℕ) = 1 := by
+    have hℓw : ↑p ∉ w.asIdeal := fun h ↦ hw (hST (.inl (.inr h)))
     simp [hA.valuation_natCast_eq_one_iff, hℓw]
   -- the `T`-units are finitely generated, say by `s`
   obtain ⟨h_finite, -⟩ := SUnit.dirichlet_unit_theorem (K := E) hT
   obtain ⟨s, hs⟩ : ∃ s : Finset (Additive (T.unit E)),
       Submodule.span ℤ (s : Set (Additive (T.unit E))) = ⊤ := h_finite.fg_top
-  have h_root (x : E) : ∃ y : Ω, y ^ ℓ ^ N = algebraMap E Ω x :=
-    Variety.IsAbsIntegrallyClosed.exists_pow_eq (ℓ ^ N) (algebraMap E Ω x)
+  have h_root (x : E) : ∃ y : Ω, y ^ p ^ N = algebraMap E Ω x :=
+    Variety.IsAbsIntegrallyClosed.exists_pow_eq (p ^ N) (algebraMap E Ω x)
   choose y hy using h_root
-  -- `U` fixes the roots of unity of order `ℓ ^ N` and the roots of the generators of the `T`-units
+  -- `U` fixes the roots of unity of order `p ^ N` and the roots of the generators of the `T`-units
   let U : Subgroup Gal(Ω/E) :=
-    (cyclotomicCharMod Ω (ℓ ^ N)).ker ⊓
+    (cyclotomicCharMod Ω (p ^ N)).ker ⊓
       ⨅ u : s, MulAction.stabilizer Gal(Ω/E) (y (u.val.toMul : Eˣ))
   have hU_open : IsOpen (SetLike.coe U) := isOpen_ker_cyclotomicCharMod.1.inter
     (by simp [isOpen_iInter_of_finite, stabilizer_isOpen_of_isIntegral])
@@ -474,7 +474,7 @@ lemma New.Selmer.exists_isAuxPrimeDataAt {E : Type} [Field E]
   have hz : z ∈ U := by
     refine mem_ker_inf_stabilizer_of_mem_normalClosure ?_ (fun _ _ ↦ hℓ) hy s hz_mem
     rintro w ⟨hwR, hw⟩ hwT
-    have hw_conj : w ∈ (↑S ∪ placesDividing E ℓ).conjClosure := hRT w hwR hwT
+    have hw_conj : w ∈ (↑S ∪ placesDividing E p).conjClosure := hRT w hwR hwT
     simp_all
   -- Chebotarev: `P ≠ P̄` off `T ∪ R ∪ R̄` of prime norm, `A` over `P` and a Frobenius `σ` at `A`;
   -- every Frobenius at `A` lies in `U` and has `W` as a neighbourhood (`h_frob`)
@@ -483,12 +483,12 @@ lemma New.Selmer.exists_isAuxPrimeDataAt {E : Type} [Field E]
     ((hT.union hR_fin.conjClosure).union (finite_prime_q_star_eq E))
   have hPT : P ∉ T := fun h ↦ hP (.inl (.inl h))
   have hP_ne_star : star P ≠ P := fun h ↦ hP (.inr ⟨hp, h⟩)
-  -- `σ` fixes the roots of unity, so the norm of `P` is `1` modulo `ℓ ^ N`
-  have h_norm : P.q ≡ 1 [MOD ℓ ^ N] := (hσ.mem_ker_cyclotomicCharMod_iff (hℓ hPT hA)).1 hσ_cyc
-  obtain ⟨k, hk⟩ : ∃ k : ℕ, P.q = 1 + ℓ ^ N * k := (modEq_iff_exists_eq_add hp.pos).1 h_norm.symm
+  -- `σ` fixes the roots of unity, so the norm of `P` is `1` modulo `p ^ N`
+  have h_norm : P.q ≡ 1 [MOD p ^ N] := (hσ.mem_ker_cyclotomicCharMod_iff (hℓ hPT hA)).1 hσ_cyc
+  obtain ⟨k, hk⟩ : ∃ k : ℕ, P.q = 1 + p ^ N * k := (modEq_iff_exists_eq_add hp.pos).1 h_norm.symm
   obtain ⟨u₀, hu₀⟩ := hA.exists_isTameUnit
   have h_fix (u : Additive (T.unit E)) (hu : u ∈ s) :
-      ∃ z : Ω, z ^ ℓ ^ N = algebraMap E Ω (u.toMul : Eˣ) ∧ σ • z = z :=
+      ∃ z : Ω, z ^ p ^ N = algebraMap E Ω (u.toMul : Eˣ) ∧ σ • z = z :=
     ⟨y (u.toMul : Eˣ), hy _, mem_iInf.1 hσ_root ⟨u, hu⟩⟩
   have h_chars := anticyclotomicChar_of_frob_fixes_roots_spec
     h_gen hs hp hk hPT hP_ne_star hA hσ h_fix hu₀
@@ -552,22 +552,22 @@ open scoped Classical in
 /-- A set of tied primes for the finite set `S₀` of places records the auxiliary primes chosen so
 far: a set `J` that consists of a first prime `P₀`, whose Frobenius element lies in `W`, and later
 primes. Each prime `v ∈ J` carries the data `(x v).1` (place, Frobenius element, tame generator,
-character to `ℤ / ℓ ^ N`) and a slope `(x v).2 i` for each datum `i`. One set `J` serves all data:
+character to `ℤ / p ^ N`) and a slope `(x v).2 i` for each datum `i`. One set `J` serves all data:
 the primes chosen for datum `i` are those with a nonzero slope, and there the Frobenius elements
 satisfy the given condition `U i` (typically: they act trivially on the datum `i`). -/
-structure IsTiedPrimes (ℓ : ℕ) {E ι O : Type} [Field E]
+structure IsTiedPrimes (p : ℕ) {E ι O : Type} [Field E]
     [EmbeddedNumberField E] [NumberField.IsCMField E] [CommRing O]
     (S₀ : Finset (FinPlace E)) (U : ι → Gal(Ω/E) → Prop) (W : Set Gal(Ω/E)) (N : ℕ)
     (P₀ : FinPlace E) (J : Finset (FinPlace E))
-    (x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)) : Prop where
+    (x : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O)) : Prop where
   /-- `J` is a set of auxiliary primes for `S₀`. -/
   auxiliary : IsAuxiliary S₀ J
   /-- The first prime `P₀` lies in `J`. -/
   first_mem : P₀ ∈ J
   /-- At each `v ∈ J` the first component is a place over `v`, a Frobenius, the tame generator
   and the character attached to them. -/
-  isAuxPrimeDataAt : ∀ v ∈ J, IsAuxPrimeDataAt (placesDividing E ℓ) v (x v).1
-  /-- For `v ≠ P₀` in `J`, the Frobenius at `v` has value `1` in `ℤ / ℓ ^ N` under the character of
+  isAuxPrimeDataAt : ∀ v ∈ J, IsAuxPrimeDataAt (placesDividing E p) v (x v).1
+  /-- For `v ≠ P₀` in `J`, the Frobenius at `v` has value `1` in `ℤ / p ^ N` under the character of
   `P₀` and value `0` under the characters of the other primes of `J`. -/
   char_frob_eq_ite : ∀ v ∈ J, v ≠ P₀ → ∀ w ∈ J,
     (x w).1.character (x v).1.frob = if w = P₀ then Multiplicative.ofAdd 1 else 1
@@ -585,11 +585,11 @@ structure IsTiedPrimes (ℓ : ℕ) {E ι O : Type} [Field E]
 
 /-- If a tied prime has a nonzero slope, its Frobenius `φ_v` and the inverse `φ_v^{-c}` of its
 conjugate satisfy the chosen condition. -/
-lemma IsTiedPrimes.apply_idOrConjInv_of_slope_ne_zero {ℓ : ℕ} {E ι O : Type} [Field E]
+lemma IsTiedPrimes.apply_idOrConjInv_of_slope_ne_zero {p : ℕ} {E ι O : Type} [Field E]
     [EmbeddedNumberField E] [NumberField.IsCMField E]
     [CommRing O] {S₀ : Finset (FinPlace E)} {U : ι → Gal(Ω/E) → Prop} {W : Set Gal(Ω/E)} {N : ℕ}
     {P₀ : FinPlace E} {J : Finset (FinPlace E)}
-    {x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)} (hJ : IsTiedPrimes ℓ S₀ U W N P₀ J x)
+    {x : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O)} (hJ : IsTiedPrimes p S₀ U W N P₀ J x)
     {v : FinPlace E} (hv : v ∈ J) {i : ι} (h_slope : (x v).2 i ≠ 0) (b : Bool) :
     U i (idOrConjInv b (x v).1.frob) := by
   obtain ⟨h_frob, h_conj⟩ := hJ.frob_of_slope_ne_zero v hv i h_slope
@@ -604,9 +604,9 @@ def tieRelations {E ι O n : Type} [Field E] [EmbeddedNumberField E] [NumberFiel
     [CommRing O] [DecidableEq n] {q : ℕ}
     (J : Finset (FinPlace E)) (x : FinPlace E → AuxPrimeData E q × (ι → O)) (i : ι) :
     Set (Gal(Ω/E) →₀ Matrix n n O) :=
-  Set.range fun p : J × Bool ↦
-    Finsupp.single (idOrConjInv p.2 (x p.1).1.tameGenerator) 1 -
-      Finsupp.single (idOrConjInv p.2 (x p.1).1.frob) ((x p.1).2 i • 1)
+  Set.range fun index : J × Bool ↦
+    Finsupp.single (idOrConjInv index.2 (x index.1).1.tameGenerator) 1 -
+      Finsupp.single (idOrConjInv index.2 (x index.1).1.frob) ((x index.1).2 i • 1)
 
 /-- If `τ` is inertial at a place over `P` and `S` contains `P` and its conjugate, then `τ` and
 `τ^{-c}` (the two values of `New.idOrConjInv b τ`) lie in inertia groups above `S`. -/

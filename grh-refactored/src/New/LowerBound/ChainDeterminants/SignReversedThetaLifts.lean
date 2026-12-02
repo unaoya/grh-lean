@@ -128,8 +128,19 @@ lemma pairWeil_flipScalar (α β : AutChar E) (𝔪 : Modulus E) (φ : 𝒮 (S.h
 `υ = upsilonU1` is the splitting character of the Weil data, restricted to the norm-one ideles. The
 conjugate of a theta kernel with characters `α` is a multiple of a kernel from the opposite space
 with these characters (`New.conj_modKernel_eq_mul_modKernel_neg`). -/
-abbrev oppositeChar (α : ∀ (M : Type) [Fintype M], AutChar E) (M : Type) [Fintype M] : AutChar E :=
+def oppositeChar (α : ∀ (M : Type) [Fintype M], AutChar E) (M : Type) [Fintype M] : AutChar E :=
   (α M)⁻¹ * upsilonU1 ^ card M
+
+/-- Evaluate the opposite character at an index type of rank `card M`. -/
+lemma oppositeChar_eq (α : ∀ (M : Type) [Fintype M], AutChar E) (M : Type) [Fintype M] :
+    oppositeChar α M = (α M)⁻¹ * upsilonU1 ^ card M := rfl
+
+/-- The opposite character has the opposite tame part and the rank minus the original weight. -/
+instance oppositeChar_hasWeight (α : ∀ (M : Type) [Fintype M], AutChar E)
+    (M : Type) [Fintype M] {e ψ} [(α M).HasWeight e ψ] :
+    (oppositeChar α M).HasWeight (fun w ↦ (card M : ℤ) + (-e) w) ψ⁻¹ := by
+  rw [oppositeChar_eq]
+  infer_instance
 
 /-- Multiply the conjugate of the finite datum translated by `normNegOne⁻¹`
 by the source-sign phase and the Petersson factor of the supplied real convolver. -/
@@ -176,7 +187,7 @@ theorem Exchange.IsEdgeFamily.inner_modLift_eq_inner_modTransposedLift
       congrFun ((h_edge.isArrow_lift S T Ψ j).coe_formLift y) g
     rw [h_kernel]
     simp [c, L, b, Ψ₀, y', lift_modDatum_apply, integral_neg_quotMeasure, formNegEquiv_apply_neg,
-      ← integral_conj, h_neg, mul_assoc, integral_const_mul]
+      ← integral_conj, h_neg, oppositeChar_eq, mul_assoc, integral_const_mul]
   have h_trade : T.petersson x.val (star L) =
       κ * ⟪modTransposedLift S.neg T b Φ' Ψ₀ (k' false) (typeKernel l (-s)) x, y'⟫ :=
     hκ j S.neg T 𝔪 Ψ₀ y' x

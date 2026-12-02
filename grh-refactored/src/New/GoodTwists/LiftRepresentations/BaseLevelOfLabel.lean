@@ -2,8 +2,8 @@ module
 
 public import Lib.GaloisRep.TaylorWiles
 public import New.GoodTwists.LiftRepresentations.RowsAndColumnsFromLabels
-public import New.ThetaLift.Descent.ChosenGLRep
-public import New.ThetaLift.AuxiliaryPair
+public import New.ThetaLift.DescentPair.ChosenGLRep
+public import New.ThetaLift.DescentPair.AuxiliaryPair
 
 /-!
 # Base data whose forms contain those with given labels in a lift setting
@@ -38,7 +38,7 @@ Notions from other files:
   group of integral elements whose reductions at its places lie in `descentResidueLevel`;
   `levelChar` is its character.
 * `New.Patching.BaseLevel.EllIntegralForm`: the forms whose values at the
-  points integral above `ℓ` are sent to `ℓ`-adic integers by `ιℓ : ℂ ≃ ℚ̄_ℓ`.
+  points integral above `p` are sent to `p`-adic integers by `ιℓ : ℂ ≃ ℚ̄_p`.
 * `New.HasProductLabel`: a label of a form at a place, made from a polynomial and characters of
   blocks of given sizes; `New.faithfulChar`: the faithful character by which it is formed.
 * `New.Selmer.IsRepOfType`: a conjugate self-dual representation of given jumps and level on which
@@ -52,7 +52,7 @@ namespace New.Selmer
 
 open Patching Subgroup Representation MonoidAlgebra Gf stdLevel Set Matrix Polynomial Space
 
-variable {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
+variable {p : ℕ} [ThePrime p] [PadicIso p]
   {r n : Type} [Fintype r] [DecidableEq r] [Fintype n]
 
 section LabelProjection
@@ -193,7 +193,7 @@ lemma chosenGroupOrder_nsmul_typeProjection_mem_ellIntegralForm {groupOrder : �
   classical
   -- `groupOrder` clears the denominator `Nat.card (O.ChosenGL r)` of the idempotent. Each
   -- remaining term is a natural number times an algebraic integer, a root of unity and a value of
-  -- `y` at a point that is integral above `ℓ`.
+  -- `y` at a point that is integral above `p`.
   intro x hx i
   obtain ⟨t, ht⟩ := h_dvd
   have h_coef (g : O.ChosenGL r) : ‖ιℓ (Nat.card (O.ChosenGL r) * (tupleIdem r c).coeff g)‖ ≤ 1 :=
@@ -223,7 +223,7 @@ section TypeOfForm
 variable {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E]
   {O : DescentPair E r n} [DecidableEq n]
 
-omit [DecidableEq n] [PadicIso ℓ] [WeilData E] in
+omit [DecidableEq n] [PadicIso p] [WeilData E] in
 /-- A place away from the chosen places and the exceptional auxiliary places, as is its
 conjugate, lies outside the places of the descent pair and of the additional level. -/
 lemma notMem_and_star_notMem_range_union_places
@@ -253,7 +253,7 @@ lemma notMem_and_star_notMem_range_union_places
 
 /-- The jumps of a normalised representation (`normalisedRep`) attached to a form of weight
 `(O.columnCount, O.detExp)`: the jumps of the weight minus the infinity type of the algebraic Hecke
-character whose `ℓ`-adic avatar is `normalizingAvatar O`. -/
+character whose `p`-adic avatar is `normalizingAvatar O`. -/
 noncomputable def normalisedJumps (O : DescentPair E r n) (σ : E →+* ℂ) : Multiset ℤ :=
   (jumps (O.columnCount, O.detExp) (Fintype.card n) σ).map fun u : ℤ ↦
     u + -((AutChar.HasWeight.inv (μ := O.charW)).toAlgebraic (-Fintype.card r) 0).val.2.toAdd σ
@@ -261,7 +261,7 @@ noncomputable def normalisedJumps (O : DescentPair E r n) (σ : E →+* ℂ) : M
 /-- Let the chosen places of `O` lie in the conjugation-stable set `T`. Let `R` be attached to an eigenform
 `f` of weight `(O.columnCount, O.detExp)`. Suppose that at the chosen places `f` has the labels
 `scaledTypePoly O c i`, completed by the trivial character on further blocks of sizes `t`
-(`HasProductLabel`). Suppose also that `f` is spherical at the places that are off `S`, above `ℓ` or
+(`HasProductLabel`). Suppose also that `f` is spherical at the places that are off `S`, above `p` or
 in `T`, except the chosen places and their conjugates.
 
 Then `normalisedRep O R`, the twist of `R` by `normalizingAvatar O`, satisfies `IsRepOfType`: it has
@@ -272,9 +272,9 @@ lemma isRepOfType_normalisedRep [Nonempty n] {T : Set (FinPlace E)}
     (h_star : ∀ v ∈ T, star v ∈ T) (h_chosen : ∀ i : O.ChosenIndex, O.chosenPlace i ∈ T)
     {c : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]}
     {f : (stdSpace E n).AlgebraicForm (O.columnCount, O.detExp)} {H : FinPlace E → ℂ[X]}
-      {R : GalRep ℓ E n}
+      {R : GalRep p E n}
     (h_eig : IsEigenform f.val H) (h_att : GaloisRep.Attached H R) {S : Set (FinPlace E)}
-    (h_sph : ∀ v ∉ S \ (placesDividing E ℓ ∪ T),
+    (h_sph : ∀ v ∉ S \ (placesDividing E p ∪ T),
       v ∉ (range O.chosenPlace).conjClosure →
         f.val ∈ sphericalAt (rightRegular ℂ (Gf E n) (WeylIndex n O.columnCount → ℂ)) v)
     {s : ℕ} {t : Fin s → ℕ} (h_lab : ∀ i : O.ChosenIndex,
@@ -461,13 +461,13 @@ jumps and the indicated conjugate self-duality and level. Inertia at the chosen 
 acts through the scaled labels completed by the trivial roots of the cyclotomic string. -/
 theorem IsFormOfType.isRepOfType_normalisedRep [Nonempty n] {T : Set (FinPlace E)}
     (h_star : ∀ v ∈ T, star v ∈ T) (h_chosen : ∀ i : O.ChosenIndex, O.chosenPlace i ∈ T)
-    {bad Q : Finset (FinPlace E)} (h_bad : placesDividing E ℓ ∪ T ⊆ bad)
+    {bad Q : Finset (FinPlace E)} (h_bad : placesDividing E p ∪ T ⊆ bad)
     (h_range : range O.twistPlace = Q)
     {c : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]} {S : Set (FinPlace E)}
     {f : (stdSpace E n).AlgebraicForm (O.columnCount, O.detExp)} {H : FinPlace E → ℂ[X]}
     (hf : IsFormOfType O c S f H) (h_label : ∀ i : O.ChosenIndex, ¬(scaledTypePoly O c i).IsRoot 1)
     (hQ : IsAuxiliary bad Q) (hS : ∀ v ∈ S, v ∉ bad)
-    {R : GalRep ℓ E n} (h_att : GaloisRep.Attached H R) :
+    {R : GalRep p E n} (h_att : GaloisRep.Attached H R) :
     IsRepOfType (T) O O.rankDiff (normalisedJumps O)
       (fun i : O.ChosenIndex ↦ scaledTypePoly O c i * (X - 1) ^ O.rankDiff)
       (Set.conjClosure Q ∪ S.conjClosure) (normalisedRep O R) := by
@@ -528,7 +528,7 @@ its denominator, and the attached representations at the auxiliary levels have t
 specified inertial types and quadratic relation. -/
 lemma baseLevelOfLabels_spec [Nonempty n] {T : Set (FinPlace E)}
     (h_star : ∀ v ∈ T, star v ∈ T) (h_chosen : ∀ i : O.ChosenIndex, O.chosenPlace i ∈ T)
-    {bad Q : Finset (FinPlace E)} (h_bad : placesDividing E ℓ ∪ T ⊆ bad)
+    {bad Q : Finset (FinPlace E)} (h_bad : placesDividing E p ∪ T ⊆ bad)
     (h_range : range O.twistPlace = Q) (hQ : IsAuxiliary bad Q)
     {χ : AutChar E} {θ : (w : FinPlace E) → MulChar (ResField w) ℂ}
     (h_char : χ.HasWeight 0 θ) (h_trivial : ∀ v ∉ Q, θ v = 1)
@@ -548,14 +548,14 @@ lemma baseLevelOfLabels_spec [Nonempty n] {T : Set (FinPlace E)}
       -- (c)
       ∀ (K : Type) [Finite K] (u : K → FinPlace E), (∀ k : K, u k ∉ bad) →
         ∀ x ∈ B.Eigensystem u,
-        let R : GalRep ℓ E n := normalisedRep O x.galRep
+        let R : GalRep p E n := normalisedRep O x.galRep
         -- `R` is a representation of a type for the scaled type polynomials of `c`,
         IsRepOfType (T) O O.rankDiff (normalisedJumps O)
           (fun i : O.ChosenIndex ↦ scaledTypePoly O c i * (X - 1) ^ O.rankDiff)
           (Set.conjClosure Q ∪ (range u).conjClosure) R ∧
         -- and inertia at the auxiliary places satisfies a quadratic relation
         ∀ g ∈ inertiaAbove (Set.conjClosure Q),
-          ((R g).val - (↑((h_char.inv.toAlgebraic 0 0).avatar g) : PadicAlgCl ℓ) • 1) * ((R g).val - 1) = 0 := by
+          ((R g).val - (↑((h_char.inv.toAlgebraic 0 0).avatar g) : PadicAlgCl p) • 1) * ((R g).val - 1) = 0 := by
   classical
   -- Let `π` act on forms through the components at the places `O.places` only. The space `Y`
   -- consists of the forms with the level and character of `O` under `π` that the idempotent `ρ` of

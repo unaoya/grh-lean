@@ -7,7 +7,7 @@ public import New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm
 public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
 public import New.NumberTheory.Fields.FieldSizes.JetSizeBound
 public import New.YoungDiagram.RowSize
-public import New.ThetaLift.Chain.ChainConjugateNorm
+public import New.ThetaLift.UpperRow.ChainConjugateNorm
 public import New.AutomorphicForm.General.ExponentialSupremum
 
 /-!

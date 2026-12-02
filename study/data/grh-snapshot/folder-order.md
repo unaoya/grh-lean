@@ -45,42 +45,40 @@
 
 ## New
 
-- フォルダ 22、ファイル 622
-- 並び（土台 → 上）：`Setting` < `NumberTheory` < `YoungDiagram` < `AutomorphicForm` < `ThetaLift` < `PoincareMap` < `GoodTwists` < `Heights` < `ThetaFunction` < `Lattice` < `Exchange` < `LinearAlgebra` < `BesselPoincare` < `JetEstimates` < `UpperBound` < `LowerBound` < `Criterion` < `MainInequality` < `DiscreteSeries` < `ElementaryDivisors` < `Main` < `OneSidedBound`
-- フォルダの間の宣言の辺の重み 137889、うち逆向き 670（0.5%）
-- 逆向きの辺を持つファイル：40 / 622
+- フォルダ 21、ファイル 646
+- 並び（土台 → 上）：`Setting` < `NumberTheory` < `YoungDiagram` < `AutomorphicForm` < `ThetaLift` < `PoincareMap` < `GoodTwists` < `ThetaFunction` < `ProductFormula` < `Exchange` < `LinearAlgebra` < `BesselPoincare` < `JetEstimates` < `UpperBound` < `LowerBound` < `Criterion` < `MainInequality` < `DiscreteSeries` < `ElementaryDivisors` < `Main` < `OneSidedBound`
+- フォルダの間の宣言の辺の重み 137676、うち逆向き 540（0.4%）
+- 逆向きの辺を持つファイル：31 / 646
 
 逆向きの辺の多いフォルダの組（使う側 → 使われる側。並びでは使われる側が上）：
 
 | 使う側 | 使われる側 | 宣言の辺 |
 |---|---|---:|
-| `New.ThetaLift` | `New.ThetaFunction` | 195 |
-| `New.ThetaLift` | `New.Lattice` | 104 |
+| `New.ThetaLift` | `New.ThetaFunction` | 210 |
+| `New.AutomorphicForm` | `New.ElementaryDivisors` | 92 |
 | `New.PoincareMap` | `New.DiscreteSeries` | 81 |
-| `New.AutomorphicForm` | `New.Lattice` | 75 |
 | `New.PoincareMap` | `New.LinearAlgebra` | 54 |
-| `New.AutomorphicForm` | `New.ElementaryDivisors` | 41 |
-| `New.ThetaLift` | `New.Heights` | 38 |
-| `New.AutomorphicForm` | `New.Heights` | 30 |
+| `New.ThetaLift` | `New.ProductFormula` | 38 |
+| `New.AutomorphicForm` | `New.ProductFormula` | 30 |
 | `New.ThetaLift` | `New.JetEstimates` | 25 |
-| `New.PoincareMap` | `New.ThetaFunction` | 17 |
 | `New.UpperBound` | `New.ElementaryDivisors` | 6 |
 | `New.BesselPoincare` | `New.DiscreteSeries` | 2 |
+| `New.LowerBound` | `New.DiscreteSeries` | 2 |
 
 逆向きの辺の多いファイル（上位 12）：
 
 | ファイル | 逆向きの宣言の辺 |
 |---|---:|
-| `New.ThetaLift.EdgePairs.Evaluation` | 95 |
+| `New.AutomorphicForm.SourceForms.HeckeEdgeCoordinates` | 94 |
 | `New.PoincareMap.RealPlace.LargeFunction` | 81 |
-| `New.AutomorphicForm.HeckeEdges` | 72 |
-| `New.ThetaLift.VacuumDatumCombinations` | 47 |
-| `New.AutomorphicForm.HeckeEdgeCoordinates` | 46 |
-| `New.ThetaLift.TargetLattice` | 38 |
+| `New.ThetaLift.Chains.VacuumDatumCombinations` | 45 |
+| `New.ThetaLift.LowerRow.TargetLattice` | 38 |
 | `New.ThetaLift.Kernels.SchurJetGauge` | 34 |
 | `New.ThetaLift.Kernels.DefiniteKernelSize` | 25 |
-| `New.ThetaLift.HeckeValues.AlgebraicPartJetBounds` | 23 |
+| `New.ThetaLift.PairLifts.AlgebraicPartJetBounds` | 22 |
 | `New.PoincareMap.AmplitudeBlocks.Moments` | 21 |
-| `New.ThetaLift.TranslationSupport` | 20 |
-| `New.AutomorphicForm.RamifiedSourceForms.Integrality` | 19 |
+| `New.ThetaLift.PairLifts.AlgebraicPartIntegrality` | 20 |
+| `New.ThetaLift.UpperRow.TranslationSupport` | 20 |
+| `New.AutomorphicForm.SourceForms.Integrality` | 19 |
+| `New.PoincareMap.NearIsometry` | 17 |
 

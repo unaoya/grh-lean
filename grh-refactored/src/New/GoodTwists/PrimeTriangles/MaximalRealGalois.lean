@@ -18,12 +18,12 @@ namespace New.Selmer
 
 open NumberField Cohomology IsCMField Function Fintype PadicInt Subgroup Finset DiscreteModule QZ
 
-variable {ℓ : ℕ} [ThePrime ℓ] {E : Type} [Field E] [CMFieldWithRoot5040 E]
+variable {p : ℕ} [ThePrime p] {E : Type} [Field E] [CMFieldWithRoot5040 E]
 
 /-- The datum `x` (a prime of degree one, a place above it and a Frobenius element) is `ν`-split if
-its prime does not lie above `ℓ` and its Frobenius element fixes the `ℓ ^ ν`-th roots of unity. -/
+its prime does not lie above `p` and its Frobenius element fixes the `p ^ ν`-th roots of unity. -/
 def IsNuSplitPlace (ν : ℕ) (x : FrobeniusDatum E) : Prop :=
-  (ℓ : 𝓞 E) ∉ x.place.asIdeal ∧ cyclotomicCharMod Ω (ℓ ^ ν) x.frob = 1
+  (p : 𝓞 E) ∉ x.place.asIdeal ∧ cyclotomicCharMod Ω (p ^ ν) x.frob = 1
 
 /-- The contraction `w.below (maximalRealSubfield E)`, written as an abbreviation to use
 the prime-below API directly. -/
@@ -80,7 +80,7 @@ lemma toGalPlus_mem_inertiaGroup_iff {A : ClosurePlace} {g : Gal(Ω/E)} :
   Iff.rfl
 
 lemma cyclotomicChar_toGalPlus (g : Gal(Ω/E)) :
-    cyclotomicChar Ω ℓ (toGalPlus E g) = cyclotomicChar Ω ℓ g := rfl
+    cyclotomicChar Ω p (toGalPlus E g) = cyclotomicChar Ω p g := rfl
 
 lemma toGalPlus_conjGal (g : Gal(Ω/E)) :
     toGalPlus E (conjGal g) = conjPlus E * toGalPlus E g * conjPlus E := rfl
@@ -220,89 +220,89 @@ lemma ofGalPlus_mem_inertiaAbove {W : Set (FinPlace (maximalRealSubfield E))}
   rw [← h_below] at hv
   exact ⟨w, hv, A, hw, by simpa using toGalPlus_mem_inertiaGroup_iff.1 hgA⟩
 
-variable (ℓ E) in
+variable (p E) in
 /-- The character `cyc⁺` of `G_F`: the cyclotomic character times the quadratic character that
 cuts out `E`. It is `cyc` on `G` and `1` at `c`. -/
-def cyclotomicPlus : Gal(Ω/maximalRealSubfield E) →* ℤ_[ℓ]ˣ :=
-  .mk' (fun g : Gal(Ω/maximalRealSubfield E) ↦ cyclotomicChar Ω ℓ (ofGalPlus g)) fun g h ↦ by
+def cyclotomicPlus : Gal(Ω/maximalRealSubfield E) →* ℤ_[p]ˣ :=
+  .mk' (fun g : Gal(Ω/maximalRealSubfield E) ↦ cyclotomicChar Ω p (ofGalPlus g)) fun g h ↦ by
     rcases ofGalPlus_mul_eq_or g h with h_mul | h_mul <;> simp [h_mul]
 
 lemma cyclotomicPlus_apply (g : Gal(Ω/maximalRealSubfield E)) :
-    cyclotomicPlus ℓ E g = cyclotomicChar Ω ℓ (ofGalPlus g) := rfl
+    cyclotomicPlus p E g = cyclotomicChar Ω p (ofGalPlus g) := rfl
 
-lemma continuous_cyclotomicPlus : Continuous (cyclotomicPlus ℓ E) :=
-  ((continuous_cyclotomicChar ℓ).comp continuous_ofGalPlus).congr fun g ↦
+lemma continuous_cyclotomicPlus : Continuous (cyclotomicPlus p E) :=
+  ((continuous_cyclotomicChar p).comp continuous_ofGalPlus).congr fun g ↦
     (cyclotomicPlus_apply g).symm
 
-/-- The character `cyc⁺` is unramified off `ℓ`: it is `1` on the inertia groups above the primes of
-`F` that do not divide `ℓ`. -/
+/-- The character `cyc⁺` is unramified off `p`: it is `1` on the inertia groups above the primes of
+`F` that do not divide `p`. -/
 lemma cyclotomicPlus_eq_one_of_mem_inertiaAbove {g : Gal(Ω/maximalRealSubfield E)}
-    (hg : g ∈ inertiaAbove (placesDividing (maximalRealSubfield E) ℓ)ᶜ) :
-    cyclotomicPlus ℓ E g = 1 := by
-  have h_mem : ofGalPlus g ∈ inertiaAbove (placesDividing E ℓ)ᶜ := by
+    (hg : g ∈ inertiaAbove (placesDividing (maximalRealSubfield E) p)ᶜ) :
+    cyclotomicPlus p E g = 1 := by
+  have h_mem : ofGalPlus g ∈ inertiaAbove (placesDividing E p)ᶜ := by
     simpa [placesDividing] using ofGalPlus_mem_inertiaAbove hg
   exact (cyclotomicPlus_apply g).trans (cyclotomicChar_eq_one_of_mem_inertiaAbove h_mem)
 
 /-- The character `cyc⁺` of `G_F` is `1` at every complex conjugation. -/
 lemma cyclotomicPlus_eq_one_of_isComplexConj {c : Gal(Ω/maximalRealSubfield E)}
-    (hc : IsComplexConj c) : cyclotomicPlus ℓ E c = 1 := by
+    (hc : IsComplexConj c) : cyclotomicPlus p E c = 1 := by
   rw [cyclotomicPlus_apply, ← cyclotomicChar_toGalPlus,
     toGalPlus_ofGalPlus_of_notMem (notMem_range_toGalPlus hc), map_mul,
-    hc.cyclotomicChar_eq_neg_one ℓ, isComplexConj_conjPlus.cyclotomicChar_eq_neg_one ℓ,
+    hc.cyclotomicChar_eq_neg_one p, isComplexConj_conjPlus.cyclotomicChar_eq_neg_one p,
     neg_mul_neg, one_mul]
 
-variable (ℓ E) in
-/-- The subgroup `G_ν` of the elements of `G` that fix the `ℓ ^ ν`-th roots of unity, as an open
+variable (p E) in
+/-- The subgroup `G_ν` of the elements of `G` that fix the `p ^ ν`-th roots of unity, as an open
 normal subgroup of `G_F`. -/
 def cyclotomicKerPlus (ν : ℕ) : OpenNormalSubgroup Gal(Ω/maximalRealSubfield E) :=
   haveI : (toGalPlus E).range.Normal := normal_of_index_eq_two index_range_toGalPlus
-  .mk ⟨(toGalPlus E).range ⊓ (cyclotomicCharMod Ω (ℓ ^ ν)).ker,
+  .mk ⟨(toGalPlus E).range ⊓ (cyclotomicCharMod Ω (p ^ ν)).ker,
     isOpenEmbedding_toGalPlus.isOpen_range.inter isOpen_ker_cyclotomicCharMod.out⟩
 
 @[simp] lemma toGalPlus_mem_cyclotomicKerPlus_iff {ν : ℕ} {g : Gal(Ω/E)} :
-    toGalPlus E g ∈ cyclotomicKerPlus ℓ E ν ↔ cyclotomicCharMod Ω (ℓ ^ ν) g = 1 :=
+    toGalPlus E g ∈ cyclotomicKerPlus p E ν ↔ cyclotomicCharMod Ω (p ^ ν) g = 1 :=
   and_iff_right ⟨g, rfl⟩
 
-variable (ℓ E) in
-/-- The character `cyc⁺` of `G_F` modulo `ℓ ^ ν`. -/
-def cyclotomicPlusMod (ν : ℕ) : Gal(Ω/maximalRealSubfield E) →* (ZMod (ℓ ^ ν))ˣ :=
-  (Units.map (toZModPow ν).toMonoidHom).comp (cyclotomicPlus ℓ E)
+variable (p E) in
+/-- The character `cyc⁺` of `G_F` modulo `p ^ ν`. -/
+def cyclotomicPlusMod (ν : ℕ) : Gal(Ω/maximalRealSubfield E) →* (ZMod (p ^ ν))ˣ :=
+  (Units.map (toZModPow ν).toMonoidHom).comp (cyclotomicPlus p E)
 
-/-- Evaluating the character modulo `ℓ ^ ν` reduces the value of `cyc⁺`. -/
+/-- Evaluating the character modulo `p ^ ν` reduces the value of `cyc⁺`. -/
 lemma cyclotomicPlusMod_apply (ν : ℕ) (g : Gal(Ω/maximalRealSubfield E)) :
-    cyclotomicPlusMod ℓ E ν g = cyclotomicCharMod Ω (ℓ ^ ν) (ofGalPlus g) := by
+    cyclotomicPlusMod p E ν g = cyclotomicCharMod Ω (p ^ ν) (ofGalPlus g) := by
   simp [cyclotomicPlusMod, cyclotomicCharMod_prime_pow_eq, cyclotomicPlus_apply]
 
 lemma cyclotomicKerPlus_le_ker (ν : ℕ) :
-    (cyclotomicKerPlus ℓ E ν).toSubgroup ≤ (cyclotomicPlusMod ℓ E ν).ker := by
+    (cyclotomicKerPlus p E ν).toSubgroup ≤ (cyclotomicPlusMod p E ν).ker := by
   intro g hg
   obtain ⟨s, rfl⟩ := (mem_inf.1 hg).left
   simpa [cyclotomicPlusMod_apply] using toGalPlus_mem_cyclotomicKerPlus_iff.1 hg
 
 lemma isOpen_ker_cyclotomicPlusMod (ν : ℕ) :
-    IsOpen ((cyclotomicPlusMod ℓ E ν).ker : Set Gal(Ω/maximalRealSubfield E)) :=
-  isOpen_mono (cyclotomicKerPlus_le_ker ν) (cyclotomicKerPlus ℓ E ν).isOpen
+    IsOpen ((cyclotomicPlusMod p E ν).ker : Set Gal(Ω/maximalRealSubfield E)) :=
+  isOpen_mono (cyclotomicKerPlus_le_ker ν) (cyclotomicKerPlus p E ν).isOpen
 
-variable (ℓ E) in
-/-- The module `ℤ/ℓ^ν` with `G_F` acting by `(cyc⁺) ^ (-e)`. The abbreviation exposes the
+variable (p E) in
+/-- The module `ℤ/p^ν` with `G_F` acting by `(cyc⁺) ^ (-e)`. The abbreviation exposes the
 residue ring as the underlying type, so the usual ring operations can be used on the values. -/
-abbrev tateTwistPlus (ν e : ℕ) : DiscreteModule (ZMod (ℓ ^ ν)) Gal(Ω/maximalRealSubfield E) :=
-  .of (charRep (ZMod (ℓ ^ ν)) (cyclotomicPlusMod ℓ E ν ^ e)⁻¹)
+abbrev tateTwistPlus (ν e : ℕ) : DiscreteModule (ZMod (p ^ ν)) Gal(Ω/maximalRealSubfield E) :=
+  .of (charRep (ZMod (p ^ ν)) (cyclotomicPlusMod p E ν ^ e)⁻¹)
     (((Continuous.of_isOpen_ker _ (isOpen_ker_cyclotomicPlusMod ν)).pow e).inv.fst'.smul
       continuous_snd)
 
 /-- The action on a residue is multiplication by the inverse of `cyc⁺(g) ^ e`. -/
-lemma tateTwistPlus_ρ (ν e : ℕ) (g : Gal(Ω/maximalRealSubfield E)) (a : ZMod (ℓ ^ ν)) :
-    (tateTwistPlus ℓ E ν e).ρ g a = ((cyclotomicPlusMod ℓ E ν g ^ e)⁻¹).val * a := rfl
+lemma tateTwistPlus_ρ (ν e : ℕ) (g : Gal(Ω/maximalRealSubfield E)) (a : ZMod (p ^ ν)) :
+    (tateTwistPlus p E ν e).ρ g a = ((cyclotomicPlusMod p E ν g ^ e)⁻¹).val * a := rfl
 
-/-- An element of the kernel of `cyc⁺` modulo `ℓ ^ ν` acts trivially on `ℤ/ℓ^ν` twisted by
+/-- An element of the kernel of `cyc⁺` modulo `p ^ ν` acts trivially on `ℤ/p^ν` twisted by
 `(cyc⁺) ^ (-e)`. -/
 lemma tateTwistPlus_ρ_eq_one {ν : ℕ} (e : ℕ) {g : Gal(Ω/maximalRealSubfield E)}
-    (hg : cyclotomicPlusMod ℓ E ν g = 1) : (tateTwistPlus ℓ E ν e).ρ g = 1 :=
+    (hg : cyclotomicPlusMod p E ν g = 1) : (tateTwistPlus p E ν e).ρ g = 1 :=
   LinearMap.ext fun a ↦ (tateTwistPlus_ρ ν e g a).trans (by simp [hg])
 
 lemma cyclotomicPlusMod_eq_one (ν : ℕ) {g : Gal(Ω/maximalRealSubfield E)}
-    (hg : cyclotomicPlus ℓ E g = 1) : cyclotomicPlusMod ℓ E ν g = 1 := by
+    (hg : cyclotomicPlus p E g = 1) : cyclotomicPlusMod p E ν g = 1 := by
   simp [cyclotomicPlusMod, hg]
 
 end New.Selmer

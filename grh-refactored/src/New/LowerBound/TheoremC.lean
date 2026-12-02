@@ -5,14 +5,14 @@ public import New.LowerBound.ChainDeterminantHeight
 public import New.LowerBound.RegularFamily
 public import New.LowerBound.AuxiliaryForms.SpanningForms
 public import New.LowerBound.LiftDeterminantHeight
-public import New.ThetaLift.TargetLattice
+public import New.ThetaLift.LowerRow.TargetLattice
 public import New.LowerBound.ChainDeterminants.TargetLatticeVolume
 public import New.LowerBound.ChainDeterminants.RallisProductDeterminant
-public import New.ThetaLift.Chain.RowChainLift
-public import New.Heights.TwistedLattice
-public import New.ThetaLift.GoodProjectionLifts
+public import New.ThetaLift.LowerRow.RowChainLift
+public import New.ProductFormula.ProductFormula
+public import New.ThetaLift.LowerRow.GoodProjectionLifts
 public import New.AutomorphicForm.FormSpaces.GoodProjection
-public import New.ThetaLift.RowChain
+public import New.ThetaLift.LowerRow.RowChain
 public import New.NumberTheory.Size.PrimeSumRemainder
 
 /-!
@@ -35,7 +35,7 @@ Notions from other files:
   the same determinant for the `j`-th single lift.
 * `HeightLe c y`: the family `y` of complex numbers, one for each pair `ι` of a prime `p` and an
   isomorphism `ℂ ≃ ℚ̄_p` (`PrimePadicIso`), has height at most `c`.
-* `D.HasSmallRatios θ`: the `m`-fold twists `ξ_ι = θ ι` have `Nm Q(ξ_ι)` prime to the prime of `ι`
+* `D.HasCoprimeModuliAndInverseRatioBounds θ`: the `m`-fold twists `ξ_ι = θ ι` have `Nm Q(ξ_ι)` prime to the prime of `ι`
   and inverse ratios of Hecke values of height at most `x₁`.
 -/
 
@@ -90,7 +90,7 @@ theorem integral_forms_long_of_signedIndexAtLe {n : ℕ} {y : Fin n → D.Target
       D.mainAmount))
       fun ι : PrimePadicIso ↦ D.targetLattice.volume 1 / D.targetLattice.volume (θ ι) := by
     simp only [volume_targetLattice]
-    exact heightLe_chainDeterminant_one_div hθ.toHasSmallRatios fun j hj ↦
+    exact heightLe_chainDeterminant_one_div hθ.toHasCoprimeModuliAndInverseRatioBounds fun j hj ↦
       heightLe_liftDeterminant_ratio hθ ⟨j, mem_Icc.1 hj⟩
   have h_nonneg : 0 ≤ c + 2 * δ + n' * (D.auxiliaryFormLogNormSqBound + D.auxiliaryScalarInverseNormSqHeightBound) +
       D.targetDim * (D.m * D.liftDeterminantRatioLogError + D.chainDeterminantRatioScalarLogBound -

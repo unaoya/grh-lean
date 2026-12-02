@@ -720,8 +720,9 @@ omit [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] in
 lemma hasCellRank_cellRank_of_mem {γ : S.G E} (hγ : γ ∈ S.remainingTerms) :
     S.HasCellRank (S.cellRank γ) γ := by
   obtain h_disc | ⟨h_agree, h_disc, -⟩ := mem_remainingTerms_iff.1 hγ
-  · exact (hasCellRank_last h_disc).hasCellRank_cellRank
-  · exact (h_agree.firstNormOnePairIndex_spec h_disc).hasCellRank_cellRank
+  · rw [cellRank_eq_last h_disc]
+    exact hasCellRank_last h_disc
+  · exact (h_agree.hasCellRank_sub_finrank h_disc).hasCellRank_cellRank
 
 /-- **Size.** Let `S` be admissible filling data of shape `𝔰` over a CM field `E` with a primitive
 root of unity of order 5040. The set `Γ* = S.remainingTerms` consists of the rational `γ` with
@@ -745,14 +746,7 @@ theorem enorm_amplitudeSum_le_tsum_termSize (hT : S.IsStable T) (h_sub : T ⊆ S
   let part : Set (S.G E) := T ∩ S.cellRank ⁻¹' {j}
   have h_stable : S.IsStable part := by
     intro u hu u' hu' γ
-    have h_iff (i : Fin (𝔰.ϱ + 2)) : S.HasCellRank i (u⁻¹ * γ * u') ↔ S.HasCellRank i γ :=
-      S.isStable_hasCellRank i u hu u' hu' γ
-    have cellRank_eq : S.cellRank (u⁻¹ * γ * u') = S.cellRank γ := by
-      classical
-      apply congrArg (fun ranks : Finset (Fin (𝔰.ϱ + 2)) ↦ if h : ranks.Nonempty then ranks.min' h else 0)
-      ext i
-      simp [h_iff]
-    simp [part, cellRank_eq, hT u hu u' hu' γ]
+    simp [part, cellRank_besselU_mul hu hu', hT u hu u' hu' γ]
   have h_cell : ∀ γ ∈ part, S.HasCellRank j γ := by
     rintro γ ⟨hγT, rfl : S.cellRank γ = j⟩
     exact hasCellRank_cellRank_of_mem (h_sub hγT)

@@ -1,7 +1,7 @@
 module
 
-public import New.AutomorphicForm.RamifiedSourceForms.Integrality
-public import New.AutomorphicForm.RamifiedShortSpanning
+public import New.AutomorphicForm.SourceForms.Integrality
+public import New.AutomorphicForm.SourceForms.RamifiedShortSpanning
 public import New.UpperBound.ProjectedPoincareNorm
 
 /-!

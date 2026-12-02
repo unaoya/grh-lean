@@ -718,12 +718,12 @@ lemma IsWittBump.isPeriodIdentity {t' : b → ℤˣ} {gramInverse : Matrix b b �
       ⟨wittFrameCoefficient gramInverse k (x₁ w), (hW.wittFrameCoefficient_spec hσ w).imp_right (·.trans (gram₁ w))⟩
     exact ⟨unitaryFrameFirst h (k ∘ y) hframe, unitaryFrameComplement h (k ∘ y) hframe,
       fun _ ↦ unitaryFrameBlocks_recover_frame_and_composite h (k ∘ y) hframe⟩
-  refine ⟨((u, 1), q⁻¹, 1), fun B β f x g y' ↦ ?_⟩
+  refine ⟨(u, q⁻¹), fun B β f x g y' ↦ ?_⟩
   -- The slice of `Φ` is read at `A = h⁻¹ x₀ u⁻¹ B`, which spans the same space as `x₁ = h⁻¹ x₀`.
   let C (w : InfinitePlace E) : GL b ℂ := (u⁻¹ w).val * B.map (evalInf w)
   have C_val (w : InfinitePlace E) :
       (C w).val = (↑(u⁻¹ w) : Matrix b b ℂ) * atRealPlace B.val w := rfl
-  let p : GInf E (t' ⊕ᵥ s) := (G.sum ((u, 1), q⁻¹, 1)).1 * h
+  let p : GInf E (t' ⊕ᵥ s) := (fun w ↦ U.sum (signMatrix_sum t' s) (u w, q⁻¹ w)) * h
   have re_A : atRealPlace (G.adeleMatrix (p, 1)⁻¹ * fromRows (m₂ := n) B.val 0) =
       fun w ↦ x₁ w * (C w).val := funext (atRealPlace_inv_sum_mul_fromRows u q⁻¹ h B.val)
   -- The group elements cancel, the moved frame is `(B, 0)`, and the period splits off `v₁`.

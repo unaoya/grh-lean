@@ -9,7 +9,7 @@ public import New.ThetaFunction.SpaceTheta.ResolutionProducts -- shake: keep
 /-!
 # Crystalline relations and local embeddings
 
-For an embedding `e : E → ℚ̄_ℓ` and `g : New.Gp ℓ`,
+For an embedding `e : E → ℚ̄_p` and `g : New.Gp p`,
 `New.Selmer.complexEmbeddingOf e g = ι⁻¹ ∘ g⁻¹ ∘ e`. The sign `New.Selmer.cmSign σ`
 records whether the CM type chooses the embedding `σ`.
 
@@ -24,16 +24,16 @@ records whether the CM type chooses the embedding `σ`.
 * `New.Selmer.SummandCoordIndex`, `New.Selmer.summandRep`: the summands of a lift, namely the main
   summand and `t` powers of the inverse cyclotomic character (`New.Selmer.tateTwist`).
 * `New.Selmer.crysCocyclesAt`, `New.Selmer.crysRelations`: the crystalline cocycles at `v`, and the
-  union over the places `v` above `ℓ` of the linear relations that hold on them, read as relations
+  union over the places `v` above `p` of the linear relations that hold on them, read as relations
   on functions on the global Galois group.
 * `New.Selmer.crystallineColength`: the length by which cocycles in `New.Selmer.ribetCocycles`, with
-  values in `(O/ℓ^M O)^n`, can miss these relations.
+  values in `(O/p^M O)^n`, can miss these relations.
 
 Notions from other files:
 * `New.Gp`: The absolute Galois group G_p = Gal(Q̄_p over Q_p).
 * `New.Period.crysCocycles`: Z_f(T), the module of maps c: Γ → T such that some y in B⊗T, B = B_max,
   has 1⊗c(g) = gy − y for all g.
-* `New.CoeffRing`: Rings of integers of finite Galois extensions of `ℚ_ℓ` inside `ℚ̄_ℓ`.
+* `New.CoeffRing`: Rings of integers of finite Galois extensions of `ℚ_p` inside `ℚ̄_p`.
 
 ## Relation to the literature
 
@@ -54,8 +54,8 @@ def cmSign [c : PlaceEmbedding E] (σ : E →+* ℂ) : ℤˣ :=
   if σ = c.Φ (NumberField.InfinitePlace.mk σ) then 1 else -1
 
 variable {E : Type*} [Field E] in
-/-- The complex embedding ι⁻¹ ∘ g⁻¹ ∘ e of E, for e: E → ℚ̄_ℓ and g in G_ℓ. -/
-def complexEmbeddingOf {ℓ : ℕ} [Fact ℓ.Prime] [PadicIso ℓ] (e : E →+* PadicAlgCl ℓ) (g : Gp ℓ) :
+/-- The complex embedding ι⁻¹ ∘ g⁻¹ ∘ e of E, for e: E → ℚ̄_p and g in G_p. -/
+def complexEmbeddingOf {p : ℕ} [Fact p.Prime] [PadicIso p] (e : E →+* PadicAlgCl p) (g : Gp p) :
     E →+* ℂ :=
   ιℓ.symm.toRingHom.comp (g⁻¹.toRingHom.comp (α := E) e)
 
@@ -197,23 +197,23 @@ instance {r : Type} [inst : DecidableEq r] {t : ℕ} :
   | none => inst
   | .some _ => instDecidableEqPUnit
 
-variable {d : Type} [Fintype d] [DecidableEq d] {t ℓ : ℕ} [ThePrime ℓ] {E : Type} [Field E]
-  [EmbeddedNumberField E] {O : CoeffRing ℓ} (T : Gal(Ω/E) →* Matrix d d O)
+variable {d : Type} [Fintype d] [DecidableEq d] {t p : ℕ} [ThePrime p] {E : Type} [Field E]
+  [EmbeddedNumberField E] {O : CoeffRing p} (T : Gal(Ω/E) →* Matrix d d O)
 
 /-- The summands of a lift: `T` on the main summand, and on the summand of `e : Fin t` the Tate
 twist `O(-e)`, the `e`-th power of the inverse cyclotomic character. -/
 def summandRep : ∀ i : Option (Fin t), Gal(Ω/E) →* Matrix (SummandCoordIndex d i)
   (SummandCoordIndex d i) O
   | none => T
-  | Option.some e => tateTwist ℓ E O e
+  | Option.some e => tateTwist p E O e
 
 end CocyclesAndSummands
 
 /-!
-## Crystalline conditions above ℓ as relations on cocycles, and crystalline colength
+## Crystalline conditions above p as relations on cocycles, and crystalline colength
 
 * `New.Selmer.localChart`: a chosen identification of the decomposition group at `v` with a subgroup
-  of `Gal(ℚ̄_ℓ / ℚ_ℓ)`.
+  of `Gal(ℚ̄_p / ℚ_p)`.
 
 A relation is a finitely supported matrix-valued `f`, and `c` obeys it if `∑ γ, f γ • c γ = 0`.
 `New.relationsOn Z` is the set of relations that hold on `Z`, `New.obeying R B` the module of
@@ -223,14 +223,14 @@ functions with values in `Bⁿ` that obey the relations `R`, and `New.relLength 
 
 section CrystallineConditions
 
-variable (ℓ : ℕ) [ThePrime ℓ] {n : Type*} [Fintype n] [DecidableEq n]
-  (E : Type) [Field E] [CMFieldWithRoot5040 E] (v : placesDividing E ℓ) {O : CoeffRing ℓ}
+variable (p : ℕ) [ThePrime p] {n : Type*} [Fintype n] [DecidableEq n]
+  (E : Type) [Field E] [CMFieldWithRoot5040 E] (v : placesDividing E p) {O : CoeffRing p}
 
-/-- A chosen embedding Ω → ℚ̄_ℓ that induces the chosen place of Ω above v, together with the
-homomorphism to Gal(ℚ̄_ℓ over ℚ_ℓ) from the decomposition group of that place that goes with it in
+/-- A chosen embedding Ω → ℚ̄_p that induces the chosen place of Ω above v, together with the
+homomorphism to Gal(ℚ̄_p over ℚ_p) from the decomposition group of that place that goes with it in
 the sense of `New.GaloisRep.InducesPlace`. -/
-instance localChart : GaloisRep.PadicPlaceEmbedding E (placeOver v.1) ℓ :=
-  -- An embedding of `Ω` into `PadicAlgCl ℓ` induces the place, which lies above `ℓ`; it gives the
+instance localChart : GaloisRep.PadicPlaceEmbedding E (placeOver v.1) p :=
+  -- An embedding of `Ω` into `PadicAlgCl p` induces the place, which lies above `p`; it gives the
   -- open embedding of the decomposition group. Both chosen maps are read off the type of `loc`.
   have loc :=
     (exists_inducesPlace E _
@@ -238,13 +238,13 @@ instance localChart : GaloisRep.PadicPlaceEmbedding E (placeOver v.1) ℓ :=
         (v.1.isPlaceOver_placeOver.valuation_natCast_lt_one_iff.2 v.2)).choose_spec).choose_spec
   { isOpen_range := ⟨loc.2.1.2⟩, inducesPlace := loc, .. }
 
-variable {ℓ E} (u : Gal(Ω/E) →* Matrix n n O)
+variable {p E} (u : Gal(Ω/E) →* Matrix n n O)
 
-/-- For g in Gal(ℚ̄_ℓ over ℚ_ℓ), the embedding of the coefficient ring O in ℂ_ℓ sending x to
+/-- For g in Gal(ℚ̄_p over ℚ_p), the embedding of the coefficient ring O in ℂ_p sending x to
 g(x). -/
-def coefficientEmbedding (O : CoeffRing ℓ) (g : Gp ℓ) : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ] :=
-  IsScalarTower.toAlgHom ℤ_[ℓ] (PadicAlgCl ℓ) ℂ_[ℓ]
-    |>.comp (g.toAlgHom.restrictScalars ℤ_[ℓ])
+def coefficientEmbedding (O : CoeffRing p) (g : Gp p) : O →ₐ[ℤ_[p]] ℂ_[p] :=
+  IsScalarTower.toAlgHom ℤ_[p] (PadicAlgCl p) ℂ_[p]
+    |>.comp (g.toAlgHom.restrictScalars ℤ_[p])
     |>.comp O.val.val
 
 /-- The O-module Z_f at v: crystalline cocycles (`New.Period.crysCocycles`) of the decomposition
@@ -254,29 +254,29 @@ def crysCocyclesAt : Submodule O (decompGroup Gal(Ω/E) (placeOver v.val) → n 
     (actionRep O (n → ↑O) (u.comp (decompGroup Gal(Ω/E) (placeOver v.val)).subtype))
 
 /-- The linear relations that hold on the crystalline cocycles `New.Selmer.crysCocyclesAt v u` for
-some v above ℓ, extended by zero from the decomposition group to relations on functions on
+some v above p, extended by zero from the decomposition group to relations on functions on
 Gal(Ω/E). -/
 def crysRelations : Set (Gal(Ω/E) →₀ Matrix n n O) :=
-  ⋃ v : placesDividing E ℓ, Finsupp.mapDomain Subtype.val '' relationsOn (crysCocyclesAt v u)
+  ⋃ v : placesDividing E p, Finsupp.mapDomain Subtype.val '' relationsOn (crysCocyclesAt v u)
 
-/-- The crystalline colength of the summand `u` modulo `ℓ ^ M`, with respect to a family `w` of
+/-- The crystalline colength of the summand `u` modulo `p ^ M`, with respect to a family `w` of
 matrix representations of Gal(Ω/E): the length of the module of cocycles for `u` with values in
-`(O/ℓ^M)^n` that obey every linear relation among the `(w x g - 1)_x` (`New.Selmer.ribetCocycles`),
+`(O/p^M)^n` that obey every linear relation among the `(w x g - 1)_x` (`New.Selmer.ribetCocycles`),
 modulo those that also obey the relations `New.Selmer.crysRelations u` of the crystalline cocycles
-above `ℓ`. -/
+above `p`. -/
 abbrev crystallineColength {X σ : Type*} [Fintype σ] [DecidableEq σ]
     (w : X → Gal(Ω/E) →* Matrix σ σ O) (M : ℕ) : ℕ∞ :=
-  relLength (ribetCocycles w u (ℓ ^ M)) (obeying (crysRelations u) (QuotSpan ((ℓ : ↑O) ^ M)))
+  relLength (ribetCocycles w u (p ^ M)) (obeying (crysRelations u) (QuotSpan ((p : ↑O) ^ M)))
 
 /-- Let `E` be a CM field in the algebraic closure `Ω` of `ℚ` with a primitive `5040`-th root of
-unity, `O` the ring of integers of a finite Galois extension of `ℚ_ℓ` in `ℚ̄_ℓ`, and `u` a matrix
+unity, `O` the ring of integers of a finite Galois extension of `ℚ_p` in `ℚ̄_p`, and `u` a matrix
 representation of `Gal(Ω/E)` over `O`. A function `c : Gal(Ω/E) → (O/a)^n` obeys the relations
-`New.Selmer.crysRelations u` if and only if, for every place `v` of `E` above `ℓ`, its restriction
+`New.Selmer.crysRelations u` if and only if, for every place `v` of `E` above `p`, its restriction
 to the decomposition group of the chosen place over `v` obeys every linear relation
 (`New.relationsOn`) that holds on the crystalline cocycles `New.Selmer.crysCocyclesAt v u`. -/
 lemma obeying_crysRelations (u : Gal(Ω/E) →* Matrix n n O) {a : ↑O} :
     obeying (crysRelations u) (QuotSpan a) =
-      ⨅ v : placesDividing E ℓ, (obeying (relationsOn (crysCocyclesAt v u)) (QuotSpan a)).comap
+      ⨅ v : placesDividing E p, (obeying (relationsOn (crysCocyclesAt v u)) (QuotSpan a)).comap
         (LinearMap.funLeft O (n → QuotSpan a) (↑)) := by
   ext c
   -- A relation pushed forward by `Finsupp.mapDomain` is evaluated on the restriction of `c`.
@@ -285,7 +285,7 @@ lemma obeying_crysRelations (u : Gal(Ω/E) →* Matrix n n O) {a : ↑O} :
 end CrystallineConditions
 
 /-!
-## Embeddings at a place above ℓ, local degree and Tate twists
+## Embeddings at a place above p, local degree and Tate twists
 
 `New.Selmer.IsCompletionGroup e j` says that `j` is an open embedding onto the elements that fix
 `e E`.
@@ -295,78 +295,78 @@ section LocalEmbeddings
 
 open Period IsAlgClosed GaloisRep Set Algebra.IsAlgebraic Setoid QuotientGroup
 
-variable {ℓ : ℕ} [ThePrime ℓ] {E Γ : Type _} [Field E] [Group Γ] [TopologicalSpace Γ]
-  {e : E →+* PadicAlgCl ℓ} {j : Γ →* Gp ℓ}
+variable {p : ℕ} [ThePrime p] {E Γ : Type _} [Field E] [Group Γ] [TopologicalSpace Γ]
+  {e : E →+* PadicAlgCl p} {j : Γ →* Gp p}
 
-/-- Every `ℤ_ℓ`-algebra map `O → ℂ_ℓ` is the restriction of an element of `Gp ℓ`, the Galois
-group of `ℚ̄_ℓ` over `ℚ_ℓ`: it equals `coefficientEmbedding O g` for some `g`. -/
-lemma coefficientEmbedding_surjective {O : CoeffRing ℓ} : (coefficientEmbedding O).Surjective := by
+/-- Every `ℤ_p`-algebra map `O → ℂ_p` is the restriction of an element of `Gp p`, the Galois
+group of `ℚ̄_p` over `ℚ_p`: it equals `coefficientEmbedding O g` for some `g`. -/
+lemma coefficientEmbedding_surjective {O : CoeffRing p} : (coefficientEmbedding O).Surjective := by
   intro γ
-  -- Extend `γ` to an embedding `φ` of the algebraic extension `PadicAlgCl ℓ` of `O` in the
-  -- algebraically closed field `ℂ_[ℓ]`; every such embedding comes from an element of `Gp ℓ`.
-  let : Algebra O ℂ_[ℓ] := γ.toAlgebra
-  have : Algebra.IsAlgebraic O (PadicAlgCl ℓ) := (isAlgebraic_iff_top ℤ_[ℓ] O).1 inferInstance
-  have : Module.IsTorsionFree O ℂ_[ℓ] := (faithfulSMul_tower_top ℤ_[ℓ] O ℂ_[ℓ]).to_isTorsionFree
-  let φ : PadicAlgCl ℓ →ₐ[O] ℂ_[ℓ] := IsAlgClosed.lift
-  obtain ⟨g, hg⟩ := exists_gp_eq_algHom (φ.restrictScalars ℤ_[ℓ])
+  -- Extend `γ` to an embedding `φ` of the algebraic extension `PadicAlgCl p` of `O` in the
+  -- algebraically closed field `ℂ_[p]`; every such embedding comes from an element of `Gp p`.
+  let : Algebra O ℂ_[p] := γ.toAlgebra
+  have : Algebra.IsAlgebraic O (PadicAlgCl p) := (isAlgebraic_iff_top ℤ_[p] O).1 inferInstance
+  have : Module.IsTorsionFree O ℂ_[p] := (faithfulSMul_tower_top ℤ_[p] O ℂ_[p]).to_isTorsionFree
+  let φ : PadicAlgCl p →ₐ[O] ℂ_[p] := IsAlgClosed.lift
+  obtain ⟨g, hg⟩ := exists_gp_eq_algHom (φ.restrictScalars ℤ_[p])
   refine ⟨g, AlgHom.ext fun x ↦ ?_⟩
   calc coefficientEmbedding O g x = φ x := (hg x).symm
     _ = γ x := φ.commutes x
 
-/-- Let `emb` be an embedding `Ω → ℚ̄_ℓ` that induces the place `A` of `Ω`, with its map
-`emb.toGp` from the decomposition group of `A` to `Gp ℓ = Gal(ℚ̄_ℓ/ℚ_ℓ)`. An element `g` of this
-group acts on `O` through the Tate twist `tateTwist ℓ E O c`, the `c`-th power of the inverse
+/-- Let `emb` be an embedding `Ω → ℚ̄_p` that induces the place `A` of `Ω`, with its map
+`emb.toGp` from the decomposition group of `A` to `Gp p = Gal(ℚ̄_p/ℚ_p)`. An element `g` of this
+group acts on `O` through the Tate twist `tateTwist p E O c`, the `c`-th power of the inverse
 cyclotomic character, as the power `-c` of the local cyclotomic character at `emb.toGp g`. -/
-lemma tateTwist_smul [CMFieldWithRoot5040 E] {O : CoeffRing ℓ} {A : ClosurePlace}
-    {emb : PadicPlaceEmbedding E A ℓ} (c : ℕ) (g : decompGroup Gal(Ω/E) A) (x : Unit → ↑O) :
-    tateTwist ℓ E O c g.val • x = cyclotomicGp (emb.toGp g) ^ (-c : ℤ) • x := by
+lemma tateTwist_smul [CMFieldWithRoot5040 E] {O : CoeffRing p} {A : ClosurePlace}
+    {emb : PadicPlaceEmbedding E A p} (c : ℕ) (g : decompGroup Gal(Ω/E) A) (x : Unit → ↑O) :
+    tateTwist p E O c g.val • x = cyclotomicGp (emb.toGp g) ^ (-c : ℤ) • x := by
   simp [funext_iff, emb.cyclotomicGp_eq_cyclotomicChar, tateTwist, cyclotomicInv, Units.smul_def,
     Algebra.smul_def]
 
-variable [PadicIso ℓ]
+variable [PadicIso p]
 
-/-- Let `j : Γ → Gp ℓ` be an open embedding whose image is the group of elements that fix `e E`
+/-- Let `j : Γ → Gp p` be an open embedding whose image is the group of elements that fix `e E`
 pointwise (`IsCompletionGroup e j`). Then `g` and `g'` give the same complex embedding
 `ι⁻¹ ∘ g⁻¹ ∘ e` if and only if `g * g'⁻¹` is in the image of `j`. -/
-lemma IsCompletionGroup.complexEmbeddingOf_eq_iff (hj : IsCompletionGroup e j) {g g' : Gp ℓ} :
+lemma IsCompletionGroup.complexEmbeddingOf_eq_iff (hj : IsCompletionGroup e j) {g g' : Gp p} :
     complexEmbeddingOf e g = complexEmbeddingOf e g' ↔ g * g'⁻¹ ∈ j.range := by
-  have h_range : ∀ g : Gp ℓ, g ∈ j.range ↔ ∀ x : E, g (e x) = e x := hj.2
+  have h_range : ∀ g : Gp p, g ∈ j.range ↔ ∀ x : E, g (e x) = e x := hj.2
   -- the left side says that `g⁻¹` and `g'⁻¹` agree on `e E`, the right that `g * g'⁻¹` fixes it
   simp [complexEmbeddingOf, g.symm_apply_eq, eq_comm, RingHom.ext_iff, h_range]
 
-/-- Let `j : Γ → Gp ℓ` be an open embedding whose image is the group of elements that fix `e E`
+/-- Let `j : Γ → Gp p` be an open embedding whose image is the group of elements that fix `e E`
 pointwise. The index of this image is the number of distinct complex embeddings
-`complexEmbeddingOf e g = ι⁻¹ ∘ g⁻¹ ∘ e`, for `g` in `Gp ℓ`. -/
+`complexEmbeddingOf e g = ι⁻¹ ∘ g⁻¹ ∘ e`, for `g` in `Gp p`. -/
 lemma IsCompletionGroup.index_eq_card_range (hj : IsCompletionGroup e j) :
     j.range.index = Nat.card (range (complexEmbeddingOf e)) := by
   -- Two elements give the same embedding iff their inverses lie in one coset of `j.range`.
-  have h_left (g g' : Gp ℓ) : leftRel j.range g g' ↔ ker (complexEmbeddingOf e) g⁻¹ g'⁻¹ := by
+  have h_left (g g' : Gp p) : leftRel j.range g g' ↔ ker (complexEmbeddingOf e) g⁻¹ g'⁻¹ := by
     simp [hj.complexEmbeddingOf_eq_iff, leftRel_eq]
   exact Nat.card_congr
-    ((Quotient.congr (Equiv.inv (Gp ℓ)) h_left).trans
+    ((Quotient.congr (Equiv.inv (Gp p)) h_left).trans
       (quotientKerEquivRange (complexEmbeddingOf e)))
 
 /-- Let `E` be a CM field in the algebraic closure `Ω` of `ℚ` with a primitive `5040`-th root of
-unity, and `ι : ℂ ≃ ℚ̄_ℓ` the isomorphism fixed by `PadicIso ℓ`. Let `v` and `w` be places of `E`
-above the prime `ℓ`, and `e_v`, `e_w` the restrictions to `E` of the embeddings `Ω → ℚ̄_ℓ` of their
+unity, and `ι : ℂ ≃ ℚ̄_p` the isomorphism fixed by `PadicIso p`. Let `v` and `w` be places of `E`
+above the prime `p`, and `e_v`, `e_w` the restrictions to `E` of the embeddings `Ω → ℚ̄_p` of their
 charts `localChart`. If `ι⁻¹ ∘ g⁻¹ ∘ e_v = ι⁻¹ ∘ g'⁻¹ ∘ e_w` for some `g` and `g'` in
-`Gp ℓ = Gal(ℚ̄_ℓ/ℚ_ℓ)`, then `v = w`: a complex embedding determines its place above `ℓ`. -/
-lemma eq_of_complexEmbeddingOf_localChart_eq [CMFieldWithRoot5040 E] {v w : placesDividing E ℓ}
-    {g g' : Gp ℓ}
-    (h_eq : complexEmbeddingOf ((localChart ℓ E v).e.comp (algebraMap E Ω)) g =
-      complexEmbeddingOf ((localChart ℓ E w).e.comp (algebraMap E Ω)) g') :
+`Gp p = Gal(ℚ̄_p/ℚ_p)`, then `v = w`: a complex embedding determines its place above `p`. -/
+lemma eq_of_complexEmbeddingOf_localChart_eq [CMFieldWithRoot5040 E] {v w : placesDividing E p}
+    {g g' : Gp p}
+    (h_eq : complexEmbeddingOf ((localChart p E v).e.comp (algebraMap E Ω)) g =
+      complexEmbeddingOf ((localChart p E w).e.comp (algebraMap E Ω)) g') :
     v = w := by
   -- the valuation ring that the chart at a place pulls back lies over that place
-  have h_over (v : placesDividing E ℓ) :
-      IsPlaceOver ((intQpBar ℓ).comap (localChart ℓ E v).e) v.1 := by
-    obtain ⟨⟨h_comap : (intQpBar ℓ).comap (localChart ℓ E v).e = placeOver v.1, -⟩, -⟩ :=
-      (localChart ℓ E v).inducesPlace
+  have h_over (v : placesDividing E p) :
+      IsPlaceOver ((intQpBar p).comap (localChart p E v).e) v.1 := by
+    obtain ⟨⟨h_comap : (intQpBar p).comap (localChart p E v).e = placeOver v.1, -⟩, -⟩ :=
+      (localChart p E v).inducesPlace
     simpa only [h_comap] using FinPlace.isPlaceOver_placeOver v.1
   ext x
-  -- `x` lies in the place exactly when its image has norm `< 1`, and `Gp ℓ` acts by isometries.
+  -- `x` lies in the place exactly when its image has norm `< 1`, and `Gp p` acts by isometries.
   have h_norm :
-      ‖(ιℓ (complexEmbeddingOf ((localChart ℓ E v).e.comp (algebraMap E Ω)) g x) : ℂ_[ℓ])‖ < 1 ↔
-      ‖(ιℓ (complexEmbeddingOf ((localChart ℓ E w).e.comp (algebraMap E Ω)) g' x) : ℂ_[ℓ])‖ <
+      ‖(ιℓ (complexEmbeddingOf ((localChart p E v).e.comp (algebraMap E Ω)) g x) : ℂ_[p])‖ < 1 ↔
+      ‖(ιℓ (complexEmbeddingOf ((localChart p E w).e.comp (algebraMap E Ω)) g' x) : ℂ_[p])‖ <
         1 := by
     rw [h_eq]
   simpa [← h_over v x, ← h_over w x, comap_apply_lt_one_iff, complexEmbeddingOf, ← smul_coe_Cp]
@@ -374,22 +374,22 @@ lemma eq_of_complexEmbeddingOf_localChart_eq [CMFieldWithRoot5040 E] {v w : plac
 
 open scoped Classical in
 /-- Let `E` be a CM field in the algebraic closure `Ω` of `ℚ` with a primitive `5040`-th root of
-unity, and `ι : ℂ ≃ ℚ̄_ℓ` the isomorphism fixed by `PadicIso ℓ`. For each place `v` of `E` above the
-prime `ℓ`, the chart `localChart ℓ E v` has an embedding `Ω → ℚ̄_ℓ` that induces a place above `v`.
+unity, and `ι : ℂ ≃ ℚ̄_p` the isomorphism fixed by `PadicIso p`. For each place `v` of `E` above the
+prime `p`, the chart `localChart p E v` has an embedding `Ω → ℚ̄_p` that induces a place above `v`.
 Its restriction `e` to `E` gives the complex embeddings `complexEmbeddingOf e g = ι⁻¹ ∘ g⁻¹ ∘ e`,
-for `g` in `Gp ℓ = Gal(ℚ̄_ℓ/ℚ_ℓ)`. For distinct `v` these sets of embeddings are disjoint, so the
+for `g` in `Gp p = Gal(ℚ̄_p/ℚ_p)`. For distinct `v` these sets of embeddings are disjoint, so the
 sums of `a` over them add up to at most the sum of `a` over all complex embeddings of `E`. -/
 lemma sum_complexEmbeddingOf_le [CMFieldWithRoot5040 E] (a : (E →+* ℂ) → ℕ) :
-    ∑ v : placesDividing E ℓ,
+    ∑ v : placesDividing E p,
         ∑ σ : E →+* ℂ with
-          ∃ g : Gp ℓ, complexEmbeddingOf ((localChart ℓ E v).e.comp (algebraMap E Ω)) g = σ,
+          ∃ g : Gp p, complexEmbeddingOf ((localChart p E v).e.comp (algebraMap E Ω)) g = σ,
         a σ ≤
       ∑ σ : E →+* ℂ, a σ := by
-  let R (v : placesDividing E ℓ) : Finset (E →+* ℂ) :=
-    {σ : E →+* ℂ | ∃ g : Gp ℓ, complexEmbeddingOf ((localChart ℓ E v).e.comp
+  let R (v : placesDividing E p) : Finset (E →+* ℂ) :=
+    {σ : E →+* ℂ | ∃ g : Gp p, complexEmbeddingOf ((localChart p E v).e.comp
       (algebraMap E Ω)) g = σ}
   -- An embedding determines its place, so the sets for distinct places are disjoint.
-  have h_disj : Set.PairwiseDisjoint (Finset.univ : Finset (placesDividing E ℓ)) R :=
+  have h_disj : Set.PairwiseDisjoint (Finset.univ : Finset (placesDividing E p)) R :=
     fun v _ w _ hvw ↦ Finset.disjoint_filter.2 fun σ _ ⟨g, hg⟩ ⟨g', hg'⟩ ↦
       hvw (eq_of_complexEmbeddingOf_localChart_eq (hg.trans hg'.symm))
   rw [← Finset.sum_biUnion h_disj]

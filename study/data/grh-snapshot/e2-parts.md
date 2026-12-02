@@ -1,17 +1,17 @@
 ## grh-snapshot：② 大きさ＝L 値の部品
 
-根 `CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（ThetaLift.HeckeValues.PairLiftConjugateNorm:277、60 行）。Size of the conjugates of `‖φ‖²`, where `φ = normalizedPairLift H .one` is the normalised theta lift to the definite `U(n)` of the character `ν` of a pair `p = (ν, z)`, without twist.
+根 `CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（ThetaLift.PairLifts.PairLiftConjugateNorm:277、60 行）。Size of the conjugates of `‖φ‖²`, where `φ = normalizedPairLift H .one` is the normalised theta lift to the definite `U(n)` of the character `ν` of a pair `p = (ν, z)`, without twist.
 
-閉包：New の宣言 487（行数 5242）、Lib の宣言 5477。
+閉包：New の宣言 488（行数 5253）、Lib の宣言 5477。
 
 ### 根が直接使う部品
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `pairLiftLogConstant_spec` | ThetaLift.HeckeValues.PairLiftConjugateNorm:226 | 50 | 255 | 2630 | 4821 | 100 | 1899 | `Lib.Adelic.AutomorphicForms`（185）、`Lib.DiscreteSeries.Haar`（117）、`Lib.DiscreteSeries.Theta`（112）、`Lib.DiscreteSeries.FlenstedJensen`（112） | The squared norm of an untwisted pair lift of rank `2 * k` with `2 ≤ k` is nonzero. |
-| `CriticalPair.exists_norm_map_inner_jetScaledPairLift_eq_mul` | ThetaLift.HeckeValues.PairLiftConjugateNorm:185 | 21 | 364 | 3498 | 3561 | 63 | 110 | `Lib.Weil.DualPair`（36）、`Lib.ClassField.HeckeCharacter`（33）、`Lib.CM.ChowlaSelberg`（10）、`Lib.Adelic.FiniteAdeles`（7） | Let `σ` be an automorphism of `ℂ` over the imaginary quadratic field `K = ℚ(i√d)` of the parameters `P`. |
-| `CriticalPair.norm_normalizedPairLift_sq_eq_mul_inner` | ThetaLift.HeckeValues.PairLiftConjugateNorm:95 | 24 | 308 | 2508 | 3444 | 5 | 0 |  | Let `p = (ν, z)` be a critical pair with `card n = 2 z ≥ 4` and `ν` of weight `-p.negWeight`, let `ϑ` be a tame character and `J = p.rowLengthSum = ∑ τ, (p.negWeight τ - z)`. |
-| `vacuumScale_ne_zero` | ThetaFunction.SpaceTheta.VacuumData:452 | 2 | 160 | 1470 | 2352 | 4 | 0 |  |  |
+| `pairLiftLogConstant_spec` | ThetaLift.PairLifts.PairLiftConjugateNorm:226 | 50 | 255 | 2630 | 4821 | 100 | 1899 | `Lib.Adelic.AutomorphicForms`（185）、`Lib.DiscreteSeries.Haar`（117）、`Lib.DiscreteSeries.Theta`（112）、`Lib.DiscreteSeries.FlenstedJensen`（112） | The squared norm of an untwisted pair lift of rank `2 * k` with `2 ≤ k` is nonzero. |
+| `CriticalPair.exists_norm_map_inner_jetScaledPairLift_eq_mul` | ThetaLift.PairLifts.PairLiftConjugateNorm:185 | 21 | 365 | 3509 | 3561 | 63 | 110 | `Lib.Weil.DualPair`（36）、`Lib.ClassField.HeckeCharacter`（33）、`Lib.CM.ChowlaSelberg`（10）、`Lib.Adelic.FiniteAdeles`（7） | Let `σ` be an automorphism of `ℂ` over the imaginary quadratic field `K = ℚ(i√d)` of the parameters `P`. |
+| `CriticalPair.norm_normalizedPairLift_sq_eq_mul_inner` | ThetaLift.PairLifts.PairLiftConjugateNorm:95 | 24 | 309 | 2519 | 3444 | 5 | 0 |  | Let `p = (ν, z)` be a critical pair with `card n = 2 z ≥ 4` and `ν` of weight `-p.negWeight`, let `ϑ` be a tame character and `J = p.rowLengthSum = ∑ τ, (p.negWeight τ - z)`. |
+| `vacuumScale_ne_zero` | ThetaFunction.SpaceTheta.VacuumData:464 | 2 | 161 | 1481 | 2352 | 4 | 0 |  |  |
 | `apply_Phi_eq_Phi_placePerm` | NumberTheory.Fields.InfinitePlacePermutation:36 | 11 | 28 | 115 | 50 | 0 | 0 |  | An automorphism `σ` of `ℂ` over `K` carries the embedding `Φ v : E →+* ℂ` chosen at the infinite place `v` of `E = P.E s` to the embedding chosen at the place `placePerm s σ v`. |
 | `bigOmega_pos` | Setting.FieldTower:218 | 4 | 16 | 49 | 16 | 0 | 0 |  | The number `bigOmega P s`, which is `exp (chowlaSelbergConst d) * 2π / rootDiscr E`, is positive. |
 
@@ -21,13 +21,13 @@
 
 ### 部品 `pairLiftLogConstant_spec` の部品
 
-（ThetaLift.HeckeValues.PairLiftConjugateNorm:226、50 行。閉包：New 255、Lib 4821）
+（ThetaLift.PairLifts.PairLiftConjugateNorm:226、50 行。閉包：New 255、Lib 4821）
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `LValueData.inner_pairLift_self_eq_L` | ThetaLift.HeckeValues.CharacterLiftNorm:566 | 43 | 145 | 1820 | 4526 | 130 | 4413 | `Lib.Weil.Construction`（338）、`Lib.ClassField.Places`（232）、`Lib.Adelic.AutomorphicForms`（220）、`Lib.GLn.SchurModule`（217） | The squared norm of the lift `X.pairLift`. |
-| `LValueData.hookNumber_eq_prod_factorial` | ThetaLift.HeckeValues.CriticalCharacterPairLift:444 | 11 | 16 | 100 | 118 | 1 | 5 | `Lib.GLn.SchurModule`（5） | The hook number (the Fock pairing of the highest weight polynomial with itself) of the weight `κ` of `X.descentPair`, in rank `card n` at every place, is the product of the `(rowLength τ)!`. |
-| `LValueData.hasWeight` | ThetaLift.HeckeValues.CriticalCharacterPairLift:60 | 1 | 5 | 22 | 91 | 0 | 0 |  |  |
+| `LValueData.inner_pairLift_self_eq_L` | ThetaLift.PairLifts.CharacterLiftNorm:568 | 43 | 145 | 1820 | 4526 | 130 | 4413 | `Lib.Weil.Construction`（338）、`Lib.ClassField.Places`（232）、`Lib.Adelic.AutomorphicForms`（220）、`Lib.GLn.SchurModule`（217） | The squared norm of the lift `X.pairLift`. |
+| `LValueData.hookNumber_eq_prod_factorial` | ThetaLift.PairLifts.CriticalCharacterPairLift:444 | 11 | 16 | 100 | 118 | 1 | 5 | `Lib.GLn.SchurModule`（5） | The hook number (the Fock pairing of the highest weight polynomial with itself) of the weight `κ` of `X.descentPair`, in rank `card n` at every place, is the product of the `(rowLength τ)!`. |
+| `LValueData.hasWeight` | ThetaLift.PairLifts.CriticalCharacterPairLift:60 | 1 | 5 | 22 | 91 | 0 | 0 |  |  |
 
 主張の材料（直接使う定義・構造体）：`Data`、`DescentPair.FormV`、`DescentPair.colsMinus`、`DescentPair.colsPlus`、`DescentPair.columnCount`、`DescentPair.detExp`、`DescentPair.incl`、`DescentPair.residueLevelChar`、`DescentPair.toLevelPlaces`、`E`、`LValueData`、`LValueData.descentPair`、`LValueData.pairLift`、`LValueData.rowLength`、`LValueData.tamePart`、`LValueData.toLevelPlaces`、`LValueData.u1Char`、`Parameters`、`descentResidueLevel`、`f`、`pairLiftLogConstant`、`pairLiftLogError`、`pairLiftVolumeFactor`、`towerExp`、`Φ`
 
@@ -35,11 +35,11 @@
 
 ### 部品 `CriticalPair.exists_norm_map_inner_jetScaledPairLift_eq_mul` の部品
 
-（ThetaLift.HeckeValues.PairLiftConjugateNorm:185、21 行。閉包：New 364、Lib 3561）
+（ThetaLift.PairLifts.PairLiftConjugateNorm:185、21 行。閉包：New 365、Lib 3561）
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `CriticalPair.exists_map_inner_jetScaledPairLift_eq_mul` | ThetaLift.HeckeValues.PairLiftConjugateNorm:120 | 64 | 363 | 3477 | 3561 | 363 | 3561 | `Lib.Weil.Construction`（321）、`Lib.ClassField.Places`（252）、`Lib.Adelic.FiniteAdeles`（194）、`Lib.Weil.MixedModel`（185） | The Galois conjugate of the self-pairing of the jet-scaled lift. |
+| `CriticalPair.exists_map_inner_jetScaledPairLift_eq_mul` | ThetaLift.PairLifts.PairLiftConjugateNorm:120 | 64 | 364 | 3488 | 3561 | 364 | 3561 | `Lib.Weil.Construction`（321）、`Lib.ClassField.Places`（252）、`Lib.Adelic.FiniteAdeles`（194）、`Lib.Weil.MixedModel`（185） | The Galois conjugate of the self-pairing of the jet-scaled lift. |
 
 主張の材料（直接使う定義・構造体）：`CriticalPair`、`CriticalPair.HasLiftRank`、`CriticalPair.lValueData`、`CriticalPair.rowLengthSum`、`Data`、`DescentPair.FormV`、`DescentPair.charV`、`DescentPair.columnCount`、`DescentPair.detExp`、`DescentPair.incl`、`DescentPair.residueLevelChar`、`DescentPair.toLevelPlaces`、`E`、`E`、`K`、`LValueData`、`LValueData.conj`、`LValueData.descentPair`、`LValueData.jetScaledPairLift`、`LValueData.pairLift`、`Parameters`、`TameChar.one`、`bigOmega`、`descentResidueLevel`、`towerExp`
 

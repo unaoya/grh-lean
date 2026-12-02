@@ -1,5 +1,6 @@
 module
 
+public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.LowerBound.ComparisonOperators.OperatorHeight
 
 /-!
@@ -73,25 +74,25 @@ private lemma heightLe_det_liftCompression_div {j : D.LiftIndex}
 /-- The logarithmic errors from the comparison determinant and the Hecke-value ratios
 for one lift, per dimension. -/
 noncomputable def liftDeterminantRatioLogError (D : Data P) : ℝ :=
-  (3 * (D.f * D.m * D.b * D.logB ^ 2) + D.r * D.denominatorBudget) +
+  (3 * (D.f * D.m * D.b * D.logB ^ 2) + D.r * D.projectionDenominatorLogBudget) +
     (10 * D.m * D.x₁ + D.k * D.mainPairInverseRatioLogError)
 
-/-- The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio
+/-- The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `HasPrimewiseTwistBounds`, the ratio
 `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d (liftDeterminantRatioLogError - k directionAmount)`.
 Here `d = D.targetDim` is the dimension of the good forms, `k = D.k = D.r + 1 - D.m`,
 and `directionAmount = D.directionAmount` is the sum over the infinite places `σ`, of
 weight `κ = D.weight σ`, of `D.jetSize κ = log κ! + κ log (M / Ω)`, the size of a derivative of
 order `κ`, less the prime sum `D.primeSum κ σ` that measures its divisibility. -/
-lemma heightLe_liftDeterminant_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegularFamily θ D.regularRatioLogBound
-      D.regularProjectionLogBound D.regularDenominatorBound)
+lemma heightLe_liftDeterminant_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.HasPrimewiseTwistBounds θ D.regularRatioLogBound
+      D.regularProjectionLogBound D.mainPairProjectionPairingLogBound)
     (j : D.LiftIndex) :
     HeightLe (D.targetDim * (D.liftDeterminantRatioLogError - D.k * D.directionAmount))
       fun ι : PrimePadicIso ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j := by
   -- The ratio is `det (pr U_ξ) / det (pr U_1)` times the `d`-th power of the inverse ratio of
   -- Hecke values.
   have hβ_sum (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) :
-      ∑ p ∈ T, D.regularProjectionLogBound p ≤ D.denominatorBudget :=
-    (D.sum_regularProjectionLogBound_le T hT).trans D.regularProjectionLogSumBound_le_denominatorBudget
+      ∑ p ∈ T, D.regularProjectionLogBound p ≤ D.projectionDenominatorLogBudget :=
+    (D.sum_regularProjectionLogBound_le T hT).trans D.regularProjectionLogSumBound_le_projectionDenominatorLogBudget
   rw [D.targetDim_eq_finrank_goodForm_spaceW j]
   obtain ⟨bases, h_bases⟩ := D.exists_shortRowBases
   obtain ⟨L, hL⟩ := exists_gluingLattices j
@@ -104,7 +105,7 @@ lemma heightLe_liftDeterminant_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ 
   have h_ratio : ∀ ϑ : D.Twist, heckeValueProd j ϑ / heckeValueProd j 1 ≠ 0 := hU.ratio_ne_zero
   have hΔ_ne (ϑ : D.Twist) : Δ ϑ ≠ 0 :=
     right_ne_zero_of_mul ((h_cancel ϑ).trans_ne (mul_ne_zero hC (pow_ne_zero d (h_ratio ϑ))))
-  have h_height : HeightLe (d * (3 * A) + d * (D.r * D.denominatorBudget))
+  have h_height : HeightLe (d * (3 * A) + d * (D.r * D.projectionDenominatorLogBudget))
       fun ι : PrimePadicIso ↦ Δ ((θ ι).powTwist j) / Δ 1 :=
     heightLe_det_liftCompression_div (θ := θ) hU hθ.coprime (hΔ_ne 1)
       (fun ι ↦ (hθ.hasDenominatorsLe j ι).clearsProjection) hβ_sum

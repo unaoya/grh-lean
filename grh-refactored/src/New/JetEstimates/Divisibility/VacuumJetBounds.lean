@@ -3,7 +3,7 @@ module
 public import New.JetEstimates.Divisibility.MinorJetDivisibility
 public import New.ThetaFunction.JetNormalForm
 public import New.ThetaFunction.Bridge.StandardDataProducts
-public import New.JetEstimates.Divisibility.ThetaProductJets
+public import New.ThetaFunction.ThetaProducts.ProductJetIntegrality
 
 /-!
 # Integrality and divisibility of the derivatives of standard data

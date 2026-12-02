@@ -1,5 +1,6 @@
 module
 
+public import New.ThetaLift.Chains.FlipScale
 public import New.ThetaLift.EdgePairs.NeighbourVacuum
 public import New.NumberTheory.Fields.ChosenIdeles
 
@@ -123,19 +124,6 @@ variable {ι ι' ι'' μ q : Type} [Fintype ι] [DecidableEq ι] [Fintype ι'] [
   {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {ε'' : ι'' → ℤˣ} {V : Space E ι ε} {V' : Space E ι' ε'}
   {V'' : Space E ι'' ε''} {N m m' m'' : ℕ} {Y : Grading V N (X ⊕ Unit) m}
   {Y' : Grading V' N (X' ⊕ Unit) m'}
-
-variable (E) in
-/-- The finite idele by which negating the form of a space scales its point: the finite part of
-the conjugate of `flipIdele` for `η = normNegOne`, a unit of `Ô E` with `η̄ η = -1`. -/
-def flipScale : (𝔸f E)ˣ :=
-  Units.map (RingHom.snd (NumberField.InfinitePlace E → ℂ) (𝔸f E)).toMonoidHom
-    (star (flipIdele normNegOne 1))
-
-/-- The idele `flipScale E` is the conjugate of `η = normNegOne` times `ᾱ α⁻¹`, where `α` is the
-finite idele of the Weil data. -/
-lemma coe_flipScale :
-    (flipScale E : 𝔸f E) = star (normNegOne (E := E) : 𝔸f E) * ↑(star α * α⁻¹ : (𝔸f E)ˣ) := by
-  simp [flipScale, val_flipIdele, mul_assoc]
 
 variable (V V'') in
 /-- The inverse of the finite point of `V⁻ ⊕ V''` is block diagonal, with blocks the inverse point
@@ -853,35 +841,5 @@ end Pairs
 end AdmissibleEvaluation
 
 end New.Seesaw
-
-end
-
-@[expose] public section
-
-noncomputable section
-
-namespace New.Data
-
-open Seesaw WeilData Weil
-
-variable {P : Parameters} (D : Data P)
-
-/-- Let `η = normNegOne` be the chosen unit of norm `-1`, `α` the idele of the Weil data and
-`c = D.chosenIdele`. The idele `flipScale = η̄ ᾱ / α` times `a / ā`, for `a = D.ideleA = α / c̄`,
-is `η̄` times `divStar D.chosenIdele`. -/
-lemma flipScale_mul_divStar_ideleA :
-    (flipScale D.E : 𝔸f D.E) * divStar D.ideleA =
-      star (normNegOne (E := D.E) : 𝔸f D.E) * (divStar D.chosenIdele).val := by
-  -- The factors `α` and `ᾱ` cancel.
-  have h_units : star WeilData.α * WeilData.α⁻¹ * (D.ideleA * star D.ideleA⁻¹) =
-      D.chosenIdele * star D.chosenIdele⁻¹ := by
-    simp [ideleA, div_eq_mul_inv, star_mul', mul_comm, mul_left_comm]
-  have h_adeles : (↑(star WeilData.α * WeilData.α⁻¹ : (𝔸f D.E)ˣ) : 𝔸f D.E) * divStar D.ideleA =
-      (divStar D.chosenIdele).val := by
-    rw [coe_divStar, ← Units.coe_star, ← Units.val_mul, ← Units.val_mul, h_units,
-      Units.val_mul, Units.coe_star, coe_divStar]
-  rw [coe_flipScale, mul_assoc, h_adeles]
-
-end New.Data
 
 end

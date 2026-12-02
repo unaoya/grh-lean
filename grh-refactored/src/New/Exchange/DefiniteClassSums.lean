@@ -58,11 +58,13 @@ lemma exists_classSum_eq_thetaIntegral_up_to_scale {s : n → ℤˣ} (W : Space 
               modKernel V' W (α / β) α 𝔪 Ψ (signedBlockDeterminantPoly f σW η) x g ∂V'.quotMeasure := by
   -- Apply `exists_twistedClassSum_comparison` to `α₀ = α / υ ^ l`. The character `β`
   -- multiplies both kernels by the same factor at `g`. Divide by the nonzero `c₀`.
+  classical
   subst hj
   have h_card : card n = card b + card a := by rw [← card_congr σ, card_sum]
   obtain ⟨s₀, hs₀⟩ : ∃ s₀ : ℕ, card b + gap = s₀ + card l := ⟨card b + gap - card l, by omega⟩
-  obtain ⟨K, hK, -, κ, -, -, h_data⟩ :=
+  obtain ⟨K, hK, v, -, -, h_data⟩ :=
     exists_twistedClassSum_comparison σW W f V' σ e hd (s₀ := s₀) (by omega) (by omega) ι
+  let κ := determinantCircleCoefficient σW e ι (fun τ ↦ card l - card (ι τ)) v
   refine ⟨K, hK, κ, fun {𝔪 α χ} hα ↦ ?_⟩
   obtain ⟨α₀, rfl⟩ : ∃ α₀, α = upsilonU1 ^ card l * α₀ := ⟨_, (mul_inv_cancel_left _ α).symm⟩
   have h_tame : IsTameFor 𝔪 α₀ (fun τ : InfinitePlace E ↦ -card (ι τ)) χ := by

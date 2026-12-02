@@ -1,11 +1,13 @@
 module
 
+public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import Lib.DiscreteSeries.ArchimedeanCells.ComplexPlace
 public import New.LowerBound.ComparisonOperators.ThetaKernelIsolation
 public import New.LowerBound.CarrierForms.ClassSumExchanges
 public import Lib.SiegelWeil.RallisInner.Reproduction
-public import New.ThetaLift.HeckeValues.CharacterLiftNorm -- shake: keep
-public import New.ThetaLift.AuxiliaryPair
+public import New.ThetaLift.PairLifts.CharacterLiftNorm -- shake: keep
+public import New.ThetaLift.SingleLifts.AdjointThetaLift
+public import New.ThetaLift.DescentPair.AuxiliaryPair
 public import New.LowerBound.ComparisonGeometry.LineCoordinates
 public import New.AutomorphicForm.General.ClassCount
 

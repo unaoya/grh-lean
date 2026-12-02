@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaLift.RowChain
+public import New.ThetaLift.LowerRow.RowChain
 
 /-!
 # Orders of block triangular groups

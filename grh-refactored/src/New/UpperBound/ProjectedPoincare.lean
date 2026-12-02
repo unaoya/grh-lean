@@ -1,7 +1,7 @@
 module
 
-public import New.ThetaLift.Chain.RowChainLift
-public import New.AutomorphicForm.BesselPeriod
+public import New.ThetaLift.LowerRow.RowChainLift
+public import New.AutomorphicForm.PoincareMap
 public import New.AutomorphicForm.FormSpaces.GoodProjection
 public import New.UpperBound.Seesaw.SeesawIdentity
 

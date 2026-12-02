@@ -1,12 +1,13 @@
 module
 
+public import New.ThetaFunction.JetScale.VacuumRoot
 public import Lib.Weil.Construction.AlgebraicMultiplier
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.CM.ChowlaSelberg -- shake: keep
 public import Lib.Weil.ThetaExpansions.FourierInversion
 public import New.Setting.CMConstants.CMCurve
 public import New.NumberTheory.Fields.WeilData
-public import New.ThetaFunction.General.AdelicRepresentatives
+public import New.NumberTheory.Fields.AdelicRepresentatives
 
 /-! # The period and the scale of a theta jet -/
 

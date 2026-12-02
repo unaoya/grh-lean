@@ -3,10 +3,10 @@ module
 public import New.BesselPoincare.NearIsometry
 public import New.PoincareMap.SecondMoment
 public import New.UpperBound.ProjectedPoincare
-public import New.AutomorphicForm.RamifiedSourceForms.RamificationProjection
+public import New.AutomorphicForm.SourceForms.RamificationProjection
 public import New.YoungDiagram.LiftIndicesAndLabels
 public import New.AutomorphicForm.Levels.SourceLevel
-public import New.AutomorphicForm.SourceForms
+public import New.AutomorphicForm.Levels.SourceForms
 public import New.AutomorphicForm.Levels.ChosenLevel
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
 public import New.YoungDiagram.Weights

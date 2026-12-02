@@ -1,9 +1,10 @@
 module
 
+public import New.PoincareMap.Data.IntegralBesselGroup
 public import Lib.Adelic.Reduction.LatticeCovolumes
 public import New.PoincareMap.Abstract.AdelicLatticeIndices
 public import New.PoincareMap.Terms.Cells.BorderedDeterminant
-public import New.ThetaFunction.General.AdelicRepresentatives
+public import New.NumberTheory.Fields.AdelicRepresentatives
 
 /-!
 # Eichler-type unipotent elements, colouring bounds and reduced points
@@ -220,12 +221,11 @@ lemma classEichlerElement_spec (ζ : 𝓞 E) (hζ : IsPrimitiveRoot ζ 5040) (c 
 /-- The unique row vector whose product with the Gram matrix is the prescribed form. -/
 noncomputable def eichlerRowVector (S : BesselSeriesData E 𝔰) (l : 𝔰.BesselIndex → E) :
     𝔰.BesselIndex → E :=
-  l ᵥ* S.ratGram⁻¹
+  rowMulMatrixInv S.ratGram l
 
 lemma eichlerRowVector_spec (S : BesselSeriesData E 𝔰) (l : 𝔰.BesselIndex → E) :
-    S.eichlerRowVector l ᵥ* S.ratGram = l := by
-  rw [eichlerRowVector, vecMul_vecMul,
-    nonsing_inv_mul _ ((isUnit_iff_isUnit_det _).1 IsHermitianUnit.isUnit), vecMul_one]
+    S.eichlerRowVector l ᵥ* S.ratGram = l :=
+  rowMulMatrixInv_mul S.ratGram l IsHermitianUnit.isUnit
 
 lemma eichlerRowVector_zero (S : BesselSeriesData E 𝔰) (a : Fin 𝔰.ϱ) {l : 𝔰.BesselIndex → E}
     (hl_free : ∀ j : 𝔰.BesselIndex, ¬RealPlace.IsFreeEntry (a, j) → l j = 0)

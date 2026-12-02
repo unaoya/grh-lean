@@ -1,5 +1,6 @@
 module
 
+public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import Lib.SiegelWeil.RallisInner.Reproduction
 public import New.Exchange.DefiniteSpace.DeterminantKernels
 public import New.Exchange.DefiniteClassSums

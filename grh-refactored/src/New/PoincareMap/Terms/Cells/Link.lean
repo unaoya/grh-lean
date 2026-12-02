@@ -1,5 +1,6 @@
 module
 
+public import New.PoincareMap.RealPlace.Basic.FrameLattice
 public import Lib.DiscreteSeries.Bruhat.BigCell
 public import New.PoincareMap.RealPlace.Basic.FrameDiscriminant
 public import New.PoincareMap.Terms.Cells.Terms
@@ -141,45 +142,6 @@ lemma NormOnePairOccursFrom.inv {j : ℕ} {γ : T.G} (h_occurs : NormOnePairOccu
   · rw [mulVec_smul, mulVec_smul, hyx]
   · simp [hx_lead, mul_comm, hc]
 
-/-- Match the coefficients from index `j` up, using the given shared vectors in decreasing order. -/
-def BesselSeriesData.frameCoefficientPair (j : Fin (𝔰.ϱ + 2))
-    (target : Fin (𝔰.ϱ + 1) → F)
-    (shared : Fin (𝔰.ϱ + 1) → (Fin (𝔰.ϱ + 1) → F) × (Fin (𝔰.ϱ + 1) → F)) :
-    (Fin (𝔰.ϱ + 1) → F) × (Fin (𝔰.ϱ + 1) → F) :=
-  Fin.reverseInduction (0, 0) (fun a current ↦
-    let t := target a - current.2 a
-    (current.1 + t • (shared a).1, current.2 + t • (shared a).2)) j
-
-lemma BesselSeriesData.frameCoefficientPair_spec {γ : T.G} {j : Fin (𝔰.ϱ + 2)}
-    (y : Fin (𝔰.ϱ + 1) → F)
-    {shared : Fin (𝔰.ϱ + 1) → (Fin (𝔰.ϱ + 1) → F) × (Fin (𝔰.ϱ + 1) → F)}
-    (h_shared : ∀ a : Fin (𝔰.ϱ + 1), j.val ≤ a.val →
-      frameImage 1 *ᵥ (shared a).1 = frameImage γ.val.val *ᵥ (shared a).2 ∧
-      (shared a).2 a = 1 ∧ ∀ b > a, (shared a).2 b = 0) :
-    let p := BesselSeriesData.frameCoefficientPair j y shared
-    (∀ a : Fin (𝔰.ϱ + 1), j.val ≤ a.val → p.2 a = y a) ∧
-      frameImage 1 *ᵥ p.1 = frameImage γ.val.val *ᵥ p.2 := by
-  induction j using reverseInduction with
-  | last =>
-    dsimp only [BesselSeriesData.frameCoefficientPair, Fin.reverseInduction_last]
-    exact ⟨fun a ha ↦ absurd a.is_lt (not_lt.2 ha), by simp⟩
-  | cast j ih =>
-    obtain ⟨hzy, hxz⟩ := ih fun a ha ↦ h_shared a (le_of_lt ha)
-    obtain ⟨hXY, hY_one, hY_above⟩ := h_shared j le_rfl
-    let p := BesselSeriesData.frameCoefficientPair j.succ y shared
-    have h_step : BesselSeriesData.frameCoefficientPair j.castSucc y shared =
-        (p.1 + (y j - p.2 j) • (shared j).1, p.2 + (y j - p.2 j) • (shared j).2) :=
-      Fin.reverseInduction_castSucc j
-    dsimp only
-    rw [h_step]
-    refine ⟨fun a ha ↦ ?_, ?_⟩
-    · obtain rfl | hlt : j = a ∨ j < a := eq_or_lt_of_le ha
-      · simp [hY_one]
-      · simp [hY_above a hlt, hzy a hlt, p]
-    · change frameImage 1 *ᵥ (p.1 + (y j - p.2 j) • (shared j).1) =
-        frameImage γ.val.val *ᵥ (p.2 + (y j - p.2 j) • (shared j).2)
-      simp only [mulVec_add, mulVec_smul, p, hxz, hXY]
-
 /-- Let `f = frameImage 1` be the frame `(e₁, …, e_ϱ, z)`, and let `frameImage γ` be its image
 `γ f`. Suppose `PairOccursAt γ c 1 a` holds for each index `a ≥ j`: some combination of `f` equals
 some combination of `γ f`, with no coefficients above `a` and with coefficients `c` and `1` at `a`.
@@ -189,17 +151,19 @@ lemma BesselSeriesData.exists_frameImage_eq_of_pairOccursAt {γ : T.G} {j : Fin 
     (h_shared : ∀ a : Fin (𝔰.ϱ + 1), j.val ≤ a.val → PairOccursAt γ c 1 a) (y : Fin (𝔰.ϱ + 1) → F) :
     ∃ x y' : Fin (𝔰.ϱ + 1) → F, (∀ a : Fin (𝔰.ϱ + 1), j.val ≤ a.val → y' a = y a) ∧
       frameImage 1 *ᵥ x = frameImage γ.val.val *ᵥ y' := by
-  have h_family (a : Fin (𝔰.ϱ + 1)) :
-      ∃ p : (Fin (𝔰.ϱ + 1) → F) × (Fin (𝔰.ϱ + 1) → F), j.val ≤ a.val →
-        frameImage 1 *ᵥ p.1 = frameImage γ.val.val *ᵥ p.2 ∧
-          p.2 a = 1 ∧ ∀ b > a, p.2 b = 0 := by
-    by_cases ha : j.val ≤ a.val
-    · obtain ⟨x, z, hxz, -, hz, h_above⟩ := h_shared a ha
-      exact ⟨(x, z), fun _ ↦ ⟨hxz, hz, fun b hb ↦ (h_above b hb).2⟩⟩
-    · exact ⟨(0, 0), fun h ↦ (ha h).elim⟩
-  choose shared hshared using h_family
-  let p := BesselSeriesData.frameCoefficientPair j y shared
-  exact ⟨p.1, p.2, BesselSeriesData.frameCoefficientPair_spec y hshared⟩
+  -- Adjust the next coefficient without changing the already matched tail.
+  induction j using reverseInduction with
+  | last =>
+    exact ⟨0, 0, fun a ha ↦ absurd a.is_lt (not_lt.2 ha), by simp⟩
+  | cast j ih =>
+    obtain ⟨x, z, hz, hxz⟩ := ih fun a ha ↦ h_shared a (le_of_lt ha)
+    obtain ⟨a, b, hab, -, hb, h_above⟩ := h_shared j le_rfl
+    let t := y j - z j
+    refine ⟨x + t • a, z + t • b, fun k hk ↦ ?_, ?_⟩
+    · obtain rfl | hlt : j = k ∨ j < k := eq_or_lt_of_le hk
+      · simp [t, hb]
+      · simp [hz k hlt, (h_above k hlt).2]
+    · simp only [mulVec_add, mulVec_smul, hxz, hab]
 
 /-- Let `γ` satisfy the norm-one pair condition from some `j ≤ ϱ + 1` (for some `c` of norm `1`, the
 flags of the frame `f = (e₁, …, e_ϱ, z)` and of `γ f` share a vector with leading coefficients `c`
@@ -943,7 +907,11 @@ lemma termDisc_eq_zero_iff_exists {γ : S.G E} :
       ⟨movedFrameCoords γ y, y, hy, movedFrameCoords_spec h_ker⟩
   -- The last column `c` of the adjugate has the products `(0, …, 0, δ)` and the last entry `δ'`,
   -- so `termDisc γ` is `N ⟨y₀, y₀⟩` for the `X₀`-part `y₀` of `γ f · c`.
-  obtain ⟨c, h_products, hc_top⟩ := exists_mulVec_eq_single_det (S.frameProducts γ)
+  let c := (S.frameProducts γ).adjugate.col 𝔰.top
+  obtain ⟨h_products, hc_top⟩ :
+      S.frameProducts γ *ᵥ c = Pi.single 𝔰.top (S.frameProducts γ).det ∧
+        c 𝔰.top = leadingMinor (S.frameProducts γ) 𝔰.top.castSucc :=
+    adjugate_col_last_spec (S.frameProducts γ)
   have h_disc : S.termDisc γ = 0 ↔ (frameImage γ *ᵥ c) ∘ 𝔰.indexX₀ = 0 := by
     rw [termDisc, frameDisc, ← hc_top, ← mul_dotProduct_comp_indexX₀_eq_sub h_products,
       mul_eq_zero_iff_left (Nat.cast_ne_zero.2 S.N_prime.ne_zero)]

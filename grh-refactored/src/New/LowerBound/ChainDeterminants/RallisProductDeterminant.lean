@@ -1,7 +1,8 @@
 module
 
+public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.LowerBound.ChainDeterminants.ChainGramForms
-public import New.ThetaLift.Chain.RowChainLift
+public import New.ThetaLift.LowerRow.RowChainLift
 public import New.LowerBound.ChainDeterminants.RallisHeckeOperator
 
 /-!
@@ -408,8 +409,8 @@ and for every ramified pair the inverse ratios of L-values at the powers `(θ ι
 `1 ≤ j ≤ m`, have height at most `D.x₁`, the second cut-off of the data. Then the inverses of `normQ
 ^ (e / 2) * ∏_{1 ≤ i < j ≤ m} quotientRatio i j` at the `θ ι` form a family of height at most
 `(m.choose 2) * D.t * D.x₁`. -/
-lemma HasSmallRatios.heightLe_inv_rpow_mul_prod_quotientRatio_choose_two {D : Data P}
-    {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.HasSmallRatios θ D.regularRatioLogBound) (e : ℤ) :
+lemma HasCoprimeModuliAndInverseRatioBounds.heightLe_inv_rpow_mul_prod_quotientRatio_choose_two {D : Data P}
+    {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.HasCoprimeModuliAndInverseRatioBounds θ D.regularRatioLogBound) (e : ℤ) :
     HeightLe (↑(D.m.choose 2) * (D.t * D.x₁)) fun ι : PrimePadicIso ↦
       ((((θ ι).normQ : ℝ) ^ (e / 2 : ℝ) *
         ∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j (θ ι) : ℝ) : ℂ)⁻¹ := by

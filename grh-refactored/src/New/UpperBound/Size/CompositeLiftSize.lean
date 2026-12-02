@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaLift.ChainDatumExpansion
+public import New.ThetaLift.UpperRow.ChainDatumExpansion
 public import New.UpperBound.Size.ChainSize
 public import New.NumberTheory.Size.PrimeLossBounds
 public import New.NumberTheory.Size.PrimeSumRemainder

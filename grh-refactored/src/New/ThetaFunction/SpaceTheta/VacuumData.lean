@@ -187,6 +187,30 @@ lemma IsThetaProduct.theta_eq_one [DecidableEq n] {V : Space (P.E s) n ε} {C : 
     {Ω : ℂˣ} {e : ℕ+} {F : 𝒮 V} (hF : IsThetaProduct V C Ω e F) : V.θ F = 1 := by
   simpa [zetaCoordThetaTranslate, zetaCoord] using hF.theta_translate 0
 
+/-- The resolution product along the repeated powers of `ζ`, with integral values and the
+specified period lattice, is a theta product at level `e`. -/
+lemma IsThetaProduct.of_isResolutionProduct [DecidableEq n] {V : Space (P.E s) n ε} [V.IsStd]
+    {C : CMLattice P.d} {Ω : ℂˣ} {e : ℕ+} {F : 𝒮 V}
+    (hF : IsResolutionProduct V C (Ω.val / P.q₁ s)
+      (fun i : (Σ _ : Fin (P.q₁ s), Fin (P.q₁ s)) ↦ P.ζ s ^ i.1.val)
+      1 (fun _ ↦ (C.θ : ℂ → ℂ)) F)
+    (h_int : ∀ (p : ℕ) [Fact p.Prime] [PadicPlace p] (x : n → 𝔸f (P.E s)),
+      ‖ιₚ (F (finVec x))‖ ≤ 1)
+    (h_periods : IsThetaFunction (star (P.q₁ s * e : P.E s) • idealLattice (P.E s) n)
+      (entireTheta F)) :
+    IsThetaProduct V C Ω e F := by
+  have h_coord (k : Fin (P.q₁ s)) (y : P.E s) :
+      Ω.val / P.q₁ s * -∑ τ, Φ τ y * starRingEnd ℂ (Φ τ (P.ζ s ^ k.val)) =
+        P.zetaCoord s k y * Ω := by
+    simp [zetaCoord, coe_trace_eq_sum, starRingEnd_apply, ← map_star_complex, field]
+  refine ⟨hF.mem_finitePart, fun γ ↦ ?_, fun γ c ↦ ?_, h_int, h_periods⟩
+  · rw [hF.theta_translate]
+    simp [← h_coord, resolutionShift, Fintype.prod_prod_type, Fintype.prod_sigma,
+      Finset.prod_pow, zetaCoordThetaTranslate]
+  · rw [hF.jetSeries_translate]
+    simp +unfoldPartialApp [← h_coord, resolutionShift, resolutionFormCoeff, Fintype.prod_prod_type,
+      Fintype.prod_sigma, Finset.prod_pow, zetaCoordThetaTranslate, zetaLinearSeries]
+
 /-- Use the given period representatives when constructing the theta product. -/
 lemma exists_isThetaProduct_of_fourierRepresentatives [DecidableEq n] (V : Space (P.E s) n ε) [V.IsStd] {C : CMLattice P.d}
     {Ω : ℂˣ} {e : ℕ+} (he : Ω.val * e ∈ C.Λ) (h_area : C.area = ‖Ω.val‖ ^ 2 * √P.d / 2)
@@ -205,20 +229,8 @@ lemma exists_isThetaProduct_of_fourierRepresentatives [DecidableEq n] (V : Space
     (fun _ ↦ (1, 0, 0)) (by simp) he (by simp [h_area, field, ne])
     (reps := points) (periods := periods) (by simpa [δ] using hy) (by simpa [δ] using hγ) hq
   have h_scale : Ω.val * e / starRingEnd ℂ δ = Ω.val / P.q₁ s := by simp [δ, field]
-  have h_coord (k : Fin (P.q₁ s)) (y : P.E s) :
-      Ω.val / P.q₁ s * -∑ τ, Φ τ y * starRingEnd ℂ (Φ τ (P.ζ s ^ k.val)) =
-        P.zetaCoord s k y * Ω := by
-    simp [zetaCoord, coe_trace_eq_sum, starRingEnd_apply, ← map_star_complex, field]
-  -- With these two identities the values and series of `hF` are those of a theta product; the
-  -- repeated frame vectors give the powers.
-  refine ⟨_, hF.mem_finitePart, fun γ ↦ ?_, fun γ c ↦ ?_, h_int, ?_⟩
-  · rw [hF.theta_translate]
-    simp [h_scale, ← h_coord, resolutionShift, monomialSection,
-      Fintype.prod_prod_type, Fintype.prod_sigma, Finset.prod_pow, zetaCoordThetaTranslate, w]
-  · rw [hF.jetSeries_translate]
-    simp +unfoldPartialApp [h_scale, ← h_coord, resolutionShift,
-      monomialSection, resolutionFormCoeff, Fintype.prod_prod_type, Fintype.prod_sigma,
-      Finset.prod_pow, zetaCoordThetaTranslate, zetaLinearSeries, w]
+  refine ⟨_, IsThetaProduct.of_isResolutionProduct ?_ h_int ?_⟩
+  · simpa [h_scale, w, monomialSection] using hF
   · have hδ_E : algebraMap P.K (P.E s) δ = (P.q₁ s * (e : ℕ) : P.E s) := by simp [δ]
     rw [← hδ_E]
     exact h_periods

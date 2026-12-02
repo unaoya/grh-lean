@@ -5,7 +5,7 @@
 ## 1. 名前空間の宣言
 
 - 宣言 39（定義 19、定理 20）
-- ファイル：`New.Heights.TwistedLattice.Basic` 17、`New.Heights.TwistedLattice.Index` 9、`New.Heights.TwistedLattice.Covolume` 8、`New.Heights.TwistedLattice` 5
+- ファイル：`New.ProductFormula.TwistedLattice.Basic` 17、`New.ProductFormula.TwistedLattice.Index` 9、`New.ProductFormula.TwistedLattice.Covolume` 8、`New.ProductFormula.ProductFormula` 5
 - 定義：`TwistedLattice`、`·Coord`、`·CovolumeLe`、`·IndexAtLe`、`·IsAllowed`、`·SignedIndexAtLe`、`·Space`、`·conjCoord`、`·coord`、`·ctorIdx`、`·fintypeCoord`、`·gramMatrix`、`·innerProductSpace`、`·integralVectors`、`·lattice`、`·lift`、`·normSqAt`、`·normedAddCommGroup`、`·volume`
 
 ## 2. 名前空間の定理（行の順）
@@ -49,7 +49,7 @@
 
 | 宣言 | 閉包 | うち New |
 |---|---:|---:|
-| `star_inequality` | 27764 | 11265 |
-| `Data.integral_forms_long_of_signedIndexAtLe` | 21320 | 6175 |
-| `Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` | 6543 | 1077 |
+| `star_inequality` | 27795 | 11297 |
+| `Data.integral_forms_long_of_signedIndexAtLe` | 21346 | 6201 |
+| `Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` | 6542 | 1076 |
 

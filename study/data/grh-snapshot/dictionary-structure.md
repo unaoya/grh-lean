@@ -1,18 +1,18 @@
 ## grh-snapshot：辞書 `Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` の部品
 
-辞書（New.ThetaFunction.JetNormalForm:22、64 行）の閉包：New の宣言 266、Lib の宣言 2759。
+辞書（New.ThetaFunction.JetNormalForm:22、64 行）の閉包：New の宣言 267、Lib の宣言 2752。
 
 | 部品 | モジュール | 種類 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | 役割 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `exists_isVacuumExpansion` | ThetaFunction.Bridge.StandardDataProducts | thm | 231 | 2200 | 2675 | 67 | 322 | `Lib.Weil.MixedModel`（170）、`Lib.Weil.Construction`（31）、`Lib.Adelic.HermitianIsometries`（28）、`Lib.Adelic.Unitary`（20） | 真空の展開（フーリエ反転で整な真空を一つのベクトル F の平行移動で書く） |
-| `IsVacuumExpansion.coprime` | ThetaFunction.Bridge.StandardDataProducts | thm | 161 | 1489 | 2353 | 1 | 0 |  |  |
-| `IsVacuumExpansion.intVacuum_eq_sum` | ThetaFunction.Bridge.StandardDataProducts | thm | 161 | 1489 | 2353 | 1 | 0 |  |  |
-| `IsVacuumExpansion.isTightFrame` | ThetaFunction.Bridge.StandardDataProducts | thm | 161 | 1489 | 2353 | 1 | 0 |  |  |
-| `IsVacuumExpansion.jetSeries_eq_prod` | ThetaFunction.Bridge.StandardDataProducts | thm | 161 | 1489 | 2353 | 1 | 0 |  |  |
-| `IsVacuumExpansion.mem_finitePart` | ThetaFunction.Bridge.StandardDataProducts | thm | 161 | 1489 | 2353 | 1 | 0 |  |  |
-| `IsVacuumExpansion.nsmul_mem_stdLattice` | ThetaFunction.Bridge.StandardDataProducts | thm | 161 | 1489 | 2353 | 1 | 0 |  |  |
-| `standardData` | ThetaFunction.SpaceTheta.VacuumData | def | 159 | 1465 | 2353 | 1 | 0 |  | Standard data at `p`: the span over the ring `embValRing` (the complex numbers that the `p`-adic place sends to integers) of the translates of the integral vacuum by the points that `δ` makes integral above `p`. |
-| `intVacuum` | ThetaFunction.SpaceTheta.VacuumData | def | 157 | 1451 | 2352 | 0 | 0 |  | The integral vacuum: the vacuum of a space of rank `n` times `vacuumScale ^ n`. |
+| `exists_isVacuumExpansion` | ThetaFunction.Bridge.StandardDataProducts | thm | 232 | 2211 | 2668 | 67 | 315 | `Lib.Weil.MixedModel`（170）、`Lib.Weil.Construction`（31）、`Lib.Adelic.HermitianIsometries`（28）、`Lib.Adelic.Unitary`（20） | 真空の展開（フーリエ反転で整な真空を一つのベクトル F の平行移動で書く） |
+| `IsVacuumExpansion.coprime` | ThetaFunction.Bridge.StandardDataProducts | thm | 162 | 1500 | 2353 | 1 | 0 |  |  |
+| `IsVacuumExpansion.intVacuum_eq_sum` | ThetaFunction.Bridge.StandardDataProducts | thm | 162 | 1500 | 2353 | 1 | 0 |  |  |
+| `IsVacuumExpansion.isTightFrame` | ThetaFunction.Bridge.StandardDataProducts | thm | 162 | 1500 | 2353 | 1 | 0 |  |  |
+| `IsVacuumExpansion.jetSeries_eq_prod` | ThetaFunction.Bridge.StandardDataProducts | thm | 162 | 1500 | 2353 | 1 | 0 |  |  |
+| `IsVacuumExpansion.mem_finitePart` | ThetaFunction.Bridge.StandardDataProducts | thm | 162 | 1500 | 2353 | 1 | 0 |  |  |
+| `IsVacuumExpansion.nsmul_mem_stdLattice` | ThetaFunction.Bridge.StandardDataProducts | thm | 162 | 1500 | 2353 | 1 | 0 |  |  |
+| `standardData` | ThetaFunction.SpaceTheta.VacuumData | def | 160 | 1476 | 2353 | 1 | 0 |  | Standard data at `p`: the span over the ring `embValRing` (the complex numbers that the `p`-adic place sends to integers) of the translates of the integral vacuum by the points that `δ` makes integral above `p`. |
+| `intVacuum` | ThetaFunction.SpaceTheta.VacuumData | def | 158 | 1462 | 2352 | 0 | 0 |  | The integral vacuum: the vacuum of a space of rank `n` times `vacuumScale ^ n`. |
 | `mem_thetaMultiples_of_jetSeries_eq_prod` | ThetaFunction.Bridge.StandardDataProducts | thm | 97 | 705 | 2131 | 4 | 71 | `Lib.CM.Integrality`（65）、`Lib.General.Algebra`（4）、`Lib.CM.Sigma`（2） | 平行移動したものが θ の積の倍数に入る（一つの曲線の整数性を当てる） |
 | `thetaMultiples` | ThetaFunction.Bridge.StandardDataProducts | def | 88 | 603 | 1884 | 0 | 0 |  | θ の積の倍数の加群（帰納法で使う） |
 | `exists_rho_finiteImage_family_eq_and_mem_integralAfter` | ThetaFunction.Bridge.StandardDataProducts | thm | 96 | 695 | 1348 | 8 | 6 | `Lib.Adelic.FiniteAdeles`（6） | A finite family of rational translates preserves the Weil vectors translated by the given finite adeles and preserves integrality after multiplication by `δ` at the places above `p`. |

@@ -2,7 +2,7 @@ module
 
 public import New.PoincareMap.Map
 public import New.BesselPoincare.LevelAndVolume
-public import New.AutomorphicForm.BesselPeriod
+public import New.AutomorphicForm.PoincareMap
 public import New.AutomorphicForm.FormSpaces.GoodProjection
 
 /-!

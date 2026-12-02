@@ -12,21 +12,6 @@ public import Mathlib.Tactic.GRewrite
 open Finset Real
 open scoped BigOperators
 
-/-- Summed over a finite set `T` of primes `p` with weights `log p`, the `p`-adic valuations of a
-natural number `a` are at most `log b` for every natural number `b ≥ a`. -/
-lemma New.Selmer.sum_padicValNat_mul_log_le (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) {a b : ℕ}
-    (hab : a ≤ b) : ∑ p ∈ T, (padicValNat p a : ℝ) * log p ≤ log b :=
-  calc ∑ p ∈ T, (padicValNat p a : ℝ) * log p = ∑ p ∈ T, a.factorization p * log p :=
-      sum_congr rfl fun p hp ↦ by rw [a.factorization_def (hT p hp)]
-    _ ≤ ∑ p ∈ T ∪ a.factorization.support, a.factorization p * log p := by
-      grw [← T.subset_union_left]
-    _ = log a := by
-      rw [log_nat_eq_sum_factorization,
-        Finsupp.sum_of_support_subset _ subset_union_right _ (by simp)]
-    _ ≤ log b := by
-      rw [← log_of_nat_eq_posLog, ← log_of_nat_eq_posLog]
-      exact posLog_le_posLog (by linarith [a.cast_nonneg (α := ℝ)]) (Nat.cast_le.2 hab)
-
 /-- A finite sum of the logarithms weighted by `2⁻ˡ` is bounded by 2. -/
 lemma New.Selmer.sum_half_pow_mul_log_le (T : Finset ℕ) :
     ∑ l ∈ T, (1 / 2 : ℝ) ^ l * log l ≤ 2 :=

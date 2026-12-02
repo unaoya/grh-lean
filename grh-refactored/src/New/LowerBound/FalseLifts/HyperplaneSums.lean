@@ -1,8 +1,8 @@
 module
 
 public import Lib.Weil.Periods.DescentVanishing -- shake: keep
-public import New.ThetaLift.AuxiliaryPair
-public import New.ThetaLift.Descent.ChosenGLRep
+public import New.ThetaLift.DescentPair.AuxiliaryPair
+public import New.ThetaLift.DescentPair.ChosenGLRep
 
 /-!
 # Block calculations and hyperplane sums

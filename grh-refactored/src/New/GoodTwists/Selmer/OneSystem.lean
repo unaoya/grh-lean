@@ -14,10 +14,10 @@ other conditions are linear equations over `O[X]` for their values.
 * `New.Selmer.universalChar`, `New.Selmer.IsTiedPrimes.universalChar_frob`,
   `New.Selmer.IsTiedPrimes.universalChar_tame_gen`: the polynomial `ψ_X` and its values at the
   auxiliary primes.
-* `New.Selmer.finite_selmerModule`: for finite `S` and `ρ` locally constant modulo `ℓ ^ M`, the
-  Selmer module with coefficients in a finite `O / a`, `a ∣ ℓ ^ M`, is finite.
+* `New.Selmer.finite_selmerModule`: for finite `S` and `ρ` locally constant modulo `p ^ M`, the
+  Selmer module with coefficients in a finite `O / a`, `a ∣ p ^ M`, is finite.
 * `New.Selmer.selmerAtPointMatrix_spec`: there is one matrix `A` over `O[X]` such that each
-  `Sel(x)` is isomorphic to the kernel of `A(x)` on a power of `O' / ℓ ^ M`.
+  `Sel(x)` is isomorphic to the kernel of `A(x)` on a power of `O' / p ^ M`.
 * `New.Selmer.selmerAtPointMinors_spec`, `New.Selmer.exists_sharp_polynomial`: the
   valuations of a set of polynomials (in the proof, maximal minors) bound the lengths of `Sel(x)` at
   all points over discrete valuation rings of characteristic zero, and one is sharp at a given
@@ -28,13 +28,13 @@ Notions from other files:
   unramified outside `S` and obey the relations `L`.
 * `New.obeying`, `New.mapRel`: a relation is a finitely supported `f : Γ →₀ Matrix n n O`; a
   function `c` obeys it if `∑ γ, f γ • c γ = 0`, and `mapRel e f` applies `e` to all entries of `f`.
-* `New.Selmer.IsTiedPrimes ℓ S₀ V W N P₀ J d`: a finite set `J` of primes that, with their
+* `New.Selmer.IsTiedPrimes p S₀ V W N P₀ J d`: a finite set `J` of primes that, with their
   conjugates, avoid `S₀`, and a first prime `P₀ ∈ J`. At `v ∈ J`, `(d v).1` holds a place, a
-  Frobenius element `φ`, a tame generator `γ` and a character to `ℤ / ℓ ^ N`, and `(d v).2 i ∈ O` is
+  Frobenius element `φ`, a tame generator `γ` and a character to `ℤ / p ^ N`, and `(d v).2 i ∈ O` is
   the slope for the index `i : ι`. The Frobenius element of `P₀` lies in `W`, and where the slope
   for `i` is not zero, the condition `V i` holds at `φ` and at `(c φ c)⁻¹` for the complex
   conjugation `c`.
-* `New.QuotSpan a`, `New.Selmer.reduceModPow ℓ M ρ`: the ring `O / a`, and `ρ` modulo `ℓ ^ M`.
+* `New.QuotSpan a`, `New.Selmer.reduceModPow p M ρ`: the ring `O / a`, and `ρ` modulo `p ^ M`.
 
 ## Relation to the literature
 
@@ -85,23 +85,23 @@ lemma aeval_sub_one_universalChar [NeZero q] {A : Type} [CommRing A] [Algebra R 
     aeval (fun j : σ ↦ ζ j - 1) (universalChar (R := R) h g) = pointChar h ζ hζ g := by
   simp [aeval_universalChar]
 
-variable {ℓ : ℕ} [ThePrime ℓ] {E ι O : Type} [Field E]
+variable {p : ℕ} [ThePrime p] {E ι O : Type} [Field E]
   [EmbeddedNumberField E] [NumberField.IsCMField E] [CommRing O]
   {V : ι → Gal(Ω/E) → Prop} {W : Set Gal(Ω/E)} {N : ℕ} {P₀ : FinPlace E}
-  {S₀ J : Finset (FinPlace E)} {d : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)}
+  {S₀ J : Finset (FinPlace E)} {d : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O)}
 
 open scoped Classical in
-/-- Let `ℓ` be prime and `N ≠ 0`. Let `J` be a finite set of primes of the CM field `E` with data
+/-- Let `p` be prime and `N ≠ 0`. Let `J` be a finite set of primes of the CM field `E` with data
 `d` as in `IsTiedPrimes`: each `w ∈ J` carries an anticyclotomic character `h_w = (d w).1.character`
-of `Gal(Ω/E)` to `ℤ / ℓ ^ N`. Let `ψ_X = ∏ (1 + X_w) ^ h_w` be the polynomial over a commutative
-ring `R` in variables `X_w`, `w ∈ J`. If `h_v(g) = 1 ∈ ℤ / ℓ ^ N` and the other `h_w` vanish at `g`,
+of `Gal(Ω/E)` to `ℤ / p ^ N`. Let `ψ_X = ∏ (1 + X_w) ^ h_w` be the polynomial over a commutative
+ring `R` in variables `X_w`, `w ∈ J`. If `h_v(g) = 1 ∈ ℤ / p ^ N` and the other `h_w` vanish at `g`,
 then `ψ_X` is `1 + X_v` at `idOrConjInv b g`, that is, at `g` and at `(c g c)⁻¹` for the complex
 conjugation `c`. -/
-lemma IsTiedPrimes.universalChar_eq_one_add_X (hJ : IsTiedPrimes ℓ S₀ V W N P₀ J d) (hN : N ≠ 0)
+lemma IsTiedPrimes.universalChar_eq_one_add_X (hJ : IsTiedPrimes p S₀ V W N P₀ J d) (hN : N ≠ 0)
     {g : Gal(Ω/E)} (v : J)
     (hg : ∀ w ∈ J, (d w).1.character g = if w = v then Multiplicative.ofAdd 1 else 1) (b : Bool) :
     universalChar (R := R) (fun j : J ↦ (d j).1.character) (idOrConjInv b g) = 1 + X v := by
-  have : Fact (1 < ℓ ^ N) := ⟨Nat.one_lt_pow hN (Fact.out : ℓ.Prime).one_lt⟩
+  have : Fact (1 < p ^ N) := ⟨Nat.one_lt_pow hN (Fact.out : p.Prime).one_lt⟩
   -- The characters are anticyclotomic, so they take the same value at `g` and at `(c g c)⁻¹`.
   have h_val (w : J) : (d w).1.character (idOrConjInv b g) = (d w).1.character g :=
     (hJ.isAuxPrimeDataAt w w.property).apply_idOrConjInv b g
@@ -110,27 +110,27 @@ lemma IsTiedPrimes.universalChar_eq_one_add_X (hJ : IsTiedPrimes ℓ S₀ V W N 
   · intro w _ hw
     simp [h_val, hg w w.property, Subtype.coe_ne_coe.2 hw]
 
-/-- Let `ℓ` be prime and `N ≠ 0`. Let `J` be a finite set of primes of the CM field `E` with data
+/-- Let `p` be prime and `N ≠ 0`. Let `J` be a finite set of primes of the CM field `E` with data
 `d` as in `IsTiedPrimes`: each `w ∈ J` carries an anticyclotomic character
-`h_w = (d w).1.character` to `ℤ / ℓ ^ N`, and at the Frobenius element `φ = (d v).1.frob` of a prime
+`h_w = (d w).1.character` to `ℤ / p ^ N`, and at the Frobenius element `φ = (d v).1.frob` of a prime
 `v ∈ J` other than the distinguished prime `P₀ ∈ J`, the character `h_{P₀}` is `1` and the other
 `h_w` vanish; `S₀`, `V`, `W` and the slopes play no part. Then at `φ` and at `(c φ c)⁻¹` for the
 complex conjugation `c`, the two values of `idOrConjInv b φ`, the polynomial
 `ψ_X = ∏ (1 + X_w) ^ h_w` over `R` in variables `X_w`, `w ∈ J`, is `1 + X_{P₀}`. -/
-lemma IsTiedPrimes.universalChar_frob (hJ : IsTiedPrimes ℓ S₀ V W N P₀ J d) (hN : N ≠ 0)
+lemma IsTiedPrimes.universalChar_frob (hJ : IsTiedPrimes p S₀ V W N P₀ J d) (hN : N ≠ 0)
     {v : FinPlace E} (hv : v ∈ J) (hv_ne : v ≠ P₀) (b : Bool) :
     universalChar (R := R) (fun j : J ↦ (d j).1.character) (idOrConjInv b (d v).1.frob) =
       1 + X ⟨P₀, hJ.first_mem⟩ :=
   hJ.universalChar_eq_one_add_X hN ⟨P₀, hJ.first_mem⟩ (hJ.char_frob_eq_ite v hv hv_ne) b
 
-/-- Let `ℓ` be prime and `N ≠ 0`. Let `J` be a finite set of primes of the CM field `E` with data
+/-- Let `p` be prime and `N ≠ 0`. Let `J` be a finite set of primes of the CM field `E` with data
 `d` as in `IsTiedPrimes`: each `w ∈ J` carries an anticyclotomic character
-`h_w = (d w).1.character` to `ℤ / ℓ ^ N` and a tame generator of inertia; `P₀`, `S₀`, `V`, `W` and
+`h_w = (d w).1.character` to `ℤ / p ^ N` and a tame generator of inertia; `P₀`, `S₀`, `V`, `W` and
 the slopes do not enter the claim. Let `γ = (d v).1.tameGenerator` be the tame generator at a prime
 `v` of `J`. At `γ` and at `(c γ c)⁻¹` for the complex conjugation `c`, the two values of
 `idOrConjInv b γ`, the polynomial `ψ_X = ∏ (1 + X_w) ^ h_w` over `R` in variables `X_w`, `w ∈ J`, is
 `1 + X_v`. -/
-lemma IsTiedPrimes.universalChar_tame_gen (hJ : IsTiedPrimes ℓ S₀ V W N P₀ J d) (hN : N ≠ 0)
+lemma IsTiedPrimes.universalChar_tame_gen (hJ : IsTiedPrimes p S₀ V W N P₀ J d) (hN : N ≠ 0)
     (v : J) (b : Bool) :
     universalChar (R := R) (fun j : J ↦ (d j).1.character) (idOrConjInv b (d v).1.tameGenerator) =
       1 + X v :=
@@ -141,23 +141,23 @@ end UniversalTwist
 section Finite
 
 variable {E n O : Type} [Field E] [EmbeddedNumberField E] [Fintype n] [DecidableEq n] [CommRing O]
-  {ℓ M : ℕ} {ρ : Gal(Ω/E) →* Matrix n n O} {S : Set (FinPlace E)}
+  {p M : ℕ} {ρ : Gal(Ω/E) →* Matrix n n O} {S : Set (FinPlace E)}
 
 /-- Let `E` be a number field embedded in the algebraic closure `Ω` of `ℚ`, let `ρ` be a
-representation of `Gal(Ω/E)` by matrices over `O` that is locally constant modulo `ℓ ^ M`, and let
-`S` be a finite set of primes of `E`. Let `a ∣ ℓ ^ M` with `QuotSpan a = O / a` finite, and let `L`
+representation of `Gal(Ω/E)` by matrices over `O` that is locally constant modulo `p ^ M`, and let
+`S` be a finite set of primes of `E`. Let `a ∣ p ^ M` with `QuotSpan a = O / a` finite, and let `L`
 be a set of relations `∑ γ, f γ • c γ = 0` on functions `c`. Then the Selmer module of `ρ` with
 coefficients in `O / a` is finite. -/
-theorem finite_selmerModule {a : O} [Finite (QuotSpan a)] (ha : a ∣ ℓ ^ M)
-    (hρ : IsLocallyConstant (reduceModPow ℓ M ρ)) (hS : S.Finite)
+theorem finite_selmerModule {a : O} [Finite (QuotSpan a)] (ha : a ∣ p ^ M)
+    (hρ : IsLocallyConstant (reduceModPow p M ρ)) (hS : S.Finite)
     (L : Set (Gal(Ω/E) →₀ Matrix n n O)) : Finite (selmerModule ρ S L (QuotSpan a)) := by
   let : TopologicalSpace (QuotSpan a) := ⊥
   have : DiscreteTopology (QuotSpan a) := ⟨rfl⟩
-  -- The ring `O / ℓ ^ M` acts on `O / a`, so `ρ` acts through its reduction, hence continuously.
-  let : Module (QuotSpan (ℓ ^ M : O)) (QuotSpan a) :=
+  -- The ring `O / p ^ M` acts on `O / a`, so `ρ` acts through its reduction, hence continuously.
+  let : Module (QuotSpan (p ^ M : O)) (QuotSpan a) :=
     Module.IsTorsionBy.module (smul_quot_eq_zero_of_dvd ha)
   have h_cont (b : n → QuotSpan a) : IsLocallyConstant fun g : Gal(Ω/E) ↦ ρ g • b :=
-    hρ.comp fun m : Matrix n n (QuotSpan (ℓ ^ M : O)) ↦ m • b
+    hρ.comp fun m : Matrix n n (QuotSpan (p ^ M : O)) ↦ m • b
   let V : DiscreteModule O Gal(Ω/E) := .of (actionRep O (n → QuotSpan a) ρ)
     (continuous_prod_of_discrete_right.2 fun b ↦ (h_cont b).continuous)
   -- The Selmer module lies in the finite set of cocycles in `V` unramified outside `S`.
@@ -471,38 +471,38 @@ def pointTwist (h : σ → G →* Multiplicative (ZMod q)) (x : σ → O') (e : 
 
 /-- Let `h j : G → ℤ / q` be finitely many homomorphisms, `ρ` a representation of `G` by matrices
 over `O`, `e : O → O'` a ring homomorphism and `x` a point with coordinates `x j ∈ O'`. If all
-`h j` vanish at `g` and `ρ g` is the identity modulo `ℓ ^ M`, then the twisted matrix
-`pointTwist h x e ρ g = (∏ (1 + x_j) ^ (h_j g)) • e (ρ g)` acts trivially on `(O' / ℓ ^ M) ^ n`. -/
-lemma pointTwist_smul_eq_self {ℓ M : ℕ} {h : σ → G →* Multiplicative (ZMod q)}
+`h j` vanish at `g` and `ρ g` is the identity modulo `p ^ M`, then the twisted matrix
+`pointTwist h x e ρ g = (∏ (1 + x_j) ^ (h_j g)) • e (ρ g)` acts trivially on `(O' / p ^ M) ^ n`. -/
+lemma pointTwist_smul_eq_self {p M : ℕ} {h : σ → G →* Multiplicative (ZMod q)}
     {ρ : G →* Matrix n n O} {g : G} (hg_char : ∀ j : σ, h j g = 1)
-    (hg_red : reduceModPow ℓ M ρ g = 1) (x : σ → O') (e : O →+* O')
-    (b : n → QuotSpan (ℓ ^ M : O')) : pointTwist h x e ρ g • b = b := by
+    (hg_red : reduceModPow p M ρ g = 1) (x : σ → O') (e : O →+* O')
+    (b : n → QuotSpan (p ^ M : O')) : pointTwist h x e ρ g • b = b := by
   have h_char : eval x (universalChar h g) = 1 := by simp [eval_universalChar, hg_char]
-  -- The reduction of `e (ρ g)` is the image of that of `ρ g` under `O / ℓ ^ M → O' / ℓ ^ M`.
-  let ē : QuotSpan (ℓ ^ M : O) →+* QuotSpan (ℓ ^ M : O') := Ideal.quotientMap _ e (by simp)
-  have h_red : ((ρ g).map e).map (Ideal.Quotient.mk (.span {(ℓ ^ M : O')})) =
-      (reduceModPow ℓ M ρ g).map ē := by
+  -- The reduction of `e (ρ g)` is the image of that of `ρ g` under `O / p ^ M → O' / p ^ M`.
+  let ē : QuotSpan (p ^ M : O) →+* QuotSpan (p ^ M : O') := Ideal.quotientMap _ e (by simp)
+  have h_red : ((ρ g).map e).map (Ideal.Quotient.mk (.span {(p ^ M : O')})) =
+      (reduceModPow p M ρ g).map ē := by
     ext i j
     simp [ē, reduceModPow]
   rw [pointTwist, h_char, one_smul, ← map_mk_smul, h_red, hg_red,
     Matrix.map_one ē ē.map_zero ē.map_one, one_smul]
 
-/-- The module `Sel(x)`: the locally constant cocycles in `(O' / ℓ ^ M) ^ n` for the twist
+/-- The module `Sel(x)`: the locally constant cocycles in `(O' / p ^ M) ^ n` for the twist
 `pointTwist h x e ρ` of `ρ` by `ψ_x` that are unramified outside `S` and obey the relations `L`,
 with coefficients mapped by `e`. -/
-def selmerAtPoint (ℓ M : ℕ) (h : σ → Gal(Ω/E) →* Multiplicative (ZMod q))
+def selmerAtPoint (p M : ℕ) (h : σ → Gal(Ω/E) →* Multiplicative (ZMod q))
     (ρ : Gal(Ω/E) → Matrix n n O) (S : Set (FinPlace E)) (L : Set (Gal(Ω/E) →₀ Matrix n n O))
-    (e : O →+* O') (x : σ → O') : Submodule O' (Gal(Ω/E) → n → QuotSpan (ℓ ^ M : O')) :=
-  selmerModule (pointTwist h x e ρ) S (mapRel e '' L) (QuotSpan (ℓ ^ M : O'))
+    (e : O →+* O') (x : σ → O') : Submodule O' (Gal(Ω/E) → n → QuotSpan (p ^ M : O')) :=
+  selmerModule (pointTwist h x e ρ) S (mapRel e '' L) (QuotSpan (p ^ M : O'))
 
-variable {ℓ M : ℕ} [NeZero ℓ] {h : σ → Gal(Ω/E) →* Multiplicative (ZMod q)}
+variable {p M : ℕ} [NeZero p] {h : σ → Gal(Ω/E) →* Multiplicative (ZMod q)}
   {ρ : Gal(Ω/E) →* Matrix n n O}
 
-omit [NeZero ℓ] in
+omit [NeZero p] in
 /-- The common kernel of the finite characters and the reduced representation is open. -/
 lemma isOpen_pointTwistKernel (h_char_const : ∀ j : σ, IsLocallyConstant (h j))
-    (hρ : IsLocallyConstant (reduceModPow ℓ M ρ)) :
-    IsOpen (((⨅ j : σ, (h j).ker : Subgroup Gal(Ω/E)) ⊓ (reduceModPow ℓ M ρ).ker :
+    (hρ : IsLocallyConstant (reduceModPow p M ρ)) :
+    IsOpen (((⨅ j : σ, (h j).ker : Subgroup Gal(Ω/E)) ⊓ (reduceModPow p M ρ).ker :
       Subgroup Gal(Ω/E)) : Set Gal(Ω/E)) := by
   change IsOpen (((⨅ j : σ, (h j).ker : Subgroup Gal(Ω/E)) : Set Gal(Ω/E)) ∩ _)
   rw [Subgroup.coe_iInf]
@@ -510,8 +510,8 @@ lemma isOpen_pointTwistKernel (h_char_const : ∀ j : σ, IsLocallyConstant (h j
 
 /-- The common open kernel of the finite characters and of the reduced representation. -/
 def pointTwistOpenSubgroup (h_char_const : ∀ j : σ, IsLocallyConstant (h j))
-    (hρ : IsLocallyConstant (reduceModPow ℓ M ρ)) : OpenSubgroup Gal(Ω/E) :=
-  ⟨(⨅ j : σ, (h j).ker) ⊓ (reduceModPow ℓ M ρ).ker, isOpen_pointTwistKernel h_char_const hρ⟩
+    (hρ : IsLocallyConstant (reduceModPow p M ρ)) : OpenSubgroup Gal(Ω/E) :=
+  ⟨(⨅ j : σ, (h j).ker) ⊓ (reduceModPow p M ρ).ker, isOpen_pointTwistKernel h_char_const hρ⟩
 
 /-- The polynomial-valued matrices for the universal twist of `ρ`. -/
 def universalPointTwist (h : σ → Gal(Ω/E) →* Multiplicative (ZMod q))
@@ -524,20 +524,20 @@ def selmerAtPointMatrix (h : σ → Gal(Ω/E) →* Multiplicative (ZMod q))
     (H : OpenNormalSubgroup Gal(Ω/E)) :=
   selmerRelationMatrix (universalPointTwist h ρ) S (mapRel C '' L) H
 
-omit [NeZero ℓ] in
-/-- Let `ℓ ≠ 0` and `q` be natural numbers, let `h j : Gal(Ω/E) → ℤ / q` be finitely many locally
+omit [NeZero p] in
+/-- Let `p ≠ 0` and `q` be natural numbers, let `h j : Gal(Ω/E) → ℤ / q` be finitely many locally
 constant homomorphisms, and let `ρ` be a representation of `Gal(Ω/E)` by matrices over `O` that is
-locally constant modulo `ℓ ^ M`. Let `S` be a finite set of finite places of `E`. There is a matrix
+locally constant modulo `p ^ M`. Let `S` be a finite set of finite places of `E`. There is a matrix
 `A` over `MvPolynomial σ O`, with finitely many columns and possibly infinitely many rows, such that
-`Sel(x)` is isomorphic to the kernel of `A` evaluated at `x` on a power of `O' / ℓ ^ M`. This holds
+`Sel(x)` is isomorphic to the kernel of `A` evaluated at `x` on a power of `O' / p ^ M`. This holds
 for all `e : O → O'` and all points `x : σ → O'`. -/
 theorem selmerAtPointMatrix_spec (h_char_const : ∀ j : σ, IsLocallyConstant (h j))
-    (hρ : IsLocallyConstant (reduceModPow ℓ M ρ))
+    (hρ : IsLocallyConstant (reduceModPow p M ρ))
     (L : Set (Gal(Ω/E) →₀ Matrix n n O)) (H : OpenNormalSubgroup Gal(Ω/E))
-    (h_zero : CocyclesVanishOn (pointTwistOpenSubgroup h_char_const hρ) (ℓ ^ M) S H) :
+    (h_zero : CocyclesVanishOn (pointTwistOpenSubgroup h_char_const hρ) (p ^ M) S H) :
     ∀ (O' : Type) [CommRing O'] (e : O →+* O') (x : σ → O'),
-      Nonempty (selmerAtPoint ℓ M h ρ S L e x ≃ₗ[O']
-        matrixKernel ((selmerAtPointMatrix h ρ S L H).map (eval₂Hom e x)) (QuotSpan (ℓ ^ M : O'))) := by
+      Nonempty (selmerAtPoint p M h ρ S L e x ≃ₗ[O']
+        matrixKernel ((selmerAtPointMatrix h ρ S L H).map (eval₂Hom e x)) (QuotSpan (p ^ M : O'))) := by
   let G' := pointTwistOpenSubgroup h_char_const hρ
   let ρX := universalPointTwist h ρ
   intro O' _ e x
@@ -548,53 +548,53 @@ theorem selmerAtPointMatrix_spec (h_char_const : ∀ j : σ, IsLocallyConstant (
   rw [selmerAtPoint, ← funext h_twist,
     show mapRel e '' L = mapRel (eval₂Hom e x) '' (mapRel C '' L) by
       simp [Set.image_image, mapRel_mapRel]]
-  refine selmerRelationMatrix_spec ρX G' (ℓ ^ M) (mapRel C '' L) H h_zero O'
-    (eval₂Hom e x) (QuotSpan (ℓ ^ M : O')) (nsmul_quot_eq_zero dvd_rfl) fun g hg b ↦ ?_
+  refine selmerRelationMatrix_spec ρX G' (p ^ M) (mapRel C '' L) H h_zero O'
+    (eval₂Hom e x) (QuotSpan (p ^ M : O')) (nsmul_quot_eq_zero dvd_rfl) fun g hg b ↦ ?_
   obtain ⟨hg_char, hg_red⟩ := Subgroup.mem_inf.1 hg
   rw [h_twist, pointTwist_smul_eq_self (Subgroup.mem_iInf.1 hg_char) (MonoidHom.mem_ker.1 hg_red)]
 
 open Classical in
 /-- The maximal minors giving lengths of the Selmer modules on a fixed finite quotient. -/
-def selmerAtPointMinors (ℓ M : ℕ) (h : σ → Gal(Ω/E) →* Multiplicative (ZMod q))
+def selmerAtPointMinors (p M : ℕ) (h : σ → Gal(Ω/E) →* Multiplicative (ZMod q))
     (ρ : Gal(Ω/E) → Matrix n n O) (S : Set (FinPlace E)) (L : Set (Gal(Ω/E) →₀ Matrix n n O))
     (H : OpenNormalSubgroup Gal(Ω/E)) : Set (MvPolynomial σ O) :=
-  maximalMinors (selmerAtPointMatrix h ρ S L H) (ℓ ^ M)
+  maximalMinors (selmerAtPointMatrix h ρ S L H) (p ^ M)
 
-/-- Let `ℓ ≠ 0`, let the homomorphisms `h j : Gal(Ω/E) → ℤ / q` and the representation `ρ` over `O`,
-taken modulo `ℓ ^ M`, be locally constant, let `S` be a finite set of primes of `E` and let `L` be
+/-- Let `p ≠ 0`, let the homomorphisms `h j : Gal(Ω/E) → ℤ / q` and the representation `ρ` over `O`,
+taken modulo `p ^ M`, be locally constant, let `S` be a finite set of primes of `E` and let `L` be
 any set of relations `∑ γ, f γ • c γ = 0` on cocycles `c`. There is a set `𝓜` of polynomials over
 `O` such that, at every point `x` over a discrete valuation ring `O'` of characteristic zero, the
 length of `Sel(x)` is the least valuation of a value `P(x)`, `P ∈ 𝓜`. -/
 theorem selmerAtPointMinors_spec (h_char_const : ∀ j : σ, IsLocallyConstant (h j))
-    (hρ : IsLocallyConstant (reduceModPow ℓ M ρ))
+    (hρ : IsLocallyConstant (reduceModPow p M ρ))
     (L : Set (Gal(Ω/E) →₀ Matrix n n O)) (H : OpenNormalSubgroup Gal(Ω/E))
-    (h_zero : CocyclesVanishOn (pointTwistOpenSubgroup h_char_const hρ) (ℓ ^ M) S H) :
+    (h_zero : CocyclesVanishOn (pointTwistOpenSubgroup h_char_const hρ) (p ^ M) S H) :
     ∀ (O' : Type) [CommRing O'] [DVR O'] [CharZero O'] (e : O →+* O') (x : σ → O'),
-      IsLeast ((fun P : MvPolynomial σ O ↦ addVal O' (eval₂ e x P)) '' selmerAtPointMinors ℓ M h ρ S L H)
-        (length O' (selmerAtPoint ℓ M h ρ S L e x)) := by
+      IsLeast ((fun P : MvPolynomial σ O ↦ addVal O' (eval₂ e x P)) '' selmerAtPointMinors p M h ρ S L H)
+        (length O' (selmerAtPoint p M h ρ S L e x)) := by
   classical
   intro O' _ _ _ e x
   obtain ⟨φ⟩ := selmerAtPointMatrix_spec h_char_const hρ L H h_zero O' e x
-  rw [φ.length_eq, ← show eval₂Hom e x (ℓ ^ M : MvPolynomial σ O) = ℓ ^ M by simp]
-  exact isLeast_length_matrixKernel (selmerAtPointMatrix h ρ S L H) (ℓ ^ M) (eval₂Hom e x)
+  rw [φ.length_eq, ← show eval₂Hom e x (p ^ M : MvPolynomial σ O) = p ^ M by simp]
+  exact isLeast_length_matrixKernel (selmerAtPointMatrix h ρ S L H) (p ^ M) (eval₂Hom e x)
     (by simp [NeZero.ne])
 
-/-- Let `ℓ ≠ 0`, let the homomorphisms `h j : Gal(Ω/E) → ℤ / q` and the representation `ρ` over `O`,
-taken modulo `ℓ ^ M`, be locally constant, let `S` be a finite set of primes of `E` and let `L` be
+/-- Let `p ≠ 0`, let the homomorphisms `h j : Gal(Ω/E) → ℤ / q` and the representation `ρ` over `O`,
+taken modulo `p ^ M`, be locally constant, let `S` be a finite set of primes of `E` and let `L` be
 any set of relations `∑ γ, f γ • c γ = 0` on cocycles `c`. Let `x₀` be a point over a discrete
 valuation ring `O₀` of characteristic zero, with `e₀ : O → O₀`. There is a polynomial `P` over `O`
 such that the valuation of `P(x₀)` is the length of `Sel(x₀)`, and the valuation of `P(x)` is at
 least the length of `Sel(x)` at every point `x` over a ring of the same kind. -/
 theorem exists_sharp_polynomial (h_char_const : ∀ j : σ, IsLocallyConstant (h j))
-    (hρ : IsLocallyConstant (reduceModPow ℓ M ρ)) (hS : S.Finite)
+    (hρ : IsLocallyConstant (reduceModPow p M ρ)) (hS : S.Finite)
     (L : Set (Gal(Ω/E) →₀ Matrix n n O)) {O₀ : Type} [CommRing O₀] [DVR O₀] [CharZero O₀]
     (e₀ : O →+* O₀) (x₀ : σ → O₀) :
     ∃ P : MvPolynomial σ O,
-      addVal O₀ (eval₂ e₀ x₀ P) = length O₀ (selmerAtPoint ℓ M h ρ S L e₀ x₀) ∧
+      addVal O₀ (eval₂ e₀ x₀ P) = length O₀ (selmerAtPoint p M h ρ S L e₀ x₀) ∧
       ∀ (O' : Type) [CommRing O'] [DVR O'] [CharZero O'] (e : O →+* O') (x : σ → O'),
-        length O' (selmerAtPoint ℓ M h ρ S L e x) ≤ addVal O' (eval₂ e x P) := by
-  let H := openNormalCocycleStabilizer (pointTwistOpenSubgroup h_char_const hρ) (ℓ ^ M) hS
-  have h_zero : CocyclesVanishOn (pointTwistOpenSubgroup h_char_const hρ) (ℓ ^ M) S H :=
+        length O' (selmerAtPoint p M h ρ S L e x) ≤ addVal O' (eval₂ e x P) := by
+  let H := openNormalCocycleStabilizer (pointTwistOpenSubgroup h_char_const hρ) (p ^ M) hS
+  have h_zero : CocyclesVanishOn (pointTwistOpenSubgroup h_char_const hρ) (p ^ M) S H :=
     openNormalCocycleStabilizer_spec _ _ hS
   have h_least := selmerAtPointMinors_spec h_char_const hρ L H h_zero
   obtain ⟨P, hP, h_sharp⟩ := (h_least O₀ e₀ x₀).1

@@ -37,7 +37,6 @@ open Real Matrix GeneralLinearGroup IsSplitLevel Function
 
 variable {P : Parameters} (D : Data P) [PadicPlace D.N]
 
-seal Finset.univ in
 /-- At `N` the composite lift is bounded by the norm of the scalar from removing gluing times
 `N ^ directLiftExponentSum D.m D.f D.n`. The source is integral after applying the Up operator. -/
 lemma gaugeLe_compositeLift_at_N_mul {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ} (hΨ : IsChainDatum ϑ Ψ)
@@ -87,7 +86,6 @@ lemma gaugeLe_compositeLift_at_N_mul {ϑ : D.TameChar} {Ψ : D.Translations →�
           ((chainCombination ϑ Ψ direct D.m ψ).1 g) := weylGauge_smul ..
     _ ≤ _ := mul_le_mul_of_nonneg_left (h_direct g) (norm_nonneg _)
 
-seal Finset.univ in
 /-- **The prime `N`, valuation.** Let `m` be the number of lifts, `f` the number of infinite places
 of `E`, `b` the weight and `M` the principal level of the data `D`. Let `ϑ` be a twist, a character
 of `U(1)` of weight `0` whose tame part is non-trivial exactly on the finite set `ϑ.Q` of places,

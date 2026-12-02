@@ -21,25 +21,25 @@ that each step lowers the sum of the lengths by at least `1`.
   the tied Selmer groups of finitely many data short.
 
 Throughout, `E` is a number field with a chosen embedding into the algebraic closure `Ω` of `ℚ`
-(`New.EmbeddedNumberField`). From the first prime on, `E` is a CM field, `ℓ` is a prime
+(`New.EmbeddedNumberField`). From the first prime on, `E` is a CM field, `p` is a prime
 (`New.ThePrime`) and `S₀` is a finite set of finite places of `E`; for the Selmer data, `O` is the
-integer ring of a finite extension of `ℚ_ℓ` (`New.PadicIntegerRing`).
+integer ring of a finite extension of `ℚ_p` (`New.PadicIntegerRing`).
 
 Notions from other files:
 * `New.selmerModule ρ S K B`: locally constant cocycles for `ρ` with values in `Bⁿ`, unramified
   outside `S` and obeying the linear relations `K`; `New.QuotSpan a` is the ring `O / a`.
-* `New.Selmer.SelmerDatum ℓ S₀ g₀ O n`: a Galois lattice `T = Oⁿ` with local conditions, unramified
+* `New.Selmer.SelmerDatum p S₀ g₀ O n`: a Galois lattice `T = Oⁿ` with local conditions, unramified
   outside a set `T.places ⊆ S₀`, on which `det(g - 1) ≠ 0` for `g = g₀, g₀^{-c}`.
   `T.tiedSelmer R J x i a` is its Selmer group modulo `a`, unramified outside `T.places ∪ R ∪ R̄`,
   with the ties `z(γ) = s • z(φ)` at the primes of `J` and their conjugates, `s` the slope of datum
   `i`. It is `Sel(J)` for `R = J` and `Sel^𝔮(J)` for `R = J ∪ {𝔮}`. The global term `T.globalTerm`
   is the supremum over `a ≠ 0` of the lengths of `Hom_G(T / a, (T / a)^{*c})`, and `T.placesTerm` is
-  the sum `lt_S(T)` of the local terms at the places of `T.places` prime to `ℓ`.
-* `New.Selmer.IsTiedPrimes ℓ S₀ V W N P₀ J x`: a set `J` of primes outside `S₀ ∪ S̄₀` with places,
-  Frobenius elements `φ`, tame generators `γ`, characters to `ℤ / ℓ ^ N` and slopes, all recorded in
+  the sum `lt_S(T)` of the local terms at the places of `T.places` prime to `p`.
+* `New.Selmer.IsTiedPrimes p S₀ V W N P₀ J x`: a set `J` of primes outside `S₀ ∪ S̄₀` with places,
+  Frobenius elements `φ`, tame generators `γ`, characters to `ℤ / p ^ N` and slopes, all recorded in
   `x`. The first prime `P₀ ∈ J` has slope `0` and its Frobenius element in the set `W`, and `V i`
   holds at `φ` and `φ^{-c}` where the slope for datum `i` is not zero.
-* `New.Selmer.IsNewAuxiliaryPrime ℓ V S₀ J P₀ x i P l`: the prime `P` with data `l` may be added to
+* `New.Selmer.IsNewAuxiliaryPrime p V S₀ J P₀ x i P l`: the prime `P` with data `l` may be added to
   `J` with any slope for datum `i`. In particular `P` and `P̄` lie outside `S₀ ∪ J`, and `V i` holds
   at `φ = l.frob` and `φ^{-c}`.
 * `New.Selmer.evalConjPair g`: the evaluation `ev_g` of a function at `g` and at `g^{-c}`, the
@@ -47,7 +47,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-Lowering Selmer groups mod ℓ^n by new local conditions at Chebotarev primes with trivial Frobenius
+Lowering Selmer groups mod p^n by new local conditions at Chebotarev primes with trivial Frobenius
 is known in the literature. Related work: Fakhruddin–Khare–Patrikis, Relative deformation theory,
 relative Selmer groups, and lifting irreducible Galois representations, 2021; Mazur–Rubin,
 Diophantine stability, 2018; Darmon–Diamond–Taylor, Fermat's Last Theorem, 1995.
@@ -291,22 +291,22 @@ lemma sum_lt_sum_of_ne_top {α : Type} {s : Finset α} {f g : α → ℕ∞} (h_
   refine WithTop.add_lt_add_of_lt_of_le (ne_top_of_le_ne_top ?_ h_rest) h_lt h_rest
   exact ENat.sum_ne_top.2 fun a ha ↦ h_fin a (mem_of_mem_erase ha)
 
-variable {ℓ : ℕ} [ThePrime ℓ] {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
+variable {p : ℕ} [ThePrime p] {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
   {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)}
 
 /-! ### The first prime -/
 
-/-- Let `g₀` be inertial at a place of `S₀` prime to `ℓ`, and let `W` be a neighbourhood of `g₀`.
+/-- Let `g₀` be inertial at a place of `S₀` prime to `p`, and let `W` be a neighbourhood of `g₀`.
 Then there is a prime `P₀` with data `l`, whose norm no prime of `S₀` divides, such that `{P₀}`,
 with all slopes `0`, satisfies `IsTiedPrimes`. That is, `P₀` has prime norm, differs from its
 complex conjugate `P̄₀`, both lie outside `S₀`, and the conditions on later primes are empty. The
 condition on the norm lets the Greenberg–Wiles count keep its extra primes away from `P₀` and
 `P̄₀`. -/
 lemma exists_isTiedPrimes_singleton {O ι : Type} [CommRing O] {W : Set Gal(Ω/E)}
-    (hg₀ : g₀ ∈ inertiaAbove (S₀ \ placesDividing E ℓ)) (hW : W ∈ nhds g₀)
+    (hg₀ : g₀ ∈ inertiaAbove (S₀ \ placesDividing E p)) (hW : W ∈ nhds g₀)
     (V : ι → Gal(Ω/E) → Prop) (N : ℕ) :
-    ∃ (P₀ : FinPlace E) (l : AuxPrimeData E (ℓ ^ N)),
-      IsTiedPrimes ℓ S₀ V W N P₀ {P₀} fun _ : FinPlace E ↦ (l, (0 : ι → O)) := by
+    ∃ (P₀ : FinPlace E) (l : AuxPrimeData E (p ^ N)),
+      IsTiedPrimes p S₀ V W N P₀ {P₀} fun _ : FinPlace E ↦ (l, (0 : ι → O)) := by
   -- Avoid the primes that divide the norm of a prime of `S₀`; these include `S₀`.
   let R : Set (FinPlace E) := ⋃ v ∈ S₀, placesDividing E v.q
   have hR : R.Finite := S₀.finite_toSet.biUnion fun v _ ↦
@@ -314,7 +314,7 @@ lemma exists_isTiedPrimes_singleton {O ι : Type} [CommRing O] {W : Set Gal(Ω/E
     finite_natCast_mem v.q
   have hS₀ (v : FinPlace E) (hv : v ∈ S₀) : v ∈ R := Set.mem_biUnion hv v.1.absNorm_mem
   have hg₀R : g₀ ∈ inertiaAbove (R \ (.conjClosure (∅ : Finset (FinPlace E)) ∪
-      placesDividing E ℓ)) := by
+      placesDividing E p)) := by
     obtain ⟨v, ⟨hvS, hvℓ⟩, hv⟩ := hg₀
     exact ⟨v, ⟨hS₀ v hvS, by simpa using hvℓ⟩, hv⟩
   obtain ⟨P₀, hP₀, h_prime, l, hl_near, -, hl_anti⟩ :=
@@ -338,34 +338,34 @@ lemma exists_isTiedPrimes_singleton {O ι : Type} [CommRing O] {W : Set Gal(Ω/E
       notMem_placesDividing := by simpa using h_norm
       frob_of_slope_ne_zero := by simp }⟩
 
-variable {O ι : Type} [CommRing O] [PadicIntegerRing O ℓ]
+variable {O ι : Type} [CommRing O] [PadicIntegerRing O p]
 
 namespace SelmerDatum
 
-variable {M N : ℕ} {a : O} {n : Type} [Fintype n] [DecidableEq n] (T : SelmerDatum ℓ S₀ g₀ O n)
+variable {M N : ℕ} {a : O} {n : Type} [Fintype n] [DecidableEq n] (T : SelmerDatum p S₀ g₀ O n)
 
 /-! ### Adding a prime -/
 
-/-- Let `T` be a Selmer datum over `O`, the integer ring of a finite extension of `ℚ_ℓ`. A tied
-Selmer group of `T` modulo a divisor `a` of `ℓ ^ M` is finite. -/
-lemma finite_tiedSelmer (ha : a ∣ ℓ ^ M) (R J : Finset (FinPlace E))
-    (x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)) (i : ι) :
+/-- Let `T` be a Selmer datum over `O`, the integer ring of a finite extension of `ℚ_p`. A tied
+Selmer group of `T` modulo a divisor `a` of `p ^ M` is finite. -/
+lemma finite_tiedSelmer (ha : a ∣ p ^ M) (R J : Finset (FinPlace E))
+    (x : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O)) (i : ι) :
     Finite (T.tiedSelmer R J x i a) :=
   have : NeZero a := ⟨ne_zero_of_dvd_ne_zero (NeZero.ne _) ha⟩
   finite_selmerModule ha (T.isLocallyConstant M) (Finset.finite_toSet _) _
 
 variable {V : ι → Gal(Ω/E) → Prop} {W : Set Gal(Ω/E)} {P₀ : FinPlace E} {J : Finset (FinPlace E)}
-  {x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)} {i j : ι}
+  {x : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O)} {i j : ι}
 
 open scoped Classical in
-/-- Let `J` satisfy `IsTiedPrimes ℓ S₀ V W N P₀ J x`: its primes lie outside `S₀ ∪ S̄₀` and come
+/-- Let `J` satisfy `IsTiedPrimes p S₀ V W N P₀ J x`: its primes lie outside `S₀ ∪ S̄₀` and come
 with a place, a Frobenius element, the tame generator `γ_v = (x v).1.tameGenerator`, a character to
-`ℤ / ℓ ^ N` and slopes. Let `a ∣ ℓ ^ M`, let `R` be any finite set of places and `K` any set of
+`ℤ / p ^ N` and slopes. Let `a ∣ p ^ M`, let `R` be any finite set of places and `K` any set of
 linear relations between the values of a function on `Gal(Ω/E)`. If a locally constant cocycle with
 values in `(O / a) ^ n` satisfies the relations `K`, is unramified outside `T.places ∪ J ∪ J̄` and
 vanishes at `γ_v` and `γ_v^{-c} = (conjGal γ_v)⁻¹` for all `v ∈ J \ R`, then it is unramified
 outside `T.places ∪ R ∪ R̄`. -/
-lemma selmerModule_inf_ker_le (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x) (ha : a ∣ ℓ ^ M)
+lemma selmerModule_inf_ker_le (hp : IsTiedPrimes p S₀ V W N P₀ J x) (ha : a ∣ p ^ M)
     (R : Finset (FinPlace E)) (K : Set (Gal(Ω/E) →₀ Matrix n n O)) :
     selmerModule T.ρ (unionWithConj T.places J) K (QuotSpan a) ⊓
         ker (pi fun v : ↥(J \ R) ↦ evalConjPair (x v).1.tameGenerator) ≤
@@ -392,17 +392,17 @@ lemma selmerModule_inf_ker_le (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x) (ha : 
 
 /-- Slope `0` means unramified. Let `T` be a Selmer datum: a lattice `O ^ n` with Galois action
 `T.ρ`, unramified outside `T.places`. The relations `T.classRelations` are its local conditions
-above `ℓ` and vanishing at `T.γ`, a fixed inertia element acting by a scalar, which picks one
-cocycle in each class. Let `IsTiedPrimes ℓ S₀ V W N P₀ J x` hold: `J` is a set of auxiliary primes
+above `p` and vanishing at `T.γ`, a fixed inertia element acting by a scalar, which picks one
+cocycle in each class. Let `IsTiedPrimes p S₀ V W N P₀ J x` hold: `J` is a set of auxiliary primes
 outside `S₀` with first prime `P₀`. For each `v ∈ J`, `x v` gives a tame generator `γ_v`, a
-Frobenius element `φ_v`, a character to `ℤ / ℓ ^ N` and slopes `(x v).2 i`. Let `a ∣ ℓ ^ M`. The
+Frobenius element `φ_v`, a character to `ℤ / p ^ N` and slopes `(x v).2 i`. Let `a ∣ p ^ M`. The
 group `T.tiedSelmer J J x i a` consists of the cocycles `z` modulo `a` that obey `T.classRelations`,
 are unramified outside `T.places ∪ J ∪ J̄` (first `J`) and satisfy the ties
 `z(γ_v) = slope • z(φ_v)` at the primes `v ∈ J` and their conjugates (second `J`). If the slopes
 `(x v).2 i` of datum `i` are all `0`, so that the ties read `z(γ_v) = 0`, then these cocycles are
 unramified outside `T.places`: they lie in `selmerModule T.ρ T.places T.classRelations (QuotSpan
 a)`, the Selmer group without auxiliary primes. -/
-lemma tiedSelmer_le_of_slope_eq_zero (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x) (ha : a ∣ ℓ ^ M)
+lemma tiedSelmer_le_of_slope_eq_zero (hp : IsTiedPrimes p S₀ V W N P₀ J x) (ha : a ∣ p ^ M)
     (h_slope : ∀ v ∈ J, (x v).2 i = 0) :
     T.tiedSelmer J J x i a ≤ selmerModule T.ρ T.places T.classRelations (QuotSpan a) := by
   classical
@@ -420,16 +420,16 @@ lemma tiedSelmer_le_of_slope_eq_zero (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x)
     Set.subset_union_left (by simp [unionWithConj])
 
 open scoped Classical in
-/-- Let `IsTiedPrimes ℓ S₀ V W N P₀ J x` hold: `J` is a set of primes outside `S₀` with data and
-slopes `x` to level `ℓ ^ N`, first prime `P₀` of slope `0` with Frobenius element in `W`, and `V j`
+/-- Let `IsTiedPrimes p S₀ V W N P₀ J x` hold: `J` is a set of primes outside `S₀` with data and
+slopes `x` to level `p ^ N`, first prime `P₀` of slope `0` with Frobenius element in `W`, and `V j`
 true at Frobenius elements where the slope for `j` is not zero. Let `P` with data `l` be a new
-auxiliary prime for a datum `i`: it may be added to `J` with any slope for `i`. Let `a ∣ ℓ ^ M` and
+auxiliary prime for a datum `i`: it may be added to `J` with any slope for `i`. Let `a ∣ p ^ M` and
 `γ = l.tameGenerator`. Consider a cocycle modulo `a` with the local conditions of `T` and the ties
 `z(γ_v) = slope • z(φ_v)` of datum `j` at `v ∈ J` and `v̄`, unramified outside
 `T.places ∪ J ∪ J̄ ∪ {P, P̄}`. If it vanishes at `γ` and at `γ^{-c} = (conjGal γ)⁻¹`, then it is
 unramified at `P` and `P̄`, hence lies in the tied Selmer group of `J`. -/
-lemma tiedSelmer_insert_inf_ker_le (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x) {P : FinPlace E}
-    {l : AuxPrimeData E (ℓ ^ N)} (hl : IsNewAuxiliaryPrime ℓ V S₀ J P₀ x i P l) (ha : a ∣ ℓ ^ M) :
+lemma tiedSelmer_insert_inf_ker_le (hp : IsTiedPrimes p S₀ V W N P₀ J x) {P : FinPlace E}
+    {l : AuxPrimeData E (p ^ N)} (hl : IsNewAuxiliaryPrime p V S₀ J P₀ x i P l) (ha : a ∣ p ^ M) :
     T.tiedSelmer (insert P J) J x j a ⊓ ker (evalConjPair l.tameGenerator) ≤
       T.tiedSelmer J J x j a := by
   -- Add `P` with slope `0` to the set of tied primes; it is the only member of `insert P J \ J`.
@@ -449,7 +449,7 @@ open scoped Classical in
 group `Sel(J ∪ {𝔮})` lies in `Sel^𝔮(J)` (ties only at `J`, ramification allowed also at `𝔮` and
 `𝔮̄`) and satisfies the tie `ev_γ z = s j • ev_φ z`, where `ev_g = evalConjPair g` evaluates at `g`
 and at `g^{-c} = (conjGal g)⁻¹`, the inverse of its complex conjugate. -/
-lemma tiedSelmer_update_le {P : FinPlace E} {l : AuxPrimeData E (ℓ ^ N)} (hP : P ∉ J) (s : ι → O) :
+lemma tiedSelmer_update_le {P : FinPlace E} {l : AuxPrimeData E (p ^ N)} (hP : P ∉ J) (s : ι → O) :
     T.tiedSelmer (insert P J) (insert P J) (update x P (l, s)) j a ≤
       T.tiedSelmer (insert P J) J x j a ⊓
         ker (evalConjPair l.tameGenerator - s j • evalConjPair l.frob) := by
@@ -469,22 +469,22 @@ lemma tiedSelmer_update_le {P : FinPlace E} {l : AuxPrimeData E (ℓ ^ N)} (hP :
   simp [evalConjPair_apply, h_new b]
 
 open scoped Classical in
-/-- Let `IsTiedPrimes ℓ S₀ V W N P₀ J x` hold. Let `𝔮 = P` with data `l` be a new auxiliary prime
+/-- Let `IsTiedPrimes p S₀ V W N P₀ J x` hold. Let `𝔮 = P` with data `l` be a new auxiliary prime
 for datum `i`: it can be added to `J` with any slope for `i`. Let `φ = l.frob`,
-`γ = l.tameGenerator`, `g^{-c}` the inverse of the complex conjugate of `g`, and `a ∣ ℓ ^ M`. For
+`γ = l.tameGenerator`, `g^{-c}` the inverse of the complex conjugate of `g`, and `a ∣ p ^ M`. For
 units `u` outside at most `2 · rank T` (`= 2 · card n`) residue classes, adding `𝔮` with slope `u⁻¹`
 gives a tied Selmer group no longer than the part of the old group `Sel(J)` in `T.frobInTameImage`:
 the `z` whose values at `φ, φ^{-c}` are the values at `γ, γ^{-c}` of a class with the ties of `J`
 that may ramify also at `𝔮` and `𝔮̄`. -/
 def tiedTiltBadResidues (J : Finset (FinPlace E))
-    (x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)) (i : ι) (P : FinPlace E)
-    (l : AuxPrimeData E (ℓ ^ N)) (a : O) : Set (ResidueField O) :=
+    (x : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O)) (i : ι) (P : FinPlace E)
+    (l : AuxPrimeData E (p ^ N)) (a : O) : Set (ResidueField O) :=
   tiltingBadResidues (evalConjPair l.tameGenerator) (evalConjPair l.frob)
     (T.tiedSelmer (insert P J) J x i a)
 
 /-- The finite set of slopes to exclude before comparing tied Selmer groups. -/
 lemma tiedTiltBadResidues_finite_and_ncard_le
-    {P : FinPlace E} (l : AuxPrimeData E (ℓ ^ N)) (ha : a ∣ ℓ ^ M) :
+    {P : FinPlace E} (l : AuxPrimeData E (p ^ N)) (ha : a ∣ p ^ M) :
     (T.tiedTiltBadResidues J x i P l a).Finite ∧
       (T.tiedTiltBadResidues J x i P l a).ncard ≤ 2 * Fintype.card n := by
   classical
@@ -495,9 +495,9 @@ lemma tiedTiltBadResidues_finite_and_ncard_le
 
 open scoped Classical in
 /-- Inserting the new tie at a slope outside the bad set gives the length comparison. -/
-lemma length_tiedSelmer_insert_le [DecidableEq ι] (hp : IsTiedPrimes ℓ S₀ V W N P₀ J x)
-    {P : FinPlace E} {l : AuxPrimeData E (ℓ ^ N)}
-    (hl : IsNewAuxiliaryPrime ℓ V S₀ J P₀ x i P l) (ha : a ∣ ℓ ^ M)
+lemma length_tiedSelmer_insert_le [DecidableEq ι] (hp : IsTiedPrimes p S₀ V W N P₀ J x)
+    {P : FinPlace E} {l : AuxPrimeData E (p ^ N)}
+    (hl : IsNewAuxiliaryPrime p V S₀ J P₀ x i P l) (ha : a ∣ p ^ M)
     (u : Oˣ) (hu : residue O u ∉ T.tiedTiltBadResidues J x i P l a) :
     length O (T.tiedSelmer (insert P J) (insert P J) (update x P (l, Pi.single i ↑u⁻¹)) i a) ≤
       length O ↥(T.tiedSelmer J J x i a ⊓ T.frobInTameImage J x i a P l) := by
@@ -518,10 +518,10 @@ lemma length_tiedSelmer_insert_le [DecidableEq ι] (hp : IsTiedPrimes ℓ S₀ V
 
 /-! ### The end of the descent -/
 
-/-- Let `IsTiedPrimes ℓ S₀ V W N P₀ J x` hold: primes outside `S₀` with data and slopes to level
-`ℓ ^ N`, the first one `P₀` with slope `0` and Frobenius element in `W`, and `V i` at Frobenius
-elements with nonzero slope for `i`; here `V i g` says that `g` acts trivially on `T / ℓ ^ M`. Let
-`M < N` and `a ∣ ℓ ^ M`. The tied Selmer group `Sel(J)` consists of the cocycles modulo `a` with the
+/-- Let `IsTiedPrimes p S₀ V W N P₀ J x` hold: primes outside `S₀` with data and slopes to level
+`p ^ N`, the first one `P₀` with slope `0` and Frobenius element in `W`, and `V i` at Frobenius
+elements with nonzero slope for `i`; here `V i g` says that `g` acts trivially on `T / p ^ M`. Let
+`M < N` and `a ∣ p ^ M`. The tied Selmer group `Sel(J)` consists of the cocycles modulo `a` with the
 local conditions of `T`, unramified outside `T.places ∪ J ∪ J̄`, with the ties
 `z(γ_v) = slope • z(φ_v)` at `v ∈ J` and `v̄`. Suppose that some member has a value with a unit
 coordinate, and that for every new auxiliary prime `P` (one that can be added to `J` with any slope
@@ -529,11 +529,11 @@ for `i`), with Frobenius element `φ` and tame generator `γ`, each member lies 
 `T.frobInTameImage`: its values at `φ, φ^{-c}` are the values at `γ, γ^{-c}` of a class with the
 ties of `J` that may ramify also at `P` and `P̄`. Then `Sel(J)` has length at most `T.globalTerm`
 plus `T.placesTerm`. -/
-lemma length_tiedSelmer_le_of_isUnit (hJ : IsTiedPrimes ℓ S₀ V W N P₀ J x)
-    (hV : ∀ g : Gal(Ω/E), V i g ↔ reduceModPow ℓ M T.ρ g = 1) (hN : M < N) (ha : a ∣ ℓ ^ M)
+lemma length_tiedSelmer_le_of_isUnit (hJ : IsTiedPrimes p S₀ V W N P₀ J x)
+    (hV : ∀ g : Gal(Ω/E), V i g ↔ reduceModPow p M T.ρ g = 1) (hN : M < N) (ha : a ∣ p ^ M)
     (h_unit : ∃ z ∈ T.tiedSelmer J J x i a, ∃ (g : Gal(Ω/E)) (k : n), IsUnit (z g k))
-    (h_le_frobInTameImage : ∀ (P : FinPlace E) (l : AuxPrimeData E (ℓ ^ N)),
-      IsNewAuxiliaryPrime ℓ V S₀ J P₀ x i P l →
+    (h_le_frobInTameImage : ∀ (P : FinPlace E) (l : AuxPrimeData E (p ^ N)),
+      IsNewAuxiliaryPrime p V S₀ J P₀ x i P l →
       T.tiedSelmer J J x i a ≤ T.frobInTameImage J x i a P l) :
     length O (T.tiedSelmer J J x i a) ≤ T.globalTerm + T.placesTerm := by
   obtain ⟨z, hz, hz_unit⟩ := h_unit
@@ -547,10 +547,10 @@ lemma length_tiedSelmer_le_of_isUnit (hJ : IsTiedPrimes ℓ S₀ V W N P₀ J x)
       (T.length_dualSelmer_le hJ hV hN ha A R hz hz_unit
         fun P l hl ↦ h_le_frobInTameImage P l hl hz) _
 
-/-- Let `IsTiedPrimes ℓ S₀ V W N P₀ J x` hold: primes outside `S₀` with data and slopes to level
-`ℓ ^ N`, the first one `P₀` with slope `0` and Frobenius element in `W`, and `V i` at Frobenius
-elements with nonzero slope for `i`; here `V i g` says that `g` acts trivially on `T / ℓ ^ M`. Let
-`M < N` and let `ϖ` be a uniformizer with `ϖ ^ e ∣ ℓ ^ M`. The tied Selmer group `Sel(J)` consists
+/-- Let `IsTiedPrimes p S₀ V W N P₀ J x` hold: primes outside `S₀` with data and slopes to level
+`p ^ N`, the first one `P₀` with slope `0` and Frobenius element in `W`, and `V i` at Frobenius
+elements with nonzero slope for `i`; here `V i g` says that `g` acts trivially on `T / p ^ M`. Let
+`M < N` and let `ϖ` be a uniformizer with `ϖ ^ e ∣ p ^ M`. The tied Selmer group `Sel(J)` consists
 of the cocycles with the local conditions of `T`, unramified outside `T.places ∪ J ∪ J̄`, with the
 ties `z(γ_v) = slope • z(φ_v)` at `v ∈ J` and `v̄`. Suppose that modulo `ϖ ^ k`, for all `1 ≤ k ≤ e`
 and all new auxiliary primes `P` (those that can be added to `J` with any slope for `i`), each
@@ -559,10 +559,10 @@ values at the tame generator `γ` and at `γ^{-c}` of a class with the ties of `
 also at `P` and `P̄`. Then `Sel(J)` modulo `ϖ ^ e` has length at most `T.globalTerm` plus
 `T.placesTerm`. -/
 lemma length_tiedSelmer_pow_le {ϖ : O} (hϖ : Irreducible ϖ) {e : ℕ}
-    (hJ : IsTiedPrimes ℓ S₀ V W N P₀ J x) (hV : ∀ g : Gal(Ω/E), V i g ↔ reduceModPow ℓ M T.ρ g = 1)
-    (hN : M < N) (he : ϖ ^ e ∣ ℓ ^ M)
-    (h_le_frobInTameImage : ∀ k ∈ Icc 1 e, ∀ (P : FinPlace E) (l : AuxPrimeData E (ℓ ^ N)),
-      IsNewAuxiliaryPrime ℓ V S₀ J P₀ x i P l →
+    (hJ : IsTiedPrimes p S₀ V W N P₀ J x) (hV : ∀ g : Gal(Ω/E), V i g ↔ reduceModPow p M T.ρ g = 1)
+    (hN : M < N) (he : ϖ ^ e ∣ p ^ M)
+    (h_le_frobInTameImage : ∀ k ∈ Icc 1 e, ∀ (P : FinPlace E) (l : AuxPrimeData E (p ^ N)),
+      IsNewAuxiliaryPrime p V S₀ J P₀ x i P l →
         T.tiedSelmer J J x i (ϖ ^ k) ≤ T.frobInTameImage J x i (ϖ ^ k) P l) :
     length O (T.tiedSelmer J J x i (ϖ ^ e)) ≤ T.globalTerm + T.placesTerm := by
   -- Pass to a level `ϖ ^ k` where the group is no shorter and, unless `k = 0`, has a unit value.
@@ -578,26 +578,26 @@ lemma length_tiedSelmer_pow_le {ϖ : O} (hϖ : Irreducible ϖ) {e : ℕ}
 end SelmerDatum
 
 variable {n : ι → Type} [∀ i : ι, Fintype (n i)] [∀ i : ι, DecidableEq (n i)]
-  (T : ∀ i : ι, SelmerDatum ℓ S₀ g₀ O (n i))
+  (T : ∀ i : ι, SelmerDatum p S₀ g₀ O (n i))
 
 /-! ### The loop over all data and levels -/
 
 /-- The sum of the lengths of the tied Selmer groups `Sel(J)` of `T i` modulo `ϖ ^ k`, over all data
 `i` and all levels `1 ≤ k ≤ i₀`. -/
 def totalTiedLength [Fintype ι] (ϖ : O) (i₀ : ℕ) (J : Finset (FinPlace E)) {N : ℕ}
-    (x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)) : ℕ∞ :=
-  ∑ p ∈ univ ×ˢ Icc 1 i₀, length O ((T p.1).tiedSelmer J J x p.1 (ϖ ^ p.2))
+    (x : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O)) : ℕ∞ :=
+  ∑ entry ∈ univ ×ˢ Icc 1 i₀, length O ((T entry.1).tiedSelmer J J x entry.1 (ϖ ^ entry.2))
 
 section Steps
 
 variable {M N : ℕ} {V : ι → Gal(Ω/E) → Prop} {W : Set Gal(Ω/E)} {P₀ : FinPlace E}
-  {J : Finset (FinPlace E)} {x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)}
+  {J : Finset (FinPlace E)} {x : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O)}
 
 open scoped Classical in
-/-- Let `IsTiedPrimes ℓ S₀ V W N P₀ J x` hold: primes outside `S₀`, the first one `P₀` with
-Frobenius element in `W`, with slopes and with data in `AuxPrimeData E (ℓ ^ N)`. Let `P` with data
+/-- Let `IsTiedPrimes p S₀ V W N P₀ J x` hold: primes outside `S₀`, the first one `P₀` with
+Frobenius element in `W`, with slopes and with data in `AuxPrimeData E (p ^ N)`. Let `P` with data
 `l` be a new auxiliary prime for `i`: one that can be added to `J` with any slope for `i`, so
-`P, P̄ ∉ S₀ ∪ J` and `V i` holds at `l.frob`. Let `ϖ ^ e ∣ ℓ ^ M` and let the residue field be
+`P, P̄ ∉ S₀ ∪ J` and `V i` holds at `l.frob`. Let `ϖ ^ e ∣ p ^ M` and let the residue field be
 finite with more than `2 · card (n i) · e + 1` elements. Suppose that, for some `1 ≤ k ≤ e`, some
 member of the tied Selmer group of `T i` modulo `ϖ ^ k` does not lie in `frobInTameImage`: its
 values at `φ, φ^{-c}` (`φ = l.frob`) are not the values at `γ, γ^{-c}` (`γ = l.tameGenerator`) of a
@@ -606,14 +606,14 @@ slope for datum `i` and slope `0` for the others, so that `totalTiedLength`, the
 and all levels `ϖ ^ m`, `1 ≤ m ≤ e`, of the lengths of the tied Selmer groups, drops. -/
 lemma exists_slope_totalTiedLength_lt [Fintype ι] [DecidableEq ι] {ϖ : O} {e k : ℕ} {i : ι}
     (h_room : 2 * Fintype.card (n i) * e + 1 < Nat.card (ResidueField O))
-    (hJ : IsTiedPrimes ℓ S₀ V W N P₀ J x) {P : FinPlace E} {l : AuxPrimeData E (ℓ ^ N)}
-    (hl : IsNewAuxiliaryPrime ℓ V S₀ J P₀ x i P l) (he : ϖ ^ e ∣ ℓ ^ M) (hk : k ∈ Icc 1 e)
+    (hJ : IsTiedPrimes p S₀ V W N P₀ J x) {P : FinPlace E} {l : AuxPrimeData E (p ^ N)}
+    (hl : IsNewAuxiliaryPrime p V S₀ J P₀ x i P l) (he : ϖ ^ e ∣ p ^ M) (hk : k ∈ Icc 1 e)
     (h_fail : ¬(T i).tiedSelmer J J x i (ϖ ^ k) ≤ (T i).frobInTameImage J x i (ϖ ^ k) P l) :
     ∃ s : Oˣ, totalTiedLength T ϖ e (insert P J) (update x P (l, Pi.single i ↑s)) <
       totalTiedLength T ϖ e J x := by
-  have h_dvd (m : ℕ) (hm : m ∈ Icc 1 e) : ϖ ^ m ∣ ℓ ^ M :=
+  have h_dvd (m : ℕ) (hm : m ∈ Icc 1 e) : ϖ ^ m ∣ p ^ M :=
     (pow_dvd_pow ϖ (mem_Icc.1 hm).2).trans he
-  let x' (u : Oˣ) : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O) :=
+  let x' (u : Oˣ) : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O) :=
     update x P (l, Pi.single i ↑u⁻¹)
   -- At each level `m`, at most `2 · card (n i)` residues in `bad m` are to be avoided, so some unit
   -- `u` is good for all levels.
@@ -656,38 +656,38 @@ lemma exists_slope_totalTiedLength_lt [Fintype ι] [DecidableEq ι] {ϖ : O} {e 
   exact ⟨u⁻¹, sum_lt_sum_of_ne_top (fun (j, m) h_mem ↦ h_le j m (mem_product.1 h_mem).2)
     (fun (j, m) h_mem ↦ h_fin j m (mem_product.1 h_mem).2) (mk_mem_product (mem_univ i) hk) h_lt⟩
 
-/-- Let `IsTiedPrimes ℓ S₀ V W N P₀ J x` hold: primes outside `S₀` with data and slopes to level
-`ℓ ^ N`, the first one `P₀` with slope `0` and Frobenius element in `W`, and `V i` at Frobenius
-elements with nonzero slope for `i`; here `V i g` says that `g` acts trivially on `T i / ℓ ^ M`. Let
-`M < N`, let `ϖ` be a uniformizer with `ϖ ^ e ∣ ℓ ^ M`, and let the residue field be finite with
+/-- Let `IsTiedPrimes p S₀ V W N P₀ J x` hold: primes outside `S₀` with data and slopes to level
+`p ^ N`, the first one `P₀` with slope `0` and Frobenius element in `W`, and `V i` at Frobenius
+elements with nonzero slope for `i`; here `V i g` says that `g` acts trivially on `T i / p ^ M`. Let
+`M < N`, let `ϖ` be a uniformizer with `ϖ ^ e ∣ p ^ M`, and let the residue field be finite with
 more than `2 · card (n i) · e + 1` elements for all `i`. Then there are tied primes `J'` with data
 `x'` and the same `P₀` whose number is at most `#J + totalTiedLength`, the latter summing the
 lengths of the tied Selmer groups for `J` over all data and all levels `ϖ ^ k`, `1 ≤ k ≤ e`, and
 whose tied Selmer groups modulo `ϖ ^ e` have length at most `globalTerm` plus `placesTerm`. -/
 lemma exists_isTiedPrimes_length_tiedSelmer_le [Fintype ι] {ϖ : O} (hϖ : Irreducible ϖ) {e : ℕ}
     (h_room : ∀ i : ι, 2 * Fintype.card (n i) * e + 1 < Nat.card (ResidueField O))
-    (hV : ∀ (i : ι) (g : Gal(Ω/E)), V i g ↔ reduceModPow ℓ M (T i).ρ g = 1) (hN : M < N)
-    (he : ϖ ^ e ∣ ℓ ^ M) (hJ : IsTiedPrimes ℓ S₀ V W N P₀ J x) :
-    ∃ (J' : Finset (FinPlace E)) (x' : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)),
-      IsTiedPrimes ℓ S₀ V W N P₀ J' x' ∧
+    (hV : ∀ (i : ι) (g : Gal(Ω/E)), V i g ↔ reduceModPow p M (T i).ρ g = 1) (hN : M < N)
+    (he : ϖ ^ e ∣ p ^ M) (hJ : IsTiedPrimes p S₀ V W N P₀ J x) :
+    ∃ (J' : Finset (FinPlace E)) (x' : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O)),
+      IsTiedPrimes p S₀ V W N P₀ J' x' ∧
       (#J' : ℕ∞) ≤ #J + totalTiedLength T ϖ e J x ∧
       ∀ i : ι,
         length O ((T i).tiedSelmer J' J' x' i (ϖ ^ e)) ≤ (T i).globalTerm + (T i).placesTerm := by
   classical
   -- Among the sets of tied primes whose size plus sum of lengths is at most that of `(J, x)`, take
   -- one with the least sum of lengths.
-  let Good : Set (Finset (FinPlace E) × (FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O))) :=
-    {p | IsTiedPrimes ℓ S₀ V W N P₀ p.1 p.2 ∧
-      #p.1 + totalTiedLength T ϖ e p.1 p.2 ≤ #J + totalTiedLength T ϖ e J x}
+  let Good : Set (Finset (FinPlace E) × (FinPlace E → AuxPrimeData E (p ^ N) × (ι → O))) :=
+    {entry | IsTiedPrimes p S₀ V W N P₀ entry.1 entry.2 ∧
+      #entry.1 + totalTiedLength T ϖ e entry.1 entry.2 ≤ #J + totalTiedLength T ϖ e J x}
   obtain ⟨⟨J', x'⟩, ⟨hJ', h_total⟩, h_min⟩ :=
-    (InvImage.wf (fun p ↦ totalTiedLength T ϖ e p.1 p.2) wellFounded_lt).has_min Good
+    (InvImage.wf (fun entry ↦ totalTiedLength T ϖ e entry.1 entry.2) wellFounded_lt).has_min Good
       ⟨(J, x), hJ, le_rfl⟩
   refine ⟨J', x', hJ', le_of_add_le_left h_total, fun i ↦
     (T i).length_tiedSelmer_pow_le hϖ hJ' (hV i) hN he fun k hk P l hl ↦ ?_⟩
   -- If an inclusion failed, a further step would be possible.
   by_contra h_fail
   obtain ⟨s, h_lt⟩ := exists_slope_totalTiedLength_lt T (h_room i) hJ' hl he hk h_fail
-  let x'' : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O) := update x' P (l, Pi.single i ↑s)
+  let x'' : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O) := update x' P (l, Pi.single i ↑s)
   -- One more prime is paid for by the drop of the sum.
   have h_total' : #(insert P J') + totalTiedLength T ϖ e (insert P J') x'' ≤
       #J' + totalTiedLength T ϖ e J' x' := by
@@ -700,13 +700,13 @@ end Steps
 
 /-- The sum of the lengths without auxiliary primes. -/
 noncomputable def totalTiedLengthBound [Fintype ι] (ϖ : O) (e : ℕ) : ℕ :=
-  (∑ p ∈ (univ : Finset ι) ×ˢ Icc 1 e,
-    length O (selmerModule (T p.1).ρ (T p.1).places (T p.1).classRelations
-      (QuotSpan (ϖ ^ p.2)))).toNat
+  (∑ entry ∈ (univ : Finset ι) ×ˢ Icc 1 e,
+    length O (selmerModule (T entry.1).ρ (T entry.1).places (T entry.1).classRelations
+      (QuotSpan (ϖ ^ entry.2)))).toNat
 
-/-- Let `ϖ ^ e ∣ ℓ ^ M`, and fix any `V` and `W`. `IsTiedPrimes ℓ S₀ V W N P₀ J x` says that the
-primes of `J` lie outside `S₀` and carry slopes `(x v).2` and data in `AuxPrimeData E (ℓ ^ N)`
-(place, Frobenius element `φ_v`, tame generator `γ_v`, character to `ℤ / ℓ ^ N`), with `φ_v ∈ W`
+/-- Let `ϖ ^ e ∣ p ^ M`, and fix any `V` and `W`. `IsTiedPrimes p S₀ V W N P₀ J x` says that the
+primes of `J` lie outside `S₀` and carry slopes `(x v).2` and data in `AuxPrimeData E (p ^ N)`
+(place, Frobenius element `φ_v`, tame generator `γ_v`, character to `ℤ / p ^ N`), with `φ_v ∈ W`
 for `v = P₀` and `V i` at `φ_v` where the slope for `i` is not zero. A tied Selmer group consists of
 the cocycles with the local conditions of its datum, unramified outside its places, `J` and `J̄`,
 with `z(γ_v) = slope • z(φ_v)` at `v ∈ J` and `v̄`. If all slopes are `0`, the sum
@@ -714,11 +714,11 @@ with `z(γ_v) = slope • z(φ_v)` at `v ∈ J` and `v̄`. If all slopes are `0`
 has a finite bound `b` that depends neither on `N` nor on `P₀`, `J` and `x`. The proof takes the
 sum of the lengths of the groups `Sel(∅)` without auxiliary primes. -/
 lemma totalTiedLengthBound_spec [Fintype ι] (V : ι → Gal(Ω/E) → Prop) (W : Set Gal(Ω/E)) {ϖ : O}
-    {e M : ℕ} (he : ϖ ^ e ∣ ℓ ^ M) :
+    {e M : ℕ} (he : ϖ ^ e ∣ p ^ M) :
     ∀ {N : ℕ} {P₀ : FinPlace E} {J : Finset (FinPlace E)}
-      {x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)},
-      IsTiedPrimes ℓ S₀ V W N P₀ J x → (∀ v ∈ J, (x v).2 = 0) → totalTiedLength T ϖ e J x ≤ totalTiedLengthBound T ϖ e := by
-  have h_dvd (k : ℕ) (hk : k ∈ Icc 1 e) : ϖ ^ k ∣ ℓ ^ M :=
+      {x : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O)},
+      IsTiedPrimes p S₀ V W N P₀ J x → (∀ v ∈ J, (x v).2 = 0) → totalTiedLength T ϖ e J x ≤ totalTiedLengthBound T ϖ e := by
+  have h_dvd (k : ℕ) (hk : k ∈ Icc 1 e) : ϖ ^ k ∣ p ^ M :=
     (pow_dvd_pow ϖ (mem_Icc.1 hk).2).trans he
   -- The groups `Sel(∅)` are finite.
   have h_fin (i : ι) (k : ℕ) (hk : k ∈ Icc 1 e) :
@@ -735,65 +735,65 @@ lemma totalTiedLengthBound_spec [Fintype ι] (V : ι → Gal(Ω/E) → Prop) (W 
 
 open IsDiscreteValuationRing in
 /-- The prime count is one plus the sum of the untied Selmer lengths at the powers of the
-maximal ideal up to the valuation of `ℓ ^ M`. -/
+maximal ideal up to the valuation of `p ^ M`. -/
 noncomputable def tiedPrimeCountBound [Finite ι] (M : ℕ) : ℕ :=
   letI := Fintype.ofFinite ι
-  let e := (addVal O (ℓ ^ M)).toNat
-  1 + (∑ p ∈ (univ : Finset ι) ×ˢ Icc 1 e,
-    length O (selmerModule (T p.1).ρ (T p.1).places (T p.1).classRelations
-      (O ⧸ (IsLocalRing.maximalIdeal O) ^ p.2))).toNat
+  let e := (addVal O (p ^ M)).toNat
+  1 + (∑ entry ∈ (univ : Finset ι) ×ˢ Icc 1 e,
+    length O (selmerModule (T entry.1).ρ (T entry.1).places (T entry.1).classRelations
+      (O ⧸ (IsLocalRing.maximalIdeal O) ^ entry.2))).toNat
 
 open IsDiscreteValuationRing in
 /-- Descent. Let `E` be a CM field, `Gal(Ω/E)` the Galois group of the algebraic closure `Ω` of
-`ℚ` over it, `ℓ` a prime, `O` the integer ring of a finite extension of `ℚ_ℓ`, and `T i` finitely
+`ℚ` over it, `p` a prime, `O` the integer ring of a finite extension of `ℚ_p`, and `T i` finitely
 many Selmer data: Galois lattices `O ^ (n i)` of rank `card (n i)` with local conditions, unramified
 outside the finite set `S₀` of places, on which `det(g - 1) ≠ 0` for `g = g₀, g₀^{-c}`, where
 `g^{-c}` is the inverse of the complex conjugate of `g`. Let `g₀` be inertial at a place of `S₀`
-prime to `ℓ`, let `W` be a neighbourhood of `g₀`, and let the residue field have more than
-`2 · card (n i) · v(ℓ ^ M) + 1` elements for all `i`. There is an integer `s` such that for every
+prime to `p`, let `W` be a neighbourhood of `g₀`, and let the residue field have more than
+`2 · card (n i) · v(p ^ M) + 1` elements for all `i`. There is an integer `s` such that for every
 `N > M` there is a set `J` of at most `s` primes that satisfies `IsTiedPrimes` and whose tied
-Selmer groups modulo `ℓ ^ M` have length at most `globalTerm + placesTerm`.
+Selmer groups modulo `p ^ M` have length at most `globalTerm + placesTerm`.
 
 `IsTiedPrimes` says that the primes `v ∈ J` have prime norm, that they and their conjugates are
 distinct and outside `S₀`, and that each carries slopes `(x v).2` and data `(x v).1` (place,
-Frobenius element `φ_v`, tame generator `γ_v`, character to `ℤ / ℓ ^ N`); the first prime `P₀` has
+Frobenius element `φ_v`, tame generator `γ_v`, character to `ℤ / p ^ N`); the first prime `P₀` has
 slope `0` and `φ_v ∈ W`, no other prime of `J` or `S₀` divides its norm, the characters take
 prescribed values at the Frobenius elements of the later primes, and `φ_v` and `φ_v^{-c}` act
-trivially on `T i / ℓ ^ M` where the slope for `i` is not zero.
+trivially on `T i / p ^ M` where the slope for `i` is not zero.
 
-The tied Selmer group `(T i).tiedSelmer J J x i (ℓ ^ M)` consists of the classes `z` modulo `ℓ ^ M`
+The tied Selmer group `(T i).tiedSelmer J J x i (p ^ M)` consists of the classes `z` modulo `p ^ M`
 that satisfy the local conditions, are unramified outside `(T i).places ∪ J ∪ J̄`, and satisfy the
 ties `z(γ_v) = (x v).2 i • z(φ_v)` between tame generator and Frobenius element at the primes
 `v ∈ J` and their conjugates. For a datum `T`, `T.globalTerm` is the supremum over `a ≠ 0` of the
 lengths of `Hom_G(T / a, (T / a)^{*c})`, with `*c` the dual twisted by complex conjugation, and
-`T.placesTerm` is the sum, over the places of `T.places` prime to `ℓ`, of the supremum over
+`T.placesTerm` is the sum, over the places of `T.places` prime to `p`, of the supremum over
 `a ≠ 0` of the excess length of the local cocycles over `T / a`. -/
 theorem exists_isTiedPrimes_length_le_with_bound [Finite ι]
-    (hg₀ : g₀ ∈ inertiaAbove (S₀ \ placesDividing E ℓ)) (M : ℕ)
+    (hg₀ : g₀ ∈ inertiaAbove (S₀ \ placesDividing E p)) (M : ℕ)
     (h_room : ∀ i : ι,
-      2 * Fintype.card (n i) * addVal O (ℓ ^ M) + 1 < Nat.card (ResidueField O))
+      2 * Fintype.card (n i) * addVal O (p ^ M) + 1 < Nat.card (ResidueField O))
     {W : Set Gal(Ω/E)} (hW : W ∈ nhds g₀) :
     ∀ N > M, ∃ (P₀ : FinPlace E) (J : Finset (FinPlace E))
-      (x : FinPlace E → AuxPrimeData E (ℓ ^ N) × (ι → O)),
-      IsTiedPrimes ℓ S₀ (fun (i : ι) (g : Gal(Ω/E)) ↦ reduceModPow ℓ M (T i).ρ g = 1) W N P₀ J x ∧
+      (x : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O)),
+      IsTiedPrimes p S₀ (fun (i : ι) (g : Gal(Ω/E)) ↦ reduceModPow p M (T i).ρ g = 1) W N P₀ J x ∧
       #J ≤ tiedPrimeCountBound T M ∧
       ∀ i : ι,
-        length O ((T i).tiedSelmer J J x i (ℓ ^ M)) ≤ (T i).globalTerm + (T i).placesTerm := by
+        length O ((T i).tiedSelmer J J x i (p ^ M)) ≤ (T i).globalTerm + (T i).placesTerm := by
   have : Fintype ι := Fintype.ofFinite ι
   obtain ⟨ϖ, hϖ⟩ := exists_irreducible O
-  obtain ⟨e, he⟩ : ∃ e : ℕ, Associated ((ℓ : O) ^ M) (ϖ ^ e) :=
+  obtain ⟨e, he⟩ : ∃ e : ℕ, Associated ((p : O) ^ M) (ϖ ^ e) :=
     associated_pow_irreducible (NeZero.ne _) hϖ
-  have hval : addVal O (ℓ ^ M) = (e : ℕ∞) :=
+  have hval : addVal O (p ^ M) = (e : ℕ∞) :=
     ((addVal_eq_iff_associated _ _).2 he).trans (hϖ.addVal_pow _)
   rw [hval] at h_room
-  let V (i : ι) (g : Gal(Ω/E)) : Prop := reduceModPow ℓ M (T i).ρ g = 1
+  let V (i : ι) (g : Gal(Ω/E)) : Prop := reduceModPow p M (T i).ρ g = 1
   have hbound : tiedPrimeCountBound T M = 1 + totalTiedLengthBound T ϖ e := by
     simp only [tiedPrimeCountBound, totalTiedLengthBound, hval, ENat.toNat_natCast]
-    refine congrArg (fun l : ℕ∞ ↦ 1 + l.toNat) (Finset.sum_congr (by ext p; simp) fun p _ ↦ ?_)
-    have h_ideal : IsLocalRing.maximalIdeal O ^ p.2 = Ideal.span {ϖ ^ p.2} := by
+    refine congrArg (fun l : ℕ∞ ↦ 1 + l.toNat) (Finset.sum_congr (by ext entry; simp) fun entry _ ↦ ?_)
+    have h_ideal : IsLocalRing.maximalIdeal O ^ entry.2 = Ideal.span {ϖ ^ entry.2} := by
       rw [hϖ.maximalIdeal_eq, Ideal.span_singleton_pow]
     exact congrArg (fun I : Ideal O ↦
-      length O (selmerModule (T p.1).ρ (T p.1).places (T p.1).classRelations (O ⧸ I))) h_ideal
+      length O (selmerModule (T entry.1).ρ (T entry.1).places (T entry.1).classRelations (O ⧸ I))) h_ideal
   intro N hN
   -- Start from the first prime alone, with slopes `0`, and descend.
   obtain ⟨P₀, l, hJ⟩ := exists_isTiedPrimes_singleton (O := O) hg₀ hW V N
@@ -802,7 +802,7 @@ theorem exists_isTiedPrimes_length_le_with_bound [Finite ι]
   refine ⟨P₀, J, x, hJ', ?_, fun i ↦ ?_⟩
   · rw [hbound]
     exact_mod_cast h_card.trans (add_le_add_right (totalTiedLengthBound_spec T V W he.symm.dvd hJ fun _ _ ↦ rfl) _)
-  · -- The ideals `(ℓ ^ M)` and `(ϖ ^ e)` are equal.
+  · -- The ideals `(p ^ M)` and `(ϖ ^ e)` are equal.
     refine le_of_eq_of_le ?_ (h_short i)
     unfold SelmerDatum.tiedSelmer QuotSpan
     rw [Ideal.span_singleton_eq_span_singleton.2 he]

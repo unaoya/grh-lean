@@ -1,5 +1,6 @@
 module
 
+public import New.ThetaLift.DescentPair.ProjectionDenominators
 public import New.GoodTwists.Denominators.RibetOperators
 
 /-!
@@ -19,7 +20,7 @@ The *chain* at a place of norm `q` is `∏ (X - q ^ i)`, `i < t'`, with `t' = O.
   on `Z` preserves the Hecke eigenspaces, has eigenvalues of valuation at most
   `New.Selmer.liftValuationBound` and takes projections of integral forms orthogonal to the false
   lifts to integral forms.
-* `New.Selmer.denominatorLe_clearingBound`: scaling by a common multiple of the class-stabiliser
+* `New.Selmer.denominatorLe_projectionDenominatorValuationBound`: scaling by a common multiple of the class-stabiliser
   orders clears the denominator of the integral pairing. This adds the valuation of that
   multiple to the bound for the eigenvalues.
 
@@ -34,7 +35,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-For a twist with short Selmer groups, an operator of bounded ℓ-adic valuation clears the denominator
+For a twist with short Selmer groups, an operator of bounded p-adic valuation clears the denominator
 of the projection to theta lifts on integral forms orthogonal to the false lifts. The bound counts
 local losses, class number, level, odd classes and congruences between the characters; the orders of
 the even classes, where Vandiver's conjecture lives, do not enter. Ribet-type bounds, Taylor–Wiles
@@ -109,15 +110,15 @@ lemma typeProjection_sub_starProjection_mem {E : Type} [Field E] [CMType E] [Wei
   rw [← isSymmetric_typeProjection, typeProjection_eq_self_of_mem_range hu_range, h_test u hu_false]
 
 /-- The labels, eigensystem and twisted lattice data supplied for a lift generator. -/
-structure LiftGeneratorData {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E] (ℓ : ℕ) [ThePrime ℓ]
+structure LiftGeneratorData {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E] (p : ℕ) [ThePrime p]
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     (O : DescentPair E r n) where
   labels : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]
   eigenvalues : FinPlace E → ℕ → ℂ
-  rep : GalRep ℓ E r
+  rep : GalRep p E r
   pair : DescentPair E r n
   inertiaElement : Gal(Ω/E)
-  scalar : intQpBar ℓ
+  scalar : intQpBar p
 
 /-- A lift (`O.HasLiftHeckePolynomial`: a form whose Hecke polynomials are those of the lift of some
 eigenvalues `z`) is an eigenvector of every Hecke polynomial operator, so the span of a set of lifts
@@ -140,7 +141,7 @@ provided every nonzero isotypic form in the range of the label projection outsid
 to a weak lift. A Hecke polynomial on the supplied base level annihilates those weak lifts. -/
 lemma typeProjection_sub_starProjection_mem_of_isOrthogonalToFalseLifts
     {F : Type} [Field F] [CMType F] [WeilData F] [EmbeddedNumberField F]
-    {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
+    {p : ℕ} [ThePrime p] [PadicIso p]
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] [Nonempty n]
     {O : DescentPair F r n} {c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]}
     {groupOrder : ℕ} (B : BaseLevel (stdSpace F n) (O.columnCount, O.detExp) groupOrder)
@@ -160,9 +161,9 @@ lemma typeProjection_sub_starProjection_mem_of_isOrthogonalToFalseLifts
   exact typeProjection_sub_starProjection_mem hZ_hecke hZ_type h_le hy fun x v hv hx hM ↦
     h_kill x v ⟨hx.mem, h_base v hv⟩ hx.ne_zero (h_weak x v hv hx hM)
 
-/-- A form is integral at the place of `ℂ_ℓ` given by `ιℓ` (gauge at most `1` everywhere) if and
-only if its algebraic form has `ℓ`-integral coordinates at the points integral above `ℓ`. -/
-lemma mem_integralForm_ofIso_iff {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E] {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
+/-- A form is integral at the place of `ℂ_p` given by `ιℓ` (gauge at most `1` everywhere) if and
+only if its algebraic form has `p`-integral coordinates at the points integral above `p`. -/
+lemma mem_integralForm_ofIso_iff {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E] {p : ℕ} [ThePrime p] [PadicIso p]
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair E r n}
     {y : O.FormV} :
     y ∈ IntegralForm (PadicPlace.ofIso ιℓ) ↔ y.toSmoothForm ∈ BaseLevel.EllIntegralForm := by
@@ -177,26 +178,26 @@ lemma mem_integralForm_ofIso_iff {E : Type} [Field E] [CMType E] [WeilData E] [E
 
 /-- Project to forms of type `c` and apply the diagonal operator with eigenvalues `ιℓ.symm (s x)`. -/
 noncomputable def diagOpOnType {E : Type} [Field E] [CMType E] [WeilData E]
-    [EmbeddedNumberField E] {ℓ : ℕ} [ThePrime ℓ]
-    [PadicIso ℓ] {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    [EmbeddedNumberField E] {p : ℕ} [ThePrime p]
+    [PadicIso p] {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {O : DescentPair E r n} {groupOrder : ℕ}
     {B : BaseLevel (stdSpace E n) (O.columnCount, O.detExp) groupOrder}
     {J : Type} [Finite J] {L : J → FinPlace E}
     (c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X])
-    (s : B.Eigensystem L → PadicAlgCl ℓ) :
+    (s : B.Eigensystem L → PadicAlgCl p) :
     O.FormV →ₗ[ℂ] (stdSpace E n).AlgebraicForm (O.columnCount, O.detExp) :=
   B.diagOp s ∘ₗ toSmoothForm ∘ₗ typeProjection O c
 
 /-- At each system `x`, `B.diagOp s' ∘ toSmoothForm ∘ typeProjection O c` multiplies a form of `x`
 in the range of `typeProjection O c` by `ιℓ.symm (s' x)`. -/
 lemma diagOp_toSmoothForm_typeProjection {E : Type} [Field E] [CMType E] [WeilData E]
-    [EmbeddedNumberField E] {ℓ : ℕ} [ThePrime ℓ]
-    [PadicIso ℓ] {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    [EmbeddedNumberField E] {p : ℕ} [ThePrime p]
+    [PadicIso p] {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {O : DescentPair E r n} {groupOrder : ℕ}
     {B : BaseLevel (stdSpace E n) (O.columnCount, O.detExp) groupOrder}
     {J : Type} [Finite J] {L : J → FinPlace E}
     {c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]}
-    (s' : B.Eigensystem L → PadicAlgCl ℓ) (x : B.Eigensystem L) {v : O.FormV}
+    (s' : B.Eigensystem L → PadicAlgCl p) (x : B.Eigensystem L) {v : O.FormV}
     (hv : v ∈ (typeProjection O c).range) (hx : IsNonzeroIn v x.val) :
     B.diagOp s' (typeProjection O c v).toSmoothForm = ιℓ.symm (s' x) • v.toSmoothForm := by
   rw [typeProjection_eq_self_of_mem_range hv]
@@ -204,13 +205,13 @@ lemma diagOp_toSmoothForm_typeProjection {E : Type} [Field E] [CMType E] [WeilDa
 
 /-- The scalar multiple of the operator acts diagonally on a form of type `c` in one system. -/
 lemma smul_diagOpOnType_apply {E : Type} [Field E] [CMType E] [WeilData E]
-    [EmbeddedNumberField E] {ℓ : ℕ} [ThePrime ℓ]
-    [PadicIso ℓ] {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    [EmbeddedNumberField E] {p : ℕ} [ThePrime p]
+    [PadicIso p] {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {O : DescentPair E r n} {groupOrder : ℕ}
     {B : BaseLevel (stdSpace E n) (O.columnCount, O.detExp) groupOrder}
     {J : Type} [Finite J] {L : J → FinPlace E}
     {c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]}
-    (a : ℂ) (s' : B.Eigensystem L → PadicAlgCl ℓ) (x : B.Eigensystem L) {v : O.FormV}
+    (a : ℂ) (s' : B.Eigensystem L → PadicAlgCl p) (x : B.Eigensystem L) {v : O.FormV}
     (hv : v ∈ (typeProjection O c).range) (hx : IsNonzeroIn v x.val) :
     (a • diagOpOnType c s') v = (a * ιℓ.symm (s' x)) • v.toSmoothForm := by
   simp only [diagOpOnType, LinearMap.smul_apply, LinearMap.comp_apply,
@@ -220,7 +221,7 @@ lemma smul_diagOpOnType_apply {E : Type} [Field E] [CMType E] [WeilData E]
 vanish on the systems of all generators that have that component. -/
 lemma diagOp_typeProjection_eq_zero_of_mem_span
     {F : Type} [Field F] [CMType F] [WeilData F] [EmbeddedNumberField F]
-    {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
+    {p : ℕ} [ThePrime p] [PadicIso p]
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {O : DescentPair F r n} {groupOrder : ℕ}
     {B : BaseLevel (stdSpace F n) (O.columnCount, O.detExp) groupOrder}
@@ -231,7 +232,7 @@ lemma diagOp_typeProjection_eq_zero_of_mem_span
       v ∈ (typeProjection O c).range ∧
         ∃ x : Isotypic (stdSpace F n) (O.columnCount, O.detExp), IsNonzeroIn v x)
     (h_base : ∀ y ∈ (typeProjection O c).range, y.toSmoothForm ∈ B.FormOfLevel ![])
-    {s : B.Eigensystem L → PadicAlgCl ℓ}
+    {s : B.Eigensystem L → PadicAlgCl p}
     (hs : ∀ x : B.Eigensystem L,
       (∃ v : O.FormV, v ∈ A ∧ IsNonzeroIn v x.val) → s x = 0)
     {z : O.FormV} (hz : z ∈ span ℂ (A)) :
@@ -252,7 +253,7 @@ multiplied by its eigenvalue. The prescribed valuation bound transfers to the ei
 of the distinguished vector `v₀`. -/
 lemma exists_linearMap_eq_smul_mem_integralForm
     {F : Type} [Field F] [CMType F] [WeilData F] [EmbeddedNumberField F]
-    {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
+    {p : ℕ} [ThePrime p] [PadicIso p]
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] [Nonempty n]
     {O : DescentPair F r n} {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
     {A : Set O.FormV} (h_span : Z ≤ span ℂ A)
@@ -270,21 +271,21 @@ lemma exists_linearMap_eq_smul_mem_integralForm
       groupOrder • (typeProjection O c y).toSmoothForm ∈ BaseLevel.EllIntegralForm)
     {v₀ : O.FormV} (hv₀c : v₀ ∈ (typeProjection O c).range)
     {x₀ : Isotypic (stdSpace F n) (O.columnCount, O.detExp)} (hx₀ : IsNonzeroIn v₀ x₀)
-    {J : Type} [Finite J] {L : J → FinPlace F} (s : B.Eigensystem L → PadicAlgCl ℓ)
+    {J : Type} [Finite J] {L : J → FinPlace F} (s : B.Eigensystem L → PadicAlgCl p)
     {valuationBound : ENNReal}
     (h_val : ∀ x : B.Eigensystem L, x.val = x₀ →
-      ellVal (ℓ := ℓ) (groupOrder ^ 2 * s x) ≤ valuationBound)
+      ellVal (ℓ := p) (groupOrder ^ 2 * s x) ≤ valuationBound)
     (h_op : ∀ l ∈ B.FormOfLevel ![], groupOrder • l ∈ BaseLevel.EllIntegralForm →
       ∀ y ∈ B.FormOfLevel ![],
-      (∀ s' : B.Eigensystem L → PadicAlgCl ℓ,
+      (∀ s' : B.Eigensystem L → PadicAlgCl p,
         (∀ x : B.Eigensystem L, (∃ v ∈ A, IsNonzeroIn v x.val) → s' x = 0) → B.diagOp s' y = 0) →
-      (∀ s' : B.Eigensystem L → PadicAlgCl ℓ,
+      (∀ s' : B.Eigensystem L → PadicAlgCl p,
         (∀ x : B.Eigensystem L, x.val ∈ B.Eigensystem ![] → ¬IsWeakLift O x.val → s' x = 0) →
         B.diagOp s' l = B.diagOp s' y) →
       groupOrder • groupOrder • B.diagOp s y ∈ BaseLevel.EllIntegralForm) :
     ∃ G : O.FormV →ₗ[ℂ] (stdSpace F n).AlgebraicForm (O.columnCount, O.detExp),
       (∀ v ∈ A, ∃ μ : ℂ, G v = μ • v.toSmoothForm) ∧
-      (∀ μ : ℂ, G v₀ = μ • v₀.toSmoothForm → ellVal (ℓ := ℓ) (ιℓ μ) ≤ valuationBound) ∧
+      (∀ μ : ℂ, G v₀ = μ • v₀.toSmoothForm → ellVal (ℓ := p) (ιℓ μ) ≤ valuationBound) ∧
       ∀ y : O.FormV, y ∈ IntegralForm (PadicPlace.ofIso ιℓ) → O.IsOrthogonalToFalseLifts E Zᗮ y →
         ∀ w : O.FormV, w.toSmoothForm = G (Z.starProjection y) →
           w ∈ IntegralForm (PadicPlace.ofIso ιℓ) := by
@@ -306,11 +307,11 @@ lemma exists_linearMap_eq_smul_mem_integralForm
     rw [h_eq, map_mul, map_pow, map_natCast, RingEquiv.apply_symm_apply]
     exact h_val (sys hv₀c hx₀) rfl
   -- The component of type `c` of the projection of `y` is supported on `𝓧`.
-  have h_supp (s' : B.Eigensystem L → PadicAlgCl ℓ)
+  have h_supp (s' : B.Eigensystem L → PadicAlgCl p)
       (hs' : ∀ x : B.Eigensystem L, (∃ v ∈ A, IsNonzeroIn v x.val) → s' x = 0) : G s' (Z.starProjection y) = 0 :=
     diagOp_typeProjection_eq_zero_of_mem_span h_case h_base hs' (h_span (Z.starProjection_apply_mem y))
   -- It agrees with the component of type `c` of `y` at the weak lifts.
-  have h_agree (s' : B.Eigensystem L → PadicAlgCl ℓ)
+  have h_agree (s' : B.Eigensystem L → PadicAlgCl p)
       (hs' : ∀ x : B.Eigensystem L, x.val ∈ B.Eigensystem ![] → ¬IsWeakLift O x.val → s' x = 0) :
       G s' y = G s' (Z.starProjection y) := by
     refine (LinearMap.sub_mem_ker_iff (f := G s')).1
@@ -367,7 +368,7 @@ places outside the level. Integrality is tested on the projections to `Z` of int
 orthogonal to the false lifts. -/
 theorem exists_operator_ellVal_le_liftValuationBound
     {E : Type} [Field E] [CMType E] [WeilData E] [EmbeddedNumberField E]
-    {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
+    {p : ℕ} [ThePrime p] [PadicIso p]
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {O : DescentPair E r n} {e : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
     {ram sel localDefect error : ENNReal}
@@ -377,14 +378,14 @@ theorem exists_operator_ellVal_le_liftValuationBound
       ∃ G : O.FormV →ₗ[ℂ] (stdSpace E n).AlgebraicForm (O.columnCount, O.detExp),
         (∀ v ∈ A, ∃ μ : ℂ, G v = μ • v.toSmoothForm) ∧
         (∀ μ : ℂ, G v₀ = μ • v₀.toSmoothForm →
-          ellVal (ℓ := ℓ) (ιℓ μ) ≤ liftValuationBound (card r) O.rankDiff ram sel localDefect error) ∧
+          ellVal (ℓ := p) (ιℓ μ) ≤ liftValuationBound (card r) O.rankDiff ram sel localDefect error) ∧
         ∀ y : O.FormV, y ∈ IntegralForm (PadicPlace.ofIso ιℓ) →
           O.IsOrthogonalToFalseLifts e Zᗮ y →
           ∀ w : O.FormV, w.toSmoothForm = G (Z.starProjection y) →
             w ∈ IntegralForm (PadicPlace.ofIso ιℓ)) :
     ∃ Λ : Module.End ℂ Z,
       PreservesHeckeEigenspaces Λ ∧
-      (∀ μ : ℂ, Λ.HasEigenvalue μ → ellVal (ℓ := ℓ) (ιℓ μ) ≤ liftValuationBound (card r) O.rankDiff ram sel
+      (∀ μ : ℂ, Λ.HasEigenvalue μ → ellVal (ℓ := p) (ιℓ μ) ≤ liftValuationBound (card r) O.rankDiff ram sel
           localDefect error) ∧
       ∀ y : O.FormV, y ∈ IntegralForm (PadicPlace.ofIso ιℓ) → O.IsOrthogonalToFalseLifts e Zᗮ y →
         (Λ (Z.orthogonalProjectionOnto y) : O.FormV) ∈ IntegralForm (PadicPlace.ofIso ιℓ) := by
@@ -398,8 +399,8 @@ theorem exists_operator_ellVal_le_liftValuationBound
   let b : Basis ι ℂ Z := (Basis.span h_indep).map (LinearEquiv.ofEq _ _ h_eq)
   have hb (k : ι) : (b k : O.FormV) = ω k := by simp [b, Basis.span_apply]
   choose G hG_eig hG_bound hG_int using fun k : ι ↦ h_local (ω k) (hωA k)
-  have h_eigenvalue (k p : ι) : ∃ μ : ℂ, G k (ω p) = μ • (ω p).toSmoothForm :=
-    hG_eig k (ω p) (hωA p)
+  have h_eigenvalue (k basisIndex : ι) : ∃ μ : ℂ, G k (ω basisIndex) = μ • (ω basisIndex).toSmoothForm :=
+    hG_eig k (ω basisIndex) (hωA basisIndex)
   choose eig h_eig using h_eigenvalue
   let Good : Set (Module.End ℂ Z) := {Λ | ∀ y : O.FormV,
     y ∈ IntegralForm (PadicPlace.ofIso ιℓ) → O.IsOrthogonalToFalseLifts e Zᗮ y →
@@ -409,16 +410,16 @@ theorem exists_operator_ellVal_le_liftValuationBound
     -- both sides are linear in the vector of `Z` and agree on the basis `b`
     have h_lin : (toSmoothForm : O.FormV →ₗ[ℂ] (stdSpace E n).AlgebraicForm (O.columnCount, O.detExp)) ∘ₗ
         Z.subtype ∘ₗ Matrix.toLin b b (Matrix.diagonal (eig k)) = G k ∘ₗ Z.subtype :=
-      b.ext fun p ↦ by simp [Matrix.diagonal, hb, h_eig]
+      b.ext fun basisIndex ↦ by simp [Matrix.diagonal, hb, h_eig]
     exact hG_int k y hy_int hy _ (LinearMap.congr_fun h_lin (Z.orthogonalProjectionOnto y))
-  have h_comb (G' : ι → Module.End ℂ Z) (d : ι → PadicAlgCl ℓ) (hG' : ∀ p : ι, G' p ∈ Good)
-      (hd : ∀ p : ι, ‖d p‖ ≤ 1) : ∑ p : ι, ιℓ.symm (d p) • G' p ∈ Good := by
+  have h_comb (G' : ι → Module.End ℂ Z) (d : ι → PadicAlgCl p) (hG' : ∀ basisIndex : ι, G' basisIndex ∈ Good)
+      (hd : ∀ basisIndex : ι, ‖d basisIndex‖ ≤ 1) : ∑ basisIndex : ι, ιℓ.symm (d basisIndex) • G' basisIndex ∈ Good := by
     intro y hy_int hy
     simp only [LinearMap.sum_apply, LinearMap.smul_apply, Submodule.coe_sum, Submodule.coe_smul]
-    have h_nnnorm (p : ι) : ‖d p‖₊ ≤ 1 := hd p
-    exact sum_mem fun p _ ↦
-      (IntegralForm _).smul_mem ⟨ιℓ.symm (d p), by simpa [PadicPlace.ιₚ_ofIso] using h_nnnorm p⟩
-        (hG' p y hy_int hy)
+    have h_nnnorm (basisIndex : ι) : ‖d basisIndex‖₊ ≤ 1 := hd basisIndex
+    exact sum_mem fun basisIndex _ ↦
+      (IntegralForm _).smul_mem ⟨ιℓ.symm (d basisIndex), by simpa [PadicPlace.ιₚ_ofIso] using h_nnnorm basisIndex⟩
+        (hG' basisIndex y hy_int hy)
   obtain ⟨μ, hμ_good, hμ_ge⟩ : ∃ μ : ι → ℂ, Matrix.toLin b b (Matrix.diagonal μ) ∈ Good ∧
       ∀ k : ι, ‖ιℓ (eig k k)‖ ≤ ‖ιℓ (μ k)‖ :=
     exists_diagonal_mem_norm_ge b h_comb eig h_good
@@ -430,27 +431,27 @@ theorem exists_operator_ellVal_le_liftValuationBound
       _ ≤ liftValuationBound (card r) O.rankDiff ram sel
           localDefect error := hG_bound k (eig k k) (h_eig k k)
 
-/-- If `N * ιℓ μ` has `ℓ`-adic valuation at most `B` for every eigenvalue `μ` of `Λ`, then the
-determinant of `N • Λ` has `ℓ`-adic norm at least `exp (-(finrank ℂ Z * (B * log ℓ)))`. -/
-lemma exp_le_norm_det_smul_of_ellVal_le {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {Z : Type}
+/-- If `N * ιℓ μ` has `p`-adic valuation at most `B` for every eigenvalue `μ` of `Λ`, then the
+determinant of `N • Λ` has `p`-adic norm at least `exp (-(finrank ℂ Z * (B * log p)))`. -/
+lemma exp_le_norm_det_smul_of_ellVal_le {p : ℕ} [ThePrime p] [PadicIso p] {Z : Type}
     [AddCommGroup Z] [Module ℂ Z] [Module.Finite ℂ Z] (N : ℕ) (Λ : Module.End ℂ Z) (B : NNReal)
-    (h_eig : ∀ μ : ℂ, Λ.HasEigenvalue μ → ellVal ((N : PadicAlgCl ℓ) * ιℓ μ) ≤ B) :
-    exp (-(finrank ℂ Z * (B * log ℓ))) ≤ ‖ιℓ (LinearMap.det ((N : ℂ) • Λ))‖ := by
-  let ε : NNReal := ⟨exp (-(B * log ℓ)), (exp_pos _).le⟩
-  have h_eig' (μ : ℂ) (hμ : Λ.HasEigenvalue μ) : ε ≤ ‖(N : PadicAlgCl ℓ) * ιℓ μ‖₊ :=
+    (h_eig : ∀ μ : ℂ, Λ.HasEigenvalue μ → ellVal ((N : PadicAlgCl p) * ιℓ μ) ≤ B) :
+    exp (-(finrank ℂ Z * (B * log p))) ≤ ‖ιℓ (LinearMap.det ((N : ℂ) • Λ))‖ := by
+  let ε : NNReal := ⟨exp (-(B * log p)), (exp_pos _).le⟩
+  have h_eig' (μ : ℂ) (hμ : Λ.HasEigenvalue μ) : ε ≤ ‖(N : PadicAlgCl p) * ιℓ μ‖₊ :=
     NNReal.coe_le_coe.1 (calc
-      (ε : ℝ) = exp (-(B * log ℓ)) := rfl
-      _ = (ℓ : ℝ) ^ (-(B : ℝ)) := by simp [rpow_def_of_pos, NeZero.pos, mul_comm]
+      (ε : ℝ) = exp (-(B * log p)) := rfl
+      _ = (p : ℝ) ^ (-(B : ℝ)) := by simp [rpow_def_of_pos, NeZero.pos, mul_comm]
       _ ≤ _ := ellVal_le_iff.1 (h_eig μ hμ))
   rw [← mul_neg, exp_nat_mul, LinearMap.det_smul, map_mul, map_pow, map_natCast]
   exact_mod_cast pow_finrank_le_nnnorm_det Λ _ h_eig'
 
 /-- Multiplication by a common multiple of the level class-stabiliser orders clears the
-pairing of the output with forms that are integral above `ℓ`. If the corresponding increase
+pairing of the output with forms that are integral above `p`. If the corresponding increase
 in eigenvalue valuations fits within `card r * bound`, the scaled operator certifies
-`DenominatorLe` with logarithmic bound `bound * log ℓ`. -/
-theorem denominatorLe_clearingBound {E : Type} [Field E] [CMType E] [WeilData E]
-    [EmbeddedNumberField E] {ℓ : ℕ} [ThePrime ℓ] (ι : PadicIso ℓ)
+`DenominatorLe` with logarithmic bound `bound * log p`. -/
+theorem denominatorLe_projectionDenominatorValuationBound {E : Type} [Field E] [CMType E] [WeilData E]
+    [EmbeddedNumberField E] {p : ℕ} [ThePrime p] (ι : PadicIso p)
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {O : DescentPair E r n} {e : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
     {groupOrder : ℕ} (h_groupOrder : groupOrder ≠ 0)
@@ -458,30 +459,32 @@ theorem denominatorLe_clearingBound {E : Type} [Field E] [CMType E] [WeilData E]
       Nat.card (classAut stdRatPoints (levelOf O.placeAt (descentResidueLevel O.toLevelPlaces O.incl)) g) ∣
         groupOrder)
     (Λ : Module.End ℂ Z) {valuationBound : ENNReal} {bound : NNReal}
-    (h_eig : ∀ μ : ℂ, Λ.HasEigenvalue μ → ellVal (ℓ := ℓ) (ι.ιℓ μ) ≤ valuationBound)
+    (h_eig : ∀ μ : ℂ, Λ.HasEigenvalue μ → ellVal (ℓ := p) (ι.ιℓ μ) ≤ valuationBound)
     (h_int : ∀ y ∈ IntegralForm (PadicPlace.ofIso ι.ιℓ),
       O.IsOrthogonalToFalseLifts e Zᗮ y →
         (Λ (Z.orthogonalProjectionOnto y) : O.FormV) ∈ IntegralForm (PadicPlace.ofIso ι.ιℓ))
-    (h_budget : valuationBound + padicValNat ℓ groupOrder ≤ card r * bound) :
-    DenominatorLe ι.ιℓ O e Z (bound * log ℓ) := by
-  let _ : PadicIso ℓ := ι
-  refine ⟨(groupOrder : ℂ) • Λ, ?_, fun y' hy' hy'_test ↦ ⟨?_, fun y hy ↦ ?_⟩⟩
+    (h_budget : valuationBound + padicValNat p groupOrder ≤ card r * bound) :
+    DenominatorLe ι.ιℓ O e Z (bound * log p) := by
+  let _ : PadicIso p := ι
+  refine ⟨(groupOrder : ℂ) • Λ, ⟨?_, ?_⟩, ?_⟩
   · -- the determinant is the product of the eigenvalues, each of valuation at most
     -- `card r * bound`
     have h_val (μ : ℂ) (hμ : Λ.HasEigenvalue μ) :
-        ellVal ((groupOrder : PadicAlgCl ℓ) * ιℓ μ) ≤ card r * bound := by
+        ellVal ((groupOrder : PadicAlgCl p) * ιℓ μ) ≤ card r * bound := by
       grw [ellVal_mul_le, ellVal_natCast h_groupOrder, h_eig μ hμ, add_comm]
       exact h_budget
-    calc exp (-(finrank ℂ Z * (card r * (bound * log ℓ))))
-        = exp (-(finrank ℂ Z * (((card r * bound : NNReal) : ℝ) * log ℓ))) := by
+    calc exp (-(finrank ℂ Z * (card r * (bound * log p))))
+        = exp (-(finrank ℂ Z * (((card r * bound : NNReal) : ℝ) * log p))) := by
           push_cast
           ring_nf
       _ ≤ ‖ιℓ (LinearMap.det ((groupOrder : ℂ) • Λ))‖ :=
           exp_le_norm_det_smul_of_ellVal_le _ Λ _ h_val
   · -- an integer multiple of an integral form is integral
+    intro y' hy' hy'_test
     rw [LinearMap.smul_apply, Submodule.coe_smul, Nat.cast_smul_eq_nsmul ℂ]
     exact nsmul_mem (h_int y' hy' hy'_test) _
   · -- with the factor `groupOrder` the pairing is integral
+    intro y' hy' hy'_test y hy
     have h_pair : ‖(PadicPlace.ofIso ιℓ).ιₚ
         (groupOrder • inner ℂ y (Λ (Z.orthogonalProjectionOnto y') : O.FormV))‖ ≤ 1 :=
       y.norm_nsmul_inner_le_one _ (PadicPlace.ofIso ιℓ)
@@ -489,6 +492,6 @@ theorem denominatorLe_clearingBound {E : Type} [Field E] [CMType E] [WeilData E]
         (h_int y' hy' hy'_test)
     rw [LinearMap.smul_apply, Submodule.coe_smul, inner_smul_right_eq_smul,
       Nat.cast_smul_eq_nsmul ℂ]
-    simpa [PadicPlace.ιₚ_ofIso, ← PadicComplex.norm_extends ℓ groupOrder] using h_pair
+    simpa [PadicPlace.ιₚ_ofIso, ← PadicComplex.norm_extends p groupOrder] using h_pair
 
 end New.Selmer

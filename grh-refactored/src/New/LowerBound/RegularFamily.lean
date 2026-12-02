@@ -11,8 +11,8 @@ public import New.LowerBound.RegularFamily.TwistAtOnePrime
 open New Selmer Submodule Data GaloisRep Polynomial Multiset Finset Real
 
 /-- The primewise inverse-ratio estimates give a height using their sum and unit multiplier. -/
-lemma New.Data.HasSmallRatios.height_le {P : Parameters} {D : Data P}
-    {θ : PrimePadicIso → D.MFoldTwist} (h : D.HasSmallRatios θ D.regularRatioLogBound)
+lemma New.Data.HasCoprimeModuliAndInverseRatioBounds.height_le {P : Parameters} {D : Data P}
+    {θ : PrimePadicIso → D.MFoldTwist} (h : D.HasCoprimeModuliAndInverseRatioBounds θ D.regularRatioLogBound)
     (j : D.LiftIndex) (p : D.CriticalPair) (s : ℤˣ) (hp : p.IsRamified) :
     HeightLe D.regularRatioLogSumBound
       (fun ι : PrimePadicIso ↦
@@ -26,10 +26,10 @@ lemma New.Data.HasSmallRatios.height_le {P : Parameters} {D : Data P}
 local allowances for inverse ratios, projections to all lifts and main-pair pairings. -/
 lemma New.exists_isRegularFamily {P : Parameters} (D : Data P) :
     ∃ θ : PrimePadicIso → D.MFoldTwist,
-      D.IsRegularFamily θ D.regularRatioLogBound D.regularProjectionLogBound D.regularDenominatorBound := by
-  have h_twist (κ : PrimePadicIso) :=
-    letI : ThePrime κ.1 := ⟨⟩
-    exists_mFoldTwist_hasDenominatorsLe D ⟨κ.2⟩
+      D.HasPrimewiseTwistBounds θ D.regularRatioLogBound D.regularProjectionLogBound D.mainPairProjectionPairingLogBound := by
+  have h_twist (ι : PrimePadicIso) :=
+    letI : ThePrime ι.1 := ⟨⟩
+    exists_mFoldTwist_hasDenominatorsLe D ⟨ι.2⟩
   choose θ h_coprime h_ratio h_denominators using h_twist
   exact ⟨θ,
     { coprime := h_coprime

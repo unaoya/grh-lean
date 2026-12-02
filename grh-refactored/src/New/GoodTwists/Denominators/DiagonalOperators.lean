@@ -9,7 +9,7 @@ public import Mathlib.LinearAlgebra.Eigenspace.Matrix
 
 Take operators that are diagonal in one basis, one for each basis vector. Some integral combination
 has at every basis vector an eigenvalue of norm at least that of the operator chosen for it, since
-finitely many hyperplanes do not cover a space over the infinite residue field of `ℚ̄_ℓ`.
+finitely many hyperplanes do not cover a space over the infinite residue field of `ℚ̄_p`.
 -/
 
 @[expose] public section
@@ -18,20 +18,20 @@ section DeterminantBound
 
 open Module Matrix Finset Real NormedField Submodule MvPolynomial
 
-/-- For a square array `l p k` of elements of `ℚ̄_ℓ` there are coefficients `d p` of norm at most
-one such that, for every `k`, the combination `∑ p, l p k * d p` has norm at least `‖l k k‖`. -/
-lemma New.Selmer.exists_integral_combination_norm_ge {ℓ : ℕ} [ThePrime ℓ] {m : ℕ}
-    (l : Fin m → Fin m → PadicAlgCl ℓ) :
-    ∃ d : Fin m → PadicAlgCl ℓ, (∀ p : Fin m, ‖d p‖ ≤ 1) ∧
-      ∀ k : Fin m, ‖l k k‖ ≤ ‖∑ p : Fin m, l p k * d p‖ := by
+/-- For a square array `l a k` of elements of `ℚ̄_p` there are coefficients `d a` of norm at most
+one such that, for every `k`, the combination `∑ a, l a k * d a` has norm at least `‖l k k‖`. -/
+lemma New.Selmer.exists_integral_combination_norm_ge {p : ℕ} [ThePrime p] {m : ℕ}
+    (l : Fin m → Fin m → PadicAlgCl p) :
+    ∃ d : Fin m → PadicAlgCl p, (∀ a : Fin m, ‖d a‖ ≤ 1) ∧
+      ∀ k : Fin m, ‖l k k‖ ≤ ‖∑ a : Fin m, l a k * d a‖ := by
   -- Take an integral point at which each linear form `F k` has norm at least that of each of its
   -- coefficients; the coefficient of `X k` in `F k` is `l k k`.
-  let F (k : Fin m) : MvPolynomial (Fin m) (PadicAlgCl ℓ) := ∑ p : Fin m, l p k • X p
-  obtain ⟨d, hd⟩ : ∃ d : Fin m → (valuation (K := PadicAlgCl ℓ)).valuationSubring,
+  let F (k : Fin m) : MvPolynomial (Fin m) (PadicAlgCl p) := ∑ a : Fin m, l a k • X a
+  obtain ⟨d, hd⟩ : ∃ d : Fin m → (valuation (K := PadicAlgCl p)).valuationSubring,
       ∀ (k : Fin m) (s : Fin m →₀ ℕ),
-        valuation ((F k).coeff s) ≤ valuation (eval (fun p ↦ (d p : PadicAlgCl ℓ)) (F k)) :=
+        valuation ((F k).coeff s) ≤ valuation (eval (fun a ↦ (d a : PadicAlgCl p)) (F k)) :=
     exists_val_coeff_le_val_eval valuation F
-  refine ⟨fun p ↦ d p, fun p ↦ (d p).property, fun k ↦ ?_⟩
+  refine ⟨fun a ↦ d a, fun a ↦ (d a).property, fun k ↦ ?_⟩
   have h_coeff : (F k).coeff (.single k 1) = l k k := by simp [F]
   rw [← h_coeff]
   simpa [F] using NNReal.coe_mono (hd k (.single k 1))
@@ -40,42 +40,42 @@ lemma New.Selmer.exists_integral_combination_norm_ge {ℓ : ℕ} [ThePrime ℓ] 
 linear combination of their operators in the given basis. -/
 lemma New.Selmer.diagonal_toLin_sum_smul {Z : Type} [AddCommGroup Z] [Module ℂ Z]
     {m : ℕ} (b : Basis (Fin m) ℂ Z) (d : Fin m → ℂ) (l : Fin m → Fin m → ℂ) :
-    Matrix.toLin b b (diagonal (fun k ↦ ∑ p : Fin m, d p * l p k)) =
-      ∑ p : Fin m, d p • Matrix.toLin b b (diagonal (l p)) := by
+    Matrix.toLin b b (diagonal (fun k ↦ ∑ a : Fin m, d a * l a k)) =
+      ∑ a : Fin m, d a • Matrix.toLin b b (diagonal (l a)) := by
   have h_apply (e : Fin m → ℂ) (k : Fin m) : Matrix.toLin b b (diagonal e) (b k) = e k • b k :=
     (hasEigenvector_toLin_diagonal e k b).apply_eq_smul
   refine b.ext fun k ↦ ?_
   simp only [h_apply, LinearMap.sum_apply, LinearMap.smul_apply, smul_smul, Finset.sum_smul]
 
 /-- Let `Good` be a set of operators on `Z` that contains every combination of `m` of its members
-with `ℓ`-adically integral coefficients. If for each `k` the operator that is diagonal in the basis
+with `p`-adically integral coefficients. If for each `k` the operator that is diagonal in the basis
 `b` with eigenvalues `l k` lies in `Good`, then some operator in `Good`, diagonal in `b`, has
-eigenvalues `μ k` with `‖μ k‖ ≥ ‖l k k‖` for every `k`. Norms are `ℓ`-adic, through the fixed
-isomorphism `ιℓ` from `ℂ` to `ℚ̄_ℓ`. -/
-lemma New.Selmer.exists_diagonal_mem_norm_ge {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {Z : Type}
+eigenvalues `μ k` with `‖μ k‖ ≥ ‖l k k‖` for every `k`. Norms are `p`-adic, through the fixed
+isomorphism `ιℓ` from `ℂ` to `ℚ̄_p`. -/
+lemma New.Selmer.exists_diagonal_mem_norm_ge {p : ℕ} [ThePrime p] [PadicIso p] {Z : Type}
     [AddCommGroup Z] [Module ℂ Z] {m : ℕ} (b : Basis (Fin m) ℂ Z) {Good : Set (Module.End ℂ Z)}
-    (h_comb : ∀ (G : Fin m → Module.End ℂ Z) (d : Fin m → PadicAlgCl ℓ),
-      (∀ p : Fin m, G p ∈ Good) → (∀ p : Fin m, ‖d p‖ ≤ 1) →
-        ∑ p : Fin m, ιℓ.symm (d p) • G p ∈ Good)
+    (h_comb : ∀ (G : Fin m → Module.End ℂ Z) (d : Fin m → PadicAlgCl p),
+      (∀ a : Fin m, G a ∈ Good) → (∀ a : Fin m, ‖d a‖ ≤ 1) →
+        ∑ a : Fin m, ιℓ.symm (d a) • G a ∈ Good)
     (l : Fin m → Fin m → ℂ) (h_good : ∀ k : Fin m, Matrix.toLin b b (diagonal (l k)) ∈ Good) :
     ∃ μ : Fin m → ℂ, Matrix.toLin b b (diagonal μ) ∈ Good ∧
       ∀ k : Fin m, ‖ιℓ (l k k)‖ ≤ ‖ιℓ (μ k)‖ := by
-  -- Take integral `d p` for which every `∑ p, l p k * d p` is as large as `l k k`. The operator
-  -- with these eigenvalues is the combination of the given ones with coefficients `d p`.
-  obtain ⟨d, hd_int, hd⟩ := exists_integral_combination_norm_ge fun p k ↦ ιℓ (l p k)
-  let μ (k : Fin m) : ℂ := ∑ p : Fin m, ιℓ.symm (d p) * l p k
+  -- Take integral `d a` for which every `∑ a, l a k * d a` is as large as `l k k`. The operator
+  -- with these eigenvalues is the combination of the given ones with coefficients `d a`.
+  obtain ⟨d, hd_int, hd⟩ := exists_integral_combination_norm_ge fun a k ↦ ιℓ (l a k)
+  let μ (k : Fin m) : ℂ := ∑ a : Fin m, ιℓ.symm (d a) * l a k
   have h_sum : Matrix.toLin b b (diagonal μ) =
-      ∑ p : Fin m, ιℓ.symm (d p) • Matrix.toLin b b (diagonal (l p)) :=
-    diagonal_toLin_sum_smul b (fun p ↦ ιℓ.symm (d p)) l
-  have hμ (k : Fin m) : ιℓ (μ k) = ∑ p : Fin m, ιℓ (l p k) * d p := by simp [μ, mul_comm]
+      ∑ a : Fin m, ιℓ.symm (d a) • Matrix.toLin b b (diagonal (l a)) :=
+    diagonal_toLin_sum_smul b (fun a ↦ ιℓ.symm (d a)) l
+  have hμ (k : Fin m) : ιℓ (μ k) = ∑ a : Fin m, ιℓ (l a k) * d a := by simp [μ, mul_comm]
   exact ⟨μ, by simpa only [h_sum] using h_comb _ d h_good hd_int,
     fun k ↦ by simpa only [hμ] using hd k⟩
 
 /-- Let `Λ` be an operator on a complex space `Z` of finite dimension `N`, and `ιℓ` the fixed
-isomorphism from `ℂ` to `ℚ̄_ℓ`. If `c * ιℓ μ` has norm at least `ε` for every eigenvalue `μ` of
+isomorphism from `ℂ` to `ℚ̄_p`. If `c * ιℓ μ` has norm at least `ε` for every eigenvalue `μ` of
 `Λ`, then `c ^ N * ιℓ (det Λ)` has norm at least `ε ^ N`. -/
-lemma New.Selmer.pow_finrank_le_nnnorm_det {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {Z : Type}
-    [AddCommGroup Z] [Module ℂ Z] [Module.Finite ℂ Z] (Λ : Module.End ℂ Z) (c : PadicAlgCl ℓ)
+lemma New.Selmer.pow_finrank_le_nnnorm_det {p : ℕ} [ThePrime p] [PadicIso p] {Z : Type}
+    [AddCommGroup Z] [Module ℂ Z] [Module.Finite ℂ Z] (Λ : Module.End ℂ Z) (c : PadicAlgCl p)
     {ε : NNReal} (h_eig : ∀ μ : ℂ, Λ.HasEigenvalue μ → ε ≤ ‖c * ιℓ μ‖₊) :
     ε ^ finrank ℂ Z ≤ ‖c ^ finrank ℂ Z * ιℓ (LinearMap.det Λ)‖₊ := by
   -- Over `ℂ` the determinant is the product of the roots of the characteristic polynomial, with

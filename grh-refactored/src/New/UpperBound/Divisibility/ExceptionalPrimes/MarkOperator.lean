@@ -1,7 +1,7 @@
 module
 
 public import New.NumberTheory.Size.ExceptionalPrimeBounds
-public import New.AutomorphicForm.HeckeEdgeCoordinates
+public import New.AutomorphicForm.SourceForms.HeckeEdgeCoordinates
 
 /-!
 # Elementary divisors of one scaled Hecke operator on the integral source forms

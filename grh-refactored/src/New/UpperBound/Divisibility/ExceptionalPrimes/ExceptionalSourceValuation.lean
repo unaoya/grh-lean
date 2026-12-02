@@ -4,7 +4,7 @@ public import New.UpperBound.Divisibility.RestrictedChainValuation
 public import New.UpperBound.Divisibility.ExceptionalPrimes.MarkOperator
 public import New.UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes
 public import New.YoungDiagram.MarkedDiagramCounts
-public import New.ThetaLift.ChainDatumExpansion
+public import New.ThetaLift.UpperRow.ChainDatumExpansion
 
 /-!
 # Source colength and composite lift at an exceptional prime

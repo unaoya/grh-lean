@@ -1,10 +1,11 @@
 module
 
+public import New.ThetaLift.UpperRow.FlipScaleOfData
 public import New.ThetaFunction.SpaceTheta.VacuumLattice
 public import New.ThetaFunction.SpaceTheta.StandardDataStability
 public import New.ThetaLift.EdgePairs.AdmissibleEvaluation
 public import New.ThetaLift.EdgePairs.NeighbourVacuum
-public import New.ThetaLift.RowChain
+public import New.ThetaLift.LowerRow.RowChain
 public import New.UpperBound.Seesaw.EdgePairEvaluation
 public import New.UpperBound.Seesaw.WeightedLevelClasses
 

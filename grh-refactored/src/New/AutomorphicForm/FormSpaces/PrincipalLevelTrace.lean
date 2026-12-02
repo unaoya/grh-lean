@@ -1,7 +1,7 @@
 module
 
 public import New.AutomorphicForm.FormSpaces.PrincipalLevelDimension
-public import New.AutomorphicForm.SourceForms
+public import New.AutomorphicForm.Levels.SourceForms
 
 /-!
 # The class action at a principal level

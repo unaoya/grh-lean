@@ -1,6 +1,6 @@
 module
 
-public import New.Lattice.FiniteZeroTermLattice
+public import New.ThetaLift.EdgePairs.FiniteZeroTermLattice
 public import Lib.Adelic.Adeles.AdelicPairSplitCore
 public import Lib.General.LinearAlgebra.HermiteAlgorithm
 public import Lib.Weil.DualPair.TwoEdges

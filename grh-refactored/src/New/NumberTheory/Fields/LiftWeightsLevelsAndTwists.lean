@@ -346,6 +346,12 @@ def liftChar (ϑ : D.TameChar) (j : ℕ) : AutChar D.E := D.untwistedLiftChar j 
 def liftTamePart (ϑ : D.TameChar) (j : ℕ) : (w : New.FinPlace D.E) → MulChar (ResField w) ℂ :=
   D.chiMLocal ^ (j : ℤ) * ϑ.tamePart
 
+/-- Off the chosen places and the modulus of the twist, the two factors of the tame part
+are both trivial. -/
+lemma liftTamePart_eq_one (ϑ : D.TameChar) (j : ℕ) {w : FinPlace D.E}
+    (hw : ¬D.IsChosen w) (hQ : w ∉ ϑ.Q) : D.liftTamePart ϑ j w = 1 := by
+  simp [liftTamePart, D.chiMLocal_eq_one_of_not_isChosen hw, ϑ.tamePart_eq_one w hQ]
+
 /-- For a tame character ϑ, the character μ_j⁰ϑ = `D.liftChar ϑ j` has weight −κ_j, with
 κ_j = `D.liftWeight j`, and tame part `D.liftTamePart ϑ j`, the product of `D.chiMLocal ^ j` and
 `ϑ.tamePart`. -/

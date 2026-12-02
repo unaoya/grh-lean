@@ -60,15 +60,16 @@ abbrev triangleKernel (b : Bool) : GInf D.E (D.gridSigns z i 0 n) → ℂ :=
 inverse of the character `gridChar ϑ (!z) (0 + i)` of the first lift `triangleLift z ϑ i 0` of row
 `i`, times `upsilonU1` (the splitting character on the norm-one ideles) to the rank of the space. -/
 abbrev leftPairChar (M : Type) [Fintype M] : AutChar D.E :=
-  (D.gridChar ϑ (!z) (0 + i) M)⁻¹ * upsilonU1 ^ card M
+  oppositeChar (D.gridChar ϑ (!z) (0 + i)) M
+
+/-- The left pair uses the inverse edge character times the rank power of the splitting character. -/
+lemma leftPairChar_eq (M : Type) [Fintype M] :
+    D.leftPairChar z ϑ i M = (D.gridChar ϑ (!z) (0 + i) M)⁻¹ * upsilonU1 ^ card M :=
+  oppositeChar_eq _ _
 
 /-- Polynomial data at infinity for an edge from a node in column `n` to a node in column `n'`. -/
 abbrev EdgePoly (n' : ℕ) : Type :=
   MvPolynomial (NumberField.InfinitePlace D.E × D.GridIndex z 0 n' × D.GridIndex z 0 n) ℂ
-
-/-- Finite data for an edge from a node in column `n` to a node in column `n'`. -/
-abbrev EdgeDatum (n' : ℕ) : Type :=
-  Matrix (D.GridIndex z 0 n') (D.GridIndex z 0 n) (triangleModulus z ϑ).ResidueRing → ℂ
 
 /-- The polynomial `Φ` makes an edge (`IsEdgeFamily`) along the left pair, from the node
 `(i + 1, n)` to the node `(i, n + 1)`, with the characters `leftPairChar` of row `i`. -/
@@ -98,15 +99,6 @@ abbrev triangleReversedLift (Φ : D.EdgePoly z (n + 1) n) (Ψ : D.EdgeDatum z ϑ
   modTransposedLift (D.gridSpace i z 0 (n + 1)) (D.gridSpace (i + 1) z 0 n) (D.leftPairChar z ϑ i) Φ
     Ψ
     (typeKernel (D.gridParam z (i + 1) 0 n) (D.gridSigns z (i + 1) 0 n))
-    (typeKernel (D.gridParam z i 0 (n + 1)) (D.gridSigns z i 0 (n + 1)))
-
-/-- The theta lift from the node `(i, n)` to the node `(i, n + 1)` with an arbitrary finite datum
-`Ψ`; `triangleLift` is the case of the point datum `pointDatum`. -/
-abbrev triangleDatumLift (Ψ : D.EdgeDatum z ϑ n (n + 1)) :
-    D.TriangleForm z i n →ₗ[ℂ] D.TriangleForm z i (n + 1) :=
-  modLift (D.gridSpace i z 0 n) (D.gridSpace i z 0 (n + 1)) (gridChar ϑ (!z) (n + i))
-    (D.gridHarmonic i false (!z) (n + i) z 0 n 0 (n + 1)) Ψ
-    (typeKernel (D.gridParam z i 0 n) (D.gridSigns z i 0 n))
     (typeKernel (D.gridParam z i 0 (n + 1)) (D.gridSigns z i 0 (n + 1)))
 
 lemma triangleLift_eq_triangleDatumLift :

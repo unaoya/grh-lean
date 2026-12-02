@@ -1,7 +1,7 @@
 module
 
 public import New.AutomorphicForm.General.GaugeBounds
-public import New.ThetaLift.Chain.ChainValuation
+public import New.ThetaLift.UpperRow.ChainValuation
 public import New.UpperBound.Divisibility.StandardLiftValuation
 
 /-!

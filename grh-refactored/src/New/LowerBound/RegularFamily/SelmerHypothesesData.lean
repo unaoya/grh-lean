@@ -17,7 +17,7 @@ open Matrix.GeneralLinearGroup Polynomial Units GaloisRep AlgHeckeChar WeilData 
 
 section StandardLevel
 
-variable {P : Parameters} (D : Data P) (ℓ : ℕ) [ThePrime ℓ]
+variable {P : Parameters} (D : Data P) (p : ℕ) [ThePrime p]
 
 /-- `D.E` is a `New.CMFieldWithRoot5040`. Its embedding in `Ω` factors through the cyclotomic field
 of conductor `D.cyclotomicConductor`. -/
@@ -40,14 +40,14 @@ def placesAboveM : Set (FinPlace D.E) :=
 
 /-- Bad places for the principal and auxiliary levels of the admissible data. -/
 noncomputable abbrev admissibleBadPlaces : Finset (FinPlace D.E) :=
-  badPlaces D.E (ℓ * (D.M * D.N))
+  badPlaces D.E (p * (D.M * D.N))
 
 /-- The coefficient prime and the two principal level primes occur in the bad places. -/
 lemma placesDividing_union_subset_admissibleBadPlaces :
-    placesDividing D.E ℓ ∪ placesAboveM D ⊆ admissibleBadPlaces D ℓ :=
-  placesDividing_union_subset_badPlaces ℓ D.levelPrime D.N
+    placesDividing D.E p ∪ placesAboveM D ⊆ admissibleBadPlaces D p :=
+  placesDividing_union_subset_badPlaces p D.levelPrime D.N
 
-variable {D ℓ}
+variable {D p}
 
 /-- A chosen place (`New.Data.IsChosen`) lies above `p₀` or `p₁`. -/
 lemma _root_.New.Data.IsChosen.mem_placesAboveM {v : FinPlace D.E} (hv : D.IsChosen v) :
@@ -59,13 +59,13 @@ lemma _root_.New.Data.IsChosen.mem_placesAboveM {v : FinPlace D.E} (hv : D.IsCho
 lemma star_mem_placesAboveM {v : FinPlace D.E} : star v ∈ placesAboveM D ↔ v ∈ placesAboveM D := by
   simp [placesAboveM, placesAbovePrimes]
 
-variable [PadicIso ℓ]
+variable [PadicIso p]
 
-/-- The ℓ-adic avatar, through ι, of the base change to E of ϑ⁻¹: a character of the absolute
-Galois group of E with values in ℚ̄_ℓ. Here ι is the isomorphism of ℂ with ℚ̄_ℓ that the instance
-`New.PadicIso ℓ` fixes. -/
-noncomputable def _root_.New.Data.TameChar.invAvatar (ϑ : D.TameChar) : AbsGal D →* PadicAlgCl ℓ :=
-  (coeHom (PadicAlgCl ℓ)).comp (ϑ.hasWeight.inv.toAlgebraic 0 0).avatar
+/-- The p-adic avatar, through ι, of the base change to E of ϑ⁻¹: a character of the absolute
+Galois group of E with values in ℚ̄_p. Here ι is the isomorphism of ℂ with ℚ̄_p that the instance
+`New.PadicIso p` fixes. -/
+noncomputable def _root_.New.Data.TameChar.invAvatar (ϑ : D.TameChar) : AbsGal D →* PadicAlgCl p :=
+  (coeHom (PadicAlgCl p)).comp (ϑ.hasWeight.inv.toAlgebraic 0 0).avatar
 
 end StandardLevel
 end New.Selmer
@@ -92,23 +92,23 @@ namespace New.Selmer
 
 /-- Main-summand conditions specialized to the level and weights of the admissible data. -/
 abbrev AdmissibleMainSummandLike {P : Parameters} (D : Data P)
-    {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {n : Type} [Fintype n] [DecidableEq n]
-    (t : ℕ) (J : (D.E →+* ℂ) → Multiset ℤ) (R : GalRep ℓ D.E n) : Prop :=
-  IsMainSummandLike (placesAboveM D) ⟨D.levelPrime, {w | D.IsChosen w}⟩ D.chosenGroupOrder
+    {p : ℕ} [ThePrime p] [PadicIso p] {n : Type} [Fintype n] [DecidableEq n]
+    (t : ℕ) (J : (D.E →+* ℂ) → Multiset ℤ) (R : GalRep p D.E n) : Prop :=
+  IsConjSelfDualWithInertiaBounds (placesAboveM D) ⟨D.levelPrime, {w | D.IsChosen w}⟩ D.chosenGroupOrder
     ⟨D.r, D.t, D.m, D.k⟩ ⟨D.halfGap, D.liftWeight⟩ t J R
 
 section AptTupleDefs
 
 open Polynomial Fintype Set GaloisRep AlgHeckeChar AutChar
 
-variable {ℓ : ℕ} [ThePrime ℓ] {P : Parameters} {D : Data P} [PadicIso ℓ] {r n : Type}
+variable {p : ℕ} [ThePrime p] {P : Parameters} {D : Data P} [PadicIso p] {r n : Type}
   {m : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]
 
 /-! ### The normalising character -/
 
 variable (O : DescentPair D.E r n) (k : ℕ) (J : (D.E →+* ℂ) → Multiset ℤ)
   (c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]) (S : Set (FinPlace D.E))
-  (R : GalRep ℓ D.E m)
+  (R : GalRep p D.E m)
 
 /-! ### Scaled type polynomials -/
 
@@ -121,13 +121,13 @@ end AptTupleDefs
 
 section StandardTraces
 
-variable {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {r n : Type}
+variable {p : ℕ} [ThePrime p] [PadicIso p] {r n : Type}
   [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
 
 /-- The main-summand trace criterion for the level and weights of the admissible data. -/
 abbrev AdmissibleMainSummand {P : Parameters} {D : Data P} (O : DescentPair D.E r n)
-    (z : FinPlace D.E → ℕ → ℂ) (R : GalRep ℓ D.E r) : Prop :=
-  IsMainSummand (placesAboveM D) ⟨D.levelPrime, {w | D.IsChosen w}⟩ D.chosenGroupOrder
+    (z : FinPlace D.E → ℕ → ℂ) (R : GalRep p D.E r) : Prop :=
+  IsConjSelfDualLiftTraceSummand (placesAboveM D) ⟨D.levelPrime, {w | D.IsChosen w}⟩ D.chosenGroupOrder
     ⟨D.r, D.t, D.m, D.k⟩ ⟨D.halfGap, D.liftWeight⟩ O z R
 
 end StandardTraces

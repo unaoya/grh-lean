@@ -1,8 +1,9 @@
 module
 
+public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.AutomorphicForm.FormSpaces.GoodFormMultiplicities
 public import New.AutomorphicForm.FormSpaces.HeckeEigensystems
-public import New.ThetaLift.Norms.AdjointThetaLift
+public import New.ThetaLift.SingleLifts.AdjointThetaLift
 
 /-!
 # Equality of Hecke multiplicities

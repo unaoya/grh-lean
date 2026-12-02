@@ -126,17 +126,17 @@ flowchart TD
 | `norm_lastPathPeriod_le` | New.LowerBound.AuxiliaryForms.SpanningForms:350 | thm | 68 | ① | 32 |
 | `span_short_lifts_eq_top` | New.LowerBound.AuxiliaryForms.SpanningForms:829 | thm | 21 | ① | 12 |
 | `sqrt_weylNormSq_lastPathKernel_le` | New.LowerBound.AuxiliaryForms.SpanningForms:315 | thm | 34 | ① | 36 |
-| `heightLe_inv_heckeValueProd_div` | New.LowerBound.HeckeValues.InverseRatioHeight:203 | thm | 39 | ⓪①②④ | 10 |
-| `heightLe_inv_ratio` | New.LowerBound.HeckeValues.InverseRatioHeight:77 | thm | 125 | ⓪①②④ | 33 |
-| `algebraicPartMean_spec` | New.LowerBound.HeckeValues.TestFormPairings:672 | thm | 32 | ① | 4 |
-| `exists_isTestForm_le_norm_inner_normalizedPairLift` | New.LowerBound.HeckeValues.TestFormPairings:705 | thm | 164 | ⓪①④ | 33 |
+| `heightLe_inv_heckeValueProd_div` | New.LowerBound.HeckeValues.InverseRatioHeight:200 | thm | 39 | ⓪①②④ | 10 |
+| `heightLe_inv_ratio` | New.LowerBound.HeckeValues.InverseRatioHeight:77 | thm | 122 | ⓪①②④ | 33 |
+| `algebraicPartMean_spec` | New.LowerBound.HeckeValues.TestFormPairings:673 | thm | 32 | ① | 4 |
+| `exists_isTestForm_le_norm_inner_normalizedPairLift` | New.LowerBound.HeckeValues.TestFormPairings:706 | thm | 164 | ⓪①④ | 33 |
 | `heightLe_norm_normalizedPairLift_sq` | New.LowerBound.HeckeValues.UntwistedLiftNormHeight:90 | thm | 64 | ② | 17 |
-| `heightLe_liftDeterminant_ratio` | New.LowerBound.LiftDeterminantHeight:79 | thm | 48 | ⓪①②④ | 20 |
+| `heightLe_liftDeterminant_ratio` | New.LowerBound.LiftDeterminantHeight:80 | thm | 48 | ⓪①②④ | 20 |
 | `integral_forms_long_of_signedIndexAtLe` | New.LowerBound.TheoremC:52 | thm | 52 | ⓪①②④ | 16 |
-| `CriticalPair.norm_map_integralAlgebraicPart_le` | New.ThetaLift.HeckeValues.AlgebraicPartJetBounds:217 | thm | 23 | ① | 21 |
-| `CriticalPair.norm_map_integralAlgebraicPart_le_classBound` | New.ThetaLift.HeckeValues.AlgebraicPartJetBounds:187 | thm | 29 | ① | 6 |
-| `norm_map_integralAlgebraicPart_le_of_flatLift` | New.ThetaLift.HeckeValues.AlgebraicPartJetBounds:87 | thm | 57 | ① | 1 |
-| `_private.New.ThetaLift.HeckeValues.AlgebraicPartJetBounds.0.sqrt_weylNormSq_flatKernel_le` | New.ThetaLift.HeckeValues.AlgebraicPartJetBounds:30 | thm | 49 | ① | 10 |
+| `CriticalPair.norm_map_integralAlgebraicPart_le` | New.ThetaLift.PairLifts.AlgebraicPartJetBounds:210 | thm | 23 | ① | 21 |
+| `CriticalPair.norm_map_integralAlgebraicPart_le_classBound` | New.ThetaLift.PairLifts.AlgebraicPartJetBounds:180 | thm | 29 | ① | 6 |
+| `norm_map_integralAlgebraicPart_le_of_flatLift` | New.ThetaLift.PairLifts.AlgebraicPartJetBounds:80 | thm | 57 | ① | 1 |
+| `_private.New.ThetaLift.PairLifts.AlgebraicPartJetBounds.0.sqrt_weylNormSq_flatKernel_le` | New.ThetaLift.PairLifts.AlgebraicPartJetBounds:30 | thm | 42 | ① | 10 |
 
 ```mermaid
 flowchart TD
@@ -162,11 +162,11 @@ flowchart TD
   subgraph g4["LowerBound.TheoremC"]
     n9[["integral_forms_long_of_signedIndexAtLe"]]
   end
-  subgraph g5["ThetaLift.HeckeValues"]
+  subgraph g5["ThetaLift.PairLifts"]
     n1["CriticalPair.norm_map_integralAlgebraicPart_le"]
     n2["CriticalPair.norm_map_integralAlgebraicPart_le_classBound"]
     n18["norm_map_integralAlgebraicPart_le_of_flatLift"]
-    n19["_private.New.ThetaLift.HeckeValues.AlgebraicPartJetBounds.0.sqrt_weylNormSq_flatKernel_le"]
+    n19["_private.New.ThetaLift.PairLifts.AlgebraicPartJetBounds.0.sqrt_weylNormSq_flatKernel_le"]
   end
   subgraph gj["jet の評価"]
     n16(["⓪ hasNormalForm_atRoot"])

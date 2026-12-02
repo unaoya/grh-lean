@@ -28,7 +28,9 @@ def turnPathDatum (D : Data P) (s : ℕ × ℕ) : D.GridPathDatum → D.GridPath
 /-- Transfer the datum along the requested number of successive turns of the path. -/
 def applyPathTurns (D : Data P) : ℕ → TwoGridPath D.m → D.GridPathDatum → D.GridPathDatum
   | 0, _, Ψ => Ψ
-  | k + 1, Γ, Ψ => applyPathTurns D k Γ.nextTurnPath (D.turnPathDatum Γ.nextTurnSquare Ψ)
+  | k + 1, Γ, Ψ =>
+    let turn := Γ.nextTurn
+    applyPathTurns D k turn.2 (D.turnPathDatum turn.1 Ψ)
 
 /-- The datum on the last path, computed by traversing all the squares from the first path. -/
 def firstLastPathDatum (D : Data P) : D.GridPathDatum → D.GridPathDatum :=

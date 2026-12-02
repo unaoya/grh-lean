@@ -73,6 +73,17 @@ def IsIntegralAbove (p : ℕ) (y : E) : Prop :=
 
 variable {p : ℕ} [Fact p.Prime]
 
+/-- If `N y` is an algebraic integer for a natural number `N` prime to `p`, then `y` is integral at
+all places above `p`. -/
+lemma isIntegralAbove_of_isIntegral_mul {E : Type} [Field E] [CMType E] {N : ℕ} {y : E}
+    (hN : ¬p ∣ N) (hy : IsIntegral ℤ (N * y)) : IsIntegralAbove p y := by
+  intro v hv
+  have hN_val : v.valuation E (N : E) = 1 := by
+    rw [← map_natCast (algebraMap (𝓞 E) E), v.valuation_eq_one_iff_notMem]
+    exact mt (v.natCast_mem_iff_dvd hv).1 hN
+  have h_val : v.valuation E (N * y) ≤ 1 := v.valuation_le_one (⟨N * y, hy⟩ : 𝓞 E)
+  rwa [map_mul, hN_val, one_mul] at h_val
+
 /-- Removing the entire `p`-part of a nonzero common denominator `M` preserves its ability to
 clear a family of finite adeles integral at the places above `p`. -/
 lemma div_pow_padicValNat_coprime_and_mul_mem_Ô
@@ -210,6 +221,20 @@ lemma rescale_thetaProd {d : ℕ} (C : CMLattice d) {p : ℕ} [Fact p.Prime] [Pa
     {I X : Type} [Fintype I] [Fintype X] (a : ℂ_[p]) (μ : I → X → ℂ_[p]) (m : I → ℕ) :
     rescale (fun _ : X ↦ a) (C.thetaProd μ m) = C.thetaProd (a • μ) m := by
   simp only [thetaProd, map_prod, map_pow, rescale_subst_linearSeries_eq_subst_smul, Pi.smul_apply]
+
+section
+
+variable {p : ℕ} [Fact p.Prime]
+variable [PadicPlace p] {J : Type} [Fintype J]
+
+/-- Multiplying the linear forms `μ_j` by `s` turns the product `Θ(z) = ∏ θ(μ_j z) ^ m j` of copies
+of the theta series of `C` into `Θ(s z)`. -/
+lemma thetaProd_smul {d : ℕ} (C : CMLattice d) {X : Type} [Fintype X]
+    (μ : J → X → ℂ_[p]) (m : J → ℕ) (s : ℂ_[p]) :
+    C.thetaProd (s • μ) m = (C.thetaProd μ m).rescale fun _ : X ↦ s :=
+  (C.rescale_thetaProd s μ m).symm
+
+end
 
 variable {d : ℕ} (C : CMLattice d) {p : ℕ} [Fact p.Prime] [PadicPlace p]
   {I X : Type} [Fintype I] [Fintype X]

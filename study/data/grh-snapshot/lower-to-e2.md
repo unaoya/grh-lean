@@ -1,8 +1,8 @@
 ## grh-snapshot：下界 C から ②（大きさ＝L 値）へ
 
-根（上界の不等式）：`integral_forms_long_of_signedIndexAtLe`。目標（箱）：`CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（ThetaLift.HeckeValues.PairLiftConjugateNorm:277）。
+根（上界の不等式）：`integral_forms_long_of_signedIndexAtLe`。目標（箱）：`CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（ThetaLift.PairLifts.PairLiftConjugateNorm:277）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 6151。そのうち**橋**（根から目標への道の上）5（行数 328）。目標に届く根：`integral_forms_long_of_signedIndexAtLe`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 6177。そのうち**橋**（根から目標への道の上）5（行数 325）。目標に届く根：`integral_forms_long_of_signedIndexAtLe`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -33,27 +33,23 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `LowerBound.RegularFamily` | 19 | 3574 | integral_forms_long_of_signedIndexAtLe |
-| `LowerBound.AuxiliaryFormSpanning` | 8 | 2505 | integral_forms_long_of_signedIndexAtLe |
-| `LowerBound.ComparisonOperators` | 11 | 2049 | integral_forms_long_of_signedIndexAtLe |
-| `LowerBound.HeckeValues` | 12 | 1641 | integral_forms_long_of_signedIndexAtLe |
-| `LowerBound.AuxiliaryForms` | 3 | 1478 | integral_forms_long_of_signedIndexAtLe |
-| `LowerBound.ChainDeterminantHeight` | 2 | 1457 | integral_forms_long_of_signedIndexAtLe |
-| `LowerBound.ChainDeterminants` | 2 | 1279 | integral_forms_long_of_signedIndexAtLe |
-| `LowerBound.LiftDeterminantHeight` | 2 | 653 | integral_forms_long_of_signedIndexAtLe |
-| `ThetaLift.HeckeValues` | 14 | 641 | integral_forms_long_of_signedIndexAtLe |
-| `ThetaLift.TargetLattice` | 2 | 625 | integral_forms_long_of_signedIndexAtLe |
-| `ThetaLift.Chain` | 1 | 574 | integral_forms_long_of_signedIndexAtLe |
-| `LowerBound.TwistRatios` | 1 | 572 | integral_forms_long_of_signedIndexAtLe |
-| `ThetaLift.PairLifts` | 3 | 466 | integral_forms_long_of_signedIndexAtLe |
-| `ThetaLift.GoodLifts` | 1 | 455 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.RegularFamily` | 19 | 3595 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.AuxiliaryFormSpanning` | 8 | 2515 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.ComparisonOperators` | 11 | 2061 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.HeckeValues` | 12 | 1648 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.AuxiliaryForms` | 3 | 1482 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.ChainDeterminantHeight` | 2 | 1463 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.ChainDeterminants` | 2 | 1285 | integral_forms_long_of_signedIndexAtLe |
+| `ThetaLift.PairLifts` | 14 | 777 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.LiftDeterminantHeight` | 2 | 657 | integral_forms_long_of_signedIndexAtLe |
+| `LowerBound.TwistRatios` | 1 | 621 | integral_forms_long_of_signedIndexAtLe |
+| `ThetaLift.LowerRow` | 5 | 620 | integral_forms_long_of_signedIndexAtLe |
+| `ThetaLift.SingleLifts` | 2 | 457 | integral_forms_long_of_signedIndexAtLe |
 | `AutomorphicForm.FormSpaces` | 7 | 411 | integral_forms_long_of_signedIndexAtLe |
 | `NumberTheory.Fields` | 40 | 316 | integral_forms_long_of_signedIndexAtLe |
 | `LowerBound.CarrierForms` | 1 | 291 | integral_forms_long_of_signedIndexAtLe |
 | `AutomorphicForm.Spaces` | 2 | 269 | integral_forms_long_of_signedIndexAtLe |
-| `ThetaLift.RowLiftData` | 1 | 255 | integral_forms_long_of_signedIndexAtLe |
 | `YoungDiagram.TargetParameter` | 2 | 198 | integral_forms_long_of_signedIndexAtLe |
-| `ThetaLift.RowChain` | 2 | 176 | integral_forms_long_of_signedIndexAtLe |
 | `AutomorphicForm.Levels` | 2 | 130 | integral_forms_long_of_signedIndexAtLe |
 | `NumberTheory.Size` | 3 | 127 | integral_forms_long_of_signedIndexAtLe |
 | `LowerBound.ComparisonGeometry` | 10 | 116 | integral_forms_long_of_signedIndexAtLe |
@@ -66,24 +62,24 @@ flowchart TD
 | `YoungDiagram.WeightColumns` | 1 | 66 | integral_forms_long_of_signedIndexAtLe |
 | `LowerBound.Chain` | 2 | 66 | integral_forms_long_of_signedIndexAtLe |
 | `NumberTheory.PrimeSums` | 2 | 62 | integral_forms_long_of_signedIndexAtLe |
-| `Setting.RegularFamilyBudget` | 1 | 58 | integral_forms_long_of_signedIndexAtLe |
 | `YoungDiagram.WeightParameters` | 1 | 58 | integral_forms_long_of_signedIndexAtLe |
-| `Heights.TwistedLattice` | 5 | 47 | integral_forms_long_of_signedIndexAtLe |
-| `ThetaLift.Descent` | 1 | 42 | integral_forms_long_of_signedIndexAtLe |
+| `Setting.RegularFamilyBudget` | 1 | 58 | integral_forms_long_of_signedIndexAtLe |
+| `ProductFormula.ProductFormula` | 2 | 47 | integral_forms_long_of_signedIndexAtLe |
+| `ThetaLift.DescentPair` | 8 | 42 | integral_forms_long_of_signedIndexAtLe |
 | `Setting.FieldsAndPlaces` | 1 | 23 | integral_forms_long_of_signedIndexAtLe |
-| `ThetaLift.AuxiliaryPair` | 7 | 14 | integral_forms_long_of_signedIndexAtLe |
+| `ProductFormula.TwistedLattice` | 3 | 22 | integral_forms_long_of_signedIndexAtLe |
 | `Setting.FieldTower` | 9 | 14 | integral_forms_long_of_signedIndexAtLe |
-| `Heights.Basic` | 7 | 10 | integral_forms_long_of_signedIndexAtLe |
+| `ProductFormula.Basic` | 7 | 10 | integral_forms_long_of_signedIndexAtLe |
 | `ThetaFunction.SpaceTheta` | 2 | 10 | integral_forms_long_of_signedIndexAtLe |
-| `Heights.PrimePadicIso` | 4 | 4 | integral_forms_long_of_signedIndexAtLe |
+| `ProductFormula.PrimePadicIso` | 4 | 4 | integral_forms_long_of_signedIndexAtLe |
 
 ### 橋の宣言
 
 | 宣言 | 場所 | 種類 | 行数 | 届く目標 | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|
-| `heightLe_inv_ratio` | LowerBound.HeckeValues.InverseRatioHeight:77 | thm | 125 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Let `θ ι` be `m`-fold twists (characters of weight zero whose first `m` powers are ramified at every place of the modulus), one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
-| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.InverseRatioHeight:203 | thm | 39 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Let `θ ι` be `m`-fold twists, one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
+| `heightLe_inv_ratio` | LowerBound.HeckeValues.InverseRatioHeight:77 | thm | 122 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Let `θ ι` be `m`-fold twists (characters of weight zero whose first `m` powers are ramified at every place of the modulus), one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
+| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.InverseRatioHeight:200 | thm | 39 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Let `θ ι` be `m`-fold twists, one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
 | `heightLe_norm_normalizedPairLift_sq` | LowerBound.HeckeValues.UntwistedLiftNormHeight:90 | thm | 64 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Let `p = (ν, z)` be a main pair for `j`, with `m = D.m` the number of lifts, `r = D.r` the rank of the target and `t = 5 r`. |
-| `heightLe_liftDeterminant_ratio` | LowerBound.LiftDeterminantHeight:79 | thm | 48 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d (liftDeterminantRatioLogError - k directionAmount)`. |
+| `heightLe_liftDeterminant_ratio` | LowerBound.LiftDeterminantHeight:80 | thm | 48 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `HasPrimewiseTwistBounds`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d (liftDeterminantRatioLogError - k directionAmount)`. |
 | `integral_forms_long_of_signedIndexAtLe` | LowerBound.TheoremC:52 | thm | 52 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Theorem C with a signed local index. |
 

@@ -26,6 +26,20 @@ The space has the basis `e_a`; `x_i`, `z`; `e*_a` (indices `𝔰.BesselIndex`) a
   `New.linkMatrix`.
 -/
 
+open Matrix Fin in
+/-- The last adjugate column maps to the determinant times the last basis vector. Its corner
+entry is the preceding leading principal minor. -/
+lemma adjugate_col_last_spec {A : Type*} [CommRing A] {m : ℕ}
+    (Z : Matrix (Fin (m + 1)) (Fin (m + 1)) A) :
+    Z *ᵥ Z.adjugate.col (Fin.last m) = Pi.single (Fin.last m) Z.det ∧
+      Z.adjugate.col (Fin.last m) (Fin.last m) = leadingMinor Z (Fin.last m).castSucc := by
+  constructor
+  · ext i
+    simpa [mulVec, dotProduct, col, Matrix.mul_apply, Matrix.one_apply, Pi.single_apply, eq_comm] using
+      congrArg (fun M : Matrix (Fin (m + 1)) (Fin (m + 1)) A ↦ M i (Fin.last m)) (mul_adjugate Z)
+  · have h_cast : castLE (Nat.le_succ m) = castSucc := rfl
+    simp [col, leadingMinor, adjugate_fin_succ_eq_det_submatrix, h_cast]
+
 section LinkDefs
 
 open Matrix Fin Filling
@@ -235,9 +249,8 @@ theorem det_gram_framePair (N : R) (hN : star N = N) (γ : (𝔰.middleGram N).G
     rw [show (fromBlocks 0 1 1 0 : Matrix (Fin 𝔰.n ⊕ Fin 𝔰.n) _ R) =
       fromBlocks 1 (-1) 0 1 * fromBlocks 1 1 1 0 by simp [fromBlocks_multiply]]
     simp [det_mul, det_fromBlocks_one₁₁, det_neg]
-  have h_corner : Z.adjugate 𝔰.top 𝔰.top = leadingMinor Z 𝔰.top.castSucc := by
-    simp [adjugate_fin_succ_eq_det_submatrix, leadingMinor,
-      show castLE (Nat.le_succ 𝔰.ϱ) = castSucc from rfl]
+  have h_corner : Z.adjugate 𝔰.top 𝔰.top = leadingMinor Z 𝔰.top.castSucc :=
+    (adjugate_col_last_spec Z).2
   rw [h_gram, det_mul, h_sign, det_fromBlocks_single, ← adjugate_conjTranspose, conjTranspose_apply,
     h_corner, det_conjTranspose, frameDisc, neg_sq, mul_comm]
 

@@ -199,6 +199,19 @@ open Matrix RealPlace Norms.L2Operator Finset WithLp Subgroup CStarRing InnerPro
 
 variable {𝔰 : Shape} (γ y : 𝔰.G₁) (a b : Fin (𝔰.ϱ + 1)) {M : ℝ}
 
+/-- The form on the span of the frame is minus the squared modulus of the coefficient of `z`. -/
+lemma RealPlace.frameCols_J₁_gram :
+    𝔰.frameColsᴴ * 𝔰.J₁ * 𝔰.frameCols = diagonal (Pi.single 𝔰.top (-1)) := by
+  ext a b
+  cases a using Fin.lastCases <;> cases b using Fin.lastCases <;>
+    simp [splitGram, middleGram, mul_apply, Matrix.one_apply, diagonal_apply,
+      (Fin.castSucc_lt_last _).ne']
+
+/-- The matrix of pairings of the frame with its translate by `γ`. -/
+lemma RealPlace.realFrameGram_eq :
+    realFrameGram γ = 𝔰.frameColsᴴ * 𝔰.J₁ * (γ.val.val * 𝔰.frameCols) := by
+  simp [← Matrix.ext_iff, frameGram, mul_apply, Matrix.one_apply]
+
 /-- The Gram matrix `J₁` of the form has operator norm one. -/
 @[local simp]
 lemma norm_J₁ : ‖𝔰.J₁‖ = 1 := norm_of_mem_unitary IsHermitianInvolution.mem_unitary

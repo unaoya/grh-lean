@@ -1,5 +1,6 @@
 module
 
+public import New.ThetaFunction.ThetaProducts.Resolution
 public import New.ThetaFunction.LeastValuation
 public import New.NumberTheory.Size.NearPairs
 public import New.ThetaFunction.Bridge.Scale -- shake: keep
@@ -24,27 +25,7 @@ open MvPowerSeries Finset Nat ComplexConjugate NumberField
 namespace New
 variable {p : ℕ} [Fact p.Prime]
 
-/-- If `N y` is an algebraic integer for a natural number `N` prime to `p`, then `y` is integral at
-all places above `p`. -/
-lemma isIntegralAbove_of_isIntegral_mul {E : Type} [Field E] [CMType E] {N : ℕ} {y : E}
-    (hN : ¬p ∣ N) (hy : IsIntegral ℤ (N * y)) : IsIntegralAbove p y := by
-  intro v hv
-  have hN_val : v.valuation E (N : E) = 1 := by
-    rw [← map_natCast (algebraMap (𝓞 E) E), v.valuation_eq_one_iff_notMem]
-    exact mt (v.natCast_mem_iff_dvd hv).1 hN
-  have h_val : v.valuation E (N * y) ≤ 1 := v.valuation_le_one (⟨N * y, hy⟩ : 𝓞 E)
-  rwa [map_mul, hN_val, one_mul] at h_val
-
 variable [PadicPlace p] {J : Type} [Fintype J]
-
-/-- Multiplying the linear forms `μ_j` by `s` turns the product `Θ(z) = ∏ θ(μ_j z) ^ m j` of copies
-of the theta series of `C` into `Θ(s z)`. -/
-lemma CMLattice.thetaProd_smul {d : ℕ} (C : CMLattice d) {X : Type} [Fintype X]
-    (μ : J → X → ℂ_[p]) (m : J → ℕ) (s : ℂ_[p]) :
-    C.thetaProd (s • μ) m = (C.thetaProd μ m).rescale fun _ : X ↦ s := by
-  simp only [thetaProd, map_prod, map_pow, rescale_subst_linearSeries,
-    subst_rescale_eq_subst_smul _ (.of_constantCoeff_zero (constantCoeff_linearSeries _))]
-  simp [linearSeries, smul_sum, smul_smul]
 
 /-- For a family `w` in the field `E = P.E s`, the linear forms `μ_i z = ∑ μ_(i τ) z_τ` with the
 coefficients `μ_(i τ) = periodFactor * conj (τ (w i))` at the places `τ`, read in `ℂ_p` by the

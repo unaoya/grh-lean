@@ -1,10 +1,10 @@
 module
 
 public import Lib.Weil.Periods.Unfolding
-public import New.Lattice.Frequency
-public import New.Lattice.Sandwich
-public import New.ThetaLift.RowChain
-public import New.ThetaLift.RamifiedLiftVanishing
+public import New.ThetaLift.EdgePairs.ZeroTermLatticeMaps
+public import New.UpperBound.Seesaw.Sandwich
+public import New.ThetaLift.LowerRow.RowChain
+public import New.ThetaLift.UpperRow.RamifiedLiftVanishing
 public import New.ThetaLift.EdgePairs.CompositeThetaIntegral
 public import New.ThetaLift.EdgePairs.BesselConstantTerms
 public import New.UpperBound.Seesaw.EdgePairEvaluation

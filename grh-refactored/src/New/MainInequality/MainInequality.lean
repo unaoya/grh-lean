@@ -1,5 +1,6 @@
 module
 
+public import New.AutomorphicForm.SourceForms.RamificationDimensions
 public import New.LowerBound.TheoremC
 public import New.MainInequality.Application.PoincareSpanningInputs
 public import New.MainInequality.Application.SecondMoment
@@ -9,10 +10,10 @@ public import New.AutomorphicForm.FormSpaces.GoodLevelDimension
 public import New.UpperBound.TheoremASpanning
 public import New.UpperBound.ProjectedPoincareIndex
 public import New.UpperBound.GainExponentBounds
-public import New.ThetaLift.TargetLattice
-public import New.ThetaLift.Chain.RowChainLift
-public import New.Heights.TwistedLattice
-public import New.ThetaLift.RowChain
+public import New.ThetaLift.LowerRow.TargetLattice
+public import New.ThetaLift.LowerRow.RowChainLift
+public import New.ProductFormula.ProductFormula
+public import New.ThetaLift.LowerRow.RowChain
 public import New.NumberTheory.Size.PrimeSumRemainder
 
 /-!
@@ -311,31 +312,31 @@ theorem star_inequality {P : Parameters} (D : Data P) :
         n * logNormSq + 2 * (D.targetDim * indexPerDim - n * roundedGainSum) := by
     have hb : 0 < D.b := HasLogBound.pos D
     have hx₁ : 0 ≤ D.x₁ := (HasLogBound.pos D).le
-    have h_pair_norm : D.x ^ 33 + 8 * D.f ≤ D.denominatorBudget := D.le_of_hasLogBound
-    have h_pair_test : D.f * D.m / D.k * D.b + 3 * D.x ^ 34 ≤ D.denominatorBudget :=
+    have h_pair_norm : D.x ^ 33 + 8 * D.f ≤ D.projectionDenominatorLogBudget := D.le_of_hasLogBound
+    have h_pair_test : D.f * D.m / D.k * D.b + 3 * D.x ^ 34 ≤ D.projectionDenominatorLogBudget :=
       D.le_of_hasLogBound
-    have h_pair_error : D.mainPairInverseRatioLogError ≤ 6 * D.denominatorBudget := by
+    have h_pair_error : D.mainPairInverseRatioLogError ≤ 6 * D.projectionDenominatorLogBudget := by
       unfold mainPairInverseRatioLogError
-      linarith [(D.le_of_hasLogBound : D.x₁ ≤ D.denominatorBudget)]
+      linarith [(D.le_of_hasLogBound : D.x₁ ≤ D.projectionDenominatorLogBudget)]
     have h_lift :
-        D.liftDeterminantRatioLogError ≤ D.k * (D.logB * D.denominatorBudget) := by
+        D.liftDeterminantRatioLogError ≤ D.k * (D.logB * D.projectionDenominatorLogBudget) := by
       calc
-        _ ≤ 3 * (D.f * D.m * D.b * D.logB ^ 2) + D.r * D.denominatorBudget +
-            (10 * D.m * D.x₁ + D.k * (6 * D.denominatorBudget)) := by
+        _ ≤ 3 * (D.f * D.m * D.b * D.logB ^ 2) + D.r * D.projectionDenominatorLogBudget +
+            (10 * D.m * D.x₁ + D.k * (6 * D.projectionDenominatorLogBudget)) := by
           unfold liftDeterminantRatioLogError
           gcongr
         _ ≤ _ := by simpa [add_assoc] using (D.le_of_hasLogBound :
-          3 * (D.f * D.m * D.b * D.logB ^ 2) + D.r * D.denominatorBudget +
-            10 * D.m * D.x₁ + D.k * (6 * D.denominatorBudget) ≤
-            D.k * (D.logB * D.denominatorBudget))
+          3 * (D.f * D.m * D.b * D.logB ^ 2) + D.r * D.projectionDenominatorLogBudget +
+            10 * D.m * D.x₁ + D.k * (6 * D.projectionDenominatorLogBudget) ≤
+            D.k * (D.logB * D.projectionDenominatorLogBudget))
     have h_lifts : D.m * D.liftDeterminantRatioLogError ≤ loss := by
       have hm : (D.m : ℝ) ≠ 0 := (HasLogBound.pos D).ne'
       have hk : (D.k : ℝ) ≠ 0 := (HasLogBound.pos D).ne'
       calc
-        _ ≤ D.m * (D.k * (D.logB * D.denominatorBudget)) := by gcongr
+        _ ≤ D.m * (D.k * (D.logB * D.projectionDenominatorLogBudget)) := by gcongr
         _ = loss := by
           dsimp only [loss]
-          rw [denominatorBudget, errorUnit]
+          rw [projectionDenominatorLogBudget, errorUnit]
           field_simp
     have h_chain : D.chainDeterminantRatioScalarLogBound ≤ D.b := by
       have h_card : (D.m.choose 2 : ℝ) ≤ D.m * D.m := by

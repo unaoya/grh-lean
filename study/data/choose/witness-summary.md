@@ -176,7 +176,7 @@
 
 | 定義 | 選ばれる定理 | 定理の閉包 | 分類 | 経路 |
 |---|---|---:|---|---|
-| `New.Parameters.vacuumScale` | `New.Parameters.vacuumBoundConst_spec` | 2661 | 取り出した値から構成（取り出し元：取り出した値の性質） | Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：場合分け・古典（False.elim）））、New.Parameters.exists_isThetaProduct_cmCurve_and_vacuumExpansion → Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：場合分け・古典（False.elim |
+| `New.Parameters.vacuumScale` | `New.Parameters.vacuumBoundConst_spec` | 2662 | 取り出した値から構成（取り出し元：取り出した値の性質） | Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：場合分け・古典（False.elim）））、New.Parameters.exists_isThetaProduct_cmCurve_and_vacuumExpansion → Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：場合分け・古典（False.elim |
 | `New.Data.spaceY` | `New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` | 1726 | 場合分け・古典（dite） |  |
 | `New.Data.conjCongruenceExponent` | `New.Data.exists_conj_localCongruence_le` | 471 | Mathlib などの定理（Filter.Eventually.exists） |  |
 | `New.BesselSeriesData.MatchesGradedSpace.weylBesselEquiv` | `New.BesselSeriesData.MatchesGradedSpace.exists_weylBesselEquiv` | 453 | 構成：値に choose |  |

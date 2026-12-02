@@ -1,6 +1,6 @@
 module
 
-public import New.AutomorphicForm.Levels.LevelPrimeColength
+public import New.AutomorphicForm.SourceForms.LevelPrimeColength
 
 /-!
 # Colength at the level prime
