@@ -1,0 +1,11 @@
+{
+ "X0 約束": ["New.Exchange.Setup"],
+ "X1 対の関数（有限素点）": ["New.Exchange.MatchingPartners","New.Exchange.StableSpacesStandardData","New.Exchange.EquivariantDifference"],
+ "X2 塔の頂上": ["New.Exchange.NegativeIndices","New.Exchange.LargeTriple","New.Exchange.RealVectors"],
+ "X3 平面を除く降下": ["New.Exchange.RemovingPlanes"],
+ "X4 等階数の周期": ["New.Exchange.ConeImage","New.Exchange.VanishingDescends"],
+ "X5 組み立て": ["New.Exchange.TheoremForPartners"],
+ "X6 定値空間の類和": ["New.Exchange.ExplicitMatching","New.Exchange.FirstExchange"],
+ "X7 行列成分の多項式": ["New.Exchange.DeterminantProducts"],
+ "X8 行列式核の周期": ["New.Exchange.PeriodAtOne"]
+}

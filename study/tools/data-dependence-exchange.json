@@ -1,0 +1,157 @@
+{
+ "title": "交換の恒等式（New/Exchange）の宣言は、データ D のどの成分に依存するか",
+ "struct": "New.Data",
+ "params": "New.Parameters",
+ "folders": [
+  "New.Exchange"
+ ],
+ "roots": [
+  "exchange_identity",
+  "exists_classSum_eq_thetaIntegral_up_to_scale",
+  "Rows.exists_mul_stdClassSum_modKernelStdSpace_eq_one",
+  "Rows.detPeriod_insert",
+  "Rows.detPeriod_eq_stdClassSum_sum",
+  "Rows.twoSidedSubst_firstColsCoord",
+  "Rows.twoSidedSubst_stackedDetProd",
+  "areMatched_blockDeterminantFns",
+  "realPairWeil_stackedDetProd",
+  "Rows.isRapid_modKernel",
+  "spaceChar_mul_spaceChar_eq_iff"
+ ],
+ "tiers": {
+  "ア": "D も P も要らない",
+  "イ": "Parameters P（と一般の型）だけ",
+  "ウ": "D の形と重さ（体 E・Φ、m、r、n_j、重さの図形）だけ",
+  "エ": "それに加えて、大きさの条件（尺度の対数、尺度の不等式、HasLogBound）",
+  "オ": "それに加えて、特殊な成分（b の素点、レベルの素数 p₀・p₁・π_M、レベル N・π_N）"
+ },
+ "classes": [
+  {
+   "name": "形",
+   "tier": "ウ",
+   "fields": [
+    "towerExp",
+    "m",
+    "r"
+   ]
+  },
+  {
+   "name": "重さ",
+   "tier": "ウ",
+   "fields": [
+    "weight",
+    "natX",
+    "natX₁",
+    "natB"
+   ]
+  },
+  {
+   "name": "尺度の対数",
+   "tier": "エ",
+   "fields": [
+    "logX",
+    "logX₁",
+    "logB"
+   ]
+  },
+  {
+   "name": "尺度の条件",
+   "tier": "エ",
+   "fields": [
+    "exp_logX",
+    "exp_logX₁",
+    "exp_logB",
+    "constantBound_le",
+    "mul_log_logB_le_logX",
+    "logX_le_logX₁",
+    "logX₁_le_logB",
+    "log_logX₁_le_log_logB",
+    "m_mem",
+    "r_mem",
+    "towerExp_le"
+   ]
+  },
+  {
+   "name": "冪の条件",
+   "tier": "エ",
+   "fields": [
+    "binaryPowerIndex_spec",
+    "ternaryPowerIndex_spec"
+   ]
+  },
+  {
+   "name": "重さの条件",
+   "tier": "エ",
+   "fields": [
+    "weight_eq",
+    "dvd_natB"
+   ]
+  },
+  {
+   "name": "b の素点",
+   "tier": "オ",
+   "fields": [
+    "bPlaces",
+    "placeClass_of_mem_bPlaces",
+    "towerDeg_le_card_bPlaces_mul",
+    "sparse"
+   ]
+  },
+  {
+   "name": "レベル M",
+   "tier": "オ",
+   "fields": [
+    "levelPrime",
+    "levelPrime_prime",
+    "levelPrime_modEq_one_q₂_sq",
+    "levelPrime_injective",
+    "levelPrime_mem",
+    "piMBar",
+    "piMBar_mul_star"
+   ]
+  },
+  {
+   "name": "レベル N",
+   "tier": "オ",
+   "fields": [
+    "N",
+    "N_prime",
+    "N_modEq_one_q₂_sq",
+    "log_N_mem",
+    "piN",
+    "piN_mul_star"
+   ]
+  }
+ ],
+ "param_fields": [
+  "q₀",
+  "d",
+  "dvd_q₀",
+  "d_prime",
+  "q₀_dvd_and_not_dvd"
+ ],
+ "log_bound": {
+  "class": "New.Data.HasLogBound",
+  "compare": [
+   "New.Data.le_of_hasLogBound",
+   "New.Data.lt_of_hasLogBound",
+   "New.Data.nat_le_of_hasLogBound",
+   "New.Data.nat_lt_of_hasLogBound"
+  ],
+  "scale_lemma": "New.Data.scale_inequalities",
+  "structural": [
+   "New.Data",
+   "New.Parameters",
+   "New.Data.HasLogBound",
+   "New.Data.HasLogUpper",
+   "New.Data.HasLogLower",
+   "New.Data.logX",
+   "New.Data.logX₁",
+   "New.Data.logB",
+   "New.Data.x",
+   "New.Data.x₁",
+   "New.Data.b"
+  ],
+  "source_regex": "\\b(nat_)?(le|lt)_of_hasLogBound\\b"
+ }
+}
