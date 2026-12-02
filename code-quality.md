@@ -338,7 +338,11 @@ naming・pr-review・doc の各手引きと、simp の解説）、(B) は手引�
   `KeyTheorems/{Exchange, PoincareMap, HeckeColength, GoodTwists}`、
   `LiftTower/{Indices, Lifts}`、
   `MainProof/{UpperBound, LowerBound, PrimeSums, MainInequality, Endgame}`。
-  **名前空間 `New.` は、無くす**（人が決めた。何に替えるか、いつ行うかは、これから決める）。
+  **名前空間 `New.` は、無くす**（人が決めた）。替える先は、主題ごとの名前空間（フォルダの主題に揃える）。
+  広く使う基本の対象を、どの名前空間に置くかは、最初の主題を合わせる時に、例を作って人が見る。
+  行うのは、主題ごとにフォルダを合わせる時（その主題の宣言について）。使い道で付けた名前空間
+  （`Exchange`、`Floors`、`Lift`、`Rows`、`Filling` など。7.5）も、その時に、主題の名前へ直す。
+  それまで、`New.` は、そのまま。
   「ガロア表現の理論」は、`Lib` のガロアの部分の全部（既知の側）。「鍵になる定理」の良いひねりは、
   `New/GoodTwists` の全部（人が決めた。依存のデータで、層の順が成り立つことを確かめた：
   ガロア表現の理論は鍵の定理を使わず、鍵の定理の四つは、補題 2 つを下ろせば互いに独立）。
