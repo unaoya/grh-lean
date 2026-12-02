@@ -842,7 +842,7 @@ Lean の主張は、添字の集合を $I \cong \mathrm{Exp} \times H$ と一般
 
 \section{定理 A(a) の証明}\label{sec:connect}
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の確かさ。}定理 A(a) の証明（\ref{sec:assemble}）と、定理~\ref{sub:thm:goal2}、\ref{sub:thm:glued} の証明は、Lean の本文を読んだ。ほかの定理と補題は、主張を Lean と照らした。補題~\ref{lem:goodproj}（$e_0\,s$ の評価）と、$c_B$ の大きさの証明も、本文を読んだ。値が小さい形式が張ることの、証明の中身は読んでいない。}}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の確かさ。}定理 A(a) の証明（\ref{sec:assemble}）と、定理~\ref{sub:thm:goal2}、\ref{sub:thm:glued} の証明は、Lean の本文を読んだ。ほかの定理と補題は、主張を Lean と照らした。補題~\ref{lem:goodproj}（$e_0\,s$ の評価）と、$c_B$ の大きさの証明も、本文を読んだ。値が小さい形式が張ること（部品 4）は、短い基底の補題を除いて、本文を読んだ。}}
 
 まず、上の列だけの定理（サブゴール。\ref{sec:subgoal}）を示す：$\Theta^X_\Psi$ が上限ノルムをどれだけ増やすかの上界である。これと、シーソー恒等式（\ref{sec:seesaw} 章）を合わせて、定理 A(a) を証明する。Lean の \textsf{UpperBound} の中で、定理 A(a) が使うのは、\textsf{Size} の 2 ファイル、\textsf{Seesaw}、$c_B$ を掛ける前の写像とノルムの含意（\textsf{ProjectedPoincare}、\textsf{ProjectedPoincareNorm}）、\textsf{TheoremASpanning}、\textsf{NormalizedPoincare} で、割り切れ方のフォルダ（\textsf{Divisibility}）は使わない。
 
@@ -1123,7 +1123,7 @@ $\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\
 
 \subsection{部品 4：値が小さい形式が張る}\label{sec:step-span}
 
-\noindent\textbf{Lean のファイル}：\src{New/AutomorphicForm/ShortForms.lean}、\src{New/AutomorphicForm/RamifiedShortSpanning.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/AutomorphicForm/ShortForms.lean}、\src{Lib/Adelic/Reduction/FirstMinimumShortBases.lean}、\src{New/AutomorphicForm/RamifiedShortSpanning.lean}。
 
 \begin{definition}[値が小さい形式]\label{def:valueshort}
 \leanhead{\lean{IsShort}}{New/AutomorphicForm/ShortForms.lean:24}
@@ -1134,19 +1134,56 @@ $\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\
 が成り立つこと。
 \end{definition}
 
+\begin{theorem}[値が小さい形式が張る：一般の形]\label{thm:spangen}
+\leanhead{\lean{New.span_isShort_eq_top}、\lean{Space.shortBasisConst}}{New/AutomorphicForm/ShortForms.lean:205、Lib/Adelic/Reduction/FirstMinimumShortBases.lean:895}
+$E'$ を CM 体、$f'$ をその無限素点の数、$n \ge 1$、$(\kappa, e)$ を重さとし、$\mathcal{A}$ を、階数 $n$ の標準の定値のユニタリ群 $U_n$ の上の、重さ $(\kappa, e)$ の代数的保型形式の空間とする。$K \subset U_n(\mathbb{A}_f)$ をレベルとし、$U_n(\mathbb{Q}) \cap gKg^{-1} = \{1\}$（$\forall\,g$）とする。自然数 $N_0 \ne 0$ が $E'$ の共役差積に入り、自然数 $M_0$ が $M_0 \ge n f' + \mathrm{B}(\kappa)$（$\mathrm{B}(\kappa)$ は、高さ $n$ 未満の列の箱の数）を満たすとする。$C = 6N_0(f'n)^2$ と置く。実数 $B \ge C^{6M_0}$ について
+\[
+  \mathrm{span}_{\mathbb{C}}\bigl\{\varphi \in \mathcal{A}^K : \varphi \text{ は値が } B \text{ 以下}\bigr\} \;=\; \mathcal{A}^K .
+\]
+\end{theorem}
+
+\begin{lemma}[短い基底]\label{lem:shortbasis}
+\leanhead{\lean{exists_short_basis_stdSpace}}{Lib/Adelic/Reduction/FirstMinimumShortBases.lean:941}
+定理~\ref{thm:spangen} の $E'$、$n$、$N_0$、$C$ について、すべての $g \in U_n(\mathbb{A}_f)$ に、行列 $Y \in GL_n(E')$ があって
+\[
+  g^{-1}Y \text{ の成分は、すべての有限素点で整},\qquad |\tau(Y_{ij})| \le C\quad(\forall\,\tau : E' \to \mathbb{C},\ \forall\,i, j) .
+\]
+\end{lemma}
+
+\begin{proof}[定理~\ref{thm:spangen} の証明の概略（Lean の本文を読んだ。補題~\ref{lem:shortbasis} は、主張だけ）]
+\begin{enumerate}[leftmargin=*]
+\item \textbf{類ごとの話にする。}レベルの条件から、$\mathcal{A}^K$ の形式は、類 $c \in U_n(\mathbb{Q})\backslash U_n(\mathbb{A}_f)/K$ ごとの形式（類 $c$ の上でだけ $0$ でなく、代表 $g_c$ での値が、決まったベクトル $v$ であるもの）の和である。その形式は、$v$ が $g_c$ で整（$\|v\|_{\iota,g_c} \le 1$。$\forall\,p, \iota$）で、$\|\sigma(v)\|^2 \le B$（$\forall\,\sigma$）なら、値が $B$ 以下である。だから、類 $c$ ごとに、そういう $v$ が、値の空間を張ればよい。
+\item \textbf{ベクトルを作る。}$g_c$ について、補題~\ref{lem:shortbasis} の $Y$ を取る。成分がすべて $1$ の冪根である点 $y$ について、$v = \rho(Y)\,\mathrm{ev}(y)$ と置く：$\rho$ は重さの表現、$\mathrm{ev}(y)$ は、小行列式の積（整数係数の多項式）の、$y$ での値を並べたベクトル。行列式のべき $e$ の分は、$g_c^{\,e}$ についての短い基底の行列式を掛けて合わせる。
+\item \textbf{整。}$g_c^{-1}Y$ が整で、$\mathrm{ev}(y)$ は、整数係数の多項式の、絶対値 $1$ の点での値なので、$\|v\|_{\iota,g_c} \le 1$。
+\item \textbf{短い。}$1$ の冪根は、共役を取っても絶対値 $1$。$Y$ の成分は、すべての共役で $C$ 以下。表現の行列の成分は、$Y$ の成分の、次数が箱の数の多項式なので、$\|\sigma(v)\|^2 \le C^{6M_0} \le B$。
+\item \textbf{張る。}$1$ の冪根の点での $\mathrm{ev}(y)$ は、値の空間を張る（$1$ の冪根は無限個ある。多項式の恒等式の議論）。$\rho(Y)$ は可逆。\qedhere
+\end{enumerate}
+\end{proof}
+
 \begin{theorem}[値が小さい形式が張る]\label{thm:span}
-\leanhead{\lean{span_isShort_ramifiedSourceForm_eq_top}}{New/AutomorphicForm/RamifiedShortSpanning.lean:105}
+\leanhead{\lean{span_isShort_ramifiedSourceForm_eq_top}、\lean{Data.span_isShort_eq_top}、\lean{IsShort.sub_translate}、\lean{isShort_ramifyingOp}}{New/AutomorphicForm/RamifiedShortSpanning.lean:105、New/AutomorphicForm/RamifiedShortSpanning.lean:82、New/AutomorphicForm/RamifiedShortSpanning.lean:24、New/AutomorphicForm/RamifiedShortSpanning.lean:68}
 \[
   \mathrm{span}_{\mathbb{C}}\bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram}} : \varphi \text{ は値が } \exp\bigl(fa(\log b)^3\bigr) \text{ 以下}\bigr\} \;=\; \mathcal{A}_X^{\mathrm{ram}} .
 \]
 \end{theorem}
-\begin{interpretation}[値が小さい形式の集合]
+\begin{proof}[証明（Lean の本文を読んだ）]
+\begin{enumerate}[leftmargin=*]
+\item \textbf{源の形式の全体について。}定理~\ref{thm:spangen} を、$E' = E$、$n = k$、重さ $\kappa_X$、$K = K_0$、$N_0 = q_1d$ で使う。箱の数は $fa$ 以下なので、$M_0 = kf + fa$ と取れる。$B = \exp(fa(\log b)^3)/4^f$ として、$4^f\cdot\bigl(6q_1d\,(fk)^2\bigr)^{6(kf + fa)} \le \exp\bigl(fa(\log b)^3\bigr)$（尺度の大小関係）。だから、値が $\exp(fa(\log b)^3)/4^f$ 以下の形式が、$\mathcal{A}_X$ を張る。
+\item \textbf{整な点でずらして引くと、値は高々 $4$ 倍。}$\varphi$ が値が $B$ 以下で、$z \in G_0$ が整なら、$\varphi - R(z)\varphi$ は値が $4B$ 以下：整であることは保たれ、ノルムは、平行四辺形の等式 $\|u - v\|^2 \le 2\|u\|^2 + 2\|v\|^2$ による。
+\item \textbf{分岐した形式へ。}$\mathcal{A}_X^{\mathrm{ram}}$ は、作用素 $\prod_{w \in P_N}(1 - R(z_w))$ の像である（定義~\ref{def:forms} (3)）。素点は $f$ 個なので、この作用素は、値が $B$ 以下の形式を、値が $4^fB$ 以下の形式に送る。張る集合の像は、像の空間を張る。\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{interpretation}[値が小さい形式の集合、しきい値、大域の議論]
 定理~\ref{thm:span} の左辺の集合を $\mathcal{A}_X^{\mathrm{small}}$ と書く：
 \[
   \mathcal{A}_X^{\mathrm{small}} \;=\; \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} \;:\; \|\varphi\|_{\infty,\sigma}^2 \le \exp\bigl(fa(\log b)^3\bigr)\ \ (\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})\bigr\} .
 \]
-Lean の述語は、しきい値 $B$ を引数に取る。この文書で使うのは、$B = \exp(fa(\log b)^3)$ の場合だけである。
-源の側だけの主張で、持ち上げは出てこない。Lean でも、保型形式のまとまり（\textsf{AutomorphicForm}）に置いてある。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{しきい値は、一般の数でよい。}定理~\ref{thm:spangen} は、$C^{6M_0}$ 以上のどんな $B$ についても成り立つ。$\exp(fa(\log b)^3)$ は、$4^fC^{6M_0}$ より大きい、切りのよい数を取ったものである（$\log(4^fC^{6M_0})$ は、箱の数 $fa$ $\times$ $\log C$ の程度）。定理 A(a) の側でも、しきい値を $B$ にすれば、右辺の誤差に $\log B$ が加わるだけである（補題~\ref{lem:normimp} の証明は、仮定の数に、そのまま足す形で進む）。
+\item \textbf{定理 A(a) の中で、大域の議論は、ここだけである。}補題~\ref{lem:shortbasis} の $Y$ は、有理的な行列で、「すべての有限素点で整」と「すべての無限素点（共役）で小さい」を、同時に満たす。格子の簡約理論（ミンコフスキーの定理と、その双対の形）が与える。ほかの部品（持ち上げの大きさ）は、$\sigma$ ごとの、無限素点だけの議論である。
+\item 源の空間だけの主張で、持ち上げは出てこない。Lean でも、保型形式のまとまり（\textsf{AutomorphicForm}）に置いてある。定理 A(b) の「余長が小さい加群」（定理~\ref{thm:localmodule}）に当たる段だが、こちらは、損なしに張る。
+\end{itemize}
 \end{interpretation}
 
 \subsection{部品 5：合成持ち上げの大きさ（制限、レベル $N$、糊付け）}\label{sec:step-restrict}
@@ -1542,7 +1579,7 @@ $\psi \in \mathrm{Tw}^{(m)}$、$p \nmid q_\psi$ を取る。$z = c_{\mathrm{ss}}
 \section{確かめていない所}\label{sec:unverified}
 
 \begin{itemize}[leftmargin=*,nosep]
-\item 部品 4（値が小さい形式が張る）と、シーソー恒等式（\ref{sec:seesaw} 章）の、証明の中身。補題~\ref{lem:goodproj} の段 1（$\bar{\mathsf G}$ の作用が点のずらしになること）と、$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$ の証明。
+\item シーソー恒等式（\ref{sec:seesaw} 章）の、証明の中身。部品 4（値が小さい形式が張る）のうち、短い基底（補題~\ref{lem:shortbasis}。格子の簡約理論）の証明。補題~\ref{lem:goodproj} の段 1（$\bar{\mathsf G}$ の作用が点のずらしになること）と、$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$ の証明。
 \item 部品 2 の、jet の評価 ① そのものの証明。
 \item 式を書いていない定義：$\mathcal{A}^{\mathrm{pr}}(Y_0)$、$\Theta_\psi$、$\theta_j(\phi)$、$\mathcal{P}_{g,t}$、$J_j(\phi)$、分岐の行列 $\mathsf{B}$、$e_0$。
 \item 定理 A(b) の側：\ref{sec:proofAb} 章の各定理は、主張を Lean と照らした。証明は、組み立て（\ref{sec:Ab-assemble}）と、サブゴール（定理~\ref{thm:gaugechain}）の本文を読んだ。素数ごとの加群（定理~\ref{thm:localmodule}）の場合分けと、例外の素数、$p = N$ の節は、調査の報告によるもので、自分では本文を読んでいない。
