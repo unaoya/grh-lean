@@ -1,0 +1,1245 @@
+モジュール	宣言	D を使う宣言	行き先の主題（番号）	行き先の主題	層	主題の中の段（規則の注記）	割れる時の内訳（主題:宣言）
+Lib.Adelic.Adeles.AdelicPairSplit	3	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	アデールとイデール	
+Lib.Adelic.Adeles.AdelicPairSplitCore	2	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	アデールとイデール	
+Lib.Adelic.Adeles.CMFields	16	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	アデールとイデール	
+Lib.Adelic.Adeles.ComplexUnitarySigmaCompact	1	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	アデールとイデール	
+Lib.Adelic.Adeles.IdeleModulus	46	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	アデールとイデール	
+Lib.Adelic.AdelicMatrixSpaces.MatrixConstructions	14	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	アデールとイデール	
+Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic	22	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式とヘッケ	
+Lib.Adelic.AutomorphicForms.Basic	60	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式とヘッケ	
+Lib.Adelic.AutomorphicForms.BlockPeriods	10	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式とヘッケ	
+Lib.Adelic.AutomorphicForms.Cuspidality	62	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式とヘッケ	
+Lib.Adelic.AutomorphicForms.HeckeEigenforms	30	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式とヘッケ	
+Lib.Adelic.AutomorphicForms.HeckePolynomials	2	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式とヘッケ	
+Lib.Adelic.AutomorphicForms.LevelForms	42	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式とヘッケ	
+Lib.Adelic.AutomorphicForms.OppositeSigns	3	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式とヘッケ	
+Lib.Adelic.AutomorphicForms.PAdicGauge	38	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式とヘッケ	4:1；12:37
+Lib.Adelic.AutomorphicForms.RealConvolution	37	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式とヘッケ	
+Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms	40	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式とヘッケ	10:7；12:33
+Lib.Adelic.AutomorphicForms.UnipotentRadical	26	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式とヘッケ	
+Lib.Adelic.FiniteAdeles.AdditiveCharacter	61	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	アデールとイデール	1:2；4:59
+Lib.Adelic.FiniteAdeles.Basic	157	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	アデールとイデール	
+Lib.Adelic.FiniteAdeles.IdeleMaps	6	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	アデールとイデール	
+Lib.Adelic.FiniteAdeles.LocalIdeleComponents	4	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	アデールとイデール	
+Lib.Adelic.FiniteAdeles.Norm	3	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	アデールとイデール	
+Lib.Adelic.Hecke.Basic	42	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	アデールとイデール	
+Lib.Adelic.Hecke.ClassSums	61	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	アデールとイデール	
+Lib.Adelic.Hecke.HeckePolynomialCoefficients	2	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式とヘッケ	
+Lib.Adelic.Hecke.IntegralLatticeFunctions	4	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式とヘッケ	
+Lib.Adelic.Hecke.MatrixWeightsAndSubstitutions	6	0	1	線形代数	土台	行列の多項式	
+Lib.Adelic.Hecke.SpanProducts	1	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	アデールとイデール	
+Lib.Adelic.Hecke.WeightsAndPolynomials	9	0	1	線形代数	土台	行列の多項式	
+Lib.Adelic.HermitianIsometries.IwasawaDecomposition	31	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.HermitianIsometries.Landherr	34	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.HermitianIsometries.SmoothWitt	12	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.HermitianIsometries.WittTheorem	76	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	1:1；9:75
+Lib.Adelic.QuotientMeasure.Basic	87	0	2	解析と測度	土台	商の測度	
+Lib.Adelic.QuotientMeasure.IwasawaUnfolding	28	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式とヘッケ	
+Lib.Adelic.QuotientMeasure.MovingTheQuotient	3	0	2	解析と測度	土台	商の測度	
+Lib.Adelic.QuotientMeasure.PeriodicFourier	19	0	2	解析と測度	土台	商の測度	
+Lib.Adelic.QuotientMeasure.UnfoldingInStages	16	0	2	解析と測度	土台	商の測度	
+Lib.Adelic.Reduction.DefiniteClassSums	18	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.Reduction.FiniteVolume	35	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.Reduction.FirstMinimumShortBases	56	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.Reduction.LatticeCovolumes	51	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像の局所	
+Lib.Adelic.Reduction.MinkowskiTheorems	43	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.SemilocalAnalysis.LocalFactors	54	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	アデールとイデール	4:50；5:4
+Lib.Adelic.SemilocalAnalysis.SemilocalProducts	33	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	アデールとイデール	
+Lib.Adelic.TraceFormula.ChangingSigns	20	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	跡公式	
+Lib.Adelic.TraceFormula.Convergence	25	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	跡公式	
+Lib.Adelic.TraceFormula.CoprimeFactors	60	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	跡公式	
+Lib.Adelic.TraceFormula.CuspidalComparison	3	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	跡公式	
+Lib.Adelic.TraceFormula.CuspidalType	11	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	跡公式	
+Lib.Adelic.TraceFormula.FibreIntegral	48	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	跡公式	
+Lib.Adelic.TraceFormula.IsotropicStabiliser	21	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	跡公式	
+Lib.Adelic.TraceFormula.KernelBound	16	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	跡公式	
+Lib.Adelic.TraceFormula.LevelAlgebra	9	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	跡公式	
+Lib.Adelic.TraceFormula.LevelCut	31	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	跡公式	
+Lib.Adelic.TraceFormula.LineCount	28	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	跡公式	
+Lib.Adelic.TraceFormula.LineDeterminant	33	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	跡公式	
+Lib.Adelic.TraceFormula.LineStabiliser	83	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	跡公式	
+Lib.Adelic.TraceFormula.OffPlace	6	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	跡公式	
+Lib.Adelic.TraceFormula.OrbitalUnfolding	35	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	跡公式	
+Lib.Adelic.TraceFormula.ReduciblePolynomials	12	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	跡公式	
+Lib.Adelic.TraceFormula.Stretch	3	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	跡公式	
+Lib.Adelic.TraceFormula.TestFunction	19	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	跡公式	
+Lib.Adelic.TraceFormula.TraceComparison	21	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	跡公式	
+Lib.Adelic.Unitary.Defs	113	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.Unitary.FiniteFrameGram	1	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.Unitary.GaloisAction	1	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.Unitary.GramAtPoint	1	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.Unitary.GramMatrix	14	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.Unitary.IntegralPermutationMatrices	1	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.Unitary.Kronecker	3	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.Unitary.NegativeSignCounts	2	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	1:1；9:1
+Lib.Adelic.Unitary.OrthoIntegral	1	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.Unitary.ResidueData	2	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.Unitary.SphericalVectors	1	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.Unitary.StandardSpaces	4	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.Unitary.StrongApproximation	45	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	4:4；9:41
+Lib.Adelic.UnitaryArithmetic.BlockEmbeddings	2	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.UnitaryArithmetic.ComponentsAndBlockSums	65	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	4:2；9:63
+Lib.Adelic.UnitaryArithmetic.CongruenceLevels	56	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	4:3；9:53
+Lib.Adelic.UnitaryArithmetic.OpenCongruenceLevels	1	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.UnitaryArithmetic.RationalCoordinates	4	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.UnitaryArithmetic.RationalPoints	19	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Adelic.UnitaryArithmetic.WeakApproximation	20	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	
+Lib.Analytic.DirichletTheta	34	0	25	主不等式の後	組み立て	判定法の解析	
+Lib.Analytic.EntireLFunction	12	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	L 関数の解析	
+Lib.Analytic.Landau	7	0	25	主不等式の後	組み立て	判定法の解析	
+Lib.Analytic.PolyaVinogradov	9	0	25	主不等式の後	組み立て	判定法の解析	
+Lib.Analytic.PrimeNumberTheorem.LFunctionGrowth	18	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	素数定理と零点	
+Lib.Analytic.PrimeNumberTheorem.Primes	14	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	素数定理と零点	
+Lib.Analytic.PrimeNumberTheorem.Tauberian	12	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	素数定理と零点	
+Lib.Analytic.PrimeNumberTheorem.ZeroFreeRegion	6	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	素数定理と零点	
+Lib.Analytic.QuadraticTwist	35	0	25	主不等式の後	組み立て	判定法の解析	
+Lib.Analytic.ZeroSymmetry	4	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	L 関数の解析	
+Lib.Base	1	0	1	線形代数	土台	基礎	
+Lib.CM.ChowlaSelberg	27	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.CM.ConjugateCurve	36	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.CM.FiniteLattices	12	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.CM.FormalGroup.FormalParameter	29	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.CM.FormalGroup.InseparableDegree	25	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.CM.FormalGroup.PrimeNotation	53	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.CM.Integrality.Doubling	24	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.CM.Integrality.GoodReduction	53	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.CM.Integrality.IntegralParameter	55	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.CM.Integrality.IntegralSections	49	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.CM.Integrality.IsogenyIntegrality	6	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.CM.Integrality.LogTheta	51	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.CM.Integrality.SeriesGeneratorBounds	3	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.CM.Integrality.TorsionValues	42	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.CM.KroneckerLimit	24	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.CM.Sigma.Basic	92	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.CM.Sigma.ThetaSections	66	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.ClassField.Avatar.HeckeBaseChange	20	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	化身	5:7；6:1；21:12
+Lib.ClassField.Avatar.LocalGlobalCompatibility	4	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	化身	
+Lib.ClassField.CyclicIndex.TateIndexFormula	12	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	
+Lib.ClassField.GaloisActions.GaloisDefs	49	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	ガロア群と素点の語彙	
+Lib.ClassField.GaloisCohomology.CartanMap	33	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	
+Lib.ClassField.GaloisCohomology.ContinuousCocycles	82	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	4:13；5:69
+Lib.ClassField.GaloisCohomology.PadicRepresentations	13	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	4:1；5:12
+Lib.ClassField.GaloisCohomology.ProfiniteCharacters	43	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	4:3；5:40
+Lib.ClassField.GaloisCohomology.ShapiroCorestriction	23	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	
+Lib.ClassField.Global.AlbertBrauerHasseNoether	30	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	
+Lib.ClassField.Global.ArtinMap	15	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	
+Lib.ClassField.Global.ArtinReciprocity	18	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	
+Lib.ClassField.Global.CMConjugation	4	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	CM 体の語彙	
+Lib.ClassField.Global.CMSplittingCharacters	46	0	6	虚二次体とその上の円分体	数論	CM 体	
+Lib.ClassField.Global.Chebotarev	1	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	
+Lib.ClassField.Global.ExistenceTheorem	45	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	
+Lib.ClassField.Global.NormOneCharacters	3	0	6	虚二次体とその上の円分体	数論	CM 体	
+Lib.ClassField.Global.NormTheorems	9	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	
+Lib.ClassField.GreenbergWiles.CocycleCounts	21	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	グリーンバーグ・ワイルズ	
+Lib.ClassField.GreenbergWiles.Relations	55	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	グリーンバーグ・ワイルズ	
+Lib.ClassField.GreenbergWiles.RelationsModL	20	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	グリーンバーグ・ワイルズ	
+Lib.ClassField.GreenbergWiles.SelmerLevels	42	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	グリーンバーグ・ワイルズ	
+Lib.ClassField.GreenbergWiles.SelmerRelations	21	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	グリーンバーグ・ワイルズ	
+Lib.ClassField.GreenbergWiles.SplitPrimeReciprocity	35	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	グリーンバーグ・ワイルズ	
+Lib.ClassField.Grunwald	40	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	5:27；21:13
+Lib.ClassField.HeckeCharacter.AlgebraicValues	21	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	
+Lib.ClassField.HeckeCharacter.Basic	76	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	
+Lib.ClassField.HeckeCharacter.SplitTameCharacters	39	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユの上の U(1) の指標	5:4；13:35
+Lib.ClassField.HeckeCharacter.SplittingCharacters	11	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユの上の U(1) の指標	
+Lib.ClassField.HeckeCharacter.TameModulus	29	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユの上の U(1) の指標	
+Lib.ClassField.HeckeL.ContinuationAtOne	32	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	
+Lib.ClassField.HeckeL.EulerProduct	26	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	4:3；5:23
+Lib.ClassField.HeckeL.IdelicThetaSum	26	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	
+Lib.ClassField.Local.AdelesAtPlaces	7	0	9	エルミート空間とユニタリ群	群と表現	アデールの行列式	
+Lib.ClassField.Local.ArtinMap	55	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	
+Lib.ClassField.LocalDuality.CrystallineDuality	60	0	19	p 進ホッジとガロア表現の定義	良いひねり	結晶的双対	
+Lib.ClassField.LocalDuality.DualityInequality	7	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	
+Lib.ClassField.LocalDuality.InvariantMap	11	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	
+Lib.ClassField.LocalDuality.KummerFiniteness	10	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	
+Lib.ClassField.Places.CMBaseChangeSteps	8	0	6	虚二次体とその上の円分体	数論	CM 体	
+Lib.ClassField.Places.CMExtensions	11	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	CM 体の語彙	
+Lib.ClassField.Places.DecompositionCompletion	66	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	ガロア群と素点の語彙	
+Lib.ClassField.Places.DecompositionCyclotomic	32	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	ガロア群と素点の語彙	
+Lib.ClassField.Places.FrobeniusFilters	3	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	ガロア群と素点の語彙	
+Lib.ClassField.Places.Ideles	33	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	ガロア群と素点の語彙	
+Lib.ClassField.Places.KummerCyclicClasses	30	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	
+Lib.ClassField.Places.LargeResidueField	6	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	ガロア群と素点の語彙	
+Lib.ClassField.Places.LocalFields	52	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	ガロア群と素点の語彙	4:49；5:3
+Lib.ClassField.Places.PadicRootsOfUnity	5	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	ガロア群と素点の語彙	
+Lib.ClassField.Places.ProfiniteGalois	28	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	ガロア群と素点の語彙	
+Lib.ClassField.Places.SUnitsAndClassNumber	10	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	ガロア群と素点の語彙	
+Lib.ClassField.Places.TameInertia	31	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	ガロア群と素点の語彙	
+Lib.ClassField.Places.ValuationSubrings	59	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	ガロア群と素点の語彙	
+Lib.ClassField.SelmerConditions.SelmerModules	1	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	グリーンバーグ・ワイルズ	
+Lib.ClassField.SelmerConditions.TameSelmerCocycles	15	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	グリーンバーグ・ワイルズ	
+Lib.ClassField.SplittingCharacters.Defs	5	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	類体論	
+Lib.Cohomology.ChernClasses.ChernClass	71	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.ChernClasses.LineComparison	3	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.Etale.Basic	98	0	20	ガロア表現の存在の機械	良いひねり	機械	1:1；20:97
+Lib.Cohomology.Etale.BijectiveComparisons	66	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.Etale.ChartedSchemes	5	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.Etale.DenseSubfunctors	28	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.Etale.EllAdicCohomology	11	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.Etale.FilteredLimits	46	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.Etale.FunctorTensor	14	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.Etale.LongExactSequences	53	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.Etale.PadicTestAlgebras	17	0	19	p 進ホッジとガロア表現の定義	良いひねり	周期環と結晶表現	
+Lib.Cohomology.Etale.RelativeChains	28	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.Hodge.CupProduct	56	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.Hodge.DepthVanishing	15	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.Hodge.DiagonalClass	9	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.Hodge.ExtSigns	3	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.Hodge.FixedPointFormula	29	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.Hodge.GrothendieckSymbol	58	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.Hodge.Kunneth	7	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.Hodge.LerayHirsch	17	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.Hodge.Site	42	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.HodgeTateTrace.WoodsHole	4	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.PointClass.LinearIndependence	30	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.PointClass.NoetherNormalization	44	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.PointClass.ProjectiveNonvanishing	27	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.PointClass.ProjectiveSpace	23	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.ProjectiveLine.ConstantLineFormula	15	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.ProjectiveLine.PerfectLine	48	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.ProjectiveLine.TiltedLineFormula	27	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.ProperBaseChange.LineCharts	17	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.ProperBaseChange.PlaceSpace	42	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.ProperBaseChange.ProperFunctors	36	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.ProperBaseChange.SubringSplitting	43	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.ProperBaseChange.Theorem	35	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.SmoothBaseChange.Theorem	6	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cohomology.TorsionCoefficients.TorsionTheories	72	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Cyclotomic.Kolyvagin.DerivativeCocycles	42	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	奇部分の Ш	
+Lib.Cyclotomic.Kolyvagin.OddSha	20	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	奇部分の Ш	
+Lib.Cyclotomic.Kolyvagin.ReciprocityComponentBounds	48	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	奇部分の Ш	
+Lib.Cyclotomic.Stickelberger	20	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	奇部分の Ш	
+Lib.Cyclotomic.Voronoi	18	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	奇部分の Ш	
+Lib.DiscreteSeries.ArchimedeanCells.ComplexPlace	31	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像の局所	
+Lib.DiscreteSeries.ArchimedeanCells.FloorFibre	24	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像の局所	
+Lib.DiscreteSeries.ArchimedeanCells.SphereFibres	3	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像の局所	
+Lib.DiscreteSeries.Bessel.Basic	76	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像の局所	
+Lib.DiscreteSeries.Bessel.FrameFibre	17	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像の局所	
+Lib.DiscreteSeries.Bessel.SchurBound	31	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像の局所	
+Lib.DiscreteSeries.Bessel.UnipotentHaarMeasure	64	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像の局所	
+Lib.DiscreteSeries.Bruhat.BigCell	22	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像の局所	
+Lib.DiscreteSeries.Bruhat.FloorGroups	93	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像の局所	
+Lib.DiscreteSeries.Bruhat.FloorMeasures	91	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像の局所	
+Lib.DiscreteSeries.Bruhat.FourierKernels	23	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像の局所	
+Lib.DiscreteSeries.Bruhat.QuadricBlocks	18	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像の局所	
+Lib.DiscreteSeries.Character.FormalDegree	24	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.DiscreteSeries.Character.MultiplicityOrbitalIntegral	42	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.DiscreteSeries.Character.OpenOrbitIntegral	21	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.DiscreteSeries.Character.WeylCharacterFormula	48	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.DiscreteSeries.CuspKernel	14	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式とヘッケ	
+Lib.DiscreteSeries.FlagIntegrals.FlagDensities	48	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.DiscreteSeries.FlenstedJensen.CasimirEigenfunction	39	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.DiscreteSeries.FlenstedJensen.KernelFixes	18	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.DiscreteSeries.FlenstedJensen.PsiKTypes	18	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability	51	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.DiscreteSeries.Haar.CayleyChart	46	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.DiscreteSeries.Haar.GramCoordinates	45	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.DiscreteSeries.Haar.GramFibre	16	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.DiscreteSeries.Haar.GramPolar	23	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.DiscreteSeries.Haar.TotalMass	18	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.DiscreteSeries.HarishChandra.Parameters	42	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.DiscreteSeries.HighestWeightCoefficients.HighestVectorExtension	36	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.DiscreteSeries.HighestWeightCoefficients.MaximalCompactMinors	23	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.DiscreteSeries.Holomorphic.ModelFunction	25	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ	
+Lib.DiscreteSeries.Holomorphic.PeaksAwayFromCusp	26	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ	
+Lib.DiscreteSeries.OscillatorActions.FockDualPair	61	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	局所テータ対応	
+Lib.DiscreteSeries.Rigidity.HighestVectorsAndFiltration	32	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.DiscreteSeries.Theta.BlockRule	32	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	局所テータ対応	
+Lib.DiscreteSeries.Theta.CasimirComparison	29	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	局所テータ対応	
+Lib.DiscreteSeries.Theta.FockJointHarmonics	30	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	局所テータ対応	
+Lib.DiscreteSeries.Theta.LocalCorrespondence	32	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	局所テータ対応	
+Lib.DiscreteSeries.UnitaryLieActions.RepresentationsAndCasimirs	36	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.DiscreteSeries.UnitaryLieActions.RightDerivatives	31	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.GLn.Branching.IntegralMap	20	0	11	シューア加群	群と表現	シューア加群	
+Lib.GLn.Branching.NormBound	37	0	11	シューア加群	群と表現	シューア加群	
+Lib.GLn.Dual	71	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式とヘッケ	
+Lib.GLn.SchurModule.Basic	70	0	11	シューア加群	群と表現	シューア加群	3:4；11:66
+Lib.GLn.SchurModule.GramMatrix	35	0	11	シューア加群	群と表現	シューア加群	
+Lib.GLn.SchurModule.LeadingRows	29	0	11	シューア加群	群と表現	シューア加群	
+Lib.GLn.SchurModule.MinorBasis	38	0	11	シューア加群	群と表現	シューア加群	
+Lib.GLn.SchurModule.Polarisation	11	0	10	実のユニタリ群の調和解析・離散系列	群と表現	ユニタリ群の上のシューア加群	
+Lib.GLn.SchurModule.SchurMatrix	51	0	11	シューア加群	群と表現	シューア加群	
+Lib.GLn.SchurModule.SchurNorm	16	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式とヘッケ	
+Lib.GLn.SchurModule.SchurOrthogonality	19	0	10	実のユニタリ群の調和解析・離散系列	群と表現	ユニタリ群の上のシューア加群	
+Lib.GLn.SchurModule.TensorModel	21	0	11	シューア加群	群と表現	シューア加群	
+Lib.GLn.SchurModule.WeightRepresentation	2	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式とヘッケ	
+Lib.GLn.SchurModule.WeylKernel	36	0	11	シューア加群	群と表現	シューア加群	
+Lib.GaloisRep.BaseChange.CommutingHeckeFamilies	43	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.BaseChange.CongruenceLevelMatching	46	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.BaseChange.Defs	7	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	4:1；21:6
+Lib.GaloisRep.BaseChange.GlobalRoot	31	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.BaseChange.OddRank	18	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.BaseChange.PrimeDegreeTransfer	48	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.BaseChange.ShintaniLift	8	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.BaseChange.StepMatchingPairs	19	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.BaseChange.TwistedTraceIdentity	41	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.Hilbert90.TameActions	57	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	ヒルベルト 90	
+Lib.GaloisRep.Hilbert90.UnitaryGroups	21	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	ヒルベルト 90	4:20；9:1
+Lib.GaloisRep.LocalGlobal.IwahoriCompatibility	20	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.LocalGlobal.IwahoriEigenforms	26	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.LocalGlobal.LabelCompatibility	14	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.LocalGlobal.LocalFormTypes	14	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.Main.AllRanks	36	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.Main.AttachedRepresentations	28	0	19	p 進ホッジとガロア表現の定義	良いひねり	ガロア表現の定義	
+Lib.GaloisRep.Main.CuspidalTypes	14	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.Main.Defs	9	0	19	p 進ホッジとガロア表現の定義	良いひねり	ガロア表現の定義	
+Lib.GaloisRep.Main.DivisibleSelmerModules	10	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.Main.GoodReductionCriterion	1	0	19	p 進ホッジとガロア表現の定義	良いひねり	ガロア表現の定義	
+Lib.GaloisRep.Main.KillingPolynomials	17	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.Main.LocalConditions	34	0	19	p 進ホッジとガロア表現の定義	良いひねり	ガロア表現の定義	
+Lib.GaloisRep.Main.SeedRepresentation	21	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.Main.SelmerModules	21	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	1:1；21:20
+Lib.GaloisRep.Main.SplitCase	34	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.Main.ThetaLift	12	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	存在（Lib）	
+Lib.GaloisRep.Main.TraceLimit	33	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.Main.WeightCongruence	20	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.Pseudocharacter.Pseudorepresentations	28	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.Pseudocharacter.SemisimpleRepresentations	29	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.QuadraticDescent.QuadraticStep	24	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.GaloisRep.TaylorWiles	58	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.General.Algebra.AbelianFunctorOperations	15	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	
+Lib.General.Algebra.AbsIntegrallyClosed	27	0	3	冪級数と多項式	土台	可換環（整閉）	
+Lib.General.Algebra.AbsIntegrallyClosedLocalInstances	4	0	3	冪級数と多項式	土台	可換環（整閉）	
+Lib.General.Algebra.AdicCompletion	89	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	p 進と ℓ 進の係数	
+Lib.General.Algebra.BlockFittingBound	14	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	長さとフィッティング	
+Lib.General.Algebra.CommutativeAlgebraFunctors	2	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	
+Lib.General.Algebra.DerivedCompleteness	3	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	
+Lib.General.Algebra.FittingIdealsAndLengths	73	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	長さとフィッティング	
+Lib.General.Algebra.FockPolynomialOperations	6	0	3	冪級数と多項式	土台	冪級数と多項式	
+Lib.General.Algebra.FunctorConstructions	14	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	3:1；20:13
+Lib.General.Algebra.IntegralPowerSeries	21	0	3	冪級数と多項式	土台	冪級数と多項式	
+Lib.General.Algebra.MultivariatePolynomials	20	0	3	冪級数と多項式	土台	冪級数と多項式	
+Lib.General.Algebra.PolynomialOperators	3	0	3	冪級数と多項式	土台	冪級数と多項式	
+Lib.General.Algebra.PositiveDegreeDescent	2	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	
+Lib.General.Algebra.PreValuationTestRings	5	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	
+Lib.General.Algebra.RepresentablePointFunctors	10	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	
+Lib.General.Algebra.ResidueSums	6	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列の小品	
+Lib.General.Algebra.SeriesBounds	26	0	3	冪級数と多項式	土台	冪級数と多項式	
+Lib.General.Algebra.SeriesCongruences	26	0	3	冪級数と多項式	土台	冪級数と多項式	
+Lib.General.Algebra.SharpMinors	15	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	長さとフィッティング	4:1；21:14
+Lib.General.Algebra.ValuationSubringCoercion	1	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	
+Lib.General.Analysis.FiniteFourier	18	0	2	解析と測度	土台	有限フーリエ	
+Lib.General.Analysis.FourierTransforms	3	0	2	解析と測度	土台	フーリエ変換	
+Lib.General.Analysis.HolomorphicIntegrals	33	0	2	解析と測度	土台	測度と解析	
+Lib.General.Analysis.MeanValueAndTaylor	21	0	3	冪級数と多項式	土台	冪級数と多項式	
+Lib.General.Analysis.PackingAndSobolev	6	0	2	解析と測度	土台	測度と解析	
+Lib.General.Analysis.RealComplexForms	1	0	1	線形代数	土台	実構造と格子	
+Lib.General.Combinatorics	15	0	3	冪級数と多項式	土台	組合せ	
+Lib.General.ComplexGaussians.GaussianIntegral	19	0	2	解析と測度	土台	測度と解析	1:4；2:15
+Lib.General.FullRankLattices	3	0	1	線形代数	土台	実構造と格子	
+Lib.General.Geometry.AdditiveSchemes	11	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	
+Lib.General.Geometry.AlgebraPoints	7	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	
+Lib.General.Geometry.DenseComplexPoints	17	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	
+Lib.General.Geometry.EtaleCharts	84	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	
+Lib.General.Geometry.GaloisCovers	36	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	3:1；1:1；20:34
+Lib.General.Geometry.GeometricPoints	21	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	
+Lib.General.Geometry.HolomorphicJets	26	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	3:10；20:16
+Lib.General.Geometry.LineBundles	118	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	3:1；20:117
+Lib.General.Geometry.PointsOfProperSchemes	21	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	
+Lib.General.Geometry.ProjectiveSpace	67	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	
+Lib.General.Geometry.ProperFunctors	5	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	
+Lib.General.Geometry.SchemesOver	13	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	
+Lib.General.Geometry.SerreTheorem	10	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	
+Lib.General.Geometry.SmoothnessCriterion	18	0	20	ガロア表現の存在の機械	良いひねり	スキームと点の関手	
+Lib.General.Groups.BesselGroups	47	0	1	線形代数	土台	区分行列の群（BesselGroups）	
+Lib.General.Groups.CharacterTheory	72	0	1	線形代数	土台	線形代数	
+Lib.General.Groups.CongruenceSubgroups	93	0	1	線形代数	土台	線形代数	
+Lib.General.Groups.IndexOfProduct	1	0	1	線形代数	土台	線形代数	
+Lib.General.Groups.TwistedNorm	6	0	1	線形代数	土台	群の小品	
+Lib.General.LinearAlgebra.BlockEmbeddings	33	0	1	線形代数	土台	線形代数	
+Lib.General.LinearAlgebra.ComplexUnitaryMatrices	7	0	1	線形代数	土台	線形代数	
+Lib.General.LinearAlgebra.ComplexUnitaryMetric	2	0	1	線形代数	土台	線形代数	
+Lib.General.LinearAlgebra.Eigenvalues	36	0	1	線形代数	土台	線形代数	
+Lib.General.LinearAlgebra.HermiteAlgorithm	22	0	1	線形代数	土台	線形代数	
+Lib.General.LinearAlgebra.HermiteForm	9	0	1	線形代数	土台	線形代数	
+Lib.General.LinearAlgebra.HermitianMatrices	43	0	1	線形代数	土台	線形代数	
+Lib.General.LinearAlgebra.IdempotentRadical	16	0	1	線形代数	土台	線形代数	
+Lib.General.LinearAlgebra.IntegralLattices	79	0	1	線形代数	土台	線形代数	
+Lib.General.LinearAlgebra.MatricesNearIdentity	37	0	1	線形代数	土台	線形代数	
+Lib.General.LinearAlgebra.MatrixNormBounds	5	0	1	線形代数	土台	線形代数	
+Lib.General.LinearAlgebra.MatrixPolynomials	14	0	1	線形代数	土台	線形代数	
+Lib.General.LinearAlgebra.NormalFormExamples	5	0	1	線形代数	土台	線形代数	
+Lib.General.LinearAlgebra.PairSplit	21	0	1	線形代数	土台	線形代数	
+Lib.General.LinearAlgebra.PartnerAlgebra	31	0	17	交換	D なしの定理	交換の道具	1:3；17:28
+Lib.General.LinearAlgebra.PolarDecomposition	13	0	1	線形代数	土台	線形代数	
+Lib.General.LinearAlgebra.RowElimination	7	0	1	線形代数	土台	線形代数	
+Lib.General.LinearAlgebra.SmithAlgorithm	46	0	1	線形代数	土台	線形代数	
+Lib.General.LinearAlgebra.TensorChains	29	0	1	線形代数	土台	線形代数	
+Lib.General.LinearAlgebra.ValuationPairBasics	3	0	1	線形代数	土台	線形代数	
+Lib.General.MatrixMinors.GramDeterminant	7	0	1	線形代数	土台	線形代数	
+Lib.General.MatrixMinors.MinorProducts	28	0	1	線形代数	土台	線形代数	1:27；2:1
+Lib.General.Measure.FibreMeasure	10	0	2	解析と測度	土台	ファイバーの測度	
+Lib.General.Measure.HaarModulus	43	0	2	解析と測度	土台	測度と解析	
+Lib.General.Measure.HaarNormalisation	17	0	2	解析と測度	土台	測度と解析	
+Lib.General.Measure.IdempotentKernel	25	0	2	解析と測度	土台	測度と解析	
+Lib.General.Measure.IntegralOperators	26	0	2	解析と測度	土台	測度と解析	
+Lib.General.Measure.QuadricDisintegration	78	0	18	ポアンカレ写像	D なしの定理	二次曲面とベッセル群	
+Lib.General.NumberTheory.CMRootsOfUnity	9	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	虚二次体の定義	
+Lib.General.NumberTheory.CoefficientInclusion	8	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	p 進と ℓ 進の係数	
+Lib.General.NumberTheory.CoefficientRings	19	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	p 進と ℓ 進の係数	
+Lib.General.NumberTheory.CountableEmbeddings	2	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	p 進と ℓ 進の係数	
+Lib.General.NumberTheory.EmbeddingsAndDifferent	23	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	数体と素点	
+Lib.General.NumberTheory.FiniteFieldCharacters	5	0	1	線形代数	土台	群の小品	
+Lib.General.NumberTheory.FinitePlaces	13	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	数体と素点	
+Lib.General.NumberTheory.FrobeniusOrbits	16	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	数体と素点	
+Lib.General.NumberTheory.GaussValuation	59	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	p 進と ℓ 進の係数	
+Lib.General.NumberTheory.ImaginaryQuadraticField	65	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	虚二次体の定義	
+Lib.General.NumberTheory.IntegralElementsNorm	2	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	数体と素点	
+Lib.General.NumberTheory.NumberFieldEmbeddings	21	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	数体と素点	
+Lib.General.NumberTheory.PadicAlgebraicClosure	6	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	p 進と ℓ 進の係数	
+Lib.General.NumberTheory.PadicGaloisIsometry	3	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	p 進と ℓ 進の係数	
+Lib.General.NumberTheory.PadicLimitsValuation	28	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	p 進と ℓ 進の係数	
+Lib.General.NumberTheory.PrimePowerArithmetic	1	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	p 進と ℓ 進の係数	
+Lib.General.NumberTheory.PrimePowerRootNorms	2	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	p 進と ℓ 進の係数	
+Lib.General.Topology	39	0	1	線形代数	土台	基礎の位相と instance	
+Lib.LocalGL.Green.CuspidalFunctions	21	0	8	有限体上の GL の指標	群と表現	有限体上の GL の指標	
+Lib.LocalGL.Green.HallAlgebra	76	0	8	有限体上の GL の指標	群と表現	有限体上の GL の指標	
+Lib.LocalGL.Green.TauFunctions	42	0	8	有限体上の GL の指標	群と表現	有限体上の GL の指標	
+Lib.LocalGL.Iwahori.HeckeDegrees	29	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	局所ヘッケ（岩堀）	
+Lib.LocalGL.Iwahori.ParahoricStructure	55	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	局所ヘッケ（岩堀）	4:3；12:52
+Lib.LocalGL.Iwahori.QuadraticRelation	18	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	局所ヘッケ（岩堀）	
+Lib.LocalGL.Iwahori.SortedExponents	28	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	局所ヘッケ（岩堀）	
+Lib.LocalGL.Iwahori.SphericalExponents	25	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	局所ヘッケ（岩堀）	
+Lib.LocalGL.Shintani.CosetDescent	37	0	8	有限体上の GL の指標	群と表現	有限体上の GL の指標	
+Lib.LocalGL.Shintani.CosetRootChoice	28	0	8	有限体上の GL の指標	群と表現	有限体上の GL の指標	
+Lib.LocalGL.Shintani.LabelCharacters	25	0	8	有限体上の GL の指標	群と表現	有限体上の GL の指標	
+Lib.LocalGL.Shintani.LiftingGreenCharacters	19	0	8	有限体上の GL の指標	群と表現	有限体上の GL の指標	
+Lib.LocalGL.SphericalChainLemma	19	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	局所ヘッケ（岩堀）	
+Lib.PadicComparison.Completion	25	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.PadicComparison.Crystalline.ComparisonMap	46	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.PadicComparison.Crystalline.CrystallineFrobenius	19	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.PadicComparison.Crystalline.DividedPowerEnvelope	21	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.PadicComparison.Descent.AlmostDescent	39	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.PadicComparison.Descent.CohomologyBaseChange	20	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.PadicComparison.Descent.PerfectAlgebras	30	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.PadicComparison.Descent.TestCategory	67	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.PadicComparison.Descent.TestCovers	28	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.PadicComparison.Duality.GoodPairs	24	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.PadicComparison.Duality.LineIntegration	45	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.PadicComparison.HodgeTate.ExtCocycles	8	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.PadicComparison.HodgeTate.GaloisWeight	8	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.PadicComparison.HodgeTate.Map	55	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.PadicComparison.HodgeTate.PeriodMap	12	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.PadicComparison.Primitive.ComparisonTheorem	11	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.PadicComparison.Primitive.GenericFibre	44	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.PadicComparison.Primitive.PeriodCoefficients	25	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.PadicComparison.Primitive.Periods	15	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.PadicComparison.ToricTower	39	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.PadicHodge.BlochKato	27	0	19	p 進ホッジとガロア表現の定義	良いひねり	周期環と結晶表現	
+Lib.PadicHodge.Characters	45	0	19	p 進ホッジとガロア表現の定義	良いひねり	ガロア表現の定義	
+Lib.PadicHodge.Crystalline.Basic	58	0	19	p 進ホッジとガロア表現の定義	良いひねり	周期環と結晶表現	
+Lib.PadicHodge.Crystalline.HodgeTateForms	8	0	19	p 進ホッジとガロア表現の定義	良いひねり	周期環と結晶表現	
+Lib.PadicHodge.Crystalline.HodgeTateJumps	36	0	19	p 進ホッジとガロア表現の定義	良いひねり	周期環と結晶表現	
+Lib.PadicHodge.Crystalline.TateSen	23	0	19	p 進ホッジとガロア表現の定義	良いひねり	周期環と結晶表現	
+Lib.PadicHodge.CrystallineRegularity.Regularity	27	0	19	p 進ホッジとガロア表現の定義	良いひねり	周期環と結晶表現	
+Lib.PadicHodge.HeckeAvatars.Characters	7	0	19	p 進ホッジとガロア表現の定義	良いひねり	ガロア表現の定義	
+Lib.PadicHodge.Kisin.ArtinSchreierSequence	41	0	19	p 進ホッジとガロア表現の定義	良いひねり	キシン加群	
+Lib.PadicHodge.Kisin.FrameTheorem	84	0	19	p 進ホッジとガロア表現の定義	良いひねり	キシン加群	
+Lib.PadicHodge.Kisin.KummerChartDeRham	38	0	19	p 進ホッジとガロア表現の定義	良いひねり	キシン加群	
+Lib.PadicHodge.Kisin.Modules	97	0	19	p 進ホッジとガロア表現の定義	良いひねり	キシン加群	
+Lib.PadicHodge.Kisin.PeriodMatrixBasis	56	0	19	p 進ホッジとガロア表現の定義	良いひねり	キシン加群	
+Lib.PadicHodge.Kisin.PeriodMatrixFrame	15	0	19	p 進ホッジとガロア表現の定義	良いひねり	キシン加群	
+Lib.PadicHodge.Kisin.RadiusLemma	27	0	19	p 進ホッジとガロア表現の定義	良いひねり	キシン加群	
+Lib.PadicHodge.KummerCharts.Bicommutant	35	0	19	p 進ホッジとガロア表現の定義	良いひねり	周期環と結晶表現	
+Lib.PadicHodge.KummerCharts.Charts	92	0	19	p 進ホッジとガロア表現の定義	良いひねり	周期環と結晶表現	
+Lib.PadicHodge.KummerCharts.KummerChartExistence	42	0	19	p 進ホッジとガロア表現の定義	良いひねり	周期環と結晶表現	
+Lib.PadicHodge.Limit.CrystallineLimit	24	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	ガロア表現	
+Lib.PadicHodge.PeriodRatios.FixedRatios	10	0	19	p 進ホッジとガロア表現の定義	良いひねり	周期環と結晶表現	
+Lib.PadicHodge.PeriodRings.Ainf	121	0	19	p 進ホッジとガロア表現の定義	良いひねり	周期環と結晶表現	
+Lib.PadicHodge.PeriodRings.AxTheorem	35	0	19	p 進ホッジとガロア表現の定義	良いひねり	周期環と結晶表現	
+Lib.PadicHodge.PeriodRings.CrystallineRings	93	0	19	p 進ホッジとガロア表現の定義	良いひねり	周期環と結晶表現	
+Lib.PadicHodge.PeriodRings.DeRhamPeriods	38	0	19	p 進ホッジとガロア表現の定義	良いひねり	周期環と結晶表現	
+Lib.Shimura.AbelianScheme.Basic	45	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.AbelianScheme.IsogenyFlatness	9	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.AbelianScheme.Pairings	17	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.AbelianScheme.TangentCoordinates	31	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.AbelianScheme.ThetaGroup	30	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.ComplexTheta.AppellHumbertData	65	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.Shimura.ComplexTheta.DimensionFormula	32	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.Shimura.CongruenceRelation.EichlerShimura	4	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.Deformation.TangentBound	44	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.Deformation.TangentCount	20	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.GoodReduction.GaussSums	34	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.GoodReduction.MultiplicativeNorm	30	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.HeckeEigenspaces.Eigenspace	15	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.HeckeTower.HeckeData	59	0	20	ガロア表現の存在の機械	良いひねり	機械	9:2；12:3；20:54
+Lib.Shimura.HeckeTower.Model	70	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.HeckeTower.ModelExists	10	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.IntegralModel.BallImmersion	10	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.IntegralModel.FamilyFromPoints	28	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.IntegralModel.HeckeNeighbours	37	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.IntegralModel.PELDataExistence	21	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.IntegralModel.TowerExistence	12	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.IntegralModel.UniversalFamily	54	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.IntegralModel.UniversalFamilyExistence	29	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.MarkedOrbits.MarkedPairs	11	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.ThetaFamilies.BallModel	44	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.ThetaFamilies.ThetaFamilyRigidity	59	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.ThetaFamilies.TorusModel	33	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.ThetaModuli.FlatClosure	45	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.ThetaModuli.PELThetaTori	110	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.ThetaModuli.RiemannRelation	17	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.ThetaNormality.NormalGeneration	23	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.ThetaNormality.SerreSaturation	7	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.ThetaNorms.TorsionSizes	35	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.TorsionReduction.KernelReduction	33	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.TraceFormula.DefiniteTrace	28	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.TraceFormula.MarkedDefiniteSums	61	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.TraceFormula.TestFunction	21	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.Transfer.Lefschetz	29	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.Transfer.WeightOccurs	32	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.Uniformisation.AdelicFrames	73	0	20	ガロア表現の存在の機械	良いひねり	機械	4:21；20:52
+Lib.Shimura.Uniformisation.AppellHumbert	11	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.Uniformisation.ArcExtension	23	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.Uniformisation.HolomorphicFamilies	45	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.Shimura.Uniformisation.LieExponential	22	0	20	ガロア表現の存在の機械	良いひねり	機械	
+Lib.SiegelWeil.Formula.LagrangianZeroTerms	45	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（Lib）	
+Lib.SiegelWeil.Formula.StrongApproximation	3	0	17	交換	D なしの定理	交換（Lib）	
+Lib.SiegelWeil.Formula.WeilRange	15	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（Lib）	
+Lib.SiegelWeil.LatticeNeighbours.NeighbourLattices	44	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（Lib）	
+Lib.SiegelWeil.LineParabolics.LineTerms	21	0	17	交換	D なしの定理	交換（Lib）	
+Lib.SiegelWeil.Mass	19	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像の局所	9:1；18:18
+Lib.SiegelWeil.OneVector.ClassGaussSums	9	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像の局所	
+Lib.SiegelWeil.OneVector.FinitePlaceDensity	49	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像の局所	
+Lib.SiegelWeil.OneVector.ResidueClasses	10	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像の局所	
+Lib.SiegelWeil.OneVector.SemilocalDensityBounds	6	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像の局所	
+Lib.SiegelWeil.OneVector.SiegelClassSum	20	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像の局所	
+Lib.SiegelWeil.OneVector.StandardQuadrics	10	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像の局所	
+Lib.SiegelWeil.RallisInner.Doubling	34	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（Lib）	
+Lib.SiegelWeil.RallisInner.Reproduction	9	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（Lib）	
+Lib.SiegelWeil.RallisInner.SharpData	38	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（Lib）	
+Lib.SiegelWeil.SingularForms.CentreCoefficients	61	0	17	交換	D なしの定理	交換（Lib）	
+Lib.SiegelWeil.SingularForms.UnimodularCoefficients	54	0	17	交換	D なしの定理	交換（Lib）	
+Lib.SiegelWeil.Tower.ConstantTerm	48	0	17	交換	D なしの定理	交換（Lib）	
+Lib.SiegelWeil.Tower.FiniteTateIntegral	38	0	17	交換	D なしの定理	交換（Lib）	5:1；17:37
+Lib.SiegelWeil.Tower.FunctionalEquation	20	0	17	交換	D なしの定理	交換（Lib）	
+Lib.SiegelWeil.Tower.LargeSideConstantTerm	41	0	17	交換	D なしの定理	交換（Lib）	
+Lib.SiegelWeil.Tower.LineGaussSums	25	0	17	交換	D なしの定理	交換（Lib）	
+Lib.SiegelWeil.Tower.PrincipalIdeles	3	0	17	交換	D なしの定理	交換（Lib）	
+Lib.SiegelWeil.Tower.RealConeIntegral	13	0	17	交換	D なしの定理	交換（Lib）	
+Lib.SiegelWeil.Tower.TestVector	20	0	17	交換	D なしの定理	交換（Lib）	
+Lib.SiegelWeil.UnramifiedSeries.RallisSeries	29	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（Lib）	
+Lib.SiegelWeil.UnramifiedSeries.VacuumCoefficients	42	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（Lib）	
+Lib.Speed	2	0	1	線形代数	土台	基礎	
+Lib.Weil.CompactLift.DefiniteThetaLift	9	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（Lib）	
+Lib.Weil.CompactLift.ThetaKernelDefs	26	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（Lib）	11:4；15:22
+Lib.Weil.Construction.AdelicRepresentation	98	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	9:2；13:96
+Lib.Weil.Construction.AlgebraicMultiplier	6	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.Weil.Construction.FiniteCocycle	14	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.Construction.FiniteMultiplier	94	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	6:2；9:3；13:89
+Lib.Weil.Construction.MatrixRepresentations	10	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列	
+Lib.Weil.Construction.ProductsAndTransport	31	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.Construction.RealThetaFunctions	10	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	実のテータ関数	
+Lib.Weil.Construction.SchwartzBruhat	37	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.Construction.TightFrames	5	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.Weil.Construction.VacuumProjections	66	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.Construction.WeilData	18	0	6	虚二次体とその上の円分体	数論	CM 体の算術	6:17；13:1
+Lib.Weil.DualPair.AutomorphicFunctions	1	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.DualPair.Defs	67	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	ヴェイユ表現	4:38；13:29
+Lib.Weil.DualPair.FiniteAction	32	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	9:1；13:31
+Lib.Weil.DualPair.Flip	33	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.DualPair.GaloisLaw	30	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.Weil.DualPair.KernelDecay	32	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.DualPair.KernelLaws	26	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.DualPair.LevelModulus	17	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.DualPair.ShortIsotropicVectors	41	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.DualPair.ThetaLiftConvergence	39	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.DualPair.TwoEdges	23	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.DualPair.WeilAction	66	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.DualPair.WeilMatrixCoefficients	1	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.DualPairIntegrals.AdaptedSplitting	23	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.DualPairIntegrals.MixedModel	23	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.DualPairIntegrals.ThetaIntegrals	25	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.Fock.Basic	66	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.Fock.OscillatorPair	33	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.Fock.PolynomialVectors	17	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.Fock.WeightedNorms	32	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.HeisenbergRepresentation.HeisenbergModel	97	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	2:2；4:1；13:94
+Lib.Weil.HeisenbergRepresentation.WeilOperators	46	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.HolomorphicTheta.HolomorphicData	17	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（Lib）	
+Lib.Weil.Lift	52	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（Lib）	
+Lib.Weil.LineSlices.Slices	30	0	17	交換	D なしの定理	交換（Lib）	
+Lib.Weil.LineSlices.TargetZeroTerm	17	0	17	交換	D なしの定理	交換（Lib）	
+Lib.Weil.MixedModel.AdelicInvolutions	6	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.MixedModel.FockSections	20	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.MixedModel.IsotropicSplitting	125	0	9	エルミート空間とユニタリ群	群と表現	エルミート空間とユニタリ群	9:123；13:2
+Lib.Weil.MixedModel.NamedData	28	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.MixedModel.RealTheta	16	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.MixedModel.ThetaInvariance	23	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.MixedModel.ZeroTerm	41	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.OscillatorData.DualPairOperations	5	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.Periods.BesselIntegral	22	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（Lib）	9:4；15:18
+Lib.Weil.Periods.ConstantTerm	43	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（Lib）	
+Lib.Weil.Periods.DescentVanishing	51	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（Lib）	
+Lib.Weil.Periods.Equivariant	40	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（Lib）	9:3；15:37
+Lib.Weil.Periods.GradedLattice	20	0	9	エルミート空間とユニタリ群	群と表現	次数付きの格子（Periods から）	
+Lib.Weil.Periods.Grading	82	0	9	エルミート空間とユニタリ群	群と表現	次数付きの格子（Periods から）	
+Lib.Weil.Periods.LatticeBounds	9	0	9	エルミート空間とユニタリ群	群と表現	次数付きの格子（Periods から）	
+Lib.Weil.Periods.PointLattice	56	0	9	エルミート空間とユニタリ群	群と表現	次数付きの格子（Periods から）	
+Lib.Weil.Periods.RealAndFinitePoints	10	0	9	エルミート空間とユニタリ群	群と表現	次数付きの格子（Periods から）	
+Lib.Weil.Periods.StringPowers	15	0	9	エルミート空間とユニタリ群	群と表現	次数付きの格子（Periods から）	
+Lib.Weil.Periods.Unfolding	25	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（Lib）	
+Lib.Weil.Seesaw	45	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（Lib）	
+Lib.Weil.TameGaussSum	35	0	17	交換	D なしの定理	交換（Lib）	
+Lib.Weil.ThetaExpansions.FourierInversion	39	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.Weil.ThetaExpansions.ThetaDictionary	57	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	
+Lib.Weil.ThetaExpansions.ThetaJets	16	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet	1:1；11:1；14:14
+Lib.Weil.ThetaFunctionals.CanonicalTheta	10	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	ヴェイユ表現	
+Lib.Weil.Unramified.HeckeGL	39	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	局所ヘッケ	
+Lib.Weil.Unramified.HeckeTransfer	29	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（Lib）	
+Lib.Weil.Unramified.SplitHecke	25	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	局所ヘッケ	
+Main	5	0	25	主不等式の後	組み立て	主不等式の後	
+New.AutomorphicForm.FormSpaces.ClassNumberBounds	3	2	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.FormSpaces.GoodFormMultiplicities	10	10	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.FormSpaces.GoodLevelDimension	4	4	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.FormSpaces.GoodProjection	2	2	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.FormSpaces.HeckeEigensystems	46	43	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.FormSpaces.PrincipalForms	7	7	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.FormSpaces.PrincipalLevelDimension	1	1	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.FormSpaces.PrincipalLevelTrace	3	3	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.General.CentralTranslation	3	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式（New の一般論）	
+New.AutomorphicForm.General.ClassCount	5	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式（New の一般論）	
+New.AutomorphicForm.General.CyclicAverages	5	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式（New の一般論）	
+New.AutomorphicForm.General.ExponentialSupremum	1	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式（New の一般論）	
+New.AutomorphicForm.General.FreeLevelCoordinates	2	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式（New の一般論）	
+New.AutomorphicForm.General.FreeLevelTrace	1	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式（New の一般論）	
+New.AutomorphicForm.General.GaugeBounds	4	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式（New の一般論）	
+New.AutomorphicForm.General.IntegralAsCosetSum	20	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式（New の一般論）	
+New.AutomorphicForm.General.LevelTrace	12	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式（New の一般論）	
+New.AutomorphicForm.General.LocalScalingUnits	5	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式（New の一般論）	
+New.AutomorphicForm.General.ShortForms	7	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式（New の一般論）	
+New.AutomorphicForm.General.StandardLevelBlocks	2	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式（New の一般論）	
+New.AutomorphicForm.General.UpOperator	8	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式（New の一般論）	
+New.AutomorphicForm.Levels.ChosenLevel	5	5	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.Levels.ChosenLevelPlaces	2	2	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.Levels.ExchangeModuli	5	5	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.Levels.FirstFactorModulus	1	1	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.Levels.GluedLevel	5	0	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.Levels.SourceForms	2	2	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.Levels.SourceLevel	5	5	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.Levels.SourceLevelMembership	1	1	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.Levels.TwistLevelContainment	1	1	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.Levels.TwistLevels	13	13	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.PoincareMap	6	6	16e	持ち上げの塔：ポアンカレ写像の当てはめ（BesselPoincare）	持ち上げの塔	ポアンカレ写像の当てはめ	
+New.AutomorphicForm.SourceForms.HeckeEdgeCoordinates	16	14	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.SourceForms.Integrality	2	2	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.SourceForms.LevelPrimeColength	9	9	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.SourceForms.LevelPrimeSourceForms	9	9	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.SourceForms.MarkedHeckeOperators	3	3	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.SourceForms.RamificationDimensions	3	3	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.SourceForms.RamificationProjection	29	29	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.SourceForms.RamifiedShortSpanning	10	8	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.SourceForms.ScalingPrimitives	6	3	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.Spaces.Forms	7	7	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.Spaces.GradedLattices	23	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式（New の一般論）	
+New.AutomorphicForm.Spaces.GradedLiftSpaces	17	16	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	1:1；16c:16
+New.AutomorphicForm.Spaces.LiftTowerGrading	8	8	16c	持ち上げの塔：保型形式の空間とレベル（AF の D の層）	持ち上げの塔	保型形式の D の層	
+New.AutomorphicForm.Spaces.StandardLines	33	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	保型形式（New の一般論）	
+New.BesselPoincare.AmplitudeBlocks	9	9	16e	持ち上げの塔：ポアンカレ写像の当てはめ（BesselPoincare）	持ち上げの塔	ポアンカレ写像の当てはめ	
+New.BesselPoincare.FrameMass	21	21	16e	持ち上げの塔：ポアンカレ写像の当てはめ（BesselPoincare）	持ち上げの塔	ポアンカレ写像の当てはめ	
+New.BesselPoincare.GoodTypes	4	4	16e	持ち上げの塔：ポアンカレ写像の当てはめ（BesselPoincare）	持ち上げの塔	ポアンカレ写像の当てはめ	
+New.BesselPoincare.LevelAndVolume	26	26	16e	持ち上げの塔：ポアンカレ写像の当てはめ（BesselPoincare）	持ち上げの塔	ポアンカレ写像の当てはめ	
+New.BesselPoincare.LocalBesselSystems	29	29	16e	持ち上げの塔：ポアンカレ写像の当てはめ（BesselPoincare）	持ち上げの塔	ポアンカレ写像の当てはめ	
+New.BesselPoincare.Map	8	8	16e	持ち上げの塔：ポアンカレ写像の当てはめ（BesselPoincare）	持ち上げの塔	ポアンカレ写像の当てはめ	
+New.BesselPoincare.NearIsometry	1	1	16e	持ち上げの塔：ポアンカレ写像の当てはめ（BesselPoincare）	持ち上げの塔	ポアンカレ写像の当てはめ	
+New.Criterion	1	0	25	主不等式の後	組み立て	主不等式の後	
+New.DiscreteSeries.Laplace.GaussianShape	18	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列（New）	
+New.DiscreteSeries.Laplace.Localization	41	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列（New）	
+New.DiscreteSeries.Laplace.Phase	13	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列（New）	
+New.DiscreteSeries.LaplaceMethod	22	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列（New）	
+New.DiscreteSeries.Minors.NearIdentity	35	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列（New）	
+New.DiscreteSeries.Minors.SecondOrder	48	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列（New）	
+New.DiscreteSeries.Positions.Stationary	59	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列（New）	
+New.DiscreteSeries.Positions.Traces	47	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列（New）	
+New.DiscreteSeries.StationaryPeriod	36	0	10	実のユニタリ群の調和解析・離散系列	群と表現	離散系列（New）	
+New.ElementaryDivisors.Averaging.AveragingMap	16	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.Averaging.FrobeniusFactors	41	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.BoundedDefect.DefectCount	3	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.BoundedDefect.DefectLatticePoints	21	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.DeepForms.Dimension	42	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.ElementaryDivisorTheorem	2	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.Factorization.Colength	1	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.Factorization.EdgeConditions	8	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.Factorization.EndDeterminants	1	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.Factorization.NearInverse	3	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.General.FlagCount	3	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.General.HeckeEdges	43	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.General.ParahoricCosets	2	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.General.RootSubgroups	2	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.Pairing.Edges	26	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.Pairing.OperatorFactorization	2	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.Pieri.LargeDefectDivisibility	4	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.Pieri.RootLemma	24	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.Pieri.RootSubstitutions	58	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.Setting.EdgeCoordinates	9	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.Setting.EdgeHeckeOperator	3	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.Setting.LargeDegreeBounds	21	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.Setting.MeanDepthBound	2	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.ElementaryDivisors.Setting.TwistingData	28	0	18b	ヘッケの余長と単因子	D なしの定理	単因子	
+New.Exchange.DefiniteClassSums	2	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.DefiniteSpace.CarrierClassSumIntegrals	15	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.DefiniteSpace.ClassSumConjugation	3	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.DefiniteSpace.DeterminantKernels	41	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.DefiniteSpace.ModifiedKernelDecay	1	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.EqualRankPeriod.ConeImage	28	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.EqualRankPeriod.NormalizedPeriod	13	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.EqualRankPeriod.VanishingDescends	5	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.ExchangeIdentity	2	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.MatchedFunctions.EquivariantDifference	14	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.MatchedFunctions.IntegralReduction	7	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.MatchedFunctions.MatchingPartners	39	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.MatchedFunctions.StableSpacesStandardData	24	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.PlaneDescent.RemovingPlanes	25	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.PlaneDescent.StandardExchange	14	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.Setup	11	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.Squares	5	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.Squares.ComposedLifts	48	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.Squares.InvertibleCompletions	20	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.Squares.SquareLaw	21	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.TopOfTower.ArchimedeanData	40	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.TopOfTower.FourierVanishingOutsideNegativeCone	19	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.TopOfTower.ParabolicThetaPeriods	43	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.TopOfTower.ParabolicThetaTerms	11	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.TopOfTower.SmoothMatrixInverse	6	0	17	交換	D なしの定理	交換（New）	
+New.Exchange.TopOfTower.SmoothWittData	17	0	17	交換	D なしの定理	交換（New）	
+New.GoodTwists.Auxiliary.PrimeSets	1	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.AuxiliaryHecke.AuxiliaryNormFamily	10	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.AuxiliaryHecke.AuxiliaryPrimeTie	12	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.AuxiliaryHecke.OnePrime	69	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.AuxiliaryHecke.TiedTraces	47	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Denominators.DenominatorBound	22	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Denominators.DiagonalOperators	4	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Denominators.HeckeStrings	19	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Denominators.RibetElement	11	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Denominators.RibetOperators	12	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Denominators.TaylorWilesPlaces	13	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Denominators.TraceRelations	29	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.LiftRepresentations.AttachedRepresentations	17	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.LiftRepresentations.BaseLevelOfLabel	23	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.LiftRepresentations.CrystallineDefect	24	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.LiftRepresentations.JumpBounds	7	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.LiftRepresentations.LevelAndWeights	32	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.LiftRepresentations.LocalLattices	15	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.LiftRepresentations.MainPairSummands	1	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.LiftRepresentations.MainSummandWeights	9	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.LiftRepresentations.RowsAndColumnsFromLabels	33	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.LiftRepresentations.RowsFromEigensystems	8	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.LiftRepresentations.SelmerHypotheses	67	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Lifting.CupOrthogonalityBounds	27	0	19	p 進ホッジとガロア表現の定義	良いひねり	整 p 進ホッジ（New）	
+New.GoodTwists.Lifting.CupProductBound	38	0	19	p 進ホッジとガロア表現の定義	良いひねり	整 p 進ホッジ（New）	
+New.GoodTwists.Lifting.CutExponentBounds	12	0	19	p 進ホッジとガロア表現の定義	良いひねり	整 p 進ホッジ（New）	
+New.GoodTwists.Lifting.CutLatticeBounds	43	0	19	p 進ホッジとガロア表現の定義	良いひねり	整 p 進ホッジ（New）	
+New.GoodTwists.Lifting.DeepConstantBounds	14	0	19	p 進ホッジとガロア表現の定義	良いひねり	整 p 進ホッジ（New）	
+New.GoodTwists.Lifting.DeepPoints	12	0	19	p 進ホッジとガロア表現の定義	良いひねり	整 p 進ホッジ（New）	
+New.GoodTwists.Lifting.ExponentLattices	20	0	19	p 進ホッジとガロア表現の定義	良いひねり	整 p 進ホッジ（New）	
+New.GoodTwists.Lifting.FewLowJumps	18	0	19	p 進ホッジとガロア表現の定義	良いひねり	整 p 進ホッジ（New）	
+New.GoodTwists.Lifting.HodgeExpansion	34	0	19	p 進ホッジとガロア表現の定義	良いひねり	整 p 進ホッジ（New）	
+New.GoodTwists.Lifting.KisinOrders	67	0	19	p 進ホッジとガロア表現の定義	良いひねり	整 p 進ホッジ（New）	
+New.GoodTwists.Lifting.LongGap	22	0	19	p 進ホッジとガロア表現の定義	良いひねり	整 p 進ホッジ（New）	
+New.GoodTwists.Lifting.SafeMoves	45	0	19	p 進ホッジとガロア表現の定義	良いひねり	整 p 進ホッジ（New）	
+New.GoodTwists.Lifting.ScaledCupPairing	32	0	19	p 進ホッジとガロア表現の定義	良いひねり	整 p 進ホッジ（New）	
+New.GoodTwists.Lifting.SidePoints	58	0	19	p 進ホッジとガロア表現の定義	良いひねり	整 p 進ホッジ（New）	
+New.GoodTwists.Lifting.TameCharts	34	0	19	p 進ホッジとガロア表現の定義	良いひねり	整 p 進ホッジ（New）	
+New.GoodTwists.LocalLoss.Basic	27	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.LocalLoss.CrystallineCocycles	33	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.LocalLoss.TateDualBound	9	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Periods.DeterminantKernel	10	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.PrimeTriangles.EvenClasses	16	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.PrimeTriangles.KummerMaps	42	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.PrimeTriangles.MaximalRealGalois	42	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.PrimeTriangles.TateTwistCocycles	5	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.PrimeTriangles.TrianglePrimes	41	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Ribet.FittingBlock	33	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Ribet.RibetLemma	20	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Ribet.RibetMatrices	26	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Ribet.RibetMethod	23	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Ribet.TiedRows	47	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Ribet.TraceIdeals	1	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Ribet.TriangleFitting	7	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Selmer.AuxiliaryPrimes	43	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Selmer.AuxiliaryTwists	2	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Selmer.Descent	31	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Selmer.DivisibleTwists	5	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Selmer.GeneralTheorem	30	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Selmer.Line	49	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Selmer.Mirror	28	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Selmer.OneSystem	43	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Selmer.RootsOfUnity	33	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Selmer.SelmerData	81	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Selmer.StickelbergerLine	31	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Selmer.StickelbergerSystems	32	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Selmer.TiedSelmerLengths	30	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.GoodTwists.Selmer.Untied	25	0	21	ガロア表現・補助素点のヘッケ環・セルマー加群	良いひねり	良いひねり（New）	
+New.JetEstimates.Divisibility.CongruenceCover	31	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.JetEstimates.Divisibility.DeductionSum	7	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.JetEstimates.Divisibility.MinorDirectionJets	14	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.JetEstimates.Divisibility.MinorJetDivisibility	10	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.JetEstimates.Divisibility.NullFrames	6	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.JetEstimates.Divisibility.PredictedDivisibility	4	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.JetEstimates.Divisibility.SchurEntryBounds	4	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.JetEstimates.Divisibility.VacuumJetBounds	4	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.JetEstimates.Sharpness.AdmissibleData	22	22	22	上界・下界	組み立て	jet の鋭さの当てはめ（D）	
+New.JetEstimates.Sharpness.BoundAttained	2	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.JetEstimates.Sharpness.GeneralCases	14	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.JetEstimates.Sharpness.IndicatorValuations	10	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.JetEstimates.Sharpness.LevelFrame	9	9	22	上界・下界	組み立て	jet の鋭さの当てはめ（D）	
+New.JetEstimates.Sharpness.PowerSeriesCopies	6	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.JetEstimates.Sharpness.ResolutionForms	15	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.JetEstimates.Size.GaloisJetBounds	14	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.LinearAlgebra.BlockMatrices	9	0	1	線形代数	土台	線形代数（New）	
+New.LinearAlgebra.CommutingProjections	2	0	1	線形代数	土台	線形代数（New）	
+New.LinearAlgebra.CoordinateRestriction	1	0	1	線形代数	土台	線形代数（New）	
+New.LinearAlgebra.FewTranslates	9	0	1	線形代数	土台	線形代数（New）	
+New.LinearAlgebra.HilbertSchmidt	25	0	1	線形代数	土台	線形代数（New）	
+New.LinearAlgebra.InterlacingGeometry.DegreeSlabEstimates	3	0	1	線形代数	土台	線形代数（New）	
+New.LinearAlgebra.InterlacingGeometry.PieriCone	25	0	1	線形代数	土台	線形代数（New）	
+New.LinearAlgebra.InterlacingGeometry.RootVectors	1	0	1	線形代数	土台	線形代数（New）	
+New.LinearAlgebra.LeviSchur.AdjointWeights	7	0	11	シューア加群	群と表現	レヴィとシューア	
+New.LinearAlgebra.LeviSchur.InvariantAverage	3	0	11	シューア加群	群と表現	レヴィとシューア	
+New.LinearAlgebra.LeviSchur.LargeWeightTrace	12	0	11	シューア加群	群と表現	レヴィとシューア	
+New.LinearAlgebra.LeviSchur.LeviSchurAlgebra	35	0	11	シューア加群	群と表現	レヴィとシューア	
+New.LinearAlgebra.LeviSchur.LocalPolynomialDensity	3	0	11	シューア加群	群と表現	レヴィとシューア	
+New.LinearAlgebra.LeviSchur.PolynomialConjugation	12	0	11	シューア加群	群と表現	レヴィとシューア	
+New.LinearAlgebra.LeviSchur.TensorProductFunctionals	13	0	11	シューア加群	群と表現	レヴィとシューア	
+New.LinearAlgebra.TheoremB	1	0	1	線形代数	土台	線形代数（New）	
+New.LinearAlgebra.ValuationMatrices	11	0	1	線形代数	土台	線形代数（New）	
+New.LinearAlgebra.WeightedTriangleChains	33	0	1	線形代数	土台	線形代数（New）	
+New.LowerBound.AuxiliaryFormSpanning	8	8	22	上界・下界	組み立て	下界	
+New.LowerBound.AuxiliaryForms.DeepLevelDecay	18	17	22	上界・下界	組み立て	下界	
+New.LowerBound.AuxiliaryForms.DeepLevelPeriods	12	0	22	上界・下界	組み立て	下界	
+New.LowerBound.AuxiliaryForms.DeepLevelRestriction	10	9	22	上界・下界	組み立て	下界	
+New.LowerBound.AuxiliaryForms.DeepLevelVanishing	5	5	22	上界・下界	組み立て	下界	
+New.LowerBound.AuxiliaryForms.DiagonalTurnKernels	34	31	22	上界・下界	組み立て	下界	
+New.LowerBound.AuxiliaryForms.DiagonalTurns	8	8	22	上界・下界	組み立て	下界	
+New.LowerBound.AuxiliaryForms.FirstPath	19	19	22	上界・下界	組み立て	下界	
+New.LowerBound.AuxiliaryForms.GridFirstColumns	45	40	22	上界・下界	組み立て	下界	
+New.LowerBound.AuxiliaryForms.LastPathClassSums	10	8	22	上界・下界	組み立て	下界	
+New.LowerBound.AuxiliaryForms.LastPathData	54	33	22	上界・下界	組み立て	下界	
+New.LowerBound.AuxiliaryForms.LastPathPeriods	8	7	22	上界・下界	組み立て	下界	
+New.LowerBound.AuxiliaryForms.QuotientPeriods	3	0	22	上界・下界	組み立て	下界	
+New.LowerBound.AuxiliaryForms.RationalLineColumns	11	0	22	上界・下界	組み立て	下界	
+New.LowerBound.AuxiliaryForms.SpanningForms	38	38	22	上界・下界	組み立て	下界	
+New.LowerBound.AuxiliaryForms.TurnPeriodTransfer	24	24	22	上界・下界	組み立て	下界	
+New.LowerBound.AuxiliaryForms.TurnedPathData	59	59	22	上界・下界	組み立て	下界	
+New.LowerBound.CarrierForms.ClassSumExchanges	42	37	22	上界・下界	組み立て	下界	
+New.LowerBound.CarrierForms.DeterminantKernelEquivariance	3	3	22	上界・下界	組み立て	下界	
+New.LowerBound.CarrierForms.FirstFactorBounds	4	4	22	上界・下界	組み立て	下界	
+New.LowerBound.CarrierForms.FirstFactorKernelBounds	15	14	22	上界・下界	組み立て	下界	
+New.LowerBound.Chain.Moduli	31	31	22	上界・下界	組み立て	下界	
+New.LowerBound.ChainDeterminantHeight	3	3	22	上界・下界	組み立て	下界	
+New.LowerBound.ChainDeterminants.BlockParabolicOrders	6	0	22	上界・下界	組み立て	下界	
+New.LowerBound.ChainDeterminants.ChainGramForms	36	33	22	上界・下界	組み立て	下界	
+New.LowerBound.ChainDeterminants.FirstTriangleLift	31	31	22	上界・下界	組み立て	下界	
+New.LowerBound.ChainDeterminants.RallisHeckeOperator	19	19	22	上界・下界	組み立て	下界	
+New.LowerBound.ChainDeterminants.RallisProductDeterminant	23	21	22	上界・下界	組み立て	下界	
+New.LowerBound.ChainDeterminants.SignReversedThetaLifts	14	0	22	上界・下界	組み立て	下界	
+New.LowerBound.ChainDeterminants.TargetLatticeVolume	2	2	22	上界・下界	組み立て	下界	
+New.LowerBound.ChainDeterminants.TriangleLifts	18	17	22	上界・下界	組み立て	下界	
+New.LowerBound.ComparisonGeometry.ComparisonData	58	53	22	上界・下界	組み立て	下界	
+New.LowerBound.ComparisonGeometry.GluedForms	13	0	22	上界・下界	組み立て	下界	
+New.LowerBound.ComparisonGeometry.GluedLattices	68	0	22	上界・下界	組み立て	下界	
+New.LowerBound.ComparisonGeometry.LineCoordinates	47	33	22	上界・下界	組み立て	下界	
+New.LowerBound.ComparisonOperators.FirstFactorPairings	7	7	22	上界・下界	組み立て	下界	
+New.LowerBound.ComparisonOperators.FockCoefficientDecay	2	0	22	上界・下界	組み立て	下界	
+New.LowerBound.ComparisonOperators.GluedFalseLiftPeriods	5	5	22	上界・下界	組み立て	下界	
+New.LowerBound.ComparisonOperators.GluingData	24	23	22	上界・下界	組み立て	下界	
+New.LowerBound.ComparisonOperators.GluingMap	9	9	22	上界・下界	組み立て	下界	
+New.LowerBound.ComparisonOperators.GluingMapBounds	11	10	22	上界・下界	組み立て	下界	
+New.LowerBound.ComparisonOperators.GluingMaps	9	9	22	上界・下界	組み立て	下界	
+New.LowerBound.ComparisonOperators.OperatorHeight	38	32	22	上界・下界	組み立て	下界	
+New.LowerBound.ComparisonOperators.ProductsSpan	30	30	22	上界・下界	組み立て	下界	
+New.LowerBound.ComparisonOperators.SparseThetaSums	10	0	22	上界・下界	組み立て	下界	
+New.LowerBound.ComparisonOperators.ThetaKernelIsolation	17	15	22	上界・下界	組み立て	下界	
+New.LowerBound.FalseLifts.DescentKernelAverages	14	0	22	上界・下界	組み立て	下界	
+New.LowerBound.FalseLifts.DescentPointActions	37	0	22	上界・下界	組み立て	下界	
+New.LowerBound.FalseLifts.DescentTowerVanishing	3	0	22	上界・下界	組み立て	下界	
+New.LowerBound.FalseLifts.FiniteAdelicCosets	31	0	22	上界・下界	組み立て	下界	
+New.LowerBound.FalseLifts.HyperbolicPlaneStep	19	0	22	上界・下界	組み立て	下界	
+New.LowerBound.FalseLifts.HyperplaneSums	23	0	22	上界・下界	組み立て	下界	
+New.LowerBound.FalseLifts.InitialDescentVanishing	10	0	22	上界・下界	組み立て	下界	
+New.LowerBound.FalseLifts.KernelPeriodVanishing	6	0	22	上界・下界	組み立て	下界	
+New.LowerBound.FalseLifts.PeriodVanishing	11	0	22	上界・下界	組み立て	下界	
+New.LowerBound.GridPaths.PathData	103	84	22	上界・下界	組み立て	下界	
+New.LowerBound.GridPaths.Paths	57	0	22	上界・下界	組み立て	下界	
+New.LowerBound.HeckeValues.HeckeValueFactors	14	11	22	上界・下界	組み立て	下界	
+New.LowerBound.HeckeValues.InverseRatioHeight	3	3	22	上界・下界	組み立て	下界	
+New.LowerBound.HeckeValues.TestFormPairings	21	14	22	上界・下界	組み立て	下界	
+New.LowerBound.HeckeValues.UntwistedLiftNormHeight	5	5	22	上界・下界	組み立て	下界	
+New.LowerBound.LiftDeterminantHeight	3	3	22	上界・下界	組み立て	下界	
+New.LowerBound.RegularFamily	2	2	22	上界・下界	組み立て	下界	
+New.LowerBound.RegularFamily.CrystallineDefectData	9	6	22	上界・下界	組み立て	下界	
+New.LowerBound.RegularFamily.DenominatorForLifts	15	14	22	上界・下界	組み立て	下界	
+New.LowerBound.RegularFamily.HighWeightPlaces	6	6	22	上界・下界	組み立て	下界	
+New.LowerBound.RegularFamily.LevelGroupOrders	6	6	22	上界・下界	組み立て	下界	
+New.LowerBound.RegularFamily.LiftSettings	3	3	22	上界・下界	組み立て	下界	
+New.LowerBound.RegularFamily.LocalExponents	32	31	22	上界・下界	組み立て	下界	
+New.LowerBound.RegularFamily.MainSummands	7	7	22	上界・下界	組み立て	下界	
+New.LowerBound.RegularFamily.ProjectionForLifts	4	4	22	上界・下界	組み立て	下界	
+New.LowerBound.RegularFamily.RepresentationData	9	9	22	上界・下界	組み立て	下界	
+New.LowerBound.RegularFamily.RibetBounds	6	5	22	上界・下界	組み立て	下界	
+New.LowerBound.RegularFamily.SelmerHypothesesData	15	15	22	上界・下界	組み立て	下界	
+New.LowerBound.RegularFamily.Statement	10	10	22	上界・下界	組み立て	下界	
+New.LowerBound.RegularFamily.TwistAtOnePrime	2	2	22	上界・下界	組み立て	下界	
+New.LowerBound.RegularFamily.Twisting.ClassSums	21	21	22	上界・下界	組み立て	下界	
+New.LowerBound.RegularFamily.Twisting.LValueSystems	19	18	22	上界・下界	組み立て	下界	
+New.LowerBound.RegularFamily.Twisting.MainSummands	17	15	22	上界・下界	組み立て	下界	
+New.LowerBound.RegularFamily.Twisting.TwistingTheorem	6	5	22	上界・下界	組み立て	下界	
+New.LowerBound.TheoremC	1	1	22	上界・下界	組み立て	下界	
+New.LowerBound.TwistRatios.TwistedValueHeightBound	1	1	22	上界・下界	組み立て	下界	
+New.Main	2	0	25	主不等式の後	組み立て	主不等式の後	
+New.MainInequality.Application.PoincareSpanningInputs	4	4	24	設定と主不等式	組み立て	主不等式	
+New.MainInequality.Application.SecondMoment	3	3	24	設定と主不等式	組み立て	主不等式	
+New.MainInequality.MainInequality	1	1	24	設定と主不等式	組み立て	主不等式	
+New.NumberTheory.Fields.AdelicMatrices	4	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	数体の一般（NT から）	
+New.NumberTheory.Fields.AdelicNorms	1	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	数体の一般（NT から）	
+New.NumberTheory.Fields.AdelicRepresentatives	7	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	数体の一般（NT から）	
+New.NumberTheory.Fields.ChosenIdeles	11	11	16b	持ち上げの塔：レベル M・N とひねり・指標	持ち上げの塔	レベル	16b:9；24:2
+New.NumberTheory.Fields.ChosenPlaces	45	44	16b	持ち上げの塔：レベル M・N とひねり・指標	持ち上げの塔	レベル	16b:40；24:5
+New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm	1	1	16b	持ち上げの塔：レベル M・N とひねり・指標	持ち上げの塔	レベル	
+New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily	3	3	16b	持ち上げの塔：レベル M・N とひねり・指標	持ち上げの塔	レベル	
+New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceIdeal	3	3	16b	持ち上げの塔：レベル M・N とひねり・指標	持ち上げの塔	レベル	16b:2；24:1
+New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders	19	19	16b	持ち上げの塔：レベル M・N とひねり・指標	持ち上げの塔	レベル	
+New.NumberTheory.Fields.ChosenPlaces.CriticalPairRamification	1	1	16b	持ち上げの塔：レベル M・N とひねり・指標	持ち上げの塔	レベル	
+New.NumberTheory.Fields.ChosenPlaces.PadicGeneratorNorm	1	1	16b	持ち上げの塔：レベル M・N とひねり・指標	持ち上げの塔	レベル	
+New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces	1	1	16b	持ち上げの塔：レベル M・N とひねり・指標	持ち上げの塔	レベル	
+New.NumberTheory.Fields.CriticalPairs	30	29	16b	持ち上げの塔：レベル M・N とひねり・指標	持ち上げの塔	ひねりと指標	
+New.NumberTheory.Fields.CyclotomicDifferent	48	0	6	虚二次体とその上の円分体	数論	体の算術（P）	
+New.NumberTheory.Fields.DataExistence.BehrendPlaces	15	2	25	主不等式の後	組み立て	D の存在	
+New.NumberTheory.Fields.DataExistence.DataScales	19	2	25	主不等式の後	組み立て	D の存在	
+New.NumberTheory.Fields.DataExistence.Existence	72	26	25	主不等式の後	組み立て	D の存在	
+New.NumberTheory.Fields.DataExistence.LevelRange	1	1	16b	持ち上げの塔：レベル M・N とひねり・指標	持ち上げの塔	レベル（D の存在から）	
+New.NumberTheory.Fields.DataExistence.PrimeWindowNorms	24	0	25	主不等式の後	組み立て	D の存在	
+New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds	6	6	24	設定と主不等式	組み立て	大きさ（NT）	
+New.NumberTheory.Fields.FieldSizes.JetSizeBound	1	1	24	設定と主不等式	組み立て	大きさ（NT）	
+New.NumberTheory.Fields.FrequencySums	23	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	数体の一般（NT から）	
+New.NumberTheory.Fields.FrobeniusCycleArithmetic	15	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	数体の一般（NT から）	
+New.NumberTheory.Fields.FrobeniusCycles	26	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	数体の一般（NT から）	
+New.NumberTheory.Fields.InfinitePlacePermutation	3	0	6	虚二次体とその上の円分体	数論	体の算術（P）	
+New.NumberTheory.Fields.IntegralMatrixScaling	2	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	数体の一般（NT から）	
+New.NumberTheory.Fields.IntegralVectorCounts	1	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	数体の一般（NT から）	
+New.NumberTheory.Fields.LevelPrimeCharacters	10	10	16b	持ち上げの塔：レベル M・N とひねり・指標	持ち上げの塔	レベル	
+New.NumberTheory.Fields.LevelPrimePlaces	8	8	16b	持ち上げの塔：レベル M・N とひねり・指標	持ち上げの塔	レベル	
+New.NumberTheory.Fields.LiftWeightsLevelsAndTwists	58	58	16b	持ち上げの塔：レベル M・N とひねり・指標	持ち上げの塔	ひねりと指標	16a:3；16b:42；24:13
+New.NumberTheory.Fields.MarkedPlaces	63	59	23	素数の和と損失	組み立て	印を付けた素点	6:8；23:55
+New.NumberTheory.Fields.ModulusCardinality	2	0	6	虚二次体とその上の円分体	数論	体の算術（P）	
+New.NumberTheory.Fields.PadicPlaces	2	0	4	数体・素点（p 進の素点、アデールとイデール、ヒルベルト 90）	数論	数体の一般（NT から）	
+New.NumberTheory.Fields.PrimeDecomposition	36	0	6	虚二次体とその上の円分体	数論	体の算術（P）	
+New.NumberTheory.Fields.PrimePartners	2	1	6	虚二次体とその上の円分体	数論	体の算術（P）	
+New.NumberTheory.Fields.SplitLevel.EmbeddedMatrices	11	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	一般のレベル（NT の D なし）	
+New.NumberTheory.Fields.SplitLevel.MatrixReduction	22	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	一般のレベル（NT の D なし）	
+New.NumberTheory.Fields.SplitLevel.ResidueData	35	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	一般のレベル（NT の D なし）	
+New.NumberTheory.Fields.SplitLevel.Residues	17	6	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	レベル	12:11；16b:6
+New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace	1	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	一般のレベル（NT の D なし）	
+New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations	3	3	16b	持ち上げの塔：レベル M・N とひねり・指標	持ち上げの塔	レベル	
+New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles	4	0	12	保型形式とヘッケ（跡公式を含む）	保型形式とテータの一般論	一般のレベル（NT の D なし）	
+New.NumberTheory.Fields.SplitPrimePlaces	10	0	6	虚二次体とその上の円分体	数論	体の算術（P）	
+New.NumberTheory.Fields.WeilData	30	0	6	虚二次体とその上の円分体	数論	体の算術（P）	
+New.NumberTheory.LValues.TwistRatio.CriticalPairRatio	1	1	16b	持ち上げの塔：レベル M・N とひねり・指標	持ち上げの塔	ひねりと指標	
+New.NumberTheory.LValues.TwistRatio.HeckeValueNormRatios	2	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	ヘッケ値・零点（NT から）	
+New.NumberTheory.LValues.TwistRatio.LValueRatios	9	9	16b	持ち上げの塔：レベル M・N とひねり・指標	持ち上げの塔	ひねりと指標	
+New.NumberTheory.LValues.TwistRatio.ModulusNormPowers	8	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	ヘッケ値・零点（NT から）	
+New.NumberTheory.Polynomials.HomogeneousExponentPacking	10	0	3	冪級数と多項式	土台	多項式（NT から）	
+New.NumberTheory.Polynomials.LinearSubstitutionDegree	1	0	3	冪級数と多項式	土台	多項式（NT から）	
+New.NumberTheory.Polynomials.MonomialDeterminants	1	0	3	冪級数と多項式	土台	多項式（NT から）	
+New.NumberTheory.Polynomials.MultiplicityCount	1	0	3	冪級数と多項式	土台	多項式（NT から）	
+New.NumberTheory.Polynomials.ShiftCoefficients	1	0	3	冪級数と多項式	土台	多項式（NT から）	
+New.NumberTheory.Polynomials.WeightedPolynomialFiltrations	18	0	3	冪級数と多項式	土台	多項式（NT から）	
+New.NumberTheory.PrimeSums	2	2	23	素数の和と損失	組み立て	素数の和と損失	
+New.NumberTheory.PrimeValuationSums	2	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	L 関数の解析	
+New.NumberTheory.Size.ExceptionalPrimeBounds	3	3	23	素数の和と損失	組み立て	印を付けた素点	
+New.NumberTheory.Size.FactorialValuation	1	0	1	線形代数	土台	線形代数（NT から）	
+New.NumberTheory.Size.LocalPrimeSums	3	3	23	素数の和と損失	組み立て	素数の和と損失	
+New.NumberTheory.Size.NearPairs	43	40	22	上界・下界	組み立て	jet の鋭さの当てはめ（NT から）	
+New.NumberTheory.Size.PartnerWeightSums	6	0	14	テータ関数と jet	保型形式とテータの一般論	jet の鋭さ（NT から）	
+New.NumberTheory.Size.PrimeLossBounds	34	34	23	素数の和と損失	組み立て	素数の和と損失	
+New.NumberTheory.Size.PrimeSumBounds	5	5	23	素数の和と損失	組み立て	素数の和と損失	
+New.NumberTheory.Size.PrimeSumRemainder	28	26	23	素数の和と損失	組み立て	素数の和と損失	
+New.NumberTheory.Size.ValuationRingRowOperations	7	0	1	線形代数	土台	線形代数（NT から）	
+New.NumberTheory.Size.VonMangoldtSums	2	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	L 関数の解析	
+New.NumberTheory.Twist.SpaceCharacters	1	0	17	交換	D なしの定理	交換（NT から）	
+New.NumberTheory.Twist.TrivialTwist	4	4	16b	持ち上げの塔：レベル M・N とひねり・指標	持ち上げの塔	ひねりと指標	
+New.NumberTheory.Zeros.PrimeError	28	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	ヘッケ値・零点（NT から）	
+New.NumberTheory.Zeros.PrimeNumberTheorem	10	0	5	類体論・ヘッケ指標・ヘッケ L 関数	数論	ヘッケ値・零点（NT から）	
+New.OneSidedBound	9	3	25	主不等式の後	組み立て	主不等式の後	
+New.PoincareMap.Abstract.AdelicLatticeIndices	2	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Abstract.CentralProjections	2	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Abstract.PositiveType	9	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Abstract.SieveSystem	23	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.AmplitudeBlocks.BesselTrace	13	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.AmplitudeBlocks.ClosedReductions	3	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.AmplitudeBlocks.FixerBounds	9	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.AmplitudeBlocks.Moments	20	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Data.BesselLevelStructure	25	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Data.BesselLocalBounds	1	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Data.Box.BoxMeasurability	1	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Data.Box.UnfoldingBox	15	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Data.FillingDataAndTerms	152	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Data.IntegralBesselGroup	56	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.FinitePlaces.BesselVector	41	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.BesselFiniteDepth	1	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.FramesFiniteDepth	26	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.FinitePlaces.FiniteShells	30	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.FinitePlaces.LastEntry.FiberMeasures	19	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.FinitePlaces.LastEntry.KloostermanSum	13	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.FinitePlaces.LastEntry.LastEntryDensity	38	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.FinitePlaces.LastEntry.ScaledOrbitalIntegrals	32	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.FinitePlaces.LastEntry.SemilocalModulus	1	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.FinitePlaces.StandardLevel.FramesStandardLevel	24	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.FinitePlaces.StandardLevel.LatticePlaceData	36	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.Places.Correlations	60	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.Places.Densities	36	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.Places.FormMajorants	13	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.Places.FrameCorrelations	8	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.Places.FrameDepth	45	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.Places.Lengths	68	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.Places.OneFrame	32	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.Places.PlaceData	72	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.Places.QuadricPlancherel	10	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.Places.QuadricVolumes	25	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.Places.Shells	12	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.Places.TwoGauges	11	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.RealPlace.RealBandLimits	27	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.RealPlace.RealPlaceGauge	76	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.LocalDensities.RealPlace.RealShells	40	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.MainTerm.AdelicPoisson	22	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.MainTerm.BigCell	38	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.MainTerm.Constants	6	1	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.MainTerm.FillingLevel.FillingChosenPlaces	5	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.MainTerm.FillingLevel.FillingLevelComparison	3	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.MainTerm.FillingLevel.FillingLevelData	34	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.MainTerm.FillingLevel.FillingLocalCharacter	2	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.MainTerm.FillingLevel.LocalFrequency	10	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.MainTerm.FiniteSieve.FixedLines	40	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.MainTerm.FiniteSieve.SieveSystem	9	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.MainTerm.GlobalSieve	44	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.MainTerm.Localization	13	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.MainTerm.OpenCellMoment	2	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.MainTerm.SiegelStep	21	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.MainTerm.SiegelStep.Gram	6	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Map	4	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.NearIsometry	5	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RealPlace.Average	19	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RealPlace.Basic.BesselBasic	98	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RealPlace.Basic.FrameDiscriminant	1	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RealPlace.Basic.FrameLattice	19	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RealPlace.Basic.LocalBounds	1	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RealPlace.CutTailBound	29	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RealPlace.DiscreteSeriesKernel	1	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RealPlace.LargeFunction	54	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RealPlace.OpenCell.GramSection	59	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RealPlace.OpenCell.MeanValue	35	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RealPlace.OpenCell.OpenCellBound	45	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RealPlace.OpenCell.OpenCellPairing	10	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RealPlace.OpenCell.SobolevBound	29	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RealPlace.Orthonormality	7	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RealPlace.SchurBound	12	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RealPlace.SchurCoordinates	6	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Count.ColumnLattice	17	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Count.Count	15	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Count.FrameCount	35	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Count.FrameParts	42	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Count.FramesOverLattice	26	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Count.LatticesOfCorank	30	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Data.Data	20	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Data.Discriminants	60	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Data.OrbitSize	15	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Data.SiegelLemma	45	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Links.CommonLinkLattice	31	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Links.Gain	35	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Links.LinkLattice	35	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Links.LinkVectors	19	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Links.OrthogonalLifts	27	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.PairSizeBounds	15	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Schur.FrameOrbit	19	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Schur.FrameProjectionVolumes	26	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Schur.OneRealPlace	49	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Schur.SchurOrbit	20	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Schur.SchurTest	15	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Schur.Size.RemainingTermsSize	21	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.SquareExpansion	40	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.RemainingTerms.Sum	12	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.SecondMoment	5	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Series.BesselFormula	28	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Series.PeriodExpansion	35	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Series.PoincareSeries	67	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Terms.Cells.BorderedDeterminant	48	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Terms.Cells.Link	76	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Terms.Cells.Terms	61	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Terms.Contributing.BesselCharacterAgreement	13	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Terms.Contributing.FrameFixers	35	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Terms.Contributing.ReducedGroups	28	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Terms.Contributing.ResidueLifts	27	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Terms.Contributing.TermStructure	73	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Terms.Cutoffs.AmplitudeSums	38	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Terms.Cutoffs.CutoffIntegral	43	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Terms.Cutoffs.Packing	16	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Terms.Cutoffs.ReducedPoints	28	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.PoincareMap.Terms.Cutoffs.SecondMoment	6	0	18	ポアンカレ写像	D なしの定理	ポアンカレ写像（New）	
+New.ProductFormula.Basic	8	0	7	積公式と高さ	数論	積公式	
+New.ProductFormula.Colength	20	0	7	積公式と高さ	数論	積公式	
+New.ProductFormula.ModulusPowers	2	0	7	積公式と高さ	数論	積公式	
+New.ProductFormula.PrimePadicIso	10	0	7	積公式と高さ	数論	積公式	
+New.ProductFormula.ProductFormula	7	0	7	積公式と高さ	数論	積公式	
+New.ProductFormula.RationalProductFormula	5	0	7	積公式と高さ	数論	積公式	
+New.ProductFormula.TwistedLattice.Basic	18	0	7	積公式と高さ	数論	積公式	
+New.ProductFormula.TwistedLattice.Covolume	8	0	7	積公式と高さ	数論	積公式	
+New.ProductFormula.TwistedLattice.Index	13	0	7	積公式と高さ	数論	積公式	
+New.Setting.AdmissibleData	84	77	24	設定と主不等式	組み立て	設定	
+New.Setting.CMConstants.CMCurve	3	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数（Setting から）	
+New.Setting.CMConstants.VacuumCMConstants	2	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数（Setting から）	
+New.Setting.CyclotomicPlaceOrder	1	1	24	設定と主不等式	組み立て	設定	
+New.Setting.FieldTower	40	0	6	虚二次体とその上の円分体	数論	体の算術（P）	
+New.Setting.FieldsAndPlaces	28	0	6	虚二次体とその上の円分体	数論	体の算術（P）	
+New.Setting.LiftIndices	4	4	24	設定と主不等式	組み立て	設定	
+New.Setting.Magnitudes	94	93	24	設定と主不等式	組み立て	設定	
+New.Setting.RegularFamilyBudget	1	1	24	設定と主不等式	組み立て	設定	
+New.Setting.ResidueCharacterOrder	1	1	24	設定と主不等式	組み立て	設定	
+New.Setting.ScaleAndTowerBounds	7	7	24	設定と主不等式	組み立て	設定	
+New.ThetaFunction.Bridge.Scale	1	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.Bridge.StandardDataProducts	35	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.CurveTheta.Exponent	61	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.CurveTheta.FrobeniusCongruence	23	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.CurveTheta.OneCurve	20	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.Galois.ConjugateTranslates	9	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.Galois.JetConjugationData	19	1	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.GaloisConjugation	3	1	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.General.CoefficientMaxima	8	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.General.Copies	20	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.General.CouplingNormalForm	33	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.General.JetRescaling	1	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.General.LinearSubstitution	2	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.IntegralVacuum	5	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.JetNormalForm	3	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.JetScale.Periods	23	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.JetScale.VacuumRoot	3	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.LeastValuation	3	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.LeastValuation.CoefficientBounds	18	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.LeastValuation.Couplings	40	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.SpaceTheta.JetLines	9	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.SpaceTheta.ResolutionProducts	18	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.SpaceTheta.ScaledVacuumDatum	1	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.SpaceTheta.StandardDataStability	8	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.SpaceTheta.VacuumCombinations	1	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.SpaceTheta.VacuumData	41	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.SpaceTheta.VacuumLattice	1	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.ThetaProducts.JetRing	9	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.ThetaProducts.NormalForm	14	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.ThetaProducts.ProductJetIntegrality	2	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.ThetaProducts.Resolution	20	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.TightFrames.Basic	5	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaFunction.TightFrames.ShortVectors	61	0	14	テータ関数と jet	保型形式とテータの一般論	テータ関数と jet（New）	
+New.ThetaLift.Chains.AdmissibleTranslateCombinations	42	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.Chains.BlockNumbers	2	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.Chains.FlipScale	2	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.Chains.Gluing	14	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.Chains.LiftChains	18	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.Chains.VacuumDatumCombinations	7	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.DescentPair.AuxiliaryPair	93	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.DescentPair.ChosenGLRep	4	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.DescentPair.DescentPairSplitPlaces	1	1	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.DescentPair.FalseLifts	20	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.DescentPair.LiftPairings	1	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.DescentPair.PointForms	19	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.DescentPair.ProjectionDenominators	2	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.DescentPair.ThetaLift	32	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.DescentPair.VectorKernel	11	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.EdgePairs.AdmissibleEvaluation	34	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.EdgePairs.BesselConstantTerms	12	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.EdgePairs.CompositeThetaIntegral	3	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.EdgePairs.Evaluation	82	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.EdgePairs.FiniteZeroTermLattice	8	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.EdgePairs.NeighbourLattice	91	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.EdgePairs.NeighbourVacuum	20	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.EdgePairs.ZeroTermLatticeMaps	12	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.Kernels.DefiniteKernelScale	11	6	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	持ち上げの D の層（核の大きさ）	
+New.ThetaLift.Kernels.DefiniteKernelSize	11	5	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	持ち上げの D の層（核の大きさ）	
+New.ThetaLift.Kernels.DiagonalWeight	3	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.Kernels.KernelConjugateGrowth	3	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.Kernels.KernelGauge	3	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.Kernels.SchurJetGauge	5	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.Kernels.StandardKernelTranslation	1	0	15	テータ持ち上げ	保型形式とテータの一般論	テータ持ち上げ（New の一般論）	
+New.ThetaLift.LowerRow.GoodProjectionLifts	9	9	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.LowerRow.RowChain	33	33	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.LowerRow.RowChainLift	1	1	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.LowerRow.RowLiftData	13	13	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.LowerRow.TargetLattice	5	5	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.PairLifts.AlgebraicPart	15	14	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.PairLifts.AlgebraicPartIntegrality	18	13	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.PairLifts.AlgebraicPartJetBounds	9	5	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.PairLifts.CentralAction	16	16	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.PairLifts.CharacterLiftNorm	31	8	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.PairLifts.CriticalCharacterPairLift	43	0	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.PairLifts.MonomialWeylCoefficients	6	2	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.PairLifts.NormalizedPairLiftExpansion	10	10	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.PairLifts.PairLiftConjugateNorm	11	7	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.PairLifts.PairLiftGaloisEquivariance	1	0	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.PairLifts.TameCharacterMeasures	2	2	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.SingleLifts.AdjointThetaLift	25	25	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.SingleLifts.ChainGoodLifts	3	3	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.SingleLifts.DescentPairOfData	15	15	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.SingleLifts.LiftHeckePolynomials	2	2	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.SingleLifts.ParamWOrdering	1	1	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.SingleLifts.TwistGoodLifts	1	1	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.UpperRow.ChainConjugateNorm	1	1	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.UpperRow.ChainDatumExpansion	29	29	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.UpperRow.ChainValuation	5	5	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.UpperRow.ColumnLiftData	41	41	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.UpperRow.FinalRestriction	3	3	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.UpperRow.FlipScaleOfData	1	1	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.UpperRow.HeckeTransfer	21	19	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.UpperRow.LiftLawsModuloN	24	0	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.UpperRow.LiftsAtLevelPrime	10	10	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.UpperRow.RamifiedLiftVanishing	5	5	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.UpperRow.RankTwistSpaceCharacter	1	1	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.ThetaLift.UpperRow.TranslationSupport	4	4	16d	持ち上げの塔：持ち上げ（ThetaLift の D の層）	持ち上げの塔	テータ持ち上げの D の層	
+New.UpperBound.Divisibility.DiagramComparison	16	0	22	上界・下界	組み立て	上界	
+New.UpperBound.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation	3	3	22	上界・下界	組み立て	上界	
+New.UpperBound.Divisibility.ExceptionalPrimes.MarkOperator	3	3	22	上界・下界	組み立て	上界	
+New.UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes	11	11	22	上界・下界	組み立て	上界	
+New.UpperBound.Divisibility.GainComparison	6	6	22	上界・下界	組み立て	上界	
+New.UpperBound.Divisibility.LevelPrime.ColengthAtLevel	1	1	22	上界・下界	組み立て	上界	
+New.UpperBound.Divisibility.LevelPrime.LevelPrimeLiftValuation	5	1	22	上界・下界	組み立て	上界	
+New.UpperBound.Divisibility.LevelPrime.ValuationAtLevel	4	2	22	上界・下界	組み立て	上界	
+New.UpperBound.Divisibility.LocalDivisibility	4	4	22	上界・下界	組み立て	上界	
+New.UpperBound.Divisibility.NeighborLiftValuation	19	2	22	上界・下界	組み立て	上界	
+New.UpperBound.Divisibility.RestrictedChainValuation	5	4	22	上界・下界	組み立て	上界	
+New.UpperBound.Divisibility.StandardLiftValuation	2	1	22	上界・下界	組み立て	上界	
+New.UpperBound.GainExponentBounds	2	2	22	上界・下界	組み立て	上界	
+New.UpperBound.ProjectedPoincare	5	5	22	上界・下界	組み立て	上界	
+New.UpperBound.ProjectedPoincareIndex	7	7	22	上界・下界	組み立て	上界	
+New.UpperBound.ProjectedPoincareNorm	6	6	22	上界・下界	組み立て	上界	
+New.UpperBound.Seesaw.AdmissibleChainData	16	16	22	上界・下界	組み立て	上界	
+New.UpperBound.Seesaw.EdgePairEvaluation	17	17	22	上界・下界	組み立て	上界	
+New.UpperBound.Seesaw.Sandwich	11	0	22	上界・下界	組み立て	上界	
+New.UpperBound.Seesaw.SeesawIdentity	10	10	22	上界・下界	組み立て	上界	
+New.UpperBound.Seesaw.UnfoldingStageEvaluation	19	19	22	上界・下界	組み立て	上界	
+New.UpperBound.Seesaw.UnfoldingStages	3	3	22	上界・下界	組み立て	上界	
+New.UpperBound.Seesaw.WeightedLevelClasses	28	28	22	上界・下界	組み立て	上界	
+New.UpperBound.Size.ChainSize	8	8	22	上界・下界	組み立て	上界	
+New.UpperBound.Size.CompositeLiftSize	11	10	22	上界・下界	組み立て	上界	
+New.UpperBound.TheoremASpanning	1	1	22	上界・下界	組み立て	上界	
+New.YoungDiagram.BadTypeCoefficients	6	0	8	有限体上の GL の指標	群と表現	有限体上の GL の型	
+New.YoungDiagram.DeterminantProducts.StackedDeterminant	1	0	11	シューア加群	群と表現	一般の図形と行列の成分	
+New.YoungDiagram.DeterminantProducts.Substitutions	1	0	11	シューア加群	群と表現	一般の図形と行列の成分	
+New.YoungDiagram.DeterminantProducts.TwoSidedSubstitution	10	0	11	シューア加群	群と表現	一般の図形と行列の成分	
+New.YoungDiagram.GridCentres	19	15	16a	持ち上げの塔：空間の添字と重さ	持ち上げの塔	添字と重さ	10:4；16a:15
+New.YoungDiagram.GridInterlacing	12	9	16a	持ち上げの塔：空間の添字と重さ	持ち上げの塔	添字と重さ	10:3；16a:9
+New.YoungDiagram.GridNodes	27	25	16a	持ち上げの塔：空間の添字と重さ	持ち上げの塔	添字と重さ	10:1；16a:26
+New.YoungDiagram.InsertBlock	41	0	13	ヴェイユ表現・フォック模型・局所テータ対応	保型形式とテータの一般論	中心の系（YD から）	
+New.YoungDiagram.LabelsAndIndexTypes	4	4	16a	持ち上げの塔：空間の添字と重さ	持ち上げの塔	添字と重さ	
+New.YoungDiagram.LiftIndicesAndLabels	39	21	16a	持ち上げの塔：空間の添字と重さ	持ち上げの塔	添字と重さ	8:10；10:8；16a:15；16c:6
+New.YoungDiagram.LiftRanks	1	1	16a	持ち上げの塔：空間の添字と重さ	持ち上げの塔	添字と重さ	
+New.YoungDiagram.MarkedDiagramCounts	1	1	16a	持ち上げの塔：空間の添字と重さ	持ち上げの塔	添字と重さ	
+New.YoungDiagram.Parameters	12	12	16a	持ち上げの塔：空間の添字と重さ	持ち上げの塔	添字と重さ	
+New.YoungDiagram.ProductsOfMinors	2	0	11	シューア加群	群と表現	一般の図形と行列の成分	
+New.YoungDiagram.RegularParameters.CompatibleDiagramBoxes	1	0	10	実のユニタリ群の調和解析・離散系列	群と表現	HC パラメータからの重さ（YD から）	
+New.YoungDiagram.RegularParameters.WeightsOfRegularParameters	16	0	10	実のユニタリ群の調和解析・離散系列	群と表現	HC パラメータからの重さ（YD から）	
+New.YoungDiagram.RowSize	13	13	16a	持ち上げの塔：空間の添字と重さ	持ち上げの塔	添字と重さ	
+New.YoungDiagram.SourceDiagramBoxes	1	1	16a	持ち上げの塔：空間の添字と重さ	持ち上げの塔	添字と重さ	
+New.YoungDiagram.SteepNumbering	6	5	16a	持ち上げの塔：空間の添字と重さ	持ち上げの塔	添字と重さ	
+New.YoungDiagram.SteepParameters	6	0	10	実のユニタリ群の調和解析・離散系列	群と表現	中心の系と急なパラメータ	
+New.YoungDiagram.TargetParameter	3	3	16a	持ち上げの塔：空間の添字と重さ	持ち上げの塔	添字と重さ	
+New.YoungDiagram.TruncatedDiagramCounts	16	10	16a	持ち上げの塔：空間の添字と重さ	持ち上げの塔	添字と重さ	11:6；16a:10
+New.YoungDiagram.WeightColumns	19	19	16a	持ち上げの塔：空間の添字と重さ	持ち上げの塔	添字と重さ	
+New.YoungDiagram.WeightParameters	32	30	16a	持ち上げの塔：空間の添字と重さ	持ち上げの塔	添字と重さ	11:2；16a:30
+New.YoungDiagram.Weights	6	6	16a	持ち上げの塔：空間の添字と重さ	持ち上げの塔	添字と重さ	
+Statements	4	0	25	主不等式の後	組み立て	Statements	
