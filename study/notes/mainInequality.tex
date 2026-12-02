@@ -274,6 +274,8 @@ $r\,\mathcal{B} \le k\log b\cdot\mathcal{B}$ & $r \le k\log b$ & $r \le 3x^5$、
 \end{center}
 （実際の比べは、$f$ の上下の評価の差 $e^{C}(\log b)^{1/5}$ と、絶対定数も払うので、$\log b$ の冪の余裕が要る。$e^{C}$ を払うのに、(S1) を使う。）
 
+\noindent\textbf{ただし、この三つが、本当の釣り合いとは限らない。}両辺の量そのものが、すでに丸めた数だからである。出どころを Lean で読んだ結果は、\ref{sec:MI-origins} に書く：一行目は丸めの作りもので、二行目は本当の釣り合い、三行目は予算の割り振りである。
+
 \textbf{(ii) 両辺が、$\log b$ の冪だけ違うもの。}$6k\,\mathcal{B} \le k\log b\cdot\mathcal{B}$、$4u \le L$、$2(4L + 2I) \le u(\log b)^2$。どれも、「$\log b$ が、ある定数より大きい」。
 
 \textbf{(iii) 余裕が、$x$ や $b$ の冪であるもの。}
@@ -292,14 +294,40 @@ $x^{99} + x^{202}b^2 \le 2x_1^2b^2$ & $x_1 \ge x^{101}$ \\
 \end{center}
 \end{interpretation}
 
+\subsection{釣り合いの出どころ}\label{sec:MI-origins}
+
+(i) の三つと、入力の側の指数の和について、丸める前の量を、Lean の証明の中の式で読んだ（読んだのは、丸めの一行と、その前後の式。そこに至る証明は読んでいない）。
+
+\begin{interpretation}[$f\,m^2\,b$ の大きさの誤差は、どこから来るか]\label{int:MI-origins}
+\begin{enumerate}[label=(\alph*),leftmargin=*,nosep]
+\item \textbf{比較作用素の分母（下界。本当の釣り合い）。}持ち上げ一本ごとの、比較作用素の大きさの上界 $f\,m\,b\,(\log b)^2$ の中身は、レベル $M$ の冪 $M^{2e}$ などで、指数は
+\[
+  e \;\approx\; 3m\cdot f\cdot(b + \cdots)
+\]
+（\lean{M_pow_denominatorExponent_sq_mul_le_exp}、\lean{firstFactorSize_sq_le_exp}。$f(b + \cdots)$ は箱の数の程度、$3m$ は、分解 $V_j = V'' \oplus V^{\circ}$ の片方の階数の程度）。$\log M \approx 21\log b$ なので、丸める前の大きさは、$f\,m\,b\,\log b$ の定数倍。持ち上げが $m$ 本あるので、一次元あたり、$f\,m^2\,b\,\log b$ の定数倍。
+\item \textbf{レベルの素数 $N$ での指数（上界。本当の釣り合い）。}$N$ での損は $\mathrm{err}_N = 2mfb$。レベル $N$ は、データの条件で
+\[
+  \log N \;\approx\; m\log\bar\kappa + (m - 1)\log\frac{M\,\mathrm{rd}_E}{2\pi} - \tfrac{15}{2}\log b \;\approx\; 22\,m\log b
+\]
+と決められている（\lean{logLevelMin}。$\bar\kappa$ は重さの幾何平均、$\mathrm{rd}_E$ は根判別式。$N \approx b^{22m}$）。だから $\mathrm{err}_N\log N \approx 44\,f\,m^2\,b\,\log b$。これが、指数の和 $\sum_p\mathrm{err}_p\log p \le u$ の中に入っている。
+\item \textbf{主な組の、試験形式の乗数（下界。丸めの作りもの）。}上界 $\tfrac{fm}{k}\,b$ の、丸める前の式は
+\[
+  12f\log M + 2f\,n\log(2b + n) + 12\,C\,q_1^2,\qquad n = \lceil 6b/k\rceil
+\]
+（\lean{norm_map_mul_intVacuum_le}）。主な項は $12fb\log(2b)/k$ で、$m$ を含まない。$\tfrac{fm}{k}b$ に丸めるのに、$12\log(2b) \lesssim m$ を使っている。組は $k$ 個、持ち上げは $m$ 本なので、一次元あたりの本当の大きさは、$f\,m\,b\,\log b$ の定数倍で、$m$ について一次である。
+\item \textbf{射影の分母（下界。予算の割り振り）。}$r\,\mathcal{B}$ の $\mathcal{B} = u/(mk)$ は、良いひねりの、分母の和 $\sum_pd_p$ の上界として決めた数で、$m\cdot r\cdot\mathcal{B} = u\,r/k \le L$ となるように取ってある。$\sum_pd_p$ の本当の大きさは、調べていない。
+\end{enumerate}
+\end{interpretation}
+
 \subsection{ここから読めること}\label{sec:MI-reading}
 
-\begin{interpretation}[$m$ が $\sqrt{x}$ である理由]\label{int:MI-sqrt}
+\begin{interpretation}[$m$ が $\sqrt{x}$ である理由（いま分かっている範囲）]\label{int:MI-sqrt}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{下界の側に、$f\,m^2\,b$ の大きさの誤差が、二つある。}一つは、主な組の比の誤差 $E_{\mathrm{pair}}$ の中の、試験形式の乗数の分 $2\cdot\tfrac{fm}{k}\,b$。持ち上げ一本に $k$ 個、持ち上げが $m$ 本なので、一次元あたり $2fm^2b$。もう一つは、比較作用素の行列式の大きさ $3fmb(\log b)^2$ で、$m$ 本ぶんで $3fm^2b(\log b)^2$。
-\item \textbf{許される誤差は、$fa(\log b)^5 = f\,x\,b\,(\log b)^5$。}だから、$m^2$ は、$x$ の、$\log b$ の冪倍までしか取れない。(i) の最初の二行が、これである。
+\item \textbf{$f\,m^2\,b$ の大きさの誤差が、少なくとも二つある}（上の (a)、(b)）。どちらも、「一つあたり $m$ に比例する費用が、$m$ 個ぶん」という形である：(a) は、持ち上げ一本の比較の分母の指数が $m$ に比例し、持ち上げが $m$ 本。(b) は、$N$ での損が持ち上げの本数 $m$ に比例し、$\log N$ も $m$ に比例する。
+\item \textbf{許される誤差は、$fa(\log b)^5 = f\,x\,b\,(\log b)^5$。}$a = xb$ は、長い行の長さである。だから、$m^2\,b$ は、$a = x\,b$ の、$\log b$ の冪倍までしか取れない：$m^2 \lesssim x$。
 \item \textbf{一方、結論は、$m$ が大きいほど強い。}主不等式は $\mathrm{rem} \le fa(\log b)^5/m$。$\mathrm{rem}$ は、$f$ に比例する個数の素点についての和なので、一素点あたりの、素数の和のずれは、$a(\log b)^5/m$ の定数倍以下。素数の和の主項は $a$ の大きさなので、相対的な誤差は $(\log b)^5/m$。
-\item \textbf{合わせると、}$m \approx \sqrt{x}$ が、取れる最大で、相対的な誤差は $x^{-1/2}(\log b)^5$ になる。「$x$ までの素数の和の誤差が、$\sqrt{x}$ の程度」という、リーマン予想の強さの評価が、ここで、$m^2 \lesssim x$ という形で現れている（この読みは、主張の形からの解釈で、主不等式からリーマン予想までの文書の議論と、照らし合わせてはいない）。
+\item \textbf{合わせると、}$m \approx \sqrt{x}$ が、取れる最大で、相対的な誤差は $x^{-1/2}(\log b)^5$ になる。「$x$ までの素数の和の誤差が、$\sqrt{x}$ の程度」という、リーマン予想の強さの評価に当たる（この読みは、主張の形からの解釈で、主不等式からリーマン予想までの文書の議論と、照らし合わせてはいない）。
+\item \textbf{まだ分からないこと。}なぜ、費用が $m$ に比例するのか：(a) で、分解の片方の階数が $3m$ の程度になる理由、(b) で、$N$ を $b^{22m}$ の大きさに取る理由（主不等式の注釈は、「$m$ 本の持ち上げの超過 $a\log(\bar\kappa M\,\mathrm{rd}_E/2\pi)$ を、$a\log N$ で打ち消す」と言う。定理 A(a) の大きさの側の話である）。この二つが、$m^2 \lesssim x$ の、本当の理由のはずである。
 \end{itemize}
 \end{interpretation}
 
@@ -309,7 +337,8 @@ $x^{99} + x^{202}b^2 \le 2x_1^2b^2$ & $x_1 \ge x^{101}$ \\
 \item \textbf{(S1)}（$C$ は $\lambda$ に比べて小さい）：(i) の三つで、$f$ の評価の中の定数 $e^{C}$ を、$\log b$ の冪で払うのに使う。
 \item \textbf{(S3)}（$x^{10^6} \le x_1$）：使うのは $x_1 \ge x^{101}$ の一か所（補助の形式の大きさ $x^{202}b^2 \le x_1^2b^2$）。$10^6$ は、この証明には要らない。
 \item \textbf{(S4)}（$x_1^{10^6} \le b$）：使うのは $b \ge 9x_1^2$、$b \ge x^6x_1$ の程度。(S3) と合わせて、$b \ge x^{93}$ も出る。$10^6$ は、この証明には要らない。
-\item \textbf{(S2)}（$(\log b)^{100} \le x$）と \textbf{(S5)}（$(\log x_1)^6 \le \log b$）：この証明の十二の不等式には、使わないように見える。
+\item \textbf{(S2)}（$(\log b)^{100} \le x$）：この証明の十二の不等式には、使わないように見える。入力の側では、上の (c) の丸め（$12\log(2b) \lesssim m$。$m \ge \sqrt{x} \ge (\log b)^{50}$）で使っている。
+\item \textbf{(S5)}（$(\log x_1)^6 \le \log b$）：この証明の十二の不等式には、使わないように見える。
 \item \textbf{入力の側で使われていること}（証明の注釈から読んだ一つだけ）：指数の和 $\sum_p\mathrm{err}_p\log p \le u$ は、注釈によると、$4T$ 倍の調和級数（$T = 4fa(\log b)^2\log x_1$、和は $x_1$ まで）で抑える。だから、$16(\log x_1)(1 + \log x_1) \lesssim \log b$ が要る。(S5) が、ここで使われているらしい。もし $u$ に丸めず、$fa(\log b)^2(\log x_1)^2$ の定数倍のまま渡せば、最後の比べ（余裕は $(\log b)^2$）で、$\log x_1 \lesssim \log b$ だけで足り、(S5) は要らなくなる見込み。
 \item $10^6$、$100$、$10^{12}$ が、ほかの入力（定理 A、C の中）で、どこまで要るかは、調べていない。
 \end{itemize}
@@ -317,7 +346,8 @@ $x^{99} + x^{202}b^2 \le 2x_1^2b^2$ & $x_1 \ge x^{101}$ \\
 
 \begin{interpretation}[書いていて分かったこと（この章）]\label{int:MI-notes2}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{釣り合いは、三つだけ。}$m^2$ と $x$（二か所）、$r$ と $k$。ほかは、大きな余裕がある。データの選び方で、本当に効いているのは、$m \approx \sqrt{x}$ と、$r \approx k$（つまり $m \ll r$）である。
+\item \textbf{見かけの釣り合いは三つ、確かめた本当の釣り合いは二つ。}主不等式の証明の中で、冪がちょうど釣り合う不等式は三つあるが、出どころを読むと、一つは丸めの作りもの、一つは予算の割り振りだった。本当に $f\,m^2\,b$ の大きさなのは、比較作用素の分母と、レベルの素数 $N$ での指数（後者は、主不等式の証明の中には見えず、入力の側の丸めの中に隠れている）。
+\item \textbf{丸めた数を見て、釣り合いを論じるのは危ない。}丸めた上界 $\tfrac{fm}{k}b$ は、予算に合うように $m$ を掛けた形になっていて、そこから「$m^2 \lesssim x$ が要る」と読むと、間違う。丸める前の式まで戻って、初めて分かる。
 \item \textbf{丸めた形で、いちばん大きい誤差は、指数の項 $4I = 40\log(1 + 2b^2)\,u$}（$\approx 80L$）。下界と上界の側の $8L$ より大きい。ただし、どちらも丸めた後の数なので、本当の大きさの順は、分からない。
 \item \textbf{自動の比べは、便利だが、理由を隠す。}Lean の証明は、「大きさを比べれば分かる」としか言わない。上の (i) のような、ちょうどの釣り合いと、(iii) のような、大きな余裕が、同じ一行で書かれている。丸めを外して、(i) の種類の不等式だけを、名前の付いた仮定として主張に出せば、データの選び方の理由が、主張から読める。
 \end{itemize}
