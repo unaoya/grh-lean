@@ -1037,3 +1037,49 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 **二つの側を揃える案（候補 104 の具体形）**：大きさの側に `Kernel.conjGrowth k σ c := {Φ | ∀ g h ξ, √weylNormSq(σ ∘ k.jetMap (k.ω (g,h) Φ) ξ) ≤ c·√weylNormSq(σ ∘ ξ)}` を置き、和（c + c'）・スカラー倍の補題と、「真空の平行移動一つは、jetSizeBound(1, …) で入る」を置く。部品 2 は `translateDatum t j ∈ (liftKernel 1 j).conjGrowth σ (exp(x^50 + rowSizeSum j/2))` になり、`raises` と並ぶ。`IsVacuumCombination` は要らなくなる見込み。
 
 **後に回すもの**：名前（NullFrames、deductionTerm、charge、partner、raises、standardData、predictedDivisibility、`New.Rows` という名前空間、`lowColumnCount` は高さ 2 以上も入る）。主定理を、一般の素点の集合と相手の関数で述べること。
+
+## 2026-12-02 の追記：候補 108（単因子の定理のフォルダの整理。まだ依頼していない。人が読んでから決める）
+
+`New/ElementaryDivisors`（11 ファイル、約 9,400 行）を、三本の調査で読んだ（定義と主定理／数え上げの側／平均化の側。snap-20261202-3）。New の中で使っているのは `Lattice/Colength` だけ。使うのは `UpperBound/Divisibility/ExceptionalPrimes` の 2 ファイルだけで、定理として使うのは `elementary_divisors` 一つ。
+
+**主定理を、人の言葉で**
+- 入力：局所環 W（剰余体は有限、元の数 q = P^N）、付値整域 O（標数 0、p は単元でない）、環準同型 ι_s : W → O（s ∈ ℤ/N）で ι_{s+1} ≡ ι_s^P (mod p)、偶奇が交互、w² = p。g ∈ GL_k(W) を、s が偶なら ι_s(g)、奇なら ι_s(g^{-T}) で読み、表現 ⊗_s Sym^n（係数ベクトルの上）を作る。
+- 作用素 A：有限集合 X の上の、⊗_s Sym^n ⊗ H 値の関数の空間の上で、(AF)(x) = Σ_{b ∈ GL_k(W)/P_{r,k−r}} [ρ(g_{x,b})·diag(p^{depth})·ρ(h_b)]ᵀ ⊗ (単数の行列) F(origin(x,b))。ヘッケ作用素 T_r を p^{n·#偶} 倍して整にしたものの、座標表示。
+- 主張：0 < r、2r ≤ k、0 < θ ≤ 1、n⁴ ≤ q、(Nk log q/θ)⁵P^{3r} ≤ n なら、すべての m で、A の像 + p^m は、余長の指数 ≤ (3c_div + θm)·(次元) で全体。c_div = N n (P^{-2r} + r²/(kP))。単因子 e_i で言えば Σ_i min(v_p(e_i), m) ≤ (3c_div + θm)·D：ほとんどの単因子は、p 進の付値が小さい。
+- そのまま当たる既知の定理は、分かっていない（調査側の見立て：整に正規化したヘッケ作用素の単因子（ホッジ多角形）の、上からの評価。主定理のファイルには、文献の節が無い）。
+
+**証明の組み立て**
+1. 随伴な対角の対 b·b' = p^{Nc₀}（c₀ = k² log_p q。多項係数の p 進の付値から）。A = Add ∘ Res と分け、diag(p^{depth}) = diag(w^{depth})² を両端に半分ずつ（「中間の格子」）。
+2. 両端：Res の Smith 形。割り切れない単因子の数 ≤ 「深い平行移動しか持たない形式」の次元。その和 ≤ c_div·(単項式の数)（`DeepForms`：冪単部分群の平行移動で、多くの点で高い位数で消える ⇒ 重さつきの次数が大きい。重複度つきの組合せ的零点定理）。→ c_div の 1 個分。
+3. 中間：ほぼ逆写像を作る。Add·Inv ≡ p^{2Nc₀} (mod w^c)。→ 2Nc₀ ≤ 2c_div（粗い評価）。
+4. 追加の生成元の数 ≤ θ·(次元)：平均化（`defectAverage_spec`）で、値が「欠損の大きい項は w^c で割れる」という条件に入るようにする。その条件を剰余体で見た空間の次元は小さい（`DefectCount`：[GL:P]·dim ≤ (1+θ)·(単項式の数)）。→ θm。
+- 数え上げの側：「根の補題」（SL₂ の平行移動の中で、w 進の位数＋重さが最小の項の指数は、欠損 ≤ 0 = ピエリの不等式。補助の一変数多項式の、零点の重複度と次数の比較）→ 欠損が有界な形式を、フロベニウスで増幅して詰め、先頭項で数える → 交互（interlacing）の錐の格子点 → 体積。体積の公式 ∏(q^{l+1}−1)/(q−1)·vol(錐 ∩ 層) = vol(層)（完全旗の数が出る）。
+- 平均化の側：`InvariantAverage` は、全部が一般論（局所環の上の GL_k のレビ部分群と、付値整域への環準同型だけ）。中身は、群の上の平均ではなく、「余単位の p^{k²f} 倍から、重さの大きい部分の寄与を引いた、共役で不変な一次形式」＝ 打ち切ったテンソル空間のトレース。シューア代数が群の元で張られること（Green、Benson–Doty）、apolar（反変）形式による同一視、重さによる打ち切り（Donkin）。p 冪倍が要るのは、多項係数で割るため。
+
+**一般論として切り出せるもの**（Lib には移さない。New の中の、主題のファイルへ）
+- 付値環の上の行列（直和因子を法とする Smith 形、中山、余長の積）：`Edges` 101〜173 行、`ElementaryDivisorTheorem` 68〜271 行。
+- ℝ で添字づけた乗法的フィルター、w 進のフィルター、重さつきのガウスのフィルター（`RootLemma` 88〜195 行。4 ファイルが使う基礎）。
+- 重複度つきの根の数え上げ（`stepanov_count`。差が単元の q 点で重複度 E ⇒ 次数 ≥ Eq）。
+- `PieriCone` の全体（ℝ の幾何だけ。import は Lib.Base のみ）。層の体積、単項式の数。
+- `InvariantAverage` の全体。そのうち、多項係数の付値と apolar の重さ、局所環の上のザリスキ稠密性は、それぞれ単独に。
+- 旗の数（`index_borel_le`）、一次形式のテンソル積（`AveragingMap` 76〜239 行）、行列式や線形代数の小さい補題。
+
+**簡略化の候補**（確度が高いと報告されたもの。ビルドでは試していない）
+- `ops : Option EdgeFactorizationOps` の一式（6 つの補題の引数、`ofValuationSubring`、`split`、`depthScalingAdjustment`。約 60 行）：結論はどれも存在の主張で、ops は主張に現れず、どちらの枝でも同じ命題が出る。消せる。
+- `elementary_divisors_length` は未使用。`IsEdgeCondition.pow_smul_mem` は読まれていない欄。`originFunctions` の ⊇ の向きは使われていない（`mulVec_mulVec_eq_self_of_mem_originFunctions` が消える）。
+- 「最小のものを取る」細工：`packingKey`・`firstPackingTerm`（`DefectCount` 302〜344 行）、`blockExponentKey`・`firstExceptionalExponent`（`AveragingMap` 196〜228 行）。どちらも、空でない集合の任意の元で足りる。合わせて約 110 行。
+- 存在を機械的にばらした証人の定義：`edgeRightIndex` ほか 5 つ、`smithSupplementGenerators`、`edgePairingColengthExponent`、`minimumDefectMonomialHeight`、`deepFormMaxWeight`、`sourceMonomials`、`defectSlabDegrees`、`defectShiftInteger`。docstring が、昔の存在定理の文のまま残っている所がある。
+- 定義の本体を証明の中で書き直して `change` で合わせている所：`defectConeShift_spec`、`defectSlabDegrees_spec`、`nonzeroColumnPolynomial_spec`、`permStepDetFactor_spec`、`edgeConditionData_spec`。
+- 同じ式の繰り返し：深い変数の指数・費用（`DeepForms` で 9 か所）、利得 `20⁻¹` の直書き、T の説明文（`DefectCount` の 5 つ以上の docstring）。
+- `IsEdgePairing` の b' と積の条件は、`AveragingMap` では使われていない（反変であることだけで足りる）。`exists_basis_det_dvd` は、大きさの仮定のうち 0 < r と 2r ≤ k しか使わない。
+- `divisorConstant` は、構造体 T を取るが、使うのは P だけ。
+- 古いモジュール名（`New.UpperBound.ElementaryDivisors.…`）が、`TwistingData`、`Edges`、`PieriCone`、`DeepForms`、`InvariantAverage` の説明に残っている。主定理のファイルと `FrobeniusFactors` には、文献の節が無い。
+- 上界の 3c_div は、2Nc₀ ≤ 2c_div という粗い評価から。c_div + 2Nc₀ + θm と書くほうが、出どころが読める。c_div 自体も、証明が実際に与えるのは N n (P^{-2r}/2 + r/(kP))（主張が変わるので、記録だけ）。
+
+**置き場所**
+- `HeckeEdges.lean`：前半（格子、ヘッケ作用素を剰余類の和に書く）は、保型形式とヘッケ作用素の一般論 → AutomorphicForm。後半（対称冪のテンソル積と、ひねった表現をつなぐ補題）は、使う側（例外の素数の橋渡し）のそば。単因子のフォルダから要るのは、定義 10 個ほど。循環はしない。
+- 1,000 行を超える 4 ファイルは、どれも一方向の依存で切れる（報告に切れ目の行番号あり）。
+
+**出口を細くする**：主定理を、`f`・`Y`・`J` を外して、作用素 A そのものについて述べる（全射に沿って運ぶのは、余長の一般の補題に）。`ops` を消す。使う側に見せる定義を減らす。
+
+**名前**（後に回す。普通の数学の言葉の案が出ている）：letter → ひねりの添字。`letterRep` → ⊗_s Sym^n（ひねった行列の）。depth → 余指標 λ_r に対する重さ（冪単根基で動く変数の次数）。defect → ピエリの不等式からのずれ。edge → 隣接する格子の組（ヘッケ対応の一本）。`IsEdgePairing` → 反変な対角の対。`IsAverage`・`invariantAverage` → 打ち切ったトレースの形式。`stepanov_count` → 重複度つきの根の数え上げ。`degreeSlab` → 単体の層。`pieriCone` → 交互の錐。`FrobeniusCycle` → 環準同型の族で、隣が mod p で P 乗の関係（偶奇と √p は、ユニタリ群の都合なので、分けられるかもしれない）。
