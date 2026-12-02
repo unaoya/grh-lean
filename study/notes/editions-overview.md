@@ -69,3 +69,9 @@
 2. **C が Spanning（filling 側）の道具に入る道は、grh でも「目標の形式の空間 ≠ 0」（`Data.finrank_targetForms_ne_zero`）を通る**。compact の `finrank_rows_ne_zero` と同じ形。二つの独立した書き直しが同じ形なので、これはカスプ形式の存在をポアンカレ級数から示す、本当に重い段かもしれない（推測。`refactor-ideas.md` の案 2 に注記した）。
 3. **枝の対応**（`editions-branch-map.md`。同じ名前の宣言での照合）：compact の C ↔ grh の C、compact の A＋B（中身は A）↔ grh の合成持ち上げの評価 `exists_err_gaugeLe_compositeLift`（UpperBound）、compact の filling ↔ grh の B `enough_forms` と Filling の評価の枝（振幅の和、項の大きさ、リンクの分割、二次モーメント）、compact のシーソー ↔ grh のシーソー恒等式と `exists_poincareAt_eq_poincareMap_comp`、ベッセルの系 ↔ ベッセルの系。compact の交換恒等式は grh では C の中。名前が重ならない枝も多い（grh の Appendix の離散系列、Derivatives の正規形など）。
 4. **概念の木を grh で作る場合の規模**：New の定義 2,138（compact 1,039）。compact の分類を名前で移せるのは 406 で、新たに読む定義は 1,732。compact で 1,044 を読んだエージェントの費用の約 1.7 倍。
+
+## 訂正（2026-12-03。短い版との比べの調査 `findings-compact-*.md` による）
+
+- 「追加の確認」の 2（目標の形式の空間 ≠ 0 は、二つの版が同じ形なので、本当に重い段かもしれない）：いまの整理した版（`grh-snapshot`）では、二つのレベルの素数での射影の跡で、解析を使わずに示している。重い段ではなかった。
+- 「見立て」の「二つは独立した書き直しなので、両方に同じ形で現れる中間の主張は、議論の本質である見込みが高い」：二つの版は、共通の原型（Alpöge の証明）から分かれた書き直しで、名前の半分ほどと、定数までが一致する所がある。一致は、同じ原型を写した結果と読むべきで、この見方は取り下げる。
+- 指紋の比べの「Cohomology と PadicComparison は別の形式化」：grh の側の名前の頭に `New.Variety.` が付いていたための見かけ。外すと、compact の名前の 7〜8 割が grh にもある。
