@@ -1308,6 +1308,23 @@ code-quality.md の 7.3.1（仮定の数から、結論の数を出す）の適�
 - 主不等式の側で、ε と余次元の損が、補助の形式で補える範囲（いまの 4/b²、n ≥ d/2）に収まることを、b の大きさの条件から示す。`star_inequality` の主張は不変、証明は直してよい。
 - 同じ写像の二つの正規化（定理 A の `projectedPoincare` と、定理 B の `goodPoincare`。定数倍が違う）を、一つにできるかを報告。
 
+### 候補 123 への追加 2：主不等式のフォルダ New/MainInequality を作る（2026-12-02。人が決めた）
+
+定理 B が線形代数の一般の定理になるなら、「張ること」を独立のまとまりにしておく理由が無い。主不等式を導く所を、線形代数の補題、当てはめ、最後の不等式、の三つに分けて、一つのフォルダにする。
+```
+New/MainInequality/
+  MainInequality.lean      出口：star_inequality（いまの New/MainInequality.lean）
+  LinearAlgebra/           D を取らない線形代数：少ない平行移動で張る（いまの Spanning/Abstract/FewTranslates と、
+                           定理 B の D なしの形）。ほかに、主不等式だけが使う線形代数の補題があれば、ここへ
+  Application/             D への当てはめ：定理 B の当てはめ（いまの Spanning/EnoughForms・SecondMoment/SpanningTheorem の D の部分）。
+                           今後、ほかのまとまりの当てはめも、ここへ上げていく
+```
+- `New/Spanning` は無くなる（主項・局所密度・二次モーメントの組み立ては、候補 123 のとおり PoincareMap へ。残りは上の二つへ）。
+- 依存は LinearAlgebra < Application < MainInequality.lean。LinearAlgebra は、New のほかのフォルダを読まない（Lib と、`IsNearIsometry`・ヒルベルト・シュミットのノルムの定義だけ。その定義が PoincareMap の `Abstract` にあるので、定義の置き場所を報告）。
+- `TwistedLattice.covolumeLe_of_normSqAt_le`（アダマールの評価。使い手は主不等式だけ）は、主張が格子についてのものなので、`New/Lattice` に残してよい。移すほうがよいと見るなら報告。
+- ポアンカレ写像の D への当てはめ（107 宣言）は、上界が写像の定義を使う間は、ここへは上げられない。いまは候補 123 の段 2 のとおり（PoincareMap の上、上界の下の小さなフォルダ）。上界から D が外れたら、Application へ移す。
+- `Criterion.lean`、`OneSidedBound.lean`、`Main.lean`（主不等式からリーマン予想まで）は、今回は触らない。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
