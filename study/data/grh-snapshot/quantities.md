@@ -29,12 +29,13 @@ flowchart TD
   subgraph g0["下界の側（C へ）"]
     n0["log_norm_map_norm_sq_normalizedPairLift_sub_eq"]
     n7["integral_forms_long_of_targetIndexNorm_le"]
-    n22["norm_padic_normalizedChainVolumeReciprocal_le"]
-    n23["norm_padic_normalizedHeckeValueReciprocal_le"]
-    n24["norm_padic_normalizedLiftVolumeReciprocal_le"]
-    n25["norm_padic_normalizedMainPairReciprocal_le"]
-    n26["norm_padic_untwistedNormMultiplier_mul_norm_sq_le_one"]
-    n33["sum_localPrimeSumTotal_mul_log_le"]
+    n20["norm_map_normalizedLiftVolumeReciprocal_one_le"]
+    n23["norm_padic_normalizedChainVolumeReciprocal_le"]
+    n24["norm_padic_normalizedHeckeValueReciprocal_le"]
+    n25["norm_padic_normalizedLiftVolumeReciprocal_le"]
+    n26["norm_padic_normalizedMainPairReciprocal_le"]
+    n27["norm_padic_untwistedNormMultiplier_mul_norm_sq_le_one"]
+    n34["sum_localPrimeSumTotal_mul_log_le"]
   end
   subgraph g1["上界の側（A(a) へ）"]
     n1["card_aPlaces_mul_excess_le"]
@@ -42,17 +43,17 @@ flowchart TD
     n11["jetSize_sub_mainPrimeSum_le"]
     n16["mainAmount_sub_add_two_mul_sum_gain"]
     n17["mul_jetSize_sub_mainPrimeSum_sub_le"]
-    n31["span_setOf_normSqAt_projectedPoincare_le_eq_top"]
-    n34["sum_range_jetSize_add_eq"]
-    n36["two_mul_sum_gain_mul_log"]
-    n37["weylNormSq_compositeLift_le"]
-    n38["weylNormSq_restrictedChain_le"]
+    n32["span_setOf_normSqAt_projectedPoincare_le_eq_top"]
+    n35["sum_range_jetSize_add_eq"]
+    n37["two_mul_sum_gain_mul_log"]
+    n38["weylNormSq_compositeLift_le"]
+    n39["weylNormSq_restrictedChain_le"]
   end
   subgraph g2["主不等式の後（GRH へ）"]
     n2["card_aPlaces_mul_mainPrimeSum"]
-    n27["primeRemainder_le"]
-    n32["sum_aPlaces_primeSum"]
-    n35["totalRemainder_eq"]
+    n28["primeRemainder_le"]
+    n33["sum_aPlaces_primeSum"]
+    n36["totalRemainder_eq"]
   end
   subgraph g3["式についての初等的な評価"]
     n4["directionAmount_mem_Icc"]
@@ -62,9 +63,9 @@ flowchart TD
     n13["jetSize_zero"]
     n14["le_mainAmount"]
     n15["mainAmount_nonneg"]
-    n28["primeSum_eq_sum_localPrimeSum"]
-    n29["primeSum_le"]
-    n30["primeSum_mem_Icc"]
+    n29["primeSum_eq_sum_localPrimeSum"]
+    n30["primeSum_le"]
+    n31["primeSum_mem_Icc"]
   end
   subgraph g4["注記なし"]
     n5["iSup_weylNormSq_compositeLift_le"]
@@ -72,58 +73,59 @@ flowchart TD
     n10["jetSize_rowMainLength_zero_le"]
     n18["normSqAt_projectedPoincare_le"]
     n19["normSqAt_projectedPoincare_le_of_iSup_le"]
-    n20["norm_map_normalizedMainPairReciprocal_one_le"]
-    n21["norm_map_untwistedNormMultiplier_le"]
-    n40["chainReciprocalExponent_add_sum_le"]
-    n41["exists_common_log_norm_term"]
+    n21["norm_map_normalizedMainPairReciprocal_one_le"]
+    n22["norm_map_untwistedNormMultiplier_le"]
+    n41["chainReciprocalExponent_add_sum_le"]
+    n42["exists_common_log_norm_term"]
   end
   subgraph g5["主不等式"]
-    n39["star_inequality"]
+    n40["star_inequality"]
   end
-  n0 --> n41
+  n0 --> n42
   n1 --> n17
   n3 --> n1
   n3 --> n16
   n4 --> n12
-  n5 --> n37
-  n6 --> n38
+  n5 --> n38
+  n6 --> n39
   n7 --> n20
-  n7 --> n22
-  n7 --> n24
+  n7 --> n21
+  n7 --> n23
   n7 --> n25
-  n7 --> n40
+  n7 --> n26
+  n7 --> n41
   n10 --> n8
   n10 --> n9
   n12 --> n9
-  n12 --> n30
+  n12 --> n31
   n14 --> n4
   n15 --> n14
-  n16 --> n36
+  n16 --> n37
   n17 --> n11
-  n18 --> n37
+  n18 --> n38
   n19 --> n18
-  n20 --> n21
-  n21 --> n0
-  n21 --> n8
-  n24 --> n23
-  n27 --> n35
-  n27 --> n39
-  n30 --> n29
-  n31 --> n18
-  n33 --> n28
-  n34 --> n13
-  n35 --> n2
-  n35 --> n32
-  n36 --> n28
-  n37 --> n38
-  n38 --> n10
-  n38 --> n16
-  n38 --> n34
-  n39 --> n1
-  n39 --> n7
-  n39 --> n15
-  n39 --> n31
-  n40 --> n33
+  n21 --> n22
+  n22 --> n0
+  n22 --> n8
+  n25 --> n24
+  n28 --> n36
+  n28 --> n40
+  n31 --> n30
+  n32 --> n18
+  n34 --> n29
+  n35 --> n13
+  n36 --> n2
+  n36 --> n33
+  n37 --> n29
+  n38 --> n39
+  n39 --> n10
+  n39 --> n16
+  n39 --> n35
+  n40 --> n1
+  n40 --> n7
+  n40 --> n15
+  n40 --> n32
+  n41 --> n34
 ```
 
 図：矢印 A → B は「A の証明が、B を（間の宣言を通して）使う」。量が主張に現れる宣言と、注記のある宣言だけを節点にした。推移的な辺は省いた。
@@ -250,11 +252,12 @@ flowchart TD
 | 宣言 | 場所 | 組 | 主張（式） | 役割 | 直接使う宣言 |
 |---|---:|---:|---:|---:|---:|
 | `primeRemainder_le` | OneSidedBound:31 | 主不等式の後（GRH へ） | R_{q₀}(x) ≤ φ(q₀)·(log b)^6/m + ∣R_{q₀}(x₁)∣ + log b·∣R₁(x₁)∣ | 主不等式と rem の式から出る、素数の和の誤差の片側評価。ここから GRH へ（文書「主不等式からリーマン予想まで」）。主張に五つの量は現れないが、rem の出口 | `eventually_primeRemainder_natCast_le` |
-| `norm_padic_untwistedNormMultiplier_mul_norm_sq_le_one` | LowerBound.HeckeValues.UntwistedPairNorm:175 | 下界の側（C へ） | 主な組について、‖φ₁‖² の高さ ≤ budget − Σ_τ s_∞(w(τ)) | ② を高さの評価にする。main の大きさの部分がここで出る | （無い） |
-| `norm_padic_normalizedMainPairReciprocal_le` | LowerBound.HeckeValues.MainPairReciprocal:120 | 下界の側（C へ） | 主な組の L 値の比の逆数の族の高さ ≤ 6·budget − dir | ② と ④ を合わせて、dir（短い行の「大きさ − 整除性」）を一つの組について出す | `integral_forms_long_of_targetIndexNorm_le` |
-| `norm_padic_normalizedHeckeValueReciprocal_le` | LowerBound.HeckeValues.HeckeValueFactors:206 | 下界の側（C へ） | L 値の積の比の逆数の族の高さ ≤ 10·m·x₁ + k·(6·budget − dir) | dir が k 倍になる | `norm_padic_normalizedLiftVolumeReciprocal_le` |
-| `norm_padic_normalizedLiftVolumeReciprocal_le` | LowerBound.SingleLiftVolumeReciprocal:123 | 下界の側（C へ） | 良いひねりの族があって、Z_j(1)/Z_j(ϑ_ι^j) の高さ ≤ d·( f·a·(log b)^4/m − k·dir ) | 良いひねりの族に当てはめた形 | `integral_forms_long_of_targetIndexNorm_le` |
-| `norm_padic_normalizedChainVolumeReciprocal_le` | LowerBound.ChainVolumeReciprocal:112 | 下界の側（C へ） | （上を仮定して）鎖の体積の比 Z(1)/Z(ϑ_ι) の高さ ≤ d·( b + f·a·(log b)^4 − main ) | m 本分を足して、m·k·dir = main になる | `integral_forms_long_of_targetIndexNorm_le` |
+| `norm_padic_untwistedNormMultiplier_mul_norm_sq_le_one` | LowerBound.HeckeValues.UntwistedPairNorm:175 | 下界の側（C へ） | 主な組について、μ·‖φ₁‖² は、すべての ι で整（μ = 整な代数的部分/‖φ₁‖²） | ひねらない持ち上げのノルムの分母を払う数 μ。無限素点の評価（x^33 + 8f − Σ_τ s_∞(w(τ))）は norm_map_untwistedNormMultiplier_le。main の大きさの部分がここで出る | （無い） |
+| `norm_padic_normalizedMainPairReciprocal_le` | LowerBound.HeckeValues.MainPairReciprocal:120 | 下界の側（C へ） | 主な組の正規化した逆数 G について、一つの ι とひねりで ∣ι G(ϑ)∣_p ≤ exp(β′ + 2ρ + 2·fin_p·log p) | ④ の側（割り切れ方）。fin_p = Σ_τ s_p(w(τ),τ)。無限素点の側（②）は norm_map_normalizedMainPairReciprocal_one_le | `integral_forms_long_of_targetIndexNorm_le` |
+| `norm_padic_normalizedHeckeValueReciprocal_le` | LowerBound.HeckeValues.HeckeValueFactors:206 | 下界の側（C へ） | L 値の積の逆数に当たる数 H_j について、一つの ι とひねりでの評価 | 主な組の G と、分岐した組の比の逆数を掛けたもの | `norm_padic_normalizedLiftVolumeReciprocal_le` |
+| `norm_padic_normalizedLiftVolumeReciprocal_le` | LowerBound.SingleLiftVolumeReciprocal:123 | 下界の側（C へ） | 持ち上げ一本の正規化した逆体積 F_j について、∣ι F_j(ϑ)∣_p ≤ exp(d(rβ + k·a′ + 10mρ)) | 射影の分母 β、主な組 a′、分岐した組 ρ。素数について足して丸めると d(E_lift − k·dir) の有限素点の側 | `integral_forms_long_of_targetIndexNorm_le` |
+| `norm_map_normalizedLiftVolumeReciprocal_one_le` | LowerBound.SingleLiftVolumeReciprocal:107 | 下界の側（C へ） | ∣σ F_j(1)∣ ≤ exp(d(3fmb·log²b + k·α)) | 持ち上げ一本の、無限素点の側。比較作用素の行列式の大きさと、主な組の分 | `integral_forms_long_of_targetIndexNorm_le` |
+| `norm_padic_normalizedChainVolumeReciprocal_le` | LowerBound.ChainVolumeReciprocal:112 | 下界の側（C へ） | 鎖の正規化した逆体積 F について、∣ι F(ψ)∣_p ≤ exp(d·C(m,2)·tρ + m·a) | m 本分を掛けたもの。F(ψ)Z(ψ) = F(1)Z(1)。定理 C の中で、素数について足して、m·k·dir = main になる | `integral_forms_long_of_targetIndexNorm_le` |
 
 注記の無い宣言：`iSup_weylNormSq_compositeLift_le`、`iSup_weylNormSq_restrictedChain_le`、`jetSize_rowMainLength_zero_le`、`normSqAt_projectedPoincare_le`、`normSqAt_projectedPoincare_le_of_iSup_le`、`norm_map_normalizedMainPairReciprocal_one_le`、`norm_map_untwistedNormMultiplier_le`、`_private.New.LowerBound.TheoremC.0.New.Data.chainReciprocalExponent_add_sum_le`、`_private.New.ThetaLift.PairLifts.PairLiftConjugateNorm.0.New.Data.CriticalPair.exists_common_log_norm_term`
 
