@@ -1519,6 +1519,19 @@ New/MainInequality/
 
 その後の予定（知らせ。まだ頼まない）：上界・下界から D が外れたら、手つかずの三つ（`Setting`、`NumberTheory`、`YoungDiagram`）を調べて、`Data` と数の条件を、どこに何を残すかを決める。
 
+### 二つの案への返事（2026-12-02。印 snap-20261202-11 の LATTICE_LAYOUT_D.md、ELEMDIV_LAYOUT_E.md。行き先は人が前に決めたとおりなので、進めてよい、と返した。フォルダの名前だけ、人の返事待ち）
+
+**D（候補 125-0）。**
+- ファイルごとの行き先の表は承認（人が前に決めた行き先と同じ）。`Heights` の中の分け方（`TwistedLattice/{Basic, Index, Covolume}`、`PrimePadicIso`、`Basic`、`ModulusPowers`、`ProductFormula`、`Colength`）も、それでよい。ただし、候補 131 で `HeightLe`・`IndexAtLe`・`SignedIndexAtLe`・`integralVectors` は無くなる見込みなので、`Basic`（高さの計算）・`ModulusPowers`・`Index` を丁寧に整える手間は省いてよい。
+- 集める宣言：`Selmer.sum_padicValNat_mul_log_le` → `Heights/ProductFormula` は承認（名前空間 `Selmer` は外す）。private の `sum_mul_log_le_of_weighted_add`、`sum_half_pow_mul_log_le` は、そのまま。`heightLe_*` の系は動かさない（131 の段 1 で無くなる）。
+- 第一層の名前：当面 `New/Heights` のまま進めてよい。131 の段 1 の後は「高さ」の述語が無くなるので、名前は、その時に人が決める（中身は、素点ごとの大きさ・ひねった格子・共体積・積公式）。
+- `PrimePadicIso` と `PadicPlace` の二つの型：いまは統合しない。同じ合成を二通りに持っていることは、後の問いとして記録。
+- 名前空間 `Filling`・`Seesaw`・`FrobeniusCycle` の付け替えは、後で。
+
+**E（候補 126-2）。**
+- 承認：`ParahoricCosets`・`RootSubgroups`・`FlagCount`・`HeckeEdges` を `New/ElementaryDivisors/General/` に。宣言名と署名は維持。D は三つを先に移してよい。`HeckeEdges` は候補 127 の受け渡しで。
+- 一般の代数 140 宣言の残りの行き先は、124-2 の後の追記を待つ。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
