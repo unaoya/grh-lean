@@ -2783,15 +2783,16 @@ $S$ を、条件を満たす充填データ、$\rho$ を、$\bar{\mathsf G}$ の
 \[
   \mathrm{Re}\bigl((1 - g_i)\text{ の、単位元での係数}\bigr) \;\le\; \tfrac12\,b^{-8}
 \]
-となるものとし、$e_0 = g_0 \otimes g_1 \in \mathbb{C}[\bar{\mathsf G}]$ とする。このとき、$\rho(e_0)\circ P$ は、誤差 $5\,b^{-4}$ でほぼ等長である。
+となるものとし、$e_0 = g_0 \otimes g_1 \in \mathbb{C}[\bar{\mathsf G}]$ とする。このとき、$\rho(e_0)\circ P$ は、誤差 $b^{-6} + 4\,b^{-4}$ でほぼ等長である（\lean{BesselSeriesData.nearIsometryError}）。
 \end{theorem}
 
 \begin{theorem}[二次モーメント]\label{thm:PM-moment}
 \leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le}}{New/PoincareMap/SecondMoment.lean:203}
 $S$、$\rho$、$P$ を、定理~\ref{thm:PM-isometry} のとおりとする（$g_i$ は要らない）。このとき
 \[
-  \sum_{s \in \bar{\mathsf G}}\bigl\|P^*\rho(s)P\bigr\|_{\mathrm{HS}}^2 \;\le\; \Bigl(1 + \frac{6}{b^4}\Bigr)\,\mathcal{D}_{\mathrm{main}} .
+  \sum_{s \in \bar{\mathsf G}}\bigl\|P^*\rho(s)P\bigr\|_{\mathrm{HS}}^2 \;\le\; \frac{1 + 4\,b^{-4}}{1 - b^{-4}}\,\mathcal{D}_{\mathrm{main}}
 \]
+（因子は \lean{BesselSeriesData.secondMomentFactor}）。
 \end{theorem}
 
 \begin{interpretation}[何を言っているか、どう使うか]\label{int:PM-exits}
@@ -2800,7 +2801,7 @@ $S$、$\rho$、$P$ を、定理~\ref{thm:PM-isometry} のとおりとする（$g
 \item \textbf{ほぼ等長}は、$s = 1$ の区画の話である：$P^*P$ が、ほぼ恒等写像（$\|P^*P - 1\|_{\mathrm{HS}}^2$ が小さい）。それに、射影 $e_0$ が、あまり削らないこと（$g_i$ の条件）を合わせる。
 \item \textbf{二次モーメント}は、すべての $s$ の区画の話である：$\sum_s\|P^*\rho(s)P\|^2$ は、平行移動した像が、どれだけ重なるかを測る。$\mathcal{D}_{\mathrm{main}} = D_X^2/(\deg\cdot\mathrm{mass})$ が、重なりが最小の場合の値に当たる（像が、偏らずに広がっている）。
 \item \textbf{使い方}（主不等式の組み立ての部）。この二つが、「少ない平行移動で張る」という線形代数の定理の、二つの仮定になる。データへの当てはめでは、$\bar{\mathsf G}$ がデータの有限群、$e_0$ が良い形式への射影、$\deg\cdot\mathrm{mass}\cdot\#\bar{\mathsf G}$ が目標の次元の上界になる。
-\item \textbf{誤差 $5b^{-4}$、$6b^{-4}$ と、条件の表の数は、丸めた数である}（調査の報告による）。条件が、すべて $b$ の冪で書かれているので、どの量の間の関係が本当に要るのかは、この形からは読めない。丸めを外す書き換えは、欄ごとの使われ方の表を作る所から、依頼してある（候補 123）。
+\item \textbf{二つの誤差は、丸める前の形になった}（印 \texttt{snap-20261202-10} から。$b^{-6}$ は $P^*P$ と恒等写像の差、$4b^{-4}$ は射影 $e_0$ が削る分、$\tfrac{1 + 4u}{1 - u}$（$u = b^{-4}$）は主項と残りの項の比）。\textbf{条件の表の数は、丸めた数である}（調査の報告による）。条件が、すべて $b$ の冪で書かれているので、どの量の間の関係が本当に要るのかは、この形からは読めない。丸めを外す書き換えは、欄ごとの使われ方の表を作る所から、依頼してある（候補 123）。
 \item \textbf{既知の理論との関係}（Lean の注釈に挙がっているもの。中身は確かめていない）：ポアンカレ級数のペテルソン内積の展開は Petersson 1932。相対跡公式の型の、クルースターマン和と軌道積分への分解は Jacquet–Ye 1999、Y. Liu 2014。ジーゲルの公式 1935。この設定での、二次モーメントの評価は New。
 \end{itemize}
 \end{interpretation}
@@ -2911,7 +2912,7 @@ $Y_0$ は、$X_0$ に、$z$ と、$\varrho$ 個の双曲平面を足した空間
 \begin{enumerate}[leftmargin=*,nosep]
 \item \textbf{$P^*P$ は、ほぼ恒等写像}：$\|P^*P - 1\|_{\mathrm{HS}}^2 \le b^{-12}D_X$（\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_sub_one_sq_le}）。残りの項の評価（\ref{sec:PM-remaining}）から。$s \in \bar{R}_0$ では $P_s - r_\psi(s) = (P^*P - 1)\,r_\psi(s)$ で、これは $P^*P - 1$ と同じノルムを持つ。
 \item \textbf{射影 $e_0$ は、あまり削らない}：$\|(1 - \rho(e_0))P\|_{\mathrm{HS}}^2 \le 4\,b^{-4}D_X$（\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_one_sub_piTensorElem_comp_sq_le}）。素数 $p_i$ ごとに、冪等元 $g_i$ の条件と、残りの項の評価を使う。データへの当てはめでは、$g_i$ の条件は、「悪い型が少ない」（有限体の上の一般線形群の表現の数え上げ）から出る。
-\item \textbf{抽象の補題}：$\|A^*A - 1\|_{\mathrm{HS}}^2 \le \varepsilon^2\dim$ なら、$A$ は誤差 $\varepsilon$ でほぼ等長（\lean{isNearIsometry_of_hilbertSchmidtNorm_le}）。1、2 と合わせて、$5\,b^{-4}$。
+\item \textbf{抽象の補題}：$\|A^*A - 1\|_{\mathrm{HS}}^2 \le \varepsilon^2\dim$ なら、$A$ は誤差 $\varepsilon$ でほぼ等長（\lean{isNearIsometry_of_hilbertSchmidtNorm_le}）。1 から、$P$ は誤差 $b^{-6}$ でほぼ等長。直交射影を合成すると、削る分だけ誤差が足される（\lean{IsNearIsometry.proj_comp}）ので、2 と合わせて、$b^{-6} + 4\,b^{-4}$（証明の本文を読んだ）。
 \end{enumerate}
 
 \subsubsection{二次モーメント}\label{sec:PM-moment}
