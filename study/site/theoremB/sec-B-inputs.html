@@ -1,30 +1,30 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2.3 二つの入力 — 定理 B：少ない平行移動で、目標をほぼ張る 張ること（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<title>2.4 二つの入力 — 定理 B：少ない平行移動で、目標をほぼ張る 張ること（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">定理 B：少ない平行移動で、目標をほぼ張る 張ること（grh-lean の grh 版）</a><ol><li><a href="sec-stateB.html" class=""><span class="no">1</span>定理 B の主張</a></li><li><a href="sec-B-assembly.html" class=""><span class="no">2</span>証明の組み立て</a><ol><li><a href="sec-B-general.html" class=""><span class="no">2.1</span>一般の定理（データによらない）</a></li><li><a href="sec-B-apply.html" class=""><span class="no">2.2</span>当てはめ</a></li><li><a href="sec-B-inputs.html" class="cur"><span class="no">2.3</span>二つの入力</a></li></ol></li><li><a href="sec-B-isometry.html" class=""><span class="no">3</span>ほぼ等長</a></li><li><a href="sec-B-moment.html" class=""><span class="no">4</span>二次モーメント</a></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">定理 B：少ない平行移動で、目標をほぼ張る 張ること（grh-lean の grh 版）</a><ol><li><a href="sec-stateB.html" class=""><span class="no">1</span>定理 B の主張</a></li><li><a href="sec-B-assembly.html" class=""><span class="no">2</span>証明の組み立て</a><ol><li><a href="sec-B-general.html" class=""><span class="no">2.1</span>一般の定理（データによらない）</a></li><li><a href="sec-B-apply.html" class=""><span class="no">2.2</span>当てはめ</a></li><li><a href="sec-B-nodata.html" class=""><span class="no">2.3</span>データを取らない形（案。Lean には、まだ無い）</a></li><li><a href="sec-B-inputs.html" class="cur"><span class="no">2.4</span>二つの入力</a></li></ol></li><li><a href="sec-B-isometry.html" class=""><span class="no">3</span>ほぼ等長</a></li><li><a href="sec-B-moment.html" class=""><span class="no">4</span>二次モーメント</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-B-assembly.html">2 証明の組み立て</a></div>
-<h2 id="sec:B-inputs"><span class="secno" data-lv="1">2.3</span> 二つの入力</h2>
+<h2 id="sec:B-inputs"><span class="secno" data-lv="1">2.4</span> 二つの入力</h2>
 <p><span class="anchor"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean"><span class="src">New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/SecondMoment/SpanningTheorem.lean"><span class="src">New/Spanning/SecondMoment/SpanningTheorem.lean</span></a>。</p>
-<div class="env def" data-num="2.7" id="def:B-scaled"><p class="env-head"><span class="env-name">定義 2.7</span><span class="env-title">（定数倍したポアンカレ写像）</span></p>
+<div class="env def" data-num="2.8" id="def:B-scaled"><p class="env-head"><span class="env-name">定義 2.8</span><span class="env-title">（定数倍したポアンカレ写像）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean#L71"><code>Data.scaledPoincare</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean#L61"><code>Data.poincareScale</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean#L71"><span class="src">New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean:71</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean#L61"><span class="src">New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean:61</span></a></p>
 <p><span class="math inline">\(P = c\cdot\mathcal{P}\circ(\text{座標})^{-1}\)</span>。<span class="math inline">\(c = (\mathrm{vol}(J)\,\nu)^{-1/2} &gt; 0\)</span> は、<span class="math inline">\(P\)</span> がほぼ等長になるように選んだ定数（<span class="math inline">\(J\)</span> はレベル、<span class="math inline">\(\nu\)</span> は充填データの数。定義は、これから書く）。</p>
 </div>
-<div class="env thm" data-num="2.8" id="thm:B-isometry"><p class="env-head"><span class="env-name">定理 2.8</span><span class="env-title">（ほぼ等長）</span></p>
+<div class="env thm" data-num="2.9" id="thm:B-isometry"><p class="env-head"><span class="env-name">定理 2.9</span><span class="env-title">（ほぼ等長）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean#L166"><code>Data.isNearIsometry_e₀_comp_scaledPoincare</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean#L166"><span class="src">New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean:166</span></a></p>
 <p><span class="math inline">\(\rho(e_0)\circ P\)</span> は、誤差 <span class="math inline">\(5\,b^{-4}\)</span> でほぼ等長である。</p>
 </div>
-<div class="env thm" data-num="2.9" id="thm:B-moment"><p class="env-head"><span class="env-name">定理 2.9</span><span class="env-title">（二次モーメント）</span></p>
+<div class="env thm" data-num="2.10" id="thm:B-moment"><p class="env-head"><span class="env-name">定理 2.10</span><span class="env-title">（二次モーメント）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L99"><code>Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L99"><span class="src">New/Spanning/SecondMoment/SpanningTheorem.lean:99</span></a></p>
 <p><span class="math display">\[d\cdot\sum_{s \in \bar{\mathsf G}}\|P^*\rho(s)P\|_{\mathrm{HS}}^2 \;\le\; \#\bar{\mathsf G}\cdot(1 + 6\,b^{-4})\,(\dim\mathcal{A}_X)^2 .\]</span></p>
 </div>
 <p>どちらも、ポアンカレ級数の内積を、項の和に展開して評価する（主項と、残りの項）。証明は、ポアンカレ写像のまとまりの中の、充填データの上の一般の定理（データによらない。全体の 97%）と、その当てはめでできている。<span class="math inline">\(5b^{-4}\)</span>、<span class="math inline">\(6b^{-4}\)</span> は丸めた数である。中身は、これから書く。</p>
-<div class="env ex" data-num="2.10" id="int:B-notes"><p class="env-head"><span class="env-name">解釈 2.10</span><span class="env-title">（書いていて分かったこと）</span></p>
+<div class="env ex" data-num="2.11" id="int:B-notes"><p class="env-head"><span class="env-name">解釈 2.11</span><span class="env-title">（書いていて分かったこと）</span></p>
 
 <ul>
 <li><p>定理 B の証明のうち、定理 B に固有なのは、<a class="ref" href="sec-B-general.html#sec:B-general">2.1</a> の線形代数（一般の定理三つ）と、<a class="ref" href="sec-B-apply.html#sec:B-apply">2.2</a> の当てはめだけである。重い部分（二つの入力）は、ポアンカレ級数の二次モーメントの理論で、定理 B の主張とは独立に述べられる。</p></li>
@@ -33,4 +33,4 @@
 </ul>
 </div>
 
-<div class="pager"><span><a href="sec-B-apply.html">← 2.2 当てはめ</a></span><span><a href="sec-B-isometry.html">3 ほぼ等長 →</a></span></div></main></div></body></html>
+<div class="pager"><span><a href="sec-B-nodata.html">← 2.3 データを取らない形（案。Lean には、まだ無い）</a></span><span><a href="sec-B-isometry.html">3 ほぼ等長 →</a></span></div></main></div></body></html>

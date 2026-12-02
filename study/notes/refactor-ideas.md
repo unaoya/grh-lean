@@ -1175,3 +1175,7 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 ## 2026-12-02 の追記：候補 124（JetEstimates を、jet そのものの評価だけに）
 
 人と中身を見て決めた：フォルダの主題は jet（テータ関数のテイラー係数）の評価 ①・③・④ だけ。jet の評価を持ち上げの作用素の評価に直す議論は、共有されるものは `ThetaLift`、上界だけが使う場合分けは上界の `Divisibility`。数の不等式 `le_divisibilityBound` も上界へ。② は jet の評価を使っていない（閉包に JetEstimates の宣言が 0）ので、`ThetaLift/HeckeValues` のままでよい。配置の案は `study/notes/layout-jet.json`、依存のデータの上で逆向きの辺 0。依頼の文は `refactor-handoff.md` の候補 124（送った）。
+
+## 2026-12-02 の追記：候補 123 への追加（定理 B を D なしに）
+
+定理 B は、いまは主張が D を取る（Ḡ、源・目標の空間、写像、b）。しかし、一般の三つの主張をつなげば D なしの一つの定理になる（仮定は、ほぼ等長の誤差、二次モーメントの誤差、余次元）。人が決めた：出口をこの D なしの形にし、D への当てはめは、主不等式の組み立ての側で行う。文書は `theoremB.tex` の「データを取らない形」の節（Lean にまだ無いので、解釈の環境）。
