@@ -597,9 +597,19 @@ $\Psi \in \mathbb{C}^{(\mathrm{Tr})}$ が定義~\ref{sub:def:weak} の (d) を�
 この式は、ブロック行列の積を、成分で展開したものである（保型形式を、類の代表での値を並べたブロックベクトルと見る。\ref{sec:blockview}）。Lean の主張（\lean{chainCombination_eq_sum}）は、一般の $\psi \in \mathrm{Tm}$ と、不変性 (d) を満たす一般のシュワルツ関数の族について述べてある。上は、$\psi = 1$、$\phi_{\mathbf{x},j}$ の場合である。値が、有限個の類と、$\Psi$ の台についての、ただの有限和になる。だから、大きさは三角不等式で、割り切れ方は超距離の不等式で、項一つの評価に帰着する。項一つは、$m$ 個の行列の積なので、行列一つの評価（大きさなら部品 2、割り切れ方なら \ref{sec:Ab-onestep}）を $m$ 回当てればよい。
 \end{interpretation}
 
-\subsection{合成持ち上げ}\label{sec:composite}
+\section{シーソー恒等式}\label{sec:seesaw}
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の確かさ。}定義と、定理の主張は、Lean と照らした。証明は、概略（\ref{sec:seesawproof}）を、主な補題の主張と、組み立ての本文から書いた。途中の補題の証明は、全部は読んでいない。}}
+
+図~\ref{fig:square} の四角形の、二つの道を比べる等式である。下へ行ってから右へ行く道（ポアンカレ写像 $\mathcal{P}$ の後に、下の列の持ち上げ $\Theta_\psi$）と、右へ行ってから下へ行く道（上の列の反復持ち上げの後に、$Y_m$ への制限）が、$0$ でない定数倍を除いて一致する。二つのサブゴール（\ref{sec:subgoal}、\ref{sec:Ab-subgoal}）は上の列の側の評価なので、この等式が、それを下の列の側の量 $\Theta_1(\mathcal{P}\varphi)$ の評価に移す。
+
+Lean では、\textsf{New/UpperBound/Seesaw} の 5 ファイル（\textsf{SeesawIdentity}、\textsf{UnfoldingStages}、\textsf{WeightedLevelClasses}、\textsf{AdmissibleChainData}、\textsf{EdgePairEvaluation}。合わせて約 2,000 行）が、この章の定理一つのためにある。このフォルダは、大きさ（\textsf{Size}）と割り切れ方（\textsf{Divisibility}）のフォルダを読まない。主張がシーソーに固有でないもの（素点とイデール、格子、レベル、持ち上げの基本、二つの持ち上げの合成の一般論）は、それぞれの主題のフォルダに置いてある。
+
+\subsection{シーソーの右辺：合成持ち上げ（糊付け、制限）}\label{sec:composite}
 
 \noindent\textbf{Lean のファイル}：\src{New/ThetaLift/ColumnLiftData.lean}。
+
+上の列の反復持ち上げ（\ref{sec:chain} 章）そのものには、糊付けも、$Y_m$ への制限も要らない。この二つは、シーソー恒等式の右辺を述べるために要る：恒等式が出す係数は、糊付けした形（$\mathrm{Ch}_\psi$）で、値は $Y_m$ の上の形式である。上の列だけの評価（二つのサブゴール）へは、糊付けを展開して弱い係数（$\mathrm{Ch}^{\mathrm{w}}_\psi$）に直し、制限の大きさを別に評価して、つなぐ（大きさは \ref{sec:step-restrict}）。
 
 \begin{definition}[糊付け、制限、合成持ち上げ]\label{def:composite}
 \leanhead{\lean{Seesaw.doubleLiftGluing}、\lean{gluedTensor}、\lean{Data.restrictToY}、\lean{compositeLift}、\lean{IsChainDatum}}{New/ThetaLift/ColumnLiftData.lean:105、New/ThetaLift/ColumnLiftData.lean:609、New/ThetaLift/ColumnLiftData.lean:443、New/ThetaLift/ColumnLiftData.lean:653、New/ThetaLift/ColumnLiftData.lean:617}
@@ -634,14 +644,6 @@ $Y_m$ は $X_m$ の最後の基底を除いた定値の空間、$\mathsf{B}$ は
 \end{itemize}
 \end{enumerate}
 \end{definition}
-
-\section{シーソー恒等式}\label{sec:seesaw}
-
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の確かさ。}定義と、定理の主張は、Lean と照らした。証明は、概略（\ref{sec:seesawproof}）を、主な補題の主張と、組み立ての本文から書いた。途中の補題の証明は、全部は読んでいない。}}
-
-図~\ref{fig:square} の四角形の、二つの道を比べる等式である。下へ行ってから右へ行く道（ポアンカレ写像 $\mathcal{P}$ の後に、下の列の持ち上げ $\Theta_\psi$）と、右へ行ってから下へ行く道（上の列の反復持ち上げの後に、$Y_m$ への制限）が、$0$ でない定数倍を除いて一致する。二つのサブゴール（\ref{sec:subgoal}、\ref{sec:Ab-subgoal}）は上の列の側の評価なので、この等式が、それを下の列の側の量 $\Theta_1(\mathcal{P}\varphi)$ の評価に移す。
-
-Lean では、\textsf{New/UpperBound/Seesaw} の 5 ファイル（\textsf{SeesawIdentity}、\textsf{UnfoldingStages}、\textsf{WeightedLevelClasses}、\textsf{AdmissibleChainData}、\textsf{EdgePairEvaluation}。合わせて約 2,000 行）が、この章の定理一つのためにある。このフォルダは、大きさ（\textsf{Size}）と割り切れ方（\textsf{Divisibility}）のフォルダを読まない。主張がシーソーに固有でないもの（素点とイデール、格子、レベル、持ち上げの基本、二つの持ち上げの合成の一般論）は、それぞれの主題のフォルダに置いてある。
 
 \subsection{シーソー恒等式}\label{sec:step-seesaw}
 
@@ -1877,4 +1879,3 @@ $\psi \in \mathrm{Tw}^{(m)}$、$p \nmid q_\psi$ を取る。$z = c_{\mathrm{ss}}
 \end{itemize}
 
 \end{document}
-
