@@ -968,6 +968,23 @@ def New.Kernel.conjGrowth (k : Kernel n n' κ e ea K S) (σ : ℂ ≃+* ℂ) (c 
 
 **受け入れ**：`elementary_divisors` を使う側（`isOntoUpToColength_scaledHeckeOperator`）の主張と、主定理の公理は不変。Lib に変更なし。段ごとに印を打ってよい。できない所は、理由を付けて戻す。
 
+### 依頼（調査）：指数を素数ごとの量として定義し、定理 A(b) を素数ごとの形で述べられるか。和を取る場所をどこにするか（候補 109。2026-12-02、人が決めた。まず調べて、報告する）
+
+**いまの形**（snap-20261202-3）
+- `TwistedLattice.IndexLe y δ`（`New/Lattice/TwistedLattice.lean:163`）：∃ e : ℕ → ℝ, (∀ l, 0 ≤ e l) ∧ (∀ 素数の有限集合 U, Σ_{l∈U} e l · log l ≤ δ) ∧ ∀ ι, ∃ u, ι.Carries u y (integralVectors ι) (e ι.prime)。一つの述語の中に、(a) 素点 ι ごとの量（整な側へ運ぶ行列の、行列式の付値）、(b) 素数ごとの上界 e の選び方（存在）、(c) 素数についての和、の三つが入っている。
+- 定理 A(b) `indexLe_normalizedPoincare`（`UpperBound/TheoremAIndex.lean`）は、まとめた形だけが宣言で、証明の中では素数ごと（ι ごと）に進む：`indexLe_of_mem_image_normalizedPoincare` の `h_source`（ColengthDvd M ((integralVectors ι).comap A) (p ^ j)、j ≤ err_p · dim）が、素数ごとの主張そのもの。e は `fun l ↦ finrank ℂ D.SourceForm * D.divisibilityError l` と、式で選んでいる。和を取るのは `sum_divisibilityError_mul_log_le` の一か所。
+- 使う側：`star_inequality`（`MainInequality.lean`）が、A(a) から `CovolumeLe y c`（∀ σ の形）、A(b) から `IndexLe y δ` を作り、定理 C `integral_forms_long`（`LowerBound/Twist/LongForms.lean:237`）に渡す。`TwistedLattice.covolume_add_index_nonneg` が、全部の素点を合わせる所に見える。
+- 定理 A(a) は、σ ∈ Aut ℂ ごとの主張。つまり、A(a) は無限素点ごと、A(b) は有限素点ごとで、素点についてまとめるのは、使う側である。**人の方針：局所の議論と大域の議論を分け、主張は素点ごとの形で述べ、まとめる場所をはっきりさせる。**
+
+**調べてほしいこと**（書き換えは、報告の後で決める。試作はしてよい）
+1. **素点ごとの量を定義できるか。** ι での指数を、[0, ∞] 値（か、ℝ 値）の量として定義する（例：整な側へ運ぶ 𝒪_ι 成分の行列の、行列式の付値の下限）。`IndexLe` との関係（`IndexLe y δ` ⇒ 量の和 ≤ δ、量の和 < δ ⇒ `IndexLe y δ`。𝒪_ι は離散付値環でないので、下限が実現されるとは限らない）。量の形にすると、`Carries`、`IndexLe.sumElim`、`indexLe_of_colengthDvd`、`indexLe_card_mul` がどうなるか。
+2. **定理 A(b) を、素数ごとの定理にできるか。** 「すべての ι で、族 y の ι での指数は、#t · dim · err_p 以下」（あるいは、余長の形 `h_source` を名前の付いた宣言に）。今の出口は、その系にする。
+3. **和を取る場所の選択肢を、比べる。** (i) 今のとおり、A(b) の中。(ii) 主不等式の証明の中（A(b) は素数ごと。`star_inequality` が、数の補題 `sum_divisibilityError_mul_log_le` で和を取って、定理 C に渡す。定理 C は変えない）。(iii) 定理 C の中（定理 C が、素点ごとの上界を受け取る。A(a) の σ ごとの上界と、A(b) の ι ごとの上界が、同じ形の入力になる）。それぞれ、変える宣言と、証明への影響を。
+4. **定理 C は、量の形から受け取れるか。** `integral_forms_long` と `covolume_add_index_nonneg` は、行列 u を具体的に使っているか。量の形からは、付値が「上界 + ε 以下」の行列しか取れないが、結論は閉じた不等式なので、ε → 0 で通るか。`e l ≥ 0` は、どこで使っているか。
+5. **符号つきの指数にすれば、c_B と正規化した写像が要らなくなるか。** 指数を、体の上の可逆な行列で定義して負の値も許す（y が p^g で割り切れれば、指数は −n·g）と、「掛ける前の写像 `projectedPoincare` の像は、p での指数が −n·(gain_p − err_p) の程度以下」と述べられる。A(a) の側の 2Σ gain_p · log p と、定理 C の中で、足し算で打ち消す（有理数 c_B の積公式を、手で使っているのをやめる）。候補 100・105 と同じ向きの話。できるか、どこが難しいか。
+
+**報告に書くこと**：1〜5 のそれぞれについて、できる／できない／手間。勧める形（定義と、主な宣言の主張を Lean で）。主定理の主張と公理が変わらないこと。順序は、候補 103 の後でよい（`TheoremAIndex`・`RamifiedSources` に触るので）。調査だけなら、いつでも。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。

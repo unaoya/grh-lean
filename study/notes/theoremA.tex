@@ -363,7 +363,7 @@ $\|\eta\|_{2,\sigma}$ & 保型形式 $\eta$ の二乗和のノルム & $\bigl(\s
 
 \subsection{定理 A(b)：割り切れ方}\label{sec:stateAb}
 
-\noindent\textbf{Lean のファイル}：\src{Lib/Adelic/AutomorphicForms/PAdicGauge.lean}、\src{New/ThetaLift/Chain/RowChainLift.lean}、\src{New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean}、\src{New/ThetaLift/TargetLattice.lean}、\src{New/Lattice/TwistedLattice.lean}、\src{New/UpperBound/TheoremAIndex.lean}。
+\noindent\textbf{Lean のファイル}：\src{Lib/Adelic/AutomorphicForms/PAdicGauge.lean}、\src{New/ThetaLift/Chain/RowChainLift.lean}、\src{New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean}、\src{New/ThetaLift/TargetLattice.lean}、\src{New/Lattice/TwistedLattice.lean}、\src{New/Lattice/Colength.lean}、\src{New/UpperBound/TheoremAIndex.lean}、\src{New/UpperBound/Divisibility/RamifiedSources.lean}。
 
 \begin{definition}[整な形式、整な目標の形式]\label{def:integral}
 \leanhead{\lean{IntegralForm}、\lean{Data.Θ}、\lean{MFoldTwist}、\lean{targetLattice}、\lean{TwistedLattice.integralVectors}}{Lib/Adelic/AutomorphicForms/PAdicGauge.lean:472、New/ThetaLift/Chain/RowChainLift.lean:28、New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean:375、New/ThetaLift/TargetLattice.lean:45、New/Lattice/TwistedLattice.lean:148}
@@ -380,7 +380,35 @@ $\mathcal{T}_\iota$ は、$\mathcal{T}$ の $\mathcal{O}_\iota$ 部分加群で�
 \end{enumerate}
 \end{definition}
 
-\begin{definition}[族の指数]\label{def:index}
+\begin{definition}[余長]\label{def:colength}
+\leanhead{\lean{ColengthDvd}}{New/Lattice/Colength.lean:35}
+$\mathcal{O}$ を可換環、$V$ を $\mathcal{O}$ 加群、$M, M' \subset V$ を部分加群、$z \in \mathcal{O}$ とする。\textbf{$M$ の中での $M'$ の余長が $z$ を割る}とは：すべての $n \in \mathbb{N}$ と $\varphi_1, \dots, \varphi_n \in M$ について、行列 $u \in M_n(\mathcal{O})$ があって
+\[
+  \det u \mid z,\qquad \sum_{k \le n}u_{ik}\,\varphi_k \in M'\quad(\forall\,i \le n) .
+\]
+\end{definition}
+
+\begin{theorem}[A(b)、素数ごとの形：整な形式の像は、$p$ で、ほぼ整]\label{thm:Abp}
+\leanhead{\lean{indexLe_of_mem_image_normalizedPoincare}、\lean{localRamifiedSourceModule_spec}、\lean{normalizedPoincare_mem_integralVectors}}{New/UpperBound/TheoremAIndex.lean:65、New/UpperBound/Divisibility/RamifiedSources.lean:38、New/UpperBound/TheoremAIndex.lean:25}
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$s \in \bar{\mathsf G}$ とする。$\mathcal{A}_{X,\iota} = \{\varphi \in \mathcal{A}_X : \|\varphi(g)\|_{\iota,g} \le 1\ (\forall\,g \in G_0)\}$（$\iota$ で整な源の形式）と置く。自然数 $j \le \mathrm{err}_p\cdot\dim_{\mathbb{C}}\mathcal{A}_X$ があって、$\mathcal{O}_\iota$ 加群 $\mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}_{X,\iota}$ の中での
+\[
+  \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram}} \;:\; s\mathfrak{p}\,\varphi \in \mathcal{T}_\iota\bigr\}
+\]
+の余長は、$p^j$ を割る。
+\end{theorem}
+Lean では、この主張は、独立の宣言ではなく、下の定理~\ref{thm:Ab} の証明の中の一段である（素数ごとの形を、名前の付いた定理にする書き換えを、調べてもらっている）。
+
+\begin{interpretation}[$p$ での指数]\label{int:index}
+$\varphi_1, \dots, \varphi_n \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$、$y_i = s\mathfrak{p}\,\varphi_i$ とする。定理は、「行列 $u \in M_n(\mathcal{O}_\iota)$ で、$\det u \mid p^j$、$\sum_ku_{ik}y_k \in \mathcal{T}_\iota$（$\forall\,i$）となるものがある」と言う。族 $y = (y_i)$ の、\textbf{$\iota$ での指数}を
+\[
+  \mathrm{ind}_\iota(y) = \inf\Bigl\{v_p\bigl(\iota(\det u)\bigr) \;:\; u \in M_n(\mathcal{O}_\iota),\ \ \sum_ku_{ik}y_k \in \mathcal{T}_\iota\ (\forall\,i)\Bigr\} \in [0, \infty]
+\]
+と定義すると（Lean には、この量の定義は無い）、定理は $\mathrm{ind}_\iota(y) \le \mathrm{err}_p\cdot\dim\mathcal{A}_X$ である。$\mathrm{ind}_\iota(y)$ は、$y$ の張る格子の中で、整な部分がどれだけ小さいか（余長）を測る。$y$ がすべて $\mathcal{T}_\iota$ に入っていれば $0$。
+
+定理 A(a) は、無限素点の側で、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ ごとの主張だった。定理 A(b) は、有限素点の側で、$\iota$ ごとの主張である。$\mathrm{err}_p$ は、$c_B$ の定義に入っている数（定義~\ref{def:maps} (4)）で、「$c_B$ を掛けた後に、$p$ で整からずれうる分」が、次元あたり $\mathrm{err}_p$ まで、と読む。素点についての和を取るのは、二つの定理を使う側（主不等式）である。
+\end{interpretation}
+
+\begin{definition}[族の指数（素数についてまとめた形）]\label{def:index}
 \leanhead{\lean{PrimePadicIso.Carries}、\lean{TwistedLattice.IndexLe}}{New/Lattice/TwistedLattice.lean:77、New/Lattice/TwistedLattice.lean:160}
 $S$ を有限集合、$y = (y_k)_{k \in S}$ を $\mathcal{T}$ の元の族、$\delta \in \mathbb{R}$ とする。\textbf{$y$ の指数が $\delta$ 以下}とは、関数 $e : \{\text{素数}\} \to \mathbb{R}_{\ge 0}$ があって、次の二つが成り立つことである。
 \begin{enumerate}[label=(\arabic*),nosep]
@@ -391,14 +419,9 @@ $S$ を有限集合、$y = (y_k)_{k \in S}$ を $\mathcal{T}$ の元の族、$\d
 \]
 \end{enumerate}
 \end{definition}
+解釈~\ref{int:index} の量で言えば、ほぼ「$\sum_p\bigl(\sup_{\iota}\mathrm{ind}_\iota(y)\bigr)\log p \le \delta$」である（下限を実現する行列があるとは限らないので、ちょうど等しい場合にだけ、差がある）。
 
-\begin{interpretation}[指数は、整な格子からのはみ出し]\label{int:index}
-$y$ が一次独立で、$\Lambda_y = \bigoplus_k\mathcal{O}_\iota y_k$ と置く。条件 (2) は、「$\Lambda_y$ の部分格子 $u\Lambda_y$ で、$\mathcal{T}_\iota$ に入り、指数 $[\Lambda_y : u\Lambda_y]$ が $p^{e_p}$ 以下のものがある」と読める。$y$ がすべて $\mathcal{T}_\iota$ に入っていれば、$u = 1$、$e_p = 0$ でよい。$\delta$ は、その対数を、素数について足したものの上界である。$e_p \ge 0$ なので、指数は、$y$ が整であることからのずれを、片側（整でない側）にだけ測る。
-
-定理 A(a) の共体積（ノルムから決まる、無限素点での大きさ）に対して、指数は、有限素点での大きさである。主不等式は、族の「共体積 $+ 2\times$ 指数」を、下から評価する（定理 C。この文書では扱わない）。
-\end{interpretation}
-
-\begin{theorem}[A(b)：整な形式の像の指数]\label{thm:Ab}
+\begin{theorem}[A(b)、まとめた形：整な形式の像の指数]\label{thm:Ab}
 \leanhead{\lean{indexLe_normalizedPoincare}}{New/UpperBound/TheoremAIndex.lean:98}
 $t \subset \bar{\mathsf G}$ を有限集合、$n \in \mathbb{N}$、$y_1, \dots, y_n \in \mathcal{T}$ とする。各 $i$ について、$s \in t$ と $\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ があって $y_i = s\mathfrak{p}\,\varphi$ なら、族 $(y_i)_{i \le n}$ の指数は
 \[
@@ -407,9 +430,8 @@ $t \subset \bar{\mathsf G}$ を有限集合、$n \in \mathbb{N}$、$y_1, \dots, 
 以下である。
 \end{theorem}
 \begin{itemize}[leftmargin=*]
-\item \textbf{A(a) との対応。}A(a) は「$\Theta_1(s\mathfrak{p}\,\varphi)$ のノルムが小さい $\varphi$ が、たくさんある（張る）」、A(b) は「$s\mathfrak{p}\,\varphi$ の形の族は、整に近い（指数が小さい）」。どちらも、$s\mathfrak{p}$ の像についての主張で、無限素点で測るか、有限素点で測るかが違う。
-\item \textbf{$c_B$ が効くのは、ここである}（解釈~\ref{int:cB}）。$c_B$ を掛ける前の形式 $\tilde{e}_0\,s(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$ は、素数 $p$ ごとに、ほぼ $p^{g_p}$ で割り切れる。$c_B = \prod_p p^{-g_p}$ を掛けても、ほぼ整のままである。「ほぼ」の分が、指数の上界 $2fa(\log b)^3$（次元あたり）になる。
-\item 上界は、$\varphi$ の個数 $n$ によらず、$\#t$ と、源の空間の次元だけで決まる。
+\item \textbf{素数ごとの形から。}定理~\ref{thm:Abp} で、$e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p$ と取れる（$s \in t$ について足す）。$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$ と $\dim\mathcal{A}_X \le 2\dim\mathcal{A}_X^{\mathrm{ram}}$ で、まとめた形になる（\ref{sec:Ab-assemble}）。
+\item \textbf{$c_B$ が効くのは、ここである}（解釈~\ref{int:cB}）。$c_B$ を掛ける前の形式 $\tilde{e}_0\,s(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$ は、素数 $p$ ごとに、ほぼ $p^{g_p}$ で割り切れる。$c_B = \prod_p p^{-g_p}$ を掛けても、ほぼ整のままである。「ほぼ」の分が $\mathrm{err}_p$ である。
 \end{itemize}
 
 \subsection{二つの証明の対応}\label{sec:compare}
@@ -1143,7 +1165,7 @@ $\lambda : \bar{\mathsf G} \to G(Y_m)$ は、$\bar{\mathsf G}$ の元を $Y_m$ �
 \item シーソー恒等式（\ref{sec:seesaw} 章）：下の列の側の量 $\Theta_\psi(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)$ の、ゲージの評価になる。
 \item $c_B$ を掛ける：$|c_B|_p = p^{g_p}$ が打ち消して、整になる。
 \item $\tilde{e}_0\,s$ を掛ける（補題~\ref{lem:goodprojint}）：整のまま。$s\mathfrak{p}\,\varphi \in \mathcal{T}_\iota$。
-\item 余長を、族の指数に直し、素数と $s \in t$ について足す。
+\item ここまでが、素数ごとの形（定理~\ref{thm:Abp}）。最後に、余長を族の指数に直し、$s \in t$ と素数について足す（定理~\ref{thm:Ab}）。
 \end{enumerate}
 
 \subsection{記号：基点つきのゲージ、損失、衝突}\label{sec:Ab-notation}
@@ -1155,7 +1177,7 @@ $\lambda : \bar{\mathsf G} \to G(Y_m)$ は、$\bar{\mathsf G}$ の元を $Y_m$ �
 $S$ を $X_j$（$0 \le j \le m$）か $Y_m$、$G_S$ をそのユニタリ群の有限アデールの点の群、$F \in \mathcal{A}(S)$、$d \in G_S$、$c \in \mathbb{R}$ とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{$F$ のゲージが、基点 $d$ で $c$ 以下}：$\|F(g)\|_{\iota,gd} \le c\ \ (\forall\,g \in G_S)$。
-\item \textbf{$\iota$ で整な源の形式}の加群：$\mathcal{A}_{X,\iota} = \{\varphi \in \mathcal{A}_X : \|\varphi(g)\|_{\iota,g} \le 1\ (\forall\,g \in G_0)\}$。$\mathcal{O}_\iota$ 加群である。$\mathcal{A}_X^{\mathrm{ram},\mathrm{int}} = \mathcal{A}_X^{\mathrm{ram}} \cap \bigcap_{p,\iota}\mathcal{A}_{X,\iota}$（定義~\ref{def:forms} (5)）。
+\item \textbf{$\iota$ で整な源の形式}の加群：$\mathcal{A}_{X,\iota} = \{\varphi \in \mathcal{A}_X : \|\varphi(g)\|_{\iota,g} \le 1\ (\forall\,g \in G_0)\}$。$\mathcal{O}_\iota$ 加群である。$\mathcal{A}_X^{\mathrm{ram},\mathrm{int}} = \mathcal{A}_X^{\mathrm{ram}} \cap \bigcap_{p,\iota}\mathcal{A}_{X,\iota}$（定義~\ref{def:forms} (5)。定理~\ref{thm:Abp} で使ったもの）。
 \end{enumerate}
 \end{definition}
 
@@ -1279,17 +1301,9 @@ $p$ が例外（定義~\ref{def:exceptional}）でなければ、$m\cdot\mathrm{
 
 \subsection{素数ごとの加群：出口}\label{sec:Ab-localmodule}
 
-\noindent\textbf{Lean のファイル}：\src{New/Lattice/Colength.lean}、\src{New/UpperBound/Divisibility/LocalDivisibility.lean}、\src{New/NumberTheory/Size/PrimeLossBounds.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/UpperBound/Divisibility/LocalDivisibility.lean}、\src{New/NumberTheory/Size/PrimeLossBounds.lean}。
 
 定理 A(a) の「値が小さい形式が張る」（定理~\ref{thm:span}）と「合成持ち上げの大きさ」（定理~\ref{sub:thm:glued}）を合わせたものに当たる。
-
-\begin{definition}[余長]\label{def:colength}
-\leanhead{\lean{ColengthDvd}}{New/Lattice/Colength.lean:35}
-$\mathcal{O}$ を可換環、$V$ を $\mathcal{O}$ 加群、$M, M' \subset V$ を部分加群、$z \in \mathcal{O}$ とする。\textbf{$M$ の中での $M'$ の余長が $z$ を割る}とは：すべての $n \in \mathbb{N}$ と $\varphi_1, \dots, \varphi_n \in M$ について、行列 $u \in M_n(\mathcal{O})$ があって
-\[
-  \det u \mid z,\qquad \sum_{k \le n}u_{ik}\,\varphi_k \in M'\quad(\forall\,i \le n) .
-\]
-\end{definition}
 
 \begin{theorem}[素数ごとの加群]\label{thm:localmodule}
 \leanhead{\lean{localSourceModule_spec}、\lean{localSourceExponent}、\lean{localSourceModule}、\lean{allowedLoss}}{New/UpperBound/Divisibility/LocalDivisibility.lean:372、New/UpperBound/Divisibility/LocalDivisibility.lean:349、New/UpperBound/Divisibility/LocalDivisibility.lean:356、New/NumberTheory/Size/PrimeLossBounds.lean:170}
@@ -1368,15 +1382,14 @@ $\psi \in \mathrm{Tw}^{(m)}$、$p \nmid q_\psi$ を取る。$\Theta_\psi(s\mathf
 \end{enumerate}
 \end{proof}
 
-\begin{proof}[定理~\ref{thm:Ab} の証明（Lean の本文を読んだ）]
-\textbf{$s$ を一つに固定した場合。}$y_i = s\mathfrak{p}\,\varphi_i$、$\varphi_i \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$（$i \le n$）とする。指数の定義（定義~\ref{def:index}）の $e$ を、$e_p = \dim_{\mathbb{C}}\mathcal{A}_X\cdot\mathrm{err}_p$ と取る。
-\begin{itemize}[leftmargin=*,nosep]
-\item (1)：$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$（数の計算。主張だけ）と、$\dim\mathcal{A}_X \le 2\dim\mathcal{A}_X^{\mathrm{ram}}$（分岐した形式は、全体の半分以上）により、$\sum_{p \in U}e_p\log p \le \dim\mathcal{A}_X^{\mathrm{ram}}\cdot 2fa(\log b)^3$。
-\item (2)：素数 $p$ と $\iota$ を取る。定理~\ref{thm:localmodule} の $\mathrm{colen}_p$、$S_p$ について、$\varphi_i \in \mathcal{A}_{X,\iota} \cap \mathcal{A}_X^{\mathrm{ram}}$ なので、行列 $u \in M_n(\mathcal{O}_\iota)$ があって、$\det u \mid p^{\mathrm{colen}_p}$、$\sum_ku_{ik}\varphi_k \in S_p \cap \mathcal{A}_X^{\mathrm{ram}}$。定理~\ref{thm:localmodule} (3) と補題~\ref{lem:localint} により、$s\mathfrak{p}(\sum_ku_{ik}\varphi_k) = \sum_ku_{ik}\,y_k \in \mathcal{T}_\iota$（$s\mathfrak{p}$ は $\mathbb{C}$ 線形）。$|\iota(\det u)|_p \ge p^{-\mathrm{colen}_p} \ge p^{-e_p}$。
-\end{itemize}
-だから、族 $(y_i)$ の指数は $\dim\mathcal{A}_X^{\mathrm{ram}}\cdot 2fa(\log b)^3$ 以下。
+\begin{proof}[定理~\ref{thm:Abp}（素数ごとの形）の証明（Lean の本文を読んだ）]
+定理~\ref{thm:localmodule} の $\mathrm{colen}_p$、$S_p$ を取り、$j = \mathrm{colen}_p \le \mathrm{err}_p\cdot\dim\mathcal{A}_X$ とする。$\varphi_1, \dots, \varphi_n \in \mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}_{X,\iota}$ について、定理~\ref{thm:localmodule} (2) により、行列 $u \in M_n(\mathcal{O}_\iota)$ があって、$\det u \mid p^{j}$、$\sum_ku_{ik}\varphi_k \in S_p \cap \mathcal{A}_X^{\mathrm{ram}}$。定理~\ref{thm:localmodule} (3) と補題~\ref{lem:localint} により、$s\mathfrak{p}(\sum_ku_{ik}\varphi_k) \in \mathcal{T}_\iota$。
+\end{proof}
 
-\textbf{一般の場合。}族を $s \in t$ ごとに分ける。指数は、族の合併について足し算になる（行列をブロック対角に並べる）ので、$\#t$ 倍。
+\begin{proof}[定理~\ref{thm:Ab}（まとめた形）の証明（Lean の本文を読んだ）]
+\textbf{$s$ を一つに固定した場合。}$y_i = s\mathfrak{p}\,\varphi_i$、$\varphi_i \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$（$i \le n$）とする。指数の定義（定義~\ref{def:index}）の $e$ を、$e_p = \dim_{\mathbb{C}}\mathcal{A}_X\cdot\mathrm{err}_p$ と取る。(2) は、定理~\ref{thm:Abp} である（$s\mathfrak{p}$ は $\mathbb{C}$ 線形なので、$\sum_ku_{ik}y_k = s\mathfrak{p}(\sum_ku_{ik}\varphi_k)$。$|\iota(\det u)|_p \ge p^{-j} \ge p^{-e_p}$）。(1) は、$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$（数の計算。主張だけ）と、$\dim\mathcal{A}_X \le 2\dim\mathcal{A}_X^{\mathrm{ram}}$（分岐した形式は、全体の半分以上）による。
+
+\textbf{一般の場合。}族を $s \in t$ ごとに分ける。指数は、族の合併について足し算になる（行列をブロック対角に並べる）ので、$\#t$ 倍。素数についての和を取るのは、この証明の (1) の一か所だけである。
 \end{proof}
 
 \textbf{二つの定理の組み立てを並べると。}定理 A(a)（\ref{sec:assemble}）は、$c_B^2$ を外に出し、$\tilde{e}_0\,s$、シーソー、合成持ち上げの大きさ、の順に内側へ進み、最後に $c_B$ の大きさ（$\log c_B \le -\sum_p\mathrm{gain}_p\log p + \cdots$）で $\mathrm{gain}_p$ を消した。定理 A(b) は、素数ごとに、合成持ち上げの割り切れ方、シーソー、$c_B$ の $p$ 進の大きさ（$|c_B|_p = p^{g_p}$）で $\mathrm{gain}_p$ を消し、$\tilde{e}_0\,s$ を掛ける。同じ $\mathrm{gain}_p$ が、一方では大きさの上界の中に、他方では割り切れ方の中に現れ、$c_B$ が、その二つを交換する（解釈~\ref{int:cB}）。
