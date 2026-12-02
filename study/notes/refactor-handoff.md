@@ -1614,6 +1614,25 @@ New/MainInequality/
 - **5 は残す。**素数 5 の場合の新しい証明は、いまは書かない。
 - **5040 の仮定を、使い道の見える仮定に分ける件（133-2）と、P の条件を役目ごとの性質にする件（133-3）は、いまは実施しない。**Lib に関わるので、Lib の下調べ（こちらで走らせている）の結果と合わせて、人が決める。署名の案は受け取った（補助の素点の個数の条件を、根から分ける形は、よいと見ている）。
 
+### 候補 134：`WeilData` と「5040 乗根」。ヴェイユ表現の構成が、実際にどの根を使うか（2026-12-03。人が決めた。送った。読むだけの調査。レーンは監視に任せる。候補 133 を持ったレーン B を勧める）
+
+**きっかけ。** Lib の下調べ（`study/notes/findings-lib-automorphic-structure.md` 7 節、`findings-lib-galois-structure.md` 7 節、`findings-lib-general-structure.md` 7 節）で、5040 の仮定の広がりが分かった。
+
+- `WeilData extends HasPrimitiveRoot5040 E, SplittingChar E`（`Lib/Weil/Construction/WeilData.lean:63`）。`WeilData` を取るファイルは Weil 48、SiegelWeil 20、Adelic 2。
+- 5040 を直接書くファイルは Adelic 12、Weil 6、SiegelWeil 5、GaloisRep 13、Shimura 3、General と ClassField で 9。`IsStep`、`CMFieldWithRoot5040` の中にもある。
+- 使い道は候補 133 の報告のとおり四つ：位数 4 の根、位数 7 の根、位数 3 の根、分解する素点の上の素点が三つ以上（位数 63 と 80）。
+
+分からないのは、**ヴェイユ表現の構成そのもの（`adelicHeisenberg`、有限の乗数、コサイクル、真空）が根を使うのか、`WeilData` に束ねてあるので仮定が付いて回るだけなのか**。
+
+**頼むこと（読むだけ。本体は変えない。実験の枝でビルドするのは構わない）。**
+
+1. `WeilData` を取る宣言を、「根の仮定を実際に使う（証明の中で `HasPrimitiveRoot5040` の欄か、それを使う補題に届く）」と「取るだけ」に分けた表。使う側は、どの位数の根を、何のために使うか。
+2. `WeilData` を、根の仮定を含まない束（$\jmath$、イデール $\alpha$、分解指標）と、根の仮定とに分けたとき、ヴェイユ表現の構成（`Weil/HeisenbergRepresentation`、`Weil/Construction`）が根なしで通るか。実験できるなら、一番下のファイルで試した結果。
+3. 5040 を直接書く約 50 ファイルについても同じ表（位数ごと、使い道ごと）。候補 133 の報告（`PARAMETERS_B.md`）にあるものは、引くだけでよい。
+4. 分けるときの署名の案と、書き換えの大きさの見積もり（触るファイルの数、順番）。まとめた類を残すなら、名前は主張の数学で（`code-quality.md` 7.5）。
+
+**注意。** 書き換えは、報告を見て人が決める。五つの主定理と Statements は不変。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。

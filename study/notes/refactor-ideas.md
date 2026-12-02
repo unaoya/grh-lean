@@ -1216,3 +1216,7 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 - 人の目標：`New/Setting` を読むのは、Setting 自身と、最後に主不等式を出す所だけ。途中の不等式は「この仮定のもとで」か、定数を使わない形。体も、できるなら一般に（虚二次体とその上の円分体）。決まりは code-quality.md 7.2 に足した。障害は四つ（定義が D を取る／大きさの比べ／成分の結び付き／P）。下調べを四つ行った：`findings-setting-numbertheory-structure.md`、`findings-youngdiagram-structure.md`、`findings-comparisons-theoremAa.md`（定理 A(a) の道筋の比べは 27 か所だけ。主な定理には無い。残る仮定は九個の関係）、`findings-parameters-generality.md`（P の条件を主張に使うのは Setting の中の 11 だけ。円分であることは本当に要る）。
 - 候補 133：5040 乗根の仮定から実際に使うのは位数 4・7・3 の根だけ（84 で足りる見込み）。18480 の 11 は効いていない見込み、5 も一部。実験と、使い道の見える仮定に分ける案を頼んだ。Lib に関わるので、変更は報告の後。
 
+
+## 2026-12-03 の追記：Lib の下調べ（3 本）と、候補 134（WeilData と 5040。送った）
+
+Lib の下調べ 3 本（`findings-lib-{automorphic,galois,general}-structure.md`）が戻った。人と決めたこと：(1) `WeilData` と 5040 の調査、(2) 名前と使い手が合わないファイルの置き場所だけの移動、(3) 使われていない宣言を消す、(4) Mathlib との二重の定義を寄せる、の四つとも進める。(1) は候補 134 として送った。(2)〜(4) は、進め方の案を人に見せてから依頼する。
