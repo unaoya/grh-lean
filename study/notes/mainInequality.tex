@@ -124,6 +124,50 @@ $\mathcal{P}_{\mathrm{ns}}$、$N$ & 利得のある素数：$x_1$ より小さ�
 \end{itemize}
 \end{interpretation}
 
+\subsection{$\mathrm{rem}$ の中身と、四つの数 $m$、$f$、$a$、$b$}\label{sec:MI-rem}
+
+\noindent\textbf{Lean のファイル}：\src{New/NumberTheory/Size/PrimeSumRemainder.lean}、\src{New/NumberTheory/Zeros/PrimeError.lean}、\src{New/OneSidedBound.lean}。
+
+主不等式が、何を、どう抑えたいのかを、はっきりさせる。主張は Lean の本文を読んだ。証明は、\lean{Data.primeRemainder_le} の本文だけ読んだ。
+
+\begin{definition}[素数の和の、剰余]\label{def:MI-R}
+\leanhead{\lean{primeRemainder}、\lean{logDerivMean}}{New/NumberTheory/Zeros/PrimeError.lean:64、New/NumberTheory/Zeros/PrimeError.lean:56}
+$q \ge 1$、$y > 0$ について
+\[
+  R_q(y) \;=\; \sum_{n \le y}\lambda_q(n)\Bigl(\frac1n - \frac1y\Bigr) \;-\; \frac{\log y}{\varphi(q)} \;-\; c_q,
+\]
+$\lambda_q(n) = \Lambda(n)\bigl(1 - \chi_K(n)\bigr)$（$n \equiv 1 \bmod q$）、$\lambda_q(n) = 0$（それ以外）。$c_q$ は、$R_q(y) \to 0$（$y \to \infty$）となる定数。
+\end{definition}
+
+\begin{lemma}[$\mathrm{rem}$ は、剰余で書ける]\label{lem:MI-remeq}
+\leanhead{\lean{Data.totalRemainder_eq}}{New/NumberTheory/Size/PrimeSumRemainder.lean:187}
+$\Phi_a$、$\Phi_b$ を、$a$ の素点、$b$ の素点の集合とすると
+\[
+  \mathrm{rem} \;=\; a\cdot\Bigl(\#\Phi_b\cdot\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) \;+\; \#\Phi_a\cdot R_1(x_1)\Bigr) .
+\]
+\end{lemma}
+
+\begin{lemma}[主不等式から、片側の評価]\label{lem:MI-oneside}
+\leanhead{\lean{Data.primeRemainder_le}}{New/OneSidedBound.lean:31}
+\[
+  R_{q_0}(x) \;\le\; \frac{\varphi(q_0)\,(\log b)^6}{m} \;+\; \bigl|R_{q_0}(x_1)\bigr| \;+\; \log b\cdot\bigl|R_1(x_1)\bigr| .
+\]
+\end{lemma}
+証明：補題~\ref{lem:MI-remeq} を $R_{q_0}(x)$ について解き、$\mathrm{rem} \le fa(\log b)^5/m$（定理~\ref{thm:MI}）を入れ、$f = \varphi(q_0)\,\#\Phi_a$ と $\#\Phi_a \le \#\Phi_b\log b$ を使う。
+
+\begin{interpretation}[どう評価が出ればよいか。四つの数は、どこに入るか]\label{int:MI-four}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{欲しいもの}は、$R_{q_0}(x) \le x^{-1/2 + \varepsilon}$（大きい $x$ で。上からだけ）。これがあれば、片側の判定法で、$\mathrm{Re}\,s > \tfrac12$ に零点が無いことが出る（主不等式からリーマン予想までの文書）。$R_q$ は $1/n$ の重みの和なので、$x^{-1/2}$ は、ふつうの素数の和の誤差で言えば $\sqrt{x}$ に当たる。
+\item \textbf{$x$}：評価したい点。$\mathrm{rem}$ には、$R_{q_0}(x)$ の引数として入る。
+\item \textbf{$a = xb$}：$\mathrm{rem}$ 全体に掛かる因子。主不等式の右辺にも $a$ があるので、\textbf{消える}。
+\item \textbf{$f$}：$\mathrm{rem}$ には、素点の個数 $\#\Phi_b$、$\#\Phi_a$ として入る（$f = \varphi(q_0)\,\#\Phi_a$、$\#\Phi_a \le \#\Phi_b\log b$）。右辺の $f$ と、\textbf{$\log b$ ひとつを除いて消える}。$f$ を大きくしても、不等式は緩くならない：$\mathrm{rem}$ も、同じ割合で大きくなる。
+\item \textbf{$b$}：$R$ の引数には入らない。$a = xb$ を通して因子として入り（消える）、残るのは $\log b$ の冪だけ。データは $\log b \le 2x^{\varepsilon}$ で取れる（\lean{eventually_exists_data_scales}）ので、$(\log b)^6 \le 64x^{6\varepsilon}$。逆に言えば、$b$ は $\exp(x^{\varepsilon})$ まで大きく取れる、ほぼ自由な数である。\ref{sec:MI-kinds} の (iii)（$b \ge x^{93}$、$b \ge 9x_1^2$ など）に大きな余裕があるのは、このため。
+\item \textbf{$m$}：\textbf{$\mathrm{rem}$ には、入っていない。}$m$ は、証明の側の数（持ち上げの本数）で、主不等式の左辺に、掛ける数として現れるだけである。$m$ を大きく取れるほど、同じ $\mathrm{rem}$ について、強い評価になる。$m \ge \sqrt{x}$ なら、補題~\ref{lem:MI-oneside} の第一項は $x^{-1/2 + 6\varepsilon}$ の定数倍。
+\item \textbf{$x_1$}：補助の、もっと大きい切れ目。$R_{q_0}(x_1)$、$R_1(x_1)$ は、素数定理で小さい（$\log x_1 \ge x^{\varepsilon/12}$ と取って、$x^{-2}$ 以下。\lean{eventually_abs_primeRemainder_exp_le}）。
+\item \textbf{まとめ。}$a$、$f$、$b$ は、両辺で打ち消し合う、舞台の大きさである（証明が動くために、大きく取る）。評価の強さを決めるのは、$m$ だけ。だから、問題は、「$m$ を、$x$ に対して、どこまで大きく取れるか」になる。答えが $m \approx \sqrt{x}$（\ref{sec:MI-reading}）。
+\end{itemize}
+\end{interpretation}
+
 \section{入力}\label{sec:MI-inputs}
 
 証明が使う定理と、そこから来る量を、並べる。主張の正確な形は、それぞれの文書にある。
@@ -327,7 +371,16 @@ $x^{99} + x^{202}b^2 \le 2x_1^2b^2$ & $x_1 \ge x^{101}$ \\
 \item \textbf{許される誤差は、$fa(\log b)^5 = f\,x\,b\,(\log b)^5$。}$a = xb$ は、長い行の長さである。だから、$m^2\,b$ は、$a = x\,b$ の、$\log b$ の冪倍までしか取れない：$m^2 \lesssim x$。
 \item \textbf{一方、結論は、$m$ が大きいほど強い。}主不等式は $\mathrm{rem} \le fa(\log b)^5/m$。$\mathrm{rem}$ は、$f$ に比例する個数の素点についての和なので、一素点あたりの、素数の和のずれは、$a(\log b)^5/m$ の定数倍以下。素数の和の主項は $a$ の大きさなので、相対的な誤差は $(\log b)^5/m$。
 \item \textbf{合わせると、}$m \approx \sqrt{x}$ が、取れる最大で、相対的な誤差は $x^{-1/2}(\log b)^5$ になる。「$x$ までの素数の和の誤差が、$\sqrt{x}$ の程度」という、リーマン予想の強さの評価に当たる（この読みは、主張の形からの解釈で、主不等式からリーマン予想までの文書の議論と、照らし合わせてはいない）。
-\item \textbf{まだ分からないこと。}なぜ、費用が $m$ に比例するのか：(a) で、分解の片方の階数が $3m$ の程度になる理由、(b) で、$N$ を $b^{22m}$ の大きさに取る理由（主不等式の注釈は、「$m$ 本の持ち上げの超過 $a\log(\bar\kappa M\,\mathrm{rd}_E/2\pi)$ を、$a\log N$ で打ち消す」と言う。定理 A(a) の大きさの側の話である）。この二つが、$m^2 \lesssim x$ の、本当の理由のはずである。
+\item \textbf{レベル $N$ が $b^{22m}$ の大きさである理由}（定理 A(a) の、大きさの勘定。主張と、証明の注釈を読んだ）。持ち上げ一本の、長い行（$a$ の素点の、長さ $a$ の行）の大きさは $s_\infty(a) = \log a! + a\log(M/\Omega)$。一方、素数の和の主項は $s_{\mathrm{main}} = a(\log(a/\bar\kappa) + c_1)$。差は
+\[
+  s_\infty(a) - s_{\mathrm{main}} \;\le\; a\log\frac{\bar\kappa\,M\,\mathrm{rd}_E}{2\pi} + 1 + \tfrac12\log a
+\]
+（\lean{jetSize_sub_mainPrimeSum_le}。「持ち上げ一本の超過」）。$m$ 本ぶんの超過 $m\,a\log(\bar\kappa M\mathrm{rd}_E/2\pi)$ を、源の形式がレベル $N$ で分岐していることから来る利得 $a\log N$ で打ち消す：
+\[
+  m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr) - a\log N \;\le\; 32\,a\log b
+\]
+（\lean{mul_jetSize_sub_mainPrimeSum_sub_le}）。そのために、$\log N \approx m\log(\bar\kappa M\mathrm{rd}_E/2\pi)$ と取ってある。つまり、\textbf{$N$ は、$m$ 本の持ち上げの、無限素点での大きさの超過を、一つの素数で払うための数}で、その代わりに、$p = N$ での指数の損が、$m^2$ に比例して出る（上の (b)）。
+\item \textbf{まだ分からないこと。}(a) で、分解の片方の階数が $3m$ の程度になる理由。(b) で、$N$ での損が $2mfb$ である理由（定理 A の文書の、$p = N$ の節は、まだ書いていない）。超過 $a\log(\bar\kappa M\mathrm{rd}_E/2\pi)$ が、なぜ出るのか（$M$ は、レベルの二つの素数の積。$s_\infty$ の中の $\log(M/\Omega)$ から来る）。
 \end{itemize}
 \end{interpretation}
 
