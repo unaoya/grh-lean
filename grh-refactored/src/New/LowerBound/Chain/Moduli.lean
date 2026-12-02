@@ -190,18 +190,22 @@ lemma CriticalPair.lRatioProd_one_pow (p : D.CriticalPair) (n : ℕ) :
 
 variable (D c f) in
 /-- `c` has absolute value `f` up to a norm power: `‖c ϑ‖² = C (Nm Q)ᵏ (f ϑ)²` for all `m`-fold
-twists `ϑ`, with `Q` the modulus of `ϑ` and with a real `C` and an integer `k` that do not depend on
-`ϑ`. The case `C = 0`, where `c` vanishes for all twists, is allowed. -/
-def HasAbsUpToNormPower : Prop :=
-  ∃ (C : ℝ) (k : ℤ), ∀ ϑ : D.MFoldTwist, ‖c ϑ‖ ^ 2 = C * (ϑ.normQ : ℝ) ^ k * f ϑ ^ 2
+twists `ϑ`, with `Q` the modulus of `ϑ` and with a real `C` independent of `ϑ`. The case `C = 0`,
+where `c` vanishes for all twists, is allowed. -/
+def HasAbsUpToNormPower (k : ℤ) : Prop :=
+  ∃ C : ℝ, ∀ ϑ : D.MFoldTwist, ‖c ϑ‖ ^ 2 = C * (ϑ.normQ : ℝ) ^ k * f ϑ ^ 2
+
+variable (D c f) in
+/-- The modulus law with an integer exponent supplied by the proof of the law. -/
+abbrev HasAbsUpToSomeNormPower : Prop := ∃ k : ℤ, D.HasAbsUpToNormPower c f k
 
 /-- If `c` has absolute value `f` up to a norm power and `c'` has absolute value `f'` up to a norm
 power, then `c * c'` has absolute value `f * f'` up to a norm power. -/
-lemma HasAbsUpToNormPower.mul (hcf : D.HasAbsUpToNormPower c f)
-    (hcf' : D.HasAbsUpToNormPower c' f') : D.HasAbsUpToNormPower (c * c') (f * f') := by
-  obtain ⟨C, k, hc⟩ := hcf
-  obtain ⟨C', k', hc'⟩ := hcf'
-  refine ⟨C * C', k + k', fun ϑ ↦ ?_⟩
+lemma HasAbsUpToSomeNormPower.mul (hcf : D.HasAbsUpToSomeNormPower c f)
+    (hcf' : D.HasAbsUpToSomeNormPower c' f') : D.HasAbsUpToSomeNormPower (c * c') (f * f') := by
+  obtain ⟨k, C, hc⟩ := hcf
+  obtain ⟨k', C', hc'⟩ := hcf'
+  refine ⟨k + k', C * C', fun ϑ ↦ ?_⟩
   have h_ne : (ϑ.normQ : ℝ) ≠ 0 := by
     simp [prod_eq_zero_iff]
   rw [Pi.mul_apply, Pi.mul_apply, norm_mul, mul_pow, hc, hc', zpow_add₀ h_ne]
@@ -209,90 +213,46 @@ lemma HasAbsUpToNormPower.mul (hcf : D.HasAbsUpToNormPower c f)
 
 /-- A function of the twist whose squared norm is a constant times a power of the norm of `𝔪 = ϖᵉ Q`
 has absolute value `1` up to a norm power. -/
-lemma HasAbsUpToNormPower.of_norm_sq_eq_mul_card_zpow (e : ℕ) (C : ℝ) (k : ℤ)
+lemma HasAbsUpToSomeNormPower.of_norm_sq_eq_mul_card_zpow (e : ℕ) (C : ℝ) (k : ℤ)
     (hc : ∀ ϑ : D.MFoldTwist, ‖c ϑ‖ ^ 2 = C * card (D.twistModulus ϑ e).ResidueRing ^ k) :
-    D.HasAbsUpToNormPower c 1 := by
-  refine ⟨C * (((∏ i, (D.chosenPlace i).q) ^ e : ℕ) : ℝ) ^ k, k, fun ϑ ↦ ?_⟩
+    D.HasAbsUpToSomeNormPower c 1 := by
+  refine ⟨k, C * (((∏ i, (D.chosenPlace i).q) ^ e : ℕ) : ℝ) ^ k, fun ϑ ↦ ?_⟩
   simp [hc, card_residueRing_twistModulus, mul_zpow, mul_assoc]
 
-lemma HasAbsUpToNormPower.one : D.HasAbsUpToNormPower 1 1 := ⟨1, 0, by simp⟩
+lemma HasAbsUpToSomeNormPower.one : D.HasAbsUpToSomeNormPower 1 1 := ⟨0, 1, by simp⟩
 
-lemma HasAbsUpToNormPower.const (a : ℂ) : D.HasAbsUpToNormPower (fun _ : D.MFoldTwist ↦ a) 1 :=
-  ⟨‖a‖ ^ 2, 0, by simp⟩
+lemma HasAbsUpToSomeNormPower.const (a : ℂ) : D.HasAbsUpToSomeNormPower (fun _ : D.MFoldTwist ↦ a) 1 :=
+  ⟨0, ‖a‖ ^ 2, by simp⟩
 
-lemma HasAbsUpToNormPower.inv (h : D.HasAbsUpToNormPower c f) : D.HasAbsUpToNormPower c⁻¹ f⁻¹ := by
-  obtain ⟨C, k, hc⟩ := h
-  exact ⟨C⁻¹, -k, fun ϑ ↦ by simp [hc, zpow_neg, mul_comm, mul_left_comm]⟩
+lemma HasAbsUpToSomeNormPower.inv (h : D.HasAbsUpToSomeNormPower c f) : D.HasAbsUpToSomeNormPower c⁻¹ f⁻¹ := by
+  obtain ⟨k, C, hc⟩ := h
+  exact ⟨-k, C⁻¹, fun ϑ ↦ by simp [hc, zpow_neg, mul_comm, mul_left_comm]⟩
 
 /-- If each `γ a` has absolute value `F a` up to a norm power, then the product of the `γ a` has as
 absolute value up to a norm power the product of the `F a`. -/
-lemma HasAbsUpToNormPower.prod {A : Type} {s : Finset A} {γ : A → D.MFoldTwist → ℂ}
-    {F : A → D.MFoldTwist → ℝ} (h : ∀ a ∈ s, D.HasAbsUpToNormPower (γ a) (F a)) :
-    D.HasAbsUpToNormPower (∏ a ∈ s, γ a) (∏ a ∈ s, F a) := by
+lemma HasAbsUpToSomeNormPower.prod {A : Type} {s : Finset A} {γ : A → D.MFoldTwist → ℂ}
+    {F : A → D.MFoldTwist → ℝ} (h : ∀ a ∈ s, D.HasAbsUpToSomeNormPower (γ a) (F a)) :
+    D.HasAbsUpToSomeNormPower (∏ a ∈ s, γ a) (∏ a ∈ s, F a) := by
   induction s using Finset.cons_induction with
-  | empty => simpa using HasAbsUpToNormPower.one
+  | empty => simpa using HasAbsUpToSomeNormPower.one
   | cons a s ha ih =>
     simpa only [prod_cons] using
       (h a (mem_cons_self a s)).mul (ih fun b hb ↦ h b (mem_cons_of_mem hb))
 
-/-- A twist with norm greater than one and nonzero ratio recovers the exponent by logarithms. -/
-noncomputable def normDivLogExponent (c : D.MFoldTwist → ℂ) (f : D.MFoldTwist → ℝ)
-    (ϑ : D.MFoldTwist) : ℝ :=
-  2 * Real.log (‖c ϑ / c 1‖ / f ϑ) / Real.log ϑ.normQ
-
-/-- For a modulus law all informative twists recover the same integer exponent. The value of the
-formula is immaterial when there is no such twist. -/
-noncomputable def normDivExponent (c : D.MFoldTwist → ℂ) (f : D.MFoldTwist → ℝ) : ℤ :=
-  Int.floor (sSup (normDivLogExponent c f '' {ϑ | 1 < ϑ.normQ ∧ f ϑ ≠ 0}))
-
-/-- Let `c` and `f` be a complex and a real function of the `m`-fold twist `ϑ`, and write
-`N(Q) = ϑ.normQ` for the norm of the modulus `Q` of `ϑ`. Suppose `c` has absolute value `f` up to a
-norm power, that is `‖c ϑ‖² = C N(Q)ᵏ (f ϑ)²` with `C` and `k` independent of `ϑ`, and that `f ≥ 0`,
-`f 1 = 1` and `c 1 ≠ 0` at the trivial twist `1`. Then the computed exponent gives
-`‖c ϑ / c 1‖ = N(Q) ^ (e / 2) * f ϑ` for all `ϑ`. -/
-lemma HasAbsUpToNormPower.normDivExponent_spec {c : D.MFoldTwist → ℂ} {f : D.MFoldTwist → ℝ}
-    (h_abs : D.HasAbsUpToNormPower c f) (hf_one : f 1 = 1) (hf : ∀ ϑ : D.MFoldTwist, 0 ≤ f ϑ)
-    (hc : c 1 ≠ 0) :
-    ∀ ϑ : D.MFoldTwist, ‖c ϑ / c 1‖ =
-      (ϑ.normQ : ℝ) ^ ((normDivExponent c f : ℝ) / 2) * f ϑ := by
-  obtain ⟨C, k, h_norm⟩ := h_abs
+/-- At a fixed norm exponent, divide by the value at the trivial twist to cancel the constant. -/
+lemma HasAbsUpToNormPower.norm_div_eq {c : D.MFoldTwist → ℂ} {f : D.MFoldTwist → ℝ}
+    {k : ℤ} (h_abs : D.HasAbsUpToNormPower c f k) (hf_one : f 1 = 1)
+    (hf : ∀ ϑ : D.MFoldTwist, 0 ≤ f ϑ) (hc : c 1 ≠ 0) (ϑ : D.MFoldTwist) :
+    ‖c ϑ / c 1‖ = (ϑ.normQ : ℝ) ^ (k / 2 : ℝ) * f ϑ := by
+  obtain ⟨C, h_norm⟩ := h_abs
   have hC : ‖c 1‖ ^ 2 = C := by simp [h_norm, hf_one, toAutChar_one_and_toTwist_one_and_Q_one]
-  have h_eq (ϑ : D.MFoldTwist) :
-      ‖c ϑ / c 1‖ = (ϑ.normQ : ℝ) ^ (k / 2 : ℝ) * f ϑ := by
-    have h_sq : ((ϑ.normQ : ℝ) ^ (k / 2 : ℝ)) ^ 2 = (ϑ.normQ : ℝ) ^ k := by
-      rw [← Real.rpow_natCast, ← Real.rpow_mul (Nat.cast_nonneg _), Nat.cast_ofNat,
-        div_mul_cancel₀ _ two_ne_zero, Real.rpow_intCast]
-    refine (pow_left_inj₀ (norm_nonneg _) (mul_nonneg (by positivity) (hf ϑ)) two_ne_zero).1 ?_
-    rw [norm_div, div_pow, div_eq_iff (pow_ne_zero 2 (norm_ne_zero_iff.2 hc)), h_norm ϑ, mul_pow,
-      h_sq, hC]
-    ring
-  have h_log (ϑ : D.MFoldTwist) (h : 1 < ϑ.normQ ∧ f ϑ ≠ 0) :
-      normDivLogExponent c f ϑ = k := by
-    have hQ : (1 : ℝ) < ϑ.normQ := by exact_mod_cast h.1
-    have hlog : Real.log ϑ.normQ ≠ 0 := (Real.log_pos hQ).ne'
-    rw [normDivLogExponent, h_eq, mul_div_cancel_right₀ _ h.2,
-      Real.log_rpow (zero_lt_one.trans hQ)]
-    apply (div_eq_iff hlog).2
-    ring
-  intro ϑ
-  by_cases h : 1 < ϑ.normQ ∧ f ϑ ≠ 0
-  · have h_image :
-        normDivLogExponent c f '' {t | 1 < t.normQ ∧ f t ≠ 0} = {(k : ℝ)} := by
-      ext x
-      constructor
-      · rintro ⟨t, ht, rfl⟩
-        exact Set.mem_singleton_iff.mpr (h_log t ht)
-      · intro hx
-        exact ⟨ϑ, h, (h_log ϑ h).trans (Set.mem_singleton_iff.mp hx).symm⟩
-    rw [normDivExponent, h_image, csSup_singleton, Int.floor_intCast]
-    exact h_eq ϑ
-  · rw [h_eq]
-    by_cases hf₀ : f ϑ = 0
-    · simp [hf₀]
-    have hQ_le : ϑ.normQ ≤ 1 := le_of_not_gt fun hQ ↦ h ⟨hQ, hf₀⟩
-    have hQ_pos : 0 < ϑ.normQ := Nat.pos_of_ne_zero (by simp [prod_eq_zero_iff])
-    have hQ : ϑ.normQ = 1 := by omega
-    simp [hQ]
+  have h_sq : ((ϑ.normQ : ℝ) ^ (k / 2 : ℝ)) ^ 2 = (ϑ.normQ : ℝ) ^ k := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul (Nat.cast_nonneg _), Nat.cast_ofNat,
+      div_mul_cancel₀ _ two_ne_zero, Real.rpow_intCast]
+  refine (pow_left_inj₀ (norm_nonneg _) (mul_nonneg (by positivity) (hf ϑ)) two_ne_zero).1 ?_
+  rw [norm_div, div_pow, div_eq_iff (pow_ne_zero 2 (norm_ne_zero_iff.2 hc)), h_norm ϑ, mul_pow,
+    h_sq, hC]
+  ring
 
 /-- Let `p = (ν, z)` be a critical pair, `e ≠ 0`, and `c` a complex function of the `m`-fold twist
 `ϑ`. Write `Q` for the modulus of `ϑ` and `𝔪 = ϖᵉ Q`, with `(ϖ)` the product of the chosen places.
@@ -303,8 +263,8 @@ lemma CriticalPair.hasAbsUpToNormPower_of_norm_sq_eq_lValueProd {c : D.MFoldTwis
     (p : D.CriticalPair) (e : ℕ) [NeZero e] (n : ℕ) {C : ℝ}
     (hc : ∀ ϑ : D.MFoldTwist, ‖c ϑ‖ ^ 2 =
       C * lValueProd (D.twistModulus ϑ e).places (p.character * ϑ.toAutChar ^ n)⁻¹ p.z) :
-    D.HasAbsUpToNormPower c fun ϑ : D.MFoldTwist ↦ D.lRatioProd p.character p.z (ϑ.pow n) := by
-  refine ⟨C * lValueProd {w | D.IsChosen w} p.character p.z, (p.z ^ 2 : ℕ), fun ϑ ↦ ?_⟩
+    D.HasAbsUpToSomeNormPower c (fun ϑ : D.MFoldTwist ↦ D.lRatioProd p.character p.z (ϑ.pow n)) := by
+  refine ⟨(p.z ^ 2 : ℕ), C * lValueProd {w | D.IsChosen w} p.character p.z, fun ϑ ↦ ?_⟩
   have h_prod : lValueProd ({w | D.IsChosen w} ∪ ϑ.Q) (p.character * ϑ.toAutChar ^ n)⁻¹ p.z =
       lValueProd {w | D.IsChosen w} p.character p.z * (ϑ.normQ : ℝ) ^ p.z ^ 2 *
         D.lRatioProd p.character p.z (ϑ.pow n) ^ 2 :=

@@ -1,18 +1,18 @@
 ## grh-snapshot：辞書 `Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` の部品
 
-辞書（New.ThetaFunction.Vacuum.StandardDataProducts:555、71 行）の閉包：New の宣言 257、Lib の宣言 2759。
+辞書（New.ThetaFunction.Vacuum.StandardDataProducts:555、71 行）の閉包：New の宣言 261、Lib の宣言 2759。
 
 | 部品 | モジュール | 種類 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | 役割 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `exists_isVacuumExpansion` | ThetaFunction.Vacuum.StandardDataProducts | thm | 224 | 2140 | 2675 | 65 | 315 | `Lib.Weil.MixedModel`（170）、`Lib.Weil.Construction`（31）、`Lib.Adelic.HermitianIsometries`（28）、`Lib.Adelic.Unitary`（20） | 真空の展開（フーリエ反転で整な真空を一つのベクトル F の平行移動で書く） |
-| `IsVacuumExpansion.coprime` | ThetaFunction.Vacuum.StandardDataProducts | thm | 156 | 1438 | 2360 | 1 | 0 |  |  |
-| `IsVacuumExpansion.intVacuum_eq_sum` | ThetaFunction.Vacuum.StandardDataProducts | thm | 156 | 1438 | 2360 | 1 | 0 |  |  |
-| `IsVacuumExpansion.isTightFrame` | ThetaFunction.Vacuum.StandardDataProducts | thm | 156 | 1438 | 2360 | 1 | 0 |  |  |
-| `IsVacuumExpansion.jetSeries_eq_prod` | ThetaFunction.Vacuum.StandardDataProducts | thm | 156 | 1438 | 2360 | 1 | 0 |  |  |
-| `IsVacuumExpansion.mem_finitePart` | ThetaFunction.Vacuum.StandardDataProducts | thm | 156 | 1438 | 2360 | 1 | 0 |  |  |
-| `IsVacuumExpansion.nsmul_mem_stdLattice` | ThetaFunction.Vacuum.StandardDataProducts | thm | 156 | 1438 | 2360 | 1 | 0 |  |  |
-| `standardData` | ThetaFunction.Vacuum.IntegralVacuum | def | 154 | 1414 | 2360 | 1 | 0 |  | Standard data at `p`: the span over the ring `embValRing` (the complex numbers that the `p`-adic place sends to integers) of the translates of the integral vacuum by the points that `δ` makes integral above `p`. |
-| `intVacuum` | ThetaFunction.Vacuum.IntegralVacuum | def | 152 | 1400 | 2359 | 0 | 0 |  | The integral vacuum: the vacuum of a space of rank `n` times `vacuumScale ^ n`. |
+| `exists_isVacuumExpansion` | ThetaFunction.Vacuum.StandardDataProducts | thm | 228 | 2178 | 2675 | 65 | 315 | `Lib.Weil.MixedModel`（170）、`Lib.Weil.Construction`（31）、`Lib.Adelic.HermitianIsometries`（28）、`Lib.Adelic.Unitary`（20） | 真空の展開（フーリエ反転で整な真空を一つのベクトル F の平行移動で書く） |
+| `IsVacuumExpansion.coprime` | ThetaFunction.Vacuum.StandardDataProducts | thm | 160 | 1476 | 2360 | 1 | 0 |  |  |
+| `IsVacuumExpansion.intVacuum_eq_sum` | ThetaFunction.Vacuum.StandardDataProducts | thm | 160 | 1476 | 2360 | 1 | 0 |  |  |
+| `IsVacuumExpansion.isTightFrame` | ThetaFunction.Vacuum.StandardDataProducts | thm | 160 | 1476 | 2360 | 1 | 0 |  |  |
+| `IsVacuumExpansion.jetSeries_eq_prod` | ThetaFunction.Vacuum.StandardDataProducts | thm | 160 | 1476 | 2360 | 1 | 0 |  |  |
+| `IsVacuumExpansion.mem_finitePart` | ThetaFunction.Vacuum.StandardDataProducts | thm | 160 | 1476 | 2360 | 1 | 0 |  |  |
+| `IsVacuumExpansion.nsmul_mem_stdLattice` | ThetaFunction.Vacuum.StandardDataProducts | thm | 160 | 1476 | 2360 | 1 | 0 |  |  |
+| `standardData` | ThetaFunction.Vacuum.IntegralVacuum | def | 158 | 1452 | 2360 | 1 | 0 |  | Standard data at `p`: the span over the ring `embValRing` (the complex numbers that the `p`-adic place sends to integers) of the translates of the integral vacuum by the points that `δ` makes integral above `p`. |
+| `intVacuum` | ThetaFunction.Vacuum.IntegralVacuum | def | 156 | 1438 | 2359 | 0 | 0 |  | The integral vacuum: the vacuum of a space of rank `n` times `vacuumScale ^ n`. |
 | `mem_thetaMultiples_of_jetSeries_eq_prod` | ThetaFunction.Vacuum.StandardDataProducts | thm | 96 | 701 | 2131 | 4 | 71 | `Lib.CM.Integrality`（65）、`Lib.General.Algebra`（4）、`Lib.CM.Sigma`（2） | 平行移動したものが θ の積の倍数に入る（一つの曲線の整数性を当てる） |
 | `thetaMultiples` | ThetaFunction.Vacuum.StandardDataProducts | def | 87 | 599 | 1884 | 0 | 0 |  | θ の積の倍数の加群（帰納法で使う） |
 | `exists_rho_finiteImage_eq_and_mem_integralAfter` | ThetaFunction.Vacuum.StandardDataProducts | thm | 94 | 676 | 1348 | 7 | 6 | `Lib.Adelic.FiniteAdeles`（6） | アデールの平行移動を有理点の平行移動に直す |

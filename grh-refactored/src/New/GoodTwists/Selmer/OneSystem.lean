@@ -389,20 +389,16 @@ def selmerRelationMatrix (ρ : Gal(Ω/E) → Matrix n n Λ) (S : Set (FinPlace E
 
 attribute [local instance low] Fintype.ofFinite
 
-/-- Let `ρ` be a function from `Gal(Ω/E)` to matrices over a ring `Λ`, let `L` be a set of relations
-`∑ γ, f γ • c γ = 0` with matrix coefficients over `Λ`, let `G'` be an open subgroup, let `m ≠ 0`
-and let `S` be a finite set of primes of `E`. There is one matrix `A` over `Λ`, with columns indexed
-by a finite type `k`, such that for every `ev : Λ → O'` and every `O'`-module `B` killed by `m`, if
-`G'` acts trivially on `B ^ n` through `ev ρ`, the Selmer module of `ev ρ` in `B ^ n` is isomorphic
-to the kernel of `ev A` on `B ^ k`. -/
-theorem selmerRelationMatrix_spec (ρ : Gal(Ω/E) → Matrix n n Λ)
+/-- Descent through the finite quotient identifies Selmer cocycles with the kernel of the
+relation matrix. Its inverse pulls back a function on the quotient. -/
+def selmerRelationMatrixEquiv (ρ : Gal(Ω/E) → Matrix n n Λ)
     (G' : OpenSubgroup Gal(Ω/E)) (m : ℕ) (L : Set (Gal(Ω/E) →₀ Matrix n n Λ))
     (G'' : OpenNormalSubgroup Gal(Ω/E)) (h_zero : CocyclesVanishOn G' m S G'') :
     ∀ (O' : Type) [CommRing O'] (ev : Λ →+* O') (B : Type) [AddCommGroup B] [Module O' B],
       (∀ b : B, m • b = 0) →
       (∀ g ∈ G', ∀ b : n → B, (ρ g).map ev • b = b) →
-      Nonempty (selmerModule (fun g : Gal(Ω/E) ↦ (ρ g).map ev) S (mapRel ev '' L) B ≃ₗ[O']
-        matrixKernel ((selmerRelationMatrix ρ S L G'').map ev) B) := by
+      selmerModule (fun g : Gal(Ω/E) ↦ (ρ g).map ev) S (mapRel ev '' L) B ≃ₗ[O']
+        matrixKernel ((selmerRelationMatrix ρ S L G'').map ev) B := by
   -- The cocycles factor through one finite quotient `𝒢` of `Gal(Ω/E)`, and `A` is the matrix of
   -- the equations that define the Selmer module among the functions on `𝒢`.
   let H : Subgroup Gal(Ω/E) := G''.toSubgroup
@@ -445,10 +441,26 @@ theorem selmerRelationMatrix_spec (ρ : Gal(Ω/E) → Matrix n n Λ)
     have h_pull : pull (fun (c, i) ↦ z c.out i) = z := by
       funext g
       obtain ⟨g'', hg''⟩ : ∃ g'' : H, (π g).out = g * g'' := QuotientGroup.mk_out_eq_mul H g
-      change z (π g).out = z g
-      rw [hg'', h_inv z hz]
+      exact (congrArg z hg'').trans (h_inv z hz g g'')
     exact ⟨_, (h_mem _).2 (by rwa [h_pull]), h_pull⟩
-  exact ⟨((Submodule.equivMapOfInjective pull h_inj Ker).trans (.ofEq _ Sel h_map)).symm⟩
+  exact ((Submodule.equivMapOfInjective pull h_inj Ker).trans (.ofEq _ Sel h_map)).symm
+
+/-- Let `ρ` be a function from `Gal(Ω/E)` to matrices over a ring `Λ`, let `L` be a set of relations
+`∑ γ, f γ • c γ = 0` with matrix coefficients over `Λ`, let `G'` be an open subgroup, let `m ≠ 0`
+and let `S` be a finite set of primes of `E`. The relation matrix `A` has columns indexed
+by a finite type `k`. For every `ev : Λ → O'` and every `O'`-module `B` killed by `m`, if
+`G'` acts trivially on `B ^ n` through `ev ρ`, the Selmer module of `ev ρ` in `B ^ n` is isomorphic
+to the kernel of `ev A` on `B ^ k`. -/
+theorem selmerRelationMatrix_spec (ρ : Gal(Ω/E) → Matrix n n Λ)
+    (G' : OpenSubgroup Gal(Ω/E)) (m : ℕ) (L : Set (Gal(Ω/E) →₀ Matrix n n Λ))
+    (G'' : OpenNormalSubgroup Gal(Ω/E)) (h_zero : CocyclesVanishOn G' m S G'') :
+    ∀ (O' : Type) [CommRing O'] (ev : Λ →+* O') (B : Type) [AddCommGroup B] [Module O' B],
+      (∀ b : B, m • b = 0) →
+      (∀ g ∈ G', ∀ b : n → B, (ρ g).map ev • b = b) →
+      Nonempty (selmerModule (fun g : Gal(Ω/E) ↦ (ρ g).map ev) S (mapRel ev '' L) B ≃ₗ[O']
+        matrixKernel ((selmerRelationMatrix ρ S L G'').map ev) B) := by
+  intro O' _ ev B _ _ hm h_triv
+  exact ⟨selmerRelationMatrixEquiv ρ G' m L G'' h_zero O' ev B hm h_triv⟩
 
 /-- The matrices `ψ_x(g) ρ(g)` over `O'`, where `ψ_x(g)` is the value of
 `ψ_X(g) = universalChar h g` at the point `x` and `ρ(g)` is mapped by `e`. The function `ψ_x` need

@@ -4,31 +4,17 @@ public import New.ThetaLift.HeckeValues.MonomialWeylCoefficients
 public import New.AutomorphicForm.ChosenLevelPlaces
 public import New.JetEstimates.Sharpness.BoundAttained
 public import New.LowerBound.ComparisonOperator.CarrierFormExchanges
-public import New.Exchange.FirstExchange
-public import Lib.SiegelWeil.RallisInner.Reproduction
-public import New.Exchange.ExplicitMatching.DefiniteExchange
-public import New.LowerBound.ComparisonOperator.FirstFactorBounds
-public import New.AutomorphicForm.Levels.FirstFactorModulus
 public import New.NumberTheory.Twist.TrivialTwist
 public import New.NumberTheory.LValues.TwistRatio.CriticalPairRatio
-public import New.ThetaLift.GoodLifts.TwistGoodLifts
 public import New.NumberTheory.Fields.ChosenPlaces.CriticalPairRamification
 public import New.GoodTwists.Statement
-public import New.GoodTwists.FirstOrder.ClearingBound
 public import New.ThetaLift.HeckeValues.CharacterLiftNorm
 public import New.ThetaLift.Descent.PointForms
 public import New.ThetaLift.Descent.FalseLifts
-public import New.NumberTheory.Fields.PadicPlaces
 public import Lib.LocalGL.Shintani.LabelCharacters
 public import New.ThetaLift.AuxiliaryPair
 public import New.Lattice.Heights
-public import New.LowerBound.ComparisonOperator.LineCoordinates
-public import New.JetEstimates.Kernels.DefiniteKernelSize
-public import New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm
-public import New.NumberTheory.Fields.FieldSizes.JetSizeBound
 public import New.NumberTheory.Size.PrimeSumBounds
-public import New.AutomorphicForm.ClassCounts.ClassNumberBounds
-public import New.AutomorphicForm.ClassCounts.ClassCount
 public import New.LowerBound.ComparisonOperator.PeriodsOfFalseLifts
 public import New.JetEstimates.HeckeValues.AlgebraicPartJetBounds
 public import New.LowerBound.HeckeValues.LiftHeights
@@ -56,7 +42,7 @@ twists along a family `θ` with `New.Data.IsRegularFamily`.
   a twist `ϑ`, some test form has a pairing of small valuation with the lift
   `New.Data.CriticalPair.normalizedPairLift` of a main pair.
 * `New.Data.heightLe_inv_ratio`: the inverse ratios of a main pair have height at most
-  `6 denominatorBudget - directionAmount`.
+  `mainPairInverseRatioLogError - directionAmount`.
 * `New.Data.heckeValueRatioFactors`: the quotient of the Hecke values
   `New.Data.heckeValueProd j` at a twist and at `1` as a product of ratios of L-values.
 * `New.Data.heightLe_inv_heckeValueProd_div`: a bound for the height of the inverse of this
@@ -928,6 +914,12 @@ theorem exists_isTestForm_le_norm_inner_normalizedPairLift {j : D.LiftIndex} {ma
         rw [mul_div_assoc, ← Nat.cast_pow, map_mul, norm_mul, map_natCast]
         exact mul_le_of_le_one_left (norm_nonneg _) (norm_natCast_le_one ..)
 
+/-- The logarithmic errors for the untwisted norm, projection denominators, two auxiliary
+ratios and the two conjugate test-form multipliers in the inverse ratio of one main pair. -/
+def mainPairInverseRatioLogError (D : Data P) : ℝ :=
+  (D.x ^ 33 + 8 * D.f) + D.denominatorBudget + 2 * D.x₁ +
+    2 * (D.f * D.m / D.k * D.b + 3 * D.x ^ 34)
+
 /-- Let `θ ι` be `m`-fold twists (characters of weight zero whose first `m` powers are ramified at
 every place of the modulus), one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. Let them form a
 regular family (`IsRegularFamily`): the modulus is prime to `p`, the inverse ratios of `L`-values of
@@ -935,11 +927,11 @@ ramified pairs have height at most the second cut-off `x₁ = D.x₁`, and the l
 of projections to lifts add up over `p` to at most `denominatorBudget`. Let `mainPair = (ν, z)` be a main
 pair for `j` (`IsMainPair`) and `mainPair.ratio ϑ = |L(z, (ν ϑ)⁻¹)| / |L(z, ν⁻¹)|`, without the Euler
 factors at the level. Then the family over `ι` of the inverse ratios at `ϑ = (θ ι) ^ j` has height
-(`New.HeightLe`) at most `6 denominatorBudget - directionAmount`. Here
+(`New.HeightLe`) at most `mainPairInverseRatioLogError - directionAmount`. Here
 `denominatorBudget = f a log³ b / (m k)`. -/
 theorem heightLe_inv_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegularFamily θ)
     (j : D.LiftIndex) (mainPair : D.CriticalPair) (hMainPair : mainPair.IsMainPair j) :
-    HeightLe (6 * D.denominatorBudget - D.directionAmount) fun ι : PrimePadicIso ↦
+    HeightLe (D.mainPairInverseRatioLogError - D.directionAmount) fun ι : PrimePadicIso ↦
       (mainPair.ratio ((θ ι).powTwist j))⁻¹ := by
   -- Up to a power of `N(Q)`, the inverse ratio is `‖φ₁‖² / ‖φ‖²` for the untwisted lift `φ₁` and
   -- the twisted lift `φ`. With test forms `Ξ`, `Ξ'` at `ι` and at its conjugate it is the product
@@ -959,9 +951,6 @@ theorem heightLe_inv_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegu
     simpa [CriticalPair.IsRamified, hχ₂] using
       D.chiMLocal_zpow_ne_one_iff_isChosen 1 one_ne_zero (by omega)
   obtain ⟨c₀, hc₀_ne, hc₀_small, h_test⟩ := exists_isTestForm_le_norm_inner_normalizedPairLift hMainPair hq₂
-  have h_budget : D.f * D.m / D.k * D.b + 3 * D.x ^ 34 ≤ D.denominatorBudget := D.le_of_hasLogBound
-  have hc₀_le (σ : ℂ ≃+* ℂ) : ‖σ c₀‖ ≤ exp D.denominatorBudget :=
-    (hc₀_small σ).trans (exp_le_exp.2 h_budget)
   let φ (ι : PrimePadicIso) := CriticalPair.normalizedPairLift h_rank ((θ ι).powTwist j)
   let ρ (ι : PrimePadicIso) : ℂ := q₂.ratio ((θ ι).powTwist j)
   -- Multiply the bounds at `ι` and at its conjugate; `ρ` is real.
@@ -1012,18 +1001,19 @@ theorem heightLe_inv_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegu
     rw [← mul_div_assoc, map_div₀, norm_div, div_le_iff₀' (h_pos ι), ← div_le_iff₀ (exp_pos _),
       div_eq_mul_inv, ← h_exp]
     exact h_both ι
-  have h_pair_arch (σ : ℂ ≃+* ℂ) : ‖σ (c₀ * star c₀)‖ ≤ exp (2 * D.denominatorBudget) := by
+  have h_pair_arch (σ : ℂ ≃+* ℂ) : ‖σ (c₀ * star c₀)‖ ≤ exp (2 * (D.f * D.m / D.k * D.b + 3 * D.x ^ 34)) := by
     rw [two_mul, exp_add, map_mul]
-    exact norm_mul_le_of_le (hc₀_le σ) (hc₀_le (.trans starRingAut σ))
-  have h_pair : HeightLe (2 * D.denominatorBudget + ∑ τ, D.primeSum (D.weight τ) τ)
+    exact norm_mul_le_of_le (hc₀_small σ) (hc₀_small (.trans starRingAut σ))
+  have h_pair : HeightLe (2 * (D.f * D.m / D.k * D.b + 3 * D.x ^ 34) + ∑ τ, D.primeSum (D.weight τ) τ)
       (fun ι ↦ ρ ι ^ 2 / pairing ι) :=
     HeightLe.of_mul_le (e := primeCost) (mul_ne_zero hc₀_ne (star_ne_zero.2 hc₀_ne))
       h_pair_arch h_pair_local fun T hT ↦
         add_le_add_right (D.sum_localPrimeSumTotal_mul_log_le T hT) _
   refine ((((heightLe_norm_normalizedPairLift_sq hMainPair).mul h_proj).mul
     ((hθ.height_le j q₂ 1 h_ram).pow 2)).mul h_pair).mono ?_ fun ι ↦ ?_
-  · rw [directionAmount, sum_sub_distrib, Nat.cast_ofNat]
-    linarith [(D.le_of_hasLogBound : D.x₁ ≤ D.denominatorBudget)]
+  · rw [mainPairInverseRatioLogError, directionAmount, sum_sub_distrib]
+    ring_nf
+    exact le_rfl
   -- `‖φ‖²` is the product of the two pairings over the pairing of the projections.
   have h_ne : inner ℂ (Ξ ι) (φ ι) * inner ℂ (φ ι) (Ξ' ι) ≠ 0 := fun h ↦ by simpa [h] using h_pos ι
   have h_norm : inner ℂ ((ℂ ∙ φ ι).starProjection (Ξ ι)) ((ℂ ∙ φ ι).starProjection (Ξ' ι)) =
@@ -1180,13 +1170,13 @@ denominators of projections to lifts add up over `p` to at most `denominatorBudg
 three pairs `exchangePair j i`, twisted by `ϑ` or its inverse: the pair made from the character of
 the `j`-th lift, and two flat pairs of tame parts `D.chiMLocal ^ (± j)` at the points `m` and
 `m / 2`. Then the family over `ι` of the inverse ratios of its value at `(θ ι) ^ j` to its value at
-`1` has height (`New.HeightLe`) at most `10 m x₁ + k (6 denominatorBudget - directionAmount)`.
+`1` has height (`New.HeightLe`) at most `10 m x₁ + k (mainPairInverseRatioLogError - directionAmount)`.
 The proof uses `heckeValueRatioFactors`. -/
 theorem heightLe_inv_heckeValueProd_div {θ : PrimePadicIso → D.MFoldTwist}
     (hθ : D.IsRegularFamily θ) (j : D.LiftIndex) :
-    HeightLe (10 * D.m * D.x₁ + D.k * (6 * D.denominatorBudget - D.directionAmount))
+    HeightLe (10 * D.m * D.x₁ + D.k * (D.mainPairInverseRatioLogError - D.directionAmount))
       fun ι : PrimePadicIso ↦ (heckeValueProd j ((θ ι).powTwist j) / heckeValueProd j 1)⁻¹ := by
-  -- A main pair costs `6 denominatorBudget - directionAmount`, and a ramified pair costs `x₁`.
+  -- A main pair costs `mainPairInverseRatioLogError - directionAmount`, and a ramified pair costs `x₁`.
   have spec := heckeValueRatioFactors_spec j
   set e := heckeRatioExponent j
   set A := heckeMainIndices D
@@ -1195,7 +1185,7 @@ theorem heightLe_inv_heckeValueProd_div {θ : PrimePadicIso → D.MFoldTwist}
   set q := heckeRamifiedPair j
   set s := heckeRatioSign
   obtain ⟨hA, hB, h_main, h_ram, h_eq⟩ := spec
-  have h_height_main : HeightLe (∑ _a ∈ A, (6 * D.denominatorBudget - D.directionAmount))
+  have h_height_main : HeightLe (∑ _a ∈ A, (D.mainPairInverseRatioLogError - D.directionAmount))
       (∏ a ∈ A, fun ι ↦ ((p a).ratio ((θ ι).powTwist j))⁻¹) :=
     HeightLe.prod fun a ha ↦ heightLe_inv_ratio hθ j _ (h_main a ha)
   have h_height_ram : HeightLe (∑ _b ∈ B, D.x₁)

@@ -60,7 +60,7 @@ lemma gaugeLe_compositeLift_at_N {ϑ : D.TameChar} {Ψ : D.Translations →₀ �
   let r (j : ℕ) : ℕ := 2 * D.f * (D.n (j + 1) * D.n j)
   have h_direct : GaugeLe (D.diagPointN D.m) (D.N ^ ∑ j ∈ Finset.range D.m, (r j : ℝ))
       (chainCombination ϑ Ψ direct D.m ψ) :=
-    hΨ.isWeakChainDatum.gaugeLe_chain ϑ.coprime.coprime_mul_left
+    hΨ.isWeakChainDatum_of_exp.gaugeLe_chain ϑ.coprime.coprime_mul_left
       (fun j ↦ D.schrodingerOpAtN ϑ j directDatum)
       (fun j _ _ a b hb ↦ D.omega_schrodingerOpAtN_directDatum ϑ j _ a ⟨b, hb⟩) D.diagPointN
       (fun x _ j _ ↦ by

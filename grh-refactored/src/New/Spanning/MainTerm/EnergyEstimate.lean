@@ -331,43 +331,52 @@ lemma sieve_constant_le [S.IsAdmissible] {kPred numSieved : ℕ} (hk : 𝔰.k = 
     field_simp [volÔ_ne_zero (E := E)]
   have h_mass : S.scaledSiegelConst * w * ((∏ v, (1 + S.b⁻¹ ^ 10) / (S.besselSystem v).deg) *
       ((1 + S.b⁻¹ ^ 6) / (S.b ^ (6 * 𝔰.k)) ^ numSieved)) ≤
-        (1 + S.b⁻¹ ^ 9) * (1 + S.b⁻¹ ^ 9) * (1 + S.b⁻¹ ^ 6) * y := by
-    grw [prod_div_distrib, prod_const, card_univ, ← besselDegree, h_const,
-      one_add_inv_pow_ten_pow_le]
+        (1 + S.b⁻¹ ^ 9) * (1 + S.b⁻¹ ^ 10) ^ f * (1 + S.b⁻¹ ^ 6) * y := by
+    grw [prod_div_distrib, prod_const, card_univ, ← besselDegree, h_const]
     refine le_of_eq ?_
-    simp only [y, inv_pow (S.b ^ (6 * 𝔰.k))]
+    simp only [y, f, inv_pow (S.b ^ (6 * 𝔰.k))]
     field_simp
-  -- The errors: they are at most `b ^ (O(n⁹ f))` times `dim` times the identity second moment,
-  -- which is at most `b ^ (-11 𝔰.k f)` times the main second moment.
+  let decayFactor := S.b ^ (2403 * 𝔰.n ^ 9 * f) * S.b ^ (𝔰.n ^ 9 * f)
   have h_error : S.scaledSiegelConst * w * (S.b ^ (2403 * 𝔰.n ^ 9 * f) * S.decayConst) ≤
-      S.b⁻¹ ^ 10 * y := by
-    have h_exp : 2403 * 𝔰.n ^ 9 * f + 𝔰.n ^ 9 * f + 2 * 𝔰.k * f + (10 + 6 * 𝔰.k * numSieved) ≤
-        11 * (𝔰.k * f) := by
-      have h_rank : 512000 * 𝔰.n ^ 9 ≤ 𝔰.k := S.pow_le_k.trans_eq' (by ring)
-      linarith [Nat.mul_le_mul_right f h_rank, Nat.mul_le_mul_left 𝔰.k h_numSieved,
-        show 0 < 𝔰.n ^ 9 * f from Nat.mul_pos (by positivity) Fintype.card_pos]
+      decayFactor * (card S.BesselCoord * S.identitySecondMoment * S.unipotentCovolume ^ 2) := by
     calc
       _ = S.b ^ (2403 * 𝔰.n ^ 9 * f) * (S.scaledSiegelConst * w * S.decayConst) := by ring
       _ ≤ S.b ^ (2403 * 𝔰.n ^ 9 * f) * (S.b ^ (𝔰.n ^ 9 * f) *
-          (S.b ^ (2 * 𝔰.k * f) * S.identitySecondMoment * S.unipotentCovolume ^ 2)) := by
-        grw [scaledSiegelConst_mul_decayConst_le, IsAdmissible.card_besselCoord_le]
-      _ = S.b ^ (2403 * 𝔰.n ^ 9 * f + 𝔰.n ^ 9 * f + 2 * 𝔰.k * f + (10 + 6 * 𝔰.k * numSieved)) *
-          S.identitySecondMoment *
-          (S.b⁻¹ ^ 10 * (S.b ^ (6 * 𝔰.k))⁻¹ ^ numSieved * S.unipotentCovolume ^ 2) := by
-        simp only [pow_add, inv_pow, ← pow_mul]
-        field_simp
-      _ ≤ S.mainSecondMoment *
-          (S.b⁻¹ ^ 10 * (S.b ^ (6 * 𝔰.k))⁻¹ ^ numSieved * S.unipotentCovolume ^ 2) := by
-        grw [h_exp, IsAdmissible.mul_identitySecondMoment_le]
-      _ = _ := by ring
+          (card S.BesselCoord * S.identitySecondMoment * S.unipotentCovolume ^ 2)) := by
+        grw [scaledSiegelConst_mul_decayConst_le]
+      _ = _ := by dsimp only [decayFactor]; ring
   calc
     _ = r ^ 2 * ((1 + S.b⁻¹ ^ 6) *
         (S.scaledSiegelConst * w * ((∏ v, (1 + S.b⁻¹ ^ 10) / (S.besselSystem v).deg) *
           ((1 + S.b⁻¹ ^ 6) / (S.b ^ (6 * 𝔰.k)) ^ numSieved)) +
         S.scaledSiegelConst * w * (S.b ^ (2403 * 𝔰.n ^ 9 * f) * S.decayConst))) := by ring
     _ ≤ r ^ 2 * ((1 + S.b⁻¹ ^ 6) *
-        ((1 + S.b⁻¹ ^ 9) * (1 + S.b⁻¹ ^ 9) * (1 + S.b⁻¹ ^ 6) + S.b⁻¹ ^ 10) * y) := by
+        ((1 + S.b⁻¹ ^ 9) * (1 + S.b⁻¹ ^ 10) ^ f * (1 + S.b⁻¹ ^ 6) * y +
+          decayFactor * (card S.BesselCoord * S.identitySecondMoment * S.unipotentCovolume ^ 2))) := by
       grw [h_mass, h_error]
+    _ ≤ r ^ 2 * ((1 + S.b⁻¹ ^ 6) *
+        ((1 + S.b⁻¹ ^ 9) * (1 + S.b⁻¹ ^ 9) * (1 + S.b⁻¹ ^ 6) + S.b⁻¹ ^ 10) * y) := by
+      -- Express the errors as fractions of the main term at the final comparison.
+      have h_exp : 2403 * 𝔰.n ^ 9 * f + 𝔰.n ^ 9 * f + 2 * 𝔰.k * f + (10 + 6 * 𝔰.k * numSieved) ≤
+          11 * (𝔰.k * f) := by
+        have h_rank : 512000 * 𝔰.n ^ 9 ≤ 𝔰.k := S.pow_le_k.trans_eq' (by ring)
+        have h_nf : 0 < 𝔰.n ^ 9 * f := Nat.mul_pos (by positivity) Fintype.card_pos
+        linarith [Nat.mul_le_mul_right f h_rank, Nat.mul_le_mul_left 𝔰.k h_numSieved]
+      have h_error_le : decayFactor * (card S.BesselCoord * S.identitySecondMoment *
+          S.unipotentCovolume ^ 2) ≤ S.b⁻¹ ^ 10 * y := by
+        calc
+          _ ≤ decayFactor * (S.b ^ (2 * 𝔰.k * f) * S.identitySecondMoment * S.unipotentCovolume ^ 2) :=
+            by grw [IsAdmissible.card_besselCoord_le]
+          _ = S.b ^ (2403 * 𝔰.n ^ 9 * f + 𝔰.n ^ 9 * f + 2 * 𝔰.k * f + (10 + 6 * 𝔰.k * numSieved)) *
+              S.identitySecondMoment *
+              (S.b⁻¹ ^ 10 * (S.b ^ (6 * 𝔰.k))⁻¹ ^ numSieved * S.unipotentCovolume ^ 2) := by
+            simp only [decayFactor, pow_add, inv_pow, ← pow_mul]
+            field_simp
+          _ ≤ S.mainSecondMoment *
+              (S.b⁻¹ ^ 10 * (S.b ^ (6 * 𝔰.k))⁻¹ ^ numSieved * S.unipotentCovolume ^ 2) := by
+            grw [S.pow_mul_identitySecondMoment_le_mainSecondMoment h_exp]
+          _ = _ := by ring
+      grw [one_add_inv_pow_ten_pow_le, h_error_le]
       exact le_of_eq (by ring)
     _ ≤ r ^ 2 * ((1 + S.b⁻¹ ^ 4) * y) := by
       grw [one_add_pow_six_mul_add_pow_ten_le_one_add_pow_four (by positivity)

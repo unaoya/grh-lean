@@ -146,6 +146,16 @@ lemma liftWeight_eq (j : ℕ) (σ : D.Φ) : D.liftWeight j σ = D.weight σ + j 
   rw [liftWeight, shiftedWeight, gap]
   ring
 
+/-- Increasing the index by `i` adds exactly `i * D.gap` to the weight. -/
+lemma liftWeight_add (j : ℕ) (τ : D.Φ) (i : ℕ) :
+    D.liftWeight (j + i) τ = D.liftWeight j τ + i * D.gap := by
+  simp only [liftWeight_eq]
+  ring
+
+/-- One more step adds `D.gap` to the weight. -/
+lemma liftWeight_succ (j : ℕ) (τ : D.Φ) : D.liftWeight (j + 1) τ = D.liftWeight j τ + D.gap := by
+  rw [liftWeight_add, one_mul]
+
 /-- The primes `p₀ = D.levelPrime 0`, `p₁ = D.levelPrime 1` are `≡ 1` modulo `q₁ d`. Here `q₀` and
 `d` are the modulus and the prime of the parameters `P`, `s = D.towerExp` is the exponent of the
 data with `2 ^ s = m ^ 22`, and `q₁ = P.q₁ s` is `q₀ * 3 ^ (Nat.log 3 s + 5) * 2 ^ s`. -/
@@ -159,16 +169,13 @@ lemma dvd_levelPrime_sub_one (i : Fin 2) : P.q₂ D.towerExp ^ 2 ∣ D.levelPrim
 
 /-- The rank `r` is odd, since it is a power of `3`. -/
 lemma r_odd : Odd D.r := by
-  have hr := D.ternaryPowerIndex_spec
-  generalize rankPowerIndex 3 D.r = e at hr
-  rw [hr]
+  rw [D.ternaryPowerIndex_spec]
   exact Odd.pow (by decide)
 
 /-- The rank `m` is even, since it is a power of `2` with positive exponent. -/
 lemma m_even : Even D.m := by
-  obtain ⟨hm, hs⟩ := D.binaryPowerIndex_spec
-  generalize rankPowerIndex 2 D.m = e at hm hs
-  simp [hm, parity_simps]
+  rw [D.binaryPowerIndex_spec.1]
+  simp [parity_simps]
 
 attribute [grind! .] le_constantBound r_odd m_even
 
@@ -456,17 +463,58 @@ instance : D.HasLogUpper P.constantBound (Real.log D.logB) := by
 
 /-! ### Sizes of the derived parameters -/
 
-/-- The rank `m` is at least `10000`. -/
-lemma ten_thousand_le_m : 10000 ≤ D.m := D.nat_le_of_hasLogBound
+/-- A positive power of two is at least two. -/
+lemma two_le_m : 2 ≤ D.m := by
+  rw [D.binaryPowerIndex_spec.1]
+  exact Nat.le_self_pow (Nat.succ_ne_zero _) 2
+
+private lemma three_le_r : 3 ≤ D.r := by
+  rw [D.ternaryPowerIndex_spec]
+  exact Nat.le_self_pow (Nat.succ_ne_zero _) 3
+
+private lemma logX_ge_constantBound : 100 * (1e12 * P.constantBound) ≤ D.logX :=
+  (mul_le_mul_of_nonneg_left D.constantBound_le (by norm_num)).trans D.mul_log_logB_le_logX
+
+/-- The rank `m` is at least `10000` by the lower end of the interval for `m`. -/
+lemma ten_thousand_le_m : 10000 ≤ D.m := by
+  have h_exp : (10000 : ℝ) ≤ exp (D.logX / 2) := by
+    linarith [D.logX_ge_constantBound, (le_constantBound (P := P)).1, add_one_le_exp (D.logX / 2)]
+  exact_mod_cast h_exp.trans D.m_mem.1
+
+-- The two ends of the rank intervals differ by the factor `exp (9 * logX / 2) / 2`.
+private lemma mul_m_le_r_of_le_exp (C : ℕ) (hC : 2 * (C : ℝ) ≤ exp (9 * D.logX / 2)) :
+    C * D.m ≤ D.r := by
+  exact_mod_cast (calc (C : ℝ) * D.m
+      ≤ C * (2 * exp (D.logX / 2)) :=
+        mul_le_mul_of_nonneg_left D.m_mem.2 C.cast_nonneg
+    _ = (2 * C) * exp (D.logX / 2) := by ring
+    _ ≤ exp (9 * D.logX / 2) * exp (D.logX / 2) :=
+        mul_le_mul_of_nonneg_right hC (exp_pos _).le
+    _ = exp (5 * D.logX) := by
+        rw [← exp_add]
+        congr 1
+        ring
+    _ ≤ D.r := D.r_mem.1)
+
+private lemma m_le_r : D.m ≤ D.r := by
+  by_cases hm : D.m ≤ 3
+  · exact hm.trans D.three_le_r
+  have hm' : (4 : ℝ) ≤ D.m := by exact_mod_cast (Nat.succ_le_of_lt (lt_of_not_ge hm))
+  have h_exp : 2 ≤ exp (D.logX / 2) := by linarith [D.m_mem.2]
+  have h_log : 0 ≤ D.logX / 2 := exp_le_exp.1 (by simpa using one_le_two.trans h_exp)
+  have h_le : exp (D.logX / 2) ≤ exp (9 * D.logX / 2) := exp_le_exp.2 (by linarith)
+  simpa using D.mul_m_le_r_of_le_exp 1 (by simpa using h_exp.trans h_le)
 
 /-- `r + 1 = k + m`, as the subtraction in `k = r + 1 - m` is exact. -/
 @[grind! .]
 lemma r_add_one : D.r + 1 = D.k + D.m := by
-  have h_le : D.m ≤ D.r + 1 := D.nat_le_of_hasLogBound
-  rw [k, Nat.sub_add_cancel h_le]
+  exact (Nat.sub_add_cancel (D.m_le_r.trans (Nat.le_succ _))).symm
 
 /-- The rank `k = r + 1 - m` is at most the rank `r`. -/
-lemma k_le_r : D.k ≤ D.r := by grind [ten_thousand_le_m]
+lemma k_le_r : D.k ≤ D.r := by
+  have hm := D.two_le_m
+  rw [k]
+  omega
 
 /-- The rank `k` lies between `e⁻² x⁵` and `e³ x⁵`. -/
 instance : HasLogBound D u D.k (5 * D.logX + (if u then 3 else -2)) := by
@@ -593,41 +641,50 @@ instance [D.HasLogUpper (A * Real.log A) l] : D.HasLogUpper (Real.log A !) l := 
 /-! ### Inequalities and parities of the ranks -/
 
 /-- The rank `k = r + 1 - m` is at least `100 m`, for the number `m` of lifts. -/
-lemma hundred_mul_m_le_k : 100 * D.m ≤ D.k := D.nat_le_of_hasLogBound
+lemma hundred_mul_m_le_k : 100 * D.m ≤ D.k := by
+  have h_exp : 2 * (101 : ℝ) ≤ exp (9 * D.logX / 2) := by
+    linarith [D.logX_ge_constantBound, (le_constantBound (P := P)).1, add_one_le_exp (9 * D.logX / 2)]
+  have hr := D.mul_m_le_r_of_le_exp 101 (by simpa using h_exp)
+  rw [k]
+  omega
 
 /-- The rank `k = r + 1 - m` is positive. -/
 @[simp]
 lemma k_pos : 0 < D.k := by
-  have h_one : 1 ≤ D.k := D.nat_le_of_hasLogBound
-  exact h_one
+  exact Nat.sub_pos_iff_lt.2 (Nat.lt_succ_of_le D.m_le_r)
 
 /-- The ranks `n j = k + j (t + 1)` increase with `j`. -/
-lemma n_mono : Monotone D.n := fun i j hij ↦ by
-  simp only [n]
-  gcongr
+lemma n_mono : Monotone D.n := fun _ _ hij ↦
+  Nat.add_le_add_left (Nat.mul_le_mul_right (D.t + 1) hij) D.k
 
 /-- `k = r + 1 - m` is even, as `r` is odd and `m` is even. -/
-lemma k_even : Even D.k := by grind
+lemma k_even : Even D.k := (D.r_odd.add_odd (by decide : Odd (1 : ℕ))).tsub D.m_even
 
 attribute [grind] t gap
 
 attribute [grind =] liftWeight_eq
 
 /-- `t = 5 r` is odd, as `r` is. -/
-lemma t_odd : Odd D.t := by grind
+lemma t_odd : Odd D.t := (by decide : Odd (5 : ℕ)).mul D.r_odd
 
 /-- `r + 6 ≤ t`, as `t = 5 r` and `r` is a positive power of `3`. -/
 lemma r_add_six_le_t : D.r + 6 ≤ D.t := by
-  have hr := D.ternaryPowerIndex_spec
-  generalize rankPowerIndex 3 D.r = e at hr
-  have h_three : 3 ≤ D.r := by
-    rw [hr]
-    exact Nat.le_self_pow e.succ_ne_zero 3
+  have hr := D.three_le_r
   rw [t]
   omega
 
 /-- The number `k + t + 1` is at most the half-gap `halfGap = r ^ 8`. -/
-lemma k_add_t_add_one_le_halfGap : D.k + D.t + 1 ≤ D.halfGap := D.nat_le_of_hasLogBound
+lemma k_add_t_add_one_le_halfGap : D.k + D.t + 1 ≤ D.halfGap := by
+  have hr := D.three_le_r
+  have hk := D.k_le_r
+  calc
+    D.k + D.t + 1 ≤ 9 * D.r := by
+      rw [t]
+      omega
+    _ ≤ D.r ^ 3 := by
+      rw [pow_succ]
+      exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_left hr 2)
+    _ ≤ D.halfGap := Nat.pow_le_pow_right (by omega) (by decide)
 
 attribute [grind! .] k_add_t_add_one_le_halfGap k_pos hundred_mul_m_le_k k_even t_odd k_le_r
   r_add_six_le_t

@@ -22,7 +22,7 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 GROUPS = [("Lib のガロア表現", ("Lib.GaloisRep",)), ("Lib のガロアコホモロジー", ("Lib.ClassField.GaloisCohomology",)),
           ("New の合同・セルマー", ("New.Congruences", "New.Selmer")), ("Lib のジーゲル–ヴェイユ", ("Lib.SiegelWeil",)),
           ("Lib のヘッケの L 関数", ("Lib.ClassField.HeckeL",))]
-LOWER = {"grh": "New.Data.integral_forms_long", "grh-compact": "Data.integral_forms_long"}
+LOWER = {"grh": "New.Data.integral_forms_long_of_signedIndexAtLe", "grh-compact": "Data.integral_forms_long"}
 CONG = ("New.Congruences", "New.Selmer")
 
 

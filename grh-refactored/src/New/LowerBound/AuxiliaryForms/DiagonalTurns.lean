@@ -33,7 +33,7 @@ Notions from other files:
   by numbers that depend neither on the twist nor on the forms.
 * `TransfersPeriods Γ' Γ k c F`: path data `Ψ'` on `Γ'` give path data `Ψ` on `Γ`, with the bound for
   the number of roots of unity in a value multiplied by `k`, and `Ψ ∝ Ξ` implies `Ψ' ∝ Ξ / c`.
-* `D.HasAbsUpToNormPower c f`: `‖c ϑ‖² = C (Nm Q)ᵏ (f ϑ)²`, with `Q` the modulus of the twist `ϑ`
+* `D.HasAbsUpToSomeNormPower c f`: `‖c ϑ‖² = C (Nm Q)ᵏ (f ϑ)²`, with `Q` the modulus of the twist `ϑ`
   and with `C`, `k` independent of `ϑ`.
 -/
 
@@ -651,7 +651,7 @@ the number of roots of unity in a value multiplied by `vectorCountBound = (Nm �
 `𝔪 = gridModulus ϑ` and `n_m = D.n D.m`, and `Ψ ∝ Ξ` implies `Ψ' ∝ Ξ / c`.
 The diagonal transfer uses the path supplied by `diagonalTurnDatum`. -/
 lemma exists_transfersPeriods_diagonal (hj : j < D.m) :
-    ∃ c : D.MFoldTwist → ℂˣ, D.HasAbsUpToNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ) (D.turnRatio j j) ∧
+    ∃ c : D.MFoldTwist → ℂˣ, D.HasAbsUpToSomeNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ) (D.turnRatio j j) ∧
       ∀ q : Bool → GridPath 0 D.m j (j + 1),
         TransfersPeriods (downPath q) (rightPath q) vectorCountBound c (D.diagonalTurnDatum j) := by
   -- Reverse the line and exchange on the square, between two seesaws.
@@ -665,7 +665,7 @@ lemma exists_transfersPeriods_diagonal (hj : j < D.m) :
       card (D.GridIndex false (j + 1) j → (gridModulus ϑ).ResidueRing) = 1 := h_norm ϑ
   let τ := D.columnLinePolynomialFlip j
   refine ⟨c / c_line, ?_, fun q N Ψ' hΨ' ↦ ?_⟩
-  · have h_inv : D.HasAbsUpToNormPower (fun ϑ ↦ (c_line ϑ : ℂ)⁻¹) 1 :=
+  · have h_inv : D.HasAbsUpToSomeNormPower (fun ϑ ↦ (c_line ϑ : ℂ)⁻¹) 1 :=
       .of_norm_sq_eq_mul_card_zpow D.natB 1 (card (D.GridIndex false (j + 1) j)) (fun ϑ ↦ by
         have hn := inv_eq_of_mul_eq_one_right (h_line_norm ϑ)
         simpa [gridModulus, inv_pow] using hn)
@@ -703,7 +703,7 @@ roots of unity in a value multiplied by `vectorCountBound = (Nm 𝔪) ^ (2 * n_m
 `𝔪 = gridModulus ϑ` and `n_m = D.n D.m`, and `Ψ ∝ Ξ` implies `Ψ' ∝ Ξ / c`.
 The transfer uses the path supplied by `turnPathDatum`. -/
 theorem exists_transfersPeriods_of_turn {j i : ℕ} (hi : i < D.m) (hj : j < D.m) :
-    ∃ c : D.MFoldTwist → ℂˣ, D.HasAbsUpToNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ) (D.turnRatio i j) ∧
+    ∃ c : D.MFoldTwist → ℂˣ, D.HasAbsUpToSomeNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ) (D.turnRatio i j) ∧
       ∀ Γ' Γ : TwoGridPath D.m, Γ'.Turn (i, j) Γ →
         TransfersPeriods Γ' Γ vectorCountBound c (D.turnPathDatum (i, j)) := by
   have h_one_le : (1 : D.MFoldTwist → ℕ) ≤ vectorCountBound := fun _ ↦ pow_pos Fintype.card_pos _
@@ -746,12 +746,12 @@ number of roots of unity in a value multiplied by `vectorCountBound ^ m ^ 2`, an
 `Ψ' ∝ Ξ / c`.
 The transfer uses the path supplied by `firstLastPathDatum`. -/
 theorem exists_transfersPeriods_first_last (D : Data P) : ∃ c : D.MFoldTwist → ℂˣ,
-    D.HasAbsUpToNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ)
+    D.HasAbsUpToSomeNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ)
       (∏ s ∈ range D.m ×ˢ range D.m, D.turnRatio s.1 s.2) ∧
     TransfersPeriods (.first D.m) (.last D.m) (vectorCountBound ^ D.m ^ 2) c
       D.firstLastPathDatum := by
   have h_turn (s : ℕ × ℕ) (hs : s ∈ range D.m ×ˢ range D.m) : ∃ c : D.MFoldTwist → ℂˣ,
-      D.HasAbsUpToNormPower (fun ϑ ↦ c ϑ) (D.turnRatio s.1 s.2) ∧
+      D.HasAbsUpToSomeNormPower (fun ϑ ↦ c ϑ) (D.turnRatio s.1 s.2) ∧
       ∀ Γ' Γ : TwoGridPath D.m, Γ'.Turn s Γ →
         TransfersPeriods Γ' Γ vectorCountBound c (D.turnPathDatum s) :=
     exists_transfersPeriods_of_turn (mem_range.1 (mem_product.1 hs).1)
@@ -759,7 +759,7 @@ theorem exists_transfersPeriods_first_last (D : Data P) : ∃ c : D.MFoldTwist �
   choose! c hc h_transfer using h_turn
   refine ⟨D.turnsPeriodFactor c, ?_, D.firstLastPathDatum_spec h_transfer⟩
   simpa only [turnsPeriodFactor, Finset.prod_fn, Finset.prod_apply, Units.coe_prod] using
-    HasAbsUpToNormPower.prod hc
+    HasAbsUpToSomeNormPower.prod hc
 
 end New.Data
 

@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.Algebra.SeriesBounds
+public import New.GoodTwists.FirstOrder.DiagonalOperators
 public import Lib.LocalGL.SphericalChainLemma
 public import New.GoodTwists.GaloisRepresentations.SelmerHypotheses
 
@@ -29,8 +29,6 @@ Notions from other files:
 
 ## Main definitions and results
 
-* `New.Selmer.exists_diagonal_mem_norm_ge`: diagonal operators, one for each vector of a basis, are
-  combined into one operator with an eigenvalue at each vector at least as large in norm.
 * `New.Selmer.isRoot_hecke_chain`: if det (1 − u(g)) = 0 for all g, the Hecke polynomial at a split
   place w ∤ ℓ has the chain of roots X₀, X₀q, …, X₀q^(t−1), where q is the norm of w and
   ι(X₀) = χ(Frob_w)⁻¹.
@@ -44,88 +42,7 @@ Notions from other files:
   once every nonzero form of Z in an isotypic space lies in N.
 -/
 
-/-!
-## A single operator from several diagonal operators
-
-Take operators that are diagonal in one basis, one for each basis vector. Some integral combination
-has at every basis vector an eigenvalue of norm at least that of the operator chosen for it, since
-finitely many hyperplanes do not cover a space over the infinite residue field of `ℚ̄_ℓ`.
--/
-
 @[expose] public section
-
-section DeterminantBound
-
-open Module Matrix Finset Real NormedField Submodule MvPolynomial
-
-/-- For a square array `l p k` of elements of `ℚ̄_ℓ` there are coefficients `d p` of norm at most
-one such that, for every `k`, the combination `∑ p, l p k * d p` has norm at least `‖l k k‖`. -/
-lemma New.Selmer.exists_integral_combination_norm_ge {ℓ : ℕ} [ThePrime ℓ] {m : ℕ}
-    (l : Fin m → Fin m → PadicAlgCl ℓ) :
-    ∃ d : Fin m → PadicAlgCl ℓ, (∀ p : Fin m, ‖d p‖ ≤ 1) ∧
-      ∀ k : Fin m, ‖l k k‖ ≤ ‖∑ p : Fin m, l p k * d p‖ := by
-  -- Take an integral point at which each linear form `F k` has norm at least that of each of its
-  -- coefficients; the coefficient of `X k` in `F k` is `l k k`.
-  let F (k : Fin m) : MvPolynomial (Fin m) (PadicAlgCl ℓ) := ∑ p : Fin m, l p k • X p
-  obtain ⟨d, hd⟩ : ∃ d : Fin m → (valuation (K := PadicAlgCl ℓ)).valuationSubring,
-      ∀ (k : Fin m) (s : Fin m →₀ ℕ),
-        valuation ((F k).coeff s) ≤ valuation (eval (fun p ↦ (d p : PadicAlgCl ℓ)) (F k)) :=
-    exists_val_coeff_le_val_eval valuation F
-  refine ⟨fun p ↦ d p, fun p ↦ (d p).property, fun k ↦ ?_⟩
-  have h_coeff : (F k).coeff (.single k 1) = l k k := by simp [F]
-  rw [← h_coeff]
-  simpa [F] using NNReal.coe_mono (hd k (.single k 1))
-
-/-- Let `Good` be a set of operators on `Z` that contains every combination of `m` of its members
-with `ℓ`-adically integral coefficients. If for each `k` the operator that is diagonal in the basis
-`b` with eigenvalues `l k` lies in `Good`, then some operator in `Good`, diagonal in `b`, has
-eigenvalues `μ k` with `‖μ k‖ ≥ ‖l k k‖` for every `k`. Norms are `ℓ`-adic, through the fixed
-isomorphism `ιℓ` from `ℂ` to `ℚ̄_ℓ`. -/
-lemma New.Selmer.exists_diagonal_mem_norm_ge {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {Z : Type}
-    [AddCommGroup Z] [Module ℂ Z] {m : ℕ} (b : Basis (Fin m) ℂ Z) {Good : Set (Module.End ℂ Z)}
-    (h_comb : ∀ (G : Fin m → Module.End ℂ Z) (d : Fin m → PadicAlgCl ℓ),
-      (∀ p : Fin m, G p ∈ Good) → (∀ p : Fin m, ‖d p‖ ≤ 1) →
-        ∑ p : Fin m, ιℓ.symm (d p) • G p ∈ Good)
-    (l : Fin m → Fin m → ℂ) (h_good : ∀ k : Fin m, Matrix.toLin b b (diagonal (l k)) ∈ Good) :
-    ∃ μ : Fin m → ℂ, Matrix.toLin b b (diagonal μ) ∈ Good ∧
-      ∀ k : Fin m, ‖ιℓ (l k k)‖ ≤ ‖ιℓ (μ k)‖ := by
-  -- Take integral `d p` for which every `∑ p, l p k * d p` is as large as `l k k`. The operator
-  -- with these eigenvalues is the combination of the given ones with coefficients `d p`.
-  obtain ⟨d, hd_int, hd⟩ := exists_integral_combination_norm_ge fun p k ↦ ιℓ (l p k)
-  let μ (k : Fin m) : ℂ := ∑ p : Fin m, ιℓ.symm (d p) * l p k
-  have h_apply (e : Fin m → ℂ) (k : Fin m) : Matrix.toLin b b (diagonal e) (b k) = e k • b k :=
-    (hasEigenvector_toLin_diagonal e k b).apply_eq_smul
-  have h_sum : Matrix.toLin b b (diagonal μ) =
-      ∑ p : Fin m, ιℓ.symm (d p) • Matrix.toLin b b (diagonal (l p)) := by
-    refine b.ext fun k ↦ ?_
-    simp only [h_apply, μ, LinearMap.sum_apply, LinearMap.smul_apply, smul_smul, Finset.sum_smul]
-  have hμ (k : Fin m) : ιℓ (μ k) = ∑ p : Fin m, ιℓ (l p k) * d p := by simp [μ, mul_comm]
-  exact ⟨μ, by simpa only [h_sum] using h_comb _ d h_good hd_int,
-    fun k ↦ by simpa only [hμ] using hd k⟩
-
-/-- Let `Λ` be an operator on a complex space `Z` of finite dimension `N`, and `ιℓ` the fixed
-isomorphism from `ℂ` to `ℚ̄_ℓ`. If `c * ιℓ μ` has norm at least `ε` for every eigenvalue `μ` of
-`Λ`, then `c ^ N * ιℓ (det Λ)` has norm at least `ε ^ N`. -/
-lemma New.Selmer.pow_finrank_le_nnnorm_det {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {Z : Type}
-    [AddCommGroup Z] [Module ℂ Z] [Module.Finite ℂ Z] (Λ : Module.End ℂ Z) (c : PadicAlgCl ℓ)
-    {ε : NNReal} (h_eig : ∀ μ : ℂ, Λ.HasEigenvalue μ → ε ≤ ‖c * ιℓ μ‖₊) :
-    ε ^ finrank ℂ Z ≤ ‖c ^ finrank ℂ Z * ιℓ (LinearMap.det Λ)‖₊ := by
-  -- Over `ℂ` the determinant is the product of the roots of the characteristic polynomial, with
-  -- multiplicity; these roots are the eigenvalues, and there are `finrank ℂ Z` of them.
-  have h_card : Multiset.card Λ.charpoly.roots = finrank ℂ Z := by
-    rw [IsAlgClosed.card_roots_eq_natDegree, LinearMap.charpoly_natDegree]
-  have h_det : c ^ finrank ℂ Z * ιℓ (LinearMap.det Λ) =
-      (Λ.charpoly.roots.map fun μ ↦ c * ιℓ μ).prod := by
-    rw [Module.End.det_eq_prod_roots_charpoly_of_splits (IsAlgClosed.splits _), map_multiset_prod,
-      Multiset.prod_map_mul, Multiset.map_const', Multiset.prod_replicate, h_card]
-  have h_norm : ‖(Λ.charpoly.roots.map fun μ ↦ c * ιℓ μ).prod‖₊ =
-      (Λ.charpoly.roots.map fun μ ↦ ‖c * ιℓ μ‖₊).prod := by
-    simp
-  rw [h_det, h_norm, ← h_card, ← Multiset.card_map fun μ ↦ ‖c * ιℓ μ‖₊]
-  refine Multiset.pow_card_le_prod (Multiset.forall_mem_map_iff.2 fun μ hμ ↦ h_eig μ ?_)
-  exact (Module.End.hasEigenvalue_iff_isRoot_charpoly Λ μ).2 (Polynomial.isRoot_of_mem_roots hμ)
-
-end DeterminantBound
 
 namespace New.Selmer
 
@@ -151,6 +68,7 @@ lemma norm_coeff_lt_one_of_mul_monic {Q R : (PadicAlgCl ℓ)[X]} (hR : R.Monic)
     _ = ‖(Q * R).coeff j‖ := hj
     _ < 1 := h_lt j
 
+/-- If every coefficient of `Q` has norm less than one, so does `Q.eval 1`. -/
 lemma norm_eval_one_lt_one {Q : (PadicAlgCl ℓ)[X]} (h_lt : ∀ i : ℕ, ‖Q.coeff i‖ < 1) :
     ‖Q.eval 1‖ < 1 := by
   obtain ⟨j, -, hj⟩ := exists_norm_finsetSum_le (Finset.range (Q.natDegree + 1)) Q.coeff
@@ -161,21 +79,28 @@ noncomputable def normalizedIntegralMultiple (A : (PadicAlgCl ℓ)[X])
     (h_int : ∀ i : ℕ, ‖A.coeff i * (A.eval 1)⁻¹‖ ≤ 1) : (intQpBar ℓ)[X] :=
   ∑ i ∈ A.support, monomial i ⟨A.coeff i * (A.eval 1)⁻¹, h_int i⟩
 
+/-- After extending scalars, the `i`-th coefficient is `A.coeff i / A.eval 1`. -/
+lemma coe_coeff_normalizedIntegralMultiple (A : (PadicAlgCl ℓ)[X])
+    (h_int : ∀ i : ℕ, ‖A.coeff i * (A.eval 1)⁻¹‖ ≤ 1) (i : ℕ) :
+    (((normalizedIntegralMultiple A h_int).coeff i : intQpBar ℓ) : PadicAlgCl ℓ) =
+      A.coeff i * (A.eval 1)⁻¹ := by
+  by_cases hi : i ∈ A.support
+  · simp [normalizedIntegralMultiple, coeff_monomial, hi]
+  · simp [normalizedIntegralMultiple, coeff_monomial, hi, notMem_support_iff.1 hi]
+
 /-- Extending scalars recovers `A / A(1)`, with value one at `1`. -/
 lemma normalizedIntegralMultiple_spec (A : (PadicAlgCl ℓ)[X])
     (h_int : ∀ i : ℕ, ‖A.coeff i * (A.eval 1)⁻¹‖ ≤ 1) (h_ne : A.eval 1 ≠ 0) :
     (normalizedIntegralMultiple A h_int).map (intQpBar ℓ).subtype = A * C (A.eval 1)⁻¹ ∧
       (normalizedIntegralMultiple A h_int).eval 1 = 1 := by
-  have h_map : (normalizedIntegralMultiple A h_int).map (intQpBar ℓ).subtype = A * C (A.eval 1)⁻¹ := by
-    calc
-      _ = (∑ i ∈ A.support, monomial i (A.coeff i)) * C (A.eval 1)⁻¹ := by
-        rw [normalizedIntegralMultiple, Polynomial.map_sum, Finset.sum_mul]
-        simp only [Polynomial.map_monomial, monomial_mul_C]
-        rfl
-      _ = _ := by rw [← Polynomial.sum_def, Polynomial.sum_monomial_eq]
+  have h_map : (normalizedIntegralMultiple A h_int).map (intQpBar ℓ).subtype =
+      A * C (A.eval 1)⁻¹ := by
+    ext i
+    rw [coeff_map, coeff_mul_C]
+    exact coe_coeff_normalizedIntegralMultiple A h_int i
   refine ⟨h_map, Subtype.ext ?_⟩
-  change (intQpBar ℓ).subtype ((normalizedIntegralMultiple A h_int).eval 1) = 1
-  rw [← eval_one_map, h_map, eval_mul, eval_C, mul_inv_cancel₀ h_ne]
+  exact (eval_one_map _ _).symm.trans
+    (by rw [h_map, eval_mul, eval_C, mul_inv_cancel₀ h_ne])
 
 /-- Let B be monic, C integral, AB ≡ C ≡ A'B coefficientwise modulo the maximal ideal of the
 integers `intQpBar ℓ` of ℚ̄_ℓ, and ‖A'(1)‖ ≥ 1. The coefficients of `A / A(1)` are integral and
@@ -251,6 +176,29 @@ lemma rootAvoidingIndex_spec {p : (PadicAlgCl ℓ)[X]} (hp : p ≠ 0)
   simp only [rootAvoidingIndices, Finset.mem_filter] at h_j
   simpa only [rootAvoidingIndex, hj, WithTop.untopD_coe] using h_j.2
 
+/-- A continuous family of matrices whose values along `δ i` are `y ^ i • A` has
+`‖charpoly (T φ) (1)‖ ≥ 1` in a neighbourhood of the point indexed by the selected exponent.
+The norm hypothesis on `y ^ j - 1` is needed only up to the degree of the characteristic polynomial. -/
+lemma eventually_one_le_norm_charpoly_eval_one {G n : Type*} [TopologicalSpace G]
+    [Fintype n] [DecidableEq n] {T : G → Matrix n n (PadicAlgCl ℓ)} (hT : Continuous T)
+    (δ : ℕ → G) {y : PadicAlgCl ℓ} {A : Matrix n n (PadicAlgCl ℓ)}
+    (hTδ : ∀ i : ℕ, T (δ i) = y ^ i • A) (hy : ∀ j ∈ Set.Icc 1 A.charpoly.natDegree, ‖y ^ j - 1‖ = 1) :
+    ∀ᶠ φ : G in nhds (δ (rootAvoidingIndex A.charpoly y)),
+      1 ≤ ‖(T φ).charpoly.eval 1‖ := by
+  let i := rootAvoidingIndex A.charpoly y
+  have hi := rootAvoidingIndex_spec (charpoly_monic A).ne_zero hy
+  have h_det : (1 - T (δ i)).det = (A.charpoly.roots.map fun μ ↦ 1 - y ^ i * μ).prod := by
+    have h_aeval := det_aeval_neg_eq_prod_roots A (1 + y ^ i • X : (PadicAlgCl ℓ)[X])
+    simpa [hTδ, sub_eq_add_neg] using h_aeval
+  have h_one_le : 1 ≤ valuation (1 - T (δ i)).det := by
+    rw [h_det, map_multiset_prod, Multiset.map_map]
+    exact Multiset.one_le_prod_map hi
+  -- The open unit ball is closed, so its complement pulls back to a neighbourhood of δ i.
+  have h_closed : IsClosed ((fun φ : G ↦ (1 - T φ).det) ⁻¹' Metric.ball 0 1) :=
+    (isClosed_ball 0 1).preimage (by fun_prop)
+  filter_upwards [h_closed.compl_mem_nhds (by simpa using NNReal.coe_mono h_one_le)] with φ hφ
+  simpa [eval_charpoly] using hφ
+
 /-- Let `P` be fixed parameters and `D` data for them, which determine a CM field E = `D.E`. Let
 `AbsGal D` = Gal(Ω/E) be its absolute Galois group, with Ω an algebraic closure of E. Let T be a
 continuous function from this group to n × n matrices over ℚ̄_ℓ. Let δ_i be a sequence of elements
@@ -262,20 +210,8 @@ lemma eventually_rootAvoidingIndex_spec {P : Parameters} {D : Data P} {n : Type*
     (hTδ : ∀ i : ℕ, T (δ i) = y ^ i • A) (hy : ∀ j ∈ Set.Icc 1 (4 * card n + 2), ‖y ^ j - 1‖ = 1) :
     ∀ᶠ φ : AbsGal D in nhds (δ (rootAvoidingIndex A.charpoly y)),
       1 ≤ ‖(T φ).charpoly.eval 1‖ := by
-  let i := rootAvoidingIndex A.charpoly y
-  have hi := rootAvoidingIndex_spec (charpoly_monic A).ne_zero
+  exact eventually_one_le_norm_charpoly_eval_one hT δ hTδ
     (fun j hj ↦ hy j (by grind [charpoly_natDegree_eq_dim]))
-  have h_det : (1 - T (δ i)).det = (A.charpoly.roots.map fun μ ↦ 1 - y ^ i * μ).prod := by
-    have h_aeval := det_aeval_neg_eq_prod_roots A (1 + y ^ i • X : (PadicAlgCl ℓ)[X])
-    simpa [hTδ, sub_eq_add_neg] using h_aeval
-  have h_one_le : 1 ≤ valuation (1 - T (δ i)).det := by
-    rw [h_det, map_multiset_prod, Multiset.map_map]
-    exact Multiset.one_le_prod_map hi
-  -- The open unit ball is closed, so its complement pulls back to a neighbourhood of δ i.
-  have h_closed : IsClosed ((fun φ : AbsGal D ↦ (1 - T φ).det) ⁻¹' Metric.ball 0 1) :=
-    (isClosed_ball 0 1).preimage (by fun_prop)
-  filter_upwards [h_closed.compl_mem_nhds (by simpa using NNReal.coe_mono h_one_le)] with φ hφ
-  simpa [eval_charpoly] using hφ
 
 /-- Let M be an n × n matrix over ℚ̄_ℓ and u a number of norm one. Call two numbers congruent if
 their difference has norm less than one, that is, lies in the maximal ideal. If the i-th
@@ -376,6 +312,56 @@ lemma prod_X_sub_C_dvd_comp_of_hasHeckePolyAt {O : DescentPair D.E r n}
   rw [dvd_iff_isRoot]
   simpa using h_root
 
+omit [Nonempty n] in
+/-- A specified quotient by the root chain has an integral normalisation with value one at
+`1`, if the attached characteristic polynomial and the residual product agree coefficientwise. -/
+lemma exists_rootChainIntegralFactor {O : DescentPair D.E r n}
+    {x : Isotypic (stdSpace D.E n) (O.columnCount, O.detExp)}
+    (y : FrobeniusDatum D.E) (hℓ : ↑ℓ ∉ y.place.asIdeal) (T : ℂ[X])
+    (hT : (x.heckePolyAt y.place).comp (C (ιℓ.symm (normalizingAvatar O y.frob).val)⁻¹ * X) =
+      (∏ i ∈ Finset.range O.rankDiff, (X - C (y.place.q ^ i : ℂ))) * T)
+    (h_att : ∀ i : ℕ, ‖((x.galRep y.frob).val.charpoly - (x.heckePolyAt y.place).map ιℓ.toRingHom).coeff i‖ < 1)
+    (h_charpoly_int : ∀ i : ℕ, ‖(normalisedRep O x.galRep y.frob).val.charpoly.coeff i‖ ≤ 1)
+    (S : (PadicAlgCl ℓ)[X]) (hS : 1 ≤ ‖eval 1 S‖)
+    (h_cong : ∀ i : ℕ,
+      ‖(normalisedRep O x.galRep y.frob).val.charpoly.coeff i -
+        (S * ∏ j ∈ Finset.range O.rankDiff,
+          (X - C (cyclotomicInv ℓ D.E (PadicAlgCl ℓ) y.frob ^ j))).coeff i‖ < 1) :
+    ∃ e : EllAdicIntegers[X],
+      HasRootChain (x.heckePolyAt y.place) (e.map (algebraMap EllAdicIntegers ℂ)) y.place.q
+        (ιℓ.symm (normalizingAvatar O y.frob).val)⁻¹ O.rankDiff ∧
+      e.eval 1 = 1 := by
+  set B : (PadicAlgCl ℓ)[X] :=
+    ∏ j ∈ Finset.range O.rankDiff, (X - C (cyclotomicInv ℓ D.E (PadicAlgCl ℓ) y.frob ^ j))
+  let χ : PadicAlgCl ℓ := (normalizingAvatar O y.frob).val
+  let H : (PadicAlgCl ℓ)[X] := (x.heckePolyAt y.place).map ιℓ.toRingHom
+  -- The same factorisation after applying ι.
+  have hB : (∏ i ∈ Finset.range O.rankDiff, (X - C (y.place.q ^ i : ℂ))).map ιℓ.toRingHom = B := by
+    simp [B, cyclotomicInv_frob y hℓ, Polynomial.map_prod]
+  have hT_map : T.map ιℓ.toRingHom * B = H.comp (C χ⁻¹ * X) := by
+    rw [mul_comm, ← hB, ← Polynomial.map_mul, ← hT, Polynomial.map_comp]
+    simp [H, χ]
+  have hχ : ‖χ‖ = 1 := norm_eq_one_of_continuous (AlgHeckeChar.continuous_avatar _) _
+  have h_twist : (normalisedRep O x.galRep y.frob).val = χ • (x.galRep y.frob).val := by
+    simp [χ, Units.smul_def]
+  have h_near (i : ℕ) : ‖(C (χ ^ card n) * T.map ιℓ.toRingHom * B -
+      (normalisedRep O x.galRep y.frob).val.charpoly).coeff i‖ < 1 := by
+    rw [mul_assoc, hT_map, h_twist]
+    exact norm_coeff_comp_sub_charpoly_smul_lt_one hχ (h_att i)
+  let A := C (χ ^ card n) * T.map ιℓ.toRingHom
+  have ⟨h_int, h_ne⟩ := normalizedIntegralMultiple_coeffs (monic_prod_X_sub_C _ _)
+    h_charpoly_int h_near h_cong hS
+  let e := normalizedIntegralMultiple A h_int
+  have ⟨he, he_one⟩ := normalizedIntegralMultiple_spec A h_int h_ne
+  have h_dvd : C (χ ^ card n) * T.map ιℓ.toRingHom ∣ e.map (intQpBar ℓ).subtype := ⟨_, he⟩
+  -- Carry the divisibility back to ℂ along the inverse of ι.
+  have h_back : T ∣ (e.map (intQpBar ℓ).subtype).map ιℓ.symm.toRingHom := by
+    simpa [Polynomial.map_map] using
+      Polynomial.map_dvd ιℓ.symm.toRingHom (dvd_of_mul_left_dvd h_dvd)
+  rw [Polynomial.map_map] at h_back
+  -- `EllAdicIntegers` is `intQpBar ℓ`, mapped to ℂ through the inverse of ι, by definition.
+  exact ⟨e, ⟨T, hT, h_back⟩, he_one⟩
+
 /-- Let `O` be a descent pair, `f` a nonzero form on V in the space `x` of forms with given Hecke
 eigenvalues, and u the twist of `x.galRep` by the ℓ-adic character χ = `normalizingAvatar O`. Assume
 that all characteristic polynomials of u are integral and have the root 1. Write t = `O.rankDiff` (=
@@ -414,37 +400,9 @@ lemma eventually_exists_hasRootChain {O : DescentPair D.E r n}
   obtain ⟨T, hT⟩ : ∏ i ∈ Finset.range O.rankDiff, (X - C (y.place.q ^ i : ℂ)) ∣
       (x.heckePolyAt y.place).comp (C (ιℓ.symm (normalizingAvatar O y.frob).val)⁻¹ * X) :=
     prod_X_sub_C_dvd_comp_of_hasHeckePolyAt hf hf_ne h_one y hℓ h_hecke
-  set B : (PadicAlgCl ℓ)[X] :=
-    ∏ j ∈ Finset.range O.rankDiff, (X - C (cyclotomicInv ℓ D.E (PadicAlgCl ℓ) y.frob ^ j))
-  let χ : PadicAlgCl ℓ := (normalizingAvatar O y.frob).val
-  let H : (PadicAlgCl ℓ)[X] := (x.heckePolyAt y.place).map ιℓ.toRingHom
-  -- The same factorisation after applying ι.
-  have hB : (∏ i ∈ Finset.range O.rankDiff, (X - C (y.place.q ^ i : ℂ))).map ιℓ.toRingHom = B := by
-    simp [B, cyclotomicInv_frob y hℓ, Polynomial.map_prod]
-  have hT_map : T.map ιℓ.toRingHom * B = H.comp (C χ⁻¹ * X) := by
-    rw [mul_comm, ← hB, ← Polynomial.map_mul, ← hT, Polynomial.map_comp]
-    simp [H, χ]
-  have hχ : ‖χ‖ = 1 := norm_eq_one_of_continuous (AlgHeckeChar.continuous_avatar _) _
-  have h_twist : (normalisedRep O x.galRep y.frob).val = χ • (x.galRep y.frob).val := by
-    simp [χ, Units.smul_def]
-  have h_near (i : ℕ) : ‖(C (χ ^ card n) * T.map ιℓ.toRingHom * B -
-      (normalisedRep O x.galRep y.frob).val.charpoly).coeff i‖ < 1 := by
-    have h_half : ‖((x.galRep y.frob).val.charpoly - H).coeff i‖ ≤ 1 / 2 := h_att y.frob rfl i
-    rw [mul_assoc, hT_map, h_twist]
-    exact norm_coeff_comp_sub_charpoly_smul_lt_one hχ (h_half.trans_lt one_half_lt_one)
-  let A := C (χ ^ card n) * T.map ιℓ.toRingHom
-  have ⟨h_int, h_ne⟩ := normalizedIntegralMultiple_coeffs (monic_prod_X_sub_C _ _)
-    (h_charpoly_int y.frob) h_near h_cong hS
-  let e := normalizedIntegralMultiple A h_int
-  have ⟨he, he_one⟩ := normalizedIntegralMultiple_spec A h_int h_ne
-  have h_dvd : C (χ ^ card n) * T.map ιℓ.toRingHom ∣ e.map (intQpBar ℓ).subtype := ⟨_, he⟩
-  -- Carry the divisibility back to ℂ along the inverse of ι.
-  have h_back : T ∣ (e.map (intQpBar ℓ).subtype).map ιℓ.symm.toRingHom := by
-    simpa [Polynomial.map_map] using
-      Polynomial.map_dvd ιℓ.symm.toRingHom (dvd_of_mul_left_dvd h_dvd)
-  rw [Polynomial.map_map] at h_back
-  -- `EllAdicIntegers` is `intQpBar ℓ`, mapped to ℂ through the inverse of ι, by definition.
-  exact ⟨e, ⟨T, hT, h_back⟩, he_one⟩
+  exact exists_rootChainIntegralFactor (x := x) y hℓ T hT
+    (fun i ↦ (h_att y.frob rfl i).trans_lt one_half_lt_one) (h_charpoly_int y.frob) S hS h_cong
+
 
 end HeckeString
 

@@ -15,7 +15,7 @@
   "seesaw_identity",
   "weylNormSq_chainCombination_le",
   "sqrt_weylNormSq_chainCombination_le",
-  "sqrt_weylNormSq_jetMap_le",
+  "translateDatum_mem_conjGrowth",
   "translateDatum_mem_conjGrowth",
   "sum_rowSizeSum_le",
   "weylNormSq_restrictToY_le",

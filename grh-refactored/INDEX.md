@@ -12,7 +12,7 @@ Names omit `New.`; `D` is the data. The head of `New/MainInequality` gives the e
 
 | theorem | file | content |
 |---|---|---|
-| `D.span_short_integralRamified_eq_top`, `D.indexLe_normalizedPoincare` | `New/UpperBound/TheoremASpanning`, `New/UpperBound/TheoremAIndex` | Theorem A: a multiple of the projected Poincaré series has short lifts and small index. |
+| `D.span_setOf_normSqAt_projectedPoincare_le_eq_top`, `D.signedIndexAtLe_projectedPoincare` | `New/UpperBound/TheoremASpanning`, `New/UpperBound/ProjectedPoincareIndex` | Theorem A gives an archimedean squared norm bound and a signed index bound at each finite place for the projected Poincaré forms. |
 | `D.exists_le_finrank_iSup_map_goodPoincare` | `New/Spanning/EnoughForms` | Theorem B: few translates span almost all of the target forms. |
 | `TwistedLattice.covolume_add_index_nonneg` | `New/Lattice/TwistedLattice` | A twist for each prime: the product formula for a Gram determinant, with sizes read untwisted and valuations twisted. |
 | `D.integral_forms_long` | `New/LowerBound/Twist/LongForms` | Theorem C, the lower bound: covolume and twice the index together are at least about the main amount. |

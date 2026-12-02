@@ -3,14 +3,9 @@ module
 public import Lib.Adelic.Adeles.AdelicPairSplit
 public import Lib.General.LinearAlgebra.HermiteAlgorithm
 public import New.LowerBound.ComparisonOperator.CarrierClassSumIntegral
-public import New.Exchange.ExplicitMatching.ModifiedKernelDecay
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.General.LinearAlgebra.BlockEmbeddings
-public import New.Exchange.MatchingPartners
 public import New.ThetaLift.Descent.PointForms
-public import New.ThetaLift.Descent.FalseLifts
-public import New.NumberTheory.Fields.PadicPlaces
-public import Lib.LocalGL.Shintani.LabelCharacters
 public import New.ThetaLift.AuxiliaryPair
 
 /-!

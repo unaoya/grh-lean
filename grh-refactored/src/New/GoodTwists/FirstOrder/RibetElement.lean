@@ -41,10 +41,9 @@ Notions from other files:
   and `g₀` detect the cocycles unramified off `ℓ`, and `g₀` separates the characters up to `ℓ ^ h`.
 * `New.Selmer.IsTameGeneratorFamily`: `w j` is not above `ℓ`, `τ j` is the chosen tame generator at
   a place over `w j`, and `φ j` fixes the `ℓ ^ ν`-th roots of unity.
-* `New.Selmer.clearingBound` (in `New.GoodTwists.FirstOrder.TraceRelations`): the clearing bound
-  `β_ℓ` per unit of rank of a main summand at `ℓ`.
-* `New.Selmer.denominatorError` (in `New.GoodTwists.FirstOrder.TraceRelations`): the error term
-  `e_ℓ`, with crude constants.
+* `New.Selmer.clearingBound` and `New.Selmer.denominatorError`, defined in
+  `New.GoodTwists.FirstOrder.ClearingBound`, are the bound `β_ℓ` per unit of rank of a main summand
+  and its error term `e_ℓ`. Their estimates are in `New.GoodTwists.FirstOrder.TraceRelations`.
 
 ## Relation to the literature
 

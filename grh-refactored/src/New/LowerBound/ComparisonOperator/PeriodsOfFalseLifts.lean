@@ -2,6 +2,8 @@ module
 
 public import New.LowerBound.ComparisonOperator.GluedLattices
 public import New.LowerBound.FalseLifts.HyperbolicPlaneStep
+public import New.LowerBound.FalseLifts.InitialDescentVanishing
+public import New.ThetaLift.Descent.FalseLifts
 
 /-!
 # The tower of descents and the periods of false lifts

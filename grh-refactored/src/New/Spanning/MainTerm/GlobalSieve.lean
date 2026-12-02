@@ -745,6 +745,22 @@ lemma prod_abs_realM : ∏ v : InfinitePlace E, |S.realM v| =
   simp only [abs_realM_eq, ← InfinitePlace.apply, mk_Φ, Finset.prod_div_distrib,
     prod_mul_distrib, prod_const, card_univ, h_varpi, div_pow, mul_pow]
 
+/-- The bound on an inverse frequency scale at the infinite place `v`. -/
+private noncomputable def frequencyScaleBound (v : InfinitePlace E) : ℝ :=
+  |S.realM v| ^ (2 * 𝔰.ϱ + 1) / (S.M * S.N)
+
+/-- The inverse norm of the frequency scale at `v` is bounded by the scale with `a = 0`
+and inverse norm of `c` equal to `|realM v| / M`. -/
+private lemma inv_norm_div_frameScaleSq_le [S.IsAdmissible] (v : InfinitePlace E) (a : ℕ)
+    {c : ℂ} (hc : ‖c‖⁻¹ ≤ |S.realM v| / S.M) :
+    ‖c / S.frameScaleSq v a‖⁻¹ ≤ S.frequencyScaleBound v := by
+  have h_pos : 0 < S.frameScaleSq v a := S.frameScaleSq_pos v a
+  calc
+    _ = ‖c‖⁻¹ * S.frameScaleSq v a := by simp [div_eq_inv_mul, abs_of_pos h_pos]
+    _ ≤ |S.realM v| / S.M * (|S.realM v| ^ (2 * 𝔰.ϱ) / S.N) := by
+      grw [hc, S.frameScaleSq_le_realM_pow v a]
+    _ = S.frequencyScaleBound v := by rw [frequencyScaleBound, pow_succ', div_mul_div_comm]
+
 /-- The product over the infinite places of the constants in the decay: `scaledVolumeRatio`, a
 constant of the shape, times the power `k - n⁷` of `|κ_v| ^ (2 ϱ + 1) / (M N)`, where
 `κ_v = S.realM v` is the real number `M * Φ v ϖ / (2πi)`. For admissible `S`, the base of this power
@@ -759,54 +775,77 @@ lemma decayConst_nonneg : 0 ≤ S.decayConst := by
   positivity
 
 omit [T.StarStable] in
-/-- Let `κ_v = S.realM v` be the real number `M Φ v ϖ / (2πi)`, with `ϖ` the generator of the
-different. Let `S` satisfy the standing hypotheses (`IsAdmissible`), among them
-`1 ≤ |κ_v| ≤ b ^ 23`. For a frequency `ξ`, with components `ξ.1 v` at the infinite places `v` and
-`ξ.2` in `LocProd T`, the product of the completions at `T`, let the decay at `ξ` be the product
-over `v` of `scaledVolumeRatio * b ^ (2000 n⁹) * dampedPower (k - n⁷) ‖ξ.1 v‖⁻¹`, times
-`frequencyDecay T ξ.2`. Its sum over any finite set of nonzero `T`-integers, read with the scales
-`c v / frameScaleSq v a` for any entry `a` and any `c` with `‖c v‖⁻¹ ≤ |κ_v| / M` (`BoundsDecay`),
-is at most `decayConst` times `b ^ (2002 n⁹ f)`, with `f` the number of infinite places. -/
+/-- If `B ≥ 1` bounds the inverse frequency scales at all infinite places, summing the product
+decay over nonzero `T`-integers costs a factor `(b B²)³` at each infinite place, in addition to
+the constants in the product decay. -/
+private lemma boundsDecay_prod_of_frequencyScaleBound_le [S.IsAdmissible] {B : ℝ} (hB : 1 ≤ B)
+    (hle : ∀ v : InfinitePlace E, S.frequencyScaleBound v ≤ B) :
+    S.BoundsDecay T
+      (fun ξ : (InfinitePlace E → ℂ) × LocProd T ↦
+        (∏ v : InfinitePlace E, 𝔰.scaledVolumeRatio * S.b ^ (2000 * 𝔰.n ^ 9) *
+          dampedPower (𝔰.k - 𝔰.n ^ 7) ‖ξ.1 v‖⁻¹) * S.frequencyDecay T ξ.2)
+      (S.decayConst * ((S.b ^ (2000 * 𝔰.n ^ 9) * (S.b * B ^ 2) ^ 3) ^ numInfPlaces E *
+        S.b ^ (𝔰.n ^ 9 * numInfPlaces E))) := by
+  intro a c hc X hX₀ hXT
+  have hb : 1 ≤ S.b := S.one_le_b
+  have ratio_pos : 0 < 𝔰.scaledVolumeRatio := by simp [Shape.scaledVolumeRatio, pi_pos]
+  have abs_x (v : InfinitePlace E) : |S.frequencyScaleBound v| = S.frequencyScaleBound v := by
+    apply abs_of_nonneg
+    unfold frequencyScaleBound
+    positivity
+  have lower (v : InfinitePlace E) : ‖c v / S.frameScaleSq v a‖⁻¹ ≤ |S.frequencyScaleBound v| := by
+    rw [abs_x]
+    exact S.inv_norm_div_frameScaleSq_le v a (hc v)
+  have upper (v : InfinitePlace E) : |S.frequencyScaleBound v| ≤ B := by
+    rw [abs_x]
+    exact hle v
+  have h_sum := S.sum_frequencies_le T B (𝔰.k - 𝔰.n ^ 7) X
+    (fun v ↦ c v / S.frameScaleSq v a) S.frequencyScaleBound hB lower upper hX₀ hXT
+  simp only [abs_x] at h_sum
+  simp_rw [ratPoint, frequencyDecay, prod_mul_distrib, mul_assoc, ← mul_sum, ← mul_assoc, ← sum_mul]
+  grw [h_sum]
+  simp only [decayConst, frequencyScaleBound, prod_mul_distrib, prod_const, card_univ, mul_pow]
+  exact le_of_eq (by ring)
+
+private lemma frequencyScaleBound_le_pow [S.IsAdmissible] (v : InfinitePlace E) :
+    S.frequencyScaleBound v ≤ (S.b ^ 23) ^ (2 * 𝔰.ϱ + 1) := by
+  have hMN : 0 < S.M * S.N := by simp [Nat.pos_iff_ne_zero, Nat.Prime.ne_zero, S.N_prime.ne_zero]
+  unfold frequencyScaleBound
+  grw [div_le_self (by positivity) (mod_cast hMN), S.abs_realM_le]
+
+private lemma frequencyDecayFactor_pow_le [S.IsAdmissible] :
+    (S.b ^ (2000 * 𝔰.n ^ 9) * (S.b * ((S.b ^ 23) ^ (2 * 𝔰.ϱ + 1)) ^ 2) ^ 3) ^ numInfPlaces E *
+        S.b ^ (𝔰.n ^ 9 * numInfPlaces E) ≤
+      S.b ^ (2002 * 𝔰.n ^ 9 * numInfPlaces E) := by
+  have hb : 1 ≤ S.b := S.one_le_b
+  let B : ℝ := (S.b ^ 23) ^ (2 * 𝔰.ϱ + 1)
+  have h_height : (S.b * B ^ 2) ^ 3 ≤ S.b ^ 𝔰.n ^ 9 := by
+    simp only [B, ← pow_mul, ← pow_succ']
+    gcongr
+    grw [← Nat.pow_le_pow_right 𝔰.ϱ.succ_pos (by norm_num : 2 ≤ 9)]
+    nlinarith [S.ten_pow_five_le_varrho]
+  have h_factor : S.b ^ (2000 * 𝔰.n ^ 9) * (S.b * B ^ 2) ^ 3 ≤ S.b ^ (2001 * 𝔰.n ^ 9) := by
+    calc
+      _ ≤ S.b ^ (2000 * 𝔰.n ^ 9) * S.b ^ 𝔰.n ^ 9 := by grw [h_height]
+      _ = _ := by rw [← pow_add]; congr 1; ring
+  calc
+    _ ≤ (S.b ^ (2001 * 𝔰.n ^ 9)) ^ numInfPlaces E * S.b ^ (𝔰.n ^ 9 * numInfPlaces E) :=
+      mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) h_factor _) (by positivity)
+    _ = _ := by rw [← pow_mul, ← pow_add]; congr 1; ring
+
+omit [T.StarStable] in
+/-- The product decay estimate with the uniform scale bound supplied by admissible filling data. -/
 lemma boundsDecay_prod [S.IsAdmissible] :
     S.BoundsDecay T
       (fun ξ : (InfinitePlace E → ℂ) × LocProd T ↦
         (∏ v : InfinitePlace E, 𝔰.scaledVolumeRatio * S.b ^ (2000 * 𝔰.n ^ 9) *
           dampedPower (𝔰.k - 𝔰.n ^ 7) ‖ξ.1 v‖⁻¹) * S.frequencyDecay T ξ.2)
       (S.decayConst * S.b ^ (2002 * 𝔰.n ^ 9 * numInfPlaces E)) := by
-  -- Sum the frequencies with `x v = realM v ^ (2 * ϱ + 1) / (M * N)`, where `|x v| ≤ B`.
   intro a c hc X hX₀ hXT
-  have hb : 1 ≤ S.b := S.one_le_b
-  have MN_pos : 0 < S.M * S.N := by simp [Nat.pos_iff_ne_zero, Nat.Prime.ne_zero, S.N_prime.ne_zero]
-  have ratio_pos : 0 < 𝔰.scaledVolumeRatio := by simp [Shape.scaledVolumeRatio, pi_pos]
-  let x (v : InfinitePlace E) : ℝ := S.realM v ^ (2 * 𝔰.ϱ + 1) / (S.M * S.N)
-  let B : ℝ := (S.b ^ 23) ^ (2 * 𝔰.ϱ + 1)
-  have abs_x (v : InfinitePlace E) : |x v| = |S.realM v| ^ (2 * 𝔰.ϱ + 1) / (S.M * S.N) := by
-    simp [x, abs_div]
-  have lower (v : InfinitePlace E) : ‖c v / S.frameScaleSq v a‖⁻¹ ≤ |x v| := by
-    have h_pos : 0 < S.frameScaleSq v a := S.frameScaleSq_pos v a
-    calc
-      _ = ‖c v‖⁻¹ * S.frameScaleSq v a := by simp [div_eq_inv_mul, abs_of_pos h_pos]
-      _ ≤ |S.realM v| / S.M * (|S.realM v| ^ (2 * 𝔰.ϱ) / S.N) := by
-        grw [hc v, S.frameScaleSq_le_realM_pow v a]
-      _ = |x v| := by rw [abs_x, pow_succ', div_mul_div_comm]
-  have upper (v : InfinitePlace E) : |x v| ≤ B := by
-    grw [abs_x, div_le_self (by positivity) (mod_cast MN_pos), S.abs_realM_le]
-  have hB : (S.b * B ^ 2) ^ 3 ≤ S.b ^ 𝔰.n ^ 9 := by
-    -- Compare the exponents of `b`, using `n² ≤ n⁹` and that `ϱ` is large.
-    simp only [B, ← pow_mul, ← pow_succ']
-    gcongr
-    grw [← Nat.pow_le_pow_right 𝔰.ϱ.succ_pos (by norm_num : 2 ≤ 9)]
-    nlinarith [S.ten_pow_five_le_varrho]
-  have h_sum : ∑ y ∈ X,
-      (∏ v, dampedPower (𝔰.k - 𝔰.n ^ 7) ‖c v / S.frameScaleSq v a * Φ v y‖⁻¹) *
-        (√(genIndex (ratToPlaces T y)) ^ (𝔰.k - 𝔰.n ^ 7) / denomIndex O (ratToPlaces T y) ^ 3) ≤
-      ∏ v, |x v| ^ (𝔰.k - 𝔰.n ^ 7) * S.b ^ 𝔰.n ^ 9 := by
-    grw [S.sum_frequencies_le T B _ X _ x (by bound) lower upper hX₀ hXT, hB]
-  -- Take the constants out of the sum; after the bound for it the two sides are equal.
-  simp_rw [ratPoint, frequencyDecay, prod_mul_distrib, mul_assoc, ← mul_sum, ← mul_assoc, ← sum_mul]
-  grw [h_sum]
-  simp only [decayConst, abs_x, prod_mul_distrib, prod_const, card_univ]
-  exact le_of_eq (by ring)
+  have hB : 1 ≤ (S.b ^ 23) ^ (2 * 𝔰.ϱ + 1) := one_le_pow₀ (one_le_pow₀ S.one_le_b)
+  exact (S.boundsDecay_prod_of_frequencyScaleBound_le T hB S.frequencyScaleBound_le_pow
+    a c hc X hX₀ hXT).trans
+    (mul_le_mul_of_nonneg_left S.frequencyDecayFactor_pow_le S.decayConst_nonneg)
 
 end
 
@@ -1125,7 +1164,10 @@ theorem sieve [S.IsAdmissible] {A : Finset Eˣ}
       J_T i ((·.2) ∘ p) ((·.2) ∘ q)
   let massBound : ℝ := (∏ v, (1 + S.b⁻¹ ^ 10) / (S.besselSystem v).deg) * mass_T
   let Γ : ℝ := S.b ^ (400 * 𝔰.n ^ 9 * numInfPlaces E)
-  let ε : ℝ := S.decayConst * S.b ^ (2002 * 𝔰.n ^ 9 * numInfPlaces E)
+  let B : ℝ := (S.b ^ 23) ^ (2 * 𝔰.ϱ + 1)
+  let ε : ℝ := S.decayConst * ((S.b ^ (2000 * 𝔰.n ^ 9) * (S.b * B ^ 2) ^ 3) ^ numInfPlaces E *
+    S.b ^ (𝔰.n ^ 9 * numInfPlaces E))
+  have hB : 1 ≤ B := one_le_pow₀ (one_le_pow₀ hb)
   have K : S.IsGlobalSieveSystem T 𝔰.ϱ J massBound (S.globalWeight T) fun ξ ↦
       (∏ v, 𝔰.scaledVolumeRatio * S.b ^ (2000 * 𝔰.n ^ 9) * dampedPower (𝔰.k - 𝔰.n ^ 7) ‖ξ.1 v‖⁻¹) *
         S.frequencyDecay T ξ.2 :=
@@ -1147,12 +1189,17 @@ theorem sieve [S.IsAdmissible] {A : Finset Eˣ}
     _ ≤ S.densitySum T A J 𝔰.n :=
       sum_le_sum_of_subset_of_nonneg hU fun t _ _ ↦ (S.entryDensity_nonneg T K le_rfl _).1
     _ ≤ (∏ a ∈ range 𝔰.n, S.poissonConst a) * (massBound + 2 * (𝔰.ϱ + 1 : ℕ) * Γ * ε) :=
-      S.densitySum_le T hA hM_inv K (S.boundsDecay_prod T) (by positivity) (S.globalWeight_nonneg T)
-        (fun i ↦ S.sq_sum_globalWeight_le T fun t ht ↦ (hA t ht).1) le_rfl
+      S.densitySum_le T hA hM_inv K
+        (S.boundsDecay_prod_of_frequencyScaleBound_le T hB S.frequencyScaleBound_le_pow)
+        (by positivity) (S.globalWeight_nonneg T) (fun i ↦ S.sq_sum_globalWeight_le T fun t ht ↦ (hA t ht).1) le_rfl
     _ ≤ (∏ a ∈ range 𝔰.n, S.poissonConst a) *
-        (massBound + S.b ^ (𝔰.n ^ 9 * numInfPlaces E) * Γ * ε) := by
-      grw [len_le]
-      exact prod_nonneg fun a _ ↦ S.poissonConst_nonneg a
+        (massBound + S.b ^ (𝔰.n ^ 9 * numInfPlaces E) * Γ *
+          (S.decayConst * S.b ^ (2002 * 𝔰.n ^ 9 * numInfPlaces E))) := by
+      have hε : ε ≤ S.decayConst * S.b ^ (2002 * 𝔰.n ^ 9 * numInfPlaces E) :=
+        mul_le_mul_of_nonneg_left S.frequencyDecayFactor_pow_le h_decay
+      have h_poisson : 0 ≤ ∏ a ∈ range 𝔰.n, S.poissonConst a :=
+        prod_nonneg fun a _ ↦ S.poissonConst_nonneg a
+      grw [len_le, hε]
     _ = _ := by ring
 
 end New.Filling

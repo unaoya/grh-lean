@@ -3,26 +3,10 @@ module
 public import New.LowerBound.AuxiliaryForms.DiagonalTurns
 public import New.LowerBound.AuxiliaryForms.FirstPath
 public import New.LowerBound.AuxiliaryForms.LastPath
-public import New.LowerBound.ComparisonOperator.FirstFactorBounds
 public import New.AutomorphicForm.Levels.FirstFactorModulus
 public import New.NumberTheory.Twist.TrivialTwist
-public import New.NumberTheory.LValues.TwistRatio.CriticalPairRatio
-public import New.ThetaLift.GoodLifts.TwistGoodLifts
-public import New.NumberTheory.Fields.ChosenPlaces.CriticalPairRamification
-public import New.GoodTwists.Statement
-public import New.GoodTwists.FirstOrder.ClearingBound
-public import New.ThetaLift.HeckeValues.CharacterLiftNorm
-public import New.ThetaLift.Descent.PointForms
-public import New.ThetaLift.Descent.FalseLifts
-public import New.NumberTheory.Fields.PadicPlaces
-public import Lib.LocalGL.Shintani.LabelCharacters
 public import New.ThetaLift.AuxiliaryPair
-public import New.Lattice.Heights
-public import New.LowerBound.ComparisonOperator.LineCoordinates
 public import New.JetEstimates.Kernels.DefiniteKernelSize
-public import New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm
-public import New.NumberTheory.Fields.FieldSizes.JetSizeBound
-public import New.NumberTheory.Size.PrimeSumBounds
 public import New.AutomorphicForm.ClassCounts.ClassNumberBounds
 public import New.AutomorphicForm.ClassCounts.ClassCount
 public import New.AutomorphicForm.ShortForms
@@ -452,7 +436,7 @@ def IsFirstPathPeriodTransfer (D : Data P) (c : D.MFoldTwist → ℂˣ) (β : �
 /-- The analytic period transfer provides the factors and the proportionality at the restriction
 point. -/
 lemma exists_firstPathPeriodTransfer (D : Data P) : ∃ c : D.MFoldTwist → ℂˣ,
-    D.HasAbsUpToNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ)
+    D.HasAbsUpToSomeNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ)
       (∏ i ∈ range D.m, ∏ j ∈ range D.m, D.turnRatio i j) ∧
     ∃ β : ℂ, D.IsFirstPathPeriodTransfer c β := by
   obtain ⟨c, hc, h_turns⟩ := D.exists_transfersPeriods_first_last

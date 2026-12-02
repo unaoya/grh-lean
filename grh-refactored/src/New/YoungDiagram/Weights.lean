@@ -128,14 +128,6 @@ lemma n_pos (j : ℕ) : 0 < D.n j := D.k_pos.trans_le (D.k_le_n j)
 /-- Each rank `n_j = k + j (t + 1)` is even, as `k` is even and `t` is odd. -/
 lemma n_even (j : ℕ) : Even (D.n j) := D.k_even.add (D.t_odd.add_one.mul_left j)
 
-lemma liftWeight_add (j : ℕ) (τ : D.Φ) (i : ℕ) :
-    D.liftWeight (j + i) τ = D.liftWeight j τ + i * D.gap := by
-  simp only [liftWeight_eq]
-  ring
-
-lemma liftWeight_succ (j : ℕ) (τ : D.Φ) : D.liftWeight (j + 1) τ = D.liftWeight j τ + D.gap := by
-  rw [liftWeight_add, one_mul]
-
 lemma halfGap_le_liftWeight (j : ℕ) (τ : D.Φ) :
     D.halfGap ≤ D.liftWeight j τ := by simp [liftWeight_eq]
 

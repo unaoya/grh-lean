@@ -15,9 +15,53 @@ noncomputable section
 
 section SizeEstimates
 
+open Nat ArithmeticFunction Finset Real NumberField NeZero Subgroup
+
+namespace New.Space
+
+/-- For a CM field with `f` infinite places, a nonzero integer `d` in the different, and a rank
+at most `r`, the number of classes at a level containing the principal subgroup of level `G` is
+at most `c ^ (4 f r²) * G ^ (2 f r²)`, where `c = 1 + 2 (6 d (f r)²)³`.
+The name `Data.card_stdClasses_le_shortBasis_mul_pow` referred to the short-basis count at the
+actual rank and the power of the level from the congruence index. -/
+lemma card_stdClasses_le_shortBasis_mul_pow {E : Type} [Field E] [CMType E]
+    {d : ℕ} [NeZero d] (hd : (d : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E))
+    {n : Type} [Fintype n] [DecidableEq n] {K : Subgroup (Gf E n)} (G r : ℕ) [NeZero G]
+    (hn : Fintype.card n ≤ r) (hK : principalLevel n (G : 𝓞 E) ≤ K) :
+    let f := Core.numInfPlaces E
+    let c := 1 + 2 * (6 * d * (f * r) ^ 2) ^ 3
+    Nat.card (StdClasses K) ≤ c ^ (4 * f * r ^ 2) * G ^ (2 * f * r ^ 2) := by
+  have : Fact ((G : 𝓞 E) ≠ 0) := ⟨NeZero.out⟩
+  have h_index_ne : (principalLevel n (G : 𝓞 E)).relIndex (stdLevel E n) ≠ 0 :=
+    relIndex_ne_zero_of_isLevel _
+  have : (K.subgroupOf (stdLevel E n)).FiniteIndex :=
+    ⟨fun h_zero ↦ h_index_ne (relIndex_eq_zero_of_le_left hK h_zero)⟩
+  have h_index : K.relIndex (stdLevel E n) ≤ G ^ (2 * Core.numInfPlaces E * Fintype.card n ^ 2) := calc
+    _ ≤ (principalLevel n (G : 𝓞 E)).relIndex (stdLevel E n) :=
+      relIndex_le_of_le_left hK h_index_ne
+    _ ≤ Ideal.absNorm (Ideal.span {(G : 𝓞 E)}) ^ Fintype.card n ^ 2 :=
+      relIndex_principalLevel_le NeZero.out
+    _ = G ^ (2 * Core.numInfPlaces E * Fintype.card n ^ 2) := by
+      rw [Ideal.absNorm_span_natCast, RingOfIntegers.rank, finrank_eq_two_mul_card_infinitePlace,
+        ← pow_mul]
+  have h_card : Nat.card (StdClasses K) ≤
+      (1 + 2 * shortBasisConst E n d ^ 3) ^ (4 * Core.numInfPlaces E * Fintype.card n ^ 2) *
+        G ^ (2 * Core.numInfPlaces E * Fintype.card n ^ 2) := calc
+    Nat.card (StdClasses K)
+    _ ≤ Nat.card (StdClasses (stdLevel E n)) * K.relIndex (stdLevel E n) := by
+      -- A class at level K is represented by a maximal-level representative times an index coset.
+      grw [card_le_card_of_surjective _ (surjective_doubleCoset_mk_mul _ (stdLevel E n) K),
+        card_prod, ← index, ← relIndex]
+    _ ≤ _ := mul_le_mul' (card_stdClasses_le hd) h_index
+  refine h_card.trans ?_
+  simp only [shortBasisConst]
+  gcongr <;> exact NeZero.one_le
+
+end New.Space
+
 namespace New.Data
 
-open Nat ArithmeticFunction Finset Real NumberField Space NeZero Subgroup
+open Space
 
 variable {P : Parameters} (D : Data P)
 
@@ -30,43 +74,17 @@ lemma card_stdClasses_le_exp_mul_log {n : Type} [Fintype n] [DecidableEq n]
     {K : Subgroup (Gf D.E n)} (G : ℕ) [NeZero G] (hn : Fintype.card n ≤ 2 * D.n D.m)
     (hK : principalLevel n (G : 𝓞 D.E) ≤ K) :
     Nat.card (StdClasses K) ≤ exp (D.x ^ 29 * (1 + Real.log G)) := by
-  -- The number of classes is at most the class number of the maximal level `K₀ = stdLevel` times
-  -- the index of `K ∩ K₀` in `K₀`; both are bounded explicitly.
-  have : Fact ((G : 𝓞 D.E) ≠ 0) := ⟨NeZero.out⟩
-  have h_index_ne : (principalLevel n (G : 𝓞 D.E)).relIndex (stdLevel D.E n) ≠ 0 :=
-    relIndex_ne_zero_of_isLevel _
-  have : (K.subgroupOf (stdLevel D.E n)).FiniteIndex :=
-    ⟨fun h_zero ↦ h_index_ne (relIndex_eq_zero_of_le_left hK h_zero)⟩
   let f : ℕ := Core.numInfPlaces D.E
   let r : ℕ := 2 * D.n D.m
-  have h_index : K.relIndex (stdLevel D.E n) ≤ G ^ (2 * f * r ^ 2) := calc
-    _ ≤ (principalLevel n (G : 𝓞 D.E)).relIndex (stdLevel D.E n) :=
-      relIndex_le_of_le_left hK h_index_ne
-    _ ≤ Ideal.absNorm (Ideal.span {(G : 𝓞 D.E)}) ^ Fintype.card n ^ 2 :=
-      relIndex_principalLevel_le NeZero.out
-    _ = G ^ (2 * f * Fintype.card n ^ 2) := by
-      rw [Ideal.absNorm_span_natCast, RingOfIntegers.rank, finrank_eq_two_mul_card_infinitePlace,
-        ← pow_mul]
-    _ ≤ G ^ (2 * f * r ^ 2) := by
-      gcongr
-      exact NeZero.one_le
-  -- Apply `Space.card_stdClasses_le` to the number `q₁ * d`, which lies in the different of `E`.
   let c : ℕ := 1 + 2 * (6 * (P.q₁ D.towerExp * P.d) * (f * r) ^ 2) ^ 3
-  have h_class : Nat.card (StdClasses (stdLevel D.E n)) ≤ c ^ (4 * f * r ^ 2) := by
-    refine (card_stdClasses_le P.conductor_mem_differentIdeal).trans ?_
-    simp only [shortBasisConst, c, f, r]
-    gcongr
-    simp
+  have h_bound : Nat.card (StdClasses K) ≤ c ^ (4 * f * r ^ 2) * G ^ (2 * f * r ^ 2) :=
+    Space.card_stdClasses_le_shortBasis_mul_pow P.conductor_mem_differentIdeal G r hn hK
   have h_log_c : 4 * f * (r : ℝ) ^ 2 * Real.log c ≤ D.x ^ 29 := by
     simpa only [r, c, f, cast_mul, cast_ofNat] using D.le_of_hasLogBound
   have h_exponent : 2 * f * (r : ℝ) ^ 2 ≤ D.x ^ 29 := by
     simpa only [r, f, cast_mul, cast_ofNat] using D.le_of_hasLogBound
   calc (Nat.card (StdClasses K) : ℝ)
-    _ ≤ ↑(Nat.card (StdClasses (stdLevel D.E n)) * K.relIndex (stdLevel D.E n)) := by
-      -- Every class for `K` is a class for the maximal level times a coset of `K ∩ K₀` in `K₀`.
-      grw [card_le_card_of_surjective _ (surjective_doubleCoset_mk_mul _ (stdLevel D.E n) K),
-        card_prod, ← index, ← relIndex]
-    _ ≤ c ^ (4 * f * r ^ 2) * G ^ (2 * f * r ^ 2) := mod_cast mul_le_mul' h_class h_index
+    _ ≤ c ^ (4 * f * r ^ 2) * G ^ (2 * f * r ^ 2) := by exact_mod_cast h_bound
     _ = exp ((4 * f * r ^ 2 : ℕ) * Real.log c + (2 * f * r ^ 2 : ℕ) * Real.log G) := by
       rw [exp_add, exp_nat_mul, exp_nat_mul, exp_log (by positivity),
         exp_log (cast_pos.2 (NeZero.pos G))]

@@ -3,7 +3,9 @@ module
 public import New.LowerBound.Twist.LongForms
 public import New.Spanning.EnoughForms
 public import New.PoincareMap.NearIsometry.ReductionNearIsometry
-public import New.UpperBound.TheoremAIndex
+public import New.UpperBound.TheoremASpanning
+public import New.UpperBound.ProjectedPoincareIndex
+public import New.UpperBound.GainExponentBounds
 public import New.ThetaLift.TargetLattice
 public import New.ThetaLift.Chain.RowChainLift
 public import New.Lattice.TwistedLattice
@@ -115,20 +117,15 @@ theorem star_inequality {P : Parameters} (D : Data P) :
   let B : ℝ := log D.shortSpanningThreshold
   let logClassFactor : ℝ := log D.projectedPoincareClassFactor
   let logNormSq : ℝ :=
-    D.mainAmount - D.m * D.totalRemainder + 2 * gainSum + (D.errorUnit + B) + logClassFactor
+    D.mainAmount - D.m * D.totalRemainder + 2 * gainSum + B + D.compositeLiftLogError +
+      logClassFactor
   let indexPerDim : ℝ := 10 * log (1 + 2 * D.b ^ 2) * D.errorUnit
   let short : Set D.RamifiedSourceForm :=
     {φ ∈ D.integralRamified | ∀ (g : D.chosenGL) (σ : ℂ ≃+* ℂ),
       (D.Θ 1 (D.projectedPoincare g φ)).normSqAt σ ≤ exp logNormSq}
   have hB : exp B = D.shortSpanningThreshold := exp_log D.shortSpanningThreshold_pos
-  have h_span : span ℂ short = ⊤ := by
-    refine eq_top_mono (span_mono ?_) (D.span_setOf_normSqAt_projectedPoincare_le_eq_top
-      B hB.ge)
-    rintro φ ⟨hφ, h_size⟩
-    refine ⟨hφ, fun g σ ↦ ?_⟩
-    simpa only [logNormSq, gainSum, exp_add _ logClassFactor, logClassFactor,
-      exp_log D.projectedPoincareClassFactor_pos, mul_comm _ D.projectedPoincareClassFactor]
-      using h_size g σ
+  have h_span : span ℂ short = ⊤ :=
+    D.span_setOf_normSqAt_projectedPoincare_le_eq_top B hB.ge
   -- The family: among the forms `D.projectedPoincare g φ` with `g ∈ t` and `φ` short, a basis of
   -- their span.
   obtain ⟨n, y, h_indep, h_many, hy⟩ : ∃ (n : ℕ) (y : Fin n → D.TargetForm),
@@ -184,13 +181,70 @@ theorem star_inequality {P : Parameters} (D : Data P) :
         n * roundedGainSum := by rw [← mul_sum, h_gain]
     simp only [e, sub_mul, sum_sub_distrib, mul_assoc (n : ℝ), h_gain_sum]
     exact sub_le_sub_right h_loss_sum _
+  have h_signed_raw := integral_forms_long_of_signedIndexAtLe h_indep gainPrimes
+    (fun p hp ↦ D.prime_of_mem_smallNonsplitPrimes_union hp) he he_sum h_cov
+  -- Round the contributions from the lower bound after assembling them in Theorem C.
   have h_signed :
       D.targetDim * (D.mainAmount - (loss + 2 * D.b)) ≤
-        n * logNormSq + 2 * (D.targetDim * indexPerDim - n * roundedGainSum) :=
-    integral_forms_long_of_signedIndexAtLe h_indep h_many gainPrimes
-      (fun p hp ↦ D.prime_of_mem_smallNonsplitPrimes_union hp) he he_sum h_cov
+        n * logNormSq + 2 * (D.targetDim * indexPerDim - n * roundedGainSum) := by
+    have hb : 0 < D.b := HasLogBound.pos D
+    have hx₁ : 0 ≤ D.x₁ := (HasLogBound.pos D).le
+    have h_pair_norm : D.x ^ 33 + 8 * D.f ≤ D.denominatorBudget := D.le_of_hasLogBound
+    have h_pair_test : D.f * D.m / D.k * D.b + 3 * D.x ^ 34 ≤ D.denominatorBudget :=
+      D.le_of_hasLogBound
+    have h_pair_error : D.mainPairInverseRatioLogError ≤ 6 * D.denominatorBudget := by
+      unfold mainPairInverseRatioLogError
+      linarith [(D.le_of_hasLogBound : D.x₁ ≤ D.denominatorBudget)]
+    have h_lift :
+        D.liftDeterminantRatioLogError ≤ D.k * (D.logB * D.denominatorBudget) := by
+      calc
+        _ ≤ 3 * (D.f * D.m * D.b * D.logB ^ 2) + D.r * D.denominatorBudget +
+            (10 * D.m * D.x₁ + D.k * (6 * D.denominatorBudget)) := by
+          unfold liftDeterminantRatioLogError
+          gcongr
+        _ ≤ _ := by simpa [add_assoc] using (D.le_of_hasLogBound :
+          3 * (D.f * D.m * D.b * D.logB ^ 2) + D.r * D.denominatorBudget +
+            10 * D.m * D.x₁ + D.k * (6 * D.denominatorBudget) ≤
+            D.k * (D.logB * D.denominatorBudget))
+    have h_lifts : D.m * D.liftDeterminantRatioLogError ≤ loss := by
+      have hm : (D.m : ℝ) ≠ 0 := (HasLogBound.pos D).ne'
+      have hk : (D.k : ℝ) ≠ 0 := (HasLogBound.pos D).ne'
+      calc
+        _ ≤ D.m * (D.k * (D.logB * D.denominatorBudget)) := by gcongr
+        _ = loss := by
+          dsimp only [loss]
+          rw [denominatorBudget, errorUnit]
+          field_simp
+    have h_chain : D.chainDeterminantRatioScalarLogBound ≤ D.b := by
+      have h_card : (D.m.choose 2 : ℝ) ≤ D.m * D.m := by
+        exact_mod_cast (by simpa only [pow_two] using Nat.choose_le_pow D.m 2 :
+          D.m.choose 2 ≤ D.m * D.m)
+      exact (mul_le_mul_of_nonneg_right h_card (by positivity)).trans
+        (D.le_of_hasLogBound : D.m * D.m * (D.t * D.x₁) ≤ D.b)
+    have h_aux_norm : D.auxiliaryFormLogNormSqBound ≤ 2 * D.x₁ ^ 2 * D.b ^ 2 := by
+      unfold auxiliaryFormLogNormSqBound
+      exact D.le_of_hasLogBound
+    have h_aux_denom : D.auxiliaryScalarInverseNormSqHeightBound ≤ D.b := by
+      unfold auxiliaryScalarInverseNormSqHeightBound
+      exact D.le_of_hasLogBound
+    have h_few : (D.targetDim : ℝ) - n ≤ 4 / D.b ^ 2 * D.targetDim := by linarith
+    have h_cost : 4 * (2 * D.x₁ ^ 2 + D.b⁻¹) ≤ D.b := D.le_of_hasLogBound
+    have h_completion :
+        ((D.targetDim : ℝ) - n) *
+          (D.auxiliaryFormLogNormSqBound + D.auxiliaryScalarInverseNormSqHeightBound) ≤
+        D.targetDim * D.b := by
+      calc
+        _ ≤ ((D.targetDim : ℝ) - n) * (2 * D.x₁ ^ 2 * D.b ^ 2 + D.b) :=
+          mul_le_mul_of_nonneg_left (add_le_add h_aux_norm h_aux_denom) (sub_nonneg.2 hn_le)
+        _ ≤ 4 / D.b ^ 2 * D.targetDim * (2 * D.x₁ ^ 2 * D.b ^ 2 + D.b) := by gcongr
+        _ = D.targetDim * (4 * (2 * D.x₁ ^ 2 + D.b⁻¹)) := by field
+        _ ≤ D.targetDim * D.b := by gcongr
+    have h_det := mul_le_mul_of_nonneg_left (add_le_add h_lifts h_chain) D.targetDim.cast_nonneg
+    linarith
   -- The gain in the size and the integral gain in the index cancel up to the rounding loss.
-  have h_round : D.errorUnit + B + logClassFactor + 2 * (gainSum - roundedGainSum) ≤ loss := by
+  have h_round :
+      D.compositeLiftLogError + B + logClassFactor + 2 * (gainSum - roundedGainSum) ≤ loss := by
+    have h_lift := D.compositeLiftLogError_le_errorUnit
     have h_source : B ≤ D.errorUnit :=
       exp_le_exp.1 (hB.le.trans D.shortSpanningThreshold_le_exp_errorUnit)
     have h_class : logClassFactor ≤ D.x ^ 99 :=

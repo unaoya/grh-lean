@@ -153,7 +153,9 @@ noncomputable def polynomialCoefficientHom (hS_X : ∀ j : J, (fun _ : Y ↦ MvP
     MvPolynomial J O →+* S :=
   (MvPolynomial.aeval (fun j ↦ (⟨fun _ : Y ↦ MvPolynomial.X j, hS_X j⟩ : S))).toRingHom
 
-/-- The factorisation from `exists_ringHom_comp_eq_algebraMap` for the evaluation map. -/
+/-- The coefficient map into `S` satisfies
+`(algebraMap S (Y → MvPolynomial J L)).comp (polynomialCoefficientHom hS_X) =
+algebraMap (MvPolynomial J O) (Y → MvPolynomial J L)`. -/
 lemma polynomialCoefficientHom_spec (hS_X : ∀ j : J, (fun _ : Y ↦ MvPolynomial.X j) ∈ S) :
     (algebraMap S (Y → MvPolynomial J L)).comp (polynomialCoefficientHom hS_X) =
       algebraMap (MvPolynomial J O) (Y → MvPolynomial J L) := by

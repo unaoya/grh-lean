@@ -59,8 +59,9 @@ Notions from other files:
 
 Taylor–Wiles primes, equally many at every ℓ-power level, are chosen in triangular form by means of
 a count over the real subfield, which gives reciprocity laws for even classes in Tate twists. Each
-new Frobenius kills the earlier Kummer maps but not the new one, and their reciprocity laws remove
-the even classes. No bound for the even classes is needed; for small ℓ congruences between the
+new Frobenius kills the earlier Kummer maps; its value under the new Kummer map satisfies the
+stated formula, and the corresponding tame value divides twice that value. The reciprocity laws
+remove the even classes. No bound for the even classes is needed; for small ℓ congruences between the
 twists cost a power of ℓ for each prime. Tame ramification governed by Frobenius in the Kummer field
 of units and the inductive choice of primes at every level are known. Related work: Gras–Munnier,
 Extensions cycliques T-totalement ramifiées, 1998; Hajir–Maire–Ramakrishna, Tame Z/pZ-extensions
@@ -652,6 +653,95 @@ lemma New.Selmer.isConjApart_of_injective_primeBelowPlus {E : Type} [Field E]
   -- A place of prime norm is not its own conjugate.
   exact isSplit_of_q_prime (x i).prime_q hij
 
+/-- With specified test points, the budget is exactly their count plus the number of prime
+indices and one, multiplied by the separation bound `y * h`. -/
+lemma New.Selmer.exists_isPrimeTriangle_on_testPoints_exact {ℓ : ℕ} {E : Type} [ThePrime ℓ] [Field E]
+    [CMFieldWithRoot5040 E] (t : ℕ) {N y h : ℕ} {γ : Gal(Ω/E)} [NeZero N]
+    (hN : N + t < y) (testPoints : Finset Gal(Ω/E)) [LinearOrder testPoints]
+    (h_ker : ∀ g ∈ testPoints, cyclotomicChar Ω ℓ g = 1)
+    (h_detect : ∀ {O : Type} [CommRing O] [PadicIntegerRing O ℓ] {n e : ℕ},
+      ∀ z ∈ selmerModule (tateTwist ℓ E O e) (placesDividing E ℓ) ∅ (QuotSpan (ℓ ^ n : O)),
+        z γ⁻¹ = 0 → (∀ g ∈ testPoints, z g = 0) → z = 0)
+    (hγ_dvd : ∀ a ∈ Set.Ioo 0 t, (cyclotomicChar Ω ℓ γ ^ a).val - 1 ∣ ℓ ^ h)
+    (h_inf_places : 4 ≤ Core.numInfPlaces E) {W : Set (FrobeniusDatum E)}
+    (hW : ∀ (ν : ℕ) (g : Gal(Ω/E)), ∃ δ : Gal(Ω/E),
+      cyclotomicChar Ω ℓ δ = 1 ∧ W ∈ mostFrobeniiAt E (δ ^ ℓ ^ ν * g)) (ν : ℕ) (hν : 0 < ν) :
+    let J : Type := {e : Fin t // 0 < e.val} ×ₗ testPoints
+    let ty : J →o {e : Fin t // 0 < e.val} := ⟨fun j ↦ (ofLex j).1, Prod.Lex.monotone_fst⟩
+    ∃ Q : TaylorWilesPlaces E J (ℓ ^ ν),
+      IsPrimeTriangle ν Q.place (fun j : J ↦ (Q.frobData j).isPlaceOver.tameGenerator)
+        (fun j : J ↦ (Q.frobData j).frob) γ⁻¹ t ty (y * h) ((Fintype.card J + (testPoints.card + 1)) * (y * h)) ∧
+      ∀ j : J, Q.frobData j ∈ W := by
+  intro J ty
+  have hty : t + 2 ≤ y := by grind [NeZero.pos N]
+  -- `4` divides `cyc γ ^ e - 1`, which divides `ℓ ^ h`; so `4 (cyc γ ^ e - 1) ^ 2` divides
+  -- `ℓ ^ (3 h)`.
+  have h_four (e : {e : Fin t // 0 < e.val}) :
+      (4 * ((cyclotomicChar Ω ℓ γ ^ e.1.val).val - 1) ^ 2 : ℤ_[ℓ]) ∣ ℓ ^ (3 * h) := by
+    have he : (cyclotomicChar Ω ℓ γ ^ e.1.val).val - 1 ∣ ℓ ^ h := hγ_dvd _ ⟨e.2, e.1.isLt⟩
+    have h_dvd : (2 ^ 2 : ℤ_[ℓ]) ∣ ℓ ^ h :=
+      (four_dvd_cyclotomicChar_sub_one (γ ^ e.1.val)).trans (by simpa using he)
+    calc (4 * ((cyclotomicChar Ω ℓ γ ^ e.1.val).val - 1) ^ 2 : ℤ_[ℓ])
+        = 2 ^ 2 * ((cyclotomicChar Ω ℓ γ ^ e.1.val).val - 1) ^ 2 := by norm_num
+      _ ∣ ℓ ^ h * (ℓ ^ h) ^ 2 := mul_dvd_mul h_dvd (pow_dvd_pow_of_dvd he 2)
+      _ = ℓ ^ (3 * h) := by ring
+  let ty' : J → Fin t := fun j ↦ ty j
+  let g' : J → Gal(Ω/E) := fun j ↦ (ofLex j).2
+  obtain ⟨f, hf⟩ := TriangleEntry.exists_forall_mayFollow hν h_inf_places hty hγ_dvd (hW ν) ty'
+    (g := g') (fun j ↦ h_ker _ (coe_mem _)) fun ⟨j⟩ ↦ dvd_of_mul_right_dvd (h_four (ty j))
+  have h_apart : IsConjApart fun j : J ↦ (f j).frobeniusDatum.place :=
+    isConjApart_of_injective_primeBelowPlus (TriangleEntry.primeBelowPlus_injective_of_mayFollow hf)
+  refine ⟨⟨fun j ↦ (f j).frobeniusDatum, h_apart, fun j ↦
+    (f j).isNuSplitPlace.prime_pow_dvd_q_sub_one⟩,
+    { isTameGeneratorFamily := TriangleEntry.isTameGeneratorFamily f
+      exists_test_points := ⟨testPoints, h_ker, le_rfl, fun O e ↦ h_detect, fun e i hi ↦ ?_⟩
+      prod_dvd := fun e ↦ ?_
+      pow_smul_eq_zero := fun O j z hz h_earlier ↦
+        TriangleEntry.nsmul_tameGenerator_eq_zero_of_mayFollow hf hz (fun i hi ↦ (h_earlier i hi).1)
+          fun i hi h_eq ↦ (h_earlier i hi).2 (Subtype.ext h_eq)
+      four_mul_sq_dvd := fun O e ↦ ?_ }, fun j ↦ (hf j).mem⟩
+  · -- At the place of index `(e, i)` the even classes take twice their value at `i`.
+    exact ⟨toLex (e, ⟨i, hi⟩), rfl, (hf (toLex (e, ⟨i, hi⟩))).even_apply⟩
+  · simpa using mul_prod_pow_sub_pow_dvd hty hγ_dvd e (one_dvd _)
+  · have h_int : (4 * ((cyclotomicChar Ω ℓ γ ^ (e : ℕ)).val - 1) ^ 2 : ℤ_[ℓ]) ∣ ℓ ^ (y * h) :=
+      dvd_of_mul_right_dvd (mul_prod_pow_sub_pow_dvd hty hγ_dvd e.1 (h_four e))
+    simpa [cyclotomicInv, map_ofNat] using map_dvd (algebraMap _ O) h_int
+
+/-- For specified detecting points, use one Taylor–Wiles prime per exponent and point,
+ordered lexicographically by exponent and then by point. -/
+lemma New.Selmer.exists_isPrimeTriangle_on_testPoints {ℓ : ℕ} {E : Type} [ThePrime ℓ] [Field E]
+    [CMFieldWithRoot5040 E] (t : ℕ) {N y h : ℕ} {γ : Gal(Ω/E)} [NeZero N]
+    (hN : N + t < y) (testPoints : Finset Gal(Ω/E)) [LinearOrder testPoints]
+    (h_ker : ∀ g ∈ testPoints, cyclotomicChar Ω ℓ g = 1)
+    (h_card : ∀ y : ℕ, N ≤ y → ℓ ≤ y ^ 2 → testPoints.card ≤ y ^ 20)
+    (h_detect : ∀ {O : Type} [CommRing O] [PadicIntegerRing O ℓ] {n e : ℕ},
+      ∀ z ∈ selmerModule (tateTwist ℓ E O e) (placesDividing E ℓ) ∅ (QuotSpan (ℓ ^ n : O)),
+        z γ⁻¹ = 0 → (∀ g ∈ testPoints, z g = 0) → z = 0)
+    (hγ_dvd : ∀ a ∈ Set.Ioo 0 t, (cyclotomicChar Ω ℓ γ ^ a).val - 1 ∣ ℓ ^ h)
+    (hy : ℓ ≤ y ^ 2 ∨ h = 0) (h_inf_places : 4 ≤ Core.numInfPlaces E) {W : Set (FrobeniusDatum E)}
+    (hW : ∀ (ν : ℕ) (g : Gal(Ω/E)), ∃ δ : Gal(Ω/E),
+      cyclotomicChar Ω ℓ δ = 1 ∧ W ∈ mostFrobeniiAt E (δ ^ ℓ ^ ν * g)) (ν : ℕ) (hν : 0 < ν) :
+    let J : Type := {e : Fin t // 0 < e.val} ×ₗ testPoints
+    let ty : J →o {e : Fin t // 0 < e.val} := ⟨fun j ↦ (ofLex j).1, Prod.Lex.monotone_fst⟩
+    ∃ Q : TaylorWilesPlaces E J (ℓ ^ ν),
+      IsPrimeTriangle ν Q.place (fun j : J ↦ (Q.frobData j).isPlaceOver.tameGenerator)
+        (fun j : J ↦ (Q.frobData j).frob) γ⁻¹ t ty (y * h) (y ^ 22 * h) ∧
+      ∀ j : J, Q.frobData j ∈ W := by
+  intro J ty
+  obtain ⟨Q, h_tri, h_mem⟩ := exists_isPrimeTriangle_on_testPoints_exact t hN testPoints
+    h_ker h_detect hγ_dvd h_inf_places hW ν hν
+  have hty : t + 2 ≤ y := by grind [NeZero.pos N]
+  have h_cost : (Fintype.card J + (testPoints.card + 1)) * (y * h) ≤ y ^ 22 * h := by
+    -- There are at most `(t + 2) * y ^ 20 ≤ y ^ 21` places and points, each of cost `y * h`.
+    obtain hℓy | rfl := hy
+    · have h_one : testPoints.card + 1 ≤ 2 * y ^ 20 := by
+        grind [h_card y (by omega) hℓy, Nat.one_le_pow 20 y (by omega)]
+      grw [h_one, card_lex, card_prod, card_subtype_le, card_coe, h_card y (by omega) hℓy,
+        Fintype.card_fin, ← add_mul, hty]
+      exact le_of_eq (by ring)
+    · simp
+  exact ⟨Q, h_tri.mono_cost h_cost, h_mem⟩
+
 /-- Let `ℓ` be a prime, `cyc` the `ℓ`-adic cyclotomic character, and `E` a CM field with a primitive
 `5040`-th root of unity and at least four infinite places, inside the algebraic closure `Ω` of `ℚ`,
 that lies in the cyclotomic field of level `N > 0`. Let `N + t < y`, let `γ` generate `Gal(Ω/E)`
@@ -684,54 +774,9 @@ lemma New.Selmer.exists_isPrimeTriangle {ℓ : ℕ} {E : Type} [ThePrime ℓ] [F
         IsPrimeTriangle ν Q.place (fun j : J ↦ (Q.frobData j).isPlaceOver.tameGenerator)
           (fun j : J ↦ (Q.frobData j).frob) γ⁻¹ t ty (y * h) (y ^ 22 * h) ∧
         ∀ j : J, Q.frobData j ∈ W := by
-  -- `J` has one place for each exponent `0 < e < t` and each test point `i ∈ testPoints`. In the
-  -- order of `J` choose a Kummer map and then a place, with `i` as test element. The test points
-  -- have trivial cyclotomic character, and with `γ⁻¹` they detect the cocycles unramified off `ℓ`.
   obtain ⟨testPoints, h_ker, h_card, h_detect⟩ :=
     exists_detecting_points_mem_ker hE ℓ hγ_gen.inv
-  have hty : t + 2 ≤ y := by grind [NeZero.pos N]
-  -- `4` divides `cyc γ ^ e - 1`, which divides `ℓ ^ h`; so `4 (cyc γ ^ e - 1) ^ 2` divides
-  -- `ℓ ^ (3 h)`.
-  have h_four (e : {e : Fin t // 0 < e.val}) :
-      (4 * ((cyclotomicChar Ω ℓ γ ^ e.1.val).val - 1) ^ 2 : ℤ_[ℓ]) ∣ ℓ ^ (3 * h) := by
-    have he : (cyclotomicChar Ω ℓ γ ^ e.1.val).val - 1 ∣ ℓ ^ h := hγ_dvd _ ⟨e.2, e.1.isLt⟩
-    have h_dvd : (2 ^ 2 : ℤ_[ℓ]) ∣ ℓ ^ h :=
-      (four_dvd_cyclotomicChar_sub_one (γ ^ e.1.val)).trans (by simpa using he)
-    calc (4 * ((cyclotomicChar Ω ℓ γ ^ e.1.val).val - 1) ^ 2 : ℤ_[ℓ])
-        = 2 ^ 2 * ((cyclotomicChar Ω ℓ γ ^ e.1.val).val - 1) ^ 2 := by norm_num
-      _ ∣ ℓ ^ h * (ℓ ^ h) ^ 2 := mul_dvd_mul h_dvd (pow_dvd_pow_of_dvd he 2)
-      _ = ℓ ^ (3 * h) := by ring
-  -- Well-order the test points, and order `J` lexicographically, first by the exponent.
   obtain ⟨points_order, points_wf⟩ := exists_wellFoundedLT testPoints
-  let J : Type := {e : Fin t // 0 < e.val} ×ₗ testPoints
-  let ty : J →o {e : Fin t // 0 < e.val} := ⟨fun j ↦ (ofLex j).1, Prod.Lex.monotone_fst⟩
-  refine ⟨J, inferInstance, inferInstance, ty, fun ν hν ↦ ?_⟩
-  let ty' : J → Fin t := fun j ↦ ty j
-  let g' : J → Gal(Ω/E) := fun j ↦ (ofLex j).2
-  obtain ⟨f, hf⟩ := TriangleEntry.exists_forall_mayFollow hν h_inf_places hty hγ_dvd (hW ν) ty'
-    (g := g') (fun j ↦ h_ker _ (coe_mem _)) fun ⟨j⟩ ↦ dvd_of_mul_right_dvd (h_four (ty j))
-  have h_apart : IsConjApart fun j : J ↦ (f j).frobeniusDatum.place :=
-    isConjApart_of_injective_primeBelowPlus (TriangleEntry.primeBelowPlus_injective_of_mayFollow hf)
-  refine ⟨⟨fun j ↦ (f j).frobeniusDatum, h_apart, fun j ↦
-    (f j).isNuSplitPlace.prime_pow_dvd_q_sub_one⟩,
-    { isTameGeneratorFamily := TriangleEntry.isTameGeneratorFamily f
-      exists_test_points := ⟨testPoints, h_ker, ?_, fun O e ↦ h_detect, fun e i hi ↦ ?_⟩
-      prod_dvd := fun e ↦ ?_
-      pow_smul_eq_zero := fun O j z hz h_earlier ↦
-        TriangleEntry.nsmul_tameGenerator_eq_zero_of_mayFollow hf hz (fun i hi ↦ (h_earlier i hi).1)
-          fun i hi h_eq ↦ (h_earlier i hi).2 (Subtype.ext h_eq)
-      four_mul_sq_dvd := fun O e ↦ ?_ }, fun j ↦ (hf j).mem⟩
-  · -- There are at most `(t + 2) * y ^ 20 ≤ y ^ 21` places and points, each of cost `y * h`.
-    obtain hℓy | rfl := hy
-    · have h_one : testPoints.card + 1 ≤ 2 * y ^ 20 := by
-        grind [h_card y (by omega) hℓy, Nat.one_le_pow 20 y (by omega)]
-      grw [h_one, card_lex, card_prod, card_subtype_le, card_coe, h_card y (by omega) hℓy,
-        Fintype.card_fin, ← add_mul, hty]
-      exact le_of_eq (by ring)
-    · simp
-  · -- At the place of index `(e, i)` the even classes take twice their value at `i`.
-    exact ⟨toLex (e, ⟨i, hi⟩), rfl, (hf (toLex (e, ⟨i, hi⟩))).even_apply⟩
-  · simpa using mul_prod_pow_sub_pow_dvd hty hγ_dvd e (one_dvd _)
-  · have h_int : (4 * ((cyclotomicChar Ω ℓ γ ^ (e : ℕ)).val - 1) ^ 2 : ℤ_[ℓ]) ∣ ℓ ^ (y * h) :=
-      dvd_of_mul_right_dvd (mul_prod_pow_sub_pow_dvd hty hγ_dvd e.1 (h_four e))
-    simpa [cyclotomicInv, map_ofNat] using map_dvd (algebraMap _ O) h_int
+  exact ⟨_, inferInstance, inferInstance, _,
+    exists_isPrimeTriangle_on_testPoints t hN testPoints h_ker h_card h_detect
+      hγ_dvd hy h_inf_places hW⟩

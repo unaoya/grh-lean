@@ -1,11 +1,11 @@
 module
 
+public import Lib.Adelic.AutomorphicForms.LevelForms
 public import Lib.Adelic.Reduction.DefiniteClassSums
 public import Lib.GLn.SchurModule.Polarisation
 public import New.Exchange.TheoremForPartners
 public import New.Exchange.DeterminantProducts.TwoSidedSubstitution
 public import New.Exchange.ExplicitMatching.ModifiedKernelDecay
-public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import New.Exchange.MatchingPartners
 

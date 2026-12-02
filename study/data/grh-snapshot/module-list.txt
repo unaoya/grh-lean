@@ -663,9 +663,11 @@ New.Exchange.StableSpacesStandardData
 New.Exchange.TheoremForPartners
 New.Exchange.VanishingDescends
 New.GoodTwists.Auxiliary.PrimeSets
+New.GoodTwists.FirstOrder.AuxiliaryNormFamily
 New.GoodTwists.FirstOrder.AuxiliaryPrimeTie
 New.GoodTwists.FirstOrder.ClearingBound
 New.GoodTwists.FirstOrder.DenominatorBound
+New.GoodTwists.FirstOrder.DiagonalOperators
 New.GoodTwists.FirstOrder.EvenClasses
 New.GoodTwists.FirstOrder.FittingBlock
 New.GoodTwists.FirstOrder.HeckeStrings
@@ -678,6 +680,7 @@ New.GoodTwists.FirstOrder.RibetMethod
 New.GoodTwists.FirstOrder.TateTwistCocycles
 New.GoodTwists.FirstOrder.TiedTraces
 New.GoodTwists.FirstOrder.TraceRelations
+New.GoodTwists.FirstOrder.TriangleFitting
 New.GoodTwists.FirstOrder.TrianglePrimes
 New.GoodTwists.FitTwistsExist
 New.GoodTwists.GaloisRepresentations.AttachedRepresentations
@@ -689,12 +692,16 @@ New.GoodTwists.GaloisRepresentations.SelmerHypotheses
 New.GoodTwists.Lifting.CupOrthogonalityBounds
 New.GoodTwists.Lifting.CupProductBound
 New.GoodTwists.Lifting.CutExponentBounds
+New.GoodTwists.Lifting.CutLatticeBounds
+New.GoodTwists.Lifting.DeepConstantBounds
 New.GoodTwists.Lifting.DeepPoints
 New.GoodTwists.Lifting.ExponentLattices
 New.GoodTwists.Lifting.FewLowJumps
 New.GoodTwists.Lifting.HodgeExpansion
+New.GoodTwists.Lifting.KisinOrders
 New.GoodTwists.Lifting.LongGap
 New.GoodTwists.Lifting.SafeMoves
+New.GoodTwists.Lifting.ScaledCupPairing
 New.GoodTwists.Lifting.SidePoints
 New.GoodTwists.Lifting.TameCharts
 New.GoodTwists.LocalLoss.Basic
@@ -1037,8 +1044,9 @@ New.UpperBound.Divisibility.LevelPrime.ColengthAtLevel
 New.UpperBound.Divisibility.LevelPrime.ValuationAtLevel
 New.UpperBound.Divisibility.LocalDivisibility
 New.UpperBound.Divisibility.RestrictedChainValuation
-New.UpperBound.NormalizedPoincare
+New.UpperBound.GainExponentBounds
 New.UpperBound.ProjectedPoincare
+New.UpperBound.ProjectedPoincareIndex
 New.UpperBound.ProjectedPoincareNorm
 New.UpperBound.Seesaw.AdmissibleChainData
 New.UpperBound.Seesaw.EdgePairEvaluation
@@ -1047,7 +1055,6 @@ New.UpperBound.Seesaw.UnfoldingStages
 New.UpperBound.Seesaw.WeightedLevelClasses
 New.UpperBound.Size.ChainSize
 New.UpperBound.Size.CompositeLiftSize
-New.UpperBound.TheoremAIndex
 New.UpperBound.TheoremASpanning
 New.YoungDiagram.InsertBlock
 New.YoungDiagram.LabelsAndIndexTypes

@@ -11,7 +11,7 @@ For finitely many Selmer data and Stickelberger systems (under the hypotheses of
 powers have short Selmer groups, values of small valuation at the elements of the systems, and
 values far from `1` at the tame generators. The character is `∏ ζ_𝔮 ^ λ_𝔮`, with the `λ_𝔮` of
 `New.Selmer.exists_twistPolynomials` and roots of unity `ζ_𝔮` from
-`New.Selmer.evaluationRootCutoff_spec`.
+`New.Selmer.exists_evaluationRootCutoff`.
 
 * `New.Selmer.IsSmallTwist`: the bounds for one character.
 * `New.Selmer.exists_rootsOfUnity_ellVal_eval_le`: roots of unity that serve all powers up to `m`.
@@ -389,8 +389,7 @@ lemma exists_rootsOfUnity_ellVal_eval_le (s₀ : ℕ) {m : ℕ} (hm : 1 ≤ m) {
   have hB : (B : ℝ≥0∞) = ∑ p : ι × Set.Icc 1 m, β p.1 :=
     ENNReal.coe_toNNReal (ENNReal.sum_ne_top.2 fun p _ ↦ hβ p.1)
   have hrm : 0 < r / m := by positivity
-  let h₀ := evaluationRootCutoff (ℓ := ℓ) s₀ hrm B hε
-  have h_roots := evaluationRootCutoff_spec (ℓ := ℓ) s₀ hrm B hε
+  obtain ⟨h₀, h_roots⟩ := exists_evaluationRootCutoff (ℓ := ℓ) s₀ hrm B hε
   refine ⟨h₀, fun σ _ P x h_card hx hP ↦ ?_⟩
   let Ppow (p : ι × Set.Icc 1 m) : MvPolynomial σ (intQpBar ℓ) :=
     aeval (fun u : σ ↦ ((1 + X u) ^ (p.2 : ℕ) - 1 : MvPolynomial σ (intQpBar ℓ))) (P p.1)

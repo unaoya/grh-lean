@@ -2,21 +2,10 @@ module
 
 public import New.GoodTwists.GaloisRepresentations.SelmerHypotheses
 public import New.ThetaLift.PairLifts.AlgebraicPart
-public import New.NumberTheory.LValues.TwistRatio.LValueRatios
-public import Lib.SiegelWeil.Tower.FiniteTateIntegral
-public import New.NumberTheory.Twist.TrivialTwist
-public import New.NumberTheory.LValues.TwistRatio.CriticalPairRatio
-public import New.ThetaLift.GoodLifts.TwistGoodLifts
 public import New.NumberTheory.Fields.ChosenPlaces.CriticalPairRamification
-public import New.GoodTwists.Statement
-public import New.GoodTwists.FirstOrder.ClearingBound
 public import New.ThetaLift.HeckeValues.CharacterLiftNorm
-public import New.ThetaLift.Descent.PointForms
-public import New.ThetaLift.Descent.FalseLifts
-public import New.NumberTheory.Fields.PadicPlaces
 public import Lib.LocalGL.Shintani.LabelCharacters
 public import New.ThetaLift.AuxiliaryPair
-public import New.Lattice.Heights
 
 /-!
 # Lift settings and conjugate self-duality of attached Galois representations
@@ -108,21 +97,14 @@ theorem isLiftSetting_descentPair (j : D.LiftIndex)
     mem_goodTuples.1 (mem_piFinset.1 (mem_map_equiv.1 hc) i)
   refine
     { toLevelPlaces_eq := rfl
-      tameExponent_spec := liftSettingExponent_spec _ j.2 rfl
+      tameExponent_spec := ⟨j, j.2, rfl⟩
       odd := by simp [D.card_rowIndex, D.r_odd, D.t_odd, DescentPair.rankDiff]
       rank_le := by simp [D.card_rowIndex, DescentPair.rankDiff]
       isLabel w := ((h_good w.1).1 w.2).isLabel
       primeIndex_spec i := ?_
       not_isRoot_scaledTypePoly w := ?_ }
   · obtain ⟨w, hw⟩ := (h_good i).2
-    apply liftSettingPrimeIndex_spec _ _ _ i (v := (D.chosenEquiv i).symm w)
-    have h_index : liftSettingIndexAt (D.descentPair ϑ j) (ϑ := ϑ) rfl i
-        ((D.chosenEquiv i).symm w) = ⟨i, w⟩ := by
-      change (⟨i, D.chosenEquiv i ((D.chosenEquiv i).symm w)⟩ :
-        Σ k : Fin 2, D.ChosenPlace k) = ⟨i, w⟩
-      rw [Equiv.apply_symm_apply]
-    rw [h_index]
-    exact ⟨w.2.2, .inl ⟨D.card_rowIndex, hw⟩⟩
+    exact ⟨⟨i, w⟩, w.2.2, .inl ⟨D.card_rowIndex, hw⟩⟩
   · -- `1` is a root of the scaled type polynomial exactly when `x`, the unit naming the character
     -- at `w`, is a root of `c w`; it is a root of unity of order dividing `P.q₂ D.towerExp`, so it
     -- is not.
@@ -154,14 +136,12 @@ theorem isLiftSetting_mainPair (hp : p.IsMainPair j) :
   -- The rank `card Unit` of `W` is `1` and the difference `rankDiff` is `2 z - 1`; both are odd.
   refine
     { toLevelPlaces_eq := rfl
-      tameExponent_spec := liftSettingExponent_spec _ hp.j_mem
-        (show p.tamePart * ϑ.tamePart = D.chiMLocal ^ (j : ℤ) * ϑ.tamePart by rw [hp.tamePart_eq])
+      tameExponent_spec := ⟨j, hp.j_mem, congrArg (· * ϑ.tamePart) hp.tamePart_eq⟩
       odd := by grind [card_unique]
       rank_le := by grind [card_unique]
       -- `map_one` is kept out of `simp` because it would undo the rewriting of `1` as `C 1`.
       isLabel i := by simp [IsLabel, ← C_1, Monic, -map_one, separable_X_sub_C.squarefree]
-      primeIndex_spec k := liftSettingPrimeIndex_spec _ _ _ k (v := 1)
-        ⟨(D.chosenEquiv k 1).2.2, by simp⟩
+      primeIndex_spec k := ⟨⟨k, D.chosenEquiv k 1⟩, (D.chosenEquiv k 1).2.2, by simp⟩
       not_isRoot_scaledTypePoly i := ?_ }
   -- The scaled type polynomial has the root `1` only if the tame part of `ν` is trivial at the
   -- place, and a main pair is ramified.

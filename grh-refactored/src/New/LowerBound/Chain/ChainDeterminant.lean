@@ -113,13 +113,13 @@ group orders, divided by the `m`-th power of the number of matrices modulo `D.tw
 indexed by `D.Y 1 × D.RowIndex`, times the form of `New.Data.rallisProduct`. Here
 `triangleGLCard false ϑ n` is the order of the general linear group in the `n`-th place of the
 triangle over the residue ring of its modulus, and `D.twistModulus ϑ 1` is the product of the chosen
-places and the places of the twist. The statement `HasAbsUpToNormPower κ f` says
+places and the places of the twist. The statement `HasAbsUpToSomeNormPower κ f` says
 `‖κ ϑ‖² = C (normQ ϑ)^k (f ϑ)²` with `C` and `k` independent of `ϑ`; here `f` is the product over
 `1 ≤ i < j ≤ m` of `quotientRatio i j`, the ratios of Hecke values of the quotient of the `j`-th and
 `i`-th lift characters at `ϑ ^ (j - i)`. -/
 lemma exists_inner_weightedChain_eq :
     ∃ κ : D.MFoldTwist → ℂ,
-      D.HasAbsUpToNormPower κ (∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j) ∧
+      D.HasAbsUpToSomeNormPower κ (∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j) ∧
       ∀ (ϑ : D.MFoldTwist) (x y : D.TargetForm),
         let u := Exchange.weightedChain (D.triangleGLCard false) (D.triangleLift false) ϑ 0 D.m
         inner ℂ (u x.val.val) (u y.val.val) =
@@ -154,7 +154,7 @@ lemma exists_inner_weightedChain_eq :
     rfl
   obtain ⟨d, h_triangle, h_moduli⟩ := D.exists_isTriangle false
   obtain ⟨κ, hκ, h_inner⟩ := h_triangle.exists_inner_weightedChain_eq (h_moduli rfl)
-    (fun ϑ i ↦ (matrixCard ϑ)⁻¹ • rallisFactor ϑ i) (fun i ↦ HasAbsUpToNormPower.const (C i))
+    (fun ϑ i ↦ (matrixCard ϑ)⁻¹ • rallisFactor ϑ i) (fun i ↦ HasAbsUpToSomeNormPower.const (C i))
       h_first D.m 0 (zero_add D.m)
   refine ⟨κ, hκ, fun ϑ x y ↦ ?_⟩
   have h_prod : ((List.range' 0 D.m).map fun i ↦ (matrixCard ϑ)⁻¹ • rallisFactor ϑ i).prod =
@@ -175,7 +175,7 @@ def chainGramIndexFactor (ϑ : D.MFoldTwist) : ℂ :=
   D.chainGramIndexConstant * Nat.card (D.twistModulus ϑ 0).ResidueRing ^ D.lastLevelIndexExponent
 
 /-- The last-level factor has absolute value given by a fixed power of the modulus norm. -/
-lemma chainGramIndexFactor_spec : D.HasAbsUpToNormPower D.chainGramIndexFactor 1 :=
+lemma chainGramIndexFactor_spec : D.HasAbsUpToSomeNormPower D.chainGramIndexFactor 1 :=
   .of_norm_sq_eq_mul_card_zpow 0 (‖D.chainGramIndexConstant‖ ^ 2)
     (D.lastLevelIndexExponent * 2) fun ϑ ↦ by
       simp [chainGramIndexFactor, mul_pow, zpow_mul]
@@ -183,7 +183,7 @@ lemma chainGramIndexFactor_spec : D.HasAbsUpToNormPower D.chainGramIndexFactor 1
 /-- The Gram form of the chain. For an `m`-fold twist `ϑ` let `Θ = D.Θ ϑ` be the chain of lifts from
 forms on `Y₀` to forms on `Y_m`, restricted to the target forms. There are numbers `c ϑ`, a real `C`
 (possibly `0`) and an integer `k` such that for all `ϑ`
-* `‖c ϑ‖ ^ 2 = C (Nm Q) ^ k (∏_{1 ≤ i < j ≤ m} quotientRatio i j ϑ) ^ 2` (`HasAbsUpToNormPower`),
+* `‖c ϑ‖ ^ 2 = C (Nm Q) ^ k (∏_{1 ≤ i < j ≤ m} quotientRatio i j ϑ) ^ 2` (`HasAbsUpToSomeNormPower`),
 * `⟪Θ x, Θ y⟫ = c ϑ * c_Q ^ m * ⟪x, R y⟫` for all target forms `x` and `y`.
 
 Here `Q` is the set of places of `ϑ` and `Nm Q = ϑ.normQ` the product of their norms `q_w`. The
@@ -195,7 +195,7 @@ product of the ratios of Hecke values of the quotient of the `j`-th and `i`-th l
 The proof uses `lastLevelIndexFactors`. -/
 theorem exists_inner_chain_eq :
     ∃ c : D.MFoldTwist → ℂ,
-      D.HasAbsUpToNormPower c (∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j) ∧
+      D.HasAbsUpToSomeNormPower c (∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j) ∧
       ∀ (ϑ : D.MFoldTwist) (x y : D.TargetForm), inner ℂ (D.Θ ϑ x) (D.Θ ϑ y) =
         c ϑ * (D.descentPair ϑ 1).twistFactor ^ D.m * inner ℂ x (D.rallisProduct ϑ y) := by
   obtain ⟨κ, hκ, h_weighted⟩ := D.exists_inner_weightedChain_eq
@@ -265,20 +265,19 @@ lemma prod_quotientRatio_nonneg (ϑ : D.MFoldTwist) :
   rw [prod_sigma']
   exact prod_nonneg fun x hx ↦ (D.isRamifiedRatio_of_mem_sigma hx).nonneg ϑ
 
-/-- Let `c` satisfy `HasAbsUpToNormPower c f`, that is `‖c ϑ‖² = C (normQ ϑ)^k (f ϑ)²` with `C` and
+/-- Let `c` satisfy `HasAbsUpToSomeNormPower c f`, that is `‖c ϑ‖² = C (normQ ϑ)^k (f ϑ)²` with `C` and
 `k` independent of `ϑ`, where `f` is the product of the ratios of Hecke values `quotientRatio i j`
 over `1 ≤ i < j ≤ m`, and let `c 1 ≠ 0`. Then `‖c ϑ / c 1‖` is `normQ ϑ ^ (e / 2)` times the product
 of the `quotientRatio i j ϑ`, for an integer `e` independent of the twist `ϑ`. -/
 lemma HasAbsUpToNormPower.norm_div_eq_mul_prod_quotientRatio {D : Data P}
-    {c : D.MFoldTwist → ℂ}
-    (h_modulus : D.HasAbsUpToNormPower c (∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j))
-    (hc : c 1 ≠ 0) :
-    let e := normDivExponent c (∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j)
-    ∀ ϑ : D.MFoldTwist, ‖c ϑ / c 1‖ =
-      (ϑ.normQ : ℝ) ^ (e / 2 : ℝ) *
-        ∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j ϑ := by
-  simpa only [Finset.prod_apply] using h_modulus.normDivExponent_spec
-    (by simp [prod_quotientRatio_one]) (by simp [prod_quotientRatio_nonneg]) hc
+    {c : D.MFoldTwist → ℂ} {k : ℤ}
+    (h_modulus : D.HasAbsUpToNormPower c
+      (∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j) k)
+    (hc : c 1 ≠ 0) (ϑ : D.MFoldTwist) :
+    ‖c ϑ / c 1‖ = (ϑ.normQ : ℝ) ^ (k / 2 : ℝ) *
+      ∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j ϑ := by
+  simpa only [Finset.prod_apply] using h_modulus.norm_div_eq
+    (by simp [prod_quotientRatio_one]) (by simp [prod_quotientRatio_nonneg]) hc ϑ
 
 /-- **Norm of the chain.** For an `m`-fold twist `ϑ` let `Θ = D.Θ ϑ` be the chain of lifts from
 forms on `Y₀` to forms on `Y_m`, restricted to the target forms. There are a constant `C > 0`, an
@@ -301,7 +300,7 @@ theorem exists_adjoint_chain_comp_eq_smul_rallisProduct (D : Data P) :
         (c ϑ * (D.descentPair ϑ 1).twistFactor ^ D.m) • D.rallisProduct ϑ := by
   -- The Gram form of the chain gives the operator identity. If `c 1 ≠ 0`, divide by `c 1` to get
   -- the modulus of `c`; if `c 1 = 0`, the target forms are zero and any factor serves.
-  obtain ⟨c, h_modulus, h_gram⟩ := D.exists_inner_chain_eq
+  obtain ⟨c, ⟨e, h_modulus⟩, h_gram⟩ := D.exists_inner_chain_eq
   let ratio (ϑ : D.MFoldTwist) : ℝ := ∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j ϑ
   by_cases hc_one : c 1 = 0
   · have h_injective : Function.Injective (D.Θ 1) :=
@@ -318,8 +317,7 @@ theorem exists_adjoint_chain_comp_eq_smul_rallisProduct (D : Data P) :
         zero_div, Real.rpow_zero, one_mul, one_mul]
     refine ⟨1, 0, fun ϑ ↦ ratio ϑ, one_pos, h_norm, fun ϑ ↦ ?_⟩
     rw [h_end ((D.Θ ϑ).adjoint ∘ₗ D.Θ ϑ), h_end (D.rallisProduct ϑ), smul_zero]
-  · let e := normDivExponent c (∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j)
-    have h_div := h_modulus.norm_div_eq_mul_prod_quotientRatio hc_one
+  · have h_div := h_modulus.norm_div_eq_mul_prod_quotientRatio hc_one
     have h_pos : 0 < ‖c 1‖ := norm_pos_iff.2 hc_one
     have h_norm (ϑ : D.MFoldTwist) :
         ‖c ϑ‖ = ‖c 1‖ * ((ϑ.normQ : ℝ) ^ (e / 2 : ℝ) * ratio ϑ) :=

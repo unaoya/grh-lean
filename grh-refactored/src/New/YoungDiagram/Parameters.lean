@@ -294,10 +294,9 @@ lemma card_gridIndex_mod_two (z : Bool) (i j : ℕ) :
 /-- If the index increases by at least `c`, the weight increases by at least `c * D.gap`. -/
 lemma liftWeight_add_mul_gap_le {a b c : ℕ} (h : a + c ≤ b) :
     D.liftWeight a τ + c * D.gap ≤ D.liftWeight b τ := by
-  have h_mul := Nat.mul_le_mul_right D.gap h
-  rw [add_mul] at h_mul
+  rw [← D.liftWeight_add a τ c]
   simp only [D.liftWeight_eq]
-  omega
+  gcongr
 
 /-- The weights `D.liftWeight a τ` increase by at least `D.gap` from `a` to any `b > a`, and by at
 least `2 * D.gap` if `b > a + 1`. -/
@@ -412,7 +411,7 @@ lemma gridParam_interlace (x : ℤ) :
     | succ m ih =>
       -- The down blocks at `-w_(m+1)` lie between the entries `k - 1 + m` and `k + m` of the target
       -- parameter, and the up blocks at `w_(m+1)` between their negatives.
-      have h_succ : D.liftWeight (m + 1 + 1) τ = D.liftWeight (m + 1) τ + D.gap := by grind
+      have h_succ := D.liftWeight_succ (m + 1) τ
       have h_down :
           g (D.t + 1) (-2 * D.liftWeight (m + 1) τ + D.t + 1) - g D.t
             (-2 * D.liftWeight (m + 1) τ + D.t) ∈

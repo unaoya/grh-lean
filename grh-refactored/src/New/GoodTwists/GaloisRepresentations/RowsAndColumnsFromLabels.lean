@@ -137,26 +137,6 @@ variable [PadicIso ℓ]
   {O : DescentPair D.E r n} {ϑ : D.Twist}
   {c : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]}
 
-open Classical in
-/-- The least positive degree at most `r` for which `y ^ (p ^ d - 1) = 1`.
-Returns zero when the set of such degrees is empty. -/
-noncomputable def inertiaSpectrumDegree (p r : ℕ) (y : PadicAlgCl ℓ) : ℕ :=
-  let degrees := (Finset.Icc 1 r).filter fun d ↦ y ^ (p ^ d - 1) = 1
-  if h : degrees.Nonempty then degrees.min' h else 0
-
-omit [PadicIso ℓ] in
-/-- A bounded degree witnessing the power relation makes the least degree satisfy it. -/
-lemma inertiaSpectrumDegree_spec [PadicIso ℓ] {p r d : ℕ} {y : PadicAlgCl ℓ}
-    (hd : d ∈ Set.Icc 1 r) (hy : y ^ (p ^ d - 1) = 1) :
-    inertiaSpectrumDegree p r y ∈ Set.Icc 1 r ∧
-      y ^ (p ^ inertiaSpectrumDegree p r y - 1) = 1 := by
-  classical
-  let degrees := (Finset.Icc 1 r).filter fun e ↦ y ^ (p ^ e - 1) = 1
-  have h : degrees.Nonempty :=
-    ⟨d, Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr hd, hy⟩⟩
-  simpa [inertiaSpectrumDegree, degrees, h] using
-    (Finset.mem_filter.mp (degrees.min'_mem h))
-
 variable (O c) in
 /-- A multiset `μ` of possible eigenvalues of `s` at the place `A` of `Ω = ℚ̄`, common to all
 representations `R` of a type of rank `card m` whose type polynomials are the scaled type
@@ -172,10 +152,8 @@ structure IsInertiaSpectrum (m : Type) [Fintype m] [DecidableEq m] (l : Fin 2) (
   card_eq : Multiset.card μ = card r + t
   /-- Each member of `μ` has order dividing `p ^ (card r)! - 1`, `p = D.levelPrime l`. -/
   pow_factorial_eq_one : ∀ y ∈ μ, y ^ (D.levelPrime l ^ (card r).factorial - 1) = 1
-  /-- The least bounded degree satisfies the power relation for each member of `μ`. -/
-  pow_degree_spec : ∀ y ∈ μ,
-    inertiaSpectrumDegree (D.levelPrime l) D.r y ∈ Set.Icc 1 D.r ∧
-      y ^ (D.levelPrime l ^ inertiaSpectrumDegree (D.levelPrime l) D.r y - 1) = 1
+  /-- Each `y ∈ μ` satisfies `y ^ (p ^ d - 1) = 1` for some `1 ≤ d ≤ D.r`. -/
+  pow_degree_spec : ∀ y ∈ μ, ∃ d ∈ Set.Icc 1 D.r, y ^ (D.levelPrime l ^ d - 1) = 1
   /-- On every such representation, the polynomial with roots `μ` kills `s` at `A`. -/
   polyKillsAt {R : GalRep ℓ D.E m} {k : ℕ} {J : (D.E →+* ℂ) → Multiset ℤ} {S : Set (FinPlace D.E)}
     (hR : IsRepOfType (m := m) O k J
@@ -259,7 +237,7 @@ lemma exists_isInertiaSpectrum_chosenPlace (m : Type) [Fintype m] [DecidableEq m
     simp [μ, inertiaSpectrumFromExponent, card_aroots_eq_natDegree, ← C_1,
       h_monic.natDegree_mul ((monic_X_sub_C 1).pow t), h_deg, -map_one]
   · obtain ⟨-, d, hd, h_pow_d⟩ := h_order x hx
-    exact inertiaSpectrumDegree_spec hd (h_image x _ h_pow_d)
+    exact ⟨d, hd, h_image x _ h_pow_d⟩
   · -- duality carries the relation to the conjugate place
     have h_above : O.chosenPlace i ∈ placesAboveM D := ⟨l, hv⟩
     obtain ⟨h_fin, -⟩ := hR.local_conditions _ (by simp [h_above]) hA
@@ -356,7 +334,7 @@ lemma IsRepOfType.levelInertiaExponent_spec (hc : IsLiftSetting O c ϑ)
   · -- both matrices are killed by the polynomial with roots `μ`
     obtain ⟨μ, hμ, h_one⟩ := h_eigen γ γ.prop
     have h_roots : ∀ y ∈ μ, y ≠ 1 ∧ ∃ d ∈ Set.Icc 1 D.r, y ^ (D.levelPrime l ^ d - 1) = 1 :=
-      fun y hy ↦ ⟨ne_of_mem_of_not_mem hy (h_one rfl rfl), ⟨_, hμ.pow_degree_spec y hy⟩⟩
+      fun y hy ↦ ⟨ne_of_mem_of_not_mem hy (h_one rfl rfl), hμ.pow_degree_spec y hy⟩
     have h_val_conj : (conjPlace A).valuation ℓ = 1 := by
       simpa [hA.conjPlace_star.valuation_natCast_eq_one_iff]
     constructor
@@ -613,10 +591,8 @@ lemma IsRepOfType.isMainSummandLike (hc : IsLiftSetting O c ϑ) {R : GalRep ℓ 
   -- type polynomial, `R s` and a Frobenius generate all matrices, and a power of `s` acts by a
   -- scalar of large order.
   obtain ⟨l, hl⟩ : ∃ l : Fin 2, D.levelPrime l ≠ ℓ := D.levelPrime_injective.exists_ne ℓ
-  let i := liftSettingPrimeIndex O c hc.toLevelPlaces_eq l
-  obtain ⟨hli, h_primitive_or_one⟩ := hc.primeIndex_spec l
-  let j := liftSettingExponent O ϑ
-  obtain ⟨hj, h_tamePart⟩ := hc.tameExponent_spec
+  obtain ⟨i, hli, h_primitive_or_one⟩ := hc.primeIndex_spec l
+  obtain ⟨j, hj, h_tamePart⟩ := hc.tameExponent_spec
   -- the roots of the scaled type polynomial have the common `e`-th power `y`, of large order
   let e := commonRootExponent (Nat.card (ResField (O.chosenPlace i))) (card r)
   let y := scaledRootProduct O c i
@@ -767,7 +743,7 @@ lemma isFiniteTypeAt_and_polyKillsAt_of_mem_conjClosure [DecidableEq n] [Nonempt
   -- `D.chiMLocal` is trivial at `Q`, so there `O.tamePart = D.chiMLocal ^ j * ϑ.tamePart` is
   -- `ϑ.tamePart`
   have h_tamePart : O.tamePart (O.twistPlace i) = ϑ.tamePart (O.twistPlace i) := by
-    have hj := hc.tameExponent_spec.2
+    obtain ⟨j, -, hj⟩ := hc.tameExponent_spec
     obtain ⟨-, h_not_chosen, -⟩ := D.normQ_mem_and_notMem_of_mem_Q _ hwQ
     simp [hj, D.chiMLocal_eq_one_of_not_isChosen h_not_chosen]
   have h_split : star (O.twistPlace i) ≠ O.twistPlace i := isSplit_twistPlace O i

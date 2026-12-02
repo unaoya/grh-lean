@@ -122,15 +122,18 @@ lemma behrendExponents_spec {n H L o : ℕ} (hL : 0 < L) (ho : (L * H) ^ n ≤ o
   have hk : (H ^ n / (n * H ^ 2) : ℝ) ≤ #(sphere n H k) := by
     classical
     apply lastIndex_spec (P := fun j ↦ (H ^ n / (n * H ^ 2) : ℝ) ≤ #(sphere n H j)) (N := n * (H - 1) ^ 2)
-    obtain ⟨j, hj⟩ := exists_large_sphere n H
-    push_cast at hj
-    by_cases hv : (sphere n H j).Nonempty
-    · obtain ⟨v, hv⟩ := hv
-      obtain ⟨hb, he⟩ := mem_filter.1 hv
-      exact ⟨j, he ▸ sum_sq_le_of_mem_box hb, hj⟩
-    · have hzero : (H ^ n / (n * H ^ 2) : ℝ) ≤ 0 := by
-        simpa [Finset.not_nonempty_iff_eq_empty.mp hv] using hj
-      exact ⟨0, Nat.zero_le _, hzero.trans (by positivity)⟩
+    obtain ⟨j, hj, h_card⟩ := exists_large_sphere_aux n H
+    refine ⟨j, Nat.lt_succ_iff.mp (mem_range.mp hj), ?_⟩
+    rcases n.eq_zero_or_pos with rfl | hn
+    · simp
+    rcases H.eq_zero_or_pos with rfl | hH
+    · simp
+    have h_sq : (H - 1) ^ 2 < H ^ 2 := Nat.pow_lt_pow_left (by omega) (by decide)
+    have h_den : n * (H - 1) ^ 2 + 1 ≤ n * H ^ 2 :=
+      Nat.succ_le_of_lt (Nat.mul_lt_mul_of_pos_left h_sq hn)
+    calc (H ^ n / (n * H ^ 2) : ℝ) ≤ H ^ n / (↑(n * (H - 1) ^ 2 : ℕ) + 1) := by
+          exact div_le_div_of_nonneg_left (by positivity) (by positivity) (by exact_mod_cast h_den)
+      _ ≤ #(sphere n H j) := by simpa using h_card
   -- `map (L * H) v` is the number with digits `v` in base `L * H`
   have h_lt (v : Fin n → ℕ) (hv : ∀ l : Fin n, v l < L * H) : map (L * H) v < o :=
     calc ∑ l : Fin n, v l * (L * H) ^ (l : ℕ) < (L * H) ^ n :=

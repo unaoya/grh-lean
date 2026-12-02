@@ -29,6 +29,10 @@ abbrev X : Type := D.InitIndex j ⊕ Unit
 /-- The number of lifts satisfies m = 2ϱ + 2, where ϱ = `New.Data.ϱ` is ⌊m/2⌋ − 1 truncated at
 zero; so m is even and at least 2. -/
 @[grind! .]
-lemma m_eq_two_mul_varrho_add_two : D.m = 2 * D.ϱ + 2 := by grind [ϱ, D.ten_thousand_le_m]
+lemma m_eq_two_mul_varrho_add_two : D.m = 2 * D.ϱ + 2 := by
+  have hm := D.two_le_m
+  have he := Nat.even_iff.1 D.m_even
+  rw [ϱ]
+  omega
 
 end New.Data

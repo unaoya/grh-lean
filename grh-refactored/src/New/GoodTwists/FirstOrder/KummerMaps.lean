@@ -1,7 +1,6 @@
 module
 
 public import Lib.ClassField.GreenbergWiles.RelationsModL
-public import Lib.GaloisRep.Main.Defs
 public import New.GoodTwists.FirstOrder.EvenClasses
 
 /-!
@@ -345,17 +344,23 @@ lemma isPlaceOver_familyPlace {x : I → FrobeniusDatum E} (u : FinPlace (maxima
     exact (congrArg (fun v ↦ IsPlaceOver (x (familyPlaceIndex hu)).valuationSubring v) h_prime).mp h_at
   · simpa [familyPlace, hu] using u.isPlaceOver_placeOver
 
+/-- At the specified place, the inverse of geometric Frobenius is arithmetic Frobenius
+over the maximal real subfield. -/
+lemma isFrob_of_primeBelowPlus_eq (x : FrobeniusDatum E)
+    {u : FinPlace (maximalRealSubfield E)} (hu : primeBelowPlus x.place = u) :
+    IsFrob x.valuationSubring u.q (toGalPlus E x.frob⁻¹) := by
+  rw [← hu]
+  simpa [q_primeBelowPlus, isFrob_toGalPlus_iff, -map_inv] using x.isFrob_inv
+
 /-- If the prime `u` of `F` lies below a member of the family `x`, then for some `i` the inverse of
 the geometric Frobenius element of `x i` is an arithmetic Frobenius element of `G_F` (for the norm
 `u.q` of `u`) at `familyPlace x u`, the chosen place of `Ω` above `u`. -/
 lemma isFrob_familyPlaceIndex {x : I → FrobeniusDatum E} {u : FinPlace (maximalRealSubfield E)}
     (hu : ∃ i : I, primeBelowPlus (x i).place = u) :
     IsFrob (familyPlace x u) u.q (toGalPlus E (x (familyPlaceIndex hu)).frob⁻¹) := by
-  let i := familyPlaceIndex hu
   obtain ⟨h_prime, h_place⟩ := familyPlaceIndex_spec hu
-  have h_q : (primeBelowPlus (x i).place).q = u.q := congrArg (·.q) h_prime
-  rw [h_place, ← h_q]
-  simpa [q_primeBelowPlus, isFrob_toGalPlus_iff, -map_inv] using (x i).isFrob_inv
+  rw [h_place]
+  exact isFrob_of_primeBelowPlus_eq _ h_prime
 
 variable (ℓ) in
 /-- The set `S₀` of the primes of `F` above `ℓ` or below a member of the finite family `x`. -/
@@ -370,6 +375,25 @@ lemma mem_familyPrimes [Finite I] {x : I → FrobeniusDatum E}
       (ℓ : 𝓞 (maximalRealSubfield E)) ∈ u.asIdeal ∨ ∃ i : I, primeBelowPlus (x i).place = u :=
   Set.Finite.mem_toFinset _
 
+/-- The decomposition group at a specified `ν`-split datum above a prime off `ℓ`
+acts trivially under the cyclotomic character modulo `ℓ ^ ν`. -/
+lemma cyclotomicPlusMod_eq_one_of_mem_decompGroup_at {d : FrobeniusDatum E}
+    (hd : IsNuSplitPlace ν d) {u : FinPlace (maximalRealSubfield E)}
+    (hu : primeBelowPlus d.place = u) (hℓ : (ℓ : 𝓞 (maximalRealSubfield E)) ∉ u.asIdeal)
+    {g : Gal(Ω/maximalRealSubfield E)} (hg : g ∈ decompGroup Gal(Ω/maximalRealSubfield E) d.valuationSubring) :
+    cyclotomicPlusMod ℓ E ν g = 1 := by
+  have h_place : IsPlaceOver d.valuationSubring u := by
+    rw [← hu]
+    exact d.isPlaceOver.isPlaceOver_below (K := maximalRealSubfield E)
+  obtain ⟨-, h_cyc : cyclotomicCharMod Ω (ℓ ^ ν) d.frob = 1⟩ := hd
+  have h_frob : toGalPlus E d.frob⁻¹ ∈ (cyclotomicPlusMod ℓ E ν).ker := by
+    rw [MonoidHom.mem_ker, cyclotomicPlusMod_apply, ofGalPlus_toGalPlus, map_inv, h_cyc, inv_one]
+  have h_inertia :
+      inertiaGroup Gal(Ω/maximalRealSubfield E) d.valuationSubring ≤ (cyclotomicPlusMod ℓ E ν).ker :=
+    fun a ha ↦ cyclotomicPlusMod_eq_one ν
+      (cyclotomicPlus_eq_one_of_mem_inertiaAbove ⟨u, hℓ, _, h_place, ha⟩)
+  exact h_place.decompGroup_le (isFrob_of_primeBelowPlus_eq d hu) (isOpen_ker_cyclotomicPlusMod ν) h_inertia h_frob hg
+
 /-- Let `F` be the maximal real subfield of `E`, `x` a finite family of `ν`-split places and `u` a
 prime of `F` off `ℓ` below a member of `x`. Then the decomposition group of `familyPlace x u`, the
 chosen place above `u`, lies in the kernel of `cyc⁺` modulo `ℓ ^ ν`, because inertia and a Frobenius
@@ -380,17 +404,9 @@ lemma cyclotomicPlusMod_eq_one_of_mem_decompGroup [Finite I] {x : I → Frobeniu
     (hℓ : (ℓ : 𝓞 (maximalRealSubfield E)) ∉ u.asIdeal) {g : Gal(Ω/maximalRealSubfield E)}
     (hg : g ∈ decompGroup Gal(Ω/maximalRealSubfield E) (familyPlace x u)) :
     cyclotomicPlusMod ℓ E ν g = 1 := by
-  have h_place : IsPlaceOver (familyPlace x u) u := isPlaceOver_familyPlace u
-  let i := familyPlaceIndex hu
-  have hi := isFrob_familyPlaceIndex hu
-  obtain ⟨-, h_cyc : cyclotomicCharMod Ω (ℓ ^ ν) (x i).frob = 1⟩ := hx i
-  have h_frob : toGalPlus E (x i).frob⁻¹ ∈ (cyclotomicPlusMod ℓ E ν).ker := by
-    rw [MonoidHom.mem_ker, cyclotomicPlusMod_apply, ofGalPlus_toGalPlus, map_inv, h_cyc, inv_one]
-  have h_inertia :
-      inertiaGroup Gal(Ω/maximalRealSubfield E) (familyPlace x u) ≤ (cyclotomicPlusMod ℓ E ν).ker :=
-    fun a ha ↦ cyclotomicPlusMod_eq_one ν
-      (cyclotomicPlus_eq_one_of_mem_inertiaAbove ⟨u, hℓ, _, h_place, ha⟩)
-  exact h_place.decompGroup_le hi (isOpen_ker_cyclotomicPlusMod ν) h_inertia h_frob hg
+  obtain ⟨h_prime, h_place⟩ := familyPlaceIndex_spec hu
+  exact cyclotomicPlusMod_eq_one_of_mem_decompGroup_at (hx (familyPlaceIndex hu)) h_prime hℓ
+    (h_place ▸ hg)
 
 /-- The setting over `F` for the exponent `e` and a finite family `x` of `ν`-split places: the
 module `ℤ/ℓ^ν` with the action `(cyc⁺) ^ (-e)`, the subgroup `G_ν`, and the set `S₀` of the primes

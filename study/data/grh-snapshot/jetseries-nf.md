@@ -1,6 +1,6 @@
 ## grh-snapshot：標準データのテータ級数は正規形を持つ
 
-根 `New.Parameters.hasNormalForm_jetSeries_atRoot`（New.ThetaFunction.Vacuum.StandardDataNormalForm:38）。閉包：New の宣言 320（定理 212、行数の合計 3301）、Lib の宣言 3053、New のモジュール：`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.PrimePartners`、`NumberTheory.Fields.WeilData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldsAndPlaces`、`ThetaFunction.FormalGroup.Exponent`、`ThetaFunction.FormalGroup.FrobeniusCongruence`、`ThetaFunction.FormalGroup.NormalForm`、`ThetaFunction.FormalGroup.Resolution`、`ThetaFunction.FormalGroup.ThetaProducts`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.IntegralVacuum`、`ThetaFunction.Vacuum.IntegralVacuumLattice`、`ThetaFunction.Vacuum.ShortVectors`、`ThetaFunction.Vacuum.StandardDataNormalForm`、`ThetaFunction.Vacuum.StandardDataProducts`、`ThetaFunction.Vacuum.TightFrames`。
+根 `New.Parameters.hasNormalForm_jetSeries_atRoot`（New.ThetaFunction.Vacuum.StandardDataNormalForm:38）。閉包：New の宣言 324（定理 216、行数の合計 3339）、Lib の宣言 3053、New のモジュール：`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.PrimePartners`、`NumberTheory.Fields.WeilData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldsAndPlaces`、`ThetaFunction.FormalGroup.Exponent`、`ThetaFunction.FormalGroup.FrobeniusCongruence`、`ThetaFunction.FormalGroup.NormalForm`、`ThetaFunction.FormalGroup.Resolution`、`ThetaFunction.FormalGroup.ThetaProducts`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.IntegralVacuum`、`ThetaFunction.Vacuum.IntegralVacuumLattice`、`ThetaFunction.Vacuum.ShortVectors`、`ThetaFunction.Vacuum.StandardDataNormalForm`、`ThetaFunction.Vacuum.StandardDataProducts`、`ThetaFunction.Vacuum.TightFrames`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。箱として扱い中に入らない宣言：`New.Parameters.hasNormalForm_atRoot`。）
 
@@ -136,7 +136,7 @@ flowchart TD
   d38 --> d36
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根、丸は箱。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 280 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根、丸は箱。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 284 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
@@ -152,7 +152,7 @@ flowchart TD
 | `hasNormalForm_atRoot` | ThetaFunction.FormalGroup.ThetaProducts:436 | thm | 44 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
 | `exists_smul_vac_eq_sum_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuum:86 | thm | 34 | Expand the vacuum with representatives already used for the theta product. |
 | `exists_isThetaProduct_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuum:202 | thm | 29 | Use the given period representatives when constructing the theta product. |
-| `vacuumBounds_of_fourierExpansion` | ThetaFunction.Vacuum.IntegralVacuum:307 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
+| `vacuumBounds_of_fourierExpansion` | ThetaFunction.Vacuum.IntegralVacuum:293 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
 | `IsTightFrame.pairedFrameLength_spec` | ThetaFunction.Vacuum.ShortVectors:96 | thm | 40 | Let `w` be a tight frame of length `M` with multiplicities `1`, meaning each member is taken once. |
 | `isTightFrame_orbit` | ThetaFunction.Vacuum.ShortVectors:258 | thm | 26 | Let `y` lie in the lattice `𝔞₀ = E ∩ α Ô`, that is `finiteImage id y ∈ Ô E`, and let the natural number `ν` be the sum of the `｜τ(y)｜ ^ 2` over the CM type. |
 | `trace_coeff_cyclotomicQuotient_div_mul_pow` | ThetaFunction.Vacuum.ShortVectors:315 | thm | 27 | Euler's formula. |
@@ -196,8 +196,8 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 375。フォルダ
 | `minimumCommonDenominator_spec` | Lib.Adelic.FiniteAdeles.Basic:619 | 3 |
 | `norm_adeleExtension_le_one` | Lib.ClassField.Places.ValuationSubrings:547 | 3 |
 | `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1040 | 3 |
+| `exists_isRepresentativeSystem_star_smul` | Lib.Weil.ThetaExpansions.FourierInversion:246 | 3 |
+| `exists_isRepresentativeSystem_inv_smul` | Lib.Weil.ThetaExpansions.FourierInversion:237 | 3 |
 | `norm_piPrime_lt_one` | Lib.CM.FormalGroup.PrimeNotation:313 | 3 |
 | `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:188 | 3 |
-| `idem_of_mem` | Lib.Adelic.FiniteAdeles.Basic:957 | 3 |
-| `idem_of_notMem` | Lib.Adelic.FiniteAdeles.Basic:960 | 3 |
 

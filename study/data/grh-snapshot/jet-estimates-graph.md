@@ -56,7 +56,7 @@ flowchart TD
 
 ### ① 大きさ ≤ s_∞：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.JetEstimates.Kernels.GaloisJetBounds:316）
 
-閉包：New の宣言 243（定理 175、行数の合計 2743）、Lib の宣言 3221、New のモジュール 13。別の評価は使わない。
+閉包：New の宣言 246（定理 178、行数の合計 2768）、Lib の宣言 3221、New のモジュール 13。別の評価は使わない。
 
 ```mermaid
 flowchart TD
@@ -78,7 +78,7 @@ flowchart TD
   subgraph f4["ThetaFunction.Vacuum"]
     m7["AdelicRepresentatives（6）"]
     m8["GaloisConjugation（18）"]
-    m9["IntegralVacuum（39）"]
+    m9["IntegralVacuum（42）"]
     m10["ShortVectors（4）"]
     m11["TightFrames（39）"]
     m12["VacuumCombinations（1）"]
@@ -107,13 +107,13 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `norm_jet_le_of_isVacuumCombination` | JetEstimates.Kernels.GaloisJetBounds:176 | 62 | 239 |  |
+| `norm_jet_le_of_isVacuumCombination` | JetEstimates.Kernels.GaloisJetBounds:176 | 62 | 242 |  |
 | `hasConjugateGrowth_schurCoeffPoly` | JetEstimates.Kernels.GaloisJetBounds:280 | 35 | 27 |  |
 | `instNumberFieldE` | Setting.FieldsAndPlaces:199 | 1 | 9 |  |
 
 ### ② 大きさ = s_∞（L 値）：`CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（New.ThetaLift.HeckeValues.PairLiftConjugateNorm:277）
 
-閉包：New の宣言 474（定理 300、行数の合計 5147）、Lib の宣言 5477、New のモジュール 26。別の評価は使わない。
+閉包：New の宣言 477（定理 303、行数の合計 5172）、Lib の宣言 5477、New のモジュール 26。別の評価は使わない。
 
 ```mermaid
 flowchart TD
@@ -145,7 +145,7 @@ flowchart TD
   subgraph f5["ThetaFunction.Vacuum"]
     m15["AdelicRepresentatives（6）"]
     m16["GaloisConjugation（7）"]
-    m17["IntegralVacuum（33）"]
+    m17["IntegralVacuum（36）"]
     m18["TightFrames（39）"]
   end
   subgraph f6["ThetaLift"]
@@ -206,10 +206,10 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `CriticalPair.exists_norm_map_inner_jetScaledPairLift_eq_mul` | ThetaLift.HeckeValues.PairLiftConjugateNorm:185 | 21 | 353 |  |
-| `CriticalPair.norm_normalizedPairLift_sq_eq_mul_inner` | ThetaLift.HeckeValues.PairLiftConjugateNorm:95 | 24 | 301 |  |
+| `CriticalPair.exists_norm_map_inner_jetScaledPairLift_eq_mul` | ThetaLift.HeckeValues.PairLiftConjugateNorm:185 | 21 | 356 |  |
+| `CriticalPair.norm_normalizedPairLift_sq_eq_mul_inner` | ThetaLift.HeckeValues.PairLiftConjugateNorm:95 | 24 | 305 |  |
 | `pairLiftLogConstant_spec` | ThetaLift.HeckeValues.PairLiftConjugateNorm:226 | 50 | 254 |  |
-| `vacuumScale_ne_zero` | ThetaFunction.Vacuum.IntegralVacuum:450 | 2 | 155 |  |
+| `vacuumScale_ne_zero` | ThetaFunction.Vacuum.IntegralVacuum:436 | 2 | 159 |  |
 | `instIsCMFieldE` | Setting.AdmissibleData:188 | 1 | 50 |  |
 | `instNeZeroNatM` | Setting.AdmissibleData:249 | 1 | 50 |  |
 | `instNumberFieldE` | Setting.AdmissibleData:188 | 1 | 48 |  |
@@ -218,7 +218,7 @@ flowchart TD
 
 ### ③ jet の付値 ≥ s_fin：`norm_schurJet_jetSeries_le_of_charges`（New.JetEstimates.Vacuum.Divisibility:140）
 
-閉包：New の宣言 487（定理 327、行数の合計 5718）、Lib の宣言 3216、New のモジュール 26。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
+閉包：New の宣言 491（定理 331、行数の合計 5756）、Lib の宣言 3216、New のモジュール 26。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
 
 ```mermaid
 flowchart TD
@@ -255,7 +255,7 @@ flowchart TD
   end
   subgraph f7["ThetaFunction.Vacuum"]
     m17["AdelicRepresentatives（6）"]
-    m18["IntegralVacuum（28）"]
+    m18["IntegralVacuum（32）"]
     m19["IntegralVacuumLattice（1）"]
     m20["ShortVectors（44）"]
     m21["StandardDataNormalForm（2）"]
@@ -307,7 +307,7 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `hasNormalForm_jetSeries_atRoot` | ThetaFunction.Vacuum.StandardDataNormalForm:38 | 40 | 410 |  |
+| `hasNormalForm_jetSeries_atRoot` | ThetaFunction.Vacuum.StandardDataNormalForm:38 | 40 | 414 |  |
 | `norm_jet_minorProd_le_of_charges` | JetEstimates.Divisibility.MinorJetDivisibility:462 | 86 | 122 |  |
 | `instNumberFieldE` | Setting.FieldsAndPlaces:199 | 1 | 9 | ⓪ |
 | `instPrimeSevenModEight` | Setting.FieldsAndPlaces:85 | 6 | 6 | ⓪ |
@@ -315,7 +315,7 @@ flowchart TD
 
 ### ③′ 持ち上げ一本の付値 ≥ s_fin：`mem_raises_predictedDivisibility`（New.JetEstimates.Kernels.ThetaLiftGauge:170）
 
-閉包：New の宣言 502（定理 340、行数の合計 5996）、Lib の宣言 3449、New のモジュール 30。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`、③ `norm_schurJet_jetSeries_le_of_charges`。
+閉包：New の宣言 506（定理 344、行数の合計 6034）、Lib の宣言 3449、New のモジュール 30。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`、③ `norm_schurJet_jetSeries_le_of_charges`。
 
 ```mermaid
 flowchart TD
@@ -358,7 +358,7 @@ flowchart TD
   end
   subgraph f9["ThetaFunction.Vacuum"]
     m19["AdelicRepresentatives（6）"]
-    m20["IntegralVacuum（28）"]
+    m20["IntegralVacuum（32）"]
     m21["IntegralVacuumLattice（1）"]
     m22["ShortVectors（44）"]
     m23["StandardDataNormalForm（2）"]
@@ -421,8 +421,8 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `norm_schurJet_jetSeries_le_of_charges` | JetEstimates.Vacuum.Divisibility:140 | 45 | 487 | ③ |
-| `omega_mem_raises_of_schurJet_le` | JetEstimates.Kernels.ThetaLiftGauge:58 | 72 | 167 |  |
+| `norm_schurJet_jetSeries_le_of_charges` | JetEstimates.Vacuum.Divisibility:140 | 45 | 491 | ③ |
+| `omega_mem_raises_of_schurJet_le` | JetEstimates.Kernels.ThetaLiftGauge:58 | 72 | 171 |  |
 | `diagonalWeight_one` | AutomorphicForm.DiagonalWeight:32 | 4 | 11 |  |
 | `instNumberFieldE` | Setting.FieldsAndPlaces:199 | 1 | 9 | ⓪、③ |
 | `instPrimeSevenModEight` | Setting.FieldsAndPlaces:85 | 6 | 6 | ⓪、③ |
@@ -431,7 +431,7 @@ flowchart TD
 
 ### ④ 付値 ≤ s_fin（鋭さ）：`sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.BoundAttained:441）
 
-閉包：New の宣言 766（定理 561、行数の合計 8092）、Lib の宣言 3233、New のモジュール 27。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
+閉包：New の宣言 774（定理 569、行数の合計 8154）、Lib の宣言 3233、New のモジュール 27。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
 
 ```mermaid
 flowchart TD
@@ -453,7 +453,7 @@ flowchart TD
   subgraph f3["Setting"]
     m9["AdmissibleData（57）"]
     m12["FieldsAndPlaces（60）"]
-    m13["Magnitudes（60）"]
+    m13["Magnitudes（64）"]
     m14["ScaleAndTowerBounds（1）"]
   end
   subgraph f4["Setting.CMConstants"]
@@ -472,7 +472,7 @@ flowchart TD
   end
   subgraph f6["ThetaFunction.Vacuum"]
     m23["AdelicRepresentatives（4）"]
-    m24["IntegralVacuum（28）"]
+    m24["IntegralVacuum（32）"]
     m25["ShortVectors（70）"]
     m26["TightFrames（47）"]
   end
@@ -523,10 +523,10 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `leastValLE_twelve` | JetEstimates.Sharpness.Cases:671 | 18 | 572 |  |
-| `norm_map_mul_intVacuum_le` | JetEstimates.Sharpness.BoundAttained:387 | 45 | 275 |  |
+| `leastValLE_twelve` | JetEstimates.Sharpness.Cases:671 | 18 | 575 |  |
+| `norm_map_mul_intVacuum_le` | JetEstimates.Sharpness.BoundAttained:387 | 45 | 281 |  |
 | `levelFrame_spec` | ThetaFunction.Vacuum.ShortVectors:894 | 29 | 270 |  |
-| `exists_le_norm_coeff_indicatorDatum` | JetEstimates.Sharpness.BoundAttained:330 | 56 | 210 |  |
+| `exists_le_norm_coeff_indicatorDatum` | JetEstimates.Sharpness.BoundAttained:330 | 56 | 214 |  |
 | `weight_add_x_pow_le_two_mul_b` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:77 | 4 | 102 |  |
 | `lossProduct_ne_zero` | NumberTheory.Size.NearPairs:214 | 1 | 53 |  |
 | `instIsCMFieldE` | Setting.AdmissibleData:188 | 1 | 50 |  |

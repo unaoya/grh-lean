@@ -2,7 +2,6 @@ module
 
 public import Lib.Adelic.AdelicMatrixSpaces.MatrixConstructions
 public import Lib.SiegelWeil.Tower.FiniteTateIntegral
-public import Lib.Weil.DualPairIntegrals.ThetaIntegrals
 
 /-!
 # Conventions for the exchange identity

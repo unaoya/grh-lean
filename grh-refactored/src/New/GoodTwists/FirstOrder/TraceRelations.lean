@@ -72,7 +72,7 @@ section Constants
 variable {P : Parameters} (D : Data P) (ℓ : ℕ)
 
 open scoped Classical in
-/-- The rewritten least bound satisfies the nonzero condition. -/
+/-- The odd-class bound `oddClassBound D` satisfies `oddClassBound D ≠ 0`. -/
 lemma oddClassBound_ne_zero : oddClassBound D ≠ 0 :=
   (Nat.find_spec (exists_length_shaOdd_le D.cyclotomicConductor D.t D.E D.algebraMap_mem_cycloField)).1
 
@@ -656,8 +656,8 @@ lemma isTameType_atLevelPrime {V : DescentPair D.E r n}
   refine isTameType_of_roots (M := μ) (by grw [hμ.card_eq, hc.rank_le.1, ht])
     (by
       intro y hy
-      refine ⟨inertiaSpectrumDegree (D.levelPrime k) D.r y, (hμ.pow_degree_spec y hy).1, ?_⟩
-      simpa only [hℓ] using (hμ.pow_degree_spec y hy).2)
+      obtain ⟨d, hd, hpow⟩ := hμ.pow_degree_spec y hy
+      exact ⟨d, hd, by simpa only [hℓ] using hpow⟩)
     fun Q hQ ↦ ⟨hv, fun R hR ↦ ?_⟩
   -- `∏ (X - y)`, `y ∈ μ`, kills `s` on `R`, and `Q` vanishes on `μ`
   exact (hμ.polyKillsAt hR).isKilledBy_of_roots hs
@@ -877,11 +877,9 @@ lemma pow_chosenGroupOrder_eq_one_of_mem_inertiaAbove {V : DescentPair D.E r n}
   have hγ := (levelInertiaGenerator_spec n hc hvi hA t).2
   obtain ⟨μ, hμ, -⟩ := hγ g hgA
   have h_root (y : PadicAlgCl ℓ) (hy : y ∈ μ) : y ^ D.chosenGroupOrder = 1 := by
-    let d := inertiaSpectrumDegree (D.levelPrime i) D.r y
-    obtain ⟨⟨hd_pos, hd_le⟩, hyd⟩ := hμ.pow_degree_spec y hy
+    obtain ⟨d, ⟨hd_pos, hd_le⟩, hyd⟩ := hμ.pow_degree_spec y hy
     obtain ⟨m, hm⟩ : D.levelPrime i ^ d - 1 ∣ D.chosenGroupOrder :=
       levelPrime_pow_sub_one_dvd_chosenGroupOrder D ⟨hd_pos, hd_le.trans D.nat_le_of_hasLogBound⟩
-    change y ^ (D.levelPrime i ^ d - 1) = 1 at hyd
     rw [hm, pow_mul, hyd, one_pow]
   -- inertia acts through a finite group, so a polynomial that vanishes on `μ` kills `R g`
   have h_finite : IsFiniteTypeAt R A := (hR.local_conditions v (·.2 (.inr ⟨i, hvi⟩)) hA).1
@@ -889,6 +887,18 @@ lemma pow_chosenGroupOrder_eq_one_of_mem_inertiaAbove {V : DescentPair D.E r n}
     h_finite.aeval_eq_zero_of_roots (hA.valuation_natCast_eq_one_iff.2 hvℓ) hgA (hμ.polyKillsAt hR) _
       (by simpa [eval_multiset_prod, sub_eq_zero] using h_root)
   simpa [sub_eq_zero] using h_aeval
+
+/-- The tame relation polynomial is `ψ'(g) - X` on the auxiliary places and the geometric
+sum of length `N` on the places above the principal level. -/
+noncomputable def tameRelationPolynomial {G : Type*} {O : Type*} [Group G] [CommRing O]
+    {Q M : Type*} (ψ' : G →* O) (N : ℕ) (g : G) (j : Q ⊕ M) : O[X] :=
+  j.elim (fun _ ↦ C (ψ' g) - X) fun _ ↦ ∑ i ∈ range N, X ^ i
+
+/-- At 1 the tame relation contributes `ψ'(g) - 1` or the length `N` of the geometric sum. -/
+lemma tameRelationPolynomial_eval_one {G : Type*} {O : Type*} [Group G] [CommRing O]
+    {Q M : Type*} (ψ' : G →* O) (N : ℕ) (g : G) (j : Q ⊕ M) :
+    (tameRelationPolynomial ψ' N g j).eval 1 = j.elim (fun _ ↦ ψ' g - 1) (fun _ ↦ (N : O)) := by
+  cases j <;> simp [tameRelationPolynomial]
 
 /-- Let `V` with type polynomials `c i` form a lift setting (`IsLiftSetting`), and let `ψ` be an
 auxiliary twist (`IsAuxTwist`): it comes from the norm-one torus with modulus `Q`, the places of `Q`
@@ -939,7 +949,7 @@ lemma exists_tame_relations {V : DescentPair D.E r n}
     obtain ⟨-, -, A, hA : IsPlaceOver A (q k.1), hδA : hA.tameGenerator = δ k.1⟩ := hq k.1
     exact idOrConjInv_mem_inertiaAbove hA (by simp [← hδA]) hS _
   let o (k : (Q ⊕ M) × Bool) : O[X] :=
-    k.1.elim (fun _ ↦ C (ψ' (withConjInv δ k)) - X) fun _ ↦ ∑ i ∈ range D.chosenGroupOrder, X ^ i
+    tameRelationPolynomial ψ' D.chosenGroupOrder (withConjInv δ k) k.1
   refine ⟨Q ⊕ M, inferInstance, q, δ, o, hq, ?_, fun k x ↦ ?_, ?_⟩
   · have h_range : Set.range q = ↑Q ∪ placesAboveM D \ placesDividing D.E ℓ :=
       Set.ext (by simp [q, M])
@@ -961,19 +971,19 @@ lemma exists_tame_relations {V : DescentPair D.E r n}
         rw [← neg_sub, neg_mul, h_quad x g (h_inertia _ (by simp [q])), neg_zero]
       have h_scalar : F (algebraMap O (Matrix n n O) (ψ' g)) = ψ g • 1 := by
         rw [F.commutes, ← hψ', Algebra.algebraMap_eq_smul_one, O.1.smul_def]
-      simpa [o, ← hg, hF, h_scalar, -AlgHom.commutes] using h_prod
+      simpa [o, tameRelationPolynomial, ← hg, hF, h_scalar, -AlgHom.commutes] using h_prod
     · -- above `p₀ p₁` the order divides `N`
       have h_pow : (u x (withConjInv δ (.inr j, b))).1 ^ D.chosenGroupOrder = 1 :=
         pow_chosenGroupOrder_eq_one_of_mem_inertiaAbove hc (h_type x)
           (h_inertia _ (by simpa [q] using hM j))
-      simpa [o, hF, geom_sum_mul, sub_eq_zero] using h_pow
+      simpa [o, tameRelationPolynomial, hF, geom_sum_mul, sub_eq_zero] using h_pow
   · have h_card : (#M : ℝ≥0∞) ≤ 4 * D.f :=
       mod_cast card_le_of_subset_placesAboveM D (T := M) (by simp [M])
     calc
       -- `o(1)` is `ψ (σ k) - 1` at both copies of `k ∈ Q`, `N` at both copies of a place of `M`
       _ = 2 * ∑ k : Q, ellVal (ψ (σ k) - 1) + 2 * #M * padicValNat ℓ D.chosenGroupOrder := by
-        simp [o, δ, ellVal_natCast (NeZero.ne D.chosenGroupOrder), hψ', hψ.apply_idOrConjInv,
-          sum_prod_type, two_mul, add_mul, sum_add_distrib]
+        simp [o, tameRelationPolynomial_eval_one, δ, ellVal_natCast (NeZero.ne D.chosenGroupOrder),
+          hψ', hψ.apply_idOrConjInv, sum_prod_type, two_mul, add_mul, sum_add_distrib]
         ring
       _ ≤ 2 * ram + 2 * (4 * D.f) * padicValNat ℓ D.chosenGroupOrder := by gcongr
       _ = 2 * ram + 8 * D.f * padicValNat ℓ D.chosenGroupOrder := by ring

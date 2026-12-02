@@ -1,8 +1,8 @@
 ## grh-snapshot：上界の不等式から標準データの jet の評価へ
 
-根（上界の不等式）：`span_short_integralRamified_eq_top`、`indexLe_normalizedPoincare`、`exists_le_finrank_iSup_map_goodPoincare`。目標（箱）：`norm_schurJet_jetSeries_le_of_charges`（JetEstimates.Vacuum.Divisibility:140）。
+根（上界の不等式）：`span_setOf_normSqAt_projectedPoincare_le_eq_top`、`signedIndexAtLe_projectedPoincare`、`exists_le_finrank_iSup_map_goodPoincare`。目標（箱）：`norm_schurJet_jetSeries_le_of_charges`（JetEstimates.Vacuum.Divisibility:140）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 6342。そのうち**橋**（根から目標への道の上）16（行数 549）。目標に届く根：`indexLe_normalizedPoincare`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 6335。そのうち**橋**（根から目標への道の上）12（行数 518）。目標に届く根：`signedIndexAtLe_projectedPoincare`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -15,12 +15,12 @@ flowchart TD
     b9["mem_raises_predictedDivisibility"]
   end
   subgraph s2["UpperBound"]
-    b7[["indexLe_normalizedPoincare"]]
+    b8[["signedIndexAtLe_projectedPoincare"]]
   end
   subgraph s3["UpperBound.Divisibility"]
     b3["IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul"]
     b4["IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum"]
-    b8["localSourceModule_spec"]
+    b7["localSourceModule_spec"]
   end
   subgraph s4["UpperBound.Divisibility.ExceptionalPrimes"]
     b0["IsChainDatum.gaugeLe_compositeLift_of_isFullMark"]
@@ -39,8 +39,8 @@ flowchart TD
   b4 --> b9
   b5 --> b6
   b6 --> b2
-  b7 --> b8
-  b8 --> b0
+  b7 --> b0
+  b8 --> b7
   b9 --> b10
 ```
 
@@ -50,41 +50,41 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `UpperBound.TheoremAIndex` | 3 | 2577 | indexLe_normalizedPoincare |
-| `UpperBound.NormalizedPoincare` | 1 | 2508 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `UpperBound.Divisibility` | 15 | 1670 | indexLe_normalizedPoincare |
-| `ThetaLift.Chain` | 8 | 634 | indexLe_normalizedPoincare |
-| `ThetaLift.TargetLattice` | 1 | 605 | indexLe_normalizedPoincare |
-| `ThetaLift.ChainDatumExpansion` | 2 | 578 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `ThetaLift.ColumnLiftData` | 11 | 473 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `AutomorphicForm.RamifiedSourceForms` | 4 | 358 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `NumberTheory.Fields` | 27 | 351 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `JetEstimates.Divisibility` | 14 | 319 | indexLe_normalizedPoincare |
-| `AutomorphicForm.Levels` | 6 | 307 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `AutomorphicForm.Forms` | 2 | 305 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `AutomorphicForm.Spaces` | 1 | 288 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `YoungDiagram.MarkedDiagramCounts` | 1 | 243 | indexLe_normalizedPoincare |
-| `AutomorphicForm.MarkedHeckeOperators` | 3 | 227 | indexLe_normalizedPoincare |
-| `NumberTheory.Size` | 18 | 211 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `JetEstimates.Kernels` | 1 | 167 | indexLe_normalizedPoincare |
-| `ThetaFunction.Vacuum` | 2 | 158 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `YoungDiagram.LiftIndicesAndLabels` | 8 | 125 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `Setting.Magnitudes` | 17 | 121 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `YoungDiagram.Parameters` | 1 | 113 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `YoungDiagram.LiftRanks` | 1 | 97 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `YoungDiagram.TargetParameter` | 1 | 83 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `AutomorphicForm.SourceForms` | 2 | 80 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `Setting.AdmissibleData` | 24 | 75 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `YoungDiagram.Weights` | 3 | 68 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `Setting.LiftIndices` | 3 | 53 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `Lattice.TwistedLattice` | 9 | 29 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `Setting.FieldsAndPlaces` | 10 | 23 | exists_le_finrank_iSup_map_goodPoincare、indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `AutomorphicForm.DiagonalWeight` | 2 | 11 | indexLe_normalizedPoincare |
-| `Lattice.Colength` | 6 | 6 | indexLe_normalizedPoincare |
-| `AutomorphicForm.GaugeBounds` | 3 | 3 | indexLe_normalizedPoincare |
-| `YoungDiagram.TruncatedDiagramCounts` | 3 | 3 | indexLe_normalizedPoincare |
-| `Lattice.Heights` | 2 | 2 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
-| `ThetaLift.LiftChains` | 1 | 1 | indexLe_normalizedPoincare、span_short_integralRamified_eq_top |
+| `UpperBound.ProjectedPoincareIndex` | 2 | 2572 | signedIndexAtLe_projectedPoincare |
+| `UpperBound.ProjectedPoincare` | 1 | 2506 | signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `UpperBound.Divisibility` | 15 | 1679 | signedIndexAtLe_projectedPoincare |
+| `ThetaLift.Chain` | 8 | 638 | signedIndexAtLe_projectedPoincare |
+| `ThetaLift.TargetLattice` | 1 | 610 | signedIndexAtLe_projectedPoincare |
+| `ThetaLift.ChainDatumExpansion` | 2 | 590 | signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `ThetaLift.ColumnLiftData` | 11 | 435 | signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `NumberTheory.Fields` | 27 | 350 | exists_le_finrank_iSup_map_goodPoincare、signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `JetEstimates.Divisibility` | 14 | 324 | signedIndexAtLe_projectedPoincare |
+| `AutomorphicForm.Levels` | 6 | 311 | exists_le_finrank_iSup_map_goodPoincare、signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `AutomorphicForm.RamifiedSourceForms` | 2 | 282 | exists_le_finrank_iSup_map_goodPoincare、signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `AutomorphicForm.Forms` | 2 | 280 | exists_le_finrank_iSup_map_goodPoincare、signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `AutomorphicForm.Spaces` | 1 | 263 | exists_le_finrank_iSup_map_goodPoincare、signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `YoungDiagram.MarkedDiagramCounts` | 1 | 248 | signedIndexAtLe_projectedPoincare |
+| `AutomorphicForm.MarkedHeckeOperators` | 3 | 226 | signedIndexAtLe_projectedPoincare |
+| `JetEstimates.Kernels` | 1 | 171 | signedIndexAtLe_projectedPoincare |
+| `ThetaFunction.Vacuum` | 2 | 162 | signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `NumberTheory.Size` | 17 | 151 | signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `Setting.Magnitudes` | 15 | 122 | exists_le_finrank_iSup_map_goodPoincare、signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `YoungDiagram.LiftIndicesAndLabels` | 8 | 94 | exists_le_finrank_iSup_map_goodPoincare、signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `YoungDiagram.Parameters` | 1 | 82 | exists_le_finrank_iSup_map_goodPoincare、signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `AutomorphicForm.SourceForms` | 2 | 80 | exists_le_finrank_iSup_map_goodPoincare、signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `YoungDiagram.TargetParameter` | 1 | 77 | exists_le_finrank_iSup_map_goodPoincare、signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `Setting.AdmissibleData` | 24 | 75 | exists_le_finrank_iSup_map_goodPoincare、signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `YoungDiagram.Weights` | 3 | 68 | exists_le_finrank_iSup_map_goodPoincare、signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `YoungDiagram.LiftRanks` | 1 | 61 | exists_le_finrank_iSup_map_goodPoincare、signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `Setting.LiftIndices` | 3 | 53 | exists_le_finrank_iSup_map_goodPoincare、signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `Lattice.TwistedLattice` | 8 | 28 | signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `Setting.FieldsAndPlaces` | 10 | 23 | exists_le_finrank_iSup_map_goodPoincare、signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `AutomorphicForm.DiagonalWeight` | 2 | 11 | signedIndexAtLe_projectedPoincare |
+| `Lattice.Colength` | 6 | 6 | signedIndexAtLe_projectedPoincare |
+| `AutomorphicForm.GaugeBounds` | 3 | 3 | signedIndexAtLe_projectedPoincare |
+| `YoungDiagram.TruncatedDiagramCounts` | 3 | 3 | signedIndexAtLe_projectedPoincare |
+| `Lattice.Heights` | 2 | 2 | signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `ThetaLift.LiftChains` | 1 | 1 | signedIndexAtLe_projectedPoincare、span_setOf_normSqAt_projectedPoincare_le_eq_top |
 
 ### 橋の宣言
 
@@ -100,10 +100,6 @@ flowchart TD
 | `localSourceModule_spec` | UpperBound.Divisibility.LocalDivisibility:109 | thm | 92 | norm_schurJet_jetSeries_le_of_charges | The divisibility at one prime. |
 | `IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum` | UpperBound.Divisibility.RestrictedChainValuation:77 | thm | 28 | norm_schurJet_jetSeries_le_of_charges | Let `Ψ` be a weak chain datum for the twist `ϑ`, and `p < x₁` a non-split prime (`IsSmallNonsplit`) prime to the norm of the level of `ϑ`. |
 | `IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul` | UpperBound.Divisibility.RestrictedChainValuation:106 | thm | 22 | norm_schurJet_jetSeries_le_of_charges | The crude bound. |
-| `colengthDvd_comap_normalizedPoincare` | UpperBound.TheoremAIndex:108 | thm | 12 | norm_schurJet_jetSeries_le_of_charges | Pulling back the integral vectors by a normalized translate costs at most the local source colength at `ι ∣ p`. |
-| `indexAtLe_of_mem_image_normalizedPoincare` | UpperBound.TheoremAIndex:121 | thm | 9 | norm_schurJet_jetSeries_le_of_charges | At `ι ∣ p`, a family in a single normalized translate of the ramified source integral at `ι` has index at most the local source exponent. |
-| `indexAtLe_normalizedPoincare` | UpperBound.TheoremAIndex:131 | thm | 8 | norm_schurJet_jetSeries_le_of_charges | **Theorem A (b).** At `ι ∣ p`, a family of normalized Poincaré forms from the ramified source integral at `ι` and translates in `t` has index at most `#t * D.localSourceExponent p`. |
-| `localSourceExponent_le_allowedLoss_mul_finrank` | UpperBound.TheoremAIndex:174 | thm | 5 | norm_schurJet_jetSeries_le_of_charges | The local source exponent at `ι ∣ p` is at most the permitted loss times the source dimension. |
-| `indexAtLe_normalizedPoincare_le_allowedLoss` | UpperBound.TheoremAIndex:180 | thm | 11 | norm_schurJet_jetSeries_le_of_charges | A family from translates of the source integral everywhere has the numerical bound from Theorem A (b) at every finite place. |
-| `indexLe_normalizedPoincare` | UpperBound.TheoremAIndex:192 | thm | 19 | norm_schurJet_jetSeries_le_of_charges | The summed index bound from Theorem A (b). |
+| `_private.New.UpperBound.ProjectedPoincareIndex.0.New.Data.colengthDvd_comap_zpow_smul_projectedPoincare` | UpperBound.ProjectedPoincareIndex:83 | thm | 13 | norm_schurJet_jetSeries_le_of_charges | The local rescaling of a projected translate pulls integral target vectors back with the same colength bound as the local source module. |
+| `signedIndexAtLe_projectedPoincare` | UpperBound.ProjectedPoincareIndex:97 | thm | 20 | norm_schurJet_jetSeries_le_of_charges | **Theorem A (b).** At `ι ∣ p`, the signed index is at most `#t * localSourceExponent p - n * gainExponent p` for `n` forms from translates in `t`. |
 

@@ -267,7 +267,9 @@ noncomputable def normFamilyCofactor (ρ : (∀ j : J, Γ j) →* R) (𝒜 : J �
   let der' (j : J) : 𝒜 j := ⟨der j, h_der j⟩
   familyCofactor h𝒜 Nm der' S j
 
-/-- Specification of the expression from `exists_empty_eq_sum_and_insert_eq_mul`. -/
+/-- The norm coefficients satisfy `N ∅ = ∑ g, ρ g` and, for `j ∉ S`,
+`N S = N' * Nm j` and `N (insert j S) = N' * der j`, where `N'` is the cofactor at `j`.
+Each `N S` commutes with elements commuting with all the coefficient subrings. -/
 lemma normFamilyCoefficients_spec (ρ : (∀ j : J, Γ j) →* R) (𝒜 : J → Subring R)
     (h𝒜 : ∀ i j : J, i ≠ j → ∀ a ∈ 𝒜 i, ∀ b ∈ 𝒜 j, Commute a b)
     (hρ : ∀ (j : J) (g : Γ j), ρ (Pi.mulSingle j g) ∈ 𝒜 j) {der : J → R}
@@ -830,7 +832,8 @@ noncomputable def cosetShiftMultiplier (a : H →* Multiplicative (ZMod m)) (g :
   ∑ η : Γ ⧸ H, -(valMinAbs (a (cosetComponent H g η.out)).toAdd • ρ η.out⁻¹)
 
 omit [Fintype H] in
-/-- The multiplier identity of `exists_map_valMinAbs_mul_sub_one` for the coset sum. -/
+/-- After applying `σ`, the difference `B valMinAbs * cosetNormInv ρ H * (ρ g - 1)`
+equals `B 1 * cosetShiftMultiplier ρ a g`. -/
 lemma cosetShiftMultiplier_spec (hm : (m : S) = 0) (a : H →* Multiplicative (ZMod m))
     (B : (ZMod m → ℤ) →+ R)
     (hB : ∀ (f : ZMod m → ℤ) (p : H), B f * ρ p = B fun x : ZMod m ↦ f (x - (a p).toAdd)) (g : Γ) :
@@ -895,7 +898,8 @@ noncomputable def cosetDerivativeFactor (a : H →* Multiplicative (ZMod m))
     (B : (ZMod m → ℤ) →+ R) (Ψ : R) (g : Γ) : R :=
   -(Ψ * B 1 * cosetShiftMultiplier ρ a g)
 
-/-- The congruence and annihilation from `exists_map_nsmul_mul_sub_one_eq_sum_mul`. -/
+/-- For `Z = cosetDerivativeFactor ρ a B Ψ g`, the congruence
+`σ (n • (∂ * (ρ g - 1))) = σ (Nm * Z)` holds and `L * Z = 0`. -/
 lemma cosetDerivativeFactor_spec (hm : (m : S) = 0) (a : H →* Multiplicative (ZMod m))
     (B : (ZMod m → ℤ) →+ R)
     (hB : ∀ (f : ZMod m → ℤ) (p : H), B f * ρ p = B fun x : ZMod m ↦ f (x - (a p).toAdd))

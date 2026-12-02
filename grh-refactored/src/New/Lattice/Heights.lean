@@ -14,9 +14,8 @@ A height for families of complex numbers indexed by the pairs `ι` of a prime `p
   `α + ∑ h p * log p ≤ c` over every finite set of primes.
 * `New.HeightLe.of_mul_le`, `New.HeightLe.of_le`, `New.HeightLe.mono`, `New.HeightLe.mul`,
   `New.HeightLe.prod`, `New.HeightLe.pow`: the calculus of heights.
-* `New.HeightLe.nonneg_of_one`: the constant family `1` has height at least `0`, by the product
-  formula (`New.log_product_formula`) for the norm of `H`. `New.HeightLe.neg_le_of_norm_map_le` is
-  the form for a number `z ≠ 0`.
+* `New.HeightLe.neg_le_of_norm_map_le_mul_of_local_norm_le` combines a height bound and
+  signed local bounds through the product formula (`New.log_product_formula`).
 
 ## Relation to the literature
 
@@ -131,15 +130,6 @@ lemma of_le {e : ℕ → ℝ} (h_sum : ∀ T : Finset ℕ, (∀ p ∈ T, p.Prime
     (h_norm : ∀ ι : PrimePadicIso, ‖ι.iso (y ι)‖ ≤ exp (e ι.prime)) : HeightLe c y :=
   of_mul_le (α := 0) one_ne_zero (by simp) (by simpa using h_norm) (by simpa using h_sum)
 
-/-- If `H ≠ 0` and `|σ H| ≤ exp c` for all automorphisms `σ` of `ℂ`, then the constant family `H⁻¹`,
-indexed by the pairs `ι` of a prime `p` and an isomorphism `ι.iso : ℂ ≃+* ℚ̄_p`, has height at most
-`c`: some `H' ≠ 0`, `α` and `h p ≥ 0` satisfy `|σ H'| ≤ exp α` for all `σ`,
-`‖ι.iso (H' * H⁻¹)‖ ≤ p ^ h p` for all `ι`, and `α + ∑ h p * log p ≤ c` over finite sets of
-primes. -/
-lemma inv_const {H : ℂ} (hH : H ≠ 0) (h_conj : ∀ σ : ℂ ≃+* ℂ, ‖σ H‖ ≤ exp c) :
-    HeightLe c fun _ : PrimePadicIso ↦ H⁻¹ :=
-  of_mul_le (e := 0) hH h_conj (by simp [hH]) (by simp)
-
 /-- Let `y`, `y'` be families of complex numbers indexed by the pairs `ι` of a prime `p` and an
 isomorphism `ι.iso : ℂ ≃+* ℚ̄_p`, of height at most `c` and `c'`; then the pointwise product
 `y * y'` has height at most `c + c'`. -/
@@ -228,21 +218,6 @@ lemma nonneg_of_norm_le_of_sum_mul_log_le {H : ℂ} {α : ℝ} {e : ℕ → ℝ}
       add_le_add h_inf (sum_le_sum fun p hp ↦ h_fin p (mem_filter.1 hp).2)
     _ = n * (α + ∑ p ∈ range N with p.Prime, e p * log p) := by rw [mul_add, mul_sum]
     _ ≤ n * c := mul_le_mul_of_nonneg_left (h_sum _ (fun p hp ↦ (mem_filter.1 hp).2) hST) n.cast_nonneg
-
-/-- If the constant family `1` has height at most `c`, then `0 ≤ c`. -/
-lemma nonneg_of_one (h_one : HeightLe c 1) : 0 ≤ c := by
-  obtain ⟨H, α, e, hH, -, hα, he, h_sum⟩ := h_one
-  exact nonneg_of_norm_le_of_sum_mul_log_le ∅ (by simp) hH hα
-    (by simpa using he) (fun T hT _ ↦ h_sum T hT)
-
-/-- A consequence of the product formula: if `z ≠ 0`, the constant family `z` has height at most
-`c`, and `|σ z| ≤ exp c'` for all automorphisms `σ` of `ℂ`, then `-c ≤ c'`. -/
-lemma neg_le_of_norm_map_le {z : ℂ} (h_height : HeightLe c fun _ : PrimePadicIso ↦ z) (hz : z ≠ 0)
-    (h_conj : ∀ σ : ℂ ≃+* ℂ, ‖σ z‖ ≤ exp c') : -c ≤ c' := by
-  -- The product of the constant families `z⁻¹` and `z` is the constant family `1`.
-  have h_one : HeightLe (c' + c) 1 := by
-    simpa [Pi.mul_def, Pi.one_def, hz] using (inv_const hz h_conj).mul h_height
-  linarith [h_one.nonneg_of_one]
 
 /-- If `x_ι y_ι = z ≠ 0`, the loss from `y` is bounded by its height, and the signed logarithmic
 norm bounds of `x` can be summed over finite sets containing `S`. -/

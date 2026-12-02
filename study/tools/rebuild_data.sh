@@ -46,8 +46,8 @@ fi
 A1=New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination
 A2=New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize
 A4=New.Data.sharpnessVacuumScale_spec
-UP=New.Data.span_short_integralRamified_eq_top,New.Data.indexLe_normalizedPoincare,New.Data.exists_le_finrank_iSup_map_goodPoincare
-LO=New.Data.integral_forms_long
+UP=New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top,New.Data.signedIndexAtLe_projectedPoincare,New.Data.exists_le_finrank_iSup_map_goodPoincare
+LO=New.Data.integral_forms_long_of_signedIndexAtLe
 
 # 宣言の表の集計（接頭辞を受け取る道具）
 run summarize_decls $PY $T/summarize_decls.py $PRE $D/summary.md
@@ -61,7 +61,7 @@ run branch_layout   $PY $T/branch_layout.py $D $D/branch-layout.md $D/branch-lay
 run edge_kinds      $PY $T/edge_kinds.py $D $D/edge-kinds.md $D/edge-kinds.json
 run bound_comp      $PY $T/bound_composition.py $D 全部 $UP $LO $D/bound-composition.md
 run bound_comp_def  $PY $T/bound_composition.py $D 定義の中の定理を除く $UP $LO $D/bound-composition-def.md
-run slice           $PY $T/slice_report.py $D New.TwistedLattice New.TwistedLattice.CovolumeLe,New.TwistedLattice.IndexLe,New.TwistedLattice.volume New.star_inequality,New.Data.integral_forms_long,New.Data.span_short_integralRamified_eq_top $D/slice-twisted-lattice.md
+run slice           $PY $T/slice_report.py $D New.TwistedLattice New.TwistedLattice.CovolumeLe,New.TwistedLattice.SignedIndexAtLe,New.TwistedLattice.volume New.star_inequality,New.Data.integral_forms_long_of_signedIndexAtLe,New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top $D/slice-twisted-lattice.md
 echo "== main-term-frontier" >> "$LOG"
 $PY $T/common_frontier.py $D 全部 Data.weylNormSq_compositeLift_le,Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum Data.heightLe_inv_ratio new > $D/main-term-frontier.md 2>> "$LOG" || FAIL="$FAIL main-term-frontier"
 
@@ -93,7 +93,7 @@ $PY $T/dg.py $ED shape e1 e2 nf e3 e3p e4 > study/data/jet-estimates-shape-$ED.m
 [ -f study/data/choose/witness-$ED.tsv ] && run choose_summary $PY $T/choose_summary.py $ED
 
 # 根から目標への橋
-run up-e1 $PY $T/upper_to_e3.py --edition $ED --roots New.Data.span_short_integralRamified_eq_top --targets $A1 --out upper-to-e1 --title '上界の不等式 A(a) から ①（アルキメデス的な jet の大きさ）へ'
+run up-e1 $PY $T/upper_to_e3.py --edition $ED --roots New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top --targets $A1 --out upper-to-e1 --title '上界の不等式 A(a) から ①（アルキメデス的な jet の大きさ）へ'
 run lo-e1 $PY $T/upper_to_e3.py --edition $ED --roots $LO --targets $A1 --out lower-to-e1 --title '下界 C から ①（アルキメデス的な jet の大きさ）へ'
 run lo-e2 $PY $T/upper_to_e3.py --edition $ED --roots $LO --targets $A2 --out lower-to-e2 --title '下界 C から ②（大きさ＝L 値）へ'
 run lo-e4 $PY $T/upper_to_e3.py --edition $ED --roots $LO --targets $A4 --out lower-to-e4 --title '下界 C から ④（鋭さ）へ'
@@ -102,7 +102,7 @@ run lo-e4 $PY $T/upper_to_e3.py --edition $ED --roots $LO --targets $A4 --out lo
 MK="e1 e2 e4 New.exists_isRegularFamily"
 run c-inputs $PY $T/direct_inputs.py $ED $LO --marks $MK --min-closure 500 --out c-inputs
 run volratio-inputs $PY $T/direct_inputs.py $ED New.Data.heightLe_chainDeterminant_one_div --marks $MK --min-closure 500 --out volratio-inputs
-run single-inputs $PY $T/direct_inputs.py $ED New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div --marks $MK --min-closure 500 --out single-inputs
+run single-inputs $PY $T/direct_inputs.py $ED New.Data.heightLe_liftDeterminant_ratio --marks $MK --min-closure 500 --out single-inputs
 run cost-inputs $PY $T/direct_inputs.py $ED New.Data.heightLe_liftDeterminant_ratio --marks $MK --min-closure 500 --out cost-inputs
 run aux-inputs $PY $T/direct_inputs.py $ED New.Data.exists_span_isAuxiliaryForm_eq_top --marks $MK --min-closure 500 --out aux-inputs
 

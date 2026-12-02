@@ -68,6 +68,19 @@ def evenClasses (O : CoeffRing ℓ) (S : Set (FinPlace E)) (ν : ℕ) (e : ℕ) 
 noncomputable abbrev withConjInv (τ : J → Gal(Ω/E)) (k : J × Bool) : Gal(Ω/E) :=
   idOrConjInv k.2 (τ k.1)
 
+/-- A finite set of cyclotomic-kernel elements that, together with `a`, detects Selmer
+cocycles unramified off `ℓ`, with a Frobenius reading of the even classes at each point. -/
+def IsTameFrobeniusTestSet (ν : ℕ) (φ : J → Gal(Ω/E)) (a : Gal(Ω/E))
+    [LinearOrder J] [Fintype J] (t : ℕ) (ty : J →o {e : Fin t // 0 < (e : ℕ)})
+    (h c : ℕ) (s : Finset Gal(Ω/E)) : Prop :=
+    (∀ g ∈ s, cyclotomicChar Ω ℓ g = 1) ∧
+    (Fintype.card J + (s.card + 1)) * h ≤ c ∧
+    (∀ (O : CoeffRing ℓ) (e : ℕ),
+      ∀ z ∈ selmerModule (tateTwist ℓ E O e) (placesDividing E ℓ) ∅ (QuotSpan (ℓ ^ ν : ↑O)),
+      z a = 0 → (∀ g ∈ s, z g = 0) → z = 0) ∧
+    ∀ e : {e : Fin t // 0 < (e : ℕ)}, ∀ g ∈ s, ∃ j : J, ty j = e ∧
+      ∀ O : CoeffRing ℓ, ∀ z ∈ evenClasses O ∅ ν e, z (φ j) = 2 • z g
+
 /-- A triangle of primes: places `w j` off `ℓ`, with elements `τ j` and `φ j`, indexed by a finite
 linear order `J`. The place `w j` serves the exponent `ty j`, where `0 < ty j < t` and `ty` is
 monotone, and `a` is a fixed element of `Gal(Ω/E)`. In the application `a` generates this group
@@ -90,14 +103,7 @@ structure IsPrimeTriangle (ν : ℕ) (w : J → FinPlace E) (τ φ : J → Gal(�
   vanishes at `a` and on `s` is zero, for all `O` and `e`. For each exponent `e` and each `g` in `s`
   there is a `j` of exponent `e` with `z (φ j) = 2 z(g)` for all even classes `z` unramified off
   `ℓ`. -/
-  exists_test_points : ∃ s : Finset Gal(Ω/E),
-    (∀ g ∈ s, cyclotomicChar Ω ℓ g = 1) ∧
-    (Fintype.card J + (s.card + 1)) * h ≤ c ∧
-    (∀ (O : CoeffRing ℓ) (e : ℕ),
-      ∀ z ∈ selmerModule (tateTwist ℓ E O e) (placesDividing E ℓ) ∅ (QuotSpan (ℓ ^ ν : ↑O)),
-      z a = 0 → (∀ g ∈ s, z g = 0) → z = 0) ∧
-    ∀ e : {e : Fin t // 0 < (e : ℕ)}, ∀ g ∈ s, ∃ j : J, ty j = e ∧
-      ∀ O : CoeffRing ℓ, ∀ z ∈ evenClasses O ∅ ν e, z (φ j) = 2 • z g
+  exists_test_points : ∃ s : Finset Gal(Ω/E), IsTameFrobeniusTestSet ν φ a t ty h c s
   /-- For `e < t` and `u = cyclotomicChar Ω ℓ a⁻¹`, the product in `ℤ_[ℓ]` of `u ^ e - u ^ k` over
   `k < t`, `k ≠ e`, divides `ℓ ^ h`. -/
   prod_dvd (e : Fin t) :
@@ -110,6 +116,16 @@ structure IsPrimeTriangle (ν : ℕ) (w : J → FinPlace E) (τ φ : J → Gal(�
   /-- For `0 < e < t`, the element `4 (cyclotomicInv ℓ E O a ^ e - 1)²` of `O` divides `ℓ ^ h`. -/
   four_mul_sq_dvd (O : CoeffRing ℓ) (e : {e : Fin t // 0 < (e : ℕ)}) :
     4 * (cyclotomicInv ℓ E O a ^ (e : ℕ) - 1) ^ 2 ∣ (ℓ ^ h : ↑O)
+
+/-- Increasing the budget preserves the test set and all the prime relations. -/
+lemma IsPrimeTriangle.mono_cost {ν : ℕ} {w : J → FinPlace E} {τ φ : J → Gal(Ω/E)}
+    {a : Gal(Ω/E)} [LinearOrder J] [Fintype J] {t : ℕ}
+    {ty : J →o {e : Fin t // 0 < (e : ℕ)}} {h c c₂ : ℕ}
+    (h_tri : IsPrimeTriangle ν w τ φ a t ty h c) (h_le : c ≤ c₂) :
+    IsPrimeTriangle ν w τ φ a t ty h c₂ := by
+  obtain ⟨s, hs_ker, hs_cost, hs_detect, hs_read⟩ := h_tri.exists_test_points
+  exact ⟨h_tri.isTameGeneratorFamily, ⟨s, hs_ker, hs_cost.trans h_le, hs_detect, hs_read⟩,
+    h_tri.prod_dvd, h_tri.pow_smul_eq_zero, h_tri.four_mul_sq_dvd⟩
 
 /-- Let `ℓ` be a prime and `E` a CM field, embedded in the algebraic closure `Ω` of `ℚ`, that
 contains the `5040`-th roots of unity. The value of the `ℓ`-adic cyclotomic character at any element
@@ -204,6 +220,26 @@ end New.Selmer
 
 /-! ## Detecting even classes modulo ℓ^ν -/
 
+/-- An additive map to `ℤ/ℓ^ν` carries a Tate-twisted Selmer cocycle to a continuous
+cocycle for the cyclotomic character modulo `ℓ ^ ν`. -/
+lemma New.Selmer.comp_mem_Z1_of_mem_selmerModule {ℓ : ℕ} [ThePrime ℓ] {E : Type}
+    [Field E] [CMFieldWithRoot5040 E] {O : CoeffRing ℓ} {S : Set (FinPlace E)} {ν e : ℕ}
+    {c : Gal(Ω/E) → Unit → QuotSpan ((ℓ : (O : Subalgebra ℤ_[ℓ] (PadicAlgCl ℓ))) ^ ν)}
+    (hc : c ∈ selmerModule (tateTwist ℓ E O e) S ∅ (QuotSpan (ℓ ^ ν : ↑O)))
+    (u : (Unit → QuotSpan ((ℓ : (O : Subalgebra ℤ_[ℓ] (PadicAlgCl ℓ))) ^ ν)) →+ ZMod (ℓ ^ ν)) :
+    (fun g : Gal(Ω/E) ↦ u (c g)) ∈ Z1 (charRep (ZMod (ℓ ^ ν)) (cyclotomicCharMod Ω (ℓ ^ ν) ^ e)⁻¹) := by
+  obtain ⟨h_cocycle, -, -, h_const⟩ := mem_selmerModule_iff.1 hc
+  refine ⟨(IsLocallyConstant.comp h_const u).continuous, fun g g' ↦ ?_⟩
+  -- The `ℓ`-adic character acts on `ℤ/ℓ ^ ν` through the one modulo `ℓ ^ ν`; both are taken
+  -- at `g⁻¹ ^ e`.
+  have h_twist : u ((cyclotomicChar Ω ℓ g⁻¹).val ^ e • c g') =
+      (cyclotomicCharMod Ω (ℓ ^ ν) (g ^ e)⁻¹).val * u (c g') := by
+    rw [← Units.val_pow_eq_pow_val, ← map_pow, inv_pow,
+      map_cyclotomicChar_smul u ν (fun y ↦ by simp [CharP.cast_eq_zero]), nsmul_eq_mul,
+      ZMod.natCast_zmod_val]
+  simpa [h_cocycle, tateTwist, cyclotomicInv, charRep, ← map_pow, ← map_inv, -map_smul] using
+    h_twist
+
 /-- Let `c` be an even class of exponent `e`: a locally constant cocycle of `Gal(Ω/E)` in
 `O / ℓ ^ ν` for the `-e`-th power of the cyclotomic character, unramified outside `ℓ`, `S` and their
 conjugates, invariant under conjugation by complex conjugation, and zero on the kernel of the
@@ -225,19 +261,7 @@ lemma New.Selmer.eq_zero_of_forall_mem_Z1_of_mem_evenClasses {ℓ : ℕ} [ThePri
   -- factors through `ℤ/ℓ ^ ν`. So it is enough that `u b = 0` for all `u` to `ℤ/ℓ ^ ν`.
   have h_torsion (x : Unit → QuotSpan (ℓ ^ ν : ↑O)) : ℓ ^ ν • x = 0 :=
     funext fun j ↦ nsmul_quot_eq_zero dvd_rfl (x j)
-  obtain ⟨h_cocycle, -, -, h_const⟩ := mem_selmerModule_iff.1 hc.1
   refine QZ.eq_zero_of_forall_hom_eq_zero fun v ↦ ?_
   obtain ⟨u, rfl⟩ := (QZ.bijective_ofZMod_comp h_torsion).2 v
-  -- It remains to see that `u ∘ c` is a continuous cocycle for the `-e`-th power of the cyclotomic
-  -- character modulo `ℓ ^ ν`.
-  suffices hu : u b = 0 by simp [hu]
-  refine h_hom_zero u ⟨(IsLocallyConstant.comp h_const u).continuous, fun g g' ↦ ?_⟩
-  -- The `ℓ`-adic character acts on `ℤ/ℓ ^ ν` through the one modulo `ℓ ^ ν`; both are taken
-  -- at `g⁻¹ ^ e`.
-  have h_twist : u ((cyclotomicChar Ω ℓ g⁻¹).val ^ e • c g') =
-      (cyclotomicCharMod Ω (ℓ ^ ν) (g ^ e)⁻¹).val * u (c g') := by
-    rw [← Units.val_pow_eq_pow_val, ← map_pow, inv_pow,
-      map_cyclotomicChar_smul u ν (fun y ↦ by simp [CharP.cast_eq_zero]), nsmul_eq_mul,
-      ZMod.natCast_zmod_val]
-  simpa [h_cocycle, tateTwist, cyclotomicInv, charRep, ← map_pow, ← map_inv, -map_smul] using
-    h_twist
+  have hu : u b = 0 := h_hom_zero u (New.Selmer.comp_mem_Z1_of_mem_selmerModule hc.1 u)
+  simp [hu]

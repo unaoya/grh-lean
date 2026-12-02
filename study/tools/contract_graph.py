@@ -19,10 +19,10 @@ VIEWS = ["全部", "存在を除く", "定義の中の定理を除く"]
 NODES = {
     "grh": [("①", "New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"),
             ("③", "New.Parameters.norm_schurJet_jetSeries_le_of_charges"),
-            ("A(a)", "New.Data.span_short_integralRamified_eq_top"),
-            ("A(b)", "New.Data.indexLe_normalizedPoincare"),
+            ("A(a)", "New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top"),
+            ("A(b)", "New.Data.signedIndexAtLe_projectedPoincare"),
             ("B", "New.Data.exists_le_finrank_iSup_map_goodPoincare"),
-            ("下界 C", "New.Data.integral_forms_long"),
+            ("下界 C", "New.Data.integral_forms_long_of_signedIndexAtLe"),
             ("主不等式（上界の組み立てを含む）", "New.star_inequality")],
     "grh-compact": [("①", "norm_jet_le_of_isAdmissibleComb"),
                     ("③′", "Data.IsGoodDatum.mem_raises"),

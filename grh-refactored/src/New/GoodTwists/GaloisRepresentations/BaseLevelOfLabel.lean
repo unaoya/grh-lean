@@ -3,7 +3,6 @@ module
 public import Lib.GaloisRep.TaylorWiles
 public import New.GoodTwists.GaloisRepresentations.RowsAndColumnsFromLabels
 public import New.ThetaLift.Descent.ChosenGLRep
-public import Lib.Weil.Periods.DescentVanishing
 public import New.ThetaLift.AuxiliaryPair
 
 /-!
@@ -577,7 +576,9 @@ column numbers and a power of the determinant. Let `c` be labels at the chosen p
 lift setting with the twist `ϑ`. Let `ϑ.Q` be auxiliary: its places have prime norm, neither they
 nor their conjugates divide `ℓ p₀ p₁ N` (`badPlaces D ℓ`), and the conjugates are not in `ϑ.Q`.
 
-Then there are jumps `J` and base data `B` of that weight with three properties.
+The typed-form space of `B = baseLevelOfLabels h_lift` is `(ρ.eqLocus 1).map V.subtype`, where
+`V` is the level and character space of `O` and `ρ` acts by the label idempotent.
+The normalised jumps are `J = normalisedJumps O`. The base level has the following properties.
 * (a) The projections `typeProjection O c y` of forms `y` of `O` by the idempotent of the labels `c`
   are forms of `B` with no extra level.
 * (b) If `y` is integral above `ℓ`, so is `D.chosenGroupOrder • typeProjection O c y`.
@@ -619,7 +620,9 @@ noncomputable def baseLevelOfLabels [Nonempty n] {ϑ : D.Twist}
   B
 
 open scoped Classical in
-/-- Specification of the expression from `exists_baseLevel`. -/
+/-- The projection of a form belongs to `B.FormOfLevel ![]` for `B = baseLevelOfLabels h_lift`.
+Scaling the projection by `D.chosenGroupOrder` preserves integrality, and at the auxiliary
+places the normalised representation satisfies `(R g - ϑ.invAvatar g) * (R g - 1) = 0`. -/
 lemma baseLevelOfLabels_spec [Nonempty n] {ϑ : D.Twist}
     {c : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]} (h_lift : IsLiftSetting O c ϑ)
     (hQ : IsAuxiliary (badPlaces D ℓ) ϑ.Q) :

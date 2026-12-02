@@ -3,6 +3,7 @@ module
 public import New.GoodTwists.FirstOrder.DenominatorBound
 public import New.GoodTwists.GaloisRepresentations.RowsFromEigensystems
 public import New.GoodTwists.Selmer.TwistingTheorem
+public import New.GoodTwists.Statement
 public import New.ThetaLift.GoodLifts.ChainGoodLifts
 public import New.AutomorphicForm.GoodFormMultiplicities
 public import New.ThetaLift.GoodLifts.LiftHeckePolynomials
@@ -571,5 +572,5 @@ lemma New.exists_isRegularFamily {P : Parameters} (D : Data P) :
   exact ⟨θ,
     { coprime := h_coprime
       height_le j pair s hpair := HeightLe.of_le (sum_twistError_mul_log_le D) fun κ ↦ h_ratio κ j pair s hpair
-      denominatorBound_spec j := ⟨sum_clearingBound_add_padicValNat_le D, fun κ ↦
-        h_denominators κ j⟩ }⟩
+      sum_regularDenominatorBound_le := sum_clearingBound_add_padicValNat_le D
+      hasDenominatorsLe j ι := h_denominators ι j }⟩

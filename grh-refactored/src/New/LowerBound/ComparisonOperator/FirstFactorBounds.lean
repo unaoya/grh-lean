@@ -3,13 +3,8 @@ module
 public import New.NumberTheory.Twist.TrivialTwist
 public import New.AutomorphicForm.Levels.FirstFactorModulus
 public import New.LowerBound.ComparisonOperator.LineCoordinates
-public import New.ThetaLift.HeckeValues.CharacterLiftNorm
 public import New.JetEstimates.Kernels.DefiniteKernelSize
-public import New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm
-public import New.NumberTheory.Fields.FieldSizes.JetSizeBound
-public import New.NumberTheory.Size.PrimeSumBounds
 public import New.AutomorphicForm.ClassCounts.ClassNumberBounds
-public import New.AutomorphicForm.ClassCounts.ClassCount
 
 /-!
 # First factors in the comparison

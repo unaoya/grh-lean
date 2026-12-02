@@ -32,7 +32,8 @@ def scaledInclusion : D.RamifiedSourceForm →ₗ[ℂ] D.SourceForm :=
 
 /-- The map `φ ↦ y = #Ḡ · e₀ s z`, with `z = c_ss⁻¹ 𝒫 φ`, from the source to the target. Here
 `𝒫` is the Poincaré map, `Ḡ` the finite group `D.chosenGL` and `e₀` the projection to the good
-part. -/
+part. The map `normalizedPoincare` multiplied this map by the rational factor
+`c_B = ∏ p ^ (-g_p)` to enforce integrality at finite places. -/
 abbrev projectedPoincare (s : D.chosenGL) : D.RamifiedSourceForm →ₗ[ℂ] D.TargetForm :=
   D.goodPoincare s ∘ₗ D.scaledInclusion
 

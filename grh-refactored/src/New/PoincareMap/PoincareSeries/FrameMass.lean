@@ -122,21 +122,34 @@ is the number of hyperbolic planes. -/
 lemma cast_card_Ico_k_r : ((Ico D.k D.r).card : ℝ) = 2 * D.ϱ + 1 := by
   simp [D.r_eq_k_add_two_mul_varrho_add_one]
 
+/-- The sphere mass at one infinite place, in logarithmic form. -/
+lemma log_unitSphereMass_succ (i : ℕ) (v : D.Φ) :
+    log (D.unitSphereMass (i + 1) v) =
+      (i + 1 : ℝ) * log (2 * π) - (i + 1 / 2 : ℝ) * log (v (P.deltaE D.towerExp).val) -
+        log i.factorial := by
+  have hδ : 0 < v (P.deltaE D.towerExp).val :=
+    InfinitePlace.pos_iff.mpr D.filling.deltaE_ne_zero
+  simp (disch := positivity) only [unitSphereMass, Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one,
+    log_div, log_mul, log_rpow, log_pow]
+  ring
+
 /-- The logarithm of the product of the sphere masses `sph_{i+1}` over the `f` infinite places is
 `-f ((i + 1/2) log rd + log i! - (i + 1) log 2π)`, with `rd` the root discriminant of `E`. -/
 lemma log_prod_unitSphereMass (i : ℕ) :
     log (∏ v : D.Φ, D.unitSphereMass (i + 1) v) =
       -(D.f * ((i + 1 / 2) * log D.rootDisc + log i.factorial - (i + 1) * log (2 * π))) := by
-  have h_different : ∏ v : D.Φ, v (P.deltaE D.towerExp).val ^ ((i + 1 : ℕ) - 1 / 2 : ℝ) =
-      (D.rootDisc ^ D.f) ^ ((i + 1 : ℕ) - 1 / 2 : ℝ) := by
-    rw [Real.finsetProd_rpow _ _ fun v _ ↦ apply_nonneg v _, P.prod_deltaE_eq_rootDiscr_pow]
-  have rd_pos : 0 < D.rootDisc := rootDiscr_pos D.E
-  have h_prod : ∏ v : D.Φ, D.unitSphereMass (i + 1) v = ((2 * π) ^ (i + 1)) ^ D.f /
-      ((D.rootDisc ^ D.f) ^ ((i + 1 : ℕ) - 1 / 2 : ℝ) * i.factorial ^ D.f) := by
-    simp only [unitSphereMass, prod_div_distrib, prod_mul_distrib, h_different, prod_const,
-      card_univ, Nat.add_sub_cancel]
-  simp (disch := positivity) only [h_prod, log_div, log_mul, log_rpow, log_pow]
-  push_cast
+  have h_log_different :
+      ∑ v : D.Φ, log (v (P.deltaE D.towerExp).val) = D.f * log D.rootDisc := by
+    rw [← log_prod (f := fun v : D.Φ ↦ v (P.deltaE D.towerExp).val)
+      (fun v _ ↦ (InfinitePlace.pos_iff.mpr D.filling.deltaE_ne_zero :
+        0 < v (P.deltaE D.towerExp).val).ne'), P.prod_deltaE_eq_rootDiscr_pow, log_pow]
+  have h_weight :
+      ∑ v : D.Φ, (i + 1 / 2 : ℝ) * log (v (P.deltaE D.towerExp).val) =
+        (i + 1 / 2 : ℝ) * (D.f * log D.rootDisc) := by
+    rw [← mul_sum, h_log_different]
+  rw [log_prod fun v _ ↦ (D.unitSphereMass_pos (i + 1) v).ne']
+  simp_rw [log_unitSphereMass_succ, sum_sub_distrib]
+  simp only [h_weight, sum_const, card_univ, nsmul_eq_mul]
   ring
 
 /-- The product of the sphere masses `sph_{i+1}` over the infinite places is `mass_i / mass_{i+1}`

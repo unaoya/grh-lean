@@ -1,6 +1,6 @@
 ## grh-snapshot：辞書（標準データのテータ級数 = θ の積 × 整な級数）
 
-根 `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.ThetaFunction.Vacuum.StandardDataProducts:555）。閉包：New の宣言 257（定理 172、行数の合計 2550）、Lib の宣言 2759、New のモジュール：`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.WeilData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldsAndPlaces`、`ThetaFunction.FormalGroup.Resolution`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.IntegralVacuum`、`ThetaFunction.Vacuum.IntegralVacuumLattice`、`ThetaFunction.Vacuum.ShortVectors`、`ThetaFunction.Vacuum.StandardDataProducts`、`ThetaFunction.Vacuum.TightFrames`。
+根 `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.ThetaFunction.Vacuum.StandardDataProducts:555）。閉包：New の宣言 261（定理 176、行数の合計 2588）、Lib の宣言 2759、New のモジュール：`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.WeilData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldsAndPlaces`、`ThetaFunction.FormalGroup.Resolution`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.IntegralVacuum`、`ThetaFunction.Vacuum.IntegralVacuumLattice`、`ThetaFunction.Vacuum.ShortVectors`、`ThetaFunction.Vacuum.StandardDataProducts`、`ThetaFunction.Vacuum.TightFrames`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -105,7 +105,7 @@ flowchart TD
   d28 --> d26
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 227 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 231 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
@@ -116,7 +116,7 @@ flowchart TD
 | `finiteAdeleCoprimeDenominator_spec` | ThetaFunction.FormalGroup.Resolution:82 | thm | 26 | The prime-to-`p` denominator clears a family that is integral above `p`. |
 | `exists_smul_vac_eq_sum_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuum:86 | thm | 34 | Expand the vacuum with representatives already used for the theta product. |
 | `exists_isThetaProduct_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuum:202 | thm | 29 | Use the given period representatives when constructing the theta product. |
-| `vacuumBounds_of_fourierExpansion` | ThetaFunction.Vacuum.IntegralVacuum:307 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
+| `vacuumBounds_of_fourierExpansion` | ThetaFunction.Vacuum.IntegralVacuum:293 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
 | `IsTightFrame.pairedFrameLength_spec` | ThetaFunction.Vacuum.ShortVectors:96 | thm | 40 | Let `w` be a tight frame of length `M` with multiplicities `1`, meaning each member is taken once. |
 | `isTightFrame_orbit` | ThetaFunction.Vacuum.ShortVectors:258 | thm | 26 | Let `y` lie in the lattice `𝔞₀ = E ∩ α Ô`, that is `finiteImage id y ∈ Ô E`, and let the natural number `ν` be the sum of the `｜τ(y)｜ ^ 2` over the CM type. |
 | `trace_coeff_cyclotomicQuotient_div_mul_pow` | ThetaFunction.Vacuum.ShortVectors:315 | thm | 27 | Euler's formula. |
@@ -153,10 +153,10 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 294。フォルダ
 | `Space.IsStd.signs_eq_one` | Lib.Adelic.Unitary.StandardSpaces:23 | 3 |
 | `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1040 | 3 |
 | `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:108 | 3 |
+| `exists_isRepresentativeSystem_star_smul` | Lib.Weil.ThetaExpansions.FourierInversion:246 | 3 |
+| `exists_isRepresentativeSystem_inv_smul` | Lib.Weil.ThetaExpansions.FourierInversion:237 | 3 |
 | `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:188 | 3 |
 | `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.Integrality.GoodReduction:165 | 3 |
 | `QuadField.mem_scaledIdeal` | Lib.CM.Integrality.GoodReduction:93 | 2 |
 | `IsTightFrame.repeat_vectors` | Lib.Weil.Construction.TightFrames:40 | 2 |
-| `isCompact_Ô` | Lib.Adelic.FiniteAdeles.Basic:519 | 2 |
-| `minimumCommonDenominator_spec` | Lib.Adelic.FiniteAdeles.Basic:619 | 2 |
 

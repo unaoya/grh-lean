@@ -7,9 +7,9 @@
 
 | 評価 | 閉包（New） | ⓪ と共通 | 共通部分のフォルダ |
 |---|---:|---:|---:|
-| ① | 243 | 54 | New.Setting.FieldsAndPlaces（39）、New.NumberTheory.Fields（14）、New.Setting.CMConstants（1） |
-| ② | 474 | 65 | New.Setting.FieldsAndPlaces（43）、New.NumberTheory.Fields（21）、New.Setting.CMConstants（1） |
-| ③ | 487 | 188 | New.ThetaFunction.FormalGroup（121）、New.Setting.FieldsAndPlaces（43）、New.NumberTheory.Fields（23）、New.Setting.CMConstants（1） |
-| ③′ | 502 | 188 | New.ThetaFunction.FormalGroup（121）、New.Setting.FieldsAndPlaces（43）、New.NumberTheory.Fields（23）、New.Setting.CMConstants（1） |
-| ④ | 766 | 188 | New.ThetaFunction.FormalGroup（121）、New.Setting.FieldsAndPlaces（43）、New.NumberTheory.Fields（23）、New.Setting.CMConstants（1） |
+| ① | 246 | 54 | New.Setting.FieldsAndPlaces（39）、New.NumberTheory.Fields（14）、New.Setting.CMConstants（1） |
+| ② | 477 | 65 | New.Setting.FieldsAndPlaces（43）、New.NumberTheory.Fields（21）、New.Setting.CMConstants（1） |
+| ③ | 491 | 188 | New.ThetaFunction.FormalGroup（121）、New.Setting.FieldsAndPlaces（43）、New.NumberTheory.Fields（23）、New.Setting.CMConstants（1） |
+| ③′ | 506 | 188 | New.ThetaFunction.FormalGroup（121）、New.Setting.FieldsAndPlaces（43）、New.NumberTheory.Fields（23）、New.Setting.CMConstants（1） |
+| ④ | 774 | 188 | New.ThetaFunction.FormalGroup（121）、New.Setting.FieldsAndPlaces（43）、New.NumberTheory.Fields（23）、New.Setting.CMConstants（1） |
 

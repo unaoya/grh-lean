@@ -4,6 +4,7 @@ public import Lib.SiegelWeil.RallisInner.Reproduction
 public import New.Exchange.ExplicitMatching.DefiniteExchange
 public import New.Exchange.FirstExchange
 public import New.LowerBound.ComparisonOperator.FirstFactorBounds
+public import New.NumberTheory.Fields.CriticalPairs
 
 /-!
 # Three exchanges for the comparison operator

@@ -745,7 +745,7 @@ edges from `(a, b)` to `(a, b + 1)` (`columnEdge`) and to `(a + 1, b)` (`rowEdge
 `ϑ`. -/
 lemma exists_squareLaw_grid_hasAbsUpToNormPower (z : Bool) (ha : a < D.m) (hb : b < D.m) :
     ∃ (κ : ℂ) (c : D.MFoldTwist → ℂˣ),
-      D.HasAbsUpToNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ)
+      D.HasAbsUpToSomeNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ)
         (if z then D.turnRatio b a else D.turnRatio a b) ∧
       ∀ (ϑ : D.MFoldTwist) (f : D.GridForm z a (b + 1)) (l : D.GridForm z (a + 1) b →ₗ[ℂ] ℂ),
         SquareLaw (edgeChar ϑ (columnEdge z a b) * edgeChar ϑ (rowEdge z a b))⁻¹
@@ -983,7 +983,7 @@ then `r`, and the new half passes through `(a + 1, b + 1)` instead.
 The transfer uses the path supplied by `offDiagonalTurnDatum`. -/
 lemma exists_transfersPeriods_off_diagonal (z : Bool) (hab : a < b) (hb : b < D.m) :
     ∃ c : D.MFoldTwist → ℂˣ,
-      D.HasAbsUpToNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ)
+      D.HasAbsUpToSomeNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ)
         (if z then D.turnRatio b a else D.turnRatio a b) ∧
       ∀ (Γ' : TwoGridPath D.m) (q : GridPath 0 D.m a (b + 1))
         (r : GridPath (a + 1) b Γ'.diagonalIndex Γ'.diagonalIndex),

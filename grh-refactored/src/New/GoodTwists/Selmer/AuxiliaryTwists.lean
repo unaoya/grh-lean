@@ -1,8 +1,6 @@
 module
 
 public import Lib.GaloisRep.Main.SelmerModules
-public import Lib.ClassField.SelmerConditions.TameSelmerCocycles
-public import Lib.General.NumberTheory.PadicLimitsValuation
 public import New.GoodTwists.Selmer.AuxiliaryPrimes
 
 /-!

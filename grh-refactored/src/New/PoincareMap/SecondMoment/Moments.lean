@@ -529,12 +529,10 @@ lemma HasAmplitudeBlocks.hilbertSchmidtNorm_sum_smul_sub_besselTranslate_sq_le [
     rw [h_sum, ← hilbertSchmidtNorm, hilbertSchmidtNorm_besselTranslate_comp hs]
   have h_conv : ∑ s : S.ResidueGL, ‖∑ t : G i, x.coeff t • f (s * φ t)‖ ^ 2 ≤
       ∑ s : S.ResidueGL, ‖f s‖ ^ 2 := by
-    calc ∑ s : S.ResidueGL, ‖∑ t : G i, x.coeff t • f (s * φ t)‖ ^ 2
-      _ = ∑ s : S.ResidueGL, ‖∑ t : G i, x.coeff t • f ((φ t)⁻¹ * s)⁻¹‖ ^ 2 := by
-        rw [← Equiv.sum_comp (Equiv.inv S.ResidueGL)]
-        simp
-      _ ≤ ∑ s : S.ResidueGL, ‖f s⁻¹‖ ^ 2 := hx.sum_norm_sq_conv_le φ fun s ↦ f s⁻¹
-      _ = ∑ s : S.ResidueGL, ‖f s‖ ^ 2 := Equiv.sum_comp (Equiv.inv S.ResidueGL) fun s ↦ ‖f s‖ ^ 2
+    -- Inversion transports the left convolution estimate to right multiplication.
+    rw [← Equiv.sum_comp (Equiv.inv S.ResidueGL) (fun s ↦ ‖f s‖ ^ 2),
+      ← Equiv.sum_comp (Equiv.inv S.ResidueGL)]
+    simpa using hx.sum_norm_sq_conv_le φ (fun s ↦ f s⁻¹)
   refine le_sourceDim_div_of_card_nsmul_le ?_
   calc #{s : S.ResidueGL | s ∈ S.reducedImage besselS} • hilbertSchmidtNorm
          (∑ t : G i, x.coeff t • P' (φ t)) ^ 2

@@ -80,7 +80,7 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではない。この文書は、その Lean のコードを読んで整理した記録である。
-\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-6}）のもの。
+\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-7}）のもの。
 \item \textbf{確かさ。}定義と定理の主張は、Lean の定義と主張を読んで書いた。読んでいない所、式を書けていない所は、その場に書く。証明は、どこまで Lean の本文を読んだかを、その場に書く。「\interp」の所は、書き手の理解で、Lean で確かめたものではない。
 \item \textbf{書き方。}出てくる文字には、どの集合の元かを書く。定義と条件は、式で書く。定理に出てくる対象は、定理の前に定義する。Lean の宣言の名前は、見出しの下の小さい字にだけ出す。
 \end{itemize}
@@ -366,7 +366,7 @@ $B \in \mathbb{R}$ を、$B_0 \le e^B$ を満たす実数とする。
 \end{itemize}
 
 \begin{theorem}[A(a)、定数を丸めた形]\label{thm:Aapre}
-\leanhead{\lean{span_setOf_normSqAt_projectedPoincare_le_eq_top_of_errorUnit}、\lean{shortSpanningThreshold_le_exp_errorUnit}、\lean{projectedPoincareClassFactor_le_exp}}{New/UpperBound/TheoremASpanning.lean:41、New/AutomorphicForm/RamifiedShortSpanning.lean:120、New/UpperBound/ProjectedPoincareNorm.lean:93}
+\leanhead{\lean{span_setOf_normSqAt_projectedPoincare_le_eq_top_of_errorUnit}、\lean{shortSpanningThreshold_le_exp_errorUnit}、\lean{projectedPoincareClassFactor_le_exp}}{New/UpperBound/TheoremASpanning.lean:41、New/AutomorphicForm/RamifiedShortSpanning.lean:120、New/UpperBound/ProjectedPoincareNorm.lean:99}
 \begin{align*}
   \mathrm{span}_{\mathbb{C}}\Bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} \;:\;
   & \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \le \exp\Bigl(\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p \\
@@ -377,7 +377,7 @@ $B \in \mathbb{R}$ を、$B_0 \le e^B$ を満たす実数とする。
 
 \subsection{定理 A(b)：割り切れ方}\label{sec:stateAb}
 
-\noindent\textbf{Lean のファイル}：\src{Lib/Adelic/AutomorphicForms/PAdicGauge.lean}、\src{New/ThetaLift/Chain/RowChainLift.lean}、\src{New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean}、\src{New/ThetaLift/TargetLattice.lean}、\src{New/Lattice/TwistedLattice.lean}、\src{New/Lattice/Colength.lean}、\src{New/UpperBound/TheoremAIndex.lean}、\src{New/UpperBound/Divisibility/LocalDivisibility.lean}。
+\noindent\textbf{Lean のファイル}：\src{Lib/Adelic/AutomorphicForms/PAdicGauge.lean}、\src{New/ThetaLift/Chain/RowChainLift.lean}、\src{New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean}、\src{New/ThetaLift/TargetLattice.lean}、\src{New/Lattice/TwistedLattice.lean}、\src{New/Lattice/Colength.lean}、\src{New/UpperBound/ProjectedPoincareIndex.lean}、\src{New/UpperBound/Divisibility/LocalDivisibility.lean}。
 
 \begin{definition}[整な形式、整な目標の形式]\label{def:integral}
 \leanhead{\lean{IntegralForm}、\lean{Data.Θ}、\lean{MFoldTwist}、\lean{targetLattice}、\lean{TwistedLattice.integralVectors}}{Lib/Adelic/AutomorphicForms/PAdicGauge.lean:472、New/ThetaLift/Chain/RowChainLift.lean:28、New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean:375、New/ThetaLift/TargetLattice.lean:45、New/Lattice/TwistedLattice.lean:149}
@@ -419,7 +419,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$S$ を有限集
 (1) では $|\iota(\det u)|_p \le 1$ なので、$a < 0$ では成り立たない。(2) は、成分に分母を許すので、$a$ が負でも成り立ちうる：族が、整であるだけでなく、$p$ の冪で割り切れることを、負の指数で表す。
 
 \begin{theorem}[A(b)：整な形式の像の、$\iota$ での符号つきの指数]\label{thm:Abp}
-\leanhead{\lean{signedIndexAtLe_projectedPoincare}、\lean{integralRamifiedAt}、\lean{localSourceExponent}、\lean{localSourceExponent_le_allowedLoss_mul_finrank}}{New/UpperBound/TheoremAIndex.lean:154、New/UpperBound/TheoremAIndex.lean:98、New/UpperBound/Divisibility/LocalDivisibility.lean:87、New/UpperBound/TheoremAIndex.lean:174}
+\leanhead{\lean{signedIndexAtLe_projectedPoincare}、\lean{integralRamifiedAt}、\lean{localSourceExponent}、\lean{localSourceExponent_le_allowedLoss_mul_finrank}}{New/UpperBound/ProjectedPoincareIndex.lean:85、New/UpperBound/ProjectedPoincareIndex.lean:74、New/UpperBound/Divisibility/LocalDivisibility.lean:87、New/UpperBound/ProjectedPoincareIndex.lean:119}
 $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ とする。$\mathcal{A}_{X,\iota} = \{\varphi \in \mathcal{A}_X : \|\varphi(g)\|_{\iota,g} \le 1\ (\forall\,g \in G_0)\}$（$\iota$ で整な源の形式）と置く。$t \subset \bar{\mathsf G}$ を有限集合、$n \in \mathbb{N}$、$y_1, \dots, y_n \in \mathcal{T}$ とし、各 $i$ について、$s \in t$ と $\varphi \in \mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}_{X,\iota}$ があって $y_i = s\mathfrak{p}\,\varphi$ とする。このとき、族 $(y_i)_{i \le n}$ の、$\iota$ での符号つきの指数は
 \[
   \#t\cdot\mathrm{colen}_p \;-\; n\cdot g_p
@@ -532,7 +532,7 @@ $\psi$ と書いて $(\psi, Q)$ を表し、$q_\psi = \prod_{w \in Q}\mathrm{N}w
 \noindent\textbf{Lean のファイル}：\src{New/ThetaLift/ColumnLiftData.lean}。
 
 \begin{definition}[一本の持ち上げ、平行移動、反復持ち上げ]\label{sub:def:chain}
-\leanhead{\lean{liftKernel}、\lean{Translations}、\lean{translateDatum}、\lean{chainCombination}}{New/ThetaLift/ColumnLiftData.lean:499、New/ThetaLift/ColumnLiftData.lean:521、New/ThetaLift/ColumnLiftData.lean:525、New/ThetaLift/ColumnLiftData.lean:530}
+\leanhead{\lean{liftKernel}、\lean{Translations}、\lean{translateDatum}、\lean{chainCombination}}{New/ThetaLift/ColumnLiftData.lean:495、New/ThetaLift/ColumnLiftData.lean:517、New/ThetaLift/ColumnLiftData.lean:521、New/ThetaLift/ColumnLiftData.lean:526}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $j < m$ について、$\mathcal{S}_j$ を、$\mathrm{Hom}(X_j, X_{j+1}) \otimes \mathbb{A}_f = M_{n_{j+1} \times n_j}(\mathbb{A}_{E,f})$ の上のシュワルツ関数の空間とする。$G_j \times G_{j+1}$ は、ヴェイユ表現 $\omega$ で $\mathcal{S}_j$ に働く。$\phi \in \mathcal{S}_j$ ごとに、線形写像
 \[
@@ -554,7 +554,7 @@ $\Theta^X_\Psi = \Theta^X_{1,\Psi}$ と書く。
 \end{definition}
 
 \begin{definition}[弱い係数]\label{sub:def:weak}
-\leanhead{\lean{IsWeakChainDatum}}{New/ThetaLift/ColumnLiftData.lean:659}
+\leanhead{\lean{IsWeakChainDatum}}{New/ThetaLift/ColumnLiftData.lean:655}
 $\psi = (\psi, Q) \in \mathrm{Tm}$ について、$\mathrm{Ch}^{\mathrm{w}}_\psi = \{\Psi \in \mathbb{C}^{(\mathrm{Tr})} : \text{(a)〜(d)}\}$。$\mathrm{Ch}^{\mathrm{w}} = \mathrm{Ch}^{\mathrm{w}}_1$ と書く。
 \begin{itemize}[nosep]
 \item[(a)] $\Psi(\mathbf{x}) \ne 0$ なら、すべての $j < m$ で、$\bar\pi_M x_j$ は、$N q_\psi$ と素な素点で整。
@@ -585,7 +585,7 @@ $\psi = (\psi, Q) \in \mathrm{Tm}$ について、$\mathrm{Ch}^{\mathrm{w}}_\psi
 \end{definition}
 
 \begin{theorem}[部品 1：値は、行列の積の有限和]\label{sub:thm:sum}
-\leanhead{\lean{chainCombination_eq_sum}}{New/ThetaLift/ColumnLiftData.lean:536}
+\leanhead{\lean{chainCombination_eq_sum}}{New/ThetaLift/ColumnLiftData.lean:532}
 $\Psi \in \mathbb{C}^{(\mathrm{Tr})}$ が定義~\ref{sub:def:weak} の (d) を満たすとする。$\varphi \in \mathcal{A}_X$、$g_m \in G_m$ について
 \[
   (\Theta^X_\Psi\varphi)(g_m) \;=\; \sum_{(c_0, \dots, c_{m-1}) \in \prod_{j<m}\mathrm{Cl}_j}\ \sum_{\mathbf{x} \in \mathrm{Tr}}\Psi(\mathbf{x})\cdot J_{m-1}\cdots J_1 J_0\,\varphi(g_{c_0}),
@@ -614,7 +614,7 @@ Lean では、\textsf{New/UpperBound/Seesaw} の 5 ファイル（\textsf{Seesaw
 上の列の反復持ち上げ（\ref{sec:chain} 章）そのものには、糊付けも、$Y_m$ への制限も要らない。この二つは、シーソー恒等式の右辺を述べるために要る：恒等式が出す係数は、糊付けした形（$\mathrm{Ch}_\psi$）で、値は $Y_m$ の上の形式である。上の列だけの評価（二つのサブゴール）へは、糊付けを展開して弱い係数（$\mathrm{Ch}^{\mathrm{w}}_\psi$）に直し、制限の大きさを別に評価して、つなぐ（大きさは \ref{sec:step-restrict}）。
 
 \begin{definition}[糊付け、制限、合成持ち上げ]\label{def:composite}
-\leanhead{\lean{Seesaw.doubleLiftGluing}、\lean{gluedTensor}、\lean{Data.restrictToY}、\lean{compositeLift}、\lean{IsChainDatum}}{New/ThetaLift/ColumnLiftData.lean:105、New/ThetaLift/ColumnLiftData.lean:609、New/ThetaLift/ColumnLiftData.lean:443、New/ThetaLift/ColumnLiftData.lean:653、New/ThetaLift/ColumnLiftData.lean:617}
+\leanhead{\lean{Seesaw.doubleLiftGluing}、\lean{gluedTensor}、\lean{Data.restrictToY}、\lean{compositeLift}、\lean{IsChainDatum}}{New/ThetaLift/ColumnLiftData.lean:105、New/ThetaLift/ColumnLiftData.lean:605、New/ThetaLift/ColumnLiftData.lean:439、New/ThetaLift/ColumnLiftData.lean:649、New/ThetaLift/ColumnLiftData.lean:613}
 $m = 2\varrho + 2$ と書く。$P$ を、$\pi_N$ を割る $E$ の素点の集合とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{糊付け。}$i \le \varrho$ について、二本の持ち上げ $X_{2i} \to X_{2i+1} \to X_{2i+2}$ のシュワルツ関数の組に働く作用素
@@ -652,7 +652,7 @@ $Y_m$ は $X_m$ の最後の基底を除いた定値の空間、$\mathsf{B}$ は
 \noindent\textbf{Lean のファイル}：\src{New/UpperBound/Seesaw/SeesawIdentity.lean}、\src{New/UpperBound/ProjectedPoincare.lean}。
 
 \begin{theorem}[シーソー恒等式]\label{thm:seesaw}
-\leanhead{\lean{seesaw_identity}、\lean{exists_lowerChain_poincare_eq}}{New/UpperBound/Seesaw/SeesawIdentity.lean:338、New/UpperBound/ProjectedPoincare.lean:39}
+\leanhead{\lean{seesaw_identity}、\lean{exists_lowerChain_poincare_eq}}{New/UpperBound/Seesaw/SeesawIdentity.lean:338、New/UpperBound/ProjectedPoincare.lean:40}
 $g \in G_\infty(Y_0)$、$t \in V_0^{\vee}$ とする。定数 $c \in \mathbb{C}^\times$ があって、すべての $\psi \in \mathrm{Tm}$ について、$\mathbf{c} \in \mathrm{Ch}_\psi$ があって、すべての $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ について
 \[
   \Theta_\psi\bigl(\mathcal{P}_{g,t}\,\varphi\bigr) \;=\; c\cdot\mathrm{L}_{\psi,\mathbf{c}}(\varphi) .
@@ -992,7 +992,7 @@ $\mathsf{P}_{i',i}$ は、重さ $\kappa$ のシューア行列の $(i', i)$ 成
 \end{definition}
 
 \begin{definition}[真空の平行移動の一次結合、標準のデータ]\label{def:vacuumcomb}
-\leanhead{\lean{Parameters.IsVacuumCombination}、\lean{standardData}}{New/ThetaFunction/Vacuum/VacuumCombinations.lean:19、New/ThetaFunction/Vacuum/IntegralVacuum.lean:430}
+\leanhead{\lean{Parameters.IsVacuumCombination}、\lean{standardData}}{New/ThetaFunction/Vacuum/VacuumCombinations.lean:19、New/ThetaFunction/Vacuum/IntegralVacuum.lean:416}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $B \in \mathbb{R}$ について、$\phi \in \mathcal{S}(V)$ が\textbf{大きさ $B$ の、真空の平行移動の一次結合}：有限個の $x$ と $r_x \in \mathbb{C}$ があって
 \[
@@ -1286,7 +1286,7 @@ $fa(\log b)^3$ という形そのものに、意味は無い：Lean で「誤差
 \noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の確かさ。}定義と、サブゴール（定理~\ref{sub:thm:goalA}）と、行の勘定を入れた形（定理~\ref{sub:thm:goal}）の主張は、Lean と照らした。どちらも、Lean の宣言である。二つの証明は、Lean の本文を読んだ。部品 1、2 は、主張だけを読んだ。図形の大きさの勘定（補題~\ref{sub:thm:rows}）は、定義と、証明の本文を読んだ。}}
 
 \begin{theorem}[サブゴール：反復持ち上げの大きさ]\label{sub:thm:goalA}
-\leanhead{\lean{weylNormSq_chainCombination_le}、\lean{rowSizeSum}}{New/UpperBound/Size/ChainSize.lean:77、New/YoungDiagram/RowSize.lean:101}
+\leanhead{\lean{weylNormSq_chainCombination_le}、\lean{rowSizeSum}}{New/UpperBound/Size/ChainSize.lean:61、New/YoungDiagram/RowSize.lean:101}
 $\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$、$B \in \mathbb{R}$ とする。$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら
 \[
   \bigl\|\sigma\bigl((\Theta^X_\Psi\varphi)(g_m)\bigr)\bigr\|^2 \;\le\; \exp\Bigl(B + \sum_{j < m}S_j + 2\bigl(m\,x^{30} + x^{60} + m\,x^{50}\bigr)\Bigr)\quad(\forall\,g_m \in G_m) .
@@ -1332,7 +1332,7 @@ $j < m$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\mathbf{x} \in \mathrm{Tr}$�
 行列の成分が何で、$x^{50}$ と $S_j/2$ がそれぞれ何から出るかは、\ref{sec:blockview} の「行列一つ」。
 
 \begin{theorem}[部品 2、丸める前の形]\label{sub:thm:onekernelnat}
-\leanhead{\lean{translateDatum_mem_conjGrowth}、\lean{jetMapConjugateExponent}、\lean{Kernel.conjGrowth}、\lean{Parameters.vacuumConjugateExponent}}{New/UpperBound/Size/ChainSize.lean:37、New/UpperBound/Size/ChainSize.lean:28、New/ThetaLift/Chain/KernelConjugateGrowth.lean:23、New/ThetaFunction/Vacuum/GaloisConjugation.lean:402}
+\leanhead{\lean{translateDatum_mem_conjGrowth}、\lean{jetMapConjugateExponent}、\lean{Kernel.conjGrowth}、\lean{Parameters.vacuumConjugateExponent}}{New/UpperBound/Size/ChainSize.lean:38、New/UpperBound/Size/ChainSize.lean:28、New/ThetaLift/Chain/KernelConjugateGrowth.lean:23、New/ThetaFunction/Vacuum/GaloisConjugation.lean:402}
 $j < m$、$\sigma$、$\mathbf{x}$、$g$、$g'$、$\xi$ について
 \[
   \bigl\|\sigma\bigl(J_j(\omega(g, g')\phi_{\mathbf{x},j})\,\xi\bigr)\bigr\| \;\le\; \exp(\gamma_j)\cdot\|\sigma(\xi)\|,
@@ -1512,7 +1512,7 @@ $e^B \ge B_0$ のとき、定理~\ref{thm:span}（$B' = e^B$）の左辺の集�
 \noindent\textbf{Lean のファイル}：\src{New/UpperBound/Size/CompositeLiftSize.lean}、\src{New/YoungDiagram/Weights.lean}、\src{New/ThetaLift/ColumnLiftData.lean}、\src{New/ThetaLift/ChainDatumExpansion.lean}。
 
 \begin{theorem}[制限の大きさ]\label{sub:thm:restrict}
-\leanhead{\lean{weylNormSq_restrictToY_le}、\lean{sum_branchExponent}}{New/UpperBound/Size/CompositeLiftSize.lean:39、New/YoungDiagram/Weights.lean:651}
+\leanhead{\lean{weylNormSq_restrictToY_le}、\lean{sum_branchExponent}}{New/UpperBound/Size/CompositeLiftSize.lean:86、New/YoungDiagram/Weights.lean:643}
 $F \in \mathcal{A}(X_m)$、$h \in G(Y_m)$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ について
 \[
   \bigl\|\sigma\bigl((\mathrm{res}\,F)(h)\bigr)\bigr\|^2 \;\le\; \exp\Bigl(x^{70} - \bigl(\#\Phi_a\cdot a - fm\Delta/2\bigr)\log N\Bigr)\cdot\bigl\|\sigma\bigl(F(\mathrm{diag}(h, 1))\bigr)\bigr\|^2 .
@@ -1527,7 +1527,7 @@ $Y_m$ の重さには、高さ $1$ の列が無い：長い行は、$Y_m$ に制
 \textbf{長い行の釣り合い。}サブゴールの右辺の行の和の中で、長い行の大きさ $m\,\#\Phi_a\,s_\infty(a)$ は、とても大きい。制限で $N^{-\#\Phi_a\,a}$ 倍になる分と合わせると、補題~\ref{lem:numbers} (3) により、$\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p$ と誤差に収まる。主不等式の左辺の $-m\cdot\mathrm{rem}$ は、ここから出る。
 
 \begin{theorem}[制限した反復持ち上げの大きさ]\label{sub:thm:goal2}
-\leanhead{\lean{weylNormSq_restrictedChain_le}、\lean{restrictedChain}}{New/UpperBound/Size/CompositeLiftSize.lean:93、New/ThetaLift/ColumnLiftData.lean:557}
+\leanhead{\lean{weylNormSq_restrictedChain_le}、\lean{restrictedChain}}{New/UpperBound/Size/CompositeLiftSize.lean:118、New/ThetaLift/ColumnLiftData.lean:553}
 $\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$、$B \in \mathbb{R}$ とする。$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら
 \begin{align*}
   \bigl\|\sigma\bigl((\mathrm{res}\,\Theta^X_\Psi\varphi)(h)\bigr)\bigr\|^2
@@ -1540,7 +1540,7 @@ $\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\
 \end{proof}
 
 \begin{theorem}[合成持ち上げの大きさ]\label{sub:thm:glued}
-\leanhead{\lean{weylNormSq_compositeLift_le}、\lean{IsChainDatum.expandedChainDatum_spec}}{New/UpperBound/Size/CompositeLiftSize.lean:149、New/ThetaLift/ChainDatumExpansion.lean:374}
+\leanhead{\lean{weylNormSq_compositeLift_le}、\lean{IsChainDatum.expandedChainDatum_spec}}{New/UpperBound/Size/CompositeLiftSize.lean:176、New/ThetaLift/ChainDatumExpansion.lean:419}
 $\mathbf{c} \in \mathrm{Ch}_1$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$、$B \in \mathbb{R}$ とする。$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら
 \begin{align*}
   \bigl\|\sigma\bigl(\mathrm{L}_{1,\mathbf{c}}(\varphi)(h)\bigr)\bigr\|^2
@@ -1602,7 +1602,7 @@ $\lambda : \bar{\mathsf G} \to G(Y_m)$ は、$\bar{\mathsf G}$ の元を $Y_m$ �
 Lean の証明は、二つの宣言に分かれている（ノルムの含意、定理）。順に書く。
 
 \begin{lemma}[ノルムの含意：値が小さければ、持ち上げは短い]\label{lem:normimp}
-\leanhead{\lean{normSqAt_projectedPoincare_le}、\lean{normSqAt_projectedPoincare_le_of_iSup_le}}{New/UpperBound/ProjectedPoincareNorm.lean:42、New/UpperBound/ProjectedPoincareNorm.lean:79}
+\leanhead{\lean{normSqAt_projectedPoincare_le}、\lean{normSqAt_projectedPoincare_le_of_iSup_le}}{New/UpperBound/ProjectedPoincareNorm.lean:42、New/UpperBound/ProjectedPoincareNorm.lean:84}
 $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$、$s \in \bar{\mathsf G}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$B \in \mathbb{R}$ とする。$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら
 \[
   \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \;\le\; K_{\mathrm{cl}}\cdot\exp\Bigl(\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + fa(\log b)^3 + B\Bigr) .
@@ -1846,10 +1846,10 @@ $\psi \in \mathrm{Tm}$、$c \in \mathbb{C}$、$z \in \mathcal{A}^{\mathrm{pr}}(Y
 
 \subsection{組み立て：定理 A(b) の証明}\label{sec:Ab-assemble}
 
-\noindent\textbf{Lean のファイル}：\src{New/UpperBound/TheoremAIndex.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/UpperBound/ProjectedPoincareIndex.lean}。
 
 \begin{lemma}[一つの素数で、目標への写像の像は、$p^{g_p}$ で割り切れる]\label{lem:localint}
-\leanhead{\lean{zpow_smul_lowerChainAtLevel_projectedPoincare_mem_integralForm}、\lean{zpow_smul_projectedPoincare_mem_integralVectors}}{New/UpperBound/TheoremAIndex.lean:25、New/UpperBound/TheoremAIndex.lean:57}
+\leanhead{\lean{zpow_smul_lowerChainAtLevel_projectedPoincare_mem_integralForm}、\lean{zpow_smul_projectedPoincare_mem_integralVectors}}{New/UpperBound/ProjectedPoincareIndex.lean:27、New/UpperBound/ProjectedPoincareIndex.lean:59}
 素数 $p$、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$s \in \bar{\mathsf G}$、$\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ とする。すべての $\psi \in \mathrm{Tm}$、$\mathbf{c} \in \mathrm{Ch}_\psi$、$p \nmid q_\psi$ について
 \[
   \bigl\|\mathrm{L}_{\psi,\mathbf{c}}(\varphi)(h)\bigr\|_{\iota,h} \;\le\; p^{\,\mathrm{err}_p - \mathrm{gain}_p}\quad(\forall\,h \in G(Y_m))

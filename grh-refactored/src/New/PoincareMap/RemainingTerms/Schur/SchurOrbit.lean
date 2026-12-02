@@ -556,13 +556,53 @@ noncomputable def schurLocalMajorant (j : Fin (𝔰.ϱ + 2)) (γ : S.G E) (v : I
   volumeRatioMajorant (min_le_left 𝔰.ϱ j) g₀ (realFrameGram (S.ratToInf γ v)) ω L
     ((S.shiftScaling j v)ᴴ * of A + 0)
 
+omit [HasPrimitiveRoot5040 E] [S.IsAdmissible] in
+/-- For a frame in the cut box at `v` and a nonzero subframe determinant, the local Schur
+majorant is measurable, has integral at most `kernelBound j γ v`, and dominates the inverse
+power of the volume ratio for frames related by a rescaled shift. -/
+lemma schurLocalMajorant_spec_of_mem_frameBox (v : InfinitePlace E) {y_v g₀ : 𝔰.G₁}
+    (h_box : y_v ∈ frameBox S.frameBoxRadius) (h_cut : InCut y_v S.b)
+    (h_block : (subframeBlock (min_le_left 𝔰.ϱ j) (realFrameGram (S.ratToInf γ v))).det ≠ 0)
+    (hg₀_gram : realFrameGram g₀ = realFrameGram (S.ratToInf γ v))
+    (hg₀_pair : NormOnePairOccursFrom j g₀)
+    {ω : Matrix 𝔰.BesselIndex (Fin (min 𝔰.ϱ j + 1)) ℂ}
+    {L : Matrix (Fin (min 𝔰.ϱ j + 1)) (Fin (min 𝔰.ϱ j + 1)) ℂ}
+    (h_tri : IsTriangularBasis (min_le_left 𝔰.ϱ j) y_v (realFrameGram (S.ratToInf γ v)) ω L) :
+    let φ := schurLocalMajorant j γ v g₀ ω L
+    Measurable φ ∧
+      ∫⁻ A : Fin (min 𝔰.ϱ j) → 𝔰.κ → ℂ, φ A ≤ .ofReal (S.kernelBound j γ v) ∧
+      ∀ (g : 𝔰.G₁) (A : Fin (min 𝔰.ϱ j) → 𝔰.κ → ℂ),
+        realFrameGram g = realFrameGram (S.ratToInf γ v) → NormOnePairOccursFrom j g →
+        frameX₀Part g = frameX₀Part g₀ + ((S.shiftScaling j v)ᴴ * of A)ᴴ *
+          (isotropicRows (realFrameGram (S.ratToInf γ v))).submatrix (initialIsotropicIndex j) id →
+        .ofReal ((volumeRatio g y_v)⁻¹ ^ (𝔰.k + min 𝔰.ϱ j)) ≤ φ A := by
+  have h_seven : 7 ≤ 𝔰.k := by
+    have h_base : 2 ^ 9 ≤ (2 * 𝔰.ϱ + 2) ^ 9 := Nat.pow_le_pow_left (by lia) 9
+    grind [S.pow_le_k]
+  obtain ⟨h_meas, h_int, h_le⟩ := volumeRatioMajorant_spec (min_le_left 𝔰.ϱ j)
+    h_box h_cut j.is_le (hij := rfl) h_seven hg₀_gram hg₀_pair h_block h_tri
+  -- The term `+ 0` is the form that `lintegral_comp_mul_add` takes.
+  have h_cont : Continuous
+      (fun A : Fin (min 𝔰.ϱ j) → 𝔰.κ → ℂ ↦ (S.shiftScaling j v)ᴴ * of A + 0) := by
+    have h_of : Continuous fun A : Fin (min 𝔰.ϱ j) → 𝔰.κ → ℂ ↦ of A := continuous_id
+    fun_prop
+  refine ⟨h_meas.comp h_cont.measurable, ?_,
+    fun g A hg_gram hg_pair hg_part ↦ h_le g _ hg_gram hg_pair ?_⟩
+  · -- The change of variables brings in the Jacobian that `kernelBound` carries.
+    have h_det : (S.shiftScaling j v)ᴴ.det ≠ 0 := by
+      simp [shiftScaling, basisScale, prod_eq_zero_iff, Nat.Prime.ne_zero]
+    have h_card : card 𝔰.κ = 𝔰.k := by simp
+    refine (lintegral_comp_mul_add h_det 0 h_meas).trans_le ?_
+    grw [h_int, det_conjTranspose, norm_star, h_card, kernelBound, ofReal_mul (by positivity)]
+  · rw [hg_part, Matrix.add_mul, Matrix.mul_assoc, mul_inclMatrix ((isotropicRows _).submatrix _ _)]
+    congr 2
+    · exact congrArg conjTranspose (add_zero _).symm
+    · ext a b
+      simp
+
 omit [HasPrimitiveRoot5040 E] in
-/-- **The kernel at one place.** Let `γ` have cell rank `j`, let `i = min ϱ j`, let `y` be boxed,
-and let `Z` be the matrix of products of `γ` in the unit frame at `v`. Let `g₀` have the products
-`Z`, with a norm-one pair from `j`. There is a measurable `φ` on `X₀ ^ i` with integral at most
-`kernelBound j γ v` such that `volumeRatio g (y v) ^ (-(k + i)) ≤ φ A` for every `g` with the same
-two properties whose frame differs in `X₀` from that of `g₀` by the rescaled point `A` times the
-first `i` rows of `Z`. -/
+/-- A boxed family and the rational cell rank furnish the hypotheses of the Schur majorant
+estimate at each infinite place. -/
 lemma HasCellRank.schurLocalMajorant_spec (h_rank : S.HasCellRank j γ)
     {y : InfinitePlace E → 𝔰.G₁} (hy : y ∈ S.boxedPoints) (v : InfinitePlace E) {g₀ : 𝔰.G₁}
     (hg₀_gram : realFrameGram g₀ = realFrameGram (S.ratToInf γ v))
@@ -577,36 +617,9 @@ lemma HasCellRank.schurLocalMajorant_spec (h_rank : S.HasCellRank j γ)
         realFrameGram g = realFrameGram (S.ratToInf γ v) → NormOnePairOccursFrom j g →
         frameX₀Part g = frameX₀Part g₀ + ((S.shiftScaling j v)ᴴ * of A)ᴴ *
           (isotropicRows (realFrameGram (S.ratToInf γ v))).submatrix (initialIsotropicIndex j) id →
-        .ofReal ((volumeRatio g (y v))⁻¹ ^ (𝔰.k + min 𝔰.ϱ j)) ≤ φ A := by
-  have h_box : y v ∈ frameBox S.frameBoxRadius := mem_frameBox_of_mem_boxedPoints hy v
-  have h_cut : InCut (y v) S.b := inCut_of_mem_boxedPoints hy v
-  have h_seven : 7 ≤ 𝔰.k := by
-    have h_base : 2 ^ 9 ≤ (2 * 𝔰.ϱ + 2) ^ 9 := Nat.pow_le_pow_left (by lia) 9
-    grind [S.pow_le_k]
-  have h_block : (subframeBlock (min_le_left 𝔰.ϱ j) (realFrameGram (S.ratToInf γ v))).det ≠ 0 :=
-    h_rank.det_subframeBlock_ne_zero v
-  let φ₀ := volumeRatioMajorant (min_le_left 𝔰.ϱ j) g₀ (realFrameGram (S.ratToInf γ v)) ω L
-  obtain ⟨h_meas, h_int, h_le⟩ := volumeRatioMajorant_spec (min_le_left 𝔰.ϱ j)
-    h_box h_cut j.is_le (hij := rfl) h_seven hg₀_gram hg₀_pair h_block h_tri
-  change Measurable (fun A ↦ φ₀ ((S.shiftScaling j v)ᴴ * of A + 0)) ∧ _ ∧ _
-  -- Pass to the parameters of the shift; the term `+ 0` is the form that `lintegral_comp_mul_add`
-  -- takes.
-  refine ⟨h_meas.comp (Continuous.measurable ?_),
-    ?_, fun g A hg_gram hg_pair hg_part ↦ h_le g _ hg_gram hg_pair ?_⟩
-  · have h_of : Continuous fun A : Fin (min 𝔰.ϱ j) → 𝔰.κ → ℂ ↦ of A := continuous_id
-    show Continuous fun A : Fin (min 𝔰.ϱ j) → 𝔰.κ → ℂ ↦ (S.shiftScaling j v)ᴴ * of A + 0
-    fun_prop
-  · -- The change of variables brings in the Jacobian that `kernelBound` carries.
-    have h_det : (S.shiftScaling j v)ᴴ.det ≠ 0 := by
-      simp [shiftScaling, basisScale, prod_eq_zero_iff, Nat.Prime.ne_zero]
-    have h_card : card 𝔰.κ = 𝔰.k := by simp
-    refine (lintegral_comp_mul_add h_det 0 h_meas).trans_le ?_
-    grw [h_int, det_conjTranspose, norm_star, h_card, kernelBound, ofReal_mul (by positivity)]
-  · rw [hg_part, Matrix.add_mul, Matrix.mul_assoc, mul_inclMatrix ((isotropicRows _).submatrix _ _)]
-    congr 2
-    · exact congrArg conjTranspose (add_zero _).symm
-    · ext a b
-      simp
+        .ofReal ((volumeRatio g (y v))⁻¹ ^ (𝔰.k + min 𝔰.ϱ j)) ≤ φ A :=
+  schurLocalMajorant_spec_of_mem_frameBox v (mem_frameBox_of_mem_boxedPoints hy v)
+    (inCut_of_mem_boxedPoints hy v) (h_rank.det_subframeBlock_ne_zero v) hg₀_gram hg₀_pair h_tri
 
 /-- Multiply the local majorants at the infinite places. -/
 noncomputable def schurProductMajorant (j : Fin (𝔰.ϱ + 2)) (γ p₀ : S.G E)

@@ -1,6 +1,6 @@
 ## grh-snapshot：正規形から ④ 付値 ≤ s_fin（鋭さ）
 
-評価の頂点 `New.Data.sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.BoundAttained:441）。閉包（New の部分。正規形の存在定理と定義は箱）：679 宣言。そのうち**正規形の側** 14（箱を含む）、**ほかの入力** 665。正規形の側が直接使うほかの入力（入口）129。
+評価の頂点 `New.Data.sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.BoundAttained:441）。閉包（New の部分。正規形の存在定理と定義は箱）：687 宣言。そのうち**正規形の側** 14（箱を含む）、**ほかの入力** 673。正規形の側が直接使うほかの入力（入口）129。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -24,8 +24,8 @@ flowchart TD
   end
   subgraph OT["ほかの入力（入口のモジュール）"]
     subgraph f0["JetEstimates.Sharpness"]
-      o0[/"BoundAttained（7、316）"/]
-      o1[/"Cases（20、380）"/]
+      o0[/"BoundAttained（7、322）"/]
+      o1[/"Cases（20、381）"/]
     end
     subgraph f1["NumberTheory.Fields"]
       o2[/"ChosenPlaces（1、52）"/]
@@ -40,7 +40,7 @@ flowchart TD
     subgraph f3["Setting"]
       o8[/"AdmissibleData（19、67）"/]
       o10[/"FieldsAndPlaces（12、31）"/]
-      o11[/"Magnitudes（5、91）"/]
+      o11[/"Magnitudes（5、93）"/]
     end
     subgraph f4["Setting.CMConstants"]
       o9[/"CMCurve（1、7）"/]
@@ -53,7 +53,7 @@ flowchart TD
       o16[/"Resolution（4、5）"/]
     end
     subgraph f6["ThetaFunction.Vacuum"]
-      o17[/"IntegralVacuum（2、152）"/]
+      o17[/"IntegralVacuum（2、156）"/]
       o18[/"ShortVectors（9、270）"/]
     end
   end
@@ -120,16 +120,16 @@ flowchart TD
 
 | 入口の宣言 | 場所 | 種類 | 届く New の宣言 | 使う正規形の側の宣言 |
 |---|---:|---:|---:|---:|
-| `exists_le_norm_coeff_indicatorDatum` | JetEstimates.Sharpness.BoundAttained:330 | thm | 210 | sharpnessVacuumScale_spec |
+| `exists_le_norm_coeff_indicatorDatum` | JetEstimates.Sharpness.BoundAttained:330 | thm | 214 | sharpnessVacuumScale_spec |
 | `indicatorDatum` | JetEstimates.Sharpness.BoundAttained:152 | def | 104 | sharpnessVacuumScale_spec |
-| `norm_map_mul_intVacuum_le` | JetEstimates.Sharpness.BoundAttained:387 | thm | 275 | sharpnessVacuumScale_spec |
+| `norm_map_mul_intVacuum_le` | JetEstimates.Sharpness.BoundAttained:387 | thm | 281 | sharpnessVacuumScale_spec |
 | `norm_natCast_prod_eq_rpow_neg_sum` | JetEstimates.Sharpness.BoundAttained:124 | thm | 1 | sharpnessVacuumScale_spec |
-| `sharpnessVacuumScale` | JetEstimates.Sharpness.BoundAttained:435 | def | 176 | sharpnessVacuumScale_spec |
+| `sharpnessVacuumScale` | JetEstimates.Sharpness.BoundAttained:435 | def | 180 | sharpnessVacuumScale_spec |
 | `twelveSpace` | JetEstimates.Sharpness.BoundAttained:132 | def | 48 | sharpnessVacuumScale_spec |
 | `twelveTaylor` | JetEstimates.Sharpness.BoundAttained:141 | def | 108 | sharpnessVacuumScale_spec |
 | `thetaProd_smul` | JetEstimates.Sharpness.Cases:71 | thm | 4 | hasNormalForm_resolutionForms_atRoot |
 | `IsNearWeights` | JetEstimates.Sharpness.Cases:294 | inductive | 52 | leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
-| `gammaPrime_mul_degree_sub_le_localPrimeSumTotal_add` | JetEstimates.Sharpness.Cases:387 | thm | 164 | leastValLE_twelve_localPrimeSumTotal_of_le |
+| `gammaPrime_mul_degree_sub_le_localPrimeSumTotal_add` | JetEstimates.Sharpness.Cases:387 | thm | 165 | leastValLE_twelve_localPrimeSumTotal_of_le |
 | `isCouplingFamily_of_isNearPair` | JetEstimates.Sharpness.Cases:433 | thm | 84 | leastValLE_six_of_isNearPair |
 | `isIntegralAbove_resolutionVectors` | JetEstimates.Sharpness.Cases:156 | thm | 122 | hasNormalForm_resolutionForms_atRoot |
 | `isResolution_resolutionVectors` | JetEstimates.Sharpness.Cases:114 | thm | 113 | hasNormalForm_resolutionForms_atRoot |
@@ -137,10 +137,10 @@ flowchart TD
 | `leastValLE_twelve_of_split` | JetEstimates.Sharpness.Cases:518 | thm | 167 | leastValLE_twelve |
 | `norm_resolutionForms_le_one` | JetEstimates.Sharpness.Cases:263 | thm | 114 | leastValLE_six_of_isNearPair、leastValLE_twelve_of_lt |
 | `norm_taylorScale` | JetEstimates.Sharpness.Cases:203 | thm | 132 | hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve_of_lt |
-| `padicValNat_factorial_sub_min_le` | JetEstimates.Sharpness.Cases:337 | thm | 146 | leastValLE_twelve_of_lt |
+| `padicValNat_factorial_sub_min_le` | JetEstimates.Sharpness.Cases:337 | thm | 147 | leastValLE_twelve_of_lt |
 | `partner_bijective` | JetEstimates.Sharpness.Cases:491 | thm | 49 | leastValLE_twelve_of_lt |
 | `powerDegree_add_partnerDegree_le_of_isNearPair` | JetEstimates.Sharpness.Cases:452 | thm | 146 | leastValLE_twelve_localPrimeSumTotal_of_le |
-| `powerDegree_add_partnerDegree_le_of_k_lt` | JetEstimates.Sharpness.Cases:495 | thm | 137 | leastValLE_twelve_of_lt |
+| `powerDegree_add_partnerDegree_le_of_k_lt` | JetEstimates.Sharpness.Cases:495 | thm | 126 | leastValLE_twelve_of_lt |
 | `resolutionForms_eq_smul` | JetEstimates.Sharpness.Cases:134 | thm | 119 | hasNormalForm_resolutionForms_atRoot |
 | `resolutionVectors` | JetEstimates.Sharpness.Cases:93 | def | 49 | hasNormalForm_resolutionForms_atRoot |
 | `sum_padicValNat_factorial_le_add` | JetEstimates.Sharpness.Cases:368 | thm | 111 | leastValLE_twelve_localPrimeSumTotal_of_le |
@@ -192,10 +192,10 @@ flowchart TD
 | `thirteen_le_of_chiK_ne_one` | Setting.FieldsAndPlaces:164 | thm | 15 | leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
 | `Φ` | Setting.FieldsAndPlaces:201 | def | 9 | hasNormalForm_atRoot、hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
 | `l₀` | Setting.FieldsAndPlaces:92 | def | 1 | leastValLE_twelve_localPrimeSumTotal_of_le |
-| `hasLogBound_natCast` | Setting.Magnitudes:223 | thm | 52 | leastValLE_twelve |
-| `instHasLogBoundCastRealKHAddHMulOfNatLogXIteEqBoolTrueNeg` | Setting.Magnitudes:471 | thm | 91 | leastValLE_twelve |
+| `hasLogBound_natCast` | Setting.Magnitudes:230 | thm | 52 | leastValLE_twelve |
+| `instHasLogBoundCastRealKHAddHMulOfNatLogXIteEqBoolTrueNeg` | Setting.Magnitudes:519 | thm | 91 | leastValLE_twelve |
 | `le_constantBound` | Setting.Magnitudes:61 | thm | 16 | leastValLE_twelve |
-| `nat_le_of_hasLogBound` | Setting.Magnitudes:429 | thm | 54 | leastValLE_twelve |
+| `nat_le_of_hasLogBound` | Setting.Magnitudes:436 | thm | 54 | leastValLE_twelve |
 | `scale_inequalities` | Setting.Magnitudes:82 | thm | 54 | leastValLE_twelve |
 | `integralScaledThetaProd` | ThetaFunction.FormalGroup.Couplings:519 | def | 4 | leastValLE_partnerDegree_of_isCouplingFamily |
 | `integralScaledThetaProd_spec` | ThetaFunction.FormalGroup.Couplings:528 | thm | 7 | leastValLE_partnerDegree_of_isCouplingFamily |
@@ -238,8 +238,8 @@ flowchart TD
 | `IsIntegralAbove` | ThetaFunction.FormalGroup.Resolution:68 | def | 1 | hasNormalForm_atRoot、hasNormalForm_resolutionForms_atRoot |
 | `IsResolution` | ThetaFunction.FormalGroup.Resolution:59 | def | 2 | hasNormalForm_atRoot、hasNormalForm_resolutionForms_atRoot |
 | `daggerForms` | ThetaFunction.FormalGroup.Resolution:136 | def | 2 | hasNormalForm_atRoot、hasNormalForm_resolutionForms_atRoot |
-| `intVacuum` | ThetaFunction.Vacuum.IntegralVacuum:417 | def | 152 | sharpnessVacuumScale_spec |
-| `vacuumScale` | ThetaFunction.Vacuum.IntegralVacuum:403 | def | 151 | sharpnessVacuumScale_spec |
+| `intVacuum` | ThetaFunction.Vacuum.IntegralVacuum:403 | def | 156 | sharpnessVacuumScale_spec |
+| `vacuumScale` | ThetaFunction.Vacuum.IntegralVacuum:389 | def | 155 | sharpnessVacuumScale_spec |
 | `levelFrameCopies` | ThetaFunction.Vacuum.ShortVectors:886 | def | 76 | sharpnessVacuumScale_spec |
 | `levelFrameIndex` | ThetaFunction.Vacuum.ShortVectors:879 | def | 51 | sharpnessVacuumScale_spec |
 | `levelFrameVector` | ThetaFunction.Vacuum.ShortVectors:882 | def | 64 | sharpnessVacuumScale_spec |

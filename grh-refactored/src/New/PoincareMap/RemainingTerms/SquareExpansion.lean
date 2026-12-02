@@ -576,6 +576,44 @@ lemma AvoidsScalarCosets.amplitudeSum_compl_besselS_eq [HasPrimitiveRoot5040 E] 
     amplitudeSum_eq_inter_compl_add_inter (offBessel ∩ S.remainingTermsᶜ) agreeing]
   simp [h_disagree, h_agree]
 
+/-- The bounds for the same links, the cutoff error, and the different links contribute three
+separate square roots to the full second moment off the Bessel subgroup. -/
+private theorem sqrt_secondMoment_compl_besselS_le_add_sqrt
+    [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+    {Ω : Set S.ResidueGL} (hΩ : S.AvoidsScalarCosets Ω) {C cut : ℝ} (hC : 0 ≤ C)
+    (h_cut : secondMoment (S.amplitudeSum .full S.remainingTerms -
+      S.amplitudeSum .cut S.remainingTerms) Ω ≤ cut)
+    (h_links : linkSecondMoment {γ : S.G E | S.termDisc γ ≠ 0} Ω ≤ .ofReal
+      (C * S.unipotentCovolume ^ 2)) :
+    √(secondMoment (S.amplitudeSum .full (S.ratMiddle E).besselSᶜ) Ω) ≤
+      √C + (√cut + √(S.identitySecondMoment / S.b ^ (𝔰.k * Core.numInfPlaces E))) := by
+  classical
+  have hb : 1 ≤ S.b := S.one_le_b
+  have h_id_nonneg : 0 ≤ S.identitySecondMoment := identitySecondMoment_nonneg
+  set remaining : Set (S.G E) := S.remainingTerms
+  -- Over `Ω` the blocks of `P_s - r_ψ(s)` are those of `Γ*`.
+  have h_blocks : secondMoment (S.amplitudeSum .full (S.ratMiddle E).besselSᶜ) Ω =
+      secondMoment (S.amplitudeSum .full remaining) Ω :=
+    sum_congr rfl fun c _ ↦ sum_congr rfl fun c' _ ↦ sum_congr rfl fun s hs ↦ by
+      rw [hΩ.amplitudeSum_compl_besselS_eq (mem_filter.1 hs).2]
+  calc
+    _ ≤ √(secondMoment (S.amplitudeSum .full remaining - S.amplitudeSum .cut remaining) Ω) +
+        √(secondMoment (S.amplitudeSum .cut remaining) Ω) := by
+      grw [h_blocks, ← sqrt_secondMoment_add_le, sub_add_cancel]
+    _ ≤ √cut + (√C + √(S.identitySecondMoment / S.b ^ (𝔰.k * Core.numInfPlaces E))) := by
+      grw [h_cut, secondMoment_remainingTerms_le hC h_links, sqrt_add_le_sqrt_add_sqrt hC (by positivity)]
+    _ = _ := by ring
+
+private lemma sqrt_inv_pow_mul_identitySecondMoment_le {e : ℕ} (he : 40 ≤ e) :
+    √((S.b ^ e)⁻¹ * S.identitySecondMoment) ≤ (S.b ^ 20)⁻¹ * √S.identitySecondMoment := by
+  have hb : 1 ≤ S.b := S.one_le_b
+  have h_id_nonneg : 0 ≤ S.identitySecondMoment := identitySecondMoment_nonneg
+  calc
+    _ ≤ √((S.b ^ 40)⁻¹ * S.identitySecondMoment) := by
+      grw [← pow_le_pow_right₀ hb he]
+    _ = _ := by
+      rw [Real.sqrt_mul' _ h_id_nonneg, Real.sqrt_inv, pow_mul _ 20 2, Real.sqrt_sq (by positivity)]
+
 /-- Let `E` contain a primitive `5040`-th root of unity, let the filling `S` be admissible
 (`IsAdmissible`), and let `Ω` avoid the cosets of the reduction of the Bessel subgroup by the roots
 of unity `ζ ≠ 1`. For each block over `Ω` and each link, sum the amplitudes for the cut Bessel
@@ -592,37 +630,20 @@ theorem sqrt_secondMoment_compl_besselS_le [HasPrimitiveRoot5040 E] [S.IsAdmissi
       (C * S.unipotentCovolume ^ 2)) :
     √(secondMoment (S.amplitudeSum .full (S.ratMiddle E).besselSᶜ) Ω) ≤
       √C + (S.b ^ 15)⁻¹ * √S.identitySecondMoment := by
-  classical
   have hb : 1000 ≤ S.b := S.thousand_le_b
-  have h_id_nonneg : 0 ≤ S.identitySecondMoment := identitySecondMoment_nonneg
-  set remaining : Set (S.G E) := S.remainingTerms
-  -- Over `Ω` the blocks of `P_s - r_ψ(s)` are those of `Γ*`.
-  have h_blocks : secondMoment (S.amplitudeSum .full (S.ratMiddle E).besselSᶜ) Ω =
-      secondMoment (S.amplitudeSum .full remaining) Ω :=
-    sum_congr rfl fun c _ ↦ sum_congr rfl fun c' _ ↦ sum_congr rfl fun s hs ↦ by
-      rw [hΩ.amplitudeSum_compl_besselS_eq (mem_filter.1 hs).2]
-  have h_sqrt : √((S.b ^ 40)⁻¹ * S.identitySecondMoment) = (S.b ^ 20)⁻¹ *
-    √S.identitySecondMoment := by
-    rw [Real.sqrt_mul' _ h_id_nonneg, Real.sqrt_inv, pow_mul _ 20 2, Real.sqrt_sq (by positivity)]
-  -- The error from different links retains the exponent `k f` until it is compared with
-  -- the error budget for the sum of the two square roots.
   have h_links_sqrt : √(S.identitySecondMoment / S.b ^ (𝔰.k * Core.numInfPlaces E)) ≤
       (S.b ^ 20)⁻¹ * √S.identitySecondMoment := by
-    rw [← h_sqrt]
-    apply Real.sqrt_le_sqrt
-    grw [div_eq_inv_mul, ← pow_le_pow_right₀ S.one_le_b S.forty_le_k_mul_numInfPlaces]
+    rw [div_eq_inv_mul]
+    exact sqrt_inv_pow_mul_identitySecondMoment_le S.forty_le_k_mul_numInfPlaces
   have h_small : 2 * (S.b ^ 5)⁻¹ ≤ 1 := by
     grw [← hb]
     norm_num
-  calc _ ≤ √(secondMoment (S.amplitudeSum .full remaining - S.amplitudeSum .cut remaining) Ω) +
-        √(secondMoment (S.amplitudeSum .cut remaining) Ω) := by
-        grw [h_blocks, ← sqrt_secondMoment_add_le, sub_add_cancel]
-    _ ≤ √((S.b ^ 40)⁻¹ * S.identitySecondMoment) +
-        (√C + √(S.identitySecondMoment / S.b ^ (𝔰.k * Core.numInfPlaces E))) := by
-      grw [secondMoment_sub_cut_le, secondMoment_remainingTerms_le hC h_links,
-        sqrt_add_le_sqrt_add_sqrt hC (by positivity)]
-    _ ≤ (S.b ^ 20)⁻¹ * √S.identitySecondMoment + (√C + (S.b ^ 20)⁻¹ * √S.identitySecondMoment) := by
-      grw [h_sqrt, h_links_sqrt]
+  calc
+    _ ≤ √C + (√((S.b ^ 40)⁻¹ * S.identitySecondMoment) +
+        √(S.identitySecondMoment / S.b ^ (𝔰.k * Core.numInfPlaces E))) :=
+      sqrt_secondMoment_compl_besselS_le_add_sqrt hΩ hC (secondMoment_sub_cut_le _) h_links
+    _ ≤ √C + ((S.b ^ 20)⁻¹ * √S.identitySecondMoment + (S.b ^ 20)⁻¹ * √S.identitySecondMoment) :=
+      add_le_add le_rfl (add_le_add (sqrt_inv_pow_mul_identitySecondMoment_le le_rfl) h_links_sqrt)
     _ = √C + 2 * (S.b ^ 5)⁻¹ * ((S.b ^ 15)⁻¹ * √S.identitySecondMoment) := by ring
     _ ≤ √C + (S.b ^ 15)⁻¹ * √S.identitySecondMoment := by grw [h_small, one_mul]
 
@@ -685,47 +706,58 @@ theorem secondMoment_compl_besselS_le [HasPrimitiveRoot5040 E] [hS : S.IsAdmissi
   have h_id_nonneg : 0 ≤ S.identitySecondMoment := identitySecondMoment_nonneg
   have h_main_nonneg : 0 ≤ S.mainSecondMoment := mainSecondMoment_nonneg
   set Ω : Set S.ResidueGL := {s | ∃ t ∈ S.reducedImage besselS, s i = t i}
-  set meetBound : ℕ := ∏ _ : S.chosenPlaces i × Bool, S.levelPrime i with h_meetBound_def
-  have h_meetBound_ne : meetBound ≠ 0 :=
-    prod_ne_zero_iff.2 fun _ _ ↦ (S.levelPrime_prime_and_ne i).1.ne_zero
   -- Every `s ∈ Ω` meets at the `f` chosen places above `p_i` and at their conjugates.
-  have h_meet : ∀ s ∈ Ω, meetBound ≤ S.meetNorm s := fun s ⟨t, ht, hs⟩ ↦
-    prod_levelPrime_le_meetNorm_of_eq ht hs
+  let meetBound := S.levelPrime i ^ (Core.numInfPlaces E * 2)
+  have h_meetBound_ne : meetBound ≠ 0 :=
+    pow_ne_zero _ (S.levelPrime_prime_and_ne i).1.ne_zero
+  have h_meet : ∀ s ∈ Ω, meetBound ≤ S.meetNorm s := by
+    rintro s ⟨t, ht, hs⟩
+    simpa only [meetBound, prod_const, card_univ, Fintype.card_prod, S.card_chosenPlaces,
+      Fintype.card_bool] using prod_levelPrime_le_meetNorm_of_eq ht hs
   -- With `m = k f`, `meetBound ≥ (M / b)^f` and `𝒟_main ≤ (M / b⁶)^m 𝒟_id`, the sums over links
-  -- give at most `(b³ / M)^m (M / b⁶)^m 𝒟_id = b^(-3m) 𝒟_id ≤ b⁻³⁰ 𝒟_id`.
+  -- give at most `(b³ / M)^m (M / b⁶)^m 𝒟_id = b^(-3m) 𝒟_id`.
   have h_links : (S.b ^ (2 * Core.numInfPlaces E) / meetBound) ^ 𝔰.k * S.mainSecondMoment ≤
-      (S.b ^ 30)⁻¹ * S.identitySecondMoment := by
+      (S.b ^ (3 * (𝔰.k * Core.numInfPlaces E)))⁻¹ * S.identitySecondMoment := by
     have hM : (0 : ℝ) < S.M := Nat.cast_pos.2 (two_pos.trans_le two_le_M)
     have h_meetBound_ge : (S.M / S.b) ^ Core.numInfPlaces E ≤ meetBound := by
-      grw [h_meetBound_def, prod_const, card_univ, Fintype.card_prod, S.card_chosenPlaces,
-          Fintype.card_bool,
-        Nat.cast_pow, pow_mul', M_div_b_le_levelPrime_sq]
-    have h_exp : 30 ≤ 3 * (𝔰.k * Core.numInfPlaces E) := by
-      linarith [S.forty_le_k_mul_numInfPlaces]
-    calc _ ≤ (S.b ^ (2 * Core.numInfPlaces E) / (S.M / S.b) ^ Core.numInfPlaces E) ^ 𝔰.k *
+      simp only [meetBound, Nat.cast_pow, pow_mul']
+      exact pow_le_pow_left₀ (by positivity) (M_div_b_le_levelPrime_sq i) _
+    calc
+      _ ≤ (S.b ^ (2 * Core.numInfPlaces E) / (S.M / S.b) ^ Core.numInfPlaces E) ^ 𝔰.k *
           ((S.M / S.b ^ 6) ^ (𝔰.k * Core.numInfPlaces E) * S.identitySecondMoment) := by
-          grw [hS.mainSecondMoment_le, ← h_meetBound_ge]
-      _ = (S.b ^ (3 * (𝔰.k * Core.numInfPlaces E)))⁻¹ * S.identitySecondMoment := by
+        grw [hS.mainSecondMoment_le, ← h_meetBound_ge]
+      _ = _ := by
         simp only [div_pow]
         field
-      _ ≤ (S.b ^ 30)⁻¹ * S.identitySecondMoment := by grw [pow_le_pow_right₀ S.one_le_b h_exp]
+  have h_exp : 40 ≤ 3 * (𝔰.k * Core.numInfPlaces E) := by
+    linarith [S.forty_le_k_mul_numInfPlaces]
+  have h_different : √(S.identitySecondMoment / S.b ^ (𝔰.k * Core.numInfPlaces E)) ≤
+      (S.b ^ 20)⁻¹ * √S.identitySecondMoment := by
+    rw [div_eq_inv_mul]
+    exact sqrt_inv_pow_mul_identitySecondMoment_le S.forty_le_k_mul_numInfPlaces
   have h_sqrt : √(secondMoment (S.amplitudeSum .full (S.ratMiddle E).besselSᶜ) Ω) ≤
-      2 * (S.b ^ 15)⁻¹ * √S.identitySecondMoment :=
-    calc _ ≤ √((S.b ^ (2 * Core.numInfPlaces E) / meetBound) ^ 𝔰.k * S.mainSecondMoment) +
-          (S.b ^ 15)⁻¹ * √S.identitySecondMoment :=
-          sqrt_secondMoment_compl_besselS_le (avoidsScalarCosets_setOf_exists_apply_eq i)
-            (by positivity)
-            (linkSecondMoment_le_of_le_meetNorm h_meetBound_ne h_meet)
-      _ ≤ √((S.b ^ 30)⁻¹ * S.identitySecondMoment) + (S.b ^ 15)⁻¹ * √S.identitySecondMoment := by
-        grw [h_links]
-      _ = 2 * (S.b ^ 15)⁻¹ * √S.identitySecondMoment := by
-        rw [Real.sqrt_mul' _ h_id_nonneg, Real.sqrt_inv, pow_mul _ 15 2,
-          Real.sqrt_sq (by positivity)]
-        ring
-  have h_small : (2 * (S.b ^ 15)⁻¹) ^ 2 ≤ (S.b ^ 12)⁻¹ := by
-    have h_four : 4 ≤ S.b ^ 18 := le_trans (by linarith) (le_self_pow₀ S.one_le_b (by norm_num))
-    field_simp
-    linarith
+      3 * (S.b ^ 20)⁻¹ * √S.identitySecondMoment :=
+    calc
+      _ ≤ √((S.b ^ (2 * Core.numInfPlaces E) / meetBound) ^ 𝔰.k * S.mainSecondMoment) +
+          (√((S.b ^ 40)⁻¹ * S.identitySecondMoment) +
+            √(S.identitySecondMoment / S.b ^ (𝔰.k * Core.numInfPlaces E))) :=
+        sqrt_secondMoment_compl_besselS_le_add_sqrt (avoidsScalarCosets_setOf_exists_apply_eq i)
+          (by positivity) (secondMoment_sub_cut_le _) (linkSecondMoment_le_of_le_meetNorm h_meetBound_ne h_meet)
+      _ ≤ (S.b ^ 20)⁻¹ * √S.identitySecondMoment +
+          ((S.b ^ 20)⁻¹ * √S.identitySecondMoment + (S.b ^ 20)⁻¹ * √S.identitySecondMoment) :=
+        add_le_add ((Real.sqrt_le_sqrt h_links).trans (sqrt_inv_pow_mul_identitySecondMoment_le h_exp))
+          (add_le_add (sqrt_inv_pow_mul_identitySecondMoment_le le_rfl) h_different)
+      _ = _ := by ring
+  have h_small : (3 * (S.b ^ 20)⁻¹) ^ 2 ≤ (S.b ^ 12)⁻¹ := by
+    have h_nine : 9 ≤ S.b ^ 28 :=
+      (by linarith : (9 : ℝ) ≤ S.b).trans (le_self_pow₀ S.one_le_b (by norm_num))
+    calc
+      _ = 9 * (S.b ^ 40)⁻¹ := by norm_num [mul_pow, inv_pow, ← pow_mul]
+      _ ≤ S.b ^ 28 * (S.b ^ 40)⁻¹ := mul_le_mul_of_nonneg_right h_nine (by positivity)
+      _ = _ := by
+        have h_pow : S.b ^ 40 = S.b ^ 28 * S.b ^ 12 := pow_add S.b 28 12
+        rw [h_pow]
+        field
   grw [(Real.sqrt_le_iff.1 h_sqrt).2, mul_pow, Real.sq_sqrt h_id_nonneg, h_small]
 
 end Filling

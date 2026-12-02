@@ -656,39 +656,22 @@ lemma padicRelationPivot_exists {m : ℕ} (a : Fin (m + 1) → ℤ_[p]) :
     ∃ j, ∀ i, a j ∣ a i := by
   simpa [addVal_le_iff_dvd] using Finite.exists_min (addVal ℤ_[p] ∘ a)
 
-open scoped Classical in
-/-- The first coefficient of least valuation in the supplied finite relation. -/
-noncomputable def padicRelationPivot {m : ℕ} (a : Fin (m + 1) → ℤ_[p]) : Fin (m + 1) :=
-  Fin.find _ (padicRelationPivot_exists a)
-
-open scoped Classical in
-omit Γ in
-/-- The coefficient at the chosen pivot divides all the other coefficients. -/
-lemma padicRelationPivot_spec {m : ℕ} (a : Fin (m + 1) → ℤ_[p]) (j : Fin (m + 1)) :
-    a (padicRelationPivot a) ∣ a j :=
-  Fin.find_spec (padicRelationPivot_exists a) j
-
-/-- Divide a coefficient of a relation by its pivot in the p-adic field. -/
+/-- The coefficient `a j / a j₀` is integral if the nonzero coefficient `a j₀` divides `a j`. -/
 noncomputable def normalizedPadicRelationCoefficient {m : ℕ} (a : Fin (m + 1) → ℤ_[p])
-    (j : Fin (m + 1)) : ℤ_[p] :=
-  ⟨(a j : ℚ_[p]) / (a (padicRelationPivot a) : ℚ_[p]), by
-    obtain ⟨q, hq⟩ := padicRelationPivot_spec a j
-    have hq' := congrArg (fun x : ℤ_[p] ↦ (x : ℚ_[p])) hq
-    by_cases h_zero : (a (padicRelationPivot a) : ℚ_[p]) = 0
-    · simp [h_zero]
-    · change (a j : ℚ_[p]) = (a (padicRelationPivot a) : ℚ_[p]) * (q : ℚ_[p]) at hq'
-      rw [hq', mul_comm, mul_div_cancel_right₀ _ h_zero]
-      exact PadicInt.norm_le_one q⟩
+    (j₀ : Fin (m + 1)) (h₀ : a j₀ ≠ 0) (j : Fin (m + 1)) (h_dvd : a j₀ ∣ a j) : ℤ_[p] :=
+  ⟨(a j : ℚ_[p]) / (a j₀ : ℚ_[p]), by
+    obtain ⟨q, hq⟩ := h_dvd
+    have h_ratio : (a j : ℚ_[p]) = (a j₀ : ℚ_[p]) * (q : ℚ_[p]) :=
+      (congrArg (fun z : ℤ_[p] ↦ (z : ℚ_[p])) hq).trans (PadicInt.coe_mul _ _)
+    rw [h_ratio, mul_comm, mul_div_cancel_right₀ _ (PadicInt.coe_ne_zero.2 h₀)]
+    exact PadicInt.norm_le_one q⟩
 
 omit Γ in
-/-- Multiplying the normalized coefficient by the nonzero pivot restores the original value. -/
+/-- Multiplication by the nonzero pivot gives back `a j`. -/
 lemma normalizedPadicRelationCoefficient_spec {m : ℕ} (a : Fin (m + 1) → ℤ_[p])
-    (ha : a (padicRelationPivot a) ≠ 0) (j : Fin (m + 1)) :
-    a j = a (padicRelationPivot a) * normalizedPadicRelationCoefficient a j := by
-  apply Subtype.ext
-  change (a j : ℚ_[p]) = (a (padicRelationPivot a) : ℚ_[p]) *
-    ((a j : ℚ_[p]) / (a (padicRelationPivot a) : ℚ_[p]))
-  rw [mul_div_cancel₀ _ (PadicInt.coe_ne_zero.2 ha)]
+    (j₀ : Fin (m + 1)) (h₀ : a j₀ ≠ 0) (j : Fin (m + 1)) (h_dvd : a j₀ ∣ a j) :
+    a j = a j₀ * normalizedPadicRelationCoefficient a j₀ h₀ j h_dvd := by
+  exact Subtype.ext (mul_div_cancel₀ (a j : ℚ_[p]) (PadicInt.coe_ne_zero.2 h₀)).symm
 
 /-- Too many vectors of Witt coordinates admit a nonzero p-adic relation. -/
 lemma exists_padicRelation {d n : ℕ} (hd : d ≤ n)
@@ -702,18 +685,12 @@ lemma exists_padicRelation {d n : ℕ} (hd : d ≤ n)
 
 /-- Normalizing a nonzero relation makes its pivot coefficient one and preserves the relation. -/
 lemma normalizedPadicRelation_spec {m d : ℕ} (w : Fin (m + 1) → Fin d → WittFq k.f)
-    (a : Fin (m + 1) → ℤ_[p]) (h_rel : (∑ j, a j • w j) = 0) (ha : ∃ j, a j ≠ 0) :
-    let j₀ := padicRelationPivot a
-    let c := normalizedPadicRelationCoefficient a
+    (a : Fin (m + 1) → ℤ_[p]) (h_rel : (∑ j, a j • w j) = 0)
+    (j₀ : Fin (m + 1)) (ha₀ : a j₀ ≠ 0) (h_dvd : ∀ j, a j₀ ∣ a j) :
+    let c (j : Fin (m + 1)) := normalizedPadicRelationCoefficient a j₀ ha₀ j (h_dvd j)
     c j₀ = 1 ∧ ∀ i : Fin d, ∑ j, c j • w j i = 0 := by
-  let j₀ := padicRelationPivot a
-  let c := normalizedPadicRelationCoefficient a
-  obtain ⟨j₁, hj₁⟩ := ha
-  have ha₀ : a j₀ ≠ 0 := fun h_zero ↦ hj₁ (by
-    obtain ⟨q, hq⟩ := padicRelationPivot_spec a j₁
-    change a j₁ = a j₀ * q at hq
-    rw [hq, h_zero, zero_mul])
-  have hc (j) : a j = a j₀ * c j := normalizedPadicRelationCoefficient_spec a ha₀ j
+  let c (j : Fin (m + 1)) := normalizedPadicRelationCoefficient a j₀ ha₀ j (h_dvd j)
+  have hc (j) : a j = a j₀ * c j := normalizedPadicRelationCoefficient_spec a j₀ ha₀ j (h_dvd j)
   refine ⟨by simpa [ha₀] using hc j₀, fun i ↦ ?_⟩
   have h_smul : a j₀ • ∑ j, c j • w j i = 0 := by
     simpa [smul_sum, ← mul_smul, ← hc] using congrFun h_rel i
@@ -762,10 +739,12 @@ lemma exists_sum_smul_mem_locKisinPart_sup (o : ℕ → ℤ → ℤ) (h_unram : 
   clear_value w
   clear_value y
   obtain ⟨a, h_rel, ha⟩ := exists_padicRelation (hd.trans hn) w
-  let c := normalizedPadicRelationCoefficient a
-  let j₀ := padicRelationPivot a
+  obtain ⟨j₀, h_dvd⟩ := padicRelationPivot_exists a
+  obtain ⟨j₁, h_nonzero⟩ := ha
+  have h₀ : a j₀ ≠ 0 := fun hz ↦ h_nonzero (by simpa only [hz, zero_dvd_iff] using h_dvd j₁)
+  let c (j : Fin (k.f * n + 1)) := normalizedPadicRelationCoefficient a j₀ h₀ j (h_dvd j)
   obtain ⟨hc_one, hc_rel⟩ : c j₀ = 1 ∧ ∀ m : Fin d, ∑ j, c j • w j m = 0 :=
-    normalizedPadicRelation_spec w a h_rel ha
+    normalizedPadicRelation_spec w a h_rel j₀ h₀ h_dvd
   refine ⟨c, j₀, hc_one, ?_⟩
   have h_comb (a : Fin d → Ainf) : ∑ m, a m • (x (s m) : L.Ambient) ∈ L.withOrders l o :=
     sum_smul_mem _ a fun m _ ↦ hx (s m)

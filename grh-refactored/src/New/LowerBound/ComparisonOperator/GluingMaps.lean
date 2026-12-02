@@ -1,27 +1,11 @@
 module
 
-public import New.LowerBound.Chain.ChainDeterminant
-public import New.ThetaLift.Chain.RowChainLift
 public import New.ThetaLift.GoodLifts.ChainGoodLifts
-public import New.LowerBound.Chain.ChainNorms
 public import New.AutomorphicForm.GoodFormMultiplicities
-public import New.LowerBound.Multiplicities.RallisHeckeOperator
-public import Lib.Adelic.TraceFormula.CuspidalComparison
-public import Lib.Adelic.TraceFormula.CuspidalType
-public import New.ThetaLift.GoodLifts.LiftHeckePolynomials
 public import New.LowerBound.ComparisonOperator.GluedForms
 public import New.LowerBound.ComparisonOperator.ProductsSpan
 public import New.LowerBound.ComparisonOperator.PeriodsOfFalseLifts
-public import New.ThetaLift.SecondMoment.ParamWOrdering
 public import New.PoincareMap.NearIsometry.SecondMomentNearIsometry
-public import New.YoungDiagram.RegularParameters.WeightsOfRegularParameters
-public import New.PoincareMap.SecondMoment.BadTypes
-public import New.PoincareMap.SecondMoment.Moments
-public import New.PoincareMap.Abstract.HilbertSchmidt
-public import Lib.Shimura.Uniformisation.HolomorphicFamilies
-public import New.PoincareMap.RemainingTerms.Schur.Size.SecondMomentSize
-public import New.PoincareMap.RemainingTerms.SquareExpansion
-public import New.PoincareMap.PoincareSeries.SeriesPeriod
 
 /-!
 # The first factors and the gluing maps

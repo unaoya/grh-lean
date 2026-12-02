@@ -3,7 +3,6 @@ module
 public import Lib.Adelic.AutomorphicForms.OppositeSigns
 public import Lib.SiegelWeil.RallisInner.SharpData
 public import New.LowerBound.Chain.PathData
-public import New.Exchange.RemovingPlanes
 
 /-!
 # Theta lifts as a triangle of arrows: spaces, lifts, descents and the first lift

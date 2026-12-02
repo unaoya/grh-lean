@@ -3,14 +3,11 @@ module
 public import Lib.GaloisRep.LocalGlobal.LabelCompatibility
 public import Lib.GaloisRep.Main.DivisibleSelmerModules
 public import New.GoodTwists.LocalLoss.Basic
-public import New.ThetaLift.Descent.PointForms
 public import New.ThetaLift.Descent.FalseLifts
-public import New.NumberTheory.Fields.PadicPlaces
 public import Lib.LocalGL.Shintani.LabelCharacters
 public import New.ThetaLift.AuxiliaryPair
 public import New.Setting.CyclotomicPlaceOrder
 public import New.AutomorphicForm.ChosenLevelPlaces
-public import New.ThetaLift.DescentPairSplitPlaces
 
 /-!
 # Bad places, ℓ-adic avatars and hypotheses on conjugate self-dual representations
@@ -444,8 +441,9 @@ of a lattice spans all matrices, and it contains a scalar with prescribed cyclot
 inertia element acts by a scalar of large order modulo the maximal ideal. -/
 structure IsMainSummandLike : Prop extends IsConjSelfDualOfLevel D t J ∅ R,
   IsMainSummandWeights D (card n) t J where
-  /-- At every `A` over a place `v ∣ p₀ p₁` prime to `ℓ`, there are an inertia element `γ` and an
-  integer `N` prime to `v` such that `R` is trivial on the `N`-th powers of inertia, and
+  /-- At every `A` over a place `v ∣ p₀ p₁` prime to `ℓ`, put
+  `γ = levelInertiaGenerator D hA` and `N = v.q ^ (card n)! - 1`. Then `N` is prime to `v`,
+  `R` is trivial on the `N`-th powers of inertia, and
   `det (R γ - 1)` and `det (R (γ^c)⁻¹ - 1)` have valuation at most `card n` times that of
   `D.chosenGroupOrder`. If `v` is a chosen place, `γ` is the tame generator `hA.tameGenerator`. -/
   inertia_above_M_spec : ∀ v ∈ placesAboveM D \ placesDividing D.E ℓ,
@@ -486,16 +484,6 @@ theorem IsMainSummandLike.eventually_span_eq_top_and_exists_eq_smul_one
         (cyclotomicChar Ω ℓ g).val = D.levelPrime i ^ card n ∧ u g = α • 1 := by
   filter_upwards [hR.span_eq_top, hR.exists_scalar_cyclotomicChar] with O h_span h_scalar u hu
   exact ⟨h_span u hu, h_scalar u hu⟩
-
-/-- A main summand `R` (`IsMainSummandLike`) is residually absolutely irreducible: for all large
-coefficient rings `O`, every lattice `u` in `R` and every ring map `f` from `O` to a field `k`, the
-only subspaces of `kⁿ` stable under all `f (u g)` are `0` and `kⁿ`. -/
-theorem IsMainSummandLike.eventually_eq_bot_or_eq_top (hR : IsMainSummandLike D t J R) :
-    ∀ᶠ O : CoeffRing ℓ in Filter.atTop, ∀ u : Gal(Ω/D.E) →* Matrix n n O, IsLatticeIn R u →
-      ∀ (k : Type) [Field k] (f : O →+* k) (U : Submodule k (n → k)),
-        (∀ g : Gal(Ω/D.E), ∀ v ∈ U, ((u g).map f).mulVec v ∈ U) → U = ⊥ ∨ U = ⊤ := by
-  filter_upwards [hR.span_eq_top] with O h_span u hu k _ f U h_stable
-  exact eq_bot_or_eq_top_of_span_eq_top f (h_span u hu) U h_stable
 
 /-- Let `R` be a main summand: an `ℓ`-adic representation of the Galois group of `D.E` with
 `R^c ≅ R^∨(1 - t)` on traces and Hodge–Tate jumps `J`, such that, among other conditions, the image
@@ -586,58 +574,11 @@ def scaledTypePoly (i : O.ChosenIndex) : (ResField (O.chosenPlace i))[X] :=
   (c i).scaleRoots
     (charName (faithfulChar (ResField (O.chosenPlace i))) (O.tamePart (O.chosenPlace i))⁻¹).1
 
-open Classical in
-/-- The least allowed exponent for the tame part of a lift. -/
-noncomputable def liftSettingExponent (ϑ : D.Twist) : ℕ :=
-  let exponents := (Finset.Icc 1 D.m).filter fun j : ℕ ↦ O.tamePart = D.chiMLocal ^ (j : ℤ) * ϑ.tamePart
-  if h : exponents.Nonempty then exponents.min' h else 0
-
-/-- An admissible representation of the tame part makes the least exponent admissible. -/
-lemma liftSettingExponent_spec {P : Parameters} {D : Data P} {r n : Type} [Fintype r]
-    [DecidableEq r] [Fintype n] [DecidableEq n] (O : DescentPair D.E r n) {ϑ : D.Twist} {j : ℕ}
-    (hj : j ∈ Set.Icc 1 D.m) (he : O.tamePart = D.chiMLocal ^ (j : ℤ) * ϑ.tamePart) :
-    liftSettingExponent O ϑ ∈ Set.Icc 1 D.m ∧
-      O.tamePart = D.chiMLocal ^ (liftSettingExponent O ϑ : ℤ) * ϑ.tamePart := by
-  classical
-  let exponents := (Finset.Icc 1 D.m).filter fun a : ℕ ↦ O.tamePart = D.chiMLocal ^ (a : ℤ) * ϑ.tamePart
-  have h : exponents.Nonempty := ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr hj, he⟩⟩
-  obtain ⟨h_interval, h_eq⟩ := Finset.mem_filter.mp (exponents.min'_mem h)
-  rw [liftSettingExponent, dite_eq_left h]
-  exact ⟨Finset.mem_Icc.mp h_interval, h_eq⟩
-
-/-- The label index corresponding to an infinite place under the level identification. -/
-noncomputable def liftSettingIndexAt {ϑ : D.Twist} (h : O.toLevelPlaces = D.levelPlaces ϑ)
-    (k : Fin 2) (v : D.Φ) : O.ChosenIndex :=
-  cast (congrArg LevelPlaces.ChosenIndex h.symm)
-    (⟨k, D.chosenEquiv k v⟩ : (D.levelPlaces ϑ).ChosenIndex)
-
 variable (D) in
 /-- The eligible label at the specified level prime. -/
 def IsLiftSettingPrimeLabel (k : Fin 2) (i : O.ChosenIndex) : Prop :=
   ↑(D.levelPrime k) ∈ (O.chosenPlace i).1 ∧
     (card r = D.r ∧ IsPrimitivePolynomial (card r) (c i) ∨ card r = 1 ∧ c i = X - 1)
-
-open Classical in
-/-- Select the eligible label with least cyclotomic place label, if any. -/
-noncomputable def liftSettingPrimeIndex {ϑ : D.Twist} (h : O.toLevelPlaces = D.levelPlaces ϑ)
-    (k : Fin 2) : O.ChosenIndex :=
-  letI := D.cyclotomicPlaceOrder
-  let candidates := Finset.univ.filter fun v : D.Φ ↦
-    IsLiftSettingPrimeLabel D O c k (liftSettingIndexAt O h k v)
-  liftSettingIndexAt O h k (if hc : candidates.Nonempty then candidates.min' hc else 1)
-
-omit [DecidableEq n] in
-/-- The least eligible label is eligible whenever one candidate is supplied. -/
-lemma liftSettingPrimeIndex_spec {ϑ : D.Twist} (h : O.toLevelPlaces = D.levelPlaces ϑ)
-    (k : Fin 2) {v : D.Φ} (hv : IsLiftSettingPrimeLabel D O c k (liftSettingIndexAt O h k v)) :
-    IsLiftSettingPrimeLabel D O c k (liftSettingPrimeIndex O c h k) := by
-  classical
-  let _ := D.cyclotomicPlaceOrder
-  let candidates := Finset.univ.filter fun v : D.Φ ↦
-    IsLiftSettingPrimeLabel D O c k (liftSettingIndexAt O h k v)
-  have hc : candidates.Nonempty := ⟨v, Finset.mem_filter.mpr ⟨Finset.mem_univ v, hv⟩⟩
-  simpa [liftSettingPrimeIndex, candidates, hc] using
-    (Finset.mem_filter.mp (candidates.min'_mem hc)).2
 
 /-- The descent pair `O` with the labels `c` is a lift setting for the twist `ϑ`. Conditions on the
 pair: its places are `D.levelPlaces ϑ`. Its character `O.tamePart` is `D.chiMLocal ^ j * ϑ.tamePart`
@@ -649,9 +590,8 @@ type polynomial (`New.Selmer.scaledTypePoly`) does not have `1` as a root. Over 
 structure IsLiftSetting (ϑ : D.Twist) where
   /-- The places of `O` are those of `D.levelPlaces ϑ`. -/
   toLevelPlaces_eq : O.toLevelPlaces = D.levelPlaces ϑ
-  /-- The least admissible index gives the expression for the tame part. -/
-  tameExponent_spec : liftSettingExponent O ϑ ∈ Icc 1 D.m ∧
-    O.tamePart = D.chiMLocal ^ (liftSettingExponent O ϑ : ℤ) * ϑ.tamePart
+  /-- The tame part is `D.chiMLocal ^ j * ϑ.tamePart` for some `1 ≤ j ≤ D.m`. -/
+  tameExponent_spec : ∃ j ∈ Icc 1 D.m, O.tamePart = D.chiMLocal ^ (j : ℤ) * ϑ.tamePart
   /-- The rank `card r` and the number `O.rankDiff` are odd. -/
   odd : Odd (card r) ∧ Odd O.rankDiff
   /-- `card r ≤ D.r` and `O.rankDiff ≤ D.t`. -/
@@ -660,8 +600,7 @@ structure IsLiftSetting (ϑ : D.Twist) where
   isLabel (i : O.ChosenIndex) : IsLabel (card r) (c i)
   /-- Over each prime `D.levelPrime k` there is a place `O.chosenPlace i` where either
   `card r = D.r` and `c i` is primitive, or `card r = 1` and `c i = X - 1`. -/
-  primeIndex_spec (k : Fin 2) :
-    IsLiftSettingPrimeLabel D O c k (liftSettingPrimeIndex O c toLevelPlaces_eq k)
+  primeIndex_spec (k : Fin 2) : ∃ i : O.ChosenIndex, IsLiftSettingPrimeLabel D O c k i
   /-- The scaled type polynomial `New.Selmer.scaledTypePoly O c i` does not have `1` as a root. -/
   not_isRoot_scaledTypePoly (i : O.ChosenIndex) : ¬(scaledTypePoly O c i).IsRoot 1
 

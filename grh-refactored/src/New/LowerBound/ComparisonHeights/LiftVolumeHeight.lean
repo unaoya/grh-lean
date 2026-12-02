@@ -1,6 +1,7 @@
 module
 
 public import New.ThetaLift.DescentPairSplitPlaces
+public import New.LowerBound.Chain.ChainDeterminant
 public import New.LowerBound.ComparisonOperator.GluingMaps
 public import New.LowerBound.HeckeValues.HeckeRatioHeightBounds
 
@@ -781,16 +782,21 @@ private lemma heightLe_det_liftCompression_div {j : D.LiftIndex}
       hU.norm_padic_det_liftCompression_le ((θ ι).powTwist j) ι (h_coprime ι) (h_local ι)
   · grw [← mul_sum, ← mul_sum, h_sum T hT]
 
+/-- The logarithmic errors from the comparison determinant and the Hecke-value ratios
+for one lift, per dimension. -/
+noncomputable def liftDeterminantRatioLogError (D : Data P) : ℝ :=
+  (3 * (D.f * D.m * D.b * D.logB ^ 2) + D.r * D.denominatorBudget) +
+    (10 * D.m * D.x₁ + D.k * D.mainPairInverseRatioLogError)
+
 /-- The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio
-`Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`.
+`Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d (liftDeterminantRatioLogError - k directionAmount)`.
 Here `d = D.targetDim` is the dimension of the good forms, `k = D.k = D.r + 1 - D.m`,
-`log b = D.logB` is a parameter, `denominatorBudget = D.denominatorBudget` is the budget for
-denominators and `directionAmount = D.directionAmount` is the sum over the infinite places `σ`, of
+and `directionAmount = D.directionAmount` is the sum over the infinite places `σ`, of
 weight `κ = D.weight σ`, of `D.jetSize κ = log κ! + κ log (M / Ω)`, the size of a derivative of
 order `κ`, less the prime sum `D.primeSum κ σ` that measures its divisibility. -/
 lemma heightLe_liftDeterminant_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegularFamily θ)
     (j : D.LiftIndex) :
-    HeightLe (D.targetDim * (D.k * (D.logB * D.denominatorBudget - D.directionAmount)))
+    HeightLe (D.targetDim * (D.liftDeterminantRatioLogError - D.k * D.directionAmount))
       fun ι : PrimePadicIso ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j := by
   -- The ratio is `det (pr U_ξ) / det (pr U_1)` times the `d`-th power of the inverse ratio of
   -- Hecke values.
@@ -811,12 +817,9 @@ lemma heightLe_liftDeterminant_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ 
     heightLe_det_liftCompression_div (θ := θ) hU hθ.coprime (hΔ_ne 1)
       (fun ι ↦ (hβ_denom ι).clearsProjection) hβ_sum
   refine (h_height.mul ((heightLe_inv_heckeValueProd_div hθ j).pow d)).mono ?_ fun ι ↦ ?_
-  · have h_bound : 3 * A + D.r * D.denominatorBudget +
-      (10 * D.m * D.x₁ + D.k * (6 * D.denominatorBudget - D.directionAmount)) ≤
-        D.k * (D.logB * D.denominatorBudget - D.directionAmount) := by
-      simpa [A, mul_sub, add_sub] using D.le_of_hasLogBound
-    rw [← mul_add, ← mul_add]
-    gcongr
+  · dsimp only [liftDeterminantRatioLogError, A]
+    ring_nf
+    exact le_rfl
   · set ρ : ℂ := heckeValueProd j ((θ ι).powTwist j) / heckeValueProd j 1
     have h_twist : D.liftDeterminant (θ ι) j * Δ ((θ ι).powTwist j) = C * ρ ^ d :=
       h_cancel ((θ ι).powTwist j)

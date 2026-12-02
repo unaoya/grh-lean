@@ -351,12 +351,19 @@ namespace New.Data
 
 variable {P : Parameters} (D : Data P) (j : ℕ) {w : FinPlace D.E}
 
+/-- Explicit bound for the number of boxes in the tall columns at the last space. -/
+def tallColumnBoxBound : ℕ := ∑ _ : D.Φ, D.n D.m * (D.n D.m * D.gap)
+
+/-- The branching norm exponent `6 l log l`, where `l` bounds the number of tall-column boxes. -/
+noncomputable def branchingLogNormSqBound : ℝ :=
+  6 * (D.tallColumnBoxBound : ℝ) * Real.log D.tallColumnBoxBound
+
 /-- The properties of a branching map from the Weyl module of the weight `μ(X_m)` to that of
 `μ(Y_m)`. The weights have the column numbers `D.columnCount` and `D.columnsY`, and both have the
 determinant exponents `D.lastEntry D.m`. -/
 structure IsBranchingMap
-    (br : Matrix (WeylIndex (D.Y D.m) D.columnsY) (WeylIndex (D.X D.m) D.columnCount) ℤ) :
-      Prop where
+    (br : Matrix (WeylIndex (D.Y D.m) D.columnsY) (WeylIndex (D.X D.m) D.columnCount) ℤ)
+    (bound : ℝ) : Prop where
   /-- Over every field of characteristic zero, `br` takes the action of `y = diag (g, z)` to
   `∏ τ, z τ ^ n_τ` times the action of `g`, where `n_τ = D.branchExponent τ` is the sum of the
   entries of `μ(X_m)` at `τ` less that of `μ(Y_m)`. -/
@@ -367,37 +374,24 @@ structure IsBranchingMap
     br.map ((↑) : ℤ → R) * weylRep D.columnCount (D.lastEntry D.m) y =
       (∏ τ : D.Φ, z τ ^ D.branchExponent τ) •
         (weylRep D.columnsY (D.lastEntry D.m) g * br.map ((↑) : ℤ → R))
-  /-- The square of the operator norm of `br` is at most `exp (x ^ 70)`, with `x = D.x` the length
-  of the prime sum. -/
+  /-- The square of the operator norm of `br` is at most `bound`. -/
   weylNormSq_le (ξ : WeylIndex (D.X D.m) D.columnCount → ℂ) :
-    weylNormSq (br.map (↑) *ᵥ ξ) ≤ Real.exp (D.x ^ 70) * weylNormSq ξ
+    weylNormSq (br.map (↑) *ᵥ ξ) ≤ bound * weylNormSq ξ
   /-- Every complex matrix that is equivariant for the elements `diag (g, 1)`, `g` unitary, is a
   multiple of `br`. -/
   spans : SpansBranchingMaps (fun _ ↦ D.lastIndexEquiv.sumCongr (.refl Unit)) (D.lastEntry D.m)
     (D.lastEntry D.m) (br.map (↑))
 
-/-- Explicit bound for the number of boxes in the tall columns at the last space. -/
-def tallColumnBoxBound : ℕ := ∑ _ : D.Φ, D.n D.m * (D.n D.m * D.gap)
-
-/-- The weight on `Y_m` has `D.columnsY τ u` columns of height `u` at the infinite place `τ`. There
-is a number `l` that bounds the boxes in the columns of height at least `k` and less than
-`n_m - 1`, summed over `τ`, and satisfies `((l ^ l) ^ 3) ^ 2 ≤ exp (x ^ 70)`, with `x = D.x` the
-length of the prime sum. -/
+/-- The number of boxes in columns of height at least `k` and below the full height is
+at most `tallColumnBoxBound`, summed over the infinite places. -/
 lemma tallColumnBoxBound_spec :
-    let l := D.tallColumnBoxBound
-    (∑ τ : D.Φ, ∑ u ∈ Ico D.k (card (D.Y D.m)), u * D.columnsY τ u ≤ l) ∧
-      (((l : ℝ) ^ l) ^ 3) ^ 2 ≤ Real.exp (D.x ^ 70) := by
-  -- Take `l = f n_m² Δ`, with `Δ = D.gap`.
-  dsimp only [tallColumnBoxBound]
-  refine ⟨sum_le_sum fun τ _ ↦ ?_, ?_⟩
-  · -- at most `n_m` heights, each below `n_m`, and at most `Δ` columns of each height
-    rw [card_Y_m]
-    refine (sum_le_card_nsmul _ _ (D.n D.m * D.gap) fun u hu ↦ ?_).trans ?_
-    · exact Nat.mul_le_mul (by grind) (D.columnsY_le τ (mem_Ico.1 hu).1)
-    · exact Nat.mul_le_mul_right _ (by grind [Nat.card_Ico])
-  · refine Real.le_exp_of_log_le ?_
-    push_cast [sum_const, card_univ, smul_eq_mul, Real.log_pow]
-    exact D.le_of_hasLogBound
+    ∑ τ : D.Φ, ∑ u ∈ Ico D.k (card (D.Y D.m)), u * D.columnsY τ u ≤
+      D.tallColumnBoxBound := by
+  refine sum_le_sum fun τ _ ↦ ?_
+  rw [card_Y_m]
+  refine (sum_le_card_nsmul _ _ (D.n D.m * D.gap) fun u hu ↦ ?_).trans ?_
+  · exact Nat.mul_le_mul (by grind) (D.columnsY_le τ (mem_Ico.1 hu).1)
+  · exact Nat.mul_le_mul_right _ (by grind [Nat.card_Ico])
 
 /-- The columns that lose a box and the columns that keep their height partition the source
 diagram. -/
@@ -412,7 +406,8 @@ def branching : Matrix (WeylIndex (D.Y D.m) D.columnsY) (WeylIndex (D.X D.m) D.c
 
 /-- The branching map is equivariant for block matrices, satisfies the norm bound, and spans
 the unitary intertwiners. -/
-lemma isBranchingMap_branching : D.IsBranchingMap D.branching := by
+lemma isBranchingMap_branching :
+    D.IsBranchingMap D.branching (Real.exp D.branchingLogNormSqBound) := by
   -- The weights interlace: the columns counted by `keptColumns` keep their height, the others lose
   -- a box. As `keptColumns` vanishes below height `k`, the norm bound omits the heights below `k`.
   have h_last (τ : D.Φ) :
@@ -424,13 +419,14 @@ lemma isBranchingMap_branching : D.IsBranchingMap D.branching := by
     (fun _ : D.Φ ↦ D.lastIndexEquiv.sumCongr (.refl Unit)) D.columnsY D.k (D.lastEntry D.m)
     (D.lastEntry D.m) D.branchingColumnSplit h_interlace
     (fun _ _ ↦ D.keptColumns_eq_zero_of_lt_k) h_last
-  change D.IsBranchingMap (branchingMatrix (fun _ : D.Φ ↦ D.lastIndexEquiv.sumCongr (.refl Unit))
-    D.columnsY D.k D.branchingColumnSplit)
   refine ⟨fun R _ _ g z y hy ↦ ?_, fun ξ ↦ ?_, h_span⟩
-  · rw [h_equivariant R g z y hy]
+  · rw [branching, h_equivariant R g z y hy]
     simp only [diagramWeight_apply, rankAt, card_X, branchExponent_eq_sum_columns, Pi.sub_apply]
-  · obtain ⟨h_boxes, h_exp⟩ := D.tallColumnBoxBound_spec
-    exact (h_norm D.tallColumnBoxBound h_boxes ξ).trans (mul_le_mul_of_nonneg_right h_exp (weylNormSq_nonneg ξ))
+  · refine (h_norm D.tallColumnBoxBound D.tallColumnBoxBound_spec ξ).trans
+      (mul_le_mul_of_nonneg_right ?_ (weylNormSq_nonneg ξ))
+    apply Real.le_exp_of_log_le
+    simp only [branchingLogNormSqBound, Real.log_pow, Nat.cast_ofNat]
+    exact le_of_eq (by ring)
 
 /-- The homomorphism g ↦ diag(g, 1) from the finite adelic unitary group on Y_m to that on X_m,
 relabelling along `New.Data.lastIndexEquiv`. -/
@@ -658,15 +654,25 @@ noncomputable def compositeLift (ϑ : D.TameChar) (Ψ : D.Translations →₀ �
 
 /-- A weak chain datum: the coefficients `Ψ` of a jointly invariant sum of translates of the
 integral vacuum. The conditions are those of a chain datum, but there is no gluing, the translations
-need not vanish anywhere and may have denominators above `N`, and the size is at most
-`exp (D.x ^ 60)` if `ϑ.Q` is empty. For a chain datum, both `φ♭` and the expansion of `Glue φ♭` have
-this form. -/
-structure IsWeakChainDatum (Ψ : D.Translations →₀ ℂ) : Prop extends
+need not vanish anywhere and may have denominators above `N`, and the coefficient norm is at most
+`bound` if `ϑ.Q` is empty. The default `exp (D.x ^ 60)` bounds both the original coefficients and
+their expansion after gluing. -/
+structure IsWeakChainDatum (Ψ : D.Translations →₀ ℂ)
+    (bound : ℝ := Real.exp (D.x ^ 60)) : Prop extends
     IsAdmissibleCoeffs (D.admissibleTranslations (ϑ.normQ * D.N)) ϑ.normQ 1 (ϑ.Q = ∅)
-      (Real.exp (D.x ^ 60)) Ψ where
+      bound Ψ where
   /-- The tensor `∑ x, Ψ x • ⊗ⱼ translateDatum x j` is jointly invariant. -/
   isJointlyInvariant : IsJointlyInvariant (D.liftKernel ϑ) D.m Ψ.support
     (fun x : D.Translations ↦ Ψ x • .id) D.translateDatum
+
+variable {ϑ} in
+/-- A weak datum remains admissible if its coefficient bound is increased. -/
+lemma IsWeakChainDatum.mono_bound {Ψ : D.Translations →₀ ℂ} {B C : ℝ}
+    (hΨ : IsWeakChainDatum ϑ Ψ B) (h : B ≤ C) : IsWeakChainDatum ϑ Ψ C where
+  support_subset := hΨ.support_subset
+  integral := hΨ.integral
+  sum_norm_le hQ σ := (hΨ.sum_norm_le hQ σ).trans h
+  isJointlyInvariant := hΨ.isJointlyInvariant
 
 end GoodDatumDefs
 

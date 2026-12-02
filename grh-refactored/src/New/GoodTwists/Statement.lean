@@ -115,8 +115,20 @@ lemma regularDenominatorBound_eq_add (ℓ : ℕ) :
 has small ratios (`HasSmallRatios`) and, for `1 ≤ j ≤ m`, the `j`-th powers `(θ ι).powTwist j`
 have denominators within the budget `denominatorBudget` (`IsDenominatorBound`). -/
 structure IsRegularFamily (θ : PrimePadicIso → D.MFoldTwist) : Prop extends D.HasSmallRatios θ where
-  /-- The explicit local bounds control the denominators for every lift index. -/
-  denominatorBound_spec (j : D.LiftIndex) : D.IsDenominatorBound θ j D.regularDenominatorBound
+  /-- Over each finite set of primes `T`, `∑ ℓ ∈ T, D.regularDenominatorBound ℓ ≤ D.denominatorBudget`. -/
+  sum_regularDenominatorBound_le (T : Finset ℕ) (hT : ∀ ℓ ∈ T, ℓ.Prime) :
+    ∑ ℓ ∈ T, D.regularDenominatorBound ℓ ≤ D.denominatorBudget
+  /-- At `ι` the denominators of `(θ ι).powTwist j` satisfy `HasDenominatorsLe`
+  with the logarithmic bound `D.regularDenominatorBound ι.1`. -/
+  hasDenominatorsLe (j : D.LiftIndex) (ι : PrimePadicIso) :
+    D.HasDenominatorsLe ι.2 ((θ ι).powTwist j) j (D.regularDenominatorBound ι.1)
+
+variable {D} in
+/-- The local bounds for the `j`-th powers satisfy `D.IsDenominatorBound θ j D.regularDenominatorBound`. -/
+lemma IsRegularFamily.denominatorBound_spec {θ : PrimePadicIso → D.MFoldTwist}
+    (self : D.IsRegularFamily θ) (j : D.LiftIndex) :
+    D.IsDenominatorBound θ j D.regularDenominatorBound :=
+  ⟨self.sum_regularDenominatorBound_le, self.hasDenominatorsLe j⟩
 
 end FitTwists
 

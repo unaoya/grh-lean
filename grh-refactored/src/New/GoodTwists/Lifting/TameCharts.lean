@@ -603,11 +603,11 @@ lemma ramificationRoot_integral {p e : ℕ} [ThePrime p] (he : e ≠ 0) {ϖ : Pa
     (hϖ : ϖ ^ e = p) : ‖ϖ‖ ≤ 1 := by
   simpa [← pow_le_one_iff_of_nonneg (norm_nonneg ϖ) he, ← norm_pow, hϖ] using norm_p_lt_one.le
 
-/-- The integral element from `exists_coe_eq_of_pow_eq_p`, with specified underlying root. -/
+/-- The root `ϖ` of `ϖ ^ e = p`, viewed as an element of the ring of integers. -/
 noncomputable def integralRamificationRoot {p e : ℕ} [ThePrime p] (he : e ≠ 0) {ϖ : PadicAlgCl p}
     (hϖ : ϖ ^ e = p) : OC := ⟨ϖ, by simpa using ramificationRoot_integral he hϖ⟩
 
-/-- The two equations of `exists_coe_eq_of_pow_eq_p` for the integral root. -/
+/-- The integral root has value `ϖ` and its `e`-th power equals `p`. -/
 lemma integralRamificationRoot_spec {p e : ℕ} [ThePrime p] (he : e ≠ 0) {ϖ : PadicAlgCl p}
     (hϖ : ϖ ^ e = p) :
     (integralRamificationRoot he hϖ).val = ϖ ∧ integralRamificationRoot he hϖ ^ e = p :=

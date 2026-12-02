@@ -13,8 +13,9 @@ public import New.AutomorphicForm.ExponentialSupremum
 # Archimedean size of the chain on the upper column
 
 The row lengths of each lift diagram bound the conjugate norms of its jet map.
-Summing over the classes and translations bounds the squared norm of the chain from
-`X_0` to `X_m` by `exp (B + D.chainSize + D.errorUnit)` at every point of `X_m`.
+Summing over the classes and translations bounds the squared norm at each point of `X_m`.
+The exponent keeps the logarithm of the class count, the coefficient bound, and the
+sum of the individual kernel exponents.
 -/
 
 @[expose] public section
@@ -49,85 +50,84 @@ lemma translateDatum_mem_conjGrowth {P : Parameters} (D : Data P) (σ : ℂ ≃+
     Fintype.card_prod (P.Φ D.towerExp), Fintype.card_prod, card_X, card_X]
   simp [jetMapConjugateExponent, rowSizeSum, jetSize, add_assoc, sum_add_distrib]
 
-/-- **One kernel.** Let `j < m`, let `X_j` be the definite hermitian space over `E = D.E` with basis
-`D.X j`, and let `Gf` denote the finite adelic points of its unitary group. The theta kernel
-`D.liftKernel TameChar.one j` of the lift from `X_j` to `X_{j+1}`, for the trivial twisting
-character, acts through the Weil representation `ω` on Schwartz functions. Apply `ω (g, g')` to the
-translate `D.translateDatum t j` by `t` of the normalised vacuum function; `jetMap` turns the result
-into a linear map between the Weyl modules with column numbers `D.columnCount`, whose coordinates
-are indexed by `WeylIndex`. For `σ ∈ Aut ℂ`, this map multiplies the norm √`weylNormSq` of
-`σ`-conjugates by at most `exp (x ^ 50 + rowSizeSum j / 2)`. Here `x = D.x` is the scale and
-`rowSizeSum j` is the sum of `D.jetSize` over the row lengths of the weight. -/
-lemma sqrt_weylNormSq_jetMap_le {P : Parameters} (D : Data P) (σ : ℂ ≃+* ℂ) (t : D.Translations)
-    {j : ℕ} (hj : j < D.m) (g : Gf D.E (D.X j)) (g' : Gf D.E (D.X (j + 1)))
-    (ξ : WeylIndex (D.X j) D.columnCount → ℂ) :
-    √(weylNormSq (σ ∘ (D.liftKernel TameChar.one j).jetMap
-        ((D.liftKernel TameChar.one j).ω (g, g') (D.translateDatum t j)) ξ)) ≤
-      exp (D.x ^ 50 + D.rowSizeSum j / 2) * √(weylNormSq (σ ∘ ξ)) := by
-  have h_other : D.jetMapConjugateExponent j ≤ D.x ^ 50 + D.rowSizeSum j / 2 := by
-    have h_upper : D.HasLogUpper (j : ℕ) (D.logX / 2 + 2) := D.hasLogUpper_of_le hj.le
-    simp only [jetMapConjugateExponent, vacuumConjugateExponent, add_div, ← add_assoc,
-      add_le_add_iff_right]
-    grw [D.diagramWeight_le_rowMainLength_add_rowSlack hj, D.rowMainLength_add_rowSlack_le]
-    simp only [n, sum_const, card_univ, card_range, nsmul_eq_mul]
-    push_cast
-    exact D.le_of_hasLogBound
-  exact (D.translateDatum_mem_conjGrowth σ t j g g' ξ).trans (by grw [h_other])
+/-- The logarithm of the number of adelic class tuples in the expansion of the chain. -/
+noncomputable def chainLogClassCount {P : Parameters} (D : Data P) : ℝ :=
+  log (Fintype.card (∀ j : Fin D.m, StdClasses (D.levelX j)))
 
-/-- For a weak chain datum `Ψ` for the trivial twist, if the `σ`-conjugate of the source form
-has squared norm at most `exp B` at every point of `X_0`, the conjugate of its `Ψ`-combination of
-chains has squared norm at most `exp (B + ∑ j < m, rowSizeSum j + 2 (m x^30 + x^60 + m x^50))`
-at every finite adelic point of `X_m`. -/
+/-- The squared-norm exponent from the class count, coefficient bound `exp C`, and the part of
+each jet exponent beyond its row term. -/
+noncomputable def chainCombinationLogError {P : Parameters} (D : Data P) (C : ℝ) : ℝ :=
+  2 * (D.chainLogClassCount + C +
+    ∑ j ∈ range D.m, (D.jetMapConjugateExponent j - D.rowSizeSum j / 2))
+
+/-- At each finite adelic point, the squared norm of the chain with coefficient norm sum
+at most `exp C` grows from `exp B` by the row sum and `chainCombinationLogError C`. -/
 lemma weylNormSq_chainCombination_le {P : Parameters} {D : Data P} {Ψ : D.Translations →₀ ℂ}
-    (hΨ : D.IsWeakChainDatum .one Ψ) {σ : ℂ ≃+* ℂ} {φ : D.SourceForm} {B : ℝ}
+    {B C : ℝ} (hΨ : D.IsWeakChainDatum .one Ψ (exp C)) {σ : ℂ ≃+* ℂ} {φ : D.SourceForm}
     (hB : ∀ g : Gf D.E (D.X 0), weylNormSq (σ ∘ (φ : D.FormX 0).val g) ≤ exp B)
     (g : Gf D.E (D.X D.m)) :
     weylNormSq (σ ∘
         (chainCombination (TameChar.one : D.TameChar) Ψ D.translateDatum D.m φ).val g) ≤
-      exp (B + (∑ j ∈ range D.m, D.rowSizeSum j) +
-        2 * (D.m * D.x ^ 30 + D.x ^ 60 + D.m * D.x ^ 50)) := by
-  let size (j : ℕ) (ξ : WeylIndex (D.X j) D.columnCount → ℂ) : ℝ := √(weylNormSq (σ ∘ ξ))
-  let R : ℝ := (∏ j ∈ range D.m, exp (D.x ^ 50 + D.rowSizeSum j / 2)) * √(exp B)
-  let ψ : D.FormX D.m := chainCombination (TameChar.one : D.TameChar) Ψ D.translateDatum D.m φ
-  have h_coeff : ∑ t ∈ Ψ.support, ‖σ (Ψ t)‖ ≤ exp (D.x ^ 60) := hΨ.sum_norm_le rfl σ
-  have h_count : (Fintype.card (∀ j : Fin D.m, StdClasses (D.levelX j)) : ℝ) ≤
-      exp (D.x ^ 30) ^ D.m := by
-    have h_classes (j : Fin D.m) :
-        (Fintype.card (StdClasses (D.levelX j)) : ℝ) ≤ exp (D.x ^ 30) := by
-      rw [← Nat.card_eq_fintype_card]
-      exact D.card_stdClasses_le_exp (principalLevel_le_levelX ..)
-        (by grw [card_X, D.n_mono j.isLt.le])
-    grw [Fintype.card_pi, Nat.cast_prod, h_classes, prod_const, card_univ, Fintype.card_fin]
-  have h_steps (t : D.Translations) (j : ℕ) (hj : j < D.m) :
-      D.translateDatum t j ∈ (D.liftKernel TameChar.one j).conjGrowth σ
-        (exp (D.x ^ 50 + D.rowSizeSum j / 2)) :=
-    D.sqrt_weylNormSq_jetMap_le σ t hj
-  have h_chain : size D.m (ψ.val g) ≤ exp (D.x ^ 30) ^ D.m * (exp (D.x ^ 60) * R) :=
-    (sqrt_weylNormSq_chainCombination_le hΨ.isJointlyInvariant
-      (fun j ↦ exp_nonneg (D.x ^ 50 + D.rowSizeSum j / 2)) (fun t _ j hj ↦ h_steps t j hj)
-      (fun g ↦ sqrt_le_sqrt (hB g)) g).trans (by grw [h_count, h_coeff])
-  calc weylNormSq (σ ∘ ψ.val g)
-    _ = size D.m (ψ.val g) ^ 2 := (sq_sqrt (weylNormSq_nonneg _)).symm
-    _ ≤ (exp (D.x ^ 30) ^ D.m * (exp (D.x ^ 60) * R)) ^ 2 :=
+      exp (B + (∑ j ∈ range D.m, D.rowSizeSum j) + D.chainCombinationLogError C) := by
+  let ψ := chainCombination (TameChar.one : D.TameChar) Ψ D.translateDatum D.m φ
+  have h_class : exp D.chainLogClassCount =
+      Fintype.card (∀ j : Fin D.m, StdClasses (D.levelX j)) :=
+    exp_log (Nat.cast_pos.mpr Fintype.card_pos)
+  have h_chain : √(weylNormSq (σ ∘ ψ.val g)) ≤
+      exp D.chainLogClassCount * (exp C * ((∏ j ∈ range D.m, exp (D.jetMapConjugateExponent j)) *
+        √(exp B))) := by
+    refine (sqrt_weylNormSq_chainCombination_le hΨ.isJointlyInvariant
+      (fun j ↦ exp_nonneg (D.jetMapConjugateExponent j))
+      (fun t _ j _ ↦ D.translateDatum_mem_conjGrowth σ t j)
+      (fun g ↦ sqrt_le_sqrt (hB g)) g).trans ?_
+    rw [h_class]
+    gcongr
+    exact hΨ.sum_norm_le rfl σ
+  calc
+    _ = √(weylNormSq (σ ∘ ψ.val g)) ^ 2 := (sq_sqrt (weylNormSq_nonneg _)).symm
+    _ ≤ (exp D.chainLogClassCount * (exp C *
+        ((∏ j ∈ range D.m, exp (D.jetMapConjugateExponent j)) * √(exp B)))) ^ 2 :=
       pow_le_pow_left₀ (sqrt_nonneg _) h_chain _
-    _ = exp (B + (∑ j ∈ range D.m, D.rowSizeSum j) +
-        2 * (D.m * D.x ^ 30 + D.x ^ 60 + D.m * D.x ^ 50)) := by
-      simp only [R, ← exp_nat_mul, ← exp_sum, sum_add_distrib, ← sum_div, ← exp_half, ← exp_add,
-        sum_const, card_range, nsmul_eq_mul]
+    _ = _ := by
+      simp only [← exp_sum, ← exp_half, ← exp_add, ← exp_nat_mul]
       congr 1
+      rw [chainCombinationLogError, sum_sub_distrib, ← sum_div]
       ring
 
-/-- The supremum bound for a weak chain datum, with the row and kernel costs kept explicit. -/
-lemma iSup_weylNormSq_chainCombination_le {P : Parameters} {D : Data P} {Ψ : D.Translations →₀ ℂ}
-    (hΨ : D.IsWeakChainDatum .one Ψ) (σ : ℂ ≃+* ℂ) (φ : D.SourceForm) :
-    (⨆ g : Gf D.E (D.X D.m), ENNReal.ofReal (weylNormSq (σ ∘
-      (chainCombination (TameChar.one : D.TameChar) Ψ D.translateDatum D.m φ).val g))) ≤
-    ENNReal.ofReal (exp ((∑ j ∈ range D.m, D.rowSizeSum j) +
-      2 * (D.m * D.x ^ 30 + D.x ^ 60 + D.m * D.x ^ 50))) *
-      (⨆ g : Gf D.E (D.X 0), ENNReal.ofReal (weylNormSq (σ ∘ (φ : D.FormX 0).val g))) := by
-  apply (forall_le_exp_add_iff_iSup_ofReal_le _ _ _).mp
-  intro B hB g
-  simpa only [← add_assoc] using weylNormSq_chainCombination_le hΨ hB g
+/-- The non-row part of one kernel's logarithmic growth is at most `x ^ 50`. -/
+private lemma jetMapConjugateExponent_sub_rowSize_le {P : Parameters} (D : Data P)
+    {j : ℕ} (hj : j < D.m) :
+    D.jetMapConjugateExponent j - D.rowSizeSum j / 2 ≤ D.x ^ 50 := by
+  rw [sub_le_iff_le_add]
+  have h_upper : D.HasLogUpper (j : ℕ) (D.logX / 2 + 2) := D.hasLogUpper_of_le hj.le
+  simp only [jetMapConjugateExponent, vacuumConjugateExponent, add_div, ← add_assoc,
+    add_le_add_iff_right]
+  grw [D.diagramWeight_le_rowMainLength_add_rowSlack hj, D.rowMainLength_add_rowSlack_le]
+  simp only [n, sum_const, card_univ, card_range, nsmul_eq_mul]
+  push_cast
+  exact D.le_of_hasLogBound
+
+/-- For the numerical comparison in the main inequality, the class, coefficient and kernel
+terms fit in `2 * (m * x ^ 30 + x ^ 60 + m * x ^ 50)`. -/
+lemma chainCombinationLogError_le {P : Parameters} (D : Data P) {C : ℝ} (hC : C ≤ D.x ^ 60) :
+    D.chainCombinationLogError C ≤ 2 * (D.m * D.x ^ 30 + D.x ^ 60 + D.m * D.x ^ 50) := by
+  have h_card_pos : (0 : ℝ) < Fintype.card (∀ j : Fin D.m, StdClasses (D.levelX j)) :=
+    Nat.cast_pos.mpr Fintype.card_pos
+  have h_classes (j : Fin D.m) :
+      (Fintype.card (StdClasses (D.levelX j)) : ℝ) ≤ exp (D.x ^ 30) := by
+    rw [← Nat.card_eq_fintype_card]
+    exact D.card_stdClasses_le_exp (principalLevel_le_levelX ..)
+      (by grw [card_X, D.n_mono j.isLt.le])
+  have h_class : D.chainLogClassCount ≤ D.m * D.x ^ 30 := by
+    apply (log_le_iff_le_exp h_card_pos).2
+    rw [exp_nat_mul]
+    grw [Fintype.card_pi, Nat.cast_prod, h_classes, prod_const, card_univ, Fintype.card_fin]
+  have h_jet : ∑ j ∈ range D.m, (D.jetMapConjugateExponent j - D.rowSizeSum j / 2) ≤
+      D.m * D.x ^ 50 :=
+    (sum_le_sum fun _ hj ↦ D.jetMapConjugateExponent_sub_rowSize_le (mem_range.1 hj)).trans_eq
+      (by simp [nsmul_eq_mul])
+  unfold chainCombinationLogError
+  linarith
 
 /-- The row slack fits in half of the numerical budget for the upper chain. -/
 lemma rowSizeSlack_le_errorUnit_div_two {P : Parameters} (D : Data P) :
@@ -140,35 +140,6 @@ lemma rowSizeSlack_le_errorUnit_div_two {P : Parameters} (D : Data P) :
   unfold rowSizeSlack
   grw [h_box]
   exact D.le_of_hasLogBound
-
-/-- The chain from `X_0` to `X_m` sends a source form with conjugate squared norm bounded by
-`exp B` to one with conjugate squared norm bounded by `exp (B + D.chainSize + D.errorUnit)` at
-every finite adelic point. -/
-lemma weylNormSq_chainCombination_le_chainSize {P : Parameters} {D : Data P} {Ψ : D.Translations →₀ ℂ}
-    (hΨ : D.IsWeakChainDatum .one Ψ) {σ : ℂ ≃+* ℂ} {φ : D.SourceForm} {B : ℝ}
-    (hB : ∀ g : Gf D.E (D.X 0), weylNormSq (σ ∘ (φ : D.FormX 0).val g) ≤ exp B)
-    (g : Gf D.E (D.X D.m)) :
-    weylNormSq (σ ∘
-        (chainCombination (TameChar.one : D.TameChar) Ψ D.translateDatum D.m φ).val g) ≤
-      exp (B + D.chainSize + D.errorUnit) := by
-  refine (weylNormSq_chainCombination_le hΨ hB g).trans (exp_le_exp.2 ?_)
-  have hx (k : ℕ) : D.x ^ k = exp (k * D.logX) := (exp_nat_mul _ _).symm
-  have h_overhead : 2 * (D.m * D.x ^ 30 + D.x ^ 60 + D.m * D.x ^ 50) ≤
-      D.errorUnit / 2 := by
-    simp only [hx]
-    exact D.le_of_hasLogBound
-  linarith [D.sum_rowSizeSum_le, D.rowSizeSlack_le_errorUnit_div_two]
-/-- The supremum bound for the chain in terms of its size and one error unit. -/
-lemma iSup_weylNormSq_chainCombination_le_chainSize {P : Parameters} {D : Data P}
-    {Ψ : D.Translations →₀ ℂ} (hΨ : D.IsWeakChainDatum .one Ψ) (σ : ℂ ≃+* ℂ) (φ : D.SourceForm) :
-    (⨆ g : Gf D.E (D.X D.m), ENNReal.ofReal (weylNormSq (σ ∘
-      (chainCombination (TameChar.one : D.TameChar) Ψ D.translateDatum D.m φ).val g))) ≤
-    ENNReal.ofReal (exp (D.chainSize + D.errorUnit)) *
-      (⨆ g : Gf D.E (D.X 0), ENNReal.ofReal (weylNormSq (σ ∘ (φ : D.FormX 0).val g))) := by
-  apply (forall_le_exp_add_iff_iSup_ofReal_le _ _ _).mp
-  intro B hB g
-  simpa only [← add_assoc] using weylNormSq_chainCombination_le_chainSize hΨ hB g
-
 
 end New.Data
 

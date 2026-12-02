@@ -6,12 +6,12 @@
  },
  "Aa": {
   "label": "A(a) 短い保型形式",
-  "name": "New.Data.span_short_integralRamified_eq_top",
+  "name": "New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top",
   "group": "上界"
  },
  "Ab": {
   "label": "A(b) 指数",
-  "name": "New.Data.indexLe_normalizedPoincare",
+  "name": "New.Data.signedIndexAtLe_projectedPoincare",
   "group": "上界"
  },
  "B": {
@@ -49,17 +49,17 @@
  },
  "one1": {
   "label": "持ち上げ一本の大きさ",
-  "name": "New.Data.sqrt_weylNormSq_jetMap_le",
+  "name": "New.Data.translateDatum_mem_conjGrowth",
   "group": "上界"
  },
  "C": {
   "label": "下界 C",
-  "name": "New.Data.integral_forms_long",
+  "name": "New.Data.integral_forms_long_of_signedIndexAtLe",
   "group": "下界"
  },
  "covol": {
   "label": "素数ごとのひねり（積公式）",
-  "name": "New.TwistedLattice.covolume_add_index_nonneg",
+  "name": "New.TwistedLattice.covolume_add_index_nonneg_of_signedIndexAtLe",
   "group": "下界"
  },
  "vol": {
@@ -212,7 +212,7 @@
  },
  "log_invGainFactor_le": {
   "label": "",
-  "name": "New.Data.log_invGainFactor_le"
+  "name": "New.Data.sum_gain_mul_log_sub_sum_gainExponent_mul_log_le"
  },
  "lowerChain": {
   "label": "",

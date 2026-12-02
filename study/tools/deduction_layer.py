@@ -18,11 +18,11 @@ from depgraph import base, Graph, md_table  # noqa: E402
 
 STAR = {"grh": "New.star_inequality", "grh-compact": "star_inequality"}
 UPPER = {
-    "grh": ["New.Data.span_short_integralRamified_eq_top", "New.Data.indexLe_normalizedPoincare",
+    "grh": ["New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top", "New.Data.signedIndexAtLe_projectedPoincare",
             "New.Data.exists_le_finrank_iSup_map_goodPoincare"],
     "grh-compact": ["Data.exists_family_covolumeSq_le"],
 }
-LOWER = {"grh": ["New.Data.integral_forms_long"], "grh-compact": ["Data.integral_forms_long"]}
+LOWER = {"grh": ["New.Data.integral_forms_long_of_signedIndexAtLe"], "grh-compact": ["Data.integral_forms_long"]}
 
 
 # 版ごとの説明（ソースの star_inequality の証明を読んで書いた）
@@ -30,7 +30,7 @@ INTRO = {
     "grh": """主不等式 `New.star_inequality`（`New/Reduction/MainInequality.lean:87`）：m·rem ≤ fa(log b)⁵。
 
 - 上界の不等式は**一つの宣言になっていない**。主不等式の証明の中で、A(a) `span_short_integralRamified_eq_top`（短い形式が張る）、A(b) `indexLe_normalizedPoincare`（指数）、B `enough_forms`（十分な数の形式）を組み合わせ、族を選び（Mathlib の `exists_fun_fin_finrank_span_eq`）、余体積と指数に直す（`TwistedLattice.covolumeLe_of_normSqAt_le`、`TwistedLattice.IndexLe.mono`）。
-- 下界の不等式は `New.Data.integral_forms_long`（`New/Determinant/Twist/LongForms.lean:214`）：一次独立な族 y が n ≥ (1−4/b²)d、指数 ≤ δ、余体積 ≤ c を満たせば d(main − 3L) ≤ c + 2δ。
+- 下界の不等式は `New.Data.integral_forms_long_of_signedIndexAtLe`（`New/Determinant/Twist/LongForms.lean:214`）：一次独立な族 y が n ≥ (1−4/b²)d、指数 ≤ δ、余体積 ≤ c を満たせば d(main − 3L) ≤ c + 2δ。
 - 比べると main が消える。足りない次元の分 n(main+L) ≤ d(main+L) に main ≥ 0（`mainAmount_nonneg`）を使う。この段だけが使う宣言の多くは、その証明（素数の和の粗い評価）。""",
     "grh-compact": """主不等式 `star_inequality`（`New/Main.lean:121`）：m·rem ≤ (log b)²·fa(log b)³。
 

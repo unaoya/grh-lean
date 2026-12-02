@@ -1,6 +1,6 @@
 ## grh-snapshot：正規形から ③ jet の付値 ≥ s_fin
 
-評価の頂点 `New.Parameters.norm_schurJet_jetSeries_le_of_charges`（New.JetEstimates.Vacuum.Divisibility:140）。閉包（New の部分。正規形の存在定理と定義は箱）：399 宣言。そのうち**正規形の側** 10（箱を含む）、**ほかの入力** 389。正規形の側が直接使うほかの入力（入口）60。
+評価の頂点 `New.Parameters.norm_schurJet_jetSeries_le_of_charges`（New.JetEstimates.Vacuum.Divisibility:140）。閉包（New の部分。正規形の存在定理と定義は箱）：403 宣言。そのうち**正規形の側** 10（箱を含む）、**ほかの入力** 393。正規形の側が直接使うほかの入力（入口）60。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -41,9 +41,9 @@ flowchart TD
       o10[/"ThetaProducts（1、7）"/]
     end
     subgraph f5["ThetaFunction.Vacuum"]
-      o11[/"IntegralVacuum（2、154）"/]
+      o11[/"IntegralVacuum（2、158）"/]
       o12[/"StandardDataNormalForm（1、89）"/]
-      o13[/"StandardDataProducts（1、257）"/]
+      o13[/"StandardDataProducts（1、261）"/]
       o14[/"TightFrames（4、108）"/]
     end
     subgraph f6["YoungDiagram"]
@@ -152,10 +152,10 @@ flowchart TD
 | `daggerForms` | ThetaFunction.FormalGroup.Resolution:136 | def | 2 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot |
 | `map_rescale` | ThetaFunction.FormalGroup.Resolution:190 | thm | 1 | hasNormalForm_jetSeries_atRoot |
 | `norm_pow_succ_div_mul_piPrimeInt` | ThetaFunction.FormalGroup.ThetaProducts:108 | thm | 7 | hasNormalForm_atRoot、norm_jet_minorProd_le_of_charges |
-| `integralAfter` | ThetaFunction.Vacuum.IntegralVacuum:420 | def | 11 | hasNormalForm_jetSeries_atRoot |
-| `standardData` | ThetaFunction.Vacuum.IntegralVacuum:430 | def | 154 | hasNormalForm_jetSeries_atRoot、norm_schurJet_jetSeries_le_of_charges |
+| `integralAfter` | ThetaFunction.Vacuum.IntegralVacuum:406 | def | 11 | hasNormalForm_jetSeries_atRoot |
+| `standardData` | ThetaFunction.Vacuum.IntegralVacuum:416 | def | 158 | hasNormalForm_jetSeries_atRoot、norm_schurJet_jetSeries_le_of_charges |
 | `isIntegralAbove_of_finiteImage_mem` | ThetaFunction.Vacuum.StandardDataNormalForm:17 | thm | 89 | hasNormalForm_jetSeries_atRoot |
-| `exists_jetSeries_map_eq_thetaProd_pow_mul` | ThetaFunction.Vacuum.StandardDataProducts:555 | thm | 257 | hasNormalForm_jetSeries_atRoot |
+| `exists_jetSeries_map_eq_thetaProd_pow_mul` | ThetaFunction.Vacuum.StandardDataProducts:555 | thm | 261 | hasNormalForm_jetSeries_atRoot |
 | `areaScale` | ThetaFunction.Vacuum.TightFrames:104 | def | 7 | hasNormalForm_jetSeries_atRoot |
 | `jetScale` | ThetaFunction.Vacuum.TightFrames:114 | def | 92 | hasNormalForm_jetSeries_atRoot、norm_schurJet_jetSeries_le_of_charges |
 | `norm_iota_periodFactor_eq_one` | ThetaFunction.Vacuum.TightFrames:354 | thm | 105 | hasNormalForm_jetSeries_atRoot |

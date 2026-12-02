@@ -534,6 +534,14 @@ lemma one_le_tailScale [S.IsAdmissible] : 1 ≤ S.tailScale := one_le_two.trans 
 
 lemma identitySecondMoment_nonneg : 0 ≤ S.identitySecondMoment := by simp [identitySecondMoment]
 
+/-- Any exponent up to `11 k f` gives a power of `b` by which the identity second moment can be
+multiplied while staying below the main second moment. -/
+lemma pow_mul_identitySecondMoment_le_mainSecondMoment [S.IsAdmissible] {e : ℕ}
+    (he : e ≤ 11 * (𝔰.k * numInfPlaces E)) :
+    S.b ^ e * S.identitySecondMoment ≤ S.mainSecondMoment :=
+  (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ S.one_le_b he) identitySecondMoment_nonneg).trans
+    IsAdmissible.mul_identitySecondMoment_le
+
 lemma mainSecondMoment_nonneg : 0 ≤ S.mainSecondMoment :=
   div_nonneg (sq_nonneg _) (mul_pos S.besselDegree_pos (mass_pos ..)).le
 

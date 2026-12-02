@@ -383,36 +383,6 @@ lemma New.Selmer.crystalline_bound_le_defectBound {P : Parameters} (D : Data P) 
       rw [defectBound, ← hv]
       field_simp
 
-open Classical in
-/-- Use the main summand if its jump is nonzero, otherwise the least character with a nonzero jump. -/
-noncomputable def New.Selmer.summandJumpIndex {ℓ : ℕ} [ThePrime ℓ] {Γ : Type}
-    [Group Γ] [OverGp Γ ℓ] {O : CoeffRing ℓ} {t : ℕ}
-    (L : Option (Fin t) → GalLattice O Γ) (γ : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) (u : ℤ) : Option (Fin t) :=
-  if jump (L none).ρ γ u ≠ 0 then none else
-    let candidates := Finset.univ.filter fun c : Fin t ↦ jump (L (some c)).ρ γ u ≠ 0
-    if h : candidates.Nonempty then some (candidates.min' h) else none
-
-/-- When a nonzero jump exists, the distinguished index has a nonzero jump. -/
-lemma New.Selmer.summandJumpIndex_spec {ℓ : ℕ} [ThePrime ℓ] {Γ : Type}
-    [Group Γ] [OverGp Γ ℓ] {O : CoeffRing ℓ} {t : ℕ}
-    (L : Option (Fin t) → GalLattice O Γ) (γ : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) (u : ℤ)
-    (h : ∃ i : Option (Fin t), jump (L i).ρ γ u ≠ 0) :
-    jump (L (summandJumpIndex L γ u)).ρ γ u ≠ 0 := by
-  classical
-  by_cases hn : jump (L none).ρ γ u ≠ 0
-  · rw [summandJumpIndex, ite_eq_left hn]
-    exact hn
-  · obtain ⟨i, hi⟩ := h
-    cases i with
-    | none => exact (hn hi).elim
-    | some c =>
-      let candidates := Finset.univ.filter fun b : Fin t ↦ jump (L (some b)).ρ γ u ≠ 0
-      have hc : candidates.Nonempty := ⟨c, Finset.mem_filter.mpr ⟨Finset.mem_univ c, hi⟩⟩
-      rw [summandJumpIndex, ite_eq_right hn]
-      change jump (L (if h : candidates.Nonempty then some (candidates.min' h) else none)).ρ γ u ≠ 0
-      rw [dite_eq_left hc]
-      exact (Finset.mem_filter.mp (candidates.min'_mem hc)).2
-
 /-- The lattices `L i` are the summands at a place above `ℓ`, and `F`, `K`, `U` are the data of a
 class `New.Lift.InClass F K U` adapted to them. The summand `L none` is the main summand, of rank
 `r` and with jumps `J g` at `coefficientEmbedding O g`; the summand `L (some c)` has the single jump
@@ -427,9 +397,9 @@ structure New.Selmer.IsSummandClass {P : Parameters} (D : Data P) {ℓ : ℕ} [T
     (∃ n : Fin 2, ℓ = D.levelPrime n ∧
       ∀ s : Γ, IsWeilPair (𝒥.toGp s) 0 → IsTameType ℓ D.r ((D.r + D.t) * D.r) (K s)) ∨
     (F = ⊤ ∧ K = ⊥)
-  /-- Every jump allowed by `U` is a jump at the distinguished summand index. -/
+  /-- For each `u ∈ U γ`, some summand `L i` has nonzero jump `u` at `γ`. -/
   jump_spec (γ : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) (u : ℤ) (hu : u ∈ U γ) :
-    jump (L (summandJumpIndex L γ u)).ρ γ u ≠ 0
+    ∃ i : Option (Fin t), jump (L i).ρ γ u ≠ 0
   /-- The main summand has the jumps `J`. -/
   hasJumps_none (g : Gp ℓ) : HasJumps (L none).ρ (coefficientEmbedding O g) (J g)
   /-- The summand `L (some c)` has the single jump `c`. -/
@@ -606,11 +576,11 @@ lemma New.Selmer.normLength_dualDefect_le_of_isSummandClass {P : Parameters} {�
   -- A jump of the class is a jump of the main summand or of one of the characters.
   have hU : ∀ γ : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ], ∀ u ∈ U γ, u ∈ J (σ γ) ∨ ∃ c < t, u = (c : ℕ) := by
     intro γ u hu
-    have hj := h_jump γ u hu
-    rw [h_count] at hj
-    cases hidx : New.Selmer.summandJumpIndex L γ u with
-    | none => exact .inl (by simpa [hidx] using hj)
-    | some c => exact .inr ⟨c, c.isLt, by simpa [hidx] using hj⟩
+    obtain ⟨b, hb⟩ := h_jump γ u hu
+    rw [h_count] at hb
+    cases b with
+    | none => exact .inl (by simpa using hb)
+    | some c => exact .inr ⟨c, c.isLt, by simpa using hb⟩
   -- The jumps of the class and of its dual lie in opposite windows.
   have h_win (γ : O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) :
       FitsWindows (D.halfGap ^ 2 + 1) (-cmSign (σ γ)) (farWindowStart D i (σ γ)) (4 * D.t)
@@ -706,7 +676,6 @@ lemma New.Selmer.summand_defect_le_at_place {P : Parameters} {ℓ : ℕ} {Γ : T
             ↑(finrank O (L c) * (defectBound D ℓ / (if c = none then 1 else D.t : ℕ))) := by
   filter_upwards [normLength_dualDefect_le_of_isSummandClass h_weights h_group] with
     O h_bound L F K U h_type h_jump h_jumps h_rank
-  exact h_bound ⟨h_type, fun γ u hu ↦ New.Selmer.summandJumpIndex_spec L γ u (h_jump γ u hu),
-    h_jumps none, fun c ↦ h_jumps (some c), h_rank⟩
+  exact h_bound ⟨h_type, h_jump, h_jumps none, fun c ↦ h_jumps (some c), h_rank⟩
 
 end OnePlaceDefect

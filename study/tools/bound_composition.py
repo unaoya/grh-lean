@@ -2,8 +2,8 @@
 
 使い方：python3 -I study/tools/bound_composition.py <版のデータのフォルダ> <見方> <上界の頂点（カンマ区切り）> <下界の頂点（カンマ区切り）> <出力の Markdown>
 例：python3 -I study/tools/bound_composition.py study/data/grh 全部 \
-      New.Data.span_short_integralRamified_eq_top,New.Data.indexLe_normalizedPoincare,New.Data.exists_le_finrank_iSup_map_goodPoincare \
-      New.Data.integral_forms_long study/data/grh/bound-composition.md
+      New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top,New.Data.signedIndexAtLe_projectedPoincare,New.Data.exists_le_finrank_iSup_map_goodPoincare \
+      New.Data.integral_forms_long_of_signedIndexAtLe study/data/grh/bound-composition.md
 
 見方は edge_kinds.py と同じ：全部／存在を除く／定義の中の定理を除く／仮に整理の案 2 も。
 頂点の名前は、`New.` の有無を問わない（resolve）。

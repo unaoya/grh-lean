@@ -1,5 +1,7 @@
 module
 
+public import Lib.ClassField.HeckeCharacter.TameModulus
+public import Lib.Weil.Unramified.HeckeTransfer
 public import New.Exchange.DeterminantProducts.TwoSidedSubstitution
 public import New.JetEstimates.Kernels.DefiniteKernelSize
 

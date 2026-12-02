@@ -221,35 +221,27 @@ lemma selmerModule_pow_smul_eq_zero {E O n : Type} [Field E] [EmbeddedNumberFiel
     (z : selmerModule ρ S K (QuotSpan (ϖ ^ k))) : ϖ ^ k • z = 0 :=
   Subtype.ext (funext₂ fun _ _ ↦ smul_quot_eq_zero_of_dvd dvd_rfl _)
 
-open Classical in
-/-- The least exponent that annihilates the Selmer module modulo `ϖ ^ k`. -/
-noncomputable def selmerAnnihilatingExponent {E O n : Type} [Field E] [EmbeddedNumberField E]
-    [CommRing O] [Fintype n] [DecidableEq n] (ρ : Gal(Ω/E) → Matrix n n O)
-    (S : Set (FinPlace E)) (K : Set (Gal(Ω/E) →₀ Matrix n n O)) (ϖ : O) (k : ℕ) : ℕ :=
-  Nat.find (show ∃ i : ℕ, ∀ z : selmerModule ρ S K (QuotSpan (ϖ ^ k)), ϖ ^ i • z = 0
-    from ⟨k, selmerModule_pow_smul_eq_zero ρ S K ϖ k⟩)
-
 /-- Passage to the exponent. Let `E` be a number field embedded in the algebraic closure `Ω` of `ℚ`,
 and let `ϖ` be a uniformizer of `O`. The Selmer module modulo `ϖ ^ k` consists of the locally
 constant cocycles `z` for `ρ` with values in `(O / ϖ ^ k) ^ n` that are unramified outside `S` and
 obey the relations `K`: for each finite family of matrices `f ∈ K` indexed by `Gal(Ω/E)`, the sum
 `∑ g, f g • z g` is zero. For some `i ≤ k` this module is no longer than the module modulo `ϖ ^ i`,
 and if `i ≠ 0` the latter has a member with a value with a unit coordinate, that is, a member of
-order `ϖ ^ i`. -/
-lemma selmerAnnihilatingExponent_spec {E O n : Type} [Field E] [EmbeddedNumberField E]
+order `ϖ ^ i`. The former name `selmerAnnihilatingExponent_spec` refers to the least exponent
+that kills the original module, which supplies such a level. -/
+lemma exists_le_length_selmerModule_pow_and_isUnit {E O n : Type} [Field E] [EmbeddedNumberField E]
     [CommRing O] [DVR O] [Fintype n] [DecidableEq n] (ρ : Gal(Ω/E) → Matrix n n O) {ϖ : O}
     (hϖ : Irreducible ϖ) (S : Set (FinPlace E)) (K : Set (Gal(Ω/E) →₀ Matrix n n O)) (k : ℕ) :
-    let i := selmerAnnihilatingExponent ρ S K ϖ k
-    i ≤ k ∧
+    ∃ i ≤ k,
       length O (selmerModule ρ S K (QuotSpan (ϖ ^ k))) ≤
         length O (selmerModule ρ S K (QuotSpan (ϖ ^ i))) ∧
       (i ≠ 0 → ∃ z ∈ selmerModule ρ S K (QuotSpan (ϖ ^ i)),
         ∃ (g : Gal(Ω/E)) (j : n), IsUnit (z g j)) := by
   classical
-  intro i
   let Sel := selmerModule ρ S K (QuotSpan (ϖ ^ k))
   have h_ex : ∃ i : ℕ, ∀ z : Sel, ϖ ^ i • z = 0 :=
     ⟨k, selmerModule_pow_smul_eq_zero ρ S K ϖ k⟩
+  let i := Nat.find h_ex
   have hik : i ≤ k := Nat.find_min' h_ex (selmerModule_pow_smul_eq_zero ρ S K ϖ k)
   have hi : ∀ z : Sel, ϖ ^ i • z = 0 := Nat.find_spec h_ex
   have h_min : ∀ m < i, ¬∀ z : Sel, ϖ ^ m • z = 0 := fun _ ↦ Nat.find_min h_ex
@@ -258,7 +250,7 @@ lemma selmerAnnihilatingExponent_spec {E O n : Type} [Field E] [EmbeddedNumberFi
   -- The module modulo `ϖ ^ i` is the `ϖ ^ i`-torsion of the module modulo `ϖ ^ k`, so all of it.
   have ⟨hf, h_onto⟩ := quotSpanMul_spec (pow_ne_zero i hϖ.ne_zero)
     (pow_ne_zero (k - i) hϖ.ne_zero) (pow_mul_pow_sub ϖ hik).symm
-  refine ⟨hik, ?_, fun hi₀ ↦ ?_⟩
+  refine ⟨i, hik, ?_, fun hi₀ ↦ ?_⟩
   · rw [← length_torsionBy_selmerModule ρ S K hf h_onto, h_top, length_top]
   -- A member that `ϖ ^ (i - 1)` does not kill has a value with a unit coordinate.
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hi₀
@@ -574,15 +566,8 @@ lemma length_tiedSelmer_pow_le {ϖ : O} (hϖ : Irreducible ϖ) {e : ℕ}
         T.tiedSelmer J J x i (ϖ ^ k) ≤ T.frobInTameImage J x i (ϖ ^ k) P l) :
     length O (T.tiedSelmer J J x i (ϖ ^ e)) ≤ T.globalTerm + T.placesTerm := by
   -- Pass to a level `ϖ ^ k` where the group is no shorter and, unless `k = 0`, has a unit value.
-  let k := selmerAnnihilatingExponent T.ρ (unionWithConj T.places J)
-    (T.classRelations ∪ tieRelations J x i) ϖ e
-  have ⟨hk, h_le, h_unit⟩ := selmerAnnihilatingExponent_spec T.ρ hϖ
+  obtain ⟨k, hk, h_le, h_unit⟩ := exists_le_length_selmerModule_pow_and_isUnit T.ρ hϖ
     (unionWithConj T.places J) (T.classRelations ∪ tieRelations J x i) e
-  change k ≤ e at hk
-  change _ ≤ length O (T.tiedSelmer J J x i (ϖ ^ k)) at h_le
-  change (k ≠ 0 → ∃ z ∈ T.tiedSelmer J J x i (ϖ ^ k),
-    ∃ (g : Gal(Ω/E)) (j : n), IsUnit (z g j)) at h_unit
-  clear_value k
   refine h_le.trans ?_
   obtain rfl | hk₀ := eq_or_ne k 0
   · have : Subsingleton (QuotSpan (ϖ ^ 0)) := Ideal.Quotient.subsingleton_iff.2 (by simp)

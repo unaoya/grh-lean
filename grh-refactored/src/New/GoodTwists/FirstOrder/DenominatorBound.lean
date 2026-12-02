@@ -5,6 +5,7 @@ public import New.GoodTwists.FirstOrder.HeckeStrings
 public import New.GoodTwists.FirstOrder.RibetElement
 public import New.GoodTwists.FirstOrder.TrianglePrimes
 public import New.GoodTwists.GaloisRepresentations.BaseLevelOfLabel
+public import New.ThetaLift.DescentPairSplitPlaces
 
 /-!
 # The bound for denominators
@@ -175,7 +176,8 @@ structure IsNonzeroIn {P : Parameters} {D : Data P} {r n : Type} [Fintype r] [De
 properties of a main summand): the trace of its normalised representation is that of `R` twisted
 by `ϑ.invAvatar` plus the powers `e < O.rankDiff` of the inverse cyclotomic character. The twist
 has a lattice on which some `γ` acts by a scalar `y` and, if `x = x₀`, its Selmer group with
-divisible coefficients has length at most `sel`. -/
+divisible coefficients has length at most `sel`. The abbreviation exposes a single
+existential tuple for construction and elimination in the projection lemmas. -/
 abbrev IsLiftWithTwistedLattice {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] (O : DescentPair D.E r n)
     (ϑ : D.Twist) (sel : ENNReal)
@@ -988,6 +990,13 @@ lemma mem_integralForm_ofIso_iff {P : Parameters} {D : Data P} {ℓ : ℕ} [TheP
     refine weylGauge_le_one_of_integralAbove (ι := PadicPlace.ofIso ιℓ) _ fun g hg ↦ ?_
     simpa [PadicPlace.ιₚ_ofIso] using! hy g hg
 
+/-- Use the distinguished lift data at `x₀` and the ordinary lift data at other systems. -/
+def liftGeneratorDataAtSystem {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
+    {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {O : DescentPair D.E r n} (x x₀ : Isotypic (stdSpace D.E n) (O.columnCount, O.detExp))
+    [Decidable (x = x₀)] (d₀ d : LiftGeneratorData ℓ O) : LiftGeneratorData ℓ O :=
+  if x = x₀ then d₀ else d
+
 /-- Use the distinguished lift generator's data at `x₀` and the current generator's data at the
 other systems. The chosen data give main-summand weights, the lift trace and a twisted lattice,
 with the Selmer bound at `x₀`. -/
@@ -999,7 +1008,7 @@ lemma IsLiftGenerator.exists_weights_hasTwistedLattice {P : Parameters} {D : Dat
     {d₀ d : LiftGeneratorData ℓ O} [Decidable (x = x₀)]
     (hv₀ : IsLiftGenerator ϑ O E Z sel v₀ d₀) (hx₀ : IsNonzeroIn v₀ x₀)
     (hv : IsLiftGenerator ϑ O E Z ⊤ v d) (hx : IsNonzeroIn v x) :
-    let d' := if x = x₀ then d₀ else d
+    let d' := liftGeneratorDataAtSystem x x₀ d₀ d
     ∃ wt : (D.E →+* ℂ) → Multiset ℤ,
       IsMainSummandLike (n := r) D O.rankDiff wt d'.rep ∧
       HasLiftTrace ϑ.invAvatar d'.rep O.rankDiff (normalisedRep O x.galRep) ∧
@@ -1009,12 +1018,23 @@ lemma IsLiftGenerator.exists_weights_hasTwistedLattice {P : Parameters} {D : Dat
   · subst x
     obtain ⟨wt, hR, h_trace, h_sel⟩ := hv₀.exists_mainSummandWeights hx₀
     dsimp only
-    rw [ite_eq_left rfl]
+    rw [liftGeneratorDataAtSystem, ite_eq_left rfl]
     exact ⟨wt, hR, h_trace, h_sel.hasTwistedLattice, fun _ ↦ h_sel⟩
   · obtain ⟨wt, hR, h_trace, h_sel⟩ := hv.exists_mainSummandWeights hx
     dsimp only
-    rw [ite_eq_right he]
+    rw [liftGeneratorDataAtSystem, ite_eq_right he]
     exact ⟨wt, hR, h_trace, h_sel.hasTwistedLattice, fun h ↦ absurd h he⟩
+
+/-- Project to forms of type `c` and apply the diagonal operator with eigenvalues `ιℓ.symm (s x)`. -/
+noncomputable def diagOpOnType {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
+    [PadicIso ℓ] {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {O : DescentPair D.E r n} {B : BaseLevel (stdSpace D.E n) (O.columnCount,
+      O.detExp) D.chosenGroupOrder}
+    {J : Type} [Finite J] {L : J → FinPlace D.E}
+    (c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X])
+    (s : B.Eigensystem L → PadicAlgCl ℓ) :
+    O.FormV →ₗ[ℂ] (stdSpace D.E n).AlgebraicForm (O.columnCount, O.detExp) :=
+  B.diagOp s ∘ₗ toSmoothForm ∘ₗ typeProjection O c
 
 /-- At each system `x`, `B.diagOp s' ∘ toSmoothForm ∘ typeProjection O c` multiplies a form of `x`
 in the range of `typeProjection O c` by `ιℓ.symm (s' x)`. -/
@@ -1029,6 +1049,19 @@ lemma diagOp_toSmoothForm_typeProjection {P : Parameters} {D : Data P} {ℓ : �
     B.diagOp s' (typeProjection O c v).toSmoothForm = ιℓ.symm (s' x) • v.toSmoothForm := by
   rw [typeProjection_eq_self_of_mem_range hv]
   exact B.diagOp_apply s' x hx.mem
+
+/-- The scalar multiple of the operator acts diagonally on a form of type `c` in one system. -/
+lemma smul_diagOpOnType_apply {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
+    [PadicIso ℓ] {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {O : DescentPair D.E r n} {B : BaseLevel (stdSpace D.E n) (O.columnCount,
+      O.detExp) D.chosenGroupOrder}
+    {J : Type} [Finite J] {L : J → FinPlace D.E}
+    {c : ∀ i : O.ChosenIndex, (ResField (O.chosenPlace i))[X]}
+    (a : ℂ) (s' : B.Eigensystem L → PadicAlgCl ℓ) (x : B.Eigensystem L) {v : O.FormV}
+    (hv : v ∈ (typeProjection O c).range) (hx : IsNonzeroIn v x.val) :
+    (a • diagOpOnType c s') v = (a * ιℓ.symm (s' x)) • v.toSmoothForm := by
+  simp only [diagOpOnType, LinearMap.smul_apply, LinearMap.comp_apply,
+    diagOp_toSmoothForm_typeProjection s' x hv hx, smul_smul]
 
 /-- Let `L` be a family of places and `s` a function on `B.Eigensystem L`, the systems that contain
 a nonzero form of level `L` over the base data `B`; the operator `B.diagOp s` scales each such
@@ -1112,7 +1145,7 @@ lemma exists_linearMap_eq_smul_mem_integralForm {P : Parameters} {D : Data P} {�
     (x₀ := x₀)
     (fun x ⟨v, ⟨d, hd⟩, hvx⟩ ↦ by
       let _ : Decidable (x = x₀) := Classical.propDecidable _
-      let d' := if x = x₀ then d₀ else d
+      let d' := liftGeneratorDataAtSystem x x₀ d₀ d
       obtain ⟨wt, hR, h_trace, h_lat, h_sel⟩ := hv₀.exists_weights_hasTwistedLattice hx₀ hd hvx
       exact ⟨wt, d'.rep, hR, h_trace, d'.inertiaElement, d'.scalar, h_lat, h_sel⟩)
     h_sel_ne_top B (fun K _ u hu x hx ↦ (h_rep K u hu x hx).1)
@@ -1121,22 +1154,20 @@ lemma exists_linearMap_eq_smul_mem_integralForm {P : Parameters} {D : Data P} {�
   let sys {x : Isotypic (stdSpace D.E n) (O.columnCount, O.detExp)} {v : O.FormV}
       (hv : v ∈ (typeProjection O c).range) (hx : IsNonzeroIn v x) : B.Eigensystem L :=
     ⟨x, v.toSmoothForm, ⟨hx.mem, B.formOfLevel_base_le L (h_base v hv)⟩, hx.ne_zero⟩
-  let G (s' : B.Eigensystem L → PadicAlgCl ℓ) :
-      O.FormV →ₗ[ℂ] (stdSpace D.E n).AlgebraicForm (O.columnCount, O.detExp) :=
-    B.diagOp s' ∘ₗ toSmoothForm ∘ₗ typeProjection O c
+  let G := diagOpOnType (B := B) (L := L) c
   obtain ⟨hT, hZc⟩ :=
     span_isLiftGenerator_mem_invtSubmodule (ϑ := ϑ) (E := E) (Z := Z) (sel := ⊤) c
   rw [← hA, hZ] at hT hZc
   refine ⟨(D.chosenGroupOrder : ℂ) ^ 2 • G s, fun v d hv ↦ ?_, fun μ hμ ↦ ?_,
     fun y hy_int hy w hw_eq ↦ ?_⟩
   · rcases hv.typeProjection_eq_zero_or_mem_range c with h_zero | ⟨hvc, x, hvx⟩
-    · exact ⟨0, by simp [G, h_zero]⟩
+    · exact ⟨0, by simp [G, diagOpOnType, h_zero]⟩
     · exact ⟨(D.chosenGroupOrder : ℂ) ^ 2 * ιℓ.symm (s (sys hvc hvx)),
-        by simp [G, diagOp_toSmoothForm_typeProjection s (sys hvc hvx) hvc hvx, smul_smul]⟩
+        smul_diagOpOnType_apply _ s (sys hvc hvx) hvc hvx⟩
   · -- the eigenvalue at `v₀` is `D.chosenGroupOrder ^ 2` times the value of `s` at `x₀`
     have h_eq : μ = (D.chosenGroupOrder : ℂ) ^ 2 * ιℓ.symm (s (sys hv₀c hx₀)) := by
-      refine smul_left_injective ℂ hx₀.ne_zero (hμ.symm.trans ?_)
-      simp [G, diagOp_toSmoothForm_typeProjection s (sys hv₀c hx₀) hv₀c hx₀, smul_smul]
+      exact smul_left_injective ℂ hx₀.ne_zero (hμ.symm.trans
+        (smul_diagOpOnType_apply _ s (sys hv₀c hx₀) hv₀c hx₀))
     rw [h_eq, map_mul, map_pow, map_natCast, RingEquiv.apply_symm_apply]
     exact h_val (sys hv₀c hx₀) rfl
   -- The component of type `c` of the projection of `y` is supported on `𝓧`.

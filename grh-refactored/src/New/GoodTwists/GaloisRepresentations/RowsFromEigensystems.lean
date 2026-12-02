@@ -1,73 +1,29 @@
 module
 
 public import New.GoodTwists.GaloisRepresentations.RowsAndColumnsFromLabels
-public import New.Exchange.DeterminantProducts.StackedDeterminant
-public import New.AutomorphicForm.Levels.ExchangeModuli
 public import New.YoungDiagram.LabelsAndIndexTypes
-public import Lib.Weil.HolomorphicTheta.HolomorphicData
-public import New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces
-public import New.NumberTheory.Fields.ChosenIdeles
 public import New.YoungDiagram.TargetParameter
 public import New.AutomorphicForm.Levels.TwistLevels
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.AutomorphicForm.Forms
 public import New.ThetaLift.RowLiftData
-public import Lib.Weil.Seesaw
 public import New.ThetaLift.AuxiliaryPair
-public import New.ThetaFunction.Vacuum.IntegralVacuum
 public import New.YoungDiagram.LiftIndicesAndLabels
-public import New.ThetaLift.LiftLawsModuloN
-public import New.NumberTheory.Fields.SplitLevel.Residues
 public import New.YoungDiagram.LiftRanks
-public import New.AutomorphicForm.Levels.SourceLevel
-public import New.AutomorphicForm.SourceForms
 public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
-public import New.ThetaLift.ColumnLiftData
 public import Lib.ClassField.Avatar.HeckeBaseChange
 public import Lib.ClassField.HeckeCharacter.TameModulus
-public import Lib.GLn.Branching.IntegralMap
-public import Lib.Weil.DualPair.LevelModulus
 public import New.AutomorphicForm.Levels.ChosenLevel
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
-public import New.Setting.ResidueCharacterOrder
-public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
-public import New.ThetaLift.LiftChains
-public import Lib.General.LinearAlgebra.BlockEmbeddings
-public import Lib.Shimura.HeckeTower.HeckeData
-public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
-public import New.Setting.ScaleAndTowerBounds
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
 public import Lib.LocalGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
-public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
-public import New.YoungDiagram.Weights
-public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
-public import New.Lattice.GradedLattices
-public import New.ThetaLift.AdmissibleTranslateCombinations
-public import Lib.Weil.Periods.Grading
-public import Lib.Adelic.AutomorphicForms.PAdicGauge
-public import Lib.Adelic.Unitary.NegativeSignCounts
 public import Lib.ClassField.HeckeCharacter.AlgebraicValues
-public import Lib.Weil.DualPair.WeilAction
 public import New.YoungDiagram.Parameters
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceIdeal
 public import New.ThetaLift.SecondMoment.ParamWOrdering
-public import New.PoincareMap.NearIsometry.SecondMomentNearIsometry
 public import New.YoungDiagram.RegularParameters.WeightsOfRegularParameters
-public import New.PoincareMap.SecondMoment.BadTypes
-public import New.AutomorphicForm.GoodFormMultiplicities
-public import Lib.Adelic.TraceFormula.CuspidalComparison
-public import Lib.Adelic.TraceFormula.CuspidalType
-public import New.ThetaLift.GoodLifts.LiftHeckePolynomials
-public import New.PoincareMap.SecondMoment.Moments
-public import New.PoincareMap.Abstract.HilbertSchmidt
-public import Lib.Shimura.Uniformisation.HolomorphicFamilies
-public import New.PoincareMap.RemainingTerms.Schur.Size.SecondMomentSize
-public import New.PoincareMap.RemainingTerms.SquareExpansion
-public import New.PoincareMap.PoincareSeries.SeriesPeriod
+public import New.AutomorphicForm.HeckeEigensystems
 
 /-!
 # Main summand conditions on Hodge–Tate jumps and existence of main summands for Hecke eigensystems
@@ -348,7 +304,7 @@ lemma IsRepOfType.isMainSummandLike_twistByChar [PadicIso ℓ]
       (twistByChar (O.hasWeight.inv.toAlgebraic 0 a).avatar R) := by
   -- the tame part of `O.u1Char⁻¹` is trivial off the chosen places, as it is a power of `chiMLocal`
   have ψ_inv_eq_one : ∀ w : FinPlace D.E, ¬D.IsChosen w → O.tamePart⁻¹ w = 1 := by
-    have hψ := hO.tameExponent_spec.2
+    obtain ⟨j, -, hψ⟩ := hO.tameExponent_spec
     aesop
 
   have h_weight_eq : (O.rankDiff - 1 : ℕ) + (2 * a - 0) = (card r - 1 : ℕ) := by

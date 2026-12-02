@@ -864,7 +864,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <section id="lower2e24"><h2>下界 C と ②・④ の間</h2>
 <p class="lead">下界の不等式 C（<code>integral_forms_long</code>）から ② と ④ の頂点までの橋 {TAG['der']}（<code>study/tools/upper_to_e3.py</code>）。</p>
 <ul class="how">
-<li><b>どちらも高さの鎖を通る</b>： C → <code>exists_hasSmallRatios_heightLe_liftDeterminant_div</code>（良いひねりの族で、比 Z_j(1)/Z_j(ξ<sup>j</sup>) の高さが小さい）→ <code>heightLe_liftDeterminant_ratio</code>（持ち上げ一本の費用）→ <code>heightLe_inv_heckeValueProd_div</code> → <code>heightLe_inv_ratio</code>（L 値の比の逆数の高さ）。そこから ② へは <code>heightLe_norm_trivialLift_sq</code>（ひねりなしの持ち上げのノルムの二乗の高さ）、④ へは <code>exists_isTestForm_le_norm_inner_trivialLift</code>（対が小さい形式）。</li>
+<li><b>どちらも高さの鎖を通る</b>： C → <code>heightLe_liftDeterminant_ratio</code>（良いひねりの族で、比 Z_j(1)/Z_j(ξ<sup>j</sup>) の高さが小さい）→ <code>heightLe_liftDeterminant_ratio</code>（持ち上げ一本の費用）→ <code>heightLe_inv_heckeValueProd_div</code> → <code>heightLe_inv_ratio</code>（L 値の比の逆数の高さ）。そこから ② へは <code>heightLe_norm_trivialLift_sq</code>（ひねりなしの持ち上げのノルムの二乗の高さ）、④ へは <code>exists_isTestForm_le_norm_inner_trivialLift</code>（対が小さい形式）。</li>
 <li>{TAG['ai']} 高さ（<code>HeightLe</code>）は、無限素点での大きさ（②：L 値で正確に）と、有限素点での付値（④：ある係数で付値が小さい）を合わせたもの。上界で ①（大きさ ≤）と ③（付値 ≥）を合わせたのと、反対向きの組。</li>
 <li><b>L 値と jet の結び方は、無限素点と有限素点で違う</b>（主張で確かめた）。共通の出発点は、持ち上げ φ（値はテータ関数の jet）のノルムの二乗が L 値であること。目標は L 値の比の逆数の高さ（<code>heightLe_inv_ratio</code>）。
 <ul>
@@ -882,7 +882,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <section id="lower2e1"><h2>下界 C と ① の間：二本の道</h2>
 <p class="lead">下界の依存のグラフでは C が ① にも依存し、しかも二本の道を通る。その道を橋として取り出した {TAG['der']}（<code>study/tools/upper_to_e3.py</code>、根 C、目標 ①）。</p>
 <ul class="how">
-<li><b>道 1：L 値の比の高さ</b>（grh）：C → 良いひねりの族（<code>exists_hasSmallRatios_heightLe_liftDeterminant_div</code>）→ … → <code>heightLe_inv_ratio</code> → 対が小さい形式 <code>exists_isTestForm_le_norm_inner_trivialLift</code> → 代数的部分の積の根 <code>exists_root_prod_integralAlgebraicPart</code> → 平坦な組の代数的部分のすべての共役の評価 <code>norm_map_integralAlgebraicPart_le</code> → 平坦な組のテータ核の値の評価 <code>sqrt_weylNormSq_pointKernel_le</code> → ①。高さを抑えるには、L 値の代数的部分（代数的な数）のすべての共役が小さいことが要り、その評価にテータ核の値の大きさとして ① を使う（重さ 0、平坦な組）。② と ④ に届く鎖と同じ道の途中から分かれる。</li>
+<li><b>道 1：L 値の比の高さ</b>（grh）：C → 良いひねりの族（<code>heightLe_liftDeterminant_ratio</code>）→ … → <code>heightLe_inv_ratio</code> → 対が小さい形式 <code>exists_isTestForm_le_norm_inner_trivialLift</code> → 代数的部分の積の根 <code>exists_root_prod_integralAlgebraicPart</code> → 平坦な組の代数的部分のすべての共役の評価 <code>norm_map_integralAlgebraicPart_le</code> → 平坦な組のテータ核の値の評価 <code>sqrt_weylNormSq_pointKernel_le</code> → ①。高さを抑えるには、L 値の代数的部分（代数的な数）のすべての共役が小さいことが要り、その評価にテータ核の値の大きさとして ① を使う（重さ 0、平坦な組）。② と ④ に届く鎖と同じ道の途中から分かれる。</li>
 <li><b>道 2：補助形式</b>（grh）：C → 補助形式 <code>exists_span_isAuxiliaryForm_eq_top</code> → 整で小さい持ち上げを持つ補助形式が全体を張る <code>span_short_lifts_eq_top</code> → 下の鎖の持ち上げが整で小さい <code>lowerChain_integral_and_weylNormSq_le</code> → 最後の道の周期の共役 <code>norm_lastPathPeriod_le</code> → 最後の道の核の大きさ <code>sqrt_weylNormSq_lastPathKernel_le</code> → ①。上界の A(a)（整で小さい形式が張る）と同じ形の議論を、下界の側の補助形式について行う。</li>
 <li>{TAG['ai']} ① は「すべての共役での大きさ」の評価なので、高さ（積公式）の議論があればどこでも使われる。上界では A(a) の一か所だけだが、下界では L 値の代数的部分の高さと、補助形式の整で小さい持ち上げの二か所で使われる。</li>
 </ul>
@@ -892,7 +892,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <section id="lowerinputs"><h2>下界 C の直接の入力：体積の比と、その下</h2>
 <p class="lead">下界 C（<code>integral_forms_long</code>）の証明が直接使う定理を並べ、それぞれの下にある New の宣言の数と、① ② ④・良いひねりの族の存在に届くかを数えた {TAG['der']}（<code>study/tools/direct_inputs.py</code>）。橋（上の二つの節）が「jet の評価がどこで使われるか」を見るのに対して、ここは「C の証明の量が、どの入力の下にあるか」を見る。</p>
 <ul class="how">
-<li><b>C が直接使う定理は、実質五つ</b>：良いひねりでの一本の持ち上げ（<code>exists_hasSmallRatios_heightLe_liftDeterminant_div</code>）、補助の保型形式（<code>exists_span_isAuxiliaryForm_eq_top</code>）、体積の比（<code>heightLe_chainDeterminant_one_div</code>）、持ち上げの単射性（<code>injective_lift_targetLattice</code>）、積公式のまとめ（<code>covolume_add_index_nonneg</code>）。ほかの直接の入力は、定義と小さな補題。</li>
+<li><b>C が直接使う定理は、実質五つ</b>：良いひねりでの一本の持ち上げ（<code>heightLe_liftDeterminant_ratio</code>）、補助の保型形式（<code>exists_span_isAuxiliaryForm_eq_top</code>）、体積の比（<code>heightLe_chainDeterminant_one_div</code>）、持ち上げの単射性（<code>injective_lift_targetLattice</code>）、積公式のまとめ（<code>covolume_add_index_nonneg</code>）。ほかの直接の入力は、定義と小さな補題。</li>
 <li><b>体積の比の補題の下は小さい</b>。この補題は、一本ずつの体積の比の高さを<b>仮定</b>に取り、鎖の体積の比の高さを出す。下にあるのは、鎖を一本ずつに分ける等式（<code>exists_chainDeterminant_one_div_eq</code>）だけで、jet の評価にも、良いひねりの存在にも届かない。体積の比を評価する仕事の大部分は、仮定を満たす側（一本の持ち上げ）にある。</li>
 <li><b>一本の持ち上げの下に、三つの塊がある</b>：比較作用素の性質（<code>isComparisonOperator_comparisonOp</code>。一番大きい。① ② ④ に届かない）、良いひねりの族の存在（<code>exists_isRegularFamily</code>。① ② ④ に届かない）、L 値の積の比（<code>heightLe_inv_heckeValueProd_div</code>。① ② ④ に届くのはここだけ）。</li>
 <li>列「この入力だけ」は、根の閉包のうち、ほかの直接の入力からは届かない New の宣言の数。「閉包」が大きくても「この入力だけ」が小さい入力は、ほかの入力と土台を共有している。</li>
@@ -901,7 +901,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <div class="md">{md_block(c['cinputs_md'].split(chr(10), 2)[-1])}</div>
 <h3>体積の比（<code>heightLe_chainDeterminant_one_div</code>）の直接の入力</h3>
 <div class="md">{md_block(c['volratioinputs_md'].split(chr(10), 2)[-1])}</div>
-<h3>良いひねりでの一本の持ち上げ（<code>exists_hasSmallRatios_heightLe_liftDeterminant_div</code>）の直接の入力</h3>
+<h3>良いひねりでの一本の持ち上げ（<code>heightLe_liftDeterminant_ratio</code>）の直接の入力</h3>
 <div class="md">{md_block(c['singleinputs_md'].split(chr(10), 2)[-1])}</div>
 <h3>一本の持ち上げの費用（<code>heightLe_liftDeterminant_ratio</code>）の直接の入力</h3>
 <div class="md">{md_block(c['costinputs_md'].split(chr(10), 2)[-1])}</div>
@@ -913,9 +913,9 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <p class="lead">ガロア表現・ガロアコホモロジー・セルマー群が、② ④ と下界のどこで使われるかを、主な部品の閉包に入る宣言の数と、下界 C から New の合同・セルマーのフォルダへの入口で調べた {TAG['der']}（<code>study/tools/galois_entry.py</code>）。</p>
 <ul class="how">
 <li><b>② でも ④ でもなく、下界 C で入る</b>：grh で C の閉包には Lib のガロア表現 746、New の合同・セルマー（<code>New.Congruences</code>）1644 が入るが、② は 53・0、④ は 47・0。② ④（と ① ③）に入る数十のガロア表現（<code>Lib.GaloisRep.Hilbert90</code> など）とガロアコホモロジー 115 は、体 E と素点の設定（ヒルベルト 90 など）の土台で、どの部品にも同じくらい入る。</li>
-<li><b>入口はほぼ一か所</b>（grh）：C → <code>exists_hasSmallRatios_heightLe_liftDeterminant_div</code>（良いひねりの族で比の高さが小さい）→ <code>exists_isRegularFamily</code>（<b>合同の少ないひねり</b>：各素数 ℓ と ι : ℂ ≃ ℚ̄<sub>ℓ</sub> に m 重のひねり θ_ι があって、その最初の m 乗で、L 値の比の逆数の高さが x₁ 以下、持ち上げへの射影の分母の対数の和が予算以下）。閉包 16645。ほかの入口は選んだ素点の性質の小さい補題。</li>
+<li><b>入口はほぼ一か所</b>（grh）：C → <code>heightLe_liftDeterminant_ratio</code>（良いひねりの族で比の高さが小さい）→ <code>exists_isRegularFamily</code>（<b>合同の少ないひねり</b>：各素数 ℓ と ι : ℂ ≃ ℚ̄<sub>ℓ</sub> に m 重のひねり θ_ι があって、その最初の m 乗で、L 値の比の逆数の高さが x₁ 以下、持ち上げへの射影の分母の対数の和が予算以下）。閉包 16645。ほかの入口は選んだ素点の性質の小さい補題。</li>
 <li><b>中身</b>：<code>New/Congruences/FitTwistsExist.lean</code> の注釈によれば「セルマー群の議論の結論」。持ち上げへの射影の分母はセルマー類を与え、ひねるとセルマー階数が下がる（関連：Prasanna 2006、Klosin 2009、Mazur–Rubin 2010）。フォルダは一次の合同（<code>FirstOrder</code> 473）、持ち上げ（<code>Lifting</code> 444）、セルマー（<code>Selmer</code> 441）、ガロア表現（<code>GaloisRepresentations</code> 159）、局所の損失（<code>LocalLoss</code> 108）。</li>
-<li><b>② ④ との関係</b>：「良いひねりの族」の定理（<code>exists_hasSmallRatios_heightLe_liftDeterminant_div</code>）が、三つを並べて使う。ひねりの族がある（ガロア表現、合同）／その比の高さの無限素点の側（②）／有限素点の側（④）。ガロア表現は ② と ④ の<b>間</b>に入るのではなく、二つと並ぶ第三の入力として、同じ定理で合わさる（節「下界 C と ②・④ の間」）。</li>
+<li><b>② ④ との関係</b>：「良いひねりの族」の定理（<code>heightLe_liftDeterminant_ratio</code>）が、三つを並べて使う。ひねりの族がある（ガロア表現、合同）／その比の高さの無限素点の側（②）／有限素点の側（④）。ガロア表現は ② と ④ の<b>間</b>に入るのではなく、二つと並ぶ第三の入力として、同じ定理で合わさる（節「下界 C と ②・④ の間」）。</li>
 <li><b>良いひねりは何のために要るか</b>（下界 C <code>integral_forms_long</code> の証明と注釈から）：目標の形式は「ひねり付きの格子」（<code>TwistedLattice</code>）：ひねり ξ ごとに持ち上げ Θ_ξ（ひねった指標での持ち上げの鎖）があり、ξ の法のノルムが素数 l と素なとき、Θ_ξ の像の中で l での整数性が意味を持つ。中心の補題は <code>TwistedLattice.covolume_add_index_nonneg</code>（「A twist for each prime」）：各素数 l と ι にひねり ξ_ι を一つ選び、その素数での整数性は Θ_{{ξ_ι}} で、無限素点での大きさはひねりのない Θ₁ で測る。代わりに、比 Z(1)/Z(ξ_ι)（持ち上げの行列式の比）の高さが費用として入る。C の入力は四つ：補助形式（基底に延ばす。節「下界 C と ① の間」の道 2）、ひねりの族 ξ_ι、持ち上げ Θ_ξ の単射性、比の高さ。比の高さを小さくするために、各 (ℓ, ι) で「合同の少ない」ひねり（L 値の比の逆数の高さと、持ち上げへの射影の分母が小さい）が要り、その存在が <code>exists_isRegularFamily</code>。{TAG['ai']} ひねりなしの持ち上げだけでは、ある素数で L 値が余分に割り切れる（合同）ことがあり、整数性の評価で損をする。素数ごとに合同の少ないひねりに取り替えて測り、取り替えの費用を ② と ④ で抑えている、と読める。</li>
 </ul>
 <div class="md">{md_block(c['galois_md'].split(chr(10), 2)[-1])}</div>
@@ -950,8 +950,8 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <section id="upper2e1"><h2>上界の不等式 A(a) と ①（アルキメデス的な jet の大きさ）の間</h2>
 <p class="lead">上界の不等式から ① の頂点までの道の上の宣言（橋）と、橋が使うほかの入力 {TAG['der']}（<code>study/tools/upper_to_e3.py</code> を <code>--roots</code>・<code>--targets</code> で使った）。根は grh A(a) <code>span_short_integralRamified_eq_top</code>。① に届く上界の不等式は  A(a) だけ（節「上界での ① と ③ の道具」）。</p>
 <ul class="how">
-<li><b>橋は一本道</b>（4 宣言）：A(a) → 合成持ち上げの大きさ <code>weylNormSq_compositeLift_le</code> → 制限した鎖の大きさ <code>weylNormSq_restrictedChain_le</code> → 持ち上げ一本の大きさ <code>sqrt_weylNormSq_jetMap_le</code> → ①。</li>
-<li><b>持ち上げ一本</b>（<code>sqrt_weylNormSq_jetMap_le</code>）：① を、重さ κ = <code>columnCount</code>（特定のヤング図形、<code>isLiftWeight_columnCount</code>）、尺度 c = π̄_M（共役の絶対値の二乗が M）、増え方 L = a + 1 で使う。結論の指数のうち行の大きさの和 <code>rowSizeSum</code> 以外は x<sup>50</sup> 以下にまとめる。</li>
+<li><b>橋は一本道</b>（4 宣言）：A(a) → 合成持ち上げの大きさ <code>weylNormSq_compositeLift_le</code> → 制限した鎖の大きさ <code>weylNormSq_restrictedChain_le</code> → 持ち上げ一本の大きさ <code>translateDatum_mem_conjGrowth</code> → ①。</li>
+<li><b>持ち上げ一本</b>（<code>translateDatum_mem_conjGrowth</code>）：① を、重さ κ = <code>columnCount</code>（特定のヤング図形、<code>isLiftWeight_columnCount</code>）、尺度 c = π̄_M（共役の絶対値の二乗が M）、増え方 L = a + 1 で使う。結論の指数のうち行の大きさの和 <code>rowSizeSum</code> 以外は x<sup>50</sup> 以下にまとめる。</li>
 <li><b>鎖</b>（<code>weylNormSq_restrictedChain_le</code>）：m 本の核の評価、類の数、係数の大きさ、Y への制限の評価の四つを掛ける。結論は exp(B + β)、β = 主項 − m·rem + 2 Σ gain_p log p + 小さい項。行の大きさの和を主項と rem に直すのは <code>chainSize_sub_le</code>（数の計算、<code>Reduction.PrimeSums</code>）。</li>
 <li><b>合成持ち上げと A(a)</b>：合成持ち上げを鎖の和に展開して鎖の評価を当て、A(a) で正規化の因子 c_B を掛けて gain を打ち消す。</li>
 </ul>
@@ -962,7 +962,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <p class="lead">テータ持ち上げに関係する定義と定理が、コードのどこにどう現れるか {TAG['der']}（<code>study/tools/theta_lift.py</code>。節「ヤング図形の位置」と同じ角度）。中心は Lib の三つ：抽象的なテータ核 <code>Kernel</code>（データの上のヴェイユ表現 ω と、データにワイル加群の間の写像を対応させる <code>jetMap</code> の組）、持ち上げ <code>Kernel.lift</code>（(θ<sub>Φ</sub>φ)(h) = ∫ jetMap(ω(g,h)Φ)(φ(g)) dg）、定値の対のテータ核 <code>thetaKernel</code>（jetMap の行列がシューア jet）。数学の説明は <code>study/notes/mainproof.pdf</code> のテータ持ち上げの章。辺は共有の補助の証明 <code>_proof_N</code> だけを通る辺を除いた見方。</p>
 <ul class="how">
 <li><b>Lib の一般論は小さい</b>：<code>Lib.Weil.CompactLift</code> は grh で 34 宣言（<code>ThetaKernelDefs</code> と <code>DefiniteThetaLift</code>）。ヴェイユ表現そのもの（<code>Lib.Weil.DualPair</code>、<code>Lib.Weil.Construction</code> など）は別のフォルダにあり、そちらが大きい。</li>
-<li><b>jet の評価そのものは核を使わない</b>：① ③ ④ ⓪ の頂点は <code>Kernel</code> に依存しない（シューア jet や小行列式の積の jet として述べる）。核に入れて「持ち上げの評価」にするのは ③′（持ち上げ一本）と、上界の ① の側の持ち上げ一本 <code>sqrt_weylNormSq_jetMap_le</code>。② は階数 1 の持ち上げのノルム（L 値）なので核に依存する。</li>
+<li><b>jet の評価そのものは核を使わない</b>：① ③ ④ ⓪ の頂点は <code>Kernel</code> に依存しない（シューア jet や小行列式の積の jet として述べる）。核に入れて「持ち上げの評価」にするのは ③′（持ち上げ一本）と、上界の ① の側の持ち上げ一本 <code>translateDatum_mem_conjGrowth</code>。② は階数 1 の持ち上げのノルム（L 値）なので核に依存する。</li>
 <li><b>New の中の持ち上げは四系統</b>：(1) 上界の鎖の核 <code>Data.liftKernel</code>（<code>UpperBound/Objects/Columns</code>）と、鎖 <code>chain</code>・核の積 <code>kernelProduct</code>・二重の持ち上げ（<code>UpperBound/Objects/LiftChains</code>）、合成持ち上げ <code>compositeLift</code>、下の鎖 <code>lowerChain</code>。(2) ② の階数 1 の核 <code>LValueData.liftKernel</code> と持ち上げ <code>trivialLift</code>（<code>OneLift/HeckeValues</code>）。(3) 下界の補助形式の最後の道の核 <code>lastPathKernel</code>（<code>Determinant/AuxiliaryForms</code>。節「下界 C と ① の間」の道 2）。(4) 行列式の側の <code>DescentPair.thetaLift</code>（<code>Determinant/Norms</code>）は <code>Kernel</code> を使わない別の構成（フォック模型の最高ベクトルのデータでの持ち上げ）。</li>
 <li><b>分布</b>：中心を直接使う New の宣言は 55（主張・型に出る 39）。推移的に依存する New の宣言は 243（New の 2%）で、② の側 <code>OneLift.HeckeValues</code>（36%）、上界の <code>UpperBound.Divisibility</code>（15%）・<code>UpperBound.Objects</code>、まとめの <code>Reduction.ShortAndEnough</code>（80%）、下界の <code>Determinant</code> に集まる。ヤング図形（New の 4%）と同じく、少数の宣言の型に出て、上界・下界のまとめに広がる形。</li>
 <li><b>核の持ち上げが本物のテータ持ち上げであること</b>：Lib <code>isThetaLift_thetaKernel</code>（<code>DefiniteThetaLift.lean:273</code>）は、jet の核の持ち上げがテータ積分（<code>IsThetaLift</code>）を計算していると述べる（docstring：Howe の (GL n′, GL n) 双対性の帰結）。これを直接使う New の宣言はシーソーの展開の一か所だけ（<code>exists_unfoldStage_eq_algFormCoeff_of_sourceFn</code>）で、依存するのは A(a)・A(b)・B（とその上）。① ③ と下界 C は使わない。{TAG['ai']} jet の評価と持ち上げの評価は「jet の核」として閉じた形で行い、それが本当のテータ対応であることは、シーソー恒等式（下の鎖のポアンカレ級数 = 合成持ち上げ）を示す所でだけ要る。</li>

@@ -265,29 +265,15 @@ lemma IsThetaProduct.exists_smul_vacElem_eq_sum [DecidableEq n] {V : Space (P.E 
   exists_smul_vac_eq_sum (δ := (P.q₁ s * (1 : ℕ+) : P.E s)) (by simp [mul_mem])
     (ne (P.q₁ s ^ 2)) (by simp [sq]) hF.isThetaFunction hF.theta_eq_one
 
-/-- The rank-one normalization and the conjugation argument can use the same period
-representatives for the CM theta product and its vacuum expansion. -/
+/-- A level-one CM theta product together with its expansion of a nonzero multiple of the vacuum. -/
 private lemma exists_isThetaProduct_cmCurve_and_vacuumExpansion [DecidableEq n]
     (V : Space (P.E s) n ε) [V.IsStd] :
     ∃ F : 𝒮 V, IsThetaProduct V P.cmCurve P.cmPeriod 1 F ∧
       ∃ c ≠ (0 : ℂ), ∃ (Γ : Type) (_ : Fintype Γ) (a : Γ → n → 𝔸f (P.E s)) (b : n → 𝔸f (P.E s)),
         card Γ = (P.q₁ s ^ 2) ^ card (NumberField.InfinitePlace (P.E s) × n) ∧
         c • V.vacElem = ∑ j : Γ, V.finHeisenbergOp (a j) (V.ϱ (finVec b) F) := by
-  let δ : P.E s := P.q₁ s
-  have hδ : (δ : 𝔸f (P.E s)) ∈ Ô (P.E s) := by
-    simp only [δ, map_natCast]
-    exact natCast_mem _ _
-  have hN_ne := ne (P.q₁ s ^ 2)
-  have hN : δ * star δ = (P.q₁ s ^ 2 : ℕ) := by simp [δ, sq]
-  obtain ⟨Y, _, points, hy⟩ := exists_isRepresentativeSystem_inv_smul (n := n) hδ hN_ne hN
-  obtain ⟨Γ, _, periods, hγ⟩ := exists_isRepresentativeSystem_star_smul (n := n) hδ hN_ne hN
-  obtain ⟨q, hq⟩ := Function.ne_iff.1 V.entireTheta_vacElem_ne_zero
-  obtain ⟨F, hF⟩ := exists_isThetaProduct_of_fourierRepresentatives V (e := 1)
-    (by simpa using cmPeriod_mem_cmCurve_lattice (P := P))
-    (by simp [QuadField.area_eq_of_eq_scaledIdeal latticeModule_cmCurve])
-    (by simpa [δ] using hy) (by simpa [δ] using hγ) hq
-  exact ⟨F, hF, exists_smul_vac_eq_sum_of_fourierRepresentatives hδ hN_ne hN
-    (by simpa [δ] using hF.isThetaFunction) hF.theta_eq_one hy hγ⟩
+  obtain ⟨F, hF⟩ := exists_isThetaProduct_cmCurve V
+  exact ⟨F, hF, hF.exists_smul_vacElem_eq_sum⟩
 
 end ThetaProduct
 

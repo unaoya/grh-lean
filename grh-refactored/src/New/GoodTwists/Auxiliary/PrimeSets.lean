@@ -1,6 +1,5 @@
 module
 
-public import Lib.Adelic.FiniteAdeles.Basic
 public import Lib.ClassField.Places.DecompositionCompletion
 
 /-!

@@ -306,7 +306,9 @@ noncomputable def polynomialActionFamily (u : Y → O[G] →ₐ[O] Matrix σ σ 
     (lift O (Matrix σ σ L) G).symm ((ofId O L).mapMatrix.comp (u x))
   lift S (Matrix σ σ (Y → L)) G (piRingEquiv.symm.toMonoidHom.comp (.pi uL))
 
-/-- Specification of the expression from `exists_family_algHom_charpoly_mem`. -/
+/-- The family `ρ = polynomialActionFamily u` evaluates at each `x` as
+`ρ (mapRingHom G κ r) i j x = algebraMap O L (u x r i j)` for `r : O[G]`.
+For each `a : S[G]`, every coefficient of `(ρ a).charpoly` lies in the image of `S`. -/
 lemma polynomialActionFamily_spec (u : Y → O[G] →ₐ[O] Matrix σ σ O)
     (κ : O →+* S) (hκ : (algebraMap S (Y → L)).comp κ = algebraMap O (Y → L))
     (h_coeff : ∀ (g : G) (k : ℕ),

@@ -4,14 +4,7 @@ public import Lib.GaloisRep.Main.SelmerModules
 public import Lib.GaloisRep.Main.LocalConditions
 public import Lib.General.NumberTheory.PadicLimitsValuation
 public import New.Setting.AdmissibleData
-public import New.NumberTheory.Fields.DataExistence.LevelRange
-public import New.NumberTheory.PrimeSums
-public import New.Setting.CMConstants.VacuumCMConstants
-public import New.ThetaFunction.Vacuum.IntegralVacuum
-public import Lib.CM.FiniteLattices
-public import Lib.Weil.ThetaFunctionals.CanonicalTheta
 public import New.ThetaFunction.Vacuum.TightFrames
-public import New.NumberTheory.Zeros.PrimeError
 
 /-!
 # Local loss above ℓ: main summand weights, b-places, crystalline relations and crystalline colength

@@ -31,8 +31,8 @@
 | `Kernel.conjGrowth` | ThetaLift.Chain.KernelConjugateGrowth:23 | Data whose jet maps after all Weil translates multiply the conjugated Gram norm by at most `c`. |
 | `Kernel.raises` | ThetaLift.Chain.KernelGauge:30 | The data `Φ` whose kernel multiplies the `p`-adic gauge by at most `c`: for all `g`, `h` and `ξ`, the gauge at `h * d'` of `jetMap (ω (g, h) Φ) ξ` is at most `max c 0` times the gauge at `g * d` of `ξ`. |
 | `liftAtN` | ThetaLift.Chain.LiftsAtLevelPrime:67 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
-| `chainOfTensor` | ThetaLift.ColumnLiftData:648 | The chain of double lifts of a form on `X_0`, as a linear function of the tensor of data. |
-| `liftKernel` | ThetaLift.ColumnLiftData:499 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
+| `chainOfTensor` | ThetaLift.ColumnLiftData:644 | The chain of double lifts of a form on `X_0`, as a linear function of the tensor of data. |
+| `liftKernel` | ThetaLift.ColumnLiftData:495 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
 | `LValueData.liftKernel` | ThetaLift.HeckeValues.CriticalCharacterPairLift:181 | The theta kernel `New.thetaKernel` between the standard spaces of ranks `1` and `card n`, for the weight and the characters of `X`, with derivatives scaled by `1`. |
 | `IsJointlyInvariant` | ThetaLift.LiftChains:162 | Joint invariance: the tensor ∑_{x∈s} L_x ⊗ Φ_{x,m−1} ⊗ ⋯ ⊗ Φ_{x,0} is unchanged by the joint action of every tuple a with a_j ∈ K_j and a_j = 1 for j ≥ m, as tested against all linear maps β from S_{m−1} ⊗ ⋯ ⊗ S_0 to the Weyl module `WeylIn |
 | `chain` | ThetaLift.LiftChains:55 | The chain of j theta lifts with data Φ_0, …, Φ_{j−1}. |
@@ -41,7 +41,7 @@
 | `tensorChainEvaluation` | ThetaLift.LiftChains:149 | Fix `φ` and `g`. |
 | `twoKernelAction` | ThetaLift.LiftChains:142 | For a_j in `Gf E (n j)`, the operator ω(a_{2i}, a_{2i+1}) ⊗ ω(a_{2i+1}, a_{2i+2}) on the space S_{2i} ⊗ S_{2i+1}. |
 
-### 2. 中心に依存する New の宣言（推移的）：261（New 全体 11433 の 2%）
+### 2. 中心に依存する New の宣言（推移的）：247（New 全体 11442 の 2%）
 
 | フォルダ（New） | 中心に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
@@ -49,42 +49,42 @@
 | `ThetaLift.Chain` | 25 | 44 | 57% |
 | `LowerBound.AuxiliaryForms` | 23 | 353 | 7% |
 | `UpperBound.Divisibility` | 16 | 26 | 62% |
-| `ThetaLift.ColumnLiftData` | 15 | 53 | 28% |
-| `LowerBound.HeckeValues` | 14 | 40 | 35% |
+| `ThetaLift.ColumnLiftData` | 16 | 55 | 29% |
+| `LowerBound.HeckeValues` | 14 | 41 | 34% |
 | `ThetaLift.LiftChains` | 14 | 18 | 78% |
-| `UpperBound.TheoremAIndex` | 12 | 14 | 86% |
+| `GoodTwists.Statement` | 11 | 18 | 61% |
 | `UpperBound.Seesaw` | 11 | 88 | 12% |
-| `UpperBound.Size` | 10 | 14 | 71% |
 | `ThetaLift.PairLifts` | 10 | 16 | 62% |
-| `GoodTwists.Statement` | 9 | 16 | 56% |
-| `GoodTwists.Selmer` | 7 | 539 | 1% |
+| `GoodTwists.Selmer` | 7 | 528 | 1% |
+| `ThetaLift.ChainDatumExpansion` | 7 | 29 | 24% |
 | `JetEstimates.Kernels` | 6 | 28 | 21% |
 | `JetEstimates.AlgebraicPartIntegrality` | 6 | 6 | 100% |
-| `UpperBound.NormalizedPoincare` | 5 | 11 | 45% |
+| `UpperBound.Size` | 6 | 19 | 32% |
 | `Main` | 5 | 5 | 100% |
-| `ThetaLift.ChainDatumExpansion` | 5 | 25 | 20% |
+| `UpperBound.ProjectedPoincareIndex` | 5 | 7 | 71% |
 | `UpperBound.ProjectedPoincare` | 5 | 5 | 100% |
 | `GoodTwists.FitTwistsExist` | 4 | 22 | 18% |
 | `ThetaLift.RamifiedLiftVanishing` | 4 | 5 | 80% |
-| `LowerBound.Twist` | 4 | 13 | 31% |
 | `OneSidedBound` | 4 | 9 | 44% |
-| `UpperBound.TheoremASpanning` | 2 | 2 | 100% |
+| `LowerBound.Twist` | 2 | 13 | 15% |
 | `JetEstimates.HeckeValues` | 2 | 4 | 50% |
 | `JetEstimates.Divisibility` | 2 | 91 | 2% |
 | `UpperBound.ProjectedPoincareNorm` | 2 | 6 | 33% |
 | `MainInequality` | 1 | 1 | 100% |
-| `LowerBound.ComparisonHeights` | 1 | 40 | 2% |
+| `UpperBound.TheoremASpanning` | 1 | 1 | 100% |
+| `LowerBound.ComparisonHeights` | 1 | 41 | 2% |
 | `LowerBound.TwistRatios` | 1 | 1 | 100% |
+| `GoodTwists.GaloisRepresentations` | 1 | 191 | 1% |
 
 ### 3. New の中の具体的な持ち上げ
 
 | 持ち上げ | 宣言 | 場所 | 直接使う New | 推移的に依存する New | 依存する主な部品 |
 |---|---:|---:|---:|---:|---:|
-| 上界の鎖の核 | `liftKernel` | ThetaLift.ColumnLiftData:499 | 56 | 119 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、主不等式 |
-| 鎖 | `chain` | ThetaLift.LiftChains:55 | 16 | 78 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
-| 核の積 | `kernelProduct` | ThetaLift.LiftChains:181 | 7 | 58 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
-| 合成持ち上げ | `compositeLift` | ThetaLift.ColumnLiftData:653 | 16 | 43 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、主不等式 |
-| 下の鎖 | `lowerChain` | ThetaLift.RowChain:227 | 23 | 76 | A(a)、A(b)、下界 C、主不等式 |
+| 上界の鎖の核 | `liftKernel` | ThetaLift.ColumnLiftData:495 | 54 | 105 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、主不等式 |
+| 鎖 | `chain` | ThetaLift.LiftChains:55 | 16 | 66 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
+| 核の積 | `kernelProduct` | ThetaLift.LiftChains:181 | 7 | 45 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
+| 合成持ち上げ | `compositeLift` | ThetaLift.ColumnLiftData:649 | 15 | 31 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、主不等式 |
+| 下の鎖 | `lowerChain` | ThetaLift.RowChain:227 | 23 | 62 | A(a)、A(b)、下界 C、主不等式 |
 | ② の階数 1 の核 | `LValueData.liftKernel` | ThetaLift.HeckeValues.CriticalCharacterPairLift:181 | 2 | 100 | ② 大きさ＝L 値、下界 C、主不等式 |
 | ② の持ち上げ | `LValueData.pairLift` | ThetaLift.HeckeValues.CriticalCharacterPairLift:237 | 31 | 88 | ② 大きさ＝L 値、下界 C、主不等式 |
 | 行列式の側の持ち上げ | `DescentPair.thetaLift` | ThetaLift.Norms.AdjointThetaLift:207 | 20 | 130 | ② 大きさ＝L 値、下界 C、主不等式 |
@@ -103,17 +103,17 @@
 | 定理「衝突だけが失う」 | `le_divisibilityBound` | — | 0 |
 | 合成持ち上げの整除性 | `localSourceModule_spec` | ○ | 24 |
 | 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | ○ | 21 |
-| A(a) | `span_short_integralRamified_eq_top` | ○ | 30 |
-| A(b) | `indexLe_normalizedPoincare` | ○ | 33 |
+| A(a) | `span_setOf_normSqAt_projectedPoincare_le_eq_top` | ○ | 30 |
+| A(b) | `signedIndexAtLe_projectedPoincare` | ○ | 33 |
 | B | `exists_le_finrank_iSup_map_goodPoincare` | — | 1 |
-| 下界 C | `integral_forms_long` | ○ | 30 |
+| 下界 C | `integral_forms_long_of_signedIndexAtLe` | ○ | 30 |
 | 主不等式 | `star_inequality` | ○ | 34 |
 
 ### 5. jet の核の持ち上げが本物のテータ持ち上げを計算すること（`isThetaLift_thetaKernel`、Lib.Weil.CompactLift.DefiniteThetaLift:354）
 
 Let `(κ, e)` go up from rank `n > 0` to rank `n' > 0` along `eb`, let `a o n` and `a o n'` be characters at the ranks `n` and `n'` of weights `ea` and `eb` (with residue-field characters `ψ o`, `ψ' o` at the finite places), let `c ≠ 0` and 
 
-これに依存する New の宣言：44。フォルダ：`UpperBound.TheoremAIndex`（11）、`UpperBound.Seesaw`（9）、`Main`（5）、`UpperBound.ProjectedPoincare`（5）、`UpperBound.NormalizedPoincare`（5）、`OneSidedBound`（4）、`UpperBound.TheoremASpanning`（2）、`UpperBound.ProjectedPoincareNorm`（2）、`MainInequality`（1）
+これに依存する New の宣言：31。フォルダ：`UpperBound.Seesaw`（9）、`UpperBound.ProjectedPoincare`（5）、`Main`（5）、`OneSidedBound`（4）、`UpperBound.ProjectedPoincareIndex`（4）、`UpperBound.ProjectedPoincareNorm`（2）、`UpperBound.TheoremASpanning`（1）、`MainInequality`（1）
 
 直接使う New の宣言：`exists_unfoldStage_eq_algFormCoeff_of_sourceFn`（UpperBound.Seesaw.UnfoldingStages:307）
 
