@@ -1,0 +1,14 @@
+{
+ "B0 出口（定理 B）": ["New.Spanning.EnoughForms"],
+ "B1 少ない平行移動で張る（線形代数）": ["New.Spanning.Abstract.FewTranslates"],
+ "B2 正型の関数と特異な小行列式": ["New.Spanning.Abstract.PositiveType"],
+ "B3 D への当てはめ（目標の次元、一つの平行移動）": ["New.Spanning.SecondMoment.SpanningTheorem"],
+ "B4 二次モーメントの組み立て": ["New.Spanning.SecondMoment.MomentBounds"],
+ "B5 数体の周波数の和": ["New.Spanning.MainTerm.Frequencies"],
+ "B6 大域の篩（片側ポアソン和）": ["New.Spanning.MainTerm.GlobalSieve"],
+ "B7 振幅の局所化（クルースターマン和）": ["New.Spanning.MainTerm.CosetAmplitude","New.Spanning.MainTerm.KloostermanSum","New.Spanning.MainTerm.GlobalToLocal"],
+ "B8 ジーゲルの一歩": ["New.Spanning.MainTerm.SiegelTopBound"],
+ "B9 有限素点の篩の系（固定した直線）": ["New.Spanning.MainTerm.FixedLines","New.Spanning.MainTerm.FiniteSieveSystem"],
+ "B10 主項の評価（組み立て）": ["New.Spanning.MainTerm.EnergyEstimate"],
+ "B11 有限素点の最後の成分の密度": ["New.Spanning.LocalDensities.FinitePlaces"]
+}
