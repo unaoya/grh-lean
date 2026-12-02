@@ -995,3 +995,9 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 - 割り切れ方：`gaugeLe_chainCombination`・`IsWeakChainDatum.gaugeLe_chain` は、一般の ψ、一般のデータ（作用素 t_j つき）、基点 d_j つきで、一段の評価は仮定 `raises`。
 揃えるなら、大きさの側にも「各データが、ノルムを e^{r_j} 倍以下にするなら、反復持ち上げは、ノルムを（係数の絶対値の和）× e^{Σ r_j} 倍以下にする」という一般の形の補題を置き、今のサブゴールをその系にする（中身の `apply_kernelProduct_le_prod_mul` は、もう両方が使っている）。効き目：二つの定理の「サブゴール ＝ 値の有限和 ＋ 一段の評価」が、同じ形の二つの宣言として並ぶ。文書の対応表の一行が、そのまま Lean の対応になる。人に聞いてから。
 
+
+## 2026-12-02 の追記：候補 105（#Ḡ も、c_B と同じく正規化の定数の側へ。まだ依頼していない）
+
+人の指摘：c_B と同じく、#Ḡ も 0 でない自然数なので、外に出せるはず。Lean を読むと、その通り：`goodProjTranslate s = (#Ḡ : ℂ) • e₀ ∘ (s の作用)`（`AutomorphicForm/GoodProjection.lean:62`）。#Ḡ の役割は、e₀ の係数の分母を払うこと（`goodProjTranslate_mem_integralForm` が `isChar_card_mul_coeff.isIntegral` を使う）。大きさの側（`normSqAt_goodProjTranslate_le`）では、損をする側にしか出ない。定理 B の側（`Spanning`、`PoincareMap`）は像しか使わない。
+案：正規化の定数を c = c_B·#Ḡ（正の有理数）にまとめ、掛ける前の写像を e₀ s (c_ss⁻¹ 𝒫 φ) にする。c の性質：|c|_p = p^{g_p}·|#Ḡ|_p、log c ≤ −Σ gain log p + log #Ḡ + 誤差。掛ける前の写像の主張：大きさは「e₀ s はノルムを増やさない」（中心の冪等元は直交射影。候補 99 の結果に乗る）、割り切れ方は「e₀ s は、分母を高々 #Ḡ だけ増やす」。c_ss は、0 でない複素数というだけ（有理数でなく、式も無い）なので、同じようには出せない。
+候補 100 の続き。候補 99・100 が印になって届いてから、依頼にする。影響の範囲は c_B より広い（`goodProjTranslate`・`goodPoincare` を、定理 B の側も使う。主張は変わらず、定数倍の扱いが変わる見込み）。
