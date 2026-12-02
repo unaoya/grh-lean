@@ -1772,6 +1772,20 @@ New/MainInequality/
 
 **H. Lib の仮のフォルダ名。**`Lib.General.FiniteGL`、`Lib.General.LinearAlgebra.SchurModule` は、そのまま。`Lib.Weil.ExchangeCharacters` は、作る前に、中身を言う名前に（中身は $U(1)$ の馴分岐の指標と分裂指標。使い手は交換だけでなく、ヴェイユ表現とテータ持ち上げも。例：`Lib.Weil.TameCharacters`。案があれば、それで）。
 
+### 候補 139：Lib の、使われていない宣言を消す（2026-12-03。人が決めた。送った。候補 135 の段 1 が済んだ後。レーンは監視に任せる）
+
+**一覧。**`study/notes/lib-unused-candidates.tsv`（237 宣言。Lib の下調べ三本の合計。自動生成の名前、simp・ext の補題、instance、構造体の欄は除いてある）。印 snap-20261202-13 の時点の名前とモジュールなので、その後に動いたものは、名前で引き直す。もう無いもの、使われるようになったものは、外す。
+
+**やり方。**
+1. 一覧の宣言を、まとまり（ファイルか、フォルダ）ごとに消して、全体のビルドと、五つの主定理の型・公理を確かめる。通らなかったものは残し、何が使っていたかを報告に書く（依存のデータに出ない使われ方：dsimp が使う rfl の補題、`@[simps]`、`to_additive`、instance の解決）。
+2. 「定義＋`_spec`」の組は、組ごと消す。片方だけ使われている組は、残す。
+3. **消さずに、一覧で報告するもの**（冒頭の注釈で主結果とされているのに、使われていないもの。途中で証明の筋が変わった跡かもしれないので、人が見る）：`PadicHodge/KummerCharts/Bicommutant` の $S[E/p]$ の閉包の 5 宣言、`PadicHodge/Kisin/RadiusLemma` の 2 宣言、`ClassField/HeckeCharacter/SplittingCharacters` の分裂指標の言い換えの 8 宣言。ほかにも、注釈が主結果と書いているものが見つかれば、同じ扱いに。
+4. 消した後、冒頭の注釈の「主な結果」の一覧が、中身と合っているかを見る（消した宣言を挙げたままにしない）。
+
+**New の側**（下調べで、`star_inequality` の閉包の外と分かっている宣言：Setting・NumberTheory で約 20、YoungDiagram で 14。`study/notes/findings-setting-numbertheory-structure.md` 8.2 節、`findings-youngdiagram-structure.md` 7.2 節）は、主不等式の後の側（判定法、D の存在）が使うものを含むので、今回は対象にしない。
+
+**報告。**消した数、残した数と理由、3 の一覧。五つの主定理と Statements は不変。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
