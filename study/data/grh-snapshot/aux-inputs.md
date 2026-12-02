@@ -4,9 +4,9 @@
 
 | 入力 | 場所 | 種類 | 閉包（New） | この入力だけ | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | sharpnessVacuumScale_spec | exists_isRegularFamily | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `span_short_lifts_eq_top` | LowerBound.AuxiliaryForms.SpanningForms:848 | thm | 2343 | 817 | ○ |  |  |  | Short forms with integral lifts span the forms of principal level, for the given period transfer factors. |
-| `exists_firstPathPeriodTransfer` | LowerBound.AuxiliaryForms.SpanningForms:456 | thm | 1416 | 11 |  |  |  |  | The analytic period transfer provides the factors and the proportionality at the restriction point. |
-| `IsFirstPathPeriodTransfer` | LowerBound.AuxiliaryForms.SpanningForms:450 | def | 773 | 310 |  |  |  |  | The proportionality at the fixed restriction point after the period transfer. |
+| `span_short_lifts_eq_top` | LowerBound.AuxiliaryForms.SpanningForms:849 | thm | 2343 | 813 | ○ |  |  |  | Short forms with integral lifts span the forms of principal level, for the given period transfer factors. |
+| `exists_firstPathPeriodTransfer` | LowerBound.AuxiliaryForms.SpanningForms:457 | thm | 1420 | 11 |  |  |  |  | The analytic period transfer provides the factors and the proportionality at the restriction point. |
+| `IsFirstPathPeriodTransfer` | LowerBound.AuxiliaryForms.SpanningForms:451 | def | 773 | 310 |  |  |  |  | The proportionality at the fixed restriction point after the period transfer. |
 | `normSqAt_goodProjTranslate_le` | ThetaLift.GoodProjectionLifts:212 | thm | 644 | 25 |  |  |  |  | Size of the good part, for the trivial twist, `σ ∈ Aut ℂ` and `s ∈ 𝖦`. |
 | `IsAuxiliaryForm` | LowerBound.Twist.LongForms:51 | inductive・主張 | 572 | 2 |  |  |  |  | A target form `y` is auxiliary for the scalars `γ ϑ`, one for each `m`-fold twist `ϑ`, if its lifts `γ ϑ • D.Θ ϑ y` are integral at primes not dividing `ϑ.normQ` and every conjugate of its lift `D.Θ 1 y` has squared norm at most `exp (2 x₁² |
 | `goodProjTranslate_mem_integralForm` | ThetaLift.GoodProjectionLifts:39 | thm | 565 | 1 |  |  |  |  | Passage to the good part keeps integrality. |
@@ -20,8 +20,8 @@
 
 |  | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 1 `span_short_lifts_eq_top` | — | 1405 | 773 | 606 | 558 | 551 | 551 |
-| 2 `exists_firstPathPeriodTransfer` | 1405 | — | 773 | 489 | 461 | 454 | 454 |
+| 1 `span_short_lifts_eq_top` | — | 1409 | 773 | 606 | 558 | 551 | 551 |
+| 2 `exists_firstPathPeriodTransfer` | 1409 | — | 773 | 489 | 461 | 454 | 454 |
 | 3 `IsFirstPathPeriodTransfer` | 773 | 773 | — | 459 | 456 | 449 | 449 |
 | 4 `normSqAt_goodProjTranslate_le` | 606 | 489 | 459 | — | 560 | 564 | 551 |
 | 5 `IsAuxiliaryForm` | 558 | 461 | 456 | 560 | — | 557 | 551 |

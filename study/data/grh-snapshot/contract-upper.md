@@ -7,10 +7,9 @@ X → Y は「X の証明（か定義）から、ほかの節点を通らずに 
 | A(a) | ① | ○ | ○ | ○ |
 | A(b) | ③ | ○ | ○ | ○ |
 | 下界 C | ① | ○ | ○ | ○ |
-| 主不等式（上界の組み立てを含む） | A(a) | ○ | ○ | ○ |
-| 主不等式（上界の組み立てを含む） | A(b) | ○ | ○ | ○ |
 | 主不等式（上界の組み立てを含む） | B | ○ | ○ | ○ |
-| 主不等式（上界の組み立てを含む） | 下界 C | ○ | ○ | ○ |
+| 主不等式（上界の組み立てを含む） | ① | ○ | ○ | ○ |
+| 主不等式（上界の組み立てを含む） | ③ | ○ | ○ | ○ |
 
 （「全部」は共有の補助の証明 `_proof_N` だけを通る辺も除いた見方。ほかの二つは depgraph の view の定義どおり。）
 
@@ -19,7 +18,7 @@ X → Y は「X の証明（か定義）から、ほかの節点を通らずに 
 ```mermaid
 flowchart TD
   n0["①<br/>sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"]
-  n1["③<br/>norm_jet_minorProd_jetSeries_le"]
+  n1["③<br/>norm_schurJet_jetSeries_le_of_charges"]
   n2["A(a)<br/>span_short_integralRamified_eq_top"]
   n3["A(b)<br/>indexLe_normalizedPoincare"]
   n4["B<br/>exists_le_finrank_iSup_map_goodPoincare"]
@@ -29,9 +28,8 @@ flowchart TD
   n5 --> n0
   n2 --> n0
   n6 --> n4
-  n6 --> n3
-  n6 --> n5
-  n6 --> n2
+  n6 --> n1
+  n6 --> n0
 ```
 
 ### 見方：存在を除く
@@ -39,7 +37,7 @@ flowchart TD
 ```mermaid
 flowchart TD
   n0["①<br/>sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"]
-  n1["③<br/>norm_jet_minorProd_jetSeries_le"]
+  n1["③<br/>norm_schurJet_jetSeries_le_of_charges"]
   n2["A(a)<br/>span_short_integralRamified_eq_top"]
   n3["A(b)<br/>indexLe_normalizedPoincare"]
   n4["B<br/>exists_le_finrank_iSup_map_goodPoincare"]
@@ -49,9 +47,8 @@ flowchart TD
   n5 --> n0
   n2 --> n0
   n6 --> n4
-  n6 --> n3
-  n6 --> n5
-  n6 --> n2
+  n6 --> n1
+  n6 --> n0
 ```
 
 ### 見方：定義の中の定理を除く
@@ -59,7 +56,7 @@ flowchart TD
 ```mermaid
 flowchart TD
   n0["①<br/>sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"]
-  n1["③<br/>norm_jet_minorProd_jetSeries_le"]
+  n1["③<br/>norm_schurJet_jetSeries_le_of_charges"]
   n2["A(a)<br/>span_short_integralRamified_eq_top"]
   n3["A(b)<br/>indexLe_normalizedPoincare"]
   n4["B<br/>exists_le_finrank_iSup_map_goodPoincare"]
@@ -69,8 +66,7 @@ flowchart TD
   n5 --> n0
   n2 --> n0
   n6 --> n4
-  n6 --> n3
-  n6 --> n5
-  n6 --> n2
+  n6 --> n1
+  n6 --> n0
 ```
 

@@ -1,6 +1,6 @@
 module
 
-public import New.JetEstimates.Sharpness.OneCurve
+public import New.ThetaFunction.FormalGroup.OneCurve
 public import Mathlib.NumberTheory.Padics.Hensel
 
 /-!

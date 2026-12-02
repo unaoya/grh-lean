@@ -1,5 +1,6 @@
 module
 
+public import New.NumberTheory.Fields.PrimePartners
 public import New.ThetaFunction.FormalGroup.Exponent
 public import New.ThetaFunction.FormalGroup.NormalForm
 public import New.ThetaFunction.FormalGroup.Resolution
@@ -103,14 +104,6 @@ lemma piPrimeInt_dvd_iff {d p : ℕ} [PrimeSevenModEight d] [Fact p.Prime] [Padi
   dvd_iff_norm_le
 
 namespace Parameters
-
-/-- The partner `-p ^ e τ` of an infinite place `τ` of `E`. Here `P` fixes the prime `d` and the
-modulus `q₀`, and `E = P.E s` is `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined,
-`s` being the level in the tower of these fields. The infinite places `P.Φ s` of `E` form the group
-`Gal(E/K) = (ℤ/q₁)ˣ`, and the partner is the product of `τ` with `P.placeOfInt s (-p ^ e)`, the
-place of the class of `-p ^ e` modulo `q₁` (the identity if this class is not a unit). -/
-noncomputable def partner (P : Parameters) (s p e : ℕ) (τ : P.Φ s) : P.Φ s :=
-  P.placeOfInt s (-p ^ e) * τ
 
 /-- Let `p` be non-split in `K = ℚ(√-d)` (`χ_K(p) ≠ 1`) and let `ϖ` have valuation
 `ρ_p = varpiValuation P.d p`, which is `1 / (p² - 1)` if `p` is inert and `1 / (2 p - 2)` if

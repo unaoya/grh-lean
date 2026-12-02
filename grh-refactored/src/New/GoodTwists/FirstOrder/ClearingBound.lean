@@ -31,7 +31,7 @@ classes, the places above `p₀ p₁` (the principal level `D.M`), the idempoten
 and the congruences between the characters `O(-e)`. Here `D.f` is the number of infinite places of
 `E`, `D.halfGap = D.r ^ 8`, and `D.chosenGroupOrder` is the product of the orders of
 `GL (D.r * D.t)` over the residue fields at the chosen places above `p₀` and `p₁`. -/
-noncomputable def denominatorError : ENNReal :=
+noncomputable def denominatorError : ℕ :=
   D.t * padicValNat ℓ (oddClassBound D) + 8 * D.f * D.t * padicValNat ℓ D.chosenGroupOrder +
     2 * padicValNat ℓ D.chosenGroupOrder +
     ((4 * D.t + 1) * D.halfGap ^ 22 + D.halfGap) * padicValNat ℓ D.chosenGroupOrder
@@ -41,7 +41,7 @@ summand at `ℓ`, where `N = D.chosenGroupOrder`. Here `loc_ℓ = localDefectBou
 defect, `e'_ℓ = twistError ℓ D` is the number `(4 f + 3) r v_ℓ(N) + 2 ^ (-ℓ)` allowed for the Selmer
 length and for the ramification of a twist, and `e_ℓ` is the error term `denominatorError`. -/
 noncomputable def clearingBound : NNReal :=
-  localDefectBound D ℓ + (1 + 2 * D.t) * twistError ℓ D + (denominatorError D ℓ).toNNReal +
+  localDefectBound D ℓ + (1 + 2 * D.t) * twistError ℓ D + denominatorError D ℓ +
     padicValNat ℓ D.chosenGroupOrder
 
 end New.Selmer

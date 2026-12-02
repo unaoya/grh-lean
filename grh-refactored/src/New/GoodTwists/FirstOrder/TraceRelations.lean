@@ -94,19 +94,6 @@ lemma eventually_length_shaOdd_le [ThePrime ℓ] : ∀ᶠ O : CoeffRing ℓ in a
     (Nat.find_spec (exists_length_shaOdd_le D.cyclotomicConductor D.t D.E D.algebraMap_mem_cycloField))
   exact (eventually_exists_isPrimitiveRoot _).mono fun O hO ↦ h_odd ℓ O ⟨hO, inferInstance⟩
 
-/-- The error term `denominatorError D ℓ` is the cast of a natural number, a combination of the
-`ℓ`-adic valuations of `oddClassBound D` and `D.chosenGroupOrder`. -/
-lemma denominatorError_eq_natCast :
-    denominatorError D ℓ =
-      ((D.t * padicValNat ℓ (oddClassBound D) + 8 * D.f * D.t * padicValNat ℓ D.chosenGroupOrder +
-        2 * padicValNat ℓ D.chosenGroupOrder +
-        ((4 * D.t + 1) * D.halfGap ^ 22 + D.halfGap) * padicValNat ℓ D.chosenGroupOrder : ℕ) :
-          ℝ≥0∞) := by
-  simp [denominatorError]
-
-lemma denominatorError_ne_top : denominatorError D ℓ ≠ ⊤ :=
-  (denominatorError_eq_natCast D ℓ).trans_ne (ENNReal.natCast_ne_top _)
-
 variable {D ℓ}
 
 /-- Let `1 ≤ r' ≤ D.r` and `t' ≤ D.t`. Let `sel` and `ram` be at most the allowance
@@ -129,7 +116,7 @@ lemma add_denominatorError_le_mul_clearingBound {r' t' : ℕ} (hr' : r' ∈ Set.
     _ = r' * loc + 1 * ((1 + 2 * D.t) * err + denominatorError D ℓ + v) := by ring
     _ ≤ r' * loc + r' * ((1 + 2 * D.t) * err + denominatorError D ℓ + v) := by gcongr
     _ = r' * clearingBound D ℓ := by
-      simp [clearingBound, err, loc, v, coe_toNNReal (denominatorError_ne_top D ℓ), mul_add,
+      simp [clearingBound, err, loc, v, mul_add,
         add_assoc]
 
 /-- The cost of `t' ≤ D.t` characters, an inequality between numbers. Let `v` be the `ℓ`-adic
@@ -147,6 +134,7 @@ lemma mul_padicValNat_add_le_add_denominatorError {t' h k nTest nDetect : ℕ} (
       (k + 1) * (D.halfGap * h : ℕ) + 2 * padicValNat ℓ D.chosenGroupOrder ≤
       2 * t' * ram + denominatorError D ℓ := by
   unfold denominatorError
+  push_cast
   set v : ℕ := padicValNat ℓ D.chosenGroupOrder
   set odd : ℕ := padicValNat ℓ (oddClassBound D)
   -- the multiples of `sep`, counted in `ℕ`
@@ -198,8 +186,9 @@ lemma ribetCocycles.mem_selmerModule [Fintype Y] {u : Y → AbsGal D →* Matrix
     (hzL : z ∈ obeying L (QuotSpan b)) : z ∈ selmerModule ρ S L (QuotSpan b) := by
   -- By Artin–Rees the pairs `(u g - 1 + b ^ k • v, z g)` lie in a module `W` whose elements are
   -- determined by their first coordinate.
-  let k := graphStabilizationIndex u b + 1
-  obtain ⟨h_inj, hW⟩ := graphSubrepresentation_spec u ρ hz
+  obtain ⟨k₀, hk₀⟩ := exists_graphStabilizationIndex u b
+  let k := k₀ + 1
+  obtain ⟨h_inj, hW⟩ := graphSubrepresentation_spec u ρ hz hk₀
   have h_determined {g g' : AbsGal D} {v : Y → Matrix n n O}
       (h_eq : (fun x ↦ u x g' - 1) + b ^ k • 0 = (fun x ↦ u x g - 1) + b ^ k • v) : z g' = z g := by
     have h_pair : ((fun x ↦ u x g' - 1) + b ^ k • 0, z g') =

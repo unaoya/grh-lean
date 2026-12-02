@@ -69,6 +69,7 @@ New.chosenAddCutoff._proof_1
 New.chosenCutoff._proof_1
 New.chosenRoot._proof_1
 New.cmConj._proof_1
+New.columnDetProd._proof_1
 New.diagonalWeight._proof_1
 New.exists_avatar
 New.exists_isThetaFunctional_signedSpace

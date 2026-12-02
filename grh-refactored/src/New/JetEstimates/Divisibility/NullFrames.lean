@@ -1,7 +1,8 @@
 module
 
-public import Lib.Cohomology.Etale.Basic
-public import Lib.General.Algebra.SeriesCongruences
+public import Lib.General.Algebra.AbsIntegrallyClosedLocalInstances
+public import New.JetEstimates.Divisibility.PredictedDivisibility
+public import New.NumberTheory.Size.ValuationRingRowOperations
 
 /-!
 # The change of directions
@@ -38,140 +39,6 @@ product of the moduli.
 section NullFrames
 
 open Finset Matrix
-
-open scoped Classical in
-/-- Divide values in the ambient field, returning an integral coefficient when possible. -/
-noncomputable def New.integralDirectionQuotient {p : ℕ} [Fact p.Prime]
-    (a b : valRingCp p) : valRingCp p :=
-  if h : (a : ℂ_[p]) / b ∈ valRingCp p then ⟨_, h⟩ else 0
-
-/-- Eliminate the values of a single form, with the first largest pivot in row order. -/
-noncomputable def New.directionRowOperation {p : ℕ} [Fact p.Prime] {m : ℕ}
-    (a : Fin m → valRingCp p) (α : valRingCp p) : Matrix (Fin m) (Fin m) (valRingCp p) :=
-  match (List.finRange m).argmax fun k ↦ ‖(a k : ℂ_[p])‖ with
-  | none => 1
-  | some k₀ => updateCol 1 k₀ fun k ↦ if k = k₀ then α else -integralDirectionQuotient (a k) (a k₀)
-
-/-- The row operation has determinant dividing the modulus and imposes divisibility on the form. -/
-lemma New.directionRowOperation_spec {p : ℕ} [Fact p.Prime] {m : ℕ} (a : Fin m → valRingCp p)
-    (α : valRingCp p) :
-    let u := directionRowOperation a α
-    u.det ∣ α ∧ ∀ k : Fin m, α ∣ (u *ᵥ a) k := by
-  let weight (k : Fin m) := ‖(a k : ℂ_[p])‖
-  have h_all (k : Fin m) : k ∈ List.finRange m := List.mem_finRange k
-  cases h_arg : (List.finRange m).argmax weight with
-  | none =>
-    have h_empty : List.finRange m = [] := List.argmax_eq_none.1 h_arg
-    refine ⟨?_, fun k ↦ ?_⟩
-    · have h_none : (List.finRange m).argmax (fun k ↦ ‖(a k : ℂ_[p])‖) = none := h_arg
-      simp [directionRowOperation, h_none]
-    · have h := h_all k
-      rw [h_empty] at h
-      simp at h
-  | some k₀ =>
-    have h_pivot : k₀ ∈ (List.finRange m).argmax weight := by simp [h_arg]
-    have h_max (k : Fin m) : weight k ≤ weight k₀ := List.le_of_mem_argmax (h_all k) h_pivot
-    let c (k : Fin m) := integralDirectionQuotient (a k) (a k₀)
-    have hc (k : Fin m) : a k = a k₀ * c k := by
-      obtain ⟨t, ht⟩ := dvd_iff_norm_le.2 (h_max k)
-      by_cases h₀ : (a k₀ : ℂ_[p]) = 0
-      · apply Subtype.ext
-        simp [c, integralDirectionQuotient, ht, h₀]
-      · have h_quot : (a k : ℂ_[p]) / a k₀ = (t : ℂ_[p]) := by simp [ht, h₀]
-        have h_mem : (a k : ℂ_[p]) / a k₀ ∈ valRingCp p := h_quot.symm ▸ t.property
-        have h_c : c k = t := by
-          apply Subtype.ext
-          change (integralDirectionQuotient (a k) (a k₀) : ℂ_[p]) = _
-          rw [integralDirectionQuotient, dite_eq_left h_mem]
-          exact h_quot
-        rwa [h_c]
-    let b (k : Fin m) : valRingCp p := if k = k₀ then α else -c k
-    let u : Matrix (Fin m) (Fin m) (valRingCp p) := updateCol 1 k₀ b
-    have h_u : directionRowOperation a α = u := by
-      have h_some : (List.finRange m).argmax (fun k ↦ ‖(a k : ℂ_[p])‖) = some k₀ := h_arg
-      simp [directionRowOperation, h_some, u, b, c]
-    have h_det : u.det = α := by simp [u, b, ← cramer_apply, cramer_one]
-    have h_value (k : Fin m) : (u *ᵥ a) k = b k * a k₀ + if k = k₀ then 0 else a k := by
-      have h_rest : ∑ l ∈ univ.erase k₀, u k l * a l =
-          ∑ l ∈ univ.erase k₀, if k = l then a l else 0 :=
-        sum_congr rfl fun l hl ↦ by simp [u, ne_of_mem_erase hl, Matrix.one_apply]
-      rw [mulVec, dotProduct, ← add_sum_erase univ _ (mem_univ k₀), h_rest]
-      simp [u]
-    change (directionRowOperation a α).det ∣ α ∧ ∀ k, α ∣ (directionRowOperation a α *ᵥ a) k
-    rw [h_u]
-    refine ⟨h_det.dvd, fun k ↦ ?_⟩
-    obtain rfl | hk := eq_or_ne k k₀
-    · simp [h_value, b]
-    · simp [h_value, b, hk, hc k, mul_comm]
-
-/-- Impose the congruences on a supplied list of forms by composing the row operations. -/
-noncomputable def New.directionRowOperations {p : ℕ} [Fact p.Prime] {ι : Type*} {m : ℕ}
-    (indices : List ι) (A : ι → Fin m → valRingCp p) (α : ι → valRingCp p) :
-    Matrix (Fin m) (Fin m) (valRingCp p) :=
-  indices.foldr (fun i g ↦ directionRowOperation (g *ᵥ A i) (α i) * g) 1
-
-/-- The composed operations impose every congruence on the list. -/
-lemma New.directionRowOperations_spec {p : ℕ} [Fact p.Prime] {ι : Type*} {m : ℕ}
-    (indices : List ι) (A : ι → Fin m → valRingCp p) (α : ι → valRingCp p) :
-    let g := directionRowOperations indices A α
-    g.det ∣ (indices.map α).prod ∧ ∀ i ∈ indices, ∀ k : Fin m, α i ∣ (g *ᵥ A i) k := by
-  induction indices with
-  | nil => simp [directionRowOperations]
-  | cons i indices ih =>
-    let g := directionRowOperations indices A α
-    let u := directionRowOperation (g *ᵥ A i) (α i)
-    obtain ⟨hg_det, hg_dvd⟩ := ih
-    obtain ⟨hu_det, hu_dvd⟩ := directionRowOperation_spec (g *ᵥ A i) (α i)
-    change (u * g).det ∣ ((i :: indices).map α).prod ∧
-      ∀ j ∈ i :: indices, ∀ k, α j ∣ ((u * g) *ᵥ A j) k
-    refine ⟨?_, fun j hj k ↦ ?_⟩
-    · simpa only [det_mul, List.map_cons, List.prod_cons] using mul_dvd_mul hu_det hg_det
-    · rw [← mulVec_mulVec]
-      obtain rfl | hj_old := List.mem_cons.1 hj
-      · exact hu_dvd k
-      · rw [mulVec, dotProduct]
-        exact dvd_sum fun l _ ↦ (hg_dvd j hj_old l).mul_left (u k l)
-
-/-- Let `π` divide `p`, and let `root x` be a `p ^ e`-th root of `x`. If `root π` divides the linear
-form `∑ root (y' a) * β a`, then `π` divides the pairing `∑ β a ^ p ^ e * y' a`, as `p ^ e`-th
-powers are additive modulo `p`. -/
-lemma New.dvd_sum_pow_mul_of_root_dvd {p : ℕ} [Fact p.Prime] {O n : Type*} [CommRing O] [Fintype n]
-    {π : O} (hπ : π ∣ (p : O)) {e : ℕ} {root : O → O} (h_root : ∀ x : O, root x ^ p ^ e = x)
-    {β y' : n → O} (h_dvd : root π ∣ ∑ a : n, root (y' a) * β a) :
-    π ∣ ∑ a : n, β a ^ p ^ e * y' a := by
-  have h_pow : π ∣ (∑ a, root (y' a) * β a) ^ p ^ e := by
-    simpa only [h_root] using pow_dvd_pow_of_dvd h_dvd (p ^ e)
-  have h_additive : π ∣ (∑ a, root (y' a) * β a) ^ p ^ e - ∑ a, β a ^ p ^ e * y' a := by
-    simpa only [mul_pow, h_root, mul_comm] using
-      dvd_sum_pow_sub_sum hπ univ (fun a ↦ root (y' a) * β a) e
-  exact (dvd_sub_right h_pow).1 h_additive
-
-/-- The value of the form with coefficients `∑ a, x a * y a k` on a row `u` is the pairing of `x`
-with the combination of the vectors `y · k` given by `u`. -/
-lemma New.dotProduct_sum_mul {O n : Type*} [CommRing O] [Fintype n] {h : ℕ} (u : Fin h → O)
-    (x : n → O) (y : n → ℕ → O) :
-    (u ⬝ᵥ fun k : Fin h ↦ ∑ a : n, x a * y a k) =
-      ∑ a : n, x a * (u ⬝ᵥ fun k : Fin h ↦ y a k) := by
-  simp only [dotProduct, mul_sum, mul_left_comm]
-  exact sum_comm
-
-/-- The term of the deduction, in units of `v(π)`, for a place `σ`, a partner `σ'` and an exponent
-`e`, when `κ σ h` is the number of columns of height `h` at `σ`, counted only for `h < n'`, and
-`ev` is the set of marked places. Let `t σ` be the number of columns of height one (`0` if `σ` is
-marked), `r σ` the number of columns of height other than one, and `B σ` the sum of their heights,
-that is, their number of boxes. The term is the real number
-`min (t σ / p ^ e) (r σ' + t σ') + r σ / p ^ e + min (B σ / p ^ e) (B σ')`. -/
-noncomputable def New.deductionTerm {Φ : Type*} [DecidableEq Φ] (p : ℕ) (κ : Φ → ℕ → ℕ) (n' : ℕ)
-    (ev : Finset Φ) (σ σ' : Φ) (e : ℕ) : ℝ :=
-  let t (σ : Φ) : ℕ := ∑ h ∈ range n', if h = 1 ∧ σ ∉ ev then κ σ h else 0
-  let r (σ : Φ) : ℕ := ∑ h ∈ range n', if h = 1 then 0 else κ σ h
-  let B (σ : Φ) : ℕ := ∑ h ∈ range n', h * if h = 1 then 0 else κ σ h
-  min (t σ / p ^ e : ℝ) (r σ' + t σ') + r σ / p ^ e + min (B σ / p ^ e : ℝ) (B σ')
-
-/-- The pair of heights `h` at the place `σ` and `h'` at the place `σ'` is exempt for the set `ev`
-of marked places: `h = 1`, and either `σ` is marked or `h' = 1` and `σ'` is marked. -/
-def New.IsExemptPair {Φ : Type*} (ev : Finset Φ) (σ σ' : Φ) (h h' : ℕ) : Prop :=
-  h = 1 ∧ (σ ∈ ev ∨ h' = 1 ∧ σ' ∈ ev)
 
 /-- A choice of congruences for a place (the source) and its partner: for each height `h`, which
 of four kinds of congruence are imposed on the rows of height `h`. -/
@@ -271,9 +138,9 @@ number of congruences on all columns with those at `σ` weighted by `1 / p ^ e`,
 them and the other height is one. -/
 noncomputable def New.coveringCongruenceChoice {Φ : Type*} [DecidableEq Φ] (p : ℕ)
     (κ : Φ → ℕ → ℕ) (N : ℕ) (marked : Finset Φ) (σ σ' : Φ) (e : ℕ) : CongruenceChoice :=
-  let oneCols (τ : Φ) : ℕ := ∑ h ∈ range N, if h = 1 ∧ τ ∉ marked then κ τ h else 0
-  let neOneCols (τ : Φ) : ℕ := ∑ h ∈ range N, if h = 1 then 0 else κ τ h
-  let neOneBoxes (τ : Φ) : ℕ := ∑ h ∈ range N, h * if h = 1 then 0 else κ τ h
+  let oneCols (τ : Φ) : ℕ := heightOneColumns (eraseHeightOne κ marked) N τ
+  let neOneCols (τ : Φ) : ℕ := lowColumnCount κ N τ
+  let neOneBoxes (τ : Φ) : ℕ := lowBoxCount κ N τ
   let oneAtSource : Prop := (oneCols σ / p ^ e : ℝ) ≤ neOneCols σ' + oneCols σ'
   let neOneAtSource : Prop := (neOneBoxes σ / p ^ e : ℝ) ≤ neOneBoxes σ'
   { sourceEntries h := decide (if h = 1 then σ ∉ marked ∧ oneAtSource else neOneAtSource)
@@ -290,9 +157,9 @@ lemma New.coveringCongruenceChoice_spec {Φ : Type*} [DecidableEq Φ] (p : ℕ)
       ∀ h h' : ℕ, ¬IsExemptPair marked σ σ' h h' → c.Covers h h' := by
   -- The choice always pays for the columns of height other than one at `σ`, and takes the cheaper
   -- side in two comparisons.
-  let oneCols (τ : Φ) : ℕ := ∑ h ∈ range N, if h = 1 ∧ τ ∉ marked then κ τ h else 0
-  let neOneCols (τ : Φ) : ℕ := ∑ h ∈ range N, if h = 1 then 0 else κ τ h
-  let neOneBoxes (τ : Φ) : ℕ := ∑ h ∈ range N, h * if h = 1 then 0 else κ τ h
+  let oneCols (τ : Φ) : ℕ := heightOneColumns (eraseHeightOne κ marked) N τ
+  let neOneCols (τ : Φ) : ℕ := lowColumnCount κ N τ
+  let neOneBoxes (τ : Φ) : ℕ := lowBoxCount κ N τ
   have h_deduction : deductionTerm p κ N marked σ σ' e =
       min (oneCols σ / p ^ e : ℝ) (neOneCols σ' + oneCols σ') + neOneCols σ / p ^ e +
         min (neOneBoxes σ / p ^ e : ℝ) (neOneBoxes σ') := rfl
@@ -309,16 +176,19 @@ lemma New.coveringCongruenceChoice_spec {Φ : Type*} [DecidableEq Φ] (p : ℕ)
   have source_sum : ∑ h ∈ range N, c.sourceCount h * κ σ h =
       (if oneAtSource then oneCols σ else 0) + neOneCols σ +
         if neOneAtSource then neOneBoxes σ else 0 := by
-    simp only [oneCols, neOneCols, neOneBoxes, ite_sum_zero, ← sum_add_distrib]
+    simp only [oneCols, neOneCols, neOneBoxes, heightOneColumns, lowColumnCount, lowBoxCount,
+      ite_sum_zero, ← sum_add_distrib]
     refine sum_congr rfl fun h _ ↦ ?_
     by_cases h_one : h = 1 <;> by_cases hσ : σ ∈ marked <;>
-      simp [c, CongruenceChoice.sourceCount, h_one, hσ, add_mul]
+      simp [c, CongruenceChoice.sourceCount, eraseHeightOne, h_one, hσ, add_mul]
   have partner_sum : ∑ h ∈ range N, c.partnerCount h * κ σ' h =
       (if oneAtSource then 0 else neOneCols σ' + oneCols σ') +
         if neOneAtSource then 0 else neOneBoxes σ' := by
-    simp only [oneCols, neOneCols, neOneBoxes, ite_zero_sum, ← sum_add_distrib]
+    simp only [oneCols, neOneCols, neOneBoxes, heightOneColumns, lowColumnCount, lowBoxCount,
+      ite_zero_sum, ← sum_add_distrib]
     refine sum_congr rfl fun h _ ↦ ?_
-    by_cases h_one : h = 1 <;> simp [c, CongruenceChoice.partnerCount, h_one, ite_and, add_mul]
+    by_cases h_one : h = 1 <;> by_cases hσ' : σ' ∈ marked <;>
+      simp [c, CongruenceChoice.partnerCount, eraseHeightOne, h_one, hσ', ite_not, add_mul]
   change c.cost p e N (κ σ) (κ σ') = deductionTerm p κ N marked σ σ' e ∧
       ∀ h h' : ℕ, ¬IsExemptPair marked σ σ' h h' → c.Covers h h'
   refine ⟨?_, fun (h h' : ℕ) not_exempt ↦ ?_⟩
@@ -423,17 +293,6 @@ noncomputable def New.directionCongruenceForm {p : ℕ} [Fact p.Prime] {Φ n : T
   | (e, σ, .partner, none) => fun k ↦ ∑ a : n, y σ a 0 ^ p ^ (e : ℕ) * y τ a k
   | (_, _, _, some l) => Pi.single l 1
 
-/-- The matrices of the new directions, given roots and an order of the congruences. -/
-noncomputable def New.congruenceDirectionMatrices {p : ℕ} [Fact p.Prime] {Φ n : Type}
-    [DecidableEq Φ] [Fintype n] (π : valRingCp p) (pr : ℕ → Φ → Φ) (S : Finset ℕ) (N : ℕ)
-    (κ : Φ → ℕ → ℕ) (marked : Finset Φ) (y : Φ → n → ℕ → valRingCp p)
-    (root : ℕ → valRingCp p → valRingCp p)
-    (indices : ∀ h : ℕ, List (S × Φ × PairingSide × Option (Fin h)))
-    (τ : Φ) (h : ℕ) : Matrix (Fin h) (Fin h) (valRingCp p) :=
-  let c (e : ℕ) (σ : Φ) := coveringCongruenceChoice p κ N marked σ (pr e σ) e
-  directionRowOperations (indices h) (directionCongruenceForm pr S root y τ h)
-    (congruenceModulus pr S (fun e : ℕ ↦ root e π) c τ h)
-
 /-- **Changing the directions.** Let `π` divide `p` in the integers `valRingCp p` of `ℂ_p`, and let
 `y τ a k'` be coordinate `a` of direction `k'` at the place `τ`. There are square matrices `g τ h`,
 one for each place and height, such that the new directions `newDirection g y τ h k a = ∑ k' : Fin
@@ -445,9 +304,7 @@ total valuation at most `v(π)` times the sum of `deductionTerm` over `e ∈ S` 
 lemma New.exists_congruenceDirectionInputs {p : ℕ} [Fact p.Prime] {Φ n : Type} [Fintype Φ] [DecidableEq Φ]
     [Fintype n] {π : valRingCp p} (hπ : π ∣ p) (pr : ℕ → Φ → Φ) (S : Finset ℕ) (N : ℕ)
     (κ : Φ → ℕ → ℕ) (marked : Finset Φ) (y : Φ → n → ℕ → valRingCp p) :
-    ∃ (root : ℕ → valRingCp p → valRingCp p)
-      (indices : ∀ h : ℕ, List (S × Φ × PairingSide × Option (Fin h))),
-      let g := congruenceDirectionMatrices π pr S N κ marked y root indices
+    ∃ g : (τ : Φ) → (h : ℕ) → Matrix (Fin h) (Fin h) (valRingCp p),
       (∀ e ∈ S, ∀ (τ : Φ) (h : ℕ) (k : Fin h) (h' : ℕ) (k' : Fin h'),
         ¬IsExemptPair marked τ (pr e τ) h h' →
           π ∣ ∑ a : n, newDirection g y τ h k a ^ p ^ e * newDirection g y (pr e τ) h' k' a) ∧
@@ -464,22 +321,18 @@ lemma New.exists_congruenceDirectionInputs {p : ℕ} [Fact p.Prime] {Φ n : Type
   have cover (e : ℕ) (σ : Φ) := (coveringCongruenceChoice_spec p κ N marked σ (pr e σ) e).2
   let α (τ : Φ) (h : ℕ) : S × Φ × PairingSide × Option (Fin h) → valRingCp p :=
     congruenceModulus pr S (fun e : ℕ ↦ root e π) c τ h
-  have h_order (h : ℕ) : ∃ xs : List (S × Φ × PairingSide × Option (Fin h)),
-      xs.Nodup ∧ ∀ i, i ∈ xs := by
-    obtain ⟨xs, hn, he⟩ := Finset.exists_list_nodup_eq (univ : Finset (S × Φ × PairingSide × Option (Fin h)))
-    exact ⟨xs, hn, fun i ↦ List.mem_toFinset.1 (he.symm ▸ Finset.mem_univ i)⟩
-  choose indices h_nodup h_indices using h_order
+  let indices (h : ℕ) := (univ : Finset (S × Φ × PairingSide × Option (Fin h))).toList
   let A (τ : Φ) (h : ℕ) := directionCongruenceForm pr S root y τ h
-  let g := congruenceDirectionMatrices π pr S N κ marked y root indices
+  let g (τ : Φ) (h : ℕ) := directionRowOperations (indices h) (A τ h) (α τ h)
   have h_spec (τ : Φ) (h : ℕ) := directionRowOperations_spec (indices h) (A τ h) (α τ h)
   have det_dvd (τ : Φ) (h : ℕ) : (g τ h).det ∣ ∏ i, α τ h i := by
     classical
-    have h_finset : (indices h).toFinset = univ := eq_univ_of_forall fun i ↦ List.mem_toFinset.2 (h_indices h i)
-    rw [← h_finset, List.prod_toFinset _ (h_nodup h)]
+    have h_finset : (indices h).toFinset = univ := by simp [indices]
+    rw [← h_finset, List.prod_toFinset _ univ.nodup_toList]
     exact (h_spec τ h).1
   have row_dvd (τ : Φ) (h : ℕ) (i) (_ : i ∈ univ) (k : Fin h) : α τ h i ∣ (g τ h *ᵥ A τ h i) k :=
-    (h_spec τ h).2 i (h_indices h i) k
-  refine ⟨root, indices, fun e he τ h k h' k' not_exempt ↦ ?_, ?_⟩
+    (h_spec τ h).2 i (by simp [indices]) k
+  refine ⟨g, fun e he τ h k h' k' not_exempt ↦ ?_, ?_⟩
   · let β : n → valRingCp p := newDirection g y τ h k
     let β' : n → valRingCp p := newDirection g y (pr e τ) h' k'
     change π ∣ ∑ a : n, β a ^ p ^ e * β' a

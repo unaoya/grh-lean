@@ -56,7 +56,7 @@ KEYS = [
     ("e1", "① 大きさの上界", "New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination", "jet の評価", "e1proof", "核の行列の、共役のノルム"),
     ("e2", "② 大きさ ＝ L 値", "New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize", "jet の評価", "e2proof", "階数 1 の持ち上げのノルム"),
     ("e3p", "③′ 持ち上げ一本の付値", "New.Parameters.mem_raises_predictedDivisibility", "jet の評価", "e3", "核の行列の、p 進のゲージ"),
-    ("e3", "③ 付値の下界", "New.Parameters.norm_jet_minorProd_jetSeries_le", "jet の評価", "e3", "標準データの jet の付値"),
+    ("e3", "③ 付値の下界", "New.Parameters.norm_schurJet_jetSeries_le_of_charges", "jet の評価", "e3", "標準データの jet の付値"),
     ("dict", "辞書", "New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul", "jet の評価", "e3", "標準データのテータ級数 ＝ テータ積 × 整な級数"),
     ("e4", "④ 鋭さ", "New.Data.sharpnessVacuumScale_spec", "jet の評価", "e4", "予測より多くは割り切れない jet がある"),
     ("nf", "⓪ 正規形（多変数）", "New.Parameters.hasNormalForm_atRoot", "jet の評価", "nf", "テータ積の p 進の形"),

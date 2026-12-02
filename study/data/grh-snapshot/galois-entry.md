@@ -7,8 +7,8 @@
 | ⓪ 正規形（多変数） | `hasNormalForm_atRoot` | 0 | 2 | 0 | 0 | 0 |
 | ① 大きさ | `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | 71 | 120 | 0 | 0 | 76 |
 | ② 大きさ＝L 値 | `CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize` | 71 | 120 | 0 | 220 | 80 |
-| ③ 標準データの jet | `norm_jet_minorProd_jetSeries_le` | 66 | 120 | 0 | 0 | 76 |
-| ③ の勘定 | `norm_jet_minorProd_le_of_hasNormalForm` | 0 | 2 | 0 | 0 | 0 |
+| ③ 標準データの jet | `norm_schurJet_jetSeries_le_of_charges` | 66 | 120 | 0 | 0 | 76 |
+| ③ の勘定 | `norm_jet_minorProd_le_of_charges` | 0 | 2 | 0 | 0 | 0 |
 | ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility` | 71 | 120 | 0 | 0 | 76 |
 | ④ 鋭さ | `sharpnessVacuumScale_spec` | 66 | 120 | 0 | 0 | 76 |
 | 定理「衝突だけが失う」 | `le_divisibilityBound` | 0 | 2 | 0 | 0 | 0 |

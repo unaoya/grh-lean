@@ -1,5 +1,6 @@
 module
 
+public import Lib.Weil.DualPair.LevelModulus
 public import New.JetEstimates.Sharpness.Cases
 public import New.ThetaFunction.Vacuum.ShortVectors
 

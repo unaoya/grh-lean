@@ -1,7 +1,7 @@
 module
 
 public import Lib.General.LinearAlgebra.HermiteAlgorithm
-public import New.JetEstimates.Kernels.Substitutions
+public import New.Exchange.DeterminantProducts.Substitutions
 public import New.Exchange.DeterminantProducts.StackedDeterminant
 public import New.AutomorphicForm.Levels.ExchangeModuli
 public import New.YoungDiagram.LabelsAndIndexTypes

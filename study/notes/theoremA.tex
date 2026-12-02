@@ -80,7 +80,7 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではない。この文書は、その Lean のコードを読んで整理した記録である。
-\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-4}）のもの。
+\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-5}）のもの。
 \item \textbf{確かさ。}定義と定理の主張は、Lean の定義と主張を読んで書いた。読んでいない所、式を書けていない所は、その場に書く。証明は、どこまで Lean の本文を読んだかを、その場に書く。「\interp」の所は、書き手の理解で、Lean で確かめたものではない。
 \item \textbf{書き方。}出てくる文字には、どの集合の元かを書く。定義と条件は、式で書く。定理に出てくる対象は、定理の前に定義する。Lean の宣言の名前は、見出しの下の小さい字にだけ出す。
 \end{itemize}
@@ -232,7 +232,7 @@ $g \in G_\infty(Y_0)$（$Y_0$ のユニタリ群の実の点）と、線形形�
 \end{definition}
 
 \begin{definition}[定数 $c_B$ と、正規化したポアンカレ写像]\label{def:maps}
-\leanhead{\lean{localPrimeSum}、\lean{Data.gain}、\lean{Data.loss}、\lean{allowedLoss}、\lean{gainExponent}、\lean{invGainFactor}、\lean{normalizedPoincare}}{New/NumberTheory/Size/LocalPrimeSums.lean:26、New/NumberTheory/Size/PrimeLossBounds.lean:35、New/NumberTheory/Size/PrimeLossBounds.lean:45、New/NumberTheory/Size/PrimeLossBounds.lean:198、New/NumberTheory/Size/PrimeLossBounds.lean:311、New/UpperBound/NormalizedPoincare.lean:32、New/UpperBound/NormalizedPoincare.lean:82}
+\leanhead{\lean{localPrimeSum}、\lean{Data.gain}、\lean{Data.loss}、\lean{allowedLoss}、\lean{gainExponent}、\lean{invGainFactor}、\lean{normalizedPoincare}}{New/NumberTheory/Size/LocalPrimeSums.lean:26、New/NumberTheory/Size/PrimeLossBounds.lean:36、New/NumberTheory/Size/PrimeLossBounds.lean:46、New/NumberTheory/Size/PrimeLossBounds.lean:199、New/NumberTheory/Size/PrimeLossBounds.lean:312、New/UpperBound/NormalizedPoincare.lean:32、New/UpperBound/NormalizedPoincare.lean:97}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\mathcal{P}_{\mathrm{ns}} = \{p \text{ 素数} : p < x_1,\ \chi_K(p) \ne 1\}$。素数 $p$ について、$v_p = \tfrac12$（$p = d$）、$v_p = 1$（$p \ne d$）、$I_p = \{e \ge 1 : e \text{ 奇数}\}$（$\chi_K(p) = -1$）、$I_p = \{e \ge 1\}$（$p = d$）、$I_p = \emptyset$（$\chi_K(p) = 1$）。
 \item 実数 $y$、$\tau \in \Phi$ について $s_p(y, \tau) = v_p\sum_{e \in I_p}\bigl(y/p^e - w(u(-p^e)\tau)\bigr)_+$。
@@ -332,7 +332,7 @@ $\|\eta\|_{2,\sigma}$ & 保型形式 $\eta$ の二乗和のノルム & $\bigl(\s
 \end{itemize}
 
 \begin{theorem}[A(a)：持ち上げが短い保型形式が張る]\label{thm:Aa}
-\leanhead{\lean{span_short_integralRamified_eq_top}}{New/UpperBound/NormalizedPoincare.lean:108}
+\leanhead{\lean{span_short_integralRamified_eq_top}}{New/UpperBound/NormalizedPoincare.lean:123}
 \[
   \mathcal{A}_X^{\mathrm{short}} = \Bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} \;:\;
   \begin{array}{l}
@@ -373,10 +373,10 @@ $\|\eta\|_{2,\sigma}$ & 保型形式 $\eta$ の二乗和のノルム & $\bigl(\s
 
 \subsection{定理 A(b)：割り切れ方}\label{sec:stateAb}
 
-\noindent\textbf{Lean のファイル}：\src{Lib/Adelic/AutomorphicForms/PAdicGauge.lean}、\src{New/ThetaLift/Chain/RowChainLift.lean}、\src{New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean}、\src{New/ThetaLift/TargetLattice.lean}、\src{New/Lattice/TwistedLattice.lean}、\src{New/Lattice/Colength.lean}、\src{New/UpperBound/NormalizedPoincare.lean}、\src{New/UpperBound/Divisibility/LocalDivisibility.lean}、\src{New/UpperBound/TheoremAIndex.lean}。
+\noindent\textbf{Lean のファイル}：\src{Lib/Adelic/AutomorphicForms/PAdicGauge.lean}、\src{New/ThetaLift/Chain/RowChainLift.lean}、\src{New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean}、\src{New/ThetaLift/TargetLattice.lean}、\src{New/Lattice/TwistedLattice.lean}、\src{New/Lattice/Colength.lean}、\src{New/UpperBound/TheoremAIndex.lean}、\src{New/UpperBound/Divisibility/LocalDivisibility.lean}。
 
 \begin{definition}[整な形式、整な目標の形式]\label{def:integral}
-\leanhead{\lean{IntegralForm}、\lean{Data.Θ}、\lean{MFoldTwist}、\lean{targetLattice}、\lean{TwistedLattice.integralVectors}}{Lib/Adelic/AutomorphicForms/PAdicGauge.lean:472、New/ThetaLift/Chain/RowChainLift.lean:28、New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean:375、New/ThetaLift/TargetLattice.lean:45、New/Lattice/TwistedLattice.lean:148}
+\leanhead{\lean{IntegralForm}、\lean{Data.Θ}、\lean{MFoldTwist}、\lean{targetLattice}、\lean{TwistedLattice.integralVectors}}{Lib/Adelic/AutomorphicForms/PAdicGauge.lean:472、New/ThetaLift/Chain/RowChainLift.lean:28、New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean:375、New/ThetaLift/TargetLattice.lean:45、New/Lattice/TwistedLattice.lean:149}
 素数 $p$ と、同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ を取る。$\mathcal{O}_\iota = \{z \in \mathbb{C} : |\iota(z)|_p \le 1\}$（付値環）。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\psi \in \mathrm{Tm}$（定義~\ref{def:twists}）について、$\Theta_\psi : \mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)$ を、下の列に沿って、$\psi$ でひねったテータ持ち上げを $m$ 回合成した線形写像とする（$\psi = 1$ のとき、定義~\ref{def:lower} の $\Theta_1$。構成は、この文書では書かない）。
@@ -402,7 +402,7 @@ $\mathcal{O}$ を可換環、$V$ を $\mathcal{O}$ 加群、$M, M' \subset V$ �
 \end{definition}
 
 \begin{theorem}[A(b)、素数ごとの形：整な形式の像は、$p$ で、ほぼ整]\label{thm:Abp}
-\leanhead{\lean{indexLe_of_mem_image_normalizedPoincare}、\lean{localSourceModule_spec}、\lean{zpow_smul_projectedPoincare_mem_integralVectors}}{New/UpperBound/NormalizedPoincare.lean:160、New/UpperBound/Divisibility/LocalDivisibility.lean:109、New/UpperBound/TheoremAIndex.lean:24}
+\leanhead{\lean{indexLe_of_mem_image_normalizedPoincare}、\lean{localSourceModule_spec}、\lean{zpow_smul_projectedPoincare_mem_integralVectors}}{New/UpperBound/TheoremAIndex.lean:212、New/UpperBound/Divisibility/LocalDivisibility.lean:109、New/UpperBound/TheoremAIndex.lean:57}
 $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$s \in \bar{\mathsf G}$ とする。$\mathcal{A}_{X,\iota} = \{\varphi \in \mathcal{A}_X : \|\varphi(g)\|_{\iota,g} \le 1\ (\forall\,g \in G_0)\}$（$\iota$ で整な源の形式）と置く。自然数 $j \le \mathrm{err}_p\cdot\dim_{\mathbb{C}}\mathcal{A}_X$ があって、$\mathcal{O}_\iota$ 加群 $\mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}_{X,\iota}$ の中での
 \[
   \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram}} \;:\; s\mathfrak{p}\,\varphi \in \mathcal{T}_\iota\bigr\}
@@ -422,7 +422,7 @@ $\varphi_1, \dots, \varphi_n \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$、$y
 \end{interpretation}
 
 \begin{definition}[族の指数（素数についてまとめた形）]\label{def:index}
-\leanhead{\lean{PrimePadicIso.Carries}、\lean{TwistedLattice.IndexLe}}{New/Lattice/TwistedLattice.lean:77、New/Lattice/TwistedLattice.lean:160}
+\leanhead{\lean{PrimePadicIso.Carries}、\lean{TwistedLattice.IndexLe}}{New/Lattice/TwistedLattice.lean:78、New/Lattice/TwistedLattice.lean:161}
 $S$ を有限集合、$y = (y_k)_{k \in S}$ を $\mathcal{T}$ の元の族、$\delta \in \mathbb{R}$ とする。\textbf{$y$ の指数が $\delta$ 以下}とは、関数 $e : \{\text{素数}\} \to \mathbb{R}_{\ge 0}$ があって、次の二つが成り立つことである。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item 素数の有限集合 $U$ ごとに $\sum_{p \in U}e_p\log p \le \delta$。
@@ -435,7 +435,7 @@ $S$ を有限集合、$y = (y_k)_{k \in S}$ を $\mathcal{T}$ の元の族、$\d
 解釈~\ref{int:index} の量で言えば、ほぼ「$\sum_p\bigl(\sup_{\iota}\mathrm{ind}_\iota(y)\bigr)\log p \le \delta$」である（下限を実現する行列があるとは限らないので、ちょうど等しい場合にだけ、差がある）。
 
 \begin{theorem}[A(b)、まとめた形：整な形式の像の指数]\label{thm:Ab}
-\leanhead{\lean{indexLe_normalizedPoincare}}{New/UpperBound/NormalizedPoincare.lean:197}
+\leanhead{\lean{indexLe_normalizedPoincare}}{New/UpperBound/TheoremAIndex.lean:195}
 $t \subset \bar{\mathsf G}$ を有限集合、$n \in \mathbb{N}$、$y_1, \dots, y_n \in \mathcal{T}$ とする。各 $i$ について、$s \in t$ と $\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}}$ があって $y_i = s\mathfrak{p}\,\varphi$ なら、族 $(y_i)_{i \le n}$ の指数は
 \[
   \#t\cdot\dim_{\mathbb{C}}\mathcal{A}_X^{\mathrm{ram}}\cdot 2fa(\log b)^3
@@ -988,7 +988,7 @@ $\mathsf{P}_{i',i}$ は、重さ $\kappa$ のシューア行列の $(i', i)$ 成
 \end{definition}
 
 \begin{definition}[真空の平行移動の一次結合、標準のデータ]\label{def:vacuumcomb}
-\leanhead{\lean{Parameters.IsVacuumCombination}、\lean{standardData}}{New/JetEstimates/Kernels/GaloisJetBounds.lean:688、New/ThetaFunction/Vacuum/IntegralVacuum.lean:430}
+\leanhead{\lean{Parameters.IsVacuumCombination}、\lean{standardData}}{New/ThetaFunction/Vacuum/VacuumCombinations.lean:19、New/ThetaFunction/Vacuum/IntegralVacuum.lean:430}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $B \in \mathbb{R}$ について、$\phi \in \mathcal{S}(V)$ が\textbf{大きさ $B$ の、真空の平行移動の一次結合}：有限個の $x$ と $r_x \in \mathbb{C}$ があって
 \[
@@ -1002,7 +1002,7 @@ $\mathsf{P}_{i',i}$ は、重さ $\kappa$ のシューア行列の $(i', i)$ 成
 \end{definition}
 
 \begin{theorem}[大きさ：核の行列は、共役のノルムを高々これだけ増やす]\label{thm:jetsize}
-\leanhead{\lean{Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}、\lean{Parameters.jetSizeBound}、\lean{schurGrowthExponent}}{New/JetEstimates/Kernels/GaloisJetBounds.lean:882、New/JetEstimates/Kernels/GaloisJetBounds.lean:717、New/JetEstimates/Kernels/GaloisJetBounds.lean:834}
+\leanhead{\lean{Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}、\lean{Parameters.jetSizeBound}、\lean{schurGrowthExponent}}{New/JetEstimates/Kernels/GaloisJetBounds.lean:316、New/JetEstimates/Kernels/GaloisJetBounds.lean:156、New/JetEstimates/Kernels/GaloisJetBounds.lean:268}
 $\phi$ を、大きさ $B$ の、真空の平行移動の一次結合とする。$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$c \in \mathbb{C}$、$g \in U_n(\mathbb{A}_f)$、$h \in U_{n'}(\mathbb{A}_f)$、$L \in \mathbb{N}_{>0}$、$\xi$（階数 $n$ の側のワイル加群の元）について
 \begin{align*}
   \bigl\|\sigma\bigl(J_c(\omega(g, h)\phi)\,\xi\bigr)\bigr\|
@@ -1027,7 +1027,7 @@ $v_p$、$I_p$ は定義~\ref{def:maps} (1) のもの。
 \end{definition}
 
 \begin{theorem}[割り切れ方：標準のデータは、ゲージを高々これだけ増やす]\label{thm:jetdiv}
-\leanhead{\lean{mem_raises_of_standardData}、\lean{mem_raises_predictedDivisibility}}{New/JetEstimates/Kernels/ThetaLiftGauge.lean:247、New/JetEstimates/Kernels/ThetaLiftGauge.lean:286}
+\leanhead{\lean{mem_raises_of_standardData}、\lean{mem_raises_predictedDivisibility}}{New/JetEstimates/Kernels/ThetaLiftGauge.lean:131、New/JetEstimates/Kernels/ThetaLiftGauge.lean:170}
 $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$c \in \mathbb{C}$ とする。$\mathcal{R}(1, 1; C)$ を、定義~\ref{def:raises} の集合（核の行列を $J_c$、基点を $1$ としたもの：すべての $g$、$h$、$\xi$ で $\|J_c(\omega(g, h)\phi)\,\xi\|_{\iota,h} \le \max(C, 0)\cdot\|\xi\|_{\iota,g}$）とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\delta \in \mathcal{O}_K \setminus \{0\}$、$\phi \in \mathrm{Std}_p(\delta)$ なら
@@ -1049,7 +1049,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$c \in \mathbb{C
 \item \textbf{仕組み}（調査の報告による）。大きさ：核の行列の成分を、多項式とテータ関数の、ガウスの重みでの積分に書き、共役なテータ関数の値を、格子によらない定数で抑える。割り切れ方：テータ関数のテイラー級数は、整な級数 $\times \exp(\text{素点 } \tau \text{ と相手の素点 } u(-p^e)\tau \text{ の変数の積の和})$ の形を持つ。方向を取り替えて $\exp$ の中を $p$ で割れるようにし、階乗の付値で、箱一つにつき $\gamma_p$ を得る。相手の素点との間で、取り替えに費用がかかる分が、$\mathrm{D}_p$ の中の引き算である。
 \end{itemize}
 
-\textbf{割り切れ方の土台：テータ積の正規形。}定理~\ref{thm:jetdiv} は、分解しない素数 $p$ での、テータ関数の積の\textbf{正規形}に頼る：$F(\varpi z) = W\cdot\exp\bigl(c_\varpi\sum_{e \in S}\sum_j\lambda_{ej}\Gamma_e^{p^j}\bigr)$（$W$ は整な冪級数、$\Gamma_e = \sum z_{\tau,i}^{p^e}z_{\tau',i}$ は、素点 $\tau$ と相手 $\tau'$ の結合。Lean の \lean{HasNormalForm}、\lean{hasNormalForm_atRoot}）。CM 楕円曲線の形式群の、フロベニウスの合同から出る、有限素点だけの主張で、大きさの側（定理~\ref{thm:jetsize}）は使わない。Lean では \textsf{New/ThetaFunction/FormalGroup}（5 ファイル）にあり、jet の割り切れ方へは \lean{hasNormalForm_jetSeries_atRoot}、\lean{norm_jet_minorProd_le_of_hasNormalForm}（\textsf{New/JetEstimates/Vacuum}、\textsf{Divisibility}）を通って入る。この文書では、主張も証明も書いていない（古い版の「⓪ 正規形」の節にある）。
+\textbf{割り切れ方の土台：テータ積の正規形。}定理~\ref{thm:jetdiv} は、分解しない素数 $p$ での、テータ関数の積の\textbf{正規形}に頼る：$F(\varpi z) = W\cdot\exp\bigl(c_\varpi\sum_{e \in S}\sum_j\lambda_{ej}\Gamma_e^{p^j}\bigr)$（$W$ は整な冪級数、$\Gamma_e = \sum z_{\tau,i}^{p^e}z_{\tau',i}$ は、素点 $\tau$ と相手 $\tau'$ の結合。Lean の \lean{HasNormalForm}、\lean{hasNormalForm_atRoot}）。CM 楕円曲線の形式群の、フロベニウスの合同から出る、有限素点だけの主張で、大きさの側（定理~\ref{thm:jetsize}）は使わない。Lean では \textsf{New/ThetaFunction/FormalGroup}（5 ファイル）にあり、jet の割り切れ方へは \lean{hasNormalForm_jetSeries_atRoot}（\textsf{New/ThetaFunction/Vacuum}）、\lean{norm_jet_minorProd_le_of_charges}、\lean{norm_schurJet_jetSeries_le_of_charges}（\textsf{New/JetEstimates/Divisibility}、\textsf{Vacuum}）を通って入る。この文書では、主張も証明も書いていない（古い版の「⓪ 正規形」の節にある）。
 \end{interpretation}
 
 \section{単因子の定理}\label{sec:elemdiv}
@@ -1235,7 +1235,7 @@ $j < m$、$\tau \in \Phi$、$i \ge 0$ について $\ell_{\tau,i}(n_{j+1}) \le \
 実際の行の長さは、高々、次のとおりである（証明の本文による）：第 $0$ 行は $\kappa_{X,\tau}(1) + w_{j+1}(\tau)$、第 $1$ 行から第 $k - 1$ 行は $w_{j+1}(\tau)$、第 $k$ 行より下は $m\Delta$。ここで $w_{j+1}(\tau) = w(\tau) + (j + \tfrac32)\Delta$。
 
 \begin{lemma}[図形の大きさの勘定]\label{sub:thm:rows}
-\leanhead{\lean{sum_rowSizeSum_le}}{New/YoungDiagram/RowSize.lean:133}
+\leanhead{\lean{sum_rowSizeSum_le}}{New/YoungDiagram/RowSize.lean:139}
 \[
   \sum_{j < m}S_j \;\le\; m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) + \tfrac12 fa(\log b)^3 .
 \]
@@ -1282,7 +1282,7 @@ $fa(\log b)^3$ という形そのものに、意味は無い：Lean で「誤差
 \noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の確かさ。}定義と、サブゴール（定理~\ref{sub:thm:goalA}）と、行の勘定を入れた形（定理~\ref{sub:thm:goal}）の主張は、Lean と照らした。どちらも、Lean の宣言である。二つの証明は、Lean の本文を読んだ。部品 1、2 は、主張だけを読んだ。図形の大きさの勘定（補題~\ref{sub:thm:rows}）は、定義と、証明の本文を読んだ。}}
 
 \begin{theorem}[サブゴール：反復持ち上げの大きさ]\label{sub:thm:goalA}
-\leanhead{\lean{weylNormSq_chainCombination_le}、\lean{rowSizeSum}}{New/UpperBound/Size/ChainSize.lean:71、New/YoungDiagram/RowSize.lean:101}
+\leanhead{\lean{weylNormSq_chainCombination_le}、\lean{rowSizeSum}}{New/UpperBound/Size/ChainSize.lean:77、New/YoungDiagram/RowSize.lean:101}
 $\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$、$B \in \mathbb{R}$ とする。$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら
 \[
   \bigl\|\sigma\bigl((\Theta^X_\Psi\varphi)(g_m)\bigr)\bigr\|^2 \;\le\; \exp\Bigl(B + \sum_{j < m}S_j + 2\bigl(m\,x^{30} + x^{60} + m\,x^{50}\bigr)\Bigr)\quad(\forall\,g_m \in G_m) .
@@ -1394,7 +1394,7 @@ $x^{60}$ & 係数の絶対値の和（条件として仮定する。定義~\ref{
 \noindent\textbf{Lean のファイル}：\src{New/UpperBound/Size/ChainSize.lean}、\src{New/NumberTheory/Size/PrimeSumRemainder.lean}。
 
 \begin{theorem}[行の勘定を入れた形：長い行と短い行]\label{sub:thm:goal}
-\leanhead{\lean{weylNormSq_chainCombination_le_chainSize}、\lean{chainSize}}{New/UpperBound/Size/ChainSize.lean:140、New/NumberTheory/Size/PrimeSumRemainder.lean:303}
+\leanhead{\lean{weylNormSq_chainCombination_le_chainSize}、\lean{chainSize}}{New/UpperBound/Size/ChainSize.lean:132、New/NumberTheory/Size/PrimeSumRemainder.lean:303}
 $\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$、$B \in \mathbb{R}$ とする。$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら
 \begin{align*}
   \bigl\|\sigma\bigl((\Theta^X_\Psi\varphi)(g_m)\bigr)\bigr\|^2
@@ -1450,7 +1450,7 @@ $E'$ を CM 体、$f'$ をその無限素点の数、$n \ge 1$、$(\kappa, e)$ �
 \end{proof}
 
 \begin{theorem}[値が小さい形式が張る]\label{thm:span}
-\leanhead{\lean{span_isShort_ramifiedSourceForm_eq_top}、\lean{Data.span_isShort_eq_top}、\lean{IsShort.sub_translate}、\lean{isShort_ramifyingOp}}{New/AutomorphicForm/RamifiedShortSpanning.lean:105、New/AutomorphicForm/RamifiedShortSpanning.lean:82、New/AutomorphicForm/RamifiedShortSpanning.lean:24、New/AutomorphicForm/RamifiedShortSpanning.lean:68}
+\leanhead{\lean{span_isShort_ramifiedSourceForm_eq_top}、\lean{Data.span_isShort_eq_top}、\lean{IsShort.sub_translate}、\lean{isShort_ramifyingOp}}{New/AutomorphicForm/RamifiedShortSpanning.lean:100、New/AutomorphicForm/RamifiedShortSpanning.lean:82、New/AutomorphicForm/RamifiedShortSpanning.lean:24、New/AutomorphicForm/RamifiedShortSpanning.lean:68}
 \[
   \mathrm{span}_{\mathbb{C}}\bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram}} : \varphi \text{ は値が } \exp\bigl(fa(\log b)^3\bigr) \text{ 以下}\bigr\} \;=\; \mathcal{A}_X^{\mathrm{ram}} .
 \]
@@ -1495,7 +1495,7 @@ $Y_m$ の重さには、高さ $1$ の列が無い：長い行は、$Y_m$ に制
 \textbf{長い行の釣り合い。}サブゴールの右辺の行の和の中で、長い行の大きさ $m\,\#\Phi_a\,s_\infty(a)$ は、とても大きい。制限で $N^{-\#\Phi_a\,a}$ 倍になる分と合わせると、補題~\ref{lem:numbers} (3) により、$\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p$ と誤差に収まる。主不等式の左辺の $-m\cdot\mathrm{rem}$ は、ここから出る。
 
 \begin{theorem}[制限した反復持ち上げの大きさ]\label{sub:thm:goal2}
-\leanhead{\lean{weylNormSq_restrictedChain_le}、\lean{restrictedChain}}{New/UpperBound/Size/CompositeLiftSize.lean:94、New/ThetaLift/ColumnLiftData.lean:557}
+\leanhead{\lean{weylNormSq_restrictedChain_le}、\lean{restrictedChain}}{New/UpperBound/Size/CompositeLiftSize.lean:93、New/ThetaLift/ColumnLiftData.lean:557}
 $\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$、$B \in \mathbb{R}$ とする。$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら
 \begin{align*}
   \bigl\|\sigma\bigl((\mathrm{res}\,\Theta^X_\Psi\varphi)(h)\bigr)\bigr\|^2
@@ -1508,7 +1508,7 @@ $\Psi \in \mathrm{Ch}^{\mathrm{w}}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\
 \end{proof}
 
 \begin{theorem}[合成持ち上げの大きさ]\label{sub:thm:glued}
-\leanhead{\lean{weylNormSq_compositeLift_le}、\lean{IsChainDatum.expandedChainDatum_spec}}{New/UpperBound/Size/CompositeLiftSize.lean:150、New/ThetaLift/ChainDatumExpansion.lean:374}
+\leanhead{\lean{weylNormSq_compositeLift_le}、\lean{IsChainDatum.expandedChainDatum_spec}}{New/UpperBound/Size/CompositeLiftSize.lean:149、New/ThetaLift/ChainDatumExpansion.lean:374}
 $\mathbf{c} \in \mathrm{Ch}_1$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\varphi \in \mathcal{A}_X$、$B \in \mathbb{R}$ とする。$\|\sigma(\varphi(g))\|^2 \le e^B$（$\forall\,g \in G_0$）なら
 \begin{align*}
   \bigl\|\sigma\bigl(\mathrm{L}_{1,\mathbf{c}}(\varphi)(h)\bigr)\bigr\|^2
@@ -1572,7 +1572,7 @@ $\lambda : \bar{\mathsf G} \to G(Y_m)$ は、$\bar{\mathsf G}$ の元を $Y_m$ �
 Lean の証明は、三つの宣言に分かれている。順に書く。上限ノルムの形（各定理の後の解釈の形）で書く。Lean は、同じ段を、点ごとの形でたどる。
 
 \begin{lemma}[ノルムの含意：値が小さければ、$c_B$ を掛ける前の持ち上げは短い]\label{lem:normimp}
-\leanhead{\lean{normSqAt_projectedPoincare_le}、\lean{normSqAt_projectedPoincare_le_of_iSup_le}}{New/UpperBound/ProjectedPoincareNorm.lean:35、New/UpperBound/ProjectedPoincareNorm.lean:86}
+\leanhead{\lean{normSqAt_projectedPoincare_le}、\lean{normSqAt_projectedPoincare_le_of_iSup_le}}{New/UpperBound/ProjectedPoincareNorm.lean:35、New/UpperBound/ProjectedPoincareNorm.lean:79}
 $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$、$s \in \bar{\mathsf G}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ とする。$\|\sigma(\varphi(g))\|^2 \le \exp(fa(\log b)^3)$（$\forall\,g \in G_0$）なら
 \[
   \bigl\|\Theta_1\bigl(\tilde{e}_0\,s\,(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)\bigr)\bigr\|_{2,\sigma}^2 \;\le\; \exp\Bigl(\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + x^{99} + 2fa(\log b)^3\Bigr) .
@@ -1657,7 +1657,7 @@ $S$ を $X_j$（$0 \le j \le m$）か $Y_m$、$G_S$ をそのユニタリ群の�
 \end{interpretation}
 
 \begin{definition}[損失、衝突の和]\label{def:collision}
-\leanhead{\lean{Data.loss}、\lean{IsCollision}、\lean{collisionSum}}{New/NumberTheory/Size/PrimeLossBounds.lean:45、New/NumberTheory/Size/PrimeLossBounds.lean:72、New/NumberTheory/Size/PrimeLossBounds.lean:79}
+\leanhead{\lean{Data.loss}、\lean{IsCollision}、\lean{collisionSum}}{New/NumberTheory/Size/PrimeLossBounds.lean:46、New/NumberTheory/Size/PrimeLossBounds.lean:73、New/NumberTheory/Size/PrimeLossBounds.lean:80}
 $p$ を素数とする。$v_p$、$I_p$、$\epsilon_p$ は定義~\ref{def:maps} のもの、$u(\nu) \in \Phi$ は、整数 $\nu$ の定める無限素点（$\Phi$ は群 $(\mathbb{Z}/q_1)^\times$ と同一視する）。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\mathrm{loss}_p = f(\log b)^2\dfrac{a}{p}\,\epsilon_p$。$p \in \mathcal{P}_{\mathrm{ns}}$ では $\mathrm{err}_p = 2\,\mathrm{loss}_p$（定義~\ref{def:maps} (4)）。
@@ -1759,7 +1759,7 @@ $j < m$、$p \in \mathcal{P}_{\mathrm{ns}}$、$S \subset \Phi$ とする。
 \end{interpretation}
 
 \begin{theorem}[例外でない、小さい非分裂の素数]\label{thm:nonexc}
-\leanhead{\lean{IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum}、\lean{mem_raises_neg_divisibilityBound}、\lean{mul_collisionSum_le_loss}}{New/UpperBound/Divisibility/RestrictedChainValuation.lean:77、New/JetEstimates/Divisibility/StandardLiftValuation.lean:26、New/NumberTheory/Size/PrimeLossBounds.lean:369}
+\leanhead{\lean{IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum}、\lean{mem_raises_neg_divisibilityBound}、\lean{mul_collisionSum_le_loss}}{New/UpperBound/Divisibility/RestrictedChainValuation.lean:77、New/JetEstimates/Divisibility/StandardLiftValuation.lean:26、New/NumberTheory/Size/PrimeLossBounds.lean:355}
 $\psi \in \mathrm{Tm}$、$\Psi \in \mathrm{Ch}^{\mathrm{w}}_\psi$、$p \in \mathcal{P}_{\mathrm{ns}}$、$p \nmid q_\psi$、$v \in \mathcal{A}_{X,\iota}$ とする。
 \[
   \bigl\|(\mathrm{res}\,\Theta^X_{\psi,\Psi}v)(h)\bigr\|_{\iota,h} \;\le\; p^{\,m\cdot\mathrm{coll}_p(\emptyset) + \mathrm{loss}_p - \mathrm{gain}_p}\quad(\forall\,h \in G(Y_m)) .
@@ -1777,7 +1777,7 @@ $p$ が例外（定義~\ref{def:exceptional}）でなければ、$m\cdot\mathrm{
 定理 A(a) の「値が小さい形式が張る」（定理~\ref{thm:span}）と「合成持ち上げの大きさ」（定理~\ref{sub:thm:glued}）を合わせたものに当たる。
 
 \begin{theorem}[素数ごとの加群]\label{thm:localmodule}
-\leanhead{\lean{localSourceModule_spec}、\lean{localSourceExponent}、\lean{localSourceModule}、\lean{allowedLoss}}{New/UpperBound/Divisibility/LocalDivisibility.lean:109、New/UpperBound/Divisibility/LocalDivisibility.lean:87、New/UpperBound/Divisibility/LocalDivisibility.lean:94、New/NumberTheory/Size/PrimeLossBounds.lean:198}
+\leanhead{\lean{localSourceModule_spec}、\lean{localSourceExponent}、\lean{localSourceModule}、\lean{allowedLoss}}{New/UpperBound/Divisibility/LocalDivisibility.lean:109、New/UpperBound/Divisibility/LocalDivisibility.lean:87、New/UpperBound/Divisibility/LocalDivisibility.lean:94、New/NumberTheory/Size/PrimeLossBounds.lean:199}
 素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ について、自然数 $\mathrm{colen}_p$ と、$\mathcal{O}_\iota$ 部分加群 $S_p \subset \mathcal{A}_X$ が（定義として）決まっていて、次が成り立つ。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\mathrm{colen}_p \le \mathrm{err}_p\cdot\dim_{\mathbb{C}}\mathcal{A}_X$。
@@ -1812,7 +1812,7 @@ $p = N$ & $(U^{m/2})^{-1}(\mathcal{A}^{L}_{X,\iota})$ & $\le mfb\cdot\dim\mathca
 \noindent\textbf{Lean のファイル}：\src{New/NumberTheory/Size/PrimeLossBounds.lean}。
 
 \begin{definition}[例外の素数]\label{def:exceptional}
-\leanhead{\lean{IsExceptional}}{New/NumberTheory/Size/PrimeLossBounds.lean:66}
+\leanhead{\lean{IsExceptional}}{New/NumberTheory/Size/PrimeLossBounds.lean:67}
 素数 $p$ が\textbf{例外}：$\chi_K(p) = -1$、$p \not\equiv \pm1 \bmod m$、$o_0(p)$ が奇数、$o_0(p) \le \lceil\log_pm\rceil$。$o_0(p)$ は、$u(-p)$ の、$(\mathbb{Z}/q_0)^\times$ での位数。
 \end{definition}
 
@@ -1837,7 +1837,7 @@ $\psi \in \mathrm{Tm}$、$c \in \mathbb{C}$、$z \in \mathcal{A}^{\mathrm{pr}}(Y
 \noindent\textbf{Lean のファイル}：\src{New/UpperBound/TheoremAIndex.lean}。
 
 \begin{lemma}[一つの素数で、$c_B$ を掛ける前の形式は、$p^{g_p}$ で割り切れる]\label{lem:localint}
-\leanhead{\lean{zpow_smul_projectedPoincare_mem_integralVectors}}{New/UpperBound/TheoremAIndex.lean:24}
+\leanhead{\lean{zpow_smul_projectedPoincare_mem_integralVectors}}{New/UpperBound/TheoremAIndex.lean:57}
 素数 $p$、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$s \in \bar{\mathsf G}$、$\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ とする。すべての $\psi \in \mathrm{Tm}$、$\mathbf{c} \in \mathrm{Ch}_\psi$、$p \nmid q_\psi$ について
 \[
   \bigl\|\mathrm{L}_{\psi,\mathbf{c}}(\varphi)(h)\bigr\|_{\iota,h} \;\le\; p^{\,\mathrm{err}_p - \mathrm{gain}_p}\quad(\forall\,h \in G(Y_m))

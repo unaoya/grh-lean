@@ -1,14 +1,14 @@
 ## grh-snapshot：上界での大きさの側（①）と整除性の側（③）
 
-大きさの側：`weylNormSq_compositeLift_le`（UpperBound.Size.CompositeLiftSize:150）。整除性の側：`localSourceModule_spec`（UpperBound.Divisibility.LocalDivisibility:109）。それぞれの閉包の New の宣言から、jet の評価の閉包とデータの設定を除いて比べた。
+大きさの側：`weylNormSq_compositeLift_le`（UpperBound.Size.CompositeLiftSize:149）。整除性の側：`localSourceModule_spec`（UpperBound.Divisibility.LocalDivisibility:109）。それぞれの閉包の New の宣言から、jet の評価の閉包とデータの設定を除いて比べた。
 
 |  | 宣言の数 |
 |---|---:|
-| 大きさの側 | 525 |
-| 整除性の側 | 1509 |
+| 大きさの側 | 532 |
+| 整除性の側 | 1508 |
 | 共有する道具 | 435 |
-| 大きさの側だけ | 90 |
-| 整除性の側だけ | 1074 |
+| 大きさの側だけ | 97 |
+| 整除性の側だけ | 1073 |
 
 ### 共有する道具
 
@@ -20,13 +20,13 @@
 
 ### 片方だけ
 
-大きさの側だけのモジュール：`NumberTheory.Fields.PrimeDecomposition`（10）、`NumberTheory.Size.PrimeSumRemainder`（10）、`YoungDiagram.Weights`（9）、`YoungDiagram.RowSize`（9）、`Setting.Magnitudes`（6）、`NumberTheory.Fields.ChosenPlaces`（5）、`NumberTheory.Fields.LiftWeightsLevelsAndTwists`（5）、`AutomorphicForm.ClassCounts.ClassCount`（5）
+大きさの側だけのモジュール：`YoungDiagram.RowSize`（11）、`NumberTheory.Fields.PrimeDecomposition`（10）、`NumberTheory.Size.PrimeSumRemainder`（10）、`YoungDiagram.Weights`（9）、`Setting.Magnitudes`（6）、`NumberTheory.Fields.ChosenPlaces`（5）、`NumberTheory.Fields.LiftWeightsLevelsAndTwists`（5）、`AutomorphicForm.ClassCounts.ClassCount`（5）
 
 整除性の側だけのモジュール：`ElementaryDivisors.RootLemma`（98）、`ElementaryDivisors.ElementaryDivisorTheorem`（77）、`ElementaryDivisors.InvariantAverage`（71）、`NumberTheory.Fields.MarkedPlaces`（62）、`ElementaryDivisors.DeepForms`（49）、`ElementaryDivisors.FrobeniusFactors`（47）、`ElementaryDivisors.DefectCount`（45）、`ElementaryDivisors.Edges`（42）、`AutomorphicForm.HeckeEdges`（41）、`ElementaryDivisors.TwistingData`（40）、`NumberTheory.Fields.SplitLevel.ResidueData`（35）、`ElementaryDivisors.AveragingMap`（34）
 
 ### 合流点と、根がどちらの側を使うか
 
-合流点（両方の側に依存する New の宣言のうち極小のもの）：`star_inequality`（MainInequality:95）
+合流点（両方の側に依存する New の宣言のうち極小のもの）：`star_inequality`（MainInequality:96）
 
 | 根 | 宣言 | 大きさの側を使う | 整除性の側を使う |
 |---|---:|---:|---:|
@@ -50,7 +50,6 @@ flowchart TD
   s11["③′ 持ち上げ一本<br/>mem_raises_predictedDivisibility"]
   s12["ヤング図形<br/>columnCount"]
   s0 --> s12
-  s0 --> s2
   s0 --> s3
   s0 --> s4
   s1 --> s12

@@ -1,7 +1,7 @@
 module
 
-public import New.JetEstimates.Sharpness.Couplings
-public import New.JetEstimates.Sharpness.NearPairs
+public import New.ThetaFunction.FormalGroup.Couplings
+public import New.NumberTheory.Size.NearPairs
 public import New.ThetaFunction.Vacuum.Scale
 
 /-!

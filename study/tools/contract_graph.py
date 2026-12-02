@@ -18,7 +18,7 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 VIEWS = ["全部", "存在を除く", "定義の中の定理を除く"]
 NODES = {
     "grh": [("①", "New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"),
-            ("③", "New.Parameters.norm_jet_minorProd_jetSeries_le"),
+            ("③", "New.Parameters.norm_schurJet_jetSeries_le_of_charges"),
             ("A(a)", "New.Data.span_short_integralRamified_eq_top"),
             ("A(b)", "New.Data.indexLe_normalizedPoincare"),
             ("B", "New.Data.exists_le_finrank_iSup_map_goodPoincare"),

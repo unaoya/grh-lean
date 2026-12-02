@@ -1,8 +1,8 @@
 module
 
 public import New.YoungDiagram.TruncatedDiagramCounts
-public import New.JetEstimates.Divisibility.MinorJetDivisibility
-public import New.JetEstimates.Sharpness.NearPairs
+public import New.JetEstimates.Divisibility.PredictedDivisibility
+public import New.NumberTheory.Size.NearPairs
 public import New.NumberTheory.Size.PrimeLossBounds
 
 /-!

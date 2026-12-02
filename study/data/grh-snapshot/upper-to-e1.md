@@ -1,8 +1,8 @@
 ## grh-snapshot：上界の不等式 A(a) から ①（アルキメデス的な jet の大きさ）へ
 
-根（上界の不等式）：`span_short_integralRamified_eq_top`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（JetEstimates.Kernels.GaloisJetBounds:882）。
+根（上界の不等式）：`span_short_integralRamified_eq_top`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（JetEstimates.Kernels.GaloisJetBounds:316）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 2701。そのうち**橋**（根から目標への道の上）7（行数 250）。目標に届く根：`span_short_integralRamified_eq_top`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 2698。そのうち**橋**（根から目標への道の上）8（行数 216）。目標に届く根：`span_short_integralRamified_eq_top`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -37,39 +37,37 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `UpperBound.NormalizedPoincare` | 4 | 2541 | span_short_integralRamified_eq_top |
+| `UpperBound.NormalizedPoincare` | 3 | 2531 | span_short_integralRamified_eq_top |
 | `UpperBound.ProjectedPoincare` | 3 | 2497 | span_short_integralRamified_eq_top |
 | `PoincareMap.PoincareSeries` | 1 | 1624 | span_short_integralRamified_eq_top |
+| `ThetaLift.Chain` | 3 | 624 | span_short_integralRamified_eq_top |
 | `ThetaLift.ChainDatumExpansion` | 2 | 578 | span_short_integralRamified_eq_top |
 | `ThetaLift.GoodProjectionLifts` | 1 | 574 | span_short_integralRamified_eq_top |
-| `ThetaLift.Chain` | 1 | 565 | span_short_integralRamified_eq_top |
-| `UpperBound.ProjectedPoincareNorm` | 1 | 556 | span_short_integralRamified_eq_top |
+| `UpperBound.ProjectedPoincareNorm` | 2 | 557 | span_short_integralRamified_eq_top |
 | `ThetaLift.RowChain` | 5 | 551 | span_short_integralRamified_eq_top |
-| `ThetaLift.ColumnLiftData` | 15 | 516 | span_short_integralRamified_eq_top |
-| `AutomorphicForm.RamifiedShortSpanning` | 1 | 362 | span_short_integralRamified_eq_top |
-| `NumberTheory.Fields` | 21 | 341 | span_short_integralRamified_eq_top |
+| `ThetaLift.ColumnLiftData` | 14 | 475 | span_short_integralRamified_eq_top |
+| `AutomorphicForm.RamifiedShortSpanning` | 2 | 354 | span_short_integralRamified_eq_top |
+| `UpperBound.Size` | 3 | 307 | span_short_integralRamified_eq_top |
 | `AutomorphicForm.Forms` | 3 | 305 | span_short_integralRamified_eq_top |
 | `AutomorphicForm.GoodProjection` | 1 | 303 | span_short_integralRamified_eq_top |
+| `NumberTheory.Fields` | 16 | 298 | span_short_integralRamified_eq_top |
 | `AutomorphicForm.Spaces` | 1 | 288 | span_short_integralRamified_eq_top |
 | `AutomorphicForm.RamifiedSourceForms` | 2 | 288 | span_short_integralRamified_eq_top |
-| `YoungDiagram.RowSize` | 6 | 258 | span_short_integralRamified_eq_top |
-| `UpperBound.Size` | 1 | 228 | span_short_integralRamified_eq_top |
+| `YoungDiagram.RowSize` | 7 | 256 | span_short_integralRamified_eq_top |
 | `NumberTheory.Size` | 6 | 214 | span_short_integralRamified_eq_top |
 | `AutomorphicForm.ClassCounts` | 1 | 207 | span_short_integralRamified_eq_top |
-| `JetEstimates.Kernels` | 3 | 157 | span_short_integralRamified_eq_top |
-| `ThetaFunction.Vacuum` | 2 | 156 | span_short_integralRamified_eq_top |
+| `ThetaFunction.Vacuum` | 4 | 160 | span_short_integralRamified_eq_top |
 | `YoungDiagram.Weights` | 5 | 151 | span_short_integralRamified_eq_top |
 | `AutomorphicForm.Levels` | 4 | 146 | span_short_integralRamified_eq_top |
-| `YoungDiagram.LiftIndicesAndLabels` | 10 | 138 | span_short_integralRamified_eq_top |
-| `Setting.Magnitudes` | 30 | 129 | span_short_integralRamified_eq_top |
+| `YoungDiagram.LiftIndicesAndLabels` | 9 | 137 | span_short_integralRamified_eq_top |
+| `Setting.Magnitudes` | 26 | 129 | span_short_integralRamified_eq_top |
 | `YoungDiagram.Parameters` | 1 | 113 | span_short_integralRamified_eq_top |
-| `ThetaLift.RowLiftData` | 1 | 109 | span_short_integralRamified_eq_top |
 | `YoungDiagram.LiftRanks` | 1 | 97 | span_short_integralRamified_eq_top |
 | `AutomorphicForm.SourceForms` | 2 | 80 | span_short_integralRamified_eq_top |
-| `Setting.AdmissibleData` | 29 | 78 | span_short_integralRamified_eq_top |
+| `Setting.AdmissibleData` | 25 | 76 | span_short_integralRamified_eq_top |
 | `Setting.LiftIndices` | 2 | 52 | span_short_integralRamified_eq_top |
 | `Setting.FieldsAndPlaces` | 13 | 24 | span_short_integralRamified_eq_top |
-| `ThetaLift.LiftChains` | 3 | 4 | span_short_integralRamified_eq_top |
+| `JetEstimates.Kernels` | 2 | 21 | span_short_integralRamified_eq_top |
 | `Lattice.TwistedLattice` | 1 | 4 | span_short_integralRamified_eq_top |
 | `ThetaLift.AdmissibleTranslateCombinations` | 1 | 3 | span_short_integralRamified_eq_top |
 | `Lattice.Heights` | 2 | 2 | span_short_integralRamified_eq_top |
@@ -79,11 +77,12 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 行数 | 届く目標 | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|
-| `span_short_integralRamified_eq_top` | UpperBound.NormalizedPoincare:108 | thm | 23 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **Theorem A (a).** The source is spanned by the forms `φ` that are integral at every prime `p` and `p`-adic place of `ℂ` and satisfy `‖Θ₁ s 𝔭 φ‖_σ² ≤ exp (main - m rem + f a log⁴ b)` for all `s` in the finite group `D.chosenGL` and all auto |
-| `normSqAt_projectedPoincare_le` | UpperBound.ProjectedPoincareNorm:35 | thm | 50 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | For a ramified source form bounded pointwise by `exp D.errorUnit` after applying `σ`, the squared norm of its projected lift is bounded by the main term, the prime gains, and the errors from the source, chain, and projection. |
-| `sqrt_weylNormSq_jetMap_le` | UpperBound.Size.ChainSize:28 | thm | 42 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **One kernel.** Let `j < m`, let `X_j` be the definite hermitian space over `E = D.E` with basis `D.X j`, and let `Gf` denote the finite adelic points of its unitary group. |
-| `weylNormSq_chainCombination_le` | UpperBound.Size.ChainSize:71 | thm | 56 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | For a weak chain datum `Ψ` for the trivial twist, if the `σ`-conjugate of the source form has squared norm at most `exp B` at every point of `X_0`, the conjugate of its `Ψ`-combination of chains has squared norm at most `exp (B + ∑ j < m, r |
-| `weylNormSq_restrictedChain_le` | UpperBound.Size.CompositeLiftSize:94 | thm | 44 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Let `X_j`, `Y_m` be the hermitian spaces over the CM field `E = D.E` of the chain of `m = D.m` theta lifts; `Gf` denotes finite adelic points of their unitary groups and `D.FormX j` the forms on `X_j`. |
-| `weylNormSq_compositeLift_le` | UpperBound.Size.CompositeLiftSize:150 | thm | 20 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **Size of the composite lift.** Let `Ψ` be a chain datum for the trivial twist and `σ` an automorphism of `ℂ`. |
-| `span_setOf_normSqAt_projectedPoincare_le_eq_top` | UpperBound.TheoremASpanning:24 | thm | 15 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | The integral ramified forms whose projected lifts satisfy the squared norm bound for every translate and complex conjugate span the ramified source. |
+| `span_short_integralRamified_eq_top` | UpperBound.NormalizedPoincare:123 | thm | 20 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **Theorem A (a).** The source is spanned by forms integral at all finite places with a squared norm bound for every translate and conjugate of the normalized lift. |
+| `normSqAt_projectedPoincare_le` | UpperBound.ProjectedPoincareNorm:42 | thm | 36 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | For a ramified source form bounded pointwise by `exp B` after applying `σ`, the squared norm of its projected lift is bounded by the main term, the prime gains, and the errors from the source, chain, and projection. |
+| `translateDatum_mem_conjGrowth` | UpperBound.Size.ChainSize:37 | thm | 14 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | One Heisenberg translate of the normalized vacuum has the jet bound with coefficient norm sum at most one. |
+| `sqrt_weylNormSq_jetMap_le` | UpperBound.Size.ChainSize:52 | thm | 24 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **One kernel.** Let `j < m`, let `X_j` be the definite hermitian space over `E = D.E` with basis `D.X j`, and let `Gf` denote the finite adelic points of its unitary group. |
+| `weylNormSq_chainCombination_le` | UpperBound.Size.ChainSize:77 | thm | 42 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | For a weak chain datum `Ψ` for the trivial twist, if the `σ`-conjugate of the source form has squared norm at most `exp B` at every point of `X_0`, the conjugate of its `Ψ`-combination of chains has squared norm at most `exp (B + ∑ j < m, r |
+| `weylNormSq_restrictedChain_le` | UpperBound.Size.CompositeLiftSize:93 | thm | 44 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Let `X_j`, `Y_m` be the hermitian spaces over the CM field `E = D.E` of the chain of `m = D.m` theta lifts; `Gf` denotes finite adelic points of their unitary groups and `D.FormX j` the forms on `X_j`. |
+| `weylNormSq_compositeLift_le` | UpperBound.Size.CompositeLiftSize:149 | thm | 20 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **Size of the composite lift.** Let `Ψ` be a chain datum for the trivial twist and `σ` an automorphism of `ℂ`. |
+| `span_setOf_normSqAt_projectedPoincare_le_eq_top` | UpperBound.TheoremASpanning:24 | thm | 16 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | The integral ramified forms whose projected lifts satisfy the squared norm bound for every translate and complex conjugate span the ramified source when `exp B` covers the short-basis threshold. |
 

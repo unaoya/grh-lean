@@ -195,11 +195,11 @@
 | `New.Parameters.chowlaSelbergUnit` | `New.Parameters.chowlaSelbergUnit._proof_7` | 0 | その他（要確認） | New.CMLattice.chowla_selberg → Exists.casesOn［取り出し元：構成：値に choose、New.QuadField.exists_mk_eq_and_prod_eq_one］ → And.casesOn［取り出し元：取り出した値の性質］ |
 | `New.Rows.glueLattice` | `New.Rows.glueLattice._proof_1` | 0 | 取り出した値から構成（取り出し元：Mathlib などの定理（Equiv.Perm.exists_extending_pair）） | New.Rows.DividedSplitting.exists_isGlued → Exists.casesOn［取り出し元：Mathlib などの定理（Function.Surjective.comp_left）］ → Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：Mathlib などの定理（Finset.induction_on））、New.ValuationP |
 | `New.Data.cutPoints` | `New.Data.cutPoints._proof_2` | 0 | 構成：値に choose で作る定義 | New.Data.exists_isStageCut → Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：構成的）、New.Grading.exists_finite_representatives → Exists.casesOn［取り出し元：構成的、Iff.mp］ → And.casesOn［取り出し元：取り出した値の性質］ → And.casesOn［取り出し元： |
-| `New.fillingCharge` | `New.minorProd._proof_1` | 0 | 任意の元（Nonempty） | New.BasisTableau._proof_1 |
+| `New.fillingCharge` | `New.columnDetProd._proof_1` | 0 | 任意の元（Nonempty） | New.BasisTableau._proof_1 |
 | `New.Filling.classFixerCutoff` | `New.Filling.classFixerCutoff._proof_2` | 0 | 取り出した値から構成（取り出し元：Mathlib などの定理（Fact.out）） | New.Filling.exists_cutoff_classUnipotent → Exists.casesOn［取り出し元：Mathlib などの定理（Fact.out）］ → And.casesOn［取り出し元：取り出した値の性質］ |
 | `New.Data.seesawConst` | `New.Data.seesawConst._proof_5` | 0 | 取り出した値から構成（取り出し元：構成：値に choose） | New.Data.seesaw_identity → Exists.casesOn［取り出し元：構成：値に choose、New.Data.exists_lowerChainUpTo_poincareAt_eq → Exists.casesOn［取り出し元：Mathlib などの定理（Classical.axiomOfChoice）、New.Data.stageCutoffs_exist］］ |
 | `New.minorProd` | `New.minorProd._proof_1` | 0 | 任意の元（Nonempty） | New.BasisTableau._proof_1 |
-| `New.columnDetProd` | `New.minorProd._proof_1` | 0 | 任意の元（Nonempty） | New.BasisTableau._proof_1 |
+| `New.columnDetProd` | `New.columnDetProd._proof_1` | 0 | 任意の元（Nonempty） | New.BasisTableau._proof_1 |
 | `New.Selmer.localChart` | `New.Selmer.localChart._proof_3` | 0 | 仮定から | New.exists_inducesPlace → Eq.ndrec |
 | `New.Selmer.localChart` | `New.Selmer.localChart._proof_1` | 0 | 取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：Mathlib などの定理（Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite））） | New.exists_comap_intQpBar_eq → Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：Mathlib などの定理（Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite））、New.IsPlaceOver.exists_smul → Exists.casesOn［取り出し元：Mathlib |
 | `New.Floors.Place.normFiberMeasure` | `New.Floors.Place.normFiberMeasure._proof_1` | 0 | 任意の元（Nonempty） |  |

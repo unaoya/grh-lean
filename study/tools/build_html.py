@@ -715,7 +715,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 </section>
 
 <section id="upper2e3"><h2>上界の不等式と ③（標準データの jet の評価）の間</h2>
-<p class="lead">上界の不等式（A(a) <code>span_short_integralRamified_eq_top</code>・A(b) <code>indexLe_normalizedPoincare</code>・B <code>exists_le_finrank_iSup_map_goodPoincare</code>）から、標準データの jet の評価（③ <code>norm_jet_minorProd_jetSeries_le</code> と目印・電荷付きの版 <code>norm_schurJet_jetSeries_le_of_charges</code>）までの道の上の宣言（橋）と、橋が使うそれ以外の入力 {TAG['der']}（<code>study/tools/upper_to_e3.py</code>）。目標は箱。</p>
+<p class="lead">上界の不等式（A(a) <code>span_short_integralRamified_eq_top</code>・A(b) <code>indexLe_normalizedPoincare</code>・B <code>exists_le_finrank_iSup_map_goodPoincare</code>）から、標準データの jet の評価（③ <code>norm_schurJet_jetSeries_le_of_charges</code> と目印・電荷付きの版 <code>norm_schurJet_jetSeries_le_of_charges</code>）までの道の上の宣言（橋）と、橋が使うそれ以外の入力 {TAG['der']}（<code>study/tools/upper_to_e3.py</code>）。目標は箱。</p>
 <ul class="how">
 <li><b>grh の橋は 30 宣言で、一点を通る</b>：三つの根から目標への道は、すべて <code>exists_err_gaugeLe_compositeLift</code>（合成持ち上げの各素数での整除性と、失う分 err_p）を通る（これを除くと目標に届かない）。根の側では、それを choose した <code>divisibilityError</code> から c_B（<code>invGainFactor</code>）と <code>normalizedPoincare</code> を作り、A(a)（大きさ、<code>log_invGainFactor_le</code>）・A(b)（整数性と指数）・B（定義の中の c_B を経由）がそれを使う。</li>
 <li><b>その下で二本に分かれる</b>：普通の素数は衝突の勘定（<code>gaugeLe_restrictedChain_collisionSum</code>）から持ち上げ一本 ③′ を経て ③ へ。例外的な素数は印を付けた素点のヘッケ作用素（<code>ValuationAtNonSplitPrimes</code>）を経て、目印・電荷付きの版へ。</li>
@@ -976,7 +976,7 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 <ol class="how">
 <li><b>閉包</b>：頂点から依存をたどって届く宣言（New と Lib）。<b>New の中の最長の鎖</b>：頂点から New の葉までの最長の段数。<b>段ごとの幅</b>：頂点からの最短の段数ごとの New の宣言の数。<b>New から Lib へ出る辺</b>：New の宣言が直接使う Lib の宣言。</li>
 <li><b>⓪ 正規形は評価ではなく準備</b>：jet を計算しやすい形にする（フロベニウス合同から、テータ積を「整な級数 × 結合の級数の指数関数」に書く）。不等式ではなく、③ と ④ の両方の土台。</li>
-<li><b>③ は二段</b>：⓪ 正規形（<code>hasNormalForm_atRoot</code>）の上に、③ jet の付値（<code>norm_jet_minorProd_jetSeries_le</code>）→ ③′ 持ち上げ一本（<code>mem_raises_predictedDivisibility</code>）。閉包が順に丸ごと含まれる。</li>
+<li><b>③ は二段</b>：⓪ 正規形（<code>hasNormalForm_atRoot</code>）の上に、③ jet の付値（<code>norm_schurJet_jetSeries_le_of_charges</code>）→ ③′ 持ち上げ一本（<code>mem_raises_predictedDivisibility</code>）。閉包が順に丸ごと含まれる。</li>
 <li><b>④ は正規形から横に分かれる</b>：④ は ⓪（正規形）を使うが ③ は使わない（両版）。同じ正規形から、反対向きの評価として分かれる。</li>
 <li><b>① と ② は正規形を使わない</b>：③・④ と共有するのは共通の土台（データ・CM 体・素点・整な真空。各閉包の New のうち grh で 160〜200）だけ。② には L 値を持ち上げのノルムとして書く橋（持ち上げの対象、ヘッケ値）が入り、Lib の量が一番多い。</li>
 <li><b>全体の形</b>：どの評価も New の中は浅く広く（頂点からの段数は 10〜16）、閉包の大部分は Lib。ステップ固有の宣言（上の「部とステップ」）は ①・③・③′ で 2 個ずつしかなく、頂点の主張は共通の土台の上の薄い仕上げ {TAG['ai']}。</li>
@@ -1030,15 +1030,15 @@ pre {{ font-family: var(--mono); font-size: 12px; background: var(--panel); bord
 </section>
 
 <section id="nfto3"><h2>正規形から ③（付値 ≥ s_fin）へ</h2>
-<p class="lead">③（jet の付値 <code>norm_jet_minorProd_jetSeries_le</code>）の証明の依存を、<b>正規形にたどり着く議論</b>（正規形の存在定理か定義に届く宣言）と、<b>それ以外の入力</b>に分けた {TAG['der']}（<code>study/tools/nf_to_estimate.py</code>）。正規形の存在定理と定義は箱。「性質：」は、存在定理には届かず定義にだけ届く宣言（正規形を仮定にとる補題）。</p>
+<p class="lead">③（jet の付値 <code>norm_schurJet_jetSeries_le_of_charges</code>）の証明の依存を、<b>正規形にたどり着く議論</b>（正規形の存在定理か定義に届く宣言）と、<b>それ以外の入力</b>に分けた {TAG['der']}（<code>study/tools/nf_to_estimate.py</code>）。正規形の存在定理と定義は箱。「性質：」は、存在定理には届かず定義にだけ届く宣言（正規形を仮定にとる補題）。</p>
 <div class="md">{md_block(c['nfto3_md'].split(chr(10), 2)[-1])}</div>
 </section>
 
 <section id="e3parts"><h2>③ の組み立て：正規形を持つことと勘定</h2>
-<p class="lead">③ の証明を二つの部品に分けた {TAG['der']}（<code>study/tools/e3_parts.py</code>、図は <code>decl_graph.py</code>）。grh の ③ <code>norm_jet_minorProd_jetSeries_le</code> の証明本体は 2 行で、(1) 標準データのテータ級数が正規形を持つ（<code>hasNormalForm_jetSeries_atRoot</code>）を取り出し、(2) 勘定（<code>norm_jet_minorProd_le_of_hasNormalForm</code>。正規形の<b>定義</b>だけを仮定にとる）を当てる。勘定の閉包には正規形の存在定理が入らない（両版）。</p>
+<p class="lead">③ の証明を二つの部品に分けた {TAG['der']}（<code>study/tools/e3_parts.py</code>、図は <code>decl_graph.py</code>）。grh の ③ <code>norm_schurJet_jetSeries_le_of_charges</code> の証明本体は 2 行で、(1) 標準データのテータ級数が正規形を持つ（<code>hasNormalForm_jetSeries_atRoot</code>）を取り出し、(2) 勘定（<code>norm_jet_minorProd_le_of_charges</code>。正規形の<b>定義</b>だけを仮定にとる）を当てる。勘定の閉包には正規形の存在定理が入らない（両版）。</p>
 <ul class="how">
 <li><b>(1) 正規形を持つこと</b>（grh）：多変数の正規形 <code>hasNormalForm_atRoot</code> と、標準データのテータ級数が「テータ積の N 乗 × 整な級数」になること（<code>exists_jetSeries_map_eq_thetaProd_pow_mul</code>、<code>Vacuum/StandardDataProducts</code>。タイトなフレーム＝整な恒等の分解を作る <code>Vacuum/TightFrames</code>・<code>ShortVectors</code> を使う）と、尺度の変更（<code>HasNormalForm.rescale</code>）を組み合わせる。</li>
-<li><b>(2) 勘定</b>（grh、<code>norm_jet_minorProd_le_of_isChargeExponent</code> の証明の注釈の三段）：<b>段 1</b> 新しい方向（<code>exists_congruenceDirectionInputs</code>、<code>Divisibility/NullFrames</code>）：各素点・各高さで整な行列 g を取り、新しい方向の結合 Γ_e が π_p で割り切れるようにする。行列式の付値は差し引き分（v(π_p)·Σ <code>deductionTerm</code>）以下。連鎖律（<code>norm_jet_columnDetProd_subst</code>）で、元の jet と新しい変数での jet の比を出す。<b>段 2</b> 正規形の性質「零錐の上の整数性」（<code>HasNormalForm.norm_coeff_subst_le_one</code>）で、代入した級数が次数 B で整。<b>段 3</b> ルジャンドルの評価（<code>norm_jet_le_of_isHomogeneous</code>）で付値 ≥ B/(p−1) − 誤差。合わせて γ_p·B − v(π_p)·Σ deductionTerm − 誤差。最後に <code>mul_sum_deductionTerm_le</code>（差し引き分 ≤ γ_p·B − D）で、予測される整除性 D の形にする。</li>
+<li><b>(2) 勘定</b>（grh、<code>norm_jet_minorProd_le_of_charges</code> の証明の注釈の三段）：<b>段 1</b> 新しい方向（<code>exists_congruenceDirectionInputs</code>、<code>Divisibility/NullFrames</code>）：各素点・各高さで整な行列 g を取り、新しい方向の結合 Γ_e が π_p で割り切れるようにする。行列式の付値は差し引き分（v(π_p)·Σ <code>deductionTerm</code>）以下。連鎖律（<code>norm_jet_columnDetProd_subst</code>）で、元の jet と新しい変数での jet の比を出す。<b>段 2</b> 正規形の性質「零錐の上の整数性」（<code>HasNormalForm.norm_coeff_subst_le_one</code>）で、代入した級数が次数 B で整。<b>段 3</b> ルジャンドルの評価（<code>norm_jet_le_of_isHomogeneous</code>）で付値 ≥ B/(p−1) − 誤差。合わせて γ_p·B − v(π_p)·Σ deductionTerm − 誤差。最後に <code>mul_sum_deductionTerm_le</code>（差し引き分 ≤ γ_p·B − D）で、予測される整除性 D の形にする。</li>
 </ul>
 <div class="md">{md_block(c['e3parts_md'].split(chr(10), 2)[-1])}</div>
 {('<h3>二つの部品が使う Lib と、辞書と正規形の関係 ' + TAG['der'] + '</h3><p class="lead">勘定はデータの設定（体と素点）を除くと Lib 96 宣言（冪級数、記号の定義、シューア加群）で、組み合わせと整数環の上の線形代数が主。正規形を持つことの部品の重さは、標準データのテータ級数を θ の積に書き直す辞書（ヴェイユ表現、アデール、CM のテータ）から来る。辞書は正規形を使わない（<code>study/tools/e3_lib_inputs.py</code>）。</p><div class="md">' + md_block(c['e3lib_md'].split(chr(10), 2)[-1]) + '</div>') if c['e3lib_md'] else ''}

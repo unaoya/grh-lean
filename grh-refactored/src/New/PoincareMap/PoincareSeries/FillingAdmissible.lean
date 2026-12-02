@@ -66,7 +66,6 @@ public import New.AutomorphicForm.RamifiedSourceForms.RamificationProjection
 public import Lib.CM.FormalGroup.PrimeNotation
 public import Lib.GLn.Dual
 public import New.YoungDiagram.RegularParameters.CompatibleDiagramBoxes
-public import New.JetEstimates.Kernels.GaloisJetBounds
 public import Lib.Weil.DualPair.GaloisLaw
 public import New.ThetaFunction.Vacuum.ShortVectors
 

@@ -1,16 +1,16 @@
 # grh-snapshot：左 ['New.Data.weylNormSq_compositeLift_le', 'New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum']／右 ['New.Data.heightLe_inv_ratio']
-閉包 左 5186、右 8593、共通 4725、極大 75（表示 52）
+閉包 左 5183、右 8589、共通 4722、極大 74（表示 52）
 | 宣言 | モジュール | 種類 | 左からの距離 | 右からの距離 | 閉包 |
 |---|---|---|---:|---:|---:|
-| `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | New.JetEstimates.Kernels.GaloisJetBounds | thm | 4 | 4 | 3467 |
-| `New.Parameters.omega_mem_raises_of_schurJet_le` | New.JetEstimates.Kernels.ThetaLiftGauge | thm | 4 | 8 | 3430 |
+| `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | New.JetEstimates.Kernels.GaloisJetBounds | thm | 5 | 4 | 3465 |
+| `New.Parameters.omega_mem_raises_of_schurJet_le` | New.JetEstimates.Kernels.ThetaLiftGauge | thm | 3 | 8 | 3430 |
 | `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` | New.ThetaFunction.Vacuum.StandardDataProducts | thm | 5 | 10 | 3104 |
 | `New.Parameters.norm_iota_periodFactor_eq_one` | New.ThetaFunction.Vacuum.TightFrames | thm | 5 | 7 | 1826 |
 | `New.Data.hasWeight_liftChar` | New.NumberTheory.Fields.LiftWeightsLevelsAndTwists | thm | 2 | 5 | 1594 |
 | `New.Parameters.hasNormalForm_atRoot` | New.ThetaFunction.FormalGroup.ThetaProducts | thm | 5 | 6 | 1087 |
 | `New.Data.card_stdClasses_le_exp` | New.AutomorphicForm.ClassCounts.ClassNumberBounds | thm | 3 | 4 | 979 |
 | `New.Space.jetSeries_mul_eq_rescale` | New.ThetaFunction.FormalGroup.Resolution | thm | 5 | 9 | 945 |
-| `New.Data.classAut_eq_bot_of_le_chosenLevel` | New.AutomorphicForm.Levels.ChosenLevel | thm | 4 | 2 | 677 |
+| `New.Data.classAut_eq_bot_of_le_chosenLevel` | New.AutomorphicForm.Levels.ChosenLevel | thm | 5 | 2 | 677 |
 | `New.Data.jetSize_le_add` | New.NumberTheory.Fields.FieldSizes.JetSizeBound | thm | 3 | 2 | 463 |
 | `New.Data.principalLevel_le_chosenLevel` | New.AutomorphicForm.Levels.ChosenLevel | thm | 4 | 4 | 458 |
 | `New.Data.TameChar.pow` | New.NumberTheory.Fields.LiftWeightsLevelsAndTwists | def | 2 | 2 | 454 |
@@ -26,7 +26,7 @@
 | `New.Data.k_even` | New.Setting.Magnitudes | thm | 4 | 5 | 385 |
 | `New.Data.k_le_r` | New.Setting.Magnitudes | thm | 5 | 8 | 381 |
 | `New.Data.m_eq_two_mul_varrho_add_two` | New.Setting.LiftIndices | thm | 2 | 5 | 378 |
-| `New.Data.summable_posPart_sub_weight` | New.JetEstimates.Sharpness.NearPairs | thm | 3 | 7 | 371 |
+| `New.Data.summable_posPart_sub_weight` | New.NumberTheory.Size.LocalPrimeSums | thm | 3 | 7 | 371 |
 | `New.Data.instHasLogBoundCastRealGapHAddHMulOfNatLogXIteEqBoolTrue` | New.Setting.Magnitudes | thm | 4 | 7 | 362 |
 | `New.Data.isChosen_iff` | New.NumberTheory.Fields.ChosenPlaces | thm | 5 | 3 | 360 |
 | `New.Data.instHasLogUpperConstantBoundLogLogB` | New.Setting.Magnitudes | thm | 4 | 3 | 358 |
@@ -37,16 +37,16 @@
 | `New.Data.localPrimeSumTotal` | New.NumberTheory.Size.LocalPrimeSums | def | 2 | 1 | 355 |
 | `New.Data.targetParameter_eq` | New.NumberTheory.Fields.LiftWeightsLevelsAndTwists | thm | 6 | 7 | 351 |
 | `New.Data.weight_le_liftWeight_sub` | New.NumberTheory.Fields.LiftWeightsLevelsAndTwists | thm | 5 | 8 | 350 |
-| `New.Data.ne_d_of_placeClass_eq` | New.NumberTheory.Size.PrimeLossBounds | thm | 4 | 9 | 349 |
+| `New.Data.ne_d_of_placeClass_eq` | New.NumberTheory.Fields.PrimePartners | thm | 4 | 9 | 349 |
 | `New.Data.errorUnit` | New.Setting.AdmissibleData | def | 1 | 1 | 348 |
-| `New.Data.norm_map_star_piMBar_sq` | New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm | thm | 4 | 4 | 345 |
+| `New.Data.norm_map_star_piMBar_sq` | New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm | thm | 5 | 4 | 345 |
 | `New.Data.n_apply_zero` | New.Setting.AdmissibleData | thm | 5 | 5 | 345 |
 | `New.Data.norm_star_piMBar_le_one` | New.NumberTheory.Fields.ChosenPlaces.PadicGeneratorNorm | thm | 2 | 6 | 344 |
 | `New.Data.t_odd` | New.Setting.Magnitudes | thm | 5 | 5 | 344 |
 | `New.Data.r_add_six_le_t` | New.Setting.Magnitudes | thm | 4 | 8 | 343 |
 | `New.Data.placeClass_of_mem_bPlaces` | New.Setting.AdmissibleData | thm | 4 | 9 | 342 |
 | `New.HasNormalForm.rescale` | New.ThetaFunction.FormalGroup.NormalForm | thm | 5 | 6 | 25 |
-| `New.diagonalWeight_one` | New.JetEstimates.Kernels.ThetaLiftGauge | thm | 3 | 8 | 24 |
+| `New.diagonalWeight_one` | New.AutomorphicForm.DiagonalWeight | thm | 3 | 8 | 24 |
 | `New.Seesaw.IsAdmissibleCombination.bindCoeffs_spec` | New.ThetaLift.AdmissibleTranslateCombinations | thm | 2 | 7 | 7 |
 | `New.Seesaw.translations` | New.ThetaLift.AdmissibleTranslateCombinations | def | 3 | 6 | 5 |
 | `New.BlockIndex.card` | New.YoungDiagram.LiftIndicesAndLabels | thm | 4 | 7 | 4 |

@@ -1,6 +1,6 @@
 ## grh-snapshot：正規形から ④ 付値 ≤ s_fin（鋭さ）
 
-評価の頂点 `New.Data.sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.BoundAttained:440）。閉包（New の部分。正規形の存在定理と定義は箱）：679 宣言。そのうち**正規形の側** 14（箱を含む）、**ほかの入力** 665。正規形の側が直接使うほかの入力（入口）129。
+評価の頂点 `New.Data.sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.BoundAttained:441）。閉包（New の部分。正規形の存在定理と定義は箱）：679 宣言。そのうち**正規形の側** 14（箱を含む）、**ほかの入力** 665。正規形の側が直接使うほかの入力（入口）129。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -26,31 +26,31 @@ flowchart TD
     subgraph f0["JetEstimates.Sharpness"]
       o0[/"BoundAttained（7、316）"/]
       o1[/"Cases（20、380）"/]
-      o2[/"Couplings（19、73）"/]
-      o3[/"LeastValuation（11、57）"/]
-      o4[/"NearPairs（7、87）"/]
     end
     subgraph f1["NumberTheory.Fields"]
-      o5[/"ChosenPlaces（1、52）"/]
-      o6[/"LiftWeightsLevelsAndTwists（1、102）"/]
-      o7[/"WeilData（1、85）"/]
+      o2[/"ChosenPlaces（1、52）"/]
+      o3[/"LiftWeightsLevelsAndTwists（1、102）"/]
+      o4[/"PrimePartners（1、33）"/]
+      o5[/"WeilData（1、85）"/]
     end
     subgraph f2["NumberTheory.Size"]
-      o8[/"LocalPrimeSums（2、54）"/]
+      o6[/"LocalPrimeSums（2、54）"/]
+      o7[/"NearPairs（7、87）"/]
     end
     subgraph f3["Setting"]
-      o9[/"AdmissibleData（19、67）"/]
-      o11[/"FieldsAndPlaces（12、31）"/]
-      o12[/"Magnitudes（5、91）"/]
+      o8[/"AdmissibleData（19、67）"/]
+      o10[/"FieldsAndPlaces（12、31）"/]
+      o11[/"Magnitudes（5、91）"/]
     end
     subgraph f4["Setting.CMConstants"]
-      o10[/"CMCurve（1、7）"/]
+      o9[/"CMCurve（1、7）"/]
     end
     subgraph f5["ThetaFunction.FormalGroup"]
+      o12[/"Couplings（19、73）"/]
       o13[/"Exponent（1、25）"/]
-      o14[/"NormalForm（6、12）"/]
-      o15[/"Resolution（4、5）"/]
-      o16[/"ThetaProducts（1、33）"/]
+      o14[/"LeastValuation（11、57）"/]
+      o15[/"NormalForm（6、12）"/]
+      o16[/"Resolution（4、5）"/]
     end
     subgraph f6["ThetaFunction.Vacuum"]
       o17[/"IntegralVacuum（2、152）"/]
@@ -101,32 +101,32 @@ flowchart TD
 
 | 宣言 | 場所 | 役割 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
-| `sharpnessVacuumScale_spec` | JetEstimates.Sharpness.BoundAttained:440 | 評価の頂点 | 80 | Sharpness. |
+| `sharpnessVacuumScale_spec` | JetEstimates.Sharpness.BoundAttained:441 | 評価の頂点 | 80 | Sharpness. |
 | `hasNormalForm_resolutionForms_atRoot` | JetEstimates.Sharpness.Cases:229 | 存在定理を使う | 33 | Let `D` be admissible data for the parameters `P` and `p` a prime that is inert in `K = ℚ(√-d)`. |
 | `leastValLE_twelve_of_lt` | JetEstimates.Sharpness.Cases:536 | 存在定理を使う | 39 | Let `D` be admissible data for the parameters `P` and `p` a prime above `k = D.k = r + 1 - m` that is inert in `ℚ(√-d)`, `d = P.d`. |
 | `leastValLE_six_of_isNearPair` | JetEstimates.Sharpness.Cases:581 | 存在定理を使う | 28 | Let `D` be admissible data for the parameters `P`, `p` a prime with `2 < p ≤ k = D.k` that does not split in `ℚ(√-d)`, `w` a tight frame of length `M = D.M` with multiplicities `c`, and `(τ, e τ)` a near pair for each `τ ∈ Φ₀`: `e τ` lies i |
 | `leastValLE_twelve_localPrimeSumTotal_of_le` | JetEstimates.Sharpness.Cases:610 | 存在定理を使う | 60 | Let `D` be admissible data for the parameters `P`, with the CM field `E = D.E` and its places `τ ∈ D.Φ`, and `p ≤ k = D.k` a prime that does not split in `ℚ(√-d)`, `d = P.d`, with `ℂ` read in `ℂ_p` by the homomorphism `ιₚ` of `PadicPlace p` |
 | `leastValLE_twelve` | JetEstimates.Sharpness.Cases:671 | 存在定理を使う | 18 | Let `w` be a tight frame of length `M = D.M` with multiplicities `c` such that the form of `w i₀` has unit coefficients, and let `l` be a degree between the weights `κ(τ) = D.weight τ` and `κ(τ) + x ^ 42`. |
-| `leastValLE_partnerDegree_of_isCouplingFamily` | JetEstimates.Sharpness.Couplings:544 | 性質（定義だけ） | 76 | Let `C` be a CM lattice for a prime `d ≡ 7 mod 8`, and let `θ`, `y` be the series over `ℂ_[p]` of the normalized theta function `C.θ` and of the function `C.translatedY` of `℘` and `℘'` at `z + t`. |
-| `leastValLE_six_of_isCouplingFamily` | JetEstimates.Sharpness.Couplings:623 | 性質（定義だけ） | 52 | Couplings. |
+| `leastValLE_partnerDegree_of_isCouplingFamily` | ThetaFunction.FormalGroup.Couplings:544 | 性質（定義だけ） | 76 | Let `C` be a CM lattice for a prime `d ≡ 7 mod 8`, and let `θ`, `y` be the series over `ℂ_[p]` of the normalized theta function `C.θ` and of the function `C.translatedY` of `℘` and `℘'` at `z + t`. |
+| `leastValLE_six_of_isCouplingFamily` | ThetaFunction.FormalGroup.Couplings:623 | 性質（定義だけ） | 52 | Couplings. |
 | `HasNormalForm` | ThetaFunction.FormalGroup.NormalForm:50 | 箱 | 8 | `F` has the normal form with the given numbers `ϖ` and `λ_{e j} = l e j`: `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral and `c_ϖ = ϖ ^ (p + 1) / p`. |
 | `HasNormalForm.prefactor_integral` | ThetaFunction.FormalGroup.NormalForm:185 | 性質（定義だけ） | 5 |  |
 | `HasNormalForm.substFactor` | ThetaFunction.FormalGroup.NormalForm:191 | 性質（定義だけ） | 5 | The integral factor after substituting the series `Z`. |
 | `HasNormalForm.substFactor_spec` | ThetaFunction.FormalGroup.NormalForm:197 | 性質（定義だけ） | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
 | `HasNormalForm.rescale` | ThetaFunction.FormalGroup.NormalForm:223 | 性質（定義だけ） | 15 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
-| `hasNormalForm_atRoot` | ThetaFunction.FormalGroup.ThetaProducts:443 | 箱 | 44 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
+| `hasNormalForm_atRoot` | ThetaFunction.FormalGroup.ThetaProducts:436 | 箱 | 44 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
 
 ### ほかの入力の入口（モジュール順）
 
 | 入口の宣言 | 場所 | 種類 | 届く New の宣言 | 使う正規形の側の宣言 |
 |---|---:|---:|---:|---:|
-| `exists_le_norm_coeff_indicatorDatum` | JetEstimates.Sharpness.BoundAttained:329 | thm | 210 | sharpnessVacuumScale_spec |
-| `indicatorDatum` | JetEstimates.Sharpness.BoundAttained:151 | def | 104 | sharpnessVacuumScale_spec |
-| `norm_map_mul_intVacuum_le` | JetEstimates.Sharpness.BoundAttained:386 | thm | 275 | sharpnessVacuumScale_spec |
-| `norm_natCast_prod_eq_rpow_neg_sum` | JetEstimates.Sharpness.BoundAttained:123 | thm | 1 | sharpnessVacuumScale_spec |
-| `sharpnessVacuumScale` | JetEstimates.Sharpness.BoundAttained:434 | def | 176 | sharpnessVacuumScale_spec |
-| `twelveSpace` | JetEstimates.Sharpness.BoundAttained:131 | def | 48 | sharpnessVacuumScale_spec |
-| `twelveTaylor` | JetEstimates.Sharpness.BoundAttained:140 | def | 108 | sharpnessVacuumScale_spec |
+| `exists_le_norm_coeff_indicatorDatum` | JetEstimates.Sharpness.BoundAttained:330 | thm | 210 | sharpnessVacuumScale_spec |
+| `indicatorDatum` | JetEstimates.Sharpness.BoundAttained:152 | def | 104 | sharpnessVacuumScale_spec |
+| `norm_map_mul_intVacuum_le` | JetEstimates.Sharpness.BoundAttained:387 | thm | 275 | sharpnessVacuumScale_spec |
+| `norm_natCast_prod_eq_rpow_neg_sum` | JetEstimates.Sharpness.BoundAttained:124 | thm | 1 | sharpnessVacuumScale_spec |
+| `sharpnessVacuumScale` | JetEstimates.Sharpness.BoundAttained:435 | def | 176 | sharpnessVacuumScale_spec |
+| `twelveSpace` | JetEstimates.Sharpness.BoundAttained:132 | def | 48 | sharpnessVacuumScale_spec |
+| `twelveTaylor` | JetEstimates.Sharpness.BoundAttained:141 | def | 108 | sharpnessVacuumScale_spec |
 | `thetaProd_smul` | JetEstimates.Sharpness.Cases:71 | thm | 4 | hasNormalForm_resolutionForms_atRoot |
 | `IsNearWeights` | JetEstimates.Sharpness.Cases:294 | inductive | 52 | leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
 | `gammaPrime_mul_degree_sub_le_localPrimeSumTotal_add` | JetEstimates.Sharpness.Cases:387 | thm | 164 | leastValLE_twelve_localPrimeSumTotal_of_le |
@@ -147,48 +147,19 @@ flowchart TD
 | `taylorScale` | JetEstimates.Sharpness.Cases:98 | def | 103 | hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve_of_lt |
 | `resolutionForms` | JetEstimates.Sharpness.Cases:80 | def | 90 | hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
 | `chiK_eq_neg_one_of_ne` | JetEstimates.Sharpness.Cases:576 | thm | 1 | leastValLE_twelve |
-| `integralScaledThetaProd` | JetEstimates.Sharpness.Couplings:519 | def | 4 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `integralScaledThetaProd_spec` | JetEstimates.Sharpness.Couplings:528 | thm | 7 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `isUnit_of_rescale_thetaProd_eq` | JetEstimates.Sharpness.Couplings:491 | thm | 3 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `norm_pow_div_of_inert` | JetEstimates.Sharpness.Couplings:465 | thm | 2 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `one_lt_norm_pow_div_of_inert` | JetEstimates.Sharpness.Couplings:479 | thm | 3 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `rescale_scaledThetaProd_mem_range` | JetEstimates.Sharpness.Couplings:505 | thm | 9 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `varpiValuation_mul_add_one_of_inert` | JetEstimates.Sharpness.Couplings:456 | thm | 1 | leastValLE_six_of_isCouplingFamily |
-| `IsCouplingFamily` | JetEstimates.Sharpness.Couplings:53 | inductive | 1 | leastValLE_partnerDegree_of_isCouplingFamily、leastValLE_six_of_isCouplingFamily、leastValLE_twelve_of_lt |
-| `IsCouplingFamily.norm_coeff_pairExponent` | JetEstimates.Sharpness.Couplings:385 | thm | 49 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `IsCouplingFamily.odd` | JetEstimates.Sharpness.Couplings:58 | thm | 2 | leastValLE_six_of_isCouplingFamily |
-| `coeff_prod_copySubst_rescale` | JetEstimates.Sharpness.Couplings:333 | thm | 5 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `couplingSubst` | JetEstimates.Sharpness.Couplings:301 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `degree_partnerDegree` | JetEstimates.Sharpness.Couplings:89 | thm | 2 | leastValLE_six_of_isCouplingFamily |
-| `degree_powerDegree` | JetEstimates.Sharpness.Couplings:85 | thm | 2 | leastValLE_six_of_isCouplingFamily |
-| `mapDomain_fst_pairExponent` | JetEstimates.Sharpness.Couplings:197 | thm | 2 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `norm_couplingSubst_le_one` | JetEstimates.Sharpness.Couplings:307 | thm | 2 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `pairExponent` | JetEstimates.Sharpness.Couplings:193 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `partnerDegree` | JetEstimates.Sharpness.Couplings:68 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily、leastValLE_six_of_isCouplingFamily、leastValLE_six_of_isNearPair、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `powerDegree` | JetEstimates.Sharpness.Couplings:64 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily、leastValLE_six_of_isCouplingFamily、leastValLE_six_of_isNearPair、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `LeastValLE` | JetEstimates.Sharpness.LeastValuation:336 | def | 2 | leastValLE_partnerDegree_of_isCouplingFamily、leastValLE_six_of_isCouplingFamily、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
-| `LeastValLE.add` | JetEstimates.Sharpness.LeastValuation:379 | thm | 3 | leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `LeastValLE.mono` | JetEstimates.Sharpness.LeastValuation:363 | thm | 3 | leastValLE_six_of_isCouplingFamily、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
-| `leastValLE_of_copySubst` | JetEstimates.Sharpness.LeastValuation:393 | thm | 9 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `leastValLE_of_unit_coefficients` | JetEstimates.Sharpness.LeastValuation:591 | thm | 54 | leastValLE_twelve_localPrimeSumTotal_of_le |
-| `leastValLE_zero` | JetEstimates.Sharpness.LeastValuation:372 | thm | 4 | leastValLE_six_of_isNearPair |
-| `scaledThetaProd` | JetEstimates.Sharpness.LeastValuation:510 | def | 2 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `copySubst` | JetEstimates.Sharpness.LeastValuation:108 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `padicInt_neg_one_sum_four_squares` | JetEstimates.Sharpness.LeastValuation:251 | thm | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `sixSquareScales` | JetEstimates.Sharpness.LeastValuation:314 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `sum_sq_sixSquareScales` | JetEstimates.Sharpness.LeastValuation:322 | thm | 2 | leastValLE_partnerDegree_of_isCouplingFamily |
-| `IsNearPair` | JetEstimates.Sharpness.NearPairs:148 | inductive | 52 | leastValLE_six_of_isNearPair、leastValLE_twelve_localPrimeSumTotal_of_le |
-| `IsNearPair.exponent_unique` | JetEstimates.Sharpness.NearPairs:193 | thm | 81 | leastValLE_twelve_localPrimeSumTotal_of_le |
-| `IsNearPair.inert` | JetEstimates.Sharpness.NearPairs:174 | thm | 65 | leastValLE_six_of_isNearPair |
-| `IsNearPair.two_mul_lt` | JetEstimates.Sharpness.NearPairs:154 | thm | 53 | leastValLE_twelve_localPrimeSumTotal_of_le |
-| `lossFactorCount` | JetEstimates.Sharpness.NearPairs:265 | def | 51 | leastValLE_twelve_of_lt |
-| `lossProduct` | JetEstimates.Sharpness.NearPairs:269 | def | 52 | leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
-| `lossProduct_ne_zero` | JetEstimates.Sharpness.NearPairs:274 | thm | 53 | sharpnessVacuumScale_spec |
 | `piM` | NumberTheory.Fields.ChosenPlaces:65 | def | 52 | sharpnessVacuumScale_spec |
 | `weight_add_x_pow_le_two_mul_b` | NumberTheory.Fields.LiftWeightsLevelsAndTwists:77 | thm | 102 | sharpnessVacuumScale_spec |
+| `partner` | NumberTheory.Fields.PrimePartners:13 | def | 33 | hasNormalForm_atRoot、hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
 | `instWeilDataE` | NumberTheory.Fields.WeilData:443 | def | 85 | hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
 | `localPrimeSum` | NumberTheory.Size.LocalPrimeSums:26 | def | 52 | leastValLE_twelve_of_lt |
 | `localPrimeSumTotal` | NumberTheory.Size.LocalPrimeSums:36 | def | 54 | leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
+| `IsNearPair` | NumberTheory.Size.NearPairs:88 | inductive | 52 | leastValLE_six_of_isNearPair、leastValLE_twelve_localPrimeSumTotal_of_le |
+| `IsNearPair.exponent_unique` | NumberTheory.Size.NearPairs:133 | thm | 81 | leastValLE_twelve_localPrimeSumTotal_of_le |
+| `IsNearPair.inert` | NumberTheory.Size.NearPairs:114 | thm | 65 | leastValLE_six_of_isNearPair |
+| `IsNearPair.two_mul_lt` | NumberTheory.Size.NearPairs:94 | thm | 53 | leastValLE_twelve_localPrimeSumTotal_of_le |
+| `lossFactorCount` | NumberTheory.Size.NearPairs:205 | def | 51 | leastValLE_twelve_of_lt |
+| `lossProduct` | NumberTheory.Size.NearPairs:209 | def | 52 | leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
+| `lossProduct_ne_zero` | NumberTheory.Size.NearPairs:214 | thm | 53 | sharpnessVacuumScale_spec |
 | `Data` | Setting.AdmissibleData:78 | inductive | 45 | hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
 | `E` | Setting.AdmissibleData:187 | def | 47 | hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
 | `M` | Setting.AdmissibleData:248 | def | 47 | hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
@@ -226,7 +197,37 @@ flowchart TD
 | `le_constantBound` | Setting.Magnitudes:61 | thm | 16 | leastValLE_twelve |
 | `nat_le_of_hasLogBound` | Setting.Magnitudes:429 | thm | 54 | leastValLE_twelve |
 | `scale_inequalities` | Setting.Magnitudes:82 | thm | 54 | leastValLE_twelve |
+| `integralScaledThetaProd` | ThetaFunction.FormalGroup.Couplings:519 | def | 4 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `integralScaledThetaProd_spec` | ThetaFunction.FormalGroup.Couplings:528 | thm | 7 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `isUnit_of_rescale_thetaProd_eq` | ThetaFunction.FormalGroup.Couplings:491 | thm | 3 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `norm_pow_div_of_inert` | ThetaFunction.FormalGroup.Couplings:465 | thm | 2 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `one_lt_norm_pow_div_of_inert` | ThetaFunction.FormalGroup.Couplings:479 | thm | 3 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `rescale_scaledThetaProd_mem_range` | ThetaFunction.FormalGroup.Couplings:505 | thm | 9 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `varpiValuation_mul_add_one_of_inert` | ThetaFunction.FormalGroup.Couplings:456 | thm | 1 | leastValLE_six_of_isCouplingFamily |
+| `IsCouplingFamily` | ThetaFunction.FormalGroup.Couplings:53 | inductive | 1 | leastValLE_partnerDegree_of_isCouplingFamily、leastValLE_six_of_isCouplingFamily、leastValLE_twelve_of_lt |
+| `IsCouplingFamily.norm_coeff_pairExponent` | ThetaFunction.FormalGroup.Couplings:385 | thm | 49 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `IsCouplingFamily.odd` | ThetaFunction.FormalGroup.Couplings:58 | thm | 2 | leastValLE_six_of_isCouplingFamily |
+| `coeff_prod_copySubst_rescale` | ThetaFunction.FormalGroup.Couplings:333 | thm | 5 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `couplingSubst` | ThetaFunction.FormalGroup.Couplings:301 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `degree_partnerDegree` | ThetaFunction.FormalGroup.Couplings:89 | thm | 2 | leastValLE_six_of_isCouplingFamily |
+| `degree_powerDegree` | ThetaFunction.FormalGroup.Couplings:85 | thm | 2 | leastValLE_six_of_isCouplingFamily |
+| `mapDomain_fst_pairExponent` | ThetaFunction.FormalGroup.Couplings:197 | thm | 2 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `norm_couplingSubst_le_one` | ThetaFunction.FormalGroup.Couplings:307 | thm | 2 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `pairExponent` | ThetaFunction.FormalGroup.Couplings:193 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `partnerDegree` | ThetaFunction.FormalGroup.Couplings:68 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily、leastValLE_six_of_isCouplingFamily、leastValLE_six_of_isNearPair、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
+| `powerDegree` | ThetaFunction.FormalGroup.Couplings:64 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily、leastValLE_six_of_isCouplingFamily、leastValLE_six_of_isNearPair、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
 | `exponentCouplingCoefficient` | ThetaFunction.FormalGroup.Exponent:836 | def | 25 | hasNormalForm_atRoot、hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve_of_lt |
+| `LeastValLE` | ThetaFunction.FormalGroup.LeastValuation:336 | def | 2 | leastValLE_partnerDegree_of_isCouplingFamily、leastValLE_six_of_isCouplingFamily、leastValLE_six_of_isNearPair、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt、sharpnessVacuumScale_spec |
+| `LeastValLE.add` | ThetaFunction.FormalGroup.LeastValuation:379 | thm | 3 | leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
+| `LeastValLE.mono` | ThetaFunction.FormalGroup.LeastValuation:363 | thm | 3 | leastValLE_six_of_isCouplingFamily、leastValLE_twelve、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
+| `leastValLE_of_copySubst` | ThetaFunction.FormalGroup.LeastValuation:393 | thm | 9 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `leastValLE_of_unit_coefficients` | ThetaFunction.FormalGroup.LeastValuation:591 | thm | 54 | leastValLE_twelve_localPrimeSumTotal_of_le |
+| `leastValLE_zero` | ThetaFunction.FormalGroup.LeastValuation:372 | thm | 4 | leastValLE_six_of_isNearPair |
+| `scaledThetaProd` | ThetaFunction.FormalGroup.LeastValuation:510 | def | 2 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `copySubst` | ThetaFunction.FormalGroup.LeastValuation:108 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `padicInt_neg_one_sum_four_squares` | ThetaFunction.FormalGroup.LeastValuation:251 | thm | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `sixSquareScales` | ThetaFunction.FormalGroup.LeastValuation:314 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
+| `sum_sq_sixSquareScales` | ThetaFunction.FormalGroup.LeastValuation:322 | thm | 2 | leastValLE_partnerDegree_of_isCouplingFamily |
 | `HasNormalForm.prefactor_eq` | ThetaFunction.FormalGroup.NormalForm:174 | thm | 7 | HasNormalForm.prefactor_integral、HasNormalForm.substFactor_spec |
 | `constantCoeff_couplingSum` | ThetaFunction.FormalGroup.NormalForm:98 | thm | 5 | HasNormalForm.substFactor_spec、leastValLE_partnerDegree_of_isCouplingFamily |
 | `couplingSum` | ThetaFunction.FormalGroup.NormalForm:44 | def | 2 | HasNormalForm、HasNormalForm.prefactor_integral、HasNormalForm.rescale、HasNormalForm.substFactor_spec、hasNormalForm_atRoot、leastValLE_partnerDegree_of_isCouplingFamily |
@@ -237,7 +238,6 @@ flowchart TD
 | `IsIntegralAbove` | ThetaFunction.FormalGroup.Resolution:68 | def | 1 | hasNormalForm_atRoot、hasNormalForm_resolutionForms_atRoot |
 | `IsResolution` | ThetaFunction.FormalGroup.Resolution:59 | def | 2 | hasNormalForm_atRoot、hasNormalForm_resolutionForms_atRoot |
 | `daggerForms` | ThetaFunction.FormalGroup.Resolution:136 | def | 2 | hasNormalForm_atRoot、hasNormalForm_resolutionForms_atRoot |
-| `partner` | ThetaFunction.FormalGroup.ThetaProducts:107 | def | 33 | hasNormalForm_atRoot、hasNormalForm_resolutionForms_atRoot、leastValLE_six_of_isNearPair、leastValLE_twelve_localPrimeSumTotal_of_le、leastValLE_twelve_of_lt |
 | `intVacuum` | ThetaFunction.Vacuum.IntegralVacuum:417 | def | 152 | sharpnessVacuumScale_spec |
 | `vacuumScale` | ThetaFunction.Vacuum.IntegralVacuum:403 | def | 151 | sharpnessVacuumScale_spec |
 | `levelFrameCopies` | ThetaFunction.Vacuum.ShortVectors:886 | def | 76 | sharpnessVacuumScale_spec |

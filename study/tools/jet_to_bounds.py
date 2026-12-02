@@ -20,7 +20,7 @@ HEADS = {
     "grh": [("⓪", "New.Parameters.hasNormalForm_atRoot", "準備：正規形（フロベニウス合同）"),
             ("①", "New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination", "大きさ ≤ s_∞"),
             ("②", "New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize", "大きさ = s_∞（L 値）"),
-            ("③", "New.Parameters.norm_jet_minorProd_jetSeries_le", "jet の付値 ≥ s_fin"),
+            ("③", "New.Parameters.norm_schurJet_jetSeries_le_of_charges", "jet の付値 ≥ s_fin"),
             ("③′", "New.Parameters.mem_raises_predictedDivisibility", "持ち上げ一本の付値 ≥ s_fin"),
             ("④", "sharpnessVacuumScale_spec", "付値 ≤ s_fin（鋭さ）")],
     "grh-compact": [("⓪", "thetaProducts_normal_form", "準備：正規形"),

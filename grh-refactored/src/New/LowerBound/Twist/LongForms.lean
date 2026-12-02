@@ -176,10 +176,9 @@ lemma exists_chainDeterminant_one_div_eq :
         (((ϑ.normQ : ℝ) ^ (e / 2 : ℝ) *
             ∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j ϑ : ℝ) : ℂ)⁻¹ ^ D.targetDim *
           ∏ j ∈ Icc 1 D.m, D.liftDeterminant 1 j / D.liftDeterminant ϑ j := by
-  obtain ⟨e, h_factor⟩ := D.exists_chainDeterminant_pos_and_div_chainDeterminant_one_eq
+  obtain ⟨e, h_ratio⟩ := D.exists_div_chainDeterminant_one_eq
   refine ⟨e, fun ϑ ↦ ?_⟩
-  obtain ⟨-, -, h_ratio⟩ := h_factor ϑ
-  rw [← inv_div, h_ratio, mul_inv, inv_pow, ← prod_inv_distrib]
+  rw [← inv_div, h_ratio ϑ, mul_inv, inv_pow, ← prod_inv_distrib]
   simp only [inv_div]
 
 /-- **The inverse ratio.** Let the family of `m`-fold twists `ξ_ι = θ ι`, one for each
@@ -198,11 +197,14 @@ lemma heightLe_chainDeterminant_one_div {θ : PrimePadicIso → D.MFoldTwist} (h
   obtain ⟨e, h_factor⟩ := D.exists_chainDeterminant_one_div_eq
   let scalar (ϑ : D.MFoldTwist) : ℝ := (ϑ.normQ : ℝ) ^ (e / 2 : ℝ) *
     ∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j ϑ
-  -- The power of `Nm Q` costs nothing, and each of the at most `m² t` inverse ratios of Hecke
-  -- values costs `x₁`.
+  -- For each of the `m.choose 2` pairs, there are `t` inverse ratios of Hecke values.
   have h_scalar : HeightLe D.b fun ι : PrimePadicIso ↦ (scalar (θ ι) : ℂ)⁻¹ := by
+    have h_card : (D.m.choose 2 : ℝ) ≤ D.m * D.m := by
+      exact_mod_cast (by simpa only [pow_two] using Nat.choose_le_pow D.m 2 :
+        D.m.choose 2 ≤ D.m * D.m)
     have h_cost : D.m * D.m * (D.t * D.x₁) ≤ D.b := D.le_of_hasLogBound
-    exact (hθ.heightLe_inv_rpow_mul_prod_quotientRatio e).mono h_cost fun _ ↦ le_rfl
+    exact (hθ.heightLe_inv_rpow_mul_prod_quotientRatio_choose_two e).mono
+      ((mul_le_mul_of_nonneg_right h_card (by positivity)).trans h_cost) fun _ ↦ le_rfl
   -- The `m` bounds for the single lifts add up, as `m k D.directionAmount = D.mainAmount`.
   have h_lifts : HeightLe (D.targetDim * (D.f * D.a * D.logB ^ 4 - D.mainAmount))
       (∏ j ∈ Icc 1 D.m, fun ι : PrimePadicIso ↦
@@ -216,19 +218,21 @@ lemma heightLe_chainDeterminant_one_div {θ : PrimePadicIso → D.MFoldTwist} (h
 
 /-! ### The lower bound -/
 
-/-- **Theorem C: integral forms are long.** Let `y_1, …, y_n` be independent target forms with
-`n ≥ (1 - 4 / b²) d`. Suppose that `y` has index at most `δ`: there are `δ_p ≥ 0` with
-`∑ δ_p log p ≤ δ` such that for each `ι` an `ι`-integral matrix, with determinant of valuation at
-most `δ_p`, takes `y` to forms integral at `ι`. Suppose that `y` has covolume at most `c`: the Gram
-determinant of every conjugate of the untwisted lift `D.Θ 1 y` is at most `exp c` in absolute value.
-Then `c + 2 δ ≥ d (D.mainAmount - 3 f a log⁴ b)`. -/
-theorem integral_forms_long {n : ℕ} {y : Fin n → D.TargetForm} {δ c : ℝ}
+/-- Theorem C with a signed local index. The prime-weighted bounds for the carrying matrices
+sum to at most `δ` on finite sets of primes containing `S`. The costs in the lower bound for
+`c + 2 δ` are the stage errors, a loss of `D.b` per dimension in comparing determinants, and
+the cost of completing the family to a basis, bounded by another `D.b` per dimension. -/
+theorem integral_forms_long_of_signedIndexAtLe {n : ℕ} {y : Fin n → D.TargetForm} {δ c : ℝ}
     (hy : LinearIndependent ℂ y) (hn : (1 - 4 / D.b ^ 2) * D.targetDim ≤ n)
-    (hδ : D.targetLattice.IndexLe y δ) (hc : D.targetLattice.CovolumeLe y c) :
-    D.targetDim * (D.mainAmount - 3 * (D.f * D.a * D.logB ^ 4)) ≤ c + 2 * δ := by
+    {e : ℕ → ℝ} (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime)
+    (he : ∀ ι : PrimePadicIso, D.targetLattice.SignedIndexAtLe ι y (e ι.prime))
+    (he_sum : ∀ U : Finset ℕ, (∀ p ∈ U, p.Prime) → S ⊆ U →
+      ∑ p ∈ U, e p * log p ≤ δ)
+    (hc : D.targetLattice.CovolumeLe y c) :
+    D.targetDim * (D.mainAmount - (D.f * D.a * D.logB ^ 4 + 2 * D.b)) ≤ c + 2 * δ := by
   -- Complete `y` to a basis by auxiliary forms `z` and take a twist for each prime.
   obtain ⟨θ, hθ, h_single⟩ := D.exists_hasSmallRatios_heightLe_liftDeterminant_div
-  obtain ⟨e, γ, hγ_ne, -, hγ_norm, h_span⟩ := D.exists_span_isAuxiliaryForm_eq_top
+  obtain ⟨twistExponents, γ, hγ_ne, -, hγ_norm, h_span⟩ := D.exists_span_isAuxiliaryForm_eq_top
   obtain ⟨n', z, hz, h_indep, h_card⟩ := exists_extend_basis_of_span_eq_top hy h_span
   have hz_aux (i : Fin n') : D.IsAuxiliaryForm γ (z i) := hz i
   have hz_int (i : Fin n') (ι : PrimePadicIso) (ϑ : D.MFoldTwist)
@@ -240,7 +244,7 @@ theorem integral_forms_long {n : ℕ} {y : Fin n → D.TargetForm} {δ c : ℝ}
   -- `|γ| ^ (-2)` is a power of `Nm Q` times `2 m² t` inverse ratios of Hecke values.
   have h_scalar : HeightLe D.b fun ι : PrimePadicIso ↦ ((‖γ (θ ι)‖ : ℂ) ^ 2)⁻¹ := by
     have h_cost : 2 * (D.m * D.m * (D.t * D.x₁)) ≤ D.b := D.le_of_hasLogBound
-    refine ((hθ.heightLe_inv_rpow_mul_prod_turnRatio e).pow 2).mono (mod_cast h_cost)
+    refine ((hθ.heightLe_inv_rpow_mul_prod_turnRatio twistExponents).pow 2).mono (mod_cast h_cost)
       fun ι ↦ le_of_eq ?_
     rw [hγ_norm, Pi.pow_apply, inv_pow]
   have h_volume : HeightLe (D.targetDim * (D.b + D.f * D.a * D.logB ^ 4 - D.mainAmount))
@@ -249,13 +253,33 @@ theorem integral_forms_long {n : ℕ} {y : Fin n → D.TargetForm} {δ c : ℝ}
     exact heightLe_chainDeterminant_one_div hθ h_single
   have h_nonneg : 0 ≤ c + 2 * δ + n' * (2 * D.x₁ ^ 2 * D.b ^ 2 + D.b) +
       D.targetDim * (D.b + D.f * D.a * D.logB ^ 4 - D.mainAmount) :=
-    TwistedLattice.covolume_add_index_nonneg injective_lift_targetLattice h_indep h_card hθ.coprime
-      hc hδ hγ_ne hz_int hz_short h_scalar h_volume
+    TwistedLattice.covolume_add_index_nonneg_of_signedIndexAtLe injective_lift_targetLattice
+      h_indep h_card hθ.coprime hc S hS he he_sum hγ_ne hz_int hz_short h_scalar h_volume
+  have h_costs : D.targetDim * D.mainAmount ≤ c + 2 * δ +
+      D.targetDim * (D.f * D.a * D.logB ^ 4) + D.targetDim * D.b +
+      n' * (2 * D.x₁ ^ 2 * D.b ^ 2 + D.b) := by
+    linarith
   have h_completion : n' * (2 * D.x₁ ^ 2 * D.b ^ 2 + D.b) ≤ D.targetDim * D.b :=
     mul_completion_cost_le hn h_card
-  -- The two terms `d b` are absorbed in the error.
-  have h_b_le_error : D.targetDim * D.b ≤ D.targetDim * (D.f * D.a * D.logB ^ 4) :=
-    mul_le_mul_of_nonneg_left D.le_of_hasLogBound D.targetDim.cast_nonneg
   linarith
+
+/-- **Theorem C: integral forms are long.** Let `y_1, …, y_n` be independent target forms with
+`n ≥ (1 - 4 / b²) d`. Suppose that `y` has index at most `δ`: there are `δ_p ≥ 0` with
+`∑ δ_p log p ≤ δ` such that for each `ι` an `ι`-integral matrix, with determinant of valuation at
+most `δ_p`, takes `y` to forms integral at `ι`. Suppose that `y` has covolume at most `c`: the Gram
+determinant of every conjugate of the untwisted lift `D.Θ 1 y` is at most `exp c` in absolute value.
+Then `c + 2 δ ≥ d (D.mainAmount - (f a log⁴ b + 2 b))`. The costs are the sum of the stage
+errors, `d b` from comparing determinants, and the cost of completing the family by `d - n`
+auxiliary forms, bounded by another `d b`. -/
+theorem integral_forms_long {n : ℕ} {y : Fin n → D.TargetForm} {δ c : ℝ}
+    (hy : LinearIndependent ℂ y) (hn : (1 - 4 / D.b ^ 2) * D.targetDim ≤ n)
+    (hδ : D.targetLattice.IndexLe y δ) (hc : D.targetLattice.CovolumeLe y c) :
+    D.targetDim * (D.mainAmount - (D.f * D.a * D.logB ^ 4 + 2 * D.b)) ≤ c + 2 * δ := by
+  obtain ⟨e, -, h_sum, h_local⟩ := hδ
+  refine integral_forms_long_of_signedIndexAtLe hy hn (e := e) ∅ (by simp) ?_
+    (fun U hU _ ↦ h_sum U hU) hc
+  intro ι
+  simpa using TwistedLattice.IndexAtLe.signedIndexAtLe_of_zpow_smul (y := y) 0
+    (by simpa using h_local ι)
 
 end New.Data

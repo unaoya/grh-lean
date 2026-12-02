@@ -1,17 +1,17 @@
 ## grh-snapshot：heightLe_liftDeterminant_ratio の直接の入力
 
-根 `heightLe_liftDeterminant_ratio`（LowerBound.ComparisonHeights.LiftVolumeHeight:766）。根の閉包（New の中の辺）：New の宣言 5850。直接使う New の宣言 108、Lib・Mathlib の宣言 19。
+根 `heightLe_liftDeterminant_ratio`（LowerBound.ComparisonHeights.LiftVolumeHeight:765）。根の閉包（New の中の辺）：New の宣言 5845。直接使う New の宣言 108、Lib・Mathlib の宣言 19。
 
 | 入力 | 場所 | 種類 | 閉包（New） | この入力だけ | sqrt_weylNormSq_schurJet_le_ | exists_log_norm_map_norm_sq_ | sharpnessVacuumScale_spec | exists_isRegularFamily | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `isComparisonOperator_comparisonOp` | LowerBound.ComparisonHeights.LiftVolumeHeight:576 | thm | 5116 | 3799 |  |  |  |  | The operators `U_ϑ = comparisonOp j ϑ = n_Aut hk² glue_ϑ glue_ϑ*` on the forms on `V_j`, one for each twist `ϑ`, satisfy `IsComparisonOperator`. |
-| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.HeckeRatioHeightBounds:1167 | thm | 1788 | 602 | ○ | ○ | ○ |  | Let `θ ι` be `m`-fold twists, one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
-| `IsComparisonOperator.norm_map_det_liftCompression_le` | LowerBound.ComparisonHeights.LiftVolumeHeight:733 | thm | 624 | 46 |  |  |  |  | Let `U` be a comparison operator on the forms on `V_j`, the target of the `j`-th lift, and `pr U_1 = liftCompression U 1` its compression to the range of the untwisted lift. |
-| `IsComparisonOperator.norm_padic_det_liftCompression_le` | LowerBound.ComparisonHeights.LiftVolumeHeight:688 | thm | 566 | 3 |  |  |  |  | Let `ϑ` be a twist, ramified at a finite set `Q` of places with product of norms `ϑ.normQ`, and `ι` an isomorphism of `ℂ` with `ℚ̄_p` for a prime `p` that does not divide `ϑ.normQ`. |
-| `IsComparisonOperator.comparisonDet_spec` | LowerBound.ComparisonHeights.LiftVolumeHeight:658 | thm | 560 | 3 |  |  |  |  | Let `Θ_ϑ = D.goodLift ϑ j` be the theta lift at the twist `ϑ` to the forms on `V_j`. |
-| `IsRegularFamily.denominatorBound_spec` | GoodTwists.Statement:120 | thm | 558 | 1 |  |  |  |  |  |
-| `IsRegularFamily.toHasSmallRatios` | GoodTwists.Statement:118 | thm | 558 | 1 |  |  |  |  |  |
-| `IsRegularFamily` | GoodTwists.Statement:115 | inductive・主張 | 557 | 1 |  |  |  |  | A family of `m`-fold twists `θ ι`, one for each prime `ℓ` and `ι : ℂ ≃ ℚ̄_ℓ`, is regular if it has small ratios (`HasSmallRatios`) and, for `1 ≤ j ≤ m`, the `j`-th powers `(θ ι).powTwist j` have denominators within the budget `denominatorBu |
+| `isComparisonOperator_comparisonOp` | LowerBound.ComparisonHeights.LiftVolumeHeight:575 | thm | 5111 | 3798 |  |  |  |  | The operators `U_ϑ = comparisonOp j ϑ = n_Aut hk² glue_ϑ glue_ϑ*` on the forms on `V_j`, one for each twist `ϑ`, satisfy `IsComparisonOperator`. |
+| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.HeckeRatioHeightBounds:1167 | thm | 1784 | 602 | ○ | ○ | ○ |  | Let `θ ι` be `m`-fold twists, one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
+| `IsComparisonOperator.norm_map_det_liftCompression_le` | LowerBound.ComparisonHeights.LiftVolumeHeight:732 | thm | 624 | 46 |  |  |  |  | Let `U` be a comparison operator on the forms on `V_j`, the target of the `j`-th lift, and `pr U_1 = liftCompression U 1` its compression to the range of the untwisted lift. |
+| `IsComparisonOperator.norm_padic_det_liftCompression_le` | LowerBound.ComparisonHeights.LiftVolumeHeight:687 | thm | 566 | 3 |  |  |  |  | Let `ϑ` be a twist, ramified at a finite set `Q` of places with product of norms `ϑ.normQ`, and `ι` an isomorphism of `ℂ` with `ℚ̄_p` for a prime `p` that does not divide `ϑ.normQ`. |
+| `IsComparisonOperator.comparisonDet_spec` | LowerBound.ComparisonHeights.LiftVolumeHeight:657 | thm | 560 | 3 |  |  |  |  | Let `Θ_ϑ = D.goodLift ϑ j` be the theta lift at the twist `ϑ` to the forms on `V_j`. |
+| `IsRegularFamily.denominatorBound_spec` | GoodTwists.Statement:111 | thm | 558 | 1 |  |  |  |  |  |
+| `IsRegularFamily.toHasSmallRatios` | GoodTwists.Statement:109 | thm | 558 | 1 |  |  |  |  |  |
+| `IsRegularFamily` | GoodTwists.Statement:106 | inductive・主張 | 557 | 1 |  |  |  |  | A family of `m`-fold twists `θ ι`, one for each prime `ℓ` and `ι : ℂ ≃ ℚ̄_ℓ`, is regular if it has small ratios (`HasSmallRatios`) and, for `1 ≤ j ≤ m`, the `j`-th powers `(θ ι).powTwist j` have denominators within the budget `denominatorBu |
 | `IsDenominatorBound` | GoodTwists.Statement:77 | inductive | 540 | 1 |  |  |  |  | The reals `γ ℓ`, one for each prime `ℓ`, bound the logarithms of the denominators (`HasDenominatorsLe`) for the `j`-th powers of the twists `θ ι`, and their sum stays within the budget `denominatorBudget`. |
 | `HasDenominatorsLe.clearsProjection` | GoodTwists.Statement:66 | thm | 529 | 1 |  |  |  |  |  |
 | `HasDenominatorsLe` | GoodTwists.Statement:56 | inductive | 528 | 30 |  |  |  |  | At `ι` and for the twist `ϑ`, two bounds hold. |
@@ -27,8 +27,8 @@
 
 |  | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 `isComparisonOperator_comparisonOp` | — | 1116 | 574 | 555 | 555 | 501 | 501 | 501 | 499 | 496 | 496 | 524 | 515 | 515 |
-| 2 `heightLe_inv_heckeValueProd_div` | 1116 | — | 548 | 552 | 548 | 558 | 558 | 557 | 540 | 528 | 528 | 413 | 513 | 513 |
+| 1 `isComparisonOperator_comparisonOp` | — | 1112 | 574 | 555 | 555 | 501 | 501 | 501 | 499 | 496 | 496 | 524 | 515 | 515 |
+| 2 `heightLe_inv_heckeValueProd_div` | 1112 | — | 548 | 552 | 548 | 558 | 558 | 557 | 540 | 528 | 528 | 413 | 513 | 513 |
 | 3 `norm_map_det_liftCompression_le` | 574 | 548 | — | 559 | 556 | 495 | 495 | 495 | 495 | 494 | 494 | 336 | 515 | 515 |
 | 4 `norm_padic_det_liftCompression_le` | 555 | 552 | 559 | — | 556 | 499 | 499 | 499 | 499 | 495 | 495 | 336 | 515 | 515 |
 | 5 `comparisonDet_spec` | 555 | 548 | 556 | 556 | — | 495 | 495 | 495 | 495 | 494 | 494 | 336 | 515 | 515 |

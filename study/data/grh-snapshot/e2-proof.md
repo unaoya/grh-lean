@@ -1,79 +1,71 @@
 ## grh-snapshot：② の証明（New の部分）
 
-根 `New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（New.JetEstimates.HeckeValues.AlgebraicPartJetBounds:403）。閉包：New の宣言 476（定理 299、行数の合計 5141）、Lib の宣言 5477、New のモジュール：`AutomorphicForm.Levels.TwistLevels`、`JetEstimates.HeckeValues.AlgebraicPartJetBounds`、`JetEstimates.HeckeValues.PairLiftGaloisEquivariance`、`JetEstimates.Kernels.GaloisJetBounds`、`NumberTheory.Fields.ChosenPlaces`、`NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm`、`NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily`、`NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders`、`NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces`、`NumberTheory.Fields.CriticalPairs`、`NumberTheory.Fields.LiftWeightsLevelsAndTwists`、`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.WeilData`、`Setting.AdmissibleData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldsAndPlaces`、`Setting.Magnitudes`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.IntegralVacuum`、`ThetaFunction.Vacuum.TightFrames`、`ThetaLift.AuxiliaryPair`、`ThetaLift.HeckeValues.CharacterLiftNorm`、`ThetaLift.HeckeValues.CriticalCharacterPairLift`、`ThetaLift.Norms.AdjointThetaLift`、`ThetaLift.Norms.VectorKernel`。
+根 `New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（New.ThetaLift.HeckeValues.PairLiftConjugateNorm:277）。閉包：New の宣言 474（定理 300、行数の合計 5147）、Lib の宣言 5477、New のモジュール：`AutomorphicForm.Levels.TwistLevels`、`NumberTheory.Fields.ChosenPlaces`、`NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm`、`NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily`、`NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders`、`NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces`、`NumberTheory.Fields.CriticalPairs`、`NumberTheory.Fields.LiftWeightsLevelsAndTwists`、`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.WeilData`、`Setting.AdmissibleData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldsAndPlaces`、`Setting.Magnitudes`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.GaloisConjugation`、`ThetaFunction.Vacuum.IntegralVacuum`、`ThetaFunction.Vacuum.TightFrames`、`ThetaLift.AuxiliaryPair`、`ThetaLift.HeckeValues.CharacterLiftNorm`、`ThetaLift.HeckeValues.CriticalCharacterPairLift`、`ThetaLift.HeckeValues.PairLiftConjugateNorm`、`ThetaLift.HeckeValues.PairLiftGaloisEquivariance`、`ThetaLift.Norms.AdjointThetaLift`、`ThetaLift.Norms.VectorKernel`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
 ```mermaid
 flowchart TD
-  subgraph s0["AlgebraicPartJetBounds：Galois conjugates of the squared norm of the lift"]
-    d0[["Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize"]]
-    d1["Data.CriticalPair.exists_map_inner_jetScaledPairLift_eq_mul"]
-    d2["Data.pairLiftLogConstant_spec"]
-    d15["LValueData.conj_starConjugateEmbedding"]
+  subgraph s0["PrimeDecomposition：The different of E and an imaginary generator"]
+    d39["map_differentIdeal_adjoin_eq_span"]
+    d47["zetaFactorPhase_spec"]
   end
-  subgraph s1["PairLiftGaloisEquivariance：Galois conjugates of the lift"]
-    d22["LValueData.map_pairLift"]
+  subgraph s1["PrimeDecomposition：Decomposition of rational primes in E"]
+    d37["forall_map_galOfPlaceInt_eq_pow_iff"]
+    d40["map_galOfPlaceInt_eq_pow_iff_eq_frobElem_pow"]
   end
-  subgraph s2["GaloisJetBounds：Galois conjugation of jets as a semilinear map"]
-    d31["exists_isJetConjugation"]
-    d49["Space.map_selfDualAddChar_of_isJetConjugate"]
+  subgraph s2["WeilData：The idele α and the Weil data of E"]
+    d45["zetaCorrectionUnit_spec"]
   end
-  subgraph s3["PrimeDecomposition：The different of E and an imaginary generator"]
-    d38["map_differentIdeal_adjoin_eq_span"]
-    d46["zetaFactorPhase_spec"]
+  subgraph s3["WeilData：The number s₀ and the absolute values of its conjugates"]
+    d41["norm_gal_vacuumRoot"]
   end
-  subgraph s4["PrimeDecomposition：Decomposition of rational primes in E"]
-    d36["forall_map_galOfPlaceInt_eq_pow_iff"]
-    d39["map_galOfPlaceInt_eq_pow_iff_eq_frobElem_pow"]
+  subgraph s4["FieldsAndPlaces：The parameters q₀, d, the field E and its group Φ of infinite places"]
+    d38["irreducible_cyclotomic"]
   end
-  subgraph s5["WeilData：The idele α and the Weil data of E"]
-    d44["zetaCorrectionUnit_spec"]
+  subgraph s5["FieldsAndPlaces：Roots of unity of E and norms to K"]
+    d46["zetaExponent_spec"]
   end
-  subgraph s6["WeilData：The number s₀ and the absolute values of its conjugates"]
-    d40["norm_gal_vacuumRoot"]
+  subgraph s6["GaloisConjugation：準備"]
+    d27["IsJetConjugation.exists_map_schrodingerOp"]
+    d32["exists_isJetConjugation"]
+    d50["Space.map_selfDualAddChar_of_isJetConjugate"]
   end
-  subgraph s7["FieldsAndPlaces：The parameters q₀, d, the field E and its group Φ of infinite places"]
-    d37["irreducible_cyclotomic"]
+  subgraph s7["IntegralVacuum：The integral vacuum in rank one"]
+    d34["exists_isThetaProduct_of_fourierRepresentatives"]
+    d36["exists_smul_vac_eq_sum_of_fourierRepresentatives"]
+    d44["vacuumBounds_of_fourierExpansion"]
   end
-  subgraph s8["FieldsAndPlaces：Roots of unity of E and norms to K"]
-    d45["zetaExponent_spec"]
+  subgraph s8["IntegralVacuum：Conjugates of the jets of the translates of one vector"]
+    d30["IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq"]
+    d31["exists_isJetConjugate_translates"]
+    d35["exists_rational_translate_eq"]
   end
-  subgraph s9["IntegralVacuum：The integral vacuum in rank one"]
-    d33["exists_isThetaProduct_of_fourierRepresentatives"]
-    d35["exists_smul_vac_eq_sum_of_fourierRepresentatives"]
-    d43["vacuumBounds_of_fourierExpansion"]
+  subgraph s9["TightFrames：The lattice `𝔞₀` and the powers of `ζ`"]
+    d42["sum_mul_conj_mem_quadInt"]
   end
-  subgraph s10["IntegralVacuum：Conjugates of the jets of the translates of one vector"]
-    d29["IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq"]
-    d30["exists_isJetConjugate_translates"]
-    d34["exists_rational_translate_eq"]
+  subgraph s10["TightFrames：Jet series as Taylor series along lines"]
+    d48["Space.iteratedDeriv_integral_exp_mul_realVac"]
+    d49["Space.jetSeries_eq_prod_of_entireTheta_smul"]
+    d51["Space.taylor_line_eq_subst_jetSeries"]
   end
-  subgraph s11["TightFrames：The lattice `𝔞₀` and the powers of `ζ`"]
-    d41["sum_mul_conj_mem_quadInt"]
+  subgraph s11["TightFrames：Vectors built from sections along a tight frame"]
+    d28["IsResolutionProduct.jetSeries_translate"]
+    d29["IsResolutionProduct.norm_iota_apply_le_one"]
+    d33["exists_isResolutionProduct_of_fourierRepresentatives"]
+    d43["sum_pullForm_resolutionLinearForm_apply"]
   end
-  subgraph s12["TightFrames：Jet series as Taylor series along lines"]
-    d47["Space.iteratedDeriv_integral_exp_mul_realVac"]
-    d48["Space.jetSeries_eq_prod_of_entireTheta_smul"]
-    d50["Space.taylor_line_eq_subst_jetSeries"]
-  end
-  subgraph s13["TightFrames：Vectors built from sections along a tight frame"]
-    d27["IsResolutionProduct.jetSeries_translate"]
-    d28["IsResolutionProduct.norm_iota_apply_le_one"]
-    d32["exists_isResolutionProduct_of_fourierRepresentatives"]
-    d42["sum_pullForm_resolutionLinearForm_apply"]
-  end
-  subgraph s14["AuxiliaryPair：The block datum as a sum of translates, and the action of the level on it"]
+  subgraph s12["AuxiliaryPair：The block datum as a sum of translates, and the action of the level on it"]
     d10["DescentPair.omega_blockDatum_eq_smul"]
     d11["DescentPair.residueBlockDatum_inv_mul_mul"]
   end
-  subgraph s15["AuxiliaryPair：The real datum and the normalized descent"]
+  subgraph s13["AuxiliaryPair：The real datum and the normalized descent"]
     d3["DescentPair.FitsParams.isJointHighest_productOfMinors"]
     d4["DescentPair.FitsParams.lowestKType_eq_staircaseWeight"]
     d6["DescentPair.conjKernel_equivariant"]
     d9["DescentPair.normalizedDescent_eq_smul_star_lift_swap"]
   end
-  subgraph s16["CharacterLiftNorm：The lift of the constant function and the squared norm"]
+  subgraph s14["CharacterLiftNorm：The lift of the constant function and the squared norm"]
     d13["LValueData.blockMass_eq_blockMeanSquare_div"]
     d14["LValueData.blockMeanSquare_mul_relIndex_mul_prod_eq_pow"]
     d16["LValueData.eulerProd_indicator_placeSign"]
@@ -83,13 +75,22 @@ flowchart TD
     d21["LValueData.integral_fockInner_realPairWeil"]
     d24["LValueData.pairLift_eq_smul_thetaLiftOfOne"]
   end
-  subgraph s17["CriticalCharacterPairLift：The lift and the descent"]
+  subgraph s15["CriticalCharacterPairLift：The lift and the descent"]
     d18["LValueData.fockPoly_eq_schurCoeffPoly"]
     d25["LValueData.pairLift_eq_stdClassSum_translate"]
     d26["LValueData.theta_pairThetaKernel_omega_fockDatum"]
   end
-  subgraph s18["CriticalCharacterPairLift：Galois conjugates of the lift"]
+  subgraph s16["CriticalCharacterPairLift：Galois conjugates of the lift"]
     d23["LValueData.map_pairWeilFinite_blockDatum"]
+  end
+  subgraph s17["PairLiftConjugateNorm：準備"]
+    d0[["Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize"]]
+    d1["Data.CriticalPair.exists_map_inner_jetScaledPairLift_eq_mul"]
+    d2["Data.pairLiftLogConstant_spec"]
+    d15["LValueData.conj_starConjugateEmbedding"]
+  end
+  subgraph s18["PairLiftGaloisEquivariance：Galois conjugates of the lift"]
+    d22["LValueData.map_pairLift"]
   end
   subgraph s19["AdjointThetaLift：Formulas for lift and descent, and the block datum"]
     d5["DescentPair.blockFn_normSq"]
@@ -101,13 +102,13 @@ flowchart TD
   end
   d0 --> d1
   d0 --> d2
-  d0 --> d43
+  d0 --> d44
   d1 --> d15
   d1 --> d22
-  d1 --> d39
+  d1 --> d40
   d2 --> d19
-  d2 --> d38
-  d2 --> d44
+  d2 --> d39
+  d2 --> d45
   d4 --> d3
   d6 --> d10
   d8 --> d5
@@ -128,9 +129,10 @@ flowchart TD
   d21 --> d18
   d22 --> d23
   d22 --> d25
-  d22 --> d31
-  d23 --> d38
-  d23 --> d44
+  d22 --> d27
+  d22 --> d32
+  d23 --> d39
+  d23 --> d45
   d24 --> d4
   d24 --> d9
   d24 --> d12
@@ -139,55 +141,50 @@ flowchart TD
   d25 --> d10
   d26 --> d10
   d26 --> d18
-  d27 --> d38
-  d27 --> d44
-  d27 --> d48
-  d28 --> d41
-  d29 --> d38
-  d29 --> d44
-  d30 --> d29
-  d30 --> d33
-  d30 --> d34
-  d30 --> d35
-  d30 --> d40
+  d27 --> d41
+  d27 --> d51
+  d28 --> d39
+  d28 --> d45
+  d28 --> d49
+  d29 --> d42
+  d30 --> d39
+  d30 --> d45
   d31 --> d30
-  d31 --> d49
-  d32 --> d28
-  d32 --> d42
-  d33 --> d27
-  d33 --> d32
-  d34 --> d38
-  d34 --> d44
-  d36 --> d37
-  d36 --> d38
-  d39 --> d36
-  d40 --> d38
-  d40 --> d44
-  d40 --> d46
-  d41 --> d38
-  d41 --> d44
-  d42 --> d38
-  d42 --> d44
-  d43 --> d38
-  d43 --> d44
+  d31 --> d34
+  d31 --> d35
+  d31 --> d36
+  d31 --> d41
+  d32 --> d31
+  d32 --> d50
+  d33 --> d29
+  d33 --> d43
+  d34 --> d28
+  d34 --> d33
+  d35 --> d39
+  d35 --> d45
+  d37 --> d38
+  d37 --> d39
+  d40 --> d37
+  d41 --> d39
+  d41 --> d45
+  d41 --> d47
+  d42 --> d39
+  d42 --> d45
+  d43 --> d39
+  d43 --> d45
+  d44 --> d39
   d44 --> d45
-  d45 --> d37
-  d48 --> d50
-  d49 --> d50
-  d50 --> d47
+  d45 --> d46
+  d46 --> d38
+  d49 --> d51
+  d50 --> d51
+  d51 --> d48
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 425 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 422 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
-| `LValueData.conj_starConjugateEmbedding` | JetEstimates.HeckeValues.AlgebraicPartJetBounds:171 | thm | 49 | Conjugation by `σ` and by `star ∘ σ ∘ star` give the same lift data. |
-| `Data.CriticalPair.exists_map_inner_jetScaledPairLift_eq_mul` | JetEstimates.HeckeValues.AlgebraicPartJetBounds:246 | thm | 64 | The Galois conjugate of the self-pairing of the jet-scaled lift. |
-| `Data.pairLiftLogConstant_spec` | JetEstimates.HeckeValues.AlgebraicPartJetBounds:352 | thm | 50 | The squared norm of an untwisted pair lift of rank `2 * k` with `2 ≤ k` is nonzero. |
-| `Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize` | JetEstimates.HeckeValues.AlgebraicPartJetBounds:403 | thm | 60 | Size of the conjugates of `‖φ‖²`, where `φ = normalizedPairLift H .one` is the normalised theta lift to the definite `U(n)` of the character `ν` of a pair `p = (ν, z)`, without twist. |
-| `LValueData.map_pairLift` | JetEstimates.HeckeValues.PairLiftGaloisEquivariance:48 | thm | 95 | Conjugates of the lift. |
-| `Space.map_selfDualAddChar_of_isJetConjugate` | JetEstimates.Kernels.GaloisJetBounds:103 | thm | 51 | The Galois law of the additive character `selfDualAddChar` of the finite adeles, from the standard space `V = stdSpace E Unit` of rank one. |
-| `exists_isJetConjugation` | JetEstimates.Kernels.GaloisJetBounds:176 | thm | 65 | Galois conjugates of jets. |
 | `map_differentIdeal_adjoin_eq_span` | NumberTheory.Fields.PrimeDecomposition:171 | thm | 25 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
 | `zetaFactorPhase_spec` | NumberTheory.Fields.PrimeDecomposition:314 | thm | 37 | Each explicitly phased factor is real and its phase has norm one. |
 | `forall_map_galOfPlaceInt_eq_pow_iff` | NumberTheory.Fields.PrimeDecomposition:514 | thm | 39 | Let `E = P.E s`, `p ∤ q₁ = P.q₁ s` be prime, and `φ : 𝓞 E → R` a ring map to characteristic `p`. |
@@ -196,6 +193,9 @@ flowchart TD
 | `norm_gal_vacuumRoot` | NumberTheory.Fields.WeilData:522 | thm | 37 | Let `E = K(ζ)` with `K = ℚ(√-d)`, and let `f` be the number of infinite places of `E`. |
 | `irreducible_cyclotomic` | Setting.FieldsAndPlaces:211 | thm | 25 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d`, and let `s` be a natural number. |
 | `zetaExponent_spec` | Setting.FieldsAndPlaces:493 | thm | 32 | For parameters `P : Parameters` and a level `s` (both implicit), every root of unity `y` (element of finite order) of the field `P.E s` is a power `ζ P s ^ k` with `k < P.q₁ s`. |
+| `Space.map_selfDualAddChar_of_isJetConjugate` | ThetaFunction.Vacuum.GaloisConjugation:48 | thm | 51 | The Galois law of the additive character `selfDualAddChar` of the finite adeles, from the standard space `V = stdSpace E Unit` of rank one. |
+| `exists_isJetConjugation` | ThetaFunction.Vacuum.GaloisConjugation:100 | thm | 71 | Galois conjugates of jets. |
+| `IsJetConjugation.exists_map_schrodingerOp` | ThetaFunction.Vacuum.GaloisConjugation:215 | thm | 26 | Let `V` be a standard hermitian space over `E P s`, a cyclotomic extension of `K P = ℚ(√-d)`. |
 | `exists_smul_vac_eq_sum_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuum:86 | thm | 34 | Expand the vacuum with representatives already used for the theta product. |
 | `exists_isThetaProduct_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuum:202 | thm | 29 | Use the given period representatives when constructing the theta product. |
 | `vacuumBounds_of_fourierExpansion` | ThetaFunction.Vacuum.IntegralVacuum:307 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
@@ -228,6 +228,11 @@ flowchart TD
 | `LValueData.fockPoly_eq_schurCoeffPoly` | ThetaLift.HeckeValues.CriticalCharacterPairLift:320 | thm | 29 | The Fock polynomial of a coordinate vector `η` for the weight `κ` of `X.descentPair` is the matrix coefficient `z ↦ (ηᵀ G) S_κ(z) 1` (`New.schurCoeffPoly`) of the Schur matrix `S_κ`, where `G = weylGramOver` is the Gram matrix of the weight |
 | `LValueData.theta_pairThetaKernel_omega_fockDatum` | ThetaLift.HeckeValues.CriticalCharacterPairLift:352 | thm | 26 | Let `X` be data for a lift from `U(1)`. |
 | `LValueData.map_pairWeilFinite_blockDatum` | ThetaLift.HeckeValues.CriticalCharacterPairLift:569 | thm | 112 | Let `L` be a `σ`-semilinear map on the Schwartz space of `stdLineHom`, the space `Hom(W, V)` of columns for the standard spaces `W`, `V` of ranks `1` and `card n = 2 * m`. |
+| `LValueData.conj_starConjugateEmbedding` | ThetaLift.HeckeValues.PairLiftConjugateNorm:45 | thm | 49 | Conjugation by `σ` and by `star ∘ σ ∘ star` give the same lift data. |
+| `Data.CriticalPair.exists_map_inner_jetScaledPairLift_eq_mul` | ThetaLift.HeckeValues.PairLiftConjugateNorm:120 | thm | 64 | The Galois conjugate of the self-pairing of the jet-scaled lift. |
+| `Data.pairLiftLogConstant_spec` | ThetaLift.HeckeValues.PairLiftConjugateNorm:226 | thm | 50 | The squared norm of an untwisted pair lift of rank `2 * k` with `2 ≤ k` is nonzero. |
+| `Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize` | ThetaLift.HeckeValues.PairLiftConjugateNorm:277 | thm | 60 | Size of the conjugates of `‖φ‖²`, where `φ = normalizedPairLift H .one` is the normalised theta lift to the definite `U(n)` of the character `ν` of a pair `p = (ν, z)`, without twist. |
+| `LValueData.map_pairLift` | ThetaLift.HeckeValues.PairLiftGaloisEquivariance:35 | thm | 87 | Conjugates of the lift. |
 | `DescentPair.blockFn_normSq` | ThetaLift.Norms.AdjointThetaLift:531 | thm | 48 | The squared norm of the block datum `O.blockFn`: the sum of `｜O.blockFn x｜²` over the `n × r` matrices `x` modulo the product `π_M Q = O.levelModulus 1` of the chosen places `M` and the places `Q` of the twist, two finite families of places |
 | `DescentPair.exists_reductionGL_eq_submatrix_of_blockFn_ne_zero` | ThetaLift.Norms.AdjointThetaLift:580 | thm | 35 | Let `x` be an `n × r` matrix modulo the product `π_M Q = O.levelModulus 1` of the chosen places `M` and the places `Q` of the twist, and suppose that the block datum `O.blockFn` does not vanish at `x`: at each chosen place `x` is the inclus |
 | `DescentPair.isSharpFn_blockFn` | ThetaLift.Norms.AdjointThetaLift:616 | thm | 26 | Let `π_M Q = O.levelModulus 1` be the product of the chosen places and the places of the twist. |

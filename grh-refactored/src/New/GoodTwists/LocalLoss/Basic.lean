@@ -97,23 +97,6 @@ def mainSummandFitsWeight (D : Data P) (J : (D.E →+* ℂ) → Multiset ℤ) (j
     D.gap ≤ 4 * u.natAbs ∧ u.natAbs ≤ 2 * D.m * D.gap ∨
     |cmSign σ * u + D.liftWeight j (NumberField.InfinitePlace.mk σ)| ≤ D.t
 
-open Classical in
-/-- The least lift index in the allowed range with the required jumps. -/
-noncomputable def mainSummandWeightIndex (D : Data P) (J : (D.E →+* ℂ) → Multiset ℤ) : ℕ :=
-  let indices := (Finset.range (D.m + 1)).filter (mainSummandFitsWeight D J)
-  if h : indices.Nonempty then indices.min' h else 0
-
-/-- A compatible lift index suffices for the least compatible index to have the required jumps. -/
-lemma mainSummandWeightIndex_spec {D : Data P} {J : (D.E →+* ℂ) → Multiset ℤ} {j : ℕ}
-    (hj : j ≤ D.m) (hJ : mainSummandFitsWeight D J j) :
-    mainSummandWeightIndex D J ≤ D.m ∧ mainSummandFitsWeight D J (mainSummandWeightIndex D J) := by
-  classical
-  let indices := (Finset.range (D.m + 1)).filter (mainSummandFitsWeight D J)
-  have h : indices.Nonempty :=
-    ⟨j, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (Nat.lt_succ_of_le hj), hJ⟩⟩
-  simpa [mainSummandWeightIndex, indices, h, Nat.lt_succ_iff] using
-    (Finset.mem_filter.mp (indices.min'_mem h))
-
 /-- The conditions on the jumps `J σ` (a multiset of integers for each complex embedding `σ`) of a
 main summand of rank `r` with a string of length `t`, for admissible data `D`: each jump is low or
 near `∓w_j(σ)`, where `w_j = D.liftWeight j` is the weight of the `j`-th lift, `j ≤ D.m`; few jumps
@@ -126,8 +109,7 @@ structure IsMainSummandWeights (r t : ℕ) (J : (D.E →+* ℂ) → Multiset ℤ
   /-- For one `j ≤ m`, each jump `u` at an embedding `σ` is low, `Δ / 4 ≤ |u| ≤ 2 m Δ` with
   `Δ = D.gap = 2 halfGap`, or high: within `D.t` of `-w_j(σ)` if `σ` is in the CM type, of `w_j(σ)`
   otherwise. -/
-  weightIndex_spec : mainSummandWeightIndex D J ≤ D.m ∧
-    mainSummandFitsWeight D J (mainSummandWeightIndex D J)
+  exists_weightIndex : ∃ j ≤ D.m, mainSummandFitsWeight D J j
   /-- At most `r m / k` jumps `u` at `σ` are small: `|u| ≤ 2 halfGap²`. -/
   card_small_le (σ : D.E →+* ℂ) : (J σ).countP (·.natAbs ≤ 2 * D.halfGap ^ 2) * D.k ≤ r * D.m
   /-- At most `r` jumps at `σ` and `σ̄` together are negative. -/
@@ -426,21 +408,6 @@ lemma exists_graphStabilizationIndex [Finite X] [IsNoetherianRing O] (a : O) :
   simpa only [span_singleton_pow, ideal_span_singleton_smul] using
     (span {a}).exists_pow_inf_eq_pow_smul L.range
 
-open Classical in
-/-- The least stabilization index for the Artin–Rees intersections with the span of the
-differences `u g - 1`. -/
-noncomputable def ribetCocycles.graphStabilizationIndex [Finite X] [IsNoetherianRing O] (a : O) : ℕ :=
-  Nat.find (exists_graphStabilizationIndex u a)
-
-/-- Artin–Rees stabilization at the least index. -/
-lemma ribetCocycles.graphStabilizationIndex_spec [Finite X] [IsNoetherianRing O] (a : O) :
-    let L : (G →₀ O) →ₗ[O] X → Matrix σ σ O := linearCombination O fun g x ↦ u x g - 1
-    let k := graphStabilizationIndex u a
-    ∀ n ≥ k, a ^ n • (⊤ : Submodule O (X → Matrix σ σ O)) ⊓ L.range =
-      a ^ (n - k) • (a ^ k • ⊤ ⊓ L.range) := by
-  classical
-  exact Nat.find_spec (exists_graphStabilizationIndex u a)
-
 /-- The graph map takes a formal linear combination of group elements and adds the prescribed
 multiple of a matrix family. -/
 noncomputable def ribetCocycles.graphMap (a : O) (e : ℕ) (c : G → d → QuotSpan a) :
@@ -466,19 +433,19 @@ noncomputable def ribetCocycles.graphSubrepresentation {a : O} (e : ℕ) {c : G 
     rintro g _ ⟨z, rfl⟩
     exact ⟨shift g z, (LinearMap.congr_fun (h_shift g) z).symm⟩⟩
 
-/-- At the stabilized exponent, the graph is determined by the matrix component and
-contains every prescribed pair. -/
+/-- If the Artin–Rees intersections stabilize at `k`, the graph at `k + 1` is determined
+by the matrix component and contains every prescribed pair. -/
 lemma ribetCocycles.graphSubrepresentation_spec [Finite X] [IsNoetherianRing O] {a : O}
-    {c : G → d → QuotSpan a} (hc : c ∈ ribetCocycles u ρ a) :
-    let k := graphStabilizationIndex u a + 1
-    let Y := graphSubrepresentation u ρ k hc
+    {c : G → d → QuotSpan a} (hc : c ∈ ribetCocycles u ρ a) {k : ℕ}
+    (hk : let L : (G →₀ O) →ₗ[O] X → Matrix σ σ O := linearCombination O fun g x ↦ u x g - 1
+      ∀ n ≥ k, a ^ n • (⊤ : Submodule O (X → Matrix σ σ O)) ⊓ L.range =
+        a ^ (n - k) • (a ^ k • ⊤ ⊓ L.range)) :
+    let Y := graphSubrepresentation u ρ (k + 1) hc
     Function.Injective (fun y : Y.toSubmodule ↦ y.val.fst) ∧
-    ∀ (g : G) (v : X → Matrix σ σ O), ((fun x : X ↦ u x g - 1) + a ^ k • v, c g) ∈ Y := by
+    ∀ (g : G) (v : X → Matrix σ σ O), ((fun x : X ↦ u x g - 1) + a ^ (k + 1) • v, c g) ∈ Y := by
   let L : (G →₀ O) →ₗ[O] X → Matrix σ σ O := linearCombination O fun g x ↦ u x g - 1
   let C : (G →₀ O) →ₗ[O] d → QuotSpan a := linearCombination O c
-  let k := graphStabilizationIndex u a
   let N := graphMap u a (k + 1) c
-  have hk := graphStabilizationIndex_spec u a
   have h_ker : ∀ θ : G →₀ O, L θ = 0 → C θ = 0 := (mem_ribetCocycles.1 hc).2
   change Function.Injective (fun y : N.range ↦ y.val.fst) ∧
     ∀ (g : G) (v : X → Matrix σ σ O), ((fun x : X ↦ u x g - 1) + a ^ (k + 1) • v, c g) ∈ N.range

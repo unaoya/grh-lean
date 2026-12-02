@@ -1,8 +1,8 @@
 ## grh-snapshot：下界 C から ②（大きさ＝L 値）へ
 
-根（上界の不等式）：`integral_forms_long`。目標（箱）：`CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（JetEstimates.HeckeValues.AlgebraicPartJetBounds:403）。
+根（上界の不等式）：`integral_forms_long`。目標（箱）：`CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize`（ThetaLift.HeckeValues.PairLiftConjugateNorm:277）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 8766。そのうち**橋**（根から目標への道の上）6（行数 332）。目標に届く根：`integral_forms_long`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 8753。そのうち**橋**（根から目標への道の上）7（行数 353）。目標に届く根：`integral_forms_long`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -19,6 +19,7 @@ flowchart TD
   subgraph s2["LowerBound.Twist"]
     b1["exists_hasSmallRatios_heightLe_liftDeterminant_div"]
     b6[["integral_forms_long"]]
+    b7["integral_forms_long_of_signedIndexAtLe"]
   end
   subgraph tg["目標"]
     b0(["CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize"])
@@ -28,7 +29,8 @@ flowchart TD
   b3 --> b5
   b4 --> b2
   b5 --> b0
-  b6 --> b1
+  b6 --> b7
+  b7 --> b1
 ```
 
 図：橋の定理（15 行未満は省き、つなぎ直した）。二重枠が根、丸が目標。推移的な辺は省いた。
@@ -37,12 +39,12 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `LowerBound.ComparisonHeights` | 10 | 5180 | integral_forms_long |
-| `GoodTwists.FitTwistsExist` | 1 | 3432 | integral_forms_long |
-| `LowerBound.Twist` | 8 | 2663 | integral_forms_long |
-| `LowerBound.HeckeValues` | 11 | 1582 | integral_forms_long |
+| `LowerBound.ComparisonHeights` | 10 | 5175 | integral_forms_long |
+| `GoodTwists.FitTwistsExist` | 1 | 3421 | integral_forms_long |
+| `LowerBound.Twist` | 8 | 2658 | integral_forms_long |
+| `LowerBound.HeckeValues` | 11 | 1579 | integral_forms_long |
 | `ThetaLift.TargetLattice` | 2 | 615 | integral_forms_long |
-| `JetEstimates.AlgebraicPartIntegrality` | 1 | 602 | integral_forms_long |
+| `JetEstimates.AlgebraicPartIntegrality` | 1 | 601 | integral_forms_long |
 | `GoodTwists.Statement` | 14 | 565 | integral_forms_long |
 | `ThetaLift.Chain` | 1 | 565 | integral_forms_long |
 | `LowerBound.TwistRatios` | 1 | 561 | integral_forms_long |
@@ -52,11 +54,11 @@ flowchart TD
 | `AutomorphicForm.GoodFormMultiplicities` | 1 | 405 | integral_forms_long |
 | `AutomorphicForm.Forms` | 6 | 313 | integral_forms_long |
 | `NumberTheory.Fields` | 40 | 309 | integral_forms_long |
-| `ThetaLift.HeckeValues` | 10 | 308 | integral_forms_long |
+| `ThetaLift.HeckeValues` | 11 | 309 | integral_forms_long |
 | `AutomorphicForm.Spaces` | 2 | 291 | integral_forms_long |
 | `LowerBound.ComparisonOperator` | 1 | 290 | integral_forms_long |
 | `ThetaLift.RowLiftData` | 1 | 282 | integral_forms_long |
-| `JetEstimates.HeckeValues` | 2 | 233 | integral_forms_long |
+| `JetEstimates.HeckeValues` | 1 | 217 | integral_forms_long |
 | `LowerBound.AuxiliaryForms` | 1 | 207 | integral_forms_long |
 | `YoungDiagram.TargetParameter` | 2 | 197 | integral_forms_long |
 | `ThetaLift.RowChain` | 2 | 175 | integral_forms_long |
@@ -71,7 +73,7 @@ flowchart TD
 | `NumberTheory.Twist` | 1 | 69 | integral_forms_long |
 | `YoungDiagram.Weights` | 2 | 68 | integral_forms_long |
 | `NumberTheory.PrimeSums` | 2 | 62 | integral_forms_long |
-| `Lattice.TwistedLattice` | 6 | 54 | integral_forms_long |
+| `Lattice.TwistedLattice` | 10 | 54 | integral_forms_long |
 | `ThetaLift.Descent` | 1 | 42 | integral_forms_long |
 | `Setting.FieldsAndPlaces` | 10 | 24 | integral_forms_long |
 | `ThetaLift.AuxiliaryPair` | 7 | 14 | integral_forms_long |
@@ -81,10 +83,11 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 行数 | 届く目標 | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|
-| `heightLe_liftDeterminant_ratio` | LowerBound.ComparisonHeights.LiftVolumeHeight:766 | thm | 56 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. |
+| `heightLe_liftDeterminant_ratio` | LowerBound.ComparisonHeights.LiftVolumeHeight:765 | thm | 56 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. |
 | `heightLe_inv_ratio` | LowerBound.HeckeValues.HeckeRatioHeightBounds:931 | thm | 117 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Let `θ ι` be `m`-fold twists (characters of weight zero whose first `m` powers are ramified at every place of the modulus), one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
 | `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.HeckeRatioHeightBounds:1167 | thm | 37 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Let `θ ι` be `m`-fold twists, one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
 | `heightLe_norm_normalizedPairLift_sq` | LowerBound.HeckeValues.LiftHeights:91 | thm | 65 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Let `p = (ν, z)` be a main pair for `j`, with `m = D.m` the number of lifts, `r = D.r` the rank of the target and `t = 5 r`. |
 | `exists_hasSmallRatios_heightLe_liftDeterminant_div` | LowerBound.Twist.LongForms:147 | thm | 16 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | **Single lifts at good twists.** There is a family of `m`-fold twists `ξ_ι = θ ι`, one for each prime `p` and `ι : ℂ ≃ ℚ̄_p`, with small ratios such that for `1 ≤ j ≤ m` the family `Z_j(1) / Z_j(ξ_ι ^ j)` has height at most `d (f a log⁴ b / |
-| `integral_forms_long` | LowerBound.Twist.LongForms:219 | thm | 41 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | **Theorem C: integral forms are long.** Let `y_1, …, y_n` be independent target forms with `n ≥ (1 - 4 / b²) d`. |
+| `integral_forms_long_of_signedIndexAtLe` | LowerBound.Twist.LongForms:221 | thm | 44 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | Theorem C with a signed local index. |
+| `integral_forms_long` | LowerBound.Twist.LongForms:266 | thm | 18 | CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize | **Theorem C: integral forms are long.** Let `y_1, …, y_n` be independent target forms with `n ≥ (1 - 4 / b²) d`. |
 

@@ -36,6 +36,11 @@ part. -/
 abbrev projectedPoincare (s : D.chosenGL) : D.RamifiedSourceForm →ₗ[ℂ] D.TargetForm :=
   D.goodPoincare s ∘ₗ D.scaledInclusion
 
+/-- Scaling the source inclusion by the nonzero seesaw constant preserves the range. -/
+lemma range_projectedPoincare (s : D.chosenGL) :
+    (D.projectedPoincare s).range = D.RamifiedSourceForm.map (D.goodPoincare s) := by
+  simp [projectedPoincare, scaledInclusion, LinearMap.range_smul, LinearMap.range_comp]
+
 /-- The seesaw identity for `z = c_ss⁻¹ 𝒫 φ = D.poincare (D.scaledInclusion φ)`. Each tame character `ϑ` has
 a chain datum `Ψ` (the data of the upper chain of lifts `B_ϑ = compositeLift ϑ Ψ`) with
 `ι_ϑ z = B_ϑ φ` for all ramified `φ`. Here `ι_ϑ = D.lowerChain ϑ` is the lower chain of

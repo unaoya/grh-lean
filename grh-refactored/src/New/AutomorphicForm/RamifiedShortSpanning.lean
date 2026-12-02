@@ -79,42 +79,61 @@ lemma isShort_ramifyingOp {P : Parameters} (D : Data P) (s : Finset D.piNPlaces)
       ih.sub_translate (mem_of_le_of_mem inf_le_left
         (D.scalarFin_scalingGenerator_mem_maxCompactAt w (D.X 0)))
 
-/-- For admissible data `D` (`New.Data`), let `f = D.f` be the number of infinite places of the
-field `D.E`, let `x` and `b` be the scales of `D` and `a = x b`, so that
-`D.errorUnit = f a (log b)³`. The source forms are spanned by those that are `B`-short for
-`B = exp D.errorUnit / 4 ^ f`: their values are `p`-adically integral for every `p`, and all
-conjugates of the values have squared norm at most `B`. -/
-lemma span_isShort_eq_top {P : Parameters} (D : Data P) :
-    span ℂ {φ : D.SourceForm | IsShort (D.errorUnit.exp / 4 ^ D.f) φ.val} = ⊤ := by
+/-- The threshold for a short spanning family of ramified source forms. The factor `4 ^ D.f`
+pays for the difference operators of the ramifying projection. -/
+def shortSpanningThreshold {P : Parameters} (D : Data P) : ℝ :=
+  4 ^ D.f * (shortBasisConst D.E (D.X 0) (D.q₁ * P.d) : ℝ) ^
+    (6 * (D.k * D.f + D.f * D.a))
+
+/-- The source forms are spanned by the forms short at `B / 4 ^ D.f` whenever `B` covers the
+short-basis threshold and the cost of the ramifying projection. -/
+lemma span_isShort_eq_top {P : Parameters} (D : Data P) (B : ℝ)
+    (hB : D.shortSpanningThreshold ≤ B) :
+    span ℂ {φ : D.SourceForm | IsShort (B / 4 ^ D.f) φ.val} = ⊤ := by
   have h_boxes : boxes D.columnCount (Fintype.card (D.X 0)) ≤ D.f * D.a := by
     simpa using sum_le_card_nsmul univ _ D.a fun τ _ ↦ D.sum_height_mul_columnCount_le τ
-  -- The base in `h_bound` is `shortBasisConst` for the rank `D.k` of `X_0` and the natural number
-  -- `D.q₁ * P.d`, which lies in the different of `E`; `D.errorUnit` bounds its logarithm.
-  have h_const : (shortBasisConst D.E (D.X 0) (D.q₁ * P.d) : ℝ) =
-      6 * (D.q₁ * P.d) * (D.f * D.k) ^ 2 := by
-    simp
-  have h_bound : 4 ^ D.f * (6 * (D.q₁ * P.d) * (D.f * D.k) ^ 2 : ℝ) ^
-      (6 * (D.k * D.f + D.f * D.a)) ≤ D.errorUnit.exp :=
-    Real.le_exp_of_log_le D.le_of_hasLogBound
   have h_rank : Fintype.card (D.X 0) = D.k := by rw [card_X, Data.n_apply_zero]
   refine New.span_isShort_eq_top D.classAut_levelX_zero_eq_bot P.conductor_mem_differentIdeal
     (Nat.add_le_add_left h_boxes _) ?_
-  rw [le_div_iff₀' (by positivity), h_const, h_rank]
-  exact h_bound
+  rw [le_div_iff₀' (by positivity)]
+  simpa only [shortSpanningThreshold, h_rank] using hB
 
-/-- The ramified source forms `D.RamifiedSourceForm` are spanned by those that are `B`-short for
-`B = exp D.errorUnit`: their values are `p`-adically integral for every `p`, and all conjugates of
-the values have squared norm at most `B`. -/
-lemma span_isShort_ramifiedSourceForm_eq_top {P : Parameters} (D : Data P) :
-    span ℂ {φ : D.RamifiedSourceForm | IsShort D.errorUnit.exp (φ : D.SourceForm).val} = ⊤ := by
-  -- The `Z`-short source forms span, and `∏ (1 - z_w)` makes them `4 ^ f Z`-short.
-  let Z : ℝ := D.errorUnit.exp / 4 ^ D.f
+/-- The ramified source forms are spanned by forms whose values are integral at every prime and
+whose conjugates have squared norm at most `B`, for every `B` covering the short-basis threshold. -/
+lemma span_isShort_ramifiedSourceForm_eq_top {P : Parameters} (D : Data P) (B : ℝ)
+    (hB : D.shortSpanningThreshold ≤ B) :
+    span ℂ {φ : D.RamifiedSourceForm | IsShort B (φ : D.SourceForm).val} = ⊤ := by
+  let Z : ℝ := B / 4 ^ D.f
   have h_maps : Set.MapsTo (D.ramifyingOp univ) {φ : D.SourceForm | IsShort Z φ.val}
-      {φ : D.SourceForm | IsShort D.errorUnit.exp φ.val} := by
+      {φ : D.SourceForm | IsShort B φ.val} := by
     intro φ hφ
     simpa [Z, card_piNPlaces, mul_div_cancel₀] using D.isShort_ramifyingOp univ hφ
-  exact span_setOf_mem_eq_top_of_eq_range D.ramifiedSourceForm_eq_range D.span_isShort_eq_top
-    h_maps
+  exact span_setOf_mem_eq_top_of_eq_range D.ramifiedSourceForm_eq_range
+    (D.span_isShort_eq_top B hB) h_maps
+
+lemma shortSpanningThreshold_pos {P : Parameters} (D : Data P) :
+    0 < D.shortSpanningThreshold := by
+  have hf : 0 < D.f := Fintype.card_pos
+  rw [shortSpanningThreshold, shortBasisConst, card_X, Data.n_apply_zero]
+  positivity [D.k_pos, hf, (NeZero.pos D.q₁), P.d_prime.pos]
+
+/-- The short-basis threshold is at most `exp D.errorUnit`. -/
+lemma shortSpanningThreshold_le_exp_errorUnit {P : Parameters} (D : Data P) :
+    D.shortSpanningThreshold ≤ D.errorUnit.exp := by
+  have h_bound : 4 ^ D.f * (6 * (D.q₁ * P.d) * (D.f * D.k) ^ 2 : ℝ) ^
+      (6 * (D.k * D.f + D.f * D.a)) ≤ D.errorUnit.exp :=
+    Real.le_exp_of_log_le D.le_of_hasLogBound
+  simpa [shortSpanningThreshold] using h_bound
+
+/-- The unramified short spanning bound with the threshold rounded by `D.errorUnit`. -/
+lemma span_isShort_eq_top_of_errorUnit {P : Parameters} (D : Data P) :
+    span ℂ {φ : D.SourceForm | IsShort (D.errorUnit.exp / 4 ^ D.f) φ.val} = ⊤ :=
+  D.span_isShort_eq_top _ D.shortSpanningThreshold_le_exp_errorUnit
+
+/-- The ramified short spanning bound with the threshold rounded by `D.errorUnit`. -/
+lemma span_isShort_ramifiedSourceForm_eq_top_of_errorUnit {P : Parameters} (D : Data P) :
+    span ℂ {φ : D.RamifiedSourceForm | IsShort D.errorUnit.exp (φ : D.SourceForm).val} = ⊤ :=
+  D.span_isShort_ramifiedSourceForm_eq_top _ D.shortSpanningThreshold_le_exp_errorUnit
 
 end Data
 

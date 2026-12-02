@@ -314,9 +314,9 @@ data, signed by the CM type (`cmSign`), and `w_i ≥ h₂ ≥ 3 D.t`. -/
 lemma New.Selmer.IsMainSummandWeights.le_two_mul_natAbs {P : Parameters} {D : Data P} {r t : ℕ}
     {J : (D.E →+* ℂ) → Multiset ℤ} (hJ : IsMainSummandWeights D r t J) {σ : D.E →+* ℂ} {u : ℤ}
     (hu : u ∈ J σ) : D.halfGap ≤ 2 * u.natAbs := by
-  have h_mem := hJ.weightIndex_spec.2
+  obtain ⟨i, _, h_mem⟩ := hJ.exists_weightIndex
   have ht_small : 3 * D.t ≤ D.halfGap := D.nat_le_of_hasLogBound
-  have hw : D.halfGap ≤ D.liftWeight (mainSummandWeightIndex D J) (InfinitePlace.mk σ) := by grind
+  have hw : D.halfGap ≤ D.liftWeight i (InfinitePlace.mk σ) := by grind
   obtain ⟨h_low, -⟩ | h_high := h_mem σ u hu
   · grind [Data.gap]
   · have ht_pos : 0 < D.t := D.t_odd.pos
@@ -591,8 +591,7 @@ lemma New.Selmer.normLength_dualDefect_le_of_isSummandClass {P : Parameters} {�
     O h_chart L F K U ⟨h_type, h_jump, h_main, h_char, h_rank⟩ c h_in
   subst h_rank
   set x : ℕ := if c = none then 1 else D.t
-  let i := mainSummandWeightIndex D J
-  obtain ⟨hi, h_mem⟩ := hJ.weightIndex_spec
+  obtain ⟨i, hi, h_mem⟩ := hJ.exists_weightIndex
   obtain ⟨hx_le, hx_pos⟩ : x ≤ D.t ∧ 0 < x := by have := D.t_odd.pos; lia
   -- Every coefficient embedding is given by an element of `G_ℓ`.
   choose lift h_lift using

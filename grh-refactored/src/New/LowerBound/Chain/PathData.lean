@@ -549,7 +549,9 @@ def edgeChar (e : GridNode × GridNode) : MulChar (gridModulus ϑ).ResidueRing �
 open scoped Classical in
 /-- The tuples of matrices, one for each edge in `w`, extended by zero to the other pairs. -/
 def tuplesOn (w : Finset (GridNode × GridNode)) : Finset (EdgeTuple ϑ) :=
-  univ.image (updateFinset (0 : EdgeTuple ϑ) w)
+  univ.map ⟨updateFinset (0 : EdgeTuple ϑ) w, by
+    intro x y h
+    simpa only [restrict_updateFinset] using congrArg (fun S : EdgeTuple ϑ ↦ w.restrict S) h⟩
 
 /-- A bound for the number of matrices of an edge between nodes with indices at most `D.m`: the
 order of the residue ring of `𝔪` to the power `(2 * D.n D.m) ^ 2`, where `2 * D.n D.m` bounds the
@@ -624,7 +626,7 @@ lemma tupleAction_one (S : EdgeTuple ϑ) : tupleAction 1 S = S := by
   simp [tupleAction]
 
 lemma mem_tuplesOn : S ∈ tuplesOn ϑ w ↔ ∀ e : GridNode × GridNode, e ∉ w → S e = 0 := by
-  simp only [tuplesOn, mem_image, mem_univ, true_and]
+  simp only [tuplesOn, mem_map, mem_univ, true_and, Function.Embedding.coeFn_mk]
   refine ⟨?_, fun hS ↦ ⟨fun e ↦ S e, funext fun e ↦ ?_⟩⟩
   · rintro ⟨x, rfl⟩ e he
     simp [updateFinset, he]
@@ -634,27 +636,53 @@ lemma tuplesOn_empty : tuplesOn ϑ ∅ = {0} := by
   ext S
   simp [mem_tuplesOn, funext_iff]
 
-/-- Let `edges` be a finite set of pairs of nodes and `e` a pair not in it; `tuplesOn ϑ edges` is
-the set of tuples of matrices modulo `𝔪 = gridModulus ϑ` that vanish outside `edges`. A sum over
-the tuples on `insert e edges` is a sum over the tuples on `edges` and over the matrix at `e`. -/
+/-- Summing over zero-extended edge tuples on `w` is summing over the matrix at each edge of `w`. -/
+lemma sum_tuplesOn_eq_sum_updateFinset {M : Type*} [AddCommMonoid M]
+    (w : Finset (GridNode × GridNode)) (F : EdgeTuple ϑ → M) :
+    ∑ S ∈ tuplesOn ϑ w, F S =
+      ∑ x : (∀ e : w, Matrix (D.NodeIndex e.val.2) (D.NodeIndex e.val.1)
+        (gridModulus ϑ).ResidueRing), F (updateFinset 0 w x) := by
+  simp only [tuplesOn, sum_map, Function.Embedding.coeFn_mk]
+
+/-- On a disjoint union of edge sets, the matrices on the two parts can be summed independently. -/
+lemma sum_tuplesOn_union {M : Type*} [AddCommMonoid M] {w w' : Finset (GridNode × GridNode)}
+    (hw : Disjoint w w') (F : EdgeTuple ϑ → M) :
+    ∑ S ∈ tuplesOn ϑ (w ∪ w'), F S =
+      ∑ S ∈ tuplesOn ϑ w, ∑ S' ∈ tuplesOn ϑ w', F (w.piecewise S S') := by
+  classical
+  let e := Equiv.piFinsetUnion (fun i ↦ Matrix (D.NodeIndex i.2) (D.NodeIndex i.1)
+    (gridModulus ϑ).ResidueRing) hw
+  rw [sum_tuplesOn_eq_sum_updateFinset, ← e.sum_comp, Fintype.sum_prod_type,
+    sum_tuplesOn_eq_sum_updateFinset]
+  refine sum_congr rfl fun x _ ↦ ?_
+  rw [sum_tuplesOn_eq_sum_updateFinset]
+  refine sum_congr rfl fun y _ ↦ congrArg F ?_
+  rw [← updateFinset_updateFinset hw]
+  funext i
+  by_cases hi : i ∈ w
+  · simp [updateFinset, hi, disjoint_left.1 hw hi]
+  · by_cases hi' : i ∈ w' <;> simp [updateFinset, hi, hi']
+
+/-- Adding an edge `e ∉ edges` adds an independent sum over the matrix at `e`. -/
 lemma sum_tuplesOn_insert {edges : Finset (GridNode × GridNode)} {e : GridNode × GridNode}
     {M : Type*} [AddCommMonoid M] (he : e ∉ edges) (F : EdgeTuple ϑ → M) :
     ∑ S ∈ tuplesOn ϑ (insert e edges), F S =
       ∑ S ∈ tuplesOn ϑ edges,
         ∑ y : Matrix (D.NodeIndex e.2) (D.NodeIndex e.1) (gridModulus ϑ).ResidueRing,
           F (update S e y) := by
-  rw [← sum_product']
-  -- split off the matrix at `e`; the inverse map puts it back
-  refine sum_nbij' (fun S ↦ (update S e 0, S e)) (fun p ↦ update p.1 e p.2)
-    (fun S hS ↦ ?_) (fun p hp ↦ ?_) (fun S _ ↦ by simp) (fun p hp ↦ ?_) fun S _ ↦ by simp
-  · refine mem_product.2 ⟨mem_tuplesOn.2 fun e' he' ↦ ?_, mem_univ _⟩
-    show update S e 0 e' = 0
-    grind [mem_tuplesOn]
-  · refine mem_tuplesOn.2 fun e' he' ↦ ?_
-    show update p.1 e p.2 e' = 0
-    grind [mem_tuplesOn]
-  · have h_zero : p.1 e = 0 := mem_tuplesOn.1 (mem_product.1 hp).1 e he
-    simp [← h_zero]
+  classical
+  rw [← union_singleton, sum_tuplesOn_union (disjoint_singleton_right.2 he)]
+  refine sum_congr rfl fun S hS ↦ ?_
+  rw [sum_tuplesOn_eq_sum_updateFinset, ← (Equiv.piUnique _).symm.sum_comp]
+  refine sum_congr rfl fun y _ ↦ congrArg F ?_
+  rw [update_eq_updateFinset]
+  funext i
+  by_cases hi : i = e
+  · subst i
+    simp [updateFinset, he]
+  · by_cases hw : i ∈ edges
+    · simp [updateFinset, hi, hw]
+    · simp [updateFinset, hi, hw, mem_tuplesOn.1 hS i hw]
 
 /-- A sum over the tuples supported on `w` does not change when each tuple is moved by a family of
 invertible matrices at the nodes. -/
@@ -696,8 +724,7 @@ lemma card_tuplesOn_le
     (hw : ∀ p q : GridNode, (p, q) ∈ w → p.2 ≤ (D.m, D.m) ∧ q.2 ≤ (D.m, D.m)) :
     #(tuplesOn ϑ w) ≤ edgeMatrixCountBound ϑ ^ #w := by
   classical
-  refine card_image_le.trans ?_
-  rw [card_univ, Fintype.card_pi, ← card_coe w, ← card_univ]
+  rw [tuplesOn, card_map, card_univ, Fintype.card_pi, ← card_coe w, ← card_univ]
   refine prod_le_pow_card _ _ _ ?_
   rintro ⟨⟨p, q⟩, hpq⟩ -
   obtain ⟨hp, hq⟩ := hw p q hpq

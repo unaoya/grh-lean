@@ -223,7 +223,7 @@ lemma isMainSummandWeights_descentPair {j : ℕ} (hj : j ∈ D.LiftIndex) :
   refine
     { rank_mem := ⟨D.nat_le_of_hasLogBound, le_rfl⟩
       t_le := le_rfl
-      weightIndex_spec := mainSummandWeightIndex_spec hj.2 (j := j) (fun σ u hu ↦ ?_)
+      exists_weightIndex := ⟨j, hj.2, fun σ u hu ↦ ?_⟩
       card_small_le σ := ?_
       card_neg_le σ := ?_ }
   · obtain ⟨q, hq, rfl⟩ := mem_map.1 hu
@@ -276,8 +276,8 @@ lemma isMainSummandWeights_mainPair {p : D.CriticalPair} {j : ℕ} (hp : p.IsMai
   refine
     { rank_mem := ⟨le_rfl, by omega⟩
       t_le := by omega
-      weightIndex_spec := mainSummandWeightIndex_spec hp.j_mem.2 (j := j) (fun σ u hu ↦
-        .inr (abs_mainPair_weight_add_liftWeight_le hp σ (mem_singleton.1 hu)))
+      exists_weightIndex := ⟨j, hp.j_mem.2, fun σ u hu ↦
+        .inr (abs_mainPair_weight_add_liftWeight_le hp σ (mem_singleton.1 hu))⟩
       card_small_le σ := ?_
       card_neg_le σ := ?_ }
   · have hw_large : 2 * D.halfGap ^ 2 + D.t < D.liftWeight j (InfinitePlace.mk σ) :=

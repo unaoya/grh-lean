@@ -28,7 +28,7 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 CFG = {
     "grh": dict(roots=["New.Data.span_short_integralRamified_eq_top", "New.Data.indexLe_normalizedPoincare",
                        "New.Data.exists_le_finrank_iSup_map_goodPoincare"],
-                targets=["Parameters.norm_jet_minorProd_jetSeries_le", "Parameters.norm_schurJet_jetSeries_le_of_charges"]),
+                targets=["Parameters.norm_schurJet_jetSeries_le_of_charges"]),
     "grh-compact": dict(roots=["Data.exists_family_covolumeSq_le"], targets=["Data.IsGoodDatum.mem_raises"]),
 }
 MIN_LINES = 15

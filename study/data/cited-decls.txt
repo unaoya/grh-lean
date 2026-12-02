@@ -138,7 +138,6 @@ New.Data.HasAbsUpToNormPower.normDivExponent_spec
 New.Data.HasDenominatorsLe
 New.Data.HasLogBound.pos
 New.Data.HasSmallRatios
-New.Data.HasSmallRatios.heightLe_inv_rpow_mul_prod_quotientRatio
 New.Data.HasSmallRatios.heightLe_inv_rpow_mul_prod_turnRatio
 New.Data.InitIndex
 New.Data.IntegralSourceForm
@@ -163,7 +162,6 @@ New.Data.IsMarked.card_mul_transferExponent_add_sum_lowColumns_le
 New.Data.IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow
 New.Data.IsMarked.isOntoUpToColength_scaledHeckeOperator
 New.Data.IsMarked.scaledHeckeOperator
-New.Data.IsNegligible
 New.Data.IsPathDatum
 New.Data.IsRamifiedRatio.apply_one
 New.Data.IsRamifiedRatio.nonneg
@@ -1012,11 +1010,8 @@ New.Parameters.integralAfter
 New.Parameters.isIntegralAbove_of_finiteImage_mem
 New.Parameters.isTightFrame_pow
 New.Parameters.isVacuumCombination_finHeisenbergOp
-New.Parameters.jetConjugationToFinitePart
-New.Parameters.jetCouplingScale
 New.Parameters.jetScale
 New.Parameters.jetSizeBound
-New.Parameters.jetSizeBound_eq
 New.Parameters.jet_jetSeries_mul
 New.Parameters.map_jet_eq_integral
 New.Parameters.mem_raises_predictedDivisibility
@@ -1030,17 +1025,14 @@ New.Parameters.norm_gal_periodFactor_div_mul_areaScale_sq
 New.Parameters.norm_gal_torsion_value_le
 New.Parameters.norm_jet_jetSeries_le_one
 New.Parameters.norm_jet_le_of_isVacuumCombination
-New.Parameters.norm_jet_minorProd_jetSeries_le
 New.Parameters.norm_jet_minorProd_le_of_charges
-New.Parameters.norm_jet_minorProd_le_of_hasNormalForm
-New.Parameters.norm_jet_minorProd_le_of_isChargeExponent
 New.Parameters.norm_jet_translate_le
 New.Parameters.norm_map_pairChar
 New.Parameters.norm_omega_vac_le
 New.Parameters.norm_pow_sub_conj_partner_le
 New.Parameters.norm_pow_succ_div_mul_piPrimeInt
 New.Parameters.norm_ringEquiv_intVacuum_le
-New.Parameters.omega_mem_raises_of_jet_minorProd_le
+New.Parameters.norm_schurJet_jetSeries_le_of_charges
 New.Parameters.pairedOrbitLength_spec
 New.Parameters.partner
 New.Parameters.periodFactor
@@ -1228,7 +1220,6 @@ New.classAut
 New.classIntegral
 New.classPoints
 New.classSum
-New.congruenceDirectionMatrices
 New.conjWeylRep
 New.copyExponent
 New.cosetMeasure

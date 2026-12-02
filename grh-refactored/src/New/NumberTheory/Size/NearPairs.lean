@@ -1,55 +1,10 @@
 module
 
-public import New.ThetaFunction.FormalGroup.ThetaProducts
+public import Lib.General.Algebra.IntegralPowerSeries
+public import New.NumberTheory.Fields.PrimePartners
 public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
 public import New.NumberTheory.Size.LocalPrimeSums
-public import New.NumberTheory.Size.PrimeLossBounds
-public import New.AutomorphicForm.ShortForms
-public import New.AutomorphicForm.Levels.SourceLevelMembership
-public import New.AutomorphicForm.RamifiedSourceForms.RamificationProjection
-public import Lib.CM.FormalGroup.PrimeNotation
-public import Lib.GLn.Dual
-public import New.YoungDiagram.RegularParameters.CompatibleDiagramBoxes
-public import New.JetEstimates.Kernels.GaloisJetBounds
-public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
-public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import Lib.Weil.DualPair.GaloisLaw
-public import New.ThetaFunction.Vacuum.ShortVectors
-public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
-public import New.Lattice.GradedLattices
-public import New.ThetaLift.AdmissibleTranslateCombinations
-public import Lib.Weil.Periods.Grading
-public import Lib.Adelic.AutomorphicForms.PAdicGauge
-public import Lib.Adelic.Unitary.NegativeSignCounts
-public import Lib.ClassField.HeckeCharacter.AlgebraicValues
-public import Lib.General.LinearAlgebra.TensorChains
-public import Lib.Weil.DualPair.WeilAction
-public import New.ThetaFunction.Vacuum.IntegralVacuum
-public import New.YoungDiagram.LiftIndicesAndLabels
-public import New.ThetaLift.LiftLawsModuloN
-public import New.NumberTheory.Fields.SplitLevel.Residues
-public import New.YoungDiagram.LiftRanks
-public import New.AutomorphicForm.Levels.SourceLevel
-public import New.AutomorphicForm.SourceForms
-public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
-public import New.ThetaLift.ColumnLiftData
-public import Lib.ClassField.Avatar.HeckeBaseChange
-public import Lib.ClassField.HeckeCharacter.TameModulus
-public import Lib.GLn.Branching.IntegralMap
-public import Lib.Weil.DualPair.LevelModulus
-public import New.AutomorphicForm.Levels.ChosenLevel
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
-public import New.Setting.ResidueCharacterOrder
-public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
-public import New.ThetaLift.LiftChains
-public import Lib.General.LinearAlgebra.BlockEmbeddings
-public import Lib.Shimura.HeckeTower.HeckeData
 public import New.Setting.ScaleAndTowerBounds
-public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
-public import Lib.LocalGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
-public import New.YoungDiagram.Weights
 
 /-!
 # Near pairs of `b`-places and the losses in the sharpness bound
@@ -107,21 +62,6 @@ variable {P : Parameters}
 For `p = d` a place and its partner lie in different classes modulo `q₀`. For a non-split `p ≤ k`
 the `b`-places are sparse along the powers of `-p`.
 -/
-
-/-- The series of `(y / p ^ e - κ(-p ^ e σ))⁺` over `e ∈ I_p = positivePartnerExponents P.d p` (the
-odd numbers if `p` is inert, all `e ≥ 1` if `p = d`, none if `p` splits) converges; `κ = D.weight`
-is the weight of a place. -/
-lemma summable_posPart_sub_weight (D : Data P) (p : ℕ) [Fact p.Prime] (y : ℝ) (σ : D.Φ) :
-    Summable fun e : ℕ ↦ if e ∈ positivePartnerExponents P.d p then
-      (y / p ^ e - D.weight (D.placeOfInt (-p ^ e) * σ))⁺ else 0 := by
-  -- Compare with the series of the norms of `y / p ^ e` over the same `e`.
-  refine (hasSum_div_pow_positivePartnerExponents P.d p y).summable.norm.of_norm_bounded
-    fun e ↦ ?_
-  -- The bound at each `e` is `(y / p ^ e - κ)⁺ ≤ |y / p ^ e|`, as `κ ≥ 0`.
-  split_ifs
-  · rw [Real.norm_of_nonneg (posPart_nonneg _), posPart_def]
-    exact sup_le ((sub_le_self _ (cast_nonneg _)).trans (le_norm_self _)) (norm_nonneg _)
-  · simp
 
 /-- Sparseness along the powers of `-p`: for a prime `p ≤ k = D.k` that does not split in
 `K = ℚ(√-d)`, that is `χ_K(p) = chiK P.d p ≠ 1`, and `0 < i < j < l₀`, the places `σ`, `(-p) ^ i σ`,

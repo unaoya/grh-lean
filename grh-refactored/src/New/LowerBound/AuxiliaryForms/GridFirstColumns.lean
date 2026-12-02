@@ -451,23 +451,6 @@ open Function Matrix Fintype Finset Exchange Rows Subgroup MulAction Equiv
 
 variable {P : Parameters} {D : Data P}
 
-/-- For a set `w` of pairs of nodes, `tuplesOn ϑ w` is the set of tuples of matrices modulo
-`gridModulus ϑ`, one for each pair of nodes, that are zero outside `w`. A tuple on the union of
-disjoint sets `w` and `w'` is glued by `Finset.piecewise` from a tuple on `w` and one on `w'`, so a
-sum over tuples on the union is a double sum. -/
-lemma sum_tuplesOn_union {ϑ : D.MFoldTwist} {w w' : Finset (GridNode × GridNode)}
-    (hw : Disjoint w w') (F : EdgeTuple ϑ → ℂ) :
-    ∑ S ∈ tuplesOn ϑ (w ∪ w'), F S =
-      ∑ S ∈ tuplesOn ϑ w, ∑ S' ∈ tuplesOn ϑ w', F (w.piecewise S S') := by
-  rw [← sum_product']
-  -- The inverse of gluing cuts a tuple into its parts on `w` and off `w`.
-  refine sum_nbij' (fun S ↦ (w.piecewise S 0, w.piecewise 0 S)) (fun p ↦ w.piecewise p.1 p.2)
-    (fun S hS ↦ by simp_all +contextual [mem_tuplesOn, Finset.piecewise])
-    (fun p hp ↦ by simp_all +contextual [mem_tuplesOn, Finset.piecewise])
-    (fun S _ ↦ by simp [piecewise_same]) (fun p hp ↦ ?_) fun S _ ↦ by simp [piecewise_same]
-  simp only [mem_product, mem_tuplesOn] at hp
-  ext e : 2 <;> by_cases he : e ∈ w <;> simp [he, hp, disjoint_left.1 hw]
-
 /-- The edges of the column from `(0, m)` down to `(0, b)` in the grid `z` are those from `(0, i)`
 to `(0, i + 1)` with `b ≤ i < m`. -/
 lemma edges_column {z : Bool} {b : ℕ} (hb : b ≤ D.m) :

@@ -16,7 +16,8 @@ each prime `p` some twists are called allowed at `p` (`IsAllowed`). A vector of 
 refers to the trivial twist alone. An inner product on `V` and its finite dimension are assumed only
 from the definition of the number `Z(ξ)` on.
 
-* `New.TwistedLattice.IndexLe`, `New.TwistedLattice.CovolumeLe`, `New.TwistedLattice.volume`: index
+* `New.TwistedLattice.IndexAtLe`, `New.TwistedLattice.IndexLe`,
+  `New.TwistedLattice.CovolumeLe`, `New.TwistedLattice.volume`: index
   and covolume of a family in `V`, and the number `Z(ξ) = det (Θ_ξ* Θ_ξ)`.
 * `New.TwistedLattice.CovolumeLe.norm_map_det_gram_le`, `New.TwistedLattice.CovolumeLe.sumElim`,
   `New.TwistedLattice.norm_det_mul_det_gram_le_one`: conjugates of Gram determinants, adjoining
@@ -157,6 +158,11 @@ lemma mem_integralVectors {L : TwistedLattice V T} {ι : PrimePadicIso} {y : V} 
 
 variable {S S' : Type} [Fintype S] [Fintype S'] [DecidableEq S] [DecidableEq S']
 
+/-- The family `y` has index at most `a` at `ι` if a matrix over `𝒪_ι` whose determinant has
+valuation at most `a` carries it into the vectors integral at `ι`. -/
+def IndexAtLe (ι : PrimePadicIso) (y : S → V) (a : ℝ) : Prop :=
+  ∃ u : Matrix S S ι.integers, ι.Carries u y (L.integralVectors ι) a
+
 /-- The family `y` has index at most `δ`: there are numbers `δ_p = e p ≥ 0` with `∑ δ_p log p ≤ δ`,
 the sum taken over primes, such that for every `ι ∣ p` some matrix over `𝒪_ι` carries the family
 into the vectors integral at `ι` with loss `δ_p`. The matrix does not depend on the twist. -/
@@ -164,10 +170,126 @@ def IndexLe (y : S → V) (δ : ℝ) : Prop :=
   ∃ e : ℕ → ℝ,
     (∀ p : ℕ, 0 ≤ e p) ∧
     (∀ U : Finset ℕ, (∀ p ∈ U, p.Prime) → ∑ p ∈ U, e p * log p ≤ δ) ∧
-    ∀ ι : PrimePadicIso, ∃ u : Matrix S S ι.integers,
-      ι.Carries u y (L.integralVectors ι) (e ι.prime)
+    ∀ ι : PrimePadicIso, L.IndexAtLe ι y (e ι.prime)
+
+/-- Complex matrices may carry a family into the integral vectors with a negative determinant
+valuation. -/
+def SignedIndexAtLe (ι : PrimePadicIso) (y : S → V) (a : ℝ) : Prop :=
+  ∃ u : Matrix S S ℂ, ((ι.prime : ℕ) : ℝ) ^ (-a) ≤ ‖ι.iso u.det‖ ∧
+    ∀ i, ∑ j, u i j • y j ∈ L.integralVectors ι
 
 variable {L}
+
+/-- Enlarging the bound at `ι` preserves the same carrying matrix. -/
+lemma IndexAtLe.mono {ι : PrimePadicIso} {y : S → V} {a b : ℝ}
+    (hy : L.IndexAtLe ι y a) (hab : a ≤ b) : L.IndexAtLe ι y b := by
+  obtain ⟨u, hu⟩ := hy
+  refine ⟨u, ?_, hu.sum_smul_mem⟩
+  exact (rpow_le_rpow_of_exponent_le (mod_cast ι.prime.prop.one_le) (neg_le_neg hab)).trans
+    hu.le_norm_det
+
+/-- Enlarging a signed index bound preserves its carrying matrix. -/
+lemma SignedIndexAtLe.mono {ι : PrimePadicIso} {y : S → V} {a b : ℝ}
+    (hy : L.SignedIndexAtLe ι y a) (hab : a ≤ b) : L.SignedIndexAtLe ι y b := by
+  obtain ⟨u, h_det, h_mem⟩ := hy
+  exact ⟨u, (rpow_le_rpow_of_exponent_le (mod_cast ι.prime.prop.one_le)
+    (neg_le_neg hab)).trans h_det, h_mem⟩
+
+/-- A matrix that carries the family scaled by `p ^ (-g)` with index at most `a` carries the
+original family with signed index at most `a - n * g`, after scaling the matrix by the same factor. -/
+lemma IndexAtLe.signedIndexAtLe_of_zpow_smul {ι : PrimePadicIso} {n : ℕ}
+    {y : Fin n → V} {a : ℝ} (g : ℤ)
+    (hy : L.IndexAtLe ι (fun i ↦ (((ι.prime : ℕ) : ℂ) ^ (-g)) • y i) a) :
+    L.SignedIndexAtLe ι y (a - n * (g : ℝ)) := by
+  obtain ⟨u, hu⟩ := hy
+  let : PadicPlace ι.prime := ι.place
+  let p : ℕ := ι.prime
+  let c : ℂ := (p : ℂ) ^ (-g)
+  let uℂ : Matrix (Fin n) (Fin n) ℂ := u.map ι.integers.subtype
+  have hp : 0 < (p : ℝ) := by exact_mod_cast ι.prime.prop.pos
+  have h_norm : ‖ι.iso c‖ = (p : ℝ) ^ (g : ℝ) := by
+    rw [← ι.norm_place, rpow_intCast]
+    simp [c, p, norm_p_eq_inv]
+  have h_det : uℂ.det = (u.det : ℂ) := (ι.integers.subtype.map_det u).symm
+  refine ⟨c • uℂ, ?_, fun i ↦ ?_⟩
+  · rw [det_smul, Fintype.card_fin, map_mul, map_pow, norm_mul, norm_pow, h_norm, h_det]
+    calc (p : ℝ) ^ (-(a - n * (g : ℝ))) = ((p : ℝ) ^ (g : ℝ)) ^ n * (p : ℝ) ^ (-a) := by
+          rw [← rpow_mul_natCast hp.le, ← rpow_add hp]
+          congr 1
+          ring
+      _ ≤ ((p : ℝ) ^ (g : ℝ)) ^ n * ‖ι.iso (u.det : ℂ)‖ :=
+        mul_le_mul_of_nonneg_left hu.le_norm_det (by positivity)
+  · have h_sum : (∑ k, (c • uℂ) i k • y k) = ∑ k, u i k • (c • y k) := by
+      refine sum_congr rfl fun k _ ↦ ?_
+      rw [Matrix.smul_apply, smul_eq_mul]
+      simp only [uℂ, Matrix.map_apply, ValuationSubring.subtype_apply, mul_comm c, mul_smul]
+      rfl
+    rw [h_sum]
+    exact hu.sum_smul_mem i
+
+/-- A bijective reindexing preserves the index bound at a fixed place. -/
+lemma IndexAtLe.of_comp_equiv {ι : PrimePadicIso} {y : S → V} {a : ℝ} (f : S' ≃ S)
+    (hy : L.IndexAtLe ι (y ∘ f) a) : L.IndexAtLe ι y a := by
+  obtain ⟨u, hu⟩ := hy
+  refine ⟨u.submatrix f.symm f.symm, by simpa using hu.le_norm_det, fun i ↦ ?_⟩
+  simpa [← f.sum_comp] using hu.sum_smul_mem (f.symm i)
+
+/-- At a fixed place, the index bounds of two families add under disjoint union. -/
+lemma IndexAtLe.sumElim {ι : PrimePadicIso} {y : S → V} {y' : S' → V} {a a' : ℝ}
+    (hy : L.IndexAtLe ι y a) (hy' : L.IndexAtLe ι y' a') :
+    L.IndexAtLe ι (Sum.elim y y') (a + a') := by
+  obtain ⟨u, hu⟩ := hy
+  obtain ⟨u', hu'⟩ := hy'
+  exact ⟨fromBlocks u 0 0 u', hu.fromBlocks hu'⟩
+
+/-- At `ι ∣ p`, a module whose colength in the integral vectors divides `p ^ j` gives
+index at most `j` for each finite family in the module. -/
+lemma indexAtLe_of_colengthDvd (ι : PrimePadicIso) {n j : ℕ} {y : Fin n → V}
+    {M : Submodule ι.integers V} {a : ℝ} (hj : j ≤ a) (hy : ∀ i, y i ∈ M)
+    (h_colength : ColengthDvd M (L.integralVectors ι) ((ι.prime : ℕ) ^ j)) :
+    L.IndexAtLe ι y a := by
+  obtain ⟨u, hu_dvd, hu_mem⟩ := h_colength n y hy
+  set p : ℕ := (ι.prime : ℕ)
+  refine ⟨u, ?_, hu_mem⟩
+  calc (p : ℝ) ^ (-a) ≤ (p : ℝ) ^ (-(j : ℝ)) :=
+        rpow_le_rpow_of_exponent_le (mod_cast ι.prime.prop.one_le) (neg_le_neg hj)
+    _ = ((p : ℝ) ^ j)⁻¹ := by rw [rpow_neg p.cast_nonneg, rpow_natCast]
+    _ ≤ ‖ι.iso (u.det : ℂ)‖ := ι.inv_pow_le_norm_of_dvd hu_dvd
+
+/-- At a fixed place, a union of `#t` sets that each have index bound `a` for every finite family
+gives index bound `#t * a` for every finite family in the union. -/
+lemma indexAtLe_card_mul (ι : PrimePadicIso) {y : S → V} {a : ℝ} {κ : Type}
+    {A : κ → Set V} (t : Finset κ)
+    (hA : ∀ s ∈ t, ∀ (n : ℕ) (z : Fin n → V), (∀ i, z i ∈ A s) → L.IndexAtLe ι z a)
+    (hy : ∀ i : S, ∃ s ∈ t, y i ∈ A s) :
+    L.IndexAtLe ι y (#t * a) := by
+  induction t using Finset.cons_induction generalizing S with
+  | empty =>
+    have : IsEmpty S := ⟨fun i ↦ by simpa using hy i⟩
+    exact ⟨1, by simp, isEmptyElim⟩
+  | cons s t hs ih =>
+    classical
+    let inSet (i : S) : Prop := y i ∈ A s
+    let f : Fin (Fintype.card {i : S // inSet i}) ≃ {i : S // inSet i} :=
+      (Fintype.equivFin _).symm
+    have h_mem : L.IndexAtLe ι (fun i : {i : S // inSet i} ↦ y i) a :=
+      .of_comp_equiv f (hA s (mem_cons_self s t) _ _ fun i ↦ (f i).prop)
+    have h_rest : L.IndexAtLe ι (fun i : {i : S // ¬inSet i} ↦ y i) (#t * a) := by
+      refine ih (fun s' hs' ↦ hA s' (mem_cons_of_mem hs')) fun i ↦ ?_
+      simpa [i.prop, inSet] using hy i
+    refine .of_comp_equiv (Equiv.sumCompl inSet) ?_
+    rw [card_cons, Nat.cast_succ, add_one_mul, add_comm,
+      ← Sum.elim_comp_inl_inr (y ∘ Equiv.sumCompl inSet)]
+    exact h_mem.sumElim h_rest
+
+/-- A common nonnegative bound for the places above each prime, summed over finite sets of
+primes, supplies a logarithmic index bound. -/
+lemma indexLe_of_indexAtLe {y : S → V} {e : ℕ → ℝ} {δ : ℝ}
+    (he : ∀ p, 0 ≤ e p)
+    (hlocal : ∀ ι : PrimePadicIso, L.IndexAtLe ι y (e ι.prime))
+    (hsum : ∀ U : Finset ℕ, (∀ p ∈ U, p.Prime) → ∑ p ∈ U, e p * log p ≤ δ) :
+    L.IndexLe y δ :=
+  ⟨e, he, hsum, hlocal⟩
 
 lemma IndexLe.mono {y : S → V} {δ δ' : ℝ} (hy : L.IndexLe y δ) (hδ : δ ≤ δ') : L.IndexLe y δ' := by
   obtain ⟨e, he_nonneg, he_sum, hu⟩ := hy
@@ -178,10 +300,7 @@ if `y ∘ f` has index at most `δ` for a bijection `f`, then so has `y`. -/
 lemma IndexLe.of_comp_equiv {y : S → V} {δ : ℝ} (f : S' ≃ S) (hy : L.IndexLe (y ∘ f) δ) :
     L.IndexLe y δ := by
   obtain ⟨e, he_nonneg, he_sum, h_carries⟩ := hy
-  refine ⟨e, he_nonneg, he_sum, fun ι ↦ ?_⟩
-  obtain ⟨u, hu⟩ := h_carries ι
-  refine ⟨u.submatrix f.symm f.symm, by simpa using hu.le_norm_det, fun i ↦ ?_⟩
-  simpa [← f.sum_comp] using hu.sum_smul_mem (f.symm i)
+  exact ⟨e, he_nonneg, he_sum, fun ι ↦ (h_carries ι).of_comp_equiv f⟩
 
 /-- Let `L` be a twisted lattice on `V`, and let `e p ≥ 0` with `∑ e p log p ≤ δ` over every finite
 set of primes. Suppose that for every prime `p` and every `ι ∣ p` (so `p = ι.prime`) the family `y`
@@ -198,13 +317,7 @@ lemma indexLe_of_colengthDvd {n : ℕ} {y : Fin n → V} {δ : ℝ} {e : ℕ →
     L.IndexLe y δ := by
   refine ⟨e, he_nonneg, he_sum, fun ι ↦ ?_⟩
   obtain ⟨j, M, hj, hy, h_colength⟩ := h_local ι
-  obtain ⟨u, hu_dvd, hu_mem⟩ := h_colength n y hy
-  set p : ℕ := (ι.prime : ℕ)
-  refine ⟨u, ?_, hu_mem⟩
-  calc (p : ℝ) ^ (-e p) ≤ (p : ℝ) ^ (-(j : ℝ)) :=
-        rpow_le_rpow_of_exponent_le (mod_cast ι.prime.prop.one_le) (neg_le_neg hj)
-    _ = ((p : ℝ) ^ j)⁻¹ := by rw [rpow_neg p.cast_nonneg, rpow_natCast]
-    _ ≤ ‖ι.iso (u.det : ℂ)‖ := ι.inv_pow_le_norm_of_dvd hu_dvd
+  exact indexAtLe_of_colengthDvd ι hj hy h_colength
 
 /-- Let `L` be a twisted lattice on `V`. If two families have index at most `δ` and `δ'`, then their
 union `Sum.elim y y'` has index at most `δ + δ'`. -/
@@ -215,8 +328,7 @@ lemma IndexLe.sumElim {y : S → V} {y' : S' → V} {δ δ' : ℝ} (hy : L.Index
   obtain ⟨e', he'_nonneg, he'_sum, h_carries'⟩ := hy'
   refine ⟨e + e', fun p ↦ add_nonneg (he_nonneg p) (he'_nonneg p), fun U hU ↦ ?_, fun ι ↦ ?_⟩
   · simpa [add_mul, sum_add_distrib] using add_le_add (he_sum U hU) (he'_sum U hU)
-  · obtain ⟨⟨u, hu⟩, ⟨u', hu'⟩⟩ := h_carries ι, h_carries' ι
-    exact ⟨fromBlocks u 0 0 u', hu.fromBlocks hu'⟩
+  · exact (h_carries ι).sumElim (h_carries' ι)
 
 /-- Let `t` be a finite set of indices, and suppose that for each `s ∈ t` every finite family in the
 set `A s ⊆ V` has index at most `δ`. Then a finite family `y` with all its members in the union of
@@ -225,6 +337,7 @@ lemma indexLe_card_mul {y : S → V} {δ : ℝ} {κ : Type} {A : κ → Set V} (
     (hA : ∀ s ∈ t, ∀ (n : ℕ) (z : Fin n → V), (∀ i : Fin n, z i ∈ A s) → L.IndexLe z δ)
     (hy : ∀ i : S, ∃ s ∈ t, y i ∈ A s) :
     L.IndexLe y (#t * δ) := by
+  -- Each subfamily can have its own prime bounds. Add those bounds when joining the subfamilies.
   induction t using Finset.cons_induction generalizing S with
   | empty =>
     have : IsEmpty S := ⟨fun i ↦ by simpa using hy i⟩
@@ -400,6 +513,56 @@ lemma eliminationMatrix_spec {n n' : ℕ} {y : Fin n → V} {z : Fin n' → V}
     simpa [← ValuationSubring.algebraMap_apply] using h_lift
   · simpa [one_apply] using hz i
 
+/-- The Gram determinant bound also applies to complex matrices carrying the family to integral
+vectors. Their bound `a` on the determinant valuation may be negative. -/
+lemma norm_pow_mul_det_gram_le_of_complex_matrix {n n' : ℕ} {y : Fin n → V}
+    {z : Fin n' → V} {ι : PrimePadicIso} {ξ : T} (hξ : L.IsAllowed ι.prime ξ) {a : ℝ}
+    {u u' : Matrix (Fin n) (Fin n) ℂ}
+    (hu_det_bound : ((ι.prime : ℕ) : ℝ) ^ (-a) ≤ ‖ι.iso u.det‖)
+    (hu'_det_bound : ((ι.prime : ℕ) : ℝ) ^ (-a) ≤ ‖ι.conj.iso u'.det‖)
+    (hu : ∀ i : Fin n, ∑ k : Fin n, u i k • L.lift ξ (y k) ∈ L.lattice ξ ι)
+    (hu' : ∀ i : Fin n, ∑ k : Fin n, u' i k • L.lift ξ (y k) ∈ L.lattice ξ ι.conj)
+    {γ : ℂ} (hz : ∀ i : Fin n', γ • L.lift ξ (z i) ∈ L.lattice ξ ι)
+    (hz' : ∀ i : Fin n', γ • L.lift ξ (z i) ∈ L.lattice ξ ι.conj) :
+    ‖ι.iso (((‖γ‖ : ℂ) ^ 2) ^ n' * (gram ℂ (L.lift ξ ∘ Sum.elim y z)).det)‖ ≤
+      exp (2 * (a * log ι.prime)) := by
+  let extend (w : Matrix (Fin n) (Fin n) ℂ) :=
+    fromBlocks w 0 0 (γ • (1 : Matrix (Fin n') (Fin n') ℂ))
+  have h_extend (μ : PrimePadicIso) (w : Matrix (Fin n) (Fin n) ℂ)
+      (hw : ∀ i : Fin n, ∑ k : Fin n, w i k • L.lift ξ (y k) ∈ L.lattice ξ μ)
+      (hzμ : ∀ i : Fin n', γ • L.lift ξ (z i) ∈ L.lattice ξ μ) :
+      (extend w).det = w.det * γ ^ n' ∧
+        ∀ i : Fin n ⊕ Fin n',
+          ∑ k : Fin n ⊕ Fin n', extend w i k • L.lift ξ (Sum.elim y z k) ∈
+            L.lattice ξ μ := by
+    refine ⟨by simp [extend], ?_⟩
+    rintro (i | i)
+    · simpa [extend] using hw i
+    · simpa [extend, one_apply] using hzμ i
+  let v := extend u
+  let v' := extend u'
+  obtain ⟨hv_det, hv_mem⟩ := h_extend ι u hu hz
+  obtain ⟨hv'_det, hv'_mem⟩ := h_extend ι.conj u' hu' hz'
+  set Gram : ℂ := (gram ℂ (L.lift ξ ∘ Sum.elim y z)).det
+  have h_int : ‖ι.conj.iso v'.det‖ * ‖ι.iso Gram‖ * ‖ι.iso v.det‖ ≤ 1 :=
+    norm_det_mul_det_gram_le_one hξ hv_mem hv'_mem
+  set β : ℝ := a * log ι.prime with hβ
+  have h_exp : exp (-β) = ((ι.prime : ℕ) : ℝ) ^ (-a) := by
+    rw [rpow_def_of_pos (mod_cast ι.prime.prop.pos), mul_neg, mul_comm, hβ]
+  have hu_det : exp (-β) ≤ ‖ι.iso u.det‖ := h_exp.trans_le hu_det_bound
+  have hu'_det : exp (-β) ≤ ‖ι.conj.iso u'.det‖ := h_exp.trans_le hu'_det_bound
+  calc ‖ι.iso (((‖γ‖ : ℂ) ^ 2) ^ n' * Gram)‖
+      = ‖ι.conj.iso γ‖ ^ n' * ‖ι.iso Gram‖ * ‖ι.iso γ‖ ^ n' := by
+        simp [← Complex.conj_mul', mul_pow, mul_right_comm]
+    _ = exp (2 * β) *
+          (exp (-β) * ‖ι.conj.iso γ‖ ^ n' * ‖ι.iso Gram‖ * (exp (-β) * ‖ι.iso γ‖ ^ n')) := by
+        rw [two_mul, Real.exp_add, Real.exp_neg]
+        field_simp
+    _ ≤ exp (2 * β) * (‖ι.conj.iso v'.det‖ * ‖ι.iso Gram‖ * ‖ι.iso v.det‖) := by
+        simp only [v, v', hv_det, hv'_det, map_mul, map_pow, norm_mul, norm_pow]
+        gcongr
+    _ ≤ exp (2 * β) := mul_le_of_le_one_right (exp_nonneg _) h_int
+
 /-- Let `L` be a twisted lattice with maps `Θ_ξ = L.lift ξ`. Let `p = ι.prime`, so that
 `‖ι x‖ = ‖ι.iso x‖` is the `p`-adic absolute value of `x` under `ι.iso : ℂ ≃ ℚ̄_p`, and let
 `ῑ z = ι z̄`. Let `ξ` be allowed at `p`, let `u` carry `y` into the vectors integral at `ι` and `u'`
@@ -505,6 +668,65 @@ theorem covolume_add_index_nonneg {n n' : ℕ} {y : Fin n → V} {z : Fin n' →
   have h_conj (σ : ℂ ≃+* ℂ) : ‖σ (Gram 1)‖ ≤ exp (c + n' * b_short) :=
     (hc.sumElim hz_short).norm_map_det_gram_le σ
   linarith [h_height.neg_le_of_norm_map_le h_ne h_conj]
+
+/-- A signed local index bound contributes twice its logarithmic sum to the covolume inequality.
+Only finite sets of primes containing `S` enter this sum. -/
+theorem covolume_add_index_nonneg_of_signedIndexAtLe {n n' : ℕ} {y : Fin n → V} {z : Fin n' → V}
+    (h_inj : ∀ ξ : T, Function.Injective (L.lift ξ))
+    (h_indep : LinearIndependent ℂ (Sum.elim y z)) (h_card : finrank ℂ V = n + n')
+    {θ : PrimePadicIso → T} (hθ : ∀ ι : PrimePadicIso, L.IsAllowed ι.prime (θ ι))
+    {c δ b_volume b_short b_denom : ℝ} (hc : L.CovolumeLe y c)
+    {e : ℕ → ℝ} (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime)
+    (he : ∀ ι : PrimePadicIso, L.SignedIndexAtLe ι y (e ι.prime))
+    (h_sum : ∀ U : Finset ℕ, (∀ p ∈ U, p.Prime) → S ⊆ U →
+      ∑ p ∈ U, e p * log p ≤ δ)
+    {γ : T → ℂ} (hγ_ne : ∀ ξ : T, γ ξ ≠ 0)
+    (hz_int : ∀ (i : Fin n') (ι : PrimePadicIso) (ξ : T), L.IsAllowed ι.prime ξ →
+      γ ξ • L.lift ξ (z i) ∈ L.lattice ξ ι)
+    (hz_short : ∀ (i : Fin n') (σ : ℂ ≃+* ℂ), L.normSqAt (z i) σ ≤ exp b_short)
+    (hγ : HeightLe b_denom fun ι : PrimePadicIso ↦ ((‖γ (θ ι)‖ : ℂ) ^ 2)⁻¹)
+    (hZ : HeightLe b_volume fun ι : PrimePadicIso ↦ L.volume 1 / L.volume (θ ι)) :
+    0 ≤ c + 2 * δ + n' * (b_short + b_denom) + b_volume := by
+  let Gram (ξ : T) : ℂ := (gram ℂ (L.lift ξ ∘ Sum.elim y z)).det
+  have h_gram (ξ : T) : Gram ξ = L.volume ξ * (gram ℂ (Sum.elim y z)).det :=
+    det_gram_comp (L.lift ξ) _ (by simpa using h_card)
+  have h_factor (ι : PrimePadicIso) : Gram 1 = ((‖γ (θ ι)‖ : ℂ) ^ 2) ^ n' * Gram (θ ι) *
+      ((‖γ (θ ι)‖ : ℂ) ^ 2)⁻¹ ^ n' * (L.volume 1 / L.volume (θ ι)) := by
+    have hγ_norm : (‖γ (θ ι)‖ : ℂ) ≠ 0 := by simpa using hγ_ne (θ ι)
+    have hZ_ne : L.volume (θ ι) ≠ 0 := volume_ne_zero (h_inj (θ ι))
+    simp [h_gram, field]
+  let X (ι : PrimePadicIso) := ((‖γ (θ ι)‖ : ℂ) ^ 2) ^ n' * Gram (θ ι)
+  let Y (ι : PrimePadicIso) := ((‖γ (θ ι)‖ : ℂ) ^ 2)⁻¹ ^ n' *
+    (L.volume 1 / L.volume (θ ι))
+  have h_local (ι : PrimePadicIso) : ‖ι.iso (X ι)‖ ≤ ((ι.prime : ℕ) : ℝ) ^ (2 * e ι.prime) := by
+    obtain ⟨u, hu_det, hu_mem⟩ := he ι
+    obtain ⟨u', hu'_det, hu'_mem⟩ := he ι.conj
+    have h_int (μ : PrimePadicIso) (w : Matrix (Fin n) (Fin n) ℂ)
+        (h_allowed : L.IsAllowed μ.prime (θ ι))
+        (hw : ∀ i : Fin n, ∑ k : Fin n, w i k • y k ∈ L.integralVectors μ) :
+        ∀ i : Fin n, ∑ k : Fin n, w i k • L.lift (θ ι) (y k) ∈ L.lattice (θ ι) μ :=
+      fun i ↦ by
+        have hξ : ∀ ξ : T, L.IsAllowed μ.prime ξ →
+            L.lift ξ (∑ k : Fin n, w i k • y k) ∈ L.lattice ξ μ :=
+          mem_integralVectors.1 (hw i)
+        simpa using hξ (θ ι) h_allowed
+    have h_bound := norm_pow_mul_det_gram_le_of_complex_matrix (hθ ι) hu_det hu'_det
+      (h_int ι u (hθ ι) hu_mem) (h_int ι.conj u' (hθ ι) hu'_mem)
+      (fun i ↦ hz_int i ι (θ ι) (hθ ι)) (fun i ↦ hz_int i ι.conj (θ ι) (hθ ι))
+    rw [rpow_def_of_pos (mod_cast ι.prime.prop.pos), mul_comm (log _), mul_assoc]
+    exact h_bound
+  have hY : HeightLe (n' * b_denom + b_volume) Y := (hγ.pow n').mul hZ
+  have h_ne : Gram 1 ≠ 0 :=
+    det_gram_ne_zero_iff_linearIndependent.2 (h_indep.map_injOn _ (h_inj 1).injOn)
+  have h_conj (σ : ℂ ≃+* ℂ) : ‖σ (Gram 1)‖ ≤ exp (c + n' * b_short) :=
+    (hc.sumElim hz_short).norm_map_det_gram_le σ
+  have h_total := hY.neg_le_of_norm_map_le_mul_of_local_norm_le (x := X)
+    (e := fun p ↦ 2 * e p) S hS h_ne
+    (fun ι ↦ by simpa only [X, Y, mul_assoc] using (h_factor ι).symm) h_local
+    (b := 2 * δ) (fun U hU hSU ↦ by
+      simpa [mul_assoc, ← mul_sum] using mul_le_mul_of_nonneg_left (h_sum U hU hSU) zero_le_two)
+    h_conj
+  linarith
 
 end Twist
 

@@ -83,7 +83,7 @@ run e4-parts $PY $T/decl_parts.py $ED $A4 e4-parts --title '④ 鋭さの部品'
 run e2-lib   $PY $T/lib_inputs.py $ED $A2 e2-lib-inputs --prefix Lib.SiegelWeil Lib.ClassField.HeckeL Lib.DiscreteSeries Lib.Adelic.AutomorphicForms Lib.Weil.CompactLift.RallisFormula --title '② が使う L 値・保型形式の Lib の定理'
 run nf-one   $PY $T/decl_graph.py $ED CMLattice.exponentAtRoot_spec normal-form-proof --title '一変数の正規形（命題 6）' --min-lines 15
 run nf-multi $PY $T/decl_graph.py $ED Parameters.hasNormalForm_atRoot nf-multi --title '一変数から多変数へ（定理 5）' --stop CMLattice.exponentAtRoot_spec --min-lines 15
-run count    $PY $T/decl_graph.py $ED Parameters.norm_jet_minorProd_le_of_hasNormalForm count-proof --title '勘定（正規形 ⇒ jet の付値）' --min-lines 15 --hide New.Reduction.Data --theorems-only
+run count    $PY $T/decl_graph.py $ED Parameters.norm_jet_minorProd_le_of_charges count-proof --title '勘定（正規形 ⇒ jet の付値）' --min-lines 15 --hide New.Reduction.Data --theorems-only
 run jetnf    $PY $T/decl_graph.py $ED Parameters.hasNormalForm_jetSeries_atRoot jetseries-nf --title '標準データのテータ級数は正規形を持つ' --stop Parameters.hasNormalForm_atRoot --min-lines 25 --hide New.Reduction.Data --hide New.Derivatives.Field --theorems-only
 run dict     $PY $T/decl_graph.py $ED Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul dictionary-proof --title '辞書（標準データのテータ級数 = θ の積 × 整な級数）' --min-lines 25 --hide New.Reduction.Data --hide New.Derivatives.Field --theorems-only
 

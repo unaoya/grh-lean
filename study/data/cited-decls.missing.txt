@@ -7,7 +7,9 @@ D.N	mainproof.tex
 D.piN	mainproof.tex
 Finset.exists_list_nodup_eq	mainproof.tex
 Gammaℝ	endgame-grh.tex
+HasSmallRatios.heightLe_inv_rpow_mul_prod_quotientRatio	mainproof.tex
 IsChainDatum.exists_isWeakChainDatum_compositeLift_eq	mainproof.tex
+IsNegligible	mainproof.tex
 IsPolar.exists_window_sub_mul_le	endgame-grh.tex
 LFunction_changeLevel	endgame-grh.tex
 LFunction_ne_zero_of_one_le_re	endgame-grh.tex
@@ -27,6 +29,7 @@ New.Parameters.exists_finHeisenbergOp_rho_eq_smul	names.json
 New.Parameters.exists_mul_vacElem_integral_bounded	names.json
 NumberField.rootDiscr	mainproof.tex
 P.K	endgame-grh.tex
+Parameters.jetCouplingScale	mainproof.tex
 Quot.sound	endgame-grh.tex
 Real.le_exp_log	mainproof.tex
 RiemannHypothesis	endgame-grh.tex
@@ -35,6 +38,7 @@ _spec	mainproof.tex
 c_P	data-roles.json
 completedRiemannZeta	endgame-grh.tex
 completedRiemannZeta_one_sub	endgame-grh.tex
+congruenceDirectionMatrices	mainproof.tex
 core_notes	twist-position.json
 divisibilityError	mainproof.tex
 divisibilityError_nonneg	mainproof.tex
@@ -48,6 +52,9 @@ exists_hasNormalForm_jetSeries	mainproof.tex
 exists_isThetaProduct_cmCurve_and_vacuumExpansion	mainproof.tex
 exists_prod_twistedTranslate_eq_thetaProd_mul	names.json
 gain_p	quantities.json
+jetConjugationToFinitePart	mainproof.tex
+jetCouplingScale	mainproof.tex
+jetSizeBound_eq	mainproof.tex
 le_exp_log	mainproof.tex
 leftInverse	mainproof.tex
 left_ne_zero_of_mul	endgame-grh.tex
@@ -55,7 +62,11 @@ localRamifiedSourceModule_spec	mainproof.tex
 longRow	mainproof.tex
 lowBoxes	mainproof.tex
 lowColumns	mainproof.tex
+norm_jet_minorProd_jetSeries_le	mainproof.tex
+norm_jet_minorProd_le_of_hasNormalForm	mainproof.tex、names.json
+norm_jet_minorProd_le_of_isChargeExponent	mainproof.tex
 normalizedPoincare_mem_integralVectors	mainproof.tex
+omega_mem_raises_of_jet_minorProd_le	mainproof.tex
 propext	endgame-grh.tex
 rd_E	data-roles.json
 rename	mainproof.tex

@@ -784,6 +784,26 @@ structure IsSquare (gap : ℕ) (μ : InfinitePlace E → ℤ) (𝔪 : I → Modu
 
 end Edges
 
+/-- The lift followed by the transposed lift with point data from the two column blocks of `x`. -/
+def columnBlockPairLiftComp (V : Space E n' s') (U₁ : Space E n₁ s₁) (U₂ : Space E n₂ s₂)
+    {e : GInf E s' → ℂ} {e₁ : GInf E s₁ → ℂ} {e₂ : GInf E s₂ → ℂ}
+    (a₁ a₂ b₁ b₂ : AutChar E)
+    (P₁ : MvPolynomial (InfinitePlace E × n' × n₁) ℂ)
+    (P₂ : MvPolynomial (InfinitePlace E × n' × n₂) ℂ)
+    {𝔪 : Modulus E} (x : Matrix n' (n₁ ⊕ n₂) 𝔪.ResidueRing) : U₁.Form e₁ →ₗ[ℂ] U₂.Form e₂ :=
+  pairTransposedLift U₂ V a₂ b₂ P₂ (Pi.single x.toCols₂ 1) e e₂ ∘ₗ
+    pairLift U₁ V a₁ b₁ P₁ (Pi.single x.toCols₁ 1) e₁ e
+
+/-- The transposed lift followed by the lift with point data from the two row blocks of `y`. -/
+def rowBlockPairLiftComp (V' : Space E n s) (U₁ : Space E n₁ s₁) (U₂ : Space E n₂ s₂)
+    {e' : GInf E s → ℂ} {e₁ : GInf E s₁ → ℂ} {e₂ : GInf E s₂ → ℂ}
+    (a₁' a₂' b₁' b₂' : AutChar E)
+    (P₁' : MvPolynomial (InfinitePlace E × n₁ × n) ℂ)
+    (P₂' : MvPolynomial (InfinitePlace E × n₂ × n) ℂ)
+    {𝔪 : Modulus E} (y : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing) : U₁.Form e₁ →ₗ[ℂ] U₂.Form e₂ :=
+  pairLift V' U₂ b₂' a₂' P₂' (Pi.single y.toRows₂ 1) e' e₂ ∘ₗ
+    pairTransposedLift V' U₁ b₁' a₁' P₁' (Pi.single y.toRows₁ 1) e₁ e'
+
 /-- On matched functions, a transposed lift followed by a lift is a multiple, possibly zero, of a
 lift followed by a transposed lift.
 
@@ -818,12 +838,12 @@ theorem exists_sum_pairLift_comp_pairTransposedLift_eq_smul
     {μ : InfinitePlace E → ℤ} {𝔪 : I → Modulus E} {ν : I → AutChar E}
     {χ : ∀ i : I, MulChar (𝔪 i).ResidueRing ℂ}
     (h_square : IsSquare e e' e₁ e₂ a₁ a₂ b₁ b₂ a₁' a₂' b₁' b₂' P₁ P₂ P₁' P₂' gap μ 𝔪 ν χ) :
-    let Θ (i : I) (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing) : U₁.Form e₁ →ₗ[ℂ] U₂.Form e₂ :=
-      pairTransposedLift U₂ V (a₂ i) (b₂ i) P₂ (Pi.single x.toCols₂ 1) e e₂ ∘ₗ
-        pairLift U₁ V (a₁ i) (b₁ i) P₁ (Pi.single x.toCols₁ 1) e₁ e
-    let Θ' (i : I) (y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing) : U₁.Form e₁ →ₗ[ℂ] U₂.Form e₂ :=
-      pairLift V' U₂ (b₂' i) (a₂' i) P₂' (Pi.single y.toRows₂ 1) e' e₂ ∘ₗ
-        pairTransposedLift V' U₁ (b₁' i) (a₁' i) P₁' (Pi.single y.toRows₁ 1) e₁ e'
+    let Θ (i : I) :=
+      columnBlockPairLiftComp V U₁ U₂ (e := e) (e₁ := e₁) (e₂ := e₂)
+        (a₁ i) (a₂ i) (b₁ i) (b₂ i) P₁ P₂ (𝔪 := 𝔪 i)
+    let Θ' (i : I) :=
+      rowBlockPairLiftComp V' U₁ U₂ (e' := e') (e₁ := e₁) (e₂ := e₂)
+        (a₁' i) (a₂' i) (b₁' i) (b₂' i) P₁' P₂' (𝔪 := 𝔪 i)
     ∃ K > (0 : ℝ),
       ∃ (w : PairFock E (s₁ ⊕ᵥ s₂) s') (κ : ℂ), IsSchwartzVector w ∧
       (∀ (i : I) (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing), HasLeftInv xᵀ →
@@ -976,12 +996,12 @@ theorem equivariant_and_exists_sum_eq_of_areMatched {E n n' n₁ n₂ : Type} [F
     {μ : InfinitePlace E → ℤ} {𝔪 : I → Modulus E} {ν : I → AutChar E}
     {χ : ∀ i : I, MulChar (𝔪 i).ResidueRing ℂ}
     (h_square : IsSquare e e' e₁ e₂ a₁ a₂ b₁ b₂ a₁' a₂' b₁' b₂' P₁ P₂ P₁' P₂' gap μ 𝔪 ν χ) :
-    let Θ (i : I) (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing) : U₁.Form e₁ →ₗ[ℂ] U₂.Form e₂ :=
-      pairTransposedLift U₂ V (a₂ i) (b₂ i) P₂ (Pi.single x.toCols₂ 1) e e₂ ∘ₗ
-        pairLift U₁ V (a₁ i) (b₁ i) P₁ (Pi.single x.toCols₁ 1) e₁ e
-    let Θ' (i : I) (y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing) : U₁.Form e₁ →ₗ[ℂ] U₂.Form e₂ :=
-      pairLift V' U₂ (b₂' i) (a₂' i) P₂' (Pi.single y.toRows₂ 1) e' e₂ ∘ₗ
-        pairTransposedLift V' U₁ (b₁' i) (a₁' i) P₁' (Pi.single y.toRows₁ 1) e₁ e'
+    let Θ (i : I) :=
+      columnBlockPairLiftComp V U₁ U₂ (e := e) (e₁ := e₁) (e₂ := e₂)
+        (a₁ i) (a₂ i) (b₁ i) (b₂ i) P₁ P₂ (𝔪 := 𝔪 i)
+    let Θ' (i : I) :=
+      rowBlockPairLiftComp V' U₁ U₂ (e' := e') (e₁ := e₁) (e₂ := e₂)
+        (a₁' i) (a₂' i) (b₁' i) (b₂' i) P₁' P₂' (𝔪 := 𝔪 i)
     -- (a)
     (∀ (i : I) (g : GL n' (𝔪 i).ResidueRing) (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing),
       Θ i (g.val * x) = χ i g.val.det • Θ i x) ∧
@@ -1117,11 +1137,13 @@ lemma one_square_identity_of_isEdgeFamily (V' : Space E n s) (V : Space E n' s')
     rw [h_map, LinearMap.smul_apply, map_smul, smul_eq_mul]
   · have h_map : Θ' i (y * g.val) = χ i g.val.det • Θ' i y := h_right i g y
     rw [h_map, LinearMap.smul_apply, map_smul, smul_eq_mul]
-  · have h_map : ∑ y, Ψ' y • Θ' i y = (κ / c) • ∑ x, Ψ x • Θ i x := by
+  · have h_sum : κ • (∑ x, Ψ x • Θ i x) = c • (∑ y, Ψ' y • Θ' i y) :=
+      h_sum_eq Ψ Ψ' hΨ
+    have h_map : ∑ y, Ψ' y • Θ' i y = (κ / c) • ∑ x, Ψ x • Θ i x := by
       calc
         _ = c⁻¹ • (c • ∑ y, Ψ' y • Θ' i y) := by
           rw [smul_smul, inv_mul_cancel₀ hc, one_smul]
-        _ = _ := by rw [← h_sum_eq Ψ Ψ' hΨ, smul_smul, div_eq_inv_mul]
+        _ = _ := by rw [← h_sum, smul_smul, div_eq_inv_mul]
     simpa using congrArg (fun L ↦ l (L f)) h_map
 
 end New.Exchange

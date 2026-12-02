@@ -49,29 +49,29 @@ A と B を両方外すと：New 10、Lib 313 減る（主な Lib：Lib.Weil.Mix
 
 ## 辞書を使う宣言
 
-直接使う宣言（2）：`New.Parameters.hasNormalForm_jetSeries_atRoot`（New.JetEstimates.Vacuum.Divisibility）、`New.Parameters.norm_jet_jetSeries_le_one`（New.JetEstimates.Vacuum.Divisibility）
+直接使う宣言（2）：`New.Parameters.hasNormalForm_jetSeries_atRoot`（New.ThetaFunction.Vacuum.StandardDataNormalForm）、`New.Parameters.norm_jet_jetSeries_le_one`（New.JetEstimates.Vacuum.Divisibility）
 
-辞書に依存する宣言の数（逆向きの閉包）：85（New 85）。
+辞書に依存する宣言の数（逆向きの閉包）：92（New 92）。
 
 | モジュール | 依存する宣言 |
 |---|---:|
 | New.LowerBound.ComparisonOperator.GluingMaps | 11 |
+| New.UpperBound.TheoremAIndex | 9 |
 | New.LowerBound.ComparisonHeights.LiftVolumeHeight | 8 |
 | New.JetEstimates.AlgebraicPartIntegrality | 6 |
 | New.LowerBound.HeckeValues.HeckeRatioHeightBounds | 6 |
-| New.JetEstimates.Vacuum.Divisibility | 5 |
 | Main | 5 |
 | New.LowerBound.AuxiliaryForms.SpanningForms | 4 |
 | New.GoodTwists.Selmer.ClassSums | 4 |
+| New.LowerBound.Twist.LongForms | 4 |
 | New.OneSidedBound | 4 |
 | New.GoodTwists.FitTwistsExist | 3 |
 | New.UpperBound.Divisibility.RestrictedChainValuation | 3 |
-| New.LowerBound.Twist.LongForms | 3 |
+| New.JetEstimates.Vacuum.Divisibility | 3 |
 | New.JetEstimates.Kernels.ThetaLiftGauge | 3 |
 | New.GoodTwists.Selmer.LValueSystems | 2 |
-| New.UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes | 2 |
 
 直接の利用者を使う宣言：
 
-- `New.Parameters.hasNormalForm_jetSeries_atRoot` ← `New.Parameters.norm_jet_minorProd_jetSeries_le`、`New.Parameters.norm_schurJet_jetSeries_le_of_charges`
+- `New.Parameters.hasNormalForm_jetSeries_atRoot` ← `New.Parameters.norm_schurJet_jetSeries_le_of_charges`
 - `New.Parameters.norm_jet_jetSeries_le_one` ← `New.Parameters.norm_jet_jetSeries_le_pow`、`New.Rows.norm_modKernelScale_mul_modKernelStdSpace_le_one`

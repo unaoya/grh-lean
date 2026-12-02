@@ -1,6 +1,6 @@
 module
 
-public import New.JetEstimates.Sharpness.LeastValuation
+public import New.ThetaFunction.FormalGroup.LeastValuation
 
 /-!
 # Least valuations along couplings

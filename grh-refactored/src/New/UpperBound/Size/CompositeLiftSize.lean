@@ -12,7 +12,6 @@ public import New.AutomorphicForm.ClassCounts.ClassNumberBounds
 public import New.NumberTheory.Size.PrimeLossBounds
 public import New.AutomorphicForm.ClassCounts.ClassCount
 public import New.NumberTheory.Size.PrimeSumRemainder
-public import New.JetEstimates.Kernels.GaloisJetBounds
 public import New.AutomorphicForm.ExponentialSupremum
 
 /-!
@@ -134,7 +133,7 @@ lemma weylNormSq_restrictedChain_le {P : Parameters} {D : Data P} {Ψ : D.Transl
       refine exp_le_exp.2 ?_
       simp only [hx]
       push_cast
-      linarith [D.sum_rowSizeSum_le, D.chainSize_sub_le]
+      linarith [D.sum_rowSizeSum_le, D.rowSizeSlack_le_errorUnit_div_two, D.chainSize_sub_le]
 
 /-- The supremum bound after combining the restricted chains for a weak chain datum. -/
 lemma iSup_weylNormSq_restrictedChain_le {P : Parameters} {D : Data P} {Ψ : D.Translations →₀ ℂ}

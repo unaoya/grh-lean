@@ -483,7 +483,6 @@ lemma card_prod_mul_card_tightFrameIndex_mul_sq_le (j : D.LiftIndex) :
   set A : ℝ := D.f * D.m * D.b * D.logB ^ 2 with hA
   set N : ℝ := Nat.cast (Fintype.card (ChoiceIndex j × D.SecondFactorClasses))
   have h_aut : (1 : ℝ) ≤ D.chosenGroupOrder := mod_cast NeZero.one_le
-  have h_hook : (0 : ℝ) < hookNumberMinus j := Int.cast_pos.2 hookNumber_pos
   have h_classes : (N * D.chosenGroupOrder) ^ 2 ≤ exp A := by
     have hM : (1 : ℝ) ≤ D.M := mod_cast NeZero.one_le
     have hb : 1 ≤ exp D.b := one_le_exp (exp_pos _).le
@@ -499,18 +498,18 @@ lemma card_prod_mul_card_tightFrameIndex_mul_sq_le (j : D.LiftIndex) :
     refine le_of_sq_le_sq ?_ (exp_pos _).le
     rwa [← exp_nat_mul, Nat.cast_two, mul_div_cancel₀ _ two_ne_zero]
   have h_card : N ≤ exp (A / 2) := (le_mul_of_one_le_right (Nat.cast_nonneg _) h_aut).trans h_root
-  have h_pow_x_le : 6 * D.x ^ 999 ≤ A / 2 := by simpa [hA] using D.le_of_hasLogBound
   calc
     _ = N * (N * D.chosenGroupOrder) ^ 2 * (Nat.card (ColumnFilling (fun _ ↦ D.SecondFactorIndex)
         (untwistedDescentPair j).colsMinus) * hookNumberMinus j ^ 2) ^ 2 := by
       rw [Fintype.card_prod _ (ColumnFilling _ _), Nat.card_eq_fintype_card, Nat.cast_mul]
       ring
-    _ ≤ exp (A / 2) * exp A * (exp (D.x ^ 999) * exp (D.x ^ 999) ^ 2) ^ 2 := by
-      grw [h_classes, h_card, card_columnFilling_colsMinus_le, hookNumberMinus_le]
-    _ = exp (A / 2 + A + 6 * D.x ^ 999) := by
+    _ ≤ exp (A / 2) * exp A * exp (A / 4) ^ 2 := by
+      have h_fill := card_columnFilling_mul_hookNumberMinus_sq_le j
+      rw [← hA] at h_fill
+      grw [h_classes, h_card, h_fill]
+    _ = exp (2 * A) := by
       simp only [← exp_nat_mul, ← exp_add]
       ring_nf
-    _ ≤ exp (2 * A) := exp_le_exp.2 (by linarith)
 
 /-- Let `φ` be a form on `V_j`, the target of the `j`-th lift at the trivial twist `1`, and
 `φ.normSqAt σ` the weighted sum over classes of the squared norms of its values after applying an

@@ -6,17 +6,17 @@
 
 枝の頂点から支配木を下る。支配する宣言が 5 以上の子が一つだけで、ほかの子が小さい（合わせて 3 以下）間は、一本道として「→」でつなぐ。枝分かれの点で一段下げる。［］は支配する New の宣言の数、｛｝はその一本道の宣言のファイル。
 
-### C：`New.Data.integral_forms_long`（4408）
+### New.Data.integral_forms_long_of_signedIndexAtLe：`New.Data.integral_forms_long_of_signedIndexAtLe`（4393）
 
-- `New.Data.integral_forms_long` ［4408］ ｛LowerBound.Twist.LongForms｝
-  - `New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div` ［3095］ ｛LowerBound.Twist.LongForms｝
-    - `New.exists_isRegularFamily` ［1883］ ｛GoodTwists.FitTwistsExist｝
-      - `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` ［1867］ ｛GoodTwists.FitTwistsExist｝
-        - `New.Selmer.denominatorLe_clearingBound` → `New.Selmer.exists_operator_det_clearingBound` ［1103］ ｛GoodTwists.FirstOrder.DenominatorBound ×2｝
-          - `New.Selmer.exists_operator_ellVal_le_liftValuationBound` ［1093］ ｛GoodTwists.FirstOrder.DenominatorBound｝
-            - `New.Selmer.exists_linearMap_eq_smul_mem_integralForm` ［1085］ ｛GoodTwists.FirstOrder.DenominatorBound｝
-              - `New.Selmer.exists_ellVal_le_and_diagOp_mem_ellIntegralForm` ［1028］ ｛GoodTwists.FirstOrder.DenominatorBound｝
-                - `New.Selmer.exists_isCommonRibetElement_ellVal_le` → `New.Selmer.ribet_columns` ［747］ ｛GoodTwists.FirstOrder.DenominatorBound、GoodTwists.FirstOrder.RibetElement｝
+- `New.Data.integral_forms_long_of_signedIndexAtLe` ［4393］ ｛LowerBound.Twist.LongForms｝
+  - `New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div` ［3086］ ｛LowerBound.Twist.LongForms｝
+    - `New.exists_isRegularFamily` ［1876］ ｛GoodTwists.FitTwistsExist｝
+      - `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` ［1863］ ｛GoodTwists.FitTwistsExist｝
+        - `New.Selmer.denominatorLe_clearingBound` → `New.Selmer.exists_operator_det_clearingBound` ［1100］ ｛GoodTwists.FirstOrder.DenominatorBound ×2｝
+          - `New.Selmer.exists_operator_ellVal_le_liftValuationBound` ［1091］ ｛GoodTwists.FirstOrder.DenominatorBound｝
+            - `New.Selmer.exists_linearMap_eq_smul_mem_integralForm` ［1083］ ｛GoodTwists.FirstOrder.DenominatorBound｝
+              - `New.Selmer.exists_ellVal_le_and_diagOp_mem_ellIntegralForm` ［1026］ ｛GoodTwists.FirstOrder.DenominatorBound｝
+                - `New.Selmer.exists_isCommonRibetElement_ellVal_le` → `New.Selmer.ribet_columns` ［745］ ｛GoodTwists.FirstOrder.DenominatorBound、GoodTwists.FirstOrder.RibetElement｝
                   - `New.Selmer.eventually_exists_inClass_sum_dualDefect_le` ［532］ ｛GoodTwists.FirstOrder.TraceRelations｝
                     - `New.Selmer.summand_defect_le_at_place` → `New.Selmer.normLength_dualDefect_le_of_isSummandClass` ［524］ ｛GoodTwists.LocalLoss.CrystallineDefect ×2｝
                       - `New.Selmer.normLength_dualDefect_le_of_crystallineSizes` ［170］ ｛GoodTwists.LocalLoss.CrystallineCocycles｝
@@ -107,7 +107,7 @@
                     - （小さい子 5、計 6 宣言）
                   - `New.Selmer.eventually_exists_twistedLattice_and_block_lattices` ［7］ ｛GoodTwists.FirstOrder.RibetElement｝
                     - （小さい子 3、計 6 宣言）
-                  - （小さい子 48、計 55 宣言）
+                  - （小さい子 47、計 53 宣言）
                 - `New.Selmer.exists_taylorWilesPlaces_hasRootChain` ［129］ ｛GoodTwists.FirstOrder.DenominatorBound｝
                   - `New.Selmer.exists_isPrimeTriangle` ［113］ ｛GoodTwists.FirstOrder.TrianglePrimes｝
                     - `New.Selmer.TriangleEntry.exists_forall_mayFollow` ［28］ ｛GoodTwists.FirstOrder.TrianglePrimes｝
@@ -153,8 +153,8 @@
                 - （小さい子 2、計 5 宣言）
               - （小さい子 21、計 25 宣言）
             - （小さい子 5、計 7 宣言）
-          - （小さい子 6、計 8 宣言）
-        - `New.Selmer.exists_mFoldTwist_selmerLengthLe_inv_ratio_le` → `New.Selmer.exists_mFoldTwist_hasDivisibleSelmerLengthLe` ［545］ ｛GoodTwists.FitTwistsExist、GoodTwists.Selmer.TwistingTheorem｝
+          - （小さい子 6、計 7 宣言）
+        - `New.Selmer.exists_mFoldTwist_selmerLengthLe_inv_ratio_le` → `New.Selmer.exists_mFoldTwist_hasDivisibleSelmerLengthLe` ［546］ ｛GoodTwists.FitTwistsExist、GoodTwists.Selmer.TwistingTheorem｝
           - `New.Selmer.exists_anticyclotomic_twist` ［385］ ｛GoodTwists.Selmer.GeneralTheorem｝
             - `New.Selmer.exists_twistPolynomials` ［293］ ｛GoodTwists.Selmer.Line｝
               - `New.Selmer.exists_isTiedPrimes_length_le_with_bound` ［140］ ｛GoodTwists.Selmer.Descent｝
@@ -219,7 +219,7 @@
             - `New.Selmer.TwistPolynomials.isSmallTwist_twist` ［16］ ｛GoodTwists.Selmer.GeneralTheorem｝
               - （小さい子 8、計 15 宣言）
             - （小さい子 27、計 30 宣言）
-          - `New.Selmer.exists_stickelbergerSystem_ellVal_ratio_le` → `New.Selmer.exists_stickelbergerSystem_β_le_and_norm_eq` ［58］ ｛GoodTwists.Selmer.LValueSystems ×2｝
+          - `New.Selmer.exists_stickelbergerSystem_ellVal_ratio_le` → `New.Selmer.exists_stickelbergerSystem_β_le_and_norm_eq` ［59］ ｛GoodTwists.Selmer.LValueSystems ×2｝
             - `New.Data.CriticalPair.criticalTwistMeasure_spec` ［27］ ｛GoodTwists.Selmer.ClassSums｝
               - `New.Data.CriticalPair.isTwistMeasure_detPeriodMeasure` ［14］ ｛GoodTwists.Selmer.ClassSums｝
                 - `New.Data.CriticalPair.detPeriod_mul_upsilonU1_insert` → `New.Rows.detPeriod_insert` ［7］ ｛GoodTwists.Selmer.ClassSums、Exchange.PeriodAtOne｝
@@ -232,7 +232,7 @@
               - （小さい子 2、計 5 宣言）
             - `New.Selmer.exists_groupRingEval_eq_of_isIntegralMeasure` ［5］ ｛GoodTwists.Selmer.LValueSystems｝
               - （小さい子 4、計 4 宣言）
-            - （小さい子 15、計 16 宣言）
+            - （小さい子 16、計 17 宣言）
           - `New.Selmer.exists_selmerData_isTorsionLevel` → `New.Selmer.IsMainSummandLike.eventually_exists_selmerDatum` ［26］ ｛GoodTwists.Selmer.TwistingTheorem、GoodTwists.Selmer.MainSummands｝
             - `New.Selmer.IsMainSummandLike.normLength_congruenceTerm_le` → `New.Selmer.congruenceTerm_le` ［7］ ｛GoodTwists.Selmer.MainSummands、GoodTwists.Selmer.SelmerData｝
               - （小さい子 4、計 4 宣言）
@@ -252,45 +252,45 @@
           - （小さい子 3、計 4 宣言）
         - `New.Selmer.levelInertiaGenerator_spec` ［5］ ｛GoodTwists.GaloisRepresentations.RowsAndColumnsFromLabels｝
           - （小さい子 2、計 4 宣言）
-        - （小さい子 137、計 161 宣言）
-      - `New.Selmer.sum_clearingBound_add_padicValNat_le` ［9］ ｛GoodTwists.FitTwistsExist｝
-        - （小さい子 3、計 8 宣言）
-      - （小さい子 5、計 6 宣言）
-    - `New.Data.heightLe_liftDeterminant_ratio` ［945］ ｛LowerBound.ComparisonHeights.LiftVolumeHeight｝
-      - `New.Data.heightLe_inv_heckeValueProd_div` ［346］ ｛LowerBound.HeckeValues.HeckeRatioHeightBounds｝
-        - `New.Data.heightLe_inv_ratio` ［334］ ｛LowerBound.HeckeValues.HeckeRatioHeightBounds｝
+        - （小さい子 135、計 159 宣言）
+      - `New.Selmer.sum_clearingBound_add_padicValNat_le` ［8］ ｛GoodTwists.FitTwistsExist｝
+        - （小さい子 3、計 7 宣言）
+      - （小さい子 4、計 4 宣言）
+    - `New.Data.heightLe_liftDeterminant_ratio` ［944］ ｛LowerBound.ComparisonHeights.LiftVolumeHeight｝
+      - `New.Data.heightLe_inv_heckeValueProd_div` ［345］ ｛LowerBound.HeckeValues.HeckeRatioHeightBounds｝
+        - `New.Data.heightLe_inv_ratio` ［333］ ｛LowerBound.HeckeValues.HeckeRatioHeightBounds｝
           - `New.Data.exists_isTestForm_le_norm_inner_normalizedPairLift` ［297］ ｛LowerBound.HeckeValues.HeckeRatioHeightBounds｝
             - `New.Data.sharpnessVacuumScale_spec` ［242］ ｛JetEstimates.Sharpness.BoundAttained｝
               - `New.Data.leastValLE_twelve` ［184］ ｛JetEstimates.Sharpness.Cases｝
-                - `New.CMLattice.leastValLE_six_of_isCouplingFamily` ［51］ ｛JetEstimates.Sharpness.Couplings｝
-                  - `New.CMLattice.leastValLE_partnerDegree_of_isCouplingFamily` ［46］ ｛JetEstimates.Sharpness.Couplings｝
-                    - `New.IsCouplingFamily.norm_coeff_pairExponent` ［29］ ｛JetEstimates.Sharpness.Couplings｝
-                      - `New.IsCouplingFamily.norm_coeff_powerDegree` → `New.IsCouplingFamily.isLowestTerm_pderiv_couplingSum` ［15］ ｛JetEstimates.Sharpness.Couplings ×2｝
+                - `New.CMLattice.leastValLE_six_of_isCouplingFamily` ［51］ ｛ThetaFunction.FormalGroup.Couplings｝
+                  - `New.CMLattice.leastValLE_partnerDegree_of_isCouplingFamily` ［46］ ｛ThetaFunction.FormalGroup.Couplings｝
+                    - `New.IsCouplingFamily.norm_coeff_pairExponent` ［29］ ｛ThetaFunction.FormalGroup.Couplings｝
+                      - `New.IsCouplingFamily.norm_coeff_powerDegree` → `New.IsCouplingFamily.isLowestTerm_pderiv_couplingSum` ［15］ ｛ThetaFunction.FormalGroup.Couplings ×2｝
                         - `New.residue_coeff_pderiv_couplingSum_eq` ［6］ ｛ThetaFunction.FormalGroup.NormalForm｝
                           - （小さい子 2、計 5 宣言）
                         - （小さい子 5、計 6 宣言）
-                      - `New.copyDeriv_spec` ［7］ ｛JetEstimates.Sharpness.Couplings｝
+                      - `New.copyDeriv_spec` ［7］ ｛ThetaFunction.FormalGroup.Couplings｝
                         - （小さい子 4、計 6 宣言）
                       - （小さい子 6、計 6 宣言）
                     - （小さい子 12、計 16 宣言）
                   - （小さい子 4、計 4 宣言）
                 - `New.Data.leastValLE_twelve_localPrimeSumTotal_of_le` ［42］ ｛JetEstimates.Sharpness.Cases｝
                   - `New.Data.gammaPrime_mul_degree_sub_le_localPrimeSumTotal_add` ［16］ ｛JetEstimates.Sharpness.Cases｝
-                    - `New.Data.partnerMinSum_le` ［7］ ｛JetEstimates.Sharpness.NearPairs｝
+                    - `New.Data.partnerMinSum_le` ［7］ ｛NumberTheory.Size.NearPairs｝
                       - （小さい子 5、計 6 宣言）
                     - （小さい子 6、計 8 宣言）
                   - `New.Data.powerDegree_add_partnerDegree_le_of_isNearPair` ［5］ ｛JetEstimates.Sharpness.Cases｝
                     - （小さい子 3、計 4 宣言）
                   - （小さい子 14、計 20 宣言）
-                - `New.CMLattice.leastValLE_of_unit_coefficients` ［26］ ｛JetEstimates.Sharpness.LeastValuation｝
-                  - `New.CMLattice.katz_divisibility_bound` ［19］ ｛JetEstimates.Sharpness.OneCurve｝
-                    - `New.CMLattice.maxDerivNorm_add_le` ［5］ ｛JetEstimates.Sharpness.OneCurve｝
+                - `New.CMLattice.leastValLE_of_unit_coefficients` ［26］ ｛ThetaFunction.FormalGroup.LeastValuation｝
+                  - `New.CMLattice.katz_divisibility_bound` ［19］ ｛ThetaFunction.FormalGroup.OneCurve｝
+                    - `New.CMLattice.maxDerivNorm_add_le` ［5］ ｛ThetaFunction.FormalGroup.OneCurve｝
                       - （小さい子 2、計 4 宣言）
                     - （小さい子 9、計 13 宣言）
                   - （小さい子 6、計 6 宣言）
                 - `New.Data.leastValLE_twelve_of_lt` ［11］ ｛JetEstimates.Sharpness.Cases｝
                   - （小さい子 5、計 10 宣言）
-                - `New.CMLattice.leastValLE_of_copySubst` ［5］ ｛JetEstimates.Sharpness.LeastValuation｝
+                - `New.CMLattice.leastValLE_of_copySubst` ［5］ ｛ThetaFunction.FormalGroup.LeastValuation｝
                   - （小さい子 1、計 4 宣言）
                 - （小さい子 44、計 48 宣言）
               - `New.Data.exists_le_norm_coeff_indicatorDatum` ［17］ ｛JetEstimates.Sharpness.BoundAttained｝
@@ -309,15 +309,15 @@
                 - （小さい子 3、計 6 宣言）
               - （小さい子 5、計 7 宣言）
             - （小さい子 26、計 32 宣言）
-          - `New.Data.heightLe_norm_normalizedPairLift_sq` ［23］ ｛LowerBound.HeckeValues.LiftHeights｝
-            - `New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize` ［18］ ｛JetEstimates.HeckeValues.AlgebraicPartJetBounds｝
-              - `New.Data.CriticalPair.exists_norm_map_inner_jetScaledPairLift_eq_mul` → `New.Data.CriticalPair.exists_map_inner_jetScaledPairLift_eq_mul` → `New.LValueData.map_pairLift` ［12］ ｛JetEstimates.HeckeValues.AlgebraicPartJetBounds ×2、JetEstimates.HeckeValues.PairLiftGaloisEquivariance｝
-                - （小さい子 5、計 6 宣言）
+          - `New.Data.heightLe_norm_normalizedPairLift_sq` ［22］ ｛LowerBound.HeckeValues.LiftHeights｝
+            - `New.Data.CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize` ［17］ ｛ThetaLift.HeckeValues.PairLiftConjugateNorm｝
+              - `New.Data.CriticalPair.exists_norm_map_inner_jetScaledPairLift_eq_mul` → `New.Data.CriticalPair.exists_map_inner_jetScaledPairLift_eq_mul` → `New.LValueData.map_pairLift` ［11］ ｛ThetaLift.HeckeValues.PairLiftConjugateNorm ×2、ThetaLift.HeckeValues.PairLiftGaloisEquivariance｝
+                - （小さい子 4、計 5 宣言）
               - （小さい子 5、計 5 宣言）
             - （小さい子 3、計 4 宣言）
           - （小さい子 12、計 13 宣言）
         - （小さい子 8、計 11 宣言）
-      - `New.Data.isComparisonOperator_comparisonOp` ［296］ ｛LowerBound.ComparisonHeights.LiftVolumeHeight｝
+      - `New.Data.isComparisonOperator_comparisonOp` ［295］ ｛LowerBound.ComparisonHeights.LiftVolumeHeight｝
         - `New.Rows.periodLift_injective` → `New.Data.eq_zero_of_integral_choiceFn_thetaKernelPairing` ［89］ ｛LowerBound.ComparisonOperator.GluingMaps、LowerBound.ComparisonOperator.ProductsSpan｝
           - `New.Data.exists_choiceFn_approx` ［39］ ｛LowerBound.ComparisonOperator.ProductsSpan｝
             - `New.Data.averagedKernelDatum_error_le` → `New.Rows.averagedKernelDatum_spec` ［14］ ｛LowerBound.ComparisonOperator.ProductsSpan、LowerBound.ComparisonOperator.ThetaKernelEstimates｝
@@ -343,10 +343,10 @@
             - （小さい子 5、計 8 宣言）
           - `New.HasWeightNormSqLeIf.prod` ［6］ ｛LowerBound.ComparisonOperator.LineCoordinates｝
             - （小さい子 5、計 5 宣言）
-        - `New.Data.normSqAt_comparisonOp_le` ［16］ ｛LowerBound.ComparisonHeights.LiftVolumeHeight｝
+        - `New.Data.normSqAt_comparisonOp_le` ［15］ ｛LowerBound.ComparisonHeights.LiftVolumeHeight｝
           - `New.Rows.normSqAt_glue_le` ［6］ ｛LowerBound.ComparisonOperator.GluingMaps｝
             - （小さい子 3、計 5 宣言）
-          - （小さい子 5、計 9 宣言）
+          - （小さい子 5、計 8 宣言）
         - `New.Data.thirdExchangeLeftSide_eq_kernelClassSum` → `New.Data.stdClassSum_thirdExchangeKernel_eq_productDatum` → `New.Rows.stdClassSum_rowStabilizer_eq` ［12］ ｛LowerBound.ComparisonOperator.CarrierFormExchanges ×2、LowerBound.ComparisonOperator.CarrierClassSumIntegral｝
           - （小さい子 3、計 6 宣言）
         - `New.Data.exists_mul_thirdExchangeLeftSide_eq_choiceFn` ［8］ ｛LowerBound.ComparisonOperator.CarrierFormExchanges｝
@@ -386,7 +386,7 @@
         - （小さい子 5、計 7 宣言）
       - `New.Rows.splittingV` ［6］ ｛LowerBound.ComparisonOperator.GluingMaps｝
         - （小さい子 5、計 5 宣言）
-      - （小さい子 116、計 127 宣言）
+      - （小さい子 117、計 128 宣言）
     - `New.Exchange.exists_classSum_eq_thetaIntegral_up_to_scale` → `New.Exchange.exists_twistedClassSum_comparison` → `New.Exchange.standardFrameDeterminantPoly_classSum` ［29］ ｛Exchange.ExplicitMatching.DefiniteExchange ×3｝
       - `New.Exchange.standardFrameDeterminantPoly_circleMean_and_eval` ［17］ ｛Exchange.ExplicitMatching.DefiniteExchange｝
         - `New.Exchange.exists_stackedDetProd_eq_sum_unitary` ［9］ ｛Exchange.ExplicitMatching.DefiniteExchange｝
@@ -401,7 +401,7 @@
       - `New.Rows.norm_modKernelScale_mul_modKernelStdSpace_le` ［6］ ｛JetEstimates.Kernels.DefiniteKernelSize｝
         - （小さい子 3、計 5 宣言）
       - （小さい子 3、計 4 宣言）
-    - `New.Data.CriticalPair.normalizedPairLift_apply` → `New.Data.CriticalPair.smul_kernelForm_apply` → `New.DescentPair.blockDatum_eq_sum_modDatum` ［9］ ｛JetEstimates.AlgebraicPartIntegrality ×2、ThetaLift.AuxiliaryPair｝
+    - `New.Data.CriticalPair.normalizedPairLift_apply` → `New.Data.CriticalPair.smul_kernelForm_apply` → `New.DescentPair.blockDatum_eq_sum_modDatum` ［9］ ｛ThetaLift.HeckeValues.NormalizedPairLiftExpansion ×2、ThetaLift.AuxiliaryPair｝
       - （小さい子 4、計 6 宣言）
     - `New.Rows.exists_mul_stdClassSum_modKernelStdSpace_eq_one` ［5］ ｛Exchange.FirstExchange｝
       - （小さい子 2、計 4 宣言）
@@ -409,13 +409,25 @@
       - （小さい子 3、計 4 宣言）
     - `New.Data.heckeOperator` ［5］ ｛AutomorphicForm.HeckeEigensystems｝
       - （小さい子 1、計 4 宣言）
-    - （小さい子 163、計 186 宣言）
-  - `New.Data.exists_span_isAuxiliaryForm_eq_top` ［523］ ｛LowerBound.Twist.LongForms｝
-    - `New.Data.span_short_lifts_eq_top` ［164］ ｛LowerBound.AuxiliaryForms.SpanningForms｝
-      - `New.Data.lowerChain_integral_and_weylNormSq_le` ［64］ ｛LowerBound.AuxiliaryForms.SpanningForms｝
-        - `New.Data.dualPairing_eq_mul_lastPathPeriod` → `New.Data.integral_lowerChainUpTo_eq_lastPathPeriod` → `New.Data.IsFlatRestriction.integral_eq_firstPathPeriod` → `New.Data.diagonalPeriodForm_transposedChain_eq` ［17］ ｛LowerBound.AuxiliaryForms.SpanningForms ×2、LowerBound.AuxiliaryForms.FirstPath、LowerBound.AuxiliaryForms.GridFirstColumns｝
-          - `New.Data.pairing_transposedChain_eq_sum` ［6］ ｛LowerBound.AuxiliaryForms.GridFirstColumns｝
-            - （小さい子 3、計 5 宣言）
+    - （小さい子 162、計 185 宣言）
+  - `New.Data.exists_span_isAuxiliaryForm_eq_top` ［524］ ｛LowerBound.Twist.LongForms｝
+    - `New.Data.span_short_lifts_eq_top` ［163］ ｛LowerBound.AuxiliaryForms.SpanningForms｝
+      - `New.Data.flatRestriction_range_eq_top` → `New.Data.eq_zero_of_gridRestrictionPoint_diagonalPeriodForm_eq_zero` → `New.Data.gridRestrictionPoint_spec` ［63］ ｛LowerBound.AuxiliaryForms.FirstPath ×2、LowerBound.AuxiliaryForms.DeepLevelVanishing｝
+        - `New.Exchange.peterssonRestrictPoint_spec` → `New.Exchange.eq_zero_of_petersson_translate_eq_zero` ［50］ ｛LowerBound.AuxiliaryForms.DeepLevelVanishing ×2｝
+          - `New.Exchange.norm_le_half_of_le_firstMinimum` ［35］ ｛LowerBound.AuxiliaryForms.DeepLevelVanishing｝
+            - `New.Exchange.norm_realConv_translatedCoeff_le` ［28］ ｛LowerBound.AuxiliaryForms.DeepLevelVanishing｝
+              - `New.Exchange.norm_poincare_period_sub_le` ［21］ ｛LowerBound.AuxiliaryForms.DeepLevelPeriods｝
+                - （小さい子 14、計 20 宣言）
+              - （小さい子 6、計 6 宣言）
+            - （小さい子 5、計 6 宣言）
+          - （小さい子 10、計 13 宣言）
+        - `New.DiscreteSeries.IsSteep.stationaryPeriodPoint_spec` ［8］ ｛PoincareMap.BesselFunctions.Periods.PositionGroup｝
+          - （小さい子 7、計 7 宣言）
+        - （小さい子 2、計 2 宣言）
+      - `New.Data.lowerChain_integral_and_weylNormSq_le` ［63］ ｛LowerBound.AuxiliaryForms.SpanningForms｝
+        - `New.Data.dualPairing_eq_mul_lastPathPeriod` → `New.Data.integral_lowerChainUpTo_eq_lastPathPeriod` → `New.Data.IsFlatRestriction.integral_eq_firstPathPeriod` → `New.Data.diagonalPeriodForm_transposedChain_eq` ［16］ ｛LowerBound.AuxiliaryForms.SpanningForms ×2、LowerBound.AuxiliaryForms.FirstPath、LowerBound.AuxiliaryForms.GridFirstColumns｝
+          - `New.Data.pairing_transposedChain_eq_sum` ［5］ ｛LowerBound.AuxiliaryForms.GridFirstColumns｝
+            - （小さい子 2、計 4 宣言）
           - （小さい子 3、計 5 宣言）
         - `New.Data.lastPathPeriodTermCount_spec` ［13］ ｛LowerBound.AuxiliaryForms.LastPath｝
           - `New.Data.IsPathDatum.sum_lastPathPairing_omega_invariant` ［5］ ｛LowerBound.AuxiliaryForms.LastPath｝
@@ -426,18 +438,6 @@
         - `New.Data.norm_lastPathPeriod_le` ［6］ ｛LowerBound.AuxiliaryForms.SpanningForms｝
           - （小さい子 3、計 5 宣言）
         - （小さい子 19、計 20 宣言）
-      - `New.Data.flatRestriction_range_eq_top` → `New.Data.eq_zero_of_gridRestrictionPoint_diagonalPeriodForm_eq_zero` → `New.Data.gridRestrictionPoint_spec` ［63］ ｛LowerBound.AuxiliaryForms.FirstPath ×2、LowerBound.AuxiliaryForms.DeepLevelVanishing｝
-        - `New.Exchange.peterssonRestrictPoint_spec` → `New.Exchange.eq_zero_of_petersson_translate_eq_zero` ［42］ ｛LowerBound.AuxiliaryForms.DeepLevelVanishing ×2｝
-          - `New.Exchange.norm_le_half_of_le_firstMinimum` ［32］ ｛LowerBound.AuxiliaryForms.DeepLevelVanishing｝
-            - `New.Exchange.norm_realConv_translatedCoeff_le` ［26］ ｛LowerBound.AuxiliaryForms.DeepLevelVanishing｝
-              - `New.Exchange.norm_poincare_period_sub_le` ［21］ ｛LowerBound.AuxiliaryForms.DeepLevelPeriods｝
-                - （小さい子 14、計 20 宣言）
-              - （小さい子 4、計 4 宣言）
-            - （小さい子 5、計 5 宣言）
-          - （小さい子 5、計 8 宣言）
-        - `New.DiscreteSeries.IsSteep.stationaryPeriodPoint_spec` ［8］ ｛PoincareMap.BesselFunctions.Periods.PositionGroup｝
-          - （小さい子 7、計 7 宣言）
-        - （小さい子 10、計 10 宣言）
       - （小さい子 29、計 36 宣言）
     - `New.Data.exists_transfersPeriods_first_last` ［132］ ｛LowerBound.AuxiliaryForms.DiagonalTurns｝
       - `New.Data.exists_transfersPeriods_of_turn` ［107］ ｛LowerBound.AuxiliaryForms.DiagonalTurns｝
@@ -472,7 +472,7 @@
       - （小さい子 5、計 10 宣言）
     - `New.GridPath` ［7］ ｛LowerBound.Chain.GridPaths｝
       - （小さい子 5、計 6 宣言）
-    - （小さい子 171、計 180 宣言）
+    - （小さい子 173、計 182 宣言）
   - `New.Exchange.exchange_identity` ［281］ ｛Exchange.TheoremForPartners｝
     - `New.Exchange.exchange_theorem` ［276］ ｛Exchange.TheoremForPartners｝
       - `New.Exchange.exchange_of_matches` ［86］ ｛Exchange.TheoremForPartners｝
@@ -527,8 +527,8 @@
         - （小さい子 4、計 6 宣言）
       - （小さい子 43、計 50 宣言）
     - （小さい子 4、計 4 宣言）
-  - `New.Data.heightLe_chainDeterminant_one_div` ［99］ ｛LowerBound.Twist.LongForms｝
-    - `New.Data.exists_chainDeterminant_one_div_eq` → `New.Data.exists_chainDeterminant_pos_and_div_chainDeterminant_one_eq` → `New.Data.exists_div_chainDeterminant_one_eq` → `New.Data.exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant` ［93］ ｛LowerBound.Twist.LongForms、LowerBound.Chain.ChainDeterminant ×3｝
+  - `New.Data.heightLe_chainDeterminant_one_div` ［95］ ｛LowerBound.Twist.LongForms｝
+    - `New.Data.exists_chainDeterminant_one_div_eq` → `New.Data.exists_div_chainDeterminant_one_eq` → `New.Data.exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant` ［89］ ｛LowerBound.Twist.LongForms、LowerBound.Chain.ChainDeterminant ×2｝
       - `New.Data.exists_adjoint_chain_comp_eq_smul_rallisProduct` → `New.Data.exists_inner_chain_eq` ［34］ ｛LowerBound.Chain.ChainDeterminant ×2｝
         - `New.Data.exists_inner_weightedChain_eq` → `New.Exchange.IsTriangle.exists_inner_weightedChain_eq` ［16］ ｛LowerBound.Chain.ChainDeterminant、LowerBound.Chain.TriangleNorms｝
           - （小さい子 8、計 14 宣言）
@@ -549,152 +549,142 @@
         - （小さい子 6、計 10 宣言）
       - （小さい子 14、計 19 宣言）
     - （小さい子 28、計 38 宣言）
-  - `New.Exchange.one_square_identity_of_isEdgeFamily` → `New.Exchange.equivariant_and_exists_sum_eq_of_areMatched` ［46］ ｛LowerBound.Exchange.OneSquare ×2｝
-    - `New.Exchange.exists_sum_pairLift_comp_pairTransposedLift_eq_smul` ［29］ ｛LowerBound.Exchange.OneSquare｝
-      - `New.Exchange.exists_integral_upIntegrand_eq_mul_integral_lift` ［8］ ｛LowerBound.Exchange.OneSquare｝
-        - （小さい子 5、計 7 宣言）
-      - `New.Exchange.integral_integral_sum_downIntegrand` ［6］ ｛LowerBound.Exchange.OneSquare｝
-        - （小さい子 3、計 5 宣言）
-      - （小さい子 13、計 14 宣言）
-    - （小さい子 11、計 13 宣言）
-  - `New.TwistedLattice.covolume_add_index_nonneg` ［19］ ｛Lattice.TwistedLattice｝
-    - `New.TwistedLattice.heightLe_pow_mul_det_gram` → `New.TwistedLattice.norm_pow_mul_det_gram_le` ［7］ ｛Lattice.TwistedLattice ×2｝
-      - （小さい子 3、計 5 宣言）
-    - `New.HeightLe.neg_le_of_norm_map_le` ［5］ ｛Lattice.Heights｝
-      - （小さい子 2、計 4 宣言）
-    - （小さい子 3、計 6 宣言）
+  - `New.Exchange.one_square_identity_of_isEdgeFamily` ［48］ ｛LowerBound.Exchange.OneSquare｝
+    - `New.Exchange.equivariant_and_exists_sum_eq_of_areMatched` ［43］ ｛LowerBound.Exchange.OneSquare｝
+      - `New.Exchange.exists_sum_pairLift_comp_pairTransposedLift_eq_smul` ［29］ ｛LowerBound.Exchange.OneSquare｝
+        - `New.Exchange.exists_integral_upIntegrand_eq_mul_integral_lift` ［8］ ｛LowerBound.Exchange.OneSquare｝
+          - （小さい子 5、計 7 宣言）
+        - `New.Exchange.integral_integral_sum_downIntegrand` ［6］ ｛LowerBound.Exchange.OneSquare｝
+          - （小さい子 3、計 5 宣言）
+        - （小さい子 13、計 14 宣言）
+      - （小さい子 11、計 13 宣言）
+    - （小さい子 4、計 4 宣言）
   - `New.Data.triangleFirstLiftRallis_spec` ［15］ ｛LowerBound.Chain.TriangleLifts｝
     - （小さい子 8、計 14 宣言）
+  - `New.TwistedLattice.covolume_add_index_nonneg_of_signedIndexAtLe` ［15］ ｛Lattice.TwistedLattice｝
+    - （小さい子 5、計 14 宣言）
   - `New.Data.fitsParams_descentPair` → `New.Data.paramsCorrespond_descentPair` ［11］ ｛ThetaLift.RowLiftData ×2｝
     - （小さい子 6、計 9 宣言）
   - `New.DescentPair.isSharp_blockDatum` ［9］ ｛ThetaLift.Norms.AdjointThetaLift｝
     - （小さい子 4、計 8 宣言）
   - `New.Data.CriticalPair.isTameFor_inv_mul_pow` → `New.Data.CriticalPair.isTameFor_mul_and_lValueProd_eq` ［6］ ｛LowerBound.Chain.Moduli ×2｝
     - （小さい子 3、計 4 宣言）
-  - （小さい子 208、計 233 宣言）
+  - （小さい子 207、計 232 宣言）
 
-### A：`New.Data.indexLe_normalizedPoincare`（1059）
+### New.Data.localSourceModule_spec：`New.Data.localSourceModule_spec`（967）
 
-- `New.Data.indexLe_normalizedPoincare` ［1059］ ｛UpperBound.NormalizedPoincare｝
-  - `New.Data.indexLe_of_mem_image_normalizedPoincare` ［1054］ ｛UpperBound.NormalizedPoincare｝
-    - `New.Data.localSourceModule_spec` ［975］ ｛UpperBound.Divisibility.LocalDivisibility｝
-      - `New.Data.IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow` → `New.Data.IsMarked.isOntoUpToColength_scaledHeckeOperator` ［631］ ｛UpperBound.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation、UpperBound.Divisibility.ExceptionalPrimes.MarkOperator｝
-        - `New.Columns.isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle` ［590］ ｛AutomorphicForm.HeckeEdgeCoordinates｝
-          - `New.FrobeniusCycle.elementary_divisors` ［509］ ｛ElementaryDivisors.ElementaryDivisorTheorem｝
-            - `New.FrobeniusCycle.colengthDvd_range_pairingMap_mul_edgeRestriction` ［456］ ｛ElementaryDivisors.ElementaryDivisorTheorem｝
-              - `New.FrobeniusCycle.edgeConditionData_spec` ［294］ ｛ElementaryDivisors.ElementaryDivisorTheorem｝
-                - `New.FrobeniusCycle.defectAverage_spec` ［110］ ｛ElementaryDivisors.AveragingMap｝
-                  - `New.FrobeniusCycle.lt_weight_and_lt_defect_of_not_dvd_coeff_contractOtherCopies` → `New.FrobeniusCycle.abs_weight_div_sub_defect_le` ［33］ ｛ElementaryDivisors.AveragingMap ×2｝
-                    - `New.FrobeniusCycle.abs_defect_sub_copyWeight_le` ［19］ ｛ElementaryDivisors.FrobeniusFactors｝
-                      - `New.FrobeniusCycle.substitutionOperator_conj_mem_gaussFiltration` ［12］ ｛ElementaryDivisors.FrobeniusFactors｝
-                        - （小さい子 7、計 11 宣言）
-                      - （小さい子 6、計 6 宣言）
-                    - （小さい子 8、計 12 宣言）
-                  - `New.Average.invariantAverage_spec` ［25］ ｛ElementaryDivisors.InvariantAverage｝
-                    - （小さい子 13、計 24 宣言）
-                  - `New.FrobeniusCycle.pow_dvd_pairing_partialAverage_insert_sub` ［11］ ｛ElementaryDivisors.AveragingMap｝
-                    - （小さい子 7、計 10 宣言）
-                  - `New.FrobeniusCycle.substitutionOperator_map_eq_conj` → `New.FrobeniusCycle.substitutionLetterMatrix_map` ［7］ ｛ElementaryDivisors.FrobeniusFactors ×2｝
-                    - （小さい子 3、計 5 宣言）
-                  - `New.FrobeniusCycle.substitutionOperator_mem` ［5］ ｛ElementaryDivisors.FrobeniusFactors｝
-                    - （小さい子 3、計 4 宣言）
-                  - `New.FrobeniusCycle.partialAverage_empty` ［5］ ｛ElementaryDivisors.AveragingMap｝
-                    - （小さい子 1、計 4 宣言）
-                  - （小さい子 19、計 23 宣言）
-                - `New.FrobeniusCycle.defect_nonpos_of_extreme_term` ［79］ ｛ElementaryDivisors.RootLemma｝
-                  - `New.FrobeniusCycle.RootAt.HasBoundedIncrements.weight_zeroOrder_mul_card_le` ［66］ ｛ElementaryDivisors.RootLemma｝
-                    - `New.FrobeniusCycle.RootAt.HasBoundedIncrements.shiftCoeff_aeval_mem` ［17］ ｛ElementaryDivisors.RootLemma｝
-                      - `New.FrobeniusCycle.RootAt.shiftCoeff_aeval_swapTransvection_X` ［5］ ｛ElementaryDivisors.RootLemma｝
-                        - （小さい子 3、計 4 宣言）
-                      - （小さい子 8、計 11 宣言）
-                    - （小さい子 44、計 48 宣言）
-                  - （小さい子 12、計 12 宣言）
-                - `New.FrobeniusCycle.index_mul_finrank_defectConditions_le` ［72］ ｛ElementaryDivisors.DefectCount｝
-                  - `New.FrobeniusCycle.defectSlabDegrees_spec` → `New.FrobeniusCycle.finrank_defectConditions_mul_pow_le` ［35］ ｛ElementaryDivisors.DefectCount ×2｝
-                    - `New.FrobeniusCycle.div_mem_defectCone_inter_degreeSlab` ［15］ ｛ElementaryDivisors.DefectCount｝
-                      - （小さい子 9、計 14 宣言）
-                    - `New.FrobeniusCycle.exists_coeff_ne_zero_weight_defectWeight_nonpos` ［8］ ｛ElementaryDivisors.DefectCount｝
-                      - （小さい子 5、計 7 宣言）
-                    - （小さい子 6、計 7 宣言）
-                  - `New.FrobeniusCycle.prod_mul_volume_defectCone_inter_degreeSlab` → `New.prod_mul_volume_real_inter_degreeSlab` → `New.volume_real_inter_degreeSlab_eq_signed_sum` ［22］ ｛ElementaryDivisors.DefectCount、ElementaryDivisors.PieriCone ×2｝
-                    - （小さい子 9、計 14 宣言）
-                  - （小さい子 12、計 14 宣言）
-                - `New.FrobeniusCycle.pow_dvd_letterRep_mulVec_of_mem_allEdgesForms` → `New.FrobeniusCycle.pow_add_dvd_of_le_defect` ［9］ ｛ElementaryDivisors.Edges ×2｝
-                  - （小さい子 3、計 5 宣言）
-                - （小さい子 21、計 23 宣言）
-              - `New.FrobeniusCycle.IsLargeDegree.exists_basis_det_dvd` ［55］ ｛ElementaryDivisors.ElementaryDivisorTheorem｝
-                - `New.FrobeniusCycle.sum_finrank_deepForms_le` ［48］ ｛ElementaryDivisors.DeepForms｝
-                  - `New.FrobeniusCycle.le_deepFormMaxWeight_of_mem_deepForms` ［41］ ｛ElementaryDivisors.DeepForms｝
-                    - `New.FrobeniusCycle.entryDotPolynomial_spec` ［7］ ｛ElementaryDivisors.DeepForms｝
-                      - （小さい子 4、計 6 宣言）
-                    - `New.FrobeniusCycle.specializeShallow_polyOfCoeffs_mem_vanishingIdeal_pow` ［5］ ｛ElementaryDivisors.DeepForms｝
-                      - （小さい子 3、計 4 宣言）
-                    - （小さい子 23、計 28 宣言）
+- `New.Data.localSourceModule_spec` ［967］ ｛UpperBound.Divisibility.LocalDivisibility｝
+  - `New.Data.IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow` → `New.Data.IsMarked.isOntoUpToColength_scaledHeckeOperator` ［631］ ｛UpperBound.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation、UpperBound.Divisibility.ExceptionalPrimes.MarkOperator｝
+    - `New.Columns.isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle` ［590］ ｛AutomorphicForm.HeckeEdgeCoordinates｝
+      - `New.FrobeniusCycle.elementary_divisors` ［509］ ｛ElementaryDivisors.ElementaryDivisorTheorem｝
+        - `New.FrobeniusCycle.colengthDvd_range_pairingMap_mul_edgeRestriction` ［456］ ｛ElementaryDivisors.ElementaryDivisorTheorem｝
+          - `New.FrobeniusCycle.edgeConditionData_spec` ［294］ ｛ElementaryDivisors.ElementaryDivisorTheorem｝
+            - `New.FrobeniusCycle.defectAverage_spec` ［110］ ｛ElementaryDivisors.AveragingMap｝
+              - `New.FrobeniusCycle.lt_weight_and_lt_defect_of_not_dvd_coeff_contractOtherCopies` → `New.FrobeniusCycle.abs_weight_div_sub_defect_le` ［33］ ｛ElementaryDivisors.AveragingMap ×2｝
+                - `New.FrobeniusCycle.abs_defect_sub_copyWeight_le` ［19］ ｛ElementaryDivisors.FrobeniusFactors｝
+                  - `New.FrobeniusCycle.substitutionOperator_conj_mem_gaussFiltration` ［12］ ｛ElementaryDivisors.FrobeniusFactors｝
+                    - （小さい子 7、計 11 宣言）
                   - （小さい子 6、計 6 宣言）
-                - （小さい子 3、計 6 宣言）
-              - `New.FrobeniusCycle.IsEdgeCondition.exists_finset_smul_top_le_range_sup_span` ［18］ ｛ElementaryDivisors.ElementaryDivisorTheorem｝
-                - `New.FrobeniusCycle.IsEdgeCondition.pow_dvd_mul_sub_smul_one` ［7］ ｛ElementaryDivisors.ElementaryDivisorTheorem｝
-                  - （小さい子 3、計 6 宣言）
-                - `New.exists_finset_card_le_smul_top_le_sup_span` ［5］ ｛ElementaryDivisors.ElementaryDivisorTheorem｝
-                  - （小さい子 4、計 4 宣言）
-                - （小さい子 5、計 5 宣言）
-              - `New.FrobeniusCycle.dvd_depthScaling_mulVec_of_dvd_edgeRestriction` → `New.FrobeniusCycle.exists_depthScaling_mul_letterRep_eq` ［6］ ｛ElementaryDivisors.Edges ×2｝
+                - （小さい子 8、計 12 宣言）
+              - `New.Average.invariantAverage_spec` ［25］ ｛ElementaryDivisors.InvariantAverage｝
+                - （小さい子 13、計 24 宣言）
+              - `New.FrobeniusCycle.pow_dvd_pairing_partialAverage_insert_sub` ［11］ ｛ElementaryDivisors.AveragingMap｝
+                - （小さい子 7、計 10 宣言）
+              - `New.FrobeniusCycle.substitutionOperator_map_eq_conj` → `New.FrobeniusCycle.substitutionLetterMatrix_map` ［7］ ｛ElementaryDivisors.FrobeniusFactors ×2｝
+                - （小さい子 3、計 5 宣言）
+              - `New.FrobeniusCycle.substitutionOperator_mem` ［5］ ｛ElementaryDivisors.FrobeniusFactors｝
                 - （小さい子 3、計 4 宣言）
-              - （小さい子 73、計 82 宣言）
-            - `New.Average.adjointWeight_spec` ［5］ ｛ElementaryDivisors.InvariantAverage｝
-              - （小さい子 3、計 4 宣言）
-            - （小さい子 43、計 47 宣言）
-          - `New.Columns.HeckeEdges.heckeSplit_apply_rep` ［8］ ｛AutomorphicForm.HeckeEdges｝
-            - （小さい子 4、計 7 宣言）
-          - （小さい子 68、計 72 宣言）
-        - `New.Data.IsMarked.markedFrobeniusCycle` ［7］ ｛NumberTheory.Fields.MarkedPlaces｝
-          - （小さい子 4、計 6 宣言）
-        - `New.Data.isLargeDegree_of_le_card` ［6］ ｛UpperBound.Divisibility.ExceptionalPrimes.MarkOperator｝
-          - （小さい子 2、計 5 宣言）
-        - （小さい子 20、計 23 宣言）
-      - `New.Data.gaugeLe_compositeLift_at_N` ［83］ ｛UpperBound.Divisibility.LevelPrime.ValuationAtLevel｝
-        - `New.Data.gluedDoubleLiftChainFactor_spec` ［53］ ｛ThetaLift.Chain.LiftsAtLevelPrime｝
-          - `New.IsSplitLevel.compUpTo_gluedLift_eq_smul` ［28］ ｛ThetaLift.LiftLawsModuloN｝
-            - `New.IsSplitLevel.LiftLaw.glued_eq_direct_direct_upOperator` → `New.IsSplitLevel.LiftLaw.sum_charDatum_lastColDatum` ［7］ ｛ThetaLift.LiftLawsModuloN ×2｝
-              - （小さい子 5、計 5 宣言）
-            - （小さい子 14、計 20 宣言）
-          - `New.Data.liftInPairs_gluedDoubleLiftDatum` → `New.IsSplitLevel.doubleLiftGluing_eq_sum_schrodingerOpAt` ［9］ ｛ThetaLift.Chain.LiftsAtLevelPrime、ThetaLift.ColumnLiftData｝
-            - （小さい子 5、計 7 宣言）
-          - （小さい子 11、計 15 宣言）
-        - `New.Data.schrodingerOpAtN_directDatum_mem_raises` → `New.Data.schrodingerOpAt_directDatum_mem_raises` ［7］ ｛JetEstimates.Kernels.LevelPrimeLiftValuation ×2｝
-          - （小さい子 4、計 4 宣言）
-        - （小さい子 17、計 22 宣言）
-      - `New.Data.IsChainDatum.gaugeLe_compositeLift_of_isFullMark` → `New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark` ［66］ ｛UpperBound.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation ×2｝
-        - `New.Data.IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow` ［52］ ｛UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes｝
-          - `New.Data.IsWeakChainDatum.datumTransfer_spec` ［32］ ｛UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes｝
-            - `New.Data.IsMarked.ω_ofSplitPlaces_mem_raises` ［15］ ｛JetEstimates.Divisibility.NeighborLiftValuation｝
-              - （小さい子 10、計 14 宣言）
-            - `New.Data.IsWeakChainDatum.heckeTransferCoeff_spec` → `New.Data.IsWeakChainDatum.chainTransferCoeff_spec` → `New.Data.IsWeakChainDatum.scaledLiftTransferCoeff_spec` ［9］ ｛ThetaLift.Chain.HeckeTransfer ×3｝
+              - `New.FrobeniusCycle.partialAverage_empty` ［5］ ｛ElementaryDivisors.AveragingMap｝
+                - （小さい子 1、計 4 宣言）
+              - （小さい子 19、計 23 宣言）
+            - `New.FrobeniusCycle.defect_nonpos_of_extreme_term` ［79］ ｛ElementaryDivisors.RootLemma｝
+              - `New.FrobeniusCycle.RootAt.HasBoundedIncrements.weight_zeroOrder_mul_card_le` ［66］ ｛ElementaryDivisors.RootLemma｝
+                - `New.FrobeniusCycle.RootAt.HasBoundedIncrements.shiftCoeff_aeval_mem` ［17］ ｛ElementaryDivisors.RootLemma｝
+                  - `New.FrobeniusCycle.RootAt.shiftCoeff_aeval_swapTransvection_X` ［5］ ｛ElementaryDivisors.RootLemma｝
+                    - （小さい子 3、計 4 宣言）
+                  - （小さい子 8、計 11 宣言）
+                - （小さい子 44、計 48 宣言）
+              - （小さい子 12、計 12 宣言）
+            - `New.FrobeniusCycle.index_mul_finrank_defectConditions_le` ［72］ ｛ElementaryDivisors.DefectCount｝
+              - `New.FrobeniusCycle.defectSlabDegrees_spec` → `New.FrobeniusCycle.finrank_defectConditions_mul_pow_le` ［35］ ｛ElementaryDivisors.DefectCount ×2｝
+                - `New.FrobeniusCycle.div_mem_defectCone_inter_degreeSlab` ［15］ ｛ElementaryDivisors.DefectCount｝
+                  - （小さい子 9、計 14 宣言）
+                - `New.FrobeniusCycle.exists_coeff_ne_zero_weight_defectWeight_nonpos` ［8］ ｛ElementaryDivisors.DefectCount｝
+                  - （小さい子 5、計 7 宣言）
+                - （小さい子 6、計 7 宣言）
+              - `New.FrobeniusCycle.prod_mul_volume_defectCone_inter_degreeSlab` → `New.prod_mul_volume_real_inter_degreeSlab` → `New.volume_real_inter_degreeSlab_eq_signed_sum` ［22］ ｛ElementaryDivisors.DefectCount、ElementaryDivisors.PieriCone ×2｝
+                - （小さい子 9、計 14 宣言）
+              - （小さい子 12、計 14 宣言）
+            - `New.FrobeniusCycle.pow_dvd_letterRep_mulVec_of_mem_allEdgesForms` → `New.FrobeniusCycle.pow_add_dvd_of_le_defect` ［9］ ｛ElementaryDivisors.Edges ×2｝
               - （小さい子 3、計 5 宣言）
-            - （小さい子 7、計 7 宣言）
-          - （小さい子 15、計 19 宣言）
-        - （小さい子 7、計 9 宣言）
-      - `New.Parameters.norm_jet_minorProd_le_of_charges` ［66］ ｛JetEstimates.Divisibility.MinorJetDivisibility｝
-        - `New.Parameters.norm_jet_minorProd_le_of_isChargeExponent` ［56］ ｛JetEstimates.Divisibility.MinorJetDivisibility｝
-          - `New.exists_congruenceDirectionInputs` ［18］ ｛JetEstimates.Divisibility.NullFrames｝
-            - （小さい子 11、計 17 宣言）
-          - （小さい子 29、計 37 宣言）
-        - `New.mul_sum_deductionTerm_le` ［7］ ｛JetEstimates.Divisibility.MinorJetDivisibility｝
-          - （小さい子 6、計 6 宣言）
-        - （小さい子 2、計 2 宣言）
-      - `New.Data.upIntegralExponent_spec` → `New.Data.colengthDvd_comap_upOperator_pow` ［17］ ｛UpperBound.Divisibility.LevelPrime.ColengthAtLevel、AutomorphicForm.Levels.LevelPrimeColength｝
-        - `New.Data.upOperator_mem_integralFormAt` → `New.Data.upOperator_mem_sourceForm` ［10］ ｛AutomorphicForm.Levels.LevelPrimeColength、AutomorphicForm.Levels.LevelPrimeSourceForms｝
-          - （小さい子 5、計 8 宣言）
-        - （小さい子 4、計 5 宣言）
-      - `New.Data.le_divisibilityBound` ［17］ ｛JetEstimates.Divisibility.JetExponent｝
-        - （小さい子 11、計 16 宣言）
-      - `New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum` → `New.Data.mem_raises_neg_divisibilityBound` → `New.Parameters.mem_raises_predictedDivisibility` ［9］ ｛UpperBound.Divisibility.RestrictedChainValuation、JetEstimates.Divisibility.StandardLiftValuation、JetEstimates.Kernels.ThetaLiftGauge｝
-        - （小さい子 2、計 5 宣言）
-      - （小さい子 72、計 85 宣言）
-    - `_private.New.UpperBound.NormalizedPoincare.0.New.Data.normalizedPoincare_mem_integralVectors` ［6］ ｛UpperBound.NormalizedPoincare｝
-      - （小さい子 3、計 5 宣言）
-    - （小さい子 64、計 72 宣言）
-  - （小さい子 1、計 4 宣言）
+            - （小さい子 21、計 23 宣言）
+          - `New.FrobeniusCycle.IsLargeDegree.exists_basis_det_dvd` ［55］ ｛ElementaryDivisors.ElementaryDivisorTheorem｝
+            - `New.FrobeniusCycle.sum_finrank_deepForms_le` ［48］ ｛ElementaryDivisors.DeepForms｝
+              - `New.FrobeniusCycle.le_deepFormMaxWeight_of_mem_deepForms` ［41］ ｛ElementaryDivisors.DeepForms｝
+                - `New.FrobeniusCycle.entryDotPolynomial_spec` ［7］ ｛ElementaryDivisors.DeepForms｝
+                  - （小さい子 4、計 6 宣言）
+                - `New.FrobeniusCycle.specializeShallow_polyOfCoeffs_mem_vanishingIdeal_pow` ［5］ ｛ElementaryDivisors.DeepForms｝
+                  - （小さい子 3、計 4 宣言）
+                - （小さい子 23、計 28 宣言）
+              - （小さい子 6、計 6 宣言）
+            - （小さい子 3、計 6 宣言）
+          - `New.FrobeniusCycle.IsEdgeCondition.exists_finset_smul_top_le_range_sup_span` ［18］ ｛ElementaryDivisors.ElementaryDivisorTheorem｝
+            - `New.FrobeniusCycle.IsEdgeCondition.pow_dvd_mul_sub_smul_one` ［7］ ｛ElementaryDivisors.ElementaryDivisorTheorem｝
+              - （小さい子 3、計 6 宣言）
+            - `New.exists_finset_card_le_smul_top_le_sup_span` ［5］ ｛ElementaryDivisors.ElementaryDivisorTheorem｝
+              - （小さい子 4、計 4 宣言）
+            - （小さい子 5、計 5 宣言）
+          - `New.FrobeniusCycle.dvd_depthScaling_mulVec_of_dvd_edgeRestriction` → `New.FrobeniusCycle.exists_depthScaling_mul_letterRep_eq` ［6］ ｛ElementaryDivisors.Edges ×2｝
+            - （小さい子 3、計 4 宣言）
+          - （小さい子 73、計 82 宣言）
+        - `New.Average.adjointWeight_spec` ［5］ ｛ElementaryDivisors.InvariantAverage｝
+          - （小さい子 3、計 4 宣言）
+        - （小さい子 43、計 47 宣言）
+      - `New.Columns.HeckeEdges.heckeSplit_apply_rep` ［8］ ｛AutomorphicForm.HeckeEdges｝
+        - （小さい子 4、計 7 宣言）
+      - （小さい子 68、計 72 宣言）
+    - `New.Data.IsMarked.markedFrobeniusCycle` ［7］ ｛NumberTheory.Fields.MarkedPlaces｝
+      - （小さい子 4、計 6 宣言）
+    - `New.Data.isLargeDegree_of_le_card` ［6］ ｛UpperBound.Divisibility.ExceptionalPrimes.MarkOperator｝
+      - （小さい子 2、計 5 宣言）
+    - （小さい子 20、計 23 宣言）
+  - `New.Data.gaugeLe_compositeLift_at_N` ［83］ ｛UpperBound.Divisibility.LevelPrime.ValuationAtLevel｝
+    - `New.Data.gluedDoubleLiftChainFactor_spec` ［53］ ｛ThetaLift.Chain.LiftsAtLevelPrime｝
+      - `New.IsSplitLevel.compUpTo_gluedLift_eq_smul` ［28］ ｛ThetaLift.LiftLawsModuloN｝
+        - `New.IsSplitLevel.LiftLaw.glued_eq_direct_direct_upOperator` → `New.IsSplitLevel.LiftLaw.sum_charDatum_lastColDatum` ［7］ ｛ThetaLift.LiftLawsModuloN ×2｝
+          - （小さい子 5、計 5 宣言）
+        - （小さい子 14、計 20 宣言）
+      - `New.Data.liftInPairs_gluedDoubleLiftDatum` → `New.IsSplitLevel.doubleLiftGluing_eq_sum_schrodingerOpAt` ［9］ ｛ThetaLift.Chain.LiftsAtLevelPrime、ThetaLift.ColumnLiftData｝
+        - （小さい子 5、計 7 宣言）
+      - （小さい子 11、計 15 宣言）
+    - `New.Data.schrodingerOpAtN_directDatum_mem_raises` → `New.Data.schrodingerOpAt_directDatum_mem_raises` ［7］ ｛JetEstimates.Kernels.LevelPrimeLiftValuation ×2｝
+      - （小さい子 4、計 4 宣言）
+    - （小さい子 17、計 22 宣言）
+  - `New.Parameters.norm_schurJet_jetSeries_le_of_charges` ［69］ ｛JetEstimates.Vacuum.Divisibility｝
+    - `New.Parameters.norm_jet_minorProd_le_of_charges` ［61］ ｛JetEstimates.Divisibility.MinorJetDivisibility｝
+      - `New.exists_congruenceDirectionInputs` ［34］ ｛JetEstimates.Divisibility.NullFrames｝
+        - （小さい子 27、計 33 宣言）
+      - `New.mul_sum_deductionTerm_le` ［7］ ｛JetEstimates.Divisibility.MinorJetDivisibility｝
+        - （小さい子 6、計 6 宣言）
+      - （小さい子 11、計 19 宣言）
+    - （小さい子 4、計 7 宣言）
+  - `New.Data.IsChainDatum.gaugeLe_compositeLift_of_isFullMark` → `New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark` ［65］ ｛UpperBound.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation ×2｝
+    - `New.Data.IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow` ［51］ ｛UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes｝
+      - `New.Data.IsWeakChainDatum.datumTransfer_spec` ［31］ ｛UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes｝
+        - `New.Data.IsMarked.ω_ofSplitPlaces_mem_raises` ［14］ ｛JetEstimates.Divisibility.NeighborLiftValuation｝
+          - （小さい子 9、計 13 宣言）
+        - `New.Data.IsWeakChainDatum.heckeTransferCoeff_spec` → `New.Data.IsWeakChainDatum.chainTransferCoeff_spec` → `New.Data.IsWeakChainDatum.scaledLiftTransferCoeff_spec` ［9］ ｛ThetaLift.Chain.HeckeTransfer ×3｝
+          - （小さい子 3、計 5 宣言）
+        - （小さい子 7、計 7 宣言）
+      - （小さい子 15、計 19 宣言）
+    - （小さい子 7、計 9 宣言）
+  - `New.Data.upIntegralExponent_spec` → `New.Data.colengthDvd_comap_upOperator_pow` ［17］ ｛UpperBound.Divisibility.LevelPrime.ColengthAtLevel、AutomorphicForm.Levels.LevelPrimeColength｝
+    - `New.Data.upOperator_mem_integralFormAt` → `New.Data.upOperator_mem_sourceForm` ［10］ ｛AutomorphicForm.Levels.LevelPrimeColength、AutomorphicForm.Levels.LevelPrimeSourceForms｝
+      - （小さい子 5、計 8 宣言）
+    - （小さい子 4、計 5 宣言）
+  - `New.Data.le_divisibilityBound` ［17］ ｛JetEstimates.Divisibility.JetExponent｝
+    - （小さい子 11、計 16 宣言）
+  - （小さい子 71、計 84 宣言）
 
 ### シーソー恒等式：`New.Data.seesaw_identity`（483）
 
@@ -1059,6 +1049,24 @@
     - （小さい子 3、計 4 宣言）
   - （小さい子 14、計 19 宣言）
 
+### New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top：`New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top`（52）
+
+- `New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` ［52］ ｛UpperBound.TheoremASpanning｝
+  - `New.Data.normSqAt_projectedPoincare_le` ［46］ ｛UpperBound.ProjectedPoincareNorm｝
+    - `New.Data.weylNormSq_compositeLift_le` → `New.Data.weylNormSq_restrictedChain_le` ［39］ ｛UpperBound.Size.CompositeLiftSize ×2｝
+      - `New.Data.chainSize_sub_le` → `New.Data.card_aPlaces_mul_excess_le` → `New.Data.mul_jetSize_sub_mainPrimeSum_sub_le` ［9］ ｛NumberTheory.Size.PrimeSumRemainder ×3｝
+        - （小さい子 2、計 4 宣言）
+      - `New.Data.weylNormSq_chainCombination_le` ［7］ ｛UpperBound.Size.ChainSize｝
+        - （小さい子 3、計 6 宣言）
+      - `New.Data.sum_branchExponent` ［5］ ｛YoungDiagram.Weights｝
+        - （小さい子 1、計 4 宣言）
+      - （小さい子 11、計 16 宣言）
+    - `New.Data.normSqAt_lowerChainAtLevel_goodProjTranslate_le` ［5］ ｛ThetaLift.GoodProjectionLifts｝
+      - （小さい子 2、計 4 宣言）
+    - （小さい子 1、計 1 宣言）
+  - `New.Data.span_isShort_ramifiedSourceForm_eq_top` ［5］ ｛AutomorphicForm.RamifiedShortSpanning｝
+    - （小さい子 3、計 4 宣言）
+
 ### New.DiscreteSeries.IsSteep.stationaryMatrices_spec：`New.DiscreteSeries.IsSteep.stationaryMatrices_spec`（52）
 
 - `New.DiscreteSeries.IsSteep.stationaryMatrices_spec` ［52］ ｛PoincareMap.BesselFunctions.Periods.StationaryPosition｝
@@ -1067,22 +1075,6 @@
       - （小さい子 2、計 5 宣言）
     - （小さい子 3、計 4 宣言）
   - （小さい子 32、計 40 宣言）
-
-### A：`New.Data.span_short_integralRamified_eq_top`（49）
-
-- `New.Data.span_short_integralRamified_eq_top` → `New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` ［49］ ｛UpperBound.NormalizedPoincare、UpperBound.TheoremASpanning｝
-  - `New.Data.normSqAt_projectedPoincare_le` ［39］ ｛UpperBound.ProjectedPoincareNorm｝
-    - `New.Data.weylNormSq_compositeLift_le` → `New.Data.weylNormSq_restrictedChain_le` ［32］ ｛UpperBound.Size.CompositeLiftSize ×2｝
-      - `New.Data.chainSize_sub_le` → `New.Data.card_aPlaces_mul_excess_le` → `New.Data.mul_jetSize_sub_mainPrimeSum_sub_le` ［9］ ｛NumberTheory.Size.PrimeSumRemainder ×3｝
-        - （小さい子 2、計 4 宣言）
-      - `New.Data.sum_branchExponent` ［5］ ｛YoungDiagram.Weights｝
-        - （小さい子 1、計 4 宣言）
-      - （小さい子 9、計 16 宣言）
-    - `New.Data.normSqAt_lowerChainAtLevel_goodProjTranslate_le` ［5］ ｛ThetaLift.GoodProjectionLifts｝
-      - （小さい子 2、計 4 宣言）
-    - （小さい子 1、計 1 宣言）
-  - `New.Data.span_isShort_ramifiedSourceForm_eq_top` ［5］ ｛AutomorphicForm.RamifiedShortSpanning｝
-    - （小さい子 3、計 4 宣言）
 
 ### New.Filling.sqrt_secondMoment_compl_besselS_le：`New.Filling.sqrt_secondMoment_compl_besselS_le`（48）
 
@@ -1197,13 +1189,6 @@
     - （小さい子 11、計 15 宣言）
   - （小さい子 4、計 5 宣言）
 
-### New.Parameters.norm_jet_le_of_isVacuumCombination：`New.Parameters.norm_jet_le_of_isVacuumCombination`（20）
-
-- `New.Parameters.norm_jet_le_of_isVacuumCombination` → `New.Parameters.norm_jet_translate_le` ［20］ ｛JetEstimates.Kernels.GaloisJetBounds ×2｝
-  - `New.Parameters.IsJetConjugation.norm_map_intVacuum_le` → `New.Parameters.norm_omega_vac_le` ［10］ ｛JetEstimates.Kernels.GaloisJetBounds ×2｝
-    - （小さい子 4、計 6 宣言）
-  - （小さい子 5、計 6 宣言）
-
 ### New.Parameters.pairedOrbitLength_spec：`New.Parameters.pairedOrbitLength_spec`（20）
 
 - `New.Parameters.pairedOrbitLength_spec` ［20］ ｛ThetaFunction.Vacuum.ShortVectors｝
@@ -1213,11 +1198,18 @@
     - （小さい子 3、計 5 宣言）
   - （小さい子 6、計 7 宣言）
 
+### New.Parameters.norm_jet_le_of_isVacuumCombination：`New.Parameters.norm_jet_le_of_isVacuumCombination`（18）
+
+- `New.Parameters.norm_jet_le_of_isVacuumCombination` → `New.Parameters.norm_jet_translate_le` ［18］ ｛JetEstimates.Kernels.GaloisJetBounds ×2｝
+  - `New.Parameters.IsJetConjugation.norm_map_intVacuum_le` → `New.Parameters.norm_omega_vac_le` ［9］ ｛ThetaFunction.Vacuum.GaloisConjugation ×2｝
+    - （小さい子 4、計 5 宣言）
+  - （小さい子 5、計 6 宣言）
+
 ### New.Parameters.norm_jet_jetSeries_le_one：`New.Parameters.norm_jet_jetSeries_le_one`（18）
 
 - `New.Parameters.norm_jet_jetSeries_le_one` ［18］ ｛JetEstimates.Vacuum.Divisibility｝
-  - `New.CMLattice.norm_jet_thetaProd_pow_mul_le_one` ［12］ ｛JetEstimates.Vacuum.IntegralJetsAndStandardData｝
-    - `New.CMLattice.pderiv_mem_jetRing` ［5］ ｛JetEstimates.Vacuum.IntegralJetsAndStandardData｝
+  - `New.CMLattice.norm_jet_thetaProd_pow_mul_le_one` ［12］ ｛JetEstimates.Vacuum.ThetaProductJets｝
+    - `New.CMLattice.pderiv_mem_jetRing` ［5］ ｛ThetaFunction.FormalGroup.JetRing｝
       - （小さい子 4、計 4 宣言）
     - （小さい子 6、計 6 宣言）
   - （小さい子 4、計 5 宣言）
@@ -1228,6 +1220,13 @@
   - `New.Filling.exists_classUnipotent_frameMatrix_eq` ［6］ ｛PoincareMap.Terms.Cutoffs.ReducedPoints｝
     - （小さい子 5、計 5 宣言）
   - （小さい子 5、計 8 宣言）
+
+### New.Data.signedIndexAtLe_projectedPoincare：`New.Data.signedIndexAtLe_projectedPoincare`（17）
+
+- `New.Data.signedIndexAtLe_projectedPoincare` ［17］ ｛UpperBound.TheoremAIndex｝
+  - `_private.New.UpperBound.TheoremAIndex.0.New.Data.colengthDvd_comap_zpow_smul_projectedPoincare` ［5］ ｛UpperBound.TheoremAIndex｝
+    - （小さい子 1、計 4 宣言）
+  - （小さい子 7、計 11 宣言）
 
 ### New.Data.IsChainDatum.expandedChainDatum_spec：`New.Data.IsChainDatum.expandedChainDatum_spec`（16）
 
@@ -1241,13 +1240,6 @@
 - `New.Floors.Gauge.lintegral_mul_invDepthWeight_le` → `New.Floors.Gauge.lintegral_invDepthWeight_le` → `New.Floors.Gauge.lintegral_invDepthWeight_succ_le` → `New.Floors.Gauge.lintegral_depth_pow_section_le` ［15］ ｛PoincareMap.LocalDensities.Places.FrameDepth ×4｝
   - （小さい子 10、計 11 宣言）
 
-### New.Parameters.exists_isJetConjugation：`New.Parameters.exists_isJetConjugation`（15）
-
-- `New.Parameters.exists_isJetConjugation` ［15］ ｛JetEstimates.Kernels.GaloisJetBounds｝
-  - `New.Parameters.exists_isJetConjugate_translates` ［10］ ｛ThetaFunction.Vacuum.IntegralVacuum｝
-    - （小さい子 7、計 9 宣言）
-  - （小さい子 4、計 4 宣言）
-
 ### New.Filling.isLatticeOfRank_and_pairDiscriminant_le：`New.Filling.isLatticeOfRank_and_pairDiscriminant_le`（14）
 
 - `New.Filling.isLatticeOfRank_and_pairDiscriminant_le` → `New.Filling.submoduleIndex_pairLattice_dvd_torsionIndex` → `New.Filling.map_commonPart_le` → `New.Filling.sub_one_mulVec_mem_colSpan_isotropicFramePair` → `New.Filling.exists_sub_one_mul_eq_isotropicFramePair_mul_add` ［14］ ｛PoincareMap.RemainingTerms.Links.Gain ×5｝
@@ -1256,6 +1248,11 @@
 ### New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts：`New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts`（13）
 
 - `New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts` → `New.Floors.IntegralPlace.IsLargeLatticeData.exists_stableProducts_eq_unit_mul_integers` ［13］ ｛PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.FramesFiniteDepth ×2｝
+  - （小さい子 7、計 9 宣言）
+
+### New.Parameters.exists_isJetConjugation：`New.Parameters.exists_isJetConjugation`（12）
+
+- `New.Parameters.exists_isJetConjugation` → `New.Parameters.exists_isJetConjugate_translates` ［12］ ｛ThetaFunction.Vacuum.GaloisConjugation、ThetaFunction.Vacuum.IntegralVacuum｝
   - （小さい子 7、計 9 宣言）
 
 ### New.Filling.HasCellRank.finrank_linkedX₀_add_sub：`New.Filling.HasCellRank.finrank_linkedX₀_add_sub`（12）
@@ -1294,477 +1291,496 @@
 
 そのファイルの New の宣言のうち、主定理の閉包に入るものを、どの枝に属するかで数える。純度＝一番多い枝の割合。純度が低いファイルは、複数の枝の宣言が同じファイルに置かれている。
 
-| ファイル | 宣言 | 純度 | 主な枝 | C | A | シーソー恒等式 | New.Data.exists_le_finrank_iSup_map_goodPoincare | New.Filling.enorm_amplitudeSum_mul_le | New.Filling.sum_termSize_mul_le | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective | New.Data.besselSystem | New.Data.hasAmplitudeBlocks_scaledPoincare | New.Filling.nonempty_linkSplitting | New.Parameters.hasNormalForm_atRoot | New.Data.instIsAdmissibleEFilling | New.DiscreteSeries.IsSteep.stationaryMatrices_spec | A | New.Filling.sqrt_secondMoment_compl_besselS_le | New.Floors.Gauge.lintegral_le_of_shells | New.Data.isNearIsometry_e₀_comp_scaledPoincare | New.Filling.lintegral_classCutoff_eq_unipotentCovolume | New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul | New.Data.besselAveragePoint_spec | New.Filling.pairDiscriminant_sq_le | New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le | New.Filling.exists_lifts_linkDiscSq_le | New.normalizedBesselAverage_spec | New.Filling.exists_isFillingData | New.Filling.card_reducedImage_besselU | New.Parameters.norm_jet_le_of_isVacuumCombination | New.Parameters.pairedOrbitLength_spec | New.Parameters.norm_jet_jetSeries_le_one | New.Filling.isBoxPartitionOfUnity_reducedIndicator | New.Data.IsChainDatum.expandedChainDatum_spec | New.Floors.Gauge.lintegral_mul_invDepthWeight_le | New.Parameters.exists_isJetConjugation | New.Filling.isLatticeOfRank_and_pairDiscriminant_le | New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts | New.Filling.HasCellRank.finrank_linkedX₀_add_sub | New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts | New.CMLattice.negLogThetaFrobeniusQuotient_spec | New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads | New.Data.trace_heckeOnGood_eq | New.Floors.Gauge.pivotL1Norm_sq_le_of_deep | 共有 | 骨格より上 |
-|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `AutomorphicForm.ChosenLevelPlaces` | 2 | 100% | C | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `AutomorphicForm.ClassCounts.ClassCount` | 5 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |
-| `AutomorphicForm.ClassCounts.ClassNumberBounds` | 2 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
-| `AutomorphicForm.Forms` | 7 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 7 |  |
-| `AutomorphicForm.GaugeBounds` | 4 | 100% | A |  | 4 |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `AutomorphicForm.GoodFormMultiplicities` | 10 | 50% | C | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  | 1 |  |
-| `AutomorphicForm.GoodProjection` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `AutomorphicForm.HeckeEdgeCoordinates` | 16 | 100% | A |  | 16 |  |  |  |  |  |  |  |  |  |  |  | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `AutomorphicForm.HeckeEdges` | 41 | 100% | A |  | 41 |  |  |  |  |  |  |  |  |  |  |  | 41 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `AutomorphicForm.HeckeEigensystems` | 46 | 57% | C | 26 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  | 15 |  |
-| `AutomorphicForm.LevelTrace` | 8 | 50% | シーソー恒等式 |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
-| `AutomorphicForm.Levels.ChosenLevel` | 5 | 80% | 共有 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
-| `AutomorphicForm.Levels.ExchangeModuli` | 5 | 100% | C | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `AutomorphicForm.Levels.FirstFactorModulus` | 1 | 100% | C | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `AutomorphicForm.Levels.IntegralAsCosetSum` | 20 | 100% | シーソー恒等式 |  |  | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `AutomorphicForm.Levels.LevelPrimeColength` | 9 | 100% | A |  | 9 |  |  |  |  |  |  |  |  |  |  |  | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `AutomorphicForm.Levels.LevelPrimeSourceForms` | 9 | 100% | A |  | 9 |  |  |  |  |  |  |  |  |  |  |  | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `AutomorphicForm.Levels.SourceLevel` | 5 | 80% | 共有 |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
-| `AutomorphicForm.Levels.SourceLevelMembership` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `AutomorphicForm.Levels.TwistLevelContainment` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `AutomorphicForm.Levels.TwistLevels` | 12 | 58% | シーソー恒等式 | 1 |  | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
-| `AutomorphicForm.Levels.UpOperator` | 8 | 100% | A |  | 8 |  |  |  |  |  |  |  |  |  |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `AutomorphicForm.MarkedHeckeOperators` | 3 | 100% | A |  | 3 |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `AutomorphicForm.RamifiedShortSpanning` | 5 | 100% | A |  | 5 |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `AutomorphicForm.RamifiedSourceForms.Integrality` | 2 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
-| `AutomorphicForm.RamifiedSourceForms.RamificationProjection` | 39 | 97% | 共有 |  | 1 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 38 |  |
-| `AutomorphicForm.RamifiedSourceForms.ScalingPrimitives` | 6 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
-| `AutomorphicForm.ShortForms` | 7 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 7 |  |
-| `AutomorphicForm.SourceForms` | 3 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
-| `AutomorphicForm.Spaces.GradedLiftSpaces` | 17 | 94% | 共有 |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 16 |  |
-| `AutomorphicForm.Spaces.LiftTowerGrading` | 8 | 62% | シーソー恒等式 |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
-| `Criterion` | 1 | 100% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |
-| `ElementaryDivisors.AveragingMap` | 34 | 100% | A |  | 34 |  |  |  |  |  |  |  |  |  |  |  | 34 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ElementaryDivisors.DeepForms` | 49 | 100% | A |  | 49 |  |  |  |  |  |  |  |  |  |  |  | 49 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ElementaryDivisors.DefectCount` | 45 | 100% | A |  | 45 |  |  |  |  |  |  |  |  |  |  |  | 45 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ElementaryDivisors.Edges` | 42 | 100% | A |  | 42 |  |  |  |  |  |  |  |  |  |  |  | 42 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ElementaryDivisors.ElementaryDivisorTheorem` | 77 | 100% | A |  | 77 |  |  |  |  |  |  |  |  |  |  |  | 77 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ElementaryDivisors.FrobeniusFactors` | 47 | 100% | A |  | 47 |  |  |  |  |  |  |  |  |  |  |  | 47 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ElementaryDivisors.InvariantAverage` | 71 | 100% | A |  | 71 |  |  |  |  |  |  |  |  |  |  |  | 71 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ElementaryDivisors.PieriCone` | 25 | 100% | A |  | 25 |  |  |  |  |  |  |  |  |  |  |  | 25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ElementaryDivisors.RootLemma` | 98 | 100% | A |  | 98 |  |  |  |  |  |  |  |  |  |  |  | 98 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ElementaryDivisors.TwistingData` | 40 | 100% | A |  | 40 |  |  |  |  |  |  |  |  |  |  |  | 40 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Exchange.ConeImage` | 25 | 100% | C | 25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Exchange.DeterminantProducts.StackedDeterminant` | 1 | 100% | C | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Exchange.DeterminantProducts.TwoSidedSubstitution` | 10 | 100% | C | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Exchange.EquivariantDifference` | 16 | 100% | C | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Exchange.ExplicitMatching.DefiniteExchange` | 39 | 100% | C | 39 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Exchange.ExplicitMatching.ModifiedKernelDecay` | 1 | 100% | C | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Exchange.FirstExchange` | 1 | 100% | C | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Exchange.LargeTriple` | 48 | 100% | C | 48 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Exchange.MatchingPartners` | 34 | 100% | C | 34 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Exchange.NegativeIndices` | 19 | 100% | C | 19 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Exchange.PeriodAtOne` | 10 | 100% | C | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Exchange.RealVectors` | 56 | 100% | C | 56 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Exchange.RemovingPlanes` | 22 | 100% | C | 22 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Exchange.Setup` | 6 | 100% | C | 6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Exchange.StableSpacesStandardData` | 24 | 100% | C | 24 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Exchange.TheoremForPartners` | 32 | 100% | C | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Exchange.VanishingDescends` | 5 | 100% | C | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Auxiliary.PrimeSets` | 1 | 100% | C | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.FirstOrder.AuxiliaryPrimeTie` | 15 | 100% | C | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.FirstOrder.ClearingBound` | 4 | 100% | C | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.FirstOrder.DenominatorBound` | 58 | 100% | C | 58 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.FirstOrder.EvenClasses` | 13 | 100% | C | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.FirstOrder.FittingBlock` | 35 | 100% | C | 35 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.FirstOrder.HeckeStrings` | 19 | 100% | C | 19 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.FirstOrder.KummerMaps` | 74 | 100% | C | 74 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.FirstOrder.OnePrime` | 67 | 100% | C | 67 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.FirstOrder.RibetElement` | 11 | 100% | C | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.FirstOrder.RibetLemma` | 20 | 100% | C | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.FirstOrder.RibetMatrices` | 69 | 100% | C | 69 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.FirstOrder.RibetMethod` | 20 | 100% | C | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.FirstOrder.TateTwistCocycles` | 5 | 100% | C | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.FirstOrder.TiedTraces` | 46 | 100% | C | 46 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.FirstOrder.TraceRelations` | 32 | 100% | C | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.FirstOrder.TrianglePrimes` | 38 | 100% | C | 38 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.FitTwistsExist` | 20 | 100% | C | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.GaloisRepresentations.AttachedRepresentations` | 26 | 100% | C | 26 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.GaloisRepresentations.BaseLevelOfLabel` | 23 | 100% | C | 23 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.GaloisRepresentations.LocalLattices` | 15 | 100% | C | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.GaloisRepresentations.RowsAndColumnsFromLabels` | 36 | 100% | C | 36 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.GaloisRepresentations.RowsFromEigensystems` | 16 | 100% | C | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.GaloisRepresentations.SelmerHypotheses` | 78 | 100% | C | 78 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Lifting.CupOrthogonalityBounds` | 27 | 100% | C | 27 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Lifting.CupProductBound` | 67 | 100% | C | 67 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Lifting.CutExponentBounds` | 51 | 100% | C | 51 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Lifting.DeepPoints` | 12 | 100% | C | 12 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Lifting.ExponentLattices` | 83 | 100% | C | 83 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Lifting.FewLowJumps` | 32 | 100% | C | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Lifting.HodgeExpansion` | 36 | 100% | C | 36 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Lifting.LongGap` | 22 | 100% | C | 22 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Lifting.SafeMoves` | 45 | 100% | C | 45 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Lifting.SidePoints` | 57 | 100% | C | 57 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Lifting.TameCharts` | 33 | 100% | C | 33 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.LocalLoss.Basic` | 45 | 100% | C | 45 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.LocalLoss.CrystallineCocycles` | 33 | 100% | C | 33 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.LocalLoss.CrystallineDefect` | 21 | 100% | C | 21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.LocalLoss.TateDualBound` | 9 | 100% | C | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Selmer.AuxiliaryPrimes` | 42 | 100% | C | 42 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Selmer.AuxiliaryTwists` | 2 | 100% | C | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Selmer.ClassSums` | 22 | 100% | C | 22 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Selmer.Descent` | 32 | 100% | C | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Selmer.GeneralTheorem` | 30 | 100% | C | 30 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Selmer.LValueSystems` | 19 | 100% | C | 19 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Selmer.Line` | 48 | 100% | C | 48 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Selmer.MainSummands` | 17 | 100% | C | 17 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Selmer.Mirror` | 27 | 100% | C | 27 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Selmer.OneSystem` | 41 | 100% | C | 41 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Selmer.RootsOfUnity` | 43 | 100% | C | 43 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Selmer.SelmerData` | 76 | 100% | C | 76 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Selmer.StickelbergerLine` | 31 | 100% | C | 31 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Selmer.StickelbergerSystems` | 29 | 100% | C | 29 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Selmer.TiedSelmerLengths` | 30 | 100% | C | 30 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Selmer.TwistingTheorem` | 11 | 100% | C | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Selmer.Untied` | 25 | 100% | C | 25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `GoodTwists.Statement` | 17 | 100% | C | 17 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `JetEstimates.AlgebraicPartIntegrality` | 18 | 100% | C | 18 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `JetEstimates.Divisibility.JetExponent` | 10 | 100% | A |  | 10 |  |  |  |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `JetEstimates.Divisibility.MinorJetDivisibility` | 34 | 100% | A |  | 34 |  |  |  |  |  |  |  |  |  |  |  | 34 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `JetEstimates.Divisibility.NeighborLiftValuation` | 14 | 100% | A |  | 14 |  |  |  |  |  |  |  |  |  |  |  | 14 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `JetEstimates.Divisibility.NullFrames` | 38 | 100% | A |  | 38 |  |  |  |  |  |  |  |  |  |  |  | 38 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `JetEstimates.Divisibility.StandardLiftValuation` | 1 | 100% | A |  | 1 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `JetEstimates.HeckeValues.AlgebraicPartJetBounds` | 15 | 100% | C | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `JetEstimates.HeckeValues.PairLiftGaloisEquivariance` | 1 | 100% | C | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `JetEstimates.Kernels.DefiniteKernelSize` | 17 | 100% | C | 17 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `JetEstimates.Kernels.GaloisJetBounds` | 38 | 53% | New.Parameters.norm_jet_le_of_isVacuumCombination | 2 | 1 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  | 20 |  |  |  |  |  | 5 |  |  |  |  |  |  |  |  | 10 |  |
-| `JetEstimates.Kernels.LevelPrimeLiftValuation` | 3 | 100% | A |  | 3 |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `JetEstimates.Kernels.Substitutions` | 1 | 100% | C | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `JetEstimates.Kernels.ThetaLiftGauge` | 18 | 56% | C | 10 | 3 |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |
-| `JetEstimates.Sharpness.BoundAttained` | 20 | 100% | C | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `JetEstimates.Sharpness.Cases` | 36 | 100% | C | 36 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `JetEstimates.Sharpness.Couplings` | 41 | 100% | C | 41 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `JetEstimates.Sharpness.LeastValuation` | 40 | 100% | C | 40 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `JetEstimates.Sharpness.NearPairs` | 44 | 98% | C | 43 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `JetEstimates.Sharpness.OneCurve` | 28 | 100% | C | 28 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `JetEstimates.Vacuum.Divisibility` | 7 | 71% | A |  | 5 |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `JetEstimates.Vacuum.IntegralJetsAndStandardData` | 17 | 65% | New.Parameters.norm_jet_jetSeries_le_one |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
-| `Lattice.Colength` | 15 | 100% | A |  | 15 |  |  |  |  |  |  |  |  |  |  |  | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Lattice.FiniteZeroTermLattice` | 8 | 100% | シーソー恒等式 |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Lattice.Frequency` | 12 | 100% | シーソー恒等式 |  |  | 12 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Lattice.GluedLevel` | 5 | 100% | シーソー恒等式 |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Lattice.GradedLattices` | 21 | 95% | 共有 |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 20 |  |
-| `Lattice.Heights` | 16 | 81% | C | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
-| `Lattice.IntegralMatrixScaling` | 2 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
-| `Lattice.ParahoricCosets` | 2 | 100% | A |  | 2 |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Lattice.Sandwich` | 11 | 100% | シーソー恒等式 |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Lattice.StandardLines` | 31 | 100% | シーソー恒等式 |  |  | 31 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Lattice.TwistedLattice` | 48 | 56% | 共有 | 15 | 6 |  |  |  |  |  |  |  |  |  |  |  | 6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 27 |  |
-| `LowerBound.AuxiliaryForms.DeepLevelPeriods` | 25 | 100% | C | 25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.AuxiliaryForms.DeepLevelVanishing` | 32 | 100% | C | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.AuxiliaryForms.DiagonalTurns` | 45 | 100% | C | 45 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.AuxiliaryForms.FirstPath` | 16 | 100% | C | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.AuxiliaryForms.GridFirstColumns` | 40 | 100% | C | 40 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.AuxiliaryForms.LastPath` | 70 | 100% | C | 70 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.AuxiliaryForms.SpanningForms` | 38 | 100% | C | 38 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.AuxiliaryForms.Turns` | 82 | 100% | C | 82 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.Chain.ChainDeterminant` | 24 | 100% | C | 24 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.Chain.ChainNorms` | 32 | 100% | C | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.Chain.GridPaths` | 51 | 100% | C | 51 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.Chain.Moduli` | 34 | 100% | C | 34 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.Chain.PathData` | 89 | 100% | C | 89 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.Chain.TriangleLifts` | 55 | 100% | C | 55 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.Chain.TriangleNorms` | 39 | 97% | C | 38 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `LowerBound.ComparisonData` | 55 | 100% | C | 55 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.ComparisonHeights.LiftVolumeHeight` | 39 | 100% | C | 39 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.ComparisonOperator.CarrierClassSumIntegral` | 15 | 100% | C | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.ComparisonOperator.CarrierFormExchanges` | 43 | 100% | C | 43 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.ComparisonOperator.FirstFactorBounds` | 22 | 100% | C | 22 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.ComparisonOperator.GluedForms` | 13 | 100% | C | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.ComparisonOperator.GluedLattices` | 65 | 100% | C | 65 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.ComparisonOperator.GluingMaps` | 69 | 100% | C | 69 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.ComparisonOperator.LineCoordinates` | 45 | 100% | C | 45 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.ComparisonOperator.PeriodsOfFalseLifts` | 15 | 100% | C | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.ComparisonOperator.ProductsSpan` | 27 | 100% | C | 27 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.ComparisonOperator.ThetaKernelEstimates` | 29 | 100% | C | 29 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.Exchange.OneSquare` | 46 | 100% | C | 46 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.Exchange.SquareLaw` | 35 | 100% | C | 35 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.FalseLifts.HyperbolicPlaneStep` | 19 | 100% | C | 19 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.FalseLifts.InitialDescentVanishing` | 114 | 100% | C | 114 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.HeckeValues.HeckeRatioHeightBounds` | 33 | 100% | C | 33 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.HeckeValues.LiftHeights` | 5 | 100% | C | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.Multiplicities.RallisHeckeOperator` | 18 | 100% | C | 18 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.Twist.LongForms` | 10 | 100% | C | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.Twist.TargetLatticeVolume` | 1 | 100% | C | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound.TwistRatios.TwistedValueHeightBound` | 1 | 100% | C | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `MainInequality` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `NumberTheory.Fields.ChosenIdeles` | 11 | 64% | シーソー恒等式 |  |  | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
-| `NumberTheory.Fields.ChosenPlaces` | 43 | 91% | 共有 | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 39 |  |
-| `NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily` | 2 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
-| `NumberTheory.Fields.ChosenPlaces.ChosenPlaceIdeal` | 3 | 67% | 共有 |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
-| `NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders` | 17 | 94% | 共有 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 16 |  |
-| `NumberTheory.Fields.ChosenPlaces.CriticalPairRamification` | 1 | 100% | C | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `NumberTheory.Fields.ChosenPlaces.PadicGeneratorNorm` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `NumberTheory.Fields.CriticalPairs` | 25 | 100% | C | 25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `NumberTheory.Fields.DataExistence.Existence` | 123 | 100% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 123 |
-| `NumberTheory.Fields.DataExistence.LevelRange` | 1 | 100% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |
-| `NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds` | 6 | 67% | 共有 | 1 | 1 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
-| `NumberTheory.Fields.FieldSizes.JetSizeBound` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `NumberTheory.Fields.FrobeniusCycles` | 12 | 100% | A |  | 12 |  |  |  |  |  |  |  |  |  |  |  | 12 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `NumberTheory.Fields.IntegralVectorCounts` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `NumberTheory.Fields.LevelPrimeCharacters` | 10 | 100% | A |  | 10 |  |  |  |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `NumberTheory.Fields.LevelPrimePlaces` | 8 | 100% | A |  | 8 |  |  |  |  |  |  |  |  |  |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `NumberTheory.Fields.LiftWeightsLevelsAndTwists` | 51 | 90% | 共有 | 3 |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 46 |  |
-| `NumberTheory.Fields.MarkedPlaces` | 62 | 100% | A |  | 62 |  |  |  |  |  |  |  |  |  |  |  | 62 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `NumberTheory.Fields.PadicPlaces` | 1 | 100% | C | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `NumberTheory.Fields.PrimeDecomposition` | 83 | 70% | 共有 |  | 5 |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 58 | 20 |
-| `NumberTheory.Fields.SplitLevel.EmbeddedMatrices` | 11 | 100% | A |  | 11 |  |  |  |  |  |  |  |  |  |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `NumberTheory.Fields.SplitLevel.MatrixReduction` | 20 | 55% | 共有 |  | 9 |  |  |  |  |  |  |  |  |  |  |  | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |
-| `NumberTheory.Fields.SplitLevel.ResidueData` | 35 | 100% | A |  | 35 |  |  |  |  |  |  |  |  |  |  |  | 35 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `NumberTheory.Fields.SplitLevel.Residues` | 16 | 69% | 共有 |  | 5 |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |
-| `NumberTheory.Fields.SplitLevel.ScalarFinAtPlace` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `NumberTheory.Fields.SplitLevel.SplitPrimeValuations` | 3 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
-| `NumberTheory.Fields.SplitLevel.SquarefreeIdeles` | 4 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
-| `NumberTheory.Fields.WeilData` | 37 | 92% | 共有 | 2 |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 34 |  |
-| `NumberTheory.LValues.TwistRatio.CriticalPairRatio` | 1 | 100% | C | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `NumberTheory.LValues.TwistRatio.LValueRatios` | 9 | 100% | C | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `NumberTheory.PrimeSums` | 2 | 50% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 | 1 |
-| `NumberTheory.Size.ExceptionalPrimeBounds` | 3 | 100% | A |  | 3 |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `NumberTheory.Size.LocalPrimeSums` | 2 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
-| `NumberTheory.Size.PrimeLossBounds` | 35 | 57% | A |  | 20 |  |  |  |  |  |  |  |  |  |  |  | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 15 |  |
-| `NumberTheory.Size.PrimeSumBounds` | 5 | 60% | 共有 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
-| `NumberTheory.Size.PrimeSumRemainder` | 28 | 46% | 骨格より上 |  | 7 |  |  |  |  |  |  |  |  |  |  |  | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 8 | 13 |
-| `NumberTheory.Twist.TrivialTwist` | 4 | 100% | C | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `NumberTheory.Zeros.PrimeError` | 23 | 87% | 骨格より上 |  | 2 |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 | 20 |
-| `NumberTheory.Zeros.PrimeNumberTheorem` | 11 | 100% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 11 |
-| `OneSidedBound` | 9 | 100% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 9 |
-| `PoincareMap.Abstract.HilbertSchmidt` | 23 | 83% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 19 |  |
-| `PoincareMap.Abstract.SieveSystem` | 23 | 83% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 19 |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
-| `PoincareMap.BesselFunctions.Average` | 18 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 18 |  |
-| `PoincareMap.BesselFunctions.Basic.BesselBasic` | 109 | 86% | 共有 |  |  |  | 2 | 7 |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  | 1 |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  | 94 |  |
-| `PoincareMap.BesselFunctions.Basic.FrameDiscriminant` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `PoincareMap.BesselFunctions.CutTailBound` | 28 | 75% | New.normalizedBesselAverage_spec |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
-| `PoincareMap.BesselFunctions.LargeFunction` | 52 | 50% | 共有 |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  | 24 |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 26 |  |
-| `PoincareMap.BesselFunctions.Orthonormality` | 7 | 57% | New.Data.besselSystem |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
-| `PoincareMap.BesselFunctions.Periods.GaussianShape` | 18 | 100% | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective |  |  |  |  |  |  | 18 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.BesselFunctions.Periods.LaplacePhase` | 13 | 85% | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective |  |  |  |  |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
-| `PoincareMap.BesselFunctions.Periods.Localization` | 41 | 100% | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective |  |  |  |  |  |  | 41 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.BesselFunctions.Periods.MinorSecondOrder` | 48 | 100% | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective |  |  |  |  |  |  | 48 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.BesselFunctions.Periods.OneMinor` | 35 | 100% | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective |  |  |  |  |  |  | 35 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.BesselFunctions.Periods.Periods` | 22 | 95% | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective |  |  |  |  |  |  | 21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `PoincareMap.BesselFunctions.Periods.PositionGroup` | 34 | 35% | C | 12 |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 12 |  |
-| `PoincareMap.BesselFunctions.Periods.Positions` | 47 | 72% | 共有 |  |  |  |  |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 34 |  |
-| `PoincareMap.BesselFunctions.Periods.StationaryPosition` | 59 | 88% | New.DiscreteSeries.IsSteep.stationaryMatrices_spec |  |  |  |  |  |  |  |  |  |  |  |  | 52 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 7 |  |
-| `PoincareMap.BesselFunctions.SchurBound` | 12 | 100% | New.Data.besselSystem |  |  |  |  |  |  |  | 12 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.LocalDensities.FinitePlaces.BesselVector` | 41 | 71% | 共有 |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  | 29 |  |
-| `PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.BesselFiniteDepth` | 1 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.FramesFiniteDepth` | 26 | 35% | New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts |  |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 7 |  |  |  |  |  |  |  |  |  |  |  |  | 9 |  |  |  |  |  |  | 2 |  |
-| `PoincareMap.LocalDensities.FinitePlaces.FiniteShells` | 29 | 48% | New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le |  |  |  | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 14 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
-| `PoincareMap.LocalDensities.FinitePlaces.StandardLevel.BesselStandardLevel` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `PoincareMap.LocalDensities.FinitePlaces.StandardLevel.FramesStandardLevel` | 57 | 84% | 共有 |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 48 |  |
-| `PoincareMap.LocalDensities.Places.Correlations` | 59 | 92% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  |  | 54 |  |
-| `PoincareMap.LocalDensities.Places.Densities` | 33 | 97% | 共有 |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 32 |  |
-| `PoincareMap.LocalDensities.Places.FrameDepth` | 45 | 42% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  | 6 |  |  |  | 2 | 19 |  |
-| `PoincareMap.LocalDensities.Places.Gains` | 21 | 38% | New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 8 |  | 5 | 7 |  |
-| `PoincareMap.LocalDensities.Places.Lengths` | 66 | 95% | 共有 |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  | 63 |  |
-| `PoincareMap.LocalDensities.Places.OneFrame` | 32 | 56% | New.Floors.Gauge.lintegral_le_of_shells |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 18 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 | 11 |  |
-| `PoincareMap.LocalDensities.Places.PlaceData` | 71 | 94% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 67 |  |
-| `PoincareMap.LocalDensities.Places.QuadricPlancherel` | 10 | 80% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  | 8 |  |
-| `PoincareMap.LocalDensities.Places.QuadricVolumes` | 25 | 60% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  | 15 |  |
-| `PoincareMap.LocalDensities.Places.Shells` | 12 | 83% | New.Floors.Gauge.lintegral_le_of_shells |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
-| `PoincareMap.LocalDensities.Places.TwoGauges` | 11 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |
-| `PoincareMap.LocalDensities.RealPlace.RealBandLimits` | 27 | 100% | New.Data.besselSystem |  |  |  |  |  |  |  | 27 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.LocalDensities.RealPlace.RealPlaceGauge` | 74 | 100% | New.Data.besselSystem |  |  |  |  |  |  |  | 74 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.LocalDensities.RealPlace.RealShells` | 40 | 100% | New.Data.besselSystem |  |  |  |  |  |  |  | 40 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.NearIsometry.ReductionNearIsometry` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `PoincareMap.NearIsometry.SecondMomentNearIsometry` | 15 | 47% | 共有 |  |  |  | 1 |  |  |  |  | 1 |  |  |  |  |  |  |  | 6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 7 |  |
-| `PoincareMap.PoincareSeries.BesselFormula` | 26 | 62% | 共有 |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 16 |  |
-| `PoincareMap.PoincareSeries.BesselPeriod` | 6 | 83% | 共有 |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |
-| `PoincareMap.PoincareSeries.FillingAdmissible` | 26 | 88% | New.Data.instIsAdmissibleEFilling |  |  |  |  |  |  |  |  |  |  |  | 23 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
-| `PoincareMap.PoincareSeries.FillingData` | 34 | 68% | 共有 |  |  |  |  |  |  |  | 6 |  |  |  | 1 |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 23 |  |
-| `PoincareMap.PoincareSeries.FrameMass` | 20 | 100% | New.Data.instIsAdmissibleEFilling |  |  |  |  |  |  |  |  |  |  |  | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.PoincareSeries.PoincareSeries` | 68 | 49% | 共有 |  |  |  |  |  |  |  |  | 33 |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 33 |  |
-| `PoincareMap.PoincareSeries.SeriesPeriod` | 43 | 77% | New.Data.hasAmplitudeBlocks_scaledPoincare |  |  |  |  |  |  |  |  | 33 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 10 |  |
-| `PoincareMap.RemainingTerms.Count.ColumnLattice` | 16 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.RemainingTerms.Count.Count` | 15 | 100% | New.Filling.sum_termSize_mul_le |  |  |  |  |  | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.RemainingTerms.Count.FrameCount` | 35 | 97% | New.Filling.sum_termSize_mul_le |  |  |  |  |  | 34 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `PoincareMap.RemainingTerms.Count.FrameParts` | 42 | 90% | New.Filling.sum_termSize_mul_le |  |  |  |  |  | 38 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
-| `PoincareMap.RemainingTerms.Count.FramesOverLattice` | 26 | 100% | New.Filling.sum_termSize_mul_le |  |  |  |  |  | 26 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.RemainingTerms.Count.LatticesOfCorank` | 30 | 100% | New.Filling.sum_termSize_mul_le |  |  |  |  |  | 30 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.RemainingTerms.Data.Data` | 17 | 94% | 共有 |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 16 |  |
-| `PoincareMap.RemainingTerms.Data.OrbitSize` | 15 | 67% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |
-| `PoincareMap.RemainingTerms.Lattices.Discriminants` | 59 | 59% | 共有 |  |  |  |  |  | 24 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 35 |  |
-| `PoincareMap.RemainingTerms.Lattices.SiegelLemma` | 43 | 49% | 共有 |  |  |  |  |  | 14 |  |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 21 |  |
-| `PoincareMap.RemainingTerms.Links.CommonLinkLattice` | 30 | 50% | New.Filling.nonempty_linkSplitting |  |  |  |  |  |  |  |  |  | 15 |  |  |  |  |  |  |  |  |  |  | 13 |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  | 1 |  |
-| `PoincareMap.RemainingTerms.Links.Gain` | 35 | 49% | New.Filling.pairDiscriminant_sq_le |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 17 |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |  |  |  |  |  |  | 6 |  |
-| `PoincareMap.RemainingTerms.Links.LinkLattice` | 35 | 43% | New.Filling.exists_lifts_linkDiscSq_le |  |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  | 15 |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  | 9 |  |
-| `PoincareMap.RemainingTerms.Links.LinkVectors` | 19 | 89% | New.Filling.nonempty_linkSplitting |  |  |  |  |  |  |  |  |  | 17 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  | 1 |  |
-| `PoincareMap.RemainingTerms.Links.OrthogonalLifts` | 26 | 54% | 共有 |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 14 |  |
-| `PoincareMap.RemainingTerms.OpenCell.GramSection` | 59 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 59 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.RemainingTerms.OpenCell.MeanValue` | 35 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 35 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.RemainingTerms.OpenCell.OpenCellBound` | 45 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 45 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.RemainingTerms.OpenCell.OpenCellPairing` | 10 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.RemainingTerms.OpenCell.SobolevBound` | 28 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 28 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.RemainingTerms.Schur.OneRealPlace` | 77 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 77 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.RemainingTerms.Schur.SchurOrbit` | 38 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 38 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.RemainingTerms.Schur.SchurTest` | 15 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.RemainingTerms.Schur.Size.RemainingTermsSize` | 25 | 60% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  | 1 | 15 |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |
-| `PoincareMap.RemainingTerms.Schur.Size.SecondMomentSize` | 2 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
-| `PoincareMap.RemainingTerms.SquareExpansion` | 40 | 50% | 共有 |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 20 |  |
-| `PoincareMap.RemainingTerms.Sum` | 26 | 35% | 共有 |  |  |  |  | 1 | 8 |  |  |  |  |  |  |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 9 |  |
-| `PoincareMap.SecondMoment.BadTypes` | 6 | 100% | New.Data.isNearIsometry_e₀_comp_scaledPoincare |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.SecondMoment.Moments` | 39 | 59% | New.Data.isNearIsometry_e₀_comp_scaledPoincare |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  | 23 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 15 |  |
-| `PoincareMap.Terms.Cells.BorderedDeterminant` | 48 | 88% | 共有 |  |  |  |  | 2 | 1 |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 42 |  |
-| `PoincareMap.Terms.Cells.Link` | 78 | 94% | 共有 |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  | 73 |  |
-| `PoincareMap.Terms.Cells.Terms` | 57 | 88% | 共有 |  |  |  |  | 5 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 50 |  |
-| `PoincareMap.Terms.Contributing.Climbing` | 75 | 56% | 共有 |  |  |  | 10 |  |  |  |  |  | 20 |  |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 42 |  |
-| `PoincareMap.Terms.Contributing.ReducedGroups` | 28 | 79% | New.Filling.card_reducedImage_besselU |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  | 22 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
-| `PoincareMap.Terms.Contributing.TermStructure` | 72 | 60% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 18 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |  |  |  |  | 43 |  |
-| `PoincareMap.Terms.Cutoffs.AmplitudeSums` | 38 | 89% | 共有 |  |  |  |  | 1 |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 34 |  |
-| `PoincareMap.Terms.Cutoffs.CutoffIntegral` | 42 | 90% | New.Filling.lintegral_classCutoff_eq_unipotentCovolume |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 38 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
-| `PoincareMap.Terms.Cutoffs.Packing` | 16 | 94% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  | 15 |  |
-| `PoincareMap.Terms.Cutoffs.ReducedPoints` | 30 | 53% | 共有 |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 13 |  |  |  |  |  |  |  |  |  |  |  | 16 |  |
-| `PoincareMap.Terms.Setting.AdelicMatrices` | 4 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
-| `PoincareMap.Terms.Setting.BesselLevelStructure` | 79 | 96% | 共有 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 76 |  |
-| `PoincareMap.Terms.Setting.Box.BoxMeasurability` | 1 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `PoincareMap.Terms.Setting.Box.UnfoldingBox` | 15 | 93% | 共有 |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 14 |  |
-| `PoincareMap.Terms.Setting.FillingDataAndTerms` | 149 | 95% | 共有 |  |  |  | 3 | 2 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  | 141 |  |
-| `PoincareMap.Terms.Setting.FillingLevel.FillingChosenPlaces` | 5 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |
-| `PoincareMap.Terms.Setting.FillingLevel.FillingLevelComparison` | 3 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
-| `PoincareMap.Terms.Setting.FillingLevel.FillingLevelData` | 32 | 53% | New.Filling.exists_isFillingData |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 17 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 15 |  |
-| `PoincareMap.Terms.Setting.FillingLevel.FillingLocalCharacter` | 2 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
-| `Setting.AdmissibleData` | 83 | 61% | 骨格より上 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 31 | 51 |
-| `Setting.CMConstants.CMCurve` | 3 | 67% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 | 2 |
-| `Setting.CMConstants.VacuumCMConstants` | 2 | 100% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |
-| `Setting.CyclotomicPlaceOrder` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `Setting.FieldsAndPlaces` | 67 | 82% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 12 | 55 |
-| `Setting.LiftIndices` | 4 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
-| `Setting.Magnitudes` | 86 | 52% | 共有 | 1 |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 45 | 38 |
-| `Setting.ResidueCharacterOrder` | 1 | 100% | New.Data.isNearIsometry_e₀_comp_scaledPoincare |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Setting.ScaleAndTowerBounds` | 7 | 29% | 共有 | 1 | 2 |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  | 2 |  |
-| `Spanning.Abstract.FewTranslates` | 10 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.Abstract.PositiveType` | 8 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.EnoughForms` | 4 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.LocalDensities.FinitePlaces.FiberMeasures` | 19 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 19 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.LocalDensities.FinitePlaces.TopCorrelation` | 32 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.LocalDensities.FinitePlaces.TopFloor` | 38 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 38 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.MainTerm.CosetAmplitude` | 11 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.MainTerm.EnergyEstimate` | 17 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 17 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.MainTerm.FiniteSieveSystem` | 9 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.MainTerm.FixedLines` | 39 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 39 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.MainTerm.Frequencies` | 22 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 22 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.MainTerm.GlobalSieve` | 62 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 62 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.MainTerm.GlobalToLocal` | 38 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 38 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.MainTerm.KloostermanSum` | 13 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.MainTerm.SiegelTopBound` | 31 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 31 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.SecondMoment.MomentBounds.AmplitudeSecondMomentBounds` | 14 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 14 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.SecondMoment.MomentBounds.HilbertSchmidtBounds` | 3 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `Spanning.SecondMoment.SpanningTheorem` | 6 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaFunction.FormalGroup.Exponent` | 61 | 52% | 共有 |  |  |  |  |  |  |  |  |  |  | 29 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 32 |  |
-| `ThetaFunction.FormalGroup.FrobeniusCongruence` | 23 | 48% | New.CMLattice.negLogThetaFrobeniusQuotient_spec |  |  |  |  |  |  |  |  |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |  |  | 4 |  |
-| `ThetaFunction.FormalGroup.NormalForm` | 33 | 55% | 共有 | 11 | 3 |  |  |  |  |  |  |  |  | 1 |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 18 |  |
-| `ThetaFunction.FormalGroup.Resolution` | 18 | 56% | 共有 |  |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  | 10 |  |
-| `ThetaFunction.FormalGroup.ThetaProducts` | 17 | 76% | New.Parameters.hasNormalForm_atRoot |  |  |  |  |  |  |  |  |  |  | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
-| `ThetaFunction.Vacuum.AdelicRepresentatives` | 6 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
-| `ThetaFunction.Vacuum.IntegralVacuum` | 47 | 70% | 共有 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  | 33 |  |
-| `ThetaFunction.Vacuum.IntegralVacuumLattice` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `ThetaFunction.Vacuum.Scale` | 4 | 50% | New.Parameters.norm_jet_jetSeries_le_one | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `ThetaFunction.Vacuum.ShortVectors` | 70 | 37% | C | 26 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  | 24 |  |
-| `ThetaFunction.Vacuum.StandardDataProducts` | 34 | 100% | New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 34 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaFunction.Vacuum.TightFrames` | 49 | 96% | 共有 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 47 |  |
-| `ThetaLift.AdmissibleTranslateCombinations` | 43 | 67% | 共有 |  |  | 14 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 29 |  |
-| `ThetaLift.AuxiliaryPair` | 89 | 93% | C | 83 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
-| `ThetaLift.Chain.ChainValuation` | 5 | 100% | A |  | 5 |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.Chain.HeckeTransfer` | 21 | 100% | A |  | 21 |  |  |  |  |  |  |  |  |  |  |  | 21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.Chain.KernelGauge` | 4 | 75% | 共有 |  | 1 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
-| `ThetaLift.Chain.LiftsAtLevelPrime` | 10 | 100% | A |  | 10 |  |  |  |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.Chain.RowChainLift` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `ThetaLift.ChainDatumExpansion` | 25 | 56% | New.Data.IsChainDatum.expandedChainDatum_spec |  | 5 |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 14 |  |  |  |  |  |  |  |  |  |  | 6 |  |
-| `ThetaLift.ColumnLiftData` | 53 | 75% | 共有 |  | 10 | 1 |  |  |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 40 |  |
-| `ThetaLift.Descent.ChosenGLRep` | 4 | 100% | C | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.Descent.FalseLifts` | 21 | 100% | C | 21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.Descent.PointForms` | 17 | 100% | C | 17 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.DescentPairSplitPlaces` | 1 | 100% | C | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.EdgePairs.AdmissibleEvaluation` | 37 | 100% | シーソー恒等式 |  |  | 37 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.EdgePairs.BesselConstantTerms` | 12 | 100% | シーソー恒等式 |  |  | 12 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.EdgePairs.CompositeThetaIntegral` | 3 | 100% | シーソー恒等式 |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.EdgePairs.Evaluation` | 80 | 100% | シーソー恒等式 |  |  | 80 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.EdgePairs.NeighbourLattice` | 91 | 100% | シーソー恒等式 |  |  | 91 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.EdgePairs.NeighbourVacuum` | 20 | 100% | シーソー恒等式 |  |  | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.FinalRestriction` | 3 | 100% | シーソー恒等式 |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.GoodLifts.ChainGoodLifts` | 3 | 100% | C | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.GoodLifts.LiftHeckePolynomials` | 2 | 100% | C | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.GoodLifts.TwistGoodLifts` | 1 | 100% | C | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.GoodProjectionLifts` | 8 | 62% | A | 1 | 5 |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
-| `ThetaLift.HeckeValues.CentralAction` | 16 | 100% | C | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.HeckeValues.CharacterLiftNorm` | 28 | 100% | C | 28 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.HeckeValues.CriticalCharacterPairLift` | 40 | 100% | C | 40 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.HeckeValues.MonomialWeylCoefficients` | 5 | 100% | C | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.LiftChains` | 18 | 89% | 共有 | 1 |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 16 |  |
-| `ThetaLift.LiftLawsModuloN` | 23 | 100% | A |  | 23 |  |  |  |  |  |  |  |  |  |  |  | 23 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.Norms.AdjointThetaLift` | 57 | 100% | C | 57 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.Norms.LiftPairings` | 1 | 100% | C | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.Norms.VectorKernel` | 9 | 100% | C | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.PairLifts.AlgebraicPart` | 16 | 100% | C | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.RamifiedLiftVanishing` | 5 | 80% | シーソー恒等式 |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `ThetaLift.RankTwistSpaceCharacter` | 1 | 100% | A |  | 1 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.RowChain` | 37 | 76% | 共有 | 1 |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 28 |  |
-| `ThetaLift.RowLiftData` | 29 | 48% | C | 14 |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 10 |  |
-| `ThetaLift.SecondMoment.ParamWOrdering` | 1 | 100% | C | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaLift.TargetLattice` | 5 | 80% | 共有 |  | 1 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
-| `ThetaLift.TranslationSupport` | 4 | 50% | シーソー恒等式 |  | 1 | 2 |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `UpperBound.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation` | 3 | 100% | A |  | 3 |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `UpperBound.Divisibility.ExceptionalPrimes.MarkOperator` | 3 | 100% | A |  | 3 |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes` | 9 | 100% | A |  | 9 |  |  |  |  |  |  |  |  |  |  |  | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `UpperBound.Divisibility.LevelPrime.ColengthAtLevel` | 1 | 100% | A |  | 1 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `UpperBound.Divisibility.LevelPrime.ValuationAtLevel` | 1 | 100% | A |  | 1 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `UpperBound.Divisibility.LocalDivisibility` | 3 | 100% | A |  | 3 |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `UpperBound.Divisibility.RestrictedChainValuation` | 5 | 100% | A |  | 5 |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `UpperBound.NormalizedPoincare` | 11 | 64% | A |  | 7 |  |  |  |  |  |  |  |  |  |  |  | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
-| `UpperBound.ProjectedPoincare` | 4 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
-| `UpperBound.ProjectedPoincareNorm` | 2 | 100% | A |  | 2 |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `UpperBound.Seesaw.AdmissibleChainData` | 16 | 100% | シーソー恒等式 |  |  | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `UpperBound.Seesaw.EdgePairEvaluation` | 14 | 100% | シーソー恒等式 |  |  | 14 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `UpperBound.Seesaw.SeesawIdentity` | 9 | 100% | シーソー恒等式 |  |  | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `UpperBound.Seesaw.UnfoldingStages` | 22 | 100% | シーソー恒等式 |  |  | 22 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `UpperBound.Seesaw.WeightedLevelClasses` | 25 | 100% | シーソー恒等式 |  |  | 25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `UpperBound.Size.ChainSize` | 2 | 100% | A |  | 2 |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `UpperBound.Size.CompositeLiftSize` | 3 | 100% | A |  | 3 |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `UpperBound.TheoremAIndex` | 1 | 100% | A |  | 1 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `UpperBound.TheoremASpanning` | 1 | 100% | A |  | 1 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `YoungDiagram.InsertBlock` | 40 | 92% | 共有 | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 37 |  |
-| `YoungDiagram.LabelsAndIndexTypes` | 1 | 100% | C | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `YoungDiagram.LiftIndicesAndLabels` | 34 | 79% | 共有 | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 27 |  |
-| `YoungDiagram.LiftRanks` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `YoungDiagram.MarkedDiagramCounts` | 1 | 100% | A |  | 1 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `YoungDiagram.Parameters` | 68 | 65% | 共有 | 24 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 44 |  |
-| `YoungDiagram.RegularParameters.CompatibleDiagramBoxes` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `YoungDiagram.RegularParameters.WeightsOfRegularParameters` | 13 | 69% | 共有 | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 9 |  |
-| `YoungDiagram.RowSize` | 9 | 100% | A |  | 9 |  |  |  |  |  |  |  |  |  |  |  | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `YoungDiagram.SourceDiagramBoxes` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `YoungDiagram.SteepNumbering` | 3 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
-| `YoungDiagram.SteepParameters` | 6 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
-| `YoungDiagram.TargetParameter` | 3 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
-| `YoungDiagram.TruncatedDiagramCounts` | 16 | 100% | A |  | 16 |  |  |  |  |  |  |  |  |  |  |  | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `YoungDiagram.Weights` | 61 | 89% | 共有 |  | 7 |  |  |  |  |  |  |  |  |  |  |  | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 54 |  |
+| ファイル | 宣言 | 純度 | 主な枝 | New.Data.integral_forms_long_of_signedIndexAtLe | New.Data.localSourceModule_spec | シーソー恒等式 | New.Data.exists_le_finrank_iSup_map_goodPoincare | New.Filling.enorm_amplitudeSum_mul_le | New.Filling.sum_termSize_mul_le | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective | New.Data.besselSystem | New.Data.hasAmplitudeBlocks_scaledPoincare | New.Filling.nonempty_linkSplitting | New.Parameters.hasNormalForm_atRoot | New.Data.instIsAdmissibleEFilling | New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top | New.DiscreteSeries.IsSteep.stationaryMatrices_spec | New.Filling.sqrt_secondMoment_compl_besselS_le | New.Floors.Gauge.lintegral_le_of_shells | New.Data.isNearIsometry_e₀_comp_scaledPoincare | New.Filling.lintegral_classCutoff_eq_unipotentCovolume | New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul | New.Data.besselAveragePoint_spec | New.Filling.pairDiscriminant_sq_le | New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le | New.Filling.exists_lifts_linkDiscSq_le | New.normalizedBesselAverage_spec | New.Filling.exists_isFillingData | New.Filling.card_reducedImage_besselU | New.Parameters.pairedOrbitLength_spec | New.Parameters.norm_jet_le_of_isVacuumCombination | New.Parameters.norm_jet_jetSeries_le_one | New.Filling.isBoxPartitionOfUnity_reducedIndicator | New.Data.signedIndexAtLe_projectedPoincare | New.Data.IsChainDatum.expandedChainDatum_spec | New.Floors.Gauge.lintegral_mul_invDepthWeight_le | New.Filling.isLatticeOfRank_and_pairDiscriminant_le | New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts | New.Parameters.exists_isJetConjugation | New.Filling.HasCellRank.finrank_linkedX₀_add_sub | New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts | New.CMLattice.negLogThetaFrobeniusQuotient_spec | New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads | New.Data.trace_heckeOnGood_eq | New.Floors.Gauge.pivotL1Norm_sq_le_of_deep | 共有 | 骨格より上 |
+|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `AutomorphicForm.ChosenLevelPlaces` | 2 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `AutomorphicForm.ClassCounts.ClassCount` | 5 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |
+| `AutomorphicForm.ClassCounts.ClassNumberBounds` | 2 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
+| `AutomorphicForm.DiagonalWeight` | 2 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
+| `AutomorphicForm.Forms` | 7 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 7 |  |
+| `AutomorphicForm.GaugeBounds` | 4 | 50% | 共有 |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
+| `AutomorphicForm.GoodFormMultiplicities` | 10 | 50% | New.Data.integral_forms_long_of_signedIndexAtLe | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  | 1 |  |
+| `AutomorphicForm.GoodProjection` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `AutomorphicForm.HeckeEdgeCoordinates` | 16 | 100% | New.Data.localSourceModule_spec |  | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `AutomorphicForm.HeckeEdges` | 41 | 100% | New.Data.localSourceModule_spec |  | 41 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `AutomorphicForm.HeckeEigensystems` | 46 | 57% | New.Data.integral_forms_long_of_signedIndexAtLe | 26 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  | 15 |  |
+| `AutomorphicForm.LevelTrace` | 8 | 50% | シーソー恒等式 |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
+| `AutomorphicForm.Levels.ChosenLevel` | 5 | 80% | 共有 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
+| `AutomorphicForm.Levels.ExchangeModuli` | 5 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `AutomorphicForm.Levels.FirstFactorModulus` | 1 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `AutomorphicForm.Levels.IntegralAsCosetSum` | 20 | 100% | シーソー恒等式 |  |  | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `AutomorphicForm.Levels.LevelPrimeColength` | 9 | 78% | New.Data.localSourceModule_spec |  | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
+| `AutomorphicForm.Levels.LevelPrimeSourceForms` | 9 | 78% | New.Data.localSourceModule_spec |  | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
+| `AutomorphicForm.Levels.SourceLevel` | 5 | 80% | 共有 |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
+| `AutomorphicForm.Levels.SourceLevelMembership` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `AutomorphicForm.Levels.TwistLevelContainment` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `AutomorphicForm.Levels.TwistLevels` | 12 | 58% | シーソー恒等式 | 1 |  | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
+| `AutomorphicForm.Levels.UpOperator` | 8 | 88% | New.Data.localSourceModule_spec |  | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `AutomorphicForm.MarkedHeckeOperators` | 3 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| `AutomorphicForm.RamifiedShortSpanning` | 8 | 62% | New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| `AutomorphicForm.RamifiedSourceForms.Integrality` | 2 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
+| `AutomorphicForm.RamifiedSourceForms.RamificationProjection` | 39 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 39 |  |
+| `AutomorphicForm.RamifiedSourceForms.ScalingPrimitives` | 6 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
+| `AutomorphicForm.ShortForms` | 7 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 7 |  |
+| `AutomorphicForm.SourceForms` | 3 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| `AutomorphicForm.Spaces.GradedLiftSpaces` | 17 | 94% | 共有 |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 16 |  |
+| `AutomorphicForm.Spaces.LiftTowerGrading` | 8 | 62% | シーソー恒等式 |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| `Criterion` | 1 | 100% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |
+| `ElementaryDivisors.AveragingMap` | 34 | 100% | New.Data.localSourceModule_spec |  | 34 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ElementaryDivisors.DeepForms` | 49 | 100% | New.Data.localSourceModule_spec |  | 49 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ElementaryDivisors.DefectCount` | 45 | 100% | New.Data.localSourceModule_spec |  | 45 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ElementaryDivisors.Edges` | 42 | 100% | New.Data.localSourceModule_spec |  | 42 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ElementaryDivisors.ElementaryDivisorTheorem` | 77 | 100% | New.Data.localSourceModule_spec |  | 77 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ElementaryDivisors.FrobeniusFactors` | 47 | 100% | New.Data.localSourceModule_spec |  | 47 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ElementaryDivisors.InvariantAverage` | 71 | 100% | New.Data.localSourceModule_spec |  | 71 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ElementaryDivisors.PieriCone` | 25 | 100% | New.Data.localSourceModule_spec |  | 25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ElementaryDivisors.RootLemma` | 98 | 100% | New.Data.localSourceModule_spec |  | 98 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ElementaryDivisors.TwistingData` | 40 | 100% | New.Data.localSourceModule_spec |  | 40 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Exchange.ConeImage` | 25 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Exchange.DeterminantProducts.StackedDeterminant` | 1 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Exchange.DeterminantProducts.Substitutions` | 2 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Exchange.DeterminantProducts.TwoSidedSubstitution` | 10 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Exchange.EquivariantDifference` | 16 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Exchange.ExplicitMatching.DefiniteExchange` | 39 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 39 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Exchange.ExplicitMatching.ModifiedKernelDecay` | 1 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Exchange.FirstExchange` | 1 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Exchange.LargeTriple` | 48 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 48 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Exchange.MatchingPartners` | 34 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 34 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Exchange.NegativeIndices` | 19 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 19 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Exchange.PeriodAtOne` | 10 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Exchange.RealVectors` | 56 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 56 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Exchange.RemovingPlanes` | 22 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 22 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Exchange.Setup` | 6 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Exchange.StableSpacesStandardData` | 24 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 24 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Exchange.TheoremForPartners` | 32 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Exchange.VanishingDescends` | 5 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Auxiliary.PrimeSets` | 1 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.FirstOrder.AuxiliaryPrimeTie` | 15 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.FirstOrder.ClearingBound` | 4 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.FirstOrder.DenominatorBound` | 58 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 58 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.FirstOrder.EvenClasses` | 13 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.FirstOrder.FittingBlock` | 35 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 35 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.FirstOrder.HeckeStrings` | 19 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 19 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.FirstOrder.KummerMaps` | 74 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 74 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.FirstOrder.OnePrime` | 67 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 67 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.FirstOrder.RibetElement` | 11 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.FirstOrder.RibetLemma` | 20 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.FirstOrder.RibetMatrices` | 69 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 69 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.FirstOrder.RibetMethod` | 20 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.FirstOrder.TateTwistCocycles` | 5 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.FirstOrder.TiedTraces` | 46 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 46 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.FirstOrder.TraceRelations` | 30 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 30 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.FirstOrder.TrianglePrimes` | 38 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 38 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.FitTwistsExist` | 20 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.GaloisRepresentations.AttachedRepresentations` | 26 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 26 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.GaloisRepresentations.BaseLevelOfLabel` | 23 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 23 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.GaloisRepresentations.LocalLattices` | 15 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.GaloisRepresentations.RowsAndColumnsFromLabels` | 36 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 36 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.GaloisRepresentations.RowsFromEigensystems` | 16 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.GaloisRepresentations.SelmerHypotheses` | 78 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 78 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Lifting.CupOrthogonalityBounds` | 27 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 27 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Lifting.CupProductBound` | 67 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 67 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Lifting.CutExponentBounds` | 51 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 51 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Lifting.DeepPoints` | 12 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 12 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Lifting.ExponentLattices` | 83 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 83 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Lifting.FewLowJumps` | 32 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Lifting.HodgeExpansion` | 36 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 36 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Lifting.LongGap` | 22 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 22 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Lifting.SafeMoves` | 45 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 45 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Lifting.SidePoints` | 57 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 57 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Lifting.TameCharts` | 33 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 33 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.LocalLoss.Basic` | 41 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 41 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.LocalLoss.CrystallineCocycles` | 33 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 33 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.LocalLoss.CrystallineDefect` | 21 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.LocalLoss.TateDualBound` | 9 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Selmer.AuxiliaryPrimes` | 42 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 42 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Selmer.AuxiliaryTwists` | 2 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Selmer.ClassSums` | 22 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 22 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Selmer.Descent` | 32 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Selmer.GeneralTheorem` | 30 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 30 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Selmer.LValueSystems` | 19 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 19 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Selmer.Line` | 48 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 48 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Selmer.MainSummands` | 17 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 17 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Selmer.Mirror` | 27 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 27 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Selmer.OneSystem` | 41 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 41 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Selmer.RootsOfUnity` | 43 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 43 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Selmer.SelmerData` | 76 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 76 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Selmer.StickelbergerLine` | 31 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 31 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Selmer.StickelbergerSystems` | 29 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 29 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Selmer.TiedSelmerLengths` | 30 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 30 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Selmer.TwistingTheorem` | 11 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Selmer.Untied` | 25 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `GoodTwists.Statement` | 15 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `JetEstimates.AlgebraicPartIntegrality` | 6 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `JetEstimates.Divisibility.JetExponent` | 10 | 100% | New.Data.localSourceModule_spec |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `JetEstimates.Divisibility.MinorJetDivisibility` | 26 | 100% | New.Data.localSourceModule_spec |  | 26 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `JetEstimates.Divisibility.NeighborLiftValuation` | 14 | 100% | New.Data.localSourceModule_spec |  | 14 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `JetEstimates.Divisibility.NullFrames` | 28 | 100% | New.Data.localSourceModule_spec |  | 28 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `JetEstimates.Divisibility.PredictedDivisibility` | 4 | 100% | New.Data.localSourceModule_spec |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `JetEstimates.Divisibility.StandardLiftValuation` | 1 | 100% | New.Data.localSourceModule_spec |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `JetEstimates.HeckeValues.AlgebraicPartJetBounds` | 4 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `JetEstimates.Kernels.DefiniteKernelSize` | 7 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `JetEstimates.Kernels.GaloisJetBounds` | 14 | 57% | New.Parameters.norm_jet_le_of_isVacuumCombination |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
+| `JetEstimates.Kernels.LevelPrimeLiftValuation` | 3 | 100% | New.Data.localSourceModule_spec |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `JetEstimates.Kernels.ThetaLiftGauge` | 4 | 50% | 共有 | 1 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
+| `JetEstimates.Sharpness.BoundAttained` | 20 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `JetEstimates.Sharpness.Cases` | 36 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 36 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `JetEstimates.Vacuum.Divisibility` | 3 | 33% | 共有 |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `JetEstimates.Vacuum.ThetaProductJets` | 2 | 100% | New.Parameters.norm_jet_jetSeries_le_one |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Lattice.Colength` | 15 | 80% | New.Data.localSourceModule_spec |  | 12 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| `Lattice.FiniteZeroTermLattice` | 8 | 100% | シーソー恒等式 |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Lattice.Frequency` | 12 | 100% | シーソー恒等式 |  |  | 12 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Lattice.GluedLevel` | 5 | 100% | シーソー恒等式 |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Lattice.GradedLattices` | 21 | 95% | 共有 |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 20 |  |
+| `Lattice.Heights` | 15 | 80% | New.Data.integral_forms_long_of_signedIndexAtLe | 12 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| `Lattice.IntegralMatrixScaling` | 2 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
+| `Lattice.ParahoricCosets` | 2 | 100% | New.Data.localSourceModule_spec |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Lattice.Sandwich` | 11 | 100% | シーソー恒等式 |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Lattice.StandardLines` | 31 | 100% | シーソー恒等式 |  |  | 31 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Lattice.TwistedLattice` | 47 | 51% | 共有 | 12 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  | 24 |  |
+| `LowerBound.AuxiliaryForms.DeepLevelPeriods` | 25 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.AuxiliaryForms.DeepLevelVanishing` | 32 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.AuxiliaryForms.DiagonalTurns` | 45 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 45 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.AuxiliaryForms.FirstPath` | 16 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.AuxiliaryForms.GridFirstColumns` | 39 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 39 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.AuxiliaryForms.LastPath` | 70 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 70 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.AuxiliaryForms.SpanningForms` | 38 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 38 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.AuxiliaryForms.Turns` | 82 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 82 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.Chain.ChainDeterminant` | 20 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.Chain.ChainNorms` | 32 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.Chain.GridPaths` | 51 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 51 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.Chain.Moduli` | 34 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 34 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.Chain.PathData` | 91 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 91 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.Chain.TriangleLifts` | 55 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 55 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.Chain.TriangleNorms` | 39 | 97% | New.Data.integral_forms_long_of_signedIndexAtLe | 38 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `LowerBound.ComparisonData` | 55 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 55 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.ComparisonHeights.LiftVolumeHeight` | 39 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 39 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.ComparisonOperator.CarrierClassSumIntegral` | 15 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.ComparisonOperator.CarrierFormExchanges` | 43 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 43 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.ComparisonOperator.FirstFactorBounds` | 22 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 22 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.ComparisonOperator.GluedForms` | 13 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.ComparisonOperator.GluedLattices` | 65 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 65 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.ComparisonOperator.GluingMaps` | 68 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 68 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.ComparisonOperator.LineCoordinates` | 45 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 45 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.ComparisonOperator.PeriodsOfFalseLifts` | 15 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.ComparisonOperator.ProductsSpan` | 27 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 27 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.ComparisonOperator.ThetaKernelEstimates` | 29 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 29 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.Exchange.OneSquare` | 48 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 48 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.Exchange.SquareLaw` | 35 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 35 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.FalseLifts.HyperbolicPlaneStep` | 19 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 19 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.FalseLifts.InitialDescentVanishing` | 114 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 114 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.HeckeValues.HeckeRatioHeightBounds` | 33 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 33 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.HeckeValues.LiftHeights` | 5 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.Multiplicities.RallisHeckeOperator` | 18 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 18 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.Twist.LongForms` | 10 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.Twist.TargetLatticeVolume` | 1 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound.TwistRatios.TwistedValueHeightBound` | 1 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `MainInequality` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `NumberTheory.Fields.ChosenIdeles` | 11 | 64% | シーソー恒等式 |  |  | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
+| `NumberTheory.Fields.ChosenPlaces` | 43 | 91% | 共有 | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 39 |  |
+| `NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily` | 2 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
+| `NumberTheory.Fields.ChosenPlaces.ChosenPlaceIdeal` | 3 | 67% | 共有 |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
+| `NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders` | 17 | 94% | 共有 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 16 |  |
+| `NumberTheory.Fields.ChosenPlaces.CriticalPairRamification` | 1 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `NumberTheory.Fields.ChosenPlaces.PadicGeneratorNorm` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `NumberTheory.Fields.CriticalPairs` | 25 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `NumberTheory.Fields.DataExistence.Existence` | 123 | 100% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 123 |
+| `NumberTheory.Fields.DataExistence.LevelRange` | 1 | 100% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |
+| `NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds` | 6 | 67% | 共有 | 1 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
+| `NumberTheory.Fields.FieldSizes.JetSizeBound` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `NumberTheory.Fields.FrobeniusCycles` | 12 | 100% | New.Data.localSourceModule_spec |  | 12 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `NumberTheory.Fields.IntegralVectorCounts` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `NumberTheory.Fields.LevelPrimeCharacters` | 10 | 70% | New.Data.localSourceModule_spec |  | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| `NumberTheory.Fields.LevelPrimePlaces` | 8 | 50% | 共有 |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
+| `NumberTheory.Fields.LiftWeightsLevelsAndTwists` | 51 | 90% | 共有 | 3 |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 46 |  |
+| `NumberTheory.Fields.MarkedPlaces` | 62 | 56% | New.Data.localSourceModule_spec |  | 35 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 27 |  |
+| `NumberTheory.Fields.ModulusCardinality` | 2 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `NumberTheory.Fields.PadicPlaces` | 1 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `NumberTheory.Fields.PrimeDecomposition` | 83 | 73% | 共有 |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 61 | 20 |
+| `NumberTheory.Fields.PrimePartners` | 2 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
+| `NumberTheory.Fields.SplitLevel.EmbeddedMatrices` | 11 | 82% | New.Data.localSourceModule_spec |  | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
+| `NumberTheory.Fields.SplitLevel.MatrixReduction` | 20 | 80% | 共有 |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 16 |  |
+| `NumberTheory.Fields.SplitLevel.ResidueData` | 35 | 91% | New.Data.localSourceModule_spec |  | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| `NumberTheory.Fields.SplitLevel.Residues` | 16 | 69% | 共有 |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |
+| `NumberTheory.Fields.SplitLevel.ScalarFinAtPlace` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `NumberTheory.Fields.SplitLevel.SplitPrimeValuations` | 3 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| `NumberTheory.Fields.SplitLevel.SquarefreeIdeles` | 4 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
+| `NumberTheory.Fields.WeilData` | 37 | 92% | 共有 | 2 |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 34 |  |
+| `NumberTheory.LValues.TwistRatio.CriticalPairRatio` | 1 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `NumberTheory.LValues.TwistRatio.LValueRatios` | 9 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `NumberTheory.PrimeSums` | 2 | 50% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 | 1 |
+| `NumberTheory.Size.ExceptionalPrimeBounds` | 3 | 100% | New.Data.localSourceModule_spec |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `NumberTheory.Size.FactorialValuation` | 1 | 100% | New.Data.localSourceModule_spec |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `NumberTheory.Size.LocalPrimeSums` | 3 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| `NumberTheory.Size.NearPairs` | 43 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 43 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `NumberTheory.Size.PrimeLossBounds` | 33 | 67% | 共有 |  | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 22 |  |
+| `NumberTheory.Size.PrimeSumBounds` | 5 | 60% | 共有 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| `NumberTheory.Size.PrimeSumRemainder` | 28 | 46% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 8 | 13 |
+| `NumberTheory.Size.ValuationRingRowOperations` | 7 | 100% | New.Data.localSourceModule_spec |  | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `NumberTheory.Twist.TrivialTwist` | 4 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `NumberTheory.Zeros.PrimeError` | 23 | 87% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 | 20 |
+| `NumberTheory.Zeros.PrimeNumberTheorem` | 11 | 100% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 11 |
+| `OneSidedBound` | 9 | 100% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 9 |
+| `PoincareMap.Abstract.HilbertSchmidt` | 23 | 83% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 19 |  |
+| `PoincareMap.Abstract.SieveSystem` | 23 | 83% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 19 |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| `PoincareMap.BesselFunctions.Average` | 18 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 18 |  |
+| `PoincareMap.BesselFunctions.Basic.BesselBasic` | 109 | 86% | 共有 |  |  |  | 2 | 7 |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  | 1 |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  | 94 |  |
+| `PoincareMap.BesselFunctions.Basic.FrameDiscriminant` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `PoincareMap.BesselFunctions.CutTailBound` | 28 | 75% | New.normalizedBesselAverage_spec |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
+| `PoincareMap.BesselFunctions.LargeFunction` | 52 | 50% | 共有 |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  | 24 |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 26 |  |
+| `PoincareMap.BesselFunctions.Orthonormality` | 7 | 57% | New.Data.besselSystem |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| `PoincareMap.BesselFunctions.Periods.GaussianShape` | 18 | 100% | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective |  |  |  |  |  |  | 18 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.BesselFunctions.Periods.LaplacePhase` | 13 | 85% | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective |  |  |  |  |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
+| `PoincareMap.BesselFunctions.Periods.Localization` | 41 | 100% | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective |  |  |  |  |  |  | 41 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.BesselFunctions.Periods.MinorSecondOrder` | 48 | 100% | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective |  |  |  |  |  |  | 48 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.BesselFunctions.Periods.OneMinor` | 35 | 100% | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective |  |  |  |  |  |  | 35 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.BesselFunctions.Periods.Periods` | 22 | 95% | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective |  |  |  |  |  |  | 21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `PoincareMap.BesselFunctions.Periods.PositionGroup` | 34 | 35% | New.Data.integral_forms_long_of_signedIndexAtLe | 12 |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 12 |  |
+| `PoincareMap.BesselFunctions.Periods.Positions` | 47 | 72% | 共有 |  |  |  |  |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 34 |  |
+| `PoincareMap.BesselFunctions.Periods.StationaryPosition` | 59 | 88% | New.DiscreteSeries.IsSteep.stationaryMatrices_spec |  |  |  |  |  |  |  |  |  |  |  |  |  | 52 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 7 |  |
+| `PoincareMap.BesselFunctions.SchurBound` | 12 | 100% | New.Data.besselSystem |  |  |  |  |  |  |  | 12 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.LocalDensities.FinitePlaces.BesselVector` | 41 | 71% | 共有 |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  | 29 |  |
+| `PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.BesselFiniteDepth` | 1 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.FramesFiniteDepth` | 26 | 35% | New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts |  |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 7 |  |  |  |  |  |  |  |  |  |  |  |  | 9 |  |  |  |  |  |  |  | 2 |  |
+| `PoincareMap.LocalDensities.FinitePlaces.FiniteShells` | 29 | 48% | New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le |  |  |  | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 14 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
+| `PoincareMap.LocalDensities.FinitePlaces.StandardLevel.BesselStandardLevel` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `PoincareMap.LocalDensities.FinitePlaces.StandardLevel.FramesStandardLevel` | 57 | 84% | 共有 |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 48 |  |
+| `PoincareMap.LocalDensities.Places.Correlations` | 59 | 92% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  |  | 54 |  |
+| `PoincareMap.LocalDensities.Places.Densities` | 33 | 97% | 共有 |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 32 |  |
+| `PoincareMap.LocalDensities.Places.FrameDepth` | 45 | 42% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  | 6 |  |  |  | 2 | 19 |  |
+| `PoincareMap.LocalDensities.Places.Gains` | 21 | 38% | New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 8 |  | 5 | 7 |  |
+| `PoincareMap.LocalDensities.Places.Lengths` | 66 | 95% | 共有 |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  | 63 |  |
+| `PoincareMap.LocalDensities.Places.OneFrame` | 32 | 56% | New.Floors.Gauge.lintegral_le_of_shells |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 18 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 | 11 |  |
+| `PoincareMap.LocalDensities.Places.PlaceData` | 71 | 94% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 67 |  |
+| `PoincareMap.LocalDensities.Places.QuadricPlancherel` | 10 | 80% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  | 8 |  |
+| `PoincareMap.LocalDensities.Places.QuadricVolumes` | 25 | 60% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  | 15 |  |
+| `PoincareMap.LocalDensities.Places.Shells` | 12 | 83% | New.Floors.Gauge.lintegral_le_of_shells |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
+| `PoincareMap.LocalDensities.Places.TwoGauges` | 11 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |
+| `PoincareMap.LocalDensities.RealPlace.RealBandLimits` | 27 | 100% | New.Data.besselSystem |  |  |  |  |  |  |  | 27 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.LocalDensities.RealPlace.RealPlaceGauge` | 74 | 100% | New.Data.besselSystem |  |  |  |  |  |  |  | 74 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.LocalDensities.RealPlace.RealShells` | 40 | 100% | New.Data.besselSystem |  |  |  |  |  |  |  | 40 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.NearIsometry.ReductionNearIsometry` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `PoincareMap.NearIsometry.SecondMomentNearIsometry` | 15 | 47% | 共有 |  |  |  | 1 |  |  |  |  | 1 |  |  |  |  |  |  |  | 6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 7 |  |
+| `PoincareMap.PoincareSeries.BesselFormula` | 26 | 62% | 共有 |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 16 |  |
+| `PoincareMap.PoincareSeries.BesselPeriod` | 6 | 83% | 共有 |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |
+| `PoincareMap.PoincareSeries.FillingAdmissible` | 26 | 88% | New.Data.instIsAdmissibleEFilling |  |  |  |  |  |  |  |  |  |  |  | 23 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| `PoincareMap.PoincareSeries.FillingData` | 34 | 68% | 共有 |  |  |  |  |  |  |  | 6 |  |  |  | 1 |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 23 |  |
+| `PoincareMap.PoincareSeries.FrameMass` | 20 | 100% | New.Data.instIsAdmissibleEFilling |  |  |  |  |  |  |  |  |  |  |  | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.PoincareSeries.PoincareSeries` | 68 | 49% | 共有 |  |  |  |  |  |  |  |  | 33 |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 33 |  |
+| `PoincareMap.PoincareSeries.SeriesPeriod` | 43 | 77% | New.Data.hasAmplitudeBlocks_scaledPoincare |  |  |  |  |  |  |  |  | 33 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 10 |  |
+| `PoincareMap.RemainingTerms.Count.ColumnLattice` | 16 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.RemainingTerms.Count.Count` | 15 | 100% | New.Filling.sum_termSize_mul_le |  |  |  |  |  | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.RemainingTerms.Count.FrameCount` | 35 | 97% | New.Filling.sum_termSize_mul_le |  |  |  |  |  | 34 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `PoincareMap.RemainingTerms.Count.FrameParts` | 42 | 90% | New.Filling.sum_termSize_mul_le |  |  |  |  |  | 38 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
+| `PoincareMap.RemainingTerms.Count.FramesOverLattice` | 26 | 100% | New.Filling.sum_termSize_mul_le |  |  |  |  |  | 26 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.RemainingTerms.Count.LatticesOfCorank` | 30 | 100% | New.Filling.sum_termSize_mul_le |  |  |  |  |  | 30 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.RemainingTerms.Data.Data` | 17 | 94% | 共有 |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 16 |  |
+| `PoincareMap.RemainingTerms.Data.OrbitSize` | 15 | 67% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |
+| `PoincareMap.RemainingTerms.Lattices.Discriminants` | 59 | 59% | 共有 |  |  |  |  |  | 24 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 35 |  |
+| `PoincareMap.RemainingTerms.Lattices.SiegelLemma` | 43 | 49% | 共有 |  |  |  |  |  | 14 |  |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 21 |  |
+| `PoincareMap.RemainingTerms.Links.CommonLinkLattice` | 30 | 50% | New.Filling.nonempty_linkSplitting |  |  |  |  |  |  |  |  |  | 15 |  |  |  |  |  |  |  |  |  |  | 13 |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  | 1 |  |
+| `PoincareMap.RemainingTerms.Links.Gain` | 35 | 49% | New.Filling.pairDiscriminant_sq_le |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 17 |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |  |  |  |  |  |  |  | 6 |  |
+| `PoincareMap.RemainingTerms.Links.LinkLattice` | 35 | 43% | New.Filling.exists_lifts_linkDiscSq_le |  |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  | 15 |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  | 9 |  |
+| `PoincareMap.RemainingTerms.Links.LinkVectors` | 19 | 89% | New.Filling.nonempty_linkSplitting |  |  |  |  |  |  |  |  |  | 17 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  | 1 |  |
+| `PoincareMap.RemainingTerms.Links.OrthogonalLifts` | 26 | 54% | 共有 |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 14 |  |
+| `PoincareMap.RemainingTerms.OpenCell.GramSection` | 59 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 59 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.RemainingTerms.OpenCell.MeanValue` | 35 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 35 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.RemainingTerms.OpenCell.OpenCellBound` | 45 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 45 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.RemainingTerms.OpenCell.OpenCellPairing` | 10 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.RemainingTerms.OpenCell.SobolevBound` | 28 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 28 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.RemainingTerms.Schur.OneRealPlace` | 77 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 77 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.RemainingTerms.Schur.SchurOrbit` | 38 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 38 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.RemainingTerms.Schur.SchurTest` | 15 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.RemainingTerms.Schur.Size.RemainingTermsSize` | 25 | 60% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  | 1 | 15 |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |
+| `PoincareMap.RemainingTerms.Schur.Size.SecondMomentSize` | 2 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
+| `PoincareMap.RemainingTerms.SquareExpansion` | 40 | 50% | 共有 |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  | 15 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 20 |  |
+| `PoincareMap.RemainingTerms.Sum` | 26 | 35% | 共有 |  |  |  |  | 1 | 8 |  |  |  |  |  |  |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 9 |  |
+| `PoincareMap.SecondMoment.BadTypes` | 6 | 100% | New.Data.isNearIsometry_e₀_comp_scaledPoincare |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.SecondMoment.Moments` | 39 | 59% | New.Data.isNearIsometry_e₀_comp_scaledPoincare |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  | 23 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 15 |  |
+| `PoincareMap.Terms.Cells.BorderedDeterminant` | 48 | 88% | 共有 |  |  |  |  | 2 | 1 |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 42 |  |
+| `PoincareMap.Terms.Cells.Link` | 78 | 94% | 共有 |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  | 73 |  |
+| `PoincareMap.Terms.Cells.Terms` | 57 | 88% | 共有 |  |  |  |  | 5 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 50 |  |
+| `PoincareMap.Terms.Contributing.Climbing` | 75 | 56% | 共有 |  |  |  | 10 |  |  |  |  |  | 20 |  |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 42 |  |
+| `PoincareMap.Terms.Contributing.ReducedGroups` | 28 | 79% | New.Filling.card_reducedImage_besselU |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  | 22 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
+| `PoincareMap.Terms.Contributing.TermStructure` | 72 | 60% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 18 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |  |  |  |  | 43 |  |
+| `PoincareMap.Terms.Cutoffs.AmplitudeSums` | 38 | 89% | 共有 |  |  |  |  | 1 |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 34 |  |
+| `PoincareMap.Terms.Cutoffs.CutoffIntegral` | 42 | 90% | New.Filling.lintegral_classCutoff_eq_unipotentCovolume |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 38 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
+| `PoincareMap.Terms.Cutoffs.Packing` | 16 | 94% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  | 15 |  |
+| `PoincareMap.Terms.Cutoffs.ReducedPoints` | 30 | 53% | 共有 |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 13 |  |  |  |  |  |  |  |  |  |  |  |  | 16 |  |
+| `PoincareMap.Terms.Setting.AdelicMatrices` | 4 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
+| `PoincareMap.Terms.Setting.BesselLevelStructure` | 79 | 96% | 共有 |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 76 |  |
+| `PoincareMap.Terms.Setting.Box.BoxMeasurability` | 1 | 100% | New.Filling.enorm_amplitudeSum_mul_le |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `PoincareMap.Terms.Setting.Box.UnfoldingBox` | 15 | 93% | 共有 |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 14 |  |
+| `PoincareMap.Terms.Setting.FillingDataAndTerms` | 149 | 95% | 共有 |  |  |  | 3 | 2 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  | 141 |  |
+| `PoincareMap.Terms.Setting.FillingLevel.FillingChosenPlaces` | 5 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |
+| `PoincareMap.Terms.Setting.FillingLevel.FillingLevelComparison` | 3 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| `PoincareMap.Terms.Setting.FillingLevel.FillingLevelData` | 32 | 53% | New.Filling.exists_isFillingData |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 17 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 15 |  |
+| `PoincareMap.Terms.Setting.FillingLevel.FillingLocalCharacter` | 2 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
+| `Setting.AdmissibleData` | 83 | 61% | 骨格より上 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 31 | 51 |
+| `Setting.CMConstants.CMCurve` | 3 | 67% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 | 2 |
+| `Setting.CMConstants.VacuumCMConstants` | 2 | 100% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |
+| `Setting.CyclotomicPlaceOrder` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `Setting.FieldsAndPlaces` | 67 | 82% | 骨格より上 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 12 | 55 |
+| `Setting.LiftIndices` | 4 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
+| `Setting.Magnitudes` | 86 | 52% | 共有 | 1 |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 45 | 38 |
+| `Setting.ResidueCharacterOrder` | 1 | 100% | New.Data.isNearIsometry_e₀_comp_scaledPoincare |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Setting.ScaleAndTowerBounds` | 7 | 29% | 共有 | 1 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  | 2 |  |
+| `Spanning.Abstract.FewTranslates` | 10 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Spanning.Abstract.PositiveType` | 8 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Spanning.EnoughForms` | 4 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Spanning.LocalDensities.FinitePlaces.FiberMeasures` | 19 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 19 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Spanning.LocalDensities.FinitePlaces.TopCorrelation` | 32 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 32 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Spanning.LocalDensities.FinitePlaces.TopFloor` | 38 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 38 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Spanning.MainTerm.CosetAmplitude` | 11 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Spanning.MainTerm.EnergyEstimate` | 17 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 17 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Spanning.MainTerm.FiniteSieveSystem` | 9 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Spanning.MainTerm.FixedLines` | 39 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 39 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Spanning.MainTerm.Frequencies` | 22 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 22 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Spanning.MainTerm.GlobalSieve` | 62 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 62 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Spanning.MainTerm.GlobalToLocal` | 38 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 38 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Spanning.MainTerm.KloostermanSum` | 13 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Spanning.MainTerm.SiegelTopBound` | 31 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 31 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Spanning.SecondMoment.MomentBounds.AmplitudeSecondMomentBounds` | 14 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 14 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Spanning.SecondMoment.MomentBounds.HilbertSchmidtBounds` | 3 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Spanning.SecondMoment.SpanningTheorem` | 6 | 100% | New.Data.exists_le_finrank_iSup_map_goodPoincare |  |  |  | 6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaFunction.FormalGroup.Couplings` | 41 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 41 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaFunction.FormalGroup.Exponent` | 61 | 52% | 共有 |  |  |  |  |  |  |  |  |  |  | 29 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 32 |  |
+| `ThetaFunction.FormalGroup.FrobeniusCongruence` | 23 | 48% | New.CMLattice.negLogThetaFrobeniusQuotient_spec |  |  |  |  |  |  |  |  |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |  |  | 4 |  |
+| `ThetaFunction.FormalGroup.JetRing` | 9 | 100% | New.Parameters.norm_jet_jetSeries_le_one |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaFunction.FormalGroup.LeastValuation` | 40 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 40 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaFunction.FormalGroup.NormalForm` | 33 | 55% | 共有 | 11 | 3 |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 18 |  |
+| `ThetaFunction.FormalGroup.OneCurve` | 28 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 28 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaFunction.FormalGroup.Resolution` | 18 | 56% | 共有 |  |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  | 10 |  |
+| `ThetaFunction.FormalGroup.ThetaProducts` | 16 | 81% | New.Parameters.hasNormalForm_atRoot |  |  |  |  |  |  |  |  |  |  | 13 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| `ThetaFunction.Vacuum.AdelicRepresentatives` | 6 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
+| `ThetaFunction.Vacuum.GaloisConjugation` | 18 | 56% | New.Parameters.norm_jet_le_of_isVacuumCombination |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  | 6 |  |
+| `ThetaFunction.Vacuum.IntegralVacuum` | 47 | 70% | 共有 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 10 |  |  |  |  |  |  | 33 |  |
+| `ThetaFunction.Vacuum.IntegralVacuumLattice` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `ThetaFunction.Vacuum.Scale` | 4 | 50% | New.Parameters.norm_jet_jetSeries_le_one | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `ThetaFunction.Vacuum.ShortVectors` | 70 | 37% | New.Data.integral_forms_long_of_signedIndexAtLe | 26 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 24 |  |
+| `ThetaFunction.Vacuum.StandardDataNormalForm` | 2 | 100% | New.Data.localSourceModule_spec |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaFunction.Vacuum.StandardDataProducts` | 34 | 100% | New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 34 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaFunction.Vacuum.StandardDataStability` | 9 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 9 |  |
+| `ThetaFunction.Vacuum.TightFrames` | 49 | 96% | 共有 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 47 |  |
+| `ThetaFunction.Vacuum.VacuumCombinations` | 2 | 50% | New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `ThetaLift.AdmissibleTranslateCombinations` | 41 | 66% | 共有 |  |  | 14 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 27 |  |
+| `ThetaLift.AuxiliaryPair` | 89 | 93% | New.Data.integral_forms_long_of_signedIndexAtLe | 83 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
+| `ThetaLift.Chain.ChainConjugateNorm` | 1 | 100% | New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.Chain.ChainValuation` | 5 | 100% | New.Data.localSourceModule_spec |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.Chain.HeckeTransfer` | 21 | 100% | New.Data.localSourceModule_spec |  | 21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.Chain.KernelConjugateGrowth` | 1 | 100% | New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.Chain.KernelGauge` | 3 | 67% | 共有 |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
+| `ThetaLift.Chain.LiftsAtLevelPrime` | 10 | 100% | New.Data.localSourceModule_spec |  | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.Chain.RowChainLift` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `ThetaLift.ChainDatumExpansion` | 25 | 56% | New.Data.IsChainDatum.expandedChainDatum_spec |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 14 |  |  |  |  |  |  |  |  |  |  | 6 |  |
+| `ThetaLift.ColumnLiftData` | 53 | 75% | 共有 |  | 9 | 1 |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  | 40 |  |
+| `ThetaLift.Descent.ChosenGLRep` | 4 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.Descent.FalseLifts` | 21 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 21 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.Descent.PointForms` | 17 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 17 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.DescentPairSplitPlaces` | 1 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.EdgePairs.AdmissibleEvaluation` | 37 | 100% | シーソー恒等式 |  |  | 37 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.EdgePairs.BesselConstantTerms` | 12 | 100% | シーソー恒等式 |  |  | 12 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.EdgePairs.CompositeThetaIntegral` | 3 | 100% | シーソー恒等式 |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.EdgePairs.Evaluation` | 80 | 100% | シーソー恒等式 |  |  | 80 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.EdgePairs.NeighbourLattice` | 91 | 100% | シーソー恒等式 |  |  | 91 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.EdgePairs.NeighbourVacuum` | 20 | 100% | シーソー恒等式 |  |  | 20 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.FinalRestriction` | 3 | 100% | シーソー恒等式 |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.GoodLifts.ChainGoodLifts` | 3 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.GoodLifts.LiftHeckePolynomials` | 2 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.GoodLifts.TwistGoodLifts` | 1 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.GoodProjectionLifts` | 8 | 62% | New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top | 1 |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
+| `ThetaLift.HeckeValues.CentralAction` | 16 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.HeckeValues.CharacterLiftNorm` | 28 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 28 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.HeckeValues.CriticalCharacterPairLift` | 40 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 40 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.HeckeValues.MonomialWeylCoefficients` | 5 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.HeckeValues.NormalizedPairLiftExpansion` | 10 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.HeckeValues.PairLiftConjugateNorm` | 11 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.HeckeValues.PairLiftGaloisEquivariance` | 1 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.HeckeValues.TameCharacterMeasures` | 2 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.LiftChains` | 18 | 89% | 共有 | 1 |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 16 |  |
+| `ThetaLift.LiftLawsModuloN` | 23 | 100% | New.Data.localSourceModule_spec |  | 23 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.Norms.AdjointThetaLift` | 57 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 57 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.Norms.DefiniteKernelScale` | 9 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.Norms.LiftPairings` | 1 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.Norms.VectorKernel` | 9 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.PairLifts.AlgebraicPart` | 16 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.RamifiedLiftVanishing` | 5 | 80% | シーソー恒等式 |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `ThetaLift.RankTwistSpaceCharacter` | 1 | 100% | New.Data.localSourceModule_spec |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.RowChain` | 37 | 76% | 共有 | 1 |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 28 |  |
+| `ThetaLift.RowLiftData` | 29 | 48% | New.Data.integral_forms_long_of_signedIndexAtLe | 14 |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 10 |  |
+| `ThetaLift.SecondMoment.ParamWOrdering` | 1 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaLift.TargetLattice` | 5 | 80% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  | 4 |  |
+| `ThetaLift.TranslationSupport` | 4 | 50% | シーソー恒等式 |  | 1 | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `ThetaLift.VacuumDatumCombinations` | 8 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `UpperBound.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation` | 3 | 100% | New.Data.localSourceModule_spec |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `UpperBound.Divisibility.ExceptionalPrimes.MarkOperator` | 3 | 100% | New.Data.localSourceModule_spec |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes` | 9 | 100% | New.Data.localSourceModule_spec |  | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `UpperBound.Divisibility.LevelPrime.ColengthAtLevel` | 1 | 100% | New.Data.localSourceModule_spec |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `UpperBound.Divisibility.LevelPrime.ValuationAtLevel` | 1 | 100% | New.Data.localSourceModule_spec |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `UpperBound.Divisibility.LocalDivisibility` | 3 | 67% | 共有 |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
+| `UpperBound.Divisibility.RestrictedChainValuation` | 5 | 100% | New.Data.localSourceModule_spec |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `UpperBound.NormalizedPoincare` | 2 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
+| `UpperBound.ProjectedPoincare` | 5 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |
+| `UpperBound.ProjectedPoincareNorm` | 5 | 60% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| `UpperBound.Seesaw.AdmissibleChainData` | 16 | 100% | シーソー恒等式 |  |  | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `UpperBound.Seesaw.EdgePairEvaluation` | 14 | 100% | シーソー恒等式 |  |  | 14 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `UpperBound.Seesaw.SeesawIdentity` | 9 | 100% | シーソー恒等式 |  |  | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `UpperBound.Seesaw.UnfoldingStages` | 22 | 100% | シーソー恒等式 |  |  | 22 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `UpperBound.Seesaw.WeightedLevelClasses` | 25 | 100% | シーソー恒等式 |  |  | 25 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `UpperBound.Size.ChainSize` | 5 | 100% | New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top |  |  |  |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `UpperBound.Size.CompositeLiftSize` | 3 | 100% | New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `UpperBound.TheoremAIndex` | 7 | 57% | New.Data.signedIndexAtLe_projectedPoincare |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| `UpperBound.TheoremASpanning` | 1 | 100% | New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `YoungDiagram.InsertBlock` | 40 | 92% | 共有 | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 37 |  |
+| `YoungDiagram.LabelsAndIndexTypes` | 1 | 100% | New.Data.integral_forms_long_of_signedIndexAtLe | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `YoungDiagram.LiftIndicesAndLabels` | 34 | 79% | 共有 | 7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 27 |  |
+| `YoungDiagram.LiftRanks` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `YoungDiagram.MarkedDiagramCounts` | 1 | 100% | New.Data.localSourceModule_spec |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `YoungDiagram.Parameters` | 68 | 65% | 共有 | 24 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 44 |  |
+| `YoungDiagram.ProductsOfMinors` | 2 | 100% | New.Data.localSourceModule_spec |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `YoungDiagram.RegularParameters.CompatibleDiagramBoxes` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `YoungDiagram.RegularParameters.WeightsOfRegularParameters` | 13 | 69% | 共有 | 4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 9 |  |
+| `YoungDiagram.RowSize` | 11 | 100% | New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `YoungDiagram.SourceDiagramBoxes` | 1 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `YoungDiagram.SteepNumbering` | 3 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| `YoungDiagram.SteepParameters` | 6 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 6 |  |
+| `YoungDiagram.TargetParameter` | 3 | 100% | 共有 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
+| `YoungDiagram.TruncatedDiagramCounts` | 16 | 100% | New.Data.localSourceModule_spec |  | 16 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `YoungDiagram.Weights` | 61 | 89% | 共有 |  | 1 |  |  |  |  |  |  |  |  |  |  | 6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 54 |  |
 
-ファイル 437。純度 100% のファイル 311、80% 以上 360、50% 未満 16。
+ファイル 456。純度 100% のファイル 318、80% 以上 371、50% 未満 17。
 
 ## 3. フォルダ × 枝（宣言の数）
 
-| フォルダ | 宣言 | C | A | シーソー恒等式 | New.Data.exists_le_finrank_iSup_map_goodPoincare | New.Filling.enorm_amplitudeSum_mul_le | New.Filling.sum_termSize_mul_le | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective | New.Data.besselSystem | New.Data.hasAmplitudeBlocks_scaledPoincare | New.Filling.nonempty_linkSplitting | New.Parameters.hasNormalForm_atRoot | New.Data.instIsAdmissibleEFilling | New.DiscreteSeries.IsSteep.stationaryMatrices_spec | A | New.Filling.sqrt_secondMoment_compl_besselS_le | New.Floors.Gauge.lintegral_le_of_shells | New.Data.isNearIsometry_e₀_comp_scaledPoincare | New.Filling.lintegral_classCutoff_eq_unipotentCovolume | New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul | New.Data.besselAveragePoint_spec | New.Filling.pairDiscriminant_sq_le | New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le | New.Filling.exists_lifts_linkDiscSq_le | New.normalizedBesselAverage_spec | New.Filling.exists_isFillingData | New.Filling.card_reducedImage_besselU | New.Parameters.norm_jet_le_of_isVacuumCombination | New.Parameters.pairedOrbitLength_spec | New.Parameters.norm_jet_jetSeries_le_one | New.Filling.isBoxPartitionOfUnity_reducedIndicator | New.Data.IsChainDatum.expandedChainDatum_spec | New.Floors.Gauge.lintegral_mul_invDepthWeight_le | New.Parameters.exists_isJetConjugation | New.Filling.isLatticeOfRank_and_pairDiscriminant_le | New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts | New.Filling.HasCellRank.finrank_linkedX₀_add_sub | New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts | New.CMLattice.negLogThetaFrobeniusQuotient_spec | New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads | New.Data.trace_heckeOnGood_eq | New.Floors.Gauge.pivotL1Norm_sq_le_of_deep | 共有 | 骨格より上 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `PoincareMap` | 3172 | 12 |  | 1 | 70 | 368 | 197 | 195 | 168 | 82 | 74 |  | 49 | 52 |  | 48 | 47 | 41 | 38 |  | 32 | 30 | 27 | 26 | 23 | 22 | 22 |  |  |  | 17 |  | 15 |  | 14 | 13 | 12 | 11 |  | 10 |  | 10 | 1446 |  |
-| `GoodTwists` | 1856 | 1856 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `LowerBound` | 1391 | 1390 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
-| `ThetaLift` | 849 | 322 | 83 | 281 |  |  |  |  |  |  |  |  |  |  | 83 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 16 |  |  |  |  |  |  |  |  |  |  | 147 |  |
-| `NumberTheory` | 714 | 54 | 190 | 9 |  |  |  |  |  |  |  |  | 2 |  | 190 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 270 | 189 |
-| `ElementaryDivisors` | 528 |  | 528 |  |  |  |  |  |  |  |  |  |  |  | 528 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `JetEstimates` | 441 | 272 | 109 |  |  |  |  |  |  |  |  |  |  |  | 109 |  |  |  |  |  |  |  |  |  |  |  |  | 20 |  | 12 |  |  |  | 5 |  |  |  |  |  |  |  |  | 23 |  |
-| `Spanning` | 376 |  |  |  | 376 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `ThetaFunction` | 363 | 42 | 3 |  |  |  |  |  |  |  |  | 55 |  |  | 3 |  |  |  |  | 36 |  |  |  |  |  |  |  |  | 20 | 6 |  |  |  | 10 |  |  |  |  | 11 |  |  |  | 180 |  |
-| `Exchange` | 349 | 349 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `AutomorphicForm` | 308 | 41 | 96 | 38 |  |  |  |  |  |  |  |  |  |  | 96 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 9 |  | 124 |  |
-| `YoungDiagram` | 258 | 39 | 33 |  |  |  |  |  |  |  |  |  |  |  | 33 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 186 |  |
-| `Setting` | 254 | 3 | 2 |  |  |  |  |  |  |  |  |  | 2 |  | 2 |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  | 96 | 148 |
-| `Lattice` | 171 | 28 | 23 | 68 |  |  |  |  |  |  |  |  |  |  | 23 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 52 |  |
-| `UpperBound` | 135 |  | 41 | 86 |  |  |  |  |  |  |  |  |  |  | 41 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 8 |  |
-| `OneSidedBound` | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 9 |
-| `Criterion` | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |
-| `MainInequality` | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| フォルダ | 宣言 | New.Data.integral_forms_long_of_signedIndexAtLe | New.Data.localSourceModule_spec | シーソー恒等式 | New.Data.exists_le_finrank_iSup_map_goodPoincare | New.Filling.enorm_amplitudeSum_mul_le | New.Filling.sum_termSize_mul_le | New.DiscreteSeries.IsStationary.period_lower_bound_of_surjective | New.Data.besselSystem | New.Data.hasAmplitudeBlocks_scaledPoincare | New.Filling.nonempty_linkSplitting | New.Parameters.hasNormalForm_atRoot | New.Data.instIsAdmissibleEFilling | New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top | New.DiscreteSeries.IsSteep.stationaryMatrices_spec | New.Filling.sqrt_secondMoment_compl_besselS_le | New.Floors.Gauge.lintegral_le_of_shells | New.Data.isNearIsometry_e₀_comp_scaledPoincare | New.Filling.lintegral_classCutoff_eq_unipotentCovolume | New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul | New.Data.besselAveragePoint_spec | New.Filling.pairDiscriminant_sq_le | New.Floors.IntegralPlace.IsLargeLatticeData.lintegral_shells_le | New.Filling.exists_lifts_linkDiscSq_le | New.normalizedBesselAverage_spec | New.Filling.exists_isFillingData | New.Filling.card_reducedImage_besselU | New.Parameters.pairedOrbitLength_spec | New.Parameters.norm_jet_le_of_isVacuumCombination | New.Parameters.norm_jet_jetSeries_le_one | New.Filling.isBoxPartitionOfUnity_reducedIndicator | New.Data.signedIndexAtLe_projectedPoincare | New.Data.IsChainDatum.expandedChainDatum_spec | New.Floors.Gauge.lintegral_mul_invDepthWeight_le | New.Filling.isLatticeOfRank_and_pairDiscriminant_le | New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts | New.Parameters.exists_isJetConjugation | New.Filling.HasCellRank.finrank_linkedX₀_add_sub | New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts | New.CMLattice.negLogThetaFrobeniusQuotient_spec | New.Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads | New.Data.trace_heckeOnGood_eq | New.Floors.Gauge.pivotL1Norm_sq_le_of_deep | 共有 | 骨格より上 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `PoincareMap` | 3172 | 12 |  | 1 | 70 | 368 | 197 | 195 | 168 | 82 | 74 |  | 49 |  | 52 | 48 | 47 | 41 | 38 |  | 32 | 30 | 27 | 26 | 23 | 22 | 22 |  |  |  | 17 |  |  | 15 | 14 | 13 |  | 12 | 11 |  | 10 |  | 10 | 1446 |  |
+| `GoodTwists` | 1848 | 1848 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `LowerBound` | 1389 | 1388 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
+| `ThetaLift` | 889 | 363 | 76 | 281 |  |  |  |  |  |  |  |  |  | 8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 | 16 |  |  |  |  |  |  |  |  |  |  | 144 |  |
+| `NumberTheory` | 768 | 99 | 132 | 9 |  |  |  |  |  |  |  |  | 2 | 10 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 327 | 189 |
+| `ElementaryDivisors` | 528 |  | 528 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `ThetaFunction` | 511 | 151 | 5 |  |  |  |  |  |  |  |  | 55 |  | 1 |  |  |  |  |  | 36 |  |  |  |  |  |  |  | 20 | 10 | 15 |  |  |  |  |  |  | 12 |  |  | 11 |  |  |  | 195 |  |
+| `Spanning` | 376 |  |  |  | 376 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `Exchange` | 351 | 351 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `AutomorphicForm` | 313 | 41 | 79 | 38 |  |  |  |  |  |  |  |  |  | 5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  | 9 |  | 140 |  |
+| `YoungDiagram` | 262 | 39 | 20 |  |  |  |  |  |  |  |  |  |  | 17 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 186 |  |
+| `Setting` | 254 | 3 | 2 |  |  |  |  |  |  |  |  |  | 2 |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  | 96 | 148 |
+| `JetEstimates` | 182 | 74 | 88 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 8 | 3 |  |  |  |  |  |  |  |  |  |  |  |  |  | 9 |  |
+| `Lattice` | 169 | 24 | 14 | 68 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  | 52 |  |
+| `UpperBound` | 139 |  | 23 | 86 |  |  |  |  |  |  |  |  |  | 11 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  |  |  |  |  |  |  |  |  |  | 15 |  |
+| `OneSidedBound` | 9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 9 |
+| `Criterion` | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |
+| `MainInequality` | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 1 |  |
 
 ## 4. 枝ごとの、ファイルとフォルダの広がり
 
 | 枝 | 宣言 | ファイル | フォルダ | 主なフォルダ（宣言） |
 |---|---:|---:|---:|---|
-| C | 4408 | 180 | 12 | GoodTwists 1856、LowerBound 1390、Exchange 349、ThetaLift 322 |
-| A | 1059 | 64 | 10 | ElementaryDivisors 528、NumberTheory 179、JetEstimates 108、AutomorphicForm 91 |
+| New.Data.integral_forms_long_of_signedIndexAtLe | 4393 | 185 | 12 | GoodTwists 1848、LowerBound 1388、ThetaLift 363、Exchange 351 |
+| New.Data.localSourceModule_spec | 967 | 63 | 10 | ElementaryDivisors 528、NumberTheory 132、JetEstimates 88、AutomorphicForm 79 |
 | シーソー恒等式 | 483 | 35 | 6 | ThetaLift 281、UpperBound 86、Lattice 68、AutomorphicForm 38 |
 | New.Data.exists_le_finrank_iSup_map_goodPoincare | 446 | 32 | 2 | Spanning 376、PoincareMap 70 |
 | New.Filling.enorm_amplitudeSum_mul_le | 368 | 19 | 1 | PoincareMap 368 |
@@ -1775,8 +1791,8 @@
 | New.Filling.nonempty_linkSplitting | 74 | 7 | 1 | PoincareMap 74 |
 | New.Parameters.hasNormalForm_atRoot | 55 | 5 | 1 | ThetaFunction 55 |
 | New.Data.instIsAdmissibleEFilling | 53 | 8 | 3 | PoincareMap 49、NumberTheory 2、Setting 2 |
+| New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top | 52 | 15 | 6 | YoungDiagram 17、UpperBound 11、NumberTheory 10、ThetaLift 8 |
 | New.DiscreteSeries.IsSteep.stationaryMatrices_spec | 52 | 1 | 1 | PoincareMap 52 |
-| A | 49 | 15 | 6 | YoungDiagram 15、UpperBound 11、NumberTheory 11、ThetaLift 6 |
 | New.Filling.sqrt_secondMoment_compl_besselS_le | 48 | 5 | 1 | PoincareMap 48 |
 | New.Floors.Gauge.lintegral_le_of_shells | 47 | 5 | 1 | PoincareMap 47 |
 | New.Data.isNearIsometry_e₀_comp_scaledPoincare | 43 | 7 | 2 | PoincareMap 41、Setting 2 |
@@ -1789,15 +1805,16 @@
 | New.normalizedBesselAverage_spec | 23 | 3 | 1 | PoincareMap 23 |
 | New.Filling.exists_isFillingData | 22 | 2 | 1 | PoincareMap 22 |
 | New.Filling.card_reducedImage_besselU | 22 | 1 | 1 | PoincareMap 22 |
-| New.Parameters.norm_jet_le_of_isVacuumCombination | 20 | 1 | 1 | JetEstimates 20 |
 | New.Parameters.pairedOrbitLength_spec | 20 | 1 | 1 | ThetaFunction 20 |
-| New.Parameters.norm_jet_jetSeries_le_one | 18 | 4 | 2 | JetEstimates 12、ThetaFunction 6 |
+| New.Parameters.norm_jet_le_of_isVacuumCombination | 18 | 2 | 2 | ThetaFunction 10、JetEstimates 8 |
+| New.Parameters.norm_jet_jetSeries_le_one | 18 | 5 | 2 | ThetaFunction 15、JetEstimates 3 |
 | New.Filling.isBoxPartitionOfUnity_reducedIndicator | 17 | 4 | 1 | PoincareMap 17 |
+| New.Data.signedIndexAtLe_projectedPoincare | 17 | 4 | 4 | Lattice 11、UpperBound 4、AutomorphicForm 1、ThetaLift 1 |
 | New.Data.IsChainDatum.expandedChainDatum_spec | 16 | 2 | 1 | ThetaLift 16 |
 | New.Floors.Gauge.lintegral_mul_invDepthWeight_le | 15 | 2 | 1 | PoincareMap 15 |
-| New.Parameters.exists_isJetConjugation | 15 | 2 | 2 | ThetaFunction 10、JetEstimates 5 |
 | New.Filling.isLatticeOfRank_and_pairDiscriminant_le | 14 | 4 | 1 | PoincareMap 14 |
 | New.Floors.IntegralPlace.IsLargeLatticeData.exists_unit_mem_stableProducts | 13 | 2 | 1 | PoincareMap 13 |
+| New.Parameters.exists_isJetConjugation | 12 | 2 | 1 | ThetaFunction 12 |
 | New.Filling.HasCellRank.finrank_linkedX₀_add_sub | 12 | 2 | 1 | PoincareMap 12 |
 | New.Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts | 11 | 3 | 1 | PoincareMap 11 |
 | New.CMLattice.negLogThetaFrobeniusQuotient_spec | 11 | 1 | 1 | ThetaFunction 11 |

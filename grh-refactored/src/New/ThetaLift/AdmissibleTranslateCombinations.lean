@@ -1,6 +1,7 @@
 module
 
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import New.ThetaFunction.Vacuum.StandardDataStability
 public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import Lib.General.LinearAlgebra.TensorChains
 public import Lib.Weil.DualPair.WeilAction
@@ -101,26 +102,6 @@ lemma Seesaw.localLevel_le_integralAbove_of_coprime (hp : p.Coprime q) :
     localLevel n {w : FinPlace E | ↑q ∉ w.asIdeal} ≤ integralAbove n p :=
   -- A place above `p` is not above `q`.
   fun _ hg w hw ↦ hg w (w.isPrime.notMem_of_isCoprime_of_mem hp.cast hw)
-
-/-- Let the automorphic character `a` of the norm-one adeles have weight `e` (its exponents at the
-infinite places) and tame part `ψ` (its characters of the residue fields), and let the finite adelic
-unitary point `g` be integral above `p`. Then the value of `a` at `New.detFin s g`, the determinant
-of `(1, g)` in the unitary group of signature `s`, has norm `1` under every ring homomorphism
-`ι : ℂ → ℂ_p`. -/
-lemma AutChar.HasWeight.norm_apply_detFin_eq_one {ι : ℂ →+* ℂ_[p]} {g : Gf E n} {a : AutChar E}
-    {e : NumberField.InfinitePlace E → ℤ} {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}
-    {s : n → ℤˣ} [ha : a.HasWeight e ψ] (hg : g ∈ integralAbove n p) :
-    ‖ι (a.val (detFin s g))‖ = 1 := by
-  -- By `norm_padic_eq_prod` the norm is a product of powers of the norms of `det g` at primes above
-  -- `p`, where `det g` is a unit.
-  have h_unit (τ : NumberField.InfinitePlace E) :
-      ‖adeleExtension (ι.comp (Φ τ)) (detFin s g).val.2‖ = 1 := by
-    let w : FinPlace E := placeOfEmb (ι.comp (Φ τ))
-    have h_val : Valued.v ((detFin s g).val.2 w) = Valued.v ((1 : 𝔸f E) w) := by
-      simp [mem_intGL_iff_det.1 (hg w (natCast_mem_placeOfEmb _))]
-    simpa using (norm_adeleExtension_eq_iff _ 1).2 h_val
-  simp only [ha.norm_padic_eq_prod ι (detFin s g) (by simp [funext_iff]), h_unit, one_zpow,
-    Finset.prod_const_one]
 
 end New
 
@@ -564,32 +545,6 @@ end
 @[expose] public section
 
 noncomputable section
-
-namespace New.Parameters
-
-open Finset Complex Matrix Space Submodule NumberField
-
-open Valued in
-/-- Let `E` be a CM field with Weil data, of which only the splitting character `υ` (a Hecke
-character of `E`) is used. For `g` in the finite adelic unitary group `New.Gf E n` of matrices
-indexed by `n`, the multiplier `New.finMultiplier g` is `υ(det u) |det u|^(-1/2)`, where `u` is a
-chosen invertible finite adelic matrix with `u Ôⁿ = Ôⁿ ∩ g⁻¹ Ôⁿ`. If `g` and `g⁻¹` are integral at
-the places above the prime `p`, its image under every ring homomorphism `ι : ℂ → ℂ_p` has norm
-`1`. -/
-lemma norm_finMultiplier_eq_one {E : Type} [Field E] [CMType E] {p : ℕ} [Fact p.Prime]
-    {n : Type} [Fintype n] [DecidableEq n] {ι : ℂ →+* ℂ_[p]} {g : Gf E n} [WeilData E]
-    (hg : g ∈ integralAbove n p) : ‖ι (finMultiplier g)‖ = 1 := by
-  -- The factor is the value of the algebraic character `υ |·|^(-1/2)` at `det u`, with `u` the
-  -- saturating matrix chosen by `saturatingElem`, so it is enough that `det u` is a unit above `p`.
-  -- At such a place `g` is integral, so `1` is saturating as well, and `det u` has the valuation
-  -- of `det 1` (`IsSaturating.v_det_saturatingElem`).
-  rw [finMultiplier, glMultiplier, ← WeilData.chiFinAlgebraic_apply]
-  refine WeilData.chiFinAlgebraic.norm_padic_eq_one _ ι fun w hw ↦ ?_
-  have h_one : IsSaturating (LocInt w).matrix (g.atPlace w) 1 :=
-    .of_mem (mem_subring_matrix_iff.2 (mem_intGL.1 (hg w hw)).1)
-  simpa using IsSaturating.v_det_saturatingElem (b := g.val) h_one
-
-end New.Parameters
 
 namespace New.Seesaw
 

@@ -690,13 +690,7 @@ lemma New.Exchange.peterssonRestrictPoint_spec {t : n ⊕ Unit → ℤˣ}
     (h_gap : ∀ w : NumberField.InfinitePlace D.E, (l w).HasLargeGap (4 * A))
     (h_gap' : ∀ w : NumberField.InfinitePlace D.E, (l' w).HasLargeGap (2 * A))
     (h_entry : ∀ (w : NumberField.InfinitePlace D.E) (i : n), |l w i| ≤ L)
-    (h_rank : 8 * (card n + 1) ^ 2 < A) (h_exponent : N < A)
-    (h_dim : 2 * D.f * (card n + 1) + 2 ≤ A)
-    (h_cusp : D.M * cuspConst D.E n D.cyclotomicConductor ^ 2 ≤ β)
-    (h_rank_pow : 2000 * (card n + L + 1) ^ 6 ≤ β) (h_places : D.f ≤ β)
-    (h_pow_le : β ^ (20 * A * (D.f + 1)) ≤ m)
-    (h_level : ∀ w : NumberField.InfinitePlace D.E,
-      m ^ (3 * card n + 2) ≤ ‖Φ w D.gridLevelGen.val‖)
+    (h_sizes : HasDeepLevelSizes D n A L N β m)
     (ω : GInf D.E (s ⊕ᵥ (1 : Unit → ℤˣ)))
     (h_place : ∀ w : NumberField.InfinitePlace D.E,
       ‖(ω w : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ)‖ ^ 2 ≤ β ∧
@@ -714,8 +708,7 @@ lemma New.Exchange.peterssonRestrictPoint_spec {t : n ⊕ Unit → ℤˣ}
           (fun x : G D.E s ↦ φ (G.reindex (.refl (n ⊕ Unit)) h_signs (.sum (x, 1)) * (g, 1))) = 0) →
       y.val = 0 := by
   subst h_signs
-  exact fun y hy_level h_orth ↦ eq_zero_of_petersson_translate_eq_zero
-    ⟨h_rank, h_exponent, h_dim, h_cusp, h_rank_pow, h_places, h_pow_le, h_level⟩ h_gap h_gap'
+  exact fun y hy_level h_orth ↦ eq_zero_of_petersson_translate_eq_zero h_sizes h_gap h_gap'
     h_entry (fun w ↦ (h_place w).1) (fun w ↦ (h_place w).2)
     y.prop (mem_levelSpace_formRep_iff.1 hy_level) h_orth
 
@@ -805,10 +798,7 @@ lemma New.Data.gridRestrictionPoint_spec {P : Parameters} (D : Data P) :
     (h_signs := D.gridSigns_true_zero.symm)
     (h_gap := fun w ↦ (D.hasGap_signsY_paramW w).mono D.nat_le_of_hasLogBound)
     (h_gap' := fun w ↦ (D.hasGap_gridParam w true 0 0 0).neg.mono D.nat_le_of_hasLogBound)
-    (h_entry := abs_param_le false) h_sizes.rank_sq_lt h_sizes.exponent_lt h_sizes.dim_le
-      h_sizes.cuspConst_sq_le
-    h_sizes.rank_pow_le h_sizes.places_le h_sizes.pow_le h_sizes.pow_le_norm_gridLevelGen
-    D.gridStationaryPoints fun w ↦ ?_
+    (h_entry := abs_param_le false) h_sizes D.gridStationaryPoints fun w ↦ ?_
   -- `gridSigns_true_zero` writes the signs of `Ỹ^0_0` as those of `Y₀` followed by `1`; along this
   -- equality the facts on `D.gridParam true 0 0 0 w` are facts on `l'`.
   let l' : HCParam (Sum.elim (D.signsY 0) (1 : Unit → ℤˣ)) := D.gridParam true 0 0 0 w

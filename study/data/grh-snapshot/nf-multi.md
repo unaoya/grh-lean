@@ -1,6 +1,6 @@
 ## grh-snapshot：一変数から多変数へ（定理 5）
 
-根 `New.Parameters.hasNormalForm_atRoot`（New.ThetaFunction.FormalGroup.ThetaProducts:443）。閉包：New の宣言 169（定理 113、行数の合計 1718）、Lib の宣言 878、New のモジュール：`NumberTheory.Fields.PrimeDecomposition`、`Setting.CMConstants.CMCurve`、`Setting.FieldsAndPlaces`、`ThetaFunction.FormalGroup.Exponent`、`ThetaFunction.FormalGroup.FrobeniusCongruence`、`ThetaFunction.FormalGroup.NormalForm`、`ThetaFunction.FormalGroup.Resolution`、`ThetaFunction.FormalGroup.ThetaProducts`。
+根 `New.Parameters.hasNormalForm_atRoot`（New.ThetaFunction.FormalGroup.ThetaProducts:436）。閉包：New の宣言 169（定理 113、行数の合計 1718）、Lib の宣言 878、New のモジュール：`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.PrimePartners`、`Setting.CMConstants.CMCurve`、`Setting.FieldsAndPlaces`、`ThetaFunction.FormalGroup.Exponent`、`ThetaFunction.FormalGroup.FrobeniusCongruence`、`ThetaFunction.FormalGroup.NormalForm`、`ThetaFunction.FormalGroup.Resolution`、`ThetaFunction.FormalGroup.ThetaProducts`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。箱として扱い中に入らない宣言：`New.CMLattice.exponentAtRoot_spec`。）
 
@@ -19,10 +19,13 @@ flowchart TD
     d50["forall_map_galOfPlaceInt_eq_pow_iff"]
     d52["galOfPlaceInt"]
   end
-  subgraph s2["CMCurve：準備"]
+  subgraph s2["PrimePartners：準備"]
+    d63["partner"]
+  end
+  subgraph s3["CMCurve：準備"]
     d45["cmCurve"]
   end
-  subgraph s3["FieldsAndPlaces：The parameters q₀, d, the field E and its group Φ of infinite places"]
+  subgraph s4["FieldsAndPlaces：The parameters q₀, d, the field E and its group Φ of infinite places"]
     d39["Parameters"]
     d40["E"]
     d42["K"]
@@ -44,7 +47,7 @@ flowchart TD
     d74["ζ"]
     d92["towerDeg"]
   end
-  subgraph s4["Exponent：準備"]
+  subgraph s5["Exponent：準備"]
     d76["congruencePart_eq_smul_X_pow_add"]
     d77["congruenceTail"]
     d85["integralCoeffSeries"]
@@ -52,13 +55,13 @@ flowchart TD
     d89["norm_piPrime_mul_pow_leastFlatDegree_div"]
     d90["norm_piPrime_pow_div_le"]
   end
-  subgraph s5["Exponent：Step 1: averaging"]
+  subgraph s6["Exponent：Step 1: averaging"]
     d3["expSubst_negLogThetaPart_sub_mem"]
     d11["exponentSeries"]
     d16["integralThetaFactor"]
     d19["negLogThetaPart"]
   end
-  subgraph s6["Exponent：Step 2: the functional equation"]
+  subgraph s7["Exponent：Step 2: the functional equation"]
     d0["classLeadingCoeff"]
     d1["classRemainder"]
     d2["classRemainder_spec"]
@@ -71,20 +74,20 @@ flowchart TD
     d28["scaledExponentFrobeniusTail"]
     d29["scaledExponentFrobeniusTail_spec"]
   end
-  subgraph s7["Exponent：Step 3: solving the functional equation"]
+  subgraph s8["Exponent：Step 3: solving the functional equation"]
     d14["integralExponentOfInert"]
     d15["integralExponentOfRamified"]
     d20["norm_coeff_exponentSeries_sub_le_of_inert"]
     d21["norm_coeff_exponentSeries_sub_le_of_ramified"]
     d91["reducePiPrime"]
   end
-  subgraph s8["Exponent：Step 4: the unit"]
+  subgraph s9["Exponent：Step 4: the unit"]
     d4(["箱：exponentAtRoot_spec"])
     d7["exponentCouplingCoefficient"]
     d13["integralExponentAtRoot"]
     d86["integralHalfOfOddPrime"]
   end
-  subgraph s9["FrobeniusCongruence：The Frobenius congruence for `θ`"]
+  subgraph s10["FrobeniusCongruence：The Frobenius congruence for `θ`"]
     d17["negLogThetaFrobeniusQuotient"]
     d18["negLogThetaFrobeniusQuotient_spec"]
     d22["norm_coeff_smul_negLogTheta_sub_rescale_le"]
@@ -95,13 +98,13 @@ flowchart TD
     d31["thetaFrobeniusRemainder_spec"]
     d88["norm_piPrime_le_norm_natCast"]
   end
-  subgraph s10["NormalForm：準備"]
+  subgraph s11["NormalForm：準備"]
     d33["HasNormalForm"]
     d34["HasNormalForm.of_dvd_sub"]
     d78["coupling"]
     d79["couplingSum"]
   end
-  subgraph s11["Resolution：Resolutions of the identity, integrality above a prime, and products of theta series"]
+  subgraph s12["Resolution：Resolutions of the identity, integrality above a prime, and products of theta series"]
     d32["thetaProd"]
     d35["IsIntegralAbove"]
     d36["IsIntegralAbove.coprimeDenominator"]
@@ -112,18 +115,17 @@ flowchart TD
     d83["finiteAdeleCoprimeDenominator"]
     d84["finiteAdeleCoprimeDenominator_spec"]
   end
-  subgraph s12["ThetaProducts：Substitution of a linear form"]
+  subgraph s13["ThetaProducts：Substitution of a linear form"]
     d75["coeff_subst_linearSeries"]
   end
-  subgraph s13["ThetaProducts：Partners of places and couplings"]
+  subgraph s14["ThetaProducts：Partners of places and couplings"]
     d49["dvd_pow_sub_sum_partner"]
     d60["norm_conj_pow_sub_partner_le"]
     d61["norm_pow_sub_conj_partner_le"]
     d62["norm_pow_succ_div_mul_piPrimeInt"]
-    d63["partner"]
     d64["piPrimeInt_dvd_sum_linearSeries_sub_coupling"]
   end
-  subgraph s14["ThetaProducts：The normal form of products of theta functions"]
+  subgraph s15["ThetaProducts：The normal form of products of theta functions"]
     d24["rescale_mem_range_of_mem_multiSeriesRing"]
     d25["rescale_thetaProd_eq_mul_expSubst"]
     d53[["hasNormalForm_atRoot"]]
@@ -278,6 +280,7 @@ flowchart TD
 | `galOfPlaceInt` | NumberTheory.Fields.PrimeDecomposition:451 | def | 4 | The ring endomorphism of `𝓞 E` given by the element `σ_v = galOfPlace s v` of `Gal(E/K)` attached to the infinite place `v`. |
 | `IsIdOrConjWithSign` | NumberTheory.Fields.PrimeDecomposition:478 | def | 4 | The pair `(c, e)` is the identity of `𝓞 E` with the sign `1`, or complex conjugation with the sign `-1`. |
 | `forall_map_galOfPlaceInt_eq_pow_iff` | NumberTheory.Fields.PrimeDecomposition:514 | thm | 39 | Let `E = P.E s`, `p ∤ q₁ = P.q₁ s` be prime, and `φ : 𝓞 E → R` a ring map to characteristic `p`. |
+| `partner` | NumberTheory.Fields.PrimePartners:13 | def | 7 | The partner `-p ^ e τ` of an infinite place `τ` of `E`. |
 | `cmCurve` | Setting.CMConstants.CMCurve:21 | def | 4 | The curve `𝓔 = ℂ / Ω₀ 𝓞_K`: a chosen CM lattice that is a complex multiple of `𝓞_K`. |
 | `Parameters` | Setting.FieldsAndPlaces:61 | inductive | 17 | The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with `d ≡ q₀/2 - 1 mod q₀`. |
 | `q₀` | Setting.FieldsAndPlaces:69 | def | 1 |  |
@@ -351,17 +354,16 @@ flowchart TD
 | `daggerForms` | ThetaFunction.FormalGroup.Resolution:136 | def | 4 | The coefficients of the linear forms `u_j† z` of a family of vectors, read in `ℂ_p` by `ιₚ`. |
 | `IsResolution.sum_smul_linearSeries` | ThetaFunction.FormalGroup.Resolution:141 | thm | 16 | Let `∑ m_j u_j u_j† = 1` (`IsResolution u m`), where `u j` in `Eⁿ` is read as the complex vector with coordinates `Φ w (u j c)`, and fix `x = (w, c)`. |
 | `thetaProd` | ThetaFunction.FormalGroup.Resolution:158 | def | 9 | The product `∏ θ(μ_j z) ^ m j` of copies of the theta function `C.θ` along linear forms `μ_j`, as a power series with coefficients in `ℂ_p`. |
-| `coeff_subst_linearSeries` | ThetaFunction.FormalGroup.ThetaProducts:57 | thm | 17 | The coefficient of `z ^ D` in `g(∑ c_x z_x)` is `c ^ D g⁽ⁿ⁾(0) / D!` with `n = ｜D｜`, where `c ^ D = ∏ c_x ^ D_x`, `D! = ∏ D_x!` and `g⁽ⁿ⁾(0)` is `n!` times the `n`-th coefficient of `g`. |
-| `partner` | ThetaFunction.FormalGroup.ThetaProducts:107 | def | 7 | The partner `-p ^ e τ` of an infinite place `τ` of `E`. |
-| `norm_pow_succ_div_mul_piPrimeInt` | ThetaFunction.FormalGroup.ThetaProducts:115 | thm | 21 | Let `p` be non-split in `K = ℚ(√-d)` (`χ_K(p) ≠ 1`) and let `ϖ` have valuation `ρ_p = varpiValuation P.d p`, which is `1 / (p² - 1)` if `p` is inert and `1 / (2 p - 2)` if `p = d`. |
-| `norm_pow_sub_conj_partner_le` | ThetaFunction.FormalGroup.ThetaProducts:137 | thm | 43 | Let `E = P.E s` be `K = ℚ(√-d)` (`d = P.d`) with a root of unity of order `q₁ = P.q₁ s` adjoined, `s` being the level in the tower of these fields. |
-| `norm_conj_pow_sub_partner_le` | ThetaFunction.FormalGroup.ThetaProducts:181 | thm | 33 | Let `E = P.E s` be `K = ℚ(√-d)` (`d = P.d`) with a root of unity of order `q₁ = P.q₁ s` adjoined, `s` being the level in the tower of these fields. |
-| `dvd_pow_sub_sum_partner` | ThetaFunction.FormalGroup.ThetaProducts:215 | thm | 22 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `e` in `I_p° = partnerExponents P.d p` and `y` a vector over `E` integral above `p`. |
-| `piPrimeInt_dvd_sum_linearSeries_sub_coupling` | ThetaFunction.FormalGroup.ThetaProducts:247 | thm | 34 | Let `E = P.E s` be `K = ℚ(√-d)` (`d = P.d`) with a root of unity of order `q₁ = P.q₁ s` adjoined, `s` being the tower level, and let `e` be in `I_p° = partnerExponents P.d p`. |
-| `dvd_sum_subst_sub_couplingSum` | ThetaFunction.FormalGroup.ThetaProducts:302 | thm | 53 | Let `π ∣ p`, let `Ξ` be a series in one variable congruent to `∑ λ_{e j} (z ^ p ^ e * z) ^ p ^ j` modulo `π`, the sum over `e ∈ S` and `j` with `λ_{e j} = l e j`, and let `partner e` be a self-map of the set `Φ` of places, with `Γ_e = coupl |
-| `rescale_mem_range_of_mem_multiSeriesRing` | ThetaFunction.FormalGroup.ThetaProducts:381 | thm | 26 | Let `d ≡ 7 mod 8` be prime, `C` a lattice with complex multiplication by the integers of `ℚ(√-d)` and a point `t` of order two with `a₁² = 12 ℘(t)`, and `y` the Taylor series at `0`, read in `ℂ_p` by `ιₚ`, of `C.translatedY z = (℘'(z + t) - |
-| `rescale_thetaProd_eq_mul_expSubst` | ThetaFunction.FormalGroup.ThetaProducts:408 | thm | 30 | Let `C` be a lattice with complex multiplication by the integers of `ℚ(√-d)` and a point of order two, and `θ = taylorVia ιₚ C.θ` the Taylor series of its theta function, read in `ℂ_p` by the embedding `ιₚ` of `ℂ`. |
-| `hasNormalForm_atRoot` | ThetaFunction.FormalGroup.ThetaProducts:443 | thm | 44 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
+| `coeff_subst_linearSeries` | ThetaFunction.FormalGroup.ThetaProducts:58 | thm | 17 | The coefficient of `z ^ D` in `g(∑ c_x z_x)` is `c ^ D g⁽ⁿ⁾(0) / D!` with `n = ｜D｜`, where `c ^ D = ∏ c_x ^ D_x`, `D! = ∏ D_x!` and `g⁽ⁿ⁾(0)` is `n!` times the `n`-th coefficient of `g`. |
+| `norm_pow_succ_div_mul_piPrimeInt` | ThetaFunction.FormalGroup.ThetaProducts:108 | thm | 21 | Let `p` be non-split in `K = ℚ(√-d)` (`χ_K(p) ≠ 1`) and let `ϖ` have valuation `ρ_p = varpiValuation P.d p`, which is `1 / (p² - 1)` if `p` is inert and `1 / (2 p - 2)` if `p = d`. |
+| `norm_pow_sub_conj_partner_le` | ThetaFunction.FormalGroup.ThetaProducts:130 | thm | 43 | Let `E = P.E s` be `K = ℚ(√-d)` (`d = P.d`) with a root of unity of order `q₁ = P.q₁ s` adjoined, `s` being the level in the tower of these fields. |
+| `norm_conj_pow_sub_partner_le` | ThetaFunction.FormalGroup.ThetaProducts:174 | thm | 33 | Let `E = P.E s` be `K = ℚ(√-d)` (`d = P.d`) with a root of unity of order `q₁ = P.q₁ s` adjoined, `s` being the level in the tower of these fields. |
+| `dvd_pow_sub_sum_partner` | ThetaFunction.FormalGroup.ThetaProducts:208 | thm | 22 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `e` in `I_p° = partnerExponents P.d p` and `y` a vector over `E` integral above `p`. |
+| `piPrimeInt_dvd_sum_linearSeries_sub_coupling` | ThetaFunction.FormalGroup.ThetaProducts:240 | thm | 34 | Let `E = P.E s` be `K = ℚ(√-d)` (`d = P.d`) with a root of unity of order `q₁ = P.q₁ s` adjoined, `s` being the tower level, and let `e` be in `I_p° = partnerExponents P.d p`. |
+| `dvd_sum_subst_sub_couplingSum` | ThetaFunction.FormalGroup.ThetaProducts:295 | thm | 53 | Let `π ∣ p`, let `Ξ` be a series in one variable congruent to `∑ λ_{e j} (z ^ p ^ e * z) ^ p ^ j` modulo `π`, the sum over `e ∈ S` and `j` with `λ_{e j} = l e j`, and let `partner e` be a self-map of the set `Φ` of places, with `Γ_e = coupl |
+| `rescale_mem_range_of_mem_multiSeriesRing` | ThetaFunction.FormalGroup.ThetaProducts:374 | thm | 26 | Let `d ≡ 7 mod 8` be prime, `C` a lattice with complex multiplication by the integers of `ℚ(√-d)` and a point `t` of order two with `a₁² = 12 ℘(t)`, and `y` the Taylor series at `0`, read in `ℂ_p` by `ιₚ`, of `C.translatedY z = (℘'(z + t) - |
+| `rescale_thetaProd_eq_mul_expSubst` | ThetaFunction.FormalGroup.ThetaProducts:401 | thm | 30 | Let `C` be a lattice with complex multiplication by the integers of `ℚ(√-d)` and a point of order two, and `θ = taylorVia ιₚ C.θ` the Taylor series of its theta function, read in `ℂ_p` by the embedding `ιₚ` of `ℂ`. |
+| `hasNormalForm_atRoot` | ThetaFunction.FormalGroup.ThetaProducts:436 | thm | 44 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
 
 Lib の入り口：New の宣言が直接使う Lib の宣言 194。フォルダごと：`Lib.CM.FormalGroup`（40）、`Lib.General.NumberTheory`（40）、`Lib.General.Algebra`（38）、`Lib.CM.Integrality`（34）、`Lib.CM.Sigma`（15）、`Lib.ClassField.Places`（11）、`Lib.Adelic.FiniteAdeles`（10）、`Lib.ClassField.GaloisActions`（4）、`Lib.General.Analysis`（2）
 

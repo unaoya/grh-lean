@@ -350,7 +350,8 @@ lemma sqrt_weylNormSq_lastPathKernel_le (σ : ℂ ≃+* ℂ) (S : EdgeTuple (1 :
     (P.isVacuumCombination_of_isAdmissibleCombination
     (P.isAdmissibleCombination_vacuumDatum_indicator (S (rowEdge z j D.m)))) g h 1 h_liftWeight
       v).trans
-  simp_rw [Parameters.jetSizeBound, schurGrowthExponent, sum_range, ← sum_prod_type']
+  simp_rw [Parameters.jetSizeBound, Parameters.vacuumConjugateExponent, schurGrowthExponent,
+    sum_range, ← sum_prod_type']
   -- Each row length is at most their sum, the number of boxes.
   have h_row (q : D.Φ × Fin (card (D.LastPathIndex z j))) :
       diagramWeight (rankAt fun _ : D.Φ ↦ D.LastPathIndex z (j + 1)) (D.lastPathColumns z)

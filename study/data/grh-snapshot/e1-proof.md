@@ -1,204 +1,201 @@
 ## grh-snapshot：① の証明（New の部分）
 
-根 `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.JetEstimates.Kernels.GaloisJetBounds:882）。閉包：New の宣言 245（定理 174、行数の合計 2727）、Lib の宣言 3221、New のモジュール：`JetEstimates.Kernels.GaloisJetBounds`、`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.WeilData`、`Setting.AdmissibleData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldsAndPlaces`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.IntegralVacuum`、`ThetaFunction.Vacuum.ShortVectors`、`ThetaFunction.Vacuum.TightFrames`。
+根 `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.JetEstimates.Kernels.GaloisJetBounds:316）。閉包：New の宣言 243（定理 175、行数の合計 2743）、Lib の宣言 3221、New のモジュール：`JetEstimates.Kernels.GaloisJetBounds`、`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.WeilData`、`Setting.AdmissibleData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldsAndPlaces`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.GaloisConjugation`、`ThetaFunction.Vacuum.IntegralVacuum`、`ThetaFunction.Vacuum.ShortVectors`、`ThetaFunction.Vacuum.TightFrames`、`ThetaFunction.Vacuum.VacuumCombinations`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
 ```mermaid
 flowchart TD
-  subgraph s0["GaloisJetBounds：Galois conjugation of jets as a semilinear map"]
-    d0["IsJetConjugation.map_apply_finVec"]
-    d1["IsJetConjugation.norm_map_intVacuum_le"]
-    d5["archSquaredLength_spec"]
-    d10["exists_isJetConjugation"]
-    d30["norm_omega_vac_le"]
-    d33["one_le_norm_archCoords_sub"]
-    d49["Space.map_selfDualAddChar_of_isJetConjugate"]
+  subgraph s0["GaloisJetBounds：準備"]
+    d17["hasConjugateGrowth_schurCoeffPoly"]
+    d23["map_jet_eq_integral"]
+    d29["norm_jet_le_of_isVacuumCombination"]
+    d30["norm_jet_translate_le"]
+    d36[["sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"]]
+    d56["sqrt_prod_pow_le_exp"]
   end
-  subgraph s1["GaloisJetBounds：Archimedean bounds for jets"]
-    d16["hasConjugateGrowth_schurCoeffPoly"]
-    d22["map_jet_eq_integral"]
-    d28["norm_jet_le_of_isVacuumCombination"]
-    d29["norm_jet_translate_le"]
-    d35[["sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"]]
-    d55["sqrt_prod_pow_le_exp"]
+  subgraph s1["PrimeDecomposition：The different of E and an imaginary generator"]
+    d8["differentIdeal_eq_span_and_adjoin_eq_top"]
+    d22["map_differentIdeal_adjoin_eq_span"]
+    d35["span_derivative_cyclotomic_dvd_differentIdeal"]
+    d45["zetaFactorPhase_spec"]
   end
-  subgraph s2["PrimeDecomposition：The different of E and an imaginary generator"]
-    d7["differentIdeal_eq_span_and_adjoin_eq_top"]
-    d21["map_differentIdeal_adjoin_eq_span"]
-    d34["span_derivative_cyclotomic_dvd_differentIdeal"]
-    d44["zetaFactorPhase_spec"]
+  subgraph s2["WeilData：The idele α and the Weil data of E"]
+    d32["norm_zeta_sub_one_eq_one"]
+    d39["v_alpha_mul_star_mul_relDifferentGen"]
+    d40["v_neg_inv_sqrtNegDInE_mul_alpha_mul_star"]
+    d42["valuation_map_relDifferentGen"]
+    d43["zetaCorrectionUnit_spec"]
   end
-  subgraph s3["WeilData：The idele α and the Weil data of E"]
-    d31["norm_zeta_sub_one_eq_one"]
-    d38["v_alpha_mul_star_mul_relDifferentGen"]
-    d39["v_neg_inv_sqrtNegDInE_mul_alpha_mul_star"]
-    d41["valuation_map_relDifferentGen"]
-    d42["zetaCorrectionUnit_spec"]
+  subgraph s3["WeilData：The number s₀ and the absolute values of its conjugates"]
+    d18["ideleAbs_alpha_eq_prod"]
+    d28["norm_gal_vacuumRoot"]
   end
-  subgraph s4["WeilData：The number s₀ and the absolute values of its conjugates"]
-    d17["ideleAbs_alpha_eq_prod"]
-    d27["norm_gal_vacuumRoot"]
+  subgraph s4["FieldsAndPlaces：The parameters q₀, d, the field E and its group Φ of infinite places"]
+    d7["chiK_eq_one_of_dvd"]
+    d9["dvd_d_add_one_div_four_of_dvd_q₁"]
+    d19["irreducible_cyclotomic"]
   end
-  subgraph s5["FieldsAndPlaces：The parameters q₀, d, the field E and its group Φ of infinite places"]
-    d6["chiK_eq_one_of_dvd"]
-    d8["dvd_d_add_one_div_four_of_dvd_q₁"]
-    d18["irreducible_cyclotomic"]
+  subgraph s5["FieldsAndPlaces：Roots of unity of E and norms to K"]
+    d44["zetaExponent_spec"]
   end
-  subgraph s6["FieldsAndPlaces：Roots of unity of E and norms to K"]
-    d43["zetaExponent_spec"]
+  subgraph s6["AdelicRepresentatives：準備"]
+    d52["finAdeleRepresentativeModulo_spec"]
+    d53["finAdeleVectorRepresentative_spec"]
   end
-  subgraph s7["AdelicRepresentatives：準備"]
-    d51["finAdeleRepresentativeModulo_spec"]
-    d52["finAdeleVectorRepresentative_spec"]
+  subgraph s7["GaloisConjugation：準備"]
+    d0["IsJetConjugation.exists_map_schrodingerOp"]
+    d1["IsJetConjugation.map_apply_finVec"]
+    d2["IsJetConjugation.norm_map_intVacuum_le"]
+    d6["archSquaredLength_spec"]
+    d11["exists_isJetConjugation"]
+    d31["norm_omega_vac_le"]
+    d34["one_le_norm_archCoords_sub"]
+    d50["Space.map_selfDualAddChar_of_isJetConjugate"]
   end
   subgraph s8["IntegralVacuum：The integral vacuum in rank one"]
-    d12["exists_isThetaProduct_of_fourierRepresentatives"]
-    d14["exists_smul_vac_eq_sum_of_fourierRepresentatives"]
-    d26["norm_gal_torsion_value_le"]
-    d40["vacuumBounds_of_fourierExpansion"]
-    d56["_private.New.ThetaFunction.Vacuum.IntegralVacuum.0.New.Parameters.exists_isThetaProduct_cmCurve_and_vacuumExpansion"]
+    d13["exists_isThetaProduct_of_fourierRepresentatives"]
+    d15["exists_smul_vac_eq_sum_of_fourierRepresentatives"]
+    d27["norm_gal_torsion_value_le"]
+    d41["vacuumBounds_of_fourierExpansion"]
+    d57["_private.New.ThetaFunction.Vacuum.IntegralVacuum.0.New.Parameters.exists_isThetaProduct_cmCurve_and_vacuumExpansion"]
   end
   subgraph s9["IntegralVacuum：Integrality, bounds and nonvanishing of the values of θ°"]
-    d24["norm_dataInner_self_le"]
+    d25["norm_dataInner_self_le"]
   end
   subgraph s10["IntegralVacuum：Conjugates of the jets of the translates of one vector"]
-    d4["IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq"]
-    d9["exists_isJetConjugate_translates"]
-    d13["exists_rational_translate_eq"]
-    d15["finitePart_le_span_translates"]
-    d23["map_zetaLinearSeries"]
-    d25["norm_gal_periodFactor_div_mul_areaScale_sq"]
+    d5["IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq"]
+    d10["exists_isJetConjugate_translates"]
+    d14["exists_rational_translate_eq"]
+    d16["finitePart_le_span_translates"]
+    d24["map_zetaLinearSeries"]
+    d26["norm_gal_periodFactor_div_mul_areaScale_sq"]
   end
   subgraph s11["ShortVectors：準備"]
-    d45["QuadField.rationalPart_spec"]
-    d54["realIntegerCoord_spec"]
+    d46["QuadField.rationalPart_spec"]
+    d55["realIntegerCoord_spec"]
   end
   subgraph s12["TightFrames：The lattice `𝔞₀` and the powers of `ζ`"]
-    d19["isIntegral_relativeTrace"]
-    d20["isTightFrame_pow"]
-    d36["sum_mul_conj_mem_quadInt"]
+    d20["isIntegral_relativeTrace"]
+    d21["isTightFrame_pow"]
+    d37["sum_mul_conj_mem_quadInt"]
   end
   subgraph s13["TightFrames：Jet series as Taylor series along lines"]
-    d46["Space.eq_zero_of_jetSeries_eq_zero"]
-    d47["Space.iteratedDeriv_integral_exp_mul_realVac"]
-    d48["Space.jetSeries_eq_prod_of_entireTheta_smul"]
-    d50["Space.taylor_line_eq_subst_jetSeries"]
-    d53["mvPowerSeries_eq_of_forall_line"]
+    d47["Space.eq_zero_of_jetSeries_eq_zero"]
+    d48["Space.iteratedDeriv_integral_exp_mul_realVac"]
+    d49["Space.jetSeries_eq_prod_of_entireTheta_smul"]
+    d51["Space.taylor_line_eq_subst_jetSeries"]
+    d54["mvPowerSeries_eq_of_forall_line"]
   end
   subgraph s14["TightFrames：Vectors built from sections along a tight frame"]
-    d2["IsResolutionProduct.jetSeries_translate"]
-    d3["IsResolutionProduct.norm_iota_apply_le_one"]
-    d11["exists_isResolutionProduct_of_fourierRepresentatives"]
-    d32["normalizedShift_prod_comp_of_mem_lattice"]
-    d37["sum_pullForm_resolutionLinearForm_apply"]
+    d3["IsResolutionProduct.jetSeries_translate"]
+    d4["IsResolutionProduct.norm_iota_apply_le_one"]
+    d12["exists_isResolutionProduct_of_fourierRepresentatives"]
+    d33["normalizedShift_prod_comp_of_mem_lattice"]
+    d38["sum_pullForm_resolutionLinearForm_apply"]
   end
-  d0 --> d39
-  d0 --> d42
-  d1 --> d0
-  d1 --> d24
-  d1 --> d30
+  d0 --> d28
+  d0 --> d47
   d1 --> d40
-  d1 --> d56
-  d2 --> d39
-  d2 --> d42
-  d2 --> d48
-  d3 --> d36
-  d4 --> d23
-  d5 --> d19
-  d5 --> d39
-  d5 --> d42
-  d5 --> d54
-  d6 --> d8
-  d7 --> d34
-  d9 --> d4
-  d9 --> d13
-  d9 --> d15
-  d9 --> d25
-  d9 --> d56
-  d10 --> d9
-  d10 --> d49
-  d11 --> d3
-  d11 --> d32
-  d11 --> d37
-  d12 --> d2
-  d12 --> d11
-  d12 --> d20
-  d13 --> d39
-  d13 --> d42
-  d13 --> d52
-  d15 --> d39
-  d15 --> d42
-  d16 --> d55
-  d17 --> d38
-  d18 --> d6
+  d1 --> d43
+  d2 --> d0
+  d2 --> d1
+  d2 --> d25
+  d2 --> d31
+  d2 --> d41
+  d2 --> d57
+  d3 --> d40
+  d3 --> d43
+  d3 --> d49
+  d4 --> d37
+  d5 --> d24
+  d6 --> d20
+  d6 --> d40
+  d6 --> d43
+  d6 --> d55
+  d7 --> d9
+  d8 --> d35
+  d10 --> d5
+  d10 --> d14
+  d10 --> d16
+  d10 --> d26
+  d10 --> d57
+  d11 --> d10
+  d11 --> d50
+  d12 --> d4
+  d12 --> d33
+  d12 --> d38
+  d13 --> d3
+  d13 --> d12
+  d13 --> d21
+  d14 --> d40
+  d14 --> d43
+  d14 --> d53
+  d16 --> d40
+  d16 --> d43
+  d17 --> d56
+  d18 --> d39
   d19 --> d7
-  d20 --> d39
-  d20 --> d42
-  d22 --> d39
-  d22 --> d42
-  d23 --> d39
-  d23 --> d42
-  d24 --> d39
-  d24 --> d42
-  d25 --> d27
-  d27 --> d17
-  d27 --> d39
-  d27 --> d42
-  d27 --> d44
-  d28 --> d29
-  d29 --> d1
-  d29 --> d10
-  d29 --> d22
-  d30 --> d33
-  d31 --> d18
-  d33 --> d5
+  d20 --> d8
+  d21 --> d40
+  d21 --> d43
+  d23 --> d40
+  d23 --> d43
+  d24 --> d40
+  d24 --> d43
+  d25 --> d40
+  d25 --> d43
+  d26 --> d28
+  d28 --> d18
+  d28 --> d40
+  d28 --> d43
+  d28 --> d45
+  d29 --> d30
+  d30 --> d2
+  d30 --> d11
+  d30 --> d23
+  d31 --> d34
+  d32 --> d19
   d34 --> d6
-  d34 --> d21
-  d35 --> d16
-  d35 --> d28
-  d36 --> d19
-  d36 --> d39
-  d36 --> d42
-  d37 --> d39
-  d37 --> d42
-  d38 --> d41
-  d39 --> d38
-  d40 --> d26
+  d35 --> d7
+  d35 --> d22
+  d36 --> d17
+  d36 --> d29
+  d37 --> d20
+  d37 --> d40
+  d37 --> d43
+  d38 --> d40
+  d38 --> d43
+  d39 --> d42
   d40 --> d39
-  d40 --> d42
-  d41 --> d7
-  d42 --> d31
-  d42 --> d43
-  d43 --> d18
-  d46 --> d50
-  d48 --> d50
-  d48 --> d53
-  d49 --> d46
+  d41 --> d27
+  d41 --> d40
+  d41 --> d43
+  d42 --> d8
+  d43 --> d32
+  d43 --> d44
+  d44 --> d19
+  d47 --> d51
+  d49 --> d51
+  d49 --> d54
   d50 --> d47
-  d52 --> d51
-  d54 --> d45
-  d56 --> d12
-  d56 --> d14
+  d51 --> d48
+  d53 --> d52
+  d55 --> d46
+  d57 --> d13
+  d57 --> d15
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。15 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 188 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。15 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 185 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
-| `Space.map_selfDualAddChar_of_isJetConjugate` | JetEstimates.Kernels.GaloisJetBounds:103 | thm | 51 | The Galois law of the additive character `selfDualAddChar` of the finite adeles, from the standard space `V = stdSpace E Unit` of rank one. |
-| `exists_isJetConjugation` | JetEstimates.Kernels.GaloisJetBounds:176 | thm | 65 | Galois conjugates of jets. |
-| `IsJetConjugation.map_apply_finVec` | JetEstimates.Kernels.GaloisJetBounds:265 | thm | 19 | Let `V` be a hermitian space over `E P s`, a cyclotomic extension of `K P = ℚ(√-d)`, and let `𝒮 V` be the Banach space of functions on adelic vectors on which the Heisenberg group acts. |
-| `archSquaredLength_spec` | JetEstimates.Kernels.GaloisJetBounds:340 | thm | 40 | Let `W` be a definite hermitian space over `E` (all signs `+1`), given by a matrix `J` over `E` and a point `x ∈ GL_n(𝔸)` with `xᴴ J x = 1`. |
-| `one_le_norm_archCoords_sub` | JetEstimates.Kernels.GaloisJetBounds:381 | thm | 20 | Let `W` be a definite hermitian space (all signs `+1`) over `E = P.E s`, a cyclotomic extension of `ℚ(√-d)`, given by a matrix `J` over `E` and a point `x ∈ GL_n(𝔸)` with `xᴴ J x = 1`. |
-| `norm_omega_vac_le` | JetEstimates.Kernels.GaloisJetBounds:422 | thm | 54 | In a definite space, given by a hermitian matrix and a point, the values of the vacuum moved by the Weil operator `ω g` are bounded by `exp ((2 d + 6) (q₁ n + 1)²)`, uniformly in `g` and in the argument. |
-| `IsJetConjugation.norm_map_intVacuum_le` | JetEstimates.Kernels.GaloisJetBounds:479 | thm | 56 | Let `V` be a standard space of rank `n` (all signs `+1`, the point the identity matrix), and let the `σ`-semilinear map `L` conjugate jets by `σ` at the scale `t`, scaling finite translations by `b`. |
-| `map_jet_eq_integral` | JetEstimates.Kernels.GaloisJetBounds:604 | thm | 29 | Conjugates of jets as Gaussian integrals, on a space `V` whose signs `homSigns 1 1` are all `+1`. |
-| `norm_jet_translate_le` | JetEstimates.Kernels.GaloisJetBounds:634 | thm | 53 | Cauchy's estimate for the jets of one finite translate `ϱ(x) ω(g) (intVacuum V)` of the integral vacuum `intVacuum V` of a standard space `V` (all signs `+1`, the point the identity matrix), at scale `c * P.jetScale s`. |
-| `norm_jet_le_of_isVacuumCombination` | JetEstimates.Kernels.GaloisJetBounds:747 | thm | 57 | Size of jets. |
-| `sqrt_prod_pow_le_exp` | JetEstimates.Kernels.GaloisJetBounds:805 | thm | 28 | Let `L > 0`, `u` and `R` be real numbers, and let `(τ, i)` run over `Φ × I` for a finite type `Φ` and a finite set `I` of natural numbers. |
-| `hasConjugateGrowth_schurCoeffPoly` | JetEstimates.Kernels.GaloisJetBounds:846 | thm | 35 | Growth of the matrix coefficients `z ↦ y ⬝ᵥ schur κ z *ᵥ ξ` of the Schur matrix of a lift weight `κ`. |
-| `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | JetEstimates.Kernels.GaloisJetBounds:882 | thm | 39 | Size of Schur jets. |
+| `map_jet_eq_integral` | JetEstimates.Kernels.GaloisJetBounds:72 | thm | 29 | Conjugates of jets as Gaussian integrals, on a space `V` whose signs `homSigns 1 1` are all `+1`. |
+| `norm_jet_translate_le` | JetEstimates.Kernels.GaloisJetBounds:102 | thm | 53 | Cauchy's estimate for the jets of one finite translate `ϱ(x) ω(g) (intVacuum V)` of the integral vacuum `intVacuum V` of a standard space `V` (all signs `+1`, the point the identity matrix), at scale `c * P.jetScale s`. |
+| `norm_jet_le_of_isVacuumCombination` | JetEstimates.Kernels.GaloisJetBounds:176 | thm | 62 | Size of jets. |
+| `sqrt_prod_pow_le_exp` | JetEstimates.Kernels.GaloisJetBounds:239 | thm | 28 | Let `L > 0`, `u` and `R` be real numbers, and let `(τ, i)` run over `Φ × I` for a finite type `Φ` and a finite set `I` of natural numbers. |
+| `hasConjugateGrowth_schurCoeffPoly` | JetEstimates.Kernels.GaloisJetBounds:280 | thm | 35 | Growth of the matrix coefficients `z ↦ y ⬝ᵥ schur κ z *ᵥ ξ` of the Schur matrix of a lift weight `κ`. |
+| `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | JetEstimates.Kernels.GaloisJetBounds:316 | thm | 39 | Size of Schur jets. |
 | `map_differentIdeal_adjoin_eq_span` | NumberTheory.Fields.PrimeDecomposition:171 | thm | 25 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
 | `span_derivative_cyclotomic_dvd_differentIdeal` | NumberTheory.Fields.PrimeDecomposition:197 | thm | 17 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity, and `y` the value at `z` of the derivative of the cyclotomic polynomial of level `q₁`. |
 | `differentIdeal_eq_span_and_adjoin_eq_top` | NumberTheory.Fields.PrimeDecomposition:215 | thm | 15 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
@@ -216,6 +213,14 @@ flowchart TD
 | `zetaExponent_spec` | Setting.FieldsAndPlaces:493 | thm | 32 | For parameters `P : Parameters` and a level `s` (both implicit), every root of unity `y` (element of finite order) of the field `P.E s` is a power `ζ P s ^ k` with `k < P.q₁ s`. |
 | `finAdeleRepresentativeModulo_spec` | ThetaFunction.Vacuum.AdelicRepresentatives:36 | thm | 18 | The error is integral and multiplying by the modulus recovers the difference. |
 | `finAdeleVectorRepresentative_spec` | ThetaFunction.Vacuum.AdelicRepresentatives:63 | thm | 17 | The coordinatewise congruence representative lies in the given neighborhood. |
+| `Space.map_selfDualAddChar_of_isJetConjugate` | ThetaFunction.Vacuum.GaloisConjugation:48 | thm | 51 | The Galois law of the additive character `selfDualAddChar` of the finite adeles, from the standard space `V = stdSpace E Unit` of rank one. |
+| `exists_isJetConjugation` | ThetaFunction.Vacuum.GaloisConjugation:100 | thm | 71 | Galois conjugates of jets. |
+| `IsJetConjugation.map_apply_finVec` | ThetaFunction.Vacuum.GaloisConjugation:195 | thm | 19 | Let `V` be a hermitian space over `E P s`, a cyclotomic extension of `K P = ℚ(√-d)`, and let `𝒮 V` be the Banach space of functions on adelic vectors on which the Heisenberg group acts. |
+| `IsJetConjugation.exists_map_schrodingerOp` | ThetaFunction.Vacuum.GaloisConjugation:215 | thm | 26 | Let `V` be a standard hermitian space over `E P s`, a cyclotomic extension of `K P = ℚ(√-d)`. |
+| `archSquaredLength_spec` | ThetaFunction.Vacuum.GaloisConjugation:265 | thm | 40 | Let `W` be a definite hermitian space over `E` (all signs `+1`), given by a matrix `J` over `E` and a point `x ∈ GL_n(𝔸)` with `xᴴ J x = 1`. |
+| `one_le_norm_archCoords_sub` | ThetaFunction.Vacuum.GaloisConjugation:306 | thm | 20 | Let `W` be a definite hermitian space (all signs `+1`) over `E = P.E s`, a cyclotomic extension of `ℚ(√-d)`, given by a matrix `J` over `E` and a point `x ∈ GL_n(𝔸)` with `xᴴ J x = 1`. |
+| `norm_omega_vac_le` | ThetaFunction.Vacuum.GaloisConjugation:347 | thm | 54 | In a definite space, given by a hermitian matrix and a point, the values of the vacuum moved by the Weil operator `ω g` are bounded by `exp ((2 d + 6) (q₁ n + 1)²)`, uniformly in `g` and in the argument. |
+| `IsJetConjugation.norm_map_intVacuum_le` | ThetaFunction.Vacuum.GaloisConjugation:408 | thm | 51 | Let `V` be a standard space of rank `n` (all signs `+1`, the point the identity matrix), and let the `σ`-semilinear map `L` conjugate jets by `σ` at the scale `t`, scaling finite translations by `b`. |
 | `norm_gal_torsion_value_le` | ThetaFunction.Vacuum.IntegralVacuum:61 | thm | 18 | The theta function `θ` of the CM lattice `cmCurve` (the lattice `Ω₀ 𝓞_K`, `Ω₀ = cmPeriod`) is the translate of its sigma function by a point of order two, normalised to `θ 0 = 1`. |
 | `exists_smul_vac_eq_sum_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuum:86 | thm | 34 | Expand the vacuum with representatives already used for the theta product. |
 | `exists_isThetaProduct_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuum:202 | thm | 29 | Use the given period representatives when constructing the theta product. |
@@ -248,8 +253,8 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 407。フォルダ
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
+| `Space.IsStd.signs_eq_one` | Lib.Adelic.Unitary.StandardSpaces:23 | 6 |
 | `map_star_complex` | Lib.General.NumberTheory.NumberFieldEmbeddings:104 | 6 |
-| `Space.IsStd.signs_eq_one` | Lib.Adelic.Unitary.StandardSpaces:23 | 5 |
 | `Space.rho_finVec_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:797 | 5 |
 | `QuadField.sqrtNegD_coe` | Lib.General.NumberTheory.ImaginaryQuadraticField:108 | 5 |
 | `PlaceEmbedding.mk_Φ` | Lib.General.NumberTheory.NumberFieldEmbeddings:67 | 4 |
@@ -257,10 +262,10 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 407。フォルダ
 | `Space.projReal_eq_self_of_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:801 | 3 |
 | `Space.rho_finVec_rho_finVec` | Lib.Weil.Construction.VacuumProjections:95 | 3 |
 | `Space.smul_apply` | Lib.Weil.Construction.AdelicRepresentation:1040 | 3 |
+| `Space.vacElem_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:781 | 3 |
 | `mem_Ô` | Lib.Adelic.FiniteAdeles.Basic:142 | 3 |
 | `algebraMap_mem_Ô` | Lib.Adelic.FiniteAdeles.Basic:546 | 3 |
 | `toAdele_apply_snd` | Lib.Adelic.FiniteAdeles.Basic:85 | 3 |
 | `toAdele_apply_fst` | Lib.Adelic.FiniteAdeles.Basic:85 | 3 |
 | `Space.isLocallyConstant_rho_finVec` | Lib.Weil.Construction.VacuumProjections:816 | 3 |
-| `Heisenberg.norm_eq_one` | Lib.Weil.HeisenbergRepresentation.HeisenbergModel:95 | 3 |
 

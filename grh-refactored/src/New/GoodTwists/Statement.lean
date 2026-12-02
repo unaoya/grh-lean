@@ -85,15 +85,6 @@ structure IsDenominatorBound (θ : PrimePadicIso → D.MFoldTwist) (j : D.LiftIn
   `θ ι` with `β = γ ℓ`. -/
   hasDenominatorsLe (ι : PrimePadicIso) : D.HasDenominatorsLe ι.2 ((θ ι).powTwist j) j (γ ι.1)
 
-/-- Reals `e ℓ ≥ 0`, one for each `ℓ`, are negligible, with the exponent `C`, if
-`∑ e ℓ log ℓ ≤ x ^ C`, the sum taken over any finite set of primes. Here `x = D.x` is the length of
-the prime sum, the smallest scale of the data. -/
-structure IsNegligible (C : ℕ) (e : ℕ → ℝ) : Prop where
-  /-- The numbers `e ℓ` are nonnegative. -/
-  nonneg (ℓ : ℕ) : 0 ≤ e ℓ
-  /-- The sum of `e ℓ log ℓ` over a finite set of primes is at most `x ^ C`. -/
-  sum_mul_log_le (T : Finset ℕ) (hT : ∀ ℓ ∈ T, ℓ.Prime) : ∑ ℓ ∈ T, e ℓ * Real.log ℓ ≤ D.x ^ C
-
 /-- A family of `m`-fold twists `θ ι`, one for each prime `ℓ` and `ι : ℂ ≃ ℚ̄_ℓ`, has small ratios
 if the modulus of `θ ι` is prime to `ℓ` and, for `1 ≤ j ≤ m`, the `j`-th powers `(θ ι).powTwist j`
 and their inverses have, for every ramified pair, inverse ratios of L-values of height at most

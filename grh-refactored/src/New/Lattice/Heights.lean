@@ -191,13 +191,13 @@ lemma norm_algebraMap_norm_gen_le {F : Type} [NormedField F] [CharZero F] [IsAlg
     _ ≤ ∏ _σ : ℚ⟮H⟯ →ₐ[ℚ] F, exp b := prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) fun σ _ ↦ conj_le σ
     _ = exp (finrank ℚ ℚ⟮H⟯ * b) := by simp [exp_nat_mul]
 
-/-- If the constant family `1` has height at most `c`, then `0 ≤ c`. This is a form of the product
-formula. -/
-lemma nonneg_of_one (h_one : HeightLe c 1) : 0 ≤ c := by
-  -- Let `q` be the norm of `H` from `ℚ(H)` to `ℚ` and `n` the degree. At every place `q` is a
-  -- product of `n` conjugates of `H`, so `log |q| ≤ n α` and `log |q|_p ≤ n (e p) log p`.
-  -- The product formula for `q` then gives `0 ≤ n * c`.
-  obtain ⟨H, α, e, hH, -, hα, he, h_sum⟩ := h_one
+/-- The product formula gives a nonnegative bound for the sum of the logarithmic norm bounds
+of a nonzero complex number. The finite sum must include the given set `S` of primes. -/
+lemma nonneg_of_norm_le_of_sum_mul_log_le {H : ℂ} {α : ℝ} {e : ℕ → ℝ} (S : Finset ℕ)
+    (hS : ∀ p ∈ S, p.Prime) (hH : H ≠ 0) (hα : ∀ σ : ℂ ≃+* ℂ, ‖σ H‖ ≤ exp α)
+    (he : ∀ ι : PrimePadicIso, ‖ι.iso H‖ ≤ ((ι.prime : ℕ) : ℝ) ^ e ι.prime)
+    (h_sum : ∀ T : Finset ℕ, (∀ p ∈ T, p.Prime) → S ⊆ T →
+      α + ∑ p ∈ T, e p * log p ≤ c) : 0 ≤ c := by
   have h_padic (p : ℕ) [hp : Fact p.Prime] (ι : ℂ ≃+* PadicAlgCl p) :
       ‖ι H‖ ≤ exp (e p * log p) := by
     simpa [rpow_def_of_pos, hp.out.pos, mul_comm] using he ⟨⟨p, hp.out⟩, ι⟩
@@ -216,14 +216,24 @@ lemma nonneg_of_one (h_one : HeightLe c 1) : 0 ≤ c := by
       ← PadicAlgCl.norm_extends]
     exact norm_algebraMap_norm_gen_le mk_complex_eq_mk_padicAlgCl h_alg (h_padic p)
   -- Sum over the primes below a number `N` that exceeds the numerator and the denominator.
-  let N : ℕ := q.num.natAbs + q.den + 1
+  let N : ℕ := q.num.natAbs + q.den + 1 + S.sup id
+  have hST : S ⊆ (range N).filter Nat.Prime := by
+    intro p hp
+    have h_sup : p ≤ S.sup id := Finset.le_sup (f := id) hp
+    exact mem_filter.2 ⟨mem_range.2 (by dsimp [N]; omega), hS p hp⟩
   refine nonneg_of_mul_nonneg_right ?_ (Nat.cast_pos.2 (finrank_pos : 0 < n))
   calc 0 = log q + ∑ p ∈ range N with p.Prime, log (padicNorm p q) :=
       (log_product_formula (by omega) (by omega)).symm
     _ ≤ n * α + ∑ p ∈ range N with p.Prime, n * (e p * log p) :=
       add_le_add h_inf (sum_le_sum fun p hp ↦ h_fin p (mem_filter.1 hp).2)
     _ = n * (α + ∑ p ∈ range N with p.Prime, e p * log p) := by rw [mul_add, mul_sum]
-    _ ≤ n * c := mul_le_mul_of_nonneg_left (h_sum _ fun p hp ↦ (mem_filter.1 hp).2) n.cast_nonneg
+    _ ≤ n * c := mul_le_mul_of_nonneg_left (h_sum _ (fun p hp ↦ (mem_filter.1 hp).2) hST) n.cast_nonneg
+
+/-- If the constant family `1` has height at most `c`, then `0 ≤ c`. -/
+lemma nonneg_of_one (h_one : HeightLe c 1) : 0 ≤ c := by
+  obtain ⟨H, α, e, hH, -, hα, he, h_sum⟩ := h_one
+  exact nonneg_of_norm_le_of_sum_mul_log_le ∅ (by simp) hH hα
+    (by simpa using he) (fun T hT _ ↦ h_sum T hT)
 
 /-- A consequence of the product formula: if `z ≠ 0`, the constant family `z` has height at most
 `c`, and `|σ z| ≤ exp c'` for all automorphisms `σ` of `ℂ`, then `-c ≤ c'`. -/
@@ -233,6 +243,36 @@ lemma neg_le_of_norm_map_le {z : ℂ} (h_height : HeightLe c fun _ : PrimePadicI
   have h_one : HeightLe (c' + c) 1 := by
     simpa [Pi.mul_def, Pi.one_def, hz] using (inv_const hz h_conj).mul h_height
   linarith [h_one.nonneg_of_one]
+
+/-- If `x_ι y_ι = z ≠ 0`, the loss from `y` is bounded by its height, and the signed logarithmic
+norm bounds of `x` can be summed over finite sets containing `S`. -/
+lemma neg_le_of_norm_map_le_mul_of_local_norm_le {z : ℂ} {x : PrimePadicIso → ℂ} {b : ℝ}
+    {e : ℕ → ℝ} (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime) (hz : z ≠ 0) (hy : HeightLe c y)
+    (h_mul : ∀ ι : PrimePadicIso, x ι * y ι = z)
+    (h_local : ∀ ι : PrimePadicIso, ‖ι.iso (x ι)‖ ≤ ((ι.prime : ℕ) : ℝ) ^ e ι.prime)
+    (h_signed : ∀ T : Finset ℕ, (∀ p ∈ T, p.Prime) → S ⊆ T →
+      ∑ p ∈ T, e p * log p ≤ b)
+    (h_conj : ∀ σ : ℂ ≃+* ℂ, ‖σ z‖ ≤ exp c') : -(c + b) ≤ c' := by
+  obtain ⟨H, α, f, hH, -, hα, h_norm, h_sum⟩ := hy
+  have h_nonneg : 0 ≤ (c' + c) + b := by
+    refine nonneg_of_norm_le_of_sum_mul_log_le (c := (c' + c) + b)
+      (α := α + c') (e := f + e) S hS (mul_ne_zero hH hz) ?_ ?_ ?_
+    · intro σ
+      rw [map_mul, norm_mul, exp_add]
+      exact mul_le_mul (hα σ) (h_conj σ) (norm_nonneg _) (exp_nonneg _)
+    · intro ι
+      calc
+        ‖ι.iso (H * z)‖ = ‖ι.iso (H * y ι)‖ * ‖ι.iso (x ι)‖ := by
+          rw [← h_mul ι]
+          simp only [map_mul, norm_mul]
+          ac_rfl
+        _ ≤ _ := by
+          rw [Pi.add_apply, rpow_add (mod_cast ι.prime.prop.pos)]
+          exact mul_le_mul (h_norm ι) (h_local ι) (norm_nonneg _) (by positivity)
+    · intro T hT hST
+      simp only [Pi.add_apply, add_mul, sum_add_distrib]
+      linarith [h_signed T hT hST, h_sum T hT]
+  linarith
 
 end HeightLe
 

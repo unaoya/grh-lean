@@ -606,34 +606,39 @@ lemma sum_mul_colsMinus_le :
   grw [sum_le_sum fun τ _ ↦ sum_le_card_nsmul _ _ _ (h_term τ), h_rank]
   simp
 
-/-- The diagram `μ⁻` has few boxes, so its hook number (`hookNumberMinus`) is at most
-`exp (x ^ 999)`, with `x = D.x` the length of the prime sum. -/
-lemma hookNumberMinus_le : (hookNumberMinus j : ℝ) ≤ exp (D.x ^ 999) := by
+/-- The number of column fillings of `μ⁻` times the square of its hook number contributes at
+most `f m b (log b)² / 4` to the logarithm of the comparison operator's frame bound. -/
+lemma card_columnFilling_mul_hookNumberMinus_sq_le :
+    (Nat.card (ColumnFilling (fun _ : NumberField.InfinitePlace D.E ↦ D.SecondFactorIndex)
+      (untwistedDescentPair j).colsMinus) : ℝ) * (hookNumberMinus j : ℝ) ^ 2 ≤
+        exp (D.f * D.m * D.b * D.logB ^ 2 / 4) := by
   set L : ℕ := card D.Φ * (D.t * (D.t * D.gap)) with hL
   have h_hook : hookNumberMinus j ≤ ((L : ℤ) ^ L) ^ 3 := hookNumber_le (sum_mul_colsMinus_le j)
-  have h_size : (3 : ℝ) * (L * L) ≤ D.x ^ 999 := by simpa [hL] using D.le_of_hasLogBound
-  calc (hookNumberMinus j : ℝ) ≤ ((L : ℝ) ^ L) ^ 3 := mod_cast h_hook
-    _ ≤ exp (3 * (L * L)) := by
-        refine le_exp_of_log_le ?_
-        grw [log_pow, log_pow, log_le_self (Nat.cast_nonneg L), Nat.cast_ofNat]
-    _ ≤ exp (D.x ^ 999) := exp_le_exp.2 h_size
-
-/-- The diagram `μ⁻` has few boxes, so the number of basis tensors of its shape with rows indexed by
-the basis `D.SecondFactorIndex` of `V°` (`ColumnFilling`) is at most `exp (x ^ 999)`, with `x = D.x`
-the length of the prime sum. -/
-lemma card_columnFilling_colsMinus_le :
-    (Nat.card (ColumnFilling (fun _ : NumberField.InfinitePlace D.E ↦ D.SecondFactorIndex)
-      (untwistedDescentPair j).colsMinus) : ℝ) ≤ exp (D.x ^ 999) := by
-  set L : ℕ := card D.Φ * (D.t * (D.t * D.gap)) with hL
+  have h_hook_exp : (hookNumberMinus j : ℝ) ≤ exp (3 * (L * L)) := calc
+    _ ≤ ((L : ℝ) ^ L) ^ 3 := mod_cast h_hook
+    _ ≤ _ := by
+      refine le_exp_of_log_le ?_
+      grw [log_pow, log_pow, log_le_self (Nat.cast_nonneg L), Nat.cast_ofNat]
   have h_card : Nat.card (ColumnFilling (fun _ ↦ D.SecondFactorIndex)
       (untwistedDescentPair j).colsMinus) ≤ (D.t + 1) ^ L :=
     GL.card_columnFilling_le (by omega)
       (fun _ ↦ (card_secondFactorIndex_le D).trans D.t.le_succ) (sum_mul_colsMinus_le j)
-  have h_size : (L : ℝ) * (D.t + 1 : ℕ) ≤ D.x ^ 999 := by simpa [hL] using D.le_of_hasLogBound
-  grw [h_card]
-  refine le_exp_of_log_le ?_
-  grw [← h_size, Nat.cast_pow, log_pow,
-    log_le_self (Nat.cast_nonneg _)]
+  have h_card_exp : (Nat.card (ColumnFilling (fun _ ↦ D.SecondFactorIndex)
+      (untwistedDescentPair j).colsMinus) : ℝ) ≤ exp (L * ((D.t : ℝ) + 1)) := by
+    grw [h_card]
+    refine le_exp_of_log_le ?_
+    grw [Nat.cast_pow, log_pow, log_le_self (Nat.cast_nonneg _), Nat.cast_add, Nat.cast_one]
+  have h_hook_pos : (0 : ℝ) < hookNumberMinus j := Int.cast_pos.2 hookNumber_pos
+  have h_budget : (L : ℝ) * (D.t + 1) + 6 * (L * L) ≤ D.f * D.m * D.b * D.logB ^ 2 / 4 := by
+    simpa [hL] using D.le_of_hasLogBound
+  calc
+    _ ≤ exp (L * ((D.t : ℝ) + 1)) * exp (3 * (L * L)) ^ 2 := by
+      gcongr
+    _ = exp (L * ((D.t : ℝ) + 1) + 6 * (L * L)) := by
+      rw [← exp_nat_mul, ← exp_add]
+      congr 1
+      ring
+    _ ≤ _ := exp_le_exp.2 h_budget
 
 variable {j} in
 /-- If the index type `n` has at most `2 * D.n D.m` elements, a level `K` that contains `J (ϖ²)`

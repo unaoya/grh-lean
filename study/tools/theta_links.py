@@ -22,7 +22,7 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 SCALE = "Parameters.exists_mul_vacElem_integral_bounded"
 NODES = [
     ("①", "目標", "Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"),
-    ("③", "目標", "Parameters.norm_jet_minorProd_jetSeries_le"),
+    ("③", "目標", "Parameters.norm_schurJet_jetSeries_le_of_charges"),
     ("① 第 4 段：平行移動の共役", "①", "Parameters.exists_isJetConjugate_translates"),
     ("③ 正規形を持つこと", "③", "Parameters.hasNormalForm_jetSeries_atRoot"),
     ("③ 辞書：(A) = (B)^N × 整な級数（ℂ_p で）", "③", "Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul"),

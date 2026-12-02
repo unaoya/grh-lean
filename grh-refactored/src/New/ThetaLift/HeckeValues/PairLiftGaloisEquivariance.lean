@@ -3,20 +3,7 @@ module
 public import New.ThetaLift.AuxiliaryPair
 public import New.ThetaLift.HeckeValues.CriticalCharacterPairLift
 public import New.YoungDiagram.RegularParameters.CompatibleDiagramBoxes
-public import New.JetEstimates.Kernels.GaloisJetBounds
-public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
-public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import Lib.Weil.DualPair.GaloisLaw
-public import New.ThetaFunction.Vacuum.ShortVectors
-public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
-public import New.Lattice.GradedLattices
-public import New.ThetaLift.AdmissibleTranslateCombinations
-public import Lib.Weil.Periods.Grading
-public import Lib.Adelic.AutomorphicForms.PAdicGauge
-public import Lib.Adelic.Unitary.NegativeSignCounts
-public import Lib.ClassField.HeckeCharacter.AlgebraicValues
-public import Lib.General.LinearAlgebra.TensorChains
-public import Lib.Weil.DualPair.WeilAction
+public import New.ThetaFunction.Vacuum.GaloisConjugation
 
 /-!
 # Conjugation of the pair lift
@@ -89,15 +76,7 @@ lemma LValueData.map_pairLift {P : Parameters} {s : ℕ} (n : Type) [Fintype n] 
     refine Set.disjoint_left.2 ?_
     rintro _ ⟨i, rfl⟩ ⟨j, hj⟩
     exact S.apart.star_ne i j hj.symm
-  obtain ⟨z, a, rfl, ha⟩ := hL.scalesTranslations.exists_eq_unitary_mul_unit hS_disjoint
-  let l := Space.ScalesTranslations.schrodingerVacuumCoeff L z
-  obtain ⟨h_vac, hL_schrodinger⟩ := hL.scalesTranslations.map_schrodingerOp_of_factors hS_disjoint ha
-  have hl : l ≠ 0 := by
-    intro hl_zero
-    dsimp only [l] at hl_zero
-    have h_zero : (stdLineHom (P.E s) n).vacElem = 0 :=
-      hL.eq_zero_of_map_eq_zero vacElem_mem_finitePart (by rw [h_vac, hl_zero, zero_smul])
-    simpa [h_zero] using (stdLineHom (P.E s) n).dataInner_vacElem_vacElem
+  obtain ⟨l, hl, z, -, hL_schrodinger⟩ := hL.exists_map_schrodingerOp hS_disjoint
   obtain ⟨ht_sq : ‖t‖ ^ 2 = (P.bigOmega s)⁻¹, hL_scale, hL_jet⟩ := hL
   refine ⟨t, l, detFin 1 (scalarFin Unit z⁻¹), ?_, hl, ?_⟩
   · rw [← Real.sqrt_sq (norm_nonneg t), ht_sq, Real.sqrt_inv]

@@ -1,46 +1,43 @@
 ## grh-snapshot：標準データのテータ級数は正規形を持つ
 
-根 `New.Parameters.hasNormalForm_jetSeries_atRoot`（New.JetEstimates.Vacuum.Divisibility:169）。閉包：New の宣言 321（定理 212、行数の合計 3307）、Lib の宣言 3053、New のモジュール：`JetEstimates.Vacuum.Divisibility`、`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.WeilData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldsAndPlaces`、`ThetaFunction.FormalGroup.Exponent`、`ThetaFunction.FormalGroup.FrobeniusCongruence`、`ThetaFunction.FormalGroup.NormalForm`、`ThetaFunction.FormalGroup.Resolution`、`ThetaFunction.FormalGroup.ThetaProducts`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.IntegralVacuum`、`ThetaFunction.Vacuum.IntegralVacuumLattice`、`ThetaFunction.Vacuum.ShortVectors`、`ThetaFunction.Vacuum.StandardDataProducts`、`ThetaFunction.Vacuum.TightFrames`。
+根 `New.Parameters.hasNormalForm_jetSeries_atRoot`（New.ThetaFunction.Vacuum.StandardDataNormalForm:38）。閉包：New の宣言 320（定理 212、行数の合計 3301）、Lib の宣言 3053、New のモジュール：`NumberTheory.Fields.PrimeDecomposition`、`NumberTheory.Fields.PrimePartners`、`NumberTheory.Fields.WeilData`、`Setting.CMConstants.CMCurve`、`Setting.CMConstants.VacuumCMConstants`、`Setting.FieldsAndPlaces`、`ThetaFunction.FormalGroup.Exponent`、`ThetaFunction.FormalGroup.FrobeniusCongruence`、`ThetaFunction.FormalGroup.NormalForm`、`ThetaFunction.FormalGroup.Resolution`、`ThetaFunction.FormalGroup.ThetaProducts`、`ThetaFunction.Vacuum.AdelicRepresentatives`、`ThetaFunction.Vacuum.IntegralVacuum`、`ThetaFunction.Vacuum.IntegralVacuumLattice`、`ThetaFunction.Vacuum.ShortVectors`、`ThetaFunction.Vacuum.StandardDataNormalForm`、`ThetaFunction.Vacuum.StandardDataProducts`、`ThetaFunction.Vacuum.TightFrames`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。箱として扱い中に入らない宣言：`New.Parameters.hasNormalForm_atRoot`。）
 
 ```mermaid
 flowchart TD
-  subgraph s0["Divisibility：The normal form and the divisibility of standard data"]
-    d17[["hasNormalForm_jetSeries_atRoot"]]
-  end
-  subgraph s1["PrimeDecomposition：The different of E and an imaginary generator"]
+  subgraph s0["PrimeDecomposition：The different of E and an imaginary generator"]
     d21["map_differentIdeal_adjoin_eq_span"]
   end
-  subgraph s2["WeilData：The idele α and the Weil data of E"]
+  subgraph s1["WeilData：The idele α and the Weil data of E"]
     d34["zetaCorrectionUnit_spec"]
   end
-  subgraph s3["FieldsAndPlaces：The parameters q₀, d, the field E and its group Φ of infinite places"]
+  subgraph s2["FieldsAndPlaces：The parameters q₀, d, the field E and its group Φ of infinite places"]
     d18["irreducible_cyclotomic"]
   end
-  subgraph s4["FieldsAndPlaces：Roots of unity of E and norms to K"]
+  subgraph s3["FieldsAndPlaces：Roots of unity of E and norms to K"]
     d35["zetaExponent_spec"]
   end
-  subgraph s5["FrobeniusCongruence：The Frobenius congruence for `θ`"]
+  subgraph s4["FrobeniusCongruence：The Frobenius congruence for `θ`"]
     d0["norm_piPrime_mul_coeff_negLogTheta_le_one"]
     d1["rescaledThetaPolynomial_spec"]
     d2["thetaFrobeniusRemainder_spec"]
   end
-  subgraph s6["NormalForm：準備"]
+  subgraph s5["NormalForm：準備"]
     d4["HasNormalForm.substFactor_spec"]
   end
-  subgraph s7["Resolution：Resolutions of the identity, integrality above a prime, and products of theta series"]
+  subgraph s6["Resolution：Resolutions of the identity, integrality above a prime, and products of theta series"]
     d39["finiteAdeleCoprimeDenominator_spec"]
   end
-  subgraph s8["ThetaProducts：The normal form of products of theta functions"]
+  subgraph s7["ThetaProducts：The normal form of products of theta functions"]
     d16(["箱：hasNormalForm_atRoot"])
   end
-  subgraph s9["IntegralVacuum：The integral vacuum in rank one"]
+  subgraph s8["IntegralVacuum：The integral vacuum in rank one"]
     d10["exists_isThetaProduct_of_fourierRepresentatives"]
     d14["exists_smul_vac_eq_sum_of_fourierRepresentatives"]
     d32["vacuumBounds_of_fourierExpansion"]
   end
-  subgraph s10["ShortVectors：準備"]
+  subgraph s9["ShortVectors：準備"]
     d5["IsTightFrame.pairedFrameLength_spec"]
     d15["finiteImage_dualVector_mem"]
     d19["isCoprime_of_pow_add_conj_pow_eq"]
@@ -49,6 +46,9 @@ flowchart TD
     d26["pairedOrbitVector_spec"]
     d28["sum_dualVector_mul_conj"]
     d31["trace_coeff_cyclotomicQuotient_div_mul_pow"]
+  end
+  subgraph s10["StandardDataNormalForm：準備"]
+    d17[["hasNormalForm_jetSeries_atRoot"]]
   end
   subgraph s11["StandardDataProducts：準備"]
     d3["twistedTranslateThetaProdQuotient_spec"]
@@ -136,11 +136,10 @@ flowchart TD
   d38 --> d36
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根、丸は箱。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 281 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根、丸は箱。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 280 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
-| `hasNormalForm_jetSeries_atRoot` | JetEstimates.Vacuum.Divisibility:169 | thm | 39 | **Normal form at a non-split prime.** Let `V` be a standard hermitian space over the cyclotomic extension `E = P.E s` of `ℚ(√-d)` (`IsStd`: all signs are `+1` and the adelic point is the identity matrix), and let `p` be non-split: the chara |
 | `map_differentIdeal_adjoin_eq_span` | NumberTheory.Fields.PrimeDecomposition:171 | thm | 25 | Let `z ∈ 𝓞 E` be a primitive `q₁`-th root of unity. |
 | `zetaCorrectionUnit_spec` | NumberTheory.Fields.WeilData:390 | thm | 29 | For parameters `P` and a level `s`, every root of unity of the CM field `E = P.E s = K(ζ)`, with `K = ℚ(√-d)`, is `δ / δ̄` for a unit `δ` of norm `1` over `K`. |
 | `irreducible_cyclotomic` | Setting.FieldsAndPlaces:211 | thm | 25 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d`, and let `s` be a natural number. |
@@ -150,7 +149,7 @@ flowchart TD
 | `thetaFrobeniusRemainder_spec` | ThetaFunction.FormalGroup.FrobeniusCongruence:235 | thm | 32 | At a non-split prime the correction term is integral and gives the Frobenius congruence. |
 | `HasNormalForm.substFactor_spec` | ThetaFunction.FormalGroup.NormalForm:197 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
 | `finiteAdeleCoprimeDenominator_spec` | ThetaFunction.FormalGroup.Resolution:82 | thm | 26 | The prime-to-`p` denominator clears a family that is integral above `p`. |
-| `hasNormalForm_atRoot` | ThetaFunction.FormalGroup.ThetaProducts:443 | thm | 44 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
+| `hasNormalForm_atRoot` | ThetaFunction.FormalGroup.ThetaProducts:436 | thm | 44 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
 | `exists_smul_vac_eq_sum_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuum:86 | thm | 34 | Expand the vacuum with representatives already used for the theta product. |
 | `exists_isThetaProduct_of_fourierRepresentatives` | ThetaFunction.Vacuum.IntegralVacuum:202 | thm | 29 | Use the given period representatives when constructing the theta product. |
 | `vacuumBounds_of_fourierExpansion` | ThetaFunction.Vacuum.IntegralVacuum:307 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
@@ -162,6 +161,7 @@ flowchart TD
 | `isCoprime_of_pow_add_conj_pow_eq` | ThetaFunction.Vacuum.ShortVectors:424 | thm | 29 | Let `P` be the parameters, with prime `d = P.d`, and `s` a natural number. |
 | `pairedOrbitVector_spec` | ThetaFunction.Vacuum.ShortVectors:528 | thm | 31 | Put `f = φ(q₁)` and `β = quadGen d = (1 + √-d) / 2`, and let `j = ceilLogQ₁` be the least integer with `2 ^ j ≥ q₁`. |
 | `pairedOrbitLength_spec` | ThetaFunction.Vacuum.ShortVectors:565 | thm | 27 | Let `E = P.E s = K(ζ)`, where `K = ℚ(√-d)` and `ζ = P.ζ s` is a primitive root of unity of order `q₁ = P.q₁ s`. |
+| `hasNormalForm_jetSeries_atRoot` | ThetaFunction.Vacuum.StandardDataNormalForm:38 | thm | 40 | **Normal form at a non-split prime.** Let `V` be a standard hermitian space over the cyclotomic extension `E = P.E s` of `ℚ(√-d)` (`IsStd`: all signs are `+1` and the adelic point is the identity matrix), and let `p` be non-split: the chara |
 | `twistedTranslateThetaProdQuotient_spec` | ThetaFunction.Vacuum.StandardDataProducts:121 | thm | 29 | Let `d` be a prime congruent to `7` modulo `8`, `C` a lattice with complex multiplication by the integers of `ℚ(√-d)`, and `δ ≠ 0` such an integer, of norm `N`. |
 | `exists_rho_finiteImage_eq_and_mem_integralAfter` | ThetaFunction.Vacuum.StandardDataProducts:200 | thm | 26 | Rational approximation preserves the translate of `F` and integrality after multiplication by `δ` above `p`. |
 | `exists_intVacuum_eq_sum_of_fourierRepresentatives` | ThetaFunction.Vacuum.StandardDataProducts:376 | thm | 51 | The vacuum expansion uses the same representative systems as the theta product. |

@@ -20,7 +20,7 @@ open Finset Real Nat
 
 section
 
-variable {Φ : Type} [Fintype Φ] [DecidableEq Φ] (κ : Φ → ℕ → ℕ) (N : ℕ)
+variable {Φ : Type*} [DecidableEq Φ] (κ : Φ → ℕ → ℕ) (N : ℕ)
 
 /-- The number `a_τ` of columns of height one at `τ`, among the heights below `N`. Here `κ τ h` is
 the number of columns of height `h` at the place `τ`. -/
@@ -39,12 +39,16 @@ places. -/
 def eraseHeightOne (ev : Finset Φ) (τ : Φ) (h : ℕ) : ℕ :=
   if h = 1 ∧ τ ∈ ev then 0 else κ τ h
 
-omit [Fintype Φ] in
 lemma eraseHeightOne_empty : eraseHeightOne κ ∅ = κ := by
   ext τ h
   simp [eraseHeightOne]
 
-omit [DecidableEq Φ] in
+end
+
+section
+
+variable {Φ : Type} [Fintype Φ] (κ : Φ → ℕ → ℕ) (N : ℕ)
+
 /-- The number `boxes κ N` of boxes in the columns of height below `N` is the sum over the places
 `τ` of `heightOneColumns κ N τ`, the columns of height one, and `lowBoxCount κ N τ`, the boxes in
 the columns of other height below `N`. -/

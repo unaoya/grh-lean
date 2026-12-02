@@ -107,7 +107,7 @@
  },
  "e3": {
   "label": "③ 付値の下界",
-  "name": "New.Parameters.norm_jet_minorProd_jetSeries_le",
+  "name": "New.Parameters.norm_schurJet_jetSeries_le_of_charges",
   "group": "jet の評価"
  },
  "dict": {
@@ -347,7 +347,7 @@
  },
  "norm_jet_minorProd_le_of_hasNormalForm": {
   "label": "",
-  "name": "New.Parameters.norm_jet_minorProd_le_of_hasNormalForm"
+  "name": "New.Parameters.norm_jet_minorProd_le_of_charges"
  },
  "entireTheta": {
   "label": "",

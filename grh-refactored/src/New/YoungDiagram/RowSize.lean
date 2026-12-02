@@ -105,15 +105,15 @@ noncomputable def rowSizeSum {P : Parameters} (D : Data P) (j : ℕ) : ℝ :=
 lemma jetSize_zero {P : Parameters} (D : Data P) : D.jetSize 0 = 0 := by simp [jetSize]
 
 /-- Sum, over the `n_j = D.n j` rows of the Young diagram of lift `j` at the infinite place `τ`, the
-size `s_∞ = D.jetSize` of the main length of the row plus `25 log b` times its slack. The main
+size `s_∞ = D.jetSize` of the main length of the row plus `c` times its slack. The main
 lengths are `D.columnCount τ 1` for the first row, the weight `κ(τ) = D.weight τ` for the next
 `k - 1` rows, with `k = D.k` the rank of the source, and `0` otherwise. The slacks add up to
 `b + offWeight + n_j halfGap ^ 2`, where `b = D.natB` and `offWeight` are the two values of `κ` and
 `halfGap = D.r ^ 8`. -/
-lemma sum_range_jetSize_add_eq {P : Parameters} (D : Data P) (τ : D.Φ) (j : ℕ) :
-    ∑ i ∈ range (D.n j), (D.jetSize (D.rowMainLength τ i) + 25 * D.logB * D.rowSlack i) =
+lemma sum_range_jetSize_add_eq {P : Parameters} (D : Data P) (τ : D.Φ) (j : ℕ) (c : ℝ) :
+    ∑ i ∈ range (D.n j), (D.jetSize (D.rowMainLength τ i) + c * D.rowSlack i) =
       D.jetSize (D.columnCount τ 1) + (D.k - 1) * D.jetSize (D.weight τ) +
-        25 * D.logB * (D.natB + D.offWeight + D.n j * D.halfGap ^ 2) := by
+        c * (D.natB + D.offWeight + D.n j * D.halfGap ^ 2) := by
   have h_main : ∑ i ∈ range (D.n j), D.jetSize (D.rowMainLength τ i) =
       D.jetSize (D.columnCount τ 1) + (D.k - 1) * D.jetSize (D.weight τ) := by
     -- Split off the row `0`, then the rows `0 < i < k`; the other rows have `s_∞(0) = 0`.
@@ -125,51 +125,54 @@ lemma sum_range_jetSize_add_eq {P : Parameters} (D : Data P) (τ : D.Φ) (j : �
   rw [sum_add_distrib, ← mul_sum, ← Nat.cast_sum, h_main, h_slack]
   norm_cast
 
-/-- The chain has `m = D.m` lifts, and `rowSizeSum j` adds the sizes `s_∞ = D.jetSize` of the row
-lengths of the Young diagrams of the weight of lift `j`. The sum over `j < m` is at most
-`chainSize = m (#Φ_a s_∞(a) + k ∑ τ, s_∞(κ(τ)))` plus half of `errorUnit = f a log³ b`. Here
-`Φ_a = D.aPlaces`, `k = D.k` is the rank of the source, `κ(τ) = D.weight τ` is the weight at the
-infinite place `τ`, `f` is the number of infinite places, and `a = x b` for the scales `x`, `b`. -/
+/-- The cost per slack box in the row estimate, from the factorial and linear terms of the
+jet size at lengths at most `2 * D.a`. -/
+noncomputable def rowSizeBoxCost {P : Parameters} (D : Data P) : ℝ :=
+  log ((2 * D.a : ℕ) + 1) + log (D.M / P.bigOmega D.towerExp)
+
+/-- An upper bound for the total cost of slack boxes over the lifts and infinite places. -/
+noncomputable def rowSizeSlack {P : Parameters} (D : Data P) : ℝ :=
+  D.m * (D.f * (D.rowSizeBoxCost * (D.natB + D.offWeight + D.n D.m * D.halfGap ^ 2)))
+
+/-- The sum of the sizes of the rows of the chain diagrams is at most the main row-size
+contribution `D.chainSize` plus the cost of their slack boxes. -/
 lemma sum_rowSizeSum_le {P : Parameters} (D : Data P) :
-    ∑ j ∈ range D.m, D.rowSizeSum j ≤ D.chainSize + D.errorUnit / 2 := by
-  -- Compare each row with its main length; each box of the slack costs at most `25 log b`.
-  have h_log : 0 < D.logB := HasLogBound.pos D
-  have h_box : log ((2 * D.a : ℕ) + 1) + log (D.M / P.bigOmega D.towerExp) ≤ 25 * D.logB := by
-    grw [show ((2 * D.a : ℕ) + 1 : ℝ) ≤ D.b ^ 2 from D.le_of_hasLogBound,
-      D.log_M_div_bigOmega_mem_Icc.2, log_pow, log_exp]
-    exact le_of_eq (by ring)
+    ∑ j ∈ range D.m, D.rowSizeSum j ≤ D.chainSize + D.rowSizeSlack := by
+  have h_box_nonneg : 0 ≤ D.rowSizeBoxCost :=
+    add_nonneg (log_nonneg (le_add_of_nonneg_left (by positivity)))
+      (log_nonneg D.le_of_hasLogBound)
   have h_row (j : ℕ) (hj : j < D.m) (τ : D.Φ) (i : ℕ) :
       D.jetSize (diagramWeight (rankAt fun _ : D.Φ ↦ D.X (j + 1)) D.columnCount (τ, i)) ≤
-        D.jetSize (D.rowMainLength τ i) + 25 * D.logB * D.rowSlack i := by
+        D.jetSize (D.rowMainLength τ i) + D.rowSizeBoxCost * D.rowSlack i := by
     grw [D.jetSize_le_add (D.diagramWeight_le_rowMainLength_add_rowSlack hj τ i),
-      D.rowMainLength_add_rowSlack_le τ i, h_box]
+      D.rowMainLength_add_rowSlack_le τ i, rowSizeBoxCost]
   have h_first : ∑ τ : D.Φ, D.jetSize (D.columnCount τ 1) = #D.aPlaces * D.jetSize D.a := by
     simp [columnCount, apply_ite D.jetSize, D.jetSize_zero]
   let main : ℝ :=
     ∑ τ : D.Φ, D.jetSize (D.columnCount τ 1) + (D.k - 1) * ∑ τ : D.Φ, D.jetSize (D.weight τ)
-  let slack : ℝ := D.f * (25 * D.logB * (D.natB + D.offWeight + D.n D.m * D.halfGap ^ 2))
+  let slack : ℝ := D.f * (D.rowSizeBoxCost * (D.natB + D.offWeight + D.n D.m * D.halfGap ^ 2))
   have h_lift (j : ℕ) (hj : j ∈ range D.m) : D.rowSizeSum j ≤ main + slack := by
     calc D.rowSizeSum j
       _ ≤ ∑ τ : D.Φ, ∑ i ∈ range (D.n j),
-          (D.jetSize (D.rowMainLength τ i) + 25 * D.logB * D.rowSlack i) := by
+          (D.jetSize (D.rowMainLength τ i) + D.rowSizeBoxCost * D.rowSlack i) := by
         grw [rowSizeSum, h_row j (mem_range.mp hj)]
       _ ≤ main + slack := by
         simp only [D.sum_range_jetSize_add_eq]
         grw [D.n_mono (mem_range.mp hj).le]
         simp [main, slack, sum_add_distrib, mul_sum]
   -- A lift has `k - 1` further rows with main length `κ(τ)`; as `s_∞ ≥ 0`, we may count `k`.
+  have h_log : 0 < D.logB := HasLogBound.pos D
   have h_nonneg : 0 ≤ ∑ τ : D.Φ, D.jetSize (D.weight τ) := by
     refine sum_nonneg fun τ _ ↦ ?_
     calc (0 : ℝ) ≤ 20 * D.weight τ * D.logB := by positivity
       _ ≤ D.jetSize (D.weight τ) := (D.jetSize_mem_Icc D.nat_le_of_hasLogBound).1
-  -- The error is `O(b log b)` for each of the `m f` pairs `(j, τ)`, and `m b ≤ a`.
-  have h_error : D.m * slack ≤ D.errorUnit / 2 := D.le_of_hasLogBound
   calc ∑ j ∈ range D.m, D.rowSizeSum j
       ≤ D.m * (main + slack) := by grw [sum_le_sum h_lift, sum_const, card_range, nsmul_eq_mul]
-    _ ≤ D.chainSize + D.errorUnit / 2 := by
-        grw [mul_add, h_error]
+    _ ≤ D.chainSize + D.rowSizeSlack := by
+        grw [mul_add]
         simp only [main]
         grw [h_first, sub_le_self (D.k : ℝ) zero_le_one, chainSize]
+        exact le_rfl
 
 end New.Data
 

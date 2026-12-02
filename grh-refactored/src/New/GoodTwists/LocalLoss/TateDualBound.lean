@@ -228,9 +228,10 @@ lemma New.Selmer.comesFromClass_of_mem_ribetCocycles {ℓ : ℕ} [ThePrime ℓ] 
     ComesFromClass (InClass F K U) (ρ.comp η) m (w ∘ η) := by
   -- `Y` is a subrepresentation of (families of matrices) × (values), determined by its first
   -- component (`Y_inj`), that contains all `(u g - 1 + (ℓ ^ m) ^ k • v, w g)` (`hY`).
-  let k := ribetCocycles.graphStabilizationIndex u (ℓ ^ m : R) + 1
+  obtain ⟨k₀, hk₀⟩ := exists_graphStabilizationIndex u (ℓ ^ m : R)
+  let k := k₀ + 1
   let Y := ribetCocycles.graphSubrepresentation u ρ k hw
-  obtain ⟨Y_inj, hY⟩ := ribetCocycles.graphSubrepresentation_spec u ρ hw
+  obtain ⟨Y_inj, hY⟩ := ribetCocycles.graphSubrepresentation_spec u ρ hw hk₀
   have : IsTorsionFree R Y.toSubmodule := Y_inj.moduleIsTorsionFree _ fun _ _ ↦ rfl
   let Y' : GalLattice R Γ := ⟨Y.toSubmodule, Y.toRepresentation.comp η⟩
   -- The second component `t` is equivariant and maps `a` to the restriction of `w`.

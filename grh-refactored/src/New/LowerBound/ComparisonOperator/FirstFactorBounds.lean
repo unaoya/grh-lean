@@ -124,12 +124,12 @@ lemma firstFactorSize_sq_le_exp {q n : ℕ} {H : ℤ}
                 √((H : ℝ) ^ 2 * (D.M ^ 9) ^ ((12 * D.m + 1) * q)))))) ^ 2 ≤
       rexp (D.f * D.m * D.b * D.logB ^ 2) := by
   -- With M = `D.M` and R the residue ring of `D.untwistedModulus 2`: both class numbers are at
-  -- most exp(x³⁰), H ≤ n³ⁿ ≤ M³ⁿ, |GL(R)| ≤ |R|^{(3m)²}, and |R| ≤ (M²)^{2e} with
+  -- most exp(x²⁹) since both levels are maximal, H ≤ n³ⁿ ≤ M³ⁿ, |GL(R)| ≤ |R|^{(3m)²}, and |R| ≤ (M²)^{2e} with
   -- e = `Core.numInfPlaces D.E`. The logarithm of the product is then the left side of `h_scale`,
   -- and with n ≤ (10 m + 1) q the scale inequalities of the data put it below f m b log² b.
   have h_scale :
       4 * log D.chosenGroupOrder +
-        2 * (D.x ^ 30 + (D.x ^ 30 + (D.x₁ + D.x₁ +
+        2 * (D.x ^ 29 + (D.x ^ 29 + (D.x₁ + D.x₁ +
           (D.x₁ + 2 * (2 * Core.numInfPlaces D.E * (2 * D.m + D.m) ^ 2) * log D.M +
             (n * 3 * 2 * log D.M / 2 + 9 * ((12 * D.m + 1) * q) * log D.M / 2))))) ≤
       D.f * D.m * D.b * D.logB ^ 2 := by
@@ -137,8 +137,11 @@ lemma firstFactorSize_sq_le_exp {q n : ℕ} {H : ℤ}
     exact D.le_of_hasLogBound
   have h_carrier : card D.CarrierIndex ≤ D.n D.m := by simpa using D.nat_le_of_hasLogBound
   have h_fin : card (Fin D.m) ≤ D.n D.m := by simpa using D.nat_le_of_hasLogBound
-  grw [D.card_stdClasses_le_exp principalLevel_le_stdLevel h_carrier,
-    D.card_stdClasses_le_exp principalLevel_le_stdLevel h_fin]
+  have h_classes {l : Type} [Fintype l] [DecidableEq l] (hl : Fintype.card l ≤ D.n D.m) :
+      Nat.card (StdClasses (stdLevel D.E l)) ≤ exp (D.x ^ 29) := by
+    simpa using D.card_stdClasses_le_exp_mul_log (K := stdLevel D.E l) 1
+      (by omega) principalLevel_le_stdLevel
+  grw [h_classes h_carrier, h_classes h_fin]
   grw [H_le, hn_le_M, card_eq_nat_card, card_GL_le,
     Modulus.card_residueRing_le (levelModulus_ideal_le normQ_mul_M_pow_mem_modulus),
     ← le_exp_of_log_le]

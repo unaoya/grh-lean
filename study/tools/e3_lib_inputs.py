@@ -27,7 +27,7 @@ def main():
         buf.append(" ".join(str(x) for x in a))
     g = Graph(ED, drop_shared_proofs=True)
     nf = g.resolve("Parameters.hasNormalForm_atRoot")
-    parts = [("勘定", g.resolve("Parameters.norm_jet_minorProd_le_of_hasNormalForm")),
+    parts = [("勘定", g.resolve("Parameters.norm_jet_minorProd_le_of_charges")),
              ("正規形を持つこと", g.resolve("Parameters.hasNormalForm_jetSeries_atRoot"))]
     data = lambda n: g.module(n).startswith(("New.Reduction.Data", "New.Derivatives.Field"))
     print("## grh：③ の部品が使う Lib\n")

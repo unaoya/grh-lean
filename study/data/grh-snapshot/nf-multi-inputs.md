@@ -5,12 +5,13 @@
 | モジュール | 宣言 | 行数 |
 |---|---:|---:|
 | `ThetaFunction.FormalGroup.Exponent` | 49 | 526 |
-| `ThetaFunction.FormalGroup.ThetaProducts` | 17 | 367 |
+| `ThetaFunction.FormalGroup.ThetaProducts` | 16 | 360 |
 | `ThetaFunction.FormalGroup.FrobeniusCongruence` | 15 | 214 |
 | `Setting.FieldsAndPlaces` | 43 | 212 |
 | `NumberTheory.Fields.PrimeDecomposition` | 22 | 171 |
 | `ThetaFunction.FormalGroup.Resolution` | 12 | 100 |
 | `ThetaFunction.FormalGroup.NormalForm` | 9 | 79 |
+| `NumberTheory.Fields.PrimePartners` | 1 | 7 |
 | `Setting.CMConstants.CMCurve` | 1 | 4 |
 
 この段の閉包の Lib の宣言 878、そのうち一変数の正規形の閉包に無いもの **136**。フォルダごと：`Lib.ClassField.Places`（34）、`Lib.Adelic.FiniteAdeles`（31）、`Lib.General.Algebra`（28）、`Lib.General.NumberTheory`（18）、`Lib.ClassField.GaloisActions`（14）、`Lib.CM.FormalGroup`（5）、`Lib.CM.Integrality`（3）、`Lib.ClassField.GaloisCohomology`（2）、`Lib.General.Topology`（1）

@@ -234,9 +234,22 @@ lemma isRamifiedRatio_of_mem_sigma {ij : Σ _ : ℕ, ℕ}
   obtain ⟨h_lt, h_le⟩ : ij.1 < ij.2 ∧ ij.2 ≤ D.m := mem_Ioc.1 (mem_sigma.1 hij).2
   exact isRamifiedRatio_quotientRatio h_lt h_le
 
-/-- There are at most `m²` pairs `1 ≤ i < j ≤ m`. -/
-lemma card_sigma_Ioc_le (m : ℕ) : #((Ioc 0 m).sigma fun i : ℕ ↦ Ioc i m) ≤ m * m := by
-  simpa using sum_le_card_nsmul (Ioc 0 m) (fun i ↦ #(Ioc i m)) m (by simp)
+/-- The number of pairs `1 ≤ i < j ≤ m` is `m.choose 2`.
+The former name `card_sigma_Ioc_le` referred to the bound by the square of the interval size. -/
+lemma card_sigma_Ioc (m : ℕ) : #((Ioc 0 m).sigma fun i : ℕ ↦ Ioc i m) = m.choose 2 := by
+  simp only [Finset.card_sigma, Nat.card_Ioc, Nat.choose_two_right, ← Finset.sum_range_id]
+  refine Finset.sum_bij (fun i _ ↦ m - i) ?_ ?_ ?_ ?_
+  · intro i hi
+    have := mem_Ioc.1 hi
+    exact mem_range.2 (by omega)
+  · intro i hi j hj hij
+    have := (mem_Ioc.1 hi).2
+    have := (mem_Ioc.1 hj).2
+    omega
+  · intro j hj
+    have := mem_range.1 hj
+    exact ⟨m - j, mem_Ioc.2 (by omega), by omega⟩
+  · simp
 
 /-- At the trivial twist the product of the ratios `quotientRatio i j` over `1 ≤ i < j ≤ m` is
 `1`. -/
@@ -391,43 +404,19 @@ theorem exists_div_chainDeterminant_one_eq :
   rw [h_volume ϑ, h_one, prod_div_distrib, Complex.ofReal_mul, mul_pow, mul_assoc,
     mul_div_mul_left _ _ (by simp [hC.ne']), mul_div_assoc]
 
-open scoped ComplexOrder in
-/-- **Factorization of the determinant.** For the data `D`, let `ϑ` be an `m`-fold twist
-(`MFoldTwist`): a twist whose tame part has `ψ_wⁿ` nontrivial for all `w` in `Q` and `1 ≤ n ≤ m`.
-Let `Θ = D.Θ ϑ` be the chain of lifts restricted to the target forms, and `u = goodLift` the lift at
-`1 ≤ j ≤ m` for `ϑ ^ j`, restricted to the good forms on W_j. Then the volumes
-`chainDeterminant ϑ` = det(Θ* Θ) and `liftDeterminant ϑ j` = det(u* u), with * the adjoint, are
-positive. The ratio `chainDeterminant ϑ / chainDeterminant 1` is `(normQ ϑ ^ (e / 2) * ∏_{i < j}
-quotientRatio i j ϑ) ^ targetDim` times the product of the ratios
-`liftDeterminant ϑ j / liftDeterminant 1 j`, with an integer `e` independent of `ϑ`. -/
-theorem exists_chainDeterminant_pos_and_div_chainDeterminant_one_eq :
-    ∃ e : ℤ, ∀ ϑ : D.MFoldTwist,
-      0 < D.chainDeterminant ϑ ∧
-      (∀ j : D.LiftIndex, 0 < D.liftDeterminant ϑ j) ∧
-      D.chainDeterminant ϑ / D.chainDeterminant 1 =
-        (((ϑ.normQ : ℝ) ^ (e / 2 : ℝ) *
-            ∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j ϑ : ℝ) : ℂ) ^ D.targetDim *
-          ∏ j ∈ Icc 1 D.m, D.liftDeterminant ϑ j / D.liftDeterminant 1 j := by
-  obtain ⟨e, h_factor⟩ := D.exists_div_chainDeterminant_one_eq
-  exact ⟨e, fun ϑ ↦ ⟨D.chainDeterminant_pos ϑ, D.liftDeterminant_pos ϑ, h_factor ϑ⟩⟩
-
 /-- Let `θ` be a family of twists indexed by the isomorphisms `ι : ℂ ≃ ℚ̄_p` for primes `p`, with
 small ratios: `normQ (θ ι)`, the product of the norms of the places of the twist, is prime to `p`,
 and for every ramified pair the inverse ratios of L-values at the powers `(θ ι) ^ (±j)`,
 `1 ≤ j ≤ m`, have height at most `D.x₁`, the second cut-off of the data. Then the inverses of `normQ
 ^ (e / 2) * ∏_{1 ≤ i < j ≤ m} quotientRatio i j` at the `θ ι` form a family of height at most
-`m² * D.t * D.x₁`. -/
-lemma HasSmallRatios.heightLe_inv_rpow_mul_prod_quotientRatio {D : Data P}
+`(m.choose 2) * D.t * D.x₁`. -/
+lemma HasSmallRatios.heightLe_inv_rpow_mul_prod_quotientRatio_choose_two {D : Data P}
     {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.HasSmallRatios θ) (e : ℤ) :
-    HeightLe (D.m * D.m * (D.t * D.x₁)) fun ι : PrimePadicIso ↦
+    HeightLe (↑(D.m.choose 2) * (D.t * D.x₁)) fun ι : PrimePadicIso ↦
       ((((θ ι).normQ : ℝ) ^ (e / 2 : ℝ) *
         ∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j (θ ι) : ℝ) : ℂ)⁻¹ := by
-  have h_height := hθ.heightLe_inv_rpow_mul_prod e
+  simpa only [prod_sigma', card_sigma_Ioc] using hθ.heightLe_inv_rpow_mul_prod e
     (s := (Ioc 0 D.m).sigma fun i : ℕ ↦ Ioc i D.m) fun x hx ↦ D.isRamifiedRatio_of_mem_sigma hx
-  simp only [prod_sigma']
-  -- There are at most `m²` pairs, and a height bound may be increased.
-  refine h_height.mono ?_ fun ι ↦ le_rfl
-  grw [card_sigma_Ioc_le, Nat.cast_mul]
 
 end
 
