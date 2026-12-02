@@ -1461,6 +1461,15 @@ New/MainInequality/
 
 条件：五つの主定理、Statements、`finrank_targetForm_ne_zero`・`targetDim_pos` の主張は不変。候補 127 の配置と向きを合わせる。
 
+### 候補 130：行の主な長さ（`rowMainLength`）の二つの項に名前を付け、横に並べた費用を補題にする（2026-12-02。人が決めた。送った。候補 47 の続き。レーンは監視が割り当てる）
+
+印 snap-20261202-10 で、第 0 行の主な長さが `D.columnCount τ 1 + D.weight τ` になった（候補 47）。余りがどの行でも `halfGap ^ 2` にそろい、短い行が最初から k 本になったのはよい。ただ、主不等式で一番大事な数 a（長い行）が、定義の中で w(τ) と一つの数に足されて、役目が見えにくくなった、と人が指摘した。元には戻さず、次の二つを直す（場所は `New/YoungDiagram/RowSize.lean`）。
+- **二つの項に名前を付ける**：第 0 行の主な長さの、長い行の部分（高さ 1 の列の本数 `D.columnCount τ 1`。τ ∈ Φ_a で a、ほかで 0）と、短い行の部分（`D.weight τ`。第 0 〜 k−1 行に共通）。`rowMainLength τ i = [i = 0]·（長い行の部分）+ [i < k]·（短い行の部分）` と読める定義に。名前は、主張の数学で（案を出してほしい）。
+- **横に並べた費用を、名前の付いた補題にする**：`sum_rowSizeSum_le` の証明の中の一手 `h_firstRow`（`jetSize (columnCount τ 1 + weight τ) ≤ jetSize (columnCount τ 1) + jetSize (weight τ) + rowSizeBoxCost * (natB + offWeight)`）を、独立の補題に。docstring に、`natB + offWeight`（= b + ⌊a/x₁⌋）が何の費用か（第 0 行に、長い行と短い行一本を横に並べたことの費用。w(τ) ≤ b + ⌊a/x₁⌋ から）を書く。できれば、丸めない形（費用を `weight τ` で述べ、`weight τ ≤ natB + offWeight` は別に）で。
+- `chainSize` の docstring にも、「長い行の部分 m·#Φ_a·s_∞(a) と、k 本の短い行の部分」と読めるように一言。
+
+条件：`sum_rowSizeSum_le`、`rowSizeSlack` の主張は変えない（変える方がよいと見るなら、先に報告）。五つの主定理、Statements は不変。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
