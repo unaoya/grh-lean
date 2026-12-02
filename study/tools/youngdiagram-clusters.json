@@ -1,0 +1,10 @@
+{
+ "Y1 一般の図形の勘定（列の本数 κ の関数）": ["New.YoungDiagram.RegularParameters", "New.YoungDiagram.ProductsOfMinors"],
+ "Y2 パラメータの組み立て（中心の系、急な番号付け）": ["New.YoungDiagram.InsertBlock", "New.YoungDiagram.SteepParameters"],
+ "Y3 行列の成分の多項式": ["New.YoungDiagram.DeterminantProducts"],
+ "Y4 有限 GL の悪い型の割合": ["New.YoungDiagram.BadTypeCoefficients"],
+ "Y5 添字・符号・型（D）": ["New.YoungDiagram.LiftIndicesAndLabels", "New.YoungDiagram.LabelsAndIndexTypes", "New.YoungDiagram.LiftRanks"],
+ "Y6 定値の空間 X_j・Y_m の重さ（D）": ["New.YoungDiagram.WeightColumns", "New.YoungDiagram.WeightParameters", "New.YoungDiagram.Weights", "New.YoungDiagram.SourceDiagramBoxes"],
+ "Y7 図形の大きさの勘定（D）": ["New.YoungDiagram.RowSize", "New.YoungDiagram.TruncatedDiagramCounts", "New.YoungDiagram.MarkedDiagramCounts"],
+ "Y8 二つのグリッド Y・Ỹ（D）": ["New.YoungDiagram.GridNodes", "New.YoungDiagram.GridInterlacing", "New.YoungDiagram.GridCentres", "New.YoungDiagram.Parameters", "New.YoungDiagram.TargetParameter", "New.YoungDiagram.SteepNumbering"]
+}
