@@ -1166,4 +1166,4 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 
 ## 2026-12-02 の追記：候補 122（良いひねりから D を外す）
 
-人の考え：ガロア表現 (a)・ひねりの定理 (b)・リベの方法 (c) は、持ち上げ一つについての一般の話で、D は最後の当てはめだけに使う。道具 `data_dependence.py` で出口の閉包を調べた：対象（`DescentPair`、`Attached`）はすでに D なし。(a) が D から使うのは、階数の関係、レベル M の二つの素数と選んだ素点、重さの隙間。(c) はそれに加えて、数の間の不等式（主に `CrystallineDefect`）、重さの二つの値と b の素点、`chosenGroupOrder`。レベル N はほぼ使わない。依頼の文は `refactor-handoff.md` の候補 122（まだ送っていない）。当てはめを下界へ移す案 (ア) と、GoodTwists の出口に残す案 (イ) がある。
+人の考え：ガロア表現 (a)・ひねりの定理 (b)・リベの方法 (c) は、持ち上げ一つについての一般の話で、D は最後の当てはめだけに使う。道具 `data_dependence.py` で出口の閉包を調べた：対象（`DescentPair`、`Attached`）はすでに D なし。(a) が D から使うのは、階数の関係、レベル M の二つの素数と選んだ素点、重さの隙間。(c) はそれに加えて、数の間の不等式（主に `CrystallineDefect`）、重さの二つの値と b の素点、`chosenGroupOrder`。レベル N はほぼ使わない。依頼の文は `refactor-handoff.md` の候補 122。人が決めた：GoodTwists の中は全部 D なし。当てはめは下界へ移す。
