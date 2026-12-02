@@ -1,7 +1,7 @@
 module
 
 public import Lib.GaloisRep.Main.SelmerModules
-public import New.GoodTwists.Selmer.AuxiliaryPrimes
+public import New.GoodTwists.Selmer.AuxiliaryPrimes -- shake: keep
 
 /-!
 # Tame generators and auxiliary twists

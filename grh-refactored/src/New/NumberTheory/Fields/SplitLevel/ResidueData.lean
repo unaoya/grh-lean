@@ -35,16 +35,14 @@ def psiN (y : P → ZMod N) : ℂ := stdLattice.selfDualAddChar E (-residueOverN
 /-- The last basis vector modulo `N`. -/
 abbrev lastBasisVector : n ⊕ Unit → P → ZMod N := Pi.single (.inr ()) 1
 
+open scoped Classical in
 /-- An explicit invertible matrix with prescribed last row and column when the last entry
 is a unit. -/
-def matrixWithLastRowCol {R : Type*} [CommRing R] (y : n ⊕ Unit → R) : GL (n ⊕ Unit) R := by
-  classical
-  -- For `y` with unit last entry `u`, multiply the identity with last column `y` by the identity
-  -- with last row `u⁻¹ • y`; the determinants are `u` and `1`.
-  have det_unit (y : n ⊕ Unit → R) (h : IsUnit (y (.inr ()))) :
-      IsUnit (updateCol 1 (Sum.inr ()) y * updateRow 1 (Sum.inr ()) (h.unit⁻¹.val • y)).det := by
-    simp [← cramer_apply, ← cramer_transpose_apply, h]
-  exact if h : IsUnit (y (.inr ())) then mk'' _ (det_unit y h) else 1
+def matrixWithLastRowCol {R : Type*} [CommRing R] (y : n ⊕ Unit → R) : GL (n ⊕ Unit) R :=
+  if h : IsUnit (y (.inr ())) then
+    mk'' (updateCol 1 (.inr ()) y * updateRow 1 (.inr ()) (h.unit⁻¹.val • y))
+      (by simp [← cramer_apply, ← cramer_transpose_apply, h])
+  else 1
 
 /-- The explicit product has the given last row and column. -/
 lemma matrixWithLastRowCol_spec {R : Type*} [CommRing R] (y : n ⊕ Unit → R)

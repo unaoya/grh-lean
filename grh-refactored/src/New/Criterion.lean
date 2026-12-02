@@ -59,13 +59,18 @@ theorem New.LFunction_ne_zero_of_primeRemainder_le {q₀ : ℕ} [NeZero q₀] (h
     exists_entireL_quadTwist_ne_zero |ρ.im| hβ ((ZMod.isUnit_iff_coprime d₀ q₀).2 hd₀_cop) h_class
   obtain ⟨hd_mod, hd_cop⟩ := h_class d hd
   let n (s : ℂ) : ℕ := ∑ χ : DirichletCharacter ℂ q₀, analyticOrderNatAt (entireL χ) s
-  obtain ⟨r, h_polar, hr⟩ : ∃ r : ℂ → ℂ, IsPolar (fun v : ℝ ↦ primeRemainder d q₀ v.exp) r ∧
-      ∀ s : ℂ, β < s.re → |s.im| ≤ |ρ.im| → r s = n s / φ q₀ / (s * (1 - s)) := by
-    refine ⟨_, isPolar_primeRemainder hd_mod hd_cop, fun s h_re h_im ↦ ?_⟩
+  let r (s : ℂ) : ℂ :=
+    (∑ χ : DirichletCharacter ℂ q₀,
+      (analyticOrderNatAt (entireL χ) s - analyticOrderNatAt (entireL (quadTwist χ d)) s : ℂ)) /
+      φ q₀ / (s * (1 - s))
+  have h_polar : IsPolar (fun v : ℝ ↦ primeRemainder d q₀ v.exp) r :=
+    isPolar_primeRemainder hd_mod hd_cop
+  have hr (s : ℂ) (h_re : β < s.re) (h_im : |s.im| ≤ |ρ.im|) :
+      r s = n s / φ q₀ / (s * (1 - s)) := by
     have h_twist_order (χ : DirichletCharacter ℂ q₀) :
         analyticOrderNatAt (entireL (quadTwist χ d)) s = 0 :=
       (analyticOrderNatAt_entireL_eq_zero_iff (quadTwist χ d) s).2 (h_twist χ s h_re.le h_im)
-    simp [n, h_twist_order]
+    simp [r, n, h_twist_order]
   -- `x (1 - x) ≥ 0` for `0 ≤ x ≤ 1`, and there is no zero at `x ≥ 1`.
   have h_nonneg (x : ℝ) (hx : β < x) : 0 ≤ (r x).re := by
     have h_real : r x = (n x / φ q₀ / (x * (1 - x)) : ℝ) := by simpa using hr x hx (by simp)

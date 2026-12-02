@@ -97,10 +97,19 @@ height `h < N`, a direction `k < h` of that height, a place `τ` and a row `b`. 
 abbrev DirectionVar (Φ n' : Type) (N : ℕ) : Type := (Σ h : Fin N, Fin h) × Φ × n'
 
 omit [DecidableEq n'] in
+/-- The number of direction variables is `(∑ h < N, h) * card Φ * card n'`. -/
+lemma card_directionVar (N : ℕ) :
+    card (DirectionVar Φ n' N) = (∑ h ∈ range N, h) * (card Φ * card n') := by
+  simp [DirectionVar, Fintype.card_sigma, sum_range]
+
+omit [DecidableEq n'] in
+/-- At height cutoff `card n'`, there are at most `card Φ * card n' ^ 3` direction variables. -/
 lemma card_directionVar_le : card (DirectionVar Φ n' (card n')) ≤ card Φ * card n' ^ 3 := by
-  have h_pairs : card (Σ h : Fin (card n'), Fin h) ≤ card n' * card n' := by
-    simpa using sum_le_card_nsmul univ (fun h : Fin (card n') ↦ (h : ℕ)) _ fun h _ ↦ h.isLt.le
-  rw [card_prod, card_prod]
+  rw [card_directionVar]
+  have h_pairs : ∑ h ∈ range (card n'), h ≤ card n' * card n' := by
+    calc
+      _ ≤ ∑ _ ∈ range (card n'), card n' := sum_le_sum fun _ h ↦ (mem_range.1 h).le
+      _ = _ := by simp
   exact (Nat.mul_le_mul_right _ h_pairs).trans_eq (by ring)
 
 /-- The matrix of the linear substitution `z(s)` with row factors `c` and directions `β`: row `b`

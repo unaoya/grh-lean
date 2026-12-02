@@ -2,7 +2,7 @@ module
 
 public import New.LowerBound.AuxiliaryForms.DeepLevelVanishing
 public import New.LowerBound.AuxiliaryForms.GridFirstColumns
-public import New.LowerBound.Chain.ChainNorms
+public import New.LowerBound.ChainDeterminants.ChainGramForms
 
 /-!
 # The maps `Θ^♭` and `res^♭`, and the first path

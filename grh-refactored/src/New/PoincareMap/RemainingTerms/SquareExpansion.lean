@@ -74,24 +74,6 @@ lemma sqrt_add_le_sqrt_add_sqrt {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) : √(
   rw [Real.sqrt_le_left (by positivity), add_sq, Real.sq_sqrt hx, Real.sq_sqrt hy]
   linarith [mul_nonneg x.sqrt_nonneg y.sqrt_nonneg]
 
-/-- A real function `β` of positive type on a group, that is, with `β (a⁻¹ b) = ⟪u a, u b⟫` for
-vectors `u a` of an inner product space, is largest at `1`. -/
-lemma le_apply_one_of_inner_eq {G V : Type*} [Group G] [NormedAddCommGroup V]
-    [InnerProductSpace ℂ V] {β : G → ℝ} {u : G → V}
-    (h_posType : ∀ a b : G, ⟪u a, u b⟫_ℂ = β (a⁻¹ * b)) (s : G) : β s ≤ β 1 := by
-  have h_norm (a : G) : ‖u a‖ ^ 2 = β 1 := by
-    rw [norm_sq_eq_re_inner (𝕜 := ℂ), h_posType, inv_mul_cancel, RCLike.re_to_complex, ofReal_re]
-  calc β s = RCLike.re ⟪u 1, u s⟫_ℂ := by simp [h_posType]
-    _ ≤ ‖u 1‖ * ‖u s‖ := re_inner_le_norm (u 1) (u s)
-    _ ≤ β 1 := by linarith [two_mul_le_add_sq ‖u 1‖ ‖u s‖, h_norm 1, h_norm s]
-
-open scoped Classical in
-/-- The sum of `β` over the elements of a subgroup `H` with the property `p`, read in the whole
-group. -/
-lemma sum_subgroup_filter {G : Type*} [Group G] [Fintype G] (H : Subgroup G) (p : G → Prop)
-    (β : G → ℝ) : ∑ s : H with p s.val, β s.val = ∑ s : G with s ∈ H ∧ p s, β s := by
-  rw [← filter_filter, sum_filter, sum_filter p, sum_subtype (p := (· ∈ H)) _ (by simp)]
-
 /-- If row `j` of `M` vanishes before the index `b`, and `v` vanishes after `b` and is `1` at `b`,
 then the entry `j` of `M v` is `M j b`. -/
 lemma mulVec_apply_eq_of_eq_zero_of_lt {R m n : Type*} [Semiring R] [Fintype n] [LinearOrder n]

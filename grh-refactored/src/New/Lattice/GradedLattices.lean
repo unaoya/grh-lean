@@ -53,15 +53,24 @@ open Matrix Fintype Exchange
 
 variable {R X ι : Type _} [DecidableEq X] {s N : ℕ} [CommRing R]
 
+/-- The reversal Gram block on the string, with middle entry `-p` when the length is odd. -/
+def stringReversalGram {K : Type*} [CommRing K] (s : ℕ) (p : K) : Matrix (Fin s) (Fin s) K :=
+  of fun b c ↦ if b = c.rev then (if b = c then -p else 1) else 0
+
+/-- The block coupling the final unit vector to the middle of the string by `-1`. -/
+def stringMiddleCoupling {K : Type*} [CommRing K] (X : Type*) (s : ℕ) :
+    Matrix (X ⊕ Unit) (Fin s) K :=
+  of (0 ⊕ᵥ fun _ b ↦ if b = b.rev then -1 else 0)
+
 /-- A form on `X ⊕ Unit` plus a string of `s` vectors, by blocks: identity on `X`; string vectors
 paired antidiagonally to `1`, with `-p` in the middle; for odd `s` the vector of `Unit` has norm
 `q` and pairs to `-1` with the middle vector (for even `s` it is a unit vector orthogonal to the
 string). -/
 def gluedGram {K : Type*} [CommRing K] (p q : K) :
     Matrix ((X ⊕ Unit) ⊕ Fin s) ((X ⊕ Unit) ⊕ Fin s) K :=
-  let C : Matrix (X ⊕ Unit) (Fin s) K := of (0 ⊕ᵥ fun _ b ↦ if b = b.rev then -1 else 0)
+  let C : Matrix (X ⊕ Unit) (Fin s) K := stringMiddleCoupling X s
   fromBlocks (diagonal (1 ⊕ᵥ fun _ : Unit ↦ if Odd s then q else 1)) C Cᵀ
-    (of fun b c ↦ if b = c.rev then (if b = c then -p else 1) else 0)
+    (stringReversalGram s p)
 
 /-- For odd `s`, the reversal `c ↦ s - 1 - c` of `Fin s` fixes exactly the middle index. -/
 lemma eq_rev_iff_of_odd (hs : Odd s) (c : Fin s) : c = c.rev ↔ c = ⟨s / 2, by grind⟩ := by grind
@@ -72,29 +81,31 @@ lemma ne_rev_of_not_odd (hs : ¬ Odd s) (c : Fin s) : c ≠ c.rev := by grind
 /-- A ring homomorphism carries `gluedGram p q` to the form with parameters `(f p, f q)`. -/
 lemma map_gluedGram {K L : Type*} [CommRing K] [CommRing L] (f : K →+* L) (p q : K) :
     (gluedGram p q).map f = gluedGram (X := X) (s := s) (f p) (f q) := by
-  ext ((i | i) | b) ((j | j) | c) <;> simp [gluedGram, apply_ite f, diagonal_apply]
+  ext ((i | i) | b) ((j | j) | c) <;> simp [gluedGram, stringMiddleCoupling, stringReversalGram, apply_ite f, diagonal_apply]
 
 /-- The matrices `gluedGram p 0` and `gluedGram 0 p` multiply to `1`. -/
 lemma gluedGram_mul_eq_one [Fintype X] {K : Type*} [CommRing K] (p : K) :
     gluedGram (X := X) (s := s) p 0 * gluedGram 0 p = 1 := by
   -- The product is computed block by block, by cases on whether there is a middle vector; `A r`,
   -- `C` and `J r` name the blocks of `gluedGram`.
-  let J (r : K) : Matrix (Fin s) (Fin s) K :=
-    of fun b c ↦ if b = c.rev then (if b = c then -r else 1) else 0
+  let J := stringReversalGram s (K := K)
   let A (r : K) : Matrix (X ⊕ Unit) (X ⊕ Unit) K :=
     diagonal (1 ⊕ᵥ fun _ : Unit ↦ if Odd s then r else 1)
-  let C : Matrix (X ⊕ Unit) (Fin s) K := of (0 ⊕ᵥ fun _ b ↦ if b = b.rev then -1 else 0)
-  change fromBlocks (A 0) C Cᵀ (J p) * fromBlocks (A p) C Cᵀ (J 0) = 1
+  let C : Matrix (X ⊕ Unit) (Fin s) K := stringMiddleCoupling X s
   suffices (A 0 * A p + C * Cᵀ = 1 ∧ A 0 * C + C * J 0 = 0 ∧ Cᵀ * C + J p * J 0 = 1) ∧
       Cᵀ * A p + J p * Cᵀ = 0 by
-    simp only [fromBlocks_multiply, this, fromBlocks_one]
+    simp only [A, C, J] at this
+    simp only [gluedGram, fromBlocks_multiply, this, fromBlocks_one]
   by_cases hs : Odd s
   · constructor
-    · simp [A, C, J, hs, eq_rev_iff_of_odd hs, ← ext_iff, mul_apply, one_apply, diagonal]
+    · simp [A, C, J, stringMiddleCoupling, stringReversalGram, hs, eq_rev_iff_of_odd hs,
+        ← ext_iff, mul_apply, one_apply, diagonal]
       grind
-    · simp [A, C, J, hs, eq_rev_iff_of_odd hs, ← ext_iff, mul_apply, diagonal, ← Fin.rev_eq_iff]
+    · simp [A, C, J, stringMiddleCoupling, stringReversalGram, hs, eq_rev_iff_of_odd hs,
+        ← ext_iff, mul_apply, diagonal, ← Fin.rev_eq_iff]
       grind
-  · simp [A, C, J, hs, ne_rev_of_not_odd hs, ← ext_iff, mul_apply, one_apply, diagonal]
+  · simp [A, C, J, stringMiddleCoupling, stringReversalGram, hs, ne_rev_of_not_odd hs,
+      ← ext_iff, mul_apply, one_apply, diagonal]
     grind
 
 /-- A ring homomorphism carries the graded Gram matrix with parameter `r` to the one with `f r`. -/
@@ -139,30 +150,28 @@ lemma gram_gradedLatticeBasis_eq_gluedGram (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) {
     0 ⊕ᵥ fun _ : Unit ↦ if b = b.rev then (u : R) * ((star π * π)⁻¹ : Rˣ).val else 0
   let D : Matrix (Fin s) (Fin s) R := diagonal fun b : Fin s ↦
     (u : R) * if Odd s then 1 else if 2 * (b : ℕ) < s then (a⁻¹ : Rˣ).val else star (a : R)
-  let G : Matrix (Fin s) (Fin s) R :=
-    of fun b c ↦ f (if b = c.rev then (if b = c then -(N : S) else 1) else 0)
-  let C : Matrix (X ⊕ Unit) (Fin s) R := of (0 ⊕ᵥ fun _ b ↦ if b = b.rev then -1 else 0)
+  let G := (stringReversalGram s (N : S)).map f
+  let C : Matrix (X ⊕ Unit) (Fin s) R := stringMiddleCoupling X s
   -- The unit `u` drops out as `ū u = 1`. For even `s` the factors `a⁻¹` and `ā` on partners in
   -- the string cancel; for odd `s` the last vector of `X ⊕ Unit` is glued, by `π π̄ = N`.
   have hu : star (u : R) * u = 1 := Unitary.coe_star_mul_self u
   have h_X : Tᴴ * T + Zᴴ * G * Z = diagonal (1 ⊕ᵥ fun _ ↦ if Odd s then 0 else 1) := by
     by_cases hs : Odd s
-    · simp [T, Z, G, hs, eq_rev_iff_of_odd hs, apply_ite star, diagonal, ← ext_iff,
+    · simp [T, Z, G, stringReversalGram, hs, eq_rev_iff_of_odd hs, apply_ite star, diagonal, ← ext_iff,
         mul_apply]
       grind [star_mul, star_one, Units.mul_inv, map_natCast]
-    · simp [T, Z, G, hs, ne_rev_of_not_odd hs, diagonal, ← ext_iff, one_apply, mul_apply]
+    · simp [T, Z, G, stringReversalGram, hs, ne_rev_of_not_odd hs, diagonal, ← ext_iff, one_apply, mul_apply]
   have h_mixed : Zᴴ * G * D = C ∧ Dᴴ * G * Z = Cᵀ := by
     by_cases hs : Odd s
-    · simp [Z, D, G, C, hs, eq_rev_iff_of_odd hs, apply_ite star, diagonal, ← ext_iff, mul_apply]
+    · simp [Z, D, G, C, stringReversalGram, stringMiddleCoupling, hs, eq_rev_iff_of_odd hs, apply_ite star, diagonal, ← ext_iff, mul_apply]
       grind [star_mul, star_one, Units.mul_inv, map_natCast]
-    · simp [Z, C, ne_rev_of_not_odd hs, ← ext_iff, mul_apply]
-  have h_string : Dᴴ * G * D =
-      of fun b c ↦ if b = c.rev then (if b = c then -(N : R) else 1) else 0 := by
-    simp [D, G, apply_ite star, diagonal, ← ext_iff, mul_apply]
+    · simp [Z, C, stringMiddleCoupling, ne_rev_of_not_odd hs, ← ext_iff, mul_apply]
+  have h_string : Dᴴ * G * D = stringReversalGram s (N : R) := by
+    simp [D, G, stringReversalGram, apply_ite star, diagonal, ← ext_iff, mul_apply]
     grind [star_mul, star_one, Units.mul_inv, map_natCast]
   have h_basis : gradedLatticeBasis e a π u = reindex e e (fromBlocks T 0 Z D) := rfl
   have h_form : (gradedGram e (N : S)).map f = reindex e e (fromBlocks 1 0 0 G) := by
-    simp [gradedGram, G, ← ext_iff, reindex_equiv e, apply_ite f, one_apply]
+    simp [gradedGram, G, stringReversalGram, ← ext_iff, reindex_equiv e, apply_ite f, one_apply]
   have h_blocks : (fromBlocks T 0 Z D)ᴴ * fromBlocks 1 0 0 G * fromBlocks T 0 Z D =
       fromBlocks (Tᴴ * T + Zᴴ * G * Z) (Zᴴ * G * D) (Dᴴ * G * Z) (Dᴴ * G * D) := by
     simp [fromBlocks_conjTranspose, fromBlocks_multiply]
@@ -326,13 +335,11 @@ lemma gradedGramFrame_spec (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) (orderX : X ≃ F
   let σ : (X ⊕ Unit) ⊕ Fin s → ℤˣ := 1 ⊕ᵥ stringSign s
   let f := gradedGramSignMatching e orderX hε
   have hf : σ ∘ f = ε := gradedGramSignMatching_spec e orderX hε
-  change (gradedBlocks e f.symm 1 (stringFrame s N))ᴴ * (gradedGram e (N : R)).map φ *
-      gradedBlocks e f.symm 1 (stringFrame s N) = signMatrix ε ∧
-    (N = 1 → (gradedBlocks e f.symm 1 (stringFrame s N))ᴴ *
-      gradedBlocks e f.symm 1 (stringFrame s N) = 1)
+  dsimp only [gradedGramFrame]
   constructor
-  · rw [← hf, map_gradedGram, map_natCast, gradedGram]
-    simp [σ, fromBlocks_conjTranspose, fromBlocks_multiply, gram_stringFrame_eq_signMatrix hN, ← ext_iff, reindex_equiv f.symm, diagonal_apply, one_apply]
+  · rw [← congrArg signMatrix hf, map_gradedGram, map_natCast, gradedGram]
+    simp [f, σ, fromBlocks_conjTranspose, fromBlocks_multiply, gram_stringFrame_eq_signMatrix hN,
+      ← ext_iff, reindex_equiv f.symm, diagonal_apply, one_apply]
   · intro hN1
     simp [hN1, fromBlocks_conjTranspose, fromBlocks_multiply,
       conjTranspose_stringFrame_one_mul_self]

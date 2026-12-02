@@ -23,7 +23,7 @@
 </div>
 <div class="env thm" data-num="3.5" id="thm:B-one"><p class="env-head"><span class="env-name">定理 3.5</span><span class="env-title">（一つの平行移動）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean#L105"><code>isSpread_of_second_moment</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean#L105"><span class="src">New/Spanning/Abstract/FewTranslates.lean:105</span></a></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean#L83"><code>isSpread_of_second_moment</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean#L83"><span class="src">New/Spanning/Abstract/FewTranslates.lean:83</span></a></p>
 <p>有限群 <span class="math inline">\(\Gamma\)</span> が、内積のある有限次元の空間 <span class="math inline">\(T\)</span> に、<span class="math inline">\(\rho\)</span> でユニタリに働くとする。<span class="math inline">\(\mathrm{pr}_0\)</span> を、すべての <span class="math inline">\(\rho(s)\)</span> と可換な直交射影、<span class="math inline">\(T_0\)</span> をその像、<span class="math inline">\(B : S \to T\)</span> を線形写像、<span class="math inline">\(\varepsilon \ge 0\)</span> とする。</p>
 <ol class="ol-romanparen">
 <li><p><span class="math inline">\(\mathrm{pr}_0\circ B\)</span> は、誤差 <span class="math inline">\(\varepsilon\)</span> でほぼ等長、</p></li>
@@ -33,12 +33,12 @@
 </div>
 <div class="env thm" data-num="3.6" id="thm:B-few"><p class="env-head"><span class="env-name">定理 3.6</span><span class="env-title">（少ない個数で、ほぼ張る）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean#L270"><code>IsSpread.exists_few_le_finrank_iSup_range</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean#L270"><span class="src">New/Spanning/Abstract/FewTranslates.lean:270</span></a></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean#L248"><code>IsSpread.exists_few_le_finrank_iSup_range</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean#L248"><span class="src">New/Spanning/Abstract/FewTranslates.lean:248</span></a></p>
 <p><span class="math inline">\(V \ne 0\)</span>、<span class="math inline">\(W \ne 0\)</span>、<span class="math inline">\(0 &lt; \varepsilon &lt; \tfrac1{16}\)</span> とし、族 <span class="math inline">\((B_s)_{s \in \Theta}\)</span> が、誤差 <span class="math inline">\(\tfrac32\varepsilon\)</span> で広がっているとする。このとき、有限集合 <span class="math inline">\(t \subset \Theta\)</span> があって <span class="math display">\[\#t\cdot\dim V \;\le\; \frac52\Bigl(1 + \log\frac{1}{16\varepsilon}\Bigr)\dim W,\qquad (1 - 16\varepsilon)\dim W \;\le\; \dim\sum_{s \in t}\mathrm{im}\,B_s .\]</span></p>
 </div>
 <div class="env thm" data-num="3.7" id="lem:B-restrict"><p class="env-head"><span class="env-name">補題 3.7</span><span class="env-title">（源を制限する損）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean#L330"><code>finrank_biSup_range_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean#L330"><span class="src">New/Spanning/Abstract/FewTranslates.lean:330</span></a></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean#L308"><code>finrank_biSup_range_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean#L308"><span class="src">New/Spanning/Abstract/FewTranslates.lean:308</span></a></p>
 <p><span class="math inline">\(U \subset V\)</span> を部分空間、<span class="math inline">\(t \subset \Theta\)</span> を有限集合とすると <span class="math display">\[\dim\sum_{s \in t}\mathrm{im}\,B_s \;\le\; \dim\sum_{s \in t}B_s(U) \;+\; \#t\cdot(\dim V - \dim U) .\]</span></p>
 </div>
 <div class="env ex" data-num="3.8" id="int:B-general"><p class="env-head"><span class="env-name">解釈 3.8</span><span class="env-title">（三つの主張の意味）</span></p>

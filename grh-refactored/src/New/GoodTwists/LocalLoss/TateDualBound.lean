@@ -40,11 +40,11 @@ Notions from other files:
   linear relations among the families `(u x g - 1)_x`.
 
 The estimate bounds the non-crystalline defect above `ℓ` of the cocycles used in
-`New.GoodTwists.FirstOrder.RibetElement`.
+`New.GoodTwists.Denominators.RibetElement`.
 
 ## Relation to the literature
 
-See `New.GoodTwists.FirstOrder.RibetElement` for related work.
+See `New.GoodTwists.Denominators.RibetElement` for related work.
 -/
 
 @[expose] public section

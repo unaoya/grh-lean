@@ -41,7 +41,7 @@ public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.Adelic.Unitary.NegativeSignCounts
 public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import Lib.Weil.DualPair.WeilAction
-public import New.AutomorphicForm.Forms
+public import New.AutomorphicForm.Forms -- shake: keep
 public import New.AutomorphicForm.Levels.TwistLevels
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceIdeal
 
@@ -252,6 +252,7 @@ lemma isHCParam_paramY : IsHCParam D.columnsY (D.lastEntry D.m) (D.paramY D.m) :
       ring
     rw [h_entry, D.sortedParamY_block l τ b.isLt]
 
+/-- The row index with `D.t` extra positions has `D.r + D.t` elements. -/
 lemma card_rowIndex_sum_fin : Fintype.card (D.RowIndex ⊕ Fin D.t) = D.r + D.t := by
   rw [Fintype.card_sum, card_rowIndex, Fintype.card_fin]
 

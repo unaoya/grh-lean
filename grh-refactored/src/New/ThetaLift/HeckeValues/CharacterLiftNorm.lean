@@ -299,7 +299,6 @@ lemma LValueData.fockPairing_fockPoly_highestVector [WeilData E] :
     fockPairing_rename_rename] at h_gram
 /-- The group `GL Unit (ResField w)` of invertible 1×1 matrices over the residue field `ResField w`
 at `w` has as many elements as the unit group `(ResField w)ˣ` of this field. -/
-
 lemma natCard_GL_unit_resField (w : FinPlace E) :
     Nat.card (GL Unit (ResField w)) = Nat.card (ResField w)ˣ :=
   Nat.card_congr (Units.mapEquiv uniqueRingEquiv.toMulEquiv).toEquiv
@@ -557,9 +556,10 @@ infinite place `τ`, whose tame part is trivial off these places; `X.pairLift` i
 to the definite `U(n)` of the constant `1` on `U(1)` for these data, times the index of
 `X.chosenLevel`.
 
-Let the rank be `2 * k` with `1 < k`. Let `C` be the product of the volumes of `[U(n)]` and
-`[U(1)]`, divided by `ζ_F(2 k)`, the Euler product at `k` of the signs `placeSign` (`F` is the
-maximal real subfield of `E`). Then `C ≠ 0`, and the squared norm is a product of six factors: `C`,
+Let the rank be `2 * k` with `1 < k`. The constant `C` is the product of the volumes of `[U(n)]`
+and `[U(1)]` divided by `eulerProd placeSign k`. For the maximal real subfield `F` of `E`, this
+denominator equals `ζ_F(2 k)` when `E/F` is unramified at all finite places. Then `C ≠ 0` and the
+squared norm is the product of `C`,
 the product of the numbers `q - 1` of the places `X.chosenPlace`, the hook number of the weight
 `X.descentPair.columnCount`, its dimension, the value `L(k)` and `N(Q) ^ (card n - 1)`. Here
 `L = X.u1Char⁻¹.L X.places` is the `L`-function of the character `x ↦ μ(x / x̄)⁻¹` of `E`, without
@@ -575,9 +575,9 @@ lemma LValueData.inner_pairLift_self_eq_L [WeilData E]
         hookNumber X.descentPair.columnCount (rankAt fun _ : NumberField.InfinitePlace E ↦ n) *
         card (WeylIndex n X.descentPair.columnCount) * X.u1Char⁻¹.L X.places k *
         (∏ i : X.TwistIndex, (X.twistPlace i).q : ℕ) ^ (card n - 1) := by
-  -- The inner product formula gives the squared norm of `Θ_W 1` by the sum of the coefficients of
-  -- the vacuum. This sum is the Euler product `L(k) / ζ_F(2 k)` without the places of `X`. The
-  -- omitted factors of `ζ_F(2 k)` combine with the index and the mean square at the level.
+  -- The vacuum sum gives the quotient of the partial `L`-value by the partial Euler product of
+  -- `placeSign`. When `E/F` is unramified at finite places, this is the corresponding partial
+  -- product for `ζ_F(2 k)`. The omitted factors combine with the level index and the mean square.
   obtain rfl : k = card n / 2 := by lia
   have h_index : (∏ i, ((X.chosenPlace i).q - 1) : ℕ) = (stdLevelIndex X.chosenLevel : ℂ) := by
     simp [X.stdLevelIndex_chosenLevel]

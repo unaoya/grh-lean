@@ -15,8 +15,9 @@ public import New.ThetaFunction.Vacuum.TightFrames
 * `New.Parameters.norm_periodFactor_mul_daggerForms_le_one`: the scaled linear form of a vector `y`
   is integral at `p` if `α⁻¹ y` is integral above `p`.
 
-The period scale is `jetScale` times an integer `π_M` of `K` of norm `M`. The statements with this
-factor include `New.Data.norm_taylorScale_eq_one_of_not_dvd`.
+The complex jet scale with the level factor is `jetScale * π_M`, where `π_M` is the conjugate of
+`D.piMBar` and has norm `M`. The scale in `New.Data.norm_taylorScale_eq_one_of_not_dvd` is
+`D.taylorScale = ιₚ (periodFactor * π_M)`.
 
 The statements use these notions:
 * `jetSeries a f`: the Taylor series of the theta function of `f`, with variables scaled by `a`;

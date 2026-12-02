@@ -40,7 +40,6 @@ def ColengthDvd : Prop :=
   ∀ (n : ℕ) (Φ : Fin n → V), (∀ k : Fin n, Φ k ∈ M) → ∃ m : Matrix (Fin n) (Fin n) O,
     det m ∣ z ∧ ∀ i : Fin n, ∑ k : Fin n, m i k • Φ k ∈ N
 
-@[simp]
 lemma ColengthDvd.of_le (hMN : M ≤ N) : ColengthDvd M N z := fun _ _ hΦ ↦
   ⟨1, by simp, fun i ↦ by simpa [Matrix.one_apply] using hMN (hΦ i)⟩
 
@@ -131,7 +130,9 @@ lemma IsOntoUpToColength.prod {s : ℕ} {T : ι → End O V} {t : ι → ℝ} (L
     (hT : ∀ l ∈ L, IsOntoUpToColength z M s (T l) (t l)) :
     IsOntoUpToColength z M s (L.map T).prod (L.map t).sum := by
   induction L with
-  | nil => simp [IsOntoUpToColength, End.one_eq_id]
+  | nil =>
+    simpa [IsOntoUpToColength, End.one_eq_id] using
+      (ColengthDvd.of_le (z := 1) (le_refl M))
   | cons a L ih =>
     -- The product `T a ∘ ∏ L` keeps `M`, and the bounds multiply by `ColengthDvd.comp`.
     obtain ⟨ha_map, i, hi, ha⟩ := hT a List.mem_cons_self
@@ -259,10 +260,8 @@ lemma ColengthDvd.relLength_le [IsDomain O] [IsDiscreteValuationRing O]
   have h_rel : L ≤ f.ker := by
     apply span_le.2
     rintro _ ⟨i, rfl⟩
-    change m.row i ∈ f.ker
-    rw [LinearMap.mem_ker, LinearMap.comp_apply, Fintype.linearCombination_apply,
-      mkQ_apply, Quotient.mk_eq_zero]
-    exact hm_mem i
+    simpa only [SetLike.mem_coe, LinearMap.mem_ker, f, LinearMap.comp_apply,
+      Fintype.linearCombination_apply, mkQ_apply, Quotient.mk_eq_zero, Matrix.row_apply] using hm_mem i
   let g := L.liftQ f h_rel
   have h_image : g.range = (span O (Set.range Φ)).map N.mkQ := by
     rw [Submodule.range_liftQ, LinearMap.range_comp, Fintype.range_linearCombination]
@@ -280,9 +279,9 @@ noncomputable def colengthExponent (c : ℝ) : ℕ := ⌊c⌋₊
 /-- Let `M` be a finitely generated submodule of `V` over a discrete valuation ring `O`, and let
 `IsOntoUpToColength p M n y c` hold: the endomorphism `y` keeps `M` and, for some natural number
 `l ≤ c`, every finite family in `M` is carried into `y (M) + p ^ n • M` by a square matrix whose
-determinant divides `p ^ l`. Then, for some natural number `l ≤ c`, the length
-`relLength M (y (M) + p ^ n • M)` of `M / (y (M) + p ^ n • M)` is at most `l` times the length of
-`O / p`. -/
+determinant divides `p ^ l`. The natural exponent `⌊c⌋₊` is at most `c`, and the length
+`relLength M (y (M) + p ^ n • M)` of `M / (y (M) + p ^ n • M)` is at most `⌊c⌋₊` times the
+length of `O / p`. -/
 lemma IsOntoUpToColength.colengthExponent_spec [IsDomain O] [IsDiscreteValuationRing O] {p : O}
     {n : ℕ} {y : End O V} {c : ℝ} (h_onto : IsOntoUpToColength p M n y c) (hM : M.FG) :
     (colengthExponent c : ℝ) ≤ c ∧ relLength M (M.map y ⊔ p ^ n • M) ≤ colengthExponent c * length O (O ⧸ Ideal.span {p}) := by

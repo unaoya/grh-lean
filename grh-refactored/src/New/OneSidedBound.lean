@@ -100,7 +100,8 @@ lemma eventually_abs_primeRemainder_exp_le (P : Parameters) {ε : ℝ} (hε : 0 
     ∀ᶠ x : ℕ in atTop, ∀ l : ℝ, (x : ℝ) ^ (ε / 12) ≤ l →
       |primeRemainder P.d P.q₀ (exp l)| ≤ (x : ℝ) ^ (-2 : ℝ) ∧
       |primeRemainder P.d 1 (exp l)| ≤ (x : ℝ) ^ (-2 : ℝ) := by
-  obtain ⟨B, hB⟩ : ∃ B : ℕ, 24 / ε ≤ B := exists_nat_ge (24 / ε)
+  let B := ⌈24 / ε⌉₊
+  have hB : 24 / ε ≤ B := Nat.le_ceil _
   have hd : P.d ≠ 2 := by linarith [P.sixty_four_lt_d]
   have h_cop : P.q₀.Coprime P.d := (P.coprime_q₁_d 0).coprime_mul_right
   obtain ⟨Y, hY⟩ : ∃ Y : ℝ, ∀ y ≥ Y,
@@ -200,7 +201,7 @@ lemma dvd_two_mul_succ_and_not_dvd_succ {q₀ d : ℕ} (hq₀_pos : 0 < q₀) (h
 
 /-- **One-sided bound.** Let `q₀ > 0` be a multiple of `18480`, let `d ≡ q₀ / 2 - 1` modulo `q₀` be
 a prime, and let `ε > 0`. Then `R = primeRemainder d q₀` satisfies `R(y) ≤ y ^ (-1/2 + ε)` for all
-large real `y`. -/
+large real `y`. The multiple of `18480` supplies the modulus condition `Parameters.dvd_q₀`. -/
 theorem eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 18480 ∣ q₀) {d : ℕ}
     [hd_prime : Fact d.Prime] (hd : d ≡ q₀ / 2 - 1 [MOD q₀]) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ y : ℝ in atTop, primeRemainder d q₀ y ≤ y ^ (-1 / 2 + ε) := by
@@ -249,7 +250,10 @@ theorem grh : DirichletLNonvanishingRightOfHalf := by
   · exact χ.LFunction_ne_zero_of_one_le_re h_pole le_rfl
   obtain ⟨β, hβ, hβρ⟩ : ∃ β : ℝ, 1 / 2 < β ∧ β < ρ.re := exists_between hρ
   have hq_pos : 0 < q := NeZero.pos q
-  obtain ⟨d₀, hd₀⟩ : ∃ d₀ : ℕ, d₀ + 1 = 9240 * q := ⟨9240 * q - 1, by omega⟩
+  let d₀ := 9240 * q - 1
+  have hd₀ : d₀ + 1 = 9240 * q := by
+    dsimp only [d₀]
+    omega
   -- `d₀` is odd and `q₀ = 2 (d₀ + 1)`.
   have hd₀_cop : d₀.Coprime (18480 * q) := by
     have h_two : d₀.Coprime 2 := (Nat.odd_iff.2 (by omega)).coprime_two_right

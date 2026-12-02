@@ -1,7 +1,6 @@
 module
 
 public import New.Lattice.ParahoricCosets
-public import Lib.LocalGL.Green.HallAlgebra
 public import New.ElementaryDivisors.AdjointWeights
 public import New.ElementaryDivisors.RootLemma
 public import New.Lattice.ValuationMatrices

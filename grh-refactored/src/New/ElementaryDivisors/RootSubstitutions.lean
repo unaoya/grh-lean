@@ -98,8 +98,6 @@ lemma cast_card_pos [NeZero N] : (0 : ℝ) < D.card := by simpa [card] using one
 @[simp] lemma varY_inj {t : ZMod N} : D.varY s = D.varY t ↔ s = t :=
   ⟨congrArg Prod.snd, congrArg D.varY⟩
 
-@[simp] lemma swapVar_snd : (D.swapVar z).2 = z.2 := rfl
-
 @[simp] lemma swapVar_varX : D.swapVar (D.varX s) = D.varY s := by
   grind [swapVar, varX, varY, rootVar]
 

@@ -80,7 +80,7 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではない。この文書は、その Lean のコードを読んで整理した記録である。
-\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-7}）のもの。
+\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-8}）のもの。
 \item \textbf{確かさ。}主不等式の証明（\src{New/MainInequality.lean}、約 190 行）は、本文を全部読んだ。入力の定理の中身と、入力の側ですでに丸めてある不等式の証明は、読んでいない。
 \end{itemize}
 
@@ -112,7 +112,7 @@ $\mathcal{P}_{\mathrm{ns}}$、$p_N$ & 利得のある素数：$x_1$ より小さ
 \noindent\textbf{Lean のファイル}：\src{New/MainInequality.lean}、\src{New/NumberTheory/Size/PrimeSumRemainder.lean}、\src{New/Setting/AdmissibleData.lean}。
 
 \begin{theorem}[主不等式]\label{thm:MI}
-\leanhead{\lean{star_inequality}、\lean{Data.totalRemainder}、\lean{Data.mainAmount}、\lean{Data.errorUnit}}{New/MainInequality.lean:98、New/NumberTheory/Size/PrimeSumRemainder.lean:83、New/NumberTheory/Size/PrimeSumRemainder.lean:71、New/Setting/AdmissibleData.lean:262}
+\leanhead{\lean{star_inequality}、\lean{Data.totalRemainder}、\lean{Data.mainAmount}、\lean{Data.errorUnit}}{New/MainInequality.lean:98、New/NumberTheory/Size/PrimeSumRemainder.lean:82、New/NumberTheory/Size/PrimeSumRemainder.lean:70、New/Setting/AdmissibleData.lean:262}
 すべてのデータ $D$ について
 \[
   m\cdot\mathrm{rem} \;\le\; f\,a\,(\log b)^5 .
@@ -168,7 +168,7 @@ $\lambda_q(n) = \Lambda(n)\bigl(1 - \chi_K(n)\bigr)$（$n \equiv 1 \bmod q$）�
 \end{definition}
 
 \begin{lemma}[$\mathrm{rem}$ は、剰余で書ける]\label{lem:MI-remeq}
-\leanhead{\lean{Data.totalRemainder_eq}}{New/NumberTheory/Size/PrimeSumRemainder.lean:187}
+\leanhead{\lean{Data.totalRemainder_eq}}{New/NumberTheory/Size/PrimeSumRemainder.lean:186}
 $\Phi_a$、$\Phi_b$ を、$a$ の素点、$b$ の素点の集合とすると
 \[
   \mathrm{rem} \;=\; a\cdot\Bigl(\#\Phi_b\cdot\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) \;+\; \#\Phi_a\cdot R_1(x_1)\Bigr) .
@@ -253,7 +253,7 @@ $b$ & データの大きさの一つ（定理 A の文書） \\
 \end{center}
 
 \begin{definition}[平行移動して、目標に射影したポアンカレ写像]\label{def:B-maps}
-\leanhead{\lean{Data.goodPoincare}、\lean{Data.chosenGL}、\lean{Data.TargetForm}、\lean{Data.targetDim}、\lean{Data.RamifiedSourceForm}}{New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean:28、New/YoungDiagram/LiftIndicesAndLabels.lean:305、New/AutomorphicForm/Forms.lean:62、New/AutomorphicForm/Forms.lean:65、New/AutomorphicForm/RamifiedSourceForms/RamificationProjection.lean:358}
+\leanhead{\lean{Data.goodPoincare}、\lean{Data.chosenGL}、\lean{Data.TargetForm}、\lean{Data.targetDim}、\lean{Data.RamifiedSourceForm}}{New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean:28、New/YoungDiagram/LiftIndicesAndLabels.lean:305、New/AutomorphicForm/Forms.lean:57、New/AutomorphicForm/Forms.lean:60、New/AutomorphicForm/RamifiedSourceForms/RamificationProjection.lean:358}
 $s \in \bar{\mathsf G}$ について
 \[
   \mathcal{P}_s \;=\; \#\bar{\mathsf G}\cdot\rho(e_0)\circ\rho(s)\circ\mathcal{P}\ :\ \mathcal{A}_X \longrightarrow \mathcal{T} .
@@ -310,7 +310,7 @@ $V$、$W$ を有限次元の複素ベクトル空間、$(B_s)_{s \in \Theta}$ �
 \end{definition}
 
 \begin{theorem}[一つの平行移動]\label{thm:B-one}
-\leanhead{\lean{isSpread_of_second_moment}}{New/Spanning/Abstract/FewTranslates.lean:105}
+\leanhead{\lean{isSpread_of_second_moment}}{New/Spanning/Abstract/FewTranslates.lean:83}
 有限群 $\Gamma$ が、内積のある有限次元の空間 $T$ に、$\rho$ でユニタリに働くとする。$\mathrm{pr}_0$ を、すべての $\rho(s)$ と可換な直交射影、$T_0$ をその像、$B : S \to T$ を線形写像、$\varepsilon \ge 0$ とする。
 \begin{enumerate}[label=(\roman*),nosep]
 \item $\mathrm{pr}_0\circ B$ は、誤差 $\varepsilon$ でほぼ等長、
@@ -320,7 +320,7 @@ $V$、$W$ を有限次元の複素ベクトル空間、$(B_s)_{s \in \Theta}$ �
 \end{theorem}
 
 \begin{theorem}[少ない個数で、ほぼ張る]\label{thm:B-few}
-\leanhead{\lean{IsSpread.exists_few_le_finrank_iSup_range}}{New/Spanning/Abstract/FewTranslates.lean:270}
+\leanhead{\lean{IsSpread.exists_few_le_finrank_iSup_range}}{New/Spanning/Abstract/FewTranslates.lean:248}
 $V \ne 0$、$W \ne 0$、$0 < \varepsilon < \tfrac1{16}$ とし、族 $(B_s)_{s \in \Theta}$ が、誤差 $\tfrac32\varepsilon$ で広がっているとする。このとき、有限集合 $t \subset \Theta$ があって
 \[
   \#t\cdot\dim V \;\le\; \frac52\Bigl(1 + \log\frac{1}{16\varepsilon}\Bigr)\dim W,\qquad (1 - 16\varepsilon)\dim W \;\le\; \dim\sum_{s \in t}\mathrm{im}\,B_s .
@@ -328,7 +328,7 @@ $V \ne 0$、$W \ne 0$、$0 < \varepsilon < \tfrac1{16}$ とし、族 $(B_s)_{s \
 \end{theorem}
 
 \begin{lemma}[源を制限する損]\label{lem:B-restrict}
-\leanhead{\lean{finrank_biSup_range_le}}{New/Spanning/Abstract/FewTranslates.lean:330}
+\leanhead{\lean{finrank_biSup_range_le}}{New/Spanning/Abstract/FewTranslates.lean:308}
 $U \subset V$ を部分空間、$t \subset \Theta$ を有限集合とすると
 \[
   \dim\sum_{s \in t}\mathrm{im}\,B_s \;\le\; \dim\sum_{s \in t}B_s(U) \;+\; \#t\cdot(\dim V - \dim U) .
@@ -515,7 +515,7 @@ $n \ge d/2$ なので、$m\,\mathrm{rem} \le 8L + 4I \le fa(\log b)^5$。
 \noindent\textbf{Lean のファイル}：\src{New/Setting/Magnitudes.lean}。
 
 \begin{definition}[データの大きさの条件と、量の評価]\label{def:MI-sizes}
-\leanhead{\lean{Data.scale_inequalities}、\lean{Data.HasLogBound}、\lean{Data.hasLogBound_f}}{New/Setting/Magnitudes.lean:82、New/Setting/Magnitudes.lean:52、New/Setting/Magnitudes.lean:557}
+\leanhead{\lean{Data.scale_inequalities}、\lean{Data.HasLogBound}、\lean{Data.hasLogBound_f}}{New/Setting/Magnitudes.lean:80、New/Setting/Magnitudes.lean:52、New/Setting/Magnitudes.lean:555}
 $X = \log x$、$Y = \log x_1$、$B = \log b$、$\lambda = \log\log b$ と書く。$C$ を、パラメータ $(q_0, d)$ だけで決まる定数（\lean{constantBound}）とする。データの条件は
 \[
   10^{12}\,C \le \lambda,\qquad 100\,\lambda \le X,\qquad 10^6X \le Y,\qquad 10^6\,Y \le B,\qquad 6\log Y \le \lambda .

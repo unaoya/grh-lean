@@ -374,15 +374,14 @@ open Real Polynomial NeZero Finset NumberField
 variable {P : Parameters} {s : ℕ}
 
 /-- Norm of the derivative of the fixed cyclotomic polynomial at the root obtained from
-the embedding of the tower root. Extracted from the formula for the different. -/
+the embedding of the tower root. -/
 noncomputable def differentCyclotomicFactor (v : P.Φ s) : ℝ :=
   ‖(cyclotomic P.q₀ ℂ).derivative.eval (v.embedding (P.ζ s) ^ towerDeg s)‖
 
-/-- At every infinite place `v` of `E = P.E s`, the generator `δ = P.deltaE s` of the different has
-`|δ|_v = A * towerDeg s * √d` for some `A > 0` with `|log A| ≤ P.constantBound`. Here `d = P.d` is
-the prime with `K = ℚ(√-d)`, `towerDeg s = q₁ / q₀` is the quotient of the orders of the roots of
-unity `ζ` and `ζ ^ towerDeg s`, `q₀ = P.q₀` the fixed modulus, and `P.constantBound` is a sum of
-constants that depend only on `q₀` and `d`. -/
+/-- For the norm `A = differentCyclotomicFactor v` of the derivative of the fixed cyclotomic
+polynomial, `A > 0`, `|log A| ≤ P.constantBound` and `|P.deltaE s|_v = A * towerDeg s * √d`.
+Here `K = ℚ(√-d)`, `d = P.d`, and `towerDeg s = q₁ / q₀` is the quotient of the orders of `ζ`
+and `ζ ^ towerDeg s`. The bound `P.constantBound` depends only on `q₀ = P.q₀` and `d`. -/
 lemma differentCyclotomicFactor_spec (v : P.Φ s) :
     let A := differentCyclotomicFactor v
     0 < A ∧ |log A| ≤ P.constantBound ∧ v (P.deltaE s).val = A * towerDeg s * √P.d := by

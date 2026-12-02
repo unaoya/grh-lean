@@ -1,7 +1,7 @@
 module
 
 public import New.PoincareMap.SecondMoment.BadTypes
-public import New.PoincareMap.SecondMoment.Moments
+public import New.PoincareMap.NearIsometry
 public import New.PoincareMap.PoincareSeries.SeriesPeriod
 
 /-!

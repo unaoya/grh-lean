@@ -73,6 +73,32 @@ def IsIntegralAbove (p : ℕ) (y : E) : Prop :=
 
 variable {p : ℕ} [Fact p.Prime]
 
+/-- Removing the entire `p`-part of a nonzero common denominator `M` preserves its ability to
+clear a family of finite adeles integral at the places above `p`. -/
+lemma div_pow_padicValNat_coprime_and_mul_mem_Ô
+    {E I : Type*} [Field E] [NumberField E] {p : ℕ} [Fact p.Prime]
+    {M : ℕ} (hM : M ≠ 0) {x : I → 𝔸f E}
+    (h_clear : ∀ i, (M : 𝔸f E) * x i ∈ Ô E)
+    (hx : ∀ i (w : FinPlace E), ↑p ∈ w.asIdeal → Valued.v (x i w) ≤ 1) :
+    let N := M / p ^ padicValNat p M
+    p.Coprime N ∧ ∀ i, (N : 𝔸f E) * x i ∈ Ô E := by
+  let k := padicValNat p M
+  let N := M / p ^ k
+  have h_factor : p ^ k * N = M := Nat.mul_div_cancel' pow_padicValNat_dvd
+  have hp : p.Prime := Fact.out
+  have h_coprime : p.Coprime N := by
+    simpa only [N, k, M.factorization_def hp] using Nat.coprime_ordCompl hp hM
+  refine ⟨h_coprime, fun i ↦ mem_Ô.2 fun w ↦ ?_⟩
+  by_cases hw : ↑p ∈ w.asIdeal
+  · have h_nat := mem_Ô.1 (natCast_mem (Ô E) N) w
+    have h_product : Valued.v ((N : 𝔸f E) w * x i w) ≤ 1 :=
+      (map_mul Valued.v _ _).trans_le (mul_le_one' h_nat (hx i w hw))
+    exact h_product
+  · have h_unit : Valued.v (p : LocField w) = 1 := by simpa using v_algebraMap_eq_one hw
+    have h_local : Valued.v (((M : 𝔸f E) * x i) w) ≤ 1 := mem_Ô.1 (h_clear i) w
+    rw [← h_factor, Nat.cast_mul, Nat.cast_pow] at h_local
+    simpa [h_unit] using h_local
+
 /-- Remove the entire `p`-part of a common denominator of a finite family of finite adeles. -/
 noncomputable def finiteAdeleCoprimeDenominator {I : Type*} [Finite I] (p : ℕ)
     (x : I → 𝔸f E) : ℕ :=
@@ -84,27 +110,8 @@ lemma finiteAdeleCoprimeDenominator_spec {I : Type*} [Finite I] {x : I → 𝔸f
     (hx : ∀ i (w : FinPlace E), ↑p ∈ w.asIdeal → Valued.v (x i w) ≤ 1) :
     let N := finiteAdeleCoprimeDenominator p x
     p.Coprime N ∧ ∀ i, (N : 𝔸f E) * x i ∈ Ô E := by
-  let D := minimumCommonDenominator x
-  let k := padicValNat p D
-  let N := finiteAdeleCoprimeDenominator p x
-  have hD := minimumCommonDenominator_spec x
-  have h_factor : p ^ k * N = D := Nat.mul_div_cancel' pow_padicValNat_dvd
-  have hN : p.Coprime N := (Fact.out : p.Prime).coprime_iff_not_dvd.2 fun hpN ↦
-    pow_succ_padicValNat_not_dvd (p := p) hD.1 <| by
-      change p ^ (k + 1) ∣ D
-      rw [← h_factor, pow_succ]
-      exact Nat.mul_dvd_mul_left _ hpN
-  refine ⟨hN, fun i ↦ mem_Ô.2 fun w ↦ ?_⟩
-  by_cases hw : ↑p ∈ w.asIdeal
-  · have h_nat := mem_Ô.1 (natCast_mem (Ô E) N) w
-    change Valued.v ((N : 𝔸f E) w * x i w) ≤ 1
-    rw [map_mul]
-    exact mul_le_one' h_nat (hx i w hw)
-  · have h_unit : Valued.v (p : LocField w) = 1 := by simpa using v_algebraMap_eq_one hw
-    have h_clear := mem_Ô.1 (hD.2 i) w
-    change Valued.v (((D : 𝔸f E) * x i) w) ≤ 1 at h_clear
-    rw [← h_factor, Nat.cast_mul, Nat.cast_pow] at h_clear
-    simpa [h_unit] using h_clear
+  have hM := minimumCommonDenominator_spec x
+  exact div_pow_padicValNat_coprime_and_mul_mem_Ô hM.1 hM.2 hx
 
 /-- The prime-to-`p` denominator of a number field element. -/
 noncomputable def IsIntegralAbove.coprimeDenominator (p : ℕ) (y : E) : ℕ :=

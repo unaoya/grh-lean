@@ -146,6 +146,7 @@ def lastIndexEquiv : D.Y D.m ≃ D.InitIndex D.m :=
     grind [ϱ, n]
 
 variable (D) in
+/-- The basis of the final space `D.spaceY D.m` has `D.n D.m - 1` elements. -/
 lemma card_Y_m : card (D.Y D.m) = D.n D.m - 1 :=
   (card_congr D.lastIndexEquiv).trans (Fintype.card_fin _)
 

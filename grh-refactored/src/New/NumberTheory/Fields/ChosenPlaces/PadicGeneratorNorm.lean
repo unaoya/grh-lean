@@ -1,12 +1,6 @@
 module
 
 public import New.Setting.AdmissibleData
-public import New.NumberTheory.Fields.DataExistence.LevelRange
-public import New.NumberTheory.PrimeSums
-public import New.Setting.CMConstants.VacuumCMConstants
-public import Lib.CM.FiniteLattices
-public import Lib.Weil.ThetaFunctionals.CanonicalTheta
-public import New.NumberTheory.Zeros.PrimeError
 public import Lib.General.NumberTheory.IntegralElementsNorm
 public import Lib.General.Algebra.AdicCompletion
 

@@ -35,7 +35,9 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.UpperBound.Seesaw.SeesawIdentity` for related work.
+See `New.UpperBound.Seesaw.SeesawIdentity` for the unfolding and the references. Here the
+pairwise reconstruction gives a separate integrality estimate away from the conductor.
+The only finite denominator in the coefficient estimate is a power of the residue matrix bound.
 -/
 
 /-! ## Scaling factors and the evaluation of a pair of edges -/
@@ -95,7 +97,8 @@ lemma isScalingAtM_lastScaling :
   refine D.isScalingAtM_of_eq_one_or_eq ?_ fun a ↦ by simp [lastScaling]
   rintro (a | b | c) <;> simp [lastScaling]
 
-/-- Scalar from the middle or terminal splitting of the pair of consecutive lifts. -/
+/-- Evaluate the scale of the splitting at the adapted point, with scaling `1` for
+`i < ϱ` and `lastScaling` for `i = ϱ`. The value is zero for `i > ϱ`. -/
 noncomputable def evaluatedDatumScale (i : ℕ) : ℂ :=
   if hi : i < D.ϱ then
     (D.middlePairData i hi).evaluationScale (D.middlePairPoint i hi)
@@ -109,8 +112,7 @@ noncomputable def evaluatedDatumScale (i : ℕ) : ℂ :=
 For `i ≤ ϱ`, `D.doubleLiftEvalY i` is the map, attached to the arrows
 `Y (2 i) → Y (2 i + 1) → Y (2 i + 2)`, from data on `Hom(Y (2 i + 1), (Y (2 i))⁻ ⊕ Y (2 i + 2))` to
 tensors of finite data on `Hom(X (2 i), X (2 i + 1))` and `Hom(X (2 i + 1), X (2 i + 2))`, for the
-standard definite spaces with basis `X j = D.X j`. Let `β = D.piM`. There is a constant `C` such
-that, for every `n` prime to the prime `D.N`, this map sends the translate of the vacuum by a matrix
+standard definite spaces with basis `X j = D.X j`. Let `β = D.piM` and `C = D.evaluatedDatumScale i`. For every `n` prime to the prime `D.N`, this map sends the translate of the vacuum by a matrix
 that is integral away from `n` after multiplication by `β` on the rows of `Y (2 i)` and by `β̄` on
 those of `Y (2 i + 2)` to a finite combination of the vectors
 `C • gluedTranslate D.N D.piNPlaces (t₁, t₂)` with `β̄ t₁`, `β̄ t₂` integral away from `n`. The
@@ -282,8 +284,9 @@ noncomputable def edgeVacuumScale (j : ℕ) : ℂ :=
 noncomputable def gluedVacuumScale : ℂ :=
   ∏ i ∈ range (D.ϱ + 1), D.evaluatedDatumScale i / (D.edgeVacuumScale (2 * i) * D.edgeVacuumScale (2 * i + 1))
 
-/-- The chain of spaces `Y j = D.spaceY j` ends at `j = D.m = 2 D.ϱ + 2`. There is a constant `C`
-with the following property. Let `ϑ` be a tame character of `U(1)(𝔸)`, with tame part supported on
+/-- The chain of spaces `Y j = D.spaceY j` ends at `j = D.m = 2 D.ϱ + 2`.
+Let `C = D.gluedVacuumScale`, the product of the pairwise evaluation scales divided by the
+two edge vacuum scales at each pair. Let `ϑ` be a tame character of `U(1)(𝔸)`, with tame part supported on
 the finite set of places `ϑ.Q`, let `q = ϑ.normQ` be the product of their norms, and let the points
 `y k` of the unitary groups of the `Y k` be integral away from `q`. Then the pure tensor of the
 vectors `evaluatedDatum ϑ y i` for `i ≤ D.ϱ` is a finite combination of the vectors
@@ -355,20 +358,22 @@ lemma evaluatedTensor_mk (ϑ : D.TameChar) (y : ∀ i : ℕ, Gf D.E (D.Y i)) :
 
 /-- The tensor `φ_ξ` of finite data for the upper chain: the weighted sum `cutSum` over the cuts of
 the lower chain of the evaluated translates `evaluatedTensor` of its data. -/
-def seesawDatum (ϑ : D.TameChar) : D.ChainTensor :=
-  cutSum ϑ (2 * D.ϱ + 2) le_rfl (evaluatedTensor ϑ)
+def seesawDatum (ϑ : D.TameChar) (cuts : PositiveStageCuts ϑ) : D.ChainTensor :=
+  cutSum ϑ cuts (2 * D.ϱ + 2) le_rfl (evaluatedTensor ϑ)
 
-/-- The tensor `φ_ξ = seesawDatum ϑ` of finite data for the chain of lifts `X_0 → ⋯ → X_m`, where
-`ϑ` is a tame character and `m = 2 ϱ + 2`, is jointly invariant for `ϑ` (`IsInvariant`): it is fixed
+/-- The tensor `φ_ξ = seesawDatum ϑ cuts` for the chain `X_0 → ⋯ → X_m`, with `m = 2 ϱ + 2`, is
+jointly invariant for `ϑ` (`IsInvariant`): it is fixed
 by every tuple `b` with `b j` in the level `D.levelX j` of `X_j` and `b m = 1`. -/
-lemma isInvariant_seesawDatum (ϑ : D.TameChar) : (seesawDatum ϑ).IsInvariant ϑ := by
+lemma isInvariant_seesawDatum (ϑ : D.TameChar) (cuts : PositiveStageCuts ϑ)
+    (h_cuts : ∀ k hk, IsStageCut ϑ (k + 1) hk (cuts k hk)) :
+    (seesawDatum ϑ cuts).IsInvariant ϑ := by
   -- Translating the cut variables by the images of the tuple `b` does not change the weighted sum,
   -- and evaluation turns this translation into the joint action of `b`.
   intro b hb_top
   let bY (i : ℕ) : Gf D.E (D.Y i) :=
     if hi : i < 2 * D.ϱ + 2 then (D.gradingY i).inclXFin (b i) else 1
-  rw [seesawDatum, map_cutSum, ← cutSum_comp_smul ϑ _ le_rfl (h := bY) (evaluatedTensor ϑ)
-    (fun i hi ↦ ⟨b i, (b i).2, dite_eq_left hi⟩) fun i hi ↦ dite_eq_right hi.not_gt]
+  rw [seesawDatum, map_cutSum, ← cutSum_comp_smul ϑ cuts h_cuts _ le_rfl (h := bY)
+    (evaluatedTensor ϑ) (fun i hi ↦ ⟨b i, (b i).2, dite_eq_left hi⟩) fun i hi ↦ dite_eq_right hi.not_gt]
   congr with c
   simp only [evaluatedTensor, ← Quotient.mk_smul_out, evaluatedDatum_out,
     twoKernelAction, TensorChain.map_pure]
@@ -389,7 +394,7 @@ lemma isInvariant_seesawDatum (ϑ : D.TameChar) : (seesawDatum ϑ).IsInvariant �
     exact DoubleLiftData.finEval_arrowProduct_equivariant _ _
       (DoubleLiftData.evaluationPoint_isAdapted _ _ _ _ _ _) _ _ (map_one _) _ _
 
-/-- The tensor `φ_ξ = seesawDatum ϑ` of data for the upper chain is a combination of translated
+/-- The tensor `φ_ξ = seesawDatum ϑ cuts` of data for the upper chain is a combination of translated
 vacuum data, with bounds. There is one number `C` as follows for every tame character `ϑ`. Let `ϑ.Q`
 be its modulus, a finite set of finite places, and `q = ϑ.normQ` the product of their norms. Let
 `m = 2 ϱ + 2` be the number of lifts and `B = D.residueMatrixCount = D.M ^ (D.f * D.n D.m ^ 2)`,
@@ -399,26 +404,24 @@ integral vacuum data translated by `x`. Then `φ_ξ` is a finite sum `∑ r x �
 with coefficients `r x`, over `x` in `admissibleTranslations q`. Each `B ^ (2 m) * r x` is integral
 at the primes not dividing `q`. If `ϑ.Q = ∅`, then `∑ ‖σ (r x)‖ ≤ B ^ (2 ϱ + 2)` for every
 automorphism `σ` of `ℂ`. -/
-lemma gluedVacuumScale_seesawDatum_spec (D : Data P) :
+lemma gluedVacuumScale_seesawDatum_spec (D : Data P) (ϑ : D.TameChar)
+    (cuts : PositiveStageCuts ϑ) (h_cuts : ∀ k hk, IsStageCut ϑ (k + 1) hk (cuts k hk)) :
     let C := D.gluedVacuumScale
-    ∀ ϑ : D.TameChar,
-      IsAdmissibleCombination (fun x : Translations (P := P) (D := D) ↦ C • D.gluedVacuum x)
+    IsAdmissibleCombination (fun x : Translations (P := P) (D := D) ↦ C • D.gluedVacuum x)
         (admissibleTranslations ϑ.normQ)
         ϑ.normQ (D.residueMatrixCount ^ (2 * D.m)) (ϑ.Q = ∅) (D.residueMatrixCount ^ (2 * D.ϱ + 2))
-        (seesawDatum ϑ) := by
+      (seesawDatum ϑ cuts) := by
   let C := D.gluedVacuumScale
   have h_comb := D.gluedVacuumScale_spec
-  dsimp only
-  intro ϑ
   -- The values of `evaluatedTensor` at integral points are such combinations with size `1`, and
-  -- `seesawDatum ϑ` is an admissible combination of these values.
+  -- `seesawDatum ϑ cuts` is an admissible combination of these values.
   have h_value (y : ∀ i : ℕ, localLevel (D.Y i) {w : FinPlace D.E | ↑ϑ.normQ ∉ w.asIdeal}) :
       IsAdmissibleCombination (fun x : Translations (P := P) (D := D) ↦ C • D.gluedVacuum x)
         (admissibleTranslations ϑ.normQ) ϑ.normQ (D.residueMatrixCount ^ (2 * D.m)) (ϑ.Q = ∅) 1
         (evaluatedTensor ϑ fun i : ℕ ↦ ⟦(y i).val⟧) := by
     simpa [evaluatedTensor_mk] using h_comb ϑ _ fun i ↦ (y i).2
-  exact (isAdmissibleCombination_cutSum ϑ _ le_rfl _).bind _ 1 (fun y _ ↦ h_value y) (one_mul _).dvd
-    (by simp)
+  exact (isAdmissibleCombination_cutSum ϑ cuts h_cuts _ le_rfl _).bind _ 1
+    (fun y _ ↦ h_value y) (one_mul _).dvd (by simp)
 
 end
 

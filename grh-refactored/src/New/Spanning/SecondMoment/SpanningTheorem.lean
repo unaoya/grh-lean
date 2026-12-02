@@ -8,7 +8,7 @@ public import New.ThetaLift.GoodLifts.LiftHeckePolynomials
 public import New.Spanning.Abstract.FewTranslates
 public import New.PoincareMap.NearIsometry.SecondMomentNearIsometry
 public import New.ThetaLift.SecondMoment.ParamWOrdering
-public import New.Spanning.SecondMoment.MomentBounds.HilbertSchmidtBounds
+public import New.PoincareMap.SecondMoment
 
 /-!
 # Target dimension and the spread of good translates

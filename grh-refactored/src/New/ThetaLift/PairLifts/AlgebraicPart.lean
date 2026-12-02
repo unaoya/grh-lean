@@ -177,7 +177,7 @@ theorem ratio_eq_algPart_div (H : p.HasLiftRank n) (ϑ : D.TameChar) :
   -- The quotient is a positive real number, so it is equal to its norm.
   calc p.ratio ϑ = ‖algPart H ϑ / algPart H TameChar.one‖ := by
         rw [h_div]
-        simp [ratio]
+        simp [ratio, AutChar.lValueNormRatio]
     _ = algPart H ϑ / algPart H TameChar.one :=
         Complex.norm_of_nonneg' (div_pos h_pos h_pos_one).le
 

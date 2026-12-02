@@ -50,7 +50,7 @@ public import Lib.Adelic.Unitary.NegativeSignCounts
 public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import Lib.Weil.DualPair.WeilAction
 public import New.YoungDiagram.Parameters
-public import New.ThetaLift.Norms.LiftPairings
+public import New.ThetaLift.Norms.LiftPairings -- shake: keep
 
 /-!
 # The lift Θ_W, its adjoint and its norm
@@ -668,6 +668,8 @@ def DescentPair.gramFactor : ℂ :=
   stdLevelIndex O.levelGroup * Nat.card (O.TwistGL r) *
     (∏ w : O.TwistIndex, (O.twistPlace w).q : ℕ) ^ (O.rankDiff * card r) / Nat.card (O.ChosenGL r)
 
+/-- The level index on `V` times the block mass is `O.gramFactor` divided by the number of
+residue matrices of size `n × r`. -/
 lemma DescentPair.stdLevelIndex_mul_blockMass : stdLevelIndex O.levelGroup * O.blockMass =
     O.gramFactor / card (n × r → (O.levelModulus 1).ResidueRing) := by
   rw [blockMass, gramFactor]
@@ -837,7 +839,7 @@ lemma hasSum_cosetTerm_of_eq_liftSeries {s : D.RowIndex → ℤˣ} {j : ℕ}
 
 /-- The rank-`r` Rallis operator at level J_M. The underlying function is the lift series. -/
 def rallisOperator {s : D.RowIndex → ℤˣ} (j : ℕ) (V : Space D.E D.RowIndex s) :
-    Module.End ℂ (D.PrincipalForm V) := by
+    Module.End ℂ (D.PrincipalForm V) :=
   let seriesForm (y : D.PrincipalForm V) : D.PrincipalForm V :=
     ⟨⟨D.liftSeries ϑ j ⇑y.val, (D.liftSeries_spec ϑ j y).1⟩,
       mem_levelSpace_formRep_iff.2 (D.liftSeries_spec ϑ j y).2⟩
@@ -848,19 +850,17 @@ def rallisOperator {s : D.RowIndex → ℤˣ} (j : ℕ) (V : Space D.E D.RowInde
         x.val y.val)
       (inner ℂ x (seriesForm y)) :=
     D.hasSum_cosetTerm_of_eq_liftSeries ϑ x (y := y) (z := seriesForm y) rfl
-  have h_add (y y' : D.PrincipalForm V) : seriesForm (y + y') = seriesForm y + seriesForm y' :=
-    ext_inner_left ℂ fun x ↦ by
+  { toFun := seriesForm
+    map_add' := fun y y' ↦ ext_inner_left ℂ fun x ↦ by
       rw [inner_add_right]
       refine (h_sum x (y + y')).unique (((h_sum x y).add (h_sum x y')).congr_fun fun γ ↦ ?_)
       rw [Submodule.coe_add, cosetTerm, cosetTerm, cosetTerm, map_add, inner_add_right, mul_add]
-  have h_smul (a : ℂ) (y : D.PrincipalForm V) : seriesForm (a • y) = a • seriesForm y :=
-    ext_inner_left ℂ fun x ↦ by
-      rw [inner_smul_right x (seriesForm y) a]
+    map_smul' := fun a y ↦ ext_inner_left ℂ fun x ↦ by
+      rw [RingHom.id_apply, inner_smul_right x (seriesForm y) a]
       refine (h_sum x (a • y)).unique (((h_sum x y).mul_left a).congr_fun fun γ ↦ ?_)
-      rw [Submodule.coe_smul, cosetTerm, cosetTerm, map_smul, inner_smul_right, mul_left_comm]
-  exact { toFun := seriesForm, map_add' := h_add, map_smul' := h_smul }
+      rw [Submodule.coe_smul, cosetTerm, cosetTerm, map_smul, inner_smul_right, mul_left_comm] }
 
-/-- Evaluation of the rewritten series operator is its defining function. -/
+/-- The underlying function of `D.rallisOperator ϑ j V y` is `D.liftSeries ϑ j ⇑y.val`. -/
 lemma coe_rallisOperator_apply {s : D.RowIndex → ℤˣ} (j : ℕ) (V : Space D.E D.RowIndex s)
     (y : D.PrincipalForm V) :
     ⇑(D.rallisOperator ϑ j V y).val = D.liftSeries ϑ j ⇑y.val := rfl

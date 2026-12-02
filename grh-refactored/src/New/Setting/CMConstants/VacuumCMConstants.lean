@@ -17,8 +17,8 @@ namespace New.Parameters
 
 open Real CMLattice
 
-/-- The supremum of the norms of all Galois conjugates of the torsion values.
-The rewritten vacuum bound uses this fixed real number. -/
+/-- The supremum of `‖σ (P.cmCurve.twistedTranslate 1 (x * P.cmPeriod) P.cmCurve.θ 0)‖` over
+`σ ∈ Gal(ℂ/K P)` and `x ∈ K P`, bounding the conjugates of the CM curve's torsion values. -/
 def torsionValueBound (P : Parameters) : ℝ :=
   ⨆ (σ : Gal(ℂ/K P)) (x : K P), ‖σ (P.cmCurve.twistedTranslate 1 (x * P.cmPeriod) P.cmCurve.θ 0)‖
 

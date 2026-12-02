@@ -1,10 +1,7 @@
 module
 
 public import Lib.DiscreteSeries.ArchimedeanCells.ComplexPlace
-public import New.NumberTheory.Fields.ChosenPlaces.PadicGeneratorNorm
 public import New.ThetaLift.TranslationSupport
-public import New.Setting.CyclotomicPlaceOrder
-public import New.JetEstimates.Kernels.ThetaLiftGauge
 public import New.UpperBound.Seesaw.WeightedLevelClasses
 public import New.UpperBound.Seesaw.AdmissibleChainData
 public import New.PoincareMap.PoincareSeries.BesselPeriod
@@ -114,7 +111,7 @@ lemma integral_unfoldStageOn_mul_transposedLiftY (ϑ : D.TameChar)
 archimedean point of `U(Y_0)` and `𝒫 φ = D.poincareAt g t φ` the Poincaré series of `φ` on `Y_0`.
 Let `Y` be a grading of `Y_1` with a string of `2 ϱ` vectors. The integral of a conjugate form `z`
 on `Y_1` times the first lift `liftY ϑ 0 (𝒫 φ)` is `[J° : J_M]` times the sum of the periods `Ξ_1`
-over the classes `c` in `Ω_0 = cutPoints ϑ 0`. Here `J°` is the lattice stabiliser `stdLevel`,
+over the classes `c` in `Ω_0 = initialCutPoints ϑ`. Here `J°` is the lattice stabiliser `stdLevel`,
 `J_M = D.chosenLevel` is its subgroup of elements that reduce to `1` at the chosen places, and `Ω_0`
 consists of the classes modulo `levelY ϑ 0` of the elements of `J_M`. The period `Ξ_1`
 (`unfoldedPeriod`) is the integral, over the quotient of `U(Y_1)` by the rational Bessel group of
@@ -126,7 +123,7 @@ lemma integral_mul_liftY_poincareAt (ϑ : D.TameChar)
     (Y : Grading (D.spaceY 1) D.N X (2 * D.ϱ)) (z : D.ConjFormY 1) :
     ∫ h : New.G D.E (D.signsY 1),
       z h * liftY ϑ 0 (D.poincareAt g t φ).val h ∂(D.spaceY 1).quotMeasure =
-      stdLevelIndex (D.chosenLevel (n := D.Y 0)) * ∑ c ∈ cutPoints ϑ 0 (2 * D.ϱ + 1).zero_le,
+      stdLevelIndex (D.chosenLevel (n := D.Y 0)) * ∑ c ∈ initialCutPoints ϑ,
         unfoldedPeriod ϑ t φ (update 1 0 g) (update 1 0 c.out) 0 (2 * D.ϱ + 1).zero_le Y z := by
   have h_zero : 0 ≤ 2 * D.ϱ + 1 := (2 * D.ϱ + 1).zero_le
   have hm : 0 < D.m := lt_m_of_le h_zero
@@ -157,7 +154,7 @@ lemma integral_mul_liftY_poincareAt (ϑ : D.TameChar)
       congrArg _ (integral_mul_liftY ϑ hm z _)
     _ = ∑ q : D.chosenLevel ⧸ J.subgroupOf D.chosenLevel, period q.out :=
       D.integral_mul_poincareAt g t φ (transposedLiftY ϑ 0 z) (hasLevel_transposedLiftY ϑ hm z)
-    _ = ∑ c ∈ cutPoints ϑ 0 h_zero, period c.out :=
+    _ = ∑ c ∈ initialCutPoints ϑ, period c.out :=
       sum_quotient_chosenLevel_eq_sum_cutPoints ϑ period_mul
     _ = _ := by
       rw [← mul_assoc, ← Nat.cast_mul, h_index, mul_sum]
@@ -200,7 +197,7 @@ integral of `z` times the function on `U(Y_{k+1})` left by `k + 1` steps of unfo
 `(ξ, y)`, is `a ξ` times `S` at the classes of `y` whenever `y 0 ∈ D.chosenLevel` and `y m = 1`,
 where `m = 2 ϱ + 2`. Then the pairing of `z` with the image of the Poincaré series
 `D.poincareAt g t φ` under the first `k + 1` lifts is `c` times `cutSum`: the sum of `S` over
-`Ω_0 × ⋯ × Ω_k`, where `Ω_j = cutPoints ϑ j`, each term divided by the multiplicities
+`Ω_0 × ⋯ × Ω_k`, where `Ω_j = cutPoints ϑ cuts j`, each term divided by the multiplicities
 `cutMultiplicity` of its classes. -/
 lemma lowerChainCutScale_spec
     (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ)
@@ -209,14 +206,16 @@ lemma lowerChainCutScale_spec
     (hs : s = 2 * D.ϱ + 1 - (k + 1)) (a : (∀ i : ℕ, GInf D.E (D.signsY i)) → ℂ) :
     ∀ (β : ∀ i, New.G D.E (D.signsY i) → ENNReal)
       (_hβ : ∀ i (hi : i ≤ k), IsCutoff (Measure.haar : Measure (D.gradingY i (hi.trans hk)).besselGroup) (β i))
-      (ϑ : D.TameChar) (φ : D.RamifiedSourceForm) (z : D.ConjFormY (k + 1))
+      (ϑ : D.TameChar) (cuts : PositiveStageCuts ϑ)
+      (_h_cuts : ∀ j hj, IsStageCut ϑ (j + 1) hj (cuts j hj))
+      (φ : D.RamifiedSourceForm) (z : D.ConjFormY (k + 1))
       (S : (∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i) → ℂ)
       (_h_period : ∀ (ξ : ∀ i : ℕ, GInf D.E (D.signsY i)) (y : ∀ i : ℕ, Gf D.E (D.Y i)),
         y 0 ∈ D.chosenLevel → y (2 * D.ϱ + 2) = 1 →
           unfoldedPeriod ϑ t φ ξ y k hk Y z = a ξ * S fun i : ℕ ↦ y i),
       ∫ h : New.G D.E (D.signsY (k + 1)),
         z h * lowerChainUpTo ϑ (k + 1) (D.poincareAt g t φ) h ∂(D.spaceY (k + 1)).quotMeasure =
-        lowerChainCutScale β g k hk a * cutSum ϑ (k + 1) (Nat.succ_le_succ hk) S := by
+        lowerChainCutScale β g k hk a * cutSum ϑ cuts (k + 1) (Nat.succ_le_succ hk) S := by
   -- Induction on `k`, for all `a` and `S`: the step passes from `S` to its sum over `Ω_{k+1}`.
   subst hs
   have mk_update {ϑ : D.TameChar} (y : ∀ i, Gf D.E (D.Y i)) (j : ℕ) (x : Gf D.E (D.Y j)) :
@@ -224,12 +223,12 @@ lemma lowerChainCutScale_spec
     funext (apply_update (fun i ↦ QuotientGroup.mk (s := levelY ϑ i)) y j x)
   induction k generalizing X a with
   | zero =>
-    intro β hβ ϑ φ z S h_period
+    intro β hβ ϑ cuts h_cuts φ z S h_period
     rw [lowerChainCutScale]
     -- On `Ω_0` the multiplicities are `1`, and `h_period` evaluates each period `Ξ_1`.
-    have h_term (c : Gf D.E (D.Y 0) ⧸ levelY ϑ 0) (hc : c ∈ cutPoints ϑ 0 hk) :
+    have h_term (c : Gf D.E (D.Y 0) ⧸ levelY ϑ 0) (hc : c ∈ initialCutPoints ϑ) :
         unfoldedPeriod ϑ t φ (update 1 0 g) (update 1 0 c.out) 0 hk Y z =
-          a (update 1 0 g) * (cutMultiplicity ϑ 0 hk c : ℂ)⁻¹ •
+          a (update 1 0 g) * (cutMultiplicity ϑ cuts 0 hk c : ℂ)⁻¹ •
             S (update (fun i : ℕ ↦ ↑(1 : Gf D.E (D.Y i))) 0 c) := by
       rw [h_period _ _ ((mk_mem_cutPoints_zero ϑ).1 (by rwa [update_self, QuotientGroup.out_eq']))
         rfl, mk_update, QuotientGroup.out_eq']
@@ -241,23 +240,23 @@ lemma lowerChainCutScale_spec
     let Y₀ : Grading (D.spaceY (k + 1)) D.N (D.X (k + 1)) (2 * D.ϱ + 1 - (k + 1)) :=
       D.gradingY (k + 1) hk
     -- `a' ξ` is what the real part of the outer variable of index `k + 1` contributes.
-    intro β hβ ϑ φ z S h_period
+    intro β hβ ϑ cuts h_cuts φ z S h_period
     let a' (ξ : ∀ i : ℕ, GInf D.E (D.signsY i)) :=
       Y₀.cutIntegral (stdLevel D.E (D.Y (k + 1))) (β (k + 1)) fun x ↦ a (update ξ (k + 1) x)
     have hc := ih (by omega) a' Y₀ β (fun i hi ↦ hβ i (by omega))
     let z' : D.ConjFormY (k + 1) := transposedLiftY ϑ (k + 1) z
     have hz' : (D.spaceY (k + 1)).IsAutomorphic z' := z'.2.toIsAutomorphic
     -- Descend `z`. It remains to show that the period of `z'` at step `k` is `a' ξ` times the
-    -- weighted sum of `S` over `cutPoints ϑ (k + 1) _`.
+    -- weighted sum of `S` over `cutPoints ϑ cuts (k + 1) _`.
     refine (integral_mul_liftY ϑ (lt_m_of_le hk) z _).trans
-      (hc ϑ φ z' _ fun ξ y hy_zero hy_top ↦ ?_)
+      (hc ϑ cuts h_cuts φ z' _ fun ξ y hy_zero hy_top ↦ ?_)
     let f : New.G D.E (D.signsY (k + 1)) → ℂ := unfoldStage ϑ t φ ξ y k (by omega) Y₀ * z'.1
-    have h_cut : IsStageCut ϑ (k + 1) hk (cutPoints ϑ (k + 1) hk) := isStageCut_cutPoints ϑ k hk
+    have h_cut : IsStageCut ϑ (k + 1) hk (cutPoints ϑ cuts (k + 1) hk) := h_cuts k hk
     have h_fix : Y₀.ratBessel.FixesLeft f := fun γ hγ x ↦ by
       simp only [f, Pi.mul_apply, fixesLeft_ratBessel_unfoldStage ϑ t φ ξ y k _ Y₀ γ hγ,
         hz'.rat_mul γ hγ.1]
     have h_cover_ne_zero (x : New.G D.E (D.signsY (k + 1))) (hx : f x ≠ 0) :
-        coverMultiplicity Y₀.besselFin (stdLevel D.E (D.Y (k + 1))) (cutPoints ϑ (k + 1) hk) x.2 ≠
+        coverMultiplicity Y₀.besselFin (stdLevel D.E (D.Y (k + 1))) (cutPoints ϑ cuts (k + 1) hk) x.2 ≠
           0 :=
       h_cut.ne_zero_of_hasBoundedOrbit x.2 <| .of_forall fun r ↦
         hasLatticeBounds_of_unfoldStage_ne_zero ϑ t φ ξ y φ.property hy_zero k hk x.1 x.2
@@ -275,23 +274,42 @@ lemma lowerChainCutScale_spec
       rfl
     have hk' := Nat.le_of_succ_le hk
     exact Y₀.cutIntegral_spec (stdLevel D.E (D.Y (k + 1))) (β (k + 1)) (hβ _ le_rfl)
-      (fun x ↦ a (update ξ (k + 1) x)) (J := levelY ϑ (k + 1)) (T := cutPoints ϑ (k + 1) hk)
+      (fun x ↦ a (update ξ (k + 1) x)) (J := levelY ϑ (k + 1)) (T := cutPoints ϑ cuts (k + 1) hk)
       (f := f) (fun q ↦ S (update (fun i : ℕ ↦ ↑(y i)) (k + 1) q))
       ((continuous_unfoldStage ..).mul hz'.continuous) h_fix
       ((integral_unfoldStageOn ϑ t φ ξ y k hk' Y₀ hz' (isRapid_conjFormY (lt_m_of_le hk') z')).1)
       h_cut.mem_iff_smul_mem h_cover_ne_zero
       fun x _ ↦ h_step x
 
-/-- Fix an archimedean point `g` of `U(Y_0)` and a linear form `t`, and let `m = 2 ϱ + 2`. There is
-a number `c₀` such that, for every tame character `ϑ` and every ramified source form `φ` on `X_0`,
-the `m` lifts along `Y_0, …, Y_m` take the Poincaré series `D.poincareAt g t φ` to `c₀` times the
-restriction to `Y_m` of the image of `φ` under the chain of lifts `X_0 → ⋯ → X_m` with twist `ϑ` and
-tensor of finite data `seesawDatum ϑ`. -/
-lemma exists_lowerChainUpTo_poincareAt_eq (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ)
-    (g : GInf D.E (D.signsY 0)) :
-    ∃ c₀ : ℂ, ∀ (ϑ : D.TameChar) (φ : D.RamifiedSourceForm),
-      lowerChainUpTo ϑ (2 * D.ϱ + 2) (D.poincareAt g t φ) =
-        c₀ • restrictToFormY D.m_eq_two_mul_varrho_add_two (chainOfTensor ϑ φ (seesawDatum ϑ)) := by
+
+end Unfolding
+
+/-- A unit `scale` normalizes the seesaw identity for the source coefficient `t` and point `g`
+when it gives the identity with a chain datum for every tame character. -/
+def IsSeesawScale {P : Parameters} {D : Data P}
+    (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ)
+    (g : GInf D.E (D.signsY 0)) (scale : ℂˣ) : Prop :=
+  ∀ ϑ : D.TameChar, ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ ∧
+    ∀ φ : D.RamifiedSourceForm,
+      lowerChain ϑ (D.poincareAt g t φ) = (scale : ℂ) • compositeLift ϑ Ψ φ
+
+/-- **Seesaw identity**. Let `D` be admissible data, with field `E = D.E`, number of lifts
+`m = D.m`, and hermitian spaces `X_j` (upper chain) and `Y_j` over `E`. Let `t` be a linear form on
+the values of forms on `X_0` and `g` an archimedean point of `U(Y_0)`. Then there is a number
+`c ≠ 0` such that every tame character `ϑ` has a chain datum `Ψ` with
+`lowerChain ϑ (𝒫 φ) = c • compositeLift ϑ Ψ φ` for all ramified source forms `φ` on `X_0`, where
+`𝒫 = D.poincareAt g t` is the Poincaré map from forms on `X_0` to forms on `Y_0`. The datum
+`Ψ` is a finitely supported function on `D.Translations`, the tuples of finite adelic matrices, one
+for each lift of the upper chain; its glued tensor is the sum of `Ψ x` times the vacuum data
+translated by `x`, and `compositeLift ϑ Ψ` is the upper chain from `X_0` to `X_m` with this tensor
+as data, restricted to `Y_m`. That `Ψ` is a chain datum (`IsChainDatum`) means that its support is
+admissible and supported at the level, its values are integral away from the modulus of `ϑ` and
+bounded if this is empty, and its glued tensor is invariant under the levels of the `X_j`. -/
+theorem seesaw_identity {P : Parameters} {D : Data P}
+    (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (g : GInf D.E (D.signsY 0)) :
+    ∃ scale : ℂˣ, IsSeesawScale t g scale := by
+  obtain ⟨cuts, h_cuts⟩ := Classical.axiomOfChoice fun ϑ : D.TameChar ↦
+    exists_positiveStageCuts ϑ
   have hm : D.m = 2 * D.ϱ + 2 := D.m_eq_two_mul_varrho_add_two
   let c := topRestrictionCoefficient hm
   have integral_top := integral_eq_mul_inner_restrictToFormY hm
@@ -310,7 +328,7 @@ lemma exists_lowerChainUpTo_poincareAt_eq (t : (WeylIndex (D.X 0) D.columnCount 
     obtain ⟨l, hl⟩ := exists_unfoldStage_eq_algFormCoeff t ξ D.ϱ (by omega)
       (D.lastPairData D.ϱ rfl) (D.lastPairPoint D.ϱ rfl)
       (DoubleLiftData.evaluationPoint_isAdapted _ _ _ _ _ _)
-      (hR := (dite_eq_right (lt_irrefl D.ϱ)).trans (dite_eq_left rfl)) (x := 1)
+      (hR := D.doubleLiftEvalY_of_eq D.ϱ rfl) (x := 1)
     refine ⟨l, fun ϑ φ y hy k ↦ ?_⟩
     have h_eq := hl ϑ φ y k
     rw [hy, Prod.mk_one_one, mul_one] at h_eq
@@ -319,52 +337,34 @@ lemma exists_lowerChainUpTo_poincareAt_eq (t : (WeylIndex (D.X 0) D.columnCount 
   obtain ⟨β, hβ⟩ := stageCutoffs_exist (D := D) _ le_rfl
   let c₀ := lowerChainCutScale β g _ le_rfl (c ∘ l)
   have h_sum := lowerChainCutScale_spec t g _ le_rfl (D.lastGrading hm) (by omega) (c ∘ l) β hβ
-  -- Pair both sides with a form `x` on `Y_m`.
-  refine ⟨c₀, fun ϑ φ ↦ ext_inner_left ℂ fun x ↦ ?_⟩
-  let L : D.ChainTensor →ₗ[ℂ] ℂ := innerₛₗ ℂ x ∘ₗ restrictToFormY hm ∘ₗ chainOfTensor ϑ φ
-  have h_top (ξ : ∀ i, GInf D.E (D.signsY i)) (y : ∀ i, Gf D.E (D.Y i)) (hy : y (2 * D.ϱ + 2) = 1) :
-      unfoldedPeriod ϑ t φ ξ y _ le_rfl (D.lastGrading hm) ⟨_, x.2.conj⟩ =
-        c (l ξ) * L (pure (evaluatedDatum ϑ y) (D.ϱ + 1)) :=
-    (integral_top _ x (h_stage ξ ϑ φ y hy)).trans (by simp [c, L, doubleLiftChain])
-  calc
-    _ = c₀ * cutSum ϑ _ le_rfl fun q ↦ L (evaluatedTensor ϑ q) :=
-      h_sum ϑ φ ⟨_, x.2.conj⟩ _ fun ξ y _ hy ↦ by
-        rw [evaluatedTensor_mk, h_top ξ y hy, comp_apply]
-    _ = c₀ * L (seesawDatum ϑ) := by rw [seesawDatum, map_cutSum]
-    _ = _ := by simp [L, inner_smul_right]
-
-end Unfolding
-
-/-- **Seesaw identity**. Let `D` be admissible data, with field `E = D.E`, number of lifts
-`m = D.m`, and hermitian spaces `X_j` (upper chain) and `Y_j` over `E`. Let `t` be a linear form on
-the values of forms on `X_0` and `g` an archimedean point of `U(Y_0)`. Then there is a number
-`c ≠ 0` such that every tame character `ϑ` has a chain datum `Ψ` with
-`lowerChain ϑ (𝒫 φ) = c • compositeLift ϑ Ψ φ` for all ramified source forms `φ` on `X_0`, where
-`𝒫 = D.poincareAt g t` is the Poincaré map from forms on `X_0` to forms on `Y_0`. The datum
-`Ψ` is a finitely supported function on `D.Translations`, the tuples of finite adelic matrices, one
-for each lift of the upper chain; its glued tensor is the sum of `Ψ x` times the vacuum data
-translated by `x`, and `compositeLift ϑ Ψ` is the upper chain from `X_0` to `X_m` with this tensor
-as data, restricted to `Y_m`. That `Ψ` is a chain datum (`IsChainDatum`) means that its support is
-admissible and supported at the level, its values are integral away from the modulus of `ϑ` and
-bounded if this is empty, and its glued tensor is invariant under the levels of the `X_j`. -/
-theorem seesaw_identity {P : Parameters} {D : Data P}
-    (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (g : GInf D.E (D.signsY 0)) :
-    ∃ c : ℂˣ, ∀ ϑ : D.TameChar, ∃ Ψ : D.Translations →₀ ℂ, IsChainDatum ϑ Ψ ∧
-      ∀ φ : D.RamifiedSourceForm,
-        lowerChain ϑ (D.poincareAt g t φ) = (c : ℂ) • compositeLift ϑ Ψ φ := by
-  obtain ⟨c₀, h_chain⟩ := exists_lowerChainUpTo_poincareAt_eq t g
+  have h_chain (ϑ : D.TameChar) (φ : D.RamifiedSourceForm) :
+      lowerChainUpTo ϑ (2 * D.ϱ + 2) (D.poincareAt g t φ) =
+        c₀ • restrictToFormY hm (chainOfTensor ϑ φ (seesawDatum ϑ (cuts ϑ))) := by
+    apply ext_inner_left ℂ
+    intro x
+    let L : D.ChainTensor →ₗ[ℂ] ℂ := innerₛₗ ℂ x ∘ₗ restrictToFormY hm ∘ₗ chainOfTensor ϑ φ
+    have h_top (ξ : ∀ i, GInf D.E (D.signsY i)) (y : ∀ i, Gf D.E (D.Y i)) (hy : y (2 * D.ϱ + 2) = 1) :
+        unfoldedPeriod ϑ t φ ξ y _ le_rfl (D.lastGrading hm) ⟨_, x.2.conj⟩ =
+          c (l ξ) * L (pure (evaluatedDatum ϑ y) (D.ϱ + 1)) :=
+      (integral_top _ x (h_stage ξ ϑ φ y hy)).trans (by simp [c, L, doubleLiftChain])
+    calc
+      _ = c₀ * cutSum ϑ (cuts ϑ) _ le_rfl fun q ↦ L (evaluatedTensor ϑ q) :=
+        h_sum ϑ (cuts ϑ) (h_cuts ϑ) φ ⟨_, x.2.conj⟩ _ fun ξ y _ hy ↦ by
+          rw [evaluatedTensor_mk, h_top ξ y hy, comp_apply]
+      _ = c₀ * L (seesawDatum ϑ (cuts ϑ)) := by rw [seesawDatum, map_cutSum]
+      _ = _ := by simp [L, inner_smul_right]
   -- `u` is the inverse of `c₀ C / d`, with `d` the denominator of the combination. If this number
-  -- is `0`, then `u = 1` and `u • c₀ • seesawDatum ϑ = 0`. In both cases `u • c₀ • seesawDatum ϑ`
-  -- comes from a chain datum.
+  -- is `0`, then `u = 1` and the rescaled tensor is zero. In both cases the rescaled tensor comes
+  -- from a chain datum.
   let u := normUnit (c₀ * D.gluedVacuumScale / (D.residueMatrixCount ^ (2 * D.m) : ℕ))
   refine ⟨u⁻¹, fun ϑ ↦ ?_⟩
   have h_rescaled : IsAdmissibleCombination D.gluedVacuum (admissibleTranslations ϑ.normQ)
       ϑ.normQ 1 (ϑ.Q = ∅) ((D.residueMatrixCount ^ (2 * D.m) : ℕ) * D.residueMatrixCount ^
         (2 * D.ϱ + 2))
-      ((u : ℂ) • c₀ • seesawDatum ϑ) :=
-    (D.gluedVacuumScale_seesawDatum_spec ϑ).normUnit_smul c₀ NeZero.out
+      ((u : ℂ) • c₀ • seesawDatum ϑ (cuts ϑ)) :=
+    (D.gluedVacuumScale_seesawDatum_spec ϑ (cuts ϑ) (h_cuts ϑ)).normUnit_smul c₀ NeZero.out
   -- Each translation may be replaced by a supported one with the same glued vacuum.
-  obtain ⟨Ψ, h_adm, h_glued : (u : ℂ) • c₀ • seesawDatum ϑ = gluedTensor Ψ⟩ :=
+  obtain ⟨Ψ, h_adm, h_glued : (u : ℂ) • c₀ • seesawDatum ϑ (cuts ϑ) = gluedTensor Ψ⟩ :=
     h_rescaled.of_eq_isOfFinOrder_smul
       (A' := admissibleTranslations ϑ.normQ ∩ supportedTranslations (D.M * ϑ.normQ))
       (v' := D.gluedVacuum) fun x hx ↦ by
@@ -378,7 +378,7 @@ theorem seesaw_identity {P : Parameters} {D : Data P}
     ring
   rw [h_size] at h_adm
   refine ⟨Ψ, ⟨h_adm, fun b hb ↦ ?_⟩, fun φ ↦ ?_⟩
-  · simp only [← h_glued, _root_.map_smul, isInvariant_seesawDatum _ b hb]
+  · simp only [← h_glued, _root_.map_smul, isInvariant_seesawDatum ϑ (cuts ϑ) (h_cuts ϑ) b hb]
   have h_scaled : lowerChain ϑ ((u : ℂ) • D.poincareAt g t φ) = compositeLift ϑ Ψ φ := by
     let F := (u : ℂ) • D.poincareAt g t φ
     have h_alg {j : ℕ} (hj : D.m = j) {ψ : D.FormX j}

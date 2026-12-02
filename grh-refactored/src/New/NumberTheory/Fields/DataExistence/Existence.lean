@@ -3,11 +3,6 @@ module
 public import Lib.Analytic.PrimeNumberTheorem.Primes
 public import New.Setting.AdmissibleData
 public import New.NumberTheory.Fields.DataExistence.LevelRange
-public import New.NumberTheory.PrimeSums
-public import New.Setting.CMConstants.VacuumCMConstants
-public import Lib.CM.FiniteLattices
-public import Lib.Weil.ThetaFunctionals.CanonicalTheta
-public import New.NumberTheory.Zeros.PrimeError
 
 /-!
 # Admissible data exist at every large x
@@ -106,8 +101,8 @@ noncomputable def behrendRadius (n H : ℕ) : ℕ :=
 noncomputable def behrendExponents (n H L : ℕ) : Finset ℕ :=
   (sphere n H (behrendRadius n H)).image (map (L * H))
 
-/-- **Behrend's sets.** If `0 < L` and `(L H) ^ n ≤ o`, there is a set `S` of at least
-`H ^ n / (n H ^ 2)` integers in `[0, o)` such that a congruence `(α + α') e₂ ≡ α e₁ + α' e₃`
+/-- If `0 < L` and `(L H) ^ n ≤ o`, the specified set `S = behrendExponents n H L` contains
+at least `H ^ n / (n H ^ 2)` integers in `[0, o)`. A congruence `(α + α') e₂ ≡ α e₁ + α' e₃`
 modulo `o`, with `e₁, e₂, e₃ ∈ S`, `α, α' > 0` and `α + α' ≤ L`, forces `e₁ = e₂ = e₃`. -/
 lemma behrendExponents_spec {n H L o : ℕ} (hL : 0 < L) (ho : (L * H) ^ n ≤ o) :
     let S := behrendExponents n H L
@@ -223,10 +218,10 @@ noncomputable def Parameters.behrendPlaces (P : Parameters) (s n H : ℕ) : Fins
   let g := P.placeOfInt s (3 * l₀ s * P.q₀ + 1 : ℕ)
   (behrendExponents n H (2 * l₀ s)).image fun e ↦ P.placeOfInt s (-1) * g ^ e
 
-/-- If `(2 l₀ H) ^ n ≤ 2 ^ s` and `2 l₀ (L + 1) < 2 ^ s`, there is a set of at least
-`H ^ n / (n H ^ 2)` places of class `-1` modulo `q₀` that is sparse for the primes `ℓ ≤ L`: it has
-no places `σ, τ, ρ` with `τ / σ ≡ ± ℓ ^ i` and `ρ / σ ≡ ± ℓ ^ j`, `0 < i < j < l₀`, modulo the part
-of `q₁` prime to `ℓ`. -/
+/-- If `(2 l₀ H) ^ n ≤ 2 ^ s` and `2 l₀ (L + 1) < 2 ^ s`, the set `P.behrendPlaces s n H`
+has at least `H ^ n / (n H ^ 2)` places of class `-1` modulo `q₀`. It is sparse for primes `ℓ ≤ L`
+because it has no places `σ, τ, ρ` with `τ / σ ≡ ± ℓ ^ i` and `ρ / σ ≡ ± ℓ ^ j`, `0 < i < j < l₀`,
+modulo the part of `q₁` prime to `ℓ`. -/
 lemma Parameters.behrendPlaces_spec (P : Parameters) {s n H L : ℕ}
     (h_room : (2 * l₀ s * H) ^ n ≤ 2 ^ s) (hL : 2 * l₀ s * (L + 1) < 2 ^ s) :
     let T := P.behrendPlaces s n H
@@ -314,9 +309,9 @@ noncomputable def Parameters.sparsePlaces (P : Parameters) (s n : ℕ) (W : ℝ)
 
 /-- **A large sparse set of places.** The infinite places `P.Φ s` of `E = P.E s` form the group
 `(ℤ/q₁)ˣ`. Let `0 < n`, `1 ≤ W ≤ 2 ^ s ≤ W ^ n`, `(2 l₀) ^ n ≤ W`, `3 l₀ n 2 ^ n ≤ W ^ 3` and
-`2 l₀ (L + 1) < 2 ^ s`. There is a set of at least `towerDeg s / W ^ 6` places of class `-1` modulo
-`q₀` that is sparse for the primes `ℓ ≤ L`: it has no places `σ, τ, ρ` with `τ / σ ≡ ± ℓ ^ i` and
-`ρ / σ ≡ ± ℓ ^ j`, `0 < i < j < l₀`, modulo the part of `q₁` prime to `ℓ`. -/
+`2 l₀ (L + 1) < 2 ^ s`. The set `P.sparsePlaces s n W` has at least `towerDeg s / W ^ 6` places
+of class `-1` modulo `q₀` and is sparse for the primes `ℓ ≤ L`. It has no places `σ, τ, ρ` with
+`τ / σ ≡ ± ℓ ^ i` and `ρ / σ ≡ ± ℓ ^ j`, `0 < i < j < l₀`, modulo the part of `q₁` prime to `ℓ`. -/
 lemma Parameters.sparsePlaces_spec (P : Parameters) {s n L : ℕ} {W : ℝ} (hn : 0 < n) (hW : 1 ≤ W)
     (h_lower : W ≤ 2 ^ s) (h_upper : 2 ^ s ≤ W ^ n) (h_room : (2 * l₀ s) ^ n ≤ W)
     (h_count : 3 * l₀ s * n * 2 ^ n ≤ W ^ 3) (hL : 2 * l₀ s * (L + 1) < 2 ^ s) :
@@ -644,7 +639,7 @@ lemma Parameters.primeNormElement_spec (P : Parameters) (s : ℕ) {N : ℕ}
   linear_combination hab - (secondSquareCoordinate N : 𝓞 (P.E s)) ^ 2 * hi_sq
 
 /-- Exponent just below the first power of `q` reaching `z`, computed by the ceiling
-logarithm of the integer ceiling. Extracted from the least-power estimate. -/
+logarithm of the integer ceiling. -/
 noncomputable def lowerPowerExponent (q : ℕ) (z : ℝ) : ℕ := (Nat.clog q ⌈z⌉₊).pred
 
 /-- The next power is the least power reaching the threshold, while the preceding power is below
@@ -736,7 +731,7 @@ lemma log_floor_exp_mem_Icc {W : ℝ} (hW : 0 ≤ W) : log ⌊exp W⌋₊ ∈ Se
   -- `exp W ≤ ⌊exp W⌋ e`, since `exp W < ⌊exp W⌋ + 1 ≤ 2 ⌊exp W⌋` and `2 ≤ e`
   exact ⟨by nlinarith [Nat.lt_floor_add_one (exp W), add_one_le_exp 1], Nat.floor_le (exp_pos W).le⟩
 
-/-- First multiple of `q` strictly above `exp U`. Extracted from the scale construction. -/
+/-- The first multiple of `q` strictly above `exp U` for `0 < q`. -/
 noncomputable def firstMultipleAboveExp (q : ℕ) (U : ℝ) : ℕ := q * (⌊exp U / q⌋₊ + 1)
 
 /-- The least multiple of `q` that exceeds `exp U` has logarithm in `[U, U + 1]` if `q ≤ exp U`. -/
@@ -952,8 +947,9 @@ structure Parameters.IsLargeScale (P : Parameters) (n : ℕ) (y W : ℝ) : Prop 
 noncomputable def Parameters.largeScaleRank (P : Parameters) (ε : ℝ) : ℕ :=
   ⌊99 * (P.q₀ : ℝ) * P.d / (ε / 6)⌋₊ + 1
 
-/-- For `0 < ε < 1 / 100` there is an `n` such that `W = x ^ (ε / 6)` is a large scale for
-`y = log x` with exponent `n` at every large integer `x`: `0 < n`, `100 (6 log W + 1) ≤ y`,
+/-- For `0 < ε < 1 / 100` and `n = P.largeScaleRank ε`, the value `W = x ^ (ε / 6)` is a
+large scale for `y = log x` with exponent `n` at every sufficiently large integer `x`. The scale
+satisfies `0 < n`, `100 (6 log W + 1) ≤ y`,
 `99 q₀ d y ≤ n log W`, and `W` is at least `2 · 10⁶ y`, `(5184 y) ^ n`, `7776 y n 2 ^ n`, `n + 1`,
 `2 h + 2` with `h` the class number of `K = P.K`, and `exp (10¹² c)`, where `c = P.constantBound`
 bounds the constants that depend on `q₀ = P.q₀` and `d = P.d` only. -/

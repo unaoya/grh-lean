@@ -66,23 +66,6 @@ lemma pointLiftResidueFamily_spec {m t u : ℕ} (order : Fin m ≃ n)
       rw [transpose_transpose]
       exact orderedColumnCompletion_spec e order twistPositions hi h_twist⟩
 
-/-- Lift the completed residue family to the standard level, with the prescribed support. -/
-lemma exists_isPointLift {Y : ∀ i : O.ChosenIndex, Matrix n r (ResField (O.placeAt (Sum.inl i)))}
-    (hY : ∀ i : O.ChosenIndex, (Y i).mulVec.Injective) (e : r ↪ n) :
-    ∃ k : stdLevel E n, IsPointLift Y e k := by
-  obtain ⟨order⟩ := Fintype.truncEquivFin n
-  obtain ⟨_, chosenPositions, h_chosen⟩ := exists_columnCompletionPositions O.incl
-  obtain ⟨_, twistPositions, h_twist⟩ := exists_columnCompletionPositions e
-  let A := pointLiftResidueFamily order.symm chosenPositions twistPositions hY
-  obtain ⟨h_cols, h_rows⟩ :=
-    pointLiftResidueFamily_spec order.symm chosenPositions twistPositions hY e h_chosen h_twist
-  obtain ⟨k, hk_supp, h_red⟩ := exists_reduceFamily_eq A
-  refine ⟨k, hk_supp, fun i ↦ ?_, fun i ↦ ?_⟩
-  · rw [show stdLevel.reduceAt (O.placeAt (.inl i)) k = A (.inl i) from congrFun h_red (.inl i)]
-    exact h_cols i
-  · rw [show stdLevel.reduceAt (O.placeAt (.inr i)) k = A (.inr i) from congrFun h_red (.inr i)]
-    exact h_rows i
-
 variable (O) in
 /-- The map sending `v` to the form `δ_h (v)` on `V = I_n` (`New.deltaForm`), supported on the class
 of the point `h` of the finite unitary group `Gf E n`: its value at `y` is the sum of
@@ -149,19 +132,45 @@ lemma normalizedDescent_classForm [WeilData E] (h : Gf E n) (v : WeylIndex n O.c
   exact classSum_deltaForm (fun x : Gf E n ↦ (O.conjKernel g x).toAddMonoidHom)
     fun γ k ↦ O.conjKernel_equivariant γ k v g h
 
-/-- For matrices `Y i` of full column rank and `r` distinct rows `e`, a chosen element of the
-integral level `New.stdLevel` as in `exists_isPointLift`. Its properties are stated in
-`isPointLift_pointLift`. -/
+open scoped Classical in
+/-- Extend an embedding by numbering its complement with `Finite.equivFin`. -/
+noncomputable def embeddingSumCompl {r n : Type*} [Finite n] (e : r ↪ n) :
+    r ⊕ Fin (Nat.card {j : n // j ∉ Set.range e}) ≃ n :=
+  (Equiv.sumCongr (Equiv.ofInjective e e.injective) (Finite.equivFin _).symm).trans
+    (Equiv.Set.sumCompl (Set.range e))
+
+private lemma embeddingSumCompl_inl {r n : Type*} [Finite n] (e : r ↪ n) (j : r) :
+    embeddingSumCompl e (.inl j) = e j := rfl
+
+/-- Complete the columns `Y i` at the chosen places and the rows `e` at the twist places,
+and pass the resulting matrices to `liftResidue`. The ambient order is given by `Fintype.equivFin`,
+and each complementary block is numbered by `Finite.equivFin`. -/
 noncomputable def pointLift
     {Y : ∀ i : O.ChosenIndex, Matrix n r (ResField (O.placeAt (Sum.inl i)))}
     (hY : ∀ i : O.ChosenIndex, (Y i).mulVec.Injective) (e : r ↪ n) : stdLevel E n :=
-  (exists_isPointLift hY e).choose
+  liftResidue (w := O.placeAt)
+    (pointLiftResidueFamily (Fintype.equivFin n).symm (embeddingSumCompl O.incl)
+      (embeddingSumCompl e) hY)
 
+/-- The lift is supported at `O.places` and their conjugates, with the prescribed columns and rows
+in its reductions. -/
 lemma isPointLift_pointLift
     {Y : ∀ i : O.ChosenIndex, Matrix n r (ResField (O.placeAt (Sum.inl i)))}
     (hY : ∀ i : O.ChosenIndex, (Y i).mulVec.Injective) (e : r ↪ n) :
-    IsPointLift Y e (pointLift hY e) :=
-  (exists_isPointLift hY e).choose_spec
+    IsPointLift Y e (pointLift hY e) := by
+  let order := (Fintype.equivFin n).symm
+  let A := pointLiftResidueFamily order (embeddingSumCompl O.incl) (embeddingSumCompl e) hY
+  obtain ⟨h_cols, h_rows⟩ := pointLiftResidueFamily_spec order
+    (embeddingSumCompl O.incl) (embeddingSumCompl e) hY e
+    (embeddingSumCompl_inl O.incl) (embeddingSumCompl_inl e)
+  have h_red (i : O.ChosenIndex ⊕ O.TwistIndex) :
+      stdLevel.reduceAt (O.placeAt i) (pointLift hY e) = A i :=
+    congrFun (reduceFamily_liftResidue A) i
+  refine ⟨liftResidue_mem_supportedOn A, fun i ↦ ?_, fun i ↦ ?_⟩
+  · rw [h_red (.inl i)]
+    exact h_cols i
+  · rw [h_red (.inr i)]
+    exact h_rows i
 
 /-- The point form: the map sending `v` to the form `δ_{h A} (v)`, supported on the class of `h A`,
 where `A = pointLift hY e`. The finite datum of its descent is `1[T = Y i]` at `O.ChosenIndex` and

@@ -1,7 +1,6 @@
 module
 
 public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
-public import New.Setting.ScaleAndTowerBounds
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 public import New.NumberTheory.PrimeSums
 public import New.NumberTheory.Size.PrimeLossBounds

@@ -239,11 +239,8 @@ lemma IsCouplingFamily.isLowestTerm_pderiv_couplingSum {pr : ℕ → Φ → Φ} 
   -- Any other term is `z_τ₁ ^ p ^ a` with `a ≤ e τ` and the same partner, so `τ₁ ∉ Φ₀`.
   rw [coeff_monomial_ne hd_eq]
   by_contra h_ne
-  let a := Nat.log p d.degree
-  obtain ⟨ha_odd, ⟨⟨τ₁, ⟨⟩⟩, hx⟩, h_support⟩ :=
+  obtain ⟨a, ha_odd, ⟨τ₁, ⟨⟩⟩, h_pair, hd_monomial⟩ :=
     support_of_residue_coeff_pderiv_ne_zero h_zero (right_ne_zero_of_mul h_ne)
-  obtain ⟨h_pair, hd_monomial⟩ := h_support (τ₁, ()) hx
-  change d = .single (τ₁, ()) (p ^ a) at hd_monomial
   rw [hd_monomial] at hd h_ne
   have h_le : a ≤ e τ := by simpa [Finsupp.weight_single, pow_le_pow_iff_right₀ hp] using hd
   have hτ₁ : τ₁ ∈ Φ₀ := by_contra fun h ↦ by simp [h, (one_pos.trans hp).ne'] at h_ne

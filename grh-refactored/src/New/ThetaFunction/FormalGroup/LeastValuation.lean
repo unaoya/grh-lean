@@ -681,25 +681,9 @@ over the integers of `ℂ_p`. -/
 lemma rescale_mem_range_seriesToCp_of_mem_multiSeriesRing (C : CMLattice d) {μ : J → X → ℂ_[p]}
     (hμ : ∀ (i : J) (x : X), ‖μ i x‖ ≤ 1) {ϖ : ℂ_[p]} (hϖ : ‖ϖ‖ ≤ p ^ (-varpiValuation d p))
     {H : MvPowerSeries X ℂ_[p]} (hH : H ∈ C.multiSeriesRing μ) :
-    H.rescale (fun _ : X ↦ ϖ) ∈ seriesToCp.range := by
-  obtain ⟨g, rfl⟩ := hH
-  obtain ⟨y₀, hy₀⟩ :=
-    C.rescale_mem_range_seriesToCp hϖ C.isSeriesGenerator_translatedY.generator_mem
-  -- `y₀` is the integral series `y(ϖ z)`, so `y(μ_i ϖ z)` is the integral series `Y i`
-  let Y (i : J) : MvPowerSeries X (valRingCp p) :=
-    PowerSeries.subst (linearSeries fun x ↦ (⟨μ i x, hμ i x⟩ : valRingCp p)) y₀
-  have hY (i : J) : seriesToCp (Y i) =
-      ((taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))).rescale fun _ ↦ ϖ := by
-    rw [rescale_subst_linearSeries, ← hy₀, PowerSeries.map_subst (hasSubst_linearSeries _)]
-    simp [linearSeries, smul_eq_C_mul, PowerSeries.map]
-  have hY₀ (i : J) : constantCoeff (Y i) = 0 := Subtype.ext <|
-    show constantCoeff (seriesToCp (Y i)) = 0 by simp [hY, rescale_subst_linearSeries]
-  refine ⟨g.subst Y, ?_⟩
-  -- both sides substitute the series `y(μ_i ϖ z)` into `g`
-  rw [map_subst (hasSubst_of_constantCoeff_zero hY₀), RingHom.comp_apply]
-  simp only [hY, rescale_eq_subst, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, coe_substAlgHom]
-  -- the two substituted families agree by definition of composition
-  exact (subst_comp_subst_apply (hasSubst_of_constantCoeff_zero fun i ↦ by simp) (.smul_X _) _).symm
+    H.rescale (fun _ : X ↦ ϖ) ∈ seriesToCp.range :=
+  C.rescale_mem_range_of_mem_multiSeriesRing
+    (μ := fun i x ↦ ⟨μ i x, hμ i x⟩) hϖ hH
 
 end CMLattice
 

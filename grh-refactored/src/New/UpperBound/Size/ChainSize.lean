@@ -1,7 +1,7 @@
 module
 
 public import New.AutomorphicForm.ClassCounts.ClassNumberBounds
-public import New.JetEstimates.Kernels.GaloisJetBounds
+public import New.JetEstimates.Size
 public import New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm
 public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
 public import New.NumberTheory.Fields.FieldSizes.JetSizeBound

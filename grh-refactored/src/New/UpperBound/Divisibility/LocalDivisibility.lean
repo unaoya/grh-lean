@@ -42,10 +42,9 @@ row, the exponents below are built from the following numbers.
   `New.Data.IsMarked.scaledHeckeOperator`.
 * `New.Data.IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow`: this power keeps the integral
   source forms and is onto modulo `p ^ j_p` up to a small colength.
-* `New.Data.localSourceModule_spec`: there is a module of source forms whose
-  integral members have colength at most l in the integral source forms, with
-  l ≤ allowedLoss(p) · dim (source forms), and on whose ramified members the composite lift of a
-  chain datum has valuation at least gain(p) − allowedLoss(p).
+* `New.Data.localSourceModule_spec`: the explicit local source module has colength dividing
+  `p ^ localSourceExponent p` and gives the valuation bound `gain p - allowedLoss p` on its
+  ramified source forms.
 
 Notions from other files:
 * `New.GaugeLe d c φ`: for every `g`, the p-adic gauge of the value `φ g` at `g * d` is at most `c`.
@@ -84,7 +83,9 @@ open Module Finset Submodule Real
 namespace New.Data
 
 open scoped Classical in
-/-- Exponent in the local source module bound. -/
+/-- The exponent of `p` in the colength bound for `localSourceModule`. It is
+`⌊loss p * dim(SourceForm)⌋₊` at small exceptional non-split primes, `upIntegralExponent` at
+`N`, and zero otherwise. -/
 noncomputable def localSourceExponent {P : Parameters} (D : Data P) (p : ℕ) : ℕ :=
   if p ∈ D.smallNonsplitPrimes then
     if D.IsExceptional p then ⌊D.loss p * finrank ℂ D.SourceForm⌋₊ else 0
@@ -106,11 +107,10 @@ noncomputable def localSourceModule {P : Parameters} (D : Data P) (p : ℕ) [hp 
     | _, rfl, _, _ => D.UpIntegralForm.comap (D.SourceForm.subtype.restrictScalars embValRing)
   else D.IntegralSourceForm
 
-/-- The divisibility at one prime. There are a natural number `l ≤ allowedLoss p * dim`, where `dim`
-is the dimension of the space of source forms, and a module `S` of source forms whose integral
-members have index dividing `p ^ l` in the integral source forms (`New.ColengthDvd`), such that for
-every twist `ϑ` of level prime to `p` and every chain datum `Ψ` (`New.Data.IsChainDatum`) the
-composite lift of a ramified source form in `S` has valuation at least `gain p - allowedLoss p`. -/
+/-- Let `l = localSourceExponent p` and `S = localSourceModule p`. The exponent satisfies
+`l ≤ allowedLoss p * dim(SourceForm)` and `ColengthDvd IntegralSourceForm S (p ^ l)`.
+For each twist of level prime to `p` and each chain datum, the composite lift of a ramified source
+form in `S` has valuation at least `gain p - allowedLoss p`. -/
 theorem localSourceModule_spec {P : Parameters} {D : Data P} {p : ℕ}
     [hp : Fact p.Prime] [PadicPlace p] :
     let l := D.localSourceExponent p

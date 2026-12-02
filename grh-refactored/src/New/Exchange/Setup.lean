@@ -2,6 +2,7 @@ module
 
 public import Lib.Adelic.AdelicMatrixSpaces.MatrixConstructions
 public import Lib.SiegelWeil.Tower.FiniteTateIntegral
+public import Lib.SiegelWeil.Tower.LineGaussSums
 
 /-!
 # Conventions for the exchange identity
@@ -16,13 +17,14 @@ public import Lib.SiegelWeil.Tower.FiniteTateIntegral
 | Symbol | Meaning |
 | --- | --- |
 | `W`, `V`, `V'` | Common space, row-side partner, and column-side partner. The common space and the row-side partner grow together along the tower. |
-| `gap` | Nonnegative half rank difference at the bottom. The signed index up the tower is `exchangeIndex`. |
+| `gap` | Nonnegative half rank difference at the bottom. The signed index up the tower is `targetRankSubHalfCommonRank`. |
 | `X` | Upper common space in the tower. When two splittings are passed together, `A` splits the common space and `targetSplit` splits the row-side partner. |
 | `A`, `S` | Adapted splitting of the common space, and set of ramified finite places, respectively. |
 | `σ` | Index equivalence ordering the column partner's indices before the row partner's. Block orderings of signed spaces are named for the space they order. |
 | `γ` | Character-dependent nonzero coefficient of the large-side constant term in plane descent. Use `rankCharacter` for the rank-twisted character. |
 | `κ` | The comparison of the real period with the polynomial pairing in the square. Write `vacuum` for the lower-rank vacuum factor. |
-| `ν`, `μ` | The automorphic character of the norm-one ideles and its integral weight at the infinite places. |
+| `ν`, `μ` | The automorphic character in the L-value product and its integral weight at the infinite places. |
+| `χ` | The tame part of `ν` in the exchange identity, also used to match the row and column functions. If the determinant data are tame for `χdet`, then `ν = α⁻¹ υ ^ (b + gap)` is tame for `χdet⁻¹`. |
 | `halfRank` | Half the even rank in the construction at infinity. |
 | `K`, `C` | Positive multiplier of the L-value product in the exchange, and real analytic bound, respectively. Use `planeSize` for the scale in plane descent. |
 | `ρ'` | `finiteLevelPeriodWeight`: the real period weight restricted to the finite block translates of the standard level. |
@@ -40,16 +42,20 @@ namespace New.Exchange
 open Fintype
 
 /-- The signed index of the exchange. At the bottom of the tower it is half the rank difference
-between the two spaces being integrated over. -/
-abbrev exchangeIndex (commonRank targetRank : ℕ) : ℤ :=
+between the two spaces being integrated over. The former name `exchangeIndex` refers to its
+role as the index of the L-value product. -/
+abbrev targetRankSubHalfCommonRank (commonRank targetRank : ℕ) : ℤ :=
   (targetRank : ℤ) - (commonRank : ℤ) / 2
 
-/-- The weight of the rank-twisted inverse character on the common space. -/
-abbrev exchangeWeight {ι : Type*} (commonRank : ℕ) (μ : ι → ℤ) : ι → ℤ :=
+/-- The weight of the rank-twisted inverse character on the common space. The former name
+`exchangeWeight` refers to the weight on this side of the exchange identity. -/
+abbrev rankTwistInverseWeight {ι : Type*} (commonRank : ℕ) (μ : ι → ℤ) : ι → ℤ :=
   fun τ ↦ (commonRank / 2 : ℕ) - μ τ
 
-/-- The rank and weight inequalities on the common space. -/
-structure ExchangeRange {n ι : Type*} [Fintype n] (signs : n → ℤˣ) (μ : ι → ℤ) : Prop where
+/-- The common rank is bounded below by the number of negative signs and above by that number
+and the weight at each infinite place. The former name `ExchangeRange` refers to the range of
+ranks in the exchange identity. -/
+structure RankBoundsFromWeightAndSignature {n ι : Type*} [Fintype n] (signs : n → ℤˣ) (μ : ι → ℤ) : Prop where
   /-- The common rank is at least two more than twice its number of negative signs. -/
   rankLower : 2 * negCount signs + 2 ≤ card n
   /-- The weight at each infinite place bounds the common rank. -/
@@ -77,5 +83,54 @@ noncomputable abbrev ramifiedThetaIntegral {E n a : Type} [Field E] [CMType E] [
     (Φ : Matrix a n (LocProd 𝔠.ramifiedPlaces) → ℂ) : G E s → ℂ :=
   thetaIntegral W V (rankTwist 𝔠.character⁻¹ n) (rankTwist 𝔠.character⁻¹ n)
     (localDatum W V v Φ 𝔠.readsAt)
+
+section TransposedData
+
+open Matrix WeilData SemilocalField
+
+variable {E : Type} [Field E] [CMType E] [WeilData E] {n a : Type}
+  [Fintype n] [DecidableEq n] [Fintype a] [DecidableEq a]
+  {s : n → ℤˣ} {t : a → ℤˣ} {μ : NumberField.InfinitePlace E → ℤ}
+  (W : Space E n s) (V : Space E a t) (𝔠 : SplitTameChar E μ)
+
+/-- The theta integral on `U(W)` obtained by transposing the finite column function and reading it
+at the conjugates of the ramified places of `𝔠`. The characters are the rank twist of
+`ν = 𝔠.character` on the common side and the splitting character to the power `rk V` on the
+integrated side. The real Fock vector is `v`. -/
+noncomputable abbrev conjugateRamifiedThetaIntegral
+    (v : (Fock.isVacuum_realVac (ε := realSigns E (homSigns s t))).Model)
+    (Ψ : Matrix n a (LocProd 𝔠.ramifiedPlaces) → ℂ) : G E s → ℂ :=
+  thetaIntegral W V (rankTwist 𝔠.character n) (upsilonU1 ^ card a)
+    (localDatum W V v (fun y : Matrix a n (LocProd 𝔠.ramifiedPlaces) ↦ Ψ yᵀ) 𝔠.readsAt.star)
+
+end TransposedData
+
+section StandardData
+
+open Matrix WeilData SemilocalField Space
+
+variable {E : Type} [Field E] [CMType E] [WeilData E] {a b m : Type}
+  [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] [Fintype m] [DecidableEq m]
+  {t : a → ℤˣ} {t' : b → ℤˣ} {r : m → ℤˣ} (X : Space E m r)
+  (V : Space E a t) (V' : Space E b t') {μ : NumberField.InfinitePlace E → ℤ}
+  (𝔠 : SplitTameChar E μ)
+
+/-- The squared absolute value at `1` of the theta integral `ramifiedThetaIntegral` of the pair `(X, X)`, for
+the real vector `v` and the datum `χ⁻¹ ∘ det` on integral invertible matrices, divided by `L_*(e)`
+with `e` half the rank of `X`, rounded down. Here `L_*(e) = lValueProdInt 𝔠 e` is
+`∏_{w ∈ S} q_w ^ (e ^ 2) ∏_{1 ≤ i ≤ e} |L^S(i, ν)| ^ 2` for `ν = 𝔠.character` and
+`S = 𝔠.ramifiedPlaces`. -/
+noncomputable def normalizedEqualRankPeriod
+    (v : Heisenberg.IsVacuum.Model (Fock.realHeisenberg (realSigns E (homSigns r r)))) : ℝ :=
+  ‖ramifiedThetaIntegral X X 𝔠 v (stdColDatum 𝔠.semilocalChar 1) 1‖ ^ 2 / lValueProdInt 𝔠 (card m / 2)
+
+/-- The two theta integrals on standard row and column data for a fixed character and coefficient. -/
+def StandardExchangeAt {μ : NumberField.InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) (σ : b ⊕ a ≃ m)
+    (v : PairFock E r t) (y : PairFock E r t') (c : ℂ) : Prop :=
+  ∀ z : Matrix b m (LocProd 𝔠.ramifiedPlaces), IsIntMatrix O z →
+    ramifiedThetaIntegral X V 𝔠 v (stdRowDatum σ 𝔠.semilocalChar z) =
+      c • conjugateRamifiedThetaIntegral X V' 𝔠 y (stdColDatum 𝔠.semilocalChar z)
+
+end StandardData
 
 end New.Exchange

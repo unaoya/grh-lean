@@ -1,6 +1,6 @@
 module
 
-public import Lib.Base
+public import Lib.Base -- shake: keep
 
 /-!
 # The Pieri cone, the step map and the slab: interlacing and volume of the cone

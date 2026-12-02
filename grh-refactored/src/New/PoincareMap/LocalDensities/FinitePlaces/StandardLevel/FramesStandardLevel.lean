@@ -2,13 +2,9 @@ module
 
 public import Lib.SiegelWeil.OneVector.StandardQuadrics
 public import New.PoincareMap.LocalDensities.Places.QuadricPlancherel
-public import New.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.BesselFiniteDepth
+public import New.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.BesselFiniteDepth -- shake: keep
 public import New.PoincareMap.LocalDensities.FinitePlaces.StandardLevel.BesselStandardLevel
-public import New.PoincareMap.Terms.Setting.BesselLevelStructure
 public import Lib.Adelic.SemilocalAnalysis.LocalFactors
-public import Lib.Shimura.HeckeTower.HeckeData
-public import New.PoincareMap.Terms.Setting.FillingDataAndTerms
-public import New.ThetaFunction.Vacuum.AdelicRepresentatives
 
 /-!
 # Place data and gauges at a finite place from the lattice of integral vectors

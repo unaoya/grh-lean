@@ -1,16 +1,8 @@
 module
 
 public import New.ThetaLift.ChainDatumExpansion
-public import New.ThetaLift.GoodProjectionLifts
 public import New.UpperBound.Size.ChainSize
-public import New.AutomorphicForm.GoodProjection
-public import New.ThetaLift.RowChain
-public import New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm
-public import New.NumberTheory.Fields.FieldSizes.JetSizeBound
-public import New.NumberTheory.Size.PrimeSumBounds
-public import New.AutomorphicForm.ClassCounts.ClassNumberBounds
 public import New.NumberTheory.Size.PrimeLossBounds
-public import New.AutomorphicForm.ClassCounts.ClassCount
 public import New.NumberTheory.Size.PrimeSumRemainder
 public import New.AutomorphicForm.ExponentialSupremum
 

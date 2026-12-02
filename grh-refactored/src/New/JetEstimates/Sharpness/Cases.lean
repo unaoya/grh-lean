@@ -2,16 +2,15 @@ module
 
 public import New.ThetaFunction.FormalGroup.Couplings
 public import New.NumberTheory.Size.NearPairs
-public import New.ThetaFunction.Vacuum.Scale
+public import New.ThetaFunction.Vacuum.Scale -- shake: keep
 
 /-!
 # The valuation bound `v(l!) + val₁₂(l) ≤ S_p + 2 ∑ v(B_τ)` for every prime
 
 Let `w` be a tight frame of length `M` with a linear form of unit coefficients, and let `val₆` and
 `val₁₂` be the least valuations on six and twelve copies along `w`. This file proves the bound
-`v(l!) + val₁₂(l) ≤ S_p + 2 ∑ v(B_τ)` for every prime `p` and every degree `l` near the weights,
-that is, with `κ(τ) ≤ l_τ ≤ κ(τ) + x ^ 42` at all places `τ`. Here `v` is the `p`-adic valuation,
-`l! = ∏ l_τ!`, and `x = D.x` is the length of the prime sum.
+`v(l!) + val₁₂(l) ≤ S_p + 2 ∑ v(B_τ)` for every prime `p` and every degree `l` satisfying `New.Data.SharpnessDegreeConditions`.
+Here `v` is the `p`-adic valuation and `l! = ∏ l_τ!`.
 
 ## Main definitions and results
 
@@ -100,6 +99,7 @@ conjugate of `D.piMBar`. -/
 noncomputable def taylorScale (D : Data P) : ℂ_[p] :=
   ιₚ (P.periodFactor D.towerExp * conj (D.piMBar : ℂ))
 
+/-- The product of `D.piMBar` with its complex conjugate is `D.M`. -/
 lemma piMBar_mul_conj (D : Data P) : D.piMBar * conj (D.piMBar : ℂ) = D.M := by
   simpa [M] using congrArg (fun z : 𝓞 P.K ↦ (z : ℂ)) D.piMBar_mul_star
 
@@ -299,16 +299,33 @@ structure IsNearWeights (D : Data P) (l : D.Φ × Unit →₀ ℕ) : Prop where
   /-- The degree at `τ` exceeds the weight `κ(τ)` by at most `x ^ 42`. -/
   le_weight_add (τ : D.Φ) : l (τ, ()) ≤ (D.weight τ : ℝ) + D.x ^ 42
 
-/-- If the degree `l` is near the weights, that is, `κ(τ) ≤ l_τ ≤ κ(τ) + x ^ 42` at all places `τ`,
-then each `l_τ` is at most `2 b`, where `b = D.b` is the weight at the `b`-places. -/
-lemma le_two_mul_b (D : Data P) {l : D.Φ × Unit →₀ ℕ} (hl : D.IsNearWeights l)
-    (place : D.Φ × Unit) : l place ≤ 2 * D.b :=
-  (hl.le_weight_add place.1).trans (D.weight_add_x_pow_le_two_mul_b place.1)
+/-- The local degree bounds and the loss-product valuation needed for the sharpness argument. -/
+def SharpnessDegreeConditions (D : Data P) (l : D.Φ × Unit →₀ ℕ) : Prop :=
+  (∀ τ : D.Φ, (D.weight τ : ℝ) ≤ l (τ, ())) ∧
+  (∀ τ : D.Φ, (l (τ, ()) : ℝ) ≤ 2 * D.b) ∧
+  (∀ τ : D.Φ, (l (τ, ()) : ℝ) ≤ (D.weight τ : ℝ) + D.lossFactorCount) ∧
+  ∀ (p : ℕ) [Fact p.Prime], p ≤ D.k → ∀ τ : D.Φ,
+    3 * (D.logB + 2) + ((l (τ, ()) : ℝ) - D.weight τ) +
+      1 + l₀ D.towerExp * (D.a / D.x₁) + 2 * D.b / (D.k * p) ≤
+        padicValNat p (D.lossProduct (l (τ, ())))
 
-/-- Let `p` be a prime with `D.k < p`, and let the degree `l` be near the weights. Then at each
+/-- The uniform degree window supplies the local conditions for the sharpness argument. -/
+lemma IsNearWeights.toSharpnessDegreeConditions {D : Data P} {l : D.Φ × Unit →₀ ℕ}
+    (hl : D.IsNearWeights l) : D.SharpnessDegreeConditions l := by
+  refine ⟨hl.weight_le, fun τ ↦ (hl.le_weight_add τ).trans (D.weight_add_x_pow_le_two_mul_b τ),
+    fun τ ↦ (hl.le_weight_add τ).trans (add_le_add_right D.x_pow_le_lossFactorCount _), ?_⟩
+  intro p _ hp τ
+  linarith [hl.le_weight_add τ, D.error_le_padicValNat_lossProduct hp (l (τ, ()))]
+
+/-- The degree at each place is at most twice the weight at the `b`-places. -/
+lemma le_two_mul_b (D : Data P) {l : D.Φ × Unit →₀ ℕ} (hl : D.SharpnessDegreeConditions l)
+    (place : D.Φ × Unit) : l place ≤ 2 * D.b :=
+  hl.2.1 place.1
+
+/-- Let `p` be a prime with `D.k < p` and let `l` satisfy the local sharpness conditions. At each
 place `τ` the number `⌊(l_τ - n♯)₊ / p⌋` is at most `n♯ = D.lossFactorCount = ⌈6 * D.b / D.k⌉`. -/
 lemma div_le_lossFactorCount (D : Data P) {p : ℕ} [Fact p.Prime] {l : D.Φ × Unit →₀ ℕ}
-    (hl : D.IsNearWeights l) (hk : D.k < p) (place : D.Φ × Unit) :
+    (hl : D.SharpnessDegreeConditions l) (hk : D.k < p) (place : D.Φ × Unit) :
     (l place - D.lossFactorCount) / p ≤ D.lossFactorCount := by
   have hk_pos : (0 : ℝ) < D.k := mod_cast D.k_pos
   rw [← cast_le (α := ℝ)]
@@ -334,13 +351,13 @@ lemma posPart_le_localPrimeSum (D : Data P) {p : ℕ} [Fact p.Prime] (h_inert : 
     _ = D.localPrimeSum p (D.weight τ) τ := by
       rw [localPrimeSum, piPrimeValuation_of_ne h_ne, one_mul]
 
-/-- Let `p > D.k` be a prime that is inert in `ℚ(√-d)` and let the degrees `l_τ` lie between the
-weights `κ(τ) = D.weight τ` and `κ(τ) + D.x ^ 42`. Put `i_τ = ⌊(l_τ - n♯)₊ / p⌋` with
+/-- Let `p > D.k` be a prime that is inert in `ℚ(√-d)` and let the degrees `l_τ` satisfy the local
+sharpness conditions at the weights `κ(τ) = D.weight τ`. Put `i_τ = ⌊(l_τ - n♯)₊ / p⌋` with
 `n♯ = D.lossFactorCount = ⌈6 b / k⌉`, and `j_τ = min i_τ l_(-p τ)` with the partner `-p τ` of `τ`.
 Then `v(l_τ!) - j_τ` exceeds the local prime sum `D.localPrimeSum p κ(τ) τ = ∑ (κ(τ) / p ^ e - κ(-p
 ^ e τ))₊` (over odd `e`) by at most `2 v(B_τ)`. -/
 lemma padicValNat_factorial_sub_min_le (D : Data P) {p : ℕ} [Fact p.Prime] {l : D.Φ × Unit →₀ ℕ}
-    (hl : D.IsNearWeights l) (h_inert : chiK P.d p = -1) (hk : D.k < p) (τ : D.Φ) :
+    (hl : D.SharpnessDegreeConditions l) (h_inert : chiK P.d p = -1) (hk : D.k < p) (τ : D.Φ) :
     (padicValNat p (l (τ, ()))! : ℝ) -
         (min ((l (τ, ()) - D.lossFactorCount) / p) (l (P.partner D.towerExp p 1 τ, ())) : ℕ) ≤
       D.localPrimeSum p (D.weight τ) τ + 2 * padicValNat p (D.lossProduct (l (τ, ()))) := by
@@ -356,22 +373,22 @@ lemma padicValNat_factorial_sub_min_le (D : Data P) {p : ℕ} [Fact p.Prime] {l 
       _ ≤ i + 2 * padicValNat p B := by lia
   have h_sub_le_weight : ((l (τ, ()) - D.lossFactorCount : ℕ) : ℝ) ≤ D.weight τ := by
     rw [cast_le, tsub_le_iff_right, ← cast_le (α := ℝ), cast_add]
-    linarith [hl.le_weight_add τ, D.x_pow_le_lossFactorCount]
+    exact hl.2.2.1 τ
   have h_quot : (i : ℝ) ≤ D.weight τ / p := by grw [hi, cast_div_le, h_sub_le_weight]
   have h_min : (i : ℝ) - (min i (l (P.partner D.towerExp p 1 τ, ())) : ℕ) ≤
       (D.weight τ / p - D.weight (P.partner D.towerExp p 1 τ) : ℝ)⁺ := by
     rw [cast_min, ← max_sub_sub_left, sub_self]
-    exact max_le (posPart_nonneg _) ((sub_le_sub h_quot (hl.weight_le _)).trans (le_posPart _))
+    exact max_le (posPart_nonneg _) ((sub_le_sub h_quot (hl.1 _)).trans (le_posPart _))
   rw [← cast_le (α := ℝ), cast_add, cast_mul, cast_ofNat] at h_val
   linarith [D.posPart_le_localPrimeSum h_inert τ]
 
-/-- The errors in Legendre's formula. Let `p ≥ 3` be prime, `v` the `p`-adic valuation, and let
-`l = ν' + ν'' + η` be a degree within `D.x ^ 42` above the weights `D.weight`. Then `v(l!)` exceeds
-`v(ν'! ν''! η!)` by at most `3 f (log b + 2)`, where `f = D.f` is the number of infinite places and
+/-- For `l = ν' + ν'' + η` and `p ≥ 3`, the factorial valuations satisfy
+`v(l!) ≤ v(ν'! ν''! η!) + 3 f (log b + 2)` when each degree is at most `2 b`.
+Here `f = D.f` is the number of infinite places and
 `log b = D.logB` is the logarithm of the weight `b = D.b` at the `b`-places; the number
 `3 (log b + 2)` bounds the valuation of a multinomial coefficient. -/
 lemma sum_padicValNat_factorial_le_add (D : Data P) {p : ℕ} [Fact p.Prime] {l : D.Φ × Unit →₀ ℕ}
-    (hl : D.IsNearWeights l) (hp3 : 3 ≤ p) {ν' ν'' η : D.Φ × Unit →₀ ℕ}
+    (hl : D.SharpnessDegreeConditions l) (hp3 : 3 ≤ p) {ν' ν'' η : D.Φ × Unit →₀ ℕ}
     (h_decomp : l = ν' + ν'' + η) :
     ∑ x : D.Φ × Unit, (padicValNat p (l x)! : ℝ) ≤
       ∑ x : D.Φ × Unit, (padicValNat p (ν' x)! : ℝ) +
@@ -388,7 +405,7 @@ lemma sum_padicValNat_factorial_le_add (D : Data P) {p : ℕ} [Fact p.Prime] {l 
 places `τ` of `v(π_p) ∑ (κ(τ) / p ^ e - κ(-p ^ e τ))₊` over `e ∈ I_p`, where `κ = D.weight` and
 `v(π_p)` is `1/2` for `p = d` and `1` otherwise. The set `I_p` consists of the odd numbers if `p`
 is inert in `ℚ(√-d)`, of all positive numbers if `p = d`, and is empty if `p` splits. Let
-`p ≤ k = D.k` be a prime and `l` a degree with `κ(τ) ≤ l_τ ≤ κ(τ) + x ^ 42`, `x = D.x`. Suppose
+`p ≤ k = D.k` be a prime and `l` a degree satisfying the local sharpness conditions. Suppose
 every near pair `(τ, e')` has `e' = e τ` and `j τ = ⌊l_τ / p ^ e'⌋`; near means that `e' ∈ I_p`,
 that `e' < l₀ / 2`, where `l₀` is the least power of `3` above `27 * D.towerExp`, and that `τ`
 and its partner `-p ^ e' * τ` are `b`-places, that is, lie in `D.bPlaces`, where the weight is
@@ -397,37 +414,37 @@ and its partner `-p ^ e' * τ` are `b`-places, that is, lie in `D.bPlaces`, wher
 `f = D.f` is the number of infinite places, `log b = D.logB` and `B_τ = D.lossProduct l_τ` is the
 product of the `n♯ = D.lossFactorCount` integers after `(l_τ - n♯)₊`. -/
 lemma gammaPrime_mul_degree_sub_le_localPrimeSumTotal_add (D : Data P) {p : ℕ} [Fact p.Prime]
-    {l : D.Φ × Unit →₀ ℕ} (hl : D.IsNearWeights l) (hk : p ≤ D.k) {e j : D.Φ → ℕ}
+    {l : D.Φ × Unit →₀ ℕ} (hl : D.SharpnessDegreeConditions l) (hk : p ≤ D.k) {e j : D.Φ → ℕ}
     (h_exponent : ∀ (τ : D.Φ) (e' : ℕ), D.IsNearPair p τ e' → e' = e τ)
     (h_floor : ∀ (τ : D.Φ) (e' : ℕ), D.IsNearPair p τ e' → j τ = l (τ, ()) / p ^ e') :
     gammaPrime P.d p * l.degree - ∑ τ : D.Φ, (j τ : ℝ) + 3 * D.f * (D.logB + 2) ≤
       D.localPrimeSumTotal p + ∑ τ : D.Φ, (padicValNat p (D.lossProduct (l (τ, ()))) : ℝ) := by
   set γ : ℝ := gammaPrime P.d p
   have hγ : γ ≤ 1 := gammaPrime_le_one P.d p
-  have h_excess : γ * l.degree ≤ γ * ∑ τ : D.Φ, (D.weight τ : ℝ) + ∑ _τ : D.Φ, D.x ^ 42 := by
+  have h_excess : γ * l.degree ≤ γ * ∑ τ : D.Φ, (D.weight τ : ℝ) + ∑ τ : D.Φ, ((l (τ, ()) : ℝ) - D.weight τ) := by
     simp only [Finsupp.degree_eq_sum, cast_sum, Fintype.sum_prod_type, Fintype.sum_unique, mul_sum,
       ← sum_add_distrib]
     refine sum_le_sum fun τ _ ↦ ?_
-    linarith [hl.le_weight_add τ, mul_le_of_le_one_left (sub_nonneg.2 (hl.weight_le τ)) hγ]
+    linarith [mul_le_of_le_one_left (sub_nonneg.2 (hl.1 τ)) hγ]
   have h_weights_sub_predicted :
       γ * ∑ τ : D.Φ, (D.weight τ : ℝ) - D.localPrimeSumTotal p ≤ ∑ τ : D.Φ, D.partnerMinSum p τ :=
     (D.mul_sum_weight_sub_localPrimeSumTotal p).trans_le <|
       mul_le_of_le_one_left (sum_nonneg fun τ _ ↦ D.partnerMinSum_nonneg τ)
         (piPrimeValuation_le_one P.d p)
-  have h_place (τ : D.Φ) : 3 * (D.logB + 2) + D.x ^ 42 + D.partnerMinSum p τ - j τ ≤
+  have h_place (τ : D.Φ) : 3 * (D.logB + 2) + ((l (τ, ()) : ℝ) - D.weight τ) + D.partnerMinSum p τ - j τ ≤
       padicValNat p (D.lossProduct (l (τ, ()))) := by
     have h_min : D.partnerMinSum p τ ≤ j τ + 1 + l₀ D.towerExp * (D.a / D.x₁) + 2 * D.b /
       (D.k * p) := by
       refine D.partnerMinSum_le (e₀ := e τ) (cast_nonneg _) fun e' he' ↦ ⟨h_exponent τ e' he', ?_⟩
-      calc (D.weight τ : ℝ) / p ^ e' ≤ l (τ, ()) / (p ^ e' : ℕ) := by grw [hl.weight_le τ, cast_pow]
+      calc (D.weight τ : ℝ) / p ^ e' ≤ l (τ, ()) / (p ^ e' : ℕ) := by grw [hl.1 τ, cast_pow]
         _ ≤ j τ + 1 := by grw [h_floor τ e' he', ← floor_div_eq_div (K := ℝ), ← lt_floor_add_one]
-    linarith [D.error_le_padicValNat_lossProduct hk (l (τ, ()))]
-  have h_sum : ∑ τ : D.Φ, (3 * (D.logB + 2) + D.x ^ 42 + D.partnerMinSum p τ - j τ) ≤
+    linarith [hl.2.2.2 p hk τ]
+  have h_sum : ∑ τ : D.Φ, (3 * (D.logB + 2) + ((l (τ, ()) : ℝ) - D.weight τ) + D.partnerMinSum p τ - j τ) ≤
       ∑ τ : D.Φ, (padicValNat p (D.lossProduct (l (τ, ()))) : ℝ) :=
     sum_le_sum fun τ _ ↦ h_place τ
   have h_count : ∑ _τ : D.Φ, 3 * (D.logB + 2) = 3 * D.f * (D.logB + 2) := by
     simp [mul_left_comm, mul_assoc]
-  simp only [sum_sub_distrib, sum_add_distrib, h_count] at h_sum
+  rw [sum_sub_distrib, sum_add_distrib, sum_add_distrib, h_count] at h_sum
   linarith
 
 /-- Let `p` be a prime that does not split in `ℚ(√-d)` and is at most `k = D.k = r + 1 - m` (the
@@ -449,13 +466,13 @@ lemma isCouplingFamily_of_isNearPair (D : Data P) {p : ℕ} [hp : Fact p.Prime]
       end_mem := by simpa only [h_end] using (he τ hτ).end_mem }
   exact h_pair.eq_and_eq_of_partner_eq hp.out h_nonsplit hk (he τ hτ) h_end
 
-/-- Let `p ≤ k = D.k` be a prime that does not split in `ℚ(√-d)` and `l` a degree between the
-weights `κ(τ) = D.weight τ` and `κ(τ) + x ^ 42`, `x = D.x`. For each `τ ∈ Φ₀` let `(τ, e τ)` be a
+/-- Let `p ≤ k = D.k` be a prime that does not split in `ℚ(√-d)` and `l` a degree satisfying
+the local sharpness conditions at the weights `κ(τ) = D.weight τ`. For each `τ ∈ Φ₀` let `(τ, e τ)` be a
 near pair. Then the couplings `z_τ ^ p ^ e τ * z_(-p ^ e τ * τ)`, each used `j τ = ⌊l_τ / p ^ e τ⌋`
 times, have total degree at most `l`; `powerDegree` and `partnerDegree` are the degrees of the first
 and of the second factors. -/
 lemma powerDegree_add_partnerDegree_le_of_isNearPair (D : Data P) {p : ℕ} [hp : Fact p.Prime]
-    {l : D.Φ × Unit →₀ ℕ} (hl : D.IsNearWeights l) (h_nonsplit : chiK P.d p ≠ 1) (hk : p ≤ D.k)
+    {l : D.Φ × Unit →₀ ℕ} (hl : D.SharpnessDegreeConditions l) (h_nonsplit : chiK P.d p ≠ 1) (hk : p ≤ D.k)
     {Φ₀ : Finset D.Φ} {e j : D.Φ → ℕ} (he : ∀ τ ∈ Φ₀, D.IsNearPair p τ (e τ))
     (hj : ∀ τ ∈ Φ₀, j τ = l (τ, ()) / p ^ e τ) :
     powerDegree p Φ₀ e j + partnerDegree (P.partner D.towerExp p) Φ₀ e j ≤ l := by
@@ -486,32 +503,42 @@ lemma powerDegree_add_partnerDegree_le_of_isNearPair (D : Data P) {p : ℕ} [hp 
   calc (j τ : ℝ) ≤ 2 * D.b / 2 := by
         grw [hj τ hτ₀, cast_div_le, D.le_two_mul_b hl, cast_pow, ← h_pow]
     _ ≤ D.weight t := by linarith [D.b_le_weight h_end_bPlace]
-    _ ≤ l (t, ()) := hl.weight_le t
+    _ ≤ l (t, ()) := hl.1 t
 
-/-- The map `τ ↦ -p ^ e * τ` from a place to its partner is a bijection. -/
-lemma partner_bijective (D : Data P) (p e : ℕ) : Function.Bijective (P.partner D.towerExp p e) :=
-  Group.mulLeft_bijective (P.placeOfInt D.towerExp (-p ^ e))
+/-- Left multiplication by the place of `-p ^ e` sends a place to its partner. The lemma
+`partner_bijective` expressed the invertibility of this multiplication. -/
+noncomputable def partnerEquiv (D : Data P) (p e : ℕ) : D.Φ ≃ D.Φ :=
+  Equiv.mulLeft (P.placeOfInt D.towerExp (-p ^ e))
 
-/-- Let `p` be a prime greater than `k = D.k`, and `l` a degree between the weights
-`κ(τ) = D.weight τ` and `κ(τ) + x ^ 42`, `x = D.x`. The couplings `z_τ ^ p * z_(-p τ)` at all places
+/-- At `τ`, the equivalence `partnerEquiv` evaluates to `P.partner D.towerExp p e τ`. -/
+@[simp]
+lemma partnerEquiv_apply (D : Data P) (p e : ℕ) (τ : D.Φ) :
+    D.partnerEquiv p e τ = P.partner D.towerExp p e τ := rfl
+
+/-- Let `p` be a prime greater than `k = D.k`, and let `l` satisfy the local sharpness conditions.
+The couplings `z_τ ^ p * z_(-p τ)` at all places
 `τ` are used `j τ = min ⌊(l_τ - n♯)₊ / p⌋ l_(-p τ)` times each. Together they have total degree at
 most `l`. -/
 lemma powerDegree_add_partnerDegree_le_of_k_lt (D : Data P) {p : ℕ} [Fact p.Prime]
-    {l : D.Φ × Unit →₀ ℕ} (hl : D.IsNearWeights l) (hk : D.k < p) {j : D.Φ → ℕ}
+    {l : D.Φ × Unit →₀ ℕ} (hl : D.SharpnessDegreeConditions l) (hk : D.k < p) {j : D.Φ → ℕ}
     (hj : ∀ τ : D.Φ, j τ = min ((l (τ, ()) - D.lossFactorCount) / p)
       (l (P.partner D.towerExp p 1 τ, ()))) :
     powerDegree p univ 1 j + partnerDegree (P.partner D.towerExp p) univ 1 j ≤ l := by
   classical
   -- At `t = -p τ` the two degrees add up to `p j_t + j_τ ≤ (l_t - n♯)₊ + min n♯ l_t = l_t`.
   rintro ⟨t, ⟨⟩⟩
-  obtain ⟨τ, rfl⟩ := (D.partner_bijective p 1).surjective t
+  let τ := (D.partnerEquiv p 1).symm t
+  have ht : P.partner D.towerExp p 1 τ = t := (D.partnerEquiv p 1).apply_symm_apply t
+  rw [← ht]
   have h_power : p * j (P.partner D.towerExp p 1 τ) ≤
       l (P.partner D.towerExp p 1 τ, ()) - D.lossFactorCount := by grw [hj, min_le_left, mul_div_le]
   have h_partner : j τ ≤ min D.lossFactorCount (l (P.partner D.towerExp p 1 τ, ())) := by
     grw [hj, D.div_le_lossFactorCount hl hk (τ, ())]
+  have h_inj {a b : D.Φ} : P.partner D.towerExp p 1 a = P.partner D.towerExp p 1 b ↔ a = b :=
+    (D.partnerEquiv p 1).injective.eq_iff
   have h_end : partnerDegree (P.partner D.towerExp p) univ 1 j (P.partner D.towerExp p 1 τ, ()) =
       j τ := by
-    simp [partnerDegree_apply, (D.partner_bijective p 1).injective.eq_iff, filter_eq']
+    simp [partnerDegree_apply, h_inj, filter_eq']
   rw [Finsupp.add_apply, powerDegree_apply_of_mem (mem_univ _), h_end, Pi.one_apply, pow_one]
   lia
 
@@ -535,10 +562,10 @@ lemma leastValLE_twelve_of_split (D : Data P) {p : ℕ} [Fact p.Prime] {l : D.Φ
 
 /-- Let `D` be admissible data for the parameters `P` and `p` a prime above `k = D.k = r + 1 - m`
 that is inert in `ℚ(√-d)`, `d = P.d`. Let `w` be a tight frame of length `M = D.M` with
-multiplicities `c`, and `l` a degree between the weights `κ(τ) = D.weight τ` and `κ(τ) + x ^ 42`.
+multiplicities `c`, and let `l` satisfy the local sharpness conditions.
 Then `v(l!) + val₁₂(l) ≤ S_p + 2 ∑ v(B_τ)`. -/
 lemma leastValLE_twelve_of_lt (D : Data P) {p : ℕ} [hp : Fact p.Prime] {l : D.Φ × Unit →₀ ℕ}
-    (hl : D.IsNearWeights l) [PadicPlace p] {J : Type} [Fintype J] {w : J → D.E} {c : J → ℕ}
+    (hl : D.SharpnessDegreeConditions l) [PadicPlace p] {J : Type} [Fintype J] {w : J → D.E} {c : J → ℕ}
     (hw : IsTightFrame w c D.M) (h_inert : chiK P.d p = -1) (hk : D.k < p) :
     P.cmCurve.LeastValLE (p := p) (P.resolutionForms D.towerExp w) c 12 l
       (D.localPrimeSumTotal p + 2 * ∑ x : D.Φ × Unit, (padicValNat p (D.lossProduct (l x)) : ℝ) -
@@ -550,9 +577,12 @@ lemma leastValLE_twelve_of_lt (D : Data P) {p : ℕ} [hp : Fact p.Prime] {l : D.
   have h_family : IsCouplingFamily (P.partner D.towerExp p) univ 1 := by
     refine ⟨fun _ _ ↦ odd_one, fun τ _ τ₁ _ e' he' h_odd h_end ↦ ?_⟩
     obtain rfl : e' = 1 := le_antisymm he' h_odd.pos
-    exact ⟨(D.partner_bijective p 1).injective h_end, rfl⟩
-  obtain ⟨η, h_decomp⟩ :=
-    exists_add_of_le (D.powerDegree_add_partnerDegree_le_of_k_lt (j := j) hl hk fun _ ↦ rfl)
+    exact ⟨(D.partnerEquiv p 1).injective h_end, rfl⟩
+  let ν := powerDegree p univ 1 j + partnerDegree (P.partner D.towerExp p) univ 1 j
+  let η := l - ν
+  have h_decomp : l = ν + η :=
+    (add_tsub_cancel_of_le (D.powerDegree_add_partnerDegree_le_of_k_lt (j := j) hl hk
+      fun _ ↦ rfl)).symm
   obtain ⟨ϖ, h_root⟩ := P.cmCurve.exists_formalParamScale (p := p)
   obtain ⟨hϖ, h_lam_unit, h_normal⟩ := D.hasNormalForm_resolutionForms_atRoot hw h_inert h_root
   have h_couple : P.cmCurve.LeastValLE (p := p) (P.resolutionForms D.towerExp w) c 6
@@ -610,11 +640,11 @@ lemma leastValLE_six_of_isNearPair (D : Data P) {p : ℕ} [Fact p.Prime] [PadicP
 /-- Let `D` be admissible data for the parameters `P`, with the CM field `E = D.E` and its places
 `τ ∈ D.Φ`, and `p ≤ k = D.k` a prime that does not split in `ℚ(√-d)`, `d = P.d`, with `ℂ` read in
 `ℂ_p` by the homomorphism `ιₚ` of `PadicPlace p`. Let `w` be a tight frame of length `M = D.M` with
-multiplicities `c` such that the form of `w i₀` has unit coefficients, and `l` a degree between the
-weights `κ(τ) = D.weight τ` and `κ(τ) + x ^ 42`. Then `v(l!) + val₁₂(l) ≤ S_p + ∑ v(B_τ)`. -/
+multiplicities `c` such that the form of `w i₀` has unit coefficients, and let `l` satisfy the local sharpness
+conditions. Then `v(l!) + val₁₂(l) ≤ S_p + ∑ v(B_τ)`. -/
 lemma leastValLE_twelve_localPrimeSumTotal_of_le (D : Data P) {p : ℕ} [hp : Fact p.Prime]
     {l : D.Φ × Unit →₀ ℕ}
-    (hl : D.IsNearWeights l) [PadicPlace p] {J : Type} [Fintype J] {w : J → D.E} {c : J → ℕ}
+    (hl : D.SharpnessDegreeConditions l) [PadicPlace p] {J : Type} [Fintype J] {w : J → D.E} {c : J → ℕ}
     (hw : IsTightFrame w c D.M)
     {i₀ : J} (h_unit : ∀ x : D.Φ × Unit, ‖(P.resolutionForms D.towerExp w i₀ x : ℂ_[p])‖ = 1)
     (h_nonsplit : chiK P.d p ≠ 1) (hk : p ≤ D.k) :
@@ -623,28 +653,38 @@ lemma leastValLE_twelve_localPrimeSumTotal_of_le (D : Data P) {p : ℕ} [hp : Fa
         ∑ x : D.Φ × Unit, (padicValNat p (l x)! : ℝ)) := by
   classical
   have h13 : 13 ≤ p := P.thirteen_le_of_chiK_ne_one hp.out h_nonsplit
-  -- `Φ₀` is the set of starts of near pairs `(τ, e τ)`; each is coupled `⌊l_τ / p ^ e τ⌋` times.
-  let Φ₀ : Finset D.Φ := {τ | ∃ e : ℕ, D.IsNearPair p τ e}
-  have h_start : ∀ τ ∈ Φ₀, ∃ e : ℕ, D.IsNearPair p τ e := fun τ hτ ↦ (mem_filter.1 hτ).2
-  let candidates (τ : D.Φ) := (range (l₀ D.towerExp)).filter (D.IsNearPair p τ)
-  let e (τ : D.Φ) := if h : (candidates τ).Nonempty then (candidates τ).min' h else 0
+  let pairs : Finset (D.Φ × ℕ) :=
+    (univ ×ˢ range (l₀ D.towerExp)).filter fun z ↦ D.IsNearPair p z.1 z.2
+  let Φ₀ := pairs.image Prod.fst
+  have mem_pairs (τ : D.Φ) (v : ℕ) : (τ, v) ∈ pairs ↔ D.IsNearPair p τ v := by
+    refine ⟨fun h ↦ (mem_filter.1 h).2, fun h ↦ mem_filter.2 ⟨?_, h⟩⟩
+    exact mem_product.2 ⟨mem_univ _, mem_range.2 (by have := h.two_mul_lt; omega)⟩
+  let e (τ : D.Φ) : ℕ := ∑ z ∈ pairs with z.1 = τ, z.2
+  have h_exponent (τ : D.Φ) (v : ℕ) (h_near : D.IsNearPair p τ v) : v = e τ := by
+    symm
+    refine sum_eq_single_of_mem (τ, v) (mem_filter.2 ⟨(mem_pairs τ v).2 h_near, rfl⟩) ?_
+    rintro ⟨τ', v'⟩ hz hne
+    obtain ⟨hz_pair, h_place : τ' = τ⟩ := mem_filter.1 hz
+    subst τ'
+    have h_eq := ((mem_pairs τ v').1 hz_pair).exponent_unique hp.out h_nonsplit hk h_near
+    exact (hne (Prod.ext rfl h_eq)).elim
   have he (τ : D.Φ) (hτ : τ ∈ Φ₀) : D.IsNearPair p τ (e τ) := by
-    obtain ⟨k, hk⟩ := h_start τ hτ
-    have hlt := hk.two_mul_lt
-    have h : (candidates τ).Nonempty := ⟨k, mem_filter.mpr ⟨mem_range.mpr (by omega), hk⟩⟩
-    simpa only [e, dite_eq_left h] using (mem_filter.mp ((candidates τ).min'_mem h)).2
+    obtain ⟨⟨t, v⟩, h_pair, h_place : t = τ⟩ := mem_image.1 hτ
+    subst t
+    have h_near := (mem_pairs τ v).1 h_pair
+    exact (h_exponent τ v h_near) ▸ h_near
   let j (τ : D.Φ) : ℕ := if τ ∈ Φ₀ then l (τ, ()) / p ^ e τ else 0
   have hj_mem : ∀ τ ∈ Φ₀, j τ = l (τ, ()) / p ^ e τ := fun τ hτ ↦ ite_eq_left hτ
   have h_mem {τ : D.Φ} {e' : ℕ} (h_near : D.IsNearPair p τ e') : τ ∈ Φ₀ :=
-    mem_filter.2 ⟨mem_univ τ, e', h_near⟩
-  have h_exponent (τ : D.Φ) (e' : ℕ) (h_near : D.IsNearPair p τ e') : e' = e τ :=
-    h_near.exponent_unique hp.out h_nonsplit hk (he τ (h_mem h_near))
+    mem_image.2 ⟨(τ, e'), (mem_pairs τ e').2 h_near, rfl⟩
   have h_floor (τ : D.Φ) (e' : ℕ) (h_near : D.IsNearPair p τ e') : j τ = l (τ, ()) / p ^ e' := by
     rw [h_exponent τ e' h_near, hj_mem τ (h_mem h_near)]
   set ν' : D.Φ × Unit →₀ ℕ := powerDegree p Φ₀ e j
   set ν'' : D.Φ × Unit →₀ ℕ := partnerDegree (P.partner D.towerExp p) Φ₀ e j
-  obtain ⟨η, h_decomp⟩ :=
-    exists_add_of_le (D.powerDegree_add_partnerDegree_le_of_isNearPair hl h_nonsplit hk he hj_mem)
+  let η := l - (ν' + ν'')
+  have h_decomp : l = ν' + ν'' + η :=
+    (add_tsub_cancel_of_le
+      (D.powerDegree_add_partnerDegree_le_of_isNearPair hl h_nonsplit hk he hj_mem)).symm
   set γ : ℝ := gammaPrime P.d p
   let v (ν : D.Φ × Unit →₀ ℕ) : ℝ := ∑ x : D.Φ × Unit, (padicValNat p (ν x)! : ℝ)
   have h_couple : P.cmCurve.LeastValLE (p := p) (P.resolutionForms D.towerExp w) c 6 (ν' + ν'')
@@ -669,10 +709,9 @@ lemma leastValLE_twelve_localPrimeSumTotal_of_le (D : Data P) {p : ℕ} [hp : Fa
   exact h_twelve.mono (by linarith)
 
 /-- Let `w` be a tight frame of length `M = D.M` with multiplicities `c` such that the form of
-`w i₀` has unit coefficients, and let `l` be a degree between the weights `κ(τ) = D.weight τ` and
-`κ(τ) + x ^ 42`. Then `v(l!) + val₁₂(l) ≤ S_p + 2 ∑ v(B_τ)`. -/
+`w i₀` has unit coefficients, and let `l` satisfy the local sharpness conditions. Then `v(l!) + val₁₂(l) ≤ S_p + 2 ∑ v(B_τ)`. -/
 lemma leastValLE_twelve (D : Data P) {p : ℕ} [Fact p.Prime] {l : D.Φ × Unit →₀ ℕ}
-    (hl : D.IsNearWeights l) [PadicPlace p] {J : Type} [Fintype J] {w : J → D.E} {c : J → ℕ}
+    (hl : D.SharpnessDegreeConditions l) [PadicPlace p] {J : Type} [Fintype J] {w : J → D.E} {c : J → ℕ}
     (hw : IsTightFrame w c D.M)
     {i₀ : J} (h_unit : ∀ x : D.Φ × Unit, ‖(P.resolutionForms D.towerExp w i₀ x : ℂ_[p])‖ = 1) :
     P.cmCurve.LeastValLE (p := p) (P.resolutionForms D.towerExp w) c 12 l

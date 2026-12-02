@@ -2,8 +2,6 @@ module
 
 public import New.Setting.AdmissibleData
 public import New.Setting.CMConstants.VacuumCMConstants
-public import Lib.CM.FiniteLattices
-public import Lib.Weil.ThetaFunctionals.CanonicalTheta
 
 /-!
 # Logarithmic bounds for the sizes of the data

@@ -3,34 +3,8 @@ module
 public import New.YoungDiagram.Parameters
 public import New.YoungDiagram.SteepParameters
 public import New.YoungDiagram.LiftIndicesAndLabels
-public import New.NumberTheory.Fields.SplitLevel.Residues
 public import New.YoungDiagram.LiftRanks
-public import Lib.ClassField.Avatar.HeckeBaseChange
-public import Lib.ClassField.HeckeCharacter.TameModulus
-public import Lib.GLn.Branching.IntegralMap
-public import Lib.Weil.DualPair.LevelModulus
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
-public import New.Setting.ResidueCharacterOrder
-public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
-public import Lib.General.LinearAlgebra.BlockEmbeddings
-public import Lib.Shimura.HeckeTower.HeckeData
-public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
-public import New.Setting.ScaleAndTowerBounds
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
-public import Lib.LocalGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
-public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
-public import Lib.General.LinearAlgebra.TensorChains
-public import New.YoungDiagram.Weights
-public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
-public import New.Lattice.GradedLattices
-public import Lib.Weil.Periods.Grading
-public import Lib.Adelic.AutomorphicForms.PAdicGauge
-public import Lib.Adelic.Unitary.NegativeSignCounts
-public import Lib.ClassField.HeckeCharacter.AlgebraicValues
-public import Lib.Weil.DualPair.WeilAction
 
 /-!
 # Steep numbering of the grid parameters

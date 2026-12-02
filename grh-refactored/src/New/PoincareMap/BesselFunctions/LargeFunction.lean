@@ -1,7 +1,7 @@
 module
 
 public import Lib.DiscreteSeries.Bessel.SchurBound
-public import New.PoincareMap.BesselFunctions.Periods.PositionGroup
+public import New.DiscreteSeries.StationaryPeriod
 public import New.PoincareMap.BesselFunctions.Average
 public import New.PoincareMap.BesselFunctions.Basic.BesselBasic
 
@@ -40,7 +40,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.PoincareMap.BesselFunctions.Periods.Periods` for related work. See
+See `New.DiscreteSeries.LaplaceMethod` for related work. See
 `Lib.DiscreteSeries.Bessel.UnipotentHaarMeasure` for sources.
 -/
 

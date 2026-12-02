@@ -37,7 +37,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.GoodTwists.LocalLoss.CrystallineDefect` for related work.
+See `New.GoodTwists.LiftRepresentations.CrystallineDefect` for related work.
 -/
 
 /-!

@@ -1,6 +1,6 @@
 module
 
-public import New.LowerBound.AuxiliaryForms.Turns
+public import New.LowerBound.AuxiliaryForms.TurnPeriodTransfer
 
 /-!
 # Turns on the diagonal, and the transfer of periods from the first path to the last

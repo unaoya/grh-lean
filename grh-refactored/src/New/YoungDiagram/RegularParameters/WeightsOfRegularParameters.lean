@@ -1,17 +1,7 @@
 module
 
 public import New.YoungDiagram.RegularParameters.CompatibleDiagramBoxes
-public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
-public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import Lib.Weil.DualPair.GaloisLaw
-public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
-public import New.Lattice.GradedLattices
-public import Lib.Weil.Periods.Grading
-public import Lib.Adelic.AutomorphicForms.PAdicGauge
-public import Lib.Adelic.Unitary.NegativeSignCounts
-public import Lib.ClassField.HeckeCharacter.AlgebraicValues
-public import Lib.General.LinearAlgebra.TensorChains
-public import Lib.Weil.DualPair.WeilAction
+public import Lib.Adelic.AutomorphicForms.PAdicGauge -- shake: keep
 
 /-!
 # Weights of regular parameters and bounds on boxes
@@ -182,9 +172,8 @@ lemma columnsFromHalves_spec {s : n → ℤˣ} (κ : Φ → ℕ → ℕ) {e : Φ
   rw [hcParameter, diagramWeight_apply]
   grind [h_parity w i]
 
-/-- If every `l w` is a parameter of gap `c` for the signs `s` (in particular, its entries are
-distinct and have the parity of `card n - 1`), then `l` is twice the Harish-Chandra parameter of
-some weight `(κ, e)`. -/
+/-- The minimum of `{0} ∪ {l w i / 2 + card n / 2 | i : n}`. This is the common cutoff used
+to recover the column multiplicities and the determinant exponent at the place `w`. -/
 noncomputable def regularParameterMinimum (l : Φ → n → ℤ) (w : Φ) : ℤ :=
   (insert 0 (univ.image fun i : n ↦ l w i / 2 + Fintype.card n / 2)).min' (insert_nonempty ..)
 

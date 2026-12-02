@@ -1,36 +1,10 @@
 module
 
 public import Lib.SiegelWeil.Tower.FiniteTateIntegral
-public import New.NumberTheory.Fields.ChosenPlaces.CriticalPairRamification
 public import New.NumberTheory.LValues.TwistRatio.CriticalPairRatio
 public import New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces
-public import New.NumberTheory.Fields.ChosenIdeles
-public import Lib.Weil.Seesaw
-public import New.NumberTheory.Fields.SplitLevel.Residues
 public import Lib.ClassField.Avatar.HeckeBaseChange
-public import Lib.ClassField.HeckeCharacter.TameModulus
-public import Lib.GLn.Branching.IntegralMap
-public import Lib.Weil.DualPair.LevelModulus
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
-public import New.Setting.ResidueCharacterOrder
-public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
-public import Lib.General.LinearAlgebra.BlockEmbeddings
-public import Lib.Shimura.HeckeTower.HeckeData
-public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
-public import New.Setting.ScaleAndTowerBounds
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
-public import Lib.LocalGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
-public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
-public import Lib.General.LinearAlgebra.TensorChains
-public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
-public import Lib.Weil.Periods.Grading
-public import Lib.Adelic.AutomorphicForms.PAdicGauge
-public import Lib.Adelic.Unitary.NegativeSignCounts
-public import Lib.ClassField.HeckeCharacter.AlgebraicValues
-public import Lib.Weil.DualPair.WeilAction
 
 /-!
 # Ratios of critical L-values
@@ -85,7 +59,7 @@ lemma ratio_ne_zero (p : D.CriticalPair) (ϑ : D.TameChar) (s : ℤˣ) : p.ratio
   have h_den : p.character⁻¹.L {w | D.IsChosen w} p.z ≠ 0 :=
     p.hasWeight.inv.L_ne_zero D.finite_isChosen (neg_ne_zero.2 p.neg_negWeight_ne_zero)
       p.one_le_cast_z
-  simpa [ratio] using And.intro h_num h_den
+  simpa [ratio, AutChar.lValueNormRatio] using And.intro h_num h_den
 
 /-- For a pair `p`, a tame character `ϑ` and a sign `s = ±1`, the ratio `p.ratio ϑ s`, a quotient
 of absolute values, is real: complex conjugation fixes it. -/
@@ -93,21 +67,14 @@ lemma star_ratio (p : D.CriticalPair) (ϑ : D.TameChar) (s : ℤˣ) :
     star (p.ratio ϑ s) = p.ratio ϑ s := by
   simp [ratio]
 
-/-- For a pair `p = (ν, z)`, a tame character `ϑ` and a sign `s = ±1`, the ratio `p.ratio ϑ s` of
-the absolute values of the `L`-values at `z` of `(ν ϑ ^ s)⁻¹` and of `ν⁻¹` is nonzero and real. -/
-lemma ratio_ne_zero_and_real (p : D.CriticalPair) (ϑ : D.TameChar) (s : ℤˣ) :
-    p.ratio ϑ s ≠ 0 ∧ star (p.ratio ϑ s) = p.ratio ϑ s :=
-  ⟨p.ratio_ne_zero ϑ s, p.star_ratio ϑ s⟩
-
 end New.Data.CriticalPair
 
 /-!
 ## Products of squared L-values of a twist
 
-The section opens with `New.Data.IsRegularFamily.heightLe_of_eq_zpow_mul`: for a family of twists
-with `IsRegularFamily`, a bound on the height of a family of numbers survives multiplication by
-powers of the norms of the moduli, such as the power in
-`New.Data.CriticalPair.lValueProd_eq_mul_prod_ratio_sq`.
+The twist modulus is disjoint from the chosen places. The ratios at `1 ≤ z ≤ p.z` express the
+product of squared twisted L-values in terms of the untwisted product and the norm of the twist
+modulus.
 -/
 
 namespace New.Data
@@ -130,7 +97,8 @@ lemma CriticalPair.ratio_lowerPoint (p : D.CriticalPair) (s : ℤˣ) (ϑ : D.Tam
     (p.lowerPoint z).ratio ϑ s =
       ‖(p.character * ϑ.toAutChar ^ (s : ℤ))⁻¹.L ({w : FinPlace D.E | D.IsChosen w} ∪ ϑ.Q) z‖ /
         ‖p.character⁻¹.L {w : FinPlace D.E | D.IsChosen w} z‖ := by
-  simp only [ratio, lowerPoint, inf_of_le_left (mem_Icc.1 hz).right,
+  simp only [ratio, AutChar.lValueNormRatio, Complex.ofReal_div, lowerPoint,
+    inf_of_le_left (mem_Icc.1 hz).right,
     sup_of_le_right (mem_Icc.1 hz).left]
 
 /-- Let `p` be a pair with character `ν`, let `ϑ` be a tame character of modulus `Q` and `s` a sign.

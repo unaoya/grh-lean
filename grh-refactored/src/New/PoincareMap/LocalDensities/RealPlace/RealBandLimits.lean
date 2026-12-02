@@ -1,6 +1,5 @@
 module
 
-public import Lib.Cohomology.Etale.Basic
 public import New.PoincareMap.LocalDensities.RealPlace.RealShells
 
 /-!

@@ -21,6 +21,7 @@ section Blocks
 variable {R R' r n : Type} [CommRing R] [CommRing R'] [Fintype r] [DecidableEq n] (ι : r ↪ n)
 
 omit [Fintype r] in
+/-- The entry `inclMatrix R ι a b` is zero when the row `a` lies outside the image of `ι`. -/
 lemma inclMatrix_apply_of_notMem_range {a : n} (ha : a ∉ Set.range ι) (b : r) :
     inclMatrix R ι a b = 0 :=
   one_apply_ne fun h : a = ι b ↦ ha ⟨b, h.symm⟩

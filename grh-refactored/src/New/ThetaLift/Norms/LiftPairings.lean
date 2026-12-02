@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaLift.Norms.VectorKernel
+public import New.ThetaLift.Norms.VectorKernel -- shake: keep
 public import Lib.SiegelWeil.RallisInner.Doubling
 
 /-!

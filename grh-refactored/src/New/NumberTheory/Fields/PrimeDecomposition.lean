@@ -355,14 +355,15 @@ def differentGenPhase (P : Parameters) (s : ℕ) : 𝓞 (P.E s) := by
   classical
   exact ∏ a ∈ (primitiveRoots (P.q₁ s) (𝓞 (P.E s))).erase (P.zetaInt s), P.zetaFactorPhase s a
 
-/-- The rewritten product of cyclotomic phases has norm one. -/
+/-- The product `P.differentGenPhase s` of the cyclotomic phases times its conjugate is `1`. -/
 lemma star_differentGenPhase_mul_self : star (P.differentGenPhase s) * P.differentGenPhase s = 1 := by
   classical
   rw [differentGenPhase, star_prod, ← prod_mul_distrib]
   exact prod_eq_one fun a ha ↦ (zetaFactorPhase_spec
     (isPrimitiveRoot_of_mem_primitiveRoots (mem_of_mem_erase ha))).1
 
-/-- Multiplication by the rewritten product makes the different generator real. -/
+/-- The relative different generator multiplied by `P.differentGenPhase s` is fixed by
+complex conjugation. -/
 lemma star_differentGenPhase_mul_relDifferentGen :
     star (P.differentGenPhase s * P.relDifferentGen s) = P.differentGenPhase s * P.relDifferentGen s := by
   classical

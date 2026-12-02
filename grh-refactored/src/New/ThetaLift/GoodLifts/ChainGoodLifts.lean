@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaLift.GoodLifts.LiftHeckePolynomials
+public import New.ThetaLift.GoodLifts.LiftHeckePolynomials -- shake: keep
 public import New.ThetaLift.GoodLifts.TwistGoodLifts
 public import New.ThetaLift.Descent.FalseLifts
 

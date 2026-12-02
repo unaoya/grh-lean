@@ -2,6 +2,7 @@ module
 
 public import New.NumberTheory.Size.LocalPrimeSums
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
+public import New.NumberTheory.PrimeSums
 
 /-!
 # Bounds for the size of the prime sums

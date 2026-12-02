@@ -31,12 +31,13 @@ def yCoordinateNumber (j : ℕ) : D.Y j ↪ ℕ :=
 def xCoordinateNumber (j : ℕ) : D.X j ↪ ℕ :=
   sumIndexNumber ⟨Fin.val, Fin.val_injective⟩ ⟨fun _ ↦ 0, fun _ _ _ ↦ Subsingleton.elim _ _⟩
 
-/-- Fix the grading and the hyperbolic plane for the middle double lift. -/
+/-- For `i < ϱ`, apply `middleDoubleLift` to the gradings of
+`Y (2 i)`, `Y (2 i + 1)` and `Y (2 i + 2)`. -/
 def middlePairData (i : ℕ) (hi : i < D.ϱ) :=
   middleDoubleLift (D.gradingY (2 * i)) (D.gradingY (2 * i + 1)) (D.gradingY (2 * i + 2))
     (by constructor <;> (try simp [gradingY]) <;> grind) (by simp; grind) (by grind)
 
-/-- Fix the grading and scaling for the last double lift. -/
+/-- Apply `lastDoubleLift` to the final three gradings, with `π_N * conj π_N = N`. -/
 def lastPairData (i : ℕ) (hi : D.ϱ = i) :=
   lastDoubleLift (D.gradingY (2 * i)) (D.gradingY (2 * i + 1))
     (D.lastGrading (M := 2 * i + 2) (by rw [D.m_eq_two_mul_varrho_add_two, hi]))
@@ -48,13 +49,13 @@ def pairAmbientNumber (i : ℕ) : ((D.Y (2 * i) ⊕ D.Y (2 * i + 2)) × D.Y (2 *
   productIndexNumber (sumIndexNumber (D.yCoordinateNumber (2 * i)) (D.yCoordinateNumber (2 * i + 2)))
     (D.yCoordinateNumber (2 * i + 1))
 
-/-- The adapted point for the middle double lift. -/
+/-- The adapted point of `middlePairData`, formed with the ambient order and the three definite basis orders. -/
 def middlePairPoint (i : ℕ) (hi : i < D.ϱ) :=
   (D.middlePairData i hi).evaluationPoint (D.pairAmbientNumber i) (D.xCoordinateNumber (2 * i))
     (D.xCoordinateNumber (2 * i + 1)) (D.xCoordinateNumber (2 * i + 2))
     ⟨fun _ ↦ 0, fun _ _ _ ↦ Subsingleton.elim _ _⟩
 
-/-- The adapted point for the last double lift. -/
+/-- The adapted point of `lastPairData`, using the same orders and an empty extra plane index. -/
 def lastPairPoint (i : ℕ) (hi : D.ϱ = i) :=
   (D.lastPairData i hi).evaluationPoint (D.pairAmbientNumber i) (D.xCoordinateNumber (2 * i))
     (D.xCoordinateNumber (2 * i + 1)) (D.xCoordinateNumber (2 * i + 2))
@@ -69,6 +70,17 @@ def doubleLiftEvalY (i : ℕ) :
   else if hi : D.ϱ = i then
     (D.lastPairData i hi).finEval (D.lastPairPoint i hi)
   else 0
+
+/-- Before the last pair, evaluate at the adapted point of `middlePairData`. -/
+lemma doubleLiftEvalY_of_lt (i : ℕ) (hi : i < D.ϱ) :
+    D.doubleLiftEvalY i = (D.middlePairData i hi).finEval (D.middlePairPoint i hi) :=
+  dite_eq_left hi
+
+/-- At the last pair, evaluate at the adapted point of `lastPairData`. -/
+lemma doubleLiftEvalY_of_eq (i : ℕ) (hi : D.ϱ = i) :
+    D.doubleLiftEvalY i = (D.lastPairData i hi).finEval (D.lastPairPoint i hi) := by
+  subst i
+  exact (dite_eq_right (lt_irrefl D.ϱ)).trans (dite_eq_left rfl)
 
 /-- The natural number `M ^ (f n²)`, with `M = p₀ p₁`, `f` the number of infinite places of `E` and
 `n = n_m` the rank `D.n D.m`. -/
@@ -116,7 +128,7 @@ lemma doubleLiftEvalY_inclXFin (i : ℕ) (hi : 2 * i + 1 + 1 ≤ 2 * D.ϱ + 1) (
   have hgₐ := R.evaluationPoint_isAdapted (D.pairAmbientNumber i) (D.xCoordinateNumber (2 * i))
     (D.xCoordinateNumber (2 * i + 1)) (D.xCoordinateNumber (2 * i + 2))
     ⟨fun _ ↦ 0, fun _ _ _ ↦ Subsingleton.elim _ _⟩
-  have hR : D.doubleLiftEvalY i = R.finEval gₐ := dite_eq_left hi'
+  have hR : D.doubleLiftEvalY i = R.finEval gₐ := D.doubleLiftEvalY_of_lt i hi'
   have h_emb : R.embX (1, u) = (1, u) := rfl
   -- `using!`: the two index types `2 * i + 1 + 1` and `2 * i + 2` agree only after unfolding.
   simpa only [hR, MonoidHom.map_one, Prod.mk_one_one, Module.End.one_apply] using!
@@ -163,15 +175,22 @@ lemma map_evaluatedDatum_of_conj_mem (ϑ : D.TameChar) (y : ∀ k : ℕ, Gf D.E 
   rw [fix_lower] at equivariant
   exact equivariant.symm
 
-/-- The evaluated data do not change if each `y k` is replaced by the chosen representative of its
-class modulo the level `levelY ϑ k`. -/
+/-- The evaluated data depend only on the classes of the inputs modulo their levels. -/
+lemma evaluatedDatum_eq_of_mk_eq (y' : ∀ k : ℕ, Gf D.E (D.Y k))
+    (hy : ∀ k, (y k : Gf D.E (D.Y k) ⧸ levelY ϑ k) = y' k) :
+    evaluatedDatum ϑ y' = evaluatedDatum ϑ y := by
+  let u (k : ℕ) : levelY ϑ k := ⟨(y k)⁻¹ * y' k, QuotientGroup.eq.1 (hy k)⟩
+  have h_mul (k : ℕ) : y' k = y k * (u k : Gf D.E (D.Y k)) := by simp [u]
+  funext i
+  simp [evaluatedDatum, translatedPointDatumY, h_mul, ← mk_mul_mk,
+    liftWeilFin_pointDatumY ϑ _ (u _).2 (u _).2]
+
+/-- Choosing a representative of each level class preserves the evaluated data. -/
 lemma evaluatedDatum_out :
     evaluatedDatum ϑ (fun k : ℕ ↦ (y k : Gf D.E (D.Y k) ⧸ levelY ϑ k).out) =
-      evaluatedDatum ϑ y := by
-  -- Each representative is `y k * u k` with `u k ∈ levelY ϑ k`, and such elements fix the data.
-  choose u out_eq using fun k : ℕ ↦ QuotientGroup.mk_out_eq_mul (levelY ϑ k) (y k)
-  simp [funext_iff, evaluatedDatum, translatedPointDatumY, out_eq, ← mk_mul_mk,
-    liftWeilFin_pointDatumY ϑ _ (u _).2 (u _).2]
+      evaluatedDatum ϑ y :=
+  evaluatedDatum_eq_of_mk_eq ϑ y _ fun k ↦
+    (QuotientGroup.out_eq' (y k : Gf D.E (D.Y k) ⧸ levelY ϑ k)).symm
 
 end New.Data
 

@@ -6,11 +6,11 @@ public import New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces
 public import New.NumberTheory.Fields.ChosenPlaces.PadicGeneratorNorm
 public import New.ThetaLift.Chain.ChainValuation
 public import New.AutomorphicForm.MarkedHeckeOperators
-public import New.JetEstimates.Divisibility.JetExponent
-public import New.JetEstimates.Kernels.ThetaLiftGauge
+public import New.UpperBound.Divisibility.GainComparison
+public import New.ThetaLift.Chain.SchurJetGauge
 public import New.ThetaLift.RankTwistSpaceCharacter
 public import New.ThetaLift.Chain.HeckeTransfer
-public import New.JetEstimates.Divisibility.NeighborLiftValuation
+public import New.UpperBound.Divisibility.NeighborLiftValuation
 
 /-!
 # Valuations of lifts at non-split primes
@@ -150,6 +150,17 @@ noncomputable def IsMarked.datumTransfer {p : ℕ} [Fact p.Prime] [PadicPlace p]
     Module.End ℂ (D.homX j).finitePart :=
   (L.map (hΛ.datumTransferAt ϑ j)).prod
 
+/-- The product of datum transfers over an empty list is the identity. -/
+@[simp]
+lemma IsMarked.datumTransfer_nil {p : ℕ} [Fact p.Prime] [PadicPlace p]
+    {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) (ϑ : D.TameChar) (j : ℕ) :
+    hΛ.datumTransfer ϑ j [] = 1 := rfl
+
+/-- For a list starting at `l`, the transfer at `l` acts after the transfer of the tail. -/
+lemma IsMarked.datumTransfer_cons {p : ℕ} [Fact p.Prime] [PadicPlace p]
+    {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ) (ϑ : D.TameChar) (j : ℕ) (l : Λ) (L : List Λ) :
+    hΛ.datumTransfer ϑ j (l :: L) = hΛ.datumTransferAt ϑ j l * hΛ.datumTransfer ϑ j L := rfl
+
 open scoped Classical in
 /-- Let `ϑ` be a twist and `Ψ` a weak chain datum for `ϑ`: the coefficients, on tuples `x = (x_j)`
 of finite adelic matrices, of a jointly invariant sum of the tensors `⊗_j D.translateDatum x j`. Let
@@ -158,9 +169,9 @@ above `p`. Let `L` be a list of distinct primes of `Λ`, and let `𝔯 = D.ceilL
 exponent with `m ≤ p ^ 𝔯` for `m = D.m` the number of lifts. The finite adelic unitary groups of the
 definite spaces `X_j` and `X_{j+1}` act by the twisted Weil action `ω` on the data of the theta lift
 `D.liftKernel ϑ j` from forms on `X_j` to forms on `X_{j+1}`; below this kernel is `k`, and `C e` is
-the composite of the first `e` lifts with data `D.translateDatum x`. There is a linear map `t` on
-the data with three properties for every `x` in the support of `Ψ`, where
-`newDatum = t (D.translateDatum x j)`.
+the composite of the first `e` lifts with data `D.translateDatum x`. The product
+`t = hΛ.datumTransfer ϑ j L` satisfies three identities and bounds on `x` in the support of `Ψ`,
+with `newDatum = t (D.translateDatum x j)`.
 * At `D.translateDatum x j`, `t` commutes with `ω (a, b)` for `b` in the maximal compact group
   `stdLevel`.
 * For a source form `y`, the lift by `newDatum` of `C j y` is `C (j + 1)` of the image of `y` under
@@ -202,7 +213,7 @@ lemma IsWeakChainDatum.datumTransfer_spec (H : IsWeakChainDatum ϑ Ψ)
   dsimp only
   induction L with
   | nil =>
-    simp only [IsMarked.datumTransfer, List.map_nil, List.prod_nil]
+    simp only [IsMarked.datumTransfer_nil]
     refine fun x hx ↦ ⟨by simp, fun y ↦ by simp [chain, compUpTo], fun g _ hg ↦ ?_⟩
     obtain ⟨hp_M, hp_N, -⟩ := hΛ.not_dvd_M_mul_N
     have h_standard : (D.translateDatum x j).val ∈ standardData (D.homX j) 1 :=
@@ -212,7 +223,8 @@ lemma IsWeakChainDatum.datumTransfer_spec (H : IsWeakChainDatum ϑ Ψ)
     obtain ⟨hl, hL⟩ : l ∉ L ∧ L.Nodup := List.nodup_cons.1 hL
     let t := hΛ.datumTransfer ϑ j L
     have htail := ih hL
-    rw [show hΛ.datumTransfer ϑ j L = t from rfl] at htail
+    have ht : hΛ.datumTransfer ϑ j L = t := rfl
+    rw [ht] at htail
     have t_comm x hx := (htail x hx).1
     have t_lift x hx := (htail x hx).2.1
     have t_raises x hx := (htail x hx).2.2
@@ -224,8 +236,9 @@ lemma IsWeakChainDatum.datumTransfer_spec (H : IsWeakChainDatum ϑ Ψ)
       liftTargetRep ϑ j
     let s : ℂ := D.heckeTransferScale p l.val
     intro x hx
-    rw [show hΛ.datumTransfer ϑ j (l :: L) =
-      (∑ i ≤ D.ceilLogLifts p, (c i * s) • heckeSplit ρ hl_split i) * t from rfl]
+    have h_at : hΛ.datumTransferAt ϑ j l =
+        ∑ i ≤ D.ceilLogLifts p, (c i * s) • heckeSplit ρ hl_split i := rfl
+    rw [hΛ.datumTransfer_cons, ht, h_at]
     let newDatum : (D.homX j).finitePart := t (D.translateDatum x j)
     have h_sph : newDatum ∈ levelSpace ρ (maxCompactAt (D.X (j + 1)) l.val) := by
       simp +contextual [ρ, newDatum, t_comm x hx,

@@ -98,7 +98,8 @@ noncomputable def integralCoeffSeries {p : ℕ} [Fact p.Prime] (F : ℂ_[p]⟦X�
     (hF : ∀ n : ℕ, ‖coeff n F‖ ≤ 1) : (valRingCp p)⟦X⟧ :=
   PowerSeries.mk fun n ↦ ⟨coeff n F, hF n⟩
 
-/-- Integrality bound used in `exists_seriesToCp_eq_and_C_dvd_sub`. -/
+/-- Each coefficient of `F` has norm at most one when its difference from the corresponding
+integral coefficient of `G` has norm at most `‖π.val‖`. -/
 lemma norm_coeff_le_one_of_congruent {p : ℕ} [Fact p.Prime] {π : valRingCp p} {F : ℂ_[p]⟦X⟧}
     {G : (valRingCp p)⟦X⟧} (h : ∀ n : ℕ, ‖coeff n F - (coeff n G).val‖ ≤ ‖π.val‖) (n : ℕ) :
     ‖coeff n F‖ ≤ 1 := by
@@ -106,7 +107,8 @@ lemma norm_coeff_le_one_of_congruent {p : ℕ} [Fact p.Prime] {π : valRingCp p}
     (IsUltrametricDist.norm_add_le_max (coeff n F - (coeff n G).val) (coeff n G).val).trans
       (max_le ((h n).trans π.property) (coeff n G).property)
 
-/-- The equality and divisibility in `exists_seriesToCp_eq_and_C_dvd_sub` for the explicit series. -/
+/-- The integral series `Ξ` with the coefficients of `F` satisfies `seriesToCp Ξ = F` and
+`C π ∣ Ξ - G` when the coefficient differences have norm at most `‖π.val‖`. -/
 lemma integralCoeffSeries_congruent {p : ℕ} [Fact p.Prime] {π : valRingCp p} {F : ℂ_[p]⟦X⟧}
     {G : (valRingCp p)⟦X⟧} (h : ∀ n : ℕ, ‖coeff n F - (coeff n G).val‖ ≤ ‖π.val‖) :
     let Ξ := integralCoeffSeries F (norm_coeff_le_one_of_congruent h)

@@ -2,7 +2,7 @@ module
 
 public import Lib.GaloisRep.Main.AttachedRepresentations
 public import Lib.General.NumberTheory.GaussValuation
-public import New.GoodTwists.Selmer.AuxiliaryPrimes
+public import New.GoodTwists.Selmer.AuxiliaryPrimes -- shake: keep
 
 /-!
 # Stickelberger systems
@@ -34,7 +34,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.GoodTwists.Selmer.TwistingTheorem` for related work.
+See `New.GoodTwists.Twisting.TwistingTheorem` for related work.
 -/
 
 @[expose] public section

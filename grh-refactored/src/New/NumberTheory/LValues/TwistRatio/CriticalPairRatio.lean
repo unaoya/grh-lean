@@ -1,6 +1,6 @@
 module
 
-public import Lib.ClassField.Avatar.HeckeBaseChange
+public import New.NumberTheory.LValues.TwistRatio.HeckeValueNormRatios
 public import New.NumberTheory.Fields.CriticalPairs
 
 /-!
@@ -29,8 +29,8 @@ variable {P : Parameters} {D : Data P}
 the chosen places and their conjugates. The numerator also omits those at the places `Q` of `ϑ` and
 their conjugates. -/
 noncomputable def CriticalPair.ratio (p : D.CriticalPair) (ϑ : D.TameChar) (s : ℤˣ := 1) : ℂ :=
-  (‖(p.character * ϑ.toAutChar ^ (s : ℤ))⁻¹.L ({w : FinPlace D.E | D.IsChosen w} ∪ ϑ.Q) p.z‖ /
-    ‖p.character⁻¹.L {w : FinPlace D.E | D.IsChosen w} p.z‖ : ℂ)
+  (p.character.lValueNormRatio (ϑ.toAutChar ^ (s : ℤ))
+    {w : FinPlace D.E | D.IsChosen w} ϑ.Q p.z : ℂ)
 
 end LValueRatio
 

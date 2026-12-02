@@ -1,10 +1,8 @@
 module
 
-public import Lib.CM.Sigma.Basic
 public import Lib.DiscreteSeries.Bessel.FrameFibre
 public import Lib.DiscreteSeries.ArchimedeanCells.FloorFibre
 public import Lib.DiscreteSeries.ArchimedeanCells.SphereFibres
-public import Lib.Weil.HeisenbergRepresentation.HeisenbergModel
 public import New.PoincareMap.BesselFunctions.Basic.BesselBasic
 public import New.PoincareMap.LocalDensities.Places.Correlations
 

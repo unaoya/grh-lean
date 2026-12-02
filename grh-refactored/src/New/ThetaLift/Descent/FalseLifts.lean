@@ -50,20 +50,9 @@ lemma DescentPair.invariantFormPairing_spec {E r n : Type} [Field E] [CMType E]
           ((stdSpace E n).formTranslation (O.columnCount, O.detExp) g y) = B x y := by
   -- By definition `innerAt σ` is the restriction of `smoothPairing` for the Gram form `G`, times
   -- the index of the level.
-  let G : (WeylIndex n O.columnCount → ℂ)
-    →ₛₗ[(↑σ⁻¹ : ℂ →+* ℂ).comp ((starRingEnd ℂ).comp (σ : ℂ →+* ℂ))]
-      (WeylIndex n O.columnCount → ℂ) →ₗ[ℂ] ℂ :=
-    Matrix.toLinearMapₛₗ₂' ℂ _ (RingHom.id ℂ) weylGramOver
-  have hG (γ : U (stdSpace E n).J) (u v : WeylIndex n O.columnCount → ℂ) :
-      G ((stdSpace E n).weightRep O.columnCount O.detExp γ u)
-        ((stdSpace E n).weightRep O.columnCount O.detExp γ v) =
-        G u v := by
-    -- After applying `σ` this is the invariance of `gramForm` on `σ`-conjugates.
-    apply σ.injective
-    simpa [G, Int.cast_comm, Matrix.toLinearMapₛₗ₂'_apply, gramForm_apply, dotProduct,
-      Matrix.mulVec, Finset.mul_sum] using gramForm_map_weightRep σ γ u v
   dsimp only [DescentPair.invariantFormPairing]
-  refine ⟨fun φ φ' ↦ ?_, fun g x y ↦ by simp only [LinearMap.smul_apply, smoothPairing_formTranslation]⟩
+  refine ⟨fun φ φ' ↦ ?_, fun g x y ↦ by
+    simp only [LinearMap.smul_apply, smoothPairing_formTranslation]⟩
   unfold LevelPlaces.LevelForm.innerAt
   rfl
 

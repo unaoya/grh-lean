@@ -42,7 +42,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.GoodTwists.Selmer.TwistingTheorem` and `New.GoodTwists.Selmer.Descent` for related work.
+See `New.GoodTwists.Twisting.TwistingTheorem` and `New.GoodTwists.Selmer.Descent` for related work.
 -/
 
 @[expose] public section

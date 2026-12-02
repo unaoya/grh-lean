@@ -52,6 +52,23 @@ lemma finAdeleRepresentativeModulo_spec {k N : ℕ} (basis : Module.Basis (Fin k
   · change algebraMap E (𝔸f E) ((N : E) * a) - x = (N : 𝔸f E) * (algebraMap E (𝔸f E) a - z)
     rw [mul_sub, h_scale, map_mul, map_natCast]
 
+/-- If the translated integral multiples modulo `N` lie in `U`, then the coordinatewise
+representative modulo `N`, embedded into the finite adeles, lies in `U`. -/
+lemma finAdeleVectorRepresentativeModulo_mem {E : Type*} [Field E] [NumberField E]
+    {k : ℕ} {n : Type*} (basis : Module.Basis (Fin k) ℤ (𝓞 E)) (x : n → 𝔸f E)
+    {U : Set (n → 𝔸f E)} {N : ℕ} (hN : N ≠ 0)
+    (hU : ∀ z ∈ Set.univ.pi (fun _ : n ↦ (Ô E : Set (𝔸f E))),
+      x + (N : 𝔸f E) • z ∈ U) :
+    (fun i ↦ algebraMap E (𝔸f E) (finAdeleRepresentativeModulo basis N (x i))) ∈ U := by
+  let z (i : n) := finAdeleRepresentativeError basis N (x i)
+  have h_mod (i : n) := finAdeleRepresentativeModulo_spec basis hN (x i)
+  have h_repr : (fun i ↦ algebraMap E (𝔸f E) (finAdeleRepresentativeModulo basis N (x i))) =
+      x + (N : 𝔸f E) • z := by
+    funext i
+    exact sub_eq_iff_eq_add'.mp (h_mod i).2
+  rw [h_repr]
+  exact hU z (mem_univ_pi.2 fun i ↦ (h_mod i).1)
+
 /-- Use the least integer modulus whose translated integral multiples stay in the neighborhood. -/
 noncomputable def finAdeleVectorRepresentative {k : ℕ} {n : Type*}
     (basis : Module.Basis (Fin k) ℤ (𝓞 E)) (x : n → 𝔸f E) {U : Set (n → 𝔸f E)}
@@ -67,15 +84,7 @@ lemma finAdeleVectorRepresentative_spec {k : ℕ} {n : Type*}
     (fun i ↦ algebraMap E (𝔸f E) (finAdeleVectorRepresentative basis x hU i)) ∈ U := by
   let h_zero := (show Continuous (fun y : n → 𝔸f E ↦ x + y) by fun_prop).tendsto' 0 x (add_zero x) hU
   let hK := isCompact_univ_pi fun _ : n ↦ (isCompact_Ô (E := E))
-  let N := minimumCompactMultiplier E hK h_zero
   obtain ⟨hN, h_small⟩ := minimumCompactMultiplier_spec E hK h_zero
-  let z (i : n) := finAdeleRepresentativeError basis N (x i)
-  have h_mod (i : n) := finAdeleRepresentativeModulo_spec basis hN (x i)
-  have h_repr : (fun i ↦ algebraMap E (𝔸f E) (finAdeleVectorRepresentative basis x hU i)) =
-      x + (N : 𝔸f E) • z := by
-    funext i
-    exact sub_eq_iff_eq_add'.mp (h_mod i).2
-  rw [h_repr]
-  exact h_small z (mem_univ_pi.2 fun i ↦ (h_mod i).1)
+  exact finAdeleVectorRepresentativeModulo_mem basis x hN h_small
 
 end New

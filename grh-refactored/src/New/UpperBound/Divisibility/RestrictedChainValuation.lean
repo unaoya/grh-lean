@@ -2,7 +2,7 @@ module
 
 public import New.AutomorphicForm.GaugeBounds
 public import New.ThetaLift.Chain.ChainValuation
-public import New.JetEstimates.Divisibility.StandardLiftValuation
+public import New.UpperBound.Divisibility.StandardLiftValuation
 
 /-!
 # Gauge bounds for the restricted chain of lifts

@@ -46,7 +46,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.GoodTwists.FirstOrder.RibetElement` for related work.
+See `New.GoodTwists.Denominators.RibetElement` for related work.
 -/
 
 @[expose] public section

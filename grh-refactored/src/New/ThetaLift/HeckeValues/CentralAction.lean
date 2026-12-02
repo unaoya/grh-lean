@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaLift.HeckeValues.CharacterLiftNorm
+public import New.ThetaLift.HeckeValues.CharacterLiftNorm -- shake: keep
 public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
 public import New.NumberTheory.Size.LocalPrimeSums
 public import New.AutomorphicForm.ShortForms

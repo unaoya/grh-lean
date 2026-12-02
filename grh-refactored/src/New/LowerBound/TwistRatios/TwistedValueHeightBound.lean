@@ -1,6 +1,7 @@
 module
 
-public import New.GoodTwists.Statement
+public import New.GoodTwists.RegularFamily
+public import New.Lattice.Heights.ModulusPowers
 
 /-!
 # Height of a twisted value
@@ -27,14 +28,10 @@ with `ℓ`-adic absolute value of `H * y ι` at most `ℓ ^ h ℓ` for every `ι
 most `c ≤ c'`, and each `y' ι` is zero or is `y ι` times an integer power of that norm, then `y'`
 has height at most `c'`. Only the exponent at the given place enters this formula. -/
 lemma IsRegularFamily.heightLe_of_eq_zpow_mul {c c' : ℝ} {y y' : PrimePadicIso → ℂ}
-    {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegularFamily θ) (h_height : HeightLe c y)
+    {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.IsRegularFamily θ D.regularRatioLogBound
+      D.regularProjectionLogBound D.regularDenominatorBound) (h_height : HeightLe c y)
     (hc : c ≤ c') (hy : ∀ ι : PrimePadicIso, y' ι ≠ 0 → ∃ k : ℤ, y' ι = (θ ι).normQ ^ k * y ι) :
     HeightLe c' y' := by
-  refine h_height.mono hc fun ι ↦ ?_
-  by_cases h_zero : y' ι = 0
-  · simp [h_zero]
-  · obtain ⟨k, hk⟩ := hy ι h_zero
-    rw [hk, map_mul, norm_mul, map_zpow₀, map_natCast, norm_zpow,
-      (hθ.coprime ι).norm_natCast_eq_one, one_zpow, one_mul]
+  exact h_height.of_eq_zpow_mul_of_coprime hc hθ.coprime hy
 
 end New.Data

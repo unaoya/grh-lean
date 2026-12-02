@@ -1,9 +1,6 @@
 module
 
 public import New.Setting.AdmissibleData
-public import New.Setting.CMConstants.VacuumCMConstants
-public import Lib.CM.FiniteLattices
-public import Lib.Weil.ThetaFunctionals.CanonicalTheta
 public import New.Setting.FieldsAndPlaces
 
 /-!

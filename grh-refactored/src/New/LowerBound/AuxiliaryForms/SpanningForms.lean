@@ -2,11 +2,11 @@ module
 
 public import New.LowerBound.AuxiliaryForms.DiagonalTurns
 public import New.LowerBound.AuxiliaryForms.FirstPath
-public import New.LowerBound.AuxiliaryForms.LastPath
+public import New.LowerBound.AuxiliaryForms.LastPathPeriods
 public import New.AutomorphicForm.Levels.FirstFactorModulus
 public import New.NumberTheory.Twist.TrivialTwist
 public import New.ThetaLift.AuxiliaryPair
-public import New.JetEstimates.Kernels.DefiniteKernelSize
+public import New.ThetaLift.Norms.DefiniteKernelSize -- shake: keep
 public import New.AutomorphicForm.ClassCounts.ClassNumberBounds
 public import New.AutomorphicForm.ClassCounts.ClassCount
 public import New.AutomorphicForm.ShortForms

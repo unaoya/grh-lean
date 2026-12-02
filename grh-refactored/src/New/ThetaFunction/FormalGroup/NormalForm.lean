@@ -429,9 +429,7 @@ modulo the maximal ideal of `𝒪 = valRingCp p` the series `∂Ξ / ∂z_y` has
 `z_x ^ p ^ e` with `e ∈ S` and `y = (pr e τ, i)` the partner of `x = (τ, i)` for `e`. -/
 lemma support_of_residue_coeff_pderiv_ne_zero (hS : 0 ∉ S) {y : Φ × c} {d : Φ × c →₀ ℕ}
     (h_ne : residue (valRingCp p) (coeff d (pderiv y (couplingSum S pr l))) ≠ 0) :
-    let e := Nat.log p d.degree
-    e ∈ S ∧ d.support.Nonempty ∧
-      ∀ x ∈ d.support, (pr e x.1, x.2) = y ∧ d = .single x (p ^ e) := by
+    ∃ e ∈ S, ∃ x : Φ × c, (pr e x.1, x.2) = y ∧ d = .single x (p ^ e) := by
   classical
   have h_some : ∃ e : S, coeff d (partnerPowerSum (p := p) pr e y) ≠ 0 := by
     by_contra! h_zero
@@ -439,10 +437,6 @@ lemma support_of_residue_coeff_pderiv_ne_zero (hS : 0 ∉ S) {y : Φ × c} {d : 
   obtain ⟨e, he⟩ := h_some
   obtain ⟨h_support, h_monomial⟩ := support_of_coeff_partnerPowerSum_ne_zero he
   obtain ⟨x, hx⟩ := h_support
-  have h_log : Nat.log p d.degree = e := by
-    rw [(h_monomial x hx).2, Finsupp.degree_single, Nat.log_pow (Fact.out : p.Prime).one_lt]
-  dsimp only
-  rw [h_log]
-  exact ⟨e.property, ⟨x, hx⟩, h_monomial⟩
+  exact ⟨e, e.property, x, (h_monomial x hx).1, (h_monomial x hx).2⟩
 
 end New

@@ -1,7 +1,7 @@
 module
 
 public import Lib.ClassField.GreenbergWiles.RelationsModL
-public import New.GoodTwists.FirstOrder.EvenClasses
+public import New.GoodTwists.FirstOrder.MaximalRealGalois
 
 /-!
 # Kummer maps
@@ -43,273 +43,6 @@ namespace New.Selmer
 open NumberField Cohomology IsCMField Function Fintype PadicInt Subgroup Finset DiscreteModule QZ
 
 variable {ℓ : ℕ} [ThePrime ℓ] {E : Type} [Field E] [CMFieldWithRoot5040 E]
-
-/-- The datum `x` (a prime of degree one, a place above it and a Frobenius element) is `ν`-split if
-its prime does not lie above `ℓ` and its Frobenius element fixes the `ℓ ^ ν`-th roots of unity. -/
-def IsNuSplitPlace (ν : ℕ) (x : FrobeniusDatum E) : Prop :=
-  (ℓ : 𝓞 E) ∉ x.place.asIdeal ∧ cyclotomicCharMod Ω (ℓ ^ ν) x.frob = 1
-
-/-- The prime of the maximal real subfield `F` below a prime of `E`. -/
-abbrev primeBelowPlus (w : FinPlace E) : FinPlace (maximalRealSubfield E) :=
-  w.below (maximalRealSubfield E)
-
-lemma primeBelowPlus_star (w : FinPlace E) : primeBelowPlus (star w) = primeBelowPlus w := by
-  ext x
-  have h_star : star (algebraMap _ (𝓞 E) x) = algebraMap _ (𝓞 E) x :=
-    Subtype.ext (mem_maximalRealSubfield_iff_star_eq.1 (x : maximalRealSubfield E).property)
-  change algebraMap _ (𝓞 E) x ∈ (star w).asIdeal ↔ algebraMap _ (𝓞 E) x ∈ w.asIdeal
-  rw [mem_star_place, h_star]
-
-lemma q_primeBelowPlus (x : FrobeniusDatum E) : (primeBelowPlus x.place).q = x.place.q :=
-  (x.prime_q.pow_eq_iff.1
-    (Ideal.absNorm_pow_inertiaDeg (primeBelowPlus x.place).asIdeal x.place.asIdeal)).left
-
-/-! ### Passing to the maximal real subfield -/
-
-variable (E) in
-/-- The inclusion of `G = Gal(Ω/E)` in `G_F = Gal(Ω/F)`, for `F` the maximal real subfield of
-`E`. -/
-def toGalPlus : Gal(Ω/E) →* Gal(Ω/maximalRealSubfield E) :=
-  AlgEquiv.restrictScalarsHom (maximalRealSubfield E)
-
-variable (E) in
-/-- The chosen complex conjugation `c` (`New.cmConj`) as an element of `G_F`. -/
-def conjPlus : Gal(Ω/maximalRealSubfield E) :=
-  { cmConj with
-    commutes' x := by
-      change cmConj (algebraMap E Ω x) = algebraMap E Ω x
-      rw [cmConj_algebraMap, mem_maximalRealSubfield_iff_star_eq.1 x.property] }
-
-lemma isOpenEmbedding_toGalPlus : Topology.IsOpenEmbedding (toGalPlus E) :=
-  isOpenEmbedding_galois_restrict (toGalPlus E) fun _ _ ↦ rfl
-
-lemma index_range_toGalPlus : (toGalPlus E).range.index = 2 := by
-  obtain ⟨-, -, h_index⟩ := isClosedEmbedding_galois_restrict (K := maximalRealSubfield E)
-    (L := E) (toGalPlus E) fun _ _ ↦ rfl
-  rw [h_index, Algebra.IsQuadraticExtension.finrank_eq_two]
-
-lemma isComplexConj_conjPlus : IsComplexConj (conjPlus E) := isComplexConj_cmConj
-
-lemma conjPlus_mul_self : conjPlus E * conjPlus E = 1 := isComplexConj_conjPlus.mul_self
-
-lemma isFrob_toGalPlus_iff {A : ClosurePlace} {q : ℕ} {g : Gal(Ω/E)} :
-    IsFrob A q (toGalPlus E g) ↔ IsFrob A q g := Iff.rfl
-
-/-- The inertia group in `G` of a place `A` of `Ω` is the preimage of the one in `G_F`. -/
-lemma toGalPlus_mem_inertiaGroup_iff {A : ClosurePlace} {g : Gal(Ω/E)} :
-    toGalPlus E g ∈ inertiaGroup Gal(Ω/maximalRealSubfield E) A ↔ g ∈ inertiaGroup Gal(Ω/E) A :=
-  Iff.rfl
-
-lemma cyclotomicChar_toGalPlus (g : Gal(Ω/E)) :
-    cyclotomicChar Ω ℓ (toGalPlus E g) = cyclotomicChar Ω ℓ g := rfl
-
-lemma toGalPlus_conjGal (g : Gal(Ω/E)) :
-    toGalPlus E (conjGal g) = conjPlus E * toGalPlus E g * conjPlus E := rfl
-
-/-- No complex conjugation lies in `Gal(Ω/E)`, because `E` is totally complex. -/
-lemma notMem_range_toGalPlus {c : Gal(Ω/maximalRealSubfield E)} (hc : IsComplexConj c) :
-    c ∉ (toGalPlus E).range := by
-  rintro ⟨s, rfl⟩
-  exact hc.false_of_isTotallyComplex (c := s)
-
-open Classical in
-/-- Choose the representative of the coset of the complex conjugation that fixes `E`. -/
-noncomputable def galPlusRepresentative (σ : Gal(Ω/maximalRealSubfield E)) :
-    Gal(Ω/maximalRealSubfield E) :=
-  if σ ∈ (toGalPlus E).range then σ else σ * conjPlus E
-
-open Classical in
-/-- The adjusted automorphism fixes each element of `E`. -/
-lemma galPlusRepresentative_fixes (σ : Gal(Ω/maximalRealSubfield E)) (x : E) :
-    (galPlusRepresentative σ) (algebraMap E Ω x) = algebraMap E Ω x := by
-  have h_mem : galPlusRepresentative σ ∈ (toGalPlus E).range := by
-    unfold galPlusRepresentative
-    split_ifs with hσ
-    · exact hσ
-    · rw [mul_mem_iff_of_index_two index_range_toGalPlus]
-      exact iff_of_false hσ (notMem_range_toGalPlus isComplexConj_conjPlus)
-  obtain ⟨g, hg⟩ := h_mem
-  rw [← hg]
-  exact g.commutes x
-
-/-- Remove the complex conjugation coset and view the result as an automorphism fixing `E`. -/
-noncomputable def ofGalPlus (σ : Gal(Ω/maximalRealSubfield E)) : Gal(Ω/E) :=
-  AlgEquiv.ofRingEquiv (f := (galPlusRepresentative σ).toRingEquiv) (galPlusRepresentative_fixes σ)
-
-open Classical in
-/-- Restricting scalars recovers the adjusted automorphism. -/
-lemma toGalPlus_ofGalPlus (σ : Gal(Ω/maximalRealSubfield E)) :
-    toGalPlus E (ofGalPlus σ) = if σ ∈ (toGalPlus E).range then σ else σ * conjPlus E :=
-  by ext x; rfl
-
-lemma toGalPlus_ofGalPlus_of_mem {σ : Gal(Ω/maximalRealSubfield E)}
-    (hσ : σ ∈ (toGalPlus E).range) : toGalPlus E (ofGalPlus σ) = σ :=
-  (toGalPlus_ofGalPlus σ).trans (ite_eq_left hσ)
-
-lemma toGalPlus_ofGalPlus_of_notMem {σ : Gal(Ω/maximalRealSubfield E)}
-    (hσ : σ ∉ (toGalPlus E).range) : toGalPlus E (ofGalPlus σ) = σ * conjPlus E :=
-  (toGalPlus_ofGalPlus σ).trans (ite_eq_right hσ)
-
-@[simp] lemma ofGalPlus_toGalPlus (g : Gal(Ω/E)) : ofGalPlus (toGalPlus E g) = g :=
-  isOpenEmbedding_toGalPlus.injective (toGalPlus_ofGalPlus_of_mem ⟨g, rfl⟩)
-
-/-- Let `F` be the maximal real subfield of the CM field `E`, let `Ω` be the algebraic closure of
-`ℚ` and `c` the chosen complex conjugation. The map `ofGalPlus : Gal(Ω/F) → Gal(Ω/E)`, which sends
-`g` and `g c` to `g` for `g ∈ Gal(Ω/E)`, is continuous. -/
-lemma continuous_ofGalPlus : Continuous (ofGalPlus (E := E)) := by
-  classical
-  -- The two cosets are open and closed, and the map is continuous on each.
-  have h_open : IsOpen ((toGalPlus E).range : Set Gal(Ω/maximalRealSubfield E)) :=
-    isOpenEmbedding_toGalPlus.isOpen_range
-  have h_front : frontier {σ : Gal(Ω/maximalRealSubfield E) | σ ∈ (toGalPlus E).range} = ∅ :=
-    IsClopen.frontier_eq ⟨(toGalPlus E).range.isClosed_of_isOpen h_open, h_open⟩
-  have h_cont : Continuous fun σ : Gal(Ω/maximalRealSubfield E) ↦
-      if σ ∈ (toGalPlus E).range then σ else σ * conjPlus E :=
-    continuous_id.if (fun σ hσ ↦ (h_front.subset hσ).elim) (by fun_prop)
-  exact isOpenEmbedding_toGalPlus.isInducing.continuous_iff.2
-    (h_cont.congr fun σ ↦ (toGalPlus_ofGalPlus σ).symm)
-
-/-- The map `ofGalPlus` from `G_F = G ∪ G c` to `G = Gal(Ω/E)`, which sends `g` and `g c` to `g`,
-is multiplicative up to replacing the second factor `s` by `conjGal s = c s c`. Here `c` is the
-chosen complex conjugation. -/
-lemma ofGalPlus_mul_eq_or (g h : Gal(Ω/maximalRealSubfield E)) :
-    ofGalPlus (g * h) = ofGalPlus g * ofGalPlus h ∨
-      ofGalPlus (g * h) = ofGalPlus g * conjGal (ofGalPlus h) := by
-  classical
-  have h_mem : g * h ∈ (toGalPlus E).range ↔
-      (g ∈ (toGalPlus E).range ↔ h ∈ (toGalPlus E).range) :=
-    mul_mem_iff_of_index_two index_range_toGalPlus
-  have h_cancel (σ : Gal(Ω/maximalRealSubfield E)) : conjPlus E * (conjPlus E * σ) = σ := by
-    simp [← mul_assoc, conjPlus_mul_self]
-  -- The first equation holds for `g ∈ G`, the second one for `g ∈ G c`; we compare in `G_F`.
-  by_cases hg : g ∈ (toGalPlus E).range
-  · refine .inl (isOpenEmbedding_toGalPlus.injective ?_)
-    simp [-MonoidHom.mem_range, toGalPlus_ofGalPlus, h_mem, hg, mul_assoc]
-  · refine .inr (isOpenEmbedding_toGalPlus.injective ?_)
-    simp [-MonoidHom.mem_range, toGalPlus_conjGal, toGalPlus_ofGalPlus, h_mem, hg, mul_assoc,
-      h_cancel, conjPlus_mul_self]
-
-/-- Let `E` be a CM field in the algebraic closure `Ω` of `ℚ` that contains a primitive `5040`-th
-root of unity, and let `F` be its maximal real subfield. Then `E / F` is unramified at the finite
-places: the inertia group in `Gal(Ω/F)` of a place `A` of `Ω` above a prime `v` of `F` lies in the
-image of the inclusion `toGalPlus E` of `Gal(Ω/E)` in `Gal(Ω/F)`. -/
-lemma inertiaGroup_le_range_toGalPlus (A : ClosurePlace) {v : FinPlace (maximalRealSubfield E)}
-    (hA : IsPlaceOver A v) :
-    inertiaGroup Gal(Ω/maximalRealSubfield E) A ≤ (toGalPlus E).range := by
-  intro g hg
-  by_contra h_notMem
-  -- Otherwise `g` acts on `E` as complex conjugation. There is an integer `y` of `E` such that
-  -- `y - star y` is a unit, and this unit would lie in the prime below `A`.
-  let w := hA.placeAbove (L := E)
-  have hw := (hA.placeAbove_spec (L := E)).1
-  obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
-  let y := HasPrimitiveRoot5040.skewUnitGenerator hζ.toInteger
-  have hy : IsUnit (y - star y) := HasPrimitiveRoot5040.skewUnitGenerator_spec hζ.toInteger_isPrimitiveRoot
-  have g_star : g (algebraMap E Ω (star (y : E))) = algebraMap E Ω y := by
-    have h_fix : toGalPlus E (ofGalPlus g) (algebraMap E Ω y) = algebraMap E Ω y :=
-      (ofGalPlus g).commutes y
-    rw [toGalPlus_ofGalPlus_of_notMem h_notMem] at h_fix
-    simpa [conjPlus] using h_fix
-  obtain ⟨-, h_inertia : ∀ z : Ω, A.valuation z ≤ 1 → A.valuation (g • z - z ^ 1) < 1⟩ := hg
-  have h_val : A.valuation (algebraMap E Ω (y - star y : 𝓞 E)) < 1 := by
-    simpa [g_star] using h_inertia (algebraMap E Ω (star (y : E)))
-      (A.valuation_le_one ⟨_, algebraMap_ringOfIntegers_mem A (star y)⟩)
-  exact w.asIdeal.notMem_of_isUnit hy ((hw (y - star y)).1 h_val)
-
-/-- Let `F` be the maximal real subfield of `E`, `G = Gal(Ω/E)` and `G_F = Gal(Ω/F)`. The map
-`ofGalPlus : G_F → G`, a left inverse of the inclusion, sends the inertia groups above a set `W` of
-primes of `F` into the inertia groups above the primes of `E` over `W`. -/
-lemma ofGalPlus_mem_inertiaAbove {W : Set (FinPlace (maximalRealSubfield E))}
-    {g : Gal(Ω/maximalRealSubfield E)} (hg : g ∈ inertiaAbove W) :
-    ofGalPlus g ∈ inertiaAbove (primeBelowPlus ⁻¹' W) := by
-  obtain ⟨v, hv, A, hA, hgA⟩ := hg
-  obtain ⟨s, rfl⟩ : ∃ s : Gal(Ω/E), toGalPlus E s = g := inertiaGroup_le_range_toGalPlus A hA hgA
-  let w := hA.placeAbove (L := E)
-  obtain ⟨hw, h_below⟩ : IsPlaceOver A w ∧ primeBelowPlus w = v := hA.placeAbove_spec (L := E)
-  rw [← h_below] at hv
-  exact ⟨w, hv, A, hw, by simpa using toGalPlus_mem_inertiaGroup_iff.1 hgA⟩
-
-variable (ℓ E) in
-/-- The character `cyc⁺` of `G_F`: the cyclotomic character times the quadratic character that
-cuts out `E`. It is `cyc` on `G` and `1` at `c`. -/
-def cyclotomicPlus : Gal(Ω/maximalRealSubfield E) →* ℤ_[ℓ]ˣ :=
-  .mk' (fun g : Gal(Ω/maximalRealSubfield E) ↦ cyclotomicChar Ω ℓ (ofGalPlus g)) fun g h ↦ by
-    rcases ofGalPlus_mul_eq_or g h with h_mul | h_mul <;> simp [h_mul]
-
-lemma cyclotomicPlus_apply (g : Gal(Ω/maximalRealSubfield E)) :
-    cyclotomicPlus ℓ E g = cyclotomicChar Ω ℓ (ofGalPlus g) := rfl
-
-lemma continuous_cyclotomicPlus : Continuous (cyclotomicPlus ℓ E) :=
-  ((continuous_cyclotomicChar ℓ).comp continuous_ofGalPlus).congr fun g ↦
-    (cyclotomicPlus_apply g).symm
-
-/-- The character `cyc⁺` is unramified off `ℓ`: it is `1` on the inertia groups above the primes of
-`F` that do not divide `ℓ`. -/
-lemma cyclotomicPlus_eq_one_of_mem_inertiaAbove {g : Gal(Ω/maximalRealSubfield E)}
-    (hg : g ∈ inertiaAbove (placesDividing (maximalRealSubfield E) ℓ)ᶜ) :
-    cyclotomicPlus ℓ E g = 1 := by
-  have h_mem : ofGalPlus g ∈ inertiaAbove (placesDividing E ℓ)ᶜ := by
-    simpa [placesDividing] using ofGalPlus_mem_inertiaAbove hg
-  exact (cyclotomicPlus_apply g).trans (cyclotomicChar_eq_one_of_mem_inertiaAbove h_mem)
-
-/-- The character `cyc⁺` of `G_F` is `1` at every complex conjugation. -/
-lemma cyclotomicPlus_eq_one_of_isComplexConj {c : Gal(Ω/maximalRealSubfield E)}
-    (hc : IsComplexConj c) : cyclotomicPlus ℓ E c = 1 := by
-  rw [cyclotomicPlus_apply, ← cyclotomicChar_toGalPlus,
-    toGalPlus_ofGalPlus_of_notMem (notMem_range_toGalPlus hc), map_mul,
-    hc.cyclotomicChar_eq_neg_one ℓ, isComplexConj_conjPlus.cyclotomicChar_eq_neg_one ℓ,
-    neg_mul_neg, one_mul]
-
-variable (ℓ E) in
-/-- The subgroup `G_ν` of the elements of `G` that fix the `ℓ ^ ν`-th roots of unity, as an open
-normal subgroup of `G_F`. -/
-def cyclotomicKerPlus (ν : ℕ) : OpenNormalSubgroup Gal(Ω/maximalRealSubfield E) :=
-  haveI : (toGalPlus E).range.Normal := normal_of_index_eq_two index_range_toGalPlus
-  .mk ⟨(toGalPlus E).range ⊓ (cyclotomicCharMod Ω (ℓ ^ ν)).ker,
-    isOpenEmbedding_toGalPlus.isOpen_range.inter isOpen_ker_cyclotomicCharMod.out⟩
-
-@[simp] lemma toGalPlus_mem_cyclotomicKerPlus_iff {ν : ℕ} {g : Gal(Ω/E)} :
-    toGalPlus E g ∈ cyclotomicKerPlus ℓ E ν ↔ cyclotomicCharMod Ω (ℓ ^ ν) g = 1 :=
-  and_iff_right ⟨g, rfl⟩
-
-variable (ℓ E) in
-/-- The character `cyc⁺` of `G_F` modulo `ℓ ^ ν`. -/
-def cyclotomicPlusMod (ν : ℕ) : Gal(Ω/maximalRealSubfield E) →* (ZMod (ℓ ^ ν))ˣ :=
-  (Units.map (toZModPow ν).toMonoidHom).comp (cyclotomicPlus ℓ E)
-
-lemma cyclotomicPlusMod_apply (ν : ℕ) (g : Gal(Ω/maximalRealSubfield E)) :
-    cyclotomicPlusMod ℓ E ν g = cyclotomicCharMod Ω (ℓ ^ ν) (ofGalPlus g) := by
-  simp [cyclotomicPlusMod, cyclotomicCharMod_prime_pow_eq, cyclotomicPlus_apply]
-
-lemma cyclotomicKerPlus_le_ker (ν : ℕ) :
-    (cyclotomicKerPlus ℓ E ν).toSubgroup ≤ (cyclotomicPlusMod ℓ E ν).ker := by
-  intro g hg
-  obtain ⟨s, rfl⟩ := (mem_inf.1 hg).left
-  simpa [cyclotomicPlusMod_apply] using toGalPlus_mem_cyclotomicKerPlus_iff.1 hg
-
-lemma isOpen_ker_cyclotomicPlusMod (ν : ℕ) :
-    IsOpen ((cyclotomicPlusMod ℓ E ν).ker : Set Gal(Ω/maximalRealSubfield E)) :=
-  isOpen_mono (cyclotomicKerPlus_le_ker ν) (cyclotomicKerPlus ℓ E ν).isOpen
-
-variable (ℓ E) in
-/-- The module `ℤ/ℓ^ν` with `G_F` acting by `(cyc⁺) ^ (-e)`. -/
-abbrev tateTwistPlus (ν e : ℕ) : DiscreteModule (ZMod (ℓ ^ ν)) Gal(Ω/maximalRealSubfield E) :=
-  .of (charRep (ZMod (ℓ ^ ν)) (cyclotomicPlusMod ℓ E ν ^ e)⁻¹)
-    (((Continuous.of_isOpen_ker _ (isOpen_ker_cyclotomicPlusMod ν)).pow e).inv.fst'.smul
-      continuous_snd)
-
-lemma tateTwistPlus_ρ (ν e : ℕ) (g : Gal(Ω/maximalRealSubfield E)) (a : ZMod (ℓ ^ ν)) :
-    (tateTwistPlus ℓ E ν e).ρ g a = ((cyclotomicPlusMod ℓ E ν g ^ e)⁻¹).val * a := rfl
-
-/-- An element of the kernel of `cyc⁺` modulo `ℓ ^ ν` acts trivially on `ℤ/ℓ^ν` twisted by
-`(cyc⁺) ^ (-e)`. -/
-lemma tateTwistPlus_ρ_eq_one {ν : ℕ} (e : ℕ) {g : Gal(Ω/maximalRealSubfield E)}
-    (hg : cyclotomicPlusMod ℓ E ν g = 1) : (tateTwistPlus ℓ E ν e).ρ g = 1 :=
-  LinearMap.ext fun a ↦ (tateTwistPlus_ρ ν e g a).trans (by simp [hg])
-
-lemma cyclotomicPlusMod_eq_one (ν : ℕ) {g : Gal(Ω/maximalRealSubfield E)}
-    (hg : cyclotomicPlus ℓ E g = 1) : cyclotomicPlusMod ℓ E ν g = 1 := by
-  simp [cyclotomicPlusMod, hg]
 
 section Kummer
 
@@ -478,22 +211,33 @@ structure HasKummerType (ν e : ℕ) (ψ : Gal(Ω/E) → ZMod (ℓ ^ ν)) : Prop
 
 namespace HasKummerType
 
-lemma map_one {ν e : ℕ} {ψ : Gal(Ω/E) → ZMod (ℓ ^ ν)} (hψ : HasKummerType ν e ψ) : ψ 1 = 0 := by
-  simpa using hψ.map_mul (a := 1) (b := 1) (_root_.map_one _) (_root_.map_one _)
+/-- On the cyclotomic kernel a Kummer-type function is a homomorphism to the additive residues. -/
+def restrictAddHom {ν e : ℕ} {ψ : Gal(Ω/E) → ZMod (ℓ ^ ν)} (hψ : HasKummerType ν e ψ) :
+    Additive (cyclotomicCharMod (Γ := Gal(Ω/E)) Ω (ℓ ^ ν)).ker →+ ZMod (ℓ ^ ν) :=
+  AddMonoidHom.mk' (fun g ↦ ψ (Additive.toMul g).val) fun g h ↦
+    hψ.map_mul (Additive.toMul g).property (Additive.toMul h).property
+
+/-- The value of a Kummer-type function at the identity is zero. -/
+lemma map_one {ν e : ℕ} {ψ : Gal(Ω/E) → ZMod (ℓ ^ ν)} (hψ : HasKummerType ν e ψ) : ψ 1 = 0 :=
+  hψ.restrictAddHom.map_zero
 
 /-- A function of Kummer type takes inverses to negatives on the elements that fix the
 `ℓ ^ ν`-th roots of unity. -/
 lemma map_inv {ν e : ℕ} {ψ : Gal(Ω/E) → ZMod (ℓ ^ ν)} (hψ : HasKummerType ν e ψ) {a : Gal(Ω/E)}
-    (ha : cyclotomicCharMod Ω (ℓ ^ ν) a = 1) : ψ a⁻¹ = -ψ a := by
-  rw [eq_neg_iff_add_eq_zero, ← hψ.map_mul (by simp [ha]) ha, inv_mul_cancel, hψ.map_one]
+    (ha : cyclotomicCharMod Ω (ℓ ^ ν) a = 1) : ψ a⁻¹ = -ψ a :=
+  hψ.restrictAddHom.map_neg (Additive.ofMul ⟨a, ha⟩)
 
 /-- A function of Kummer type takes powers to multiples on the elements that fix the `ℓ ^ ν`-th
 roots of unity. -/
 lemma map_pow {ν e : ℕ} {ψ : Gal(Ω/E) → ZMod (ℓ ^ ν)} (hψ : HasKummerType ν e ψ) {a : Gal(Ω/E)}
     (ha : cyclotomicCharMod Ω (ℓ ^ ν) a = 1) (n : ℕ) : ψ (a ^ n) = n * ψ a := by
-  induction n with
-  | zero => simp [hψ.map_one]
-  | succ n ih => rw [pow_succ, hψ.map_mul (by simp [ha]) ha, ih, Nat.cast_succ, add_one_mul]
+  let u : (cyclotomicCharMod (Γ := Gal(Ω/E)) Ω (ℓ ^ ν)).ker := ⟨a, ha⟩
+  have h_step : Additive.ofMul (u ^ n) = n • Additive.ofMul u := rfl
+  have h_power :
+      hψ.restrictAddHom (Additive.ofMul (u ^ n)) = n • hψ.restrictAddHom (Additive.ofMul u) :=
+    (congrArg hψ.restrictAddHom (h_step)).trans
+      (hψ.restrictAddHom.map_nsmul n (Additive.ofMul u))
+  exact h_power.trans (nsmul_eq_mul _ _)
 
 end HasKummerType
 
@@ -785,31 +529,61 @@ lemma natCast_dvd_sub_of_cast_eq {ν : ℕ} {a b : ZMod (ℓ ^ ν)}
   rw [← ZMod.natCast_val, ← ZMod.natCast_val, ZMod.natCast_eq_natCast_iff] at h
   simpa using map_dvd (Int.castRingHom (ZMod (ℓ ^ ν))) h.symm.dvd
 
-/-- The Kummer coefficient of a relation is the residue with the prescribed value at `1` in
-`ℚ / ℤ`. It is expressed as the sum of all residues with that value. -/
+/-- The residue `b` defines the character `a ↦ ab / m` of `ℤ/m`. -/
+def cyclicCharacter (m : ℕ) [NeZero m] :
+    ZMod m →ₗ[ZMod m] CharacterModule (ZMod m) :=
+  LinearMap.toSpanSingleton (ZMod m) _ (ofZMod m)
+
+lemma cyclicCharacter_apply (m : ℕ) [NeZero m] (b a : ZMod m) :
+    cyclicCharacter m b a = ofZMod m (a * b) := by
+  rw [mul_comm a b]
+  rfl
+
+/-- Every character of `ℤ/m` has a unique coefficient, determined by its value at `1`. -/
+noncomputable def cyclicCharacterEquiv (m : ℕ) [NeZero m] :
+    ZMod m ≃ₗ[ZMod m] CharacterModule (ZMod m) :=
+  LinearEquiv.ofBijective (cyclicCharacter m) ⟨fun a b hab ↦ by
+    have h_eq := congrArg (fun c : CharacterModule (ZMod m) ↦ c 1) hab
+    rw [cyclicCharacter_apply, cyclicCharacter_apply, one_mul, one_mul] at h_eq
+    exact ofZMod_injective h_eq,
+    fun χ ↦ by
+      have h_tors : m • χ 1 = 0 := by simp [← map_nsmul, CharP.cast_eq_zero]
+      obtain ⟨b, hb⟩ := exists_ofZMod h_tors
+      refine ⟨b, CharacterModule.ext _ fun a ↦ ?_⟩
+      obtain ⟨k, rfl⟩ := ZMod.natCast_zmod_surjective a
+      rw [cyclicCharacter_apply, ← nsmul_eq_mul, map_nsmul, hb, ← nsmul_one, map_nsmul]
+      rfl⟩
+
+/-- The Kummer coefficient is the inverse image of the character `y (toGalPlus E g)`
+under the identification of characters of `ℤ/ℓ^ν` with their coefficients. -/
 noncomputable def relationKummerMap {ν : ℕ} (e : ℕ) {I : Type} [Finite I]
     {x : I → FrobeniusDatum E} (hx : ∀ i : I, IsNuSplitPlace ν (x i))
     (T : Finset (FinPlace (maximalRealSubfield E))) (y : (kummerSetting e hx).relations T)
-    (g : Gal(Ω/E)) : ZMod (ℓ ^ ν) := by
-  classical
-  exact ∑ b : ZMod (ℓ ^ ν), if ofZMod (ℓ ^ ν) b = y.val (toGalPlus E g) 1 then b else 0
+    (g : Gal(Ω/E)) : ZMod (ℓ ^ ν) :=
+  (cyclicCharacterEquiv (ℓ ^ ν)).symm (y.val (toGalPlus E g))
 
-/-- The rewritten coefficient represents the relation on every residue. -/
+/-- The reciprocity relation reads as `y (toGalPlus E g) a = ofZMod (ℓ ^ ν) (a * ψ g)`. -/
 lemma relationKummerMap_spec {ν : ℕ} (e : ℕ) {I : Type} [Finite I]
     {x : I → FrobeniusDatum E} (hx : ∀ i : I, IsNuSplitPlace ν (x i))
     (T : Finset (FinPlace (maximalRealSubfield E))) (y : (kummerSetting e hx).relations T)
     (g : Gal(Ω/E)) (a : ZMod (ℓ ^ ν)) :
     y.val (toGalPlus E g) a = ofZMod (ℓ ^ ν) (a * relationKummerMap e hx T y g) := by
-  classical
-  have h_tors : ℓ ^ ν • y.val (toGalPlus E g) 1 = 0 := by
-    simp [← map_nsmul, CharP.cast_eq_zero]
-  obtain ⟨b, hb⟩ := exists_ofZMod h_tors
-  have h_coeff : relationKummerMap e hx T y g = b := by
-    simp [relationKummerMap, ← hb, ofZMod_injective.eq_iff]
-  -- Both sides are additive in `a` and agree at `1`.
-  obtain ⟨n, rfl⟩ := ZMod.natCast_zmod_surjective a
-  rw [h_coeff, ← nsmul_eq_mul, map_nsmul, hb, ← nsmul_one, map_nsmul]
-  rfl
+  have h_eq : cyclicCharacter (ℓ ^ ν) (relationKummerMap e hx T y g) = y.val (toGalPlus E g) :=
+    (cyclicCharacterEquiv (ℓ ^ ν)).apply_symm_apply (y.val (toGalPlus E g))
+  rw [← cyclicCharacter_apply, h_eq]
+
+/-- The Kummer maps are the image of the scalar coefficient map on relations. -/
+lemma isKummerMap_iff_mem_range_relationKummerMap {ν : ℕ} (e : ℕ) {I : Type} [Finite I]
+    {x : I → FrobeniusDatum E} (hx : ∀ i : I, IsNuSplitPlace ν (x i))
+    (T : Finset (FinPlace (maximalRealSubfield E))) (ψ : Gal(Ω/E) → ZMod (ℓ ^ ν)) :
+    IsKummerMap e hx T ψ ↔ ψ ∈ Set.range (relationKummerMap e hx T) := by
+  constructor
+  · rintro ⟨y, hy, hψ⟩
+    refine ⟨⟨y, hy⟩, funext fun g ↦ ofZMod_injective ?_⟩
+    rw [← one_mul (relationKummerMap e hx T ⟨y, hy⟩ g), ← one_mul (ψ g)]
+    exact (relationKummerMap_spec e hx T ⟨y, hy⟩ g 1).symm.trans (hψ g 1)
+  · rintro ⟨y, rfl⟩
+    exact ⟨y.val, y.property, relationKummerMap_spec e hx T y⟩
 
 /-- Let `ℓ` be a prime, `E` a CM field that contains a primitive `5040`-th root of unity, `G_ν` the
 subgroup of `Gal(Ω/E)` that fixes the `ℓ ^ ν`-th roots of unity, `x` a finite family of `ν`-split
@@ -821,17 +595,23 @@ reciprocity law. Then `kummerReductions e hx T`, the span over `𝔽_ℓ` of the
 lemma finite_kummerReductions {ν : ℕ} (e : ℕ) {I : Type} [Finite I]
     {x : I → FrobeniusDatum E} (hx : ∀ i : I, IsNuSplitPlace ν (x i))
     (T : Finset (FinPlace (maximalRealSubfield E))) : Finite (kummerReductions e hx T) := by
-  -- A relation determines its Kummer map, and there are finitely many relations.
-  let ψ := relationKummerMap e hx T
-  have hψ := relationKummerMap_spec e hx T
-  have h_fin : {ψ' | IsKummerMap e hx T ψ'}.Finite := by
-    refine (Set.finite_range ψ).subset ?_
-    rintro ψ' ⟨y, hy, hyψ⟩
-    refine ⟨⟨y, hy⟩, funext fun g ↦ ofZMod_injective ?_⟩
-    rw [← one_mul (ψ _ g), ← one_mul (ψ' g)]
-    exact (hψ ⟨y, hy⟩ g 1).symm.trans (hyψ g 1)
+  have h_fin : {ψ | IsKummerMap e hx T ψ}.Finite :=
+    (Set.finite_range (relationKummerMap e hx T)).subset
+      (fun _ hψ ↦ (isKummerMap_iff_mem_range_relationKummerMap e hx T _).1 hψ)
   have : Module.Finite (ZMod ℓ) (kummerReductions e hx T) := .span_of_finite _ (h_fin.image _)
   exact Module.finite_of_finite (ZMod ℓ)
+
+/-- In the quotient by `ℓ` times the character module, read the character coefficient modulo `ℓ`. -/
+noncomputable def reducedCyclicCharacter {ν : ℕ} (hν : 0 < ν) :
+    QuotSMulTop (ℓ : ZMod (ℓ ^ ν)) (CharacterModule (ZMod (ℓ ^ ν))) →+ ZMod ℓ :=
+  let red := (ZMod.castHom (dvd_pow_self ℓ hν.ne') (ZMod ℓ)).toAddMonoidHom.comp
+    (cyclicCharacterEquiv (ℓ ^ ν)).symm.toLinearMap.toAddMonoidHom
+  QuotientAddGroup.lift _ red (by
+    intro χ hχ
+    obtain ⟨c, -, rfl⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).1 hχ
+    apply AddMonoidHom.mem_ker.2
+    rw [Nat.cast_smul_eq_nsmul, map_nsmul, ← Nat.cast_smul_eq_nsmul (ZMod ℓ)]
+    rw [CharP.cast_eq_zero (ZMod ℓ) ℓ, zero_smul])
 
 /-- Let `G_ν` be the subgroup of `G = Gal(Ω/E)` that fixes the `ℓ ^ ν`-th roots of unity, `x` a
 finite family of `ν`-split places and `T` a finite set of primes of the maximal real subfield `F`.
@@ -847,30 +627,54 @@ lemma card_reductions_le {ν : ℕ} (e : ℕ) {I : Type} [Finite I]
   have : Finite (kummerReductions e hx T) := finite_kummerReductions e hx T
   let ψ := relationKummerMap e hx T
   have hψ := relationKummerMap_spec e hx T
-  -- Choose a relation for each reduction; taking the reduction of its Kummer map is injective.
+  obtain rfl | hν := Nat.eq_zero_or_pos ν
+  · have : Subsingleton (ZMod (ℓ ^ 0)) := inferInstanceAs (Subsingleton (ZMod 1))
+    have : Subsingleton (CharacterModule (ZMod (ℓ ^ 0))) :=
+      (cyclicCharacterEquiv (ℓ ^ 0)).symm.injective.subsingleton
+    have h_one : Nat.card ((kummerSetting e hx).reductions ℓ T) = 1 :=
+      Nat.card_eq_one_iff_unique.2 ⟨inferInstance, inferInstance⟩
+    rw [h_one]
+    exact Nat.card_pos
+  let φ (f : (kummerSetting e hx).reductions ℓ T)
+      (g : (cyclotomicCharMod (Γ := Gal(Ω/E)) Ω (ℓ ^ ν)).ker) : ZMod ℓ :=
+    reducedCyclicCharacter (ℓ := ℓ) hν (f.val (toGalPlus E g))
+  -- Membership in the image supplies a representative only for proofs about the descended map.
   have h_lift (f : (kummerSetting e hx).reductions ℓ T) :
       ∃ y : (kummerSetting e hx).relations T, ∀ σ, Submodule.Quotient.mk (y.1 σ) = f.1 σ := by
     obtain ⟨y, hy, h_red⟩ := Submodule.mem_map.1 f.2
     exact ⟨⟨y, hy⟩, congr_fun h_red⟩
-  choose y h_red using h_lift
-  have h_kummer (f : (kummerSetting e hx).reductions ℓ T) : IsKummerMap e hx T (ψ (y f)) :=
-    ⟨(y f).1, (y f).2, hψ (y f)⟩
-  let reduction (f : (kummerSetting e hx).reductions ℓ T) : kummerReductions e hx T :=
-    ⟨reductionModL (ψ (y f)), Submodule.subset_span (Set.mem_image_of_mem _ (h_kummer f))⟩
+  have h_apply (f : (kummerSetting e hx).reductions ℓ T) (y : (kummerSetting e hx).relations T)
+      (hy : ∀ σ, Submodule.Quotient.mk (y.1 σ) = f.1 σ) :
+      φ f = reductionModL (ψ y) := by
+    funext g
+    exact congrArg (reducedCyclicCharacter (ℓ := ℓ) hν) (hy (toGalPlus E g)).symm
+  let reduction (f : (kummerSetting e hx).reductions ℓ T) : kummerReductions e hx T := ⟨φ f, by
+    obtain ⟨y, hy⟩ := h_lift f
+    rw [h_apply f y hy]
+    exact Submodule.subset_span (Set.mem_image_of_mem _
+      ⟨y.val, y.property, hψ y⟩)⟩
   refine Nat.card_le_card_of_injective reduction fun f f' h ↦ Subtype.ext (funext fun σ ↦ ?_)
-  rw [← h_red f σ, ← h_red f' σ, Submodule.Quotient.eq]
+  obtain ⟨y, hy⟩ := h_lift f
+  obtain ⟨y', hy'⟩ := h_lift f'
+  have h_reductions : reductionModL (ψ y) = reductionModL (ψ y') :=
+    (h_apply f y hy).symm.trans
+      ((congrArg Subtype.val h).trans (h_apply f' y' hy'))
+  rw [← hy σ, ← hy' σ, Submodule.Quotient.eq]
   by_cases hσ : σ ∈ (kummerSetting e hx).subgroup
   · -- On `G_ν` the two Kummer maps differ by `ℓ t`.
     obtain ⟨g, rfl⟩ := hσ.1
-    have h_cast : ((ψ (y f) g).cast : ZMod ℓ) = (ψ (y f') g).cast :=
-      congr_fun (congr_arg Subtype.val h) ⟨g, toGalPlus_mem_cyclotomicKerPlus_iff.1 hσ⟩
+    have h_cast : ((ψ y g).cast : ZMod ℓ) = (ψ y' g).cast :=
+      congr_fun h_reductions ⟨g, toGalPlus_mem_cyclotomicKerPlus_iff.1 hσ⟩
     obtain ⟨t, ht⟩ := natCast_dvd_sub_of_cast_eq h_cast
     refine (Submodule.mem_smul_pointwise_iff_exists _ _ _).2
       ⟨(ofZMod (ℓ ^ ν)).comp (.mulRight t), Submodule.mem_top, CharacterModule.ext _ fun a ↦ ?_⟩
-    change ofZMod (ℓ ^ ν) (ℓ * a * t) = (y f).1 (toGalPlus E g) a - (y f').1 (toGalPlus E g) a
-    rw [hψ (y f), hψ (y f'), mul_comm _ a, mul_assoc, ← ht, mul_sub, map_sub]
-    rfl
-  · simp [(y f).2.eq_zero_of_notMem σ hσ, (y f').2.eq_zero_of_notMem σ hσ]
+    have h_diff : relationKummerMap e hx T y g - relationKummerMap e hx T y' g = ℓ * t := ht
+    have h_eval : ofZMod (ℓ ^ ν) (ℓ * a * t) =
+        y.1 (toGalPlus E g) a - y'.1 (toGalPlus E g) a := by
+      rw [hψ y, hψ y', mul_comm (ℓ : ZMod (ℓ ^ ν)) a, mul_assoc, ← h_diff, mul_sub, map_sub]
+      rfl
+    exact h_eval
+  · simp [y.2.eq_zero_of_notMem σ hσ, y'.2.eq_zero_of_notMem σ hσ]
 
 /-- Let `ℓ` be a prime, `ν > 0`, `E` a CM field in the algebraic closure `Ω` of `ℚ` that contains a
 primitive `5040`-th root of unity, `F` its maximal real subfield and `G_ν` the subgroup of

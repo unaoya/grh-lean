@@ -1,30 +1,13 @@
 module
 
 public import Lib.Adelic.TraceFormula.OrbitalUnfolding
-public import New.PoincareMap.BesselFunctions.Periods.PositionGroup
+public import New.DiscreteSeries.StationaryPeriod
 public import New.YoungDiagram.SteepNumbering
 public import New.LowerBound.AuxiliaryForms.DeepLevelPeriods
 public import New.YoungDiagram.SteepParameters
-public import New.ThetaFunction.Vacuum.IntegralVacuum
 public import New.YoungDiagram.LiftIndicesAndLabels
-public import New.ThetaLift.LiftLawsModuloN
-public import New.NumberTheory.Fields.SplitLevel.Residues
-public import New.YoungDiagram.LiftRanks
-public import New.AutomorphicForm.Levels.SourceLevel
-public import New.AutomorphicForm.SourceForms
-public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
-public import New.ThetaLift.ColumnLiftData
-public import Lib.ClassField.Avatar.HeckeBaseChange
-public import Lib.ClassField.HeckeCharacter.TameModulus
-public import Lib.GLn.Branching.IntegralMap
-public import Lib.Weil.DualPair.LevelModulus
 public import New.AutomorphicForm.Levels.ChosenLevel
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
-public import New.Setting.ResidueCharacterOrder
-public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
-public import New.ThetaLift.LiftChains
 public import Lib.General.LinearAlgebra.BlockEmbeddings
-public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
 public import New.Setting.ScaleAndTowerBounds
@@ -44,7 +27,7 @@ public import Lib.Adelic.Unitary.NegativeSignCounts
 public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import Lib.Weil.DualPair.WeilAction
 public import New.YoungDiagram.Parameters
-public import New.LowerBound.Chain.PathData
+public import New.LowerBound.GridPaths.PathData
 public import New.ThetaLift.RowChain
 
 /-!

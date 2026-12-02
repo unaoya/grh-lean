@@ -1,9 +1,6 @@
 module
 
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
 public import New.YoungDiagram.LiftIndicesAndLabels
-public import Lib.LocalGL.Shintani.LabelCharacters
-public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 
 /-!
 # Ranks and the number of lifts

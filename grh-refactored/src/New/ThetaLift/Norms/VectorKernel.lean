@@ -159,6 +159,7 @@ def vectorKernelForm (g : G E O.signs) : O.FormV :=
       fun (γ : U (stdSpace E n).J) (x : Gf E n) ↦ O.vectorKernel_rational_mul γ g x⟩,
     fun k : O.levelGroup ↦ Subtype.ext (h_level k)⟩
 
+/-- Evaluating the level form `O.vectorKernelForm g` at `h` gives `O.vectorKernel g h`. -/
 lemma vectorKernelForm_apply (g : G E O.signs) (h : Gf E n) :
     O.vectorKernelForm g h = O.vectorKernel g h := rfl
 

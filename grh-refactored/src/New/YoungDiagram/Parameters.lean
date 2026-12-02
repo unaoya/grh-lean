@@ -3,9 +3,7 @@ module
 public import Lib.Weil.Lift
 public import Lib.Adelic.Unitary.NegativeSignCounts
 public import New.YoungDiagram.InsertBlock
-public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
 public import New.YoungDiagram.LiftIndicesAndLabels
-public import Lib.LocalGL.Shintani.LabelCharacters
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 
 /-!
@@ -71,7 +69,7 @@ def gridNumber : ∀ z : Bool, BlockIndex D.RowIndex Unit z.toNat ≃ Fin (D.r +
 /-- The recursive splitting of the index set of the node `(i, j)` into blocks. An index becomes either a
 base number or a pair `(l, b)` of a block of the first or second kind and a position in that block.
 At the node `(0, 0)` the base number is the one under `D.gridNumber z`; at higher nodes each added block is
-numbered in order by the rewritten `New.BlockIndex.equivSum`. -/
+listed by its block index and its position within the block. -/
 def gridBlockEquiv {z : Bool} {i : ℕ} : D.GridIndex z i j ≃
     (Fin (D.r + z.toNat) ⊕ Fin i × Fin (D.t + z.toNat)) ⊕ Fin j × Fin (D.t - z.toNat) :=
   equivSum (equivSum (D.gridNumber z) i) j
@@ -205,7 +203,7 @@ lemma gridSigns_true_zero : D.gridSigns true 0 0 0 = Sum.elim (D.signsY 0) 1 := 
     simp [entrySign_eq_ite, show (D.r + 1 - D.k) % 2 = 0 by grind]
 
 /-- Number the base, the horizontal blocks and the vertical blocks consecutively.
-This numbering supplies the order used in the rewritten diagonal matching. -/
+Within each block, list its indices in increasing order of their positions. -/
 def gridIndexNumber (z : Bool) (i j : ℕ) : D.GridIndex z i j ≃
     Fin ((D.r + z.toNat + i * (D.t + z.toNat)) + j * (D.t - z.toNat)) :=
   D.gridBlockEquiv.trans <|
@@ -233,23 +231,6 @@ lemma diagonalSigns_negCount (j : ℕ) :
   rw [negCount_sumElim, negCount_gridSigns, negCount_gridSigns, h_extra]
   grind
 
-/-- Build the sign-preserving matching used in the rewritten grid bijections by ranking
-each sign fiber in the supplied index orders. -/
-def orderedSignMatching {α β : Type} [Fintype α] [Fintype β] {m n : ℕ}
-    (left : α ≃ Fin m) (right : β ≃ Fin n) (f : α → ℤˣ) (g : β → ℤˣ)
-    (h : ∃ e : α ≃ β, g ∘ e = f) : {e : α ≃ β // g ∘ e = f} := by
-  letI := LinearOrder.lift' left left.injective
-  letI := LinearOrder.lift' right right.injective
-  have card_eq (c : ℤˣ) : card {x // f x = c} = card {y // g y = c} := by
-    obtain ⟨e, he⟩ := h
-    exact card_congr (e.subtypeEquiv fun x ↦ by
-      have h : g (e x) = f x := congrFun he x
-      rw [h])
-  let matchFiber (c : ℤˣ) : {x // f x = c} ≃ {y // g y = c} :=
-    (Fintype.orderIsoFinOfCardEq _ (card_eq c)).symm.toEquiv.trans
-      (Fintype.orderIsoFinOfCardEq _ rfl).toEquiv
-  exact ⟨Equiv.ofFiberEquiv matchFiber, funext (Equiv.ofFiberEquiv_map matchFiber)⟩
-
 /-- Match diagonal indices in order within each sign. -/
 def orderedDiagonalMatching (j : ℕ) :
     {e : D.GridIndex true j j ≃ D.GridIndex false j j ⊕ Unit //
@@ -263,7 +244,7 @@ def orderedDiagonalMatching (j : ℕ) :
     equivOfNegCountEq_spec (D.diagonalSigns_card j) (D.diagonalSigns_negCount j)⟩
 
 /-- A bijection from the index set of `Y` at `(j, j)` plus one point to that of `Ỹ`. It is the
-identity for `j = 0`. The successor case was rewritten to pair the ordered sign fibers. -/
+identity for `j = 0`. For `j > 0` it matches each sign fiber in increasing order. -/
 def gridDiagEquiv : ∀ j : ℕ, D.GridIndex false j j ⊕ Unit ≃ D.GridIndex true j j
   | 0 => Equiv.refl (D.GridIndex false 0 0 ⊕ Unit)
   | j + 1 => (D.orderedDiagonalMatching (j + 1)).val.symm

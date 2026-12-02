@@ -3,7 +3,6 @@ module
 public import Lib.Weil.Construction.AlgebraicMultiplier
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.CM.ChowlaSelberg
-public import Lib.Shimura.Uniformisation.HolomorphicFamilies
 public import Lib.Weil.ThetaExpansions.FourierInversion
 public import New.Setting.CMConstants.CMCurve
 public import New.NumberTheory.Fields.WeilData
@@ -355,7 +354,8 @@ variable (P s) in
 `E = P.E s` over `K`, then `periodFactor` is a unit at the `p`-adic place `ιₚ` of `ℂ`. -/
 lemma norm_iota_periodFactor_eq_one (hp : ¬p ∣ P.q₁ s) : ‖ιₚ (P.periodFactor s)‖ = 1 := by
   -- With `τ = Φ 1`, the number `vacuumRoot` generates the module spanned by the `τ ȳ` with `y` in
-  -- `𝔞₀⁻¹`. As `q₁ 𝔞₀ ⊆ 𝓞 E ⊆ 𝔞₀`, the `τ ȳ` are integral, and one of them is the unit `q₁`.
+  -- `𝔞₀⁻¹`. The integrality of `α⁻¹` gives `𝔞₀⁻¹ ⊆ 𝓞 E`. Separately, the ideal `𝔞₀⁻¹`
+  -- contains `q₁`, which has norm one at `p`.
   have h_span : Submodule.span embValRing {P.vacuumRoot s} = Submodule.span embValRing
       {conj (Φ (1 : P.Φ s) y) | (y : P.E s) (_ : (P.α s).val * y ∈ Ô (P.E s))} :=
     span_vacuumRoot_eq (p := p) 1

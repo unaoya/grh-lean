@@ -1,7 +1,6 @@
 module
 
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
-public import New.Setting.ScaleAndTowerBounds
 
 /-!
 # Sizes of the data

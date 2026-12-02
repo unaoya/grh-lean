@@ -82,7 +82,7 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではない。この文書は、その Lean のコードを読んで整理した記録である。
-\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-7}）のもの。このまとまりは、配置の書き換えの途中で、次の版では場所が変わる。
+\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-8}）のもの。このまとまりは、配置の書き換えの途中で、次の版では場所が変わる。
 \item \textbf{確かさ。}出口の定理の主張と、そこに出る定義は、Lean の本文を読んだ。充填データの欄は、一覧を読んだ（一つずつの役目は、読んでいない）。証明は読んでいない。
 \end{itemize}
 
@@ -136,10 +136,10 @@ $\varrho$ と $k$ & $1000(2\varrho + 2)^9 \le k$、$\ (\varrho + 1)^7 \le k$、$
 
 \subsection{ポアンカレ写像と、振幅の区画}\label{sec:PM-map}
 
-\noindent\textbf{Lean のファイル}：\src{New/PoincareMap/PoincareSeries/PoincareSeries.lean}、\src{New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean}、\src{New/PoincareMap/SecondMoment/Moments.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/PoincareMap/Series/PoincareSeries.lean}、\src{New/PoincareMap/Map.lean}、\src{New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean}、\src{New/PoincareMap/AmplitudeBlocks/Moments.lean}。
 
 \begin{definition}[ポアンカレ写像、振幅の区画]\label{def:PM-map}
-\leanhead{\lean{Filling.Fits}、\lean{Filling.Fits.poincareMap}、\lean{Filling.amplitudeSum}、\lean{Filling.HasAmplitudeBlocks}}{New/PoincareMap/PoincareSeries/PoincareSeries.lean:115、New/PoincareMap/PoincareSeries/PoincareSeries.lean:592、New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:705、New/PoincareMap/SecondMoment/Moments.lean:50}
+\leanhead{\lean{Filling.Fits}、\lean{Filling.Fits.poincareMap}、\lean{Filling.amplitudeSum}、\lean{Filling.HasAmplitudeBlocks}}{New/PoincareMap/Series/PoincareSeries.lean:69、New/PoincareMap/Map.lean:41、New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:705、New/PoincareMap/AmplitudeBlocks/Moments.lean:41}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item エルミート空間 $V$（と、その次数付け、無限素点での型）が、充填データ $S$ に\textbf{合う}とき（\lean{Fits}。条件は、これから書く）、\textbf{ポアンカレ写像}
 \[
@@ -159,7 +159,7 @@ $\varrho$ と $k$ & $1000(2\varrho + 2)^9 \le k$、$\ (\varrho + 1)^7 \le k$、$
 \end{definition}
 
 \begin{theorem}[展開：ポアンカレ写像は、振幅の区画を持つ]\label{thm:PM-unfold}
-\leanhead{\lean{Filling.Fits.petersson_poincare}、\lean{Filling.hasAmplitudeBlocks_smul_of_inner_eq}}{New/PoincareMap/PoincareSeries/PoincareSeries.lean:772、New/PoincareMap/SecondMoment/Moments.lean:71}
+\leanhead{\lean{Filling.Fits.petersson_poincare}、\lean{Filling.hasAmplitudeBlocks_smul_of_inner_eq}}{New/PoincareMap/Map.lean:84、New/PoincareMap/AmplitudeBlocks/Moments.lean:62}
 $V$ が、条件を満たす充填データ $S$ に合うとする。$a = (c, i)$、$a' = (c', i')$、標準のレベルの元 $\kappa$ で、選んだ素点での還元が $s \in \bar{\mathsf G}$ のものについて
 \[
   \bigl\langle\kappa\cdot\mathcal{P}e_{a'},\ \mathcal{P}e_a\bigr\rangle \;=\; \mathrm{vol}(K)\cdot A(c, s, c')_{(i, i')}
@@ -169,7 +169,7 @@ $V$ が、条件を満たす充填データ $S$ に合うとする。$a = (c, i)
 
 \subsection{二つの出口}\label{sec:PM-two}
 
-\noindent\textbf{Lean のファイル}：\src{New/PoincareMap/Abstract/HilbertSchmidt.lean}、\src{New/PoincareMap/SecondMoment/Moments.lean}、\src{New/Spanning/SecondMoment/MomentBounds/HilbertSchmidtBounds.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/PoincareMap/Abstract/HilbertSchmidt.lean}、\src{New/PoincareMap/NearIsometry.lean}、\src{New/PoincareMap/SecondMoment.lean}。
 
 内積のある有限次元の空間の間の線形写像 $A$ について、$\|A\|_{\mathrm{HS}}$ を、ヒルベルト・シュミットのノルムとする。
 
@@ -179,7 +179,7 @@ $A : \mathcal{S} \to \mathcal{V}$ が\textbf{誤差 $\varepsilon$ でほぼ等�
 \end{definition}
 
 \begin{theorem}[ほぼ等長]\label{thm:PM-isometry}
-\leanhead{\lean{Filling.HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}}{New/PoincareMap/SecondMoment/Moments.lean:1128}
+\leanhead{\lean{Filling.HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}}{New/PoincareMap/NearIsometry.lean:148}
 $S$ を、条件を満たす充填データ、$\rho$ を、$\bar{\mathsf G}$ の、$\mathcal{V}$ の上のユニタリ表現とし、$(\rho, P)$ が振幅の区画を持つとする。$i = 0, 1$ について、$g_i$ を、$\bar{\mathsf G}$ の、$p_i$ の上の因子の群環の、中心的な冪等元で
 \[
   \mathrm{Re}\bigl((1 - g_i)\text{ の、単位元での係数}\bigr) \;\le\; \tfrac12\,b^{-8}
@@ -188,7 +188,7 @@ $S$ を、条件を満たす充填データ、$\rho$ を、$\bar{\mathsf G}$ の
 \end{theorem}
 
 \begin{theorem}[二次モーメント]\label{thm:PM-moment}
-\leanhead{\lean{Filling.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le}}{New/Spanning/SecondMoment/MomentBounds/HilbertSchmidtBounds.lean:91}
+\leanhead{\lean{Filling.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le}}{New/PoincareMap/SecondMoment.lean:223}
 $S$、$\rho$、$P$ を、定理~\ref{thm:PM-isometry} のとおりとする（$g_i$ は要らない）。このとき
 \[
   \sum_{s \in \bar{\mathsf G}}\bigl\|P^*\rho(s)P\bigr\|_{\mathrm{HS}}^2 \;\le\; \Bigl(1 + \frac{6}{b^4}\Bigr)\,\mathcal{D}_{\mathrm{main}} .

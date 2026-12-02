@@ -1,73 +1,33 @@
 module
 
-public import New.AutomorphicForm.GoodProjection
+public import New.AutomorphicForm.GoodProjection -- shake: keep
 public import Lib.General.Groups.IndexOfProduct
 public import New.PoincareMap.PoincareSeries.FrameMass
-public import New.PoincareMap.PoincareSeries.PoincareSeries
+public import New.PoincareMap.Series.PoincareSeries
 public import New.PoincareMap.Terms.Contributing.ReducedGroups
 public import New.AutomorphicForm.Spaces.LiftTowerGrading
-public import Lib.Adelic.Adeles.AdelicPairSplitCore
-public import Lib.General.LinearAlgebra.HermiteAlgorithm
-public import Lib.Weil.DualPair.TwoEdges
-public import Lib.Weil.DualPairIntegrals.AdaptedSplitting
-public import Lib.Weil.Periods.ConstantTerm
-public import New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces
 public import New.NumberTheory.Fields.ChosenIdeles
 public import New.YoungDiagram.TargetParameter
-public import New.AutomorphicForm.Levels.TwistLevels
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.AutomorphicForm.Forms
 public import New.ThetaLift.RowLiftData
-public import Lib.Weil.Seesaw
-public import New.ThetaLift.AuxiliaryPair
-public import New.ThetaFunction.Vacuum.IntegralVacuum
 public import New.YoungDiagram.LiftIndicesAndLabels
-public import New.ThetaLift.LiftLawsModuloN
 public import New.NumberTheory.Fields.SplitLevel.Residues
 public import New.YoungDiagram.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.SourceForms
 public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
-public import New.ThetaLift.ColumnLiftData
-public import Lib.ClassField.Avatar.HeckeBaseChange
-public import Lib.ClassField.HeckeCharacter.TameModulus
-public import Lib.GLn.Branching.IntegralMap
-public import Lib.Weil.DualPair.LevelModulus
-public import New.AutomorphicForm.Levels.ChosenLevel
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
-public import New.Setting.ResidueCharacterOrder
 public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
-public import New.ThetaLift.LiftChains
-public import Lib.General.LinearAlgebra.BlockEmbeddings
-public import Lib.Shimura.HeckeTower.HeckeData
-public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
-public import New.Setting.ScaleAndTowerBounds
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
-public import Lib.LocalGL.Shintani.LabelCharacters
 public import New.NumberTheory.Fields.SplitLevel.MatrixReduction
-public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights
-public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
 public import New.Lattice.GradedLattices
-public import New.ThetaLift.AdmissibleTranslateCombinations
 public import Lib.Weil.Periods.Grading
-public import Lib.Adelic.AutomorphicForms.PAdicGauge
-public import Lib.Adelic.Unitary.NegativeSignCounts
-public import Lib.ClassField.HeckeCharacter.AlgebraicValues
-public import Lib.Weil.DualPair.WeilAction
 public import New.YoungDiagram.Parameters
-public import New.NumberTheory.Size.LocalPrimeSums
-public import New.AutomorphicForm.ShortForms
-public import New.AutomorphicForm.Levels.SourceLevelMembership
 public import New.AutomorphicForm.RamifiedSourceForms.RamificationProjection
-public import Lib.CM.FormalGroup.PrimeNotation
-public import Lib.GLn.Dual
-public import New.YoungDiagram.RegularParameters.CompatibleDiagramBoxes
-public import Lib.Weil.DualPair.GaloisLaw
-public import New.ThetaFunction.Vacuum.ShortVectors
 
 /-!
 # Filling data for admissible data: fit to Y₀, Bessel bounds, standing hypotheses
@@ -91,8 +51,7 @@ general filling theorem applies.
   the Bessel systems.
 * `New.Data.card_mul_card_classes_mul_prod_le`, `New.Data.card_sq_mul_mass_mul_prod_le`: two
   products built from group orders, class number, masses, dimensions and degrees are at most
-  `(1 + b⁻⁹)` times `New.Filling.mainSecondMoment`. `New.Data.card_mul_prod_frameMass_le` states
-  both.
+  `(1 + b⁻⁹)` times `New.Filling.mainSecondMoment`.
 
 Notions from other files:
 * `New.Data.spaceY`: for an index `j`, the hermitian space `Y_j` with its adelic frame, hence its
@@ -543,25 +502,6 @@ theorem card_mul_card_classes_mul_prod_le :
     _ ≤ (1 + D.b⁻¹ ^ 9) * D.filling.mainSecondMoment := by
       rw [← D.prod_unitSphereMass_mul_div_eq]
       exact D.card_sq_mul_mass_mul_prod_le
-
-/-- **Mean values.** For the filling data of admissible data `D`, let `H̄` be the reduced image of
-`besselH`, `n_X` the number of classes, `d_v` and `deg_v` the dimension and the degree of the Bessel
-system at `v`, `fr_v` the frame mass, `sph_k` the mass of the unit sphere in rank `k`, `mass_l` the
-mass `New.mass` in rank `l` and `c_v = fr_v N ^ k d_v ^ 2 / (sph_k deg_v)`. The numbers
-`|H̄| n_X ∏ fr_v d_v ^ 2 / deg_v` and `|H̄| ^ 2 mass_k ∏ sph_k c_v`, which bound mean values, are at
-most `(1 + b⁻⁹)` times the main second moment `(n_X ∏ d_v) ^ 2 / (mass_r ∏ deg_v)`. Here `N` is the
-prime level, `k`, `r` are the ranks of `X₀`, `Y₀`, and `b = D.b` is the weight at the `b`-places. -/
-theorem card_mul_prod_frameMass_le :
-    Nat.card (D.filling.reducedImage besselH) * Fintype.card D.filling.Classes *
-        ∏ v : D.Φ, D.frameMass v * Fintype.card (D.filling.besselSystem v).Index ^ 2 /
-          (D.filling.besselSystem v).deg ≤
-      (1 + D.b⁻¹ ^ 9) * D.filling.mainSecondMoment ∧
-    Nat.card (D.filling.reducedImage besselH) ^ 2 * mass D.E D.k *
-        ∏ v : D.Φ, D.unitSphereMass D.k v * (D.frameMass v * D.N ^ D.k *
-          Fintype.card (D.filling.besselSystem v).Index ^ 2 /
-            (D.unitSphereMass D.k v * (D.filling.besselSystem v).deg)) ≤
-      (1 + D.b⁻¹ ^ 9) * D.filling.mainSecondMoment :=
-  ⟨D.card_mul_card_classes_mul_prod_le, D.card_sq_mul_mass_mul_prod_le⟩
 
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.univ in

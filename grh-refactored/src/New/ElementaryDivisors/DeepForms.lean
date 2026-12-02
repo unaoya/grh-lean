@@ -288,11 +288,6 @@ non-zero entries.
 matrix in the row `a`. -/
 def entryRow {r m : ℕ} (hm : 2 * r + m = k) (t : Fin r × Fin (m + 1)) : Fin k := ⟨t.1, by lia⟩
 
-/-- The natural row index of position `t` is `t.1`. -/
-@[simp]
-lemma entryRow_val {r m : ℕ} (hm : 2 * r + m = k) (t : Fin r × Fin (m + 1)) :
-    (entryRow hm t : ℕ) = t.1 := rfl
-
 /-- For `k = 2 r + m`, the pair `t = (a, l)` names a position of a `k × k` matrix in the column
 `a + r` if `l = 0`, and in the column `k - l ≥ 2 r` otherwise. -/
 def entryCol {r m : ℕ} (hm : 2 * r + m = k) (t : Fin r × Fin (m + 1)) : Fin k :=
@@ -347,7 +342,7 @@ noncomputable def shallowTranslation {r m k : ℕ} (hm : 2 * r + m = k)
   let A : Matrix (Fin k) (Fin k) W :=
     ∑ t : Fin r × Fin (m + 1), Matrix.single (entryRow hm t) (entryCol hm t) (y t).out
   -- The positions lie in rows `< r` and columns `≥ r`, so `A ^ 2 = 0` and `1 - A` inverts `1 + A`.
-  have h_row (t : Fin r × Fin (m + 1)) : entryRow hm t < r := by simp
+  have h_row (t : Fin r × Fin (m + 1)) : entryRow hm t < r := t.1.isLt
   have h_col (t : Fin r × Fin (m + 1)) : r ≤ entryCol hm t := by grind [entryCol]
   have h_sq : A * A = 0 := by
     simp [A, univ.sum_mul_sum, fun t t' ↦ (Fin.lt_def.2 ((h_row t').trans_le (h_col t))).ne']
@@ -400,7 +395,7 @@ lemma specializeShallow_polyAction_X_eq_sub [NeZero N]
   have h_coeff (t : Fin r × Fin (m + 1)) :
       T.specializeShallow r x (T.entryCoeff hm v t) = C (x (T.entryCoeff hm v t)) := by
     have h_zero : T.deepIndicator r (T.rootVar (entryCol hm t) (entryRow hm t) v.2) = 0 := by
-      cases h_even : T.isEven v.2 <;> simp [deepIndicator, rootVar, h_even, h_col t]
+      cases h_even : T.isEven v.2 <;> simp [deepIndicator, rootVar, entryRow, h_even, h_col t]
     by_cases h_var : T.rootVar (entryRow hm t) (entryCol hm t) v.2 = v
     · rw [entryCoeff, ite_eq_left h_var]
       split_ifs <;> simp [T.specializeShallow_X_of_shallow r x h_zero]

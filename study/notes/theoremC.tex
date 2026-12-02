@@ -80,7 +80,7 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではない。この文書は、その Lean のコードを読んで整理した記録である。
-\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-7}）のもの。
+\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-8}）のもの。
 \item \textbf{確かさ。}定義と定理の主張は、Lean の定義と主張を読んで書いた。読んでいない所は、その場に書く。
 \end{itemize}
 
@@ -109,10 +109,10 @@ $\mathrm{main}$ & 主項：$\mathrm{main} = m\,k\sum_{\tau \in \Phi}\bigl(s_\inf
 
 \subsection{共体積と、指数}\label{sec:C-defs}
 
-\noindent\textbf{Lean のファイル}：\src{New/Lattice/TwistedLattice.lean}、\src{New/ThetaLift/TargetLattice.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/Lattice/TwistedLattice.lean}、\src{New/ThetaLift/TargetLattice.lean}、\src{New/Lattice/TwistedLatticeIndex.lean}。
 
 \begin{definition}[共役のグラム行列、共体積]\label{def:C-covolume}
-\leanhead{\lean{TwistedLattice.conjCoord}、\lean{TwistedLattice.CovolumeLe}、\lean{targetLattice}}{New/Lattice/TwistedLattice.lean:289、New/Lattice/TwistedLattice.lean:297、New/ThetaLift/TargetLattice.lean:45}
+\leanhead{\lean{TwistedLattice.conjCoord}、\lean{TwistedLattice.CovolumeLe}、\lean{targetLattice}}{New/Lattice/TwistedLattice.lean:58、New/Lattice/TwistedLattice.lean:71、New/ThetaLift/TargetLattice.lean:45}
 $\mathcal{A}(Y_m)$ のうち $\Theta_1$ の像が入る空間は、類の代表での値という座標と、その座標で内積を与える、有理数成分の正定値の行列 $\mathsf{G}$ を持つ。$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\eta, \eta' \in \Theta_1(\mathcal{T})$ について
 \[
   \langle\eta, \eta'\rangle_\sigma \;=\; \overline{\sigma(\mathrm{coord}\,\eta)}^{\,t}\;\mathsf{G}\;\sigma(\mathrm{coord}\,\eta')
@@ -124,7 +124,7 @@ $\mathcal{A}(Y_m)$ のうち $\Theta_1$ の像が入る空間は、類の代表�
 \end{definition}
 
 \begin{definition}[$\iota$ での、符号つきの指数]\label{def:C-index}
-\leanhead{\lean{TwistedLattice.SignedIndexAtLe}、\lean{TwistedLattice.integralVectors}}{New/Lattice/TwistedLattice.lean:175、New/Lattice/TwistedLattice.lean:149}
+\leanhead{\lean{TwistedLattice.SignedIndexAtLe}、\lean{TwistedLattice.integralVectors}}{New/Lattice/TwistedLatticeIndex.lean:146、New/Lattice/TwistedLatticeIndex.lean:122}
 $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$y = (y_i)_{i \in S}$ を $\mathcal{T}$ の元の族、$e \in \mathbb{R}$ とする。\textbf{$y$ の $\iota$ での、符号つきの指数が $e$ 以下}とは：行列 $u \in M_S(\mathbb{C})$ があって
 \[
   |\iota(\det u)|_p \ge p^{-e},\qquad \sum_{k \in S}u_{ik}\,y_k \in \mathcal{T}_\iota\quad(\forall\,i \in S) .
@@ -133,10 +133,10 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$y = (y_i)_{i \i
 
 \subsection{定理 C}\label{sec:C-thm}
 
-\noindent\textbf{Lean のファイル}：\src{New/GoodTwists/Statement.lean}、\src{New/LowerBound/HeckeValues/HeckeRatioHeightBounds.lean}、\src{New/LowerBound/ComparisonHeights/LiftVolumeHeight.lean}、\src{New/LowerBound/Twist/LongForms.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/GoodTwists/Statement.lean}、\src{New/LowerBound/HeckeValues/InverseRatioHeight.lean}、\src{New/LowerBound/LiftDeterminantHeight.lean}、\src{New/LowerBound/ChainDeterminantHeight.lean}、\src{New/LowerBound/AuxiliaryFormSpanning.lean}、\src{New/LowerBound/TheoremC.lean}。
 
 \begin{definition}[誤差の量]\label{def:C-errors}
-\leanhead{\lean{denominatorBudget}、\lean{mainPairInverseRatioLogError}、\lean{liftDeterminantRatioLogError}、\lean{chainDeterminantRatioScalarLogBound}、\lean{auxiliaryFormLogNormSqBound}、\lean{auxiliaryScalarInverseNormSqHeightBound}}{New/GoodTwists/Statement.lean:32、New/LowerBound/HeckeValues/HeckeRatioHeightBounds.lean:917、New/LowerBound/ComparisonHeights/LiftVolumeHeight.lean:785、New/LowerBound/Twist/LongForms.lean:154、New/LowerBound/Twist/LongForms.lean:63、New/LowerBound/Twist/LongForms.lean:128}
+\leanhead{\lean{denominatorBudget}、\lean{mainPairInverseRatioLogError}、\lean{liftDeterminantRatioLogError}、\lean{chainDeterminantRatioScalarLogBound}、\lean{auxiliaryFormLogNormSqBound}、\lean{auxiliaryScalarInverseNormSqHeightBound}}{New/GoodTwists/Statement.lean:32、New/LowerBound/HeckeValues/InverseRatioHeight.lean:72、New/LowerBound/LiftDeterminantHeight.lean:74、New/LowerBound/ChainDeterminantHeight.lean:30、New/LowerBound/AuxiliaryFormSpanning.lean:27、New/LowerBound/AuxiliaryFormSpanning.lean:92}
 \begin{align*}
   \mathcal{B} &= \frac{fa(\log b)^3}{mk}, \\
   E_{\mathrm{pair}} &= \bigl(x^{33} + 8f\bigr) + \mathcal{B} + 2x_1 + 2\Bigl(\frac{fm}{k}\,b + 3x^{34}\Bigr), \\
@@ -148,7 +148,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$y = (y_i)_{i \i
 どれも、データの数で書いた式である。何の誤差かは、次のとおり（出どころの章は、\ref{sec:C-assembly}）：$E_{\mathrm{lift}}$ は、持ち上げ一本の体積の比の誤差（次元あたり）。$E_{\mathrm{pair}}$ は、その中の、主な組一つの $L$ 値の比の誤差。$E_{\mathrm{scal}}$ は、鎖の分解のスカラーの高さ。$b_{\mathrm{aux}}$ は、補助の形式の大きさ、$b_\gamma$ は、その分母の高さ。$\mathcal{B}$ は、良いひねりの、射影の分母の和の上界。
 
 \begin{theorem}[定理 C]\label{thm:C}
-\leanhead{\lean{integral_forms_long_of_signedIndexAtLe}}{New/LowerBound/Twist/LongForms.lean:191}
+\leanhead{\lean{integral_forms_long_of_signedIndexAtLe}}{New/LowerBound/TheoremC.lean:58}
 $n \in \mathbb{N}$、$y_1, \dots, y_n \in \mathcal{T}$、$c, \delta \in \mathbb{R}$ とし、素数ごとの実数 $(e_p)_p$ と、素数の有限集合 $S$ を取る。次の四つを仮定する。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $y_1, \dots, y_n$ は、$\mathbb{C}$ の上で一次独立。
@@ -206,7 +206,7 @@ $n \in \mathbb{N}$、$y_1, \dots, y_n \in \mathcal{T}$、$c, \delta \in \mathbb{
 乗数 $H$ は、$\iota$ によらない一つの数である。(1) と (2) が素点ごとの条件、(3) が素数についての和で、三つが一つの述語に入っている。
 
 \begin{definition}[族の、$\iota$ での指数（定義~\ref{def:C-index} の再掲と、もとの形）]\label{def:C-index2}
-\leanhead{\lean{TwistedLattice.IndexAtLe}、\lean{TwistedLattice.SignedIndexAtLe}}{New/Lattice/TwistedLattice.lean:161、New/Lattice/TwistedLattice.lean:175}
+\leanhead{\lean{TwistedLattice.IndexAtLe}、\lean{TwistedLattice.SignedIndexAtLe}}{New/Lattice/TwistedLatticeIndex.lean:126、New/Lattice/TwistedLatticeIndex.lean:146}
 $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$y = (y_i)_{i \in S}$ を $\mathcal{T}$ の元の族、$e \in \mathbb{R}$ とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{$y$ の $\iota$ での指数が $e$ 以下}：行列 $u \in M_S(\mathcal{O}_\iota)$ があって
@@ -219,12 +219,12 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$y = (y_i)_{i \i
 高さ（定義~\ref{def:C-height}）と並べると：どちらも、「ある数（行列 $u$、乗数 $H$）を掛けると、$\iota$ で整な側に入る。掛けた数の大きさは、これだけ」という形の述語である。指数の $u$ は、$\iota$ ごとに取ってよい。高さの $H$ は、$\iota$ によらない一つの数で、無限素点での大きさも抑える。
 
 \begin{definition}[持ち上げの体積]\label{def:C-volume}
-\leanhead{\lean{TwistedLattice.volume}、\lean{chainDeterminant}}{New/Lattice/TwistedLattice.lean:376、New/LowerBound/Chain/ChainDeterminant.lean:60}
+\leanhead{\lean{TwistedLattice.volume}、\lean{chainDeterminant}}{New/Lattice/TwistedLattice.lean:150、New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean:56}
 $\psi \in \mathrm{Tw}^{(m)}$ について、$Z(\psi) = \det\bigl(\Theta_\psi^{*}\,\Theta_\psi\bigr)$（$\Theta_\psi^{*}$ は、内積についての随伴。$\Theta_\psi^{*}\Theta_\psi$ は $\mathcal{T}$ の自己準同型）。
 \end{definition}
 
 \begin{lemma}[積公式：共体積と指数の下界]\label{lem:C-product}
-\leanhead{\lean{TwistedLattice.covolume_add_index_nonneg_of_signedIndexAtLe}}{New/Lattice/TwistedLattice.lean:455}
+\leanhead{\lean{TwistedLattice.covolume_add_index_nonneg_of_signedIndexAtLe}}{New/Lattice/TwistedLattice.lean:229}
 $y_1, \dots, y_n, z_1, \dots, z_{n'} \in \mathcal{T}$ が $\mathcal{T}$ の基底で、すべての $\psi \in \mathrm{Tw}^{(m)}$ で $\Theta_\psi$ が単射とする。$\xi = (\xi_\iota)_\iota$ を、$p \nmid q_{\xi_\iota}$ を満たす $\mathrm{Tw}^{(m)}$ の元の族とする。実数 $c$、$\delta$、$b_{\mathrm{short}}$、$b_{\mathrm{denom}}$、$b_{\mathrm{vol}}$、素数ごとの実数 $(e_p)$、素数の有限集合 $S$、数 $\gamma(\psi) \ne 0$（$\psi \in \mathrm{Tw}^{(m)}$）について、次を仮定する。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $y$ の共体積は $c$ 以下。すべての $\iota$ で、$y$ の $\iota$ での符号つきの指数は $e_p$ 以下。$S \subseteq U$ のすべての $U$ で $\sum_{p \in U}e_p\log p \le \delta$。
@@ -362,7 +362,7 @@ $j$ 本目の持ち上げは、$\psi^{j}$ でひねる。だから、鎖の全�
 
 \subsection{条件}\label{sec:C-twistcond}
 
-\noindent\textbf{Lean のファイル}：\src{New/NumberTheory/LValues/TwistRatio/CriticalPairRatio.lean}、\src{New/LowerBound/Chain/Moduli.lean}、\src{New/GoodTwists/Statement.lean}、\src{New/NumberTheory/Fields/CriticalPairs.lean}、\src{New/GoodTwists/GaloisRepresentations/SelmerHypotheses.lean}、\src{New/GoodTwists/FirstOrder/ClearingBound.lean}、\src{New/NumberTheory/Fields/ChosenPlaces/ChosenResidueGroupOrders.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/NumberTheory/LValues/TwistRatio/CriticalPairRatio.lean}、\src{New/LowerBound/Chain/Moduli.lean}、\src{New/GoodTwists/Statement.lean}、\src{New/NumberTheory/Fields/CriticalPairs.lean}、\src{New/GoodTwists/LiftRepresentations/SelmerHypotheses.lean}、\src{New/GoodTwists/LocalExponents.lean}、\src{New/NumberTheory/Fields/ChosenPlaces/ChosenResidueGroupOrders.lean}。
 
 \begin{definition}[$L$ 値の比]\label{def:C-lratio}
 \leanhead{\lean{CriticalPair.ratio}、\lean{lRatioProd}}{New/NumberTheory/LValues/TwistRatio/CriticalPairRatio.lean:27、New/LowerBound/Chain/Moduli.lean:125}
@@ -407,7 +407,7 @@ $\varphi$ は、指標 $\nu\psi$ の、$U(1)$ からの持ち上げ。
 直交射影は、整な形式を、整でない形式に送ることがある（分母が出る）。(1) は、その分母を払う作用素 $\Lambda$ があって、$\det\Lambda$ が、$p$ で、あまり小さくない、という条件である。
 
 \begin{definition}[素数ごとの数]\label{def:C-localexp}
-\leanhead{\lean{twistError}、\lean{clearingBound}、\lean{regularDenominatorBound}、\lean{chosenGroupOrder}、\lean{denominatorBudget}}{New/GoodTwists/GaloisRepresentations/SelmerHypotheses.lean:295、New/GoodTwists/FirstOrder/ClearingBound.lean:39、New/GoodTwists/Statement.lean:100、New/NumberTheory/Fields/ChosenPlaces/ChosenResidueGroupOrders.lean:49、New/GoodTwists/Statement.lean:32}
+\leanhead{\lean{twistError}、\lean{clearingBound}、\lean{regularDenominatorBound}、\lean{chosenGroupOrder}、\lean{denominatorBudget}}{New/GoodTwists/LiftRepresentations/SelmerHypotheses.lean:289、New/GoodTwists/LocalExponents.lean:57、New/GoodTwists/Statement.lean:83、New/NumberTheory/Fields/ChosenPlaces/ChosenResidueGroupOrders.lean:48、New/GoodTwists/Statement.lean:32}
 $N_{\mathrm{GL}}$ を、選んだ素点の剰余体の上の群 $GL_{rt}$ の位数の積、$h_1$ を、$U(1)$ の（選んだレベルについての）類数とする。素数 $p$ について
 \begin{align*}
   e_p &= (4f + 3)\,r\,v_p(N_{\mathrm{GL}}) + 2^{-p}, \\
@@ -420,10 +420,10 @@ $p \nmid N_{\mathrm{GL}}$ なら $e_p = 2^{-p}$ で、ほぼ $0$ である。$2^
 
 \subsection{結論}\label{sec:C-twistthm}
 
-\noindent\textbf{Lean のファイル}：\src{New/GoodTwists/Statement.lean}、\src{New/GoodTwists/FitTwistsExist.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/GoodTwists/LocalExponents.lean}、\src{New/GoodTwists/Statement.lean}、\src{New/GoodTwists/RegularFamily.lean}。
 
 \begin{definition}[正則な族]\label{def:C-regular}
-\leanhead{\lean{IsRegularFamily}、\lean{IsDenominatorBound}}{New/GoodTwists/Statement.lean:114、New/GoodTwists/Statement.lean:77}
+\leanhead{\lean{IsRegularFamily}、\lean{IsDenominatorBound}}{New/GoodTwists/LocalExponents.lean:102、New/GoodTwists/Statement.lean:77}
 $\mathrm{Tw}^{(m)}$ の元の族 $\xi = (\xi_\iota)_\iota$（素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ の組ごとに一つ）が\textbf{正則}とは、次の三つが成り立つことである。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\xi$ は、比が小さい（定義~\ref{def:C-smallratios}）。
@@ -434,7 +434,7 @@ $\mathrm{Tw}^{(m)}$ の元の族 $\xi = (\xi_\iota)_\iota$（素数 $p$ と $\io
 (3) は、族 $\xi$ によらない、データだけの条件である（Lean では、族の条件の欄の一つになっている）。
 
 \begin{theorem}[良いひねりの族の存在]\label{thm:C-goodtwists}
-\leanhead{\lean{exists_isRegularFamily}}{New/GoodTwists/FitTwistsExist.lean:562}
+\leanhead{\lean{exists_isRegularFamily}}{New/GoodTwists/RegularFamily.lean:27}
 正則な族が、存在する。
 \end{theorem}
 
@@ -530,12 +530,12 @@ $S_0$、$g_0$、$\mathcal{O}$ を定義~\ref{def:C-auxset} のとおりとし、
 
 \subsection{リベの方法：セルマー群が短ければ、射影の分母は小さい}\label{sec:C-ribet}
 
-\noindent\textbf{Lean のファイル}：\src{New/ThetaLift/Descent/FalseLifts.lean}、\src{New/GoodTwists/FirstOrder/DenominatorBound.lean}、\src{New/GoodTwists/GaloisRepresentations/SelmerHypotheses.lean}、\src{New/GoodTwists/Selmer/AuxiliaryTwists.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/ThetaLift/Descent/FalseLifts.lean}、\src{New/GoodTwists/Denominators/DenominatorBound.lean}、\src{New/GoodTwists/LiftRepresentations/SelmerHypotheses.lean}、\src{New/GoodTwists/Denominators/TaylorWilesPlaces.lean}、\src{New/GoodTwists/Selmer/AuxiliaryTwists.lean}。
 
 流れの (c) である。設定は、持ち上げ一つ：対 $O$（階数 $r'$ の空間 $W$ から、階数 $n'$ の定値の空間 $V$ へ。$t' = n' - r'$）、素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、ひねり $\vartheta$。$\mathcal{A}(V)$ を、$V$ の上の形式の空間とする。出口の定理の主張と、そこに出る定義は、Lean の本文を読んだ。証明は読んでいない（下の「仕組み」は、ファイルの冒頭の解説による）。
 
 \begin{definition}[射影の分母]\label{def:C-denominatorLe}
-\leanhead{\lean{DenominatorLe}、\lean{DescentPair.IsOrthogonalToFalseLifts}、\lean{DescentPair.falseLiftsAt}}{New/ThetaLift/Descent/FalseLifts.lean:135、New/ThetaLift/Descent/FalseLifts.lean:116、New/ThetaLift/Descent/FalseLifts.lean:107}
+\leanhead{\lean{DenominatorLe}、\lean{DescentPair.IsOrthogonalToFalseLifts}、\lean{DescentPair.falseLiftsAt}}{New/ThetaLift/Descent/FalseLifts.lean:124、New/ThetaLift/Descent/FalseLifts.lean:105、New/ThetaLift/Descent/FalseLifts.lean:96}
 $\mathcal{Z} \subset \mathcal{A}(V)$ を部分空間、$e_0$ を、選んだ素点の剰余体の上の群 $\prod_wGL_{r'}(k_w)$ の群環の元、$\beta \in \mathbb{R}$ とする。
 \begin{itemize}[nosep]
 \item $w$ を、$E$ の分裂する有限素点（$\bar{w} \ne w$）で、レベルの外のものとする。$w$ での\textbf{偽の持ち上げ}の空間は
@@ -556,7 +556,7 @@ $H_w(\xi)$ は $w$ でのヘッケ多項式の作用素の $\xi$ での値、$\x
 \end{definition}
 
 \begin{definition}[持ち上げの生成元]\label{def:C-liftgen}
-\leanhead{\lean{IsLiftGenerator}、\lean{liftGenerators}、\lean{IsMainSummand}、\lean{HasDivisibleSelmerLengthLe}}{New/GoodTwists/FirstOrder/DenominatorBound.lean:780、New/GoodTwists/FirstOrder/DenominatorBound.lean:798、New/GoodTwists/GaloisRepresentations/SelmerHypotheses.lean:619、New/GoodTwists/GaloisRepresentations/SelmerHypotheses.lean:357}
+\leanhead{\lean{IsLiftGenerator}、\lean{liftGenerators}、\lean{IsMainSummand}、\lean{HasDivisibleSelmerLengthLe}}{New/GoodTwists/Denominators/DenominatorBound.lean:127、New/GoodTwists/Denominators/DenominatorBound.lean:145、New/GoodTwists/LiftRepresentations/SelmerHypotheses.lean:738、New/GoodTwists/LiftRepresentations/SelmerHypotheses.lean:393}
 $\mathrm{sel} \in [0, \infty]$ とする。$y \in \mathcal{A}(V)$ が、$\mathcal{Z}$ の（$\vartheta$、$e_0$、$\mathrm{sel}$ についての）\textbf{持ち上げの生成元}とは、ラベルの組 $c$、固有系 $z$、$p$ 進のガロア表現 $T$（階数 $r'$）、対 $O'$ などの組があって
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $y \in \mathcal{Z}$。
@@ -573,7 +573,7 @@ $\mathrm{sel} \in [0, \infty]$ とする。$y \in \mathcal{A}(V)$ が、$\mathca
 (4) は流れの (a) の出口、(5) は (b)（定理~\ref{thm:C-twistgeneral} の (2)）の出口の形である。
 
 \begin{theorem}[分母の上界]\label{thm:C-ribet}
-\leanhead{\lean{exists_operator_ellVal_le_liftValuationBound}、\lean{liftValuationBound}、\lean{IsAuxTwist}}{New/GoodTwists/FirstOrder/DenominatorBound.lean:1228、New/GoodTwists/FirstOrder/DenominatorBound.lean:192、New/GoodTwists/Selmer/AuxiliaryTwists.lean:30}
+\leanhead{\lean{exists_operator_ellVal_le_liftValuationBound}、\lean{liftValuationBound}、\lean{IsAuxTwist}}{New/GoodTwists/Denominators/DenominatorBound.lean:586、New/GoodTwists/Denominators/TaylorWilesPlaces.lean:140、New/GoodTwists/Selmer/AuxiliaryTwists.lean:30}
 $\vartheta$ が、悪い素点について補助的で、分岐が $\mathrm{ram}$ 以下とする（導手とその共役が悪い素点を避け、$\vartheta^{-1}$ の $p$ 進の指標が反円分的で、$\sum_wv(\vartheta^{-1}(\gamma_w) - 1) \le \mathrm{ram}$）。$\mathrm{sel} < \infty$、$\mathcal{Z} \subset \mathrm{span}_{\mathbb{C}}\{\mathcal{Z}$ の持ち上げの生成元$\}$ とする。このとき、$\Lambda \in \mathrm{End}_{\mathbb{C}}(\mathcal{Z})$ があって
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\Lambda$ は、ヘッケの固有空間を保つ。
@@ -586,7 +586,7 @@ $\vartheta$ が、悪い素点について補助的で、分岐が $\mathrm{ram}
 \end{theorem}
 
 \begin{theorem}[分母の上界、出口の形]\label{thm:C-ribetexit}
-\leanhead{\lean{denominatorLe_clearingBound}}{New/GoodTwists/FirstOrder/DenominatorBound.lean:1388}
+\leanhead{\lean{denominatorLe_clearingBound}}{New/GoodTwists/Denominators/DenominatorBound.lean:735}
 定理~\ref{thm:C-ribet} で $\mathrm{ram} = \mathrm{sel} = e_p$ のとき、$\mathcal{Z}$ への射影の分母は、$\iota$ で $c_p\log p$ 以下である（$e_p$、$c_p$ は定義~\ref{def:C-localexp}）。
 \end{theorem}
 
@@ -622,7 +622,7 @@ $\vartheta$ が、悪い素点について補助的で、分岐が $\mathrm{ram}
 $\Theta_\psi^{*}\Theta_\psi$ を、持ち上げ一本ずつの寄与に分解する。
 
 \begin{definition}[持ち上げ一本の体積、スカラーの比]\label{def:C-liftdet}
-\leanhead{\lean{liftDeterminant}、\lean{quotientRatio}}{New/LowerBound/Chain/ChainDeterminant.lean:41、New/LowerBound/Chain/Moduli.lean:336}
+\leanhead{\lean{liftDeterminant}、\lean{quotientRatio}}{New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean:33、New/LowerBound/Chain/Moduli.lean:317}
 $\psi \in \mathrm{Tw}^{(m)}$、$1 \le j \le m$ について、$Z_j(\psi) = \det(u^{*}u)$。$u$ は、$j$ 本目の一本の持ち上げ（空間 $W_j$ から。ひねりは $\psi^{j}$）を、良い形式に制限したもの（構成は、ここでは書かない）。$0 \le i < j \le m$ について
 \[
   \rho_{ij}(\psi) \;=\; \Lambda_t\bigl(\chi_j/\chi_i;\ \psi^{\,j-i}\bigr),
@@ -631,7 +631,7 @@ $\chi_j$ は、ひねらないときの $j$ 本目の持ち上げの指標（\le
 \end{definition}
 
 \begin{lemma}[分解の等式]\label{lem:C-chaineq}
-\leanhead{\lean{exists_chainDeterminant_one_div_eq}}{New/LowerBound/Twist/LongForms.lean:135}
+\leanhead{\lean{exists_chainDeterminant_one_div_eq}}{New/LowerBound/ChainDeterminantHeight.lean:22}
 整数 $e$ があって、すべての $\psi \in \mathrm{Tw}^{(m)}$ について
 \[
   \frac{Z(1)}{Z(\psi)} \;=\; \Bigl(q_\psi^{\,e/2}\prod_{0 < i < j \le m}\rho_{ij}(\psi)\Bigr)^{-d}\cdot\prod_{j = 1}^{m}\frac{Z_j(1)}{Z_j(\psi)} .
@@ -639,7 +639,7 @@ $\chi_j$ は、ひねらないときの $j$ 本目の持ち上げの指標（\le
 \end{lemma}
 
 \begin{lemma}[$Z(1)/Z(\xi_\iota)$ の高さ]\label{lem:C-chainheight}
-\leanhead{\lean{heightLe_chainDeterminant_one_div}}{New/LowerBound/Twist/LongForms.lean:154}
+\leanhead{\lean{heightLe_chainDeterminant_one_div}}{New/LowerBound/ChainDeterminantHeight.lean:46}
 族 $\xi$ が比が小さく、各 $j = 1, \dots, m$ で、族 $\bigl(Z_j(1)/Z_j(\xi_\iota)\bigr)_\iota$ の高さが $d\bigl(E_{\mathrm{lift}} - k\cdot\mathrm{dir}\bigr)$ 以下なら、族 $\bigl(Z(1)/Z(\xi_\iota)\bigr)_\iota$ の高さは
 \[
   d\,\bigl(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main}\bigr)
@@ -648,7 +648,7 @@ $\chi_j$ は、ひねらないときの $j$ 本目の持ち上げの指標（\le
 \end{lemma}
 
 \begin{lemma}[単射性]\label{lem:C-inj}
-\leanhead{\lean{injective_lift_targetLattice}}{New/LowerBound/Twist/TargetLatticeVolume.lean:28}
+\leanhead{\lean{injective_lift_targetLattice}}{New/LowerBound/ChainDeterminants/TargetLatticeVolume.lean:25}
 すべての $\psi \in \mathrm{Tw}^{(m)}$ について、$\Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m)$ は単射である。
 \end{lemma}
 $d\,E_{\mathrm{scal}} = d\binom{m}{2}t\,x_1$ は、分解の等式のスカラー（$\binom{m}{2}$ 個の $\rho_{ij}$。それぞれ、$L$ 値の比 $t$ 個の積）の、$d$ 乗の高さである。
@@ -658,7 +658,7 @@ $d\,E_{\mathrm{scal}} = d\binom{m}{2}t\,x_1$ は、分解の等式のスカラ�
 族 $y$ を基底に延ばすための、短くて、分母の分かっている形式が、$\mathcal{T}$ を張る。
 
 \begin{definition}[曲がり角の比、補助の形式]\label{def:C-aux}
-\leanhead{\lean{turnRatio}、\lean{IsAuxiliaryForm}}{New/LowerBound/AuxiliaryForms/Turns.lean:620、New/LowerBound/Twist/LongForms.lean:51}
+\leanhead{\lean{turnRatio}、\lean{IsAuxiliaryForm}}{New/LowerBound/AuxiliaryForms/TurnPeriodTransfer.lean:60、New/LowerBound/AuxiliaryFormSpanning.lean:24}
 $0 \le i, j < m$、$\psi \in \mathrm{Tw}^{(m)}$ について
 \[
   \tau_{ij}(\psi) \;=\; \Lambda_t\bigl(\chi_{i+1}\chi_{j+1};\ \psi^{\,j+1}\bigr) .
@@ -671,7 +671,7 @@ $0 \le i, j < m$、$\psi \in \mathrm{Tw}^{(m)}$ について
 \end{definition}
 
 \begin{theorem}[補助の形式が張る]\label{thm:C-aux}
-\leanhead{\lean{exists_span_isAuxiliaryForm_eq_top}}{New/LowerBound/Twist/LongForms.lean:64}
+\leanhead{\lean{exists_span_isAuxiliaryForm_eq_top}}{New/LowerBound/AuxiliaryFormSpanning.lean:37}
 整数 $e$ と、数 $\gamma(\psi) \ne 0$（$\psi \in \mathrm{Tw}^{(m)}$）があって
 \[
   \gamma(1) = 1,\qquad |\gamma(\psi)| = q_\psi^{\,e/2}\prod_{0 \le i, j < m}\tau_{ij}(\psi)\quad(\forall\,\psi),
@@ -682,7 +682,7 @@ $0 \le i, j < m$、$\psi \in \mathrm{Tw}^{(m)}$ について
 \end{theorem}
 
 \begin{lemma}[分母の高さ]\label{lem:C-auxheight}
-\leanhead{\lean{HasSmallRatios.heightLe_inv_rpow_mul_prod_turnRatio}}{New/LowerBound/Twist/LongForms.lean:114}
+\leanhead{\lean{HasSmallRatios.heightLe_inv_rpow_mul_prod_turnRatio}}{New/LowerBound/AuxiliaryFormSpanning.lean:92}
 族 $\xi$ が比が小さく、$e \in \mathbb{Z}$ なら、族 $\Bigl(\bigl(q_{\xi_\iota}^{\,e/2}\prod_{0 \le i, j < m}\tau_{ij}(\xi_\iota)\bigr)^{-1}\Bigr)_\iota$ の高さは $m^2\,t\,x_1$ 以下である。
 \end{lemma}
 $b_{\mathrm{aux}} = x^{99} + x^{202}b^2$ のうち、$x^{99}$ は $\tilde{e}_0$ を掛ける分（定理 A の文書の、類の定数の上界と同じ数）、$x^{202}b^2$ は、補助の形式そのものの大きさである（どちらも、まだ丸めた数）。$e$ と $\gamma$ は、存在の形で与えられ、使われるのは、$\gamma(\psi) \ne 0$ と、絶対値の式だけである。
@@ -697,7 +697,7 @@ $\displaystyle\mathrm{dir} = \sum_{\tau \in \Phi}\bigl(s_\infty(w(\tau)) - s_{\m
 \end{definition}
 
 \begin{theorem}[正則な族での、持ち上げ一本の体積の比]\label{thm:C-liftcost}
-\leanhead{\lean{heightLe_liftDeterminant_ratio}}{New/LowerBound/ComparisonHeights/LiftVolumeHeight.lean:791}
+\leanhead{\lean{heightLe_liftDeterminant_ratio}}{New/LowerBound/LiftDeterminantHeight.lean:74}
 $\xi = (\xi_\iota)_\iota$ を、正則な族（定義~\ref{def:C-regular}）とする。$1 \le j \le m$ について、族 $\bigl(Z_j(1)/Z_j(\xi_\iota)\bigr)_\iota$ の高さは
 \[
   d\,\bigl(E_{\mathrm{lift}} - k\cdot\mathrm{dir}\bigr)

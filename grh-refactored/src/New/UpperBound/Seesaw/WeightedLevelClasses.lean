@@ -9,10 +9,11 @@ public import New.UpperBound.Seesaw.EdgePairEvaluation
 # The outer variables: finitely many classes, with weights
 
 Let `G_j = Gf D.E (D.Y j)` be the finite adelic unitary group of the hermitian space `Y_j` over the
-CM field `D.E`. For each `j ≤ 2ϱ + 1` and each tame character `ϑ` we choose a finite set `Ω_j` of
-classes of `G_j` modulo the level `levelY ϑ j`, with multiplicities that divide a power of
-`q = ϑ.normQ`. The file defines the weighted sum of a function over `Ω_0 × ⋯ × Ω_{k-1}` and proves
-that it is invariant under the levels `D.levelX j` and has coefficients integral away from `q`.
+CM field `D.E`. For each tame character `ϑ` the inputs are finite sets `Ω_j` of classes of `G_j`
+modulo `levelY ϑ j` for `0 < j ≤ 2ϱ + 1`, with multiplicities that divide a power of
+`q = ϑ.normQ`. The set `Ω_0` is the image of the chosen level. The weighted sum of a function over
+`Ω_0 × ⋯ × Ω_{k-1}` is invariant under the levels `D.levelX j` and has integral coefficients away
+from `q`.
 
 Notions from other files:
 * A tame character `ϑ` is an automorphic character of `U(1)` of weight `0` with a finite set `ϑ.Q`
@@ -65,22 +66,20 @@ structure IsStageCut (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) (T : Finset (Gf D.E (D.
     coverMultiplicity (D.gradingY j hj).besselFin (stdLevel D.E (D.Y j)) T x ≠ 0
 
 open scoped Pointwise in
-/-- For every `j ≤ 2 D.ϱ + 1` there is a finite set `T` of classes of `Gf D.E (D.Y j)` modulo
-`levelY ϑ j` with `IsStageCut ϑ j hj T`. Let `R_j` be the finite Bessel subgroup
-`(D.gradingY j hj).besselFin`, and let `stdLevel` be the lattice stabiliser. The multiplicity of a
-class is the number of translates of `T` under `R_j / (R_j ∩ stdLevel)` that contain it. Being a cut
-means four things. First, `T` is stable under `R_j ∩ stdLevel`. Second, its points are integral at
-the places prime to `q = ϑ.normQ`. Third, on `T` the multiplicity divides a power of `q`. Fourth,
-the multiplicity is nonzero at each `x` such that some point of the orbit `R_j x` has a graded
-lattice satisfying `HasLatticeBounds` for `twistIdele ϑ`, a generator of the ideal `ϑ.Q`
-(`HasBoundedOrbit`). -/
-lemma exists_isStageCut (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) :
-    ∃ T : Finset (Gf D.E (D.Y j) ⧸ levelY ϑ j), IsStageCut ϑ j hj T := by
-  -- Finitely many cosets `c stdLevel`, with `c` supported on `Q ∪ Q̄`, meet all orbits with the
-  -- bounds.
-  obtain ⟨C, hC_finite, hC_supp, hC_meets⟩ :=
-    (D.gradingY j hj).exists_finite_representatives (Q := (ϑ.Q : Set (FinPlace D.E)))
-      (twistIdele ϑ) j fun w hw ↦ (valued_twistIdele ϑ w).trans (ite_eq_right hw)
+/-- The saturation `coverCut` of supplied orbit representatives is a cut modulo `levelY ϑ j`.
+The compact set meeting the bounded orbits is `C * stdLevel D.E (D.Y j)`. -/
+lemma isStageCut_coverCut (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) {C : Set (Gf D.E (D.Y j))}
+    (hC_finite : C.Finite) (hC_supp : C ⊆ Gf.supportedOn (D.Y j) (ϑ.Q : Set (FinPlace D.E)))
+    (hC_meets : ∀ x : Gf D.E (D.Y j),
+      (D.gradingY j hj).HasBoundedOrbit (twistIdele ϑ).val j x →
+      ∃ r ∈ (D.gradingY j hj).besselFin, r * x ∈ C * (stdLevel D.E (D.Y j) : Set _))
+    {R : Set (Gf D.E (D.Y j) ⧸ levelY ϑ j)}
+    (hR : R ⊆ QuotientGroup.mk (s := levelY ϑ j) '' (C * (stdLevel D.E (D.Y j) : Set _)))
+    (h_reps : Set.BijOn (orbit (D.gradingY j hj).besselFin) R
+      (orbit (D.gradingY j hj).besselFin ''
+        (QuotientGroup.mk (s := levelY ϑ j) '' (C * (stdLevel D.E (D.Y j) : Set _))))) :
+    IsStageCut ϑ j hj (coverCut (S := (D.gradingY j hj).besselFin) (A := stdLevel D.E (D.Y j))
+      (hC_finite.isCompact.mul isCompact_stdLevel) hR) := by
   have h_off : ∀ x ∈ C * (stdLevel D.E (D.Y j) : Set (Gf D.E (D.Y j))), ∀ w : FinPlace D.E,
       ¬(w ∈ ϑ.Q ∨ star w ∈ ϑ.Q) → x.atPlace w ∈ localIntGL (D.Y j) w := by
     rintro _ ⟨c, hc, z, hz, rfl⟩ w hw
@@ -89,95 +88,117 @@ lemma exists_isStageCut (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) :
   have h_int : ∀ x ∈ C * (stdLevel D.E (D.Y j) : Set (Gf D.E (D.Y j))),
       x ∈ localLevel (D.Y j) {w : FinPlace D.E | ↑ϑ.normQ ∉ w.asIdeal} := fun x hx w hw ↦
     h_off x hx w fun hwQ ↦ hw (D.normQ_mem_and_notMem_of_mem_Q ϑ hwQ).1
-  -- Supply representatives of the orbits that meet the compact set and take their saturation.
-  let A := stdLevel D.E (D.Y j)
-  let S := (D.gradingY j hj).besselFin
-  let J := levelY ϑ j
-  let classes := QuotientGroup.mk (s := J) '' (C * (A : Set (Gf D.E (D.Y j))))
-  obtain ⟨R, hR, h_reps⟩ := Set.exists_subset_bijOn classes (orbit S)
   have h_compact := hC_finite.isCompact.mul (isCompact_stdLevel (E := D.E) (n := D.Y j))
-  let T := coverCut (S := S) (A := A) h_compact hR
   obtain ⟨h_stable, h_integral, h_dvd⟩ :=
-    coverCut_spec (J := J) levelOf_le_stdLevel h_compact hR h_reps stdLevel_le_localLevel
+    coverCut_spec (J := levelY ϑ j) levelOf_le_stdLevel h_compact hR h_reps stdLevel_le_localLevel
       (conjCongruenceExponent ϑ) (fun x hx ↦ ⟨h_int x hx, conjPow_mem_stdLevel ϑ (h_off x hx)⟩)
       hC_meets
-  exact ⟨T, h_stable, h_integral, fun x hx ↦ h_dvd x (.inl hx), fun x hx ↦
+  exact ⟨h_stable, h_integral, fun x hx ↦ h_dvd x (.inl hx), fun x hx ↦
     ne_zero_of_dvd_ne_zero (pow_ne_zero _ (by simp [prod_eq_zero_iff])) (h_dvd x (.inr hx))⟩
 
-/-- The classes `Ω_j` modulo `levelY ϑ j` over which the `j`-th outer variable is summed: the
-classes of the elements of `D.chosenLevel` (integral points that reduce to `1` at the chosen places)
-for `j = 0`, and a chosen cut (`IsStageCut`) for `j > 0`. -/
-def cutPoints : ∀ j : ℕ, j ≤ 2 * D.ϱ + 1 → Finset (Gf D.E (D.Y j) ⧸ levelY ϑ j)
-  | 0, _ => (finite_quotient_image_of_isCompact (IsLevel.isOpen (K := levelY ϑ 0))
-      (IsLevel.isCompact (K := D.chosenLevel))).toFinset
-  | k + 1, hk => (exists_isStageCut ϑ (k + 1) hk).choose
+/-- Choices of classes modulo `levelY ϑ (k+1)` for the positive stages `k+1 ≤ 2ϱ+1`. -/
+abbrev PositiveStageCuts :=
+  ∀ (k : ℕ), k + 1 ≤ 2 * D.ϱ + 1 → Finset (Gf D.E (D.Y (k + 1)) ⧸ levelY ϑ (k + 1))
 
-/-- For `k + 1 ≤ 2 ϱ + 1` the set `cutPoints ϑ (k + 1)` is a cut (`IsStageCut`). -/
-lemma isStageCut_cutPoints (k : ℕ) (hk : k + 1 ≤ 2 * D.ϱ + 1) :
-    IsStageCut ϑ (k + 1) hk (cutPoints ϑ (k + 1) hk) :=
-  (exists_isStageCut ϑ (k + 1) hk).choose_spec
+open scoped Pointwise in
+/-- There is a family of finite cuts satisfying `IsStageCut` at every positive stage. -/
+lemma exists_positiveStageCuts :
+    ∃ cuts : PositiveStageCuts ϑ, ∀ k hk, IsStageCut ϑ (k + 1) hk (cuts k hk) := by
+  have h_stage (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) :
+      ∃ T, IsStageCut ϑ j hj T := by
+    -- Finitely many cosets `c stdLevel`, with `c` supported on `Q ∪ Q̄`, meet all orbits with the
+    -- bounds.
+    obtain ⟨C, hC_finite, hC_supp, hC_meets⟩ :=
+      (D.gradingY j hj).exists_finite_representatives (Q := (ϑ.Q : Set (FinPlace D.E)))
+        (twistIdele ϑ) j fun w hw ↦ (valued_twistIdele ϑ w).trans (ite_eq_right hw)
+
+    let A := stdLevel D.E (D.Y j)
+    let S := (D.gradingY j hj).besselFin
+    let classes := QuotientGroup.mk (s := levelY ϑ j) '' (C * (A : Set (Gf D.E (D.Y j))))
+    obtain ⟨R, hR, h_reps⟩ := Set.exists_subset_bijOn classes (orbit S)
+    exact ⟨_, isStageCut_coverCut ϑ j hj hC_finite hC_supp hC_meets hR h_reps⟩
+  let K := {k : ℕ // k + 1 ≤ 2 * D.ϱ + 1}
+  obtain ⟨sets, h_sets⟩ := Classical.axiomOfChoice fun k : K ↦ h_stage (k + 1) k.2
+  exact ⟨fun k hk ↦ sets ⟨k, hk⟩, fun k hk ↦ h_sets ⟨k, hk⟩⟩
+
+/-- The initial cut is the set of classes of the chosen level modulo `levelY ϑ 0`. -/
+def initialCutPoints : Finset (Gf D.E (D.Y 0) ⧸ levelY ϑ 0) :=
+  (finite_quotient_image_of_isCompact (IsLevel.isOpen (K := levelY ϑ 0))
+    (IsLevel.isCompact (K := D.chosenLevel))).toFinset
+
+variable (cuts : PositiveStageCuts ϑ)
+
+/-- Use `initialCutPoints ϑ` at stage zero and the supplied set `cuts k hk` at stage `k + 1`. -/
+def cutPoints : ∀ j : ℕ, j ≤ 2 * D.ϱ + 1 → Finset (Gf D.E (D.Y j) ⧸ levelY ϑ j)
+  | 0, _ => initialCutPoints ϑ
+  | k + 1, hk => cuts k hk
 
 /-- The multiplicity of a class modulo `levelY ϑ j`: it is `1` for `j = 0`, and for `j > 0` the
-number of translates of `cutPoints ϑ j` under `R_j / (R_j ∩ stdLevel)` that contain the class, with
+number of translates of `cutPoints ϑ cuts j` under `R_j / (R_j ∩ stdLevel)` that contain the class, with
 `R_j` the finite Bessel subgroup and `stdLevel` the lattice stabiliser. -/
 def cutMultiplicity : ∀ j : ℕ, j ≤ 2 * D.ϱ + 1 → Gf D.E (D.Y j) ⧸ levelY ϑ j → ℕ
   | 0, _ => fun _ ↦ 1
   | k + 1, hk => coverMultiplicity (D.gradingY (k + 1) hk).besselFin (stdLevel D.E (D.Y (k + 1)))
-      (cutPoints ϑ (k + 1) hk)
+      (cutPoints ϑ cuts (k + 1) hk)
 
-/-- The set `cutPoints ϑ 0` consists of the classes modulo `levelY ϑ 0` of the elements of
+variable (h_cuts : ∀ k hk, IsStageCut ϑ (k + 1) hk (cuts k hk))
+
+/-- The set `initialCutPoints ϑ` consists of the classes modulo `levelY ϑ 0` of the elements of
 `D.chosenLevel`, the integral points that reduce to `1` at every prime divisor of `D.piM`: the class
 of a finite adelic point `x` of the unitary group of `Y_0` lies in it if and only if
 `x ∈ D.chosenLevel`. -/
-lemma mk_mem_cutPoints_zero {hj : 0 ≤ 2 * D.ϱ + 1} {x : Gf D.E (D.Y 0)} :
-    ↑x ∈ cutPoints ϑ 0 hj ↔ x ∈ D.chosenLevel := by
-  rw [cutPoints, Set.Finite.mem_toFinset]
+lemma mk_mem_cutPoints_zero {x : Gf D.E (D.Y 0)} :
+    ↑x ∈ initialCutPoints ϑ ↔ x ∈ D.chosenLevel := by
+  rw [initialCutPoints, Set.Finite.mem_toFinset]
   exact ⟨fun ⟨x', hx', h_eq⟩ ↦ (mul_mem_cancel_left (inv_mem hx')).1
     (levelY_le_chosenLevel ϑ 0 (QuotientGroup.eq.1 h_eq)), fun hx ↦ ⟨x, hx, rfl⟩⟩
 
-/-- A point whose class lies in `cutPoints ϑ j` is integral at every place that does not divide
+include h_cuts in
+/-- A point whose class lies in `cutPoints ϑ cuts j` is integral at every place that does not divide
 `ϑ.normQ`. -/
 lemma mem_localLevel_of_mem_cutPoints {j : ℕ} {hj : j ≤ 2 * D.ϱ + 1} {x : Gf D.E (D.Y j)}
-    (hx : ↑x ∈ cutPoints ϑ j hj) :
+    (hx : ↑x ∈ cutPoints ϑ cuts j hj) :
     x ∈ localLevel (D.Y j) {w : FinPlace D.E | ↑ϑ.normQ ∉ w.asIdeal} := by
   cases j with
   | zero => exact stdLevel_le_localLevel (levelOf_le_stdLevel ((mk_mem_cutPoints_zero ϑ).1 hx))
-  | succ k => exact (isStageCut_cutPoints ϑ k hj).integral x hx
+  | succ k => exact (h_cuts k hj).integral x hx
 
-/-- If the class of a point `x` lies in `cutPoints ϑ j`, then its multiplicity
-`cutMultiplicity ϑ j hj x` divides some power `ϑ.normQ ^ n` of `ϑ.normQ`. -/
+include h_cuts in
+/-- If the class of a point `x` lies in `cutPoints ϑ cuts j`, then its multiplicity
+`cutMultiplicity ϑ cuts j hj x` divides some power `ϑ.normQ ^ n` of `ϑ.normQ`. -/
 lemma cutMultiplicity_dvd_explicit_pow {j : ℕ} {hj : j ≤ 2 * D.ϱ + 1} {x : Gf D.E (D.Y j)}
-    (hx : ↑x ∈ cutPoints ϑ j hj) : let m := cutMultiplicity ϑ j hj x
+    (hx : ↑x ∈ cutPoints ϑ cuts j hj) : let m := cutMultiplicity ϑ cuts j hj x
     m ∣ ϑ.normQ ^ Seesaw.divisorPowerExponent m := by
   cases j with
   | zero => exact one_dvd _
-  | succ k => exact (isStageCut_cutPoints ϑ k hj).multiplicity_dvd_explicit_pow x hx
+  | succ k => exact (h_cuts k hj).multiplicity_dvd_explicit_pow x hx
 
+include h_cuts in
 /-- Let `X_j` be the space that `D.gradingY j` embeds in the hermitian space `Y_j`, and let
-`cutPoints ϑ j` be the finite set of classes of the finite adelic unitary group of `Y_j` modulo
+`cutPoints ϑ cuts j` be the finite set of classes of the finite adelic unitary group of `Y_j` modulo
 `levelY ϑ j` over which the `j`-th variable is summed. If `b` lies in the level `D.levelX j` of
-`U(X_j)`, then a class `c` lies in `cutPoints ϑ j` if and only if its translate by the image of `b`
+`U(X_j)`, then a class `c` lies in `cutPoints ϑ cuts j` if and only if its translate by the image of `b`
 in `U(Y_j)` does. -/
 lemma smul_mem_cutPoints_iff {j : ℕ} {hj : j ≤ 2 * D.ϱ + 1} {b : Gf D.E (D.X j)}
     (hb : b ∈ D.levelX j) (c : Gf D.E (D.Y j) ⧸ levelY ϑ j) :
-    c ∈ cutPoints ϑ j hj ↔ (D.gradingY j hj).inclXFin b • c ∈ cutPoints ϑ j hj := by
+    c ∈ cutPoints ϑ cuts j hj ↔ (D.gradingY j hj).inclXFin b • c ∈ cutPoints ϑ cuts j hj := by
   cases j with
   | zero =>
     induction c using QuotientGroup.induction_on with | H x =>
-    rw [Quotient.smul_mk, mk_mem_cutPoints_zero, mk_mem_cutPoints_zero]
+    rw [Quotient.smul_mk, cutPoints, mk_mem_cutPoints_zero, mk_mem_cutPoints_zero]
     exact (mul_mem_cancel_left (inclXFin_mem_chosenLevel hb)).symm
   | succ k =>
     have hb_stdLevel : (D.gradingY (k + 1) hj).inclXFin b ∈ stdLevel D.E (D.Y (k + 1)) :=
       (D.gradingY (k + 1) hj).inclXFin_mem_stdLevel (D.spansLattice_gradingY (k + 1) hj)
         D.isSplitSquarefree_piNIdele (Subgroup.mem_inf.1 hb).2
-    exact (isStageCut_cutPoints ϑ k hj).mem_iff_smul_mem ⟨_, inclXFin_gradingY_mem_besselFin hj b⟩
+    exact (h_cuts k hj).mem_iff_smul_mem ⟨_, inclXFin_gradingY_mem_besselFin hj b⟩
       hb_stdLevel c
 
 /-- For a finite point `b` of `U(X_j)` and a class `c` modulo `levelY ϑ j`, moving `c` by the image
-`(D.gradingY j hj).inclXFin b` of `b` in `U(Y_j)` does not change `cutMultiplicity ϑ j hj c`. -/
+`(D.gradingY j hj).inclXFin b` of `b` in `U(Y_j)` does not change `cutMultiplicity ϑ cuts j hj c`. -/
 lemma cutMultiplicity_smul {j : ℕ} {hj : j ≤ 2 * D.ϱ + 1} (b : Gf D.E (D.X j))
     (c : Gf D.E (D.Y j) ⧸ levelY ϑ j) :
-    cutMultiplicity ϑ j hj ((D.gradingY j hj).inclXFin b • c) = cutMultiplicity ϑ j hj c := by
+    cutMultiplicity ϑ cuts j hj ((D.gradingY j hj).inclXFin b • c) = cutMultiplicity ϑ cuts j hj c := by
   cases j with
   | zero => rfl
   | succ k => exact coverMultiplicity_smul _ ⟨_, inclXFin_gradingY_mem_besselFin hj b⟩ c
@@ -221,52 +242,54 @@ section CutSum
 variable {M M' : Type*} [AddCommGroup M] [Module ℂ M] [AddCommGroup M'] [Module ℂ M']
 
 /-- The sum of `S` over the tuples obtained from `c` by letting the `j`-th coordinate run over
-`cutPoints ϑ j`, each term divided by the multiplicity of that coordinate. -/
+`cutPoints ϑ cuts j`, each term divided by the multiplicity of that coordinate. -/
 def cutSumAt (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) (S : (∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i) → M)
     (c : ∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i) : M :=
-  ∑ x ∈ cutPoints ϑ j hj, (cutMultiplicity ϑ j hj x : ℂ)⁻¹ • S (update c j x)
+  ∑ x ∈ cutPoints ϑ cuts j hj, (cutMultiplicity ϑ cuts j hj x : ℂ)⁻¹ • S (update c j x)
 
-/-- The sum of `S` over `Ω_0 × ⋯ × Ω_{k-1}`, `Ω_j = cutPoints ϑ j`, each term divided by the
+/-- The sum of `S` over `Ω_0 × ⋯ × Ω_{k-1}`, `Ω_j = cutPoints ϑ cuts j`, each term divided by the
 multiplicities of its coordinates; the coordinates from `k` on are the class of `1`. -/
 def cutSum : ∀ k : ℕ, k ≤ 2 * D.ϱ + 2 → ((∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i) → M) → M
   | 0, _, S => S fun i ↦ (1 : Gf D.E (D.Y i))
-  | k + 1, hk, S => cutSum k (by omega) (cutSumAt ϑ k (by omega) S)
+  | k + 1, hk, S => cutSum k (by omega) (cutSumAt ϑ cuts k (by omega) S)
 
-/-- A ℂ-linear map `L : M → M'` commutes with `cutSum ϑ k`: the sum of `S` over `Ω_0 × ⋯ × Ω_{k-1}`,
-`Ω_i = cutPoints ϑ i`, with each term divided by the multiplicities of its coordinates. -/
+/-- A ℂ-linear map `L : M → M'` commutes with `cutSum ϑ cuts k`: the sum of `S` over `Ω_0 × ⋯ × Ω_{k-1}`,
+`Ω_i = cutPoints ϑ cuts i`, with each term divided by the multiplicities of its coordinates. -/
 lemma map_cutSum (L : M →ₗ[ℂ] M') (k : ℕ) (hk : k ≤ 2 * D.ϱ + 2)
     (S : (∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i) → M) :
-    L (cutSum ϑ k hk S) =
-      cutSum ϑ k hk fun c : ∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i ↦ L (S c) := by
+    L (cutSum ϑ cuts k hk S) =
+      cutSum ϑ cuts k hk fun c : ∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i ↦ L (S c) := by
   induction k generalizing S with
   | zero => rfl
   | succ k ih =>
     simp only [cutSum, ih, cutSumAt, map_sum, _root_.map_smul]
     rfl
 
+include h_cuts in
 /-- Let `S` be a function on tuples of classes modulo the levels `levelY ϑ i` with values in a
 complex vector space `M`, and `h` a tuple of group elements whose `k`-th entry is the image of an
-element `b` of the level `D.levelX k` of `U(X_k)`. Then `h k` drops out of `cutSumAt ϑ k`, the sum
-over the `k`-th coordinate in `cutPoints ϑ k` weighted by the inverses of the multiplicities: this
+element `b` of the level `D.levelX k` of `U(X_k)`. Then `h k` drops out of `cutSumAt ϑ cuts k`, the sum
+over the `k`-th coordinate in `cutPoints ϑ cuts k` weighted by the inverses of the multiplicities: this
 sum of `S` translated by `h` at `c` is the same sum of `S` at the translate of `c` by `h` with
 `k`-th entry replaced by `1`. -/
 lemma cutSumAt_smul {k : ℕ} (hk : k ≤ 2 * D.ϱ + 1)
     (S : (∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i) → M) {h : ∀ i : ℕ, Gf D.E (D.Y i)}
     {b : Gf D.E (D.X k)} (hb : b ∈ D.levelX k) (h_eq : h k = (D.gradingY k hk).inclXFin b)
     (c : ∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i) :
-    cutSumAt ϑ k hk (fun c' : ∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i ↦ S fun i : ℕ ↦ h i • c' i) c =
-      cutSumAt ϑ k hk S fun i : ℕ ↦ update h k 1 i • c i := by
-  -- `h k` permutes `cutPoints ϑ k` and keeps the multiplicities.
+    cutSumAt ϑ cuts k hk (fun c' : ∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i ↦ S fun i : ℕ ↦ h i • c' i) c =
+      cutSumAt ϑ cuts k hk S fun i : ℕ ↦ update h k 1 i • c i := by
+  -- `h k` permutes `cutPoints ϑ cuts k` and keeps the multiplicities.
   refine sum_equiv (toPerm (h k)) (fun x ↦ ?_) fun x _ ↦ ?_
-  · simpa [h_eq] using smul_mem_cutPoints_iff ϑ hb x
+  · simpa [h_eq] using smul_mem_cutPoints_iff ϑ cuts h_cuts hb x
   · have h_update : (fun i : ℕ ↦ h i • update c k x i) =
         update (fun i : ℕ ↦ update h k 1 i • c i) k (h k • x) := by
       ext i
       obtain rfl | hi := eq_or_ne i k <;> simp [*]
     simp only [toPerm_apply, h_update, h_eq, cutMultiplicity_smul]
 
+include h_cuts in
 /-- Let `S` be a function on tuples of classes modulo the levels `levelY ϑ i` with values in a
-complex vector space `M`. The sum `cutSum` of `S` over `Ω_0 × ⋯ × Ω_{k-1}`, `Ω_i = cutPoints ϑ i`,
+complex vector space `M`. The sum `cutSum` of `S` over `Ω_0 × ⋯ × Ω_{k-1}`, `Ω_i = cutPoints ϑ cuts i`,
 weighted by the inverses of the multiplicities of the coordinates, is invariant under translation
 of `S` by a tuple `h` of group elements such that `h i` is the image of an element of the level
 `D.levelX i` of `U(X_i)` for `i < k` and `h i = 1` for `i ≥ k`. -/
@@ -275,24 +298,25 @@ lemma cutSum_comp_smul (k : ℕ) (hk : k ≤ 2 * D.ϱ + 2)
     (h_low : ∀ (i : ℕ) (hi : i < k),
       ∃ b ∈ D.levelX i, h i = (D.gradingY i (by omega)).inclXFin b)
     (h_high : ∀ i : ℕ, k ≤ i → h i = 1) :
-    (cutSum ϑ k hk fun c : ∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i ↦ S fun i : ℕ ↦ h i • c i) =
-      cutSum ϑ k hk S := by
+    (cutSum ϑ cuts k hk fun c : ∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i ↦ S fun i : ℕ ↦ h i • c i) =
+      cutSum ϑ cuts k hk S := by
   induction k generalizing S h with
   | zero => simp [h_high]
   | succ k ih =>
     obtain ⟨b, hb, h_eq⟩ := h_low k k.lt_succ_self
     -- `h k` drops out of the last sum; the induction hypothesis applies to `update h k 1`.
-    rw [cutSum, cutSum, funext (cutSumAt_smul ϑ (by omega) S hb h_eq)]
+    rw [cutSum, cutSum, funext (cutSumAt_smul ϑ cuts h_cuts (by omega) S hb h_eq)]
     have h_high' (i : ℕ) (hi : k ≤ i) : update h k 1 i = 1 := by
       obtain rfl | hi' := hi.eq_or_lt
       · simp
       · simpa [hi'.ne'] using h_high i hi'
     exact ih _ _ (fun i hi ↦ by simpa [hi.ne] using h_low i (by omega)) h_high'
 
+include h_cuts in
 /-- Let `k ≤ 2 ϱ + 1`, let `S` be a function from tuples of classes modulo the levels `levelY ϑ i`
 to a complex vector space `M`, and let `y` be a tuple of points integral at the places that do not
 divide `q = ϑ.normQ`. Let `cutSumAt` be the sum of `S` over the tuples got from `y` by letting the
-`k`-th coordinate run over the finite set `cutPoints ϑ k`, each term divided by the multiplicity of
+`k`-th coordinate run over the finite set `cutPoints ϑ cuts k`, each term divided by the multiplicity of
 that coordinate. It is an admissible combination of the values of `S` at all such tuples `y'`: a
 finite linear combination with coefficients integral away from `q` (denominator `1`) that, if the
 modulus `ϑ.Q` is empty, have absolute sum at most `D.residueMatrixCount` under every automorphism of
@@ -304,29 +328,30 @@ lemma isAdmissibleCombination_cutSumAt {k : ℕ} (hk : k ≤ 2 * D.ϱ + 1)
       (fun y' : ∀ i : ℕ, localLevel (D.Y i) {w : FinPlace D.E | ↑ϑ.normQ ∉ w.asIdeal} ↦
         S fun i : ℕ ↦ ⟦(y' i).val⟧)
       Set.univ ϑ.normQ 1 (ϑ.Q = ∅) D.residueMatrixCount
-      (cutSumAt ϑ k hk S fun i : ℕ ↦ ⟦(y i).val⟧) := by
-  have h_integral : ∀ c ∈ cutPoints ϑ k hk,
-      ((1 : ℕ) : ℂ) * (cutMultiplicity ϑ k hk c : ℂ)⁻¹ ∈ integralAway ϑ.normQ := by
+      (cutSumAt ϑ cuts k hk S fun i : ℕ ↦ ⟦(y i).val⟧) := by
+  have h_integral : ∀ c ∈ cutPoints ϑ cuts k hk,
+      ((1 : ℕ) : ℂ) * (cutMultiplicity ϑ cuts k hk c : ℂ)⁻¹ ∈ integralAway ϑ.normQ := by
     intro c hc
     induction c using QuotientGroup.induction_on with | H x =>
-    have hn := cutMultiplicity_dvd_explicit_pow ϑ hc
+    have hn := cutMultiplicity_dvd_explicit_pow ϑ cuts h_cuts hc
     simpa [div_eq_mul_inv] using div_mem_integralAway (hn.mul_left 1)
   have h_size (hQ : ϑ.Q = ∅) (σ : ℂ ≃+* ℂ) :
-      ∑ c ∈ cutPoints ϑ k hk, ‖σ (cutMultiplicity ϑ k hk c : ℂ)⁻¹‖ ≤ D.residueMatrixCount := by
-    have h_card : (cutPoints ϑ k hk).card ≤ D.residueMatrixCount :=
-      card_le_residueMatrixCount hQ (lt_m_of_le hk) fun x ↦ mem_localLevel_of_mem_cutPoints ϑ
+      ∑ c ∈ cutPoints ϑ cuts k hk, ‖σ (cutMultiplicity ϑ cuts k hk c : ℂ)⁻¹‖ ≤ D.residueMatrixCount := by
+    have h_card : (cutPoints ϑ cuts k hk).card ≤ D.residueMatrixCount :=
+      card_le_residueMatrixCount hQ (lt_m_of_le hk) fun x ↦ mem_localLevel_of_mem_cutPoints ϑ cuts h_cuts
     grw [sum_le_card_nsmul _ _ (1 : ℝ) (by simp [Nat.cast_inv_le_one]), nsmul_one, h_card]
   refine .of_eq_isOfFinOrder_smul (.of_sum h_integral h_size) fun c hc ↦ ?_
   -- Each term is `1` times the value of `S` at `y` updated by a point `x` integral away from `q`.
   induction c using QuotientGroup.induction_on with | H x =>
-  refine ⟨1, .one, update y k ⟨x, mem_localLevel_of_mem_cutPoints ϑ hc⟩, Set.mem_univ _, ?_⟩
+  refine ⟨1, .one, update y k ⟨x, mem_localLevel_of_mem_cutPoints ϑ cuts h_cuts hc⟩, Set.mem_univ _, ?_⟩
   rw [one_smul]
   congr! with i
   obtain rfl | hi := eq_or_ne i k <;> simp [*, QuotientGroup.mk]
 
+include h_cuts in
 /-- Let `k ≤ 2 ϱ + 2` and let `S` be a function from tuples of classes modulo the levels
 `levelY ϑ i` to a complex vector space `M`. Let `cutSum` be the sum of `S` over `Ω_0 × ⋯ × Ω_{k-1}`,
-`Ω_i = cutPoints ϑ i`, each term divided by the multiplicities of its coordinates, the other
+`Ω_i = cutPoints ϑ cuts i`, each term divided by the multiplicities of its coordinates, the other
 coordinates being the class of `1`. It is an admissible combination of the values of `S` at all
 tuples of points integral at the places that do not divide `q = ϑ.normQ`: a finite linear
 combination with coefficients integral away from `q` (denominator `1`) that, if the modulus `ϑ.Q` is
@@ -336,12 +361,12 @@ lemma isAdmissibleCombination_cutSum (k : ℕ) (hk : k ≤ 2 * D.ϱ + 2)
     IsAdmissibleCombination
       (fun y : ∀ i : ℕ, localLevel (D.Y i) {w : FinPlace D.E | ↑ϑ.normQ ∉ w.asIdeal} ↦
         S fun i : ℕ ↦ ⟦(y i).val⟧)
-      Set.univ ϑ.normQ 1 (ϑ.Q = ∅) (D.residueMatrixCount ^ k) (cutSum ϑ k hk S) := by
+      Set.univ ϑ.normQ 1 (ϑ.Q = ∅) (D.residueMatrixCount ^ k) (cutSum ϑ cuts k hk S) := by
   induction k generalizing S with
   | zero => simpa only [pow_zero, cutSum] using .single 1 (Set.mem_univ 1)
   | succ k ih =>
-    exact (ih (by omega) (cutSumAt ϑ k (by omega) S)).bind 1 D.residueMatrixCount
-      (fun y _ ↦ isAdmissibleCombination_cutSumAt ϑ (by omega) S y) (one_mul 1).dvd
+    exact (ih (by omega) (cutSumAt ϑ cuts k (by omega) S)).bind 1 D.residueMatrixCount
+      (fun y _ ↦ isAdmissibleCombination_cutSumAt ϑ cuts h_cuts (by omega) S y) (one_mul 1).dvd
       fun _ ↦ by rw [Nat.abs_cast, pow_succ]
 
 end CutSum
@@ -363,12 +388,12 @@ variable {P : Parameters} {D : Data P}
 /-- Let `ϑ` be a tame character and `J = levelY ϑ 0` its level on `Y_0`, a subgroup of
 `J_M = D.chosenLevel`. Let `f` be a function on the finite adelic unitary group of `Y_0` that is
 fixed by right translation by `J`. Then the sum of `f` over representatives of `J_M / J` is its sum
-over representatives of `Ω_0 = cutPoints ϑ 0`, the classes modulo `J` of the elements of `J_M`. -/
+over representatives of `Ω_0 = initialCutPoints ϑ`, the classes modulo `J` of the elements of `J_M`. -/
 lemma sum_quotient_chosenLevel_eq_sum_cutPoints (ϑ : D.TameChar)
     [Fintype (D.chosenLevel ⧸ (levelY ϑ 0).subgroupOf D.chosenLevel)] {f : Gf D.E (D.Y 0) → ℂ}
     (hf : ∀ x : Gf D.E (D.Y 0), ∀ u ∈ levelY ϑ 0, f (x * u) = f x) :
     ∑ q : D.chosenLevel ⧸ (levelY ϑ 0).subgroupOf D.chosenLevel, f q.out =
-      ∑ c ∈ cutPoints ϑ 0 (2 * D.ϱ + 1).zero_le, f c.out := by
+      ∑ c ∈ initialCutPoints ϑ, f c.out := by
   let J : Subgroup (Gf D.E (D.Y 0)) := levelY ϑ 0
   have h_out (x : Gf D.E (D.Y 0)) : f (x : Gf D.E (D.Y 0) ⧸ J).out = f x := by
     obtain ⟨u, hu⟩ := QuotientGroup.mk_out_eq_mul J x

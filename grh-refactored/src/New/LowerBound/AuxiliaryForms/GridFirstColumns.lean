@@ -1,11 +1,11 @@
 module
 
-public import New.LowerBound.Chain.PathData
+public import New.LowerBound.GridPaths.PathData
 public import New.LowerBound.Chain.Moduli
-public import New.LowerBound.ComparisonOperator.GluedLattices
+public import New.LowerBound.ComparisonGeometry.GluedLattices
 public import New.AutomorphicForm.Levels.TwistLevelContainment
-public import New.Exchange.DeterminantProducts.StackedDeterminant
-public import New.LowerBound.ComparisonData
+public import New.YoungDiagram.DeterminantProducts.StackedDeterminant
+public import New.LowerBound.ComparisonGeometry.ComparisonData
 public import New.AutomorphicForm.Levels.ExchangeModuli
 public import New.YoungDiagram.LabelsAndIndexTypes
 public import Lib.Weil.HolomorphicTheta.HolomorphicData
@@ -64,6 +64,7 @@ public import Lib.General.LinearAlgebra.HermiteAlgorithm
 public import Lib.Weil.DualPair.TwoEdges
 public import Lib.Weil.DualPairIntegrals.AdaptedSplitting
 public import Lib.Weil.Periods.ConstantTerm
+public import New.AutomorphicForm.Levels.StandardLevelBlocks
 
 /-!
 # Periods on the diagonal and path data on the first path

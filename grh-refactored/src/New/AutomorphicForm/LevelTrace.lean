@@ -1,6 +1,6 @@
 module
 
-public import Lib.Weil.Periods.ConstantTerm
+public import Lib.Weil.Periods.ConstantTerm -- shake: keep
 
 /-!
 # Linear maps and integrals for the Poincaré map

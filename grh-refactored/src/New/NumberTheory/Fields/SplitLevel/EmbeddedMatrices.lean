@@ -38,6 +38,7 @@ def embedGL : GL n (LocProd P) →* Gf E n :=
   (ofSplitPlaces h.star_notMem).comp (.pi fun w ↦ map (Pi.evalRingHom _ w))
 
 omit [WeilData E] [Fact N.Prime] in
+/-- Reading the components of `embedGL g` at the places of `P` recovers `g`. -/
 @[simp] lemma atPlaces_embedGL (g : GL n (LocProd P)) : atPlaces P (embedGL g) = g := by
   ext i j w : 3
   have h_at : (embedGL g).atPlace w = GeneralLinearGroup.map (Pi.evalRingHom _ w) g :=
@@ -54,6 +55,7 @@ lemma atPlace_embedGL_diagN (w : P) : (embedGL (h.diagN n S)).atPlace w =
   (atPlace_ofSplitPlaces star_notMem _ w).trans (by simp [diagN, Units.ext_iff])
 
 omit [WeilData E] [Fact N.Prime] in
+/-- The component of `embedGL g` is the identity outside `P` and its conjugate. -/
 lemma embedGL_mem_supportedOn (g : GL n (LocProd P)) : embedGL g ∈ supportedOn n P :=
   ofSplitPlaces_mem_supportedOn star_notMem _
 
@@ -82,11 +84,8 @@ section
 
 omit [WeilData E]
 
-/-- Let `P` hold one place of each conjugate pair above the prime `N`, all unramified of degree one
-(`IsSplitLevel P N`), and let `w` be in `P`. Let `ν` be an integral finite adele of norm one that
-is `1` away from `w` and `w̄`. Then there is a unit `x` of the integers at `P`, with reduction `1`
-modulo `N` at the places of `P` other than `w`, such that the scalar matrix `ν` is the unitary
-element `embedGL` supported above `N` whose component at `P` is the scalar matrix `x`. -/
+/-- The unit of the product of the local integer rings at `P` with value `evalPlaces P ν.1` and
+inverse `evalPlaces P (star ν.1)`, for an integral finite adele `ν` of norm one. -/
 noncomputable def splitScalarUnit (P : Finset (FinPlace E)) {ν : unitary (𝔸f E)} (h_int : ν.1 ∈ Ô E) :
     (O (F := LocProd P))ˣ :=
   have h_inv : evalPlaces P ν.1 * evalPlaces P (star ν.1) = 1 := by

@@ -5,21 +5,13 @@ public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 /-!
 # The trivial character, twist and support
 
-These lemmas describe the places and levels attached to a twist.
+The trivial twist has trivial character and empty modulus, and is the twist underlying the
+trivial `m`-fold twist.
 -/
 
 @[expose] public section
 
 namespace New.Data
-
-/-!
-## The ratio of twisted to untwisted Hecke L-values of a pair
-
-`New.AutChar.L S` omits the Euler factors at `S` and its conjugate. The inverse in the denominator
-does not change the L-value (`New.Data.CriticalPair.L_inv`).
--/
-
-section LValueRatio
 
 variable {P : Parameters} {D : Data P}
 
@@ -41,7 +33,5 @@ lemma toAutChar_one_and_toTwist_one_and_Q_one :
     ((1 : D.Twist).toAutChar = 1 ∧ (1 : D.MFoldTwist).toTwist = 1) ∧
       (1 : D.Twist).Q = ∅ :=
   ⟨⟨Twist.toAutChar_one, MFoldTwist.toTwist_one⟩, Twist.Q_one⟩
-
-end LValueRatio
 
 end New.Data

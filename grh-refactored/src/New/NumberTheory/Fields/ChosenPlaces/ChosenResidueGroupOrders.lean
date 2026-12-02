@@ -2,7 +2,6 @@ module
 
 public import Lib.Adelic.UnitaryArithmetic.CongruenceLevels
 public import Lib.General.LinearAlgebra.BlockEmbeddings
-public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 public import New.NumberTheory.Fields.WeilData
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
 

@@ -42,11 +42,6 @@ variable {P : Parameters} (D : Data P) (ϑ : D.TameChar) (j : ℕ) {s : D.RowInd
 abbrev PrincipalForm : Submodule ℂ (V.Form (FormKernel.ofHC D.paramW s)) :=
   V.levelFormSubmodule (FormKernel.ofHC D.paramW s) D.chosenLevel 1
 
-/-- The principal form space uses the chosen level and the trivial character. -/
-lemma principalForm_eq_levelSpace :
-    D.PrincipalForm V = levelSpace (V.formRep (FormKernel.ofHC D.paramW s)) D.chosenLevel :=
-  rfl
-
 /-- The complex representation of 𝖦 = ∏ GL_r(𝔽_w), over the chosen places w, on the forms on V of
 principal level: an element acts through an integral lift with the given reductions. -/
 def principalRep : Representation ℂ D.chosenGL (D.PrincipalForm V) :=

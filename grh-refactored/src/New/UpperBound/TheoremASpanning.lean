@@ -19,25 +19,25 @@ namespace New.Data
 
 open Submodule Module Real Finset LevelPlaces.LevelForm Parameters
 
-variable {P : Parameters} (D : Data P)
+variable {P : Parameters} (D : Data P) {scale : ℂˣ}
+variable (h_scale : IsSeesawScale D.besselForm D.besselPoint scale)
 
+include h_scale in
 /-- Integral ramified forms whose projected lifts have squared norm at most
 `exp (mainAmount - m * totalRemainder + 2 * (∑ p, gain p * log p) +
   B + compositeLiftLogError + log projectedPoincareClassFactor)` for every translate and
-complex conjugate span the ramified source when `exp B` covers the short-basis threshold.
-The bound in `span_short_integralRamified_eq_top` was for `normalizedPoincare`, which multiplies
-the projected forms by `c_B = ∏ p ^ (-g_p)` to enforce finite-place integrality. -/
+complex conjugate span the ramified source when `exp B` covers the short-basis threshold. -/
 theorem span_setOf_normSqAt_projectedPoincare_le_eq_top (B : ℝ)
     (hB : D.shortSpanningThreshold ≤ exp B) :
     span ℂ {φ ∈ D.integralRamified | ∀ (s : D.chosenGL) (σ : ℂ ≃+* ℂ),
-      (D.Θ 1 (D.projectedPoincare s φ)).normSqAt σ ≤
+      (D.Θ 1 (D.projectedPoincare scale s φ)).normSqAt σ ≤
         exp (D.mainAmount - D.m * D.totalRemainder +
           2 * (∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p) + B + D.compositeLiftLogError +
           log D.projectedPoincareClassFactor)} = ⊤ := by
   -- The short forms span the source, so it suffices to bound the lifts for a short form `φ`.
   refine eq_top_mono (span_mono ?_) (D.span_isShort_ramifiedSourceForm_eq_top (exp B) hB)
   rintro φ ⟨h_integral, h_size⟩
-  refine ⟨fun ι ↦ ?_, fun s σ ↦ D.normSqAt_projectedPoincare_le s σ B (h_size σ)⟩
+  refine ⟨fun ι ↦ ?_, fun s σ ↦ D.normSqAt_projectedPoincare_le h_scale s σ B (h_size σ)⟩
   · -- A short form is integral at every `ι`.
     let : PadicPlace ι.1 := ι.place
     exact ⟨φ.val.prop, h_integral ι.1⟩
