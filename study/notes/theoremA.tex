@@ -457,6 +457,21 @@ $c_B$ & 大きさが $c_B^2$ 倍 & $|c_B|_p = p^{g_p}$ が、割り切れる分�
 \bottomrule
 \end{tabular}
 \end{center}
+\textbf{局所の議論と、大域の議論。}二つの定理は、どちらも、素点ごとの（局所の）主張である。大域の議論は、二つを使う側の、一か所だけにある。
+\begin{center}\small
+\begin{tabular}{@{}p{0.36\linewidth}p{0.2\linewidth}p{0.38\linewidth}@{}}
+\toprule
+主張 & 局所か、大域か & どこにあるか \\
+\midrule
+$\sigma \in \mathrm{Aut}\,\mathbb{C}$ ごとに、$\|\Theta_1(s\mathfrak{p}\,\varphi)\|_{2,\sigma}$ の上界 & 局所（無限素点） & 定理 A(a)（定理~\ref{thm:Aa}） \\
+$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ ごとに、族を整な側へ運ぶ行列（$\iota$ での指数の上界） & 局所（有限素点） & 定理 A(b)、素数ごとの形（定理~\ref{thm:Abp}） \\
+$\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$ & 数の計算（素数の和） & Lean では、定理 A(b) のまとめた形の証明の中 \\
+族のグラム行列式（$0$ でない代数的数）について、すべての素点での大きさを合わせる（積公式） & 大域 & 定理 C の証明の中（この文書では扱わない） \\
+\bottomrule
+\end{tabular}
+\end{center}
+主不等式の証明は、定理 A(a) から「共体積の上界」を、定理 A(b) から「指数の上界」を作り、定理 C の仮定として渡す。定理 C の証明は、渡された指数の上界を開いて、素数ごとの数 $e_p$ と、$\iota$ ごとの行列を、そのまま使う：$\iota$ ごとに、グラム行列式の $\iota$ での大きさを $p^{2e_p}$ で抑え、$\sigma$ ごとに、共体積で抑え、積公式で合わせる（Lean の \lean{TwistedLattice.covolume_add_index_nonneg} の本文による）。だから、定義~\ref{def:index} の「指数が $\delta$ 以下」は、見かけは一つの数についての条件だが、中身は、素数ごとの上界の組 $(e_p)_p$ を、定理 C へ運ぶ入れ物である。$\mathrm{main}$、$\mathrm{rem}$、$\sum_p\mathrm{gain}_p\log p$ が素数についての和であるのは、無限素点での上界の\textbf{値}が、そう書かれているということで、定理 A(a) が有限素点の議論をしているわけではない。その $\sum_p\mathrm{gain}_p\log p$ と、定理 A(b) の側の素数ごとの $\mathrm{gain}_p$ が打ち消すのが、大域の議論で、いまは、有理数 $c_B$ を掛けることで、あらかじめ打ち消してある（解釈~\ref{int:cB}）。
+
 定理 A(b) にだけある段が二つある：例外の素数（ヘッケ作用素と、単因子の定理（\ref{sec:elemdiv} 章）。\ref{sec:Ab-exceptional}）と、$p = N$（作用素 $U$ と、格子の比較。\ref{sec:Ab-levelN}）。どちらも、表の「源の形式の取り方」と「行列一つの評価」の中に入る。
 
 \section{上の列の反復持ち上げ（二つの証明に共通）}\label{sec:chain}

@@ -985,6 +985,36 @@ def New.Kernel.conjGrowth (k : Kernel n n' κ e ea K S) (σ : ℂ ≃+* ℂ) (c 
 
 **報告に書くこと**：1〜5 のそれぞれについて、できる／できない／手間。勧める形（定義と、主な宣言の主張を Lean で）。主定理の主張と公理が変わらないこと。順序は、候補 103 の後でよい（`TheoremAIndex`・`RamifiedSources` に触るので）。調査だけなら、いつでも。
 
+### 依頼：指数を素点ごとの述語にし、定理 A(b) と定理 C の受け渡しを、素数ごとの形にする（候補 109 の改訂。2026-12-02、人が決めた。上の「依頼（調査）」のうち、確かな部分を書き換えに格上げ）
+
+**分かったこと**（`TwistedLattice.covolume_add_index_nonneg` と `heightLe_pow_mul_det_gram` の本文を読んだ）：定理 C の側は、`IndexLe` を `obtain ⟨e, -, he_sum, h_carries⟩ := hδ` と開いて、素数ごとの数 `e` と、ι ごとの行列 `h_carries ι`・`h_carries ι.conj` を、そのまま使う。`e l ≥ 0` の欄は、ここでは捨てている（`-`）。つまり `IndexLe y δ` は、素数ごとの上界の組を定理 C へ運ぶ入れ物で、まとめた数 δ は、`he_sum` を通してだけ使われる。大域の議論（高さにまとめ、積公式で合わせる）は、定理 C の中の一か所。
+
+**書き換え（A：やってほしい）**
+1. **素点ごとの述語を、名前の付いた定義にする**（`New/Lattice/TwistedLattice.lean`）。例：
+```lean
+/-- 族 `y` の、`ι` での指数が `a` 以下：`𝒪_ι` 成分の行列で、行列式の付値が `a` 以下のものが、`y` を `ι` で整なベクトルに運ぶ。 -/
+def IndexAtLe (ι : PrimePadicIso) (y : S → V) (a : ℝ) : Prop :=
+  ∃ u : Matrix S S ι.integers, ι.Carries u y (L.integralVectors ι) a
+```
+（名前は、主張に合わせて決めてよい。）`IndexLe y δ` は、これを使って定義し直す（中身は同じ）。`IndexLe.sumElim`・`IndexLe.of_comp_equiv`・`indexLe_of_colengthDvd`・`indexLe_card_mul` の、素点ごとの版（`IndexAtLe.sumElim` など）を置き、今の補題は、その系にする。
+2. **定理 A(b) を、素数ごとの定理にする**（`UpperBound/TheoremAIndex.lean`）。
+```lean
+theorem indexAtLe_normalizedPoincare (ι : PrimePadicIso) (t : Finset D.chosenGL) {n : ℕ}
+    {y : Fin n → D.TargetForm}
+    (hy : ∀ i, ∃ s ∈ t, y i ∈ D.normalizedPoincare s '' D.integralRamified) :
+    D.targetLattice.IndexAtLe ι y (#t * (finrank ℂ D.SourceForm * D.divisibilityError ι.prime))
+```
+（候補 100 で形が変わっていれば、それに合わせる。余長の形 `h_source` を、名前の付いた補題にしてもよい。）数の計算 `sum_divisibilityError_mul_log_le` と `finrank_sourceForm_le_two_mul` は、この定理の証明からは外れる。
+3. **定理 C の側の入力を、素数ごとの形にする。** `covolume_add_index_nonneg`・`heightLe_pow_mul_det_gram`・`integral_forms_long` が、`(e : ℕ → ℝ) (he : ∀ ι, L.IndexAtLe ι y (e ι.prime)) (he_sum : ∀ U, (∀ l ∈ U, l.Prime) → ∑ l ∈ U, e l * log l ≤ δ)` を受け取る形にする（今の `IndexLe` を受け取る形は、系として残してよい）。`e l ≥ 0` が本当に要らないなら、仮定から外す。
+4. **主不等式** `star_inequality` は、2 の素数ごとの上界と、数の補題（Σ err_l · log l ≤ errorUnit、dim の比較）を、別々に用意して、3 に渡す。**素数についての和を取るのが、どこかが、主不等式の証明の中で見える**ようにする。
+5. 素数の文字は p に（候補 106）。
+
+**調査（B：報告してほしい。書き換えは、その後で決める）**
+- 指数を、述語でなく**量**（[0, ∞] 値の下限）として定義する意味があるか。`IndexAtLe ι y a` ⇔ 量 ≤ a、にならない場合（下限が実現されない）の扱い。A の述語の形で足りるなら、そう報告する。
+- **符号つきの指数**（体の上の可逆な行列で定義し、負の値も許す）にすれば、`projectedPoincare` の像について「ι での指数は −n·(gain_p − err_p) の程度以下」と述べられ、c_B と `normalizedPoincare` が要らなくなるか。A(a) の側の 2Σ gain_p · log p と、定理 C の中で打ち消す形。定理 C の証明（`norm_pow_mul_det_gram_le`、`HeightLe`）が、負の指数を受け取れるか。候補 100・105 の先。
+
+**順序**：候補 103 の後（`TheoremAIndex`・`RamifiedSources` に触る）。A の 1 と 3 は、`Lattice` と `LowerBound` の側なので、先に進めてよい。**受け入れ**：`star_inequality` の主張と公理は不変。A(b) の素数ごとの定理が、名前の付いた宣言になっている。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。

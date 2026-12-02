@@ -83,6 +83,46 @@
 </tbody>
 </table></div>
 </div>
+<p><strong>局所の議論と、大域の議論。</strong>二つの定理は、どちらも、素点ごとの（局所の）主張である。大域の議論は、二つを使う側の、一か所だけにある。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:94%;">
+<colgroup>
+<col style="width: 36%" />
+<col style="width: 20%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">主張</th>
+<th style="text-align: left;">局所か、大域か</th>
+<th style="text-align: left;">どこにあるか</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\sigma \in \mathrm{Aut}\,\mathbb{C}\)</span> ごとに、<span class="math inline">\(\|\Theta_1(s\mathfrak{p}\,\varphi)\|_{2,\sigma}\)</span> の上界</td>
+<td style="text-align: left;">局所（無限素点）</td>
+<td style="text-align: left;">定理 A(a)（定理 <a class="ref" href="sec-stateAa.html#thm:Aa">2.3</a>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p\)</span> ごとに、族を整な側へ運ぶ行列（<span class="math inline">\(\iota\)</span> での指数の上界）</td>
+<td style="text-align: left;">局所（有限素点）</td>
+<td style="text-align: left;">定理 A(b)、素数ごとの形（定理 <a class="ref" href="sec-stateAb.html#thm:Abp">2.6</a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\sum_p\mathrm{err}_p\log p \le fa(\log b)^3\)</span></td>
+<td style="text-align: left;">数の計算（素数の和）</td>
+<td style="text-align: left;">Lean では、定理 A(b) のまとめた形の証明の中</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">族のグラム行列式（<span class="math inline">\(0\)</span> でない代数的数）について、すべての素点での大きさを合わせる（積公式）</td>
+<td style="text-align: left;">大域</td>
+<td style="text-align: left;">定理 C の証明の中（この文書では扱わない）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>主不等式の証明は、定理 A(a) から「共体積の上界」を、定理 A(b) から「指数の上界」を作り、定理 C の仮定として渡す。定理 C の証明は、渡された指数の上界を開いて、素数ごとの数 <span class="math inline">\(e_p\)</span> と、<span class="math inline">\(\iota\)</span> ごとの行列を、そのまま使う：<span class="math inline">\(\iota\)</span> ごとに、グラム行列式の <span class="math inline">\(\iota\)</span> での大きさを <span class="math inline">\(p^{2e_p}\)</span> で抑え、<span class="math inline">\(\sigma\)</span> ごとに、共体積で抑え、積公式で合わせる（Lean の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Lattice/TwistedLattice.lean#L466"><code>TwistedLattice.covolume_add_index_nonneg</code></a> の本文による）。だから、定義 <a class="ref" href="sec-stateAb.html#def:index">2.8</a> の「指数が <span class="math inline">\(\delta\)</span> 以下」は、見かけは一つの数についての条件だが、中身は、素数ごとの上界の組 <span class="math inline">\((e_p)_p\)</span> を、定理 C へ運ぶ入れ物である。<span class="math inline">\(\mathrm{main}\)</span>、<span class="math inline">\(\mathrm{rem}\)</span>、<span class="math inline">\(\sum_p\mathrm{gain}_p\log p\)</span> が素数についての和であるのは、無限素点での上界の<strong>値</strong>が、そう書かれているということで、定理 A(a) が有限素点の議論をしているわけではない。その <span class="math inline">\(\sum_p\mathrm{gain}_p\log p\)</span> と、定理 A(b) の側の素数ごとの <span class="math inline">\(\mathrm{gain}_p\)</span> が打ち消すのが、大域の議論で、いまは、有理数 <span class="math inline">\(c_B\)</span> を掛けることで、あらかじめ打ち消してある（解釈 <a class="ref" href="s-1-3.html#int:cB">1.9</a>）。</p>
 <p>定理 A(b) にだけある段が二つある：例外の素数（ヘッケ作用素と、単因子の定理（<a class="ref" href="sec-elemdiv.html#sec:elemdiv">6</a> 章）。<a class="ref" href="sec-Ab-exceptional.html#sec:Ab-exceptional">8.5</a>）と、<span class="math inline">\(p = N\)</span>（作用素 <span class="math inline">\(U\)</span> と、格子の比較。<a class="ref" href="sec-Ab-levelN.html#sec:Ab-levelN">8.6</a>）。どちらも、表の「源の形式の取り方」と「行列一つの評価」の中に入る。</p>
 
 <div class="pager"><span><a href="sec-stateAb.html">← 2.2 定理 A(b)：割り切れ方</a></span><span><a href="sec-chain.html">3 上の列の反復持ち上げ（二つの証明に共通） →</a></span></div></main></div></body></html>
