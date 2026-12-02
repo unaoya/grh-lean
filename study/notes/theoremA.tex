@@ -683,7 +683,9 @@ $c_{\mathrm{ss}} \in \mathbb{C}^\times$ を、$(g, t) = (g_{\mathrm{B}}, t_{\mat
 
 \subsection{証明の概略}\label{sec:seesawproof}
 
-\noindent\textbf{確かさ。}組み立てのファイルの、主な補題の主張と、定理の証明の本文を読んだ。途中の補題の証明は、全部は読んでいない。
+\noindent\textbf{Lean のファイル}：\src{New/ThetaLift/RowChain.lean}、\src{Lib/Weil/Periods/Equivariant.lean}、\src{New/PoincareMap/PoincareSeries/BesselPeriod.lean}、\src{Lib/Weil/Periods/ConstantTerm.lean}、\src{New/UpperBound/Seesaw/UnfoldingStages.lean}、\src{New/UpperBound/Seesaw/SeesawIdentity.lean}、\src{New/UpperBound/Seesaw/EdgePairEvaluation.lean}、\src{New/UpperBound/Seesaw/AdmissibleChainData.lean}、\src{New/ThetaLift/FinalRestriction.lean}、\src{New/UpperBound/Seesaw/WeightedLevelClasses.lean}。
+
+\noindent\textbf{確かさ。}下の定義と補題の主張は、Lean の宣言と、その注釈を読んで書いた。証明を読んだのは、組み立ての部分（補題~\ref{lem:ss-sum}、\ref{lem:ss-pre}、\ref{lem:ss-supp} と、定理の本文）で、ほかの補題の証明は読んでいない。式を書かなかった定義（定数項、$\mathrm{ev}_i$）は、その旨を書いた。
 
 \textbf{舞台。}下の列の空間 $Y_j$ は、上の列の空間 $X_j$ に、長さ $2\varrho + 1 - j$ の\textbf{弦}（等方的なベクトルの列）を足したものとして書ける（図~\ref{fig:strings}。$m = 2\varrho + 2$）。$j$ が一つ進むごとに、$X$ の部分が大きくなり、弦が一つ短くなる。$Y_m$ は、弦が無く、$X_m$ から基底を一つ除いたもので、定値である。弦に付随して、$U(Y_j)$ の中に\textbf{ベッセル群} $R_j$ がある：弦のベクトルを、自分より次数の高い弦のベクトルの和だけずらす元の群で、$U(X_j)$ と、冪単な群からできている。
 
@@ -710,31 +712,220 @@ $c_{\mathrm{ss}} \in \mathbb{C}^\times$ を、$(g, t) = (g_{\mathrm{B}}, t_{\mat
 \caption{下の列の空間 $Y_j$ は、上の列の空間 $X_j$（青）に、弦（橙）を足したもの。持ち上げを一本進むごとに、弦が一つ短くなる。}\label{fig:strings}
 \end{figure}
 
-\textbf{筋。}$Y_m$ の上の形式 $z$ を取り、内積 $\langle z, \Theta_\psi(\mathcal{P}\varphi)\rangle$ を計算する。すべての $z$ で右辺と一致すれば、形式として一致する。
-\begin{enumerate}[leftmargin=*]
-\item \textbf{持ち上げを、一本ずつ $z$ の側へ移す。}持ち上げ $\theta_j$ は、テータ核を掛けて積分する作用素なので、$\langle z, \theta_jf\rangle = \langle\theta_j^{\mathsf{t}}z, f\rangle$（転置の持ち上げ）。$m$ 回使う。
-\item \textbf{一段ごとに、ほどく。}ポアンカレ級数は、ベッセル群に沿った和で作ってあるので、積分を、ベッセル群による商の上の積分に直せる。$k$ 段ほどいた後に残る関数を $\mathcal{W}_k$（$U(Y_k)$ のベッセル群の上の関数。$\mathcal{W}_0$ は $\varphi$ から作る）とすると、途中の点 $g_k \in U(Y_k)(\mathbb{A})$ ごとに
+\textbf{この節の記号。}上の列の群は $G_j = U(X_j)(\mathbb{A}_f)$ と書いてあるので、下の列の群は別の字で書く。$0 \le k \le m$ について
 \[
-  \int_{R_k}\mathcal{W}_k(r)\,(\theta_k^{\mathsf{t}}z)(r\,g_k)\,dr \;=\; (\text{レベルの指数})\cdot\int\mathcal{W}_{k+1}\cdot z
+  H_k = U(Y_k)(\mathbb{A}) = H_{k,\infty} \times H_{k,f},\qquad [H_k] = U(Y_k)(\mathbb{Q})\backslash H_k
 \]
-（Lean の \lean{integral_unfoldStageOn_mul_transposedLiftY}）。一回の持ち上げで、ベッセル周期がどう移るか、という公式である。
-\item \textbf{二段ずつまとめると、上の列の持ち上げになる。}弦が二つ短くなるごとに、残る関数 $\mathcal{W}_{2i+2}$ を $X$ の部分で見ると、上の列の二本の持ち上げ $X_{2i} \to X_{2i+1} \to X_{2i+2}$ を当てたものの係数になっている。帰納法で、$\mathcal{W}_{2i}$ は、上の列の $2i$ 本の持ち上げを $\varphi$ に当てたものから作った関数である（\lean{exists_unfoldStage_eq_algFormCoeff}）。持ち上げを二本ずつ組にするのは、このためで、$m$ が偶数であることを使う。上の列の持ち上げに使うシュワルツ関数は、下の列のデータを、途中の点 $g_k$ で評価したものである。
-\item \textbf{頂上で、制限と比べる。}$Y_m$ では弦が無い。$X_m$ の上の形式の係数を、$Y_m$ の上で $z$ と積分すると、$Y_m$ に制限した形式と $z$ の内積の、定数倍になる（\lean{integral_eq_mul_inner_restrictToFormY}。定数は、$\varphi$ にも $\psi$ にもよらない）。
-\item \textbf{途中の点についての積分を、有限和にする。}途中の点 $g_k$ の、無限素点の成分についての積分は、定数にまとまる（これが $c$ の中身）。有限素点の成分についての積分は、有限個の類 $\Omega_k$ についての、重み（$1/$多重度）つきの和になる（\lean{lowerChainCutScale_spec}）。有限個で済むのは、$\mathcal{W}_{k+1}$ が $0$ でない点が、格子の言葉で有界な範囲に収まるからで、\textbf{ここで、$\varphi$ が分岐していることを使う}（\lean{hasLatticeBounds_of_unfoldStage_ne_zero}）。分岐の条件を使うのは、ここだけである。
-\end{enumerate}
-結果として、上の列の持ち上げに使うシュワルツ関数は、「類の組 $(c_0, \dots, c_{m-1}) \in \Omega_0 \times \cdots \times \Omega_{m-1}$ ごとに評価したデータのテンソル積を、重みつきで足したもの」という有限和になる（\lean{seesawDatum}）。これで、等式
+（元は $(a, x)$、$a \in H_{k,\infty}$、$x \in H_{k,f}$ と書く）。$k \le 2\varrho + 1$ では、$R_k \subset H_k$ をベッセル群（のアデールの点）、$[R_k] = R_k(\mathbb{Q})\backslash R_k$、$\iota_k : U(X_k)(\mathbb{A}) \to R_k$ を包含、$\psi_U$ を、$R_k$ の冪単な部分の上の指標とする。$Y_m$ では弦が無いので、$R_m = H_m$、$\iota_m$ は恒等写像と読む。$H_{k,f}$ の部分群として、$J^\circ$（標準の格子の固定群）、$J_k = J_{\psi,k} \subset J^\circ$（$\psi$ で決まるレベル。Lean の \lean{levelY}）、$k = 0$ では $J_M \subset J^\circ$（$M$ を割る素点で $1$ に還元される元。\lean{chosenLevel}）を使う。$\theta^Y_{k} = \theta^Y_{\psi,k}$ を、下の列の $k$ 本目の持ち上げ（$Y_k$ の上の形式から、$Y_{k+1}$ の上の形式へ。シュワルツ関数は、決まった $\phi^Y_k$）とする：$\Theta_\psi = \theta^Y_{m-1}\circ\cdots\circ\theta^Y_0$。$\bar{\mathcal{A}}(Y_k)$ は、無限素点での型が共役な形式の空間（\lean{ConjFormY}）。形式 $F \in \mathcal{A}(X_j)$ と、線形形式 $l \in V_j^{\vee}$ について、$U(X_j)(\mathbb{A})$ の上の関数
 \[
-  \Theta_\psi(\mathcal{P}\varphi) \;=\; c_0\cdot\mathrm{res}\bigl(\text{上の列の持ち上げ（そのシュワルツ関数で）}\,\varphi\bigr)
+  F_l(h) = l\bigl(\rho_j(h_\infty)^{-1}F(h_f)\bigr)
 \]
-が出る（\lean{exists_lowerChainUpTo_poincareAt_eq}）。
+を、$F$ の\textbf{係数}と呼ぶ（\lean{algFormCoeff}）。
 
-\textbf{係数の組の条件。}そのシュワルツ関数を、真空の平行移動の一次結合に書き、係数が $\mathrm{Ch}_\psi$ の条件を満たすことを示すのは、別の議論である。
-\begin{itemize}[leftmargin=*,nosep]
-\item 評価したデータは、真空の平行移動の一次結合で、係数は、$q_\psi$ の外で、分母が「選んだ素点を法とする行列の個数」$M^{fn_m^2}$ の冪を割る（\lean{gluedVacuumScale_spec}）。
-\item 類についての和の重みの分母は、$q_\psi$ の冪を割る。$Q = \emptyset$ のとき、類の数は、同じ「行列の個数」で抑えられる。合わせて、絶対値の和が $M^{3fmn_m^2}$ 以下。
-\item 不変性は、類の集合と重みが、$X_j$ のレベルの作用で変わらないことによる。
-\item 最後に、定数 $c_0$ と分母をまとめた数で全体を割って、係数の分母を $1$ にする。定理の $c$ は、その逆数である。
-\end{itemize}
+\textbf{筋。}$Y_m$ の上の形式 $z$ を取り、内積 $\langle z, \Theta_\psi(\mathcal{P}\varphi)\rangle$ を計算する。すべての $z$ で右辺と一致すれば、形式として一致する。以下、$g \in H_{0,\infty}$、$t \in V_0^{\vee}$、$\psi \in \mathrm{Tm}$ を固定し、$\mathcal{P} = \mathcal{P}_{g,t}$ と書く。補題~\ref{lem:ss-adj}〜\ref{lem:ss-top} は、$\varphi$ が分岐していなくても成り立つ。分岐を使うのは、補題~\ref{lem:ss-supp} である。
+
+\medskip\noindent\textbf{段 1：持ち上げを、$z$ の側へ移す。}\par\smallskip
+
+\begin{definition}[転置の持ち上げ]\label{def:ss-transpose}
+\leanhead{\lean{transposedLiftY}}{New/ThetaLift/RowChain.lean:540}
+$k < m$、$z \in \bar{\mathcal{A}}(Y_{k+1})$ について、$\theta^{Y,\mathsf{t}}_k z \in \bar{\mathcal{A}}(Y_k)$ を
+\[
+  (\theta^{Y,\mathsf{t}}_k z)(h) \;=\; [J^\circ : J_k]\int_{[H_{k+1}]}\theta\bigl(\omega(h, h')\phi^Y_k\bigr)\,z(h')\,dh'\qquad(h \in H_k)
+\]
+で定める（$\theta(\cdot)$ はテータ関数、$\omega$ は、$\psi$ で正規化したヴェイユ表現）。
+\end{definition}
+
+\begin{lemma}[持ち上げと、転置]\label{lem:ss-adj}
+\leanhead{\lean{integral_mul_liftY}}{New/ThetaLift/RowChain.lean:566}
+$k < m$、$f$ を $Y_k$ の上の（下の列の）形式、$z \in \bar{\mathcal{A}}(Y_{k+1})$ とすると
+\[
+  \int_{[H_{k+1}]}z\cdot\theta^Y_k f \;=\; \int_{[H_k]}\theta^{Y,\mathsf{t}}_k z\cdot f .
+\]
+\end{lemma}
+
+\medskip\noindent\textbf{段 2：ポアンカレ級数を、ほどく。}\par\smallskip
+
+\begin{definition}[$\varphi$ のベッセル関数]\label{def:ss-bessel}
+\leanhead{\lean{Grading.sourceFn}}{Lib/Weil/Periods/Equivariant.lean:286}
+$F \in \mathcal{A}(X_k)$、$l \in V_k^{\vee}$ について、$R_k$ の上の関数 $\mathcal{W}_{l,F}$ を
+\[
+  \mathcal{W}_{l,F}\bigl(u\,\iota_k(h)\bigr) \;=\; \psi_U(u)\,F_l(h)\qquad(u \text{ は冪単な部分の元},\ h \in U(X_k)(\mathbb{A}))
+\]
+で定める。
+\end{definition}
+
+\begin{lemma}[ポアンカレ級数を、ほどく]\label{lem:ss-poincare}
+\leanhead{\lean{integral_mul_poincareAt}}{New/PoincareMap/PoincareSeries/BesselPeriod.lean:154}
+$\varphi \in \mathcal{A}_X$、$J \subset H_{0,f}$ を部分群で $[J_M : J \cap J_M] < \infty$ のもの、$z$ を、$H_0$ の上の、$J$ で右不変な、共役の型の形式とすると
+\[
+  [J_M : J \cap J_M]\int_{[H_0]}z\cdot\mathcal{P}\varphi \;=\; \sum_{\gamma \in J_M/(J \cap J_M)}\;\int_{[R_0]}\mathcal{W}_{t,\varphi}(r)\,z\bigl(r\,(g, \gamma)\bigr)\,dr .
+\]
+\end{lemma}
+
+\noindent これは、$\mathcal{P}$ の定義（$\langle y, \mathcal{P}\varphi\rangle$ が、$y$ のベッセル周期になること。\lean{inner_poincareAt}）を、レベル $J_M$ でない $z$ に延ばしたものである。
+
+\medskip\noindent\textbf{段 3：一段ごとに、ほどく。}途中の点（\textbf{外の変数}）$g_k = (\xi_k, y_k) \in H_k$（$0 \le k \le m$）を取る。
+
+\begin{definition}[ほどいた後に残る関数]\label{def:ss-stage}
+\leanhead{\lean{Grading.unfoldStep}、\lean{unfoldStageOn}、\lean{unfoldStage}、\lean{unfoldedPeriod}}{Lib/Weil/Periods/ConstantTerm.lean:287、New/UpperBound/Seesaw/UnfoldingStages.lean:107、New/UpperBound/Seesaw/UnfoldingStages.lean:116、New/UpperBound/Seesaw/SeesawIdentity.lean:74}
+$k \le 2\varrho + 1$ について、$R_k$ の上の関数 $W_k$ と、$H_{k+1}$ の上の関数 $\mathcal{W}_{k+1}$ を、順に定める。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $W_0 = \mathcal{W}_{t,\varphi}$。
+\item $\displaystyle\mathcal{W}_{k+1}(h') = \int_{[R_k]}W_k(r)\,\mathrm{C}_k\bigl(r\,g_k,\, h'\bigr)\,dr\quad(h' \in H_{k+1})$。$\mathrm{C}_k(h, h')$ は、$\omega(h, h')\phi^Y_k$ の、弦の写像 $T_k : Y_k \to Y_{k+1}$（弦のベクトルを、同じ番号の弦のベクトルの定数倍へ送る）での定数項（\lean{constTermAtStringMap}。式は、この文書では書かない）。
+\item $W_{k+1}(r) = \mathcal{W}_{k+1}(r\,g_{k+1})\quad(r \in R_{k+1})$。
+\item $z \in \bar{\mathcal{A}}(Y_{k+1})$ について、$\displaystyle\Xi_{k+1}(z) = \int_{R_{k+1}(\mathbb{Q})\backslash H_{k+1}}\mathcal{W}_{k+1}\cdot z$。
+\end{enumerate}
+$\mathcal{W}_{k+1}$ と $\Xi_{k+1}$ は、$\psi$、$t$、$\varphi$ と、$g_0, \dots, g_k$ で決まる（$g_{k+1}$ 以降によらない。\lean{unfoldStage_update}）。
+\end{definition}
+
+\begin{lemma}[一段ほどく]\label{lem:ss-step}
+\leanhead{\lean{integral_unfoldStageOn_mul_transposedLiftY}、\lean{integral_unfoldStageOn}}{New/UpperBound/Seesaw/SeesawIdentity.lean:87、New/UpperBound/Seesaw/UnfoldingStages.lean:174}
+$\varphi \in \mathcal{A}_X$、$k \le 2\varrho + 1$、$z \in \bar{\mathcal{A}}(Y_{k+1})$ とすると、$\mathcal{W}_{k+1}\cdot z$ は $R_{k+1}(\mathbb{Q})\backslash H_{k+1}$ の上で可積分で
+\[
+  \int_{[R_k]}W_k(r)\,(\theta^{Y,\mathsf{t}}_k z)(r\,g_k)\,dr \;=\; [J^\circ : J_k]\cdot\Xi_{k+1}(z) .
+\]
+\end{lemma}
+
+\noindent 左辺に $\theta^{Y,\mathsf{t}}_k z$ の定義を入れると、$[R_k] \times [H_{k+1}]$ の上の積分になる。テータ関数を、弦の写像の軌道についてのフーリエ展開に分け、$[H_{k+1}]$ の上の積分を、$R_{k+1}(\mathbb{Q})\backslash H_{k+1}$ の上の積分にほどく（一般の形は \lean{integral_besselGroup_unfold}）。一回の持ち上げで、ベッセル周期がどう移るか、という公式である。
+
+\medskip\noindent\textbf{段 4：二段ずつまとめると、上の列の持ち上げになる。}\par\smallskip
+
+\begin{definition}[評価したデータ]\label{def:ss-eval}
+\leanhead{\lean{doubleLiftEvalY}、\lean{evaluatedDatum}、\lean{evaluatedTensor}}{New/UpperBound/Seesaw/EdgePairEvaluation.lean:63、New/UpperBound/Seesaw/EdgePairEvaluation.lean:77、New/UpperBound/Seesaw/AdmissibleChainData.lean:344}
+$i \le \varrho$ とする。$\mathrm{ev}_i$ を、二本の持ち上げ $Y_{2i} \to Y_{2i+1} \to Y_{2i+2}$ の（有限素点の）シュワルツ関数の組を、$X_{2i} \to X_{2i+1} \to X_{2i+2}$ の（有限素点の）シュワルツ関数のテンソルに送る、決まった線形写像とする（弦に沿ってずらし、等方的な部分について平均する。式は、この文書では書かない）。有限素点の点の組 $y = (y_k)_k$、$y_k \in H_{k,f}$ について
+\[
+  D_i(y) \;=\; \mathrm{ev}_i\Bigl(\omega(y_{2i}, y_{2i+1})\phi^Y_{2i} \;\otimes\; \omega(y_{2i+1}, y_{2i+2})\phi^Y_{2i+1}\Bigr),\qquad D(y) = \bigotimes_{i \le \varrho}D_i(y) .
+\]
+\end{definition}
+
+\begin{lemma}[二段ほどくと、上の列の二本の持ち上げ]\label{lem:ss-double}
+\leanhead{\lean{exists_unfoldStage_eq_algFormCoeff}、\lean{exists_unfoldStageOn_even_eq_sourceFn}}{New/UpperBound/Seesaw/UnfoldingStages.lean:387、New/UpperBound/Seesaw/UnfoldingStages.lean:358}
+$t$、$(\xi_k)_k$、$i \le \varrho$、$x \in H_{2i+2,\infty}$ を固定する。線形形式 $l \in V_{2i+2}^{\vee}$ があって、すべての $\psi \in \mathrm{Tm}$、$\varphi \in \mathcal{A}_X$、$y = (y_k)_k$、$h$ について
+\[
+  \mathcal{W}_{2i+2}\bigl(\iota_{2i+2}(h)\cdot(x, y_{2i+2})\bigr) \;=\; \bigl(\theta_\psi(D_0(y) \otimes \cdots \otimes D_i(y))\,\varphi\bigr)_l\bigl(\epsilon(h)\bigr) .
+\]
+右辺は、上の列の $2i + 2$ 本の持ち上げ $X_0 \to \cdots \to X_{2i+2}$（シュワルツ関数の有限素点の部分が $D_0(y), \dots, D_i(y)$）を $\varphi$ に当てた形式の、係数である。$i < \varrho$ では、$h \in U(X_{2i+2})(\mathbb{A})$、$\epsilon$ は恒等写像。$i = \varrho$ では、$h \in H_m = U(Y_m)(\mathbb{A})$、$\epsilon(h) = \mathrm{diag}(h, 1) \in U(X_m)(\mathbb{A})$。
+\end{lemma}
+
+\noindent $l$ は、$\psi$、$\varphi$、$y$ によらない。同じことを $R_{2i}$ の上の関数として言うと、$W_{2i} = \mathcal{W}_{l', F}$（$F$ は、上の列の $2i$ 本の持ち上げを $\varphi$ に当てた形式）で、$i$ についての帰納法で示す。持ち上げを二本ずつ組にするのは、このためで、$m$ が偶数であることを使う。Lean では、二本の持ち上げのデータについての仮定の形で書いてあり、使うのは、上の二つの場合である。
+
+\medskip\noindent\textbf{段 5：頂上で、制限と比べる。}\par\smallskip
+
+\begin{lemma}[頂上]\label{lem:ss-top}
+\leanhead{\lean{integral_eq_mul_inner_restrictToFormY}、\lean{topRestrictionCoefficient}}{New/ThetaLift/FinalRestriction.lean:43、New/ThetaLift/FinalRestriction.lean:32}
+$l \in V_m^{\vee}$ とする。数 $C(l) \in \mathbb{C}$（$l$ だけで決まる）があって、$x \in \mathcal{A}(Y_m)$、$F \in \mathcal{A}(X_m)$ と、関数 $\mathcal{W} : H_m \to \mathbb{C}$ が
+\[
+  \mathcal{W}(h) = F_l\bigl(\mathrm{diag}(h, 1)\bigr)\qquad(\forall\,h \in H_m)
+\]
+を満たせば
+\[
+  \int_{[H_m]}\mathcal{W}\cdot\bar{x} \;=\; C(l)\cdot\langle x, \mathrm{res}\,F\rangle .
+\]
+\end{lemma}
+
+\noindent 補題~\ref{lem:ss-double}（$i = \varrho$、$x = 1$、$y_m = 1$）と合わせると、$l = l(\xi)$ として
+\[
+  \Xi_m(\bar{x}) \;=\; C\bigl(l(\xi)\bigr)\cdot\bigl\langle x,\ \mathrm{res}\,\theta_\psi(D(y))\,\varphi\bigr\rangle\qquad(y_m = 1) .
+\]
+右辺は、「$\xi$ だけの関数」と「$y$ の類だけの関数」の積になっている。
+
+\medskip\noindent\textbf{段 6：外の変数についての積分を、有限和にする。}\par\smallskip
+
+\begin{lemma}[支え]\label{lem:ss-supp}
+\leanhead{\lean{hasLatticeBounds_of_unfoldStage_ne_zero}}{New/UpperBound/Seesaw/UnfoldingStages.lean:494}
+$\varphi \in \mathcal{A}_X^{\mathrm{ram}}$、$y_0 \in J_M$、$1 \le j \le 2\varrho + 1$ とする。$a \in H_{j,\infty}$、$x \in H_{j,f}$ で $\mathcal{W}_j(a, x) \ne 0$ とし、$r' \in R_j(\mathbb{A}_f)$ を、格子 $\Lambda' = r'x\Lambda$ が次数つき（どのベクトルも、各次数の成分が $\Lambda'$ に入る）になるものとする。このとき
+\[
+  \bar{q}^{\,j}\,\Lambda^- \subseteq \Lambda'^-,\qquad q^{\,j}\,\Lambda'^- \subseteq \Lambda^- .
+\]
+$\Lambda$ は $Y_j$ の標準の格子、$\Lambda^-$、$\Lambda'^-$ は、弦が張る部分との共通部分、$q$ は、$Q$ の素点の積を生成するイデール。
+\end{lemma}
+
+\noindent 証明は $j$ についての帰納法。$\mathcal{W}_j(a, x) \ne 0$ なら、定義の積分の中のどこかで、前の段の関数と定数項 $\mathrm{C}_{j-1}$ がともに $0$ でない。定数項が $0$ でないことから、片方の包含が出る。もう片方が成り立たないのは、$\pi_N$ を割る素点で格子が弦に沿って分かれる場合だけで、そこでは、$\varphi$ が分岐していることから $\mathcal{W}_j = 0$ になる（\lean{unfoldStage_eq_zero_of_latticeSplitsAt}。補題~\ref{lem:ss-double} で上の列の持ち上げの係数に直し、分岐した形式の持ち上げが消えることを使う）。
+
+\begin{definition}[類の集合と、重みつきの和]\label{def:ss-cut}
+\leanhead{\lean{IsStageCut}、\lean{cutPoints}、\lean{cutMultiplicity}、\lean{cutSum}}{New/UpperBound/Seesaw/WeightedLevelClasses.lean:45、New/UpperBound/Seesaw/WeightedLevelClasses.lean:107、New/UpperBound/Seesaw/WeightedLevelClasses.lean:120、New/UpperBound/Seesaw/WeightedLevelClasses.lean:229}
+$j \le 2\varrho + 1$ について、有限集合 $\Omega_j \subset H_{j,f}/J_j$ と、重み $\mu_j : H_{j,f}/J_j \to \mathbb{N}$ を定める。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\Omega_0 = \{xJ_0 : x \in J_M\}$、$\mu_0 = 1$。
+\item $j \ge 1$ では、$\mu_j(c) = \#\{\rho \in R_j(\mathbb{A}_f)/(R_j(\mathbb{A}_f) \cap J^\circ) : c \in \rho\,\Omega_j\}$ とし、$\Omega_j$ は、次の四つを満たす有限集合の一つ（存在から取り出す。\lean{exists_isStageCut}）：(i) $R_j(\mathbb{A}_f) \cap J^\circ$ の作用で保たれる。(ii) $\Omega_j$ の類の点は、$q_\psi$ を割らない素点で整。(iii) $\Omega_j$ の上で、$\mu_j$ は $q_\psi$ の冪を割る。(iv) $x$ の $R_j(\mathbb{A}_f)$ 軌道に、補題~\ref{lem:ss-supp} の二つの包含を満たす次数つきの格子の点があれば、$\mu_j(xJ_j) \ne 0$。
+\item 類の組の関数 $S$ と $k \le m$ について
+\[
+  \textstyle\sum^{\Omega}_{k}S \;=\; \sum_{(c_0, \dots, c_{k-1}) \in \Omega_0 \times \cdots \times \Omega_{k-1}}\;\prod_{j < k}\mu_j(c_j)^{-1}\cdot S(c_0, \dots, c_{k-1}, 1, 1, \dots) .
+\]
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[外の変数についての積分は、類についての有限和]\label{lem:ss-sum}
+\leanhead{\lean{lowerChainCutScale_spec}、\lean{lowerChainCutScale}、\lean{integral_mul_liftY_poincareAt}}{New/UpperBound/Seesaw/SeesawIdentity.lean:193、New/UpperBound/Seesaw/SeesawIdentity.lean:183、New/UpperBound/Seesaw/SeesawIdentity.lean:113}
+$t$、$g$、$k \le 2\varrho + 1$ と、$\xi = (\xi_i)_i$ の関数 $\alpha$ を固定する。数 $c(\alpha) \in \mathbb{C}$ があって（$\psi$、$\varphi$、$z$、$S$ によらない）、すべての $\psi \in \mathrm{Tm}$、$\varphi \in \mathcal{A}_X^{\mathrm{ram}}$、$z \in \bar{\mathcal{A}}(Y_{k+1})$、類の組の関数 $S$ について：
+\[
+  \Xi_{k+1}(z) = \alpha(\xi)\cdot S\bigl((y_iJ_i)_i\bigr)\qquad(\forall\,\xi,\ \forall\,y \text{ で } y_0 \in J_M,\ y_m = 1)
+\]
+ならば
+\[
+  \int_{[H_{k+1}]}z\cdot\theta^Y_k\circ\cdots\circ\theta^Y_0(\mathcal{P}\varphi) \;=\; c(\alpha)\cdot\textstyle\sum^{\Omega}_{k+1}S .
+\]
+\end{lemma}
+
+\noindent $c(\alpha)$ は、$\alpha$ を、$\xi_k, \dots, \xi_1$ について順に積分し（\lean{cutIntegral}）、$\xi_0 = g$ を入れて、$[J^\circ : J_M]$ を掛けたものである。証明は $k$ についての帰納法。$k = 0$ は、補題~\ref{lem:ss-adj}、\ref{lem:ss-poincare}（$J = J_0$）、\ref{lem:ss-step} を続けて使う：
+\[
+  \int_{[H_1]}z\cdot\theta^Y_0(\mathcal{P}\varphi) \;=\; [J^\circ : J_M]\sum_{c \in \Omega_0}\Xi_1(z)\big|_{g_0 = (g, c)} .
+\]
+$k \to k + 1$ では、補題~\ref{lem:ss-adj} で $z$ を $\theta^{Y,\mathsf{t}}_{k+1}z$ に替えて、帰納法の仮定を使う。そのために、$\Xi_{k+1}(\theta^{Y,\mathsf{t}}_{k+1}z)$ を、外の変数 $g_{k+1}$ についての $R_{k+1}(\mathbb{Q})\backslash H_{k+1}$ の上の積分と見て、補題~\ref{lem:ss-step} を当てる。$g_{k+1}$ の無限素点の成分についての積分が $\alpha$ の側に、有限素点の成分についての積分が、$\Omega_{k+1}$ についての重みつきの和になる。有限和で済むのは、補題~\ref{lem:ss-supp} と、定義~\ref{def:ss-cut} (2)(iv) による。
+
+\medskip\noindent\textbf{段 7：まとめ。}\par\smallskip
+
+\begin{definition}[シーソーのシュワルツ関数]\label{def:ss-datum}
+\leanhead{\lean{seesawDatum}}{New/UpperBound/Seesaw/AdmissibleChainData.lean:356}
+\[
+  \Phi_\psi \;=\; \sum\nolimits^{\Omega}_{m}D \;=\; \displaystyle\sum_{(c_0, \dots, c_{m-1}) \in \Omega_0 \times \cdots \times \Omega_{m-1}}\;\prod_{j < m}\mu_j(c_j)^{-1}\cdot D(c_0, \dots, c_{m-1}, 1)
+\]
+（$D(c)$ は、類の代表で評価した $D(y)$。上の列の $m$ 本の持ち上げのシュワルツ関数の、有限素点の部分のテンソル）。
+\end{definition}
+
+\begin{lemma}[糊付けする前のシーソー恒等式]\label{lem:ss-pre}
+\leanhead{\lean{exists_lowerChainUpTo_poincareAt_eq}}{New/UpperBound/Seesaw/SeesawIdentity.lean:285}
+$g$、$t$ について、数 $c_0 \in \mathbb{C}$ があって、すべての $\psi \in \mathrm{Tm}$、$\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ について
+\[
+  \Theta_\psi(\mathcal{P}_{g,t}\,\varphi) \;=\; c_0\cdot\mathrm{res}\bigl(\theta_\psi(\Phi_\psi)\,\varphi\bigr) .
+\]
+\end{lemma}
+
+\begin{proof}
+$x \in \mathcal{A}(Y_m)$ と内積を取る。補題~\ref{lem:ss-sum} を、$k = 2\varrho + 1$、$z = \bar{x}$、$\alpha(\xi) = C(l(\xi))$、$S(c) = \langle x, \mathrm{res}\,\theta_\psi(D(c))\varphi\rangle$ で使う。仮定は、段 5 の最後の式である。$c_0 = c(\alpha)$ と置くと
+\[
+  \langle x, \Theta_\psi(\mathcal{P}\varphi)\rangle \;=\; c_0\cdot\textstyle\sum^{\Omega}_{m}S \;=\; c_0\cdot\langle x, \mathrm{res}\,\theta_\psi(\Phi_\psi)\varphi\rangle
+\]
+（二つ目の等号は、$S$ が $D$ について線形なこと）。
+\end{proof}
+
+\begin{lemma}[$\Phi_\psi$ は、真空の平行移動の、条件つきの一次結合]\label{lem:ss-adm}
+\leanhead{\lean{gluedVacuumScale_seesawDatum_spec}、\lean{gluedVacuumScale_spec}、\lean{isInvariant_seesawDatum}、\lean{card_le_residueMatrixCount}}{New/UpperBound/Seesaw/AdmissibleChainData.lean:392、New/UpperBound/Seesaw/AdmissibleChainData.lean:285、New/UpperBound/Seesaw/AdmissibleChainData.lean:361、New/UpperBound/Seesaw/WeightedLevelClasses.lean:186}
+$B = M^{fn_m^2}$ と置く。数 $C_{\mathrm{vac}} \in \mathbb{C}$ があって、すべての $\psi \in \mathrm{Tm}$ について、有限個の $\mathbf{x} \in \mathrm{Tr}$ を除いて $0$ の $r : \mathrm{Tr} \to \mathbb{C}$ があって
+\[
+  \Phi_\psi \;=\; C_{\mathrm{vac}}\sum_{\mathbf{x} \in \mathrm{Tr}}r(\mathbf{x})\bigotimes_{i \le \varrho}\mathrm{Gl}_i\bigl(\phi_{\mathbf{x},2i} \otimes \phi_{\mathbf{x},2i+1}\bigr)
+\]
+で、次を満たす。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $r(\mathbf{x}) \ne 0$ なら、すべての $j < m$ で、$\bar\pi_M x_j$ は $q_\psi$ と素な素点で整。
+\item $B^{2m}\,r(\mathbf{x})$ は、$q_\psi$ を割らない素数で整。
+\item $Q = \emptyset$ なら $\sum_{\mathbf{x}}|\sigma(r(\mathbf{x}))| \le B^{2\varrho+2}\quad(\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})$。
+\end{enumerate}
+また、$\Phi_\psi$ は、$X_0, \dots, X_{m-1}$ のレベルの作用で不変である。
+\end{lemma}
+
+\noindent 出どころ：一つの $D(y)$（$y_k$ が $q_\psi$ の外で整）が、係数の絶対値の和 $\le 1$、分母 $B^{2m}$ で、そういう一次結合である（\lean{gluedVacuumScale_spec}。有限素点ごとの計算）。類についての和の重み $\mu_j^{-1}$ の分母は、$q_\psi$ の冪を割る（定義~\ref{def:ss-cut} (2)(iii)）。$Q = \emptyset$ のとき、$\#\Omega_j \le B$（\lean{card_le_residueMatrixCount}）で、$\mu_j \ge 1$ なので、和の大きさは $B^{m}$ 倍以下。不変性は、$\Omega_j$ と $\mu_j$ が、$X_j$ のレベルの作用で変わらないことによる。
+
+\begin{proof}[定理~\ref{thm:seesaw} の証明（補題~\ref{lem:ss-pre}、\ref{lem:ss-adm} から）]
+$w = c_0\,C_{\mathrm{vac}}/B^{2m}$ と置き、$u = w^{-1}$（$w = 0$ なら $u = 1$）、$c = u^{-1}$ とする。$c$ は $\psi$ によらない。補題~\ref{lem:ss-adm} から
+\[
+  u\,c_0\,\Phi_\psi \;=\; \sum_{\mathbf{x}}B^{2m}r(\mathbf{x})\bigotimes_{i \le \varrho}\mathrm{Gl}_i\bigl(\phi_{\mathbf{x},2i} \otimes \phi_{\mathbf{x},2i+1}\bigr)
+\]
+（$w \ne 0$ のとき。$w = 0$ なら $c_0\,C_{\mathrm{vac}} = 0$ で、左辺は $0$ なので、係数をすべて $0$ に取る）。係数 $B^{2m}r(\mathbf{x})$ は、$q_\psi$ の外で整で、$Q = \emptyset$ のとき絶対値の和が $B^{2m}\cdot B^{2\varrho+2} = M^{3fmn_m^2}$ 以下。平行移動 $\mathbf{x}$ を、$Mq_\psi$ と素な素点で $0$ のものに取り替えても、糊付けした真空は変わらない（\lean{restrictTranslation_spec}）。これで、$\mathbf{c} \in \mathrm{Ch}_\psi$（定義~\ref{def:composite} (5) の (a)〜(d)）が得られ、補題~\ref{lem:ss-pre} から
+\[
+  \Theta_\psi(u\,\mathcal{P}\varphi) \;=\; \mathrm{res}\bigl(\theta_\psi(u\,c_0\,\Phi_\psi)\varphi\bigr) \;=\; \mathrm{L}_{\psi,\mathbf{c}}(\varphi) .\qedhere
+\]
+\end{proof}
 
 \begin{interpretation}[大域の議論と、局所の議論。文献]\label{int:seesawproof}
 等式そのものは、大域の議論である：段 1、2 は、有理点による商の上の積分を、積分の順序を入れ替えたり、ほどいたりして計算する。有理点についての和（ポアンカレ級数）と、アデールの点についての積分を行き来するので、素点ごとには分けられない。これに対して、係数の組の条件（整であること、大きさ）は、有限素点ごとの計算（データの評価、類の和）から出る。定数 $c$ が $\varphi$ にも $\psi$ にもよらないのは、無限素点の積分と、頂上の定数が、どちらにもよらず、$\psi$ による違いが、すべてシュワルツ関数の側（つまり $\mathbf{c}_\psi$）に入るからである。
@@ -1341,6 +1532,8 @@ $\lambda : \bar{\mathsf G} \to G(Y_m)$ は、$\bar{\mathsf G}$ の元を $Y_m$ �
 \end{itemize}
 
 \subsection{組み立て：定理 A(a) の証明}\label{sec:assemble}
+
+\noindent\textbf{Lean のファイル}：\src{New/UpperBound/ProjectedPoincareNorm.lean}。
 
 \noindent\textbf{Lean のファイル}（ノルムの含意、$c_B$ を掛ける前の定理、$c_B$ と定理 A(a)）：\src{New/UpperBound/ProjectedPoincareNorm.lean}、\src{New/UpperBound/TheoremASpanning.lean}、\src{New/UpperBound/NormalizedPoincare.lean}。
 
