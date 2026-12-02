@@ -3,7 +3,7 @@ module
 public import New.NumberTheory.Fields.LevelPrimePlaces
 public import New.ThetaLift.TranslationSupport
 public import New.NumberTheory.Fields.MarkedPlaces
-public import New.JetEstimates.Kernels.ThetaLiftGauge
+public import New.ThetaLift.Chain.KernelGauge
 public import New.ThetaLift.ColumnLiftData
 
 /-!
@@ -63,7 +63,7 @@ open Finset Parameters Space
 
 variable {P : Parameters} (D : Data P) {p : ℕ} [Fact p.Prime]
 
-variable {D} {ϑ : D.Twist} {Ψ : D.Translations →₀ ℂ}
+variable {D} {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
 
 /-- Let `Ψ` be a weak chain datum for the twist `ϑ`; only the support condition is used: each tuple
 `x` in the support of `Ψ` is integral, up to the factor `star D.piM`, at the places prime to
@@ -103,7 +103,7 @@ open Finset Real
 
 variable {P : Parameters} {D : Data P}
   {p : ℕ} [Fact p.Prime] [PadicPlace p]
-  {ϑ : D.Twist} {Ψ : D.Translations →₀ ℂ}
+  {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
 
 /-- Let the tensor of data `∑ x, Ψ x • ⊗ⱼ Φ x j` be jointly invariant: it is unchanged when `Φ x j`
 is moved by `(D.liftKernel ϑ j).ω (a j, a (j + 1))`, for `a j` in the level `D.levelX j` and
@@ -252,17 +252,5 @@ lemma GaugeLe.restrictToY (hp : p ≠ D.N) {c : ℝ} {φ : D.FormX D.m} (hφ : G
 end New.Data
 
 end RestrictionGauge
-
-/-! ## Values of source forms -/
-
-section SourceValues
-
-open Matrix
-
-namespace New.Data
-
-end New.Data
-
-end SourceValues
 
 end

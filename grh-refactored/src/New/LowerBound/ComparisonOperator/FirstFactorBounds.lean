@@ -310,7 +310,7 @@ lemma weylGauge_modKernelBilin_stackedDetProdCoords_le_one (j : D.LiftIndex) (i 
 /-- Let `ϑ` be a tame character with set of places Q, let ϖ be the product of the chosen places, and
 let `u`, `x` be matrices modulo ϖ² and ϖ²Q. The datum `addedDatum ϑ j u x` is `0` or a sum, over
 GL_{3m}(O_E/ϖ²), of values of the additive character attached to `u`. For each `n` it has norm at
-most one under all ring maps `ℂ → ℂ_[l]` with `l` a prime coprime to `n`
+most one under all ring maps `ℂ → ℂ_[p]` with `p` a prime coprime to `n`
 (`New.Seesaw.integralAway`). -/
 lemma addedDatum_mem_integralAway {ϑ : D.TameChar} (j : D.LiftIndex)
     (u : Matrix D.CarrierIndex (FirstFactorIndex j) (D.untwistedModulus 2).ResidueRing)
@@ -318,7 +318,7 @@ lemma addedDatum_mem_integralAway {ϑ : D.TameChar} (j : D.LiftIndex)
     addedDatum ϑ j u x ∈ Seesaw.integralAway n := by
   -- The values of an additive character of a finite group are roots of unity.
   have h_char (y : Matrix (FirstFactorIndex j) D.CarrierIndex (D.untwistedModulus 2).ResidueRing) :
-      traceChar u y ∈ Seesaw.integralAway n := fun l _ _ ι ↦
+      traceChar u y ∈ Seesaw.integralAway n := fun _ _ _ ι ↦
     ((ι.compAddChar _).norm_apply _).le
   rw [addedDatum]
   split
@@ -507,7 +507,7 @@ the index set `FirstFactorIndex j`, for the characters `1` and `b`, a datum `Ψ`
 polynomial `1`. Let `c` be a constant that normalises such kernels. Let `b` have weight `e` at the
 infinite places `D.Φ` and tame part `ψ`, a character of the residue field `ResField w` at each
 finite place `w`. Let `𝔪` contain `q * D.M ^ 2`, with `D.M` the integer `M` of the data. Let the
-values of `Ψ` have norm at most one under all ring maps `ℂ → ℂ_[l]` with `l` a prime coprime to `q`.
+values of `Ψ` have norm at most one under all ring maps `ℂ → ℂ_[p]` with `p` a prime coprime to `q`.
 Let `p` be a prime coprime to `q`, and let `h` lie in `Gf D.E (FirstFactorIndex j)`, the finite
 adelic unitary group of V″. Then the image under `ιₚ : ℂ → ℂ_[p]` of `c` times the kernel at `1` and
 `h` has norm at most one. -/

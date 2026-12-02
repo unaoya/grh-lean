@@ -90,7 +90,7 @@ lemma CriticalPair.IsMainPair.negWeight_sub_z_mem_Icc {p : D.CriticalPair} {j : 
 
 /-- Let `p = (ν, z)` be a main pair for `j`, with `m = D.m` the number of lifts, `r = D.r` the rank
 of the target and `t = 5 r`. Take the squared norm `‖φ‖²` of the normalized, untwisted lift of `ν`
-to `U(2 z)` as a constant family, indexed by the primes `l` with an isomorphism `ℂ ≃ ℚ̄_l`. Then it has
+to `U(2 z)` as a constant family, indexed by the primes `p` with an isomorphism `ℂ ≃ ℚ̄_p`. Then it has
 height (`New.HeightLe`) at most `denominatorBudget - ∑ τ, jetSize (κ τ)`. Here
 `denominatorBudget = f a log³ b / (m k)`, with `f` the number of infinite places `τ`, `b = D.b` the
 weight scale, `a = x b` for the length `x` of the prime sum and `k = r + 1 - m`; further

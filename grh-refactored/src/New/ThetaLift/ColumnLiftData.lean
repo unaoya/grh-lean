@@ -1,10 +1,12 @@
 module
 
+public import New.NumberTheory.Fields.SplitLevel.EmbeddedMatrices
 public import Lib.ClassField.Avatar.HeckeBaseChange
 public import Lib.ClassField.HeckeCharacter.TameModulus
 public import Lib.GLn.Branching.IntegralMap
 public import Lib.Weil.DualPair.LevelModulus
 public import New.AutomorphicForm.Levels.ChosenLevel
+public import New.AutomorphicForm.Spaces.LiftTowerGrading
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenResidueGroupOrders
 public import New.Setting.ResidueCharacterOrder
 public import New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations
@@ -33,7 +35,7 @@ public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import Lib.Weil.DualPair.WeilAction
 public import New.NumberTheory.Fields.SplitLevel.Residues
 public import New.AutomorphicForm.SourceForms
-public import New.AutomorphicForm.RamifiedSourceForms.ScalarFinAtPlace
+public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
 public import New.ThetaFunction.Vacuum.TightFrames
 public import New.ThetaFunction.Vacuum.IntegralVacuum
 
@@ -117,11 +119,6 @@ abbrev Space.vacuumProjFinPart {s : n → ℤˣ} (V : Space E n s) (S : Set (Fin
 
 namespace IsSplitLevel
 
-/-- The character `g ↦ χ (det g) |det g| ^ (-k / 2)` of `GL n` over `LocProd P`, the product of the
-completions of `E` at the places of `P`. -/
-def detCharAt (χ : HeckeChar E) (k : ℕ) : GL n (LocProd P) →* ℂˣ :=
-  (localChar P χ (-k)).toUnitHom.comp det
-
 /-- The operator `v ↦ Ψ ⊗ v` of the Schrödinger model at `P` on the finite part for the standard
 spaces on `n` and `n'`, as a linear function of the function `Ψ` of matrices over `LocProd P`. Here
 `Ψ` is read as a function of finite adelic matrices through their components at `P`. -/
@@ -134,92 +131,11 @@ def schrodingerOpAt [_h : IsSplitLevel P N] : (Matrix n' n (LocProd P) → ℂ) 
 
 variable [h : IsSplitLevel P N]
 
-/-- The element of the finite adelic unitary group that is supported above `N` and has the given
-components at `P`. -/
-def embedGL : GL n (LocProd P) →* Gf E n :=
-  (ofSplitPlaces h.star_notMem).comp (.pi fun w ↦ map (Pi.evalRingHom _ w))
-
-omit [WeilData E] [Fact N.Prime] in
-@[simp] lemma atPlaces_embedGL (g : GL n (LocProd P)) : atPlaces P (embedGL g) = g := by
-  ext i j w : 3
-  have h_at : (embedGL g).atPlace w = GeneralLinearGroup.map (Pi.evalRingHom _ w) g :=
-    atPlace_ofSplitPlaces star_notMem _ w
-  exact congrArg (fun k : GL n (LocField w.1) ↦ k i j) h_at
-
-open scoped Classical in
-omit [WeilData E] in
-/-- At a place `w` of `P`, the component `atPlace w` of `embedGL (h.diagN n S)` is
-`diag (1, …, 1, N)` if `w` is in `S`, and `1` otherwise. -/
-lemma atPlace_embedGL_diagN (w : P) : (embedGL (h.diagN n S)).atPlace w =
-    diagGL fun i : n ⊕ Unit ↦
-      if i.isLeft then 1 else if ↑w ∈ S then .mk0 (N : LocField w.1) NeZero.out else 1 :=
-  (atPlace_ofSplitPlaces star_notMem _ w).trans (by simp [diagN, Units.ext_iff])
-
-omit [WeilData E] [Fact N.Prime] in
-lemma embedGL_mem_supportedOn (g : GL n (LocProd P)) : embedGL g ∈ supportedOn n P :=
-  ofSplitPlaces_mem_supportedOn star_notMem _
-
 include h
 
 section
 
-omit [WeilData E] [Fact N.Prime]
-
-/-- Let `P` hold one place of each conjugate pair above the prime `N` (`IsSplitLevel P N`). An
-element `g` of the finite adelic unitary group whose component at `P` is an integral invertible
-matrix `a` (through `inclGL`) is integral at all places above `N`, that is,
-`g ∈ integralAbove n N`. -/
-lemma mem_integralAbove_of_inclGL_eq {g : Gf E n} {a : GL n (O (F := LocProd P))}
-    (ha : inclGL a = atPlaces P g) : g ∈ integralAbove n N := by
-  intro w hw
-  have h_at (u : FinPlace E) (hu : u ∈ P) : g.atPlace u ∈ localIntGL n u :=
-    let ⟨h_int, h_inv⟩ := mem_intGL.1 (⟨a, ha⟩ : atPlaces P g ∈ intGL n O)
-    mem_intGL.2 ⟨fun i j ↦ h_int i j ⟨u, hu⟩ ⟨⟩, fun i j ↦ h_inv i j ⟨u, hu⟩ ⟨⟩⟩
-  -- A place above `N` or its conjugate lies in `P`, and integrality passes to the conjugate.
-  exact ((h.natCast_mem_iff w).1 hw).elim (h_at w) (atPlace_star_mem_iff.1 <| h_at _ ·)
-
-end
-
-section
-
 omit [WeilData E]
-
-/-- Let `P` hold one place of each conjugate pair above the prime `N`, all unramified of degree one
-(`IsSplitLevel P N`), and let `w` be in `P`. Let `ν` be an integral finite adele of norm one that
-is `1` away from `w` and `w̄`. Then there is a unit `x` of the integers at `P`, with reduction `1`
-modulo `N` at the places of `P` other than `w`, such that the scalar matrix `ν` is the unitary
-element `embedGL` supported above `N` whose component at `P` is the scalar matrix `x`. -/
-noncomputable def splitScalarUnit (P : Finset (FinPlace E)) {ν : unitary (𝔸f E)} (h_int : ν.1 ∈ Ô E) :
-    (O (F := LocProd P))ˣ :=
-  have h_inv : evalPlaces P ν.1 * evalPlaces P (star ν.1) = 1 := by
-    rw [← map_mul, ν.property.right, map_one]
-  .mkOfMulEqOne ⟨_, evalPlaces_mem_O _ h_int⟩ ⟨_, evalPlaces_mem_O _ (star_mem_Ô h_int)⟩
-      (Subtype.ext h_inv)
-
-/-- For a scaling `ν` supported at `w` and its conjugate, the integral scalar unit `x` reduces to
-`1`
-away from `w` in `P` and satisfies `embedGL (inclGL (scalar n x)) = scalarFin n ν`. -/
-lemma splitScalarUnit_spec {ν : unitary (𝔸f E)} (w : P)
-    (h_int : ν.1 ∈ Ô E) (h_supp : ∀ v : FinPlace E, v ≠ w.1 → star v ≠ w.1 → ν.1 v = 1) :
-    let x := splitScalarUnit P h_int
-    (∀ v : P, v ≠ w → h.reduction x v = 1) ∧
-      h.embedGL (inclGL (scalar n x)) = scalarFin n ν := by
-  -- `x` is the component of `ν` at `P`; its inverse is the component of `star ν`.
-  have h_inv : evalPlaces P ν.1 * evalPlaces P (star ν.1) = 1 := by
-    rw [← map_mul, ν.property.right, map_one]
-  let x : (O (F := LocProd P))ˣ :=
-    .mkOfMulEqOne ⟨_, evalPlaces_mem_O _ h_int⟩ ⟨_, evalPlaces_mem_O _ (star_mem_Ô h_int)⟩
-      (Subtype.ext h_inv)
-  change (∀ v : P, v ≠ w → h.reduction x v = 1) ∧
-      h.embedGL (inclGL (scalar n x)) = scalarFin n ν
-  refine ⟨fun v hv ↦ ?_, eq_of_supportedOn (embedGL_mem_supportedOn _) ?_ ?_⟩
-  · -- `P` contains no pair of conjugate places, so `v` is neither `w` nor its conjugate.
-    have h_one : ν.1 v = 1 := h_supp v (by grind) (by grind [star_notMem])
-    have h_residue : residueAt v (x : O (F := LocProd P)) = 1 :=
-      (congrArg (IsLocalRing.residue (LocInt v.1)) (Subtype.ext h_one)).trans (map_one _)
-    exact (residueEquiv v).map_eq_one_iff.2 h_residue
-  · simp +contextual (disch := grind) [Units.ext_iff, h_supp]
-  · simp [x, Subtype.forall', embedGL, Units.ext_iff]
 
 omit h [DecidableEq n] [DecidableEq n'] in
 /-- Let `P` hold one place of each conjugate pair above the prime `N`, all unramified of degree one
@@ -297,71 +213,6 @@ lemma pairWeilFinite_schrodingerOpAt [h : IsSplitLevel P N] (g : GL n (LocProd P
   -- The two functions of matrices agree, and the two scalars differ only in notation.
   congr 1
   simp [-atPlaces_embedGL, field]
-
-omit h [Fact N.Prime] in
-/-- Let `P` hold one place of each conjugate pair above `N`, all unramified of degree one
-(`IsSplitLevel P N`), and let the base change of `a` be unramified at every place of `P`. Let
-`χ = a.spaceChar i` be this base change divided by the `i`-th power of the splitting character `υ`.
-The character `detCharAt χ k: x ↦ χ (det x) |det x| ^ (-k / 2)` of the invertible matrices at `P` is
-trivial on those that are invertible over the integers, which `inclGL` includes. -/
-lemma detCharAt_inclGL [_h : IsSplitLevel P N] (a : AutChar E)
-    (h_unr : ∀ w ∈ P, CharUnramifiedAt a.baseChange.finPart w) (i k : ℕ)
-    (g : GL n (O (F := LocProd P))) : detCharAt (a.spaceChar i) k (inclGL g) = 1 := by
-  -- The determinant is a unit at each place of `P`, where both characters in `spaceChar` are
-  -- unramified.
-  have h_unit : ∀ w : P, Valued.v ((g.val.det : LocProd P) w) = 1 :=
-    isIntegralUnit_iff_v_eq_one.1 (isIntegralUnit_iff_isUnit.2 g.det.isUnit)
-  have h_space (w : P) (u : (LocField w.1)ˣ) (hu : Valued.v u.val = 1) :
-      (a.spaceChar i).finPart (locIdele w.1 u) = 1 := by
-    simp [AutChar.spaceChar, h_unr w w.property u hu, charUnramifiedAt_upsilon w.1 u hu]
-  ext
-  simp [detCharAt, localChar, g.map_det, norm_locField_eq_q_zpow, h_unit, h_space]
-
-section
-
-omit [WeilData E]
-
-omit h in
-/-- Let `P` hold one place of each conjugate pair above the prime `N`, all unramified of degree one
-(`IsSplitLevel P N`). The character `detCharAt χ k` is `g ↦ χ (det g) |det g| ^ (-k / 2)` over the
-completions at `P`, and `h.diagN n S` is `diag (1, …, 1, N)` at `P ∩ S` and `1` at `P \ S`. For an
-embedding `ι` of `ℂ` into `ℂ_[N]` and `k ≤ k'`, the `N`-adic size of `detCharAt χ k'` at this matrix
-is at most that of `detCharAt χ k`, whatever the sizes of the two matrices. -/
-lemma norm_detCharAt_diagN_anti [h : IsSplitLevel P N] {ι : ℂ →+* ℂ_[N]} {χ : HeckeChar E}
-    {k k' : ℕ} (hk : k ≤ k') :
-    ‖ι (detCharAt χ k' (h.diagN n S))‖ ≤ ‖ι (detCharAt χ k (h.diagN n' S))‖ := by
-  classical
-  -- The local determinant `d w` is `N` or `1`, of norm `N⁻¹` or `1`; the square root of this norm
-  -- has `N`-adic size at least `1`, and it occurs with the exponent `-k`.
-  let d (w : P) : (LocField w.1)ˣ := if ↑w ∈ S then .mk0 N NeZero.out else 1
-  have hd_one_le (w : P) : 1 ≤ ‖ι √‖(d w).1‖‖ := by
-    rw [← one_le_sq_iff₀ (by simp), ← norm_pow, ← map_pow]
-    norm_cast
-    by_cases hw : ↑w ∈ S
-    · simp [d, hw, norm_locField_eq_q_zpow, h.q_eq, h.v_natCast, norm_p_eq_inv, NeZero.one_le,
-        NeZero.ne]
-    · simp [d, hw]
-  -- In every rank the value is a product over `P` of local factors at the determinants `d w`.
-  have h_norm {r : Type} [Fintype r] [DecidableEq r] (l : ℕ) :
-      ‖ι (detCharAt χ l (h.diagN r S))‖ = ∏ w : P,
-        ‖ι (χ.finPart (locIdele w.1 (d w)) : ℂ)‖ * (‖ι √‖(d w).1‖‖ ^ l)⁻¹ := by
-    have h_det : (detCharAt χ l (h.diagN r S) : ℂ) =
-        localChar P χ (-l) (MulEquiv.piUnits.symm d : (LocProd P)ˣ) := by
-      simp [diagN, detCharAt, d]
-    have h_component (w : P) : Units.map (Pi.evalMonoidHom (fun v : P ↦ LocField v.1) w)
-        (MulEquiv.piUnits.symm d) = d w := rfl
-    simp [h_det, localChar, h_component]
-  rw [h_norm, h_norm]
-  gcongr with w
-  · simp
-  · exact hd_one_le w
-
-open scoped Classical in
-/-- The matrix `diag (1, …, 1, N)` at all of `P` is the product of those at `P \ S` and at `S`. -/
-lemma diagN_eq_sdiff_mul (S : Finset (FinPlace E)) : h.diagN n P = diagN n (P \ S) * diagN n S := by
-  simp +contextual [diagN, ← map_mul, Pi.mul_def]
-
-end
 
 section Glued
 
@@ -499,24 +350,6 @@ open Matrix Finset Subgroup Ideal Fintype
 namespace New.Data
 
 variable {P : Parameters} (D : Data P) (j : ℕ) {w : FinPlace D.E}
-
-/-- A chosen bijection between the finite index sets Y_m and `InitIndex m`, which have the same
-cardinality. -/
-def lastIndexEquiv : D.Y D.m ≃ D.InitIndex D.m :=
-  Fintype.equivOfCardEq <| by
-    simp only [BlockIndex.card, card_sum, Fintype.card_fin, card_unique]
-    grind [ϱ, n]
-
-lemma card_Y_m : card (D.Y D.m) = D.n D.m - 1 :=
-  (card_congr D.lastIndexEquiv).trans (Fintype.card_fin _)
-
-/-- For each `i`, the `i`-th row length of the diagram with `D.columnCount τ u` columns of each
-height `u < n_{j+1}` (`New.diagramWeight`; `rankAt` gives the rank at `τ`) is row `i` of the diagram
-`New.Data.liftDiagram` of lift `j + 1`. -/
-lemma cast_diagramWeight_columnCount (τ : D.Φ) (i : ℕ) :
-    (diagramWeight (rankAt fun _ : D.Φ ↦ D.X (j + 1)) D.columnCount (τ, i) : ℤ) =
-      D.liftDiagram j τ i := by
-  rw [diagramWeight_apply, rankAt, card_X, liftDiagram_eq_sum_columnCount]
 
 /-- The properties of a branching map from the Weyl module of the weight `μ(X_m)` to that of
 `μ(Y_m)`. The weights have the column numbers `D.columnCount` and `D.columnsY`, and both have the
@@ -708,7 +541,7 @@ the result of `D.m` successive lifts of `φ` with data `Φ x`. Its value at `g D
 tuples `c` of classes for these levels and over `x` in the support of `Ψ`, of `Ψ x` times
 `kernelProduct`: the kernels at the points `classPoints c g`, applied in turn to the value of `φ` at
 the first point. -/
-theorem chainCombination_eq_sum {ϑ : D.Twist} {Ψ : D.Translations →₀ ℂ}
+theorem chainCombination_eq_sum {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
     {Φ : D.Translations → ∀ j : ℕ, (D.homX j).finitePart}
     (h_inv : IsJointlyInvariant (D.liftKernel ϑ) D.m Ψ.support
       (fun x : D.Translations ↦ Ψ x • LinearMap.id) Φ)
@@ -736,7 +569,7 @@ open Seesaw Space
 
 open scoped TensorProduct
 
-variable {P : Parameters} {D : Data P} (ϑ : D.Twist)
+variable {P : Parameters} {D : Data P} (ϑ : D.TameChar)
 
 /-- The gluing for the double lift `X_{2i} → X_{2i+1} → X_{2i+2}`: the sum `doubleLiftGluing` of the
 translates of `v (2 i) ⊗ v (2 i + 1)`, with simple poles at the places `w ∣ π` in the first factor
@@ -781,8 +614,8 @@ noncomputable def gluedTensor (Ψ : D.Translations →₀ ℂ) : D.ChainTensor :
 def supportedTranslations (q : ℕ) : Set D.Translations :=
   {t | ∀ (j : ℕ) (i : D.X (j + 1) × D.X j) (w : FinPlace D.E), ↑q ∉ w.asIdeal → t j i w = 0}
 
-/-- `Ψ` is a chain datum for the twist `ϑ`, a character of weight 0 whose tame part is non-trivial
-exactly at the places of the finite set `ϑ.Q`. Let `q` be the product of their norms and `M` the
+/-- `Ψ` is a chain datum for the tame character `ϑ` of weight 0 whose tame part is supported
+on the finite set `ϑ.Q`. Let `q` be the product of their norms and `M` the
 principal level `D.M`. The translations in the support of `Ψ` vanish at the places prime to `M q`
 and lie in `admissibleTranslations q`; the values of `Ψ` are integral away from `q`, with
 denominator `1`; if `ϑ.Q` is empty, then `∑ x, |σ (Ψ x)| ≤ M ^ (3 f m n_m²)` for every automorphism
@@ -795,7 +628,7 @@ structure IsChainDatum (Ψ : D.Translations →₀ ℂ) : Prop extends IsAdmissi
 
 /-- The translations in the support of a chain datum for `ϑ` are admissible for the norm of its
 set `Q` of places: times the conjugate of `D.piM` they are integral away from that norm. -/
-lemma IsChainDatum.mem_admissibleTranslations {ϑ : D.Twist} {Ψ : D.Translations →₀ ℂ}
+lemma IsChainDatum.mem_admissibleTranslations {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
     (hΨ : IsChainDatum ϑ Ψ) {x : D.Translations} (hx : x ∈ Ψ.support) :
     x ∈ D.admissibleTranslations ϑ.normQ :=
   Set.inter_subset_left (hΨ.support_subset x hx)

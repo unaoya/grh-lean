@@ -42,3 +42,37 @@ lemma span_piM {P : Parameters} (D : Data P) :
 end New.Rows
 
 end
+
+@[expose] public section
+
+noncomputable section
+
+namespace New.Data
+
+open Rows Ideal WeilData Valued Parameters Gf stdLevel
+open scoped NumberField
+
+variable {P : Parameters} (D : Data P)
+
+/-- Neither a place `w` above the prime `D.N` nor its conjugate is a chosen place
+(`New.Data.IsChosen`), as the chosen places lie above the smaller primes `D.levelPrime i`. -/
+lemma not_isChosen_of_N_mem {P : Parameters} (D : Data P) {w : FinPlace D.E}
+    (hw : ↑D.N ∈ w.asIdeal) :
+    ¬D.IsChosen w ∧ ¬D.IsChosen (star w) := by
+  -- A chosen place has norm a prime `D.levelPrime i < D.N`; `w` and `star w` have norm `D.N`.
+  have h_norm : w.q = D.N := P.q_eq_of_modEq_one D.N_modEq_one hw
+  have h_not_chosen (u : FinPlace D.E) (hu : u.q = D.N) (h_chosen : D.IsChosen u) : False := by
+    obtain ⟨i, -, h_above⟩ := D.isChosen_iff.1 h_chosen
+    have h_lt : D.levelPrime i < D.N := Nat.cast_lt.1 (D.levelPrime_mem_Ioo i).2
+    have h_eq : D.levelPrime i = D.N := by rw [← D.q_eq_levelPrime h_above, hu]
+    exact h_lt.ne h_eq
+  exact ⟨h_not_chosen w h_norm, h_not_chosen (star w) (by rw [q_star, h_norm])⟩
+
+/-- The ideal of `E` spanned by `D.piM`, an integer of `K` of norm `p₀ p₁` viewed in `E`, has norm
+`M ^ f`, where `M = D.M = p₀ p₁` and `f = D.f` is the number of infinite places of `E`. -/
+lemma absNorm_piM : absNorm (span {D.piM}) = D.M ^ D.f := by
+  simp [span_piM, prod_q_chosenPlace]
+
+end New.Data
+
+end

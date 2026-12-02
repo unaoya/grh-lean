@@ -76,10 +76,10 @@ flowchart TD
 | `ThetaLift.GoodLifts` | 1 | 449 | integral_forms_long |
 | `AutomorphicForm.GoodFormMultiplicities` | 1 | 405 | integral_forms_long |
 | `NumberTheory.Fields` | 43 | 327 | integral_forms_long |
-| `AutomorphicForm.Forms` | 6 | 314 | integral_forms_long |
+| `AutomorphicForm.Forms` | 6 | 313 | integral_forms_long |
 | `ThetaLift.HeckeValues` | 23 | 307 | integral_forms_long |
-| `AutomorphicForm.GoodProjection` | 1 | 304 | integral_forms_long |
-| `AutomorphicForm.Spaces` | 2 | 292 | integral_forms_long |
+| `AutomorphicForm.GoodProjection` | 1 | 303 | integral_forms_long |
+| `AutomorphicForm.Spaces` | 2 | 291 | integral_forms_long |
 | `LowerBound.ComparisonOperator` | 1 | 290 | integral_forms_long |
 | `JetEstimates.AlgebraicPartIntegrality` | 2 | 284 | integral_forms_long |
 | `ThetaLift.RowLiftData` | 1 | 282 | integral_forms_long |
@@ -87,7 +87,7 @@ flowchart TD
 | `YoungDiagram.TargetParameter` | 2 | 197 | integral_forms_long |
 | `JetEstimates.Kernels` | 5 | 187 | integral_forms_long |
 | `ThetaFunction.Vacuum` | 4 | 162 | integral_forms_long |
-| `YoungDiagram.LiftIndicesAndLabels` | 12 | 139 | integral_forms_long |
+| `YoungDiagram.LiftIndicesAndLabels` | 11 | 139 | integral_forms_long |
 | `Setting.Magnitudes` | 37 | 139 | integral_forms_long |
 | `AutomorphicForm.ChosenLevelPlaces` | 1 | 130 | integral_forms_long |
 | `NumberTheory.Size` | 3 | 127 | integral_forms_long |
@@ -99,6 +99,7 @@ flowchart TD
 | `YoungDiagram.Weights` | 2 | 68 | integral_forms_long |
 | `NumberTheory.PrimeSums` | 2 | 62 | integral_forms_long |
 | `Lattice.TwistedLattice` | 6 | 54 | integral_forms_long |
+| `Setting.LiftIndices` | 1 | 51 | integral_forms_long |
 | `ThetaLift.Descent` | 1 | 42 | integral_forms_long |
 | `Setting.FieldsAndPlaces` | 13 | 24 | integral_forms_long |
 | `ThetaLift.AuxiliaryPair` | 15 | 20 | integral_forms_long |
@@ -119,9 +120,9 @@ flowchart TD
 | `heightLe_liftDeterminant_ratio` | LowerBound.ComparisonHeights.LiftVolumeHeight:766 | thm | 56 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio `Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`. |
 | `algebraicPartMean_spec` | LowerBound.HeckeValues.HeckeRatioHeightBounds:733 | thm | 32 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Let `χ` run over the finite group `tameChars` of characters of `U(1)(𝔸)` of weight zero whose tame part is trivial off the chosen places. |
 | `exists_isTestForm_le_norm_inner_normalizedPairLift` | LowerBound.HeckeValues.HeckeRatioHeightBounds:766 | thm | 164 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | A form with small pairing. |
-| `heightLe_inv_ratio` | LowerBound.HeckeValues.HeckeRatioHeightBounds:931 | thm | 117 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Let `θ ι` be `m`-fold twists (characters of weight zero whose first `m` powers are ramified at every place of the modulus), one for each prime `l` and isomorphism `ι : ℂ ≃ ℚ̄_l`. |
-| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.HeckeRatioHeightBounds:1167 | thm | 37 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Let `θ ι` be `m`-fold twists, one for each prime `l` and isomorphism `ι : ℂ ≃ ℚ̄_l`. |
-| `exists_span_isAuxiliaryForm_eq_top` | LowerBound.Twist.LongForms:76 | thm | 49 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **Auxiliary forms.** There are an integer `e` and numbers `γ ϑ ≠ 0`, for the `m`-fold twists `ϑ`, such that `γ 1 = 1`, the absolute value of `γ ϑ` is the norm `ϑ.normQ` of the modulus of `ϑ` to the power `e / 2` times the numbers `D.turnRat |
-| `exists_hasSmallRatios_heightLe_liftDeterminant_div` | LowerBound.Twist.LongForms:159 | thm | 16 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **Single lifts at good twists.** There is a family of `m`-fold twists `ξ_ι = θ ι`, one for each prime `l` and `ι : ℂ ≃ ℚ̄_l`, with small ratios such that for `1 ≤ j ≤ m` the family `Z_j(1) / Z_j(ξ_ι ^ j)` has height at most `d (f a log⁴ b / |
-| `integral_forms_long` | LowerBound.Twist.LongForms:231 | thm | 41 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **Theorem C: integral forms are long.** Let `y_1, …, y_n` be independent target forms with `n ≥ (1 - 4 / b²) d`. |
+| `heightLe_inv_ratio` | LowerBound.HeckeValues.HeckeRatioHeightBounds:931 | thm | 117 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Let `θ ι` be `m`-fold twists (characters of weight zero whose first `m` powers are ramified at every place of the modulus), one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
+| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.HeckeRatioHeightBounds:1167 | thm | 37 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Let `θ ι` be `m`-fold twists, one for each prime `p` and isomorphism `ι : ℂ ≃ ℚ̄_p`. |
+| `exists_span_isAuxiliaryForm_eq_top` | LowerBound.Twist.LongForms:64 | thm | 49 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **Auxiliary forms.** There are an integer `e` and numbers `γ ϑ ≠ 0`, for the `m`-fold twists `ϑ`, such that `γ 1 = 1`, the absolute value of `γ ϑ` is the norm `ϑ.normQ` of the modulus of `ϑ` to the power `e / 2` times the numbers `D.turnRat |
+| `exists_hasSmallRatios_heightLe_liftDeterminant_div` | LowerBound.Twist.LongForms:147 | thm | 16 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **Single lifts at good twists.** There is a family of `m`-fold twists `ξ_ι = θ ι`, one for each prime `p` and `ι : ℂ ≃ ℚ̄_p`, with small ratios such that for `1 ≤ j ≤ m` the family `Z_j(1) / Z_j(ξ_ι ^ j)` has height at most `d (f a log⁴ b / |
+| `integral_forms_long` | LowerBound.Twist.LongForms:219 | thm | 41 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | **Theorem C: integral forms are long.** Let `y_1, …, y_n` be independent target forms with `n ≥ (1 - 4 / b²) d`. |
 

@@ -1,5 +1,6 @@
 module
 
+public import New.Lattice.ParahoricCosets
 public import Lib.General.LinearAlgebra.HermiteForm
 public import Lib.General.LinearAlgebra.HermiteAlgorithm
 public import Lib.General.LinearAlgebra.SmithAlgorithm
@@ -60,14 +61,6 @@ noncomputable section
 namespace New
 
 open MvPolynomial Matrix IsLocalRing Function Module Finset Fintype Ideal
-
-/-- The left cosets of the parahoric subgroup with blocks of sizes `r` and `k - r`. For `r ≤ k` they
-index the edges into the lattice `W ^ k`, that is, the sublattices that contain `𝔪 W ^ k`, for the
-maximal ideal `𝔪` of `W`, and have a quotient of dimension `r` over the residue field: the
-parahoric subgroup is the stabilizer of one of them. As matrices act transposed, the same cosets
-index the edges from a lattice, which is how they are used here. -/
-abbrev ParahoricCosets (W : Type) [CommRing W] [IsLocalRing W] (k r : ℕ) : Type :=
-  GL (Fin k) W ⧸ parahoric W (twoBlock k r)
 
 /-! ### Linear algebra and divisibility -/
 

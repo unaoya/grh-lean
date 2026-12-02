@@ -49,7 +49,7 @@ Notions from other files:
 * `goodLift ϑ j`: the theta lift `Θ_{j,ϑ}` from good forms on `W_j` to forms on `V_j`.
 * `normalizedDescent`: the descent, which sends a form on `V_j` to a function on `U(W_j)` by pairing
   it with the theta kernel over the classes of `U(V_j)`.
-* `weylGauge`, `weylNormSq`: the gauge at a place over `l` and the squared norm of a vector in a
+* `weylGauge`, `weylNormSq`: the gauge at a place over `p` and the squared norm of a vector in a
   representation given by a diagram.
 
 ## Relation to the literature
@@ -98,10 +98,10 @@ abbrev _root_.New.Data.FormTuple : Type := PiLp 2 fun _ : ChoiceIndex j × D.Sec
   SecondFactorFormValues j
 
 variable {j} in
-/-- A tuple of forms on `V°` is integral at the place `φ` over `l` if all its values are, that is,
+/-- A tuple of forms on `V°` is integral at the place `φ` over `p` if all its values are, that is,
 have `weylGauge` at most `1`. A matrix acts on the values by its inverse transpose, so the gauge is
 that of the conjugate vector at the conjugate place. -/
-def IsIntegralFormTuple {l : ℕ} [Fact l.Prime] (φ : PadicPlace l) (ζ : FormTuple j) : Prop :=
+def IsIntegralFormTuple {p : ℕ} [Fact p.Prime] (φ : PadicPlace p) (ζ : FormTuple j) : Prop :=
   ∀ b : ChoiceIndex j × D.SecondFactorClasses,
     weylGauge (ι := ⟨φ.ιₚ.comp conj⟩) (untwistedDescentPair j).colsMinus 0 b.2.out (star (ζ b)) ≤ 1
 
@@ -337,11 +337,11 @@ lemma isIntegralAndSmall_firstFactor (i : ChoiceIndex j) (h : Gf D.E (FirstFacto
   (leftSideSeriesScale_spec j).2 i ϑ h
 
 /-- Arithmetic of the first factors: the value of `φ″_{ϑ,i}` at `h` is integral (`weylGauge` at
-most `1`) at a place above a prime `l` that does not divide the norm of the level of `ϑ`. -/
-lemma weylGauge_firstFactor_le_one (i : ChoiceIndex j) (h : Gf D.E (FirstFactorIndex j)) (l : ℕ)
-    [Fact l.Prime] [PadicPlace l] (hl : l.Coprime ϑ.1.normQ) :
+most `1`) at a place above a prime `p` that does not divide the norm of the level of `ϑ`. -/
+lemma weylGauge_firstFactor_le_one (i : ChoiceIndex j) (h : Gf D.E (FirstFactorIndex j)) (p : ℕ)
+    [Fact p.Prime] [PadicPlace p] (hp : p.Coprime ϑ.1.normQ) :
     weylGauge (untwistedDescentPair j).colsPlus 0 h (firstFactor j ϑ i h) ≤ 1 :=
-  (isIntegralAndSmall_firstFactor j ϑ i h).weylGauge_le_one l hl
+  (isIntegralAndSmall_firstFactor j ϑ i h).weylGauge_le_one p hp
 
 /-- Arithmetic of the first factors: for the trivial twist, every conjugate
 `σ ∘ firstFactor j 1 i h` of the values of `φ″_{1,i}` has squared norm (`weylNormSq`) at most
@@ -558,11 +558,11 @@ lemma inner_adjoint_glue_goodLift_eq_sum_integral (y : D.GoodForm (D.spaceW j))
 /-! ### Integrality and size of the gluing map -/
 
 /-- The gluing map `glue j ϑ`, from tuples of forms on `V°` to forms on `V_j`, keeps integrality.
-Let `l` be a prime coprime to `ϑ.1.normQ`, the product of the norms of the places in the set Q of
-the twist `ϑ`. Let `φ` be an embedding of `ℂ` in `ℂ_l` (`PadicPlace l`). If all values of the tuple
+Let `p` be a prime coprime to `ϑ.1.normQ`, the product of the norms of the places in the set Q of
+the twist `ϑ`. Let `φ` be an embedding of `ℂ` in `ℂ_p` (`PadicPlace p`). If all values of the tuple
 `ζ` are integral at `φ`, so are all values of `glue j ϑ ζ`. -/
-lemma glue_mem_integralForm {l : ℕ} [Fact l.Prime] (φ : PadicPlace l)
-    (hl : l.Coprime ϑ.1.normQ) {ζ : FormTuple j} (hζ : IsIntegralFormTuple φ ζ) :
+lemma glue_mem_integralForm {p : ℕ} [Fact p.Prime] (φ : PadicPlace p)
+    (hp : p.Coprime ϑ.1.normQ) {ζ : FormTuple j} (hζ : IsIntegralFormTuple φ ζ) :
     glue j ϑ ζ ∈ LevelForm.IntegralForm φ := by
   -- All stabilisers are trivial, so `glue ζ` is `M ^ l₁` times a plain sum of forms supported on
   -- one class, and it is enough to bound the gauge of each term.
@@ -577,7 +577,7 @@ lemma glue_mem_integralForm {l : ℕ} [Fact l.Prime] (φ : PadicPlace l)
   -- recognise that product vector inside the form.
   grw (transparency := default) [weylGauge_smul, weylGauge_deltaForm_le isOfFinOrder_level_char,
     (splittingV j ϑ).weylGauge_cartanProduct_le h_M_mem (isGlued_glueLattice j ϑ b.1),
-    weylGauge_firstFactor_le_one j ϑ _ _ l hl, hζ b]
+    weylGauge_firstFactor_le_one j ϑ _ _ p hp, hζ b]
   · simp [mul_inv_le_one]
   · simp [weylGauge]
 

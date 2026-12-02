@@ -27,7 +27,7 @@ public import New.NumberTheory.Fields.SplitLevel.Residues
 public import New.YoungDiagram.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.SourceForms
-public import New.AutomorphicForm.RamifiedSourceForms.ScalarFinAtPlace
+public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
 public import New.ThetaLift.ColumnLiftData
 public import Lib.ClassField.Avatar.HeckeBaseChange
 public import Lib.ClassField.HeckeCharacter.TameModulus

@@ -4,6 +4,8 @@ public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import Lib.General.LinearAlgebra.TensorChains
 public import Lib.Weil.DualPair.WeilAction
+public import Lib.Weil.DualPair.TwoEdges
+public import Lib.Weil.Construction.AlgebraicMultiplier
 
 /-!
 # Admissible combinations of translates
@@ -26,15 +28,15 @@ variable {E R X' ι : Type*} [DecidableEq X'] [Field E] [CMType E] [Fintype ι]
 
 namespace Seesaw
 
-/-- The subring of complex numbers whose image under every ring homomorphism `ℂ → ℂ_l` is
-integral (has norm at most `1`), for every prime `l` coprime to `n`. -/
+/-- The subring of complex numbers whose image under every ring homomorphism `ℂ → ℂ_p` is
+integral (has norm at most `1`), for every prime `p` coprime to `n`. -/
 def integralAway (n : ℕ) : Subring ℂ where
-  carrier := {z : ℂ | ∀ (l : ℕ) [Fact l.Prime], l.Coprime n → ∀ ι : ℂ →+* ℂ_[l], ‖ι z‖ ≤ 1}
-  mul_mem' hx hy l _ hl ι := by
-    simpa using (mul_le_of_le_one_left (norm_nonneg _) (hx l hl ι)).trans (hy l hl ι)
+  carrier := {z : ℂ | ∀ (p : ℕ) [Fact p.Prime], p.Coprime n → ∀ ι : ℂ →+* ℂ_[p], ‖ι z‖ ≤ 1}
+  mul_mem' hx hy p _ hp ι := by
+    simpa using (mul_le_of_le_one_left (norm_nonneg _) (hx p hp ι)).trans (hy p hp ι)
   one_mem' := by simp
-  add_mem' hx hy l _ hl ι := by
-    grw [map_add, IsUltrametricDist.norm_add_le_max, hx l hl ι, hy l hl ι, max_self]
+  add_mem' hx hy p _ hp ι := by
+    grw [map_add, IsUltrametricDist.norm_add_le_max, hx p hp ι, hy p hp ι, max_self]
   zero_mem' := by simp
   neg_mem' := by simp
 
@@ -78,39 +80,39 @@ end LatticeAndTorsionDefs
 
 namespace New
 
-variable {E : Type} [Field E] [CMType E] {q l c d k : ℕ} {n : Type} [Fintype n] [DecidableEq n]
-  [Fact l.Prime]
+variable {E : Type} [Field E] [CMType E] {q p c d k : ℕ} {n : Type} [Fintype n] [DecidableEq n]
+  [Fact p.Prime]
 
 /-- For natural numbers `c`, `d`, `q` and `k`: if `c` divides `d * q ^ k`, then the complex number
 `d / c` lies in `integralAway q`. -/
 lemma Seesaw.div_mem_integralAway (h_dvd : c ∣ d * q ^ k) : (d / c : ℂ) ∈ integralAway q := by
-  -- If `d * q ^ k = c * m` then `‖d‖ = ‖c‖ * ‖m‖` in `ℂ_[l]`, since `q` is a unit at `l`.
+  -- If `d * q ^ k = c * m` then `‖d‖ = ‖c‖ * ‖m‖` in `ℂ_[p]`, since `q` is a unit at `p`.
   -- So `‖d / c‖` is `‖m‖ ≤ 1`, or `0` if `c = 0`.
   obtain ⟨m, hm⟩ := h_dvd
-  intro l _ hl ι
-  have h_norm : ‖(d : ℂ_[l])‖ = ‖(c : ℂ_[l])‖ * ‖(m : ℂ_[l])‖ := by
-    simpa [hl.norm_natCast_eq_one] using congrArg (fun a : ℕ ↦ ‖(a : ℂ_[l])‖) hm
+  intro p _ hp ι
+  have h_norm : ‖(d : ℂ_[p])‖ = ‖(c : ℂ_[p])‖ * ‖(m : ℂ_[p])‖ := by
+    simpa [hp.norm_natCast_eq_one] using congrArg (fun a : ℕ ↦ ‖(a : ℂ_[p])‖) hm
   by_cases hc : c = 0 <;> simp [h_norm, hc, IsUltrametricDist.norm_natCast_le_one]
 
-omit [Fact l.Prime] in
-/-- If `l` is coprime to `q`, a finite adelic unitary point that is integral at all places not
-dividing `q` is integral at the places above `l`. -/
-lemma Seesaw.localLevel_le_integralAbove_of_coprime (hl : l.Coprime q) :
-    localLevel n {w : FinPlace E | ↑q ∉ w.asIdeal} ≤ integralAbove n l :=
-  -- A place above `l` is not above `q`.
-  fun _ hg w hw ↦ hg w (w.isPrime.notMem_of_isCoprime_of_mem hl.cast hw)
+omit [Fact p.Prime] in
+/-- If `p` is coprime to `q`, a finite adelic unitary point that is integral at all places not
+dividing `q` is integral at the places above `p`. -/
+lemma Seesaw.localLevel_le_integralAbove_of_coprime (hp : p.Coprime q) :
+    localLevel n {w : FinPlace E | ↑q ∉ w.asIdeal} ≤ integralAbove n p :=
+  -- A place above `p` is not above `q`.
+  fun _ hg w hw ↦ hg w (w.isPrime.notMem_of_isCoprime_of_mem hp.cast hw)
 
 /-- Let the automorphic character `a` of the norm-one adeles have weight `e` (its exponents at the
 infinite places) and tame part `ψ` (its characters of the residue fields), and let the finite adelic
-unitary point `g` be integral above `l`. Then the value of `a` at `New.detFin s g`, the determinant
+unitary point `g` be integral above `p`. Then the value of `a` at `New.detFin s g`, the determinant
 of `(1, g)` in the unitary group of signature `s`, has norm `1` under every ring homomorphism
-`ι : ℂ → ℂ_l`. -/
-lemma AutChar.HasWeight.norm_apply_detFin_eq_one {ι : ℂ →+* ℂ_[l]} {g : Gf E n} {a : AutChar E}
+`ι : ℂ → ℂ_p`. -/
+lemma AutChar.HasWeight.norm_apply_detFin_eq_one {ι : ℂ →+* ℂ_[p]} {g : Gf E n} {a : AutChar E}
     {e : NumberField.InfinitePlace E → ℤ} {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}
-    {s : n → ℤˣ} [ha : a.HasWeight e ψ] (hg : g ∈ integralAbove n l) :
+    {s : n → ℤˣ} [ha : a.HasWeight e ψ] (hg : g ∈ integralAbove n p) :
     ‖ι (a.val (detFin s g))‖ = 1 := by
   -- By `norm_padic_eq_prod` the norm is a product of powers of the norms of `det g` at primes above
-  -- `l`, where `det g` is a unit.
+  -- `p`, where `det g` is a unit.
   have h_unit (τ : NumberField.InfinitePlace E) :
       ‖adeleExtension (ι.comp (Φ τ)) (detFin s g).val.2‖ = 1 := by
     let w : FinPlace E := placeOfEmb (ι.comp (Φ τ))
@@ -268,7 +270,7 @@ lemma smul_of_eq_zero_or_isOfFinOrder (hz : IsAdmissibleCombination v A n d p B 
   obtain rfl | hζ := hζ
   · exact hz.smul (zero_mem _) (by simp)
   · -- Every ring homomorphism sends a root of unity to a root of unity, which has norm `1`.
-    exact hz.smul (fun l _ _ ι ↦ (ι.toMonoidHom.isOfFinOrder hζ).norm_eq_one.le)
+    exact hz.smul (fun _ _ _ ι ↦ (ι.toMonoidHom.isOfFinOrder hζ).norm_eq_one.le)
       fun _ σ ↦ (σ.toMonoidHom.isOfFinOrder hζ).norm_eq_one.le
 
 /-- If each `v x`, `x ∈ A`, is a root of unity times some `v' y`, `y ∈ A'`, then an admissible
@@ -298,16 +300,17 @@ lemma map_bilinear {v' : α' → Z'} {d' : ℕ} {B' : ℝ} {z' : Z'}
   refine h_left.bind d' B' (fun x hx ↦ ?_) dvd_rfl fun _ ↦ le_rfl
   exact (hz'.map (b (v x))).bind_one fun y hy ↦ single (x, y) ⟨hx, hy⟩
 
+variable {bounded : Prop} in
 /-- Let `z` be an admissible combination of the `v x`, `x ∈ A`, with denominator `d` away from `n`,
-and let `l` be a prime coprime to `n`. Then `d z` lies in every module `M` that contains these `v x`
+and let `p` be a prime coprime to `n`. Then `d z` lies in every module `M` that contains these `v x`
 over `New.embValRing`, the ring of complex numbers whose image under the chosen homomorphism
-`ιₚ : ℂ → ℂ_l` is integral. -/
-lemma smul_mem (hz : IsAdmissibleCombination v A n d p B z) {l : ℕ} [Fact l.Prime] [PadicPlace l]
-    (hl : l.Coprime n) {M : Submodule embValRing Z} (hv : ∀ x ∈ A, v x ∈ M) : (d : ℂ) • z ∈ M := by
+`ιₚ : ℂ → ℂ_p` is integral. -/
+lemma smul_mem (hz : IsAdmissibleCombination v A n d bounded B z) {p : ℕ} [Fact p.Prime] [PadicPlace p]
+    (hp : p.Coprime n) {M : Submodule embValRing Z} (hv : ∀ x ∈ A, v x ∈ M) : (d : ℂ) • z ∈ M := by
   obtain ⟨r, hr, rfl⟩ := hz
   simp only [smul_sum, smul_smul]
   exact sum_mem fun x hx ↦
-    M.smul_mem ⟨d * r x, hr.integral x l hl ιₚ⟩ (hv x (hr.support_subset x hx))
+    M.smul_mem ⟨d * r x, hr.integral x p hp ιₚ⟩ (hv x (hr.support_subset x hx))
 
 /-- Let `d ≠ 0` and let `z` be an admissible combination of the `C • v x`, `x ∈ A`, with denominator
 `d` and size `B`. Then `a • z`, multiplied by `normUnit (a * C / d)` (which is `d / (a C)`, or `1`
@@ -553,6 +556,192 @@ lemma isAdmissibleCombination_schrodingerOp {g : 𝓞 E} {q : ℕ} [WeilData E] 
       (absNorm (span {g}) ^ card n) p B (V.schrodingerOp 𝔪.places (𝔪.liftFn Ψ) u) :=
   isAdmissibleCombination_schrodingerOp_of_reduction V 𝔪 hg hΨ_int hΨ_size huv
     (by simpa using Quotient.eq_zero_iff_mem.2 hg)
+
+end New.Seesaw
+
+end
+
+@[expose] public section
+
+noncomputable section
+
+namespace New.Parameters
+
+open Finset Complex Matrix Space Submodule NumberField
+
+open Valued in
+/-- Let `E` be a CM field with Weil data, of which only the splitting character `υ` (a Hecke
+character of `E`) is used. For `g` in the finite adelic unitary group `New.Gf E n` of matrices
+indexed by `n`, the multiplier `New.finMultiplier g` is `υ(det u) |det u|^(-1/2)`, where `u` is a
+chosen invertible finite adelic matrix with `u Ôⁿ = Ôⁿ ∩ g⁻¹ Ôⁿ`. If `g` and `g⁻¹` are integral at
+the places above the prime `p`, its image under every ring homomorphism `ι : ℂ → ℂ_p` has norm
+`1`. -/
+lemma norm_finMultiplier_eq_one {E : Type} [Field E] [CMType E] {p : ℕ} [Fact p.Prime]
+    {n : Type} [Fintype n] [DecidableEq n] {ι : ℂ →+* ℂ_[p]} {g : Gf E n} [WeilData E]
+    (hg : g ∈ integralAbove n p) : ‖ι (finMultiplier g)‖ = 1 := by
+  -- The factor is the value of the algebraic character `υ |·|^(-1/2)` at `det u`, with `u` the
+  -- saturating matrix chosen by `saturatingElem`, so it is enough that `det u` is a unit above `p`.
+  -- At such a place `g` is integral, so `1` is saturating as well, and `det u` has the valuation
+  -- of `det 1` (`IsSaturating.v_det_saturatingElem`).
+  rw [finMultiplier, glMultiplier, ← WeilData.chiFinAlgebraic_apply]
+  refine WeilData.chiFinAlgebraic.norm_padic_eq_one _ ι fun w hw ↦ ?_
+  have h_one : IsSaturating (LocInt w).matrix (g.atPlace w) 1 :=
+    .of_mem (mem_subring_matrix_iff.2 (mem_intGL.1 (hg w hw)).1)
+  simpa using IsSaturating.v_det_saturatingElem (b := g.val) h_one
+
+end New.Parameters
+
+namespace New.Seesaw
+
+open Matrix Space Weil Valued
+section Denominators
+
+open NumberField
+
+variable {E : Type} [Field E] [NumberField E] [IsCMField E] {q : ℕ}
+
+/-- The denominators allowed on `X⁻ ⊕ X''`: the integral adele `β` on the first block of indices
+and its conjugate on the second. -/
+def selfOrConj {ι κ : Type*} (β : Ô E) (j : ι ⊕ κ) : 𝔸f E :=
+  if j.isLeft then (β : 𝔸f E) else star (β : 𝔸f E)
+
+omit [IsCMField E] in
+/-- A vector `x` lies in `weightedTranslations q d` if and only if, for each index `i` and each
+finite place `w` not dividing `q`, the absolute values `v` at `w` of `d i` and `x i` have product at
+most one. -/
+lemma mem_weightedTranslations {ι : Type*} {d x : ι → 𝔸f E} :
+    x ∈ weightedTranslations q d ↔
+      ∀ (i : ι) (w : FinPlace E), ↑q ∉ w.asIdeal → v (d i w) * v (x i w) ≤ 1 := by
+  simp [weightedTranslations]
+
+/-- If `x` lies in `weightedTranslations q d`, then `i ↦ c * star (x (f i))` lies in
+`weightedTranslations q` for `i ↦ star (d (f i))`. Here `c` is integral (`hc`) and `f` is any change
+of indices. -/
+lemma star_mem_weightedTranslations {ι X : Type*} {c : 𝔸f E} (hc : c ∈ Ô E) {d x : ι → 𝔸f E}
+    (hx : x ∈ weightedTranslations q d) (f : X → ι) :
+    (fun i : X ↦ c * star (x (f i))) ∈ weightedTranslations q fun i : X ↦ star (d (f i)) := by
+  refine mem_weightedTranslations.2 fun i w hw ↦ ?_
+  calc v (star (d (f i)) w) * v ((c * star (x (f i))) w)
+      = v (c w) * v ((d (f i) * x (f i)) (star w)) := by simp [mul_left_comm]
+    _ ≤ 1 := mul_le_one' (mem_Ô.1 hc w) (hx (f i) (star w) (by simpa using hw))
+
+end Denominators
+
+
+variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] {q : ℕ} {g : Gf E n}
+  {d : 𝔸f E} {x : n → 𝔸f E}
+
+/-- An element `g` of the finite adelic unitary group that is integral away from `q` preserves the
+group of vectors `x` with `d x` integral away from `q`. -/
+lemma mulVec_mem_translations (hg : g ∈ localLevel n {w : FinPlace E | ↑q ∉ w.asIdeal})
+    (hx : x ∈ translations n q d) : (g : Matrix n n (𝔸f E)) *ᵥ x ∈ translations n q d := by
+  let M : Matrix n n (𝔸f E) := g
+  have h_cols : M *ᵥ x = ∑ j : n, fun i : n ↦ M i j * x j :=
+    funext fun i ↦ by rw [Finset.sum_apply, mulVec, dotProduct]
+  rw [h_cols]
+  refine sum_mem fun j _ i w hw ↦ ?_
+  calc v ((d * (M i j * x j)) w)
+    _ = v (M i j w) * v ((d * x j) w) := by rw [mul_left_comm, finAdele_mul_apply, map_mul]
+    _ ≤ 1 := mul_le_one' ((hg w hw).isIntMatrix i j) (hx j w hw)
+
+omit [Fintype n] [DecidableEq n] in
+/-- If `d` is an integral adele and `x` lies in the standard lattice of integral vectors, then
+`d x` is integral away from `q`. -/
+lemma mem_translations_of_mem_stdLattice (hd : d ∈ Ô E) (hx : x ∈ stdLattice E n) :
+    x ∈ translations n q d :=
+  fun i w _ ↦ mem_Ô.1 (mul_mem hd (hx i)) w
+
+variable [WeilData E]
+
+/-- Let `g` in the finite adelic unitary group `Gf E n` be integral away from `q`, let `d` be an
+integral adele, and let `d x` be integral away from `q`. Then `V.ω (1, g)`, with archimedean
+component `1`, takes the translate of the vacuum by `x` to a finite combination of translates by
+vectors `y` with `d y` integral away from `q`. The coefficients are integral away from `q`. If `bounded`
+holds, which forces `q = 1`, the absolute sum of their images under any automorphism of `ℂ` is at
+most `1`. -/
+lemma isAdmissibleCombination_weil_of_mem_localLevel {s : n → ℤˣ} (V : Space E n s) {bounded : Prop}
+    (hg : g ∈ localLevel n {w : FinPlace E | ↑q ∉ w.asIdeal}) (hd : d ∈ Ô E)
+    (hx : x ∈ translations n q d) (hbounded : bounded → q = 1) :
+    IsAdmissibleCombination (fun y : n → 𝔸f E ↦ V.finHeisenbergOp y V.vacElem) (translations n q d)
+      q 1 bounded 1 (V.ω (1, g) (V.finHeisenbergOp x V.vacElem)) := by
+  have h_mem (z : n → 𝔸f E) (hz : z ∈ stdLattice E n) :
+      (g : Matrix n n (𝔸f E)) *ᵥ (x + z) ∈ translations n q d :=
+    mulVec_mem_translations hg (add_mem hx (mem_translations_of_mem_stdLattice hd hz))
+  -- The coefficients are roots of unity times `(finMultiplier g⁻¹)⁻¹`, a unit away from `q`.
+  have h_coeff : finMultiplier g / (‖finMultiplier g‖ : ℂ) ^ 2 = (finMultiplier g⁻¹)⁻¹ := by
+    rw [finMultiplier_inv, ← Complex.mul_conj', div_mul_cancel_left₀ (finMultiplier_ne_zero g)]
+  have h_int :
+      ((1 : ℕ) : ℂ) * (finMultiplier g / (‖finMultiplier g‖ : ℂ) ^ 2) ∈ integralAway q := by
+    intro p _ hp ι
+    rw [Nat.cast_one, one_mul, h_coeff, map_inv₀, norm_inv, Parameters.norm_finMultiplier_eq_one
+      (localLevel_le_integralAbove_of_coprime hp (inv_mem hg)), inv_one]
+  -- If `q = 1` then `g` is integral at all places, so its multiplier is `1`.
+  have h_size (h_p : bounded) (σ : ℂ ≃+* ℂ) : ‖σ (finMultiplier g)‖ ≤ 1 := by
+    have hg_int : g ∈ stdLevel E n :=
+      mem_stdLevel_iff.2 fun w ↦ hg w (by simp [hbounded h_p, Ideal.one_notMem])
+    simp [finMultiplier_eq_one_of_mem hg_int]
+  simpa only [one_smul] using
+    isAdmissibleCombination_weil_vacElem V (mul_one (finMultiplier g)) h_mem h_int h_size
+
+/-- The product `arrowProduct` of the translates by `t₁` and `t₂` of the vacua of
+`Hom(V, V')` and `Hom(V', V'')` is a root of unity times a translate of the vacuum of
+`Hom(V', V⁻ ⊕ V'')`, where `V⁻ ⊕ V''` is `flipSum V V''`. If `star β` times each of the two
+translations is integral away from `q`, then the joined translation `z` becomes integral away from
+`q` after multiplication by `β` on the block of `V⁻` and by `star β` on the block of `V''`
+(`selfOrConj β`). -/
+noncomputable def arrowTranslation {ι ι' ι'' : Type} (t₁ : ι' × ι → 𝔸f E) (t₂ : ι'' × ι' → 𝔸f E) :
+    (ι ⊕ ι'') × ι' → 𝔸f E
+  | (.inl a, l) => -(normNegOne (E := E) : 𝔸f E) * star (t₁ (l, a))
+  | (.inr b, l) => t₂ (b, l)
+
+/-- The inverse square of the semicharacter of the first translation block of `z`. -/
+noncomputable def arrowTranslationPhase {ι ι' ι'' : Type} [Fintype ι] [Fintype ι']
+    (z : (ι ⊕ ι'') × ι' → 𝔸f E) : ℂ :=
+  (stdLattice.semichar (fun i : ι' × ι ↦ z (.inl i.2, i.1)) ^ 2)⁻¹
+
+/-- The product of the translated vacua is `ζ` times the vacuum translated by
+`z = arrowTranslation t₁ t₂`, where `ζ = arrowTranslationPhase z` is a root of unity. -/
+lemma arrowTranslation_spec {ι ι' ι'' : Type} [Fintype ι] [DecidableEq ι]
+    [Fintype ι'] [DecidableEq ι'] [Fintype ι''] [DecidableEq ι'']
+    {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {ε'' : ι'' → ℤˣ}
+    (V : Space E ι ε) (V' : Space E ι' ε') (V'' : Space E ι'' ε'') {β : Ô E} {t₁ : ι' × ι → 𝔸f E}
+    {t₂ : ι'' × ι' → 𝔸f E} (ht₁ : t₁ ∈ translations (ι' × ι) q (star (β : 𝔸f E)))
+    (ht₂ : t₂ ∈ translations (ι'' × ι') q (star (β : 𝔸f E))) :
+    let z := arrowTranslation t₁ t₂
+    let ζ := arrowTranslationPhase z
+    IsOfFinOrder ζ ∧ z ∈ weightedTranslations q (fun i : (ι ⊕ ι'') × ι' ↦ selfOrConj β i.1) ∧
+        arrowProduct ((V.hom V').finHeisenbergOp t₁ (V.hom V').vacElem)
+            ((V'.hom V'').finHeisenbergOp t₂ (V'.hom V'').vacElem) =
+          ζ • (V'.hom (flipSum V V'')).finHeisenbergOp z (V'.hom (flipSum V V'')).vacElem := by
+  -- The first block of `z` is `-c` times the adjoint of `t₁`, where `c` has norm `-1`; the second
+  -- block is `t₂`.
+  let c : 𝔸f E := normNegOne (E := E)
+  let z := arrowTranslation t₁ t₂
+  have hz_mem : z ∈ weightedTranslations q fun i : (ι ⊕ ι'') × ι' ↦ selfOrConj β i.1 := by
+    rintro ⟨a | b, l⟩
+    · have hc_mem : -c ∈ Ô E := neg_mem (SetLike.coe_mem (normNegOne (E := E) : Ô E))
+      simpa [selfOrConj, z, arrowTranslation, c] using star_mem_weightedTranslations hc_mem ht₁ id (l, a)
+    · simpa [selfOrConj, z, arrowTranslation] using ht₂ (b, l)
+  have hz_source : (fun i : ι' × ι ↦ c * star (z (.inl i.2, i.1))) = t₁ := by
+    funext i
+    calc c * star (-c * star (t₁ i)) = -(star c * c) * t₁ i := by
+          rw [star_mul', star_neg, star_star]
+          ring
+      _ = t₁ i := by rw [star_normNegOne_mul_self, neg_neg, one_mul]
+  let ζ := (arrowTranslationPhase z)⁻¹
+  have hζ : IsOfFinOrder ζ := by
+    simpa [ζ, arrowTranslationPhase] using (stdLattice.isOfFinOrder_semichar
+      (fun i : ι' × ι ↦ z (.inl i.2, i.1))).pow (n := 2)
+  have h_split : (V'.hom (flipSum V V'')).finHeisenbergOp z (V'.hom (flipSum V V'')).vacElem =
+      ζ • arrowProduct ((V.hom V').finHeisenbergOp t₁ (V.hom V').vacElem)
+        ((V'.hom V'').finHeisenbergOp t₂ (V'.hom V'').vacElem) := by
+    rw [← arrowProduct_vacElem, finHeisenbergOp_arrowProduct, hz_source]
+    simp only [ζ, arrowTranslationPhase, inv_inv, z, arrowTranslation]
+  have h_phase : arrowTranslationPhase z = ζ⁻¹ := by simp [ζ]
+  refine ⟨?_, hz_mem, ?_⟩
+  · rw [h_phase]
+    exact invMonoidHom.isOfFinOrder hζ
+  · rw [h_phase, h_split, inv_smul_smul₀ hζ.isUnit.ne_zero]
 
 end New.Seesaw
 

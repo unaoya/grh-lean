@@ -7,22 +7,10 @@ public import New.ThetaLift.TargetLattice
 public import New.LowerBound.Twist.TargetLatticeVolume
 public import New.LowerBound.Chain.ChainDeterminant
 public import New.ThetaLift.Chain.RowChainLift
-public import New.ThetaLift.GoodLifts.ChainGoodLifts
-public import New.LowerBound.Chain.ChainNorms
-public import New.AutomorphicForm.GoodFormMultiplicities
-public import New.LowerBound.Multiplicities.RallisHeckeOperator
-public import Lib.Adelic.TraceFormula.CuspidalComparison
-public import Lib.Adelic.TraceFormula.CuspidalType
-public import New.ThetaLift.GoodLifts.LiftHeckePolynomials
 public import New.Lattice.TwistedLattice
 public import New.ThetaLift.GoodProjectionLifts
 public import New.AutomorphicForm.GoodProjection
 public import New.ThetaLift.RowChain
-public import New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm
-public import New.NumberTheory.Fields.FieldSizes.JetSizeBound
-public import New.NumberTheory.Size.PrimeSumBounds
-public import New.AutomorphicForm.ClassCounts.ClassNumberBounds
-public import New.AutomorphicForm.ClassCounts.ClassCount
 public import New.NumberTheory.Size.PrimeSumRemainder
 
 /-!
@@ -43,8 +31,8 @@ Notions from other files:
   the `m`-fold twists `ξ`; the modulus `Q(ξ)` has norm `ξ.normQ`.
 * `D.chainDeterminant ξ` is `Z(ξ) = det (Θ_ξ* Θ_ξ)`, and `D.liftDeterminant ξ j` is `Z_j(ξ ^ j)`,
   the same determinant for the `j`-th single lift.
-* `HeightLe c y`: the family `y` of complex numbers, one for each pair `ι` of a prime `l` and an
-  isomorphism `ℂ ≃ ℚ̄_l` (`PrimePadicIso`), has height at most `c`.
+* `HeightLe c y`: the family `y` of complex numbers, one for each pair `ι` of a prime `p` and an
+  isomorphism `ℂ ≃ ℚ̄_p` (`PrimePadicIso`), has height at most `c`.
 * `D.HasSmallRatios θ`: the `m`-fold twists `ξ_ι = θ ι` have `Nm Q(ξ_ι)` prime to the prime of `ι`
   and inverse ratios of Hecke values of height at most `x₁`.
 -/
@@ -64,8 +52,8 @@ variable (D) in
 lifts `γ ϑ • D.Θ ϑ y` are integral at primes not dividing `ϑ.normQ` and every conjugate of its lift
 `D.Θ 1 y` has squared norm at most `exp (2 x₁² b²)`. -/
 structure IsAuxiliaryForm (γ : D.MFoldTwist → ℂ) (y : D.TargetForm) : Prop where
-  /-- The form `γ ϑ • Θ_ϑ y` is integral at `ι : ℂ ≃ ℚ̄_l` whenever the norm `ϑ.normQ` of the
-  modulus of `ϑ` is prime to `l = ι.1`. -/
+  /-- The form `γ ϑ • Θ_ϑ y` is integral at `ι : ℂ ≃ ℚ̄_p` whenever the norm `ϑ.normQ` of the
+  modulus of `ϑ` is prime to `p = ι.1`. -/
   smul_lift_mem_integralForm (ι : PrimePadicIso) (ϑ : D.MFoldTwist)
     (hϑ : Nat.Coprime ι.1 ϑ.normQ) : γ ϑ • D.Θ ϑ y ∈ IntegralForm ι.place
   /-- The conjugate of `Θ₁ y` by each automorphism `σ` of `ℂ` has squared norm at most
@@ -123,8 +111,8 @@ theorem exists_span_isAuxiliaryForm_eq_top :
   · exact goodProjTranslate_mem_integralForm ι.place (h_int ϑ ι.1 ι.place hϑ) 1
   · exact (normSqAt_goodProjTranslate_le (h_short σ)).trans (exp_le_exp.2 h_exponent_le)
 
-/-- Let `ξ_ι = θ ι` be a family of `m`-fold twists, one for each `ι : ℂ ≃ ℚ̄_l`. Assume the family
-has small ratios: `Nm Q(ξ_ι) = (θ ι).normQ` is prime to `l`, and the inverse ratios of Hecke
+/-- Let `ξ_ι = θ ι` be a family of `m`-fold twists, one for each `ι : ℂ ≃ ℚ̄_p`. Assume the family
+has small ratios: `Nm Q(ξ_ι) = (θ ι).normQ` is prime to `p`, and the inverse ratios of Hecke
 L-values have height at most `x₁`. Let `e` be an integer. Then the inverse of the product of
 `Nm Q(ξ_ι) ^ (e / 2)` and the `m²` numbers `D.turnRatio i j ξ_ι` (for `i, j < m`) has height at most
 `m² t x₁`. -/
@@ -157,7 +145,7 @@ lemma mul_completion_cost_le {n n' : ℕ} (hn : (1 - 4 / D.b ^ 2) * D.targetDim 
 
 variable (D) in
 /-- **Single lifts at good twists.** There is a family of `m`-fold twists `ξ_ι = θ ι`, one for each
-prime `l` and `ι : ℂ ≃ ℚ̄_l`, with small ratios such that for `1 ≤ j ≤ m` the family
+prime `p` and `ι : ℂ ≃ ℚ̄_p`, with small ratios such that for `1 ≤ j ≤ m` the family
 `Z_j(1) / Z_j(ξ_ι ^ j)` has height at most `d (f a log⁴ b / m - k D.directionAmount)`. -/
 theorem exists_hasSmallRatios_heightLe_liftDeterminant_div :
     ∃ θ : PrimePadicIso → D.MFoldTwist, D.HasSmallRatios θ ∧ ∀ j ∈ Icc 1 D.m,
@@ -195,7 +183,7 @@ lemma exists_chainDeterminant_one_div_eq :
   simp only [inv_div]
 
 /-- **The inverse ratio.** Let the family of `m`-fold twists `ξ_ι = θ ι`, one for each
-`ι : ℂ ≃ ℚ̄_l`, have small ratios, and suppose that for `1 ≤ j ≤ m` the family
+`ι : ℂ ≃ ℚ̄_p`, have small ratios, and suppose that for `1 ≤ j ≤ m` the family
 `D.liftDeterminant 1 j / D.liftDeterminant ξ_ι j` of quotients of Gram determinants of the `j`-th
 single lift has height at most `d (f a log⁴ b / m - k D.directionAmount)`. Then the family
 `Z(1) / Z(ξ_ι)` has height at most `d (b + f a log⁴ b - D.mainAmount)`, where
@@ -229,9 +217,9 @@ lemma heightLe_chainDeterminant_one_div {θ : PrimePadicIso → D.MFoldTwist} (h
 /-! ### The lower bound -/
 
 /-- **Theorem C: integral forms are long.** Let `y_1, …, y_n` be independent target forms with
-`n ≥ (1 - 4 / b²) d`. Suppose that `y` has index at most `δ`: there are `δ_l ≥ 0` with
-`∑ δ_l log l ≤ δ` such that for each `ι` an `ι`-integral matrix, with determinant of valuation at
-most `δ_l`, takes `y` to forms integral at `ι`. Suppose that `y` has covolume at most `c`: the Gram
+`n ≥ (1 - 4 / b²) d`. Suppose that `y` has index at most `δ`: there are `δ_p ≥ 0` with
+`∑ δ_p log p ≤ δ` such that for each `ι` an `ι`-integral matrix, with determinant of valuation at
+most `δ_p`, takes `y` to forms integral at `ι`. Suppose that `y` has covolume at most `c`: the Gram
 determinant of every conjugate of the untwisted lift `D.Θ 1 y` is at most `exp c` in absolute value.
 Then `c + 2 δ ≥ d (D.mainAmount - 3 f a log⁴ b)`. -/
 theorem integral_forms_long {n : ℕ} {y : Fin n → D.TargetForm} {δ c : ℝ}

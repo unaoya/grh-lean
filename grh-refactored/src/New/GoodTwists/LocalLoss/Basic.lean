@@ -146,19 +146,19 @@ lemma lt_natAbs_of_abs_add_liftWeight_le {D : Data P} {j B : ℕ} {σ : D.E →+
   obtain hσ | hσ := Int.units_eq_one_or (cmSign σ) <;>
     simp only [hσ, Units.val_neg, Units.val_one] at h_near <;> omega
 
-/-- The crystalline loss of three natural numbers h, b, l: the l-adic valuation of the product of
+/-- The crystalline loss of three natural numbers h, b, p: the p-adic valuation of the product of
 (2b)! and P^(h³), where P is the product of the natural numbers k with
 max(b − 30h³, 0) < k ≤ b + 30h³. -/
 @[irreducible]
-def crystallineLoss (h b l : ℕ) : ℕ :=
-  padicValNat l
+def crystallineLoss (h b p : ℕ) : ℕ :=
+  padicValNat p
     ((2 * b).factorial * (∏ k ∈ Finset.Ioc (b - 30 * h ^ 3) (b + 30 * h ^ 3), k) ^ h ^ 3)
 
-/-- The unit at `l` of the bound on the loss of a lift, for the data `D`:
-`10⁶ (m/k) (natB v_l(M) + crystallineLoss halfGap natB l)`, where `v_l` is the `l`-adic valuation
+/-- The unit at `p` of the bound on the loss of a lift, for the data `D`:
+`10⁶ (m/k) (natB v_p(M) + crystallineLoss halfGap natB p)`, where `v_p` is the `p`-adic valuation
 and `M = D.M` is the product of the two level primes. -/
-def defectBound (l : ℕ) : NNReal :=
-  10 ^ 6 * (D.m / D.k * (D.natB * padicValNat l D.M + crystallineLoss D.halfGap D.natB l))
+def defectBound (p : ℕ) : NNReal :=
+  10 ^ 6 * (D.m / D.k * (D.natB * padicValNat p D.M + crystallineLoss D.halfGap D.natB p))
 
 end MainSummandWeights
 

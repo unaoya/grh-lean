@@ -557,6 +557,12 @@ lemma norm_gal_vacuumRoot (P : Parameters) (s : ℕ) (σ : Gal(ℂ/K P)) :
           h_sqrt_pos.ne']
     _ = (rootDiscr (P.E s) / √P.d) ^ f := by rw [prod_deltaE_eq_rootDiscr_pow, div_pow]
 
+/-- The values of the character `selfDualAddChar` of the finite adeles have finite order, so their
+images under a multiplicative map `ι` to a normed field have norm one. -/
+@[simp] lemma norm_map_selfDualAddChar {P : Parameters} {s : ℕ} {F R : Type*} [NormedField R] [FunLike F ℂ R]
+    [MonoidHomClass F ℂ R] (ι : F) (z : 𝔸f (P.E s)) : ‖ι (stdLattice.selfDualAddChar (P.E s) z)‖ = 1 :=
+  ((ι : ℂ →* R).isOfFinOrder (isOfFinOrder_ψf _)).norm_eq_one
+
 end New.Parameters
 
 end

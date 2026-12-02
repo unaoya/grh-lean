@@ -411,8 +411,8 @@ theorem exists_chainDeterminant_pos_and_div_chainDeterminant_one_eq :
   obtain ⟨e, h_factor⟩ := D.exists_div_chainDeterminant_one_eq
   exact ⟨e, fun ϑ ↦ ⟨D.chainDeterminant_pos ϑ, D.liftDeterminant_pos ϑ, h_factor ϑ⟩⟩
 
-/-- Let `θ` be a family of twists indexed by the isomorphisms `ι : ℂ ≃ ℚ̄_l` for primes `l`, with
-small ratios: `normQ (θ ι)`, the product of the norms of the places of the twist, is prime to `l`,
+/-- Let `θ` be a family of twists indexed by the isomorphisms `ι : ℂ ≃ ℚ̄_p` for primes `p`, with
+small ratios: `normQ (θ ι)`, the product of the norms of the places of the twist, is prime to `p`,
 and for every ramified pair the inverse ratios of L-values at the powers `(θ ι) ^ (±j)`,
 `1 ≤ j ≤ m`, have height at most `D.x₁`, the second cut-off of the data. Then the inverses of `normQ
 ^ (e / 2) * ∏_{1 ≤ i < j ≤ m} quotientRatio i j` at the `θ ι` form a family of height at most

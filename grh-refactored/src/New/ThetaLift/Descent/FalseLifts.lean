@@ -121,14 +121,14 @@ def IsOrthogonalToFalseLifts (e₀ : MonoidAlgebra ℂ (O.ChosenGL r)) (Z : Subm
     y ∈ (O.falseLiftsAt hw hS e₀ Z)ᗮ
 
 open scoped Classical in
-/-- The form Ξ is integral above l (at every embedding ℂ → ℂ_l, all values of Ξ have gauge at
+/-- The form Ξ is integral above p (at every embedding ℂ → ℂ_p, all values of Ξ have gauge at
 most 1: `IntegralForm`) and orthogonal to the false lifts
 (`New.DescentPair.IsOrthogonalToFalseLifts`) for e₀ and Z. Here e₀ is `tupleIdem` at X − 1, that is,
 the tensor product over w ∈ M of the idempotents `labelIdem` of GL_r(k_w) attached to the polynomial
 X − 1; for W of rank one it is the mean over ∏_{w ∈ M} GL_1(k_w). The space Z is the kernel of the
 descent `O.normalizedDescent`, the adjoint of the lift from W. -/
-def IsTestForm (l : ℕ) [Fact l.Prime] (Ξ : O.FormV) : Prop :=
-  (∀ j : PadicPlace l, Ξ ∈ IntegralForm j) ∧
+def IsTestForm (p : ℕ) [Fact p.Prime] (Ξ : O.FormV) : Prop :=
+  (∀ j : PadicPlace p, Ξ ∈ IntegralForm j) ∧
   O.IsOrthogonalToFalseLifts (tupleIdem r fun _ : O.ChosenIndex ↦ Polynomial.X - 1)
     O.normalizedDescent.ker Ξ
 

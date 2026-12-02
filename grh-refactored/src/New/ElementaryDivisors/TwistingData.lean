@@ -1,5 +1,7 @@
 module
 
+public import New.NumberTheory.Fields.FrobeniusCycles
+public import New.Lattice.ParahoricCosets
 public import Lib.GLn.SchurModule.Basic
 public import Lib.General.Groups.BesselGroups
 
@@ -62,44 +64,12 @@ open Fintype Finset MvPolynomial Matrix IsLocalRing Ideal
 with `k` variables in each letter. -/
 abbrev Exponents (N k n : ℕ) : Type := ZMod N → Monomials (Fin k) n
 
-/-- For natural `r`, the labelling of the indices `b : Fin k` that is `0` if `b < r` and `1`
-otherwise. -/
-def twoBlock (k r : ℕ) (b : Fin k) : ℕ := if (b : ℕ) < r then 0 else 1
-
 /-- The number `c* = 3 k c`, for the rank `k` and a precision `c` of congruences modulo powers of
 the square root of `p`. It is the unit in which later files state their thresholds for defects. -/
 def defectThreshold (k c : ℕ) : ℕ := 3 * k * c
 
 lemma three_mul_le_defectThreshold {k : ℕ} (hk : 0 < k) (c : ℕ) : 3 * c ≤ defectThreshold k c :=
   Nat.mul_le_mul_right c (Nat.le_mul_of_pos_right 3 hk)
-
-/-- A Frobenius cycle: a prime `p` with `P = p ^ frobExp ≥ 5`, where the residue field of `W` has
-`P ^ N` elements. It also gives ring maps `embedding s : W → R` for `s` in `ℤ/N`, alternately even
-and odd, with `embedding (s + 1) ≡ embedding s ^ P` modulo `p`, and an element `sqrtPrime` of `R`
-with `sqrtPrime ^ 2 = p`. -/
-structure FrobeniusCycle (N : ℕ) (W R : Type) [CommRing W] [IsLocalRing W] [CommRing R] where
-  /-- The prime `p`. -/
-  p : ℕ
-  /-- The exponent `frobExp`, with `P = p ^ frobExp`. -/
-  frobExp : ℕ
-  /-- The ring maps `ι_s : W → R`, one for each letter `s ∈ ℤ/N`. -/
-  embedding : ZMod N → W →+* R
-  /-- Whether the letter `s` is even (`true`) or odd (`false`). -/
-  isEven : ZMod N → Bool
-  /-- A square root of `p` in `R`. -/
-  sqrtPrime : R
-  /-- `p` is prime. -/
-  prime : p.Prime
-  /-- `P = p ^ frobExp` is at least `5`. -/
-  five_le_P : 5 ≤ p ^ frobExp
-  /-- `sqrtPrime ^ 2 = p` in `R`. -/
-  sqrtPrime_sq : sqrtPrime ^ 2 = p
-  /-- `embedding (s + 1) ≡ embedding s ^ P` modulo `p`. -/
-  frobenius_congr (s : ZMod N) (x : W) : (p : R) ∣ embedding (s + 1) x - embedding s x ^ p ^ frobExp
-  /-- Even and odd letters alternate. -/
-  isEven_succ (s : ZMod N) : isEven (s + 1) = !isEven s
-  /-- The residue field of `W` has `(p ^ frobExp) ^ N` elements. -/
-  card_residueField : Nat.card (IsLocalRing.ResidueField W) = (p ^ frobExp) ^ N
 
 namespace FrobeniusCycle
 

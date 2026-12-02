@@ -18,6 +18,8 @@ public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.LiftRanks
 public import New.NumberTheory.Fields.SplitLevel.Residues
+public import New.AutomorphicForm.Spaces.LiftTowerGrading
+public import New.Lattice.GluedLevel
 
 /-!
 # Levels of the source spaces
@@ -64,5 +66,34 @@ lemma classAut_levelX_zero_eq_bot :
 end New.Data
 
 end ColumnDefs
+
+end
+
+@[expose] public section
+
+noncomputable section
+
+namespace New.Data
+
+open Grading Rows Gf
+
+variable {P : Parameters} {D : Data P}
+
+/-- The embedding `inclXFin` of the finite points of `U(X_k)` in those of `U(Y_k)` maps the level
+`D.levelX k` into the level `D.chosenLevel`. -/
+lemma inclXFin_mem_chosenLevel {k : ℕ} {hk : k ≤ 2 * D.ϱ + 1} {a : Gf D.E (D.X k)}
+    (ha : a ∈ D.levelX k) : (D.gradingY k hk).inclXFin a ∈ D.chosenLevel := by
+  -- The chosen places and their conjugates do not lie above `N`.
+  have not_chosen {w : FinPlace D.E} (hw : w ∈ D.piNPlaces) :
+      ¬D.IsChosen w ∧ ¬D.IsChosen (star w) :=
+    D.not_isChosen_of_N_mem (D.isSplitLevel_piNPlaces.natCast_level_mem w hw)
+  have is_chosen (i : Σ i : Fin 2, D.ChosenPlace i) : D.IsChosen (D.chosenPlace i) := by
+    obtain ⟨-, -, h_chosen, -⟩ := i
+    exact h_chosen
+  exact inclXFin_mem_levelOf _ (D.spansLattice_gradingY k hk) D.isSplitSquarefree_piNIdele ha.2
+    (fun i hi ↦ (not_chosen hi).1 (is_chosen i))
+    (fun i hi ↦ (not_chosen hi).2 (by simpa using is_chosen i)) ha.1
+
+end New.Data
 
 end

@@ -123,17 +123,17 @@ lemma _root_.New.LevelPlaces.LevelForm.normSqAt_pos {E r n : Type} [Field E] [CM
     (weylGramOver_posDef.re_dotProduct_pos (by simpa [funext_iff] using hc : σ ∘ φ c.out ≠ 0))
 
 /-- A nonzero form `φ` in the space `O.FormV` of forms on `V` of a descent pair `O` over the CM
-field `E` can be scaled to valuation `0` at a place `ι` (an embedding `ι.ιₚ` of `ℂ` into `ℂ_[l]`):
+field `E` can be scaled to valuation `0` at a place `ι` (an embedding `ι.ιₚ` of `ℂ` into `ℂ_[p]`):
 there is `c ≠ 0` such that `c • φ` is integral at `ι`, and `α • c • φ` is integral only if
 `‖ι.ιₚ α‖ ≤ 1`. -/
 lemma _root_.New.DescentPair.exists_smul_mem_integralForm_maximal {E r n : Type} [Field E]
     [CMType E] [WeilData E] [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
-    {O : DescentPair E r n} {φ : O.FormV} (hφ : φ ≠ 0) {l : ℕ} [Fact l.Prime] (ι : PadicPlace l) :
+    {O : DescentPair E r n} {φ : O.FormV} (hφ : φ ≠ 0) {p : ℕ} [Fact p.Prime] (ι : PadicPlace p) :
     ∃ c : ℂ, c ≠ 0 ∧ c • φ ∈ IntegralForm ι ∧
       ∀ α : ℂ, α • c • φ ∈ IntegralForm ι → ‖ι.ιₚ α‖ ≤ 1 := by
-  -- Divide by a coordinate of least valuation at representatives that are integral above `l`.
+  -- Divide by a coordinate of least valuation at representatives that are integral above `p`.
   let K : Subgroup (Gf E n) := levelOf O.placeAt (descentResidueLevel O.toLevelPlaces O.incl)
-  obtain ⟨s, hs_mk, hs_int⟩ := exists_reps_integralAbove (K := K) l
+  obtain ⟨s, hs_mk, hs_int⟩ := exists_reps_integralAbove (K := K) p
   obtain ⟨x₁, hx₁⟩ : ∃ x : StdClasses K × WeylIndex n O.columnCount, φ (s x.1) x.2 ≠ 0 := by
     by_contra! h
     exact hφ (levelSpace_ext_doubleCosets hs_mk fun q ↦ funext fun i ↦ h (q, i))
@@ -198,8 +198,8 @@ structure IsComparisonOperator (j : D.LiftIndex)
     IsOrthogonalToFalseLifts (D.descentPair ϑ j) D.e₀ (D.goodLift ϑ j).rangeᗮ (U ϑ z)
   /-- `U_ϑ` keeps integrality above every prime that does not divide `ϑ.normQ`, the product
   of the norms of the places in the set `Q` of `ϑ`. -/
-  mem_integralForm (ϑ : D.Twist) (l : ℕ) [Fact l.Prime] (ι : PadicPlace l)
-    (hl : l.Coprime ϑ.normQ) : ∀ φ ∈ IntegralForm ι, U ϑ φ ∈ IntegralForm ι
+  mem_integralForm (ϑ : D.Twist) (p : ℕ) [Fact p.Prime] (ι : PadicPlace p)
+    (hp : p.Coprime ϑ.normQ) : ∀ φ ∈ IntegralForm ι, U ϑ φ ∈ IntegralForm ι
   /-- `U_1` multiplies norms at every `σ` by at most `exp (3 f m b log² b)`. -/
   normSqAt_le (φ : (D.descentPair (1 : D.Twist) j).FormV) (σ : ℂ ≃+* ℂ) :
     (U 1 φ).normSqAt σ ≤ exp (3 * (D.f * D.m * D.b * D.logB ^ 2)) ^ 2 * φ.normSqAt σ
@@ -435,27 +435,27 @@ lemma comparisonOp_eq_sum {j : D.LiftIndex} {ϑ : D.Twist} {f : TightFrameIndex 
     simp only [← adjoint_inner_right, ← map_smul, ← map_sum, h_frame]
   simp [comparisonOp, mul_smul, nsmul_eq_mul, ← smul_sum, ← h_sum]
 
-/-- Let `ϑ` be a twist (a tame character of `U(1)`, ramified at a finite set `Q` of places), `l` a
+/-- Let `ϑ` be a twist (a tame character of `U(1)`, ramified at a finite set `Q` of places), `p` a
 prime that does not divide the product `ϑ.normQ` of the norms of the places in `Q`, and `ι` a ring
-homomorphism `ℂ → ℂ_[l]`. A form on `V_j`, the target of the `j`-th lift, is integral at `ι`
+homomorphism `ℂ → ℂ_[p]`. A form on `V_j`, the target of the `j`-th lift, is integral at `ι`
 (`IntegralForm ι`) if for every `g` the vector `g⁻¹ ι (φ g)` has coordinates of norm at most `1`.
 The operator `comparisonOp j ϑ`, an integer multiple of the gluing map `glue j ϑ` after its adjoint,
 takes integral forms to integral forms. -/
-lemma comparisonOp_mem_integralForm {j : D.LiftIndex} {ϑ : D.Twist} {l : ℕ} [Fact l.Prime]
-    (ι : PadicPlace l) (hl : l.Coprime ϑ.normQ) {φ : (D.descentPair ϑ j).FormV}
+lemma comparisonOp_mem_integralForm {j : D.LiftIndex} {ϑ : D.Twist} {p : ℕ} [Fact p.Prime]
+    (ι : PadicPlace p) (hp : p.Coprime ϑ.normQ) {φ : (D.descentPair ϑ j).FormV}
     (hφ : φ ∈ IntegralForm ι) :
     comparisonOp j ϑ φ ∈ IntegralForm ι := by
-  -- Take the frame `f` at representatives that are integral above `l`. The forms `φ′ = glue (f a)`
+  -- Take the frame `f` at representatives that are integral above `p`. The forms `φ′ = glue (f a)`
   -- are integral at `ι` and at its conjugate, so the coefficients `n_Aut ⟨φ′, φ⟩` are integral.
   have h_exists (c : D.SecondFactorClasses) : ∃ γ : U (stdSpace D.E D.SecondFactorIndex).J,
-      (stdSpace D.E D.SecondFactorIndex).embFin γ * c.out ∈ integralAbove D.SecondFactorIndex l :=
-    (exists_mul_mem_integralAbove l c.out 1).imp fun _ ↦ And.left
+      (stdSpace D.E D.SecondFactorIndex).embFin γ * c.out ∈ integralAbove D.SecondFactorIndex p :=
+    (exists_mul_mem_integralAbove p c.out 1).imp fun _ ↦ And.left
   choose δ hδ using h_exists
   let f := tightFrameFormTuple j δ
   obtain ⟨h_frame, h_coord, -⟩ := tightFrameFormTuple_spec j δ
-  have h_int (ι' : PadicPlace l) (a : TightFrameIndex j) :
+  have h_int (ι' : PadicPlace p) (a : TightFrameIndex j) :
       glue j ϑ (f a) ∈ IntegralForm ι' := by
-    refine glue_mem_integralForm j ϑ ι' hl fun b ↦ ?_
+    refine glue_mem_integralForm j ϑ ι' hp fun b ↦ ?_
     have hz := h_coord a b.1 b.2
     -- The gauge at a rational translate is the gauge of the translated vector.
     rw [← weylGauge_embFin, weylGauge_le_one_iff (ι := ⟨ι'.ιₚ.comp conj⟩) _ (hδ b.2), hz]
@@ -606,7 +606,7 @@ theorem isComparisonOperator_comparisonOp (j : D.LiftIndex) :
       have h_ne : (‖Rows.twistFactor j 1‖ : ℂ) ≠ 0 := by simp [twistFactor_ne_zero]
       field_simp
   isOrthogonalToFalseLifts _ := isOrthogonalToFalseLifts_comparisonOp
-  mem_integralForm ϑ l _ ι hl φ hφ := comparisonOp_mem_integralForm ι hl hφ
+  mem_integralForm ϑ p _ ι hp φ hφ := comparisonOp_mem_integralForm ι hp hφ
   normSqAt_le := normSqAt_comparisonOp_le j
 
 end Gluing
@@ -686,7 +686,7 @@ lemma IsComparisonOperator.comparisonDet_spec {j : D.LiftIndex}
   rfl
 
 /-- Let `ϑ` be a twist, ramified at a finite set `Q` of places with product of norms `ϑ.normQ`, and
-`ι` an isomorphism of `ℂ` with `ℚ̄_l` for a prime `l` that does not divide `ϑ.normQ`. Let `U` be a
+`ι` an isomorphism of `ℂ` with `ℚ̄_p` for a prime `p` that does not divide `ϑ.normQ`. Let `U` be a
 comparison operator: `U_ϑ` takes lifts to forms orthogonal to the false lifts and keeps integrality
 at `ι`. Let `ClearsProjection` hold with `β`: for some operator `Λ` on the lifts with
 `|ι (det Λ)| ≥ exp (-d r β)` and the orthogonal projection `pr` to the lifts, `Λ (pr y)` is integral
@@ -720,7 +720,7 @@ lemma IsComparisonOperator.norm_padic_det_liftCompression_le {j : D.LiftIndex}
       rw [map_smul, map_smul, map_smul, h_apply, smul_comm α c]
       rfl
     rw [h_eigen] at h_image
-    -- The place `ιp` is `ι` followed by the isometric inclusion of `ℚ̄_l` into `ℂ_l`.
+    -- The place `ιp` is `ι` followed by the isometric inclusion of `ℚ̄_p` into `ℂ_p`.
     have h_norm : ‖algebraMap (PadicAlgCl ι.prime) ℂ_[ι.prime] (ι.iso α)‖ ≤ 1 := h_least α h_image
     simpa using h_norm
   rw [map_mul, map_mul, norm_mul, one_pow] at h_one
@@ -796,7 +796,7 @@ lemma heightLe_liftDeterminant_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ 
   -- Take `Δ 1` as the denominator; its conjugates and the norms of `Δ ξ` at `ι` bound the height.
   have h_height : HeightLe (d * (3 * A) + d * (D.r * D.denominatorBudget))
       fun ι : PrimePadicIso ↦ Δ ((θ ι).powTwist j) / Δ 1 := by
-    refine .of_mul_le (e := fun l : ℕ ↦ d * (D.r * β l)) (hΔ_ne 1) h_arch (fun ι ↦ ?_)
+    refine .of_mul_le (e := fun p : ℕ ↦ d * (D.r * β p)) (hΔ_ne 1) h_arch (fun ι ↦ ?_)
       fun T hT ↦ ?_
     · simpa only [mul_div_cancel₀ _ (hΔ_ne 1)] using h_padic ι
     · grw [← mul_sum, ← mul_sum, hβ_sum T hT]

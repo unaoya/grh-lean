@@ -16,7 +16,7 @@ public import New.NumberTheory.Fields.SplitLevel.Residues
 public import New.YoungDiagram.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.SourceForms
-public import New.AutomorphicForm.RamifiedSourceForms.ScalarFinAtPlace
+public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
 public import New.ThetaLift.ColumnLiftData
 public import Lib.ClassField.Avatar.HeckeBaseChange
 public import Lib.ClassField.HeckeCharacter.TameModulus
@@ -520,5 +520,116 @@ lemma lowerChain_principalRep (ϑ : D.TameChar) (s : D.chosenGL)
 end New.Data
 
 end RowChain
+
+end
+
+@[expose] public section
+
+noncomputable section
+
+namespace New.Data
+
+open MeasureTheory Function Finset MulAction Seesaw Space TensorChain
+
+variable {P : Parameters} {D : Data P}
+
+/-- Forms on `Y_j` of the conjugate type; they are paired with the forms of the lower chain. -/
+abbrev ConjFormY (D : Data P) (j : ℕ) : Type :=
+  (D.spaceY j).Form (star (typeKernel (D.paramY j) (D.signsY j)))
+
+/-- The transposed lift, or descent, from `Y_{j+1}` to `Y_j`, times the index `[J° : J_ξ(Y_j)]`
+that normalises the lift `liftY ϑ j`. -/
+def transposedLiftY (ϑ : D.TameChar) (j : ℕ) : D.ConjFormY (j + 1) →ₗ[ℂ] D.ConjFormY j :=
+  (stdLevelIndex (levelY ϑ j) : ℂ) • formLift (thetaKernelY ϑ j).swap
+    (star (typeKernel (D.paramY (j + 1)) (D.signsY (j + 1))))
+    (star (typeKernel (D.paramY j) (D.signsY j))) (datumY ϑ j)
+
+/-- The descent as a theta integral. Let `ϑ` be a tame character, let `j < m`, and let `z` be a
+conjugate form on `Y_(j+1)`. The descent of `z` at `g` is the index of the level `levelY ϑ j` in the
+lattice stabiliser `stdLevel` of `Y_j`, times the integral over `h ∈ [G_(j+1)]` of `z h` times
+`θ (ω (g, h) (datumY ϑ j))`. Here `datumY ϑ j` is the Schwartz function on `Hom(Y_j, Y_(j+1))` that
+defines the lift, `θ` is the theta functional, `G_j = U(Y_j)`, and `ω` is the Weil representation of
+`G_j × G_(j+1)` whose character on a space of rank `n` is `rankTwist` of `D.chainChar ϑ (j + 1)`:
+this character of `U(1)`, formed from `ϑ ^ (j + 1)`, times `υ ^ ⌊n / 2⌋`, with `υ` the fixed
+character `upsilonU1`. -/
+lemma transposedLiftY_apply (ϑ : D.TameChar) {j : ℕ} (hj : j < D.m) (z : D.ConjFormY (j + 1))
+    (g : New.G D.E (D.signsY j)) :
+    transposedLiftY ϑ j z g = stdLevelIndex (levelY ϑ j) *
+      ∫ h : New.G D.E (D.signsY (j + 1)),
+        θ ((D.spaceY j).hom (D.spaceY (j + 1)))
+          (twistedPairWeil (rankTwist (D.chainChar ϑ (j + 1))) (g, h) (datumY ϑ j)) * z h
+        ∂(D.spaceY (j + 1)).quotMeasure := by
+  -- The datum is an arrow for the swapped kernel, so the transposed lift is a theta integral.
+  have h_lift := congrFun ((isArrow_swap_thetaKernelY_datumY ϑ hj).coe_formLift z) g
+  exact congrArg (fun c : ℂ ↦ (stdLevelIndex (levelY ϑ j) : ℂ) * c) h_lift
+
+/-- Lift and descent are transposes of each other. Let `ϑ` be a tame character, which twists both
+maps, let `j < m`, and let `f` be a form on `Y_j` and `z` a conjugate form on `Y_(j+1)`. Then the
+integral over `[G_(j+1)]` of `z` times the lift `liftY ϑ j f` is the integral over `[G_j]` of the
+descent `transposedLiftY ϑ j z` times `f`. Here `G_j` is the unitary group of `Y_j`. -/
+lemma integral_mul_liftY (ϑ : D.TameChar) {j : ℕ} (hj : j < D.m) (z : D.ConjFormY (j + 1))
+    (f : D.FormY j) :
+    ∫ h : New.G D.E (D.signsY (j + 1)), z h * liftY ϑ j f h ∂(D.spaceY (j + 1)).quotMeasure =
+      ∫ g : New.G D.E (D.signsY j), transposedLiftY ϑ j z g * f g ∂(D.spaceY j).quotMeasure := by
+  obtain ⟨h_up, h_down⟩ := isArrow_datumY ϑ hj
+  calc
+    _ = stdLevelIndex (levelY ϑ j) * ∫ h, z h * formLift (thetaKernelY ϑ j) _ _ (datumY ϑ j) f h
+        ∂(D.spaceY (j + 1)).quotMeasure := by
+      rw [← integral_const_mul]
+      congr with h
+      have h_lift : liftY ϑ j f h = stdLevelIndex (levelY ϑ j) *
+          formLift (thetaKernelY ϑ j) _ _ (datumY ϑ j) f h := rfl
+      rw [h_lift, mul_left_comm]
+    _ = stdLevelIndex (levelY ϑ j) *
+        ∫ g, f g * formLift (thetaKernelY ϑ j).swap _ _ (datumY ϑ j) z g
+          ∂(D.spaceY j).quotMeasure := by
+      rw [h_up.integral_mul_formLift_swap h_down]
+    _ = _ := by
+      rw [← integral_const_mul]
+      congr with g
+      have h_descent : transposedLiftY ϑ j z g = stdLevelIndex (levelY ϑ j) *
+          formLift (thetaKernelY ϑ j).swap _ _ (datumY ϑ j) z g := rfl
+      rw [h_descent, mul_comm (f g), mul_assoc]
+
+/-- Let `ϑ` be a tame character and `u` an element of its level `levelY ϑ j`: an integral finite
+adelic point of `G_j = U(Y_j)` that reduces to `1` at the chosen places and at the places of the
+modulus `ϑ.Q`. Let `datumY ϑ j` be the Schwartz function on `Hom(Y_j, Y_(j+1))` that defines the
+lift from `Y_j` to `Y_(j+1)`. In the Weil representation of `G_j × G_(j+1)` for this lift, with
+characters given by `rankTwist` of `D.chainChar ϑ (j + 1)`, the pair of the point `(1, u)` of `G_j`,
+with archimedean part `1` and finite part `u`, and the identity of `G_(j+1)` fixes this datum. -/
+lemma twistedPairWeil_datumY_of_mem_levelY (ϑ : D.TameChar) {j : ℕ} {u : Gf D.E (D.Y j)}
+    (hu : u ∈ levelY ϑ j) :
+    twistedPairWeil (rankTwist (D.chainChar ϑ (j + 1))) ((1, u), 1) (datumY ϑ j) =
+      datumY ϑ j := by
+  -- The finite part `pointDatumY` of the datum is fixed by `(u, 1)`; the other part is archimedean.
+  have h_fin : twistedPairWeil (rankTwist (D.chainChar ϑ (j + 1))) ((1, u), 1)
+      (pointDatumY ϑ j).val = (pointDatumY ϑ j).val := by
+    exact congrArg Subtype.val (liftWeilFin_pointDatumY ϑ j hu (one_mem _))
+  calc
+    _ = ((D.spaceY j).hom (D.spaceY (j + 1))).integrated (Fock.polyVector _ (D.harmonicY j))
+        (twistedPairWeil (rankTwist (D.chainChar ϑ (j + 1))) ((1, u), 1) (pointDatumY ϑ j).val) :=
+      pairWeil_integrated_fin (k := u) (k' := 1) ..
+    _ = datumY ϑ j := by rw [h_fin]
+
+/-- Let `ϑ` be a tame character, `j < m` and `z` a conjugate form on `Y_(j+1)`. The descent
+`transposedLiftY ϑ j z` is fixed by right translation by the level `levelY ϑ j` (`HasLevel`),
+because the datum of the lift is. -/
+lemma hasLevel_transposedLiftY (ϑ : D.TameChar) {j : ℕ} (hj : j < D.m) (z : D.ConjFormY (j + 1)) :
+    HasLevel (transposedLiftY ϑ j z) (levelY ϑ j) := by
+  intro u hu g
+  rw [transposedLiftY_apply ϑ hj, transposedLiftY_apply ϑ hj]
+  congr with h
+  conv_rhs => rw [← twistedPairWeil_datumY_of_mem_levelY ϑ hu, ← mul_apply_eq_comp,
+    ← map_mul, Prod.mk_mul_mk, mul_one]
+
+/-- For `j < m` every conjugate form on `Y_(j+1)` is rapidly decreasing. -/
+lemma isRapid_conjFormY {j : ℕ} (hj : j < D.m) (z : D.ConjFormY (j + 1)) :
+    (D.spaceY (j + 1)).IsRapid z := by
+  -- The rapid decrease does not depend on a twist, so it is read off from the arrow of the trivial
+  -- twist, whose forms are rapidly decreasing on the source.
+  obtain ⟨⟨-, h_rapid⟩, -⟩ := isArrow_swap_thetaKernelY_datumY (D := D) .one hj z
+  exact h_rapid
+
+end New.Data
 
 end

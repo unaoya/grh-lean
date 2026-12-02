@@ -1,5 +1,5 @@
 # grh-snapshot：左 ['New.Data.weylNormSq_compositeLift_le', 'New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum']／右 ['New.Data.heightLe_inv_ratio']
-閉包 左 5188、右 8593、共通 4725、極大 74（表示 51）
+閉包 左 5186、右 8593、共通 4725、極大 75（表示 52）
 | 宣言 | モジュール | 種類 | 左からの距離 | 右からの距離 | 閉包 |
 |---|---|---|---:|---:|---:|
 | `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | New.JetEstimates.Kernels.GaloisJetBounds | thm | 4 | 4 | 3467 |
@@ -23,8 +23,9 @@
 | `New.Data.k_pos` | New.Setting.Magnitudes | thm | 3 | 5 | 391 |
 | `New.Data.liftWeight_le_weight_add` | New.NumberTheory.Fields.LiftWeightsLevelsAndTwists | thm | 4 | 3 | 390 |
 | `New.Data.intValuation_piN` | New.NumberTheory.Fields.SplitLevel.SplitPrimeValuations | thm | 4 | 8 | 390 |
-| `New.Data.m_eq_two_mul_varrho_add_two` | New.YoungDiagram.LiftRanks | thm | 2 | 5 | 386 |
 | `New.Data.k_even` | New.Setting.Magnitudes | thm | 4 | 5 | 385 |
+| `New.Data.k_le_r` | New.Setting.Magnitudes | thm | 5 | 8 | 381 |
+| `New.Data.m_eq_two_mul_varrho_add_two` | New.Setting.LiftIndices | thm | 2 | 5 | 378 |
 | `New.Data.summable_posPart_sub_weight` | New.JetEstimates.Sharpness.NearPairs | thm | 3 | 7 | 371 |
 | `New.Data.instHasLogBoundCastRealGapHAddHMulOfNatLogXIteEqBoolTrue` | New.Setting.Magnitudes | thm | 4 | 7 | 362 |
 | `New.Data.isChosen_iff` | New.NumberTheory.Fields.ChosenPlaces | thm | 5 | 3 | 360 |
@@ -36,7 +37,7 @@
 | `New.Data.localPrimeSumTotal` | New.NumberTheory.Size.LocalPrimeSums | def | 2 | 1 | 355 |
 | `New.Data.targetParameter_eq` | New.NumberTheory.Fields.LiftWeightsLevelsAndTwists | thm | 6 | 7 | 351 |
 | `New.Data.weight_le_liftWeight_sub` | New.NumberTheory.Fields.LiftWeightsLevelsAndTwists | thm | 5 | 8 | 350 |
-| `New.Data.ne_d_of_placeClass_eq` | New.JetEstimates.Sharpness.NearPairs | thm | 4 | 9 | 349 |
+| `New.Data.ne_d_of_placeClass_eq` | New.NumberTheory.Size.PrimeLossBounds | thm | 4 | 9 | 349 |
 | `New.Data.errorUnit` | New.Setting.AdmissibleData | def | 1 | 1 | 348 |
 | `New.Data.norm_map_star_piMBar_sq` | New.NumberTheory.Fields.ChosenPlaces.ArchimedeanGeneratorNorm | thm | 4 | 4 | 345 |
 | `New.Data.n_apply_zero` | New.Setting.AdmissibleData | thm | 5 | 5 | 345 |

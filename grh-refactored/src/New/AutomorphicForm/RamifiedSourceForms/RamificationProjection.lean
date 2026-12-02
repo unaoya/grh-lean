@@ -5,8 +5,9 @@ public import New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
 public import New.Setting.ScaleAndTowerBounds
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 public import New.AutomorphicForm.SourceForms
-public import New.AutomorphicForm.RamifiedSourceForms.ScalarFinAtPlace
+public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
 public import New.AutomorphicForm.Levels.SourceLevelMembership
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceIdeal
 
 /-!
 # The ramified subspace of source forms
@@ -138,20 +139,6 @@ lemma relIndex_mul_finrank_levelSpace {K K' : Subgroup (Gf E n)} [IsLevel K] [Is
 namespace Data
 
 open Representation Module Valued Subgroup
-
-/-- Neither a place `w` above the prime `D.N` nor its conjugate is a chosen place
-(`New.Data.IsChosen`), as the chosen places lie above the smaller primes `D.levelPrime i`. -/
-lemma not_isChosen_of_N_mem {P : Parameters} (D : Data P) {w : FinPlace D.E}
-    (hw : ↑D.N ∈ w.asIdeal) :
-    ¬D.IsChosen w ∧ ¬D.IsChosen (star w) := by
-  -- A chosen place has norm a prime `D.levelPrime i < D.N`; `w` and `star w` have norm `D.N`.
-  have h_norm : w.q = D.N := P.q_eq_of_modEq_one D.N_modEq_one hw
-  have h_not_chosen (u : FinPlace D.E) (hu : u.q = D.N) (h_chosen : D.IsChosen u) : False := by
-    obtain ⟨i, -, h_above⟩ := D.isChosen_iff.1 h_chosen
-    have h_lt : D.levelPrime i < D.N := Nat.cast_lt.1 (D.levelPrime_mem_Ioo i).2
-    have h_eq : D.levelPrime i = D.N := by rw [← D.q_eq_levelPrime h_above, hu]
-    exact h_lt.ne h_eq
-  exact ⟨h_not_chosen w h_norm, h_not_chosen (star w) (by rw [q_star, h_norm])⟩
 
 /-- Let `S` be a set of places above `N`, and take the finite adelic unitary group of the space
 `X_j` of stage `j`. An integral element (`stdLevel`) with component `1` off `S` and its conjugates
@@ -541,6 +528,22 @@ lemma f_div_N_sub_one_le {P : Parameters} (D : Data P) : D.f / (D.N - 1 : ℝ) �
   have hN : D.b ^ 9 ≤ D.N - 1 := le_sub_iff_add_le.2 D.le_of_hasLogBound
   calc D.f / (D.N - 1 : ℝ) ≤ D.b / D.b ^ 9 := by gcongr
     _ = (D.b ^ 8)⁻¹ := by field
+
+section
+
+variable {P : Parameters} (D : Data P)
+
+/-- The ramified source forms `D.RamifiedSourceForm` have at least half the dimension over `ℂ` of
+all source forms `D.SourceForm`: `finrank ℂ D.SourceForm ≤ 2 * finrank ℂ D.RamifiedSourceForm`. -/
+lemma finrank_sourceForm_le_two_mul :
+    finrank ℂ D.SourceForm ≤ 2 * finrank ℂ D.RamifiedSourceForm := by
+  have h_small : D.f / (D.N - 1 : ℝ) ≤ 2⁻¹ := D.f_div_N_sub_one_le.trans D.le_of_hasLogBound
+  have h_half : (1 - 2⁻¹ : ℝ) * finrank ℂ D.SourceForm ≤ finrank ℂ D.RamifiedSourceForm := by
+    grw [← h_small, D.le_finrank_ramifiedSourceForm]
+  rify
+  linarith
+
+end
 
 end Data
 

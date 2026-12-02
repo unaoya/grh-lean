@@ -1,5 +1,6 @@
 module
 
+public import New.ThetaLift.Chain.KernelGauge
 public import Lib.Weil.DualPair.KernelLaws
 public import New.JetEstimates.Vacuum.Divisibility
 public import New.YoungDiagram.RegularParameters.CompatibleDiagramBoxes
@@ -38,7 +39,7 @@ dividing `q`.
   `p`-integral, an explicit larger multiple of the datum does not increase the gauges.
 * `New.Parameters.smul_vacuumDatum_mem_standardData`: if `q * N` lies in `𝔪` and the values of `Ψ`
   are integral away from `q`, an explicit integer multiple of the datum is a standard datum at every
-  prime `l` prime to `q`.
+  prime `p` prime to `q`.
 * `New.Parameters.isVacuumCombination_vacuumDatum`: the datum is a combination of translates of the
   scaled vacuum by finite adelic vectors, with coefficients of controlled size.
 
@@ -72,65 +73,6 @@ open New G Matrix Function Kernel Fintype NeZero Parameters IsUltrametricDist
 variable {P : Parameters} {s : ℕ}
   {n n' : Type} [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
   {κ : NumberField.InfinitePlace (P.E s) → ℕ → ℕ} {e ea eb : NumberField.InfinitePlace (P.E s) → ℤ}
-
-section Raises
-
-variable {c : ℝ} {K : Subgroup (Gf (P.E s) n)} {p : ℕ} [Fact p.Prime] [PadicPlace p]
-  {S : Type*} [AddCommGroup S] [Module ℂ S] (k : Kernel n n' κ e ea K S)
-
-/-- The `p`-adic gauge `New.weylGauge` is ultrametric in the vector. -/
-lemma New.weylGauge_add_le_max (g : Gf (P.E s) n) (ξ η : WeylIndex n κ → ℂ) :
-    weylGauge κ e g (ξ + η) ≤ max (weylGauge κ e g ξ) (weylGauge κ e g η) := by
-  have h_add : ιₚ ∘ (ξ + η) = ιₚ ∘ ξ + ιₚ ∘ η := funext fun i ↦ map_add ιₚ (ξ i) (η i)
-  simpa only [weylGauge, h_add, mulVec_add] using norm_add_le_max _ _
-
-/-- The data `Φ` whose kernel multiplies the `p`-adic gauge by at most `c`: for all `g`, `h` and
-`ξ`, the gauge at `h * d'` of `jetMap (ω (g, h) Φ) ξ` is at most `max c 0` times the gauge at
-`g * d` of `ξ`. The factor is `max c 0` so that `0` is a member for every real `c`; sums stay inside
-because the gauge is ultrametric. -/
-def New.Kernel.raises (d : Gf (E P s) n) (d' : Gf (E P s) n') (c : ℝ) : AddSubmonoid S where
-  carrier :=
-    {Φ : S | ∀ (g : Gf (P.E s) n) (h : Gf (P.E s) n') (ξ : WeylIndex n κ → ℂ),
-      weylGauge κ ea (h * d') (k.jetMap (k.ω (g, h) Φ) ξ) ≤ max c 0 * weylGauge κ e (g * d) ξ}
-  add_mem' hΦ hΨ g h ξ := by
-    simp only [map_add, LinearMap.add_apply]
-    exact (weylGauge_add_le_max _ _ _).trans (max_le (hΦ g h ξ) (hΨ g h ξ))
-  zero_mem' := by simp [weylGauge, mul_nonneg]
-
-/-- Let `k` be a theta kernel with data in `S`: the pairs of finite adelic points of rank `n`, `n'`
-over the CM field `P.E s` act on `S` by `k.ω`, and `k.jetMap` sends a datum to a linear map from
-vectors of weight `(κ, e)` in rank `n` to vectors of weight `(κ, ea)` in rank `n'`. Thus
-`Φ ∈ k.raises d d' B` says that for all points `g`, `h` and vectors `ξ` the gauge at `h * d'` of
-`jetMap (ω (g, h) Φ) ξ` is at most `max B 0` times the gauge at `g * d` of `ξ`. If this holds and
-`‖ιₚ z‖ * B ≤ B'` for a complex number `z`, then it holds for `z • Φ` with `B'` in place of `B`. -/
-lemma New.Kernel.smul_mem_raises {B : ℝ} {K : Subgroup (Gf (P.E s) n)}
-    {p : ℕ} [Fact p.Prime] [PadicPlace p] {S : Type*} [AddCommGroup S] [Module ℂ S]
-    (k : Kernel n n' κ e ea K S) {B' : ℝ} {Φ : S} {d : Gf (P.E s) n} {d' : Gf (P.E s) n'} {z : ℂ}
-    (hΦ : Φ ∈ k.raises (p := p) d d' B) (hz : ‖(ιₚ z : ℂ_[p])‖ * B ≤ B') :
-    z • Φ ∈ k.raises (p := p) d d' B' := by
-  intro g g' ξ
-  have h_nonneg : 0 ≤ weylGauge κ e (g * d) ξ := by simp [weylGauge]
-  -- The kernel is linear in `Φ`, and `z` scales the gauge by `‖ιₚ z‖`.
-  calc
-    _ = ‖ιₚ z‖ * weylGauge κ ea (g' * d') (k.jetMap (k.ω (g, g') Φ) ξ) := by simp [weylGauge_smul]
-    _ ≤ ‖ιₚ z‖ * (max B 0 * weylGauge κ e (g * d) ξ) := by grw [hΦ g g' ξ]
-    _ = max (‖ιₚ z‖ * B) 0 * weylGauge κ e (g * d) ξ := by simp [← mul_assoc, mul_max_of_nonneg]
-    _ ≤ _ := by grw [hz]
-
-/-- Translating the datum by `(g₀, h₀)` amounts to translating the two base points: the translate
-`k.ω (g₀, h₀) Φ` is in `k.raises (g₀ * d) (h₀ * d') B` exactly when `Φ` is in `k.raises d d' B`. -/
-lemma New.Kernel.omega_mem_raises_iff {K : Subgroup (Gf (P.E s) n)}
-    {p : ℕ} [Fact p.Prime] [PadicPlace p] {S : Type*} [AddCommGroup S] [Module ℂ S]
-    (k : Kernel n n' κ e ea K S) {B : ℝ} {Φ : S} {d g₀ : Gf (P.E s) n} {d' h₀ : Gf (P.E s) n'} :
-    k.ω (g₀, h₀) Φ ∈ k.raises (p := p) (g₀ * d) (h₀ * d') B ↔ Φ ∈ k.raises (p := p) d d' B := by
-  -- `ω(g, h) ω(g₀, h₀) = ω(g g₀, h h₀)`, and `(g, h) ↦ (g g₀, h h₀)` is a bijection.
-  refine ⟨fun hΦ g h ξ ↦ ?_, fun hΦ g h ξ ↦ ?_⟩
-  · simpa only [k.omega_omega, Prod.mk_mul_mk, mul_assoc, inv_mul_cancel_left, inv_mul_cancel,
-    mul_one]
-      using hΦ (g * g₀⁻¹) (h * h₀⁻¹) ξ
-  · simpa only [k.omega_omega, Prod.mk_mul_mk, mul_assoc] using hΦ (g * g₀) (h * h₀) ξ
-
-end Raises
 
 /-- The weight of the row `i` for diagonal matrices `u τ` over `ℂ_[p]` and exponents `e τ`: the
 product over the places `τ` of `‖det (diagonal (u τ))‖ ^ e τ` and of the `‖u τ b‖` over the boxes of
@@ -429,21 +371,21 @@ lemma _root_.New.Modulus.card_residueRing_le {k : ℕ} (hk_mem : (k : 𝓞 (P.E 
 /-- Let `V` be a hermitian space over the CM field `E = P.E s` with basis indexed by `n` and signs
 `ε`, let `𝔪` be a modulus, that is, an ideal of `𝓞_E` prime to its conjugate, and let `N q ∈ 𝔪`.
 Let `Ψ` be a function on `(𝓞_E/𝔪)ⁿ` with values in `integralAway q`, that is, integral in every
-embedding into `ℂ_[l]` for `l` prime to `q`. Its lift `𝔪.liftFn Ψ` to finite adelic vectors reduces
+embedding into `ℂ_[p]` for `p` prime to `q`. Its lift `𝔪.liftFn Ψ` to finite adelic vectors reduces
 the components at the places dividing `𝔪` modulo `𝔪` and is `0` where they are not integral. The
 operator `V.schrodingerOp 𝔪.places` is the combination of Heisenberg operators at those places
 which puts this function there; it is applied to the integral vacuum
-`intVacuum V = vacuumScale ^ card n • V.vacElem`. Then, for a prime `l` not dividing `q`,
-`N^(2f|n|)` times this datum is a standard datum for `N` at the chosen place above `l`: a
+`intVacuum V = vacuumScale ^ card n • V.vacElem`. Then, for a prime `p` not dividing `q`,
+`N^(2f|n|)` times this datum is a standard datum for `N` at the chosen place above `p`: a
 combination, with coefficients integral at that place, of translates of the integral vacuum by
-vectors `y` with `N y` integral above `l`. Here `f` is the number of infinite places of `E`. -/
+vectors `y` with `N y` integral above `p`. Here `f` is the number of infinite places of `E`. -/
 lemma smul_schrodingerOp_mem_standardData {n : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ}
-    (V : Space (E P s) n ε) {Ψ : (n → 𝔪.ResidueRing) → ℂ} {N q l : ℕ} [Fact l.Prime] [PadicPlace l]
+    (V : Space (E P s) n ε) {Ψ : (n → 𝔪.ResidueRing) → ℂ} {N q p : ℕ} [Fact p.Prime] [PadicPlace p]
     (hNq : ((N * q : ℕ) : 𝓞 (P.E s)) ∈ 𝔪.ideal) (hΨ : ∀ x : n → 𝔪.ResidueRing, Ψ x ∈ integralAway q)
-    (hlq : ¬l ∣ q) :
+    (hpq : ¬p ∣ q) :
     ((N ^ (2 * Core.numInfPlaces (P.E s) * card n) : ℕ) : ℂ) •
-        V.schrodingerOp 𝔪.places (𝔪.liftFn Ψ) (intVacuum V) ∈ standardData (p := l) V N := by
-  have hl : l.Coprime q := (Fact.out : l.Prime).coprime_iff_not_dvd.2 hlq
+        V.schrodingerOp 𝔪.places (𝔪.liftFn Ψ) (intVacuum V) ∈ standardData (p := p) V N := by
+  have hp : p.Coprime q := (Fact.out : p.Prime).coprime_iff_not_dvd.2 hpq
   -- The vectors `y` for which `N y` is integral at the places that do not divide `q`.
   let A : Set (n → 𝔸f (P.E s)) := translations n q (star (algebraMap (𝓞 (E P s)) (𝔸f (E P s)) N))
   -- Fourier inversion modulo `𝔪`: the datum combines translates of `intVacuum V` by vectors of `A`,
@@ -453,14 +395,14 @@ lemma smul_schrodingerOp_mem_standardData {n : Type} [Fintype n] [DecidableEq n]
       (absNorm (span {(N : 𝓞 (P.E s))}) ^ card n) False 0
       (V.schrodingerOp 𝔪.places (𝔪.liftFn Ψ) (intVacuum V)) :=
     isAdmissibleCombination_schrodingerOp V 𝔪 (by simpa using hNq) hΨ nofun (by simp [intVacuum])
-  -- A place above `l` does not divide `q`, so these translates are standard data for `N`.
-  have h_translate : ∀ y ∈ A, V.finHeisenbergOp y (intVacuum V) ∈ standardData (p := l) V N := by
+  -- A place above `p` does not divide `q`, so these translates are standard data for `N`.
+  have h_translate : ∀ y ∈ A, V.finHeisenbergOp y (intVacuum V) ∈ standardData (p := p) V N := by
     refine fun y hy ↦ Submodule.subset_span ⟨y, ?_, rfl⟩
     simpa [integralAfter] using
-      fun (i : n) (w : FinPlace (P.E s)) (hw : (l : 𝓞 (P.E s)) ∈ w.asIdeal) ↦
-        hy i w (IsPrime.notMem_of_isCoprime_of_mem hl.cast hw)
+      fun (i : n) (w : FinPlace (P.E s)) (hw : (p : 𝓞 (P.E s)) ∈ w.asIdeal) ↦
+        hy i w (IsPrime.notMem_of_isCoprime_of_mem hp.cast hw)
   rw [pow_mul, ← absNorm_span_natCast_eq_pow_numInfPlaces]
-  exact h_comb.smul_mem hl h_translate
+  exact h_comb.smul_mem hp h_translate
 
 /-- The vacuum datum of `Ψ`, scaled by `P.vacuumScale s ^ |n' × n|`, is the operator `schrodingerOp`
 of the space of `n' × n` matrices, for the lift of `Ψ` at the places of `𝔪`, applied to
@@ -474,20 +416,20 @@ lemma vacuumScale_pow_smul_vacuumDatum (Ψ : Matrix n' n 𝔪.ResidueRing → �
   simp [intVacuum, comp_def, vacuumDatum]
 
 /-- Let `q N ∈ 𝔪`, let the values of `Ψ` on matrices modulo `𝔪` be integral away from `q`
-(`integralAway`), and let `l` be a prime not dividing `q`. The vacuum datum of `Ψ`, scaled to be
+(`integralAway`), and let `p` be a prime not dividing `q`. The vacuum datum of `Ψ`, scaled to be
 integral and multiplied by `N^(2f|n'||n|)`, is then a standard datum for `N` at the chosen place
-above `l`: an integral combination there of translates of the integral vacuum by vectors `y` with
-`N y` integral above `l`. Here `f` is the number of infinite places of `P.E s`. -/
-lemma smul_vacuumDatum_mem_standardData {N q l : ℕ} [Fact l.Prime] [PadicPlace l]
+above `p`: an integral combination there of translates of the integral vacuum by vectors `y` with
+`N y` integral above `p`. Here `f` is the number of infinite places of `P.E s`. -/
+lemma smul_vacuumDatum_mem_standardData {N q p : ℕ} [Fact p.Prime] [PadicPlace p]
     (hqN : ((q * N : ℕ) : 𝓞 (P.E s)) ∈ 𝔪.ideal)
-    (hΨ : ∀ x : Matrix n' n 𝔪.ResidueRing, Ψ x ∈ integralAway q) (hl : l.Coprime q) :
+    (hΨ : ∀ x : Matrix n' n 𝔪.ResidueRing, Ψ x ∈ integralAway q) (hp : p.Coprime q) :
     ((N ^ (2 * Core.numInfPlaces (P.E s) * card (n' × n)) : ℕ) : ℂ) •
         P.vacuumScale s ^ card (n' × n) •
         (vacuumDatum (stdSpace (E P s) n) (stdSpace (E P s) n') 𝔪 Ψ).val ∈
-      standardData (p := l) ((stdSpace (E P s) n).hom (stdSpace (E P s) n')) N := by
+      standardData (p := p) ((stdSpace (E P s) n).hom (stdSpace (E P s) n')) N := by
   rw [vacuumScale_pow_smul_vacuumDatum]
   exact smul_schrodingerOp_mem_standardData _ (by rwa [mul_comm]) (fun x ↦ hΨ (vecToMatrix x))
-    ((Fact.out : l.Prime).coprime_iff_not_dvd.1 hl)
+    ((Fact.out : p.Prime).coprime_iff_not_dvd.1 hp)
 
 /-- Let `𝔪` be a modulus of the CM field `E = P.E s` and `Ψ` a complex function on the `n' × n`
 matrices modulo `𝔪`, with `∑ x, ‖σ (Ψ x)‖ ≤ B` for all automorphisms `σ` of `ℂ`. The vacuum datum of
@@ -509,8 +451,8 @@ lemma isAdmissibleCombination_vacuumDatum_of_sum_le {B : ℝ}
   -- is coprime to `0`, so integrality asks for nothing.
   let V : Space (P.E s) (n' × n) (homSigns 1 1) := (stdSpace (P.E s) n).hom (stdSpace (P.E s) n')
   have h_int (x : n' × n → 𝔪.ResidueRing) : Ψ (vecToMatrix x) ∈ integralAway 0 :=
-    fun l ⟨hl_prime⟩ hl_coprime ↦
-      absurd (l.coprime_zero_right.1 hl_coprime) hl_prime.ne_one
+    fun p ⟨hp_prime⟩ hp_coprime ↦
+      absurd (p.coprime_zero_right.1 hp_coprime) hp_prime.ne_one
   -- The integral vacuum is the vacuum at the places of `𝔪`.
   have h_proj : V.projOn 𝔪.places (intVacuum V) = intVacuum V := by simp [intVacuum]
   rw [vacuumScale_pow_smul_vacuumDatum]

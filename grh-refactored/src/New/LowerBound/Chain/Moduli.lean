@@ -22,7 +22,7 @@ public import New.NumberTheory.Fields.SplitLevel.Residues
 public import New.YoungDiagram.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.SourceForms
-public import New.AutomorphicForm.RamifiedSourceForms.ScalarFinAtPlace
+public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
 public import New.ThetaLift.ColumnLiftData
 public import Lib.ClassField.Avatar.HeckeBaseChange
 public import Lib.ClassField.HeckeCharacter.TameModulus
@@ -78,7 +78,7 @@ This file treats functions of an `m`-fold twist `ϑ` with modulus Q. Here `ϖ` g
 of the chosen places, and `D.twistModulus ϑ e` is the modulus `ϖ ^ e Q`, with exponent e at the
 chosen places and 1 at the places of Q. It defines the ratios of Hecke values and the absolute
 value of a function of the twist up to a constant and a power of the norm of Q. Heights are
-stated with `New.HeightLe c y`: the family y, indexed by the ι : ℂ ≅ ℚ̄_l, has height at most c.
+stated with `New.HeightLe c y`: the family y, indexed by the ι : ℂ ≅ ℚ̄_p, has height at most c.
 
 ## Main definitions and results
 

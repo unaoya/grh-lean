@@ -1,8 +1,9 @@
 module
 
+public import New.ElementaryDivisors.ElementaryDivisorTheorem
 public import New.AutomorphicForm.RamifiedSourceForms.Integrality
-public import New.UpperBound.Divisibility.ExceptionalPrimes.MarkedPrimes
-public import New.ElementaryDivisors.HeckeEdges
+public import New.AutomorphicForm.MarkedHeckeOperators
+public import New.AutomorphicForm.HeckeEdges
 
 /-!
 # Elementary divisor bound for the scaled Hecke operator via edges
@@ -44,7 +45,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.UpperBound.Divisibility.MarkOperator` for related work.
+See `New.UpperBound.Divisibility.ExceptionalPrimes.MarkOperator` for related work.
 -/
 
 @[expose] public section
@@ -54,6 +55,95 @@ noncomputable section TwistedHeckeType
 namespace New.Columns
 
 open Matrix Finset FrobeniusCycle Gf Data ComplexConjugate WithZero NumberField
+
+/-! ### The variables -/
+
+section Variables
+
+variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] {k N p r : ℕ}
+  [Fact p.Prime] {l : FinPlace E} {O : ValuationSubring ℂ}
+
+/-- The action on the variables of one letter `s`. Let `T` be a Frobenius cycle for `p` on the
+valuation ring `W` of `l`: it assigns to each letter a ring map `T.embedding s` from `W` to `O` and
+a parity. Let `T.embedding s` be the embedding `φ` if `s` is even and `φ ∘ conj` if `s` is odd. Let
+`γ` be unitary with `γ⁻¹ = g d⁻¹ β`, where `g` and `β` lie in `GL_k(W)` and
+`d = diag(p, …, p, 1, …, 1)` has `p` at the coordinates that `q` numbers below `r`. Here
+`latticeGL q l` reads a matrix over `W` in the basis numbered by `q`, and the letter matrix of `g`
+is `g` under `T.embedding s`, inverted and transposed for odd `s`. The variable `(i, s)` is deep if
+`r ≤ i` for even `s` and if `i < r` for odd `s`; `T.deepIndicator r (i, s)` is `1` for deep
+variables and `0` for the others. Apply `φ ∘ conj` to the entries of `γ`, transpose, and multiply by
+`p` if `s` is even. The result is the letter matrix of `g`, times the diagonal matrix with `p` at
+the deep variables and `1` elsewhere, times the letter matrix of `β`. -/
+lemma smul_transpose_map_eq_letterMatrix (T : FrobeniusCycle N (valuationRingAt l) O)
+    (hTp : T.p = p) (q : n ≃ Fin k) (s : ZMod N) (φ : E →+* ℂ)
+    (hι : ∀ x : valuationRingAt l, T.embedding s x = (if T.isEven s then φ else φ.comp conj) x)
+    {γ : U (stdSpace E n).J} {g β : GL (Fin k) (valuationRingAt l)}
+    (hγ : (γ : GL n E)⁻¹ = latticeGL q l g * (blockScaling E q p r)⁻¹ * latticeGL q l β) :
+    (if T.isEven s then (p : ℂ) else 1) •
+        ((γ : GL n E).val.map (φ.comp conj))ᵀ.submatrix q.symm q.symm =
+      (T.letterMatrix s g * diagonal (fun i : Fin k ↦ (T.p : O) ^ T.deepIndicator r (i, s)) *
+        T.letterMatrix s β).map O.subtype := by
+  -- `F` applies the embedding of the letter to the entries of a matrix and numbers the coordinates.
+  let ψ : E →+* ℂ := if T.isEven s then φ else φ.comp conj
+  let F : Matrix n n E →+* Matrix (Fin k) (Fin k) ℂ :=
+    (reindexRingEquiv ℂ q).toRingHom.comp ψ.mapMatrix
+  have hF (x : GL (Fin k) (valuationRingAt l)) :
+      F (latticeGL q l x).val = (x.val.map (T.embedding s)).map O.subtype :=
+    Matrix.ext fun i j ↦ by simp [F, ψ, latticeGL_apply, hι]
+  have hF_diagonal (v : n → E) : F (diagonal v) = diagonal fun i : Fin k ↦ ψ (v (q.symm i)) :=
+    Matrix.ext fun i j ↦ by simp [F, diagonal_apply]
+  rw [Matrix.map_mul, Matrix.map_mul]
+  cases hs : T.isEven s
+  · -- Odd letter: transpose `γ = β⁻¹ d g⁻¹`.
+    have hγ_eq : γ.val = latticeGL q l β⁻¹ * blockScaling E q p r * latticeGL q l g⁻¹ := by
+      simp [inv_eq_iff_eq_inv.1 hγ, mul_assoc]
+    have hd : (F (blockScaling E q p r).val)ᵀ =
+        (diagonal fun i : Fin k ↦ (T.p : O) ^ T.deepIndicator r (i, s)).map O.subtype := by
+      rw [coe_blockScaling, hF_diagonal, diagonal_transpose, diagonal_map (map_zero _)]
+      congr with i
+      by_cases hi : i < r <;> simp [deepIndicator, hs, hTp, hi]
+    have h_letter (x : GL (Fin k) (valuationRingAt l)) :
+        (F (latticeGL q l x⁻¹).val)ᵀ = (T.letterMatrix s x).map O.subtype := by
+      simp [hF, letterMatrix, hs, transpose_map, -map_inv]
+    calc _ = (F γ.val.val)ᵀ := Matrix.ext fun i j ↦ by simp [F, ψ, hs]
+      _ = _ := by
+          simp only [hγ_eq, Units.val_mul, map_mul, transpose_mul, hd, h_letter, Matrix.mul_assoc]
+  · -- Even letter: `γ` is unitary, so its conjugate transpose is `γ⁻¹ = g d⁻¹ β`.
+    have h_unitary : γ.val⁻¹.val = γ.val.valᴴ := U.inv_val_eq_conjTranspose γ
+    have hd : (p : ℂ) • F (blockScaling E q p r)⁻¹.val =
+        (diagonal fun i : Fin k ↦ (T.p : O) ^ T.deepIndicator r (i, s)).map O.subtype := by
+      rw [coe_blockScaling_inv, hF_diagonal, ← diagonal_smul, diagonal_map (map_zero _)]
+      congr with i
+      by_cases hi : i < r <;> simp [deepIndicator, hs, hTp, hi, ← not_lt, NeZero.ne p]
+    have h_letter (x : GL (Fin k) (valuationRingAt l)) : F (latticeGL q l x).val =
+        (T.letterMatrix s x).map O.subtype := by simp [hF, letterMatrix, hs]
+    calc _ = (p : ℂ) • F γ.val⁻¹.val := by
+          simp only [h_unitary, F, ψ, hs, ite_true]
+          rfl
+      _ = _ := by
+          simp only [hγ, Units.val_mul, map_mul, ← hd, h_letter, Matrix.mul_smul, Matrix.smul_mul]
+
+/-- Let `γ` be unitary with `γ⁻¹ = g d⁻¹ β` (`g`, `β` in `GL_k` over the valuation ring of `l`,
+`d = diag(p, …, p, 1, …, 1)` with `r` entries `p`), and let the Frobenius cycle `T` embed that ring
+by `φ s` at even letters `s` and by `φ s ∘ conj` at odd ones. Apply `φ s ∘ conj` to `γ`, transpose,
+multiply by `p` for even `s`, and take the tensor product over `s` of the `a`-th symmetric powers.
+The result is `T.letterRep a g * T.depthPower k a r * T.letterRep a β`. Here `T.letterRep a` is the
+representation on the monomials, and `T.depthPower k a r` is the diagonal matrix whose entry at a
+monomial is `p` to its total degree in the deep variables. -/
+lemma kroneckerPi_symPowMatrix_eq_letterRep [NeZero N] (T : FrobeniusCycle N (valuationRingAt l) O)
+    (hTp : T.p = p) (q : n ≃ Fin k) (a : ℕ) (φ : ZMod N → E →+* ℂ)
+    (hι : ∀ (s : ZMod N) (x : valuationRingAt l),
+      T.embedding s x = (if T.isEven s then φ s else (φ s).comp conj) x)
+    {γ : U (stdSpace E n).J} {g β : GL (Fin k) (valuationRingAt l)}
+    (hγ : (γ : GL n E)⁻¹ = latticeGL q l g * (blockScaling E q p r)⁻¹ * latticeGL q l β) :
+    (kroneckerPi fun s : ZMod N ↦ symPowMatrix a ((if T.isEven s then (p : ℂ) else 1) •
+        ((γ : GL n E).val.map ((φ s).comp conj))ᵀ.submatrix q.symm q.symm)) =
+      (T.letterRep a g * T.depthPower k a r * T.letterRep a β).map O.subtype := by
+  -- Symmetric powers and tensor products are multiplicative.
+  simp only [smul_transpose_map_eq_letterMatrix T hTp q _ _ (hι _) hγ, symPowMatrix_map,
+    kroneckerPi_map, letterRep_apply, depthPower, diagonal_pow_depth, ← kroneckerPi_mul, ← map_mul]
+
+end Variables
 
 /-! ### Lattices at a finite place -/
 

@@ -23,7 +23,7 @@ public import New.NumberTheory.Fields.SplitLevel.Residues
 public import New.YoungDiagram.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.SourceForms
-public import New.AutomorphicForm.RamifiedSourceForms.ScalarFinAtPlace
+public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
 public import New.ThetaLift.ColumnLiftData
 public import Lib.ClassField.Avatar.HeckeBaseChange
 public import Lib.ClassField.HeckeCharacter.TameModulus
@@ -98,20 +98,6 @@ open NumberField
 
 variable {E n n₀ : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n] {q : ℕ}
 
-/-- The denominators allowed on `X⁻ ⊕ X''`: the integral adele `β` on the first block of indices
-and its conjugate on the second. -/
-def selfOrConj {ι κ : Type*} (β : Ô E) (j : ι ⊕ κ) : 𝔸f E :=
-  if j.isLeft then (β : 𝔸f E) else star (β : 𝔸f E)
-
-omit [IsCMField E] in
-/-- A vector `x` lies in `weightedTranslations q d` if and only if, for each index `i` and each
-finite place `w` not dividing `q`, the absolute values `v` at `w` of `d i` and `x i` have product at
-most one. -/
-lemma mem_weightedTranslations {ι : Type*} {d x : ι → 𝔸f E} :
-    x ∈ weightedTranslations q d ↔
-      ∀ (i : ι) (w : FinPlace E), ↑q ∉ w.asIdeal → v (d i w) * v (x i w) ≤ 1 := by
-  simp [weightedTranslations]
-
 /-- The group `weightedTranslations q d` consists of the vectors `y` with denominators `d` away from
 `q`: for every index `i` and every place `w` not dividing `q` one has `v (d i w) * v (y i w) ≤ 1`.
 The adjoint of an integral matrix `M` maps this group to the one for `d'`, provided that `M i j`
@@ -133,17 +119,6 @@ lemma conjTranspose_mulVec_mem_weightedTranslations {M : Matrix n n₀ (𝔸f E)
       _ ≤ 1 :=
         mul_le_one' (mem_Ô.1 (hM_int i j) (star w)) (mem_weightedTranslations.1 hy i w hw)
   · simp [hM_zero i j w h_val]
-
-/-- If `x` lies in `weightedTranslations q d`, then `i ↦ c * star (x (f i))` lies in
-`weightedTranslations q` for `i ↦ star (d (f i))`. Here `c` is integral (`hc`) and `f` is any change
-of indices. -/
-lemma star_mem_weightedTranslations {ι X : Type*} {c : 𝔸f E} (hc : c ∈ Ô E) {d x : ι → 𝔸f E}
-    (hx : x ∈ weightedTranslations q d) (f : X → ι) :
-    (fun i : X ↦ c * star (x (f i))) ∈ weightedTranslations q fun i : X ↦ star (d (f i)) := by
-  refine mem_weightedTranslations.2 fun i w hw ↦ ?_
-  calc v (star (d (f i)) w) * v ((c * star (x (f i))) w)
-      = v (c w) * v ((d (f i) * x (f i)) (star w)) := by simp [mul_left_comm]
-    _ ≤ 1 := mul_le_one' (mem_Ô.1 hc w) (hx (f i) (star w) (by simpa using hw))
 
 end Denominators
 

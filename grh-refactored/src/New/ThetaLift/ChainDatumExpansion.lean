@@ -310,7 +310,7 @@ pairs `2 i, 2 i + 1` (the double lifts), is fixed by every tuple `b j ∈ D.leve
 Then the same sum, with `m` single factors, is jointly invariant: for every tuple `b` with `b j = 1`
 for all `j ≥ m` and every linear map from the `m`-fold tensor product to the functions on the Weyl
 indices of `X_m`, the sum before and after the action of `b` has the same image. -/
-lemma isJointlyInvariant_of_plainTensor {ϑ : D.Twist} {Ψ : D.Translations →₀ ℂ}
+lemma isJointlyInvariant_of_plainTensor {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
     (h_plain : (plainTensor Ψ).IsInvariant ϑ) :
     IsJointlyInvariant (D.liftKernel ϑ) D.m Ψ.support
       (fun x : D.Translations ↦ Ψ x • LinearMap.id) D.translateDatum := by
@@ -353,7 +353,7 @@ residue modulo `N` for each double lift, middle basis index and place above `π`
 fixed scalar multiple of the vacuum vector of `Hom(X_j, X_{j+1})`) translated by
 `x + gluingTuple y`. There are at most `N ^ (f m n_m / 2)` classes `y`, and the tuples
 `gluingTuple y` vanish at the places not above `N`. -/
-lemma IsChainDatum.gluedTensor_eq_sum_translates {ϑ : D.Twist} {Ψ : D.Translations →₀ ℂ}
+lemma IsChainDatum.gluedTensor_eq_sum_translates {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
     (hΨ : IsChainDatum ϑ Ψ) :
     (gluedTensor Ψ = Ψ.sum fun (x : D.Translations) (c : ℂ) ↦
       c • ∑ y : D.GluingClasses, D.ungluedVacuum (x + gluingTuple y)) ∧
@@ -376,7 +376,7 @@ on every source form `φ` (a form on `X_0` of level `D.levelX 0`) the two compos
 `compositeLift ϑ Ψ φ`, which lifts `φ` through the double lifts with the glued tensor of `Ψ` as data
 and restricts the result from `X_m` to its subspace `Y_m`, equals `restrictedChain ϑ Ψ' φ`, the
 combination `Ψ'` of chains of `m` single lifts, restricted in the same way. -/
-lemma IsChainDatum.expandedChainDatum_spec {ϑ : D.Twist}
+lemma IsChainDatum.expandedChainDatum_spec {ϑ : D.TameChar}
     {Ψ : D.Translations →₀ ℂ} (hΨ : IsChainDatum ϑ Ψ) :
     let Ψ' := expandedChainDatum Ψ
     IsWeakChainDatum ϑ Ψ' ∧
@@ -408,7 +408,7 @@ matrices whose glued tensor is invariant. Then the plain tensor
 `φ♭ = ∑ x, Ψ x • ⊗ⱼ translateDatum x j` of the translated integral vacua is invariant too: under the
 Weil actions of the theta kernels `D.liftKernel ϑ`, every tuple `b j ∈ D.levelX j` with `b m = 1`
 fixes it. -/
-lemma IsChainDatum.isInvariant_plainTensor {ϑ : D.Twist} {Ψ : D.Translations →₀ ℂ}
+lemma IsChainDatum.isInvariant_plainTensor {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
     (hΨ : IsChainDatum ϑ Ψ) : (plainTensor Ψ).IsInvariant ϑ := by
   let pr : D.ChainTensor →ₗ[ℂ] D.ChainTensor := TensorChain.map
     (fun i ↦ map (vacuumProjFinPart (D.homX (2 * i)) D.piNPlaces)
@@ -439,7 +439,7 @@ That is: the tuples of translations in its support are admissible for `q N`, its
 away from `q`, their conjugates have `ℓ¹`-norm at most `exp (x ^ 60)` if `ϑ.Q` is empty, and its
 plain tensor `∑ x, Ψ x • ⊗ⱼ translateDatum x j`, with no gluing, is invariant under all the levels
 `D.levelX j` at once. -/
-lemma IsChainDatum.isWeakChainDatum {ϑ : D.Twist} {Ψ : D.Translations →₀ ℂ}
+lemma IsChainDatum.isWeakChainDatum {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
     (hΨ : IsChainDatum ϑ Ψ) :
     IsWeakChainDatum ϑ Ψ where
   support_subset x hx j k w hw :=

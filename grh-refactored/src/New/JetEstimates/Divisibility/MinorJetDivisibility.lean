@@ -1,5 +1,6 @@
 module
 
+public import New.YoungDiagram.TruncatedDiagramCounts
 public import Lib.GLn.SchurModule.SchurMatrix
 public import New.JetEstimates.Divisibility.NullFrames
 public import New.ThetaFunction.FormalGroup.ThetaProducts
@@ -400,23 +401,6 @@ section Predicted
 
 variable {Φ : Type} [Fintype Φ] [DecidableEq Φ] (d p : ℕ) (pr : ℕ → Φ → Φ) (κ : Φ → ℕ → ℕ) (N : ℕ)
 
-/-- The number `a_τ` of columns of height one at `τ`, among the heights below `N`. Here `κ τ h` is
-the number of columns of height `h` at the place `τ`. -/
-def heightOneColumns (τ : Φ) : ℕ := ∑ h ∈ range N, if h = 1 then κ τ h else 0
-
-/-- The number `a'_τ` of low columns at `τ`, those whose height is below `N` and is not one. (A
-diagram has no column of height zero; if `κ τ 0 ≠ 0`, these columns count here.) -/
-def lowColumnCount (τ : Φ) : ℕ := ∑ h ∈ range N, if h = 1 then 0 else κ τ h
-
-/-- The number `l_τ` of boxes in the low columns at `τ`, those whose height is below `N` and is not
-one. -/
-def lowBoxCount (τ : Φ) : ℕ := ∑ h ∈ range N, h * if h = 1 then 0 else κ τ h
-
-/-- The diagrams `κ` without their columns of height one at the places of the set `ev`, the marked
-places. -/
-def eraseHeightOne (ev : Finset Φ) (τ : Φ) (h : ℕ) : ℕ :=
-  if h = 1 ∧ τ ∈ ev then 0 else κ τ h
-
 /-- The predicted divisibility at a prime `p`. Let `a_τ` be the number of columns of
 height one, `a'_τ` the number of the other columns and `l_τ` the number of boxes in these, all
 among the heights below `N`. With `τ' = pr e τ` the predicted divisibility is
@@ -442,11 +426,6 @@ noncomputable def deductionAt [Fact d.Prime] (e : ℕ) : ℝ :=
   if e ∈ partnerExponents d p then ∑ τ : Φ, deductionTerm p κ N ∅ τ (pr e τ) e else 0
 
 omit [Fintype Φ] in
-lemma eraseHeightOne_empty : eraseHeightOne κ ∅ = κ := by
-  ext τ h
-  simp [eraseHeightOne]
-
-omit [Fintype Φ] in
 /-- The deduction term without marked places, in terms of the numbers of columns of height one, of
 low columns (those of other height) and of boxes in the low columns. -/
 lemma deductionTerm_empty (τ τ' : Φ) (e : ℕ) :
@@ -468,17 +447,6 @@ lemma deductionTerm_eraseHeightOne (marked : Finset Φ) (τ τ' : Φ) (e : ℕ) 
   have h_low (σ : Φ) (h : ℕ) : (if h = 1 then 0 else eraseHeightOne κ marked σ h) =
       if h = 1 then 0 else κ σ h := by grind [eraseHeightOne]
   simp only [deductionTerm, h_one, h_low]
-
-omit [DecidableEq Φ] in
-/-- The number `boxes κ N` of boxes in the columns of height below `N` is the sum over the places
-`τ` of `heightOneColumns κ N τ`, the columns of height one, and `lowBoxCount κ N τ`, the boxes in
-the columns of other height below `N`. -/
-lemma boxes_eq_sum :
-    (boxes κ N : ℝ) = ∑ τ : Φ, (heightOneColumns κ N τ + lowBoxCount κ N τ : ℝ) := by
-  have h_split (τ : Φ) (h : ℕ) :
-      h * κ τ h = (if h = 1 then κ τ h else 0) + h * if h = 1 then 0 else κ τ h := by grind
-  simp only [boxes, heightOneColumns, lowBoxCount, ← Nat.cast_add, ← Nat.cast_sum,
-    ← sum_add_distrib, ← h_split]
 
 lemma deductionAt_nonneg [Fact d.Prime] (e : ℕ) : 0 ≤ deductionAt d p pr κ N e := by
   simp only [deductionAt, deductionTerm_empty]

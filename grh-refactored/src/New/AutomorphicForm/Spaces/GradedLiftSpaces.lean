@@ -223,3 +223,27 @@ end RowKernel
 end New.Data
 
 end
+
+@[expose] public section
+
+noncomputable section
+
+namespace New.Data
+
+open TensorProduct Seesaw Prod Space Ideal Weil Matrix Grading Finset Modulus TensorChain
+open scoped NumberField
+
+variable {P : Parameters} (D : Data P)
+
+/-- The norm-one adele `D.latticeScale j = (a / ā) ^ ⌈(m - j) / 2⌉`, where `a = D.ideleA` and
+`m = 2 ϱ + 2` is the length of the chain, gains one factor `a / ā` from `j = 2 i + 2` to `j = 2 i`
+when `i ≤ ϱ`. -/
+lemma latticeScale_two_mul {i : ℕ} (hi : i ≤ D.ϱ) :
+    D.latticeScale (2 * i) = divStar D.ideleA * D.latticeScale (2 * i + 2) := by
+  have h_m : D.m = 2 * D.ϱ + 2 := D.m_eq_two_mul_varrho_add_two
+  have h_exp : (D.m - 2 * i + 1) / 2 = (D.m - (2 * i + 2) + 1) / 2 + 1 := by lia
+  rw [latticeScale, latticeScale, h_exp, pow_succ']
+
+end New.Data
+
+end

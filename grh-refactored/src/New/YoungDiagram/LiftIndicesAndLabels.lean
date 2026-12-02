@@ -1,6 +1,7 @@
 module
 
 public import Lib.LocalGL.Shintani.LabelCharacters
+public import New.Setting.LiftIndices
 public import New.NumberTheory.Fields.LiftWeightsLevelsAndTwists
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceFamily
 
@@ -219,16 +220,6 @@ namespace Data
 variable {P : Parameters} (D : Data P) (j : ℕ) (τ : D.Φ) (i : Fin 2)
 
 /-! ### Index types -/
-
-/-- The number ϱ = ⌊m/2⌋ − 1 of hyperbolic planes of Y₀, where m is the number of lifts. -/
-def ϱ : ℕ := D.m / 2 - 1
-
-/-- The basis indices of X_j other than the last: a set with n_j − 1 elements. -/
-abbrev InitIndex : Type := Fin (D.n j - 1)
-
-/-- The basis index set of X_j: n_j − 1 indices together with one extra point for the last basis
-vector. -/
-abbrev X : Type := D.InitIndex j ⊕ Unit
 
 /-- The shape of Y₀: ϱ = `New.Data.ϱ` hyperbolic planes, the basis indices of X₀, and the last
 of them as distinguished index. -/

@@ -20,7 +20,7 @@
 | `New.Data.hasLogBound_add` | New.Setting.Magnitudes | 共有（上界・下界） |
 | `New.Data.hasLogBound_f` | New.Setting.Magnitudes | 共有（上界・下界） |
 | `New.Data.hasLogBound_mul` | New.Setting.Magnitudes | 共有（上界・下界） |
-| `New.Data.indexLe_normalizedPoincare` | New.UpperBound.TheoremAIndex | 上界の根 |
+| `New.Data.indexLe_normalizedPoincare` | New.UpperBound.NormalizedPoincare | 上界の根 |
 | `New.Data.integral_forms_long` | New.LowerBound.Twist.LongForms | 下界の根 |
 | `New.Data.le_constantBound` | New.Setting.Magnitudes | 共有（上界・下界） |
 | `New.Data.le_of_hasLogBound` | New.Setting.Magnitudes | 共有（上界・下界） |
@@ -28,7 +28,7 @@
 | `New.Data.normSqAt_targetLattice` | New.ThetaLift.TargetLattice | 共有（下界） |
 | `New.Data.range_normalizedPoincare` | New.UpperBound.NormalizedPoincare | 推論の段だけ |
 | `New.Data.scale_inequalities` | New.Setting.Magnitudes | 共有（上界・下界） |
-| `New.Data.span_short_integralRamified_eq_top` | New.UpperBound.TheoremASpanning | 上界の根 |
+| `New.Data.span_short_integralRamified_eq_top` | New.UpperBound.NormalizedPoincare | 上界の根 |
 | `New.Data.targetDim_pos` | New.PoincareMap.NearIsometry.ReductionNearIsometry | 共有（上界） |
 | `New.TwistedLattice.IndexLe.mono` | New.Lattice.TwistedLattice | 推論の段だけ |
 | `New.TwistedLattice.covolumeLe_of_normSqAt_le` | New.Lattice.TwistedLattice | 共有（下界） |

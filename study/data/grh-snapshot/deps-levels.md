@@ -4,45 +4,43 @@
 
 ## 1. 宣言の依存は、import の推移閉包に入っているか
 
-- 宣言の辺から作ったモジュールの組：18811。import の推移閉包の組：149535（宣言で実際に使われる組の割合 12.6%）
+- 宣言の辺から作ったモジュールの組：19337。import の推移閉包の組：157746（宣言で実際に使われる組の割合 12.3%）
 - 閉包の外の組：1（0 でなければ材料の誤り）
 
 ## 2. 直接の import の分類（ファイルの水準）
 
-直接の import（本体どうし）：4797
+直接の import（本体どうし）：4639
 
 | 分類 | 本数 | 割合 |
 |---|---:|---:|
-| 直接使う | 2824 | 58.9% |
-| 経由で要る | 60 | 1.3% |
-| 要らない候補 | 1913 | 39.9% |
+| 直接使う | 2808 | 60.5% |
+| 経由で要る | 64 | 1.4% |
+| 要らない候補 | 1767 | 38.1% |
 
 「要らない候補」は、宣言の依存からは要らないが、記法・属性・`simp` の集合・インスタンスのためかもしれない。`lake shake` で確かめる前の候補。
 
-要らない候補の多いフォルダ（import する側）：`New.LowerBound` 352、`New.ThetaLift` 329、`New.AutomorphicForm` 220、`New.PoincareMap` 199、`New.Spanning` 106、`New.GoodTwists` 93、`New.UpperBound` 92、`New.NumberTheory` 88、`New.JetEstimates` 88、`New.Lattice` 58
+要らない候補の多いフォルダ（import する側）：`New.LowerBound` 345、`New.ThetaLift` 342、`New.AutomorphicForm` 223、`New.PoincareMap` 187、`New.JetEstimates` 100、`New.NumberTheory` 93、`New.GoodTwists` 91、`New.Lattice` 58、`New.Exchange` 55、`New.Spanning` 48
 
 ## 3. ディレクトリの水準
 
-- フォルダ（2 段目）：39。import から作ったフォルダの辺：321。宣言から作った辺：301
-- import にだけある辺（その import を通って宣言を直接は使わない）：61。宣言にだけある辺（直接の import は無く、推移的に届いて使う）：41
+- フォルダ（2 段目）：39。import から作ったフォルダの辺：304。宣言から作った辺：302
+- import にだけある辺（その import を通って宣言を直接は使わない）：54。宣言にだけある辺（直接の import は無く、推移的に届いて使う）：52
 - 輪（2 つ以上のフォルダの強連結成分）：import の水準 1、宣言の水準 1
     - import：12 フォルダ：`Lib.Adelic`、`Lib.ClassField`、`Lib.Cohomology`、`Lib.DiscreteSeries`、`Lib.GLn`、`Lib.GaloisRep`、`Lib.LocalGL`、`Lib.PadicComparison`、`Lib.PadicHodge`、`Lib.Shimura`、`Lib.SiegelWeil`、`Lib.Weil`
     - 宣言：12 フォルダ：`Lib.Adelic`、`Lib.ClassField`、`Lib.Cohomology`、`Lib.DiscreteSeries`、`Lib.GLn`、`Lib.GaloisRep`、`Lib.LocalGL`、`Lib.PadicComparison`、`Lib.PadicHodge`、`Lib.Shimura`、`Lib.SiegelWeil`、`Lib.Weil`
 
 import にだけある辺（上位 20。数は import の本数）：
 
-- `New.Exchange` → `New.NumberTheory`：11
+- `New.Exchange` → `New.NumberTheory`：12
 - `New.ThetaLift` → `Lib.Shimura`：9
-- `New.Exchange` → `New.AutomorphicForm`：8
-- `New.Spanning` → `New.ThetaLift`：8
+- `New.Exchange` → `New.AutomorphicForm`：7
 - `New.GoodTwists` → `New.PoincareMap`：7
 - `New.LowerBound` → `Lib.Shimura`：7
-- `New.Spanning` → `Lib.Shimura`：7
 - `New.Exchange` → `New.YoungDiagram`：6
 - `New.Exchange` → `New.ThetaLift`：6
-- `New.JetEstimates` → `New.YoungDiagram`：6
 - `New.YoungDiagram` → `Lib.ClassField`：6
 - `New.JetEstimates` → `New.Lattice`：5
+- `New.Spanning` → `Lib.Shimura`：5
 - `Lib.DiscreteSeries` → `Lib.Shimura`：4
 - `Lib.Weil` → `Lib.Cohomology`：4
 - `New.NumberTheory` → `Lib.Shimura`：4
@@ -51,17 +49,24 @@ import にだけある辺（上位 20。数は import の本数）：
 - `Lib.Adelic` → `Lib.Cohomology`：2
 - `Lib.Cohomology` → `Lib.Adelic`：2
 - `New.Setting` → `Lib.Weil`：2
+- `New.Exchange` → `New.Setting`：2
+- `New.YoungDiagram` → `New.Lattice`：2
 
 宣言にだけある辺（上位 20。数は宣言の辺の本数）：
 
+- `New.UpperBound` → `Lib.Adelic`：1801
+- `New.UpperBound` → `Lib.General`：941
 - `New.Spanning` → `Lib.DiscreteSeries`：673
 - `New.GoodTwists` → `Lib.Cohomology`：501
 - `Lib.Cohomology` → `Lib.PadicHodge`：380
+- `New.Spanning` → `New.Setting`：334
+- `New.UpperBound` → `Lib.GLn`：261
 - `Lib.PadicComparison` → `Lib.ClassField`：150
 - `New.OneSidedBound` → `New.Setting`：132
-- `New.MainInequality` → `New.Setting`：69
+- `New.Spanning` → `Lib.Weil`：83
+- `New.MainInequality` → `New.Setting`：71
+- `New.ThetaLift` → `Lib.DiscreteSeries`：70
 - `New.Exchange` → `Lib.DiscreteSeries`：68
-- `New.ThetaLift` → `Lib.DiscreteSeries`：66
 - `New.AutomorphicForm` → `Lib.DiscreteSeries`：53
 - `Lib.PadicHodge` → `Lib.Adelic`：52
 - `New.ThetaFunction` → `Lib.ClassField`：48
@@ -69,9 +74,4 @@ import にだけある辺（上位 20。数は import の本数）：
 - `Lib.CM` → `Lib.Adelic`：45
 - `Lib.Shimura` → `Lib.GaloisRep`：37
 - `Lib.Cyclotomic` → `Lib.Adelic`：22
-- `Lib.SiegelWeil` → `Lib.GLn`：19
-- `Lib.CM` → `Lib.Weil`：13
-- `Lib.GaloisRep` → `Lib.Cohomology`：13
-- `New.Main` → `Statements`：10
-- `Lib.Weil` → `Lib.Base`：9
 

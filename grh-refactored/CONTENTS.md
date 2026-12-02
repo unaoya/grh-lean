@@ -16,6 +16,7 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 - `New/Setting/Magnitudes` (354): Logarithmic bounds for the sizes of the data
 - `New/Setting/ScaleAndTowerBounds` (49): Bounds for the scales and the tower exponent
 - `New/Setting/ResidueCharacterOrder` (17): The residue character order bound
+- `New/Setting/LiftIndices` (12): Stage indices and the number of lifts
 
 **`CMConstants`**
 
@@ -28,23 +29,25 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 **`Fields`**
 
-- `New/NumberTheory/Fields/ChosenIdeles` (32): Ideles for the chosen places
+- `New/NumberTheory/Fields/ChosenIdeles` (82): Ideles for the chosen places
 - `New/NumberTheory/Fields/IntegralVectorCounts` (26): Counting integral vectors with bounded conjugates
 - `New/NumberTheory/Fields/PadicPlaces` (11): Transport of p-adic places
 - `New/NumberTheory/Fields/PrimeDecomposition` (538): Different and prime decomposition of the CM field E = K(ζ)
-- `New/NumberTheory/Fields/WeilData` (347): Weil data of the CM field E = K(ζ) and the number s₀
+- `New/NumberTheory/Fields/WeilData` (350): Weil data of the CM field E = K(ζ) and the number s₀
 - `New/NumberTheory/Fields/ChosenPlaces` (265): Chosen places, characters of given weight and sizes of the different
 - `New/NumberTheory/Fields/LiftWeightsLevelsAndTwists` (180): Weight bounds, the level N, and twists and m-fold twists for chains of lifts
 - `New/NumberTheory/Fields/CriticalPairs` (92): Critical pairs and their lift ranks
-- `New/NumberTheory/Fields/MarkedPlaces` (472): Marked sets of finite places and exceptional primes
+- `New/NumberTheory/Fields/FrobeniusCycles` (19): Cycles of ring maps related by Frobenius
+- `New/NumberTheory/Fields/MarkedPlaces` (487): Marked sets of finite places and exceptional primes
 - `New/NumberTheory/Fields/LevelPrimePlaces` (107): Places above the level prime
+- `New/NumberTheory/Fields/LevelPrimeCharacters` (99): Points at the level prime and values of lift characters
 
 **`Fields/ChosenPlaces`**
 
 - `New/NumberTheory/Fields/ChosenPlaces/ArchimedeanGeneratorNorm` (26): The archimedean norm of the chosen-place product
 - `New/NumberTheory/Fields/ChosenPlaces/ChosenPlaceFamily` (9): The finite family of chosen places
 - `New/NumberTheory/Fields/ChosenPlaces/ChosenResidueGroupOrders` (106): Chosen places and the product of residue group orders
-- `New/NumberTheory/Fields/ChosenPlaces/ChosenPlaceIdeal` (30): The ideal of the chosen places
+- `New/NumberTheory/Fields/ChosenPlaces/ChosenPlaceIdeal` (50): The ideal of the chosen places
 - `New/NumberTheory/Fields/ChosenPlaces/CriticalPairRamification` (29): Chosen places for critical pairs
 - `New/NumberTheory/Fields/ChosenPlaces/PadicGeneratorNorm` (16): The p-adic size of the chosen-level generator
 - `New/NumberTheory/Fields/ChosenPlaces/TwistConductorPlaces` (20): Primes in the support of tame twists
@@ -65,6 +68,9 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 - `New/NumberTheory/Fields/SplitLevel/SplitPrimeValuations` (20): Valuations at the split level prime
 - `New/NumberTheory/Fields/SplitLevel/Residues` (132): Residues at a split level
 - `New/NumberTheory/Fields/SplitLevel/SquarefreeIdeles` (18): Split squarefree ideles
+- `New/NumberTheory/Fields/SplitLevel/ScalarFinAtPlace` (12): Local components of central scalars
+- `New/NumberTheory/Fields/SplitLevel/EmbeddedMatrices` (122): Matrices supported at split places and determinant characters
+- `New/NumberTheory/Fields/SplitLevel/ResidueData` (225): Direct and glued data on matrices at split places
 
 **`LValues/TwistRatio`**
 
@@ -75,8 +81,9 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 - `New/NumberTheory/Size/LocalPrimeSums` (19): Local summands for prime sums
 - `New/NumberTheory/Size/PrimeSumBounds` (78): Bounds for the size of the prime sums
-- `New/NumberTheory/Size/PrimeLossBounds` (236): Prime gains and loss bounds
-- `New/NumberTheory/Size/PrimeSumRemainder` (176): Prime sums: main amount, expected value and total remainder
+- `New/NumberTheory/Size/PrimeLossBounds` (246): Prime gains and loss bounds
+- `New/NumberTheory/Size/PrimeSumRemainder` (260): Prime sums: main amount, expected value and total remainder
+- `New/NumberTheory/Size/ExceptionalPrimeBounds` (74): Numerical bounds for the degree and the residue field at exceptional primes
 
 **`Twist`**
 
@@ -99,33 +106,36 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 - `New/Lattice/StandardLines` (423): The standard lattice of a graded space, line by line
 - `New/Lattice/Sandwich` (166): Bounds for the lattices of points on graded spaces
 - `New/Lattice/TwistedLattice` (294): Twisted lattices
+- `New/Lattice/ParahoricCosets` (8): Cosets of a parahoric with two blocks
 
 ### ElementaryDivisors: Elementary divisors of a Hecke operator on polynomial forms over a local ring (no automorphic forms)
 
 - `New/ElementaryDivisors/InvariantAverage` (647): An average on polynomials in the entries of a matrix
 - `New/ElementaryDivisors/PieriCone` (396): The Pieri cone, the step map and the slab: interlacing and volume of the cone
-- `New/ElementaryDivisors/TwistingData` (256): Frobenius cycles, the twisted action of GL_k(W), depth and defect
+- `New/ElementaryDivisors/TwistingData` (245): Frobenius cycles, the twisted action of GL_k(W), depth and defect
 - `New/ElementaryDivisors/DeepForms` (605): Few forms have only deep translates
 - `New/ElementaryDivisors/RootLemma` (657): Gauss filtrations, Stepanov's count and the root lemma
 - `New/ElementaryDivisors/DefectCount` (732): The dimension of the forms of bounded defect
-- `New/ElementaryDivisors/Edges` (464): Edges, halfway lattices and duality
+- `New/ElementaryDivisors/Edges` (463): Edges, halfway lattices and duality
 - `New/ElementaryDivisors/FrobeniusFactors` (542): The substitution by Frobenius powers of generic matrices; weight and defect
 - `New/ElementaryDivisors/AveragingMap` (418): Averaging: removing the terms of large defect in all Levi translates at once
 - `New/ElementaryDivisors/ElementaryDivisorTheorem` (874): Elementary divisors of the edge Hecke operator
-- `New/ElementaryDivisors/HeckeEdges` (453): Edges indexing Hecke cosets
 
 ### YoungDiagram: Labels and index types, weights, parameters, identities for the diagrams
 
 - `New/YoungDiagram/InsertBlock` (194): Inserting a block into a parameter
-- `New/YoungDiagram/LiftIndicesAndLabels` (194): Good labels, index types of hermitian spaces, the group 𝖦 and idempotent e₀
+- `New/YoungDiagram/LiftIndicesAndLabels` (192): Good labels, index types of hermitian spaces, the group 𝖦 and idempotent e₀
 - `New/YoungDiagram/LabelsAndIndexTypes` (12): Row indices from numbers
-- `New/YoungDiagram/LiftRanks` (24): Ranks and the number of lifts
+- `New/YoungDiagram/LiftRanks` (16): Ranks and the number of lifts
 - `New/YoungDiagram/Parameters` (684): Index sets, signs and parameters of the grids; the parameters of every step correspond
 - `New/YoungDiagram/SteepParameters` (13): Steep parameters for discrete series
 - `New/YoungDiagram/TargetParameter` (34): Gap bounds for the target parameter
 - `New/YoungDiagram/Weights` (386): Harish-Chandra parameters, weights and lift diagrams of the definite spaces
 - `New/YoungDiagram/SourceDiagramBoxes` (13): Box bound for the source diagram
 - `New/YoungDiagram/SteepNumbering` (108): Steep numbering of the grid parameters
+- `New/YoungDiagram/TruncatedDiagramCounts` (109): Counts in truncated diagrams
+- `New/YoungDiagram/MarkedDiagramCounts` (41): Bounds for the low columns inducing marked places
+- `New/YoungDiagram/RowSize` (106): Sizes of the rows of the lift diagrams
 
 **`RegularParameters`**
 
@@ -143,6 +153,11 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 - `New/AutomorphicForm/GoodProjection` (52): The good projection after translation
 - `New/AutomorphicForm/HeckeEigensystems` (342): Spherical Hecke operators away from the level, and eigensystems
 - `New/AutomorphicForm/GoodFormMultiplicities` (127): Multiplicities of good forms
+- `New/AutomorphicForm/ExponentialSupremum` (49): Exponential bounds and nonnegative extended suprema
+- `New/AutomorphicForm/GaugeBounds` (28): Arithmetic with p-adic gauge bounds
+- `New/AutomorphicForm/HeckeEdges` (393): Edges indexing Hecke cosets
+- `New/AutomorphicForm/MarkedHeckeOperators` (40): Scaled Hecke operators at marked places
+- `New/AutomorphicForm/HeckeEdgeCoordinates` (312): Elementary divisor bound for the scaled Hecke operator via edges
 
 **`ClassCounts`**
 
@@ -153,24 +168,26 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 - `New/AutomorphicForm/Levels/ChosenLevel` (51): The level at the chosen places and its stabilisers
 - `New/AutomorphicForm/Levels/IntegralAsCosetSum` (317): Integrals over a quotient as finite sums over cosets with controlled multiplicity
-- `New/AutomorphicForm/Levels/SourceLevel` (42): Levels of the source spaces
+- `New/AutomorphicForm/Levels/SourceLevel` (62): Levels of the source spaces
 - `New/AutomorphicForm/Levels/SourceLevelMembership` (30): Membership in the level of the source spaces
-- `New/AutomorphicForm/Levels/TwistLevels` (58): Levels at the chosen and twisting places
+- `New/AutomorphicForm/Levels/TwistLevels` (149): Levels at the chosen and twisting places
 - `New/AutomorphicForm/Levels/ExchangeModuli` (75): Twist levels for the exchange
 - `New/AutomorphicForm/Levels/FirstFactorModulus` (57): Level modulus bound for the first factors
 - `New/AutomorphicForm/Levels/TwistLevelContainment` (22): The chosen level and trivial components at twisting places
+- `New/AutomorphicForm/Levels/UpOperator` (76): The Up operator on a marked lattice
+- `New/AutomorphicForm/Levels/LevelPrimeSourceForms` (188): Source forms and the Up operator at the level prime
+- `New/AutomorphicForm/Levels/LevelPrimeColength` (156): Colength after changing the source lattice and applying Up
 
 **`RamifiedSourceForms`**
 
-- `New/AutomorphicForm/RamifiedSourceForms/ScalarFinAtPlace` (12): Local components of central scalars
-- `New/AutomorphicForm/RamifiedSourceForms/RamificationProjection` (393): The ramified subspace of source forms
+- `New/AutomorphicForm/RamifiedSourceForms/RamificationProjection` (394): The ramified subspace of source forms
 - `New/AutomorphicForm/RamifiedSourceForms/Integrality` (18): Integral ramified source forms
 - `New/AutomorphicForm/RamifiedSourceForms/ScalingPrimitives` (62): Cyclic primitives for the scaling action
 
 **`Spaces`**
 
-- `New/AutomorphicForm/Spaces/GradedLiftSpaces` (150): Hermitian spaces for the lift and its target
-- `New/AutomorphicForm/Spaces/LiftTowerGrading` (16): Grading of the spaces in the lift tower
+- `New/AutomorphicForm/Spaces/GradedLiftSpaces` (163): Hermitian spaces for the lift and its target
+- `New/AutomorphicForm/Spaces/LiftTowerGrading` (96): Grading of the spaces in the lift tower
 
 ### ThetaFunction: The formal group and the exponential factor, the integral vacuum
 
@@ -185,7 +202,7 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 **`Vacuum`**
 
 - `New/ThetaFunction/Vacuum/AdelicRepresentatives` (61): Rational representatives for finite adelic congruences
-- `New/ThetaFunction/Vacuum/TightFrames` (596): Scale of theta Taylor series, tight frames, jet series along lines
+- `New/ThetaFunction/Vacuum/TightFrames` (593): Scale of theta Taylor series, tight frames, jet series along lines
 - `New/ThetaFunction/Vacuum/IntegralVacuum` (455): The integral vacuum θ°: integrality and bounds of its values, standard data at p
 - `New/ThetaFunction/Vacuum/IntegralVacuumLattice` (11): The standard lattice in the integrality subgroup
 - `New/ThetaFunction/Vacuum/Scale` (56): The scale of the Taylor series of a vector
@@ -194,24 +211,29 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 ### ThetaLift: Chains of lifts on the two sides, descent pairs, norms of lifts, the target lattice, pairs of edges and neighbour lattices
 
-- `New/ThetaLift/AdmissibleTranslateCombinations` (355): Admissible combinations of translates
+- `New/ThetaLift/AdmissibleTranslateCombinations` (478): Admissible combinations of translates
 - `New/ThetaLift/AuxiliaryPair` (640): Descent pairs: descent data for theta lifts to definite unitary groups
 - `New/ThetaLift/DescentPairSplitPlaces` (24): Split places away from the descent level
 - `New/ThetaLift/LiftChains` (204): Chains of theta lifts and jointly invariant combinations
-- `New/ThetaLift/LiftLawsModuloN` (545): Direct and mirror data modulo `N`, and the operator `Up`
-- `New/ThetaLift/ColumnLiftData` (522): Column data and restrictions for chains of theta lifts
+- `New/ThetaLift/LiftLawsModuloN` (282): Lift laws for the direct and mirror data and the operator `Up`
+- `New/ThetaLift/ColumnLiftData` (416): Column data and restrictions for chains of theta lifts
 - `New/ThetaLift/RamifiedLiftVanishing` (76): Vanishing of lifts on ramified source forms
 - `New/ThetaLift/RankTwistSpaceCharacter` (13): Characters of definite lifts of even rank
-- `New/ThetaLift/RowLiftData` (407): Row data for chains and descent pairs
-- `New/ThetaLift/RowChain` (351): The chain of theta lifts ι_μ along the spaces Y_j: level, character and 𝖦-equivariance
-- `New/ThetaLift/GoodProjectionLifts` (66): Translated projections and the good lift
+- `New/ThetaLift/RowLiftData` (523): Row data for chains and descent pairs
+- `New/ThetaLift/RowChain` (419): The chain of theta lifts ι_μ along the spaces Y_j: level, character and 𝖦-equivariance
+- `New/ThetaLift/GoodProjectionLifts` (210): Translated projections and the good lift
 - `New/ThetaLift/TargetLattice` (47): Target lattice of a theta lift
 - `New/ThetaLift/TranslationSupport` (63): Admissible translations and their support
 - `New/ThetaLift/ChainDatumExpansion` (287): Two invariant sums of translates attached to a chain datum
+- `New/ThetaLift/FinalRestriction` (84): Restriction at the end of the columns of lifts
 
 **`Chain`**
 
 - `New/ThetaLift/Chain/RowChainLift` (18): Row-chain theta lift
+- `New/ThetaLift/Chain/KernelGauge` (49): Kernel data with a given p-adic gauge bound
+- `New/ThetaLift/Chain/ChainValuation` (133): p-adic gauge bounds for chains of theta lifts and restrictions to `Y_m`
+- `New/ThetaLift/Chain/HeckeTransfer` (342): Hecke transfer along a chain of lifts
+- `New/ThetaLift/Chain/LiftsAtLevelPrime` (169): Direct lifts and the Up operator at the level prime
 
 **`Descent`**
 
@@ -222,9 +244,11 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 **`EdgePairs`**
 
 - `New/ThetaLift/EdgePairs/Evaluation` (734): Evaluation along a pair of edges
-- `New/ThetaLift/EdgePairs/NeighbourLattice` (758): The neighbour lattice of a pair of edges
+- `New/ThetaLift/EdgePairs/NeighbourLattice` (744): The neighbour lattice of a pair of edges
 - `New/ThetaLift/EdgePairs/NeighbourVacuum` (249): The vacuum of the neighbour lattice
-- `New/ThetaLift/EdgePairs/AdmissibleEvaluation` (528): Finite evaluation of edge pairs takes translates of the vacuum to admissible combinations
+- `New/ThetaLift/EdgePairs/AdmissibleEvaluation` (547): Finite evaluation of edge pairs takes translates of the vacuum to admissible combinations
+- `New/ThetaLift/EdgePairs/BesselConstantTerms` (248): Products of constant terms along two lifts
+- `New/ThetaLift/EdgePairs/CompositeThetaIntegral` (145): Theta integrals for composites of two lifts
 
 **`GoodLifts`**
 
@@ -260,7 +284,10 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 **`Divisibility`**
 
 - `New/JetEstimates/Divisibility/NullFrames` (380): The change of directions
-- `New/JetEstimates/Divisibility/MinorJetDivisibility` (536): Divisibility of the jets of a series with the normal form along products of minors
+- `New/JetEstimates/Divisibility/MinorJetDivisibility` (521): Divisibility of the jets of a series with the normal form along products of minors
+- `New/JetEstimates/Divisibility/JetExponent` (265): A lower bound for the divisibility bound by the gain
+- `New/JetEstimates/Divisibility/NeighborLiftValuation` (243): Divisibility of one lift at a neighboring point
+- `New/JetEstimates/Divisibility/StandardLiftValuation` (26): Divisibility of a lift with a standard datum
 
 **`HeckeValues`**
 
@@ -271,12 +298,13 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 - `New/JetEstimates/Kernels/GaloisJetBounds` (573): Galois conjugates of jets of theta functions and archimedean bounds for jets
 - `New/JetEstimates/Kernels/Substitutions` (12): Two-sided substitution in polynomials in matrix entries
-- `New/JetEstimates/Kernels/ThetaLiftGauge` (340): p-adic gauge bounds for one theta lift and data from functions modulo an ideal
+- `New/JetEstimates/Kernels/ThetaLiftGauge` (304): p-adic gauge bounds for one theta lift and data from functions modulo an ideal
 - `New/JetEstimates/Kernels/DefiniteKernelSize` (225): Rational equivariance, integrality and size of definite theta kernels
+- `New/JetEstimates/Kernels/LevelPrimeLiftValuation` (85): Gauge bounds for direct data at the level prime
 
 **`Sharpness`**
 
-- `New/JetEstimates/Sharpness/NearPairs` (324): Near pairs of `b`-places and the losses in the sharpness bound
+- `New/JetEstimates/Sharpness/NearPairs` (314): Near pairs of `b`-places and the losses in the sharpness bound
 - `New/JetEstimates/Sharpness/OneCurve` (318): Derivatives of integral expansions
 - `New/JetEstimates/Sharpness/LeastValuation` (472): Least valuations of coefficients of theta products
 - `New/JetEstimates/Sharpness/Couplings` (446): Least valuations along couplings
@@ -285,7 +313,7 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 **`Vacuum`**
 
-- `New/JetEstimates/Vacuum/IntegralJetsAndStandardData` (197): Integrality of jets of theta products and stability of standard data
+- `New/JetEstimates/Vacuum/IntegralJetsAndStandardData` (189): Integrality of jets of theta products and stability of standard data
 - `New/JetEstimates/Vacuum/Divisibility` (145): Integrality and divisibility of the derivatives of standard data
 
 ### Exchange: The exchange identity
@@ -384,7 +412,7 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 **`NearIsometry`**
 
 - `New/PoincareMap/NearIsometry/SecondMomentNearIsometry` (102): The Poincaré map on good forms
-- `New/PoincareMap/NearIsometry/ReductionNearIsometry` (23): Positivity of the target dimension
+- `New/PoincareMap/NearIsometry/ReductionNearIsometry` (10): Positivity of the target dimension
 
 **`PoincareSeries`**
 
@@ -491,48 +519,44 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 ### UpperBound: Theorem A: the seesaw identity, the size of the composite lift, its divisibility
 
-- `New/UpperBound/NormalizedPoincare` (41): The normalized Poincaré map
-- `New/UpperBound/TheoremAIndex` (71): Theorem A(b): index of the normalized images
-- `New/UpperBound/TheoremASpanning` (43): Theorem A(a): short integral lifts span the ramified source
+- `New/UpperBound/NormalizedPoincare` (135): The normalized Poincaré map
+- `New/UpperBound/ProjectedPoincare` (26): The projected Poincaré map
+- `New/UpperBound/TheoremAIndex` (40): Integrality of a projected Poincaré form at one prime
+- `New/UpperBound/ProjectedPoincareNorm` (74): Squared norm of the projected Poincaré lift
+- `New/UpperBound/TheoremASpanning` (23): Integral ramified forms with bounded projected lifts
 
 **`Divisibility`**
 
-- `New/UpperBound/Divisibility/ChainValuation` (138): p-adic gauge bounds for chains of theta lifts and restrictions to `Y_m`
-- `New/UpperBound/Divisibility/JetExponent` (340): A lower bound for the divisibility bound by the gain
-- `New/UpperBound/Divisibility/LocalDivisibility` (265): The divisibility of the composite lift at each prime
-- `New/UpperBound/Divisibility/RamifiedSources` (46): The ramified source and the local divisibility loss
+- `New/UpperBound/Divisibility/LocalDivisibility` (111): The divisibility of the composite lift at each prime
+- `New/UpperBound/Divisibility/RestrictedChainValuation` (81): Gauge bounds for the restricted chain of lifts
 
 **`Divisibility/ExceptionalPrimes`**
 
-- `New/UpperBound/Divisibility/ExceptionalPrimes/MarkedPrimes` (83): Scaled Hecke operators at marked places
-- `New/UpperBound/Divisibility/ExceptionalPrimes/HeckeEdges` (249): Elementary divisor bound for the scaled Hecke operator via edges
-- `New/UpperBound/Divisibility/ExceptionalPrimes/MarkOperator` (193): Elementary divisors of one scaled Hecke operator on the integral source forms
-- `New/UpperBound/Divisibility/ExceptionalPrimes/ValuationAtNonSplitPrimes` (775): Valuations of lifts at non-split primes
+- `New/UpperBound/Divisibility/ExceptionalPrimes/MarkOperator` (96): Elementary divisors of one scaled Hecke operator on the integral source forms
+- `New/UpperBound/Divisibility/ExceptionalPrimes/ValuationAtNonSplitPrimes` (215): Valuations of lifts at non-split primes
+- `New/UpperBound/Divisibility/ExceptionalPrimes/ExceptionalSourceValuation` (76): Source colength and composite lift at an exceptional prime
 
 **`Divisibility/LevelPrime`**
 
-- `New/UpperBound/Divisibility/LevelPrime/CharactersAtLevel` (2): 
-- `New/UpperBound/Divisibility/LevelPrime/SetupAtLevel` (191): The places `Σ_N` above N and the set-up at p = N
-- `New/UpperBound/Divisibility/LevelPrime/ColengthAtLevel` (187): The colength of source forms at p = N
-- `New/UpperBound/Divisibility/LevelPrime/ValuationAtLevel` (336): N-adic valuation of the lifts between the X_j at the level prime N
+- `New/UpperBound/Divisibility/LevelPrime/ColengthAtLevel` (13): Colength at the level prime
+- `New/UpperBound/Divisibility/LevelPrime/ValuationAtLevel` (66): Divisibility of the composite lift at the level prime
 
 **`Seesaw`**
 
-- `New/UpperBound/Seesaw/EdgePairEvaluation` (56): Finite edge pair evaluation in the tower of spaces
-- `New/UpperBound/Seesaw/LevelIdeles` (65): Valuations of the chosen ideles, and lattices and levels at the chosen places
-- `New/UpperBound/Seesaw/GoodDatum` (482): Evaluated data as admissible combinations of glued translates of the vacuum
-- `New/UpperBound/Seesaw/UnfoldingStages` (1047): Unfolding the chain of lifts: double lifts and the functions of the unfolding
-- `New/UpperBound/Seesaw/WeightedLevelClasses` (244): The outer variables: finitely many classes, with weights
-- `New/UpperBound/Seesaw/SeesawIdentity` (496): The seesaw identity and the top of the chain
+- `New/UpperBound/Seesaw/EdgePairEvaluation` (108): Finite edge pair evaluation in the tower of spaces
+- `New/UpperBound/Seesaw/UnfoldingStages` (365): Unfolding the chain of lifts: double lifts and the functions of the unfolding
+- `New/UpperBound/Seesaw/WeightedLevelClasses` (238): The outer variables: finitely many classes, with weights
+- `New/UpperBound/Seesaw/AdmissibleChainData` (260): Evaluated data as admissible combinations of glued translates of the vacuum
+- `New/UpperBound/Seesaw/SeesawIdentity` (254): The seesaw identity
 
 **`Size`**
 
-- `New/UpperBound/Size/ChainSize` (196): Archimedean size of the chain on the upper column
-- `New/UpperBound/Size/CompositeLiftSize` (175): Archimedean bounds for restricted chains and composite lifts
+- `New/UpperBound/Size/ChainSize` (128): Archimedean size of the chain on the upper column
+- `New/UpperBound/Size/CompositeLiftSize` (123): Archimedean bounds for restricted chains and composite lifts
 
 ### Spanning: Theorem B: few translates of the image of the Poincaré map span almost all of the target
 
-- `New/Spanning/EnoughForms` (157): Theorem B for the translates of the ramified source
+- `New/Spanning/EnoughForms` (99): Theorem B for the translates of the ramified source
 
 **`Abstract`**
 
@@ -568,7 +592,7 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 ### GoodTwists: Regular families of twists exist: congruences, Galois representations, Selmer groups, the local loss, lifting
 
-- `New/GoodTwists/FitTwistsExist` (352): All data have regular families of m-fold twists
+- `New/GoodTwists/FitTwistsExist` (349): All data have regular families of m-fold twists
 - `New/GoodTwists/Statement` (48): Good twist criteria
 
 **`Auxiliary`**
@@ -708,7 +732,7 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 **`Twist`**
 
 - `New/LowerBound/Twist/TargetLatticeVolume` (17): Volume and injectivity for the target lattice
-- `New/LowerBound/Twist/LongForms` (172): Theorem C: integral forms are long
+- `New/LowerBound/Twist/LongForms` (160): Theorem C: integral forms are long
 
 **`TwistRatios`**
 
@@ -717,7 +741,7 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 ### The main inequality and the last files
 
 - `New/Criterion` (55): The one-sided criterion for a zero-free half-plane
-- `New/MainInequality` (115): The main inequality
+- `New/MainInequality` (77): The main inequality
 - `New/OneSidedBound` (201): The one-sided bound, and the theorem in half-plane form
 - `New/Main` (34): From non-vanishing in Re s > 1/2 to zeros on the critical line
 

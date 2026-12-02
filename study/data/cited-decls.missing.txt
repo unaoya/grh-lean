@@ -36,6 +36,8 @@ c_P	data-roles.json
 completedRiemannZeta	endgame-grh.tex
 completedRiemannZeta_one_sub	endgame-grh.tex
 core_notes	twist-position.json
+divisibilityError	mainproof.tex
+divisibilityError_nonneg	mainproof.tex
 eventually_primeError_le_rpow	endgame-grh.tex
 exists_colengthDvd_gaugeLe_compositeLift	mainproof.tex
 exists_coprime_isTightFrame_sq	names.json
@@ -49,6 +51,11 @@ gain_p	quantities.json
 le_exp_log	mainproof.tex
 leftInverse	mainproof.tex
 left_ne_zero_of_mul	endgame-grh.tex
+localRamifiedSourceModule_spec	mainproof.tex
+longRow	mainproof.tex
+lowBoxes	mainproof.tex
+lowColumns	mainproof.tex
+normalizedPoincare_mem_integralVectors	mainproof.tex
 propext	endgame-grh.tex
 rd_E	data-roles.json
 rename	mainproof.tex
@@ -58,5 +65,8 @@ riemannZeta_def_of_ne_zero	endgame-grh.tex
 rowSizeSum_j	quantities.json
 s_fin	quantities.json
 s_main	quantities.json
+seesawDatumNormalization	mainproof.tex
+seesaw_identity_atCutScale	mainproof.tex
 sorry	endgame-grh.tex
+sum_divisibilityError_mul_log_le	mainproof.tex
 unfoldStage_eq_zero_of_liftInPairs_eq_zero	mainproof.tex

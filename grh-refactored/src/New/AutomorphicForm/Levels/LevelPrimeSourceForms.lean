@@ -1,26 +1,15 @@
 module
 
 public import New.AutomorphicForm.RamifiedSourceForms.ScalingPrimitives
-public import New.NumberTheory.Fields.LevelPrimePlaces
-public import New.ThetaLift.ColumnLiftData
+public import New.NumberTheory.Fields.LevelPrimeCharacters
+public import New.AutomorphicForm.Levels.UpOperator
 
 /-!
-# The places `Σ_N` above N and the set-up at p = N
+# Source forms and the Up operator at the level prime
 
-This file sets up the case `p = N`. It defines the set `Σ_N` of the conjugates of the places above
-`N` that `ιₚ` induces, and shows that it is a split level for `N`. Levels, forms and the operator
-`Up` are described at the places of `Σ_N`, in bases of the lattices `L_j` (see
-`New.Data.diagPointN`). The file ends with the module `𝒜'` of forms that `Up ^ (ϱ + 1)` sends to
-source forms with values integral for `L_0`.
-
-## Main definitions and results
-
-* `New.Data.nonInducedPlaces`, `New.Data.UpIntegralForm`: the places `Σ_N` and the module `𝒜'`.
-* `New.Data.upOperator_mem_sourceForm`: the operator `Up = upOperator (D.formRepAtN 0)` preserves
-  the source forms `D.SourceForm`, the forms on `X_0` fixed by its level.
-
-Notions from other files:
-* `New.Data.piNPlaces`: the set of primes dividing `π`, where `π π̄ = N`.
+The lattices `L_j` identify the local levels with mirabolic subgroups. The Up operator preserves
+the source forms, and `UpIntegralForm` consists of forms sent by `Up ^ (ϱ + 1)` to source
+forms integral for `L_0`.
 -/
 
 @[expose] public section
@@ -35,53 +24,9 @@ namespace New.Data
 
 variable {P : Parameters} (D : Data P) [PadicPlace D.N]
 
-/-- The point supported above `N` that is `diag (1, …, 1, N)` at the places of `Σ_N` in `S`, and `1`
-at the other places of `Σ_N`. -/
-abbrev diagPoint (j : ℕ) (S : Finset (FinPlace D.E)) : Gf D.E (D.X j) :=
-  embedGL (diagN (P := D.nonInducedPlaces) (D.InitIndex j) S)
-
-/-- The point `δ_j`, which is `diag (1, …, 1, N)` at the places of `Σ_N` that divide `π` and `1` at
-the others. It takes the standard lattice at `Σ_N` to `L_j`, the lattice of integral vectors whose
-last coordinate is divisible by `π`. -/
-abbrev diagPointN (j : ℕ) : Gf D.E (D.X j) := D.diagPoint j D.piNPlaces
-
-/-- The point `δ_j^∨`, which takes the standard lattice to the dual lattice `L_j^∨` at `Σ_N`. -/
-abbrev dualPointN (j : ℕ) : Gf D.E (D.X j) :=
-  D.diagPointN j * (D.diagPoint j D.nonInducedPlaces)⁻¹
-
-/-- A matrix `a` over `LocProd D.nonInducedPlaces`, the product of the completions at `Σ_N`, goes to
-`δ_j * embedGL a * δ_j⁻¹`. Here `embedGL a` is the unitary adelic point supported above `N` with
-components `a` at `Σ_N`, and `δ_j = D.diagPointN j`. So `a` is read in a basis of `L_j`. -/
-def conjEmbedGL (j : ℕ) : GL (D.X j) (LocProd D.nonInducedPlaces) →* Gf D.E (D.X j) :=
-  (MulAut.conj (D.diagPointN j)).toMonoidHom.comp embedGL
-
 /-- Forms on `X_j` as a representation of `GL` at `Σ_N`, in a basis of `L_j`. -/
 abbrev formRepAtN (j : ℕ) : Rep ℂ (GL (D.X j) (LocProd D.nonInducedPlaces)) :=
   Rep.of (X := D.FormX j) ((algFormRep D.columnCount (D.lastEntry j)).comp (D.conjEmbedGL j))
-
-open scoped Classical in
-/-- The point `D.diagPoint j S` is supported above `N`, and is `diag (1, …, 1, N)` at the places of
-`Σ_N` in `S` and `1` at the other places of `Σ_N`. For an infinite place `τ`, the map
-`adeleExtension (weightEmbedding ιₚ τ)` reads an adele in `ℂ_[N]` through its component at the
-conjugate `w̄` of the place `w = inducedPlace τ`. It sends the point to `diag (1, …, 1, N)` if `w̄`
-lies in `S`, and to `1` otherwise. -/
-lemma map_adeleExtension_diagPoint (j : ℕ) (S : Finset (FinPlace D.E)) (τ : D.Φ) :
-    GeneralLinearGroup.map (adeleExtension (weightEmbedding ιₚ τ)) (D.diagPoint j S).val =
-      diagGL fun i : D.X j ↦ if i.isLeft then 1 else
-        if star (inducedPlace τ) ∈ S then .mk0 ↑D.N NeZero.out else 1 := by
-  -- The embedding factors through the completion at `star (inducedPlace τ)`, a place of `Σ_N`.
-  let w : FinPlace D.E := placeOfEmb (weightEmbedding ιₚ τ)
-  let φ : LocField w →+* ℂ_[D.N] := placeOfEmbExtension (weightEmbedding ιₚ τ)
-  have h_place : w = star (D.inducedPlace τ) := by simp [w, inducedPlace, placeOfEmb_comp_star]
-  have h_factor (g : Gf D.E (D.X j)) :
-      GeneralLinearGroup.map (adeleExtension (weightEmbedding ιₚ τ)) g.val =
-        GeneralLinearGroup.map φ (g.atPlace w) := rfl
-  have h_at : (D.diagPoint j S).atPlace w = diagGL fun i : D.X j ↦
-      if i.isLeft then 1 else if w ∈ S then .mk0 (D.N : LocField w) NeZero.out else 1 :=
-    atPlace_embedGL_diagN (n := D.InitIndex j) (S := S)
-      ⟨w, by simpa [h_place] using D.star_inducedPlace_mem_nonInducedPlaces τ⟩
-  rw [h_factor, h_at, ← h_place, Units.ext_iff]
-  by_cases hS : w ∈ S <;> simp [hS, apply_ite Units.val, apply_ite φ]
 
 /-- The direct datum is non-zero at a matrix `M` over the completions at `Σ_N` exactly if at each
 place `w` of `Σ_N` the matrix `M` is integral and its last column is that of `1` modulo `w`. Here
@@ -90,15 +35,16 @@ lemma directDatum_ne_zero_iff {j : ℕ} (M : Matrix (D.X j) (D.X j) (LocProd D.n
     directDatum M ≠ 0 ↔ ∀ w : D.nonInducedPlaces,
       (∀ b c : D.X j, v (M b c w) ≤ 1) ∧
       ∀ b : D.X j, v (M b (.inr ()) w - if b.isLeft then 0 else 1) ≤ exp (-1) := by
-  -- non-vanishing means integral entries and last column `lastBasisVector` after reduction
-  have h_lift : directDatum M ≠ 0 ↔ ∃ h : ∀ b c : D.X j, M b c ∈ SemilocalField.O,
-      ∀ b : D.X j, D.isSplitLevel_nonInducedPlaces.reduction ⟨M b (.inr ()), h b (.inr ())⟩ =
-        lastBasisVector b := by
-    simp [directDatum, lastColDatum, liftFn_apply, funext_iff (α := D.X j), -Sum.forall]
-    exact exists_congr fun _ ↦ by split_ifs <;> simp [*]
-  simp [h_lift, mem_O_locProd, reduction_eq_iff, D.isSplitLevel_nonInducedPlaces.v_natCast,
-    div_le_one₀, ZMod.val_one, ← forall_and, forall_comm (β := D.nonInducedPlaces),
-    -Subtype.forall, -ZMod.natCast_val]
+  simp only [directDatum_apply, ite_ne_right_iff]
+  constructor
+  · rintro ⟨⟨h_int, h_left, h_last⟩, -⟩ w
+    refine ⟨fun b c ↦ h_int b c w, ?_⟩
+    rintro (b | ⟨⟩)
+    · simpa using h_left b w
+    · simpa using h_last w
+  · intro h
+    exact ⟨⟨fun b c w ↦ (h w).1 b c, fun b w ↦ by simpa using (h w).2 (.inl b),
+      fun w ↦ by simpa using (h w).2 (.inr ())⟩, one_ne_zero⟩
 
 /-- Let `Σ_N = D.nonInducedPlaces` be the conjugates of the places above `N` induced by the
 embedding of `[PadicPlace D.N]`, let `D.piNPlaces` be the primes dividing `π = D.piN` (where
@@ -187,35 +133,6 @@ lemma atPlaces_conj_mem_mirabolic {j : ℕ} (k : D.levelX j) :
   have h_last : (reductionGL a).valᵀ (.inr ()) = lastBasisVector := (ite_ne_right_iff.1 h_col).1
   exact ⟨a, (mulVec_single_one ..).trans h_last, ha⟩
 
-/-- Let `Σ_N = D.nonInducedPlaces` be the conjugates of the places of `E` above `N = D.N` induced by
-the embedding `ιₚ` of `[PadicPlace D.N]`, and let `δ_j = D.diagPointN j` be the point supported
-above `N` that is `diag (1, …, 1, N)` at the places of `Σ_N` dividing `π = D.piN` (where `π π̄ = N`)
-and `1` at the other places of `Σ_N`. Let `g` be a finite adelic point of the unitary group of the
-hermitian space `X_j` (basis `D.X j`). Suppose that `g` is `1` at every place outside `Σ_N` and its
-conjugates (`supportedOn`), and that the components of `δ_j⁻¹ g δ_j` at `Σ_N` lie in `mirabolic`:
-they are integral and invertible, with last column that of `1` modulo `N`. Then `g` lies in
-`D.levelX j`, the elements of the integral subgroup `D.chosenLevel` with last row that of `1`
-modulo `π`. -/
-lemma mem_levelX_of_mem_mirabolic {j : ℕ} {g : Gf D.E (D.X j)}
-    (h_supp : g ∈ supportedOn (D.X j) D.nonInducedPlaces)
-    (h_mir : atPlaces D.nonInducedPlaces ((D.diagPointN j)⁻¹ * g * D.diagPointN j) ∈ mirabolic) :
-    g ∈ D.levelX j := by
-  have h_local := (D.directDatum_conj_ne_zero_iff g).1
-    (directDatum_ne_zero_of_mem_mirabolic h_mir)
-  have h_inv := (D.directDatum_conj_ne_zero_iff g⁻¹).1
-    (directDatum_ne_zero_of_mem_mirabolic (by simpa [mul_assoc] using inv_mem h_mir))
-  have h_std : g ∈ stdLevel D.E (D.X j) :=
-    (mem_stdLevel_iff_of_supportedOn h_supp).2 fun w hw ↦ mem_intGL.2 ⟨(h_local w hw).1, (h_inv w hw).1⟩
-  refine D.mem_levelX.2
-    ⟨D.inf_supportedOn_le_chosenLevel natCast_level_mem ⟨h_std, h_supp⟩, fun w hw ↦ ?_⟩
-  obtain hw_mem | hw_star : w ∈ D.nonInducedPlaces ∨ star w ∈ D.nonInducedPlaces :=
-    (natCast_mem_iff w).1 (D.isSplitLevel_piNPlaces.natCast_level_mem w hw)
-  · exact (h_local w hw_mem).2.2 hw
-  · -- If `w̄ ∈ Σ_N`, use the condition on `g⁻¹` at `w̄`.
-    have h_row_inv := (h_inv (star w) hw_star).2.1
-    rw [star_star, inv_inv] at h_row_inv
-    exact h_row_inv hw
-
 /-- The representation `ρ = D.formRepAtN 0` is the action of matrices at `Σ_N` on algebraic
 automorphic forms for the unitary group of the hermitian space `X_0`, by right translation after
 conjugation by `D.diagPointN 0`. Let `φ` be a source form, one fixed by the level subgroup
@@ -253,12 +170,44 @@ lemma conjEmbedGL_mem_supportedOn (j : ℕ) (a : GL (D.X j) (LocProd D.nonInduce
   mul_mem (mul_mem (embedGL_mem_supportedOn _) (embedGL_mem_supportedOn a))
     (inv_mem (embedGL_mem_supportedOn _))
 
-/-- The stabiliser `mirabolic` of the standard marked lattice, read in a basis of `L_j`, lies in the
-level of `X_j`. -/
-lemma conjEmbedGL_mem_levelX {j : ℕ} {a : GL (D.X j) (LocProd D.nonInducedPlaces)}
-    (ha : a ∈ mirabolic) : D.conjEmbedGL j a ∈ D.levelX j :=
-  D.mem_levelX_of_mem_mirabolic (D.conjEmbedGL_mem_supportedOn j a)
-    (by simpa [conjEmbedGL, mul_assoc] using ha)
+/-- The part of the level of `X_j` supported above `N` is the stabiliser of the last basis
+vector modulo `N`, embedded in a basis of `L_j`. -/
+lemma levelX_inf_supportedOn_eq_map_mirabolic (j : ℕ) :
+    D.levelX j ⊓ supportedOn (D.X j) D.nonInducedPlaces =
+      mirabolic.map (D.conjEmbedGL j) := by
+  ext g
+  constructor
+  · rintro ⟨h_level, h_supp⟩
+    let u := (D.diagPointN j)⁻¹ * g * D.diagPointN j
+    let a := atPlaces D.nonInducedPlaces u
+    refine ⟨a, D.atPlaces_conj_mem_mirabolic ⟨g, h_level⟩, ?_⟩
+    have h_places : atPlaces D.nonInducedPlaces (D.conjEmbedGL j a) =
+        atPlaces D.nonInducedPlaces g := by
+      simp [a, u, conjEmbedGL, mul_assoc]
+    refine eq_of_supportedOn (D.conjEmbedGL_mem_supportedOn j a) h_supp fun w hw ↦ ?_
+    exact Units.ext <| Matrix.ext fun i k ↦
+      congrArg (fun A : GL (D.X j) (LocProd D.nonInducedPlaces) ↦ A i k ⟨w, hw⟩) h_places
+  · rintro ⟨a, ha, rfl⟩
+    let g := D.conjEmbedGL j a
+    have h_supp := D.conjEmbedGL_mem_supportedOn j a
+    have h_mir : atPlaces D.nonInducedPlaces ((D.diagPointN j)⁻¹ * g * D.diagPointN j) ∈ mirabolic := by
+      simpa [g, conjEmbedGL, mul_assoc] using ha
+    refine ⟨?_, h_supp⟩
+    have h_local := (D.directDatum_conj_ne_zero_iff g).1
+      (directDatum_ne_zero_of_mem_mirabolic h_mir)
+    have h_inv := (D.directDatum_conj_ne_zero_iff g⁻¹).1
+      (directDatum_ne_zero_of_mem_mirabolic (by simpa [mul_assoc] using inv_mem h_mir))
+    have h_std : g ∈ stdLevel D.E (D.X j) :=
+      (mem_stdLevel_iff_of_supportedOn h_supp).2 fun w hw ↦ mem_intGL.2 ⟨(h_local w hw).1, (h_inv w hw).1⟩
+    refine D.mem_levelX.2
+      ⟨D.inf_supportedOn_le_chosenLevel natCast_level_mem ⟨h_std, h_supp⟩, fun w hw ↦ ?_⟩
+    obtain hw_mem | hw_star : w ∈ D.nonInducedPlaces ∨ star w ∈ D.nonInducedPlaces :=
+      (natCast_mem_iff w).1 (D.isSplitLevel_piNPlaces.natCast_level_mem w hw)
+    · exact (h_local w hw_mem).2.2 hw
+    · -- If `w̄ ∈ Σ_N`, use the condition on `g⁻¹` at `w̄`.
+      have h_row_inv := (h_inv (star w) hw_star).2.1
+      rw [star_star, inv_inv] at h_row_inv
+      exact h_row_inv hw
 
 /-- The operator `Up = upOperator (D.formRepAtN 0)` acts on `D.FormX 0`, the algebraic automorphic
 forms for the unitary group of the hermitian space `X_0`, and preserves `D.SourceForm`, the forms
@@ -272,6 +221,12 @@ lemma upOperator_mem_sourceForm {φ : D.FormX 0} (hφ : φ ∈ D.SourceForm) :
   let a : GL (D.X 0) (LocProd D.nonInducedPlaces) :=
     atPlaces D.nonInducedPlaces ((D.diagPointN 0)⁻¹ * k.val * D.diagPointN 0)
   have ha : a ∈ mirabolic := D.atPlaces_conj_mem_mirabolic k
+  have h_aboveN {z : GL (D.X 0) (LocProd D.nonInducedPlaces)} (hz : z ∈ mirabolic) :
+      D.conjEmbedGL 0 z ∈ D.levelX 0 := by
+    have h : D.conjEmbedGL 0 z ∈ D.levelX 0 ⊓ supportedOn (D.X 0) D.nonInducedPlaces := by
+      rw [D.levelX_inf_supportedOn_eq_map_mirabolic]
+      exact ⟨z, hz, rfl⟩
+    exact h.1
   let b : Gf D.E (D.X 0) := (D.conjEmbedGL 0 a)⁻¹ * k.val
   have hb_away : b ∈ trivialOn (D.X 0) D.nonInducedPlaces := by
     have h_one : atPlaces D.nonInducedPlaces b = 1 := by simp [a, b, conjEmbedGL, mul_assoc]
@@ -289,12 +244,12 @@ lemma upOperator_mem_sourceForm {φ : D.FormX 0} (hφ : φ ∈ D.SourceForm) :
       upOperator (D.formRepAtN 0) φ := by
     exact (LinearMap.congr_fun h_commute.eq φ).trans
       (congrArg (upOperator (D.formRepAtN 0))
-        (h_fix (mul_mem (inv_mem (D.conjEmbedGL_mem_levelX ha)) k.prop)))
+        (h_fix (mul_mem (inv_mem (h_aboveN ha)) k.prop)))
   -- The character of the level in the definition of `D.SourceForm` is trivial.
   have hk : k.val = D.conjEmbedGL 0 a * b := (mul_inv_cancel_left _ _).symm
   rw [hk, map_mul, Module.End.mul_apply, hb_fix, MonoidHom.one_apply, one_smul]
   exact mirabolic_fix_upOperator (π := D.formRepAtN 0)
-    (fun _ hg ↦ h_fix (D.conjEmbedGL_mem_levelX hg)) ha
+    (fun _ hg ↦ h_fix (h_aboveN hg)) ha
 
 /-- The module `𝒜'` of the forms `φ` on `X_0` such that `Up ^ (ϱ + 1) φ` is a source form with
 values integral for `L_0`, over the ring `embValRing` of complex numbers that `ιₚ` sends to `N`-adic

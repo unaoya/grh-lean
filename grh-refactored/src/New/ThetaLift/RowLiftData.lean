@@ -10,7 +10,7 @@ public import New.NumberTheory.Fields.SplitLevel.Residues
 public import New.YoungDiagram.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.SourceForms
-public import New.AutomorphicForm.RamifiedSourceForms.ScalarFinAtPlace
+public import New.NumberTheory.Fields.SplitLevel.ScalarFinAtPlace
 public import New.ThetaLift.ColumnLiftData
 public import Lib.ClassField.Avatar.HeckeBaseChange
 public import Lib.ClassField.HeckeCharacter.TameModulus
@@ -43,6 +43,7 @@ public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import Lib.Weil.DualPair.WeilAction
 public import New.AutomorphicForm.Forms
 public import New.AutomorphicForm.Levels.TwistLevels
+public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceIdeal
 
 /-!
 # Row data for chains and descent pairs
@@ -550,6 +551,185 @@ lemma fitsParams_descentPair (ϑ : D.TameChar) (j : D.LiftIndex) :
     grind
 
 end Parameters
+
+end New.Data
+
+end
+
+@[expose] public section
+
+noncomputable section
+
+namespace New.Data
+
+open NumberField TensorProduct Seesaw Space Ideal Matrix Finset TensorChain Grading Modulus Weil
+
+variable {P : Parameters} {D : Data P}
+
+/-- For finite adelic points `y k` of the unitary groups, the datum `New.Data.pointDatumY ϑ k` on
+Hom(Y_k, Y_{k+1}) moved by `(y k, y (k + 1))` under the finite Weil representation
+`New.Seesaw.liftWeilFin` with the character `D.chainChar ϑ (k + 1)` of lift `k + 1`. -/
+def translatedPointDatumY (ϑ : D.TameChar) (y : ∀ _ : ℕ, _) (k : ℕ) :=
+  liftWeilFin (D.chainChar ϑ (k + 1)) (y k, y (k + 1)) (pointDatumY ϑ k)
+
+end New.Data
+
+end
+
+@[expose] public section
+
+noncomputable section
+
+namespace New.Data
+
+open NumberField TensorProduct Seesaw Space Ideal Matrix Finset TensorChain Grading Modulus Weil stdLattice
+
+variable {P : Parameters} {D : Data P} (ϑ : D.TameChar)
+
+/-- Elements of the levels at `Y_k` and `Y_{k+1}` fix the datum `pointDatumY ϑ k` of lift `k + 1` of
+the lower chain. -/
+lemma liftWeilFin_pointDatumY (k : ℕ) {u : Gf D.E (D.Y k)} {u' : Gf D.E (D.Y (k + 1))}
+    (hu : u ∈ levelY ϑ k) (hu' : u' ∈ levelY ϑ (k + 1)) :
+    liftWeilFin (D.chainChar ϑ (k + 1)) (u, u') (pointDatumY ϑ k) = pointDatumY ϑ k := by
+  -- `u` and `u'` reduce to 1 at every place of the level, so the factor in the action is 1.
+  obtain ⟨hu_int, hu_red⟩ := mem_levelOf.1 hu
+  obtain ⟨hu'_int, hu'_red⟩ := mem_levelOf.1 hu'
+  ext1
+  simpa using! thetaKernelY_omega_pointDatumY_eq_smul ϑ k hu_red hu'_red fun _ ↦
+    (Matrix.mul_one _).symm
+
+/-- The modulus `D.twistModulus ϑ 1` is the product of the chosen places and the places of `ϑ.Q`.
+The finite datum `pointDatumY ϑ k` on `Hom(Y_k, Y_{k+1})` is the indicator function of the inclusion
+matrix modulo it, and the vacuum at the other places. This datum is fixed by the Heisenberg
+translation `finHeisenbergOp` by the generator of the modulus times any integral vector `x`. -/
+lemma finHeisenbergOp_generator_smul_pointDatumY (k : ℕ) {x : D.Y (k + 1) × D.Y k → 𝔸f D.E}
+    (hx : x ∈ stdLattice D.E (D.Y (k + 1) × D.Y k)) :
+    finHeisenbergOp ((D.spaceY k).hom (D.spaceY (k + 1))) ((D.twistModulus ϑ 1).generator.val • x)
+      (pointDatumY ϑ k).val = (pointDatumY ϑ k).val := by
+  set 𝔪 : Modulus D.E := D.twistModulus ϑ 1
+  -- The datum is a combination of translates `finHeisenbergOp t vacElem` of the vacuum, with
+  -- `star 𝔪.generator • t` integral.
+  obtain ⟨c, hc, h_sum⟩ : IsAdmissibleCombination
+      (fun t : D.Y (k + 1) × D.Y k → 𝔸f D.E ↦
+        finHeisenbergOp ((D.spaceY k).hom (D.spaceY (k + 1))) t
+          ((D.spaceY k).hom (D.spaceY (k + 1))).vacElem)
+      (translations (D.Y (k + 1) × D.Y k) 1 (star 𝔪.generator.val)) 1 _ _ 0 (pointDatumY ϑ k).val :=
+    isAdmissibleCombination_schrodingerOp_of_reduction _ _ (g := 0) (hg := by simp)
+      (hΨ_int := by simp [ite_mem, Pi.single_apply]) (hΨ_size := id) (huv := projOn_vacElem _)
+      (d := ⟨𝔪.generator.val, 𝔪.generator_mem⟩)
+      (hd := by simp [𝔪, reduction_eq_zero_iff_generator_inv_mul_mem])
+  rw [h_sum, map_finsuppSum]
+  refine Finsupp.sum_congr fun t ht ↦ ?_
+  have h_int : star 𝔪.generator.val • t ∈ stdLattice D.E (D.Y (k + 1) × D.Y k) := fun i ↦
+    mem_Ô.mpr (hc.support_subset t ht i · (mod_cast Ideal.one_notMem _))
+  -- So the translation by `𝔪.generator • x` commutes with the one by `t`, and it fixes the vacuum.
+  have h_comm : stdLattice.selfDualAddChar D.E (𝔪.generator.val * star t ⬝ᵥ x) = 1 := by
+    simpa using mem_stdLattice_iff_selfDualAddChar.mp hx (star 𝔪.generator.val • t) h_int
+  simp [finHeisenbergOp_comm _ (_ • x), h_comm,
+    finHeisenbergOp_vacElem (smul_mem_stdLattice 𝔪.generator_mem hx)]
+
+end New.Data
+
+end
+
+@[expose] public section
+
+noncomputable section
+
+namespace New.Data
+
+open NumberField TensorProduct Seesaw Space Ideal Matrix Finset TensorChain Grading Modulus Weil
+
+variable {P : Parameters} (D : Data P)
+
+/-- Let `ϑ` be a tame character of `U(1)(𝔸)`, with tame part supported on the finite set of places
+`ϑ.Q`, and let `q = ϑ.normQ` be the product of the norms of these places. Let `Y k = D.spaceY k` be
+the hermitian spaces of the chain, with bases `D.Y k ⊆ D.Y (k + 1)`. The datum `pointDatumY ϑ k` on
+`Hom(Y k, Y (k + 1))` is the indicator of the matrix of this inclusion modulo the product of the
+prime divisors of `D.piM` and the places of `ϑ.Q`, and the vacuum at the other finite places. It is
+a finite combination of Heisenberg translates of the vacuum by adelic matrices `x` with
+`star D.piM * x` integral away from `q`. The coefficients become integral away from `q` after
+multiplication by the number of matrices modulo `D.piM`, and the absolute sum of their images under
+any automorphism of `ℂ` is at most `1`, so this bound holds whatever the proposition `p` under which
+it is asked for. -/
+lemma isAdmissibleCombination_pointDatumY (ϑ : D.TameChar) (k : ℕ) (p : Prop) :
+    IsAdmissibleCombination
+      (fun x : D.Y (k + 1) × D.Y k → 𝔸f D.E ↦
+        ((D.spaceY k).hom (D.spaceY (k + 1))).finHeisenbergOp x
+          (vacElem ((D.spaceY k).hom (D.spaceY (k + 1)))))
+      (translations (D.Y (k + 1) × D.Y k) ϑ.normQ (star (D.piM : 𝔸f D.E))) ϑ.normQ
+      (absNorm (span {D.piM}) ^ Fintype.card (D.Y (k + 1) × D.Y k)) p 1
+      (pointDatumY ϑ k : 𝒮 ((D.spaceY k).hom (D.spaceY (k + 1)))) := by
+  -- The datum is the Schrödinger operator of the indicator `Ψ` of the class `M` of the inclusion
+  -- matrix, applied to the vacuum.
+  let R : Type := (D.twistModulus ϑ 1).ResidueRing
+  let M : Matrix (D.Y (k + 1)) (D.Y k) R := inclMatrix _ (D.inclY k)
+  let Ψ : (D.Y (k + 1) × D.Y k → R) → ℂ := Pi.single M 1 ∘ vecToMatrix
+  have hΨ_zero (x : D.Y (k + 1) × D.Y k → R) (hx : x ≠ matrixToVec M) : Ψ x = 0 :=
+    Pi.single_eq_of_ne (fun h : vecToMatrix x = M ↦ hx (congrArg matrixToVec h)) 1
+  have hΨ_size (σ : ℂ ≃+* ℂ) : ∑ x, ‖σ (Ψ x)‖ ≤ 1 := by
+    rw [Fintype.sum_eq_single (matrixToVec M) fun x hx ↦ by simp [hΨ_zero x hx]]
+    simp [Ψ]
+  have h_datum : (pointDatumY ϑ k : 𝒮 ((D.spaceY k).hom (D.spaceY (k + 1)))) =
+      ((D.spaceY k).hom (D.spaceY (k + 1))).schrodingerOp (D.twistModulus ϑ 1).places
+        ((D.twistModulus ϑ 1).liftFn Ψ)
+        (vacElem _) := rfl
+  rw [h_datum]
+  exact isAdmissibleCombination_schrodingerOp _ _ (D.piM_mul_normQ_mem_ideal ϑ)
+    (fun x ↦ by simp [Ψ, Pi.single_apply, ite_mem]) (fun _ ↦ hΨ_size) (projOn_vacElem _)
+
+/-- Let `ϑ` be a tame character of `U(1)(𝔸)`, with tame part supported on the finite set of places
+`ϑ.Q`, and let `q = ϑ.normQ` be the product of the norms of these places. Let every finite adelic
+point `y k` of the unitary group of `Y k = D.spaceY k` be integral away from `q`. The datum
+`pointDatumY ϑ k` on `Hom(Y k, Y (k + 1))`, moved by `(y k, y (k + 1))` under the Weil
+representation, is a finite combination of Heisenberg translates of the vacuum by matrices `x` with
+`star D.piM * x` integral away from `q`. The coefficients become integral away from `q` after
+multiplication by the number of matrices modulo `D.piM`, and if `ϑ.Q` is empty the absolute sum of
+their images under any automorphism of `ℂ` is at most `1`. -/
+lemma isAdmissibleCombination_translatedPointDatumY (ϑ : D.TameChar) {y : ∀ k : ℕ, Gf D.E (D.Y k)}
+    (hy : ∀ k : ℕ, y k ∈ localLevel (D.Y k) {w : FinPlace D.E | ↑ϑ.normQ ∉ w.asIdeal}) (k : ℕ) :
+    IsAdmissibleCombination
+      (fun x : D.Y (k + 1) × D.Y k → 𝔸f D.E ↦
+        ((D.spaceY k).hom (D.spaceY (k + 1))).finHeisenbergOp x
+          (vacElem ((D.spaceY k).hom (D.spaceY (k + 1)))))
+      (translations (D.Y (k + 1) × D.Y k) ϑ.normQ (star (D.piM : 𝔸f D.E))) ϑ.normQ
+      (absNorm (span {D.piM}) ^ Fintype.card (D.Y (k + 1) × D.Y k)) (ϑ.Q = ∅) 1
+      (translatedPointDatumY ϑ y k : 𝒮 ((D.spaceY k).hom (D.spaceY (k + 1)))) := by
+  -- The pair `(y k, y (k + 1))` acts as a character value `c` times the Weil action of one element
+  -- `g` of the finite unitary group of the space of maps.
+  let V : Space D.E (D.Y (k + 1) × D.Y k) (homSigns (D.signsY k) (D.signsY (k + 1))) :=
+    (D.spaceY k).hom (D.spaceY (k + 1))
+  let pair : New.G D.E (D.signsY k) × New.G D.E (D.signsY (k + 1)) := ((1, y k), (1, y (k + 1)))
+  let g : Gf D.E (D.Y (k + 1) × D.Y k) := (G.onHom pair).2
+  let c : ℂ := pairChar (rankTwist (D.chainChar ϑ (k + 1)) (D.Y k))
+    (rankTwist (D.chainChar ϑ (k + 1)) (D.Y (k + 1))) pair
+  have h_act : (translatedPointDatumY ϑ y k : 𝒮 V) = c • V.ω (1, g) (pointDatumY ϑ k) := by
+    rw [← G.onHom_fin]
+    rfl
+  have hg : g ∈ localLevel _ {w : FinPlace D.E | ↑ϑ.normQ ∉ w.asIdeal} :=
+    fun w hw ↦ G.onHom_atPlace_mem (hy k w hw) (hy (k + 1) w hw)
+  -- The number `c` is a quotient of values, at the determinants of `y (k + 1)` and `y k`, of
+  -- characters that have a weight.
+  have hc_int : c ∈ integralAway ϑ.normQ := fun l _ hl ι ↦ by
+    simp [c, pair, D.hasWeight_liftChar.hasWeight_rankTwist.norm_apply_detFin_eq_one,
+      localLevel_le_integralAbove_of_coprime hl (hy _)]
+  have hc_size (σ : ℂ ≃+* ℂ) : ‖σ c‖ ≤ 1 := by
+    simp [c, pair, D.hasWeight_liftChar.hasWeight_rankTwist.norm_map_eq_one, funext_iff]
+  -- Expand the datum in translates of the vacuum and move each translate by `g`.
+  let A : AddSubgroup (D.Y (k + 1) × D.Y k → 𝔸f D.E) :=
+    translations _ ϑ.normQ (star (D.piM : 𝔸f D.E))
+  have h_term (x : D.Y (k + 1) × D.Y k → 𝔸f D.E) (hx : x ∈ A) :
+      IsAdmissibleCombination (fun z ↦ V.finHeisenbergOp z V.vacElem) A ϑ.normQ 1 (ϑ.Q = ∅) 1
+        (V.ω (1, g) (V.finHeisenbergOp x V.vacElem)) :=
+    isAdmissibleCombination_weil_of_mem_localLevel V hg (star_mem_Ô (coe_mem_Ô _)) hx
+      fun hQ ↦ by simp [hQ]
+  have h_moved : IsAdmissibleCombination (fun z ↦ V.finHeisenbergOp z V.vacElem) A ϑ.normQ
+      (absNorm (span {D.piM}) ^ Fintype.card (D.Y (k + 1) × D.Y k)) (ϑ.Q = ∅) 1
+      (V.ω (1, g) (pointDatumY ϑ k)) :=
+    ((D.isAdmissibleCombination_pointDatumY ϑ k _).map (V.ω (1, g)).toLinearMap).bind 1 1 h_term
+      (mul_one _).dvd fun _ ↦ by simp
+  rw [h_act]
+  exact h_moved.smul hc_int fun _ ↦ hc_size
 
 end New.Data
 

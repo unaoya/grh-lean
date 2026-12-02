@@ -160,7 +160,7 @@
 | `Data.gridDiagEquiv` | `Data.gridDiagEquiv._proof_1` | 0 | 構成的 | exists_equiv_of_card_neg |
 | `Parameters.periodFactor` | `Parameters.periodFactor._proof_6` | 0 | Mathlib などの定理（IsAlgClosed.exists_pow_nat_eq） | CMLattice.chowla_selberg → Exists.imp |
 
-## grh-snapshot（New の choose の箇所 26）
+## grh-snapshot（New の choose の箇所 27）
 
 | 分類 | 箇所 |
 |---|---:|
@@ -170,6 +170,7 @@
 | その他（要確認） | 2 |
 | choose の性質 | 2 |
 | Mathlib などの定理（Quot.ind） | 1 |
+| Mathlib などの定理（Filter.Eventually.exists） | 1 |
 | 構成：値に choose | 1 |
 | 構成：値に choose で作る定義 | 1 |
 | 場合分け・古典（dite） | 1 |
@@ -179,8 +180,9 @@
 |---|---|---:|---|---|
 | `New.Rows.twistFactor` | `New.Rows.exists_mul_firstFactorPairing_eq` | 6215 | 取り出した値から構成（取り出し元：取り出した値の性質） | Exists.casesOn［取り出し元：その他（要確認）、New.Data.exists_mul_thirdExchangeLeftSide_eq_choiceFn］ → Exists.casesOn［取り出し元：取り出した値の性質］ |
 | `New.Parameters.vacuumScale` | `New.Parameters.vacuumBoundConst_spec` | 2663 | 取り出した値から構成（取り出し元：取り出した値の性質） | Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：Mathlib などの定理（Eq.refl）））、_private.New.ThetaFunction.Vacuum.IntegralVacuum.0.New.Parameters.exists_isThetaProduct_cmCurve_and_vacuumExpansion → Ex |
-| `New.Data.spaceY` | `New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` | 1751 | 場合分け・古典（dite） |  |
+| `New.Data.spaceY` | `New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` | 1750 | 場合分け・古典（dite） |  |
 | `New.Filling.Fits.weylBesselEquiv` | `New.Filling.Fits.exists_weylBesselEquiv` | 473 | 構成：値に choose |  |
+| `New.Data.conjCongruenceExponent` | `New.Data.exists_conj_localCongruence_le` | 471 | Mathlib などの定理（Filter.Eventually.exists） |  |
 | `New.Rows.pointLift` | `New.Rows.exists_isPointLift` | 177 | Mathlib などの定理（Quot.ind） |  |
 | `New.Exchange.commonCosetRep` | `New.Exchange.exists_isCommonCosetRep` | 40 | その他（要確認） |  |
 | `New.Parameters.cmCurve` | `New.Parameters.cmCurve._proof_1` | 0 | 取り出した値の性質 | New.QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal → Exists.casesOn［取り出し元：Mathlib などの定理（not_or_intro）、New.exists_mem_lattice_quadGen_mul_half_notMem → Eq.mp → Iff.mpr］ → And.casesOn［取り出し元：取り出 |
@@ -195,7 +197,7 @@
 | `New.Data.cutPoints` | `New.Data.cutPoints._proof_2` | 0 | 構成：値に choose で作る定義 | New.Data.exists_isStageCut → Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：構成的）、New.Grading.exists_finite_representatives → Exists.casesOn［取り出し元：構成的、Iff.mp］ → And.casesOn［取り出し元：取り出した値の性質］ → And.casesOn［取り出し元： |
 | `New.fillingCharge` | `New.minorProd._proof_1` | 0 | 任意の元（Nonempty） | New.BasisTableau._proof_1 |
 | `New.Filling.classFixerCutoff` | `New.Filling.classFixerCutoff._proof_2` | 0 | 取り出した値から構成（取り出し元：Mathlib などの定理（Fact.out）） | New.Filling.exists_cutoff_classUnipotent → Exists.casesOn［取り出し元：Mathlib などの定理（Fact.out）］ → And.casesOn［取り出し元：取り出した値の性質］ |
-| `New.Data.seesawConst` | `New.Data.seesawConst._proof_5` | 0 | 取り出した値から構成（取り出し元：構成：値に choose） | New.Data.seesaw_identity → Exists.casesOn［取り出し元：構成：値に choose、New.Data.exists_lowerChainUpTo_poincareAt_eq → Exists.casesOn［取り出し元：Mathlib などの定理（Nat.recAux）、New.Data.stageCutoffs_exist］］ |
+| `New.Data.seesawConst` | `New.Data.seesawConst._proof_5` | 0 | 取り出した値から構成（取り出し元：構成：値に choose） | New.Data.seesaw_identity → Exists.casesOn［取り出し元：構成：値に choose、New.Data.exists_lowerChainUpTo_poincareAt_eq → Exists.casesOn［取り出し元：Mathlib などの定理（Classical.axiomOfChoice）、New.Data.stageCutoffs_exist］］ |
 | `New.minorProd` | `New.minorProd._proof_1` | 0 | 任意の元（Nonempty） | New.BasisTableau._proof_1 |
 | `New.columnDetProd` | `New.minorProd._proof_1` | 0 | 任意の元（Nonempty） | New.BasisTableau._proof_1 |
 | `New.Selmer.localChart` | `New.Selmer.localChart._proof_3` | 0 | 仮定から | New.exists_inducesPlace → Eq.ndrec |

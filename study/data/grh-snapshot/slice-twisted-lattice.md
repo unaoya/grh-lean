@@ -42,14 +42,14 @@
 |---|---|---|---|---|
 | `Data.integral_forms_long` | thm | New.LowerBound.Twist.LongForms | `·CovolumeLe`、`·IndexLe` | ★ |
 | `Data.volume_targetLattice` | thm | New.LowerBound.Twist.TargetLatticeVolume | `·volume` |  |
-| `Data.indexLe_normalizedPoincare` | thm | New.UpperBound.TheoremAIndex | `·IndexLe` | ★ |
-| `Data.indexLe_of_mem_image_normalizedPoincare` | thm | New.UpperBound.TheoremAIndex | `·IndexLe` | ★ |
+| `Data.indexLe_normalizedPoincare` | thm | New.UpperBound.NormalizedPoincare | `·IndexLe` | ★ |
+| `Data.indexLe_of_mem_image_normalizedPoincare` | thm | New.UpperBound.NormalizedPoincare | `·IndexLe` | ★ |
 
 ## 4. 入口の宣言ごとの閉包
 
 | 宣言 | 閉包 | うち New |
 |---|---:|---:|
-| `star_inequality` | 27512 | 11012 |
+| `star_inequality` | 27505 | 11005 |
 | `Data.integral_forms_long` | 24970 | 8790 |
-| `Data.span_short_integralRamified_eq_top` | 9618 | 2788 |
+| `Data.span_short_integralRamified_eq_top` | 9613 | 2783 |
 

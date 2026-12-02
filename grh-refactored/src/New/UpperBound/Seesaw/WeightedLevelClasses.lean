@@ -2,7 +2,8 @@ module
 
 public import Lib.Weil.Periods.LatticeBounds
 public import New.AutomorphicForm.Levels.IntegralAsCosetSum
-public import New.UpperBound.Seesaw.UnfoldingStages
+public import New.AutomorphicForm.Levels.TwistLevelContainment
+public import New.UpperBound.Seesaw.EdgePairEvaluation
 
 /-!
 # The outer variables: finitely many classes, with weights
@@ -40,44 +41,6 @@ lemma lt_m_of_le {j : ℕ} (hj : j ≤ 2 * D.ϱ + 1) : j < D.m := by
   grind [D.m_eq_two_mul_varrho_add_two]
 
 /-! ### The cuts -/
-
-/-- Some local congruence level at all places of `Q` stays integral after conjugation. -/
-lemma exists_conj_localCongruence_le {j : ℕ} (x : Gf D.E (D.Y j)) :
-    ∃ n : ℕ, ∀ w ∈ ϑ.Q, ∀ g ∈ localCongruence (D.Y j) w n,
-      x.atPlace w * g * (x.atPlace w)⁻¹ ∈ localIntGL (D.Y j) w :=
-  (ϑ.Q.eventually_all.2 fun w _ ↦ eventually_localCongruence_subset
-    (((isOpen_localIntGL w).preimage (continuous_conj (x.atPlace w))).mem_nhds (by simp))).exists
-
-open scoped Classical in
-/-- The least local congruence level at all places of `Q` that stays integral after conjugation. -/
-def conjCongruenceExponent {j : ℕ} (x : Gf D.E (D.Y j)) : ℕ :=
-  Nat.find (exists_conj_localCongruence_le ϑ x)
-
-open scoped Classical in
-/-- If `x` is integral outside `Q ∪ Q̄`, the specified power of a conjugate of an element in
-`levelY ϑ j` lies in the lattice stabiliser. -/
-lemma conjPow_mem_stdLevel {j : ℕ} {x : Gf D.E (D.Y j)}
-    (hx : ∀ w : FinPlace D.E, ¬(w ∈ ϑ.Q ∨ star w ∈ ϑ.Q) → x.atPlace w ∈ localIntGL (D.Y j) w) :
-    ∀ u ∈ levelY ϑ j, (x * u * x⁻¹) ^ ϑ.normQ ^ conjCongruenceExponent ϑ x ∈
-      stdLevel D.E (D.Y j) := by
-  let n := conjCongruenceExponent ϑ x
-  have hn : ∀ w ∈ ϑ.Q, ∀ g ∈ localCongruence (D.Y j) w n,
-      x.atPlace w * g * (x.atPlace w)⁻¹ ∈ localIntGL (D.Y j) w :=
-    Nat.find_spec (exists_conj_localCongruence_le ϑ x)
-  refine fun u hu ↦ mem_stdLevel_iff.2 fun w ↦ ?_
-  have hu_int := mem_stdLevel_iff.1 (levelOf_le_stdLevel hu)
-  have h_onQ (w : FinPlace D.E) (hw : w ∈ ϑ.Q) :
-      ((x * u * x⁻¹) ^ ϑ.normQ ^ n).atPlace w ∈ localIntGL (D.Y j) w := by
-    -- `u` reduces to `1` at every place of `D.levelPlaces ϑ`, and `w` is the place `.inr ⟨w, hw⟩`.
-    have hu_near : u.atPlace w ∈ localCongruence (D.Y j) w 0 :=
-      mem_localCongruence_zero.2 ⟨hu_int w, congrFun (mem_levelOf.1 hu).2 (.inr ⟨w, hw⟩)⟩
-    have hu_pow : u.atPlace w ^ ϑ.normQ ^ n ∈ localCongruence (D.Y j) w n := by
-      simpa using pow_pow_mem_localCongruence
-        (D.normQ_mem_and_notMem_of_mem_Q ϑ (.inl hw)).1 hu_near n
-    simpa using hn w hw _ hu_pow
-  by_cases hw : w ∈ ϑ.Q ∨ star w ∈ ϑ.Q
-  · exact hw.elim (h_onQ w) fun hw ↦ atPlace_star_mem_iff.1 (h_onQ (star w) hw)
-  · simp [hx w hw, mul_mem, pow_mem (hu_int w)]
 
 /-- A cut for the `j`-th outer variable: a finite set `T` of classes of `G_j = Gf D.E (D.Y j)`
 modulo the level `levelY ϑ j`, used to write integrals over `R_j \ G_j` as finite sums. Here `R_j`
@@ -189,11 +152,6 @@ lemma cutMultiplicity_dvd_explicit_pow {j : ℕ} {hj : j ≤ 2 * D.ϱ + 1} {x : 
   cases j with
   | zero => exact one_dvd _
   | succ k => exact (isStageCut_cutPoints ϑ k hj).multiplicity_dvd_explicit_pow x hx
-
-/-- The image in `U(Y_j)` of a finite point of `U(X_j)` lies in the finite Bessel subgroup. -/
-lemma inclXFin_gradingY_mem_besselFin {j : ℕ} (hj : j ≤ 2 * D.ϱ + 1) (b : Gf D.E (D.X j)) :
-    (D.gradingY j hj).inclXFin b ∈ (D.gradingY j hj).besselFin :=
-  (D.gradingY j hj).snd_mem_besselFin ((D.gradingY j hj).inclX_mem_besselGroup (1, b))
 
 /-- Let `X_j` be the space that `D.gradingY j` embeds in the hermitian space `Y_j`, and let
 `cutPoints ϑ j` be the finite set of classes of the finite adelic unitary group of `Y_j` modulo
@@ -387,6 +345,45 @@ lemma isAdmissibleCombination_cutSum (k : ℕ) (hk : k ≤ 2 * D.ϱ + 2)
       fun _ ↦ by rw [Nat.abs_cast, pow_succ]
 
 end CutSum
+
+end New.Data
+
+end
+
+@[expose] public section
+
+noncomputable section
+
+namespace New.Data
+
+open Function Finset MulAction Gf Seesaw IsTopologicalGroup
+
+variable {P : Parameters} {D : Data P}
+
+/-- Let `ϑ` be a tame character and `J = levelY ϑ 0` its level on `Y_0`, a subgroup of
+`J_M = D.chosenLevel`. Let `f` be a function on the finite adelic unitary group of `Y_0` that is
+fixed by right translation by `J`. Then the sum of `f` over representatives of `J_M / J` is its sum
+over representatives of `Ω_0 = cutPoints ϑ 0`, the classes modulo `J` of the elements of `J_M`. -/
+lemma sum_quotient_chosenLevel_eq_sum_cutPoints (ϑ : D.TameChar)
+    [Fintype (D.chosenLevel ⧸ (levelY ϑ 0).subgroupOf D.chosenLevel)] {f : Gf D.E (D.Y 0) → ℂ}
+    (hf : ∀ x : Gf D.E (D.Y 0), ∀ u ∈ levelY ϑ 0, f (x * u) = f x) :
+    ∑ q : D.chosenLevel ⧸ (levelY ϑ 0).subgroupOf D.chosenLevel, f q.out =
+      ∑ c ∈ cutPoints ϑ 0 (2 * D.ϱ + 1).zero_le, f c.out := by
+  let J : Subgroup (Gf D.E (D.Y 0)) := levelY ϑ 0
+  have h_out (x : Gf D.E (D.Y 0)) : f (x : Gf D.E (D.Y 0) ⧸ J).out = f x := by
+    obtain ⟨u, hu⟩ := QuotientGroup.mk_out_eq_mul J x
+    rw [hu, hf x u u.2]
+  -- A class of `J_M` modulo `J` goes to the class modulo `J` of its representative.
+  refine sum_bij (fun q _ ↦ ↑(q.out : Gf D.E (D.Y 0)))
+    (fun q _ ↦ (mk_mem_cutPoints_zero ϑ).2 q.out.2) (fun q _ q' _ h_eq ↦ ?_) (fun c hc ↦ ?_)
+    fun q _ ↦ (h_out q.out).symm
+  · rw [← q.out_eq', ← q'.out_eq']
+    exact QuotientGroup.eq.2 (QuotientGroup.eq.1 h_eq :)
+  · obtain ⟨x, rfl⟩ := QuotientGroup.mk_surjective c
+    let x' : D.chosenLevel := ⟨x, (mk_mem_cutPoints_zero ϑ).1 hc⟩
+    have h_mem : (x' : D.chosenLevel ⧸ J.subgroupOf D.chosenLevel).out⁻¹ * x' ∈
+        J.subgroupOf D.chosenLevel := QuotientGroup.eq.1 (QuotientGroup.out_eq' _)
+    exact ⟨x', mem_univ _, QuotientGroup.eq.2 h_mem⟩
 
 end New.Data
 

@@ -6,12 +6,12 @@ public import Lib.General.NumberTheory.PadicLimitsValuation
 /-!
 # The height of a family over all places: products, monotonicity and the product formula
 
-A height for families of complex numbers indexed by the pairs `ι` of a prime `l` and an isomorphism
-`ℂ ≃+* ℚ̄_l` (`New.PrimePadicIso`).
+A height for families of complex numbers indexed by the pairs `ι` of a prime `p` and an isomorphism
+`ℂ ≃+* ℚ̄_p` (`New.PrimePadicIso`).
 
-* `New.HeightLe c y`: for some multiplier `H ≠ 0` and some `h l ≥ 0`, the conjugates of `H` are
-  bounded by `exp α`, the numbers `H * y ι` are bounded `l`-adically by `l ^ h l`, and
-  `α + ∑ h l * log l ≤ c` over every finite set of primes.
+* `New.HeightLe c y`: for some multiplier `H ≠ 0` and some `h p ≥ 0`, the conjugates of `H` are
+  bounded by `exp α`, the numbers `H * y ι` are bounded `p`-adically by `p ^ h p`, and
+  `α + ∑ h p * log p ≤ c` over every finite set of primes.
 * `New.HeightLe.of_mul_le`, `New.HeightLe.of_le`, `New.HeightLe.mono`, `New.HeightLe.mul`,
   `New.HeightLe.prod`, `New.HeightLe.pow`: the calculus of heights.
 * `New.HeightLe.nonneg_of_one`: the constant family `1` has height at least `0`, by the product
@@ -31,26 +31,26 @@ open Algebra Module Real Finset Filter IntermediateField AdjoinSimple Padic Padi
 
 namespace New
 
-/-- A prime `l` together with an isomorphism of `ℂ` with the algebraic closure `ℚ̄_l` of `ℚ_l`. -/
+/-- A prime `p` together with an isomorphism of `ℂ` with the algebraic closure `ℚ̄_p` of `ℚ_p`. -/
 structure PrimePadicIso : Type where
-  /-- The prime `l`. -/
+  /-- The prime `p`. -/
   prime : Nat.Primes
-  /-- The isomorphism `ℂ ≃+* ℚ̄_l`. -/
+  /-- The isomorphism `ℂ ≃+* ℚ̄_p`. -/
   iso : ℂ ≃+* PadicAlgCl prime
 
 variable {c c' : ℝ} {y y' : PrimePadicIso → ℂ}
 
-/-- The family `y`, with one complex number for each pair `ι` of a prime `l` and an isomorphism
-`ℂ ≃+* ℚ̄_l`, has height at most `c`: there are a multiplier `H ≠ 0` and real numbers `h_∞ = α` and
-`h_l = h l ≥ 0` with the three properties below. -/
+/-- The family `y`, with one complex number for each pair `ι` of a prime `p` and an isomorphism
+`ℂ ≃+* ℚ̄_p`, has height at most `c`: there are a multiplier `H ≠ 0` and real numbers `h_∞ = α` and
+`h_p = h p ≥ 0` with the three properties below. -/
 def HeightLe (c : ℝ) (y : PrimePadicIso → ℂ) : Prop :=
-  ∃ (H : ℂ) (α : ℝ) (h : ℕ → ℝ), H ≠ 0 ∧ (∀ l : ℕ, 0 ≤ h l) ∧
+  ∃ (H : ℂ) (α : ℝ) (h : ℕ → ℝ), H ≠ 0 ∧ (∀ p : ℕ, 0 ≤ h p) ∧
     -- `log |σ H| ≤ h_∞` for all `σ`
     (∀ σ : ℂ ≃+* ℂ, ‖σ H‖ ≤ exp α) ∧
-    -- `v_ι(H y_ι) ≥ -h_l` for all `ι`, with `l = ι.prime`
+    -- `v_ι(H y_ι) ≥ -h_p` for all `ι`, with `p = ι.prime`
     (∀ ι : PrimePadicIso, ‖ι.iso (H * y ι)‖ ≤ ((ι.prime : ℕ) : ℝ) ^ h ι.prime) ∧
-    -- `h_∞ + ∑ h_l log l ≤ c`, for the sum over every finite set of primes
-    ∀ T : Finset ℕ, (∀ l ∈ T, l.Prime) → α + ∑ l ∈ T, h l * log l ≤ c
+    -- `h_∞ + ∑ h_p log p ≤ c`, for the sum over every finite set of primes
+    ∀ T : Finset ℕ, (∀ p ∈ T, p.Prime) → α + ∑ p ∈ T, h p * log p ≤ c
 
 /-- The product formula for `ℚ`, in logarithms: `log |q| + ∑ log |q|_p = 0` (`log q` is `log |q|`
 and `log 0 = 0`), the sum taken over the primes below any bound `M` that exceeds the absolute value
@@ -76,8 +76,8 @@ namespace HeightLe
 
 /-! ### The calculus of heights -/
 
-/-- Let `y`, `y'` be families of complex numbers indexed by the pairs `ι` of a prime `l` and an
-isomorphism `ι.iso : ℂ ≃+* ℚ̄_l`. If `y` has height at most `c ≤ c'`, and `y' ι` is `l`-adically no
+/-- Let `y`, `y'` be families of complex numbers indexed by the pairs `ι` of a prime `p` and an
+isomorphism `ι.iso : ℂ ≃+* ℚ̄_p`. If `y` has height at most `c ≤ c'`, and `y' ι` is `p`-adically no
 larger than `y ι` under each `ι.iso`, then `y'` has height at most `c'`. -/
 lemma mono (hy : HeightLe c y) (hc : c ≤ c')
     (h_le : ∀ ι : PrimePadicIso, ‖ι.iso (y' ι)‖ ≤ ‖ι.iso (y ι)‖) : HeightLe c' y' := by
@@ -87,9 +87,9 @@ lemma mono (hy : HeightLe c y) (hc : c ≤ c')
         simpa only [map_mul, norm_mul] using mul_le_mul_of_nonneg_left (h_le ι) (norm_nonneg _)
     _ ≤ ((ι.prime : ℕ) : ℝ) ^ e ι.prime := he ι
 
-/-- Let `y` be a family of complex numbers indexed by the pairs `ι` of a prime `l` and an
-isomorphism `ι.iso : ℂ ≃+* ℚ̄_l`, of height at most `c ≤ c'`. Multiplying `y ι` by a rational power
-`N ι ^ e ι` of a natural number `N ι` prime to `l` gives a family of height at most `c'`. -/
+/-- Let `y` be a family of complex numbers indexed by the pairs `ι` of a prime `p` and an
+isomorphism `ι.iso : ℂ ≃+* ℚ̄_p`, of height at most `c ≤ c'`. Multiplying `y ι` by a rational power
+`N ι ^ e ι` of a natural number `N ι` prime to `p` gives a family of height at most `c'`. -/
 lemma rpow_mul (hy : HeightLe c y) (hc : c ≤ c') {N : PrimePadicIso → ℕ}
     (hN : ∀ ι : PrimePadicIso, Nat.Coprime ι.prime (N ι)) (e : PrimePadicIso → ℚ) :
     HeightLe c' fun ι : PrimePadicIso ↦ ((N ι : ℝ) ^ (e ι : ℝ) : ℝ) * y ι := by
@@ -104,51 +104,51 @@ lemma rpow_mul (hy : HeightLe c y) (hc : c ≤ c') {N : PrimePadicIso → ℕ}
     simp [(hN ι).norm_natCast_eq_one]
   rw [map_mul, norm_mul, h_unit, one_mul]
 
-/-- Let `y` be a family of complex numbers indexed by the pairs `ι` of a prime `l` and an
-isomorphism `ι.iso : ℂ ≃+* ℚ̄_l`. Suppose `H ≠ 0` has `|σ H| ≤ exp α` for all automorphisms `σ` of
-`ℂ`, `H * y ι` has `l`-adic norm at most `exp (e l)` under each `ι.iso`, and `α + ∑ e l ≤ c` for the
-sum over every finite set of primes. Then `y` has height at most `c`. The `e l` may have any
+/-- Let `y` be a family of complex numbers indexed by the pairs `ι` of a prime `p` and an
+isomorphism `ι.iso : ℂ ≃+* ℚ̄_p`. Suppose `H ≠ 0` has `|σ H| ≤ exp α` for all automorphisms `σ` of
+`ℂ`, `H * y ι` has `p`-adic norm at most `exp (e p)` under each `ι.iso`, and `α + ∑ e p ≤ c` for the
+sum over every finite set of primes. Then `y` has height at most `c`. The `e p` may have any
 sign. -/
 lemma of_mul_le {H : ℂ} {α : ℝ} {e : ℕ → ℝ} (hH : H ≠ 0) (hα : ∀ σ : ℂ ≃+* ℂ, ‖σ H‖ ≤ exp α)
     (he : ∀ ι : PrimePadicIso, ‖ι.iso (H * y ι)‖ ≤ exp (e ι.prime))
-    (h_sum : ∀ T : Finset ℕ, (∀ l ∈ T, l.Prime) → α + ∑ l ∈ T, e l ≤ c) : HeightLe c y := by
-  -- Take `h_l = (e l)₊ / log l`. The sum of `(e l)₊` over `T` is that of `e l` over a part of `T`.
-  have h_cancel {l : ℕ} (hl : l.Prime) : (e l)⁺ / log l * log l = (e l)⁺ := by simp [hl.log_pos.ne']
-  refine ⟨H, α, fun l ↦ (e l)⁺ / log l, hH, fun l ↦ by positivity, hα, fun ι ↦ ?_, fun T hT ↦ ?_⟩
+    (h_sum : ∀ T : Finset ℕ, (∀ p ∈ T, p.Prime) → α + ∑ p ∈ T, e p ≤ c) : HeightLe c y := by
+  -- Take `h_p = (e p)₊ / log p`. The sum of `(e p)₊` over `T` is that of `e p` over a part of `T`.
+  have h_cancel {p : ℕ} (hp : p.Prime) : (e p)⁺ / log p * log p = (e p)⁺ := by simp [hp.log_pos.ne']
+  refine ⟨H, α, fun p ↦ (e p)⁺ / log p, hH, fun p ↦ by positivity, hα, fun ι ↦ ?_, fun T hT ↦ ?_⟩
   · rw [rpow_def_of_pos (mod_cast ι.prime.prop.pos), mul_comm (log _), h_cancel ι.prime.prop]
     exact (he ι).trans (exp_le_exp.2 (le_posPart _))
-  · calc α + ∑ l ∈ T, (e l)⁺ / log l * log l = α + ∑ l ∈ T with 0 ≤ e l, e l := by
-          rw [sum_filter, sum_congr rfl fun l hl ↦ h_cancel (hT l hl)]
-          simp only [posPart_def, max_def'] -- `(e l)⁺` is `e l` if `0 ≤ e l`, and else `0`
-      _ ≤ c := h_sum _ fun l hl ↦ hT l (mem_filter.1 hl).1
+  · calc α + ∑ p ∈ T, (e p)⁺ / log p * log p = α + ∑ p ∈ T with 0 ≤ e p, e p := by
+          rw [sum_filter, sum_congr rfl fun p hp ↦ h_cancel (hT p hp)]
+          simp only [posPart_def, max_def'] -- `(e p)⁺` is `e p` if `0 ≤ e p`, and else `0`
+      _ ≤ c := h_sum _ fun p hp ↦ hT p (mem_filter.1 hp).1
 
-/-- If reals `e l` have sum at most `c` over every finite set of primes, and `y ι` has `l`-adic norm
-at most `exp (e l)` under `ι.iso` for every pair `ι` of a prime `l = ι.prime` and an isomorphism
-`ι.iso : ℂ ≃+* ℚ̄_l`, then the family `y` has height at most `c`: some `H ≠ 0`, `α` and `h l ≥ 0`
-satisfy `|σ H| ≤ exp α` for all automorphisms `σ` of `ℂ`, `‖ι.iso (H * y ι)‖ ≤ l ^ h l` for all `ι`,
-and `α + ∑ h l * log l ≤ c` over finite sets of primes. -/
-lemma of_le {e : ℕ → ℝ} (h_sum : ∀ T : Finset ℕ, (∀ l ∈ T, l.Prime) → ∑ l ∈ T, e l ≤ c)
+/-- If reals `e p` have sum at most `c` over every finite set of primes, and `y ι` has `p`-adic norm
+at most `exp (e p)` under `ι.iso` for every pair `ι` of a prime `p = ι.prime` and an isomorphism
+`ι.iso : ℂ ≃+* ℚ̄_p`, then the family `y` has height at most `c`: some `H ≠ 0`, `α` and `h p ≥ 0`
+satisfy `|σ H| ≤ exp α` for all automorphisms `σ` of `ℂ`, `‖ι.iso (H * y ι)‖ ≤ p ^ h p` for all `ι`,
+and `α + ∑ h p * log p ≤ c` over finite sets of primes. -/
+lemma of_le {e : ℕ → ℝ} (h_sum : ∀ T : Finset ℕ, (∀ p ∈ T, p.Prime) → ∑ p ∈ T, e p ≤ c)
     (h_norm : ∀ ι : PrimePadicIso, ‖ι.iso (y ι)‖ ≤ exp (e ι.prime)) : HeightLe c y :=
   of_mul_le (α := 0) one_ne_zero (by simp) (by simpa using h_norm) (by simpa using h_sum)
 
 /-- If `H ≠ 0` and `|σ H| ≤ exp c` for all automorphisms `σ` of `ℂ`, then the constant family `H⁻¹`,
-indexed by the pairs `ι` of a prime `l` and an isomorphism `ι.iso : ℂ ≃+* ℚ̄_l`, has height at most
-`c`: some `H' ≠ 0`, `α` and `h l ≥ 0` satisfy `|σ H'| ≤ exp α` for all `σ`,
-`‖ι.iso (H' * H⁻¹)‖ ≤ l ^ h l` for all `ι`, and `α + ∑ h l * log l ≤ c` over finite sets of
+indexed by the pairs `ι` of a prime `p` and an isomorphism `ι.iso : ℂ ≃+* ℚ̄_p`, has height at most
+`c`: some `H' ≠ 0`, `α` and `h p ≥ 0` satisfy `|σ H'| ≤ exp α` for all `σ`,
+`‖ι.iso (H' * H⁻¹)‖ ≤ p ^ h p` for all `ι`, and `α + ∑ h p * log p ≤ c` over finite sets of
 primes. -/
 lemma inv_const {H : ℂ} (hH : H ≠ 0) (h_conj : ∀ σ : ℂ ≃+* ℂ, ‖σ H‖ ≤ exp c) :
     HeightLe c fun _ : PrimePadicIso ↦ H⁻¹ :=
   of_mul_le (e := 0) hH h_conj (by simp [hH]) (by simp)
 
-/-- Let `y`, `y'` be families of complex numbers indexed by the pairs `ι` of a prime `l` and an
-isomorphism `ι.iso : ℂ ≃+* ℚ̄_l`, of height at most `c` and `c'`; then the pointwise product
+/-- Let `y`, `y'` be families of complex numbers indexed by the pairs `ι` of a prime `p` and an
+isomorphism `ι.iso : ℂ ≃+* ℚ̄_p`, of height at most `c` and `c'`; then the pointwise product
 `y * y'` has height at most `c + c'`. -/
 lemma mul (hy : HeightLe c y) (hy' : HeightLe c' y') : HeightLe (c + c') (y * y') := by
   obtain ⟨H, α, e, hH, he_nonneg, hα, he, h_sum⟩ := hy
   obtain ⟨H', α', e', hH', he_nonneg', hα', he', h_sum'⟩ := hy'
   -- Multiply the two multipliers and add the exponents at every place.
   refine ⟨H * H', α + α', e + e', mul_ne_zero hH hH',
-    fun l ↦ add_nonneg (he_nonneg l) (he_nonneg' l), fun σ ↦ ?_, fun ι ↦ ?_, fun T hT ↦ ?_⟩
+    fun p ↦ add_nonneg (he_nonneg p) (he_nonneg' p), fun σ ↦ ?_, fun ι ↦ ?_, fun T hT ↦ ?_⟩
   · simpa [exp_add] using mul_le_mul (hα σ) (hα' σ) (norm_nonneg _) (exp_nonneg _)
   · calc ‖ι.iso (H * H' * (y * y') ι)‖ = ‖ι.iso (H * y ι)‖ * ‖ι.iso (H' * y' ι)‖ := by
           rw [Pi.mul_apply, mul_mul_mul_comm, map_mul, norm_mul]
@@ -158,8 +158,8 @@ lemma mul (hy : HeightLe c y) (hy' : HeightLe c' y') : HeightLe (c + c') (y * y'
   · simp only [Pi.add_apply, add_mul, sum_add_distrib]
     linarith [h_sum T hT, h_sum' T hT]
 
-/-- Heights add in finite products: if each `y i`, a family indexed by the pairs `ι` of a prime `l`
-and an isomorphism `ι.iso : ℂ ≃+* ℚ̄_l`, has height at most `c i`, then the pointwise product of the
+/-- Heights add in finite products: if each `y i`, a family indexed by the pairs `ι` of a prime `p`
+and an isomorphism `ι.iso : ℂ ≃+* ℚ̄_p`, has height at most `c i`, then the pointwise product of the
 `y i` has height at most the sum of the `c i`. -/
 lemma prod {κ : Type*} {s : Finset κ} {c : κ → ℝ} {y : κ → PrimePadicIso → ℂ}
     (hy : ∀ i ∈ s, HeightLe (c i) (y i)) : HeightLe (∑ i ∈ s, c i) (∏ i ∈ s, y i) := by
@@ -168,8 +168,8 @@ lemma prod {κ : Type*} {s : Finset κ} {c : κ → ℝ} {y : κ → PrimePadicI
   | cons i s hi ih =>
     simpa using (hy i (mem_cons_self i s)).mul (ih fun j hj ↦ hy j (mem_cons_of_mem hj))
 
-/-- Let `y` be a family of complex numbers indexed by the pairs `ι` of a prime `l` and an
-isomorphism `ι.iso : ℂ ≃+* ℚ̄_l`, of height at most `c`; then its pointwise power `y ^ n` has height
+/-- Let `y` be a family of complex numbers indexed by the pairs `ι` of a prime `p` and an
+isomorphism `ι.iso : ℂ ≃+* ℚ̄_p`, of height at most `c`; then its pointwise power `y ^ n` has height
 at most `n * c`. -/
 lemma pow (hy : HeightLe c y) (n : ℕ) : HeightLe (n * c) (y ^ n) := by
   simpa using prod (s := range n) fun _ _ ↦ hy
@@ -195,12 +195,12 @@ lemma norm_algebraMap_norm_gen_le {F : Type} [NormedField F] [CharZero F] [IsAlg
 formula. -/
 lemma nonneg_of_one (h_one : HeightLe c 1) : 0 ≤ c := by
   -- Let `q` be the norm of `H` from `ℚ(H)` to `ℚ` and `n` the degree. At every place `q` is a
-  -- product of `n` conjugates of `H`, so `log |q| ≤ n α` and `log |q|_l ≤ n (e l) log l`.
+  -- product of `n` conjugates of `H`, so `log |q| ≤ n α` and `log |q|_p ≤ n (e p) log p`.
   -- The product formula for `q` then gives `0 ≤ n * c`.
   obtain ⟨H, α, e, hH, -, hα, he, h_sum⟩ := h_one
-  have h_padic (l : ℕ) [hl : Fact l.Prime] (ι : ℂ ≃+* PadicAlgCl l) :
-      ‖ι H‖ ≤ exp (e l * log l) := by
-    simpa [rpow_def_of_pos, hl.out.pos, mul_comm] using he ⟨⟨l, hl.out⟩, ι⟩
+  have h_padic (p : ℕ) [hp : Fact p.Prime] (ι : ℂ ≃+* PadicAlgCl p) :
+      ‖ι H‖ ≤ exp (e p * log p) := by
+    simpa [rpow_def_of_pos, hp.out.pos, mul_comm] using he ⟨⟨p, hp.out⟩, ι⟩
   -- `H` is algebraic, because its `2`-adic size is bounded uniformly in `ι`.
   have h_alg : IsAlgebraic ℚ H := isAlgebraic_of_norm_complexToCp_le (by simpa using h_padic 2)
   have : FiniteDimensional ℚ ℚ⟮H⟯ := adjoin.finiteDimensional h_alg.isIntegral
@@ -210,20 +210,20 @@ lemma nonneg_of_one (h_one : HeightLe c 1) : 0 ≤ c := by
   have h_inf : log q ≤ n * α := by
     rw [← log_abs, log_le_iff_le_exp (by simpa using hq)]
     simpa using norm_algebraMap_norm_gen_le rfl h_alg hα
-  have h_fin (l : ℕ) (hl : l.Prime) : log (padicNorm l q) ≤ n * (e l * log l) := by
-    have : Fact l.Prime := ⟨hl⟩
+  have h_fin (p : ℕ) (hp : p.Prime) : log (padicNorm p q) ≤ n * (e p * log p) := by
+    have : Fact p.Prime := ⟨hp⟩
     rw [← Padic.eq_padicNorm, log_le_iff_le_exp (norm_pos_iff.2 (Rat.cast_ne_zero.2 hq)),
       ← PadicAlgCl.norm_extends]
-    exact norm_algebraMap_norm_gen_le mk_complex_eq_mk_padicAlgCl h_alg (h_padic l)
+    exact norm_algebraMap_norm_gen_le mk_complex_eq_mk_padicAlgCl h_alg (h_padic p)
   -- Sum over the primes below a number `N` that exceeds the numerator and the denominator.
   let N : ℕ := q.num.natAbs + q.den + 1
   refine nonneg_of_mul_nonneg_right ?_ (Nat.cast_pos.2 (finrank_pos : 0 < n))
-  calc 0 = log q + ∑ l ∈ range N with l.Prime, log (padicNorm l q) :=
+  calc 0 = log q + ∑ p ∈ range N with p.Prime, log (padicNorm p q) :=
       (log_product_formula (by omega) (by omega)).symm
-    _ ≤ n * α + ∑ l ∈ range N with l.Prime, n * (e l * log l) :=
-      add_le_add h_inf (sum_le_sum fun l hl ↦ h_fin l (mem_filter.1 hl).2)
-    _ = n * (α + ∑ l ∈ range N with l.Prime, e l * log l) := by rw [mul_add, mul_sum]
-    _ ≤ n * c := mul_le_mul_of_nonneg_left (h_sum _ fun l hl ↦ (mem_filter.1 hl).2) n.cast_nonneg
+    _ ≤ n * α + ∑ p ∈ range N with p.Prime, n * (e p * log p) :=
+      add_le_add h_inf (sum_le_sum fun p hp ↦ h_fin p (mem_filter.1 hp).2)
+    _ = n * (α + ∑ p ∈ range N with p.Prime, e p * log p) := by rw [mul_add, mul_sum]
+    _ ≤ n * c := mul_le_mul_of_nonneg_left (h_sum _ fun p hp ↦ (mem_filter.1 hp).2) n.cast_nonneg
 
 /-- A consequence of the product formula: if `z ≠ 0`, the constant family `z` has height at most
 `c`, and `|σ z| ≤ exp c'` for all automorphisms `σ` of `ℂ`, then `-c ≤ c'`. -/

@@ -96,12 +96,12 @@
 <tr class="odd">
 <td style="text-align: left;">微分する多項式</td>
 <td style="text-align: left;">シューア行列の成分（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Weil/ThetaExpansions/ThetaJets.lean#L115"><code>schurJet</code></a>）</td>
-<td style="text-align: left;">小行列式の積（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/JetEstimates/Divisibility/MinorJetDivisibility.lean#L120"><code>minorProd</code></a>）</td>
+<td style="text-align: left;">小行列式の積（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/JetEstimates/Divisibility/MinorJetDivisibility.lean#L121"><code>minorProd</code></a>）</td>
 </tr>
 </tbody>
 </table></div>
 </div>
-<p>持ち上げの核の成分はシューア jet（例 <a class="ref" href="sec-general.html#ex:thetakernel">7.12</a>）なので、③ を核に当てるとき（③′）には、シューア行列の成分の jet を、小行列式の積の jet で上から抑える一段が入る（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/JetEstimates/Divisibility/MinorJetDivisibility.lean#L804"><code>mul_norm_schurJet_le_of_minorProd_bound</code></a>）。<strong>解釈</strong>（推測を含む）：<span class="math inline">\(p\)</span> 進では和が項の最大で抑えられ、小行列式の積はワイル加群の整な基底になるので、成分を一つの小行列式の積に取り替えても損をしない。無限素点では和を取ると損をするので、① は行列全体のノルムで抑える、と読める。</p>
+<p>持ち上げの核の成分はシューア jet（例 <a class="ref" href="sec-general.html#ex:thetakernel">7.12</a>）なので、③ を核に当てるとき（③′）には、シューア行列の成分の jet を、小行列式の積の jet で上から抑える一段が入る（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/JetEstimates/Divisibility/MinorJetDivisibility.lean#L772"><code>mul_norm_schurJet_le_of_minorProd_bound</code></a>）。<strong>解釈</strong>（推測を含む）：<span class="math inline">\(p\)</span> 進では和が項の最大で抑えられ、小行列式の積はワイル加群の整な基底になるので、成分を一つの小行列式の積に取り替えても損をしない。無限素点では和を取ると損をするので、① は行列全体のノルムで抑える、と読める。</p>
 <p><strong>解釈</strong>（推測を含む）：積公式の言葉で言えば、同じ一つの代数的な量（持ち上げの核の jet。(A)）の、無限素点の側を ① が、有限素点の側を ③ が測っている。どちらも一変数の <span class="math inline">\(\theta_C\)</span> に頼るのは、一変数なら分かることがあるからで、① では共役を取る操作（CM の主定理）、③ では <span class="math inline">\(p\)</span> 進の展開（正規形）である。</p>
 <h3 id="zztok3665zz-評価の三つの段と章の切り方"><span class="secno" data-lv="2">8.1.2</span> 評価の三つの段と、章の切り方</h3>
 <p>jet の評価は、どれだけ一般の形で述べるかで、三つの段に分かれる。</p>

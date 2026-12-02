@@ -1,19 +1,6 @@
 module
 
-public import New.ThetaLift.SecondMoment.ParamWOrdering
 public import New.PoincareMap.NearIsometry.SecondMomentNearIsometry
-public import New.YoungDiagram.RegularParameters.WeightsOfRegularParameters
-public import New.PoincareMap.SecondMoment.BadTypes
-public import New.AutomorphicForm.GoodFormMultiplicities
-public import Lib.Adelic.TraceFormula.CuspidalComparison
-public import Lib.Adelic.TraceFormula.CuspidalType
-public import New.ThetaLift.GoodLifts.LiftHeckePolynomials
-public import New.PoincareMap.SecondMoment.Moments
-public import New.PoincareMap.Abstract.HilbertSchmidt
-public import Lib.Shimura.Uniformisation.HolomorphicFamilies
-public import New.PoincareMap.RemainingTerms.Schur.Size.SecondMomentSize
-public import New.PoincareMap.RemainingTerms.SquareExpansion
-public import New.PoincareMap.PoincareSeries.SeriesPeriod
 
 /-!
 # Positivity of the target dimension

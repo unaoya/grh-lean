@@ -30,7 +30,7 @@ end
 variable {P : Parameters} (D : Data P)
 
 /-- The ramified source forms that are integral at every `ι`, where `ι` runs over the pairs of a
-prime `l` and an `l`-adic place of `ℂ` (`PrimePadicIso`). -/
+prime `p` and a `p`-adic place of `ℂ` (`PrimePadicIso`). -/
 def integralRamified : Set D.RamifiedSourceForm :=
   {φ : D.RamifiedSourceForm |
     ∀ ι : PrimePadicIso, letI := ι.place; (φ : D.SourceForm) ∈ D.IntegralSourceForm}

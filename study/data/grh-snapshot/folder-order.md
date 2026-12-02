@@ -45,21 +45,27 @@
 
 ## New
 
-- フォルダ 19、ファイル 414
-- 並び（土台 → 上）：`Setting` < `NumberTheory` < `YoungDiagram` < `AutomorphicForm` < `ThetaFunction` < `Lattice` < `ThetaLift` < `PoincareMap` < `JetEstimates` < `Exchange` < `ElementaryDivisors` < `GoodTwists` < `UpperBound` < `Criterion` < `LowerBound` < `Spanning` < `MainInequality` < `Main` < `OneSidedBound`
-- フォルダの間の宣言の辺の重み 143733、うち逆向き 39（0.0%）
-- 逆向きの辺を持つファイル：2 / 414
+- フォルダ 19、ファイル 439
+- 並び（土台 → 上）：`Setting` < `NumberTheory` < `YoungDiagram` < `AutomorphicForm` < `ThetaFunction` < `Lattice` < `ThetaLift` < `PoincareMap` < `JetEstimates` < `Exchange` < `GoodTwists` < `ElementaryDivisors` < `UpperBound` < `Criterion` < `LowerBound` < `Spanning` < `MainInequality` < `Main` < `OneSidedBound`
+- フォルダの間の宣言の辺の重み 145542、うち逆向き 174（0.1%）
+- 逆向きの辺を持つファイル：7 / 439
 
 逆向きの辺の多いフォルダの組（使う側 → 使われる側。並びでは使われる側が上）：
 
 | 使う側 | 使われる側 | 宣言の辺 |
 |---|---|---:|
-| `New.AutomorphicForm` | `New.Lattice` | 39 |
+| `New.AutomorphicForm` | `New.Lattice` | 130 |
+| `New.AutomorphicForm` | `New.ElementaryDivisors` | 44 |
 
 逆向きの辺の多いファイル（上位 12）：
 
 | ファイル | 逆向きの宣言の辺 |
 |---|---:|
+| `New.AutomorphicForm.HeckeEdges` | 72 |
+| `New.AutomorphicForm.HeckeEdgeCoordinates` | 48 |
 | `New.AutomorphicForm.Spaces.GradedLiftSpaces` | 20 |
 | `New.AutomorphicForm.RamifiedSourceForms.Integrality` | 19 |
+| `New.AutomorphicForm.Levels.LevelPrimeColength` | 9 |
+| `New.AutomorphicForm.Spaces.LiftTowerGrading` | 5 |
+| `New.AutomorphicForm.Levels.SourceLevel` | 1 |
 

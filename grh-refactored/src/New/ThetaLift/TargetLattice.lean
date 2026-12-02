@@ -47,14 +47,14 @@ twists whose tame part `ψ` has `ψ_w^n ≠ 1` for `1 ≤ n ≤ m` and `w` in it
 of places. The map at `ϑ` is the chain of lifts `Θ_ϑ` to the forms on `Y_m` with the level and
 character of `ϑ` and the weight given by the column counts `D.columnsY` and the last entries
 `D.lastEntry D.m`. The lattice at `ι` consists of the forms integral at `ι`, and `ϑ` is allowed at
-`l` if the norm `ϑ.normQ` of its modulus is prime to `l`. The coordinates of a form for the
+`p` if the norm `ϑ.normQ` of its modulus is prime to `p`. The coordinates of a form for the
 trivial twist are those of its values at representatives of the classes, in the standard basis of
 the Weyl module. -/
 def targetLattice : TwistedLattice D.TargetForm D.MFoldTwist where
   Space (ϑ : D.MFoldTwist) := (D.levelPlaces ϑ.toTameChar).LevelForm (lastResidueLevel ϑ.toTameChar)
     (lastLevelChar ϑ.toTameChar) D.columnsY (D.lastEntry D.m)
   lift := D.Θ
-  IsAllowed (l : ℕ) (ϑ : D.MFoldTwist) := l.Coprime ϑ.normQ
+  IsAllowed (p : ℕ) (ϑ : D.MFoldTwist) := p.Coprime ϑ.normQ
   lattice (_ : D.MFoldTwist) (ι : PrimePadicIso) := IntegralForm ι.place
   norm_inner_le_one {ϑ} ι _ φ hφ φ' hφ' := by
     -- The place of `ῑ` is that of `ι` composed with complex conjugation.
@@ -72,10 +72,10 @@ def targetLattice : TwistedLattice D.TargetForm D.MFoldTwist where
   inner_eq := inner_eq_valueCoord (classAut_lastResidueLevel_eq_bot _)
 
 /-- Let `y` be a target form: an automorphic form on the unitary group of the space `Y_0`, of
-principal level at the chosen places, in the image of the idempotent `D.e₀`. Let `ι : ℂ ≃ ℚ̄_l`,
-where `l = ι.prime`, and let `ι.place` be the embedding `ℂ → ℂ_l` that it gives. Then `y` is an
+principal level at the chosen places, in the image of the idempotent `D.e₀`. Let `ι : ℂ ≃ ℚ̄_p`,
+where `p = ι.prime`, and let `ι.place` be the embedding `ℂ → ℂ_p` that it gives. Then `y` is an
 integral vector of the twisted lattice at `ι` if and only if `Θ_ϑ y` is integral at `ι.place` for
-every `ϑ` with `ϑ.normQ` prime to `l`. -/
+every `ϑ` with `ϑ.normQ` prime to `p`. -/
 lemma mem_integralVectors_targetLattice {ι : PrimePadicIso} {y : D.TargetForm} :
     y ∈ D.targetLattice.integralVectors ι ↔
       ∀ ϑ : D.MFoldTwist, Nat.Coprime ι.prime ϑ.normQ → D.Θ ϑ y ∈ IntegralForm ι.place :=

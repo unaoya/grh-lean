@@ -850,8 +850,8 @@ transfer factors. -/
 lemma span_short_lifts_eq_top (D : Data P) {c : D.MFoldTwist → ℂˣ} {β : ℂ}
     (h_transfer : D.IsFirstPathPeriodTransfer c β) :
     span ℂ {y : D.PrincipalForm (D.spaceY 0) |
-      (∀ (ϑ : D.MFoldTwist) (l : ℕ) [Fact l.Prime] (place : PadicPlace l), l.Coprime ϑ.normQ →
-        (c ϑ / c 1 : ℂ) • D.lowerChainAtLevel ϑ y ∈ IntegralForm (l := l) place) ∧
+      (∀ (ϑ : D.MFoldTwist) (p : ℕ) [Fact p.Prime] (place : PadicPlace p), p.Coprime ϑ.normQ →
+        (c ϑ / c 1 : ℂ) • D.lowerChainAtLevel ϑ y ∈ IntegralForm (l := p) place) ∧
       ∀ (σ : ℂ ≃+* ℂ) (g : Gf D.E (D.Y D.m)),
         weylNormSq (σ ∘ (D.lowerChain .one y).val g) ≤ exp (D.x ^ 202 * D.b ^ 2)} = ⊤ := by
   -- Short forms `φ` span and `r` is onto, so the forms `s • r φ` span.

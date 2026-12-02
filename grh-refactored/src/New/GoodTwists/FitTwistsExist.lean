@@ -3,11 +3,8 @@ module
 public import New.GoodTwists.FirstOrder.DenominatorBound
 public import New.GoodTwists.GaloisRepresentations.RowsFromEigensystems
 public import New.GoodTwists.Selmer.TwistingTheorem
-public import New.ThetaLift.Chain.RowChainLift
 public import New.ThetaLift.GoodLifts.ChainGoodLifts
 public import New.AutomorphicForm.GoodFormMultiplicities
-public import Lib.Adelic.TraceFormula.CuspidalComparison
-public import Lib.Adelic.TraceFormula.CuspidalType
 public import New.ThetaLift.GoodLifts.LiftHeckePolynomials
 public import New.ThetaLift.HeckeValues.CentralAction
 
@@ -28,7 +25,7 @@ This file states the conclusion of the Selmer group argument.
 Notions from other files:
 * `New.Data.MFoldTwist`: a twist ϑ whose tame part ψ has ψ_wⁿ non-trivial for all places w in its
   set Q and 1 ≤ n ≤ m.
-* `New.Data.IsNegligible`: nonnegative reals `e l` with `∑ e l log l ≤ x ^ C` over every finite set
+* `New.Data.IsNegligible`: nonnegative reals `e p` with `∑ e p log p ≤ x ^ C` over every finite set
   of primes, where `x = D.x` is the length of the prime sum, the smallest scale of the data.
 * `New.Selmer.IsMainSummand`: an `ℓ`-adic Galois representation satisfies the local and global
   conditions `IsMainSummandLike` and, up to a twist and a string of characters, gives the traces of
@@ -69,13 +66,13 @@ lemma New.Selmer.DenominatorLe.clearsProjection {P : Parameters} {D : Data P} {�
         gcongr
     _ ≤ ‖ι Λ.det‖ := h_det
 
-/-- Summed over a finite set `T` of primes `l` with weights `log l`, the `l`-adic valuations of a
+/-- Summed over a finite set `T` of primes `p` with weights `log p`, the `p`-adic valuations of a
 natural number `a` are at most `log b` for every natural number `b ≥ a`. -/
-lemma New.Selmer.sum_padicValNat_mul_log_le (T : Finset ℕ) (hT : ∀ l ∈ T, l.Prime) {a b : ℕ}
-    (hab : a ≤ b) : ∑ l ∈ T, (padicValNat l a : ℝ) * log l ≤ log b :=
-  calc ∑ l ∈ T, (padicValNat l a : ℝ) * log l = ∑ l ∈ T, a.factorization l * log l :=
-      sum_congr rfl fun l hl ↦ by rw [a.factorization_def (hT l hl)]
-    _ ≤ ∑ l ∈ T ∪ a.factorization.support, a.factorization l * log l := by
+lemma New.Selmer.sum_padicValNat_mul_log_le (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) {a b : ℕ}
+    (hab : a ≤ b) : ∑ p ∈ T, (padicValNat p a : ℝ) * log p ≤ log b :=
+  calc ∑ p ∈ T, (padicValNat p a : ℝ) * log p = ∑ p ∈ T, a.factorization p * log p :=
+      sum_congr rfl fun p hp ↦ by rw [a.factorization_def (hT p hp)]
+    _ ≤ ∑ p ∈ T ∪ a.factorization.support, a.factorization p * log p := by
       grw [← T.subset_union_left]
     _ = log a := by
       rw [log_nat_eq_sum_factorization,
@@ -110,14 +107,14 @@ lemma New.Selmer.prod_Ioc_natB_le_pow {P : Parameters} (D : Data P) :
 
 /-- Let `m` be the number of lifts, `r` the rank of the target, `k = r + 1 - m` the rank of the
 source, `b = D.natB` the weight as a natural number, `h = D.halfGap = r ^ 8`, and `M = D.M` the
-product of the two level primes. The local loss `defectBound D l` is
-`10⁶ (m / k) (b v_l(M) + v_l((2 b)! Π ^ h³))`, where `v_l` is the `l`-adic valuation and `Π` is the
+product of the two level primes. The local loss `defectBound D p` is
+`10⁶ (m / k) (b v_p(M) + v_p((2 b)! Π ^ h³))`, where `v_p` is the `p`-adic valuation and `Π` is the
 product of the positive integers in `(b - 30 h³, b + 30 h³]`. Summed over any finite set `T` of
-primes `l` with weights `log l`, these losses are at most
+primes `p` with weights `log p`, these losses are at most
 `10⁶ (m / k) (b log M + log ((2 b)! (b + 30 h³) ^ (60 h⁶)))`. -/
 lemma New.Selmer.sum_defectBound_mul_log_le {P : Parameters} (D : Data P) (T : Finset ℕ)
-    (hT : ∀ l ∈ T, l.Prime) :
-    ∑ l ∈ T, (defectBound D l : ℝ) * log l ≤
+    (hT : ∀ p ∈ T, p.Prime) :
+    ∑ p ∈ T, (defectBound D p : ℝ) * log p ≤
       10 ^ 6 * ((D.m : ℝ) / D.k) * (D.natB * log D.M +
         log ((2 * D.natB).factorial *
           ((D.natB + 30 * D.halfGap ^ 3) ^ (60 * D.halfGap ^ 3)) ^ D.halfGap ^ 3 : ℕ)) := by
@@ -127,47 +124,47 @@ lemma New.Selmer.sum_defectBound_mul_log_le {P : Parameters} (D : Data P) (T : F
     (∏ k ∈ Finset.Ioc (D.natB - 30 * hCube) (D.natB + 30 * hCube), k) ^ hCube
   have hN : N ≤ (2 * D.natB).factorial * ((D.natB + 30 * hCube) ^ (60 * hCube)) ^ hCube :=
     Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (prod_Ioc_natB_le_pow D) _)
-  calc ∑ l ∈ T, (defectBound D l : ℝ) * log l
-      = 10 ^ 6 * ((D.m : ℝ) / D.k) * (D.natB * ∑ l ∈ T, (padicValNat l D.M : ℝ) * log l +
-          ∑ l ∈ T, (padicValNat l N : ℝ) * log l) := by
+  calc ∑ p ∈ T, (defectBound D p : ℝ) * log p
+      = 10 ^ 6 * ((D.m : ℝ) / D.k) * (D.natB * ∑ p ∈ T, (padicValNat p D.M : ℝ) * log p +
+          ∑ p ∈ T, (padicValNat p N : ℝ) * log p) := by
         rw [mul_sum, ← sum_add_distrib, mul_sum]
-        refine sum_congr rfl fun l _ ↦ ?_
+        refine sum_congr rfl fun p _ ↦ ?_
         push_cast [defectBound, crystallineLoss, N, hCube]
         ring
     _ ≤ _ := by
         gcongr
         exacts [sum_padicValNat_mul_log_le T hT le_rfl, sum_padicValNat_mul_log_le T hT hN]
 
-/-- **Bound for the local loss.** The numbers `localDefectBound D l = 4 f · defectBound D l` have
-`∑ localDefectBound D l · log l ≤ 4 · 10⁶ e¹⁸⁰ f (m / k) b log b` over every finite set `T` of
+/-- **Bound for the local loss.** The numbers `localDefectBound D p = 4 f · defectBound D p` have
+`∑ localDefectBound D p · log p ≤ 4 · 10⁶ e¹⁸⁰ f (m / k) b log b` over every finite set `T` of
 primes. Here `f` is the number of infinite places of `D.E`, `m` the number of lifts, `k = r + 1 - m`
-the rank of the source, `b = exp D.logB` the weight, and `defectBound D l` is `10⁶ (m / k)` times a
-sum of `l`-adic valuations of integers attached to `D`. -/
+the rank of the source, `b = exp D.logB` the weight, and `defectBound D p` is `10⁶ (m / k)` times a
+sum of `p`-adic valuations of integers attached to `D`. -/
 lemma New.Selmer.sum_localDefectBound_mul_log_le {P : Parameters} (D : Data P) (T : Finset ℕ)
-    (hT : ∀ l ∈ T, l.Prime) :
-    ∑ l ∈ T, (localDefectBound D l : ℝ) * log l ≤
+    (hT : ∀ p ∈ T, p.Prime) :
+    ∑ p ∈ T, (localDefectBound D p : ℝ) * log p ≤
       4 * 10 ^ 6 * exp 180 * (D.f * ((D.m : ℝ) / D.k) * D.b * D.logB) := by
   have h_bracket : D.natB * log D.M + log ((2 * D.natB).factorial *
       ((D.natB + 30 * D.halfGap ^ 3) ^ (60 * D.halfGap ^ 3)) ^ D.halfGap ^ 3 : ℕ) ≤
         exp 180 * D.b * D.logB := by
     push_cast
     exact D.le_of_hasLogBound
-  calc ∑ l ∈ T, (localDefectBound D l : ℝ) * log l = 4 * D.f * ∑ l ∈ T,
-         (defectBound D l : ℝ) * log l := by
+  calc ∑ p ∈ T, (localDefectBound D p : ℝ) * log p = 4 * D.f * ∑ p ∈ T,
+         (defectBound D p : ℝ) * log p := by
         simp [localDefectBound, mul_sum, mul_assoc]
     _ ≤ 4 * D.f * (10 ^ 6 * ((D.m : ℝ) / D.k) * (exp 180 * D.b * D.logB)) := by
         grw [sum_defectBound_mul_log_le D T hT, h_bracket]
     _ = _ := by ring
 
 /-- **The odd classes are few.** The integer `oddClassBound D` is at most `2 ^ (4 (N + t + 3) ^ 27)`
-times the class number of `D.E`, for the cyclotomic conductor `N`. Its `l`-adic valuation bounds the
+times the class number of `D.E`, for the cyclotomic conductor `N`. Its `p`-adic valuation bounds the
 lengths of the groups of odd classes (`shaOdd`), Galois cohomology classes of `D.E` with
-coefficients in Tate twists of `O/l^ν`. These valuations are negligible with the exponent `2000`:
-with weights `log l` they sum to at most `D.x ^ 2000` over every finite set of primes. -/
+coefficients in Tate twists of `O/p^ν`. These valuations are negligible with the exponent `2000`:
+with weights `log p` they sum to at most `D.x ^ 2000` over every finite set of primes. -/
 lemma New.Selmer.isNegligible_padicValNat_oddClassBound {P : Parameters} (D : Data P) :
-    D.IsNegligible 2000 fun l : ℕ ↦ padicValNat l (oddClassBound D) := by
-  refine ⟨fun l ↦ Nat.cast_nonneg _, fun T hT ↦ ?_⟩
-  calc ∑ l ∈ T, (padicValNat l (oddClassBound D) : ℝ) * log l
+    D.IsNegligible 2000 fun p : ℕ ↦ padicValNat p (oddClassBound D) := by
+  refine ⟨fun p ↦ Nat.cast_nonneg _, fun T hT ↦ ?_⟩
+  calc ∑ p ∈ T, (padicValNat p (oddClassBound D) : ℝ) * log p
       ≤ log (2 ^ (4 * (D.cyclotomicConductor + D.t + 3) ^ 27) * NumberField.classNumber D.E : ℕ) :=
         sum_padicValNat_mul_log_le T hT (oddClassBound_le D)
     _ = 4 * (D.cyclotomicConductor + D.t + 3) ^ 27 * log 2 + log (NumberField.classNumber D.E) := by
@@ -179,35 +176,35 @@ lemma New.Selmer.isNegligible_padicValNat_oddClassBound {P : Parameters} (D : Da
       grw [D.log_classNumber_le]
     _ ≤ D.x ^ 2000 := D.le_of_hasLogBound
 
-/-- The numbers `twistError l D = (4 f + 3) r v_l(D.chosenGroupOrder) + 2⁻ˡ` are negligible with
-the exponent `999`: with weights `log l` they sum to at most `D.x ^ 999` over every finite set of
+/-- The numbers `twistError p D = (4 f + 3) r v_p(D.chosenGroupOrder) + 2⁻ˡ` are negligible with
+the exponent `999`: with weights `log p` they sum to at most `D.x ^ 999` over every finite set of
 primes. -/
 lemma New.Selmer.isNegligible_twistError {P : Parameters} (D : Data P) :
-    D.IsNegligible 999 fun l : ℕ ↦ twistError l D := by
-  refine ⟨fun l ↦ NNReal.coe_nonneg _, fun T hT ↦ ?_⟩
-  calc ∑ l ∈ T, (twistError l D : ℝ) * log l
-      = (4 * D.f + 3) * D.r * ∑ l ∈ T, (padicValNat l D.chosenGroupOrder : ℝ) * log l +
-          ∑ l ∈ T, (1 / 2 : ℝ) ^ l * log l := by
+    D.IsNegligible 999 fun p : ℕ ↦ twistError p D := by
+  refine ⟨fun p ↦ NNReal.coe_nonneg _, fun T hT ↦ ?_⟩
+  calc ∑ p ∈ T, (twistError p D : ℝ) * log p
+      = (4 * D.f + 3) * D.r * ∑ p ∈ T, (padicValNat p D.chosenGroupOrder : ℝ) * log p +
+          ∑ p ∈ T, (1 / 2 : ℝ) ^ p * log p := by
         simp [twistError, add_mul, sum_add_distrib, mul_sum, mul_assoc]
     _ ≤ (4 * D.f + 3) * D.r * log D.chosenGroupOrder + 2 := by
         grw [sum_padicValNat_mul_log_le T hT le_rfl, sum_half_pow_mul_log_le T]
     _ ≤ D.x ^ 999 := D.le_of_hasLogBound
 
-/-- The error term `denominatorError D l` of the bound for the denominators of projections to lifts
-is finite: it is an explicit combination of the `l`-adic valuations of `oddClassBound D`, the bound
+/-- The error term `denominatorError D p` of the bound for the denominators of projections to lifts
+is finite: it is an explicit combination of the `p`-adic valuations of `oddClassBound D`, the bound
 for odd Galois cohomology classes, and `D.chosenGroupOrder`, the order of a product of general
 linear groups over residue fields. These terms are negligible with the exponent `4000`: with weights
-`log l` they sum to at most `D.x ^ 4000` over every finite set of primes. -/
+`log p` they sum to at most `D.x ^ 4000` over every finite set of primes. -/
 lemma New.Selmer.isNegligible_denominatorError {P : Parameters} (D : Data P) :
-    D.IsNegligible 4000 fun l : ℕ ↦ (denominatorError D l).toReal := by
-  refine ⟨fun l ↦ ENNReal.toReal_nonneg, fun T hT ↦ ?_⟩
+    D.IsNegligible 4000 fun p : ℕ ↦ (denominatorError D p).toReal := by
+  refine ⟨fun p ↦ ENNReal.toReal_nonneg, fun T hT ↦ ?_⟩
   -- every term is a multiple of the valuation of `oddClassBound D` or of `D.chosenGroupOrder`
   let c : ℝ := 8 * D.f * D.t + 2 + ((4 * D.t + 1) * D.halfGap ^ 22 + D.halfGap)
-  calc ∑ l ∈ T, (denominatorError D l).toReal * log l
-      = D.t * ∑ l ∈ T, (padicValNat l (oddClassBound D) : ℝ) * log l +
-          c * ∑ l ∈ T, (padicValNat l D.chosenGroupOrder : ℝ) * log l := by
+  calc ∑ p ∈ T, (denominatorError D p).toReal * log p
+      = D.t * ∑ p ∈ T, (padicValNat p (oddClassBound D) : ℝ) * log p +
+          c * ∑ p ∈ T, (padicValNat p D.chosenGroupOrder : ℝ) * log p := by
         rw [mul_sum, mul_sum, ← sum_add_distrib]
-        refine sum_congr rfl fun l _ ↦ ?_
+        refine sum_congr rfl fun p _ ↦ ?_
         rw [denominatorError_eq_natCast, ENNReal.toReal_natCast]
         push_cast [c]
         ring
@@ -216,42 +213,42 @@ lemma New.Selmer.isNegligible_denominatorError {P : Parameters} (D : Data P) :
           sum_padicValNat_mul_log_le T hT le_rfl]
     _ ≤ D.x ^ 4000 := D.le_of_hasLogBound
 
-/-- The `l`-adic valuations of the class number of `U(1)` at the level `D.chosenLevel` (the number
-of double cosets `StdClasses`) are negligible with the exponent `30`: with weights `log l` they sum
+/-- The `p`-adic valuations of the class number of `U(1)` at the level `D.chosenLevel` (the number
+of double cosets `StdClasses`) are negligible with the exponent `30`: with weights `log p` they sum
 to at most `D.x ^ 30` over every finite set of primes. -/
 lemma New.Selmer.isNegligible_padicValNat_card_stdClasses {P : Parameters} (D : Data P) :
-    D.IsNegligible 30 fun l : ℕ ↦
-      padicValNat l (Nat.card (StdClasses (n := Unit) D.chosenLevel)) := by
-  refine ⟨fun l ↦ Nat.cast_nonneg _, fun T hT ↦ ?_⟩
+    D.IsNegligible 30 fun p : ℕ ↦
+      padicValNat p (Nat.card (StdClasses (n := Unit) D.chosenLevel)) := by
+  refine ⟨fun p ↦ Nat.cast_nonneg _, fun T hT ↦ ?_⟩
   have h_classes : (Nat.card (StdClasses (n := Unit) D.chosenLevel) : ℝ) ≤ exp (D.x ^ 30) :=
     D.card_stdClasses_le_exp (D.principalLevel_le_chosenLevel (dvd_mul_right ..))
       (Fintype.card_unit.trans_le D.nat_le_of_hasLogBound)
-  calc ∑ l ∈ T, (padicValNat l (Nat.card (StdClasses (n := Unit) D.chosenLevel)) : ℝ) * log l
+  calc ∑ p ∈ T, (padicValNat p (Nat.card (StdClasses (n := Unit) D.chosenLevel)) : ℝ) * log p
       ≤ log (Nat.card (StdClasses (n := Unit) D.chosenLevel)) :=
         sum_padicValNat_mul_log_le T hT le_rfl
     _ ≤ D.x ^ 30 := (log_le_iff_le_exp (Nat.cast_pos.2 Nat.card_pos)).2 h_classes
 
-/-- The number `clearingBound D l` is the bound for the exponent of `l` in the denominator of a
+/-- The number `clearingBound D p` is the bound for the exponent of `p` in the denominator of a
 projection to lifts, per dimension and per unit of rank of the source: a sum of the local loss
-`localDefectBound D l`, multiples of the twist and error terms, and the valuation of
+`localDefectBound D p`, multiples of the twist and error terms, and the valuation of
 `D.chosenGroupOrder`. The number of `StdClasses` at the level `D.chosenLevel` is the class number of
-`U(1)` there. Summed over a finite set `T` of primes `l` with weights `log l`, the clearing bounds
-and the `l`-adic valuations of this class number are at most
+`U(1)` there. Summed over a finite set `T` of primes `p` with weights `log p`, the clearing bounds
+and the `p`-adic valuations of this class number are at most
 `D.denominatorBudget = D.errorUnit / (m k)`, for `m` the number of lifts and `k = r + 1 - m`. -/
 lemma New.Selmer.sum_clearingBound_add_padicValNat_le {P : Parameters} (D : Data P) (T : Finset ℕ)
-    (hT : ∀ l ∈ T, l.Prime) :
-    ∑ l ∈ T, (clearingBound D l * log l +
-      padicValNat l (Nat.card (StdClasses (n := Unit) D.chosenLevel)) * log l) ≤
+    (hT : ∀ p ∈ T, p.Prime) :
+    ∑ p ∈ T, (clearingBound D p * log p +
+      padicValNat p (Nat.card (StdClasses (n := Unit) D.chosenLevel)) * log p) ≤
         D.denominatorBudget := by
   -- the terms are the local loss and negligible numbers, and all are small against
   -- `denominatorBudget`
-  calc _ = ∑ l ∈ T, (localDefectBound D l : ℝ) * log l +
-        (1 + 2 * D.t) * ∑ l ∈ T, (twistError l D : ℝ) * log l +
-        ∑ l ∈ T, (denominatorError D l).toReal * log l +
-        ∑ l ∈ T, (padicValNat l D.chosenGroupOrder : ℝ) * log l +
-        ∑ l ∈ T, (padicValNat l (Nat.card (StdClasses (n := Unit) D.chosenLevel)) : ℝ) * log l := by
+  calc _ = ∑ p ∈ T, (localDefectBound D p : ℝ) * log p +
+        (1 + 2 * D.t) * ∑ p ∈ T, (twistError p D : ℝ) * log p +
+        ∑ p ∈ T, (denominatorError D p).toReal * log p +
+        ∑ p ∈ T, (padicValNat p D.chosenGroupOrder : ℝ) * log p +
+        ∑ p ∈ T, (padicValNat p (Nat.card (StdClasses (n := Unit) D.chosenLevel)) : ℝ) * log p := by
         simp only [mul_sum, ← sum_add_distrib]
-        refine sum_congr rfl fun l _ ↦ ?_
+        refine sum_congr rfl fun p _ ↦ ?_
         push_cast [clearingBound, ENNReal.coe_toNNReal_eq_toReal]
         ring
     _ ≤ 4 * 10 ^ 6 * exp 180 * (D.f * ((D.m : ℝ) / D.k) * D.b * D.logB) +
@@ -540,8 +537,8 @@ one for each pair `κ` of a prime `ℓ` and an isomorphism `ℂ ≃ ℚ̄_ℓ`. 
 lemma New.exists_isRegularFamily {P : Parameters} (D : Data P) :
     ∃ θ : PrimePadicIso → D.MFoldTwist, D.IsRegularFamily θ := by
   have h_twist (κ : PrimePadicIso) : ∃ τ : D.MFoldTwist, Nat.Coprime κ.1 τ.normQ ∧
-      (∀ (j : D.LiftIndex) (p : D.CriticalPair) (s : ℤˣ), p.IsRamified →
-        ‖κ.2 (p.ratio (τ.powTwist j) s)⁻¹‖ ≤ exp (twistError κ.1 D * log (κ.1 : ℕ))) ∧
+      (∀ (j : D.LiftIndex) (pair : D.CriticalPair) (s : ℤˣ), pair.IsRamified →
+        ‖κ.2 (pair.ratio (τ.powTwist j) s)⁻¹‖ ≤ exp (twistError κ.1 D * log (κ.1 : ℕ))) ∧
       ∀ j : D.LiftIndex, D.HasDenominatorsLe κ.2 (τ.powTwist j) j
         (clearingBound D κ.1 * log (κ.1 : ℕ) +
           padicValNat κ.1 (Nat.card (StdClasses (n := Unit) D.chosenLevel)) * log (κ.1 : ℕ)) :=
@@ -549,10 +546,10 @@ lemma New.exists_isRegularFamily {P : Parameters} (D : Data P) :
     exists_mFoldTwist_hasDenominatorsLe D ⟨κ.2⟩
   choose θ h_coprime h_ratio h_denominators using h_twist
   -- it remains to sum the bounds over the primes
-  have h_error (T : Finset ℕ) (hT : ∀ l ∈ T, l.Prime) : ∑ l ∈ T, twistError l D * log l ≤ D.x₁ :=
+  have h_error (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) : ∑ p ∈ T, twistError p D * log p ≤ D.x₁ :=
     ((isNegligible_twistError D).sum_mul_log_le T hT).trans D.le_of_hasLogBound
   exact ⟨θ,
     { coprime := h_coprime
-      height_le j p s hp := HeightLe.of_le h_error fun κ ↦ h_ratio κ j p s hp
+      height_le j pair s hpair := HeightLe.of_le h_error fun κ ↦ h_ratio κ j pair s hpair
       denominatorBound_spec j := ⟨sum_clearingBound_add_padicValNat_le D, fun κ ↦
         h_denominators κ j⟩ }⟩

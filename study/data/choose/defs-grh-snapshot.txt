@@ -5,6 +5,7 @@ New.CoeffRing.uniformizer
 New.Cohomology.classOfInvariant
 New.Data.chiM
 New.Data.chiZero
+New.Data.conjCongruenceExponent
 New.Data.cutPoints
 New.Data.seesawConst
 New.Data.shortRows

@@ -276,9 +276,7 @@ New.Data.diagramWeight_le_rowMainLength_add_rowSlack
 New.Data.directionAmount
 New.Data.directionAmount_mem_Icc
 New.Data.divisibilityBound
-New.Data.divisibilityError
 New.Data.divisibilityError_eq_zero
-New.Data.divisibilityError_nonneg
 New.Data.dualHook
 New.Data.dualPairing
 New.Data.dualPairing_eq_mul_lastPathPeriod
@@ -451,7 +449,6 @@ New.Data.liftY
 New.Data.localPrimeSum
 New.Data.localPrimeSumTotal
 New.Data.localPrimeSum_add_le_mul_tsum_partnerTerm_add
-New.Data.localRamifiedSourceModule_spec
 New.Data.localSourceExponent
 New.Data.localSourceModule
 New.Data.localSourceModule_spec
@@ -465,13 +462,10 @@ New.Data.log_N_mem
 New.Data.log_N_mem_Icc_logLevelTarget
 New.Data.log_invGainFactor_le
 New.Data.log_logX₁_le_log_logB
-New.Data.longRow
 New.Data.loss
 New.Data.lossFactorCount
 New.Data.lossProduct
-New.Data.lowBoxes
 New.Data.lowBoxes_le
-New.Data.lowColumns
 New.Data.lowColumns_le
 New.Data.lowerChain
 New.Data.lowerChainAtLevel
@@ -519,7 +513,6 @@ New.Data.norm_le_norm_indicatorDatumMax
 New.Data.norm_map_mul_intVacuum_le
 New.Data.norm_map_star_piMBar_sq
 New.Data.normalizedPoincare
-New.Data.normalizedPoincare_mem_integralVectors
 New.Data.ofAlgForm_lowerChainAtLevel
 New.Data.offWeight
 New.Data.o₀
@@ -578,9 +571,7 @@ New.Data.scaledPoincare
 New.Data.scalingGenerator
 New.Data.seesawConst
 New.Data.seesawDatum
-New.Data.seesawDatumNormalization
 New.Data.seesaw_identity
-New.Data.seesaw_identity_atCutScale
 New.Data.shape
 New.Data.sharpnessVacuumScale
 New.Data.sharpnessVacuumScale_spec
@@ -607,7 +598,6 @@ New.Data.sub_le_predictedDivisibility
 New.Data.sum_aPlaces_primeSum
 New.Data.sum_allowedLoss_mul_log_le
 New.Data.sum_branchExponent
-New.Data.sum_divisibilityError_mul_log_le
 New.Data.sum_height_mul_columnCount_le
 New.Data.sum_hilbertSchmidtNorm_scaledPoincare_sq_le
 New.Data.sum_localPrimeSumTotal_mul_log_le

@@ -3,6 +3,7 @@ module
 public import Lib.General.Algebra.AdicCompletion
 public import Mathlib.NumberTheory.Harmonic.Bounds
 public import New.NumberTheory.Size.PrimeSumBounds
+public import New.Setting.ScaleAndTowerBounds
 
 /-!
 # Prime gains and loss bounds
@@ -79,6 +80,33 @@ open scoped Classical in
 (`New.Data.IsCollision`). -/
 def collisionSum (ev : Finset D.Φ) : ℝ :=
   ∑ τ : D.Φ, ∑' e : ℕ, if D.IsCollision p ev τ e then (D.a / p ^ e : ℝ) else 0
+
+end
+
+section
+
+variable {D} {p : ℕ} [hq : Fact p.Prime]
+
+/-- `D.ceilLogLifts p`, the least natural number `k` with `m ≤ p ^ k`, is at most `D.towerExp`, the
+exponent `s` with `2 ^ s = m ^ 22`. -/
+lemma ceilLogLifts_le_towerExp : D.ceilLogLifts p ≤ D.towerExp := by
+  obtain ⟨hm, hs⟩ := D.binaryPowerIndex_spec
+  generalize rankPowerIndex 2 D.m = e at hm hs
+  refine clog_le_of_le_pow (hm.trans_le ?_)
+  exact (Nat.pow_le_pow_right two_pos (by lia)).trans (Nat.pow_le_pow_left hq.out.two_le D.towerExp)
+
+/-- The least `r` with `m ≤ p ^ r` is at most `l₀`, the least power of `3` above `27 s`, because
+`m ≤ 2 ^ l₀`. -/
+lemma ceilLogLifts_le_l₀ : D.ceilLogLifts p ≤ l₀ D.towerExp := by
+  refine clog_le_of_le_pow ?_
+  calc D.m ≤ D.m ^ 594 := Nat.le_self_pow (by norm_num) _
+    _ ≤ 2 ^ l₀ D.towerExp := D.m_pow_le_two_pow_l₀
+    _ ≤ p ^ l₀ D.towerExp := Nat.pow_le_pow_left hq.out.two_le _
+
+/-- The number `ceilLogLifts p`, the least `𝔯` with `m ≤ p ^ 𝔯`, is bounded in order of magnitude by
+`log (log x₁)`: it is at most `s` (`ceilLogLifts_le_towerExp`). -/
+instance : D.HasLogUpper (D.ceilLogLifts p) (Real.log D.logX₁) :=
+  D.hasLogUpper_of_le (A := D.towerExp) ceilLogLifts_le_towerExp
 
 end
 
@@ -270,111 +298,104 @@ open Finset Real
 
 variable {P : Parameters} (D : Data P)
 
-/-- The explicit allowed loss `err_l` in the divisibility estimate for the composite lift.
-This is the loss `D.allowedLoss` at the given prime. -/
-def divisibilityError : ℕ → ℝ := D.allowedLoss
-
-/-- The error is nonnegative. The proof now applies the nonnegativity of the allowed loss directly. -/
-lemma divisibilityError_nonneg (l : ℕ) : 0 ≤ D.divisibilityError l :=
-  D.allowedLoss_nonneg l
-
-/-- The error `err_l` is zero if `l ≠ N` and either `l` splits in `K` (that is, the value at `l` of
-the character `chiK P.d` of the imaginary quadratic field `K = ℚ(√-d)` is `1`) or `l` is at least
-the cut-off `x₁`. The proof now evaluates the branches of `allowedLoss`. -/
-lemma divisibilityError_eq_zero {l : ℕ} (hN : l ≠ D.N) (hl : chiK P.d l = 1 ∨ D.x₁ ≤ l) :
-    D.divisibilityError l = 0 := by
-  have h_notMem : l ∉ D.smallNonsplitPrimes := by
+/-- The error `err_p` is zero if `p ≠ N` and either `p` splits in `K` (that is, the value at `p` of
+the character `chiK P.d` of the imaginary quadratic field `K = ℚ(√-d)` is `1`) or `p` is at least
+the cut-off `x₁`. -/
+lemma divisibilityError_eq_zero {p : ℕ} (hN : p ≠ D.N) (hp : chiK P.d p = 1 ∨ D.x₁ ≤ p) :
+    D.allowedLoss p = 0 := by
+  have h_notMem : p ∉ D.smallNonsplitPrimes := by
     simp only [mem_filter, mem_range, Nat.lt_ceil]
-    exact fun ⟨h_lt, _, h_nonsplit⟩ ↦ hl.elim h_nonsplit h_lt.not_ge
-  rw [divisibilityError, allowedLoss, ite_eq_right h_notMem, ite_eq_right hN]
+    exact fun ⟨h_lt, _, h_nonsplit⟩ ↦ hp.elim h_nonsplit h_lt.not_ge
+  rw [allowedLoss, ite_eq_right h_notMem, ite_eq_right hN]
 
-/-- For every finite set `U` of natural numbers, the sum over `l ∈ U` of `err_l log l`, with
-`err_l = D.divisibilityError l`, is at most the unit of loss `D.errorUnit = f a log³ b`.
-The proof now applies the sum bound for `allowedLoss` directly. -/
-lemma sum_divisibilityError_mul_log_le (U : Finset ℕ) :
-    ∑ l ∈ U, D.divisibilityError l * log l ≤ D.errorUnit :=
-  D.sum_allowedLoss_mul_log_le U
+/-- The integer `g_p = ⌊gain_p - err_p⌋`. For a prime `p` it vanishes unless `p` is non-split and
+below `x₁` or `p = N`. -/
+def gainExponent (p : ℕ) : ℤ := ⌊D.gain p - D.allowedLoss p⌋
 
-/-- The integer `g_l = ⌊gain_l - err_l⌋`. For a prime `l` it vanishes unless `l` is non-split and
-below `x₁` or `l = N`. -/
-def gainExponent (l : ℕ) : ℤ := ⌊D.gain l - D.divisibilityError l⌋
-
-/-- The positive rational number `c_B = ∏ l ^ (-g_l)`, the product taken over the non-split primes
-below `x₁` and the level `N`. -/
-def invGainFactor : ℚ := ∏ l ∈ D.smallNonsplitPrimes ∪ {D.N}, (l : ℚ) ^ (-D.gainExponent l)
-
-/-- Every `l` in `D.smallNonsplitPrimes ∪ {D.N}`, the set of primes indexing the product
-`c_B = D.invGainFactor`, is prime. The non-split primes below `x₁` are prime by definition, and the
-level `N` is prime. -/
-lemma prime_of_mem_smallNonsplitPrimes_union {l : ℕ} (hl : l ∈ D.smallNonsplitPrimes ∪ {D.N}) :
-    l.Prime := by
-  rcases mem_union.1 hl with h_nonsplit | hN
+/-- The small non-split primes and the level prime `N` are prime. -/
+lemma prime_of_mem_smallNonsplitPrimes_union {p : ℕ} (hp : p ∈ D.smallNonsplitPrimes ∪ {D.N}) :
+    p.Prime := by
+  rcases mem_union.1 hp with h_nonsplit | hN
   · obtain ⟨-, h_prime, -⟩ := mem_filter.1 h_nonsplit
     exact h_prime
   · rw [mem_singleton.1 hN]
     exact D.N_prime
 
-lemma invGainFactor_pos : 0 < D.invGainFactor :=
-  prod_pos fun _ hl ↦ zpow_pos (mod_cast (D.prime_of_mem_smallNonsplitPrimes_union hl).pos) _
-
-/-- The sum of `log l` over the non-split primes `l` below `x₁` and `l = N` is at most the
-weight `b = D.b`, which is `exp D.logB`. It bounds the loss from rounding the exponents `g_l` down
+/-- The sum of `log p` over the non-split primes `p` below `x₁` and `p = N` is at most the
+weight `b = D.b`, which is `exp D.logB`. It bounds the loss from rounding the exponents `g_p` down
 to integers. -/
-lemma sum_log_smallNonsplitPrimes_union_le : ∑ l ∈ D.smallNonsplitPrimes ∪ {D.N}, log l ≤ D.b := by
-  have h_term : ∀ l ∈ D.smallNonsplitPrimes, log l ≤ D.x₁ := by
-    intro l hl
-    have h_lt : l < ⌈D.x₁⌉₊ := mem_range.1 (mem_of_mem_filter l hl)
-    exact (log_le_self l.cast_nonneg).trans (Nat.lt_ceil.1 h_lt).le
+lemma sum_log_smallNonsplitPrimes_union_le : ∑ p ∈ D.smallNonsplitPrimes ∪ {D.N}, log p ≤ D.b := by
+  have h_term : ∀ p ∈ D.smallNonsplitPrimes, log p ≤ D.x₁ := by
+    intro p hp
+    have h_lt : p < ⌈D.x₁⌉₊ := mem_range.1 (mem_of_mem_filter p hp)
+    exact (log_le_self p.cast_nonneg).trans (Nat.lt_ceil.1 h_lt).le
   have h_card : #D.smallNonsplitPrimes ≤ ⌈D.x₁⌉₊ := (card_filter_le _ _).trans_eq (card_range _)
-  calc ∑ l ∈ D.smallNonsplitPrimes ∪ {D.N}, log l
-      ≤ ∑ l ∈ D.smallNonsplitPrimes, log l + log D.N := by
-        rw [← sum_singleton (fun l : ℕ ↦ log l) D.N, ← sum_union_inter]
-        exact le_add_of_nonneg_right (sum_nonneg fun l _ ↦ log_natCast_nonneg l)
+  calc ∑ p ∈ D.smallNonsplitPrimes ∪ {D.N}, log p
+      ≤ ∑ p ∈ D.smallNonsplitPrimes, log p + log D.N := by
+        rw [← sum_singleton (fun p : ℕ ↦ log p) D.N, ← sum_union_inter]
+        exact le_add_of_nonneg_right (sum_nonneg fun p _ ↦ log_natCast_nonneg p)
     _ ≤ ⌈D.x₁⌉₊ * D.x₁ + log D.N := by grw [sum_le_card_nsmul _ _ _ h_term, nsmul_eq_mul, h_card]
     _ ≤ D.b := D.le_of_hasLogBound
 
-/-- The number `c_B = D.invGainFactor` satisfies `log c_B ≤ -∑ gain_l log l + f a log³ b + b`, the
-sum taken over the non-split primes `l` below the cut-off `x₁ = D.x₁`. -/
-lemma log_invGainFactor_le :
-    log D.invGainFactor ≤ -∑ l ∈ D.smallNonsplitPrimes, D.gain l * log l + D.errorUnit + D.b := by
-  have h_ne : ∀ l ∈ D.smallNonsplitPrimes ∪ {D.N}, (l : ℝ) ^ (-D.gainExponent l) ≠ 0 := fun l hl ↦
-    zpow_ne_zero _ (mod_cast (D.prime_of_mem_smallNonsplitPrimes_union hl).ne_zero)
-  -- The level `N` is at least `x₁`, so it has no gain.
-  have h_gain : ∑ l ∈ D.smallNonsplitPrimes, D.gain l * log l =
-      ∑ l ∈ D.smallNonsplitPrimes ∪ {D.N}, D.gain l * log l := by
-    refine sum_subset subset_union_left fun l hl hl_notMem ↦ ?_
-    rw [mem_singleton.1 ((mem_union.1 hl).resolve_left hl_notMem),
-      D.gain_eq_zero (.inr D.le_of_hasLogBound), zero_mul]
-  calc log D.invGainFactor = ∑ l ∈ D.smallNonsplitPrimes ∪ {D.N}, -D.gainExponent l * log l := by
-        push_cast [invGainFactor, log_prod h_ne, log_zpow]
-        rfl
-    _ ≤ ∑ l ∈ D.smallNonsplitPrimes ∪ {D.N}, (-D.gain l + D.divisibilityError l + 1) * log l := by
-        gcongr with l
-        grw [gainExponent, ← Int.sub_one_lt_floor]
-        linarith
-    _ = -∑ l ∈ D.smallNonsplitPrimes, D.gain l * log l +
-          ∑ l ∈ D.smallNonsplitPrimes ∪ {D.N}, D.divisibilityError l * log l +
-          ∑ l ∈ D.smallNonsplitPrimes ∪ {D.N}, log l := by
-        simp only [h_gain, add_mul, neg_mul, one_mul, sum_add_distrib, sum_neg_distrib]
-    _ ≤ -∑ l ∈ D.smallNonsplitPrimes, D.gain l * log l + D.errorUnit + D.b := by
-        grw [sum_divisibilityError_mul_log_le, sum_log_smallNonsplitPrimes_union_le]
+section
 
-/-- For a prime `l`, the absolute value in `ℂ_l` of `c_B = D.invGainFactor` is that of
-`l ^ (-g_l)`. -/
-lemma norm_invGainFactor (l : ℕ) [hl : Fact l.Prime] :
-    ‖(D.invGainFactor : ℂ_[l])‖ = ‖(l : ℂ_[l])‖ ^ (-D.gainExponent l) := by
-  push_cast [invGainFactor]
-  rw [norm_prod, prod_eq_single l, norm_zpow]
-  · intro p hp hpl
-    have h_coprime : l.Coprime p :=
-      (Nat.coprime_primes hl.out (D.prime_of_mem_smallNonsplitPrimes_union hp)).2 hpl.symm
-    rw [norm_zpow, h_coprime.norm_natCast_eq_one, one_zpow]
-  · -- If `l` is not in the product, then `g_l = 0`.
-    rw [notMem_union, notMem_singleton]
-    rintro ⟨h_notMem, hN⟩
-    have h_cases : chiK P.d l = 1 ∨ D.x₁ ≤ l :=
-      chiK_eq_one_or_le_of_notMem_smallNonsplitPrimes h_notMem
-    simp [gainExponent, D.gain_eq_zero h_cases, D.divisibilityError_eq_zero hN h_cases]
+open Nat Parameters
+
+/-- If the place `-p ^ e σ` has the same class modulo `q₀` as the place `σ`, then `p` is not the
+prime `d` with `K = ℚ(√-d)`. The infinite places of `E` form the group `(ℤ/q₁)ˣ`. -/
+lemma ne_d_of_placeClass_eq (D : Data P) {p e : ℕ} {σ : D.Φ}
+    (h_class :
+      P.placeClass (P.q₀.dvd_mul_right (towerDeg D.towerExp)) (D.placeOfInt (-p ^ e) * σ) =
+        P.placeClass (P.q₀.dvd_mul_right (towerDeg D.towerExp)) σ) :
+    p ≠ P.d := by
+  -- For `p = d` the hypothesis says `-d ^ e = 1` modulo `q₀`, which `d_pow_ne_neg_one` excludes.
+  rintro rfl
+  have h_coprime_d_q₀ : IsCoprime (P.d : ℤ) P.q₀ :=
+    (P.coprime_q₁_d 0).coprime_mul_right.symm.cast
+  have h_eq_one : ((-(P.d : ℤ) ^ e : ℤ) : ZMod P.q₀) = 1 := by
+    simpa [Units.ext_iff, placeClass_placeOfInt h_coprime_d_q₀.pow_left.neg_left] using h_class
+  exact d_pow_ne_neg_one e (by simpa [neg_eq_iff_eq_neg] using h_eq_one)
+
+variable {D} {p : ℕ} [q : Fact p.Prime]
+
+/-- If `(τ, e)` is a collision at `p` outside `S`, that is, `τ` and `placeOfInt (-p ^ e) * τ` are
+`a`-places outside `S` and `e ∈ I_p` (it is odd, or `p = d`), then `p ≠ d`, and `e` is odd and
+divisible by the order `o₀ p` of `-p` modulo `q₀`. -/
+lemma IsCollision.ne_and_odd_and_dvd {p : ℕ} {S : Finset D.Φ} {τ : D.Φ} {e : ℕ}
+    (h : D.IsCollision p S τ e) : p ≠ P.d ∧ Odd e ∧ D.o₀ p ∣ e := by
+  grind [IsCollision, mem_positivePartnerExponents, mem_partnerExponents, aPlaces,
+    ne_d_of_placeClass_eq, placeOfInt_mul_mem_aPlaces_iff]
+
+/-- Let the prime `p` be below the cut-off `x₁`, non-split in `K = ℚ(√-d)` and not exceptional. Then
+`m * collisionSum p ∅ ≤ loss p`, where `loss p` is `m f a (log b)² / p` if `p ≡ ±1` modulo `m` and
+`f a (log b)² / p` otherwise. Here `m` is the number of lifts, `f` the number of infinite places of
+`E`, and `a = x b` is the product of the scales `x` and `b` of the data. -/
+lemma mul_collisionSum_le_loss (hp : D.IsSmallNonsplit p)
+    (h_not_exceptional : ¬D.IsExceptional p) :
+    D.m * D.collisionSum p ∅ ≤ D.loss p := by
+  grw [loss, ← (D.le_of_hasLogBound : 2 ≤ D.logB ^ 2)]
+  split
+  · -- If `p ≡ ±1` modulo `m`, the loss has the factor `m`, and it is enough that exponents are
+    -- positive.
+    grw [collisionSum_le (o := 1) (by grind [IsCollision, mem_positivePartnerExponents])]
+    grind
+  · -- Otherwise a collision has `e` an odd multiple of `o₀`. So either there is none, or `o₀` is
+    -- odd and exceeds `ceilLogLifts p`, as `p` is not exceptional; and `m ≤ p ^ ceilLogLifts p`.
+    have h_far {τ : D.Φ} {e : ℕ} (hc : D.IsCollision p ∅ τ e) : D.ceilLogLifts p + 1 ≤ e := by
+      obtain ⟨h_ne, h_odd, h_dvd⟩ := hc.ne_and_odd_and_dvd
+      grind [IsExceptional, chiK_cases, Odd.of_dvd_nat, Nat.le_of_dvd h_odd.pos h_dvd]
+    grw [collisionSum_le h_far, le_pow_clog q.1.one_lt D.m, ← ceilLogLifts]
+    have hp_ne : p ≠ 0 := q.1.ne_zero
+    simp [pow_succ, field]
+
+/-- Every collision has positive exponent, so the collision exponent pays for them in all lifts. -/
+lemma mul_collisionSum_le_collisionExponent : D.m * D.collisionSum p ∅ ≤ D.collisionExponent p := by
+  have h_sum : D.collisionSum p ∅ ≤ 2 * D.f * D.a / p ^ 1 :=
+    collisionSum_le fun h_coll ↦ (mem_positivePartnerExponents.1 h_coll.1).1
+  rw [collisionExponent]
+  grw [h_sum, pow_one, ← Nat.le_ceil]
+
+end
 
 end New.Data
 

@@ -628,12 +628,6 @@ variable {P : Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n] {ε :
 lemma cmPeriod_mem_cmCurve_lattice : (P.cmPeriod : ℂ) ∈ P.cmCurve.Λ :=
   latticeModule_cmCurve.ge (mem_scaledIdeal.2 ⟨1, by simp⟩)
 
-/-- The values of the character `selfDualAddChar` of the finite adeles have finite order, so their
-images under a multiplicative map `ι` to a normed field have norm one. -/
-@[simp] lemma norm_map_selfDualAddChar {F R : Type*} [NormedField R] [FunLike F ℂ R]
-    [MonoidHomClass F ℂ R] (ι : F) (z : 𝔸f (P.E s)) : ‖ι (selfDualAddChar (P.E s) z)‖ = 1 :=
-  ((ι : ℂ →* R).isOfFinOrder (isOfFinOrder_ψf _)).norm_eq_one
-
 section FrameProduct
 
 variable {V : Space (P.E s) n ε} {I : Type}

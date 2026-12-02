@@ -21,15 +21,6 @@ open Seesaw WeilData NeZero
 
 variable {P : Parameters} {D : Data P}
 
-/-- For `M = D.m`, the grading of `Y_M` (whose Gram matrix is `1`) as `D.InitIndex M`, a set of
-`n_M - 1` indices in grade 0, plus a string of length 0. -/
-def lastGrading {M : ℕ} (e : D.m = M) : Grading (D.spaceY M) D.N (D.InitIndex M) 0 :=
-  e ▸ { indexEquiv := (Equiv.sumEmpty (D.InitIndex D.m) (Fin 0)).trans D.lastIndexEquiv.symm
-        gram_eq := D.isStd_spaceY_last.std_induction
-          (funext₂ (by simp [gradedGram, Matrix.one_apply]))
-        N_ne_zero_and_star_eq := by simp [ne]
-        genericConst := ⟨1, by simp⟩ }
-
 /-- Number the basis indices of `Y_j` by its initial rows and the sizes of its blocks. -/
 def yCoordinateNumber (j : ℕ) : D.Y j ↪ ℕ :=
   (BlockIndex.equivSum D.basisNumber j).toEmbedding.trans
@@ -83,17 +74,104 @@ def doubleLiftEvalY (i : ℕ) :
 `n = n_m` the rank `D.n D.m`. -/
 abbrev residueMatrixCount : ℕ := D.M ^ (D.f * D.n D.m ^ 2)
 
-/-- For finite adelic points `y k` of the unitary groups, the datum `New.Data.pointDatumY ϑ k` on
-Hom(Y_k, Y_{k+1}) moved by `(y k, y (k + 1))` under the finite Weil representation
-`New.Seesaw.liftWeilFin` with the character `D.chainChar ϑ (k + 1)` of lift `k + 1`. -/
-def translatedPointDatumY (ϑ : D.TameChar) (y : ∀ _ : ℕ, _) (k : ℕ) :=
-  liftWeilFin (D.chainChar ϑ (k + 1)) (y k, y (k + 1)) (pointDatumY ϑ k)
-
 /-- The finite evaluation `New.Data.doubleLiftEvalY` of pair i on the data of lifts 2i+1 and 2i+2,
 moved by (y_{2i}, y_{2i+1}) and (y_{2i+1}, y_{2i+2}) as in `New.Data.translatedPointDatumY`. -/
 def evaluatedDatum (ϑ : D.TameChar) y (i : ℕ) :=
   D.doubleLiftEvalY i
     (arrowProduct (translatedPointDatumY ϑ y (2 * i)).1 (translatedPointDatumY ϑ y (2 * i + 1)).1)
+
+end New.Data
+
+end
+
+@[expose] public section
+
+noncomputable section
+
+namespace New.Data
+
+open TensorProduct Seesaw Space Grading Prod
+
+variable {P : Parameters} {D : Data P} (ϑ : D.TameChar) (y : ∀ k : ℕ, Gf D.E (D.Y k))
+
+set_option synthInstance.maxSize 512 in
+/-- The map `D.doubleLiftEvalY i` sends the join `arrowProduct Φ Φ'` of finite data `Φ`, `Φ'` on
+`Hom(Y_{2i}, Y_{2i+1})` and `Hom(Y_{2i+1}, Y_{2i+2})` to a tensor of finite data on
+`Hom(X_{2i}, X_{2i+1})` and `Hom(X_{2i+1}, X_{2i+2})`. If `2 i + 2 ≤ 2 ϱ + 1`, so that `Y_{2i+2}` is
+graded by `D.gradingY`, it is equivariant for the finite points `u` of U(X_{2i+2}): acting on `Φ'`
+by the image of `u` in U(Y_{2i+2}) before the map is acting by `u` on the second factor after it. -/
+lemma doubleLiftEvalY_inclXFin (i : ℕ) (hi : 2 * i + 1 + 1 ≤ 2 * D.ϱ + 1) (b : AutChar D.E)
+    (u : Gf D.E (D.X (2 * i + 1 + 1)))
+    (Φ : ((D.spaceY (2 * i)).hom (D.spaceY (2 * i + 1))).finitePart)
+    (Φ' : ((D.spaceY (2 * i + 1)).hom (D.spaceY (2 * i + 1 + 1))).finitePart) :
+    D.doubleLiftEvalY i
+        (arrowProduct Φ.1 (liftWeilFin b (1, (D.gradingY (2 * i + 1 + 1) hi).inclXFin u) Φ').1) =
+      TensorProduct.map .id (liftWeilFin b (1, u))
+        (D.doubleLiftEvalY i (arrowProduct Φ.1 Φ'.1)) := by
+  -- Before the last pair, `doubleLiftEvalY i` is by definition the evaluation of a double lift
+  -- datum `R`.
+  have hi' : i < D.ϱ := by omega
+  let R := D.middlePairData i hi'
+  let gₐ := D.middlePairPoint i hi'
+  have hgₐ := R.evaluationPoint_isAdapted (D.pairAmbientNumber i) (D.xCoordinateNumber (2 * i))
+    (D.xCoordinateNumber (2 * i + 1)) (D.xCoordinateNumber (2 * i + 2))
+    ⟨fun _ ↦ 0, fun _ _ _ ↦ Subsingleton.elim _ _⟩
+  have hR : D.doubleLiftEvalY i = R.finEval gₐ := dite_eq_left hi'
+  have h_emb : R.embX (1, u) = (1, u) := rfl
+  -- `using!`: the two index types `2 * i + 1 + 1` and `2 * i + 2` agree only after unfolding.
+  simpa only [hR, MonoidHom.map_one, Prod.mk_one_one, Module.End.one_apply] using!
+    R.finEval_arrowProduct_equivariant gₐ hgₐ 1 b (g := 1) (g' := 1) h_emb Φ Φ'
+
+/-- If `z`, conjugated by `y (j + 1)`, lies in the level `levelY ϑ (j + 1)`, then `(1, z)` fixes the
+translated datum `translatedPointDatumY ϑ y j` of lift `j + 1` under the finite Weil representation
+`liftWeilFin` with the character `D.chainChar ϑ (j + 1)`. -/
+lemma liftWeilFin_translatedPointDatumY (j : ℕ) {z : Gf D.E (D.Y (j + 1))}
+    (hz : (y (j + 1))⁻¹ * (z * y (j + 1)) ∈ levelY ϑ (j + 1)) :
+    liftWeilFin (D.chainChar ϑ (j + 1)) (1, z) (translatedPointDatumY ϑ y j) =
+      translatedPointDatumY ϑ y j := by
+  have h_conj : (1, z) * (y j, y (j + 1)) =
+      (y j, y (j + 1)) * (1, (y (j + 1))⁻¹ * (z * y (j + 1))) := by simp
+  rw [translatedPointDatumY, ← Module.End.mul_apply, ← map_mul, h_conj, map_mul,
+    Module.End.mul_apply,
+    liftWeilFin_pointDatumY ϑ _ (one_mem _) hz]
+
+/-- Let `ϑ` be a tame character and `y k` finite points of U(Y_k). The tensor
+`evaluatedDatum ϑ y i` is the finite datum of the two theta lifts `X_{2i} → X_{2i+1} → X_{2i+2}`.
+Let `u` be a finite point of U(X_{2i+2}) whose image in U(Y_{2i+2}), conjugated by `y (2 * i + 2)`,
+lies in `levelY ϑ`: it is integral and reduces to `1` at the chosen places and at those of `ϑ.Q`.
+Then `(1, u)`, acting on the second tensor factor through the Weil action `ω` of the theta kernel
+`D.liftKernel ϑ (2 * i + 1)`, fixes `evaluatedDatum ϑ y i`. -/
+lemma map_evaluatedDatum_of_conj_mem (ϑ : D.TameChar) (y : ∀ k : ℕ, Gf D.E (D.Y k)) (i : ℕ)
+    (hi : 2 * i + 1 + 1 ≤ 2 * D.ϱ + 1) {u : Gf D.E (D.X (2 * i + 1 + 1))}
+    (hu : (y (2 * i + 1 + 1))⁻¹ * ((D.gradingY (2 * i + 1 + 1) hi).inclXFin u * y (2 * i + 1 + 1)) ∈
+      levelY ϑ (2 * i + 1 + 1)) :
+    TensorProduct.map .id ((D.liftKernel ϑ (2 * i + 1)).ω (1, u)) (evaluatedDatum ϑ y i) =
+      evaluatedDatum ϑ y i := by
+  -- The evaluation carries `ω(1, z)` on the data for the `Y_k` to `ω(1, u)`, where `z` is the image
+  -- of `u`; the former fixes the translated datum, as the level fixes `pointDatumY`.
+  let Φ (j : ℕ) : ((D.spaceY j).hom (D.spaceY (j + 1))).finitePart := translatedPointDatumY ϑ y j
+  let z : Gf D.E (D.Y (2 * i + 1 + 1)) := (D.gradingY _ hi).inclXFin u
+  have fix_lower :
+      liftWeilFin (D.chainChar ϑ (2 * i + 1 + 1)) (1, z) (Φ (2 * i + 1)) = Φ (2 * i + 1) :=
+    liftWeilFin_translatedPointDatumY ϑ y (2 * i + 1) hu
+  have equivariant :
+      D.doubleLiftEvalY i (arrowProduct (Φ (2 * i)).1
+          (liftWeilFin (D.chainChar ϑ (2 * i + 1 + 1)) (1, z) (Φ (2 * i + 1))).1) =
+        TensorProduct.map .id (liftWeilFin (D.chainChar ϑ (2 * i + 1 + 1)) (1, u))
+          (D.doubleLiftEvalY i (arrowProduct (Φ (2 * i)).1 (Φ (2 * i + 1)).1)) :=
+    doubleLiftEvalY_inclXFin i hi (D.chainChar ϑ (2 * i + 1 + 1)) u (Φ (2 * i)) (Φ (2 * i + 1))
+  rw [fix_lower] at equivariant
+  exact equivariant.symm
+
+/-- The evaluated data do not change if each `y k` is replaced by the chosen representative of its
+class modulo the level `levelY ϑ k`. -/
+lemma evaluatedDatum_out :
+    evaluatedDatum ϑ (fun k : ℕ ↦ (y k : Gf D.E (D.Y k) ⧸ levelY ϑ k).out) =
+      evaluatedDatum ϑ y := by
+  -- Each representative is `y k * u k` with `u k ∈ levelY ϑ k`, and such elements fix the data.
+  choose u out_eq using fun k : ℕ ↦ QuotientGroup.mk_out_eq_mul (levelY ϑ k) (y k)
+  simp [funext_iff, evaluatedDatum, translatedPointDatumY, out_eq, ← mk_mul_mk,
+    liftWeilFin_pointDatumY ϑ _ (u _).2 (u _).2]
 
 end New.Data
 

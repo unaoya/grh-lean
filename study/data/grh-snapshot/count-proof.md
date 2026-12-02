@@ -1,6 +1,6 @@
 ## grh-snapshot：勘定（正規形 ⇒ jet の付値）
 
-根 `New.Parameters.norm_jet_minorProd_le_of_hasNormalForm`（New.JetEstimates.Divisibility.MinorJetDivisibility:695）。閉包：New の宣言 127（定理 67、行数の合計 1402）、Lib の宣言 156、New のモジュール：`JetEstimates.Divisibility.MinorJetDivisibility`、`JetEstimates.Divisibility.NullFrames`、`Setting.FieldsAndPlaces`、`ThetaFunction.FormalGroup.NormalForm`、`ThetaFunction.FormalGroup.ThetaProducts`。
+根 `New.Parameters.norm_jet_minorProd_le_of_hasNormalForm`（New.JetEstimates.Divisibility.MinorJetDivisibility:663）。閉包：New の宣言 127（定理 67、行数の合計 1402）、Lib の宣言 156、New のモジュール：`JetEstimates.Divisibility.MinorJetDivisibility`、`JetEstimates.Divisibility.NullFrames`、`Setting.FieldsAndPlaces`、`ThetaFunction.FormalGroup.NormalForm`、`ThetaFunction.FormalGroup.ThetaProducts`、`YoungDiagram.TruncatedDiagramCounts`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -71,19 +71,19 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
-| `norm_prod_factorial_le` | JetEstimates.Divisibility.MinorJetDivisibility:71 | thm | 24 | Legendre's bound for a multi-index `d`, of degree `l = d.degree`: the valuation of `∏ (d x)!` is at least `l / (p - 1) - card σ * (1 + ⌊log_p l⌋)`. |
-| `norm_jet_le_of_isHomogeneous` | JetEstimates.Divisibility.MinorJetDivisibility:96 | thm | 17 | If the coefficients of degree `l` of the series `G` are integral and `Q` is a homogeneous polynomial of degree `l` with integral coefficients, then the jet `(Q(∂) G)(0)` has valuation at least `l / (p - 1) - card σ * (1 + ⌊log_p l⌋)`. |
-| `jet_columnDetProd_subst` | JetEstimates.Divisibility.MinorJetDivisibility:205 | thm | 40 | The chain rule for the substitution `z(s)` along the polynomial `P_* = columnDetProd R i'`. |
-| `dvd_subst_coupling` | JetEstimates.Divisibility.MinorJetDivisibility:253 | thm | 29 | Let `π` divide `p`, let `α` be the index type of the entries at one place, and substitute linear forms `∑_o z x o * s_o` for the variables `X_x`, `x = (τ, a) ∈ Φ × α`, of the coupling `Γ_e = ∑ X_(τ, a) ^ p ^ e * X_(pr e τ, a)`. |
-| `dvd_subst_coupling_directionSubst` | JetEstimates.Divisibility.MinorJetDivisibility:283 | thm | 28 | Let `π` divide `p`. |
-| `dvd_subst_coupling_directionSubst_of_charges` | JetEstimates.Divisibility.MinorJetDivisibility:339 | thm | 25 | Let `π` divide `p` and let `marked` be a set of places. |
-| `norm_jet_columnDetProd_subst` | JetEstimates.Divisibility.MinorJetDivisibility:365 | thm | 31 | The chain rule in norms for `F(ϖ z)`. |
-| `summable_deductionAt` | JetEstimates.Divisibility.MinorJetDivisibility:487 | thm | 18 | The sums of deduction terms are summable over `e`: they are bounded by a constant times `p⁻ᵉ`. |
-| `mul_tsum_deductionAt` | JetEstimates.Divisibility.MinorJetDivisibility:506 | thm | 39 | The deduction is `γ_p B` less the predicted divisibility. |
-| `mul_sum_deductionTerm_le` | JetEstimates.Divisibility.MinorJetDivisibility:546 | thm | 18 | Let `d` and `p` be primes, `pr e τ` the partner of the place `τ` and `κ τ h` the number of columns of height `h` at `τ`; only heights below `N` count. |
-| `norm_jet_minorProd_le_of_isChargeExponent` | JetEstimates.Divisibility.MinorJetDivisibility:572 | thm | 77 | The count with charges, with the deduction cut at `⌊log_p B⌋`. |
-| `norm_jet_minorProd_le_of_charges` | JetEstimates.Divisibility.MinorJetDivisibility:650 | thm | 44 | **The count with charges.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`, and `κ τ h` is the number of columns |
-| `norm_jet_minorProd_le_of_hasNormalForm` | JetEstimates.Divisibility.MinorJetDivisibility:695 | thm | 28 | **The count.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, and the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`. |
+| `norm_prod_factorial_le` | JetEstimates.Divisibility.MinorJetDivisibility:72 | thm | 24 | Legendre's bound for a multi-index `d`, of degree `l = d.degree`: the valuation of `∏ (d x)!` is at least `l / (p - 1) - card σ * (1 + ⌊log_p l⌋)`. |
+| `norm_jet_le_of_isHomogeneous` | JetEstimates.Divisibility.MinorJetDivisibility:97 | thm | 17 | If the coefficients of degree `l` of the series `G` are integral and `Q` is a homogeneous polynomial of degree `l` with integral coefficients, then the jet `(Q(∂) G)(0)` has valuation at least `l / (p - 1) - card σ * (1 + ⌊log_p l⌋)`. |
+| `jet_columnDetProd_subst` | JetEstimates.Divisibility.MinorJetDivisibility:206 | thm | 40 | The chain rule for the substitution `z(s)` along the polynomial `P_* = columnDetProd R i'`. |
+| `dvd_subst_coupling` | JetEstimates.Divisibility.MinorJetDivisibility:254 | thm | 29 | Let `π` divide `p`, let `α` be the index type of the entries at one place, and substitute linear forms `∑_o z x o * s_o` for the variables `X_x`, `x = (τ, a) ∈ Φ × α`, of the coupling `Γ_e = ∑ X_(τ, a) ^ p ^ e * X_(pr e τ, a)`. |
+| `dvd_subst_coupling_directionSubst` | JetEstimates.Divisibility.MinorJetDivisibility:284 | thm | 28 | Let `π` divide `p`. |
+| `dvd_subst_coupling_directionSubst_of_charges` | JetEstimates.Divisibility.MinorJetDivisibility:340 | thm | 25 | Let `π` divide `p` and let `marked` be a set of places. |
+| `norm_jet_columnDetProd_subst` | JetEstimates.Divisibility.MinorJetDivisibility:366 | thm | 31 | The chain rule in norms for `F(ϖ z)`. |
+| `summable_deductionAt` | JetEstimates.Divisibility.MinorJetDivisibility:455 | thm | 18 | The sums of deduction terms are summable over `e`: they are bounded by a constant times `p⁻ᵉ`. |
+| `mul_tsum_deductionAt` | JetEstimates.Divisibility.MinorJetDivisibility:474 | thm | 39 | The deduction is `γ_p B` less the predicted divisibility. |
+| `mul_sum_deductionTerm_le` | JetEstimates.Divisibility.MinorJetDivisibility:514 | thm | 18 | Let `d` and `p` be primes, `pr e τ` the partner of the place `τ` and `κ τ h` the number of columns of height `h` at `τ`; only heights below `N` count. |
+| `norm_jet_minorProd_le_of_isChargeExponent` | JetEstimates.Divisibility.MinorJetDivisibility:540 | thm | 77 | The count with charges, with the deduction cut at `⌊log_p B⌋`. |
+| `norm_jet_minorProd_le_of_charges` | JetEstimates.Divisibility.MinorJetDivisibility:618 | thm | 44 | **The count with charges.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`, and `κ τ h` is the number of columns |
+| `norm_jet_minorProd_le_of_hasNormalForm` | JetEstimates.Divisibility.MinorJetDivisibility:663 | thm | 28 | **The count.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, and the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`. |
 | `directionRowOperation_spec` | JetEstimates.Divisibility.NullFrames:55 | thm | 51 | The row operation has determinant dividing the modulus and imposes divisibility on the form. |
 | `directionRowOperations_spec` | JetEstimates.Divisibility.NullFrames:113 | thm | 21 | The composed operations impose every congruence on the list. |
 | `coveringCongruenceChoice_spec` | JetEstimates.Divisibility.NullFrames:284 | thm | 53 | The cost of `coveringCongruenceChoice` equals `deductionTerm`, and the chosen congruences cover every pair of heights that is not exempt. |
