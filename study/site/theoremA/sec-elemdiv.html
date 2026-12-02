@@ -49,5 +49,15 @@
 </ul>
 <p>Lean の主張は、添字の集合を <span class="math inline">\(I \cong \mathrm{Exp} \times H\)</span> と一般にし、どの補題にも出てくる任意の引数を一つ持つ（結論には関わらない）。</p>
 </div>
+<div class="env ex" data-num="6.5" id="int:elemdivtools"><p class="env-head"><span class="env-name">解釈 6.5</span><span class="env-title">（証明に出てくる、名前のある道具）</span></p>
+<p> 証明は読んでいないが、コードの調査の報告によると、次の道具でできている。Lean の中の独自の言葉（letter、depth、defect、edge など）を、普通の数学の言葉に読み替える手がかりになる。挙げてある文献は、Lean の各ファイルの説明にあるものである。</p>
+<ul>
+<li><p><strong>付値環の上のスミス標準形。</strong>作用素を「引き戻す」と「足す」に分け、引き戻しの単因子を数える。中央の <span class="math inline">\(\mathrm{diag}(p^{\mathrm{depth}})\)</span> を、<span class="math inline">\(w = \sqrt{p}\)</span> の冪二つに分けて、両側に配る（二つの隣り合う格子の、中間の格子を使うことに当たる）。<span class="math inline">\(w^2 = p\)</span> を条件に入れてあるのは、このためである。</p></li>
+<li><p><strong>重複度つきの零点の数え上げ</strong>（組合せ的零点定理の、重複度つきの形）。「どの平行移動を取っても、深さの大きい項しか持たない形式」は、冪単部分群の点の上で高い位数で消えるので、次数が大きい。そういう形式は少ない。ここから <span class="math inline">\(c_{\mathrm{div}}\)</span> が出る。深さは、隣へ移る行列 <span class="math inline">\(\mathrm{diag}(p, \dots, p, 1, \dots, 1)\)</span> の定める余指標についての重さで、深い変数は、対応する冪単根基が動かす変数である。</p></li>
+<li><p><strong>ステパノフの方法の一段</strong>（Bombieri 1973 の解説にある形）。補助の一変数多項式が、剰余体の <span class="math inline">\(q\)</span> 個の点で重複度 <span class="math inline">\(E\)</span> 以上で消えれば、次数は <span class="math inline">\(Eq\)</span> 以上、という比較。<span class="math inline">\(SL_2\)</span> の平行移動の中で、「<span class="math inline">\(w\)</span> 進の位数 <span class="math inline">\(+\)</span> 重さ」が最小になる項の指数が、<strong>ピエリの不等式</strong>を満たすことを示すのに使う（Lean の「欠損」は、ピエリの不等式からのずれである。文献：Ghate–Jana 2025、Imai–Koskivirta 2021）。フロベニウスでひねった対称冪のテンソル積 <span class="math inline">\(\bigotimes_s\mathrm{Sym}^n(g_s)\)</span> は、法 <span class="math inline">\(p\)</span> では、<span class="math inline">\(GL_k(\mathbb{F}_q)\)</span> の表現の、シュタインバーグのテンソル積の形をしている。</p></li>
+<li><p><strong>交互に並ぶ（インターレース）多面体の体積。</strong>ピエリの不等式を満たす指数は、ゲルファント・ツェトリン型の錐の格子点である。欠損が有界な形式の次元を、フロベニウスで増幅して、先頭項で数え、格子点の数を体積に移す。体積の公式には、<span class="math inline">\(\mathbb{F}_q\)</span> の上の完全旗の数 <span class="math inline">\(\prod_{l&lt;k}(q^{l+1} - 1)/(q - 1)\)</span> が出る（文献：Forrester–Zhang 2021、Okounkov 1996）。ここから <span class="math inline">\(\theta m\)</span> の項が出る。</p></li>
+<li><p><strong>シューア代数。</strong>Lean で「平均」と呼んでいるものは、群の上の平均ではなく、<span class="math inline">\(GL_k\)</span> のレビ部分群の共役で不変な一次形式で、テンソル空間の、重さで打ち切った部分のトレースとして作る。多項式とシューア代数を同一視する対（多項係数で割る。apolar 形式）と、シューア代数が群の元で張られること（Green 1980、Benson–Doty 2009）、重さによる打ち切り（Donkin 1986）を使う。多項係数で割るので、<span class="math inline">\(p\)</span> の冪倍が要る。これが、上界の <span class="math inline">\(2\,c_{\mathrm{div}}\)</span> のもとである。</p></li>
+</ul>
+</div>
 
 <div class="pager"><span><a href="sec-jet.html">← 5 jet の評価：持ち上げ一本の、大きさと割り切れ方</a></span><span><a href="sec-connect.html">7 定理 A(a) の証明 →</a></span></div></main></div></body></html>
