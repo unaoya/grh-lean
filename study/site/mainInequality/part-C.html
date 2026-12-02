@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4 定理 C：共体積と指数の下界 — 主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</a><ol><li><a href="part-assembly.html" class=""><span class="no">1</span>主不等式の組み立て</a></li><li><a href="part-A.html" class=""><span class="no">2</span>定理 A：持ち上げた保型形式の、大きさと割り切れ方</a></li><li><a href="part-PM.html" class=""><span class="no">3</span>ポアンカレ写像：ほぼ等長と、二次モーメント</a></li><li><a href="part-C.html" class="cur"><span class="no">4</span>定理 C：共体積と指数の下界</a><ol><li><a href="sec-stateC.html" class=""><span class="no">4.1</span>定理 C の主張</a></li><li><a href="sec-C-lattice.html" class=""><span class="no">4.2</span>高さと、積公式（格子のまとまり）</a></li><li><a href="sec-C-goodtwists.html" class=""><span class="no">4.3</span>良いひねりの族（良いひねりのまとまりの出口）</a></li><li><a href="sec-C-chain.html" class=""><span class="no">4.4</span>鎖の行列式</a></li><li><a href="sec-C-aux.html" class=""><span class="no">4.5</span>補助の保型形式</a></li><li><a href="sec-C-liftcost.html" class=""><span class="no">4.6</span>持ち上げ一本の費用</a></li><li><a href="sec-C-comparison.html" class=""><span class="no">4.7</span>比較作用素</a></li><li><a href="sec-C-false.html" class=""><span class="no">4.8</span>偽の持ち上げ</a></li><li><a href="sec-C-hecke.html" class=""><span class="no">4.9</span>ヘッケ値の比</a></li><li><a href="sec-C-squares.html" class=""><span class="no">4.10</span>交換の正方形</a></li></ol></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a></div>
+<h1 id="part:C"><span class="secno" data-lv="0">4</span> 定理 C：共体積と指数の下界</h1>
+<p><span class="anchor"></span></p>
+<p><strong>この部について。定理 C</strong>（下界）と、その証明が使う二つのまとまり（交換の恒等式、良いひねり）を書くための部である。いまは、定理 C の主張と、その組み立て、組み立てが引くまとまりの出口の主張までを書いてある。上界の側（定理 A）は、別の文書「定理 A：持ち上げた保型形式の、大きさと割り切れ方」にある。データ、空間、写像の記号は、そちらと同じものを使う。</p>
+<ul>
+<li><p><strong>版。</strong>Lean の宣言の名前と場所は、リファクタリング中の版（印 <code>snap-20261202-8</code>）のもの。</p></li>
+<li><p><strong>確かさ。</strong>定義と定理の主張は、Lean の定義と主張を読んで書いた。読んでいない所は、その場に書く。</p></li>
+</ul>
+<div class="toc"><h3>この章のセクション</h3><ol><li><a href="sec-stateC.html">4.1　定理 C の主張</a></li><li><a href="sec-C-lattice.html">4.2　高さと、積公式（格子のまとまり）</a></li><li><a href="sec-C-goodtwists.html">4.3　良いひねりの族（良いひねりのまとまりの出口）</a></li><li><a href="sec-C-chain.html">4.4　鎖の行列式</a></li><li><a href="sec-C-aux.html">4.5　補助の保型形式</a></li><li><a href="sec-C-liftcost.html">4.6　持ち上げ一本の費用</a></li><li><a href="sec-C-comparison.html">4.7　比較作用素</a></li><li><a href="sec-C-false.html">4.8　偽の持ち上げ</a></li><li><a href="sec-C-hecke.html">4.9　ヘッケ値の比</a></li><li><a href="sec-C-squares.html">4.10　交換の正方形</a></li></ol></div>
+<div class="pager"><span><a href="sec-PM-moment.html">← 3.4 二次モーメント</a></span><span><a href="sec-stateC.html">4.1 定理 C の主張 →</a></span></div></main></div></body></html>

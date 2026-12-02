@@ -4,6 +4,7 @@
 例：python3 -P -s study/tools/tex_to_html.py study/notes/mainproof.tex study/site/mainproof --edition grh-snapshot \\
       --source-url https://github.com/<利用者>/<リポジトリ>/blob/main/grh-refactored/src/ --pdf ../../notes/mainproof.pdf
 
+- 定理の番号：--thm-level 1 で、\\subsection ごとの通し（「部.章.番号」）。既定は \\section ごと。
 - ページの分け方：\\section（章）ごとに一枚（章の冒頭の文と、セクションの一覧）、\\subsection（セクション）ごとに一枚。
   ページの名前は、見出しのラベルから作る（sec:seesaw → sec-seesaw.html）。ラベルの無い見出しは、番号から（s-4-4.html）。
   index.html は、題、断り書き、\\section* の部分、全体の目次。
@@ -74,6 +75,7 @@ def bracketed(s, i):
 
 class Conv:
     def __init__(self, a):
+        self.thm_level = getattr(a, "thm_level", 0)
         self.a = a
         self.tok = {}        # 目印 -> HTML
         self.n = 0
@@ -164,7 +166,7 @@ class Conv:
                     sec[lv] += 1
                     for k in range(lv + 1, 3):
                         sec[k] = 0
-                    if lv == 0:
+                    if lv <= self.thm_level:
                         thm = 0
                     cur = ".".join([secnum()] + [str(x) for x in sec[1:lv + 1]])
                 self.secs.append((m.start(), lv, "" if m.group(2) else cur))
@@ -178,7 +180,7 @@ class Conv:
                     cur = str(fig)
                 elif e != "proposition*":
                     thm += 1
-                    cur = f"{secnum()}.{thm}"
+                    cur = ".".join([secnum()] + [str(x) for x in sec[1:self.thm_level + 1]] + [str(thm)])
                 self.secs.append((m.start(), "env", cur if e != "proposition*" else ""))
             else:
                 self.labels.setdefault(m.group(4), (cur, ""))
@@ -354,6 +356,8 @@ def main():
     ap.add_argument("--source-url")
     ap.add_argument("--pdf")
     ap.add_argument("--home", help="サイトの入口のページへの相対パス（目次の上にリンクを出す）")
+    ap.add_argument("--thm-level", type=int, default=0,
+                    help="定理の番号を付ける階層。0：\\section ごと（既定）。1：\\subsection ごと（部・章・節の三階層の文書）")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     src = open(a.tex, encoding="utf-8").read()

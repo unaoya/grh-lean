@@ -14,7 +14,9 @@ T=study/tools; OUT=study/site
 mkdir -p "$OUT"
 # mainproof は、2026-12-02 で更新を止めた（古い版）。作り直すと、今の版の宣言でリンクを引き直してしまうので、回さない。
 # どうしても作り直すときは：sh study/tools/build_site.sh <版> <URL> mainproof
-for d in ${3:-endgame-grh mainInequality theoremA poincareMap theoremC}; do
-  PYTHONHASHSEED=0 python3 -P -s $T/tex_to_html.py study/notes/$d.tex $OUT/$d --edition "$ED" ${URL:+--source-url "$URL"} --pdf ../notes/$d.pdf --home ../ || exit 1
+# mainInequality は、部・章・節の三階層の文書（定理の番号は「部.章.番号」）。ほかは二階層
+for d in ${3:-endgame-grh mainInequality}; do
+  LV=0; [ "$d" = mainInequality ] && LV=1
+  PYTHONHASHSEED=0 python3 -P -s $T/tex_to_html.py study/notes/$d.tex $OUT/$d --edition "$ED" ${URL:+--source-url "$URL"} --pdf ../notes/$d.pdf --home ../ --thm-level $LV || exit 1
 done
-echo "作った：$OUT/mainproof、$OUT/endgame-grh、$OUT/theoremA（入口のページ $OUT/index.html は手で書いたもの。この道具は触らない）"
+echo "作った：$OUT/ の下の、指定した文書（既定は endgame-grh と mainInequality。入口のページ $OUT/index.html は手で書いたもの。この道具は触らない）"
