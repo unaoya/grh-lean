@@ -70,13 +70,13 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 **`Levels`**
 
-- `New/AutomorphicForm/Levels/ChosenLevel` (51): The level at the chosen places and its stabilisers
+- `New/AutomorphicForm/Levels/ChosenLevel` (55): The level at the chosen places and its stabilisers
 - `New/AutomorphicForm/Levels/GluedLevel` (113): Congruence levels inside the stabilizer of a glued lattice
 - `New/AutomorphicForm/Levels/SourceLevel` (64): Levels of the source spaces
 - `New/AutomorphicForm/Levels/SourceLevelMembership` (30): Membership in the level of the source spaces
 - `New/AutomorphicForm/Levels/TwistLevels` (158): Levels at the chosen and twisting places
 - `New/AutomorphicForm/Levels/SourceForms` (17): Algebraic source forms
-- `New/AutomorphicForm/Levels/ExchangeModuli` (74): Twist levels for the exchange
+- `New/AutomorphicForm/Levels/ExchangeModuli` (83): Twist levels for the exchange
 - `New/AutomorphicForm/Levels/FirstFactorModulus` (56): Level modulus bound for the first factors
 - `New/AutomorphicForm/Levels/TwistLevelContainment` (22): The chosen level and trivial components at twisting places
 - `New/AutomorphicForm/Levels/ChosenLevelPlaces` (52): Chosen places of the level and triviality of the tame part
@@ -87,7 +87,7 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 **`Spaces`**
 
 - `New/AutomorphicForm/Spaces/GradedLattices` (236): Graded lattice bases and Gram matrices
-- `New/AutomorphicForm/Spaces/GradedLiftSpaces` (164): Hermitian spaces for the lift and its target
+- `New/AutomorphicForm/Spaces/GradedLiftSpaces` (182): Hermitian spaces for the lift and its target
 - `New/AutomorphicForm/Spaces/StandardLines` (423): The standard lattice of a graded space, line by line
 - `New/AutomorphicForm/Spaces/LiftTowerGrading` (101): Grading of the spaces in the lift tower
 - `New/AutomorphicForm/Spaces/Forms` (58): Forms on the column and row spaces
@@ -183,7 +183,7 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 ### Exchange: The exchange identity
 
-- `New/Exchange/Setup` (58): Conventions for the exchange identity
+- `New/Exchange/Setup` (60): Conventions for the exchange identity
 - `New/Exchange/DefiniteClassSums` (121): Class sums of theta kernels on definite spaces
 - `New/Exchange/ExchangeIdentity` (149): Exchange of theta integrals for matched functions and for data modulo an ideal
 - `New/Exchange/Squares` (260): One square: up then down against down then up
@@ -215,15 +215,19 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 **`LocalDensities/FinitePlaces`**
 
-- `New/PoincareMap/LocalDensities/FinitePlaces/BesselVector` (474): The Bessel vector at the finite places
+- `New/PoincareMap/LocalDensities/FinitePlaces/CongruenceBesselVectors` (217): Bessel vectors on cosets of the congruence subgroup
+- `New/PoincareMap/LocalDensities/FinitePlaces/LeadingCoordinateUnits` (61): Units from the leading coordinates of a triangular frame
+- `New/PoincareMap/LocalDensities/FinitePlaces/BesselVector` (224): Correlations and norms of the finite Bessel vector
 - `New/PoincareMap/LocalDensities/FinitePlaces/FiniteFloorFourierBounds` (192): Frequency bounds for the floor forms at the finite places
 - `New/PoincareMap/LocalDensities/FinitePlaces/FiniteShells` (152): Shells, decay and mass at the finite places
-- `New/PoincareMap/LocalDensities/FinitePlaces/FiniteDenominatorShells` (281): Denominator ideals and shells at the finite places
+- `New/PoincareMap/LocalDensities/FinitePlaces/FiniteDenominatorShells` (285): Denominator ideals and shells at the finite places
 
 **`LocalDensities/FinitePlaces/FiniteDepth`**
 
 - `New/PoincareMap/LocalDensities/FinitePlaces/FiniteDepth/BesselFiniteDepth` (10): A weight for finite heads
-- `New/PoincareMap/LocalDensities/FinitePlaces/FiniteDepth/FramesFiniteDepth` (458): Depth, heads and far positions at the finite places
+- `New/PoincareMap/LocalDensities/FinitePlaces/FiniteDepth/FiniteStableProducts` (147): Stable products of integral frame vectors
+- `New/PoincareMap/LocalDensities/FinitePlaces/FiniteDepth/FiniteHeadGauges` (224): Finite-place gauges adapted to two heads
+- `New/PoincareMap/LocalDensities/FinitePlaces/FiniteDepth/FramesFiniteDepth` (122): Small stable products at a finite place
 
 **`LocalDensities/FinitePlaces/StandardLevel`**
 
@@ -243,10 +247,13 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 - `New/PoincareMap/LocalDensities/Places/QuadricPlancherel` (291): Plancherel's formula on quadrics
 - `New/PoincareMap/LocalDensities/Places/StableFrameWeights` (141): Stable products and depth weights of frame vectors
 - `New/PoincareMap/LocalDensities/Places/InverseDepthWeights` (189): Bounds on the inverse depth weight
-- `New/PoincareMap/LocalDensities/Places/DepthWeightsOnPositionBalls` (206): The depth weight on a position ball
+- `New/PoincareMap/LocalDensities/Places/DepthWeightsOnPositionBalls` (214): The depth weight on a position ball
 - `New/PoincareMap/LocalDensities/Places/FrameDepth` (131): From stable frame products to the size of a position
-- `New/PoincareMap/LocalDensities/Places/Densities` (449): The densities as integrals over pairs of frames
-- `New/PoincareMap/LocalDensities/Places/OneFrame` (598): One frame
+- `New/PoincareMap/LocalDensities/Places/FloorForms` (289): The densities as integrals over pairs of frames
+- `New/PoincareMap/LocalDensities/Places/Densities` (175): Descent of the integral forms on the floors
+- `New/PoincareMap/LocalDensities/Places/WeightedCorrelationIntegrals` (230): Weighted integrals of partial correlations
+- `New/PoincareMap/LocalDensities/Places/PositionBallCutSquares` (237): Squared correlations cut to the position ball
+- `New/PoincareMap/LocalDensities/Places/OneFrame` (158): The integral estimate for one frame
 - `New/PoincareMap/LocalDensities/Places/FrameCorrelations` (360): Correlations for distinct heads
 - `New/PoincareMap/LocalDensities/Places/Shells` (194): The sum over the shells
 - `New/PoincareMap/LocalDensities/Places/FormMajorants` (433): Majorants for forms at a fixed position
@@ -256,9 +263,11 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 - `New/PoincareMap/LocalDensities/RealPlace/HeisenbergHaar` (158): Heisenberg floor measures and the Bessel unipotent Haar measure
 - `New/PoincareMap/LocalDensities/RealPlace/RealPlaceGauge` (746): Floor measures at the complex place: Haar measure, place datum and gauge
+- `New/PoincareMap/LocalDensities/RealPlace/RealShellDepth` (155): Depth and mass on the shells at a real place
+- `New/PoincareMap/LocalDensities/RealPlace/RealShells` (240): Summing the local shell estimates at a real place
+- `New/PoincareMap/LocalDensities/RealPlace/RealBandLimits` (554): The normalized cell integral Ξ and the local bounds at ℂ for cut Bessel functions
 - `New/PoincareMap/LocalDensities/RealPlace/DualLengths` (103): Dual vector lengths and stable products at the complex place
-- `New/PoincareMap/LocalDensities/RealPlace/RealShells` (550): Cut Bessel functions at ℂ: integration of the local estimates over shells
-- `New/PoincareMap/LocalDensities/RealPlace/RealBandLimits` (555): The normalized cell integral Ξ and the local bounds at ℂ for cut Bessel functions
+- `New/PoincareMap/LocalDensities/RealPlace/RealCutBessel` (187): Cut Bessel functions and position shells at a real place
 
 **`NearIsometry`**
 
@@ -268,18 +277,20 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 **`RemainingTerms`**
 
-- `New/PoincareMap/RemainingTerms/PairSizeBounds` (366): Bounds for the sizes of pairs of remaining terms
+- `New/PoincareMap/RemainingTerms/PairSizeBounds` (365): Bounds for the sizes of pairs of remaining terms
 - `New/PoincareMap/RemainingTerms/Sum` (281): The remaining terms: a bound for their sum
 - `New/PoincareMap/RemainingTerms/SquareExpansion` (526): The expansion of the squares and the second moment near the Bessel subgroup
 
 **`RemainingTerms/Count`**
 
-- `New/PoincareMap/RemainingTerms/Count/FrameCount` (532): Frames of near terms: short shared vectors and moves between frames
+- `New/PoincareMap/RemainingTerms/Count/SharedFrameCoordinates` (225): Coordinates of common vectors of two frames
+- `New/PoincareMap/RemainingTerms/Count/FrameCount` (231): Moving near frames within the level subgroup
 - `New/PoincareMap/RemainingTerms/Count/ColumnLattice` (215): The covolume of the lattice of columns
 - `New/PoincareMap/RemainingTerms/Count/FrameParts` (512): The part in `X₀` of a frame, moves, and lifts of a lattice
-- `New/PoincareMap/RemainingTerms/Count/FramesOverLattice` (445): Counting frames over a lattice of small discriminant
-- `New/PoincareMap/RemainingTerms/Count/LatticesOfCorank` (594): Sums over lattices of given corank and small discriminant
+- `New/PoincareMap/RemainingTerms/Count/FramesOverLattice` (444): Counting frames over a lattice of small discriminant
+- `New/PoincareMap/RemainingTerms/Count/LatticesOfCorank` (593): Sums over lattices of given corank and small discriminant
 - `New/PoincareMap/RemainingTerms/Count/Count` (138): The sum over pairs of near terms
+- `New/PoincareMap/RemainingTerms/Count/NearFrameUniqueness` (82): Short vectors and uniqueness for near frames
 
 **`RemainingTerms/Data`**
 
@@ -300,11 +311,11 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 - `New/PoincareMap/RemainingTerms/Links/LinkLatticeDiscriminant` (159): The discriminant of the first link lattice
 - `New/PoincareMap/RemainingTerms/Links/LinkLattice` (281): The lattice of a link
 - `New/PoincareMap/RemainingTerms/Links/SaturatedLinkLattices` (115): Saturated lattices in the definite part of a link
-- `New/PoincareMap/RemainingTerms/Links/CommonLinkLattice` (202): The cut: from the lattice of a link to the vectors common to two links
+- `New/PoincareMap/RemainingTerms/Links/CommonLinkLattice` (201): The cut: from the lattice of a link to the vectors common to two links
 - `New/PoincareMap/RemainingTerms/Links/PairLatticeIndex` (356): The lattice common to two terms
-- `New/PoincareMap/RemainingTerms/Links/Gain` (85): The gain: a discriminant bound for the common lattice of two terms over one block
+- `New/PoincareMap/RemainingTerms/Links/Gain` (84): The gain: a discriminant bound for the common lattice of two terms over one block
 - `New/PoincareMap/RemainingTerms/Links/CongruenceLinkLifts` (213): Congruence bounds for lifts of a link
-- `New/PoincareMap/RemainingTerms/Links/LinkCongruenceBounds` (297): Congruence bounds for intersecting links
+- `New/PoincareMap/RemainingTerms/Links/LinkCongruenceBounds` (296): Congruence bounds for intersecting links
 
 **`RemainingTerms/OpenCell`**
 
@@ -330,7 +341,9 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 - `New/PoincareMap/Terms/Cells/StableCells` (174): Link coordinates and the stability of the cells
 - `New/PoincareMap/Terms/Cells/LinkIsometry` (315): Source and target of a link
 - `New/PoincareMap/Terms/Cells/Link` (120): The link on moved frame vectors and the term discriminant
-- `New/PoincareMap/Terms/Cells/BorderedDeterminant` (430): Links, lifts and gauges of a term
+- `New/PoincareMap/Terms/Cells/FrameMinorGauges` (153): Minor gauges and indices of near frames
+- `New/PoincareMap/Terms/Cells/BorderedDeterminant` (108): The bordered minor of the frame products
+- `New/PoincareMap/Terms/Cells/FrameLinkGrams` (179): Gram forms and lattice coordinates for a frame link
 
 **`Terms/Contributing`**
 
@@ -450,7 +463,8 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 - `New/GoodTwists/Lifting/HodgeExpansion` (509): Exponents of lattice elements in a Hodge basis and the length of one step on a line
 - `New/GoodTwists/Lifting/ScaledCupPairing` (321): Scaled cup pairings for crystalline cocycles
 - `New/GoodTwists/Lifting/CupProductBound` (570): Lift ideals and cokernel bounds for paired sides
-- `New/GoodTwists/Lifting/SidePoints` (529): Jump windows, the gap condition and points of the sides of a Kummer chart
+- `New/GoodTwists/Lifting/IntegerWindows` (87): Integer windows and p-adic valuation sums
+- `New/GoodTwists/Lifting/SidePoints` (447): Points of paired Kummer chart lattices
 - `New/GoodTwists/Lifting/LongGap` (322): The long gap lemma for a side of a Kummer chart, by expansion in powers of E
 - `New/GoodTwists/Lifting/SafeMoves` (527): Safe moves and the walk for pairings of sides of a Kummer chart
 - `New/GoodTwists/Lifting/CutLatticeBounds` (391): Cuts and lattice bounds for Kummer charts
@@ -458,15 +472,18 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 - `New/GoodTwists/Lifting/DeepPoints` (252): Deep points and scaled cup coboundaries for a gap below zero or nonpositive jumps
 - `New/GoodTwists/Lifting/DeepConstantBounds` (259): Colength of constants with depth conditions
 - `New/GoodTwists/Lifting/FewLowJumps` (469): Few low jumps: length lost to depth and a submodule cupping to zero
-- `New/GoodTwists/Lifting/TameCharts` (460): Tame Kummer charts and the power of p that kills cokernels of Kisin modules
+- `New/GoodTwists/Lifting/TameChartData` (184): Tame Kummer charts and their existence
+- `New/GoodTwists/Lifting/TameCharts` (287): Cokernel bounds for Kisin modules on a tame chart
 - `New/GoodTwists/Lifting/TameChartRestriction` (60): Crystallinity over a tame chart
-- `New/GoodTwists/Lifting/CupOrthogonalityBounds` (311): From sides to lattices: few low jumps, b-letters and tame types
+- `New/GoodTwists/Lifting/CupOrthogonalityBounds` (312): From sides to lattices: few low jumps, b-letters and tame types
 
 **`LocalLoss`**
 
-- `New/GoodTwists/LocalLoss/Basic` (219): Crystalline relations and local embeddings
-- `New/GoodTwists/LocalLoss/CrystallineCocycles` (394): Crystalline cocycles and the defect of a crystalline lattice at a place above p
-- `New/GoodTwists/LocalLoss/TateDualBound` (174): A bound for non-crystalline cocycles modulo `p ^ m` by the Tate dual lattice
+- `New/GoodTwists/LocalLoss/Basic` (140): Crystalline relations and local embeddings
+- `New/GoodTwists/LocalLoss/CrystallineRanks` (84): Ranks of crystalline cocycles and the defect from a cup exponent
+- `New/GoodTwists/LocalLoss/CrystallineCocycles` (315): The crystalline defect for lattices with jumps in windows
+- `New/GoodTwists/LocalLoss/DividedCoboundary` (43): Dividing lattice coboundaries by a power of p
+- `New/GoodTwists/LocalLoss/TateDualBound` (139): A bound for non-crystalline cocycles modulo `p ^ m` by the Tate dual lattice
 
 **`Selmer`**
 
@@ -496,7 +513,7 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 - `New/LowerBound/AuxiliaryForms/DeepLevelRestriction` (295): Vanishing from deep-level restriction
 - `New/LowerBound/AuxiliaryForms/DeepLevelVanishing` (93): Vanishing at the first grid node
 - `New/LowerBound/AuxiliaryForms/FirstColumnDiagonalPeriods` (332): Diagonal periods of the first columns
-- `New/LowerBound/AuxiliaryForms/GridFirstColumns` (338): Path data for the first columns
+- `New/LowerBound/AuxiliaryForms/GridFirstColumns` (337): Path data for the first columns
 - `New/LowerBound/AuxiliaryForms/FirstPath` (246): The maps `Θ^♭` and `res^♭`, and the first path
 - `New/LowerBound/AuxiliaryForms/TurnedPathData` (388): Turning a path datum
 - `New/LowerBound/AuxiliaryForms/TurnPeriodTransfer` (308): Turning path data, and turns off the diagonal
@@ -505,10 +522,10 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 - `New/LowerBound/AuxiliaryForms/LastPathPeriods` (139): The branching pairing and the periods on the last path
 - `New/LowerBound/AuxiliaryForms/LowerChainPairings` (218): Lower-chain pairings from the last-path period
 - `New/LowerBound/AuxiliaryForms/SpanningForms` (146): Spanning by scaled short lifts
-- `New/LowerBound/AuxiliaryForms/DeepLevelDecay` (201): Decay and majorants for deep-level restriction
-- `New/LowerBound/AuxiliaryForms/LastPathBounds` (264): Denominator and norm bounds for the last-path period
+- `New/LowerBound/AuxiliaryForms/DeepLevelDecay` (200): Decay and majorants for deep-level restriction
+- `New/LowerBound/AuxiliaryForms/LastPathBounds` (263): Denominator and norm bounds for the last-path period
 - `New/LowerBound/AuxiliaryForms/LastPathData` (463): Interlacing weights and the last path datum
-- `New/LowerBound/AuxiliaryForms/LastPathClassSums` (261): # The last path: the sum over classes
+- `New/LowerBound/AuxiliaryForms/LastPathClassSums` (259): # The last path: the sum over classes
 
 **`Chain`**
 
@@ -527,7 +544,7 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 - `New/LowerBound/FalseLifts/HyperplaneSums` (139): Block calculations and hyperplane sums
 - `New/LowerBound/FalseLifts/FiniteAdelicCosets` (293): Finite adelic coverings and residue cosets
-- `New/LowerBound/FalseLifts/DescentPointActions` (351): Residue data and the action on descent points
+- `New/LowerBound/FalseLifts/DescentPointActions` (352): Residue data and the action on descent points
 - `New/LowerBound/FalseLifts/DescentKernelAverages` (165): Descent pairings and finite averages
 - `New/LowerBound/FalseLifts/InitialDescentVanishing` (167): Descent at the bottom of the tower
 - `New/LowerBound/FalseLifts/HyperbolicPlaneStep` (374): Vanishing of theta descents from W to W plus hyperbolic planes

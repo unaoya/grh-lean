@@ -189,32 +189,37 @@ lemma genResidue_smul_eq_inclMatrix_iff (V : DividedSplitting N m a O z) [Decida
       ∀ i : O.ChosenIndex,
         T.map (levelResidueAt (inl i)) =
           inclMatrix (ResField ((O.chosenPlace ⊕ᵥ O.twistPlace) (inl i))) u := by
-  -- Write `T = inclMatrix u + X` with `X` integral.
-  choose X hX using show ∀ (a : k) (b : c), ∃ x : Ô E,
-      inclMatrix (O.levelModulus 2).ResidueRing u a b + (O.levelModulus 2).reduction x = T a b from
-    fun a b ↦ ((add_left_surjective _).comp (reduction_surjective _)) (T a b)
-  -- Chinese remainder theorem: `X ≡ 0` modulo `ϖ` iff `X` vanishes at every place
-  -- `O.chosenPlace i`.
-  have h_crt : (∀ a b, (O.levelModulus 1 false).reduction (X a b) = 0) ↔
-      ∀ i a b, Valued.v ((X a b).val (O.chosenPlace i)) < 1 := by
-    simpa [← ext_iff] using matrix_eq_iff_map_modulusResidue_eq O.isConjApart_chosenPlace.injective
-      O.ideal_levelModulus_one_false (x := (of X).map (O.levelModulus 1 false).reduction) (y := 0)
-  -- Both `ϖ X ≡ 0` modulo `ϖ²` and `X ≡ 0` modulo `ϖ` say that `ϖ⁻¹ X` is integral.
-  have h_smul_iff :
-      V.genResidue • T.map reduceToChosenModulusSq =
-          V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing u ↔
-        ∀ a b, (O.levelModulus 1 false).reduction (X a b) = 0 := by
-    simp [apply_ite reduceToChosenModulusSq, ← ext_iff, ← hX, ← map_mul,
-      reduction_levelModulus_eq_zero_iff, sq, mul_add, mul_assoc, Matrix.one_apply]
-  have h_levelResidueAt_iff (i : O.ChosenIndex) :
-      T.map (levelResidueAt (inl i)) =
-          inclMatrix (ResField ((O.chosenPlace ⊕ᵥ O.twistPlace) (inl i))) u ↔
-        ∀ a b, Valued.v ((X a b).val (O.chosenPlace i)) < 1 := by
-    simp [apply_ite (levelResidueAt (inl i)), ← ext_iff, ← hX, Matrix.one_apply,
-      -elim_inl]
-    -- The place at the index `inl i` is `O.chosenPlace i` by definition.
-    rfl
-  simp only [h_smul_iff, h_crt, h_levelResidueAt_iff]
+  have h_entry (a : k) (b : c) :
+      (V.genResidue * reduceToChosenModulusSq (T a b) =
+          V.genResidue * inclMatrix O.chosenModulusSq.ResidueRing u a b) ↔
+        ∀ i : O.ChosenIndex, levelResidueAt (inl i) (T a b) =
+          inclMatrix (ResField ((O.chosenPlace ⊕ᵥ O.twistPlace) (inl i))) u a b := by
+    obtain ⟨x, hx⟩ : ∃ x : Ô E,
+        inclMatrix (O.levelModulus 2).ResidueRing u a b + (O.levelModulus 2).reduction x = T a b :=
+      ((add_left_surjective _).comp (reduction_surjective _)) (T a b)
+    -- The CRT compares the reduction of the single integral entry with its local residues.
+    have h_crt : (O.levelModulus 1 false).reduction x = 0 ↔
+        ∀ i : O.ChosenIndex, Valued.v (x.val (O.chosenPlace i)) < 1 := by
+      simpa [← ext_iff] using matrix_eq_iff_map_modulusResidue_eq O.isConjApart_chosenPlace.injective
+        O.ideal_levelModulus_one_false
+        (x := (of fun (_ _ : Unit) ↦ x).map (O.levelModulus 1 false).reduction) (y := 0)
+    have h_smul : V.genResidue * reduceToChosenModulusSq (T a b) =
+        V.genResidue * inclMatrix O.chosenModulusSq.ResidueRing u a b ↔
+        (O.levelModulus 1 false).reduction x = 0 := by
+      simp [apply_ite reduceToChosenModulusSq, ← hx, ← map_mul,
+        reduction_levelModulus_eq_zero_iff, sq, mul_add, mul_assoc, Matrix.one_apply]
+    have h_residue (i : O.ChosenIndex) :
+        levelResidueAt (inl i) (T a b) =
+            inclMatrix (ResField ((O.chosenPlace ⊕ᵥ O.twistPlace) (inl i))) u a b ↔
+          Valued.v (x.val (O.chosenPlace i)) < 1 := by
+      simp [apply_ite (levelResidueAt (inl i)), ← hx, Matrix.one_apply, -elim_inl]
+      rfl
+    exact h_smul.trans (h_crt.trans (forall_congr' fun i ↦ (h_residue i).symm))
+  constructor
+  · intro h i
+    exact Matrix.ext fun a b ↦ (h_entry a b).1 (congrFun₂ h a b) i
+  · intro h
+    exact Matrix.ext fun a b ↦ (h_entry a b).2 (fun i ↦ congrFun₂ (h i) a b)
 
 end DividedSplitting
 

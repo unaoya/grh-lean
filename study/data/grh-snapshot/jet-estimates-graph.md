@@ -4,7 +4,7 @@
 
 ### ⓪ 準備：正規形（フロベニウス合同）：`hasNormalForm_atRoot`（New.ThetaFunction.ThetaProducts.NormalForm:396）
 
-閉包：New の宣言 191（定理 135、行数の合計 2015）、Lib の宣言 885、New のモジュール 14。別の評価は使わない。
+閉包：New の宣言 192（定理 136、行数の合計 2036）、Lib の宣言 885、New のモジュール 14。別の評価は使わない。
 
 ```mermaid
 flowchart TD
@@ -22,7 +22,7 @@ flowchart TD
     m6["CMCurve（1）"]
   end
   subgraph f3["ThetaFunction.CurveTheta"]
-    m7["Exponent（54）"]
+    m7["Exponent（55）"]
     m8["FrobeniusCongruence（15）"]
   end
   subgraph f4["ThetaFunction.General"]
@@ -58,7 +58,7 @@ flowchart TD
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
 | `piPrimeInt_dvd_sum_linearSeries_sub_coupling` | ThetaFunction.ThetaProducts.NormalForm:200 | 34 | 87 |  |
-| `CMLattice.exponentAtRoot_spec` | ThetaFunction.CurveTheta.Exponent:795 | 45 | 85 |  |
+| `CMLattice.exponentAtRoot_spec` | ThetaFunction.CurveTheta.Exponent:815 | 47 | 86 |  |
 | `norm_daggerForms_le_one` | ThetaFunction.ThetaProducts.NormalForm:191 | 8 | 29 |  |
 | `instNumberFieldE` | Setting.Parameters.FieldTower:166 | 1 | 9 |  |
 | `HasNormalForm.of_dvd_sub` | ThetaFunction.General.CouplingNormalForm:143 | 25 | 8 |  |
@@ -70,7 +70,7 @@ flowchart TD
 
 ### ① 大きさ ≤ s_∞：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.JetEstimates.Size.GaloisJetBounds:332）
 
-閉包：New の宣言 258（定理 187、行数の合計 2900）、Lib の宣言 3219、New のモジュール 22。別の評価は使わない。
+閉包：New の宣言 259（定理 188、行数の合計 2919）、Lib の宣言 3219、New のモジュール 22。別の評価は使わない。
 
 ```mermaid
 flowchart TD
@@ -116,7 +116,7 @@ flowchart TD
     m18["JetLines（6）"]
     m19["ResolutionProducts（18）"]
     m20["VacuumCombinations（1）"]
-    m21["VacuumData（34）"]
+    m21["VacuumData（35）"]
   end
   m0 --> m14
   m0 --> m20
@@ -158,13 +158,13 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `norm_jet_le_of_isVacuumCombination` | JetEstimates.Size.GaloisJetBounds:190 | 63 | 254 |  |
+| `norm_jet_le_of_isVacuumCombination` | JetEstimates.Size.GaloisJetBounds:190 | 63 | 255 |  |
 | `hasConjugateGrowth_schurCoeffPoly` | JetEstimates.Size.GaloisJetBounds:293 | 38 | 27 |  |
 | `instNumberFieldE` | Setting.Parameters.FieldTower:166 | 1 | 9 |  |
 
 ### ② 大きさ = s_∞（L 値）：`CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq`（New.ThetaLift.PairLifts.PairLiftConjugateNorm:325）
 
-閉包：New の宣言 489（定理 312、行数の合計 5240）、Lib の宣言 5479、New のモジュール 43。別の評価は使わない。
+閉包：New の宣言 489（定理 312、行数の合計 5255）、Lib の宣言 5479、New のモジュール 43。別の評価は使わない。
 
 ```mermaid
 flowchart TD
@@ -320,7 +320,7 @@ flowchart TD
 
 ### ③ jet の付値 ≥ s_fin：`norm_schurJet_jetSeries_le_of_charges`（New.JetEstimates.Divisibility.VacuumJetBounds:185）
 
-閉包：New の宣言 509（定理 346、行数の合計 5887）、Lib の宣言 3198、New のモジュール 41。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
+閉包：New の宣言 510（定理 347、行数の合計 5937）、Lib の宣言 3198、New のモジュール 41。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
 
 ```mermaid
 flowchart TD
@@ -356,14 +356,14 @@ flowchart TD
     m29["JetNormalForm（3）"]
   end
   subgraph f5["ThetaFunction.Bridge"]
-    m20["StandardDataProducts（35）"]
+    m20["StandardDataProducts（34）"]
   end
   subgraph f6["ThetaFunction.CMConstants"]
     m21["CMCurve（3）"]
     m22["VacuumCMConstants（2）"]
   end
   subgraph f7["ThetaFunction.CurveTheta"]
-    m23["Exponent（54）"]
+    m23["Exponent（55）"]
     m24["FrobeniusCongruence（15）"]
   end
   subgraph f8["ThetaFunction.General"]
@@ -379,7 +379,7 @@ flowchart TD
   subgraph f10["ThetaFunction.SpaceTheta"]
     m32["JetLines（6）"]
     m33["ResolutionProducts（18）"]
-    m34["VacuumData（32）"]
+    m34["VacuumData（33）"]
     m35["VacuumLattice（1）"]
   end
   subgraph f11["ThetaFunction.ThetaProducts"]
@@ -452,14 +452,14 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `norm_schurJet_jetSeries_le_of_charges_factorialLoss` | JetEstimates.Divisibility.VacuumJetBounds:140 | 44 | 506 |  |
+| `norm_schurJet_jetSeries_le_of_charges_factorialLoss` | JetEstimates.Divisibility.VacuumJetBounds:140 | 44 | 507 |  |
 | `instNumberFieldE` | Setting.Parameters.FieldTower:166 | 1 | 9 | ⓪ |
 | `instPrimeSevenModEight` | Setting.Parameters.FieldTower:50 | 6 | 6 | ⓪ |
 | `directionJetFactorialLoss_le` | JetEstimates.Divisibility.MinorDirectionJets:192 | 10 | 5 |  |
 
 ### ③′ 持ち上げ一本の付値 ≥ s_fin：`mem_raises_predictedDivisibility`（New.ThetaLift.Kernels.SchurJetGauge:190）
 
-閉包：New の宣言 525（定理 360、行数の合計 6186）、Lib の宣言 3432、New のモジュール 46。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
+閉包：New の宣言 526（定理 361、行数の合計 6236）、Lib の宣言 3432、New のモジュール 46。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
 
 ```mermaid
 flowchart TD
@@ -496,14 +496,14 @@ flowchart TD
     m30["JetNormalForm（3）"]
   end
   subgraph f5["ThetaFunction.Bridge"]
-    m20["StandardDataProducts（35）"]
+    m20["StandardDataProducts（34）"]
   end
   subgraph f6["ThetaFunction.CMConstants"]
     m21["CMCurve（3）"]
     m22["VacuumCMConstants（2）"]
   end
   subgraph f7["ThetaFunction.CurveTheta"]
-    m23["Exponent（54）"]
+    m23["Exponent（55）"]
     m24["FrobeniusCongruence（15）"]
   end
   subgraph f8["ThetaFunction.General"]
@@ -520,7 +520,7 @@ flowchart TD
     m33["JetLines（6）"]
     m34["ResolutionProducts（18）"]
     m35["StandardDataStability（8）"]
-    m36["VacuumData（32）"]
+    m36["VacuumData（33）"]
     m37["VacuumLattice（1）"]
   end
   subgraph f11["ThetaFunction.ThetaProducts"]
@@ -606,7 +606,7 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `mem_raises_predictedDivisibility_factorialLoss` | ThetaLift.Kernels.SchurJetGauge:168 | 21 | 521 |  |
+| `mem_raises_predictedDivisibility_factorialLoss` | ThetaLift.Kernels.SchurJetGauge:168 | 21 | 522 |  |
 | `Kernel.smul_mem_raises` | ThetaLift.Kernels.KernelGauge:43 | 19 | 25 |  |
 | `instNumberFieldE` | Setting.Parameters.FieldTower:166 | 1 | 9 | ⓪ |
 | `instPrimeSevenModEight` | Setting.Parameters.FieldTower:50 | 6 | 6 | ⓪ |
@@ -614,7 +614,7 @@ flowchart TD
 
 ### ④ 付値 ≤ s_fin（鋭さ）：`sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.AdmissibleData:342）
 
-閉包：New の宣言 805（定理 585、行数の合計 8200）、Lib の宣言 3232、New のモジュール 50。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
+閉包：New の宣言 806（定理 586、行数の合計 8236）、Lib の宣言 3232、New のモジュール 50。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
 
 ```mermaid
 flowchart TD
@@ -672,7 +672,7 @@ flowchart TD
     m28["VacuumCMConstants（2）"]
   end
   subgraph f11["ThetaFunction.CurveTheta"]
-    m29["Exponent（54）"]
+    m29["Exponent（55）"]
     m30["FrobeniusCongruence（15）"]
     m31["OneCurve（20）"]
   end
@@ -787,7 +787,7 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `sharpnessVacuumScale_spec_of_degreeConditions` | JetEstimates.Sharpness.AdmissibleData:307 | 34 | 788 |  |
+| `sharpnessVacuumScale_spec_of_degreeConditions` | JetEstimates.Sharpness.AdmissibleData:307 | 34 | 789 |  |
 | `IsDegreeInWeightInterval.toSharpnessDegreeConditions` | JetEstimates.Sharpness.AdmissibleData:39 | 7 | 147 |  |
 | `sharpnessVacuumConjugateBound_le` | JetEstimates.Sharpness.AdmissibleData:271 | 35 | 133 |  |
 | `instIsCMFieldE` | Setting.Data:188 | 1 | 50 |  |

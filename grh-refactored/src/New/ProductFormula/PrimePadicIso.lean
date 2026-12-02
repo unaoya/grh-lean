@@ -39,8 +39,24 @@ abbrev integers : ValuationSubring ℂ := (NormedField.valuation.comap ι.place.
 
 lemma conj_snd_apply (z : ℂ) : ι.conj.iso z = ι.iso (starRingEnd ℂ z) := rfl
 
+/-- Conjugating the p-adic embedding twice recovers the original embedding. -/
+lemma conj_conj : ι.conj.conj = ι := by
+  cases ι with
+  | mk p f =>
+    have h : (⟨p, f⟩ : PrimePadicIso).conj.conj.iso = f := by
+      apply RingEquiv.ext
+      intro z
+      simp [PrimePadicIso.conj, starRingAut_apply]
+    exact congrArg (PrimePadicIso.mk p) h
+
 /-- The embedding `ℂ → ℂ_p` given by `ι ∣ p` induces the same absolute value on `ℂ` as `ι`. -/
 lemma norm_place (x : ℂ) : ‖ι.place.ιₚ x‖ = ‖ι.iso x‖ := norm_algebraMap' ℂ_[ι.prime] (ι.iso x)
+
+/-- The image of the prime of the p-adic embedding has norm strictly less than one. -/
+lemma norm_iso_prime_lt_one :
+    ‖ι.iso ((ι.prime : ℕ) : ℂ)‖ < 1 := by
+  rw [map_natCast]
+  exact norm_p_lt_one
 
 /-- Let `ι` consist of the prime `p = ι.prime` and the isomorphism `ι.iso : ℂ ≃ ℚ̄_p`. If `x`
 divides `p ^ j` in the valuation ring `𝒪_ι`, then `‖ι x‖ ≥ p ^ (-j)`. -/

@@ -706,7 +706,8 @@ def LValueData.conj {P : Parameters} {s : ℕ} {n : Type} [Fintype n]
   one_lt_card := X.one_lt_card
   unramified w hw := by simp [X.unramified w hw]
 
-/-- The pair lift multiplied by the jet scale to the total order of its derivatives. -/
+/-- The scaled pair lift is `P.jetScale s ^ (∑ τ, X.rowLength τ) • X.pairLift`.
+The exponent is the total order of the derivatives. -/
 def LValueData.jetScaledPairLift {P : Parameters} {s : ℕ} {n : Type}
     [Fintype n] [DecidableEq n] (X : LValueData (P.E s) n) : X.descentPair.FormV :=
   P.jetScale s ^ (∑ τ : InfinitePlace (P.E s), X.rowLength τ) • X.pairLift

@@ -155,8 +155,9 @@ noncomputable def pointLift
     (pointLiftResidueFamily (Fintype.equivFin n).symm (embeddingSumCompl O.incl)
       (embeddingSumCompl e) hY)
 
-/-- The lift is supported at `O.places` and their conjugates, with the prescribed columns and rows
-in its reductions. -/
+/-- The lift is supported at `O.places` and their conjugates. At a chosen place `i` its
+columns `O.incl` reduce to `Y i`. At a twist place its row `e j` reduces to the unit vector
+at `O.incl j`. -/
 lemma isPointLift_pointLift
     {Y : ∀ i : O.ChosenIndex, Matrix n r (ResField (O.placeAt (Sum.inl i)))}
     (hY : ∀ i : O.ChosenIndex, (Y i).mulVec.Injective) (e : r ↪ n) :

@@ -259,8 +259,8 @@ end
 /-- Let `Ψ = O.translatedBlockFn A`, that is `Ψ(x) = Ψ_bl(x A)`. For `h` in `O.levelGroup` we have
 `Ψ(h x) = c Ψ(x)`, where `leftMul` is the action `x ↦ h x` and `c` is the conjugate of
 `O.levelChar h = ∏_{w ∈ Q} χ_w(det h')⁻¹`, with `h'` the block of the rows and columns `O.incl` of
-the reduction of `h` at `w`.
-The proof uses `integralBoxEntries`. -/
+the reduction of `h` at `w`. The residues of the translated matrix are the local products of
+the residue matrices. -/
 lemma translatedBlockFn_leftMul (A : Gf E r) (h : O.levelGroup) (x : n × r → 𝔸f E) :
     O.translatedBlockFn A (leftMul E r n h x) = star (O.levelChar h) * O.translatedBlockFn A x := by
   -- Both sides vanish unless `u = x A` is integral at the places of `O`; then the rule holds for
@@ -273,25 +273,26 @@ lemma translatedBlockFn_leftMul (A : Gf E r) (h : O.levelGroup) (x : n × r → 
   by_cases! hu : u ∉ integralBox (n × r) O.places
   · rw [residueDatum_of_notMem _ hu, mul_zero,
       residueDatum_of_notMem _ ((leftMul_mem_integralBox_iff k).not.2 hu)]
+  let Z := integralBoxEntries hu
   have hZ := integralBoxEntries_spec hu
-  set Z := integralBoxEntries hu
-  have h_int (j) : ∃ τ : GL n (LocInt (O.placeAt j)),
-      GeneralLinearGroup.map (LocInt (O.placeAt j)).subtype τ = k.val.atPlace (O.placeAt j) :=
-    mem_stdLevel_iff.1 k.prop (O.placeAt j)
-  choose τ hτ using h_int
-  have h_mul (j) : matrixAt (O.placeAt j) (leftMul E r n k u) =
-      ((τ j).val * Z j).map (LocInt (O.placeAt j)).subtype := by
-    rw [matrixAt_leftMul, hZ, ← hτ, Matrix.map_mul]
-    rfl
+  have hu' := (leftMul_mem_integralBox_iff k).2 hu
+  let Z' := integralBoxEntries hu'
+  have hZ' := integralBoxEntries_spec hu'
   let τ₀ : descentResidueLevel O.toLevelPlaces O.incl := levelOf.reduction _ _ h
-  have h_red (j) :
-      ((τ j).val * Z j).map (residue _) = (τ₀.val j).val * (Z j).map (residue _) := by
-    have h_at : τ₀.val j = GeneralLinearGroup.map (residue _) (τ j) :=
-      reduceAt_eq_of_atPlace (hτ j).symm
-    rw [Matrix.map_mul, h_at]
+  have h_red (j) : (Z' j).map (residue _) = (τ₀.val j).val * (Z j).map (residue _) := by
+    obtain ⟨τ, hτ⟩ := mem_stdLevel_iff.1 k.prop (O.placeAt j)
+    have h_mul : matrixAt (O.placeAt j) (leftMul E r n k u) =
+        (τ.val * Z j).map (LocInt (O.placeAt j)).subtype := by
+      rw [matrixAt_leftMul, hZ, ← hτ, Matrix.map_mul]
+      rfl
+    have h_entries : Z' j = τ.val * Z j :=
+      Matrix.map_injective (LocInt (O.placeAt j)).subtype_injective ((hZ' j).symm.trans h_mul)
+    have h_at : τ₀.val j = GeneralLinearGroup.map (residue (LocInt (O.placeAt j))) τ :=
+      reduceAt_eq_of_atPlace hτ.symm
+    rw [h_entries, Matrix.map_mul, h_at]
     rfl
   have h_char : O.levelChar h = O.residueLevelChar τ₀ := rfl
-  rw [residueDatum_of_eq_map _ Z hZ, residueDatum_of_eq_map _ _ h_mul, funext h_red, h_char]
+  rw [residueDatum_of_eq_map _ Z hZ, residueDatum_of_eq_map _ Z' hZ', funext h_red, h_char]
   exact residueBlockDatum_mul τ₀ _
 
 /-- The matrix on the support becomes integral after right multiplication by `A`. -/

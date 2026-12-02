@@ -24,12 +24,12 @@
 | 定義 | 場所 | docstring の最初の文 |
 |---|---:|---:|
 | `lastPathKernel` | LowerBound.AuxiliaryForms.LastPathData:665 | The theta kernel of the edge from `(z, j, m)` to `(z, j + 1, m)`, for the characters `gridChar` at the two ends and the level at `(z, j, m)`. |
-| `IsJointlyInvariant` | ThetaLift.Chains.LiftChains:162 | Joint invariance: the tensor ∑_{x∈s} L_x ⊗ Φ_{x,m−1} ⊗ ⋯ ⊗ Φ_{x,0} is unchanged by the joint action of every tuple a with a_j ∈ K_j and a_j = 1 for j ≥ m, as tested against all linear maps β from S_{m−1} ⊗ ⋯ ⊗ S_0 to the Weyl module `WeylIn |
-| `chain` | ThetaLift.Chains.LiftChains:55 | The chain of j theta lifts with data Φ_0, …, Φ_{j−1}. |
-| `doubleLiftChain` | ThetaLift.Chains.LiftChains:136 | The chain of p pairs of theta lifts, the i-th pair with datum Φ_i in S_{2i} ⊗ S_{2i+1}: a linear map from forms of stage 0 to forms of stage 2p. |
-| `kernelProduct` | ThetaLift.Chains.LiftChains:181 | The product of the first `m` kernels, applied to the value of `φ` at `g 0`. |
-| `tensorChainEvaluation` | ThetaLift.Chains.LiftChains:149 | Fix `φ` and `g`. |
-| `twoKernelAction` | ThetaLift.Chains.LiftChains:142 | For a_j in `Gf E (n j)`, the operator ω(a_{2i}, a_{2i+1}) ⊗ ω(a_{2i+1}, a_{2i+2}) on the space S_{2i} ⊗ S_{2i+1}. |
+| `IsJointlyInvariant` | ThetaLift.Chains.LiftChains:166 | Joint invariance: the tensor ∑_{x∈s} L_x ⊗ Φ_{x,m−1} ⊗ ⋯ ⊗ Φ_{x,0} is unchanged by the joint action of every tuple a with a_j ∈ K_j and a_j = 1 for j ≥ m, as tested against all linear maps β from S_{m−1} ⊗ ⋯ ⊗ S_0 to the Weyl module `WeylIn |
+| `chain` | ThetaLift.Chains.LiftChains:55 | The chain of `j` lifts is `L_{j-1} ∘ ⋯ ∘ L₀`, with `L_i = (k i).lift (Φ i)`. |
+| `doubleLiftChain` | ThetaLift.Chains.LiftChains:140 | The chain of `p` pairs is `B_{p-1} ∘ ⋯ ∘ B₀`, with `B_i = liftInPairs (fun j ↦ (k j).lift) i (Φ i)`. |
+| `kernelProduct` | ThetaLift.Chains.LiftChains:186 | The product of the first `m` kernels, applied to the value of `φ` at `g 0`. |
+| `tensorChainEvaluation` | ThetaLift.Chains.LiftChains:153 | Fix `φ` and `g`. |
+| `twoKernelAction` | ThetaLift.Chains.LiftChains:146 | For a_j in `Gf E (n j)`, the operator ω(a_{2i}, a_{2i+1}) ⊗ ω(a_{2i+1}, a_{2i+2}) on the space S_{2i} ⊗ S_{2i+1}. |
 | `Kernel.conjGrowth` | ThetaLift.Kernels.KernelConjugateGrowth:23 | Data whose jet maps after all Weil translates multiply the conjugated Gram norm by at most `c`. |
 | `Kernel.raises` | ThetaLift.Kernels.KernelGauge:30 | The data `Φ` whose kernel multiplies the `p`-adic gauge by at most `c`: for all `g`, `h` and `ξ`, the gauge at `h * d'` of `jetMap (ω (g, h) Φ) ξ` is at most `max c 0` times the gauge at `g * d` of `ξ`. |
 | `LValueData.liftKernel` | ThetaLift.PairLifts.CriticalCharacterPairLift:181 | The theta kernel `New.thetaKernel` between the standard spaces of ranks `1` and `card n`, for the weight and the characters of `X`, with derivatives scaled by `1`. |
@@ -37,7 +37,7 @@
 | `liftKernel` | ThetaLift.UpperRow.ColumnLiftData:204 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
 | `liftAtN` | ThetaLift.UpperRow.LiftsAtLevelPrime:67 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
 
-### 2. 中心に依存する New の宣言（推移的）：266（New 全体 12040 の 2%）
+### 2. 中心に依存する New の宣言（推移的）：266（New 全体 12066 の 2%）
 
 | フォルダ（New） | 中心に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
@@ -69,7 +69,7 @@
 |---|---:|---:|---:|---:|---:|
 | 上界の鎖の核 | `liftKernel` | ThetaLift.UpperRow.ColumnLiftData:204 | 57 | 106 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、主不等式 |
 | 鎖 | `chain` | ThetaLift.Chains.LiftChains:55 | 19 | 73 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
-| 核の積 | `kernelProduct` | ThetaLift.Chains.LiftChains:181 | 7 | 51 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
+| 核の積 | `kernelProduct` | ThetaLift.Chains.LiftChains:186 | 7 | 51 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
 | 合成持ち上げ | `compositeLift` | ThetaLift.UpperRow.ColumnLiftData:355 | 16 | 30 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、主不等式 |
 | 下の鎖 | `lowerChain` | ThetaLift.LowerRow.RowChain:160 | 23 | 59 | A(a)、A(b)、下界 C、主不等式 |
 | ② の階数 1 の核 | `LValueData.liftKernel` | ThetaLift.PairLifts.CriticalCharacterPairLift:181 | 2 | 111 | ② 大きさ＝L 値、下界 C、主不等式 |

@@ -397,7 +397,6 @@ theorem exists_integralPlace :
     S.integralPlaceOfSkewTrace_psi hi hτ h_sq h_skew h_tr⟩
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.sum in
 variable (S T) in
 /-- Let `(S.latticeMiddle (LocProd T)).G` be the unitary group, over the product of the completions
 at `T`, of `ϱ` hyperbolic planes plus the space `X₀ ⊕ E z` with its Gram matrix `S.latticeMiddle` in

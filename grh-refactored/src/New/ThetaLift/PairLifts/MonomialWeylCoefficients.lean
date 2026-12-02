@@ -126,7 +126,8 @@ lemma New.Rows.prod_weylColumnExponent {Φ n : Type} {M : Type*} [CommMonoid M] 
   exact (Finsupp.prod_mapDomain_index_inj hι).trans <|
     Finsupp.prod_mapDomain_index_inj (injective_id.prodMap (e.injective.prodMap injective_id))
 
-/-- The coefficients of the column monomial in the integral Weyl basis. -/
+/-- At index `i`, take the coefficient of `δ = weylColumnExponent e α` in the
+integral basis polynomial `nablaBasis ℤ … i`. -/
 noncomputable def New.Rows.integralWeylCoefficients {E n : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] (X : LValueData E n) {r : ℕ} (e : Fin r ↪ n)
     (α : InfinitePlace E × Fin r × Unit →₀ ℕ) :
@@ -134,7 +135,9 @@ noncomputable def New.Rows.integralWeylCoefficients {E n : Type} [Field E] [CMTy
   (·.coeff (New.Rows.weylColumnExponent e α)) ∘
     nablaBasis ℤ (fun _ ↦ n) (mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus)
 
-/-- The integral Weyl coefficients represent the prescribed monomial in the indicated rows. -/
+/-- The Fock polynomial of the conjugated coefficient vector equals the monomial
+in rows `e` times `(∏ τ, (X.rowLength τ)!) / (∏_a (α a)!)`.
+The vector is fixed by matrices whose columns at `e` are those of the identity. -/
 lemma New.Rows.integralWeylCoefficients_spec {E n : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] (X : LValueData E n) {r : ℕ} (e : Fin r ↪ n)
     {α : InfinitePlace E × Fin r × Unit →₀ ℕ} (hα : ∀ τ : InfinitePlace E, ∑ i : Fin r, α (τ, i, ()) = X.rowLength τ) :

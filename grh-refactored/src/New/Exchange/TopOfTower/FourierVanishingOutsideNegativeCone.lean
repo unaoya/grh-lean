@@ -39,6 +39,13 @@ section NonnegativeVanishing
 open New Matrix MeasureTheory Measure Space Pointwise Pi Fintype MulAction ComplexConjugate
   ComplexOrder MatrixOrder Fock Heisenberg.IsVacuum Finset CStarAlgebra Exchange DiscreteSeries
 
+/-- A holomorphic function which is constant on the unit circle and zero at the origin has
+constant value zero on the circle. -/
+private lemma eq_zero_of_constant_on_circle {f : ℂ → ℂ} {c : ℂ} (hf : Differentiable ℂ f)
+    (h_zero : f 0 = 0) (h_const : ∀ η : Circle, f η = c) : c = 0 := calc
+  c = ∫ θ : UnitAddCircle, f θ.toCircle := by simp [h_const, Measure.real]
+  _ = 0 := (integral_comp_toCircle_eq_apply_zero hf.differentiableOn).trans h_zero
+
 section Rotation
 
 open MvPolynomial hiding funext_iff
@@ -47,7 +54,9 @@ variable {E : Type} [Field E] [NumberField E] {a b n : Type} [Fintype a] [Decida
   [Fintype b] [DecidableEq b] [Fintype n] [DecidableEq n] {s : n → ℤˣ} {t : a → ℤˣ}
   {μ : NumberField.InfinitePlace E → ℤ}
 
-/-- Witt transport for a single signed column, using its Gram dual as the left inverse. -/
+/-- Witt transport between two columns with equal Gram matrices for `signMatrix s`. When
+both Gram matrices are one, the Gram duals are left inverses and `signedVectorTransport_spec`
+identifies the image of the first column with the second. -/
 noncomputable def New.Exchange.signedVectorTransport (s : n → ℤˣ) (x y : n → ℂ)
     (h : (replicateCol Unit x)ᴴ * signMatrix s * replicateCol Unit x =
       (replicateCol Unit y)ᴴ * signMatrix s * replicateCol Unit y) : U (signMatrix s) :=
@@ -182,7 +191,8 @@ noncomputable def New.Exchange.lineRotation {r : n → ℂ}
     (hη : η * conj η = 1) : U (signMatrix s) :=
   U.of IsHermitianInvolution.isUnit (lineRotationMatrix r η) (lineRotationMatrix_preserves_signed_and_standard_forms r_supp r_unit hη).1
 
-/-- The specified rotation belongs to the maximal compact group. -/
+/-- The negative-line rotation preserves the standard Hermitian form as well as
+`signMatrix s`, so it belongs to `maxCompactU s`. -/
 lemma New.Exchange.lineRotation_mem {r : n → ℂ}
     (r_supp : ∀ k : n, s k ≠ -1 → r k = 0) (r_unit : r ⬝ᵥ star r = 1) {η : ℂ}
     (hη : η * conj η = 1) : lineRotation r_supp r_unit hη ∈ maxCompactU s :=
@@ -259,11 +269,13 @@ lemma New.Exchange.eval_eq_zero_of_rotation_fixed {τ : InfinitePlace E}
   -- At `z` the rotation by `conj η` brings in only nonnegative powers of `η`, and the vacuum a
   -- positive power. So `eval z P` is the value on the unit circle of a polynomial `g` with
   -- `g 0 = 0`, which is zero by the mean value property.
-  obtain ⟨M, hM⟩ : ∃ M : ℕ, μ τ + M.succ = negCount (-t) := hμ.dest
+  let N := ((negCount (-t) : ℤ) - μ τ).toNat
+  have hN : μ τ + N = negCount (-t) := by dsimp only [N]; omega
+  have hN_pos : 0 < N := by omega
   -- the substitution moves `z` to `z + (η - 1) • z'`
   let z' : InfinitePlace E × n × a → ℂ := fun (w, k, j) ↦
     if w ≠ τ ∨ t j = -1 then 0 else conj (r k) * ∑ i : n, r i * z (τ, i, j)
-  let g (η : ℂ) : ℂ := η ^ M.succ * eval (z + (η - 1) • z') P
+  let g (η : ℂ) : ℂ := η ^ N * eval (z + (η - 1) • z') P
   have h_circle (η : ℂ) (hη : η * conj η = 1) : g η = eval z P := by
     let c := lineRotation r_supp r_unit hη
     have c_mem : c ∈ maxCompactU s := lineRotation_mem r_supp r_unit hη
@@ -272,19 +284,18 @@ lemma New.Exchange.eval_eq_zero_of_rotation_fixed {τ : InfinitePlace E}
       fun (w, k, j) ↦ X (w, k, j) + if w ≠ τ then 0
         else if t j = -1 then ((conj η - 1) * r k) • ∑ i : n, conj (r i) • X (τ, i, j)
         else ((η - 1) * conj (r k)) • ∑ i : n, r i • X (τ, i, j)
-    have h_poly : η ^ M.succ • aeval σ P = P :=
+    have h_poly : η ^ N • aeval σ P = P :=
       polyVector_injective (ε := realSigns E (homSigns t s)) <| by
-        rw [map_smul, ← realPairWeil_rotation_polyVector hM r_supp r_unit hη c_mem hc,
+        rw [map_smul, ← realPairWeil_rotation_polyVector hN r_supp r_unit hη c_mem hc,
           h_fixed c c_mem _ hc]
     have h_point : (fun p ↦ aeval z (σ p)) = z + (η - 1) • z' := by
       funext ⟨w, k, j⟩
       by_cases hw : w = τ <;> by_cases hj : t j = -1 <;> simp [σ, z', hw, hj, hz j, mul_assoc]
-    calc g η = η ^ M.succ * aeval z (aeval σ P) := by rw [comp_aeval_apply, h_point, aeval_eq_eval]
+    calc g η = η ^ N * aeval z (aeval σ P) := by rw [comp_aeval_apply, h_point, aeval_eq_eval]
       _ = eval z P := by rw [aeval_eq_eval, ← smul_eval, h_poly]
   have g_diff : Differentiable ℂ g := by simpa only [g, eval_eq'] using by fun_prop
-  calc eval z P = ∫ θ : UnitAddCircle, g θ.toCircle := by
-        simp [h_circle, Circle.norm_coe, RCLike.mul_conj, Measure.real]
-    _ = 0 := by simp [integral_comp_toCircle_eq_apply_zero g_diff.differentiableOn, g]
+  refine eq_zero_of_constant_on_circle g_diff (by simp [g, zero_pow hN_pos.ne']) fun η ↦ ?_
+  exact h_circle η (by simp [Circle.norm_coe, RCLike.mul_conj])
 
 /-- Let a compact group act by bounded operators `ρ g` on a Banach space, and let `W` be a stable
 subspace of finite dimension in which only `0` is fixed. Then an invariant bounded functional `l`
@@ -351,26 +362,18 @@ lemma New.Exchange.realPairWeil_mulSingle_mem_map_homogeneousSubmodule (τ : Inf
   exact IsHomogeneous.sum _ _ 1 fun i _ ↦ IsHomogeneous.sum _ _ 1 fun j _ ↦
     (homogeneousSubmodule _ ℂ 1).smul_mem _ (isHomogeneous_X ℂ _)
 
-/-- Let the weight `μ τ` be less than the number `negCount (-t)` of positive signs of `t`. Let `s`
-have a positive sign, and `card b` more negative signs than `t`. Let the Gram matrix of the columns
-of `x` not be of the form `-cᴴ * c`. For some isometry `u` at the place `τ`, a functional on Fock
-space that is invariant under the compact stabiliser of `u * x`, acting by the real Weil
-representation of weight `μ` (`realPairWeil`), is zero. -/
-lemma New.Exchange.exists_isometry_fock_functional_eq_zero (τ : InfinitePlace E)
+omit [DecidableEq b] in
+/-- The fixed-functional argument applies to any column space containing a positive basis
+vector. -/
+private lemma fockFunctional_eq_zero_of_positive_basis_mem_range (τ : InfinitePlace E)
     (hμ : μ τ < negCount (-t)) {i : n} (hs_pos : s i = 1)
-    (h_negCount : Fintype.card b + negCount t = negCount s) {x : Matrix n b ℂ}
-    (hx : ¬∃ c : Matrix b b ℂ, cᴴ * signMatrix (-1 : b → ℤˣ) * c = xᴴ * signMatrix s * x) :
-    ∃ u : U (signMatrix s), ∀ l : PairFock E t s →L[ℂ] ℂ,
-      (∀ c ∈ maxCompactU s, c.val.val * (u.val.val * x) = u.val.val * x →
-        ∀ v : PairFock E t s, l (realPairWeil μ 0 (1, mulSingle τ c) v) = l v) → l = 0 := by
-  -- By Witt's theorem choose `u` with the positive basis vector `i` in the span of `u x`. The
-  -- compact stabiliser `C` of `u x` acts on the polynomial vectors of each degree, and these span
-  -- a dense subspace, so it suffices that `C` fixes no nonzero polynomial vector.
-  obtain ⟨u, v, hu⟩ := exists_unitary_mulVec_eq_single hs_pos hx
-  refine ⟨u, fun l l_inv ↦ ?_⟩
-  let C : Subgroup (maxCompactU s) := stabilizer (maxCompactU s) (u.val.val * x)
+    (h_negCount : Fintype.card b + negCount t = negCount s) {y : Matrix n b ℂ} {v : b → ℂ}
+    (hu : y *ᵥ v = Pi.single i 1) (l : PairFock E t s →L[ℂ] ℂ)
+    (l_inv : ∀ c ∈ maxCompactU s, c.val.val * y = y →
+      ∀ w : PairFock E t s, l (realPairWeil μ 0 (1, mulSingle τ c) w) = l w) : l = 0 := by
+  let C : Subgroup (maxCompactU s) := stabilizer (maxCompactU s) y
   have hC : IsClosed (C : Set (maxCompactU s)) := isClosed_singleton.preimage
-    (f := fun c : maxCompactU s ↦ c.val.val.val * (u.val.val * x)) (by fun_prop)
+    (f := fun c : maxCompactU s ↦ c.val.val.val * y) (by fun_prop)
   have : CompactSpace C := isCompact_iff_compactSpace.mp hC.isCompact
   let ρ : C →* PairFock E t s →L[ℂ] PairFock E t s := (realPairWeil μ 0).comp <|
     (MonoidHom.inr _ _).comp <| (MonoidHom.mulSingle _ τ).comp <|
@@ -397,6 +400,22 @@ lemma New.Exchange.exists_isometry_fock_functional_eq_zero (τ : InfinitePlace E
   refine ContinuousLinearMap.ext (isClosed_property denseRange_polyVector l.isClosed_ker fun P ↦ ?_)
   rw [← P.sum_homogeneousComponent, _root_.map_sum]
   exact l.ker.sum_mem fun d _ ↦ homogeneous_zero d _ (homogeneousComponent_isHomogeneous d P)
+
+/-- Let the weight `μ τ` be less than the number `negCount (-t)` of positive signs of `t`. Let `s`
+have a positive sign, and `card b` more negative signs than `t`. Let the Gram matrix of the columns
+of `x` not be of the form `-cᴴ * c`. For some isometry `u` at the place `τ`, a functional on Fock
+space that is invariant under the compact stabiliser of `u * x`, acting by the real Weil
+representation of weight `μ` (`realPairWeil`), is zero. -/
+lemma New.Exchange.exists_isometry_fock_functional_eq_zero (τ : InfinitePlace E)
+    (hμ : μ τ < negCount (-t)) {i : n} (hs_pos : s i = 1)
+    (h_negCount : Fintype.card b + negCount t = negCount s) {x : Matrix n b ℂ}
+    (hx : ¬∃ c : Matrix b b ℂ, cᴴ * signMatrix (-1 : b → ℤˣ) * c = xᴴ * signMatrix s * x) :
+    ∃ u : U (signMatrix s), ∀ l : PairFock E t s →L[ℂ] ℂ,
+      (∀ c ∈ maxCompactU s, c.val.val * (u.val.val * x) = u.val.val * x →
+        ∀ v : PairFock E t s, l (realPairWeil μ 0 (1, mulSingle τ c) v) = l v) → l = 0 := by
+  obtain ⟨u, v, hu⟩ := exists_unitary_mulVec_eq_single hs_pos hx
+  exact ⟨u, fun l l_inv ↦
+    fockFunctional_eq_zero_of_positive_basis_mem_range τ hμ hs_pos h_negCount hu l l_inv⟩
 
 end Rotation
 

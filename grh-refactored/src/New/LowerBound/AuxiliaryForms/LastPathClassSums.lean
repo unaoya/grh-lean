@@ -123,7 +123,6 @@ lemma IsPathDatum.sum_lastPathPairing_omega_invariant
   ring
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.sum Finset.prod Finset.univ in
 /-- Let `S` be a tuple of matrices on the edges, which gives the data of the lifts, and let
 `y false`, `y true` be forms at the outer ends of the last path. Lift both forms `m = D.m` times
 along the last path (`lastPathChain`), to `Y^m_m` and `Ỹ^m_m`. Consider the function that sends a
@@ -223,7 +222,6 @@ lemma IsPathDatum.sum_lastPathPairing_mul_level (hΨ : IsPathDatum N (TwoGridPat
     simp [a, ← hβ, ← hβ', chain_equivariant, hy _, lastPathBlockPoint, ← map_mul]
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.univ in
 /-- The tuple count `L = N * (tuplesOn ϑ (TwoGridPath.last D.m).edges).card` includes the
 allowance of `N` roots of unity for each edge tuple. The class counts enter separately in
 `lastPathPeriodTermCount_spec`. -/

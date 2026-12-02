@@ -60,12 +60,12 @@
 | `scaledPoincare` | BesselPoincare.AmplitudeBlocks:59 | The Poincaré map times `D.poincareScale`, in the coordinates `D.sourceFormCoords` of the source forms, whose standard inner product serves as the inner product of the source. |
 | `sourceFormCoords` | BesselPoincare.LevelAndVolume:132 | The isomorphism that applies the central translation by `D.latticeScale 0` to a source form on X₀ and takes its values at the class representatives, in the coordinates of the Bessel systems. |
 | `besselAveragePoint` | BesselPoincare.LocalBesselSystems:276 | The real point at which the normalized Bessel average is formed. |
-| `besselSystem` | BesselPoincare.LocalBesselSystems:320 | The Bessel system at the real place `v`, formed from the normalized average at the stationary point and its cut. |
+| `besselSystem` | BesselPoincare.LocalBesselSystems:318 | The Bessel system at the real place `v`, formed from the normalized average at the stationary point and its cut. |
 | `besselValueParameter` | BesselPoincare.LocalBesselSystems:253 | The lowest K-type parameter on the target of the Bessel representation at `v`. |
-| `besselForm` | BesselPoincare.Map:54 | The functional of the normalized Bessel period. |
-| `besselPeriodVector` | BesselPoincare.Map:26 | The vector of the local average forming the Bessel function at `v`. |
-| `besselPoint` | BesselPoincare.Map:51 | The tuple of local Bessel points expressed in the real coordinates of the graded space. |
-| `poincare` | BesselPoincare.Map:98 | The Poincaré map at the chosen point `besselPoint` and linear form `besselForm`: it sends a source form to the form on `Y₀` that represents its Bessel period, which for this choice is the Poincaré series of the Bessel function. |
+| `besselForm` | BesselPoincare.Map:51 | The functional of the normalized Bessel period. |
+| `besselPeriodVector` | BesselPoincare.Map:25 | The vector of the local average forming the Bessel function at `v`. |
+| `besselPoint` | BesselPoincare.Map:48 | The tuple of local Bessel points expressed in the real coordinates of the graded space. |
+| `poincare` | BesselPoincare.Map:95 | The Poincaré map at the chosen point `besselPoint` and linear form `besselForm`: it sends a source form to the form on `Y₀` that represents its Bessel period, which for this choice is the Poincaré series of the Bessel function. |
 | `ChainTensor.IsInvariant` | ThetaLift.UpperRow.ColumnLiftData:295 | A tensor is jointly invariant if the levels of `X_0, …, X_{m-1}` fix it under the Weil actions for `ϑ`, with the identity on `X_m`. |
 | `branching` | ThetaLift.UpperRow.ColumnLiftData:111 | The integral branching map from the Weyl module of `μ(X_m)` to that of `μ(Y_m)`. |
 | `chainCombination` | ThetaLift.UpperRow.ColumnLiftData:231 | The linear map ∑_x Ψ(x)·C_x from algebraic forms of stage 0 to stage j, where C_x is the chain (`New.chain`) of j theta lifts with data Φ x. |
@@ -98,7 +98,7 @@
 | `rowSizeSum` | YoungDiagram.Sizes.RowSize:91 | The sum of `s_∞ = D.jetSize` over the lengths of the first `n_j = D.n j` rows, at all infinite places `τ`, of the Young diagrams of the weight of the lift from `X_j` to `X_{j+1}`. |
 | `columnsY` | YoungDiagram.Weights.WeightColumns:51 | The number of columns of height `h` at `τ` of the weight on `Y_m`, for `h < n_m - 1` (see `weightY_eq`): the kept columns of height `h`, and the columns of height `h + 1` of the weight on `X_m` that are not kept. |
 
-### 2. 図形に依存する宣言（推移的）：399（New 399、New 全体 12040 の 3%）
+### 2. 図形に依存する宣言（推移的）：399（New 399、New 全体 12066 の 3%）
 
 | フォルダ（New） | 図形に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
@@ -106,12 +106,12 @@
 | `AutomorphicForm.SourceForms` | 52 | 91 | 57% |
 | `UpperBound.Divisibility` | 44 | 90 | 49% |
 | `UpperBound.Seesaw` | 25 | 105 | 24% |
-| `BesselPoincare.LevelAndVolume` | 22 | 26 | 85% |
+| `BesselPoincare.LevelAndVolume` | 22 | 28 | 79% |
 | `YoungDiagram.Sizes` | 20 | 26 | 77% |
 | `YoungDiagram.Weights` | 19 | 56 | 34% |
 | `ThetaLift.LowerRow` | 18 | 72 | 25% |
 | `UpperBound.Size` | 14 | 21 | 67% |
-| `BesselPoincare.LocalBesselSystems` | 13 | 26 | 50% |
+| `BesselPoincare.LocalBesselSystems` | 13 | 28 | 46% |
 | `LowerBound.ChainDeterminants` | 13 | 145 | 9% |
 | `BesselPoincare.FrameMass` | 10 | 21 | 48% |
 | `BesselPoincare.AmplitudeBlocks` | 9 | 9 | 100% |

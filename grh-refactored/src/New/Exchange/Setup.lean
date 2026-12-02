@@ -41,9 +41,9 @@ namespace New.Exchange
 
 open Fintype
 
-/-- The signed index of the exchange. At the bottom of the tower it is half the rank difference
-between the two spaces being integrated over. The former name `exchangeIndex` refers to its
-role as the index of the L-value product. -/
+/-- The target rank minus the floor of half the common rank. At the bottom of an even-rank
+exchange, the common rank is the sum of the two complementary ranks, so this is half their signed
+difference. The former name `exchangeIndex` refers to its role as the index of the L-value product. -/
 abbrev targetRankSubHalfCommonRank (commonRank targetRank : ℕ) : ℤ :=
   (targetRank : ℤ) - (commonRank : ℤ) / 2
 
@@ -67,6 +67,10 @@ lemma exchangeLValueProd_nat {E : Type} [Field E] [CMType E] [WeilData E]
     {S : Set (FinPlace E)} (hS : (𝔠.ramifiedPlaces : Set (FinPlace E)) = S) (e : ℕ) :
     lValueProdInt 𝔠 e = lValueProd S 𝔠.character e := by
   rw [lValueProdInt_natCast, hS]
+
+/-- The order of the basis of `n ⊕ a ⊕ b` that puts the block `a` first. -/
+def swapFirstTwo {a n b : Type*} : a ⊕ n ⊕ b ≃ n ⊕ a ⊕ b :=
+  (Equiv.sumAssoc a n b).symm.trans (((Equiv.sumComm a n).sumCongr (Equiv.refl b)).trans (Equiv.sumAssoc n a b))
 
 /-- The idelic modulus to the half-power of a rank, written without real-exponent division. -/
 noncomputable abbrev ideleAbsHalfPow {E : Type*} [Field E] [NumberField E]

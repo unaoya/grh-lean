@@ -4,27 +4,27 @@
 
 ## 1. 宣言の依存は、import の推移閉包に入っているか
 
-- 宣言の辺から作ったモジュールの組：24806。import の推移閉包の組：242927（宣言で実際に使われる組の割合 10.2%）
+- 宣言の辺から作ったモジュールの組：25080。import の推移閉包の組：246524（宣言で実際に使われる組の割合 10.2%）
 - 閉包の外の組：1（0 でなければ材料の誤り）
 
 ## 2. 直接の import の分類（ファイルの水準）
 
-直接の import（本体どうし）：4931
+直接の import（本体どうし）：4961
 
 | 分類 | 本数 | 割合 |
 |---|---:|---:|
-| 直接使う | 3193 | 64.8% |
-| 経由で要る | 192 | 3.9% |
-| 要らない候補 | 1546 | 31.4% |
+| 直接使う | 3193 | 64.4% |
+| 経由で要る | 217 | 4.4% |
+| 要らない候補 | 1551 | 31.3% |
 
 「要らない候補」は、宣言の依存からは要らないが、記法・属性・`simp` の集合・インスタンスのためかもしれない。`lake shake` で確かめる前の候補。
 
-要らない候補の多いフォルダ（import する側）：`New.ThetaLift` 468、`New.LowerBound` 374、`New.AutomorphicForm` 249、`New.PoincareMap` 101、`Lib.General` 43、`New.GoodTwists` 42、`New.NumberTheory` 33、`New.UpperBound` 31、`Lib.Adelic` 24、`Lib.Weil` 21
+要らない候補の多いフォルダ（import する側）：`New.ThetaLift` 468、`New.LowerBound` 374、`New.AutomorphicForm` 249、`New.PoincareMap` 103、`New.GoodTwists` 44、`Lib.General` 43、`New.NumberTheory` 33、`New.UpperBound` 31、`Lib.Adelic` 24、`Lib.Weil` 21
 
 ## 3. ディレクトリの水準
 
-- フォルダ（2 段目）：41。import から作ったフォルダの辺：267。宣言から作った辺：296
-- import にだけある辺（その import を通って宣言を直接は使わない）：31。宣言にだけある辺（直接の import は無く、推移的に届いて使う）：60
+- フォルダ（2 段目）：41。import から作ったフォルダの辺：268。宣言から作った辺：296
+- import にだけある辺（その import を通って宣言を直接は使わない）：32。宣言にだけある辺（直接の import は無く、推移的に届いて使う）：60
 - 輪（2 つ以上のフォルダの強連結成分）：import の水準 4、宣言の水準 4
     - import：12 フォルダ：`Lib.Adelic`、`Lib.ClassField`、`Lib.Cohomology`、`Lib.DiscreteSeries`、`Lib.GLn`、`Lib.GaloisRep`、`Lib.LocalGL`、`Lib.PadicComparison`、`Lib.PadicHodge`、`Lib.Shimura`、`Lib.SiegelWeil`、`Lib.Weil`
     - import：3 フォルダ：`New.NumberTheory`、`New.Setting`、`New.ThetaFunction`

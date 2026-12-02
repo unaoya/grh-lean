@@ -91,7 +91,7 @@ followed by the transposed lift to `U₂`, and `Θ' i y` the transposed lift to 
 lift to `U₂`, the data modulo `𝔪 i` being the indicator functions of the blocks of `x`, `y`.
 
 The normalization multiplier is positive. The comparison `κ` from
-`exists_integral_upIntegrand_eq_mul_integral_lift` scales the pairing for the polynomial lift
+`exists_integral_sourceSumThetaIntegrand_eq_mul_integral_lift` scales the pairing for the polynomial lift
 through `V` to the integral for the real exchange datum. It may be zero. For each `i` there is `c` with
 `c ≠ 0` and squared norm equal to the normalization multiplier times the L-value product, such that
 `κ • (∑ Ψ x • Θ i x) = c • (∑ Ψ' y • Θ' i y)` for all matched functions `Ψ`, `Ψ'` of matrices modulo
@@ -122,7 +122,7 @@ theorem exists_sum_pairLift_comp_pairTransposedLift_eq_smul
       (∀ (i : I) (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing), HasLeftInv xᵀ →
         ∀ (f₁ : U₁.Form e₁) (f₂ : U₂.Form (star e₂)),
         ∫ q : (G E s₁ × G E s₂) × G E s',
-          upIntegrand V U₁ U₂ (b₁ i / b₂ i) (a₁ i * a₂ i) (b₁ i) f₁ f₂ x w q
+          sourceSumThetaIntegrand V U₁ U₂ (b₁ i / b₂ i) (a₁ i * a₂ i) (b₁ i) f₁ f₂ x w q
             ∂(U₁.quotMeasure.prod U₂.quotMeasure).prod V.quotMeasure =
           κ * ∫ g : G E s₂, f₂ g * Θ i x f₁ g ∂U₂.quotMeasure) ∧
       ∀ i : I, ∃ c : ℂ,
@@ -158,7 +158,7 @@ theorem exists_sum_pairLift_comp_pairTransposedLift_eq_smul
   have hv : IsSchwartzVector v := fun N ↦ fockMoment_polyVector_ne_top N _
   obtain ⟨K, hK, w, hw, h_exch⟩ :=
     exchange_identity (U₁.sum U₂) V V' σ h_signs h_rank h_range hv
-  obtain ⟨κ, hκ⟩ := exists_integral_upIntegrand_eq_mul_integral_lift V U₁ U₂ h₁ h₂ hν₀ h𝔪 hw
+  obtain ⟨κ, hκ⟩ := exists_integral_sourceSumThetaIntegrand_eq_mul_integral_lift V U₁ U₂ h₁ h₂ hν₀ h𝔪 hw
   refine ⟨K, hK, w, κ, hw, hκ, fun i ↦ ?_⟩
   obtain ⟨c, hc, h_size, h_exch_i⟩ := h_exch (𝔪 i) (ν i) (χ i) (h_tame i)
   refine ⟨c, hc, h_size, fun Ψ Ψ' h_matched ↦ ?_⟩
@@ -170,9 +170,9 @@ theorem exists_sum_pairLift_comp_pairTransposedLift_eq_smul
   have h_inner (L : U₂.Form e₂) : inner ℂ z L = ∫ g, f₂ g * L g ∂U₂.quotMeasure := rfl
   let μU : Measure (G E s₁ × G E s₂) := U₁.quotMeasure.prod U₂.quotMeasure
   let F (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing) : (G E s₁ × G E s₂) × G E s' → ℂ :=
-    upIntegrand V U₁ U₂ (ν₀ i) (a₁ i * a₂ i) (b₁ i) f₁ f₂ x w
+    sourceSumThetaIntegrand V U₁ U₂ (ν₀ i) (a₁ i * a₂ i) (b₁ i) f₁ f₂ x w
   let F' (y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing) : (G E s₁ × G E s₂) × G E s → ℂ :=
-    downIntegrand V' U₁ U₂ (ν₀ i) (a₁' i * a₂' i) (b₁' i) f₁ f₂ y v
+    targetSumThetaIntegrand V' U₁ U₂ (ν₀ i) (a₁' i * a₂' i) (b₁' i) f₁ f₂ y v
   -- The exchange identity at `g₁ ⊕ g₂`, expanded in point data and multiplied by
   -- `f₁ g₁ * f₂ g₂ * ν₀ (det g₂)`.
   have h_exch_at (g : G E s₁ × G E s₂) : ∫ h, ∑ x, Ψ x • F x (g, h) ∂V.quotMeasure =
@@ -183,12 +183,12 @@ theorem exists_sum_pairLift_comp_pairTransposedLift_eq_smul
           (modDatum V' (U₁.sum U₂) (𝔪 i) Ψ' v) (h, G.sum g) ∂V'.quotMeasure :=
       h_exch_i (b₁ i) (b₁' i) (hb₁ i) Ψ Ψ' h_matched (G.sum g)
     simp only [F, F', ha, ha']
-    exact integral_sum_upIntegrand_eq_mul V' V U₁ U₂ (ν₀ i) h_theta
+    exact integral_sum_sourceSumThetaIntegrand_eq_mul V' V U₁ U₂ (ν₀ i) h_theta
   -- The side of `V`: `Ψ` lives on onto matrices.
   have h_up : ∫ g, ∫ h, ∑ x, Ψ x • F x (g, h) ∂V.quotMeasure ∂μU =
       ∑ x, Ψ x • (κ * inner ℂ z (Θ i x f₁)) := by
     refine integral_integral_sum_eq (fun x hx ↦ ?_) fun x hx ↦ ?_
-    · exact integrable_upIntegrand V U₁ U₂ (ν₀ i) (a₁ i * a₂ i) (b₁ i) (h𝔪 i) hf₁ hf₂
+    · exact integrable_sourceSumThetaIntegrand V U₁ U₂ (ν₀ i) (a₁ i * a₂ i) (b₁ i) (h𝔪 i) hf₁ hf₂
         (hasLeftInv_transpose_of_areMatched h_matched hx) hw
     · rw [h_inner]
       exact hκ i x (hasLeftInv_transpose_of_areMatched h_matched hx) f₁ f₂
@@ -196,7 +196,7 @@ theorem exists_sum_pairLift_comp_pairTransposedLift_eq_smul
   have h_down : ∫ g, ∫ h, ∑ y, Ψ' y • F' y (g, h) ∂V'.quotMeasure ∂μU =
       ∑ y, Ψ' y • inner ℂ z (Θ' i y f₁) := by
     simp only [h_inner]
-    exact integral_integral_sum_downIntegrand V' U₁ U₂ h₁' h₂' i (hν₀' i) (h𝔪 i)
+    exact integral_integral_sum_targetSumThetaIntegrand V' U₁ U₂ h₁' h₂' i (hν₀' i) (h𝔪 i)
       (fun y hy ↦ hasLeftInv_of_areMatched h_matched hy) hf₁ hf₂
   have h_scalar : κ * ∑ x, Ψ x * inner ℂ z (Θ i x f₁) =
       c * ∑ y, Ψ' y * inner ℂ z (Θ' i y f₁) := by
@@ -286,7 +286,7 @@ theorem equivariant_and_exists_sum_eq_of_areMatched {E n n' n₁ n₂ : Type} [F
       (∀ (i : I) (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing), HasLeftInv xᵀ →
         ∀ (f₁ : U₁.Form e₁) (f₂ : U₂.Form (star e₂)),
         ∫ q : (G E s₁ × G E s₂) × G E s',
-          upIntegrand V U₁ U₂ (b₁ i / b₂ i) (a₁ i * a₂ i) (b₁ i) f₁ f₂ x w q
+          sourceSumThetaIntegrand V U₁ U₂ (b₁ i / b₂ i) (a₁ i * a₂ i) (b₁ i) f₁ f₂ x w q
             ∂(U₁.quotMeasure.prod U₂.quotMeasure).prod V.quotMeasure =
           κ * ∫ g : G E s₂, f₂ g * Θ i x f₁ g ∂U₂.quotMeasure) ∧
       ∀ i : I, ∃ c : ℂ,

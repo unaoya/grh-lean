@@ -1,6 +1,7 @@
 module
 
 public import New.GoodTwists.LocalLoss.CrystallineCocycles
+public import New.GoodTwists.LocalLoss.DividedCoboundary
 
 /-!
 # A bound for non-crystalline cocycles modulo `p ^ m` by the Tate dual lattice
@@ -42,6 +43,13 @@ Notions from other files:
 The estimate bounds the non-crystalline defect above `p` of the cocycles used in
 `New.GoodTwists.Denominators.RibetElement`.
 
+## Proof structure
+
+Local Tate duality gives a divisibility of relative indices, which becomes the length
+inequality. The reduction of an equivariant map uses the divided coboundary in
+`DividedCoboundary` to check orthogonality. The Artin–Rees graph supplies the
+crystalline cocycle for the application to matrix relations.
+
 ## Relation to the literature
 
 See `New.GoodTwists.Denominators.RibetElement` for related work.
@@ -69,61 +77,13 @@ def New.Selmer.ComesFromClass {p : ℕ} [ThePrime p] {R Γ d : Type} [CommRing R
 lemma New.Selmer.ker_compLeft_mkQ_eq_pPowMultiples {p : ℕ} [ThePrime p] {R d : Type} [CommRing R]
     [Algebra ℤ_[p] R] (m : ℕ) :
     ((mkQ (R ∙ (p : R) ^ m)).compLeft d).toAddMonoidHom.ker = Period.pPowMultiples (d → R) m := by
-  ext x
-  -- Both sides say that every coordinate of `x` is divisible by `p ^ m`.
-  change (mkQ (R ∙ (p : R) ^ m)).compLeft d x = 0 ↔ ∃ y : d → R, (p : ℤ_[p]) ^ m • y = x
-  simp [Algebra.smul_def, funext_iff, eq_zero_iff_mem, mem_span_singleton, Classical.skolem,
-    mul_comm]
-
-/-- Equivariance modulo `p ^ m` puts the coboundary in the image of multiplication by `p ^ m`. -/
-lemma New.Selmer.latticeCoboundary_mem_powRange {p : ℕ} [ThePrime p] {R Γ : Type}
-    [CommRing R] [PadicIntegerRing R p] [Group Γ] {Y L : GalLattice R Γ} {m : ℕ}
-    {q : Y →ₗ[R] L}
-    (hq : ∀ (g : Γ) (y : Y), L.ρ g (q y) - q (Y.ρ g y) ∈ Period.pPowMultiples L m)
-    (g : Γ) (y : Y) :
-    (Y.ρ.linHom L.ρ g q - q) y ∈ LinearMap.range (toLinearMap R L ((p : ℤ_[p]) ^ m)) := by
-  simpa using hq g (Y.ρ g⁻¹ y)
-
-/-- Divide the linear-map coboundary by multiplication by `p ^ m` on its image. -/
-noncomputable def New.Selmer.dividedLatticeCoboundary {p : ℕ} [ThePrime p] {R Γ : Type}
-    [CommRing R] [PadicIntegerRing R p] [Group Γ] {Y L : GalLattice R Γ} {m : ℕ}
-    {q : Y →ₗ[R] L}
-    (hq : ∀ (g : Γ) (y : Y), L.ρ g (q y) - q (Y.ρ g y) ∈ Period.pPowMultiples L m)
-    (g : Γ) : Y →ₗ[R] L :=
-  (Y.ρ.linHom L.ρ g q - q).codRestrictOfInjective (toLinearMap R L ((p : ℤ_[p]) ^ m))
-    (smul_right_injective L NeZero.out) (latticeCoboundary_mem_powRange hq g)
-
-/-- Evaluate the divided map against the second factor of `Y ⊗ L^∨(1)`. -/
-noncomputable def New.Selmer.crystallineCoboundaryQuotient {p : ℕ} [ThePrime p] {R Γ : Type}
-    [CommRing R] [PadicIntegerRing R p] [Group Γ] [OverGp Γ p] {Y L : GalLattice R Γ} {m : ℕ}
-    {q : Y →ₗ[R] L}
-    (hq : ∀ (g : Γ) (y : Y), L.ρ g (q y) - q (Y.ρ g y) ∈ Period.pPowMultiples L m)
-    (g : Γ) : (Y.tensor L.tateDual).tateDual :=
-  TensorProduct.lift (Dual.eval R L ∘ₗ dividedLatticeCoboundary hq g)
-
-/-- Let `Y` and `L` be `R`-lattices with an action of `Γ`, and let the `R`-linear map `q : Y → L` be
-equivariant modulo `p ^ m L` (`pPowMultiples L m`). Let `ψ` be the form `y ⊗ φ ↦ φ (q y)` on
-`Y ⊗ L^∨(1)`. Then the coboundary `g ↦ g ψ - ψ` is `p ^ m` times a crystalline cocycle of the Tate
-dual of `Y ⊗ L^∨(1)`. -/
-lemma New.Selmer.crystallineCoboundaryQuotient_spec {p : ℕ} [ThePrime p] {R Γ : Type}
-    [CommRing R] [PadicIntegerRing R p] [Group Γ] [OverGp Γ p] {Y L : GalLattice R Γ} {m : ℕ}
-    {q : Y →ₗ[R] L} (hq : ∀ (g : Γ) (y : Y), L.ρ g (q y) - q (Y.ρ g y) ∈ Period.pPowMultiples L m) :
-    let ψ : (Y.tensor L.tateDual).tateDual := TensorProduct.lift (Dual.eval R L ∘ₗ q)
-    let c := crystallineCoboundaryQuotient hq
-    c ∈ crysCocycles (Y.tensor L.tateDual).tateDual.ρ ∧
-      ∀ g : Γ, p ^ m • c g = (Y.tensor L.tateDual).tateDual.ρ g ψ - ψ := by
-  intro ψ c
-  have hδ (g : Γ) (y : Y) :
-      toLinearMap R L ((p : ℤ_[p]) ^ m) (dividedLatticeCoboundary hq g y) =
-        (Y.ρ.linHom L.ρ g q - q) y :=
-    codRestrictOfInjective_comp_apply _ _ (smul_right_injective L NeZero.out)
-      (latticeCoboundary_mem_powRange hq g) y
-  have c_cob (g : Γ) : (p : ℤ_[p]) ^ m • c g = (Y.tensor L.tateDual).tateDual.ρ g ψ - ψ := by
-    ext y φ
-    simpa [c, ψ, crystallineCoboundaryQuotient] using congrArg φ (hδ g y)
-  refine ⟨crysCocycles.mem_of_smul_mem (a := (p : ℤ_[p]) ^ m) NeZero.out ?_, mod_cast c_cob⟩
-  rw [show (p : ℤ_[p]) ^ m • c = _ from funext c_cob]
-  exact coboundary_mem ψ
+  let mul : R →ₗ[R] R := toLinearMap R R ((p : ℤ_[p]) ^ m)
+  have hmul : LinearMap.range mul = R ∙ (p : R) ^ m := by
+    ext x
+    simp [mul, Algebra.smul_def, mem_span_singleton, mul_comm]
+  change (LinearMap.ker ((mkQ (R ∙ (p : R) ^ m)).compLeft d)).toAddSubgroup =
+    (LinearMap.range (mul.compLeft d)).toAddSubgroup
+  rw [LinearMap.ker_compLeft, ker_mkQ, LinearMap.range_compLeft, hmul]
 
 /-- Let the map `𝒥.toGp` from `Γ` to the absolute Galois group of `ℚ_p` be an open embedding, and
 let `R` be the integer ring of a finite extension of `ℚ_p`. Let `InClass F K U` be the class of

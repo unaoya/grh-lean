@@ -22,7 +22,7 @@ jet の評価の頂点：⓪ `hasNormalForm_atRoot`（準備：正規形（フ�
 | 宣言 | 場所 | 種類 | 行数 | 届く評価 | ほかの材料（New の定理、直接） | 使う根 |
 |---|---:|---:|---:|---:|---:|---:|
 | `norm_schurJet_jetSeries_le_of_charges_factorialLoss` | New.JetEstimates.Divisibility.VacuumJetBounds:140 | thm | 44 | ⓪ | 5 | targetIndexNorm_projectedPoincare_le |
-| `hasNormalForm_jetSeries_atRoot` | New.ThetaFunction.JetNormalForm:116 | thm | 40 | ⓪ | 9 | targetIndexNorm_projectedPoincare_le |
+| `hasNormalForm_jetSeries_atRoot` | New.ThetaFunction.JetNormalForm:129 | thm | 40 | ⓪ | 9 | targetIndexNorm_projectedPoincare_le |
 | `mem_raises_predictedDivisibility_factorialLoss` | New.ThetaLift.Kernels.SchurJetGauge:168 | thm | 21 | ⓪ | 6 | targetIndexNorm_projectedPoincare_le |
 | `IsChainDatum.gaugeLe_compositeLift_of_isFullMark` | New.UpperBound.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation:95 | thm | 25 | ⓪ | 8 | targetIndexNorm_projectedPoincare_le |
 | `IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark` | New.UpperBound.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation:26 | thm | 35 | ⓪ | 14 | targetIndexNorm_projectedPoincare_le |
@@ -122,14 +122,14 @@ flowchart TD
 | 宣言 | 場所 | 種類 | 行数 | 届く評価 | ほかの材料（New の定理、直接） |
 |---|---:|---:|---:|---:|---:|
 | `span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer` | New.LowerBound.AuxiliaryFormSpanning:43 | thm | 45 | ① | 8 |
-| `norm_lastPathPeriod_le` | New.LowerBound.AuxiliaryForms.LastPathBounds:311 | thm | 71 | ① | 32 |
-| `sqrt_weylNormSq_lastPathKernel_le` | New.LowerBound.AuxiliaryForms.LastPathBounds:276 | thm | 34 | ① | 36 |
+| `norm_lastPathPeriod_le` | New.LowerBound.AuxiliaryForms.LastPathBounds:310 | thm | 71 | ① | 32 |
+| `sqrt_weylNormSq_lastPathKernel_le` | New.LowerBound.AuxiliaryForms.LastPathBounds:275 | thm | 34 | ① | 36 |
 | `lowerChain_integral_and_weylNormSq_le` | New.LowerBound.AuxiliaryForms.SpanningForms:59 | thm | 79 | ① | 14 |
 | `span_short_lifts_eq_top` | New.LowerBound.AuxiliaryForms.SpanningForms:166 | thm | 21 | ① | 12 |
 | `norm_map_normalizedMainPairReciprocal_one_le` | New.LowerBound.HeckeValues.MainPairReciprocal:105 | thm | 14 | ② | 2 |
 | `norm_padic_normalizedMainPairReciprocal_le` | New.LowerBound.HeckeValues.MainPairReciprocal:120 | thm | 76 | ⓪①④ | 8 |
-| `algebraicPartMean_spec` | New.LowerBound.HeckeValues.TestFormPairings:672 | thm | 32 | ① | 4 |
-| `mainPairTestCoefficient_spec` | New.LowerBound.HeckeValues.TestFormPairings:755 | thm | 148 | ⓪①④ | 29 |
+| `integralAlgebraicPartGeometricMean_spec` | New.LowerBound.HeckeValues.TestFormPairings:678 | thm | 33 | ① | 4 |
+| `mainPairTestCoefficient_spec` | New.LowerBound.HeckeValues.TestFormPairings:762 | thm | 152 | ⓪①④ | 29 |
 | `norm_map_untwistedNormMultiplier_le` | New.LowerBound.HeckeValues.UntwistedPairNorm:119 | thm | 55 | ② | 30 |
 | `integral_forms_long_of_targetIndexNorm_le` | New.LowerBound.TheoremC:104 | thm | 159 | ⓪①②④ | 53 |
 | `CriticalPair.norm_map_integralAlgebraicPart_le` | New.ThetaLift.PairLifts.AlgebraicPartJetBounds:215 | thm | 23 | ① | 21 |
@@ -149,7 +149,7 @@ flowchart TD
     n14["sqrt_weylNormSq_lastPathKernel_le"]
   end
   subgraph g2["LowerBound.HeckeValues"]
-    n3["algebraicPartMean_spec"]
+    n3["integralAlgebraicPartGeometricMean_spec"]
     n6["mainPairTestCoefficient_spec"]
     n8["norm_map_normalizedMainPairReciprocal_one_le"]
     n9["norm_map_untwistedNormMultiplier_le"]

@@ -1,73 +1,73 @@
 ## grh-snapshot：① の証明（New の部分）
 
-根 `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.JetEstimates.Size.GaloisJetBounds:332）。閉包：New の宣言 258（定理 187、行数の合計 2900）、Lib の宣言 3219、New のモジュール：`JetEstimates.Size.GaloisJetBounds`、`NumberTheory.Field.CyclotomicDifferent`、`NumberTheory.Field.CyclotomicFrames`、`NumberTheory.Field.FiniteImageTrace`、`NumberTheory.Field.InfinitePlacePermutation`、`NumberTheory.Field.WeilData`、`NumberTheory.General.AdelicRepresentatives`、`Setting.Data`、`Setting.Parameters.FieldTower`、`Setting.Parameters.FieldsAndPlaces`、`ThetaFunction.CMConstants.CMCurve`、`ThetaFunction.CMConstants.VacuumCMConstants`、`ThetaFunction.Galois.ConjugateTranslates`、`ThetaFunction.Galois.JetConjugationData`、`ThetaFunction.GaloisConjugation`、`ThetaFunction.General.LineRestriction`、`ThetaFunction.JetScale.Periods`、`ThetaFunction.JetScale.VacuumRoot`、`ThetaFunction.SpaceTheta.JetLines`、`ThetaFunction.SpaceTheta.ResolutionProducts`、`ThetaFunction.SpaceTheta.VacuumCombinations`、`ThetaFunction.SpaceTheta.VacuumData`。
+根 `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（New.JetEstimates.Size.GaloisJetBounds:332）。閉包：New の宣言 259（定理 188、行数の合計 2919）、Lib の宣言 3219、New のモジュール：`JetEstimates.Size.GaloisJetBounds`、`NumberTheory.Field.CyclotomicDifferent`、`NumberTheory.Field.CyclotomicFrames`、`NumberTheory.Field.FiniteImageTrace`、`NumberTheory.Field.InfinitePlacePermutation`、`NumberTheory.Field.WeilData`、`NumberTheory.General.AdelicRepresentatives`、`Setting.Data`、`Setting.Parameters.FieldTower`、`Setting.Parameters.FieldsAndPlaces`、`ThetaFunction.CMConstants.CMCurve`、`ThetaFunction.CMConstants.VacuumCMConstants`、`ThetaFunction.Galois.ConjugateTranslates`、`ThetaFunction.Galois.JetConjugationData`、`ThetaFunction.GaloisConjugation`、`ThetaFunction.General.LineRestriction`、`ThetaFunction.JetScale.Periods`、`ThetaFunction.JetScale.VacuumRoot`、`ThetaFunction.SpaceTheta.JetLines`、`ThetaFunction.SpaceTheta.ResolutionProducts`、`ThetaFunction.SpaceTheta.VacuumCombinations`、`ThetaFunction.SpaceTheta.VacuumData`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
 ```mermaid
 flowchart TD
   subgraph s0["GaloisJetBounds：準備"]
-    d19["hasConjugateGrowth_schurCoeffPoly"]
+    d18["hasConjugateGrowth_schurCoeffPoly"]
     d25["map_jet_eq_integral"]
-    d31["norm_jet_le_of_isVacuumCombination"]
-    d32["norm_jet_translate_le"]
-    d40[["sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"]]
-    d61["sqrt_prod_pow_le_exp"]
+    d30["norm_jet_le_of_isVacuumCombination"]
+    d31["norm_jet_translate_le"]
+    d39[["sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"]]
+    d60["sqrt_prod_pow_le_exp"]
   end
   subgraph s1["CyclotomicDifferent：The different of E and an imaginary generator"]
     d11["differentIdeal_eq_span_and_adjoin_eq_top"]
     d24["map_differentIdeal_adjoin_eq_span"]
-    d39["span_derivative_cyclotomic_dvd_differentIdeal"]
-    d50["zetaFactorPhase_spec"]
+    d38["span_derivative_cyclotomic_dvd_differentIdeal"]
+    d49["zetaFactorPhase_spec"]
   end
   subgraph s2["CyclotomicFrames：準備"]
     d23["isTightFrame_pow"]
-    d51["QuadField.rationalPart_spec"]
-    d60["realIntegerCoord_spec"]
+    d50["QuadField.rationalPart_spec"]
+    d59["realIntegerCoord_spec"]
   end
   subgraph s3["FiniteImageTrace：準備"]
-    d22["isIntegral_relativeTrace"]
-    d41["sum_mul_conj_mem_quadInt"]
+    d21["isIntegral_relativeTrace"]
+    d40["sum_mul_conj_mem_quadInt"]
   end
   subgraph s4["WeilData：The idele α and the Weil data of E"]
-    d34["norm_zeta_sub_one_eq_one"]
-    d43["v_alpha_mul_star_mul_relDifferentGen"]
-    d44["v_neg_inv_sqrtNegDInE_mul_alpha_mul_star"]
-    d46["valuation_map_relDifferentGen"]
-    d48["zetaCorrectionUnit_spec"]
+    d33["norm_zeta_sub_one_eq_one"]
+    d42["v_alpha_mul_star_mul_relDifferentGen"]
+    d43["v_neg_inv_sqrtNegDInE_mul_alpha_mul_star"]
+    d45["valuation_map_relDifferentGen"]
+    d47["zetaCorrectionUnit_spec"]
   end
   subgraph s5["WeilData：The idele norm and the additive character"]
-    d20["ideleAbs_alpha_eq_prod"]
+    d19["ideleAbs_alpha_eq_prod"]
   end
   subgraph s6["AdelicRepresentatives：準備"]
-    d57["finAdeleRepresentativeModulo_spec"]
-    d58["finAdeleVectorRepresentativeModulo_mem"]
+    d56["finAdeleRepresentativeModulo_spec"]
+    d57["finAdeleVectorRepresentativeModulo_mem"]
   end
   subgraph s7["FieldTower：準備"]
     d10["chiK_eq_one_of_dvd"]
     d12["dvd_d_add_one_div_four_of_dvd_q₁"]
-    d21["irreducible_cyclotomic"]
+    d20["irreducible_cyclotomic"]
   end
   subgraph s8["FieldsAndPlaces：Roots of unity of E and norms to K"]
-    d49["zetaExponent_spec"]
+    d48["zetaExponent_spec"]
   end
   subgraph s9["ConjugateTranslates：準備"]
     d6["IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq"]
     d7["IsThetaProduct.isJetConjugate_translates_of_taylorVia"]
     d13["exists_isJetConjugate_translates"]
-    d16["exists_rational_translate_eq_and_rel"]
-    d18["finitePart_le_span_translates"]
+    d15["exists_rational_translate_eq_and_rel"]
+    d17["finitePart_le_span_translates"]
     d26["map_zetaLinearSeries"]
-    d30["norm_gal_vacuumRoot_div_period_mul_areaScale_sq"]
+    d29["norm_gal_vacuumRoot_div_period_mul_areaScale_sq"]
   end
   subgraph s10["JetConjugationData：準備"]
     d0["IsJetConjugation.exists_map_schrodingerOp"]
     d1["IsJetConjugation.map_apply_finVec"]
     d9["archSquaredLength_spec"]
-    d33["norm_omega_vac_le_packing"]
-    d36["omegaVacuumPackingExponent_le"]
-    d37["one_le_norm_archCoords_sub"]
-    d55["Space.map_selfDualAddChar_of_isJetConjugate"]
+    d32["norm_omega_vac_le_packing"]
+    d35["omegaVacuumPackingExponent_le"]
+    d36["one_le_norm_archCoords_sub"]
+    d54["Space.map_selfDualAddChar_of_isJetConjugate"]
   end
   subgraph s11["GaloisConjugation：準備"]
     d2["IsJetConjugation.norm_map_intVacuum_le"]
@@ -75,134 +75,128 @@ flowchart TD
     d14["exists_isJetConjugation"]
   end
   subgraph s12["LineRestriction：準備"]
-    d59["mvPowerSeries_eq_of_forall_line"]
+    d58["mvPowerSeries_eq_of_forall_line"]
   end
   subgraph s13["VacuumRoot：準備"]
-    d29["norm_gal_vacuumRoot"]
+    d28["norm_gal_vacuumRoot"]
   end
   subgraph s14["JetLines：準備"]
-    d52["Space.eq_zero_of_jetSeries_eq_zero"]
-    d53["Space.iteratedDeriv_integral_exp_mul_realVac"]
-    d54["Space.jetSeries_eq_prod_of_entireTheta_smul"]
-    d56["Space.taylor_line_eq_subst_jetSeries"]
+    d51["Space.eq_zero_of_jetSeries_eq_zero"]
+    d52["Space.iteratedDeriv_integral_exp_mul_realVac"]
+    d53["Space.jetSeries_eq_prod_of_entireTheta_smul"]
+    d55["Space.taylor_line_eq_subst_jetSeries"]
   end
   subgraph s15["ResolutionProducts：Vectors built from sections along a tight frame"]
     d4["IsResolutionProduct.jetSeries_translate"]
     d5["IsResolutionProduct.norm_iota_apply_le_one"]
-    d35["normalizedShift_prod_comp_of_mem_lattice"]
-    d38["resolutionProductReconstruction_spec"]
-    d42["sum_pullForm_resolutionLinearForm_apply"]
+    d34["normalizedShift_prod_comp_of_mem_lattice"]
+    d37["resolutionProductReconstruction_spec"]
+    d41["sum_pullForm_resolutionLinearForm_apply"]
   end
   subgraph s16["VacuumData：The integral vacuum in rank one"]
     d8["IsThetaProduct.of_isResolutionProduct"]
-    d15["exists_isThetaProduct_of_fourierRepresentatives"]
-    d17["exists_smul_vac_eq_sum"]
-    d28["norm_gal_torsion_value_le"]
-    d45["vacuumBounds_of_fourierExpansion"]
-    d47["weilFourierCoefficient_vacuumExpansion"]
+    d16["exists_smul_vac_eq_sum"]
+    d22["isThetaProduct_of_fourierRepresentatives"]
+    d27["norm_gal_torsion_value_le"]
+    d44["vacuumBounds_of_fourierExpansion"]
+    d46["weilFourierCoefficient_vacuumExpansion"]
   end
-  subgraph s17["VacuumData：Integrality, bounds and nonvanishing of the values of θ°"]
-    d27["norm_dataInner_self_le"]
-  end
-  d0 --> d29
-  d0 --> d52
-  d1 --> d44
-  d1 --> d48
+  d0 --> d28
+  d0 --> d51
+  d1 --> d43
+  d1 --> d47
   d2 --> d3
-  d2 --> d36
+  d2 --> d35
   d3 --> d0
   d3 --> d1
-  d3 --> d15
-  d3 --> d17
-  d3 --> d27
-  d3 --> d33
-  d3 --> d45
-  d4 --> d44
-  d4 --> d48
-  d4 --> d54
-  d5 --> d41
+  d3 --> d16
+  d3 --> d22
+  d3 --> d32
+  d3 --> d44
+  d4 --> d43
+  d4 --> d47
+  d4 --> d53
+  d5 --> d40
   d6 --> d26
   d7 --> d6
-  d7 --> d16
+  d7 --> d15
   d8 --> d4
-  d9 --> d22
-  d9 --> d44
-  d9 --> d48
-  d9 --> d60
+  d9 --> d21
+  d9 --> d43
+  d9 --> d47
+  d9 --> d59
   d10 --> d12
-  d11 --> d39
+  d11 --> d38
   d13 --> d7
-  d13 --> d15
+  d13 --> d16
   d13 --> d17
-  d13 --> d18
-  d13 --> d30
+  d13 --> d22
+  d13 --> d29
   d14 --> d13
-  d14 --> d55
-  d15 --> d8
-  d15 --> d23
-  d15 --> d38
-  d16 --> d44
-  d16 --> d48
-  d16 --> d58
+  d14 --> d54
+  d15 --> d43
+  d15 --> d47
+  d15 --> d57
+  d16 --> d46
+  d17 --> d43
   d17 --> d47
-  d18 --> d44
-  d18 --> d48
-  d19 --> d61
-  d20 --> d43
-  d21 --> d10
-  d22 --> d11
-  d23 --> d44
-  d23 --> d48
-  d25 --> d44
-  d25 --> d48
-  d26 --> d44
-  d26 --> d48
-  d27 --> d44
-  d27 --> d48
-  d29 --> d20
-  d29 --> d44
-  d29 --> d48
-  d29 --> d50
-  d30 --> d29
-  d31 --> d32
-  d32 --> d2
-  d32 --> d14
-  d32 --> d25
-  d33 --> d37
-  d34 --> d21
-  d36 --> d21
-  d37 --> d9
-  d38 --> d5
-  d38 --> d35
-  d38 --> d42
-  d39 --> d10
-  d39 --> d24
-  d40 --> d19
-  d40 --> d31
-  d41 --> d22
-  d41 --> d44
-  d41 --> d48
-  d42 --> d44
-  d42 --> d48
-  d43 --> d46
+  d18 --> d60
+  d19 --> d42
+  d20 --> d10
+  d21 --> d11
+  d22 --> d8
+  d22 --> d23
+  d22 --> d37
+  d23 --> d43
+  d23 --> d47
+  d25 --> d43
+  d25 --> d47
+  d26 --> d43
+  d26 --> d47
+  d28 --> d19
+  d28 --> d43
+  d28 --> d47
+  d28 --> d49
+  d29 --> d28
+  d30 --> d31
+  d31 --> d2
+  d31 --> d14
+  d31 --> d25
+  d32 --> d36
+  d33 --> d20
+  d35 --> d20
+  d36 --> d9
+  d37 --> d5
+  d37 --> d34
+  d37 --> d41
+  d38 --> d10
+  d38 --> d24
+  d39 --> d18
+  d39 --> d30
+  d40 --> d21
+  d40 --> d43
+  d40 --> d47
+  d41 --> d43
+  d41 --> d47
+  d42 --> d45
+  d43 --> d42
+  d44 --> d27
   d44 --> d43
-  d45 --> d28
-  d45 --> d44
-  d45 --> d48
-  d46 --> d11
-  d48 --> d34
-  d48 --> d49
-  d49 --> d21
-  d52 --> d56
-  d54 --> d56
-  d54 --> d59
+  d44 --> d47
+  d45 --> d11
+  d47 --> d33
+  d47 --> d48
+  d48 --> d20
+  d51 --> d55
+  d53 --> d55
+  d53 --> d58
+  d54 --> d51
   d55 --> d52
-  d56 --> d53
-  d58 --> d57
-  d60 --> d51
+  d57 --> d56
+  d59 --> d50
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。15 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 196 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。15 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 198 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
@@ -265,11 +259,10 @@ flowchart TD
 | `weilFourierCoefficient_vacuumExpansion` | ThetaFunction.SpaceTheta.VacuumData:81 | thm | 27 | With a theta value of one, some Fourier coefficient is nonzero. |
 | `exists_smul_vac_eq_sum` | ThetaFunction.SpaceTheta.VacuumData:109 | thm | 20 | Let `E` be a CM field with Weil data (the element `ȷ`, the idele `α` and the splitting character that define the Weil representation), let `V` be standard and let `δ` be integral (in the finite adelic integers `Ô E`) with `δ δ̄ = N ≠ 0`. |
 | `IsThetaProduct.of_isResolutionProduct` | ThetaFunction.SpaceTheta.VacuumData:191 | thm | 23 | The resolution product along the repeated powers of `ζ`, with integral values and the specified period lattice, is a theta product at level `e`. |
-| `exists_isThetaProduct_of_fourierRepresentatives` | ThetaFunction.SpaceTheta.VacuumData:215 | thm | 23 | Use the given period representatives when constructing the theta product. |
-| `vacuumBounds_of_fourierExpansion` | ThetaFunction.SpaceTheta.VacuumData:300 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
-| `norm_dataInner_self_le` | ThetaFunction.SpaceTheta.VacuumData:524 | thm | 20 | Let a vector `f` of a standard space be read as the function `f y = θ(ϱ(y) f)` of an adelic vector `y`, with `θ` the theta functional. |
+| `isThetaProduct_of_fourierRepresentatives` | ThetaFunction.SpaceTheta.VacuumData:215 | thm | 35 | The repeated powers of `ζ` reconstruct the theta product from the given Fourier representatives and any point where the vacuum theta function is nonzero. |
+| `vacuumBounds_of_fourierExpansion` | ThetaFunction.SpaceTheta.VacuumData:312 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 408。フォルダごと：`Lib.Weil.Construction`（72）、`Lib.General.NumberTheory`（52）、`Lib.Adelic.FiniteAdeles`（42）、`Lib.Weil.ThetaExpansions`（32）、`Lib.CM.Sigma`（21）、`Lib.Weil.DualPair`（20）、`Lib.Adelic.Unitary`（17）、`Lib.General.Algebra`（12）、`Lib.Weil.HeisenbergRepresentation`（12）、`Lib.General.LinearAlgebra`（11）
+Lib の入り口：New の宣言が直接使う Lib の宣言 407。フォルダごと：`Lib.Weil.Construction`（72）、`Lib.General.NumberTheory`（52）、`Lib.Adelic.FiniteAdeles`（42）、`Lib.Weil.ThetaExpansions`（32）、`Lib.CM.Sigma`（21）、`Lib.Weil.DualPair`（20）、`Lib.Adelic.Unitary`（17）、`Lib.General.Algebra`（12）、`Lib.Weil.HeisenbergRepresentation`（11）、`Lib.General.LinearAlgebra`（11）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|

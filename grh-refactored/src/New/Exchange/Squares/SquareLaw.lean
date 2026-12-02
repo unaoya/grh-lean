@@ -1,5 +1,6 @@
 module
 
+public import New.Exchange.Setup
 public import New.Exchange.Squares.InvertibleCompletions
 
 /-!
@@ -82,10 +83,6 @@ vanishes at all other matrices. -/
 def nextDatum [CommRing R] [DecidableEq R]
     (p : Matrix n a R → ℂ) (y : Matrix (n ⊕ b) (a ⊕ b) R) : ℂ :=
   if y.toBlocks₂₂ = 1 ∧ y.toBlocks₂₁ = 0 then p (-y.toBlocks₁₁) / Fintype.card (Matrix n b R) else 0
-
-/-- The order of the basis of `n ⊕ a ⊕ b` that puts the block `a` first. -/
-def swapFirstTwo {a n b : Type*} : a ⊕ n ⊕ b ≃ n ⊕ a ⊕ b :=
-  (sumAssoc a n b).symm.trans (((sumComm a n).sumCongr (Equiv.refl b)).trans (sumAssoc n a b))
 
 /-- A sum over matrices with rows `N ⊕ n` is a double sum over the two blocks of rows. -/
 lemma sum_eq_sum_fromRows {A : Type*} [AddCommMonoid A] (f : Matrix (N ⊕ n) a R → A) :

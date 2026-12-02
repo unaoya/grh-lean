@@ -27,7 +27,7 @@ of `(X, X)`. Put `L_*(-k) = L_*(k)⁻¹`.
    for all `v`. The periods that compute the Fourier coefficients for `(H ^ (2 k) ⊕ Y, J⁻ ⊕ Y)` are
    then zero, so this theta integral vanishes on standard data at every Schwartz vector
    (`ramifiedThetaVanishes_of_normalizedEqualRankPeriod_eq_zero`). Vanishing descends along the `2 k + 1`
-   planes to `(J, 0)` (`RamifiedThetaVanishes.of_add_planes`, which uses the functional equation of
+   planes to `(J, 0)` (`ThetaIntegralVanishesOnIntegralRowData.of_add_planes`, which uses the functional equation of
    `L`). But there the integral of the vacuum is a volume, not zero.
 2. The identity used twice (`normalizedEqualRankPeriod_sq_eq`). Fix `v` for `(Y, Y)`. The identity
    for `(J, J, 0)` gives `y` such that `I(y)` is a constant `c₁` times a volume, with
@@ -50,6 +50,62 @@ section EqualRankValue
 open MeasureTheory NumberField Fintype Space Equiv Fock MixedModel Heisenberg OrthogonalSum
 
 variable {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n] {s : n → ℤˣ}
+
+section RightContraction
+
+variable {r q : Type} [Fintype r] [DecidableEq r] [Fintype q] [DecidableEq q]
+  {t : r → ℤˣ} {t' : q → ℤˣ}
+
+/-- Separate the real coordinates of a pair of target spaces into their two blocks. -/
+noncomputable def fockTargetSplitCoordinates (t : r → ℤˣ) (t' : q → ℤˣ) :
+    (InfinitePlace E × (r ⊕ q) × n → ℂ) ≃ₜ+
+      (InfinitePlace E × r × n → ℂ) × (InfinitePlace E × q × n → ℂ) :=
+  (realCoordSum (realSigns_comp_split (E := E)
+    (homSigns_sum_target (s' := s) (signs_comp_refl : Sum.elim t t' ∘ _ = _)))).equiv.symm
+
+/-- Evaluate the left coherent state under `T` and use its value as the scalar on the right
+coherent state. -/
+noncomputable def coherentRightFactor (T : PairFock E s t →L[ℂ] ℂ)
+    (u : InfinitePlace E × (r ⊕ q) × n → ℂ) : PairFock E s t' :=
+  let v := fockTargetSplitCoordinates (E := E) (s := s) t t' u
+  T (realHeisenbergOp v.1 Fock.vacVector) • realHeisenbergOp v.2 Fock.vacVector
+
+/-- Contract the first factor against `T` by integrating the right coherent states weighted by
+the coefficients of `w`. -/
+noncomputable def contractFockRight (T : PairFock E s t →L[ℂ] ℂ)
+    (w : PairFock E s (Sum.elim t t')) : PairFock E s t' :=
+  ∫ u, w u • coherentRightFactor T u ∂normalizedVolume _
+
+omit [WeilData E] in
+/-- The contraction has finite moments if the input datum has finite moments. -/
+private lemma contractFockRight_spec (T : PairFock E s t →L[ℂ] ℂ) {w : PairFock E s (Sum.elim t t')}
+    (hw : IsSchwartzVector w) :
+    Integrable (fun u ↦ w u • coherentRightFactor (t' := t') T u) (normalizedVolume _) ∧
+      IsSchwartzVector (contractFockRight T w) := by
+  let φ := fockTargetSplitCoordinates (E := E) (s := s) t t'
+  let F (u : InfinitePlace E × (r ⊕ q) × n → ℂ) :=
+    coherentRightFactor (t' := t') T u
+  let C : ℝ := ‖T‖ * ‖(Fock.vacVector : PairFock E s t)‖
+  have h_moment (N : ℕ) (u : InfinitePlace E × (r ⊕ q) × n → ℂ) : fockMoment N (F u) ≤
+      fockMoment N (Fock.vacVector : PairFock E s t') * ENNReal.ofReal C * (1 + ‖u‖ₑ) ^ N := by
+    have h_norm : ‖(φ u).2‖ₑ ≤ ‖u‖ₑ := enorm_le_iff_norm_le.2 (pi_norm_comp_le u _)
+    have h_coeff : ‖T (realHeisenbergOp (φ u).1 Fock.vacVector)‖ₑ ≤ ENNReal.ofReal C := by
+      grw [← ofReal_norm, T.le_opNorm, Heisenberg.Rep.norm_map]
+    calc fockMoment N (F u)
+        ≤ ENNReal.ofReal C * ((1 + ‖(φ u).2‖ₑ) ^ N *
+            fockMoment N (Fock.vacVector : PairFock E s t')) := by
+          simp only [F, coherentRightFactor]
+          grw [fockMoment_smul, fockMoment_realHeisenbergOp_le, h_coeff]
+      _ ≤ _ := by grw [h_norm, mul_comm, mul_rotate]
+  have h_finite (N : ℕ) : ∫⁻ u, fockMoment N (w u • F u) ∂normalizedVolume _ ≠ ⊤ :=
+    ne_top_of_le_ne_top (by simp [ENNReal.mul_eq_top, isSchwartzVector_vacVector _, hw _])
+      (lintegral_fockMoment_smul_le (h_moment N))
+  have h_meas : AEStronglyMeasurable (fun u ↦ w u • F u) (normalizedVolume _) := by
+    dsimp only [F, coherentRightFactor]
+    fun_prop
+  exact isSchwartzVector_integral h_meas h_finite
+
+end RightContraction
 
 /-- Let `𝔠` be a tame character, `χ = 𝔠.semilocalChar` and `rankCharacter = rankTwist 𝔠.character⁻¹
 n = 𝔠.character⁻¹ υ ^ ⌊rk W / 2⌋`. Suppose that `ramifiedThetaIntegral`, the theta integral of `(W, W)` over
@@ -79,31 +135,13 @@ lemma integral_thetaOnRealData_eq_zero (W : Space E n s) {μ : InfinitePlace E �
   let α : AutChar E := rankTwist 𝔠.character⁻¹ n
   let f₀ : 𝒮 (W.hom W) := namedVector W W (stdColDatum 𝔠.semilocalChar 1) 𝔠.readsAt
   let T : PairFock E s t →L[ℂ] ℂ := thetaOnRealData W V α β f x (g, y)
-  let φ : (InfinitePlace E × (r ⊕ n) × n → ℂ) ≃ₜ+
-      (InfinitePlace E × r × n → ℂ) × (InfinitePlace E × n × n → ℂ) :=
-    (realCoordSum (realSigns_comp_split (E := E)
-      (homSigns_sum_target (s' := s) (signs_comp_refl : Sum.elim t s ∘ _ = _)))).equiv.symm
-  let F (u : InfinitePlace E × (r ⊕ n) × n → ℂ) : PairFock E s s :=
-    T (realHeisenbergOp (φ u).1 Fock.vacVector) • realHeisenbergOp (φ u).2 Fock.vacVector
-  let C : ℝ := ‖T‖ * ‖(Fock.vacVector : PairFock E s t)‖
-  have h_moment (N : ℕ) (u : InfinitePlace E × (r ⊕ n) × n → ℂ) : fockMoment N (F u) ≤
-      fockMoment N (Fock.vacVector : PairFock E s s) * ENNReal.ofReal C * (1 + ‖u‖ₑ) ^ N := by
-    have h_norm : ‖(φ u).2‖ₑ ≤ ‖u‖ₑ := enorm_le_iff_norm_le.2 (pi_norm_comp_le u _)
-    have h_coeff : ‖T (realHeisenbergOp (φ u).1 Fock.vacVector)‖ₑ ≤ ENNReal.ofReal C := by
-      grw [← ofReal_norm, T.le_opNorm, Heisenberg.Rep.norm_map]
-    calc fockMoment N (F u)
-        ≤ ENNReal.ofReal C * ((1 + ‖(φ u).2‖ₑ) ^ N *
-            fockMoment N (Fock.vacVector : PairFock E s s)) := by
-          grw [fockMoment_smul, fockMoment_realHeisenbergOp_le, h_coeff]
-      _ ≤ _ := by grw [h_norm, mul_comm, mul_rotate]
-  have h_finite (N : ℕ) : ∫⁻ u, fockMoment N (w u • F u) ∂normalizedVolume _ ≠ ⊤ :=
-    ne_top_of_le_ne_top (by simp [ENNReal.mul_eq_top, isSchwartzVector_vacVector _, hw _])
-      (lintegral_fockMoment_smul_le (h_moment N))
-  obtain ⟨h_integrable, h_schwartz⟩ := isSchwartzVector_integral (by fun_prop) h_finite
+  let φ := fockTargetSplitCoordinates (E := E) (s := s) t s
+  obtain ⟨h_integrable, h_schwartz⟩ := contractFockRight_spec T hw
   have h_coherent (u : InfinitePlace E × (r ⊕ n) × n → ℂ) :
       (realHeisenbergOp u Fock.vacVector : PairFock E s (Sum.elim t s)) =
         realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl))
           (realHeisenbergOp (φ u).1 Fock.vacVector) (realHeisenbergOp (φ u).2 Fock.vacVector) := by
+    dsimp only [φ, fockTargetSplitCoordinates]
     rw [realBoxProd, ← heisenbergOp_tmul, tmul_vacElem]
   -- The integral is `ramifiedThetaIntegral` of that datum: compare the integrands at `l`.
   rw [← h_zero _ h_schwartz g]
@@ -113,13 +151,14 @@ lemma integral_thetaOnRealData_eq_zero (W : Space E n s) {μ : InfinitePlace E �
   let L : PairFock E s s →L[ℂ] ℂ :=
     θ (W.hom W) ∘L pairWeil W W α α (g, l) ∘L (integrated (W.hom W)).flip f₀
   have h_product (u : InfinitePlace E × (r ⊕ n) × n → ℂ) :
-      S (realHeisenbergOp u Fock.vacVector) = L (F u) := by
-    rw [h_coherent, map_smul]
+      S (realHeisenbergOp u Fock.vacVector) = L (coherentRightFactor (t' := s) T u) := by
+    rw [h_coherent, coherentRightFactor, map_smul]
     exact thetaOnRealData_boxProd_eq_mul V α β f f₀ x g y _ _ l
   calc S w = ∫ u, w u • S (realHeisenbergOp u Fock.vacVector) ∂normalizedVolume _ :=
         IsVacuum.map_eq_integral w S
-    _ = ∫ u, L (w u • F u) ∂normalizedVolume _ := by simp only [h_product, map_smul]
-    _ = L (∫ u, w u • F u ∂normalizedVolume _) := L.integral_comp_comm h_integrable
+    _ = ∫ u, L (w u • coherentRightFactor T u) ∂normalizedVolume _ := by
+          simp only [h_product, map_smul]
+    _ = L (contractFockRight T w) := L.integral_comp_comm h_integrable
 
 omit [WeilData E] in
 /-- The real Weil representation `realPairWeil` of a pair of unitary groups with signs `s`, `t` and
@@ -150,7 +189,7 @@ lemma ramifiedThetaVanishes_of_normalizedEqualRankPeriod_eq_zero {μ : InfiniteP
     (h_zero : ∀ v : PairFock E (Sum.elim (hyperbolicSigns Unit) 1)
       (Sum.elim (hyperbolicSigns Unit) 1),
       IsSchwartzVector v → normalizedEqualRankPeriod (hyperbolicSum Unit (stdSpace E m)) 𝔠 v = 0) :
-    RamifiedThetaVanishes 𝔠 (hyperbolicSum m (hyperbolicSum Unit (stdSpace E m)))
+    ThetaIntegralVanishesOnIntegralRowData 𝔠 (hyperbolicSum m (hyperbolicSum Unit (stdSpace E m)))
       ((stdSpace E m).neg.sum (hyperbolicSum Unit (stdSpace E m)))
       (sumAssoc m m ((Unit ⊕ Unit) ⊕ m)).symm := by
   -- The periods over `[U(Y)]` of a Schwartz `v` are values of the equal rank integral, so they are
@@ -199,11 +238,11 @@ lemma exists_normalizedEqualRankPeriod_ne_zero (μ : InfinitePlace E → ℤ) {k
   -- Schwartz vector and standard datum. Vanishing descends to `(J, 0)`, but there the integral of
   -- the vacuum is a volume, not zero.
   by_contra! h_zero
-  have h_top : RamifiedThetaVanishes 𝔠 (hyperbolicSum m (hyperbolicSum Unit (stdSpace E m)))
+  have h_top : ThetaIntegralVanishesOnIntegralRowData 𝔠 (hyperbolicSum m (hyperbolicSum Unit (stdSpace E m)))
       ((stdSpace E m).neg.sum (hyperbolicSum Unit (stdSpace E m)))
       (sumAssoc m m ((Unit ⊕ Unit) ⊕ m)).symm :=
     ramifiedThetaVanishes_of_normalizedEqualRankPeriod_eq_zero ⟨k, hm⟩ h_zero
-  have h_bottom : RamifiedThetaVanishes 𝔠 (stdSpace E m) (stdSpace E Empty) (sumEmpty m Empty) := by
+  have h_bottom : ThetaIntegralVanishesOnIntegralRowData 𝔠 (stdSpace E m) (stdSpace E Empty) (sumEmpty m Empty) := by
     refine h_top.of_add_planes hμ (j := 2 * k + 1) (by simp) _ _ _ ⟨k, hm⟩ ?_ ?_ ?_ ?_
     all_goals simp +arith [hm, negCount_sumElim, negCount_one_and_neg_one]
   have h_vanish : ramifiedThetaIntegral (stdSpace E m) (stdSpace E Empty) 𝔠 vacVector

@@ -152,7 +152,7 @@ flowchart TD
 | `HasNormalForm.seriesToCp_substFactor` | ThetaFunction.General.CouplingNormalForm:202 | 性質（定義だけ） | 11 | Mapping the integral substituted factor into `ℂ_[p]` gives the substitution in the explicit prefactor `F(ϖ z) * exp (-c_ϖ Ξ)`. |
 | `HasNormalForm.substFactor_spec` | ThetaFunction.General.CouplingNormalForm:214 | 性質（定義だけ） | 20 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
 | `HasNormalForm.rescale` | ThetaFunction.General.CouplingNormalForm:235 | 性質（定義だけ） | 15 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
-| `leastValLE_six_of_isCouplingFamily` | ThetaFunction.LeastValuation:24 | 性質（定義だけ） | 52 | Couplings. |
+| `leastValLE_six_of_isCouplingFamily` | ThetaFunction.LeastValuation:23 | 性質（定義だけ） | 52 | Couplings. |
 | `leastValLE_partnerDegree_of_isCouplingFamily` | ThetaFunction.LeastValuation.Couplings:541 | 性質（定義だけ） | 76 | Let `C` be a CM lattice for a prime `d ≡ 7 mod 8`, and let `θ`, `y` be the series over `ℂ_[p]` of the normalized theta function `C.θ` and of the function `C.translatedY` of `℘` and `℘'` at `z + t`. |
 | `hasNormalForm_atRoot` | ThetaFunction.ThetaProducts.NormalForm:396 | 箱 | 44 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
 
@@ -252,7 +252,7 @@ flowchart TD
 | `placeOfInt` | Setting.Parameters.FieldsAndPlaces:92 | def | 32 | sharpnessVacuumScale_spec_of_degreeConditions |
 | `cmCurve` | ThetaFunction.CMConstants.CMCurve:21 | def | 7 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot、leastValLE_twelve_of_couplings、sharpnessVacuumScale_spec_of_tightFrame |
 | `vacuumBoundConst` | ThetaFunction.CMConstants.VacuumCMConstants:25 | def | 11 | sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
-| `exponentCouplingCoefficient` | ThetaFunction.CurveTheta.Exponent:786 | def | 25 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot |
+| `exponentCouplingCoefficient` | ThetaFunction.CurveTheta.Exponent:804 | def | 25 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot |
 | `copySubst` | ThetaFunction.General.Copies:65 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
 | `padicInt_neg_one_sum_four_squares` | ThetaFunction.General.Copies:198 | thm | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
 | `sixSquareScales` | ThetaFunction.General.Copies:261 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
@@ -265,7 +265,7 @@ flowchart TD
 | `subst_expSubst` | ThetaFunction.General.CouplingNormalForm:62 | thm | 1 | HasNormalForm.substFactor_spec |
 | `daggerForms` | ThetaFunction.General.DaggerForms:27 | def | 2 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、hasNormalForm_atRoot |
 | `norm_ringEquiv_intVacuum_le` | ThetaFunction.IntegralVacuum:19 | thm | 167 | sharpnessVacuumScale_spec_of_tightFrame |
-| `leastValLE_of_unit_coefficients` | ThetaFunction.LeastValuation:85 | thm | 54 | _private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings |
+| `leastValLE_of_unit_coefficients` | ThetaFunction.LeastValuation:84 | thm | 54 | _private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings |
 | `LeastValLE` | ThetaFunction.LeastValuation.CoefficientBounds:65 | def | 2 | _private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、leastValLE_partnerDegree_of_isCouplingFamily、leastValLE_six_of_isCouplingFamily、leastValLE_twelve_of_couplings、sharpnessVacuumScale_spec_of_tightFrame |
 | `LeastValLE.add` | ThetaFunction.LeastValuation.CoefficientBounds:108 | thm | 3 | _private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings |
 | `LeastValLE.mono` | ThetaFunction.LeastValuation.CoefficientBounds:92 | thm | 3 | _private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、leastValLE_six_of_isCouplingFamily、leastValLE_twelve_of_couplings |
@@ -291,8 +291,8 @@ flowchart TD
 | `pairExponent` | ThetaFunction.LeastValuation.Couplings:193 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
 | `partnerDegree` | ThetaFunction.LeastValuation.Couplings:68 | def | 1 | _private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、leastValLE_partnerDegree_of_isCouplingFamily、leastValLE_six_of_isCouplingFamily |
 | `powerDegree` | ThetaFunction.LeastValuation.Couplings:64 | def | 1 | _private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、leastValLE_partnerDegree_of_isCouplingFamily、leastValLE_six_of_isCouplingFamily |
-| `intVacuum` | ThetaFunction.SpaceTheta.VacuumData:432 | def | 158 | sharpnessVacuumScale_spec、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
-| `vacuumScale` | ThetaFunction.SpaceTheta.VacuumData:417 | def | 157 | sharpnessVacuumScale_spec、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
+| `intVacuum` | ThetaFunction.SpaceTheta.VacuumData:445 | def | 158 | sharpnessVacuumScale_spec、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
+| `vacuumScale` | ThetaFunction.SpaceTheta.VacuumData:429 | def | 157 | sharpnessVacuumScale_spec、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
 | `thetaProd` | ThetaFunction.ThetaProducts.Resolution:167 | def | 1 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot、leastValLE_partnerDegree_of_isCouplingFamily、leastValLE_six_of_isCouplingFamily |
 | `thetaProd_smul` | ThetaFunction.ThetaProducts.Resolution:221 | thm | 4 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot |
 | `IsIntegralAbove` | ThetaFunction.ThetaProducts.Resolution:64 | def | 1 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、hasNormalForm_atRoot |

@@ -205,7 +205,7 @@ theorem integral_forms_long_of_targetIndexNorm_le {n : ℕ} {y : Fin n → D.Tar
         hq₂ y₀ hy₀ ι ((θ ι).powTwist j) (hθ.coprime ι)
         ((hθ.hasDenominatorsLe j ι).mainPair _ (hp j a))
         (h_ram ι j q₂ 1 hq₂_ram))
-      (fun b _ ↦ h_ram ι j (heckeRamifiedPair j b) (heckeRatioSign b) ((heckeValueRatioFactors_spec j).2.2.2.1 b))
+      (fun b _ ↦ h_ram ι j (exchangePairAtPoint j b) (heckeRatioSign b) ((heckeValueRatioFactors_spec j).2.2.2.1 b))
   have hγ_loc (ι : PrimePadicIso) :
       ‖ι.iso ((‖γ (θ ι)‖ : ℂ) ^ 2)⁻¹‖ ≤ exp (auxiliaryScalarLocalExponent D ι.prime) := by
     have h := norm_padic_inv_rpow_mul_prod_le

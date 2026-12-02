@@ -3,12 +3,12 @@
 | 宣言 | 名前 | 場所 | ① の閉包 | ③ の閉包 |
 |---|---:|---:|---:|---:|
 | ① 第 4 段：平行移動の共役 | `exists_isJetConjugate_translates` | ThetaFunction.Galois.ConjugateTranslates:197 | ○ | — |
-| ③ 正規形を持つこと | `hasNormalForm_jetSeries_atRoot` | ThetaFunction.JetNormalForm:116 | — | ○ |
-| ③ 辞書：(A) = (B)^N × 整な級数（ℂ_p で） | `exists_jetSeries_map_eq_thetaProd_pow_mul` | ThetaFunction.JetNormalForm:22 | — | ○ |
+| ③ 正規形を持つこと | `hasNormalForm_jetSeries_atRoot` | ThetaFunction.JetNormalForm:129 | — | ○ |
+| ③ 辞書：(A) = (B)^N × 整な級数（ℂ_p で） | `exists_jetSeries_map_eq_thetaProd_pow_mul` | ThetaFunction.JetNormalForm:23 | — | ○ |
 | ③ 多変数の正規形 | `hasNormalForm_atRoot` | ThetaFunction.ThetaProducts.NormalForm:396 | — | ○ |
-| ③ 真空の展開 | `exists_isVacuumExpansion` | ThetaFunction.Bridge.StandardDataProducts:444 | — | ○ |
-| ① テータ積のベクトルがある：(A) = (B)（ℂ で、一つのベクトル） | `exists_isThetaProduct` | ThetaFunction.SpaceTheta.VacuumData:239 | ○ | 定義を通る道だけ |
-| θ° の尺度（choose） | `vacuumBoundConst_spec` | ThetaFunction.SpaceTheta.VacuumData:357 | 定義を通る道だけ | 定義を通る道だけ |
+| ③ 真空の展開 | `isVacuumExpansion_of_fourierRepresentatives` | ThetaFunction.Bridge.StandardDataProducts:448 | — | ○ |
+| ① テータ積のベクトルがある：(A) = (B)（ℂ で、一つのベクトル） | `exists_isThetaProduct` | ThetaFunction.SpaceTheta.VacuumData:251 | ○ | 定義を通る道だけ |
+| θ° の尺度（choose） | `vacuumBoundConst_spec` | ThetaFunction.SpaceTheta.VacuumData:369 | 定義を通る道だけ | 定義を通る道だけ |
 | CM の主定理（Lib） | `exists_complexMultiplicationData` | CM.ChowlaSelberg:385 | ○ | — |
 | フレームから積の分解 | `exists_isResolutionProduct_of_isTightFrame` | ThetaFunction.IntegralVacuum:104 | — | — |
 | テータ関数が積なら jet の級数も積 | `jetSeries_eq_prod_of_entireTheta_smul` | ThetaFunction.SpaceTheta.JetLines:129 | ○ | ○ |
@@ -23,7 +23,7 @@ flowchart TD
   t3["③ 正規形を持つこと<br/>hasNormalForm_jetSeries_atRoot"]
   t4["③ 辞書：(A) = (B)^N × 整な級数（ℂ_p で）<br/>exists_jetSeries_map_eq_thetaProd_pow_mul"]
   t5["③ 多変数の正規形<br/>hasNormalForm_atRoot"]
-  t6["③ 真空の展開<br/>exists_isVacuumExpansion"]
+  t6["③ 真空の展開<br/>isVacuumExpansion_of_fourierRepresentatives"]
   t7["① テータ積のベクトルがある：(A) = (B)（ℂ で、一つのベクトル）<br/>exists_isThetaProduct"]
   t8["θ° の尺度（choose）<br/>vacuumBoundConst_spec"]
   t9["CM の主定理（Lib）<br/>exists_complexMultiplicationData"]

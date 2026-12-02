@@ -127,8 +127,8 @@ lemma norm_padic_normalizedLiftVolumeReciprocal_le (j : D.LiftIndex)
     (ι : PrimePadicIso) (ϑ : D.Twist) (hϑ : (ι.prime : ℕ).Coprime ϑ.normQ)
     {β a ρ : ℝ} (h_clears : D.ClearsProjection ι.iso ϑ j β)
     (hG : ∀ b : ↥(heckeMainIndices D), ‖ι.iso (G b ϑ)‖ ≤ exp a)
-    (h_ram : ∀ b ∈ heckeRamifiedIndices D,
-      ‖ι.iso ((heckeRamifiedPair j b).ratio ϑ (heckeRatioSign b))⁻¹‖ ≤ exp ρ) :
+    (h_ram : ∀ b ∈ lowerExchangeRatioIndices D,
+      ‖ι.iso ((exchangePairAtPoint j b).ratio ϑ (heckeRatioSign b))⁻¹‖ ≤ exp ρ) :
     ‖ι.iso (normalizedLiftVolumeReciprocal j U G ϑ)‖ ≤
       exp (D.targetDim * (D.r * β + D.k * a + 10 * D.m * ρ)) := by
   have h_det := hU.norm_padic_det_liftCompression_le ϑ ι hϑ h_clears

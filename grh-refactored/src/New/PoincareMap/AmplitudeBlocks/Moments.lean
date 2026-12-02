@@ -460,7 +460,6 @@ lemma hilbertSchmidtNorm_one_sq_eq_sourceDim :
 /-! ## Good forms: the remainder -/
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.univ in
 open scoped Classical in
 omit ok in
 /-- **The remainder.** Let `S` be admissible filling data (`BesselSeriesData`, `HasLevelAndSizeBounds`) for a unitary

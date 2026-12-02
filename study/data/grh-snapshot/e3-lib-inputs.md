@@ -19,13 +19,13 @@
 | `Space.jet_jetSeries_eq_theta` | Lib.Weil.ThetaExpansions.ThetaJets | 947 | `taylor_line_eq_subst_jetSeries` |
 | `Space.entireTheta_rho` | Lib.Weil.ThetaExpansions.ThetaDictionary | 944 | `vacuumBounds_of_fourierExpansion` |
 | `Space.jetSeries_apply` | Lib.Weil.ThetaExpansions.ThetaJets | 942 | `jetSeries_mul_eq_rescale` |
-| `Space.entireTheta_vacElem_ne_zero` | Lib.Weil.ThetaExpansions.ThetaDictionary | 937 | `exists_isThetaProduct`、`exists_isVacuumExpansion` |
+| `Space.entireTheta_vacElem_ne_zero` | Lib.Weil.ThetaExpansions.ThetaDictionary | 937 | `exists_isThetaProduct`、`exists_jetSeries_map_eq_thetaProd_pow_mul` |
 | `entireTheta_translate_finiteImage` | Lib.Weil.ThetaExpansions.ThetaJets | 936 | `resolutionProductReconstruction_spec` |
 | `Space.entireTheta_eq_integral` | Lib.Weil.Construction.RealThetaFunctions | 936 | `taylor_line_eq_subst_jetSeries` |
 | `Space.norm_mul_vacElem_le_one_of_eq_sum` | Lib.Weil.ThetaExpansions.FourierInversion | 935 | `vacuumBounds_of_fourierExpansion` |
 | `Space.sum_finHeisenbergOp_apply_eq` | Lib.Weil.ThetaExpansions.FourierInversion | 930 | `vacuumBounds_of_fourierExpansion` |
 
-辞書 `Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.ThetaFunction.JetNormalForm:22）の閉包：New の宣言 267、Lib の宣言 2751。辞書と、正規形を持つこと（`hasNormalForm_jetSeries_atRoot`）の閉包に入るか：
+辞書 `Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.ThetaFunction.JetNormalForm:23）の閉包：New の宣言 267、Lib の宣言 2751。辞書と、正規形を持つこと（`hasNormalForm_jetSeries_atRoot`）の閉包に入るか：
 
 | 宣言 | 辞書の閉包 | 正規形を持つことの閉包 |
 |---|---:|---:|
@@ -35,7 +35,7 @@
 | 正規形の定義 `HasNormalForm` | — | ○ |
 | 一つの曲線の整数性 `twistedTranslateThetaProdQuotient_spec` | ○ | ○ |
 | タイトなフレームから恒等の分解 `IsTightFrame.isResolution` | ○ | ○ |
-| 真空の展開 `exists_isVacuumExpansion` | ○ | ○ |
+| 真空の展開 `isVacuumExpansion_of_fourierRepresentatives` | ○ | ○ |
 
 辞書は正規形（一変数・多変数・定義）もフロベニウス合同も使わない。正規形を持つことの部品は、辞書と多変数の正規形を組み合わせ、一変数の正規形は多変数の正規形を経由してだけ使う。
 

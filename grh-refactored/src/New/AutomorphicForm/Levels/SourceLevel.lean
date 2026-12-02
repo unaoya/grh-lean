@@ -48,6 +48,8 @@ def levelX : Subgroup (Gf D.E (D.X j)) :=
     (congruenceGL (Ô D.E ∙ algebraMap (NumberField.RingOfIntegers D.E) (𝔸f D.E) D.piN)
         Sum.inr).subgroupOf (U 1)
 
+/-- The principal level of `D.piM * D.piN` on `D.X j` lies in the chosen level and has
+the prescribed last row modulo `D.piN`. -/
 lemma principalLevel_le_levelX : principalLevel (D.X j) (D.piM * D.piN) ≤ D.levelX j := by
   -- Level `piM * π` lies in level `piM` and in level `π`; the latter constrains every row.
   intro g hg

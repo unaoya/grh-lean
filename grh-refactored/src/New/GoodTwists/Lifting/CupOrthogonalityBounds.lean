@@ -4,6 +4,7 @@ public import Lib.General.Algebra.IntegralPowerSeries
 public import New.GoodTwists.Lifting.CutExponentBounds
 public import New.GoodTwists.Lifting.FewLowJumps
 public import New.GoodTwists.Lifting.TameChartRestriction
+public import New.GoodTwists.Lifting.TameCharts
 
 /-!
 # From sides to lattices: few low jumps, b-letters and tame types

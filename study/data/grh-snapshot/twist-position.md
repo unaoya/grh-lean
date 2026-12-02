@@ -52,7 +52,7 @@
 | `Twist.toTameChar` | NumberTheory.Twists.TameCharacters:63 | def | 311 |  |
 | `TameChar.Q` | NumberTheory.Twists.TameCharacters:46 | def | 189 |  |
 | `TameChar.normQ` | NumberTheory.Twists.TameCharacters:58 | def | 174 | The product of the norms of the places in the finite set Q of the tame character ϑ. |
-| `levelPlaces` | AutomorphicForm.Levels.TwistLevels:43 | def | 160 | The system of places (`New.LevelPlaces`) formed by the chosen places above p₀, p₁ and the places of the modulus Q of ϑ. |
+| `levelPlaces` | AutomorphicForm.Levels.TwistLevels:43 | def | 159 | The system of places (`New.LevelPlaces`) formed by the chosen places above p₀, p₁ and the places of the modulus Q of ϑ. |
 | `gridModulus` | LowerBound.GridPaths.PathData:133 | def | 159 | The modulus `ϖ^{natB} Q` of the twist `ϑ`: the product of the chosen places to the power `D.natB`, times the product of the places of `ϑ`. |
 | `descentPair` | ThetaLift.SingleLifts.DescentPairOfData:30 | def | 157 | The j-th descent pair (`New.DescentPair`) for ϑ: W = W_j of rank r, V = I_{r+t}, the character μ_j⁰ϑ of weight −w_j, and the places `New.Data.levelPlaces`. |
 | `MFoldTwist.toTwist` | NumberTheory.Twists.TameCharacters:106 | def | 142 |  |
@@ -65,7 +65,7 @@
 | `TameChar.tamePart` | NumberTheory.Twists.TameCharacters:48 | def | 79 |  |
 | `TameChar.pow` | NumberTheory.Twists.TameCharacters:93 | def | 64 | For a tame character ϑ and a natural number n, the tame character ϑⁿ, with the same set Q and tame part `ϑ.tamePart ^ n`. |
 | `CriticalPair.lValueData` | ThetaLift.PairLifts.CharacterLiftNorm:96 | def | 63 | The lift data `New.LValueData` for the pair `p = (ν, z)` twisted by the tame character `ϑ`, when `n` has `2 z ≥ 4` elements: the chosen places together with the set `Q` of `ϑ`, the row lengths `c τ - z` and the character `ν ϑ`. |
-| `levelY` | AutomorphicForm.Levels.TwistLevels:97 | def | 62 | The subgroup of the lattice stabiliser K₀ for Y_j of elements reducing to 1 at every level place: the chosen places and the places of the modulus Q of ϑ. |
+| `levelY` | AutomorphicForm.Levels.TwistLevels:97 | def | 62 | The level of `Y_j` is `levelOf (D.levelPlaces ϑ).placeAt ⊥`: the elements reducing to `1` at each chosen place and at each place in the tame support `ϑ.Q`. |
 | `triangleModulus` | LowerBound.GridPaths.PathData:165 | def | 62 | The modulus at the nodes `(0, b)` of grid `z` (the triangle of that grid), used for the transposed lifts `New.Data.pointTransposedLift` between them: `𝔪₀ = ϖ Q`, with `Q` the product of the places of `ϑ`, if `z` is false, and `𝔟 = ϖ ^ D.nat |
 | `liftKernel` | ThetaLift.UpperRow.ColumnLiftData:204 | def | 57 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
 | `liftTamePart` | ThetaLift.Characters.LiftCharacters:48 | def | 56 | The family of residue field characters ω_w^j ψ_w, with ω = `D.chiMLocal` and ψ = `ϑ.tamePart`; it is the tame part of μ_j⁰ϑ. |
@@ -80,7 +80,7 @@
 | `Rows.splittingV` | LowerBound.ComparisonOperators.GluingData:148 | def | 36 | The splitting `V_j = V″ ⊕ V°` of the basis, for the pair `descentPair ϑ j`. |
 | `Corner.IsTurn` | LowerBound.AuxiliaryForms.TurnedPathData:101 | inductive | 35 | The conditions under which the corner is a turn of a path whose other edges are `w`, for the twist `ϑ`. |
 
-### 4. ひねりに依存する宣言（推移的）：1112（New 1112、New 全体 12040 の 9%）
+### 4. ひねりに依存する宣言（推移的）：1112（New 1112、New 全体 12066 の 9%）
 
 | フォルダ | フォルダの宣言 | うち依存する | 割合（%） |
 |---|---:|---:|---:|
@@ -100,14 +100,14 @@
 | `LowerBound.HeckeValues` | 67 | 32 | 48 |
 | `LowerBound.Chain` | 31 | 28 | 90 |
 | `UpperBound.Divisibility` | 90 | 23 | 26 |
-| `AutomorphicForm.Levels` | 40 | 21 | 52 |
+| `AutomorphicForm.Levels` | 42 | 21 | 50 |
 | `UpperBound.Size` | 21 | 6 | 29 |
 | `NumberTheory.Marked` | 59 | 1 | 2 |
 | `NumberTheory.DataExistence` | 130 | 0 | 0 |
-| `PoincareMap.LocalDensities` | 804 | 0 | 0 |
+| `PoincareMap.LocalDensities` | 805 | 0 | 0 |
 | `ThetaLift.EdgePairs` | 262 | 0 | 0 |
 | `JetEstimates.Divisibility` | 79 | 0 | 0 |
-| `ThetaFunction.SpaceTheta` | 79 | 0 | 0 |
+| `ThetaFunction.SpaceTheta` | 80 | 0 | 0 |
 | `HeckeColength.Averaging` | 56 | 0 | 0 |
 | `PoincareMap.RemainingTerms` | 658 | 0 | 0 |
 | `GoodTwists.Denominators` | 111 | 0 | 0 |
@@ -125,24 +125,24 @@
 | `GoodTwists.LiftRepresentations` | 244 | 0 | 0 |
 | `PoincareMap.Data` | 251 | 0 | 0 |
 | `GoodTwists.Lifting` | 481 | 0 | 0 |
-| `Exchange.EqualRankPeriod` | 47 | 0 | 0 |
 | `Setting.Parameters` | 68 | 0 | 0 |
-| `GoodTwists.LocalLoss` | 69 | 0 | 0 |
+| `GoodTwists.LocalLoss` | 62 | 0 | 0 |
 | `PoincareMap.RealPlace` | 425 | 0 | 0 |
-| `AutomorphicForm.Spaces` | 88 | 0 | 0 |
+| `AutomorphicForm.Spaces` | 90 | 0 | 0 |
 | `JetEstimates.Sharpness` | 78 | 0 | 0 |
 | `NumberTheory.Levels` | 189 | 0 | 0 |
-| `Exchange.TopOfTower` | 142 | 0 | 0 |
+| `Exchange.EqualRankPeriod` | 52 | 0 | 0 |
+| `Exchange.TopOfTower` | 144 | 0 | 0 |
 | `HeckeColength.DeepForms` | 42 | 0 | 0 |
 | `PoincareMap.Terms` | 499 | 0 | 0 |
 | `LinearAlgebra.HilbertSchmidt` | 25 | 0 | 0 |
 | `YoungDiagram.Indices` | 26 | 0 | 0 |
-| `PoincareMap.Series` | 130 | 0 | 0 |
-| `GoodTwists.Ribet` | 157 | 0 | 0 |
+| `PoincareMap.Series` | 136 | 0 | 0 |
+| `GoodTwists.Ribet` | 164 | 0 | 0 |
 | `YoungDiagram.General` | 53 | 0 | 0 |
 | `NumberTheory.Field` | 216 | 0 | 0 |
 | `GoodTwists.PrimeTriangles` | 151 | 0 | 0 |
-| `ProductFormula.Colength` | 20 | 0 | 0 |
+| `ProductFormula.Colength` | 21 | 0 | 0 |
 | `Exchange.PlaneDescent` | 40 | 0 | 0 |
 | `PoincareMap.Abstract` | 48 | 0 | 0 |
 | `DiscreteSeries.Laplace` | 72 | 0 | 0 |
@@ -163,11 +163,11 @@
 | `ThetaFunction.Bridge` | 36 | 0 | 0 |
 | `LinearAlgebra.WeightedTriangleChains` | 33 | 0 | 0 |
 | `PoincareMap.AmplitudeBlocks` | 52 | 0 | 0 |
-| `BesselPoincare.LocalBesselSystems` | 26 | 0 | 0 |
+| `BesselPoincare.LocalBesselSystems` | 28 | 0 | 0 |
 | `AutomorphicForm.General` | 96 | 0 | 0 |
 | `Setting.Data` | 85 | 0 | 0 |
 | `Exchange.Squares` | 94 | 0 | 0 |
-| `ThetaFunction.CurveTheta` | 89 | 0 | 0 |
+| `ThetaFunction.CurveTheta` | 90 | 0 | 0 |
 | `DiscreteSeries.Positions` | 106 | 0 | 0 |
 | `ThetaFunction.General` | 72 | 0 | 0 |
 | `LowerBound.FalseLifts` | 159 | 0 | 0 |
@@ -176,7 +176,7 @@
 | `DiscreteSeries.LaplaceMethod` | 22 | 0 | 0 |
 | `ThetaFunction.LeastValuation` | 61 | 0 | 0 |
 | `HeckeColength.Pieri` | 86 | 0 | 0 |
-| `BesselPoincare.LevelAndVolume` | 26 | 0 | 0 |
+| `BesselPoincare.LevelAndVolume` | 28 | 0 | 0 |
 | `DiscreteSeries.Minors` | 83 | 0 | 0 |
 | `HeckeColength.General` | 50 | 0 | 0 |
 | `ThetaFunction.ThetaProducts` | 43 | 0 | 0 |

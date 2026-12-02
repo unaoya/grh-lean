@@ -349,7 +349,6 @@ lemma HasDistinctFrameOrbits.encard_le_of_sharedIsotropicCoords_eq (hB : S.HasDi
         rw [submoduleIndex_smul_intVectors hd_int, Fintype.card_fin, Fintype.card_fin, mul_one]
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.sum in
 /-- **The part in the isotropic space.** Let `E` be a CM field with a primitive 5040-th root of
 unity and `S` admissible filling data over `E`. Let `B` be a frame set for the class `c`: near terms
 whose frames differ modulo moves, the unipotent elements of level `M` that fix the standard frame.

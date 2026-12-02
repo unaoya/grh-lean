@@ -123,7 +123,6 @@ lemma HasCellRank.finrank_link_inf_eq_add_two {γ γ' : S.G E} {j : Fin (𝔰.ϱ
 end
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.univ in
 /-- **The splitting.** Let `γ` be a term of cell rank `j` over the classes `c`, `c'` with reduction
 `s`, where `s` is compatible with the unipotent character (`S.Agrees s`). Let `x` be a natural
 number that is at most the norm `S.frameIntersectionPlaceNormProd s` of the product of the places with `S.HasNonzeroFrameIntersectionAt s`, and

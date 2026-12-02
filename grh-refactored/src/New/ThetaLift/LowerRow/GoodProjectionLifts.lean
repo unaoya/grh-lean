@@ -36,13 +36,12 @@ lemma lowerChain_goodProjTranslate_apply {P : Parameters} {D : Data P} (ϑ : D.T
   simp [asAlgebraHom_eq_sum, ← Module.End.mul_apply, sum_mul, ← map_mul,
     lowerChain_principalRep, smul_sum, mul_smul]
 
-/-- Passage to the good part keeps integrality. Let `j : ℂ → ℂ_p` be a ring homomorphism; a form is
-integral at `j` if each value `φ(g)`, mapped by `j` and moved by `g⁻¹`, has coordinates of `p`-adic
-absolute value at most `1`. Let `ι = lowerChainAtLevel ϑ` be the composite of the `m` lifts from
-`Y₀` to `Y_m` for the tame character `ϑ`, with values in the forms of given level and character.
-Let `𝖦 = D.chosenGL` be a finite product of groups `GL_r` over residue fields and `e₀ = D.e₀` the
-central idempotent of `ℂ[𝖦]` that cuts out the good part. For `c ∈ ℂ`, `s ∈ 𝖦` and `z` of principal
-level on `Y₀`, if `c • ι z` is integral at `j`, so is `c • ι (|𝖦| e₀ s z)`. -/
+/-- If `c • lowerChainAtLevel ϑ z` is integral at `j`, so is `c • lowerChainAtLevel ϑ`
+applied to the underlying form of `D.goodProjTranslate s z`.
+Here `D.goodProjTranslate s z` is `|𝖦| e₀ s z`, where `𝖦 = D.chosenGL` is the product
+of the residue groups and `e₀ = D.e₀` cuts out the good forms. Integrality at the ring
+homomorphism `j : ℂ → ℂ_p` means that the coordinates of `φ(g)`, mapped by `j` and moved
+by `g⁻¹`, have norm at most `1` for every `g`. -/
 lemma goodProjTranslate_mem_integralForm {P : Parameters} {D : Data P} {p : ℕ} [Fact p.Prime]
     (j : PadicPlace p) {ϑ : D.TameChar} {c : ℂ} {z : ↥(D.PrincipalForm (D.spaceY 0))}
     (h_integral : c • lowerChainAtLevel ϑ z ∈ IntegralForm j) (s : D.chosenGL) :

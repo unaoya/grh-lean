@@ -84,7 +84,6 @@ lemma tamePart_twistPlace_ne_one (i : (D.descentPair ϑ j).TwistIndex) :
   (liftTamePart_eq_of_mem_Q ..).trans_ne (ϑ.tamePart_ne_one _ i.2)
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.univ in
 /-- Slices of false lifts vanish. Let `w` be a split place (`star w ≠ w`) off the level of the pair
 `descentPair ϑ j`, and let `Ξ` be a false lift at `w`: a form on `V_j = V″ ⊕ V°` in the image of the
 projection `e₀` that is killed by the Hecke polynomial operator at `w` and is orthogonal to the

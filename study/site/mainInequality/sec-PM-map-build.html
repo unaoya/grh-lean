@@ -13,7 +13,7 @@
 <li><p><strong>データの形</strong>（名前空間 <code>Data</code>）：周期の随伴。リースの表現で作り、級数は出てこない。</p></li>
 <li><p><strong>充填データの形</strong>：ポアンカレ級数そのもの。<span class="math inline">\(S\)</span> に「合う」エルミート空間 <span class="math inline">\(V\)</span> の上で、基底のベクトルを級数に送る。</p></li>
 </ul>
-<p>二つを結ぶのが <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/Map.lean#L104"><code>Data.poincare_eq_poincareMap_comp</code></a> である（<span class="math inline">\(D\)</span> を取る。主張だけ読んだ）。</p>
+<p>二つを結ぶのが <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/Map.lean#L101"><code>Data.poincare_eq_poincareMap_comp</code></a> である（<span class="math inline">\(D\)</span> を取る。主張だけ読んだ）。</p>
 <div class="env def" data-num="3.3.1" id="def:PM-period"><p class="env-head"><span class="env-name">定義 3.3.1</span><span class="env-title">（ベッセル周期と、ポアンカレ写像（データの形））</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/PoincareMap.lean#L59"><code>Data.besselPeriod</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/PoincareMap.lean#L91"><code>Data.poincareAt</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/PoincareMap.lean#L59"><span class="src">New/AutomorphicForm/PoincareMap.lean:59</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/PoincareMap.lean#L91"><span class="src">New/AutomorphicForm/PoincareMap.lean:91</span></a></p>
@@ -81,7 +81,7 @@
 
 <ul>
 <li><p>人は「<span class="math inline">\(\mathcal{P}\)</span> は、ベッセル周期の随伴」と思えばよい。データの形は、定義がそのままこれである。充填データの形は、随伴の具体的な形、つまりポアンカレ級数を、定義にしている。</p></li>
-<li><p>二つが同じであることの一般の形は、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Map.lean#L193"><code>BesselSeriesData.MatchesGradedSpace.integral_poincareSeries_eq_period_of_average</code></a> である：級数との積分が、<span class="math inline">\([R_0]\)</span> の上の周期になる。仮定は、ベッセル関数が離散系列の係数の平均で書けること。主張だけ読んだ。<span class="math inline">\(D\)</span> への当てはめ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/Map.lean#L104"><code>Data.poincare_eq_poincareMap_comp</code></a>）も、主張だけ読んだ。</p></li>
+<li><p>二つが同じであることの一般の形は、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Map.lean#L193"><code>BesselSeriesData.MatchesGradedSpace.integral_poincareSeries_eq_period_of_average</code></a> である：級数との積分が、<span class="math inline">\([R_0]\)</span> の上の周期になる。仮定は、ベッセル関数が離散系列の係数の平均で書けること。主張だけ読んだ。<span class="math inline">\(D\)</span> への当てはめ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/Map.lean#L101"><code>Data.poincare_eq_poincareMap_comp</code></a>）も、主張だけ読んだ。</p></li>
 <li><p>Lean の元の名前：<code>Fits</code>（「当てはまる」）は <code>MatchesGradedSpace</code> に変わった。</p></li>
 </ul>
 </div>

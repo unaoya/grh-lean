@@ -666,7 +666,6 @@ def productDatum {a : Type} [Fintype a]
       invariantTraceChar ϑ j Λ x.toCols₁ else 0
 
 -- Keeps definitional checks from unfolding `Finset.univ`.
-seal Finset.univ in
 /-- Let `D` be admissible data, `ϑ` a twist, `j` a lift index, `W_j = D.spaceW j`, and `V″` the
 standard definite space on `FirstFactorIndex j`, which contains the indices of `W_j` through
 `.trans .inl .inl`. Let `w` be a finite family of rows modulo `ϖ²` (`ϖ` the product of the chosen

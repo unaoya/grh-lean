@@ -22,19 +22,16 @@ open MeasureTheory Matrix DiscreteSeries
 
 variable {P : Parameters} (D : Data P)
 
-seal Finset.univ in
 /-- The vector of the local average forming the Bessel function at `v`. -/
 noncomputable def besselPeriodVector (v : D.Φ) : EuclideanSpace ℂ (D.filling.besselSystem v).Index :=
   unitarySchurVector (𝔰 := D.shape) (fun _ : Unit ↦ D.columnCount v) (D.besselValueParameter v)
 
-seal Finset.univ in
 /-- The scalar used to normalize the local Bessel average. -/
 noncomputable def besselPeriodScale (v : D.Φ) : ℝ :=
   letI : SignFrame D.shape.J₁ (D.signsY 0 ·) := D.unitarySignFrameY.toSignFrame
   besselAverageNormalization (ε := D.signsY 0) (D.paramW v) (D.filling.besselSystem v).rep
     (D.besselAveragePoint v) (D.besselPeriodVector v)
 
-seal Finset.univ in
 lemma besselPeriodAverage_spec (v : D.Φ) (y : D.shape.G₁) :
     letI : SignFrame D.shape.J₁ (D.signsY 0 ·) := D.unitarySignFrameY.toSignFrame
     Integrable (besselIntegrand (ε := D.signsY 0) (D.paramW v) (D.filling.besselSystem v).rep

@@ -131,7 +131,6 @@ def lastPathPairingDenominator : ℕ :=
   ∏ τ : D.Φ, (D.M ^ D.natB * D.q₁) ^ (D.m * (D.lastPathBranchingExponent τ).natAbs)
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.univ in
 /-- The pairing `lastPathPairing v' v = v' ⬝ᵥ lastPathBranching *ᵥ v` of the two halves at the
 middle of the last path, given by an integer branching matrix, is cleared by one natural number
 `N ≠ 0`. For every twist `ϑ` and every prime `p` prime to the norm

@@ -213,7 +213,6 @@ lemma exists_gluingLattices :
   exact ⟨L, fun s ↦ hL s (Finset.mem_univ s)⟩
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.univ in
 /-- The lattice at the twist `ϑ` with the same point as the supplied lattice for the residue
 matrix `i.1` at the trivial twist. -/
 def glueLattice (L : GluingLattices j) (i : ChoiceIndex j) :

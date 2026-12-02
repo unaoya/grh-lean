@@ -93,7 +93,6 @@ lemma IsMarked.norm_baseChange_atUniformizer (hΛ : D.IsMarked Λ) {l : FinPlace
   split_ifs <;> simp_all [norm_p_eq_inv, NeZero.ne]
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.univ in
 /-- The transfer polynomial at a marked prime of norm `z ^ 2`. Its coefficients are integral
 at the given `p`-adic place. -/
 noncomputable def IsMarked.liftHeckePolynomial {p : ℕ} [hp : Fact p.Prime] [PadicPlace p]

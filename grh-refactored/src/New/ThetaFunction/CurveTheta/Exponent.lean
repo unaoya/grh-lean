@@ -94,11 +94,10 @@ lemma ne_zero_of_norm_eq_rpow {p : ℕ} [Fact p.Prime] {x : ℂ_[p]} {r : ℝ}
   rw [← norm_pos_iff, hx]
   exact Real.rpow_pos_of_pos (Nat.cast_pos.2 (Fact.out : p.Prime).pos) _
 
-/-- The coefficientwise integral series in `exists_seriesToCp_eq_and_C_dvd_sub`.
-The bound certifies membership of each coefficient in the valuation ring. -/
+/-- Read the coefficients of `F` over the valuation ring when their norms are at most one. -/
 noncomputable def integralCoeffSeries {p : ℕ} [Fact p.Prime] (F : ℂ_[p]⟦X⟧)
     (hF : ∀ n : ℕ, ‖coeff n F‖ ≤ 1) : (valRingCp p)⟦X⟧ :=
-  PowerSeries.mk fun n ↦ ⟨coeff n F, hF n⟩
+  integralCoefficients F (mem_range_seriesToCp.2 hF)
 
 /-- Each coefficient of `F` has norm at most one when its difference from the corresponding
 integral coefficient of `G` has norm at most `‖π.val‖`. -/
@@ -116,10 +115,9 @@ lemma integralCoeffSeries_congruent {p : ℕ} [Fact p.Prime] {π : valRingCp p} 
     let Ξ := integralCoeffSeries F (norm_coeff_le_one_of_congruent h)
     seriesToCp Ξ = F ∧ C π ∣ Ξ - G := by
   constructor
-  · ext n
-    simp [integralCoeffSeries, coeff_seriesToCp]
+  · exact integralCoefficients_spec _ _
   · refine C_dvd_iff_dvd_coeff.2 fun n ↦ dvd_iff_norm_le.2 ?_
-    simpa [integralCoeffSeries] using h n
+    simpa [integralCoeffSeries, integralCoefficients] using h n
 
 section Numbers
 variable {p : ℕ} [Fact p.Prime] {d : ℕ} [PrimeSevenModEight d]
@@ -284,11 +282,14 @@ lemma classRemainder_spec {i : ℕ} (hi : i < primeNorm d p - 1)
     subst_add hT, subst_smul hT, subst_mul hT, subst_pow hT, subst_pow hT, subst_X hT]
   rfl
 
-/-- The leading coefficient of the congruence-class component of the Frobenius quotient. -/
+/-- The coefficient of degree `leastFlatDegree d p` in the Frobenius quotient
+written in the formal parameter. -/
 noncomputable def exponentLeadingCoeff (hp : chiK d p ≠ 1) : valRingCp p :=
   C.classLeadingCoeff (C.negLogThetaFrobeniusQuotient_spec hp).1 (leastFlatDegree d p)
 
-/-- The tail of the same component, expressed in the formal parameter. -/
+/-- The part of the Frobenius quotient in degrees congruent to `leastFlatDegree d p`
+after removing that leading term and dividing by the formal parameter to the power
+`leastFlatDegree d p + (primeNorm d p - 1)`. -/
 noncomputable def exponentFrobeniusTail (hp : chiK d p ≠ 1) : ℂ_[p]⟦X⟧ :=
   C.classRemainder (C.negLogThetaFrobeniusQuotient_spec hp).1 (leastFlatDegree d p)
 
@@ -337,7 +338,8 @@ lemma exponentFrobeniusTail_spec (hp : chiK d p ≠ 1) :
     congruencePart_smul] at h_frob_part
   exact h_frob_part.trans (congrArg (fun f : ℂ_[p]⟦X⟧ ↦ ιₚ (piPrime d p) • f) h_part)
 
-/-- Rescale the Frobenius tail and read its coefficients in the valuation ring. -/
+/-- Multiply the integral lift of the rescaled Frobenius tail by `Y ^ (i₀ + q_p - 1)`,
+where `i₀ = leastFlatDegree d p` and `q_p = primeNorm d p`. -/
 noncomputable def scaledExponentFrobeniusTail {ϖ : ℂ_[p]}
     (Y : (valRingCp p)⟦X⟧) (hp : chiK d p ≠ 1)
     (hϖ : ‖ϖ‖ ≤ p ^ (-varpiValuation d p)) : (valRingCp p)⟦X⟧ :=
@@ -384,7 +386,8 @@ lemma scaledExponentFrobeniusTail_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
       simp only [map_mul, map_pow, smul_pow, smul_mul_assoc]
       module
 
-/-- The integral leading coefficient after normalization in the exponent's functional equation. -/
+/-- The leading coefficient of the Frobenius quotient multiplied by the unit
+`-π_p * ϖ ^ i₀ / (q_p * (ϖ ^ (p + 1) / p))`, with `i₀ = leastFlatDegree d p`. -/
 noncomputable def exponentCongruenceCoeff {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1)
     (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p)) : valRingCp p :=
   let u : ℂ_[p] := -(ιₚ (piPrime d p) * ϖ ^ leastFlatDegree d p /
@@ -398,8 +401,9 @@ noncomputable def exponentCongruenceCoeff {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1)
 split in `ℚ(√-d)`. The numbers `π_p = piPrime d p`, `q_p = primeNorm d p`,
 `i₀ = leastFlatDegree d p`, `ρ_p = varpiValuation d p` are `√-d`, `p`, `2`, `1 / (2 p - 2)` if
 `p = d`, and `p`, `p²`, `p + 1`, `1 / (p² - 1)` if `p` is inert. If `‖ϖ‖ = p ^ (-ρ_p)` and
-`T(ϖ z) = ϖ Y` with `Y ∈ 𝒪[[z]]`, then there is `λ ∈ 𝒪` with
-`(1 - π_p ^ n / q_p) [z ^ n] Ξ₁ ≡ λ [z ^ n] Y ^ i₀` modulo `π_p 𝒪` for all `n`. -/
+`T(ϖ z) = ϖ Y` with `Y ∈ 𝒪[[z]]`, then
+`(1 - π_p ^ n / q_p) [z ^ n] Ξ₁ ≡ λ [z ^ n] Y ^ i₀` modulo `π_p 𝒪` for all `n`,
+with `λ = C.exponentCongruenceCoeff hp hϖ`. -/
 lemma exponentCongruenceCoeff_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
     (hp : chiK d p ≠ 1) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
     (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y) :
@@ -488,7 +492,8 @@ lemma norm_coeff_exponentSeries_sub_le_of_inert {ϖ : ℂ_[p]} {Y : (valRingCp p
   exact C.norm_coeff_exponentSeries_sub_le hp (by omega)
     (by simpa only [h_degree, coeff_smul, smul_eq_mul] using hl n)
 
-/-- The exponent series read over the valuation ring at an inert prime. -/
+/-- At an inert prime, read `exponentSeries ϖ` over the valuation ring.
+Its residue is `λ • Y ^ (p + 1)`, as in `integralExponentOfInert_spec`. -/
 noncomputable def integralExponentOfInert {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
     (h_inert : chiK d p = -1) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
     (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y) : (valRingCp p)⟦X⟧ :=
@@ -551,7 +556,8 @@ lemma norm_coeff_exponentSeries_sub_le_of_ramified {ϖ : ℂ_[p]} {Y : (valRingC
   · rw [ite_eq_right hn, mul_zero, sub_zero]
     exact C.norm_coeff_exponentSeries_sub_le hp (by omega) (hl n)
 
-/-- The exponent series read over the valuation ring at the ramified prime. -/
+/-- At a ramified prime, read `exponentSeries ϖ` over the valuation ring.
+Its residue is `λ • (Y ^ 2 - half • X ^ 2)`, as in `integralExponentOfRamified_spec`. -/
 noncomputable def integralExponentOfRamified {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
     (hd : p = d) (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p))
     (hY : rescale ϖ C.formalParam = ϖ • seriesToCp Y)
@@ -577,9 +583,19 @@ end CMLattice
 section Reduction
 variable {p : ℕ} [Fact p.Prime] {d : ℕ} [PrimeSevenModEight d] [PadicPlace p]
 
+/-- Two power series agree modulo `a` coefficient by coefficient exactly when `C a` divides
+their difference. -/
+lemma map_quotient_span_singleton_eq_iff {R : Type*} [CommRing R] (a : R) (F G : R⟦X⟧) :
+    F.map (Ideal.Quotient.mk (Ideal.span {a})) = G.map (Ideal.Quotient.mk (Ideal.span {a})) ↔
+      C a ∣ F - G := by
+  simp only [PowerSeries.ext_iff, coeff_map, Ideal.Quotient.eq, Ideal.mem_span_singleton,
+    C_dvd_iff_dvd_coeff, map_sub]
+
+/-- Reduction modulo `π_p` of two series agrees if and only if their difference is divisible by
+the constant series `C π_p`. -/
 lemma map_reducePiPrime_eq_iff {F G : (valRingCp p)⟦X⟧} :
-    F.map (reducePiPrime d) = G.map (reducePiPrime d) ↔ C (piPrimeInt d) ∣ F - G := by
-  simp only [PowerSeries.ext_iff, coeff_map, reducePiPrime_eq_iff, C_dvd_iff_dvd_coeff, map_sub]
+    F.map (reducePiPrime d) = G.map (reducePiPrime d) ↔ C (piPrimeInt d) ∣ F - G :=
+  map_quotient_span_singleton_eq_iff (piPrimeInt d) F G
 
 open scoped Classical in
 /-- Let `Y ≡ ∑_j z ^ q_p ^ j` modulo `π_p`, where `q_p = primeNorm d p` and `π_p = piPrimeInt d`.
@@ -712,8 +728,8 @@ lemma CMLattice.inertExponentTsum_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
       using C_dvd_iff_dvd_coeff.1 h_dvd (p + 1)
 
 open scoped Classical in
-/-- At a ramified prime, the formal parameter squared reduces to the square of the
-series of prime powers. -/
+/-- At a ramified prime the congruence `Y ≡ ∑ⱼ X^(p^j)` modulo `π_p` gives
+`Y² ≡ (∑ⱼ X^(p^j))²` modulo `π_p`. -/
 lemma ramifiedFormalSeries_sq_congruent {Y : (valRingCp p)⟦X⟧} (hd : p = d)
     (hY : ∀ n : ℕ, piPrimeInt d ∣ coeff n Y - if ∃ j : ℕ, n = primeNorm d p ^ j then 1 else 0) :
     PowerSeries.C (piPrimeInt d) ∣ Y ^ 2 - primePowerSeries (valRingCp p) p Set.univ ^ 2 := by
@@ -721,7 +737,7 @@ lemma ramifiedFormalSeries_sq_congruent {Y : (valRingCp p)⟦X⟧} (hd : p = d)
   exact C_dvd_sq_sub_primePowerSeries_univ_sq hY hq
 
 open scoped Classical in
-/-- The coefficient of degree two of the squared formal parameter is one modulo the prime. -/
+/-- At a ramified prime, `coeff 2 (Y ^ 2) ≡ 1` modulo `π_p`. -/
 lemma ramifiedFormalSeries_coeff_two {Y : (valRingCp p)⟦X⟧} (hd : p = d)
     (hY : ∀ n : ℕ, piPrimeInt d ∣ coeff n Y - if ∃ j : ℕ, n = primeNorm d p ^ j then 1 else 0) :
     piPrimeInt d ∣ 1 - coeff 2 (Y ^ 2) := by
@@ -758,7 +774,8 @@ lemma CMLattice.ramifiedExponentTsum_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X�
   rw [(hasSum_primePowerSeries_univ_sq_sub hp_ne_two h_half l).tsum_eq]
   exact dvd_sub_smul_of_dvd_sub hΞ_congr (by rwa [sub_sub_sub_cancel_right])
 
-/-- The inverse of two in the valuation ring at an odd prime. -/
+/-- The element `2⁻¹` of the valuation ring at an odd prime.
+It satisfies `2 * integralHalfOfOddPrime hp = 1`. -/
 noncomputable def integralHalfOfOddPrime (hp : p ≠ 2) : valRingCp p :=
   ⟨(2 : ℂ_[p])⁻¹, by
     have h_coprime : p.Coprime 2 := (Nat.coprime_primes Fact.out Nat.prime_two).2 hp
@@ -772,7 +789,8 @@ lemma two_mul_integralHalfOfOddPrime (hp : p ≠ 2) : 2 * integralHalfOfOddPrime
   change 2 * (2 : ℂ_[p])⁻¹ = 1
   exact mul_inv_cancel₀ (by norm_num)
 
-/-- The integral exponent at a given scale root, computed in the ramified or inert case. -/
+/-- The integral lift of the exponent series at the scale root `ϖ`, using
+`integralExponentOfRamified` for `p = d` and `integralExponentOfInert` otherwise. -/
 noncomputable def CMLattice.integralExponentAtRoot {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1)
     (h_root : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
     (valRingCp p)⟦X⟧ :=
@@ -783,7 +801,9 @@ noncomputable def CMLattice.integralExponentAtRoot {ϖ : ℂ_[p]} (hp : chiK d p
   else
     C.integralExponentOfInert ((ramified_or_inert hp).resolve_left (fun h_eq ↦ hd h_eq.1)).2.1 h.1 h.2.1
 
-/-- The coefficients of the coupling terms in the reduction of the integral exponent. -/
+/-- At an inert prime each coupling coefficient is `λ = exponentCongruenceCoeff hp hϖ`.
+At a ramified prime it is `λ / 2` for `(e, j) = (0, 0)`, `λ` for `e = 0 < j`,
+and `2 * λ` for `e > 0`. -/
 noncomputable def CMLattice.exponentCouplingCoefficient {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1)
     (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p)) (e j : ℕ) : valRingCp p :=
   let l := C.exponentCongruenceCoeff hp hϖ
@@ -792,8 +812,10 @@ noncomputable def CMLattice.exponentCouplingCoefficient {ϖ : ℂ_[p]} (hp : chi
     else 2 * l
   else l
 
-/-- At the chosen scale root, theta factors into an integral series times the exponential of
-the integral exponent. Its reduction has the specified coupling coefficients. -/
+/-- At the scale root `ϖ`, the rescaled theta series is `W * exp(c_ϖ Ξ)`, with `W` and `Ξ`
+integral and `c_ϖ = ϖ ^ (p + 1) / p`. Modulo `π_p`, `Ξ` is the sum of the coupling terms
+`(X ^ p ^ e * X) ^ p ^ j`. For inert `p`, the coefficients of the terms with odd `e` and `j = 0`
+are units. -/
 theorem CMLattice.exponentAtRoot_spec {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1)
     (h_root : ϖ ^ (primeNorm d p - 1) = (piPrimeInt d * -C.piPrimeLeadingUnit⁻¹ : valRingCp p)) :
     let hϖ := (C.scaledFormalSeries_spec h_root).1

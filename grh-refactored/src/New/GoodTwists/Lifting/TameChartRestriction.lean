@@ -1,6 +1,6 @@
 module
 
-public import New.GoodTwists.Lifting.TameCharts
+public import New.GoodTwists.Lifting.TameChartData
 
 /-!
 # Crystallinity over a tame chart

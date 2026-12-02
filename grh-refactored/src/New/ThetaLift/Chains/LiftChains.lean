@@ -52,14 +52,16 @@ variable {E : Type} {M : Type*} [Field E] [CMType E] [AddCommGroup M] [Module �
   {e : ℕ → NumberField.InfinitePlace E → ℤ} {K : (j : ℕ) → Subgroup (Gf E (n j))}
   (k : ∀ j : ℕ, Kernel (n j) (n (j + 1)) κ (e j) (e (j + 1)) (K j) (S j)) [∀ j, IsLevel (K j)]
 
-/-- The chain of j theta lifts with data Φ_0, …, Φ_{j−1}. It is the composite linear map from
-algebraic forms of stage 0 to algebraic forms of stage j. The forms `AlgForm (n j) κ (e j)` of
-stage j are the smooth functions on `Gf E (n j)` that transform under the rational points by the
-weight with `κ τ h` columns of height `h` and the power `e j τ` of the determinant at `τ`. -/
+/-- The chain of `j` lifts is `L_{j-1} ∘ ⋯ ∘ L₀`, with `L_i = (k i).lift (Φ i)`.
+It maps algebraic forms of stage 0 to those of stage `j`. The forms `AlgForm (n j) κ (e j)`
+are smooth functions on `Gf E (n j)` that transform under rational points with weight given
+by `κ τ h` columns of height `h` and determinant exponent `e j τ` at `τ`. -/
 def chain (Φ : (j : ℕ) → S j) : ∀ j : ℕ, AlgForm (n 0) κ (e 0) →ₗ[ℂ] AlgForm (n j) κ (e j) :=
   compUpTo fun j ↦ (k j).lift (Φ j)
 
-/-- Equivariance of the chain of lifts. For each `j`, `k j` is a theta kernel with data `S j` from
+/-- Simultaneously moving the input by `a 0` and factor `i` by `ω(a i, a (i + 1))`
+moves the output of the chain by `a m`.
+For each `j`, `k j` is a theta kernel with data `S j` from
 algebraic forms on `Gf E (n j)` of weight `(κ, e j)` to forms on `Gf E (n (j + 1))` of weight
 `(κ, e (j + 1))`. Its lift `(k j).lift` sends a datum and a form to the lifted form. Its action
 `(k j).ω` is an action of `Gf E (n j) × Gf E (n (j + 1))` on `S j`. The chain `lift` applies the
@@ -93,7 +95,9 @@ theorem TensorChain.lift_kernelLift_map_omega [WeilData E] (a : ∀ j : ℕ, Gf 
       TensorProduct.ext' (M := S m) (N := TensorChain S m) h_tmul
     exact LinearMap.congr_fun h_maps t
 
-/-- Moving an element to the source of a chain of lifts. Let `z i` lie in the group of stage `i`,
+/-- The chain takes the same value on `φ` and on `algFormRep κ (e 0) (z 0) φ`
+when the paired actions are trivial and the specified action on factor `j` fixes the tensor.
+Let `z i` lie in the group of stage `i`,
 with `ω(z i, z (i + 1)) = 1` for every lift, let `t` be any tensor of the data of the first `m`
 lifts, and let `j < m`. If `ω(1, z (j + 1))`, acting alone on the factor of the lift from stage
 `j` to stage `j + 1`, fixes `t`, then the chain with data `t` has the same value at `φ` and at
@@ -133,8 +137,8 @@ lemma chain_equivariant [WeilData E] {φ : AlgForm (n 0) κ (e 0)}
   have h_fix : algFormRep κ (e 0) (a 0).val φ = φ := by simpa using hφ (a 0)
   simpa [chain, h_fix] using lift_kernelLift_map_omega k (fun i : ℕ ↦ (a i).val) φ j (pure Φ j)
 
-/-- The chain of p pairs of theta lifts, the i-th pair with datum Φ_i in S_{2i} ⊗ S_{2i+1}: a
-linear map from forms of stage 0 to forms of stage 2p. -/
+/-- The chain of `p` pairs is `B_{p-1} ∘ ⋯ ∘ B₀`, with
+`B_i = liftInPairs (fun j ↦ (k j).lift) i (Φ i)`. It maps stage 0 to stage `2 * p`. -/
 def doubleLiftChain (Φ : (j : ℕ) → S (2 * j) ⊗[ℂ] S (2 * j + 1)) :
     ∀ p : ℕ, AlgForm (n (2 * 0)) κ (e (2 * 0)) →ₗ[ℂ] AlgForm (n (2 * p)) κ (e (2 * p)) :=
   compUpTo fun i ↦ liftInPairs (fun j ↦ (k j).lift) i (Φ i)
@@ -175,6 +179,7 @@ def classPoints {m : ℕ} (c : ∀ j : Fin m, StdClasses (K j)) (g : ∀ j : ℕ
   if h : j < m then (c ⟨j, h⟩).out else g j
 
 omit [∀ j, IsLevel (K j)] in
+/-- The class representatives occupy stages below `m`. At stage `j ≥ m` the point is `g j`. -/
 lemma classPoints_of_le {m j : ℕ} (c : ∀ j : Fin m, StdClasses (K j)) (g : ∀ j : ℕ, Gf E (n j))
     (h_le : m ≤ j) : classPoints c g j = g j := dite_eq_right h_le.not_gt
 

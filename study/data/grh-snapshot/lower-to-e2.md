@@ -2,7 +2,7 @@
 
 根（上界の不等式）：`integral_forms_long_of_targetIndexNorm_le`。目標（箱）：`CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq`（ThetaLift.PairLifts.PairLiftConjugateNorm:325）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 6348。そのうち**橋**（根から目標への道の上）3（行数 228）。目標に届く根：`integral_forms_long_of_targetIndexNorm_le`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 6359。そのうち**橋**（根から目標への道の上）3（行数 228）。目標に届く根：`integral_forms_long_of_targetIndexNorm_le`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -27,15 +27,15 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `LowerBound.RegularFamily` | 12 | 3592 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.AuxiliaryFormSpanning` | 7 | 2538 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.ComparisonOperators` | 7 | 2100 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.HeckeValues` | 20 | 1686 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.AuxiliaryForms` | 4 | 1506 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.ChainDeterminants` | 4 | 1467 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.ChainVolumeReciprocal` | 7 | 1320 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.RegularFamily` | 12 | 3602 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.AuxiliaryFormSpanning` | 7 | 2548 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.ComparisonOperators` | 7 | 2110 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.HeckeValues` | 20 | 1688 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.AuxiliaryForms` | 4 | 1516 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.ChainDeterminants` | 4 | 1477 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.ChainVolumeReciprocal` | 7 | 1329 | integral_forms_long_of_targetIndexNorm_le |
 | `LowerBound.SingleLiftVolumeReciprocal` | 6 | 807 | integral_forms_long_of_targetIndexNorm_le |
-| `ThetaLift.LowerRow` | 6 | 634 | integral_forms_long_of_targetIndexNorm_le |
+| `ThetaLift.LowerRow` | 6 | 635 | integral_forms_long_of_targetIndexNorm_le |
 | `LowerBound.TheoremC` | 6 | 516 | integral_forms_long_of_targetIndexNorm_le |
 | `ThetaLift.PairLifts` | 18 | 466 | integral_forms_long_of_targetIndexNorm_le |
 | `AutomorphicForm.FormSpaces` | 7 | 312 | integral_forms_long_of_targetIndexNorm_le |
@@ -46,7 +46,7 @@ flowchart TD
 | `LowerBound.Chain` | 4 | 238 | integral_forms_long_of_targetIndexNorm_le |
 | `YoungDiagram.Grids` | 2 | 195 | integral_forms_long_of_targetIndexNorm_le |
 | `NumberTheory.Twists` | 26 | 169 | integral_forms_long_of_targetIndexNorm_le |
-| `ThetaFunction.IntegralVacuum` | 1 | 164 | integral_forms_long_of_targetIndexNorm_le |
+| `ThetaFunction.IntegralVacuum` | 1 | 165 | integral_forms_long_of_targetIndexNorm_le |
 | `ThetaFunction.SpaceTheta` | 3 | 161 | integral_forms_long_of_targetIndexNorm_le |
 | `NumberTheory.Sizes` | 1 | 155 | integral_forms_long_of_targetIndexNorm_le |
 | `AutomorphicForm.Levels` | 2 | 130 | integral_forms_long_of_targetIndexNorm_le |

@@ -18,9 +18,9 @@ public import New.NumberTheory.Field.CyclotomicFrames
 * `New.CMLattice.twistedTranslateThetaProdQuotient_spec`: a product of translates of `θ` by
   `δ`-division points, taken at `δ̄ z`, is a power of a product of copies of `θ` times an integral
   series.
-* `New.Parameters.exists_isVacuumExpansion`: the integral vacuum is an integral combination of
-  translates of a vector whose theta function is a product of copies of `θ` along a tight frame;
-  `New.Parameters.IsVacuumExpansion` collects the properties of this expansion.
+* `New.Parameters.isVacuumExpansion_of_fourierRepresentatives`: the integral vacuum is an
+  integral combination of translates of a product of copies of `θ` along a tight frame.
+  `New.Parameters.IsVacuumExpansion` gives the properties of this expansion.
 * `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`: the theta function of standard data of
   level `δ ≠ 0`, taken at `δ̄ (√(2π / √d) / Ω₀) z` with `d` and `Ω₀` as below, is the power `δ δ̄`
   of the product of `θ` along a resolution of the identity times an integral series in the
@@ -143,6 +143,7 @@ open Space Fintype QuadField CMLattice
 section RationalTranslates
 variable {P : Parameters} {s : ℕ} {n : Type} {p : ℕ} [Fact p.Prime]
 
+/-- A denominator coprime to the prime `p` is nonzero. -/
 lemma ne_zero_of_prime_coprime {k : ℕ} (hk : p.Coprime k) : k ≠ 0 := by
   rintro rfl
   simp [(Fact.out : p.Prime).ne_one] at hk
@@ -183,7 +184,7 @@ lemma coprimeDenominator_of_mem_integralAfter_spec {x : n → 𝔸f (P.E s)}
     (hx : x ∈ integralAfter (1 : 𝓞 P.K) fun u : FinPlace (P.E s) ↦ ↑p ∈ u.asIdeal) :
     let m := finiteAdeleCoprimeDenominator p x
     p.Coprime m ∧ ∀ c : n, m * x c ∈ Ô (P.E s) :=
-  finiteAdeleCoprimeDenominator_spec fun c u hu ↦ by simpa using hx c u hu
+  finiteAdeleCoprimeDenominator_spec (mem_integralAfter_one_iff.1 hx)
 
 omit [Fact (Nat.Prime p)] in
 /-- A finite family of rational translates preserves the Weil vectors translated by the given
@@ -228,8 +229,11 @@ lemma rationalTranslationDenominator_spec {δ : 𝓞 P.K} {γ : n → P.E s}
       (finiteImage (fun c ↦ algebraMap P.K (P.E s) δ * γ c))
     p.Coprime m ∧ ∀ c : n, finiteImage id (m * (algebraMap P.K (P.E s) δ * γ c)) ∈ Ô (P.E s) := by
   have h_scaled : finiteImage (fun c ↦ algebraMap P.K (P.E s) δ * γ c) ∈
-      integralAfter (1 : 𝓞 P.K) fun u : FinPlace (P.E s) ↦ ↑p ∈ u.asIdeal := fun c u hu ↦ by
-    simpa [finiteImage, mul_left_comm, mul_assoc] using hγ c u hu
+      integralAfter (1 : 𝓞 P.K) fun u : FinPlace (P.E s) ↦ ↑p ∈ u.asIdeal := by
+    refine mem_integralAfter_one_iff.2 fun c u hu ↦ ?_
+    change Valued.v (evalAt u (finiteImage (algebraMap P.K (P.E s) δ • γ) c)) ≤ 1
+    rw [map_smul]
+    exact hγ c u hu
   obtain ⟨hm, h_clear⟩ := coprimeDenominator_of_mem_integralAfter_spec h_scaled
   exact ⟨hm, fun c ↦ by simpa [finiteImage, mul_left_comm] using h_clear c⟩
 
@@ -318,8 +322,8 @@ lemma intVacuum_eq_sum_smul_vacElem {V : Space (E P s) n ε} {Y : Type} [Fintype
 
 variable {V : Space (E P s) n ε} [V.IsStd] [PadicPlace p]
 
-/-- The integral phase of the finite Heisenberg operator on a translate.
-Extracted by evaluating the additive character on the quadratic correction. -/
+/-- The integral scalar obtained by applying the self-dual additive character to
+`traceOneAdele * half * (star x ⬝ᵥ x) + half * (star y ⬝ᵥ x)`. -/
 noncomputable def heisenbergTranslationPhase (x y : n → 𝔸f (P.E s)) : embValRing (p := p) :=
   let z : 𝔸f (P.E s) :=
     stdLattice.traceOneAdele * stdLattice.half * star x ⬝ᵥ x + stdLattice.half * star y ⬝ᵥ x
@@ -369,8 +373,8 @@ structure IsVacuumExpansion (b : ℕ) {I : Type} [Fintype I] (w : I → P.E s) (
         (-(P.cmPeriod / b * ∑ τ : InfinitePlace (P.E s), Φ τ (γ i.2) * conj (Φ τ (w i.1))))
         P.cmCurve.θ)).subst (linearSeries (c • dagger (resolutionVectors w b i)))
 
-/-- The weight of a Fourier point is the value of the integral vacuum divided by the index of
-the period lattice. -/
+/-- The Fourier point weight at `pt` is the integral vacuum evaluated at the finite image of
+`pt`, multiplied by `(b²)^(-card (InfinitePlace (P.E s) × n))`. -/
 noncomputable def vacuumExpansionWeight (V : Space (P.E s) n ε) (b : ℕ) (pt : n → P.E s) : ℂ :=
   (((b * b : ℕ) : ℂ) ^ card (InfinitePlace (P.E s) × n))⁻¹ * intVacuum V (finVec (finiteImage pt))
 
@@ -441,32 +445,28 @@ lemma intVacuum_eq_sum_of_fourierRepresentatives {b : ℕ} (hb : p.Coprime b) {F
 end VacuumExpansion
 
 open scoped Pointwise in
-/-- The integral vacuum `intVacuum V` of a standard space `V` has an expansion along a tight frame,
-`IsVacuumExpansion p V b w F y a`. There are vectors `w i` in `𝔞₀` whose matrix
-`(∑ τ(w i) conj σ(w i))` is `b²` times the identity, with `b` prime to `p`. There is a vector `F` in
-the finite part of `𝒮 V`, and there are points `y j` with `b y j` integral. The integral vacuum is a
-combination, with coefficients `a j` in `embValRing`, of the translates of `F` by the `y j`. -/
-lemma exists_isVacuumExpansion {P : Parameters} {s : ℕ} {n : Type} (p : ℕ) [Fact p.Prime]
-    [Fintype n] [DecidableEq n] {ε : n → ℤˣ} (V : Space (E P s) n ε) [V.IsStd] [PadicPlace p] :
-    ∃ (b : ℕ) (I : Type) (_ : Fintype I) (w : I → P.E s) (F : 𝒮 V)
-      (J : Type) (_ : Fintype J) (y : J → n → 𝔸f (P.E s)) (a : J → embValRing),
-      IsVacuumExpansion p V b w F y a := by
-  let useOrbit := decide (p ∣ P.q₁ s)
-  let b := squareFrameBase P s useOrbit
-  let I := squareFrameIndex P s useOrbit
-  let w : I → P.E s := squareFrameVector P s useOrbit
-  obtain ⟨hb, hw⟩ : p.Coprime b ∧ IsTightFrame w 1 (b * b) := squareFrameVector_spec P s p
+/-- For a tight frame of length `b²` prime to `p`, reconstruct the vacuum expansion using the
+given Fourier representatives and a point `q` at which the theta function of the vacuum is nonzero.
+The expansion points are the finite images of `period - pt`. -/
+lemma isVacuumExpansion_of_fourierRepresentatives {P : Parameters} {s : ℕ} {n : Type}
+    (p : ℕ) [Fact p.Prime] [Fintype n] [DecidableEq n] {ε : n → ℤˣ}
+    (V : Space (E P s) n ε) [V.IsStd] [PadicPlace p] {b : ℕ} (hb : p.Coprime b)
+    {I : Type} [Fintype I] {w : I → P.E s} (hw : IsTightFrame w 1 (b * b))
+    {Y Γ : Type} [Fintype Y] [Fintype Γ] {pt : Y → n → P.E s} {period : Γ → n → P.E s}
+    (hpt : IsRepresentativeSystem pt ((b : P.E s)⁻¹ • idealLattice (P.E s) n)
+      (idealLattice (P.E s) n))
+    (hperiod : IsRepresentativeSystem period (idealLattice (P.E s) n)
+      (star (b : P.E s) • idealLattice (P.E s) n))
+    {q : InfinitePlace (P.E s) × n → ℂ} (hq : entireTheta V.vacElem q ≠ 0) :
+    let F := resolutionProductReconstruction V P.cmCurve (P.cmPeriod / conj ((b : 𝓞 P.K) : ℂ))
+      w (fun _ ↦ (1, 0, 0)) pt period (b * b) q
+    IsVacuumExpansion p V b w F (fun x : Y × Γ ↦ finiteImage (period x.2 - pt x.1))
+      (fun x : Y × Γ ↦ vacuumExpansionCoefficient V hb (pt x.1) (period x.2)) := by
   have hb_ne : b ≠ 0 := ne_zero_of_prime_coprime hb
   have h_area : P.cmCurve.area = ‖(P.cmPeriod : ℂ)‖ ^ 2 / (b * b : ℕ) * (b * b : ℕ) * √P.d / 2 := by
     simp [area_eq_of_eq_scaledIdeal latticeModule_cmCurve, hb_ne]
   have hb_norm : (b : 𝓞 P.K) * conj ((b : 𝓞 P.K) : ℂ) = (b * b : ℕ) := by simp
   have hbb_ne := mul_ne_zero hb_ne hb_ne
-  have hb_int : ((b : P.E s) : 𝔸f (P.E s)) ∈ Ô (P.E s) := by simp
-  have hb_norm_E : (b : P.E s) * star (b : P.E s) = (b * b : ℕ) := by simp
-  obtain ⟨Y, _, pt, hpt⟩ := exists_isRepresentativeSystem_inv_smul (n := n) hb_int hbb_ne hb_norm_E
-  obtain ⟨Γ, _, period, hperiod⟩ :=
-    exists_isRepresentativeSystem_star_smul (n := n) hb_int hbb_ne hb_norm_E
-  obtain ⟨q, hq⟩ := Function.ne_iff.1 V.entireTheta_vacElem_ne_zero
   -- All factors of `F` are `θ`, the monomial with exponents `(1, 0, 0)`.
   obtain ⟨hF, -, h_periods⟩ := resolutionProductReconstruction_spec V (w := w) b
     hbb_ne hb_norm hw (fun _ ↦ (1, 0, 0)) (by simp)
@@ -480,14 +480,12 @@ lemma exists_isVacuumExpansion {P : Parameters} {s : ℕ} {n : Type} (p : ℕ) [
   have hF_theta : IsThetaFunction ((b : P.E s) • idealLattice (P.E s) n) (entireTheta F) := h_periods
   have hF_value : V.θ F = 1 := by
     simpa [monomialSection, resolutionShift] using hF.theta_translate 0
-  let y (x : Y × Γ) := finiteImage (period x.2 - pt x.1)
-  let a (x : Y × Γ) := vacuumExpansionCoefficient V hb (pt x.1) (period x.2)
   obtain ⟨hy, h_vacuum⟩ := intVacuum_eq_sum_of_fourierRepresentatives hb hF_value hF_theta hpt
     (by simpa only [star_natCast] using hperiod)
-  refine ⟨b, I, inferInstance, w, F, Y × Γ, inferInstance, y, a,
+  refine
     { coprime := hb, isTightFrame := hw, mem_finitePart := hF.mem_finitePart,
       nsmul_mem_stdLattice := hy, intVacuum_eq_sum := h_vacuum,
-      jetSeries_eq_prod := fun γ c ↦ ?_ }⟩
+      jetSeries_eq_prod := fun γ c ↦ ?_ }
   -- `F` is a product along the frame; it remains to match the linear forms and the shifts.
   refine (hF.jetSeries_translate γ _).trans (Finset.prod_congr rfl fun i _ ↦ ?_)
   have h_form : resolutionFormCoeff (P.cmPeriod / conj ((b : 𝓞 P.K) : ℂ) / P.areaScale *
@@ -496,6 +494,7 @@ lemma exists_isVacuumExpansion {P : Parameters} {s : ℕ} {n : Type} (p : ℕ) [
     by_cases hx : x.2 = i.2 <;> simp [resolutionFormCoeff, dagger_resolutionVectors, hx, field]
   rw [h_form]
   simp [monomialSection, resolutionShift]
+
 
 variable {P : Parameters} {s : ℕ} {n : Type} {p : ℕ} [Fact p.Prime] [Fintype n] [DecidableEq n]
   {ε : n → ℤˣ} {V : Space (E P s) n ε} [V.IsStd] [PadicPlace p]

@@ -333,7 +333,6 @@ lemma congruenceScaledGauge_pos (h_over : γ ∈ S.termsOver c s c') (h_cell : S
   positivity
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.univ in
 /-- **Congruence and cut.** Let `γ`, `γ'` be rational terms over one block. Let `s` agree, let `x`
 be at most `S.frameIntersectionPlaceNormProd s`, the product of the norms of the places at which `s` meets, and let `j`,
 `j'` be the cell ranks of the terms: `S.HasCellRank j γ` puts `γ` in normal form from the index `j`

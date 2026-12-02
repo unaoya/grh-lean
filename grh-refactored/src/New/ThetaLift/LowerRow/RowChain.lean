@@ -152,8 +152,8 @@ def liftY (ϑ : D.TameChar) (j : ℕ) : D.FormY j →ₗ[ℂ] D.FormY (j + 1) :=
     formLift (thetaKernelY ϑ j) (typeKernel (D.paramY j) (D.signsY j))
       (typeKernel (D.paramY (j + 1)) (D.signsY (j + 1))) (datumY ϑ j)
 
-/-- The composite of the first j theta lifts along Y₀, …, Y_j for the twist ϑ, from forms of
-principal level at the chosen places on Y₀ to forms on Y_j. -/
+/-- Apply `liftY ϑ (j - 1) ∘ ⋯ ∘ liftY ϑ 0` to the underlying form of principal
+level on `Y₀` to obtain the form on `Y_j`. For `j = 0` the composition is the identity. -/
 def lowerChainUpTo (ϑ : D.TameChar) (j : ℕ) : D.PrincipalForm (D.spaceY 0) →ₗ[ℂ] D.FormY j :=
   compUpTo (liftY ϑ) j ∘ₗ (D.PrincipalForm (D.spaceY 0)).subtype
 

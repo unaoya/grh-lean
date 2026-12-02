@@ -52,7 +52,6 @@ variable {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {𝔰 : Shape}
   {j j' : Fin (𝔰.ϱ + 2)} {c c' : S.Classes} {γ γ' : S.G E} {s : S.ResidueGL} {x : ℕ}
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.univ in
 /-- **Gain.** Let `γ`, `γ'` be rational terms of cell ranks `j`, `j'` over one block: two classes
 `c`, `c'` and an element `s` of `S.ResidueGL` to which both reduce after translation to the lattices
 of the classes. Let `s` agree and let `x` be at most `S.frameIntersectionPlaceNormProd s`, the product of the norms of the

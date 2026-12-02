@@ -27,7 +27,7 @@ NODES = [
     ("③ 正規形を持つこと", "③", "Parameters.hasNormalForm_jetSeries_atRoot"),
     ("③ 辞書：(A) = (B)^N × 整な級数（ℂ_p で）", "③", "Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul"),
     ("③ 多変数の正規形", "③", "Parameters.hasNormalForm_atRoot"),
-    ("③ 真空の展開", "③", "Parameters.exists_isVacuumExpansion"),
+    ("③ 真空の展開", "③", "Parameters.isVacuumExpansion_of_fourierRepresentatives"),
     ("① テータ積のベクトルがある：(A) = (B)（ℂ で、一つのベクトル）", "①", "Parameters.exists_isThetaProduct"),
     ("θ° の尺度（choose）", "共通", SCALE),
     ("CM の主定理（Lib）", "共通", "CMLattice.exists_complexMultiplicationData"),

@@ -1,10 +1,10 @@
 ## grh-snapshot：一変数 `New.CMLattice.exponentAtRoot_spec` から多変数 `New.Parameters.hasNormalForm_atRoot` へ
 
-この段の New の宣言 171（一変数の正規形は除く）。モジュールごと：
+この段の New の宣言 172（一変数の正規形は除く）。モジュールごと：
 
 | モジュール | 宣言 | 行数 |
 |---|---:|---:|
-| `ThetaFunction.CurveTheta.Exponent` | 43 | 485 |
+| `ThetaFunction.CurveTheta.Exponent` | 44 | 505 |
 | `ThetaFunction.ThetaProducts.NormalForm` | 14 | 337 |
 | `ThetaFunction.CurveTheta.FrobeniusCongruence` | 8 | 140 |
 | `Setting.Parameters.FieldTower` | 28 | 128 |

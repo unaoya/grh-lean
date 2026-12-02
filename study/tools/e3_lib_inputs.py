@@ -57,7 +57,7 @@ def main():
               ("正規形の定義 `HasNormalForm`", "HasNormalForm"),
               ("一つの曲線の整数性 `twistedTranslateThetaProdQuotient_spec`", "CMLattice.twistedTranslateThetaProdQuotient_spec"),
               ("タイトなフレームから恒等の分解 `IsTightFrame.isResolution`", "IsTightFrame.isResolution"),
-              ("真空の展開 `exists_isVacuumExpansion`", "Parameters.exists_isVacuumExpansion")]
+              ("真空の展開 `isVacuumExpansion_of_fourierRepresentatives`", "Parameters.isVacuumExpansion_of_fourierRepresentatives")]
     js = parts[1][1]
     cj = g.closure([js])
     rows = [[lab, "○" if g.resolve(n) in cd else "—", "○" if g.resolve(n) in cj else "—"] for lab, n in checks]

@@ -149,6 +149,13 @@ lemma star_smul_orthonormalPart_dotProduct (c : A) (ω : 𝔰.BesselIndex → A)
   simp [star_mulVec_dotProduct, mulVec_smul, ← inverse_star_unit, star_levelUnit,
     IsHermitianUnit.conjTranspose_eq, -mulVec_mulVec, -fromRows_mulVec, mul_left_comm]
 
+/-- On a floor, the skew coordinate contributes 19 to the exponent and the vector volume
+contributes the two terms from the size bound at 17. -/
+private lemma depthIntegralLossExponent_le (𝔰 : Shape) :
+    (17 + 2) + (99 * 𝔰.n * (17 + 6) + 99 * 𝔰.n * (17 + 4 + 1)) ≤ 4600 * 𝔰.n := by
+  have hn : 1 ≤ 𝔰.n := Nat.succ_pos _
+  omega
+
 /-- Let g lie in the box `F.boxSet` and let g⁻¹ y lie in the position ball (`Γ.positionsOfSize`).
 Consider the integral of depth^(-s) of e_a at the points g and n y, over the n in the Heisenberg
 group of floor a (measure `heisenbergMeasure a`) with n y in `Γ.closeBelow a g`. It is at most
@@ -185,10 +192,13 @@ lemma lintegral_heisenbergMeasure_inv_depth_le {g y : T.G} (hg : g ∈ F.boxSet)
       φ (F.orthonormalPartᴴ *ᵥ T.splitGram *ᵥ ω) ^ F.volumeExponent ∂floorVolume a.succ ≤
       Γ.loss ^ (99 * 𝔰.n * (17 + 6)) * Γ.loss ^ (99 * 𝔰.n * (17 + 4 + 1)) :=
     setLIntegral_orthonormalPart_le (.inl rfl) (hφ.lintegral_le (17 + 4))
-  -- The skew variable adds `17 + 2` to the exponent, and the sum is at most `4600 n` as `n ≥ 1`.
   rw [← one_mul (F.floorModulus a * _)]
-  refine lintegral_heisenbergMeasure_le (j := 17) F.levelUnit h_volume
-    fun t h_ne ↦ ?_
+  refine lintegral_heisenbergMeasure_le (j := 17) F.levelUnit h_volume (fun t h_ne ↦ ?_)
+    (hB := by
+      rw [← pow_add, ← pow_add]
+      gcongr
+      · exact Γ.one_le_loss
+      · exact depthIntegralLossExponent_le 𝔰)
   have h_close : P.heisenbergElem a t * y ∈ Γ.closeBelow a g := mem_of_indicator_ne_zero h_ne
   constructor
   · obtain ⟨ν, hν, h_pos⟩ := h_close

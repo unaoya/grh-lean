@@ -212,8 +212,10 @@ lemma IsThetaProduct.of_isResolutionProduct [DecidableEq n] {V : Space (P.E s) n
     simp +unfoldPartialApp [← h_coord, resolutionShift, resolutionFormCoeff, Fintype.prod_prod_type,
       Fintype.prod_sigma, Finset.prod_pow, zetaCoordThetaTranslate, zetaLinearSeries]
 
-/-- Use the given period representatives when constructing the theta product. -/
-lemma exists_isThetaProduct_of_fourierRepresentatives [DecidableEq n] (V : Space (P.E s) n ε) [V.IsStd] {C : CMLattice P.d}
+/-- The repeated powers of `ζ` reconstruct the theta product from the given Fourier
+representatives and any point where the vacuum theta function is nonzero. -/
+lemma isThetaProduct_of_fourierRepresentatives [DecidableEq n]
+    (V : Space (P.E s) n ε) [V.IsStd] {C : CMLattice P.d}
     {Ω : ℂˣ} {e : ℕ+} (he : Ω.val * e ∈ C.Λ) (h_area : C.area = ‖Ω.val‖ ^ 2 * √P.d / 2)
     {Y Γ : Type} [Fintype Y] [Fintype Γ] {points : Y → n → P.E s} {periods : Γ → n → P.E s}
     (hy : IsRepresentativeSystem points (((P.q₁ s * (e : ℕ) : P.E s))⁻¹ • idealLattice (P.E s) n)
@@ -221,17 +223,27 @@ lemma exists_isThetaProduct_of_fourierRepresentatives [DecidableEq n] (V : Space
     (hγ : IsRepresentativeSystem periods (idealLattice (P.E s) n)
       (star (P.q₁ s * (e : ℕ) : P.E s) • idealLattice (P.E s) n))
     {q : NumberField.InfinitePlace (P.E s) × n → ℂ} (hq : entireTheta V.vacElem q ≠ 0) :
-    ∃ F : 𝒮 V, IsThetaProduct V C Ω e F := by
-  -- For `δ = q₁ e` the frame consists of the repeated powers of `ζ`, and each factor is `θ`.
-  let δ : NumberField.RingOfIntegers P.K := P.q₁ s * e
-  let w (i : (Σ _ : Fin (P.q₁ s), Fin (P.q₁ s))) := P.ζ s ^ i.1.val
-  obtain ⟨hF, h_int, h_periods⟩ := resolutionProductReconstruction_spec V (w := w) δ
+    let δ : NumberField.RingOfIntegers P.K := P.q₁ s * e
+    let w (i : Σ _ : Fin (P.q₁ s), Fin (P.q₁ s)) := P.ζ s ^ i.1.val
+    IsThetaProduct V C Ω e
+      (resolutionProductReconstruction V C (Ω.val * e / starRingEnd ℂ δ)
+        w (fun _ ↦ (1, 0, 0)) points periods ((P.q₁ s * e) ^ 2) q) := by
+  intro δ w
+  let F := resolutionProductReconstruction V C (Ω.val * e / starRingEnd ℂ δ)
+    w (fun _ ↦ (1, 0, 0)) points periods ((P.q₁ s * (e : ℕ)) ^ 2) q
+  change IsThetaProduct V C Ω e F
+  obtain ⟨hF, h_int, h_periods⟩ := resolutionProductReconstruction_spec V
+    (N := (P.q₁ s * (e : ℕ)) ^ 2) (M := P.q₁ s * P.q₁ s) (w := w) δ
     (ne ((P.q₁ s * e) ^ 2)) (by simp [δ, sq]) (P.isTightFrame_zeta_pow s (P.q₁ s)).repeat_vectors
     (fun _ ↦ (1, 0, 0)) (by simp) he (by simp [h_area, field, ne])
     (reps := points) (periods := periods) (by simpa [δ] using hy) (by simpa [δ] using hγ) hq
   have h_scale : Ω.val * e / starRingEnd ℂ δ = Ω.val / P.q₁ s := by simp [δ, field]
-  refine ⟨_, IsThetaProduct.of_isResolutionProduct ?_ h_int ?_⟩
-  · simpa [h_scale, w, monomialSection] using hF
+  change IsResolutionProduct V C (Ω.val * e / starRingEnd ℂ δ) w 1
+    (fun _ ↦ C.monomialSection (1, 0, 0)) F at hF
+  refine IsThetaProduct.of_isResolutionProduct (F := F) (Ω := Ω) (e := e) ?_ h_int ?_
+  · rw [← h_scale]
+    change IsResolutionProduct V C (Ω.val * e / starRingEnd ℂ δ) w 1 (fun _ ↦ C.θ) F
+    simpa only [monomialSection, pow_zero, pow_one, mul_one] using hF
   · have hδ_E : algebraMap P.K (P.E s) δ = (P.q₁ s * (e : ℕ) : P.E s) := by simp [δ]
     rw [← hδ_E]
     exact h_periods
@@ -248,7 +260,7 @@ lemma exists_isThetaProduct [DecidableEq n] (V : Space (P.E s) n ε) [V.IsStd] {
   obtain ⟨Y, _, points, hy⟩ := exists_isRepresentativeSystem_inv_smul (n := n) hδ hN_ne hN
   obtain ⟨Γ, _, periods, hγ⟩ := exists_isRepresentativeSystem_star_smul (n := n) hδ hN_ne hN
   obtain ⟨q, hq⟩ := Function.ne_iff.1 V.entireTheta_vacElem_ne_zero
-  exact exists_isThetaProduct_of_fourierRepresentatives V he h_area hy hγ hq
+  exact ⟨_, isThetaProduct_of_fourierRepresentatives V he h_area hy hγ hq⟩
 
 /-- A standard space has a theta product of level one for the lattice `cmPeriod 𝓞_K` of
 `cmCurve`. -/
@@ -414,13 +426,14 @@ lemma isVacuumScale_weilFourierCoefficient (P : Parameters) (s : ℕ)
   obtain ⟨h_int, h_gal⟩ := P.vacuumBounds_of_fourierExpansion s hF h_card (h_average i)
   exact ⟨hi, h_int, h_gal⟩
 
-/-- The fixed scale of the rank-one vacuum with integral values and bounded conjugates, chosen
-from `vacuumBoundConst_spec`. For a supplied nonzero Fourier coefficient the same properties follow
-from `isVacuumScale_weilFourierCoefficient`. -/
+/-- The nonzero scale of the rank-one vacuum with integral finite values and conjugate bound
+`exp (P.vacuumBoundConst * P.q₁ s ^ 2)`, chosen from `vacuumBoundConst_spec`.
+For a supplied nonzero Fourier coefficient use `isVacuumScale_weilFourierCoefficient`. -/
 def vacuumScale (P : Parameters) (s : ℕ) : ℂ :=
   (P.vacuumBoundConst_spec s).choose
 
-/-- The selected scale satisfies the rewritten fixed-bound estimate. -/
+/-- The rank-one vacuum scale is nonzero, gives integral values, and has the
+conjugate bound in `IsVacuumScale`. -/
 theorem isVacuumScale_vacuumScale (P : Parameters) (s : ℕ) :
     P.IsVacuumScale s (P.vacuumScale s) := by
   obtain ⟨h_ne, h_int, h_conj⟩ := (P.vacuumBoundConst_spec s).choose_spec
@@ -470,6 +483,7 @@ section IntegralVacuum
 
 open Fintype Space
 
+/-- The scale of the integral rank-one vacuum is nonzero. -/
 @[simp] lemma vacuumScale_ne_zero (P : Parameters) (s : ℕ) : vacuumScale P s ≠ 0 :=
   (P.isVacuumScale_vacuumScale s).ne_zero
 
@@ -499,14 +513,16 @@ lemma norm_gal_intVacuum_le {x : n → 𝔸f (P.E s)} (σ : Gal(ℂ/K P)) :
   exact (P.isVacuumScale_vacuumScale s).norm_gal_le σ _
 
 open NumberField InfinitePlace in
-/-- On the imaginary quadratic base either the embedding or its conjugate fixes every element. -/
+/-- If the restriction of `σ` to the imaginary quadratic field is not the inclusion,
+the complex conjugate of that restriction is the inclusion. -/
 lemma conjugateRestriction_eq (P : Parameters) (σ : ℂ ≃+* ℂ)
     (h : RingHom.domRestrict (σ : ℂ →+* ℂ) P.K ≠ P.K.subtype) :
     ComplexEmbedding.conjugate (RingHom.domRestrict (σ : ℂ →+* ℂ) P.K) = P.K.subtype :=
   (mk_eq_iff.1 (Subsingleton.elim _ _)).resolve_left h
 
 open scoped Classical in
-/-- Correct an automorphism by complex conjugation on the target when needed. -/
+/-- Use `σ` if it fixes `P.K`, and complex conjugation composed with `σ` otherwise,
+to obtain an automorphism fixing `P.K`. -/
 noncomputable def normPreservingAut (P : Parameters) (σ : ℂ ≃+* ℂ) : Gal(ℂ/P.K) :=
   if h : RingHom.domRestrict (σ : ℂ →+* ℂ) P.K = P.K.subtype then
     .ofRingEquiv (f := σ) (RingHom.congr_fun h)
@@ -521,26 +537,31 @@ lemma normPreservingAut_spec (P : Parameters) (σ : ℂ ≃+* ℂ) :
   · exact fun _ ↦ rfl
   · exact fun z ↦ (norm_star (σ z)).symm
 
+/-- A bound on a vector of a standard space at points `finVec x` holds at every adelic point.
+Rational translations preserve its absolute value and reduce a dense set to those points. -/
+lemma _root_.New.Space.norm_apply_le_of_norm_apply_finVec_le {E n : Type} [Field E] [CMType E]
+    [WeilData E] [Fintype n] [DecidableEq n] {ε : n → ℤˣ} {V : Space E n ε} [V.IsStd]
+    {f : 𝒮 V} {M : ℝ} (h_bound : ∀ x : n → 𝔸f E, ‖f (finVec x)‖ ≤ M) :
+    ∀ y : n → 𝔸 E, ‖f y‖ ≤ M := by
+  refine isClosed_property (.piMap fun _ ↦ denseRange_Φ.prodMap denseRange_id)
+    (isClosed_le (by fun_prop) continuous_const) fun (p : n → E × 𝔸f (E)) ↦ ?_
+  let γ (i : n) : E := -(p i).1
+  let x : n → 𝔸f (E) := finCoord fun i ↦ (0, (γ i : 𝔸f (E)) + (p i).2)
+  have h_point : V.vecAtPoint γ + Pi.map (fun _ ↦ Prod.map (RingHom.pi Φ) id) p = finVec x := by
+    simp [γ, x, vecAtPoint, IsStd.point_eq_one, finVec.eq_unfold, funext_iff, Prod.add_def]
+  rw [← V.apply_vecAtPoint_add _ γ, h_point]
+  simpa [Heisenberg.norm_eq_one] using h_bound x
+
 /-- Let a vector `f` of a standard space be read as the function `f y = θ(ϱ(y) f)` of an adelic
 vector `y`, with `θ` the theta functional. If `|f|` is at most `M` at all points `finVec x`, whose
 archimedean part is zero, then `dataInner f f`, the mean of `|f|²`, has modulus at most `M ^ 2`. -/
 lemma norm_dataInner_self_le {f : 𝒮 V} {M : ℝ}
     (h_bound : ∀ x : n → 𝔸f (P.E s), ‖f (finVec x)‖ ≤ M) :
     ‖V.dataInner f f‖ ≤ M ^ 2 := by
-  -- `dataInner f f` is the mean of `|f| ^ 2`. By continuity it is enough to bound `f` at points
-  -- whose archimedean part is rational. Translating by a rational vector changes `f` by a factor
-  -- of norm one (`apply_vecAtPoint_add`) and moves such a point to one with archimedean part zero.
-  suffices h_pointwise : ∀ y : n → 𝔸 (P.E s), ‖f y * starRingEnd ℂ (f y)‖ ≤ M ^ 2 by
-    rw [V.dataInner_eq_quotMean]
-    exact norm_quotMean_le _ h_pointwise
-  refine isClosed_property (.piMap fun _ ↦ denseRange_Φ.prodMap denseRange_id)
-    (isClosed_le (by fun_prop) continuous_const) fun (p : n → P.E s × 𝔸f (P.E s)) ↦ ?_
-  let γ (i : n) : P.E s := -(p i).1
-  let x : n → 𝔸f (P.E s) := finCoord fun i ↦ (0, (γ i : 𝔸f (P.E s)) + (p i).2)
-  have h_point : V.vecAtPoint γ + Pi.map (fun _ ↦ Prod.map (RingHom.pi Φ) id) p = finVec x := by
-    simp [γ, x, vecAtPoint, IsStd.point_eq_one, finVec.eq_unfold, funext_iff, Prod.add_def]
-  rw [← V.apply_vecAtPoint_add _ γ, h_point]
-  simpa [sq, Heisenberg.norm_eq_one] using pow_le_pow_left₀ (norm_nonneg _) (h_bound x) 2
+  rw [V.dataInner_eq_quotMean]
+  refine norm_quotMean_le _ fun y ↦ ?_
+  have h := Space.norm_apply_le_of_norm_apply_finVec_le (V := V) (f := f) h_bound y
+  simpa [sq] using pow_le_pow_left₀ (norm_nonneg _) h 2
 
 end IntegralVacuum
 

@@ -282,7 +282,6 @@ noncomputable def besselAveragePoint (v : D.Φ) : D.shape.G₁ :=
     (ha := by simpa using (D.lowestKTypeIndex_spec v hu).1)
     (hB := D.le_of_hasLogBound)
 
-seal Finset.univ in
 lemma besselAveragePoint_spec (v : D.Φ) :
     let ε : D.shape.BesselIndex → ℤˣ := (D.signsY 0 ·)
     letI : SignFrame D.shape.J₁ ε := D.unitarySignFrameY.toSignFrame
@@ -316,7 +315,6 @@ lemma besselAveragePoint_spec (v : D.Φ) :
     (D.besselParameter_gap v) (by positivity) h_coef h_period
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.univ in
 /-- The Bessel system at the real place `v`, formed from the normalized average at the stationary
 point and its cut. -/
 noncomputable def besselSystem (v : D.Φ) : BesselSystem D.shape D.b D.f :=
@@ -358,7 +356,6 @@ noncomputable def besselSystem (v : D.Φ) : BesselSystem D.shape D.b D.f :=
     irreducible := h_irred, hasSchurBound := h_schur, eight_mul_rank_le := D.le_of_hasLogBound,
     bandLimit := J }
 
-seal Finset.univ in
 /-- The Bessel system at `v` has the specified discrete series and value weight. -/
 lemma besselSystem_spec (v : D.Φ) :
     IsDiscreteSeriesBessel (D.besselSystem v) (D.paramW v) (D.columnCount v) := by

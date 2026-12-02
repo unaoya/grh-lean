@@ -167,7 +167,8 @@ lemma hasSum_cosetTerm_of_eq_liftSeries {s : D.RowIndex → ℤˣ} {j : ℕ}
   V.hasSum_cosetTerm_of_eq_rallisSeries (D.descentPair ϑ j).charV
     (D.twistModulus ϑ 1).places.conjClosureᶜ D.two_mul_card_rowIndex_lt x hz
 
-/-- The rank-`r` Rallis operator at level J_M. The underlying function is the lift series. -/
+/-- The Rallis operator sends `y` to the principal-level form with underlying function
+`D.liftSeries ϑ j ⇑y.val`. -/
 def rallisOperator {s : D.RowIndex → ℤˣ} (j : ℕ) (V : Space D.E D.RowIndex s) :
     Module.End ℂ (D.PrincipalForm V) :=
   let O := D.descentPair ϑ j
@@ -372,7 +373,9 @@ lemma singleLiftGramFactor_spec (j : D.LiftIndex) {A : ℂ} (hA : A ≠ 0)
   rw [singleLiftGramFactor, mul_assoc A, ← h_factor, rallisTerm]
   ring
 
-/-- The Gram constant combines the Petersson, dimension, and chosen-level factors. -/
+/-- The Gram constant is the Petersson factor times
+`card (WeylIndex (D.Y 1) (D.descentPair .one j).columnCount)` times
+`(D.descentPair .one j).chosenFactor`. -/
 noncomputable def singleLiftGramConstant (j : D.LiftIndex) : ℂ :=
   D.singleLiftGramFactor j (D.singleLiftRallisFactor j (D.singleLiftPeterssonRallisFactor j))
 

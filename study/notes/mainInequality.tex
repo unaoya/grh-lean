@@ -89,7 +89,7 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではない。この文書は、その Lean のコードを読んで整理した記録である。
-\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261203-3}）のもの。
+\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261203-4}）のもの。
 \item \textbf{書き方。}定理・定義の環境の中は、Lean の主張の形で書く。人がどう考えるとよいかは、「解釈」の環境に書く。読んでいない所は、その場に書く。
 \item 四つの部は、もとは別々の文書だった（2026年12月2日に、一つにまとめた）。本文の中の「定理 A の部」「定理 C の部」などは、この文書の、その部のことである。
 \end{itemize}
@@ -241,7 +241,7 @@ $\Phi_a$、$\Phi_b$ を、$a$ の素点、$b$ の素点の集合とすると
 出てくる空間は、どれも、CM 体 $E$ の上のエルミート空間である。符号は、基底のベクトルごとの $\pm1$（無限素点によらない）で与えられる。
 
 \begin{definition}[空間の添字と符号]\label{def:MI-spaces}
-\leanhead{\lean{Data.n}、\lean{Data.X}、\lean{Data.RowIndex}、\lean{Data.basisNumber}、\lean{Data.Y}、\lean{Data.signsY}、\lean{entrySign_eq_ite}、\lean{Data.posRank}、\lean{Data.signsW}、\lean{Data.spaceW}、\lean{Data.descentPair}}{New/Setting/Data.lean:231、New/Setting/Sizes/LiftIndices.lean:29、New/YoungDiagram/Indices/RowIndices.lean:54、New/YoungDiagram/Indices/RowIndices.lean:79、New/YoungDiagram/Indices/RowIndices.lean:60、New/YoungDiagram/Grids/GridNodes.lean:109、New/YoungDiagram/General/Signs.lean:40、New/Setting/Data.lean:241、New/YoungDiagram/Indices/RowIndices.lean:118、New/AutomorphicForm/Spaces/GradedLiftSpaces.lean:204、New/ThetaLift/SingleLifts/DescentPairOfData.lean:30}
+\leanhead{\lean{Data.n}、\lean{Data.X}、\lean{Data.RowIndex}、\lean{Data.basisNumber}、\lean{Data.Y}、\lean{Data.signsY}、\lean{entrySign_eq_ite}、\lean{Data.posRank}、\lean{Data.signsW}、\lean{Data.spaceW}、\lean{Data.descentPair}}{New/Setting/Data.lean:231、New/Setting/Sizes/LiftIndices.lean:29、New/YoungDiagram/Indices/RowIndices.lean:54、New/YoungDiagram/Indices/RowIndices.lean:79、New/YoungDiagram/Indices/RowIndices.lean:60、New/YoungDiagram/Grids/GridNodes.lean:109、New/YoungDiagram/General/Signs.lean:40、New/Setting/Data.lean:241、New/YoungDiagram/Indices/RowIndices.lean:118、New/AutomorphicForm/Spaces/GradedLiftSpaces.lean:224、New/ThetaLift/SingleLifts/DescentPairOfData.lean:30}
 $r + 1 = k + m$、$m = 2\varrho + 2$ とする（下の補題）。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{$X_j$}（$0 \le j \le m$。上の列）：階数 $n_j = k + j(t + 1)$。定値（符号は、すべて $+1$）。
@@ -982,7 +982,7 @@ $g_\iota \in \prod_{\tau}GL_{n_j}(\bar{\mathbb{Q}}_p)$ は、$g$ の成分に、
 \end{definition}
 
 \begin{definition}[下の列と、目標の保型形式]\label{def:target}
-\leanhead{\lean{Data.spaceY}、\lean{PrincipalForm}、\lean{chosenGL}、\lean{Data.e₀}、\lean{goodProjTranslate}、\lean{TargetForm}}{New/AutomorphicForm/Spaces/GradedLiftSpaces.lean:119、New/AutomorphicForm/FormSpaces/PrincipalForms.lean:41、New/AutomorphicForm/FormSpaces/GoodTypes.lean:26、New/AutomorphicForm/FormSpaces/GoodTypes.lean:59、New/AutomorphicForm/FormSpaces/GoodProjection.lean:60、New/AutomorphicForm/FormSpaces/PrincipalForms.lean:58}
+\leanhead{\lean{Data.spaceY}、\lean{PrincipalForm}、\lean{chosenGL}、\lean{Data.e₀}、\lean{goodProjTranslate}、\lean{TargetForm}}{New/AutomorphicForm/Spaces/GradedLiftSpaces.lean:141、New/AutomorphicForm/FormSpaces/PrincipalForms.lean:41、New/AutomorphicForm/FormSpaces/GoodTypes.lean:26、New/AutomorphicForm/FormSpaces/GoodTypes.lean:59、New/AutomorphicForm/FormSpaces/GoodProjection.lean:60、New/AutomorphicForm/FormSpaces/PrincipalForms.lean:58}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $Y_0$ を、$E$ の上の階数 $r$ のエルミート空間（定値でない。符号は、データで決まる）、$Y_m$ を、$X_m$ の最後の基底を除いた、階数 $n_m - 1$ の定値のエルミート空間とする。$G(Y_m) = U(Y_m)(\mathbb{A}_f)$。
 \item $\mathcal{A}^{\mathrm{pr}}(Y_0)$ を、$U(Y_0)(\mathbb{A})$ の上の保型形式で、無限素点での型がデータで決まるパラメータ $\varsigma$、レベルが $K^{\mathrm{pr}} = \{g : g \text{ は整},\ g \equiv 1 \bmod w\ (\forall\,w \mid \pi_M)\}$ のものの空間とする（式は、ここでは書いていない）。
@@ -996,7 +996,7 @@ $g_\iota \in \prod_{\tau}GL_{n_j}(\bar{\mathbb{Q}}_p)$ は、$g$ の成分に、
 \noindent\textbf{Lean のファイル}：\src{New/AutomorphicForm/PoincareMap.lean}、\src{New/BesselPoincare/Map.lean}、\src{New/ThetaLift/LowerRow/RowChain.lean}、\src{New/ThetaLift/LowerRow/RowChainLift.lean}、\src{Lib/Adelic/AutomorphicForms/PAdicGauge.lean}、\src{New/NumberTheory/PrimeSums/LocalPrimeSums.lean}、\src{New/NumberTheory/PrimeSums/PrimeLossBounds.lean}、\src{New/UpperBound/ProjectedPoincare.lean}。
 
 \begin{definition}[ポアンカレ写像]\label{def:poincare}
-\leanhead{\lean{poincareAt}、\lean{Data.poincare}、\lean{besselPoint}、\lean{besselForm}}{New/AutomorphicForm/PoincareMap.lean:84、New/BesselPoincare/Map.lean:101、New/BesselPoincare/Map.lean:52、New/BesselPoincare/Map.lean:52}
+\leanhead{\lean{poincareAt}、\lean{Data.poincare}、\lean{besselPoint}、\lean{besselForm}}{New/AutomorphicForm/PoincareMap.lean:84、New/BesselPoincare/Map.lean:98、New/BesselPoincare/Map.lean:49、New/BesselPoincare/Map.lean:49}
 $g \in G_\infty(Y_0)$（$Y_0$ のユニタリ群の実の点）と、線形形式 $t \in V_0^{\vee} = \mathrm{Hom}_{\mathbb{C}}(V_0, \mathbb{C})$ について、線形写像
 \[
   \mathcal{P}_{g,t} \;:\; \mathcal{A}_X \to \mathcal{A}^{\mathrm{pr}}(Y_0)
@@ -1374,7 +1374,7 @@ $\psi = (\psi, Q) \in \mathrm{Tm}$ について、$\mathrm{Ch}^{\mathrm{w}}_\psi
 \noindent\textbf{Lean のファイル}：\src{Lib/Adelic/AutomorphicForms/LevelForms.lean}、\src{New/ThetaLift/Chains/LiftChains.lean}、\src{New/ThetaLift/UpperRow/ColumnLiftData.lean}。
 
 \begin{definition}[類と、核の行列]\label{sub:def:classes}
-\leanhead{\lean{StdClasses}、\lean{classPoints}、\lean{kernelProduct}}{Lib/Adelic/AutomorphicForms/LevelForms.lean:34、New/ThetaLift/Chains/LiftChains.lean:166、New/ThetaLift/Chains/LiftChains.lean:178}
+\leanhead{\lean{StdClasses}、\lean{classPoints}、\lean{kernelProduct}}{Lib/Adelic/AutomorphicForms/LevelForms.lean:34、New/ThetaLift/Chains/LiftChains.lean:170、New/ThetaLift/Chains/LiftChains.lean:183}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $j < m$ について $\mathrm{Cl}_j = \Gamma_j\backslash G_j/K_j$（有限集合）。$c \in \mathrm{Cl}_j$ ごとに、代表 $g_c \in G_j$ を決める。
 \item $j < m$、$\phi \in \mathcal{S}_j$ について、$J_j(\phi) \in \mathrm{Hom}_{\mathbb{C}}(V_j, V_{j+1})$ を、$\phi$ のテータ関数の jet（テイラー係数を、$\kappa_X$ で決まる多項式で組んだもの）を成分とする行列とする（定義の式は、この文書では書かない）。
@@ -1796,7 +1796,7 @@ $\mathsf{P}_{i',i}$ は、重さ $\kappa$ のシューア行列の $(i', i)$ 成
 \end{definition}
 
 \begin{definition}[真空の平行移動の一次結合、標準のデータ]\label{def:vacuumcomb}
-\leanhead{\lean{Parameters.IsVacuumCombination}、\lean{standardData}}{New/ThetaFunction/SpaceTheta/VacuumCombinations.lean:15、New/ThetaFunction/SpaceTheta/VacuumData.lean:453}
+\leanhead{\lean{Parameters.IsVacuumCombination}、\lean{standardData}}{New/ThetaFunction/SpaceTheta/VacuumCombinations.lean:15、New/ThetaFunction/SpaceTheta/VacuumData.lean:466}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $B \in \mathbb{R}$ について、$\phi \in \mathcal{S}(V)$ が\textbf{大きさ $B$ の、真空の平行移動の一次結合}：有限個の $x$ と $r_x \in \mathbb{C}$ があって
 \[
@@ -1901,7 +1901,7 @@ $\mathsf{P}_r = \{g \in GL_k(W) : g_{ij} \in \mathfrak{m}\ (i < r \le j)\}$、$\
 \end{definition}
 
 \begin{theorem}[単因子の定理]\label{thm:elemdiv}
-\leanhead{\lean{FrobeniusCycle.elementary_divisors}、\lean{FrobeniusCycle.IsLargeDegree}、\lean{divisorConstant}、\lean{IsOntoUpToColength}}{New/HeckeColength/ElementaryDivisorTheorem.lean:122、New/HeckeColength/Setting/LargeDegreeBounds.lean:35、New/HeckeColength/Setting/MeanDepthBound.lean:14、New/ProductFormula/Colength.lean:105}
+\leanhead{\lean{FrobeniusCycle.elementary_divisors}、\lean{FrobeniusCycle.IsLargeDegree}、\lean{divisorConstant}、\lean{IsOntoUpToColength}}{New/HeckeColength/ElementaryDivisorTheorem.lean:122、New/HeckeColength/Setting/LargeDegreeBounds.lean:35、New/HeckeColength/Setting/MeanDepthBound.lean:14、New/ProductFormula/Colength.lean:113}
 $O$ を標数 $0$ の付値整域とし、$p$ は $O$ の単元でないとする。$\theta \in \mathbb{R}$ について
 \[
   0 < r,\qquad 2r \le k,\qquad 0 < \theta \le 1,\qquad n^4 \le q,\qquad \Bigl(\frac{Nk\log q}{\theta}\Bigr)^5P^{3r} \le n
@@ -2366,7 +2366,7 @@ $E_{\mathrm{comp}} \le fa(\log b)^3$（補題~\ref{thm:Aapre}）。以前の Lea
 \noindent\textbf{Lean のファイル}：\src{New/ThetaLift/LowerRow/GoodProjectionLifts.lean}。
 
 \begin{lemma}[$\tilde{e}_0\,s$ を掛けても、二乗和のノルムは高々 $(\#\bar{\mathsf G})^4$ 倍]\label{lem:goodproj}
-\leanhead{\lean{normSqAt_lowerChainAtLevel_goodProjTranslate_le}、\lean{normSqAt_lowerChainAtLevel_principalRep}}{New/ThetaLift/LowerRow/GoodProjectionLifts.lean:146、New/ThetaLift/LowerRow/GoodProjectionLifts.lean:98}
+\leanhead{\lean{normSqAt_lowerChainAtLevel_goodProjTranslate_le}、\lean{normSqAt_lowerChainAtLevel_principalRep}}{New/ThetaLift/LowerRow/GoodProjectionLifts.lean:145、New/ThetaLift/LowerRow/GoodProjectionLifts.lean:97}
 $z \in \mathcal{A}^{\mathrm{pr}}(Y_0)$、$s \in \bar{\mathsf G}$、$\sigma \in \mathrm{Aut}\,\mathbb{C}$ とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\|\Theta_1(s\,z)\|_{2,\sigma}^2 = \|\Theta_1(z)\|_{2,\sigma}^2$（$s\,z$ は、$s$ の作用で $z$ を移したもの）。
@@ -2536,7 +2536,7 @@ Lean の形の違いが二つある。一つ：大きさの側は、一段の評
 \end{proof}
 
 \begin{lemma}[制限は、ゲージを増やさない]\label{lem:gaugeres}
-\leanhead{\lean{GaugeLe.restrictToY}}{New/ThetaLift/UpperRow/ChainValuation.lean:270}
+\leanhead{\lean{GaugeLe.restrictToY}}{New/ThetaLift/UpperRow/ChainValuation.lean:269}
 $p \ne p_N$、$c \in \mathbb{R}$、$F \in \mathcal{A}(X_m)$ とする。$\|F(g)\|_{\iota,g} \le c$（$\forall\,g \in G_m$）なら、$\|(\mathrm{res}\,F)(h)\|_{\iota,h} \le c$（$\forall\,h \in G(Y_m)$）。
 \end{lemma}
 定理 A(a) の定理~\ref{sub:thm:restrict}（制限の大きさ）に当たる。あちらでは、制限で $p_N^{-(\#\Phi_a\cdot a - fm\Delta/2)}$ 倍を得する。こちらでは、$p \ne p_N$ なら、制限の式の中の $\tau(\bar\pi_N)$ も、行列 $\mathsf{B}$ も、$p$ 進の大きさを変えない。$p = p_N$ は、\ref{sec:Ab-levelN}。
@@ -3181,7 +3181,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする�
 \end{theorem}
 
 \begin{theorem}[作用素の形の出口]\label{thm:PM-remaining-op}
-\leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sub_besselTranslate_sq_le}、\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_sub_one_sq_le}、\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_sum_smul_sub_besselTranslate_sq_le}}{New/PoincareMap/AmplitudeBlocks/Moments.lean:372、New/PoincareMap/AmplitudeBlocks/Moments.lean:411、New/PoincareMap/AmplitudeBlocks/Moments.lean:466}
+\leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sub_besselTranslate_sq_le}、\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_sub_one_sq_le}、\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_sum_smul_sub_besselTranslate_sq_le}}{New/PoincareMap/AmplitudeBlocks/Moments.lean:372、New/PoincareMap/AmplitudeBlocks/Moments.lean:411、New/PoincareMap/AmplitudeBlocks/Moments.lean:465}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たし、$(\rho, P)$ が振幅の区画を持つとする（$\mathcal{V}$ は有限次元）。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $i \in \{0, 1\}$ について、次が成り立つ（$i + 1$ は $\mathbb{Z}/2$ での和）。
@@ -4396,13 +4396,13 @@ $\displaystyle\mathrm{dir} = \sum_{\tau \in \Phi}\bigl(s_\infty(w(\tau)) - s_{\m
 \end{definition}
 
 \begin{definition}[持ち上げ一本の、正規化した逆体積 $F_j$]\label{def:C-Fj}
-\leanhead{\lean{liftCompression}、\lean{normalizedHeckeValueReciprocal}、\lean{normalizedLiftVolumeReciprocal}}{New/LowerBound/ComparisonOperators/OperatorHeight.lean:628、New/LowerBound/HeckeValues/HeckeValueFactors.lean:140、New/LowerBound/SingleLiftVolumeReciprocal.lean:57}
+\leanhead{\lean{liftCompression}、\lean{normalizedHeckeValueReciprocal}、\lean{normalizedLiftVolumeReciprocal}}{New/LowerBound/ComparisonOperators/OperatorHeight.lean:628、New/LowerBound/HeckeValues/HeckeValueFactors.lean:141、New/LowerBound/SingleLiftVolumeReciprocal.lean:57}
 $1 \le j \le m$ とする。ひねり $\vartheta \in \mathrm{Tw}$ ごとの作用素 $U_\vartheta$（$V_j$ の上の形式の自己準同型）と、主な組の添字 $a$ ごとの関数 $G_a : \mathrm{Tw} \to \mathbb{C}$ について
 \begin{align*}
   H_j(\vartheta) &= q_\vartheta^{-e_j}\Bigl(\prod_aG_a(\vartheta)\cdot\prod_b\varrho_b(\vartheta)^{-1}\Bigr)^{2}, \\
   F_j(\vartheta) &= \det\bigl(\mathrm{pr}\,U_\vartheta\bigr)\cdot H_j(\vartheta)^{d} .
 \end{align*}
-$\mathrm{pr}\,U_\vartheta$ は、$U_\vartheta$ を、ひねり $\vartheta$ での持ち上げの像へ直交射影で圧縮したもの。$a$ は、主な組の添字（\lean{heckeMainIndices}）、$b$ は、分岐した組の添字（\lean{heckeRamifiedIndices}）、$\varrho_b(\vartheta)$ は、$b$ 番目の分岐した組の、符号を付けた $L$ 値の比、$e_j$ は整数（\lean{heckeRatioExponent}）。
+$\mathrm{pr}\,U_\vartheta$ は、$U_\vartheta$ を、ひねり $\vartheta$ での持ち上げの像へ直交射影で圧縮したもの。$a$ は、主な組の添字（\lean{heckeMainIndices}）、$b$ は、分岐した組の添字（\lean{lowerExchangeRatioIndices}）、$\varrho_b(\vartheta)$ は、$b$ 番目の分岐した組の、符号を付けた $L$ 値の比、$e_j$ は整数（\lean{heckeRatioExponent}）。
 \end{definition}
 
 \begin{theorem}[$F_j$ の三つの性質]\label{thm:C-liftcost}\label{lem:C-liftF}
@@ -4441,7 +4441,7 @@ $\beta = \pi_p$、$a' = d_p + 2\rho_p + 2\,\mathrm{fin}_p\log p$、$\rho = \rho_
 主な組の $L$ 値の比に掛ける数 $G$。jet の評価の、ちょうどの値（無限素点）と、割り切れ方の上界（有限素点）が入る所である。
 
 \begin{definition}[主な組の、正規化した逆数 $G$]\label{def:C-G}
-\leanhead{\lean{untwistedNormMultiplier}、\lean{mainPairTestCoefficient}、\lean{normalizedMainPairReciprocal}}{New/LowerBound/HeckeValues/UntwistedPairNorm.lean:108、New/LowerBound/HeckeValues/TestFormPairings.lean:745、New/LowerBound/HeckeValues/MainPairReciprocal.lean:58}
+\leanhead{\lean{untwistedNormMultiplier}、\lean{mainPairTestCoefficient}、\lean{normalizedMainPairReciprocal}}{New/LowerBound/HeckeValues/UntwistedPairNorm.lean:108、New/LowerBound/HeckeValues/TestFormPairings.lean:752、New/LowerBound/HeckeValues/MainPairReciprocal.lean:58}
 $(\nu, z)$ を、$j$ についての主な組、$(\nu', z)$ を、同じ階数で、空の行を持つ組（\lean{mainPairEmptyRow}）、$c_0 \in \mathbb{C}$ とする。$\vartheta \in \mathrm{Tw}$ について、$\varphi_\vartheta$ を、主な組の、ひねり $\vartheta$ での、正規化した持ち上げ（\lean{CriticalPair.normalizedPairLift}）として
 \[
   G(\vartheta) \;=\; q_\vartheta^{\,n_z - 1}\cdot\frac{A\cdot c_0\,\bar{c}_0}{\|\varphi_\vartheta\|^{2}},

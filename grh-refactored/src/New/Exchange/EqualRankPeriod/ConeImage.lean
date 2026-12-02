@@ -82,8 +82,9 @@ lemma lineVector_isotropic (w : InfinitePlace E) :
 
 variable [WeilData E]
 
-/-- The component at the infinite places of a point `kCompact` of the maximal compact subgroup of the
-adelic unitary group for the signs `t'`. -/
+/-- The component at the infinite places of `kCompact` in the maximal compact subgroup of the
+adelic unitary group for `t'`. It is the first projection from the product of the groups at the
+infinite and finite places, with the product topology. -/
 abbrev maxCompactInf (kCompact : maxCompact E t') : GInf E t' := (kCompact : G E t').1
 
 /-- The slice coordinate at `(w, i, ())` of `kCompact⁻¹ x_B a` is the `i`-th coordinate of
@@ -151,6 +152,28 @@ lemma realSlice_eq_slice_scaledIsotropicOrbitPoint [IsBaseAdapted A] (kCompact :
   simp [scaledIsotropicOrbitPoint, matrixToVec, mul_apply, mulVec, dotProduct, lineVector, Prod.fst_sum,
     G.adeleMatrix_fst]
 
+/-- If the first factor is compact and the support confines the squared norm of each unit
+coordinate to a closed interval with positive lower endpoint, the function has compact support. -/
+private lemma hasCompactSupport_of_unitCoordinates_mem_Icc
+    {α ι : Type*} [TopologicalSpace α] [R1Space α] [CompactSpace α] [Fintype ι] {lower upper : ℝ}
+    {ρ : α × (ι → ℂ)ˣ → ℝ} (h_lower : 0 < lower)
+    (hρ : ∀ (k : α) (a : (ι → ℂ)ˣ), ρ (k, a) ≠ 0 →
+      ∀ w : ι, ‖a.val w‖ ^ 2 ∈ Set.Icc lower upper) :
+    HasCompactSupport ρ := by
+  let annulus : Set ℂ := {c | ‖c‖ ^ 2 ∈ Set.Icc lower upper}
+  have h_annulus : IsCompact annulus :=
+    (isCompact_closedBall 0 (|upper| + 1)).of_isClosed_subset
+      (isClosed_Icc.preimage (by fun_prop)) fun c hc ↦ mem_closedBall_zero_iff.2 (by
+        have hc_upper : ‖c‖ ^ 2 ≤ upper := hc.2
+        nlinarith [sq_nonneg (‖c‖ - 1), le_abs_self upper, abs_nonneg upper])
+  have h_zero : 0 ∉ annulus := by simp [annulus, not_le.mpr h_lower]
+  have h_units : Set.univ.pi (fun _ : ι ↦ annulus) ⊆ Set.range Units.val :=
+    fun a ha ↦ Pi.isUnit_iff.2 fun w ↦ (ne_of_mem_of_not_mem (ha w trivial) h_zero).isUnit
+  have h_compact : IsCompact (Units.val ⁻¹' Set.univ.pi fun _ : ι ↦ annulus) :=
+    Units.isOpenEmbedding_val.isCompact_preimage' (isCompact_univ_pi fun _ ↦ h_annulus) h_units
+  exact .of_support_subset_isCompact (isCompact_univ.prod h_compact)
+    fun ⟨k, a⟩ h_ne ↦ ⟨Set.mem_univ k, fun w _ ↦ hρ k a h_ne w⟩
+
 omit [WeilData E] in
 /-- A function `ρ` of `(kCompact, a)`, with `kCompact` in `maxCompact E t'`, that vanishes unless
 `1 / 2 ≤ ‖a w‖ ^ 2 ≤ 2` at every infinite place `w`, has compact support. The two radii specify
@@ -159,18 +182,8 @@ bounds for the bump and carry no character or rank normalization. -/
 lemma hasCompactSupport_of_norm_sq_mem_Icc {ρ : maxCompact E t' × (InfinitePlace E → ℂ)ˣ → ℝ}
     (hρ : ∀ (kCompact : maxCompact E t') (a : (InfinitePlace E → ℂ)ˣ), ρ (kCompact, a) ≠ 0 →
       ∀ w : InfinitePlace E, ‖a.val w‖ ^ 2 ∈ Set.Icc (2⁻¹ : ℝ) 2) :
-    HasCompactSupport ρ := by
-  let annulus : Set ℂ := {c | ‖c‖ ^ 2 ∈ Set.Icc (2⁻¹ : ℝ) 2}
-  have h_annulus : IsCompact annulus :=
-    (isCompact_closedBall 0 2).of_isClosed_subset (isClosed_Icc.preimage (by fun_prop))
-      fun c hc ↦ mem_closedBall_zero_iff.2 (by nlinarith [norm_nonneg c, hc.2])
-  have h_zero : 0 ∉ annulus := by norm_num [annulus]
-  have h_units : Set.univ.pi (fun _ : InfinitePlace E ↦ annulus) ⊆ Set.range Units.val :=
-    fun a ha ↦ Pi.isUnit_iff.2 fun w ↦ (ne_of_mem_of_not_mem (ha w trivial) h_zero).isUnit
-  have h_compact : IsCompact (Units.val ⁻¹' Set.univ.pi fun _ : InfinitePlace E ↦ annulus) :=
-    Units.isOpenEmbedding_val.isCompact_preimage' (isCompact_univ_pi fun _ ↦ h_annulus) h_units
-  exact .of_support_subset_isCompact (isCompact_univ.prod h_compact)
-    fun ⟨kCompact, a⟩ h_ne ↦ ⟨Set.mem_univ kCompact, fun w _ ↦ hρ kCompact a h_ne w⟩
+    HasCompactSupport ρ :=
+  hasCompactSupport_of_unitCoordinates_mem_Icc (by norm_num) hρ
 
 /-- The cone density at `p = (kCompact, a)` weighted by the `z`-th power of the idele norm of `a`. -/
 def coneMellinIntegrand (ρ : maxCompact E t' × (InfinitePlace E → ℂ)ˣ → ℝ) (z : ℝ)

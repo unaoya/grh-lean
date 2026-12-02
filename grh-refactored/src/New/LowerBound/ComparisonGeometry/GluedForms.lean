@@ -230,7 +230,6 @@ lemma liftFn_datum_point_inv_mul (x : n × r → 𝔸f E) :
     all_goals rfl
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.sum in
 omit [DecidableEq N] in
 /-- Let `v` be a vector of the weight whose columns are counted by `O.columnCount`, and let
 `γ = L.point`, so that `L.reducedInverse` is `ϖ γ⁻¹` modulo `ϖ²`, with `ϖ` generating the product of
@@ -563,7 +562,6 @@ lemma norm_schur_inv_cols_le_weylGauge [DecidableEq l]
     _ = _ := by simp [weylGauge, weylRep, w, φ, -map_inv]
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.univ in
 /-- Let `V.ε : N ⊕ m ≃ n` split the indices, let `ι` be a p-adic place, and let `M ≠ 0` lie in the
 ideal of `O.levelModulus 1 false`, the product of the chosen places of `O`. Let the lattice `L` with
 point `γ = L.point` be glued for `s`. The diagrams `O.colsPlus` and `O.colsMinus` count the columns

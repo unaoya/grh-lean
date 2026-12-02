@@ -1,30 +1,30 @@
 ## grh-snapshot：② の証明（New の部分）
 
-根 `New.Data.CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq`（New.ThetaLift.PairLifts.PairLiftConjugateNorm:325）。閉包：New の宣言 489（定理 312、行数の合計 5240）、Lib の宣言 5479、New のモジュール：`AutomorphicForm.Levels.TwistLevels`、`NumberTheory.Field.CyclotomicDifferent`、`NumberTheory.Field.CyclotomicFrames`、`NumberTheory.Field.FiniteImageTrace`、`NumberTheory.Field.InfinitePlacePermutation`、`NumberTheory.Field.PrimeDecomposition`、`NumberTheory.Field.SplitPrimePlaces`、`NumberTheory.Field.WeilData`、`NumberTheory.General.AdelicRepresentatives`、`NumberTheory.Levels.LevelM.ArchimedeanGeneratorNorm`、`NumberTheory.Levels.LevelM.ChosenPlaceFamily`、`NumberTheory.Levels.LevelM.ChosenPlaces`、`NumberTheory.Levels.LevelM.ChosenResidueGroupOrders`、`NumberTheory.Twists.CriticalPairs`、`NumberTheory.Twists.TameCharacters`、`NumberTheory.Twists.TwistConductorPlaces`、`Setting.Data`、`Setting.Parameters.FieldTower`、`Setting.Parameters.FieldsAndPlaces`、`Setting.Sizes.Magnitudes`、`ThetaFunction.CMConstants.CMCurve`、`ThetaFunction.CMConstants.VacuumCMConstants`、`ThetaFunction.Galois.ConjugateTranslates`、`ThetaFunction.Galois.JetConjugationData`、`ThetaFunction.GaloisConjugation`、`ThetaFunction.General.LineRestriction`、`ThetaFunction.JetScale.Periods`、`ThetaFunction.JetScale.VacuumRoot`、`ThetaFunction.SpaceTheta.JetLines`、`ThetaFunction.SpaceTheta.ResolutionProducts`、`ThetaFunction.SpaceTheta.VacuumData`、`ThetaLift.DescentPair.Basic`、`ThetaLift.DescentPair.BlockMass`、`ThetaLift.DescentPair.FiniteDatum`、`ThetaLift.DescentPair.Harmonics`、`ThetaLift.DescentPair.LevelResidues`、`ThetaLift.DescentPair.NormalizedDescent`、`ThetaLift.DescentPair.ThetaLift`、`ThetaLift.DescentPair.VectorKernel`、`ThetaLift.PairLifts.CharacterLiftNorm`、`ThetaLift.PairLifts.CriticalCharacterPairLift`、`ThetaLift.PairLifts.PairLiftConjugateNorm`、`ThetaLift.PairLifts.PairLiftGaloisEquivariance`。
+根 `New.Data.CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq`（New.ThetaLift.PairLifts.PairLiftConjugateNorm:325）。閉包：New の宣言 489（定理 312、行数の合計 5255）、Lib の宣言 5479、New のモジュール：`AutomorphicForm.Levels.TwistLevels`、`NumberTheory.Field.CyclotomicDifferent`、`NumberTheory.Field.CyclotomicFrames`、`NumberTheory.Field.FiniteImageTrace`、`NumberTheory.Field.InfinitePlacePermutation`、`NumberTheory.Field.PrimeDecomposition`、`NumberTheory.Field.SplitPrimePlaces`、`NumberTheory.Field.WeilData`、`NumberTheory.General.AdelicRepresentatives`、`NumberTheory.Levels.LevelM.ArchimedeanGeneratorNorm`、`NumberTheory.Levels.LevelM.ChosenPlaceFamily`、`NumberTheory.Levels.LevelM.ChosenPlaces`、`NumberTheory.Levels.LevelM.ChosenResidueGroupOrders`、`NumberTheory.Twists.CriticalPairs`、`NumberTheory.Twists.TameCharacters`、`NumberTheory.Twists.TwistConductorPlaces`、`Setting.Data`、`Setting.Parameters.FieldTower`、`Setting.Parameters.FieldsAndPlaces`、`Setting.Sizes.Magnitudes`、`ThetaFunction.CMConstants.CMCurve`、`ThetaFunction.CMConstants.VacuumCMConstants`、`ThetaFunction.Galois.ConjugateTranslates`、`ThetaFunction.Galois.JetConjugationData`、`ThetaFunction.GaloisConjugation`、`ThetaFunction.General.LineRestriction`、`ThetaFunction.JetScale.Periods`、`ThetaFunction.JetScale.VacuumRoot`、`ThetaFunction.SpaceTheta.JetLines`、`ThetaFunction.SpaceTheta.ResolutionProducts`、`ThetaFunction.SpaceTheta.VacuumData`、`ThetaLift.DescentPair.Basic`、`ThetaLift.DescentPair.BlockMass`、`ThetaLift.DescentPair.FiniteDatum`、`ThetaLift.DescentPair.Harmonics`、`ThetaLift.DescentPair.LevelResidues`、`ThetaLift.DescentPair.NormalizedDescent`、`ThetaLift.DescentPair.ThetaLift`、`ThetaLift.DescentPair.VectorKernel`、`ThetaLift.PairLifts.CharacterLiftNorm`、`ThetaLift.PairLifts.CriticalCharacterPairLift`、`ThetaLift.PairLifts.PairLiftConjugateNorm`、`ThetaLift.PairLifts.PairLiftGaloisEquivariance`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
 ```mermaid
 flowchart TD
   subgraph s0["CyclotomicDifferent：The different of E and an imaginary generator"]
-    d36["map_differentIdeal_adjoin_eq_span"]
-    d46["zetaFactorPhase_spec"]
+    d37["map_differentIdeal_adjoin_eq_span"]
+    d47["zetaFactorPhase_spec"]
   end
   subgraph s1["FiniteImageTrace：準備"]
-    d40["sum_mul_conj_mem_quadInt"]
+    d41["sum_mul_conj_mem_quadInt"]
   end
   subgraph s2["PrimeDecomposition：Decomposition of rational primes in E"]
     d34["forall_map_galOfPlaceInt_eq_pow_iff"]
-    d37["map_galOfPlaceInt_eq_pow_iff_eq_frobElem_pow"]
+    d38["map_galOfPlaceInt_eq_pow_iff_eq_frobElem_pow"]
   end
   subgraph s3["WeilData：The idele α and the Weil data of E"]
-    d44["zetaCorrectionUnit_spec"]
+    d45["zetaCorrectionUnit_spec"]
   end
   subgraph s4["FieldTower：準備"]
     d35["irreducible_cyclotomic"]
   end
   subgraph s5["FieldsAndPlaces：Roots of unity of E and norms to K"]
-    d45["zetaExponent_spec"]
+    d46["zetaExponent_spec"]
   end
   subgraph s6["ConjugateTranslates：準備"]
     d29["IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq"]
@@ -34,28 +34,29 @@ flowchart TD
   end
   subgraph s7["JetConjugationData：準備"]
     d26["IsJetConjugation.exists_map_schrodingerOp"]
-    d49["Space.map_selfDualAddChar_of_isJetConjugate"]
+    d50["Space.map_selfDualAddChar_of_isJetConjugate"]
   end
   subgraph s8["GaloisConjugation：準備"]
     d32["exists_isJetConjugation"]
   end
   subgraph s9["VacuumRoot：準備"]
-    d38["norm_gal_vacuumRoot"]
+    d39["norm_gal_vacuumRoot"]
   end
   subgraph s10["JetLines：準備"]
-    d47["Space.iteratedDeriv_integral_exp_mul_realVac"]
-    d48["Space.jetSeries_eq_prod_of_entireTheta_smul"]
-    d50["Space.taylor_line_eq_subst_jetSeries"]
+    d48["Space.iteratedDeriv_integral_exp_mul_realVac"]
+    d49["Space.jetSeries_eq_prod_of_entireTheta_smul"]
+    d51["Space.taylor_line_eq_subst_jetSeries"]
   end
   subgraph s11["ResolutionProducts：Vectors built from sections along a tight frame"]
     d27["IsResolutionProduct.jetSeries_translate"]
     d28["IsResolutionProduct.norm_iota_apply_le_one"]
-    d39["resolutionProductReconstruction_spec"]
-    d41["sum_pullForm_resolutionLinearForm_apply"]
+    d40["resolutionProductReconstruction_spec"]
+    d42["sum_pullForm_resolutionLinearForm_apply"]
   end
   subgraph s12["VacuumData：The integral vacuum in rank one"]
-    d42["vacuumBounds_of_fourierExpansion"]
-    d43["weilFourierCoefficient_vacuumExpansion"]
+    d36["isThetaProduct_of_fourierRepresentatives"]
+    d43["vacuumBounds_of_fourierExpansion"]
+    d44["weilFourierCoefficient_vacuumExpansion"]
   end
   subgraph s13["BlockMass：準備"]
     d4["DescentPair.blockFn_normSq"]
@@ -99,16 +100,16 @@ flowchart TD
     d0["Data.CriticalPair.exists_map_inner_jetScaledPairLift_eq_mul"]
     d1[["Data.CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq"]]
     d14["LValueData.conj_starConjugateEmbedding"]
-    d51["pairLiftLogConstant_spec"]
-    d52["_private.New.ThetaLift.PairLifts.PairLiftConjugateNorm.0.New.Data.CriticalPair.exists_common_log_norm_term"]
+    d52["pairLiftLogConstant_spec"]
+    d53["_private.New.ThetaLift.PairLifts.PairLiftConjugateNorm.0.New.Data.CriticalPair.exists_common_log_norm_term"]
   end
   subgraph s22["PairLiftGaloisEquivariance：Galois conjugates of the lift"]
     d21["LValueData.map_pairLift"]
   end
   d0 --> d14
   d0 --> d21
-  d0 --> d37
-  d1 --> d52
+  d0 --> d38
+  d1 --> d53
   d3 --> d2
   d5 --> d9
   d7 --> d4
@@ -131,8 +132,8 @@ flowchart TD
   d21 --> d24
   d21 --> d26
   d21 --> d32
-  d22 --> d36
-  d22 --> d44
+  d22 --> d37
+  d22 --> d45
   d23 --> d3
   d23 --> d8
   d23 --> d11
@@ -141,51 +142,52 @@ flowchart TD
   d24 --> d9
   d25 --> d9
   d25 --> d17
-  d26 --> d38
-  d26 --> d50
-  d27 --> d36
-  d27 --> d44
-  d27 --> d48
-  d28 --> d40
-  d29 --> d36
-  d29 --> d44
+  d26 --> d39
+  d26 --> d51
+  d27 --> d37
+  d27 --> d45
+  d27 --> d49
+  d28 --> d41
+  d29 --> d37
+  d29 --> d45
   d30 --> d29
   d30 --> d33
-  d31 --> d27
   d31 --> d30
-  d31 --> d38
+  d31 --> d36
   d31 --> d39
-  d31 --> d43
+  d31 --> d44
   d32 --> d31
-  d32 --> d49
-  d33 --> d36
-  d33 --> d44
+  d32 --> d50
+  d33 --> d37
+  d33 --> d45
   d34 --> d35
-  d34 --> d36
-  d37 --> d34
-  d38 --> d36
-  d38 --> d44
-  d38 --> d46
-  d39 --> d28
-  d39 --> d41
-  d40 --> d36
-  d40 --> d44
-  d41 --> d36
-  d41 --> d44
-  d42 --> d36
-  d42 --> d44
-  d44 --> d45
-  d45 --> d35
-  d48 --> d50
-  d49 --> d50
-  d50 --> d47
-  d51 --> d18
-  d52 --> d0
-  d52 --> d42
-  d52 --> d51
+  d34 --> d37
+  d36 --> d27
+  d36 --> d40
+  d38 --> d34
+  d39 --> d37
+  d39 --> d45
+  d39 --> d47
+  d40 --> d28
+  d40 --> d42
+  d41 --> d37
+  d41 --> d45
+  d42 --> d37
+  d42 --> d45
+  d43 --> d37
+  d43 --> d45
+  d45 --> d46
+  d46 --> d35
+  d49 --> d51
+  d50 --> d51
+  d51 --> d48
+  d52 --> d18
+  d53 --> d0
+  d53 --> d43
+  d53 --> d52
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 436 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 435 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
@@ -213,7 +215,8 @@ flowchart TD
 | `sum_pullForm_resolutionLinearForm_apply` | ThetaFunction.SpaceTheta.ResolutionProducts:177 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
 | `resolutionProductReconstruction_spec` | ThetaFunction.SpaceTheta.ResolutionProducts:245 | thm | 81 | The Fourier reconstruction is the resolution product, has integral values and satisfies the theta translation law for the lattice scaled by the conjugate of `δ`. |
 | `weilFourierCoefficient_vacuumExpansion` | ThetaFunction.SpaceTheta.VacuumData:81 | thm | 27 | With a theta value of one, some Fourier coefficient is nonzero. |
-| `vacuumBounds_of_fourierExpansion` | ThetaFunction.SpaceTheta.VacuumData:300 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
+| `isThetaProduct_of_fourierRepresentatives` | ThetaFunction.SpaceTheta.VacuumData:215 | thm | 35 | The repeated powers of `ζ` reconstruct the theta product from the given Fourier representatives and any point where the vacuum theta function is nonzero. |
+| `vacuumBounds_of_fourierExpansion` | ThetaFunction.SpaceTheta.VacuumData:312 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
 | `DescentPair.blockFn_normSq` | ThetaLift.DescentPair.BlockMass:100 | thm | 48 | The squared norm of the block datum `O.blockFn`: the sum of `｜O.blockFn x｜²` over the `n × r` matrices `x` modulo the product `π_M Q = O.levelModulus 1` of the chosen places `M` and the places `Q` of the twist, two finite families of places |
 | `DescentPair.exists_reductionGL_eq_submatrix_of_blockFn_ne_zero` | ThetaLift.DescentPair.BlockMass:149 | thm | 36 | Let `x` be an `n × r` matrix modulo the product `π_M Q = O.levelModulus 1` of the chosen places `M` and the places `Q` of the twist, and suppose that the block datum `O.blockFn` does not vanish at `x`: at each chosen place `x` is the inclus |
 | `DescentPair.isSharpFn_blockFn` | ThetaLift.DescentPair.BlockMass:186 | thm | 26 | Let `π_M Q = O.levelModulus 1` be the product of the chosen places and the places of the twist. |

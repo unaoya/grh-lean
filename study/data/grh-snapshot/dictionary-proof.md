@@ -1,111 +1,113 @@
 ## grh-snapshot：辞書（標準データのテータ級数 = θ の積 × 整な級数）
 
-根 `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.ThetaFunction.JetNormalForm:22）。閉包：New の宣言 267（定理 180、行数の合計 2643）、Lib の宣言 2751、New のモジュール：`NumberTheory.Field.CyclotomicDifferent`、`NumberTheory.Field.CyclotomicFrames`、`NumberTheory.Field.FiniteImageTrace`、`NumberTheory.Field.PrimeDecomposition`、`NumberTheory.Field.WeilData`、`NumberTheory.General.AdelicRepresentatives`、`Setting.Parameters.FieldTower`、`Setting.Parameters.FieldsAndPlaces`、`ThetaFunction.Bridge.StandardDataProducts`、`ThetaFunction.CMConstants.CMCurve`、`ThetaFunction.CMConstants.VacuumCMConstants`、`ThetaFunction.General.DaggerForms`、`ThetaFunction.General.LineRestriction`、`ThetaFunction.JetNormalForm`、`ThetaFunction.JetScale.Periods`、`ThetaFunction.SpaceTheta.JetLines`、`ThetaFunction.SpaceTheta.ResolutionProducts`、`ThetaFunction.SpaceTheta.VacuumData`、`ThetaFunction.SpaceTheta.VacuumLattice`、`ThetaFunction.ThetaProducts.Resolution`。
+根 `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.ThetaFunction.JetNormalForm:23）。閉包：New の宣言 267（定理 180、行数の合計 2672）、Lib の宣言 2751、New のモジュール：`NumberTheory.Field.CyclotomicDifferent`、`NumberTheory.Field.CyclotomicFrames`、`NumberTheory.Field.FiniteImageTrace`、`NumberTheory.Field.PrimeDecomposition`、`NumberTheory.Field.WeilData`、`NumberTheory.General.AdelicRepresentatives`、`Setting.Parameters.FieldTower`、`Setting.Parameters.FieldsAndPlaces`、`ThetaFunction.Bridge.StandardDataProducts`、`ThetaFunction.CMConstants.CMCurve`、`ThetaFunction.CMConstants.VacuumCMConstants`、`ThetaFunction.General.DaggerForms`、`ThetaFunction.General.LineRestriction`、`ThetaFunction.JetNormalForm`、`ThetaFunction.JetScale.Periods`、`ThetaFunction.SpaceTheta.JetLines`、`ThetaFunction.SpaceTheta.ResolutionProducts`、`ThetaFunction.SpaceTheta.VacuumData`、`ThetaFunction.SpaceTheta.VacuumLattice`、`ThetaFunction.ThetaProducts.Resolution`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
 ```mermaid
 flowchart TD
   subgraph s0["CyclotomicDifferent：The different of E and an imaginary generator"]
-    d12["map_differentIdeal_adjoin_eq_span"]
+    d13["map_differentIdeal_adjoin_eq_span"]
   end
   subgraph s1["CyclotomicFrames：準備"]
     d1["IsTightFrame.pairedFrameLength_spec"]
-    d7["finiteImage_dualVector_mem"]
-    d10["isCoprime_of_pow_add_conj_pow_eq"]
+    d6["finiteImage_dualVector_mem"]
+    d9["isCoprime_of_pow_add_conj_pow_eq"]
     d11["isTightFrame_orbit"]
-    d14["pairedOrbitLength_spec"]
-    d15["pairedOrbitVector_spec"]
-    d17["sum_dualVector_mul_conj"]
-    d20["trace_coeff_cyclotomicQuotient_div_mul_pow"]
+    d15["pairedOrbitLength_spec"]
+    d16["pairedOrbitVector_spec"]
+    d18["sum_dualVector_mul_conj"]
+    d21["trace_coeff_cyclotomicQuotient_div_mul_pow"]
   end
   subgraph s2["FiniteImageTrace：準備"]
-    d18["sum_mul_conj_mem_quadInt"]
+    d19["sum_mul_conj_mem_quadInt"]
   end
   subgraph s3["WeilData：The idele α and the Weil data of E"]
-    d23["zetaCorrectionUnit_spec"]
+    d24["zetaCorrectionUnit_spec"]
   end
   subgraph s4["FieldTower：準備"]
-    d9["irreducible_cyclotomic"]
+    d8["irreducible_cyclotomic"]
   end
   subgraph s5["FieldsAndPlaces：Roots of unity of E and norms to K"]
-    d24["zetaExponent_spec"]
+    d25["zetaExponent_spec"]
   end
   subgraph s6["StandardDataProducts：準備"]
     d0["twistedTranslateThetaProdQuotient_spec"]
-    d4["exists_isVacuumExpansion"]
-    d6["exists_rho_finiteImage_family_eq_and_mem_integralAfter"]
-    d8["intVacuum_eq_sum_of_fourierRepresentatives"]
-    d13["mem_thetaMultiples_of_jetSeries_eq_prod"]
+    d5["exists_rho_finiteImage_family_eq_and_mem_integralAfter"]
+    d7["intVacuum_eq_sum_of_fourierRepresentatives"]
+    d12["isVacuumExpansion_of_fourierRepresentatives"]
+    d14["mem_thetaMultiples_of_jetSeries_eq_prod"]
   end
   subgraph s7["JetNormalForm：準備"]
-    d5[["exists_jetSeries_map_eq_thetaProd_pow_mul"]]
+    d4[["exists_jetSeries_map_eq_thetaProd_pow_mul"]]
   end
   subgraph s8["JetLines：準備"]
-    d25["Space.iteratedDeriv_integral_exp_mul_realVac"]
-    d26["Space.jetSeries_eq_prod_of_entireTheta_smul"]
-    d27["Space.taylor_line_eq_subst_jetSeries"]
+    d26["Space.iteratedDeriv_integral_exp_mul_realVac"]
+    d27["Space.jetSeries_eq_prod_of_entireTheta_smul"]
+    d28["Space.taylor_line_eq_subst_jetSeries"]
   end
   subgraph s9["ResolutionProducts：Vectors built from sections along a tight frame"]
     d2["IsResolutionProduct.jetSeries_translate"]
     d3["IsResolutionProduct.norm_iota_apply_le_one"]
-    d16["resolutionProductReconstruction_spec"]
-    d19["sum_pullForm_resolutionLinearForm_apply"]
+    d17["resolutionProductReconstruction_spec"]
+    d20["sum_pullForm_resolutionLinearForm_apply"]
   end
   subgraph s10["VacuumData：The integral vacuum in rank one"]
-    d21["vacuumBounds_of_fourierExpansion"]
-    d22["weilFourierCoefficient_vacuumExpansion"]
+    d10["isThetaProduct_of_fourierRepresentatives"]
+    d22["vacuumBounds_of_fourierExpansion"]
+    d23["weilFourierCoefficient_vacuumExpansion"]
   end
   subgraph s11["Resolution：Resolutions of the identity, integrality above a prime, and products of theta series"]
-    d28["div_pow_padicValNat_coprime_and_mul_mem_Ô"]
+    d29["div_pow_padicValNat_coprime_and_mul_mem_Ô"]
   end
-  d2 --> d12
-  d2 --> d23
-  d2 --> d26
-  d3 --> d18
-  d4 --> d8
+  d2 --> d13
+  d2 --> d24
+  d2 --> d27
+  d3 --> d19
+  d4 --> d5
+  d4 --> d12
   d4 --> d14
-  d5 --> d4
-  d5 --> d6
+  d4 --> d15
+  d4 --> d29
   d5 --> d13
-  d5 --> d28
-  d6 --> d12
-  d6 --> d23
-  d7 --> d12
+  d5 --> d24
+  d6 --> d13
+  d6 --> d24
+  d7 --> d10
+  d7 --> d22
   d7 --> d23
-  d8 --> d2
-  d8 --> d16
-  d8 --> d21
-  d8 --> d22
-  d11 --> d12
-  d11 --> d23
-  d13 --> d0
-  d13 --> d12
-  d13 --> d23
-  d14 --> d10
-  d14 --> d15
-  d14 --> d18
-  d15 --> d1
-  d15 --> d7
-  d15 --> d11
-  d15 --> d17
-  d16 --> d3
-  d16 --> d19
+  d10 --> d2
+  d10 --> d17
+  d11 --> d13
+  d11 --> d24
+  d12 --> d7
+  d14 --> d0
+  d14 --> d13
+  d14 --> d24
+  d15 --> d9
+  d15 --> d16
+  d15 --> d19
+  d16 --> d1
+  d16 --> d6
+  d16 --> d11
+  d16 --> d18
+  d17 --> d3
   d17 --> d20
-  d18 --> d12
-  d18 --> d23
-  d19 --> d12
-  d19 --> d23
-  d20 --> d9
-  d21 --> d12
-  d21 --> d23
-  d23 --> d24
-  d24 --> d9
-  d26 --> d27
-  d27 --> d25
+  d18 --> d21
+  d19 --> d13
+  d19 --> d24
+  d20 --> d13
+  d20 --> d24
+  d21 --> d8
+  d22 --> d13
+  d22 --> d24
+  d24 --> d25
+  d25 --> d8
+  d27 --> d28
+  d28 --> d26
 ```
 
-図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 238 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
+図は推移的な辺を省いた。枠はモジュールの中の節（見出し）ごと。二重枠が根。25 行未満の定理、定義と構造体と、モジュール `New.Reduction.Data`・`New.Derivatives.Field` の宣言（合わせて 237 個）は図から省き、それを通る依存はつなぎ直した（下の表には全部ある）。
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
@@ -123,11 +125,11 @@ flowchart TD
 | `irreducible_cyclotomic` | Setting.Parameters.FieldTower:178 | thm | 25 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d`, and let `s` be a natural number. |
 | `zetaExponent_spec` | Setting.Parameters.FieldsAndPlaces:292 | thm | 32 | For parameters `P : Parameters` and a level `s` (both implicit), every root of unity `y` (element of finite order) of the field `P.E s` is a power `ζ P s ^ k` with `k < P.q₁ s`. |
 | `twistedTranslateThetaProdQuotient_spec` | ThetaFunction.Bridge.StandardDataProducts:110 | thm | 29 | Let `d` be a prime congruent to `7` modulo `8`, `C` a lattice with complex multiplication by the integers of `ℚ(√-d)`, and `δ ≠ 0` such an integer, of norm `N`. |
-| `exists_rho_finiteImage_family_eq_and_mem_integralAfter` | ThetaFunction.Bridge.StandardDataProducts:189 | thm | 33 | A finite family of rational translates preserves the Weil vectors translated by the given finite adeles and preserves integrality after multiplication by `δ` at the places above `p`. |
-| `intVacuum_eq_sum_of_fourierRepresentatives` | ThetaFunction.Bridge.StandardDataProducts:394 | thm | 46 | The integral vacuum is the sum of translates of `F` by `period - pt` with coefficient `vacuumExpansionCoefficient` for each pair of representatives. |
-| `exists_isVacuumExpansion` | ThetaFunction.Bridge.StandardDataProducts:444 | thm | 55 | The integral vacuum `intVacuum V` of a standard space `V` has an expansion along a tight frame, `IsVacuumExpansion p V b w F y a`. |
-| `mem_thetaMultiples_of_jetSeries_eq_prod` | ThetaFunction.Bridge.StandardDataProducts:538 | thm | 29 | Let `δ ≠ 0` have norm `N`. |
-| `exists_jetSeries_map_eq_thetaProd_pow_mul` | ThetaFunction.JetNormalForm:22 | thm | 64 | Let `f` be standard data of level `δ ≠ 0` on a standard space `V`, that is, an integral combination of images of the integral vacuum under the finite Heisenberg operators of points that `δ` makes integral above `p`, and let `N = δ δ̄`. |
+| `exists_rho_finiteImage_family_eq_and_mem_integralAfter` | ThetaFunction.Bridge.StandardDataProducts:190 | thm | 33 | A finite family of rational translates preserves the Weil vectors translated by the given finite adeles and preserves integrality after multiplication by `δ` at the places above `p`. |
+| `intVacuum_eq_sum_of_fourierRepresentatives` | ThetaFunction.Bridge.StandardDataProducts:398 | thm | 46 | The integral vacuum is the sum of translates of `F` by `period - pt` with coefficient `vacuumExpansionCoefficient` for each pair of representatives. |
+| `isVacuumExpansion_of_fourierRepresentatives` | ThetaFunction.Bridge.StandardDataProducts:448 | thm | 49 | For a tight frame of length `b²` prime to `p`, reconstruct the vacuum expansion using the given Fourier representatives and a point `q` at which the theta function of the vacuum is nonzero. |
+| `mem_thetaMultiples_of_jetSeries_eq_prod` | ThetaFunction.Bridge.StandardDataProducts:537 | thm | 29 | Let `δ ≠ 0` have norm `N`. |
+| `exists_jetSeries_map_eq_thetaProd_pow_mul` | ThetaFunction.JetNormalForm:23 | thm | 76 | Let `f` be standard data of level `δ ≠ 0` on a standard space `V`, that is, an integral combination of images of the integral vacuum under the finite Heisenberg operators of points that `δ` makes integral above `p`, and let `N = δ δ̄`. |
 | `Space.iteratedDeriv_integral_exp_mul_realVac` | ThetaFunction.SpaceTheta.JetLines:23 | thm | 34 | Differentiation under the integral: for `f` in the Schwartz space `𝒮 V` of the hermitian space `V : Space E n 1` over the CM field `E` and a continuous conjugate-linear form `L`, the `k`-th derivative at `0` of `t ↦ ∫ exp (t * L w) * g w` i |
 | `Space.taylor_line_eq_subst_jetSeries` | ThetaFunction.SpaceTheta.JetLines:60 | thm | 37 | Let `V` be a hermitian space with all signs `1` and let `f` lie in `V.finitePart`, the span of the translates of the vacuum under the finite Heisenberg operators. |
 | `Space.jetSeries_eq_prod_of_entireTheta_smul` | ThetaFunction.SpaceTheta.JetLines:129 | thm | 36 | Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. |
@@ -136,7 +138,8 @@ flowchart TD
 | `sum_pullForm_resolutionLinearForm_apply` | ThetaFunction.SpaceTheta.ResolutionProducts:177 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
 | `resolutionProductReconstruction_spec` | ThetaFunction.SpaceTheta.ResolutionProducts:245 | thm | 81 | The Fourier reconstruction is the resolution product, has integral values and satisfies the theta translation law for the lattice scaled by the conjugate of `δ`. |
 | `weilFourierCoefficient_vacuumExpansion` | ThetaFunction.SpaceTheta.VacuumData:81 | thm | 27 | With a theta value of one, some Fourier coefficient is nonzero. |
-| `vacuumBounds_of_fourierExpansion` | ThetaFunction.SpaceTheta.VacuumData:300 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
+| `isThetaProduct_of_fourierRepresentatives` | ThetaFunction.SpaceTheta.VacuumData:215 | thm | 35 | The repeated powers of `ζ` reconstruct the theta product from the given Fourier representatives and any point where the vacuum theta function is nonzero. |
+| `vacuumBounds_of_fourierExpansion` | ThetaFunction.SpaceTheta.VacuumData:312 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
 | `div_pow_padicValNat_coprime_and_mul_mem_Ô` | ThetaFunction.ThetaProducts.Resolution:83 | thm | 25 | Removing the entire `p`-part of a nonzero common denominator `M` preserves its ability to clear a family of finite adeles integral at the places above `p`. |
 
 Lib の入り口：New の宣言が直接使う Lib の宣言 292。フォルダごと：`Lib.General.NumberTheory`（50）、`Lib.Weil.Construction`（46）、`Lib.Adelic.FiniteAdeles`（39）、`Lib.Weil.ThetaExpansions`（31）、`Lib.CM.Sigma`（22）、`Lib.General.Algebra`（14）、`Lib.CM.Integrality`（13）、`Lib.Shimura.ComplexTheta`（11）、`Lib.Adelic.Unitary`（10）、`Lib.ClassField.Places`（9）
@@ -156,6 +159,6 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 292。フォルダ
 | `exists_isRepresentativeSystem_inv_smul` | Lib.Weil.ThetaExpansions.FourierInversion:237 | 3 |
 | `QuadField.star_sqrtNegD` | Lib.General.NumberTheory.ImaginaryQuadraticField:188 | 3 |
 | `QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal` | Lib.CM.Integrality.GoodReduction:165 | 3 |
-| `QuadField.mem_scaledIdeal` | Lib.CM.Integrality.GoodReduction:93 | 2 |
 | `IsTightFrame.repeat_vectors` | Lib.Weil.Construction.TightFrames:40 | 2 |
+| `QuadField.mem_scaledIdeal` | Lib.CM.Integrality.GoodReduction:93 | 2 |
 

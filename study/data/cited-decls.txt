@@ -229,8 +229,6 @@ New.Data.a
 New.Data.aPlaces
 New.Data.adjoint_glue_goodLift
 New.Data.adjoint_singleLift_comp_eq
-New.Data.algebraicPartMean
-New.Data.algebraicPartMean_spec
 New.Data.allowedLoss
 New.Data.b
 New.Data.bPlaces
@@ -486,6 +484,7 @@ New.Data.normQ_mul_M_pow_mem_modulus
 New.Data.normSqAt_goodProjTranslate_le
 New.Data.normSqAt_targetLattice
 New.Data.norm_lastPathPeriod_le
+New.Data.norm_map_normalizedLiftVolumeReciprocal_one_le
 New.Data.norm_map_star_piMBar_sq
 New.Data.norm_padic_normalizedChainVolumeReciprocal_le
 New.Data.norm_padic_normalizedHeckeValueReciprocal_le
@@ -667,7 +666,6 @@ New.Exchange.IsTameFor
 New.Exchange.IsTriangle
 New.Exchange.IsTriangle.exists_inner_weightedChain_eq
 New.Exchange.IsTriangle.inner_weightedChain_succ
-New.Exchange.RamifiedThetaVanishes.of_add_plane
 New.Exchange.SplitTameChar.L_ne_zero
 New.Exchange.SquareAdjoint
 New.Exchange.SquareCommutes
@@ -698,7 +696,6 @@ New.Exchange.exists_cone_preserving_ramifiedThetaIntegral
 New.Exchange.exists_contDiff_witt
 New.Exchange.exists_contDiff_witt_and_bump
 New.Exchange.exists_integral_thetaTerm_eq_of_periods
-New.Exchange.exists_integral_upIntegrand_eq_mul_integral_lift
 New.Exchange.exists_isBaseAdapted
 New.Exchange.exists_lineStabilizerTest
 New.Exchange.exists_normalizedEqualRankPeriod_eq_const
@@ -743,7 +740,6 @@ New.Exchange.standardExchangeAt_of_periodIdentity
 New.Exchange.standardFrameDeterminantPoly
 New.Exchange.thetaIntegral
 New.Exchange.tsum_lineTerm
-New.Exchange.upIntegrand
 New.Exchange.vacuumFactor
 New.Exchange.weightedChain
 New.Exchange.weightedChainStepFactor
@@ -892,7 +888,6 @@ New.Parameters.exists_isResolutionProduct_of_isTightFrame
 New.Parameters.exists_isThetaProduct
 New.Parameters.exists_isThetaProduct_cmCurve
 New.Parameters.exists_isThetaProduct_cmCurve_and_vacuumExpansion
-New.Parameters.exists_isVacuumExpansion
 New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul
 New.Parameters.exists_rho_finiteImage_family_eq_and_mem_integralAfter
 New.Parameters.finHeisenbergOp_rho_eq_smul

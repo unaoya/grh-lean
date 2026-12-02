@@ -19,16 +19,38 @@ noncomputable section
 /-- The bijection from κ plus a string of length 2ϱ + 1 to the basis indices
 `New.Shape.BesselIndex`: κ goes to the x_i, and the string index a goes to e_a if a < ϱ, to z if
 a = ϱ and to e*_{2ϱ−a} if a > ϱ (e and e* numbered from 0). -/
-def New.Shape.besselIndexEquiv (𝔰 : Shape) : 𝔰.κ ⊕ Fin (2 * 𝔰.ϱ + 1) ≃ 𝔰.BesselIndex :=
-  -- The inverse sends `e_i` to `i`, keeps `κ`, sends `z` to `ϱ` and `e*_i` to `2 ϱ - i`.
-  Equiv.symm <|
-    Equiv.ofBijective
-        (Sum.elim (fun i ↦ Sum.inr ⟨i, by grind⟩)
-          (Sum.elim (Sum.elim Sum.inl fun _ ↦ Sum.inr ⟨𝔰.ϱ, by grind⟩) fun i ↦
-            Sum.inr ⟨2 * 𝔰.ϱ - i, by grind⟩)) <| by
-      -- an injection between finite sets of the same size
-      simp [↓Fintype.bijective_iff_injective_and_card, Function.Injective]
-      grind
+def New.Shape.besselIndexEquiv (𝔰 : Shape) : 𝔰.κ ⊕ Fin (2 * 𝔰.ϱ + 1) ≃ 𝔰.BesselIndex where
+  toFun
+    | .inl i => .inr (.inl (.inl i))
+    | .inr a =>
+      if h : a.val < 𝔰.ϱ then .inl ⟨a.val, h⟩
+      else if h_eq : a.val = 𝔰.ϱ then .inr (.inl (.inr ()))
+      else .inr (.inr ⟨2 * 𝔰.ϱ - a.val, by have := a.isLt; omega⟩)
+  invFun
+    | .inl i => .inr ⟨i.val, by have := i.isLt; omega⟩
+    | .inr (.inl (.inl i)) => .inl i
+    | .inr (.inl (.inr _)) => .inr ⟨𝔰.ϱ, by omega⟩
+    | .inr (.inr i) => .inr ⟨2 * 𝔰.ϱ - i.val, by omega⟩
+  left_inv
+    | .inl _ => rfl
+    | .inr a => by
+      have ha := a.isLt
+      dsimp only
+      split_ifs with h_lt h_eq
+      · rfl
+      · simp [Fin.ext_iff, h_eq]
+      · simp only [Sum.inr.injEq, Fin.ext_iff]
+        omega
+  right_inv
+    | .inl i => by simp [i.isLt]
+    | .inr (.inl (.inl _)) => rfl
+    | .inr (.inl (.inr ())) => by simp
+    | .inr (.inr i) => by
+      have hi := i.isLt
+      have h_lt : ¬ 2 * 𝔰.ϱ - i.val < 𝔰.ϱ := by omega
+      have h_eq : 2 * 𝔰.ϱ - i.val ≠ 𝔰.ϱ := by omega
+      simp only [dite_eq_right h_lt, dite_eq_right h_eq, Sum.inr.injEq, Fin.ext_iff]
+      omega
 
 namespace New.Data
 
@@ -145,58 +167,56 @@ lemma isUnit_gradedLatticeBasis (hj : j < D.m) :
   rw [← hk]
   exact Units.isUnit _
 
-/-- The finite change from the graded lattice basis to the basis of the chosen space. -/
-noncomputable def spaceYFiniteChange (hj : j < D.m) : GL (D.Y j) (𝔸f D.E) :=
-  (Matrix.GeneralLinearGroup.mk''
+/-- The graded lattice basis at a stage `j < D.m`, as an invertible finite adelic matrix. -/
+noncomputable def gradedLatticeBasisGL (hj : j < D.m) : GL (D.Y j) (𝔸f D.E) :=
+  Matrix.GeneralLinearGroup.mk''
     (gradedLatticeBasis (D.indexEquivY j hj) D.ideleA D.piNIdele (D.latticeScale j))
-    ((Matrix.isUnit_iff_isUnit_det _).mp (D.isUnit_gradedLatticeBasis j hj)))⁻¹ * (D.spaceY j).xFin
+    ((Matrix.isUnit_iff_isUnit_det _).mp (D.isUnit_gradedLatticeBasis j hj))
 
-/-- Multiplying by the computed change gives the finite basis of the chosen space. -/
+/-- The change of finite basis is `L⁻¹ * (D.spaceY j).xFin`, where `L` is the graded lattice basis
+at stage `j < D.m`. -/
+noncomputable def spaceYFiniteChange (hj : j < D.m) : GL (D.Y j) (𝔸f D.E) :=
+  (D.gradedLatticeBasisGL j hj)⁻¹ * (D.spaceY j).xFin
+
+/-- The finite basis `(D.spaceY j).xFin` is the graded lattice basis times the computed change. -/
 lemma spaceY_xFin_eq (hj : j < D.m) :
     (D.spaceY j).xFin.val =
       gradedLatticeBasis (D.indexEquivY j hj) D.ideleA D.piNIdele (D.latticeScale j) *
         (D.spaceYFiniteChange j hj).val := by
-  let L := Matrix.GeneralLinearGroup.mk''
-    (gradedLatticeBasis (D.indexEquivY j hj) D.ideleA D.piNIdele (D.latticeScale j))
-    ((Matrix.isUnit_iff_isUnit_det _).mp (D.isUnit_gradedLatticeBasis j hj))
-  exact congrArg Units.val (mul_inv_cancel_left L (D.spaceY j).xFin).symm
+  exact congrArg Units.val
+    (mul_inv_cancel_left (D.gradedLatticeBasisGL j hj) (D.spaceY j).xFin).symm
 
 private lemma spaceYFiniteChange_eq_of_xFin_eq (hj : j < D.m) {k : GL (D.Y j) (𝔸f D.E)}
     (hk : (D.spaceY j).xFin.val =
       gradedLatticeBasis (D.indexEquivY j hj) D.ideleA D.piNIdele (D.latticeScale j) * k.val) :
     D.spaceYFiniteChange j hj = k := by
-  let L := Matrix.GeneralLinearGroup.mk''
-    (gradedLatticeBasis (D.indexEquivY j hj) D.ideleA D.piNIdele (D.latticeScale j))
-    ((Matrix.isUnit_iff_isUnit_det _).mp (D.isUnit_gradedLatticeBasis j hj))
-  have heq : (D.spaceY j).xFin = L * k := Units.ext hk
-  change L⁻¹ * (D.spaceY j).xFin = k
-  rw [heq, inv_mul_cancel_left]
+  have heq : (D.spaceY j).xFin = D.gradedLatticeBasisGL j hj * k := Units.ext hk
+  rw [spaceYFiniteChange, heq, inv_mul_cancel_left]
 
-/-- The computed change of basis is integral. -/
-lemma spaceYFiniteChange_mem (hj : j < D.m) :
-    D.spaceYFiniteChange j hj ∈ intGL (D.Y j) (Ô D.E) := by
-  have h : ∃ k : intGL (D.Y j) (Ô D.E), (D.spaceY j).xFin.val =
-      gradedLatticeBasis (D.indexEquivY j hj) D.ideleA D.piNIdele (D.latticeScale j) * k.val.val := by
-    rw [spaceY, ite_eq_right hj.not_ge]
-    obtain ⟨k, -, hk⟩ := ((D.exists_space_isStd_of_le_and_gram_eq_of_lt j).choose_spec.right hj).right
-    exact ⟨k, hk⟩
-  obtain ⟨k, hk⟩ := h
-  exact (D.spaceYFiniteChange_eq_of_xFin_eq j hj hk).symm ▸ k.property
-
-/-- At each chosen place the computed change of basis reduces to the identity. -/
-lemma spaceYFiniteChange_spec (hj : j < D.m) (x : Σ i : Fin 2, D.ChosenPlace i) :
-    intGL.map (reduceAt (D.chosenPlace x)) ⟨_, D.spaceYFiniteChange_mem j hj⟩ = 1 := by
+private lemma spaceYFiniteChange_mem_and_reduce_eq_one (hj : j < D.m) :
+    (D.spaceYFiniteChange j hj ∈ intGL (D.Y j) (Ô D.E)) ∧
+      ∀ (hk : D.spaceYFiniteChange j hj ∈ intGL (D.Y j) (Ô D.E)) (x : Σ i : Fin 2, D.ChosenPlace i),
+        intGL.map (reduceAt (D.chosenPlace x)) ⟨_, hk⟩ = 1 := by
   have h : ∃ k : intGL (D.Y j) (Ô D.E),
-      intGL.map (reduceAt (D.chosenPlace x)) k = 1 ∧
+      (∀ x : Σ i : Fin 2, D.ChosenPlace i, intGL.map (reduceAt (D.chosenPlace x)) k = 1) ∧
       (D.spaceY j).xFin.val =
         gradedLatticeBasis (D.indexEquivY j hj) D.ideleA D.piNIdele (D.latticeScale j) * k.val.val := by
     rw [spaceY, ite_eq_right hj.not_ge]
-    obtain ⟨k, h_red, hk⟩ := ((D.exists_space_isStd_of_le_and_gram_eq_of_lt j).choose_spec.right hj).right
-    exact ⟨k, h_red x, hk⟩
-  obtain ⟨k, h_red, hk⟩ := h
-  have heq : (⟨_, D.spaceYFiniteChange_mem j hj⟩ : intGL (D.Y j) (Ô D.E)) = k :=
-    Subtype.ext (D.spaceYFiniteChange_eq_of_xFin_eq j hj hk)
-  rwa [heq]
+    exact ((D.exists_space_isStd_of_le_and_gram_eq_of_lt j).choose_spec.right hj).right
+  obtain ⟨k, h_red, h_basis⟩ := h
+  have heq := D.spaceYFiniteChange_eq_of_xFin_eq j hj h_basis
+  refine ⟨heq.symm ▸ k.property, fun hk x ↦ ?_⟩
+  exact (congrArg (intGL.map (reduceAt (D.chosenPlace x))) (Subtype.ext heq)).trans (h_red x)
+
+/-- The change `L⁻¹ * (D.spaceY j).xFin` is integral. -/
+lemma spaceYFiniteChange_mem (hj : j < D.m) :
+    D.spaceYFiniteChange j hj ∈ intGL (D.Y j) (Ô D.E) :=
+  (D.spaceYFiniteChange_mem_and_reduce_eq_one j hj).1
+
+/-- At each chosen place `x`, reduction of the integral change of basis gives `1`. -/
+lemma spaceYFiniteChange_spec (hj : j < D.m) (x : Σ i : Fin 2, D.ChosenPlace i) :
+    intGL.map (reduceAt (D.chosenPlace x)) ⟨_, D.spaceYFiniteChange_mem j hj⟩ = 1 :=
+  (D.spaceYFiniteChange_mem_and_reduce_eq_one j hj).2 _ x
 
 /-- The last space Y_m is standard: all its signs are +1 and its point is 1. -/
 instance isStd_spaceY_last : (D.spaceY D.m).IsStd := D.isStd_spaceY_of_le D.m le_rfl

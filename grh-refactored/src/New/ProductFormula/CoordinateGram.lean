@@ -28,11 +28,6 @@ private lemma sum_smul_mem_coordinateLattice {K : Type*} (μ : PrimePadicIso) (d
 
 open Finset
 
-private lemma norm_iso_prime_lt_one (ι : PrimePadicIso) :
-    ‖ι.iso ((ι.prime : ℕ) : ℂ)‖ < 1 := by
-  rw [map_natCast]
-  exact norm_p_lt_one
-
 /-- A sufficiently high power of the prime clears all coordinates of one vector. -/
 private lemma exists_smul_mem_coordinateLattice (ι : PrimePadicIso)
     (c : H →ₗ[ℂ] J → ℂ) (x : H) :
@@ -40,7 +35,7 @@ private lemma exists_smul_mem_coordinateLattice (ι : PrimePadicIso)
   let q : ℂ := (ι.prime : ℕ)
   let R : ℝ≥0 := univ.sup fun j ↦ ‖ι.iso (c x j)‖₊
   have hR : 0 < (R : ℝ) + 1 := by positivity
-  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (inv_pos.2 hR) (norm_iso_prime_lt_one ι)
+  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (inv_pos.2 hR) (ι.norm_iso_prime_lt_one)
   refine ⟨q ^ n, pow_ne_zero _ (Nat.cast_ne_zero.2 ι.prime.prop.ne_zero),
     (coordinateLattice_mem_iff ι c _).2 fun j ↦ ?_⟩
   have h_j : ‖ι.iso (c x j)‖₊ ≤ R :=
@@ -80,16 +75,7 @@ private lemma injective_coordinate_of_integral_pairing (ι : PrimePadicIso)
   rw [h_z, map_inv₀, norm_inv] at h
   have hq : 0 < ‖ι.iso q‖ :=
     norm_pos_iff.2 ((map_ne_zero ι.iso).2 (Nat.cast_ne_zero.2 ι.prime.prop.ne_zero))
-  exact (not_lt_of_ge h) (one_lt_inv_iff₀.2 ⟨hq, norm_iso_prime_lt_one ι⟩)
-
-private lemma primePadicIso_conj_conj (ι : PrimePadicIso) : ι.conj.conj = ι := by
-  cases ι with
-  | mk p f =>
-    have h : (⟨p, f⟩ : PrimePadicIso).conj.conj.iso = f := by
-      apply RingEquiv.ext
-      intro z
-      simp [PrimePadicIso.conj, starRingAut_apply]
-    exact congrArg (PrimePadicIso.mk p) h
+  exact (not_lt_of_ge h) (one_lt_inv_iff₀.2 ⟨hq, ι.norm_iso_prime_lt_one⟩)
 
 omit [Fintype J'] in
 private lemma injective_conjCoordinate_of_integral_pairing (ι : PrimePadicIso)
@@ -98,7 +84,7 @@ private lemma injective_conjCoordinate_of_integral_pairing (ι : PrimePadicIso)
       ‖ι.iso (inner ℂ u v)‖ ≤ 1) :
     Function.Injective c' := by
   apply injective_coordinate_of_integral_pairing ι.conj c' c
-  rw [primePadicIso_conj_conj]
+  rw [ι.conj_conj]
   intro v hv u hu
   rw [ι.conj_snd_apply, inner_conj_symm]
   exact h_inner u hu v hv

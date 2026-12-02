@@ -112,7 +112,6 @@ lemma liftLaw_liftAtN (j : ℕ) (v : (D.homX j).finitePart) :
 attribute [local irreducible] IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.univ in
 open scoped Classical in
 /-- Let `D.liftKernel ϑ j` be the theta kernel from `X_j` to `X_{j+1}` for the tame character `ϑ`,
 and let `v j` be in the finite part of the Weil representation of `Hom (X_j, X_{j+1})`. Let `π` be
@@ -167,7 +166,6 @@ lemma liftInPairs_gluedDoubleLiftDatum (v : ∀ j : ℕ, (D.homX j).finitePart) 
   simp [ρ.self_inv_apply, gluedFactor, smul_smul, Units.smul_def]
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.univ in
 /-- The product of the scalar factors in the double lifts and the commutations of Up. -/
 noncomputable def gluedDoubleLiftChainFactor : ℂ :=
   ∏ i ∈ range (D.ϱ + 1), D.gluedFactor ϑ i *
@@ -206,7 +204,6 @@ section WeightBound
 
 open Matrix NumberField
 
-seal Finset.univ in
 open scoped Classical in
 private lemma norm_detCharAt_diagN_le_liftWeights (i k j : ℕ) (S : Finset (FinPlace D.E)) :
     ‖ιₚ (detCharAt (D.chainChar ϑ i).baseChange k

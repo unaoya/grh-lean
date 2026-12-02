@@ -34,6 +34,21 @@ lemma principalLevel_le_chosenLevel {a : NumberField.RingOfIntegers D.E} (ha : D
     principalLevel n a ≤ D.chosenLevel :=
   principalLevel_le_levelOf fun ⟨_, w, hw, _⟩ ↦ Ideal.mem_of_dvd w.asIdeal ha hw
 
+/-- If `(2 * card n)^2 < D.levelPrime i` and the level reduces to the identity at every
+chosen place above that prime, the rational stabilisers of the standard double cosets are
+trivial. -/
+theorem classAut_eq_bot_of_sq_lt_levelPrime (i : Fin 2)
+    (hK : K ≤ levelOf (n := n) (fun w : D.ChosenPlace i ↦ w.1) ⊥)
+    (h_size : (2 * Fintype.card n) ^ 2 < D.levelPrime i) (g : Gf D.E n) :
+    classAut stdRatPoints K g = ⊥ := by
+  -- There are `D.f` places of norm `D.levelPrime i` and the field has degree `2 * D.f`.
+  refine Variety.classAut_eq_bot Subtype.val_injective ?_ hK g
+  rw [finrank_eq_two_mul_card_infinitePlace, pow_mul]
+  calc ((2 * Fintype.card n) ^ 2) ^ Fintype.card (NumberField.InfinitePlace D.E)
+      < D.levelPrime i ^ D.f := by gcongr
+    _ = ∏ w : D.ChosenPlace i, w.val.q := by
+        simp [fun w : D.ChosenPlace i ↦ D.q_eq_levelPrime w.property.right, D.card_chosenPlace]
+
 /-- Let K be a subgroup of the integral points of the finite adelic unitary group on `n` whose
 elements reduce to `1` at the chosen places above the prime `D.levelPrime i`. If `n` has at most
 `4 * D.n D.m` elements, four times the rank of the last stage, the stabiliser of each coset gK in
@@ -41,17 +56,9 @@ the rational unitary group is trivial. -/
 theorem classAut_eq_bot_of_le_levelOf_chosenPlace (i : Fin 2)
     (hK : K ≤ levelOf (n := n) (fun w : D.ChosenPlace i ↦ w.1) ⊥)
     (hn : Fintype.card n ≤ 4 * D.n D.m) (g : Gf D.E n) : classAut stdRatPoints K g = ⊥ := by
-  -- `Variety.classAut_eq_bot` asks that the norms of the places multiply to more than
-  -- `(2 * card n) ^ [E : ℚ]`. The `f` places have norm p_i, and `[E : ℚ] = 2 * f`.
-  have h_size : (2 * (4 * D.n D.m)) ^ 2 < D.levelPrime i := D.nat_lt_of_hasLogBound
-  refine Variety.classAut_eq_bot Subtype.val_injective ?_ hK g
-  calc (2 * Fintype.card n) ^ Module.finrank ℚ D.E
-      ≤ ((2 * (4 * D.n D.m)) ^ 2) ^ D.f := by
-        rw [finrank_eq_two_mul_card_infinitePlace, pow_mul]
-        gcongr
-    _ < D.levelPrime i ^ D.f := by gcongr
-    _ = ∏ w : D.ChosenPlace i, w.val.q := by
-        simp [fun w : D.ChosenPlace i ↦ D.q_eq_levelPrime w.property.right, D.card_chosenPlace]
+  refine D.classAut_eq_bot_of_sq_lt_levelPrime i hK ?_ g
+  exact (by gcongr : (2 * Fintype.card n) ^ 2 ≤ (2 * (4 * D.n D.m)) ^ 2).trans_lt
+    D.nat_lt_of_hasLogBound
 
 /-- If n has at most `2 * D.n D.m` elements, every subgroup K of `New.Data.chosenLevel` is
 sufficiently small: the stabiliser of each point gK in the rational unitary group is trivial. -/

@@ -78,15 +78,23 @@ for `M'`, `N'` and `z`. -/
 lemma ColengthDvd.map (hMN : ColengthDvd M N z) (f : V →ₗ[O] U) (hM' : M' ≤ M.map f ⊔ N')
     (hN : N.map f ≤ N') : ColengthDvd M' N' z := by
   intro n Φ hΦ
-  -- Write `Φ k = f (x k) + y k` with `x k ∈ M` and `y k ∈ N'`.
-  have h_split (k : Fin n) : ∃ x ∈ M, ∃ y ∈ N', f x + y = Φ k := by
-    simpa using mem_sup.1 (hM' (hΦ k))
-  choose x hx y hy hxy using h_split
+  -- Lift the image component. The residual is then determined by subtraction.
+  have h_split (k : Fin n) : ∃ x ∈ M, Φ k - f x ∈ N' := by
+    obtain ⟨x, hx, y, hy, hxy⟩ : ∃ x ∈ M, ∃ y ∈ N', f x + y = Φ k := by
+      simpa using mem_sup.1 (hM' (hΦ k))
+    exact ⟨x, hx, by simpa [← hxy] using hy⟩
+  choose x hx h_residual using h_split
   obtain ⟨m, hm_det, hm_mem⟩ := hMN n x hx
   refine ⟨m, hm_det, fun i ↦ ?_⟩
-  -- The combination of the Φ k is f (∑ k, m i k • x k) plus a combination of the y k.
-  simpa [← hxy, sum_add_distrib] using
-    add_mem (hN (mem_map_of_mem (hm_mem i))) (sum_smul_mem N' (m i) fun k _ ↦ hy k)
+  have h_sum : (∑ k, m i k • Φ k) =
+      f (∑ k, m i k • x k) + ∑ k, m i k • (Φ k - f (x k)) := by
+    rw [map_sum, ← sum_add_distrib]
+    apply sum_congr rfl
+    intro k _
+    rw [map_smul, ← smul_add]
+    simp
+  rw [h_sum]
+  exact add_mem (hN (mem_map_of_mem (hm_mem i))) (sum_smul_mem N' (m i) fun k _ ↦ h_residual k)
 
 /-- Let `M`, `N` be submodules of `V` and let the endomorphism `f` keep `M`. If every finite family
 in `M` is carried into `f (M) + a • M` by a square matrix whose determinant divides `z`, and into
@@ -143,6 +151,12 @@ lemma IsOntoUpToColength.prod {s : ℕ} {T : ι → End O V} {t : ι → ℝ} (L
 
 /-! ### The image of a square matrix over a valuation domain -/
 
+/-- The row operation matrix scales row `p` by `a` and subtracts `c i` times row `p` from
+each other row `i`. -/
+private def colengthClearingMatrix {n : ℕ} (p : Fin n) (a : O) (c : Fin n → O) :
+    Matrix (Fin n) (Fin n) O :=
+  updateCol 1 p fun i ↦ if i = p then a else -c i
+
 /-- Let `O` be a valuation domain, `M` a submodule of `V`, `f` a linear form on `V` and `a : O`. The
 vectors of `M` on which `f` is divisible by `a` have colength dividing `a` in `M`, in the sense of
 `ColengthDvd`: every finite family in `M` is carried into them by a square matrix whose determinant
@@ -158,14 +172,15 @@ lemma colengthDvd_inf_comap_span [IsDomain O] [ValuationRing O] (M : Submodule O
   obtain ⟨p, -, hp⟩ := exists_max_image univ (fun k ↦ Ideal.span {f (Φ k)}) ⟨⟨0, hn⟩, mem_univ _⟩
   replace hp (k : Fin n) : f (Φ p) ∣ f (Φ k) :=
     Ideal.span_singleton_le_span_singleton.1 (hp k (mem_univ k))
+  -- Divisibility supplies the multipliers over the valuation ring.
   choose c hc using hp
-  let m : Matrix (Fin n) (Fin n) O := updateCol 1 p fun i ↦ if i = p then a else -c i
-  have h_det : m.det = a := by simp [m, ← cramer_apply, cramer_one]
+  let m := colengthClearingMatrix p a c
+  have h_det : m.det = a := by simp [m, colengthClearingMatrix, ← cramer_apply, cramer_one]
   have h_comb (i : Fin n) : ∑ k, m i k • Φ k = if i = p then a • Φ p else Φ i - c i • Φ p := by
     obtain rfl | hip := eq_or_ne i p
-    · rw [Fintype.sum_eq_single i] <;> simp +contextual [m, eq_comm]
+    · rw [Fintype.sum_eq_single i] <;> simp +contextual [m, colengthClearingMatrix, eq_comm]
     · rw [Fintype.sum_eq_add i p hip] <;>
-        simp +contextual [m, hip, Ne.symm hip, sub_eq_add_neg, eq_comm]
+        simp +contextual [m, colengthClearingMatrix, hip, Ne.symm hip, sub_eq_add_neg, eq_comm]
   refine ⟨m, h_det.dvd, fun i ↦ ⟨sum_smul_mem M _ fun k _ ↦ hΦ k, ?_⟩⟩
   rw [h_comb]
   split_ifs <;> simp [Ideal.mem_span_singleton, hc i, mul_comm]
@@ -190,9 +205,24 @@ private lemma ColengthDvd.of_det_dvd_of_factors [IsDomain O] [ValuationRing O] [
   have h_image : S univ ≤ LinearMap.range (g.val * diagonal d * g'.val).mulVecLin := by
     intro x hx
     simp only [S, mem_iInf, mem_univ, forall_const] at hx
-    choose w hw using fun j ↦ Ideal.mem_span_singleton.1 (hx j)
-    have h_diag : diagonal d *ᵥ w = g⁻¹.val *ᵥ x :=
-      funext fun j ↦ by simpa [f, mulVec_diagonal] using (hw j).symm
+    let y := g⁻¹.val *ᵥ x
+    have h_component (j : ι) : Pi.single j (y j) ∈ (diagonal d).mulVecLin.range := by
+      obtain ⟨w, hw⟩ := Ideal.mem_span_singleton.1 (hx j)
+      have h_div : y j = d j * w := by simpa [f, y] using hw
+      refine ⟨Pi.single j w, ?_⟩
+      ext k
+      by_cases h : k = j
+      · subst k
+        simp [mulVec_diagonal, h_div]
+      · simp [mulVec_diagonal, h]
+    have h_sum : ∑ j, Pi.single j (y j) = y := by
+      ext k
+      simp [Pi.single_apply]
+    have hy : y ∈ (diagonal d).mulVecLin.range := by
+      rw [← h_sum]
+      exact sum_mem fun j _ ↦ h_component j
+    obtain ⟨w, hw⟩ := hy
+    have h_diag : diagonal d *ᵥ w = g⁻¹.val *ᵥ x := hw
     exact ⟨g'⁻¹.val *ᵥ w, by simp [mul_assoc, h_diag]⟩
   have h_prod : ∏ j, d j ∣ z := .trans (by simp) h_dvd
   simpa using ((h_chain univ).of_dvd h_prod).trans (of_le (z := 1) (h_image.trans h_le))

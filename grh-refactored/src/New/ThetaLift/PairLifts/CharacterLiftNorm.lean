@@ -133,8 +133,8 @@ of the lift `φ = normalizedPairLift H ϑ`, divided by a power of the product `N
 places in the set `Q` of `ϑ`. -/
 def algPart : ℂ := ‖normalizedPairLift H ϑ‖ ^ 2 / ϑ.normQ ^ (card n - 1)
 
-/-- Compute the algebraic part of the L-value from the squared norm of the normalized pair lift
-and the norm of the twist modulus. -/
+/-- The algebraic part of the L-value is `‖φ‖² / N(Q)^(card n - 1)`, with
+`φ = normalizedPairLift H ϑ`. -/
 lemma algPart_eq_norm_sq_div :
     algPart H ϑ = ‖normalizedPairLift H ϑ‖ ^ 2 / ϑ.normQ ^ (card n - 1) := rfl
 

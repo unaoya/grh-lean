@@ -94,8 +94,8 @@ open stdLevel
 
 variable {P : Parameters} {D : Data P} (ϑ : D.TameChar) (j : ℕ)
 
-/-- The subgroup of the lattice stabiliser K₀ for Y_j of elements reducing to 1 at every level
-place: the chosen places and the places of the modulus Q of ϑ. -/
+/-- The level of `Y_j` is `levelOf (D.levelPlaces ϑ).placeAt ⊥`: the elements reducing to
+`1` at each chosen place and at each place in the tame support `ϑ.Q`. -/
 abbrev levelY : Subgroup (Gf D.E (D.Y j)) := levelOf (n := D.Y j) (D.levelPlaces ϑ).placeAt ⊥
 
 /-- The group `levelY ϑ j` is contained in `D.chosenLevel`, that is, its elements reduce to 1 at the

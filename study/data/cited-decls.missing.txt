@@ -16,6 +16,7 @@ Data.norm_le_norm_indicatorDatumMax	mainproof.tex
 Data.norm_map_mul_intVacuum_le	mainproof.tex
 Exchange.ExchangeRange	mainproof.tex
 Exchange.IntegralFrame.rowDatumScalar	mainproof.tex
+Exchange.RamifiedThetaVanishes.of_add_plane	mainproof.tex
 Exchange.exchange_theorem	mainproof.tex
 Exchange.exists_planeExchange_size	mainproof.tex
 ExchangeRange	mainproof.tex
@@ -91,6 +92,8 @@ TwistedLattice.indexLe_card_mul	mainproof.tex
 TwistedLattice.integralVectors	mainproof.tex
 _spec	mainproof.tex
 add_denominatorError_le_mul_clearingBound	mainproof.tex
+algebraicPartMean	mainproof.tex
+algebraicPartMean_spec	mainproof.tex
 bad_types_rare	mainproof.tex
 bestGoodTranslateSubset	mainproof.tex
 c_P	data-roles.json
@@ -123,8 +126,10 @@ exists_hasNormalForm_jetSeries	mainproof.tex
 exists_hasSmallRatios_heightLe_liftDeterminant_div	mainproof.tex
 exists_inner_modLift_eq_inner_modTransposedLift	mainproof.tex
 exists_intVacuum_eq_sum_of_fourierRepresentatives	mainproof.tex
+exists_integral_upIntegrand_eq_mul_integral_lift	mainproof.tex
 exists_isResolutionProduct_of_fourierRepresentatives	mainproof.tex
 exists_isTestForm_le_norm_inner_normalizedPairLift	mainproof.tex
+exists_isVacuumExpansion	mainproof.tex
 exists_le_finrank_iSup_map_goodPoincare	mainproof.tex
 exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize	mainproof.tex
 exists_lowerChainUpTo_poincareAt_eq	mainproof.tex
@@ -236,3 +241,4 @@ sum_padicValNat_factorial_le_add	mainproof.tex
 twistError	mainproof.tex
 twistFactor_mul_firstFactorPairing	mainproof.tex
 unfoldStage_eq_zero_of_liftInPairs_eq_zero	mainproof.tex
+upIntegrand	mainproof.tex

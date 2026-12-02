@@ -15,6 +15,7 @@ namespace New.Parameters
 section Factorization
 
 open Space Fintype QuadField CMLattice
+open scoped Pointwise
 
 variable {P : Parameters} {s : ℕ} {n : Type} {p : ℕ} [Fact p.Prime] [Fintype n] [DecidableEq n]
   {ε : n → ℤˣ} {V : Space (E P s) n ε} [V.IsStd] [PadicPlace p]
@@ -35,18 +36,30 @@ lemma exists_jetSeries_map_eq_thetaProd_pow_mul {δ : 𝓞 P.K} {N : ℕ} (hδ_n
       ∃ H ∈ P.cmCurve.multiSeriesRing (daggerForms u),
         (V.jetSeries (conj (δ : ℂ) * (P.areaScale / P.cmPeriod)) f).map ιₚ =
           P.cmCurve.thetaProd (daggerForms u) m ^ N * H := by
-  obtain ⟨b, I, _, w, F, J, _, y, a, h_exp⟩ :
-      ∃ (b : ℕ) (I : Type) (_ : Fintype I) (w : I → P.E s) (F : 𝒮 V) (J : Type) (_ : Fintype J)
-        (y : J → n → 𝔸f (P.E s)) (a : J → embValRing), IsVacuumExpansion p V b w F y a :=
-    exists_isVacuumExpansion p V
-  have hb : p.Coprime b := h_exp.coprime
+  let useOrbit := decide (p ∣ P.q₁ s)
+  let b := squareFrameBase P s useOrbit
+  let I := squareFrameIndex P s useOrbit
+  let w : I → P.E s := squareFrameVector P s useOrbit
+  obtain ⟨hb, hw⟩ : p.Coprime b ∧ IsTightFrame w 1 (b * b) := squareFrameVector_spec P s p
+  have hb_ne : b ≠ 0 := ne_zero_of_prime_coprime hb
+  have hbb_ne := mul_ne_zero hb_ne hb_ne
+  have hb_int : ((b : P.E s) : 𝔸f (P.E s)) ∈ Ô (P.E s) := by simp
+  have hb_norm_E : (b : P.E s) * star (b : P.E s) = (b * b : ℕ) := by simp
+  obtain ⟨Y, _, pt, hpt⟩ := exists_isRepresentativeSystem_inv_smul (n := n) hb_int hbb_ne hb_norm_E
+  obtain ⟨Γ, _, period, hperiod⟩ :=
+    exists_isRepresentativeSystem_star_smul (n := n) hb_int hbb_ne hb_norm_E
+  obtain ⟨q, hq⟩ := Function.ne_iff.1 V.entireTheta_vacElem_ne_zero
+  let J := Y × Γ
+  let y (j : J) := finiteImage (period j.2 - pt j.1)
+  let a (j : J) := vacuumExpansionCoefficient V hb (pt j.1) (period j.2)
+  have h_exp : IsVacuumExpansion p V b w _ y a :=
+    isVacuumExpansion_of_fourierRepresentatives p V hb hw hpt hperiod hq
   have hw_int : ∀ i : I, finiteImage w i ∈ Ô (P.E s) := h_exp.isTightFrame.finiteImage_mem
   -- `M k` consists of the vectors for which the claim holds with the resolution `w / (b k)`.
   let μ (k : ℕ) : I × n → InfinitePlace (P.E s) × n → ℂ_[p] :=
     daggerForms (resolutionVectors w (b * k))
   let M (k : ℕ) : Submodule embValRing (𝒮 V) := thetaMultiples V (μ k)
     (conj (δ : ℂ) * (P.areaScale / P.cmPeriod)) (P.cmCurve.thetaProd (μ k) (fun _ ↦ k * k) ^ N)
-  have hb_ne : b ≠ 0 := ne_zero_of_prime_coprime hb
   obtain ⟨m, hm, hf_mem⟩ : ∃ m : ℕ, p.Coprime m ∧ ∀ k : ℕ, k ≠ 0 → m ∣ k → f ∈ M k := by
     induction hf using Submodule.span_induction with
     | mem _ hx =>
