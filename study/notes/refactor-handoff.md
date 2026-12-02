@@ -1524,7 +1524,7 @@ New/MainInequality/
 **D（候補 125-0）。**
 - ファイルごとの行き先の表は承認（人が前に決めた行き先と同じ）。`Heights` の中の分け方（`TwistedLattice/{Basic, Index, Covolume}`、`PrimePadicIso`、`Basic`、`ModulusPowers`、`ProductFormula`、`Colength`）も、それでよい。ただし、候補 131 で `HeightLe`・`IndexAtLe`・`SignedIndexAtLe`・`integralVectors` は無くなる見込みなので、`Basic`（高さの計算）・`ModulusPowers`・`Index` を丁寧に整える手間は省いてよい。
 - 集める宣言：`Selmer.sum_padicValNat_mul_log_le` → `Heights/ProductFormula` は承認（名前空間 `Selmer` は外す）。private の `sum_mul_log_le_of_weighted_add`、`sum_half_pow_mul_log_le` は、そのまま。`heightLe_*` の系は動かさない（131 の段 1 で無くなる）。
-- 第一層の名前：当面 `New/Heights` のまま進めてよい。131 の段 1 の後は「高さ」の述語が無くなるので、名前は、その時に人が決める（中身は、素点ごとの大きさ・ひねった格子・共体積・積公式）。
+- 第一層の名前：**`New/ProductFormula` に確定（人が決めた。2026-12-02。送った）。**131 の段 1 の後は「高さ」の述語が無くなり、このフォルダの出口は積公式の補題そのものだから。フォルダの中の、有理数の積公式のファイルは、名前が重ならないように（例：一番上の `ProductFormula.lean` が出口＝共体積と指数の下界、有理数の積公式とノルムで局所の評価をまとめる補題は `RationalProductFormula.lean`）。
 - `PrimePadicIso` と `PadicPlace` の二つの型：いまは統合しない。同じ合成を二通りに持っていることは、後の問いとして記録。
 - 名前空間 `Filling`・`Seesaw`・`FrobeniusCycle` の付け替えは、後で。
 
