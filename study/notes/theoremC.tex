@@ -76,7 +76,7 @@
 
 \section*{この文書について}
 
-Lean で形式化された、Levent Alpöge による一般リーマン予想の証明（grh-lean）のうち、\textbf{定理 C}（下界）と、その証明が使う二つのまとまり（交換の恒等式、良いひねり）を書くための文書である。いまは、定理 C の主張だけを書いてある。上界の側（定理 A）は、別の文書「定理 A：持ち上げた保型形式の、大きさと割り切れ方」にある。データ、空間、写像の記号は、そちらと同じものを使う。
+Lean で形式化された、Levent Alpöge による一般リーマン予想の証明（grh-lean）のうち、\textbf{定理 C}（下界）と、その証明が使う二つのまとまり（交換の恒等式、良いひねり）を書くための文書である。いまは、定理 C の主張と、その組み立て、組み立てが引く三つのまとまりの出口の主張までを書いてある。上界の側（定理 A）は、別の文書「定理 A：持ち上げた保型形式の、大きさと割り切れ方」にある。データ、空間、写像の記号は、そちらと同じものを使う。
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではない。この文書は、その Lean のコードを読んで整理した記録である。
@@ -160,5 +160,183 @@ $n \in \mathbb{N}$、$y_1, \dots, y_n \in \mathcal{T}$、$c, \delta \in \mathbb{
 \item Lean には、指数を「成分が整な行列」で述べた、もとの形の定理（\lean{integral_forms_long}）も残っているが、主不等式は使っていない。
 \end{itemize}
 \end{interpretation}
+
+\subsection{定理 C の組み立て}\label{sec:C-assembly}
+
+定理 C の証明は、三つのまとまり（鎖の行列式、補助の保型形式、持ち上げ一本の費用）の出口と、良いひねりの族、積公式の補題を、次の順に合わせる（Lean の証明の本文を読んだ）。$y_1, \dots, y_n$、$c$、$\delta$、$(e_p)$、$S$ は、定理の仮定のもの。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{良いひねりの族と、持ち上げ一本の費用}（定理~\ref{thm:C-liftcost}）。$\iota$ ごとのひねりの族 $\xi = (\xi_\iota)_\iota$ で、比が小さく（定義~\ref{def:C-smallratios}）、各 $j = 1, \dots, m$ について、族 $\bigl(Z_j(1)/Z_j(\xi_\iota)\bigr)_\iota$ の高さが $d\bigl(fa(\log b)^4/m - k\cdot\mathrm{dir}\bigr)$ 以下のものを取る。
+\item \textbf{鎖の行列式}（補題~\ref{lem:C-chainheight}）。1 から、族 $\bigl(Z(1)/Z(\xi_\iota)\bigr)_\iota$ の高さは $d\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr)$ 以下。
+\item \textbf{補助の保型形式}（定理~\ref{thm:C-aux}）。整数 $e$ と、数 $\gamma(\psi) \ne 0$ を取る。補助の形式は $\mathcal{T}$ を張るので、$y_1, \dots, y_n$ を、補助の形式 $z_1, \dots, z_{n'}$ で、$\mathcal{T}$ の基底に延ばせる（$d = n + n'$）。
+\item \textbf{補助の形式の分母}（補題~\ref{lem:C-auxheight}）。$\xi$ は比が小さいので、族 $\bigl(|\gamma(\xi_\iota)|^{-2}\bigr)_\iota$ の高さは $2m^2tx_1$ 以下。$2m^2tx_1 \le b$。
+\item \textbf{積公式}（補題~\ref{lem:C-product}）。$\Theta_\psi$ は単射（補題~\ref{lem:C-inj}）。仮定の (3)、(4)、(5) と、2、3、4 を渡す：$b_{\mathrm{short}} = 2x_1^2b^2$、$b_{\mathrm{denom}} = b$、$b_{\mathrm{vol}} = d\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr)$ として
+\[
+  0 \;\le\; c + 2\delta + n'\bigl(2x_1^2b^2 + b\bigr) + d\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr) .
+\]
+\item \textbf{延ばした分の費用}（数の計算。\lean{mul_completion_cost_le}）。仮定の (2) から $n' \le (4/b^2)\,d$ なので、$n'\bigl(2x_1^2b^2 + b\bigr) \le d\,b$。5 に入れて移項すると、定理の不等式になる。
+\end{enumerate}
+大域の議論は、5 の積公式の一か所と、「高さ」の定義の中の、素数についての和である。右辺の誤差 $fa(\log b)^4 + 2b$ のうち、$fa(\log b)^4$ は 1（持ち上げ一本ごとの誤差の $m$ 本ぶん）、$b$ の一つは 2（鎖のスカラー）、もう一つは 6（延ばした分）から来る。どれも、丸めた数である。
+
+以下、章は、Lean のディレクトリ（整理した後の見込み）ごとに立てる。各章には、出口の主張と、それを述べるのに要る定義だけを書く。
+
+\section{高さと、積公式（格子のまとまり）}\label{sec:C-lattice}
+
+\begin{definition}[族の高さ]\label{def:C-height}
+\leanhead{\lean{HeightLe}}{New/Lattice/Heights.lean:43}
+素数 $p$ と同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ の組ごとの複素数の族 $u = (u_\iota)_\iota$ と、$h \in \mathbb{R}$ について、\textbf{$u$ の高さが $h$ 以下}とは：複素数 $H \ne 0$、実数 $\alpha$、素数ごとの実数 $h_p \ge 0$ があって
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $|\sigma(H)| \le e^{\alpha}\quad(\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})$、
+\item $|\iota(H\,u_\iota)|_p \le p^{h_p}\quad(\forall\,p,\ \forall\,\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p)$、
+\item 素数のすべての有限集合 $U$ について $\alpha + \sum_{p \in U}h_p\log p \le h$。
+\end{enumerate}
+\end{definition}
+乗数 $H$ は、$\iota$ によらない一つの数である。(1) と (2) が素点ごとの条件、(3) が素数についての和で、三つが一つの述語に入っている。
+
+\begin{definition}[持ち上げの体積]\label{def:C-volume}
+\leanhead{\lean{TwistedLattice.volume}、\lean{chainDeterminant}}{New/Lattice/TwistedLattice.lean:460、New/LowerBound/Chain/ChainDeterminant.lean:60}
+$\psi \in \mathrm{Tw}^{(m)}$ について、$Z(\psi) = \det\bigl(\Theta_\psi^{*}\,\Theta_\psi\bigr)$（$\Theta_\psi^{*}$ は、内積についての随伴。$\Theta_\psi^{*}\Theta_\psi$ は $\mathcal{T}$ の自己準同型）。
+\end{definition}
+
+\begin{lemma}[積公式：共体積と指数の下界]\label{lem:C-product}
+\leanhead{\lean{TwistedLattice.covolume_add_index_nonneg_of_signedIndexAtLe}}{New/Lattice/TwistedLattice.lean:672}
+$y_1, \dots, y_n, z_1, \dots, z_{n'} \in \mathcal{T}$ が $\mathcal{T}$ の基底で、すべての $\psi \in \mathrm{Tw}^{(m)}$ で $\Theta_\psi$ が単射とする。$\xi = (\xi_\iota)_\iota$ を、$p \nmid q_{\xi_\iota}$ を満たす $\mathrm{Tw}^{(m)}$ の元の族とする。実数 $c$、$\delta$、$b_{\mathrm{short}}$、$b_{\mathrm{denom}}$、$b_{\mathrm{vol}}$、素数ごとの実数 $(e_p)$、素数の有限集合 $S$、数 $\gamma(\psi) \ne 0$（$\psi \in \mathrm{Tw}^{(m)}$）について、次を仮定する。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $y$ の共体積は $c$ 以下。すべての $\iota$ で、$y$ の $\iota$ での符号つきの指数は $e_p$ 以下。$S \subseteq U$ のすべての $U$ で $\sum_{p \in U}e_p\log p \le \delta$。
+\item $p \nmid q_\psi$ のすべての $\iota$、$\psi$、$i$ で、$\gamma(\psi)\,\Theta_\psi(z_i)$ は $\iota$ で整。
+\item すべての $\sigma$、$i$ で $\langle\Theta_1z_i, \Theta_1z_i\rangle_\sigma \le e^{b_{\mathrm{short}}}$。
+\item 族 $\bigl(|\gamma(\xi_\iota)|^{-2}\bigr)_\iota$ の高さは $b_{\mathrm{denom}}$ 以下。族 $\bigl(Z(1)/Z(\xi_\iota)\bigr)_\iota$ の高さは $b_{\mathrm{vol}}$ 以下。
+\end{enumerate}
+このとき $0 \le c + 2\delta + n'\,(b_{\mathrm{short}} + b_{\mathrm{denom}}) + b_{\mathrm{vol}}$。
+\end{lemma}
+定数は、すべて仮定の数で、丸めは無い。目標の空間に固有のことは使わず、「ひねりごとの線形写像と、整な部分加群」という一般の設定（Lean の \lean{TwistedLattice}）で述べてある。
+
+\section{良いひねりの族（良いひねりのまとまりの出口）}\label{sec:C-goodtwists}
+
+定理 C の組み立てに出てくる条件だけを書く。族の存在の証明は、良いひねりのまとまりにある（これから書く）。
+
+\begin{definition}[$L$ 値の比]\label{def:C-lratio}
+\leanhead{\lean{CriticalPair.ratio}、\lean{lRatioProd}}{New/NumberTheory/LValues/TwistRatio/CriticalPairRatio.lean:27、New/LowerBound/Chain/Moduli.lean:125}
+$\nu$ を $U(1)(\mathbb{A})$ の指標、$z \ge 1$ を整数、$\psi \in \mathrm{Tm}$、$s \in \{\pm1\}$ とする。
+\[
+  \varrho(\nu, z; \psi, s) \;=\; \frac{\bigl|L^{MQ}\bigl(z, (\nu\psi^{s})^{-1}\bigr)\bigr|}{\bigl|L^{M}\bigl(z, \nu^{-1}\bigr)\bigr|},\qquad
+  \Lambda_t(\nu; \psi) \;=\; \prod_{z = 1}^{t}\varrho(\nu, z; \psi, 1) .
+\]
+$L^M$ は、選んだ素点（$M$ を割る素点）とその共役でのオイラー因子を除いたヘッケの $L$ 関数、$L^{MQ}$ は、さらに $\psi$ の導手の素点 $Q$ とその共役でも除いたもの。
+\end{definition}
+
+\begin{definition}[比が小さい族]\label{def:C-smallratios}
+\leanhead{\lean{HasSmallRatios}、\lean{CriticalPair.IsRamified}}{New/GoodTwists/Statement.lean:88、New/NumberTheory/Fields/CriticalPairs.lean:143}
+$\mathrm{Tw}^{(m)}$ の元の族 $\xi = (\xi_\iota)_\iota$ が\textbf{比が小さい}とは：
+\begin{enumerate}[label=(\arabic*),nosep]
+\item すべての $\iota$ で $p \nmid q_{\xi_\iota}$。
+\item $1 \le j \le m$、$s \in \{\pm1\}$ と、分岐した組 $(\nu, z)$（指標 $\nu$ の馴分岐の部分が、ちょうど選んだ素点で自明でないもの。$1 \le z \le t$）について、族 $\bigl(\varrho(\nu, z; \xi_\iota^{\,j}, s)^{-1}\bigr)_\iota$ の高さは $x_1$ 以下。
+\end{enumerate}
+\end{definition}
+名前は「小さい」だが、(2) は、$L$ 値の比の逆数についての、大域の条件（高さ）である。良いひねりのまとまりは、これに、分母の評価の条件を加えた族の存在を示す（\lean{exists_isRegularFamily}。加えた条件は、\ref{sec:C-liftcost} 章の定理の証明の中で使う）。
+
+\section{鎖の行列式}\label{sec:C-chain}
+
+$\Theta_\psi^{*}\Theta_\psi$ を、持ち上げ一本ずつの寄与に分解する。
+
+\begin{definition}[持ち上げ一本の体積、スカラーの比]\label{def:C-liftdet}
+\leanhead{\lean{liftDeterminant}、\lean{quotientRatio}}{New/LowerBound/Chain/ChainDeterminant.lean:41、New/LowerBound/Chain/Moduli.lean:376}
+$\psi \in \mathrm{Tw}^{(m)}$、$1 \le j \le m$ について、$Z_j(\psi) = \det(u^{*}u)$。$u$ は、$j$ 本目の一本の持ち上げ（空間 $W_j$ から。ひねりは $\psi^{j}$）を、良い形式に制限したもの（構成は、ここでは書かない）。$0 \le i < j \le m$ について
+\[
+  \rho_{ij}(\psi) \;=\; \Lambda_t\bigl(\chi_j/\chi_i;\ \psi^{\,j-i}\bigr),
+\]
+$\chi_j$ は、ひねらないときの $j$ 本目の持ち上げの指標（\lean{untwistedLiftChar}）。
+\end{definition}
+
+\begin{lemma}[分解の等式]\label{lem:C-chaineq}
+\leanhead{\lean{exists_chainDeterminant_one_div_eq}}{New/LowerBound/Twist/LongForms.lean:165}
+整数 $e$ があって、すべての $\psi \in \mathrm{Tw}^{(m)}$ について
+\[
+  \frac{Z(1)}{Z(\psi)} \;=\; \Bigl(q_\psi^{\,e/2}\prod_{0 < i < j \le m}\rho_{ij}(\psi)\Bigr)^{-d}\cdot\prod_{j = 1}^{m}\frac{Z_j(1)}{Z_j(\psi)} .
+\]
+\end{lemma}
+
+\begin{lemma}[$Z(1)/Z(\xi_\iota)$ の高さ]\label{lem:C-chainheight}
+\leanhead{\lean{heightLe_chainDeterminant_one_div}}{New/LowerBound/Twist/LongForms.lean:184}
+族 $\xi$ が比が小さく、各 $j = 1, \dots, m$ で、族 $\bigl(Z_j(1)/Z_j(\xi_\iota)\bigr)_\iota$ の高さが $d\bigl(fa(\log b)^4/m - k\cdot\mathrm{dir}\bigr)$ 以下なら、族 $\bigl(Z(1)/Z(\xi_\iota)\bigr)_\iota$ の高さは
+\[
+  d\,\bigl(b + fa(\log b)^4 - \mathrm{main}\bigr)
+\]
+以下である（$\mathrm{main} = m\,k\cdot\mathrm{dir}$。$\mathrm{dir}$ は定義~\ref{def:C-dir}）。
+\end{lemma}
+
+\begin{lemma}[単射性]\label{lem:C-inj}
+\leanhead{\lean{injective_lift_targetLattice}}{New/LowerBound/Twist/TargetLatticeVolume.lean:28}
+すべての $\psi \in \mathrm{Tw}^{(m)}$ について、$\Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m)$ は単射である。
+\end{lemma}
+補題~\ref{lem:C-chainheight} の $b$ は、スカラーの部分の高さ $d\binom{m}{2}t\,x_1$ を、$d\,b$ に丸めたものである。
+
+\section{補助の保型形式}\label{sec:C-aux}
+
+族 $y$ を基底に延ばすための、短くて、分母の分かっている形式が、$\mathcal{T}$ を張る。
+
+\begin{definition}[曲がり角の比、補助の形式]\label{def:C-aux}
+\leanhead{\lean{turnRatio}、\lean{IsAuxiliaryForm}}{New/LowerBound/AuxiliaryForms/Turns.lean:620、New/LowerBound/Twist/LongForms.lean:51}
+$0 \le i, j < m$、$\psi \in \mathrm{Tw}^{(m)}$ について
+\[
+  \tau_{ij}(\psi) \;=\; \Lambda_t\bigl(\chi_{i+1}\chi_{j+1};\ \psi^{\,j+1}\bigr) .
+\]
+数の族 $\gamma = (\gamma(\psi))_{\psi \in \mathrm{Tw}^{(m)}}$ について、$z \in \mathcal{T}$ が\textbf{$\gamma$ についての補助の形式}とは
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $p \nmid q_\psi$ のすべての $\iota$、$\psi$ で、$\gamma(\psi)\,\Theta_\psi(z)$ は $\iota$ で整。
+\item すべての $\sigma$ で $\langle\Theta_1z, \Theta_1z\rangle_\sigma \le \exp\bigl(2x_1^2b^2\bigr)$。
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[補助の形式が張る]\label{thm:C-aux}
+\leanhead{\lean{exists_span_isAuxiliaryForm_eq_top}}{New/LowerBound/Twist/LongForms.lean:64}
+整数 $e$ と、数 $\gamma(\psi) \ne 0$（$\psi \in \mathrm{Tw}^{(m)}$）があって
+\[
+  \gamma(1) = 1,\qquad |\gamma(\psi)| = q_\psi^{\,e/2}\prod_{0 \le i, j < m}\tau_{ij}(\psi)\quad(\forall\,\psi),
+\]
+\[
+  \mathrm{span}_{\mathbb{C}}\bigl\{z \in \mathcal{T} : z \text{ は } \gamma \text{ についての補助の形式}\bigr\} = \mathcal{T} .
+\]
+\end{theorem}
+
+\begin{lemma}[分母の高さ]\label{lem:C-auxheight}
+\leanhead{\lean{HasSmallRatios.heightLe_inv_rpow_mul_prod_turnRatio}}{New/LowerBound/Twist/LongForms.lean:114}
+族 $\xi$ が比が小さく、$e \in \mathbb{Z}$ なら、族 $\Bigl(\bigl(q_{\xi_\iota}^{\,e/2}\prod_{0 \le i, j < m}\tau_{ij}(\xi_\iota)\bigr)^{-1}\Bigr)_\iota$ の高さは $m^2\,t\,x_1$ 以下である。
+\end{lemma}
+定義の (2) の $\exp(2x_1^2b^2)$ は、丸めた数が、定義の中に入っている。$e$ と $\gamma$ は、存在の形で与えられ、使われるのは、$\gamma(\psi) \ne 0$ と、絶対値の式だけである。
+
+\section{持ち上げ一本の費用}\label{sec:C-liftcost}
+
+$\mathrm{main}$ が出てくる所である。
+
+\begin{definition}[一方向ぶんの量]\label{def:C-dir}
+\leanhead{\lean{directionAmount}}{New/NumberTheory/PrimeSums.lean:27}
+$\displaystyle\mathrm{dir} = \sum_{\tau \in \Phi}\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$。$\mathrm{main} = m\,k\cdot\mathrm{dir}$。
+\end{definition}
+
+\begin{theorem}[良いひねりでの、持ち上げ一本]\label{thm:C-liftcost}
+\leanhead{\lean{exists_hasSmallRatios_heightLe_liftDeterminant_div}、\lean{heightLe_liftDeterminant_ratio}、\lean{exists_isRegularFamily}}{New/LowerBound/Twist/LongForms.lean:147、New/LowerBound/ComparisonHeights/LiftVolumeHeight.lean:784、New/GoodTwists/FitTwistsExist.lean:561}
+$\mathrm{Tw}^{(m)}$ の元の族 $\xi = (\xi_\iota)_\iota$ で、比が小さく、各 $j = 1, \dots, m$ について、族 $\bigl(Z_j(1)/Z_j(\xi_\iota)\bigr)_\iota$ の高さが
+\[
+  d\,\Bigl(\frac{fa(\log b)^4}{m} - k\cdot\mathrm{dir}\Bigr)
+\]
+以下のものが、存在する。
+\end{theorem}
+二つの定理の合成である：良いひねりのまとまりの出口（条件を満たす族の存在）と、このまとまりの本体（その条件を満たす、どの族についても、高さの上界）。$fa(\log b)^4/m$ は、丸めた数。
+
+\section{比較作用素}\label{sec:C-comparison}
+
+持ち上げ一本の費用の証明の道具。出口の主張は、これから書く。
+
+\section{偽の持ち上げ}\label{sec:C-false}
+
+出口の主張は、これから書く。
+
+\section{ヘッケ値の比}\label{sec:C-hecke}
+
+主な組の $L$ 値の比の高さ。jet の評価の、ちょうどの値と、割り切れ方の上界が入る所。出口の主張は、これから書く。
+
+\section{交換の正方形}\label{sec:C-squares}
+
+出口の主張は、これから書く。
 
 \end{document}

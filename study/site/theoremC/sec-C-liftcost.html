@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6 持ち上げ一本の費用 — 定理 C：共体積と指数の下界 下界、交換の恒等式、良いひねり（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">定理 C：共体積と指数の下界 下界、交換の恒等式、良いひねり（grh-lean の grh 版）</a><ol><li><a href="sec-stateC.html" class=""><span class="no">1</span>定理 C の主張</a></li><li><a href="sec-C-lattice.html" class=""><span class="no">2</span>高さと、積公式（格子のまとまり）</a></li><li><a href="sec-C-goodtwists.html" class=""><span class="no">3</span>良いひねりの族（良いひねりのまとまりの出口）</a></li><li><a href="sec-C-chain.html" class=""><span class="no">4</span>鎖の行列式</a></li><li><a href="sec-C-aux.html" class=""><span class="no">5</span>補助の保型形式</a></li><li><a href="sec-C-liftcost.html" class="cur"><span class="no">6</span>持ち上げ一本の費用</a></li><li><a href="sec-C-comparison.html" class=""><span class="no">7</span>比較作用素</a></li><li><a href="sec-C-false.html" class=""><span class="no">8</span>偽の持ち上げ</a></li><li><a href="sec-C-hecke.html" class=""><span class="no">9</span>ヘッケ値の比</a></li><li><a href="sec-C-squares.html" class=""><span class="no">10</span>交換の正方形</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a></div>
+<h1 id="sec:C-liftcost"><span class="secno" data-lv="0">6</span> 持ち上げ一本の費用</h1>
+<p><span class="anchor"></span></p>
+<p><span class="math inline">\(\mathrm{main}\)</span> が出てくる所である。</p>
+<div class="env def" data-num="6.1" id="def:C-dir"><p class="env-head"><span class="env-name">定義 6.1</span><span class="env-title">（一方向ぶんの量）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums.lean#L27"><code>directionAmount</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums.lean#L27"><span class="src">New/NumberTheory/PrimeSums.lean:27</span></a></p>
+<p><span class="math inline">\(\displaystyle\mathrm{dir} = \sum_{\tau \in \Phi}\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)\)</span>。<span class="math inline">\(\mathrm{main} = m\,k\cdot\mathrm{dir}\)</span>。</p>
+</div>
+<div class="env thm" data-num="6.2" id="thm:C-liftcost"><p class="env-head"><span class="env-name">定理 6.2</span><span class="env-title">（良いひねりでの、持ち上げ一本）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/Twist/LongForms.lean#L147"><code>exists_hasSmallRatios_heightLe_liftDeterminant_div</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ComparisonHeights/LiftVolumeHeight.lean#L784"><code>heightLe_liftDeterminant_ratio</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/FitTwistsExist.lean#L561"><code>exists_isRegularFamily</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/Twist/LongForms.lean#L147"><span class="src">New/LowerBound/Twist/LongForms.lean:147</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ComparisonHeights/LiftVolumeHeight.lean#L784"><span class="src">New/LowerBound/ComparisonHeights/LiftVolumeHeight.lean:784</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/GoodTwists/FitTwistsExist.lean#L561"><span class="src">New/GoodTwists/FitTwistsExist.lean:561</span></a></p>
+<p><span class="math inline">\(\mathrm{Tw}^{(m)}\)</span> の元の族 <span class="math inline">\(\xi = (\xi_\iota)_\iota\)</span> で、比が小さく、各 <span class="math inline">\(j = 1, \dots, m\)</span> について、族 <span class="math inline">\(\bigl(Z_j(1)/Z_j(\xi_\iota)\bigr)_\iota\)</span> の高さが <span class="math display">\[d\,\Bigl(\frac{fa(\log b)^4}{m} - k\cdot\mathrm{dir}\Bigr)\]</span> 以下のものが、存在する。</p>
+</div>
+<p>二つの定理の合成である：良いひねりのまとまりの出口（条件を満たす族の存在）と、このまとまりの本体（その条件を満たす、どの族についても、高さの上界）。<span class="math inline">\(fa(\log b)^4/m\)</span> は、丸めた数。</p>
+
+<div class="pager"><span><a href="sec-C-aux.html">← 5 補助の保型形式</a></span><span><a href="sec-C-comparison.html">7 比較作用素 →</a></span></div></main></div></body></html>
