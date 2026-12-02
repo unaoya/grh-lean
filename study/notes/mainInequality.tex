@@ -99,7 +99,7 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 \noindent\textbf{この部について。}\textbf{主不等式}の証明を書く部である。主不等式は、定理 A（上界）、定理 B（張ること）、定理 C（下界）を組み合わせて出る。この部は、その組み合わせ方だけを書く：どの入力から、どの誤差が来るか。どこで打ち消し合うか。最後に、データのどの大きさの条件で、つじつまが合うか。定理 A、定理 C は、それぞれの文書にある。定理 B は、線形代数と当てはめを、この部の \ref{sec:MI-spanning} に、ポアンカレ級数の部分を、ポアンカレ写像の部に書く。
 
 \begin{itemize}[leftmargin=*]
-\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-8}）のもの。
+\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-9}）のもの。
 \item \textbf{確かさ。}主不等式の証明（\src{New/MainInequality.lean}、約 190 行）は、本文を全部読んだ。入力の定理の中身と、入力の側ですでに丸めてある不等式の証明は、読んでいない。
 \end{itemize}
 
@@ -312,20 +312,51 @@ $V_j$ & $r + t$ & $0$ & $W_j$ からの持ち上げの行き先 \\
 \end{interpretation}
 
 \begin{interpretation}[横（下）：下の列と、補助の空間]\label{int:MI-m-lower}
-下界（定理 C）が知りたいのは、下の列全体の体積 $\det(\Theta_\psi^*\Theta_\psi)$ である。
+下界（定理 C）が知りたいのは、下の列全体の体積 $\det(\Theta_\psi^*\Theta_\psi)$ である。$\Theta_\psi$ は、$\psi$ でひねった下の列（目標の形式 $\mathcal{T}$ から、$Y_m$ の上の形式へ）。$d = \dim\mathcal{T}$。公式は、一つの $\psi$ について述べる（素数ごとに $\psi$ を変えるのは、公式を使う段になってから）。主張は Lean の本文を読んだ。証明は読んでいない。
 \begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
-\item \textbf{一本ずつに分ける}（三角形）：$\Theta^*\Theta$ は、定数倍を除いて、$R_1R_2\cdots R_m$。$R_j$ は、$j$ 本目の持ち上げの、「持ち上げて、ほどく」作用素で、$Y_0$ の上の形式に働く。
-\item \textbf{$Y_0$ の上では、$\det R_j$ を計算する手段が無い。}$R_j$ は、ヘッケ作用素の形をしていて、固有形式には、固有値の系だけで決まる数で働く。良い形式のうち、固有値の系ごとの次元は、$Y_0$ と $W_j$ で同じなので、$\det R_j$ は、$W_j$ の上で計算してよい。それが、補助の持ち上げ $W_j \to V_j$ の体積 $Z_j$ である。$Y_0$ と $W_j$ は、空間として同一視されるのではなく、同じ作用素の行列式が、どちらの上でも同じ値になる。
-\item \textbf{$Z_j$ を、$L$ 値に直す}（比較作用素）：$V_j$（定値、階数 $r + t$）を、$V'' \oplus V^{\circ}$ と分ける。$V''$ の添字は、$W_j$ の添字（$r$ 個）、詰め物（$3m$ 個）、定値の空間 $W^\flat$（$6m + 1$ 個）。$V^{\circ}$ は、残りの $t - 9m - 1$ 個。比較作用素は、$V_j$ の上の形式に働く作用素 $U_\psi = n_{\mathrm{GL}}\cdot\mathrm{hk}^2\cdot\mathrm{glue}_\psi\circ\mathrm{glue}_\psi^*$（$\mathrm{glue}$ は、小さい空間の上の形式を貼り合わせる写像）で、持ち上げの像の上で、$L$ 値の積の比を与える。
-\item \textbf{詰め物}：$W_j$ に、負の空間 $I_j^-$（階数 $j$）と、正の空間 $I_{3m - j}$ を足す。負の個数は $(m - j) + j = m$ で、$j$ によらない。$j$ ごとに符号の違う $W_j$ を、同じ形（負が $m$ 個）にそろえている、と読める。ほかに、符号 $(2m, m)$ の空間 $S$（階数 $3m$。Lean の名前は「運ぶ空間」）がある。
-\item \textbf{分母}：貼り合わせるとき、$V''$ の中の、$3m$ 個の基底ベクトルを、レベル $M$ で割ったものを使う。形式の値は、ヤング図形の表現のベクトル（多項式）なので、基底を $M$ で割ると、値に $M$ の冪の分母が出る。その冪は、
+\item \textbf{一本ずつに分ける}（三角形。\lean{exists_adjoint_chain_comp_eq_smul_rallisProduct}）：
+\[
+  \Theta_\psi^*\Theta_\psi \;=\; c(\psi)\cdot c_Q^{\,m}\cdot R_1^{Y_0}R_2^{Y_0}\cdots R_m^{Y_0} .
+\]
+$R_j^{V}$ は、ラリスの公式の級数が定める作用素で、階数 $r$ の空間 $V$ ごとに、$V$ の上の良い形式の空間の\textbf{自己準同型}を与える（\lean{rallisOnGood}。一つの式が、どの空間の上の形式にも作用素を定める）。ここでは $V = Y_0$（$Y_0$ の上の良い形式が、$\mathcal{T}$）。定数は二つ：$c_Q = (\mathrm{N}Q)^{rt}\prod_{w \in Q}\prod_{t < i \le t + r}(1 - q_w^{-i})$（式。$Q$ は $\psi$ の導手の素点）と、$c(\psi)$（存在で与えられ、大きさだけ分かる：$|c(\psi)| = C\,(\mathrm{N}Q)^{e/2}\prod_{i < j}\rho_{ij}(\psi)$。$C > 0$、$e \in \mathbb{Z}$ は $\psi$ によらない。$\rho_{ij}$ は、$i$ 本目と $j$ 本目の持ち上げの指標の商の、$L$ 値の比）。\textbf{この定数は、誤差に効く}：体積の比では $C$ が消え、$\bigl((\mathrm{N}Q)^{e/2}\prod\rho_{ij}\bigr)^{d}$ が残る。その高さが、定理 C の $d\,E_{\mathrm{scal}}$ である。
+\item \textbf{$Y_0$ から $W_j$ へ移す}（\lean{finrank_goodForm_inf_eigenPart_eq}）：$R_j$ は、ヘッケ作用素として働くので、固有値の系 $q$（ほとんどすべての有限素点でのヘッケ作用素の固有値を、並べたもの）を持つ形式には、$q$ だけで決まる数 $\lambda_j(q)$ を掛ける。だから $\det R_j^{V} = \prod_q\lambda_j(q)^{\dim(V\text{ の上の良い形式で、固有値の系が } q \text{ のもの})}$。この次元は、符号の違う二つの空間 $Y_0$ と $W_j$ で、同じである。したがって $\det R_j^{Y_0} = \det R_j^{W_j}$。
+\item \textbf{$W_j$ の上では、$R_j$ が、持ち上げの体積になる}（ラリスの内積公式。\lean{adjoint_singleLift_comp_eq}、\lean{normDet_goodLift_sq_eq}）：$u_j$ を、$W_j$ の上の形式から、定値の空間 $V_j$ の上の形式への持ち上げとすると
+\[
+  u_j^*u_j = A_j\,c_Q\,R_j^{W_j},\qquad Z_j(\psi) := \det\bigl(u_j^*u_j|_{\text{良い形式}}\bigr) = (A_jc_Q)^{d}\det R_j^{Y_0}
+\]
+（$A_j \ne 0$ は $\psi$ によらない）。$W_j$ を使う理由は、ここにある：$Y_0$ の上では、$R_j$ を、定値の空間への持ち上げの $u^*u$ として書く手段が無い。(1)〜(3) を合わせたものが、Lean の一つの補題である（\lean{exists_chainDeterminant_one_div_eq}）：
+\[
+  \frac{\det(\Theta_1^*\Theta_1)}{\det(\Theta_\psi^*\Theta_\psi)} = \Bigl((\mathrm{N}Q)^{e/2}\prod_{i<j}\rho_{ij}(\psi)\Bigr)^{-d}\prod_{j=1}^{m}\frac{Z_j(1)}{Z_j(\psi^j)} .
+\]
+\item \textbf{$Z_j$ の比を、$L$ 値の比に直す}（比較作用素。\lean{IsComparisonOperator.comparisonDet_spec}）：比較作用素 $U_\psi$ は、$V_j$ の上の形式の空間の\textbf{自己準同型}である。持ち上げ $u_{j,\psi}$ の像（$V_j$ の上の形式の空間の中の、$d$ 次元の部分空間）への射影と制限を $\mathrm{pr}\,U_\psi$ とすると
+\[
+  Z_j(\psi)\cdot\det(\mathrm{pr}\,U_\psi) = C_j\Bigl(\frac{\Gamma_j(\psi)}{\Gamma_j(1)}\Bigr)^{d},\qquad\text{したがって}\qquad \frac{Z_j(1)}{Z_j(\psi)} = \frac{\det(\mathrm{pr}\,U_\psi)}{\det(\mathrm{pr}\,U_1)}\cdot\Bigl(\frac{\Gamma_j(\psi)}{\Gamma_j(1)}\Bigr)^{-d}
+\]
+（$C_j \ne 0$ は $\psi$ によらない。$\Gamma_j$ は、$L$ 値の積）。$Z_j$ の比が、比較作用素の行列式の比と、$L$ 値の積の比に分かれる。もとになる性質は、$\langle u_\psi y', U_\psi u_\psi y\rangle = \tfrac{\Gamma_j(\psi)}{\Gamma_j(1)}\langle y', U^\circ y\rangle$（$U^\circ$ は、$\psi$ によらない正定値の作用素）。
+\end{enumerate}
+
+\textbf{比較作用素の作り。}$V_j$（定値、階数 $r + t$）を、$V'' \oplus V^{\circ}$ と分ける。$V''$ の添字は、$W_j$ の添字（$r$ 個）、詰め物（$3m$ 個）、定値の空間 $W^\flat$（$6m + 1$ 個）。$V^{\circ}$ は、残りの $t - 9m - 1$ 個。$U_\psi = n_{\mathrm{GL}}\cdot\mathrm{hk}^2\cdot\mathrm{glue}_\psi\circ\mathrm{glue}_\psi^*$（$\mathrm{glue}$ は、小さい空間の上の形式を、貼り合わせる写像）。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{詰め物}：$W_j$ に、負の空間 $I_j^-$（階数 $j$）と、正の空間 $I_{3m - j}$ を足す。負の個数は $(m - j) + j = m$ で、$j$ によらない。$W' = W_j \oplus(\text{詰め物})\oplus W^\flat$ と置く。
+\item \textbf{空間 $S$（符号 $(2m, m)$、階数 $3m$）の役目}：$S$ は、$W'$ と対になる空間である。$U(S)$ の上の、決まった形式（「運ぶ形式」。負の定値の空間 $I_m^-$ からの、テータ持ち上げ。\lean{carrierForm}）を、$S$ と $W'$ の対のテータ核で積分して、$U(W_j)$ の上の、\textbf{ひねりによらない}関数を作る（\lean{choiceFn}）。貼り合わせの相手として出てくる、ひねった量（一つ目の因子の級数）は、この関数の定数倍 $c'^{-1}_\psi$ である。こうして、ひねり $\psi$ が、数 $c'_\psi$ だけに押し込められる。$|c'_\psi|^{-2}$ が、$L$ 値の積 $\Gamma_j(\psi)$ の定数倍であること（性質の式の $\Gamma_j(\psi)/\Gamma_j(1)$）は、\textbf{交換の恒等式}を三回使って示す（注釈による）。
+\item \textbf{分母}：貼り合わせるとき、$V''$ の中の、$S$ の添字に当たる $3m$ 個の基底ベクトルを、レベル $M$ で割ったものを使う。形式の値は、ヤング図形の表現のベクトル（多項式）なので、基底を $M$ で割ると、値に $M$ の冪の分母が出る。その冪は
 \[
   \sum_{\tau}\Bigl(3m\cdot\#\{\text{正の側のヤング図形の列}\} + \mathrm{rk}\,V^{\circ}\cdot\#\{\text{負の側の列}\}\Bigr)
 \]
-（\lean{DividedSplitting.denominatorExponent}）で、主な項は $3m\cdot f\cdot b$ の程度。比較作用素は、ノルムを、高々 $\exp(3fmb(\log b)^2)$ 倍にする（丸める前は、$f\,m\,b\log M$ の定数倍）。
-\end{enumerate}
+（\lean{DividedSplitting.denominatorExponent}）で、主な項は $3m\cdot f\cdot b$ の程度。分母を払うと、作用素は、すべての素数で整になり、その代わりに、無限素点でのノルムが、$M$ の冪だけ大きくなる。これが、「$U_1$ は、すべての $\sigma$ で、ノルムを高々 $\exp(3fmb(\log b)^2)$ 倍にする」の中身である（丸める前は、$f\,m\,b\log M$ の定数倍）。
+\end{itemize}
+
+\textbf{公式は一般のひねりについてのものだが、評価には、良いひねりが要る。}使うのは、比 $\det(\Theta_1^*\Theta_1)/\det(\Theta_\psi^*\Theta_\psi)$ の「高さ」（定理 C の部）で、素点ごとに、別のものを使う。
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{一本あたりの費用が $m$ に比例する理由}（いまの読み）：$j$ 本目の持ち上げ一本だけを計算するにも、補助の空間の階数が、$3m$、$6m + 1$ と、$m$ に比例している。その階数は、$W_j$ たちの負の方向の個数（最大で $m - 1$）を、そろえて受け止めるために、$m$ に比例して取ってある、と見える。なぜ $2m$、$6m + 1$ なのかは、読んでいない。
+\item \textbf{無限素点}：ひねらない側（$\psi = 1$）だけを使う。$U_1$ のノルムの上界と、$L$ 値の大きさ。
+\item \textbf{$p$ 進の素点 $\iota$}：$\psi = \xi_\iota$ を、$\iota$ ごとに選ぶ。要るのは、(a) 導手が $p$ と素（$U_\psi$ が整な形式を整な形式に移すため）、(b) 射影の分母が小さい（$\det(\mathrm{pr}\,U_\psi)$ が、$p$ で小さすぎないため）、(c) $L$ 値の比 $\rho_{ij}$ などが、$p$ で、あまり余計に割れない。この三つが、良いひねりの条件（正則な族）で、一般の $\psi$ では成り立たない。だから、良いひねりの存在の定理を、素数ごとに使う。
+\item 評価は、素点ごとの量の和として組み立てる。右辺の誤差 $E_{\mathrm{lift}}$ の四つの項が、それぞれ、$U_1$ のノルム（無限素点）、射影の分母（$p$ 進）、分岐した組の比（$p$ 進）、主な組の比（両方）に当たる。
+\end{itemize}
+
+\textbf{三つのまとまりの関係。}良いひねり（ひねり $\xi_\iota$ の存在）、交換の恒等式（類の和と $L$ 値を結ぶ等式）、比較作用素（体積を $L$ 値に直す）は、別のものである。交換の恒等式は、下界の比較作用素の中（上の、$c'_\psi$ と $L$ 値の積）と、良いひねりの中で使う。上界では使わない。
+
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{一本あたりの費用が $m$ に比例する理由}（いまの読み）：$j$ 本目の持ち上げ一本だけを計算するにも、対になる空間 $S$ の階数が $3m$ で、$M$ で割る基底ベクトルが $3m$ 個ある。$S$ の符号 $(2m, m)$ の $m$ は、詰め物をした $W_j$ の負の個数 $m$ と同じ数である。なぜ $2m$、$6m + 1$ なのかは、読んでいない。
 \item \textbf{ヤング図形が出てくる理由}：保型形式の重さが、ヤング図形で与えられ、値は、その表現（箱の数を次数とする多項式）に入る。基底を取り替える、割る、という操作の費用は、「動かす基底ベクトルの個数 $\times$ 列の数」で数えられる。
 \end{itemize}
 \end{interpretation}
@@ -804,7 +835,7 @@ $x^{99} + x^{202}b^2 \le 2x_1^2b^2$ & $x_1 \ge x^{101}$ \\
 \noindent\textbf{この部について。}\textbf{定理 A の二つの主張}、A(a)（大きさ）と A(b)（割り切れ方）に絞って、主張と、証明の骨組みを書く。二つの証明は、同じ骨組みを、無限素点で測るか、有限素点で測るかだけ変えた形をしている。共通の部分は一度だけ書き、A(b) は、A(a) との対応が見えるように書く（対応は \ref{sec:compare}）。二つの証明が使う、まとまった二つの理論（jet の評価、単因子の定理）は、それぞれ独立の章にして、外で使う主張と、それを述べるのに要る定義だけを書く（\ref{sec:jet} 章、\ref{sec:elemdiv} 章）。A(b) の証明の章は、書きかけである。証明の全体（主不等式、四つの定理 A(a)・A(b)・B・C）は、別の文書「主不等式の証明」にある。
 
 \begin{itemize}[leftmargin=*]
-\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-8}）のもの。
+\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-9}）のもの。
 \item \textbf{確かさ。}定義と定理の主張は、Lean の定義と主張を読んで書いた。読んでいない所、式を書けていない所は、その場に書く。証明は、どこまで Lean の本文を読んだかを、その場に書く。「\interp」の所は、書き手の理解で、Lean で確かめたものではない。
 \item \textbf{書き方。}出てくる文字には、どの集合の元かを書く。定義と条件は、式で書く。定理に出てくる対象は、定理の前に定義する。Lean の宣言の名前は、見出しの下の小さい字にだけ出す。
 \end{itemize}
@@ -1141,7 +1172,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$S$ を有限集
 (1) では $|\iota(\det u)|_p \le 1$ なので、$a < 0$ では成り立たない。(2) は、成分に分母を許すので、$a$ が負でも成り立ちうる：族が、整であるだけでなく、$p$ の冪で割り切れることを、負の指数で表す。
 
 \begin{theorem}[A(b)：整な形式の像の、$\iota$ での符号つきの指数]\label{thm:Abp}
-\leanhead{\lean{signedIndexAtLe_projectedPoincare}、\lean{integralRamifiedAt}、\lean{localSourceColengthExponent}、\lean{localSourceExponent_le_allowedLoss_mul_finrank}}{New/UpperBound/ProjectedPoincareIndex.lean:93、New/UpperBound/ProjectedPoincareIndex.lean:81、New/UpperBound/Divisibility/LocalDivisibility.lean:87、New/UpperBound/ProjectedPoincareIndex.lean:125}
+\leanhead{\lean{signedIndexAtLe_projectedPoincare}、\lean{integralRamifiedAt}、\lean{localSourceColengthExponent}、\lean{localSourceColengthExponent_le_allowedLoss_mul_finrank}}{New/UpperBound/ProjectedPoincareIndex.lean:93、New/UpperBound/ProjectedPoincareIndex.lean:81、New/UpperBound/Divisibility/LocalDivisibility.lean:87、New/UpperBound/ProjectedPoincareIndex.lean:125}
 $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ とする。$\mathcal{A}_{X,\iota} = \{\varphi \in \mathcal{A}_X : \|\varphi(g)\|_{\iota,g} \le 1\ (\forall\,g \in G_0)\}$（$\iota$ で整な源の形式）と置く。$t \subset \bar{\mathsf G}$ を有限集合、$n \in \mathbb{N}$、$y_1, \dots, y_n \in \mathcal{T}$ とし、各 $i$ について、$s \in t$ と $\varphi \in \mathcal{A}_X^{\mathrm{ram}} \cap \mathcal{A}_{X,\iota}$ があって $y_i = s\mathfrak{p}\,\varphi$ とする。このとき、族 $(y_i)_{i \le n}$ の、$\iota$ での符号つきの指数は
 \[
   \#t\cdot\mathrm{colen}_p \;-\; n\cdot g_p
@@ -1427,8 +1458,9 @@ $g$、$t$ を、定理~\ref{thm:seesaw} のとおりとする。$c \in \mathbb{C
 Lean では、以前は、存在から取り出した定数 \texttt{seesawConst} を定義していた。いまは、定数の定義は無く、スケール $c$ を、写像 $\varphi \mapsto \tilde{e}_0\,s\,(c^{-1}\mathcal{P}\varphi)$（\lean{projectedPoincareAt}）と、定理 A(a)、A(b) の引数に取り、「$c$ はシーソーのスケール」を仮定にする（印 \texttt{snap-20261202-8} から）。
 \begin{itemize}[leftmargin=*,nosep]
 \item 仮定を使うのは二か所：定理 A(a) の側（$\psi = 1$）と、定理 A(b) の側（$p \nmid q_\psi$ のすべての $\psi$）。どちらも、補題 \lean{exists_lowerChain_poincare_eq}（定義~\ref{def:css} の二つめの式）を通して。
-\item 主不等式は、証明の最初に、シーソー恒等式から、スケールを一つ取り出し、それを、A(a) と A(b) の両方に渡す。定理 B は、スケールの入らない写像 $\tilde{e}_0\,s\,\mathcal{P}$ の像について述べてあり、「$0$ でない数を掛けても像は同じ」（\lean{range_projectedPoincare}）でつなぐ。定理 C は、形式の族を受け取るだけで、スケールを知らない。
+\item 主不等式は、証明の最初に、シーソー恒等式から、スケールを一つ取り出し、それを、A(a) と A(b) の両方に渡す。定理 B は、スケールの入らない写像 $\tilde{e}_0\,s\,\mathcal{P}$ の像について述べてあり、「$0$ でない数を掛けても像は同じ」（\lean{range_projectedPoincareAt}）でつなぐ。定理 C は、形式の族を受け取るだけで、スケールを知らない。
 \item だから、スケールについて使われる性質は、「$0$ でない」ことと、「同じ一つの数で、A(a) の式と、A(b) のすべての $\psi$ の式が成り立つ」ことだけである。後者が本質で、$c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi$ が、すべての $\sigma$ で大きさが抑えられ、同時に、すべての $\iota$ で整になる。スケールは、ただの複素数（代数的かどうかも分からない）なので、$\mathrm{gain}_p$ の分のように、素数についての和で打ち消すことはできない。
+\item 印 \texttt{snap-20261202-9} から、定理 A(a)、A(b) は、ベッセル系から決まる特定の $(g_{\mathrm{B}}, t_{\mathrm{B}})$ に限らず、任意の $(g, t)$ と、そのシーソーのスケールについての写像（\lean{projectedPoincareAt}）で述べてある。上界は、ポアンカレ写像の、点と線形形式の選び方によらない。主不等式が、定理 B の像とつなぐ所で、$(g_{\mathrm{B}}, t_{\mathrm{B}})$ を入れる。
 \item \textbf{書いていて分かったこと。}「定数を定義して使う」形が、「条件を満たす数を仮定に取る」形に変わったことで、定理 A が、定数の中身によらないことが、主張から読めるようになった。使う側（主不等式）で、共通の一つを取る。
 \end{itemize}
 \end{interpretation}
@@ -1653,7 +1685,7 @@ $x \in \mathcal{A}(Y_m)$ と内積を取る。補題~\ref{lem:ss-sum} を、$k =
 \end{proof}
 
 \begin{lemma}[$\Phi_\psi$ は、真空の平行移動の、条件つきの一次結合]\label{lem:ss-adm}
-\leanhead{\lean{gluedVacuumScale_seesawDatum_spec}、\lean{gluedVacuumScale_spec}、\lean{isInvariant_seesawDatum}、\lean{card_le_residueMatrixCount}}{New/UpperBound/Seesaw/AdmissibleChainData.lean:397、New/UpperBound/Seesaw/AdmissibleChainData.lean:287、New/UpperBound/Seesaw/AdmissibleChainData.lean:364、New/UpperBound/Seesaw/WeightedLevelClasses.lean:208}
+\leanhead{\lean{gluedVacuumScale_seesawDatum_spec}、\lean{gluedVacuumScale_spec}、\lean{isInvariant_seesawDatum}、\lean{card_le_residueMatrixCardBound}}{New/UpperBound/Seesaw/AdmissibleChainData.lean:397、New/UpperBound/Seesaw/AdmissibleChainData.lean:287、New/UpperBound/Seesaw/AdmissibleChainData.lean:364、New/UpperBound/Seesaw/WeightedLevelClasses.lean:208}
 $B = M^{fn_m^2}$ と置く。数 $C_{\mathrm{vac}} \in \mathbb{C}$ があって、すべての $\psi \in \mathrm{Tm}$ について、有限個の $\mathbf{x} \in \mathrm{Tr}$ を除いて $0$ の $r : \mathrm{Tr} \to \mathbb{C}$ があって
 \[
   \Phi_\psi \;=\; C_{\mathrm{vac}}\sum_{\mathbf{x} \in \mathrm{Tr}}r(\mathbf{x})\bigotimes_{i \le \varrho}\mathrm{Gl}_i\bigl(\phi_{\mathbf{x},2i} \otimes \phi_{\mathbf{x},2i+1}\bigr)
@@ -1667,7 +1699,7 @@ $B = M^{fn_m^2}$ と置く。数 $C_{\mathrm{vac}} \in \mathbb{C}$ があって�
 また、$\Phi_\psi$ は、$X_0, \dots, X_{m-1}$ のレベルの作用で不変である。
 \end{lemma}
 
-\noindent 出どころ：一つの $D(y)$（$y_k$ が $q_\psi$ の外で整）が、係数の絶対値の和 $\le 1$、分母 $B^{2m}$ で、そういう一次結合である（\lean{gluedVacuumScale_spec}。有限素点ごとの計算）。類についての和の重み $\mu_j^{-1}$ の分母は、$q_\psi$ の冪を割る（定義~\ref{def:ss-cut} (2)(iii)）。$Q = \emptyset$ のとき、$\#\Omega_j \le B$（\lean{card_le_residueMatrixCount}）で、$\mu_j \ge 1$ なので、和の大きさは $B^{m}$ 倍以下。不変性は、$\Omega_j$ と $\mu_j$ が、$X_j$ のレベルの作用で変わらないことによる。
+\noindent 出どころ：一つの $D(y)$（$y_k$ が $q_\psi$ の外で整）が、係数の絶対値の和 $\le 1$、分母 $B^{2m}$ で、そういう一次結合である（\lean{gluedVacuumScale_spec}。有限素点ごとの計算）。類についての和の重み $\mu_j^{-1}$ の分母は、$q_\psi$ の冪を割る（定義~\ref{def:ss-cut} (2)(iii)）。$Q = \emptyset$ のとき、$\#\Omega_j \le B$（\lean{card_le_residueMatrixCardBound}）で、$\mu_j \ge 1$ なので、和の大きさは $B^{m}$ 倍以下。不変性は、$\Omega_j$ と $\mu_j$ が、$X_j$ のレベルの作用で変わらないことによる。
 
 \begin{proof}[定理~\ref{thm:seesaw} の証明（補題~\ref{lem:ss-pre}、\ref{lem:ss-adm} から）]
 $w = c_0\,C_{\mathrm{vac}}/B^{2m}$ と置き、$u = w^{-1}$（$w = 0$ なら $u = 1$）、$c = u^{-1}$ とする。$c$ は $\psi$ によらない。補題~\ref{lem:ss-adm} から
@@ -2622,7 +2654,7 @@ $\psi \in \mathrm{Tm}$、$p \nmid q_\psi$ を取る。$z = c_{\mathrm{ss}}^{-1}\
 いまは、まとまりの\textbf{出口の主張}だけを書いてある。出口は、データを取らない、充填データの上の一般の定理である。
 
 \begin{itemize}[leftmargin=*]
-\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-8}）のもの。このまとまりは、配置の書き換えの途中で、次の版では場所が変わる。
+\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-9}）のもの。このまとまりは、配置の書き換えの途中で、次の版では場所が変わる。
 \item \textbf{確かさ。}出口の定理の主張と、そこに出る定義は、Lean の本文を読んだ。充填データの欄は、一覧を読んだ（一つずつの役目は、読んでいない）。証明は読んでいない。
 \end{itemize}
 
@@ -2772,7 +2804,7 @@ $S$、$\rho$、$P$ を、定理~\ref{thm:PM-isometry} のとおりとする（$g
 \noindent\textbf{この部について。}\textbf{定理 C}（下界）と、その証明が使う二つのまとまり（交換の恒等式、良いひねり）を書くための部である。いまは、定理 C の主張と、その組み立て、組み立てが引くまとまりの出口の主張までを書いてある。上界の側（定理 A）は、別の文書「定理 A：持ち上げた保型形式の、大きさと割り切れ方」にある。データ、空間、写像の記号は、そちらと同じものを使う。
 
 \begin{itemize}[leftmargin=*]
-\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-8}）のもの。
+\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-9}）のもの。
 \item \textbf{確かさ。}定義と定理の主張は、Lean の定義と主張を読んで書いた。読んでいない所は、その場に書く。
 \end{itemize}
 
