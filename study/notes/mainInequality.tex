@@ -353,6 +353,25 @@ $R_j^{V}$ は、ラリスの公式の級数が定める作用素で、階数 $r$
 \item 評価は、素点ごとの量の和として組み立てる。右辺の誤差 $E_{\mathrm{lift}}$ の四つの項が、それぞれ、$U_1$ のノルム（無限素点）、射影の分母（$p$ 進）、分岐した組の比（$p$ 進）、主な組の比（両方）に当たる。
 \end{itemize}
 
+\textbf{良いひねりの条件が、どこで効くか}（宣言の依存を、機械で調べた。使う補題の主張は読んだ。証明は読んでいない）。上の (1)〜(4) の\textbf{等式}は、どれも、一般の $\psi$ で成り立ち、良いひねりの条件を使わない。条件を使うのは、等式の各因子の\textbf{高さを抑える}所だけである。正則な族の条件は四つ（定義~\ref{def:C-regular}、\ref{def:C-smallratios}、\ref{def:C-denominators}）で、使われ方は次のとおり。
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.22\linewidth}p{0.4\linewidth}p{0.3\linewidth}@{}}
+\toprule
+条件（$\iota$ ごと） & 使う所 & 誤差の項 \\
+\midrule
+(ア) 導手が $p$ と素 & ほぼ全部：スカラー $(\mathrm{N}Q)^{e/2}$ が $p$ 進の単数になること、$U_\psi$ が整を整に移すこと、主な組の比、定理 C の「$\iota$ で整な目標の形式」の定義 & （前提） \\
+(イ) 分岐した組の $L$ 値の比が、$p$ で $e^{\rho_p}$ 以下 & (1) のスカラー $\prod\rho_{ij}$ の高さ（\lean{heightLe_chainDeterminant_one_div}）。補助の形式の分母 $\tau_{ij}$ の高さ（定理 C の本体）。(4) の $L$ 値の積の比のうち、分岐した組の分（\lean{heightLe_inv_heckeValueProd_div}） & $E_{\mathrm{scal}}$、$b_\gamma$、$10mx_1$ \\
+(ウ) 持ち上げ全体への射影の分母が $\pi_p$ 以下 & (4) の第一因子：$\det(\mathrm{pr}\,U_\psi)$ の、$p$ 進の大きさ（\lean{IsComparisonOperator.norm_padic_det_liftCompression_le}）。ここだけ & $r\,\mathcal{B}$ \\
+(エ) 主な組への射影の内積が $e^{d_p}$ 以下 & (4) の第二因子のうち、主な組の $L$ 値の比（\lean{heightLe_inv_ratio}）。ここだけ & $E_{\mathrm{pair}}$ の中の $\mathcal{B}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{良いひねりが要らない部分}：三角形（(1)）、$Y_0$ と $W_j$ の次元の一致（(2)）、ラリスの内積公式（(3)）、比較作用素の行列式の等式（(4)）、$U_1$ のノルムの上界（無限素点）、主な組の $L$ 値の、大きさと、割り切れ方の上界（ひねらない側。ヘッケ値の章）。
+\item \textbf{良いひねりが要る部分}は、すべて、「ひねった量の、$p$ 進の大きさ」である：ひねった $L$ 値が、ひねらない $L$ 値に比べて、$p$ で余計に割れないこと（イ、エ）と、ひねった持ち上げへの射影が、$p$ で分母を持ちすぎないこと（ウ）。良いひねりのまとまりの三つの段（ガロア表現、ひねりの定理、リベの方法）のうち、ひねりの定理が (イ) を、リベの方法が (ウ)（と (エ)）を与える。
+\end{itemize}
+
 \textbf{三つのまとまりの関係。}良いひねり（ひねり $\xi_\iota$ の存在）、交換の恒等式（類の和と $L$ 値を結ぶ等式）、比較作用素（体積を $L$ 値に直す）は、別のものである。交換の恒等式は、下界の比較作用素の中（上の、$c'_\psi$ と $L$ 値の積）と、良いひねりの中で使う。上界では使わない。
 
 \begin{itemize}[leftmargin=*,nosep]

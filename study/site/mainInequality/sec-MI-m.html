@@ -143,6 +143,49 @@
 <li><p><strong><span class="math inline">\(p\)</span> 進の素点 <span class="math inline">\(\iota\)</span></strong>：<span class="math inline">\(\psi = \xi_\iota\)</span> を、<span class="math inline">\(\iota\)</span> ごとに選ぶ。要るのは、(a) 導手が <span class="math inline">\(p\)</span> と素（<span class="math inline">\(U_\psi\)</span> が整な形式を整な形式に移すため）、(b) 射影の分母が小さい（<span class="math inline">\(\det(\mathrm{pr}\,U_\psi)\)</span> が、<span class="math inline">\(p\)</span> で小さすぎないため）、(c) <span class="math inline">\(L\)</span> 値の比 <span class="math inline">\(\rho_{ij}\)</span> などが、<span class="math inline">\(p\)</span> で、あまり余計に割れない。この三つが、良いひねりの条件（正則な族）で、一般の <span class="math inline">\(\psi\)</span> では成り立たない。だから、良いひねりの存在の定理を、素数ごとに使う。</p></li>
 <li><p>評価は、素点ごとの量の和として組み立てる。右辺の誤差 <span class="math inline">\(E_{\mathrm{lift}}\)</span> の四つの項が、それぞれ、<span class="math inline">\(U_1\)</span> のノルム（無限素点）、射影の分母（<span class="math inline">\(p\)</span> 進）、分岐した組の比（<span class="math inline">\(p\)</span> 進）、主な組の比（両方）に当たる。</p></li>
 </ul>
+<p><strong>良いひねりの条件が、どこで効くか</strong>（宣言の依存を、機械で調べた。使う補題の主張は読んだ。証明は読んでいない）。上の (1)〜(4) の<strong>等式</strong>は、どれも、一般の <span class="math inline">\(\psi\)</span> で成り立ち、良いひねりの条件を使わない。条件を使うのは、等式の各因子の<strong>高さを抑える</strong>所だけである。正則な族の条件は四つ（定義 <a class="ref" href="sec-C-goodtwists.html#def:C-regular">4.3.6</a>、<a class="ref" href="sec-C-goodtwists.html#def:C-smallratios">4.3.3</a>、<a class="ref" href="sec-C-goodtwists.html#def:C-denominators">4.3.4</a>）で、使われ方は次のとおり。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">条件（<span class="math inline">\(\iota\)</span> ごと）</th>
+<th style="text-align: left;">使う所</th>
+<th style="text-align: left;">誤差の項</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">(ア) 導手が <span class="math inline">\(p\)</span> と素</td>
+<td style="text-align: left;">ほぼ全部：スカラー <span class="math inline">\((\mathrm{N}Q)^{e/2}\)</span> が <span class="math inline">\(p\)</span> 進の単数になること、<span class="math inline">\(U_\psi\)</span> が整を整に移すこと、主な組の比、定理 C の「<span class="math inline">\(\iota\)</span> で整な目標の形式」の定義</td>
+<td style="text-align: left;">（前提）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(イ) 分岐した組の <span class="math inline">\(L\)</span> 値の比が、<span class="math inline">\(p\)</span> で <span class="math inline">\(e^{\rho_p}\)</span> 以下</td>
+<td style="text-align: left;">(1) のスカラー <span class="math inline">\(\prod\rho_{ij}\)</span> の高さ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainDeterminantHeight.lean#L46"><code>heightLe_chainDeterminant_one_div</code></a>）。補助の形式の分母 <span class="math inline">\(\tau_{ij}\)</span> の高さ（定理 C の本体）。(4) の <span class="math inline">\(L\)</span> 値の積の比のうち、分岐した組の分（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/InverseRatioHeight.lean#L320"><code>heightLe_inv_heckeValueProd_div</code></a>）</td>
+<td style="text-align: left;"><span class="math inline">\(E_{\mathrm{scal}}\)</span>、<span class="math inline">\(b_\gamma\)</span>、<span class="math inline">\(10mx_1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(ウ) 持ち上げ全体への射影の分母が <span class="math inline">\(\pi_p\)</span> 以下</td>
+<td style="text-align: left;">(4) の第一因子：<span class="math inline">\(\det(\mathrm{pr}\,U_\psi)\)</span> の、<span class="math inline">\(p\)</span> 進の大きさ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ComparisonOperators/OperatorHeight.lean#L672"><code>IsComparisonOperator.norm_padic_det_liftCompression_le</code></a>）。ここだけ</td>
+<td style="text-align: left;"><span class="math inline">\(r\,\mathcal{B}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(エ) 主な組への射影の内積が <span class="math inline">\(e^{d_p}\)</span> 以下</td>
+<td style="text-align: left;">(4) の第二因子のうち、主な組の <span class="math inline">\(L\)</span> 値の比（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/InverseRatioHeight.lean#L76"><code>heightLe_inv_ratio</code></a>）。ここだけ</td>
+<td style="text-align: left;"><span class="math inline">\(E_{\mathrm{pair}}\)</span> の中の <span class="math inline">\(\mathcal{B}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ul>
+<li><p><strong>良いひねりが要らない部分</strong>：三角形（(1)）、<span class="math inline">\(Y_0\)</span> と <span class="math inline">\(W_j\)</span> の次元の一致（(2)）、ラリスの内積公式（(3)）、比較作用素の行列式の等式（(4)）、<span class="math inline">\(U_1\)</span> のノルムの上界（無限素点）、主な組の <span class="math inline">\(L\)</span> 値の、大きさと、割り切れ方の上界（ひねらない側。ヘッケ値の章）。</p></li>
+<li><p><strong>良いひねりが要る部分</strong>は、すべて、「ひねった量の、<span class="math inline">\(p\)</span> 進の大きさ」である：ひねった <span class="math inline">\(L\)</span> 値が、ひねらない <span class="math inline">\(L\)</span> 値に比べて、<span class="math inline">\(p\)</span> で余計に割れないこと（イ、エ）と、ひねった持ち上げへの射影が、<span class="math inline">\(p\)</span> で分母を持ちすぎないこと（ウ）。良いひねりのまとまりの三つの段（ガロア表現、ひねりの定理、リベの方法）のうち、ひねりの定理が (イ) を、リベの方法が (ウ)（と (エ)）を与える。</p></li>
+</ul>
 <p><strong>三つのまとまりの関係。</strong>良いひねり（ひねり <span class="math inline">\(\xi_\iota\)</span> の存在）、交換の恒等式（類の和と <span class="math inline">\(L\)</span> 値を結ぶ等式）、比較作用素（体積を <span class="math inline">\(L\)</span> 値に直す）は、別のものである。交換の恒等式は、下界の比較作用素の中（上の、<span class="math inline">\(c&#39;_\psi\)</span> と <span class="math inline">\(L\)</span> 値の積）と、良いひねりの中で使う。上界では使わない。</p>
 <ul>
 <li><p><strong>一本あたりの費用が <span class="math inline">\(m\)</span> に比例する理由</strong>（いまの読み）：<span class="math inline">\(j\)</span> 本目の持ち上げ一本だけを計算するにも、対になる空間 <span class="math inline">\(S\)</span> の階数が <span class="math inline">\(3m\)</span> で、<span class="math inline">\(M\)</span> で割る基底ベクトルが <span class="math inline">\(3m\)</span> 個ある。<span class="math inline">\(S\)</span> の符号 <span class="math inline">\((2m, m)\)</span> の <span class="math inline">\(m\)</span> は、詰め物をした <span class="math inline">\(W_j\)</span> の負の個数 <span class="math inline">\(m\)</span> と同じ数である。なぜ <span class="math inline">\(2m\)</span>、<span class="math inline">\(6m + 1\)</span> なのかは、読んでいない。</p></li>
