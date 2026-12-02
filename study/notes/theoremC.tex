@@ -329,7 +329,27 @@ $0$ でない代数的数の、すべての素点での大きさの対数の和�
 
 \section{良いひねりの族（良いひねりのまとまりの出口）}\label{sec:C-goodtwists}
 
-定理 C の組み立てに出てくる条件だけを書く。族の存在の証明は、良いひねりのまとまりにある（これから書く）。
+素数 $p$（と $\iota$）ごとに、$p$ に対して都合のよいひねりを一つ選べる、という存在定理が、このまとまりの結論である。ひねりの定義、条件、結論の順に書く。証明は、まだ書いていない。
+
+\subsection{ひねり}\label{sec:C-twists}
+
+\noindent\textbf{Lean のファイル}：\src{New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean}。
+
+\begin{definition}[指標、ひねり、$m$ 重のひねり、冪]\label{def:C-twists}
+\leanhead{\lean{Data.TameChar}、\lean{Data.Twist}、\lean{MFoldTwist}、\lean{MFoldTwist.powTwist}}{New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean:262、New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean:284、New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean:375、New/NumberTheory/Fields/LiftWeightsLevelsAndTwists.lean:391}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\mathrm{Tm} = \{(\psi, Q)\}$：$\psi$ は $U(1)(\mathbb{A})$ の保型指標で、重さ $0$。$Q$ は $E$ の有限素点の有限集合で、$Q \cap \bar{Q} = \emptyset$、$\gcd\bigl(MN, \prod_{w \in Q}\mathrm{N}w\bigr) = 1$。$\psi$ の馴分岐の部分 $\psi_w$（素点 $w$ の剰余体の乗法群の指標）は、$w \notin Q$ で $\psi_w = 1$。（定理 A の文書の定義と同じ。）
+\item \textbf{ひねり}：$\mathrm{Tw} = \{(\psi, Q) \in \mathrm{Tm} : \psi_w \ne 1\ (\forall\,w \in Q)\}$。$Q$ は、ちょうど、$\psi$ が分岐する素点の集合になる。
+\item \textbf{$m$ 重のひねり}：$\mathrm{Tw}^{(m)} = \{(\psi, Q) \in \mathrm{Tm} : \psi_w^{\,n} \ne 1\ (\forall\,w \in Q,\ 1 \le n \le m)\}$。
+\item \textbf{冪}：$\psi \in \mathrm{Tw}^{(m)}$、$1 \le n \le m$ について、$\psi^{n} = (\psi^n, Q) \in \mathrm{Tw}$（同じ $Q$）。
+\end{enumerate}
+$\psi$ と書いて $(\psi, Q)$ を表し、$q_\psi = \prod_{w \in Q}\mathrm{N}w$（導手のノルム）。$1 = (1, \emptyset)$。
+\end{definition}
+$j$ 本目の持ち上げは、$\psi^{j}$ でひねる。だから、鎖の全体を一つの $\psi$ でひねるには、最初の $m$ 個の冪 $\psi, \psi^2, \dots, \psi^m$ が、どれも $Q$ のすべての素点で分岐している必要がある。それが $m$ 重のひねりである。
+
+\subsection{条件}\label{sec:C-twistcond}
+
+\noindent\textbf{Lean のファイル}：\src{New/NumberTheory/LValues/TwistRatio/CriticalPairRatio.lean}、\src{New/LowerBound/Chain/Moduli.lean}、\src{New/GoodTwists/Statement.lean}、\src{New/NumberTheory/Fields/CriticalPairs.lean}、\src{New/GoodTwists/GaloisRepresentations/SelmerHypotheses.lean}、\src{New/GoodTwists/FirstOrder/ClearingBound.lean}、\src{New/NumberTheory/Fields/ChosenPlaces/ChosenResidueGroupOrders.lean}。
 
 \begin{definition}[$L$ 値の比]\label{def:C-lratio}
 \leanhead{\lean{CriticalPair.ratio}、\lean{lRatioProd}}{New/NumberTheory/LValues/TwistRatio/CriticalPairRatio.lean:27、New/LowerBound/Chain/Moduli.lean:125}
@@ -349,7 +369,65 @@ $\mathrm{Tw}^{(m)}$ の元の族 $\xi = (\xi_\iota)_\iota$ が\textbf{比が小�
 \item $1 \le j \le m$、$s \in \{\pm1\}$ と、分岐した組 $(\nu, z)$（指標 $\nu$ の馴分岐の部分が、ちょうど選んだ素点で自明でないもの。$1 \le z \le t$）について、族 $\bigl(\varrho(\nu, z; \xi_\iota^{\,j}, s)^{-1}\bigr)_\iota$ の高さは $x_1$ 以下。
 \end{enumerate}
 \end{definition}
-名前は「小さい」だが、(2) は、$L$ 値の比の逆数についての、大域の条件（高さ）である。良いひねりのまとまりは、これに、分母の評価の条件を加えた族の存在を示す（\lean{exists_isRegularFamily}。加えた条件は、\ref{sec:C-liftcost} 章の定理の証明の中で使う）。
+名前は「小さい」だが、(2) は、「ひねった $L$ 値が、ひねらない $L$ 値に比べて、$p$ で、あまり余計に割れない」という条件である。Lean の証明は、(2) を、乗数を使わない高さとして作る（調査の報告による）：数 $e_p \ge 0$（定義~\ref{def:C-localexp}）について
+\[
+  \bigl|\iota\bigl(\varrho(\nu, z; \xi_\iota^{\,j}, s)^{-1}\bigr)\bigr|_p \le p^{e_p}\quad(\forall\,\iota),\qquad \sum_{p \in U}e_p\log p \le x_1 .
+\]
+
+\begin{definition}[射影の分母]\label{def:C-denominators}
+\leanhead{\lean{ClearsProjection}、\lean{HasDenominatorsLe}}{New/GoodTwists/Statement.lean:39、New/GoodTwists/Statement.lean:56}
+$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\psi \in \mathrm{Tw}$、$1 \le j \le m$、$\beta \in \mathbb{R}$ とする。$\mathcal{Z}$ を、$j$ 本目の一本の持ち上げ（空間 $W_j$ から。ひねりは $\psi$）の、良い形式への制限の像、$\mathrm{pr}_{\mathcal{Z}}$ を $\mathcal{Z}$ への直交射影とする。\textbf{$\iota$、$\psi$、$j$ で、分母が $\beta$ 以下}とは、次の二つが成り立つことである。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\Lambda \in \mathrm{End}_{\mathbb{C}}(\mathcal{Z})$ があって
+\[
+  |\iota(\det\Lambda)|_p \ge \exp\bigl(-\dim\mathcal{Z}\cdot r\,\beta\bigr),
+\]
+かつ、$\iota$ で整で、偽の持ち上げと直交する、すべての形式 $y$ について、$\Lambda\bigl(\mathrm{pr}_{\mathcal{Z}}\,y\bigr)$ は $\iota$ で整。
+\item $j$ についての主な組 $(\nu, z)$ と、二つの試験形式 $\Xi$、$\Xi'$ について
+\[
+  \bigl|\iota\bigl(\langle\mathrm{pr}_{\mathbb{C}\varphi}\,\Xi,\ \mathrm{pr}_{\mathbb{C}\varphi}\,\Xi'\rangle\bigr)\bigr|_p \le e^{\beta},
+\]
+$\varphi$ は、指標 $\nu\psi$ の、$U(1)$ からの持ち上げ。
+\end{enumerate}
+（良い形式、偽の持ち上げ、主な組、試験形式の定義は、これから書く。）
+\end{definition}
+直交射影は、整な形式を、整でない形式に送ることがある（分母が出る）。(1) は、その分母を払う作用素 $\Lambda$ があって、$\det\Lambda$ が、$p$ で、あまり小さくない、という条件である。
+
+\begin{definition}[素数ごとの数]\label{def:C-localexp}
+\leanhead{\lean{twistError}、\lean{clearingBound}、\lean{regularDenominatorBound}、\lean{chosenGroupOrder}、\lean{denominatorBudget}}{New/GoodTwists/GaloisRepresentations/SelmerHypotheses.lean:298、New/GoodTwists/FirstOrder/ClearingBound.lean:39、New/GoodTwists/Statement.lean:100、New/NumberTheory/Fields/ChosenPlaces/ChosenResidueGroupOrders.lean:49、New/GoodTwists/Statement.lean:32}
+$N_{\mathrm{GL}}$ を、選んだ素点の剰余体の上の群 $GL_{rt}$ の位数の積、$h_1$ を、$U(1)$ の（選んだレベルについての）類数とする。素数 $p$ について
+\begin{align*}
+  e_p &= (4f + 3)\,r\,v_p(N_{\mathrm{GL}}) + 2^{-p}, \\
+  c_p &= \lambda_p + (1 + 2t)\,e_p + \eta_p + v_p(N_{\mathrm{GL}}), \\
+  d_p &= \bigl(c_p + v_p(h_1)\bigr)\log p .
+\end{align*}
+$\lambda_p$（$p$ の上の局所の損失）と $\eta_p$（類群、$M$ の上の素点、冪等元と自己同型、指標の間の合同の分）は、$p$ とデータだけで決まる数（式は、ここでは書かない）。また $\mathcal{B} = fa(\log b)^3/(mk)$。
+\end{definition}
+$p \nmid N_{\mathrm{GL}}$ なら $e_p = 2^{-p}$ で、ほぼ $0$ である。$2^{-p}$ は、和が収束するように選んだ、任意の小さい数。どの数も、$\iota$ にも、ひねりにも、$j$ にもよらない。
+
+\subsection{結論}\label{sec:C-twistthm}
+
+\noindent\textbf{Lean のファイル}：\src{New/GoodTwists/FitTwistsExist.lean}、\src{New/GoodTwists/Statement.lean}。
+
+\begin{theorem}[良いひねりの族の存在]\label{thm:C-goodtwists}
+\leanhead{\lean{exists_isRegularFamily}、\lean{IsRegularFamily}、\lean{IsDenominatorBound}}{New/GoodTwists/FitTwistsExist.lean:561、New/GoodTwists/Statement.lean:114、New/GoodTwists/Statement.lean:77}
+$\mathrm{Tw}^{(m)}$ の元の族 $\xi = (\xi_\iota)_\iota$（素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ の組ごとに一つ）で、次を満たすものが、存在する。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\xi$ は、比が小さい（定義~\ref{def:C-smallratios}）。
+\item すべての $\iota$ と $1 \le j \le m$ について、$\iota$、$\xi_\iota^{\,j}$、$j$ で、分母が $d_p$ 以下（定義~\ref{def:C-denominators}）。
+\item 素数のすべての有限集合 $U$ について $\displaystyle\sum_{p \in U}d_p \le \mathcal{B}$。
+\end{enumerate}
+\end{theorem}
+
+\begin{interpretation}[何を言っているか]\label{int:C-goodtwists}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{局所の条件と、和。}$\iota$ ごとの条件は三つ：導手が $p$ と素、$L$ 値の比が $p$ でほとんど割れない（$p^{e_p}$ まで）、射影の分母が小さい（$d_p$ まで）。大域の条件は、その費用の、素数についての和：$\sum_pe_p\log p \le x_1$、$\sum_pd_p \le \mathcal{B}$。和のほうは、族にも $j$ にもよらない、データだけの事実である。$x_1$ と $\mathcal{B}$ は、丸めた数。
+\item \textbf{ひねりは、$\iota$ ごとに別である。}証明は、素数 $p$ と $\iota$ を一つ決めて、それに合わせたひねりを作る（調査の報告による）。無限素点は、出てこない。
+\item \textbf{一つのひねりの、最初の $m$ 個の冪が、同時に良い。}条件は、$\xi_\iota, \xi_\iota^2, \dots, \xi_\iota^m$ の全部についてである。
+\item \textbf{定理 C での使われ方。}比が小さいこと（(1)）は、スカラー（鎖の分解の比 $\rho_{ij}$、補助の形式の分母 $\tau_{ij}$）の高さに使う。分母の条件（(2)、(3)）は、持ち上げ一本の費用（\ref{sec:C-liftcost} 章）の中で使う。
+\item \textbf{証明の二本の柱}（調査の報告による。まだ読んでいない）。(a) ひねりの定理：新しい素点で分岐するひねりを取ると、セルマー群が短くなり、$L$ 値の比が、ほとんど割れなくなる。(b) リベの方法：射影に分母があると、持ち上げと偽の持ち上げの間に合同ができ、それがセルマー群の元を与える。だから、セルマー群が短ければ、分母は小さい。
+\end{itemize}
+\end{interpretation}
 
 \section{鎖の行列式}\label{sec:C-chain}
 
