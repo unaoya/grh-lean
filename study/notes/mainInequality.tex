@@ -215,6 +215,143 @@ $\Phi_a$、$\Phi_b$ を、$a$ の素点、$b$ の素点の集合とすると
 \end{itemize}
 \end{interpretation}
 
+\subsection{$m$ の役目：$\sqrt{x}$ と、空間の符号}\label{sec:MI-m}
+
+全体像に関わる話を、一つの章にまとめる：主不等式の中で、評価の強さを決めるのは $m$ だけであること。$m$ を $\sqrt{x}$ より大きく取れないのは、どこで効いているか。そして、$m$ は、持ち上げの回数である前に、空間の形（階数と符号）を決めている数であること。
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の確かさ。}空間の添字の集合と、符号の定義は、Lean の定義を読んだ。符号の個数は、定義の式から手で数えた（Lean に、個数を述べる補題があるかは、探していない）。三角形と比較作用素の説明は、定義と、主張の一部と、ファイルの注釈による。証明は読んでいない。「なぜそうなっているか」の部分は、解釈である。}}
+
+\subsubsection{$m$ を $\sqrt{x}$ に近く取りたい}\label{sec:MI-m-want}
+
+\begin{interpretation}[主不等式の四つの数と、$m$]\label{int:MI-m-want}
+\begin{itemize}[leftmargin=*,nosep]
+\item 主不等式は $m\cdot\mathrm{rem} \le fa(\log b)^5$。$\mathrm{rem}$ のほかに、四つの数 $m$、$f$、$a$、$b$ がある。
+\item \textbf{$f$、$a$、$b$ は、両辺で釣り合っている。}$\mathrm{rem} = a\bigl(\#\Phi_b(R_{q_0}(x) - R_{q_0}(x_1)) + \#\Phi_aR_1(x_1)\bigr)$（補題~\ref{lem:MI-remeq}）なので、$a$ は全体に掛かる因子、$f$ は素点の個数として、$\mathrm{rem}$ の中に入っている。右辺の $f\,a$ と打ち消して、残るのは $\log b$ の冪だけである。
+\item \textbf{$m$ は、$\mathrm{rem}$ に入っていない。}左辺に掛かるだけである。だから、$m$ を大きく取れるほど、同じ $\mathrm{rem}$ について強い評価になる：$R_{q_0}(x) \lesssim (\log b)^6/m$（補題~\ref{lem:MI-oneside}）。
+\item \textbf{欲しいのは、$R_{q_0}(x) \le x^{-1/2 + \varepsilon}$。}そのために、$m$ を $\sqrt{x}$ の程度に取りたい（データの条件は $\sqrt{x} \le m \le 2\sqrt{x}$）。
+\item \textbf{$m$ を、それより大きくは取れない。}誤差の中に、$f\,m^2\,b$ の大きさのものがあり、許される誤差は $f\,a = f\,x\,b$ の大きさなので、$m^2 \lesssim x = a/b$。いま分かっている出どころは三つ（\ref{sec:MI-origins}）：レベルの素数 $p_N$ での指数（定理 A の側）、比較作用素の分母と、射影の分母の和（どちらも定理 C の側）。
+\item そこで、問いは、「なぜ、誤差が $m^2$ に比例するのか」になる。この章の残りは、その準備として、$m$ が、空間の形のどこに入っているかを確かめる。
+\end{itemize}
+\end{interpretation}
+
+\subsubsection{四種類の空間と、その符号}\label{sec:MI-m-spaces}
+
+出てくる空間は、どれも、CM 体 $E$ の上のエルミート空間である。符号は、基底のベクトルごとの $\pm1$（無限素点によらない）で与えられる。
+
+\begin{definition}[空間の添字と符号]\label{def:MI-spaces}
+\leanhead{\lean{Data.n}、\lean{Data.X}、\lean{Data.RowIndex}、\lean{Data.basisNumber}、\lean{Data.Y}、\lean{Data.signsY}、\lean{entrySign_eq_ite}、\lean{Data.posRank}、\lean{Data.signsW}、\lean{Data.spaceW}、\lean{Data.descentPair}}{New/Setting/AdmissibleData.lean:231、New/Setting/LiftIndices.lean:25、New/YoungDiagram/LiftIndicesAndLabels.lean:231、New/YoungDiagram/LiftIndicesAndLabels.lean:256、New/YoungDiagram/LiftIndicesAndLabels.lean:237、New/YoungDiagram/Parameters.lean:139、New/YoungDiagram/Parameters.lean:77、New/Setting/AdmissibleData.lean:241、New/YoungDiagram/LiftIndicesAndLabels.lean:299、New/AutomorphicForm/Spaces/GradedLiftSpaces.lean:203、New/ThetaLift/RowLiftData.lean:65}
+$r + 1 = k + m$、$m = 2\varrho + 2$ とする（下の補題）。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{$X_j$}（$0 \le j \le m$。上の列）：階数 $n_j = k + j(t + 1)$。定値（符号は、すべて $+1$）。
+\item \textbf{$Y_0$ の基底}：$r$ 個のベクトル。番号 $0, \dots, r - 1$ を、$e_1, \dots, e_\varrho$、$X_0$ の基底（$k$ 個）、$z$、$e^*_1, \dots, e^*_\varrho$ の順に付ける。
+\item \textbf{$Y_j$}（$0 \le j \le m$。下の列）：$Y_0$ の基底に、長さ $t$ の塊を $j$ 個足したもの。階数 $r + jt$。符号は、番号 $n$ の基底ベクトルで
+\[
+  \varepsilon_j(n) = \begin{cases} -1 & (a + \min(a, j) \text{ が奇数}) \\ +1 & (\text{偶数}) \end{cases}\qquad a = \max(n + 1 - k,\ 0),
+\]
+足した塊では、すべて $+1$。
+\item \textbf{$W_j$}（$1 \le j \le m$。補助の空間）：$Y_0$ と同じ添字（階数 $r$）の、対角のエルミート空間。符号は、番号 $n \ge k + j - 1$ で $-1$、それ以外で $+1$。
+\item \textbf{$V_j$}（補助の持ち上げの行き先）：階数 $r + t$。定値。
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[$m$ と $\varrho$]\label{lem:MI-m-rho}
+\leanhead{\lean{Data.ϱ}、\lean{Data.m_eq_two_mul_varrho_add_two}、\lean{Data.r_add_one}}{New/Setting/LiftIndices.lean:19、New/Setting/LiftIndices.lean:29、New/Setting/Magnitudes.lean:506}
+$\varrho = \lfloor m/2\rfloor - 1$ と定義する。$m = 2\varrho + 2$、$r + 1 = k + m$。
+\end{lemma}
+
+\begin{interpretation}[符号を数える]\label{int:MI-m-signs}
+定義の式から、負の符号の個数を数える（手の計算）。
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.12\linewidth}p{0.17\linewidth}p{0.28\linewidth}p{0.33\linewidth}@{}}
+\toprule
+空間 & 階数 & 負の符号の個数 & 役目 \\
+\midrule
+$X_j$ & $k + j(t + 1)$ & $0$ & 上の列。$X_0$ が源 \\
+$Y_j$ & $r + jt$ & $\bigl\lceil\tfrac{m - 1 - j}{2}\bigr\rceil$ & 下の列。$Y_0$ の上の形式が、目標 \\
+$W_j$ & $r$ & $m - j$ & 下界で、$j$ 本目の持ち上げの体積を計算する \\
+$V_j$ & $r + t$ & $0$ & $W_j$ からの持ち上げの行き先 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{$Y_0$}：$a = n + 1 - k$ は $1, \dots, m - 1$ を動き、$j = 0$ では $a$ が奇数のとき負。負は $m/2 = \varrho + 1$ 個、正は $r - \varrho - 1$ 個。$Y_0$ は、$X_0$（定値、階数 $k$）に、$z$ と、$\varrho$ 個の双曲平面を足した空間（ポアンカレ写像の部の、充填データの群：$\varrho$ 個の双曲的な対と、中央の形式「$X_0$ の上で $1$、$z$ で $-p_N$」。\lean{Filling.ratMiddle}）で、負の方向は、双曲平面から $\varrho$ 個、$z$ から $1$ 個。
+\item \textbf{$Y_j$}：負の個数は、$j = 0$ で $\varrho + 1$、$j = 1, 2$ で $\varrho$、$j = 3, 4$ で $\varrho - 1$、…、$j = m - 1, m$ で $0$。最初の一本で一つ、その後は、二本ごとに一つ、負の方向が消える。$Y_m$ は定値（\lean{isStd_spaceY_last}）。
+\item \textbf{階数の関係}：$\mathrm{rk}\,Y_0 - \mathrm{rk}\,X_0 = m - 1$。$\mathrm{rk}\,X_m - \mathrm{rk}\,Y_m = 1$。上の列は、一本ごとに $t + 1$、下の列は、一本ごとに $t$ だけ、階数が増える。$X_0$ から見ると、$Y_0$ は $m - 1$ 次元大きく、$m$ 本の持ち上げの後では、逆に、$X_m$ が $Y_m$ より $1$ 次元大きい。
+\item \textbf{$W_j$}：$Y$ の列の空間ではない。$Y_0$ と同じ階数 $r$ で、符号の違う空間である。負の個数 $m - j$ は、$j$ が進むごとに、一つずつ減る。$W_m$ は定値。
+\end{itemize}
+\end{interpretation}
+
+\begin{interpretation}[$m$ は、$Y_0$ の形を決めている数である]\label{int:MI-m-shape}
+\begin{itemize}[leftmargin=*,nosep]
+\item $m = 2\varrho + 2 = 2\times(Y_0 \text{ の負の方向の個数})$、$m - 1 = \mathrm{rk}\,Y_0 - \mathrm{rk}\,X_0$。$m$ は、「定値の空間 $X_0$ を、どれだけ大きい、定値でない空間 $Y_0$ に入れるか」を決めている。
+\item 持ち上げの回数が $m$ であることは、そこから来る：下の列は、$Y_0$ の負の方向を消しながら進み、$m$ 本で定値の空間 $Y_m$ に着く。上の列は、定値の空間だけを通り、$m$ 本で、$Y_m$ より一次元大きい $X_m$ に着く。そこで、$X_m$ の上の形式を $Y_m$ に制限して、二つの列を比べる（シーソー）。
+\item だから、「$m$ を大きく取る」は、「持ち上げを何回も繰り返す」というより、「$X_0$ と $Y_0$ の間の次元の差を大きく取る」ことである。
+\item \textbf{符号が、なぜ大事か}は、まだ分かっていない。見えているのは、次のことだけである：定値の空間の上の保型形式は、有限個の点の上の関数で、整な構造と、大きさが、直接扱える（上の列と、$Y_m$、$V_j$）。定値でない空間（$Y_j$、$W_j$）では、無限素点の成分に、離散系列の表現を選ぶ必要があり、直接は計算できない。証明は、定値でない空間を通る下の列を、定値の空間の話に直す工夫（シーソー、三角形、補助の持ち上げ）でできている。
+\end{itemize}
+\end{interpretation}
+
+\subsubsection{$m$ は、三つの方向に、どう入っているか}\label{sec:MI-m-three}
+
+図式で言うと、横が二本（上の列 $X_0 \to \cdots \to X_m$、下の列 $Y_0 \to \cdots \to Y_m$）、縦が一本（ポアンカレ写像 $\mathcal{A}(X_0) \to \mathcal{A}(Y_0)$）である。
+
+\begin{interpretation}[縦：ポアンカレ写像]\label{int:MI-m-vertical}
+\begin{itemize}[leftmargin=*,nosep]
+\item ポアンカレ写像は、$X_0$ の上の形式を、$Y_0$ の上の形式に運ぶ。運ぶのに使うベッセル部分群は、$\varrho$ 段の冪単の部分と、$U(X_0)$ の積である。$m$ は、この段数 $\varrho = (m - 2)/2$ として入る。
+\item 定理 B の結論の数（$5\log(1 + 2b^2)$、$4/b^2$）には、$m$ は出ない。仮定（充填データの条件）には、$\varrho$ を通して出る：$2^{-\varrho} \le b^{-6}$、$1000(2\varrho + 2)^9 \le k$、$p_N \le b^{60(\varrho + 1)}$。どれも、$m$ を上から抑える条件ではない。
+\item シーソー恒等式（定理 A の側）にも、同じ $\varrho$ が出る：ベッセル周期を、下の列に沿って、一段ずつ運ぶ。Lean の証明は、「$\varrho + 1$ 回の、二重の持ち上げの鎖」と書いている（\lean{seesaw_identity} の証明の注釈）。
+\end{itemize}
+\end{interpretation}
+
+\begin{interpretation}[横（上）：上の列]\label{int:MI-m-upper}
+\begin{itemize}[leftmargin=*,nosep]
+\item 上の列の空間は、すべて定値で、一本の持ち上げの大きさと割り切れ方の評価（定理 A の部の、jet の評価）には、$m$ は、直接は出ない（確かめた範囲で）。
+\item $m$ は、本数として入る。持ち上げ一本ごとに、無限素点での大きさ $s_\infty(a)$ が、素数の和の主項 $s_{\mathrm{main}}$ を、$a\log(\bar\kappa M\,\mathrm{rd}_E/2\pi)$ だけ超える（\lean{jetSize_sub_mainPrimeSum_le}）。$m$ 本ぶんの超過を、レベルの素数で打ち消すために、$\log p_N \approx m\log(\bar\kappa M\,\mathrm{rd}_E/2\pi)$ と取ってある（\lean{mul_jetSize_sub_mainPrimeSum_sub_le}）。
+\item その代わりに、$p = p_N$ での指数の損 $\mathrm{err}_{p_N}\log p_N$ が、$2mfb\cdot22m\log b$ の大きさになる。$\mathrm{err}_{p_N} = 2mfb$ が、なぜ $m$ に比例するかは、まだ読んでいない。
+\end{itemize}
+\end{interpretation}
+
+\begin{interpretation}[横（下）：下の列と、補助の空間]\label{int:MI-m-lower}
+下界（定理 C）が知りたいのは、下の列全体の体積 $\det(\Theta_\psi^*\Theta_\psi)$ である。
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{一本ずつに分ける}（三角形）：$\Theta^*\Theta$ は、定数倍を除いて、$R_1R_2\cdots R_m$。$R_j$ は、$j$ 本目の持ち上げの、「持ち上げて、ほどく」作用素で、$Y_0$ の上の形式に働く。
+\item \textbf{$Y_0$ の上では、$\det R_j$ を計算する手段が無い。}$R_j$ は、ヘッケ作用素の形をしていて、固有形式には、固有値の系だけで決まる数で働く。良い形式のうち、固有値の系ごとの次元は、$Y_0$ と $W_j$ で同じなので、$\det R_j$ は、$W_j$ の上で計算してよい。それが、補助の持ち上げ $W_j \to V_j$ の体積 $Z_j$ である。$Y_0$ と $W_j$ は、空間として同一視されるのではなく、同じ作用素の行列式が、どちらの上でも同じ値になる。
+\item \textbf{$Z_j$ を、$L$ 値に直す}（比較作用素）：$V_j$（定値、階数 $r + t$）を、$V'' \oplus V^{\circ}$ と分ける。$V''$ の添字は、$W_j$ の添字（$r$ 個）、詰め物（$3m$ 個）、定値の空間 $W^\flat$（$6m + 1$ 個）。$V^{\circ}$ は、残りの $t - 9m - 1$ 個。比較作用素は、$V_j$ の上の形式に働く作用素 $U_\psi = n_{\mathrm{GL}}\cdot\mathrm{hk}^2\cdot\mathrm{glue}_\psi\circ\mathrm{glue}_\psi^*$（$\mathrm{glue}$ は、小さい空間の上の形式を貼り合わせる写像）で、持ち上げの像の上で、$L$ 値の積の比を与える。
+\item \textbf{詰め物}：$W_j$ に、負の空間 $I_j^-$（階数 $j$）と、正の空間 $I_{3m - j}$ を足す。負の個数は $(m - j) + j = m$ で、$j$ によらない。$j$ ごとに符号の違う $W_j$ を、同じ形（負が $m$ 個）にそろえている、と読める。ほかに、符号 $(2m, m)$ の空間 $S$（階数 $3m$。Lean の名前は「運ぶ空間」）がある。
+\item \textbf{分母}：貼り合わせるとき、$V''$ の中の、$3m$ 個の基底ベクトルを、レベル $M$ で割ったものを使う。形式の値は、ヤング図形の表現のベクトル（多項式）なので、基底を $M$ で割ると、値に $M$ の冪の分母が出る。その冪は、
+\[
+  \sum_{\tau}\Bigl(3m\cdot\#\{\text{正の側のヤング図形の列}\} + \mathrm{rk}\,V^{\circ}\cdot\#\{\text{負の側の列}\}\Bigr)
+\]
+（\lean{DividedSplitting.denominatorExponent}）で、主な項は $3m\cdot f\cdot b$ の程度。比較作用素は、ノルムを、高々 $\exp(3fmb(\log b)^2)$ 倍にする（丸める前は、$f\,m\,b\log M$ の定数倍）。
+\end{enumerate}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{一本あたりの費用が $m$ に比例する理由}（いまの読み）：$j$ 本目の持ち上げ一本だけを計算するにも、補助の空間の階数が、$3m$、$6m + 1$ と、$m$ に比例している。その階数は、$W_j$ たちの負の方向の個数（最大で $m - 1$）を、そろえて受け止めるために、$m$ に比例して取ってある、と見える。なぜ $2m$、$6m + 1$ なのかは、読んでいない。
+\item \textbf{ヤング図形が出てくる理由}：保型形式の重さが、ヤング図形で与えられ、値は、その表現（箱の数を次数とする多項式）に入る。基底を取り替える、割る、という操作の費用は、「動かす基底ベクトルの個数 $\times$ 列の数」で数えられる。
+\end{itemize}
+\end{interpretation}
+
+\begin{interpretation}[まとめと、分かっていないこと]\label{int:MI-m-summary}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.2\linewidth}p{0.36\linewidth}p{0.36\linewidth}@{}}
+\toprule
+方向 & $m$ の現れ方 & $m^2$ の誤差 \\
+\midrule
+縦（ポアンカレ写像） & $Y_0$ は $X_0$ より $m - 1$ 次元大きい。ベッセル部分群が $\varrho$ 段 & 無い（確かめた範囲で） \\
+横・上（定理 A） & 持ち上げが $m$ 本。超過を $p_N$ で払う & $p_N$ での指数：（損 $\propto m$）$\times$（$\log p_N \propto m$） \\
+横・下（定理 C） & $W_j$ の負の個数 $m - j$。補助の空間の階数 $3m$、$6m + 1$ & 比較作用素の分母と、射影の分母：（一本あたり $\propto m$）$\times$（$m$ 本） \\
+\bottomrule
+\end{tabular}
+\end{center}
+分かっていないこと：
+\begin{itemize}[leftmargin=*,nosep]
+\item 符号が、なぜ、この形でなければならないか（$Y_0$ を定値でない空間に取る理由。$W_j$ の符号が $(k + j - 1,\ m - j)$ である理由）。
+\item $m$ を大きくすると、なぜ、$\mathrm{rem}$ が $m$ 倍で出てくるか（得をする側）。定理 A(a) の、大きさの勘定（$\mathrm{main} = mk\cdot\mathrm{dir}$ と $m\cdot\mathrm{rem}$）にある。
+\item $p_N$ での損が $2mfb$ である理由。補助の空間の階数が $2m$、$6m + 1$ である理由。射影の分母の和の中の $m/k$ が、丸めかどうか。
+\item 一本の持ち上げに $m$ が入るのは、下の側だけか。上の列の一本の評価に、$m$ が隠れていないかは、丸めを外した形で見ないと、言い切れない。
+\end{itemize}
+\end{interpretation}
+
 \subsection{入力}\label{sec:MI-inputs}
 
 証明が使う定理と、そこから来る量を、並べる。主張の正確な形は、それぞれの文書にある。
