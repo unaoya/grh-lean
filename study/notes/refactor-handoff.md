@@ -1546,6 +1546,28 @@ New/MainInequality/
 
 こちらでも並行して、読むだけの下調べを二つ行っている：定理 A(a) の道筋で、比べが (ア)・(イ) のどちらかを証明を読んで分ける。P を取る宣言が、どの一般性（一般の CM 体／虚二次体と CM 曲線／虚二次体とその上の円分体／P の条件そのもの）で足りるかの表。結果は知らせる。
 
+### 候補 133：P の条件と「5040 乗根」を、使い道の見える形に。余りの因子を確かめる（2026-12-02。人が決めた。送った。まず実験と報告。レーンは監視に任せる）
+
+調べたこと（`study/notes/findings-parameters-generality.md` の 1.3 節と、末尾の追記。読むだけの調査で、実験はしていない）：
+- **5040**（類 `HasPrimitiveRoot5040`、`Lib/General/NumberTheory/NumberFieldEmbeddings.lean:130`。`WeilData` が継承）。$5040 = 7! = 2^4\cdot3^2\cdot5\cdot7$。類を直接開く 20 か所で、取り出しているのは位数 4、7、3 の根だけ（`divisorRoot ζ n` の $n$ は 4、7、3）：
+  - 位数 4：$i$（$i^2 = -1$、$\bar i = -i$）。`fourthRoot_spec`。
+  - 位数 7：$\omega = -(\eta + \eta^2 + \eta^4)$（$\omega + \bar\omega = 1$、$\omega\bar\omega = 2$）。`quadraticPeriod_spec`。$2$ の上の素点が共役で固定されない。
+  - $i$ と $\omega$：$y = i\omega$ は $y - \bar y$ が単数（`skewUnitGenerator_spec`）。$E/E^+$ が有限素点で不分岐（注釈の言う「安定に不分岐」）。共役で固定される素点のノルムは $r^2$、$r \equiv 3 \pmod 4$。
+  - 位数 3：`FinPlace.four_le_q`（剰余体の元が 4 個以上）の一か所。
+  - ほかに、次数 $\ge 3$（`CMExtensions`）。
+  - 位数 5、9、16 の根を取り出す所は、見つからなかった。**$84 = 4\cdot3\cdot7$ 乗根で足りる見込み**（開いた先の補題の中は追っていないので、見込み）。
+- **18480** $= 2^4\cdot3\cdot5\cdot7\cdot11$（`Parameters.dvd_q₀`）。因子 **11** は `thirteen_le_of_chiK_ne_one`（分解しない素数は 13 以上）だけが使い、その使い手が要るのは $p \ge 3$、$p \ge 5$ に見える（`a_pow_four_le_pow_pow`、`padicValNat_factorial_add_add_le` は `3 ≤ p`、`leastValLE_six_of_isCouplingFamily` は `2 < p`、`five_le_P`）。因子 **5** は、5040 のため（上が正しければ不要）と、`not_q₂_dvd_mul_pow_mul`（$\ell$ と違う素数 2 か 5 の冪が $q_2$ を割る）、`CrystallineDefectData`（7 より小さい素数は $q_0$ を割る）。
+
+**依頼（まず実験と報告。主張・定義を変える前に、結果を知らせる）。**
+1. **実験**：次が Lean で通るかを確かめる（作業用の枝で。本体には入れない）。
+   - `HasPrimitiveRoot5040` の 5040 を 84 に替える。通らなければ、どこが、どの位数を使うか。
+   - `Parameters.dvd_q₀` の 18480 から 11 を外す（1680）。`thirteen_le_of_chiK_ne_one` を、使い手が要る形（$p \ge 5$ など）に替えて。
+   - 5 も外せるか（5040 → 84 と合わせて、$q_0$ の条件を $2^4\cdot3\cdot7 = 336$ の倍数に）。外せなければ、5 を本当に使う所。
+2. **形の案**（報告）：一つの条件「原始 5040 乗根を含む」を、使い道の見える仮定に分けられるか。例：「$i$ がある（$i^2 = -1$、$\bar i = -i$）」「$\omega$ がある（$\omega + \bar\omega = 1$、$\omega\bar\omega = 2$）」「$E/E^+$ が有限素点で不分岐」「剰余体の元が 4 個以上」。定理ごとに、要るものだけを取る（`code-quality.md` 7.2 の、体の一般性の段）。まとめた類を残すなら、名前を主張の数学で（7.5。`HasPrimitiveRoot5040` は、作り方の名前）。
+3. P の三つの条件を、役目ごとに名前の付いた性質にする案（調査の 6 節の束：「$q$ の素因子は $K$ で分解」「$d \nmid q$」「$d$ の冪が $q_0$ を法として $-1$ にならない」「$d \equiv 7 \pmod 8$」）。P を作るのは `OneSidedBound` の当てはめだけ、を目標に。
+
+**注意。** `HasPrimitiveRoot5040` は Lib にあり、Lib の中で広く使われている（約 40 ファイル）。Lib に手を入れてよいか、どこまでかは、報告を見て人が決める。実験は Lib を触ってよいが、本体への変更は、返事の後で。五つの主定理と Statements は不変（`Main`・`Criterion`・`OneSidedBound` が $q_0 = 18480q$ と取っている所に響くなら、それも報告）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
