@@ -124,6 +124,20 @@ $\mathcal{P}_{\mathrm{ns}}$、$N$ & 利得のある素数：$x_1$ より小さ�
 \end{itemize}
 \end{interpretation}
 
+\begin{interpretation}[主不等式の気持ち]\label{int:MI-feeling}
+細かい定義の前に、主不等式が何をしているかを、言葉で書く。根拠は、\ref{sec:MI-rem} と \ref{sec:MI-exponents} にある。
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{抑えたいのは $\mathrm{rem}$ である。}$\mathrm{rem}$ は、$x$ までの素数についての和の、期待値からのずれを、まとめたもの。
+\item \textbf{主不等式には、$\mathrm{rem}$ のほかに、四つの数 $m$、$f$、$a$、$b$ がある。}このうち $f$、$a$、$b$ は、左辺には見えないが、$\mathrm{rem}$ の中に入っている（$a$ は全体に掛かる因子、$f$ は素点の個数、$b$ は $a = xb$ を通して）。だから、両辺で打ち消し合い、残るのは $\log b$ の冪だけである。$f$、$a$、$b$ は、証明が動くための、舞台の大きさにすぎない。
+\item \textbf{$m$ だけが、$\mathrm{rem}$ と独立である。}$m$ は、テータ持ち上げを繰り返す回数で、$\mathrm{rem}$ の定義には現れない。主不等式は「$m$ 倍しても、まだ右辺以下」と言うので、$m$ を大きく取れるほど、$\mathrm{rem}$ の評価は強くなる。
+\item \textbf{しかし、$m$ は、いくらでも大きくできるわけではない。}持ち上げを繰り返すこと自体は、何回でもできる。制約は、誤差の側から来る：誤差の中に、$m^2$ に比例するもの（大きさ $f\,m^2\,b$）があり、許される誤差は $f\,a = f\,x\,b$ の大きさなので、$m^2 \lesssim x = a/b$。つまり、$m$ は $\sqrt{x} = \sqrt{a/b}$ の程度までしか取れない。
+\item \textbf{主不等式は、「$m$ が $\sqrt{x}$ の程度でも、成り立つ」と言っている。}これで、$\mathrm{rem}$ の相対的な大きさが $x^{-1/2}$ の程度になり、後の議論（片側の評価から、零点が無いこと）に使える。
+\item \textbf{許容されるデータの条件は、そのためにある。}$m \approx \sqrt{x}$ という、ぎりぎりの設定で、定理 A・B・C の準備が、全部、整うように、ほかの数（$r$、$k$、$t$、$f$、$b$、$x_1$、レベルの素数 $M$、$N$）の大きさを決めてある。
+\item \textbf{$m^2 \lesssim x$ の制約が効く所}（いま分かっている範囲。\ref{sec:MI-origins}）：定理 A の側では、レベルの素数 $N$ での指数（$N$ は、$m$ 本の持ち上げの、無限素点での大きさの超過を払うために、$b^{22m}$ の大きさに取ってあり、そこでの損が $m^2$ に比例する）。定理 C の側では、比較作用素の分母（持ち上げ一本の分母の指数が $m$ に比例し、それが $m$ 本）。定理 B には、$m$ は効かない。
+\item \textbf{打ち消し合う量が、いくつもある。}主な量 $\mathrm{main}$（上界と下界の間）、利得（大きさと指数の間）、無限素点での超過（持ち上げ $m$ 本と、レベル $N$ の間）、そして $f$、$a$、$b$（$\mathrm{rem}$ と右辺の間）。主不等式が成り立つのは、これらが、ちょうど打ち消すように、データを設定できるからである。打ち消した後に残る誤差が、$m^2$ の制約を作る。
+\end{enumerate}
+\end{interpretation}
+
 \subsection{$\mathrm{rem}$ の中身と、四つの数 $m$、$f$、$a$、$b$}\label{sec:MI-rem}
 
 \noindent\textbf{Lean のファイル}：\src{New/NumberTheory/Size/PrimeSumRemainder.lean}、\src{New/NumberTheory/Zeros/PrimeError.lean}、\src{New/OneSidedBound.lean}。
