@@ -1005,3 +1005,35 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 ## 2026-12-02 の追記：候補 106（素数の文字を `p` に揃える。依頼した）
 
 定理 A の文書で、素数の文字が p と l に分かれていたのを、人の指摘で p に揃えた。Lean も、ファイルによって `p`（37 ファイル）と `l`（12 ファイル。`TwistedLattice`、`TheoremAIndex`、`RamifiedSources`、`PrimeLossBounds` の一部など）に分かれている。人が決めた：p にする。Lean も直す。候補 103 の後に、束縛変数と注釈を揃える依頼を出した。`E` の素点の `l` と、Lib は対象の外。
+
+## 2026-12-02 の追記：候補 107（jet の評価のフォルダの整理。まだ依頼していない。人が読んでから決める）
+
+`New/JetEstimates`（17 ファイル、約 8,500 行）を、二本の調査で読んだ（割り切れ方の側の 5 ファイル／大きさの側の 3 ファイルと、残りの置き場所。snap-20261202-3）。固定データ `D` に依る宣言は、割り切れ方の側には一つも無い（`Parameters` か、もっと一般）。
+
+**使い手で見た三つのかたまり**：(i) 割り切れ方（`Divisibility/` の 2、`Vacuum/` の 2、`Kernels/ThetaLiftGauge`。約 2,600 行。A(b) が使う）、(ii) 大きさ（`Kernels/GaloisJetBounds` の後半 約 380 行。A(a) と、下界が使う）、(iii) jet の評価ではないもの（`Sharpness/` の 5、`HeckeValues/` の 2、`AlgebraicPartIntegrality`、`DefiniteKernelSize`、`Substitutions`、`GaloisJetBounds` の前半。約 5,000 行）。
+
+**数学の中身**
+- 割り切れ方の予想の値（`predictedDivisibility`）：a_τ・a'_τ・l_τ を、高さ 1 の列の数・高さ 1 でない列の数・その箱の数（高さ < N）、τ' = (−p^e)τ として、v(π_p)·Σ_{e∈I_p}Σ_τ[(a_τ/p^e − a_{τ'} − a'_{τ'})⁺ + (l_τ/p^e − l_{τ'})⁺ − a'_τ/p^e] − [p=d]·½·Σ_τ(min(a_τ, a_{τ₀'}+a'_{τ₀'}) + a'_τ + min(l_τ, l_{τ₀'}))。同じことが γ_p·B − v(π_p)·Σ(対を消す費用 `deductionTerm`)。
+- 証明の核（`norm_jet_minorProd_le_of_isChargeExponent`、45 行）：テータ関数のテイラー級数は「正規形」F(ϖz) = W·exp(c_ϖ Σ l_{ej} Γ_e^{p^j})（Γ_e = Σ z_{τ,i}^{p^e} z_{(−p^e)τ,i}）を持つ。方向を取り替えて Γ_e を π_p で割れるようにする（フロベニウスの加法性）と、exp の部分も整になる。ルジャンドルの評価 v(m!) ≥ m/(p−1) − (1 + log_p m) で B/(p−1)、変数の拡大で −Bρ_p、合わせて γ_p·B。方向の取り替えの行列式の分 v(π)·Σ deductionTerm を引く。
+- 大きさ（`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`）：コーシーの評価でなく、ガウス積分による jet の表示。共役なテータ関数の値の、格子によらない上界（CM 理論で、共役を有限アデールの平行移動に直す）、多項式の増大度、積分で (2L+2)^N。シューア行列のノルムを行の長さ ℓ の単項式で抑え、ρ^ℓ ≤ ℓ!·e^{…} から ½Σ(log ℓ! + ℓ·log(M/Ω)) = ½ΣS_j。
+
+**置き場所の案**（主張に出てくる対象で。Lib には移さない）
+- ヤング図形へ：`heightOneColumns`・`lowColumnCount`・`lowBoxCount`・`eraseHeightOne`・`boxes_eq_sum`、`minorProd_eq_sum`。
+- 数論へ：`norm_prod_factorial_le`（ルジャンドル）、`card_residueRing_le`、`Sharpness/NearPairs`（素点の相手、階乗の付値。jet もテータも出てこない）。付値環の上の行の消去（`directionRowOperation…`）。
+- テータ関数へ：標準のデータの安定性（`norm_finMultiplier_eq_one` ほか 7、`pairWeil_mem_standardData`）、データを平行移動の和に書く補題（`…vacuumDatum…`）、`jetRing` と正規形（`hasNormalForm_jetSeries_atRoot`）、`GaloisJetBounds` の前半（jet の共役の半線形写像、真空の値の一様な評価）、`Sharpness` の `OneCurve`・`LeastValuation`・`Couplings`（形式群とテータ積の係数の付値）。
+- 持ち上げへ：`Kernel.raises` と基本の補題、`DefiniteKernelSize`（核の移動の法則、正規化の定数）、`HeckeValues/` の 2 と `AlgebraicPartIntegrality`（→ `ThetaLift/HeckeValues`）。`Substitutions` は Exchange の `TwoSidedSubstitution` の隣。
+- 残す：斉次の jet の評価、連鎖律、主定理、シューアの成分への橋、標準のデータの jet の評価、jet からゲージへの橋（`mem_raises_…`）、jet の大きさ。`predictedDivisibility` と `deductionTerm` は、定義だけの独立したファイルに（`JetExponent` がこれだけを読めばよくなる）。`Sharpness` の `Cases`・`BoundAttained`（上界が jet の係数で達成される）は、残すか下界の側。
+
+**簡略化の候補**（確度が高いと報告されたもの。ビルドでは試していない）
+- `New.weylGauge_add_le_max`（`ThetaLiftGauge` 82 行）は Lib の `New.Rows.weylGauge_add_le_max` と同じ。
+- 同じ三つの数え上げが 5 か所に定義されている（`deductionTerm` の中、`coveringCongruenceChoice` とその spec の let、`heightOneColumns` ほか、`JetExponent` の `lowColumns`・`lowBoxes`）。
+- `norm_jet_minorProd_le_of_charges` の、仮定を緩めた分（684〜692 行の w'、`fillingCharge_congr`）は使われていない。`_of_isChargeExponent` と一つに畳める。
+- 一度しか使われない一本の鎖：`mem_raises_predictedDivisibility` → `omega_mem_raises_of_jet_minorProd_le` → `norm_jet_minorProd_jetSeries_le` → `norm_jet_minorProd_le_of_hasNormalForm`。
+- `exists_congruenceDirectionInputs`（∃＋choose）は、式で書ける。`hasNormalForm_jetSeries_atRoot` は存在の形にすれば `jetCouplingScale` が消える。
+- 大きさの側：`exists_map_schrodingerOp`（293〜310 行）は未使用で、同じ中身が二か所に手書き。使われない仮定 `hA`。定数 C_P(q₁|n'×n|+1)² が 13 か所。`jetSizeBound` は使い手が皆 unfold している。証明の中だけで使う定義が 4 つ。
+- `Kernel.raises` の素数 p が暗黙の引数で推論できず、使う側がいつも `(p := …)` と書いている。
+- import：`PairLiftGaloisEquivariance` の 7〜19 行は、同じファイルが import している `GaloisJetBounds` の並びの写し。`NearPairs` の 49 行にも同じ並び。`ThetaLiftGauge` の 17 行のうち 10、`GaloisJetBounds` の 14 行の一部は、名前が本文に出てこない。`NullFrames` は重い `Lib.Cohomology.Etale.Basic` を、補題一つのために import している。
+
+**二つの側を揃える案（候補 104 の具体形）**：大きさの側に `Kernel.conjGrowth k σ c := {Φ | ∀ g h ξ, √weylNormSq(σ ∘ k.jetMap (k.ω (g,h) Φ) ξ) ≤ c·√weylNormSq(σ ∘ ξ)}` を置き、和（c + c'）・スカラー倍の補題と、「真空の平行移動一つは、jetSizeBound(1, …) で入る」を置く。部品 2 は `translateDatum t j ∈ (liftKernel 1 j).conjGrowth σ (exp(x^50 + rowSizeSum j/2))` になり、`raises` と並ぶ。`IsVacuumCombination` は要らなくなる見込み。
+
+**後に回すもの**：名前（NullFrames、deductionTerm、charge、partner、raises、standardData、predictedDivisibility、`New.Rows` という名前空間、`lowColumnCount` は高さ 2 以上も入る）。主定理を、一般の素点の集合と相手の関数で述べること。
