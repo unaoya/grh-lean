@@ -317,3 +317,17 @@
   - 表：`p-decls.tsv`、`p-decls-f.tsv`、`p-tiers.tsv`、`p-tiers-gates.tsv`、`p-tiers-exp.tsv`、`cyc-entries.tsv`（最後の実行は実験の版）。
   - 汎用にしてから `study/tools` に移すかは未判断。
 - grep が一つ、背景に残った（ファイルを渡し忘れたもの。読むだけで害はない）。
+
+## 追記：5040 は何のためか（2026-12-02。メインのチャットが、Lib の該当の所を読んだ）
+
+読み方：類 `HasPrimitiveRoot5040` の定義と注釈、`Lib/General/NumberTheory/CMRootsOfUnity.lean` の全部、類を直接開く所（`exists_primitive_root` の使い手 20 か所）の、開いた直後の数行を読んだ。間接の使い方（開いた先の補題の中）は追っていない。
+
+- 仮定は「CM 体 $E$ が、1 の原始 $5040 = 7!$ 乗根を含む」。$5040 = 2^4\cdot3^2\cdot5\cdot7$。
+- **実際に取り出して使っているのは、位数 4、7、3 の根だけ**（`divisorRoot ζ n` $= \zeta^{5040/n}$ の $n$ は、4、7、3 の三つしか現れない）。
+  - **位数 4**：$i$（$i^2 = -1$、$\bar i = -i$）。`fourthRoot_spec`。使い手が最も多い（エルミート形式の分類＝ランドヘルの定理、ヴィットの定理、ヴェイユ表現のコサイクル、隣の格子、PEL のデータ、二次の降下）。
+  - **位数 7**：$\omega = -(\eta + \eta^2 + \eta^4)$（$\eta$ は原始 7 乗根。ガウス周期。$\omega + \bar\omega = 1$、$\omega\bar\omega = 2$、つまり $\omega = (1 \pm \sqrt{-7})/2$）。`quadraticPeriod_spec`。$2$ が分解するので、$2$ の上の素点は共役で固定されない。
+  - **$i$ と $\omega$ を合わせて**：$y = i\omega$ は $y - \bar y = i$（単数）。`skewUnitGenerator_spec`。これから、$E$ は最大実部分体 $E^+$ の上で、すべての有限素点で不分岐（差積が自明。`differentIdeal_eq_top_of_add_star_eq_one`）。注釈は、こういう体を「安定に不分岐」と呼んでいる。共役で固定される素点のノルムは $r^2$、$r \equiv 3 \pmod 4$（`FrobeniusOrbits`）。
+  - **位数 3**：一か所だけ（`FinPlace.four_le_q`、`Lib/SiegelWeil/UnramifiedSeries/VacuumCoefficients.lean`）。$1 + X + X^2$ は $\mathbb{F}_2$ に根が無く、$1 + X^2$ は $\mathbb{F}_3$ に根が無いので、どの有限素点の剰余体も元が 4 個以上。
+  - ほかに、次数が 3 以上であること（無限素点が二つ以上。`CMExtensions`。$\varphi(5040)$ から）。
+- **$5$、$3^2$、$2^4$ は、根としては使われていない**（読んだ範囲で）。要るのは $4\cdot3\cdot7 = 84$ 乗根で足りる見込み。$5040 = 7!$ は、きりのよい数として選んだもの、と読める（推測）。
+- P の側では、$5040 \mid q_1$ のために、$18480$ の因子 $2^4$、$3$（もう一つの 3 は塔の次数から）、$5$、$7$ を使っている。上が正しければ、$5$ は、この目的には要らない（ほかの使い道は、上の 1.3 節）。
