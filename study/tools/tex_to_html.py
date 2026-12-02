@@ -357,6 +357,7 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     src = open(a.tex, encoding="utf-8").read()
+    src = src.replace("\\qedhere", "")  # 証明の終わりの印の位置の指定。HTML では要らない（数式の中に残ると、そのまま表示される）
     preamble, body = src.split("\\begin{document}", 1)
     body = body.split("\\end{document}")[0]
     tm = re.search(r"\\title\{", preamble)

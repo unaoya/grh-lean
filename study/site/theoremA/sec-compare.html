@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.3 二つの証明の対応 — 定理 A：持ち上げた保型形式の、大きさと割り切れ方 上界の証明の骨組み（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">定理 A：持ち上げた保型形式の、大きさと割り切れ方 上界の証明の骨組み（grh-lean の grh 版）</a><ol><li><a href="sec-goal.html" class=""><span class="no">1</span>設定（二つの定理に共通）</a></li><li><a href="sec-statements.html" class=""><span class="no">2</span>二つの定理</a><ol><li><a href="sec-stateAa.html" class=""><span class="no">2.1</span>定理 A(a)：大きさ</a></li><li><a href="sec-stateAb.html" class=""><span class="no">2.2</span>定理 A(b)：割り切れ方</a></li><li><a href="sec-compare.html" class="cur"><span class="no">2.3</span>二つの証明の対応</a></li></ol></li><li><a href="sec-chain.html" class=""><span class="no">3</span>上の列の反復持ち上げ（二つの証明に共通）</a></li><li><a href="sec-seesaw.html" class=""><span class="no">4</span>シーソー恒等式</a></li><li><a href="sec-connect.html" class=""><span class="no">5</span>定理 A(a) の証明</a></li><li><a href="sec-proofAb.html" class=""><span class="no">6</span>定理 A(b) の証明</a></li><li><a href="sec-unverified.html" class=""><span class="no">7</span>確かめていない所</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-statements.html">2 二つの定理</a></div>
+<h2 id="sec:compare"><span class="secno" data-lv="1">2.3</span> 二つの証明の対応</h2>
+<p><span class="anchor"></span></p>
+<p>二つの証明は、同じ段を踏む。左の列が定理 A(a)（<a class="ref" href="sec-connect.html#sec:connect">5</a> 章）、右の列が定理 A(b)（<a class="ref" href="sec-proofAb.html#sec:proofAb">6</a> 章）である。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:94%;">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 37%" />
+<col style="width: 37%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">段</th>
+<th style="text-align: left;">A(a)：大きさ</th>
+<th style="text-align: left;">A(b)：割り切れ方</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">測るもの</td>
+<td style="text-align: left;">共役のノルム <span class="math inline">\(\|\sigma(\xi)\|\)</span>、上限ノルム、二乗和のノルム（<a class="ref" href="sec-stateAa.html#sec:stateAa">2.1</a>）</td>
+<td style="text-align: left;"><span class="math inline">\(p\)</span> 進のゲージ <span class="math inline">\(\|\xi\|_{\iota,g}\)</span>、指数（<a class="ref" href="sec-stateAb.html#sec:stateAb">2.2</a>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">反復持ち上げ、係数</td>
+<td colspan="2" style="text-align: center;">共通（<a class="ref" href="sec-chain.html#sec:chain">3</a> 章。定義 <a class="ref" href="sec-chaindef.html#sub:def:chain">3.2</a>、<a class="ref" href="sec-chaindef.html#sub:def:weak">3.3</a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">値の有限和（部品 1）</td>
+<td colspan="2" style="text-align: center;">共通（定理 <a class="ref" href="sec-part1.html#sub:thm:sum">3.5</a>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">サブゴール</td>
+<td style="text-align: left;">ノルムが <span class="math inline">\(\exp(\sum_jS_j + \cdots)\)</span> 倍以下（定理 <a class="ref" href="sec-subgoal.html#sub:thm:goalA">5.6</a>）</td>
+<td style="text-align: left;">ゲージが <span class="math inline">\(p^{\sum_jr_j}\)</span> 倍以下（定理 <a class="ref" href="sec-Ab-subgoal.html#thm:gaugechain">6.5</a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">行列一つの評価</td>
+<td style="text-align: left;">jet の大きさ ①（定理 <a class="ref" href="sec-part2.html#sub:thm:onekernel">5.8</a>）</td>
+<td style="text-align: left;">jet の割り切れ方（<a class="ref" href="sec-Ab-onestep.html#sec:Ab-onestep">6.3</a>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">足し上げ</td>
+<td style="text-align: left;">図形の大きさと、行の勘定（補題 <a class="ref" href="sec-rows.html#sub:thm:rows">5.4</a>）</td>
+<td style="text-align: left;">割り切れ方の指数と、<span class="math inline">\(\mathrm{gain}_p\)</span> による評価（定理 <a class="ref" href="sec-Ab-onestep.html#thm:divbound">6.10</a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(Y_m\)</span> への制限</td>
+<td style="text-align: left;">ノルムの上界と、レベル <span class="math inline">\(N\)</span> の計算（定理 <a class="ref" href="sec-step-restrict.html#sub:thm:restrict">5.13</a>）</td>
+<td style="text-align: left;"><span class="math inline">\(p \ne N\)</span> ならゲージは増えない（補題 <a class="ref" href="sec-Ab-subgoal.html#lem:gaugeres">6.7</a>）。<span class="math inline">\(p = N\)</span> は別の枝</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">合成持ち上げ、糊付けの展開</td>
+<td colspan="2" style="text-align: center;">共通（定義 <a class="ref" href="sec-composite.html#def:composite">3.7</a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">シーソー恒等式</td>
+<td style="text-align: left;"><span class="math inline">\(\psi = 1\)</span> だけ使う</td>
+<td style="text-align: left;"><span class="math inline">\(l \nmid q_\psi\)</span> のすべての <span class="math inline">\(\psi \in \mathrm{Tw}^{(m)}\)</span> で使う（共通。定理 <a class="ref" href="sec-step-seesaw.html#thm:seesaw">4.1</a>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">源の形式の取り方</td>
+<td style="text-align: left;">値が小さい形式が張る（定理 <a class="ref" href="sec-step-span.html#thm:span">5.11</a>）</td>
+<td style="text-align: left;">余長が小さい加群（定理 <a class="ref" href="sec-Ab-localmodule.html#thm:localmodule">6.14</a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\#\bar{\mathsf G}\,e_0\,s\)</span> を掛ける</td>
+<td style="text-align: left;">ノルムが <span class="math inline">\(\exp(x^{99})\)</span> 倍以下（補題 <a class="ref" href="sec-step-cB.html#lem:goodproj">5.18</a>）</td>
+<td style="text-align: left;">整を保つ（補題 <a class="ref" href="sec-Ab-goodproj.html#lem:goodprojint">6.17</a>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(c_B\)</span></td>
+<td style="text-align: left;">大きさが <span class="math inline">\(c_B^2\)</span> 倍</td>
+<td style="text-align: left;"><span class="math inline">\(|c_B|_p = p^{g_p}\)</span> が、割り切れる分を打ち消す（共通。解釈 <a class="ref" href="s-1-3.html#int:cB">1.9</a>）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>定理 A(b) にだけある段が二つある：例外の素数（ヘッケ作用素と、単因子の定理。<a class="ref" href="sec-Ab-exceptional.html#sec:Ab-exceptional">6.5</a>）と、<span class="math inline">\(p = N\)</span>（作用素 <span class="math inline">\(U\)</span> と、格子の比較。<a class="ref" href="sec-Ab-levelN.html#sec:Ab-levelN">6.6</a>）。どちらも、表の「源の形式の取り方」と「行列一つの評価」の中に入る。</p>
+
+<div class="pager"><span><a href="sec-stateAb.html">← 2.2 定理 A(b)：割り切れ方</a></span><span><a href="sec-chain.html">3 上の列の反復持ち上げ（二つの証明に共通） →</a></span></div></main></div></body></html>

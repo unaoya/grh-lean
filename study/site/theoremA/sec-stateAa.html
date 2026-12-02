@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.1 定理 A(a)：大きさ — 定理 A：持ち上げた保型形式の、大きさと割り切れ方 上界の証明の骨組み（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">定理 A：持ち上げた保型形式の、大きさと割り切れ方 上界の証明の骨組み（grh-lean の grh 版）</a><ol><li><a href="sec-goal.html" class=""><span class="no">1</span>設定（二つの定理に共通）</a></li><li><a href="sec-statements.html" class=""><span class="no">2</span>二つの定理</a><ol><li><a href="sec-stateAa.html" class="cur"><span class="no">2.1</span>定理 A(a)：大きさ</a></li><li><a href="sec-stateAb.html" class=""><span class="no">2.2</span>定理 A(b)：割り切れ方</a></li><li><a href="sec-compare.html" class=""><span class="no">2.3</span>二つの証明の対応</a></li></ol></li><li><a href="sec-chain.html" class=""><span class="no">3</span>上の列の反復持ち上げ（二つの証明に共通）</a></li><li><a href="sec-seesaw.html" class=""><span class="no">4</span>シーソー恒等式</a></li><li><a href="sec-connect.html" class=""><span class="no">5</span>定理 A(a) の証明</a></li><li><a href="sec-proofAb.html" class=""><span class="no">6</span>定理 A(b) の証明</a></li><li><a href="sec-unverified.html" class=""><span class="no">7</span>確かめていない所</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-statements.html">2 二つの定理</a></div>
+<h2 id="sec:stateAa"><span class="secno" data-lv="1">2.1</span> 定理 A(a)：大きさ</h2>
+<p><span class="anchor"></span></p>
+<p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean"><span class="src">Lib/Adelic/AutomorphicForms/PAdicGauge.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/TheoremASpanning.lean"><span class="src">New/UpperBound/TheoremASpanning.lean</span></a>。</p>
+<div class="env def" data-num="2.1" id="def:norms"><p class="env-head"><span class="env-name">定義 2.1</span><span class="env-title">（二乗和のノルム）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean#L400"><code>LevelPlaces.LevelForm.normSqAt</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean#L400"><span class="src">Lib/Adelic/AutomorphicForms/PAdicGauge.lean:400</span></a></p>
+<p><span class="math inline">\(\sigma \in \mathrm{Aut}\,\mathbb{C}\)</span>、<span class="math inline">\(\eta \in \Theta_1(\mathcal{A}^{\mathrm{pr}}(Y_0)) \subset \mathcal{A}(Y_m)\)</span> について <span class="math display">\[\|\eta\|_{2,\sigma}^2 \;=\; \sum_{c \in \mathrm{Cl}(Y_m)}\mu_c\,\bigl\|\sigma\bigl(\eta(h_c)\bigr)\bigr\|^2 ,\]</span> <span class="math inline">\(\mathrm{Cl}(Y_m) = \Gamma_Y\backslash G(Y_m)/K_Y\)</span>（<span class="math inline">\(\Gamma_Y = U(Y_m)(\mathbb{Q})\)</span>、<span class="math inline">\(K_Y\)</span> は <span class="math inline">\(\eta\)</span> のレベル。有限集合）、<span class="math inline">\(h_c \in G(Y_m)\)</span> は <span class="math inline">\(c\)</span> の代表、<span class="math inline">\(\mu_c = 1/\#(\Gamma_Y \cap h_cK_Yh_c^{-1})\)</span>。いまのレベルでは、この群は自明で、<span class="math inline">\(\mu_c = 1\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/TargetLattice.lean#L84"><code>normSqAt_targetLattice</code></a> の注釈による）。</p>
+</div>
+<div class="env ex" data-num="2.2" id="int:sup"><p class="env-head"><span class="env-name">解釈 2.2</span><span class="env-title">（上限ノルム。Lean には無い）</span></p>
+<p> <span class="math inline">\(S\)</span> を <span class="math inline">\(X_j\)</span>（<span class="math inline">\(0 \le j \le m\)</span>）か <span class="math inline">\(Y_m\)</span>、<span class="math inline">\(G_S\)</span> をそのユニタリ群の有限アデールの点の群、<span class="math inline">\(F \in \mathcal{A}(S)\)</span>、<span class="math inline">\(\sigma \in \mathrm{Aut}\,\mathbb{C}\)</span> とする。 <span class="math display">\[\|F\|_{\infty,\sigma} \;=\; \sup_{g \in G_S}\bigl\|\sigma\bigl(F(g)\bigr)\bigr\| \;\in\; [0, \infty]\]</span> と書く。Lean の定理は、この記号を使わず、「すべての点 <span class="math inline">\(g\)</span> について <span class="math inline">\(\|\sigma(F(g))\|^2 \le \cdots\)</span>」の形で述べてある。この文書は、定理の中は Lean の形で書き、その後の「解釈」の中で、上限ノルムを使った形を書く。二乗和のノルムとの関係は <span class="math inline">\(\|\eta\|_{2,\sigma}^2 \le \#\mathrm{Cl}(Y_m)\cdot\|\eta\|_{\infty,\sigma}^2\)</span>。</p>
+<p>Lean の主張は、実数 <span class="math inline">\(B\)</span> を取って <span class="math display">\[\bigl(\forall\,g:\ \|\sigma(F(g))\|^2 \le e^B\bigr)\ \Longrightarrow\ \bigl(\forall\,g&#39;:\ \|\sigma(F&#39;(g&#39;))\|^2 \le e^{B + C}\bigr)\qquad(\forall\,B \in \mathbb{R})\]</span> の形で書いてある。これは <span class="math inline">\(\|F&#39;\|_{\infty,\sigma}^2 \le e^C\cdot\|F\|_{\infty,\sigma}^2\)</span> と同値である：右から左は、上限を入れるだけ。左から右は、<span class="math inline">\(\|F\|_{\infty,\sigma}\)</span> が <span class="math inline">\(\infty\)</span> なら自明、<span class="math inline">\(0\)</span> なら <span class="math inline">\(B\)</span> をいくらでも小さく取って左辺も <span class="math inline">\(0\)</span>、有限で正なら <span class="math inline">\(B = \log\|F\|_{\infty,\sigma}^2\)</span> と取る。保型形式の性質は使わない。この言い換えは、いまのところ、Lean で確かめたものではない（同値の補題と、主な定理の、この形の系を、Lean に置く依頼を出してある。入ったら、各定理の見出しの宣言を、その系に付け替える）。</p>
+</div>
+<p><strong>この文書に出てくる「大きさ」の整理。</strong>ベクトルの大きさが二つ、保型形式のノルムが二つある。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:52%;">
+<colgroup>
+<col />
+<col />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">記号</th>
+<th style="text-align: left;">何の大きさか</th>
+<th style="text-align: left;">定義</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\|\sigma(\xi)\|\)</span></td>
+<td style="text-align: left;">ベクトル <span class="math inline">\(\xi \in V_j\)</span> の共役</td>
+<td style="text-align: left;">座標ごとに <span class="math inline">\(\sigma\)</span> を当ててから、<span class="math inline">\(\|\xi\|^2 = \bar{\xi}^{\,t}\,\mathsf{G}_j\,\xi\)</span>（定義 <a class="ref" href="s-1-2.html#sub:def:forms">1.3</a> (3)）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\|\xi\|_{\iota,g}\)</span></td>
+<td style="text-align: left;">ベクトルの <span class="math inline">\(p\)</span> 進の大きさ（ゲージ）</td>
+<td style="text-align: left;">座標の <span class="math inline">\(p\)</span> 進絶対値の最大（定義 <a class="ref" href="s-1-2.html#def:forms">1.4</a> (4)）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\|F\|_{\infty,\sigma}\)</span></td>
+<td style="text-align: left;">保型形式 <span class="math inline">\(F\)</span> の上限ノルム</td>
+<td style="text-align: left;"><span class="math inline">\(\sup_g\|\sigma(F(g))\|\)</span>（定義 <a class="ref" href="#def:norms">2.1</a> (1)）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\|\eta\|_{2,\sigma}\)</span></td>
+<td style="text-align: left;">保型形式 <span class="math inline">\(\eta\)</span> の二乗和のノルム</td>
+<td style="text-align: left;"><span class="math inline">\(\bigl(\sum_c\mu_c\|\sigma(\eta(h_c))\|^2\bigr)^{1/2}\)</span>（定義 <a class="ref" href="#def:norms">2.1</a> (2)）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ul>
+<li><p><span class="math inline">\(\sigma\)</span> は体の自己同型で、連続ではないので、<span class="math inline">\(\|\sigma(\xi)\|\)</span> と <span class="math inline">\(\|\xi\|\)</span> は別の数である。<span class="math inline">\(\mathsf{G}_j\)</span> が整数成分なので、「<span class="math inline">\(\sigma\)</span> を当ててからノルムを取る」ことに意味がある。</p></li>
+<li><p><strong>上限ノルム</strong>は、点ごとの値の大きさの上限。<strong>二乗和のノルム</strong>は、それを類について二乗和にしたもので、<span class="math inline">\(\sigma = \mathrm{id}\)</span> のとき、ペーターソン内積のノルム。</p></li>
+<li><p><strong>証明は、上限ノルムで進み、最後に二乗和のノルムに切り替わる。</strong>値が小さい形式の仮定、サブゴール、合成持ち上げの大きさ（定理 <a class="ref" href="sec-step-restrict.html#sub:thm:glued">5.16</a>）までは <span class="math inline">\(\|\cdot\|_{\infty,\sigma}\)</span>。補題 <a class="ref" href="sec-step-cB.html#lem:goodproj">5.18</a>（<span class="math inline">\(\#\bar{\mathsf G}\,e_0\,s\)</span> を掛ける）で <span class="math inline">\(\|\cdot\|_{2,\sigma}\)</span> に切り替わる。定理 A(a) は <span class="math inline">\(\|\cdot\|_{2,\sigma}\)</span> で述べてある。</p></li>
+<li><p><strong>すべての <span class="math inline">\(\sigma\)</span> について評価する理由。</strong>主不等式で使うのは、ひねり付きの格子の余体積で、それは、すべての共役についてのグラム行列式で測る。だから、一つの埋め込みでの大きさでなく、すべての <span class="math inline">\(\sigma \in \mathrm{Aut}\,\mathbb{C}\)</span> について同じ評価が要る。</p></li>
+<li><p><span class="math inline">\(\|\xi\|_{\iota,g}\)</span> は別の系統（有限素点）で、この文書では「整」（<span class="math inline">\(\le 1\)</span>）という条件にだけ出る。</p></li>
+</ul>
+<div class="env thm" data-num="2.3" id="thm:Aa"><p class="env-head"><span class="env-name">定理 2.3</span><span class="env-title">（A(a)：持ち上げが短い保型形式が張る）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/TheoremASpanning.lean#L28"><code>span_short_integralRamified_eq_top</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/TheoremASpanning.lean#L28"><span class="src">New/UpperBound/TheoremASpanning.lean:28</span></a></p>
+<p><span class="math display">\[\mathcal{A}_X^{\mathrm{short}} = \Bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} \;:\;
+  \begin{array}{l}
+  \bigl\|\Theta_1(s\mathfrak{p}\,\varphi)\bigr\|_{2,\sigma}^2 \le \exp\bigl(\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4\bigr) \\[2pt]
+  (\forall\,s \in \bar{\mathsf G},\ \forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})
+  \end{array}\Bigr\}\]</span> と置くと <span class="math display">\[\mathrm{span}_{\mathbb{C}}\,\mathcal{A}_X^{\mathrm{short}} = \mathcal{A}_X^{\mathrm{ram}} .\]</span></p>
+</div>
+<ul>
+<li><p><span class="math inline">\(\mathcal{A}_X^{\mathrm{short}}\)</span> の元を、<strong>持ち上げが短い形式</strong>と呼ぶ。測るのは、<span class="math inline">\(\varphi\)</span> そのものではなく、<span class="math inline">\(\varphi\)</span> を <span class="math inline">\(s\mathfrak{p}\)</span> で目標の側へ送り、下の列で <span class="math inline">\(Y_m\)</span> まで持ち上げたもの（図 <a class="ref" href="s-1-3.html#fig:square">1</a> の、下へ行ってから右へ行く道）の、二乗和のノルムである。</p></li>
+<li><p><strong>部分空間ではなく、部分集合</strong>である（大きさの条件なので、スカラー倍で閉じていない）。定理は、それが <span class="math inline">\(\mathbb{C}\)</span> の上で <span class="math inline">\(\mathcal{A}_X^{\mathrm{ram}}\)</span> を張る、と言う。</p></li>
+<li><p><strong>証明の中身は、二つのノルムの比較</strong>である。値が小さい形式の集合 <span class="math display">\[\mathcal{A}_X^{\mathrm{small}} = \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} : \|\varphi\|_{\infty,\sigma}^2 \le \exp\bigl(fa(\log b)^3\bigr)\ (\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})\bigr\}\]</span> （定義 <a class="ref" href="sec-step-span.html#def:valueshort">5.10</a>。<span class="math inline">\(\varphi\)</span> そのものの上限ノルムで測る）について <span class="math display">\[\begin{aligned}
+  \mathrm{span}_{\mathbb{C}}\,\mathcal{A}_X^{\mathrm{small}} &amp;= \mathcal{A}_X^{\mathrm{ram}} &amp;&amp; (\text{定理~<a class="ref" href="sec-step-span.html#thm:span">5.11</a>}), \\
+  \mathcal{A}_X^{\mathrm{small}} &amp;\subset \mathcal{A}_X^{\mathrm{short}} &amp;&amp; (\text{<a class="ref" href="sec-assemble.html#sec:assemble">5.8</a>}) .\end{aligned}\]</span> 後ろの包含は、「写像 <span class="math inline">\(\varphi \mapsto \Theta_1(s\mathfrak{p}\,\varphi)\)</span> は、上限ノルムの二乗が <span class="math inline">\(\exp(fa(\log b)^3)\)</span> 以下のものを、二乗和のノルムの二乗が <span class="math inline">\(\exp(\mathrm{main} - m\cdot\mathrm{rem} + fa(\log b)^4)\)</span> 以下のものに送る」という、この写像が大きさをどれだけ増やすかの上界である。</p></li>
+<li><p><span class="math inline">\(\mathrm{main}\)</span> は、下界（定理 C）にも同じ形で現れて、最後に打ち消す。残る <span class="math inline">\(-m\cdot\mathrm{rem}\)</span> が、主不等式の左辺になる。</p></li>
+</ul>
+
+<div class="pager"><span><a href="sec-statements.html">← 2 二つの定理</a></span><span><a href="sec-stateAb.html">2.2 定理 A(b)：割り切れ方 →</a></span></div></main></div></body></html>
