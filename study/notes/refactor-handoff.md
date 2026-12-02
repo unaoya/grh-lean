@@ -1429,7 +1429,7 @@ New/MainInequality/
 
 `ThetaFunction` の `GaloisConjugation` が `New.Lattice.GradedLattices` と `New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles` を import するが、宣言は使っていない（宣言の辺が 0。記法・インスタンスで要る可能性は残る）。`GradedLattices` を `AutomorphicForm` へ移す前に消す。そうしないと ThetaFunction → AutomorphicForm の逆向きの import になる。
 
-### 候補 128：テータ関数（New/ThetaFunction）の整理。曲線のテータ、空間のテータ、橋に分ける（2026-12-02。調査は `study/notes/findings-thetafunction-structure.md`。**案。人が見てから送る**）
+### 候補 128：テータ関数（New/ThetaFunction）の整理。曲線のテータ、空間のテータ、橋に分ける（2026-12-02。調査は `study/notes/findings-thetafunction-structure.md`。人が承認して、送った）
 
 調べて分かったこと：テータ関数は二種類（曲線のテータ θ_C とその積 Θ_{μ,m}(z) = ∏_j θ_C(μ_j z)^{m_j}。空間のテータ f ↦ θ(ϱ(y)f) と整な真空 θ°）。二つの側の間に直接の辺は 0 本で、つなぐのは橋（`StandardDataProducts`・`StandardDataNormalForm`・`Scale`）だけ。p 進の議論は全部が曲線の側（D も P も取らない）、空間の側は無限素点の評価とガロアの作用（P だけ）。D を取るのは `ShortVectors` の 9 宣言だけ。
 
