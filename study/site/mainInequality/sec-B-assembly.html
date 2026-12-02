@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.3 証明の組み立て — 主不等式：定理 A・B・C の組み立て どの誤差がどこから来て、どの大きさの条件で収まるか（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式：定理 A・B・C の組み立て どの誤差がどこから来て、どの大きさの条件で収まるか（grh-lean の grh 版）</a><ol><li><a href="sec-MI-statement.html" class=""><span class="no">1</span>主張</a></li><li><a href="sec-MI-inputs.html" class=""><span class="no">2</span>入力</a></li><li><a href="sec-MI-spanning.html" class=""><span class="no">3</span>張ること（定理 B）：線形代数と、当てはめ</a><ol><li><a href="sec-B-notation.html" class=""><span class="no">3.1</span>記号</a></li><li><a href="sec-B-thm.html" class=""><span class="no">3.2</span>定理 B</a></li><li><a href="sec-B-assembly.html" class="cur"><span class="no">3.3</span>証明の組み立て</a></li></ol></li><li><a href="sec-MI-assembly.html" class=""><span class="no">4</span>組み立て</a></li><li><a href="sec-MI-scales.html" class=""><span class="no">5</span>大きさの条件</a></li><li><a href="sec-MI-exponents.html" class=""><span class="no">6</span>大きさの条件を、冪で読む</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-MI-spanning.html">3 張ること（定理 B）：線形代数と、当てはめ</a></div>
+<h2 id="sec:B-assembly"><span class="secno" data-lv="1">3.3</span> 証明の組み立て</h2>
+<p><span class="anchor"></span></p>
+<p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean"><span class="src">New/Spanning/Abstract/FewTranslates.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Abstract/HilbertSchmidt.lean"><span class="src">New/PoincareMap/Abstract/HilbertSchmidt.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean"><span class="src">New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/SecondMoment/SpanningTheorem.lean"><span class="src">New/Spanning/SecondMoment/SpanningTheorem.lean</span></a>。</p>
+<p>定理 B は、有限次元の線形代数の定理（少ない個数の写像の像で、ほぼ張れる）を、<span class="math inline">\(\mathcal{P}_s\)</span> に当てはめたものである。数論は、その仮定を確かめる所（二次モーメント）にだけ入る。</p>
+<h3 id="zztok90zz-一般の定理データによらない"><span class="secno" data-lv="2">3.3.1</span> 一般の定理（データによらない）</h3>
+<p><span class="anchor" id="sec:B-general"></span></p>
+<p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean"><span class="src">New/Spanning/Abstract/FewTranslates.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Abstract/HilbertSchmidt.lean"><span class="src">New/PoincareMap/Abstract/HilbertSchmidt.lean</span></a>。</p>
+<p><span class="math inline">\(V\)</span>、<span class="math inline">\(W\)</span> を有限次元の複素ベクトル空間、<span class="math inline">\((B_s)_{s \in \Theta}\)</span> を線形写像 <span class="math inline">\(V \to W\)</span> の族とする。内積のある空間の間の線形写像 <span class="math inline">\(A\)</span> について、<span class="math inline">\(\|A\|_{\mathrm{HS}}\)</span> をヒルベルト・シュミットのノルム、<span class="math inline">\(\mathrm{pr}_U\)</span> を部分空間 <span class="math inline">\(U\)</span> への直交射影とする。</p>
+<div class="env def" data-num="3.4" id="def:B-spread"><p class="env-head"><span class="env-name">定義 3.4</span><span class="env-title">（広がっている族、ほぼ等長）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean#L33"><code>IsSpread</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Abstract/HilbertSchmidt.lean#L124"><code>IsNearIsometry</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean#L33"><span class="src">New/Spanning/Abstract/FewTranslates.lean:33</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Abstract/HilbertSchmidt.lean#L124"><span class="src">New/PoincareMap/Abstract/HilbertSchmidt.lean:124</span></a></p>
+<ol class="ol-arabicparen">
+<li><p>族 <span class="math inline">\((B_s)_s\)</span> が<strong>誤差 <span class="math inline">\(\eta\)</span> で広がっている</strong>とは：<span class="math inline">\(W\)</span> のすべての部分空間 <span class="math inline">\(F\)</span> について、<span class="math inline">\(\alpha = \dim F/\dim W\)</span> として <span class="math display">\[\exists\,s \in \Theta,\qquad \dim B_s^{-1}(F) \;\le\; \Bigl(\frac{1 + \alpha}{2} + \eta\Bigr)\dim V .\]</span></p></li>
+<li><p><span class="math inline">\(A : S \to T\)</span> が<strong>誤差 <span class="math inline">\(\varepsilon\)</span> でほぼ等長</strong>とは：<span class="math inline">\(S\)</span> のすべての部分空間 <span class="math inline">\(U\)</span> について <span class="math display">\[\dim U - \varepsilon\,\dim S \;\le\; \|A\circ\mathrm{pr}_U\|_{\mathrm{HS}}^2 .\]</span></p></li>
+</ol>
+</div>
+<div class="env thm" data-num="3.5" id="thm:B-one"><p class="env-head"><span class="env-name">定理 3.5</span><span class="env-title">（一つの平行移動）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean#L105"><code>isSpread_of_second_moment</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean#L105"><span class="src">New/Spanning/Abstract/FewTranslates.lean:105</span></a></p>
+<p>有限群 <span class="math inline">\(\Gamma\)</span> が、内積のある有限次元の空間 <span class="math inline">\(T\)</span> に、<span class="math inline">\(\rho\)</span> でユニタリに働くとする。<span class="math inline">\(\mathrm{pr}_0\)</span> を、すべての <span class="math inline">\(\rho(s)\)</span> と可換な直交射影、<span class="math inline">\(T_0\)</span> をその像、<span class="math inline">\(B : S \to T\)</span> を線形写像、<span class="math inline">\(\varepsilon \ge 0\)</span> とする。</p>
+<ol class="ol-romanparen">
+<li><p><span class="math inline">\(\mathrm{pr}_0\circ B\)</span> は、誤差 <span class="math inline">\(\varepsilon\)</span> でほぼ等長、</p></li>
+<li><p><span class="math inline">\(\displaystyle\dim T_0\cdot\sum_{s \in \Gamma}\|B^*\rho(s)B\|_{\mathrm{HS}}^2 \;\le\; \#\Gamma\cdot(1 + \varepsilon)\,(\dim S)^2\)</span></p></li>
+</ol>
+<p>なら、族 <span class="math inline">\(\bigl(\mathrm{pr}_0\circ\rho(s)\circ B : S \to T_0\bigr)_{s \in \Gamma}\)</span> は、誤差 <span class="math inline">\(\tfrac32\varepsilon\)</span> で広がっている。</p>
+</div>
+<div class="env thm" data-num="3.6" id="thm:B-few"><p class="env-head"><span class="env-name">定理 3.6</span><span class="env-title">（少ない個数で、ほぼ張る）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean#L270"><code>IsSpread.exists_few_le_finrank_iSup_range</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean#L270"><span class="src">New/Spanning/Abstract/FewTranslates.lean:270</span></a></p>
+<p><span class="math inline">\(V \ne 0\)</span>、<span class="math inline">\(W \ne 0\)</span>、<span class="math inline">\(0 &lt; \varepsilon &lt; \tfrac1{16}\)</span> とし、族 <span class="math inline">\((B_s)_{s \in \Theta}\)</span> が、誤差 <span class="math inline">\(\tfrac32\varepsilon\)</span> で広がっているとする。このとき、有限集合 <span class="math inline">\(t \subset \Theta\)</span> があって <span class="math display">\[\#t\cdot\dim V \;\le\; \frac52\Bigl(1 + \log\frac{1}{16\varepsilon}\Bigr)\dim W,\qquad (1 - 16\varepsilon)\dim W \;\le\; \dim\sum_{s \in t}\mathrm{im}\,B_s .\]</span></p>
+</div>
+<div class="env thm" data-num="3.7" id="lem:B-restrict"><p class="env-head"><span class="env-name">補題 3.7</span><span class="env-title">（源を制限する損）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean#L330"><code>finrank_biSup_range_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/Abstract/FewTranslates.lean#L330"><span class="src">New/Spanning/Abstract/FewTranslates.lean:330</span></a></p>
+<p><span class="math inline">\(U \subset V\)</span> を部分空間、<span class="math inline">\(t \subset \Theta\)</span> を有限集合とすると <span class="math display">\[\dim\sum_{s \in t}\mathrm{im}\,B_s \;\le\; \dim\sum_{s \in t}B_s(U) \;+\; \#t\cdot(\dim V - \dim U) .\]</span></p>
+</div>
+<div class="env ex" data-num="3.8" id="int:B-general"><p class="env-head"><span class="env-name">解釈 3.8</span><span class="env-title">（三つの主張の意味）</span></p>
+
+<ul>
+<li><p><strong>どれも、仮定の数から結論の数を出す形である。</strong>外からの定数は入っていない。</p></li>
+<li><p><strong>(ii) は、二次モーメントの条件である。</strong>左辺の和を <span class="math inline">\(\#\Gamma\)</span> で割ったものは、平均の作用素 <span class="math inline">\(\mathbb{E}_s\,\rho(s)BB^*\rho(s)^{-1}\)</span> のヒルベルト・シュミットのノルムの二乗に等しい。(ii) は、この作用素が、<span class="math inline">\(T_0\)</span> の上で、スカラーに近い（像が、偏らずに広がっている）ことを言う（調査の報告の読み）。</p></li>
+<li><p><strong>定理 <a class="ref" href="#thm:B-few">3.6</a> は、貪欲に選ぶ。</strong>足りない部分の割合が <span class="math inline">\(16\varepsilon\)</span> より大きいうちは、一つ選ぶごとに、その割合が <span class="math inline">\(\bigl(1 - \tfrac{2\dim V}{5\dim W}\bigr)\)</span> 倍以下になる。<span class="math inline">\(\log\tfrac{1}{16\varepsilon}\)</span> は、その段数から出る。</p></li>
+<li><p><strong>文献</strong>（Lean の注釈に挙がっているもの。中身は確かめていない）。二次モーメントからの階数の評価は Welch 1974、対数の損のある貪欲な被覆は Wolsey 1982。この形の定理そのものは New。</p></li>
+</ul>
+</div>
+<h3 id="zztok110zz-当てはめ"><span class="secno" data-lv="2">3.3.2</span> 当てはめ</h3>
+<p><span class="anchor" id="sec:B-apply"></span></p>
+<p><span class="math inline">\(\Gamma = \bar{\mathsf G}\)</span>、<span class="math inline">\(T = \mathcal{A}(Y_0)\)</span>、<span class="math inline">\(\mathrm{pr}_0 = \rho(e_0)\)</span>、<span class="math inline">\(T_0 = \mathcal{T}\)</span>、<span class="math inline">\(S = \mathcal{A}_X\)</span>（座標を取ったもの）、<span class="math inline">\(B = P\)</span>（<span class="math inline">\(\mathcal{P}\)</span> の定数倍。定義 <a class="ref" href="#def:B-scaled">3.11</a>）とする。段は四つである（調査の報告による）。</p>
+<ol class="ol-plain">
+<li><p><strong>二つの入力</strong>（<a class="ref" href="#sec:B-inputs">3.3.4</a>）。<span class="math inline">\(\rho(e_0)P\)</span> は誤差 <span class="math inline">\(5b^{-4}\)</span> でほぼ等長（定理 <a class="ref" href="#thm:B-isometry">3.12</a>）。<span class="math inline">\(d\cdot\sum_s\|P^*\rho(s)P\|^2 \le \#\bar{\mathsf G}\,(1 + 6b^{-4})(\dim\mathcal{A}_X)^2\)</span>（定理 <a class="ref" href="#thm:B-moment">3.13</a> と、次元の式）。</p></li>
+<li><p><strong>一つの平行移動</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L135"><code>Data.isSpread_goodPoincare</code></a>）。<span class="math inline">\(\varepsilon = (8b^2)^{-1}\)</span> と置く。<span class="math inline">\(5b^{-4} \le \varepsilon\)</span>、<span class="math inline">\(6b^{-4} \le \varepsilon\)</span> なので、定理 <a class="ref" href="#thm:B-one">3.5</a> から、族 <span class="math inline">\((\mathcal{P}_s)_s\)</span> は、誤差 <span class="math inline">\(\tfrac32\varepsilon\)</span> で広がっている（逆像は、座標と、<span class="math inline">\(0\)</span> でない定数倍では変わらない）。</p></li>
+<li><p><strong>少ない個数</strong>。定理 <a class="ref" href="#thm:B-few">3.6</a> を、<span class="math inline">\(V = \mathcal{A}_X\)</span>、<span class="math inline">\(W = \mathcal{T}\)</span> で使う： <span class="math display">\[\#t\cdot\dim\mathcal{A}_X \;\le\; \frac52\Bigl(1 + \log\frac{b^2}{2}\Bigr)d,\qquad \Bigl(1 - \frac{2}{b^2}\Bigr)d \;\le\; \dim\sum_{s \in t}\mathcal{P}_s(\mathcal{A}_X) .\]</span></p></li>
+<li><p><strong>源を、分岐した形式に制限する</strong>。補題 <a class="ref" href="#lem:B-restrict">3.7</a> で、損は <span class="math inline">\(\#t\cdot\bigl(\dim\mathcal{A}_X - \dim\mathcal{A}_X^{\mathrm{ram}}\bigr)\)</span> 以下。余次元は <span class="math inline">\(\tfrac{f}{N - 1}\dim\mathcal{A}_X\)</span> 以下（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/RamifiedSourceForms/RamificationProjection.lean#L512"><code>Data.le_finrank_ramifiedSourceForm</code></a>）なので、3 と合わせて、損は <span class="math inline">\(\tfrac{f}{N-1}\cdot\tfrac52(1 + \log\tfrac{b^2}{2})\,d\)</span> 以下。</p></li>
+</ol>
+<p>定理 <a class="ref" href="sec-B-thm.html#thm:B">3.2</a> の二つの数は、ここから、丸めて出る： <span class="math display">\[\frac52\Bigl(1 + \log\frac{b^2}{2}\Bigr) \le 5\log(1 + 2b^2),\qquad \frac{2}{b^2} + \frac{f}{N - 1}\cdot5\log(1 + 2b^2) \;\le\; \frac{2}{b^2} + \frac{2}{b^2} = \frac{4}{b^2}\]</span> （<span class="math inline">\(\tfrac{f}{N-1} \le b^{-8}\)</span> を使う）。一つめの不等式は、<span class="math inline">\(\dim\mathcal{A}_X^{\mathrm{ram}} \le \dim\mathcal{A}_X\)</span> で弱めた形で渡している。</p>
+<div class="env ex" data-num="3.9" id="int:B-rounding"><p class="env-head"><span class="env-name">解釈 3.9</span><span class="env-title">（丸めについて）</span></p>
+<p> 丸める前の量は、次のとおりである（調査の報告による）。</p>
+<ul>
+<li><p>個数：<span class="math inline">\(\#t\cdot\dim\mathcal{A}_X \le \tfrac52\bigl(1 + \log\tfrac{1}{16\varepsilon}\bigr)d\)</span>。</p></li>
+<li><p>不足：<span class="math inline">\(16\varepsilon\,d + \#t\cdot\mathrm{codim}\,\mathcal{A}_X^{\mathrm{ram}}\)</span>。</p></li>
+<li><p><span class="math inline">\(\varepsilon\)</span> は、二つの入力の誤差（<span class="math inline">\(5b^{-4}\)</span>、<span class="math inline">\(6b^{-4}\)</span>）の上界であればよい。いまの <span class="math inline">\(\varepsilon = (8b^2)^{-1}\)</span> は、<span class="math inline">\(b^{-4}\)</span> の大きさの誤差を、<span class="math inline">\(b^{-2}\)</span> に丸めている。</p></li>
+</ul>
+<p><strong>Lean の側。</strong>定理 B を、「誤差 <span class="math inline">\(\varepsilon\)</span> と余次元から、結論の数を出す」形にし、<span class="math inline">\(\#t\cdot\dim\mathcal{A}_X\)</span> のまま渡す依頼を出してある（候補 123）。</p>
+</div>
+<h3 id="zztok123zz-データを取らない形案lean-にはまだ無い"><span class="secno" data-lv="2">3.3.3</span> データを取らない形（案。Lean には、まだ無い）</h3>
+<p><span class="anchor" id="sec:B-nodata"></span></p>
+<p>定理 <a class="ref" href="sec-B-thm.html#thm:B">3.2</a> は、主張に、データの対象（<span class="math inline">\(\bar{\mathsf G}\)</span>、<span class="math inline">\(\mathcal{A}_X^{\mathrm{ram}}\)</span>、<span class="math inline">\(\mathcal{T}\)</span>、<span class="math inline">\(\mathcal{P}_s\)</span>、<span class="math inline">\(b\)</span>）が出る。しかし、<a class="ref" href="#sec:B-general">3.3.1</a> の三つの主張をつなぐだけで、データを取らない一つの定理になる。Lean の定理ではないので、解釈の環境に書く。</p>
+<div class="env ex" data-num="3.10" id="int:B-nodata"><p class="env-head"><span class="env-name">解釈 3.10</span><span class="env-title">（定理 B の、データを取らない形）</span></p>
+<p> 有限群 <span class="math inline">\(\Gamma\)</span> が、内積のある有限次元の空間 <span class="math inline">\(T\)</span> に、<span class="math inline">\(\rho\)</span> でユニタリに働くとする。<span class="math inline">\(\mathrm{pr}_0\)</span> を、すべての <span class="math inline">\(\rho(s)\)</span> と可換な直交射影、<span class="math inline">\(T_0 \ne 0\)</span> をその像、<span class="math inline">\(B : S \to T\)</span> を線形写像（<span class="math inline">\(S \ne 0\)</span>）、<span class="math inline">\(U \subset S\)</span> を部分空間、<span class="math inline">\(0 &lt; \varepsilon &lt; \tfrac{1}{16}\)</span> とする。</p>
+<ol class="ol-romanparen">
+<li><p><span class="math inline">\(\mathrm{pr}_0\circ B\)</span> は、誤差 <span class="math inline">\(\varepsilon\)</span> でほぼ等長、</p></li>
+<li><p><span class="math inline">\(\displaystyle\dim T_0\cdot\sum_{s \in \Gamma}\|B^*\rho(s)B\|_{\mathrm{HS}}^2 \;\le\; \#\Gamma\cdot(1 + \varepsilon)\,(\dim S)^2\)</span></p></li>
+</ol>
+<p>なら、有限集合 <span class="math inline">\(t \subset \Gamma\)</span> があって <span class="math display">\[\begin{aligned}
+  \#t\cdot\dim S &amp;\;\le\; \frac52\Bigl(1 + \log\frac{1}{16\varepsilon}\Bigr)\dim T_0, \\
+  (1 - 16\varepsilon)\dim T_0 \;-\; \#t\cdot(\dim S - \dim U) &amp;\;\le\; \dim\sum_{s \in t}\mathrm{pr}_0\,\rho(s)\,B(U) .\end{aligned}\]</span> （定理 <a class="ref" href="#thm:B-one">3.5</a>、定理 <a class="ref" href="#thm:B-few">3.6</a>、補題 <a class="ref" href="#lem:B-restrict">3.7</a> を、この順につなぐ。）</p>
+<ul>
+<li><p><strong>仮定は三つの数</strong>：ほぼ等長の誤差、二次モーメントの誤差（どちらも <span class="math inline">\(\varepsilon\)</span> 以下であればよい）、<span class="math inline">\(U\)</span> の余次元。結論の二つの数は、それらの式である。</p></li>
+<li><p><strong>データへの当てはめ</strong>は、仮定を埋めることだけである：<span class="math inline">\(\Gamma = \bar{\mathsf G}\)</span>、<span class="math inline">\(T_0 = \mathcal{T}\)</span>、<span class="math inline">\(B = P\)</span>、<span class="math inline">\(U = \mathcal{A}_X^{\mathrm{ram}}\)</span>、ほぼ等長の誤差 <span class="math inline">\(5b^{-4}\)</span>（定理 <a class="ref" href="#thm:B-isometry">3.12</a>）、二次モーメントの誤差 <span class="math inline">\(6b^{-4}\)</span>（定理 <a class="ref" href="#thm:B-moment">3.13</a>）、余次元 <span class="math inline">\(\le \tfrac{f}{N-1}\dim\mathcal{A}_X\)</span>。<span class="math inline">\(\varepsilon = 6b^{-4}\)</span> と取れば <span class="math display">\[\#t\cdot\dim\mathcal{A}_X \le \frac52\Bigl(1 + \log\frac{b^4}{96}\Bigr)d,\qquad \Bigl(1 - \frac{96}{b^4}\Bigr)d - \#t\cdot\frac{f}{N-1}\dim\mathcal{A}_X \;\le\; \dim\sum_{s \in t}\mathcal{P}_s(\mathcal{A}_X^{\mathrm{ram}}) .\]</span></p></li>
+<li><p><strong>当てはめる場所</strong>は、主不等式の組み立ての所がよい（人が決めた方針：データが現れるのは、最後の組み立てだけ）。そこで初めて、「<span class="math inline">\(b\)</span> がこれだけ大きければ、<span class="math inline">\(16\varepsilon\)</span> と余次元の損が、補助の形式で補える範囲に収まる」という、数の選び方が見える。</p></li>
+</ul>
+</div>
+<p><strong>Lean の側。</strong>この形の定理を、張ることのまとまりの出口にし、データへの当てはめ（上の三つの数を入れること）を、主不等式の側で行う依頼を出した（候補 123 への追加）。</p>
+<h3 id="zztok133zz-二つの入力"><span class="secno" data-lv="2">3.3.4</span> 二つの入力</h3>
+<p><span class="anchor" id="sec:B-inputs"></span></p>
+<p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean"><span class="src">New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/SecondMoment/SpanningTheorem.lean"><span class="src">New/Spanning/SecondMoment/SpanningTheorem.lean</span></a>。</p>
+<div class="env def" data-num="3.11" id="def:B-scaled"><p class="env-head"><span class="env-name">定義 3.11</span><span class="env-title">（定数倍したポアンカレ写像）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean#L71"><code>Data.scaledPoincare</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean#L61"><code>Data.poincareScale</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean#L71"><span class="src">New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean:71</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean#L61"><span class="src">New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean:61</span></a></p>
+<p><span class="math inline">\(P = c\cdot\mathcal{P}\circ(\text{座標})^{-1}\)</span>。<span class="math inline">\(c = (\mathrm{vol}(J)\,\nu)^{-1/2} &gt; 0\)</span> は、<span class="math inline">\(P\)</span> がほぼ等長になるように選んだ定数（<span class="math inline">\(J\)</span> はレベル、<span class="math inline">\(\nu\)</span> は充填データの数。定義は、これから書く）。</p>
+</div>
+<div class="env thm" data-num="3.12" id="thm:B-isometry"><p class="env-head"><span class="env-name">定理 3.12</span><span class="env-title">（ほぼ等長）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean#L166"><code>Data.isNearIsometry_e₀_comp_scaledPoincare</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean#L166"><span class="src">New/PoincareMap/NearIsometry/SecondMomentNearIsometry.lean:166</span></a></p>
+<p><span class="math inline">\(\rho(e_0)\circ P\)</span> は、誤差 <span class="math inline">\(5\,b^{-4}\)</span> でほぼ等長である。</p>
+</div>
+<div class="env thm" data-num="3.13" id="thm:B-moment"><p class="env-head"><span class="env-name">定理 3.13</span><span class="env-title">（二次モーメント）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L99"><code>Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L99"><span class="src">New/Spanning/SecondMoment/SpanningTheorem.lean:99</span></a></p>
+<p><span class="math display">\[d\cdot\sum_{s \in \bar{\mathsf G}}\|P^*\rho(s)P\|_{\mathrm{HS}}^2 \;\le\; \#\bar{\mathsf G}\cdot(1 + 6\,b^{-4})\,(\dim\mathcal{A}_X)^2 .\]</span></p>
+</div>
+<p>どちらも、ポアンカレ級数の内積を、項の和に展開して評価する（主項と、残りの項）。証明は、ポアンカレ写像のまとまりの中の、充填データの上の一般の定理（データによらない。全体の 97%）と、その当てはめでできている。<span class="math inline">\(5b^{-4}\)</span>、<span class="math inline">\(6b^{-4}\)</span> は丸めた数である。一般の形（充填データの上の定理）は、ポアンカレ写像の文書に書く。</p>
+<div class="env ex" data-num="3.14" id="int:B-notes"><p class="env-head"><span class="env-name">解釈 3.14</span><span class="env-title">（書いていて分かったこと）</span></p>
+
+<ul>
+<li><p>定理 B の証明のうち、定理 B に固有なのは、<a class="ref" href="#sec:B-general">3.3.1</a> の線形代数（一般の定理三つ）と、<a class="ref" href="#sec:B-apply">3.3.2</a> の当てはめだけである。重い部分（二つの入力）は、ポアンカレ級数の二次モーメントの理論で、定理 B の主張とは独立に述べられる。</p></li>
+<li><p>一般の定理は、仮定の数 <span class="math inline">\(\varepsilon\)</span> から結論の数を出す形に、すでになっている。丸めは、当てはめの所（<span class="math inline">\(\varepsilon = (8b^2)^{-1}\)</span>、<span class="math inline">\(5\log(1 + 2b^2)\)</span>、<span class="math inline">\(4/b^2\)</span>）で起きている。</p></li>
+<li><p>定理 A の写像 <span class="math inline">\(s\mathfrak{p}\)</span> と、定理 B の写像 <span class="math inline">\(\mathcal{P}_s\)</span> は、定数倍が違う。主不等式は、像だけを使うので、支障はないが、同じ写像を二つの正規化で持っている。</p></li>
+</ul>
+</div>
+
+<div class="pager"><span><a href="sec-B-thm.html">← 3.2 定理 B</a></span><span><a href="sec-MI-assembly.html">4 組み立て →</a></span></div></main></div></body></html>

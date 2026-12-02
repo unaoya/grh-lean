@@ -1,0 +1,229 @@
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage{fontspec}
+\directlua{luaotfload.add_fallback("leanfallback", {"DejaVuSans.ttf:mode=node;", "STIXTwoMath-Regular.otf:mode=node;"})}
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.84,RawFeature={fallback=leanfallback}]
+\ltjdefcharrange{100}{"03D0-"03FF, "2B00-"2BFF, "2070-"209F, "2100-"214F, "2190-"21FF, "2200-"22FF, "1D00-"1DBF, "2308-"230B, "27E8-"27E9}
+\ltjsetparameter{jacharrange={-100}}
+\usepackage{amsmath,amssymb,amsthm}
+\PassOptionsToPackage{mathlines}{lineno}% fvextra が lineno を読むので、その前に
+\usepackage{fvextra}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\fvset{fontsize=\footnotesize,breaklines=true,breakanywhere=true,frame=leftline,framerule=0.6pt,rulecolor=\color{gray},xleftmargin=1em}
+\usepackage{url}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\/\do\:}
+\makeatother
+% Lean の名前。空白を含むものは \texttt を使う（\lean の中の空白は消える）。
+\DeclareUrlCommand\lean{\def\UrlFont{\ttfamily}}
+\DeclareUrlCommand\src{\def\UrlFont{\small\sffamily}}
+\newcommand{\leanat}[1]{\par\smallskip\noindent{\small Lean の場所：\src{#1}}\par}
+% 定理環境の先頭に置く：見出しの次の行から、小さい字で Lean の宣言と場所
+\newcommand{\leanhead}[2]{\leavevmode\par\nobreak\vspace{-0.2\baselineskip}%
+  {\small\raggedright\noindent Lean の宣言：#1\par\nobreak
+  \def\leanheadtmp{#2}\ifx\leanheadtmp\empty\else\noindent Lean の場所：{\src{#2}}\par\fi}\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\interp}{\textbf{解釈}（推測を含む）：}
+\newcommand{\rel}[2]{\par\smallskip\noindent{\small\textbf{使うもの}：#1\quad\textbf{使われる所}：#2}\par}
+\newcommand{\io}[2]{\par\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{入力}：#1\\\textbf{出力}：#2}}\par\medskip}
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\todo}[1]{\par\smallskip\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{これから書く}：#1}}\par\smallskip}
+
+% 定理環境：すうがくぶんか講座の共通の様式（sgkthm.sty。このフォルダに写しを置いた）。番号は「節.番号」の通し
+\usepackage{sgkthm}
+\renewcommand{\thedefinition}{\thesection.\arabic{definition}}
+\theoremstyle{colthm}
+\newtheorem*{proposition*}{命題}
+\tcolorboxenvironment{proposition*}{sgkbar={1.6pt}{thmcol}}
+% 解釈：定理・定義（Lean の形）のすぐ後に置く。人がどう考えるとよいかを書く。Lean に書かれていないことも書いてよい
+\theoremstyle{colex}
+\newtheorem{interpretation}[definition]{解釈}
+\tcolorboxenvironment{interpretation}{sgkbar={0.8pt}{excol}}
+\theoremstyle{plain}
+% 行番号（定理環境の中には付けない）
+\usepackage{lineno}% mathlines は fvextra より前で渡してある
+\setlength{\linenumbersep}{2.5em}
+\renewcommand{\linenumberfont}{\normalfont\footnotesize\sffamily}
+% 定理環境の中には行番号を付けない（名前と番号で指せるので）。箱そのものが外側で一行と数えられるので、その一回分を飛ばす
+\makeatletter
+\newif\ifsgk@skipLN
+\let\sgk@origMakeLineNo\MakeLineNo
+\def\MakeLineNo{\ifsgk@skipLN\global\advance\c@linenumber\m@ne
+  \begingroup\def\makeLineNumber{}\sgk@origMakeLineNo\endgroup\else\sgk@origMakeLineNo\fi}
+% （箱がページをまたぐと、切れ端ごとに一行と数えられる。箱の始めから終わりまで飛ばす）
+\tcbset{sgkbar/.append style={before upper app={\global\sgk@skipLNtrue},
+  after={\par\global\sgk@skipLNfalse\addvspace{0.9\baselineskip}}}}
+\makeatother
+
+\title{ポアンカレ写像：ほぼ等長と、二次モーメント\\[2pt]\large 充填データの上のポアンカレ級数（grh-lean の grh 版）}
+\author{Naoya Umezaki \and Claude}
+\date{2026年12月2日から}
+
+\begin{document}
+\maketitle
+\linenumbers
+
+\begin{center}
+\fbox{\parbox{0.9\linewidth}{\small この文書の文章は、すべて Claude（AI）が作成した。人間の著者は、内容をすべて理解・確認しているわけではない。}}
+\end{center}
+
+\section*{この文書について}
+
+Lean で形式化された、Levent Alpöge による一般リーマン予想の証明（grh-lean）のうち、\textbf{ポアンカレ写像}のまとまりを書くための文書である。主不等式の証明で「定理 B」と呼んでいたもののうち、中身の重い部分が、ここにある：ポアンカレ写像は、ほぼ等長で、平行移動についての二次モーメントが小さい。この二つから、線形代数だけで、「少ない個数の平行移動の像が、目標をほぼ張る」が出る（その線形代数と、データへの当てはめは、主不等式の文書にある）。
+
+いまは、まとまりの\textbf{出口の主張}だけを書いてある。出口は、データを取らない、充填データの上の一般の定理である。
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではない。この文書は、その Lean のコードを読んで整理した記録である。
+\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-7}）のもの。このまとまりは、配置の書き換えの途中で、次の版では場所が変わる。
+\item \textbf{確かさ。}出口の定理の主張と、そこに出る定義は、Lean の本文を読んだ。充填データの欄は、一覧を読んだ（一つずつの役目は、読んでいない）。証明は読んでいない。
+\end{itemize}
+
+\section{出口の主張}\label{sec:PM-exits}
+
+\subsection{充填データ}\label{sec:PM-filling}
+
+\noindent\textbf{Lean のファイル}：\src{New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean}、\src{Lib/General/Groups/BesselGroups.lean}。
+
+\begin{definition}[充填データ（要約）]\label{def:PM-filling}
+\leanhead{\lean{Filling}、\lean{Filling.IsAdmissible}、\lean{Shape}}{New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:52、New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:521、Lib/General/Groups/BesselGroups.lean:42}
+$E$ を CM 体（無限素点の数 $f$、根判別式 $\mathrm{rd}_E$）、$\mathfrak{s}$ を形（数 $\varrho$、$k$。$n = \varrho + 1$）とする。\textbf{充填データ} $S$ は、次の組である。
+\begin{itemize}[nosep]
+\item 素数 $N$ と、$\pi\bar\pi = N$ となる有限イデール $\pi$。$N$ は $E$ で分裂する。
+\item 二つの素数 $p_0$、$p_1$（$N$ と異なる。$M = p_0p_1$）と、それぞれの上の、選んだ素点の集合（個数は $f$。共役は選ばない）。
+\item 実数 $b$（大きさを、その冪で測る数）。
+\item 定値のユニタリ群 $U(X_0)$（階数 $k$）のレベル（自由：有理点と、どの共役も、自明にしか交わらない）。
+\item 各無限素点 $v$ での、ベッセル系（$b$ についての）と、重さ $\kappa_v$。
+\item $E$ の共役差積の生成元 $\varpi$（純虚）。
+\end{itemize}
+\textbf{条件}（欄と、\lean{IsAdmissible}）は、構造の条件（レベルは、主合同部分群 $K(M)$ の逆像。選んだ素点での還元が全射、など）と、次の、大きさの条件である。
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.24\linewidth}p{0.7\linewidth}@{}}
+\toprule
+何と何 & 条件 \\
+\midrule
+レベルの素数と $b$ & $b^{10} \le p_i \le b^{11}$、$\ b^{19} \le M \le b^{23}$ \\
+体と $b$ & $(200\,f\,k\,\mathrm{rd}_E)^{1000} \le b$、$\ f \le b/1000$、$\ \mathrm{rd}_E \le b$、$\ |\varpi|_v \le b$ \\
+重さと $b$ & $1 \le |\kappa_v| \le b^{23}$ \\
+$N$ と $b$、$\varrho$ & $5 \le N \le b^{60(\varrho + 1)}$、$\ (N^k/b)^f \le$（格子の安定化群の指数） \\
+$\varrho$ と $b$ & $10^5 \le \varrho$、$\ 2^{-\varrho} \le b^{-6}$、$\ \varrho + 1 \le b$ \\
+$\varrho$ と $k$ & $1000(2\varrho + 2)^9 \le k$、$\ (\varrho + 1)^7 \le k$、$\ k \le f$、$\ k \le b$ \\
+二次モーメントの比 & $b^{11kf}\,\mathcal{D}_{\mathrm{id}} \le \mathcal{D}_{\mathrm{main}} \le (M/b^6)^{kf}\,\mathcal{D}_{\mathrm{id}}$ \\
+そのほか & ベッセルの座標の個数 $\le b^{2kf}$、ジーゲルの定数の上界 \\
+\bottomrule
+\end{tabular}
+\end{center}
+（欄の正確な一覧は、Lean の定義にある。この表は、大きさの条件を、種類で並べたもの。$\mathcal{D}_{\mathrm{main}}$、$\mathcal{D}_{\mathrm{id}}$ は下の定義。）
+\end{definition}
+
+\begin{definition}[源、群、数]\label{def:PM-quantities}
+\leanhead{\lean{Filling.Classes}、\lean{Filling.BesselCoord}、\lean{Filling.ResidueGL}、\lean{Filling.sourceDim}、\lean{Filling.unipotentCovolume}、\lean{Filling.mainSecondMoment}、\lean{Filling.identitySecondMoment}}{New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:191、New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:187、New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:183、New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:488、New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:261、New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:498、New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:512}
+\begin{itemize}[nosep]
+\item $\mathrm{Cl}$：$U(X_0)$ の類の集合（レベルについての、両側剰余類）。$I$：各無限素点でベッセル系の座標を一つ選ぶ、選び方の集合。\textbf{源}は、座標 $(c, i) \in \mathrm{Cl} \times I$ のユークリッド空間 $\mathbb{C}^{\mathrm{Cl} \times I}$。$D_X = \#\mathrm{Cl}\cdot\#I$ を、その次元とする。
+\item $\bar{\mathsf G} = \prod_{i = 0, 1}\prod_wGL(k_w)$：選んだ素点 $w$ の剰余体の上の、一般線形群の積。
+\item $\nu > 0$：有理的な冪単の点の群の、共体積（式で与えた数）。
+\item $\mathcal{D}_{\mathrm{main}} = \dfrac{D_X^2}{\deg\cdot\mathrm{mass}}$（$\deg$ は、ベッセル系の次数の定数の積、$\mathrm{mass}$ は、標準格子の種についての $1/\#\mathrm{Aut}$ の和）。$\mathcal{D}_{\mathrm{id}} = \#\bar{R}_0\cdot D_X$（$\bar{R}_0$ は、ベッセル部分群の、$\bar{\mathsf G}$ での像）。
+\end{itemize}
+\end{definition}
+
+\subsection{ポアンカレ写像と、振幅の区画}\label{sec:PM-map}
+
+\noindent\textbf{Lean のファイル}：\src{New/PoincareMap/PoincareSeries/PoincareSeries.lean}、\src{New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean}、\src{New/PoincareMap/SecondMoment/Moments.lean}。
+
+\begin{definition}[ポアンカレ写像、振幅の区画]\label{def:PM-map}
+\leanhead{\lean{Filling.Fits}、\lean{Filling.Fits.poincareMap}、\lean{Filling.amplitudeSum}、\lean{Filling.HasAmplitudeBlocks}}{New/PoincareMap/PoincareSeries/PoincareSeries.lean:115、New/PoincareMap/PoincareSeries/PoincareSeries.lean:592、New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:705、New/PoincareMap/SecondMoment/Moments.lean:50}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item エルミート空間 $V$（と、その次数付け、無限素点での型）が、充填データ $S$ に\textbf{合う}とき（\lean{Fits}。条件は、これから書く）、\textbf{ポアンカレ写像}
+\[
+  \mathcal{P} : \mathbb{C}^{\mathrm{Cl} \times I} \longrightarrow \mathcal{A}(V)
+\]
+を、基底のベクトル $e_a$（$a = (c, i)$）を、ポアンカレ級数 $g \mapsto \sum_{\gamma \in \Gamma}W_a(\gamma g)$ に送る線形写像とする（$W_a$ は、類 $c$ の上に切り取った、ベッセル関数の第 $i$ 座標。$\Gamma$ は $U(V)$ の有理点）。
+\item $c, c' \in \mathrm{Cl}$、$s \in \bar{\mathsf G}$ について、\textbf{振幅の和} $A(c, s, c')$ を、$I \times I$ の成分を持つ次の量とする：
+\[
+  A(c, s, c')_{(i, j)} \;=\; \sum_{\gamma}\int\beta_c(y)\,\beta_{c'}(\gamma^{-1}y)\;W_i(y)\,\overline{W_j(\gamma^{-1}y)}\;dy,
+\]
+和は、$h_c^{-1}\gamma h_{c'}$ が整で、選んだ素点での還元が $s$ となる有理点 $\gamma$ について（$h_c$ は類の代表、$\beta_c$ は類の切り取りの関数、積分は、無限素点の群の上）。
+\item $\rho$ を、$\bar{\mathsf G}$ の、内積のある空間 $\mathcal{V}$ の上の表現、$P : \mathbb{C}^{\mathrm{Cl} \times I} \to \mathcal{V}$ を線形写像とする。$(\rho, P)$ が\textbf{振幅の区画を持つ}とは：すべての $s \in \bar{\mathsf G}$、$x = (c, i)$、$y = (c', j)$ について
+\[
+  \bigl\langle\rho(s)\,P\,e_y,\ P\,e_x\bigr\rangle \;=\; \frac{A(c, s, c')_{(i, j)}}{\nu} .
+\]
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[展開：ポアンカレ写像は、振幅の区画を持つ]\label{thm:PM-unfold}
+\leanhead{\lean{Filling.Fits.petersson_poincare}、\lean{Filling.hasAmplitudeBlocks_smul_of_inner_eq}}{New/PoincareMap/PoincareSeries/PoincareSeries.lean:772、New/PoincareMap/SecondMoment/Moments.lean:71}
+$V$ が、条件を満たす充填データ $S$ に合うとする。$a = (c, i)$、$a' = (c', i')$、標準のレベルの元 $\kappa$ で、選んだ素点での還元が $s \in \bar{\mathsf G}$ のものについて
+\[
+  \bigl\langle\kappa\cdot\mathcal{P}e_{a'},\ \mathcal{P}e_a\bigr\rangle \;=\; \mathrm{vol}(K)\cdot A(c, s, c')_{(i, i')}
+\]
+（左辺はペテルソン内積、$K$ は主レベル）。したがって、$\rho$ を、$\bar{\mathsf G}$ の、$\mathcal{A}(V)$ への作用とすると、$P = (\mathrm{vol}(K)\,\nu)^{-1/2}\,\mathcal{P}$ は、振幅の区画を持つ。
+\end{theorem}
+
+\subsection{二つの出口}\label{sec:PM-two}
+
+\noindent\textbf{Lean のファイル}：\src{New/PoincareMap/Abstract/HilbertSchmidt.lean}、\src{New/PoincareMap/SecondMoment/Moments.lean}、\src{New/Spanning/SecondMoment/MomentBounds/HilbertSchmidtBounds.lean}。
+
+内積のある有限次元の空間の間の線形写像 $A$ について、$\|A\|_{\mathrm{HS}}$ を、ヒルベルト・シュミットのノルムとする。
+
+\begin{definition}[ほぼ等長]\label{def:PM-near}
+\leanhead{\lean{IsNearIsometry}}{New/PoincareMap/Abstract/HilbertSchmidt.lean:124}
+$A : \mathcal{S} \to \mathcal{V}$ が\textbf{誤差 $\varepsilon$ でほぼ等長}とは：$\mathcal{S}$ のすべての部分空間 $U$ について、$\dim U - \varepsilon\dim\mathcal{S} \le \|A\circ\mathrm{pr}_U\|_{\mathrm{HS}}^2$。
+\end{definition}
+
+\begin{theorem}[ほぼ等長]\label{thm:PM-isometry}
+\leanhead{\lean{Filling.HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}}{New/PoincareMap/SecondMoment/Moments.lean:1128}
+$S$ を、条件を満たす充填データ、$\rho$ を、$\bar{\mathsf G}$ の、$\mathcal{V}$ の上のユニタリ表現とし、$(\rho, P)$ が振幅の区画を持つとする。$i = 0, 1$ について、$g_i$ を、$\bar{\mathsf G}$ の、$p_i$ の上の因子の群環の、中心的な冪等元で
+\[
+  \mathrm{Re}\bigl((1 - g_i)\text{ の、単位元での係数}\bigr) \;\le\; \tfrac12\,b^{-8}
+\]
+となるものとし、$e_0 = g_0 \otimes g_1 \in \mathbb{C}[\bar{\mathsf G}]$ とする。このとき、$\rho(e_0)\circ P$ は、誤差 $5\,b^{-4}$ でほぼ等長である。
+\end{theorem}
+
+\begin{theorem}[二次モーメント]\label{thm:PM-moment}
+\leanhead{\lean{Filling.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le}}{New/Spanning/SecondMoment/MomentBounds/HilbertSchmidtBounds.lean:91}
+$S$、$\rho$、$P$ を、定理~\ref{thm:PM-isometry} のとおりとする（$g_i$ は要らない）。このとき
+\[
+  \sum_{s \in \bar{\mathsf G}}\bigl\|P^*\rho(s)P\bigr\|_{\mathrm{HS}}^2 \;\le\; \Bigl(1 + \frac{6}{b^4}\Bigr)\,\mathcal{D}_{\mathrm{main}} .
+\]
+\end{theorem}
+
+\begin{interpretation}[何を言っているか、どう使うか]\label{int:PM-exits}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{出口は三つ。}展開（定理~\ref{thm:PM-unfold}）は等式で、ポアンカレ級数の内積を、有理点 $\gamma$ についての、積分の和に直す。残りの二つは、その和を評価した結果である。二つとも、仮定は「振幅の区画を持つ」だけで、ポアンカレ級数は、仮定の中に隠れる。
+\item \textbf{ほぼ等長}は、$s = 1$ の区画の話である：$P^*P$ が、ほぼ恒等写像（$\|P^*P - 1\|_{\mathrm{HS}}^2$ が小さい）。それに、射影 $e_0$ が、あまり削らないこと（$g_i$ の条件）を合わせる。
+\item \textbf{二次モーメント}は、すべての $s$ の区画の話である：$\sum_s\|P^*\rho(s)P\|^2$ は、平行移動した像が、どれだけ重なるかを測る。$\mathcal{D}_{\mathrm{main}} = D_X^2/(\deg\cdot\mathrm{mass})$ が、重なりが最小の場合の値に当たる（像が、偏らずに広がっている）。
+\item \textbf{使い方}（主不等式の文書）。この二つが、「少ない平行移動で張る」という線形代数の定理の、二つの仮定になる。データへの当てはめでは、$\bar{\mathsf G}$ がデータの有限群、$e_0$ が良い形式への射影、$\deg\cdot\mathrm{mass}\cdot\#\bar{\mathsf G}$ が目標の次元の上界になる。
+\item \textbf{誤差 $5b^{-4}$、$6b^{-4}$ と、条件の表の数は、丸めた数である}（調査の報告による）。条件が、すべて $b$ の冪で書かれているので、どの量の間の関係が本当に要るのかは、この形からは読めない。丸めを外す書き換えは、欄ごとの使われ方の表を作る所から、依頼してある（候補 123）。
+\item \textbf{既知の理論との関係}（Lean の注釈に挙がっているもの。中身は確かめていない）：ポアンカレ級数のペテルソン内積の展開は Petersson 1932。相対跡公式の型の、クルースターマン和と軌道積分への分解は Jacquet–Ye 1999、Y. Liu 2014。ジーゲルの公式 1935。この設定での、二次モーメントの評価は New。
+\end{itemize}
+\end{interpretation}
+
+\begin{interpretation}[書いていて分かったこと]\label{int:PM-notes}
+\begin{itemize}[leftmargin=*,nosep]
+\item 充填データには、$m$ という数は無いが、形の数 $\varrho$ がある。データへの当てはめでは $m = 2\varrho + 2$ なので、条件 $2^{-\varrho} \le b^{-6}$、$1000(2\varrho + 2)^9 \le k$、$N \le b^{60(\varrho + 1)}$ は、$m$ についての条件になる：$m$ は $\log b$ の定数倍以上、$k \ge 1000\,m^9$、$N \le b^{30m}$。どれも、$m$ を下から、または、ほかの数を $m$ に比べて大きく、という向きで、$m$ を上から抑える条件は無い（当てはめの所は、確かめていない）。
+\item 素数 $N$ が、充填データに入っている。源の形式がレベル $N$ であること（$X_0 \oplus Ez$ の格子の取り方）によるらしいが、役目は読んでいない。主不等式の文書で見たとおり、$N$ は $b^{22m}$ の大きさに取る数なので、$N \le b^{60(\varrho + 1)} = b^{30m}$ は、それと、つじつまが合う。
+\item 出口の定理二つは、ポアンカレ写像そのものではなく、「振幅の区画を持つ $(\rho, P)$」についての主張である。主題は、振幅の和 $A(c, s, c')$ の評価で、保型形式の空間は、展開の一段でしか出てこない。
+\end{itemize}
+\end{interpretation}
+
+\section{展開}\label{sec:PM-unfold}
+
+出口の主張は、定理~\ref{thm:PM-unfold}。「合う」の条件と、証明の段は、これから書く。
+
+\section{ほぼ等長}\label{sec:PM-isometry}
+
+出口の主張は、定理~\ref{thm:PM-isometry}。証明の段は、これから書く。
+
+\section{二次モーメント}\label{sec:PM-moment}
+
+出口の主張は、定理~\ref{thm:PM-moment}。証明の段（主項、残りの項）は、これから書く。
+
+\end{document}

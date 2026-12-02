@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.1 充填データ — ポアンカレ写像：ほぼ等長と、二次モーメント 充填データの上のポアンカレ級数（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">ポアンカレ写像：ほぼ等長と、二次モーメント 充填データの上のポアンカレ級数（grh-lean の grh 版）</a><ol><li><a href="sec-PM-exits.html" class=""><span class="no">1</span>出口の主張</a><ol><li><a href="sec-PM-filling.html" class="cur"><span class="no">1.1</span>充填データ</a></li><li><a href="sec-PM-map.html" class=""><span class="no">1.2</span>ポアンカレ写像と、振幅の区画</a></li><li><a href="sec-PM-two.html" class=""><span class="no">1.3</span>二つの出口</a></li></ol></li><li><a href="sec-PM-unfold.html" class=""><span class="no">2</span>展開</a></li><li><a href="sec-PM-isometry.html" class=""><span class="no">3</span>ほぼ等長</a></li><li><a href="sec-PM-moment.html" class=""><span class="no">4</span>二次モーメント</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-PM-exits.html">1 出口の主張</a></div>
+<h2 id="sec:PM-filling"><span class="secno" data-lv="1">1.1</span> 充填データ</h2>
+<p><span class="anchor"></span></p>
+<p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean"><span class="src">New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/General/Groups/BesselGroups.lean"><span class="src">Lib/General/Groups/BesselGroups.lean</span></a>。</p>
+<div class="env def" data-num="1.1" id="def:PM-filling"><p class="env-head"><span class="env-name">定義 1.1</span><span class="env-title">（充填データ（要約））</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L52"><code>Filling</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L521"><code>Filling.IsAdmissible</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/General/Groups/BesselGroups.lean#L42"><code>Shape</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L52"><span class="src">New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:52</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L521"><span class="src">New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:521</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/General/Groups/BesselGroups.lean#L42"><span class="src">Lib/General/Groups/BesselGroups.lean:42</span></a></p>
+<p><span class="math inline">\(E\)</span> を CM 体（無限素点の数 <span class="math inline">\(f\)</span>、根判別式 <span class="math inline">\(\mathrm{rd}_E\)</span>）、<span class="math inline">\(\mathfrak{s}\)</span> を形（数 <span class="math inline">\(\varrho\)</span>、<span class="math inline">\(k\)</span>。<span class="math inline">\(n = \varrho + 1\)</span>）とする。<strong>充填データ</strong> <span class="math inline">\(S\)</span> は、次の組である。</p>
+<ul>
+<li><p>素数 <span class="math inline">\(N\)</span> と、<span class="math inline">\(\pi\bar\pi = N\)</span> となる有限イデール <span class="math inline">\(\pi\)</span>。<span class="math inline">\(N\)</span> は <span class="math inline">\(E\)</span> で分裂する。</p></li>
+<li><p>二つの素数 <span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span>（<span class="math inline">\(N\)</span> と異なる。<span class="math inline">\(M = p_0p_1\)</span>）と、それぞれの上の、選んだ素点の集合（個数は <span class="math inline">\(f\)</span>。共役は選ばない）。</p></li>
+<li><p>実数 <span class="math inline">\(b\)</span>（大きさを、その冪で測る数）。</p></li>
+<li><p>定値のユニタリ群 <span class="math inline">\(U(X_0)\)</span>（階数 <span class="math inline">\(k\)</span>）のレベル（自由：有理点と、どの共役も、自明にしか交わらない）。</p></li>
+<li><p>各無限素点 <span class="math inline">\(v\)</span> での、ベッセル系（<span class="math inline">\(b\)</span> についての）と、重さ <span class="math inline">\(\kappa_v\)</span>。</p></li>
+<li><p><span class="math inline">\(E\)</span> の共役差積の生成元 <span class="math inline">\(\varpi\)</span>（純虚）。</p></li>
+</ul>
+<p><strong>条件</strong>（欄と、<span class="lean"><code>IsAdmissible</code></span>）は、構造の条件（レベルは、主合同部分群 <span class="math inline">\(K(M)\)</span> の逆像。選んだ素点での還元が全射、など）と、次の、大きさの条件である。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:94%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">何と何</th>
+<th style="text-align: left;">条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">レベルの素数と <span class="math inline">\(b\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b^{10} \le p_i \le b^{11}\)</span>、<span class="math inline">\(\ b^{19} \le M \le b^{23}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">体と <span class="math inline">\(b\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((200\,f\,k\,\mathrm{rd}_E)^{1000} \le b\)</span>、<span class="math inline">\(\ f \le b/1000\)</span>、<span class="math inline">\(\ \mathrm{rd}_E \le b\)</span>、<span class="math inline">\(\ |\varpi|_v \le b\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">重さと <span class="math inline">\(b\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1 \le |\kappa_v| \le b^{23}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(N\)</span> と <span class="math inline">\(b\)</span>、<span class="math inline">\(\varrho\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5 \le N \le b^{60(\varrho + 1)}\)</span>、<span class="math inline">\(\ (N^k/b)^f \le\)</span>（格子の安定化群の指数）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\varrho\)</span> と <span class="math inline">\(b\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(10^5 \le \varrho\)</span>、<span class="math inline">\(\ 2^{-\varrho} \le b^{-6}\)</span>、<span class="math inline">\(\ \varrho + 1 \le b\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\varrho\)</span> と <span class="math inline">\(k\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1000(2\varrho + 2)^9 \le k\)</span>、<span class="math inline">\(\ (\varrho + 1)^7 \le k\)</span>、<span class="math inline">\(\ k \le f\)</span>、<span class="math inline">\(\ k \le b\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">二次モーメントの比</td>
+<td style="text-align: left;"><span class="math inline">\(b^{11kf}\,\mathcal{D}_{\mathrm{id}} \le \mathcal{D}_{\mathrm{main}} \le (M/b^6)^{kf}\,\mathcal{D}_{\mathrm{id}}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">そのほか</td>
+<td style="text-align: left;">ベッセルの座標の個数 <span class="math inline">\(\le b^{2kf}\)</span>、ジーゲルの定数の上界</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>（欄の正確な一覧は、Lean の定義にある。この表は、大きさの条件を、種類で並べたもの。<span class="math inline">\(\mathcal{D}_{\mathrm{main}}\)</span>、<span class="math inline">\(\mathcal{D}_{\mathrm{id}}\)</span> は下の定義。）</p>
+</div>
+<div class="env def" data-num="1.2" id="def:PM-quantities"><p class="env-head"><span class="env-name">定義 1.2</span><span class="env-title">（源、群、数）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L191"><code>Filling.Classes</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L187"><code>Filling.BesselCoord</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L183"><code>Filling.ResidueGL</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L488"><code>Filling.sourceDim</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L261"><code>Filling.unipotentCovolume</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L498"><code>Filling.mainSecondMoment</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L512"><code>Filling.identitySecondMoment</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L191"><span class="src">New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:191</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L187"><span class="src">New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:187</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L183"><span class="src">New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:183</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L488"><span class="src">New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:488</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L261"><span class="src">New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:261</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L498"><span class="src">New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:498</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean#L512"><span class="src">New/PoincareMap/Terms/Setting/FillingDataAndTerms.lean:512</span></a></p>
+<ul>
+<li><p><span class="math inline">\(\mathrm{Cl}\)</span>：<span class="math inline">\(U(X_0)\)</span> の類の集合（レベルについての、両側剰余類）。<span class="math inline">\(I\)</span>：各無限素点でベッセル系の座標を一つ選ぶ、選び方の集合。<strong>源</strong>は、座標 <span class="math inline">\((c, i) \in \mathrm{Cl} \times I\)</span> のユークリッド空間 <span class="math inline">\(\mathbb{C}^{\mathrm{Cl} \times I}\)</span>。<span class="math inline">\(D_X = \#\mathrm{Cl}\cdot\#I\)</span> を、その次元とする。</p></li>
+<li><p><span class="math inline">\(\bar{\mathsf G} = \prod_{i = 0, 1}\prod_wGL(k_w)\)</span>：選んだ素点 <span class="math inline">\(w\)</span> の剰余体の上の、一般線形群の積。</p></li>
+<li><p><span class="math inline">\(\nu &gt; 0\)</span>：有理的な冪単の点の群の、共体積（式で与えた数）。</p></li>
+<li><p><span class="math inline">\(\mathcal{D}_{\mathrm{main}} = \dfrac{D_X^2}{\deg\cdot\mathrm{mass}}\)</span>（<span class="math inline">\(\deg\)</span> は、ベッセル系の次数の定数の積、<span class="math inline">\(\mathrm{mass}\)</span> は、標準格子の種についての <span class="math inline">\(1/\#\mathrm{Aut}\)</span> の和）。<span class="math inline">\(\mathcal{D}_{\mathrm{id}} = \#\bar{R}_0\cdot D_X\)</span>（<span class="math inline">\(\bar{R}_0\)</span> は、ベッセル部分群の、<span class="math inline">\(\bar{\mathsf G}\)</span> での像）。</p></li>
+</ul>
+</div>
+
+<div class="pager"><span><a href="sec-PM-exits.html">← 1 出口の主張</a></span><span><a href="sec-PM-map.html">1.2 ポアンカレ写像と、振幅の区画 →</a></span></div></main></div></body></html>
