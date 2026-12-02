@@ -31,7 +31,7 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;">高さ</td>
-<td style="text-align: left;">定理 C の中：組み立て（<a class="ref" href="sec-C-assembly.html#sec:C-assembly">1.4</a>）の段 1、2、4。<a class="ref" href="sec-C-goodtwists.html#sec:C-goodtwists">3</a>〜<a class="ref" href="sec-C-liftcost.html#sec:C-liftcost">6</a> 章の出口は、どれも高さで述べてある</td>
+<td style="text-align: left;">定理 C の中：組み立て（<a class="ref" href="sec-C-assembly.html#sec:C-assembly">1.4</a>）の段 2、3、5。<a class="ref" href="sec-C-goodtwists.html#sec:C-goodtwists">3</a>〜<a class="ref" href="sec-C-liftcost.html#sec:C-liftcost">6</a> 章の出口は、どれも高さで述べてある</td>
 <td style="text-align: left;">補題 <a class="ref" href="sec-C-lattice.html#lem:C-product">2.4</a> の段 4 だけ</td>
 </tr>
 </tbody>
@@ -46,7 +46,7 @@
 <li><p>積公式に乗せられるのは、<span class="math inline">\(\iota\)</span> によらない一つの数（ひねらないグラム行列式 <span class="math inline">\(w\)</span>）だけである。</p></li>
 </ul>
 <p>だから、<span class="math inline">\(w = X_\iota\,Y_\iota\)</span> と分け、ひねった側 <span class="math inline">\(X_\iota\)</span> を行列 <span class="math inline">\(u\)</span> で（指数）、ひねらない側とひねった側の比 <span class="math inline">\(Y_\iota\)</span> を乗数 <span class="math inline">\(H\)</span> で（高さ）測る。</p>
-<p>素点ごとにひねりを選ぶ必要が出てくるのは、組み立ての段 1（持ち上げ一本の費用）の中である：ひねった持ち上げ一本の体積 <span class="math inline">\(Z_j(\xi_\iota)\)</span> が、<span class="math inline">\(\iota\)</span> で、あまり割れないことを示すのに、ひねりが <span class="math inline">\(p\)</span> に対して良い（導手が <span class="math inline">\(p\)</span> と素、<span class="math inline">\(L\)</span> 値の比が <span class="math inline">\(p\)</span> でほとんど割れない、射影の分母が小さい）ことを使う。良いひねりのまとまりは、素数 <span class="math inline">\(p\)</span> を一つ決めて、その <span class="math inline">\(p\)</span> に合わせたひねりを作る。段 2（鎖の行列式）と段 4（補助の形式の分母）は、すべてのひねり <span class="math inline">\(\psi\)</span> について成り立つ等式・定義に、段 1 の族を入れているだけで、自分の側に、素点ごとに選ぶ理由は無い（主張を読んだ。段 1 の下の証明は読んでいない。「すべての素数に同時に効く一つのひねり」が作れないのかは、分からない。Lean は、そうしていない）。</p>
+<p>素点ごとにひねりを選ぶ必要が出てくるのは、組み立ての段 2（持ち上げ一本の費用）の中である：ひねった持ち上げ一本の体積 <span class="math inline">\(Z_j(\xi_\iota)\)</span> が、<span class="math inline">\(\iota\)</span> で、あまり割れないことを示すのに、ひねりが <span class="math inline">\(p\)</span> に対して良い（導手が <span class="math inline">\(p\)</span> と素、<span class="math inline">\(L\)</span> 値の比が <span class="math inline">\(p\)</span> でほとんど割れない、射影の分母が小さい）ことを使う。良いひねりのまとまりは、素数 <span class="math inline">\(p\)</span> を一つ決めて、その <span class="math inline">\(p\)</span> に合わせたひねりを作る。段 3（鎖の行列式）と段 5（補助の形式の分母）は、すべてのひねり <span class="math inline">\(\psi\)</span> について成り立つ等式・定義に、段 1 の族を入れているだけで、自分の側に、素点ごとに選ぶ理由は無い（主張を読んだ。段 2 の下の証明は読んでいない。「すべての素数に同時に効く一つのひねり」が作れないのかは、分からない。Lean は、そうしていない）。</p>
 <h4 id="定理-ab-の側の事情">定理 A(b) の側の事情。</h4>
 <p>指数の述語は、主に、定理 C の入口に合わせたものである。定理 A(b) の証明が示しているのは、族や行列の言葉でない、次の二つである（定理 A の文書）。</p>
 <ol class="ol-romanparen">
@@ -67,10 +67,10 @@
 </ul></li>
 <li><p><strong>高さ：局所の条件と、和を、分けるか。</strong>定義の (1)、(2)（素点ごと）と (3)（素数についての和）を別の仮定にし、「高さ」を、数 <span class="math inline">\(\alpha + \sum_ph_p\log p\)</span> にする。指数は、もうこの形（<span class="math inline">\(\iota\)</span> ごとの述語と、主不等式の中の和）になっている。ただし、乗数 <span class="math inline">\(H\)</span> が <span class="math inline">\(\iota\)</span> に共通でなければならないので、<span class="math inline">\(\iota\)</span> 一つずつの述語には、切れない。</p></li>
 <li><p><strong>高さ：乗数 <span class="math inline">\(H\)</span> を、名指しするか。</strong><span class="math inline">\(H\)</span> は、比 <span class="math inline">\(Y_\iota\)</span> の、ひねらない側に当たる。名指しすれば、何を無限素点で測っているかが見える。存在のままにしてあるのは、高さが、族の積について足し算になる（<span class="math inline">\(H\)</span> どうしを掛ける）ようにするためと、使う側が <span class="math inline">\(H\)</span> の大きさしか要らないため、と考えられる。</p></li>
-<li><p><strong>高さ：二つの使い方を、分けるか。</strong>乗数を使わないもの（<span class="math inline">\(H = 1\)</span>、<span class="math inline">\(\alpha = 0\)</span>。有限素点だけの評価の和。良いひねりの族の条件は、こう作られる、と調査の報告にある）は、指数と同じ型で、<span class="math inline">\(\iota\)</span> ごとの述語と和に分けられる。乗数が本当に要るのは、体積の比（組み立ての段 1、2）である。</p></li>
+<li><p><strong>高さ：二つの使い方を、分けるか。</strong>乗数を使わないもの（<span class="math inline">\(H = 1\)</span>、<span class="math inline">\(\alpha = 0\)</span>。有限素点だけの評価の和。良いひねりの族の条件は、こう作られる、と調査の報告にある）は、指数と同じ型で、<span class="math inline">\(\iota\)</span> ごとの述語と和に分けられる。乗数が本当に要るのは、体積の比（組み立ての段 2、3）である。</p></li>
 <li><p><strong>量として定義するか。</strong>指数も高さも、下限として量にできるが、下限が実現されるとは限らないので、使う側で、行列や乗数を取り直すことになる。Lean は、述語のままにしている。文書では、解釈の中でだけ、量の記号を使う。</p></li>
 </ol>
 <h4 id="まだ確かめていないこと">まだ確かめていないこと。</h4>
-<p>組み立ての段 1 の下（持ち上げ一本の体積の比の高さを作る証明）で、乗数 <span class="math inline">\(H\)</span> が何であり、ひねりの条件を、どこで使うか。ここが、定義の形を決めている本体である。</p>
+<p>組み立ての段 2 の下（持ち上げ一本の体積の比の高さを作る証明）で、乗数 <span class="math inline">\(H\)</span> が何であり、ひねりの条件を、どこで使うか。ここが、定義の形を決めている本体である。</p>
 
 <div class="pager"><span><a href="sec-C-lattice.html">← 2 高さと、積公式（格子のまとまり）</a></span><span><a href="sec-C-goodtwists.html">3 良いひねりの族（良いひねりのまとまりの出口） →</a></span></div></main></div></body></html>
