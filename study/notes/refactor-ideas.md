@@ -1174,4 +1174,4 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 
 ## 2026-12-02 の追記：候補 124（JetEstimates を、jet そのものの評価だけに）
 
-人と中身を見て決めた：フォルダの主題は jet（テータ関数のテイラー係数）の評価 ①・③・④ だけ。jet の評価を持ち上げの作用素の評価に直す議論は、共有されるものは `ThetaLift`、上界だけが使う場合分けは上界の `Divisibility`。数の不等式 `le_divisibilityBound` も上界へ。② は jet の評価を使っていない（閉包に JetEstimates の宣言が 0）ので、`ThetaLift/HeckeValues` のままでよい。配置の案は `study/notes/layout-jet.json`、依存のデータの上で逆向きの辺 0。依頼の文は `refactor-handoff.md` の候補 124（まだ送っていない）。
+人と中身を見て決めた：フォルダの主題は jet（テータ関数のテイラー係数）の評価 ①・③・④ だけ。jet の評価を持ち上げの作用素の評価に直す議論は、共有されるものは `ThetaLift`、上界だけが使う場合分けは上界の `Divisibility`。数の不等式 `le_divisibilityBound` も上界へ。② は jet の評価を使っていない（閉包に JetEstimates の宣言が 0）ので、`ThetaLift/HeckeValues` のままでよい。配置の案は `study/notes/layout-jet.json`、依存のデータの上で逆向きの辺 0。依頼の文は `refactor-handoff.md` の候補 124（送った）。
