@@ -1040,6 +1040,26 @@ theorem indexAtLe_normalizedPoincare (ι : PrimePadicIso) (t : Finset D.chosenGL
 
 **順序**：候補 107・108 と並行でよい（触るのは `Lattice/TwistedLattice`、`Lattice/Heights`、`UpperBound` の直下、`LowerBound/Twist/LongForms`、`MainInequality`）。第三段は、第二段の後。
 
+### 依頼：定理 A(a) の道筋から、意味の無い定数を外す。丸めは出口でだけ（候補 111。2026-12-02、人が決めた）
+
+**ねらい**：定理 A(a) とその部品の主張には、証明の中で役割を持たない定数が入っている：しきい値 `exp D.errorUnit`、誤差を丸めた `x ^ 30`・`x ^ 50`・`x ^ 60`・`x ^ 99`・`errorUnit / 2`・`25 * logB` など。どれも、「自然な量を、切りのよい数に丸めたもの」である。**途中の補題は、しきい値を引数にし、定数は自然な量のまま（か、「〜以上」という仮定の形で）述べる。丸めるのは、出口の定理の中だけにする。**（候補 103 の第三段で、p = N の枝にしたのと同じ考え。人：「定数は外したい。条件に定数が入るのは構わない（何とか以上、のように）」。）
+
+**しきい値を引数に**（確かな所。snap-20261202-4 で読んだ）
+1. `Data.span_isShort_eq_top`・`span_isShort_ramifiedSourceForm_eq_top`（`AutomorphicForm/RamifiedShortSpanning.lean`）：しきい値を引数 B にする。仮定は、一般の補題 `New.span_isShort_eq_top` の `(shortBasisConst …) ^ (6 * M) ≤ B` に、分岐の分の 4^f を掛けた形（`4 ^ f * C ^ (6 * M) ≤ B`）。`exp D.errorUnit` の場合は、系として残す（`le_of_hasLogBound` を使うのは、その系だけ）。
+2. `normSqAt_projectedPoincare_le`（`UpperBound/ProjectedPoincareNorm.lean`）：仮定を `∀ g, weylNormSq (σ ∘ φ g) ≤ exp B`（B は引数）にし、結論の右辺に B をそのまま足す。下の `weylNormSq_compositeLift_le` は、もう B を引数に取っている。上限の形の系 `…_of_iSup_le` も、同じに。
+3. `span_setOf_normSqAt_projectedPoincare_le_eq_top`（A(a)、c_B を掛ける前の形）：しきい値 B を引数にした形（1 の仮定つき）を置き、今の形（B = errorUnit）は、その系に。
+
+**途中の定数を、自然な量に**（調べて、できる所から。主張が変わるので、変えた宣言を報告に）
+4. サブゴール `weylNormSq_chainCombination_le`（`UpperBound/Size/ChainSize.lean`）の `2 * (m * x ^ 30 + x ^ 60 + m * x ^ 50)`：中身は、(類の数の積)²・(係数の絶対値の和)²・(行列一つの定数の積)²。候補 107 の第三段（`Kernel.conjGrowth` と、一般の「各段が c_j 倍以下なら…」の補題）を入れると、この三つが、そのままの形で出るはず。サブゴールは、その一般の補題に、`card_stdClasses_le_exp`（類の数）と、係数の仮定を入れた系にする。丸めた形は、`UpperBound/Size` の出口（`weylNormSq_compositeLift_le` の手前）で作る。
+5. 行列一つの評価 `sqrt_weylNormSq_jetMap_le` の `x ^ 50`：`jetSizeBound` の三つの項（真空の値の上界、変数の数 × log(2a + 4)、行の長さの和 / (a + 1)）を、そのまま右辺に書いた形を主にし、`x ^ 50` に丸めた形は系に。
+6. `sum_rowSizeSum_le` の `errorUnit / 2`：右辺の誤差を `m * f * (25 * logB * (b + offWeight + n_m * halfGap ^ 2))`（証明の中の `m * slack`）のまま述べた形を主にし、`errorUnit / 2` に丸めるのは、使う側（`weylNormSq_restrictedChain_le`）で。`25 * logB`（余りの箱一つの値段）も、`log (2 * a + 1) + log (M / Ω)` のまま述べられるなら、そうする。
+7. 上限ノルムから二乗和のノルムへ（`normSqAt_projectedPoincare_le` の中の `exp (x ^ 30)` と、`x ^ 30 + 4 log #Ḡ ≤ x ^ 99`）：2 の補題の右辺を、`Nat.card (StdClasses …) * (Nat.card D.chosenGL) ^ 4` を掛けた形で述べ、`x ^ 99` に丸めるのは 3 の系で。
+8. 係数の組の条件の中の定数：`IsWeakChainDatum` の `exp (x ^ 60)`、`IsChainDatum` の `M ^ (3 f m n_m²)`。構造体の中に、丸めた上界が入っている。**これは調査だけ**：上界を構造体の引数にする（`IsWeakChainDatum ϑ B Ψ` の類）と、どこに響くか（シーソー恒等式の主張、`expandedChainDatum_spec`、割り切れ方の側）。報告を見て、人が決める。
+
+**出口**：`span_short_integralRamified_eq_top`（定理 A(a)。`fa(log b)⁴`）と、`Statements.lean` が引く主張は、変えない。丸めの不等式（`le_of_hasLogBound` を使う所）が、出口の近くの、少数の場所に集まる。
+
+**順序と重なり**：4・5 は候補 107 の第三段と一緒に。2・3・7 は候補 109 の第三段（`ProjectedPoincareNorm`、`NormalizedPoincare`、`MainInequality` に触る）と同じファイルなので、順序は任せる。1 は独立。**受け入れ**：主定理の主張と公理は不変。Lib に変更なし。途中の補題の主張が変わるのは構わない（何をどう変えたかを、報告に表で）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
