@@ -257,7 +257,7 @@ index.tsv は 1,485 行（候補は約 800）。各行の宣言の名前を、�
 
 **移動の途中の形**：GoodTwists の古い FirstOrder・Selmer・LocalLoss、LowerBound の古い Chain、PoincareMap の古い Terms・RemainingTerms・BesselFunctions、Spanning が残っている。
 
-## 未依頼の候補 54 件の行き先（案。2026-12-02。人に見せて、決めてから動かす）
+## 未依頼の候補 54 件の行き先（2026-12-02。人が、この通りでよいと決めた）
 
 仕分けたのは Claude（文書のチャット）。候補の文面（refactor-ideas.md）と、上の表の状態から決めた。ソースを読み直して確かめたものではない。番号は、上の表のもの（「案 1 追記 3」は 37 と同じ中身なので、37 にまとめた）。
 
