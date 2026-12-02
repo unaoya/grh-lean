@@ -2692,7 +2692,7 @@ $\psi \in \mathrm{Tm}$、$p \nmid q_\psi$ を取る。$z = c_{\mathrm{ss}}^{-1}\
 \noindent\textbf{Lean のファイル}：\src{New/PoincareMap/Data/FillingDataAndTerms.lean}、\src{Lib/General/Groups/BesselGroups.lean}。
 
 \begin{definition}[充填データ（要約）]\label{def:PM-filling}
-\leanhead{\lean{BesselSeriesData}、\lean{BesselSeriesData.IsAdmissible}、\lean{Shape}}{New/PoincareMap/Data/FillingDataAndTerms.lean:52、New/PoincareMap/Data/FillingDataAndTerms.lean:524、Lib/General/Groups/BesselGroups.lean:42}
+\leanhead{\lean{BesselSeriesData}、\lean{BesselSeriesData.HasLevelAndSizeBounds}、\lean{Shape}}{New/PoincareMap/Data/FillingDataAndTerms.lean:52、New/PoincareMap/Data/FillingDataAndTerms.lean:524、Lib/General/Groups/BesselGroups.lean:42}
 $E$ を CM 体（無限素点の数 $f$、根判別式 $\mathrm{rd}_E$）、$\mathfrak{s}$ を形（数 $\varrho$、$k$。$n = \varrho + 1$）とする。\textbf{充填データ} $S$ は、次の組である。
 \begin{itemize}[nosep]
 \item 素数 $p_N$ と、$\pi\bar\pi = p_N$ となる有限イデール $\pi$。$p_N$ は $E$ で分裂する。
@@ -2702,7 +2702,7 @@ $E$ を CM 体（無限素点の数 $f$、根判別式 $\mathrm{rd}_E$）、$\ma
 \item 各無限素点 $v$ での、ベッセル系（$b$ についての）と、重さ $\kappa_v$。
 \item $E$ の共役差積の生成元 $\varpi$（純虚）。
 \end{itemize}
-\textbf{条件}（欄と、\lean{IsAdmissible}）は、構造の条件（レベルは、主合同部分群 $K(M)$ の逆像。選んだ素点での還元が全射、など）と、次の、大きさの条件である。
+\textbf{条件}（欄と、\lean{BesselSeriesData.HasLevelAndSizeBounds}。印 \texttt{snap-20261202-10} で、この名前になった）は、構造の条件（レベルは、主合同部分群 $K(M)$ の逆像。選んだ素点での還元が全射、など）と、次の、大きさの条件である。
 \begin{center}
 \small
 \begin{tabular}{@{}p{0.24\linewidth}p{0.7\linewidth}@{}}
@@ -2729,7 +2729,7 @@ $\varrho$ と $k$ & $1000(2\varrho + 2)^9 \le k$、$\ (\varrho + 1)^7 \le k$、$
 \item $\mathrm{Cl}$：$U(X_0)$ の類の集合（レベルについての、両側剰余類）。$I$：各無限素点でベッセル系の座標を一つ選ぶ、選び方の集合。\textbf{源}は、座標 $(c, i) \in \mathrm{Cl} \times I$ のユークリッド空間 $\mathbb{C}^{\mathrm{Cl} \times I}$。$D_X = \#\mathrm{Cl}\cdot\#I$ を、その次元とする。
 \item $\bar{\mathsf G} = \prod_{i = 0, 1}\prod_wGL(k_w)$：選んだ素点 $w$ の剰余体の上の、一般線形群の積。
 \item $\nu > 0$：有理的な冪単の点の群の、共体積（式で与えた数）。
-\item $\mathcal{D}_{\mathrm{main}} = \dfrac{D_X^2}{\deg\cdot\mathrm{mass}}$（$\deg$ は、ベッセル系の次数の定数の積、$\mathrm{mass}$ は、標準格子の種についての $1/\#\mathrm{Aut}$ の和）。$\mathcal{D}_{\mathrm{id}} = \#\bar{R}_0\cdot D_X$（$\bar{R}_0$ は、ベッセル部分群の、$\bar{\mathsf G}$ での像）。
+\item $\mathcal{D}_{\mathrm{main}} = \dfrac{D_X^2}{\deg\cdot\mathrm{mass}}$（$\deg$ は、ベッセル系の次数の定数の積、$\mathrm{mass}$ は、標準格子の種についての $1/\#\mathrm{Aut}$ の和）。$\mathcal{D}_{\mathrm{id}} = \#\bar{R}_0\cdot D_X$（$\bar{R}_0$ は、ベッセル部分群の、格子の基底についての\textbf{有限アデールの点}の群の、$\bar{\mathsf G}$ での像。有理点の像ではない）。
 \end{itemize}
 \end{definition}
 
@@ -2738,9 +2738,9 @@ $\varrho$ と $k$ & $1000(2\varrho + 2)^9 \le k$、$\ (\varrho + 1)^7 \le k$、$
 \noindent\textbf{Lean のファイル}：\src{New/PoincareMap/Series/PoincareSeries.lean}、\src{New/PoincareMap/Map.lean}、\src{New/PoincareMap/Data/FillingDataAndTerms.lean}、\src{New/PoincareMap/AmplitudeBlocks/Moments.lean}。
 
 \begin{definition}[ポアンカレ写像、振幅の区画]\label{def:PM-map}
-\leanhead{\lean{MatchesGradedSpace}、\lean{petersson_poincare}、\lean{BesselSeriesData.amplitudeSum}、\lean{BesselSeriesData.HasAmplitudeBlocks}}{New/PoincareMap/Series/PoincareSeries.lean:69、New/PoincareMap/Map.lean:41、New/PoincareMap/Data/FillingDataAndTerms.lean:705、New/PoincareMap/AmplitudeBlocks/Moments.lean:41}
+\leanhead{\lean{BesselSeriesData.MatchesGradedSpace}、\lean{BesselSeriesData.MatchesGradedSpace.petersson_poincare}、\lean{BesselSeriesData.amplitudeSum}、\lean{BesselSeriesData.HasAmplitudeBlocks}}{New/PoincareMap/Series/PoincareSeries.lean:69、New/PoincareMap/Map.lean:41、New/PoincareMap/Data/FillingDataAndTerms.lean:705、New/PoincareMap/AmplitudeBlocks/Moments.lean:41}
 \begin{enumerate}[label=(\arabic*),nosep]
-\item エルミート空間 $V$（と、その次数付け、無限素点での型）が、充填データ $S$ に\textbf{合う}とき（\lean{MatchesGradedSpace}。条件は、これから書く）、\textbf{ポアンカレ写像}
+\item エルミート空間 $V$（と、その次数付け、無限素点での型）が、充填データ $S$ に\textbf{合う}とき（\lean{BesselSeriesData.MatchesGradedSpace}。条件は、これから書く）、\textbf{ポアンカレ写像}
 \[
   \mathcal{P} : \mathbb{C}^{\mathrm{Cl} \times I} \longrightarrow \mathcal{A}(V)
 \]
@@ -2758,7 +2758,7 @@ $\varrho$ と $k$ & $1000(2\varrho + 2)^9 \le k$、$\ (\varrho + 1)^7 \le k$、$
 \end{definition}
 
 \begin{theorem}[展開：ポアンカレ写像は、振幅の区画を持つ]\label{thm:PM-unfold}
-\leanhead{\lean{BesselSeriesData.Fits.petersson_poincare}、\lean{BesselSeriesData.hasAmplitudeBlocks_smul_of_inner_eq}}{New/PoincareMap/Map.lean:96、New/PoincareMap/AmplitudeBlocks/Moments.lean:64}
+\leanhead{\lean{BesselSeriesData.MatchesGradedSpace.petersson_poincare}、\lean{BesselSeriesData.hasAmplitudeBlocks_smul_of_inner_eq}}{New/PoincareMap/Map.lean:96、New/PoincareMap/AmplitudeBlocks/Moments.lean:64}
 $V$ が、条件を満たす充填データ $S$ に合うとする。$a = (c, i)$、$a' = (c', i')$、標準のレベルの元 $\kappa$ で、選んだ素点での還元が $s \in \bar{\mathsf G}$ のものについて
 \[
   \bigl\langle\kappa\cdot\mathcal{P}e_{a'},\ \mathcal{P}e_a\bigr\rangle \;=\; \mathrm{vol}(K)\cdot A(c, s, c')_{(i, i')}
@@ -2788,7 +2788,7 @@ $S$ を、条件を満たす充填データ、$\rho$ を、$\bar{\mathsf G}$ の
 
 \begin{theorem}[二次モーメント]\label{thm:PM-moment}
 \leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le}}{New/PoincareMap/SecondMoment.lean:203}
-$S$、$\rho$、$P$ を、定理~\ref{thm:PM-isometry} のとおりとする（$g_i$ は要らない）。このとき
+$S$、$\rho$、$P$ を、定理~\ref{thm:PM-isometry} のとおりとする（$g_i$ は要らない）。さらに、各無限素点のベッセル系が、局所の評価を満たすとする（\lean{BesselSeriesData.HasBesselLocalBounds}。ほぼ等長には無い仮定。中身は \ref{sec:PM-real}）。このとき
 \[
   \sum_{s \in \bar{\mathsf G}}\bigl\|P^*\rho(s)P\bigr\|_{\mathrm{HS}}^2 \;\le\; \frac{1 + 4\,b^{-4}}{1 - b^{-4}}\,\mathcal{D}_{\mathrm{main}}
 \]
