@@ -1239,6 +1239,41 @@ code-quality.md の 7.3.1（仮定の数から、結論の数を出す）の適�
 
 条件：五つの主定理、Statements は不変。`HeightLe` の定義は変えない。候補 121 の段 2 の分け直しと同時に行ってよい。量が多い（(a) だけで D を取る宣言 184）ので、(a) → (c) の順に、段ごとに印を。
 
+### 候補 123：ポアンカレ写像（New/PoincareMap）と張ること（New/Spanning）の配置。境目の引き直し、PoincareMap は全部 D なし（2026-12-02。人が決めた。調査は `study/notes/findings-poincaremap-structure.md`、`study/notes/findings-spanning-structure.md`。レーン B）
+
+人が決めたこと：
+- **境目**：二次モーメント定理の証明が二つのフォルダにまたがっているのをやめる。Spanning の主項・局所密度・二次モーメントの組み立て・正型の関数（`MainTerm`、`LocalDensities`、`SecondMoment/MomentBounds`、`Abstract/PositiveType`。約 9,000 行、D を取らない）を、PoincareMap が受け取る。Spanning は「少ない平行移動で張る」と定理 B だけ。
+- **PoincareMap の中は、全部 D なしにする。** D の全体は受け取らない。どうしても要るものは、仮定（充填データ `Filling` の欄と条件）として入れ、結論にもそれが現れる形でよい。
+- Spanning は D を取ってよい。最後（定理 B と、その直前の当てはめ）だけにできるなら、そうする。
+- どのフォルダも、候補 119〜121 と同じ形：一番上にゴール（出口）のファイル、主題ごとのサブディレクトリ、依存は一方向、別の所に置くべきものは基礎の側へ（Lib へは移さない）、使われていない宣言は消す。
+
+**段 1：境目と、PoincareMap の形。**（PoincareMap の調査の 5 節。依存のデータの上で、逆向きの辺 0・輪 0 を確かめてある。Lean では試していない）
+- PoincareMap の一番上：写像（一般の `Fits.poincareMap` と、内積・積分の式）、ほぼ等長（`HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp`）、二次モーメント（`HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le`。Spanning から受け取る）。どれも `Filling` の上の一般の定理。
+- サブディレクトリ（調査の案）：`Series/`、`AmplitudeBlocks/`、`MainTerm/`（Spanning から）、`RemainingTerms/`、`Terms/`、`Data/`、`LocalDensities/`、`RealPlace/`、`Abstract/`。依存は `Abstract` < `RealPlace` < `LocalDensities` < `Data` < `Terms` < {`RemainingTerms`、`MainTerm`} < `AmplitudeBlocks` < `Series`。`MainTerm` の中の分け方は、Spanning の調査の 6.1 節（BigCell、Localization、SiegelStep、GlobalSieve、FiniteSieve、Constants）。
+- 主題が混ざったファイルを分ける（PoincareMap の調査 4(d) の 9 か所、Spanning の調査 6.4）。宣言の上で使われていない import を外す（`FramesStandardLevel` の 2 本で `LocalDensities ⇄ Terms` の読み合いが消える）。
+
+**段 2：D を取る所（7 ファイル・107 宣言）を、PoincareMap の外へ。**
+- いま D を取るもの：D から `Filling` を作り `Fits`・`IsAdmissible` を確かめる所（`FillingData`、`FillingAdmissible`、`FrameMass`）、D の写像（`besselPeriod`、`poincareAt`、`besselPoint`、`besselForm`、`poincare`、`poincare_eq_poincareMap_comp`、`scaledPoincare`、`goodPoincare`、`levelRepresentation`）、D 版の出口（`hasAmplitudeBlocks_scaledPoincare`、`bad_types_rare`、`isNearIsometry_e₀_comp_scaledPoincare`、`finrank_targetForm_ne_zero`、`targetDim_pos`、`sum_hilbertSchmidtNorm_scaledPoincare_sq_le`）、`SeriesPeriod` の D の 8 宣言。
+- これらは、上界（写像の定義 6 宣言）、Spanning、下界（3 宣言）、主不等式（2 宣言）が使う。**置き場所は、レーンが案を出して、動かす前に報告**。こちらの案：D への当てはめだけの小さなフォルダを一つ（PoincareMap の上、上界と Spanning の下。名前は中身の数学で）。Spanning だけが使う D 版（二次モーメントの D 版、`isSpread_goodPoincare` の入力）は Spanning の当てはめのファイルへ。
+- 問い（報告を）：上界の `ProjectedPoincare*` を、任意の (g, t) の写像で述べられるか（シーソー `seesaw_identity` はすでに任意の (g, t)）。述べられれば、上界は D のベッセル系の構成（1,150 宣言）に依存しなくなる。下界の「目標 ≠ 0」（`finrank_targetForm_ne_zero`）は、ほぼ等長の全体に依存している。次元公式（`AutomorphicForm/GoodFormMultiplicities`）から直接出せるか。
+
+**段 3：基礎へ移すもの。**
+- `RemainingTerms` の `Lattices`（数体上のジーゲルの補題、判別式）と `AdelicMatrices` → `New/Lattice`。`BadTypes`（有限 GL の悪い型の割合。D・`Filling` を通らない部分）→ `New/YoungDiagram`。Spanning の `MainTerm/Frequencies` ＋ `absNorm_denominator_le` → `New/NumberTheory`。`Data.finrank_principalForm_spaceW` → `New/AutomorphicForm`。
+- `Periods`（離散系列の係数の周期、9 ファイル・5,271 行。下界も使う）は、新しい第一層のフォルダが要る。**作るかは人の判断待ち。いまは PoincareMap の中の独立したサブディレクトリにし、ほかから読まない形にしておく。**
+
+**段 4：定理 B と、出口の丸め（code-quality.md 7.3.1）。**
+- 定理 B `exists_le_finrank_iSup_map_goodPoincare` は、丸めた数（1 − 4/b²、5 log(1 + 2b²)）で渡している。「名前の付いた誤差（ε、余次元）から結論の数を出す」形にする：不足 16ε + #t·codim/d_T、個数 (5/2)(1 + log(1/(16ε)))·d_T。ε は、ほぼ等長の誤差と二次モーメントの誤差から決まる量のまま。
+- **2 倍の往復をやめる**：定理 B の中には #t·dim V ≤ … があるのに、#t·dim V_ram に弱めて渡し、主不等式が `finrank_sourceForm_le_two_mul` で 2 倍して戻している。#t·dim V のまま渡す。主不等式（`star_inequality`）の証明は直してよい。主張は不変。
+- 出口の ε：`isNearIsometry_piTensorElem_comp` の 5b⁻⁴（b⁻⁶ を b⁻⁴ に丸めて 4b⁻⁴ を足したもの）、`sum_secondMoment_le` の 1 + 6b⁻⁴（丸める前の (1+4u)/(1−u) は private の版にある）、`isSpread_goodPoincare` の (8b²)⁻¹、`hilbertSchmidtNorm_adjoint_comp_sq_le` の 2D_X。出どころの分かる量に。そのほかの丸めは、二つの調査の 8.1 節の表。
+- `Filling`・`IsAdmissible`・`BesselSystem` の欄の、b の冪で丸めた大きさの仮定（約 30 欄）を、欄を引数にする形に直すのは**大きい**。いまはやらない。まず、どの欄がどの定理で使われるかの表と、規模の見込みを報告。
+
+**段 5：使われていない宣言、名前と文字（7.5）。**
+- 消す：Spanning の 6 宣言（`bestGoodTranslateSubset`・`_spec` ほか。調査の 8.1 の 4 位）、PoincareMap の調査 6(d)。
+- 名前：`Filling`、`IsAdmissible`（Lib の `New.Period.IsAdmissible` と同じ名前）、`Fits`、`goodPoincare`、`bad_types_rare`（三つの事実の連言。分ける）、`EnoughForms`、`SpanningTheorem`、`EnergyEstimate`、`TopFloor`、`NamesLink`、`sieve`、`Climbing`、`Gains` など。D を取らないのに名前空間が `Data` のもの。文字 S・M・p・D・ε・t・T の重なり。主張の数学で付け直す（docstring に前の名前を残す）。
+- 型の中の直書きの数（`Fin (𝔰.k - (6 * 𝔰.ϱ + 13))` など）に、意味の分かる名前を。
+
+条件：五つの主定理、Statements は不変。上界・下界・主不等式が使う宣言の署名を変える時、D への当てはめの置き場所を決める時は、先に報告。段 1 → 2 → 3 → 4 の順に、段ごとに印を。候補 122（良いひねり）とは触る所が重ならない。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。

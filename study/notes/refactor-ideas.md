@@ -1167,3 +1167,7 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 ## 2026-12-02 の追記：候補 122（良いひねりから D を外す）
 
 人の考え：ガロア表現 (a)・ひねりの定理 (b)・リベの方法 (c) は、持ち上げ一つについての一般の話で、D は最後の当てはめだけに使う。道具 `data_dependence.py` で出口の閉包を調べた：対象（`DescentPair`、`Attached`）はすでに D なし。(a) が D から使うのは、階数の関係、レベル M の二つの素数と選んだ素点、重さの隙間。(c) はそれに加えて、数の間の不等式（主に `CrystallineDefect`）、重さの二つの値と b の素点、`chosenGroupOrder`。レベル N はほぼ使わない。依頼の文は `refactor-handoff.md` の候補 122。人が決めた：GoodTwists の中は全部 D なし。当てはめは下界へ移す。
+
+## 2026-12-02 の追記：候補 123（PoincareMap と Spanning の配置）
+
+二つの調査（`findings-poincaremap-structure.md`、`findings-spanning-structure.md`）から、人が決めた：境目は二次モーメント定理の外側（Spanning の主項・局所密度・組み立てを PoincareMap へ）。PoincareMap の中は全部 D なし（仮定は `Filling` とその条件で入れる）。Spanning は D を取ってよいが、最後だけにできるならそうする。D への当てはめ（7 ファイル・107 宣言）の置き場所は、レーンの案の報告を待つ。`Periods` の新しいフォルダは人の判断待ち。定理 B の丸めと 2 倍の往復を外す。`Filling` の欄の丸めは大きいので、まず表と規模の報告だけ。
