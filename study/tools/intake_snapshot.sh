@@ -22,7 +22,8 @@ set -e
 TAG="$1"; BUILD=0; [ "$2" = "--build" ] && BUILD=1
 [ -n "$TAG" ] || { echo "使い方：sh study/tools/intake_snapshot.sh <印> [--build]"; exit 2; }
 T=study/tools
-DOCS="study/notes/mainproof.tex study/notes/endgame-grh.tex study/notes/theoremA.tex"
+# mainproof.tex は、2026-12-02 で更新を止めた（古い版）。名前と場所の付け替えも、もうしない
+DOCS="study/notes/endgame-grh.tex study/notes/theoremA.tex"
 EDDOCS="grh-refactored/README.md grh-refactored/GUIDE.md grh-refactored/INDEX.md grh-refactored/CONTENTS.md"
 URL=https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/
 say() { echo; echo "== $*"; }
