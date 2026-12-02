@@ -1056,7 +1056,7 @@ theorem indexAtLe_normalizedPoincare (ι : PrimePadicIso) (t : Finset D.chosenGL
 7. 上限ノルムから二乗和のノルムへ（`normSqAt_projectedPoincare_le` の中の `exp (x ^ 30)` と、`x ^ 30 + 4 log #Ḡ ≤ x ^ 99`）：2 の補題の右辺を、`Nat.card (StdClasses …) * (Nat.card D.chosenGL) ^ 4` を掛けた形で述べ、`x ^ 99` に丸めるのは 3 の系で。
 8. 係数の組の条件の中の定数：`IsWeakChainDatum` の `exp (x ^ 60)`、`IsChainDatum` の `M ^ (3 f m n_m²)`。構造体の中に、丸めた上界が入っている。**これは調査だけ**：上界を構造体の引数にする（`IsWeakChainDatum ϑ B Ψ` の類）と、どこに響くか（シーソー恒等式の主張、`expandedChainDatum_spec`、割り切れ方の側）。報告を見て、人が決める。
 
-**出口**：`span_short_integralRamified_eq_top`（定理 A(a)。`fa(log b)⁴`）と、`Statements.lean` が引く主張は、変えない。丸めの不等式（`le_of_hasLogBound` を使う所）が、出口の近くの、少数の場所に集まる。
+**出口**（2026-12-02 に人が足した）：**定理 A(a) の主張 `span_short_integralRamified_eq_top` そのものも、変えてよい。** `fa(log b)⁴` に丸めた形でなく、しきい値を引数にし、誤差を自然な量のまま（か、少数の名前の付いた量の和）で述べた形を、定理 A(a) とする案を検討する。丸めるのは、使う側（`star_inequality`）で、定数を使う時にする。定理 A(a)・A(b)・定理 C は、`Main.lean`・`Statements.lean` には出てこない（snap-20261202-4 で確かめた）ので、五つの主定理の主張には響かない。変える場合は、前の形と新しい形を、報告に並べて書く。丸めの不等式（`le_of_hasLogBound` を使う所）が、主不等式の証明の近くの、少数の場所に集まるのが目標。
 
 **順序と重なり**：4・5 は候補 107 の第三段と一緒に。2・3・7 は候補 109 の第三段（`ProjectedPoincareNorm`、`NormalizedPoincare`、`MainInequality` に触る）と同じファイルなので、順序は任せる。1 は独立。**受け入れ**：主定理の主張と公理は不変。Lib に変更なし。途中の補題の主張が変わるのは構わない（何をどう変えたかを、報告に表で）。
 
