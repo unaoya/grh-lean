@@ -592,8 +592,10 @@ New.AutomorphicForm.FormSpaces.ClassNumberBounds
 New.AutomorphicForm.FormSpaces.GoodFormMultiplicities
 New.AutomorphicForm.FormSpaces.GoodLevelDimension
 New.AutomorphicForm.FormSpaces.GoodProjection
+New.AutomorphicForm.FormSpaces.HeckeAlgebra
 New.AutomorphicForm.FormSpaces.HeckeEigensystems
 New.AutomorphicForm.FormSpaces.PrincipalForms
+New.AutomorphicForm.FormSpaces.PrincipalHeckeActions
 New.AutomorphicForm.FormSpaces.PrincipalLevelDimension
 New.AutomorphicForm.FormSpaces.PrincipalLevelTrace
 New.AutomorphicForm.Forms
@@ -716,9 +718,11 @@ New.GoodTwists.Denominators.RibetOperators
 New.GoodTwists.Denominators.TaylorWilesPlaces
 New.GoodTwists.Denominators.TraceRelations
 New.GoodTwists.LiftRepresentations.AttachedRepresentations
+New.GoodTwists.LiftRepresentations.AuxiliaryInertia
 New.GoodTwists.LiftRepresentations.BaseLevelOfLabel
 New.GoodTwists.LiftRepresentations.CrystallineDefect
 New.GoodTwists.LiftRepresentations.JumpBounds
+New.GoodTwists.LiftRepresentations.LatticeMatrices
 New.GoodTwists.LiftRepresentations.LevelAndWeights
 New.GoodTwists.LiftRepresentations.LocalLattices
 New.GoodTwists.LiftRepresentations.MainPairSummands
@@ -790,6 +794,7 @@ New.JetEstimates.Sharpness.PowerSeriesCopies
 New.JetEstimates.Sharpness.ResolutionForms
 New.JetEstimates.Size
 New.JetEstimates.Size.GaloisJetBounds
+New.LinearAlgebra.AdjugateConjugation
 New.LinearAlgebra.BlockMatrices
 New.LinearAlgebra.CommutingProjections
 New.LinearAlgebra.CoordinateRestriction
@@ -805,6 +810,7 @@ New.LinearAlgebra.LeviSchur.LeviSchurAlgebra
 New.LinearAlgebra.LeviSchur.LocalPolynomialDensity
 New.LinearAlgebra.LeviSchur.PolynomialConjugation
 New.LinearAlgebra.LeviSchur.TensorProductFunctionals
+New.LinearAlgebra.MinorNorm
 New.LinearAlgebra.TheoremB
 New.LinearAlgebra.ValuationMatrices
 New.LinearAlgebra.WeightedTriangleChains
@@ -889,7 +895,6 @@ New.LowerBound.RegularFamily.Twisting.LValueSystems
 New.LowerBound.RegularFamily.Twisting.MainSummands
 New.LowerBound.RegularFamily.Twisting.TwistingTheorem
 New.LowerBound.TheoremC
-New.LowerBound.TwistRatios.TwistedValueHeightBound
 New.Main
 New.MainInequality.Application.PoincareSpanningInputs
 New.MainInequality.Application.SecondMoment
@@ -908,6 +913,7 @@ New.NumberTheory.Fields.ChosenPlaces.PadicGeneratorNorm
 New.NumberTheory.Fields.ChosenPlaces.TwistConductorPlaces
 New.NumberTheory.Fields.CriticalPairs
 New.NumberTheory.Fields.CyclotomicDifferent
+New.NumberTheory.Fields.CyclotomicFrames
 New.NumberTheory.Fields.DataExistence.BehrendPlaces
 New.NumberTheory.Fields.DataExistence.DataScales
 New.NumberTheory.Fields.DataExistence.Existence
@@ -915,6 +921,7 @@ New.NumberTheory.Fields.DataExistence.LevelRange
 New.NumberTheory.Fields.DataExistence.PrimeWindowNorms
 New.NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds
 New.NumberTheory.Fields.FieldSizes.JetSizeBound
+New.NumberTheory.Fields.FiniteImageTrace
 New.NumberTheory.Fields.FrequencySums
 New.NumberTheory.Fields.FrobeniusCycleArithmetic
 New.NumberTheory.Fields.FrobeniusCycles
@@ -929,6 +936,7 @@ New.NumberTheory.Fields.ModulusCardinality
 New.NumberTheory.Fields.PadicPlaces
 New.NumberTheory.Fields.PrimeDecomposition
 New.NumberTheory.Fields.PrimePartners
+New.NumberTheory.Fields.QuadraticPrimeValuations
 New.NumberTheory.Fields.SplitLevel.EmbeddedMatrices
 New.NumberTheory.Fields.SplitLevel.MatrixReduction
 New.NumberTheory.Fields.SplitLevel.ResidueData
@@ -1079,9 +1087,8 @@ New.PoincareMap.Terms.Cutoffs.CutoffIntegral
 New.PoincareMap.Terms.Cutoffs.Packing
 New.PoincareMap.Terms.Cutoffs.ReducedPoints
 New.PoincareMap.Terms.Cutoffs.SecondMoment
-New.ProductFormula.Basic
 New.ProductFormula.Colength
-New.ProductFormula.ModulusPowers
+New.ProductFormula.CoordinateMinors
 New.ProductFormula.PrimePadicIso
 New.ProductFormula.ProductFormula
 New.ProductFormula.RationalProductFormula
@@ -1130,8 +1137,7 @@ New.ThetaFunction.ThetaProducts.JetRing
 New.ThetaFunction.ThetaProducts.NormalForm
 New.ThetaFunction.ThetaProducts.ProductJetIntegrality
 New.ThetaFunction.ThetaProducts.Resolution
-New.ThetaFunction.TightFrames.Basic
-New.ThetaFunction.TightFrames.ShortVectors
+New.ThetaFunction.TightFrames.UnitLinearForm
 New.ThetaLift.Chains.AdmissibleTranslateCombinations
 New.ThetaLift.Chains.BlockNumbers
 New.ThetaLift.Chains.FlipScale

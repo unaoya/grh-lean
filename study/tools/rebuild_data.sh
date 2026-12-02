@@ -65,7 +65,7 @@ run bound_comp      $PY $T/bound_composition.py $D 全部 $UP $LO $D/bound-compo
 run bound_comp_def  $PY $T/bound_composition.py $D 定義の中の定理を除く $UP $LO $D/bound-composition-def.md
 run slice           $PY $T/slice_report.py $D New.TwistedLattice New.TwistedLattice.CovolumeLe,New.TwistedLattice.SignedIndexAtLe,New.TwistedLattice.volume New.star_inequality,New.Data.integral_forms_long_of_signedIndexAtLe,New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top $D/slice-twisted-lattice.md
 echo "== main-term-frontier" >> "$LOG"
-$PY $T/common_frontier.py $D 全部 Data.weylNormSq_compositeLift_le,Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum Data.heightLe_inv_ratio new > $D/main-term-frontier.md 2>> "$LOG" || FAIL="$FAIL main-term-frontier"
+$PY $T/common_frontier.py $D 全部 Data.weylNormSq_compositeLift_le,Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum Data.norm_padic_normalizedMainPairReciprocal_le new > $D/main-term-frontier.md 2>> "$LOG" || FAIL="$FAIL main-term-frontier"
 
 # 版の名前を受け取る道具
 for t in contract_graph deduction_layer e1_layers e3_parts galois_entry hypothesis_uses jet_estimates_graph jet_to_bounds \
@@ -103,9 +103,9 @@ run lo-e4 $PY $T/upper_to_e3.py --edition $ED --roots $LO --targets $A4 --out lo
 # 根の直接の入力と、その下の大きさ（下界 C と、その下の定理）
 MK="e1 e2 e4 New.exists_isRegularFamily"
 run c-inputs $PY $T/direct_inputs.py $ED $LO --marks $MK --min-closure 500 --out c-inputs
-run volratio-inputs $PY $T/direct_inputs.py $ED New.Data.heightLe_chainDeterminant_one_div --marks $MK --min-closure 500 --out volratio-inputs
-run single-inputs $PY $T/direct_inputs.py $ED New.Data.heightLe_liftDeterminant_ratio --marks $MK --min-closure 500 --out single-inputs
-run cost-inputs $PY $T/direct_inputs.py $ED New.Data.heightLe_liftDeterminant_ratio --marks $MK --min-closure 500 --out cost-inputs
+run volratio-inputs $PY $T/direct_inputs.py $ED New.Data.norm_padic_normalizedChainVolumeReciprocal_le --marks $MK --min-closure 500 --out volratio-inputs
+run single-inputs $PY $T/direct_inputs.py $ED New.Data.norm_padic_normalizedLiftVolumeReciprocal_le --marks $MK --min-closure 500 --out single-inputs
+run cost-inputs $PY $T/direct_inputs.py $ED New.Data.norm_padic_normalizedLiftVolumeReciprocal_le --marks $MK --min-closure 500 --out cost-inputs
 run aux-inputs $PY $T/direct_inputs.py $ED New.Data.span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer --marks $MK --min-closure 500 --out aux-inputs
 
 # 主要な量が主張に現れる宣言（量と注記は quantities.json）

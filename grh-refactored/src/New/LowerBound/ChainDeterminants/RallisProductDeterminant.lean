@@ -385,37 +385,6 @@ lemma exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant :
   rw [mul_right_comm, ← hc]
   simpa [chainDeterminant, liftDeterminant] using congrArg (fun z : ℂ ↦ (‖z‖ : ℂ)) h_eq
 
-/-- There is an integer `e` such that, for every twist `ϑ` whose first `m` powers are twists, the
-ratio `chainDeterminant ϑ / chainDeterminant 1` is `(normQ ϑ ^ (e / 2) * ∏_{1 ≤ i < j ≤ m}
-quotientRatio i j ϑ) ^ targetDim` times the product over `1 ≤ j ≤ m` of the ratios
-`liftDeterminant ϑ j / liftDeterminant 1 j`. -/
-theorem exists_div_chainDeterminant_one_eq :
-    ∃ e : ℤ, ∀ ϑ : D.MFoldTwist,
-      D.chainDeterminant ϑ / D.chainDeterminant 1 =
-        (((ϑ.normQ : ℝ) ^ (e / 2 : ℝ) *
-            ∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j ϑ : ℝ) : ℂ) ^ D.targetDim *
-          ∏ j ∈ Icc 1 D.m, D.liftDeterminant ϑ j / D.liftDeterminant 1 j := by
-  obtain ⟨C, e, hC, h_volume⟩ := D.exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant
-  refine ⟨e, fun ϑ ↦ ?_⟩
-  -- Divide by the identity for `ϑ = 1`, where the norm of the level and the ratios are `1`.
-  have h_one : D.chainDeterminant 1 = C ^ D.targetDim * ∏ j ∈ Icc 1 D.m, D.liftDeterminant 1 j := by
-    simp [h_volume, D.prod_quotientRatio_one, toAutChar_one_and_toTwist_one_and_Q_one]
-  rw [h_volume ϑ, h_one, prod_div_distrib, Complex.ofReal_mul, mul_pow, mul_assoc,
-    mul_div_mul_left _ _ (by simp [hC.ne']), mul_div_assoc]
-
-/-- Let `θ` be a family of twists indexed by the isomorphisms `ι : ℂ ≃ ℚ̄_p` for primes `p`, with
-small ratios: `normQ (θ ι)`, the product of the norms of the places of the twist, is prime to `p`,
-and for every ramified pair the inverse ratios of L-values at the powers `(θ ι) ^ (±j)`,
-`1 ≤ j ≤ m`, have height at most `D.x₁`, the second cut-off of the data. Then the inverses of `normQ
-^ (e / 2) * ∏_{1 ≤ i < j ≤ m} quotientRatio i j` at the `θ ι` form a family of height at most
-`(m.choose 2) * D.t * D.x₁`. -/
-lemma HasCoprimeModuliAndInverseRatioBounds.heightLe_inv_rpow_mul_prod_quotientRatio_choose_two {D : Data P}
-    {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.HasCoprimeModuliAndInverseRatioBounds θ D.regularRatioLogBound) (e : ℤ) :
-    HeightLe (↑(D.m.choose 2) * (D.t * D.x₁)) fun ι : PrimePadicIso ↦
-      ((((θ ι).normQ : ℝ) ^ (e / 2 : ℝ) *
-        ∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j (θ ι) : ℝ) : ℂ)⁻¹ := by
-  simpa only [prod_sigma', card_sigma_Ioc] using hθ.heightLe_inv_rpow_mul_prod e
-    (s := (Ioc 0 D.m).sigma fun i : ℕ ↦ Ioc i D.m) fun x hx ↦ D.isRamifiedRatio_of_mem_sigma hx
 
 end
 

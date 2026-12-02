@@ -1,6 +1,7 @@
 module
 
 public import New.GoodTwists.LiftRepresentations.SelmerHypotheses
+public import New.GoodTwists.LiftRepresentations.LatticeMatrices
 public import New.ThetaLift.PairLifts.AlgebraicPart
 public import New.NumberTheory.Fields.ChosenPlaces.CriticalPairRamification
 public import New.ThetaLift.PairLifts.CharacterLiftNorm
@@ -65,16 +66,7 @@ lemma not_isRoot_one_scaleRoots_inv {K : Type*} [Field K] {q : K[X]} {y : Kˣ}
 
 end LabelRoots
 
-/-!
-## Divisors of the chosen group order, places above p₀ and p₁, and lattices
-
-* `New.Selmer.levelPrime_pow_sub_one_dvd_chosenGroupOrder`,
-  `New.Selmer.ellVal_levelPrime_pow_sub_one_le`: with `p_i = D.levelPrime i`, the number
-  `p_i ^ d - 1` divides `New.Data.chosenGroupOrder` for `1 ≤ d ≤ r t`, which bounds its `p`-adic
-  valuation.
-* `New.Selmer.IsLatticeIn.exists_algHom` and its companions: a lattice `u` in `R` has the same
-  determinants and traces as `R`, is trivial where `R` is, and is continuous if `R` is.
--/
+/-! ## Rounding a finite valuation -/
 
 section CrudeBounds
 
@@ -86,7 +78,8 @@ attribute [local instance low] Fintype.ofFinite
 noncomputable def primePowDivisibilityBound {p : ℕ} [ThePrime p] (x : PadicAlgCl p) : ℕ :=
   ⌈(ellVal x).toReal⌉₊
 
-/-- Rounding up a finite valuation gives an upper bound. -/
+/-- For nonzero `x`, its valuation is at most `⌈(ellVal x).toReal⌉₊`. Nonzeroness makes
+`ellVal x` finite, so the ceiling in `primePowDivisibilityBound` bounds it. -/
 lemma ellVal_le_primePowDivisibilityBound {p : ℕ} [ThePrime p] {x : PadicAlgCl p} (hx : x ≠ 0) :
     ellVal x ≤ (primePowDivisibilityBound x : ENNReal) := by
   have h_finite : ellVal x ≠ ⊤ := by simpa [ellVal] using hx
@@ -94,70 +87,6 @@ lemma ellVal_le_primePowDivisibilityBound {p : ℕ} [ThePrime p] {x : PadicAlgCl
   simpa only [ENNReal.toReal_natCast, primePowDivisibilityBound] using Nat.le_ceil (ellVal x).toReal
 
 end CrudeBounds
-
-section LatticeMatrices
-
-open Matrix Topology
-
-variable {p : ℕ} [ThePrime p] {O : CoeffRing p} {G : Type} [Group G]
-  {n : Type} [Fintype n] [DecidableEq n]
-  {R : G →* GL n (PadicAlgCl p)} {u : G →* Matrix n n O}
-
-/-! ### Lattices in a representation -/
-
-/-- Include the entries into the algebraic closure and conjugate by the supplied matrix. -/
-noncomputable def latticeMatrixMap (Q : ConjAct (GL n (PadicAlgCl p))) :
-    Matrix n n O →ₐ[O] Matrix n n (PadicAlgCl p) :=
-  (MulSemiringAction.toAlgHom O _ Q).comp (Algebra.ofId O (PadicAlgCl p)).mapMatrix
-
-/-- The entry inclusion and conjugation preserve the representation, determinant and trace. -/
-lemma latticeMatrixMap_spec (Q : ConjAct (GL n (PadicAlgCl p)))
-    (hQ : ∀ g : G, Q⁻¹ • (R g).val = (u g).map O.val.val) :
-    Function.Injective (latticeMatrixMap (O := O) Q) ∧
-      (∀ g : G, latticeMatrixMap Q (u g) = R g) ∧
-      ∀ A : Matrix n n O, (latticeMatrixMap Q A).det = A.det.val ∧
-        (latticeMatrixMap Q A).trace = A.trace.val := by
-  refine ⟨(MulAction.injective Q).comp (map_injective Subtype.coe_injective),
-    fun g ↦ (eq_inv_smul_iff (g := Q)).1 (hQ g).symm, fun A ↦ ?_⟩
-  let q : GL n (PadicAlgCl p) := ConjAct.ofConjAct Q
-  change (q.val * A.map O.val.val * q⁻¹.val).det = _ ∧ (q.val * A.map O.val.val * q⁻¹.val).trace = _
-  rw [det_units_conj, trace_units_conj]
-  simp [trace, det_apply]
-
-/-- If u is a lattice in R over O (`New.Selmer.IsLatticeIn`: R is conjugate to the image of u over
-ℚ̄_p), some injective O-algebra map F from matrices over O to matrices over ℚ̄_p sends u(g) to R(g)
-and preserves determinants and traces. -/
-lemma IsLatticeIn.exists_algHom (h : IsLatticeIn R u) :
-    ∃ F : Matrix n n O →ₐ[O] Matrix n n (PadicAlgCl p),
-      -- (a) `F` is injective and carries `u` to `R`
-      Function.Injective F ∧
-      (∀ g : G, F (u g) = R g) ∧
-      -- (b) `F` keeps determinants and traces
-      ∀ A : Matrix n n O, (F A).det = A.det.val ∧ (F A).trace = A.trace.val := by
-  obtain ⟨Q : ConjAct (GL n (PadicAlgCl p)), hQ⟩ := h
-  obtain ⟨h_inj, h_map, h_det_trace⟩ := latticeMatrixMap_spec Q hQ
-  exact ⟨latticeMatrixMap Q, h_inj, h_map, h_det_trace⟩
-
-/-- A lattice in a continuous representation is continuous. -/
-lemma IsLatticeIn.continuous [TopologicalSpace G] (h : IsLatticeIn R u)
-    (hR : Continuous R) : Continuous u := by
-  -- After the embedding of the entries, `u` is a fixed conjugate of `R`.
-  obtain ⟨Q, hQ⟩ := h
-  exact IsInducing.subtypeVal.matrix_map.continuous_iff.2 (.congr (by fun_prop) hQ)
-
-/-- A lattice in `R` is trivial wherever `R` is trivial. -/
-lemma IsLatticeIn.eq_one (h : IsLatticeIn R u) {g : G} (hg : R g = 1) : u g = 1 := by
-  obtain ⟨F, hF_inj, hF_u, -⟩ := h.exists_algHom
-  exact hF_inj (by simp [hF_u, hg])
-
-/-- If `u` is a lattice in `R` (`IsLatticeIn R u`), then for every `g` in `G` the trace of
-`u g`, read in `ℚ̄_p`, equals the trace of `R g`. -/
-lemma IsLatticeIn.trace_eq (h : IsLatticeIn R u) (g : G) :
-    (u g).trace.val = (R g).val.trace := by
-  obtain ⟨F, -, hF_u, hF_inv⟩ := h.exists_algHom
-  rw [← hF_u, (hF_inv _).2]
-
-end LatticeMatrices
 
 end New.Selmer
 
@@ -202,6 +131,38 @@ lemma New.Selmer.coeff_zero_mul_coeff_star {n M : Type} [Fintype n]
   rw [h_zero, h_first, h_star, ← h_one]
   ring
 
+/-- Pulling back along complex conjugation transports attachment to the Hecke polynomials
+at the conjugate places. -/
+private lemma New.Selmer.attached_conjGal_star {p : ℕ} [ThePrime p] [PadicIso p]
+    [EmbeddedNumberField E] {n : Type} [Fintype n] [DecidableEq n] {Q : FinPlace E → ℂ[X]}
+    {r : GalRep p E n} (hr : Attached Q r) :
+    Attached (fun w : FinPlace E ↦ Q (star w)) r conjGal := by
+  have h_open : Topology.IsOpenEmbedding (conjGal (E := E)) :=
+    (Homeomorph.mk ⟨_, _, conjGal_conjGal, conjGal_conjGal⟩).isOpenEmbedding
+  refine ⟨hr.continuous, hr.isTraceNondeg, h_open.isOpenMap, fun η hη ↦ ?_⟩
+  refine (eventually_mostFrobenii_of_isOpenEmbedding h_open star
+    (hr.eventually_norm_coeff_le hη)).mono fun y hy x hx ↦ ?_
+  -- If `conjGal x` is Frobenius at `y.place`, then `x` is Frobenius at `star y.place`.
+  let y' : FrobeniusDatum E :=
+    ⟨star y.place, conjPlace y.valuationSubring, x, by simp [y.prime_q],
+      y.isPlaceOver.conjPlace_star, by simpa [← hx] using y.isFrob_inv.conjPlace_conjGal⟩
+  exact hy y' (by simp [y']) hx x rfl
+
+/-- At most Frobenius data, the coefficients at conjugate places satisfy the Hecke
+duality relation with the inverse cyclotomic character of the Frobenius element. -/
+private lemma New.Selmer.eventually_hecke_coeff_zero_mul_coeff_star {p : ℕ} [ThePrime p] [PadicIso p]
+    [EmbeddedNumberField E] {n M : Type} [Fintype n] [DecidableEq n] {f : Gf E n → M → ℂ}
+    {Q : FinPlace E → ℂ[X]} (h_eigen : IsEigenform f Q) {k : ℕ} (h_card : card n = k + 1) :
+    ∀ᶠ y in mostFrobenii E, ιℓ ((Q y.place).coeff 0) * ιℓ ((Q (star y.place)).coeff k) =
+      cyclotomicInv p _ (PadicAlgCl p) y.frob ^ k * ιℓ ((Q y.place).coeff 1) := by
+  refine eventually_mostFrobenii
+    (h_eigen.2.and <| (eventually_notMem_star_notMem p ∅).and
+      (star_injective.tendsto_cofinite h_eigen.2))
+    fun y ⟨h_eig, ⟨_, _, hℓ⟩, h_eig'⟩ ↦ ?_
+  have h_coeff := congrArg ιℓ
+    (coeff_zero_mul_coeff_star h_eigen.1 h_card (h_eig y.prime_q) (h_eig' (by simp [y.prime_q])))
+  simpa [cyclotomicInv_frob y hℓ] using h_coeff
+
 /-- Let f be an eigenform in rank n for the system Q of Hecke polynomials (`New.IsEigenform`), and
 let r be an p-adic Galois representation attached to Q. Then r satisfies
 `New.Selmer.IsConjSelfDual`: it is continuous, has non-degenerate trace form, and is conjugate
@@ -217,30 +178,8 @@ lemma New.Selmer.isConjSelfDual_of_attached {p : ℕ} [ThePrime p] [PadicIso p] 
   rcases h_card : card n with _ | k
   · -- In rank `0` both traces vanish.
     simp_all [card_eq_zero_iff]
-  -- `conjGal` is a homeomorphism that carries Frobenius elements at `w` to Frobenius elements at
-  -- `star w`, so `r`, read through `conjGal`, is attached to the system `w ↦ Q (star w)`.
-  have h_open : Topology.IsOpenEmbedding (conjGal (E := E)) :=
-    (Homeomorph.mk ⟨_, _, conjGal_conjGal, conjGal_conjGal⟩).isOpenEmbedding
-  have h_conj : Attached (fun w : FinPlace E ↦ Q (star w)) r conjGal := by
-    refine ⟨hr.continuous, hr.isTraceNondeg, h_open.isOpenMap, fun η hη ↦ ?_⟩
-    refine (eventually_mostFrobenii_of_isOpenEmbedding h_open star
-      (hr.eventually_norm_coeff_le hη)).mono fun y hy x hx ↦ ?_
-    -- If `conjGal x` is Frobenius at `y.place`, then `x` is Frobenius at `star y.place`.
-    let y' : FrobeniusDatum E :=
-      ⟨star y.place, conjPlace y.valuationSubring, x, by simp [y.prime_q],
-        y.isPlaceOver.conjPlace_star, by simpa [← hx] using y.isFrob_inv.conjPlace_conjGal⟩
-    exact hy y' (by simp [y']) hx x rfl
-  -- For most Frobenius elements `w` is prime to `p`, so `cyclotomicInv` takes the value `w.q`, and
-  -- `coeff_zero_mul_coeff_star` applies.
-  have h_ev : ∀ᶠ y in mostFrobenii E, ιℓ ((Q y.place).coeff 0) * ιℓ ((Q (star y.place)).coeff k) =
-      cyclotomicInv p _ (PadicAlgCl p) y.frob ^ k * ιℓ ((Q y.place).coeff 1) := by
-    refine eventually_mostFrobenii
-      (h_eigen.2.and <| (eventually_notMem_star_notMem p ∅).and
-        (star_injective.tendsto_cofinite h_eigen.2))
-      fun y ⟨h_eig, ⟨_, _, hℓ⟩, h_eig'⟩ ↦ ?_
-    have h_coeff := congrArg ιℓ
-      (coeff_zero_mul_coeff_star h_eigen.1 h_card (h_eig y.prime_q) (h_eig' (by simp [y.prime_q])))
-    simpa [cyclotomicInv_frob y hℓ] using h_coeff
+  have h_conj := attached_conjGal_star hr
+  have h_ev := eventually_hecke_coeff_zero_mul_coeff_star (p := p) h_eigen h_card
   -- Along Frobenius elements tending to `g`, the coefficients tend to those of the characteristic
   -- polynomials.
   have h_lim : (r g).val.charpoly.coeff 0 * (r (conjGal g)).val.charpoly.coeff k =

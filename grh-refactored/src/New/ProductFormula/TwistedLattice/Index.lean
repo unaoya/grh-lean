@@ -1,7 +1,7 @@
 module
 
 public import New.ProductFormula.Colength
-public import New.ProductFormula.Basic
+public import New.ProductFormula.PrimePadicIso
 public import New.ProductFormula.TwistedLattice.Basic
 
 /-!

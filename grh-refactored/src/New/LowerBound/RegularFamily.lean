@@ -10,18 +10,6 @@ public import New.LowerBound.RegularFamily.TwistAtOnePrime
 
 open New Selmer Submodule Data GaloisRep Polynomial Multiset Finset Real
 
-/-- The primewise inverse-ratio estimates give a height using their sum and unit multiplier. -/
-lemma New.Data.HasCoprimeModuliAndInverseRatioBounds.height_le {P : Parameters} {D : Data P}
-    {θ : PrimePadicIso → D.MFoldTwist} (h : D.HasCoprimeModuliAndInverseRatioBounds θ D.regularRatioLogBound)
-    (j : D.LiftIndex) (p : D.CriticalPair) (s : ℤˣ) (hp : p.IsRamified) :
-    HeightLe D.regularRatioLogSumBound
-      (fun ι : PrimePadicIso ↦
-        let ξ := ((θ ι).powTwist j).toTameChar
-        (p.character.lValueNormRatio (ξ.toAutChar ^ (s : ℤ))
-          {w : FinPlace D.E | D.IsChosen w} ξ.Q p.z : ℂ)⁻¹) := by
-  refine HeightLe.of_le D.sum_regularRatioLogBound_le fun ι ↦ ?_
-  simpa only [Data.CriticalPair.ratio] using h.norm_inv_ratio_le ι j p s hp
-
 /-- At every prime and embedding, the members of the family satisfy the specified
 local allowances for inverse ratios, projections to all lifts and main-pair pairings. -/
 lemma New.exists_isRegularFamily {P : Parameters} (D : Data P) :

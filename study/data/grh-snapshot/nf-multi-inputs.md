@@ -4,10 +4,11 @@
 
 | モジュール | 宣言 | 行数 |
 |---|---:|---:|
-| `ThetaFunction.CurveTheta.Exponent` | 49 | 527 |
+| `ThetaFunction.CurveTheta.Exponent` | 41 | 479 |
 | `ThetaFunction.ThetaProducts.NormalForm` | 14 | 337 |
-| `ThetaFunction.CurveTheta.FrobeniusCongruence` | 15 | 214 |
+| `ThetaFunction.CurveTheta.FrobeniusCongruence` | 8 | 140 |
 | `Setting.FieldTower` | 28 | 128 |
+| `NumberTheory.Fields.QuadraticPrimeValuations` | 15 | 122 |
 | `ThetaFunction.ThetaProducts.Resolution` | 13 | 106 |
 | `NumberTheory.Fields.CyclotomicDifferent` | 15 | 105 |
 | `Setting.FieldsAndPlaces` | 15 | 84 |

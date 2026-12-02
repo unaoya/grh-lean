@@ -59,22 +59,22 @@
  },
  "covol": {
   "label": "素数ごとのひねり（積公式）",
-  "name": "New.TwistedLattice.covolume_add_index_nonneg_of_signedIndexAtLe",
+  "name": "New.TwistedLattice.norm_padic_mul_det_gram_one_le_of_volume_mul_eq",
   "group": "下界"
  },
  "vol": {
   "label": "体積の比",
-  "name": "New.Data.heightLe_chainDeterminant_one_div",
+  "name": "New.Data.norm_padic_normalizedChainVolumeReciprocal_le",
   "group": "下界"
  },
  "lift1": {
   "label": "一本の持ち上げの体積の比",
-  "name": "New.Data.heightLe_liftDeterminant_ratio",
+  "name": "New.Data.norm_padic_normalizedLiftVolumeReciprocal_le",
   "group": "下界"
  },
  "ratio": {
   "label": "主な組の L 値の比",
-  "name": "New.Data.heightLe_inv_ratio",
+  "name": "New.Data.norm_padic_normalizedMainPairReciprocal_le",
   "group": "下界"
  },
  "twist": {
@@ -258,10 +258,6 @@
   "label": "",
   "name": "New.FrobeniusCycle.elementary_divisors"
  },
- "HeightLe": {
-  "label": "",
-  "name": "New.HeightLe"
- },
  "sum_chain_eq_sum_kernelProduct": {
   "label": "",
   "name": "New.IsJointlyInvariant.sum_chain_eq_sum_kernelProduct"
@@ -427,7 +423,7 @@
  },
  "e2height": {
   "label": "ひねらない、正規化された組の持ち上げのノルムの高さ",
-  "name": "New.Data.heightLe_norm_normalizedPairLift_sq",
+  "name": "New.Data.norm_padic_untwistedNormMultiplier_mul_norm_sq_le_one",
   "editions": {
    "grh": "New.Data.heightLe_norm_trivialLift_sq"
   }

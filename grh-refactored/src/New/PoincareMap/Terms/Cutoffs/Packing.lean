@@ -44,6 +44,20 @@ namespace New.BesselSeriesData
 open New.Filling
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
+/-- Read the columns of a rational frame in the normalised basis, then apply `y⁻¹`. -/
+private noncomputable def frameVectorOfColumns (y : 𝔰.G₁) (v : NumberField.InfinitePlace E)
+    (M : Matrix 𝔰.BesselIndex (Fin (𝔰.ϱ + 1)) E) (b : Fin (𝔰.ϱ + 1)) :
+    EuclideanSpace ℂ 𝔰.BesselIndex :=
+  WithLp.toLp 2 fun i ↦ ∑ j : 𝔰.BesselIndex, y⁻¹.val i j *
+    (Φ v (M j b) * (S.basisScale v (𝔰.besselFrame b) / S.basisScale v j))
+
+private lemma frameVectorOfColumns_frameImage (y : 𝔰.G₁) (v : NumberField.InfinitePlace E)
+    (γ : S.G E) (b : Fin (𝔰.ϱ + 1)) :
+    frameVectorOfColumns (S := S) y v (frameImage (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E)) b =
+      frameVector ((S.ratToInf γ v)⁻¹ * y) b := by
+  ext i
+  simp [frameVectorOfColumns, frameVector, Matrix.mul_apply, frameImage]
+
 /-- Let `γ`, `γ'` be rational elements of the unitary group whose images `γ f`, `γ' f` of the frame
 `f = (e₁, …, e_ϱ, z)` differ only in the coordinates along the `e_a`. At an infinite place `v`, the
 `b`-th frame vectors of `γ⁻¹ y` and `γ'⁻¹ y` then differ by a combination of the vectors `y⁻¹ e_a`.
@@ -64,7 +78,8 @@ lemma frameVector_sub_eq_sum {γ γ' : S.G E}
   have h_coord (u : S.G E) : frameVector ((S.ratToInf u v)⁻¹ * y) b i =
       ∑ j : 𝔰.BesselIndex, y⁻¹.val i j * (Φ v (u.val j (𝔰.besselFrame b)) *
         (S.basisScale v (𝔰.besselFrame b) / S.basisScale v j)) := by
-    simp [frameVector, Matrix.mul_apply]
+    rw [← frameVectorOfColumns_frameImage]
+    rfl
   have h_lower (j : 𝔰.MiddleIndex ⊕ Fin 𝔰.ϱ) :
       γ.val (Sum.inr j) (𝔰.besselFrame b) = γ'.val (Sum.inr j) (𝔰.besselFrame b) :=
     congr_fun₂ h_rows j b
@@ -373,35 +388,50 @@ theorem encard_image_frameImage_le {c : S.Classes} {y : NumberField.InfinitePlac
     rw [hρ_eq, frameBoxRadius]
     positivity
   have hNρ : 0 < S.N * ρ := mul_pos (mod_cast S.N_prime.pos) hρ
-  let frame (p : A) : Matrix 𝔰.BesselIndex (Fin (𝔰.ϱ + 1)) E :=
-    frameImage (p.val : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E)
-  obtain ⟨u, h_image, h_inj⟩ : ∃ u : Set A, frame '' u = range frame ∧ InjOn frame u :=
-    exists_image_eq_injOn_of_subset_range le_rfl
+  let frame (γ : S.G E) : Matrix 𝔰.BesselIndex (Fin (𝔰.ϱ + 1)) E :=
+    frameImage (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E)
   let F (γ : S.G E) (v : NumberField.InfinitePlace E) :
       Fin (𝔰.ϱ + 1) → EuclideanSpace ℂ 𝔰.BesselIndex :=
     frameVector (((S.ratToInf γ)⁻¹ * y) v)
-  let f (p : A) : V := ⟨F γ₀ - F p, hV γ₀ hγ₀ p p.2⟩
-  have h_sep : u.Pairwise fun p q ↦ (S.N * ρ)⁻¹ ≤ ‖f p - f q‖ := by
-    refine fun p hp q hq h_ne ↦ not_lt.1 fun h_close ↦ h_ne (h_inj hp hq ?_)
-    obtain ⟨s, d, hp_over⟩ : ∃ (s : S.ResidueGL) (d : S.Classes), p.val ∈ S.termsOver c s d :=
-      h_over p p.2
-    obtain ⟨s', d', hq_over⟩ : ∃ (s : S.ResidueGL) (d : S.Classes), q.val ∈ S.termsOver c s d :=
-      h_over q q.2
+  let coordinates (M : Matrix 𝔰.BesselIndex (Fin (𝔰.ϱ + 1)) E)
+      (v : NumberField.InfinitePlace E) : Fin (𝔰.ϱ + 1) → EuclideanSpace ℂ 𝔰.BesselIndex :=
+    frameVectorOfColumns (S := S) (y v) v M
+  have h_coords (γ : S.G E) : coordinates (frame γ) = F γ := by
+    funext v b
+    simpa [coordinates, frame, F] using
+      frameVectorOfColumns_frameImage (y v) v γ b
+  let f (M : frame '' A) : V := ⟨F γ₀ - coordinates M, by
+    obtain ⟨γ, hγ, heq⟩ := M.property
+    rw [← heq, h_coords]
+    exact hV γ₀ hγ₀ γ hγ⟩
+  have h_sep : (univ : Set (frame '' A)).Pairwise fun M M' ↦ (S.N * ρ)⁻¹ ≤ ‖f M - f M'‖ := by
+    intro M _ M' _ h_ne
+    obtain ⟨p, hp, hM⟩ := M.property
+    obtain ⟨q, hq, hM'⟩ := M'.property
+    refine not_lt.1 fun h_close ↦ h_ne (Subtype.ext ?_)
+    rw [← hM, ← hM']
+    obtain ⟨s, d, hp_over⟩ := h_over p hp
+    obtain ⟨s', d', hq_over⟩ := h_over q hq
     -- The inverse of the term `p⁻¹ q` sends `p⁻¹ y` to `q⁻¹ y`, whose frame vectors are close.
     refine frameImage_inv_mul_eq_iff.1 (frameImage_eq_frameImage_one_of_close
-      (.mul (.inv hp_over) hq_over) hR
-      (h_box p p.2) (h_size p p.2) fun v a ↦ lt_of_le_of_lt ?_ h_close)
-    have h_point : (S.ratToInf (p.val⁻¹ * q.val) v)⁻¹ * ((S.ratToInf p.val)⁻¹ * y) v =
-        ((S.ratToInf q.val)⁻¹ * y) v := by
+      (.mul (.inv hp_over) hq_over) hR (h_box p hp) (h_size p hp)
+      fun v a ↦ lt_of_le_of_lt ?_ h_close)
+    have h_point : (S.ratToInf (p⁻¹ * q) v)⁻¹ * ((S.ratToInf p)⁻¹ * y) v =
+        ((S.ratToInf q)⁻¹ * y) v := by
       simp [mul_assoc]
-    have h_diff : ‖f p - f q‖ = ‖F q - F p‖ := by
-      rw [← Submodule.norm_coe, Submodule.coe_sub, ← sub_sub_sub_cancel_left (F p) (F q) (F γ₀)]
+    have h_diff : ‖f M - f M'‖ = ‖F q - F p‖ := by
+      rw [← Submodule.norm_coe, Submodule.coe_sub]
+      simp only [f, ← hM, ← hM', h_coords]
+      rw [← sub_sub_sub_cancel_left (F p) (F q) (F γ₀)]
     rw [h_point, h_diff]
     exact (norm_le_pi_norm ((F q - F p) v) a).trans (norm_le_pi_norm (F q - F p) v)
   have h_norm (γ : S.G E) (hγ : γ ∈ A) : ‖F γ‖ ≤ ρ :=
     (pi_norm_le_iff_of_nonneg hρ.le).2 fun v ↦ (pi_norm_le_iff_of_nonneg hρ.le).2 (h_box γ hγ v)
-  have h_ball (p : A) (_ : p ∈ u) : ‖f p‖ ≤ ρ + ρ :=
-    norm_sub_le_of_le (h_norm γ₀ hγ₀) (h_norm p p.2)
+  have h_ball (M : frame '' A) (_ : M ∈ (univ : Set (frame '' A))) : ‖f M‖ ≤ ρ + ρ := by
+    obtain ⟨p, hp, hM⟩ := M.property
+    rw [← Submodule.norm_coe]
+    simpa only [f, ← hM, h_coords] using
+      norm_sub_le_of_le (h_norm γ₀ hγ₀) (h_norm p hp)
   have h_one : 1 ≤ S.b ^ (60 * 𝔰.n) * ρ ^ 2 := by
     have hb_one : 1 ≤ S.b := S.one_le_b
     rw [hρ_eq, frameBoxRadius]
@@ -424,7 +454,7 @@ theorem encard_image_frameImage_le {c : S.Classes} {y : NumberField.InfinitePlac
           · exact S.one_le_b
           · have h_large : 23 ≤ 𝔰.n := by linarith [S.ten_pow_five_le_varrho]
             nlinarith
-  rw [image_eq_range, ← h_image, h_inj.encard_image]
+  rw [← ENat.card_coe_set_eq, ← Set.encard_univ]
   grw [encard_le_of_separated (inv_pos.2 hNρ) (add_pos hρ hρ).le h_sep h_ball, h_ratio]
 
 /-- **Packing of weights.** Let `E` be a CM field with a primitive 5040-th root of unity and `S`

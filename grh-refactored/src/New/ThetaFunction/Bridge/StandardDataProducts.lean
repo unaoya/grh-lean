@@ -8,7 +8,7 @@ public import New.ThetaFunction.SpaceTheta.VacuumData
 public import Lib.CM.FiniteLattices
 public import Lib.Weil.ThetaFunctionals.CanonicalTheta
 public import New.ThetaFunction.SpaceTheta.ResolutionProducts
-public import New.ThetaFunction.TightFrames.ShortVectors
+public import New.NumberTheory.Fields.CyclotomicFrames
 
 /-!
 # Standard data as products of theta functions of the curve

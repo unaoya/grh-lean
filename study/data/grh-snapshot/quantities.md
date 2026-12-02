@@ -6,17 +6,17 @@
 |---|---:|---:|---:|---:|---:|---:|
 | main | 主項 | `mainAmount` | NumberTheory.Size.PrimeSumRemainder:70 | main = m·k·dir = m·k·Σ_{τ∈Φ} ( s_∞(w(τ)) − s_fin(w(τ), τ) ) | 13 | 1 |
 | rem | 誤差項 | `totalRemainder` | NumberTheory.Size.PrimeSumRemainder:82 | rem = Σ_{τ∈Φ_a} ( s_fin(a, τ) − s_main ) | 11 | 1 |
-| s_∞ | jet の大きさ | `jetSize` | Setting.AdmissibleData:266 | s_∞(j) = log j! + j·log(M/Ω) | 12 | 10 |
+| s_∞ | jet の大きさ | `jetSize` | Setting.AdmissibleData:266 | s_∞(j) = log j! + j·log(M/Ω) | 13 | 12 |
 | s_fin | 素数の和 | `primeSum` | NumberTheory.PrimeSums:21 | s_fin(y, τ) = Σ_{1≤ν≤a} Λ_K(ν)·( y/ν − w(−ντ) )₊、Λ_K(ν) = Λ(ν)(1 − χ_K(ν)) | 7 | 6 |
 | s_main | 素数の和の期待値 | `mainPrimeSum` | NumberTheory.Size.PrimeSumRemainder:75 | s_main = a·( log a − (1/f)·Σ_{τ∈Φ} log w(τ) + c₁ ) | 5 | 5 |
-| dir | 一方向分（main = m·k·dir） | `directionAmount` | NumberTheory.PrimeSums:27 | dir = Σ_{τ∈Φ} ( s_∞(w(τ)) − s_fin(w(τ), τ) ) | 5 | 3 |
+| dir | 一方向分（main = m·k·dir） | `directionAmount` | NumberTheory.PrimeSums:27 | dir = Σ_{τ∈Φ} ( s_∞(w(τ)) − s_fin(w(τ), τ) ) | 1 | 4 |
 
 関係する量（定義の値に、上の量や同じ材料を使うもの）：
 
 | 記号 | Lean の定義 | 場所 | 中身 | 直接使う宣言の数 |
 |---|---:|---:|---:|---:|
 | s_p(y, τ) | `localPrimeSum` | NumberTheory.Size.LocalPrimeSums:20 | 素数 p ごとの素数の和。s_fin(y, τ) = Σ_p 2·s_p(y, τ)·log p | 11 |
-| F(p) = S_p | `localPrimeSumTotal` | NumberTheory.Size.LocalPrimeSums:30 | Σ_τ s_p(w(τ), τ)。素数 p で、短い行の jet に予測される整除性。④ の主張に現れる | 10 |
+| F(p) = S_p | `localPrimeSumTotal` | NumberTheory.Size.LocalPrimeSums:30 | Σ_τ s_p(w(τ), τ)。素数 p で、短い行の jet に予測される整除性。④ の主張に現れる | 13 |
 | gain_p | `gain` | NumberTheory.Size.PrimeLossBounds:36 | m·( Σ_{τ∈Φ_a} s_p(a, τ) + k·F(p) )。鎖 m 本に素数 p で求める整除性。③ の側の主張に現れる | 25 |
 | chainSize | `chainSize` | NumberTheory.Size.PrimeSumRemainder:299 | m·( #Φ_a·s_∞(a) + k·Σ_τ s_∞(w(τ)) )。鎖 m 本の大きさの主要部 | 3 |
 | rowSizeSum_j | `rowSizeSum` | YoungDiagram.RowSize:91 | j 本目の持ち上げの図形の、行の長さについての s_∞ の和。① を一本の核に当てたときの指数 | 8 |
@@ -28,95 +28,100 @@
 flowchart TD
   subgraph g0["下界の側（C へ）"]
     n0["exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize"]
-    n5["heightLe_chainDeterminant_one_div"]
-    n6["heightLe_inv_heckeValueProd_div"]
-    n7["heightLe_inv_ratio"]
-    n8["heightLe_liftDeterminant_ratio"]
-    n9["heightLe_norm_normalizedPairLift_sq"]
-    n12["integral_forms_long_of_signedIndexAtLe"]
-    n31["sum_localPrimeSumTotal_mul_log_le"]
+    n7["integral_forms_long_of_signedIndexAtLe"]
+    n22["norm_padic_normalizedChainVolumeReciprocal_le"]
+    n23["norm_padic_normalizedHeckeValueReciprocal_le"]
+    n24["norm_padic_normalizedLiftVolumeReciprocal_le"]
+    n25["norm_padic_normalizedMainPairReciprocal_le"]
+    n26["norm_padic_untwistedNormMultiplier_mul_norm_sq_le_one"]
+    n33["sum_localPrimeSumTotal_mul_log_le"]
   end
   subgraph g1["上界の側（A(a) へ）"]
     n1["card_aPlaces_mul_excess_le"]
     n3["chainSize_sub_le"]
-    n16["jetSize_sub_mainPrimeSum_le"]
-    n21["mainAmount_sub_add_two_mul_sum_gain"]
-    n22["mul_jetSize_sub_mainPrimeSum_sub_le"]
-    n29["span_setOf_normSqAt_projectedPoincare_le_eq_top"]
-    n32["sum_range_jetSize_add_eq"]
-    n34["two_mul_sum_gain_mul_log"]
-    n35["weylNormSq_compositeLift_le"]
-    n36["weylNormSq_restrictedChain_le"]
+    n11["jetSize_sub_mainPrimeSum_le"]
+    n16["mainAmount_sub_add_two_mul_sum_gain"]
+    n17["mul_jetSize_sub_mainPrimeSum_sub_le"]
+    n31["span_setOf_normSqAt_projectedPoincare_le_eq_top"]
+    n34["sum_range_jetSize_add_eq"]
+    n36["two_mul_sum_gain_mul_log"]
+    n37["weylNormSq_compositeLift_le"]
+    n38["weylNormSq_restrictedChain_le"]
   end
   subgraph g2["主不等式の後（GRH へ）"]
     n2["card_aPlaces_mul_mainPrimeSum"]
-    n25["primeRemainder_le"]
-    n30["sum_aPlaces_primeSum"]
-    n33["totalRemainder_eq"]
+    n27["primeRemainder_le"]
+    n32["sum_aPlaces_primeSum"]
+    n35["totalRemainder_eq"]
   end
   subgraph g3["式についての初等的な評価"]
     n4["directionAmount_mem_Icc"]
-    n13["jetSize_le_add"]
-    n14["jetSize_mem_Icc"]
-    n17["jetSize_sub_primeSum_mem_Icc"]
-    n18["jetSize_zero"]
-    n19["le_mainAmount"]
-    n20["mainAmount_nonneg"]
-    n26["primeSum_eq_sum_localPrimeSum"]
-    n27["primeSum_le"]
-    n28["primeSum_mem_Icc"]
+    n8["jetSize_le_add"]
+    n9["jetSize_mem_Icc"]
+    n12["jetSize_sub_primeSum_mem_Icc"]
+    n13["jetSize_zero"]
+    n14["le_mainAmount"]
+    n15["mainAmount_nonneg"]
+    n28["primeSum_eq_sum_localPrimeSum"]
+    n29["primeSum_le"]
+    n30["primeSum_mem_Icc"]
   end
   subgraph g4["注記なし"]
-    n10["iSup_weylNormSq_compositeLift_le"]
-    n11["iSup_weylNormSq_restrictedChain_le"]
-    n15["jetSize_rowMainLength_zero_le"]
-    n23["normSqAt_projectedPoincare_le"]
-    n24["normSqAt_projectedPoincare_le_of_iSup_le"]
+    n5["iSup_weylNormSq_compositeLift_le"]
+    n6["iSup_weylNormSq_restrictedChain_le"]
+    n10["jetSize_rowMainLength_zero_le"]
+    n18["normSqAt_projectedPoincare_le"]
+    n19["normSqAt_projectedPoincare_le_of_iSup_le"]
+    n20["norm_map_normalizedMainPairReciprocal_one_le"]
+    n21["norm_map_untwistedNormMultiplier_le"]
+    n40["chainReciprocalExponent_add_sum_le"]
   end
   subgraph g5["主不等式"]
-    n37["star_inequality"]
+    n39["star_inequality"]
   end
-  n1 --> n22
+  n1 --> n17
   n3 --> n1
-  n3 --> n21
-  n4 --> n17
-  n6 --> n7
-  n7 --> n9
-  n7 --> n31
-  n8 --> n6
-  n9 --> n0
-  n9 --> n13
-  n10 --> n35
-  n11 --> n36
-  n12 --> n5
-  n12 --> n8
-  n15 --> n13
+  n3 --> n16
+  n4 --> n12
+  n5 --> n37
+  n6 --> n38
+  n7 --> n20
+  n7 --> n22
+  n7 --> n24
+  n7 --> n25
+  n7 --> n40
+  n10 --> n8
+  n10 --> n9
+  n12 --> n9
+  n12 --> n30
+  n14 --> n4
   n15 --> n14
-  n17 --> n14
-  n17 --> n28
-  n19 --> n4
-  n20 --> n19
-  n21 --> n34
-  n22 --> n16
-  n23 --> n35
+  n16 --> n36
+  n17 --> n11
+  n18 --> n37
+  n19 --> n18
+  n20 --> n21
+  n21 --> n0
+  n21 --> n8
   n24 --> n23
-  n25 --> n33
-  n25 --> n37
-  n28 --> n27
-  n29 --> n23
-  n31 --> n26
-  n32 --> n18
-  n33 --> n2
-  n33 --> n30
-  n34 --> n26
-  n35 --> n36
-  n36 --> n15
-  n36 --> n21
-  n36 --> n32
-  n37 --> n1
-  n37 --> n12
-  n37 --> n20
-  n37 --> n29
+  n27 --> n35
+  n27 --> n39
+  n30 --> n29
+  n31 --> n18
+  n33 --> n28
+  n34 --> n13
+  n35 --> n2
+  n35 --> n32
+  n36 --> n28
+  n37 --> n38
+  n38 --> n10
+  n38 --> n16
+  n38 --> n34
+  n39 --> n1
+  n39 --> n7
+  n39 --> n15
+  n39 --> n31
+  n40 --> n33
 ```
 
 図：矢印 A → B は「A の証明が、B を（間の宣言を通して）使う」。量が主張に現れる宣言と、注記のある宣言だけを節点にした。推移的な辺は省いた。
@@ -136,8 +141,8 @@ flowchart TD
 | `weylNormSq_restrictedChain_le` | UpperBound.Size.CompositeLiftSize:120 | thm | 上界の側（A(a) へ） | 制限した鎖について、同じ形の評価：指数は B + main − m·rem + 2·Σ_p gain_p·log p + f·a·(log b)^3 | 鎖の値を核の積の有限和に展開し、一本ずつ ① で抑えて足す。s_∞ はここで ① の指数（rowSizeSum）から入る | `iSup_weylNormSq_restrictedChain_le`、`weylNormSq_compositeLift_le` | 主不等式、A(a) |
 | `weylNormSq_compositeLift_le` | UpperBound.Size.CompositeLiftSize:168 | thm | 上界の側（A(a) へ） | σφ の値のノルム² ≤ e^B なら、合成持ち上げの σ 共役の値のノルム² ≤ exp( B + main − m·rem + 2·Σ_p gain_p·log p + f·a·(log b)^3 ) | 合成持ち上げの大きさ。指数の 2·Σ gain_p·log p は、③ の側の整除性（c_B で割る分）と打ち消して、A(a) の指数になる | `iSup_weylNormSq_compositeLift_le`、`normSqAt_projectedPoincare_le` | 主不等式、A(a) |
 | `span_setOf_normSqAt_projectedPoincare_le_eq_top` | UpperBound.TheoremASpanning:28 | thm | 上界の側（A(a) へ） | 源の保型形式は、整で、すべての s、σ で ‖Θ₁ s𝔭φ‖²_σ ≤ exp( main − m·rem + f·a·(log b)^4 ) となる φ で張られる | 定理 A(a)。main と rem が、主不等式の直前で一緒に現れる所 | `star_inequality` | 主不等式、A(a) |
-| `heightLe_chainDeterminant_one_div` | LowerBound.ChainDeterminantHeight:46 | thm | 下界の側（C へ） | （上を仮定して）鎖の体積の比 Z(1)/Z(ϑ_ι) の高さ ≤ d·( b + f·a·(log b)^4 − main ) | m 本分を足して、m·k·dir = main になる | `integral_forms_long_of_signedIndexAtLe` | 主不等式、下界 |
-| `integral_forms_long_of_signedIndexAtLe` | LowerBound.TheoremC:52 | thm | 下界の側（C へ） | 一次独立な族（本数 n ≥ (1 − 4/b²)·d、余体積 ≤ c、指数 ≤ δ）について c + 2δ ≥ d·( main − 3·f·a·(log b)^4 ) | 定理 C。main が下界として現れる。rem は現れない | `star_inequality` | 主不等式、下界 |
+| `integral_forms_long_of_signedIndexAtLe` | LowerBound.TheoremC:104 | thm | 下界の側（C へ） | 一次独立な族（本数 n ≥ (1 − 4/b²)·d、余体積 ≤ c、指数 ≤ δ）について c + 2δ ≥ d·( main − 3·f·a·(log b)^4 ) | 定理 C。main が下界として現れる。rem は現れない | `star_inequality` | 主不等式、下界 |
+| `_private.New.LowerBound.TheoremC.0.New.Data.chainReciprocalExponent_add_sum_le` | LowerBound.TheoremC:78 | thm |  | （注記なし）Sum the finite-place costs and combine the prime sum with the archimedean jet sizes. |  | `integral_forms_long_of_signedIndexAtLe` | 主不等式、下界 |
 | `normSqAt_projectedPoincare_le` | UpperBound.ProjectedPoincareNorm:46 | thm |  | （注記なし）For a ramified source form bounded pointwise by `exp B` after applying `σ`, the squared norm of its projected lift is at most the exponential of the main term, prime gains, `B`, `compositeLiftLogError` and `log projectedPoincareClassFactor` |  | `normSqAt_projectedPoincare_le_of_iSup_le`、`span_setOf_normSqAt_projectedPoincare_le_eq_top` | 主不等式、A(a) |
 | `normSqAt_projectedPoincare_le_of_iSup_le` | UpperBound.ProjectedPoincareNorm:89 | thm |  | （注記なし）The projected lift bound with the size assumption stated as an extended supremum. |  | （無い） | — |
 | `iSup_weylNormSq_restrictedChain_le` | UpperBound.Size.CompositeLiftSize:154 | thm |  | （注記なし）The supremum bound for a restricted chain with coefficient norm sum at most `exp C`. |  | （無い） | — |
@@ -171,12 +176,12 @@ flowchart TD
 
 定義（Setting.AdmissibleData:266）：s_∞(j) = log j! + j·log(M/Ω)
 
-**主張に s_∞ が現れる宣言（12）**
+**主張に s_∞ が現れる宣言（13）**
 
 | 宣言 | 場所 | 種類 | 組 | 主張（式） | 役割 | 直接使う宣言 | 閉包に含む主な定理 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `jetSize_mem_Icc` | NumberTheory.Fields.FieldSizes.ArithmeticScaleBounds:99 | thm | 式についての初等的な評価 | 自然数 y ≤ a について 20·y·log b ≤ s_∞(y) ≤ 25·y·log b | s_∞ の大きさの目安。M = p₀p₁ が b¹⁰〜b¹¹ の大きさであることから。main の下からの評価と、行の余りの費用の見積もりに使う | `jetSize_rowMainLength_zero_le`、`jetSize_sub_primeSum_mem_Icc` | 主不等式、A(a) |
-| `jetSize_le_add` | NumberTheory.Fields.FieldSizes.JetSizeBound:23 | thm | 式についての初等的な評価 | l ≤ r + e なら s_∞(l) ≤ s_∞(r) + e·( log(r+e+1) + log(M/Ω) ) | 行の長さが少しずれたときの s_∞ の変化。上界では行の余り（slack）の費用、下界では主な組の行の長さ ℓ_τ ≥ w(τ) を w(τ) に直す所（② を高さにする定理）で使う。上界と下界の両方が使う数少ない補題 | `heightLe_norm_normalizedPairLift_sq`、`jetSize_rowMainLength_zero_le`、`sum_rowSizeSum_le` | 主不等式、A(a)、下界 |
+| `jetSize_le_add` | NumberTheory.Fields.FieldSizes.JetSizeBound:23 | thm | 式についての初等的な評価 | l ≤ r + e なら s_∞(l) ≤ s_∞(r) + e·( log(r+e+1) + log(M/Ω) ) | 行の長さが少しずれたときの s_∞ の変化。上界では行の余り（slack）の費用、下界では主な組の行の長さ ℓ_τ ≥ w(τ) を w(τ) に直す所（② を高さにする定理）で使う。上界と下界の両方が使う数少ない補題 | `jetSize_rowMainLength_zero_le`、`norm_map_untwistedNormMultiplier_le`、`sum_rowSizeSum_le` | 主不等式、A(a)、下界 |
 | `jetSize_sub_primeSum_mem_Icc` | NumberTheory.Size.PrimeSumRemainder:239 | thm | 式についての初等的な評価 | y = w(τ) として y·log b ≤ s_∞(y) − s_fin(y, τ) ≤ 25·y·log b | 短い行一本の「大きさ − 整除性」は正で、大きさは y·log b 程度。dir の評価へ | `directionAmount_mem_Icc` | 主不等式 |
 | `jetSize_zero` | YoungDiagram.RowSize:98 | thm | 式についての初等的な評価 | s_∞(0) = 0 | 行の長さ 0 の行は大きさに寄与しない。行ごとの和の計算で使う | `sum_range_jetSize_add_eq`、`sum_rowSizeSum_le` | 主不等式、A(a) |
 | `jetSize_sub_mainPrimeSum_le` | NumberTheory.Size.PrimeSumRemainder:307 | thm | 上界の側（A(a) へ） | s_∞(a) − s_main ≤ a·( (1/f)·Σ_τ log w(τ) + log(M·rd_E/2π) ) + 1 + (log a)/2 | 長い行一本の超過。s_∞(a) の log a! と s_main の a·log a が打ち消し、Ω の中の定数 γ − Re L′/L(1, χ_K) と c₁ が打ち消す（スターリングの公式） | `mul_jetSize_sub_mainPrimeSum_sub_le` | 主不等式 |
@@ -184,11 +189,12 @@ flowchart TD
 | `card_aPlaces_mul_excess_le` | NumberTheory.Size.PrimeSumRemainder:366 | thm | 上界の側（A(a) へ） | #Φ_a·( m·(s_∞(a) − s_main) − a·log N ) ≤ 32·f·a·log b | 上を a-place について足したもの | `chainSize_sub_le`、`compositeLiftLogError_le_errorUnit` | 主不等式 |
 | `mainAmount_sub_add_two_mul_sum_gain` | NumberTheory.Size.PrimeSumRemainder:407 | thm | 上界の側（A(a) へ） | main − m·rem + 2·Σ_p gain_p·log p = m·#Φ_a·s_main + m·k·Σ_τ s_∞(w(τ))（等式） | 五つの量が全部現れる、ただ一つの等式。左辺の素数の和 s_fin は、main・rem・gain の中で打ち消し、右辺には s_∞ と s_main だけが残る。main と rem が「この形」で定義されている理由にあたる | `chainSize_sub_le`、`weylNormSq_restrictedChain_le` | 主不等式、A(a) |
 | `sum_range_jetSize_add_eq` | YoungDiagram.RowSize:100 | thm | 上界の側（A(a) へ） | j 本目の図形の、素点 τ の行についての和：Σ_i ( s_∞(主な長さ_i) + 25·log b·余り_i ) = s_∞(一行目の長さ) + (k−1)·s_∞(w(τ)) + 25·log b·( b + a/x₁ + n_j·r^16 ) | 図形の行を、主な長さ（一行目と、次の k−1 行の w(τ)）と余りに分けて数える。chainSize の形が出る | `sum_rowSizeSum_le` | 主不等式、A(a) |
-| `heightLe_norm_normalizedPairLift_sq` | LowerBound.HeckeValues.UntwistedLiftNormHeight:90 | thm | 下界の側（C へ） | 主な組について、‖φ₁‖² の高さ ≤ budget − Σ_τ s_∞(w(τ)) | ② を高さの評価にする。main の大きさの部分がここで出る | `heightLe_inv_ratio` | 主不等式、下界 |
-| `CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize` | ThetaLift.PairLifts.PairLiftConjugateNorm:277 | thm | 下界の側（C へ） | σ ごとに定数 c_σ があって、組 p = (ν, z) の持ち上げ φ について log∣σ‖φ‖²∣ = c_σ + r + Σ_τ s_∞(c(τ) − z)、r ≥ −4f（空の行を持つ組では r ≤ 4f） | ②。s_∞ が、階数 1 の持ち上げのノルム（L 値）の大きさとして、等式で現れる | `heightLe_norm_normalizedPairLift_sq` | 主不等式、下界 |
+| `CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize` | ThetaLift.PairLifts.PairLiftConjugateNorm:277 | thm | 下界の側（C へ） | σ ごとに定数 c_σ があって、組 p = (ν, z) の持ち上げ φ について log∣σ‖φ‖²∣ = c_σ + r + Σ_τ s_∞(c(τ) − z)、r ≥ −4f（空の行を持つ組では r ≤ 4f） | ②。s_∞ が、階数 1 の持ち上げのノルム（L 値）の大きさとして、等式で現れる | `norm_map_untwistedNormMultiplier_le` | 主不等式、下界 |
+| `norm_map_normalizedMainPairReciprocal_one_le` | LowerBound.HeckeValues.InverseRatioHeight:104 | thm |  | （注記なし）The archimedean bound for the reciprocal at the trivial twist. |  | `integral_forms_long_of_signedIndexAtLe` | 主不等式、下界 |
+| `norm_map_untwistedNormMultiplier_le` | LowerBound.HeckeValues.UntwistedLiftNormHeight:119 | thm |  | （注記なし）The bound at infinity for the multiplier of the untwisted main lift. |  | `norm_map_normalizedMainPairReciprocal_one_le` | 主不等式、下界 |
 | `jetSize_rowMainLength_zero_le` | YoungDiagram.RowSize:126 | thm |  | （注記なし）Putting the long row and one short row side by side in row zero costs at most `D.rowSizeBoxCost` times the actual short row length at `τ`, in addition to their separate jet sizes. |  | `sum_rowSizeSum_le` | 主不等式、A(a) |
 
-**証明や定義の値の中だけで s_∞ を使う宣言（10）**：`chainSize`（def）、`chainSize_sub_le`（thm）、`directionAmount`（def）、`directionAmount_mem_Icc`（thm）、`heightLe_inv_ratio`（thm）、`rowSizeSum`（def）、`stirlingLevelExcess`（def）、`sum_rowSizeSum_le`（thm）、`translateDatum_mem_conjGrowth`（thm）、`weylNormSq_restrictedChain_le`（thm）
+**証明や定義の値の中だけで s_∞ を使う宣言（12）**：`chainSize`（def）、`chainSize_sub_le`（thm）、`directionAmount`（def）、`directionAmount_mem_Icc`（thm）、`integral_forms_long_of_signedIndexAtLe`（thm）、`rowSizeSum`（def）、`stirlingLevelExcess`（def）、`sum_rowSizeSum_le`（thm）、`translateDatum_mem_conjGrowth`（thm）、`weylNormSq_restrictedChain_le`（thm）、`_private.New.LowerBound.TheoremC.0.New.Data.chainReciprocalArchExponent`（def）、`_private.New.LowerBound.TheoremC.0.New.Data.chainReciprocalExponent_add_sum_le`（thm）
 
 ### s_fin（素数の和）：`primeSum`
 
@@ -203,10 +209,10 @@ flowchart TD
 | `primeSum_mem_Icc` | NumberTheory.Size.PrimeSumRemainder:229 | thm | 式についての初等的な評価 | 0 ≤ y ≤ a なら 0 ≤ s_fin(y, τ) ≤ y·log b | s_fin は s_∞ よりずっと小さい（log b の係数が 1 対 20）。次の評価へ | `jetSize_sub_primeSum_mem_Icc` | 主不等式 |
 | `jetSize_sub_primeSum_mem_Icc` | NumberTheory.Size.PrimeSumRemainder:239 | thm | 式についての初等的な評価 | y = w(τ) として y·log b ≤ s_∞(y) − s_fin(y, τ) ≤ 25·y·log b | 短い行一本の「大きさ − 整除性」は正で、大きさは y·log b 程度。dir の評価へ | `directionAmount_mem_Icc` | 主不等式 |
 | `two_mul_sum_gain_mul_log` | NumberTheory.Size.PrimeSumRemainder:377 | thm | 上界の側（A(a) へ） | 2·Σ_p gain_p·log p = m·Σ_{τ∈Φ_a} s_fin(a, τ) + m·k·Σ_τ s_fin(w(τ), τ)（p は x₁ 未満で K で分解しない素数） | 求める整除性 gain を素数について足すと、長い行と短い行の素数の和になる。③ の側（素数ごと）と s_fin（素数について足したもの）をつなぐ | `mainAmount_sub_add_two_mul_sum_gain` | 主不等式、A(a) |
-| `sum_localPrimeSumTotal_mul_log_le` | NumberTheory.Size.PrimeSumBounds:101 | thm | 下界の側（C へ） | 素数の有限集合 T について Σ_{p∈T} 2·F(p)·log p ≤ Σ_τ s_fin(w(τ), τ) | ④ が素数ごとに与える S_p = F(p) を足すと、短い行の素数の和で抑えられる。main の整除性の部分がここで出る | `heightLe_inv_ratio` | 主不等式、下界 |
+| `sum_localPrimeSumTotal_mul_log_le` | NumberTheory.Size.PrimeSumBounds:101 | thm | 下界の側（C へ） | 素数の有限集合 T について Σ_{p∈T} 2·F(p)·log p ≤ Σ_τ s_fin(w(τ), τ) | ④ が素数ごとに与える S_p = F(p) を足すと、短い行の素数の和で抑えられる。main の整除性の部分がここで出る | `chainReciprocalExponent_add_sum_le` | 主不等式、下界 |
 | `sum_aPlaces_primeSum` | NumberTheory.Size.PrimeSumRemainder:143 | thm | 主不等式の後（GRH へ） | Σ_{τ∈Φ_a} s_fin(a, τ) = a·( #Φ_b·(R_{q₀}(x) − R_{q₀}(x₁)) + #Φ_a·R₁(x₁) ) + a·( #Φ_a·(log x₁ + c₁) + #Φ_b·log(x/x₁)/φ(q₀) ) | a-place の素数の和を、算術級数の素数の和の誤差 R_q と主要部に分ける。相手の素点 −ντ の重さが b か a/x₁ かで、ν の類（mod q₀）による場合分けになる | `totalRemainder_eq` | — |
 
-**証明や定義の値の中だけで s_fin を使う宣言（6）**：`directionAmount`（def）、`directionAmount_mem_Icc`（thm）、`heightLe_inv_ratio`（thm）、`mainAmount_sub_add_two_mul_sum_gain`（thm）、`totalRemainder`（def）、`totalRemainder_eq`（thm）
+**証明や定義の値の中だけで s_fin を使う宣言（6）**：`directionAmount`（def）、`directionAmount_mem_Icc`（thm）、`mainAmount_sub_add_two_mul_sum_gain`（thm）、`totalRemainder`（def）、`totalRemainder_eq`（thm）、`_private.New.LowerBound.TheoremC.0.New.Data.chainReciprocalExponent_add_sum_le`（thm）
 
 ### s_main（素数の和の期待値）：`mainPrimeSum`
 
@@ -228,23 +234,24 @@ flowchart TD
 
 定義（NumberTheory.PrimeSums:27）：dir = Σ_{τ∈Φ} ( s_∞(w(τ)) − s_fin(w(τ), τ) )
 
-**主張に dir が現れる宣言（5）**
+**主張に dir が現れる宣言（1）**
 
 | 宣言 | 場所 | 種類 | 組 | 主張（式） | 役割 | 直接使う宣言 | 閉包に含む主な定理 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `directionAmount_mem_Icc` | NumberTheory.Size.PrimeSumRemainder:253 | thm | 式についての初等的な評価 | b·#Φ_a ≤ dir ≤ 25·f·b·log b | dir の大きさ。main の下からの評価へ | `le_mainAmount` | 主不等式 |
-| `heightLe_chainDeterminant_one_div` | LowerBound.ChainDeterminantHeight:46 | thm | 下界の側（C へ） | （上を仮定して）鎖の体積の比 Z(1)/Z(ϑ_ι) の高さ ≤ d·( b + f·a·(log b)^4 − main ) | m 本分を足して、m·k·dir = main になる | `integral_forms_long_of_signedIndexAtLe` | 主不等式、下界 |
-| `heightLe_inv_heckeValueProd_div` | LowerBound.HeckeValues.InverseRatioHeight:200 | thm | 下界の側（C へ） | L 値の積の比の逆数の族の高さ ≤ 10·m·x₁ + k·(6·budget − dir) | dir が k 倍になる | `heightLe_liftDeterminant_ratio` | 主不等式、下界 |
-| `heightLe_inv_ratio` | LowerBound.HeckeValues.InverseRatioHeight:77 | thm | 下界の側（C へ） | 主な組の L 値の比の逆数の族の高さ ≤ 6·budget − dir | ② と ④ を合わせて、dir（短い行の「大きさ − 整除性」）を一つの組について出す | `heightLe_inv_heckeValueProd_div` | 主不等式、下界 |
-| `heightLe_liftDeterminant_ratio` | LowerBound.LiftDeterminantHeight:80 | thm | 下界の側（C へ） | 良いひねりの族があって、Z_j(1)/Z_j(ϑ_ι^j) の高さ ≤ d·( f·a·(log b)^4/m − k·dir ) | 良いひねりの族に当てはめた形 | `integral_forms_long_of_signedIndexAtLe` | 主不等式、下界 |
 
-**証明や定義の値の中だけで dir を使う宣言（3）**：`le_mainAmount`（thm）、`mainAmount`（def）、`mainAmount_sub_add_two_mul_sum_gain`（thm）
+**証明や定義の値の中だけで dir を使う宣言（4）**：`le_mainAmount`（thm）、`mainAmount`（def）、`mainAmount_sub_add_two_mul_sum_gain`（thm）、`_private.New.LowerBound.TheoremC.0.New.Data.chainReciprocalExponent_add_sum_le`（thm）
 
 ### 量が主張に現れないが、つながりの上にある宣言
 
 | 宣言 | 場所 | 組 | 主張（式） | 役割 | 直接使う宣言 |
 |---|---:|---:|---:|---:|---:|
 | `primeRemainder_le` | OneSidedBound:31 | 主不等式の後（GRH へ） | R_{q₀}(x) ≤ φ(q₀)·(log b)^6/m + ∣R_{q₀}(x₁)∣ + log b·∣R₁(x₁)∣ | 主不等式と rem の式から出る、素数の和の誤差の片側評価。ここから GRH へ（文書「主不等式からリーマン予想まで」）。主張に五つの量は現れないが、rem の出口 | `eventually_primeRemainder_natCast_le` |
+| `norm_padic_untwistedNormMultiplier_mul_norm_sq_le_one` | LowerBound.HeckeValues.UntwistedLiftNormHeight:158 | 下界の側（C へ） | 主な組について、‖φ₁‖² の高さ ≤ budget − Σ_τ s_∞(w(τ)) | ② を高さの評価にする。main の大きさの部分がここで出る | （無い） |
+| `norm_padic_normalizedMainPairReciprocal_le` | LowerBound.HeckeValues.InverseRatioHeight:119 | 下界の側（C へ） | 主な組の L 値の比の逆数の族の高さ ≤ 6·budget − dir | ② と ④ を合わせて、dir（短い行の「大きさ − 整除性」）を一つの組について出す | `integral_forms_long_of_signedIndexAtLe` |
+| `norm_padic_normalizedHeckeValueReciprocal_le` | LowerBound.HeckeValues.HeckeValueFactors:207 | 下界の側（C へ） | L 値の積の比の逆数の族の高さ ≤ 10·m·x₁ + k·(6·budget − dir) | dir が k 倍になる | `norm_padic_normalizedLiftVolumeReciprocal_le` |
+| `norm_padic_normalizedLiftVolumeReciprocal_le` | LowerBound.LiftDeterminantHeight:124 | 下界の側（C へ） | 良いひねりの族があって、Z_j(1)/Z_j(ϑ_ι^j) の高さ ≤ d·( f·a·(log b)^4/m − k·dir ) | 良いひねりの族に当てはめた形 | `integral_forms_long_of_signedIndexAtLe` |
+| `norm_padic_normalizedChainVolumeReciprocal_le` | LowerBound.ChainDeterminantHeight:113 | 下界の側（C へ） | （上を仮定して）鎖の体積の比 Z(1)/Z(ϑ_ι) の高さ ≤ d·( b + f·a·(log b)^4 − main ) | m 本分を足して、m·k·dir = main になる | `integral_forms_long_of_signedIndexAtLe` |
 
-注記の無い宣言：`iSup_weylNormSq_compositeLift_le`、`iSup_weylNormSq_restrictedChain_le`、`jetSize_rowMainLength_zero_le`、`normSqAt_projectedPoincare_le`、`normSqAt_projectedPoincare_le_of_iSup_le`
+注記の無い宣言：`iSup_weylNormSq_compositeLift_le`、`iSup_weylNormSq_restrictedChain_le`、`jetSize_rowMainLength_zero_le`、`normSqAt_projectedPoincare_le`、`normSqAt_projectedPoincare_le_of_iSup_le`、`norm_map_normalizedMainPairReciprocal_one_le`、`norm_map_untwistedNormMultiplier_le`、`_private.New.LowerBound.TheoremC.0.New.Data.chainReciprocalExponent_add_sum_le`
 

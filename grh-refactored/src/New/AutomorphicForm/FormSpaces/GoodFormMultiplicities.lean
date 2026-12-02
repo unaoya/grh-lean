@@ -78,7 +78,7 @@ lemma trace_mul_tupleIdem_eq [hs : ∀ v : D.Φ, (toHCParam s (D.paramW v)).HasG
   obtain ⟨a, ha, hT⟩ : ∃ a ∈ D.sphericalAlgebra,
       ∀ {s : D.RowIndex → ℤˣ} (W : Space D.E D.RowIndex s) (y : D.PrincipalForm W),
         (T.val W y).val = (W.formRep (typeKernel D.paramW s)).asAlgebraHom
-          (mapDomain D.offLevelGroup.subtype a) y := T.prop
+          (mapDomain D.offLevelGroup.subtype a) y := D.mem_heckeAlgebra.1 T.prop
   obtain ⟨x, h_label, h_irr, -⟩ := D.exists_isPrimitivePolynomial hc
   -- The element `f` of the group algebra of the finite points acts as `T e_c` on every space.
   let f : ℂ[Gf D.E D.RowIndex] :=

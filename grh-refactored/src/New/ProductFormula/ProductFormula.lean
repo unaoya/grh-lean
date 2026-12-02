@@ -23,16 +23,12 @@ from the definition of the number `Z(ξ)` on.
 * `New.TwistedLattice.CovolumeLe.norm_map_det_gram_le`, `New.TwistedLattice.CovolumeLe.sumElim`,
   `New.TwistedLattice.norm_det_mul_det_gram_le_one`: conjugates of Gram determinants, adjoining
   vectors, and valuations of Gram determinants.
-* `New.TwistedLattice.covolume_add_index_nonneg_of_signedIndexAtLe`: given an allowed twist `ξ_ι` for each `ι`, a
-  lower bound for the covolume of a family in terms of its index, the height of `Z(1) / Z(ξ_ι)`,
-  and the sizes and denominators of vectors that complete the family to a basis.
+* `New.TwistedLattice.norm_padic_mul_det_gram_one_le_of_volume_mul_eq`: the p-adic bound for
+  the normalized Gram determinant, using one allowed twist and its conjugate embedding.
 
 Notions from other files:
 * `New.PrimePadicIso`: pairs `ι` of a prime `p = ι.prime` and an isomorphism `ι.iso : ℂ ≃ ℚ̄_p`,
   written `ι ∣ p`. A number `x` is integral at `ι` if `‖ι.iso x‖ ≤ 1`.
-* `New.HeightLe c y`: the family `y`, with one complex number for each `ι`, has height at most `c`:
-  for some `H ≠ 0`, bounds for all `log |σ H|` and for `log ‖ι (H y_ι)‖` at each prime add up to at
-  most `c`.
 * `New.formGram G v`: the matrix of the products `v_i* G v_k`.
 
 ## Relation to the literature
@@ -136,6 +132,7 @@ lemma norm_pow_mul_det_gram_le_of_complex_matrix {n n' : ℕ} {y : Fin n → V}
 
 end
 
+omit [Module.Finite ℂ V] in
 /-- Use the signed index at a place and its conjugate to bound the scaled Gram determinant.
 Both integral families are evaluated at the same allowed twist. -/
 private lemma norm_padic_scaled_gram_le_of_signedIndexAtLe
@@ -196,51 +193,6 @@ lemma norm_padic_mul_det_gram_one_le_of_volume_mul_eq
       congr 1
       ring
 
-/-- A signed local index bound contributes twice its logarithmic sum to the covolume inequality.
-Only finite sets of primes containing `S` enter this sum. -/
-theorem covolume_add_index_nonneg_of_signedIndexAtLe {n n' : ℕ} {y : Fin n → V} {z : Fin n' → V}
-    (h_inj : ∀ ξ : T, Function.Injective (L.lift ξ))
-    (h_indep : LinearIndependent ℂ (Sum.elim y z)) (h_card : finrank ℂ V = n + n')
-    {θ : PrimePadicIso → T} (hθ : ∀ ι : PrimePadicIso, L.IsAllowed ι.prime (θ ι))
-    {c δ b_volume b_short b_denom : ℝ} (hc : L.CovolumeLe y c)
-    {e : ℕ → ℝ} (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime)
-    (he : ∀ ι : PrimePadicIso, L.SignedIndexAtLe ι y (e ι.prime))
-    (h_sum : ∀ U : Finset ℕ, (∀ p ∈ U, p.Prime) → S ⊆ U →
-      ∑ p ∈ U, e p * log p ≤ δ)
-    {γ : T → ℂ} (hγ_ne : ∀ ξ : T, γ ξ ≠ 0)
-    (hz_int : ∀ (i : Fin n') (ι : PrimePadicIso) (ξ : T), L.IsAllowed ι.prime ξ →
-      γ ξ • L.lift ξ (z i) ∈ L.lattice ξ ι)
-    (hz_short : ∀ (i : Fin n') (σ : ℂ ≃+* ℂ), L.normSqAt (z i) σ ≤ exp b_short)
-    (hγ : HeightLe b_denom fun ι : PrimePadicIso ↦ ((‖γ (θ ι)‖ : ℂ) ^ 2)⁻¹)
-    (hZ : HeightLe b_volume fun ι : PrimePadicIso ↦ L.volume 1 / L.volume (θ ι)) :
-    0 ≤ c + 2 * δ + n' * (b_short + b_denom) + b_volume := by
-  let Gram (ξ : T) : ℂ := (gram ℂ (L.lift ξ ∘ Sum.elim y z)).det
-  have h_gram (ξ : T) : Gram ξ = L.volume ξ * (gram ℂ (Sum.elim y z)).det :=
-    det_gram_comp (L.lift ξ) _ (by simpa using h_card)
-  have h_factor (ι : PrimePadicIso) : Gram 1 = ((‖γ (θ ι)‖ : ℂ) ^ 2) ^ n' * Gram (θ ι) *
-      ((‖γ (θ ι)‖ : ℂ) ^ 2)⁻¹ ^ n' * (L.volume 1 / L.volume (θ ι)) := by
-    have hγ_norm : (‖γ (θ ι)‖ : ℂ) ≠ 0 := by simpa using hγ_ne (θ ι)
-    have hZ_ne : L.volume (θ ι) ≠ 0 := volume_ne_zero (h_inj (θ ι))
-    simp [h_gram, field]
-  let X (ι : PrimePadicIso) := ((‖γ (θ ι)‖ : ℂ) ^ 2) ^ n' * Gram (θ ι)
-  let Y (ι : PrimePadicIso) := ((‖γ (θ ι)‖ : ℂ) ^ 2)⁻¹ ^ n' *
-    (L.volume 1 / L.volume (θ ι))
-  have h_local (ι : PrimePadicIso) : ‖ι.iso (X ι)‖ ≤ ((ι.prime : ℕ) : ℝ) ^ (2 * e ι.prime) := by
-    rw [rpow_def_of_pos (mod_cast ι.prime.prop.pos), mul_comm (log _), mul_assoc]
-    exact norm_padic_scaled_gram_le_of_signedIndexAtLe (hθ ι) (he ι) (he ι.conj)
-      (fun i ↦ hz_int i ι (θ ι) (hθ ι)) (fun i ↦ hz_int i ι.conj (θ ι) (hθ ι))
-  have hY : HeightLe (n' * b_denom + b_volume) Y := (hγ.pow n').mul hZ
-  have h_ne : Gram 1 ≠ 0 :=
-    det_gram_ne_zero_iff_linearIndependent.2 (h_indep.map_injOn _ (h_inj 1).injOn)
-  have h_conj (σ : ℂ ≃+* ℂ) : ‖σ (Gram 1)‖ ≤ exp (c + n' * b_short) :=
-    (hc.sumElim hz_short).norm_map_det_gram_le σ
-  have h_total := hY.neg_le_of_norm_map_le_mul_of_local_norm_le (x := X)
-    (e := fun p ↦ 2 * e p) S hS h_ne
-    (fun ι ↦ by simpa only [X, Y, mul_assoc] using (h_factor ι).symm) h_local
-    (b := 2 * δ) (fun U hU hSU ↦ by
-      simpa [mul_assoc, ← mul_sum] using mul_le_mul_of_nonneg_left (h_sum U hU hSU) zero_le_two)
-    h_conj
-  linarith
 
 end Twist
 

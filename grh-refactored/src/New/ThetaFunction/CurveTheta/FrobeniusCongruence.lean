@@ -1,6 +1,7 @@
 module
 
 public import Lib.CM.FormalGroup.FormalParameter
+public import New.NumberTheory.Fields.QuadraticPrimeValuations
 
 /-!
 # Frobenius congruence for `θ` and the coefficient of `z ^ (p - 1)` in `x`
@@ -52,93 +53,7 @@ open PowerSeries IsUltrametricDist
 namespace New
 variable {d p : ℕ} [PrimeSevenModEight d] [Fact p.Prime]
 
-/-- A prime `p` with `chiK d p ≠ 1`, that is, with Legendre symbol `(p / d) ≠ 1`, so that `p` does
-not split in `ℚ(√-d)`, is odd (`p ≠ 2`), as `2` splits. -/
-lemma ne_two_of_chiK_ne_one (hp : chiK d p ≠ 1) : p ≠ 2 := by
-  rintro rfl
-  exact hp QuadField.chiK_two
-
-/-- Let `d ≡ 7` modulo `8` be a prime. If the prime `p` does not split in `ℚ(√-d)`, that is
-`chiK d p ≠ 1`, then `primeNorm d p`, which is `p ^ 2` or `p`, is odd, since the prime `2`
-splits. -/
-lemma odd_primeNorm (hp : chiK d p ≠ 1) : Odd (primeNorm d p) := by
-  rw [primeNorm_eq_pow]
-  exact ((Fact.out : p.Prime).odd_of_ne_two (ne_two_of_chiK_ne_one hp)).pow
-
-/-- If `p` is inert in `ℚ(√-d)`, then `p < q_p = primeNorm d p = p ^ 2`. -/
-lemma lt_primeNorm_of_chiK_eq_neg_one (hp : chiK d p = -1) : p < primeNorm d p := by
-  rw [primeNorm, ite_eq_left hp]
-  exact lt_self_pow₀ (Fact.out : p.Prime).one_lt one_lt_two
-
 variable [PadicPlace p]
-
-/-- Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. Then
-`|q_p| = |π_p| ^ 2` in `ℂ_[p]`, as `q_p = ± π_p ^ 2`. -/
-lemma norm_primeNorm (hp : chiK d p ≠ 1) : ‖(primeNorm d p : ℂ_[p])‖ = ‖ιₚ (piPrime d p)‖ ^ 2 := by
-  obtain ⟨rfl, h_ram⟩ | ⟨hd, h_split | h_inert⟩ := chiK_cases d p
-  · rw [piPrime, ite_eq_left rfl, ← norm_pow, map_I_mul_sqrt_sq, norm_neg, primeNorm, h_ram,
-      ite_eq_right (by norm_num)]
-  · exact absurd h_split hp
-  · rw [piPrime, ite_eq_right hd, map_natCast, primeNorm, ite_eq_left h_inert, Nat.cast_pow,
-      norm_pow]
-
-/-- Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. Then
-`|π_p| ≤ p ^ (-1 / (p - 1))` in `ℂ_[p]`, as `p ≥ 3` (the prime `2` splits) and the valuation of
-`π_p` is at least `1 / 2`. -/
-lemma norm_piPrime_le_rpow (hp : chiK d p ≠ 1) :
-    ‖ιₚ (piPrime d p)‖ ≤ p ^ (-(1 / (p - 1)) : ℝ) := by
-  have h_three : (3 : ℝ) ≤ p :=
-    mod_cast (Fact.out : p.Prime).two_le.lt_of_ne' (ne_two_of_chiK_ne_one hp)
-  have h_exponent : 1 / (p - 1 : ℝ) ≤ piPrimeValuation d p :=
-    (one_div_le_one_div_of_le two_pos (by linarith)).trans (half_le_piPrimeValuation d p)
-  rw [norm_piPrime]
-  exact Real.rpow_le_rpow_of_exponent_le (by linarith) (neg_le_neg h_exponent)
-
-/-- Let `d ≡ 7` modulo `8` and `p` be primes. Then `|π_p| ≤ |√-d|` in `ℂ_[p]`, via the homomorphism
-`ιₚ : ℂ →+* ℂ_[p]` that `PadicPlace p` chooses. -/
-lemma norm_piPrime_le_norm_sqrt_neg : ‖ιₚ (piPrime d p)‖ ≤ ‖ιₚ (.I * √d)‖ := by
-  obtain rfl | hd := eq_or_ne p d
-  · rw [piPrime, ite_eq_left rfl]
-  · have h_sq : ‖ιₚ (.I * √d)‖ ^ 2 = 1 := by
-      rw [← norm_pow, map_I_mul_sqrt_sq, norm_neg,
-        ((Nat.coprime_primes Fact.out Fact.out).2 hd).norm_natCast_eq_one]
-    rw [(pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 h_sq]
-    exact (norm_piPrime_lt_one d).le
-
-/-- Let `d ≡ 7` modulo `8` and `p` be primes. Then `|π_p| ≤ |n|` in `ℂ_[p]` for `0 < n < q_p`. -/
-lemma norm_piPrime_le_norm_natCast {n : ℕ} (hn_ne : n ≠ 0) (hn : n < primeNorm d p) :
-    ‖ιₚ (piPrime d p)‖ ≤ ‖(n : ℂ_[p])‖ := by
-  have hp : p.Prime := Fact.out
-  by_cases h_inert : chiK d p = -1
-  · have hd : p ≠ d := by
-      rintro rfl
-      simp [chiK, ZMod.natCast_self] at h_inert
-    have hn_lt : n < p ^ 2 := by rwa [primeNorm, ite_eq_left h_inert] at hn
-    have h_pow_le : p ^ padicValNat p n ≤ n := Nat.le_of_dvd hn_ne.bot_lt pow_padicValNat_dvd
-    have h_val : padicValNat p n ≤ 1 :=
-      Nat.le_of_lt_succ ((Nat.pow_lt_pow_iff_right hp.one_lt).1 (h_pow_le.trans_lt hn_lt))
-    rw [piPrime, ite_eq_right hd, map_natCast, norm_p_eq_inv,
-      norm_natCast_eq_inv_pow_padicValNat hn_ne]
-    calc (p : ℝ)⁻¹ = (p : ℝ)⁻¹ ^ 1 := (pow_one _).symm
-      _ ≤ (p : ℝ)⁻¹ ^ padicValNat p n :=
-        pow_le_pow_of_le_one (by positivity) p.cast_inv_le_one h_val
-  · have hn_lt : n < p := by rwa [primeNorm, ite_eq_right h_inert] at hn
-    rw [(Nat.coprime_of_lt_prime hn_ne hn_lt hp).norm_natCast_eq_one]
-    exact (norm_piPrime_lt_one d).le
-
-/-- Let `d ≡ 7` modulo `8` and `p` be primes. Then `|π_p| ≤ |(k + 2) (k + 1)|` in `ℂ_[p]` for
-`k + 2 < q_p`, as one of the two factors is prime to `p`. -/
-lemma norm_piPrime_le_norm_mul_succ {k : ℕ} (hk : k + 2 < primeNorm d p) :
-    ‖ιₚ (piPrime d p)‖ ≤ ‖((k + 2 : ℕ) : ℂ_[p]) * (k + 1 : ℕ)‖ := by
-  have hp : p.Prime := Fact.out
-  rw [norm_mul]
-  by_cases h_dvd : p ∣ k + 1
-  · have h_coprime : p.Coprime (k + 2) := hp.coprime_iff_not_dvd.2
-      fun h_dvd_succ ↦ hp.not_dvd_one ((Nat.dvd_add_right h_dvd).1 h_dvd_succ)
-    rw [h_coprime.norm_natCast_eq_one, one_mul]
-    exact norm_piPrime_le_norm_natCast k.succ_ne_zero (by omega)
-  · rw [(hp.coprime_iff_not_dvd.2 h_dvd).norm_natCast_eq_one, mul_one]
-    exact norm_piPrime_le_norm_natCast (k + 1).succ_ne_zero hk
 
 namespace CMLattice
 variable (C : CMLattice d)

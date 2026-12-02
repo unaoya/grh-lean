@@ -2,7 +2,7 @@
 
 根（上界の不等式）：`span_setOf_normSqAt_projectedPoincare_le_eq_top`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（JetEstimates.Size.GaloisJetBounds:332）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 997。そのうち**橋**（根から目標への道の上）6（行数 151）。目標に届く根：`span_setOf_normSqAt_projectedPoincare_le_eq_top`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 998。そのうち**橋**（根から目標への道の上）6（行数 151）。目標に届く根：`span_setOf_normSqAt_projectedPoincare_le_eq_top`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -37,7 +37,7 @@ flowchart TD
 | `ThetaLift.LowerRow` | 7 | 585 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `UpperBound.ProjectedPoincareNorm` | 3 | 562 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `AutomorphicForm.PoincareMap` | 1 | 399 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `AutomorphicForm.SourceForms` | 4 | 371 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `AutomorphicForm.SourceForms` | 4 | 372 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `AutomorphicForm.FormSpaces` | 4 | 284 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `AutomorphicForm.Spaces` | 2 | 278 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `YoungDiagram.RowSize` | 3 | 263 | span_setOf_normSqAt_projectedPoincare_le_eq_top |

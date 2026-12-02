@@ -35,22 +35,48 @@ def psiN (y : P → ZMod N) : ℂ := stdLattice.selfDualAddChar E (-residueOverN
 /-- The last basis vector modulo `N`. -/
 abbrev lastBasisVector : n ⊕ Unit → P → ZMod N := Pi.single (.inr ()) 1
 
-open scoped Classical in
-/-- An explicit invertible matrix with prescribed last row and column when the last entry
-is a unit. -/
-def matrixWithLastRowCol {R : Type*} [CommRing R] (y : n ⊕ Unit → R) : GL (n ⊕ Unit) R :=
-  if h : IsUnit (y (.inr ())) then
-    mk'' (updateCol 1 (.inr ()) y * updateRow 1 (.inr ()) (h.unit⁻¹.val • y))
-      (by simp [← cramer_apply, ← cramer_transpose_apply, h])
-  else 1
+/-- An invertible matrix whose row and column at `i` are both `y`, when `y i` is a unit.
+It is the elementary column update `updateCol 1 i y` times the row update
+`updateRow 1 i (h.unit⁻¹.val • y)`. -/
+def matrixWithRowCol {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
+    (i : ι) (y : ι → R) (h : IsUnit (y i)) : GL ι R :=
+  mk'' (updateCol 1 i y * updateRow 1 i (h.unit⁻¹.val • y))
+    (by simp [← cramer_apply, ← cramer_transpose_apply, h])
 
-/-- The explicit product has the given last row and column. -/
+/-- Both the row and the column at `i` of `matrixWithRowCol i y h` equal `y`. -/
+lemma matrixWithRowCol_spec {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
+    (i : ι) (y : ι → R) (h : IsUnit (y i)) :
+    (matrixWithRowCol i y h).val.col i = y ∧ (matrixWithRowCol i y h).val.row i = y := by
+  constructor
+  · funext a
+    simp only [matrixWithRowCol, val_mk'', col_apply, mul_apply]
+    rw [Finset.sum_eq_single i]
+    · simp only [updateCol_self, updateRow_self, Pi.smul_apply, smul_eq_mul,
+        Units.inv_mul_of_eq h.unit_spec, mul_one]
+    · intro j _ hj
+      simp [one_apply, hj]
+    · simp
+  · funext a
+    simp only [matrixWithRowCol, val_mk'', row_apply, mul_apply]
+    rw [Finset.sum_eq_single i]
+    · simp only [updateCol_self, updateRow_self, Pi.smul_apply, smul_eq_mul, ← mul_assoc,
+        Units.mul_inv_of_eq h.unit_spec, one_mul]
+    · intro j _ hj
+      simp [updateCol_ne hj, one_apply, hj.symm]
+    · simp
+
+open scoped Classical in
+/-- Use the given last row and column when the last entry is a unit. In the other cases the
+matrix is the identity. -/
+def matrixWithLastRowCol {R : Type*} [CommRing R] (y : n ⊕ Unit → R) : GL (n ⊕ Unit) R :=
+  if h : IsUnit (y (.inr ())) then matrixWithRowCol (.inr ()) y h else 1
+
+/-- When the last entry of `y` is a unit, both the last row and the last column equal `y`. -/
 lemma matrixWithLastRowCol_spec {R : Type*} [CommRing R] (y : n ⊕ Unit → R)
     (h : IsUnit (y (.inr ()))) :
     (matrixWithLastRowCol y).val.col (.inr ()) = y ∧
     (matrixWithLastRowCol y).val.row (.inr ()) = y := by
-  classical
-  constructor <;> ext a <;> simp [matrixWithLastRowCol, h, mul_apply, ← mul_assoc]
+  simpa [matrixWithLastRowCol, h] using matrixWithRowCol_spec (.inr ()) y h
 
 /-- For `y` with unit last entry, an integral invertible matrix whose last column and last row are
 both `y` modulo `N`. -/
@@ -159,8 +185,14 @@ lemma gluedDatum_eq_sum (T : Matrix n' (n ⊕ Unit) (LocProd P))
 
 open scoped Classical in
 /-- The vectors modulo `N` that are non-zero at every place of `P`. -/
-abbrev primitiveVectors (n : Type) [Fintype n] [DecidableEq n] : Finset (n → P → ZMod N) :=
+def primitiveVectors (n : Type*) [Fintype n] [DecidableEq n] : Finset (n → P → ZMod N) :=
   {y : n → P → ZMod N | ∀ w : P, ∃ a : n, IsUnit (y a w)}
+
+omit [CMType E] [WeilData E] [IsSplitLevel P N] in
+/-- Membership in `primitiveVectors` means that at each place some coordinate is a unit. -/
+lemma mem_primitiveVectors {ι : Type*} [Fintype ι] [DecidableEq ι] {y : ι → P → ZMod N} :
+    y ∈ primitiveVectors ι ↔ ∀ w : P, ∃ a : ι, IsUnit (y a w) := by
+  simp [primitiveVectors]
 
 /-! ## The direct datum in terms of valuations -/
 
@@ -213,9 +245,9 @@ lemma directDatum_apply (T : Matrix (n' ⊕ Unit) (n ⊕ Unit) (LocProd P)) :
   liftFn_indicator_apply T fun _ ↦ reduction_comp_eq_lastBasisVector_iff
 
 omit [WeilData E] in
-/-- The two descriptions of the direct datum agree. Let `D = diagNInv = diag (1, …, 1, N⁻¹)`. Then
-`D⁻¹ T D` is integral with last row the last basis vector modulo `N` (`lastRowDatum`) exactly if
-`T` is integral with last column the last basis vector modulo `N` (`directDatum`). -/
+/-- The value of `lastRowDatum` at `D⁻¹ T D` equals `directDatum T` for
+`D = diagNInv = diag (1, …, 1, N⁻¹)`: the last row condition on the conjugate is the last column
+condition on `T`. -/
 lemma lastRowDatum_conj_diagNInv (T : Matrix (n' ⊕ Unit) (n ⊕ Unit) (LocProd P)) :
     lastRowDatum ((Λ.diagNInv (n := n'))⁻¹.val * T * (Λ.diagNInv (n := n)).val) =
       directDatum T := by
@@ -242,7 +274,8 @@ lemma lastRowDatum_conj_diagNInv (T : Matrix (n' ⊕ Unit) (n ⊕ Unit) (LocProd
 
 /-! ## The stabilisers fix the direct and the mirror datum -/
 
-/-- Restrict the entries of an integral invertible matrix to the integer ring. -/
+/-- Regard the entries of `g` and `g⁻¹` as elements of the integer ring. Including the resulting
+invertible matrix back into the finite product of local fields gives `g`. -/
 noncomputable def integralMatrixLift {g : GL n (LocProd P)} (hg : g ∈ intGL n O) :
     GL n (O (F := LocProd P)) :=
   intGL.map (RingHom.id _) ⟨g, hg⟩
@@ -295,7 +328,8 @@ lemma conjugated_lastRowDatum_ne {g : GL (n ⊕ Unit) (LocProd P)} (hg : g ∈ �
   exact ⟨h_conj hg, h_conj_inv⟩
 
 open scoped Classical in
-/-- Integral matrix of the conjugate in the rescaled basis. -/
+/-- The integral matrix obtained from `diagNInv⁻¹ * g * diagNInv`. Its last row modulo `N` is the
+last basis vector, and including it back gives that conjugate. -/
 noncomputable def conjugatedMatrixLift {g : GL (n ⊕ Unit) (LocProd P)} (hg : g ∈ Λ.mirabolic) :
     GL (n ⊕ Unit) (O (F := LocProd P)) :=
   integralMatrixLift (mem_intGL_of_liftFn_ne

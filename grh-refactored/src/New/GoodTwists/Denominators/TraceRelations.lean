@@ -701,6 +701,38 @@ def HasLiftLocalDefectBound {E : Type} [Field E] [CMFieldWithRoot5040 E]
         (Lift.dualDefect (InClass (F w) (C w) (U w)) (localLattice (summandRep T i) w).tateDual) ≤
         card r * localDefect
 
+omit [PadicIso p] in
+open Period Lift Function in
+/-- Restrict the distinguished block model to one decomposition group. Its summands belong
+to the same local class, and any nonzero jump of the block model occurs on a summand. -/
+private lemma summands_inClass_and_jumps_of_reindex
+    {E : Type} [Field E] [CMFieldWithRoot5040 E] {O : CoeffRing p} {t : ℕ}
+    (v : placesDividing E p) (ϵ : Sigma (SummandCoordIndex r (t := t)) ≃ n)
+    {T : Gal(Ω/E) →* Matrix r r O} {u : Gal(Ω/E) →* Matrix n n O}
+    (h_block : ∀ g, u g = reindex ϵ ϵ (blockDiagonal' fun i : Option (Fin t) ↦ summandRep T i g))
+    {F : Filter (decompGroup (Gal(Ω/E)) (placeOver v.val))}
+    {C : decompGroup (Gal(Ω/E)) (placeOver v.val) → O[X] → Prop}
+    {U : (O →ₐ[ℤ_[p]] ℂ_[p]) → Finset ℤ} (h_class : InClass F C U (localLattice u v)) :
+    (∀ i : Option (Fin t), InClass F C U (localLattice (summandRep T i) v)) ∧
+    ∀ (γ : O →ₐ[ℤ_[p]] ℂ_[p]) (a : ℤ), jump (localLattice u v).ρ γ a ≠ 0 →
+      ∃ i : Option (Fin t), jump (localLattice (summandRep T i) v).ρ γ a ≠ 0 := by
+  classical
+  let L (i : Option (Fin t)) : GalLattice O (decompGroup (Gal(Ω/E)) (placeOver v.val)) :=
+    localLattice (summandRep T i) v
+  let f : (n → ↑O) ≃ₗ[O] ∀ i : Option (Fin t), SummandCoordIndex r i → ↑O :=
+    LinearEquiv.funCongrLeft O O ϵ ≪≫ₗ .piCurry O fun _ _ ↦ O
+  have hf (i : Option (Fin t)) (g : decompGroup (Gal(Ω/E)) (placeOver v.val)) (x : n → ↑O) :
+      f (u g *ᵥ x) i = (L i).ρ g (f x i) := by
+    simp [L, f, funext_iff, h_block, mulVec_apply_eq_sum, ← ϵ.sum_comp, Fintype.sum_sigma,
+      blockDiagonal'_apply', Sigma.curry]
+  have h_summand (i : Option (Fin t)) : InClass F C U (L i) := by
+    refine InClass.of_jointly_injective (fun _ ↦ h_class)
+      (fun () ↦ f.symm ∘ₗ .single O (fun i ↦ L i) i) ?_ (by simp)
+    simp [f.symm_apply_eq, funext_iff, hf, fun g ↦ Pi.apply_single fun i ↦ (L i).ρ g]
+  refine ⟨h_summand, fun γ a h_jump ↦ ?_⟩
+  exact exists_jump_of_jointly_injective (fun i ↦ (h_summand i).isPotentiallyCrystalline)
+    (fun i ↦ .proj i ∘ₗ f.toLinearMap) hf (by simp [← funext_iff, ← Pi.zero_def]) h_jump
+
 open Period Lift Function GaloisRep in
 /-- Let the descent pair `V`, with type polynomials `c i` at its chosen places, be a lift setting
 at the indicated places and with the specified tame character. Let `R` be a main summand of rank `r' = card r`, and let the
@@ -751,22 +783,14 @@ lemma eventually_exists_inClass_sum_dualDefect_le
   -- Fix a place above `p`. The models of the representations and of the summands of
   -- the distinguished representation lie in a common class at this place.
   filter_upwards [eventually_all.2 h_place] with O h_place T T₀ u hπ hu_lat hT₀ hTT₀
-  -- `L v i`: the summands at `v`; `f`: the splitting of `u π` into its summands
   let G (v : placesDividing E p) : Subgroup (Gal(Ω/E)) := decompGroup (Gal(Ω/E)) (placeOver v.1)
   let L (v : placesDividing E p) (i : Option (Fin t)) : GalLattice O (G v) :=
     localLattice (summandRep T i) v
-  let f : (n → ↑O) ≃ₗ[O] ∀ i : Option (Fin t), SummandCoordIndex r i → ↑O :=
-    LinearEquiv.funCongrLeft O O ϵ ≪≫ₗ .piCurry O fun _ _ ↦ O
-  have hf (v : placesDividing E p) (i : Option (Fin t)) (g : G v) (x : n → ↑O) :
-      f (u π g *ᵥ x) i = (L v i).ρ g (f x i) := by
-    simp [L, f, funext_iff, hπ, mulVec_apply_eq_sum, ← ϵ.sum_comp, Fintype.sum_sigma,
-      blockDiagonal'_apply', Sigma.curry]
   -- `σ v g`: the complex embeddings of `E` that belong to `v`. In the class at `v` the jumps are
   -- those of the representations of a type. Above `p₀ p₁` the lattices are potentially crystalline,
   -- and `C v s Q` says that `Q` kills `s` on every representation of the given type; elsewhere they
   -- are crystalline (`F v = ⊤`) and `C v` is empty.
-  let σ (v : placesDividing E p) : Gp p → E →+* ℂ :=
-    complexEmbeddingOf ((localChart p E v).e.comp (algebraMap E Ω))
+  let σ (v : placesDividing E p) := complexEmbeddingAt v
   let F (v : placesDividing E p) := crystallinityFilter level.placesAboveLevel v
   let C (v : placesDividing E p) : G v → O[X] → Prop :=
     KillsAboveM level.placesAboveLevel (fun R₀ : GalRep p E n ↦
@@ -777,20 +801,14 @@ lemma eventually_exists_inClass_sum_dualDefect_le
       (∀ g : Gp p, HasJumps (localLattice (u x) v).ρ (coefficientEmbedding O g) (J' (σ v g))) ∧
       InClass (F v) (C v) (U v) (localLattice (u x) v) :=
     hasJumps_and_inClass_localLattice v (h_type x).toIsConjSelfDualOfLevel (h_type x) (hu_lat x)
-  -- a summand embeds equivariantly in `u π`, so it belongs to the class
-  have hL (v : placesDividing E p) (i : Option (Fin t)) : InClass (F v) (C v) (U v) (L v i) := by
-    refine InClass.of_jointly_injective (fun _ ↦ (hu v π).2)
-      (fun () ↦ f.symm ∘ₗ .single O (fun i ↦ L v i) i) ?_ (by simp)
-    simp [f.symm_apply_eq, funext_iff, hf, fun g ↦ Pi.apply_single fun i ↦ (L v i).ρ g]
-  -- every jump of `u π` is a jump of some summand
+  have h_summands (v : placesDividing E p) :=
+    summands_inClass_and_jumps_of_reindex v ϵ hπ (hu v π).2
+  have hL (v : placesDividing E p) (i : Option (Fin t)) : InClass (F v) (C v) (U v) (L v i) :=
+    (h_summands v).1 i
   have h_jump_from (v : placesDividing E p) (γ : O →ₐ[ℤ_[p]] ℂ_[p]) (a : ℤ) (ha : a ∈ U v γ) :
       ∃ i : Option (Fin t), jump (L v i).ρ γ a ≠ 0 := by
-    obtain ⟨g, rfl, ha'⟩ : ∃ g : Gp p, coefficientEmbedding O g = γ ∧ a ∈ J' (σ v g) :=
-      ⟨_, surjInv_eq coefficientEmbedding_surjective γ, by simpa [U, jumpSetAt, σ, complexEmbeddingAt] using ha⟩
-    have h_jump : jump (localLattice (u π) v).ρ (coefficientEmbedding O g) a ≠ 0 :=
-      ((hu v π).1 g a).trans_ne (by simpa using ha')
-    exact exists_jump_of_jointly_injective (fun i ↦ (hL v i).isPotentiallyCrystalline)
-      (fun i ↦ .proj i ∘ₗ f.toLinearMap) (hf v) (by simp [← funext_iff, ← Pi.zero_def]) h_jump
+    exact (h_summands v).2 γ a
+      ((mem_jumpSetAt_iff_jump_ne_zero (hu v π).1).1 ha)
   have h_defect (i : Option (Fin t)) (v : placesDividing E p) :
       O.normLength (dualDefect (InClass (F v) (C v) (U v)) (L v i).tateDual) ≤
       (localChart p E v).toGp.range.index *

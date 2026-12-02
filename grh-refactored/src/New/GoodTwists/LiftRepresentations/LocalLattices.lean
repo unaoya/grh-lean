@@ -243,6 +243,19 @@ lemma IsConjSelfDualOfLevel.hasJumps_localLattice {τ : (E →+* ℂ) → Multis
     (.of_forall F_equivariant)]
   exact (h_jump (g := g) (fun _ ↦ rfl) i).symm
 
+/-- The allowed set at `γ` is the support of the Hodge–Tate jumps of the lattice at `γ`. -/
+lemma mem_jumpSetAt_iff_jump_ne_zero {τ : (E →+* ℂ) → Multiset ℤ}
+    {u : Gal(Ω/E) →* Matrix n n O} {w : placesDividing E p}
+    {γ : O →ₐ[ℤ_[p]] ℂ_[p]} {a : ℤ}
+    (h_jumps : ∀ g : Gp p, HasJumps (localLattice u w).ρ (coefficientEmbedding O g)
+      (τ (complexEmbeddingAt w g))) :
+    a ∈ jumpSetAt τ w γ ↔ jump (localLattice u w).ρ γ a ≠ 0 := by
+  let g : Gp p := surjInv coefficientEmbedding_surjective γ
+  have hg : coefficientEmbedding O g = γ := surjInv_eq coefficientEmbedding_surjective γ
+  have h_count : jump (localLattice u w).ρ γ a = count a (τ (complexEmbeddingAt w g)) := by
+    simpa only [hg] using h_jumps g a
+  rw [jumpSetAt, mem_toFinset, ← count_ne_zero, h_count]
+
 /-- Fix an isomorphism ℂ ≅ ℚ̄_p (`PadicIso p`), and specify a set `ramifiedPlaces`. Let R be
 a conjugate self-dual representation of level S with jumps τ that belongs to a class 𝓡 of
 representations, u a lattice in R over O, and w a place of E above p. Then u at w satisfies the
@@ -271,11 +284,7 @@ lemma IsConjSelfDualOfLevel.inClass_localLattice {τ : (E →+* ℂ) → Multise
     · obtain ⟨-, h_crys⟩ := h_good hw
       simp [crystallinityFilter, hw, h_crys]
   · -- a jump of nonzero multiplicity at `γ` is a member of `τ` at any `g` that induces `γ`
-    let g : Gp p := surjInv coefficientEmbedding_surjective γ
-    have hg : coefficientEmbedding O g = γ := surjInv_eq coefficientEmbedding_surjective γ
-    have h_count : jump (localLattice u w).ρ γ i = count i (τ (complexEmbeddingAt w g)) := by
-      simpa only [hg] using h_selfDual.hasJumps_localLattice hu w g i
-    rwa [jumpSetAt, mem_toFinset, ← count_ne_zero, ← h_count]
+    exact (mem_jumpSetAt_iff_jump_ne_zero (h_selfDual.hasJumps_localLattice hu w)).2 hi
   · -- `Q` kills `s` on every member of `𝓡`, in particular on `R`
     exact hu.isKilledBy_localLattice hs (h_kills R hR)
 

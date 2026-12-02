@@ -59,6 +59,30 @@ open LinearMap Module Finset
 
 variable {p : ℕ} [ThePrime p] {E J : Type} [Field E] [CMFieldWithRoot5040 E] {O : CoeffRing p}
 
+/-- Pullback by complex conjugation preserves the Selmer condition for a conjugation-stable
+set of allowed ramified places. -/
+private lemma mem_selmerModule_comp_conjGal {e ν : ℕ} {S : Set (FinPlace E)}
+    {c : Gal(Ω/E) → Unit → QuotSpan (p ^ ν : ↑O)}
+    (hc : c ∈ selmerModule (tateTwist p E O e) (placesDividing E p ∪ S.conjClosure) ∅
+      (QuotSpan (p ^ ν : ↑O))) :
+    c ∘ conjGal ∈ selmerModule (tateTwist p E O e) (placesDividing E p ∪ S.conjClosure) ∅
+      (QuotSpan (p ^ ν : ↑O)) := by
+  obtain ⟨h_coc, h_unr, -, h_locConst⟩ := mem_selmerModule_iff.1 hc
+  refine mem_selmerModule_iff.2 ⟨fun g g' ↦ ?_, fun g hg ↦ ?_, by simp [mem_obeying],
+    h_locConst.comp_continuous continuous_conjGal⟩
+  · simp [h_coc, tateTwist, cyclotomicInv]
+  · obtain ⟨v, hv, A, hA, hgA⟩ := hg
+    have hv_star : star v ∉ placesDividing E p ∪ S.conjClosure := by
+      simpa [star_mem_placesDividing, and_comm] using hv
+    exact h_unr _ ⟨star v, hv_star, conjPlace A, hA.conjPlace_star, hgA.conjPlace_conjGal⟩
+
+/-- Conjugation preserves the cyclotomic kernel in the decomposition groups above `p`. -/
+private lemma conjGal_mem_shaLocalSet_one {g : Gal(Ω/E)} (hg : g ∈ shaLocalSet p E 1) :
+    conjGal g ∈ shaLocalSet p E 1 := by
+  obtain ⟨A, hA, hgA, h_cyc⟩ := hg
+  exact ⟨conjPlace A, comap_apply_lt_one_iff.2 (by simpa using hA),
+    decompGroup.map cmConj_conjGal_smul hgA, by simpa using h_cyc⟩
+
 /-- Let `e ≠ 0`, and let `c` be a continuous cocycle with values in `(O/p^ν)(-e)` that is unramified
 outside `p` and `S ∪ S̄` and vanishes on `shaLocalSet p E e`. Then the even part `c + c ∘ conjGal`,
 with `conjGal` conjugation by complex conjugation, is an even class (`evenClasses`): a cocycle with
@@ -68,30 +92,10 @@ lemma add_conjGal_mem_evenClasses {e ν : ℕ} {S : Set (FinPlace E)}
     (hc_sel : c ∈ selmerModule (tateTwist p E O e) (placesDividing E p ∪ S.conjClosure) ∅
       (QuotSpan (p ^ ν : ↑O)))
     (hc_local : ∀ g ∈ shaLocalSet p E e, c g = 0) : c + c ∘ conjGal ∈ evenClasses O S ν e := by
-  -- Conjugation fixes `cyclotomicChar` and permutes the places above `p` and those of
-  -- `S.conjClosure`; so `c ∘ conjGal` has the properties assumed of `c`, and the sum is invariant
-  -- under `conjGal`.
-  obtain ⟨h_cocycle, h_unram, -, h_locConst⟩ := mem_selmerModule_iff.1 hc_sel
-  -- for `e ≠ 0` the set `shaLocalSet p E e` does not depend on `e`
   have h_loc : ∀ g ∈ shaLocalSet p E 1, c g = 0 := by simpa [shaLocalSet, he] using hc_local
-  refine ⟨mem_selmerModule_iff.2 ⟨fun g g' ↦ ?_, fun g hg ↦ ?_, by simp [mem_obeying],
-    h_locConst.add (h_locConst.comp_continuous continuous_conjGal)⟩,
+  refine ⟨add_mem hc_sel (mem_selmerModule_comp_conjGal hc_sel),
     fun g ↦ by simp [add_comm], fun g hg ↦ ?_⟩
-  · -- the cocycle identity: `g` and `conjGal g` act alike on the twist
-    simp [h_cocycle, add_add_add_comm, tateTwist, cyclotomicInv]
-  · -- `conjGal g` lies in the inertia group of the conjugate place, which is again outside
-    have ⟨v, hv, A, hA, hgA⟩ := hg
-    have hv_star : star v ∉ placesDividing E p ∪ S.conjClosure := by
-      simpa [star_mem_placesDividing, and_comm] using hv
-    have h_conj : c (conjGal g) = 0 :=
-      h_unram _ ⟨star v, hv_star, conjPlace A, hA.conjPlace_star, hgA.conjPlace_conjGal⟩
-    simp [h_unram g hg, h_conj]
-  · -- `conjGal g` lies in the kernel of `cyclotomicChar` and in the decomposition group of the
-    -- conjugate place
-    have ⟨A, hA, hgA, h_cyc⟩ := hg
-    have h_conj_mem : conjGal g ∈ shaLocalSet p E 1 := ⟨conjPlace A, comap_apply_lt_one_iff.2
-      (by simpa using hA), decompGroup.map cmConj_conjGal_smul hgA, by simpa using h_cyc⟩
-    simp [h_loc g hg, h_loc _ h_conj_mem]
+  simp [h_loc g hg, h_loc _ (conjGal_mem_shaLocalSet_one hg)]
 
 open Matrix.Module in
 /-- Let `τ j` be tame generators at places `w j` off `p`, and let the `φ j` fix the `p ^ ν`-th roots
@@ -113,9 +117,12 @@ lemma apply_withConjInv_false_eq_neg {e ν : ℕ} {w : J → FinPlace E} {τ φ 
       algebraMap ℤ_[p] O (cyclotomicChar Ω p (φ j)) ^ e • x = x := by
     simpa [cyclotomicInv, idOrConjInv, sub_smul, sub_eq_zero] using
       smul_quot_eq_zero_of_dvd (h_dvd e) x
-  constructor
-  · simp [cocycle_apply_inv h_coc, h_τ, idOrConjInv, tateTwist, cyclotomicInv]
-  · simp [cocycle_apply_inv h_coc, h_φ, idOrConjInv, tateTwist, cyclotomicInv, funext_iff]
+  have h_inv (g : Gal(Ω/E))
+      (h_trivial : ∀ x : QuotSpan (p ^ ν : ↑O),
+        algebraMap ℤ_[p] O (cyclotomicChar Ω p g) ^ e • x = x) :
+      z (conjGal g)⁻¹ = -z (conjGal g) := by
+    simp [cocycle_apply_inv h_coc, h_trivial, tateTwist, cyclotomicInv, funext_iff]
+  exact ⟨h_inv (τ j) (fun x ↦ by simp [h_τ]), h_inv (φ j) h_φ⟩
 
 open Matrix.Module in
 /-- Let `z` be a cocycle of `Gal(Ω/E)` with values in `(O/p^ν)(-e)`, the Tate twist `O(-e)` modulo
@@ -159,6 +166,33 @@ lemma apply_eq_zero_of_mem_obeying_crysRelations {e ν : ℕ}
   -- Compute `z (s⁻¹ * (s * g * s⁻¹)) = z (g * s⁻¹)` in two ways.
   simpa [← mul_assoc, h_coc g, h_one, h_conj] using h_coc s⁻¹ (s * g * s⁻¹)
 
+/-- If an even cocycle vanishes at the Frobenius representatives of the test points,
+`4 z` vanishes at the points themselves. Multiplying by `cyclotomicInv g₀ ^ e - 1` also
+kills the value at `g₀`, so detection gives zero everywhere. -/
+private lemma cyclotomicDifference_smul_four_eq_zero_of_testPoints [Fintype J] [LinearOrder J]
+    {ν t h c : ℕ} {φ : J → Gal(Ω/E)} {g₀ : Gal(Ω/E)}
+    {ty : J →o {k : Fin t // 0 < k.val}} {s : Finset Gal(Ω/E)}
+    (hs : IsTameFrobeniusTestSet ν φ g₀ t ty h c s) (e : {k : Fin t // 0 < k.val})
+    {z : Gal(Ω/E) → Unit → QuotSpan (p ^ ν : ↑O)}
+    (h_unr : z ∈ selmerModule (tateTwist p E O e) (placesDividing E p) ∅ (QuotSpan (p ^ ν : ↑O)))
+    (h_even : z + z ∘ conjGal ∈ evenClasses O ∅ ν e) (h_conj : z ∘ conjGal = z)
+    (h_g₀ : (cyclotomicInv p E O g₀ ^ (e : ℕ) - 1) • z g₀ = 0)
+    (h_φ : ∀ j : J, ty j = e → (z + z ∘ conjGal) (φ j) = 0) :
+    (cyclotomicInv p E O g₀ ^ (e : ℕ) - 1) • (4 : ↑O) • z = 0 := by
+  obtain ⟨-, -, h_detect, h_read⟩ := hs
+  let d : ↑O := cyclotomicInv p E O g₀ ^ (e : ℕ) - 1
+  have h_points (i : Gal(Ω/E)) (hi : i ∈ s) : ((4 : ↑O) • z) i = 0 := by
+    obtain ⟨j, hj, h_eval⟩ := h_read e i hi
+    calc
+      ((4 : ↑O) • z) i = 2 • (z + z ∘ conjGal) i := by
+        rw [h_conj, Pi.smul_apply, Pi.add_apply]
+        module
+      _ = (z + z ∘ conjGal) (φ j) := (h_eval O _ h_even).symm
+      _ = 0 := h_φ j hj
+  refine h_detect O e _ (Submodule.smul_mem _ d (Submodule.smul_mem _ 4 h_unr)) ?_ fun i hi ↦ ?_
+  · rw [smul_smul, mul_comm, mul_smul, Pi.smul_apply, Pi.smul_apply, h_g₀, smul_zero]
+  · rw [Pi.smul_apply, h_points i hi, smul_zero]
+
 /-- Let the places `w j` off `p`, with tame generators `τ j`, elements `φ j` and exponents
 `0 < ty j < t`, form a triangle of primes for `g₀` (`IsPrimeTriangle`). The following is used:
 `4 (cyclotomicInv g₀ ^ e - 1) ^ 2` divides `p ^ h`; there are finitely many test points in the
@@ -180,40 +214,32 @@ lemma relLength_torsionBy_le_length_shaOdd [Fintype J] [LinearOrder J] {ν : ℕ
     (hS_φ : ∀ z ∈ S, ∀ j : J, (ty j).val = e → (z + z ∘ conjGal) (φ j) = 0) :
     relLength S (Submodule.torsionBy O (Gal(Ω/E) → Unit → QuotSpan (p ^ ν : ↑O)) (p ^ h)) ≤
       length O (shaOdd p E O e ν) := by
-  -- `z ↦ z ∘ conjGal - z` maps `S` to the odd classes, as it equals `(z + z ∘ conjGal) - z - z`.
-  -- Its kernel is killed by `p ^ h`, as the `φ j` read the even classes at the test points.
-  have h_even z (hz : z ∈ S) : z + z ∘ conjGal ∈ evenClasses O ∅ ν e := add_conjGal_mem_evenClasses
-    he (mem_selmerModule_of_subset (hS_unr z hz) .rfl Set.subset_union_left) (hS_loc z hz)
+  -- The odd part lies in the odd classes, and its kernel is killed by `p ^ h`.
   let oddPart := funLeft O (Unit → QuotSpan (p ^ ν : ↑O)) (conjGal : Gal(Ω/E) → Gal(Ω/E)) - 1
   rw [← relLength_bot]
   refine relLength_le_of_mapsTo oddPart (fun z hz ↦ ?_) fun z hz h_ker ↦ funext fun g ↦ ?_
-  · obtain ⟨h_sel, -, h_van⟩ := h_even z hz
-    have h_sum : z + z ∘ conjGal ∈ selmerModule (tateTwist p E O e) (placesDividing E p) ∅
-        (QuotSpan (p ^ ν : ↑O)) :=
-      mem_selmerModule_of_subset h_sel .rfl (by simp)
-    have h_eq : oddPart z = z + z ∘ conjGal - z - z := funext fun g ↦ by simp [oddPart]
+  · have h_conj_unr : z ∘ conjGal ∈ selmerModule (tateTwist p E O e) (placesDividing E p) ∅
+        (QuotSpan (p ^ ν : ↑O)) := by
+      have h_unr := mem_selmerModule_of_subset (hS_unr z hz) .rfl
+        (Set.subset_union_left (t := (∅ : Set (FinPlace E)).conjClosure))
+      simpa using mem_selmerModule_comp_conjGal h_unr
     refine mem_shaOdd.2 ⟨fun g hg ↦ ?_, fun _ g ↦ by simp [oddPart], ?_⟩
-    · simpa [oddPart, hS_loc z hz g hg] using h_van g (by simpa [shaLocalSet, he] using hg)
-    · rw [h_eq]
-      exact sub_mem (sub_mem h_sum (hS_unr z hz)) (hS_unr z hz)
-  · -- An even `z`: at a test point `i` we have `4 z(i) = 2 z(φ j) = 0` for some `j` of type `e`.
-    have h_conj : z ∘ conjGal = z := sub_eq_zero.1 h_ker
+    · have h_mem : conjGal g ∈ shaLocalSet p E e := by
+        simpa [shaLocalSet, he] using
+          conjGal_mem_shaLocalSet_one (by simpa [shaLocalSet, he] using hg)
+      simp [oddPart, hS_loc z hz g hg, hS_loc z hz _ h_mem]
+    · have h_odd : oddPart z = z ∘ conjGal - z := funext fun g ↦ by simp [oddPart]
+      rw [h_odd]
+      exact sub_mem h_conj_unr (hS_unr z hz)
+  · have h_conj : z ∘ conjGal = z := sub_eq_zero.1 h_ker
     let e' : {k : Fin t // 0 < k.val} := ⟨e, Nat.pos_of_ne_zero he⟩
-    obtain ⟨s, -, -, hs, hs_even⟩ := h_tri.exists_test_points
-    have h_points (i : Gal(Ω/E)) (hi : i ∈ s) : ((4 : ↑O) • z) i = 0 := by
-      obtain ⟨j, hj, h_read⟩ := hs_even e' i hi
-      calc ((4 : ↑O) • z) i = 2 • (z + z ∘ conjGal) i := by
-            rw [h_conj, Pi.smul_apply, Pi.add_apply]
-            module
-        _ = (z + z ∘ conjGal) (φ j) := (h_read O _ (h_even z hz)).symm
-        _ = 0 := hS_φ z hz j (by simp [hj, e'])
-    -- With `d = cyclotomicInv g₀ ^ e - 1`, the cocycle `4 d z` vanishes at `g₀` and at the test
-    -- points, so it is zero, and `4 d` divides `p ^ h`.
+    obtain ⟨s, hs⟩ := h_tri.exists_test_points
+    have h_even : z + z ∘ conjGal ∈ evenClasses O ∅ ν e := add_conjGal_mem_evenClasses
+      he (mem_selmerModule_of_subset (hS_unr z hz) .rfl Set.subset_union_left) (hS_loc z hz)
     let d : ↑O := cyclotomicInv p E O g₀ ^ e.val - 1
-    have h_kill : d • (4 : ↑O) • z = 0 := by
-      refine hs O e _ (hS_unr _ (S.smul_mem d (S.smul_mem 4 hz))) ?_ fun i hi ↦ ?_
-      · rw [smul_smul, mul_comm, mul_smul, Pi.smul_apply, Pi.smul_apply, hS_g₀ z hz, smul_zero]
-      · rw [Pi.smul_apply, h_points i hi, smul_zero]
+    have h_kill : d • (4 : ↑O) • z = 0 :=
+      cyclotomicDifference_smul_four_eq_zero_of_testPoints hs e' (hS_unr z hz) h_even h_conj
+        (hS_g₀ z hz) fun j hj ↦ hS_φ z hz j (congrArg Subtype.val hj)
     obtain ⟨a, ha⟩ : 4 * d ^ 2 ∣ (p ^ h : ↑O) := h_tri.four_mul_sq_dvd O e'
     calc (p ^ h : ↑O) • z g = ((a * d) • d • (4 : ↑O) • z) g := by
           simp only [ha, Pi.smul_apply]

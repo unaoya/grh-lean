@@ -161,7 +161,7 @@ private lemma fitsSmallPrimeCouplings (D : Data P) {p : ℕ} [hp : Fact p.Prime]
   have h_degrees : α + β ≤ l := D.powerDegree_add_partnerDegree_le_of_isNearPair hl h_nonsplit hk he hj_mem
   have h_decomp : l = α + β + η := (add_tsub_cancel_of_le h_degrees).symm
   refine ⟨h_degrees, fun τ ↦ ?_⟩
-  have h13 : 13 ≤ p := P.thirteen_le_of_chiK_ne_one hp.out h_nonsplit
+  have h_five : 5 ≤ p := P.five_le_of_chiK_ne_one hp.out h_nonsplit
   have h_split : (padicValNat p (l (τ, ()))! : ℝ) ≤
       padicValNat p (α (τ, ()))! + padicValNat p (β (τ, ()))! + padicValNat p (η (τ, ()))! +
         3 * (D.logB + 2) := by

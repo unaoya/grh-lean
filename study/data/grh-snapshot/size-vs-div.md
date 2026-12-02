@@ -5,10 +5,10 @@
 |  | 宣言の数 |
 |---|---:|
 | 大きさの側 | 523 |
-| 整除性の側 | 1529 |
+| 整除性の側 | 1534 |
 | 共有する道具 | 438 |
 | 大きさの側だけ | 85 |
-| 整除性の側だけ | 1091 |
+| 整除性の側だけ | 1096 |
 
 ### 共有する道具
 
@@ -22,7 +22,7 @@
 
 大きさの側だけのモジュール：`YoungDiagram.RowSize`（13）、`NumberTheory.Fields.PrimeDecomposition`（9）、`UpperBound.Size.CompositeLiftSize`（7）、`NumberTheory.Size.PrimeSumRemainder`（6）、`NumberTheory.Fields.ChosenPlaces`（5）、`YoungDiagram.WeightParameters`（5）、`Setting.Magnitudes`（5）、`NumberTheory.Fields.LiftWeightsLevelsAndTwists`（5）
 
-整除性の側だけのモジュール：`NumberTheory.Fields.MarkedPlaces`（61）、`ElementaryDivisors.Pieri.RootSubstitutions`（56）、`ElementaryDivisors.DeepForms.Dimension`（42）、`ElementaryDivisors.General.HeckeEdges`（41）、`ElementaryDivisors.Averaging.FrobeniusFactors`（41）、`NumberTheory.Fields.SplitLevel.ResidueData`（35）、`LinearAlgebra.LeviSchur.LeviSchurAlgebra`（34）、`ElementaryDivisors.Setting.TwistingData`（27）、`ElementaryDivisors.Pairing.Edges`（26）、`LinearAlgebra.InterlacingGeometry.PieriCone`（25）、`ElementaryDivisors.Pieri.RootLemma`（24）、`ThetaLift.UpperRow.LiftLawsModuloN`（23）
+整除性の側だけのモジュール：`NumberTheory.Fields.MarkedPlaces`（61）、`ElementaryDivisors.Pieri.RootSubstitutions`（56）、`ElementaryDivisors.DeepForms.Dimension`（42）、`ElementaryDivisors.General.HeckeEdges`（41）、`ElementaryDivisors.Averaging.FrobeniusFactors`（40）、`NumberTheory.Fields.SplitLevel.ResidueData`（38）、`LinearAlgebra.LeviSchur.LeviSchurAlgebra`（34）、`ElementaryDivisors.Setting.TwistingData`（27）、`ElementaryDivisors.Pairing.Edges`（26）、`LinearAlgebra.InterlacingGeometry.PieriCone`（25）、`ThetaLift.UpperRow.LiftLawsModuloN`（25）、`ElementaryDivisors.Pieri.RootLemma`（24）
 
 ### 合流点と、根がどちらの側を使うか
 

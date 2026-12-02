@@ -1,6 +1,7 @@
 module
 
-public import New.ThetaFunction.TightFrames.Basic
+public import Lib.Weil.Construction.TightFrames
+public import New.NumberTheory.Fields.FiniteImageTrace
 
 /-!
 # Tight frames in `𝔞₀`
@@ -22,13 +23,11 @@ Notions from other files:
 * `P.E s` is the field `E = K(ζ)`, where `K = ℚ(√-d)` and `ζ = P.ζ s` is a primitive root of unity
   of order `q₁ = P.q₁ s = P.q₀ * towerDeg s`; here `q₀ = P.q₀` is the fixed modulus of the
   parameters and `towerDeg s = 3 ^ (log₃ s + 5) * 2 ^ s`. `P.zetaInt s` is `ζ` as an element of
-  `𝓞 E`. For admissible data `D` the exponent `s` is `D.towerExp`, so that `D.E = P.E D.towerExp`.
+  `𝓞 E`.
 * `P.Φ s` is the set of infinite places of `E`, a group isomorphic to `Gal(E/K)` by
   `P.galOfPlace s`; `Φ τ` is the complex embedding of `E` chosen at the infinite place `τ`.
 * `finiteImage id y ∈ Ô E` says that `y` lies in the lattice `𝔞₀ = E ∩ α Ô`, where `α` is the idele
   of the Weil data and `Ô` is the ring of integral finite adeles.
-* `P.periodFactor s` is a complex number; by `norm_iota_periodFactor` its absolute value at an
-  embedding `ιₚ : ℂ →+* ℂ_[p]` is given by the idele `α`.
 * `β = (1 + √-d) / 2` is `quadGen d` in `ℂ`, `QuadField.betaK d` in `𝓞 K` and `P.betaKInE s` in
   `𝓞 E`.
 
@@ -38,6 +37,74 @@ polynomial of order `q₁`; `φ(q₁)` is the totient of `q₁`, `j` is the leas
 -/
 
 @[expose] public section
+
+noncomputable section
+
+section TightFrameExists
+
+open Finset ComplexConjugate NumberField
+
+namespace New
+
+/-- Taking each vector of a tight frame `k` times as often multiplies its length by `k`. -/
+lemma IsTightFrame.mul_left {E I : Type} [Field E] [CMType E] [WeilData E] [Fintype I] {w : I → E}
+    {m : I → ℕ} {M : ℕ} (h_frame : IsTightFrame w m M) (k : ℕ) :
+    IsTightFrame w (fun i : I ↦ k * m i) (k * M) := by
+  refine ⟨h_frame.finiteImage_mem, fun σ τ ↦ ?_⟩
+  simp only [Nat.cast_mul, mul_assoc, ← mul_sum, h_frame.sum_mul_conj, mul_ite, mul_zero]
+
+namespace Parameters
+
+variable {P : Parameters} {s p : ℕ} [Fact p.Prime] [ι : PadicPlace p]
+
+/-- The integers of `P.E s` have integral finite image: for `a` in the ring of integers `𝓞 (P.E s)`,
+the finite adele `α⁻¹ a` (`finiteImage id a`) lies in `Ô (P.E s)`. -/
+lemma finiteImage_coe_mem (a : 𝓞 (P.E s)) : finiteImage id (a : P.E s) ∈ Ô (P.E s) := by
+  rw [finiteImage_id_eq_inv_alpha_mul]
+  exact mul_mem inv_alpha_mem (algebraMap_mem_Ô.2 a.isIntegral_coe)
+
+/-- Two embeddings `Φ σ`, `Φ τ` of the CM type that agree on a primitive `q₁`-th root of unity
+belong to the same infinite place. -/
+lemma eq_of_phi_eq_of_isPrimitiveRoot {z : P.E s} (hz : IsPrimitiveRoot z (P.q₁ s))
+    {σ τ : P.Φ s} (h_phi : Φ σ z = Φ τ z) : σ = τ := by
+  -- Both embeddings are `K`-linear, and `z` generates `E` over `K`.
+  let lift (v : P.Φ s) : P.E s →ₐ[P.K] ℂ := ⟨Φ v, P.phi_algebraMap s v⟩
+  have h_lift : lift σ = lift τ := (hz.powerBasis P.K).algHom_ext h_phi
+  exact Function.LeftInverse.injective mk_Φ (congrArg AlgHom.toRingHom h_lift)
+
+/-- Orthogonality of characters: for parameters `P : Parameters`, `s : ℕ` and a primitive `q₁`-th
+root of unity `z` of `E = P.E s`, with `q₁ = P.q₁ s`, the powers `z ^ i`, `0 ≤ i < q₁`, are a tight
+frame of length `q₁` with all multiplicities `1`. -/
+lemma isTightFrame_pow {z : P.E s} (hz : IsPrimitiveRoot z (P.q₁ s)) :
+    IsTightFrame (fun i : Fin (P.q₁ s) ↦ z ^ i.val) 1 (P.q₁ s) := by
+  refine ⟨fun i ↦ finiteImage_coe_mem (hz.toInteger ^ i.val), fun σ τ ↦ ?_⟩
+  have h_prim (v : P.Φ s) : IsPrimitiveRoot (Φ v z) (P.q₁ s) := hz.map_of_injective (Φ v).injective
+  have h_ne : Φ τ z ≠ 0 := (h_prim τ).ne_zero (NeZero.ne _)
+  have h_conj : conj (Φ τ z) = (Φ τ z)⁻¹ :=
+    (Complex.inv_eq_conj ((h_prim τ).norm'_eq_one (NeZero.ne _))).symm
+  simp only [Pi.one_apply, Nat.cast_one, one_mul, map_pow, h_conj, ← mul_pow, ← sum_range]
+  split_ifs with h_eq
+  · simp [h_eq, h_ne]
+  · have h_ne_one : Φ σ z * (Φ τ z)⁻¹ ≠ 1 := fun h_one ↦
+      h_eq (eq_of_phi_eq_of_isPrimitiveRoot hz ((mul_inv_eq_one₀ h_ne).1 h_one))
+    rw [geom_sum_eq h_ne_one]
+    simp [mul_pow, (h_prim σ).pow_eq_one, (h_prim τ).pow_eq_one]
+
+variable (P s) in
+/-- The powers `ζ ^ i`, `0 ≤ i < q₁`, each taken `k` times, form a tight frame (`IsTightFrame`) with
+frame bound `k * q₁`. -/
+lemma isTightFrame_zeta_pow (k : ℕ) :
+    IsTightFrame (fun i : Fin (P.q₁ s) ↦ P.ζ s ^ i.val) (fun _ : Fin (P.q₁ s) ↦ k)
+      (k * P.q₁ s) := by
+  simpa only [Pi.one_apply, mul_one] using (isTightFrame_pow isPrimitiveRoot_zeta).mul_left k
+
+end Parameters
+
+end New
+
+end TightFrameExists
+
+end
 
 open Polynomial Finset ComplexConjugate NumberField
 
@@ -603,47 +670,9 @@ lemma norm_map_zeta_mul_dualVector {p : ℕ} [Fact p.Prime] {φ : P.E s →+* �
   rw [dualVector, ← natDegree_cyclotomicQuotient, monic_cyclotomicQuotient.coeff_natDegree]
   simp [h_conj, h_zeta]
 
-/-- `periodFactor * conj (Φ τ y)` has absolute value 1 at the embedding `ιₚ : ℂ →+* ℂ_[p]` (the
-instance `PadicPlace p`) for all `τ` in the CM type. These numbers are the coefficients of the
-linear form `z ↦ periodFactor * ∑ τ, conj (Φ τ y) * Φ τ z`. -/
-def HasUnitLinearForm (P : Parameters) (s p : ℕ) [Fact p.Prime] [PadicPlace p] (y : P.E s) :
-    Prop :=
-  ∀ τ : InfinitePlace (P.E s), ‖(ιₚ (P.periodFactor s * conj (Φ τ y)) : ℂ_[p])‖ = 1
-
 /-- Pick the unit vector at the specified embedding. -/
 noncomputable def unitLinearVector (P : Parameters) (s p : ℕ) [Fact p.Prime] [PadicPlace p] : P.E s :=
   if 1 ≤ ‖(ιₚ (conj (quadGen P.d)) : ℂ_[p])‖ then 1 else P.ζ s * P.dualVector s ((P.q₁ s).totient - 1)
-
-/-- Put `f = φ(q₁)` and `β = (1 + √-d) / 2`, and let `j` be the least integer with `2 ^ j ≥ q₁`. The
-vector `e = dualVector (f - 1)` is `conj β ^ j / P'(ζ)`. For every prime `p` and embedding
-`ιₚ : ℂ →+* ℂ_[p]`, one of the vectors `y = 1` and `y = ζ e` has the property that
-`periodFactor * conj (τ(y))` has absolute value 1 at `ιₚ` for all `τ` in the CM type. -/
-lemma unitLinearVector_spec (P : Parameters) (s p : ℕ) [Fact p.Prime] [PadicPlace p] :
-    let y := P.unitLinearVector s p
-    (y = 1 ∨ y = P.ζ s * P.dualVector s ((P.q₁ s).totient - 1)) ∧
-      P.HasUnitLinearForm s p y := by
-  have h_emb (τ : P.Φ s) (y : P.E s) : weightEmbedding ιₚ τ y = ιₚ (conj (Φ τ y)) :=
-    congrArg ιₚ (map_star_complex _ y)
-  have h_place (τ : P.Φ s) : P.betaKInE s ∈ (placeOfEmb (weightEmbedding ιₚ τ)).asIdeal ↔
-      ‖ιₚ (conj (quadGen P.d))‖ < 1 := by
-    rw [mem_placeOfEmb, h_emb, phi_betaKInE]
-  rcases le_or_gt 1 ‖ιₚ (conj (quadGen P.d))‖ with hβ | hβ
-  · -- Here `conj β` is a unit, so `periodFactor` is a unit, and `y = 1`.
-    simp only [unitLinearVector, ite_eq_left hβ]
-    refine ⟨.inl trivial, fun τ ↦ ?_⟩
-    have h_factor : ‖ιₚ (P.periodFactor s)‖ = 1 := by
-      rw [norm_iota_periodFactor τ, adeleExtension_alpha, ite_eq_right (mt (h_place τ).1 hβ.not_gt),
-        norm_one, inv_one]
-    rw [map_one, map_one, mul_one, h_factor]
-  · -- Otherwise the prime of each `weightEmbedding ιₚ τ` contains `β`, and `y = ζ e (f - 1)`.
-    simp only [unitLinearVector, ite_eq_right hβ.not_ge]
-    refine ⟨.inr trivial, fun τ ↦ ?_⟩
-    let φ : P.E s →+* ℂ_[p] := weightEmbedding ιₚ τ
-    have hβ_mem : P.betaKInE s ∈ (placeOfEmb φ).asIdeal := (h_place τ).2 hβ
-    have h_factor : ‖ιₚ (P.periodFactor s)‖ = ‖φ (P.relDifferentGen s)‖ := by
-      rw [norm_iota_periodFactor τ, adeleExtension_alpha, ite_eq_left hβ_mem, norm_inv, inv_inv]
-    rw [map_mul, norm_mul, ← h_emb, h_factor, norm_map_zeta_mul_dualVector hβ_mem,
-      mul_one_div_cancel (by simp)]
 
 /-- Residual frame length after reserving the minimum multiplicities. -/
 def frameRemainder (q h m R : ℕ) : ℕ := m - R * (q + h)

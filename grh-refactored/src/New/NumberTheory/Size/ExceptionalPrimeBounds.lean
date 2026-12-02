@@ -14,17 +14,17 @@ open Real Nat
 
 variable {P : Parameters} (D : Data P)
 
-/-- The fourth power of `D.a` is at most `(p ^ e) ^ N` when `e * N ≥ D.m` and `p ≥ 13`. -/
-lemma a_pow_four_le_pow_pow {p e N : ℕ} (h13 : 13 ≤ p) (hm_le : D.m ≤ e * N) :
+/-- The fourth power of `D.a` is at most `(p ^ e) ^ N` when `e * N ≥ D.m` and `p ≥ 3`. -/
+lemma a_pow_four_le_pow_pow {p e N : ℕ} (h_three : 3 ≤ p) (hm_le : D.m ≤ e * N) :
     D.a ^ 4 ≤ (p ^ e) ^ N := by
-  have h_three : 3 ^ D.m ≤ ((p ^ e) ^ N : ℕ) := by
+  have h_pow : 3 ^ D.m ≤ ((p ^ e) ^ N : ℕ) := by
     rw [← pow_mul]
     exact (Nat.pow_le_pow_right (by norm_num) hm_le).trans (Nat.pow_le_pow_left (by lia) _)
   rw [← Nat.cast_le (α := ℝ), Nat.cast_pow]
   calc (D.a : ℝ) ^ 4 ≤ exp (D.logB * 5) := D.le_of_hasLogBound
     _ ≤ exp 1 ^ D.m := (exp_le_exp.2 D.le_of_hasLogBound).trans_eq (exp_one_pow _).symm
     _ ≤ 3 ^ D.m := by grw [exp_one_lt_three.le]
-    _ ≤ ((p ^ e) ^ N : ℕ) := mod_cast h_three
+    _ ≤ ((p ^ e) ^ N : ℕ) := mod_cast h_pow
 
 /-- Compare the degree `D.a` with the logarithm of the residue field of size `(p ^ e) ^ N`
 and the power `(p ^ e) ^ (3 * D.ceilLogLifts p)`. -/

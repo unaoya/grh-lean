@@ -1,6 +1,8 @@
 module
 
-public import New.ProductFormula.Basic
+public import New.ProductFormula.PrimePadicIso
+public import Lib.General.NumberTheory.PadicLimitsValuation
+public import Lib.General.NumberTheory.FinitePlaces
 
 /-!
 # Product formulas for local norm bounds
@@ -15,7 +17,7 @@ open Algebra Module Real Finset Filter IntermediateField AdjoinSimple Padic Padi
 
 namespace New
 
-variable {c c' : ℝ} {y y' : PrimePadicIso → ℂ}
+variable {c : ℝ}
 
 /-- The product formula for `ℚ`, in logarithms: `log |q| + ∑ log |q|_p = 0` (`log q` is `log |q|`
 and `log 0 = 0`), the sum taken over the primes below any bound `M` that exceeds the absolute value
@@ -55,12 +57,10 @@ lemma sum_padicValNat_mul_log_le (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) {a
       rw [← log_of_nat_eq_posLog, ← log_of_nat_eq_posLog]
       exact posLog_le_posLog (by linarith [a.cast_nonneg (α := ℝ)]) (Nat.cast_le.2 hab)
 
-namespace HeightLe
-
 /-- Let `H` be an algebraic number of degree `n` and `F` an algebraically closed normed field of
 characteristic zero with the cardinality of `ℂ`. If `‖ι H‖ ≤ exp b` for all isomorphisms
 `ι : ℂ ≃+* F`, then the norm of `H` from `ℚ(H)` to `ℚ` has size at most `exp (n * b)` in `F`. -/
-lemma norm_algebraMap_norm_gen_le {F : Type} [NormedField F] [CharZero F] [IsAlgClosed F]
+private lemma norm_algebraMap_norm_gen_le {F : Type} [NormedField F] [CharZero F] [IsAlgClosed F]
     (hF : Cardinal.mk ℂ = Cardinal.mk F) {H : ℂ} (h_alg : IsAlgebraic ℚ H) {b : ℝ}
     (hb : ∀ ι : ℂ ≃+* F, ‖ι H‖ ≤ exp b) :
     ‖algebraMap ℚ F (Algebra.norm ℚ (AdjoinSimple.gen ℚ H))‖ ≤ exp (finrank ℚ ℚ⟮H⟯ * b) := by
@@ -112,36 +112,5 @@ lemma nonneg_of_norm_le_of_sum_mul_log_le {H : ℂ} {α : ℝ} {e : ℕ → ℝ}
     _ = n * (α + ∑ p ∈ range N with p.Prime, e p * log p) := by rw [mul_add, mul_sum]
     _ ≤ n * c := mul_le_mul_of_nonneg_left (h_sum _ (fun p hp ↦ (mem_filter.1 hp).2) hST) n.cast_nonneg
 
-/-- If `x_ι y_ι = z ≠ 0`, the loss from `y` is bounded by its height, and the signed logarithmic
-norm bounds of `x` can be summed over finite sets containing `S`. -/
-lemma neg_le_of_norm_map_le_mul_of_local_norm_le {z : ℂ} {x : PrimePadicIso → ℂ} {b : ℝ}
-    {e : ℕ → ℝ} (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime) (hz : z ≠ 0) (hy : HeightLe c y)
-    (h_mul : ∀ ι : PrimePadicIso, x ι * y ι = z)
-    (h_local : ∀ ι : PrimePadicIso, ‖ι.iso (x ι)‖ ≤ ((ι.prime : ℕ) : ℝ) ^ e ι.prime)
-    (h_signed : ∀ T : Finset ℕ, (∀ p ∈ T, p.Prime) → S ⊆ T →
-      ∑ p ∈ T, e p * log p ≤ b)
-    (h_conj : ∀ σ : ℂ ≃+* ℂ, ‖σ z‖ ≤ exp c') : -(c + b) ≤ c' := by
-  obtain ⟨H, α, f, hH, -, hα, h_norm, h_sum⟩ := hy
-  have h_nonneg : 0 ≤ (c' + c) + b := by
-    refine nonneg_of_norm_le_of_sum_mul_log_le (c := (c' + c) + b)
-      (α := α + c') (e := f + e) S hS (mul_ne_zero hH hz) ?_ ?_ ?_
-    · intro σ
-      rw [map_mul, norm_mul, exp_add]
-      exact mul_le_mul (hα σ) (h_conj σ) (norm_nonneg _) (exp_nonneg _)
-    · intro ι
-      calc
-        ‖ι.iso (H * z)‖ = ‖ι.iso (H * y ι)‖ * ‖ι.iso (x ι)‖ := by
-          rw [← h_mul ι]
-          simp only [map_mul, norm_mul]
-          ac_rfl
-        _ ≤ _ := by
-          rw [Pi.add_apply, rpow_add (mod_cast ι.prime.prop.pos)]
-          exact mul_le_mul (h_norm ι) (h_local ι) (norm_nonneg _) (by positivity)
-    · intro T hT hST
-      simp only [Pi.add_apply, add_mul, sum_add_distrib]
-      linarith [h_signed T hT hST, h_sum T hT]
-  linarith
-
-end HeightLe
 
 end New

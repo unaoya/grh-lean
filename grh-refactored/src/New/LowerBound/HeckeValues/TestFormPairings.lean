@@ -15,7 +15,7 @@ public import New.ThetaLift.DescentPair.PointForms
 public import New.ThetaLift.DescentPair.FalseLifts
 public import Lib.LocalGL.Shintani.LabelCharacters
 public import New.ThetaLift.DescentPair.AuxiliaryPair
-public import New.ProductFormula.Basic
+public import New.ProductFormula.PrimePadicIso
 public import New.NumberTheory.Size.PrimeSumBounds
 public import New.LowerBound.FalseLifts.PeriodVanishing -- shake: keep
 public import New.ThetaLift.PairLifts.AlgebraicPartJetBounds
@@ -23,7 +23,6 @@ public import New.LowerBound.HeckeValues.UntwistedLiftNormHeight
 public import New.ThetaLift.PairLifts.AlgebraicPartIntegrality
 public import New.ThetaLift.PairLifts.AlgebraicPart
 public import New.NumberTheory.LValues.TwistRatio.LValueRatios
-public import New.LowerBound.TwistRatios.TwistedValueHeightBound
 public import Lib.SiegelWeil.Tower.FiniteTateIntegral
 public import New.ThetaLift.PairLifts.CentralAction
 public import New.AutomorphicForm.General.StandardLevelBlocks
@@ -703,19 +702,64 @@ lemma algebraicPartMean_spec {n : Type} [Fintype n] [DecidableEq n]
   grw [h_le, map_mul, norm_mul, norm_map_integralAlgebraicPart_le (hq₃ φ),
     norm_map_integralAlgebraicPart_le (hq₁ χ), sq]
 
-/-- A form with small pairing. Let `1 ≤ j ≤ m`, let `mainPair` be a main pair for `j` (`IsMainPair`) and
-`q₂ = (ν₂, 2)` a pair with empty row on `Fin 4`. There is a number `c₀ ≠ 0` whose conjugates have
-size at most `exp (f m b / k + 3 x ^ 34)` such that, for every prime `p`, every embedding
-`ιₚ : ℂ → ℂ_p` (`PadicPlace p`) and every twist `ϑ` with modulus prime to `p`, some test form `Ξ` on
-`U(2 mainPair.z)` has `v ⟪Ξ, φ⟫ ≤ v(c₀ · q₂.ratio ϑ) + localPrimeSumTotal p`. Here `φ` is the normalised
-lift of the character of `mainPair` times `ϑ`, `q₂.ratio ϑ = |L(2, (ν₂ ϑ)⁻¹)| / |L(2, ν₂⁻¹)|` without the
-Euler factors at the level, `localPrimeSumTotal p` is the exponent of `p` that is forced on
-derivatives of order `D.weight`, summed over the infinite places, and the valuation `v` of `ιₚ` is
-written with norms.
-The estimate uses the sharpness factor at the input vacuum point. -/
-theorem exists_isTestForm_le_norm_inner_normalizedPairLift {j : D.LiftIndex} {mainPair q₂ : D.CriticalPair}
-    (hMainPair : mainPair.IsMainPair j) (hq₂ : q₂.HasEmptyRow (Fin 4)) :
-    ∃ c₀ : ℂ, c₀ ≠ 0 ∧
+/-- The rank of the last block is even and lies in the range for empty-row pairs. -/
+lemma testFormLastBlock_rank {j : D.LiftIndex} {p : D.CriticalPair} (hp : p.IsMainPair j) :
+    4 ≤ card (Fin (2 * p.z - 20)) ∧ card (Fin (2 * p.z - 20)) ≤ D.t ∧
+      2 ∣ card (Fin (2 * p.z - 20)) := by
+  have hm := D.ten_thousand_le_m
+  obtain ⟨hz_gt, hz_le⟩ := hp.z_mem
+  simp only [Fintype.card_fin, Data.t]
+  exact ⟨by omega, by omega, ⟨p.z - 10, by omega⟩⟩
+
+/-- Rank four lies in the range for the empty-row construction. -/
+lemma testFormFour_le (D : Data P) : card (Fin 4) ≤ D.t :=
+  (Fintype.card_fin 4).trans_le D.nat_le_of_hasLogBound
+
+/-- The last block of the test form uses the empty-row pairs of rank `2 * p.z - 20`. -/
+noncomputable def testFormLastBlock {j : D.LiftIndex} {p : D.CriticalPair} (hp : p.IsMainPair j) :=
+  D.emptyRowPair (Fin (2 * p.z - 20)) (testFormLastBlock_rank hp).1 (testFormLastBlock_rank hp).2.1
+
+/-- Character and empty row of the last-block pair. -/
+lemma testFormLastBlock_spec {j : D.LiftIndex} {p : D.CriticalPair} (hp : p.IsMainPair j)
+    (χ : tameChars D.finite_isChosen.toFinset) :
+    (rankTwist (testFormLastBlock hp χ).character (Fin (2 * p.z - 20)) = χ.val.1 ∧
+      (testFormLastBlock hp χ).tamePart = χ.val.2) ∧ (testFormLastBlock hp χ).HasEmptyRow (Fin (2 * p.z - 20)) :=
+  D.emptyRowPair_spec _ _ _ (testFormLastBlock_rank hp).2.2 χ
+
+/-- The third block of the test form uses the empty-row pairs of rank four. -/
+noncomputable def testFormThirdBlock (D : Data P) :=
+  D.emptyRowPair (Fin 4) (by simp) (testFormFour_le D)
+
+/-- Character and empty row of the third-block pair. -/
+lemma testFormThirdBlock_spec (D : Data P) (χ : tameChars D.finite_isChosen.toFinset) :
+    (rankTwist (testFormThirdBlock D χ).character (Fin 4) = χ.val.1 ∧
+      (testFormThirdBlock D χ).tamePart = χ.val.2) ∧ (testFormThirdBlock D χ).HasEmptyRow (Fin 4) :=
+  D.emptyRowPair_spec _ _ _ (by simp) χ
+
+/-- The test-form multiplier is the sharpness scale at `y`, times the untwisted value of the
+twist block and the mean of the values of the last two blocks. -/
+noncomputable def testFormMultiplier (p : D.CriticalPair)
+    (y : Fin 12 × Unit → 𝔸f D.E) (twistBlockValue lastBlockMean : ℂ) : ℂ :=
+  D.sharpnessVacuumScale (fun τ ↦ p.negWeight τ - p.z) y * twistBlockValue * lastBlockMean
+
+/-- The coefficient in the test-form pairing, for a supplied vacuum point `y`.
+This is the coefficient of `exists_isTestForm_le_norm_inner_normalizedPairLift`. -/
+noncomputable def mainPairTestCoefficient {j : D.LiftIndex} {mainPair q₂ : D.CriticalPair}
+    (hMainPair : mainPair.IsMainPair j) (hq₂ : q₂.HasEmptyRow (Fin 4))
+    (y : Fin 12 × Unit → 𝔸f D.E) : ℂ :=
+  letI : Fintype (tameChars D.finite_isChosen.toFinset) := ofFinite _
+  testFormMultiplier mainPair y (q₂.integralAlgebraicPart hq₂.hasLiftRank .one)
+    (algebraicPartMean (fun χ ↦ (testFormLastBlock_spec hMainPair χ).2)
+      (fun χ ↦ (testFormThirdBlock_spec D χ).2))
+
+/-- If `y` is a nonzero point of the integral vacuum, the test coefficient is nonzero,
+has the stated bound at infinity, and bounds a test-form pairing at each prime and twist
+of coprime modulus. The test form itself is furnished by local sharpness and character averaging. -/
+theorem mainPairTestCoefficient_spec {j : D.LiftIndex} {mainPair q₂ : D.CriticalPair}
+    (hMainPair : mainPair.IsMainPair j) (hq₂ : q₂.HasEmptyRow (Fin 4))
+    (y : Fin 12 × Unit → 𝔸f D.E) (hy : Parameters.intVacuum D.twelveSpace (New.finVec y) ≠ 0) :
+    let c₀ := mainPairTestCoefficient hMainPair hq₂ y
+    c₀ ≠ 0 ∧
       (∀ σ : ℂ ≃+* ℂ, ‖σ c₀‖ ≤ exp (D.f * D.m / D.k * D.b + 3 * D.x ^ 34)) ∧
       ∀ (p : ℕ) [Fact p.Prime] [PadicPlace p] (ϑ : D.Twist), p.Coprime ϑ.normQ →
         ∃ Ξ : (lValueData hMainPair.hasLiftRank ϑ).descentPair.FormV,
@@ -728,39 +772,28 @@ theorem exists_isTestForm_le_norm_inner_normalizedPairLift {j : D.LiftIndex} {ma
   -- `ψ`, times values of pairs with empty row on the other three. `c₀` is the product of the
   -- factor `t` of `sharpnessVacuumScale`, the untwisted value `L_twist`
   -- of the second block and the geometric mean `L` of the values of the last two blocks.
-  have fin : Fintype (tameChars D.finite_isChosen.toFinset) := ofFinite _
-  have h_large : 10000 ≤ D.m := D.ten_thousand_le_m
+  let : Fintype (tameChars D.finite_isChosen.toFinset) := ofFinite _
   have h_free : ∀ g : Gf D.E Unit, classAut stdRatPoints D.chosenLevel g = ⊥ :=
     D.classAut_eq_bot_of_le_chosenLevel le_rfl (card_unit.trans_le D.nat_le_of_hasLogBound)
-  obtain ⟨hz_gt : D.m < mainPair.z, hz_le : mainPair.z ≤ D.r⟩ := hMainPair.z_mem
-  -- Pairs with empty row for the last two blocks, one over every tame character.
-  have h_card : card (Fin (2 * mainPair.z - 20)) = 2 * (mainPair.z - 10) := by
-    rw [Fintype.card_fin]
-    lia
-  have h_card_le : card (Fin (2 * mainPair.z - 20)) ≤ D.t := by
-    rw [h_card, Data.t]
-    lia
-  have h_four_le : card (Fin 4) ≤ D.t := (Fintype.card_fin 4).trans_le D.nat_le_of_hasLogBound
-  let q₁ := D.emptyRowPair (Fin (2 * mainPair.z - 20)) (by lia) h_card_le
-  let q₃ := D.emptyRowPair (Fin 4) (by simp) h_four_le
-  have lastSpec := D.emptyRowPair_spec (Fin (2 * mainPair.z - 20)) (by lia) h_card_le ⟨mainPair.z - 10, h_card⟩
-  have thirdSpec := D.emptyRowPair_spec (Fin 4) (by simp) h_four_le (by simp)
-  have hχ₁ χ : rankTwist (q₁ χ).character (Fin (2 * mainPair.z - 20)) = χ.val.1 ∧ (q₁ χ).tamePart = χ.val.2 := (lastSpec χ).1
-  have hq₁ (χ) : (q₁ χ).HasEmptyRow (Fin (2 * mainPair.z - 20)) := (lastSpec χ).2
-  have hχ₃ χ : rankTwist (q₃ χ).character (Fin 4) = χ.val.1 ∧ (q₃ χ).tamePart = χ.val.2 := (thirdSpec χ).1
-  have hq₃ (χ) : (q₃ χ).HasEmptyRow (Fin 4) := (thirdSpec χ).2
-  -- Evaluate the sharpness factor at a point where the integral vacuum is nonzero.
-  obtain ⟨y, hy⟩ := Parameters.exists_intVacuum_ne_zero (V := D.twelveSpace)
+  let q₁ := testFormLastBlock hMainPair
+  let q₃ := testFormThirdBlock D
+  have hχ₁ χ : rankTwist (q₁ χ).character (Fin (2 * mainPair.z - 20)) = χ.val.1 ∧ (q₁ χ).tamePart = χ.val.2 :=
+    (testFormLastBlock_spec hMainPair χ).1
+  have hq₁ (χ) : (q₁ χ).HasEmptyRow (Fin (2 * mainPair.z - 20)) := (testFormLastBlock_spec hMainPair χ).2
+  have hχ₃ χ : rankTwist (q₃ χ).character (Fin 4) = χ.val.1 ∧ (q₃ χ).tamePart = χ.val.2 :=
+    (testFormThirdBlock_spec D χ).1
+  have hq₃ (χ) : (q₃ χ).HasEmptyRow (Fin 4) := (testFormThirdBlock_spec D χ).2
   let degree := fun τ ↦ mainPair.negWeight τ - mainPair.z
   let t := D.sharpnessVacuumScale degree y
-  obtain ⟨ht_ne, ht, h_depth⟩ := D.sharpnessVacuumScale_spec degree
+  obtain ⟨ht_ne : t ≠ 0, ht, h_depth⟩ := D.sharpnessVacuumScale_spec degree
     (fun τ ↦ Set.mem_Icc.1 (hMainPair.negWeight_sub_z_mem_Icc τ)) y hy
-  change t ≠ 0 at ht_ne
   let L := algebraicPartMean hq₁ hq₃
-  obtain ⟨hL_ne, hL_pow, hL_le⟩ := algebraicPartMean_spec hq₁ hq₃
-  change L ≠ 0 at hL_ne
+  obtain ⟨hL_ne : L ≠ 0, hL_pow, hL_le⟩ := algebraicPartMean_spec hq₁ hq₃
   let L_twist : ℂ := q₂.integralAlgebraicPart hq₂.2 .one
-  refine ⟨t * L_twist * L, by simp [L_twist, ht_ne, hL_ne], fun σ ↦ ?_, ?_⟩
+  have hc₀ : mainPairTestCoefficient hMainPair hq₂ y = t * L_twist * L := rfl
+  dsimp only
+  rw [hc₀]
+  refine ⟨by simp [L_twist, ht_ne, hL_ne], fun σ ↦ ?_, ?_⟩
   · calc ‖σ (t * L_twist * L)‖ = ‖σ t‖ * ‖σ L_twist‖ * ‖σ L‖ := by
           simp only [map_mul, norm_mul]
       _ ≤ exp (D.f * D.m / D.k * D.b) * exp (D.x ^ 34) * exp (D.x ^ 34) ^ 2 := by
@@ -867,6 +900,7 @@ theorem exists_isTestForm_le_norm_inner_normalizedPairLift {j : D.LiftIndex} {ma
         -- the class number `N` is an integer
         rw [mul_div_assoc, ← Nat.cast_pow, map_mul, norm_mul, map_natCast]
         exact mul_le_of_le_one_left (norm_nonneg _) (norm_natCast_le_one ..)
+
 
 end New.Data
 

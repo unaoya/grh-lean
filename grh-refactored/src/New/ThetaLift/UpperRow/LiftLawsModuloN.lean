@@ -89,27 +89,30 @@ lemma liftFn_comp_eq_sum_smul {ι : Type} [Fintype ι] [DecidableEq ι]
   have h_sort : (fun T ↦ g (r T)) = ∑ y : ι, g y • fun T ↦ if r T = y then 1 else 0 := by ext; simp
   simp only [h_sort, map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply]
 
-/-- The first nonzero residue coordinate in the supplied order. -/
-def primitiveColumnPivot (order : List (n ⊕ Unit)) (v : n ⊕ Unit → ZMod N) : n ⊕ Unit :=
-  (order.find? fun a ↦ decide (v a ≠ 0)).getD (.inr ())
+/-- The first index in `order` where the coordinate of `v` is nonzero, as returned by
+`List.find?`. -/
+def primitiveColumnPivot {ι R : Type*} [Zero R] [DecidableEq R]
+    (order : List ι) (v : ι → R) : Option ι :=
+  order.find? fun a ↦ decide (v a ≠ 0)
 
-omit [CMType E] [WeilData E] [IsSplitLevel P N] in
-omit [Fintype n] [DecidableEq n] in
-/-- An exhaustive coordinate order finds a pivot for every primitive residue vector. -/
-lemma primitiveColumnPivot_ne_zero (order : List (n ⊕ Unit)) (h_order : ∀ a, a ∈ order)
-    (v : n ⊕ Unit → ZMod N) (hv : ∃ a, IsUnit (v a)) :
-    v (primitiveColumnPivot order v) ≠ 0 := by
-  obtain ⟨a, ha⟩ := hv
-  let test (i : n ⊕ Unit) := decide (v i ≠ 0)
-  cases h_find : order.find? test with
-  | none => exact ((List.find?_eq_none.mp h_find _ (h_order a)) (decide_eq_true ha.ne_zero)).elim
-  | some j =>
-    have h_pivot : primitiveColumnPivot order v = j := congrArg (fun result ↦ result.getD (.inr ())) h_find
-    have h_hit : test j = true := List.find?_some h_find
-    rw [h_pivot]
-    exact of_decide_eq_true h_hit
+/-- The ordered search succeeds if the list contains an index with nonzero coordinate. -/
+lemma primitiveColumnPivot_isSome {ι R : Type*} [Zero R] [DecidableEq R]
+    {order : List ι} {v : ι → R} (h : ∃ a ∈ order, v a ≠ 0) :
+    (primitiveColumnPivot order v).isSome := by
+  obtain ⟨a, ha, hv⟩ := h
+  exact List.find?_isSome.mpr ⟨a, ha, decide_eq_true hv⟩
 
-/-- Assemble the local pivot column matrices into an invertible matrix modulo the level. -/
+/-- The coordinate at the index returned by a successful search is nonzero. -/
+lemma primitiveColumnPivot_ne_zero {ι R : Type*} [Zero R] [DecidableEq R]
+    {order : List ι} {v : ι → R} (h : (primitiveColumnPivot order v).isSome) :
+    v ((primitiveColumnPivot order v).get h) ≠ 0 := by
+  have h_find : order.find? (fun a ↦ decide (v a ≠ 0)) =
+      some ((primitiveColumnPivot order v).get h) :=
+    Option.eq_some_of_isSome h
+  exact of_decide_eq_true (List.find?_some (p := fun a : ι ↦ decide (v a ≠ 0)) h_find)
+
+/-- An invertible matrix modulo the level whose last column is `y`. At each place `w`, use
+`pivot w` to complete the column `y · w`. -/
 def primitiveLastColumnGL (y : n ⊕ Unit → P → ZMod N) (pivot : P → n ⊕ Unit)
     (h_pivot : ∀ w, y (pivot w) w ≠ 0) : GL (n ⊕ Unit) (P → ZMod N) :=
   let g (w : P) : GL (n ⊕ Unit) (ZMod N) :=
@@ -324,12 +327,15 @@ lemma sum_charDatum_lastColDatum (H : LiftLaw π π' L γ) [DecidableEq n'']
   have h_term (y : n' ⊕ Unit → P → ZMod N) (hy : y ∈ primitiveVectors (n' ⊕ Unit)) :
       L' (charDatum y) (L (lastColDatum y) φ) = L' mirrorDatum (L directDatum φ) := by
     obtain ⟨order, -, h_order⟩ := ValuationPairOps.exists_fullOrder (n' ⊕ Unit)
-    let pivot (w : P) := primitiveColumnPivot order (y · w)
-    have h_pivot (w : P) := primitiveColumnPivot_ne_zero order h_order (y · w) ((mem_filter.1 hy).2 w)
+    have h_found (w : P) : (primitiveColumnPivot order (y · w)).isSome := by
+      obtain ⟨a, ha⟩ := mem_primitiveVectors.1 hy w
+      exact primitiveColumnPivot_isSome ⟨a, h_order a, ha.ne_zero⟩
+    let pivot (w : P) := (primitiveColumnPivot order (y · w)).get (h_found w)
+    have h_pivot (w : P) : y (pivot w) w ≠ 0 := primitiveColumnPivot_ne_zero (h_found w)
     let k := primitiveLastColumnGL y pivot h_pivot
     have hk : k • lastBasisVector = y := primitiveLastColumnGL_smul y pivot h_pivot
     rw [← hk, ← reductionGL_liftGL k, ← H.inclGL_lastColDatum, H'.charDatum_inclGL]
-  rw [← sum_eq_card_nsmul h_term, sum_filter_of_ne fun y _ ↦ h_support y]
+  rw [← sum_eq_card_nsmul h_term, primitiveVectors, sum_filter_of_ne fun y _ ↦ h_support y]
 
 open scoped Classical in
 /-- Let the lifts `L Ψ : π → π'` and `L' Ψ : π' → π''` be linear in their data and obey the lift law
@@ -407,7 +413,7 @@ lemma upOperator_compUpTo_direct (law : ∀ j : ℕ, LiftLaw (π j) (π (j + 1))
 /-- The `i`-th glued double lift of a chain of lifts `L j` between representations `π j`: it is
 `d i` times the sum over the vectors `y` modulo `N` of the lift `L (2 i + 1)` by `charDatum y` after
 the lift `L (2 i)` by `lastColDatum y`, moved by `diagNInv`. -/
-abbrev gluedLift
+def gluedLift
     (L : ∀ j : ℕ,
       (Matrix (X (j + 1) ⊕ Unit) (X j ⊕ Unit) (LocProd P) → ℂ) →ₗ[ℂ] π j →ₗ[ℂ] π (j + 1))
     (d : ℕ → ℂ) (i : ℕ) : π (2 * i) →ₗ[ℂ] π (2 * (i + 1)) :=
@@ -415,6 +421,19 @@ abbrev gluedLift
   d i • (π (2 * i + 1 + 1)).ρ diagNInv ∘ₗ
     ∑ y : X (2 * i + 1) ⊕ Unit → P → ZMod N,
       L (2 * i + 1) (charDatum y) ∘ₗ L (2 * i) (lastColDatum y)
+
+open scoped Classical in
+/-- To apply the glued lift, sum the two successive lifts over the intermediate residue vector and
+apply the output rescaling with factor `d i`. -/
+lemma gluedLift_apply
+    (L : ∀ j : ℕ,
+      (Matrix (X (j + 1) ⊕ Unit) (X j ⊕ Unit) (LocProd P) → ℂ) →ₗ[ℂ] π j →ₗ[ℂ] π (j + 1))
+    (d : ℕ → ℂ) (i : ℕ) (φ : π (2 * i)) :
+    gluedLift π L d i φ =
+      d i • (π (2 * i + 1 + 1)).ρ diagNInv
+        (∑ y : X (2 * i + 1) ⊕ Unit → P → ZMod N,
+          L (2 * i + 1) (charDatum y) (L (2 * i) (lastColDatum y) φ)) := by
+  simp only [gluedLift, LinearMap.smul_apply, LinearMap.comp_apply, LinearMap.sum_apply]
 
 open scoped Classical in
 /-- **All lifts become direct.** Let each lift `L j Ψ : π j → π (j + 1)` be linear in its datum `Ψ`
@@ -457,8 +476,7 @@ lemma compUpTo_gluedLift_eq_smul (law : ∀ j : ℕ, LiftLaw (π j) (π (j + 1))
         (d q * #(primitiveVectors (P := P) (N := N) (X (2 * q + 1) ⊕ Unit)) •
           ∏ l ∈ range (2 * q + 2), γ l) •
           compUpTo (fun l ↦ L l directDatum) (2 * (q + 1)) ((upOperator (π 0) ^ (q + 1)) φ) := by
-      simp only [gluedLift, LinearMap.smul_apply, LinearMap.comp_apply, LinearMap.sum_apply]
-      rw [(law (2 * q)).glued_eq_direct_direct_upOperator (law (2 * q + 1))
+      rw [gluedLift_apply, (law (2 * q)).glued_eq_direct_direct_upOperator (law (2 * q + 1))
         (h_ramified (2 * q)), smul_smul (d q), h_up, map_smul, map_smul, smul_smul, h_scalar]
       -- The composite of `2 (q + 1)` lifts is by definition two lifts after the first `2 q`.
       rfl

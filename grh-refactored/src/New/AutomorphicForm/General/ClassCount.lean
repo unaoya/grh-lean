@@ -18,9 +18,10 @@ counted.
 * `New.Space.card_stdClasses_le`: an explicit bound for the number of classes
   `New.StdClasses (New.stdLevel E n)`, for a CM field `E` with `f` infinite places and a natural
   number `N ≠ 0` in the different of `E`.
-* `New.Space.stdClasses_eq_of_gram_eq`: two classes `g`, `g'` in `Γ \ G_f / K₀` are equal if
-  there are `Y`, `Y'` in `GL n E` with the same Gram matrix such that `A' A⁻¹` has entries in
-  `Ô E`, where `A = g.out⁻¹ Y` and `A' = g'.out⁻¹ Y'`.
+* `New.Space.stdClasses_eq_of_gram_eq`: representatives `g`, `g'` give the same class if their
+  rational bases `Y`, `Y'` have the same Gram matrix and `(g'⁻¹ Y') (g⁻¹ Y)⁻¹` is integral.
+* `New.Space.injective_gram_mul_approx`: the Gram matrix and its product with the rational
+  approximant distinguish classes for any system of representatives and bases.
 
 Notions from other files:
 * `New.StdClasses K`: the double cosets `Γ \ G_f / K` of the finite adelic unitary group `G_f` of
@@ -40,17 +41,20 @@ section ClassCountBound
 
 open NumberField Matrix Fintype DoubleCoset Units
 
-/-- If the entries of `M` and `M'` have absolute values at most `a` and `b` under a complex
-embedding `φ`, then those of `M M'` have absolute value at most `#n · a b`. -/
-lemma New.Space.norm_map_mul_apply_le {E n : Type} [Field E] [Fintype n] (φ : E →+* ℂ)
-    {M M' : Matrix n n E} {a b : ℝ}
-    (hM : ∀ i j : n, ‖φ (M i j)‖ ≤ a) (hM' : ∀ i j : n, ‖φ (M' i j)‖ ≤ b) (i j : n) :
-    ‖φ ((M * M') i j)‖ ≤ card n * (a * b) := calc
-  ‖φ ((M * M') i j)‖ ≤ ∑ k, ‖φ (M i k)‖ * ‖φ (M' k j)‖ := by
-    simpa [mul_apply] using norm_sum_le _ fun k ↦ φ (M i k) * φ (M' k j)
-  _ ≤ ∑ _k : n, a * b := Finset.sum_le_sum fun k _ ↦
-    mul_le_mul (hM i k) (hM' k j) (norm_nonneg _) ((norm_nonneg _).trans (hM i k))
-  _ = card n * (a * b) := by simp
+/-- If the images of the entries of `M` and `M'` have norms at most `a` and `b`, then the
+images of the entries of the product have norm at most `#k · a b`, where `k` indexes the contracted
+dimension. -/
+lemma New.Space.norm_map_mul_apply_le {R S i k j : Type*} [NonUnitalNonAssocSemiring R]
+    [NonUnitalSeminormedRing S] [Fintype k] (φ : R →ₙ+* S)
+    {M : Matrix i k R} {M' : Matrix k j R} {a b : ℝ}
+    (hM : ∀ x y, ‖φ (M x y)‖ ≤ a) (hM' : ∀ x y, ‖φ (M' x y)‖ ≤ b) (x : i) (y : j) :
+    ‖φ ((M * M') x y)‖ ≤ card k * (a * b) := calc
+  ‖φ ((M * M') x y)‖ ≤ ∑ z, ‖φ (M x z) * φ (M' z y)‖ := by
+    simpa [mul_apply] using norm_sum_le _ fun z ↦ φ (M x z) * φ (M' z y)
+  _ ≤ ∑ _z : k, a * b := Finset.sum_le_sum fun z _ ↦
+    (norm_mul_le _ _).trans
+      (mul_le_mul (hM x z) (hM' z y) (norm_nonneg _) ((norm_nonneg _).trans (hM x z)))
+  _ = card k * (a * b) := by simp
 
 /-- Let `c = shortBasisConst E n N = 6 N (f #n)²`, with `f` the number of infinite places of `E`.
 If at the infinite place `w` (with embedding `Φ w`) the entries of `Y` have size at most `c` and
@@ -62,8 +66,9 @@ lemma New.Space.norm_gram_apply_le_cube {E n : Type} [Field E] [CMType E] [Finty
     ‖Φ w ((Yᴴ * Y) i j)‖ ≤ shortBasisConst E n N ^ 3 ∧
       ‖Φ w ((Yᴴ * Y * X) i j)‖ ≤ shortBasisConst E n N ^ 3 := by
   set c : ℕ := shortBasisConst E n N with hc
+  have h_star (i j : n) : ‖Φ w (Yᴴ i j)‖ ≤ c := by simpa using hY j i
   have h_gram (i j : n) : ‖Φ w ((Yᴴ * Y) i j)‖ ≤ card n * (c * c) :=
-    norm_map_mul_apply_le (Φ w) (fun i j ↦ by simpa using hY j i) hY i j
+    norm_map_mul_apply_le (Φ w).toNonUnitalRingHom h_star hY i j
   have h_card : card n ≤ c := calc
     card n ≤ (Core.numInfPlaces E * card n) ^ 2 :=
       (Nat.le_mul_of_pos_left _ NeZero.one_le).trans (Nat.le_self_pow two_ne_zero _)
@@ -74,7 +79,7 @@ lemma New.Space.norm_gram_apply_le_cube {E n : Type} [Field E] [CMType E] [Finty
       _ = c ^ 3 := by ring
   · calc ‖Φ w ((Yᴴ * Y * X) i j)‖
       _ ≤ card n * (card n * (c * c) * ((2 * Core.numInfPlaces E) ^ 2 * N)) :=
-        norm_map_mul_apply_le (Φ w) h_gram hX i j
+        norm_map_mul_apply_le (Φ w).toNonUnitalRingHom h_gram hX i j
       -- Here `card n ^ 2 * (2 f) ^ 2 * N = 4 N (f * card n) ^ 2`, which is at most `c`.
       _ = (4 * N * (Core.numInfPlaces E * card n) ^ 2 : ℕ) * (c * c) := by
         push_cast
@@ -101,25 +106,58 @@ lemma New.Space.isIntegral_conjTranspose_mul_apply {E n : Type} [Field E] [CMTyp
   rw [← algebraMap_mem_Ô]
   simpa [mul_apply] using h_int i j
 
-/-- Let `g`, `g'` be double cosets in `StdClasses K₀ = Γ \ G_f / K₀`, with representatives `g.out`,
-`g'.out`, and let `Y`, `Y'` in `GL n E` have the same Gram matrix. Put `A = g.out⁻¹ Y` and
-`A' = g'.out⁻¹ Y'`. If `A' A⁻¹` has entries in `Ô`, then `g' = g`. -/
+/-- Representatives `g` and `g'` lie in the same standard double coset when `Y` and `Y'`
+have equal Gram matrices and `A' A⁻¹` is integral for `A = g⁻¹ Y` and `A' = g'⁻¹ Y'`. -/
 lemma New.Space.stdClasses_eq_of_gram_eq {E n : Type} [Field E] [CMType E] [Fintype n]
-    [DecidableEq n] {g g' : StdClasses (stdLevel E n)} {Y Y' : GL n E} {A A' : GL n (𝔸f E)}
-    (hA : A = (g.out⁻¹ : Gf E n) * Y.map (algebraMap E (𝔸f E)))
-    (hA' : A' = (g'.out⁻¹ : Gf E n) * Y'.map (algebraMap E (𝔸f E)))
+    [DecidableEq n] {g g' : Gf E n} {Y Y' : GL n E} {A A' : GL n (𝔸f E)}
+    (hA : A = g⁻¹ * Y.map (algebraMap E (𝔸f E)))
+    (hA' : A' = g'⁻¹ * Y'.map (algebraMap E (𝔸f E)))
     (h_gram : (Y' : Matrix n n E)ᴴ * Y' = (Y : Matrix n n E)ᴴ * Y)
-    (h_int : IsIntMatrix (Ô E) (A' * A⁻¹).val) : g' = g := by
-  -- `γ = Y Y'⁻¹` is a rational isometry, since the Gram matrices agree.
+    (h_int : IsIntMatrix (Ô E) (A' * A⁻¹).val) :
+    DoubleCoset.mk (stdSpace E n).Γf (stdLevel E n) g' =
+      DoubleCoset.mk (stdSpace E n).Γf (stdLevel E n) g := by
   have h_isom : Y * Y'⁻¹ ∈ U (stdSpace E n).J :=
     gram_mul_of_gram_eq rfl (gram_inv_of_gram_eq (by simpa using h_gram))
   let γ : Gf E n := (stdSpace E n).embFin ⟨Y * Y'⁻¹, h_isom⟩
   have hγ_mem : γ ∈ (stdSpace E n).Γf := ⟨_, rfl⟩
-  -- We have `g.out = γ g'.out k` with `k = A' A⁻¹`.
-  let k : Gf E n := (γ * g'.out)⁻¹ * g.out
+  let k : Gf E n := (γ * g')⁻¹ * g
   have hk_eq : (k : GL n (𝔸f E)) = A' * A⁻¹ := by simp [k, γ, hA, hA', mul_assoc]
   have hk_mem : k ∈ stdLevel E n := by rwa [mem_stdLevel, hk_eq]
-  exact Quotient.out_equiv_out.1 (rel_iff.2 ⟨γ, hγ_mem, k, hk_mem, by simp [k, mul_assoc]⟩)
+  exact DoubleCoset.eq.2 ⟨γ, hγ_mem, k, hk_mem, by simp [k, mul_assoc]⟩
+
+/-- An integral matrix times the difference of an inverse and its rational approximation is
+integral. The approximating matrix is mapped into the finite adeles entrywise. -/
+private lemma New.Space.isIntMatrix_mul_inv_sub {E n : Type} [Field E] [CMType E] [Fintype n]
+    [DecidableEq n] {A A' : GL n (𝔸f E)} {X : Matrix n n E} (hA' : IsIntMatrix (Ô E) A'.val)
+    (hX : IsIntMatrix (Ô E) (A⁻¹.val - X.map (algebraMap E (𝔸f E)))) :
+    IsIntMatrix (Ô E) ((A' * A⁻¹).val - A'.val * X.map (algebraMap E (𝔸f E))) := by
+  rw [val_mul, ← mul_sub]
+  exact hA'.mul hX
+
+/-- The pair `(YᴴY, YᴴY X)` distinguishes standard double cosets for any family of rational
+bases `Y` and approximants `X`. At the representative `r c`, both `A = (r c)⁻¹ Y` and
+`A⁻¹ - X` must be integral. -/
+lemma New.Space.injective_gram_mul_approx {E n : Type} [Field E] [CMType E] [Fintype n]
+    [DecidableEq n] {r : StdClasses (stdLevel E n) → Gf E n}
+    (hr : ∀ c, DoubleCoset.mk (stdSpace E n).Γf (stdLevel E n) (r c) = c)
+    {Y : StdClasses (stdLevel E n) → GL n E} {X : StdClasses (stdLevel E n) → Matrix n n E}
+    {A : StdClasses (stdLevel E n) → GL n (𝔸f E)}
+    (hA : ∀ c, A c = (r c)⁻¹ * (Y c).map (algebraMap E (𝔸f E)))
+    (hA_int : ∀ c, IsIntMatrix (Ô E) (A c).val)
+    (hX_int : ∀ c, IsIntMatrix (Ô E) ((A c)⁻¹.val - (X c).map (algebraMap E (𝔸f E)))) :
+    Function.Injective fun c ↦
+      (star (Y c) * Y c, (star (Y c) * Y c).val * X c) := by
+  intro c' c h
+  have hG : star (Y c') * Y c' = star (Y c) * Y c := congrArg Prod.fst h
+  have hGX : (star (Y c') * Y c').val * X c' = (star (Y c) * Y c).val * X c :=
+    congrArg Prod.snd h
+  have hX : X c' = X c := (star (Y c) * Y c).mul_right_inj.1 (by rw [← hGX, hG])
+  have hAX : IsIntMatrix (Ô E) ((A c').val * (X c').map (algebraMap E (𝔸f E))) := by
+    simpa using IsIntMatrix.one.sub (isIntMatrix_mul_inv_sub (hA_int c') (hX_int c'))
+  have h_int : IsIntMatrix (Ô E) (A c' * (A c)⁻¹).val := by
+    simpa only [hX, sub_add_cancel] using (isIntMatrix_mul_inv_sub (hA_int c') (hX_int c)).add hAX
+  exact (hr c').symm.trans ((stdClasses_eq_of_gram_eq (hA c) (hA c') (congrArg Units.val hG)
+    h_int).trans (hr c))
 
 /-- Let `E` be a CM field with `f` infinite places, `N ≠ 0` a natural number in the different of
 `E`, and `r = #n`. Then the set `StdClasses K₀` of double cosets `Γ \ G_f / K₀` has at most
@@ -144,13 +182,11 @@ lemma New.Space.card_stdClasses_le {E : Type} [Field E] [CMType E] {N : ℕ} [Ne
   let A (g : StdClasses (stdLevel E n)) : GL n (𝔸f E) := (g.out⁻¹ : Gf E n) * (Y g).map ι
   let G (g : StdClasses (stdLevel E n)) : GL n E := star (Y g) * Y g
   let X (g : StdClasses (stdLevel E n)) : Matrix n n E := (A g)⁻¹.val.map approx
-  -- Both `A g'` and `(A g)⁻¹ - X g` are integral.
-  have hA_diff_int (g g' : StdClasses (stdLevel E n)) :
-      IsIntMatrix (Ô E) ((A g' * (A g)⁻¹).val - (A g').val * (X g).map ι) := by
-    rw [val_mul, ← mul_sub]
-    exact (hY_int g').mul fun i j ↦ h_approx_int _
+  have hX_int (g : StdClasses (stdLevel E n)) :
+      IsIntMatrix (Ô E) ((A g)⁻¹.val - (X g).map ι) := fun i j ↦ h_approx_int _
   have hAX (g : StdClasses (stdLevel E n)) : IsIntMatrix (Ô E) ((A g).val * (X g).map ι) := by
-    simpa using IsIntMatrix.one.sub (hA_diff_int g g)
+    simpa using IsIntMatrix.one.sub
+      (isIntMatrix_mul_inv_sub (A := A g) (A' := A g) (hY_int g) (hX_int g))
   have hYX (g : StdClasses (stdLevel E n)) : IsIntMatrix (Ô E)
       (((g.out⁻¹ : Gf E n) : Matrix n n (𝔸f E)) * (Y g * X g).map ι) := by
     simpa [Matrix.map_mul, ← mul_assoc, A] using hAX g
@@ -174,11 +210,8 @@ lemma New.Space.card_stdClasses_le {E : Type} [Field E] [CMType E] {N : ℕ} [Ne
     intro g' g h_eq
     have hG : (G g').val = G g := Matrix.ext fun i j ↦ congrFun h_eq (false, i, j)
     have hGX : G g' * X g' = G g * X g := Matrix.ext fun i j ↦ congrFun h_eq (true, i, j)
-    have hX : X g' = X g := (G g).mul_right_inj.1 (by rw [← hGX, hG])
-    -- `A g' (A g)⁻¹` is the sum of the integral `A g' (A g)⁻¹ - A g' X g` and `A g' X g'`.
-    have h_int : IsIntMatrix (Ô E) (A g' * (A g)⁻¹).val := by
-      simpa only [hX, sub_add_cancel] using (hA_diff_int g g').add (hAX g')
-    exact stdClasses_eq_of_gram_eq rfl rfl hG h_int
+    exact injective_gram_mul_approx (fun c ↦ DoubleCoset.out_eq' c) (fun _ ↦ rfl)
+      hY_int hX_int (Prod.ext (Units.ext hG) hGX)
   -- Count the integral vectors with `2 (card n)²` entries whose conjugates are at most `c ^ 3`.
   have h_card : (Set.univ : Set (StdClasses (stdLevel E n))).encard ≤
       ENNReal.ofReal ((1 + 2 * shortBasisConst E n N ^ 3) ^

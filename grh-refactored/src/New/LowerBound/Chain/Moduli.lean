@@ -57,7 +57,6 @@ public import New.YoungDiagram.Parameters
 public import New.NumberTheory.Fields.ChosenPlaces.ChosenPlaceIdeal
 public import New.ThetaLift.PairLifts.AlgebraicPart
 public import New.NumberTheory.LValues.TwistRatio.LValueRatios
-public import New.LowerBound.TwistRatios.TwistedValueHeightBound
 public import Lib.SiegelWeil.Tower.FiniteTateIntegral
 public import New.NumberTheory.Twist.TrivialTwist
 public import New.NumberTheory.LValues.TwistRatio.CriticalPairRatio
@@ -69,8 +68,7 @@ public import New.ThetaLift.PairLifts.CharacterLiftNorm
 public import New.ThetaLift.DescentPair.PointForms
 public import New.ThetaLift.DescentPair.FalseLifts
 public import New.NumberTheory.Fields.PadicPlaces
-public import New.ProductFormula.Basic
-public import New.ProductFormula.ModulusPowers
+public import New.ProductFormula.PrimePadicIso
 public import New.NumberTheory.LValues.TwistRatio.ModulusNormPowers
 
 /-!
@@ -79,8 +77,8 @@ public import New.NumberTheory.LValues.TwistRatio.ModulusNormPowers
 This file treats functions of an `m`-fold twist `ϑ` with modulus Q. Here `ϖ` generates the product
 of the chosen places, and `D.twistModulus ϑ e` is the modulus `ϖ ^ e Q`, with exponent e at the
 chosen places and 1 at the places of Q. It defines the ratios of Hecke values and the absolute
-value of a function of the twist up to a constant and a power of the norm of Q. Heights are
-stated with `New.HeightLe c y`: the family y, indexed by the ι : ℂ ≅ ℚ̄_p, has height at most c.
+value of a function of the twist up to a constant and a power of the norm of Q.
+Inverting a product of ramified ratios gives a bound at each p-adic embedding.
 
 ## Main definitions and results
 
@@ -263,33 +261,32 @@ def IsRamifiedRatio (F : D.MFoldTwist → ℝ) : Prop :=
       let ξ := ϑ.pow n
       F ϑ = p.character.lValueNormRatioProd ξ.toAutChar {w : FinPlace D.E | D.IsChosen w} ξ.Q p.z
 
-/-- Let `θ ι` be twists with small ratios: their moduli have norm `N ι = (θ ι).normQ` prime to `ℓ`,
-and the inverse ratios of L-values of ramified pairs at their powers have height at most the cut-off
-`D.x₁`. For `a` in a finite set `s`, let `F a` be a ramified ratio: `F a ϑ` is the product
-`AutChar.lValueNormRatioProd` of the ratios of Hecke values of a ramified pair at `ϑⁿ`, for a fixed `1 ≤ n ≤ m`. Then
-the family `((N ι) ^ (e / 2) ∏_{a ∈ s} F a (θ ι))⁻¹` has height at most `#s · t · x₁`. -/
-theorem HasCoprimeModuliAndInverseRatioBounds.heightLe_inv_rpow_mul_prod {A : Type} {s : Finset A}
-    {F : A → D.MFoldTwist → ℝ} {θ : PrimePadicIso → D.MFoldTwist}
-    (hθ : D.HasCoprimeModuliAndInverseRatioBounds θ D.regularRatioLogBound) (e : ℤ) (hF : ∀ a ∈ s, D.IsRamifiedRatio (F a)) :
-    HeightLe (#s * (D.t * D.x₁)) fun ι : PrimePadicIso ↦
-      ((((θ ι).normQ : ℝ) ^ (e / 2 : ℝ) * ∏ a ∈ s, F a (θ ι) : ℝ) : ℂ)⁻¹ := by
-  -- Each factor is a product of at most `t` ratios, whose inverses have height at most `x₁`.
-  have h_factor (a : A) (ha : a ∈ s) :
-      HeightLe (D.t * D.x₁) fun ι : PrimePadicIso ↦ ((F a (θ ι) : ℝ) : ℂ)⁻¹ := by
-    obtain ⟨p, n, hp, h_eq⟩ := hF a ha
-    have h_ratios : HeightLe (∑ _z ∈ Icc 1 p.z, D.x₁)
-        (∏ z ∈ Icc 1 p.z,
-          fun ι : PrimePadicIso ↦ ((p.lowerPoint z).ratio ((θ ι).powTwist n) 1)⁻¹) :=
-      .prod fun z _ ↦ (hθ.height_le n (p.lowerPoint z) 1 hp).mono
-        D.regularRatioLogSumBound_le_x₁ fun _ ↦ le_rfl
-    refine h_ratios.mono ?_ fun ι ↦ le_of_eq ?_
-    · rw [sum_const, Nat.card_Icc, Nat.add_sub_cancel, nsmul_eq_mul]
-      grw [p.z_mem.2]
-    · rw [h_eq, p.ofReal_lValueNormRatioProd, Finset.prod_apply, prod_inv_distrib]
-      rfl
-  simpa using
-    (HeightLe.inv_rpow_mul_prod (F := fun a ι ↦ F a (θ ι)) hθ.coprime
-      (fun _ ↦ e / 2) h_factor)
+/-- At a single place and a twist of coprime modulus, a product of signed reciprocal
+L-value ratios is bounded in terms of the number of factors. The rational power of the modulus
+has norm one. This is the local bound formerly used in `heightLe_inv_rpow_mul_prod`. -/
+lemma norm_padic_inv_rpow_mul_prod_le {A : Type} {s : Finset A}
+    {R : A → D.MFoldTwist → ℝ} (hR : ∀ a ∈ s, D.IsRamifiedRatio (R a))
+    (ι : PrimePadicIso) (ϑ : D.MFoldTwist) (hϑ : (ι.prime : ℕ).Coprime ϑ.normQ)
+    {ρ : ℝ} (hρ : 0 ≤ ρ)
+    (h_ram : ∀ (j : D.LiftIndex) (p : D.CriticalPair) (u : ℤˣ), p.IsRamified →
+      ‖ι.iso (p.ratio (ϑ.powTwist j) u)⁻¹‖ ≤ Real.exp ρ) (e : ℤ) :
+    ‖ι.iso ((((ϑ.normQ : ℝ) ^ (e / 2 : ℝ) * ∏ a ∈ s, R a ϑ : ℝ) : ℂ)⁻¹)‖ ≤
+      Real.exp (s.card * (D.t * ρ)) := by
+  have h_factor (a : A) (ha : a ∈ s) : ‖ι.iso (((R a ϑ : ℝ) : ℂ)⁻¹)‖ ≤ Real.exp (D.t * ρ) := by
+    obtain ⟨p, j, hp, h_eq⟩ := hR a ha
+    rw [h_eq, p.ofReal_lValueNormRatioProd, ← prod_inv_distrib, map_prod, norm_prod]
+    calc _ ≤ ∏ z ∈ Icc 1 p.z, Real.exp ρ :=
+          prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) (fun z _ ↦ h_ram j (p.lowerPoint z) 1 hp)
+      _ = Real.exp (p.z * ρ) := by
+        rw [prod_const, Nat.card_Icc, Nat.add_sub_cancel, ← Real.exp_nat_mul]
+      _ ≤ _ := Real.exp_le_exp.mpr
+        (mul_le_mul_of_nonneg_right (by exact_mod_cast p.z_mem.2) hρ)
+  have h_unit : ‖ι.iso (((ϑ.normQ : ℝ) ^ (e / 2 : ℝ) : ℝ) : ℂ)‖ = 1 := by
+    simpa using ι.norm_map_ofReal_nat_rpow_eq_one hϑ ((e : ℚ) / 2)
+  rw [Complex.ofReal_mul, mul_inv, map_mul, norm_mul, map_inv₀, norm_inv,
+    h_unit, inv_one, one_mul, Complex.ofReal_prod, ← prod_inv_distrib, map_prod, norm_prod]
+  calc _ ≤ ∏ a ∈ s, Real.exp (D.t * ρ) := prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) h_factor
+    _ = _ := by rw [prod_const, ← Real.exp_nat_mul]
 
 /-- A function `G` of the twist that is a ramified ratio (`IsRamifiedRatio`) is nonnegative at every
 `m`-fold twist `ϑ`. -/

@@ -25,7 +25,7 @@ lemma not_q₂_dvd_mul_pow_mul {j t : ℕ} (hj : j ∈ Set.Icc 1 D.m)
   -- For a prime `q ≠ p` dividing `q₀` we would get `q ^ D.towerExp ∣ j * t`, but
   -- `0 < j * t < q ^ D.towerExp`.
   intro h_dvd
-  -- one of the primes `2` and `5`, which divide `18480` and hence `q₀`
+  -- one of the primes `2` and `5`, which divide `1680` and hence `q₀`
   obtain ⟨q, hpℓ, hp_prime, hp_dvd⟩ : ∃ q : ℕ, q ≠ p ∧ q.Prime ∧ q ∣ P.q₀ := by
     by_cases h_two : 2 = p
     · exact ⟨5, by omega, Nat.prime_five, Nat.dvd_trans (by norm_num) P.dvd_q₀⟩

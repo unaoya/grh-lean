@@ -117,7 +117,7 @@ flowchart TD
 
 ### 下界（根：`integral_forms_long_of_signedIndexAtLe`）
 
-使う評価：⓪、①、②、④（橋の段が直接使うのは ①、②、④。⓪ は別の評価の証明の中でだけ使う）。使わない評価：③、③′。橋の段の宣言 16（定理 16）。評価の証明の中にある宣言は橋に数えない。
+使う評価：⓪、①、②、④（橋の段が直接使うのは ①、②、④。⓪ は別の評価の証明の中でだけ使う）。使わない評価：③、③′。橋の段の宣言 15（定理 15）。評価の証明の中にある宣言は橋に数えない。
 
 | 宣言 | 場所 | 種類 | 行数 | 届く評価 | ほかの材料（New の定理、直接） |
 |---|---:|---:|---:|---:|---:|
@@ -126,13 +126,12 @@ flowchart TD
 | `norm_lastPathPeriod_le` | New.LowerBound.AuxiliaryForms.SpanningForms:350 | thm | 68 | ① | 32 |
 | `span_short_lifts_eq_top` | New.LowerBound.AuxiliaryForms.SpanningForms:829 | thm | 21 | ① | 12 |
 | `sqrt_weylNormSq_lastPathKernel_le` | New.LowerBound.AuxiliaryForms.SpanningForms:315 | thm | 34 | ① | 36 |
-| `heightLe_inv_heckeValueProd_div` | New.LowerBound.HeckeValues.InverseRatioHeight:200 | thm | 39 | ⓪①②④ | 10 |
-| `heightLe_inv_ratio` | New.LowerBound.HeckeValues.InverseRatioHeight:77 | thm | 122 | ⓪①②④ | 33 |
-| `algebraicPartMean_spec` | New.LowerBound.HeckeValues.TestFormPairings:673 | thm | 32 | ① | 4 |
-| `exists_isTestForm_le_norm_inner_normalizedPairLift` | New.LowerBound.HeckeValues.TestFormPairings:706 | thm | 164 | ⓪①④ | 33 |
-| `heightLe_norm_normalizedPairLift_sq` | New.LowerBound.HeckeValues.UntwistedLiftNormHeight:90 | thm | 64 | ② | 17 |
-| `heightLe_liftDeterminant_ratio` | New.LowerBound.LiftDeterminantHeight:80 | thm | 48 | ⓪①②④ | 20 |
-| `integral_forms_long_of_signedIndexAtLe` | New.LowerBound.TheoremC:52 | thm | 52 | ⓪①②④ | 16 |
+| `norm_map_normalizedMainPairReciprocal_one_le` | New.LowerBound.HeckeValues.InverseRatioHeight:104 | thm | 14 | ② | 2 |
+| `norm_padic_normalizedMainPairReciprocal_le` | New.LowerBound.HeckeValues.InverseRatioHeight:119 | thm | 71 | ⓪①④ | 9 |
+| `algebraicPartMean_spec` | New.LowerBound.HeckeValues.TestFormPairings:672 | thm | 32 | ① | 4 |
+| `mainPairTestCoefficient_spec` | New.LowerBound.HeckeValues.TestFormPairings:755 | thm | 148 | ⓪①④ | 29 |
+| `norm_map_untwistedNormMultiplier_le` | New.LowerBound.HeckeValues.UntwistedLiftNormHeight:119 | thm | 38 | ② | 11 |
+| `integral_forms_long_of_signedIndexAtLe` | New.LowerBound.TheoremC:104 | thm | 149 | ⓪①②④ | 52 |
 | `CriticalPair.norm_map_integralAlgebraicPart_le` | New.ThetaLift.PairLifts.AlgebraicPartJetBounds:210 | thm | 23 | ① | 21 |
 | `CriticalPair.norm_map_integralAlgebraicPart_le_classBound` | New.ThetaLift.PairLifts.AlgebraicPartJetBounds:180 | thm | 29 | ① | 6 |
 | `norm_map_integralAlgebraicPart_le_of_flatLift` | New.ThetaLift.PairLifts.AlgebraicPartJetBounds:80 | thm | 57 | ① | 1 |
@@ -141,59 +140,55 @@ flowchart TD
 ```mermaid
 flowchart TD
   subgraph g0["LowerBound.AuxiliaryFormSpanning"]
-    n13["span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer"]
+    n12["span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer"]
   end
   subgraph g1["LowerBound.AuxiliaryForms"]
-    n10["lowerChain_integral_and_weylNormSq_le"]
-    n11["norm_lastPathPeriod_le"]
-    n14["span_short_lifts_eq_top"]
-    n15["sqrt_weylNormSq_lastPathKernel_le"]
+    n5["lowerChain_integral_and_weylNormSq_le"]
+    n7["norm_lastPathPeriod_le"]
+    n13["span_short_lifts_eq_top"]
+    n14["sqrt_weylNormSq_lastPathKernel_le"]
   end
   subgraph g2["LowerBound.HeckeValues"]
     n3["algebraicPartMean_spec"]
-    n4["exists_isTestForm_le_norm_inner_normalizedPairLift"]
-    n5["heightLe_inv_heckeValueProd_div"]
-    n6["heightLe_inv_ratio"]
-    n8["heightLe_norm_normalizedPairLift_sq"]
+    n6["mainPairTestCoefficient_spec"]
+    n8["norm_map_normalizedMainPairReciprocal_one_le"]
+    n9["norm_map_untwistedNormMultiplier_le"]
+    n10["norm_padic_normalizedMainPairReciprocal_le"]
   end
-  subgraph g3["LowerBound.LiftDeterminantHeight"]
-    n7["heightLe_liftDeterminant_ratio"]
+  subgraph g3["LowerBound.TheoremC"]
+    n4[["integral_forms_long_of_signedIndexAtLe"]]
   end
-  subgraph g4["LowerBound.TheoremC"]
-    n9[["integral_forms_long_of_signedIndexAtLe"]]
-  end
-  subgraph g5["ThetaLift.PairLifts"]
+  subgraph g4["ThetaLift.PairLifts"]
     n1["CriticalPair.norm_map_integralAlgebraicPart_le"]
     n2["CriticalPair.norm_map_integralAlgebraicPart_le_classBound"]
-    n18["norm_map_integralAlgebraicPart_le_of_flatLift"]
-    n19["_private.New.ThetaLift.PairLifts.AlgebraicPartJetBounds.0.sqrt_weylNormSq_flatKernel_le"]
+    n17["norm_map_integralAlgebraicPart_le_of_flatLift"]
+    n18["_private.New.ThetaLift.PairLifts.AlgebraicPartJetBounds.0.sqrt_weylNormSq_flatKernel_le"]
   end
   subgraph gj["jet の評価"]
-    n16(["⓪ hasNormalForm_atRoot"])
-    n17(["① sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"])
+    n15(["⓪ hasNormalForm_atRoot"])
+    n16(["① sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"])
     n0(["② CriticalPair.exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize"])
-    n12(["④ sharpnessVacuumScale_spec"])
+    n11(["④ sharpnessVacuumScale_spec"])
   end
   n1 --> n2
-  n2 --> n18
+  n2 --> n17
   n3 --> n1
-  n4 --> n3
+  n4 --> n8
+  n4 --> n10
   n4 --> n12
-  n5 --> n6
-  n6 --> n4
-  n6 --> n8
-  n7 --> n5
-  n8 --> n0
-  n9 --> n7
-  n9 --> n13
-  n10 --> n11
+  n5 --> n7
+  n6 --> n3
+  n6 --> n11
+  n7 --> n14
+  n8 --> n9
+  n9 --> n0
+  n10 --> n6
   n11 --> n15
-  n12 --> n16
-  n13 --> n14
-  n14 --> n10
-  n15 --> n17
-  n18 --> n19
-  n19 --> n17
+  n12 --> n13
+  n13 --> n5
+  n14 --> n16
+  n17 --> n18
+  n18 --> n16
 ```
 
 図は推移的な辺を除いた（x → y → z があるとき x → z を描かない）。二重枠が根、丸が jet の評価、評価どうしの矢印は「証明の中で使う」。点線は、評価の証明の中にある補題を直接使う辺。

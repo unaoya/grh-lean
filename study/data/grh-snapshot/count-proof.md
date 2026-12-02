@@ -98,7 +98,7 @@ flowchart TD
 | `directionRowOperations_spec` | NumberTheory.Size.ValuationRingRowOperations:82 | thm | 21 | The composed operations impose every congruence on the list. |
 | `dvd_d_add_one_div_four_of_dvd_q₁` | Setting.FieldTower:84 | thm | 18 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d ≡ q₀/2 - 1 mod q₀`. |
 | `chiK_eq_one_of_dvd` | Setting.FieldTower:109 | thm | 19 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d ≡ q₀/2 - 1 mod q₀`. |
-| `irreducible_cyclotomic` | Setting.FieldTower:176 | thm | 25 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d`, and let `s` be a natural number. |
+| `irreducible_cyclotomic` | Setting.FieldTower:178 | thm | 25 | Let `P : Parameters` consist of the modulus `q₀` and the prime `d`, and let `s` be a natural number. |
 | `HasNormalForm.substFactor_spec` | ThetaFunction.General.CouplingNormalForm:197 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
 | `dvd_coeff_subst_couplingSum` | ThetaFunction.General.CouplingNormalForm:252 | thm | 19 | Let `Ξ = couplingSum S pr l` be the series `∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`. |
 | `HasNormalForm.norm_coeff_subst_le_one` | ThetaFunction.General.CouplingNormalForm:272 | thm | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)`. |

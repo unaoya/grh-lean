@@ -86,21 +86,7 @@ theorem span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer
   · exact goodProjTranslate_mem_integralForm ι.place (h_int ϑ ι.1 ι.place hϑ) 1
   · exact normSqAt_goodProjTranslate_le (h_short σ)
 
-/-- Let `ξ_ι = θ ι` be a family of `m`-fold twists, one for each `ι : ℂ ≃ ℚ̄_p`. Assume the family
-has small ratios: `Nm Q(ξ_ι) = (θ ι).normQ` is prime to `p`, and the inverse ratios of Hecke
-L-values have height at most `x₁`. Let `e` be an integer. Then the inverse of the product of
-`Nm Q(ξ_ι) ^ (e / 2)` and the `m²` numbers `D.turnRatio i j ξ_ι` (for `i, j < m`) has height at most
-`m² t x₁`. -/
-lemma HasCoprimeModuliAndInverseRatioBounds.heightLe_inv_rpow_mul_prod_turnRatio {θ : PrimePadicIso → D.MFoldTwist}
-    (hθ : D.HasCoprimeModuliAndInverseRatioBounds θ D.regularRatioLogBound) (e : ℤ) :
-    HeightLe (D.m * D.m * (D.t * D.x₁)) fun ι : PrimePadicIso ↦
-      ((((θ ι).normQ : ℝ) ^ (e / 2 : ℝ) *
-        ∏ i ∈ Finset.range D.m, ∏ j ∈ Finset.range D.m, D.turnRatio i j (θ ι) : ℝ) : ℂ)⁻¹ := by
-  refine (hθ.heightLe_inv_rpow_mul_prod e isRamifiedRatio_turnRatio_of_mem).mono
-    (le_of_eq (by simp)) fun ι ↦ le_of_eq ?_
-  rw [prod_product]
-
-/-- The height bound for the inverse squared norm of the auxiliary-form scalar. -/
+/-- The summed logarithmic bound for the inverse squared norm of the auxiliary-form scalar. -/
 noncomputable def auxiliaryScalarInverseNormSqHeightBound (D : Data P) : ℝ :=
   2 * (D.m * D.m * (D.t * D.x₁))
 

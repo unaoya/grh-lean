@@ -3,6 +3,7 @@ module
 public import New.LowerBound.CarrierForms.ClassSumExchanges
 public import New.NumberTheory.LValues.TwistRatio.LValueRatios
 public import New.NumberTheory.Fields.ChosenPlaces.CriticalPairRamification
+public import New.ProductFormula.PrimePadicIso
 
 /-!
 # Factorization of the twisted Hecke value product
@@ -136,6 +137,105 @@ lemma heckeValueRatioFactors_spec (j : D.LiftIndex) :
   simp only [Finset.prod_sigma, range_eq, mainPairPoint, Fintype.prod_option, Option.elim,
     Option.getD, ← prod_Ioc_consecutive _ zero_le le_self_add]
   ring
+
+/-- The inverse Hecke value with the normalized main-pair values supplied as `G`.
+The remaining factors are the inverse ratios of the ramified lower points. This replaces
+the Hecke-value part of `heightLe_inv_heckeValueProd_div`. -/
+noncomputable def normalizedHeckeValueReciprocal (j : D.LiftIndex)
+    (G : ↥(heckeMainIndices D) → D.Twist → ℂ) (ϑ : D.Twist) : ℂ :=
+  ((ϑ.normQ : ℂ) ^ heckeRatioExponent j)⁻¹ *
+    ((∏ a ∈ (heckeMainIndices D).attach, G a ϑ) *
+      ∏ b ∈ heckeRamifiedIndices D, ((heckeRamifiedPair j b).ratio ϑ (heckeRatioSign b))⁻¹) ^ 2
+
+private lemma criticalPair_ratio_trivial (p : D.CriticalPair) (u : ℤˣ) :
+    p.ratio (1 : D.Twist).toTameChar u = 1 := by
+  have h_ne : p.character⁻¹.L {w : FinPlace D.E | D.IsChosen w} p.z ≠ 0 :=
+    p.hasWeight.inv.L_ne_zero D.finite_isChosen (neg_ne_zero.2 p.neg_negWeight_ne_zero) p.one_le_cast_z
+  simp [CriticalPair.ratio, AutChar.lValueNormRatio, toAutChar_one_and_toTwist_one_and_Q_one, h_ne]
+
+/-- At the trivial twist only the supplied main-pair values remain. -/
+lemma normalizedHeckeValueReciprocal_one (j : D.LiftIndex)
+    (G : ↥(heckeMainIndices D) → D.Twist → ℂ) :
+    normalizedHeckeValueReciprocal j G 1 = (∏ a ∈ (heckeMainIndices D).attach, G a 1) ^ 2 := by
+  simp [normalizedHeckeValueReciprocal, TameChar.normQ, toAutChar_one_and_toTwist_one_and_Q_one,
+    criticalPair_ratio_trivial]
+
+/-- The normalized reciprocal times the Hecke value has the same value at every twist. -/
+lemma normalizedHeckeValueReciprocal_mul_heckeValueProd (j : D.LiftIndex)
+    (G : ↥(heckeMainIndices D) → D.Twist → ℂ)
+    (hG : ∀ (a : ↥(heckeMainIndices D)) (ϑ : D.Twist),
+      G a ϑ * (heckeMainPair j a).ratio ϑ = G a 1) (ϑ : D.Twist) :
+    normalizedHeckeValueReciprocal j G ϑ * heckeValueProd j ϑ =
+      (∏ a ∈ (heckeMainIndices D).attach, G a 1) ^ 2 * heckeValueProd j 1 := by
+  let s := heckeMainIndices D
+  let r := heckeRamifiedIndices D
+  let R (b : Σ _ : Option ℤˣ, ℕ) := (heckeRamifiedPair j b).ratio ϑ (heckeRatioSign b)
+  have hM : (∏ a ∈ s.attach, G a ϑ) * (∏ a ∈ s, (heckeMainPair j a).ratio ϑ) =
+      ∏ a ∈ s.attach, G a 1 := by
+    calc _ = ∏ a ∈ s.attach, G a ϑ * (heckeMainPair j a).ratio ϑ := by
+          rw [prod_mul_distrib, s.prod_attach (fun a : ℕ ↦ (heckeMainPair j a).ratio ϑ)]
+      _ = _ := prod_congr rfl fun a _ ↦ hG a ϑ
+  have hR : (∏ b ∈ r, R b) ≠ 0 := prod_ne_zero_iff.2 fun b _ ↦
+    (heckeRamifiedPair j b).ratio_ne_zero ϑ (heckeRatioSign b)
+  have hQ : (ϑ.normQ : ℂ) ≠ 0 := by simp [TameChar.normQ, Finset.prod_eq_zero_iff]
+  have h_comb : (∏ a ∈ s.attach, G a ϑ) * (∏ b ∈ r, R b)⁻¹ *
+      ((∏ a ∈ s, (heckeMainPair j a).ratio ϑ) * ∏ b ∈ r, R b) = ∏ a ∈ s.attach, G a 1 := by
+    rw [← hM]
+    field_simp
+  have h_pow : ((ϑ.normQ : ℂ) ^ heckeRatioExponent j) ≠ 0 := pow_ne_zero _ hQ
+  rw [normalizedHeckeValueReciprocal, (heckeValueRatioFactors_spec j).2.2.2.2 ϑ, prod_inv_distrib]
+  calc _ = (((ϑ.normQ : ℂ) ^ heckeRatioExponent j)⁻¹ *
+        (ϑ.normQ : ℂ) ^ heckeRatioExponent j) *
+        (((∏ a ∈ s.attach, G a ϑ) * (∏ b ∈ r, R b)⁻¹) ^ 2 *
+          ((∏ a ∈ s, (heckeMainPair j a).ratio ϑ) * ∏ b ∈ r, R b) ^ 2) *
+        heckeValueProd j 1 := by ac_rfl
+    _ = _ := by rw [inv_mul_cancel₀ h_pow, one_mul, ← mul_pow, h_comb]
+
+/-- The trivial-twist value has an archimedean bound from the main factors alone. -/
+lemma norm_map_normalizedHeckeValueReciprocal_one_le (j : D.LiftIndex)
+    {G : ↥(heckeMainIndices D) → D.Twist → ℂ} {α : ℝ} (σ : ℂ ≃+* ℂ)
+    (hG : ∀ a : ↥(heckeMainIndices D), ‖σ (G a 1)‖ ≤ Real.exp α) :
+    ‖σ (normalizedHeckeValueReciprocal j G 1)‖ ≤ Real.exp (D.k * α) := by
+  rw [normalizedHeckeValueReciprocal_one, map_pow, norm_pow, map_prod, norm_prod]
+  calc _ ≤ (∏ _a ∈ (heckeMainIndices D).attach, Real.exp α) ^ 2 := by
+          gcongr with a
+          exact hG a
+    _ = _ := by
+      rw [prod_const, Finset.card_attach, ← pow_mul, mul_comm _ 2, two_mul_card_heckeMainIndices,
+        ← Real.exp_nat_mul]
+
+/-- The local norm is bounded at one twist of coprime modulus, with separate bounds
+for the main-pair factors and the ramified factors. -/
+lemma norm_padic_normalizedHeckeValueReciprocal_le (j : D.LiftIndex)
+    {G : ↥(heckeMainIndices D) → D.Twist → ℂ} (ι : PrimePadicIso)
+    (ϑ : D.Twist) (hϑ : (ι.prime : ℕ).Coprime ϑ.normQ) {a ρ : ℝ}
+    (hG : ∀ b : ↥(heckeMainIndices D), ‖ι.iso (G b ϑ)‖ ≤ Real.exp a)
+    (h_ram : ∀ b ∈ heckeRamifiedIndices D,
+      ‖ι.iso ((heckeRamifiedPair j b).ratio ϑ (heckeRatioSign b))⁻¹‖ ≤ Real.exp ρ) :
+    ‖ι.iso (normalizedHeckeValueReciprocal j G ϑ)‖ ≤ Real.exp (D.k * a + 10 * D.m * ρ) := by
+  have h_unit : ‖ι.iso ((ϑ.normQ : ℂ) ^ heckeRatioExponent j)⁻¹‖ = 1 := by
+    simp only [map_inv₀, map_pow, map_natCast, norm_inv, norm_pow, hϑ.norm_natCast_eq_one, one_pow, inv_one]
+  have h_main : ‖ι.iso (∏ b ∈ (heckeMainIndices D).attach, G b ϑ)‖ ≤
+      Real.exp a ^ #(heckeMainIndices D) := by
+    rw [map_prod, norm_prod, ← Finset.card_attach (s := heckeMainIndices D), ← prod_const]
+    exact prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) fun b _ ↦ hG b
+  have h_other : ‖ι.iso (∏ b ∈ heckeRamifiedIndices D,
+        ((heckeRamifiedPair j b).ratio ϑ (heckeRatioSign b))⁻¹)‖ ≤
+      Real.exp ρ ^ #(heckeRamifiedIndices D) := by
+    rw [map_prod, norm_prod, ← prod_const]
+    exact prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) h_ram
+  rw [normalizedHeckeValueReciprocal, map_mul, norm_mul, h_unit, one_mul, map_pow, norm_pow,
+    map_mul, norm_mul]
+  calc _ ≤ (Real.exp a ^ #(heckeMainIndices D) * Real.exp ρ ^ #(heckeRamifiedIndices D)) ^ 2 := by
+        gcongr
+    _ = _ := by
+      have h_main_card : (2 : ℝ) * #(heckeMainIndices D) = D.k :=
+        by exact_mod_cast two_mul_card_heckeMainIndices D
+      rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_nat_mul,
+        card_heckeRamifiedIndices]
+      congr 1
+      push_cast
+      linear_combination a * h_main_card
 
 end New.Data
 

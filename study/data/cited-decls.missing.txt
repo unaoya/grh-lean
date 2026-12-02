@@ -34,7 +34,13 @@ HasAbsUpToNormPower.normDivExponent_spec	mainproof.tex
 HasDenominatorsLe	mainproof.tex
 HasSmallRatios	mainproof.tex
 HasSmallRatios.heightLe_inv_rpow_mul_prod_quotientRatio	mainproof.tex
+HeightLe	mainproof.tex
+HeightLe.mono	mainproof.tex
+HeightLe.mul	mainproof.tex
 HeightLe.neg_le_of_norm_map_le	mainproof.tex
+HeightLe.of_mul_le	mainproof.tex
+HeightLe.pow	mainproof.tex
+HeightLe.prod	mainproof.tex
 IndexLe	mainproof.tex
 IndexLe.mono	mainproof.tex
 IndexLe.sumElim	mainproof.tex
@@ -98,6 +104,7 @@ divisibilityError_nonneg	mainproof.tex
 eliminationMatrix	mainproof.tex
 exchangeIndex	mainproof.tex
 exchange_theorem	mainproof.tex
+exists_chainDeterminant_one_div_eq	mainproof.tex
 exists_colengthDvd_gaugeLe_compositeLift	mainproof.tex
 exists_coprime_isTightFrame_sq	names.json
 exists_finHeisenbergOp_rho_eq_smul	names.json
@@ -108,6 +115,7 @@ exists_hasSmallRatios_heightLe_liftDeterminant_div	mainproof.tex
 exists_inner_modLift_eq_inner_modTransposedLift	mainproof.tex
 exists_intVacuum_eq_sum_of_fourierRepresentatives	mainproof.tex
 exists_isResolutionProduct_of_fourierRepresentatives	mainproof.tex
+exists_isTestForm_le_norm_inner_normalizedPairLift	mainproof.tex
 exists_le_finrank_iSup_map_goodPoincare	mainproof.tex
 exists_lowerChainUpTo_poincareAt_eq	mainproof.tex
 exists_operator_det_clearingBound	mainproof.tex
@@ -120,6 +128,13 @@ five_halves_mul_one_add_log_le	mainproof.tex
 gain_p	quantities.json
 goodPoincare	mainproof.tex
 gridFormRep_false_zero	mainproof.tex
+heightLe_chainDeterminant_one_div	mainproof.tex
+heightLe_inv_heckeValueProd_div	mainproof.tex
+heightLe_inv_ratio	mainproof.tex
+heightLe_inv_rpow_mul_prod_turnRatio	mainproof.tex
+heightLe_liftDeterminant_ratio	mainproof.tex
+heightLe_norm_normalizedPairLift_sq	mainproof.tex
+heightLe_of_eq_zpow_mul	mainproof.tex
 heightLe_pow_mul_det_gram	mainproof.tex
 indexLe_card_mul	mainproof.tex
 indexLe_normalizedPoincare	mainproof.tex

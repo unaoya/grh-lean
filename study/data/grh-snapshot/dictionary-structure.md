@@ -1,10 +1,10 @@
 ## grh-snapshot：辞書 `Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` の部品
 
-辞書（New.ThetaFunction.JetNormalForm:22、64 行）の閉包：New の宣言 267、Lib の宣言 2752。
+辞書（New.ThetaFunction.JetNormalForm:22、64 行）の閉包：New の宣言 267、Lib の宣言 2751。
 
 | 部品 | モジュール | 種類 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | 役割 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `exists_isVacuumExpansion` | ThetaFunction.Bridge.StandardDataProducts | thm | 232 | 2211 | 2668 | 67 | 315 | `Lib.Weil.MixedModel`（170）、`Lib.Weil.Construction`（31）、`Lib.Adelic.HermitianIsometries`（28）、`Lib.Adelic.Unitary`（20） | 真空の展開（フーリエ反転で整な真空を一つのベクトル F の平行移動で書く） |
+| `exists_isVacuumExpansion` | ThetaFunction.Bridge.StandardDataProducts | thm | 232 | 2211 | 2667 | 67 | 314 | `Lib.Weil.MixedModel`（170）、`Lib.Weil.Construction`（31）、`Lib.Adelic.HermitianIsometries`（28）、`Lib.Adelic.Unitary`（20） | 真空の展開（フーリエ反転で整な真空を一つのベクトル F の平行移動で書く） |
 | `IsVacuumExpansion.coprime` | ThetaFunction.Bridge.StandardDataProducts | thm | 162 | 1500 | 2353 | 1 | 0 |  |  |
 | `IsVacuumExpansion.intVacuum_eq_sum` | ThetaFunction.Bridge.StandardDataProducts | thm | 162 | 1500 | 2353 | 1 | 0 |  |  |
 | `IsVacuumExpansion.isTightFrame` | ThetaFunction.Bridge.StandardDataProducts | thm | 162 | 1500 | 2353 | 1 | 0 |  |  |

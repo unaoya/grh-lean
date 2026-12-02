@@ -89,7 +89,7 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではない。この文書は、その Lean のコードを読んで整理した記録である。
-\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261202-13}）のもの。
+\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261203-1}）のもの。
 \item \textbf{書き方。}定理・定義の環境の中は、Lean の主張の形で書く。人がどう考えるとよいかは、「解釈」の環境に書く。読んでいない所は、その場に書く。
 \item 四つの部は、もとは別々の文書だった（2026年12月2日に、一つにまとめた）。本文の中の「定理 A の部」「定理 C の部」などは、この文書の、その部のことである。
 \end{itemize}
@@ -320,15 +320,15 @@ $V_j$ & $r + t$ & $0$ & $W_j$ からの持ち上げの行き先 \\
 \[
   \Theta_\psi^*\Theta_\psi \;=\; c(\psi)\cdot c_Q^{\,m}\cdot R_1^{Y_0}R_2^{Y_0}\cdots R_m^{Y_0} .
 \]
-$R_j^{V}$ は、ラリスの公式の級数が定める作用素で、階数 $r$ の空間 $V$ ごとに、$V$ の上の良い形式の空間の\textbf{自己準同型}を与える（\lean{rallisOnGood}。一つの式が、どの空間の上の形式にも作用素を定める）。ここでは $V = Y_0$（$Y_0$ の上の良い形式が、$\mathcal{T}$）。定数は二つ：$c_Q = (\mathrm{N}Q)^{rt}\prod_{w \in Q}\prod_{t < i \le t + r}(1 - q_w^{-i})$（式。$Q$ は $\psi$ の導手の素点）と、$c(\psi)$（存在で与えられ、大きさだけ分かる：$|c(\psi)| = C\,(\mathrm{N}Q)^{e/2}\prod_{i < j}\rho_{ij}(\psi)$。$C > 0$、$e \in \mathbb{Z}$ は $\psi$ によらない。$\rho_{ij}$ は、$i$ 本目と $j$ 本目の持ち上げの指標の商の、$L$ 値の比）。\textbf{この定数は、誤差に効く}：体積の比では $C$ が消え、$\bigl((\mathrm{N}Q)^{e/2}\prod\rho_{ij}\bigr)^{d}$ が残る。その高さが、定理 C の $d\,E_{\mathrm{scal}}$ である。
+$R_j^{V}$ は、ラリスの公式の級数が定める作用素で、階数 $r$ の空間 $V$ ごとに、$V$ の上の良い形式の空間の\textbf{自己準同型}を与える（\lean{rallisOnGood}。一つの式が、どの空間の上の形式にも作用素を定める）。ここでは $V = Y_0$（$Y_0$ の上の良い形式が、$\mathcal{T}$）。定数は二つ：$c_Q = (\mathrm{N}Q)^{rt}\prod_{w \in Q}\prod_{t < i \le t + r}(1 - q_w^{-i})$（式。$Q$ は $\psi$ の導手の素点）と、$c(\psi)$（存在で与えられ、大きさだけ分かる：$|c(\psi)| = C\,(\mathrm{N}Q)^{e/2}\prod_{i < j}\rho_{ij}(\psi)$。$C > 0$、$e \in \mathbb{Z}$ は $\psi$ によらない。$\rho_{ij}$ は、$i$ 本目と $j$ 本目の持ち上げの指標の商の、$L$ 値の比）。\textbf{この定数は、誤差に効く}：体積の比では $C$ が消え、$\bigl((\mathrm{N}Q)^{e/2}\prod\rho_{ij}\bigr)^{d}$ が残る。その逆数の、$\iota$ での大きさの対数を、素数について足したものが、定理 C の $d\,E_{\mathrm{scal}}$ である。
 \item \textbf{$Y_0$ から $W_j$ へ移す}（\lean{finrank_goodForm_inf_eigenPart_eq}）：$R_j$ は、ヘッケ作用素として働くので、固有値の系 $q$（ほとんどすべての有限素点でのヘッケ作用素の固有値を、並べたもの）を持つ形式には、$q$ だけで決まる数 $\lambda_j(q)$ を掛ける。だから $\det R_j^{V} = \prod_q\lambda_j(q)^{\dim(V\text{ の上の良い形式で、固有値の系が } q \text{ のもの})}$。この次元は、符号の違う二つの空間 $Y_0$ と $W_j$ で、同じである。したがって $\det R_j^{Y_0} = \det R_j^{W_j}$。
 \item \textbf{$W_j$ の上では、$R_j$ が、持ち上げの体積になる}（ラリスの内積公式。\lean{adjoint_singleLift_comp_eq}、\lean{normDet_goodLift_sq_eq}）：$u_j$ を、$W_j$ の上の形式から、定値の空間 $V_j$ の上の形式への持ち上げとすると
 \[
   u_j^*u_j = A_j\,c_Q\,R_j^{W_j},\qquad Z_j(\psi) := \det\bigl(u_j^*u_j|_{\text{良い形式}}\bigr) = (A_jc_Q)^{d}\det R_j^{Y_0}
 \]
-（$A_j \ne 0$ は $\psi$ によらない）。$W_j$ を使う理由は、ここにある：$Y_0$ の上では、$R_j$ を、定値の空間への持ち上げの $u^*u$ として書く手段が無い。(1)〜(3) を合わせたものが、Lean の一つの補題である（\lean{exists_chainDeterminant_one_div_eq}）：
+（$A_j \ne 0$ は $\psi$ によらない）。$W_j$ を使う理由は、ここにある：$Y_0$ の上では、$R_j$ を、定値の空間への持ち上げの $u^*u$ として書く手段が無い。(1)〜(3) を合わせたものが、Lean の一つの補題である（\lean{exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant}。印 \texttt{snap-20261203-1} から、比の形でなく、$Z(\psi)$ そのものの等式で述べてある：補題~\ref{lem:C-chaineq}）：
 \[
-  \frac{\det(\Theta_1^*\Theta_1)}{\det(\Theta_\psi^*\Theta_\psi)} = \Bigl((\mathrm{N}Q)^{e/2}\prod_{i<j}\rho_{ij}(\psi)\Bigr)^{-d}\prod_{j=1}^{m}\frac{Z_j(1)}{Z_j(\psi^j)} .
+  \det(\Theta_\psi^*\Theta_\psi) = \Bigl(C\,(\mathrm{N}Q)^{e/2}\prod_{i<j}\rho_{ij}(\psi)\Bigr)^{d}\prod_{j=1}^{m}Z_j(\psi^j) .
 \]
 \item \textbf{$Z_j$ の比を、$L$ 値の比に直す}（比較作用素。\lean{IsComparisonOperator.comparisonDet_spec}）：比較作用素 $U_\psi$ は、$V_j$ の上の形式の空間の\textbf{自己準同型}である。持ち上げ $u_{j,\psi}$ の像（$V_j$ の上の形式の空間の中の、$d$ 次元の部分空間）への射影と制限を $\mathrm{pr}\,U_\psi$ とすると
 \[
@@ -356,14 +356,14 @@ $R_j^{V}$ は、ラリスの公式の級数が定める作用素で、階数 $r$
 （\lean{DividedSplitting.denominatorExponent}）で、主な項は $3m\cdot f\cdot b$ の程度。分母を払うと、作用素は、すべての素数で整になり、その代わりに、無限素点でのノルムが、$M$ の冪だけ大きくなる。これが、「$U_1$ は、すべての $\sigma$ で、ノルムを高々 $\exp(3fmb(\log b)^2)$ 倍にする」の中身である（丸める前は、$f\,m\,b\log M$ の定数倍）。
 \end{itemize}
 
-\textbf{公式は一般のひねりについてのものだが、評価には、良いひねりが要る。}使うのは、比 $\det(\Theta_1^*\Theta_1)/\det(\Theta_\psi^*\Theta_\psi)$ の「高さ」（定理 C の部）で、素点ごとに、別のものを使う。
+\textbf{公式は一般のひねりについてのものだが、評価には、良いひねりが要る。}比 $\det(\Theta_1^*\Theta_1)/\det(\Theta_\psi^*\Theta_\psi)$ そのものは、どの素点でも測らない。$F(\psi)\det(\Theta_\psi^*\Theta_\psi)$ が $\psi$ によらないような関数 $F$ を式で作り（定理 C の部、\ref{sec:C-assembly}）、素点ごとに、別の値を測る。
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{無限素点}：ひねらない側（$\psi = 1$）だけを使う。$U_1$ のノルムの上界と、$L$ 値の大きさ。
-\item \textbf{$p$ 進の素点 $\iota$}：$\psi = \xi_\iota$ を、$\iota$ ごとに選ぶ。要るのは、(a) 導手が $p$ と素（$U_\psi$ が整な形式を整な形式に移すため）、(b) 射影の分母が小さい（$\det(\mathrm{pr}\,U_\psi)$ が、$p$ で小さすぎないため）、(c) $L$ 値の比 $\rho_{ij}$ などが、$p$ で、あまり余計に割れない。この三つが、良いひねりの条件（正則な族）で、一般の $\psi$ では成り立たない。だから、良いひねりの存在の定理を、素数ごとに使う。
+\item \textbf{無限素点}：ひねらない値 $F(1)$ だけを測る。$U_1$ のノルムの上界と、$L$ 値の大きさ。
+\item \textbf{$p$ 進の素点 $\iota$}：$\psi = \xi_\iota$ を、$\iota$ ごとに選び、$F(\xi_\iota)$ を測る。要るのは、(a) 導手が $p$ と素（$U_\psi$ が整な形式を整な形式に移すため）、(b) 射影の分母が小さい（$\det(\mathrm{pr}\,U_\psi)$ が、$p$ で小さすぎないため）、(c) $L$ 値の比 $\rho_{ij}$ などが、$p$ で、あまり余計に割れない。この三つが、良いひねりの条件（正則な族）で、一般の $\psi$ では成り立たない。だから、良いひねりの存在の定理を、素数ごとに使う。
 \item 評価は、素点ごとの量の和として組み立てる。右辺の誤差 $E_{\mathrm{lift}}$ の四つの項が、それぞれ、$U_1$ のノルム（無限素点）、射影の分母（$p$ 進）、分岐した組の比（$p$ 進）、主な組の比（両方）に当たる。
 \end{itemize}
 
-\textbf{良いひねりの条件が、どこで効くか}（宣言の依存を、機械で調べた。使う補題の主張は読んだ。証明は読んでいない）。上の (1)〜(4) の\textbf{等式}は、どれも、一般の $\psi$ で成り立ち、良いひねりの条件を使わない。条件を使うのは、等式の各因子の\textbf{高さを抑える}所だけである。正則な族の条件は四つ（定義~\ref{def:C-regular}、\ref{def:C-smallratios}、\ref{def:C-denominators}）で、使われ方は次のとおり。
+\textbf{良いひねりの条件が、どこで効くか}（宣言の依存を、機械で調べた。使う補題の主張は読んだ。証明は読んでいない）。上の (1)〜(4) の\textbf{等式}は、どれも、一般の $\psi$ で成り立ち、良いひねりの条件を使わない。条件を使うのは、等式の各因子の\textbf{$\iota$ での大きさを抑える}所だけである。正則な族の条件は四つ（定義~\ref{def:C-regular}、\ref{def:C-smallratios}、\ref{def:C-denominators}）で、使われ方は次のとおり。
 \begin{center}
 \small
 \begin{tabular}{@{}p{0.22\linewidth}p{0.4\linewidth}p{0.3\linewidth}@{}}
@@ -371,9 +371,9 @@ $R_j^{V}$ は、ラリスの公式の級数が定める作用素で、階数 $r$
 条件（$\iota$ ごと） & 使う所 & 誤差の項 \\
 \midrule
 (ア) 導手が $p$ と素 & ほぼ全部：スカラー $(\mathrm{N}Q)^{e/2}$ が $p$ 進の単数になること、$U_\psi$ が整を整に移すこと、主な組の比、定理 C の「$\iota$ で整な目標の形式」の定義 & （前提） \\
-(イ) 分岐した組の $L$ 値の比が、$p$ で $e^{\rho_p}$ 以下 & (1) のスカラー $\prod\rho_{ij}$ の高さ（\lean{heightLe_chainDeterminant_one_div}）。補助の形式の分母 $\tau_{ij}$ の高さ（定理 C の本体）。(4) の $L$ 値の積の比のうち、分岐した組の分（\lean{heightLe_inv_heckeValueProd_div}） & $E_{\mathrm{scal}}$、$b_\gamma$、$10mx_1$ \\
+(イ) 分岐した組の $L$ 値の比が、$p$ で $e^{\rho_p}$ 以下 & (1) のスカラー $\prod\rho_{ij}$ の、$\iota$ での大きさ（\lean{norm_padic_normalizedChainVolumeReciprocal_le}）。補助の形式の分母 $\tau_{ij}$ の、$\iota$ での大きさ（定理 C の本体）。(4) の $L$ 値の積の比のうち、分岐した組の分（\lean{normalizedHeckeValueReciprocal}） & $E_{\mathrm{scal}}$、$b_\gamma$、$10mx_1$ \\
 (ウ) 持ち上げ全体への射影の分母が $\pi_p$ 以下 & (4) の第一因子：$\det(\mathrm{pr}\,U_\psi)$ の、$p$ 進の大きさ（\lean{IsComparisonOperator.norm_padic_det_liftCompression_le}）。ここだけ & $r\,\mathcal{B}$ \\
-(エ) 主な組への射影の内積が $e^{d_p}$ 以下 & (4) の第二因子のうち、主な組の $L$ 値の比（\lean{heightLe_inv_ratio}）。ここだけ & $E_{\mathrm{pair}}$ の中の $\mathcal{B}$ \\
+(エ) 主な組への射影の内積が $e^{d_p}$ 以下 & (4) の第二因子のうち、主な組の $L$ 値の比（\lean{normalizedMainPairReciprocal}）。ここだけ & $E_{\mathrm{pair}}$ の中の $\mathcal{B}$ \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1262,7 +1262,7 @@ $\sum_p\mathrm{err}_p\log p \le fa(\log b)^3$、$\sum_p(\mathrm{gain}_p - g_p)\l
 \bottomrule
 \end{tabular}
 \end{center}
-主不等式の証明は、定理 A(a) から「共体積の上界」を、定理 A(b) から、素数ごとの数 $e_p$ と「$\iota$ ごとの、符号つきの指数の上界」を作り、定理 C の仮定として渡す。定理 C の証明は、$\iota$ ごとに、グラム行列式の $\iota$ での大きさを行列の行列式で抑え、$\sigma$ ごとに、共体積で抑え、積公式で合わせる（Lean の \lean{TwistedLattice.covolume_add_index_nonneg_of_signedIndexAtLe}。主張と注釈による）。$\mathrm{main}$、$\mathrm{rem}$、$\sum_p\mathrm{gain}_p\log p$ が素数についての和であるのは、無限素点での上界の\textbf{値}が、そう書かれているということで、定理 A(a) が有限素点の議論をしているわけではない。その $\sum_p\mathrm{gain}_p\log p$ と、定理 A(b) の側の素数ごとの $g_p$ が打ち消すのが、大域の議論の入口で、主不等式の証明の中にある（解釈~\ref{int:cB}）。
+主不等式の証明は、定理 A(a) から「共体積の上界」を、定理 A(b) から、素数ごとの数 $e_p$ と「$\iota$ ごとの、符号つきの指数の上界」を作り、定理 C の仮定として渡す。定理 C の証明は、$\iota$ ごとに、グラム行列式の $\iota$ での大きさを行列の行列式で抑え、$\sigma$ ごとに、共体積で抑え、積公式で合わせる（Lean の \lean{norm_padic_mul_det_gram_one_le_of_volume_mul_eq}。主張と注釈による）。$\mathrm{main}$、$\mathrm{rem}$、$\sum_p\mathrm{gain}_p\log p$ が素数についての和であるのは、無限素点での上界の\textbf{値}が、そう書かれているということで、定理 A(a) が有限素点の議論をしているわけではない。その $\sum_p\mathrm{gain}_p\log p$ と、定理 A(b) の側の素数ごとの $g_p$ が打ち消すのが、大域の議論の入口で、主不等式の証明の中にある（解釈~\ref{int:cB}）。
 
 定理 A(b) にだけある段が二つある：例外の素数（ヘッケ作用素と、単因子の定理（\ref{sec:elemdiv} 章）。\ref{sec:Ab-exceptional}）と、$p = p_N$（作用素 $U$ と、格子の比較。\ref{sec:Ab-levelN}）。どちらも、表の「源の形式の取り方」と「行列一つの評価」の中に入る。
 
@@ -1776,7 +1776,7 @@ $\mathsf{P}_{i',i}$ は、重さ $\kappa$ のシューア行列の $(i', i)$ 成
 \end{definition}
 
 \begin{definition}[真空の平行移動の一次結合、標準のデータ]\label{def:vacuumcomb}
-\leanhead{\lean{Parameters.IsVacuumCombination}、\lean{standardData}}{New/ThetaFunction/SpaceTheta/VacuumCombinations.lean:19、New/ThetaFunction/SpaceTheta/VacuumData.lean:437}
+\leanhead{\lean{Parameters.IsVacuumCombination}、\lean{standardData}}{New/ThetaFunction/SpaceTheta/VacuumCombinations.lean:19、New/ThetaFunction/SpaceTheta/VacuumData.lean:438}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $B \in \mathbb{R}$ について、$\phi \in \mathcal{S}(V)$ が\textbf{大きさ $B$ の、真空の平行移動の一次結合}：有限個の $x$ と $r_x \in \mathbb{C}$ があって
 \[
@@ -2221,7 +2221,7 @@ $x^{60}$ & 係数の絶対値の和（条件として仮定する。定義~\ref{
 \end{definition}
 
 \begin{theorem}[値が小さい形式が張る：一般の形]\label{thm:spangen}
-\leanhead{\lean{New.span_isShort_eq_top}、\lean{Space.shortBasisConst}}{New/AutomorphicForm/General/ShortForms.lean:206、Lib/Adelic/Reduction/FirstMinimumShortBases.lean:895}
+\leanhead{\lean{New.span_isShort_eq_top}、\lean{Space.shortBasisConst}}{New/AutomorphicForm/General/ShortForms.lean:261、Lib/Adelic/Reduction/FirstMinimumShortBases.lean:895}
 $E'$ を CM 体、$f'$ をその無限素点の数、$n \ge 1$、$(\kappa, e)$ を重さとし、$\mathcal{A}$ を、階数 $n$ の標準の定値のユニタリ群 $U_n$ の上の、重さ $(\kappa, e)$ の代数的保型形式の空間とする。$K \subset U_n(\mathbb{A}_f)$ をレベルとし、$U_n(\mathbb{Q}) \cap gKg^{-1} = \{1\}$（$\forall\,g$）とする。自然数 $N_0 \ne 0$ が $E'$ の共役差積に入り、自然数 $M_0$ が $M_0 \ge n f' + \mathrm{B}(\kappa)$（$\mathrm{B}(\kappa)$ は、高さ $n$ 未満の列の箱の数）を満たすとする。$C = 6N_0(f'n)^2$ と置く。実数 $B \ge C^{6M_0}$ について
 \[
   \mathrm{span}_{\mathbb{C}}\bigl\{\varphi \in \mathcal{A}^K : \varphi \text{ は値が } B \text{ 以下}\bigr\} \;=\; \mathcal{A}^K .
@@ -3103,7 +3103,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たし、$(\rho,
 \end{theorem}
 
 \begin{theorem}[跡の評価]\label{thm:PM-translate-trace}
-\leanhead{\lean{BesselSeriesData.trace_besselTranslate_eq_mul_reducedChar}、\lean{BesselSeriesData.sum_norm_reducedCharMean_sq_le}、\lean{BesselSeriesData.re_sum_coeff_mul_trace_besselTranslate_le}}{New/PoincareMap/AmplitudeBlocks/BesselTrace.lean:111、New/PoincareMap/AmplitudeBlocks/BesselTrace.lean:355、New/PoincareMap/AmplitudeBlocks/BesselTrace.lean:396}
+\leanhead{\lean{BesselSeriesData.trace_besselTranslate_eq_mul_reducedChar}、\lean{BesselSeriesData.sum_norm_reducedCharMean_sq_le}、\lean{BesselSeriesData.re_sum_coeff_mul_trace_besselTranslate_le}}{New/PoincareMap/AmplitudeBlocks/BesselTrace.lean:111、New/PoincareMap/AmplitudeBlocks/BesselTrace.lean:439、New/PoincareMap/AmplitudeBlocks/BesselTrace.lean:464}
 $E$ がヴェイユのデータ（\texttt{WeilData}）を持ち、$S$ が条件を満たすとする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $s \in \bar{\mathsf{G}}$、$j \in \{0, 1\}$ で、$s$ の $\bar{\mathsf{G}}_j$ 成分が $1$ ならば $\mathrm{Tr}\,r_\psi(s) = D_X\,\bar\psi_U(s)$。
@@ -3674,7 +3674,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$y = (y_i)_{i \i
 \noindent\textbf{Lean のファイル}：\src{New/Setting/RegularFamilyBudget.lean}、\src{New/LowerBound/HeckeValues/InverseRatioHeight.lean}、\src{New/LowerBound/LiftDeterminantHeight.lean}、\src{New/LowerBound/ChainDeterminantHeight.lean}、\src{New/LowerBound/AuxiliaryFormSpanning.lean}、\src{New/LowerBound/TheoremC.lean}。
 
 \begin{definition}[誤差の量]\label{def:C-errors}
-\leanhead{\lean{projectionDenominatorLogBudget}、\lean{mainPairInverseRatioLogError}、\lean{liftDeterminantRatioLogError}、\lean{chainDeterminantRatioScalarLogBound}、\lean{auxiliaryFormLogNormSqBound}、\lean{auxiliaryScalarInverseNormSqHeightBound}}{New/Setting/RegularFamilyBudget.lean:13、New/LowerBound/HeckeValues/InverseRatioHeight.lean:71、New/LowerBound/LiftDeterminantHeight.lean:74、New/LowerBound/ChainDeterminantHeight.lean:41、New/LowerBound/AuxiliaryFormSpanning.lean:36、New/LowerBound/AuxiliaryFormSpanning.lean:103}
+\leanhead{\lean{projectionDenominatorLogBudget}、\lean{mainPairInverseRatioLogError}、\lean{liftDeterminantRatioLogError}、\lean{chainDeterminantRatioScalarLogBound}、\lean{auxiliaryFormLogNormSqBound}、\lean{auxiliaryScalarInverseNormSqHeightBound}}{New/Setting/RegularFamilyBudget.lean:13、New/LowerBound/HeckeValues/InverseRatioHeight.lean:56、New/LowerBound/LiftDeterminantHeight.lean:55、New/LowerBound/ChainDeterminantHeight.lean:19、New/LowerBound/AuxiliaryFormSpanning.lean:36、New/LowerBound/AuxiliaryFormSpanning.lean:89}
 \begin{align*}
   \mathcal{B} &= \frac{fa(\log b)^3}{mk}, \\
   E_{\mathrm{pair}} &= \bigl(x^{33} + 8f\bigr) + \mathcal{B} + 2x_1 + 2\Bigl(\frac{fm}{k}\,b + 3x^{34}\Bigr), \\
@@ -3683,10 +3683,10 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$y = (y_i)_{i \i
   b_{\mathrm{aux}} &= x^{99} + x^{202}\,b^2,\qquad b_{\gamma} = 2\,m^2\,t\,x_1 .
 \end{align*}
 \end{definition}
-どれも、データの数で書いた式である。何の誤差かは、次のとおり（出どころの章は、\ref{sec:C-assembly}）：$E_{\mathrm{lift}}$ は、持ち上げ一本の体積の比の誤差（次元あたり）。$E_{\mathrm{pair}}$ は、その中の、主な組一つの $L$ 値の比の誤差。$E_{\mathrm{scal}}$ は、鎖の分解のスカラーの高さ。$b_{\mathrm{aux}}$ は、補助の形式の大きさ、$b_\gamma$ は、その分母の高さ。$\mathcal{B}$ は、良いひねりの、射影の分母の和の上界。
+どれも、データの数で書いた式である。何の誤差かは、次のとおり（出どころの章は、\ref{sec:C-assembly}）：$E_{\mathrm{lift}}$ は、持ち上げ一本の体積の比の誤差（次元あたり）。$E_{\mathrm{pair}}$ は、その中の、主な組一つの $L$ 値の比の誤差。$E_{\mathrm{scal}}$ は、鎖の分解のスカラーの、$\iota$ での大きさの和。$b_{\mathrm{aux}}$ は、補助の形式の大きさ、$b_\gamma$ は、その分母の、$\iota$ での大きさの和。$\mathcal{B}$ は、良いひねりの、射影の分母の和の上界。
 
 \begin{theorem}[定理 C]\label{thm:C}
-\leanhead{\lean{integral_forms_long_of_signedIndexAtLe}}{New/LowerBound/TheoremC.lean:58}
+\leanhead{\lean{integral_forms_long_of_signedIndexAtLe}}{New/LowerBound/TheoremC.lean:110}
 $n \in \mathbb{N}$、$y_1, \dots, y_n \in \mathcal{T}$、$c, \delta \in \mathbb{R}$ とし、素数ごとの実数 $(e_p)_p$ と、素数の有限集合 $S$ を取る。次の四つを仮定する。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $y_1, \dots, y_n$ は、$\mathbb{C}$ の上で一次独立。
@@ -3713,35 +3713,52 @@ $n \in \mathbb{N}$、$y_1, \dots, y_n \in \mathcal{T}$、$c, \delta \in \mathbb{
 
 \subsubsection{定理 C の組み立て}\label{sec:C-assembly}
 
-定理 C の証明は、良いひねりの族と、三つのまとまり（持ち上げ一本の費用、鎖の行列式、補助の保型形式）の出口と、積公式の補題を、次の順に合わせる（Lean の証明の本文を読んだ）。$y_1, \dots, y_n$、$c$、$\delta$、$(e_p)$、$S$ は、定理の仮定のもの。
+定理 C の証明は、\textbf{一つの数 $W$ を作り、その大きさを、すべての素点で上から抑えて、積公式に入れる}（Lean の証明の本文を読んだ。印 \texttt{snap-20261203-1} の形）。$y_1, \dots, y_n$、$c$、$\delta$、$(e_p)$、$S$ は、定理の仮定のもの。
 \begin{enumerate}[leftmargin=*]
 \item \textbf{良いひねりの族}（定理~\ref{thm:C-goodtwists}）。正則な族 $\xi = (\xi_\iota)_\iota$ を取る。
-\item \textbf{持ち上げ一本の費用}（定理~\ref{thm:C-liftcost}）。$\xi$ は正則なので、各 $j = 1, \dots, m$ について、族 $\bigl(Z_j(1)/Z_j(\xi_\iota)\bigr)_\iota$ の高さは $d\bigl(E_{\mathrm{lift}} - k\cdot\mathrm{dir}\bigr)$ 以下。
-\item \textbf{鎖の行列式}（補題~\ref{lem:C-chainheight}）。2 と、$\xi$ の比が小さいことから、族 $\bigl(Z(1)/Z(\xi_\iota)\bigr)_\iota$ の高さは $d\bigl(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main}\bigr)$ 以下。
 \item \textbf{補助の保型形式}（定理~\ref{thm:C-aux}）。整数 $e$ と、数 $\gamma(\psi) \ne 0$ を取る。補助の形式は $\mathcal{T}$ を張るので、$y_1, \dots, y_n$ を、補助の形式 $z_1, \dots, z_{n'}$ で、$\mathcal{T}$ の基底に延ばせる（$n' = d - n$）。
-\item \textbf{補助の形式の分母}（補題~\ref{lem:C-auxheight}）。$\xi$ は比が小さいので、族 $\bigl(|\gamma(\xi_\iota)|^{-2}\bigr)_\iota$ の高さは $b_\gamma = 2m^2tx_1$ 以下。
-\item \textbf{積公式}（補題~\ref{lem:C-product}）。$\Theta_\psi$ は単射（補題~\ref{lem:C-inj}）。仮定の (2)、(3)、(4) と、3、4、5 を渡す：$b_{\mathrm{short}} = b_{\mathrm{aux}}$、$b_{\mathrm{denom}} = b_\gamma$、$b_{\mathrm{vol}} = d\bigl(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main}\bigr)$ として
+\item \textbf{正規化した逆体積 $F$}（定義~\ref{def:C-G}、\ref{def:C-Fj}、\ref{def:C-F}）。$\psi \in \mathrm{Tw}^{(m)}$ の関数 $F(\psi) \in \mathbb{C}$ を、式で定める。主な組ごとの数 $G_{j,a}$ から、持ち上げ一本ごとの $F_j$ を作り、それを $m$ 本ぶん掛けたものである。$F$ は、体積のひねりへの依存を、ちょうど打ち消す（補題~\ref{lem:C-chainF} (1)）：
+\[
+  F(\psi)\,Z(\psi) \;=\; F(1)\,Z(1)\qquad(\forall\,\psi \in \mathrm{Tw}^{(m)}),\qquad F(1) \ne 0 .
+\]
+\item \textbf{$F$ の、無限素点での大きさ}（補題~\ref{lem:C-chainF} (2)、\ref{lem:C-liftF} (2)、\ref{lem:C-G} (2)）。ひねらない値 $F(1)$ について
+\[
+  |\sigma(F(1))| \;\le\; e^{A}\quad(\forall\,\sigma),\qquad A = m\,d\Bigl(3fmb(\log b)^2 + k\Bigl(x^{33} + 8f - \sum_{\tau \in \Phi}s_\infty(w(\tau)) + 2\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr)\Bigr)\Bigr) .
+\]
+$\mathrm{main}$ の、無限素点の側（$s_\infty$ の和）は、ここから入る。
+\item \textbf{$F$ の、$\iota$ での大きさ}（補題~\ref{lem:C-chainF} (3)、\ref{lem:C-liftF} (3)、\ref{lem:C-G} (3)）。$\iota$ ごとに、その $\iota$ のひねり $\xi_\iota$ での値について
+\[
+  |\iota(F(\xi_\iota))|_p \;\le\; e^{L_p},\qquad L_p = d\binom{m}{2}t\,\rho_p + m\,d\Bigl(r\,\pi_p + k\bigl(d_p + 2\rho_p + 2\,\mathrm{fin}_p\log p\bigr) + 10\,m\,\rho_p\Bigr),
+\]
+$\mathrm{fin}_p = \sum_{\tau \in \Phi}s_p(w(\tau), \tau)$（\lean{localPrimeSumTotal}）、$\rho_p$、$\pi_p$、$d_p$ は定義~\ref{def:C-localexp} の数。使うのは、$\xi$ が正則であること（$\iota$ ごとの条件）だけである。$\mathrm{main}$ の、有限素点の側（$\mathrm{fin}_p$）は、ここから入る。
+\item \textbf{補助の形式の分母の、$\iota$ での大きさ}（補題~\ref{lem:C-auxheight}）。$|\iota(|\gamma(\xi_\iota)|^{-2})|_p \le \exp(2\,m^2\,t\,\rho_p)$。
+\item \textbf{一つの数 $W$。}$v = (y_1, \dots, y_n, z_1, \dots, z_{n'})$、$w = \det\bigl(\langle\Theta_1v_i, \Theta_1v_k\rangle\bigr)$ として
+\[
+  W \;=\; F(1)\cdot w .
+\]
+$\Theta_1$ は単射（補題~\ref{lem:C-inj}）なので $W \ne 0$。$W$ は、$\iota$ にも、ひねりの族にもよらない。
+  \begin{itemize}[nosep]
+  \item 無限素点：仮定の共体積と、補助の形式が短いことと、4 から、$|\sigma(W)| \le \exp\bigl(c + n'\,b_{\mathrm{aux}} + A\bigr)$。
+  \item $\iota$：仮定の指数（$\iota$ と $\bar\iota$）と、3、5、6 を、補題~\ref{lem:C-product} に渡して、$|\iota(W)|_p \le \exp\bigl(2e_p\log p + 2n'm^2t\,\rho_p + L_p\bigr)$。
+  \end{itemize}
+\item \textbf{素数についての和}（ここで一度だけ）。素数のすべての有限集合 $U$ について
+\[
+  A + \sum_{p \in U}L_p \;\le\; d\bigl(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main}\bigr),\qquad \sum_{p \in U}2\,m^2\,t\,\rho_p \;\le\; b_\gamma .
+\]
+左の不等式は、補題~\ref{lem:C-sums} の三つの和を $R \le x_1$、$\Pi \le \mathcal{B}$、$\Pi + \log h_1 \le \mathcal{B}$ と丸め、$\sum_{p \in U}2\,\mathrm{fin}_p\log p \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$（\lean{sum_localPrimeSumTotal_mul_log_le}）を使って、$A$ と合わせたものである（定理 C のファイルの中の、名前の無い補題）。$S \subseteq U$ なら、仮定から $\sum_{p \in U}e_p\log p \le \delta$。
+\item \textbf{積公式}（補題~\ref{lem:C-rational}）。$0$ でない数 $W$ に、7 と 8 を渡して
 \[
   0 \;\le\; c + 2\delta + n'\bigl(b_{\mathrm{aux}} + b_\gamma\bigr) + d\bigl(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main}\bigr) .
 \]
 移項すると、定理の不等式になる。
 \end{enumerate}
-大域の議論は、6 の積公式の一か所と、「高さ」の定義の中の、素数についての和である。定理 C の中に、丸めは無い：右辺と左辺の誤差の項は、2（$E_{\mathrm{lift}}$）、3（$E_{\mathrm{scal}}$）、4（$b_{\mathrm{aux}}$）、5（$b_\gamma$）の出口の数、そのままである。
+大域の議論は、9 の積公式の一か所である。素数についての和は、8 で一度だけ取る。定理 C の中の丸めは、8 の $R \le x_1$、$\Pi \le \mathcal{B}$、$\Pi + \log h_1 \le \mathcal{B}$ の三つで、$A$ と $L_p$ は、出口の数、そのままである。
+
+\noindent\textbf{印 \texttt{snap-20261203-1} での変化}（主張と、定理 C の証明を読んだ）。以前は、3〜6 を「族 $\bigl(Z(1)/Z(\xi_\iota)\bigr)_\iota$ の高さは、これ以下」という一つの述語（\textsf{HeightLe}）で運んでいた。述語の中身は「乗数 $H \ne 0$ と、数 $\alpha$、$(h_p)$ が存在して、$|\sigma(H)| \le e^{\alpha}$、$|\iota(H\,u_\iota)|_p \le p^{h_p}$、$\alpha + \sum_ph_p\log p \le h$」で、$H$ は存在の形だった。いまは、述語が無くなり、乗数は、式で定めた関数 $F$ の値 $F(1)$ として名指しされ、主張は、等式（3）、無限素点の評価（4）、一つの $\iota$ とひねりでの評価（5）の三つに分かれている。対応は $H = F(1)$、$H\cdot Z(1)/Z(\xi_\iota) = F(\xi_\iota)$ である。
 
 以下、章は、Lean のディレクトリ（整理した後の見込み）ごとに立てる。各章には、出口の主張と、それを述べるのに要る定義だけを書く。
 
-\subsection{高さと、積公式（格子のまとまり）}\label{sec:C-lattice}
-
-\begin{definition}[族の高さ]\label{def:C-height}
-\leanhead{\lean{HeightLe}}{New/ProductFormula/Basic.lean:34}
-素数 $p$ と同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ の組ごとの複素数の族 $u = (u_\iota)_\iota$ と、$h \in \mathbb{R}$ について、\textbf{$u$ の高さが $h$ 以下}とは：複素数 $H \ne 0$、実数 $\alpha$、素数ごとの実数 $h_p \ge 0$ があって
-\begin{enumerate}[label=(\arabic*),nosep]
-\item $|\sigma(H)| \le e^{\alpha}\quad(\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})$、
-\item $|\iota(H\,u_\iota)|_p \le p^{h_p}\quad(\forall\,p,\ \forall\,\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p)$、
-\item 素数のすべての有限集合 $U$ について $\alpha + \sum_{p \in U}h_p\log p \le h$。
-\end{enumerate}
-\end{definition}
-乗数 $H$ は、$\iota$ によらない一つの数である。(1) と (2) が素点ごとの条件、(3) が素数についての和で、三つが一つの述語に入っている。
+\subsection{指数と、積公式（格子のまとまり）}\label{sec:C-lattice}
 
 \begin{definition}[族の、$\iota$ での指数（定義~\ref{def:C-index} の再掲と、もとの形）]\label{def:C-index2}
 \leanhead{\lean{TwistedLattice.IndexAtLe}、\lean{TwistedLattice.SignedIndexAtLe}}{New/ProductFormula/TwistedLattice/Index.lean:68、New/ProductFormula/TwistedLattice/Index.lean:68}
@@ -3754,73 +3771,63 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$y = (y_i)_{i \i
 \item \textbf{$y$ の $\iota$ での、符号つきの指数が $e$ 以下}：行列 $u \in M_S(\mathbb{C})$ があって、同じ二つの条件が成り立つ。
 \end{enumerate}
 \end{definition}
-高さ（定義~\ref{def:C-height}）と並べると：どちらも、「ある数（行列 $u$、乗数 $H$）を掛けると、$\iota$ で整な側に入る。掛けた数の大きさは、これだけ」という形の述語である。指数の $u$ は、$\iota$ ごとに取ってよい。高さの $H$ は、$\iota$ によらない一つの数で、無限素点での大きさも抑える。
+指数は、「ある行列 $u$ を掛けると、$\iota$ で整な側に入る。$\det u$ の大きさは、これだけ」という、存在を含む述語である。$u$ は、$\iota$ ごとに取ってよい。この述語を、量に置き換える書き換え（小行列式のノルムで運ぶ形）が、進行中である（\ref{sec:C-defissue}）。
 
 \begin{definition}[持ち上げの体積]\label{def:C-volume}
-\leanhead{\lean{TwistedLattice.volume}、\lean{chainDeterminant}}{New/ProductFormula/ProductFormula.lean:62、New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean:57}
+\leanhead{\lean{TwistedLattice.volume}、\lean{chainDeterminant}}{New/ProductFormula/ProductFormula.lean:58、New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean:57}
 $\psi \in \mathrm{Tw}^{(m)}$ について、$Z(\psi) = \det\bigl(\Theta_\psi^{*}\,\Theta_\psi\bigr)$（$\Theta_\psi^{*}$ は、内積についての随伴。$\Theta_\psi^{*}\Theta_\psi$ は $\mathcal{T}$ の自己準同型）。
 \end{definition}
 
-\begin{lemma}[積公式：共体積と指数の下界]\label{lem:C-product}
-\leanhead{\lean{TwistedLattice.covolume_add_index_nonneg_of_signedIndexAtLe}}{New/ProductFormula/ProductFormula.lean:201}
-$y_1, \dots, y_n, z_1, \dots, z_{n'} \in \mathcal{T}$ が $\mathcal{T}$ の基底で、すべての $\psi \in \mathrm{Tw}^{(m)}$ で $\Theta_\psi$ が単射とする。$\xi = (\xi_\iota)_\iota$ を、$p \nmid q_{\xi_\iota}$ を満たす $\mathrm{Tw}^{(m)}$ の元の族とする。実数 $c$、$\delta$、$b_{\mathrm{short}}$、$b_{\mathrm{denom}}$、$b_{\mathrm{vol}}$、素数ごとの実数 $(e_p)$、素数の有限集合 $S$、数 $\gamma(\psi) \ne 0$（$\psi \in \mathrm{Tw}^{(m)}$）について、次を仮定する。
+\begin{lemma}[一つの $\iota$ での評価：ひねらないグラム行列式に $F(1)$ を掛けた数]\label{lem:C-product}
+\leanhead{\lean{TwistedLattice.norm_padic_mul_det_gram_one_le_of_volume_mul_eq}}{New/ProductFormula/ProductFormula.lean:156}
+ひねりごとの線形写像 $\Theta_\psi$ と、整な部分加群の組（\lean{TwistedLattice}）について述べる。$y_1, \dots, y_n, z_1, \dots, z_{n'} \in \mathcal{T}$、$\dim\mathcal{T} = n + n'$ とする。$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\xi$ を、$p \nmid q_\xi$ のひねりとする。関数 $F, \gamma : \mathrm{Tw}^{(m)} \to \mathbb{C}$ と実数 $e$、$a$、$g$ について、次を仮定する。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item $y$ の共体積は $c$ 以下。すべての $\iota$ で、$y$ の $\iota$ での符号つきの指数は $e_p$ 以下。$S \subseteq U$ のすべての $U$ で $\sum_{p \in U}e_p\log p \le \delta$。
-\item $p \nmid q_\psi$ のすべての $\iota$、$\psi$、$i$ で、$\gamma(\psi)\,\Theta_\psi(z_i)$ は $\iota$ で整。
-\item すべての $\sigma$、$i$ で $\langle\Theta_1z_i, \Theta_1z_i\rangle_\sigma \le e^{b_{\mathrm{short}}}$。
-\item 族 $\bigl(|\gamma(\xi_\iota)|^{-2}\bigr)_\iota$ の高さは $b_{\mathrm{denom}}$ 以下。族 $\bigl(Z(1)/Z(\xi_\iota)\bigr)_\iota$ の高さは $b_{\mathrm{vol}}$ 以下。
+\item $F(\xi)\,Z(\xi) = F(1)\,Z(1)$。
+\item $y$ の、$\iota$ での符号つきの指数と、$\bar\iota$ での符号つきの指数は、$e$ 以下。
+\item $\gamma(\xi) \ne 0$ で、$\gamma(\xi)\,\Theta_\xi(z_i)$ は、$\iota$ でも $\bar\iota$ でも整（$\forall\,i$）。
+\item $|\iota(F(\xi))|_p \le e^{a}$、$\ \bigl|\iota\bigl(|\gamma(\xi)|^{-2}\bigr)\bigr|_p \le e^{g}$。
 \end{enumerate}
-このとき $0 \le c + 2\delta + n'\,(b_{\mathrm{short}} + b_{\mathrm{denom}}) + b_{\mathrm{vol}}$。
+このとき、$v = (y_1, \dots, y_n, z_1, \dots, z_{n'})$ について
+\[
+  \Bigl|\iota\Bigl(F(1)\cdot\det\bigl(\langle\Theta_1v_i, \Theta_1v_k\rangle\bigr)\Bigr)\Bigr|_p \;\le\; \exp\bigl(2\,e\log p + n'\,g + a\bigr) .
+\]
 \end{lemma}
-定数は、すべて仮定の数で、丸めは無い。目標の空間に固有のことは使わず、「ひねりごとの線形写像と、整な部分加群」という一般の設定（Lean の \lean{TwistedLattice}）で述べてある。
+主張は、一つの $\iota$ と、一つのひねり $\xi$ についてのものである。素数についての和も、無限素点も、出てこない。目標の空間に固有のことは使わない。
 
 \begin{proof}[証明の骨組み（Lean の本文を読んだ。行列を掛けてグラム行列式を抑える補題は、主張だけ）]
-$v = (y_1, \dots, y_n, z_1, \dots, z_{n'})$ と書く。$\psi \in \mathrm{Tw}^{(m)}$ について $w(\psi) = \det\bigl(\langle\Theta_\psi v_i, \Theta_\psi v_k\rangle\bigr)$（グラム行列式）と置き、$w = w(1)$ とする。$v$ は基底で $\Theta_1$ は単射なので、$w \ne 0$。$w$ は、$\iota$ によらない一つの数である。この $w$ の大きさを、すべての素点で上から抑え、積公式に入れる。
-\begin{enumerate}[leftmargin=*]
-\item \textbf{無限素点。}仮定 (1) の共体積と、(3) から、$|\sigma(w)| \le \exp\bigl(c + n'\,b_{\mathrm{short}}\bigr)$（$\forall\,\sigma$）。指数も高さも使わない。
-\item \textbf{有限素点では、$w$ を二つに分ける。}グラム行列式は、体積と、基底の行列式の積である：$w(\psi) = Z(\psi)\cdot\det\bigl(\langle v_i, v_k\rangle\bigr)$。だから、$\iota$ ごとに
+$w(\psi) = \det\bigl(\langle\Theta_\psi v_i, \Theta_\psi v_k\rangle\bigr)$ と置く。グラム行列式は、体積と、基底の行列式の積である：$w(\psi) = Z(\psi)\cdot\det\bigl(\langle v_i, v_k\rangle\bigr)$。だから、仮定 (1) から
 \[
-  w \;=\; X_\iota\cdot Y_\iota,\qquad X_\iota = |\gamma(\xi_\iota)|^{2n'}\,w(\xi_\iota),\qquad Y_\iota = |\gamma(\xi_\iota)|^{-2n'}\,\frac{Z(1)}{Z(\xi_\iota)} .
+  F(1)\,w(1) \;=\; F(\xi)\,w(\xi) \;=\; \underbrace{|\gamma(\xi)|^{2n'}\,w(\xi)}_{X}\cdot\underbrace{|\gamma(\xi)|^{-2n'}\,F(\xi)}_{Y} .
 \]
-$X_\iota$ は、ひねった側のグラム行列式、$Y_\iota$ は、ひねらない体積とひねった体積の比である。
-\item \textbf{$X_\iota$ に、指数を使う。}仮定 (1) の指数から、$\iota$ と、その複素共役 $\bar\iota$ について、行列 $u$、$u'$ を取り出す。$u\,y$ は $\mathcal{T}_\iota$ に入るので、$\Theta_{\xi_\iota}(u\,y)$ は $\iota$ で整。$\gamma(\xi_\iota)\,\Theta_{\xi_\iota}(z_i)$ も整（仮定 (2)）。$\bar\iota$ で整なものと、$\iota$ で整なものの内積は、$\iota$ で整なので、取り直した族のグラム行列式は、$\iota$ で $1$ 以下。$\det u$、$\det u'$ の分を戻して
-\[
-  |\iota(X_\iota)|_p \;\le\; p^{2e_p} .
-\]
-\item \textbf{$Y_\iota$ に、高さを使う。}仮定 (4) と、高さの積の規則から、族 $(Y_\iota)_\iota$ の高さは $n'\,b_{\mathrm{denom}} + b_{\mathrm{vol}}$ 以下。つまり、数 $H \ne 0$、$\alpha$、$(h_p)$ があって、$|\sigma(H)| \le e^{\alpha}$、$|\iota(H\,Y_\iota)|_p \le p^{h_p}$、$\alpha + \sum_{p \in U}h_p\log p \le n'\,b_{\mathrm{denom}} + b_{\mathrm{vol}}$。
-\item \textbf{積公式}（\lean{HeightLe.neg_le_of_norm_map_le_mul_of_local_norm_le}、\lean{HeightLe.nonneg_of_norm_le_of_sum_mul_log_le}）。$0$ でない数 $H\,w$ について
-\[
-  |\sigma(H\,w)| \le e^{\alpha}\cdot e^{c + n' b_{\mathrm{short}}},\qquad |\iota(H\,w)|_p = |\iota(H\,Y_\iota)|_p\cdot|\iota(X_\iota)|_p \le p^{h_p + 2e_p} .
-\]
-$0$ でない代数的数の、すべての素点での大きさの対数の和は $0$ なので
-\[
-  0 \;\le\; \bigl(\alpha + c + n'\,b_{\mathrm{short}}\bigr) + \sum_{p \in U}(h_p + 2e_p)\log p \;\le\; c + 2\delta + n'\,(b_{\mathrm{short}} + b_{\mathrm{denom}}) + b_{\mathrm{vol}}
-\]
-（$U$ は、$S$ と、$H\,w$ のノルムの分子・分母に出る素数を含む、十分大きい有限集合）。\qedhere
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{$X$ に、指数を使う。}仮定 (2) から、$\iota$ と $\bar\iota$ について、行列 $u$、$u'$ を取り出す。$u\,y$ は $\mathcal{T}_\iota$ に入るので、$\Theta_\xi(u\,y)$ は $\iota$ で整。$\gamma(\xi)\,\Theta_\xi(z_i)$ も整（仮定 (3)）。$\bar\iota$ で整なものと、$\iota$ で整なものの内積は、$\iota$ で整なので、取り直した族のグラム行列式は、$\iota$ で $1$ 以下。$\det u$、$\det u'$ の分を戻して、$|\iota(X)|_p \le p^{2e}$。
+\item \textbf{$Y$ は、仮定 (4) そのまま。}$|\iota(Y)|_p \le e^{n'g + a}$。\qedhere
 \end{enumerate}
 \end{proof}
 
-\begin{interpretation}[指数と高さの定義が、あの形である理由]\label{int:C-whydefs}
-証明できることは、素点の種類で分かれている：ひねらない量 $\Theta_1$ は、無限素点（$\sigma$）でしか測れない。$\xi_\iota$ でひねった量は、$\iota$ でしか測れない（$\xi_\iota$ は $\iota$ ごとに選ぶので、無限素点には持っていけない）。積公式に乗せられるのは、$\iota$ によらない一つの数 $w$ だけである。そこで、$\iota$ ごとに $w = X_\iota\,Y_\iota$ と分ける。
-\begin{center}\small
-\begin{tabular}{@{}p{0.2\linewidth}p{0.36\linewidth}p{0.36\linewidth}@{}}
-\toprule
- & 指数 & 高さ \\
-\midrule
-抑えるもの & $X_\iota$（ひねった側のグラム行列式） & $Y_\iota$（ひねらない体積とひねった体積の比） \\
-掛けるもの & 行列 $u$。$\iota$ ごとに別でよい & 乗数 $H$。$\iota$ によらない一つの数 \\
-掛けると & 族が $\mathcal{T}_\iota$ に入り、グラム行列が $\iota$ で整になる & $H\,Y_\iota$ が、ひねった側だけの量になり、$\iota$ で測れる \\
-費用 & $\det u$ の $\iota$ での大きさ：$p^{2e_p}$ & $H$ の無限素点での大きさ $e^{\alpha}$ と、$H\,Y_\iota$ の $\iota$ での大きさ $p^{h_p}$ \\
-無限素点との関係 & 無い（完全に局所） & $H$ を通して、つながる \\
-\bottomrule
-\end{tabular}
-\end{center}
-指数が測っているのは、族 $y$ そのものではなく、$y$ を整な部分 $\mathcal{T}_\iota$ へ運ぶ行列の行列式である：$y$ の張る $\mathcal{O}_\iota$ 加群の中に、$\mathcal{T}_\iota$ に含まれる部分加群（$u\,y$ の張るもの）があって、取り替えの行列式の付値が $e$ 以下、という主張である。Lean は、指数や高さという量を定義せず、行列 $u$、乗数 $H$ の存在の形で述べる。使う側が、$u$ と $H$ そのものを使う（掛ける）からである。
+\begin{lemma}[積公式：すべての素点で抑えた、$0$ でない数]\label{lem:C-rational}
+\leanhead{\lean{nonneg_of_norm_le_of_sum_mul_log_le}}{New/ProductFormula/RationalProductFormula.lean:77}
+$H \ne 0$ を複素数、$\alpha, c \in \mathbb{R}$、$(e_p)_p$ を素数ごとの実数、$S$ を素数の有限集合とする。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $|\sigma(H)| \le e^{\alpha}\quad(\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})$、
+\item $|\iota(H)|_p \le p^{e_p}\quad(\forall\,p,\ \forall\,\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p)$、
+\item $S$ を含む、素数のすべての有限集合 $U$ について $\alpha + \sum_{p \in U}e_p\log p \le c$
+\end{enumerate}
+なら、$0 \le c$。
+\end{lemma}
+有理数の積公式の言い換えである（この補題は New。証明は、同じファイルの中の、有理数の積公式 \lean{log_product_formula} に帰着する）。仮定に「$H$ は代数的」は無い：(2) を $p = 2$ で使うと、$H$ が代数的であることが出る（\ref{sec:C-defissue} の「代数性は、どこにあるか」）。あとは、$\mathbb{Q}(H)$ から $\mathbb{Q}$ へのノルムを取る。$U$ は、$S$ と、ノルムの分子・分母に出る素数を含むように取る。
 
-\textbf{どこに出てくるか。}指数は、定理 C の仮定として入ってきて（定理 A(b) が作る）、この補題の段 3 でだけ使われる。高さは、定理 C の外には出ない：\ref{sec:C-goodtwists}〜\ref{sec:C-liftcost} 章の出口が高さの形で作り、この補題の段 4 で使う。なお、高さの述語は、乗数を使わない場合（$H = 1$、$\alpha = 0$。$\iota$ ごとの評価を、素数について足しただけのもの）にも使われている。良いひねりの族の条件（定義~\ref{def:C-smallratios} (2)）は、その形で作られる（調査の報告による）。
+\begin{interpretation}[指数と $F$：ひねった側と、ひねらない側をつなぐもの]\label{int:C-whydefs}
+証明できることは、素点の種類で分かれている：ひねらない量 $\Theta_1$ は、無限素点（$\sigma$）でしか測れない。$\xi_\iota$ でひねった量は、$\iota$ でしか測れない（$\xi_\iota$ は $\iota$ ごとに選ぶので、無限素点には持っていけない）。積公式に乗せられるのは、$\iota$ によらない一つの数だけである。
+\begin{itemize}[leftmargin=*,nosep]
+\item そこで、$F(\psi)\,Z(\psi)$ が $\psi$ によらないような関数 $F$ を、式で作る。すると、$W = F(1)\,w(1) = F(\xi_\iota)\,w(\xi_\iota)$ は、「ひねらない量」としても、「$\xi_\iota$ でひねった量」としても書ける、一つの数になる。
+\item 無限素点では、左の書き方で測る：$F(1)$ と $w(1)$。
+\item $\iota$ では、右の書き方で測る：$F(\xi_\iota)$（良いひねりの条件で抑える）と、$w(\xi_\iota)$（指数で抑える）。
+\end{itemize}
+指数が測っているのは、族 $y$ そのものではなく、$y$ を整な部分 $\mathcal{T}_\iota$ へ運ぶ行列の行列式である。指数は、定理 C の仮定として入ってきて（定理 A(b) が作る）、補題~\ref{lem:C-product} の証明の段 1 でだけ使われる。$F$ は、定理 C の外には出ない。
 \end{interpretation}
 
-\subsubsection{論点：指数と高さの定義を、どうするのがよいか}\label{sec:C-defissue}
+\subsubsection{論点：指数の定義を、どうするのがよいか（高さの述語は、無くなった）}\label{sec:C-defissue}
 
 \noindent\fbox{\parbox{0.96\linewidth}{\small この節は、定義の形についての議論の記録で、Lean の主張ではない。Lean の本文で確かめたことと、書き手の推測を、分けて書く。結論は、まだ出ていない。}}
 
@@ -3830,20 +3837,20 @@ $0$ でない代数的数の、すべての素点での大きさの対数の和�
 \toprule
  & 作る所 & 使う所 \\
 \midrule
-指数 & 定理 A(b)（定理 C の外） & 補題~\ref{lem:C-product} の段 3 だけ。定理 C の証明は、仮定を、そのまま渡す \\
-高さ & 定理 C の中：組み立て（\ref{sec:C-assembly}）の段 2、3、5。\ref{sec:C-goodtwists}〜\ref{sec:C-liftcost} 章の出口は、どれも高さで述べてある & 補題~\ref{lem:C-product} の段 4 だけ \\
+指数 & 定理 A(b)（定理 C の外） & 補題~\ref{lem:C-product} の証明の段 1 だけ。定理 C の証明は、仮定を、そのまま渡す \\
+$F$ & 定理 C の中：式で定義する（定義~\ref{def:C-G}、\ref{def:C-Fj}、\ref{def:C-F}） & 定理 C の証明の中だけ（組み立ての段 3〜7） \\
 \bottomrule
 \end{tabular}
 \end{center}
-定理 C の外と行き来するのは、指数だけである。高さは、定理 C の中の共通の通貨で、$\mathrm{main}$ も、高さの値として入ってくる。だから、高さの定義を変えると、定理 C の中のすべてのまとまりの出口が変わる。指数の定義を変えて影響があるのは、定理 A(b) の出口と、補題~\ref{lem:C-product} の二か所である。
+定理 C の外と行き来するのは、指数だけである。指数の定義を変えて影響があるのは、定理 A(b) の出口と、補題~\ref{lem:C-product} の二か所である。
 
-\paragraph{一番大きな原因：素点ごとに、ひねりを選ぶこと。}二つの定義が、「何かを掛けると、$\iota$ で整な側に入る。掛けたものの大きさが費用」という、存在を含む形になる、いちばんの原因は、次の食い違いである（解釈~\ref{int:C-whydefs}）。
+\paragraph{一番大きな原因：素点ごとに、ひねりを選ぶこと。}指数の定義（と、以前の高さの述語）が、「何かを掛けると、$\iota$ で整な側に入る。掛けたものの大きさが費用」という、存在を含む形になる、いちばんの原因は、次の食い違いである（解釈~\ref{int:C-whydefs}）。
 \begin{itemize}[leftmargin=*,nosep]
 \item 有限素点 $\iota$ での良い評価は、$p$ に合わせて選んだひねり $\xi_\iota$ についてしか、示されない。「$\iota$ で整」（$\mathcal{T}_\iota$）も、ひねった持ち上げで定義してある。
 \item ひねった量は、$\iota$ ごとに別の数なので、無限素点には持っていけない。無限素点で測れるのは、ひねらない量である。
 \item 積公式に乗せられるのは、$\iota$ によらない一つの数（ひねらないグラム行列式 $w$）だけである。
 \end{itemize}
-だから、$w = X_\iota\,Y_\iota$ と分け、ひねった側 $X_\iota$ を行列 $u$ で（指数）、ひねらない側とひねった側の比 $Y_\iota$ を乗数 $H$ で（高さ）測る。
+だから、ひねった側のグラム行列式を行列 $u$ で（指数）測り、ひねらない側とひねった側を、関数 $F$（$F(\psi)Z(\psi)$ が $\psi$ によらない）でつなぐ。
 
 素点ごとにひねりを選ぶ必要が出てくるのは、組み立ての段 2（持ち上げ一本の費用）の中である：ひねった持ち上げ一本の体積 $Z_j(\xi_\iota)$ が、$\iota$ で、あまり割れないことを示すのに、ひねりが $p$ に対して良い（導手が $p$ と素、$L$ 値の比が $p$ でほとんど割れない、射影の分母が小さい）ことを使う。良いひねりのまとまりは、素数 $p$ を一つ決めて、その $p$ に合わせたひねりを作る。段 3（鎖の行列式）と段 5（補助の形式の分母）は、すべてのひねり $\psi$ について成り立つ等式・定義に、段 1 の族を入れているだけで、自分の側に、素点ごとに選ぶ理由は無い（主張を読んだ。段 2 の下の証明は読んでいない。「すべての素数に同時に効く一つのひねり」が作れないのかは、分からない。Lean は、そうしていない）。
 
@@ -3862,48 +3869,40 @@ $0$ でない代数的数の、すべての素点での大きさの対数の和�
 \]
 として定義するしかなく、行列の存在の話に戻る。下限を実現する行列があるとは限らない（今の設定で、実際に実現されないことがあるかは、確かめていない）。
 
-\paragraph{選べること。}
-\begin{enumerate}[leftmargin=*]
-\item \textbf{指数：定理 A(b) の出口を、どこに置くか。}
-  \begin{itemize}[nosep]
-  \item 今の形：族についての、符号つきの指数（定理 C の入口と同じ形。得と損を、一つの数 $\#t\cdot\mathrm{colen}_p - n\,g_p$ に合算）。
-  \item 中間の形：「族 $p^{-g_p}\,y$ の、$\iota$ での指数は $\#t\cdot\mathrm{colen}_p$ 以下」。スカラー $p^{-g_p}$ が、データとして主張に見える。存在に残るのは、成分が整な行列だけ。
-  \item 定理 A(b) に寄せた形：(i) と (ii) を出口にする。族と行列への読み替えは、定理 C の側か、主不等式の中。
-  \end{itemize}
-\item \textbf{高さ：局所の条件と、和を、分けるか。}定義の (1)、(2)（素点ごと）と (3)（素数についての和）を別の仮定にし、「高さ」を、数 $\alpha + \sum_ph_p\log p$ にする。指数は、もうこの形（$\iota$ ごとの述語と、主不等式の中の和）になっている。ただし、乗数 $H$ が $\iota$ に共通でなければならないので、$\iota$ 一つずつの述語には、切れない。
-\item \textbf{高さ：乗数 $H$ を、名指しするか。}$H$ は、比 $Y_\iota$ の、ひねらない側に当たる。名指しすれば、何を無限素点で測っているかが見える。存在のままにしてあるのは、高さが、族の積について足し算になる（$H$ どうしを掛ける）ようにするためと、使う側が $H$ の大きさしか要らないため、と考えられる。
-\item \textbf{高さ：二つの使い方を、分けるか。}乗数を使わないもの（$H = 1$、$\alpha = 0$。有限素点だけの評価の和。良いひねりの族の条件は、こう作られる、と調査の報告にある）は、指数と同じ型で、$\iota$ ごとの述語と和に分けられる。乗数が本当に要るのは、体積の比（組み立ての段 2、3）である。
-\item \textbf{量として定義するか。}指数も高さも、下限として量にできるが、下限が実現されるとは限らないので、使う側で、行列や乗数を取り直すことになる。Lean は、述語のままにしている。文書では、解釈の中でだけ、量の記号を使う。
-\end{enumerate}
+\paragraph{選べること（指数）。}定理 A(b) の出口を、どこに置くか。
+\begin{itemize}[leftmargin=*,nosep]
+\item 今の形：族についての、符号つきの指数（定理 C の入口と同じ形。得と損を、一つの数 $\#t\cdot\mathrm{colen}_p - n\,g_p$ に合算）。
+\item 中間の形：「族 $p^{-g_p}\,y$ の、$\iota$ での指数は $\#t\cdot\mathrm{colen}_p$ 以下」。スカラー $p^{-g_p}$ が、データとして主張に見える。存在に残るのは、成分が整な行列だけ。
+\item 定理 A(b) に寄せた形：(i) と (ii) を出口にする。族と行列への読み替えは、定理 C の側か、主不等式の中。
+\item 量として定義する形：ひねり一つごとの指数を、座標の行列の、最大の小行列式のノルムで書く（下の「案」）。依頼してあり、進行中（部品 \lean{Matrix.maximalMinorNorm}、\lean{Matrix.allMinorNorm} が入り始めた、と作業の報告にある。まだ読んでいない）。
+\end{itemize}
 
-\paragraph{調べて分かったこと：乗数 $H$ の正体。}高さを作る所と使う所の証明を、調査の担当が読んだ（報告は \texttt{study/notes/findings-lattice-structure.md} の 3〜5 節。書き手は、報告と、定義だけを読んだ）。
+\paragraph{高さの述語について、調べて分かったことと、決まったこと。}以前の Lean には、族の高さの述語 \textsf{HeightLe} があった：族 $u = (u_\iota)_\iota$ の高さが $h$ 以下とは、数 $H \ne 0$、$\alpha$、$(h_p \ge 0)$ があって、$|\sigma(H)| \le e^{\alpha}$、$|\iota(H\,u_\iota)|_p \le p^{h_p}$、$\alpha + \sum_{p \in U}h_p\log p \le h$。定理 C の中の出口は、どれも、この述語で述べてあった。証明を読んだ調査（報告は \texttt{study/notes/findings-lattice-structure.md} の 3〜5 節、\texttt{findings-quantities-C-1.md}、\texttt{-C-2.md}）で分かったことは：
 \begin{enumerate}[leftmargin=*,nosep]
-\item \textbf{高さの述語を分解するのは、高さの計算の補題のファイルだけ。}外は、作る補題（\lean{HeightLe.of_mul_le}、\lean{HeightLe.of_le}、積、冪、単調性）と、使う所（補題~\ref{lem:C-product} の一つ）しか使わない。
-\item \textbf{$H \ne 1$ で作る所は、三つだけ。}ほかは、すべて $H = 1$、$\alpha = 0$（\lean{HeightLe.of_le}）で作る。
+\item \textbf{$H \ne 1$ で作る所は、三つだけだった。}ほかは、すべて $H = 1$、$\alpha = 0$（$\iota$ ごとの評価を、素数について足しただけ）。
 \begin{center}\small
 \begin{tabular}{@{}p{0.3\linewidth}p{0.3\linewidth}p{0.32\linewidth}@{}}
 \toprule
 族 $u_\iota$ & 乗数 $H$ & $H$ の無限素点での評価 $\alpha$ \\
 \midrule
 $\det(\mathrm{pr}\,U_{\xi_\iota^j})/\det(\mathrm{pr}\,U_1)$ & $\det(\mathrm{pr}\,U_1)$（ひねらない比較作用素） & $d\cdot 3fmb\log^2 b$ \\
-定数の族 $\|\varphi\|^2$（ひねらない組の持ち上げ） & 整な代数的部分 $/\,\|\varphi\|^2$（分母を払う数） & $x^{33} + 8f - \sum_\tau\mathrm{jetSize}$ \\
-主な対の比（\lean{heightLe_inv_ratio} の中） & $c_0\bar c_0$（試験形式の定数） & $2(fmb/k + 3x^{34})$ \\
+定数の族 $\|\varphi\|^2$（ひねらない組の持ち上げ） & 整な代数的部分 $/\,\|\varphi\|^2$（分母を払う数） & $x^{33} + 8f - \sum_\tau s_\infty(w(\tau))$ \\
+主な対の比 & $c_0\bar c_0$（試験形式の定数） & $2(fmb/k + 3x^{34})$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-三つの $H$ は、どれも、$\iota$ にも、ひねりの族 $\xi$ にもよらない。合成すると $H$ は積になり、補題~\ref{lem:C-product} に入る乗数は $\prod_{j=1}^m\det(\mathrm{pr}\,U^{(j)}_1)\cdot\bigl(\prod_a\mathrm{mult}_a\,c_{0,a}\bar c_{0,a}\bigr)^{2d}$ の形である。
-\item \textbf{ひねった数は、自分の $\iota$ でしか測っていない。}無限素点の評価が付いているのは、乗数 $H$（ひねらない数）だけである。だから、「$\iota$ ごとに、一つの代数的数 $u_\iota$ の高さ」を立てることは、いまの入力ではできない。
-\item \textbf{有限素点の評価 $h_p$ は、$p$ の上のすべての $\iota$ に共通でなければならない。}積公式の証明が、$\mathbb{Q}$ へのノルムを取るからである。$\iota$ ごとの量の和にはならず、$p$ ごとの量（$\iota$ についての上限）の和になる。
-\item \textbf{量にすると、下限は $-\infty$ になりうる。}$H$ を自由に取れるので、族の高さの下限は、有限とは限らない（調査の担当の計算。Lean で確かめてはいない）。使う側は、上からの評価しか要らない。
-\item \textbf{単位が二つある。}作る補題の局所の評価は $e^{e_p}$（対数の尺度、符号は任意）、述語の中は $p^{h_p}$、$h_p \ge 0$。指数は $p^{e_p}$ で、符号つきである。
+三つの $H$ は、どれも、$\iota$ にも、ひねりの族 $\xi$ にもよらない。
+\item \textbf{ひねった数は、自分の $\iota$ でしか測っていなかった。}無限素点の評価が付いているのは、乗数 $H$（ひねらない数）だけ。「比の高さ」と言っていたものの中身は、「ひねらない数 $H$ は、無限素点でこれだけ」「ひねった数 $H\,u_\iota$ は、$\iota$ でこれだけ」という二つの主張で、比そのものは、どの素点でも測っていない。
+\item \textbf{量にすると、下限は $-\infty$ になりうる}（$H$ を自由に取れるので。調査の担当の計算。Lean で確かめてはいない）。
 \end{enumerate}
+\textbf{決まったこと}（印 \texttt{snap-20261203-1}）：述語を無くし、乗数を、式で定めた関数として名指しした。上の表の三つの $H$ は、いま、順に、$\det(\mathrm{pr}\,U_1)$（定義~\ref{def:C-Fj} の第一因子の、$\vartheta = 1$ での値）、\lean{untwistedNormMultiplier}、\lean{mainPairTestCoefficient} として、名前が付いている。主張は、等式、無限素点の評価、一つの $\iota$ での評価の三つに分かれ、素数についての和は、定理 C の証明の中で一度だけ取る（\ref{sec:C-assembly} の段 8）。
 
 \paragraph{代数性は、どこにあるか。}（定義と、積公式の補題の証明の冒頭を読んだ。）
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{数。}積公式の補題（\lean{HeightLe.nonneg_of_norm_le_of_sum_mul_log_le}）の仮定に、「代数的」は無い。証明の最初に、次の事実で代数性を出す：複素数 $x$ について、一つの素数 $\ell$ で、すべての同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_\ell$ にわたって $|\iota(x)|_\ell$ が一様に有界なら、$x$ は $\mathbb{Q}$ の上で代数的（\lean{isAlgebraic_of_norm_complexToCp_le}、Lib。超越数は、$\iota$ を取り替えれば、ノルムがいくらでも大きい超越元に送れる）。「すべての $\iota$ で」評価する、という述語の形そのものが、代数性を含んでいる。あとは、$\mathbb{Q}$ へのノルムを取って、有理数の積公式に帰着する。
+\item \textbf{数。}積公式の補題（\lean{nonneg_of_norm_le_of_sum_mul_log_le}）の仮定に、「代数的」は無い。証明の最初に、次の事実で代数性を出す：複素数 $x$ について、一つの素数 $\ell$ で、すべての同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_\ell$ にわたって $|\iota(x)|_\ell$ が一様に有界なら、$x$ は $\mathbb{Q}$ の上で代数的（\lean{isAlgebraic_of_norm_complexToCp_le}、Lib。超越数は、$\iota$ を取り替えれば、ノルムがいくらでも大きい超越元に送れる）。「すべての $\iota$ で」評価する、という述語の形そのものが、代数性を含んでいる。あとは、$\mathbb{Q}$ へのノルムを取って、有理数の積公式に帰着する。
 \item \textbf{加群。}「$\iota$ で整な形式」は、$\mathbb{C}$ に値を持つ形式のうち、値のゲージが $\iota$ で $1$ 以下のもので、$\mathcal{O}_\iota = \{x \in \mathbb{C} : |\iota(x)|_p \le 1\}$ の上の加群である。$\mathcal{O}_\iota$ は離散付値環でない。数体の上の模型は、使っていない。余長と指数が、行列の存在の形（\lean{ColengthDvd}）で述べてあるのは、このためである。離散付値環の上では、この述語が本当の長さを抑える、という補題（\lean{ColengthDvd.relLength_le}）はある（主不等式の道筋が使うかは、見ていない）。
 \item \textbf{書き手の見立て（Lean では確かめていない）。}目標の空間 $Y_m$ は定値で、その上の形式は、有限集合の上の、代数的な表現に値を持つ関数だから、形式の空間には数体の上の構造があり、整な形式は、その整数環の上の有限生成の加群のはずである。その模型の上なら、指数は普通の長さになる。Lean がそうしないのは、定義体を名指ししないで済ませるため（ひねりは $\iota$ ごとに選ぶ。ヘッケの固有分解もする）、と推測する。
-\item \textbf{定義の案への意味。}局所の述語を切り出す時、「$p$ の上のすべての $\iota$ で」を、ひとまとまりに保つ必要がある。$\iota$ 一つずつにばらすと、代数性が出なくなる。上の 4（$h_p$ は $p$ の上の $\iota$ に共通）と、同じことの別の面である。
+\item \textbf{いまの形での現れ方。}$F$ の $\iota$ での評価（組み立ての段 5）は、$\iota$ 一つずつの主張だが、上界 $L_p$ は、$p$ の上のすべての $\iota$ に共通の数である。積公式の補題（補題~\ref{lem:C-rational}）の仮定 (2) が、「$p$ の上のすべての $\iota$ で、同じ $e_p$」を要るからで、代数性も、ここから出る。
 \end{itemize}
 
 \paragraph{案：ひねりを一つ決めれば、指数は量になる（書き手の議論。Lean には無い）。}
@@ -3927,12 +3926,7 @@ Lean で確かめたこと：(a) 「$\iota$ で整」は、点 $g$ ごとに、�
 
 妨げだったのは、$\mathcal{O}_\iota$ が離散付値環でないことではなく、$\mathcal{T}_\iota$ が無限個のひねりについての共通部分であること、と書き手は考える。確かめていないこと：主張 A の分解が、Lean にどの形であるか。$\Theta_\xi(y)$ が、行き先の空間の数体の上の構造について有理的か（有理的なら、$\mathrm{ind}$ は、$p$ 進体の整数環の上の普通の長さになる。目標の空間 $\mathcal{T}$ は不定値の $Y_0$ の上の形式で、明らかな代数的な構造は無い）。
 
-\paragraph{読み取れること（書き手の考え）。}高さの述語には、性質の違う二つのものが入っている。
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{局所の族の評価}（$H = 1$）：$|\iota(u_\iota)|_p \le p^{e_p}$ を、素数について足しただけのもの。指数と同じ型で、大域の内容は無い。
-\item \textbf{一つの数 $H$ の大きさ}：無限素点で $|\sigma(H)| \le e^{\alpha}$。$H\,u_\iota$ は、ひねった側だけの数になり、これは局所の族の評価で測る。
-\end{itemize}
-つまり、「比の高さ」と言っているものの中身は、「ひねらない数 $H$ は、無限素点でこれだけ」「ひねった数 $H\,u_\iota$ は、$\iota$ でこれだけ」という二つの主張で、比そのものは、どの素点でも測っていない。選べることの 2 と 4（局所の条件と和を分ける、二つの使い方を分ける）を取れば、定理 C の中の出口は、この二つの主張と、素数についての和（補題~\ref{lem:C-product} の中で一度だけ）に分かれる。
+\paragraph{書いていて分かったこと。}高さの述語が無くなって、定理 C の中の主張は、(a) ひねりによらない等式、(b) ひねらない数の、無限素点での評価、(c) ひねった数の、その $\iota$ での評価、の三種類だけになった。良いひねりの条件を使うのは (c) だけである。指数についても同じ形（ひねり一つごとの量と、$\iota$ ごとの不等式）にできれば、定理 C と定理 A(b) の間でやり取りするものは、存在を含まない数になる。
 
 \subsection{良いひねりの族（良いひねりのまとまりの出口）}\label{sec:C-goodtwists}
 
@@ -4044,14 +4038,14 @@ $p \nmid N_{\mathrm{GL}}$ なら $\mathrm{sel}_p = 2^{-p}$、$p \nmid p_{i(p)} -
 \end{theorem}
 
 \begin{lemma}[素数についての和]\label{lem:C-sums}
-\leanhead{\lean{sum_regularRatioLogBound_le}、\lean{sum_regularProjectionLogBound_le}、\lean{sum_mainPairProjectionPairingLogBound_le}、\lean{regularRatioLogSumBound}、\lean{regularProjectionLogSumBound}、\lean{regularDenominatorLogSumBound}、\lean{HasCoprimeModuliAndInverseRatioBounds.height_le}}{New/LowerBound/RegularFamily/LocalExponents.lean:285、New/LowerBound/RegularFamily/LocalExponents.lean:336、New/LowerBound/RegularFamily/LocalExponents.lean:363、New/LowerBound/RegularFamily/LocalExponents.lean:116、New/LowerBound/RegularFamily/LocalExponents.lean:131、New/LowerBound/RegularFamily/LocalExponents.lean:150、New/LowerBound/RegularFamily.lean:13}
+\leanhead{\lean{sum_regularRatioLogBound_le}、\lean{sum_regularProjectionLogBound_le}、\lean{sum_mainPairProjectionPairingLogBound_le}、\lean{regularRatioLogSumBound}、\lean{regularProjectionLogSumBound}、\lean{regularDenominatorLogSumBound}}{New/LowerBound/RegularFamily/LocalExponents.lean:284、New/LowerBound/RegularFamily/LocalExponents.lean:342、New/LowerBound/RegularFamily/LocalExponents.lean:369、New/LowerBound/RegularFamily/LocalExponents.lean:128、New/LowerBound/RegularFamily/LocalExponents.lean:149、New/LowerBound/RegularFamily/LocalExponents.lean:155}
 素数のすべての有限集合 $U$ について
 \begin{align*}
   \sum_{p \in U}\rho_p &\;\le\; R := 4\bigl(\log(p_0 - 1) + \log(p_1 - 1)\bigr) + 2, \\
   \sum_{p \in U}\pi_p &\;\le\; \Pi := 4\cdot10^6\,f\,\frac{m}{k}\bigl(b\log M + \log C_{\mathrm{crys}}\bigr) \;+\; A\log N_{\mathrm{GL}} \;+\; t\bigl(4(N_{\mathrm{cyc}} + t + 3)^{27}\log 2 + \log h_E\bigr) \;+\; 2(1 + 2t), \\
   \sum_{p \in U}d_p &\;\le\; \Pi + \log h_1,
 \end{align*}
-$A = (4f + 3)r + 8ft + 3 + (4t + 1)(\Delta/2)^{22} + \Delta/2$、$C_{\mathrm{crys}}$ は、結晶的な損失をまとめた自然数（\lean{crystallineLossInteger}。$\sum_p\mathrm{crys}_p\log p \le \log C_{\mathrm{crys}}$ の形で使う、と読んだ）、$N_{\mathrm{cyc}}$ は、$E$ を含む円分体の導手、$h_E$ は $E$ の類数。したがって、$\rho$ について比が小さい族では、$\bigl(\varrho(\nu, z; \xi_\iota^{\,j}, s)^{-1}\bigr)_\iota$ の高さは $R$ 以下（乗数を使わない高さ）。
+$A = (4f + 3)r + 8ft + 3 + (4t + 1)(\Delta/2)^{22} + \Delta/2$、$C_{\mathrm{crys}}$ は、結晶的な損失をまとめた自然数（\lean{crystallineLossInteger}。$\sum_p\mathrm{crys}_p\log p \le \log C_{\mathrm{crys}}$ の形で使う、と読んだ）、$N_{\mathrm{cyc}}$ は、$E$ を含む円分体の導手、$h_E$ は $E$ の類数。したがって、$\rho$ について比が小さい族では、$\bigl|\iota\bigl(\varrho(\nu, z; \xi_\iota^{\,j}, s)^{-1}\bigr)\bigr|_p$ の対数の、素数についての和は $R$ 以下。
 \end{lemma}
 
 \noindent\textbf{印 \texttt{snap-20261202-11} での変化}（定義を読んだ。和の補題の証明は読んでいない）。右辺が、丸める前の形になった：$27\,b\log b$ は $b\log M + \log C_{\mathrm{crys}}$ に、$x^{30}$ は $\log h_E$、$\log h_1$ に戻った。$R$ は、レベルの二つの素数の対数の和である（$p_i \le b^{11}$ なので、$R \le 88\log b + 2$）。以前の $R = (4f + 3)r\log N_{\mathrm{GL}} + 2$ より、ずっと小さい。
@@ -4064,7 +4058,7 @@ $A = (4f + 3)r + 8ft + 3 + (4t + 1)(\Delta/2)^{22} + \Delta/2$、$C_{\mathrm{cry
 \item \textbf{$\Pi$ の主な項は、$f\,\tfrac{m}{k}\,b\log b$ の定数倍である}（局所の損 $\lambda_p$ の和。$\sum_pv_p(M)\log p = \log M \approx 21\log b$ から）。持ち上げ一本の費用では、これに $r$ が掛かり、$m$ 本ぶんで、$f\,m^2\,b\log b\cdot(r/k)$ の定数倍。主不等式の組み立ての部（\ref{sec:MI-origins}）で「予算の割り振り」と書いた項 $r\,\mathcal{B}$ の、本当の大きさが、これである：$f\,m^2\,b$ の大きさの誤差の、三つめ。ただし、$\lambda_p$ の中の $10^6\,m/k$ が、丸めかどうかは、まだ見ていない。
 \item \textbf{ひねりは、$\iota$ ごとに別である。}証明は、素数 $p$ と $\iota$ を一つ決めて、それに合わせたひねりを作る（調査の報告による）。無限素点は、出てこない。
 \item \textbf{一つのひねりの、最初の $m$ 個の冪が、同時に良い。}条件は、$\xi_\iota, \xi_\iota^2, \dots, \xi_\iota^m$ の全部についてである。
-\item \textbf{定理 C での使われ方。}比が小さいこと（(1)）は、スカラー（鎖の分解の比 $\rho_{ij}$、補助の形式の分母 $\tau_{ij}$）の高さに使う。分母の条件（(2)、(3)）は、持ち上げ一本の費用（\ref{sec:C-liftcost} 章）の中で使う。
+\item \textbf{定理 C での使われ方。}比が小さいこと（(1)）は、スカラー（鎖の分解の比 $\rho_{ij}$、補助の形式の分母 $\tau_{ij}$）の、$\iota$ での大きさに使う。分母の条件（(2)、(3)）は、持ち上げ一本の費用（\ref{sec:C-liftcost} 章）の中で使う。
 \item \textbf{証明の二本の柱}（調査の報告による。まだ読んでいない）。(a) ひねりの定理：新しい素点で分岐するひねりを取ると、セルマー群が短くなり、$L$ 値の比が、ほとんど割れなくなる。(b) リベの方法：射影に分母があると、持ち上げと偽の持ち上げの間に合同ができ、それがセルマー群の元を与える。だから、セルマー群が短ければ、分母は小さい。
 \end{itemize}
 \end{interpretation}
@@ -4315,7 +4309,7 @@ $L$ 値の比 $\varrho$ の、$p$ 進の大きさ & 群環の元の値 $\psi(\Th
 $\Theta_\psi^{*}\Theta_\psi$ を、持ち上げ一本ずつの寄与に分解する。
 
 \begin{definition}[持ち上げ一本の体積、スカラーの比]\label{def:C-liftdet}
-\leanhead{\lean{liftDeterminant}、\lean{quotientRatio}}{New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean:34、New/LowerBound/Chain/Moduli.lean:317}
+\leanhead{\lean{liftDeterminant}、\lean{quotientRatio}}{New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean:34、New/LowerBound/Chain/Moduli.lean:314}
 $\psi \in \mathrm{Tw}^{(m)}$、$1 \le j \le m$ について、$Z_j(\psi) = \det(u^{*}u)$。$u$ は、$j$ 本目の一本の持ち上げ（空間 $W_j$ から。ひねりは $\psi^{j}$）を、良い形式に制限したもの（構成は、ここでは書かない）。$0 \le i < j \le m$ について
 \[
   \rho_{ij}(\psi) \;=\; \Lambda_t\bigl(\chi_j/\chi_i;\ \psi^{\,j-i}\bigr),
@@ -4324,27 +4318,41 @@ $\chi_j$ は、ひねらないときの $j$ 本目の持ち上げの指標（\le
 \end{definition}
 
 \begin{lemma}[分解の等式]\label{lem:C-chaineq}
-\leanhead{\lean{exists_chainDeterminant_one_div_eq}}{New/LowerBound/ChainDeterminantHeight.lean:22}
-整数 $e$ があって、すべての $\psi \in \mathrm{Tw}^{(m)}$ について
+\leanhead{\lean{exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant}}{New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean:338}
+実数 $C > 0$ と整数 $e$ があって、すべての $\psi \in \mathrm{Tw}^{(m)}$ について
 \[
-  \frac{Z(1)}{Z(\psi)} \;=\; \Bigl(q_\psi^{\,e/2}\prod_{0 < i < j \le m}\rho_{ij}(\psi)\Bigr)^{-d}\cdot\prod_{j = 1}^{m}\frac{Z_j(1)}{Z_j(\psi)} .
+  Z(\psi) \;=\; \Bigl(C\,q_\psi^{\,e/2}\prod_{0 < i < j \le m}\rho_{ij}(\psi)\Bigr)^{d}\cdot\prod_{j = 1}^{m}Z_j(\psi) .
 \]
 \end{lemma}
 
-\begin{lemma}[$Z(1)/Z(\xi_\iota)$ の高さ]\label{lem:C-chainheight}
-\leanhead{\lean{heightLe_chainDeterminant_one_div}}{New/LowerBound/ChainDeterminantHeight.lean:46}
-族 $\xi$ が、$\rho$ について比が小さく（定義~\ref{def:C-localexp} の $\rho$）、各 $j = 1, \dots, m$ で、族 $\bigl(Z_j(1)/Z_j(\xi_\iota)\bigr)_\iota$ の高さが $d\bigl(E_{\mathrm{lift}} - k\cdot\mathrm{dir}\bigr)$ 以下なら、族 $\bigl(Z(1)/Z(\xi_\iota)\bigr)_\iota$ の高さは
+\begin{definition}[鎖の、正規化した逆体積 $F$]\label{def:C-F}
+\leanhead{\lean{chainNormQRatioFactor}、\lean{normalizedChainVolumeReciprocal}}{New/LowerBound/ChainDeterminantHeight.lean:24、New/LowerBound/ChainDeterminantHeight.lean:34}
+整数 $e$ と、関数 $F_j : \mathrm{Tw} \to \mathbb{C}$（$1 \le j \le m$）について、$\psi \in \mathrm{Tw}^{(m)}$ の関数を
 \[
-  d\,\bigl(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main}\bigr)
+  r_e(\psi) = q_\psi^{\,e/2}\prod_{0 < i < j \le m}\rho_{ij}(\psi),\qquad
+  F(\psi) \;=\; r_e(\psi)^{-d}\cdot\prod_{j = 1}^{m}F_j\bigl(\psi^{\,j}\bigr)
 \]
-以下である（$\mathrm{main} = m\,k\cdot\mathrm{dir}$。$\mathrm{dir}$ は定義~\ref{def:C-dir}）。
+と定める。$r_e(1) = 1$ なので $F(1) = \prod_jF_j(1)$。
+\end{definition}
+
+\begin{lemma}[$F$ の三つの性質]\label{lem:C-chainF}
+\leanhead{\lean{normalizedChainVolumeReciprocal_mul_chainDeterminant}、\lean{norm_map_normalizedChainVolumeReciprocal_one_le}、\lean{norm_padic_normalizedChainVolumeReciprocal_le}}{New/LowerBound/ChainDeterminantHeight.lean:61、New/LowerBound/ChainDeterminantHeight.lean:103、New/LowerBound/ChainDeterminantHeight.lean:113}
+$e$、$(F_j)$ から定義~\ref{def:C-F} で作った $F$ について：
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{等式。}$e$ が補題~\ref{lem:C-chaineq} の等式を（ある $C$ で）満たし、各 $j$ で $F_j(\vartheta)\,Z_j[\vartheta]$ が $\vartheta \in \mathrm{Tw}$ によらない（$Z_j[\vartheta]$ は、ひねり $\vartheta$ での、$j$ 本目の持ち上げの体積。$Z_j(\psi) = Z_j[\psi^{\,j}]$）なら、すべての $\psi \in \mathrm{Tw}^{(m)}$ で $F(\psi)\,Z(\psi) = F(1)\,Z(1)$。
+\item \textbf{無限素点。}$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\alpha \in \mathbb{R}$ について、$|\sigma(F_j(1))| \le e^{\alpha}$（$\forall\,j$）なら $|\sigma(F(1))| \le e^{m\alpha}$。
+\item \textbf{一つの $\iota$。}$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\psi \in \mathrm{Tw}^{(m)}$、$p \nmid q_\psi$、実数 $a$、$\rho \ge 0$ について、$|\iota(F_j(\psi^{\,j}))|_p \le e^{a}$（$\forall\,j$）で、すべての $j$、$s \in \{\pm1\}$、分岐した組 $(\nu, z)$ で $\bigl|\iota\bigl(\varrho(\nu, z; \psi^{\,j}, s)^{-1}\bigr)\bigr|_p \le e^{\rho}$ なら
+\[
+  |\iota(F(\psi))|_p \;\le\; \exp\Bigl(d\binom{m}{2}t\,\rho + m\,a\Bigr) .
+\]
+\end{enumerate}
 \end{lemma}
+(3) の仮定は、$\iota$ とひねり一つについての条件で、族の条件（定義~\ref{def:C-smallratios}）を、$\iota$ ごとに開いた形である。$d\binom{m}{2}t\,\rho$ は、スカラー $r_e(\psi)^{-d}$ の分（$\binom{m}{2}$ 個の $\rho_{ij}$。それぞれ、$L$ 値の比 $t$ 個の積）で、$\rho = \rho_p$ を素数について足して $R \le x_1$ と丸めたものが、$d\,E_{\mathrm{scal}} = d\binom{m}{2}t\,x_1$ である。
 
 \begin{lemma}[単射性]\label{lem:C-inj}
 \leanhead{\lean{injective_lift_targetLattice}}{New/LowerBound/ChainDeterminants/TargetLatticeVolume.lean:25}
 すべての $\psi \in \mathrm{Tw}^{(m)}$ について、$\Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m)$ は単射である。
 \end{lemma}
-$d\,E_{\mathrm{scal}} = d\binom{m}{2}t\,x_1$ は、分解の等式のスカラー（$\binom{m}{2}$ 個の $\rho_{ij}$。それぞれ、$L$ 値の比 $t$ 個の積）の、$d$ 乗の高さである。
 
 \subsection{補助の保型形式}\label{sec:C-aux}
 
@@ -4374,10 +4382,15 @@ $0 \le i, j < m$、$\psi \in \mathrm{Tw}^{(m)}$ について
 \]
 \end{theorem}
 
-\begin{lemma}[分母の高さ]\label{lem:C-auxheight}
-\leanhead{\lean{HasCoprimeModuliAndInverseRatioBounds.heightLe_inv_rpow_mul_prod_turnRatio}}{New/LowerBound/AuxiliaryFormSpanning.lean:94}
-族 $\xi$ が、$\rho$ について比が小さく（定義~\ref{def:C-localexp} の $\rho$）、$e \in \mathbb{Z}$ なら、族 $\Bigl(\bigl(q_{\xi_\iota}^{\,e/2}\prod_{0 \le i, j < m}\tau_{ij}(\xi_\iota)\bigr)^{-1}\Bigr)_\iota$ の高さは $m^2\,t\,x_1$ 以下である。
+\begin{lemma}[分岐した比の積の逆数の、一つの $\iota$ での大きさ]\label{lem:C-auxheight}
+\leanhead{\lean{norm_padic_inv_rpow_mul_prod_le}}{New/LowerBound/Chain/Moduli.lean:264}
+$(R_a)_{a \in s}$ を、分岐した比（$\rho_{ij}$、$\tau_{ij}$ のように、分岐した組の $L$ 値の比 $t$ 個の積で書ける $\mathrm{Tw}^{(m)}$ の関数。\lean{IsRamifiedRatio}）の有限族、$e \in \mathbb{Z}$ とする。$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\psi \in \mathrm{Tw}^{(m)}$、$p \nmid q_\psi$、$\rho \ge 0$ について、すべての $j$、$s' \in \{\pm1\}$、分岐した組 $(\nu, z)$ で $\bigl|\iota\bigl(\varrho(\nu, z; \psi^{\,j}, s')^{-1}\bigr)\bigr|_p \le e^{\rho}$ なら
+\[
+  \Bigl|\iota\Bigl(\bigl(q_\psi^{\,e/2}\prod_{a \in s}R_a(\psi)\bigr)^{-1}\Bigr)\Bigr|_p \;\le\; \exp\bigl(\#s\cdot t\,\rho\bigr) .
+\]
 \end{lemma}
+$q_\psi$ の有理数乗は、$p \nmid q_\psi$ なので、$\iota$ での大きさが $1$ である。定理 C の証明は、これを $R = \tau_{ij}$（$m^2$ 個）に使って $\bigl|\iota\bigl(|\gamma(\xi_\iota)|^{-1}\bigr)\bigr|_p \le \exp(m^2t\,\rho_p)$ を得る。二乗して、素数について足し、$R \le x_1$ と丸めたものが、$b_\gamma = 2m^2tx_1$ である。
+
 $b_{\mathrm{aux}} = x^{99} + x^{202}b^2$ のうち、$x^{99}$ は $\tilde{e}_0$ を掛ける分（定理 A の部の、類の定数の上界と同じ数）、$x^{202}b^2$ は、補助の形式そのものの大きさである（どちらも、まだ丸めた数）。$e$ と $\gamma$ は、存在の形で与えられ、使われるのは、$\gamma(\psi) \ne 0$ と、絶対値の式だけである。
 
 \subsection{持ち上げ一本の費用}\label{sec:C-liftcost}
@@ -4389,15 +4402,38 @@ $\mathrm{main}$ が出てくる所である。
 $\displaystyle\mathrm{dir} = \sum_{\tau \in \Phi}\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$。$\mathrm{main} = m\,k\cdot\mathrm{dir}$。
 \end{definition}
 
-\begin{theorem}[正則な族での、持ち上げ一本の体積の比]\label{thm:C-liftcost}
-\leanhead{\lean{heightLe_liftDeterminant_ratio}}{New/LowerBound/LiftDeterminantHeight.lean:76}
-$\xi = (\xi_\iota)_\iota$ を、正則な族（定義~\ref{def:C-regular}）とする。$1 \le j \le m$ について、族 $\bigl(Z_j(1)/Z_j(\xi_\iota)\bigr)_\iota$ の高さは
+\begin{definition}[持ち上げ一本の、正規化した逆体積 $F_j$]\label{def:C-Fj}
+\leanhead{\lean{liftCompression}、\lean{normalizedHeckeValueReciprocal}、\lean{normalizedLiftVolumeReciprocal}}{New/LowerBound/ComparisonOperators/OperatorHeight.lean:628、New/LowerBound/HeckeValues/HeckeValueFactors.lean:141、New/LowerBound/LiftDeterminantHeight.lean:61}
+$1 \le j \le m$ とする。ひねり $\vartheta \in \mathrm{Tw}$ ごとの作用素 $U_\vartheta$（$V_j$ の上の形式の自己準同型）と、主な組の添字 $a$ ごとの関数 $G_a : \mathrm{Tw} \to \mathbb{C}$ について
+\begin{align*}
+  H_j(\vartheta) &= q_\vartheta^{-e_j}\Bigl(\prod_aG_a(\vartheta)\cdot\prod_b\varrho_b(\vartheta)^{-1}\Bigr)^{2}, \\
+  F_j(\vartheta) &= \det\bigl(\mathrm{pr}\,U_\vartheta\bigr)\cdot H_j(\vartheta)^{d} .
+\end{align*}
+$\mathrm{pr}\,U_\vartheta$ は、$U_\vartheta$ を、ひねり $\vartheta$ での持ち上げの像へ直交射影で圧縮したもの。$a$ は、主な組の添字（\lean{heckeMainIndices}）、$b$ は、分岐した組の添字（\lean{heckeRamifiedIndices}）、$\varrho_b(\vartheta)$ は、$b$ 番目の分岐した組の、符号を付けた $L$ 値の比、$e_j$ は整数（\lean{heckeRatioExponent}）。
+\end{definition}
+
+\begin{theorem}[$F_j$ の三つの性質]\label{thm:C-liftcost}\label{lem:C-liftF}
+\leanhead{\lean{normalizedLiftVolumeReciprocal_mul_normDet_sq}、\lean{norm_map_normalizedLiftVolumeReciprocal_one_le}、\lean{norm_padic_normalizedLiftVolumeReciprocal_le}}{New/LowerBound/LiftDeterminantHeight.lean:69、New/LowerBound/LiftDeterminantHeight.lean:108、New/LowerBound/LiftDeterminantHeight.lean:124}
+$U$ を比較作用素（\lean{IsComparisonOperator}。定義は、これから書く）、$F_j$ を、$U$ と $(G_a)$ から定義~\ref{def:C-Fj} で作ったものとする。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{等式。}各 $a$ で、$G_a(\vartheta)\cdot\varrho_a(\vartheta) = G_a(1)$（$\forall\,\vartheta$。$\varrho_a$ は、$a$ 番目の主な組の $L$ 値の比）なら、すべての $\vartheta \in \mathrm{Tw}$ で
 \[
-  d\,\bigl(E_{\mathrm{lift}} - k\cdot\mathrm{dir}\bigr)
+  F_j(\vartheta)\cdot Z_j[\vartheta] \;=\; C_j\cdot\Bigl(\prod_aG_a(1)\Bigr)^{2d},
 \]
-以下である。
+$C_j \ne 0$ は、$\vartheta$ によらない数（\lean{comparisonDet}）。
+\item \textbf{無限素点。}$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\alpha \in \mathbb{R}$ について、$|\sigma(G_a(1))| \le e^{\alpha}$（$\forall\,a$）なら
+\[
+  |\sigma(F_j(1))| \;\le\; \exp\Bigl(d\bigl(3fmb(\log b)^2 + k\,\alpha\bigr)\Bigr) .
+\]
+\item \textbf{一つの $\iota$。}$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\vartheta \in \mathrm{Tw}$、$p \nmid q_\vartheta$、実数 $\beta$、$a'$、$\rho$ について、$\iota$、$\vartheta$、$j$ で射影の分母が $\beta$ 以下（定義~\ref{def:C-denominators} (1)）、$|\iota(G_a(\vartheta))|_p \le e^{a'}$（$\forall\,a$）、$\bigl|\iota\bigl(\varrho_b(\vartheta)^{-1}\bigr)\bigr|_p \le e^{\rho}$（$\forall\,b$）なら
+\[
+  |\iota(F_j(\vartheta))|_p \;\le\; \exp\Bigl(d\bigl(r\,\beta + k\,a' + 10\,m\,\rho\bigr)\Bigr) .
+\]
+\end{enumerate}
 \end{theorem}
-$E_{\mathrm{lift}} = (3fmb(\log b)^2 + r\,\mathcal{B}) + (10mx_1 + k\,E_{\mathrm{pair}})$ の四つの項は、比較作用素の行列式の大きさ、射影の分母（良いひねりの条件 (2)、(3)）、分岐した組の比（$5m$ 個。条件 (1)）、主な組の比（$k/2$ 個を二乗）、である（Lean の注釈と、調査の報告による。証明は読んでいない）。$\mathrm{dir}$ は、主な組の比の中から出る。
+(2) の $3fmb(\log b)^2$ は、$\det(\mathrm{pr}\,U_1)$ の、無限素点での大きさ（\lean{IsComparisonOperator.norm_map_det_liftCompression_le}）。(3) の $r\,\beta$ は、$\det(\mathrm{pr}\,U_\vartheta)$ の、$\iota$ での大きさ（\lean{IsComparisonOperator.norm_padic_det_liftCompression_le}）、$10m\rho$ は、分岐した組の比（$5m$ 個を二乗）、$k\,a'$ と $k\,\alpha$ は、主な組（$k/2$ 個を二乗）の分である。(1) は、比較作用素の等式 $Z_j[\vartheta]\cdot\det(\mathrm{pr}\,U_\vartheta) = C_j\cdot(\Lambda_j(\vartheta)/\Lambda_j(1))^{d}$（\lean{IsComparisonOperator.comparisonDet_spec}。$\Lambda_j$ は $L$ 値の積 \lean{heckeValueProd}）から出る。
+
+$\beta = \pi_p$、$a' = d_p + 2\rho_p + 2\,\mathrm{fin}_p\log p$、$\rho = \rho_p$ を入れて、素数について足し、(2) と合わせて丸めたものが、$d\bigl(E_{\mathrm{lift}} - k\cdot\mathrm{dir}\bigr)$ である：$E_{\mathrm{lift}} = (3fmb(\log b)^2 + r\,\mathcal{B}) + (10mx_1 + k\,E_{\mathrm{pair}})$ の四つの項は、比較作用素の行列式の大きさ、射影の分母、分岐した組の比、主な組の比、に当たる。$\mathrm{dir}$ は、主な組の $G_a$ の評価の中から出る（\ref{sec:C-hecke}）。
 
 \subsection{比較作用素}\label{sec:C-comparison}
 
@@ -4409,7 +4445,36 @@ $E_{\mathrm{lift}} = (3fmb(\log b)^2 + r\,\mathcal{B}) + (10mx_1 + k\,E_{\mathrm
 
 \subsection{ヘッケ値の比}\label{sec:C-hecke}
 
-主な組の $L$ 値の比の高さ。jet の評価の、ちょうどの値と、割り切れ方の上界が入る所。出口の主張は、これから書く。
+主な組の $L$ 値の比に掛ける数 $G$。jet の評価の、ちょうどの値（無限素点）と、割り切れ方の上界（有限素点）が入る所である。
+
+\begin{definition}[主な組の、正規化した逆数 $G$]\label{def:C-G}
+\leanhead{\lean{untwistedNormMultiplier}、\lean{mainPairTestCoefficient}、\lean{normalizedMainPairReciprocal}}{New/LowerBound/HeckeValues/UntwistedLiftNormHeight.lean:112、New/LowerBound/HeckeValues/TestFormPairings.lean:745、New/LowerBound/HeckeValues/InverseRatioHeight.lean:62}
+$(\nu, z)$ を、$j$ についての主な組、$(\nu', z)$ を、同じ階数で、空の行を持つ組（\lean{mainPairEmptyRow}）、$c_0 \in \mathbb{C}$ とする。$\vartheta \in \mathrm{Tw}$ について、$\varphi_\vartheta$ を、主な組の、ひねり $\vartheta$ での、正規化した持ち上げ（\lean{CriticalPair.normalizedPairLift}）として
+\[
+  G(\vartheta) \;=\; q_\vartheta^{\,n_z - 1}\cdot\frac{A\cdot c_0\,\bar{c}_0}{\|\varphi_\vartheta\|^{2}},
+\]
+$A$ は、空の行を持つ組の、ひねらない値の、整な代数的部分（\lean{integralAlgebraicPart}）、$n_z$ は、組の階数の添字の集合（\lean{RankOneIndex}）の元の数。ひねらない値は
+\[
+  G(1) \;=\; \mu\cdot c_0\,\bar{c}_0,\qquad \mu = \frac{A}{\|\varphi_1\|^{2}}
+\]
+（$\mu$ が \lean{untwistedNormMultiplier}）。定理 C は、$c_0$ として、試験形式との対の係数（\lean{mainPairTestCoefficient}。存在定理から選んだ数）を取る。
+\end{definition}
+
+\begin{lemma}[$G$ の三つの性質]\label{lem:C-G}
+\leanhead{\lean{normalizedMainPairReciprocal_mul_ratio}、\lean{norm_map_normalizedMainPairReciprocal_one_le}、\lean{norm_padic_normalizedMainPairReciprocal_le}}{New/LowerBound/HeckeValues/InverseRatioHeight.lean:77、New/LowerBound/HeckeValues/InverseRatioHeight.lean:104、New/LowerBound/HeckeValues/InverseRatioHeight.lean:119}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{等式。}すべての $\vartheta \in \mathrm{Tw}$ で $G(\vartheta)\cdot\varrho(\nu, z; \vartheta) = G(1)$。
+\item \textbf{無限素点。}$|\sigma(c_0)| \le \exp\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr)$（$\forall\,\sigma$）なら、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で
+\[
+  |\sigma(G(1))| \;\le\; \exp\Bigl(x^{33} + 8f - \sum_{\tau \in \Phi}s_\infty(w(\tau)) + 2\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr)\Bigr) .
+\]
+\item \textbf{一つの $\iota$。}$c_0$ を試験形式との対の係数とする。$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\vartheta \in \mathrm{Tw}$、$p \nmid q_\vartheta$、実数 $\beta$、$\beta'$、$\rho$ について、$\iota$、$\vartheta$、$j$ で分母が $(\beta, \beta')$ 以下（定義~\ref{def:C-denominators}）で、階数 $4$ の、空の行を持つ組 $(\nu_2, z_2)$ について $\bigl|\iota\bigl(\varrho(\nu_2, z_2; \vartheta)^{-1}\bigr)\bigr|_p \le e^{\rho}$ なら
+\[
+  |\iota(G(\vartheta))|_p \;\le\; \exp\bigl(\beta' + 2\rho + 2\,\mathrm{fin}_p\log p\bigr),\qquad \mathrm{fin}_p = \sum_{\tau \in \Phi}s_p(w(\tau), \tau) .
+\]
+\end{enumerate}
+\end{lemma}
+(2) のうち、$x^{33} + 8f - \sum_\tau s_\infty(w(\tau))$ は、$\mu$ の大きさ（\lean{norm_map_untwistedNormMultiplier_le}）で、$s_\infty$ は jet の大きさ（\lean{jetSize}）。$\mu\cdot\|\varphi_1\|^2 = A$ は、すべての $\iota$ で整である（\lean{norm_padic_untwistedNormMultiplier_mul_norm_sq_le_one}）。(3) の $2\,\mathrm{fin}_p\log p$ は、試験形式との対が、$p$ で、$p^{\mathrm{fin}_p}$ までしか割れないこと（\lean{mainPairTestCoefficient_spec}）を、$\iota$ と $\bar\iota$ で使った分である。$\mathrm{dir} = \sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$ の二つの項は、(2) と (3) から、別々に出てくる。証明は、まだ読んでいない。
 
 \subsection{交換の正方形}\label{sec:C-squares}
 

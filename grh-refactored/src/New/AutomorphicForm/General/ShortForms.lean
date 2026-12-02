@@ -21,16 +21,16 @@ open NumberField Matrix Finset Fintype Submodule Space Rows Norms.L2Operator MvP
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ}
 
-/-- Each value of `φ` is integral for Weyl's lattice at every p-adic embedding, and the
-squared Weyl norm of each complex conjugate of every value is at most `B`.
+/-- The form `φ` satisfies `GaugeLe 1 1` at every p-adic embedding, and
+`weylNormSq (σ ∘ φ.val g) ≤ B` for each complex conjugation `σ` and adelic point `g`.
 The former name `IsShort` referred to the short forms used to span a level space. -/
 def IsIntegralAndWeylNormSqLe (B : ℝ) (φ : AlgForm n κ e) : Prop :=
   (∀ (p : ℕ) [Fact p.Prime] [PadicPlace p], GaugeLe 1 1 φ) ∧
   ∀ (σ : ℂ ≃+* ℂ) (g : Gf E n), weylNormSq (σ ∘ φ.val g) ≤ B
 
-/-- Let y be an array over ℂ_p with entries of absolute value at most 1. The evaluation vector
-`New.weylEval` at y has norm at most 1: its coordinates are the values at y of the products of
-minors `New.nablaBasis`, which are polynomials with integer coefficients. -/
+/-- The evaluation vector `weylEval n κ y` has norm at most one when all entries of `y` in
+ℂ_p do. Its coordinates evaluate the products of minors `New.nablaBasis`, which have integer
+coefficients. -/
 lemma norm_weylEval_le_one_of_integral {p : ℕ} [Fact p.Prime] [PadicPlace p]
     {y : (Σ _ : InfinitePlace E, n) × ℕ → ℂ_[p]}
     (hy : ∀ x : (Σ _ : InfinitePlace E, n) × ℕ, ‖y x‖ ≤ 1) :
@@ -114,15 +114,11 @@ lemma norm_weylRep_mulVec_det_smul_weylEval_le_one {p : ℕ} [Fact p.Prime] [Pad
       rw [norm_smul, norm_prod]
     _ ≤ 1 := (mul_le_of_le_one_left (norm_nonneg _) h_prod).trans h_schur
 
-/-- Consider the Weyl module whose Young diagram at the infinite place τ of E has κ τ h columns of
-height h. A family Y₀ of invertible matrices indexed by the infinite places acts on it by
-`New.weylRep` κ 0 Y₀.
-
-Let R be at least the rank n, let the complex matrices of the families Y₀ and Y have entries of
-absolute value at most R, and let y have entries of absolute value at most 1. Let M be at least n·f
-plus the number of boxes of κ in columns of height below n (`New.boxes`), where f is the number of
-infinite places, and let R^(6M) ≤ B. Then ∏_τ det Y_τ times the image under Y₀ of the evaluation
-vector at y has squared norm at most B. -/
+/-- Acting on `weylEval n κ y` by `weylRep κ 0 Y₀` and multiplying by `∏ τ, det (Y τ)`
+gives squared Weyl norm at most `R ^ (6 * M)` when all entries of `y` have norm at most one.
+Here `R` bounds the rank and the entries of both matrix families, and `M` bounds the rank times
+the number of infinite places plus the number of diagram boxes in columns of height below the
+rank. -/
 lemma weylNormSq_det_smul_weylRep_mulVec_weylEval_le [Nonempty n] {R B : ℝ} {M : ℕ}
     (hn_le : Fintype.card n ≤ R)
     (hM : Fintype.card n * Fintype.card (InfinitePlace E) + boxes κ (Fintype.card n) ≤ M)
@@ -202,59 +198,49 @@ lemma isShort_deltaForm {K : Subgroup (Gf E n)} [IsLevel K]
       _ = weylNormSq (σ ∘ v) := by rw [h_card, Nat.cast_one, one_pow, one_mul]
       _ ≤ B := h_norm σ
 
-seal Finset.sum in
-/-- Consider algebraic forms on the finite adelic unitary group G_f of rank n over E, of weight (κ,
-e): at the infinite place τ the Young diagram has κ τ h columns of height h, and e τ is the power of
-the determinant. Let K be a level that is free: Γ ∩ gKg⁻¹ is trivial for every g, where Γ is the
-group of rational points. Let N ≠ 0 be a natural number in the different of E, f the number of
-infinite places, and M at least n·f plus the number of boxes of κ in columns of height below n. If
-B ≥ C^(6M), where C = 6N(fn)² is `New.Space.shortBasisConst` E n N, the forms fixed by K are spanned
-by the B-short ones. -/
-lemma span_isShort_eq_top {K : Subgroup (Gf E n)} [IsLevel K] [Nonempty n]
-    (free : ∀ g : Gf E n, classAut stdRatPoints K g = ⊥)
-    {N M : ℕ} [NeZero N] (hN_diff : ↑N ∈ differentIdeal ℤ (𝓞 E))
-    (hM : Fintype.card n * Fintype.card (InfinitePlace E) + boxes κ (Fintype.card n) ≤ M) {B : ℝ}
-    (hB : (shortBasisConst E n N : ℝ) ^ (6 * M) ≤ B) :
-    span ℂ {φ : levelSpace (algFormRep κ e) K | IsIntegralAndWeylNormSqLe B φ.val} = ⊤ := by
-  -- At a free level a form is a sum of delta forms, one for each class `c`. So it suffices to
-  -- find, for each `c`, a spanning set of vectors that are integral at `c` and short.
-  refine top_unique fun φ _ ↦ ?_
-  rw [← (freeLevelEquiv _ _ 1 free Quot.out_eq).left_inv φ]
-  refine sum_mem fun c _ ↦ ?_
-  -- `Y g` is a short basis of the lattice of `g`: `g⁻¹ * Y g` is integral, the entries are small.
-  choose Y hY_int hY_le using exists_short_basis_stdSpace (E := E) (n := n) hN_diff
-  -- The vectors are `A *ᵥ weylEval n κ y`, all entries of `y` roots of unity. `A` is the action of
-  -- `Y c` (through the embeddings `weightEmbedding`) in weight `κ`, times the determinants of short
-  -- bases for the powers `c ^ e τ`, which absorb the determinant part of the weight; `A f` is its
-  -- image under `f`.
+/-- Every delta form at `g` is in the span of forms integral at every p-adic embedding with
+conjugate squared Weyl norm at most `B`. Use integral bases at `g` and `g ^ e τ` with all
+complex conjugates of their entries bounded by `R`, and the estimate `R ^ (6 * M) ≤ B`. -/
+lemma deltaForm_mem_span_isIntegralAndWeylNormSqLe {K : Subgroup (Gf E n)} [IsLevel K]
+    [Nonempty n] (free : ∀ g : Gf E n, classAut stdRatPoints K g = ⊥)
+    {R B : ℝ} {M : ℕ} (hn : Fintype.card n ≤ R)
+    (hM : Fintype.card n * Fintype.card (InfinitePlace E) + boxes κ (Fintype.card n) ≤ M)
+    (hB : R ^ (6 * M) ≤ B) {g : Gf E n} {Y₀ : GL n E} {Y : InfinitePlace E → GL n E}
+    (hY₀_int : IsIntMatrix (Ô E) (g⁻¹.val.val * Y₀.val.map (algebraMap E (𝔸f E))))
+    (hY_int : ∀ τ : InfinitePlace E,
+      IsIntMatrix (Ô E) ((g ^ e τ)⁻¹.val.val * (Y τ).val.map (algebraMap E (𝔸f E))))
+    (hY₀_le : ∀ (φ : E →+* ℂ) (i j : n), ‖φ (Y₀ i j)‖ ≤ R)
+    (hY_le : ∀ (τ : InfinitePlace E) (φ : E →+* ℂ) (i j : n), ‖φ (Y τ i j)‖ ≤ R)
+    (v : WeylIndex n κ → ℂ) :
+    deltaForm stdEmbFin ((stdSpace E n).weightRep κ e) (1 : K →* ℂ) g v ∈
+      span ℂ {φ : levelSpace (algFormRep κ e) K | IsIntegralAndWeylNormSqLe B φ.val} := by
+  -- The Weyl action of `Y₀` accounts for `κ`, and the determinants of `Y τ` account for `e τ`.
+  -- Define their product over each coefficient field to compare its p-adic and complex norms.
   let A {R : Type} [NormedField R] (f : ℂ →+* R) :
       Matrix (WeylIndexFamily (fun _ ↦ n) κ) (WeylIndexFamily (fun _ ↦ n) κ) R :=
-    (∏ τ, ((Y (c.out ^ e τ)).map (weightEmbedding f τ)).det) •
-      weylRep κ 0 fun τ ↦ (Y c.out).map (weightEmbedding f τ)
+    (∏ τ, ((Y τ).map (weightEmbedding f τ)).det) •
+      weylRep κ 0 fun τ ↦ Y₀.map (weightEmbedding f τ)
   have map_A {R : Type} [NormedField R] (f : ℂ →+* R) (y : (Σ _ : InfinitePlace E, n) × ℕ → ℂ) :
       f ∘ (A (.id _) *ᵥ weylEval _ κ y) = A f *ᵥ weylEval _ κ (f ∘ y) := by
     simp [funext_iff, A, Units.smul_def, f.map_det, weylRep_map, weylEval, mulVec_apply_eq_sum,
       map_eval]
-  -- Integral: `c⁻¹` moves the vector to `weylRep κ 0 (c⁻¹ * Y c)` applied to integer polynomials in
-  -- `y`, times the determinants of the integral matrices `(c ^ e τ)⁻¹ * Y (c ^ e τ)`.
+  -- The gauge at `g` evaluates the Weyl action of `g⁻¹ * Y₀` on integer polynomials,
+  -- multiplied by the determinants of the integral matrices `(g ^ e τ)⁻¹ * Y τ`.
   have ev_int (p : ℕ) [Fact p.Prime] [PadicPlace p] (y : (Σ _ : InfinitePlace E, n) × ℕ → ℂ)
       (hy : ∀ x, ‖(ιₚ (y x) : ℂ_[p])‖ ≤ 1) :
-      weylGauge κ e c.out (A (.id _) *ᵥ weylEval _ κ y) ≤ 1 := by
+      weylGauge κ e g (A (.id _) *ᵥ weylEval _ κ y) ≤ 1 := by
     rw [weylGauge, map_A]
-    exact norm_weylRep_mulVec_det_smul_weylEval_le_one (hY_int _) (fun τ ↦ hY_int _) hy
-  -- Short, as all entries of all conjugates of `Y` are at most the constant of the short bases.
-  have h_card : Fintype.card n ≤ shortBasisConst E n N := by
-    refine Nat.le_of_dvd (Nat.pos_of_neZero _) ?_
-    exact dvd_mul_of_dvd_right (dvd_pow (dvd_mul_left _ _) two_ne_zero) _
+    exact norm_weylRep_mulVec_det_smul_weylEval_le_one hY₀_int hY_int hy
+  -- The entry bounds on the bases control every complex conjugate.
   have ev_le (σ : ℂ →+* ℂ) (y : (Σ _ : InfinitePlace E, n) × ℕ → ℂ) (hy : ∀ x, ‖σ (y x)‖ ≤ 1) :
       weylNormSq (σ ∘ (A (.id _) *ᵥ weylEval _ κ y)) ≤ B := by
     rw [map_A]
-    exact weylNormSq_det_smul_weylRep_mulVec_weylEval_le (Nat.cast_le.2 h_card) hM hB
-      (fun τ ↦ hY_le _ (weightEmbedding σ τ)) (fun τ ↦ hY_le _ (weightEmbedding σ τ)) hy
+    exact weylNormSq_det_smul_weylRep_mulVec_weylEval_le hn hM hB
+      (fun τ ↦ hY₀_le (weightEmbedding σ τ)) (fun τ ↦ hY_le τ (weightEmbedding σ τ)) hy
   -- The evaluation vectors span (`GL.ext_weylEval`), and their images under `A` are short.
   let S := span ℂ {φ : levelSpace (algFormRep κ e) K | IsIntegralAndWeylNormSqLe B φ.val}
   let δ : (WeylIndex n κ → ℂ) →ₗ[ℂ] levelSpace (algFormRep κ e) K :=
-    deltaForm stdEmbFin ((stdSpace E n).weightRep κ e) (1 : K →* ℂ) c.out
+    deltaForm stdEmbFin ((stdSpace E n).weightRep κ e) (1 : K →* ℂ) g
   have h_zero : (mkQ S ∘ₗ δ) ∘ₗ (A (.id _)).mulVecLin = 0 := by
     -- For each `k > 0` some complex number has order `k`.
     have infinite : {z : ℂ | 0 < orderOf z}.Infinite := (Set.Ioi_infinite 0).preimage
@@ -266,12 +252,35 @@ lemma span_isShort_eq_top {K : Subgroup (Gf E n)} [IsLevel K] [Nonempty n]
         ‖f (y x)‖ ≤ 1 := (f.isOfFinOrder (by simpa using hy x)).norm_eq_one.le
     exact subset_span <| isShort_deltaForm free (fun p _ _ ↦ ev_int p y (norm_le _))
       fun σ ↦ ev_le σ y (norm_le _)
-  -- As `A` is invertible, every delta form at `c` lies in the span of the short forms.
+  -- As `A` is invertible, every delta form at `g` lies in the span of the short forms.
   have h_unit : IsUnit (A (.id ℂ)) := ((Group.isUnit _).map _).smul _
   have h_surj : Function.Surjective (A (.id ℂ)).mulVecLin :=
     mulVec_surjective_iff_isUnit.2 h_unit
   rw [← LinearMap.zero_comp (A (.id _)).mulVecLin, LinearMap.cancel_right h_surj] at h_zero
-  exact (Quotient.mk_eq_zero _).1 (LinearMap.congr_fun h_zero _)
+  exact (Quotient.mk_eq_zero _).1 (LinearMap.congr_fun h_zero v)
+
+seal Finset.sum in
+/-- Delta forms at the double cosets of a free level `K` span the level space. Taking short
+bases in the corresponding lattices makes each delta form a linear combination of forms integral
+at every p-adic embedding with conjugate squared Weyl norm at most `B`, provided
+`B ≥ (shortBasisConst E n N) ^ (6 * M)`. Here `N` is a positive integer in the different of `E`,
+and `M` bounds the contributions from the determinant factors and the Young diagrams. -/
+lemma span_isShort_eq_top {K : Subgroup (Gf E n)} [IsLevel K] [Nonempty n]
+    (free : ∀ g : Gf E n, classAut stdRatPoints K g = ⊥)
+    {N M : ℕ} [NeZero N] (hN_diff : ↑N ∈ differentIdeal ℤ (𝓞 E))
+    (hM : Fintype.card n * Fintype.card (InfinitePlace E) + boxes κ (Fintype.card n) ≤ M) {B : ℝ}
+    (hB : (shortBasisConst E n N : ℝ) ^ (6 * M) ≤ B) :
+    span ℂ {φ : levelSpace (algFormRep κ e) K | IsIntegralAndWeylNormSqLe B φ.val} = ⊤ := by
+  refine top_unique fun φ _ ↦ ?_
+  rw [← (freeLevelEquiv _ _ 1 free Quot.out_eq).left_inv φ]
+  refine sum_mem fun c _ ↦ ?_
+  choose Y hY_int hY_le using exists_short_basis_stdSpace (E := E) (n := n) hN_diff
+  have h_card : Fintype.card n ≤ shortBasisConst E n N := by
+    refine Nat.le_of_dvd (Nat.pos_of_neZero _) ?_
+    exact dvd_mul_of_dvd_right (dvd_pow (dvd_mul_left _ _) two_ne_zero) _
+  exact deltaForm_mem_span_isIntegralAndWeylNormSqLe free (Nat.cast_le.2 h_card) hM hB
+    (hY_int c.out) (fun τ ↦ hY_int (c.out ^ e τ))
+    (hY_le c.out) (fun τ ↦ hY_le (c.out ^ e τ)) _
 
 end New
 

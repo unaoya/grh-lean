@@ -297,7 +297,7 @@ lemma zetaFactorPhase_spec {a : 𝓞 (P.E s)} (ha : IsPrimitiveRoot a (P.q₁ s)
   let e := P.zetaFactorExponent s a
   have hea : P.zetaInt s ^ (2 * e + 1) = a := (zetaFactorExponent_spec ha).2
   let i := P.zetaInt s ^ (P.q₁ s / 4)
-  have h_four : 4 ∣ P.q₁ s := ((by norm_num : 4 ∣ 18480).trans P.dvd_q₀).mul_right _
+  have h_four : 4 ∣ P.q₁ s := ((by norm_num : 4 ∣ 1680).trans P.dvd_q₀).mul_right _
   have hi : IsPrimitiveRoot i 4 :=
     isPrimitiveRoot_zetaInt.pow NeZero.one_le (Nat.div_mul_cancel h_four).symm
   have hi_sq : i * i = -1 := by

@@ -45,10 +45,10 @@
 
 ## New
 
-- フォルダ 21、ファイル 654
-- 並び（土台 → 上）：`Setting` < `NumberTheory` < `YoungDiagram` < `AutomorphicForm` < `ThetaLift` < `PoincareMap` < `GoodTwists` < `ThetaFunction` < `ProductFormula` < `LinearAlgebra` < `Exchange` < `BesselPoincare` < `JetEstimates` < `UpperBound` < `LowerBound` < `Criterion` < `MainInequality` < `DiscreteSeries` < `ElementaryDivisors` < `Main` < `OneSidedBound`
-- フォルダの間の宣言の辺の重み 138267、うち逆向き 532（0.4%）
-- 逆向きの辺を持つファイル：32 / 654
+- フォルダ 21、ファイル 660
+- 並び（土台 → 上）：`Setting` < `NumberTheory` < `YoungDiagram` < `AutomorphicForm` < `ThetaLift` < `PoincareMap` < `GoodTwists` < `ProductFormula` < `ThetaFunction` < `LinearAlgebra` < `Exchange` < `JetEstimates` < `BesselPoincare` < `UpperBound` < `LowerBound` < `Criterion` < `MainInequality` < `DiscreteSeries` < `ElementaryDivisors` < `Main` < `OneSidedBound`
+- フォルダの間の宣言の辺の重み 139891、うち逆向き 534（0.4%）
+- 逆向きの辺を持つファイル：33 / 660
 
 逆向きの辺の多いフォルダの組（使う側 → 使われる側。並びでは使われる側が上）：
 
@@ -62,6 +62,7 @@
 | `New.AutomorphicForm` | `New.ProductFormula` | 30 |
 | `New.ThetaLift` | `New.JetEstimates` | 25 |
 | `New.UpperBound` | `New.ElementaryDivisors` | 6 |
+| `New.ProductFormula` | `New.LinearAlgebra` | 2 |
 | `New.BesselPoincare` | `New.DiscreteSeries` | 2 |
 | `New.LowerBound` | `New.DiscreteSeries` | 2 |
 | `New.AutomorphicForm` | `New.LinearAlgebra` | 1 |

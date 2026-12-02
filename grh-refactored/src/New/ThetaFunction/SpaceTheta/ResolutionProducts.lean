@@ -1,5 +1,6 @@
 module
 
+public import New.ThetaFunction.JetScale.Periods
 public import New.ThetaFunction.SpaceTheta.JetLines
 
 /-! # Theta functions of resolution products -/

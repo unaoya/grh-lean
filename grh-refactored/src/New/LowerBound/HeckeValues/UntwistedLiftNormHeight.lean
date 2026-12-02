@@ -4,12 +4,12 @@ public import New.LowerBound.RegularFamily.Statement
 public import New.ThetaLift.PairLifts.AlgebraicPart
 public import New.ThetaLift.PairLifts.AlgebraicPartIntegrality
 public import New.ThetaLift.PairLifts.AlgebraicPartJetBounds
-public import New.ProductFormula.Basic
+public import New.ProductFormula.PrimePadicIso
 
 /-!
-# Height of the normalized pair lift
+# Norm multiplier of a normalized pair lift
 
-The height bound obtained from the size and denominator estimates for the normalized pair lift.
+An explicit multiplier with separate archimedean and p-adic bounds.
 -/
 
 @[expose] public section
@@ -17,11 +17,11 @@ The height bound obtained from the size and denominator estimates for the normal
 noncomputable section
 
 /-!
-## Critical pairs with an empty row and the height of the squared norm of the lift
+## Critical pairs with an empty row and the squared norm of the lift
 
 * `New.Data.emptyRowPair_spec`: critical pairs with an empty row over a given character of weight
   zero.
-* `New.Data.heightLe_norm_normalizedPairLift_sq`: the height of the untwisted value of a main pair.
+* `New.Data.untwistedNormMultiplier`: an explicit multiplier for the norm of the untwisted main lift.
 * `New.Data.CriticalPair.IsMainPair.negWeight_sub_z_mem_Icc`: the range of the jet degrees of a main
   pair.
 -/
@@ -87,32 +87,44 @@ lemma CriticalPair.IsMainPair.negWeight_sub_z_mem_Icc {p : D.CriticalPair} {j : 
     (Nat.cast_le.2 (by omega : p.negWeight τ - p.z ≤ D.liftWeight j τ)).trans
       (D.liftWeight_le_weight_add (by linarith [hp.j_mem.2]) τ)⟩
 
-/-- Let `p = (ν, z)` be a main pair for `j`, with `m = D.m` the number of lifts, `r = D.r` the rank
-of the target and `t = 5 r`. Take the squared norm `‖φ‖²` of the normalized, untwisted lift of `ν`
-to `U(2 z)` as a constant family, indexed by the primes `p` with an isomorphism `ℂ ≃ ℚ̄_p`. Then it has
-height (`New.HeightLe`) at most `x ^ 33 + 8 f - ∑ τ, jetSize (κ τ)`. Here `x ^ 33` bounds the logarithm of the chosen group
-order times the square of the flat pair's denominator bound, and `8 f` bounds the difference of
-the two logarithmic errors, with `f` the number of infinite places. Further
-`κ τ = D.weight τ`, and `jetSize i = log i! + i log (M / Ω)` is the size of a derivative of order
-`i`, with `M = D.M` and `Ω = P.bigOmega D.towerExp`. -/
-lemma heightLe_norm_normalizedPairLift_sq {j : ℕ} {p : D.CriticalPair} (hp : p.IsMainPair j) :
-    HeightLe (D.x ^ 33 + 8 * D.f - ∑ τ : D.Φ, D.jetSize (D.weight τ)) fun _ : PrimePadicIso ↦
-      ‖normalizedPairLift hp.hasLiftRank TameChar.one‖ ^ 2 := by
-  -- Compare with the critical pair with an empty row `q = (υ ^ (-z), z)` of the same rank. The
-  -- multiplier is `q.integralAlgebraicPart / ‖φ‖²`: its product with `‖φ‖²` is
-  -- `q.integralAlgebraicPart`, integral at every prime, and in its conjugates the unknown constant
-  -- of `exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize` cancels.
-  obtain ⟨h_card : card (RankOneIndex p.z) = 2 * p.z, hz_two : 2 ≤ p.z⟩ := hp.hasLiftRank
-  have h_card_le : card (RankOneIndex p.z) ≤ D.t := by
-    have hz_le : p.z ≤ D.r := hp.z_mem.2
-    rw [h_card, Data.t]
-    lia
-  let q := D.emptyRowPair (RankOneIndex p.z) (by lia) h_card_le 1
-  have h_flat : q.HasEmptyRow (RankOneIndex p.z) :=
-    (D.emptyRowPair_spec _ _ h_card_le ⟨p.z, h_card⟩ 1).2
+/-- A main pair has rank at least four, as required by the empty-row pair. -/
+lemma four_le_card_mainPairRank {j : ℕ} {p : D.CriticalPair} (hp : p.IsMainPair j) :
+    4 ≤ card (RankOneIndex p.z) := by
+  obtain ⟨h_card, h_two⟩ := hp.hasLiftRank
+  omega
+
+/-- The rank of the main pair lies within the range of the empty-row construction. -/
+lemma card_mainPairRank_le_t {j : ℕ} {p : D.CriticalPair} (hp : p.IsMainPair j) :
+    card (RankOneIndex p.z) ≤ D.t := by
+  have hz_le := hp.z_mem.2
+  rw [hp.hasLiftRank.1, Data.t]
+  omega
+
+/-- The empty-row pair of trivial twist data at the rank of a supplied main pair. -/
+noncomputable def mainPairEmptyRow {j : ℕ} {p : D.CriticalPair} (hp : p.IsMainPair j) : D.CriticalPair :=
+  D.emptyRowPair (RankOneIndex p.z) (four_le_card_mainPairRank hp) (card_mainPairRank_le_t hp) 1
+
+/-- The comparison pair has the same rank as the main pair and has an empty row. -/
+lemma mainPairEmptyRow_hasEmptyRow {j : ℕ} {p : D.CriticalPair} (hp : p.IsMainPair j) :
+    (mainPairEmptyRow hp).HasEmptyRow (RankOneIndex p.z) :=
+  (D.emptyRowPair_spec _ _ (card_mainPairRank_le_t hp) ⟨p.z, hp.hasLiftRank.1⟩ 1).2
+
+/-- Divide the integral algebraic part of the untwisted empty-row pair by the squared norm
+of the untwisted main lift. This is the multiplier in `heightLe_norm_normalizedPairLift_sq`. -/
+noncomputable def untwistedNormMultiplier {j : ℕ} {p q : D.CriticalPair}
+    (hp : p.IsMainPair j) (hq : q.HasEmptyRow (RankOneIndex p.z)) : ℂ :=
+  q.integralAlgebraicPart hq.hasLiftRank .one /
+    (‖p.normalizedPairLift hp.hasLiftRank .one‖ : ℂ) ^ 2
+
+/-- The bound at infinity for the multiplier of the untwisted main lift. Taking the quotient
+cancels the common rank-dependent factor in the squared norms. -/
+lemma norm_map_untwistedNormMultiplier_le {j : ℕ} {p q : D.CriticalPair}
+    (hp : p.IsMainPair j) (h_flat : q.HasEmptyRow (RankOneIndex p.z)) (σ : ℂ ≃+* ℂ) :
+    ‖σ (untwistedNormMultiplier hp h_flat)‖ ≤
+      exp (D.x ^ 33 + 8 * D.f - ∑ τ : D.Φ, D.jetSize (D.weight τ)) := by
   let normSqP : ℂ := ‖normalizedPairLift hp.hasLiftRank .one‖ ^ 2
   let normSqQ : ℂ := ‖normalizedPairLift h_flat.2 .one‖ ^ 2
-  let mult : ℂ := q.integralAlgebraicPart h_flat.2 .one / normSqP
+  let mult := untwistedNormMultiplier hp h_flat
   have h_conj (σ : Gal(ℂ/P.K)) : log ‖σ mult‖ ≤ D.x ^ 33 + 8 * D.f - ∑ τ,
     D.jetSize (D.weight τ) := by
     obtain ⟨c, hc⟩ := exists_log_norm_map_norm_sq_normalizedPairLift_eq_add_sum_jetSize D
@@ -131,7 +143,7 @@ lemma heightLe_norm_normalizedPairLift_sq {j : ℕ} {p : D.CriticalPair} (hp : p
       Finset.sum_le_sum fun τ _ ↦ by simpa using D.jetSize_le_add (e := 0) (h_weight τ)
     have h_log_mult : log ‖σ mult‖ = log (D.chosenGroupOrder * q.denomBound ^ 2) +
         log ‖σ normSqQ‖ - log ‖σ normSqP‖ := by
-      simp [mult, normSqP, normSqQ, CriticalPair.integralAlgebraicPart, algPart_eq_norm_sq_div,
+      simp [mult, untwistedNormMultiplier, normSqP, normSqQ, CriticalPair.integralAlgebraicPart, algPart_eq_norm_sq_div,
         toAutChar_one_and_toTwist_one_and_Q_one,
         denomBound, log_mul, log_div,
         NeZero.ne]
@@ -139,18 +151,18 @@ lemma heightLe_norm_normalizedPairLift_sq {j : ℕ} {p : D.CriticalPair} (hp : p
       (log_le_iff_le_exp (by simp [h_flat, denomBound, NeZero.pos])).2
         (chosenGroupOrder_mul_denomBound_sq_le h_flat)
     linarith [hr₀_le h_flat]
-  -- The multiplier takes the whole bound at infinity, and nothing is lost at the primes.
-  refine .of_mul_le (H := mult) (α := D.x ^ 33 + 8 * D.f - ∑ τ, D.jetSize (D.weight τ)) (e := 0)
-    (by simp [mult, normSqP]) (fun σ ↦ ?_) (fun ι ↦ ?_) (by simp)
-  · -- `σ` has the same moduli as some `σ'` fixing `K`
-    let σ' := P.normPreservingAut σ
-    have hσ' := P.normPreservingAut_spec σ
-    exact (hσ' mult).trans_le (le_exp_of_log_le (h_conj σ'))
-  · -- `integralAlgebraicPart` at the trivial character is integral at every prime
-    have h_prod : mult * normSqP = q.integralAlgebraicPart h_flat.2 .one :=
-      div_mul_cancel₀ _ (by simp [normSqP])
-    change ‖ι.2 (mult * normSqP)‖ ≤ exp 0
-    simp [h_prod, norm_integralAlgebraicPart_one_le_one]
+  let σ' := P.normPreservingAut σ
+  have hσ' := P.normPreservingAut_spec σ
+  exact (hσ' mult).trans_le (le_exp_of_log_le (h_conj σ'))
+
+/-- The multiplier times the squared norm of the untwisted main lift is integral at every prime. -/
+lemma norm_padic_untwistedNormMultiplier_mul_norm_sq_le_one {j : ℕ} {p q : D.CriticalPair}
+    (hp : p.IsMainPair j) (hq : q.HasEmptyRow (RankOneIndex p.z)) (ι : PrimePadicIso) :
+    ‖ι.iso (untwistedNormMultiplier hp hq *
+      (‖p.normalizedPairLift hp.hasLiftRank .one‖ : ℂ) ^ 2)‖ ≤ 1 := by
+  rw [untwistedNormMultiplier, div_mul_cancel₀ _ (by simp)]
+  exact norm_integralAlgebraicPart_one_le_one hq.hasLiftRank ι.iso
+
 
 end New.Data
 

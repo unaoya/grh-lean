@@ -2,6 +2,7 @@ module
 
 public import Lib.GaloisRep.TaylorWiles
 public import New.GoodTwists.LiftRepresentations.RowsAndColumnsFromLabels
+public import New.GoodTwists.LiftRepresentations.AuxiliaryInertia
 public import New.ThetaLift.DescentPair.ChosenGLRep
 public import New.ThetaLift.DescentPair.AuxiliaryPair
 
@@ -431,6 +432,14 @@ noncomputable abbrev translationAtPlaces :
   ((stdSpace E n).formTranslation (O.columnCount, O.detExp)).comp
     (componentOn n O.places.toFinset)
 
+omit [WeilData E] in
+open scoped Classical in
+/-- On an element supported at the places of `O`, restricting the components leaves
+ordinary right translation unchanged. -/
+lemma translationAtPlaces_eq_formTranslation {k : Gf E n} (hk : k ∈ supportedOn n O.places) :
+    translationAtPlaces O k = (stdSpace E n).formTranslation (O.columnCount, O.detExp) k :=
+  congrArg (formTranslation _ _) (componentOn_places_eq_self hk)
+
 open scoped Classical in
 variable (O) in
 /-- A `(c, S)`-form, for labels `c` at the chosen places of the descent pair `O` and a set `S` of
@@ -472,15 +481,13 @@ theorem IsFormOfType.isRepOfType_normalisedRep [Nonempty n] {T : Set (FinPlace E
       (fun i : O.ChosenIndex ↦ scaledTypePoly O c i * (X - 1) ^ O.rankDiff)
       (Set.conjClosure Q ∪ S.conjClosure) (normalisedRep O R) := by
   classical
-  have h_transl (k : Gf E n) (hk : k ∈ supportedOn n O.places) : translationAtPlaces O k =
-      (stdSpace E n).formTranslation (O.columnCount, O.detExp) k :=
-    congrArg (formTranslation _ _) (componentOn_places_eq_self hk)
   -- The idempotent fixes `f ≠ 0`, so it does not kill `f`, and `f` has the labels made from `c`.
   have h_ne : (O.chosenGLRep (translationAtPlaces O)).asAlgebraHom (tupleIdem r c)
       ⟨f, hf.mem_levelSpace⟩ ≠ 0 := by
     simpa [hf.tupleIdem_apply] using hf.isEigenform.left
   refine Selmer.isRepOfType_normalisedRep h_star h_chosen hf.isEigenform h_att
-    (fun v h_exc h_not_chosen ↦ ?_) (hasProductLabel_of_tupleIdem_apply_ne_zero h_label h_transl h_ne)
+    (fun v h_exc h_not_chosen ↦ ?_) (hasProductLabel_of_tupleIdem_apply_ne_zero h_label
+      (fun _ ↦ translationAtPlaces_eq_formTranslation) h_ne)
   -- A place neither chosen nor exceptional avoids `S` and `O.places`, as does its conjugate.
   obtain ⟨hv, hv_star⟩ : v ∉ S ∪ O.places ∧ star v ∉ S ∪ O.places := by
     simpa only [Subtype.range_coe] using notMem_and_star_notMem_range_union_places
@@ -490,6 +497,28 @@ theorem IsFormOfType.isRepOfType_normalisedRep [Nonempty n] {T : Set (FinPlace E
   exact hf.mem_sphericalAt v hv hv_star
 
 open scoped Classical in
+/-- The forms in the descent level and character space fixed by the idempotent of the labels `c`. -/
+noncomputable def labelFixedForms (O : DescentPair E r n)
+    (c : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]) :
+    Submodule ℂ ((stdSpace E n).AlgebraicForm (O.columnCount, O.detExp)) :=
+  let π := translationAtPlaces O
+  let V := levelSpace π (levelOf O.placeAt (descentResidueLevel O.toLevelPlaces O.incl)) O.levelChar
+  let ρ : Module.End ℂ V := (O.chosenGLRep π).asAlgebraHom (tupleIdem r c)
+  (ρ.eqLocus 1).map V.subtype
+
+omit [WeilData E] in
+open scoped Classical in
+/-- A form belongs to the label-fixed space if it is the image of a form of the
+descent level and character fixed by the label idempotent. -/
+lemma mem_labelFixedForms_iff {c : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]}
+    {f : (stdSpace E n).AlgebraicForm (O.columnCount, O.detExp)} :
+    let π := translationAtPlaces O
+    let V := levelSpace π (levelOf O.placeAt (descentResidueLevel O.toLevelPlaces O.incl)) O.levelChar
+    let ρ : Module.End ℂ V := (O.chosenGLRep π).asAlgebraHom (tupleIdem r c)
+    f ∈ labelFixedForms O c ↔ ∃ u : V, ρ u = u ∧ u.val = f :=
+  Iff.rfl
+
+open scoped Classical in
 /-- The forms of the base level are those fixed by the label idempotent in the specified
 level and character space. The supplied group order is divisible by each class stabilizer order. -/
 noncomputable def baseLevelOfLabels [Nonempty n] (O : DescentPair E r n) (groupOrder : ℕ)
@@ -497,18 +526,17 @@ noncomputable def baseLevelOfLabels [Nonempty n] (O : DescentPair E r n) (groupO
     (h_aut : ∀ g : Gf E n,
       Nat.card (classAut (stdSpace E n).Γf (stdLevel E n) g) ∣ groupOrder) :
     BaseLevel (stdSpace E n) (O.columnCount, O.detExp) groupOrder :=
-  let F : Submodule ℂ (Gf E n → WeylIndex n O.columnCount → ℂ) :=
-    (stdSpace E n).AlgebraicForm (O.columnCount, O.detExp)
-  let π : Representation ℂ (Gf E n) F :=
-    ((stdSpace E n).formTranslation (O.columnCount, O.detExp)).comp
-      (componentOn n O.places.toFinset)
+  let F := (stdSpace E n).AlgebraicForm (O.columnCount, O.detExp)
+  let π := translationAtPlaces O
   let V : Submodule ℂ F :=
     levelSpace π (levelOf O.placeAt (descentResidueLevel O.toLevelPlaces O.incl)) O.levelChar
   let ρ : Module.End ℂ V := (O.chosenGLRep π).asAlgebraHom (tupleIdem r c)
-  let Y : Submodule ℂ F := (ρ.eqLocus 1).map V.subtype
+  let Y := labelFixedForms O c
   -- An operator that commutes with `π` on the maximal level commutes with `ρ`, so it keeps `Y`.
   have hY (T : Module.End ℂ F) (hT : ∀ k : stdLevel E n, Commute (π k) T) : Y ≤ Y.comap T := by
-    rintro _ ⟨u, h_fixed : ρ u = u, rfl⟩
+    intro f hf
+    obtain ⟨u, h_fixed : ρ u = u, rfl⟩ := mem_labelFixedForms_iff.mp hf
+    apply mem_labelFixedForms_iff.mpr
     have hTu : T u.val ∈ V :=
       map_mem_levelSpace_of_commute u.property fun k ↦ hT ⟨k, levelOf_le_stdLevel k.property⟩
     have h_comm : (ρ ⟨T u.val, hTu⟩).val = T (ρ u).val :=
@@ -560,14 +588,8 @@ lemma baseLevelOfLabels_spec [Nonempty n] {T : Set (FinPlace E)}
   -- Let `π` act on forms through the components at the places `O.places` only. The space `Y`
   -- consists of the forms with the level and character of `O` under `π` that the idempotent `ρ` of
   -- the labels `c` fixes.
-  let F : Submodule ℂ (Gf E n → WeylIndex n O.columnCount → ℂ) :=
-    (stdSpace E n).AlgebraicForm (O.columnCount, O.detExp)
-  let π : Representation ℂ (Gf E n) F :=
-    ((stdSpace E n).formTranslation (O.columnCount, O.detExp)).comp
-      (componentOn n O.places.toFinset)
-  have hπ (k : Gf E n) (hk : k ∈ supportedOn n O.places) :
-      π k = (stdSpace E n).formTranslation (O.columnCount, O.detExp) k :=
-    congrArg (formTranslation _ _) (componentOn_places_eq_self hk)
+  let F := (stdSpace E n).AlgebraicForm (O.columnCount, O.detExp)
+  let π := translationAtPlaces O
   let V : Submodule ℂ F :=
     levelSpace π (levelOf O.placeAt (descentResidueLevel O.toLevelPlaces O.incl)) O.levelChar
   let ρ : Module.End ℂ V := (O.chosenGLRep π).asAlgebraHom (tupleIdem r c)
@@ -581,11 +603,12 @@ lemma baseLevelOfLabels_spec [Nonempty n] {T : Set (FinPlace E)}
       rw [coe_asAlgebraHom_chosenGLRep_apply, toSmoothForm_typeProjection]
       simp only [π, u, MonoidHom.comp_apply]
     rw [IsLiftSetting.typeProjection_eq_self_of_mem_range hy] at h_proj
-    exact ⟨⟨u, Subtype.ext h_proj, rfl⟩, toSmoothForm_mem_levelSpace_repOff B rfl y⟩
+    exact ⟨mem_labelFixedForms_iff.mpr ⟨u, Subtype.ext h_proj, rfl⟩,
+      toSmoothForm_mem_levelSpace_repOff B rfl y⟩
   · -- The system `x` contains a nonzero form `u` in `Y`, an eigenform to which `x.galRep` is
     -- attached.
     rintro K _ U hU x ⟨f, ⟨hx, hf⟩, hf_ne⟩
-    obtain ⟨u, hu, rfl⟩ : ∃ u : V, ρ u = u ∧ u.val = f := hf.left
+    obtain ⟨u, hu, rfl⟩ := mem_labelFixedForms_iff.mp hf.left
     have h_eig : IsEigenform u.val.val x.heckePolyAt := x.isEigenform hx hf_ne
     have h_att : GaloisRep.Attached x.heckePolyAt x.galRep := x.attached_galRep hx hf_ne
     -- Off `range U`, the places of `O` and their conjugates, `u` has maximal level.
@@ -601,7 +624,8 @@ lemma baseLevelOfLabels_spec [Nonempty n] {T : Set (FinPlace E)}
     exact ⟨h_form.isRepOfType_normalisedRep h_star h_chosen h_bad h_range
         h_label hQ (forall_mem_range.2 hU) h_att,
       normalisedRep_quadratic_on_inertia (fun _ hv ↦ h_bad (.inl hv)) hQ h_range
-        h_char h_trivial h_nontrivial h_tame h_eig h_att (hasTwistParahoricType_levelSpace hπ u)⟩
+        h_char h_trivial h_nontrivial h_tame h_eig h_att (hasTwistParahoricType_levelSpace
+          (fun _ ↦ translationAtPlaces_eq_formTranslation) u)⟩
 
 end TypeOfForm
 

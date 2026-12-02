@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaFunction.TightFrames.ShortVectors
+public import New.ThetaFunction.TightFrames.UnitLinearForm
 public import New.NumberTheory.Fields.ChosenPlaces
 
 /-!

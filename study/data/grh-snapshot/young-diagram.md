@@ -99,11 +99,11 @@
 | `rowSizeSum` | YoungDiagram.RowSize:91 | The sum of `s_∞ = D.jetSize` over the lengths of the first `n_j = D.n j` rows, at all infinite places `τ`, of the Young diagrams of the weight of the lift from `X_j` to `X_{j+1}`. |
 | `columnsY` | YoungDiagram.WeightColumns:51 | The number of columns of height `h` at `τ` of the weight on `Y_m`, for `h < n_m - 1` (see `weightY_eq`): the kept columns of height `h`, and the columns of height `h + 1` of the weight on `X_m` that are not kept. |
 
-### 2. 図形に依存する宣言（推移的）：388（New 388、New 全体 11768 の 3%）
+### 2. 図形に依存する宣言（推移的）：386（New 386、New 全体 11847 の 3%）
 
 | フォルダ（New） | 図形に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
-| `ThetaLift.UpperRow` | 65 | 145 | 45% |
+| `ThetaLift.UpperRow` | 65 | 147 | 44% |
 | `AutomorphicForm.SourceForms` | 54 | 87 | 62% |
 | `UpperBound.Divisibility` | 35 | 79 | 44% |
 | `UpperBound.Seesaw` | 25 | 104 | 24% |
@@ -111,7 +111,7 @@
 | `ThetaLift.LowerRow` | 18 | 61 | 30% |
 | `BesselPoincare.LocalBesselSystems` | 14 | 29 | 48% |
 | `UpperBound.Size` | 14 | 19 | 74% |
-| `LowerBound.ChainDeterminants` | 13 | 149 | 9% |
+| `LowerBound.ChainDeterminants` | 12 | 147 | 8% |
 | `BesselPoincare.FrameMass` | 10 | 21 | 48% |
 | `BesselPoincare.AmplitudeBlocks` | 9 | 9 | 100% |
 | `YoungDiagram.TruncatedDiagramCounts` | 9 | 16 | 56% |
@@ -127,7 +127,7 @@
 | `Main` | 5 | 5 | 100% |
 | `BesselPoincare.GoodTypes` | 4 | 4 | 100% |
 | `OneSidedBound` | 4 | 9 | 44% |
-| `LowerBound.AuxiliaryFormSpanning` | 4 | 8 | 50% |
+| `LowerBound.AuxiliaryFormSpanning` | 4 | 7 | 57% |
 
 ### 3. 証明の主な部品は図形と一般論に依存するか
 
@@ -149,7 +149,7 @@
 | 下界 C | `integral_forms_long_of_signedIndexAtLe` | ○ | ○ | 303 |
 | 主不等式 | `star_inequality` | ○ | ○ | 318 |
 
-### 4. 一般論 `Lib.GLn.SchurModule` を直接使う New の宣言：859
+### 4. 一般論 `Lib.GLn.SchurModule` を直接使う New の宣言：864
 
 | フォルダ | 数 |
 |---|---:|
@@ -159,10 +159,10 @@
 | `AutomorphicForm.SourceForms` | 54 |
 | `LowerBound.ComparisonOperators` | 46 |
 | `ThetaLift.UpperRow` | 43 |
-| `GoodTwists.AuxiliaryHecke` | 35 |
+| `GoodTwists.AuxiliaryHecke` | 36 |
 | `LinearAlgebra.LeviSchur` | 34 |
 | `LowerBound.ComparisonGeometry` | 34 |
-| `GoodTwists.LiftRepresentations` | 28 |
+| `GoodTwists.LiftRepresentations` | 31 |
 | `LowerBound.FalseLifts` | 24 |
 | `UpperBound.Seesaw` | 22 |
 | `ElementaryDivisors.Pairing` | 22 |
@@ -172,7 +172,7 @@
 | `PoincareMap.Series` | 20 |
 | `GoodTwists.Denominators` | 19 |
 | `ThetaLift.LowerRow` | 16 |
-| `JetEstimates.Divisibility` | 15 |
+| `AutomorphicForm.General` | 15 |
 
-よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（1803）、`SchurOrthogonality`（193）、`GramMatrix`（141）、`SchurMatrix`（125）、`WeightRepresentation`（49）、`WeylKernel`（48）、`SchurNorm`（19）、`TensorModel`（17）、`Polarisation`（4）
+よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`Basic`（1808）、`SchurOrthogonality`（193）、`GramMatrix`（141）、`SchurMatrix`（125）、`WeightRepresentation`（50）、`WeylKernel`（48）、`SchurNorm`（19）、`TensorModel`（17）、`Polarisation`（4）
 

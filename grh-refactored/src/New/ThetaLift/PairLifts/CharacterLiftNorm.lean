@@ -12,7 +12,7 @@ public import New.YoungDiagram.RegularParameters.CompatibleDiagramBoxes
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.DualPair.GaloisLaw
-public import New.ThetaFunction.TightFrames.ShortVectors
+public import New.NumberTheory.Fields.CyclotomicFrames
 public import New.NumberTheory.Fields.SplitLevel.SquarefreeIdeles
 public import New.AutomorphicForm.Spaces.GradedLattices
 public import New.ThetaLift.Chains.AdmissibleTranslateCombinations

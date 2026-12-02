@@ -4,14 +4,14 @@ public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.LowerBound.ComparisonOperators.OperatorHeight
 
 /-!
-# The cost of one lift: a height bound for Z_j(1)/Z_j(ξ^j)
+# Normalized reciprocal of a single lift determinant
 
 The comparison operators `U_ϑ = n_Aut hk² glue_ϑ glue_ϑ*` take lifts to forms orthogonal to the
 false lifts. A tight frame of integral tuples writes them as sums of operators of rank one, so they
 keep integrality away from `Q` and `U_1` is short (`IsComparisonOperator`). The product
 `Z_j (ϑ) det (pr U_ϑ)` depends on the twist `ϑ` only through Hecke values. Eigenvalue bounds control
-the denominator of `det (pr U_ϑ)` at `ι` and the conjugates of `det (pr U_1)`; this bounds the
-height of `Z_j (1) / Z_j (ξ_ι ^ j)`, for m-fold twists `ξ_ι`.
+the denominator of `det (pr U_ϑ)` at `ι` and the conjugates of `det (pr U_1)`, giving the two
+bounds for the normalized reciprocal.
 
 Notions from other files:
 * `D : Data P` fixes a CM field `E = D.E`, weights at its infinite places, a level, and the ranks:
@@ -52,78 +52,94 @@ open scoped ComplexOrder
 
 variable {P : Parameters} {D : Data P}
 
-/-- Assemble the archimedean bound of the fixed denominator and the projection bounds at each
-finite place into a height bound for the quotient. -/
-private lemma heightLe_det_liftCompression_div {j : D.LiftIndex}
-    {U : ∀ ϑ : D.Twist, End ℂ (D.descentPair ϑ j).FormV} (hU : IsComparisonOperator j U)
-    {θ : PrimePadicIso → D.MFoldTwist}
-    (h_coprime : ∀ ι : PrimePadicIso, (ι.prime : ℕ).Coprime (θ ι).normQ)
-    (h_ne : (liftCompression U 1).det ≠ 0) {β : ℕ → ℝ} {B : ℝ}
-    (h_local : ∀ ι : PrimePadicIso, D.ClearsProjection ι.iso ((θ ι).powTwist j) j (β ι.prime))
-    (h_sum : ∀ T : Finset ℕ, (∀ p ∈ T, p.Prime) → ∑ p ∈ T, β p ≤ B) :
-    let d := finrank ℂ (D.GoodForm (D.spaceW j))
-    HeightLe (d * (3 * (D.f * D.m * D.b * D.logB ^ 2)) + d * (D.r * B))
-      fun ι : PrimePadicIso ↦ (liftCompression U ((θ ι).powTwist j)).det / (liftCompression U 1).det := by
-  intro d
-  refine HeightLe.of_mul_le (e := fun p : ℕ ↦ d * (D.r * β p)) h_ne
-    hU.norm_map_det_liftCompression_le (fun ι ↦ ?_) fun T hT ↦ ?_
-  · simpa only [mul_div_cancel₀ _ h_ne] using
-      hU.norm_padic_det_liftCompression_le ((θ ι).powTwist j) ι (h_coprime ι) (h_local ι)
-  · grw [← mul_sum, ← mul_sum, h_sum T hT]
-
 /-- The logarithmic errors from the comparison determinant and the Hecke-value ratios
 for one lift, per dimension. -/
 noncomputable def liftDeterminantRatioLogError (D : Data P) : ℝ :=
   (3 * (D.f * D.m * D.b * D.logB ^ 2) + D.r * D.projectionDenominatorLogBudget) +
     (10 * D.m * D.x₁ + D.k * D.mainPairInverseRatioLogError)
 
-/-- The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `HasPrimewiseTwistBounds`, the ratio
-`Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d (liftDeterminantRatioLogError - k directionAmount)`.
-Here `d = D.targetDim` is the dimension of the good forms, `k = D.k = D.r + 1 - D.m`,
-and `directionAmount = D.directionAmount` is the sum over the infinite places `σ`, of
-weight `κ = D.weight σ`, of `D.jetSize κ = log κ! + κ log (M / Ω)`, the size of a derivative of
-order `κ`, less the prime sum `D.primeSum κ σ` that measures its divisibility. -/
-lemma heightLe_liftDeterminant_ratio {θ : PrimePadicIso → D.MFoldTwist} (hθ : D.HasPrimewiseTwistBounds θ D.regularRatioLogBound
-      D.regularProjectionLogBound D.mainPairProjectionPairingLogBound)
-    (j : D.LiftIndex) :
-    HeightLe (D.targetDim * (D.liftDeterminantRatioLogError - D.k * D.directionAmount))
-      fun ι : PrimePadicIso ↦ D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j := by
-  -- The ratio is `det (pr U_ξ) / det (pr U_1)` times the `d`-th power of the inverse ratio of
-  -- Hecke values.
-  have hβ_sum (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) :
-      ∑ p ∈ T, D.regularProjectionLogBound p ≤ D.projectionDenominatorLogBudget :=
-    (D.sum_regularProjectionLogBound_le T hT).trans D.regularProjectionLogSumBound_le_projectionDenominatorLogBudget
-  rw [D.targetDim_eq_finrank_goodForm_spaceW j]
-  obtain ⟨bases, h_bases⟩ := D.exists_shortRowBases
-  obtain ⟨L, hL⟩ := exists_gluingLattices j
-  have hU : IsComparisonOperator j (comparisonOp (bases := bases) j L) := isComparisonOperator_comparisonOp (bases := bases) (h_bases := h_bases) j L hL
-  set d : ℕ := finrank ℂ (D.GoodForm (D.spaceW j))
-  let C := comparisonDet j (comparisonOp (bases := bases) j L)
-  obtain ⟨hC, h_cancel⟩ := hU.comparisonDet_spec
-  set A : ℝ := D.f * D.m * D.b * D.logB ^ 2
-  let Δ (ϑ : D.Twist) : ℂ := (liftCompression (comparisonOp (bases := bases) j L) ϑ).det
-  have h_ratio : ∀ ϑ : D.Twist, heckeValueProd j ϑ / heckeValueProd j 1 ≠ 0 := hU.ratio_ne_zero
-  have hΔ_ne (ϑ : D.Twist) : Δ ϑ ≠ 0 :=
-    right_ne_zero_of_mul ((h_cancel ϑ).trans_ne (mul_ne_zero hC (pow_ne_zero d (h_ratio ϑ))))
-  have h_height : HeightLe (d * (3 * A) + d * (D.r * D.projectionDenominatorLogBudget))
-      fun ι : PrimePadicIso ↦ Δ ((θ ι).powTwist j) / Δ 1 :=
-    heightLe_det_liftCompression_div (θ := θ) hU hθ.coprime (hΔ_ne 1)
-      (fun ι ↦ (hθ.hasDenominatorsLe j ι).clearsProjection) hβ_sum
-  refine (h_height.mul ((heightLe_inv_heckeValueProd_div hθ j).pow d)).mono ?_ fun ι ↦ ?_
-  · dsimp only [liftDeterminantRatioLogError, A]
-    ring_nf
-    exact le_rfl
-  · set ρ : ℂ := heckeValueProd j ((θ ι).powTwist j) / heckeValueProd j 1
-    have h_twist : D.liftDeterminant (θ ι) j * Δ ((θ ι).powTwist j) = C * ρ ^ d :=
-      h_cancel ((θ ι).powTwist j)
-    have h_trivial : D.liftDeterminant 1 j * Δ 1 = C := by
-      rw [liftDeterminant, mFoldTwist_one_pow]
-      exact (h_cancel 1).trans (by simp [C, (div_ne_zero_iff.1 (h_ratio 1)).2])
-    have hρ : ρ ≠ 0 := h_ratio ((θ ι).powTwist j)
-    have h_eq : D.liftDeterminant 1 j / D.liftDeterminant (θ ι) j =
-        Δ ((θ ι).powTwist j) / Δ 1 * ρ⁻¹ ^ d := by
-      rw [eq_div_of_mul_eq (hΔ_ne _) h_twist, eq_div_of_mul_eq (hΔ_ne _) h_trivial, inv_pow]
-      field [hΔ_ne, pow_ne_zero d hρ]
-    rw [h_eq, Pi.mul_apply, Pi.pow_apply]
+/-- The normalized reciprocal for a lift: the compression determinant times the normalized
+Hecke reciprocal to the target dimension. Its two factors replace the height packaging in
+`heightLe_liftDeterminant_ratio`. -/
+noncomputable def normalizedLiftVolumeReciprocal (j : D.LiftIndex)
+    (U : ∀ ϑ : D.Twist, End ℂ (D.descentPair ϑ j).FormV)
+    (G : ↥(heckeMainIndices D) → D.Twist → ℂ) (ϑ : D.Twist) : ℂ :=
+  (liftCompression U ϑ).det * normalizedHeckeValueReciprocal j G ϑ ^ D.targetDim
+
+/-- Multiplying the reciprocal by the squared lift determinant cancels the twist dependence. -/
+lemma normalizedLiftVolumeReciprocal_mul_normDet_sq (j : D.LiftIndex)
+    {U : ∀ ϑ : D.Twist, End ℂ (D.descentPair ϑ j).FormV}
+    (hU : IsComparisonOperator j U) (G : ↥(heckeMainIndices D) → D.Twist → ℂ)
+    (hG : ∀ (a : ↥(heckeMainIndices D)) (ϑ : D.Twist),
+      G a ϑ * (heckeMainPair j a).ratio ϑ = G a 1) (ϑ : D.Twist) :
+    normalizedLiftVolumeReciprocal j U G ϑ * ((D.goodLift ϑ j).normDet : ℂ) ^ 2 =
+      comparisonDet j U * (∏ a ∈ (heckeMainIndices D).attach, G a 1) ^ (2 * D.targetDim) := by
+  have h_one : heckeValueProd j 1 ≠ 0 := (div_ne_zero_iff.1 (hU.ratio_ne_zero 1)).2
+  have h_hecke : normalizedHeckeValueReciprocal j G ϑ * (heckeValueProd j ϑ / heckeValueProd j 1) =
+      (∏ a ∈ (heckeMainIndices D).attach, G a 1) ^ 2 := by
+    rw [← mul_div_assoc, normalizedHeckeValueReciprocal_mul_heckeValueProd j G hG,
+      mul_div_cancel_right₀ _ h_one]
+  have h_comparison :
+      ((D.goodLift ϑ j).normDet : ℂ) ^ 2 * (liftCompression U ϑ).det =
+        comparisonDet j U * (heckeValueProd j ϑ / heckeValueProd j 1) ^ D.targetDim := by
+    simpa only [← D.targetDim_eq_finrank_goodForm_spaceW j] using hU.comparisonDet_spec.2 ϑ
+  calc _ = (((D.goodLift ϑ j).normDet : ℂ) ^ 2 * (liftCompression U ϑ).det) *
+        normalizedHeckeValueReciprocal j G ϑ ^ D.targetDim := by
+        unfold normalizedLiftVolumeReciprocal
+        ac_rfl
+    _ = comparisonDet j U * (normalizedHeckeValueReciprocal j G ϑ *
+        (heckeValueProd j ϑ / heckeValueProd j 1)) ^ D.targetDim := by
+        rw [h_comparison, mul_assoc, mul_comm ((heckeValueProd j ϑ / heckeValueProd j 1) ^ D.targetDim),
+          ← mul_pow]
+    _ = _ := by rw [h_hecke, ← pow_mul]
+
+lemma normalizedLiftVolumeReciprocal_one_ne_zero (j : D.LiftIndex)
+    {U : ∀ ϑ : D.Twist, End ℂ (D.descentPair ϑ j).FormV}
+    (hU : IsComparisonOperator j U) (G : ↥(heckeMainIndices D) → D.Twist → ℂ)
+    (hG : ∀ (a : ↥(heckeMainIndices D)) (ϑ : D.Twist),
+      G a ϑ * (heckeMainPair j a).ratio ϑ = G a 1)
+    (hG_ne : ∀ a : ↥(heckeMainIndices D), G a 1 ≠ 0) :
+    normalizedLiftVolumeReciprocal j U G 1 ≠ 0 := by
+  have h_prod : (∏ a ∈ (heckeMainIndices D).attach, G a 1) ≠ 0 :=
+    prod_ne_zero_iff.2 fun a _ ↦ hG_ne a
+  exact left_ne_zero_of_mul ((normalizedLiftVolumeReciprocal_mul_normDet_sq j hU G hG 1).trans_ne
+    (mul_ne_zero hU.comparisonDet_spec.1 (pow_ne_zero _ h_prod)))
+
+/-- The archimedean bound for the normalized lift reciprocal, with the trivial twist throughout. -/
+lemma norm_map_normalizedLiftVolumeReciprocal_one_le (j : D.LiftIndex)
+    {U : ∀ ϑ : D.Twist, End ℂ (D.descentPair ϑ j).FormV}
+    (hU : IsComparisonOperator j U) {G : ↥(heckeMainIndices D) → D.Twist → ℂ}
+    {α : ℝ} (σ : ℂ ≃+* ℂ) (hG : ∀ a : ↥(heckeMainIndices D), ‖σ (G a 1)‖ ≤ exp α) :
+    ‖σ (normalizedLiftVolumeReciprocal j U G 1)‖ ≤
+      exp (D.targetDim * (3 * (D.f * D.m * D.b * D.logB ^ 2) + D.k * α)) := by
+  have h_det := hU.norm_map_det_liftCompression_le σ
+  rw [← D.targetDim_eq_finrank_goodForm_spaceW j] at h_det
+  have h_value := norm_map_normalizedHeckeValueReciprocal_one_le j σ hG
+  rw [normalizedLiftVolumeReciprocal, map_mul, norm_mul, map_pow, norm_pow]
+  calc _ ≤ exp (D.targetDim * (3 * (D.f * D.m * D.b * D.logB ^ 2))) *
+        exp (D.k * α) ^ D.targetDim := by gcongr
+    _ = _ := by
+      rw [← exp_nat_mul, ← exp_add, mul_add]
+
+/-- At one place and one allowed twist, combine the projection bound and the Hecke bound. -/
+lemma norm_padic_normalizedLiftVolumeReciprocal_le (j : D.LiftIndex)
+    {U : ∀ ϑ : D.Twist, End ℂ (D.descentPair ϑ j).FormV}
+    (hU : IsComparisonOperator j U) {G : ↥(heckeMainIndices D) → D.Twist → ℂ}
+    (ι : PrimePadicIso) (ϑ : D.Twist) (hϑ : (ι.prime : ℕ).Coprime ϑ.normQ)
+    {β a ρ : ℝ} (h_clears : D.ClearsProjection ι.iso ϑ j β)
+    (hG : ∀ b : ↥(heckeMainIndices D), ‖ι.iso (G b ϑ)‖ ≤ exp a)
+    (h_ram : ∀ b ∈ heckeRamifiedIndices D,
+      ‖ι.iso ((heckeRamifiedPair j b).ratio ϑ (heckeRatioSign b))⁻¹‖ ≤ exp ρ) :
+    ‖ι.iso (normalizedLiftVolumeReciprocal j U G ϑ)‖ ≤
+      exp (D.targetDim * (D.r * β + D.k * a + 10 * D.m * ρ)) := by
+  have h_det := hU.norm_padic_det_liftCompression_le ϑ ι hϑ h_clears
+  rw [← D.targetDim_eq_finrank_goodForm_spaceW j] at h_det
+  have h_value := norm_padic_normalizedHeckeValueReciprocal_le j ι ϑ hϑ hG h_ram
+  rw [normalizedLiftVolumeReciprocal, map_mul, norm_mul, map_pow, norm_pow]
+  calc _ ≤ exp (D.targetDim * (D.r * β)) * exp (D.k * a + 10 * D.m * ρ) ^ D.targetDim := by gcongr
+    _ = _ := by
+      rw [← exp_nat_mul, ← exp_add]
+      congr 1
+      ring
 
 end New.Data

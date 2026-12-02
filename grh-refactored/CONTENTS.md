@@ -10,7 +10,7 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 ### Setting: The data: parameters, admissible data, magnitudes, constants of the CM curve
 
-- `New/Setting/FieldTower` (121): The field tower of the fixed parameters
+- `New/Setting/FieldTower` (123): The field tower of the fixed parameters
 - `New/Setting/FieldsAndPlaces` (174): The parameters q₀ and d, the field E = K(ζ), its infinite places and its roots of unity
 - `New/Setting/AdmissibleData` (143): Admissible data
 - `New/Setting/CyclotomicPlaceOrder` (12): The order on the infinite places of admissible data
@@ -50,11 +50,14 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 - `New/NumberTheory/Fields/AdelicMatrices` (16): Matrices over the finite adeles
 - `New/NumberTheory/Fields/AdelicNorms` (13): The integral component of an adelic extension
 - `New/NumberTheory/Fields/AdelicRepresentatives` (67): Rational representatives for finite adelic congruences
+- `New/NumberTheory/Fields/FiniteImageTrace` (53): Finite images and relative traces in the cyclotomic field
+- `New/NumberTheory/Fields/CyclotomicFrames` (531): Tight frames in `𝔞₀`
 - `New/NumberTheory/Fields/FrequencySums` (248): Sums over frequencies
 - `New/NumberTheory/Fields/FrobeniusCycleArithmetic` (98): Arithmetic of a cycle of ring maps
 - `New/NumberTheory/Fields/IntegralMatrixScaling` (37): Integrality after scaling matrix rows and columns
 - `New/NumberTheory/Fields/ModulusCardinality` (17): Cardinality of a residue ring modulo an ideal
 - `New/NumberTheory/Fields/PrimePartners` (23): Partner places at powers of a prime
+- `New/NumberTheory/Fields/QuadraticPrimeValuations` (122): Valuations at primes of an imaginary quadratic field
 
 **`Fields/ChosenPlaces`**
 
@@ -87,7 +90,7 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 - `New/NumberTheory/Fields/SplitLevel/SquarefreeIdeles` (18): Split squarefree ideles
 - `New/NumberTheory/Fields/SplitLevel/ScalarFinAtPlace` (12): Local components of central scalars
 - `New/NumberTheory/Fields/SplitLevel/EmbeddedMatrices` (122): Matrices supported at split places and determinant characters
-- `New/NumberTheory/Fields/SplitLevel/ResidueData` (225): Direct and glued data on matrices at split places
+- `New/NumberTheory/Fields/SplitLevel/ResidueData` (249): Direct and glued data on matrices at split places
 
 **`LValues/TwistRatio`**
 
@@ -416,7 +419,7 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 **`Terms/Cutoffs`**
 
 - `New/PoincareMap/Terms/Cutoffs/ReducedPoints` (597): Eichler-type unipotent elements, colouring bounds and reduced points
-- `New/PoincareMap/Terms/Cutoffs/Packing` (371): Class cutoffs and counting frames in boxes
+- `New/PoincareMap/Terms/Cutoffs/Packing` (398): Class cutoffs and counting frames in boxes
 - `New/PoincareMap/Terms/Cutoffs/CutoffIntegral` (529): The Bessel kernel and the integral of a class cutoff over the real unipotent group
 - `New/PoincareMap/Terms/Cutoffs/AmplitudeSums` (667): Sums of amplitudes over blocks
 - `New/PoincareMap/Terms/Cutoffs/SecondMoment` (47): Second moments of amplitude blocks
@@ -604,7 +607,6 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 **`TwistRatios`**
 
-- `New/LowerBound/TwistRatios/TwistedValueHeightBound` (14): Height of a twisted value
 
 ### The main inequality and the last files
 

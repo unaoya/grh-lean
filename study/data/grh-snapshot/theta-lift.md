@@ -37,16 +37,16 @@
 | `liftKernel` | ThetaLift.UpperRow.ColumnLiftData:202 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
 | `liftAtN` | ThetaLift.UpperRow.LiftsAtLevelPrime:67 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
 
-### 2. 中心に依存する New の宣言（推移的）：255（New 全体 11768 の 2%）
+### 2. 中心に依存する New の宣言（推移的）：260（New 全体 11847 の 2%）
 
 | フォルダ（New） | 中心に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
 | `ThetaLift.PairLifts` | 63 | 162 | 39% |
-| `ThetaLift.UpperRow` | 46 | 145 | 32% |
+| `ThetaLift.UpperRow` | 46 | 147 | 31% |
 | `UpperBound.Divisibility` | 25 | 79 | 32% |
 | `LowerBound.AuxiliaryForms` | 23 | 358 | 6% |
-| `LowerBound.RegularFamily` | 19 | 189 | 10% |
-| `LowerBound.HeckeValues` | 14 | 43 | 33% |
+| `LowerBound.HeckeValues` | 21 | 67 | 31% |
+| `LowerBound.RegularFamily` | 19 | 188 | 10% |
 | `ThetaLift.Chains` | 14 | 85 | 16% |
 | `ThetaLift.Kernels` | 11 | 37 | 30% |
 | `UpperBound.Seesaw` | 11 | 104 | 11% |
@@ -55,13 +55,11 @@
 | `UpperBound.ProjectedPoincareIndex` | 5 | 7 | 71% |
 | `OneSidedBound` | 4 | 9 | 44% |
 | `UpperBound.ProjectedPoincareNorm` | 2 | 6 | 33% |
-| `LowerBound.TwistRatios` | 1 | 1 | 100% |
 | `MainInequality.MainInequality` | 1 | 1 | 100% |
-| `LowerBound.AuxiliaryFormSpanning` | 1 | 8 | 12% |
+| `LowerBound.AuxiliaryFormSpanning` | 1 | 7 | 14% |
 | `UpperBound.TheoremASpanning` | 1 | 1 | 100% |
-| `LowerBound.LiftDeterminantHeight` | 1 | 3 | 33% |
 | `UpperBound.ProjectedPoincare` | 1 | 5 | 20% |
-| `LowerBound.TheoremC` | 1 | 1 | 100% |
+| `LowerBound.TheoremC` | 1 | 7 | 14% |
 
 ### 3. New の中の具体的な持ち上げ
 
@@ -71,10 +69,10 @@
 | 鎖 | `chain` | ThetaLift.Chains.LiftChains:55 | 17 | 67 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
 | 核の積 | `kernelProduct` | ThetaLift.Chains.LiftChains:181 | 7 | 46 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
 | 合成持ち上げ | `compositeLift` | ThetaLift.UpperRow.ColumnLiftData:352 | 16 | 29 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、主不等式 |
-| 下の鎖 | `lowerChain` | ThetaLift.LowerRow.RowChain:203 | 23 | 59 | A(a)、A(b)、下界 C、主不等式 |
-| ② の階数 1 の核 | `LValueData.liftKernel` | ThetaLift.PairLifts.CriticalCharacterPairLift:181 | 2 | 104 | ② 大きさ＝L 値、下界 C、主不等式 |
-| ② の持ち上げ | `LValueData.pairLift` | ThetaLift.PairLifts.CriticalCharacterPairLift:237 | 37 | 90 | ② 大きさ＝L 値、下界 C、主不等式 |
-| 行列式の側の持ち上げ | `DescentPair.thetaLift` | ThetaLift.DescentPair.ThetaLift:114 | 20 | 123 | ② 大きさ＝L 値、下界 C、主不等式 |
+| 下の鎖 | `lowerChain` | ThetaLift.LowerRow.RowChain:203 | 23 | 57 | A(a)、A(b)、下界 C、主不等式 |
+| ② の階数 1 の核 | `LValueData.liftKernel` | ThetaLift.PairLifts.CriticalCharacterPairLift:181 | 2 | 109 | ② 大きさ＝L 値、下界 C、主不等式 |
+| ② の持ち上げ | `LValueData.pairLift` | ThetaLift.PairLifts.CriticalCharacterPairLift:237 | 37 | 95 | ② 大きさ＝L 値、下界 C、主不等式 |
+| 行列式の側の持ち上げ | `DescentPair.thetaLift` | ThetaLift.DescentPair.ThetaLift:114 | 20 | 126 | ② 大きさ＝L 値、下界 C、主不等式 |
 
 ### 4. 証明の主な部品は中心と一般論に依存するか
 

@@ -729,7 +729,7 @@ noncomputable def IsMarked.markedFrobeniusCycle {P : Parameters} {D : Data P} {p
   sqrtPrime := integralSqrtPrime p
   prime := Fact.out
   five_le_P := (show 5 ≤ p by
-    have := P.thirteen_le_of_chiK_ne_one Fact.out hΛ.isSmallNonsplit.2
+    have := P.five_le_of_chiK_ne_one Fact.out hΛ.isSmallNonsplit.2
     lia).trans (Nat.le_self_pow hΛ.isExceptional.2.2.1.pos.ne' p)
   sqrtPrime_sq := Subtype.ext (complexSqrtPrime_sq p)
   frobenius_congr i := dvd_letterEmbedding_sub_pow hΛ.isExceptional.1 (hΛ.isSplit hl)

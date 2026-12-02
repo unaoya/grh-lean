@@ -34,46 +34,47 @@ flowchart TD
     end
     subgraph f1["NumberTheory.Fields"]
       o6[/"ChosenPlaces（1、52）"/]
-      o7[/"PrimePartners（1、33）"/]
-      o8[/"WeilData（1、86）"/]
+      o7[/"CyclotomicFrames（3、23）"/]
+      o8[/"PrimePartners（1、33）"/]
+      o9[/"WeilData（1、86）"/]
     end
     subgraph f2["NumberTheory.Size"]
-      o9[/"LocalPrimeSums（1、54）"/]
-      o10[/"NearPairs（2、52）"/]
-      o11[/"PartnerWeightSums（3、4）"/]
+      o10[/"LocalPrimeSums（1、54）"/]
+      o11[/"NearPairs（2、52）"/]
+      o12[/"PartnerWeightSums（3、4）"/]
     end
     subgraph f3["Setting"]
-      o12[/"AdmissibleData（19、71）"/]
-      o15[/"FieldTower（14、22）"/]
-      o16[/"FieldsAndPlaces（3、34）"/]
+      o13[/"AdmissibleData（19、71）"/]
+      o16[/"FieldTower（14、22）"/]
+      o17[/"FieldsAndPlaces（3、34）"/]
     end
     subgraph f4["Setting.CMConstants"]
-      o13[/"CMCurve（1、7）"/]
-      o14[/"VacuumCMConstants（1、11）"/]
+      o14[/"CMCurve（1、7）"/]
+      o15[/"VacuumCMConstants（1、11）"/]
     end
     subgraph f5["ThetaFunction"]
-      o20[/"IntegralVacuum（1、167）"/]
-      o21[/"LeastValuation（1、54）"/]
+      o21[/"IntegralVacuum（1、167）"/]
+      o22[/"LeastValuation（1、54）"/]
     end
     subgraph f6["ThetaFunction.CurveTheta"]
-      o17[/"Exponent（1、25）"/]
+      o18[/"Exponent（1、25）"/]
     end
     subgraph f7["ThetaFunction.General"]
-      o18[/"Copies（4、4）"/]
-      o19[/"CouplingNormalForm（6、12）"/]
+      o19[/"Copies（4、4）"/]
+      o20[/"CouplingNormalForm（6、12）"/]
     end
     subgraph f8["ThetaFunction.LeastValuation"]
-      o22[/"CoefficientBounds（6、14）"/]
-      o23[/"Couplings（19、76）"/]
+      o23[/"CoefficientBounds（6、14）"/]
+      o24[/"Couplings（19、76）"/]
     end
     subgraph f9["ThetaFunction.SpaceTheta"]
-      o24[/"VacuumData（2、158）"/]
+      o25[/"VacuumData（2、158）"/]
     end
     subgraph f10["ThetaFunction.ThetaProducts"]
-      o25[/"Resolution（5、8）"/]
+      o26[/"Resolution（5、8）"/]
     end
     subgraph f11["ThetaFunction.TightFrames"]
-      o26[/"ShortVectors（4、94）"/]
+      o27[/"UnitLinearForm（1、91）"/]
     end
   end
   a0 --> a4
@@ -121,6 +122,7 @@ flowchart TD
   NF -.-> o24
   NF -.-> o25
   NF -.-> o26
+  NF -.-> o27
 ```
 
 実線：正規形の側の中の依存（推移的な辺は省いた）。点線：正規形の側の宣言のどれかが、そのモジュールの入口を直接使う（どの宣言がどれを使うかは下の表）。二重枠が評価の頂点、丸が箱（正規形の存在定理と定義）、「性質：」は正規形の存在定理には届かず定義にだけ届く宣言（正規形を仮定にとる補題）。台形の括弧は（入口の数、入口から届く New の宣言の数。正規形の側は除く）。
@@ -192,6 +194,9 @@ flowchart TD
 | `norm_resolutionForms_le_one_of_tightFrame` | JetEstimates.Sharpness.ResolutionForms:195 | thm | 101 | _private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings |
 | `taylorScaleAt` | JetEstimates.Sharpness.ResolutionForms:52 | def | 91 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings |
 | `piM` | NumberTheory.Fields.ChosenPlaces:65 | def | 52 | sharpnessVacuumScale_spec、sharpnessVacuumScale_spec_of_degreeConditions |
+| `orbitFrameIndex` | NumberTheory.Fields.CyclotomicFrames:553 | def | 10 | sharpnessVacuumScale_spec_of_degreeConditions |
+| `orbitFramePair` | NumberTheory.Fields.CyclotomicFrames:563 | def | 22 | sharpnessVacuumScale_spec_of_degreeConditions |
+| `pairedOrbitIndex` | NumberTheory.Fields.CyclotomicFrames:568 | def | 23 | sharpnessVacuumScale_spec_of_degreeConditions |
 | `partner` | NumberTheory.Fields.PrimePartners:13 | def | 33 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot |
 | `instWeilDataE` | NumberTheory.Fields.WeilData:309 | def | 86 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、leastValLE_twelve_of_couplings、sharpnessVacuumScale_spec、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
 | `localPrimeSumTotal` | NumberTheory.Size.LocalPrimeSums:30 | def | 54 | sharpnessVacuumScale_spec、sharpnessVacuumScale_spec_of_degreeConditions |
@@ -222,23 +227,23 @@ flowchart TD
 | `cmCurve` | Setting.CMConstants.CMCurve:21 | def | 7 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot、leastValLE_twelve_of_couplings、sharpnessVacuumScale_spec_of_tightFrame |
 | `vacuumBoundConst` | Setting.CMConstants.VacuumCMConstants:25 | def | 11 | sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
 | `Parameters` | Setting.FieldTower:26 | inductive | 1 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot、leastValLE_twelve_of_couplings、sharpnessVacuumScale_spec、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
-| `E` | Setting.FieldTower:161 | def | 7 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot、leastValLE_twelve_of_couplings、sharpnessVacuumScale_spec、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
-| `K` | Setting.FieldTower:138 | def | 3 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、leastValLE_twelve_of_couplings、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
+| `E` | Setting.FieldTower:163 | def | 7 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot、leastValLE_twelve_of_couplings、sharpnessVacuumScale_spec、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
+| `K` | Setting.FieldTower:140 | def | 3 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、leastValLE_twelve_of_couplings、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
 | `d` | Setting.FieldTower:36 | def | 2 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot、leastValLE_twelve_of_couplings、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
-| `instAlgebraSubtypeComplexMemIntermediateFieldRatKE` | Setting.FieldTower:164 | def | 9 | sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
-| `instFieldE` | Setting.FieldTower:164 | def | 8 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot、leastValLE_twelve_of_couplings、sharpnessVacuumScale_spec、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
-| `instNumberFieldE` | Setting.FieldTower:164 | thm | 9 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot、leastValLE_twelve_of_couplings、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
+| `five_le_of_chiK_ne_one` | Setting.FieldTower:129 | thm | 15 | _private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings |
+| `instAlgebraSubtypeComplexMemIntermediateFieldRatKE` | Setting.FieldTower:166 | def | 9 | sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
+| `instFieldE` | Setting.FieldTower:166 | def | 8 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot、leastValLE_twelve_of_couplings、sharpnessVacuumScale_spec、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
+| `instNumberFieldE` | Setting.FieldTower:166 | thm | 9 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot、leastValLE_twelve_of_couplings、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
 | `instPrimeSevenModEight` | Setting.FieldTower:50 | thm | 6 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot、leastValLE_twelve_of_couplings、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
 | `q₀` | Setting.FieldTower:34 | def | 2 | sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
 | `q₁` | Setting.FieldTower:77 | def | 4 | sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
-| `thirteen_le_of_chiK_ne_one` | Setting.FieldTower:129 | thm | 15 | _private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings |
-| `Φ` | Setting.FieldTower:166 | def | 9 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot、leastValLE_twelve_of_couplings、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
+| `Φ` | Setting.FieldTower:168 | def | 9 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot、leastValLE_twelve_of_couplings、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
 | `l₀` | Setting.FieldTower:57 | def | 1 | sharpnessVacuumScale_spec |
 | `towerDeg` | Setting.FieldTower:70 | def | 1 | sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
 | `instCMTypeE` | Setting.FieldsAndPlaces:105 | def | 23 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot、leastValLE_twelve_of_couplings、sharpnessVacuumScale_spec、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
 | `instCommGroupΦ` | Setting.FieldsAndPlaces:69 | def | 20 | sharpnessVacuumScale_spec_of_degreeConditions |
 | `placeOfInt` | Setting.FieldsAndPlaces:92 | def | 32 | sharpnessVacuumScale_spec_of_degreeConditions |
-| `exponentCouplingCoefficient` | ThetaFunction.CurveTheta.Exponent:838 | def | 25 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot |
+| `exponentCouplingCoefficient` | ThetaFunction.CurveTheta.Exponent:775 | def | 25 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot |
 | `copySubst` | ThetaFunction.General.Copies:65 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
 | `padicInt_neg_one_sum_four_squares` | ThetaFunction.General.Copies:198 | thm | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
 | `sixSquareScales` | ThetaFunction.General.Copies:261 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
@@ -276,15 +281,12 @@ flowchart TD
 | `pairExponent` | ThetaFunction.LeastValuation.Couplings:193 | def | 1 | leastValLE_partnerDegree_of_isCouplingFamily |
 | `partnerDegree` | ThetaFunction.LeastValuation.Couplings:68 | def | 1 | _private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、leastValLE_partnerDegree_of_isCouplingFamily、leastValLE_six_of_isCouplingFamily |
 | `powerDegree` | ThetaFunction.LeastValuation.Couplings:64 | def | 1 | _private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、leastValLE_partnerDegree_of_isCouplingFamily、leastValLE_six_of_isCouplingFamily |
-| `intVacuum` | ThetaFunction.SpaceTheta.VacuumData:431 | def | 158 | sharpnessVacuumScale_spec、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
-| `vacuumScale` | ThetaFunction.SpaceTheta.VacuumData:416 | def | 157 | sharpnessVacuumScale_spec、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
+| `intVacuum` | ThetaFunction.SpaceTheta.VacuumData:432 | def | 158 | sharpnessVacuumScale_spec、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
+| `vacuumScale` | ThetaFunction.SpaceTheta.VacuumData:417 | def | 157 | sharpnessVacuumScale_spec、sharpnessVacuumScale_spec_of_degreeConditions、sharpnessVacuumScale_spec_of_tightFrame |
 | `thetaProd` | ThetaFunction.ThetaProducts.Resolution:176 | def | 1 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees、_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings、hasNormalForm_atRoot、leastValLE_partnerDegree_of_isCouplingFamily、leastValLE_six_of_isCouplingFamily |
 | `thetaProd_smul` | ThetaFunction.ThetaProducts.Resolution:230 | thm | 4 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot |
 | `IsIntegralAbove` | ThetaFunction.ThetaProducts.Resolution:68 | def | 1 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、hasNormalForm_atRoot |
 | `IsResolution` | ThetaFunction.ThetaProducts.Resolution:59 | def | 2 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、hasNormalForm_atRoot |
 | `daggerForms` | ThetaFunction.ThetaProducts.Resolution:154 | def | 2 | IsSharpnessLevel.hasNormalForm_resolutionForms_atRoot、hasNormalForm_atRoot |
-| `HasUnitLinearForm` | ThetaFunction.TightFrames.ShortVectors:606 | def | 91 | sharpnessVacuumScale_spec_of_degreeConditions |
-| `orbitFrameIndex` | ThetaFunction.TightFrames.ShortVectors:486 | def | 10 | sharpnessVacuumScale_spec_of_degreeConditions |
-| `orbitFramePair` | ThetaFunction.TightFrames.ShortVectors:496 | def | 22 | sharpnessVacuumScale_spec_of_degreeConditions |
-| `pairedOrbitIndex` | ThetaFunction.TightFrames.ShortVectors:501 | def | 23 | sharpnessVacuumScale_spec_of_degreeConditions |
+| `HasUnitLinearForm` | ThetaFunction.TightFrames.UnitLinearForm:14 | def | 91 | sharpnessVacuumScale_spec_of_degreeConditions |
 

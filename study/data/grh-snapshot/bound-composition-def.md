@@ -6,12 +6,12 @@
 
 | 頂点 | 側 | 閉包 |
 |---|---|---:|
-| `Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` | 上界 | 6112 |
-| `Data.signedIndexAtLe_projectedPoincare` | 上界 | 6999 |
+| `Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` | 上界 | 6113 |
+| `Data.signedIndexAtLe_projectedPoincare` | 上界 | 7004 |
 | `exists_few_translates_finrank_map_ge` | 上界 | 34 |
-| `Data.integral_forms_long_of_signedIndexAtLe` | 下界 | 21105 |
+| `Data.integral_forms_long_of_signedIndexAtLe` | 下界 | 21156 |
 
-上界の合併 8104、下界の合併 21105、上界だけ 1398、下界だけ 14399、共通 6706。
+上界の合併 8110、下界の合併 21156、上界だけ 1403、下界だけ 14449、共通 6707。
 
 ## 2. フォルダごと
 
@@ -35,19 +35,19 @@
 | Lib.SiegelWeil | 0 | 0 | 0 | 590 | 0 | 590 | 0 |
 | Lib.Speed | 2 | 2 | 0 | 2 | 0 | 0 | 2 |
 | Lib.Weil | 1059 | 905 | 0 | 1775 | 30 | 654 | 1121 |
-| New.AutomorphicForm | 111 | 147 | 0 | 142 | 110 | 86 | 56 |
+| New.AutomorphicForm | 112 | 147 | 0 | 154 | 110 | 97 | 57 |
 | New.DiscreteSeries | 0 | 0 | 0 | 310 | 0 | 310 | 0 |
-| New.ElementaryDivisors | 0 | 359 | 0 | 0 | 359 | 0 | 0 |
+| New.ElementaryDivisors | 0 | 358 | 0 | 0 | 358 | 0 | 0 |
 | New.Exchange | 0 | 0 | 0 | 449 | 0 | 449 | 0 |
-| New.GoodTwists | 0 | 0 | 0 | 1749 | 0 | 1749 | 0 |
+| New.GoodTwists | 0 | 0 | 0 | 1764 | 0 | 1764 | 0 |
 | New.JetEstimates | 14 | 69 | 0 | 92 | 67 | 76 | 16 |
-| New.LinearAlgebra | 0 | 133 | 28 | 35 | 161 | 35 | 0 |
-| New.LowerBound | 1 | 1 | 0 | 1451 | 0 | 1450 | 1 |
-| New.NumberTheory | 230 | 461 | 0 | 357 | 281 | 138 | 219 |
-| New.ProductFormula | 5 | 45 | 0 | 55 | 27 | 37 | 18 |
+| New.LinearAlgebra | 0 | 134 | 28 | 35 | 162 | 35 | 0 |
+| New.LowerBound | 1 | 1 | 0 | 1486 | 0 | 1485 | 1 |
+| New.NumberTheory | 243 | 533 | 0 | 442 | 284 | 153 | 289 |
+| New.ProductFormula | 5 | 45 | 0 | 44 | 27 | 26 | 18 |
 | New.Setting | 228 | 237 | 0 | 252 | 4 | 11 | 241 |
-| New.ThetaFunction | 112 | 298 | 0 | 506 | 6 | 146 | 360 |
-| New.ThetaLift | 127 | 228 | 0 | 490 | 158 | 410 | 80 |
+| New.ThetaFunction | 99 | 229 | 0 | 421 | 6 | 131 | 290 |
+| New.ThetaLift | 127 | 230 | 0 | 490 | 160 | 410 | 80 |
 | New.UpperBound | 26 | 92 | 0 | 0 | 109 | 0 | 0 |
 | New.YoungDiagram | 173 | 171 | 0 | 234 | 45 | 88 | 146 |
 

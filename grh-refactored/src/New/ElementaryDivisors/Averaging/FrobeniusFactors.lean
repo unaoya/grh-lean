@@ -1,6 +1,7 @@
 module
 
 public import New.ElementaryDivisors.Pieri.RootLemma
+public import New.LinearAlgebra.AdjugateConjugation
 public import New.LinearAlgebra.InterlacingGeometry.RootVectors
 
 /-!
@@ -175,14 +176,6 @@ def entryWeight (ℓ : ℕ) (a a' : Fin k) (i : ZMod N) (v : ZMod N × Fin k × 
   if v.1 = i then T.indexWeight ℓ a a' v.2.1
   else T.scaledIndexWeight ℓ a a' (v.1 - i).val v.2.1 - T.scaledIndexWeight ℓ a a' (v.1 - i).val
     v.2.2
-
-/-- The adjugate commutes with conjugation: if `A B = 1`, then `B adj(A M B) A = adj(M)`. -/
-lemma _root_.New.mul_adjugate_conj_mul {A B : Matrix (Fin k) (Fin k) R} (hAB : A * B = 1)
-    (M : Matrix (Fin k) (Fin k) R) : B * (A * M * B).adjugate * A = M.adjugate :=
-  calc B * (A * M * B).adjugate * A
-      = B * B.adjugate * M.adjugate * (A.adjugate * A) := by
-        simp only [adjugate_mul_distrib, mul_assoc]
-    _ = M.adjugate := by simp [mul_adjugate, adjugate_mul, smul_smul, ← det_mul, hAB]
 
 section
 

@@ -4,8 +4,8 @@
 
 ## 1. 名前空間の宣言
 
-- 宣言 40（定義 19、定理 21）
-- ファイル：`New.ProductFormula.TwistedLattice.Basic` 17、`New.ProductFormula.TwistedLattice.Index` 9、`New.ProductFormula.TwistedLattice.Covolume` 8、`New.ProductFormula.ProductFormula` 6
+- 宣言 39（定義 19、定理 20）
+- ファイル：`New.ProductFormula.TwistedLattice.Basic` 17、`New.ProductFormula.TwistedLattice.Index` 9、`New.ProductFormula.TwistedLattice.Covolume` 8、`New.ProductFormula.ProductFormula` 5
 - 定義：`TwistedLattice`、`·Coord`、`·CovolumeLe`、`·IndexAtLe`、`·IsAllowed`、`·SignedIndexAtLe`、`·Space`、`·conjCoord`、`·coord`、`·ctorIdx`、`·fintypeCoord`、`·gramMatrix`、`·innerProductSpace`、`·integralVectors`、`·lattice`、`·lift`、`·normSqAt`、`·normedAddCommGroup`、`·volume`
 
 ## 2. 名前空間の定理（行の順）
@@ -19,22 +19,21 @@
 | 49 | `·map_inner_lift_one` | ★ | `·inner_eq` |  |
 | 51 | `·posDef_gramMatrix` | ★ |  |  |
 | 53 | `·inner_eq` | ★ |  |  |
-| 57 | `·CovolumeLe.norm_map_det_gram_le` | ★ | `·map_inner_lift_one`、`·posDef_gramMatrix` |  |
-| 66 | `·volume_ne_zero` | ★ |  |  |
+| 57 | `·CovolumeLe.norm_map_det_gram_le` | ★ | `·map_inner_lift_one`、`·posDef_gramMatrix` | `Data.integral_forms_long_of_signedIndexAtLe` |
+| 62 | `·volume_ne_zero` |  |  |  |
 | 69 | `·mem_integralVectors` | ★ |  | `Data.mem_integralVectors_targetLattice`、`_private.ProductFormula.ProductFormula.0.·norm_padic_scaled_gram_le_of_signedIndexAtLe` |
-| 73 | `·norm_det_mul_det_gram_le_one` | ★ | `·norm_inner_le_one` |  |
+| 69 | `·norm_det_mul_det_gram_le_one` | ★ | `·norm_inner_le_one` |  |
 | 79 | `·IndexAtLe.mono` |  |  |  |
 | 80 | `·covolumeLe_of_normSqAt_le` | ★ | `·posDef_gramMatrix` | `star_inequality` |
-| 87 | `·norm_pow_mul_det_gram_le_of_complex_matrix` | ★ | `·norm_det_mul_det_gram_le_one` | `_private.ProductFormula.ProductFormula.0.·norm_padic_scaled_gram_le_of_signedIndexAtLe` |
+| 83 | `·norm_pow_mul_det_gram_le_of_complex_matrix` | ★ | `·norm_det_mul_det_gram_le_one` | `_private.ProductFormula.ProductFormula.0.·norm_padic_scaled_gram_le_of_signedIndexAtLe` |
 | 87 | `·SignedIndexAtLe.mono` | ★ |  | `star_inequality` |
-| 91 | `·CovolumeLe.sumElim` | ★ | `·covolumeLe_of_normSqAt_le`、`·posDef_gramMatrix` |  |
+| 91 | `·CovolumeLe.sumElim` | ★ | `·covolumeLe_of_normSqAt_le`、`·posDef_gramMatrix` | `Data.integral_forms_long_of_signedIndexAtLe` |
 | 94 | `·IndexAtLe.signedIndexAtLe_of_zpow_smul` | ★ |  | `Data.signedIndexAtLe_projectedPoincare` |
 | 126 | `·IndexAtLe.of_comp_equiv` | ★ |  |  |
 | 133 | `·IndexAtLe.sumElim` | ★ |  |  |
 | 141 | `·indexAtLe_of_colengthDvd` | ★ |  | `Data.signedIndexAtLe_projectedPoincare` |
 | 155 | `·indexAtLe_card_mul` | ★ | `·IndexAtLe.of_comp_equiv`、`·IndexAtLe.sumElim` | `Data.signedIndexAtLe_projectedPoincare` |
-| 159 | `·norm_padic_mul_det_gram_one_le_of_volume_mul_eq` |  |  |  |
-| 199 | `·covolume_add_index_nonneg_of_signedIndexAtLe` | ★ | `·CovolumeLe.norm_map_det_gram_le`、`·CovolumeLe.sumElim`、`·volume_ne_zero` | `Data.integral_forms_long_of_signedIndexAtLe` |
+| 156 | `·norm_padic_mul_det_gram_one_le_of_volume_mul_eq` | ★ |  | `Data.integral_forms_long_of_signedIndexAtLe` |
 
 ## 3. 名前空間の外で、主張に指定の定義が現れる宣言
 
@@ -51,7 +50,7 @@
 
 | 宣言 | 閉包 | うち New |
 |---|---:|---:|
-| `star_inequality` | 27808 | 11310 |
-| `Data.integral_forms_long_of_signedIndexAtLe` | 21357 | 6213 |
-| `Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` | 6543 | 1077 |
+| `star_inequality` | 27867 | 11369 |
+| `Data.integral_forms_long_of_signedIndexAtLe` | 21404 | 6260 |
+| `Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` | 6544 | 1078 |
 

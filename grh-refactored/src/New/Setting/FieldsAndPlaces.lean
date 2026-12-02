@@ -5,7 +5,7 @@ public import New.Setting.FieldTower
 /-!
 # The parameters q₀ and d, the field E = K(ζ), its infinite places and its roots of unity
 
-Fix a multiple `q₀` of `18480` and a prime `d ≡ q₀/2 - 1 mod q₀`. Let `K = ℚ(√-d)`, and let
+Fix a multiple `q₀` of `1680` and a prime `d ≡ q₀/2 - 1 mod q₀`. Let `K = ℚ(√-d)`, and let
 `E = K(ζ)` with `ζ` of order `q₁ = q₀ * towerDeg s`. The file counts the places, describes how they
 act on `ζ`, shows that every root of unity of `E` is a power of `ζ`, and writes norms from `E` to
 `K` as products over the embeddings `Φ v`. In the comments `c = ⌊log₃ s⌋ + 5`, so that
@@ -14,7 +14,7 @@ of `E`.
 
 ## Main definitions and results
 
-* `New.Parameters`: a multiple `q₀` of `18480` and a prime `d ≡ q₀/2 - 1 mod q₀`. Then `d ≡ 7 mod 8`
+* `New.Parameters`: a multiple `q₀` of `1680` and a prime `d ≡ q₀/2 - 1 mod q₀`. Then `d ≡ 7 mod 8`
   and `(p / d) = 1` for each prime `p ∣ q₁` (`New.Parameters.chiK_eq_one_of_dvd`).
 * `New.Parameters.irreducible_cyclotomic`: the cyclotomic polynomial of order `q₁` is irreducible
   over `K`, so `Gal(E/K) = (ℤ/q₁)ˣ`. `E` embeds in `ℚ(ζ_{q₁ d})`, hence is abelian over `ℚ`.
@@ -324,7 +324,7 @@ lemma zetaExponent_spec {y : P.E s} (hy : IsOfFinOrder y) :
 
 /-- The norm of `ζ` from `E` to `K` is `1`, as `q₁ ≠ 2`. -/
 lemma norm_zeta_eq_one : Algebra.norm P.K (ζ P s) = 1 := by
-  have h_le : 18480 ≤ P.q₁ s := Nat.le_of_dvd (NeZero.pos _) (P.dvd_q₀.mul_right _)
+  have h_le : 1680 ≤ P.q₁ s := Nat.le_of_dvd (NeZero.pos _) (P.dvd_q₀.mul_right _)
   exact isPrimitiveRoot_zeta.norm_eq_one (by omega) (P.irreducible_cyclotomic s)
 
 /-- Let `Φ v` be the embedding of `E` in `ℂ` chosen at the infinite place `v`: it induces `v` and

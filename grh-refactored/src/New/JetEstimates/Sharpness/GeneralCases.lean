@@ -135,7 +135,7 @@ private lemma leastValLE_twelve_of_largeInertDegrees (hlevel : IsSharpnessLevel 
       ((∑ τ, weightPrimeSum P.d p (partnerPerm P s p) W (W τ) τ) +
         2 * ∑ x : P.Φ s × Unit, (padicValNat p (lossProductAt h (l x)) : ℝ) -
         ∑ x : P.Φ s × Unit, (padicValNat p (l x)! : ℝ)) := by
-  have h13 : 13 ≤ p := P.thirteen_le_of_chiK_ne_one hp.out (by norm_num [h_inert])
+  have h_five : 5 ≤ p := P.five_le_of_chiK_ne_one hp.out (by norm_num [h_inert])
   let j (τ : P.Φ s) : ℕ := min ((l (τ, ()) - h) / p) (l (P.partner s p 1 τ, ()))
   have h_family : IsCouplingFamily (P.partner s p) univ 1 := by
     refine ⟨fun _ _ ↦ odd_one, fun τ _ τ₁ _ e' he' h_odd h_end ↦ ?_⟩
@@ -187,7 +187,7 @@ private lemma leastValLE_twelve_of_smallCouplings
     rcases T.eq_empty_or_nonempty with rfl | hT
     · simpa [α, β, v, powerDegree, partnerDegree] using leastValLE_zero
     have inert := h_inert hT
-    have h13 : 13 ≤ p := P.thirteen_le_of_chiK_ne_one hp.out h_nonsplit
+    have h_five : 5 ≤ p := P.five_le_of_chiK_ne_one hp.out h_nonsplit
     obtain ⟨ϖ, h_root⟩ := P.cmCurve.exists_formalParamScale (p := p)
     obtain ⟨hϖ, h_lam_unit, h_normal⟩ := hlevel.hasNormalForm_resolutionForms_atRoot hw inert h_root
     exact (P.cmCurve.leastValLE_six_of_isCouplingFamily inert (by lia)

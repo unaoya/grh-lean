@@ -6,7 +6,7 @@ public import Lib.General.NumberTheory.ImaginaryQuadraticField
 /-!
 # The field tower of the fixed parameters
 
-Fix a multiple `q₀` of `18480` and a prime `d ≡ q₀/2 - 1 mod q₀`. The quadratic field is
+Fix a multiple `q₀` of `1680` and a prime `d ≡ q₀/2 - 1 mod q₀`. The quadratic field is
 `K = ℚ(√-d)`, and at level `s` the field `E` is formed by adjoining a primitive root of order
 `q₁ = q₀ * towerDeg s` to `K`. The cyclotomic polynomial of this order is irreducible over `K`.
 The embedding into the cyclotomic field of order `q₁ d` makes `E` abelian over `ℚ`.
@@ -23,7 +23,7 @@ section Parameters
 open NumberField Polynomial IsCyclotomicExtension jacobiSym InfinitePlace IsAlgClosed cyclotomic
   NeZero IsMulCommutative
 
-/-- The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with
+/-- The fixed parameters: a multiple `q₀` of `1680 = 16 · 3 · 5 · 7` and a prime `d` with
 `d ≡ q₀/2 - 1 mod q₀`. The congruence is stated as: `q₀` divides `2 (d + 1)` but not `d + 1`.
 The first part forces `q₀ ≠ 0`; as `q₀` is even, it says that `q₀/2` divides `d + 1`, and the
 second part says that the quotient is odd. The exponent `ε` of the scales is not a field: it enters
@@ -34,8 +34,8 @@ structure New.Parameters where
   q₀ : ℕ
   /-- The prime `d` with `K = ℚ(√-d)`. -/
   d : ℕ
-  /-- `q₀` is a multiple of `18480 = 16 · 3 · 5 · 7 · 11`. -/
-  dvd_q₀ : 18480 ∣ q₀
+  /-- `q₀` is a multiple of `1680 = 16 · 3 · 5 · 7`. -/
+  dvd_q₀ : 1680 ∣ q₀
   /-- `d` is prime. -/
   d_prime : d.Prime
   /-- `d ≡ q₀/2 - 1 mod q₀`, stated as: `q₀` divides `2 (d + 1)` but not `d + 1`. -/
@@ -77,9 +77,9 @@ lemma _root_.New.towerDeg_eq (s : ℕ) : towerDeg s = 3 * l₀ s * 2 ^ s := by
 /-- The order `q₁ = q₀ * towerDeg s` of the root of unity `ζ` that generates `E` over `K`. -/
 abbrev q₁ : ℕ := P.q₀ * towerDeg s
 
-lemma two_dvd_q₀ : 2 ∣ P.q₀ := (by norm_num : 2 ∣ 18480).trans P.dvd_q₀
+lemma two_dvd_q₀ : 2 ∣ P.q₀ := (by norm_num : 2 ∣ 1680).trans P.dvd_q₀
 
-lemma three_dvd_q₀ : 3 ∣ P.q₀ := (by norm_num : 3 ∣ 18480).trans P.dvd_q₀
+lemma three_dvd_q₀ : 3 ∣ P.q₀ := (by norm_num : 3 ∣ 1680).trans P.dvd_q₀
 
 /-- Let `P : Parameters` consist of the modulus `q₀` and the prime `d ≡ q₀/2 - 1 mod q₀`. Every
 prime `p` dividing `P.q₁ s = q₀ * towerDeg s`, where `towerDeg s` is a power of `3` times `2 ^ s`,
@@ -100,9 +100,9 @@ lemma dvd_d_add_one_div_four_of_dvd_q₁ {p s : ℕ} (hp : p.Prime) (hp_dvd : p 
   · exact (hp.dvd_of_dvd_pow h_two).trans (by omega)
   · exact h_quot
 
-/-- The prime `d` exceeds `64`, as `2 (d + 1)` is a positive multiple of `q₀ ≥ 18480`. -/
+/-- The prime `d` exceeds `64`, as `2 (d + 1)` is a positive multiple of `q₀ ≥ 1680`. -/
 lemma sixty_four_lt_d : 64 < P.d := by
-  have h_le : 18480 ≤ 2 * (P.d + 1) := Nat.le_of_dvd (by omega)
+  have h_le : 1680 ≤ 2 * (P.d + 1) := Nat.le_of_dvd (by omega)
     (P.dvd_q₀.trans P.q₀_dvd_and_not_dvd.1)
   omega
 
@@ -126,11 +126,13 @@ lemma chiK_eq_one_of_dvd {p s : ℕ} (hp : p.Prime) (hp_dvd : p ∣ P.q₁ s) : 
           Int.mul_ediv_cancel_left _ four_ne_zero]
     _ = 1 := by rw [h_cast, mod_left' (Int.add_emod_right 1 _), one_left]
 
-/-- A prime that does not split in `K = ℚ(√-d)`, that is `χ_K(p) ≠ 1`, is at least `13`. -/
-lemma thirteen_le_of_chiK_ne_one {p : ℕ} (hp : p.Prime) (h_ne : chiK P.d p ≠ 1) : 13 ≤ p := by
-  -- Every prime below `13` divides `18480`, hence `q₀` and `q₁`.
+/-- A prime that does not split in `K = ℚ(√-d)`, that is `χ_K(p) ≠ 1`, is at least `5`. -/
+lemma five_le_of_chiK_ne_one {p : ℕ} (hp : p.Prime) (h_ne : chiK P.d p ≠ 1) : 5 ≤ p := by
+  -- Every prime below `5` divides `1680`, hence `q₀` and `q₁`.
   by_contra h_lt
-  have h_dvd : p ∣ 18480 := by interval_cases p <;> trivial
+  have h_dvd : p ∣ 1680 := by
+    have hp_two := hp.two_le
+    interval_cases p <;> trivial
   exact h_ne (P.chiK_eq_one_of_dvd hp (h_dvd.trans (P.dvd_q₀.mul_right (towerDeg 0))))
 
 /-! ### The fields `K` and `E` -/
@@ -147,7 +149,7 @@ def q₂ : ℕ := (P.q₀ * P.d) ^ (s + 6)
 `q₁ = q₀ * towerDeg s = q₀ * 3 ^ (⌊log₃ s⌋ + 5) * 2 ^ s` is the order of `ζ`, divides
 `q₂ = (q₀ d) ^ (s + 6)`. -/
 lemma q₁_mul_d_dvd_q₂ {P : Parameters} {s : ℕ} : q₁ P s * P.d ∣ P.q₂ s := by
-  have h_six : 3 * 2 ∣ P.q₀ * P.d := ((by norm_num : 3 * 2 ∣ 18480).trans P.dvd_q₀).mul_right _
+  have h_six : 3 * 2 ∣ P.q₀ * P.d := ((by norm_num : 3 * 2 ∣ 1680).trans P.dvd_q₀).mul_right _
   calc P.q₁ s * P.d = P.q₀ * P.d * (3 ^ (Nat.log 3 s + 5) * 2 ^ s) := mul_right_comm ..
     _ ∣ P.q₀ * P.d * (3 ^ (s + 5) * 2 ^ (s + 5)) := by grw [Nat.log_le_self, ← s.le_add_right 5]
     _ ∣ P.q₀ * P.d * (P.q₀ * P.d) ^ (s + 5) := by grw [← mul_pow, h_six]

@@ -6,7 +6,7 @@ public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.DualPair.GaloisLaw
 public import New.Setting.AdmissibleData
 public import New.ThetaFunction.SpaceTheta.VacuumData
-public import New.ThetaFunction.TightFrames.ShortVectors
+public import New.NumberTheory.Fields.CyclotomicFrames
 
 /-!
 # Galois conjugation of jets as a semilinear map

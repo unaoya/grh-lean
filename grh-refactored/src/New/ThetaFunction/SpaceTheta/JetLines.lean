@@ -1,7 +1,9 @@
 module
 
 public import New.ThetaFunction.General.JetRescaling
-public import New.ThetaFunction.TightFrames.Basic
+public import Lib.General.Algebra.IntegralPowerSeries
+public import Lib.General.Analysis.MeanValueAndTaylor
+public import Lib.Weil.ThetaExpansions.ThetaJets
 
 /-! # Jets of the theta function along lines -/
 

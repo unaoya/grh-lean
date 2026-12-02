@@ -1,5 +1,6 @@
 module
 
+public import New.NumberTheory.Fields.QuadraticPrimeValuations
 public import Lib.General.Algebra.SeriesCongruences
 public import New.ThetaFunction.CurveTheta.FrobeniusCongruence
 
@@ -122,20 +123,6 @@ lemma integralCoeffSeries_congruent {p : ℕ} [Fact p.Prime] {π : valRingCp p} 
 section Numbers
 variable {p : ℕ} [Fact p.Prime] {d : ℕ} [PrimeSevenModEight d]
 
-/-- For a prime `d ≡ 7` mod `8` the Legendre symbol `chiK d p = (p / d)` vanishes at `p = d`. -/
-lemma chiK_eq_zero_of_ramified (hd : p = d) : chiK d p = 0 :=
-  (chiK_cases d p).elim (·.2) fun h ↦ absurd hd h.1
-
-/-- Let `d ≡ 7` mod `8` be a prime. A prime `p` with Legendre symbol `chiK d p = (p / d) ≠ 1` is
-ramified in `ℚ(√-d)`, with norm `q_p = primeNorm d p = p`, or inert, with `(p / d) = -1` and
-`q_p = p²`. -/
-lemma ramified_or_inert (hp : chiK d p ≠ 1) :
-    p = d ∧ primeNorm d p = p ∨ p ≠ d ∧ chiK d p = -1 ∧ primeNorm d p = p ^ 2 := by
-  rcases chiK_cases d p with ⟨hd, h_zero⟩ | ⟨hd, h_split | h_inert⟩
-  · exact .inl ⟨hd, by simp [primeNorm, h_zero]⟩
-  · exact absurd h_split hp
-  · exact .inr ⟨hd, h_inert, by rw [primeNorm, ite_eq_left h_inert]⟩
-
 /-- At a non-split prime `p` (one with `chiK d p ≠ 1`), the degree `i₀ = leastFlatDegree d p` is
 less than `q_p - 1`, where `q_p = primeNorm d p`. -/
 lemma leastFlatDegree_lt (hp : chiK d p ≠ 1) : leastFlatDegree d p < primeNorm d p - 1 := by
@@ -177,28 +164,6 @@ lemma norm_piPrime_mul_pow_leastFlatDegree_div (hp : chiK d p ≠ 1) {ϖ : ℂ_[
   · have h_eq : (p : ℂ_[p]) * ϖ ^ (p + 1) / (p ^ 2 * (ϖ ^ (p + 1) / p)) = 1 := by field
     rw [leastFlatDegree, piPrime, ite_eq_right hpd_ne, ite_eq_right hpd_ne, hq, map_natCast,
       Nat.cast_pow, h_eq, norm_one]
-
-omit [PrimeSevenModEight d] in
-lemma piPrime_sq_of_ramified (hd : p = d) : ιₚ (piPrime d p) ^ 2 = -(p : ℂ_[p]) := by
-  rw [piPrime, ite_eq_left hd, map_I_mul_sqrt_sq, ← hd]
-
-/-- Let `d ≡ 7` mod `8` be a prime and `p` a prime that is non-split in `ℚ(√-d)`. Let
-`π_p = piPrime d p` be `√-d` if `p = d` and `p` otherwise, mapped to `ℂ_p` by the place `ιₚ`, and
-let `q_p = primeNorm d p` be the norm of a prime above `p`. For `n > 2` we have
-`‖π_p ^ n / q_p‖ ≤ ‖π_p‖`: the number `π_p ^ n / q_p` is `p ^ (n - 2)` if `p` is inert, and
-`-π_p ^ (n - 2)` if `p = d`. -/
-lemma norm_piPrime_pow_div_le (hp : chiK d p ≠ 1) {n : ℕ} (hn : 2 < n) :
-    ‖ιₚ (piPrime d p) ^ n / primeNorm d p‖ ≤ ‖ιₚ (piPrime d p)‖ := by
-  have hp0 : (p : ℂ_[p]) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
-  obtain ⟨k, rfl⟩ : ∃ k : ℕ, n = 2 + (k + 1) := ⟨n - 3, by omega⟩
-  have h_eq : ‖ιₚ (piPrime d p) ^ (2 + (k + 1)) / primeNorm d p‖ =
-      ‖ιₚ (piPrime d p)‖ ^ (k + 1) := by
-    rcases ramified_or_inert hp with ⟨hd, hq⟩ | ⟨hpd_ne, -, hq⟩
-    · -- Here `π_p ^ 2 = -p`.
-      simp [hq, pow_add, piPrime_sq_of_ramified hd, hp0]
-    · simp [hq, piPrime, hpd_ne, pow_add, hp0]
-  rw [h_eq]
-  exact pow_le_of_le_one (norm_nonneg _) (norm_piPrime_lt_one d).le k.succ_ne_zero
 
 end Numbers
 
@@ -601,27 +566,6 @@ end CMLattice
 section Reduction
 variable {p : ℕ} [Fact p.Prime] {d : ℕ} [PrimeSevenModEight d] [PadicPlace p]
 
-/-- The reduction map `𝒪 → 𝒪 / π_p`, where `𝒪 = valRingCp p` and `π_p = piPrimeInt d`. -/
-noncomputable abbrev reducePiPrime (d : ℕ) [PrimeSevenModEight d] :
-    valRingCp p →+* valRingCp p ⧸ Ideal.span {piPrimeInt d} :=
-  Ideal.Quotient.mk (Ideal.span {piPrimeInt d})
-
-lemma reducePiPrime_eq_iff {a b : valRingCp p} :
-    reducePiPrime d a = reducePiPrime d b ↔ piPrimeInt d ∣ a - b := by
-  rw [Ideal.Quotient.eq, Ideal.mem_span_singleton]
-
-/-- The ring `𝒪 / π_p` is nontrivial, because `π_p` has norm less than one. -/
-instance : Nontrivial (valRingCp p ⧸ Ideal.span {(piPrimeInt d : valRingCp p)}) := by
-  rw [Ideal.Quotient.nontrivial_iff, Ne, Ideal.span_singleton_eq_top,
-    isUnit_integer_iff_norm_eq_one]
-  exact (norm_piPrime_lt_one d).ne
-
-/-- The ring `𝒪 / π_p` has characteristic `p`, because `π_p` divides `p`. -/
-instance : CharP (valRingCp p ⧸ Ideal.span {(piPrimeInt d : valRingCp p)}) p := by
-  rw [CharP.charP_iff_prime_eq_zero Fact.out, ← map_natCast (reducePiPrime d),
-    Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton]
-  exact piPrimeInt_dvd_natCast d
-
 lemma map_reducePiPrime_eq_iff {F G : (valRingCp p)⟦X⟧} :
     F.map (reducePiPrime d) = G.map (reducePiPrime d) ↔ C (piPrimeInt d) ∣ F - G := by
   simp only [PowerSeries.ext_iff, coeff_map, reducePiPrime_eq_iff, C_dvd_iff_dvd_coeff, map_sub]
@@ -696,13 +640,6 @@ lemma CMLattice.norm_coeff_exponentSeries_eq_one {p : ℕ} [Fact p.Prime] {d : �
     _ = ‖p * coeff (p + 1) C.negLogTheta * ((p + 1 : ℕ) : ℂ_[p])‖ := by
       rw [h_exponent, norm_neg, norm_mul _ ((p + 1 : ℕ) : ℂ_[p]), h_unit, mul_one]
     _ = 1 := by rw [← h_deriv, C.norm_coeff_taylorVia_translatedX_eq_one h_inert]
-
-lemma isUnit_of_piPrimeInt_dvd_sub {a b : valRingCp p} (ha : IsUnit a)
-    (h_dvd : piPrimeInt d ∣ a - b) : IsUnit b := by
-  have h_local : IsLocalHom (reducePiPrime (p := p) d) :=
-    .of_surjective _ Ideal.Quotient.mk_surjective
-  rw [← isUnit_map_iff (reducePiPrime d), ← reducePiPrime_eq_iff.2 h_dvd]
-  exact ha.map _
 
 end Reduction
 

@@ -103,7 +103,7 @@ lemma map_traceElement_sub_pow_mul (hN : IsGalRepTwist N a) {R : Type*} [Ring R]
       (traceElement hN ((X - C ((Q.place j).q ^ t : EllAdicIntegers)) * H) (Q.frobData j).frob g)) =
       σ (heckeAction (traceElement hN ((X - 1) * H) (Q.frobData j).frob g)) := by
   let tr : EllAdicIntegers[X] →+ D.heckeAlgebra Q.place :=
-    .mk' (traceElement hN · (Q.frobData j).frob g) (by simp [traceElement, add_mul, add_def])
+    (traceElementLinear hN (Q.frobData j).frob g).toAddMonoidHom
   -- The two polynomials differ by a multiple of `q ^ t - 1`, and `σ` sends `q` to `1`.
   change σ (heckeAction (tr ((X - C ((Q.place j).q ^ t : EllAdicIntegers)) * H))) =
     σ (heckeAction (tr ((X - 1) * H)))

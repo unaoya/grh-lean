@@ -188,6 +188,74 @@ lemma extendedBesselChar_toPlaces_eq_reducedChar {T : Finset (FinPlace E)} [T.St
         div_mem (mem_latticeStabilizer_iff.mp l.prop).2 (unitaryLevel_le_unitaryLevel_one hul)
     exact h ⟨⟨k, hk_int⟩, hk_unip hu, (hF.reduction_eq_iff ⟨k, hk_int⟩ l).mpr hul⟩
 
+section ReductionFibers
+
+variable {T : Finset (FinPlace E)} [T.StarStable] [hInt : IntegralPlace (LocProd T)]
+
+/-- The local integral points with prescribed reduction. -/
+private noncomputable def localReductionFiber (g : S.ResidueGL) : Set (S.latticeMiddle (LocProd T)).G :=
+  {y | ∃ k : S.latticeStabilizer, S.reduction k = g ∧ S.toPlaces T k = y}
+
+omit ok [WeilData E] in
+private lemma localReductionFiber_subset (g : S.ResidueGL) :
+    S.localReductionFiber (T := T) g ⊆
+      unitaryLevel hInt.integers 1 (S.latticeMiddle (LocProd T)).splitGram := by
+  rintro _ ⟨k, -, rfl⟩
+  exact (mem_latticeStabilizer_iff.mp k.prop).2
+
+omit ok [WeilData E] in
+private lemma iUnion_localReductionFiber :
+    (⋃ g, S.localReductionFiber (T := T) g) =
+      unitaryLevel hInt.integers 1 (S.latticeMiddle (LocProd T)).splitGram := by
+  apply Set.Subset.antisymm
+  · exact Set.iUnion_subset (S.localReductionFiber_subset (T := T))
+  · intro y hy
+    have spec := S.integralOffLift_spec y
+    dsimp only at spec
+    let k : S.latticeStabilizer :=
+      ⟨integralOffLift y, mem_latticeStabilizer_iff.2 ⟨spec.2.1, spec.1.symm ▸ hy⟩⟩
+    exact Set.mem_iUnion.2 ⟨S.reduction k, k, rfl, spec.1⟩
+
+variable [Fact (S.ideleM⁻¹.val ∈ integralOff T)]
+  {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+    (finitePlaceHyperbolicPairs 𝔰)}
+
+omit ok [WeilData E] in
+private lemma localReductionFiber_eq_coset (hF : S.IsFillingData T F) (k : S.latticeStabilizer) :
+    S.localReductionFiber (T := T) (S.reduction k) =
+      ((S.toPlaces T k)⁻¹ * ·) ⁻¹' F.congruenceSubgroup := by
+  ext y
+  constructor
+  · rintro ⟨l, h_eq, rfl⟩
+    exact (hF.reduction_eq_iff k l).1 h_eq.symm
+  · intro hy
+    have h_y : y ∈ unitaryLevel hInt.integers 1 (S.latticeMiddle (LocProd T)).splitGram := by
+      simpa using mul_mem (mem_latticeStabilizer_iff.mp k.prop).2
+        (unitaryLevel_le_unitaryLevel_one (show (S.toPlaces T k)⁻¹ * y ∈ F.congruenceSubgroup from hy))
+    have h_union : y ∈ ⋃ g, S.localReductionFiber (T := T) g := by
+      rwa [S.iUnion_localReductionFiber]
+    obtain ⟨g, l, -, h_l⟩ := Set.mem_iUnion.1 h_union
+    exact ⟨l, ((hF.reduction_eq_iff k l).2 (by rw [h_l]; exact hy)).symm, h_l⟩
+
+omit ok [WeilData E] in
+private lemma localReductionFiber_pairwise (hF : S.IsFillingData T F) :
+    Pairwise (Function.onFun Disjoint (S.localReductionFiber (T := T))) := by
+  intro g g' hne
+  refine Set.disjoint_left.mpr ?_
+  rintro y ⟨k, rfl, rfl⟩ ⟨l, rfl, h_eq⟩
+  exact hne ((hF.reduction_eq_iff k l).2 (by rw [h_eq, inv_mul_cancel]; exact one_mem _))
+
+omit [WeilData E] in
+private lemma localReductionFiber_measurable_measure (hF : S.IsFillingData T F)
+    (g : S.ResidueGL) :
+    MeasurableSet (S.localReductionFiber (T := T) g) ∧
+      F.groupMeasure (S.localReductionFiber (T := T) g) = F.groupMeasure F.congruenceSubgroup := by
+  obtain ⟨k, rfl⟩ := ok.reduction_surjective g
+  rw [S.localReductionFiber_eq_coset hF k]
+  exact ⟨measurable_const_mul _ measurableSet_unitaryLevel, by simp⟩
+
+end ReductionFibers
+
 omit [WeilData E] in
 /-- Let `S` be admissible filling data for a unitary group `G` over the CM field `E`, and let
 `Ḡ = S.ResidueGL` be the product of the general linear groups over the residue fields at the chosen
@@ -215,43 +283,101 @@ lemma integral_extendedBesselChar_conj_eq {T : Finset (FinPlace E)} [T.StarStabl
         extendedBesselChar F.levelUnit (y * S.toPlaces T l * y⁻¹) ∂F.groupMeasure =
       F.groupMeasure.real (unitaryLevel hInt.integers 1 (S.latticeMiddle (LocProd T)).splitGram) •
         S.reducedCharMean (S.reduction l) := by
-  -- Translate `y` by a lift `σ s` of each `s` in `S.ResidueGL` and sum; the integrand becomes
-  -- constant.
   set K : Subgroup (U (S.latticeMiddle (LocProd T)).splitGram) :=
     unitaryLevel hInt.integers 1 (S.latticeMiddle (LocProd T)).splitGram
   let φ (y : (S.latticeMiddle (LocProd T)).G) : ℂ :=
     extendedBesselChar F.levelUnit (y * S.toPlaces T l * y⁻¹)
-  choose σ hσ using ok.reduction_surjective
-  have h_translate (g : S.ResidueGL) :
-      ∫ y in K, φ (S.toPlaces T (σ g) * y) ∂F.groupMeasure = ∫ y in K, φ y ∂F.groupMeasure := by
-    have h_mem : S.toPlaces T (σ g) ∈ K := (mem_latticeStabilizer_iff.mp (σ g).prop).2
-    rw [← (measurePreserving_mul_left F.groupMeasure _).setIntegral_image_emb
-      (measurableEmbedding_mulLeft _)]
-    simp [Set.preimage, mul_mem_cancel_left, h_mem]
-  have h_const (y : (S.latticeMiddle (LocProd T)).G) (hy : y ∈ K) :
-      ∑ g : S.ResidueGL, φ (S.toPlaces T (σ g) * y) =
-        Fintype.card S.ResidueGL * S.reducedCharMean (S.reduction l) := by
-    have spec := S.integralOffLift_spec y
-    dsimp only at spec
-    generalize S.integralOffLift y = k at spec
-    obtain ⟨rfl, hk_off, -⟩ := spec
-    lift k to S.latticeStabilizer using mem_latticeStabilizer_iff.2 ⟨hk_off, hy⟩
-    rw [← S.reducedCharMean_conj (S.reduction k), reducedCharMean, Fintype.card_mul_expect]
-    refine sum_congr rfl fun g _ ↦ ?_
-    -- The integrand is `extendedBesselChar F.levelUnit` at the integral element
-    -- `(σ g k) l (σ g k)⁻¹`.
-    simpa [φ, hσ, mul_assoc] using
-      S.extendedBesselChar_toPlaces_eq_reducedChar hF (σ g * k * l * (σ g * k)⁻¹)
-  refine mul_left_cancel₀ (a := (Fintype.card S.ResidueGL : ℂ)) (by simp) ?_
-  calc Fintype.card S.ResidueGL * ∫ y in K, φ y ∂F.groupMeasure
-      = ∑ g : S.ResidueGL, ∫ y in K, φ (S.toPlaces T (σ g) * y) ∂F.groupMeasure := by
-        simp only [h_translate, sum_const, card_univ, nsmul_eq_mul]
-    _ = ∫ y in K, ∑ g : S.ResidueGL, φ (S.toPlaces T (σ g) * y) ∂F.groupMeasure :=
-        (integral_finsetSum _ fun g _ ↦
-          ContinuousOn.integrableOn_compact unitaryLevel_open_compact.2 (by fun_prop)).symm
-    _ = Fintype.card S.ResidueGL * F.groupMeasure.real K • S.reducedCharMean (S.reduction l) := by
-        rw [setIntegral_congr_fun measurableSet_unitaryLevel h_const, setIntegral_const,
-          mul_smul_comm]
+  let C := S.localReductionFiber (T := T)
+  let χ (g : S.ResidueGL) : ℂ := S.reducedChar (g * S.reduction l * g⁻¹)
+  have h_cover : (⋃ g, C g) = K := S.iUnion_localReductionFiber
+  have h_meas (g : S.ResidueGL) : MeasurableSet (C g) :=
+    (S.localReductionFiber_measurable_measure hF g).1
+  have h_mass (g : S.ResidueGL) :
+      F.groupMeasure.real (C g) = F.groupMeasure.real F.congruenceSubgroup :=
+    congrArg ENNReal.toReal (S.localReductionFiber_measurable_measure hF g).2
+  have h_const (g : S.ResidueGL) : ∀ y ∈ C g, φ y = χ g := by
+    rintro _ ⟨k, rfl, rfl⟩
+    simpa [φ, χ, mul_assoc] using S.extendedBesselChar_toPlaces_eq_reducedChar hF (k * l * k⁻¹)
+  have h_integrable : IntegrableOn φ K F.groupMeasure :=
+    ContinuousOn.integrableOn_compact unitaryLevel_open_compact.2 (by fun_prop)
+  have h_volume : F.groupMeasure.real K =
+      (Fintype.card S.ResidueGL : ℝ) * F.groupMeasure.real F.congruenceSubgroup := by
+    have h_one : IntegrableOn (fun _ : (S.latticeMiddle (LocProd T)).G ↦ (1 : ℝ)) K F.groupMeasure :=
+      ContinuousOn.integrableOn_compact unitaryLevel_open_compact.2 continuousOn_const
+    simpa only [h_cover, setIntegral_const, smul_eq_mul, mul_one, h_mass, sum_const,
+      card_univ, nsmul_eq_mul] using
+      integral_iUnion_fintype h_meas (S.localReductionFiber_pairwise hF)
+        (fun g ↦ h_one.mono_set (S.localReductionFiber_subset g))
+  calc ∫ y in K, φ y ∂F.groupMeasure
+      = ∑ g, ∫ y in C g, φ y ∂F.groupMeasure := by
+        rw [← h_cover]
+        exact integral_iUnion_fintype h_meas (S.localReductionFiber_pairwise hF)
+          fun g ↦ h_integrable.mono_set (S.localReductionFiber_subset g)
+    _ = F.groupMeasure.real F.congruenceSubgroup • ∑ g, χ g := by
+      rw [Finset.smul_sum]
+      exact sum_congr rfl fun g _ ↦ by
+        rw [setIntegral_congr_fun (h_meas g) (h_const g), setIntegral_const, h_mass]
+    _ = F.groupMeasure.real K • S.reducedCharMean (S.reduction l) := by
+      rw [← Fintype.card_mul_expect χ]
+      simp only [h_volume, Complex.real_smul, Complex.ofReal_mul, Complex.ofReal_natCast,
+        reducedCharMean, χ]
+      ring
+
+/-- The squared norm of the finite conjugate mean is bounded by the local mass integral,
+using the reduction fibers of the integral subgroup. -/
+private lemma sum_norm_reducedCharMean_sq_le_of_isFillingData {T : Finset (FinPlace E)} [T.StarStable]
+    [Fact (S.ideleM⁻¹.val ∈ integralOff T)] (hT : T ⊆ S.chosenPlacesAndConj)
+    [hInt : IntegralPlace (LocProd T)]
+    {F : PlaceData (FinitePlaceOrthonormalIndex 𝔰) (S.latticeMiddle (LocProd T))
+      (finitePlaceHyperbolicPairs 𝔰)}
+    (hF : S.IsFillingData T F) :
+    ∑ s : S.ResidueGL, ‖S.reducedCharMean s‖ ^ 2 ≤ 2 := by
+  set K : Subgroup (U (S.latticeMiddle (LocProd T)).splitGram) :=
+    unitaryLevel hInt.integers 1 (S.latticeMiddle (LocProd T)).splitGram
+  let a (z : (S.latticeMiddle (LocProd T)).G) : ℂ := ∫ y in K,
+    extendedBesselChar F.levelUnit (y * z * y⁻¹) ∂F.groupMeasure
+  let C := S.localReductionFiber (T := T)
+  let ν := F.groupMeasure K
+  let μ := F.groupMeasure F.congruenceSubgroup
+  have h_meas (g : S.ResidueGL) : MeasurableSet (C g) :=
+    (S.localReductionFiber_measurable_measure hF g).1
+  have h_const (g : S.ResidueGL) : ∀ z ∈ C g, a z = ν.toReal • S.reducedCharMean g := by
+    rintro _ ⟨k, rfl, rfl⟩
+    exact S.integral_extendedBesselChar_conj_eq hF k
+  have h_coset (g : S.ResidueGL) : ∫⁻ z in C g, ‖a z‖ₑ ^ 2 ∂F.groupMeasure =
+      ‖ν.toReal • S.reducedCharMean g‖ₑ ^ 2 * μ := by
+    rw [setLIntegral_congr_fun (h_meas g) fun z hz ↦ by rw [h_const g z hz],
+      setLIntegral_const, (S.localReductionFiber_measurable_measure hF g).2]
+  have h_rank : 𝔰.n + 2 * 10 ^ 9 * 𝔰.n ^ 4 ≤ 𝔰.k := by
+    grind [S.pow_chain, Nat.le_self_pow (n := 4) (by norm_num) 𝔰.n]
+  have h_bound :
+      (∑ g : S.ResidueGL, ‖ν.toReal • S.reducedCharMean g‖ₑ ^ 2) * μ ≤ 2 * ν ^ 2 * μ :=
+    calc (∑ g : S.ResidueGL, ‖ν.toReal • S.reducedCharMean g‖ₑ ^ 2) * μ
+        = ∑' g, ∫⁻ z in C g, ‖a z‖ₑ ^ 2 ∂F.groupMeasure := by
+          simp only [h_coset, sum_mul, tsum_fintype]
+      _ = ∫⁻ z in ⋃ g, C g, ‖a z‖ₑ ^ 2 ∂F.groupMeasure :=
+        (lintegral_iUnion h_meas (S.localReductionFiber_pairwise hF) _).symm
+      _ ≤ F.massIntegral K := setLIntegral_le_lintegral ..
+      _ ≤ ν * μ * (ν + 2⁻¹ ^ 𝔰.n) :=
+          hF.massIntegral_le_main_add_error ⟨_, unitaryLevel_le_unitaryLevel_one, le_rfl⟩ le_rfl
+            IsLargeLatticeData.modulus_le_half h_rank (some (ValuationPairOps.locProd T))
+      _ ≤ 2 * ν ^ 2 * μ := by
+          grw [hF.inv_two_pow_le_groupMeasure (volume_integers_diff_intUnits_le hT)]
+          exact le_of_eq (by ring)
+  have hν_lt : ν ≠ ⊤ := hF.groupMeasure_ne_top le_rfl
+  have hμ_lt : μ ≠ ⊤ := hF.groupMeasure_ne_top unitaryLevel_le_unitaryLevel_one
+  have hμ_pos : 0 < μ.toReal :=
+    toReal_pos ((unitaryLevel_open_compact.1 (g := F.levelUnit)).measure_ne_zero _ (by simp)) hμ_lt
+  have hν_pos : 0 < ν.toReal :=
+    toReal_pos ((unitaryLevel_open_compact.1 (g := 1)).measure_ne_zero _ (by simp)) hν_lt
+  have h_real :
+      (ν.toReal ^ 2 * ∑ g, ‖S.reducedCharMean g‖ ^ 2) * μ.toReal ≤
+        (2 * ν.toReal ^ 2) * μ.toReal := by
+    simpa [toReal_sum, norm_smul_of_nonneg toReal_nonneg, mul_pow, ← mul_sum] using
+      toReal_mono (by simp [mul_eq_top, hν_lt, hμ_lt]) h_bound
+  exact le_of_mul_le_mul_left
+    (by simpa [mul_comm (2 : ℝ)] using le_of_mul_le_mul_right h_real hμ_pos)
+    (pow_pos hν_pos 2)
 
 /-- Let `S` be admissible filling data for a unitary group `G` over the CM field `E`, which carries
 Weil data, and let `Ḡ = S.ResidueGL` be the product of the general linear groups over the residue
@@ -281,55 +407,13 @@ lemma sum_sq_norm_integral_extendedBesselChar_conjugate_le {T : Finset (FinPlace
           extendedBesselChar F.levelUnit (y * S.toPlaces T (σ s) * y⁻¹) ∂F.groupMeasure‖ ^ 2 ≤
       2 * F.groupMeasure.real
         (unitaryLevel hInt.integers 1 (S.latticeMiddle (LocProd T)).splitGram) ^ 2 := by
-  set K : Subgroup (U (S.latticeMiddle (LocProd T)).splitGram) :=
-    unitaryLevel hInt.integers 1 (S.latticeMiddle (LocProd T)).splitGram
-  let a (z : (S.latticeMiddle (LocProd T)).G) : ℂ := ∫ y in K,
-    extendedBesselChar F.levelUnit (y * z * y⁻¹) ∂F.groupMeasure
-  -- `a` is constant on the cosets `C s = σ(s) K(M)`: `K` normalises `K(M)`, and `χ_M` is right
-  -- invariant under `K(M)`.
-  let C (s : ι) : Set (U (S.latticeMiddle (LocProd T)).splitGram) :=
-    ((S.toPlaces T (σ s))⁻¹ * ·) ⁻¹' F.congruenceSubgroup
-  have hC_meas (s : ι) : MeasurableSet (C s) := measurable_const_mul _ measurableSet_unitaryLevel
-  have ha_const (s : ι) : ∀ z ∈ C s, a z = a (S.toPlaces T (σ s)) := fun z hz ↦
-    setIntegral_congr_fun measurableSet_unitaryLevel fun y hy ↦ by
-      simpa using extendedBesselChar_mul_of_mem_unitaryLevel (y := y * S.toPlaces T (σ s) * y⁻¹)
-        (conj_mem_unitaryLevel hy hz)
-  -- The cosets are disjoint, since the `σ s` have different reductions.
-  have hC_disj : Pairwise (Function.onFun Disjoint C) := by
-    intro s t hst
-    refine Set.disjoint_left.mpr fun z hs ht ↦ hst <| hσ <| ?_
-    simpa [← hF.reduction_eq_iff, eq_comm] using div_mem hs.out ht.out
-  -- The integral of `|a|²` over these cosets is at most `massIntegral K = ∫ |a|²`; bound this by
-  -- `IsLargeLatticeData.massIntegral_le_main_add_error` with `Q = 2`, and by
-  -- `2⁻¹ ^ n ≤ groupMeasure(K)`.
-  have h_lintegral :
-      (∑ s : ι, ‖a (S.toPlaces T (σ s))‖ₑ ^ 2) * F.groupMeasure F.congruenceSubgroup ≤
-        2 * F.groupMeasure K ^ 2 * F.groupMeasure F.congruenceSubgroup := by
-    have h_coset (s : ι) : ∫⁻ z in C s, ‖a z‖ₑ ^ 2 ∂F.groupMeasure =
-        ‖a (S.toPlaces T (σ s))‖ₑ ^ 2 * F.groupMeasure F.congruenceSubgroup := by
-      rw [setLIntegral_congr_fun (hC_meas s) fun z hz ↦ by rw [ha_const s z hz]]
-      simp [C]
-    have h_rank : 𝔰.n + 2 * 10 ^ 9 * 𝔰.n ^ 4 ≤ 𝔰.k := by
-      grind [S.pow_chain, Nat.le_self_pow (n := 4) (by norm_num) 𝔰.n]
-    calc (∑ s : ι, ‖a (S.toPlaces T (σ s))‖ₑ ^ 2) * F.groupMeasure F.congruenceSubgroup
-        = ∑' s : ι, ∫⁻ z in C s, ‖a z‖ₑ ^ 2 ∂F.groupMeasure := by
-          simp only [h_coset, sum_mul, tsum_fintype]
-      _ = ∫⁻ z in ⋃ s, C s, ‖a z‖ₑ ^ 2 ∂F.groupMeasure := (lintegral_iUnion hC_meas hC_disj _).symm
-      _ ≤ F.massIntegral K := setLIntegral_le_lintegral ..
-      _ ≤ F.groupMeasure K * F.groupMeasure F.congruenceSubgroup * (F.groupMeasure K + 2⁻¹ ^ 𝔰.n) :=
-          hF.massIntegral_le_main_add_error ⟨_, unitaryLevel_le_unitaryLevel_one, le_rfl⟩ le_rfl
-            IsLargeLatticeData.modulus_le_half h_rank (some (ValuationPairOps.locProd T))
-      _ ≤ 2 * F.groupMeasure K ^ 2 * F.groupMeasure F.congruenceSubgroup := by
-          grw [hF.inv_two_pow_le_groupMeasure (volume_integers_diff_intUnits_le hT)]
-          exact le_of_eq (by ring)
-  -- Pass to real numbers and cancel `groupMeasure(K(M)) > 0`.
-  have h_pos : 0 < F.groupMeasure.real F.congruenceSubgroup :=
-    toReal_pos ((unitaryLevel_open_compact.1 (g := F.levelUnit)).measure_ne_zero _ (by simp))
-      (hF.groupMeasure_ne_top unitaryLevel_le_unitaryLevel_one)
-  refine le_of_mul_le_mul_right ?_ h_pos
-  simpa [toReal_sum, Measure.real] using
-    toReal_mono (by simp [mul_eq_top, K, hF.groupMeasure_ne_top unitaryLevel_le_unitaryLevel_one])
-      h_lintegral
+  simp only [S.integral_extendedBesselChar_conj_eq hF, norm_smul_of_nonneg measureReal_nonneg,
+    mul_pow, ← mul_sum]
+  rw [mul_comm (2 : ℝ)]
+  refine mul_le_mul_of_nonneg_left (le_trans ?_ (S.sum_norm_reducedCharMean_sq_le_of_isFillingData hT hF))
+    (sq_nonneg _)
+  exact sum_le_sum_of_injOn (fun s ↦ S.reduction (σ s)) hσ.injOn (subset_univ _)
+    (fun _ _ ↦ le_rfl) (fun _ _ _ ↦ sq_nonneg _)
 
 omit ok [WeilData E] in
 /-- Let `S` be filling data over the CM field `E`, with level primes `p₀`, `p₁` and, for each `p_i`,
@@ -361,8 +445,7 @@ unitriangular elements of `G`, read on their reductions in `Ḡ` and extended by
 the sum being over all `s` in `Ḡ`. -/
 theorem sum_norm_reducedCharMean_sq_le [ok : S.HasLevelAndSizeBounds] :
     ∑ s : S.ResidueGL, ‖S.reducedCharMean s‖ ^ 2 ≤ 2 := by
-  -- Work at the set `T` of the chosen places and their conjugates, with a lift `σ s` of each `s`.
-  choose σ hσ using ok.reduction_surjective
+  -- Work at the set `T` of the chosen places and their conjugates.
   let T : Finset (FinPlace E) := S.chosenPlacesAndConj
   have : T.StarStable := by
     refine ⟨fun w hw ↦ ?_⟩
@@ -375,22 +458,7 @@ theorem sum_norm_reducedCharMean_sq_le [ok : S.HasLevelAndSizeBounds] :
   have : Fact (S.ideleM⁻¹.val ∈ integralOff T) := ⟨S.inv_ideleM_mem_integralOff hT_mem⟩
   -- The product of the completions at `T` has a large lattice datum `F` of modulus `M`.
   obtain ⟨hInt, F, hF⟩ := S.exists_isFillingData T
-  set K : Subgroup (U (S.latticeMiddle (LocProd T)).splitGram) :=
-    unitaryLevel hInt.integers 1 (S.latticeMiddle (LocProd T)).splitGram
-  have hK_pos : 0 < F.groupMeasure.real K :=
-    toReal_pos ((unitaryLevel_open_compact.1 (g := 1)).measure_ne_zero _ (by simp))
-      (hF.groupMeasure_ne_top unitaryLevel_le_unitaryLevel_one)
-  -- The integrals in `sum_sq_norm_integral_extendedBesselChar_conjugate_le` are the measure of `K`
-  -- times `ψ_U^♮(s)`.
-  have h_sq : F.groupMeasure.real K ^ 2 * ∑ s, ‖S.reducedCharMean s‖ ^ 2 ≤
-      F.groupMeasure.real K ^ 2 * 2 := by
-    have h_inj : Function.Injective fun s : S.ResidueGL ↦ S.reduction (σ s) := fun s t hst ↦ by
-      simpa [hσ] using hst
-    simpa only [S.integral_extendedBesselChar_conj_eq hF, hσ,
-      norm_smul_of_nonneg measureReal_nonneg, mul_pow,
-      ← mul_sum, mul_comm (2 : ℝ)] using S.sum_sq_norm_integral_extendedBesselChar_conjugate_le
-        (T := T) subset_rfl hF h_inj
-  exact le_of_mul_le_mul_left h_sq (pow_pos hK_pos 2)
+  exact S.sum_norm_reducedCharMean_sq_le_of_isFillingData subset_rfl hF
 
 attribute [local instance low] Fintype.ofFinite in
 /-- **The trace.** Let `S` be admissible filling data for a unitary group `G` over the CM field `E`,

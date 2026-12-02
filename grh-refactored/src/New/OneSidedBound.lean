@@ -208,7 +208,7 @@ theorem eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 18
   let P : Parameters :=
     { q₀ := q₀
       d := d
-      dvd_q₀ := hq₀
+      dvd_q₀ := (by norm_num : 1680 ∣ 18480).trans hq₀
       d_prime := hd_prime.out
       q₀_dvd_and_not_dvd := dvd_two_mul_succ_and_not_dvd_succ (NeZero.pos q₀) (by omega) hd }
   -- It suffices to prove the bound with `7 δ` in place of `ε`, for `0 < δ < 1/100`.

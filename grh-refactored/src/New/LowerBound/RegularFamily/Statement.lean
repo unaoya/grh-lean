@@ -6,12 +6,12 @@ public import New.ThetaLift.DescentPair.ProjectionDenominators
 public import New.ThetaLift.SingleLifts.TwistGoodLifts
 public import New.NumberTheory.LValues.TwistRatio.CriticalPairRatio
 public import New.ThetaLift.PairLifts.CharacterLiftNorm
-public import New.ProductFormula.Basic
+public import New.ProductFormula.PrimePadicIso
 
 /-!
 # Good twist criteria
 
-Denominator and height bounds control the twists used in the determinant comparison.
+Denominator and inverse-ratio bounds control the twists used in the determinant comparison.
 -/
 
 @[expose] public section

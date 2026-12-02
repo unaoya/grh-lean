@@ -2,13 +2,13 @@
 
 根 `sharpnessVacuumScale_spec`（JetEstimates.Sharpness.AdmissibleData:342、29 行）。Sharpness.
 
-閉包：New の宣言 800（行数 8163）、Lib の宣言 3233。
+閉包：New の宣言 800（行数 8166）、Lib の宣言 3232。
 
 ### 根が直接使う部品
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `sharpnessVacuumScale_spec_of_degreeConditions` | JetEstimates.Sharpness.AdmissibleData:307 | 34 | 783 | 8007 | 3233 | 626 | 2941 | `Lib.Weil.Construction`（298）、`Lib.CM.Integrality`（266）、`Lib.ClassField.Places`（230）、`Lib.Adelic.FiniteAdeles`（186） | Sharpness with explicit local degree conditions and the multiplicative conjugate bound. |
+| `sharpnessVacuumScale_spec_of_degreeConditions` | JetEstimates.Sharpness.AdmissibleData:307 | 34 | 783 | 8010 | 3232 | 626 | 2940 | `Lib.Weil.Construction`（298）、`Lib.CM.Integrality`（266）、`Lib.ClassField.Places`（230）、`Lib.Adelic.FiniteAdeles`（186） | Sharpness with explicit local degree conditions and the multiplicative conjugate bound. |
 | `IsDegreeInWeightInterval.toSharpnessDegreeConditions` | JetEstimates.Sharpness.AdmissibleData:39 | 7 | 147 | 728 | 292 | 13 | 0 |  | The uniform degree window supplies the local conditions for the sharpness argument. |
 | `sharpnessVacuumConjugateBound_le` | JetEstimates.Sharpness.AdmissibleData:271 | 35 | 133 | 719 | 292 | 3 | 0 |  | Degrees at most `2 b` give the numerical exponential bound. |
 
@@ -22,8 +22,8 @@
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings` | JetEstimates.Sharpness.GeneralCases:168 | 55 | 397 | 4400 | 2007 | 4 | 0 |  |  |
-| `_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees` | JetEstimates.Sharpness.GeneralCases:132 | 35 | 374 | 4068 | 1990 | 14 | 1 | `Lib.CM.FormalGroup`（1） |  |
+| `_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_smallCouplings` | JetEstimates.Sharpness.GeneralCases:168 | 55 | 397 | 4403 | 2007 | 4 | 0 |  |  |
+| `_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_largeInertDegrees` | JetEstimates.Sharpness.GeneralCases:132 | 35 | 374 | 4071 | 1990 | 14 | 1 | `Lib.CM.FormalGroup`（1） |  |
 | `_private.New.JetEstimates.Sharpness.GeneralCases.0.New.leastValLE_twelve_of_split` | JetEstimates.Sharpness.GeneralCases:101 | 10 | 150 | 1354 | 1892 | 1 | 0 |  |  |
 | `CMLattice.LeastValLE.mono` | ThetaFunction.LeastValuation.CoefficientBounds:92 | 8 | 3 | 30 | 205 | 0 | 0 |  | If `val_n(ν) ≤ r` and `r ≤ r'`, then `val_n(ν) ≤ r'`, where `val_n(ν)` is the least valuation of a coefficient of degree `ν` in a product `∏ (H_c Θ)(z_c)` over `n` copies of the variables. |
 
@@ -64,7 +64,7 @@
 | `Lib.Weil.ThetaExpansions` | 108 |
 | `Lib.CM.FormalGroup` | 107 |
 | `Lib.Adelic.Unitary` | 102 |
-| `Lib.General.LinearAlgebra` | 99 |
+| `Lib.General.LinearAlgebra` | 98 |
 | `Lib.ClassField.Global` | 95 |
 | `Lib.General.Algebra` | 92 |
 

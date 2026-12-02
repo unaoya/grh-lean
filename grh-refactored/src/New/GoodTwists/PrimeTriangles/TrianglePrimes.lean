@@ -59,8 +59,8 @@ Notions from other files:
 
 Taylor–Wiles primes, equally many at every p-power level, are chosen in triangular form by means of
 a count over the real subfield, which gives reciprocity laws for even classes in Tate twists. Each
-new Frobenius kills the earlier Kummer maps; its value under the new Kummer map satisfies the
-stated formula, and the corresponding tame value divides twice that value. The reciprocity laws
+new Frobenius kills the earlier Kummer maps. Twice its value under the new map divides the loss
+`p ^ (y * h)` in the coefficient ring `ℤ/p^ν`. The reciprocity laws
 remove the even classes. No bound for the even classes is needed; for small p congruences between the
 twists cost a power of p for each prime. Tame ramification governed by Frobenius in the Kummer field
 of units and the inductive choice of primes at every level are known. Related work: Gras–Munnier,
@@ -99,8 +99,8 @@ lemma New.Selmer.mul_prod_pow_sub_pow_dvd {p : ℕ} [ThePrime p] {t y h : ℕ} {
     _ = p ^ ((3 + (t - 1)) * h) := by simp [card_compl, pow_add, add_mul, pow_mul']
     _ ∣ p ^ (y * h) := pow_dvd_pow _ (Nat.mul_le_mul_right h (by grind [a.isLt]))
 
-/-- A family of vectors, none of which lies in the span of the earlier ones, is linearly
-independent. -/
+/-- If `v j ∉ Submodule.span F (v '' Set.Iio j)` for every `j`, the family `v` is
+linearly independent. -/
 lemma New.Selmer.linearIndependent_of_notMem_span_Iio {F V J : Type} [Field F] [AddCommGroup V]
     [Module F V] [LinearOrder J] {v : J → V}
     (hv : ∀ j : J, v j ∉ Submodule.span F (v '' Set.Iio j)) : LinearIndependent F v := by
@@ -188,6 +188,39 @@ noncomputable def New.Selmer.separatingConjugation {E : Type} [Field E] [Algebra
     (m : ℕ) [NeZero m] {t : ℕ} (γ g : Gal(Ω/E)) (s : Finset (Fin t)) : Gal(Ω/E) :=
   (s.sort (· ≤ ·)).foldr (fun a ↦ separatingConjugationStep (E := E) m γ a.val) g
 
+/-- The conjugation steps along a list of distinct exponents multiply a Kummer value of
+exponent `d` by one factor `c ^ d - c ^ a` for each entry `a`, where `c` is the
+cyclotomic character of `γ` modulo `p ^ ν`. -/
+lemma New.Selmer.separatingConjugation_foldr_spec {p : ℕ} {E : Type} [ThePrime p] [Field E]
+    [CMFieldWithRoot5040 E] {ν t : ℕ} (γ : Gal(Ω/E)) {g : Gal(Ω/E)}
+    (hg : cyclotomicCharMod Ω (p ^ ν) g = 1) (l : List (Fin t)) (hl : l.Nodup) :
+    let b := l.foldr (fun a ↦ separatingConjugationStep (E := E) (p ^ ν) γ a.val) g
+    cyclotomicCharMod Ω (p ^ ν) b = 1 ∧
+      ∀ {d : ℕ} {ψ : Gal(Ω/E) → ZMod (p ^ ν)}, HasKummerType ν d ψ →
+        ψ b = (∏ a ∈ l.toFinset, ((cyclotomicCharMod Ω (p ^ ν) γ).val ^ d -
+          (cyclotomicCharMod Ω (p ^ ν) γ).val ^ a.val)) * ψ g := by
+  set c : (ZMod (p ^ ν))ˣ := cyclotomicCharMod Ω (p ^ ν) γ with hc
+  induction l with
+  | nil => exact ⟨hg, by simp⟩
+  | cons a l ih =>
+    obtain ⟨ha, hl⟩ := List.nodup_cons.1 hl
+    let b := l.foldr (fun a ↦ separatingConjugationStep (E := E) (p ^ ν) γ a.val) g
+    have hb : cyclotomicCharMod Ω (p ^ ν) b = 1 := (ih hl).1
+    simp only [List.foldr_cons, List.toFinset_cons, separatingConjugationStep]
+    refine ⟨?_, fun {d ψ} hψ ↦ ?_⟩
+    · have h_step : cyclotomicCharMod Ω (p ^ ν)
+          (separatingConjugationStep (E := E) (p ^ ν) γ a.val b) = 1 := by
+        simp [separatingConjugationStep, hb]
+      exact h_step
+    · calc ψ ((γ * b * γ⁻¹) ^ (c⁻¹).val.val * b ^ (-c.val ^ a.val).val)
+          = (c⁻¹).val * (c.val ^ (d + 1) * ψ b) + -c.val ^ a.val * ψ b := by
+            rw [hψ.map_mul (by simp [hb]) (by simp [hb]), hψ.map_pow (by simp [hb]), hψ.map_pow hb,
+              hψ.map_conj γ hb, ← hc, ZMod.natCast_zmod_val, ZMod.natCast_zmod_val]
+        _ = (c.val ^ d - c.val ^ a.val) * ψ b := by
+            linear_combination (c.val ^ d * ψ b) * c.inv_mul
+        _ = (∏ a' ∈ insert a l.toFinset, (c.val ^ d - c.val ^ a'.val)) * ψ g := by
+            rw [(ih hl).2 hψ, prod_insert (by simpa using ha), mul_assoc]
+
 /-- Conjugation separates the exponents. Let `cyc` be `cyclotomicCharMod Ω (p ^ ν)`, with `Ω` the
 algebraic closure of `ℚ`, and let `G_ν` be its kernel. For a finite set `s` of exponents below `t`
 and `g ∈ G_ν` there is `g' ∈ G_ν` at which every map `ψ` of exponent `d` takes the value
@@ -200,33 +233,30 @@ lemma New.Selmer.separatingConjugation_spec {p : ℕ} {E : Type} [ThePrime p] [F
         ψ (separatingConjugation (E := E) (p ^ ν) γ g s) =
           (∏ a ∈ s, ((cyclotomicCharMod Ω (p ^ ν) γ).val ^ d -
             (cyclotomicCharMod Ω (p ^ ν) γ).val ^ a.val)) * ψ g := by
-  set c : (ZMod (p ^ ν))ˣ := cyclotomicCharMod Ω (p ^ ν) γ with hc
-  have fold_spec (l : List (Fin t)) (hl : l.Nodup) :
-      let b := l.foldr (fun a ↦ separatingConjugationStep (E := E) (p ^ ν) γ a.val) g
-      cyclotomicCharMod Ω (p ^ ν) b = 1 ∧
-        ∀ {d : ℕ} {ψ : Gal(Ω/E) → ZMod (p ^ ν)}, HasKummerType ν d ψ →
-          ψ b = (∏ a ∈ l.toFinset, (c.val ^ d - c.val ^ a.val)) * ψ g := by
-    induction l with
-    | nil => exact ⟨hg, by simp⟩
-    | cons a l ih =>
-      obtain ⟨ha, hl⟩ := List.nodup_cons.1 hl
-      let b := l.foldr (fun a ↦ separatingConjugationStep (E := E) (p ^ ν) γ a.val) g
-      have hb : cyclotomicCharMod Ω (p ^ ν) b = 1 := (ih hl).1
-      simp only [List.foldr_cons, List.toFinset_cons, separatingConjugationStep]
-      refine ⟨?_, fun {d ψ} hψ ↦ ?_⟩
-      · change cyclotomicCharMod Ω (p ^ ν)
-          ((γ * b * γ⁻¹) ^ (c⁻¹).val.val * b ^ (-c.val ^ a.val).val) = 1
-        simp [hb]
-      · calc ψ ((γ * b * γ⁻¹) ^ (c⁻¹).val.val * b ^ (-c.val ^ a.val).val)
-            = (c⁻¹).val * (c.val ^ (d + 1) * ψ b) + -c.val ^ a.val * ψ b := by
-              rw [hψ.map_mul (by simp [hb]) (by simp [hb]), hψ.map_pow (by simp [hb]), hψ.map_pow hb,
-                hψ.map_conj γ hb, ← hc, ZMod.natCast_zmod_val, ZMod.natCast_zmod_val]
-          _ = (c.val ^ d - c.val ^ a.val) * ψ b := by
-              linear_combination (c.val ^ d * ψ b) * c.inv_mul
-          _ = (∏ a' ∈ insert a l.toFinset, (c.val ^ d - c.val ^ a'.val)) * ψ g := by
-              rw [(ih hl).2 hψ, prod_insert (by simpa using ha), mul_assoc]
   simpa only [separatingConjugation, Finset.sort_toFinset] using
-    fold_spec (s.sort (· ≤ ·)) (s.sort_nodup (· ≤ ·))
+    separatingConjugation_foldr_spec γ hg (s.sort (· ≤ ·)) (s.sort_nodup (· ≤ ·))
+
+/-- Starting at a point where the other exponent-`e` maps vanish, the conjugations for
+the exponents different from `e` make every earlier map vanish. The new map's value is
+multiplied by the product of the cyclotomic differences. -/
+private lemma New.Selmer.separatingConjugation_compl_spec {p : ℕ} {E : Type} [ThePrime p] [Field E]
+    [CMFieldWithRoot5040 E] {ν t : ℕ} (γ : Gal(Ω/E)) (e : Fin t) {I : Type}
+    {ty : I → Fin t} {ψ : I → Gal(Ω/E) → ZMod (p ^ ν)}
+    (hψ : ∀ i : I, HasKummerType ν (ty i) (ψ i))
+    {ψ₀ : Gal(Ω/E) → ZMod (p ^ ν)} (hψ₀ : HasKummerType ν e ψ₀)
+    {g : Gal(Ω/E)} (hg : cyclotomicCharMod Ω (p ^ ν) g = 1)
+    (hg_zero : ∀ i : I, ty i = e → ψ i g = 0) :
+    let u := separatingConjugation (E := E) (p ^ ν) γ g {e}ᶜ
+    cyclotomicCharMod Ω (p ^ ν) u = 1 ∧ (∀ i : I, ψ i u = 0) ∧
+      ψ₀ u = (∏ k ∈ {e}ᶜ, ((cyclotomicCharMod Ω (p ^ ν) γ).val ^ e.val -
+        (cyclotomicCharMod Ω (p ^ ν) γ).val ^ k.val)) * ψ₀ g := by
+  dsimp only
+  obtain ⟨hu, huψ⟩ := separatingConjugation_spec γ hg {e}ᶜ
+  refine ⟨hu, fun i ↦ ?_, huψ hψ₀⟩
+  rw [huψ (hψ i)]
+  by_cases hi : ty i = e
+  · exact mul_eq_zero_of_right _ (hg_zero i hi)
+  · exact mul_eq_zero_of_left (prod_eq_zero (i := ty i) (by simpa using hi) (sub_self _)) _
 
 /-- The separating element for the auxiliary places. Let `ν > 0`, let `ψ i` be maps of exponent
 `ty i` and `ψ₀` a map of exponent `e`. Suppose the reductions modulo `p` (`reductionModL`) of the
@@ -261,15 +291,9 @@ lemma New.Selmer.exists_separating_element {p : ℕ} {E : Type} [ThePrime p] [Fi
   obtain ⟨g, hg⟩ := h_onto fun o ↦ o.elim 1 fun _ ↦ 0
   have hg₀ : ψ₀ g = 1 := congrFun hg none
   have hg_zero (i : I) (hi : ty i = e) : ψ i g = 0 := congrFun hg (some ⟨i, hi⟩)
-  -- Remove the other exponents by conjugation.
-  let u := separatingConjugation (E := E) (p ^ ν) γ g.val {e}ᶜ
-  have ⟨hu, huψ⟩ := separatingConjugation_spec γ g.2 {e}ᶜ
-  refine ⟨u, hu, fun i ↦ ?_, ?_⟩
-  · rw [huψ (hψ i)]
-    by_cases hi : ty i = e
-    · exact mul_eq_zero_of_right _ (hg_zero i hi)
-    · exact mul_eq_zero_of_left (prod_eq_zero (i := ty i) (by simpa using hi) (sub_self _)) _
-  · rw [huψ hψ₀, hg₀, mul_one]
+  obtain ⟨hu, hu_zero, hu_value⟩ := separatingConjugation_compl_spec γ e hψ hψ₀ g.2 hg_zero
+  exact ⟨separatingConjugation (E := E) (p ^ ν) γ g.val {e}ᶜ, hu, hu_zero, by
+    rw [hu_value, hg₀, mul_one]⟩
 
 /-- Let `δ, g` have trivial cyclotomic character, let `u` fix `μ_{p^ν}`, and let `f`, with values in
 `ℤ/p^ν`, satisfy `f (a * b) = f a + f b` whenever `a` has trivial cyclotomic character and `b` fixes
@@ -503,7 +527,9 @@ lemma New.Selmer.TriangleEntry.exists_mayFollow {p : ℕ} {E : Type} [ThePrime p
       primeBelowPlus_ne := fun i ↦ (h_avoid i).1, notMem_earlier := fun i ↦ (h_avoid i).2
       notMem := h_notMem₀, mem := hW₀ }⟩
 
-/-- Some entry exists: at a split place, with the zero map and no primes to avoid. -/
+/-- At a split place the zero map and the empty avoidance set give the default entry for
+well-founded choice. The induction hypotheses in `exists_forall_mayFollow` ensure that the chosen
+entries satisfy the Kummer and evaluation conditions. -/
 instance New.Selmer.TriangleEntry.nonempty {p : ℕ} {E : Type} [ThePrime p] [Field E]
     [CMFieldWithRoot5040 E] {ν : ℕ} : Nonempty (TriangleEntry p E ν) := by
   have h_near : ∀ᶠ s : Gal(Ω/E) in nhds 1, cyclotomicCharMod Ω (p ^ ν) s = 1 :=
@@ -642,8 +668,8 @@ lemma New.Selmer.IsNuSplitPlace.prime_pow_dvd_q_sub_one {p : ℕ} {E : Type} [Th
     (by simp [x.isPlaceOver.valuation_natCast_eq_one_iff, hx.1])).1 (inv_mem hx.2)
   h_modEq.symm.dvd'
 
-/-- Places of prime norm above distinct primes of the real subfield are distinct from each other and
-from all their conjugates. -/
+/-- The places `fun j ↦ (x j).place` are conjugate-apart when the primes below them in the real
+subfield are distinct. Prime norm excludes equality of a place with its own conjugate. -/
 lemma New.Selmer.isConjApart_of_injective_primeBelowPlus {E : Type} [Field E]
     [CMFieldWithRoot5040 E] {J : Type} {x : J → FrobeniusDatum E}
     (hx : Injective fun j : J ↦ primeBelowPlus (x j).place) :

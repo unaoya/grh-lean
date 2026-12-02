@@ -50,6 +50,16 @@ lemma inv_pow_le_norm_of_dvd {x : ι.integers} {j : ℕ} (hx : x ∣ ((ι.prime 
   simpa [norm_p_eq_inv, ← NNReal.coe_le_coe] using
     (Valuation.valuationSubring.integers _).le_of_dvd hx
 
+/-- Rational powers of a natural number prime to the prime of `ι` have norm one.
+Clearing the denominator of the exponent reduces to an integer power of the same unit. -/
+lemma norm_map_ofReal_nat_rpow_eq_one {N : ℕ} (hN : (ι.prime : ℕ).Coprime N) (a : ℚ) :
+    ‖ι.iso (((N : ℝ) ^ (a : ℝ) : ℝ) : ℂ)‖ = 1 := by
+  have h_exp : (a : ℝ) * a.den = a.num := mod_cast a.mul_den_eq_num
+  have h_pow : (((N : ℝ) ^ (a : ℝ) : ℝ) : ℂ) ^ a.den = (N : ℂ) ^ a.num := by
+    simp [← Complex.ofReal_pow, ← Real.rpow_mul_natCast, h_exp]
+  rw [← pow_eq_one_iff_of_nonneg (norm_nonneg _) a.den_nz, ← norm_pow, ← map_pow, h_pow]
+  simp [hN.norm_natCast_eq_one]
+
 end PrimePadicIso
 
 end New
