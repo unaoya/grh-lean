@@ -1,0 +1,8 @@
+{
+ "L1 高さと積公式": ["New.Lattice.Heights"],
+ "L2 ひねった格子（指数と余体積）": ["New.Lattice.TwistedLatticeIndex","New.Lattice.TwistedLattice"],
+ "L3 余長と付値の行列": ["New.Lattice.Colength","New.Lattice.ValuationMatrices","New.Lattice.CoordinateRestriction"],
+ "L4 放物的な剰余類": ["New.Lattice.ParahoricCosets","New.Lattice.RootSubgroups","New.Lattice.FlagCount"],
+ "L5 次数付き格子（シーソー）": ["New.Lattice.GradedLattices","New.Lattice.StandardLines","New.Lattice.Sandwich","New.Lattice.Frequency","New.Lattice.GluedLevel","New.Lattice.FiniteZeroTermLattice","New.Lattice.IntegralMatrixScaling"],
+ "L6 部分格子の数え上げ（ジーゲル）": ["New.Lattice.Sublattices"]
+}
