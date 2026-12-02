@@ -867,6 +867,34 @@ theorem span_setOf_normSqAt_projectedPoincare_le_eq_top :   -- 名前は主張�
 
 **目標**：`IsChainDatum` を `TameChar` で定義し、`UpperBound`・`ThetaLift`・`AutomorphicForm` の中の `ϑ : D.Twist` を `ϑ : D.TameChar` にする（`seesaw_identity` は「すべての `TameChar` について」になる）。`MFoldTwist` から渡す所（`TheoremAIndex` など）は、`toTameChar` で渡す。`LowerBound`・`GoodTwists` は触らない。**受け入れ**：主定理の主張と公理は不変。本当に条件を使っている所が見つかったら、その宣言だけ `Twist` のまま残し、どこで使うかを報告する。候補 101 と同じファイルに触るので、順序は任せる。
 
+### 依頼：割り切れ方のフォルダの整理（候補 103。2026-12-02、人が決めた。候補 101・102 の後に）
+
+対象は `New/UpperBound/Divisibility`（`ChainValuation`、`JetExponent`、`LocalDivisibility`、`RamifiedSources`、`ExceptionalPrimes/` の 4、`LevelPrime/` の 4。約 4,400 行）。行番号は snap-20261202-3。出口は `localSourceModule_spec`（と、それを分岐した形式に限った `localRamifiedSourceModule_spec`）で、主張と公理は変えない。**順序**：シーソーの整理（候補 101）と、ひねりの条件を外すこと（候補 102）が同じファイル（`ColumnLiftData`、`ChainValuation`、`LocalDivisibility`、`LiftLawsModuloN` など）に触るので、それが済んでから。**Lib には上げない。** 置き場所は、主張に出てくる対象で決める。多くの所から使われるものは、基礎の概念としてまとめる。調査の全部は `study/notes/refactor-ideas.md` の「候補 103」にある。シーソーと同じ三段で。
+
+**第一段：外へ出す**
+- 基礎：gauge の一般の補題 4 つ（`LocalDivisibility` 83〜126 行。D に依らない）→ AutomorphicForm の新しいファイル。鎖の gauge（`ChainValuation` の `gaugeLe_chainCombination`、`gaugeLe_chain`、`translateDatum_mem_standardData`、`GaugeLe.restrictToY…`）→ ThetaLift（大きさの版 `weylNormSq_chainCombination_le` と並ぶ所に置けるとよい）。`finrank_sourceForm_le_two_mul` → `RamificationProjection`。
+- 数え上げ：`JetExponent` の、ヤング図形の列と箱の補題（`lowColumns_le`、`lowBoxes_le`、`mul_weight_le_lowBoxes`、`boxes_eq_aPlaces_add_low`、`boxes_sub_boxes_eraseHeightOne`、`*_eraseHeightOne`、`one_add_logb_boxes_le`）→ YoungDiagram。衝突の補題（`IsCollision.ne_and_odd_and_dvd`、`mul_collisionSum_le_loss`、`gaugeLe_pow_collisionExponent_smul` の中の m·collisionSum ≤ collisionExponent）→ `PrimeLossBounds`。`divisibilityBound`・`le_divisibilityBound` とその補題は、JetEstimates/Divisibility か NumberTheory/Size（主張は、jet の割り切れ方の予想の値と `gain` の比較。保型形式も持ち上げも出てこない。どちらにするかは、import の向きで決めてよい）。
+- 例外の素数：`MarkedPrimes` の `collisionSum_placesInducing_eq_zero`、`card_mul_transferExponent_add_sum_lowColumns_le` → NumberTheory。`HeckeEdges`（Divisibility の方）の、重さの座標・整性・`sourceFormOfValues`・橋渡しの定理 → AutomorphicForm。`markedFrobeniusCycle(_spec)` → `MarkedPlaces`。`isLargeDegree_of_le_card`、`three_mul_divisorConstant_le` は、数で述べ直して NumberTheory/Size。`ValuationAtNonSplitPrimes`（1,119 行）は三つに切る：66〜386 行（隣の点での一つの持ち上げ）→ JetEstimates、390〜858 行（ヘッケ作用素を持ち上げの鎖に通す）→ ThetaLift、862 行〜（合流）は残す。前の二つは互いに依存しない。`mem_raises_neg_divisibilityBound`（77 行）は例外の枝のものではない（使うのは、例外でない素数の側）。`ElementaryDivisors/HeckeEdges.lean` は、中身がユニタリ群のヘッケ作用素の一般論で、単因子の話ではない → AutomorphicForm。`LocalDivisibility` の例外の段（256〜345 行）→ `ExceptionalPrimes`。
+- p = N：格子の取り替え・レベル・Up・整な形式の加群の比較（`SetupAtLevel`、`ColengthAtLevel` の段 5）→ AutomorphicForm。指標の値（`norm_detCharAt_diagN_le`、`liftCharAtN`、`gluedFactor`、`upCommutationFactor`）→ NumberTheory。`liftAtN`・`liftLaw_liftAtN`・二重持ち上げの分解・鎖の等式・ω との可換性 → ThetaLift。直接のデータの `raises` → JetEstimates/Kernels。`sumDegreeOf_eq`（重さの箱の数の平均が取り方によらない）→ YoungDiagram。`LiftLawsModuloN` は二つに分ける：糊付けのデータ（`psiN`、`liftFn`、`lastColDatum`、`charDatum`、`gluedDatum`。共通の基礎）と、Up・持ち上げの法則（この枝だけ）。`LevelPrime` に残すのは出口の二つ（`upIntegralExponent_spec`、`gaugeLe_compositeLift_at_N`）。`CharactersAtLevel.lean`（import の中継だけ）は削る。
+- import：`ColengthAtLevel`（16 行のうち 11）、`RamifiedSources`（10 行のうち 7）は余分との見立て。
+
+**第二段：畳む**（確度が高いと報告されたもの。ビルドでは試していない）
+- `lowColumns`・`lowBoxes`（`JetExponent` 48、53 行）は `lowColumnCount`・`lowBoxCount` と同じ式。`longRow` も `heightOneColumns (eraseHeightOne …)` に吸収できる。`divisibilityError` = `allowedLoss`（候補 94）。
+- `localRamifiedSourceModule` とその spec は、`TheoremAIndex` の側で一段の `comap` にすれば消せる見込み。
+- `HasExceptionalOrbits`（`MarkedPlaces` 278〜315 行）：使う三つの欄は `IsExceptional` から直接出る。`IsMarked.isSmallNonsplit` の第二成分は不要。`inducingAPlace`（「最小の添字、空なら 1」）は、存在の主張で足りる。
+- 定義の本体を証明の中で書き直している所：`liftTransferCoeff_spec` の `let b`・`let c`（592〜594 行）、`scaledLiftTransferCoeff_spec` の `factor`・`a`（691〜692 行）、`datumTransfer_spec` の `s`（1015 行）、`Y = (Λ.attach.toList.map hΛ.scaledHeckeOperator).prod` が 9 回（定義に）。
+- 引数 `hl_split` は `hΛ.isSplit hl` から出る。`heckeTransferCoeff_spec` の (a) は別の補題そのもの。`markedFrobeniusCycle_spec` は 4 欄とも rfl。
+- p = N：`liftAtN` は `schrodingerOpAtN` から定義できる。`directDatum_ne_zero_iff` は `directDatum_apply` の言い換え。`atPlaces_conj_mem_mirabolic`・`mem_levelX_of_mem_mirabolic`・`conjEmbedGL_mem_levelX` は一つの等式（levelX j ⊓ supportedOn(Σ_N) = mirabolic の像）にまとまる。一度しか使われない 2〜4 行の補題。383〜389 行の docstring の置き違い。
+- `le_divisibilityBound` の結論を `loss` で述べると、二つの使う所の同じ `have` が消える。「∀ j < m, r_j ≤ R/m なら Σ r_j ≤ R」が二度。
+- 古い説明：`ColengthAtLevel` 冒頭の「単項式の場合」（そういう宣言は無い）、`SetupAtLevel` 冒頭の「split level を示す」、`RamifiedSources` 冒頭の「the rational factor」と節の題、`ChainValuation` 256〜266 行の空の節、古い参照先（Divisibility の `HeckeEdges` 47 行、`ValuationAtNonSplitPrimes` 52 行）。
+
+**第三段：数値の丸めを出口へ**
+p = N の枝で、2n_m² ≤ b（`ValuationAtLevel` 192 行）と (ϱ+2)a ≤ mbk（`ColengthAtLevel` 270 行）を、核の補題の中でなく出口で使う。核は自然な数（一段の損失 N^{2f n_{j+1} n_j}、余長の指数 l·(m/2+1)）で述べる。一般論と、今回の設定への当てはめの境目を、主張の形に出すため。
+
+**後に回すもの**：名前（mark、edge、letter、collision、partner、transfer、…Factor、…Point、`mirabolic`、`FrobeniusCycle`）。作用素の側を Λ を使わずに述べること。係数の四段（`liftTransferCoeff` → `heckeTransferCoeff`）を減らすこと。
+
+**受け入れ**：`localSourceModule_spec`・`indexLe_normalizedPoincare` の主張と公理は不変。Lib に変更なし。段ごとに印を打ってよい。できない所は、理由を付けて戻す。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。

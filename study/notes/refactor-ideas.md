@@ -961,7 +961,7 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 - 後に回した候補：unfolding の反復と類の和の一般化、名前（cut／stage／…Scale、EdgePair／DoubleLift／Pair）、`hM : D.m = M` の運搬、EdgePairs の置き場所。
 
 
-## 2026-12-02 の追記：候補 103（割り切れ方のフォルダの整理。まだ依頼していない）
+## 2026-12-02 の追記：候補 103（割り切れ方のフォルダの整理。同じ日に依頼した。101・102 の後に）
 
 `New/UpperBound/Divisibility`（11 ファイル＋空の 1、約 4,400 行）を、三本の調査で読んだ（基礎と束ねる所／例外の素数／p = N。snap-20261202-3）。依頼は、シーソーの整理（候補 101・102）が戻ってから出す（同じファイルに触るため）。
 
@@ -987,3 +987,11 @@ Lean の定義を読んだ（`New/Determinant/Chain/PathData.lean`、`New/UpperB
 - 数値の丸め（2n_m² ≤ b、(ϱ+2)a ≤ mbk）を出口まで遅らせ、核は自然な数（N^{2f n_{j+1} n_j}、l·(m/2+1)）で述べると、一般論と当てはめの境目がはっきりする。
 
 **後に回すもの**：名前（mark、edge、letter、collision、partner、transfer、…Factor、…Point、`mirabolic` は普通の意味と違う、`FrobeniusCycle`）。Λ を使わない述べ方への一般化（作用素の側は「例外の素数の上の、a-素点が誘導する素点 l」だけで述べられる見込み）。係数の四段（`liftTransferCoeff` → … → `heckeTransferCoeff`）を減らすこと。
+
+## 2026-12-02 の追記：候補 104（二つのサブゴールの形を揃える。まだ依頼していない）
+
+定理 A の文書に A(b) を書き足して、A(a) と並べたら、Lean の二つのサブゴールの形が揃っていないことが見えた。
+- 大きさ：`weylNormSq_chainCombination_le` は、ψ = 1 だけ、データは `translateDatum` だけ、一段の評価（jet の大きさ ①）を定理の中に取り込んだ形。
+- 割り切れ方：`gaugeLe_chainCombination`・`IsWeakChainDatum.gaugeLe_chain` は、一般の ψ、一般のデータ（作用素 t_j つき）、基点 d_j つきで、一段の評価は仮定 `raises`。
+揃えるなら、大きさの側にも「各データが、ノルムを e^{r_j} 倍以下にするなら、反復持ち上げは、ノルムを（係数の絶対値の和）× e^{Σ r_j} 倍以下にする」という一般の形の補題を置き、今のサブゴールをその系にする（中身の `apply_kernelProduct_le_prod_mul` は、もう両方が使っている）。効き目：二つの定理の「サブゴール ＝ 値の有限和 ＋ 一段の評価」が、同じ形の二つの宣言として並ぶ。文書の対応表の一行が、そのまま Lean の対応になる。人に聞いてから。
+
