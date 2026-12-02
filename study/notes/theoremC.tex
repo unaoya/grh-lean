@@ -528,6 +528,95 @@ $S_0$、$g_0$、$\mathcal{O}$ を定義~\ref{def:C-auxset} のとおりとし、
 \end{itemize}
 \end{interpretation}
 
+\subsection{リベの方法：セルマー群が短ければ、射影の分母は小さい}\label{sec:C-ribet}
+
+\noindent\textbf{Lean のファイル}：\src{New/ThetaLift/Descent/FalseLifts.lean}、\src{New/GoodTwists/FirstOrder/DenominatorBound.lean}、\src{New/GoodTwists/GaloisRepresentations/SelmerHypotheses.lean}、\src{New/GoodTwists/Selmer/AuxiliaryTwists.lean}。
+
+流れの (c) である。設定は、持ち上げ一つ：対 $O$（階数 $r'$ の空間 $W$ から、階数 $n'$ の定値の空間 $V$ へ。$t' = n' - r'$）、素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、ひねり $\vartheta$。$\mathcal{A}(V)$ を、$V$ の上の形式の空間とする。出口の定理の主張と、そこに出る定義は、Lean の本文を読んだ。証明は読んでいない（下の「仕組み」は、ファイルの冒頭の解説による）。
+
+\begin{definition}[射影の分母]\label{def:C-denominatorLe}
+\leanhead{\lean{DenominatorLe}、\lean{DescentPair.IsOrthogonalToFalseLifts}、\lean{DescentPair.falseLiftsAt}}{New/ThetaLift/Descent/FalseLifts.lean:135、New/ThetaLift/Descent/FalseLifts.lean:116、New/ThetaLift/Descent/FalseLifts.lean:107}
+$\mathcal{Z} \subset \mathcal{A}(V)$ を部分空間、$e_0$ を、選んだ素点の剰余体の上の群 $\prod_wGL_{r'}(k_w)$ の群環の元、$\beta \in \mathbb{R}$ とする。
+\begin{itemize}[nosep]
+\item $w$ を、$E$ の分裂する有限素点（$\bar{w} \ne w$）で、レベルの外のものとする。$w$ での\textbf{偽の持ち上げ}の空間は
+\[
+  \mathrm{F}_w(e_0, \mathcal{Z}') \;=\; \mathrm{im}(e_0)\ \cap\ \ker H_w(\xi_w)\ \cap\ \mathcal{Z}' ,
+\]
+$H_w(\xi)$ は $w$ でのヘッケ多項式の作用素の $\xi$ での値、$\xi_w$ は、持ち上げなら根になるはずの値（\lean{liftHeckeRoot}）。形式 $y$ が\textbf{偽の持ち上げと直交する}（$e_0$、$\mathcal{Z}'$ について）とは、そのようなすべての $w$ で $y \perp \mathrm{F}_w(e_0, \mathcal{Z}')$。
+\item \textbf{$\mathcal{Z}$ への射影の分母が、$\iota$ で $\beta$ 以下}とは：$\Lambda \in \mathrm{End}_{\mathbb{C}}(\mathcal{Z})$ があって
+\[
+  |\iota(\det\Lambda)|_p \;\ge\; \exp\bigl(-\dim\mathcal{Z}\cdot r'\cdot\beta\bigr),
+\]
+かつ、$\iota$ で整で、偽の持ち上げと直交する（$e_0$、$\mathcal{Z}^\perp$ について）すべての $y$ について
+\begin{enumerate}[label=(\roman*),nosep]
+\item $\Lambda(\mathrm{pr}_{\mathcal{Z}}\,y)$ は $\iota$ で整、
+\item $p$ の上のすべての埋め込みで整な、すべての $y'$ について、$\bigl|\iota\langle y',\ \Lambda(\mathrm{pr}_{\mathcal{Z}}\,y)\rangle\bigr|_p \le 1$。
+\end{enumerate}
+\end{itemize}
+\end{definition}
+
+\begin{definition}[持ち上げの生成元]\label{def:C-liftgen}
+\leanhead{\lean{IsLiftGenerator}、\lean{liftGenerators}、\lean{IsMainSummand}、\lean{HasDivisibleSelmerLengthLe}}{New/GoodTwists/FirstOrder/DenominatorBound.lean:780、New/GoodTwists/FirstOrder/DenominatorBound.lean:798、New/GoodTwists/GaloisRepresentations/SelmerHypotheses.lean:619、New/GoodTwists/GaloisRepresentations/SelmerHypotheses.lean:357}
+$\mathrm{sel} \in [0, \infty]$ とする。$y \in \mathcal{A}(V)$ が、$\mathcal{Z}$ の（$\vartheta$、$e_0$、$\mathrm{sel}$ についての）\textbf{持ち上げの生成元}とは、ラベルの組 $c$、固有系 $z$、$p$ 進のガロア表現 $T$（階数 $r'$）、対 $O'$ などの組があって
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $y \in \mathcal{Z}$。
+\item $y$ は、型 $c$ の冪等元の像に入り、$(O, c)$ は $\vartheta$ についての持ち上げの設定で、その冪等元の像は $\mathrm{im}(e_0)$ に入る。
+\item $y$ の、ほとんどすべての素点でのヘッケ多項式は、$z$ の持ち上げのものである（\lean{HasLiftHeckePolynomial}）。
+\item $T$ は、$O'$ と $z$ についての\textbf{主成分}である：$O'$ を馴分岐の指標 $\vartheta'$ でひねったどの対についても、$z$ の持ち上げの固有形式に付随する表現 $S$ を正規化したものは、$\psi'$ を $\vartheta'^{-1}$ の $p$ 進の指標として
+\[
+  \mathrm{tr}\,S \;=\; \psi'\cdot\mathrm{tr}\,T \;+\; \sum_{e < t'}\mathrm{cyc}^{-e}
+\]
+を満たす（$T$ そのものについての条件——共役自己双対、ホッジ・テイトの跳び、選んだ素点での惰性——も含む）。$O$ の指標は、$O'$ の指標の $\vartheta$ 倍。
+\item $T$ を $\vartheta^{-1}$ の $p$ 進の指標でひねったものの、可除な係数のセルマー群（$\vartheta$ の導手の素点での分岐を許す）の長さは、$\mathrm{sel}$ 以下。
+\end{enumerate}
+\end{definition}
+(4) は流れの (a) の出口、(5) は (b)（定理~\ref{thm:C-twistgeneral} の (2)）の出口の形である。
+
+\begin{theorem}[分母の上界]\label{thm:C-ribet}
+\leanhead{\lean{exists_operator_ellVal_le_liftValuationBound}、\lean{liftValuationBound}、\lean{IsAuxTwist}}{New/GoodTwists/FirstOrder/DenominatorBound.lean:1228、New/GoodTwists/FirstOrder/DenominatorBound.lean:192、New/GoodTwists/Selmer/AuxiliaryTwists.lean:30}
+$\vartheta$ が、悪い素点について補助的で、分岐が $\mathrm{ram}$ 以下とする（導手とその共役が悪い素点を避け、$\vartheta^{-1}$ の $p$ 進の指標が反円分的で、$\sum_wv(\vartheta^{-1}(\gamma_w) - 1) \le \mathrm{ram}$）。$\mathrm{sel} < \infty$、$\mathcal{Z} \subset \mathrm{span}_{\mathbb{C}}\{\mathcal{Z}$ の持ち上げの生成元$\}$ とする。このとき、$\Lambda \in \mathrm{End}_{\mathbb{C}}(\mathcal{Z})$ があって
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\Lambda$ は、ヘッケの固有空間を保つ。
+\item $\Lambda$ のすべての固有値 $\mu$ について
+\[
+  v\bigl(\iota(\mu)\bigr) \;\le\; \mathrm{sel} \;+\; 2\,t'\cdot\mathrm{ram} \;+\; r'\cdot\lambda_p \;+\; \eta_p .
+\]
+\item $\iota$ で整で、偽の持ち上げと直交する（$e_0$、$\mathcal{Z}^\perp$ について）すべての $y$ について、$\Lambda(\mathrm{pr}_{\mathcal{Z}}\,y)$ は $\iota$ で整。
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[分母の上界、出口の形]\label{thm:C-ribetexit}
+\leanhead{\lean{denominatorLe_clearingBound}}{New/GoodTwists/FirstOrder/DenominatorBound.lean:1388}
+定理~\ref{thm:C-ribet} で $\mathrm{ram} = \mathrm{sel} = e_p$ のとき、$\mathcal{Z}$ への射影の分母は、$\iota$ で $c_p\log p$ 以下である（$e_p$、$c_p$ は定義~\ref{def:C-localexp}）。
+\end{theorem}
+
+\begin{interpretation}[何を言っているか、どういう仕組みか]\label{int:C-ribet}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{出どころの見える形は、定理~\ref{thm:C-ribet} の (2) である。}右辺の四つの項は、順に、ひねった主成分のセルマー群の長さ、ひねりの新しい素点での分岐（$2t'$ 倍）、$p$ の上の局所の損（階数 $r'$ 倍）、そのほかの誤差。出口の $c_p = \lambda_p + (1 + 2t)e_p + \eta_p + v_p(N_{\mathrm{GL}})$ は、$\mathrm{sel} = \mathrm{ram} = e_p$ を入れ、$r' \le r$、$t' \le t$ で階数 $1$ あたりに直し、(ii) のために $N_{\mathrm{GL}}$ を掛けた分を足したものである。
+\item \textbf{仕組み}（ファイルの冒頭の解説による。証明は追っていない）。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item 持ち上げに付随する表現は、定義~\ref{def:C-liftgen} の (4) の形で、可約である。だから、すべての $g$ で $\det(1 - u(g)) = 0$（$u$ は正規化した表現）。逆に、この条件を満たす固有形式（弱い持ち上げ）では、分裂する素点でのヘッケ多項式が、根の鎖 $X_0, X_0q, \dots, X_0q^{t'-1}$ を持つ（\lean{isRoot_hecke_chain}）。
+\item 射影に $p$ の分母があるとは、$\mathcal{Z}$ の形式と、$\mathcal{Z}^\perp$ の形式の間に、$p$ の冪を法とする合同があることである。偽の持ち上げと直交する、という仮定は、同じ根の鎖を持つ形式が $\mathcal{Z}^\perp$ の側にあって切り離せない場合を、除く。
+\item 合同する相手の表現の格子から、主成分 $T$ と円分指標の冪の間の、ねじれ係数の余輪体ができる（リベの方法。ケーリー・ハミルトンの定理と、ブロック行列についてのアミツァーの公式から出る、ガロア群を使わない代数の形で証明してある：\lean{exists_ribet_polynomial}、\lean{exists_isCommonRibetElement_addVal_le}）。
+\item その余輪体は、レベルの外で不分岐で、$p$ の上では、クリスタリンな条件から、有界な距離にある。その距離の上界が $\lambda_p$ である（\lean{crystallineColength_le_sum_dualDefect}）。
+\item だから余輪体は、ひねった $T$ のセルマー群の元を与え、その長さは $\mathrm{sel}$ 以下。合同の深さが、これで抑えられる。
+\item これらを一つのヘッケ環の元（リベの元）にまとめる。補助の素点 $w_j$ での、惰性の生成元 $\tau_j$ とフロベニウス $\varphi_j$ を結んだ関係を使って、指標どうしを区別する（\lean{ribet_columns}）。$\mathcal{Z}$ の基底（持ち上げの生成元）ごとの作用素は、その基底で対角で、一つの整な組み合わせが、すべての基底に同時に効く。
+\end{enumerate}
+\item \textbf{入らないもの。}Lean の注釈によると、上界に入るのは、局所の損、類数、レベル、奇の類、指標の間の合同で、偶の類の位数（ヴァンディヴァー予想の関わる所）は入らない。
+\item \textbf{文献}（Lean の注釈に挙がっているもの。中身は確かめていない）。Dasgupta–Kakde–Silliman–Wang 2023、Dotto–Thorne 2026、Martin–Wakatsuki 2024（リベの型の上界、可約な剰余表現でのテイラー・ワイルズの素点）、Sweeting 2025、Chang–Diamond 2011、T. Liu 2007（ねじれのクリスタリンな類の、有界なずれ）。New の結果である。
+\end{itemize}
+\end{interpretation}
+
+\begin{interpretation}[書いていて分かったこと]\label{int:C-ribet-notes}
+\begin{itemize}[leftmargin=*,nosep]
+\item 流れの三つの段は、仮定と結論でつながっている：(a) の出口（主成分）と (b) の出口（セルマー群の長さ）が、定義~\ref{def:C-liftgen} の (4)、(5) として、(c) の仮定に入る。良いひねりの族の二つの条件のうち、比が小さいことは (b) から、分母は (c) から出る。
+\item (c) の主張は、すでに持ち上げ一つ（対 $O$、部分空間 $\mathcal{Z}$、ひねり $\vartheta$）についての形である。データから引いているのは、悪い素点の集合と、数 $e_p$、$\lambda_p$、$\eta_p$、$N_{\mathrm{GL}}$ だけである。機械の集計では、出口の閉包の 1,266 宣言のうち 1,000 はデータを取らない。データから使う条件は、階数の関係、レベルの二つの素数、数の間の不等式（$3t \le \Delta/2$ など。主に局所の損の所）、重さの二つの値。
+\item 丸める前の上界（定理~\ref{thm:C-ribet} の (2)）のほうが、何がどこから出るかが読める。出口は、$\mathrm{sel}$ と $\mathrm{ram}$ に同じ数 $e_p$ を入れて、一つの数 $c_p$ にしている。
+\item (ii)（$p$ の上のすべての埋め込みで整な形式との内積）が、どこで要るかは、まだ見ていない。
+\end{itemize}
+\end{interpretation}
+\textbf{Lean の側。}良いひねりのまとまりの中を、データを取らない形にする依頼を出した（候補 122）。(a)、(c) の述語と定理を、「持ち上げ一つと、その周りの数と不等式」の構造体の上に書き直し、データへの当てはめは、下界の側で行う。出口は、$\mathrm{sel}$ と $\mathrm{ram}$ を分けたままの形（定理~\ref{thm:C-ribet}）で渡すのがよい。
+
 \section{鎖の行列式}\label{sec:C-chain}
 
 $\Theta_\psi^{*}\Theta_\psi$ を、持ち上げ一本ずつの寄与に分解する。
