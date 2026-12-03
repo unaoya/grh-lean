@@ -71,7 +71,61 @@
 <li><p><strong>二つを区別しない所。</strong><span class="math inline">\(\chi_M\)</span>、<span class="math inline">\(s_\infty\)</span> の <span class="math inline">\(\log M\)</span>、局所の損の <span class="math inline">\(b\,v_p(M)\)</span>、テータの尺度、上界の側は、<span class="math inline">\(M = p_0p_1\)</span> を、まとめて、対称に使う。素数が一つでも、同じ議論が通りそうである（推測）。</p></li>
 </ul>
 </div>
-<div class="env ex" data-num="1.6.4" id="int:MI-badprimes"><p class="env-head"><span class="env-name">解釈 1.6.4</span><span class="env-title">（保型形式に、条件が付く素点）</span></p>
+<div class="env ex" data-num="1.6.4" id="int:MI-pNflow"><p class="env-head"><span class="env-name">解釈 1.6.4</span><span class="env-title">（<span class="math inline">\(p_N\)</span> を選んだことが、どこに現れるか）</span></p>
+<p> <span class="math inline">\(p_N\)</span> は、定理 A(a) の超過を打ち消すために選ぶ。打ち消しは、定理 A の中では起きない：超過は無限素点での大きさで、利得は <span class="math inline">\(p_N\)</span> での割り切れ（<span class="math inline">\(p\)</span> 進の主張）だからである。二つが出会うのは、定理 C の積公式の中である。流れは、次のとおり（式は、この文書の、定理 A の部と、<a class="ref" href="sec-MI-assembly.html#sec:MI-assembly">1.7</a> のもの。<span class="math inline">\(p_N\)</span> での利得の証明そのものは、まだ読んでいない）。</p>
+<ol class="ol-arabicparen">
+<li><p><strong>定理 A(a)（大きさ）。</strong>持ち上げ <span class="math inline">\(m\)</span> 本ぶんの、無限素点での超過 <span class="math inline">\(m\,a\log(\bar\kappa M\,\mathrm{rd}_E/2\pi)\)</span> が出る。</p></li>
+<li><p><strong>定理 A(b)（指数）。ここで、評価が、素数ごとにずれる。</strong><span class="math inline">\(p = p_N\)</span> では、値が、<span class="math inline">\(\mathrm{gain}_{p_N}\)</span> のぶん、余計に割り切れる（源の形式が <span class="math inline">\(p_N\)</span> で分岐していることから）。同じ <span class="math inline">\(p_N\)</span> で、損 <span class="math inline">\(\mathrm{err}_{p_N} = 2mfb\)</span> も出る。主不等式の証明は、二つを、一つの数にまとめる： <span class="math display">\[e_p \;=\; \#t\cdot\dim_{\mathbb{C}}\mathcal{A}_X\cdot\mathrm{err}_p \;-\; n\,g_p,\qquad g_p = \lfloor\mathrm{gain}_p - \mathrm{err}_p\rfloor .\]</span> <span class="math inline">\(e_{p_N}\)</span> の <span class="math inline">\(-n\,g_{p_N}\)</span> の側が、利得である。</p></li>
+<li><p><strong>定理 C（積公式）。ここで、精算される。</strong>定理 C は、<span class="math inline">\(e_p\)</span> を、仮定として受け取る（すべての <span class="math inline">\(\iota\)</span> での指数の評価と、<span class="math inline">\(\sum_{p \in U}e_p\log p \le \delta\)</span>）。結論の不等式に、<span class="math inline">\(2\delta\)</span> として入る。定理 C の議論は、<span class="math inline">\(e_p\)</span> が、どの素数で特別かを、知らない。数を受け取って、足すだけである。</p></li>
+</ol>
+<p><span class="math inline">\(p_N\)</span> を選んだことで、ほかに生じるものは：</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 38%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">生じるもの</th>
+<th style="text-align: left;">場所</th>
+<th style="text-align: left;">大きさ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p_N\)</span> での損</td>
+<td style="text-align: left;">定理 A(b)。二重の持ち上げを、<span class="math inline">\(m\)</span> 本の直接の持ち上げに直すスカラーの評価</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{err}_{p_N}\log p_N \approx 44\,f\,m^2\,b\log b\)</span>（<span class="math inline">\(m^2 \lesssim x\)</span> の出どころの一つ）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">源を、分岐した形式に限る損</td>
+<td style="text-align: left;">定理 B の当てはめ（張ること、ほぼ等長）</td>
+<td style="text-align: left;">余次元 <span class="math inline">\(f/(p_N - 1) \le b^{-8}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">形式のレベル</td>
+<td style="text-align: left;">上の列の形式と、源の形式（<span class="math inline">\(\pi_N\)</span> を割る素点）</td>
+<td style="text-align: left;">目標の空間には、付かない</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ひねりの制限</td>
+<td style="text-align: left;">ひねりの型：<span class="math inline">\(\gcd(MN, q_\psi) = 1\)</span>（定義 <a class="ref" href="sec-C-goodtwists.html#def:C-twists">4.3.1</a>）。良いひねりの存在の証明が避ける素点</td>
+<td style="text-align: left;">費用の数には、出ない</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p_N\)</span> 自身の条件</td>
+<td style="text-align: left;">設定：<span class="math inline">\(p_N \equiv 1 \bmod q_2^2\)</span>、<span class="math inline">\(\pi_N\bar\pi_N = p_N\)</span>、<span class="math inline">\(p_N \le b^{30m}\)</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>下界の側（下界、良いひねり、交換のフォルダ）で、<span class="math inline">\(N\)</span> が出るのは、ひねりの導手が避ける素点の集合（<span class="math inline">\(p\,M\,N\)</span> を割る素点）だけである（検索で確かめた）。<strong>設定の素数は、それぞれ、違う側で特別に扱われる</strong>：<span class="math inline">\(p_N\)</span> は上界の側（利得と損）、<span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span> は、主に下界の側（ひねりの材料。解釈 <a class="ref" href="sec-C-goodtwists.html#int:C-primekinds">4.3.10</a>）。どちらの側も、「素数ごとの数を作り、和を一度だけ取る」形である。</p>
+<p><strong>まだ分からないこと。</strong><span class="math inline">\(\mathrm{gain}_{p_N}\)</span> の正確な式と、「分岐しているから割り切れる」仕組み。<span class="math inline">\(\mathrm{err}_{p_N} = 2mfb\)</span> の、丸める前の式。<span class="math inline">\(g_{p_N}\)</span> が、超過を、ちょうど打ち消す勘定（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L337"><code>mul_jetSize_sub_mainPrimeSum_sub_le</code></a>）と、定理 A(b) の側とのつながり。</p>
+</div>
+<div class="env ex" data-num="1.6.5" id="int:MI-badprimes"><p class="env-head"><span class="env-name">解釈 1.6.5</span><span class="env-title">（保型形式に、条件が付く素点）</span></p>
 <p> この証明の保型形式は、ほとんどの素点で、条件が「整であること」だけである（標準の格子を保つ。上半平面で言えば、レベル <span class="math inline">\(1\)</span>）。条件が付くのは：</p>
 <ul>
 <li><p><strong>選んだ素点（<span class="math inline">\(\pi_M\)</span> の側）</strong>：<span class="math inline">\(1\)</span> と合同（主合同部分群。<span class="math inline">\(\Gamma(M)\)</span> に当たる）。目標の空間は、さらに、<span class="math inline">\(e_0\)</span> の像（その素点での、有限体上の <span class="math inline">\(GL\)</span> の表現が、原始的なラベルを持つもの）。</p></li>

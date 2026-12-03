@@ -737,6 +737,36 @@ Lean の証明の構造から読める理由は、次のとおり（「一つで
 \end{itemize}
 \end{interpretation}
 
+\begin{interpretation}[$p_N$ を選んだことが、どこに現れるか]\label{int:MI-pNflow}
+$p_N$ は、定理 A(a) の超過を打ち消すために選ぶ。打ち消しは、定理 A の中では起きない：超過は無限素点での大きさで、利得は $p_N$ での割り切れ（$p$ 進の主張）だからである。二つが出会うのは、定理 C の積公式の中である。流れは、次のとおり（式は、この文書の、定理 A の部と、\ref{sec:MI-assembly} のもの。$p_N$ での利得の証明そのものは、まだ読んでいない）。
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{定理 A(a)（大きさ）。}持ち上げ $m$ 本ぶんの、無限素点での超過 $m\,a\log(\bar\kappa M\,\mathrm{rd}_E/2\pi)$ が出る。
+\item \textbf{定理 A(b)（指数）。ここで、評価が、素数ごとにずれる。}$p = p_N$ では、値が、$\mathrm{gain}_{p_N}$ のぶん、余計に割り切れる（源の形式が $p_N$ で分岐していることから）。同じ $p_N$ で、損 $\mathrm{err}_{p_N} = 2mfb$ も出る。主不等式の証明は、二つを、一つの数にまとめる：
+\[
+  e_p \;=\; \#t\cdot\dim_{\mathbb{C}}\mathcal{A}_X\cdot\mathrm{err}_p \;-\; n\,g_p,\qquad g_p = \lfloor\mathrm{gain}_p - \mathrm{err}_p\rfloor .
+\]
+$e_{p_N}$ の $-n\,g_{p_N}$ の側が、利得である。
+\item \textbf{定理 C（積公式）。ここで、精算される。}定理 C は、$e_p$ を、仮定として受け取る（すべての $\iota$ での指数の評価と、$\sum_{p \in U}e_p\log p \le \delta$）。結論の不等式に、$2\delta$ として入る。定理 C の議論は、$e_p$ が、どの素数で特別かを、知らない。数を受け取って、足すだけである。
+\end{enumerate}
+$p_N$ を選んだことで、ほかに生じるものは：
+\begin{center}\small
+\begin{tabular}{@{}p{0.27\linewidth}p{0.38\linewidth}p{0.27\linewidth}@{}}
+\toprule
+生じるもの & 場所 & 大きさ \\
+\midrule
+$p_N$ での損 & 定理 A(b)。二重の持ち上げを、$m$ 本の直接の持ち上げに直すスカラーの評価 & $\mathrm{err}_{p_N}\log p_N \approx 44\,f\,m^2\,b\log b$（$m^2 \lesssim x$ の出どころの一つ） \\
+源を、分岐した形式に限る損 & 定理 B の当てはめ（張ること、ほぼ等長） & 余次元 $f/(p_N - 1) \le b^{-8}$ \\
+形式のレベル & 上の列の形式と、源の形式（$\pi_N$ を割る素点） & 目標の空間には、付かない \\
+ひねりの制限 & ひねりの型：$\gcd(MN, q_\psi) = 1$（定義~\ref{def:C-twists}）。良いひねりの存在の証明が避ける素点 & 費用の数には、出ない \\
+$p_N$ 自身の条件 & 設定：$p_N \equiv 1 \bmod q_2^2$、$\pi_N\bar\pi_N = p_N$、$p_N \le b^{30m}$ & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+下界の側（下界、良いひねり、交換のフォルダ）で、$N$ が出るのは、ひねりの導手が避ける素点の集合（$p\,M\,N$ を割る素点）だけである（検索で確かめた）。\textbf{設定の素数は、それぞれ、違う側で特別に扱われる}：$p_N$ は上界の側（利得と損）、$p_0$、$p_1$ は、主に下界の側（ひねりの材料。解釈~\ref{int:C-primekinds}）。どちらの側も、「素数ごとの数を作り、和を一度だけ取る」形である。
+
+\textbf{まだ分からないこと。}$\mathrm{gain}_{p_N}$ の正確な式と、「分岐しているから割り切れる」仕組み。$\mathrm{err}_{p_N} = 2mfb$ の、丸める前の式。$g_{p_N}$ が、超過を、ちょうど打ち消す勘定（\lean{mul_jetSize_sub_mainPrimeSum_sub_le}）と、定理 A(b) の側とのつながり。
+\end{interpretation}
+
 \begin{interpretation}[保型形式に、条件が付く素点]\label{int:MI-badprimes}
 この証明の保型形式は、ほとんどの素点で、条件が「整であること」だけである（標準の格子を保つ。上半平面で言えば、レベル $1$）。条件が付くのは：
 \begin{itemize}[leftmargin=*,nosep]
@@ -4163,12 +4193,67 @@ $A = (4f + 3)r + 8ft + 3 + (4t + 1)(\Delta/2)^{22} + \Delta/2$、$C_{\mathrm{cry
 \begin{interpretation}[何を言っているか]\label{int:C-goodtwists}
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{局所の条件と、和。}$\iota$ ごとの条件は三つ：導手が $p$ と素、$L$ 値の比が $p$ でほとんど割れない（$e^{\rho_p} = p^{r_p}$ まで）、射影の分母が小さい（$\pi_p$、$d_p$ まで）。印 \texttt{snap-20261202-8} から、族の条件は、この局所の三つだけになり、素数についての和（補題~\ref{lem:C-sums}）は、族にも $j$ にもよらない、データだけの事実として、別に述べてある。和の右辺 $R$、$\Pi$ は、丸める前の式である。
-\item \textbf{$\Pi$ の主な項は、$f\,\tfrac{m}{k}\,b\log b$ の定数倍である}（局所の損 $\lambda_p$ の和。$\sum_pv_p(M)\log p = \log M \approx 21\log b$ から）。持ち上げ一本の費用では、これに $r$ が掛かり、$m$ 本ぶんで、$f\,m^2\,b\log b\cdot(r/k)$ の定数倍。主不等式の組み立ての部（\ref{sec:MI-origins}）で「予算の割り振り」と書いた項 $r\,\mathcal{B}$ の、本当の大きさが、これである：$f\,m^2\,b$ の大きさの誤差の、三つめ。ただし、$\lambda_p$ の中の $10^6\,m/k$ が、丸めかどうかは、まだ見ていない。
+\item \textbf{$\Pi$ の主な項は、$f\,\tfrac{m}{k}\,b\log b$ の定数倍である}（局所の損 $\lambda_p$ の和。$\sum_pv_p(M)\log p = \log M \approx 21\log b$ から）。持ち上げ一本の費用では、これに $r$ が掛かり、$m$ 本ぶんで、$f\,m^2\,b\log b\cdot(r/k)$ の定数倍。主不等式の組み立ての部（\ref{sec:MI-origins}）で「予算の割り振り」と書いた項 $r\,\mathcal{B}$ の、本当の大きさが、これである：$f\,m^2\,b$ の大きさの誤差の、三つめ。\textbf{ただし、この中の $b\log M$ は、丸めでできた大きさである}（解釈~\ref{int:C-primekinds}）。丸めを外すと、$\Pi$ の主な項は $\log C_{\mathrm{crys}} \approx 2b\log b$ だけになる。
 \item \textbf{ひねりは、$\iota$ ごとに別である。}証明は、素数 $p$ と $\iota$ を一つ決めて、それに合わせたひねりを作る（調査の報告による）。無限素点は、出てこない。
 \item \textbf{一つのひねりの、最初の $m$ 個の冪が、同時に良い。}条件は、$\xi_\iota, \xi_\iota^2, \dots, \xi_\iota^m$ の全部についてである。
 \item \textbf{定理 C での使われ方。}比が小さいこと（(1)）は、スカラー（鎖の分解の比 $\rho_{ij}$、補助の形式の分母 $\tau_{ij}$）の、$\iota$ での大きさに使う。分母の条件（(2)、(3)）は、持ち上げ一本の費用（\ref{sec:C-liftcost} 章）の中で使う。
 \item \textbf{証明の二本の柱}（調査の報告による。まだ読んでいない）。(a) ひねりの定理：新しい素点で分岐するひねりを取ると、セルマー群が短くなり、$L$ 値の比が、ほとんど割れなくなる。(b) リベの方法：射影に分母があると、持ち上げと偽の持ち上げの間に合同ができ、それがセルマー群の元を与える。だから、セルマー群が短ければ、分母は小さい。
 \end{itemize}
+\end{interpretation}
+
+\begin{interpretation}[素数の種類は、どこに効くか]\label{int:C-primekinds}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{確かさ。}「使う側」と「設定の素数との関係」は、書き手が Lean を読んだ（定理 C の証明の、族を使う所。ひねりの型。素数ごとの数の定義）。「議論が分かれる所」と宣言の数は、調査の報告 \texttt{study/notes/findings-hardprimes-A.md}、\texttt{findings-hardprimes-B.md} による（依存のデータの集計と、証明の骨組みの読み。Lean では試していない）。}}
+
+\textbf{使う側（定理 C の証明）には、素数による場合分けが無い。}\lean{integral_forms_long_of_targetIndexNorm_le} の証明は、ひねりによらない等式 $F(\psi)\,\mathrm{vol}(\psi) = F(1)\,\mathrm{vol}(1)$（補題~\ref{lem:C-chainF}）のおかげで、数 $W = F(1)\cdot\det\mathrm{Gram}$ の $\iota$ でのノルムを、$\iota$ に都合のよいひねり $\xi_\iota$ で測る。族の条件の使い道は：
+\begin{center}\small
+\begin{tabular}{@{}p{0.2\linewidth}p{0.72\linewidth}@{}}
+\toprule
+条件 & 使う所 \\
+\midrule
+$p \nmid q_{\xi_\iota}$ & 定理 C の仮定（指数の評価、座標の整性）は、「$p$ で許されるひねり」についての主張である。それを $\xi_\iota$ に当てるため。補助の形式の持ち上げが $\iota$ で整であることにも \\
+比の逆数 $\le e^{\rho_p}$ & $F_j(\xi_\iota)$ の $\iota$ でのノルム（交換の組、空の行の組）。補助のスカラーの逆数（$m^2$ 個の組に $t$ 回ずつ：指数 $2m^2t\,\rho_p$） \\
+射影の分母 $\pi_p$ & 持ち上げ一本の体積の逆数 $F_j$ \\
+主な組の内積 $d_p$ & 主な組の逆数 $G$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+条件は、$\iota$ ごとに別々で、違う素数の間を結ぶものは無い。使う側が要るのは、「$\iota$ ごとに、許されるひねりが一つ在って、三つの数が小さい」ことと、和の上界（補題~\ref{lem:C-sums}）だけである。$\psi = 1$ は、すべての $p$ で許され、比も $1$ のはずだが（定義からの読み）、射影の分母が抑えられない。ひねると、分母が手に入る代わりに、導手 $Q$ が入り、$Q$ を割る素数では使えない。だから、一つのひねりでは、全部の素数を覆えない。
+
+\textbf{設定の素数との関係は、三つの層に入っている。}
+\begin{enumerate}[label=(\alph*),leftmargin=*,nosep]
+\item \textbf{ひねりの型。}$\gcd(MN, q_\psi) = 1$（定義~\ref{def:C-twists}）。どのひねりも、$p_0$、$p_1$、$p_N$ で不分岐である。$p$ がこの三つのどれかなら、$p \nmid q_\psi$ は、型から成り立つ。
+\item \textbf{条件に出る対象。}比の条件の「分岐した組」の分岐は、$\chi_M$（選んだ素点で自明でない指標）についてのもの。射影の像、冪等元 $e_0$、偽の持ち上げ、整な形式の定義（類の固定群が自明）は、どれも、レベル $M$ の構造を使う。
+\item \textbf{数。}$r_p$ には $v_p(p_{i(p)} - 1)$、$\lambda_p$ には $v_p(M)$、$\mathrm{sel}_p$・$\eta_p$ には $v_p(N_{\mathrm{GL}})$ が入る（定義~\ref{def:C-localexp}）。$p$ でのひねりは、$p$ と違う方のレベルの素数 $p_{i(p)}$ の上の素点から作る（報告による）。
+\end{enumerate}
+つまり、\textbf{$p_0$、$p_1$ は、ひねりを作る材料}で、費用は、$p$ が $p_{i(p)} - 1$ や $N_{\mathrm{GL}}$ を割る度合いで決まる。$p_N$ は、ひねりの側では、(a) のほかに、何もしない（解釈~\ref{int:MI-pNflow}）。
+
+\textbf{存在の証明の中で、議論が素数によって分かれるのは、局所の損 $\lambda_p$ だけである}（報告による）。
+\begin{itemize}[leftmargin=*,nosep]
+\item 出口の定理（定理~\ref{thm:C-goodtwists}）と、その下の定理の仮定は、「$p$ は素数」だけである。$p \ne 2$ や、$p$ が奇である、という仮定は、良いひねりのまとまりにも、$p$ 進ホッジ理論の \texttt{Lib}（約 700 定理）にも、無い。
+\item $r_p$、$\mathrm{sel}_p$、$\eta_p$、$v_p(h_1)$ は、決まった整数の付値である。議論は、すべての $p$ で同じで、難しい素数では、付値が $0$ でなくなるだけである。ひねりの定理、降下、リベの方法、補助の素点のヘッケ環は、$p$ によらない。
+\item \textbf{ひねりは、すべての $p$ で要る。}ひねらないセルマー群が長くなる素数は、どこに在るか、分からない。
+\item 局所の損（\lean{normLength_dualDefect_le_of_isSummandClass}、\lean{normLength_dualDefect_le_of_crystallineSizes}）は、四つの道に分かれる：
+\begin{center}\small
+\begin{tabular}{@{}p{0.2\linewidth}p{0.5\linewidth}p{0.2\linewidth}@{}}
+\toprule
+素数 & 道 & 固有の宣言 \\
+\midrule
+$p = p_0, p_1$ & 馴分岐の型の、潜在的に結晶的な格子。$p_i$ は重さより大きく、$p_i \equiv 1 \bmod N_{\mathrm{cyc}}$ & 約 74 \\
+$p \le kt$ & 小さい素数。分岐した図。b 素点の符号が揃い、疎であることを使う & 約 14 \\
+$p > kt$、$\mathrm{crys}_p \ge h^3$ & 不分岐、$7 \le p$ & 約 8 \\
+$p > kt$、$\mathrm{crys}_p < h^3$ & 不分岐。$p > 2b$ では、損が $0$（フォンテーヌ・ラファイユの範囲に当たる） & 約 75 \\
+\bottomrule
+\end{tabular}
+\end{center}
+四つとも、共通の核（キシン加群の議論。約 1,570 宣言）を使う。$p > 2b$ で損が $0$ になることも、核の全体を通して示されている。損の形は「跳びの高さ $\div\,(p - 3)$」（\lean{killsCokernel_of_isUnramified}）で、$p$ が重さより大きいと $0$ になる。
+\item \textbf{$\mathrm{crys}_p = 0 \iff p > 2b$。}$\mathrm{crys}_p = v_p\bigl((2b)!\cdot\prod_{|k - b| \le 30h^3}k^{h^3}\bigr)$、$h = r^8$（\lean{crystallineLoss}）。費用を払う素数は、少数ではなく、$p \le 2b$ の全部（約 $2b/\log b$ 個）である。和の主な項 $\log C_{\mathrm{crys}} \approx 2b\log b$ は、ここから来る。素数ごとに $b$ の程度を払う粗い評価では、和が $b^2$ になって、予算に入らない。
+\item \textbf{$\lambda_p$ の $b\,v_p(M)$ は、丸めである。}$p = p_i$ で証明が出す損は、$b$ によらない定数（$r$、$t$、$h$ の式）で、それを、大きさの比べで、$10^6\tfrac{m}{k}b$ 以下と見積もってある（\lean{two_mul_tame_exponent_le_defectBound}）。丸めを外す書き換えを、頼んである（候補 142）。
+\item \textbf{$2, 3, 5, 7$ が導手に入っている理由の一つ。}不分岐な図の補題が $7 \le p$（一部は $5 \le p$）を使う。導手を割る素数は、全部、「分岐した図、符号が一定」の道へ行く。$p = 2$ を分ける所は、一か所（\lean{four_dvd_cyclotomicChar_sub_one}）。
+\end{itemize}
+
+\textbf{分かったこと。}この証明は、「難しい素数のときだけ、議論が大変になる」型ではない。一つの整な議論で、全部の素数を一様に扱い、損失の大きさが、素数の大きさに応じて変わる。だから、難しい素数の分だけを外に分けても、易しい側は、ほとんど小さくならない（報告の見積もり：$p \le 2b$ の道だけを仮定にして、約 93 宣言。局所の損の評価を丸ごと仮定にして、約 805 宣言。後者は、全部の素数を外に出す形）。局所の損の評価は、いまも、一つの仮定（\lean{HasLiftLocalDefectBound}）で受けてあり、$p$ 進ホッジ理論と、良いひねりの残りの、境目になっている。
+
+\textbf{まだ分からないこと。}$p \le 2b$ での整な双対性の崩れが、階数あたり $2b/(p - 1)$ の程度、というのが、数学として期待どおりの大きさか。ひねらずに、射影の分母を直接抑える評価が在るか。局所の損の評価が、文献のどの定理に当たるか。
 \end{interpretation}
 
 \subsubsection{証明の流れ（大まかに）}\label{sec:C-twistflow}
