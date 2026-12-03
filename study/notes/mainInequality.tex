@@ -108,6 +108,8 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 
 \section{舞台}\label{part:stage}
 
+\noindent\textbf{焦点のディレクトリ}（印 \texttt{snap-20261204-1} の時点。設定のデータを外す書き換えで、当てはめの側は、動く）：最後の層（設定のデータと、そこから対象を作る所）。いまは \texttt{New/Setting}、\texttt{New/NumberTheory}、\texttt{New/YoungDiagram}、\texttt{New/AutomorphicForm}。数論の一般の部分は \texttt{NumberTheory/CyclotomicTower}。
+
 \noindent 体、空間、保型形式、写像、数、特別な素数。筋（次の節）で使う対象を、並べる。
 
 
@@ -871,6 +873,8 @@ $p_N$ 自身の条件 & 設定：$p_N \equiv 1 \bmod q_2^2$、$\pi_N\bar\pi_N = 
 
 \section{筋：不等式を組み立てる}\label{part:assembly}
 
+\noindent\textbf{焦点のディレクトリ}（印 \texttt{snap-20261204-1} の時点。設定のデータを外す書き換えで、当てはめの側は、動く）：枠組みの定理は \texttt{NumberTheory/ProductFormula}（\texttt{TwistedLattice}）。当てはめは \texttt{New/MainInequality}（最後の層）。
+
 \noindent\textbf{この部について。}\textbf{主不等式}の証明を書く部である。主不等式は、定理 A（上界）、定理 B（張ること）、定理 C（下界）を組み合わせて出る。この部は、その組み合わせ方だけを書く：どの入力から、どの誤差が来るか。どこで打ち消し合うか。最後に、データのどの大きさの条件で、つじつまが合うか。定理 A、定理 C は、それぞれの文書にある。定理 B は、線形代数と当てはめを、この部の \ref{sec:MI-spanning} に、ポアンカレ級数の部分を、ポアンカレ写像の部に書く。
 
 \noindent\textbf{並び。}主不等式の主張（\ref{sec:MI-statement}）、抽象的な形（\ref{sec:MI-abstract}。書き手の案）、それに具体的な数を入れた計算（\ref{sec:MI-application}）、設定の実現（\ref{sec:MI-H-setting}）、仮定 (H1)〜(H7) の一つずつ（\ref{sec:MI-H1}〜\ref{sec:MI-H7}。言っていることと、実現する定理の場所だけ）。仮定を実現する定理の主張と証明は、後の部にある。説明と、考えている途中のことは、最後の部（\ref{part:notes}）に移した。
@@ -1582,6 +1586,8 @@ Lean では、これが、ひねり付きの格子 \lean{Data.targetLattice}（\
 
 \section{根拠の定理：道具}\label{part:tools}
 
+\noindent\textbf{焦点のディレクトリ}（印 \texttt{snap-20261204-1} の時点。設定のデータを外す書き換えで、当てはめの側は、動く）：\texttt{AutomorphicTheory/ThetaLift}（持ち上げ、鎖、シーソー恒等式）、\texttt{AutomorphicTheory/ThetaFunction}（jet の評価）、\texttt{AutomorphicTheory/Weil}（ヴェイユ表現）。
+
 \noindent 筋の各段が使う定理のうち、評価の道具になるもの：上の列の持ち上げが行列の積であること、シーソー恒等式、jet の評価、単因子の定理。積公式（\ref{sec:C-lattice}）、ラリスの内積公式、素数の和の等式、jet の鋭さ、データの存在は、まだ、章が無い。
 
 \subsection{上の列の反復持ち上げ（二つの証明に共通）}\label{sec:chain}
@@ -2160,6 +2166,8 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$c \in \mathbb{C
 
 
 \section{短いベクトルを張る：定理 B と、ポアンカレ写像}\label{part:B}
+
+\noindent\textbf{焦点のディレクトリ}（印 \texttt{snap-20261204-1} の時点。設定のデータを外す書き換えで、当てはめの側は、動く）：\texttt{KeyTheorems/PoincareMap}（ポアンカレ写像。ほぼ等長、二次モーメント）。線形代数は \texttt{Foundations/LinearAlgebra}。実素点の入力は \texttt{Representations/DiscreteSeries}。当てはめは \texttt{New/BesselPoincare}、\texttt{New/MainInequality}。
 
 \noindent\textbf{受け持つ仮定。}(H4$'$) のうち、「一次独立な族が、$n$ 本取れる」（\ref{sec:MI-H4}）。
 
@@ -3365,6 +3373,8 @@ $J$ と局所の評価 & 主項（篩、ジーゲルの段）、二次モーメ�
 
 \section{長さ：定理 A(a)}\label{part:A}
 
+\noindent\textbf{焦点のディレクトリ}（印 \texttt{snap-20261204-1} の時点。設定のデータを外す書き換えで、当てはめの側は、動く）：一般の定理は \texttt{AutomorphicTheory/ThetaLift}（鎖のノルム、シーソー）、\texttt{AutomorphicTheory/ThetaFunction}（jet の大きさ）、\texttt{AutomorphicTheory/AutomorphicForm}（短い形式が張ること）。当てはめは \texttt{New/UpperBound}。図形の勘定は \texttt{New/YoungDiagram}。道具の部（\ref{part:tools}）と、同じディレクトリを見ている。
+
 \noindent\textbf{受け持つ仮定。}(H4$'$) のうち、「送った先が、短い」（\ref{sec:MI-H4}）。
 
 
@@ -3976,6 +3986,8 @@ $B_0 \le e^B$ なので、値が小さい形式の集合 $\mathcal{A}_X^{\mathrm
 
 \section{指数：定理 A(b)}\label{part:Ab}
 
+\noindent\textbf{焦点のディレクトリ}（印 \texttt{snap-20261204-1} の時点。設定のデータを外す書き換えで、当てはめの側は、動く）：一般の定理は \texttt{AutomorphicTheory/ThetaLift}（鎖のゲージ）、\texttt{AutomorphicTheory/ThetaFunction}（jet の割り切れ方）、\texttt{KeyTheorems/HeckeColength}（単因子の定理）、\texttt{NumberTheory/ProductFormula}（余長と指数）。当てはめは \texttt{New/UpperBound/Divisibility}。素数ごとの損は \texttt{New/NumberTheory/PrimeSums}。
+
 \noindent\textbf{受け持つ仮定。}(H5$'$)（\ref{sec:MI-H5}）。
 
 \subsection{定理 A(b)：割り切れ方}\label{sec:stateAb}
@@ -4550,6 +4562,8 @@ Lean の主張は、添字の集合を $I \cong \mathrm{Exp} \times H$ と一般
 
 \section{体積：等式と、下界}\label{part:C}
 
+\noindent\textbf{焦点のディレクトリ}（印 \texttt{snap-20261204-1} の時点。設定のデータを外す書き換えで、当てはめの側は、動く）：\texttt{KeyTheorems/Exchange}（交換の恒等式）、\texttt{AutomorphicTheory/ThetaLift}（降下の対、ラリスの内積公式、偽の持ち上げ）。当てはめ（鎖の行列式、比較作用素、ヘッケ値、逆体積）は \texttt{New/LowerBound}。
+
 \noindent\textbf{受け持つ仮定。}(H1)、(H2)、(H7)（\ref{sec:MI-H1}、\ref{sec:MI-H2}、\ref{sec:MI-H7}）。
 
 
@@ -4865,6 +4879,8 @@ $\Theta_1$ は単射（補題~\ref{lem:C-inj}）なので $W \ne 0$。$W$ は、
 
 
 \section{良いひねり}\label{part:twists}
+
+\noindent\textbf{焦点のディレクトリ}（印 \texttt{snap-20261204-1} の時点。設定のデータを外す書き換えで、当てはめの側は、動く）：\texttt{KeyTheorems/GoodTwists}（良いひねりの定理）、\texttt{GaloisRepresentations}（存在、$p$ 進ホッジ、セルマー群）。当てはめは \texttt{New/LowerBound/RegularFamily}。
 
 \noindent\textbf{受け持つ仮定。}(H3)（\ref{sec:MI-H3}）。
 
@@ -5366,6 +5382,8 @@ $L$ 値の比 $\varrho$ の、$p$ 進の大きさ & 群環の元の値 $\psi(\Th
 
 \section{補うベクトル：補助の形式}\label{part:aux}
 
+\noindent\textbf{焦点のディレクトリ}（印 \texttt{snap-20261204-1} の時点。設定のデータを外す書き換えで、当てはめの側は、動く）：いまは \texttt{New/LowerBound/AuxiliaryForms}、\texttt{New/LowerBound/AuxiliaryFormSpanning}（行き先の主題は、まだ決まっていない）。
+
 \noindent\textbf{受け持つ仮定。}(H6)（\ref{sec:MI-H6}）。
 
 \subsection{補助の保型形式}\label{sec:C-aux}
@@ -5409,6 +5427,8 @@ $b_{\mathrm{aux}} = x^{99} + x^{202}b^2$ のうち、$x^{99}$ は $\tilde{e}_0$ 
 
 
 \section{補足：説明と、考えている途中のこと}\label{part:notes}
+
+\noindent\textbf{焦点のディレクトリ}（印 \texttt{snap-20261204-1} の時点。設定のデータを外す書き換えで、当てはめの側は、動く）：（決まった焦点は無い。筋の部と、各部への補足。）
 
 \noindent 筋の部から外した、説明と、考えている途中のことを、ここに集める。
 
