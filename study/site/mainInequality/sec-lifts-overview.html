@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.1 テータ持ち上げの全体像：出てくる持ち上げと、その関係 — 主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</a><ol><li><a href="part-stage.html" class=""><span class="no">1</span>舞台</a></li><li><a href="part-assembly.html" class=""><span class="no">2</span>筋：不等式を組み立てる</a></li><li><a href="part-tools.html" class=""><span class="no">3</span>根拠の定理：道具</a><ol><li><a href="sec-lifts-overview.html" class="cur"><span class="no">3.1</span>テータ持ち上げの全体像：出てくる持ち上げと、その関係</a></li><li><a href="sec-chain.html" class=""><span class="no">3.2</span>上の列の反復持ち上げ（二つの証明に共通）</a></li><li><a href="sec-seesaw.html" class=""><span class="no">3.3</span>シーソー恒等式</a></li><li><a href="sec-jet.html" class=""><span class="no">3.4</span>jet の評価：持ち上げ一本の、大きさと割り切れ方</a></li></ol></li><li><a href="part-B.html" class=""><span class="no">4</span>短いベクトルを張る：定理 B と、ポアンカレ写像</a></li><li><a href="part-A.html" class=""><span class="no">5</span>長さ：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">6</span>指数：定理 A(b)</a></li><li><a href="part-C.html" class=""><span class="no">7</span>体積：等式と、下界</a></li><li><a href="part-twists.html" class=""><span class="no">8</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">9</span>補うベクトル：補助の形式</a></li><li><a href="part-notes.html" class=""><span class="no">10</span>補足：説明と、考えている途中のこと</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-tools.html">3 根拠の定理：道具</a></div>
+<h2 id="sec:lifts-overview"><span class="secno" data-lv="1">3.1</span> テータ持ち上げの全体像：出てくる持ち上げと、その関係</h2>
+<p><span class="anchor"></span></p>
+<p class="note"><strong>確かさ。</strong>この文書の、ほかの所に書いてあることを、集めて並べたものである（空間は定義 <a class="ref" href="part-stage.html#def:MI-spaces">1.0.4</a>、<a class="ref" href="sec-C-auxspaces.html#def:C-auxspaces">7.2.1</a>。持ち上げの役目は <a class="ref" href="sec-C-flow.html#sec:C-flow">7.1</a>）。この節のために、新しく Lean を読んではいない。次数と符号は、定義の式から、手で数えたもの。</p>
+<p>証明に出てくるテータ持ち上げは、五種類である。どれも、CM 体 <span class="math inline">\(E\)</span> の上のエルミート空間の組についての持ち上げで、<strong>三つが主役</strong>（上の列、下の列、階数 <span class="math inline">\(1\)</span> からの持ち上げ）、<strong>二つが補助</strong>（<span class="math inline">\(W_j \to V_j\)</span>、運ぶ形式）である。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">持ち上げ</th>
+<th style="text-align: left;">どこから、どこへ</th>
+<th style="text-align: left;">次元と符号</th>
+<th style="text-align: left;">役目</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">上の列</td>
+<td style="text-align: left;"><span class="math inline">\(X_0 \to X_1 \to \cdots \to X_m\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\dim X_j = k + j(t + 1)\)</span>。すべて定値</td>
+<td style="text-align: left;">源の形式を、測れる所へ運ぶ。値が、jet の行列の積になる（<a class="ref" href="sec-chain.html#sec:chain">3.2</a>）。長さと、割り切れ方を測る</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">下の列</td>
+<td style="text-align: left;"><span class="math inline">\(Y_0 \to Y_1 \to \cdots \to Y_m\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\dim Y_j = r + jt\)</span>。負の個数 <span class="math inline">\(\lceil\tfrac{m-1-j}{2}\rceil\)</span>。<span class="math inline">\(Y_m\)</span> だけ定値</td>
+<td style="text-align: left;">体積を知りたい相手（<span class="math inline">\(\Theta_\psi\)</span>）。ひねり <span class="math inline">\(\psi\)</span> が付く。定値でない空間を通るので、直接は測れない</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">補助の持ち上げ <span class="math inline">\(u_j\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(W_j \to V_j\)</span>（<span class="math inline">\(1 \le j \le m\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(\dim W_j = r\)</span>、符号 <span class="math inline">\((k + j - 1,\ m - j)\)</span>。<span class="math inline">\(\dim V_j = r + t\)</span>、定値</td>
+<td style="text-align: left;">下の列の <span class="math inline">\(j\)</span> 本目の体積を、行き先が定値の持ち上げの体積として実現する（<a class="ref" href="sec-C-steps123.html#sec:C-steps123">7.3</a>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">階数 <span class="math inline">\(1\)</span> からの持ち上げ</td>
+<td style="text-align: left;"><span class="math inline">\(U(1) \to U(2z)\)</span>（<span class="math inline">\(1 \le z \le t\)</span>）</td>
+<td style="text-align: left;">行き先は、階数 <span class="math inline">\(2z\)</span> の定値の空間</td>
+<td style="text-align: left;"><span class="math inline">\(L\)</span> 値を、測れる形式のノルムにする。重さの図形は一行。<span class="math inline">\(\mathrm{main}\)</span> が、ここから出る（<a class="ref" href="sec-C-step5.html#sec:C-step5">7.6</a>、<a class="ref" href="sec-C-step6.html#sec:C-step6">7.8</a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">運ぶ形式</td>
+<td style="text-align: left;"><span class="math inline">\(I_m^- \to S\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(I_m^-\)</span> は負の定値（階数は、確かめていない）。<span class="math inline">\(S\)</span> は階数 <span class="math inline">\(3m\)</span>、符号 <span class="math inline">\((2m, m)\)</span></td>
+<td style="text-align: left;">比較作用素の中で、ひねりを、一つの数に押し込める（<a class="ref" href="sec-C-comparison.html#sec:C-comparison">7.5</a>）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>このほかに、持ち上げでない写像が二つ、列をつなぐ：ポアンカレ写像（<span class="math inline">\(X_0\)</span> の上の形式から、<span class="math inline">\(Y_0\)</span> の上の形式へ。定義 <a class="ref" href="part-stage.html#def:poincare">1.0.9</a>）と、制限（<span class="math inline">\(X_m\)</span> の上の形式から、<span class="math inline">\(Y_m\)</span> の上の形式へ）。</p>
+<div class="figure-block">
+<p><div class="figure"><img src="fig-329fd78484c4.svg" alt="図"></div></p>
+<p class="caption">図 2：出てくるテータ持ち上げ。上の二行が、主不等式の四角形。下の二行は、下の列の体積を測るための持ち上げで、行き先が、どれも定値である。運ぶ形式は、省いた。</p>
+<p><span class="anchor" id="fig:lifts-overview"></span></p>
+</div>
+<p><strong>相互の関係。</strong></p>
+<ol class="ol-arabicparen">
+<li><p><strong>二つの列は、四角形を作る</strong>（シーソー恒等式。<a class="ref" href="sec-seesaw.html#sec:seesaw">3.3</a>）。<span class="math inline">\(X_0\)</span> の上の形式を、ポアンカレ写像で下ろしてから、下の列で送ったものは、上の列で送ってから、<span class="math inline">\(Y_m\)</span> に制限したものに等しい（定数倍を除いて）。上の列で測ったベクトルが、下の列の像であることを、保証する。</p></li>
+<li><p><strong>次元の関係</strong>（定義 <a class="ref" href="part-stage.html#def:MI-spaces">1.0.4</a>）。出発点：<span class="math inline">\(\dim Y_0 - \dim X_0 = m - 1 = 1 + 2\varrho\)</span>（<span class="math inline">\(Y_0 = X_0 \oplus Ez \oplus\)</span> 双曲平面 <span class="math inline">\(\varrho\)</span> 個）。一本ごとに、上の列は <span class="math inline">\(t + 1\)</span>、下の列は <span class="math inline">\(t\)</span> だけ増えるので、<span class="math inline">\(m\)</span> 本の後は、逆転して <span class="math inline">\(\dim X_m - \dim Y_m = 1\)</span>。だから、最後は、<span class="math inline">\(X_m\)</span> から、一次元小さい <span class="math inline">\(Y_m\)</span> への制限になる。</p></li>
+<li><p><strong>符号の関係。</strong>下の列は、<span class="math inline">\(Y_0\)</span> の負の方向（<span class="math inline">\(m/2\)</span> 個）を、最初の一本で一つ、その後は二本ごとに一つ消して、<span class="math inline">\(m\)</span> 本で、定値の <span class="math inline">\(Y_m\)</span> に着く。上の列は、定値の空間だけを通る。</p></li>
+<li><p><strong><span class="math inline">\(W_j\)</span> は、<span class="math inline">\(Y_0\)</span> の、符号だけを変えた空間である。</strong>階数は、どちらも <span class="math inline">\(r\)</span>。良い形式の、ヘッケ固有値の系ごとの次元が、<span class="math inline">\(Y_0\)</span> と <span class="math inline">\(W_j\)</span> で同じなので、下の列の <span class="math inline">\(j\)</span> 本目を表す作用素 <span class="math inline">\(R_j\)</span> の行列式は、<span class="math inline">\(W_j\)</span> の上で計算してよい。<span class="math inline">\(W_j\)</span> の符号 <span class="math inline">\((k + j - 1, m - j)\)</span> は、行き先 <span class="math inline">\(V_j\)</span>（階数が <span class="math inline">\(t\)</span> 大きい）が、定値になるように取ってある。階数の差 <span class="math inline">\(t\)</span> は、下の列の一本と同じである。</p></li>
+<li><p><strong>階数 <span class="math inline">\(1\)</span> からの持ち上げは、<span class="math inline">\(L\)</span> 値を通して、<span class="math inline">\(u_j\)</span> とつながる。</strong><span class="math inline">\(u_j\)</span> の体積は、内積公式で、<span class="math inline">\(L\)</span> 値の積になる。同じ内積公式を、<span class="math inline">\(U(1)\)</span> の上の定数関数に当てると、その <span class="math inline">\(L\)</span> 値が、<span class="math inline">\(U(1) \to U(2z)\)</span> の持ち上げのノルムになる。</p></li>
+</ol>
+<p><strong>二つの原則</strong>（<a class="ref" href="sec-C-flow.html#sec:C-flow">7.1</a>）。</p>
+<ul>
+<li><p><strong>測れるのは、定値の群の上だけである。</strong>定値の群の上の形式は、有限個の点の上の値で決まり、整性も、大きさも、直接扱える。上の列、<span class="math inline">\(V_j\)</span>、<span class="math inline">\(U(2z)\)</span>、<span class="math inline">\(Y_m\)</span> が、定値である。</p></li>
+<li><p><strong>量を等式で結ぶ道具は、内積公式（ラリスの公式）しかない。</strong>二つの量を結ぶたびに、公式が成り立つ空間の組に移る。だから、持ち上げが、何種類も出てくる。</p></li>
+</ul>
+<p><strong>どの持ち上げを、どこで扱うか。</strong>上の列は、この部の <a class="ref" href="sec-chain.html#sec:chain">3.2</a>。シーソーは <a class="ref" href="sec-seesaw.html#sec:seesaw">3.3</a>。持ち上げ一本の、jet による評価は <a class="ref" href="sec-jet.html#sec:jet">3.4</a>。下の列と、補助の持ち上げ、階数 <span class="math inline">\(1\)</span> からの持ち上げ、運ぶ形式は、体積の部（<a class="ref" href="part-C.html#part:C">7</a>）。ポアンカレ写像は、短いベクトルを張る部（<a class="ref" href="part-B.html#part:B">4</a>）。</p>
+
+<div class="pager"><span><a href="part-tools.html">← 3 根拠の定理：道具</a></span><span><a href="sec-chain.html">3.2 上の列の反復持ち上げ（二つの証明に共通） →</a></span></div></main></div></body></html>

@@ -1628,6 +1628,74 @@ Lean では、これが、ひねり付きの格子 \lean{Data.targetLattice}（\
 
 \noindent 筋の各段が使う定理のうち、評価の道具になるもの：上の列の持ち上げが行列の積であること、シーソー恒等式、jet の評価、単因子の定理。積公式（\ref{sec:C-lattice}）、ラリスの内積公式、素数の和の等式、jet の鋭さ、データの存在は、まだ、章が無い。
 
+\subsection{テータ持ち上げの全体像：出てくる持ち上げと、その関係}\label{sec:lifts-overview}
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}この文書の、ほかの所に書いてあることを、集めて並べたものである（空間は定義~\ref{def:MI-spaces}、\ref{def:C-auxspaces}。持ち上げの役目は \ref{sec:C-flow}）。この節のために、新しく Lean を読んではいない。次数と符号は、定義の式から、手で数えたもの。}}
+
+証明に出てくるテータ持ち上げは、五種類である。どれも、CM 体 $E$ の上のエルミート空間の組についての持ち上げで、\textbf{三つが主役}（上の列、下の列、階数 $1$ からの持ち上げ）、\textbf{二つが補助}（$W_j \to V_j$、運ぶ形式）である。
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}@{}}
+\toprule
+持ち上げ & どこから、どこへ & 次元と符号 & 役目 \\
+\midrule
+上の列 & $X_0 \to X_1 \to \cdots \to X_m$ & $\dim X_j = k + j(t + 1)$。すべて定値 & 源の形式を、測れる所へ運ぶ。値が、jet の行列の積になる（\ref{sec:chain}）。長さと、割り切れ方を測る \\[3pt]
+下の列 & $Y_0 \to Y_1 \to \cdots \to Y_m$ & $\dim Y_j = r + jt$。負の個数 $\lceil\tfrac{m-1-j}{2}\rceil$。$Y_m$ だけ定値 & 体積を知りたい相手（$\Theta_\psi$）。ひねり $\psi$ が付く。定値でない空間を通るので、直接は測れない \\[3pt]
+補助の持ち上げ $u_j$ & $W_j \to V_j$（$1 \le j \le m$） & $\dim W_j = r$、符号 $(k + j - 1,\ m - j)$。$\dim V_j = r + t$、定値 & 下の列の $j$ 本目の体積を、行き先が定値の持ち上げの体積として実現する（\ref{sec:C-steps123}） \\[3pt]
+階数 $1$ からの持ち上げ & $U(1) \to U(2z)$（$1 \le z \le t$） & 行き先は、階数 $2z$ の定値の空間 & $L$ 値を、測れる形式のノルムにする。重さの図形は一行。$\mathrm{main}$ が、ここから出る（\ref{sec:C-step5}、\ref{sec:C-step6}） \\[3pt]
+運ぶ形式 & $I_m^- \to S$ & $I_m^-$ は負の定値（階数は、確かめていない）。$S$ は階数 $3m$、符号 $(2m, m)$ & 比較作用素の中で、ひねりを、一つの数に押し込める（\ref{sec:C-comparison}） \\
+\bottomrule
+\end{tabular}
+\end{center}
+このほかに、持ち上げでない写像が二つ、列をつなぐ：ポアンカレ写像（$X_0$ の上の形式から、$Y_0$ の上の形式へ。定義~\ref{def:poincare}）と、制限（$X_m$ の上の形式から、$Y_m$ の上の形式へ）。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth]
+\node (x0) at (0,0) {$X_0$};
+\node (x1) at (22,0) {$X_1$};
+\node (xd) at (44,0) {$\cdots$};
+\node (xm) at (66,0) {$X_m$};
+\node (y0) at (0,-22) {$Y_0$};
+\node (y1) at (22,-22) {$Y_1$};
+\node (yd) at (44,-22) {$\cdots$};
+\node (ym) at (66,-22) {$Y_m$};
+\draw[->] (x0) -- (x1); \draw[->] (x1) -- (xd); \draw[->] (xd) -- (xm);
+\draw[->] (y0) -- (y1); \draw[->] (y1) -- (yd); \draw[->] (yd) -- (ym);
+\draw[->] (x0) -- node[left] {ポアンカレ写像} (y0);
+\draw[->] (xm) -- node[right] {制限（次元が $1$ 減る）} (ym);
+\node[anchor=west] at (72,0) {上の列：すべて定値};
+\node[anchor=west] at (72,-22) {下の列：$Y_m$ だけ定値};
+\node (wj) at (10,-42) {$W_j$};
+\node (vj) at (36,-42) {$V_j$};
+\draw[->] (wj) -- node[above] {$u_j$} (vj);
+\node[anchor=west] at (40,-42) {（$j = 1, \dots, m$。$V_j$ は定値）};
+\draw[dashed] (11,-24) -- node[right, pos=0.55] {同じ階数 $r$、符号が違う} (10,-39);
+\node (u1) at (10,-56) {$U(1)$};
+\node (u2) at (36,-56) {$U(2z)$};
+\draw[->] (u1) -- (u2);
+\node[anchor=west] at (40,-56) {（臨界の組ごと。$U(2z)$ は定値）};
+\end{tikzpicture}
+\caption{出てくるテータ持ち上げ。上の二行が、主不等式の四角形。下の二行は、下の列の体積を測るための持ち上げで、行き先が、どれも定値である。運ぶ形式は、省いた。}\label{fig:lifts-overview}
+\end{figure}
+
+\textbf{相互の関係。}
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{二つの列は、四角形を作る}（シーソー恒等式。\ref{sec:seesaw}）。$X_0$ の上の形式を、ポアンカレ写像で下ろしてから、下の列で送ったものは、上の列で送ってから、$Y_m$ に制限したものに等しい（定数倍を除いて）。上の列で測ったベクトルが、下の列の像であることを、保証する。
+\item \textbf{次元の関係}（定義~\ref{def:MI-spaces}）。出発点：$\dim Y_0 - \dim X_0 = m - 1 = 1 + 2\varrho$（$Y_0 = X_0 \oplus Ez \oplus$ 双曲平面 $\varrho$ 個）。一本ごとに、上の列は $t + 1$、下の列は $t$ だけ増えるので、$m$ 本の後は、逆転して $\dim X_m - \dim Y_m = 1$。だから、最後は、$X_m$ から、一次元小さい $Y_m$ への制限になる。
+\item \textbf{符号の関係。}下の列は、$Y_0$ の負の方向（$m/2$ 個）を、最初の一本で一つ、その後は二本ごとに一つ消して、$m$ 本で、定値の $Y_m$ に着く。上の列は、定値の空間だけを通る。
+\item \textbf{$W_j$ は、$Y_0$ の、符号だけを変えた空間である。}階数は、どちらも $r$。良い形式の、ヘッケ固有値の系ごとの次元が、$Y_0$ と $W_j$ で同じなので、下の列の $j$ 本目を表す作用素 $R_j$ の行列式は、$W_j$ の上で計算してよい。$W_j$ の符号 $(k + j - 1, m - j)$ は、行き先 $V_j$（階数が $t$ 大きい）が、定値になるように取ってある。階数の差 $t$ は、下の列の一本と同じである。
+\item \textbf{階数 $1$ からの持ち上げは、$L$ 値を通して、$u_j$ とつながる。}$u_j$ の体積は、内積公式で、$L$ 値の積になる。同じ内積公式を、$U(1)$ の上の定数関数に当てると、その $L$ 値が、$U(1) \to U(2z)$ の持ち上げのノルムになる。
+\end{enumerate}
+
+\textbf{二つの原則}（\ref{sec:C-flow}）。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{測れるのは、定値の群の上だけである。}定値の群の上の形式は、有限個の点の上の値で決まり、整性も、大きさも、直接扱える。上の列、$V_j$、$U(2z)$、$Y_m$ が、定値である。
+\item \textbf{量を等式で結ぶ道具は、内積公式（ラリスの公式）しかない。}二つの量を結ぶたびに、公式が成り立つ空間の組に移る。だから、持ち上げが、何種類も出てくる。
+\end{itemize}
+
+\textbf{どの持ち上げを、どこで扱うか。}上の列は、この部の \ref{sec:chain}。シーソーは \ref{sec:seesaw}。持ち上げ一本の、jet による評価は \ref{sec:jet}。下の列と、補助の持ち上げ、階数 $1$ からの持ち上げ、運ぶ形式は、体積の部（\ref{part:C}）。ポアンカレ写像は、短いベクトルを張る部（\ref{part:B}）。
+
 \subsection{上の列の反復持ち上げ（二つの証明に共通）}\label{sec:chain}
 
 上の列 $X_0 \to X_1 \to \cdots \to X_m$ に沿った持ち上げの定義と、その値の表示を置く。二つの定理の証明は、どちらも、ここから始まる。この章の中身は、\textbf{上の列だけ}で述べられる：下の列も、ポアンカレ写像も、シーソー恒等式も出てこない。
