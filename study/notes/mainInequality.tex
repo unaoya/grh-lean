@@ -679,9 +679,18 @@ $\mathrm{sm}(b) = (1 + 4b^{-4})/(1 - b^{-4})$。
 
 \begin{interpretation}[分かったことと、分かっていないこと]\label{int:MI-translates-open}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{$D_X$ と $d$ の比について、Lean の主張から言えること}（書き手の計算。Lean に、この形の主張は無い）。上から：ほぼ等長（定理~\ref{thm:B-isometry}）により、$e_0P$ の階数は $(1 - \varepsilon)D_X$ 以上なので、$(1 - \varepsilon)D_X \le d$。下から：(3) の左辺の $s = 1$ の項は $\|P^*P\|_{\mathrm{HS}}^2 \ge (\mathrm{tr}\,P^*P)^2/D_X \ge (1 - \varepsilon)^2D_X$ なので、$(1 - \varepsilon)^2\deg\cdot\mathrm{mass}_r \le \mathrm{sm}(b)\,D_X$。合わせると、$d/D_X$ は、おおよそ $1$ と $\#\bar{\mathsf G}$ の間にある。
-\item \textbf{比が、実際にどのあたりかは、分かっていない。}$D_X = \#\mathrm{Cl}_X\cdot\#I_X$ と $\deg\cdot\mathrm{mass}_r$ を、データの数で比べる主張は、Lean に無い。証明は、比を知らなくても通る形になっている：定理 B は、比がいくつでも、$\#t\cdot D_X$ を $d$ の対数倍で抑える。
-\item \textbf{したがって、「平行移動の個数が少ない」と言えるのは、$\#t\cdot D_X$ についてである。}$\#t$ そのものが小さいかどうか（$d/D_X$ が小さいかどうか）は、この証明からは読めない。
+\item \textbf{$D_X$ と $d$ の比について、Lean の主張から言えること}（書き手の計算。Lean に、この形の主張は無い）。上から：ほぼ等長（定理~\ref{thm:B-isometry}）により、$e_0P$ の階数は $(1 - \varepsilon)D_X$ 以上なので、$(1 - \varepsilon)D_X \le d$。下から：(3) の左辺の $s = 1$ の項は $\|P^*P\|_{\mathrm{HS}}^2 \ge (\mathrm{tr}\,P^*P)^2/D_X \ge (1 - \varepsilon)^2D_X$ なので、$(1 - \varepsilon)^2\deg\cdot\mathrm{mass}_r \le \mathrm{sm}(b)\,D_X$。合わせると、$d/D_X$ は、おおよそ $1$ と $\#\bar{\mathsf G}$ の間にある。これは、充填データの上の一般の主張から言えることである。データ $D$ では、次の項のとおり、比が計算できる。
+\item \textbf{比は、計算できる}（書き手の計算。Lean に、この形の一つの主張は無いが、材料は、全部ある）。$d$ は、$(1 - b^{-8})$ 倍まで $\#\bar{\mathsf G}\cdot\deg\cdot\mathrm{mass}_r$（解釈~\ref{int:MI-translates}）。$D_X = \#I_X\cdot\#\mathrm{Cl}_X$ で、類の個数は $\#\mathrm{Cl}_X = \#\bar{H}\cdot(p_N^{\,k} - 1)^f\cdot\mathrm{mass}_k$（\lean{card_classes_eq_card_mul_pow_mul_mass}。$\bar{H}$ は、$U(X_0)$ の整な点の、$\bar{\mathsf G}$ での像）。だから
+\[
+  \frac{d}{D_X} \;\approx\; \frac{\#\bar{\mathsf G}}{\#\bar{H}}\cdot\frac{\deg\cdot\mathrm{mass}_r}{\#I_X\cdot(p_N^{\,k} - 1)^f\cdot\mathrm{mass}_k} \;=\; \frac{\#\bar{\mathsf G}}{\#\bar{R}_0}\cdot\Bigl(\frac{\mathcal{D}_{\mathrm{main}}}{\mathcal{D}_{\mathrm{id}}}\Bigr)^{-1}
+\]
+（二つめの等号は、$\#\bar{R}_0 = \#\bar{H}\cdot M^{f\varrho(2k + 2\varrho + 1)}$ と、解釈~\ref{int:PM-sizes} の、比の正確な式から）。
+\item \textbf{大きさ。}$\bar{\mathsf G}$ は、$2f$ 個の選んだ素点での $GL_r$ の積なので、$\#\bar{\mathsf G} \approx M^{fr^2}$。$\bar{H}$ が $GL_k$ の積なら（定義からの読み。位数の補題は見ていない）$\#\bar{H} \approx M^{fk^2}$ で、$\#\bar{\mathsf G}/\#\bar{R}_0 \approx M^{f(\varrho + 1)(2k + 2\varrho + 1)}$。比の漸近の式 $\mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}} \approx (M\,b^{-15/2})^{kf}\cdot\#I_X\cdot((k-1)!)^f$ を入れると、$m - 1 = 2\varrho + 1$ として
+\[
+  \frac{d}{D_X} \;\approx\; \frac{\bigl(M^{\,m-1}\,b^{15/2}\bigr)^{kf}}{\#I_X\cdot((k-1)!)^f}\qquad\bigl(b^{\pm kf/4}\text{ と、}M^{O(fm^2)}\text{ の因子を除いて}\bigr).
+\]
+$\#I_X \le b^{2kf}$、$(k-1)! \le b^k$ なので、$d/D_X \ge M^{(m-1)kf}\,b^{4kf}$ の程度である。\textbf{目標の次元は、源の次元より、$M^{(m-1)kf}$ 倍ほど大きい}：一段の持ち上げごとに、$M^{kf}$ 倍（$k$ 次元の空間の、$f$ 個の素点での、レベル $M$ の合同の分）。
+\item \textbf{したがって、平行移動の個数 $\#t$ は、$M^{(m-1)kf}$ の大きさである。}次元を数えると $\#t \ge (1 - 4/b^2)\,d/D_X$ で、定理 B から $\#t \le \tfrac52(1 + \log\tfrac{1}{16\varepsilon_{\mathrm{sp}}})\,d/D_X$。$\#t$ は、$d/D_X$ の、対数倍の範囲に決まる。個数そのものは、非常に大きい。「少ない」のは、重複（$\#t\cdot D_X/d$）である。
 \item \textbf{書いていて分かったこと。}平行移動を使う理由は、「定理 C が、ほぼ全体を埋める族を要る」ことと、「良い形式の出どころが、小さい群から来る一つの写像の像しか無い」ことの組み合わせである。定理 B は、その隙間を、目標の空間に作用する有限群で埋める。埋め方の効率（対数倍）が、主不等式の誤差の、指数の項の $\log(1 + b^2)$ の因子になる。
 \end{itemize}
 \end{interpretation}
@@ -3053,7 +3062,7 @@ $b$ の冪への換算 & $M \le b^{23}$、$p_i \le b^{11}$、$p_N \le b^{60n}$�
 \item 主項の、ポアソンの和公式の、$0$ でない周波数の誤差は、無限素点での減衰の因子 $\prod_v(|\kappa_v|^{2\varrho + 1}/(MN))^{k - n^7}$（\lean{BesselSeriesData.archimedeanDecayFactor}）を持つ。これは、「底が小さい」という形では使われない：減衰の因子とジーゲルの定数の積が、$\mathcal{D}_{\mathrm{id}}$ の型の量に、$k$ によらない因子（$b^{n^9f}$ 以下）を掛けたものに、ちょうど等しい（\lean{BesselSeriesData.scaledSiegelConst_mul_archimedeanDecayFactor_le} の証明）。だから、この誤差は、$\mathcal{D}_{\mathrm{id}}$ と $\mathcal{D}_{\mathrm{main}}$ の比（$b^{11kf}$ 以上）で、小さくなる。
 \end{itemize}
 
-\textbf{分かったこと。}調整は、「$b$ を仲立ちにして、全部を $b$ の冪に直す」ことから来る分が多い。本当の釣り合いは、二つである：(1) 利得 $M^{-kf}$ が、比 $\mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}} \approx (M b^{-15/2})^{kf}$ に勝つこと。(2) $k$ が、損の指数（$n$ の多項式、いまは $n^9$）より大きいこと。$b$ の冪への換算をやめて、損を $(MN)$ の冪、誤差を $2^{-\varrho}$ と $M$ の比のまま書けば、換算のための条件は、要らなくなる見込みである（推測。損の側の評価を、全部は読んでいない）。目標の次元と源の次元の比（補題~\ref{lem:MI-dims} で「分からない」とした量）は、上の漸近の式から、評価できそうである：$\mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}} = D_X/(\deg\cdot\mathrm{mass}\cdot\#\bar{R}_0)$。
+\textbf{分かったこと。}調整は、「$b$ を仲立ちにして、全部を $b$ の冪に直す」ことから来る分が多い。本当の釣り合いは、二つである：(1) 利得 $M^{-kf}$ が、比 $\mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}} \approx (M b^{-15/2})^{kf}$ に勝つこと。(2) $k$ が、損の指数（$n$ の多項式、いまは $n^9$）より大きいこと。$b$ の冪への換算をやめて、損を $(MN)$ の冪、誤差を $2^{-\varrho}$ と $M$ の比のまま書けば、換算のための条件は、要らなくなる見込みである（推測。損の側の評価を、全部は読んでいない）。目標の次元と源の次元の比は、この式から計算できる（解釈~\ref{int:MI-translates-open}）：$d/D_X \approx (\#\bar{\mathsf G}/\#\bar{R}_0)\cdot(\mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}})^{-1}$。
 \end{interpretation}
 
 \begin{interpretation}[書いていて分かったこと]\label{int:PM-notes}

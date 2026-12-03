@@ -13,7 +13,7 @@
 <p class="caption">図 2：サブゴールの舞台。どの空間も定値である。</p>
 <p><span class="anchor" id="fig:upper"></span></p>
 </div>
-<h3 id="zztok685zz-指標"><span class="secno" data-lv="2">2.3.1</span> 指標</h3>
+<h3 id="zztok688zz-指標"><span class="secno" data-lv="2">2.3.1</span> 指標</h3>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/Twists/TameCharacters.lean"><span class="src">New/NumberTheory/Twists/TameCharacters.lean</span></a>。</p>
 <div class="env def" data-num="2.3.1" id="def:twists"><p class="env-head"><span class="env-name">定義 2.3.1</span><span class="env-title">（指標）</span></p>
 
@@ -26,7 +26,7 @@
 </ul>
 <p><span class="math inline">\(\psi\)</span> と書いて <span class="math inline">\((\psi, Q)\)</span> を表し、<span class="math inline">\(q_\psi = \prod_{w \in Q}\mathrm{N}w\)</span> と置く。<span class="math inline">\(1 = (1, \emptyset) \in \mathrm{Tm}\)</span>。<span class="math inline">\(\psi \in \mathrm{Tm}\)</span> ごとに、ひねった持ち上げ <span class="math inline">\(\theta_{\psi,j}(\phi) : \mathcal{A}(X_j) \to \mathcal{A}(X_{j+1})\)</span>（<span class="math inline">\(j &lt; m\)</span>）と、下の反復持ち上げ <span class="math inline">\(\Theta_\psi : \mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)\)</span> が決まる（構成は、この文書では書かない。<span class="math inline">\(\psi = 1\)</span> のとき、定義 <a class="ref" href="#sub:def:chain">2.3.2</a> の <span class="math inline">\(\theta_j\)</span> と、定義 <a class="ref" href="sec-goal.html#def:lower">2.1.7</a> の <span class="math inline">\(\Theta_1\)</span>）。</p>
 </div>
-<h3 id="zztok692zz-反復持ち上げと係数"><span class="secno" data-lv="2">2.3.2</span> 反復持ち上げと、係数</h3>
+<h3 id="zztok695zz-反復持ち上げと係数"><span class="secno" data-lv="2">2.3.2</span> 反復持ち上げと、係数</h3>
 <p><span class="anchor" id="sec:chaindef"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/UpperRow/ColumnLiftData.lean"><span class="src">New/ThetaLift/UpperRow/ColumnLiftData.lean</span></a>。</p>
 <div class="env def" data-num="2.3.2" id="sub:def:chain"><p class="env-head"><span class="env-name">定義 2.3.2</span><span class="env-title">（一本の持ち上げ、平行移動、反復持ち上げ）</span></p>
@@ -55,7 +55,7 @@
 <li><p>大きさのサブゴール（定理 <a class="ref" href="sec-connect.html#sub:thm:goalA">2.7.7</a>）で使うのは、<span class="math inline">\(\psi = 1\)</span> の (c) と (d) だけ。(d) は、値が類についての有限和に書けるため（部品 1）、(c) は、その和に三角不等式を当てるため。割り切れ方のサブゴール（定理 <a class="ref" href="sec-proofAb.html#thm:gaugechain">2.8.5</a>）で使うのは (a)、(b)、(d)：(b) は、和に超距離の不等式を当てるため、(a) は、一段の割り切れ方の評価に使う。</p></li>
 <li><p>「弱い」：<span class="math inline">\(\mathrm{Ch}_1\)</span>（定義 <a class="ref" href="sec-seesaw.html#def:composite">2.4.1</a> (5)）の元を、糊付けを展開して書き直すと、<span class="math inline">\(\mathrm{Ch}^{\mathrm{w}}\)</span> の元になる（定理 <a class="ref" href="sec-connect.html#sub:thm:glued">2.7.20</a> の証明）。</p></li>
 </ul>
-<h3 id="zztok712zz-部品-1値は行列の積の有限和"><span class="secno" data-lv="2">2.3.3</span> 部品 1：値は、行列の積の有限和</h3>
+<h3 id="zztok715zz-部品-1値は行列の積の有限和"><span class="secno" data-lv="2">2.3.3</span> 部品 1：値は、行列の積の有限和</h3>
 <p><span class="anchor" id="sec:part1"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Adelic/AutomorphicForms/LevelForms.lean"><span class="src">Lib/Adelic/AutomorphicForms/LevelForms.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/Chains/LiftChains.lean"><span class="src">New/ThetaLift/Chains/LiftChains.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/UpperRow/ColumnLiftData.lean"><span class="src">New/ThetaLift/UpperRow/ColumnLiftData.lean</span></a>。</p>
 <div class="env def" data-num="2.3.4" id="sub:def:classes"><p class="env-head"><span class="env-name">定義 2.3.4</span><span class="env-title">（類と、核の行列）</span></p>
