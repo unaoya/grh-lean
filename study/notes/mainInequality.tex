@@ -5325,6 +5325,63 @@ $b_{\mathrm{aux}} = x^{99} + x^{202}b^2$ のうち、$x^{99}$ は $\tilde{e}_0$ 
 \end{itemize}
 \end{interpretation}
 
+\begin{interpretation}[大きな数の条件は、何のためか。$10^6$、$22$、$5$、$8$ の出どころ]\label{int:MI-bignumbers}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}大きさの比べ（\lean{le_of_hasLogBound} の仲間。392 か所）を機械で拾った表（\texttt{study/notes/log-bound-table.tsv}。2026-12-03 の朝の版）から、余裕の小さいものを探し、$22$ については、疎な集合の存在の補題（\src{New/NumberTheory/DataExistence/DataScales.lean}）の主張と証明を読んだ。「これが、いちばん厳しい条件」は、表に在る比べの中での話で、表が読めなかった 54 か所と、比べの仕組みを通らない条件は、見ていない。$t = 5r$ の $5$ は、調べていない。}}
+
+\textbf{尺度の列。}データは、四つの尺度を、桁違いに離して取る：
+\[
+  \log b \;\ll\; x \;\ll\; x_1 \;\ll\; b,\qquad (\log b)^{100} \le x,\quad x^{10^6} \le x_1,\quad x_1^{10^6} \le b .
+\]
+ほかの数は、ほぼ $x$ の冪である：$m \approx x^{1/2}$、$r \approx x^5$、$k \approx x^5$、$t = 5r$、$\Delta = 2r^8 \approx x^{40}$、$f \approx m^{22} \approx x^{11}$。
+
+\textbf{$10^6$ と $100$ は、余裕である。}精密に釣り合わせた数ではない。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{$x^{10^6} \le x_1$。}証明の中の誤差は、ほとんどが、$x$ の冪の形である（$\log K_{\mathrm{cl}} \le x^{99}$、補助の形式の $x^{202}b^2$、$\Delta \approx x^{40}$ など）。それらを、一つずつ追わずに、「$x_1$ 以下」とまとめるために、$x_1$ を、$x$ の、証明に出てくるどの冪よりも大きく取る。表に在る $x$ の冪は、高々、数百乗である。
+\item \textbf{$x_1^{10^6} \le b$。}同じ理由。$x_1$ の冪の形の誤差（$m^2tx_1$、$2x_1^2$、$10mx_1$ など）を、「$b$ 以下」とまとめる。
+\item \textbf{$x_1$ そのものの役目}は、余裕とは別にある：素数の和を、知りたい類は長さ $x$ まで、ほかは長さ $x_1$ まで数え、長さ $x_1$ でのズレを、知られた素数定理で、$x^{-2}$ 以下にする（解釈~\ref{int:MI-excess} (3)）。これに要るのは、$\log x_1 \ge x^{\varepsilon}$ の程度である。
+\item \textbf{$(\log b)^{100} \le x$。}主不等式の右辺の $\log b$ の冪を、$x^{\varepsilon}$ に吸収するため（解釈~\ref{int:MI-four}）。
+\end{itemize}
+大きさの比べ 392 か所のうち、余裕が小さいのは、20 か所ほどである。本当に釣り合っているのは、尺度の間の隔たりではなく、$m \approx \sqrt{x}$（上限は、$p_N$ での損から。解釈~\ref{int:MI-pNflow}）と、最後の比べ（誤差の合計 $\le fa(\log b)^5$。余裕は $\log b$ ひとつ分）である。
+
+\textbf{$22$（$f \approx m^{22}$）：$f$ は、$r^2$ より大きくなければならない。}$2^s = m^{22}$、$q_1 = 3\,l_0\,2^s\,q_0$ で、$f$ は $m^{22} \le f \le q_1$ の範囲にある（\lean{f_mem_Icc}）。$m \ge \sqrt{x}$ なので、$m^{22} \ge x^{11}$。これを要る所が、二つ見つかった。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{疎な集合の条件。}$b$ の素点の集合 $\Phi_b$ は、$kt$ 以下の素数について、疎でなければならない。その存在の補題は、$2\,l_0\,(kt + 1) < 2^s$ を要る（\lean{mul_rank_lt_two_pow}）。$kt \le 5r^2 \le 45\,x^{10}$、$l_0$ は $\log x$ の定数倍なので、右辺に要るのは $x^{10}\cdot x = x^{11}$：証明は、$10^6\log x\cdot e^{10\log x} \le e^{\log x}\cdot e^{10\log x} = (e^{\log x/2})^{22} \le m^{22}$ と進む。$22 = 2\times(10 + 1)$ で、$10$ は $r^2 \approx x^{10}$ から、$1$ は、対数の因子を $x$ ひとつで抑える分である。
+\item \textbf{良い型の形式の次元が、正であること。}$2r\,(2r\log p_i + 1)\cdot 9\log b \le f$（\lean{finrank_goodForm_spaceW_pos}。$r$ は行の添字の個数）。左辺は $r^2(\log b)^2$ の定数倍で、$x^{10}$ を少し超える。余裕は、$x$ の指数で $0.98$。
+\end{itemize}
+上からの条件も在る：$(rt)^2\,f\log M \le x^{32}$（選んだ群の位数の対数。\lean{log_chosenGroupOrder_le}）。$(rt)^2 \approx x^{20}$ なので、$f$ は $x^{12}$ を、あまり超えられない（余裕 $0.988$）。つまり、\textbf{$r \approx x^5$ と決めた後では、$f$ は、$x^{11}$ と $x^{12}$ の間の窓に入れてある}。$22$ は、その下の端である。
+
+\textbf{$5$（$r \approx x^5$）：$k$ は $m^7$ より、$r$ は $x^3$ より、大きくなければならない。}
+\begin{itemize}[leftmargin=*,nosep]
+\item $n^7 \le k$（$n$ は、ベッセルの形の大きさで、$m$ の程度。\lean{realPlaceSizes}）。$n^7 \approx x^{3.5}$ なので、$k \approx x^5$ との余裕は、$x$ の指数で $1.5$。$n^7$ は、ポアンカレ写像の、損の指数の鎖 $n^4 \to n^6 \to n^7 \to n^9$（解釈~\ref{int:PM-sizes}）の中の数である。
+\item $10^{30}\bigl((2r + 1)^2\cdot x\cdot\log\sqrt{M}\bigr)^3 \le r^7$（\lean{gridRestrictionPoint_spec}）。$r^6x^3(\log b)^3 \lesssim r^7$、つまり $r \gtrsim x^3$。余裕は $1.97$。
+\item ほかに、$100m + 9 < k$、$m \le r/2$ などが在るが、余裕は $4.5$ で、厳しくない。
+\end{itemize}
+見つかった中で、いちばん厳しいのは $k \ge m^7$ で、指数は、$3.5$ を少し超えれば足りる。$5$ は、余裕を見た数である。
+
+\textbf{$8$（$\Delta = 2r^8$）：$\Delta$ は、$10r^5$ より大きくなければならない。}
+\begin{itemize}[leftmargin=*,nosep]
+\item $500r^3 + 10r^5 \le \Delta$（良い形式の重複度。\lean{gapThreshold} の、$A = 10r^5$ での値）。これが、見つかった中で、いちばん大きい下からの条件である。
+\item ほかの下からの条件：$500r^3 \le \Delta/2$、$40k \le \Delta$、$n_m \le \Delta/2$、$q_1d < \Delta/2$（$q_1d$ は、$E$ を含む円分体の導手。$x^{11}$ の程度）、$3t \le \Delta/2$。
+\item 上からの条件：$\Delta^2 \le w_0(\tau)$、$99(\Delta/2)^3 \le a/x_1$ など。重さ $w \ge a/x_1$ が、$x$ のどの冪よりも大きいので、効かない。
+\end{itemize}
+指数は、$5$ を少し超えれば足りる。$8$ は、余裕を見た数である。$\Delta$ が、重さの間の間隔として、なぜ要るか（表現の型を、互いに離す）は、ここでは説明していない。
+
+\textbf{まとめ。}
+\begin{center}\small
+\begin{tabular}{@{}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}@{}}
+\toprule
+数 & 見つかった、いちばん厳しい条件 & 性格 \\
+\midrule
+$10^6$、$100$ & 表に在る $x$、$x_1$ の冪は、高々、数百乗 & 余裕 \\
+$22$ & $f > r^2\times(\text{対数})$。上からは $f \lesssim x^{12}$ & 窓の下の端。$r \approx x^5$ から決まる \\
+$5$ & $k \ge m^7$（指数 $3.5$） & 余裕を見た数 \\
+$8$ & $\Delta \ge 10r^5$ & 余裕を見た数 \\
+\bottomrule
+\end{tabular}
+\end{center}
+本当に要る指数が、いくつかは、丸めを外した後でないと、分からない：多くの誤差が、「$x_1$ 以下」「$b$ 以下」「$u$ 以下」と丸めてあり、元の大きさが見えない。途中の定理が、「この比べを仮定する」という形になれば（設定のデータを外す書き換え）、どの定理が、どの比べを要るかが、主張に出てくる。
+\end{interpretation}
+
 \subsubsection{冪で読む}\label{sec:MI-exponents}
 
 \noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この章の確かさ。}Lean では、\ref{sec:MI-scales} の不等式は、どれも、同じ仕組みで自動で確かめられている：それぞれの量に、上下の評価 $e^{l'} \le F \le e^{l}$ が登録してあり（\lean{HasLogBound}）、$l < l'$ を、データの五つの条件（\lean{scale_inequalities}）から、自動の手続きで示す。だから、どの不等式がどの条件を使うかは、Lean の証明には書かれていない。この章は、登録してある評価を読んで、手で計算したものである（機械で確かめたものではない）。}}
