@@ -1904,6 +1904,24 @@ New/MainInequality/
 1. **主題の名前と同じ名前の名前空間は、畳む。**主題のモジュールに在る `New.Exchange.foo` は `Exchange.foo`（`Exchange.Exchange.foo` にしない）。同じ主題の `New.bar` は `Exchange.bar`。畳んで名前がぶつかる組は、道具が拾って、人に見せる。ほかの主題のモジュールに在る `New.Exchange.…` は、その主題を合わせる時まで、そのまま。良いひねりの `Selmer` は、主題の名前が `GoodTwists` なので、畳まない（`GoodTwists.Selmer.foo`）。
 2. **Mathlib の名前空間と重なる主題の名前**（二つ）は、名前空間だけ別の名前に。フォルダ名は、そのまま。`PowerSeries` → `FormalSeries`。`LinearAlgebra` → `MatrixAlgebra`（監視の案の一つ目。使うのは第 2 波。その時に、中身を見て、もう一度確かめる）。
 
+### 候補 143：$p = N$ での損 $\mathrm{err}_N = 2mfb$ の丸めを外す（2026-12-03。人が決めた。送った。候補 142 と同じ扱い：レーンと時期は監視に任せる。フォルダを合わせる作業を妨げない範囲で）
+
+**何が丸めか。**定理 A(b) の、レベルの素数 $N$ での損は、いま `allowedLoss` の $p = N$ の値 $2\,m\,f\,b$（`New/NumberTheory/PrimeSums/PrimeLossBounds.lean`）。証明が出す量は、二つの和：
+- スカラー $c$（`gluedDoubleLiftChainFactor`）の分：$\sum_{i \le \varrho}$ `gluedPairLiftWeightSum i`（重さの和。`norm_gluedDoubleLiftChainFactor_le_liftWeights`）。
+- 直接の持ち上げの、フーリエ変換の分母の分：`directLiftExponentSum m f n` $= \sum_{j<m}2f\,n_{j+1}n_j$（`gaugeLe_compositeLift_at_N_mul`）。
+
+`gluedDoubleLiftChainFactor_spec` が一つ目を $mfb$ に（$\kappa_j(\tau) \le 2b$ から）、`gaugeLe_compositeLift_at_N` が二つ目を $mfb$ に（$2n_{j+1}n_j \le b$ から）丸めて、足している。
+
+**頼むこと。**
+1. $N$ での損を、出どころの量のままにする：`allowedLoss` の $p = N$ の値を、上の二つの和に（名前を付ける。主張の数学で）。`gaugeLe_compositeLift_at_N` の結論、`gluedDoubleLiftChainFactor_spec` の一つ目の主張も、丸めない形に（丸めない補題は、もう在る）。
+2. 丸めは、和 $\sum_p\mathrm{err}_p\log p \le u$ を使う所で、一度だけ。
+3. $N$ で $\mathrm{gain}_N = 0$（$N$ は $K$ で分解する）を、補題として立てる。いまは、そのものの補題が見当たらない。在れば、名前を教えてほしい。
+4. 報告に：直した後の $\mathrm{err}_N$ の式、和の評価がどう変わったか。
+
+**効き目。**定数が 2〜4 倍ほど良くなるだけで、大きさの次数（$m\,f\,b$）は変わらない。損が何であるか（持ち上げの重さの和と、フーリエ変換の分母の和）が、式から読めるようになる。五つの主定理の主張は、変わらない。
+
+**根拠。**メインが、定義と証明を読んだ（`LiftsAtLevelPrime.lean`、`ValuationAtLevel.lean`、`LevelPrimeLiftValuation.lean`）。Lean では試していない。解説は `mainInequality.tex` の解釈「$p_N$ を選んだことが、どこに現れるか」。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。

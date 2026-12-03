@@ -1280,3 +1280,7 @@ Lib の下調べ 3 本（`findings-lib-{automorphic,galois,general}-structure.md
 
 第 1 波（鍵の定理の残りと積公式。並行）→ 第 2 波（下の層から、層ごとに）→ 第 3 波（D を外した後。LiftTower、MainProof）。主題ごとの数は `subject-coupling-snap-20261203-5.tsv`。詳しくは `refactor-handoff.md`。
 
+## 2026-12-03 の追記：$p_N$ の役目を読み直した。候補 143（$N$ での損の丸めを外す。送った）
+
+$p_N$ による打ち消しは、割り切れの利得ではなく、制限の写像 `restrictToY` に掛けるスカラー $\prod_\tau\tau(\bar\pi_N)^{-n_\tau}$（定理 A の中で済んでいる）。$N$ での指数は損だけで、損は、持ち上げの重さの和（本当に $m f b$ の大きさ）と、フーリエ変換の分母の和（$f m k^2$ の程度）。$2mfb$ は、その丸め。詳しくは `mainInequality.tex` の解釈 `int:MI-pNflow`、依頼は `refactor-handoff.md`。
+
