@@ -6228,6 +6228,39 @@ $\mathrm{rem} \approx f\,a\cdot\delta$（$\delta$ は、素数の和の、相対
 \textbf{「できるだけ近づける」という観点。}いまの証明は、すでに、最小の所にいる。指数 $-1/2$ からの損は、$\log$ の冪（$(\log b)^5 \le x^{5\varepsilon}$ の程度）だけである。これ以上を望むなら、(甲) か (乙) の、\textbf{$\log$ の冪を減らす}ことになる。(乙) を、$m$ について一次（$f\,m\,b$）に落とせたとすると、$\delta \lesssim 1/m + b/a$ となり、$m$ を $x$ まで大きく取れて、$\delta \lesssim 1/x$ になってしまう。これは、あり得ない（解釈~\ref{int:MI-m-unavoidable}）。だから、(乙) の $m^2$ は、この釣り合いの形の中で、ちょうど要る大きさである。
 \end{interpretation}
 
+\begin{interpretation}[なぜ、(甲) の誤差は、$m$ 倍にならないか]\label{int:MI-m-whyA}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}小さい素数での損の定義（\lean{allowedLoss}、\lean{ordinaryPrimeLoss}、\lean{diagramComparisonLoss}、\lean{collisionLoss}）と、和の評価の証明（\lean{sum_allowedLoss_mul_log_le} の中の四つの枝）を、書き手が読んだ。例外の素数の枝（印の付いた素点を使う所）は、主張と、上界の一行だけ。}}
+
+持ち上げは $m$ 本あり、割り切れ方は、一本ごとに測る。それなのに、小さい素数での損の合計が、$f\,a/p$ の大きさで、$m\,f\,a/p$ にならないのは、\textbf{一本あたりの損が、長い行の長さ $a$ に、比例しない}からである。一本の損（非分裂の素数 $p < x_1$）は、二つの部分でできている。
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{図形の比べの損}（\lean{diagramComparisonLoss}。一本ぶん）：
+\[
+  v_p\,f\,\lceil\log_px_1\rceil\cdot2x^{60} \;+\; \gamma_p\sum_\tau(\text{低い列の数}) \;+\; (p = d \text{ の重なり}) \;+\; (\text{階乗の損}) .
+\]
+どの項にも、$a$ は入らない：素数の和の切り捨ては、項の数 $\times$ 丸め、低い列は、短い行の側の量（$b$ の程度）、階乗の損は、階数と $\log$。$m$ 本ぶん足しても、$5\,f\,a/p$ 以下（$a = x\,b$ が、$m\,b$ や、$m\,x^{60}$ より、ずっと大きいから）。
+\item \textbf{衝突の損}（\lean{collisionLoss} $= m\cdot\sum_{(\tau, e)\text{ が衝突}}a/p^e$）。これだけが、$a$ に比例し、$m$ 倍される。衝突は、素点 $\tau$ と、相手の素点 $u(-p^e)\tau$ が、どちらも $\Phi_a$ に入ること：二つの長い行が重なって、割り切れ方が、$s_{\mathrm{fin}}$ の式より、$a/p^e$ だけ減る。
+\end{enumerate}
+衝突の損が、$m$ 倍にならない理由は、素数の種類ごとに、違う。
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.45\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
+\toprule
+素数の種類 & 衝突が、どこで起きるか & 損 \\
+\midrule
+例外でない、$p \not\equiv \pm1 \bmod m$ & 衝突は、$e$ が奇数で、$o_0 \mid e$（$o_0$ は、$-p$ の、$q_0$ を法とする位数）のときだけ。例外でないので、$e \ge \mathfrak{r} + 1$（$\mathfrak{r} = \lceil\log_pm\rceil$）。だから $p^e \ge m\,p$ で、$m\cdot a/p^e \le a/p$ & $2fa/p$（\textbf{$m$ が消える}） \\[3pt]
+例外でない、$p \equiv \pm1 \bmod m$ & $e = 1$ から起きうる & $2mfa/p$。ただし、こういう素数は $p = mc \pm 1$ で、$\sum m/p \approx \sum_c1/c$：\textbf{和で、$m$ が消える} \\[3pt]
+例外（$o_0$ が奇数で、$\le \mathfrak{r}$） & 小さい $e$ で起きる & 別の方法：印の付いた素点で、長い行を消した源の加群を使う。$17fa/p$（$m$ が $-p$ の位数を割ることを使う） \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{読めること。}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{一本の持ち上げの、長い行の割り切れ方の評価は、相対的に $1/m$ より良い精度で、鋭い。}損が $a/m$ の程度（一本あたり）しか無い。そうでなければ、$m$ 本つないでも、得にならない。
+\item その精度を出しているのが、(i) 割り切れ方の式が、「箱の利得 $-$ 控除」の形で、ちょうどの値に近いこと（定義~\ref{def:predicted}）と、(ii) 控除（衝突）が、$p^e \ge m\,p$ の所でしか起きないように、素点の集合と、$m$ を取ってあること、である。
+\item \textbf{$m$ が $2$ の冪であること、体 $E$ の $2$ 部分が大きいこと（$2^s = m^{22}$）は、ここで効く}：$p \not\equiv \pm1 \bmod m$ なら、$-p$ の位数を $m$ が割る（\lean{IsExceptional.m_dvd_orderOf}）。衝突を、高い冪に追いやるための条件である。
+\item 無限素点の側も、同じ形である：一本の大きさの評価の誤差は $x^{50}$（$a$ に比例しない）で、$m$ 本ぶん足しても、小さい。
+\end{itemize}
+\end{interpretation}
+
 \begin{interpretation}[見立て：$m^2$ の損は、避けられないか（推測）]\label{int:MI-m-unavoidable}
 \begin{itemize}[leftmargin=*,nosep]
 \item 主不等式は、相対的な誤差が $(\log b)^5/m$ 以下、と言っている。もし、$m$ を $\sqrt{x}$ より、ずっと大きく取れたら、素数の和の誤差が $x^{-1/2}$ より、ずっと小さい、という評価になる。これは、臨界線の上に零点があることから出る、下からの評価（$\Omega$ 型）と、合わない。
