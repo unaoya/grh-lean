@@ -180,7 +180,7 @@ Lib.ClassField.HeckeL.ContinuationAtOne	5	類体論・ヘッケ指標・ヘッ�
 Lib.ClassField.HeckeL.EulerProduct	5	類体論・ヘッケ指標・ヘッケ L 関数	NumberTheory（数論）	前の表
 Lib.ClassField.HeckeL.IdelicThetaSum	5	類体論・ヘッケ指標・ヘッケ L 関数	NumberTheory（数論）	前の表
 Lib.ClassField.Local.AdelesAtPlaces	9	エルミート空間とユニタリ群	Representations（群と表現）	前の表
-Lib.ClassField.Local.AdelicDeterminantComponents	5	類体論・ヘッケ指標・ヘッケ L 関数	NumberTheory（数論）	要確認
+Lib.ClassField.Local.AdelicDeterminantComponents	9	エルミート空間とユニタリ群	Representations（群と表現）	中身から決めた：宣言の無い、再輸出だけのファイル（どこからも読まれない）。読んでいる AdelesAtPlaces と同じ主題へ。消す候補
 Lib.ClassField.Local.ArtinMap	5	類体論・ヘッケ指標・ヘッケ L 関数	NumberTheory（数論）	前の表
 Lib.ClassField.LocalDuality.DualityInequality	5	類体論・ヘッケ指標・ヘッケ L 関数	NumberTheory（数論）	前の表
 Lib.ClassField.LocalDuality.InvariantMap	5	類体論・ヘッケ指標・ヘッケ L 関数	NumberTheory（数論）	前の表
@@ -632,7 +632,7 @@ Lib.Weil.Unramified.HeckeTransfer	15	テータ持ち上げ（一般論）	Automo
 Lib.Weil.Unramified.SplitHecke	12	保型形式とヘッケ	AutomorphicTheory（保型形式とテータの一般論）	前の表
 Lib.Weil.WeilData	13	ヴェイユ表現・局所テータ対応	AutomorphicTheory（保型形式とテータの一般論）	同じフォルダの多数
 Main	25	主不等式の後	MainProof（主な証明）	前の表
-New.AutomorphicForm.Dimensions	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	要確認（同じフォルダが割れている：L2=34、12=18）
+New.AutomorphicForm.Dimensions	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	中身から決めた：宣言の無い、まとめのファイル（どこからも読まれない）。読んでいる 3 ファイルが L2。消す候補
 New.AutomorphicForm.FormSpaces.ClassNumberBounds	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.AutomorphicForm.FormSpaces.GoodFormMultiplicities	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.AutomorphicForm.FormSpaces.GoodLevelDimension	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
@@ -644,7 +644,7 @@ New.AutomorphicForm.FormSpaces.PrincipalForms	L2	塔の上の形式と持ち上�
 New.AutomorphicForm.FormSpaces.PrincipalHeckeActions	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.AutomorphicForm.FormSpaces.PrincipalLevelDimension	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.AutomorphicForm.FormSpaces.PrincipalLevelTrace	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
-New.AutomorphicForm.Forms	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	要確認（同じフォルダが割れている：L2=34、12=18）
+New.AutomorphicForm.Forms	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	中身から決めた：同上（読んでいる 3 ファイルが L2）
 New.AutomorphicForm.General.CentralTranslation	12	保型形式とヘッケ	AutomorphicTheory（保型形式とテータの一般論）	前の表
 New.AutomorphicForm.General.ClassCount	12	保型形式とヘッケ	AutomorphicTheory（保型形式とテータの一般論）	前の表
 New.AutomorphicForm.General.CyclicAverages	12	保型形式とヘッケ	AutomorphicTheory（保型形式とテータの一般論）	前の表
@@ -684,7 +684,7 @@ New.AutomorphicForm.SourceForms.RamificationDimensions	L2	塔の上の形式と�
 New.AutomorphicForm.SourceForms.RamificationProjection	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.AutomorphicForm.SourceForms.RamifiedShortSpanning	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.AutomorphicForm.SourceForms.ScalingPrimitives	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
-New.AutomorphicForm.Spaces	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	要確認（同じフォルダが割れている：L2=34、12=18）
+New.AutomorphicForm.Spaces	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	中身から決めた：同上（読んでいる 1 ファイルが L2）
 New.AutomorphicForm.Spaces.Forms	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.AutomorphicForm.Spaces.GradedLattices	12	保型形式とヘッケ	AutomorphicTheory（保型形式とテータの一般論）	前の表
 New.AutomorphicForm.Spaces.GradedLiftSpaces	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
@@ -1273,7 +1273,7 @@ New.ThetaLift.DescentPair.ProjectionDenominators	15	テータ持ち上げ（一�
 New.ThetaLift.DescentPair.RallisOperator	15	テータ持ち上げ（一般論）	AutomorphicTheory（保型形式とテータの一般論）	前の表
 New.ThetaLift.DescentPair.ThetaLift	15	テータ持ち上げ（一般論）	AutomorphicTheory（保型形式とテータの一般論）	前の表
 New.ThetaLift.DescentPair.VectorKernel	15	テータ持ち上げ（一般論）	AutomorphicTheory（保型形式とテータの一般論）	前の表
-New.ThetaLift.EdgePairs	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	要確認（同じフォルダが割れている：L2=40、15=36）
+New.ThetaLift.EdgePairs	15	テータ持ち上げ（一般論）	AutomorphicTheory（保型形式とテータの一般論）	中身から決めた：宣言の無い、まとめのファイル（どこからも読まれない）。読んでいる 2 ファイルが 15。消す候補
 New.ThetaLift.EdgePairs.AdmissibleEvaluation	15	テータ持ち上げ（一般論）	AutomorphicTheory（保型形式とテータの一般論）	前の表
 New.ThetaLift.EdgePairs.BesselConstantTerms	15	テータ持ち上げ（一般論）	AutomorphicTheory（保型形式とテータの一般論）	前の表
 New.ThetaLift.EdgePairs.CompositeThetaIntegral	15	テータ持ち上げ（一般論）	AutomorphicTheory（保型形式とテータの一般論）	前の表
@@ -1289,7 +1289,7 @@ New.ThetaLift.Kernels.KernelConjugateGrowth	15	テータ持ち上げ（一般論
 New.ThetaLift.Kernels.KernelGauge	15	テータ持ち上げ（一般論）	AutomorphicTheory（保型形式とテータの一般論）	前の表
 New.ThetaLift.Kernels.SchurJetGauge	15	テータ持ち上げ（一般論）	AutomorphicTheory（保型形式とテータの一般論）	前の表
 New.ThetaLift.Kernels.StandardKernelTranslation	15	テータ持ち上げ（一般論）	AutomorphicTheory（保型形式とテータの一般論）	前の表
-New.ThetaLift.LowerChain	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	要確認（同じフォルダが割れている：L2=40、15=36）
+New.ThetaLift.LowerChain	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	中身から決めた：同上（読んでいる 2 ファイルが L2）
 New.ThetaLift.LowerRow.BlockResidueLevel	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.ThetaLift.LowerRow.GoodProjectionLifts	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.ThetaLift.LowerRow.InclusionPointDatum	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
@@ -1298,7 +1298,7 @@ New.ThetaLift.LowerRow.RowChainLift	L2	塔の上の形式と持ち上げ（16c�
 New.ThetaLift.LowerRow.RowLiftData	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.ThetaLift.LowerRow.RowResidueLevel	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.ThetaLift.LowerRow.TargetLattice	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
-New.ThetaLift.PairLift	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	要確認（同じフォルダが割れている：L2=40、15=36）
+New.ThetaLift.PairLift	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	中身から決めた：同上（読んでいる 2 ファイルが L2）
 New.ThetaLift.PairLifts.AlgebraicPart	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.ThetaLift.PairLifts.AlgebraicPartIntegrality	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.ThetaLift.PairLifts.AlgebraicPartJetBounds	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
@@ -1314,14 +1314,14 @@ New.ThetaLift.PairLifts.PairLiftGaloisEquivariance	L2	塔の上の形式と持�
 New.ThetaLift.PairLifts.PairLiftLocalFactors	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	同じフォルダの多数
 New.ThetaLift.PairLifts.RankOneProjectionBound	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.ThetaLift.PairLifts.TameCharacterMeasures	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
-New.ThetaLift.SingleLift	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	要確認（同じフォルダが割れている：L2=40、15=36）
+New.ThetaLift.SingleLift	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	中身から決めた：同上（読んでいる 1 ファイルが L2）
 New.ThetaLift.SingleLifts.AdjointThetaLift	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.ThetaLift.SingleLifts.ChainGoodLifts	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.ThetaLift.SingleLifts.DescentPairOfData	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.ThetaLift.SingleLifts.LiftHeckePolynomials	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.ThetaLift.SingleLifts.ParamWOrdering	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.ThetaLift.SingleLifts.TwistGoodLifts	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
-New.ThetaLift.UpperChain	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	要確認（同じフォルダが割れている：L2=40、15=36）
+New.ThetaLift.UpperChain	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	中身から決めた：同上（読んでいる 6 ファイルが L2）
 New.ThetaLift.UpperRow.ChainConjugateNorm	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.ThetaLift.UpperRow.ChainDatumExpansion	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.ThetaLift.UpperRow.ChainValuation	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
@@ -1376,15 +1376,15 @@ New.YoungDiagram.General.DeterminantProducts.StackedDeterminant	11	シューア�
 New.YoungDiagram.General.DeterminantProducts.Substitutions	11	シューア加群	Representations（群と表現）	前の表
 New.YoungDiagram.General.DeterminantProducts.TwoSidedSubstitution	11	シューア加群	Representations（群と表現）	前の表
 New.YoungDiagram.General.DiagramWeightBounds	14	テータ関数と jet	AutomorphicTheory（保型形式とテータの一般論）	前の表
-New.YoungDiagram.General.GridIndices	11	シューア加群	Representations（群と表現）	要確認（同じフォルダが割れている：11=6、10=5）
-New.YoungDiagram.General.GridMatching	11	シューア加群	Representations（群と表現）	要確認（同じフォルダが割れている：11=6、10=5）
-New.YoungDiagram.General.GridParameters	11	シューア加群	Representations（群と表現）	要確認（同じフォルダが割れている：11=6、10=5）
+New.YoungDiagram.General.GridIndices	L1	塔の添字・レベル・指標（16a＋16b）	LiftTower（この証明の状況）	中身から決めた：D を取らないが、使うのは L1 だけ（13 か所）。一つの主題だけが使う設定は、その主題へ
+New.YoungDiagram.General.GridMatching	L1	塔の添字・レベル・指標（16a＋16b）	LiftTower（この証明の状況）	中身から決めた：同上（使うのは L1 だけ）
+New.YoungDiagram.General.GridParameters	L1	塔の添字・レベル・指標（16a＋16b）	LiftTower（この証明の状況）	中身から決めた：同上（使うのは L1 だけ）
 New.YoungDiagram.General.ProductsOfMinors	11	シューア加群	Representations（群と表現）	前の表
 New.YoungDiagram.General.RegularParameters.CompatibleDiagramBoxes	10	実のユニタリ群の調和解析・離散系列	Representations（群と表現）	前の表
 New.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters	10	実のユニタリ群の調和解析・離散系列	Representations（群と表現）	前の表
-New.YoungDiagram.General.RowBasis	11	シューア加群	Representations（群と表現）	要確認（同じフォルダが割れている：11=6、10=5）
+New.YoungDiagram.General.RowBasis	L1	塔の添字・レベル・指標（16a＋16b）	LiftTower（この証明の状況）	中身から決めた：同上（使うのは L1 と L2）
 New.YoungDiagram.General.Signs	10	実のユニタリ群の調和解析・離散系列	Representations（群と表現）	前の表
-New.YoungDiagram.General.TowerWeights	11	シューア加群	Representations（群と表現）	要確認（同じフォルダが割れている：11=6、10=5）
+New.YoungDiagram.General.TowerWeights	L1	塔の添字・レベル・指標（16a＋16b）	LiftTower（この証明の状況）	中身から決めた：同上（使うのは L1 だけ。37 か所）
 New.YoungDiagram.Grids.CornerCounts	22	上界・下界	MainProof（主な証明）	前の表
 New.YoungDiagram.Grids.DescentCentres	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
 New.YoungDiagram.Grids.GridCentres	L1	塔の添字・レベル・指標（16a＋16b）	LiftTower（この証明の状況）	前の表
@@ -1400,9 +1400,9 @@ New.YoungDiagram.Indices.RowIndices	L1	塔の添字・レベル・指標（16a�
 New.YoungDiagram.Indices.TargetParameter	L1	塔の添字・レベル・指標（16a＋16b）	LiftTower（この証明の状況）	前の表
 New.YoungDiagram.Parameters.CentreSystem	13	ヴェイユ表現・局所テータ対応	AutomorphicTheory（保型形式とテータの一般論）	前の表
 New.YoungDiagram.Parameters.GridBlocks	10	実のユニタリ群の調和解析・離散系列	Representations（群と表現）	前の表
-New.YoungDiagram.Parameters.GridCentres	13	ヴェイユ表現・局所テータ対応	AutomorphicTheory（保型形式とテータの一般論）	要確認（同じフォルダが割れている：13=1、10=1）
+New.YoungDiagram.Parameters.GridCentres	L1	塔の添字・レベル・指標（16a＋16b）	LiftTower（この証明の状況）	中身から決めた：D を取らないが、使うのは L1・L2 だけ。塔の格子の中心
 New.YoungDiagram.Sizes.MarkedDiagramCounts	L1	塔の添字・レベル・指標（16a＋16b）	LiftTower（この証明の状況）	前の表
-New.YoungDiagram.Sizes.RowCosts	L1	塔の添字・レベル・指標（16a＋16b）	LiftTower（この証明の状況）	要確認
+New.YoungDiagram.Sizes.RowCosts	L1	塔の添字・レベル・指標（16a＋16b）	LiftTower（この証明の状況）	中身から決めた：D を取らない、行の大きさの定義（rowSizeSumAt など）。塔の行の勘定
 New.YoungDiagram.Sizes.RowSize	L1	塔の添字・レベル・指標（16a＋16b）	LiftTower（この証明の状況）	前の表
 New.YoungDiagram.Sizes.SourceBoxCounts	22	上界・下界	MainProof（主な証明）	前の表
 New.YoungDiagram.Sizes.SourceColumnBounds	L2	塔の上の形式と持ち上げ（16c＋16d＋16e）	LiftTower（この証明の状況）	前の表
