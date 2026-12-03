@@ -79,6 +79,13 @@
 
 Lean で形式化された、Levent Alpöge による一般リーマン予想の証明（grh-lean）のうち、\textbf{主不等式}の証明を書く文書である。主不等式からリーマン予想までは、別の文書にある。
 
+\textbf{この文書の原則。}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{定理と定義の環境の中身は、Lean のコードを翻訳したものである。}Lean の宣言（定理の主張、定義の本体）を LLM（Claude）が読み、それに対応する形で、自然言語と数式に直した。人が、数学として自然な形に述べ直したものではない。見出しの次の行に、もとの Lean の宣言の名前と、ファイルの場所を小さい字で書く。翻訳が正しいことを、人が一つずつ確かめたわけではない。確かなのは、Lean のコードの方である。
+\item \textbf{どう読むとよいか、なぜそうなっているかは、「解釈」の環境に書く。}こちらは、Lean の主張そのものではなく、書き手（Claude）の読みと、人とのやり取りで整理した見通しである。どこまで確かめたかを、箱の中の「確かさ」に書く。
+\item 証明は、Lean の証明を読んだ範囲で、筋を書く。読んでいない所、注釈や調査の報告だけによる所は、そう書く。
+\end{itemize}
+
 文書は、次の部でできている。番号は、「部.章.節」の三段である。
 \begin{enumerate}[leftmargin=*,nosep]
 \item \textbf{舞台}（\ref{part:stage}）：データ、空間、量。
@@ -2185,6 +2192,81 @@ Lean の注釈が挙げる、関連する文献：
 \end{itemize}
 注釈の立場では、ここで足しているのは、$m$ 段を通した組み立てと、定数が $\varphi$ と $\psi$ によらないこと、データの台と分母を抑えることである。文献の内容と、この対応は、自分では確かめていない。
 \end{interpretation}
+
+\subsection{テータ持ち上げと jet を結ぶ原理}\label{sec:lift-jet}
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}この文書の、ほかの所に散らばっている説明を、集めて並べたものである（出どころは、項目ごとに書く）。この節のために、新しく Lean を読んではいない。定理の主張は Lean と照らしてあるが、「仕組み」の部分は、コードの調査の報告と、注釈による。}}
+
+\textbf{原理}（一文で）\textbf{。}定値の空間の間のテータ持ち上げは、有限個の行列を掛けることで、その行列の成分は、\textbf{テータ関数を CM 点で微分したもの}（テイラー係数。jet）である。微分の階数は、重さのヤング図形の\textbf{行の長さ}である。だから、持ち上げた形式の大きさと割り切れ方は、テータ関数のテイラー係数の、大きさと割り切れ方に帰着する。
+
+\textbf{三つの段。}
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{定値だから、形式は、有限個の値を並べたベクトルである。}定値の群の上の保型形式は、有限個の類 $\mathrm{Cl} = \Gamma\backslash G/K$ の代表での値で決まる。値は、重さのワイル加群の元である。
+\item \textbf{持ち上げは、行列を掛けることである}（定義~\ref{sub:def:classes}、定理~\ref{sub:thm:sum}）。テータ核との積分は、類についての有限和になる。類の組 $(c, c')$ ごとに、小さい行列 $J(\omega(g_c, g_{c'})\phi)$ があり、持ち上げは、それを並べたブロック行列を掛けることである（\ref{sec:blockview}）。$m$ 本の持ち上げは、$m$ 個の行列の積になる：
+\[
+  (\Theta^X_\Psi\varphi)(g_m) \;=\; \sum_{(c_0, \dots, c_{m-1})}\ \sum_{\mathbf{x}}\Psi(\mathbf{x})\cdot J_{m-1}\cdots J_1J_0\,\varphi(g_{c_0}) .
+\]
+\item \textbf{行列の成分は、テータ関数のテイラー係数である}（定義~\ref{def:jetmatrix}）。$F_{c,\phi}(z)$ を、シュワルツ関数 $\phi$ のテータ関数の、$0$ でのテイラー級数（変数を $c\cdot\varpi_{\mathrm{jet}}$ 倍したもの）とすると
+\[
+  J_c(\phi) \;=\; \bigl(\,(\mathsf{P}_{i',i}(\partial)\,F_{c,\phi})(0)\,\bigr)_{i',i} ,
+\]
+$\mathsf{P}_{i',i}$ は、重さ $\kappa$ のシューア行列の成分の多項式。重さの成分を取り出すことが、その重さで決まる多項式の微分を当てることになっている。図形の第 $i$ 行の長さが $\ell_i$ なら、$\ell_i$ 階の微分が出る。
+\end{enumerate}
+
+\textbf{言葉の対応。}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}@{}}
+\toprule
+持ち上げの側 & jet の側 \\
+\midrule
+持ち上げ一本（定値から定値へ） & 行列一つ \\
+$m$ 本の持ち上げ & $m$ 個の行列の積の、有限和 \\
+重さのヤング図形の、長さ $\ell$ の行 & $\ell$ 階の微分 \\
+箱の数 $\mathrm{B}(\kappa)$ & 微分の階数の合計 \\
+シュワルツ関数の取り方（真空 $\phi^\circ$ の平行移動 $T(x)\phi^\circ$ の一次結合） & テータ関数の取り方。係数の条件（絶対値の和、$p$ 進で整）が、評価の仮定になる \\
+核の正規化の定数 $c$（上の列では $\pi_M$。$|\sigma(c)|^2 = M$） & 変数の尺度。$\ell$ 階の係数に、$\ell$ 乗で掛かる \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{jet の、二つの測り方}（主張は \ref{sec:jet}。仕組みは、解釈~\ref{int:jet} と \ref{sec:blockview}）。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{無限素点：大きさ}（定理~\ref{thm:jetsize}）。長さ $\ell$ の行ごとに、倍率の対数の主な項は
+\[
+  \tfrac12\Bigl(\log\ell! + \ell\log\frac{|\sigma(c)|^2}{\Omega}\Bigr) ,
+\]
+$c = \pi_M$ のとき $\tfrac12 s_\infty(\ell)$（定義~\ref{def:quantities}）。$\ell!$ は、$\ell$ 階の微分から、$M/\Omega$ は、変数の尺度（核の正規化の $M$ と、周期 $\Omega$）から出る。仕組み：テイラー係数を、ガウスの重みでの積分に書き、テータ関数の値を、格子によらない定数で抑える。共役 $\sigma$ を当てたテイラー係数は、別の格子のテータ関数のテイラー係数なので、どの共役でも、同じ評価になる。
+\item \textbf{有限素点：割り切れ方}（定理~\ref{thm:jetdiv}）。分解しない素数 $p$ で、テータ関数のテイラー級数は、正規形
+\[
+  F(\varpi z) \;=\; W\cdot\exp\Bigl(c_\varpi\sum_{e}\sum_j\lambda_{ej}\Gamma_e^{p^j}\Bigr)\qquad(W \text{ は整な冪級数。} \Gamma_e = \textstyle\sum z_{\tau,i}^{p^e}z_{\tau',i})
+\]
+を持つ（CM 楕円曲線の形式群の、フロベニウスの合同から）。$\exp$ の展開の階乗の付値から、箱一つにつき $\gamma_p$ の割り切れ方が出て、素点 $\tau$ と、相手の素点 $\tau' = u(-p^e)\tau$ の重なりの分が、引かれる（$\mathrm{D}_p$。定義~\ref{def:predicted}）。素数について足すと、$s_{\mathrm{fin}}$ の形になる：$(y/\nu - w(u(-\nu)\tau))_+$ の、$u(-\nu)\tau$ は、この「相手の素点」である。
+\item \textbf{二つは、同じ階乗を、二つの側から見たものである}（解釈~\ref{int:MI-why}、\ref{int:MI-allplaces}）。ふつうの階乗なら $\log j! = \sum_p(j! \text{ の中の } p \text{ の指数})\log p$ で、ちょうど釣り合う。ここでは、割り切れ方の側に、類の条件と重さが付くので、釣り合いがずれる。そのずれが、$\mathrm{main}$、超過、$\mathrm{rem}$ である。
+\item \textbf{鋭さ}（\ref{sec:C-flow} の「不等式の向き」）。上の二つは、上からの評価（大きすぎない、十分割り切れる）である。下の側では、逆向き（ノルムが、実際にそれだけ大きい。それより余計には、割り切れない）が要る。これが、jet の評価の鋭さで、三つめの測り方である。
+\end{itemize}
+
+\textbf{どの持ち上げで、この原理を使うか}（持ち上げの一覧は \ref{sec:lifts-overview}）。
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}@{}}
+\toprule
+持ち上げ & 図形の行 & jet で測るもの \\
+\midrule
+上の列 $X_j \to X_{j+1}$ & 長い行（長さ $a$。$\Phi_a$ の素点）と、短い行（長さ $w(\tau)$） & 大きさ（定理 A(a)。部品 2、定理~\ref{sub:thm:onekernel}）と、割り切れ方（定理 A(b)。\ref{sec:Ab-onestep}）。上からの評価 \\[3pt]
+階数 $1$ からの持ち上げ $U(1) \to U(2z)$ & 素点 $\tau$ ごとに一行（長さ $c(\tau) - z$） & ノルムの下界と、割り切れ方の上限。鋭さ（\ref{sec:C-step6}）。$\mathrm{main}$ が、ここから出る \\[3pt]
+下の列、補助の $u_j$ & — & jet では、直接は測らない。内積公式で $L$ 値に書き直し、上の行の持ち上げに戻してから、測る（\ref{sec:C-flow}） \\
+\bottomrule
+\end{tabular}
+\end{center}
+運ぶ形式の持ち上げで、jet をどう使うかは、読んでいない。
+
+\textbf{素数の分布との結びつき}（解釈~\ref{int:MI-why}）。知りたいのは、素数の和 $s_{\mathrm{fin}}$ の、平均からのズレである。$s_{\mathrm{fin}}$ は、jet の割り切れ方としてしか出てこない。だから、jet が成分に出る対象（持ち上げた形式）を作り、割り切れ方を、大きさと一緒に測って、積公式で比べる。\textbf{行の長さと、重さの選び方が、どの類の素数を、どの長さまで数えた和が出るかを決める}：長い行 $a$ が、$1 \bmod q_0$ の類を $x$ まで、短い行 $w$ が、ほかの類を $x_1$ まで（解釈~\ref{int:MI-excess}）。重さの図形の設計（定義~\ref{def:forms}）は、この原理を通して、素数の和の形の設計になっている。
+
+\textbf{この節を書いて分かったこと、確かでないこと。}
+\begin{itemize}[leftmargin=*,nosep]
+\item 「重さの成分を取り出すことが、多項式の微分を当てること」の理由（ヴェイユ表現の中で、重さのベクトルが、多項式 $\times$ ガウス関数であること、と書き手は理解している）は、この文書のどこにも、きちんと書いていない。Lean では \texttt{AutomorphicTheory/Weil} と \texttt{ThetaFunction} の、核の定義の所にあるはずである。次に読む所。
+\item CM 点が出るのは、定値の群の点が、CM アーベル多様体（CM 楕円曲線の積）に当たるからである。「$0$ でのテイラー級数」の $0$ が、その点である。周期 $\Omega$ と $\varpi_{\mathrm{jet}}$ は、そこから来る。この対応も、文書では、定義の中の一言だけである。
+\item 割り切れ方の評価から $s_{\mathrm{fin}}$ の式までの勘定（$\mathrm{D}_p$ を素数について足すこと）は、定理 A(b) の部にあるが、一本の式としては、書いていない。
+\end{itemize}
 
 \subsection{jet の評価：持ち上げ一本の、大きさと割り切れ方}\label{sec:jet}
 
