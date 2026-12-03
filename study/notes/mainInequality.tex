@@ -121,7 +121,7 @@ $d$、$n$ & 目標の次元 $d = \dim\mathcal{T}$、作る族の個数 \\
 $u$ & 誤差の単位 $u = f\,a\,(\log b)^3$ \\
 $L$ & $L = f\,a\,(\log b)^4 = u\log b$ \\
 $\mathcal{B}$ & $\mathcal{B} = u/(mk)$ \\
-$\mathcal{P}_{\mathrm{ns}}$、$p_N$ & 利得のある素数：$x_1$ より小さい非分裂の素数の集合と、レベルの素数 \\
+$\mathcal{P}_{\mathrm{ns}}$、$p_N$ & 指数 $g_p$ が $0$ でない素数：$x_1$ より小さい非分裂の素数の集合（割り切れの利得がある）と、レベルの素数（損だけ。解釈~\ref{int:MI-pNflow}） \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -714,7 +714,7 @@ $p_N$ & $b^{22m}$ の程度 & $m$ 本の持ち上げの、無限素点での大�
 \end{tabular}
 \end{center}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{$p_N$ は、一つの目的のための素数である。}持ち上げ一本ごとに、長い行の大きさ $s_\infty(a)$ が、素数の和の主項 $s_{\mathrm{main}}$ より $a\log(\bar\kappa M\mathrm{rd}_E/2\pi)$ ほど大きい。$m$ 本ぶんの超過を、源の形式が $p_N$ で分岐していることから来る利得 $a\log p_N$ で打ち消す。(2) の $N_-$ は、そのための大きさである。代わりに、$p = p_N$ での割り切れ方の損 $\mathrm{err}_{p_N}$ と、源を分岐した形式に限る損 $f/(p_N - 1)$ を払う。
+\item \textbf{$p_N$ は、一つの目的のための素数である。}持ち上げ一本ごとに、長い行の大きさ $s_\infty(a)$ が、素数の和の主項 $s_{\mathrm{main}}$ より $a\log(\bar\kappa M\mathrm{rd}_E/2\pi)$ ほど大きい。$m$ 本ぶんの超過を、$a\log p_N$ で打ち消す（制限の写像に掛けるスカラー $\prod_\tau\tau(\bar\pi_N)^{-n_\tau}$ から来る。解釈~\ref{int:MI-pNflow}）。(2) の $N_-$ は、そのための大きさである。代わりに、$p = p_N$ での割り切れ方の損 $\mathrm{err}_{p_N}$ と、源を分岐した形式に限る損 $f/(p_N - 1)$ を払う。
 \item \textbf{$p_0$、$p_1$ は、構成の全体に関わる。}持ち上げの核、形式のレベル、平行移動に使う群、良い形式の定義、良いひねりの上界に、出てくる。
 \item \textbf{ほかに、手前で決まっている素数}：虚二次体 $K = \mathbb{Q}(\sqrt{-d})$ の $d$、円分体の導手に入る $2, 3, 5, 7$。$D$ でなく、体の塔の側で決まる。\textbf{後から、その都度選ぶもの}：証明の中で動く素数 $p$、良いひねりの導手の素点 $Q$（$p$ と埋め込みごと）、例外の素数での印の素点。
 \end{itemize}
@@ -738,33 +738,57 @@ Lean の証明の構造から読める理由は、次のとおり（「一つで
 \end{interpretation}
 
 \begin{interpretation}[$p_N$ を選んだことが、どこに現れるか]\label{int:MI-pNflow}
-$p_N$ は、定理 A(a) の超過を打ち消すために選ぶ。打ち消しは、定理 A の中では起きない：超過は無限素点での大きさで、利得は $p_N$ での割り切れ（$p$ 進の主張）だからである。二つが出会うのは、定理 C の積公式の中である。流れは、次のとおり（式は、この文書の、定理 A の部と、\ref{sec:MI-assembly} のもの。$p_N$ での利得の証明そのものは、まだ読んでいない）。
-\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
-\item \textbf{定理 A(a)（大きさ）。}持ち上げ $m$ 本ぶんの、無限素点での超過 $m\,a\log(\bar\kappa M\,\mathrm{rd}_E/2\pi)$ が出る。
-\item \textbf{定理 A(b)（指数）。ここで、評価が、素数ごとにずれる。}$p = p_N$ では、値が、$\mathrm{gain}_{p_N}$ のぶん、余計に割り切れる（源の形式が $p_N$ で分岐していることから）。同じ $p_N$ で、損 $\mathrm{err}_{p_N} = 2mfb$ も出る。主不等式の証明は、二つを、一つの数にまとめる：
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{確かさ。}書き手が、Lean の定義と、主張と、証明の骨組みを読んだ（\src{New/ThetaLift/UpperRow/ColumnLiftData.lean}、\src{New/UpperBound/Size/CompositeLiftSize.lean}、\src{New/UpperBound/Divisibility/LevelPrime/ValuationAtLevel.lean}、\src{New/UpperBound/Divisibility/LevelPrime/LevelPrimeLiftValuation.lean}、\src{New/NumberTheory/PrimeSums/PrimeLossBounds.lean}）。「$p_N$ で利得が $0$」は、定義からの読みで、そのものの補題は見つけていない。}}
+
+\textbf{打ち消しは、一つの代数的数 $\bar\pi_N$ で行われる。}$X_m$ から $Y_m$ への制限の写像（\lean{Data.restrictToY}）は、定義の中で、スカラー
 \[
-  e_p \;=\; \#t\cdot\dim_{\mathbb{C}}\mathcal{A}_X\cdot\mathrm{err}_p \;-\; n\,g_p,\qquad g_p = \lfloor\mathrm{gain}_p - \mathrm{err}_p\rfloor .
+  \prod_{\tau}\tau(\bar\pi_N)^{-n_\tau},\qquad n_\tau = |\mu(X_m)_\tau| - |\mu(Y_m)_\tau|\quad(\text{\lean{Data.branchExponent}。重さの成分の和の差})
 \]
-$e_{p_N}$ の $-n\,g_{p_N}$ の側が、利得である。
-\item \textbf{定理 C（積公式）。ここで、精算される。}定理 C は、$e_p$ を、仮定として受け取る（すべての $\iota$ での指数の評価と、$\sum_{p \in U}e_p\log p \le \delta$）。結論の不等式に、$2\delta$ として入る。定理 C の議論は、$e_p$ が、どの素数で特別かを、知らない。数を受け取って、足すだけである。
+を掛ける。$\pi_N\bar\pi_N = p_N$ なので、すべての無限素点で $|\tau(\bar\pi_N)|^2 = p_N$。だから、このスカラーは、
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{無限素点では、大きさを小さくする}：二乗ノルムに $p_N^{-\sum_\tau n_\tau}$、$\sum_\tau n_\tau = \#\{a\text{ の素点}\}\cdot a - f\,m\,\tfrac{\Delta}{2}$（\lean{Data.weylNormSq_restrictToY_le}）。これが、$m$ 本の持ち上げの超過 $m(s_\infty(a) - s_{\mathrm{main}})$ を打ち消す $a\log p_N$ である（\lean{mul_jetSize_sub_mainPrimeSum_sub_le}）。
+\item \textbf{$p_N$ の上の素点では、割り算である}：$\bar\pi_N$ を割る素点で、値を $\bar\pi_N$ の冪で割ることになる。これが整のままで済むのは、$X_m$ の上の形式を、ずらした格子の点（\lean{Data.diagPointN}）で測っているからである（「格子の取り替えが、制限の写像の正規化の割り算を、打ち消す」。\lean{gaugeLe_compositeLift_at_N_mul} の証明の最後）。$\pi_N$ を割る素点でのレベル（最後の行が $(0, \dots, 0, 1)$ と合同）は、このためにある。
+\item ほかの有限素点では、単数で、何もしない。
+\end{itemize}
+つまり、\textbf{無限素点での超過と、$p_N$ での割り切れの取り引きは、定理 A の中で、制限の写像の定義として、済んでいる}。$\bar\pi_N$ という一つの数についての積公式を、手で行っている形である。
+
+\textbf{その上で、$p_N$ での指数の評価は、ほかの素数と違う}（定理 A(b) の $p = p_N$ の場合）。
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item 合成した持ち上げの、$p_N$ での大きさ：
+\[
+  \bigl|\text{値の座標}\bigr|_{p_N} \;\le\; |c|_{p_N}\cdot p_N^{\,\sum_{j < m}2f\,n_{j+1}n_j}\qquad(\text{\lean{gaugeLe_compositeLift_at_N_mul}、\lean{directLiftExponentSum}})
+\]
+$n_j = k + j(t + 1)$ は $X_j$ の階数。$p_N^{2f\,n_{j+1}n_j} = \#(\mathcal{O}_E/p_N)^{n_{j+1}n_j}$ は、$j$ 本目の持ち上げを「直接の持ち上げ」（$p_N$ での、最後の列を見るデータ）にした時の、フーリエ変換の分母である（\lean{schrodingerOpAtN_directDatum_mem_raises}）。$c$ は、二重の持ち上げの鎖を、$m$ 本の直接の持ち上げの鎖に直すスカラーで、$|c|_{p_N} \le p_N^{mfb}$（\lean{gluedDoubleLiftChainFactor_spec}。源の形式が、$p_N$ で分岐していることを使う）。
+\item \textbf{$\mathrm{err}_{p_N} = 2mfb$ は、この二つを丸めたものである}：$\sum_{j<m}2f\,n_{j+1}n_j \le mfb$（$2n_{j+1}n_j \le b$ から）と、$|c|$ の $mfb$ を足した（\lean{gaugeLe_compositeLift_at_N}）。丸める前の一つ目の項は $2f\sum_{j<m}n_{j+1}n_j$ で、$f\,m\,k^2$ の程度である（$b$ より、ずっと小さい）。$|c|$ の側の、丸める前の式は、まだ見ていない。
+\item \textbf{$p_N$ では、$\mathrm{gain}_{p_N} = 0$ のはずである}：$\mathrm{gain}_p$ は、局所の素数の和（\lean{Data.gain}、\lean{Data.localPrimeSum}）で、$p$ が $K$ で分解すると $0$。$p_N \equiv 1 \bmod N_{\mathrm{cyc}}$ なので、$p_N$ は分解する。したがって $g_{p_N} = \lfloor 0 - 2mfb\rfloor = -2mfb$ で、
+\[
+  e_{p_N} \;=\; \#t\cdot\dim_{\mathbb{C}}\mathcal{A}_X\cdot\mathrm{err}_{p_N} - n\,g_{p_N} \;=\; \bigl(\#t\cdot\dim_{\mathbb{C}}\mathcal{A}_X + n\bigr)\cdot 2mfb .
+\]
+\textbf{$p_N$ での指数は、損だけである。}利得のある素数の集合 $\mathcal{P}_{\mathrm{ns}} \cup \{p_N\}$ に $p_N$ が入っているのは、$g_p \ne 0$ となる素数を数えるためで、$p_N$ で割り切れの利得がある、という意味ではない。
+\item この $e_{p_N}$ が、ほかの素数の $e_p$ と一緒に、定理 C の仮定（$\sum_{p \in U}e_p\log p \le \delta$）に入り、結論の $2\delta$ になる。定理 C の議論は、$p_N$ を特別に扱わない。
 \end{enumerate}
-$p_N$ を選んだことで、ほかに生じるものは：
+
+$p_N$ を選んだことで生じるものを、まとめると：
 \begin{center}\small
 \begin{tabular}{@{}p{0.27\linewidth}p{0.38\linewidth}p{0.27\linewidth}@{}}
 \toprule
 生じるもの & 場所 & 大きさ \\
 \midrule
-$p_N$ での損 & 定理 A(b)。二重の持ち上げを、$m$ 本の直接の持ち上げに直すスカラーの評価 & $\mathrm{err}_{p_N}\log p_N \approx 44\,f\,m^2\,b\log b$（$m^2 \lesssim x$ の出どころの一つ） \\
+無限素点での節約 & 制限の写像のスカラー $\prod_\tau\tau(\bar\pi_N)^{-n_\tau}$（定理 A(a)） & $a\log p_N$（$a$ の素点ごと）。超過 $m(s_\infty - s_{\mathrm{main}})$ を打ち消す \\
+重さの差の分の費用 & 同じスカラー（$f\,m\,\tfrac{\Delta}{2}\log p_N$ の項） & 定理 A(a) の誤差の中 \\
+$p_N$ での損 & 定理 A(b)。直接の持ち上げのフーリエ変換の分母と、スカラー $c$ & $\mathrm{err}_{p_N}\log p_N \approx 44\,f\,m^2\,b\log b$（丸めた形。$m^2 \lesssim x$ の出どころの一つ） \\
 源を、分岐した形式に限る損 & 定理 B の当てはめ（張ること、ほぼ等長） & 余次元 $f/(p_N - 1) \le b^{-8}$ \\
 形式のレベル & 上の列の形式と、源の形式（$\pi_N$ を割る素点） & 目標の空間には、付かない \\
-ひねりの制限 & ひねりの型：$\gcd(MN, q_\psi) = 1$（定義~\ref{def:C-twists}）。良いひねりの存在の証明が避ける素点 & 費用の数には、出ない \\
+ひねりの制限 & ひねりの型：$\gcd(MN, q_\psi) = 1$（定義~\ref{def:C-twists}） & 費用の数には、出ない \\
 $p_N$ 自身の条件 & 設定：$p_N \equiv 1 \bmod q_2^2$、$\pi_N\bar\pi_N = p_N$、$p_N \le b^{30m}$ & --- \\
 \bottomrule
 \end{tabular}
 \end{center}
-下界の側（下界、良いひねり、交換のフォルダ）で、$N$ が出るのは、ひねりの導手が避ける素点の集合（$p\,M\,N$ を割る素点）だけである（検索で確かめた）。\textbf{設定の素数は、それぞれ、違う側で特別に扱われる}：$p_N$ は上界の側（利得と損）、$p_0$、$p_1$ は、主に下界の側（ひねりの材料。解釈~\ref{int:C-primekinds}）。どちらの側も、「素数ごとの数を作り、和を一度だけ取る」形である。
+下界の側（下界、良いひねり、交換のフォルダ）で、$N$ が出るのは、ひねりの導手が避ける素点の集合（$p\,M\,N$ を割る素点）だけである（検索で確かめた）。\textbf{設定の素数は、それぞれ、違う側で特別に扱われる}：$p_N$ は上界の側、$p_0$、$p_1$ は、主に下界の側（ひねりの材料。解釈~\ref{int:C-primekinds}）。
 
-\textbf{まだ分からないこと。}$\mathrm{gain}_{p_N}$ の正確な式と、「分岐しているから割り切れる」仕組み。$\mathrm{err}_{p_N} = 2mfb$ の、丸める前の式。$g_{p_N}$ が、超過を、ちょうど打ち消す勘定（\lean{mul_jetSize_sub_mainPrimeSum_sub_le}）と、定理 A(b) の側とのつながり。
+\textbf{分かったこと。}$p_N$ の「利得」は、割り切れの評価（定理 A(b) の $\mathrm{gain}_p$）ではなく、写像の正規化である。非分裂の素数の利得（$\mathrm{gain}_p$。値が $p$ で割り切れる）とは、仕組みが違う。$p_N$ での損 $2mfb$ のうち、フーリエ変換の分母の分は、丸めで $b$ になっているだけで、本当の大きさは $f\,m\,k^2$ の程度である。$m^2 \lesssim x$ の制約に効いているのが、スカラー $c$ の側（$mfb$）だけなのか、それも丸めなのかは、$c$ の評価を読めば分かる。
+
+\textbf{まだ分からないこと。}$|c|_{p_N} \le p_N^{mfb}$ の、丸める前の式と、その出どころ。ずらした格子の点 \lean{Data.diagPointN} の中身と、「格子の取り替えが割り算を打ち消す」ことの証明（\lean{GaugeLe.restrictToY_of_diag}）。
 \end{interpretation}
 
 \begin{interpretation}[保型形式に、条件が付く素点]\label{int:MI-badprimes}
@@ -956,7 +980,7 @@ $x^{99} + x^{202}b^2 \le 2x_1^2b^2$ & $x_1 \ge x^{101}$ \\
 \[
   s_\infty(a) - s_{\mathrm{main}} \;\le\; a\log\frac{\bar\kappa\,M\,\mathrm{rd}_E}{2\pi} + 1 + \tfrac12\log a
 \]
-（\lean{jetSize_sub_mainPrimeSum_le}。「持ち上げ一本の超過」）。$m$ 本ぶんの超過 $m\,a\log(\bar\kappa M\mathrm{rd}_E/2\pi)$ を、源の形式がレベル $p_N$ で分岐していることから来る利得 $a\log p_N$ で打ち消す：
+（\lean{jetSize_sub_mainPrimeSum_le}。「持ち上げ一本の超過」）。$m$ 本ぶんの超過 $m\,a\log(\bar\kappa M\mathrm{rd}_E/2\pi)$ を、$a\log p_N$ で打ち消す（制限の写像に掛けるスカラー $\prod_\tau\tau(\bar\pi_N)^{-n_\tau}$ から来る。割り切れの利得ではない。解釈~\ref{int:MI-pNflow}）：
 \[
   m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr) - a\log p_N \;\le\; 32\,a\log b
 \]

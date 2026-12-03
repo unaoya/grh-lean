@@ -53,12 +53,12 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\mathcal{P}_{\mathrm{ns}}\)</span>、<span class="math inline">\(p_N\)</span></td>
-<td style="text-align: left;">利得のある素数：<span class="math inline">\(x_1\)</span> より小さい非分裂の素数の集合と、レベルの素数</td>
+<td style="text-align: left;">指数 <span class="math inline">\(g_p\)</span> が <span class="math inline">\(0\)</span> でない素数：<span class="math inline">\(x_1\)</span> より小さい非分裂の素数の集合（割り切れの利得がある）と、レベルの素数（損だけ。解釈 <a class="ref" href="sec-MI-primes.html#int:MI-pNflow">1.6.4</a>）</td>
 </tr>
 </tbody>
 </table></div>
 </div>
-<h3 id="zztok15zz-主不等式"><span class="secno" data-lv="2">1.1.2</span> 主不等式</h3>
+<h3 id="zztok16zz-主不等式"><span class="secno" data-lv="2">1.1.2</span> 主不等式</h3>
 <p><span class="anchor" id="sec:MI-thm"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean"><span class="src">New/MainInequality/MainInequality.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean"><span class="src">New/Setting/Data.lean</span></a>。</p>
 <div class="env thm" data-num="1.1.1" id="thm:MI"><p class="env-head"><span class="env-name">定理 1.1.1</span><span class="env-title">（主不等式）</span></p>
@@ -115,7 +115,7 @@
 <li><p><strong>打ち消し合う量が、いくつもある。</strong>主な量 <span class="math inline">\(\mathrm{main}\)</span>（上界と下界の間）、利得（大きさと指数の間）、無限素点での超過（持ち上げ <span class="math inline">\(m\)</span> 本と、レベル <span class="math inline">\(p_N\)</span> の間）、そして <span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span>（<span class="math inline">\(\mathrm{rem}\)</span> と右辺の間）。主不等式が成り立つのは、これらが、ちょうど打ち消すように、データを設定できるからである。<strong>打ち消しには、二種類ある。</strong>構造から、自動的に起きるもの（<span class="math inline">\(\mathrm{main}\)</span>、利得、<span class="math inline">\(f\)</span>・<span class="math inline">\(a\)</span>・<span class="math inline">\(b\)</span>）と、データの大きさを合わせて、起こすもの（無限素点での超過：<span class="math inline">\(\log p_N \approx m\log(\bar\kappa M\,\mathrm{rd}_E/2\pi)\)</span> と、<span class="math inline">\(p_N\)</span> を選ぶ）。後者の代償が、<span class="math inline">\(p_N\)</span> での、<span class="math inline">\(m^2\)</span> に比例する誤差である。打ち消した後に残る誤差が、<span class="math inline">\(m^2 \lesssim x\)</span> の制約を作る。</p></li>
 </ol>
 </div>
-<h3 id="zztok35zz-mathrmrem-の中身と四つの数-mfab"><span class="secno" data-lv="2">1.1.3</span> <span class="math inline">\(\mathrm{rem}\)</span> の中身と、四つの数 <span class="math inline">\(m\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span></h3>
+<h3 id="zztok36zz-mathrmrem-の中身と四つの数-mfab"><span class="secno" data-lv="2">1.1.3</span> <span class="math inline">\(\mathrm{rem}\)</span> の中身と、四つの数 <span class="math inline">\(m\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span></h3>
 <p><span class="anchor" id="sec:MI-rem"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/Zeros/PrimeError.lean"><span class="src">New/NumberTheory/Zeros/PrimeError.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean"><span class="src">New/OneSidedBound.lean</span></a>。</p>
 <p>主不等式が、何を、どう抑えたいのかを、はっきりさせる。主張は Lean の本文を読んだ。証明は、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L31"><code>Data.primeRemainder_le</code></a> の本文だけ読んだ。</p>
