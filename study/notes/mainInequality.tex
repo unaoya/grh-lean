@@ -640,6 +640,52 @@ $\rho(e_0)\circ P$ は、誤差 $b^{-6} + 4\,b^{-4}$ でほぼ等長である。
 \end{interpretation}
 
 
+\subsection{なぜ、平行移動した像を使うのか}\label{sec:MI-translates}
+
+主不等式の証明は、目標への写像 $\mathcal{P}_1$ 一つの像でなく、有限集合 $t \subset \bar{\mathsf G}$ で平行移動した像の和 $\sum_{s \in t}\mathcal{P}_s(\mathcal{A}_X^{\mathrm{ram}})$ を使う。その理由を、Lean の主張から読める範囲でまとめる。
+
+\noindent\textbf{Lean のファイル}：\src{New/MainInequality/Application/SecondMoment.lean}、\src{New/AutomorphicForm/FormSpaces/PrincipalLevelDimension.lean}、\src{New/PoincareMap/Data/FillingDataAndTerms.lean}。
+
+\paragraph{定理 C は、目標の空間を、ほぼ埋める族を要る。}定理 C（定理~\ref{thm:C}）の右辺には、$(d - n)(b_{\mathrm{aux}} + b_\gamma)$ がある。族の個数 $n$ が $d = \dim\mathcal{T}$ に足りない分は、補助の保型形式で補い、一つごとに $b_{\mathrm{aux}} + b_\gamma$（$x^{99} + x^{202}b^2$ の程度）を払う。主不等式の誤差は $fa(\log b)^5$ の程度なので、$d - n$ は、$d$ の小さな割合（証明では $4d/b^2$ 以下）でなければならない。
+
+\paragraph{大きさと割り切れ方が分かっている形式は、$\mathcal{P}_s$ の像だけである。}定理 A は、整で短い源の形式 $\varphi$ の像 $\mathcal{P}_s\varphi$ について、大きさ（A(a)）と指数（A(b)）を与える。一つの $s$ の像の次元は、$\dim\mathcal{A}_X$ 以下である。
+
+\begin{lemma}[源と目標の次元]\label{lem:MI-dims}
+\leanhead{\lean{BesselSeriesData.sourceDim}、\lean{BesselSeriesData.finrank_source_eq_sourceDim}、\lean{targetDim_le_card_mul_besselDegree_mul_mass}、\lean{finrank_principalForm_spaceW}、\lean{BesselSeriesData.mainSecondMoment}、\lean{sum_hilbertSchmidtNorm_scaledPoincare_sq_le}}{New/PoincareMap/Data/FillingDataAndTerms.lean:491、New/PoincareMap/NearIsometry.lean:103、New/MainInequality/Application/SecondMoment.lean:27、New/AutomorphicForm/FormSpaces/PrincipalLevelDimension.lean:23、New/PoincareMap/Data/FillingDataAndTerms.lean:501、New/MainInequality/Application/SecondMoment.lean:53}
+$\mathrm{Cl}_X$ を、源の群 $U(X_0)$ の、源のレベルについての類の集合、$I_X$ を、無限素点ごとのベッセル系の座標の添字の組の集合とする。$\deg$ を、無限素点ごとのベッセル系の次数の積、$\mathrm{mass}_r$ を、階数 $r$ の定値の種の質量とする。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $D_X := \dim\mathcal{A}_X = \#\mathrm{Cl}_X\cdot\#I_X$。
+\item $d \;\le\; \#\bar{\mathsf G}\cdot\deg\cdot\mathrm{mass}_r$。右辺は、定値の空間 $W_m$ の上の、主合同部分群のレベルの形式の空間の次元に等しい。
+\item $P$ を、定数倍したポアンカレ写像（定義~\ref{def:B-scaled}）とすると
+\[
+  \sum_{s \in \bar{\mathsf G}}\bigl\|P^{*}\,s\,P\bigr\|_{\mathrm{HS}}^{2} \;\le\; \mathrm{sm}(b)\cdot\frac{D_X^{2}}{\deg\cdot\mathrm{mass}_r},
+\]
+$\mathrm{sm}(b) = (1 + 4b^{-4})/(1 - b^{-4})$。
+\end{enumerate}
+\end{lemma}
+(2) と (3) を掛けると、定理~\ref{thm:B-moment} の形 $d\sum_s\|P^*sP\|^2 \le \#\bar{\mathsf G}\cdot\mathrm{sm}(b)\cdot D_X^2$ になる（$\deg\cdot\mathrm{mass}_r$ が消える。Lean の \lean{targetDim_mul_sum_hilbertSchmidtNorm_sq_le}）。
+
+\begin{interpretation}[一つの像では埋まらず、平行移動すると埋まる理由]\label{int:MI-translates}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{源と目標は、別の群の上の形式である。}源 $\mathcal{A}_X$ は、階数 $k$ の $U(X_0)$ の上の形式。目標 $\mathcal{T}$ は、階数 $r = k + m - 1$ の $U(Y_0)$ の上の、主合同部分群のレベルの形式のうち、良い冪等元 $e_0$ の像である。ポアンカレ写像は、小さい群の上の形式から、大きい群の上の形式を作る。二つの次元を直接比べる主張は、Lean には無い。あるのは、補題~\ref{lem:MI-dims} の三つである。
+\item \textbf{$d$ は、ほぼ $\#\bar{\mathsf G}\cdot\deg\cdot\mathrm{mass}_r$ である。}上界は (2)。下界は、次元が正であることの証明の中にある：二つのレベルの素数の冪等元が、それぞれ次元の $b^{-8}/2$ 以下しか捨てないので、$d \ge (1 - b^{-8})\,\#\bar{\mathsf G}\cdot\deg\cdot\mathrm{mass}_r$（名前の無い補題の注釈から読んだ。主張としては、正であることだけが取り出されている）。$\bar{\mathsf G}$ は、目標の空間に、正則表現に近い形で作用している。
+\item \textbf{平行移動した像は、互いに独立な、でたらめな部分空間のように広がる。}$\|P^*sP\|_{\mathrm{HS}}^2$ は、像 $\mathrm{im}\,P$ と、動かした像 $s\cdot\mathrm{im}\,P$ の重なりを測る。(3) を $\#\bar{\mathsf G}$ で割ると、重なりの平均は、ほぼ $D_X^2/d$ 以下。これは、$d$ 次元の空間の中の、$D_X$ 次元のでたらめな二つの部分空間の重なりと、同じ大きさである。
+\item \textbf{だから、足すたびに、残りが一定の割合で減る。}まだ埋まっていない部分の割合が大きい間は、うまく選んだ平行移動を一つ足すと、その割合が $(1 - \tfrac{2D_X}{5d})$ 倍以下になる（定理~\ref{thm:B-few} の貪欲な選び方）。割合を $16\varepsilon_{\mathrm{sp}}$ まで減らすのに要る個数は、$\tfrac{5d}{2D_X}\bigl(1 + \log\tfrac{1}{16\varepsilon_{\mathrm{sp}}}\bigr)$ 以下。対数は、ここから出る。
+\item \textbf{効いているのは、個数 $\#t$ でなく、使った次元の合計 $\#t\cdot D_X$ である。}定理 B の一つめの不等式は $\#t\cdot D_X \le \tfrac52(1 + \log\tfrac{1}{16\varepsilon_{\mathrm{sp}}})\,d$。目標の次元 $d$ に対して、重複をこめて、対数倍の次元しか使わない、という主張である。
+\item \textbf{平行移動の費用は、余長だけである。}大きさは、動かしても高々 $\exp(x^{99})$ 倍（補題~\ref{lem:goodproj}。群の作用は、点をずらすだけ）。整であることも保たれる（補題~\ref{lem:goodprojint}）。指数の上界（定理~\ref{thm:Abp}）は $\#t\cdot\ell_p - n\,g_p$ で、平行移動一つごとに、余長 $\ell_p \le \mathrm{err}_p\cdot D_X$ を一回払う。素数について足すと、費用は $\#t\cdot D_X\cdot\sum_p\mathrm{err}_p\log p$ で、上の不等式から、$d$ あたり $\tfrac52(1 + \log\tfrac{1}{16\varepsilon_{\mathrm{sp}}})\cdot\sum_p\mathrm{err}_p\log p$ 以下になる。主不等式の誤差の表の、指数の項である。
+\item \textbf{群の元を全部使わない理由。}$t = \bar{\mathsf G}$ とすれば、像の和は（$e_0$ の像の中で）確実に張るが、費用は $\#\bar{\mathsf G}\cdot D_X$ に比例する。これが $d$ の何倍になるかは、$D_X$ と $\deg\cdot\mathrm{mass}_r$ の比で決まる（次の項）。
+\end{itemize}
+\end{interpretation}
+
+\begin{interpretation}[分かったことと、分かっていないこと]\label{int:MI-translates-open}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{$D_X$ と $d$ の比について、Lean の主張から言えること}（書き手の計算。Lean に、この形の主張は無い）。上から：ほぼ等長（定理~\ref{thm:B-isometry}）により、$e_0P$ の階数は $(1 - \varepsilon)D_X$ 以上なので、$(1 - \varepsilon)D_X \le d$。下から：(3) の左辺の $s = 1$ の項は $\|P^*P\|_{\mathrm{HS}}^2 \ge (\mathrm{tr}\,P^*P)^2/D_X \ge (1 - \varepsilon)^2D_X$ なので、$(1 - \varepsilon)^2\deg\cdot\mathrm{mass}_r \le \mathrm{sm}(b)\,D_X$。合わせると、$d/D_X$ は、おおよそ $1$ と $\#\bar{\mathsf G}$ の間にある。
+\item \textbf{比が、実際にどのあたりかは、分かっていない。}$D_X = \#\mathrm{Cl}_X\cdot\#I_X$ と $\deg\cdot\mathrm{mass}_r$ を、データの数で比べる主張は、Lean に無い。証明は、比を知らなくても通る形になっている：定理 B は、比がいくつでも、$\#t\cdot D_X$ を $d$ の対数倍で抑える。
+\item \textbf{したがって、「平行移動の個数が少ない」と言えるのは、$\#t\cdot D_X$ についてである。}$\#t$ そのものが小さいかどうか（$d/D_X$ が小さいかどうか）は、この証明からは読めない。
+\item \textbf{書いていて分かったこと。}平行移動を使う理由は、「定理 C が、ほぼ全体を埋める族を要る」ことと、「良い形式の出どころが、小さい群から来る一つの写像の像しか無い」ことの組み合わせである。定理 B は、その隙間を、目標の空間に作用する有限群で埋める。埋め方の効率（対数倍）が、主不等式の誤差の、指数の項の $\log(1 + b^2)$ の因子になる。
+\end{itemize}
+\end{interpretation}
+
 \subsection{組み立て}\label{sec:MI-assembly}
 
 \noindent\textbf{Lean のファイル}：\src{New/MainInequality/MainInequality.lean}。
