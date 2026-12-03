@@ -1284,3 +1284,13 @@ Lib の下調べ 3 本（`findings-lib-{automorphic,galois,general}-structure.md
 
 $p_N$ による打ち消しは、割り切れの利得ではなく、制限の写像 `restrictToY` に掛けるスカラー $\prod_\tau\tau(\bar\pi_N)^{-n_\tau}$（定理 A の中で済んでいる）。$N$ での指数は損だけで、損は、持ち上げの重さの和（本当に $m f b$ の大きさ）と、フーリエ変換の分母の和（$f m k^2$ の程度）。$2mfb$ は、その丸め。詳しくは `mainInequality.tex` の解釈 `int:MI-pNflow`、依頼は `refactor-handoff.md`。
 
+## 2026-12-03 の追記：ポアンカレ写像の大きさの条件を読んだ。単純化の案（記録だけ。フォルダを合わせた後に、人と検討）
+
+読んだ結果は `mainInequality.tex` の解釈 `int:PM-sizes`（28 個の条件の分類、三つの物差し、損の鎖）と `int:MI-translates-open`（$d/D_X \approx M^{(m-1)kf}$）。実質的な調整は四つ：$p_N$ の窓（源の次元）、質量の公式、$k \gg \varrho$ の多項式、$M \gg$ 体の定数。残りの 12 個は、$b$ の冪への換算。
+
+案（確かさの順）：
+- (a) 出口の定理（`isNearIsometry_piTensorElem_comp`、`sum_hilbertSchmidtNorm_sq_le`）の仮定を、種類で分けて述べ直す：`HasLevelAndSizeBounds` と `BesselSeriesData` の大きさの欄を、「数論の事実」「釣り合い」「余裕」「換算」に分ける。議論は変えない。
+- (b) 二次モーメントの比 $\mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}}$ を、両側から丸めた条件でなく、量として持ち、誤差を、比と $M$ の式で出す（データの側には、正確な式 `mainSecondMoment_div_identitySecondMoment_eq` がある）。
+- (c) $b$ を仲立ちにするのをやめる：換算の 12 個を外し、損を $(MN)$ の冪、誤差を $2^{-\varrho}$ のまま運ぶ。「$m$ は $\log b$ の定数倍以上」が消える。損の側の補題（約 2,200 宣言）の主張が変わる、大きな書き換え。
+- (d) 損の鎖 $n^4 \to n^6 \to n^7 \to n^9$ を、一つの量（損の指数）にまとめる。$n^4$ は、枠の部分の次元から来ていて、議論の作りに付いている。$n^6$ から先は、包み。主張は読みやすくなるが、証明は短くならない見込み。
+
