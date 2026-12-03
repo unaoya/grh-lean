@@ -257,23 +257,41 @@ $\Phi_a$、$\Phi_b$ を、$a$ の素点、$b$ の素点の集合とすると
 
 \begin{definition}[空間の添字と符号]\label{def:MI-spaces}
 \leanhead{\lean{Data.n}、\lean{Data.X}、\lean{Data.RowIndex}、\lean{Data.basisNumber}、\lean{Data.Y}、\lean{Data.signsY}、\lean{entrySign_eq_ite}、\lean{Data.posRank}、\lean{Data.signsW}、\lean{Data.spaceW}、\lean{Data.descentPair}}{New/Setting/Data.lean:231、New/Setting/Sizes/LiftIndices.lean:29、New/YoungDiagram/Indices/RowIndices.lean:54、New/YoungDiagram/Indices/RowIndices.lean:79、New/YoungDiagram/Indices/RowIndices.lean:60、New/YoungDiagram/Grids/GridNodes.lean:109、New/YoungDiagram/General/Signs.lean:40、New/Setting/Data.lean:241、New/YoungDiagram/Indices/RowIndices.lean:118、New/AutomorphicForm/Spaces/GradedLiftSpaces.lean:224、New/ThetaLift/SingleLifts/DescentPairOfData.lean:30}
-$r + 1 = k + m$、$m = 2\varrho + 2$ とする（下の補題）。
+設定のデータは、持ち上げの本数 $m$ と、階数 $r$ を持つ。ほかの数は、それから決める：
+\[
+  k = r + 1 - m,\qquad \varrho = \lfloor m/2\rfloor - 1,\qquad t = 5r,\qquad n_j = k + j(t + 1)
+\]
+（下の補題で、$r + 1 = k + m$、$m = 2\varrho + 2$）。$E$ の上のエルミート空間を、次のように置く。次元は、$E$ の上の次元（階数）。符号は、対角の基底での、$\pm1$ の個数（正の個数, 負の個数）で、定義の符号の式から数えたもの（数え方は、解釈~\ref{int:MI-m-signs}）。
+\begin{center}\small
+\begin{tabular}{@{}p{0.2\linewidth}p{0.24\linewidth}p{0.46\linewidth}@{}}
+\toprule
+空間 & 次元 & 符号（正, 負） \\
+\midrule
+$X_j$（$0 \le j \le m$） & $\dim X_j = n_j = k + j(t + 1)$ & $(n_j,\ 0)$。定値 \\
+$Y_0$ & $\dim Y_0 = r = k + m - 1$ & $(r - \tfrac m2,\ \tfrac m2)$ \\
+$Y_j$（$0 \le j \le m$） & $\dim Y_j = r + jt$ & $\bigl(r + jt - \nu_j,\ \nu_j\bigr)$、$\nu_j = \bigl\lceil\tfrac{m - 1 - j}{2}\bigr\rceil$。$Y_m$ は定値 \\
+$W_j$（$1 \le j \le m$） & $\dim W_j = r$ & $(k + j - 1,\ m - j)$。$W_m$ は定値 \\
+$V_j$ & $\dim V_j = r + t$ & $(r + t,\ 0)$。定値 \\
+\bottomrule
+\end{tabular}
+\end{center}
+基底と、符号の式は、次のとおり。
 \begin{enumerate}[label=(\arabic*),nosep]
-\item \textbf{$X_j$}（$0 \le j \le m$。上の列）：階数 $n_j = k + j(t + 1)$。定値（符号は、すべて $+1$）。
-\item \textbf{$Y_0$ の基底}：$r$ 個のベクトル。番号 $0, \dots, r - 1$ を、$e_1, \dots, e_\varrho$、$X_0$ の基底（$k$ 個）、$z$、$e^*_1, \dots, e^*_\varrho$ の順に付ける。
-\item \textbf{$Y_j$}（$0 \le j \le m$。下の列）：$Y_0$ の基底に、長さ $t$ の塊を $j$ 個足したもの。階数 $r + jt$。符号は、番号 $n$ の基底ベクトルで
+\item \textbf{$X_j$}（上の列）：符号は、すべて $+1$。$X_0$ が源で、$\dim X_0 = k$。
+\item \textbf{$Y_0$ の基底}：$r$ 個のベクトル。番号 $0, \dots, r - 1$ を、$e_1, \dots, e_\varrho$、$X_0$ の基底（$k$ 個）、$z$、$e^*_1, \dots, e^*_\varrho$ の順に付ける。つまり $Y_0 = X_0 \oplus Ez \oplus$（双曲平面 $\varrho$ 個）で、$r = k + 1 + 2\varrho$。
+\item \textbf{$Y_j$}（下の列）：$Y_0$ の基底に、長さ $t$ の塊を $j$ 個足したもの。符号は、番号 $n$ の基底ベクトルで
 \[
   \varepsilon_j(n) = \begin{cases} -1 & (a + \min(a, j) \text{ が奇数}) \\ +1 & (\text{偶数}) \end{cases}\qquad a = \max(n + 1 - k,\ 0),
 \]
 足した塊では、すべて $+1$。
-\item \textbf{$W_j$}（$1 \le j \le m$。補助の空間）：$Y_0$ と同じ添字（階数 $r$）の、対角のエルミート空間。符号は、番号 $n \ge k + j - 1$ で $-1$、それ以外で $+1$。
-\item \textbf{$V_j$}（補助の持ち上げの行き先）：階数 $r + t$。定値。
+\item \textbf{$W_j$}（補助の空間）：$Y_0$ と同じ添字の、対角のエルミート空間。符号は、番号 $n \ge k + j - 1$ で $-1$、それ以外で $+1$。
+\item \textbf{$V_j$}（補助の持ち上げの行き先）：符号は、すべて $+1$。
 \end{enumerate}
 \end{definition}
 
 \begin{lemma}[$m$ と $\varrho$]\label{lem:MI-m-rho}
 \leanhead{\lean{Data.ϱ}、\lean{Data.m_eq_two_mul_varrho_add_two}、\lean{Data.r_add_one}}{New/Setting/Sizes/LiftIndices.lean:23、New/Setting/Sizes/LiftIndices.lean:33、New/Setting/Sizes/Magnitudes.lean:502}
-$\varrho = \lfloor m/2\rfloor - 1$ と定義する。$m = 2\varrho + 2$、$r + 1 = k + m$。
+$\varrho = \lfloor m/2\rfloor - 1$、$k = r + 1 - m$ と定義すると、$m = 2\varrho + 2$、$r + 1 = k + m$（$m$ は偶数で、$m \le r + 1$）。
 \end{lemma}
 
 \begin{interpretation}[符号を数える]\label{int:MI-m-signs}

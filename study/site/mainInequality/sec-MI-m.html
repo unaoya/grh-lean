@@ -29,19 +29,63 @@
 <div class="env def" data-num="1.2.2" id="def:MI-spaces"><p class="env-head"><span class="env-name">定義 1.2.2</span><span class="env-title">（空間の添字と符号）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L231"><code>Data.n</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/LiftIndices.lean#L29"><code>Data.X</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Indices/RowIndices.lean#L59"><code>Data.RowIndex</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Indices/RowIndices.lean#L97"><code>Data.basisNumber</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Indices/RowIndices.lean#L65"><code>Data.Y</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Grids/GridNodes.lean#L137"><code>Data.signsY</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/General/Signs.lean#L40"><code>entrySign_eq_ite</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L241"><code>Data.posRank</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Indices/RowIndices.lean#L119"><code>Data.signsW</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/Spaces/GradedLiftSpaces.lean#L224"><code>Data.spaceW</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/SingleLifts/DescentPairOfData.lean#L30"><code>Data.descentPair</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L231"><span class="src">New/Setting/Data.lean:231</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/LiftIndices.lean#L29"><span class="src">New/Setting/Sizes/LiftIndices.lean:29</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Indices/RowIndices.lean#L54"><span class="src">New/YoungDiagram/Indices/RowIndices.lean:54</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Indices/RowIndices.lean#L79"><span class="src">New/YoungDiagram/Indices/RowIndices.lean:79</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Indices/RowIndices.lean#L60"><span class="src">New/YoungDiagram/Indices/RowIndices.lean:60</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Grids/GridNodes.lean#L109"><span class="src">New/YoungDiagram/Grids/GridNodes.lean:109</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/General/Signs.lean#L40"><span class="src">New/YoungDiagram/General/Signs.lean:40</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L241"><span class="src">New/Setting/Data.lean:241</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Indices/RowIndices.lean#L118"><span class="src">New/YoungDiagram/Indices/RowIndices.lean:118</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/Spaces/GradedLiftSpaces.lean#L224"><span class="src">New/AutomorphicForm/Spaces/GradedLiftSpaces.lean:224</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/SingleLifts/DescentPairOfData.lean#L30"><span class="src">New/ThetaLift/SingleLifts/DescentPairOfData.lean:30</span></a></p>
-<p><span class="math inline">\(r + 1 = k + m\)</span>、<span class="math inline">\(m = 2\varrho + 2\)</span> とする（下の補題）。</p>
+<p>設定のデータは、持ち上げの本数 <span class="math inline">\(m\)</span> と、階数 <span class="math inline">\(r\)</span> を持つ。ほかの数は、それから決める： <span class="math display">\[k = r + 1 - m,\qquad \varrho = \lfloor m/2\rfloor - 1,\qquad t = 5r,\qquad n_j = k + j(t + 1)\]</span> （下の補題で、<span class="math inline">\(r + 1 = k + m\)</span>、<span class="math inline">\(m = 2\varrho + 2\)</span>）。<span class="math inline">\(E\)</span> の上のエルミート空間を、次のように置く。次元は、<span class="math inline">\(E\)</span> の上の次元（階数）。符号は、対角の基底での、<span class="math inline">\(\pm1\)</span> の個数（正の個数, 負の個数）で、定義の符号の式から数えたもの（数え方は、解釈 <a class="ref" href="#int:MI-m-signs">1.2.4</a>）。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 24%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">空間</th>
+<th style="text-align: left;">次元</th>
+<th style="text-align: left;">符号（正, 負）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(X_j\)</span>（<span class="math inline">\(0 \le j \le m\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(\dim X_j = n_j = k + j(t + 1)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((n_j,\ 0)\)</span>。定値</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(Y_0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\dim Y_0 = r = k + m - 1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((r - \tfrac m2,\ \tfrac m2)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(Y_j\)</span>（<span class="math inline">\(0 \le j \le m\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(\dim Y_j = r + jt\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\bigl(r + jt - \nu_j,\ \nu_j\bigr)\)</span>、<span class="math inline">\(\nu_j = \bigl\lceil\tfrac{m - 1 - j}{2}\bigr\rceil\)</span>。<span class="math inline">\(Y_m\)</span> は定値</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(W_j\)</span>（<span class="math inline">\(1 \le j \le m\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(\dim W_j = r\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((k + j - 1,\ m - j)\)</span>。<span class="math inline">\(W_m\)</span> は定値</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(V_j\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\dim V_j = r + t\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((r + t,\ 0)\)</span>。定値</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>基底と、符号の式は、次のとおり。</p>
 <ol class="ol-arabicparen">
-<li><p><strong><span class="math inline">\(X_j\)</span></strong>（<span class="math inline">\(0 \le j \le m\)</span>。上の列）：階数 <span class="math inline">\(n_j = k + j(t + 1)\)</span>。定値（符号は、すべて <span class="math inline">\(+1\)</span>）。</p></li>
-<li><p><strong><span class="math inline">\(Y_0\)</span> の基底</strong>：<span class="math inline">\(r\)</span> 個のベクトル。番号 <span class="math inline">\(0, \dots, r - 1\)</span> を、<span class="math inline">\(e_1, \dots, e_\varrho\)</span>、<span class="math inline">\(X_0\)</span> の基底（<span class="math inline">\(k\)</span> 個）、<span class="math inline">\(z\)</span>、<span class="math inline">\(e^*_1, \dots, e^*_\varrho\)</span> の順に付ける。</p></li>
-<li><p><strong><span class="math inline">\(Y_j\)</span></strong>（<span class="math inline">\(0 \le j \le m\)</span>。下の列）：<span class="math inline">\(Y_0\)</span> の基底に、長さ <span class="math inline">\(t\)</span> の塊を <span class="math inline">\(j\)</span> 個足したもの。階数 <span class="math inline">\(r + jt\)</span>。符号は、番号 <span class="math inline">\(n\)</span> の基底ベクトルで <span class="math display">\[\varepsilon_j(n) = \begin{cases} -1 &amp; (a + \min(a, j) \text{ が奇数}) \\ +1 &amp; (\text{偶数}) \end{cases}\qquad a = \max(n + 1 - k,\ 0),\]</span> 足した塊では、すべて <span class="math inline">\(+1\)</span>。</p></li>
-<li><p><strong><span class="math inline">\(W_j\)</span></strong>（<span class="math inline">\(1 \le j \le m\)</span>。補助の空間）：<span class="math inline">\(Y_0\)</span> と同じ添字（階数 <span class="math inline">\(r\)</span>）の、対角のエルミート空間。符号は、番号 <span class="math inline">\(n \ge k + j - 1\)</span> で <span class="math inline">\(-1\)</span>、それ以外で <span class="math inline">\(+1\)</span>。</p></li>
-<li><p><strong><span class="math inline">\(V_j\)</span></strong>（補助の持ち上げの行き先）：階数 <span class="math inline">\(r + t\)</span>。定値。</p></li>
+<li><p><strong><span class="math inline">\(X_j\)</span></strong>（上の列）：符号は、すべて <span class="math inline">\(+1\)</span>。<span class="math inline">\(X_0\)</span> が源で、<span class="math inline">\(\dim X_0 = k\)</span>。</p></li>
+<li><p><strong><span class="math inline">\(Y_0\)</span> の基底</strong>：<span class="math inline">\(r\)</span> 個のベクトル。番号 <span class="math inline">\(0, \dots, r - 1\)</span> を、<span class="math inline">\(e_1, \dots, e_\varrho\)</span>、<span class="math inline">\(X_0\)</span> の基底（<span class="math inline">\(k\)</span> 個）、<span class="math inline">\(z\)</span>、<span class="math inline">\(e^*_1, \dots, e^*_\varrho\)</span> の順に付ける。つまり <span class="math inline">\(Y_0 = X_0 \oplus Ez \oplus\)</span>（双曲平面 <span class="math inline">\(\varrho\)</span> 個）で、<span class="math inline">\(r = k + 1 + 2\varrho\)</span>。</p></li>
+<li><p><strong><span class="math inline">\(Y_j\)</span></strong>（下の列）：<span class="math inline">\(Y_0\)</span> の基底に、長さ <span class="math inline">\(t\)</span> の塊を <span class="math inline">\(j\)</span> 個足したもの。符号は、番号 <span class="math inline">\(n\)</span> の基底ベクトルで <span class="math display">\[\varepsilon_j(n) = \begin{cases} -1 &amp; (a + \min(a, j) \text{ が奇数}) \\ +1 &amp; (\text{偶数}) \end{cases}\qquad a = \max(n + 1 - k,\ 0),\]</span> 足した塊では、すべて <span class="math inline">\(+1\)</span>。</p></li>
+<li><p><strong><span class="math inline">\(W_j\)</span></strong>（補助の空間）：<span class="math inline">\(Y_0\)</span> と同じ添字の、対角のエルミート空間。符号は、番号 <span class="math inline">\(n \ge k + j - 1\)</span> で <span class="math inline">\(-1\)</span>、それ以外で <span class="math inline">\(+1\)</span>。</p></li>
+<li><p><strong><span class="math inline">\(V_j\)</span></strong>（補助の持ち上げの行き先）：符号は、すべて <span class="math inline">\(+1\)</span>。</p></li>
 </ol>
 </div>
 <div class="env thm" data-num="1.2.3" id="lem:MI-m-rho"><p class="env-head"><span class="env-name">補題 1.2.3</span><span class="env-title">（<span class="math inline">\(m\)</span> と <span class="math inline">\(\varrho\)</span>）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/LiftIndices.lean#L23"><code>Data.ϱ</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/LiftIndices.lean#L33"><code>Data.m_eq_two_mul_varrho_add_two</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/Magnitudes.lean#L502"><code>Data.r_add_one</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/LiftIndices.lean#L23"><span class="src">New/Setting/Sizes/LiftIndices.lean:23</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/LiftIndices.lean#L33"><span class="src">New/Setting/Sizes/LiftIndices.lean:33</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/Magnitudes.lean#L502"><span class="src">New/Setting/Sizes/Magnitudes.lean:502</span></a></p>
-<p><span class="math inline">\(\varrho = \lfloor m/2\rfloor - 1\)</span> と定義する。<span class="math inline">\(m = 2\varrho + 2\)</span>、<span class="math inline">\(r + 1 = k + m\)</span>。</p>
+<p><span class="math inline">\(\varrho = \lfloor m/2\rfloor - 1\)</span>、<span class="math inline">\(k = r + 1 - m\)</span> と定義すると、<span class="math inline">\(m = 2\varrho + 2\)</span>、<span class="math inline">\(r + 1 = k + m\)</span>（<span class="math inline">\(m\)</span> は偶数で、<span class="math inline">\(m \le r + 1\)</span>）。</p>
 </div>
 <div class="env ex" data-num="1.2.4" id="int:MI-m-signs"><p class="env-head"><span class="env-name">解釈 1.2.4</span><span class="env-title">（符号を数える）</span></p>
 <p> 定義の式から、負の符号の個数を数える（手の計算）。</p>
@@ -105,7 +149,7 @@
 <li><p><strong>符号が、なぜ大事か</strong>は、まだ分かっていない。見えているのは、次のことだけである：定値の空間の上の保型形式は、有限個の点の上の関数で、整な構造と、大きさが、直接扱える（上の列と、<span class="math inline">\(Y_m\)</span>、<span class="math inline">\(V_j\)</span>）。定値でない空間（<span class="math inline">\(Y_j\)</span>、<span class="math inline">\(W_j\)</span>）では、無限素点の成分に、離散系列の表現を選ぶ必要があり、直接は計算できない。証明は、定値でない空間を通る下の列を、定値の空間の話に直す工夫（シーソー、三角形、補助の持ち上げ）でできている。</p></li>
 </ul>
 </div>
-<h3 id="zztok113zz-m-は三つの方向にどう入っているか"><span class="secno" data-lv="2">1.2.3</span> <span class="math inline">\(m\)</span> は、三つの方向に、どう入っているか</h3>
+<h3 id="zztok114zz-m-は三つの方向にどう入っているか"><span class="secno" data-lv="2">1.2.3</span> <span class="math inline">\(m\)</span> は、三つの方向に、どう入っているか</h3>
 <p><span class="anchor" id="sec:MI-m-three"></span></p>
 <p>図式で言うと、横が二本（上の列 <span class="math inline">\(X_0 \to \cdots \to X_m\)</span>、下の列 <span class="math inline">\(Y_0 \to \cdots \to Y_m\)</span>）、縦が一本（ポアンカレ写像 <span class="math inline">\(\mathcal{A}(X_0) \to \mathcal{A}(Y_0)\)</span>）である。</p>
 <div class="env ex" data-num="1.2.6" id="int:MI-m-vertical"><p class="env-head"><span class="env-name">解釈 1.2.6</span><span class="env-title">（縦：ポアンカレ写像）</span></p>
