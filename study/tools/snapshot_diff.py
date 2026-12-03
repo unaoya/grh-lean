@@ -43,6 +43,10 @@ def load(path):
     return d
 
 
+def user(n):
+    return re.sub(r"^_private\..*?\.0\.", "", n)
+
+
 def apply_renames(old, path):
     """名前空間の付け替え（フォルダを合わせる作業）の対応表（old<TAB>new。完全な名前）を、元の表の名前に当てる。
     自動生成・private の名前は、利用者が書いた部分の接頭辞で付け替える。返すのは、付け替えた表と、付け替わった
@@ -54,20 +58,28 @@ def apply_renames(old, path):
         if len(c) >= 2 and c[0] != "old" and c[0] != c[1]:
             pm.append((c[0], c[1]))
     exact = dict(pm)
-    pm.sort(key=lambda x: -len(x[0]))
-    pats = [(re.compile(r"(^|\.\d+\.)" + re.escape(a) + r"(?=\.|$)"), b) for a, b in pm]
+    real = {user(n) for n, r in old.items() if r["auto"] == "false"}
 
-    def ren(name):
-        if name in exact:
-            return exact[name]
-        for pat, b in pats:
-            name2, k = pat.subn(lambda g: g.group(1) + b, name, count=1)
-            if k:
-                return name2
+    def ren(name, auto=True):
+        # 表に在る名前は、そのまま。自動生成・private の名前は、親の宣言（元の表に在る、一番長い接頭辞）が表に在る時だけ、
+        # その接頭辞を付け替える（同じ接頭辞の、無関係な名前空間の宣言を、巻き込まない）
+        head, sep, u = "", "", name
+        m = re.match(r"^(_private\..*?\.0\.)(.*)$", name)
+        if m:
+            head, u = m.group(1), m.group(2)
+        if u in exact:
+            return head + exact[u]
+        if not auto:        # 人が書いた宣言は、表に在るものだけ（同じ名前の、無関係な名前空間を巻き込まない）
+            return name
+        parts = u.split(".")
+        for i in range(len(parts) - 1, 0, -1):
+            p = ".".join(parts[:i])
+            if p in real:
+                return head + exact[p] + u[len(p):] if p in exact else name
         return name
     out, moved = {}, []
     for name, r in old.items():
-        n2 = ren(name)
+        n2 = ren(name, r["auto"] != "false" and not user(name) in real)
         if n2 != name and r["auto"] == "false":
             moved.append((name, n2, r["module"]))
         out[n2] = dict(r, name=n2)
