@@ -62,7 +62,47 @@
 <li><p>無限素点での大きさは、jet の大きさ <span class="math inline">\(s_\infty\)</span>（階乗と、周期 <span class="math inline">\(\Omega\)</span> の冪）で、</p></li>
 <li><p>素点 <span class="math inline">\(\iota\)</span> での大きさは、jet の割り切れ（素数の和の、<span class="math inline">\(p\)</span> での項）と、分母で、</p></li>
 </ul>
-<p>抑えられる。主な組 <span class="math inline">\(k/2\)</span> 個の二乗で、<span class="math inline">\(k\)</span> 本ぶんの行になる。<span class="math inline">\(m\)</span> 本の持ち上げについて合わせたものが、主な量 <span class="math display">\[\mathrm{main} \;=\; m\,k\sum_{\sigma}\bigl(s_\infty(\kappa(\sigma)) - s_{\mathrm{fin}}(\kappa(\sigma), \sigma)\bigr)\]</span> である（<span class="math inline">\(\kappa(\sigma)\)</span> は、素点 <span class="math inline">\(\sigma\)</span> での重さ）。<strong>上の列では、同じ量が、持ち上げの図形の、<span class="math inline">\(k\)</span> 本の短い行（長さ <span class="math inline">\(\kappa(\sigma)\)</span>）の jet として出る。</strong>上の列にだけある長い行（長さ <span class="math inline">\(a\)</span>）の分が、消えずに残り、それが <span class="math inline">\(\mathrm{rem}\)</span> になる。</p></li>
+<p>抑えられる。<strong><span class="math inline">\(p\)</span> 進の側も、jet まで行く。ただし、ひねりに関わる部分は、<span class="math inline">\(L\)</span> 値の段階（ガロア表現の側）で止める。</strong>測る数は、主な組 <span class="math inline">\((\nu, z)\)</span> の、正規化した逆数 <span class="math display">\[G(\psi) \;=\; (\mathrm{N}Q)^{\cdots}\cdot(\text{ひねらない別の組の、代数的な部分})\cdot\frac{|c_0|^2}{\|\varphi_\psi\|^2},\qquad G(\psi)\cdot\varrho(\nu, z; \psi) = G(1)\]</span> （<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/MainPairReciprocal.lean#L62"><code>normalizedMainPairReciprocal</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/MainPairReciprocal.lean#L78"><code>normalizedMainPairReciprocal_mul_ratio</code></a>。<span class="math inline">\(\varphi_\psi\)</span> は <span class="math inline">\(\nu\psi\)</span> の小さい持ち上げ、<span class="math inline">\(c_0\)</span> は試験の係数）。要るのは、<span class="math inline">\(G\)</span> の上界、つまり、ノルム <span class="math inline">\(\|\varphi\|\)</span> の下界である。</p>
+<ul>
+<li><p><strong>無限素点</strong>：ひねらない <span class="math inline">\(G(1)\)</span> だけを測る。上界は <span class="math inline">\(\exp\bigl(\cdots - \sum_\tau s_\infty(\kappa(\tau)) + \cdots\bigr)\)</span>。</p></li>
+<li><p><strong>素点 <span class="math inline">\(\iota\)</span></strong>：上界は、三つの項の和（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/MainPairReciprocal.lean#L120"><code>norm_padic_normalizedMainPairReciprocal_le</code></a>）： <span class="math display">\[|\iota(G(\psi))|_p \;\le\; \exp\bigl(d_p + 2\rho_p + 2\,F(p)\log p\bigr) .\]</span></p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 40%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">項</th>
+<th style="text-align: left;">何か</th>
+<th style="text-align: left;">どこで評価するか</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(d_p\)</span></td>
+<td style="text-align: left;">試験の形式の、<span class="math inline">\(\varphi\)</span> の直線への射影の内積</td>
+<td style="text-align: left;">ガロア表現の側（リベの方法）。良いひねりの条件</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(2\rho_p\)</span></td>
+<td style="text-align: left;">ひねった <span class="math inline">\(L\)</span> 値と、ひねらない <span class="math inline">\(L\)</span> 値の比</td>
+<td style="text-align: left;">ガロア表現の側（ひねりの定理）。良いひねりの条件</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(2F(p)\log p\)</span></td>
+<td style="text-align: left;">素数の和の、<span class="math inline">\(p\)</span> での項</td>
+<td style="text-align: left;"><strong>jet の割り切れの、鋭さ</strong></td>
+</tr>
+</tbody>
+</table></div>
+</div></li>
+<li><p><strong>仕組み</strong>：ノルムを下から抑えるのに、試験の形式 <span class="math inline">\(\Xi\)</span> を使う。射影の内積は <span class="math inline">\(\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi&#39;\rangle = \langle\Xi, \varphi\rangle\langle\varphi, \Xi&#39;\rangle/\|\varphi\|^2\)</span> なので <span class="math display">\[\frac{1}{\|\varphi\|^2} \;=\; \frac{\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi&#39;\rangle}{\langle\Xi, \varphi\rangle\,\langle\varphi, \Xi&#39;\rangle} .\]</span> 分子は、<span class="math inline">\(p\)</span> で大きくなりうる量で、これを <span class="math inline">\(d_p\)</span> で抑えるのが、良いひねりの条件（ガロア表現の側。jet は使わない）。分母は、<span class="math inline">\(p\)</span> で小さすぎないことが要り、ここが jet の話になる：試験の形式 <span class="math inline">\(\Xi\)</span> があって、<span class="math inline">\(|\langle\Xi, \varphi\rangle|_p \ge |c_0\cdot\varrho|_p\cdot p^{-F(p)}\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/TestFormPairings.lean#L762"><code>mainPairTestCoefficient_spec</code></a>。注釈：局所の鋭さと、指標の和による）。<span class="math inline">\(\varphi\)</span> の値（テータ関数の jet）は、<span class="math inline">\(p\)</span> で、素数の和 <span class="math inline">\(F(p)\)</span> の分までしか割り切れない。</p></li>
+<li><p><strong>まとめ</strong>：ひねりによる変化（<span class="math inline">\(\rho_p\)</span>、<span class="math inline">\(d_p\)</span>。持ち上げ全体への射影の分母 <span class="math inline">\(\pi_p\)</span> も）は、<span class="math inline">\(L\)</span> 値とガロア表現の段階で抑え、jet までは行かない。主な量に当たる部分（<span class="math inline">\(F(p)\)</span>）は、<span class="math inline">\(p\)</span> 進でも jet まで行き、上界の側の利得 <span class="math inline">\(\mathrm{gain}_p\)</span> の、短い行の分と対になる。無限素点の <span class="math inline">\(s_\infty\)</span> と、素点の <span class="math inline">\(F(p)\)</span> を合わせたものが、<span class="math inline">\(\mathrm{main}\)</span> である。</p></li>
+</ul>
+<p>主な組 <span class="math inline">\(k/2\)</span> 個の二乗で、<span class="math inline">\(k\)</span> 本ぶんの行になる。<span class="math inline">\(m\)</span> 本の持ち上げについて合わせたものが、主な量 <span class="math display">\[\mathrm{main} \;=\; m\,k\sum_{\sigma}\bigl(s_\infty(\kappa(\sigma)) - s_{\mathrm{fin}}(\kappa(\sigma), \sigma)\bigr)\]</span> である（<span class="math inline">\(\kappa(\sigma)\)</span> は、素点 <span class="math inline">\(\sigma\)</span> での重さ）。<strong>上の列では、同じ量が、持ち上げの図形の、<span class="math inline">\(k\)</span> 本の短い行（長さ <span class="math inline">\(\kappa(\sigma)\)</span>）の jet として出る。</strong>上の列にだけある長い行（長さ <span class="math inline">\(a\)</span>）の分が、消えずに残り、それが <span class="math inline">\(\mathrm{rem}\)</span> になる。</p></li>
 </ol>
 <p><strong>どこまでが等式で、どこからが不等式か。</strong>(1)〜(5) の書き換えは、どれも<strong>等式</strong>である（定数 <span class="math inline">\(C\)</span>、<span class="math inline">\(C_j\)</span>、<span class="math inline">\(A_j\)</span> などは、値の分からないものもあるが、ひねりによらないので、<span class="math inline">\(F(\psi)\,\mathrm{vol}(\psi) = F(1)\,\mathrm{vol}(1)\)</span> の形にすると消える）。体積と、小さい持ち上げのノルムの積の関係は、等式。<strong>不等式になるのは、その先</strong>：jet の大きさと割り切れを、数 <span class="math inline">\(s_\infty\)</span>、<span class="math inline">\(s_{\mathrm{fin}}\)</span> で抑える所（(6)）、比較作用素の行列式の大きさ、ひねった量の <span class="math inline">\(p\)</span> 進の大きさ（良いひねり）。上界の側も、同じ作りである：シーソーの書き換えは等式で、jet の行列の成分を抑える所が不等式。</p>
 <p><strong>不等式の向きは、二つの側で、逆である。</strong></p>

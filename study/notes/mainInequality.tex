@@ -885,7 +885,36 @@ $R_j^{V}$ は、ラリスの公式の級数が定める作用素で、階数 $r$
   \item 無限素点での大きさは、jet の大きさ $s_\infty$（階乗と、周期 $\Omega$ の冪）で、
   \item 素点 $\iota$ での大きさは、jet の割り切れ（素数の和の、$p$ での項）と、分母で、
   \end{itemize}
-  抑えられる。主な組 $k/2$ 個の二乗で、$k$ 本ぶんの行になる。$m$ 本の持ち上げについて合わせたものが、主な量
+  抑えられる。\textbf{$p$ 進の側も、jet まで行く。ただし、ひねりに関わる部分は、$L$ 値の段階（ガロア表現の側）で止める。}測る数は、主な組 $(\nu, z)$ の、正規化した逆数
+  \[
+    G(\psi) \;=\; (\mathrm{N}Q)^{\cdots}\cdot(\text{ひねらない別の組の、代数的な部分})\cdot\frac{|c_0|^2}{\|\varphi_\psi\|^2},\qquad G(\psi)\cdot\varrho(\nu, z; \psi) = G(1)
+  \]
+  （\lean{normalizedMainPairReciprocal}、\lean{normalizedMainPairReciprocal_mul_ratio}。$\varphi_\psi$ は $\nu\psi$ の小さい持ち上げ、$c_0$ は試験の係数）。要るのは、$G$ の上界、つまり、ノルム $\|\varphi\|$ の下界である。
+  \begin{itemize}[nosep]
+  \item \textbf{無限素点}：ひねらない $G(1)$ だけを測る。上界は $\exp\bigl(\cdots - \sum_\tau s_\infty(\kappa(\tau)) + \cdots\bigr)$。
+  \item \textbf{素点 $\iota$}：上界は、三つの項の和（\lean{norm_padic_normalizedMainPairReciprocal_le}）：
+  \[
+    |\iota(G(\psi))|_p \;\le\; \exp\bigl(d_p + 2\rho_p + 2\,F(p)\log p\bigr) .
+  \]
+  \begin{center}\small
+  \begin{tabular}{@{}p{0.16\linewidth}p{0.4\linewidth}p{0.34\linewidth}@{}}
+  \toprule
+  項 & 何か & どこで評価するか \\
+  \midrule
+  $d_p$ & 試験の形式の、$\varphi$ の直線への射影の内積 & ガロア表現の側（リベの方法）。良いひねりの条件 \\
+  $2\rho_p$ & ひねった $L$ 値と、ひねらない $L$ 値の比 & ガロア表現の側（ひねりの定理）。良いひねりの条件 \\
+  $2F(p)\log p$ & 素数の和の、$p$ での項 & \textbf{jet の割り切れの、鋭さ} \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  \item \textbf{仕組み}：ノルムを下から抑えるのに、試験の形式 $\Xi$ を使う。射影の内積は $\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle = \langle\Xi, \varphi\rangle\langle\varphi, \Xi'\rangle/\|\varphi\|^2$ なので
+  \[
+    \frac{1}{\|\varphi\|^2} \;=\; \frac{\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle}{\langle\Xi, \varphi\rangle\,\langle\varphi, \Xi'\rangle} .
+  \]
+  分子は、$p$ で大きくなりうる量で、これを $d_p$ で抑えるのが、良いひねりの条件（ガロア表現の側。jet は使わない）。分母は、$p$ で小さすぎないことが要り、ここが jet の話になる：試験の形式 $\Xi$ があって、$|\langle\Xi, \varphi\rangle|_p \ge |c_0\cdot\varrho|_p\cdot p^{-F(p)}$（\lean{mainPairTestCoefficient_spec}。注釈：局所の鋭さと、指標の和による）。$\varphi$ の値（テータ関数の jet）は、$p$ で、素数の和 $F(p)$ の分までしか割り切れない。
+  \item \textbf{まとめ}：ひねりによる変化（$\rho_p$、$d_p$。持ち上げ全体への射影の分母 $\pi_p$ も）は、$L$ 値とガロア表現の段階で抑え、jet までは行かない。主な量に当たる部分（$F(p)$）は、$p$ 進でも jet まで行き、上界の側の利得 $\mathrm{gain}_p$ の、短い行の分と対になる。無限素点の $s_\infty$ と、素点の $F(p)$ を合わせたものが、$\mathrm{main}$ である。
+  \end{itemize}
+  主な組 $k/2$ 個の二乗で、$k$ 本ぶんの行になる。$m$ 本の持ち上げについて合わせたものが、主な量
   \[
     \mathrm{main} \;=\; m\,k\sum_{\sigma}\bigl(s_\infty(\kappa(\sigma)) - s_{\mathrm{fin}}(\kappa(\sigma), \sigma)\bigr)
   \]
@@ -5133,6 +5162,21 @@ $\vartheta$ の分岐が $\mathrm{ram}_p = 2^{-p}$ 以下で（\lean{twistRamifi
 \end{itemize}
 \end{interpretation}
 \textbf{Lean の側。}良いひねりのまとまりの中を、データを取らない形にする依頼を出した（候補 122）。(a)、(c) の述語と定理を、「持ち上げ一つと、その周りの数と不等式」の構造体の上に書き直し、データへの当てはめは、下界の側で行う。出口は、$\mathrm{sel}$ と $\mathrm{ram}$ を分けたままの形（定理~\ref{thm:C-ribet}）で渡すのがよい。
+
+\begin{interpretation}[補助の素点と、「ほぼ自由」：何のために使うか]\label{int:C-auxfree}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{確かさ。}主張と、ファイルの冒頭の注釈を読んだ（\src{Lib/GaloisRep/TaylorWiles.lean}、\src{New/GoodTwists/AuxiliaryHecke/}）。証明は読んでいない。筋は、注釈からの読み。}}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{形式化されているもの。}テイラー・ワイルズの「補助の素点」の技法の一部の、この設定での変種である。定値のユニタリ群の上の、整な保型形式の格子と、それを保つ（閉じた、整な）ヘッケ環。$E$ で分裂し、剰余体の位数が $m$ を法として $1$ の素点 $w_j$（補助の素点）でレベルを上げた空間に、剰余体の上の $GL_N$ の積の有限部分群 $\Delta$ が作用する。主張は
+\[
+  \exists\,\Psi\ (\text{整な形式を保つ作用素}):\qquad \sum_{g \in \Delta}g^{-1}\,\Psi\,g \;=\; c
+\]
+（\lean{Patching.BaseLevel.exists_higman_operator}。$c$ は、類の固定群の位数の公倍数）。空間が、$\Delta$ の群環の上で、$c$ 倍の範囲で射影的（自由に近い）、という意味である。Lean の注釈は、既知の結果として、Taylor–Wiles 1995、Clozel–Harris–Taylor 2008 の 3 節を挙げる（$GL_2$ でなく、ユニタリ群の枠組み）。
+\item \textbf{形式化されていないもの}（注釈と定義の一覧に、見当たらない）：貼り合わせの極限の議論、変形環、$R = T$、モジュラー性持ち上げの定理。名前空間は \texttt{Patching} だが、中身は、補助の素点とヘッケ環である。
+\item \textbf{使い道。}射影の分母を払う作用素を、整な作用素として作るため。依存は一本道：「ほぼ自由」$\to$ 補助の素点での一階の変形 $\partial$（\lean{Patching.BaseLevel.tameTraceDerivative_spec}）$\to$ 変形したノルムの族 $\prod_j(\mathrm{Nm}_j + \alpha_j\partial_j)$ $\to$ 「リベの元の最高次の係数が、分母を払う」（\lean{Patching.BaseLevel.smul_top_coeff_mem_ellIntegralForm}）$\to$ 分母を払う作用素の存在（\lean{Patching.BaseLevel.exists_diagOp_mem_ellIntegralForm}）$\to$ 定理~\ref{thm:C-ribet}。
+\item \textbf{「ほぼ自由」が要る所}：レベルを上げた空間から、もとのレベルに戻すには、補助の素点の群についてのノルム $\mathrm{Nm}_j$（群の元の和）を掛ける。関係式は、「$\partial$ を掛けたもの $\equiv\mathrm{Nm}_j$ を掛けたもの」の形で成り立つ。最後に、$\mathrm{Nm}_j$ を掛けた形から、もとの量を取り出す、つまり、ノルムで割る必要がある。自由な加群なら、整なまま割れる。ここでは、上の $\Psi$ のおかげで、$c$ 倍までなら、整なまま割れる。だから、結論の数に $c$ が入る（分母を払う作用素は $d\,c\,s$ の形。仮定に、$2\,n!\,(n_0c^2)^{\#J + 1} \mid p^\nu$）。
+\item \textbf{もとのテイラー・ワイルズの議論との違い}：極限は取らない。補助の素点の集合を一つ取り、その上で、「ノルムで、$c$ 倍まで割れる」という一点だけを使う。目的が、「等しいこと」（$R = T$）でなく、「分母の上界」なので、弱い形（$c$ 倍まで）で足り、$c$ の分は、費用として払う。素数ごとの費用の式に、有限群の位数の付値が出てくるのは、ここからだと思われる（推測。$c$ と $N_{\mathrm{GL}}$ の関係は、確かめていない）。
+\end{itemize}
+\end{interpretation}
 
 \subsubsection{二つの世界をつなぐ主張：$L$ 値の比と群環の元、射影の分母とセルマー群}\label{sec:C-bridge}
 
