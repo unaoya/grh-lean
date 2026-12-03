@@ -1899,6 +1899,11 @@ New/MainInequality/
 
 **波ごとに、報告を一つ。**二つの例と同じ形で、違った所だけ。第 1 波が済んだら、人に見せてから、第 2 波へ。
 
+### 名前空間の決まりの追加（2026-12-03。人が決めた。送った）
+
+1. **主題の名前と同じ名前の名前空間は、畳む。**主題のモジュールに在る `New.Exchange.foo` は `Exchange.foo`（`Exchange.Exchange.foo` にしない）。同じ主題の `New.bar` は `Exchange.bar`。畳んで名前がぶつかる組は、道具が拾って、人に見せる。ほかの主題のモジュールに在る `New.Exchange.…` は、その主題を合わせる時まで、そのまま。良いひねりの `Selmer` は、主題の名前が `GoodTwists` なので、畳まない（`GoodTwists.Selmer.foo`）。
+2. **Mathlib の名前空間と重なる主題の名前**（二つ）は、名前空間だけ別の名前に。フォルダ名は、そのまま。`PowerSeries` → `FormalSeries`。`LinearAlgebra` → `MatrixAlgebra`（監視の案の一つ目。使うのは第 2 波。その時に、中身を見て、もう一度確かめる）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。

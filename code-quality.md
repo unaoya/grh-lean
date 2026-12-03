@@ -345,6 +345,9 @@ naming・pr-review・doc の各手引きと、simp の解説）、(B) は手引�
   外の主題の定義に付く補題は、その定義の主題を合わせる時に付け替える。途中の間は、主題のファイルに `open New`、
   主題を使う外のファイルに `open <主題>`（どちらも、ファイルの頭に一行）。`Lib` のファイルは、`New` を間接にも
   読まない（新しい層を読んでよいのは、その先に `New` が無い時）。
+  主題の名前と同じ名前の名前空間は、畳む（`New.Exchange.foo` → `Exchange.foo`）。Mathlib の名前空間と重なる
+  主題の名前は、名前空間だけ別の名前にする（`PowerSeries` → `FormalSeries`、`LinearAlgebra` → `MatrixAlgebra`。
+  フォルダ名は、そのまま）。
   行うのは、主題ごとにフォルダを合わせる時（その主題の宣言について）。使い道で付けた名前空間
   （`Exchange`、`Floors`、`Lift`、`Rows`、`Filling` など。7.5）も、その時に、主題の名前へ直す。
   それまで、`New.` は、そのまま。
