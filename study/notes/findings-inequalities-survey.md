@@ -73,8 +73,26 @@ $$\text{lift}_p = d\bigl(r\,\pi_p + k(d_p + 2\rho_p + 2F(p)\log p) + 10m\rho_p\b
 
 どれも、本当の大きさは $f\,a\log b$（A(b) だけ $f\,a(\log b)^2$）の定数倍で、定数が大きい。$(\log b)^2$、$(\log b)^3$ は、定数と $\log M/\log b$ を抑えるための数。
 
+## ヘッケの余長（単因子の定理）の定数
+
+- 主定理（`FrobeniusCycle.elementary_divisors`）：$Y L + p^{j}L$ の、$L$ の中での余長は、$p^l$ を割り、$l \le (3c_{\mathrm{div}} + \theta j)\cdot|X|\cdot|I|$。$c_{\mathrm{div}} = N\,a\,(P^{-2r} + r^2/(kP))$（`divisorConstant`。$N$ は文字の数、$P$ は $p$ の冪、$a$ は次数、$r$ は最初のブロックの大きさ）。仮定：$q \ge n^4$、$n \ge (Nk\log q/\theta)^5P^{3r}$、$0 < r \le k/2$、$0 < \theta \le 1$。
+- 当てはめ（例外の素数。`MarkOperator.lean`、`ExceptionalSourceValuation.lean`）：$r = \lceil\log_pm\rceil$、$\theta = 1/(m^2f)$、$j = j_p = \lceil2mfa/p\rceil$。$3c_{\mathrm{div}} \le 12A_{\mathfrak{l}}/(mp)$（`three_mul_divisorConstant_le`。$P^{-2r} \le 1/(mp)$ と $r^2/k \ll 1/m$ から。定数は $3 \times 4$）。$m$ 本ぶんと、$\Lambda$ の素点について足すと $(14fa + p/m)/p$：$12fa/p$ が $c_{\mathrm{div}}$ の分、$2fa/p$ が $\theta j_p$ の分。
+- **$\theta$ は、利用者が選ぶ割合**で、$\theta j$ の項と、仮定の $n \ge (\cdots/\theta)^5$ の間の取り引きになっている。当てはめでは $\theta = 1/(m^2f)$ と小さく取り、仮定の側は、$a$ が巨大なので通る。丸めは、$3c_{\mathrm{div}} \le 12A/(mp)$ の定数 $4$ だけ。
+
+## 主不等式の後（`New/OneSidedBound.lean`）
+
+- $\mathrm{rem}$ の等式に、主不等式 $m\cdot\mathrm{rem} \le fa(\log b)^5$ を入れて、$m\,a\,\#\Phi_b$ で割る：
+  $$R_{q_0}(x) \le \varphi(q_0)\frac{(\log b)^6}{m} + |R_{q_0}(x_1)| + \log b\cdot|R_1(x_1)|$$
+  （`Data.primeRemainder_le`。$f = \varphi(q_0)\#\Phi_a$、$\#\Phi_a \le \#\Phi_b\log b$ を使う）。
+- データは、$\log b \le 2x^{\varepsilon}$、$m \ge \sqrt{x}$、$\log x_1 \ge x^{\varepsilon/12}$ と取れる（`eventually_exists_data_scales`）。$x_1$ での余りは、古典的な素数定理の誤差で小さい。
+- **だから、$\log b$ の冪は、最後の定理に効かない**（$x^{6\varepsilon}$ になるだけ）。効くのは $1/m$ で、$m$ を $\sqrt{x}$ まで取れることが、指数 $1/2$ を与える。$m^2 \lesssim x$ の釣り合いが、臨界線そのものである。
+
+## 全体図
+
+`mainInequality.tex` の \S「不等式の評価の全体図」（図と、評価ごとの表）。
+
 ## まだ読んでいないもの
 
 - 補助の保型形式のレベルが $\pi_M^{\,b}$ である理由。
-- ヘッケの余長（単因子の定理）の定数。
-- 余りの下界（零点から余りが大きくなる所。主不等式の後）。
+- 比較作用素の分母の、定数（数百）の内訳。射影の分母の $10^6$。
+- 図形の比べの五つの項を、$u$ に丸めずに足した大きさ。
