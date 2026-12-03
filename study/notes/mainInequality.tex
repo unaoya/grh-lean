@@ -261,6 +261,19 @@ $p_N$ & $\log p_N \approx m\log(\bar{w}M\mathrm{rd}_E/2\pi)$ & 長い行の超�
 \end{center}
 本当に釣り合っているのは、$m \approx \sqrt{x}$ の一行と、$p_N$ の大きさである。ほかは、「十分に大きい」「十分に離れている」という形の条件で、指数（$5$、$22$、$8$、$10^6$）には、余裕が在る（解釈~\ref{int:MI-bignumbers}）。
 
+\textbf{精度の $\varepsilon$ は、どこから来るか：$x \to q_2 \to \log b \to$ 精度、という一本の鎖。}（存在の定理の周りの、定義と主張を読んだ：\lean{IsLargeScale}、\lean{largeScaleRank}、\lean{IsAdmissibleData}。証明は読んでいない。）
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{結論の精度は、$\log b$ の冪で決まる。}主不等式から出る評価は $R_{q_0}(x) \le \varphi(q_0)(\log b)^6/m + \cdots$（補題~\ref{lem:MI-oneside}）。$m \ge \sqrt{x}$ なので、$\log b \approx x^{\varepsilon}$ なら、精度は $x^{-1/2 + 6\varepsilon}$。$\varepsilon$ を小さく取れるほど、よい。
+\item \textbf{$\log b$ は、$x$ の冪より小さくは、取れない。}三つの素数 $p_0$、$p_1$、$p_N$ は、$\equiv 1 \bmod q_2^2$ でなければならない。$q_2 = (q_0d)^{s + 6}$ で、$s$ は $\log x$ の定数倍（$2^s = m^{22} \approx x^{11}$）なので、\textbf{法 $q_2^2$ は、$x$ の冪の大きさである}。大きさ $b^{10}$ ほどの素数を、この法の算術級数の中に、決まった窓の中で見つけるには、ジーゲル・ヴァルフィッシュの定理を使い、法が、$\log(\text{素数})$ の冪以下でなければならない：存在の定理の条件は $q_2^2 \le W^n$（$W = \log x_1$、$\log b = W^6$）。だから、$W$ は、$x$ の（小さい）冪以上でなければならず、$W = x^{\varepsilon/6}$、$n \approx 99\,q_0d/(\varepsilon/6)$ と取る。$n$ は、いくらでも大きく取れるので、$\varepsilon > 0$ は、いくらでも小さくできるが、$0$ には、できない。
+\item \textbf{$\log b = (\log x_1)^6$。}$b$ は、$\exp(W^6)$ を超える、$q_1x_1$ の最小の倍数である。$6$ 乗は、疎な集合 $\Phi_b$ の大きさから来る：存在の定理が作る集合は、$\#\Phi_b \ge \#\Phi_a/W^6$ で、データの条件 $\#\Phi_b\cdot\log b \ge \#\Phi_a$ を満たすには、$\log b \ge W^6$ が要る。この条件は、片側の評価で、$\#\Phi_a \le \#\Phi_b\log b$ として使われ、$\log b$ ひとつ分の損になる（補題~\ref{lem:MI-oneside} の証明）。
+\item \textbf{$\varepsilon < \tfrac1{100}$。}データの条件 $(\log b)^{100} \le x$ から（$x^{100\varepsilon} \le x$）。存在の定理の条件では、$(e\,W^6)^{100} \le x$。
+\end{enumerate}
+つまり、\textbf{精度の $\varepsilon$ の出どころは、レベルの素数に課す合同条件の法 $q_2^2$ が、$x$ の冪の大きさであること}である。法が大きいのは、体 $E$ の次数 $f \approx x^{11}$ が、$x$ の冪だからで、それは、$f > r^2$（解釈~\ref{int:MI-bignumbers}）から来る。鎖を、一本にすると
+\[
+  x \;\longrightarrow\; m \approx \sqrt{x},\ r \approx x^5 \;\longrightarrow\; f \approx x^{11} \;\longrightarrow\; q_2^2 \approx x^{O(1)} \;\longrightarrow\; \log b \ge x^{\varepsilon} \;\longrightarrow\; \text{精度 } x^{-1/2 + 6\varepsilon} .
+\]
+$x_1$ の役目（長さ $x_1$ でのズレを、知られた定理で小さくする）に要るのは、$\log x_1$ が、$\log x$ の冪より大きいこと、の程度のはずで（書き手の見当）、$\log x_1 = x^{\varepsilon/6}$ という大きさは、そこからではなく、上の (2) から来ている。
+
 \textbf{どこまでが、問題の側で、どこからが、証明の側か。}$x$ と、類（$q_0$）は、問題の側。$a = xb$ の $b$ は、問題には現れない、証明の側の尺度で、両辺で打ち消して、結論には $\log b$ の冪しか残らない（解釈~\ref{int:MI-four}）。$m$ は、証明の側の数だが、結論の強さ（$1/m$）を決める、ただ一つの数である。ほかの数（$r$、$f$、$\Delta$、$x_1$、三つの素数、$\Phi_b$）は、結論には、まったく現れない：$m$ 本の持ち上げが動き、誤差が $fa(\log b)^5$ に収まるための、舞台の作りである。
 \end{interpretation}
 

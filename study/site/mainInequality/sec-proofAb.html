@@ -18,7 +18,7 @@
 <li><p><span class="math inline">\(\tilde{e}_0\,s\)</span> を掛ける（補題 <a class="ref" href="#lem:goodprojint">6.3.20</a>）：整のまま。<span class="math inline">\(p \nmid q_\psi\)</span> のすべての <span class="math inline">\(\psi\)</span> で、<span class="math inline">\(p^{-g_p}\cdot\Theta_\psi(s\mathfrak{p}\,\varphi) \in \Lambda_{\psi,\iota}\)</span>（補題 <a class="ref" href="#lem:localint">6.3.21</a>）。</p></li>
 <li><p>余長のノルムを、族の小行列式のノルムに直し、<span class="math inline">\(s \in t\)</span> について掛けて、<span class="math inline">\(p^{-g_p}\)</span> を外へ出す（定理 <a class="ref" href="sec-stateAb.html#thm:Abp">6.1.5</a>）。素数についての和は、取らない（主不等式の側）。</p></li>
 </ol>
-<h3 id="zztok1846zz-記号基点つきのゲージ損失衝突"><span class="secno" data-lv="2">6.3.1</span> 記号：基点つきのゲージ、損失、衝突</h3>
+<h3 id="zztok1852zz-記号基点つきのゲージ損失衝突"><span class="secno" data-lv="2">6.3.1</span> 記号：基点つきのゲージ、損失、衝突</h3>
 <p><span class="anchor" id="sec:Ab-notation"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/PAdicGauge.lean</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/SourceForms/Integrality.lean"><span class="src">New/AutomorphicForm/SourceForms/Integrality.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeLossBounds.lean"><span class="src">New/NumberTheory/PrimeSums/PrimeLossBounds.lean</span></a>。</p>
 <div class="env def" data-num="6.3.1" id="def:gaugele"><p class="env-head"><span class="env-name">定義 6.3.1</span><span class="env-title">（基点つきのゲージの上界、整な源の形式）</span></p>
@@ -43,7 +43,7 @@
 <li><p><strong>衝突の和</strong>：<span class="math inline">\(\displaystyle \mathrm{coll}_p(S) = \sum_{(\tau, e) \in \mathrm{Col}_p(S)}\frac{a}{p^e}\)</span>。<strong>衝突の損</strong>：<span class="math inline">\(\mathrm{cl}_p = m\cdot\mathrm{coll}_p(\emptyset)\)</span>。</p></li>
 </ol>
 </div>
-<h3 id="zztok1868zz-サブゴール上の列の反復持ち上げの割り切れ方"><span class="secno" data-lv="2">6.3.2</span> サブゴール：上の列の反復持ち上げの割り切れ方</h3>
+<h3 id="zztok1874zz-サブゴール上の列の反復持ち上げの割り切れ方"><span class="secno" data-lv="2">6.3.2</span> サブゴール：上の列の反復持ち上げの割り切れ方</h3>
 <p><span class="anchor" id="sec:Ab-subgoal"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">AutomorphicTheory/ThetaLift/Kernels/KernelGauge.lean</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/UpperRow/ChainValuation.lean"><span class="src">New/ThetaLift/UpperRow/ChainValuation.lean</span></a>。</p>
 <p>定理 A(a) のサブゴール（定理 <a class="ref" href="sec-connect.html#sub:thm:goalA">5.2.7</a>）に当たる。上の列だけで述べられ、上の列だけで証明される。</p>
@@ -114,7 +114,7 @@
 <p><span class="math inline">\(p \ne p_N\)</span>、<span class="math inline">\(c \in \mathbb{R}\)</span>、<span class="math inline">\(F \in \mathcal{A}(X_m)\)</span> とする。<span class="math inline">\(\|F(g)\|_{\iota,g} \le c\)</span>（<span class="math inline">\(\forall\,g \in G_m\)</span>）なら、<span class="math inline">\(\|(\mathrm{res}\,F)(h)\|_{\iota,h} \le c\)</span>（<span class="math inline">\(\forall\,h \in G(Y_m)\)</span>）。</p>
 </div>
 <p>定理 A(a) の定理 <a class="ref" href="sec-connect.html#sub:thm:restrict">5.2.17</a>（制限の大きさ）に当たる。あちらでは、制限で <span class="math inline">\(p_N^{-(\#\Phi_a\cdot a - fm\Delta/2)}\)</span> 倍を得する。こちらでは、<span class="math inline">\(p \ne p_N\)</span> なら、制限の式の中の <span class="math inline">\(\tau(\bar\pi_N)\)</span> も、行列 <span class="math inline">\(\mathsf{B}\)</span> も、<span class="math inline">\(p\)</span> 進の大きさを変えない。<span class="math inline">\(p = p_N\)</span> は、<a class="ref" href="#sec:Ab-levelN">6.3.7</a>。</p>
-<h3 id="zztok1892zz-素数の種類"><span class="secno" data-lv="2">6.3.3</span> 素数の種類</h3>
+<h3 id="zztok1898zz-素数の種類"><span class="secno" data-lv="2">6.3.3</span> 素数の種類</h3>
 <p><span class="anchor" id="sec:Ab-kinds"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeLossBounds.lean"><span class="src">New/NumberTheory/PrimeSums/PrimeLossBounds.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/PrimeLossTotals.lean"><span class="src">New/UpperBound/Divisibility/PrimeLossTotals.lean</span></a>。</p>
 <p>定理 A(b) の評価は、素数ごとに行い、素数の種類で、議論と数が違う。種類を、先に並べる。</p>
@@ -210,7 +210,7 @@
 <li><p><strong>下界の側の種類は、別の分け方である</strong>（解釈 <a class="ref" href="sec-C-goodtwists.html#int:C-primekinds">8.1.12</a>）：<span class="math inline">\(p &gt; 2b\)</span>／<span class="math inline">\(p \le 2b\)</span>（結晶的な損）／<span class="math inline">\(p = p_0, p_1\)</span>（馴分岐の型）／<span class="math inline">\(N_{\mathrm{GL}}\)</span>、<span class="math inline">\(p_i - 1\)</span>、類数を割る素数（付値）／<span class="math inline">\(p \le kt\)</span>（別の道）。素数の和の側は、大きさ（<span class="math inline">\(p &lt; x\)</span>／<span class="math inline">\(x \le p &lt; x_1\)</span>）と、<span class="math inline">\(q_0\)</span> を法とする類。<strong>三つの分け方に、共通の素数の集合は、ほとんど無い</strong>：上界の側は <span class="math inline">\(K\)</span> での分解と <span class="math inline">\(x_1\)</span>、下界の側は重さ <span class="math inline">\(b\)</span> とレベル <span class="math inline">\(M\)</span> で決まる。</p></li>
 </ul>
 </div>
-<h3 id="zztok1942zz-一段の割り切れ方と足し上げ"><span class="secno" data-lv="2">6.3.4</span> 一段の割り切れ方と、足し上げ</h3>
+<h3 id="zztok1948zz-一段の割り切れ方と足し上げ"><span class="secno" data-lv="2">6.3.4</span> 一段の割り切れ方と、足し上げ</h3>
 <p><span class="anchor" id="sec:Ab-onestep"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/RestrictedChainValuation.lean"><span class="src">New/UpperBound/Divisibility/RestrictedChainValuation.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/GainComparison.lean"><span class="src">New/UpperBound/Divisibility/GainComparison.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/StandardLiftValuation.lean"><span class="src">New/UpperBound/Divisibility/StandardLiftValuation.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/PrimeLossTotals.lean"><span class="src">New/UpperBound/Divisibility/PrimeLossTotals.lean</span></a>。</p>
 <p>定理 A(a) の部品 2（jet の大きさ ①）と、図形の大きさの勘定（補題 <a class="ref" href="sec-connect.html#sub:thm:rows">5.2.4</a>）に当たる。素数の種類で分かれる。ここでは、例外でない素数を書く。</p>
@@ -292,7 +292,7 @@
 <p><strong>分かったこと。</strong>定理 A(b) の、素数ごとの損は、(1) 非分裂の小さい素数では、衝突と、図形の比べの、<span class="math inline">\(f\,a/p\)</span> の定数倍、(2) <span class="math inline">\(p_N\)</span> では、持ち上げの重さの和、の二種類である。印 <code>snap-20261203-6</code> から、定義の数は、どちらも、丸めを含まない。主不等式の誤差の表の、指数の項（<span class="math inline">\(10\log(1 + 2b^2)\cdot u \approx 20\,f\,a(\log b)^4\)</span>）は、本当の大きさ（<span class="math inline">\(f\,a(\log b)^2\)</span> の定数倍）より、<span class="math inline">\((\log b)^2\)</span> 倍ほど大きい。本当の釣り合い（<span class="math inline">\(m^2 \lesssim x\)</span>）は、<span class="math inline">\(p_N\)</span> の項だけにある。</p>
 <p><strong>まだ分からないこと。</strong>図形の比べの五つの項を、それぞれ <span class="math inline">\(u\)</span> に丸めずに足した時の大きさ（低い列の項は、<span class="math inline">\(b\)</span> の素点で <span class="math inline">\(2b/p\)</span> の程度のはずで、<span class="math inline">\(u = a/(pm)\)</span> より、<span class="math inline">\(\sqrt{x}/2\)</span> 倍ほど小さい）。例外の素数の、<span class="math inline">\(12A_{\mathfrak{l}}/(mp)\)</span> の <span class="math inline">\(12\)</span> の出どころ。</p>
 </div>
-<h3 id="zztok1991zz-素数ごとの加群出口"><span class="secno" data-lv="2">6.3.5</span> 素数ごとの加群：出口</h3>
+<h3 id="zztok1997zz-素数ごとの加群出口"><span class="secno" data-lv="2">6.3.5</span> 素数ごとの加群：出口</h3>
 <p><span class="anchor" id="sec:Ab-localmodule"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/LocalDivisibility.lean"><span class="src">New/UpperBound/Divisibility/LocalDivisibility.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/ProjectedPoincareLocalBounds.lean"><span class="src">New/UpperBound/ProjectedPoincareLocalBounds.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/PrimeLossTotals.lean"><span class="src">New/UpperBound/Divisibility/PrimeLossTotals.lean</span></a>。</p>
 <p>定理 A(a) の「値が小さい形式が張る」（定理 <a class="ref" href="sec-connect.html#thm:span">5.2.14</a>）と「合成持ち上げの大きさ」（定理 <a class="ref" href="sec-connect.html#sub:thm:glued">5.2.20</a>）を合わせたものに当たる。</p>
@@ -355,7 +355,7 @@
 </div>
 <p>どの場合も、<span class="math inline">\(\mathbf{c} \in \mathrm{Ch}_\psi\)</span> を、糊付けを展開して <span class="math inline">\(\mathrm{Ch}^{\mathrm{w}}_\psi\)</span> の元に直してから使う（定理 <a class="ref" href="sec-connect.html#sub:thm:glued">5.2.20</a> の証明と同じ展開。<span class="math inline">\(p \ne p_N\)</span> の三つの場合）。分岐の条件 <span class="math inline">\(\varphi \in \mathcal{A}_X^{\mathrm{ram}}\)</span> を使うのは、<span class="math inline">\(p = p_N\)</span> の場合だけである。ひねりの条件は、どの場合にも使わず、主張は、<span class="math inline">\(\mathrm{Tm}\)</span> の指標について述べてある。</p>
 </div>
-<h3 id="zztok2019zz-例外の素数骨組みだけ"><span class="secno" data-lv="2">6.3.6</span> 例外の素数（骨組みだけ）</h3>
+<h3 id="zztok2025zz-例外の素数骨組みだけ"><span class="secno" data-lv="2">6.3.6</span> 例外の素数（骨組みだけ）</h3>
 <p><span class="anchor" id="sec:Ab-exceptional"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeLossBounds.lean"><span class="src">New/NumberTheory/PrimeSums/PrimeLossBounds.lean</span></a>。</p>
 <div class="env def" data-num="6.3.19" id="def:exceptional"><p class="env-head"><span class="env-name">定義 6.3.19</span><span class="env-title">（例外の素数）</span></p>
@@ -363,9 +363,9 @@
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeLossBounds.lean#L93"><code>IsExceptional</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeLossBounds.lean#L91"><span class="src">New/NumberTheory/PrimeSums/PrimeLossBounds.lean:91</span></a></p>
 <p>素数 <span class="math inline">\(p\)</span> が<strong>例外</strong>：<span class="math inline">\(\chi_K(p) = -1\)</span>、<span class="math inline">\(p \not\equiv \pm1 \bmod m\)</span>、<span class="math inline">\(o_0(p)\)</span> が奇数、<span class="math inline">\(o_0(p) \le \lceil\log_pm\rceil\)</span>。<span class="math inline">\(o_0(p)\)</span> は、<span class="math inline">\(u(-p)\)</span> の、<span class="math inline">\((\mathbb{Z}/q_0)^\times\)</span> での位数。</p>
 </div>
-<h3 id="zztok2026zz-p-p_n骨組みだけ"><span class="secno" data-lv="2">6.3.7</span> <span class="math inline">\(p = p_N\)</span>（骨組みだけ）</h3>
+<h3 id="zztok2032zz-p-p_n骨組みだけ"><span class="secno" data-lv="2">6.3.7</span> <span class="math inline">\(p = p_N\)</span>（骨組みだけ）</h3>
 <p><span class="anchor" id="sec:Ab-levelN"></span></p>
-<h3 id="zztok2030zz-tildee_0s-を掛ける"><span class="secno" data-lv="2">6.3.8</span> <span class="math inline">\(\tilde{e}_0\,s\)</span> を掛ける</h3>
+<h3 id="zztok2036zz-tildee_0s-を掛ける"><span class="secno" data-lv="2">6.3.8</span> <span class="math inline">\(\tilde{e}_0\,s\)</span> を掛ける</h3>
 <p><span class="anchor" id="sec:Ab-goodproj"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/LowerRow/GoodProjectionLifts.lean"><span class="src">New/ThetaLift/LowerRow/GoodProjectionLifts.lean</span></a>。</p>
 <div class="env thm" data-num="6.3.20" id="lem:goodprojint"><p class="env-head"><span class="env-name">補題 6.3.20</span><span class="env-title">（<span class="math inline">\(\tilde{e}_0\,s\)</span> を掛けても、整のまま）</span></p>
@@ -374,7 +374,7 @@
 <p><span class="math inline">\(\psi \in \mathrm{Tm}\)</span>、<span class="math inline">\(c \in \mathbb{C}\)</span>、<span class="math inline">\(z \in \mathcal{A}^{\mathrm{pr}}(Y_0)\)</span>、<span class="math inline">\(s \in \bar{\mathsf G}\)</span> とする。<span class="math inline">\(c\cdot\Theta_\psi(z)\)</span> が <span class="math inline">\(\iota\)</span> で整なら、<span class="math inline">\(c\cdot\Theta_\psi(\tilde{e}_0\,s\,z)\)</span> も <span class="math inline">\(\iota\)</span> で整である。</p>
 </div>
 <p>補題 <a class="ref" href="sec-connect.html#lem:goodproj">5.2.22</a>（大きさが <span class="math inline">\(\exp(x^{99})\)</span> 倍以下）に当たる。証明の入口は同じで、<span class="math inline">\(\Theta_\psi(\tilde{e}_0\,s\,z)(h) = \sum_{t \in \bar{\mathsf G}}\tilde{e}_0(t)\cdot\Theta_\psi(z)(h\,\lambda(ts))\)</span>（補題 <a class="ref" href="sec-connect.html#lem:goodproj">5.2.22</a> の証明の段 1）。あちらでは、係数の絶対値が <span class="math inline">\(1\)</span> 以下であることと、三角不等式を使った。こちらでは、係数 <span class="math inline">\(\tilde{e}_0(t)\)</span> が代数的整数であることと、ずらす点 <span class="math inline">\(\lambda(ts)\)</span> が整であること、超距離の不等式を使う（Lean の証明の注釈による）。Lean の主張は、ひねりの条件の無い指標について述べてある。</p>
-<h3 id="zztok2038zz-組み立て定理-ab-の証明"><span class="secno" data-lv="2">6.3.9</span> 組み立て：定理 A(b) の証明</h3>
+<h3 id="zztok2044zz-組み立て定理-ab-の証明"><span class="secno" data-lv="2">6.3.9</span> 組み立て：定理 A(b) の証明</h3>
 <p><span class="anchor" id="sec:Ab-assemble"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/ProjectedPoincareIndex.lean"><span class="src">New/UpperBound/ProjectedPoincareIndex.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/ProjectedPoincareMinors.lean"><span class="src">New/UpperBound/ProjectedPoincareMinors.lean</span></a>。</p>
 <div class="env thm" data-num="6.3.21" id="lem:localint"><p class="env-head"><span class="env-name">補題 6.3.21</span><span class="env-title">（一つの素数で、目標への写像の像は、<span class="math inline">\(p^{g_p}\)</span> で割り切れる）</span></p>
