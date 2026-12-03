@@ -1162,11 +1162,20 @@ $G$、$\hat{G}$ & 利得の和 $\sum_p\mathrm{gain}_p\log p$ と、整数に丸�
 \item \textbf{(H5) の関係式}$\ \sum_pe_p\log p \le -n\hat{G} + \delta$ は、組み立ての段 (2) の式 $\sum_{p \in U}e_p\log p \le d\cdot I - n\,\hat{G}$ に合わせた（$\delta = d\cdot I$）。Lean の主不等式の証明と、一行ずつ照らしてはいない。
 \end{itemize}
 
-\subsubsection{Lean に在るもの、無いもの}\label{sec:MI-abstract-lean}
+\subsubsection{Lean に在るもの}\label{sec:MI-abstract-lean}
 
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{在る。}ひねり付きの格子の構造（\lean{TwistedLattice}。上の設定に、ほぼ当たる）。一つの $\iota$ での評価（補題~\ref{lem:C-product}）。積公式の補題（補題~\ref{lem:C-rational}）。
-\item \textbf{無い。}仮定から結論を出す、一つの定理。今は、定理 C の証明と、主不等式の証明に、分かれて入っている。定理 C を、体積の下界（(H1)、(H2)、(H3) の出口）と、積公式での組み立てに分ける予定（解釈~\ref{int:MI-product-plan}）は、この形に合わせることである。
+\item \textbf{印 \texttt{snap-20261203-8} に在るもの。}ひねり付きの格子の構造（\lean{TwistedLattice}。上の設定に、ほぼ当たる）。一つの $\iota$ での評価（補題~\ref{lem:C-product}）。積公式の補題（補題~\ref{lem:C-rational}）。仮定から結論を出す、一つの定理は、この印には無い（定理 C の証明と、主不等式の証明に、分かれて入っている）。
+\item \textbf{その後に、実装されたもの}（2026-12-03 の夜。作業の担当の報告による。書き手は、報告の中の署名を読んだ。Lean の本文は、まだ、こちらの版に来ていない）。この節の形の定理が、二つ、\textsf{ProductFormula.TwistedLattice} の名前空間に入った。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{芯}（\textsf{neg\_le\_covolume\_add\_index\_of\_product\_formula}）：現実の形の証明の、積公式までの段。族 $y$ は、長さでなく、共体積で受け取る。ひねりの族 $\theta$ を引数に取り、指数は $\theta_\iota$ でだけ仮定する。結論は $-B \le c + 2\delta + n'(h + G)$。
+\item \textbf{現実の形}（\textsf{mul\_remainder\_le\_of\_short\_family}）：仮定は、(H1)、(H2)（右辺が $\exp(-dM + E)$）、(H3)（良いひねりの族 $\theta$ と、その上界。和は $A$ 以下）、(H4$'$)（$\ell = M - R + 2G + \varepsilon$）、(H5$'$)（許されるすべてのひねりで。和は $-n\hat{G} + \delta$ 以下）、(H6)（大きさ $\beta$ と、分母 $c_p$ の分かったベクトルの集合 $Z$ が、$V$ を張る。和は $C$ 以下）、(H7)。結論は
+\[
+  n\cdot R \;\le\; n\cdot\varepsilon + 2n\,(G - \hat{G}) + 2\delta + E + A + (d - n)(\beta + C)
+\]
+で、この節の現実の形の結論と、項ごとに同じである。素数についての和は、有限集合 $U \supseteq S$ についての、一様な上界の形。
+\end{itemize}
+主不等式 \lean{star_inequality} の証明は、この定理の当てはめに、書き換えられた、と報告にある。当てはめの側に残るのは、定理 A(a)、A(b)、B から族を作る所と、誤差の比べ。
 \end{itemize}
 
 \subsection{当てはめ：具体的な数での計算}\label{sec:MI-application}
