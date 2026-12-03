@@ -13,7 +13,7 @@
 <li><p><strong>版。</strong>Lean の宣言の名前と場所は、リファクタリング中の版（印 <code>snap-20261203-6</code>）のもの。このまとまりは、配置の書き換えの途中で、次の版では場所が変わる。</p></li>
 <li><p><strong>確かさ。</strong>出口の定理の主張と、そこに出る定義は、Lean の本文を読んだ。充填データの欄は、一覧を読んだ（一つずつの役目は、読んでいない）。証明は読んでいない。</p></li>
 </ul>
-<h3 id="zztok1066zz-出口の主張"><span class="secno" data-lv="2">4.3.1</span> 出口の主張</h3>
+<h3 id="zztok1067zz-出口の主張"><span class="secno" data-lv="2">4.3.1</span> 出口の主張</h3>
 <p><span class="anchor" id="sec:PM-exits"></span></p>
 <h4 id="充填データ">充填データ</h4>
 <p><span class="anchor" id="sec:PM-filling"></span></p>
@@ -205,7 +205,7 @@
 <li><p>出口の定理二つは、ポアンカレ写像そのものではなく、「振幅の区画を持つ <span class="math inline">\((\rho, P)\)</span>」についての主張である。主題は、振幅の和 <span class="math inline">\(A(c, s, c&#39;)\)</span> の評価で、保型形式の空間は、展開の一段でしか出てこない。</p></li>
 </ul>
 </div>
-<h3 id="zztok1157zz-議論の流れ"><span class="secno" data-lv="2">4.3.2</span> 議論の流れ</h3>
+<h3 id="zztok1158zz-議論の流れ"><span class="secno" data-lv="2">4.3.2</span> 議論の流れ</h3>
 <p><span class="anchor" id="sec:PM-flow"></span></p>
 <p class="note"><strong>この章と、以下の章の確かさ。</strong>以下の各章は、段ごとに、ゴールの主張を定理の環境で述べ、Lean の宣言を引く（印 <code>snap-20261202-10</code>）。定理と定義の文面は、Lean の主張と定義を読んで、調査の担当（Claude のサブエージェント）が書いた。どこまで読んだか（証明まで／主張だけ）は、各章の初めに書いてある。書き手は、名前を Lean と機械で照合し、いくつかの主張を Lean と見比べた。全部は見比べていない。</p>
 <p>示したいのは、二つ：ポアンカレ写像（を定数倍したもの）が、長さをほぼ保つこと（ほぼ等長）と、有限群 <span class="math inline">\(\bar{\mathsf G}\)</span> で平行移動した像が、偏らずに広がっていること（二次モーメント）。議論は、次の段でできている。</p>
@@ -227,7 +227,7 @@
 <li><p><strong>量。</strong>二つの出口の証明に入る宣言は、ポアンカレ写像と、張ることのまとまりの中で、約 2,700（約 42,000 行）。そのうち約 2,200（約 31,000 行）が、二つに共通（残りの項）。ほぼ等長に固有の部分は、約 900 行。二次モーメントに固有の部分（主項）は、約 9,900 行（機械の集計）。</p></li>
 </ul>
 </div>
-<h3 id="zztok1167zz-写像を作るベッセル周期とポアンカレ級数"><span class="secno" data-lv="2">4.3.3</span> 写像を作る：ベッセル周期と、ポアンカレ級数</h3>
+<h3 id="zztok1168zz-写像を作るベッセル周期とポアンカレ級数"><span class="secno" data-lv="2">4.3.3</span> 写像を作る：ベッセル周期と、ポアンカレ級数</h3>
 <p><span class="anchor" id="sec:PM-map-build"></span></p>
 <p>（主張と定義を読んだ。証明は、<code>Data.integral_mul_poincareAt</code>（印 <code>snap-20261204-1</code> で消えた。代わり：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/AutomorphicForm/General/BesselRieszMap.lean#L32"><code>UnitaryGroups.Grading.integral_mul_besselRieszMap</code></a>） と <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/Map.lean#L111"><code>BesselSeriesData.MatchesGradedSpace.petersson_poincare</code></a> だけ読んだ。）</p>
 <p><span class="math inline">\(Y_0\)</span> は、<span class="math inline">\(X_0\)</span> に <span class="math inline">\(z\)</span> と <span class="math inline">\(\varrho\)</span> 個の双曲平面を足した空間である（主不等式の組み立ての部の、<span class="math inline">\(m\)</span> の章）。その中にベッセル部分群（<span class="math inline">\(\varrho\)</span> 段の冪単の部分と <span class="math inline">\(U(X_0)\)</span> の積）がある。ポアンカレ写像は、二つの形で定義してある。</p>
@@ -307,7 +307,7 @@
 <li><p>Lean の元の名前：<code>Fits</code>（「当てはまる」）は <code>MatchesGradedSpace</code> に変わった。</p></li>
 </ul>
 </div>
-<h3 id="zztok1210zz-展開内積を有理点の和に"><span class="secno" data-lv="2">4.3.4</span> 展開：内積を、有理点の和に</h3>
+<h3 id="zztok1211zz-展開内積を有理点の和に"><span class="secno" data-lv="2">4.3.4</span> 展開：内積を、有理点の和に</h3>
 <p><span class="anchor" id="sec:PM-unfold"></span></p>
 <p>（定義の本文を読んだ。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/Map.lean#L111"><code>BesselSeriesData.MatchesGradedSpace.petersson_poincare</code></a> の証明は筋だけ読んだ。）</p>
 <p>出口の主張は定理 <a class="ref" href="#thm:PM-unfold">4.3.4</a> である。二つのポアンカレ級数の内積を、片方の級数をほどいて、有理点 <span class="math inline">\(\gamma\)</span> についての積分の和（振幅の和）に直す。ここでは、その主張に出てくる量を、Lean の形で定義する。</p>
@@ -373,7 +373,7 @@
 <li><p>Lean の名前：<code>amplitude</code>（振幅）、<code>termsOver</code>（ブロックの上の項）、<code>classCutoff</code>（類の切り取り）。</p></li>
 </ul>
 </div>
-<h3 id="zztok1279zz-和を二つに分けるベッセル部分群の項と残りの項"><span class="secno" data-lv="2">4.3.5</span> 和を二つに分ける：ベッセル部分群の項と、残りの項</h3>
+<h3 id="zztok1280zz-和を二つに分けるベッセル部分群の項と残りの項"><span class="secno" data-lv="2">4.3.5</span> 和を二つに分ける：ベッセル部分群の項と、残りの項</h3>
 <p><span class="anchor" id="sec:PM-split"></span></p>
 <p>（主張と定義を読んだ。<span class="src">KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean</span> と、跡の評価 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean#L466"><code>BesselSeriesData.re_sum_coeff_mul_trace_besselTranslate_le</code></a> の証明を読んだ。）</p>
 <p>振幅の和を、<span class="math inline">\(\gamma\)</span> がベッセル部分群に入る項と、残りの項に分ける。作用素で言うと、<span class="math inline">\(P_s = P^*\rho(s)P\)</span> を、ベッセル部分群の項だけで作った <span class="math inline">\(r_\psi(s)\)</span> と、差 <span class="math inline">\(P_s - r_\psi(s)\)</span> に分ける。</p>
@@ -474,7 +474,7 @@
 <li><p>Lean の元の名前：<code>besselTranslate</code>（ベッセルの平行移動）。</p></li>
 </ul>
 </div>
-<h3 id="zztok1334zz-残りの項が小さいこと"><span class="secno" data-lv="2">4.3.6</span> 残りの項が小さいこと</h3>
+<h3 id="zztok1335zz-残りの項が小さいこと"><span class="secno" data-lv="2">4.3.6</span> 残りの項が小さいこと</h3>
 <p><span class="anchor" id="sec:PM-remaining"></span></p>
 <p>（出口の三つの定理は、主張と証明を読んだ。三つの材料と、まとめの定理は、主張だけ読んだ。）</p>
 <p><strong>この章のゴール。</strong></p>
@@ -561,7 +561,7 @@
 <li><p>Lean の元の名前：<code>link</code>（リンク。二つの格子の「つながり」）、<code>meetNorm</code>（出会う素点のノルム）、<code>termSize</code>（項の大きさ）。</p></li>
 </ul>
 </div>
-<h3 id="zztok1403zz-主項"><span class="secno" data-lv="2">4.3.7</span> 主項</h3>
+<h3 id="zztok1404zz-主項"><span class="secno" data-lv="2">4.3.7</span> 主項</h3>
 <p><span class="anchor" id="sec:PM-main"></span></p>
 <p>（出口の二つの定理は、主張を読んだ。そのうち <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/AmplitudeBlocks/FixerBounds.lean#L217"><code>BesselSeriesData.secondMoment_frameStabilizer_openCell_le</code></a> は、証明も読んだ。五つの段は主張だけで、中の定義は、ほとんど読んでいない。）</p>
 <p>二次モーメントだけが使う。ベッセル部分群から遠い <span class="math inline">\(s\)</span>（開いた元）では、主な寄与そのものを評価する。</p>
@@ -606,7 +606,7 @@
 <li><p>既知の理論との関係（Lean の注釈による。<span class="src">KeyTheorems/PoincareMap/MainTerm/OpenCellMoment.lean</span>）。クルースターマン和を局所の軌道積分とみること、ベッセルの両側剰余類の標準形、ジーゲルの公式は、既知である（Jacquet–Ye 1999、Y. Liu 2014、Siegel 1935）。この設定での主項の評価は New。</p></li>
 </ul>
 </div>
-<h3 id="zztok1438zz-組み立て"><span class="secno" data-lv="2">4.3.8</span> 組み立て</h3>
+<h3 id="zztok1439zz-組み立て"><span class="secno" data-lv="2">4.3.8</span> 組み立て</h3>
 <p><span class="anchor" id="sec:PM-assemble"></span></p>
 <p>（<span class="src">Foundations/LinearAlgebra/HilbertSchmidt.lean</span> の、ここで引く補題の証明を読んだ。）</p>
 <p>二つの出口を組み立てる、線形代数の補題を先に書く。<span class="math inline">\(\mathcal{S}\)</span>、<span class="math inline">\(\mathcal{V}\)</span> は、内積のある有限次元の複素空間とする。</p>
@@ -727,7 +727,7 @@
 <li><p>Lean の docstring では、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/SecondMoment.lean#L177"><code>BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_adjoint_comp_sq_le</code></a> の結論は「<span class="math inline">\(2D_X\)</span>」と書いてある。しかし主張は <span class="math inline">\((1 + b^{-6})^2D_X\)</span> である。</p></li>
 </ul>
 </div>
-<h3 id="zztok1517zz-実素点の入力離散系列の係数の周期"><span class="secno" data-lv="2">4.3.9</span> 実素点の入力：離散系列の係数の周期</h3>
+<h3 id="zztok1518zz-実素点の入力離散系列の係数の周期"><span class="secno" data-lv="2">4.3.9</span> 実素点の入力：離散系列の係数の周期</h3>
 <p><span class="anchor" id="sec:PM-real"></span></p>
 <p>（定義の本文を読んだ。離散系列の二つの定理は、主張だけ読んだ。）</p>
 <p>写像を作る段、残りの項の「大きさ」、主項の篩は、ベッセル関数の性質を使う。Lean では、それを<strong>ベッセル系</strong>の構造の欄として仮定し、具体的な関数（離散系列の係数の平均）が欄を満たすことを、別のまとまり（<span class="src">Representations/DiscreteSeries</span>、データの側の <a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/LocalBesselSystems.lean"><span class="src">New/BesselPoincare/LocalBesselSystems.lean</span></a>）で示す。ほかの段が使う性質は、この欄である。</p>

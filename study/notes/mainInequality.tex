@@ -358,7 +358,7 @@ $Y_j$（$0 \le j \le m$） & $\dim Y_j = r + jt$ & $\bigl(r + jt - \nu_j,\ \nu_j
 \item \textbf{負の方向の消え方。}$Y_j$ の負の個数は、$j = 0$ で $\varrho + 1$、$j = 1, 2$ で $\varrho$、$j = 3, 4$ で $\varrho - 1$、…、$j = m - 1, m$ で $0$。最初の一本で一つ、その後は、二本ごとに一つ、負の方向が消え、$m$ 本で定値の空間 $Y_m$ に着く（\lean{isStd_spaceY_last}）。$Y_0$ の負の方向 $\varrho + 1$ 個は、双曲平面から $\varrho$ 個、$z$ から $1$ 個（ポアンカレ写像の部の、中央の形式「$X_0$ の上で $1$、$z$ で $-p_N$」。\lean{BesselSeriesData.ratMiddle}）。
 \item \textbf{階数の関係。}$\dim Y_0 - \dim X_0 = m - 1$、$\dim X_m - \dim Y_m = 1$。上の列は、一本ごとに $t + 1$、下の列は、一本ごとに $t$ だけ、階数が増える。$m$ 本の持ち上げの後で、$X_m$ の上の形式を、一次元小さい $Y_m$ に制限して、二つの列を比べる（シーソー）。
 \item \textbf{$m$ の意味。}「$m$ を大きく取る」は、「持ち上げを何回も繰り返す」というより、「定値の空間 $X_0$ を、どれだけ大きい、定値でない空間 $Y_0$ に入れるか（次元の差 $m - 1$、負の方向 $m/2$ 個）」を決めることである。
-\item \textbf{分かっていないこと。}符号が、なぜ大事か。見えているのは、次のことだけである：定値の空間の上の保型形式は、有限個の点の上の関数で、整な構造と、大きさが、直接扱える（上の列と、$Y_m$）。定値でない空間では、無限素点の成分に、離散系列の表現を選ぶ必要があり、直接は計算できない。証明は、定値でない空間を通る下の列を、定値の空間の話に直す工夫（シーソー、三角形、補助の持ち上げ）でできている。
+\item \textbf{分かっていないこと}（その後、\ref{sec:MI-m-deeper} で、符号を決める二つの理由を調べた）\textbf{。}符号が、なぜ大事か。見えているのは、次のことだけである：定値の空間の上の保型形式は、有限個の点の上の関数で、整な構造と、大きさが、直接扱える（上の列と、$Y_m$）。定値でない空間では、無限素点の成分に、離散系列の表現を選ぶ必要があり、直接は計算できない。証明は、定値でない空間を通る下の列を、定値の空間の話に直す工夫（シーソー、三角形、補助の持ち上げ）でできている。
 \end{itemize}
 \end{interpretation}
 
@@ -6140,12 +6140,74 @@ $x^{99} + x^{202}b^2 \le 2x_1^2b^2$ & $x_1 \ge x^{101}$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-分かっていないこと：
+分かっていないこと（2026-12-04 に調べた。結果は、すぐ下の \ref{sec:MI-m-deeper}）：
 \begin{itemize}[leftmargin=*,nosep]
 \item 符号が、なぜ、この形でなければならないか（$Y_0$ を定値でない空間に取る理由。$W_j$ の符号が $(k + j - 1,\ m - j)$ である理由）。
 \item $m$ を大きくすると、なぜ、$\mathrm{rem}$ が $m$ 倍で出てくるか（得をする側）。定理 A(a) の、大きさの勘定（$\mathrm{main} = mk\cdot\mathrm{dir}$ と $m\cdot\mathrm{rem}$）にある。
 \item $p_N$ での損が $2mfb$ である理由。補助の空間の階数が $2m$、$6m + 1$ である理由。射影の分母の和の中の $m/k$ が、丸めかどうか。
 \item 一本の持ち上げに $m$ が入るのは、下の側だけか。上の列の一本の評価に、$m$ が隠れていないかは、丸めを外した形で見ないと、言い切れない。
+\end{itemize}
+\end{interpretation}
+
+\subsubsection{掘り下げ：空間の形の理由と、$m$ の得と損}\label{sec:MI-m-deeper}
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}2026-12-04 に、上の「分かっていないこと」を、Lean（印 \texttt{snap-20261204-1}）で調べた結果である。調べたのは、書き手が頼んだ二つの調査で、書き手自身は、報告を読んだだけで、Lean と照らし直してはいない。「証明を読んだ」「主張だけ」は、調査の報告の区別による。推測は、推測と書く。}}
+
+\begin{interpretation}[符号は、二つの独立な理由から決まる]\label{int:MI-m-twosources}
+\textbf{理由 1：無限素点のパラメータの規則（下の列の、テータ対応の側）。}
+\begin{itemize}[leftmargin=*,nosep]
+\item 無限素点でのテータ対応（離散系列）には、「パラメータがこうなら、行き先の符号はこう」という規則がある（\lean{IsBlockRule}。中心からずらした値が共通な成分は、正なら同じ符号、負なら逆の符号。出典として、Li 1990、Paul 1999 が挙がっている）。
+\item 証明では、$m$ 個の\textbf{中心} $-w_1, \dots, -w_m$ を決め、持ち上げ一本ごとに、中心を一つ「入れる」（長さ $t$ の塊を足す）。符号は、\textbf{まだ入れていない中心のうち、その成分より上にあるものの個数の偶奇}で決まる（\lean{Weil.CentreSystem} の \texttt{sign}）。
+\item $Y_0$ のパラメータ（\lean{targetParameter}）は、最初の $k - 1$ 個が $0$ の近く、その後は、中心 $-w_a$ と $-w_{a+1}$ の間に、一つずつ置いてある。だから、$a$ 番目の成分の符号は $(-1)^{a + \min(a, j)}$（\lean{entrySign}）：$j = 0$ では、交互に $\pm$。
+\item 中心を一つ入れるたびに、その下の成分の符号が反転する。負の個数は $\lfloor(m - j)/2\rfloor$（\lean{negCount_gridSigns}。証明を読んだ）：二本ごとに一つ減り、$m$ 本で、中心が尽きて、全部が正になる（\lean{gridSigns_eq_one}）。
+\item 推測：「$Y_m$ を定値にする」「パラメータを、中心と交互に並べる」の二つを決めると、$Y_0$ の符号は、逆算で決まり、定値にはなれない。なぜ、交互に並べるのか（何のために要るのか）を述べた注釈は、見つからなかった。
+\end{itemize}
+
+\textbf{理由 2：ベッセル周期を運ぶ都合（シーソーの側）。}
+\begin{itemize}[leftmargin=*,nosep]
+\item Lean では、$Y_j = X_j \oplus (\text{長さ } m - 1 - j \text{ の弦})$ の形で持っている（\lean{gradingY}。弦のグラム行列は、反対角で、真ん中の成分だけ $-N$）。
+\item 「上の列は $t + 1$、下の列は $t$ ずつ増える」は、\textbf{「弦が、一本ごとに、$1$ 短くなる」}と同じことである。
+\item 弦が $1$ 短くなることは、周期を一段運ぶ補題の、仮定そのものである（弦の長さが $s$ と $s - 1$。出典は、Wang 2025 の Prop.~3.2、Gomez–Zhu 2014）。シーソー恒等式（\lean{seesaw_identity}）の証明は、これを、二重の持ち上げ $\varrho + 1$ 回として組む（骨格だけ読んだ）。$m$ 本で、弦の長さが $0$ になり、$X_m = Y_m \oplus (1 \text{ 点})$ の埋め込みになる。
+\item 弦の真ん中が $-N$（負）である理由は、見つからなかった。
+\end{itemize}
+
+\textbf{二つが接する所は、一か所。}「パラメータの規則から出る符号の、負の個数」と、「弦のグラム行列の、負の個数（双曲平面 $\lfloor s/2\rfloor$ 個と、$-N$）」が等しい、という一つの等式である（\lean{exists_space_isStd_of_le_and_gram_eq_of_lt} の証明の中）。
+
+\textbf{$m$ の二つの顔。}推測：
+\[
+  m \;=\; \text{中心の個数} \;=\; \text{弦の長さ} + 1 \;=\; \text{持ち上げの本数} .
+\]
+「$Y_0$ の負の方向が $m/2$ 個」は、その結果で、独立に決めたものではない。解釈~\ref{int:MI-m-signs} の「$X_0$ を、どれだけ大きい $Y_0$ に入れるか」は、同じことを、$Y_0$ の側から言ったものである。
+
+\textbf{$W_j$ の符号 $(k + j - 1,\ m - j)$。}「中心 $-w_j$ 一つだけを入れる前」の符号である：番号 $k + j - 1$ より前の成分は、$-w_j$ より上、後の成分は、下にある（\lean{halfGap_le_targetParameter_add_liftWeight}、\lean{targetParameter_add_liftWeight_le_neg_halfGap}。証明を読んだ）。その一つの中心（長さ $t$ の塊）を入れると、全部が正になるので、$V_j$（階数 $r + t$）は、定値である。
+
+\textbf{残り。}もう一つの格子 $\tilde{Y}$（塊の長さ $t + 1$ と $t - 1$）は、下界の側でだけ使われる。上の列との対応は、確かめていない。
+\end{interpretation}
+
+\begin{interpretation}[$m$ の得：$\mathrm{rem}$ が、$m$ 回数えられる]\label{int:MI-m-gainside}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{同じ長い行が、$m$ 本の図形の、どれにも入っている。}持ち上げとともに行が伸びるのではない。$j$ 本目の持ち上げの図形は、$j$ によらない、同じ列の数で書ける（\lean{liftDiagram_eq_sum_columnCount}。証明を読んだ）。高さ $1$ の列は、$\Phi_a$ の素点で $a$ 本、ほかで $0$ 本。出どころは、$X_0$ の重さの、第一行の余りである。
+\item \textbf{大きさの側}：一本ごとに $s_\infty(a)$ を一回数え、$m$ 本で $m\cdot\#\Phi_a\cdot s_\infty(a)$（\lean{sum_rowSizeSum_le}）。\textbf{割り切れの側}：一本ごとに $s_{\mathrm{fin}}(a, \tau)$ が一回ずつ出る（利得の定義 $\mathrm{gain}_p = m\cdot(\cdots)$ と、一本ごとの下界）。
+\item \textbf{$p_N$ が引くのは、$a\log p_N$ の一回だけ}で、それを、$m(s_\infty(a) - s_{\mathrm{main}})$ に合わせて取ってある。だから、恒等式（\lean{mainAmount_sub_add_two_mul_sum_gain}）で、$s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}$ の $m$ 個ぶんが、$-m\cdot\mathrm{rem}$ として残る。
+\item \textbf{下の側に、長い行が無い理由。}$X_m$ から $Y_m$ への分岐で、高さが $k$ より小さい列は、残らない（\lean{keptColumns_eq_zero_of_lt_k}。証明を読んだ）。高さ $1$ の、$a$ 本の列は、消える。だから、$Y_m$ と $W_j$ の側の重さに、$a$ は入らない。下の側に出るのは、短い行だけ：主な組は、一本あたり $k$ 個（\lean{two_mul_card_heckeMainIndices}）、$m$ 本で $mk$ 個。
+\end{itemize}
+\end{interpretation}
+
+\begin{interpretation}[$m$ の損：三つの $m^2$ は、どれも、丸めではない]\label{int:MI-m-lossside}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{$p_N$ での損 $2mfb$。}定義は、$\sup_\iota\sum_{i \le \varrho}W_{i,\iota} + \sum_j2f\,n_{j+1}n_j$（\lean{levelPrimeLoss}）。第一項：二本ずつ貼った組が $\varrho + 1 = m/2$ 個あり、組ごとのスカラーは、持ち上げの指標の、$\mathrm{diag}(1, \dots, 1, N)$ での値で、ノルムは $N^{\text{重さ}}$（等式で出している。証明を読んだ）。丸める前の大きさは $m\cdot\#\Phi_b\cdot b/2$ の程度。丸めで大きくなるのは、定数（$\varphi(q_0)$）と、高々 $\log b$ 倍で、\textbf{$m$ に比例することは、本当である}。第二項は $f\,m\,x^{10}$ の程度で、小さい。
+\item \textbf{比較作用素の分母（一本あたり $\propto m$）。}指数（\lean{denominatorExponent}）の中の $3m$ は、\textbf{空間 $S$ の階数}である（添字が $\mathrm{Fin}\,2m \oplus \mathrm{Fin}\,m$）。$S$ の負の $m$ 個は、詰め物をした $W_j$ の負の個数（$W_j$ の負 $m - j$ 個と、詰め物の負 $j$ 個）に合わせてある。$6m + 1$ は、$2\cdot3m < 6m + 1$ を満たすための数と読める（再生公式を使う直前で使う）。正の $2m$ 個が、なぜ $2m$ かは、注釈に見つからない（運ぶ形式の多項式 $\prod\det(y^-)^{2m}$ と、定数の行が各列に $2m$ 行、という形では出てくる）。
+\item \textbf{射影の分母の $m/k$。}二つの項で、事情が違う。結晶的な項の $m/k$ は、本当の量から来る（「小さい跳びの数 $\times\,k \le r\,m$」。\lean{IsMainSummandWeights} の条件 \texttt{card\_small\_le}）。馴分岐の項の $m/k$ は、丸めである。和で主になるのは、結晶的な項なので、全体としては、$f\,m^2\,b\log b\cdot(r/k)$ の程度で、丸めではない。
+\item \textbf{共通の形。}三つとも、「一本あたりの費用が $m$ に比例し、それが $m$ 本」である。$m$ は、鎖の幾何（組の数 $m/2$、$W_j$ の負の個数、補助の空間の階数）を通して、一本の費用に入っている。
+\end{itemize}
+\end{interpretation}
+
+\begin{interpretation}[見立て：$m^2$ の損は、避けられないか（推測）]\label{int:MI-m-unavoidable}
+\begin{itemize}[leftmargin=*,nosep]
+\item 主不等式は、相対的な誤差が $(\log b)^5/m$ 以下、と言っている。もし、$m$ を $\sqrt{x}$ より、ずっと大きく取れたら、素数の和の誤差が $x^{-1/2}$ より、ずっと小さい、という評価になる。これは、臨界線の上に零点があることから出る、下からの評価（$\Omega$ 型）と、合わない。
+\item だから、この方法で $m^2 \lesssim x$ を破ることは、原理的にできないはずで、\textbf{どれかの $m^2$ の損は、必ず残る}。どの出どころが、その役を担うのかは、Lean からは、分からない。
+\item $p_N$ の損は、作り方による面がある（$m$ 本ぶんの超過を、一つの素数で払う）。素数を何個かに分けても、$\sum\log p$ は $m$ に比例するので、「組の数 $\times$ 要る $\log$」の積は、残りそうである。
+\item この見立ては、$R_q$ の正規化と、$\Omega$ 型の評価を、照らし合わせて確かめたものではない。
 \end{itemize}
 \end{interpretation}
 
