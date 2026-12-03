@@ -759,7 +759,11 @@ Lean の証明の構造から読める理由は、次のとおり（「一つで
   \bigl|\text{値の座標}\bigr|_{p_N} \;\le\; |c|_{p_N}\cdot p_N^{\,\sum_{j < m}2f\,n_{j+1}n_j}\qquad(\text{\lean{gaugeLe_compositeLift_at_N_mul}、\lean{directLiftExponentSum}})
 \]
 $n_j = k + j(t + 1)$ は $X_j$ の階数。$p_N^{2f\,n_{j+1}n_j} = \#(\mathcal{O}_E/p_N)^{n_{j+1}n_j}$ は、$j$ 本目の持ち上げを「直接の持ち上げ」（$p_N$ での、最後の列を見るデータ）にした時の、フーリエ変換の分母である（\lean{schrodingerOpAtN_directDatum_mem_raises}）。$c$ は、二重の持ち上げの鎖を、$m$ 本の直接の持ち上げの鎖に直すスカラーで、$|c|_{p_N} \le p_N^{mfb}$（\lean{gluedDoubleLiftChainFactor_spec}。源の形式が、$p_N$ で分岐していることを使う）。
-\item \textbf{$\mathrm{err}_{p_N} = 2mfb$ は、この二つを丸めたものである}：$\sum_{j<m}2f\,n_{j+1}n_j \le mfb$（$2n_{j+1}n_j \le b$ から）と、$|c|$ の $mfb$ を足した（\lean{gaugeLe_compositeLift_at_N}）。丸める前の一つ目の項は $2f\sum_{j<m}n_{j+1}n_j$ で、$f\,m\,k^2$ の程度である（$b$ より、ずっと小さい）。$|c|$ の側の、丸める前の式は、まだ見ていない。
+\item \textbf{$\mathrm{err}_{p_N} = 2mfb$ は、この二つを丸めたものである}：$\sum_{j<m}2f\,n_{j+1}n_j \le mfb$（$2n_{j+1}n_j \le b$ から）と、$|c|$ の $mfb$ を足した（\lean{gaugeLe_compositeLift_at_N}）。丸める前の一つ目の項は $2f\sum_{j<m}n_{j+1}n_j$ で、$f\,m\,k^2$ の程度である（$b$ より、ずっと小さい）。$|c|$ の側の、丸める前の形は
+\[
+  |c|_{p_N} \;\le\; p_N^{\,\sum_{i=0}^{\varrho}\sum_{\tau}\kappa_{j(i,\tau)}(\tau)},\qquad j(i,\tau) \in \{2i+1,\ 2i+2\},\qquad \kappa_j(\tau) = \kappa(\tau) + (2j + 1)\tfrac{\Delta}{2}
+\]
+（\lean{norm_gluedDoubleLiftChainFactor_le_liftWeights}、\lean{Data.gluedPairLiftWeightSum}、\lean{Data.liftWeight}。$m = 2(\varrho + 1)$。$j(i,\tau)$ は、$\tau$ に対応する素点が $\pi_N$ の側か、その共役の側かで決まる）。$c$ は、持ち上げの指標（重さ $-\kappa_j(\tau)$）の、格子をずらす行列の行列式での値の積で、「重さ $\times$ ずらしの行列式」の形である。$\kappa_j(\tau) \le 2b$ から $mfb$ に丸めてある。\textbf{こちらは、本当に $m\,f\,b$ の大きさである}：指数は、二本の持ち上げの組ごとに、重さを一つずつ、全部の無限素点で足したもので、$\tfrac{m}{2}\sum_\tau\kappa(\tau)$ の程度。
 \item \textbf{$p_N$ では、$\mathrm{gain}_{p_N} = 0$ のはずである}：$\mathrm{gain}_p$ は、局所の素数の和（\lean{Data.gain}、\lean{Data.localPrimeSum}）で、$p$ が $K$ で分解すると $0$。$p_N \equiv 1 \bmod N_{\mathrm{cyc}}$ なので、$p_N$ は分解する。したがって $g_{p_N} = \lfloor 0 - 2mfb\rfloor = -2mfb$ で、
 \[
   e_{p_N} \;=\; \#t\cdot\dim_{\mathbb{C}}\mathcal{A}_X\cdot\mathrm{err}_{p_N} - n\,g_{p_N} \;=\; \bigl(\#t\cdot\dim_{\mathbb{C}}\mathcal{A}_X + n\bigr)\cdot 2mfb .
@@ -786,9 +790,9 @@ $p_N$ 自身の条件 & 設定：$p_N \equiv 1 \bmod q_2^2$、$\pi_N\bar\pi_N = 
 \end{center}
 下界の側（下界、良いひねり、交換のフォルダ）で、$N$ が出るのは、ひねりの導手が避ける素点の集合（$p\,M\,N$ を割る素点）だけである（検索で確かめた）。\textbf{設定の素数は、それぞれ、違う側で特別に扱われる}：$p_N$ は上界の側、$p_0$、$p_1$ は、主に下界の側（ひねりの材料。解釈~\ref{int:C-primekinds}）。
 
-\textbf{分かったこと。}$p_N$ の「利得」は、割り切れの評価（定理 A(b) の $\mathrm{gain}_p$）ではなく、写像の正規化である。非分裂の素数の利得（$\mathrm{gain}_p$。値が $p$ で割り切れる）とは、仕組みが違う。$p_N$ での損 $2mfb$ のうち、フーリエ変換の分母の分は、丸めで $b$ になっているだけで、本当の大きさは $f\,m\,k^2$ の程度である。$m^2 \lesssim x$ の制約に効いているのが、スカラー $c$ の側（$mfb$）だけなのか、それも丸めなのかは、$c$ の評価を読めば分かる。
+\textbf{分かったこと。}$p_N$ の「利得」は、割り切れの評価（定理 A(b) の $\mathrm{gain}_p$）ではなく、写像の正規化である。非分裂の素数の利得（$\mathrm{gain}_p$。値が $p$ で割り切れる）とは、仕組みが違う。$p_N$ での損 $2mfb$ のうち、フーリエ変換の分母の分は、丸めで $b$ になっているだけで、本当の大きさは $f\,m\,k^2$ の程度である。スカラー $c$ の側は、丸めても、高々 $2$ 倍ほどしか変わらない（重さの和 $\tfrac{m}{2}\sum_\tau\kappa(\tau)$ と、$mfb$）。だから、\textbf{$p_N$ での損は、本当に $m\cdot f\cdot b$ の大きさで、$\log p_N \propto m$ と合わせて、$m^2 \lesssim x$ の制約の、本当の出どころである}。丸めない形は、$\mathrm{err}_{p_N} = \sum_{i \le \varrho}\sum_\tau\kappa_{j(i,\tau)}(\tau) + 2f\sum_{j<m}n_{j+1}n_j$ で、Lean には、この形の補題が、もう在る（丸めは、\lean{gaugeLe_compositeLift_at_N} と、$\mathrm{err}_p$ の定義 \lean{Data.allowedLoss} で行っている）。
 
-\textbf{まだ分からないこと。}$|c|_{p_N} \le p_N^{mfb}$ の、丸める前の式と、その出どころ。ずらした格子の点 \lean{Data.diagPointN} の中身と、「格子の取り替えが割り算を打ち消す」ことの証明（\lean{GaugeLe.restrictToY_of_diag}）。
+\textbf{まだ分からないこと。}無限素点での節約の指数 $\sum_\tau n_\tau$ と、$p_N$ での損の指数（重さの和）は、どちらも「重さ $\times\log p_N$」の形である。二つが、同じ一つの勘定の、表と裏なのか。ずらした格子の点 \lean{Data.diagPointN} の中身と、「格子の取り替えが割り算を打ち消す」ことの証明（\lean{GaugeLe.restrictToY_of_diag}）。
 \end{interpretation}
 
 \begin{interpretation}[保型形式に、条件が付く素点]\label{int:MI-badprimes}
