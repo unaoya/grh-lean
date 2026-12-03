@@ -814,6 +814,71 @@ $p_N$ 自身の条件 & 設定：$p_N \equiv 1 \bmod q_2^2$、$\pi_N\bar\pi_N = 
 群の側の悪い素点は、無い：$E$ が $1$ の原始 $5040$ 乗根を含むことから、$E/E^+$ が有限素点で不分岐になり、標準の格子が、すべての有限素点で自己双対になる。素数ごとに議論が分かれる所（分解しない小さい素数、例外の素数、$p = d$）は、形式のレベルでなく、$K$ での分解と、CM 曲線の還元から来る。
 \end{interpretation}
 
+\subsection{積公式：一つの数 $W$ を、二通りに測る}\label{sec:MI-product}
+
+下界（定理 C）は、積公式から出る。上界の二つの定理（A(a)、A(b)）と、良いひねりが、どこで出会うかも、ここで決まる。主張と証明は、定理 C の部（\ref{sec:C-lattice}）にある。ここでは、仕組みだけを、まとめる。
+
+\noindent\textbf{Lean のファイル}：\src{New/ProductFormula/RationalProductFormula.lean}、\src{New/ProductFormula/ProductFormula.lean}、\src{New/LowerBound/TheoremC.lean}。
+
+\begin{lemma}[積公式（補題~\ref{lem:C-rational} の再掲）]\label{lem:MI-product}
+\leanhead{\lean{nonneg_of_norm_le_of_sum_mul_log_le}}{New/ProductFormula/RationalProductFormula.lean:77}
+$H \ne 0$ を複素数、$\alpha, c \in \mathbb{R}$、$(\beta_p)_p$ を素数ごとの実数、$S$ を素数の有限集合とする。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $|\sigma(H)| \le e^{\alpha}\quad(\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})$、
+\item $|\iota(H)|_p \le p^{\beta_p}\quad(\forall\,p,\ \forall\,\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p)$、
+\item $S$ を含む、素数のすべての有限集合 $U$ について $\alpha + \sum_{p \in U}\beta_p\log p \le c$
+\end{enumerate}
+なら、$0 \le c$。
+\end{lemma}
+$0$ でない代数的数は、すべての素点で、同時に小さくは、なれない。$H$ の、$\mathbb{Q}$ へのノルムを取って、有理数の積公式に帰着する。
+
+\begin{interpretation}[$W$ と、二通りの測り方]\label{int:MI-product}
+\textbf{測る数。}$y_1, \dots, y_n$ を、上界の側から来る族、$z_1, \dots, z_{n'}$ を、足りない分を補う補助の形式（$n + n' = d$）、$v = (y, z)$ とする。
+\[
+  W \;=\; F(1)\cdot\det\bigl(\langle\Theta_1v_i, \Theta_1v_k\rangle\bigr) .
+\]
+$\Theta_1$ は、ひねらない持ち上げ。$F$ は、ひねりの関数で、$F(\psi)\cdot\mathrm{vol}(\psi) = F(1)\cdot\mathrm{vol}(1)$ を満たすように、式で作る（定義~\ref{def:C-F}、補題~\ref{lem:C-chainF}。$\mathrm{vol}(\psi)$ は、ひねった持ち上げ $\Theta_\psi$ の体積）。だから、\textbf{$W$ は、どのひねりで書いても、同じ一つの数である}：$W = F(\psi)\cdot\det\bigl(\langle\Theta_\psi v_i, \Theta_\psi v_k\rangle\bigr)$。
+\begin{center}\small
+\begin{tabular}{@{}p{0.16\linewidth}p{0.36\linewidth}p{0.4\linewidth}@{}}
+\toprule
+ & 無限素点 $\sigma$ & 素点 $\iota$（$p$ の上） \\
+\midrule
+$W$ の書き方 & ひねらない：$F(1)\cdot\det\langle\Theta_1v, \Theta_1v\rangle$ & $\iota$ のための良いひねり $\xi_\iota$ で：$F(\xi_\iota)\cdot\det\langle\Theta_{\xi_\iota}v, \Theta_{\xi_\iota}v\rangle$ \\
+グラム行列式（$y$ の分） & 共体積 $c$（定理 A(a)。ひねらない） & 指数：$p^{2e_p}$ 以下（定理 A(b)。$p$ で許される、すべての指標について示してある） \\
+グラム行列式（$z$ の分） & $n'\cdot b_{\mathrm{aux}}$ & スカラー $\gamma(\xi_\iota)$ を掛けて整にし、その逆数の分 $n'\cdot\mathrm{aux}_p$ を払う \\
+$F$ & $F(1)$ の大きさ（式から） & $F(\xi_\iota)$ の大きさ $\mathrm{chain}_p$（良いひねりの三つの条件から） \\
+\bottomrule
+\end{tabular}
+\end{center}
+素点 $\iota$ での指数は、足し算である（補題~\ref{lem:C-product}）：
+\[
+  \beta_p\log p \;=\; 2\,e_p\log p \;+\; n'\cdot\mathrm{aux}_p \;+\; \mathrm{chain}_p .
+\]
+\end{interpretation}
+
+\begin{interpretation}[下界の出方]\label{int:MI-product-lower}
+積公式に入れると、$0 \le$（無限素点での上界）$+$（有限素点での上界の和）。$F$ の分は、無限素点と、すべての素数を合わせると、主な量になる（Lean の \texttt{chainReciprocalExponent\_add\_sum\_le}。定理 C の証明の中の補題）：
+\[
+  \bigl(F(1)\text{ の無限素点での指数}\bigr) + \sum_{p \in U}\mathrm{chain}_p \;\le\; d\,\bigl(m\,E_{\mathrm{lift}} + E_{\mathrm{ch}} - \mathrm{main}\bigr) .
+\]
+残りを足すと、$0 \le c + n'\,b_{\mathrm{aux}} + 2\delta + n'\,b_\gamma + d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{ch}} - \mathrm{main})$。移項したものが、定理 C の結論である。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{$F$ は、持ち上げの像の体積の、逆数に当たる数である。}上の不等式は、「持ち上げの像は、全部の素点を合わせると、$\mathrm{main}$ ぶん、大きい」と言っている。$\mathrm{main}$ の中の、無限素点での項（$s_\infty$）は $F(1)$ の大きさから、素数の和（$s_{\mathrm{fin}}$）は、非分裂の小さい素数での $\mathrm{chain}_p$ の中の $2k\,F(p)\log p$ から、出る。
+\item 一方、定理 A は、「族 $y$ の像は、無限素点で小さく（$c$）、有限素点で、よく割り切れる（$\delta$）」と言っている。
+\item 両立するには、$c + 2\delta$ が、$d\cdot\mathrm{main}$ に、誤差の分まで近くなければならない。これが下界で、$c$ と $\delta$ に定理 A の値を入れると、$\mathrm{main}$ が消えて、主不等式になる。
+\end{itemize}
+\end{interpretation}
+
+\begin{interpretation}[なぜ、一つの数にするか。なぜ、費用が分かれるか]\label{int:MI-product-why}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{測れる素点が、量によって違う。}ひねらない量は、無限素点でしか測れない（大きさの評価は、$\psi = 1$ だけ）。ひねった量は、そのひねりを選んだ $\iota$ でしか測れない（ひねりは、$\iota$ ごとに違う）。積公式に乗せられるのは、素点によらない、一つの数だけである。$F(\psi)\,\mathrm{vol}(\psi)$ が $\psi$ によらない、という等式が、その一つの数を作る。
+\item \textbf{定理 A(a) には、ひねりは出てこない。定理 A(b) は、$p$ で許される、すべての指標について、同じ評価を与える。}だから、下界の側が、$\iota$ ごとに、どのひねりを選んでも、上界の側は困らない。上界の側は、ひねりに、注文を付けない。
+\item \textbf{$\iota$ での指数は、足し算で分かれる。}上界の側のずれ（$e_p$。素数の種類で違う。\ref{sec:Ab-kinds}）と、ひねりの費用（$\mathrm{chain}_p$。良いひねりの種類で違う。解釈~\ref{int:C-primekinds}）は、互いに相手を知らない。\textbf{上界の側のずれが、素数ごとに違っても、良いひねりに要求される条件は、どの素数でも、同じ三つである}（導手が $p$ と素、比、分母）。二つが出会うのは、和を取る所だけである。
+\item \textbf{特別な素数は、二つの側で、ほとんど重ならない。}$p_N$ は、上界の側で損が大きく、ひねりの側では、ほぼ何もない。$p_0$、$p_1$ は、上界の側では何もなく（分解していて、$x_1$ より大きい）、ひねりの側で、馴分岐の型の損を払う。
+\item \textbf{二つの側をつなぐのは}、「$p$ で許される」という条件（ひねりの導手が、$p$ とも、$MN$ とも素）と、非分裂の小さい素数での、素数の和の項（上界の側の $\mathrm{gain}_p$ と、下界の側の $2k\,F(p)\log p$ が、対になる）の二つである。どちらも、ひねりへの要求ではない。
+\end{itemize}
+\end{interpretation}
+
 \subsection{不等式の評価の全体図}\label{sec:MI-estimates}
 
 主な主張を、不等式の評価だけに注目して、一枚にまとめる。「何を評価すると、何が評価できるか」の流れである。数の出どころと丸めは、各部の解釈（解釈~\ref{int:MI-pNflow}、\ref{int:Ab-loss}、\ref{int:PM-sizes}、\ref{int:C-primekinds}）と、記録 \texttt{study/notes/findings-inequalities-survey.md}、\texttt{findings-log-bounds.md} による。「本当の大きさ」は、書き手の概算である。
