@@ -78,7 +78,7 @@
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\mathrm{gain}_p\)</span> の行き先</td>
 <td style="text-align: left;">上界の中の <span class="math inline">\(+2\sum_p\mathrm{gain}_p\log p\)</span></td>
-<td style="text-align: left;">指数の上界の中の <span class="math inline">\(-n\,g_p\)</span>（打ち消すのは主不等式。解釈 <a class="ref" href="sec-goal.html#int:cB">1.2.16</a>）</td>
+<td style="text-align: left;">指数の上界の中の <span class="math inline">\(-n\,g_p\)</span>（打ち消すのは主不等式。解釈 <a class="ref" href="part-stage.html#int:cB">1.0.12</a>）</td>
 </tr>
 </tbody>
 </table></div>
@@ -122,7 +122,7 @@
 </tbody>
 </table></div>
 </div>
-<p>主不等式の証明は、定理 A(a) から「共体積の上界」を、定理 A(b) から、素数ごとの数 <span class="math inline">\(e_p\)</span> と「<span class="math inline">\(\iota\)</span> と <span class="math inline">\(\psi\)</span> ごとの、指数の上界」を作り、定理 C の仮定として渡す。定理 C の証明は、<span class="math inline">\(\iota\)</span> ごとに、グラム行列式の <span class="math inline">\(\iota\)</span> での大きさを小行列式のノルムで抑え、<span class="math inline">\(\sigma\)</span> ごとに、共体積で抑え、積公式で合わせる（Lean の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/ProductFormula.lean#L158"><code>norm_padic_mul_det_gram_one_le_of_volume_mul_eq</code></a>。主張と注釈による）。<span class="math inline">\(\mathrm{main}\)</span>、<span class="math inline">\(\mathrm{rem}\)</span>、<span class="math inline">\(\sum_p\mathrm{gain}_p\log p\)</span> が素数についての和であるのは、無限素点での上界の<strong>値</strong>が、そう書かれているということで、定理 A(a) が有限素点の議論をしているわけではない。その <span class="math inline">\(\sum_p\mathrm{gain}_p\log p\)</span> と、定理 A(b) の側の素数ごとの <span class="math inline">\(g_p\)</span> が打ち消すのが、大域の議論の入口で、主不等式の証明の中にある（解釈 <a class="ref" href="sec-goal.html#int:cB">1.2.16</a>）。</p>
+<p>主不等式の証明は、定理 A(a) から「共体積の上界」を、定理 A(b) から、素数ごとの数 <span class="math inline">\(e_p\)</span> と「<span class="math inline">\(\iota\)</span> と <span class="math inline">\(\psi\)</span> ごとの、指数の上界」を作り、定理 C の仮定として渡す。定理 C の証明は、<span class="math inline">\(\iota\)</span> ごとに、グラム行列式の <span class="math inline">\(\iota\)</span> での大きさを小行列式のノルムで抑え、<span class="math inline">\(\sigma\)</span> ごとに、共体積で抑え、積公式で合わせる（Lean の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/ProductFormula.lean#L158"><code>norm_padic_mul_det_gram_one_le_of_volume_mul_eq</code></a>。主張と注釈による）。<span class="math inline">\(\mathrm{main}\)</span>、<span class="math inline">\(\mathrm{rem}\)</span>、<span class="math inline">\(\sum_p\mathrm{gain}_p\log p\)</span> が素数についての和であるのは、無限素点での上界の<strong>値</strong>が、そう書かれているということで、定理 A(a) が有限素点の議論をしているわけではない。その <span class="math inline">\(\sum_p\mathrm{gain}_p\log p\)</span> と、定理 A(b) の側の素数ごとの <span class="math inline">\(g_p\)</span> が打ち消すのが、大域の議論の入口で、主不等式の証明の中にある（解釈 <a class="ref" href="part-stage.html#int:cB">1.0.12</a>）。</p>
 <p>定理 A(b) にだけある段が二つある：例外の素数（ヘッケ作用素と、単因子の定理（<a class="ref" href="sec-elemdiv.html#sec:elemdiv">6.4</a> 章）。<a class="ref" href="sec-proofAb.html#sec:Ab-exceptional">6.3.6</a>）と、<span class="math inline">\(p = p_N\)</span>（作用素 <span class="math inline">\(U\)</span> と、格子の比較。<a class="ref" href="sec-proofAb.html#sec:Ab-levelN">6.3.7</a>）。どちらも、表の「源の形式の取り方」と「行列一つの評価」の中に入る。</p>
 
 <div class="pager"><span><a href="sec-stateAb.html">← 6.1 定理 A(b)：割り切れ方</a></span><span><a href="sec-proofAb.html">6.3 定理 A(b) の証明 →</a></span></div></main></div></body></html>

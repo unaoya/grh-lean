@@ -106,62 +106,12 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 
 \noindent 体、空間、保型形式、写像、数、特別な素数。筋（次の節）で使う対象を、並べる。
 
-\subsection{二つの列の空間と、その符号}\label{sec:MI-m-spaces}
-
-\noindent\textbf{Lean のファイル}：\src{New/Setting/Data.lean}、\src{New/Setting/Sizes/LiftIndices.lean}、\src{New/YoungDiagram/Indices/RowIndices.lean}、\src{New/YoungDiagram/Grids/GridNodes.lean}、\src{Representations/DiscreteSeries/YoungDiagram/General/Signs.lean}、\src{New/Setting/Sizes/Magnitudes.lean}。
-
-出てくる空間は、どれも、CM 体 $E$ の上のエルミート空間である。符号は、基底のベクトルごとの $\pm1$（無限素点によらない）で与えられる。
-
-\begin{definition}[空間の添字と符号]\label{def:MI-spaces}
-\leanhead{\lean{Data.n}、\lean{Data.X}、\lean{Data.RowIndex}、\lean{Data.basisNumber}、\lean{Data.Y}、\lean{Data.signsY}、\lean{entrySign_eq_ite}、\lean{Data.ϱ}、\lean{Data.m_eq_two_mul_varrho_add_two}、\lean{Data.r_add_one}}{New/Setting/Data.lean:231、New/Setting/Sizes/LiftIndices.lean:29、New/YoungDiagram/Indices/RowIndices.lean:59、New/YoungDiagram/Indices/RowIndices.lean:97、New/YoungDiagram/Indices/RowIndices.lean:65、New/YoungDiagram/Grids/GridNodes.lean:139、Representations/DiscreteSeries/YoungDiagram/General/Signs.lean:40、New/Setting/Sizes/LiftIndices.lean:23、New/Setting/Sizes/LiftIndices.lean:33、New/Setting/Sizes/Magnitudes.lean:502}
-設定のデータは、持ち上げの本数 $m$ と、階数 $r$ を持つ。ほかの数は、それから決める：
-\[
-  k = r + 1 - m,\qquad \varrho = \lfloor m/2\rfloor - 1,\qquad t = 5r,\qquad n_j = k + j(t + 1) .
-\]
-$m$ は偶数で、$m = 2\varrho + 2$、$r + 1 = k + m$。$E$ の上のエルミート空間 $X_j$、$Y_j$（$0 \le j \le m$）を、下の表のように置く。
-\[
-  k = \dim X_0,\qquad r = \dim Y_0,\qquad \varrho = \frac{\dim Y_0 - \dim X_0 - 1}{2} .
-\]
-\begin{center}\small
-\begin{tabular}{@{}p{0.2\linewidth}p{0.24\linewidth}p{0.46\linewidth}@{}}
-\toprule
-空間 & 次元（$E$ の上） & 符号（正の個数, 負の個数） \\
-\midrule
-$X_j$（$0 \le j \le m$） & $\dim X_j = n_j = k + j(t + 1)$ & $(n_j,\ 0)$。定値 \\
-$Y_j$（$0 \le j \le m$） & $\dim Y_j = r + jt$ & $\bigl(r + jt - \nu_j,\ \nu_j\bigr)$、$\nu_j = \bigl\lceil\tfrac{m - 1 - j}{2}\bigr\rceil$。$\nu_0 = \tfrac m2$、$\nu_m = 0$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-基底と、符号の式は、次のとおり。
-\begin{enumerate}[label=(\arabic*),nosep]
-\item \textbf{$X_j$}（上の列）：符号は、すべて $+1$。
-\item \textbf{$Y_0$ の基底}：$r$ 個のベクトル。番号 $0, \dots, r - 1$ を、$e_1, \dots, e_\varrho$、$X_0$ の基底（$k$ 個）、$z$、$e^*_1, \dots, e^*_\varrho$ の順に付ける：
-\[
-  Y_0 = X_0 \oplus Ez \oplus (\text{双曲平面 } \varrho \text{ 個}),\qquad r = k + 1 + 2\varrho .
-\]
-\item \textbf{$Y_j$}（下の列）：$Y_0$ の基底に、長さ $t$ の塊を $j$ 個足したもの。符号は、番号 $n$ の基底ベクトルで
-\[
-  \varepsilon_j(n) = \begin{cases} -1 & (a + \min(a, j) \text{ が奇数}) \\ +1 & (\text{偶数}) \end{cases}\qquad a = \max(n + 1 - k,\ 0),
-\]
-足した塊では、すべて $+1$。
-\end{enumerate}
-\end{definition}
-表の符号の個数は、(3) の式から、手で数えたものである。下界の証明が使う補助の空間 $W_j$、$V_j$ は、下の側の評価の部に置く（定義~\ref{def:C-auxspaces}）。
-
-\begin{interpretation}[符号の進み方と、$m$ の意味]\label{int:MI-m-signs}\label{int:MI-m-shape}
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{負の方向の消え方。}$Y_j$ の負の個数は、$j = 0$ で $\varrho + 1$、$j = 1, 2$ で $\varrho$、$j = 3, 4$ で $\varrho - 1$、…、$j = m - 1, m$ で $0$。最初の一本で一つ、その後は、二本ごとに一つ、負の方向が消え、$m$ 本で定値の空間 $Y_m$ に着く（\lean{isStd_spaceY_last}）。$Y_0$ の負の方向 $\varrho + 1$ 個は、双曲平面から $\varrho$ 個、$z$ から $1$ 個（ポアンカレ写像の部の、中央の形式「$X_0$ の上で $1$、$z$ で $-p_N$」。\lean{BesselSeriesData.ratMiddle}）。
-\item \textbf{階数の関係。}$\dim Y_0 - \dim X_0 = m - 1$、$\dim X_m - \dim Y_m = 1$。上の列は、一本ごとに $t + 1$、下の列は、一本ごとに $t$ だけ、階数が増える。$m$ 本の持ち上げの後で、$X_m$ の上の形式を、一次元小さい $Y_m$ に制限して、二つの列を比べる（シーソー）。
-\item \textbf{$m$ の意味。}「$m$ を大きく取る」は、「持ち上げを何回も繰り返す」というより、「定値の空間 $X_0$ を、どれだけ大きい、定値でない空間 $Y_0$ に入れるか（次元の差 $m - 1$、負の方向 $m/2$ 個）」を決めることである。
-\item \textbf{分かっていないこと。}符号が、なぜ大事か。見えているのは、次のことだけである：定値の空間の上の保型形式は、有限個の点の上の関数で、整な構造と、大きさが、直接扱える（上の列と、$Y_m$）。定値でない空間では、無限素点の成分に、離散系列の表現を選ぶ必要があり、直接は計算できない。証明は、定値でない空間を通る下の列を、定値の空間の話に直す工夫（シーソー、三角形、補助の持ち上げ）でできている。
-\end{itemize}
-\end{interpretation}
-
-\subsection{設定（二つの定理に共通）}\label{sec:goal}
 
 二つの定理に共通の対象を置く：数と体、空間と保型形式、写像。ノルム（大きさを測るもの）は \ref{sec:stateAa} に、指数（割り切れ方を測るもの）は \ref{sec:stateAb} に置く。
 
-\subsubsection{データ}
+
+\paragraph{データ}\label{sec:goal}
+
 
 \noindent\textbf{Lean のファイル}：\src{New/Setting/Data.lean}、\src{New/NumberTheory/PrimeSums/PrimeSumRemainder.lean}、\src{New/NumberTheory/PrimeSums/LocalPrimeSums.lean}、\src{New/NumberTheory/PrimeSums/PrimeLossBounds.lean}、\src{New/UpperBound/Divisibility/PrimeLossTotals.lean}。
 
@@ -204,6 +154,41 @@ $\Phi_b \subset \Phi$ & $\tau \equiv -1 \bmod q_0$（$\forall\,\tau \in \Phi_b$�
 \]
 \end{enumerate}
 \end{definition}
+
+
+\paragraph{三つの特別な素数：定義}\label{sec:MI-primes}
+
+
+設定のデータ $D$ は、特別な素数を三つ持つ：$p_0$、$p_1$（$M = p_0p_1$）と、$p_N$。三つとも、$D$ の中で固定され、証明の全体を通して同じものを使う。何のためにあるのかと、$M$ の側が二つである理由を、Lean の定義と証明から読める範囲でまとめる（調査の報告 \texttt{study/notes/findings-level-primes.md} による。書き手は、定義と、主な主張を読んだ）。
+
+\noindent\textbf{Lean のファイル}：\src{New/Setting/Data.lean}、\src{New/NumberTheory/Levels/LevelM/ChosenPlaces.lean}、\src{New/NumberTheory/DataExistence/PrimeWindowNorms.lean}、\src{New/AutomorphicForm/FormSpaces/GoodLevelDimension.lean}。
+
+\begin{definition}[三つの素数と、その条件]\label{def:MI-primes}
+\leanhead{\lean{Data}、\lean{logLevelTarget}、\lean{Data.piNPlaces}、\lean{Selmer.offPrimeLevelIndex}、\lean{exists_prime_pair_norm}}{New/Setting/Data.lean:78、New/NumberTheory/Levels/LevelN/Size.lean:20、AutomorphicTheory/AutomorphicForm/NumberTheory/Levels/LevelN/Residues.lean:170、New/LowerBound/RegularFamily/LevelGroupOrders.lean:65、New/NumberTheory/DataExistence/PrimeWindowNorms.lean:242}
+データ $D$ は、次のものを持つ（選ぶもの。定義~\ref{def:data} の表の最後の行）。$q_2 = (q_0d)^{s + 6}$。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{$p_0$、$p_1$。}$p_0 \ne p_1$ は素数で、
+\[
+  p_i \equiv 1 \bmod q_2^2,\qquad b^{10} \le p_i \le b^{11}\qquad(i = 0, 1) .
+\]
+$M = p_0p_1$。$\pi_M \in \mathcal{O}_K$ は、$\pi_M\bar\pi_M = M$ を満たす整数。\textbf{選んだ素点}は、$E$ の素点で $\bar\pi_M$ を割るもの（各 $p_i$ の上に $f$ 個。共役の組の片方だけ）。
+\item \textbf{$p_N$。}$p_N$ は素数で、
+\[
+  p_N \equiv 1 \bmod q_2^2,\qquad \log p_N^- \;\le\; \log p_N \;\le\; \log p_N^- + \sqrt{\log b} .
+\]
+窓の下の端 $p_N^-$ は、重さの幾何平均 $\bar{w} = \exp\bigl(\tfrac1f\sum_{\tau \in \Phi}\log w(\tau)\bigr)$ と、$E$ の根判別式 $\mathrm{rd}_E$ から
+\[
+  p_N^- = \bar{w}^{\,m}\,\Bigl(\frac{M\,\mathrm{rd}_E}{2\pi}\Bigr)^{m-1}\,b^{-15/2}
+\]
+と決まる数（素数ではない。なぜこの大きさかは、解釈~\ref{int:MI-pNflow}）。$\pi_N \in \mathcal{O}_E$ は、$\pi_N\bar\pi_N = p_N$ を満たす整数。
+\[
+  P_N = \{w : w \text{ は } E \text{ の素点で } w \mid \pi_N\} .
+\]
+$p_N$ の上の素点 $w$ と、その共役 $\bar{w}$ のうち、ちょうど一つが $P_N$ に入る（\lean{Data.piNPlaces} の次の補題）。
+\item \textbf{$p$ と異なる方の、レベルの素数。}素数 $p$ について、$i(p) = 1$（$p = p_0$ のとき）、$i(p) = 0$（それ以外）と置く。$p_{i(p)}$ は、$p_0$、$p_1$ のうち、$p$ と異なる方である（$p$ がどちらでもなければ $p_0$）。良いひねりの、素数ごとの数 $r_p = 4v_p(p_{i(p)} - 1) + 2^{-p}$（定義~\ref{def:C-localexp}）で使う。
+\end{enumerate}
+\end{definition}
+(1)、(2) は、構造体 \lean{Data} の欄（\texttt{levelPrime}、\texttt{levelPrime\_injective}、\texttt{piMBar}、\texttt{N}、\texttt{piN} など）。(3) が \lean{Selmer.offPrimeLevelIndex}。
 
 \begin{interpretation}[何が根本で、何が決まるか。$x$ の役目]\label{int:MI-parameters}
 \mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}データの存在の定理（\lean{eventually_exists_data}、\lean{IsLargeScale.exists_isAdmissibleData}。\src{New/NumberTheory/DataExistence/Existence.lean}）の主張と注釈を読んだ。証明は読んでいない。「$x$ は、対象には、比 $a/b$ としてしか現れない」は、定義からの書き手の読みで、レベルや指標の定義まで、全部は確かめていない。数の制約の出どころは、解釈~\ref{int:MI-bignumbers}。}}
@@ -272,10 +257,225 @@ $p_N$ & $\log p_N \approx m\log(\bar{w}M\mathrm{rd}_E/2\pi)$ & 長い行の超�
 \[
   x \;\longrightarrow\; m \approx \sqrt{x},\ r \approx x^5 \;\longrightarrow\; f \approx x^{11} \;\longrightarrow\; q_2^2 \approx x^{O(1)} \;\longrightarrow\; \log b \ge x^{\varepsilon} \;\longrightarrow\; \text{精度 } x^{-1/2 + 6\varepsilon} .
 \]
+\textbf{なぜ、レベルの素数は、$\equiv 1 \bmod q_2^2$ でなければならないか。}（Lean の全体で、この合同条件を使う所を検索して、読んだ：\lean{N_modEq_one}、\lean{dvd_levelPrime_sub_one}、\lean{chiMLocal}、\lean{exists_char_hasWeight}、\lean{HasLiftTameOrder}、\lean{goodTuples}。）$q_2 = (q_0d)^{s+6}$ は、$E$ を含む円分体の導手 $q_1d$ の倍数である。合同条件の使い道は、二つ見つかった。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{$E$ で、完全に分解すること}（三つの素数とも）。使うのは、$\equiv 1 \bmod q_1d$ だけである。$p_N$ については、これが、見つかった使い道の全部で、分解することから、$p_N$ の上の素点が、共役の対に分かれること、剰余体が $\mathbb{F}_{p_N}$ であること、$\chi_K(p_N) = 1$（利得が $0$）が出る。
+\item \textbf{レベル $M$ の素点での、馴分岐の指標 $\omega$ が作れること}（$p_0$、$p_1$）。選んだ素点 $w$ の剰余体 $\mathbb{F}_w^\times$（位数 $p_i - 1$）の指標で、位数が $q_2^2$ のものを取り、その $q_2$ 乗を $\omega_w$ とする（位数 $q_2$）。$q_2^2 \mid p_i - 1$ は、位数 $q_2^2$ の指標が在るために要る。$q_2$ 乗にするのは、$\omega$ を、$E$ の $1$ の冪根（位数は $q_1$ を割る）の上で、自明にするためである：$q_1 \mid q_2$ なので、$x^{q_1} = 1$ なら $\omega_w(x) = 1$。こうすると、$U(1)$ のアデール点の指標で、有理点の上で自明、馴分岐の部分が $\omega^n$ のもの（持ち上げに使う指標 $\chi_M$）が、在る。良いひねりの議論（ガロア表現の側）は、この $\omega$ の位数についての条件（位数の二乗が $p_i - 1$ を割る、$3$ で割れる）を、仮定に取る。$\omega$ の位数は、良い型の定義にも入る：レベル $M$ での型のラベル（多項式）は、剰余体の中に、$1$ の $q_2$ 乗根である根を持たないものに限る。
+\end{itemize}
+だから、鎖の中の「法が $x$ の冪である」の、根本の理由は、\textbf{レベルの素数が、$E$ で完全に分解しなければならず、$E$ の導手 $q_1d$ が、$x^{11}$ の程度の大きさであること}である。二乗 $q_2^2$ と、$q_1d$ より大きい $q_2$ を使うのは、$p_0$、$p_1$ での指標 $\omega$ のためで、$p_N$ には、見つかった限り、$q_1d$ で足りる。$\omega$ の位数が、ちょうど $q_2$ である必要が在るか（もっと小さい位数で、足りるか）は、調べていない。
+
 $x_1$ の役目（長さ $x_1$ でのズレを、知られた定理で小さくする）に要るのは、$\log x_1$ が、$\log x$ の冪より大きいこと、の程度のはずで（書き手の見当）、$\log x_1 = x^{\varepsilon/6}$ という大きさは、そこからではなく、上の (2) から来ている。
 
 \textbf{どこまでが、問題の側で、どこからが、証明の側か。}$x$ と、類（$q_0$）は、問題の側。$a = xb$ の $b$ は、問題には現れない、証明の側の尺度で、両辺で打ち消して、結論には $\log b$ の冪しか残らない（解釈~\ref{int:MI-four}）。$m$ は、証明の側の数だが、結論の強さ（$1/m$）を決める、ただ一つの数である。ほかの数（$r$、$f$、$\Delta$、$x_1$、三つの素数、$\Phi_b$）は、結論には、まったく現れない：$m$ 本の持ち上げが動き、誤差が $fa(\log b)^5$ に収まるための、舞台の作りである。
 \end{interpretation}
+
+
+\paragraph{二つの列の空間と、その符号}\label{sec:MI-m-spaces}
+
+
+\noindent\textbf{Lean のファイル}：\src{New/Setting/Data.lean}、\src{New/Setting/Sizes/LiftIndices.lean}、\src{New/YoungDiagram/Indices/RowIndices.lean}、\src{New/YoungDiagram/Grids/GridNodes.lean}、\src{Representations/DiscreteSeries/YoungDiagram/General/Signs.lean}、\src{New/Setting/Sizes/Magnitudes.lean}。
+
+出てくる空間は、どれも、CM 体 $E$ の上のエルミート空間である。符号は、基底のベクトルごとの $\pm1$（無限素点によらない）で与えられる。
+
+\begin{definition}[空間の添字と符号]\label{def:MI-spaces}
+\leanhead{\lean{Data.n}、\lean{Data.X}、\lean{Data.RowIndex}、\lean{Data.basisNumber}、\lean{Data.Y}、\lean{Data.signsY}、\lean{entrySign_eq_ite}、\lean{Data.ϱ}、\lean{Data.m_eq_two_mul_varrho_add_two}、\lean{Data.r_add_one}}{New/Setting/Data.lean:231、New/Setting/Sizes/LiftIndices.lean:29、New/YoungDiagram/Indices/RowIndices.lean:59、New/YoungDiagram/Indices/RowIndices.lean:97、New/YoungDiagram/Indices/RowIndices.lean:65、New/YoungDiagram/Grids/GridNodes.lean:139、Representations/DiscreteSeries/YoungDiagram/General/Signs.lean:40、New/Setting/Sizes/LiftIndices.lean:23、New/Setting/Sizes/LiftIndices.lean:33、New/Setting/Sizes/Magnitudes.lean:502}
+設定のデータは、持ち上げの本数 $m$ と、階数 $r$ を持つ。ほかの数は、それから決める：
+\[
+  k = r + 1 - m,\qquad \varrho = \lfloor m/2\rfloor - 1,\qquad t = 5r,\qquad n_j = k + j(t + 1) .
+\]
+$m$ は偶数で、$m = 2\varrho + 2$、$r + 1 = k + m$。$E$ の上のエルミート空間 $X_j$、$Y_j$（$0 \le j \le m$）を、下の表のように置く。
+\[
+  k = \dim X_0,\qquad r = \dim Y_0,\qquad \varrho = \frac{\dim Y_0 - \dim X_0 - 1}{2} .
+\]
+\begin{center}\small
+\begin{tabular}{@{}p{0.2\linewidth}p{0.24\linewidth}p{0.46\linewidth}@{}}
+\toprule
+空間 & 次元（$E$ の上） & 符号（正の個数, 負の個数） \\
+\midrule
+$X_j$（$0 \le j \le m$） & $\dim X_j = n_j = k + j(t + 1)$ & $(n_j,\ 0)$。定値 \\
+$Y_j$（$0 \le j \le m$） & $\dim Y_j = r + jt$ & $\bigl(r + jt - \nu_j,\ \nu_j\bigr)$、$\nu_j = \bigl\lceil\tfrac{m - 1 - j}{2}\bigr\rceil$。$\nu_0 = \tfrac m2$、$\nu_m = 0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+基底と、符号の式は、次のとおり。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{$X_j$}（上の列）：符号は、すべて $+1$。
+\item \textbf{$Y_0$ の基底}：$r$ 個のベクトル。番号 $0, \dots, r - 1$ を、$e_1, \dots, e_\varrho$、$X_0$ の基底（$k$ 個）、$z$、$e^*_1, \dots, e^*_\varrho$ の順に付ける：
+\[
+  Y_0 = X_0 \oplus Ez \oplus (\text{双曲平面 } \varrho \text{ 個}),\qquad r = k + 1 + 2\varrho .
+\]
+\item \textbf{$Y_j$}（下の列）：$Y_0$ の基底に、長さ $t$ の塊を $j$ 個足したもの。符号は、番号 $n$ の基底ベクトルで
+\[
+  \varepsilon_j(n) = \begin{cases} -1 & (a + \min(a, j) \text{ が奇数}) \\ +1 & (\text{偶数}) \end{cases}\qquad a = \max(n + 1 - k,\ 0),
+\]
+足した塊では、すべて $+1$。
+\end{enumerate}
+\end{definition}
+表の符号の個数は、(3) の式から、手で数えたものである。下界の証明が使う補助の空間 $W_j$、$V_j$ は、下の側の評価の部に置く（定義~\ref{def:C-auxspaces}）。
+
+\begin{interpretation}[符号の進み方と、$m$ の意味]\label{int:MI-m-signs}\label{int:MI-m-shape}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{負の方向の消え方。}$Y_j$ の負の個数は、$j = 0$ で $\varrho + 1$、$j = 1, 2$ で $\varrho$、$j = 3, 4$ で $\varrho - 1$、…、$j = m - 1, m$ で $0$。最初の一本で一つ、その後は、二本ごとに一つ、負の方向が消え、$m$ 本で定値の空間 $Y_m$ に着く（\lean{isStd_spaceY_last}）。$Y_0$ の負の方向 $\varrho + 1$ 個は、双曲平面から $\varrho$ 個、$z$ から $1$ 個（ポアンカレ写像の部の、中央の形式「$X_0$ の上で $1$、$z$ で $-p_N$」。\lean{BesselSeriesData.ratMiddle}）。
+\item \textbf{階数の関係。}$\dim Y_0 - \dim X_0 = m - 1$、$\dim X_m - \dim Y_m = 1$。上の列は、一本ごとに $t + 1$、下の列は、一本ごとに $t$ だけ、階数が増える。$m$ 本の持ち上げの後で、$X_m$ の上の形式を、一次元小さい $Y_m$ に制限して、二つの列を比べる（シーソー）。
+\item \textbf{$m$ の意味。}「$m$ を大きく取る」は、「持ち上げを何回も繰り返す」というより、「定値の空間 $X_0$ を、どれだけ大きい、定値でない空間 $Y_0$ に入れるか（次元の差 $m - 1$、負の方向 $m/2$ 個）」を決めることである。
+\item \textbf{分かっていないこと。}符号が、なぜ大事か。見えているのは、次のことだけである：定値の空間の上の保型形式は、有限個の点の上の関数で、整な構造と、大きさが、直接扱える（上の列と、$Y_m$）。定値でない空間では、無限素点の成分に、離散系列の表現を選ぶ必要があり、直接は計算できない。証明は、定値でない空間を通る下の列を、定値の空間の話に直す工夫（シーソー、三角形、補助の持ち上げ）でできている。
+\end{itemize}
+\end{interpretation}
+
+
+\paragraph{空間と、保型形式}
+
+
+\noindent\textbf{Lean のファイル}：\src{New/Setting/Sizes/LiftIndices.lean}、\src{New/YoungDiagram/Weights/WeightColumns.lean}、\src{New/YoungDiagram/Weights/WeightParameters.lean}、\src{Representations/SchurModule/General/LinearAlgebra/SchurModule/GramMatrix.lean}、\src{AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean}、\src{New/AutomorphicForm/Spaces/Forms.lean}、\src{New/AutomorphicForm/Levels/SourceLevel.lean}、\src{New/AutomorphicForm/Levels/SourceForms.lean}、\src{New/AutomorphicForm/SourceForms/RamificationProjection.lean}、\src{New/AutomorphicForm/SourceForms/Integrality.lean}、\src{New/AutomorphicForm/Spaces/GradedLiftSpaces.lean}、\src{New/AutomorphicForm/FormSpaces/PrincipalForms.lean}、\src{New/AutomorphicForm/FormSpaces/GoodTypes.lean}、\src{New/AutomorphicForm/FormSpaces/GoodProjection.lean}。
+
+\begin{definition}[上の列の空間と、ワイル加群]\label{sub:def:forms}
+\leanhead{\lean{Data.X}、\lean{Data.columnCount}、\lean{lastEntry}、\lean{weylNormSq}、\lean{AlgForm}、\lean{FormX}}{New/Setting/Sizes/LiftIndices.lean:29、New/YoungDiagram/Weights/WeightColumns.lean:26、New/YoungDiagram/Weights/WeightParameters.lean:65、Representations/SchurModule/General/LinearAlgebra/SchurModule/GramMatrix.lean:287、AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:126、New/AutomorphicForm/Spaces/Forms.lean:33}
+$0 \le j \le m$ とする。
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $X_j = E^{n_j}$ に、標準のエルミート形式 $\langle u, v\rangle = \sum_i u_i\bar{v}_i$ を入れる（定値）。$U(X_j)$ をそのユニタリ群、
+\[
+  \Gamma_j = U(X_j)(\mathbb{Q}),\qquad G_j = U(X_j)(\mathbb{A}_f)\quad(\mathbb{A}_f \text{ は有限アデールの環})
+\]
+とする。
+\item \textbf{ヤング図形 $\kappa_X$。}$\tau \in \Phi$ ごとの図形を、列の高さと本数で決める。列の高さは、$1$ と、上の列の階数 $n_0 = k,\ n_1,\ n_2,\ \dots$ だけである（$k \ne 1$ とする）。
+\begin{center}\small
+\begin{tabular}{@{}p{0.2\linewidth}p{0.36\linewidth}p{0.34\linewidth}@{}}
+\toprule
+列の高さ $h$ & 本数 $\kappa_{X,\tau}(h)$ & 呼び名 \\
+\midrule
+$1$ & $a$（$\tau \in \Phi_a$）、$0$（$\tau \notin \Phi_a$） & 長い行（一本）を作る \\
+$n_0 = k$ & $c(\tau) = w_1(\tau) - \lfloor(k + t + 1)/2\rfloor$ & 短い行（$k$ 本）を作る \\
+$n_i$（$i \ge 1$） & $\Delta - (t + 1)$ & 段ごとに足す分 \\
+ほか & $0$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+階数 $n$ で読んだ第 $i$ 行の長さは $\ell_{\tau,i}(n) = \sum_{i < h < n}\kappa_{X,\tau}(h)$（$0 \le i < n$）：高さが $n$ 未満の列だけが入る。$n = n_j$ では
+\[
+  \ell_{\tau,i}(n_j) \;=\; \underbrace{[\,i = 0,\ \tau \in \Phi_a\,]\cdot a}_{\text{高さ } 1} \;+\; \underbrace{[\,i < k,\ j \ge 1\,]\cdot c(\tau)}_{\text{高さ } k} \;+\; \underbrace{\#\{l : 1 \le l < j,\ n_l > i\}\cdot\bigl(\Delta - (t + 1)\bigr)}_{\text{高さ } n_l}
+\]
+（$[\ \cdot\ ]$ は、条件が成り立てば $1$、そうでなければ $0$。Lean の定義 \lean{Data.columnCount} の場合分けから、手で書き直した式）。行列式のべきは $e_0(\tau) = 0$、$e_j(\tau) = \lfloor n_{j-1}/2\rfloor - w_j(\tau)$（$j \ge 1$）。
+\item $V_j$ を、$\prod_{\tau \in \Phi}GL_{n_j}(\mathbb{C})$ の、重さ $(\kappa_X, e_j)$ のワイル加群とする：$\tau$ ごとに、行の長さ $\ell_{\tau,i}(n_j)$ のヤング図形の表現に、行列式の $e_j(\tau)$ 乗を掛けたものの、テンソル積。$V_j$ は、決まった座標 $V_j = \mathbb{C}^{I_j}$ と、整数成分の正定値のグラム行列 $\mathsf{G}_j$ を持つ。$\rho_j : \prod_\tau GL_{n_j}(\mathbb{C}) \to GL(V_j)$ をその表現とし、$\Gamma_j$ は、埋め込み $\tau$ たちを通して $V_j$ に働く。
+\[
+  \|\xi\|^2 = \bar{\xi}^{\,t}\,\mathsf{G}_j\,\xi\quad(\xi \in V_j),\qquad \sigma(\xi) = (\sigma(\xi_I))_{I \in I_j}\quad(\sigma \in \mathrm{Aut}\,\mathbb{C}) .
+\]
+\item \textbf{$X_j$ の上の代数的保型形式}の空間：
+\[
+  \mathcal{A}(X_j) = \Bigl\{F : G_j \to V_j \;:\;
+  \begin{array}{l}
+  F(\gamma g) = \rho_j(\gamma)F(g)\quad(\forall\,\gamma \in \Gamma_j,\ \forall\,g \in G_j), \\[2pt]
+  \exists\,K \le G_j \text{ 開部分群}:\ F(gk) = F(g)\quad(\forall\,g \in G_j,\ \forall\,k \in K)
+  \end{array}\Bigr\} .
+\]
+\item \textbf{定値の空間一般。}(4) の式と、ゲージ（定義~\ref{def:forms} (4)）は、定値のエルミート空間と、その重さのワイル加群があれば、同じ形で定まる。下の列の最後の空間 $Y_m$ について、$\mathcal{A}(Y_m)$（群は $U(Y_m)$、値は $Y_m$ の重さのワイル加群 $V_Y$）と、そのゲージを、同じ式で定める。
+\end{enumerate}
+\end{definition}
+\begin{itemize}[leftmargin=*]
+\item \textbf{$\kappa_X$ は、$j$ によらない一つの図形}で、階数 $n_j$ では、高さが $n_j$ 未満の列だけが行の長さに入る。$X_0$（階数 $k$）では、見えるのは高さ $1$ の列だけ：$\ell_{\tau,0}(k) = a$（$\tau \in \Phi_a$）、ほかは $0$（\textbf{長い行}一本）。$X_1$ では、高さ $k$ の列が見えて、上から $k$ 本の行が約 $w(\tau)$ だけ長くなる（\textbf{短い行} $k$ 本）。その先は、どの行も $\Delta - (t + 1)$ ずつ長くなる。
+\end{itemize}
+
+\begin{definition}[レベル、源の保型形式、分岐、整]\label{def:forms}
+\leanhead{\lean{levelX}、\lean{SourceForm}、\lean{scalingGenerator}、\lean{ramifiedSourceProjection}、\lean{RamifiedSourceForm}、\lean{weylGauge}、\lean{integralRamified}}{New/AutomorphicForm/Levels/SourceLevel.lean:45、New/AutomorphicForm/Levels/SourceForms.lean:30、New/AutomorphicForm/SourceForms/RamificationProjection.lean:70、New/AutomorphicForm/SourceForms/RamificationProjection.lean:187、New/AutomorphicForm/SourceForms/RamificationProjection.lean:233、AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:138、New/AutomorphicForm/SourceForms/Integrality.lean:34}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{レベル。}$0 \le j \le m$ について
+\[
+  K_j = \bigl\{g \in G_j : g \text{ は整},\ \ g \equiv 1 \bmod w\ (\forall\,w \mid \pi_M),\ \ (g \text{ の最後の行}) \equiv (0, \dots, 0, 1) \bmod \pi_N\bigr\} .
+\]
+\item \textbf{源の保型形式}の空間：$\mathcal{A}_X = \mathcal{A}(X_0)^{K_0} = \{\varphi \in \mathcal{A}(X_0) : \varphi(gk) = \varphi(g)\ (\forall\,g \in G_0,\ k \in K_0)\}$。
+\item \textbf{分岐した源の保型形式。}$w \in P_N$ ごとに、ノルム $1$ の有限イデール $z_w$ が決まっている：$z_w$ は整、$\{w, \bar{w}\}$ の外で $1$、$w$ を法として位数 $p_N - 1$。$(R(z_w)\varphi)(g) = \varphi(g\,z_w)$（スカラー行列 $z_w$ による右移動）と置く。
+\begin{align*}
+  \mathcal{A}_X^{\mathrm{ram}} &= \Bigl\{\varphi \in \mathcal{A}_X \;:\; \sum_{i=0}^{p_N-2}R(z_w)^i\varphi = 0\ \ (\forall\,w \in P_N)\Bigr\} \\
+  &= \prod_{w \in P_N}\Bigl(1 - \frac{1}{p_N-1}\sum_{i=0}^{p_N-2}R(z_w)^i\Bigr)\,\mathcal{A}_X .
+\end{align*}
+\item \textbf{ゲージ。}素数 $p$、同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$g \in G_j$、$\xi \in V_j$ について
+\[
+  \|\xi\|_{\iota,g} = \max_{I \in I_j}\bigl|\bigl(\rho_j(g_\iota^{-1})\,\iota(\xi)\bigr)_I\bigr|_p ,
+\]
+$g_\iota \in \prod_{\tau}GL_{n_j}(\bar{\mathbb{Q}}_p)$ は、$g$ の成分に、埋め込み $x \mapsto \iota(\tau(\bar{x}))$ を当てたもの。
+\item \textbf{整な、分岐した源の保型形式}の集合：
+\[
+  \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} = \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram}} \;:\; \|\varphi(g)\|_{\iota,g} \le 1\ \ (\forall\,p,\ \forall\,\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p,\ \forall\,g \in G_0)\bigr\} .
+\]
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[下の列と、目標の保型形式]\label{def:target}
+\leanhead{\lean{Data.spaceY}、\lean{PrincipalForm}、\lean{chosenGL}、\lean{Data.e₀}、\lean{goodProjTranslate}、\lean{TargetForm}}{New/AutomorphicForm/Spaces/GradedLiftSpaces.lean:141、New/AutomorphicForm/FormSpaces/PrincipalForms.lean:41、New/AutomorphicForm/FormSpaces/GoodTypes.lean:26、New/AutomorphicForm/FormSpaces/GoodTypes.lean:59、New/AutomorphicForm/FormSpaces/GoodProjection.lean:60、New/AutomorphicForm/FormSpaces/PrincipalForms.lean:58}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $Y_0$ を、$E$ の上の階数 $r$ のエルミート空間（定値でない。符号は、データで決まる）、$Y_m$ を、$X_m$ の最後の基底を除いた、階数 $n_m - 1$ の定値のエルミート空間とする。$G(Y_m) = U(Y_m)(\mathbb{A}_f)$。
+\item $\mathcal{A}^{\mathrm{pr}}(Y_0)$ を、$U(Y_0)(\mathbb{A})$ の上の保型形式で、無限素点での型がデータで決まるパラメータ $\varsigma$、レベルが $K^{\mathrm{pr}} = \{g : g \text{ は整},\ g \equiv 1 \bmod w\ (\forall\,w \mid \pi_M)\}$ のものの空間とする（式は、ここでは書いていない）。
+\item $\bar{\mathsf G} = \prod_{w \mid \pi_M}GL_r(\mathbb{F}_w)$（有限群。$\mathbb{F}_w$ は $w$ の剰余体）。$\bar{\mathsf G}$ は $\mathcal{A}^{\mathrm{pr}}(Y_0)$ に働く。$e_0 \in \mathbb{C}[\bar{\mathsf G}]$ を、決まった中心の冪等元（良い型の冪等元の和）とする。$\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0 \in \mathbb{C}[\bar{\mathsf G}]$ と置く：$e_0$ の係数の分母を払ったもので、係数 $\tilde{e}_0(t)$（$t \in \bar{\mathsf G}$）は代数的整数である（$\tilde{e}_0$ は、$\bar{\mathsf G}$ の表現の指標から決まる元）。$s \in \bar{\mathsf G}$ について、$\tilde{e}_0\,s$ は、$s$ の作用の後に $\tilde{e}_0$ を当てる写像 $\mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{T}$。
+\item \textbf{目標の保型形式}の空間：$\mathcal{T} = e_0\,\mathcal{A}^{\mathrm{pr}}(Y_0)$。目標の次元を $d = \dim_{\mathbb{C}}\mathcal{T}$ と書く（虚二次体の素数 $d$ とは別。文脈で区別する）。
+\end{enumerate}
+\end{definition}
+
+
+\paragraph{写像}
+
+
+\noindent\textbf{Lean のファイル}：\src{New/AutomorphicForm/PoincareMap.lean}、\src{New/BesselPoincare/Map.lean}、\src{New/ThetaLift/LowerRow/RowChain.lean}、\src{New/ThetaLift/LowerRow/RowChainLift.lean}、\src{AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/PAdicGauge.lean}、\src{New/UpperBound/ProjectedPoincare.lean}。
+
+\begin{definition}[ポアンカレ写像]\label{def:poincare}
+\leanhead{\lean{poincareAt}、\lean{Data.poincare}、\lean{besselPoint}、\lean{besselForm}}{New/AutomorphicForm/PoincareMap.lean:84、New/BesselPoincare/Map.lean:98、New/BesselPoincare/Map.lean:49、New/BesselPoincare/Map.lean:49}
+$g \in G_\infty(Y_0)$（$Y_0$ のユニタリ群の実の点）と、線形形式 $t \in V_0^{\vee} = \mathrm{Hom}_{\mathbb{C}}(V_0, \mathbb{C})$ について、線形写像
+\[
+  \mathcal{P}_{g,t} \;:\; \mathcal{A}_X \to \mathcal{A}^{\mathrm{pr}}(Y_0)
+\]
+が決まる（ポアンカレ級数。構成は、この文書では書かない）。決まった組 $(g_{\mathrm{B}}, t_{\mathrm{B}})$（ベッセル周期から決まる点と線形形式）について $\mathcal{P} = \mathcal{P}_{g_{\mathrm{B}}, t_{\mathrm{B}}}$ と書く。
+\end{definition}
+
+\begin{definition}[下の反復持ち上げ、共役のノルム]\label{def:lower}
+\leanhead{\lean{Data.lowerChain}、\lean{Data.Θ}、\lean{LevelPlaces.LevelForm.normSqAt}}{New/ThetaLift/LowerRow/RowChain.lean:162、New/ThetaLift/LowerRow/RowChainLift.lean:28、AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/PAdicGauge.lean:400}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $\Theta_1 : \mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)$ を、下の列 $Y_0 \to Y_1 \to \cdots \to Y_m$ に沿って、（ひねらない）テータ持ち上げを $m$ 回合成した線形写像とする（構成は、この文書では書かない）。$\mathcal{A}(Y_m)$ は、$Y_m$ の上の代数的保型形式の空間（定義~\ref{sub:def:forms} (4) と同じ形。値は、$Y_m$ の重さのワイル加群 $V_Y$）。
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[目標への写像]\label{def:maps}
+\leanhead{\lean{projectedPoincareAt}}{New/UpperBound/ProjectedPoincare.lean:32}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $c_{\mathrm{ss}} \in \mathbb{C}^\times$ を、シーソーのスケール（定義~\ref{def:css}）の一つとする。Lean では、スケールは、写像と定理の引数（仮定）である：定理 A(a)、A(b) は、\textbf{すべての}シーソーのスケールについて成り立つ。存在は、シーソー恒等式（定理~\ref{thm:seesaw}）。
+\item $s \in \bar{\mathsf G}$ について、\textbf{目標への写像}：
+\[
+  s\mathfrak{p} : \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T},\qquad s\mathfrak{p}\,\varphi = \tilde{e}_0\,s\,\bigl(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi\bigr) .
+\]
+Lean の定義は、任意の点 $g$、線形形式 $t$、数 $c \in \mathbb{C}^\times$ についての写像 $\varphi \mapsto \tilde{e}_0\,s\,(c^{-1}\mathcal{P}_{g,t}\varphi)$ である（\lean{projectedPoincareAt}）。定理 A は、$c$ が $(g, t)$ についてのシーソーのスケールなら、どの $(g, t)$ でも成り立つ。この文書では、主不等式で使う $(g_{\mathrm{B}}, t_{\mathrm{B}})$ の場合で書く。
+\end{enumerate}
+\end{definition}
+
+\begin{interpretation}[$\mathrm{gain}_p$ の行き先。前の形の定数 $c_B$]\label{int:cB}
+二つの定理は、同じ写像 $s\mathfrak{p}$ について、同じ数 $\mathrm{gain}_p$ を、別の側で言う。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{大きさ}（定理 A(a)）：$\|\Theta_1(s\mathfrak{p}\,\varphi)\|_{2,\sigma}^2$ の上界に、$+2\sum_{p}\mathrm{gain}_p\log p$ が入る（大きい）。
+\item \textbf{割り切れ方}（定理 A(b)）：素数 $p$ ごとに、$s\mathfrak{p}\,\varphi$ は、ほぼ $p^{g_p}$ で割り切れる（$p^{-g_p}\cdot s\mathfrak{p}\,\varphi$ が、余長の小さい範囲で整）。
+\end{itemize}
+二つが打ち消すのは、主不等式の証明の中で、素数についての和を取るときである：$\sum_p(\mathrm{gain}_p - g_p)\log p \le fa(\log b)^3 + b$（\lean{sum_gain_mul_log_sub_sum_gainExponent_mul_log_le}）。
+
+\textbf{前の形。}以前の Lean は、正の有理数 $c_B = \prod_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}p^{-g_p}$ を掛けた写像 $c_B\cdot s\mathfrak{p}$（「正規化したポアンカレ写像」）で、二つの定理を述べていた：$c_B$ を掛けると、大きさは $c_B^2$ 倍になって $\mathrm{gain}_p$ の項が消え、$|c_B|_p = p^{g_p}$ なので、整のままである。あらかじめ打ち消してから述べる形だった。今の形は、打ち消す前の量をそのまま述べ、割り切れる分は、負になりうる指数（定義~\ref{def:index}）で持つ。$c_B$ を掛けた版は、主不等式が使わないので、Lean から消した。
+
+\textbf{$\#\bar{\mathsf G}$。}$\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0$ の中の $\#\bar{\mathsf G}$ は、$e_0$ の係数の分母を払うためのもので、有限素点の側の事情である。大きさの側では、その分だけ損をしている（補題~\ref{lem:goodproj} の $(\#\bar{\mathsf G})^4$）。$c_{\mathrm{ss}}$ は、$0$ でない複素数というだけなので、同じようには扱えない（解釈~\ref{int:cssuse}）。
+\end{interpretation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth]
+\node (x0) at (0,0) {$X_0$};
+\node (xm) at (74,0) {$X_m$};
+\node (y0) at (0,-26) {$Y_0$};
+\node (ym) at (74,-26) {$Y_m$};
+\draw[->] (x0) -- node[above] {上の反復持ち上げ（定値の群だけ）} (xm);
+\draw[->] (y0) -- node[below] {下の反復持ち上げ $\Theta_1$（定値でない群を通る）} (ym);
+\draw[->] (x0) -- node[left] {$s\mathfrak{p}$} (y0);
+\draw[->] (xm) -- node[right] {制限} (ym);
+\node[anchor=east] at (-4,0) {源 $\mathcal{A}_X^{\mathrm{ram}} \ni \varphi$};
+\node[anchor=east] at (-4,-26) {目標 $\mathcal{T}$};
+\node[anchor=west] at (78,-26) {ノルムは、ここで測る};
+\end{tikzpicture}
+\caption{定理 A に出てくる空間と写像。定理が測るのは、$\varphi$ を、下へ送ってから右へ送ったもの $\Theta_1(s\mathfrak{p}\,\varphi)$ のノルムである。}\label{fig:square}
+\end{figure}
+
+
+\paragraph{量：大きさ、割り切れ方、利得}
 
 \begin{definition}[主な量]\label{def:quantities}
 \leanhead{\lean{jetSize}、\lean{primeSum}、\lean{mainAmount}、\lean{mainPrimeSum}、\lean{totalRemainder}}{New/Setting/Data.lean:264、New/Setting/Data.lean:261、New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:73、New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:73、New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:79}
@@ -510,186 +710,8 @@ $m$ & ズレを、どこまで強く抑えられるか。$\mathrm{rem}$ には�
 \textbf{$G$ と $\hat{G}$ が違う理由。}$G$ は実数だが、「$p^{g}$ で割り切れる」の指数は整数である。また、実際の割り切れ方は、$\mathrm{gain}_p$ より、損 $\mathrm{err}_p$ の分だけ少ない。だから、$g_p = \lfloor\mathrm{gain}_p - \mathrm{err}_p\rfloor$、$\hat{G} = \sum_pg_p\log p$ で、差 $G - \hat{G}$ が、誤差として残る（$\sum_p(\mathrm{gain}_p - g_p)\log p \le fa(\log b)^3 + b$）。
 \end{interpretation}
 
-\subsubsection{空間と、保型形式}
 
-\noindent\textbf{Lean のファイル}：\src{New/Setting/Sizes/LiftIndices.lean}、\src{New/YoungDiagram/Weights/WeightColumns.lean}、\src{New/YoungDiagram/Weights/WeightParameters.lean}、\src{Representations/SchurModule/General/LinearAlgebra/SchurModule/GramMatrix.lean}、\src{AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean}、\src{New/AutomorphicForm/Spaces/Forms.lean}、\src{New/AutomorphicForm/Levels/SourceLevel.lean}、\src{New/AutomorphicForm/Levels/SourceForms.lean}、\src{New/AutomorphicForm/SourceForms/RamificationProjection.lean}、\src{New/AutomorphicForm/SourceForms/Integrality.lean}、\src{New/AutomorphicForm/Spaces/GradedLiftSpaces.lean}、\src{New/AutomorphicForm/FormSpaces/PrincipalForms.lean}、\src{New/AutomorphicForm/FormSpaces/GoodTypes.lean}、\src{New/AutomorphicForm/FormSpaces/GoodProjection.lean}。
-
-\begin{definition}[上の列の空間と、ワイル加群]\label{sub:def:forms}
-\leanhead{\lean{Data.X}、\lean{Data.columnCount}、\lean{lastEntry}、\lean{weylNormSq}、\lean{AlgForm}、\lean{FormX}}{New/Setting/Sizes/LiftIndices.lean:29、New/YoungDiagram/Weights/WeightColumns.lean:26、New/YoungDiagram/Weights/WeightParameters.lean:65、Representations/SchurModule/General/LinearAlgebra/SchurModule/GramMatrix.lean:287、AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:126、New/AutomorphicForm/Spaces/Forms.lean:33}
-$0 \le j \le m$ とする。
-\begin{enumerate}[label=(\arabic*),nosep]
-\item $X_j = E^{n_j}$ に、標準のエルミート形式 $\langle u, v\rangle = \sum_i u_i\bar{v}_i$ を入れる（定値）。$U(X_j)$ をそのユニタリ群、
-\[
-  \Gamma_j = U(X_j)(\mathbb{Q}),\qquad G_j = U(X_j)(\mathbb{A}_f)\quad(\mathbb{A}_f \text{ は有限アデールの環})
-\]
-とする。
-\item \textbf{ヤング図形 $\kappa_X$。}$\tau \in \Phi$ ごとの図形を、列の高さと本数で決める。列の高さは、$1$ と、上の列の階数 $n_0 = k,\ n_1,\ n_2,\ \dots$ だけである（$k \ne 1$ とする）。
-\begin{center}\small
-\begin{tabular}{@{}p{0.2\linewidth}p{0.36\linewidth}p{0.34\linewidth}@{}}
-\toprule
-列の高さ $h$ & 本数 $\kappa_{X,\tau}(h)$ & 呼び名 \\
-\midrule
-$1$ & $a$（$\tau \in \Phi_a$）、$0$（$\tau \notin \Phi_a$） & 長い行（一本）を作る \\
-$n_0 = k$ & $c(\tau) = w_1(\tau) - \lfloor(k + t + 1)/2\rfloor$ & 短い行（$k$ 本）を作る \\
-$n_i$（$i \ge 1$） & $\Delta - (t + 1)$ & 段ごとに足す分 \\
-ほか & $0$ & \\
-\bottomrule
-\end{tabular}
-\end{center}
-階数 $n$ で読んだ第 $i$ 行の長さは $\ell_{\tau,i}(n) = \sum_{i < h < n}\kappa_{X,\tau}(h)$（$0 \le i < n$）：高さが $n$ 未満の列だけが入る。$n = n_j$ では
-\[
-  \ell_{\tau,i}(n_j) \;=\; \underbrace{[\,i = 0,\ \tau \in \Phi_a\,]\cdot a}_{\text{高さ } 1} \;+\; \underbrace{[\,i < k,\ j \ge 1\,]\cdot c(\tau)}_{\text{高さ } k} \;+\; \underbrace{\#\{l : 1 \le l < j,\ n_l > i\}\cdot\bigl(\Delta - (t + 1)\bigr)}_{\text{高さ } n_l}
-\]
-（$[\ \cdot\ ]$ は、条件が成り立てば $1$、そうでなければ $0$。Lean の定義 \lean{Data.columnCount} の場合分けから、手で書き直した式）。行列式のべきは $e_0(\tau) = 0$、$e_j(\tau) = \lfloor n_{j-1}/2\rfloor - w_j(\tau)$（$j \ge 1$）。
-\item $V_j$ を、$\prod_{\tau \in \Phi}GL_{n_j}(\mathbb{C})$ の、重さ $(\kappa_X, e_j)$ のワイル加群とする：$\tau$ ごとに、行の長さ $\ell_{\tau,i}(n_j)$ のヤング図形の表現に、行列式の $e_j(\tau)$ 乗を掛けたものの、テンソル積。$V_j$ は、決まった座標 $V_j = \mathbb{C}^{I_j}$ と、整数成分の正定値のグラム行列 $\mathsf{G}_j$ を持つ。$\rho_j : \prod_\tau GL_{n_j}(\mathbb{C}) \to GL(V_j)$ をその表現とし、$\Gamma_j$ は、埋め込み $\tau$ たちを通して $V_j$ に働く。
-\[
-  \|\xi\|^2 = \bar{\xi}^{\,t}\,\mathsf{G}_j\,\xi\quad(\xi \in V_j),\qquad \sigma(\xi) = (\sigma(\xi_I))_{I \in I_j}\quad(\sigma \in \mathrm{Aut}\,\mathbb{C}) .
-\]
-\item \textbf{$X_j$ の上の代数的保型形式}の空間：
-\[
-  \mathcal{A}(X_j) = \Bigl\{F : G_j \to V_j \;:\;
-  \begin{array}{l}
-  F(\gamma g) = \rho_j(\gamma)F(g)\quad(\forall\,\gamma \in \Gamma_j,\ \forall\,g \in G_j), \\[2pt]
-  \exists\,K \le G_j \text{ 開部分群}:\ F(gk) = F(g)\quad(\forall\,g \in G_j,\ \forall\,k \in K)
-  \end{array}\Bigr\} .
-\]
-\item \textbf{定値の空間一般。}(4) の式と、ゲージ（定義~\ref{def:forms} (4)）は、定値のエルミート空間と、その重さのワイル加群があれば、同じ形で定まる。下の列の最後の空間 $Y_m$ について、$\mathcal{A}(Y_m)$（群は $U(Y_m)$、値は $Y_m$ の重さのワイル加群 $V_Y$）と、そのゲージを、同じ式で定める。
-\end{enumerate}
-\end{definition}
-\begin{itemize}[leftmargin=*]
-\item \textbf{$\kappa_X$ は、$j$ によらない一つの図形}で、階数 $n_j$ では、高さが $n_j$ 未満の列だけが行の長さに入る。$X_0$（階数 $k$）では、見えるのは高さ $1$ の列だけ：$\ell_{\tau,0}(k) = a$（$\tau \in \Phi_a$）、ほかは $0$（\textbf{長い行}一本）。$X_1$ では、高さ $k$ の列が見えて、上から $k$ 本の行が約 $w(\tau)$ だけ長くなる（\textbf{短い行} $k$ 本）。その先は、どの行も $\Delta - (t + 1)$ ずつ長くなる。
-\end{itemize}
-
-\begin{definition}[レベル、源の保型形式、分岐、整]\label{def:forms}
-\leanhead{\lean{levelX}、\lean{SourceForm}、\lean{scalingGenerator}、\lean{ramifiedSourceProjection}、\lean{RamifiedSourceForm}、\lean{weylGauge}、\lean{integralRamified}}{New/AutomorphicForm/Levels/SourceLevel.lean:45、New/AutomorphicForm/Levels/SourceForms.lean:30、New/AutomorphicForm/SourceForms/RamificationProjection.lean:70、New/AutomorphicForm/SourceForms/RamificationProjection.lean:187、New/AutomorphicForm/SourceForms/RamificationProjection.lean:233、AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:138、New/AutomorphicForm/SourceForms/Integrality.lean:34}
-\begin{enumerate}[label=(\arabic*),nosep]
-\item \textbf{レベル。}$0 \le j \le m$ について
-\[
-  K_j = \bigl\{g \in G_j : g \text{ は整},\ \ g \equiv 1 \bmod w\ (\forall\,w \mid \pi_M),\ \ (g \text{ の最後の行}) \equiv (0, \dots, 0, 1) \bmod \pi_N\bigr\} .
-\]
-\item \textbf{源の保型形式}の空間：$\mathcal{A}_X = \mathcal{A}(X_0)^{K_0} = \{\varphi \in \mathcal{A}(X_0) : \varphi(gk) = \varphi(g)\ (\forall\,g \in G_0,\ k \in K_0)\}$。
-\item \textbf{分岐した源の保型形式。}$w \in P_N$ ごとに、ノルム $1$ の有限イデール $z_w$ が決まっている：$z_w$ は整、$\{w, \bar{w}\}$ の外で $1$、$w$ を法として位数 $p_N - 1$。$(R(z_w)\varphi)(g) = \varphi(g\,z_w)$（スカラー行列 $z_w$ による右移動）と置く。
-\begin{align*}
-  \mathcal{A}_X^{\mathrm{ram}} &= \Bigl\{\varphi \in \mathcal{A}_X \;:\; \sum_{i=0}^{p_N-2}R(z_w)^i\varphi = 0\ \ (\forall\,w \in P_N)\Bigr\} \\
-  &= \prod_{w \in P_N}\Bigl(1 - \frac{1}{p_N-1}\sum_{i=0}^{p_N-2}R(z_w)^i\Bigr)\,\mathcal{A}_X .
-\end{align*}
-\item \textbf{ゲージ。}素数 $p$、同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$g \in G_j$、$\xi \in V_j$ について
-\[
-  \|\xi\|_{\iota,g} = \max_{I \in I_j}\bigl|\bigl(\rho_j(g_\iota^{-1})\,\iota(\xi)\bigr)_I\bigr|_p ,
-\]
-$g_\iota \in \prod_{\tau}GL_{n_j}(\bar{\mathbb{Q}}_p)$ は、$g$ の成分に、埋め込み $x \mapsto \iota(\tau(\bar{x}))$ を当てたもの。
-\item \textbf{整な、分岐した源の保型形式}の集合：
-\[
-  \mathcal{A}_X^{\mathrm{ram},\mathrm{int}} = \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram}} \;:\; \|\varphi(g)\|_{\iota,g} \le 1\ \ (\forall\,p,\ \forall\,\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p,\ \forall\,g \in G_0)\bigr\} .
-\]
-\end{enumerate}
-\end{definition}
-
-\begin{definition}[下の列と、目標の保型形式]\label{def:target}
-\leanhead{\lean{Data.spaceY}、\lean{PrincipalForm}、\lean{chosenGL}、\lean{Data.e₀}、\lean{goodProjTranslate}、\lean{TargetForm}}{New/AutomorphicForm/Spaces/GradedLiftSpaces.lean:141、New/AutomorphicForm/FormSpaces/PrincipalForms.lean:41、New/AutomorphicForm/FormSpaces/GoodTypes.lean:26、New/AutomorphicForm/FormSpaces/GoodTypes.lean:59、New/AutomorphicForm/FormSpaces/GoodProjection.lean:60、New/AutomorphicForm/FormSpaces/PrincipalForms.lean:58}
-\begin{enumerate}[label=(\arabic*),nosep]
-\item $Y_0$ を、$E$ の上の階数 $r$ のエルミート空間（定値でない。符号は、データで決まる）、$Y_m$ を、$X_m$ の最後の基底を除いた、階数 $n_m - 1$ の定値のエルミート空間とする。$G(Y_m) = U(Y_m)(\mathbb{A}_f)$。
-\item $\mathcal{A}^{\mathrm{pr}}(Y_0)$ を、$U(Y_0)(\mathbb{A})$ の上の保型形式で、無限素点での型がデータで決まるパラメータ $\varsigma$、レベルが $K^{\mathrm{pr}} = \{g : g \text{ は整},\ g \equiv 1 \bmod w\ (\forall\,w \mid \pi_M)\}$ のものの空間とする（式は、ここでは書いていない）。
-\item $\bar{\mathsf G} = \prod_{w \mid \pi_M}GL_r(\mathbb{F}_w)$（有限群。$\mathbb{F}_w$ は $w$ の剰余体）。$\bar{\mathsf G}$ は $\mathcal{A}^{\mathrm{pr}}(Y_0)$ に働く。$e_0 \in \mathbb{C}[\bar{\mathsf G}]$ を、決まった中心の冪等元（良い型の冪等元の和）とする。$\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0 \in \mathbb{C}[\bar{\mathsf G}]$ と置く：$e_0$ の係数の分母を払ったもので、係数 $\tilde{e}_0(t)$（$t \in \bar{\mathsf G}$）は代数的整数である（$\tilde{e}_0$ は、$\bar{\mathsf G}$ の表現の指標から決まる元）。$s \in \bar{\mathsf G}$ について、$\tilde{e}_0\,s$ は、$s$ の作用の後に $\tilde{e}_0$ を当てる写像 $\mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{T}$。
-\item \textbf{目標の保型形式}の空間：$\mathcal{T} = e_0\,\mathcal{A}^{\mathrm{pr}}(Y_0)$。目標の次元を $d = \dim_{\mathbb{C}}\mathcal{T}$ と書く（虚二次体の素数 $d$ とは別。文脈で区別する）。
-\end{enumerate}
-\end{definition}
-
-\subsubsection{写像}
-
-\noindent\textbf{Lean のファイル}：\src{New/AutomorphicForm/PoincareMap.lean}、\src{New/BesselPoincare/Map.lean}、\src{New/ThetaLift/LowerRow/RowChain.lean}、\src{New/ThetaLift/LowerRow/RowChainLift.lean}、\src{AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/PAdicGauge.lean}、\src{New/UpperBound/ProjectedPoincare.lean}。
-
-\begin{definition}[ポアンカレ写像]\label{def:poincare}
-\leanhead{\lean{poincareAt}、\lean{Data.poincare}、\lean{besselPoint}、\lean{besselForm}}{New/AutomorphicForm/PoincareMap.lean:84、New/BesselPoincare/Map.lean:98、New/BesselPoincare/Map.lean:49、New/BesselPoincare/Map.lean:49}
-$g \in G_\infty(Y_0)$（$Y_0$ のユニタリ群の実の点）と、線形形式 $t \in V_0^{\vee} = \mathrm{Hom}_{\mathbb{C}}(V_0, \mathbb{C})$ について、線形写像
-\[
-  \mathcal{P}_{g,t} \;:\; \mathcal{A}_X \to \mathcal{A}^{\mathrm{pr}}(Y_0)
-\]
-が決まる（ポアンカレ級数。構成は、この文書では書かない）。決まった組 $(g_{\mathrm{B}}, t_{\mathrm{B}})$（ベッセル周期から決まる点と線形形式）について $\mathcal{P} = \mathcal{P}_{g_{\mathrm{B}}, t_{\mathrm{B}}}$ と書く。
-\end{definition}
-
-\begin{definition}[下の反復持ち上げ、共役のノルム]\label{def:lower}
-\leanhead{\lean{Data.lowerChain}、\lean{Data.Θ}、\lean{LevelPlaces.LevelForm.normSqAt}}{New/ThetaLift/LowerRow/RowChain.lean:162、New/ThetaLift/LowerRow/RowChainLift.lean:28、AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/PAdicGauge.lean:400}
-\begin{enumerate}[label=(\arabic*),nosep]
-\item $\Theta_1 : \mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)$ を、下の列 $Y_0 \to Y_1 \to \cdots \to Y_m$ に沿って、（ひねらない）テータ持ち上げを $m$ 回合成した線形写像とする（構成は、この文書では書かない）。$\mathcal{A}(Y_m)$ は、$Y_m$ の上の代数的保型形式の空間（定義~\ref{sub:def:forms} (4) と同じ形。値は、$Y_m$ の重さのワイル加群 $V_Y$）。
-\end{enumerate}
-\end{definition}
-
-\begin{definition}[目標への写像]\label{def:maps}
-\leanhead{\lean{projectedPoincareAt}}{New/UpperBound/ProjectedPoincare.lean:32}
-\begin{enumerate}[label=(\arabic*),nosep]
-\item $c_{\mathrm{ss}} \in \mathbb{C}^\times$ を、シーソーのスケール（定義~\ref{def:css}）の一つとする。Lean では、スケールは、写像と定理の引数（仮定）である：定理 A(a)、A(b) は、\textbf{すべての}シーソーのスケールについて成り立つ。存在は、シーソー恒等式（定理~\ref{thm:seesaw}）。
-\item $s \in \bar{\mathsf G}$ について、\textbf{目標への写像}：
-\[
-  s\mathfrak{p} : \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T},\qquad s\mathfrak{p}\,\varphi = \tilde{e}_0\,s\,\bigl(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi\bigr) .
-\]
-Lean の定義は、任意の点 $g$、線形形式 $t$、数 $c \in \mathbb{C}^\times$ についての写像 $\varphi \mapsto \tilde{e}_0\,s\,(c^{-1}\mathcal{P}_{g,t}\varphi)$ である（\lean{projectedPoincareAt}）。定理 A は、$c$ が $(g, t)$ についてのシーソーのスケールなら、どの $(g, t)$ でも成り立つ。この文書では、主不等式で使う $(g_{\mathrm{B}}, t_{\mathrm{B}})$ の場合で書く。
-\end{enumerate}
-\end{definition}
-
-\begin{interpretation}[$\mathrm{gain}_p$ の行き先。前の形の定数 $c_B$]\label{int:cB}
-二つの定理は、同じ写像 $s\mathfrak{p}$ について、同じ数 $\mathrm{gain}_p$ を、別の側で言う。
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{大きさ}（定理 A(a)）：$\|\Theta_1(s\mathfrak{p}\,\varphi)\|_{2,\sigma}^2$ の上界に、$+2\sum_{p}\mathrm{gain}_p\log p$ が入る（大きい）。
-\item \textbf{割り切れ方}（定理 A(b)）：素数 $p$ ごとに、$s\mathfrak{p}\,\varphi$ は、ほぼ $p^{g_p}$ で割り切れる（$p^{-g_p}\cdot s\mathfrak{p}\,\varphi$ が、余長の小さい範囲で整）。
-\end{itemize}
-二つが打ち消すのは、主不等式の証明の中で、素数についての和を取るときである：$\sum_p(\mathrm{gain}_p - g_p)\log p \le fa(\log b)^3 + b$（\lean{sum_gain_mul_log_sub_sum_gainExponent_mul_log_le}）。
-
-\textbf{前の形。}以前の Lean は、正の有理数 $c_B = \prod_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}p^{-g_p}$ を掛けた写像 $c_B\cdot s\mathfrak{p}$（「正規化したポアンカレ写像」）で、二つの定理を述べていた：$c_B$ を掛けると、大きさは $c_B^2$ 倍になって $\mathrm{gain}_p$ の項が消え、$|c_B|_p = p^{g_p}$ なので、整のままである。あらかじめ打ち消してから述べる形だった。今の形は、打ち消す前の量をそのまま述べ、割り切れる分は、負になりうる指数（定義~\ref{def:index}）で持つ。$c_B$ を掛けた版は、主不等式が使わないので、Lean から消した。
-
-\textbf{$\#\bar{\mathsf G}$。}$\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0$ の中の $\#\bar{\mathsf G}$ は、$e_0$ の係数の分母を払うためのもので、有限素点の側の事情である。大きさの側では、その分だけ損をしている（補題~\ref{lem:goodproj} の $(\#\bar{\mathsf G})^4$）。$c_{\mathrm{ss}}$ は、$0$ でない複素数というだけなので、同じようには扱えない（解釈~\ref{int:cssuse}）。
-\end{interpretation}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth]
-\node (x0) at (0,0) {$X_0$};
-\node (xm) at (74,0) {$X_m$};
-\node (y0) at (0,-26) {$Y_0$};
-\node (ym) at (74,-26) {$Y_m$};
-\draw[->] (x0) -- node[above] {上の反復持ち上げ（定値の群だけ）} (xm);
-\draw[->] (y0) -- node[below] {下の反復持ち上げ $\Theta_1$（定値でない群を通る）} (ym);
-\draw[->] (x0) -- node[left] {$s\mathfrak{p}$} (y0);
-\draw[->] (xm) -- node[right] {制限} (ym);
-\node[anchor=east] at (-4,0) {源 $\mathcal{A}_X^{\mathrm{ram}} \ni \varphi$};
-\node[anchor=east] at (-4,-26) {目標 $\mathcal{T}$};
-\node[anchor=west] at (78,-26) {ノルムは、ここで測る};
-\end{tikzpicture}
-\caption{定理 A に出てくる空間と写像。定理が測るのは、$\varphi$ を、下へ送ってから右へ送ったもの $\Theta_1(s\mathfrak{p}\,\varphi)$ のノルムである。}\label{fig:square}
-\end{figure}
-
-\subsection{三つの特別な素数}\label{sec:MI-primes}
-
-設定のデータ $D$ は、特別な素数を三つ持つ：$p_0$、$p_1$（$M = p_0p_1$）と、$p_N$。三つとも、$D$ の中で固定され、証明の全体を通して同じものを使う。何のためにあるのかと、$M$ の側が二つである理由を、Lean の定義と証明から読める範囲でまとめる（調査の報告 \texttt{study/notes/findings-level-primes.md} による。書き手は、定義と、主な主張を読んだ）。
-
-\noindent\textbf{Lean のファイル}：\src{New/Setting/Data.lean}、\src{New/NumberTheory/Levels/LevelM/ChosenPlaces.lean}、\src{New/NumberTheory/DataExistence/PrimeWindowNorms.lean}、\src{New/AutomorphicForm/FormSpaces/GoodLevelDimension.lean}。
-
-\begin{definition}[三つの素数と、その条件]\label{def:MI-primes}
-\leanhead{\lean{Data}、\lean{logLevelTarget}、\lean{Data.piNPlaces}、\lean{Selmer.offPrimeLevelIndex}、\lean{exists_prime_pair_norm}}{New/Setting/Data.lean:78、New/NumberTheory/Levels/LevelN/Size.lean:20、AutomorphicTheory/AutomorphicForm/NumberTheory/Levels/LevelN/Residues.lean:170、New/LowerBound/RegularFamily/LevelGroupOrders.lean:65、New/NumberTheory/DataExistence/PrimeWindowNorms.lean:242}
-データ $D$ は、次のものを持つ（選ぶもの。定義~\ref{def:data} の表の最後の行）。$q_2 = (q_0d)^{s + 6}$。
-\begin{enumerate}[label=(\arabic*),nosep]
-\item \textbf{$p_0$、$p_1$。}$p_0 \ne p_1$ は素数で、
-\[
-  p_i \equiv 1 \bmod q_2^2,\qquad b^{10} \le p_i \le b^{11}\qquad(i = 0, 1) .
-\]
-$M = p_0p_1$。$\pi_M \in \mathcal{O}_K$ は、$\pi_M\bar\pi_M = M$ を満たす整数。\textbf{選んだ素点}は、$E$ の素点で $\bar\pi_M$ を割るもの（各 $p_i$ の上に $f$ 個。共役の組の片方だけ）。
-\item \textbf{$p_N$。}$p_N$ は素数で、
-\[
-  p_N \equiv 1 \bmod q_2^2,\qquad \log p_N^- \;\le\; \log p_N \;\le\; \log p_N^- + \sqrt{\log b} .
-\]
-窓の下の端 $p_N^-$ は、重さの幾何平均 $\bar{w} = \exp\bigl(\tfrac1f\sum_{\tau \in \Phi}\log w(\tau)\bigr)$ と、$E$ の根判別式 $\mathrm{rd}_E$ から
-\[
-  p_N^- = \bar{w}^{\,m}\,\Bigl(\frac{M\,\mathrm{rd}_E}{2\pi}\Bigr)^{m-1}\,b^{-15/2}
-\]
-と決まる数（素数ではない。なぜこの大きさかは、解釈~\ref{int:MI-pNflow}）。$\pi_N \in \mathcal{O}_E$ は、$\pi_N\bar\pi_N = p_N$ を満たす整数。
-\[
-  P_N = \{w : w \text{ は } E \text{ の素点で } w \mid \pi_N\} .
-\]
-$p_N$ の上の素点 $w$ と、その共役 $\bar{w}$ のうち、ちょうど一つが $P_N$ に入る（\lean{Data.piNPlaces} の次の補題）。
-\item \textbf{$p$ と異なる方の、レベルの素数。}素数 $p$ について、$i(p) = 1$（$p = p_0$ のとき）、$i(p) = 0$（それ以外）と置く。$p_{i(p)}$ は、$p_0$、$p_1$ のうち、$p$ と異なる方である（$p$ がどちらでもなければ $p_0$）。良いひねりの、素数ごとの数 $r_p = 4v_p(p_{i(p)} - 1) + 2^{-p}$（定義~\ref{def:C-localexp}）で使う。
-\end{enumerate}
-\end{definition}
-(1)、(2) は、構造体 \lean{Data} の欄（\texttt{levelPrime}、\texttt{levelPrime\_injective}、\texttt{piMBar}、\texttt{N}、\texttt{piN} など）。(3) が \lean{Selmer.offPrimeLevelIndex}。
+\paragraph{三つの特別な素数：役目}
 
 \begin{interpretation}[それぞれの役目]\label{int:MI-primes}
 \begin{center}\small

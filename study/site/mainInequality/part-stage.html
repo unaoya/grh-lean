@@ -3,10 +3,849 @@
 <title>1 舞台 — 主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</a><ol><li><a href="part-stage.html" class="cur"><span class="no">1</span>舞台</a><ol><li><a href="sec-MI-m-spaces.html" class=""><span class="no">1.1</span>二つの列の空間と、その符号</a></li><li><a href="sec-goal.html" class=""><span class="no">1.2</span>設定（二つの定理に共通）</a></li><li><a href="sec-MI-primes.html" class=""><span class="no">1.3</span>三つの特別な素数</a></li></ol></li><li><a href="part-assembly.html" class=""><span class="no">2</span>筋：不等式を組み立てる</a></li><li><a href="part-tools.html" class=""><span class="no">3</span>根拠の定理：道具</a></li><li><a href="part-B.html" class=""><span class="no">4</span>短いベクトルを張る：定理 B と、ポアンカレ写像</a></li><li><a href="part-A.html" class=""><span class="no">5</span>長さ：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">6</span>指数：定理 A(b)</a></li><li><a href="part-C.html" class=""><span class="no">7</span>体積：等式と、下界</a></li><li><a href="part-twists.html" class=""><span class="no">8</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">9</span>補うベクトル：補助の形式</a></li><li><a href="part-notes.html" class=""><span class="no">10</span>補足：説明と、考えている途中のこと</a></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</a><ol><li><a href="part-stage.html" class="cur"><span class="no">1</span>舞台</a></li><li><a href="part-assembly.html" class=""><span class="no">2</span>筋：不等式を組み立てる</a></li><li><a href="part-tools.html" class=""><span class="no">3</span>根拠の定理：道具</a></li><li><a href="part-B.html" class=""><span class="no">4</span>短いベクトルを張る：定理 B と、ポアンカレ写像</a></li><li><a href="part-A.html" class=""><span class="no">5</span>長さ：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">6</span>指数：定理 A(b)</a></li><li><a href="part-C.html" class=""><span class="no">7</span>体積：等式と、下界</a></li><li><a href="part-twists.html" class=""><span class="no">8</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">9</span>補うベクトル：補助の形式</a></li><li><a href="part-notes.html" class=""><span class="no">10</span>補足：説明と、考えている途中のこと</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a></div>
 <h1 id="part:stage"><span class="secno" data-lv="0">1</span> 舞台</h1>
 <p><span class="anchor"></span></p>
 <p>体、空間、保型形式、写像、数、特別な素数。筋（次の節）で使う対象を、並べる。</p>
-<div class="toc"><h3>この章のセクション</h3><ol><li><a href="sec-MI-m-spaces.html">1.1　二つの列の空間と、その符号</a></li><li><a href="sec-goal.html">1.2　設定（二つの定理に共通）</a></li><li><a href="sec-MI-primes.html">1.3　三つの特別な素数</a></li></ol></div>
-<div class="pager"><span><a href="index.html">←  主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</a></span><span><a href="sec-MI-m-spaces.html">1.1 二つの列の空間と、その符号 →</a></span></div></main></div></body></html>
+<p>二つの定理に共通の対象を置く：数と体、空間と保型形式、写像。ノルム（大きさを測るもの）は <a class="ref" href="sec-stateAa.html#sec:stateAa">5.1</a> に、指数（割り切れ方を測るもの）は <a class="ref" href="sec-stateAb.html#sec:stateAb">6.1</a> に置く。</p>
+<h4 id="データ">データ</h4>
+<p><span class="anchor" id="sec:goal"></span></p>
+<p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean"><span class="src">New/Setting/Data.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/LocalPrimeSums.lean"><span class="src">New/NumberTheory/PrimeSums/LocalPrimeSums.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeLossBounds.lean"><span class="src">New/NumberTheory/PrimeSums/PrimeLossBounds.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/PrimeLossTotals.lean"><span class="src">New/UpperBound/Divisibility/PrimeLossTotals.lean</span></a>。</p>
+<div class="env def" data-num="1.0.1" id="def:data"><p class="env-head"><span class="env-name">定義 1.0.1</span><span class="env-title">（数と体）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L80"><code>New.Data</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L189"><code>Data.E</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L253"><code>Data.aPlaces</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L233"><code>Data.n</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L261"><code>Data.liftWeight</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L229"><code>Data.placeOfInt</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L78"><span class="src">New/Setting/Data.lean:78</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L187"><span class="src">New/Setting/Data.lean:187</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L251"><span class="src">New/Setting/Data.lean:251</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L231"><span class="src">New/Setting/Data.lean:231</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L259"><span class="src">New/Setting/Data.lean:259</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L227"><span class="src">New/Setting/Data.lean:227</span></a></p>
+<p><strong>パラメータ <span class="math inline">\(P\)</span></strong>（先に固定する）：素数 <span class="math inline">\(d\)</span>、虚二次体 <span class="math inline">\(K = \mathbb{Q}(\sqrt{-d})\)</span>、その二次指標 <span class="math inline">\(\chi_K\)</span>、自然数 <span class="math inline">\(q_0\)</span>。</p>
+<p><strong>データ <span class="math inline">\(D\)</span></strong>（<span class="math inline">\(P\)</span> の上で選ぶ。存在は、別の定理。ここでは、与えられたものとする）は、次の表のものを持つ。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:94%;">
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 67%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">選ぶもの</th>
+<th style="text-align: left;">条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">自然数 <span class="math inline">\(x\)</span>、<span class="math inline">\(x_1\)</span>、<span class="math inline">\(b\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((\log b)^{100} \le x\)</span>、<span class="math inline">\(x^{10^6} \le x_1\)</span>、<span class="math inline">\(x_1^{10^6} \le b\)</span>、<span class="math inline">\((\log x_1)^6 \le \log b\)</span>、<span class="math inline">\(\log\log b \ge 10^{12}c_P\)</span>（<span class="math inline">\(c_P\)</span> は <span class="math inline">\(P\)</span> だけで決まる定数）、<span class="math inline">\(q_1x_1 \mid b\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">自然数 <span class="math inline">\(m\)</span>、<span class="math inline">\(r\)</span>、<span class="math inline">\(s\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sqrt{x} \le m \le 2\sqrt{x}\)</span>、<span class="math inline">\(m\)</span> は <span class="math inline">\(2\)</span> の冪。<span class="math inline">\(x^5 \le r \le 3x^5\)</span>、<span class="math inline">\(r\)</span> は <span class="math inline">\(3\)</span> の冪。<span class="math inline">\(2^s = m^{22}\)</span>、<span class="math inline">\(s \le 32\log x\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\Phi_b \subset \Phi\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\tau \equiv -1 \bmod q_0\)</span>（<span class="math inline">\(\forall\,\tau \in \Phi_b\)</span>）。<span class="math inline">\(\#\Phi_b\cdot\log b \ge \#\Phi_a\)</span>。疎であること（<span class="math inline">\(kt\)</span> 以下の素数についての条件。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L60"><code>Parameters.IsSparse</code></a>。式は、ここには書かない）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">三つの素数 <span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span>、<span class="math inline">\(p_N\)</span> と、整数 <span class="math inline">\(\pi_M \in \mathcal{O}_K\)</span>、<span class="math inline">\(\pi_N \in \mathcal{O}_E\)</span></td>
+<td style="text-align: left;">定義 <a class="ref" href="#def:MI-primes">1.0.2</a></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>ほかは、これから決まる。</p>
+<ol class="ol-arabicparen">
+<li><p><strong>体。</strong><span class="math inline">\(q_1 = 3\,l_0\,m^{22}\,q_0\)</span>（<span class="math inline">\(l_0\)</span> は <span class="math inline">\(s\)</span> から決まる自然数）、<span class="math inline">\(q_2 = (q_0d)^{s + 6}\)</span>。CM 体 <span class="math inline">\(E = K(\zeta_{q_1})\)</span>。</p></li>
+<li><p><strong>無限素点。</strong><span class="math inline">\(\Phi\)</span> を <span class="math inline">\(E\)</span> の無限素点の集合（CM 型で、<span class="math inline">\(E\)</span> から <span class="math inline">\(\mathbb{C}\)</span> への埋め込みと同一視する）、<span class="math inline">\(f = \#\Phi\)</span>。<span class="math inline">\(E/K\)</span> は円分拡大で、<span class="math inline">\(\Phi\)</span> は群 <span class="math inline">\(\mathrm{Gal}(E/K) = (\mathbb{Z}/q_1)^\times\)</span> と同一視される。 <span class="math display">\[u : \mathbb{Z} \to (\mathbb{Z}/q_1)^\times \cong \Phi,\qquad u(\nu) = \begin{cases} \nu \bmod q_1 &amp; (\gcd(\nu, q_1) = 1) \\ 1 &amp; (\text{それ以外}) \end{cases}\]</span> （<span class="math inline">\(q_1\)</span> と素でない <span class="math inline">\(\nu\)</span> での値 <span class="math inline">\(1\)</span> は、仮の値）。 <span class="math display">\[\Phi_a = \{\tau \in \Phi : \tau \equiv 1 \bmod q_0\}\quad(\text{a-place の集合。決まる}),\qquad \Phi_b \subset \Phi\quad(\text{b-place の集合。選ぶ}) .\]</span></p></li>
+<li><p><strong>数。</strong><span class="math inline">\(k\)</span>、<span class="math inline">\(\varrho\)</span>、<span class="math inline">\(t\)</span>、<span class="math inline">\(n_j\)</span> は定義 <a class="ref" href="#def:MI-spaces">1.0.4</a> のもの。ほかに <span class="math display">\[\Delta = 2r^8,\qquad a = xb .\]</span></p></li>
+<li><p><strong>重さ。</strong> <span class="math display">\[w : \Phi \to \mathbb{N},\quad w(\tau) = \begin{cases} b &amp; (\tau \in \Phi_b) \\ \lfloor a/x_1\rfloor &amp; (\tau \notin \Phi_b) \end{cases},\qquad
+  w_j : \Phi \to \mathbb{N},\quad w_j(\tau) = w(\tau) + (2j + 1)\,\frac{\Delta}{2}\quad(j \ge 0) .\]</span></p></li>
+</ol>
+</div>
+<h4 id="三つの特別な素数定義">三つの特別な素数：定義</h4>
+<p><span class="anchor" id="sec:MI-primes"></span></p>
+<p>設定のデータ <span class="math inline">\(D\)</span> は、特別な素数を三つ持つ：<span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span>（<span class="math inline">\(M = p_0p_1\)</span>）と、<span class="math inline">\(p_N\)</span>。三つとも、<span class="math inline">\(D\)</span> の中で固定され、証明の全体を通して同じものを使う。何のためにあるのかと、<span class="math inline">\(M\)</span> の側が二つである理由を、Lean の定義と証明から読める範囲でまとめる（調査の報告 <code>study/notes/findings-level-primes.md</code> による。書き手は、定義と、主な主張を読んだ）。</p>
+<p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean"><span class="src">New/Setting/Data.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/Levels/LevelM/ChosenPlaces.lean"><span class="src">New/NumberTheory/Levels/LevelM/ChosenPlaces.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/DataExistence/PrimeWindowNorms.lean"><span class="src">New/NumberTheory/DataExistence/PrimeWindowNorms.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/GoodLevelDimension.lean"><span class="src">New/AutomorphicForm/FormSpaces/GoodLevelDimension.lean</span></a>。</p>
+<div class="env def" data-num="1.0.2" id="def:MI-primes"><p class="env-head"><span class="env-name">定義 1.0.2</span><span class="env-title">（三つの素数と、その条件）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L80"><code>Data</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/Levels/LevelN/Size.lean#L22"><code>logLevelTarget</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/AutomorphicForm/NumberTheory/Levels/LevelN/Residues.lean#L175"><code>Data.piNPlaces</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/RegularFamily/LevelGroupOrders.lean#L68"><code>Selmer.offPrimeLevelIndex</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/DataExistence/PrimeWindowNorms.lean#L252"><code>exists_prime_pair_norm</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L78"><span class="src">New/Setting/Data.lean:78</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/Levels/LevelN/Size.lean#L20"><span class="src">New/NumberTheory/Levels/LevelN/Size.lean:20</span></a>、<span class="src">AutomorphicTheory/AutomorphicForm/NumberTheory/Levels/LevelN/Residues.lean:170</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/RegularFamily/LevelGroupOrders.lean#L65"><span class="src">New/LowerBound/RegularFamily/LevelGroupOrders.lean:65</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/DataExistence/PrimeWindowNorms.lean#L242"><span class="src">New/NumberTheory/DataExistence/PrimeWindowNorms.lean:242</span></a></p>
+<p>データ <span class="math inline">\(D\)</span> は、次のものを持つ（選ぶもの。定義 <a class="ref" href="#def:data">1.0.1</a> の表の最後の行）。<span class="math inline">\(q_2 = (q_0d)^{s + 6}\)</span>。</p>
+<ol class="ol-arabicparen">
+<li><p><strong><span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span>。</strong><span class="math inline">\(p_0 \ne p_1\)</span> は素数で、 <span class="math display">\[p_i \equiv 1 \bmod q_2^2,\qquad b^{10} \le p_i \le b^{11}\qquad(i = 0, 1) .\]</span> <span class="math inline">\(M = p_0p_1\)</span>。<span class="math inline">\(\pi_M \in \mathcal{O}_K\)</span> は、<span class="math inline">\(\pi_M\bar\pi_M = M\)</span> を満たす整数。<strong>選んだ素点</strong>は、<span class="math inline">\(E\)</span> の素点で <span class="math inline">\(\bar\pi_M\)</span> を割るもの（各 <span class="math inline">\(p_i\)</span> の上に <span class="math inline">\(f\)</span> 個。共役の組の片方だけ）。</p></li>
+<li><p><strong><span class="math inline">\(p_N\)</span>。</strong><span class="math inline">\(p_N\)</span> は素数で、 <span class="math display">\[p_N \equiv 1 \bmod q_2^2,\qquad \log p_N^- \;\le\; \log p_N \;\le\; \log p_N^- + \sqrt{\log b} .\]</span> 窓の下の端 <span class="math inline">\(p_N^-\)</span> は、重さの幾何平均 <span class="math inline">\(\bar{w} = \exp\bigl(\tfrac1f\sum_{\tau \in \Phi}\log w(\tau)\bigr)\)</span> と、<span class="math inline">\(E\)</span> の根判別式 <span class="math inline">\(\mathrm{rd}_E\)</span> から <span class="math display">\[p_N^- = \bar{w}^{\,m}\,\Bigl(\frac{M\,\mathrm{rd}_E}{2\pi}\Bigr)^{m-1}\,b^{-15/2}\]</span> と決まる数（素数ではない。なぜこの大きさかは、解釈 <a class="ref" href="#int:MI-pNflow">1.0.22</a>）。<span class="math inline">\(\pi_N \in \mathcal{O}_E\)</span> は、<span class="math inline">\(\pi_N\bar\pi_N = p_N\)</span> を満たす整数。 <span class="math display">\[P_N = \{w : w \text{ は } E \text{ の素点で } w \mid \pi_N\} .\]</span> <span class="math inline">\(p_N\)</span> の上の素点 <span class="math inline">\(w\)</span> と、その共役 <span class="math inline">\(\bar{w}\)</span> のうち、ちょうど一つが <span class="math inline">\(P_N\)</span> に入る（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/AutomorphicForm/NumberTheory/Levels/LevelN/Residues.lean#L175"><code>Data.piNPlaces</code></a> の次の補題）。</p></li>
+<li><p><strong><span class="math inline">\(p\)</span> と異なる方の、レベルの素数。</strong>素数 <span class="math inline">\(p\)</span> について、<span class="math inline">\(i(p) = 1\)</span>（<span class="math inline">\(p = p_0\)</span> のとき）、<span class="math inline">\(i(p) = 0\)</span>（それ以外）と置く。<span class="math inline">\(p_{i(p)}\)</span> は、<span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span> のうち、<span class="math inline">\(p\)</span> と異なる方である（<span class="math inline">\(p\)</span> がどちらでもなければ <span class="math inline">\(p_0\)</span>）。良いひねりの、素数ごとの数 <span class="math inline">\(r_p = 4v_p(p_{i(p)} - 1) + 2^{-p}\)</span>（定義 <a class="ref" href="sec-C-goodtwists.html#def:C-localexp">8.1.5</a>）で使う。</p></li>
+</ol>
+</div>
+<p>(1)、(2) は、構造体 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L80"><code>Data</code></a> の欄（<code>levelPrime</code>、<code>levelPrime_injective</code>、<code>piMBar</code>、<code>N</code>、<code>piN</code> など）。(3) が <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/RegularFamily/LevelGroupOrders.lean#L68"><code>Selmer.offPrimeLevelIndex</code></a>。</p>
+<div class="env ex" data-num="1.0.3" id="int:MI-parameters"><p class="env-head"><span class="env-name">解釈 1.0.3</span><span class="env-title">（何が根本で、何が決まるか。<span class="math inline">\(x\)</span> の役目）</span></p>
+
+<p class="note"><strong>確かさ。</strong>データの存在の定理（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/DataExistence/Existence.lean#L509"><code>eventually_exists_data</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/DataExistence/Existence.lean#L421"><code>IsLargeScale.exists_isAdmissibleData</code></a>。<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/DataExistence/Existence.lean"><span class="src">New/NumberTheory/DataExistence/Existence.lean</span></a>）の主張と注釈を読んだ。証明は読んでいない。「<span class="math inline">\(x\)</span> は、対象には、比 <span class="math inline">\(a/b\)</span> としてしか現れない」は、定義からの書き手の読みで、レベルや指標の定義まで、全部は確かめていない。数の制約の出どころは、解釈 <a class="ref" href="sec-MI-scales.html#int:MI-bignumbers">10.1.2</a>。</p>
+<p><strong>根本にあるのは、<span class="math inline">\(x\)</span> である。</strong>知りたいのは、「大きい <span class="math inline">\(x\)</span> で、長さ <span class="math inline">\(x\)</span> までの素数の和の、均等からのズレが、<span class="math inline">\(x^{-1/2 + \varepsilon}\)</span> 以下」（解釈 <a class="ref" href="#int:MI-excess">1.0.15</a>）。証明は、<span class="math inline">\(x\)</span> ごとに、その <span class="math inline">\(x\)</span> 専用の舞台（データ <span class="math inline">\(D\)</span>）を作り、そこで、主不等式を一回示す。一つの決まった体や空間の上で <span class="math inline">\(x\)</span> を動かすのではない：<strong><span class="math inline">\(x\)</span> を大きくすると、体も、空間も、重さも、<span class="math inline">\(x\)</span> と一緒に大きくなる。</strong></p>
+<p><strong>三つの段。</strong></p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 30%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">段</th>
+<th style="text-align: left;">もの</th>
+<th style="text-align: left;">どう決まるか</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">問題が決める</td>
+<td style="text-align: left;"><span class="math inline">\(q_0\)</span>、<span class="math inline">\(d\)</span>（パラメータ <span class="math inline">\(P\)</span>）。<span class="math inline">\(\varepsilon\)</span></td>
+<td style="text-align: left;">調べたい法から <span class="math inline">\(q_0\)</span>。<span class="math inline">\(d\)</span> は、<span class="math inline">\(q_0\)</span> に合わせて取る素数。<span class="math inline">\(\varepsilon \in (0, \tfrac1{100})\)</span> は、欲しい精度 <span class="math inline">\(x^{-1/2 + \varepsilon}\)</span> の <span class="math inline">\(\varepsilon\)</span> に当たる</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">自由に動かす</td>
+<td style="text-align: left;"><span class="math inline">\(x\)</span>（大きい自然数）</td>
+<td style="text-align: left;">すべての大きい <span class="math inline">\(x\)</span> について、データが在る</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x\)</span> から、式で決まる</td>
+<td style="text-align: left;"><span class="math inline">\(x_1\)</span>、<span class="math inline">\(b\)</span>、<span class="math inline">\(a\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(x_1 = \lfloor\exp(x^{\varepsilon/6})\rfloor\)</span>。<span class="math inline">\(b\)</span> は、<span class="math inline">\(\exp(x^{\varepsilon})\)</span> を超える、<span class="math inline">\(q_1x_1\)</span> の最小の倍数。<span class="math inline">\(a = xb\)</span>。だから <span class="math inline">\(\log b \approx x^{\varepsilon}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(m\)</span>、<span class="math inline">\(r\)</span>、<span class="math inline">\(s\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(m\)</span> は、<span class="math inline">\(\sqrt{x}\)</span> 以上の、最小の <span class="math inline">\(2\)</span> の冪。<span class="math inline">\(r\)</span> は、<span class="math inline">\(x^5\)</span> 以上の、最小の <span class="math inline">\(3\)</span> の冪。<span class="math inline">\(2^s = m^{22}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(E\)</span>、<span class="math inline">\(\Phi\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(\Phi_a\)</span>、<span class="math inline">\(q_1\)</span>、<span class="math inline">\(q_2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(s\)</span> と <span class="math inline">\(P\)</span> から（定義 <a class="ref" href="#def:data">1.0.1</a>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(k\)</span>、<span class="math inline">\(\varrho\)</span>、<span class="math inline">\(t\)</span>、<span class="math inline">\(\Delta\)</span>、<span class="math inline">\(n_j\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(m\)</span>、<span class="math inline">\(r\)</span> から（定義 <a class="ref" href="#def:MI-spaces">1.0.4</a>、<a class="ref" href="#def:data">1.0.1</a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">在ることが示されて、選ぶ</td>
+<td style="text-align: left;"><span class="math inline">\(\Phi_b\)</span></td>
+<td style="text-align: left;">疎で、十分に多い、<span class="math inline">\(\equiv -1 \bmod q_0\)</span> の素点の集合。在ることは、組み合わせの議論（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/DataExistence/BehrendPlaces.lean"><span class="src">New/NumberTheory/DataExistence/BehrendPlaces.lean</span></a>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span>、<span class="math inline">\(\pi_M\)</span></td>
+<td style="text-align: left;"><span class="math inline">\([b^{10}, b^{11}]\)</span> の中の、<span class="math inline">\(\equiv 1 \bmod q_2^2\)</span> の素数で、積が、<span class="math inline">\(K\)</span> の整数のノルムになるもの。在ることは、算術級数の素数と、類数についての鳩の巣（解釈 <a class="ref" href="#int:MI-twoprimes">1.0.21</a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(p_N\)</span>、<span class="math inline">\(\pi_N\)</span></td>
+<td style="text-align: left;">大きさの窓の中の、<span class="math inline">\(\equiv 1 \bmod q_2^2\)</span> の素数。窓は、重さ <span class="math inline">\(w\)</span> と <span class="math inline">\(M\)</span> から決まる（定義 <a class="ref" href="#def:MI-primes">1.0.2</a>）。<span class="math inline">\(w\)</span> は <span class="math inline">\(\Phi_b\)</span> から決まるので、<span class="math inline">\(p_N\)</span> は、<span class="math inline">\(\Phi_b\)</span>、<span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span> の後に選ぶ</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ul>
+<li><p><strong>自由なのは、<span class="math inline">\(x\)</span>（と、はじめに固定する <span class="math inline">\(P\)</span>、<span class="math inline">\(\varepsilon\)</span>）だけである。</strong>存在の定理は、<span class="math inline">\(x_1\)</span>、<span class="math inline">\(b\)</span>、<span class="math inline">\(m\)</span>、<span class="math inline">\(r\)</span> を、<span class="math inline">\(x\)</span> から、名指しで作る。</p></li>
+<li><p><strong>選ぶもの（<span class="math inline">\(\Phi_b\)</span>、三つの素数、二つの整数）は、どれを選んでも、よい。</strong>主不等式は、条件を満たすどのデータについても成り立ち、結論（<span class="math inline">\(R_{q_0}(x)\)</span> の評価）には、選び方が残らない。</p></li>
+<li><p><strong>構造体としてのデータは、もっと緩い。</strong>データの定義（定義 <a class="ref" href="#def:data">1.0.1</a>）は、<span class="math inline">\(x_1\)</span>、<span class="math inline">\(b\)</span>、<span class="math inline">\(m\)</span>、<span class="math inline">\(r\)</span> を、範囲と条件で縛るだけで、上の式のとおりであることは、要求しない。主不等式は、その緩い条件だけを使う。</p></li>
+<li><p><span class="math inline">\(m\)</span> が <span class="math inline">\(2\)</span> の冪であることは、<span class="math inline">\(2^s = m^{22}\)</span> を、ちょうど成り立たせるために使う（<span class="math inline">\(m\)</span> が偶数であることも、ここから出る）。<span class="math inline">\(r\)</span> が <span class="math inline">\(3\)</span> の冪である理由は、調べていない。</p></li>
+</ul>
+<p><strong><span class="math inline">\(x\)</span> は、対象に、二つの形で入る。</strong></p>
+<ol class="ol-arabicparen">
+<li><p><strong>重さの比として：<span class="math inline">\(x = a/b\)</span>。</strong><span class="math inline">\(a\)</span> は長い行の長さ、<span class="math inline">\(b\)</span> は <span class="math inline">\(b\)</span> の素点での重さで、どちらも、保型形式の重さ（ヤング図形）という、実際の対象である。素数の和 <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> は、重さ <span class="math inline">\(b\)</span> の素点に落ちる <span class="math inline">\(\nu\)</span> について、<span class="math inline">\(\nu &lt; a/b = x\)</span> の範囲で、項が残る。つまり、<strong>「長さ <span class="math inline">\(x\)</span> まで数える」は、「長い行が、短い行の <span class="math inline">\(x\)</span> 倍の長さである」こと</strong>である。<span class="math inline">\(x\)</span> という数そのものは、空間にも、形式にも、現れない。</p></li>
+<li><p><strong>舞台の大きさを決める、物差しとして。</strong><span class="math inline">\(m \approx x^{1/2}\)</span>（持ち上げの本数。空間 <span class="math inline">\(X_0\)</span> と <span class="math inline">\(Y_0\)</span> の次元の差）、<span class="math inline">\(r \approx x^5\)</span>（階数）、<span class="math inline">\(f \approx x^{11}\)</span>（体 <span class="math inline">\(E\)</span> の次数の半分）、<span class="math inline">\(\Delta \approx x^{40}\)</span>（重さの間隔）。</p></li>
+</ol>
+<p><strong>数の間の、制約の関係。</strong>矢印の元が決まると、先の数の、取れる範囲が決まる。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 36%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">数</th>
+<th style="text-align: left;">制約</th>
+<th style="text-align: left;">何のためか</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(m\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(m \gtrsim \sqrt{x}\)</span></td>
+<td style="text-align: left;">精度。主不等式は、ズレ <span class="math inline">\(\lesssim 1/m\)</span> の形</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(m^2 \lesssim x\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(p_N\)</span> での損が、<span class="math inline">\(m\,f\,b\)</span> の大きさで、<span class="math inline">\(\log p_N \propto m\)</span>（解釈 <a class="ref" href="#int:MI-pNflow">1.0.22</a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(r\)</span>（と <span class="math inline">\(k\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(k \ge m^7\)</span>、<span class="math inline">\(r \gtrsim x^3\)</span></td>
+<td style="text-align: left;">ポアンカレ写像の、損の指数など</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(f\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(r^2 \times (\text{対数}) &lt; f \lesssim x^{12}\)</span></td>
+<td style="text-align: left;">下：疎な集合 <span class="math inline">\(\Phi_b\)</span> が取れること、良い型の形式が在ること。上：選んだ群の位数の評価</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\Delta\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\Delta \ge 10r^5\)</span></td>
+<td style="text-align: left;">良い形式の重複度（表現の型を、互いに離す）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(x\)</span> の、証明に出てくる、どの冪よりも大きい。<span class="math inline">\(\log x_1 \gtrsim x^{\varepsilon/6}\)</span></td>
+<td style="text-align: left;">誤差をまとめる。長さ <span class="math inline">\(x_1\)</span> では、素数の和のズレが、知られた定理で小さい</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(b\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(x_1\)</span> の冪より大きい。<span class="math inline">\(\log b \le x^{1/100}\)</span>。<span class="math inline">\(q_1x_1 \mid b\)</span></td>
+<td style="text-align: left;">誤差をまとめる。<span class="math inline">\(\log b\)</span> の冪を、<span class="math inline">\(x^{\varepsilon}\)</span> に吸収する。<span class="math inline">\(a/x_1\)</span> が整数</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b^{10} \le p_i \le b^{11}\)</span></td>
+<td style="text-align: left;">二次モーメントの利得 <span class="math inline">\(M^{-kf}\)</span> が、損 <span class="math inline">\(b^{c\,n^9f}\)</span> に勝つ（解釈 <a class="ref" href="part-PM.html#int:PM-sizes">4.3.9</a>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p_N\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\log p_N \approx m\log(\bar{w}M\mathrm{rd}_E/2\pi)\)</span></td>
+<td style="text-align: left;">長い行の超過を、打ち消す（解釈 <a class="ref" href="#int:MI-excess2">1.0.16</a>）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>本当に釣り合っているのは、<span class="math inline">\(m \approx \sqrt{x}\)</span> の一行と、<span class="math inline">\(p_N\)</span> の大きさである。ほかは、「十分に大きい」「十分に離れている」という形の条件で、指数（<span class="math inline">\(5\)</span>、<span class="math inline">\(22\)</span>、<span class="math inline">\(8\)</span>、<span class="math inline">\(10^6\)</span>）には、余裕が在る（解釈 <a class="ref" href="sec-MI-scales.html#int:MI-bignumbers">10.1.2</a>）。</p>
+<p><strong>精度の <span class="math inline">\(\varepsilon\)</span> は、どこから来るか：<span class="math inline">\(x \to q_2 \to \log b \to\)</span> 精度、という一本の鎖。</strong>（存在の定理の周りの、定義と主張を読んだ：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/DataExistence/Existence.lean#L144"><code>IsLargeScale</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/DataExistence/Existence.lean#L169"><code>largeScaleRank</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/DataExistence/Existence.lean#L72"><code>IsAdmissibleData</code></a>。証明は読んでいない。）</p>
+<ol class="ol-arabicparen">
+<li><p><strong>結論の精度は、<span class="math inline">\(\log b\)</span> の冪で決まる。</strong>主不等式から出る評価は <span class="math inline">\(R_{q_0}(x) \le \varphi(q_0)(\log b)^6/m + \cdots\)</span>（補題 <a class="ref" href="sec-MI-statement.html#lem:MI-oneside">2.1.10</a>）。<span class="math inline">\(m \ge \sqrt{x}\)</span> なので、<span class="math inline">\(\log b \approx x^{\varepsilon}\)</span> なら、精度は <span class="math inline">\(x^{-1/2 + 6\varepsilon}\)</span>。<span class="math inline">\(\varepsilon\)</span> を小さく取れるほど、よい。</p></li>
+<li><p><strong><span class="math inline">\(\log b\)</span> は、<span class="math inline">\(x\)</span> の冪より小さくは、取れない。</strong>三つの素数 <span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span>、<span class="math inline">\(p_N\)</span> は、<span class="math inline">\(\equiv 1 \bmod q_2^2\)</span> でなければならない。<span class="math inline">\(q_2 = (q_0d)^{s + 6}\)</span> で、<span class="math inline">\(s\)</span> は <span class="math inline">\(\log x\)</span> の定数倍（<span class="math inline">\(2^s = m^{22} \approx x^{11}\)</span>）なので、<strong>法 <span class="math inline">\(q_2^2\)</span> は、<span class="math inline">\(x\)</span> の冪の大きさである</strong>。大きさ <span class="math inline">\(b^{10}\)</span> ほどの素数を、この法の算術級数の中に、決まった窓の中で見つけるには、ジーゲル・ヴァルフィッシュの定理を使い、法が、<span class="math inline">\(\log(\text{素数})\)</span> の冪以下でなければならない：存在の定理の条件は <span class="math inline">\(q_2^2 \le W^n\)</span>（<span class="math inline">\(W = \log x_1\)</span>、<span class="math inline">\(\log b = W^6\)</span>）。だから、<span class="math inline">\(W\)</span> は、<span class="math inline">\(x\)</span> の（小さい）冪以上でなければならず、<span class="math inline">\(W = x^{\varepsilon/6}\)</span>、<span class="math inline">\(n \approx 99\,q_0d/(\varepsilon/6)\)</span> と取る。<span class="math inline">\(n\)</span> は、いくらでも大きく取れるので、<span class="math inline">\(\varepsilon &gt; 0\)</span> は、いくらでも小さくできるが、<span class="math inline">\(0\)</span> には、できない。</p></li>
+<li><p><strong><span class="math inline">\(\log b = (\log x_1)^6\)</span>。</strong><span class="math inline">\(b\)</span> は、<span class="math inline">\(\exp(W^6)\)</span> を超える、<span class="math inline">\(q_1x_1\)</span> の最小の倍数である。<span class="math inline">\(6\)</span> 乗は、疎な集合 <span class="math inline">\(\Phi_b\)</span> の大きさから来る：存在の定理が作る集合は、<span class="math inline">\(\#\Phi_b \ge \#\Phi_a/W^6\)</span> で、データの条件 <span class="math inline">\(\#\Phi_b\cdot\log b \ge \#\Phi_a\)</span> を満たすには、<span class="math inline">\(\log b \ge W^6\)</span> が要る。この条件は、片側の評価で、<span class="math inline">\(\#\Phi_a \le \#\Phi_b\log b\)</span> として使われ、<span class="math inline">\(\log b\)</span> ひとつ分の損になる（補題 <a class="ref" href="sec-MI-statement.html#lem:MI-oneside">2.1.10</a> の証明）。</p></li>
+<li><p><strong><span class="math inline">\(\varepsilon &lt; \tfrac1{100}\)</span>。</strong>データの条件 <span class="math inline">\((\log b)^{100} \le x\)</span> から（<span class="math inline">\(x^{100\varepsilon} \le x\)</span>）。存在の定理の条件では、<span class="math inline">\((e\,W^6)^{100} \le x\)</span>。</p></li>
+</ol>
+<p>つまり、<strong>精度の <span class="math inline">\(\varepsilon\)</span> の出どころは、レベルの素数に課す合同条件の法 <span class="math inline">\(q_2^2\)</span> が、<span class="math inline">\(x\)</span> の冪の大きさであること</strong>である。法が大きいのは、体 <span class="math inline">\(E\)</span> の次数 <span class="math inline">\(f \approx x^{11}\)</span> が、<span class="math inline">\(x\)</span> の冪だからで、それは、<span class="math inline">\(f &gt; r^2\)</span>（解釈 <a class="ref" href="sec-MI-scales.html#int:MI-bignumbers">10.1.2</a>）から来る。鎖を、一本にすると <span class="math display">\[x \;\longrightarrow\; m \approx \sqrt{x},\ r \approx x^5 \;\longrightarrow\; f \approx x^{11} \;\longrightarrow\; q_2^2 \approx x^{O(1)} \;\longrightarrow\; \log b \ge x^{\varepsilon} \;\longrightarrow\; \text{精度 } x^{-1/2 + 6\varepsilon} .\]</span> <strong>なぜ、レベルの素数は、<span class="math inline">\(\equiv 1 \bmod q_2^2\)</span> でなければならないか。</strong>（Lean の全体で、この合同条件を使う所を検索して、読んだ：<span class="lean"><code>N_modEq_one</code></span>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/Magnitudes.lean#L165"><code>dvd_levelPrime_sub_one</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/Levels/LevelM/ChosenPlaces.lean#L264"><code>chiMLocal</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/Levels/LevelM/ChosenPlaces.lean#L334"><code>exists_char_hasWeight</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/GoodTwists/LiftRepresentations/LevelAndWeights.lean#L73"><code>HasLiftTameOrder</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Representations/FiniteGL/Labels.lean#L109"><code>goodTuples</code></a>。）<span class="math inline">\(q_2 = (q_0d)^{s+6}\)</span> は、<span class="math inline">\(E\)</span> を含む円分体の導手 <span class="math inline">\(q_1d\)</span> の倍数である。合同条件の使い道は、二つ見つかった。</p>
+<ul>
+<li><p><strong><span class="math inline">\(E\)</span> で、完全に分解すること</strong>（三つの素数とも）。使うのは、<span class="math inline">\(\equiv 1 \bmod q_1d\)</span> だけである。<span class="math inline">\(p_N\)</span> については、これが、見つかった使い道の全部で、分解することから、<span class="math inline">\(p_N\)</span> の上の素点が、共役の対に分かれること、剰余体が <span class="math inline">\(\mathbb{F}_{p_N}\)</span> であること、<span class="math inline">\(\chi_K(p_N) = 1\)</span>（利得が <span class="math inline">\(0\)</span>）が出る。</p></li>
+<li><p><strong>レベル <span class="math inline">\(M\)</span> の素点での、馴分岐の指標 <span class="math inline">\(\omega\)</span> が作れること</strong>（<span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span>）。選んだ素点 <span class="math inline">\(w\)</span> の剰余体 <span class="math inline">\(\mathbb{F}_w^\times\)</span>（位数 <span class="math inline">\(p_i - 1\)</span>）の指標で、位数が <span class="math inline">\(q_2^2\)</span> のものを取り、その <span class="math inline">\(q_2\)</span> 乗を <span class="math inline">\(\omega_w\)</span> とする（位数 <span class="math inline">\(q_2\)</span>）。<span class="math inline">\(q_2^2 \mid p_i - 1\)</span> は、位数 <span class="math inline">\(q_2^2\)</span> の指標が在るために要る。<span class="math inline">\(q_2\)</span> 乗にするのは、<span class="math inline">\(\omega\)</span> を、<span class="math inline">\(E\)</span> の <span class="math inline">\(1\)</span> の冪根（位数は <span class="math inline">\(q_1\)</span> を割る）の上で、自明にするためである：<span class="math inline">\(q_1 \mid q_2\)</span> なので、<span class="math inline">\(x^{q_1} = 1\)</span> なら <span class="math inline">\(\omega_w(x) = 1\)</span>。こうすると、<span class="math inline">\(U(1)\)</span> のアデール点の指標で、有理点の上で自明、馴分岐の部分が <span class="math inline">\(\omega^n\)</span> のもの（持ち上げに使う指標 <span class="math inline">\(\chi_M\)</span>）が、在る。良いひねりの議論（ガロア表現の側）は、この <span class="math inline">\(\omega\)</span> の位数についての条件（位数の二乗が <span class="math inline">\(p_i - 1\)</span> を割る、<span class="math inline">\(3\)</span> で割れる）を、仮定に取る。<span class="math inline">\(\omega\)</span> の位数は、良い型の定義にも入る：レベル <span class="math inline">\(M\)</span> での型のラベル（多項式）は、剰余体の中に、<span class="math inline">\(1\)</span> の <span class="math inline">\(q_2\)</span> 乗根である根を持たないものに限る。</p></li>
+</ul>
+<p>だから、鎖の中の「法が <span class="math inline">\(x\)</span> の冪である」の、根本の理由は、<strong>レベルの素数が、<span class="math inline">\(E\)</span> で完全に分解しなければならず、<span class="math inline">\(E\)</span> の導手 <span class="math inline">\(q_1d\)</span> が、<span class="math inline">\(x^{11}\)</span> の程度の大きさであること</strong>である。二乗 <span class="math inline">\(q_2^2\)</span> と、<span class="math inline">\(q_1d\)</span> より大きい <span class="math inline">\(q_2\)</span> を使うのは、<span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span> での指標 <span class="math inline">\(\omega\)</span> のためで、<span class="math inline">\(p_N\)</span> には、見つかった限り、<span class="math inline">\(q_1d\)</span> で足りる。<span class="math inline">\(\omega\)</span> の位数が、ちょうど <span class="math inline">\(q_2\)</span> である必要が在るか（もっと小さい位数で、足りるか）は、調べていない。</p>
+<p><span class="math inline">\(x_1\)</span> の役目（長さ <span class="math inline">\(x_1\)</span> でのズレを、知られた定理で小さくする）に要るのは、<span class="math inline">\(\log x_1\)</span> が、<span class="math inline">\(\log x\)</span> の冪より大きいこと、の程度のはずで（書き手の見当）、<span class="math inline">\(\log x_1 = x^{\varepsilon/6}\)</span> という大きさは、そこからではなく、上の (2) から来ている。</p>
+<p><strong>どこまでが、問題の側で、どこからが、証明の側か。</strong><span class="math inline">\(x\)</span> と、類（<span class="math inline">\(q_0\)</span>）は、問題の側。<span class="math inline">\(a = xb\)</span> の <span class="math inline">\(b\)</span> は、問題には現れない、証明の側の尺度で、両辺で打ち消して、結論には <span class="math inline">\(\log b\)</span> の冪しか残らない（解釈 <a class="ref" href="sec-MI-statement.html#int:MI-four">2.1.11</a>）。<span class="math inline">\(m\)</span> は、証明の側の数だが、結論の強さ（<span class="math inline">\(1/m\)</span>）を決める、ただ一つの数である。ほかの数（<span class="math inline">\(r\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(\Delta\)</span>、<span class="math inline">\(x_1\)</span>、三つの素数、<span class="math inline">\(\Phi_b\)</span>）は、結論には、まったく現れない：<span class="math inline">\(m\)</span> 本の持ち上げが動き、誤差が <span class="math inline">\(fa(\log b)^5\)</span> に収まるための、舞台の作りである。</p>
+</div>
+<h4 id="二つの列の空間とその符号">二つの列の空間と、その符号</h4>
+<p><span class="anchor" id="sec:MI-m-spaces"></span></p>
+<p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean"><span class="src">New/Setting/Data.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/LiftIndices.lean"><span class="src">New/Setting/Sizes/LiftIndices.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Indices/RowIndices.lean"><span class="src">New/YoungDiagram/Indices/RowIndices.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Grids/GridNodes.lean"><span class="src">New/YoungDiagram/Grids/GridNodes.lean</span></a>、<span class="src">Representations/DiscreteSeries/YoungDiagram/General/Signs.lean</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/Magnitudes.lean"><span class="src">New/Setting/Sizes/Magnitudes.lean</span></a>。</p>
+<p>出てくる空間は、どれも、CM 体 <span class="math inline">\(E\)</span> の上のエルミート空間である。符号は、基底のベクトルごとの <span class="math inline">\(\pm1\)</span>（無限素点によらない）で与えられる。</p>
+<div class="env def" data-num="1.0.4" id="def:MI-spaces"><p class="env-head"><span class="env-name">定義 1.0.4</span><span class="env-title">（空間の添字と符号）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L233"><code>Data.n</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/LiftIndices.lean#L31"><code>Data.X</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Indices/RowIndices.lean#L61"><code>Data.RowIndex</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Indices/RowIndices.lean#L99"><code>Data.basisNumber</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Indices/RowIndices.lean#L67"><code>Data.Y</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Grids/GridNodes.lean#L141"><code>Data.signsY</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Representations/DiscreteSeries/YoungDiagram/General/Signs.lean#L45"><code>entrySign_eq_ite</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/LiftIndices.lean#L25"><code>Data.ϱ</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/LiftIndices.lean#L35"><code>Data.m_eq_two_mul_varrho_add_two</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/Magnitudes.lean#L504"><code>Data.r_add_one</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L231"><span class="src">New/Setting/Data.lean:231</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/LiftIndices.lean#L29"><span class="src">New/Setting/Sizes/LiftIndices.lean:29</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Indices/RowIndices.lean#L59"><span class="src">New/YoungDiagram/Indices/RowIndices.lean:59</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Indices/RowIndices.lean#L97"><span class="src">New/YoungDiagram/Indices/RowIndices.lean:97</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Indices/RowIndices.lean#L65"><span class="src">New/YoungDiagram/Indices/RowIndices.lean:65</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Grids/GridNodes.lean#L139"><span class="src">New/YoungDiagram/Grids/GridNodes.lean:139</span></a>、<span class="src">Representations/DiscreteSeries/YoungDiagram/General/Signs.lean:40</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/LiftIndices.lean#L23"><span class="src">New/Setting/Sizes/LiftIndices.lean:23</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/LiftIndices.lean#L33"><span class="src">New/Setting/Sizes/LiftIndices.lean:33</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/Magnitudes.lean#L502"><span class="src">New/Setting/Sizes/Magnitudes.lean:502</span></a></p>
+<p>設定のデータは、持ち上げの本数 <span class="math inline">\(m\)</span> と、階数 <span class="math inline">\(r\)</span> を持つ。ほかの数は、それから決める： <span class="math display">\[k = r + 1 - m,\qquad \varrho = \lfloor m/2\rfloor - 1,\qquad t = 5r,\qquad n_j = k + j(t + 1) .\]</span> <span class="math inline">\(m\)</span> は偶数で、<span class="math inline">\(m = 2\varrho + 2\)</span>、<span class="math inline">\(r + 1 = k + m\)</span>。<span class="math inline">\(E\)</span> の上のエルミート空間 <span class="math inline">\(X_j\)</span>、<span class="math inline">\(Y_j\)</span>（<span class="math inline">\(0 \le j \le m\)</span>）を、下の表のように置く。 <span class="math display">\[k = \dim X_0,\qquad r = \dim Y_0,\qquad \varrho = \frac{\dim Y_0 - \dim X_0 - 1}{2} .\]</span></p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 24%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">空間</th>
+<th style="text-align: left;">次元（<span class="math inline">\(E\)</span> の上）</th>
+<th style="text-align: left;">符号（正の個数, 負の個数）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(X_j\)</span>（<span class="math inline">\(0 \le j \le m\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(\dim X_j = n_j = k + j(t + 1)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((n_j,\ 0)\)</span>。定値</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(Y_j\)</span>（<span class="math inline">\(0 \le j \le m\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(\dim Y_j = r + jt\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\bigl(r + jt - \nu_j,\ \nu_j\bigr)\)</span>、<span class="math inline">\(\nu_j = \bigl\lceil\tfrac{m - 1 - j}{2}\bigr\rceil\)</span>。<span class="math inline">\(\nu_0 = \tfrac m2\)</span>、<span class="math inline">\(\nu_m = 0\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>基底と、符号の式は、次のとおり。</p>
+<ol class="ol-arabicparen">
+<li><p><strong><span class="math inline">\(X_j\)</span></strong>（上の列）：符号は、すべて <span class="math inline">\(+1\)</span>。</p></li>
+<li><p><strong><span class="math inline">\(Y_0\)</span> の基底</strong>：<span class="math inline">\(r\)</span> 個のベクトル。番号 <span class="math inline">\(0, \dots, r - 1\)</span> を、<span class="math inline">\(e_1, \dots, e_\varrho\)</span>、<span class="math inline">\(X_0\)</span> の基底（<span class="math inline">\(k\)</span> 個）、<span class="math inline">\(z\)</span>、<span class="math inline">\(e^*_1, \dots, e^*_\varrho\)</span> の順に付ける： <span class="math display">\[Y_0 = X_0 \oplus Ez \oplus (\text{双曲平面 } \varrho \text{ 個}),\qquad r = k + 1 + 2\varrho .\]</span></p></li>
+<li><p><strong><span class="math inline">\(Y_j\)</span></strong>（下の列）：<span class="math inline">\(Y_0\)</span> の基底に、長さ <span class="math inline">\(t\)</span> の塊を <span class="math inline">\(j\)</span> 個足したもの。符号は、番号 <span class="math inline">\(n\)</span> の基底ベクトルで <span class="math display">\[\varepsilon_j(n) = \begin{cases} -1 &amp; (a + \min(a, j) \text{ が奇数}) \\ +1 &amp; (\text{偶数}) \end{cases}\qquad a = \max(n + 1 - k,\ 0),\]</span> 足した塊では、すべて <span class="math inline">\(+1\)</span>。</p></li>
+</ol>
+</div>
+<p>表の符号の個数は、(3) の式から、手で数えたものである。下界の証明が使う補助の空間 <span class="math inline">\(W_j\)</span>、<span class="math inline">\(V_j\)</span> は、下の側の評価の部に置く（定義 <a class="ref" href="sec-C-auxspaces.html#def:C-auxspaces">7.1.1</a>）。</p>
+<div class="env ex" data-num="1.0.5" id="int:MI-m-signs"><p class="env-head"><span class="env-name">解釈 1.0.5</span><span class="env-title">（符号の進み方と、<span class="math inline">\(m\)</span> の意味）</span></p>
+<p><span class="anchor" id="int:MI-m-shape"></span></p>
+<ul>
+<li><p><strong>負の方向の消え方。</strong><span class="math inline">\(Y_j\)</span> の負の個数は、<span class="math inline">\(j = 0\)</span> で <span class="math inline">\(\varrho + 1\)</span>、<span class="math inline">\(j = 1, 2\)</span> で <span class="math inline">\(\varrho\)</span>、<span class="math inline">\(j = 3, 4\)</span> で <span class="math inline">\(\varrho - 1\)</span>、…、<span class="math inline">\(j = m - 1, m\)</span> で <span class="math inline">\(0\)</span>。最初の一本で一つ、その後は、二本ごとに一つ、負の方向が消え、<span class="math inline">\(m\)</span> 本で定値の空間 <span class="math inline">\(Y_m\)</span> に着く（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/Spaces/GradedLiftSpaces.lean#L225"><code>isStd_spaceY_last</code></a>）。<span class="math inline">\(Y_0\)</span> の負の方向 <span class="math inline">\(\varrho + 1\)</span> 個は、双曲平面から <span class="math inline">\(\varrho\)</span> 個、<span class="math inline">\(z\)</span> から <span class="math inline">\(1\)</span> 個（ポアンカレ写像の部の、中央の形式「<span class="math inline">\(X_0\)</span> の上で <span class="math inline">\(1\)</span>、<span class="math inline">\(z\)</span> で <span class="math inline">\(-p_N\)</span>」。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean#L178"><code>BesselSeriesData.ratMiddle</code></a>）。</p></li>
+<li><p><strong>階数の関係。</strong><span class="math inline">\(\dim Y_0 - \dim X_0 = m - 1\)</span>、<span class="math inline">\(\dim X_m - \dim Y_m = 1\)</span>。上の列は、一本ごとに <span class="math inline">\(t + 1\)</span>、下の列は、一本ごとに <span class="math inline">\(t\)</span> だけ、階数が増える。<span class="math inline">\(m\)</span> 本の持ち上げの後で、<span class="math inline">\(X_m\)</span> の上の形式を、一次元小さい <span class="math inline">\(Y_m\)</span> に制限して、二つの列を比べる（シーソー）。</p></li>
+<li><p><strong><span class="math inline">\(m\)</span> の意味。</strong>「<span class="math inline">\(m\)</span> を大きく取る」は、「持ち上げを何回も繰り返す」というより、「定値の空間 <span class="math inline">\(X_0\)</span> を、どれだけ大きい、定値でない空間 <span class="math inline">\(Y_0\)</span> に入れるか（次元の差 <span class="math inline">\(m - 1\)</span>、負の方向 <span class="math inline">\(m/2\)</span> 個）」を決めることである。</p></li>
+<li><p><strong>分かっていないこと。</strong>符号が、なぜ大事か。見えているのは、次のことだけである：定値の空間の上の保型形式は、有限個の点の上の関数で、整な構造と、大きさが、直接扱える（上の列と、<span class="math inline">\(Y_m\)</span>）。定値でない空間では、無限素点の成分に、離散系列の表現を選ぶ必要があり、直接は計算できない。証明は、定値でない空間を通る下の列を、定値の空間の話に直す工夫（シーソー、三角形、補助の持ち上げ）でできている。</p></li>
+</ul>
+</div>
+<h4 id="空間と保型形式">空間と、保型形式</h4>
+<p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/LiftIndices.lean"><span class="src">New/Setting/Sizes/LiftIndices.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights/WeightColumns.lean"><span class="src">New/YoungDiagram/Weights/WeightColumns.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights/WeightParameters.lean"><span class="src">New/YoungDiagram/Weights/WeightParameters.lean</span></a>、<span class="src">Representations/SchurModule/General/LinearAlgebra/SchurModule/GramMatrix.lean</span>、<span class="src">AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/Spaces/Forms.lean"><span class="src">New/AutomorphicForm/Spaces/Forms.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/Levels/SourceLevel.lean"><span class="src">New/AutomorphicForm/Levels/SourceLevel.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/Levels/SourceForms.lean"><span class="src">New/AutomorphicForm/Levels/SourceForms.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/SourceForms/RamificationProjection.lean"><span class="src">New/AutomorphicForm/SourceForms/RamificationProjection.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/SourceForms/Integrality.lean"><span class="src">New/AutomorphicForm/SourceForms/Integrality.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/Spaces/GradedLiftSpaces.lean"><span class="src">New/AutomorphicForm/Spaces/GradedLiftSpaces.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/PrincipalForms.lean"><span class="src">New/AutomorphicForm/FormSpaces/PrincipalForms.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/GoodTypes.lean"><span class="src">New/AutomorphicForm/FormSpaces/GoodTypes.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/GoodProjection.lean"><span class="src">New/AutomorphicForm/FormSpaces/GoodProjection.lean</span></a>。</p>
+<div class="env def" data-num="1.0.6" id="sub:def:forms"><p class="env-head"><span class="env-name">定義 1.0.6</span><span class="env-title">（上の列の空間と、ワイル加群）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/LiftIndices.lean#L31"><code>Data.X</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights/WeightColumns.lean#L28"><code>Data.columnCount</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights/WeightParameters.lean#L67"><code>lastEntry</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Representations/SchurModule/General/LinearAlgebra/SchurModule/GramMatrix.lean#L289"><code>weylNormSq</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean#L137"><code>AlgForm</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/Spaces/Forms.lean#L35"><code>FormX</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/LiftIndices.lean#L29"><span class="src">New/Setting/Sizes/LiftIndices.lean:29</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights/WeightColumns.lean#L26"><span class="src">New/YoungDiagram/Weights/WeightColumns.lean:26</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights/WeightParameters.lean#L65"><span class="src">New/YoungDiagram/Weights/WeightParameters.lean:65</span></a>、<span class="src">Representations/SchurModule/General/LinearAlgebra/SchurModule/GramMatrix.lean:287</span>、<span class="src">AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:126</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/Spaces/Forms.lean#L33"><span class="src">New/AutomorphicForm/Spaces/Forms.lean:33</span></a></p>
+<p><span class="math inline">\(0 \le j \le m\)</span> とする。</p>
+<ol class="ol-arabicparen">
+<li><p><span class="math inline">\(X_j = E^{n_j}\)</span> に、標準のエルミート形式 <span class="math inline">\(\langle u, v\rangle = \sum_i u_i\bar{v}_i\)</span> を入れる（定値）。<span class="math inline">\(U(X_j)\)</span> をそのユニタリ群、 <span class="math display">\[\Gamma_j = U(X_j)(\mathbb{Q}),\qquad G_j = U(X_j)(\mathbb{A}_f)\quad(\mathbb{A}_f \text{ は有限アデールの環})\]</span> とする。</p></li>
+<li><p><strong>ヤング図形 <span class="math inline">\(\kappa_X\)</span>。</strong><span class="math inline">\(\tau \in \Phi\)</span> ごとの図形を、列の高さと本数で決める。列の高さは、<span class="math inline">\(1\)</span> と、上の列の階数 <span class="math inline">\(n_0 = k,\ n_1,\ n_2,\ \dots\)</span> だけである（<span class="math inline">\(k \ne 1\)</span> とする）。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 36%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">列の高さ <span class="math inline">\(h\)</span></th>
+<th style="text-align: left;">本数 <span class="math inline">\(\kappa_{X,\tau}(h)\)</span></th>
+<th style="text-align: left;">呼び名</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a\)</span>（<span class="math inline">\(\tau \in \Phi_a\)</span>）、<span class="math inline">\(0\)</span>（<span class="math inline">\(\tau \notin \Phi_a\)</span>）</td>
+<td style="text-align: left;">長い行（一本）を作る</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(n_0 = k\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(c(\tau) = w_1(\tau) - \lfloor(k + t + 1)/2\rfloor\)</span></td>
+<td style="text-align: left;">短い行（<span class="math inline">\(k\)</span> 本）を作る</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(n_i\)</span>（<span class="math inline">\(i \ge 1\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(\Delta - (t + 1)\)</span></td>
+<td style="text-align: left;">段ごとに足す分</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ほか</td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>階数 <span class="math inline">\(n\)</span> で読んだ第 <span class="math inline">\(i\)</span> 行の長さは <span class="math inline">\(\ell_{\tau,i}(n) = \sum_{i &lt; h &lt; n}\kappa_{X,\tau}(h)\)</span>（<span class="math inline">\(0 \le i &lt; n\)</span>）：高さが <span class="math inline">\(n\)</span> 未満の列だけが入る。<span class="math inline">\(n = n_j\)</span> では <span class="math display">\[\ell_{\tau,i}(n_j) \;=\; \underbrace{[\,i = 0,\ \tau \in \Phi_a\,]\cdot a}_{\text{高さ } 1} \;+\; \underbrace{[\,i &lt; k,\ j \ge 1\,]\cdot c(\tau)}_{\text{高さ } k} \;+\; \underbrace{\#\{l : 1 \le l &lt; j,\ n_l &gt; i\}\cdot\bigl(\Delta - (t + 1)\bigr)}_{\text{高さ } n_l}\]</span> （<span class="math inline">\([\ \cdot\ ]\)</span> は、条件が成り立てば <span class="math inline">\(1\)</span>、そうでなければ <span class="math inline">\(0\)</span>。Lean の定義 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights/WeightColumns.lean#L28"><code>Data.columnCount</code></a> の場合分けから、手で書き直した式）。行列式のべきは <span class="math inline">\(e_0(\tau) = 0\)</span>、<span class="math inline">\(e_j(\tau) = \lfloor n_{j-1}/2\rfloor - w_j(\tau)\)</span>（<span class="math inline">\(j \ge 1\)</span>）。</p></li>
+<li><p><span class="math inline">\(V_j\)</span> を、<span class="math inline">\(\prod_{\tau \in \Phi}GL_{n_j}(\mathbb{C})\)</span> の、重さ <span class="math inline">\((\kappa_X, e_j)\)</span> のワイル加群とする：<span class="math inline">\(\tau\)</span> ごとに、行の長さ <span class="math inline">\(\ell_{\tau,i}(n_j)\)</span> のヤング図形の表現に、行列式の <span class="math inline">\(e_j(\tau)\)</span> 乗を掛けたものの、テンソル積。<span class="math inline">\(V_j\)</span> は、決まった座標 <span class="math inline">\(V_j = \mathbb{C}^{I_j}\)</span> と、整数成分の正定値のグラム行列 <span class="math inline">\(\mathsf{G}_j\)</span> を持つ。<span class="math inline">\(\rho_j : \prod_\tau GL_{n_j}(\mathbb{C}) \to GL(V_j)\)</span> をその表現とし、<span class="math inline">\(\Gamma_j\)</span> は、埋め込み <span class="math inline">\(\tau\)</span> たちを通して <span class="math inline">\(V_j\)</span> に働く。 <span class="math display">\[\|\xi\|^2 = \bar{\xi}^{\,t}\,\mathsf{G}_j\,\xi\quad(\xi \in V_j),\qquad \sigma(\xi) = (\sigma(\xi_I))_{I \in I_j}\quad(\sigma \in \mathrm{Aut}\,\mathbb{C}) .\]</span></p></li>
+<li><p><strong><span class="math inline">\(X_j\)</span> の上の代数的保型形式</strong>の空間： <span class="math display">\[\mathcal{A}(X_j) = \Bigl\{F : G_j \to V_j \;:\;
+  \begin{array}{l}
+  F(\gamma g) = \rho_j(\gamma)F(g)\quad(\forall\,\gamma \in \Gamma_j,\ \forall\,g \in G_j), \\[2pt]
+  \exists\,K \le G_j \text{ 開部分群}:\ F(gk) = F(g)\quad(\forall\,g \in G_j,\ \forall\,k \in K)
+  \end{array}\Bigr\} .\]</span></p></li>
+<li><p><strong>定値の空間一般。</strong>(4) の式と、ゲージ（定義 <a class="ref" href="#def:forms">1.0.7</a> (4)）は、定値のエルミート空間と、その重さのワイル加群があれば、同じ形で定まる。下の列の最後の空間 <span class="math inline">\(Y_m\)</span> について、<span class="math inline">\(\mathcal{A}(Y_m)\)</span>（群は <span class="math inline">\(U(Y_m)\)</span>、値は <span class="math inline">\(Y_m\)</span> の重さのワイル加群 <span class="math inline">\(V_Y\)</span>）と、そのゲージを、同じ式で定める。</p></li>
+</ol>
+</div>
+<ul>
+<li><p><strong><span class="math inline">\(\kappa_X\)</span> は、<span class="math inline">\(j\)</span> によらない一つの図形</strong>で、階数 <span class="math inline">\(n_j\)</span> では、高さが <span class="math inline">\(n_j\)</span> 未満の列だけが行の長さに入る。<span class="math inline">\(X_0\)</span>（階数 <span class="math inline">\(k\)</span>）では、見えるのは高さ <span class="math inline">\(1\)</span> の列だけ：<span class="math inline">\(\ell_{\tau,0}(k) = a\)</span>（<span class="math inline">\(\tau \in \Phi_a\)</span>）、ほかは <span class="math inline">\(0\)</span>（<strong>長い行</strong>一本）。<span class="math inline">\(X_1\)</span> では、高さ <span class="math inline">\(k\)</span> の列が見えて、上から <span class="math inline">\(k\)</span> 本の行が約 <span class="math inline">\(w(\tau)\)</span> だけ長くなる（<strong>短い行</strong> <span class="math inline">\(k\)</span> 本）。その先は、どの行も <span class="math inline">\(\Delta - (t + 1)\)</span> ずつ長くなる。</p></li>
+</ul>
+<div class="env def" data-num="1.0.7" id="def:forms"><p class="env-head"><span class="env-name">定義 1.0.7</span><span class="env-title">（レベル、源の保型形式、分岐、整）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/Levels/SourceLevel.lean#L47"><code>levelX</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/Levels/SourceForms.lean#L32"><code>SourceForm</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/SourceForms/RamificationProjection.lean#L72"><code>scalingGenerator</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/SourceForms/RamificationProjection.lean#L189"><code>ramifiedSourceProjection</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/SourceForms/RamificationProjection.lean#L235"><code>RamifiedSourceForm</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean#L149"><code>weylGauge</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/SourceForms/Integrality.lean#L36"><code>integralRamified</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/Levels/SourceLevel.lean#L45"><span class="src">New/AutomorphicForm/Levels/SourceLevel.lean:45</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/Levels/SourceForms.lean#L30"><span class="src">New/AutomorphicForm/Levels/SourceForms.lean:30</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/SourceForms/RamificationProjection.lean#L70"><span class="src">New/AutomorphicForm/SourceForms/RamificationProjection.lean:70</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/SourceForms/RamificationProjection.lean#L187"><span class="src">New/AutomorphicForm/SourceForms/RamificationProjection.lean:187</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/SourceForms/RamificationProjection.lean#L233"><span class="src">New/AutomorphicForm/SourceForms/RamificationProjection.lean:233</span></a>、<span class="src">AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:138</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/SourceForms/Integrality.lean#L34"><span class="src">New/AutomorphicForm/SourceForms/Integrality.lean:34</span></a></p>
+<ol class="ol-arabicparen">
+<li><p><strong>レベル。</strong><span class="math inline">\(0 \le j \le m\)</span> について <span class="math display">\[K_j = \bigl\{g \in G_j : g \text{ は整},\ \ g \equiv 1 \bmod w\ (\forall\,w \mid \pi_M),\ \ (g \text{ の最後の行}) \equiv (0, \dots, 0, 1) \bmod \pi_N\bigr\} .\]</span></p></li>
+<li><p><strong>源の保型形式</strong>の空間：<span class="math inline">\(\mathcal{A}_X = \mathcal{A}(X_0)^{K_0} = \{\varphi \in \mathcal{A}(X_0) : \varphi(gk) = \varphi(g)\ (\forall\,g \in G_0,\ k \in K_0)\}\)</span>。</p></li>
+<li><p><strong>分岐した源の保型形式。</strong><span class="math inline">\(w \in P_N\)</span> ごとに、ノルム <span class="math inline">\(1\)</span> の有限イデール <span class="math inline">\(z_w\)</span> が決まっている：<span class="math inline">\(z_w\)</span> は整、<span class="math inline">\(\{w, \bar{w}\}\)</span> の外で <span class="math inline">\(1\)</span>、<span class="math inline">\(w\)</span> を法として位数 <span class="math inline">\(p_N - 1\)</span>。<span class="math inline">\((R(z_w)\varphi)(g) = \varphi(g\,z_w)\)</span>（スカラー行列 <span class="math inline">\(z_w\)</span> による右移動）と置く。 <span class="math display">\[\begin{aligned}
+  \mathcal{A}_X^{\mathrm{ram}} &amp;= \Bigl\{\varphi \in \mathcal{A}_X \;:\; \sum_{i=0}^{p_N-2}R(z_w)^i\varphi = 0\ \ (\forall\,w \in P_N)\Bigr\} \\
+  &amp;= \prod_{w \in P_N}\Bigl(1 - \frac{1}{p_N-1}\sum_{i=0}^{p_N-2}R(z_w)^i\Bigr)\,\mathcal{A}_X .\end{aligned}\]</span></p></li>
+<li><p><strong>ゲージ。</strong>素数 <span class="math inline">\(p\)</span>、同型 <span class="math inline">\(\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p\)</span>、<span class="math inline">\(g \in G_j\)</span>、<span class="math inline">\(\xi \in V_j\)</span> について <span class="math display">\[\|\xi\|_{\iota,g} = \max_{I \in I_j}\bigl|\bigl(\rho_j(g_\iota^{-1})\,\iota(\xi)\bigr)_I\bigr|_p ,\]</span> <span class="math inline">\(g_\iota \in \prod_{\tau}GL_{n_j}(\bar{\mathbb{Q}}_p)\)</span> は、<span class="math inline">\(g\)</span> の成分に、埋め込み <span class="math inline">\(x \mapsto \iota(\tau(\bar{x}))\)</span> を当てたもの。</p></li>
+<li><p><strong>整な、分岐した源の保型形式</strong>の集合： <span class="math display">\[\mathcal{A}_X^{\mathrm{ram},\mathrm{int}} = \bigl\{\varphi \in \mathcal{A}_X^{\mathrm{ram}} \;:\; \|\varphi(g)\|_{\iota,g} \le 1\ \ (\forall\,p,\ \forall\,\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p,\ \forall\,g \in G_0)\bigr\} .\]</span></p></li>
+</ol>
+</div>
+<div class="env def" data-num="1.0.8" id="def:target"><p class="env-head"><span class="env-name">定義 1.0.8</span><span class="env-title">（下の列と、目標の保型形式）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/Spaces/GradedLiftSpaces.lean#L145"><code>Data.spaceY</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/PrincipalForms.lean#L43"><code>PrincipalForm</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/GoodTypes.lean#L30"><code>chosenGL</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/GoodTypes.lean#L63"><code>Data.e₀</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/GoodProjection.lean#L62"><code>goodProjTranslate</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/PrincipalForms.lean#L61"><code>TargetForm</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/Spaces/GradedLiftSpaces.lean#L141"><span class="src">New/AutomorphicForm/Spaces/GradedLiftSpaces.lean:141</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/PrincipalForms.lean#L41"><span class="src">New/AutomorphicForm/FormSpaces/PrincipalForms.lean:41</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/GoodTypes.lean#L26"><span class="src">New/AutomorphicForm/FormSpaces/GoodTypes.lean:26</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/GoodTypes.lean#L59"><span class="src">New/AutomorphicForm/FormSpaces/GoodTypes.lean:59</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/GoodProjection.lean#L60"><span class="src">New/AutomorphicForm/FormSpaces/GoodProjection.lean:60</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/PrincipalForms.lean#L58"><span class="src">New/AutomorphicForm/FormSpaces/PrincipalForms.lean:58</span></a></p>
+<ol class="ol-arabicparen">
+<li><p><span class="math inline">\(Y_0\)</span> を、<span class="math inline">\(E\)</span> の上の階数 <span class="math inline">\(r\)</span> のエルミート空間（定値でない。符号は、データで決まる）、<span class="math inline">\(Y_m\)</span> を、<span class="math inline">\(X_m\)</span> の最後の基底を除いた、階数 <span class="math inline">\(n_m - 1\)</span> の定値のエルミート空間とする。<span class="math inline">\(G(Y_m) = U(Y_m)(\mathbb{A}_f)\)</span>。</p></li>
+<li><p><span class="math inline">\(\mathcal{A}^{\mathrm{pr}}(Y_0)\)</span> を、<span class="math inline">\(U(Y_0)(\mathbb{A})\)</span> の上の保型形式で、無限素点での型がデータで決まるパラメータ <span class="math inline">\(\varsigma\)</span>、レベルが <span class="math inline">\(K^{\mathrm{pr}} = \{g : g \text{ は整},\ g \equiv 1 \bmod w\ (\forall\,w \mid \pi_M)\}\)</span> のものの空間とする（式は、ここでは書いていない）。</p></li>
+<li><p><span class="math inline">\(\bar{\mathsf G} = \prod_{w \mid \pi_M}GL_r(\mathbb{F}_w)\)</span>（有限群。<span class="math inline">\(\mathbb{F}_w\)</span> は <span class="math inline">\(w\)</span> の剰余体）。<span class="math inline">\(\bar{\mathsf G}\)</span> は <span class="math inline">\(\mathcal{A}^{\mathrm{pr}}(Y_0)\)</span> に働く。<span class="math inline">\(e_0 \in \mathbb{C}[\bar{\mathsf G}]\)</span> を、決まった中心の冪等元（良い型の冪等元の和）とする。<span class="math inline">\(\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0 \in \mathbb{C}[\bar{\mathsf G}]\)</span> と置く：<span class="math inline">\(e_0\)</span> の係数の分母を払ったもので、係数 <span class="math inline">\(\tilde{e}_0(t)\)</span>（<span class="math inline">\(t \in \bar{\mathsf G}\)</span>）は代数的整数である（<span class="math inline">\(\tilde{e}_0\)</span> は、<span class="math inline">\(\bar{\mathsf G}\)</span> の表現の指標から決まる元）。<span class="math inline">\(s \in \bar{\mathsf G}\)</span> について、<span class="math inline">\(\tilde{e}_0\,s\)</span> は、<span class="math inline">\(s\)</span> の作用の後に <span class="math inline">\(\tilde{e}_0\)</span> を当てる写像 <span class="math inline">\(\mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{T}\)</span>。</p></li>
+<li><p><strong>目標の保型形式</strong>の空間：<span class="math inline">\(\mathcal{T} = e_0\,\mathcal{A}^{\mathrm{pr}}(Y_0)\)</span>。目標の次元を <span class="math inline">\(d = \dim_{\mathbb{C}}\mathcal{T}\)</span> と書く（虚二次体の素数 <span class="math inline">\(d\)</span> とは別。文脈で区別する）。</p></li>
+</ol>
+</div>
+<h4 id="写像">写像</h4>
+<p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/PoincareMap.lean"><span class="src">New/AutomorphicForm/PoincareMap.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/Map.lean"><span class="src">New/BesselPoincare/Map.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/LowerRow/RowChain.lean"><span class="src">New/ThetaLift/LowerRow/RowChain.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/LowerRow/RowChainLift.lean"><span class="src">New/ThetaLift/LowerRow/RowChainLift.lean</span></a>、<span class="src">AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/PAdicGauge.lean</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/ProjectedPoincare.lean"><span class="src">New/UpperBound/ProjectedPoincare.lean</span></a>。</p>
+<div class="env def" data-num="1.0.9" id="def:poincare"><p class="env-head"><span class="env-name">定義 1.0.9</span><span class="env-title">（ポアンカレ写像）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/PoincareMap.lean#L93"><code>poincareAt</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/Map.lean#L108"><code>Data.poincare</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/Map.lean#L56"><code>besselPoint</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/Map.lean#L60"><code>besselForm</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/PoincareMap.lean#L84"><span class="src">New/AutomorphicForm/PoincareMap.lean:84</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/Map.lean#L98"><span class="src">New/BesselPoincare/Map.lean:98</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/Map.lean#L49"><span class="src">New/BesselPoincare/Map.lean:49</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/Map.lean#L49"><span class="src">New/BesselPoincare/Map.lean:49</span></a></p>
+<p><span class="math inline">\(g \in G_\infty(Y_0)\)</span>（<span class="math inline">\(Y_0\)</span> のユニタリ群の実の点）と、線形形式 <span class="math inline">\(t \in V_0^{\vee} = \mathrm{Hom}_{\mathbb{C}}(V_0, \mathbb{C})\)</span> について、線形写像 <span class="math display">\[\mathcal{P}_{g,t} \;:\; \mathcal{A}_X \to \mathcal{A}^{\mathrm{pr}}(Y_0)\]</span> が決まる（ポアンカレ級数。構成は、この文書では書かない）。決まった組 <span class="math inline">\((g_{\mathrm{B}}, t_{\mathrm{B}})\)</span>（ベッセル周期から決まる点と線形形式）について <span class="math inline">\(\mathcal{P} = \mathcal{P}_{g_{\mathrm{B}}, t_{\mathrm{B}}}\)</span> と書く。</p>
+</div>
+<div class="env def" data-num="1.0.10" id="def:lower"><p class="env-head"><span class="env-name">定義 1.0.10</span><span class="env-title">（下の反復持ち上げ、共役のノルム）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/LowerRow/RowChain.lean#L164"><code>Data.lowerChain</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/LowerRow/RowChainLift.lean#L30"><code>Data.Θ</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/PAdicGauge.lean#L404"><code>LevelPlaces.LevelForm.normSqAt</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/LowerRow/RowChain.lean#L162"><span class="src">New/ThetaLift/LowerRow/RowChain.lean:162</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/LowerRow/RowChainLift.lean#L28"><span class="src">New/ThetaLift/LowerRow/RowChainLift.lean:28</span></a>、<span class="src">AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/PAdicGauge.lean:400</span></p>
+<ol class="ol-arabicparen">
+<li><p><span class="math inline">\(\Theta_1 : \mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)\)</span> を、下の列 <span class="math inline">\(Y_0 \to Y_1 \to \cdots \to Y_m\)</span> に沿って、（ひねらない）テータ持ち上げを <span class="math inline">\(m\)</span> 回合成した線形写像とする（構成は、この文書では書かない）。<span class="math inline">\(\mathcal{A}(Y_m)\)</span> は、<span class="math inline">\(Y_m\)</span> の上の代数的保型形式の空間（定義 <a class="ref" href="#sub:def:forms">1.0.6</a> (4) と同じ形。値は、<span class="math inline">\(Y_m\)</span> の重さのワイル加群 <span class="math inline">\(V_Y\)</span>）。</p></li>
+</ol>
+</div>
+<div class="env def" data-num="1.0.11" id="def:maps"><p class="env-head"><span class="env-name">定義 1.0.11</span><span class="env-title">（目標への写像）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/ProjectedPoincare.lean#L34"><code>projectedPoincareAt</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/ProjectedPoincare.lean#L32"><span class="src">New/UpperBound/ProjectedPoincare.lean:32</span></a></p>
+<ol class="ol-arabicparen">
+<li><p><span class="math inline">\(c_{\mathrm{ss}} \in \mathbb{C}^\times\)</span> を、シーソーのスケール（定義 <a class="ref" href="sec-seesaw.html#def:css">3.2.4</a>）の一つとする。Lean では、スケールは、写像と定理の引数（仮定）である：定理 A(a)、A(b) は、<strong>すべての</strong>シーソーのスケールについて成り立つ。存在は、シーソー恒等式（定理 <a class="ref" href="sec-seesaw.html#thm:seesaw">3.2.2</a>）。</p></li>
+<li><p><span class="math inline">\(s \in \bar{\mathsf G}\)</span> について、<strong>目標への写像</strong>： <span class="math display">\[s\mathfrak{p} : \mathcal{A}_X^{\mathrm{ram}} \to \mathcal{T},\qquad s\mathfrak{p}\,\varphi = \tilde{e}_0\,s\,\bigl(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi\bigr) .\]</span> Lean の定義は、任意の点 <span class="math inline">\(g\)</span>、線形形式 <span class="math inline">\(t\)</span>、数 <span class="math inline">\(c \in \mathbb{C}^\times\)</span> についての写像 <span class="math inline">\(\varphi \mapsto \tilde{e}_0\,s\,(c^{-1}\mathcal{P}_{g,t}\varphi)\)</span> である（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/ProjectedPoincare.lean#L34"><code>projectedPoincareAt</code></a>）。定理 A は、<span class="math inline">\(c\)</span> が <span class="math inline">\((g, t)\)</span> についてのシーソーのスケールなら、どの <span class="math inline">\((g, t)\)</span> でも成り立つ。この文書では、主不等式で使う <span class="math inline">\((g_{\mathrm{B}}, t_{\mathrm{B}})\)</span> の場合で書く。</p></li>
+</ol>
+</div>
+<div class="env ex" data-num="1.0.12" id="int:cB"><p class="env-head"><span class="env-name">解釈 1.0.12</span><span class="env-title">（<span class="math inline">\(\mathrm{gain}_p\)</span> の行き先。前の形の定数 <span class="math inline">\(c_B\)</span>）</span></p>
+<p> 二つの定理は、同じ写像 <span class="math inline">\(s\mathfrak{p}\)</span> について、同じ数 <span class="math inline">\(\mathrm{gain}_p\)</span> を、別の側で言う。</p>
+<ul>
+<li><p><strong>大きさ</strong>（定理 A(a)）：<span class="math inline">\(\|\Theta_1(s\mathfrak{p}\,\varphi)\|_{2,\sigma}^2\)</span> の上界に、<span class="math inline">\(+2\sum_{p}\mathrm{gain}_p\log p\)</span> が入る（大きい）。</p></li>
+<li><p><strong>割り切れ方</strong>（定理 A(b)）：素数 <span class="math inline">\(p\)</span> ごとに、<span class="math inline">\(s\mathfrak{p}\,\varphi\)</span> は、ほぼ <span class="math inline">\(p^{g_p}\)</span> で割り切れる（<span class="math inline">\(p^{-g_p}\cdot s\mathfrak{p}\,\varphi\)</span> が、余長の小さい範囲で整）。</p></li>
+</ul>
+<p>二つが打ち消すのは、主不等式の証明の中で、素数についての和を取るときである：<span class="math inline">\(\sum_p(\mathrm{gain}_p - g_p)\log p \le fa(\log b)^3 + b\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/GainExponentBounds.lean#L34"><code>sum_gain_mul_log_sub_sum_gainExponent_mul_log_le</code></a>）。</p>
+<p><strong>前の形。</strong>以前の Lean は、正の有理数 <span class="math inline">\(c_B = \prod_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}p^{-g_p}\)</span> を掛けた写像 <span class="math inline">\(c_B\cdot s\mathfrak{p}\)</span>（「正規化したポアンカレ写像」）で、二つの定理を述べていた：<span class="math inline">\(c_B\)</span> を掛けると、大きさは <span class="math inline">\(c_B^2\)</span> 倍になって <span class="math inline">\(\mathrm{gain}_p\)</span> の項が消え、<span class="math inline">\(|c_B|_p = p^{g_p}\)</span> なので、整のままである。あらかじめ打ち消してから述べる形だった。今の形は、打ち消す前の量をそのまま述べ、割り切れる分は、負になりうる指数（定義 <a class="ref" href="sec-stateAb.html#def:index">6.1.4</a>）で持つ。<span class="math inline">\(c_B\)</span> を掛けた版は、主不等式が使わないので、Lean から消した。</p>
+<p><strong><span class="math inline">\(\#\bar{\mathsf G}\)</span>。</strong><span class="math inline">\(\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0\)</span> の中の <span class="math inline">\(\#\bar{\mathsf G}\)</span> は、<span class="math inline">\(e_0\)</span> の係数の分母を払うためのもので、有限素点の側の事情である。大きさの側では、その分だけ損をしている（補題 <a class="ref" href="sec-connect.html#lem:goodproj">5.2.22</a> の <span class="math inline">\((\#\bar{\mathsf G})^4\)</span>）。<span class="math inline">\(c_{\mathrm{ss}}\)</span> は、<span class="math inline">\(0\)</span> でない複素数というだけなので、同じようには扱えない（解釈 <a class="ref" href="sec-seesaw.html#int:cssuse">3.2.7</a>）。</p>
+</div>
+<div class="figure-block">
+<p><div class="figure"><img src="fig-e890cfeea0aa.svg" alt="図"></div></p>
+<p class="caption">図 1：定理 A に出てくる空間と写像。定理が測るのは、<span class="math inline">\(\varphi\)</span> を、下へ送ってから右へ送ったもの <span class="math inline">\(\Theta_1(s\mathfrak{p}\,\varphi)\)</span> のノルムである。</p>
+<p><span class="anchor" id="fig:square"></span></p>
+</div>
+<h4 id="量大きさ割り切れ方利得">量：大きさ、割り切れ方、利得</h4>
+<div class="env def" data-num="1.0.13" id="def:quantities"><p class="env-head"><span class="env-name">定義 1.0.13</span><span class="env-title">（主な量）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L268"><code>jetSize</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSums.lean#L23"><code>primeSum</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L72"><code>mainAmount</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L77"><code>mainPrimeSum</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L84"><code>totalRemainder</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L264"><span class="src">New/Setting/Data.lean:264</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L261"><span class="src">New/Setting/Data.lean:261</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L73"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:73</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L73"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:73</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L79"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:79</span></a></p>
+<p><span class="math inline">\(\Lambda\)</span> をフォン・マンゴルトの関数、<span class="math inline">\(\Lambda_K(\nu) = \Lambda(\nu)\bigl(1 - \chi_K(\nu)\bigr)\)</span> とする。</p>
+<ol class="ol-arabicparen">
+<li><p><strong>jet の大きさ</strong>：自然数 <span class="math inline">\(j\)</span> について <span class="math inline">\(s_\infty(j) = \log j! + j\log(M/\Omega)\)</span>。<span class="math inline">\(M\)</span>、<span class="math inline">\(\Omega\)</span> は、データで決まる正の数（<span class="math inline">\(M = p_0p_1\)</span> は二つの素数の積、<span class="math inline">\(\Omega = e^{\gamma - \mathrm{Re}\,L&#39;/L(1,\chi_K)}\cdot 2\pi/\mathrm{rd}_E\)</span> は、<span class="math inline">\(K\)</span> と <span class="math inline">\(E\)</span> で決まる数）。<span class="math inline">\(\Omega\)</span> は、<span class="math inline">\(K\)</span> に虚数乗法を持つ楕円曲線の周期に当たる量である：因子 <span class="math inline">\(e^{\gamma - \mathrm{Re}\,L&#39;/L(1,\chi_K)}\)</span> は、チョウラ・セルバーグの公式で、その周期の大きさを表す（Lean の名前も <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/NumberFields/General/NumberTheory/ImaginaryQuadraticField.lean#L79"><code>chowlaSelbergConst</code></a>）。テータ関数のテイラー係数（jet）は、この周期で正規化して測るので、<span class="math inline">\(s_\infty\)</span> に <span class="math inline">\(\Omega\)</span> が入る（定理 <a class="ref" href="sec-jet.html#thm:jetsize">3.3.3</a>）。</p></li>
+<li><p><strong>素数の和</strong>：実数 <span class="math inline">\(y\)</span> と <span class="math inline">\(\tau \in \Phi\)</span> について <span class="math inline">\(s_{\mathrm{fin}}(y, \tau) = \sum_{1 \le \nu \le a}\Lambda_K(\nu)\bigl(y/\nu - w(-\nu\tau)\bigr)_+\)</span>。<span class="math inline">\((u)_+ = \max(u, 0)\)</span>。<span class="math inline">\(-\nu\tau = u(-\nu)\tau \in \Phi\)</span>（定義 <a class="ref" href="#def:data">1.0.1</a> の <span class="math inline">\(u\)</span>）。</p></li>
+<li><p><strong>主項</strong>：<span class="math inline">\(\mathrm{main} = m\,k\sum_{\tau \in \Phi}\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)\)</span>。</p></li>
+<li><p><strong>期待値</strong>：<span class="math inline">\(s_{\mathrm{main}} = a\bigl(\log a - \tfrac1f\sum_{\tau \in \Phi}\log w(\tau) + c_1\bigr)\)</span>。<span class="math inline">\(c_1\)</span> は、虚二次体だけで決まる定数。</p></li>
+<li><p><strong>誤差項</strong>：<span class="math inline">\(\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)\)</span>。</p></li>
+</ol>
+</div>
+<ul>
+<li><p><span class="math inline">\(s_\infty(\ell)\)</span> は、<span class="math inline">\(\ell\)</span> 階の微分（jet）の大きさの対数の目安、<span class="math inline">\(s_{\mathrm{fin}}(\ell, \tau)\)</span> は、同じ微分が素数でどれだけ割り切れるかを、素数について足したものの目安である。</p></li>
+<li><p>main は、長さ <span class="math inline">\(w(\tau)\)</span> の「短い行」（各素点に <span class="math inline">\(k\)</span> 本、持ち上げ <span class="math inline">\(m\)</span> 本ぶん）についての「大きさ <span class="math inline">\(-\)</span> 割り切れ方」。rem は、a-place の長さ <span class="math inline">\(a\)</span> の「長い行」についての、素数の和と期待値の差。</p></li>
+</ul>
+<div class="env ex" data-num="1.0.14" id="int:MI-why"><p class="env-head"><span class="env-name">解釈 1.0.14</span><span class="env-title">（なぜ、この量か：知りたいのは <span class="math inline">\(s_{\mathrm{fin}}\)</span> で、それは jet の割り切れ方として出る）</span></p>
+
+<p class="note"><strong>確かさ。</strong>人（数学者）と書き手のやり取りで整理した、見通しである。表は、定義の式を見て作った。「大きさと割り切れ方は、同じ階乗を、二つの側から見たもの」は、書き手の理解で、Lean の主張として確かめたものではない（jet の評価の定理を読む時に、確かめる）。</p>
+<p><strong>知りたいのは、<span class="math inline">\(s_{\mathrm{fin}}\)</span> である。</strong>正確には、長い行の <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> の、平均からのズレ（<span class="math inline">\(\mathrm{rem}\)</span>。解釈 <a class="ref" href="#int:MI-excess">1.0.15</a>）。そして、<strong><span class="math inline">\(s_{\mathrm{fin}}\)</span> は、jet の割り切れ方として出てくる</strong>：テータ関数を CM 点で微分したもの（jet）が、素数で、どれだけ割り切れるかを、素数について足すと、<span class="math inline">\(s_{\mathrm{fin}}\)</span> になる。だから、証明は、次のように作ってある。</p>
+<ol class="ol-arabicparen">
+<li><p>jet が成分に出てくる対象（持ち上げた保型形式）を作る。</p></li>
+<li><p>その割り切れ方に、知りたい素数の和 <span class="math inline">\(s_{\mathrm{fin}}\)</span> が入る。</p></li>
+<li><p>割り切れ方だけを取り出す方法は無いので、大きさ <span class="math inline">\(s_\infty\)</span> も一緒に測り、積公式で、「大きさ <span class="math inline">\(-\)</span> 割り切れ方 <span class="math inline">\(\ge\)</span> 下界」の形にする。</p></li>
+<li><p>知りたい部分のほかを、消す（短い行は、上の側と下の側で。長い行の主項は、<span class="math inline">\(p_N\)</span> で）。</p></li>
+<li><p>残るのが、<span class="math inline">\(s_{\mathrm{fin}}\)</span> のズレ <span class="math inline">\(\mathrm{rem}\)</span> についての不等式である。</p></li>
+</ol>
+<p><span class="math inline">\(s_\infty\)</span>、<span class="math inline">\(\mathrm{main}\)</span>、超過、<span class="math inline">\(p_N\)</span>、良いひねりなどは、すべて、<span class="math inline">\(s_{\mathrm{fin}}\)</span> のズレだけを残すための、周りの仕掛けである。行の長さと、重さの選び方（長い行 <span class="math inline">\(a\)</span>、短い行 <span class="math inline">\(w\)</span>、<span class="math inline">\(\Phi_a\)</span> と <span class="math inline">\(\Phi_b\)</span>）が、どの類の素数を、どの長さまで数えた和が出るかを、決めている。</p>
+<p><strong>大きさと、割り切れ方。</strong><span class="math inline">\(s_\infty(j) = \log j! + j\log(M/\Omega)\)</span> は、<span class="math inline">\(j\)</span> 階の jet の大きさで、主な項は階乗である。階乗 <span class="math inline">\(j!\)</span> の中の、素数 <span class="math inline">\(p\)</span> の指数は <span class="math inline">\(\sum_e\lfloor j/p^e\rfloor\)</span>（ルジャンドル）で、素数について足すと <span class="math inline">\(\log j!\)</span> になる。つまり、大きさ <span class="math inline">\(s_\infty\)</span> と、割り切れ方 <span class="math inline">\(s_{\mathrm{fin}}\)</span> は、もともと、同じ階乗を、無限素点と有限素点から見たものである。ふつうの階乗なら、二つは、ちょうど釣り合う。ここでは、割り切れ方の側に、類の条件と重さ（<span class="math inline">\((y/\nu - w(u(-\nu)\tau))_+\)</span>）が付くので、釣り合いがずれる。そのずれが、<span class="math inline">\(\mathrm{main}\)</span>、超過、<span class="math inline">\(\mathrm{rem}\)</span> である。</p>
+<p><strong>どの量に、<span class="math inline">\(s_\infty\)</span> と <span class="math inline">\(s_{\mathrm{fin}}\)</span> が入るか。</strong></p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 44%" />
+<col style="width: 17%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">量</th>
+<th style="text-align: left;">式</th>
+<th style="text-align: left;"><span class="math inline">\(s_\infty\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(s_{\mathrm{fin}}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathrm{main}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(m\,k\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)\)</span></td>
+<td style="text-align: left;">入る（短い行）</td>
+<td style="text-align: left;">入る</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">超過</td>
+<td style="text-align: left;"><span class="math inline">\(\#\Phi_a\cdot m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr)\)</span></td>
+<td style="text-align: left;">入る（長い行）</td>
+<td style="text-align: left;">入らない（平均 <span class="math inline">\(s_{\mathrm{main}}\)</span> で代える）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathrm{rem}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)\)</span></td>
+<td style="text-align: left;">入らない</td>
+<td style="text-align: left;">入る</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(2G\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau) + m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)\)</span></td>
+<td style="text-align: left;">入らない</td>
+<td style="text-align: left;">入る</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>jet の行列の積から、直接出るのは、大きさの合計 <span class="math inline">\(S = m\bigl(\#\Phi_a\,s_\infty(a) + k\sum_\tau s_\infty(w(\tau))\bigr)\)</span> で、<span class="math inline">\(s_\infty\)</span> だけでできている。そこに、<span class="math inline">\(s_{\mathrm{fin}}\)</span> と <span class="math inline">\(s_{\mathrm{main}}\)</span> を、足して引いて、上の四つに書き分ける（解釈 <a class="ref" href="sec-MI-statement.html#int:MI-ell">2.1.6</a>）。<span class="math inline">\(\mathrm{rem}\)</span> に <span class="math inline">\(s_\infty\)</span> が入らないので、<span class="math inline">\(\mathrm{rem}\)</span> は、素数の分布だけの量になる。</p>
+</div>
+<div class="env ex" data-num="1.0.15" id="int:MI-excess"><p class="env-head"><span class="env-name">解釈 1.0.15</span><span class="env-title">（量の意味：素数の分布の、均等からのズレ）</span></p>
+
+<p class="note"><strong>確かさ。</strong>定義からの、書き手の手の計算と読みである。等式 (6) は Lean の補題。ほかは、Lean の補題と照らしていない（(3) の簡単な場合の式、(4) の「<span class="math inline">\(s_{\mathrm{main}}\)</span> は平均」、(5) の数え方）。</p>
+<p><span class="math inline">\(s_{\mathrm{fin}}\)</span>、<span class="math inline">\(s_{\mathrm{main}}\)</span>、<span class="math inline">\(\mathrm{rem}\)</span> は、もとの問題（算術級数の中の素数の分布）を、この構成の言葉に書いたものである。順に説明する。</p>
+<p><strong>(1) 示したいこと。</strong><span class="math inline">\(q\)</span> と素な類 <span class="math inline">\(c \bmod q\)</span> に入る、<span class="math inline">\(x\)</span> 以下の素数の個数を <span class="math inline">\(\pi(x; q, c)\)</span> と書く。</p>
+<ol class="ol-romanparen">
+<li><p><strong>どの類にも、無限個ある</strong>（ディリクレの算術級数定理）。</p></li>
+<li><p><strong>割合は、均等である</strong>（算術級数の素数定理）：<span class="math inline">\(\pi(x; q, c) \sim \pi(x)/\varphi(q)\)</span>（<span class="math inline">\(x \to \infty\)</span>）。</p></li>
+<li><p><strong>均等からのズレは、<span class="math inline">\(\sqrt{x}\)</span> の程度である</strong>（一般リーマン予想と同値）：<span class="math inline">\(\pi(x; q, c) - \mathrm{Li}(x)/\varphi(q) = O(x^{1/2 + \varepsilon})\)</span>。</p></li>
+</ol>
+<p>(i)、(ii) は、知られた定理。この証明が示すのは (iii) である。主項は <span class="math inline">\(x/\log x\)</span> の大きさなので、ズレは、相対的に <span class="math inline">\(x^{-1/2}\)</span> ほど：<span class="math inline">\(x\)</span> 個のものを、無作為に <span class="math inline">\(\varphi(q)\)</span> 個の箱に入れた時の揺れと、同じ程度である。一般リーマン予想を仮定しないで分かっているズレの上界は、<span class="math inline">\(x\exp(-c\sqrt{\log x})\)</span> の程度で、<span class="math inline">\(x\)</span> のどんな冪も節約できていない。</p>
+<p><strong>(2) 個数でなく、重みを付けた和で測る。</strong>リーマンのゼータ関数の場合に、<span class="math inline">\(\pi(x)\)</span> の代わりに <span class="math inline">\(\psi(x) = \sum_{n \le x}\Lambda(n)\)</span> を使うのと同じ理由で、素数を <span class="math inline">\(\Lambda\)</span> の重みで数える。ここでは、さらに <span class="math inline">\(1/\nu - 1/y\)</span> の重みを付けた、長さ <span class="math inline">\(y\)</span> の和 <span class="math display">\[\sum_{\nu \le y}\Lambda_K(\nu)\Bigl(\frac1\nu - \frac1y\Bigr)\]</span> を使う。<span class="math inline">\(1/\nu\)</span> の重みが付くので、個数での <span class="math inline">\(\sqrt{x}\)</span> は、この和では <span class="math inline">\(x^{-1/2}\)</span> に当たる。<span class="math inline">\(s_{\mathrm{fin}}\)</span> は、はじめから、この形である：<span class="math inline">\(y = a/w\)</span> と置くと <span class="math display">\[\sum_{\nu \le a}\Lambda_K(\nu)\Bigl(\frac{a}{\nu} - w\Bigr)_+ \;=\; a\sum_{\nu \le y}\Lambda_K(\nu)\Bigl(\frac1\nu - \frac1y\Bigr) .\]</span> <span class="math inline">\((a/\nu - w)_+\)</span> は、長さ <span class="math inline">\(a\)</span> の行と、長さ <span class="math inline">\(w\)</span> の行の、割り切れ方の差を、<span class="math inline">\(\nu\)</span> ごとに数えたもので、構成から出てくる。和の変数 <span class="math inline">\(\nu\)</span> は自然数だが、<span class="math inline">\(\Lambda_K(\nu)\)</span> は素数の冪でだけ <span class="math inline">\(0\)</span> でないので、実質は、素数を動く。<span class="math inline">\(a\)</span> は、全体に掛かる因子で、和が届く<strong>長さ</strong>は <span class="math inline">\(y = a/w\)</span> である。個数 <span class="math inline">\(\pi(x; q, c)\)</span> は、証明のどこにも出てこない。</p>
+<p><strong>(3) 簡単な場合の絵：一つの類だけ短く、ほかは長く数える。</strong><span class="math inline">\(u(\nu) \in (\mathbb{Z}/q_1)^\times \cong \Phi\)</span> は、<span class="math inline">\(\nu\)</span> が、<span class="math inline">\(q_1\)</span> を法として、どの類にいるかを測る。話を簡単にするため、<span class="math inline">\(q_1 = q_0 = q\)</span>、<span class="math inline">\(\Phi_a = \{1\}\)</span>、<span class="math inline">\(\Phi_b = \{-1\}\)</span> の場合を考え、<span class="math inline">\(\tau = 1\)</span> とする。行き先 <span class="math inline">\(\sigma = u(-\nu)\)</span> は「<span class="math inline">\(-\nu\)</span> の類」で、重さは、<span class="math inline">\(\nu \equiv 1 \bmod q\)</span> なら <span class="math inline">\(w = b\)</span>（長さ <span class="math inline">\(a/b = x\)</span>）、それ以外なら <span class="math inline">\(w = a/x_1\)</span>（長さ <span class="math inline">\(x_1\)</span>）。だから <span class="math display">\[s_{\mathrm{fin}}(a, 1) \;=\; a\Bigl[\ \underbrace{\sum_{\substack{\nu \le x \\ \nu \equiv 1}}\Lambda_K(\nu)\Bigl(\frac1\nu - \frac1x\Bigr)}_{\text{類 } 1 \text{ の素数。長さ } x \text{ まで}} \;+\; \underbrace{\sum_{\substack{\nu \le x_1 \\ \nu \not\equiv 1}}\Lambda_K(\nu)\Bigl(\frac1\nu - \frac1{x_1}\Bigr)}_{\text{ほかの類の素数。長さ } x_1 \text{ まで}}\ \Bigr] .\]</span></p>
+<ul>
+<li><p><strong>重さ <span class="math inline">\(w\)</span> は、類ごとに、どこまで数えるかを決めている。</strong>重さが大きい類（<span class="math inline">\(b\)</span>）は短く、小さい類（<span class="math inline">\(a/x_1\)</span>）は長く数える。</p></li>
+<li><p><strong><span class="math inline">\(x_1\)</span> は、<span class="math inline">\(x\)</span> より、ずっと大きい</strong>（<span class="math inline">\(x_1 \ge x^{10^6}\)</span>）。長さ <span class="math inline">\(x_1\)</span> まで数えた和は、素数定理で、ほぼ正確に分かる。</p></li>
+<li><p><strong>分からないのは、類 <span class="math inline">\(1\)</span> を、長さ <span class="math inline">\(x\)</span> まで数えた部分だけである。</strong>ここに、均等からのズレが見える。</p></li>
+</ul>
+<p>重さを二種類にしてあるのは、一つの類だけを、知りたい長さ <span class="math inline">\(x\)</span> で切り、ほかは、ズレが見えない長さ <span class="math inline">\(x_1\)</span> まで延ばすためである。<span class="math inline">\(b\)</span> の素点が「知りたい類」の印で、<span class="math inline">\(x_1\)</span> が「もう分かっている長さ」である。<span class="math inline">\(-\nu\)</span> のマイナスは、ラベルの付け方（「<span class="math inline">\(\nu \equiv 1\)</span>」が「<span class="math inline">\(\Phi_b \equiv -1\)</span>」に対応する）で、構成のどこから出るかは、確かめていない。</p>
+<p><strong>遠くでは平均、近くでの速さが問題。</strong>相対的なズレは、長さを大きくすると <span class="math inline">\(0\)</span> に近づく（(1) の (ii)）。問題は、近づく速さである。知られている速さは <span class="math inline">\(\exp(-c\sqrt{\log y})\)</span> の程度で、<span class="math inline">\(y\)</span> のどんな負の冪よりも遅い。それでも、<span class="math inline">\(x_1 \ge x^{10^6}\)</span> まで延ばせば、長さ <span class="math inline">\(x_1\)</span> でのズレは、<span class="math inline">\(x^{-2}\)</span> 以下にできる（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L97"><code>eventually_abs_primeRemainder_exp_le</code></a>）。一方、長さ <span class="math inline">\(x\)</span> でのズレが <span class="math inline">\(x^{-1/2}\)</span> 以下であることは、知られた評価からは出ない。分担は：遠く（<span class="math inline">\(x_1\)</span>）では、ほぼ平均であることを、知られた定理で使う。近く（<span class="math inline">\(x\)</span>）でも、<span class="math inline">\(x^{-1/2}\)</span> の精度で平均であることを、主不等式で示す。</p>
+<p><strong>(4) 一般の場合：<span class="math inline">\(\tau\)</span> は、ずらしである。<span class="math inline">\(s_{\mathrm{main}}\)</span> は、<span class="math inline">\(\Phi\)</span> の全体での平均である。</strong>一般には、和を、行き先の素点 <span class="math inline">\(\sigma = u(-\nu)\tau\)</span> で分ける： <span class="math display">\[s_{\mathrm{fin}}(a, \tau) \;=\; \sum_{\sigma \in \Phi}\ \sum_{\substack{\nu \le a/w(\sigma) \\ u(-\nu)\tau = \sigma}}\Lambda_K(\nu)\Bigl(\frac{a}{\nu} - w(\sigma)\Bigr) .\]</span> <span class="math inline">\(\tau\)</span> は、重さの配置を、<span class="math inline">\(\tau\)</span> だけずらす：<span class="math inline">\(\tau\)</span> を変えると、「短く数える類」が、別の類に移る。<span class="math inline">\(\tau\)</span> を <span class="math inline">\(\Phi\)</span> の全体で動かすと、<span class="math inline">\(\nu\)</span> ごとに、行き先 <span class="math inline">\(\sigma\)</span> も <span class="math inline">\(\Phi\)</span> の全体を、ちょうど一回ずつ動くので、類の条件が消える。<span class="math inline">\(Y = a/w(\sigma)\)</span> として、<span class="math inline">\(\sum_{\nu \le Y}\Lambda_K(\nu)/\nu \approx \log Y + C\)</span>、<span class="math inline">\(\sum_{\nu \le Y}\Lambda_K(\nu) \approx Y\)</span>（<span class="math inline">\(\Lambda_K = \Lambda\cdot(1 - \chi_K)\)</span> の平均は <span class="math inline">\(1\)</span>。<span class="math inline">\(C\)</span> は <span class="math inline">\(K\)</span> で決まる定数）から <span class="math display">\[\frac1f\sum_{\tau \in \Phi}s_{\mathrm{fin}}(a, \tau) \;\approx\; \frac1f\sum_{\sigma \in \Phi}a\bigl(\log a - \log w(\sigma) + C - 1\bigr) \;=\; a\Bigl(\log a - \frac1f\sum_{\sigma \in \Phi}\log w(\sigma) + c_1\Bigr) \;=\; s_{\mathrm{main}} .\]</span> <span class="math inline">\(\tfrac1f\sum_\sigma\log w(\sigma) = \log\bar{w}\)</span> は、重さの幾何平均の対数である。つまり、<span class="math inline">\(s_{\mathrm{main}}\)</span> は、<span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> の、出発点 <span class="math inline">\(\tau\)</span> についての平均の主項で、「素数が、<span class="math inline">\(q_1\)</span> を法とする類に、均等に分布している」と仮定した時の値でもある。<span class="math inline">\(\tau\)</span> によらない。Lean の注釈は、「<span class="math inline">\(\Phi_a\)</span> での平均の主項」と言う：<span class="math inline">\(\#\Phi_a\cdot s_{\mathrm{main}} = a\bigl(\#\Phi_a(\log x_1 + c_1) + \#\Phi_b\log(x/x_1)/\varphi(q_0)\bigr)\)</span> は等式で（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L174"><code>card_aPlaces_mul_mainPrimeSum</code></a>）、右辺が、<span class="math inline">\(\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)\)</span> の主項である。<span class="math inline">\(\Phi\)</span> の全体での平均と、主項は同じになる（書き手の計算）。</p>
+<p><strong>(5) <span class="math inline">\(\mathrm{rem}\)</span> は、<span class="math inline">\(\Phi_a\)</span> から出発した時の、平均からのズレである。</strong><span class="math inline">\(\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)\)</span>。<span class="math inline">\(\Phi\)</span> の全体で足せば、(4) から、ズレは打ち消す。<span class="math inline">\(\Phi_a\)</span> だけで足すのは、長さ <span class="math inline">\(a\)</span> の行を持つのが <span class="math inline">\(\tau \in \Phi_a\)</span> だけで、構成が出す和が、はじめから <span class="math inline">\(\Phi_a\)</span> についての和だからである。足すと、<span class="math inline">\(q_0\)</span> を法とする類だけの話になる：<span class="math inline">\(\tau \in \Phi_a\)</span>（<span class="math inline">\(\equiv 1 \bmod q_0\)</span>）と、<span class="math inline">\(\sigma \in \Phi_b\)</span>（<span class="math inline">\(\equiv -1 \bmod q_0\)</span>）について、<span class="math inline">\(u(-\nu)\tau = \sigma\)</span> なら <span class="math inline">\(\nu \equiv 1 \bmod q_0\)</span>。逆に、<span class="math inline">\(\nu \equiv 1 \bmod q_0\)</span> と <span class="math inline">\(\sigma \in \Phi_b\)</span> を決めると、<span class="math inline">\(\tau = u(-\nu)^{-1}\sigma \in \Phi_a\)</span> が一つ決まる。だから、<span class="math inline">\(\tau \in \Phi_a\)</span> と <span class="math inline">\(\sigma \in \Phi_b\)</span> についての二重の和は、<span class="math inline">\(\nu \equiv 1 \bmod q_0\)</span> についての一つの和の、<span class="math inline">\(\#\Phi_b\)</span> 倍になる。<span class="math inline">\(q_1\)</span> を法とする細かい類は、足すと消える。</p>
+<p><strong>(6) 結果</strong>（補題 <a class="ref" href="sec-MI-statement.html#lem:MI-remeq">2.1.9</a>。等式）。<span class="math inline">\(R_q(y)\)</span> を、<span class="math inline">\(q\)</span> を法として <span class="math inline">\(1\)</span> の類の、長さ <span class="math inline">\(y\)</span> の和から、主項を引いたもの（定義 <a class="ref" href="sec-MI-statement.html#def:MI-R">2.1.8</a>）とすると <span class="math display">\[\mathrm{rem} \;=\; a\cdot\Bigl(\#\Phi_b\cdot\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) + \#\Phi_a\cdot R_1(x_1)\Bigr) .\]</span> 主な項は <span class="math inline">\(R_{q_0}(x)\)</span>：(3) の絵の、「類 <span class="math inline">\(1\)</span> を、長さ <span class="math inline">\(x\)</span> まで数えた部分」のズレである。長さ <span class="math inline">\(x_1\)</span> の項は、素数定理で小さい。</p>
+<p><strong>(7) <span class="math inline">\(m\)</span> の役目。</strong><span class="math inline">\(m\)</span> は、<span class="math inline">\(\mathrm{rem}\)</span> の中には入っていない。<span class="math inline">\(\mathrm{rem}\)</span> が測りたいもの（ズレ）で、<span class="math inline">\(m\)</span> は、証明がどこまで強く抑えられるか（持ち上げの本数）である。主不等式 <span class="math inline">\(m\cdot\mathrm{rem} \le fa(\log b)^5\)</span> を (6) で戻すと、<span class="math inline">\(R_{q_0}(x) \le \varphi(q_0)(\log b)^6/m + \cdots\)</span> になり（補題 <a class="ref" href="sec-MI-statement.html#lem:MI-oneside">2.1.10</a>）、<span class="math inline">\(m \ge \sqrt{x}\)</span> から、欲しい精度 <span class="math inline">\(x^{-1/2 + \varepsilon}\)</span> が出る（解釈 <a class="ref" href="sec-MI-statement.html#int:MI-four">2.1.11</a>）。示すのは、上からの評価だけで、そこから零点の位置を出す、片側の判定法を使う（主不等式からリーマン予想までの文書）。この証明がしているのは、同じズレを、保型形式を持ち上げた時の「大きさ <span class="math inline">\(-\)</span> 割り切れ方」として表し、積公式で挟むことである。</p>
+<p><strong>まとめ。</strong></p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 67%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">記号</th>
+<th style="text-align: left;">役目</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(b\)</span> の素点 <span class="math inline">\(\Phi_b\)</span></td>
+<td style="text-align: left;">「短く数える類」の印。長さ <span class="math inline">\(x = a/b\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">それ以外の素点</td>
+<td style="text-align: left;">「長く数える類」。長さ <span class="math inline">\(x_1\)</span>（ここは、もう分かっている）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(a\)</span></td>
+<td style="text-align: left;">全体に掛かる因子。主不等式の両辺で消える。長さを決めるのは、<span class="math inline">\(a\)</span> と重さの比</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\tau\)</span></td>
+<td style="text-align: left;">印の配置の、ずらし。一つの類を選ぶのではない</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(s_{\mathrm{main}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\tau\)</span> を <span class="math inline">\(\Phi\)</span> の全体で平均した値（均等な分布での値）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathrm{rem}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\tau \in \Phi_a\)</span> で足したズレ。主な項は <span class="math inline">\(R_{q_0}(x)\)</span>。見る類は、<span class="math inline">\(q_1\)</span> でなく、<span class="math inline">\(q_0\)</span> を法として <span class="math inline">\(1\)</span> の類</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(m\)</span></td>
+<td style="text-align: left;">ズレを、どこまで強く抑えられるか。<span class="math inline">\(\mathrm{rem}\)</span> には入らない</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>一文にすると：<span class="math inline">\(q_0\)</span> を法として <span class="math inline">\(1\)</span> の類の素数を、長さ <span class="math inline">\(x\)</span> まで、ほかを、長さ <span class="math inline">\(x_1\)</span> まで数えた和の、均等な場合からのズレが <span class="math inline">\(\mathrm{rem}\)</span> で、それが、<span class="math inline">\(1/m \approx x^{-1/2}\)</span> の程度以下である。<span class="math inline">\(\tau\)</span> ごとの和 <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> が、この形で出てくる理由（長い行の割り切れ方）は、jet の割り切れ方の定理の中身で、ここでは説明していない。</p>
+</div>
+<div class="env ex" data-num="1.0.16" id="int:MI-excess2"><p class="env-head"><span class="env-name">解釈 1.0.16</span><span class="env-title">（「超過」とは何か。<span class="math inline">\(p_N\)</span> で消す）</span></p>
+
+<p class="note"><strong>確かさ。</strong>超過の不等式は、Lean の補題（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L309"><code>jetSize_sub_mainPrimeSum_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L339"><code>mul_jetSize_sub_mainPrimeSum_sub_le</code></a>。主張と証明を読んだ）。ほかの説明は、書き手の読み。</p>
+<p>長さ <span class="math inline">\(a\)</span> の長い行一本について、二つの量を比べる。</p>
+<ul>
+<li><p><strong>大きさ</strong>（無限素点の側）：<span class="math inline">\(s_\infty(a) = \log a! + a\log(M/\Omega) \approx a\log a - a + a\log(M/\Omega)\)</span>。</p></li>
+<li><p><strong>割り切れ方</strong>（有限素点の側）：<span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span>。その平均が <span class="math inline">\(s_{\mathrm{main}}\)</span>（解釈 <a class="ref" href="#int:MI-excess">1.0.15</a> (4)）。</p></li>
+</ul>
+<p>積公式で効くのは、「大きさ <span class="math inline">\(-\)</span> 割り切れ方」である。「大きさ」から「割り切れ方の平均」を引くと、<span class="math inline">\(a\log a\)</span> が消えて <span class="math display">\[s_\infty(a) - s_{\mathrm{main}} \;\approx\; a\bigl(\log\bar{w} + \log(M/\Omega) - 1 - c_1\bigr) \;\approx\; a\log\frac{\bar{w}\,M\,\mathrm{rd}_E}{2\pi}\]</span> が残る。正確には、<span class="math inline">\(\log\Omega = -1 - c_1 + \log(2\pi/\mathrm{rd}_E)\)</span>（<span class="math inline">\(c_1\)</span> は <span class="math inline">\(s_{\mathrm{main}}\)</span> の中の定数と同じもの）なので、定数 <span class="math inline">\(1 + c_1\)</span> は、ちょうど消えて <span class="math display">\[s_\infty(a) - s_{\mathrm{main}} \;\le\; a\log\frac{\bar{w}\,M\,\mathrm{rd}_E}{2\pi} + 1 + \frac{\log a}{2}\]</span> （スターリングの評価。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L309"><code>jetSize_sub_mainPrimeSum_le</code></a>）。これを<strong>超過</strong>と呼んでいる：素数が均等に分布していても、長い行では、大きさが、割り切れ方より、これだけ余る。持ち上げ <span class="math inline">\(m\)</span> 本で <span class="math inline">\(m\)</span> 倍になり、<span class="math inline">\(a\,m\log b\)</span> の定数倍の、大きな正の量である。これが残ると、知りたい量 <span class="math inline">\(\mathrm{rem}\)</span>（ズレ）が埋もれる。</p>
+<ul>
+<li><p><strong>短い行では、この問題は起きない。</strong>短い行の「大きさ <span class="math inline">\(-\)</span> 割り切れ方」が <span class="math inline">\(\mathrm{main}\)</span> で、上の側と下の側に、同じ式で出て、打ち消す。</p></li>
+<li><p><strong>長い行は、上の側にしか出ない。</strong>打ち消す相手が無いので、別の手段で消す。それが <span class="math inline">\(p_N\)</span> である：<span class="math inline">\(p_N\)</span> の大きさの窓（定義 <a class="ref" href="#def:MI-primes">1.0.2</a> (2) の <span class="math inline">\(p_N^-\)</span>）は、<span class="math inline">\(a\log p_N \approx m\cdot a\log(\bar{w}M\mathrm{rd}_E/2\pi)\)</span> となるように決めてあり、制限の写像のスカラーが、長い行一本あたり、大きさを <span class="math inline">\(p_N^{-a}\)</span> 倍にする（解釈 <a class="ref" href="#int:MI-pNflow">1.0.22</a>）。</p></li>
+<li><p><strong>消えた後に残るもの</strong>：ズレ <span class="math inline">\(m\cdot\mathrm{rem}\)</span> と、窓の幅・指数のずれ（<span class="math inline">\(m - 1\)</span> と <span class="math inline">\(m\)</span>、<span class="math inline">\(b^{-15/2}\)</span>）から来る端数。端数は <span class="math inline">\(m(s_\infty(a) - s_{\mathrm{main}}) - a\log p_N \le 32\,a\log b\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L339"><code>mul_jetSize_sub_mainPrimeSum_sub_le</code></a>）。</p></li>
+</ul>
+</div>
+<div class="env ex" data-num="1.0.17" id="int:MI-main-vs-smain"><p class="env-head"><span class="env-name">解釈 1.0.17</span><span class="env-title">（<span class="math inline">\(\mathrm{main}\)</span> と <span class="math inline">\(s_{\mathrm{main}}\)</span> は、別の量。<span class="math inline">\(s_{\mathrm{main}}\)</span> は、どこに出てくるか）</span></p>
+
+<p class="note"><strong>確かさ。</strong><span class="math inline">\(s_{\mathrm{main}}\)</span> の出てくる場所は、Lean の全体を検索して確かめた（三つのファイル）。短い行の、下の側での出どころの数え方（<span class="math inline">\(k/2\)</span> 個の組、行の長さ）は、定義の形と、解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-lower">10.2.4</a> からの読みで、Lean の主張としては確かめていない。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 36%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;"><span class="math inline">\(s_{\mathrm{main}}\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\mathrm{main}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">どの行か</td>
+<td style="text-align: left;">長い行（長さ <span class="math inline">\(a\)</span>）</td>
+<td style="text-align: left;">短い行（長さ <span class="math inline">\(w(\tau)\)</span>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">中身</td>
+<td style="text-align: left;">割り切れ方 <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> の、平均の主項</td>
+<td style="text-align: left;">大きさ <span class="math inline">\(-\)</span> 割り切れ方、そのもの</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">近似か</td>
+<td style="text-align: left;">均等な分布での値（式で定めた数）</td>
+<td style="text-align: left;">仮定なしの、実際の値</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">役目</td>
+<td style="text-align: left;"><span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> から引いて、ズレ <span class="math inline">\(\mathrm{rem}\)</span> を作る</td>
+<td style="text-align: left;">上の側と下の側で、打ち消す</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><strong><span class="math inline">\(\mathrm{main}\)</span> の意図。</strong>持ち上げた形式の「大きさ <span class="math inline">\(-\)</span> 割り切れ方」は、行ごとの和で、短い行の分が <span class="math inline">\(\mathrm{main}\)</span>、長い行の分が、超過と <span class="math inline">\(m\cdot\mathrm{rem}\)</span> である。<span class="math inline">\(\mathrm{main}\)</span> は、とても大きい（行が <span class="math inline">\(mkf\)</span> 本）が、値を知る必要がない：上の側（定理 A(a)）の上界にも、下の側（定理 C）の下界にも、同じ式で出て、組み立てで消える。だから、短い行については、素数の分布を、何も仮定しない。使う性質は、消えることと、<span class="math inline">\(\mathrm{main} \ge 0\)</span> だけである。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 80%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">短い行の出どころ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">上の側</td>
+<td style="text-align: left;">ヤング図形 <span class="math inline">\(\kappa_X\)</span> の、高さ <span class="math inline">\(k\)</span> の列：各 <span class="math inline">\(\tau\)</span> に、長さ約 <span class="math inline">\(w(\tau)\)</span> の行が <span class="math inline">\(k\)</span> 本。持ち上げ <span class="math inline">\(m\)</span> 本</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">下の側</td>
+<td style="text-align: left;">体積を <span class="math inline">\(L\)</span> 値に落とした後、<span class="math inline">\(L\)</span> 値を、小さい持ち上げ（<span class="math inline">\(U(1)\)</span> から定値の <span class="math inline">\(U(2z)\)</span> へ）のノルムに戻す所。主な組 <span class="math inline">\((\nu, z)\)</span> 一つが、各 <span class="math inline">\(\tau\)</span> に、一行（長さ <span class="math inline">\(c(\tau) - z\)</span>）を出す。持ち上げ一本あたり <span class="math inline">\(k/2\)</span> 個の組、ノルムの二乗で <span class="math inline">\(2\)</span> 倍、持ち上げ <span class="math inline">\(m\)</span> 本</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>下の側で形を合わせているのは、補助の空間 <span class="math inline">\(V_j\)</span> の図形ではなく、<span class="math inline">\(L\)</span> 値の組 <span class="math inline">\((\nu, z)\)</span> の取り方である。長い行は、源 <span class="math inline">\(X_0\)</span> の形式の重さから来るもので、下の側の <span class="math inline">\(L\)</span> 値（指標の重さは <span class="math inline">\(z \le c(\tau) \le 4b\)</span>）には、出ない。</p>
+<p><strong><span class="math inline">\(s_{\mathrm{main}}\)</span> は、構成からは出てこない。勘定の中で、足して引く、基準の値である。</strong><span class="math inline">\(s_\infty\)</span> と <span class="math inline">\(s_{\mathrm{fin}}\)</span> は、jet の評価（ヤング図形の行ごとの、大きさと割り切れ方）から出る。<span class="math inline">\(s_{\mathrm{main}}\)</span> は、そこには出ない。Lean で <span class="math inline">\(s_{\mathrm{main}}\)</span> を使うのは、次の三か所だけである。</p>
+<ol class="ol-arabicparen">
+<li><p><strong><span class="math inline">\(\mathrm{rem}\)</span> の定義</strong>と、それを素数の和の剰余で書く補題（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L188"><code>Data.totalRemainder_eq</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L174"><code>card_aPlaces_mul_mainPrimeSum</code></a>）。数論の側。</p></li>
+<li><p><strong>超過の評価</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L309"><code>jetSize_sub_mainPrimeSum_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L339"><code>mul_jetSize_sub_mainPrimeSum_sub_le</code></a>）。スターリングと、<span class="math inline">\(p_N\)</span> の窓。</p></li>
+<li><p><strong>定理 A(a) の、大きさの上界の書き直し</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/CompositeLiftSize.lean#L102"><code>stirlingLevelExcess</code></a>）。長い行の分を <span class="math display">\[m\sum_{\tau \in \Phi_a}\bigl(s_\infty(a) - s_{\mathrm{fin}}(a, \tau)\bigr) \;=\; \underbrace{\#\Phi_a\cdot m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr)}_{\text{超過。}a\log p_N\text{ と打ち消す}} \;-\; m\cdot\mathrm{rem}\]</span> と分ける。<span class="math inline">\(s_{\mathrm{main}}\)</span> は、右辺で、足して引いているだけである。</p></li>
+</ol>
+<p>だから、<span class="math inline">\(s_{\mathrm{main}}\)</span> は、「長い行の分のうち、どこまでを <span class="math inline">\(p_N\)</span> で消し、どこからをズレとして残すか」の、切り分けの線である。線の引き方を変えても、(3) の左辺は変わらない。<span class="math inline">\(s_{\mathrm{main}}\)</span> を、平均の主項に取ってあるのは、残りの <span class="math inline">\(\mathrm{rem}\)</span> が、ちょうど、数論の量 <span class="math inline">\(R_{q_0}(x)\)</span> になるようにするためである。</p>
+</div>
+<div class="env def" data-num="1.0.18" id="def:primenumbers"><p class="env-head"><span class="env-name">定義 1.0.18</span><span class="env-title">（素数ごとの数：利得、損、割り切れる指数）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/LocalPrimeSums.lean#L22"><code>localPrimeSum</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeLossBounds.lean#L62"><code>Data.gain</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/PrimeLossTotals.lean#L60"><code>allowedLoss</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/PrimeLossTotals.lean#L97"><code>gainExponent</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/LocalPrimeSums.lean#L20"><span class="src">New/NumberTheory/PrimeSums/LocalPrimeSums.lean:20</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeLossBounds.lean#L60"><span class="src">New/NumberTheory/PrimeSums/PrimeLossBounds.lean:60</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/PrimeLossTotals.lean#L58"><span class="src">New/UpperBound/Divisibility/PrimeLossTotals.lean:58</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/PrimeLossTotals.lean#L95"><span class="src">New/UpperBound/Divisibility/PrimeLossTotals.lean:95</span></a></p>
+<ol class="ol-arabicparen">
+<li><p><span class="math inline">\(\mathcal{P}_{\mathrm{ns}} = \{p \text{ 素数} : p &lt; x_1,\ \chi_K(p) \ne 1\}\)</span>。素数 <span class="math inline">\(p\)</span> について、<span class="math inline">\(v_p = \tfrac12\)</span>（<span class="math inline">\(p = d\)</span>）、<span class="math inline">\(v_p = 1\)</span>（<span class="math inline">\(p \ne d\)</span>）、<span class="math inline">\(I_p = \{e \ge 1 : e \text{ 奇数}\}\)</span>（<span class="math inline">\(\chi_K(p) = -1\)</span>）、<span class="math inline">\(I_p = \{e \ge 1\}\)</span>（<span class="math inline">\(p = d\)</span>）、<span class="math inline">\(I_p = \emptyset\)</span>（<span class="math inline">\(\chi_K(p) = 1\)</span>）。</p></li>
+<li><p>実数 <span class="math inline">\(y\)</span>、<span class="math inline">\(\tau \in \Phi\)</span> について <span class="math inline">\(s_p(y, \tau) = v_p\sum_{e \in I_p}\bigl(y/p^e - w(u(-p^e)\tau)\bigr)_+\)</span>。</p></li>
+<li><p><span class="math inline">\(\mathrm{gain}_p = m\Bigl(\sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_{\tau \in \Phi}s_p(w(\tau), \tau)\Bigr)\)</span>。</p></li>
+<li><p><span class="math inline">\(\mathrm{err}_p\)</span> は、素数の種類ごとに、その素数で証明が出す損の量として定義する（定義 <a class="ref" href="sec-proofAb.html#def:Ab-kinds">6.3.8</a>。印 <code>snap-20261203-6</code> から。以前は、一律の式 <span class="math inline">\(2f(\log b)^2\frac{a}{p}\epsilon_p\)</span> と <span class="math inline">\(2mfb\)</span>）。<span class="math inline">\(p \in \mathcal{P}_{\mathrm{ns}}\)</span> で例外でなければ、衝突の損と図形の比べの損の和。例外なら、図形の比べの損と、印の付いた加群の損。<span class="math inline">\(p = p_N\)</span> では、重さの和とフーリエ変換の分母。ほかの <span class="math inline">\(p\)</span> では <span class="math inline">\(\mathrm{err}_p = 0\)</span>。上界は、<span class="math inline">\(\epsilon_p = m\)</span>（<span class="math inline">\(p \equiv \pm1 \bmod m\)</span>）、<span class="math inline">\(\epsilon_p = 1\)</span>（それ以外）として、順に <span class="math inline">\(7f\frac{a}{p}\epsilon_p\)</span>、<span class="math inline">\(22f\frac{a}{p}\)</span>、<span class="math inline">\(2mfb\)</span>。</p></li>
+<li><p><span class="math inline">\(g_p = \lfloor\mathrm{gain}_p - \mathrm{err}_p\rfloor \in \mathbb{Z}\)</span>。<span class="math inline">\(p \notin \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}\)</span> では <span class="math inline">\(g_p = 0\)</span>。</p></li>
+</ol>
+</div>
+<p>目標への写像（定義 <a class="ref" href="#def:maps">1.0.11</a>）は、これらの数を使わない。使うのは、定理 A(a) の大きさ（<span class="math inline">\(\mathrm{gain}_p\)</span>）と、定理 A(b) の指数（<span class="math inline">\(\mathrm{err}_p\)</span>、<span class="math inline">\(g_p\)</span>）である。置き場所は、主な量（定義 <a class="ref" href="#def:quantities">1.0.13</a>）と合わせて、後で決める。</p>
+<div class="env ex" data-num="1.0.19" id="int:MI-gain"><p class="env-head"><span class="env-name">解釈 1.0.19</span><span class="env-title">（利得とは何か：ベクトルが、余分に割り切れる分）</span></p>
+
+<p class="note"><strong>確かさ。</strong>下の等式は Lean の補題（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L379"><code>two_mul_sum_gain_mul_log</code></a>）。「<span class="math inline">\(c_B\)</span> を掛ければ、利得が表に出ない」は、解釈 <a class="ref" href="#int:cB">1.0.12</a> の内容で、ここでは確かめ直していない。ほかは、書き手の読み。</p>
+<p><strong>何の数か。</strong>利得は、割り切れ方の合計である。<span class="math inline">\(G = \sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p\)</span> と置くと <span class="math display">\[2G \;=\; m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau) \;+\; m\,k\sum_{\tau \in \Phi}s_{\mathrm{fin}}(w(\tau), \tau)\]</span> （等式）。持ち上げた形式の、すべての行についての、割り切れ方 <span class="math inline">\(s_{\mathrm{fin}}\)</span> の合計で、素数ごとに分けたものが <span class="math inline">\(\mathrm{gain}_p\)</span> である。</p>
+<p><strong>なぜ、二つの定理に、逆の符号で出るか。</strong>持ち上げた形式の値の成分は、テータ関数の jet を、掛けて足したものである。jet は、大きくて、よく割り切れる数である：<span class="math inline">\(a\)</span> 階の微分は、大きさが <span class="math inline">\(a!\)</span> の程度で、同時に、小さい素数で、たくさん割り切れる。この一つの事実を、二つの定理が、別々の側から言う。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 30%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">式に出る形</th>
+<th style="text-align: left;">意味</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">長さ（無限素点。定理 A(a)）</td>
+<td style="text-align: left;"><span class="math inline">\(\ell\)</span> の中に <span class="math inline">\(+2G\)</span></td>
+<td style="text-align: left;">長さは、割り切れ方を引く前の、生の大きさである</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">指数（有限素点。定理 A(b)）</td>
+<td style="text-align: left;"><span class="math inline">\(e_p\)</span> の中に <span class="math inline">\(-g_p\)</span>。足して <span class="math inline">\(-\hat{G}\)</span>、結論で <span class="math inline">\(2\)</span> 倍</td>
+<td style="text-align: left;">像は、<span class="math inline">\(p^{g_p}\)</span> で割り切れる。整な格子に対する指数が、その分、負になる</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>積公式で意味があるのは、「大きさ <span class="math inline">\(-\)</span> 割り切れ方」で、これが <span class="math inline">\(\mathrm{main} - m\cdot\mathrm{rem}\)</span>（と、超過）である。長さの上界 <span class="math inline">\(\ell\)</span> は、生の大きさなので、それに、引いた割り切れ方 <span class="math inline">\(2G\)</span> を、足し戻した形になる： <span class="math display">\[\ell \;=\; \underbrace{\mathrm{main} - m\cdot\mathrm{rem}}_{\text{大きさ} - \text{割り切れ方}} \;+\; \underbrace{2G}_{\text{割り切れ方を、足し戻した分}} \;+\; (\text{誤差})\]</span> （解釈 <a class="ref" href="sec-MI-statement.html#int:MI-ell">2.1.6</a>）。その <span class="math inline">\(2G\)</span> を、指数の側の <span class="math inline">\(-2\hat{G}\)</span> が打ち消す。</p>
+<p><strong>一言で言うと、<span class="math inline">\(G\)</span> は、「ベクトルが、整な格子の点より、どれだけ余分に割り切れるか」の合計である。</strong>持ち上げた形式は、長いが、その分、格子の深い所にある。長さだけ見ると損をしているが、指数が負になることで、取り返す。</p>
+<p><strong>あらかじめ払う形。</strong>形式を、<span class="math inline">\(c_B = \prod_pp^{-g_p}\)</span> 倍しておけば、ちょうど整で、短いベクトルになり、<span class="math inline">\(G\)</span> は表に出ない。以前の Lean は、そうしていた（解釈 <a class="ref" href="#int:cB">1.0.12</a>）。今の形は、掛けずに、長さと指数に分けて持つので、<span class="math inline">\(G\)</span> が二か所に見える。</p>
+<p><strong><span class="math inline">\(G\)</span> と <span class="math inline">\(\hat{G}\)</span> が違う理由。</strong><span class="math inline">\(G\)</span> は実数だが、「<span class="math inline">\(p^{g}\)</span> で割り切れる」の指数は整数である。また、実際の割り切れ方は、<span class="math inline">\(\mathrm{gain}_p\)</span> より、損 <span class="math inline">\(\mathrm{err}_p\)</span> の分だけ少ない。だから、<span class="math inline">\(g_p = \lfloor\mathrm{gain}_p - \mathrm{err}_p\rfloor\)</span>、<span class="math inline">\(\hat{G} = \sum_pg_p\log p\)</span> で、差 <span class="math inline">\(G - \hat{G}\)</span> が、誤差として残る（<span class="math inline">\(\sum_p(\mathrm{gain}_p - g_p)\log p \le fa(\log b)^3 + b\)</span>）。</p>
+</div>
+<h4 id="三つの特別な素数役目">三つの特別な素数：役目</h4>
+<div class="env ex" data-num="1.0.20" id="int:MI-primes"><p class="env-head"><span class="env-name">解釈 1.0.20</span><span class="env-title">（それぞれの役目）</span></p>
+
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 14%" />
+<col style="width: 68%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">素数</th>
+<th style="text-align: left;">大きさ</th>
+<th style="text-align: left;">役目</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b^{10}\)</span>〜<span class="math inline">\(b^{11}\)</span></td>
+<td style="text-align: left;">テータ核の尺度 <span class="math inline">\(\bar\pi_M\)</span>（<span class="math inline">\(|\pi_M|^2 = M\)</span>。<span class="math inline">\(s_\infty\)</span> の中の <span class="math inline">\(\log M\)</span>）。形式のレベル（選んだ素点で <span class="math inline">\(1\)</span> と合同）。有限群 <span class="math inline">\(\bar{\mathsf G}\)</span> と、良い冪等元 <span class="math inline">\(e_0\)</span>。指標 <span class="math inline">\(\chi_M\)</span>。良いひねりの上界（<span class="math inline">\(r_p = 4v_p(p_{i(p)} - 1) + 2^{-p}\)</span>、局所の損の <span class="math inline">\(b\,v_p(M)\)</span>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(p_N\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b^{22m}\)</span> の程度</td>
+<td style="text-align: left;"><span class="math inline">\(m\)</span> 本の持ち上げの、無限素点での大きさの超過を、打ち消す（<a class="ref" href="sec-MI-scales.html#sec:MI-reading">10.1.5</a>）。上の列の形式のレベル（最後の行が <span class="math inline">\((0, \dots, 0, 1)\)</span> と合同）と、源の形式が分岐していること</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ul>
+<li><p><strong><span class="math inline">\(p_N\)</span> は、一つの目的のための素数である。</strong>持ち上げ一本ごとに、長い行の大きさ <span class="math inline">\(s_\infty(a)\)</span> が、素数の和の主項 <span class="math inline">\(s_{\mathrm{main}}\)</span> より <span class="math inline">\(a\log(\bar\kappa M\mathrm{rd}_E/2\pi)\)</span> ほど大きい。<span class="math inline">\(m\)</span> 本ぶんの超過を、<span class="math inline">\(a\log p_N\)</span> で打ち消す（制限の写像に掛けるスカラー <span class="math inline">\(\prod_\tau\tau(\bar\pi_N)^{-n_\tau}\)</span> から来る。解釈 <a class="ref" href="#int:MI-pNflow">1.0.22</a>）。(2) の <span class="math inline">\(N_-\)</span> は、そのための大きさである。代わりに、<span class="math inline">\(p = p_N\)</span> での割り切れ方の損 <span class="math inline">\(\mathrm{err}_{p_N}\)</span> と、源を分岐した形式に限る損 <span class="math inline">\(f/(p_N - 1)\)</span> を払う。</p></li>
+<li><p><strong><span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span> は、構成の全体に関わる。</strong>持ち上げの核、形式のレベル、平行移動に使う群、良い形式の定義、良いひねりの上界に、出てくる。</p></li>
+<li><p><strong>ほかに、手前で決まっている素数</strong>：虚二次体 <span class="math inline">\(K = \mathbb{Q}(\sqrt{-d})\)</span> の <span class="math inline">\(d\)</span>、円分体の導手に入る <span class="math inline">\(2, 3, 5, 7\)</span>。<span class="math inline">\(D\)</span> でなく、体の塔の側で決まる。<strong>後から、その都度選ぶもの</strong>：証明の中で動く素数 <span class="math inline">\(p\)</span>、良いひねりの導手の素点 <span class="math inline">\(Q\)</span>（<span class="math inline">\(p\)</span> と埋め込みごと）、例外の素数での印の素点。</p></li>
+</ul>
+</div>
+<div class="env ex" data-num="1.0.21" id="int:MI-twoprimes"><p class="env-head"><span class="env-name">解釈 1.0.21</span><span class="env-title">（<span class="math inline">\(M\)</span> の側が、二つである理由）</span></p>
+<p> Lean の証明の構造から読める理由は、次のとおり（「一つでは通らない」は、証明を読んでの判断で、Lean で試したものではない）。</p>
+<ul>
+<li><p><strong>一番確かな理由：どの素数 <span class="math inline">\(p\)</span> についても、<span class="math inline">\(p\)</span> と違うレベルの素数が、一つ要る。</strong>定理 C は、すべての素数 <span class="math inline">\(p\)</span> について、良いひねりを取る。その証明は、<span class="math inline">\(p\)</span> の上に無い、選んだ素点 <span class="math inline">\(w_0\)</span> を使う（<span class="math inline">\(w_0\)</span> は <span class="math inline">\(p_{i(p)}\)</span> の上。定義 <a class="ref" href="#def:MI-primes">1.0.2</a> (3)）。</p>
+<ul>
+<li><p>ひねりの定理：<span class="math inline">\(w_0\)</span> での馴分岐の惰性の生成元から、セルマーのデータと、<span class="math inline">\(L\)</span> 値の系を作る。<span class="math inline">\(r_p = 4v_p(\mathrm{N}w_0 - 1) + 2^{-p}\)</span> は、ここから出る。</p></li>
+<li><p>主成分のガロア表現：<span class="math inline">\(p\)</span> と違う <span class="math inline">\(p_l\)</span> の上の、原始的なラベルの素点での惰性から、像が大きいことを出す。</p></li>
+</ul>
+<p>レベルの素数が一つ（<span class="math inline">\(M = p_0\)</span>）だと、<span class="math inline">\(p = p_0\)</span> のとき、そういう素点が無い。<span class="math inline">\(i(p)\)</span> の選び方は、<span class="math inline">\(p_{i(p)} \ne p\)</span> だけである（<span class="math inline">\(p_i - 1\)</span> が <span class="math inline">\(p\)</span> で割れにくい方を選ぶのではない）。</p></li>
+<li><p><strong>保型形式の側にも、同じ形の理由がある。</strong><span class="math inline">\(\bar{\mathsf G} = \bar{\mathsf G}_0 \times \bar{\mathsf G}_1\)</span>（<span class="math inline">\(p_i\)</span> の側ごと）。<span class="math inline">\(g \in \bar{\mathsf G}_i \setminus \{1\}\)</span> の跡が <span class="math inline">\(0\)</span> になることを、<strong>もう一方の素数</strong> <span class="math inline">\(p_j\)</span> のレベルで、類の固定群が自明になることから出す。これを、目標の空間の次元が正であること（二つの冪等元が、それぞれ次元の <span class="math inline">\(b^{-8}/2\)</span> 以下しか捨てない）と、ポアンカレ写像のほぼ等長（ベッセル部分群の項の跡の計算）が使う。一つだと、<span class="math inline">\(\bar{\mathsf G}\)</span> の元が「別の素数で <span class="math inline">\(1\)</span>」にならず、この計算の道が無い。</p></li>
+<li><p><strong>二つは、互いに補い合う。</strong>片方の側の評価に、もう片方の側の固定群の自明さを使う。どちらが「<span class="math inline">\(p\)</span> から離れた方」になるかは、<span class="math inline">\(p\)</span> による。だから、良い冪等元は、両方の素数で要る。</p></li>
+<li><p><strong><span class="math inline">\(D\)</span> の存在の証明でも、二つが要る（こちらは、作り方の都合）。</strong><span class="math inline">\(K\)</span> の整数 <span class="math inline">\(\pi_M\)</span> で <span class="math inline">\(\pi_M\bar\pi_M = M\)</span> となるものを、類数 <span class="math inline">\(h_K\)</span> についての鳩の巣論法で作る：窓から取った <span class="math inline">\(h_K + 1\)</span> 個の、分解する素数のうち、上の素イデアルの類が等しい二つ <span class="math inline">\(p_i\)</span>、<span class="math inline">\(p_j\)</span> を選ぶと、積のイデアルが単項になる（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/DataExistence/PrimeWindowNorms.lean#L252"><code>exists_prime_pair_norm</code></a>）。素数一つで作るには、単項な素イデアルの上の素数が要り、ヒルベルト類体でのチェボタレフの定理が要る。Lean は、それを使わない。<span class="math inline">\(\pi_N\)</span> は、<span class="math inline">\(E\)</span> が <span class="math inline">\(i\)</span> を含むので、<span class="math inline">\(p_N = a^2 + b^2\)</span> から <span class="math inline">\(a + bi\)</span> として、一つの素数で作れる。</p></li>
+<li><p><strong>二つにしたための費用。</strong><span class="math inline">\(p_0\)</span> と <span class="math inline">\(p_1\)</span> の大きさが揃っていること（<span class="math inline">\(M/b \le p_i^2\)</span>。ポアンカレ写像の残りの項の評価で使う）。ほぼ等長の誤差と、次元の損が、素数ごとの分の二倍になること。</p></li>
+<li><p><strong>二つを区別しない所。</strong><span class="math inline">\(\chi_M\)</span>、<span class="math inline">\(s_\infty\)</span> の <span class="math inline">\(\log M\)</span>、局所の損の <span class="math inline">\(b\,v_p(M)\)</span>、テータの尺度、上界の側は、<span class="math inline">\(M = p_0p_1\)</span> を、まとめて、対称に使う。素数が一つでも、同じ議論が通りそうである（推測）。</p></li>
+</ul>
+</div>
+<div class="env ex" data-num="1.0.22" id="int:MI-pNflow"><p class="env-head"><span class="env-name">解釈 1.0.22</span><span class="env-title">（<span class="math inline">\(p_N\)</span> を選んだことが、どこに現れるか）</span></p>
+
+<p class="note"><strong>確かさ。</strong>書き手が、Lean の定義と、主張と、証明の骨組みを読んだ（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/UpperRow/ColumnLiftData.lean"><span class="src">New/ThetaLift/UpperRow/ColumnLiftData.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/CompositeLiftSize.lean"><span class="src">New/UpperBound/Size/CompositeLiftSize.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/LevelPrime/ValuationAtLevel.lean"><span class="src">New/UpperBound/Divisibility/LevelPrime/ValuationAtLevel.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/LevelPrime/LevelPrimeLiftValuation.lean"><span class="src">New/UpperBound/Divisibility/LevelPrime/LevelPrimeLiftValuation.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeLossBounds.lean"><span class="src">New/NumberTheory/PrimeSums/PrimeLossBounds.lean</span></a>）。「<span class="math inline">\(p_N\)</span> で利得が <span class="math inline">\(0\)</span>」は、定義からの読みで、そのものの補題は見つけていない。</p>
+<p><strong>打ち消しは、一つの代数的数 <span class="math inline">\(\bar\pi_N\)</span> で行われる。</strong><span class="math inline">\(X_m\)</span> から <span class="math inline">\(Y_m\)</span> への制限の写像（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/UpperRow/ColumnLiftData.lean#L150"><code>Data.restrictToY</code></a>）は、定義の中で、スカラー <span class="math display">\[\prod_{\tau \in \Phi}\tau(\bar\pi_N)^{-n_\tau},\qquad n_\tau = |\mu(X_m)_\tau| - |\mu(Y_m)_\tau|\]</span> を掛ける。<span class="math inline">\(n_\tau\)</span> は、重さの成分の和の差である（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights/Weights.lean#L29"><code>Data.branchExponent</code></a>）。<span class="math inline">\(\pi_N\bar\pi_N = p_N\)</span> なので、すべての無限素点で <span class="math inline">\(|\tau(\bar\pi_N)|^2 = p_N\)</span>。だから、このスカラーは、</p>
+<ul>
+<li><p><strong>無限素点では、大きさを小さくする。</strong>二乗ノルムに <span class="math inline">\(p_N^{-\sum_\tau n_\tau}\)</span> が掛かる（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/CompositeLiftSize.lean#L82"><code>Data.weylNormSq_restrictToY_le</code></a>）。 <span class="math display">\[\sum_{\tau \in \Phi}n_\tau = \#\Phi_a\cdot a - f\,m\,\frac{\Delta}{2} .\]</span> これが、<span class="math inline">\(m\)</span> 本の持ち上げの超過 <span class="math inline">\(m(s_\infty(a) - s_{\mathrm{main}})\)</span> を打ち消す <span class="math inline">\(a\log p_N\)</span> である（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L339"><code>mul_jetSize_sub_mainPrimeSum_sub_le</code></a>）。</p></li>
+<li><p><strong><span class="math inline">\(p_N\)</span> の上の素点では、割り算である。</strong><span class="math inline">\(\bar\pi_N\)</span> を割る素点で、値を <span class="math inline">\(\bar\pi_N\)</span> の冪で割ることになる。これが整のままで済むのは、<span class="math inline">\(X_m\)</span> の上の形式を、ずらした格子の点（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/Twists/LevelPrimeCharacters.lean#L34"><code>Data.diagPointN</code></a>）で測っているからである（「格子の取り替えが、制限の写像の正規化の割り算を、打ち消す」。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/LevelPrime/ValuationAtLevel.lean#L21"><code>gaugeLe_compositeLift_at_N_mul</code></a> の証明の最後）。<span class="math inline">\(\pi_N\)</span> を割る素点でのレベル（最後の行が <span class="math inline">\((0, \dots, 0, 1)\)</span> と合同）は、このためにある。</p></li>
+<li><p><strong>ほかの有限素点では</strong>、単数で、何もしない。</p></li>
+</ul>
+<p>つまり、<strong>無限素点での超過と、<span class="math inline">\(p_N\)</span> での割り切れの取り引きは、定理 A の中で、制限の写像の定義として、済んでいる</strong>。<span class="math inline">\(\bar\pi_N\)</span> という一つの数についての積公式を、手で行っている形である。</p>
+<p><strong>その上で、<span class="math inline">\(p_N\)</span> での指数の評価は、ほかの素数と違う</strong>（定理 A(b) の <span class="math inline">\(p = p_N\)</span> の場合）。<span class="math inline">\(\iota\)</span> を <span class="math inline">\(p_N\)</span> の上の同型、<span class="math inline">\(w_j(\tau) = w(\tau) + (2j + 1)\tfrac{\Delta}{2}\)</span> を持ち上げの重さ（定義 <a class="ref" href="#def:data">1.0.1</a>）とする。</p>
+<ol class="ol-arabicparen">
+<li><p><strong>合成した持ち上げの、<span class="math inline">\(p_N\)</span> での大きさ。</strong> <span class="math display">\[\bigl|\text{値の座標}\bigr|_{\iota} \;\le\; |c|_{\iota}\cdot p_N^{\,2f\sum_{j &lt; m}n_{j+1}n_j}\]</span> （<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/LevelPrime/ValuationAtLevel.lean#L21"><code>gaugeLe_compositeLift_at_N_mul</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeLossBounds.lean#L28"><code>directLiftExponentSum</code></a>）。右辺の二つの因子は、次のもの。</p>
+<ul>
+<li><p><span class="math inline">\(p_N^{2f\,n_{j+1}n_j} = \#(\mathcal{O}_E/p_N)^{n_{j+1}n_j}\)</span> は、<span class="math inline">\(j\)</span> 本目の持ち上げを「直接の持ち上げ」（<span class="math inline">\(p_N\)</span> での、最後の列を見るデータ）にした時の、フーリエ変換の分母（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/LevelPrime/LevelPrimeLiftValuation.lean#L139"><code>schrodingerOpAtN_directDatum_mem_raises</code></a>）。</p></li>
+<li><p><span class="math inline">\(c\)</span> は、二重の持ち上げの鎖を、<span class="math inline">\(m\)</span> 本の直接の持ち上げの鎖に直すスカラーである。源の形式が、<span class="math inline">\(p_N\)</span> で分岐していることを使う。持ち上げの指標（重さ <span class="math inline">\(-w_j(\tau)\)</span>）の、格子をずらす行列の行列式での値の積で、「重さ <span class="math inline">\(\times\)</span> ずらしの行列式」の形である。 <span class="math display">\[|c|_{\iota} \;\le\; p_N^{\,\sum_{i=0}^{\varrho}W_{i,\iota}},\qquad W_{i,\iota} = \sum_{\tau \in \Phi}w_{j(i,\tau)}(\tau),\qquad j(i,\tau) \in \{2i + 1,\ 2i + 2\}\]</span> （<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/UpperRow/LiftsAtLevelPrime.lean#L265"><code>gluedDoubleLiftChainFactor_spec</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeLossBounds.lean#L233"><code>Data.gluedPairLiftWeightSum</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeLossBounds.lean#L239"><code>Data.gluedLiftExponent</code></a>。<span class="math inline">\(j(i,\tau)\)</span> は、<span class="math inline">\(\tau\)</span> に対応する素点が <span class="math inline">\(\pi_N\)</span> の側か、その共役の側かで決まる。<span class="math inline">\(m = 2(\varrho + 1)\)</span>）。</p></li>
+</ul></li>
+<li><p><strong><span class="math inline">\(\mathrm{err}_{p_N}\)</span> は、この二つの指数の和である。</strong> <span class="math display">\[\mathrm{err}_{p_N} \;=\; \sup_{\iota \mid p_N}\sum_{i=0}^{\varrho}W_{i,\iota} \;+\; 2f\sum_{j&lt;m}n_{j+1}n_j\]</span> （<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeLossBounds.lean#L269"><code>Data.levelPrimeLoss</code></a>。<span class="math inline">\(\iota\)</span> ごとの量は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeLossBounds.lean#L243"><code>levelPrimeLossAt</code></a>、合成持ち上げの評価は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/LevelPrime/ValuationAtLevel.lean#L73"><code>gaugeLe_compositeLift_at_N</code></a>）。大きさは：</p>
+<ul>
+<li><p>第一項は、<span class="math inline">\(\tfrac{m}{2}\sum_\tau w(\tau)\)</span> の程度。<span class="math inline">\(w_j(\tau) \le 2b\)</span> から、<span class="math inline">\(mfb\)</span> 以下。<strong>本当に <span class="math inline">\(m\,f\,b\)</span> の大きさである</strong>。</p></li>
+<li><p>第二項は、<span class="math inline">\(f\,m\,k^2\)</span> の程度（<span class="math inline">\(b\)</span> より、ずっと小さい）。<span class="math inline">\(2n_{j+1}n_j \le b\)</span> から、<span class="math inline">\(mfb\)</span> 以下。</p></li>
+</ul>
+<p>合わせて <span class="math inline">\(\mathrm{err}_{p_N} \le 2mfb\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeLossBounds.lean#L306"><code>levelPrimeLoss_mul_log_le</code></a>）。この上界は、素数についての和を取る所でだけ使う。印 <code>snap-20261203-6</code> より前は、<span class="math inline">\(\mathrm{err}_{p_N}\)</span> の定義そのものが <span class="math inline">\(2mfb\)</span> だった。</p></li>
+<li><p><strong><span class="math inline">\(p_N\)</span> では、<span class="math inline">\(\mathrm{gain}_{p_N} = 0\)</span>。</strong><span class="math inline">\(\mathrm{gain}_p\)</span> は、局所の素数の和で、<span class="math inline">\(p\)</span> が <span class="math inline">\(K\)</span> で分解するか、<span class="math inline">\(p \ge x_1\)</span> なら <span class="math inline">\(0\)</span> である（補題 <a class="ref" href="sec-proofAb.html#lem:Ab-gainzero">6.3.9</a>）。したがって <span class="math inline">\(g_{p_N} = \lfloor 0 - \mathrm{err}_{p_N}\rfloor = -\lceil\mathrm{err}_{p_N}\rceil\)</span> で、 <span class="math display">\[\begin{aligned}
+  e_{p_N} &amp;= \#t\cdot\dim_{\mathbb{C}}\mathcal{A}_X\cdot\mathrm{err}_{p_N} - n\,g_{p_N} \\
+  &amp;= \#t\cdot\dim_{\mathbb{C}}\mathcal{A}_X\cdot\mathrm{err}_{p_N} + n\,\lceil\mathrm{err}_{p_N}\rceil .\end{aligned}\]</span> <strong><span class="math inline">\(p_N\)</span> での指数は、損だけである。</strong>利得のある素数の集合 <span class="math inline">\(\mathcal{P}_{\mathrm{ns}} \cup \{p_N\}\)</span> に <span class="math inline">\(p_N\)</span> が入っているのは、<span class="math inline">\(g_p \ne 0\)</span> となる素数を数えるためで、<span class="math inline">\(p_N\)</span> で割り切れの利得がある、という意味ではない。</p></li>
+<li><p><strong>定理 C へ。</strong>この <span class="math inline">\(e_{p_N}\)</span> が、ほかの素数の <span class="math inline">\(e_p\)</span> と一緒に、定理 C の仮定（<span class="math inline">\(\sum_{p \in U}e_p\log p \le \delta\)</span>）に入り、結論の <span class="math inline">\(2\delta\)</span> になる。定理 C の議論は、<span class="math inline">\(p_N\)</span> を特別に扱わない。</p></li>
+</ol>
+<p><span class="math inline">\(p_N\)</span> を選んだことで生じるものを、まとめると：</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 38%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">生じるもの</th>
+<th style="text-align: left;">場所</th>
+<th style="text-align: left;">大きさ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">無限素点での節約</td>
+<td style="text-align: left;">制限の写像のスカラー <span class="math inline">\(\prod_\tau\tau(\bar\pi_N)^{-n_\tau}\)</span>（定理 A(a)）</td>
+<td style="text-align: left;"><span class="math inline">\(a\log p_N\)</span>（<span class="math inline">\(a\)</span> の素点ごと）。超過 <span class="math inline">\(m(s_\infty - s_{\mathrm{main}})\)</span> を打ち消す</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">重さの差の分の費用</td>
+<td style="text-align: left;">同じスカラー（<span class="math inline">\(f\,m\,\tfrac{\Delta}{2}\log p_N\)</span> の項）</td>
+<td style="text-align: left;">定理 A(a) の誤差の中</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p_N\)</span> での損</td>
+<td style="text-align: left;">定理 A(b)。直接の持ち上げのフーリエ変換の分母と、スカラー <span class="math inline">\(c\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{err}_{p_N}\log p_N\)</span>。上界は <span class="math inline">\(2mfb\log p_N\)</span> で、<span class="math inline">\(44\,f\,m^2\,b\log b\)</span> の程度（<span class="math inline">\(m^2 \lesssim x\)</span> の出どころ）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">源を、分岐した形式に限る損</td>
+<td style="text-align: left;">定理 B の当てはめ（張ること、ほぼ等長）</td>
+<td style="text-align: left;">余次元 <span class="math inline">\(f/(p_N - 1) \le b^{-8}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">形式のレベル</td>
+<td style="text-align: left;">上の列の形式と、源の形式（<span class="math inline">\(\pi_N\)</span> を割る素点）</td>
+<td style="text-align: left;">目標の空間には、付かない</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ひねりの制限</td>
+<td style="text-align: left;">ひねりの型：<span class="math inline">\(\gcd(MN, q_\psi) = 1\)</span>（定義 <a class="ref" href="sec-C-goodtwists.html#def:C-twists">8.1.1</a>）</td>
+<td style="text-align: left;">費用の数には、出ない</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p_N\)</span> 自身の条件</td>
+<td style="text-align: left;">設定：<span class="math inline">\(p_N \equiv 1 \bmod q_2^2\)</span>、<span class="math inline">\(\pi_N\bar\pi_N = p_N\)</span>、<span class="math inline">\(p_N \le b^{30m}\)</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>下界の側（下界、良いひねり、交換のフォルダ）で、<span class="math inline">\(N\)</span> が出るのは、ひねりの導手が避ける素点の集合（<span class="math inline">\(p\,M\,N\)</span> を割る素点）だけである（検索で確かめた）。<strong>設定の素数は、それぞれ、違う側で特別に扱われる</strong>：<span class="math inline">\(p_N\)</span> は上界の側、<span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span> は、主に下界の側（ひねりの材料。解釈 <a class="ref" href="sec-C-goodtwists.html#int:C-primekinds">8.1.12</a>）。</p>
+<p><strong>分かったこと。</strong></p>
+<ul>
+<li><p><span class="math inline">\(p_N\)</span> の「利得」は、割り切れの評価（定理 A(b) の <span class="math inline">\(\mathrm{gain}_p\)</span>）ではなく、写像の正規化である。非分裂の素数の利得（値が <span class="math inline">\(p\)</span> で割り切れる）とは、仕組みが違う。</p></li>
+<li><p><span class="math inline">\(p_N\)</span> での損のうち、フーリエ変換の分母の分は、<span class="math inline">\(f\,m\,k^2\)</span> の程度で、小さい。スカラー <span class="math inline">\(c\)</span> の分は、<span class="math inline">\(\tfrac{m}{2}\sum_\tau w(\tau)\)</span> の程度で、上界 <span class="math inline">\(mfb\)</span> と、高々 <span class="math inline">\(2\)</span> 倍ほどしか違わない。</p></li>
+<li><p>だから、<strong><span class="math inline">\(p_N\)</span> での損は、本当に <span class="math inline">\(m\cdot f\cdot b\)</span> の大きさで、<span class="math inline">\(\log p_N \propto m\)</span> と合わせて、<span class="math inline">\(m^2 \lesssim x\)</span> の制約の、本当の出どころである</strong>。</p></li>
+</ul>
+<p><strong>まだ分からないこと。</strong>無限素点での節約の指数 <span class="math inline">\(\sum_\tau n_\tau\)</span> と、<span class="math inline">\(p_N\)</span> での損の指数（重さの和）は、どちらも「重さ <span class="math inline">\(\times\log p_N\)</span>」の形である。二つが、同じ一つの勘定の、表と裏なのか。ずらした格子の点 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/Twists/LevelPrimeCharacters.lean#L34"><code>Data.diagPointN</code></a> の中身と、「格子の取り替えが割り算を打ち消す」ことの証明（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/UpperRow/ChainValuation.lean#L210"><code>GaugeLe.restrictToY_of_diag</code></a>）。</p>
+</div>
+<div class="env ex" data-num="1.0.23" id="int:MI-badprimes"><p class="env-head"><span class="env-name">解釈 1.0.23</span><span class="env-title">（保型形式に、条件が付く素点）</span></p>
+<p> この証明の保型形式は、ほとんどの素点で、条件が「整であること」だけである（標準の格子を保つ。上半平面で言えば、レベル <span class="math inline">\(1\)</span>）。条件が付くのは：</p>
+<ul>
+<li><p><strong>選んだ素点（<span class="math inline">\(\pi_M\)</span> の側）</strong>：<span class="math inline">\(1\)</span> と合同（主合同部分群。<span class="math inline">\(\Gamma(M)\)</span> に当たる）。目標の空間は、さらに、<span class="math inline">\(e_0\)</span> の像（その素点での、有限体上の <span class="math inline">\(GL\)</span> の表現が、原始的なラベルを持つもの）。</p></li>
+<li><p><strong><span class="math inline">\(\pi_N\)</span> を割る素点</strong>：最後の行が <span class="math inline">\((0, \dots, 0, 1)\)</span> と合同（<span class="math inline">\(\Gamma_1(N)\)</span> に当たる）。上の列の形式と、源の形式に付く。目標の空間には、付かない。</p></li>
+<li><p><strong>ひねりの導手の素点 <span class="math inline">\(Q\)</span></strong>：定理 C の中で、ひねった持ち上げの行き先にだけ。</p></li>
+</ul>
+<p>群の側の悪い素点は、無い：<span class="math inline">\(E\)</span> が <span class="math inline">\(1\)</span> の原始 <span class="math inline">\(5040\)</span> 乗根を含むことから、<span class="math inline">\(E/E^+\)</span> が有限素点で不分岐になり、標準の格子が、すべての有限素点で自己双対になる。素数ごとに議論が分かれる所（分解しない小さい素数、例外の素数、<span class="math inline">\(p = d\)</span>）は、形式のレベルでなく、<span class="math inline">\(K\)</span> での分解と、CM 曲線の還元から来る。</p>
+</div>
+
+<div class="pager"><span><a href="index.html">←  主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</a></span><span><a href="part-assembly.html">2 筋：不等式を組み立てる →</a></span></div></main></div></body></html>
