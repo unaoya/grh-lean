@@ -707,6 +707,49 @@ $p_N$ 自身の条件 & 設定：$p_N \equiv 1 \bmod q_2^2$、$\pi_N\bar\pi_N = 
 \end{itemize}
 \end{interpretation}
 
+\begin{interpretation}[見通し：短いベクトルと、共体積の大きい格子]\label{int:MI-lattice}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}組み立ての節（\ref{sec:MI-assembly}）と、積公式の節（\ref{sec:MI-product}、\ref{sec:C-lattice}）を、格子の言葉でまとめた、書き手の絵である。「格子 $\Lambda$」は、説明のためのもので、Lean には、この形の対象は無い（下の「絵からずれる所」の 1）。}}
+
+主不等式の証明は、数の幾何の形をしている：\textbf{共体積の大きい格子の中に、短いベクトルは、独立には、そう多く取れない。}舞台は、目標の空間 $\mathcal{T}$（$d$ 次元）を、下の反復持ち上げ $\Theta_1$ で送った先である。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{格子 $\Lambda$}：送った先の、整な形式の全体。
+\item \textbf{$\Lambda$ の共体積は、大きい}（下界。定理 C の中身）：グラム行列式で測って、$e^{d\cdot\mathrm{main}}$ の程度以上。$\Theta_1$ の体積 $\det(\Theta_1^*\Theta_1)$ を、$L$ 値に書き直し、jet に戻して測る。
+\item \textbf{短いベクトルが、$n \approx d$ 本ある}（上界。定理 A(a) と定理 B）：$y_1, \dots, y_n \in \mathcal{T}$ で、$\|\Theta_1y_i\|_\sigma^2 \le e^{\ell}$。
+\item \textbf{それらは、ほぼ $\Lambda$ に入っている}（定理 A(b)）：ずれは、素数ごとの指数 $e_p$ で測る。
+\end{itemize}
+すると、$\Theta_1y_i$ たちのグラム行列式について
+\[
+  \underbrace{\prod_pp^{-2e_p}}_{\text{指数の二乗}}\cdot\underbrace{e^{d\cdot\mathrm{main}}}_{\Lambda\text{ のグラム行列式}} \;\lesssim\; \det\bigl(\langle\Theta_1y_i, \Theta_1y_k\rangle\bigr) \;\le\; \prod_i\|\Theta_1y_i\|^2 \;\le\; e^{n\ell}
+\]
+（右から二つ目の不等式が、アダマール）。対数を取ると
+\[
+  d\cdot\mathrm{main} \;\lesssim\; n\,\ell + 2\sum_pe_p\log p
+\]
+で、これが、組み立ての段 (3) の式である。$\ell$ の中の $\mathrm{main}$ と、左辺の $\mathrm{main}$ が消え、$\ell$ の中の $2G$ と、指数の中の $-2\hat{G}$ が消えて、$m\cdot\mathrm{rem} \lesssim (\text{誤差})$ が残る（解釈~\ref{int:MI-fourparts}、\ref{int:MI-ell}）。
+\begin{center}\small
+\begin{tabular}{@{}p{0.46\linewidth}p{0.46\linewidth}@{}}
+\toprule
+格子の言葉 & 組み立ての段（\ref{sec:MI-assembly}） \\
+\midrule
+短いベクトルを $n$ 本選ぶ & (1)。定理 B と定理 A(a) \\
+アダマール：グラム行列式 $\le$ 長さの二乗の積 & (1) の最後（共体積 $\le n\,\ell$） \\
+指数 & (2)。定理 A(b) を、素数について足す \\
+格子の共体積の下界 & (3)。定理 C \\
+$\mathrm{main}$ と $G$ を消す & (4)〜(6) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{実際の計算が、この絵からずれる所。}
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{大域的な格子 $\Lambda$ は、一つに決まっていない。}「整」は、素点 $\iota$ ごとに決まり、良い評価が出るのは、$\iota$ ごとに選んだひねり $\xi_\iota$ で送った先である。だから、「$\Lambda$ の共体積」という一つの数は無い。代わりに、一つの数 $W = F(1)\cdot\det(\text{グラム行列})$ を、無限素点では、ひねらない形で、$\iota$ では、ひねった形で測り、積公式で合わせる（\ref{sec:MI-product}）。積公式が、「指数 $\times$ 共体積 $=$ 部分格子の共体積」の等式の代わりである。
+\item \textbf{ベクトルが、$d$ 本に足りない。}$n \ge (1 - 4/b^2)\,d$ 本しか取れないので、残りを、補助の形式で補う。費用が $(d - n)(b_{\mathrm{aux}} + b_\gamma)$。
+\item \textbf{共体積の下界は、直接は測れない。}$\Theta_1$ は、定値でない群を通るので、体積を $L$ 値に書き直し、もう一度 jet に戻して測る。下の側の評価の部の中身は、ほぼ、これである。
+\end{enumerate}
+
+\textbf{この形に、整える予定。}今の定理 C は、(1) の積公式と、(3) の体積の下界が、一つの定理に入っている。これを、体積の下界（族 $y_i$ を取らない主張）と、積公式での組み立て（主不等式の側）に分けると、主不等式の証明が、上の順（短いベクトル、アダマール、指数、積公式、体積の下界）に、そのまま並ぶ（解釈~\ref{int:MI-product-plan}。コードの書き換えは、まだ）。上の式の定数（グラム行列式の正規化、$\lesssim$ の中身）は、絵のために合わせたもので、正確な式は、組み立ての節にある。
+\end{interpretation}
+
 \begin{interpretation}[見通し：上の側の上界は、四つに分かれる]\label{int:MI-fourparts}
 \mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}組み立ての式（\ref{sec:MI-assembly}）と、量の意味の解釈（\ref{int:MI-excess}、\ref{int:MI-excess2}、\ref{int:MI-main-vs-smain}）を、言葉でまとめたもの。利得 $G$ の出入り（上界に $+2G$、指数に $-2\hat{G}$。組み立ての段 (5) で消える）は、省いてある。}}
 
