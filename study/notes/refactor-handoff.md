@@ -1862,6 +1862,20 @@ New/MainInequality/
 6. 名前の付け直しの案（`FrobeniusCycle` の下の、構造体を使わない補題を出す。`Columns` を二つに分ける。直下の短い名前）は、まだ行わない。保型形式の主題を合わせる時に、一緒に見る。
 7. 広げる前に足す道具（報告の 9 節）：注釈の折り返し、`snapshot_diff.py` に対応表を差し引く口、名前空間ごとの「どの主題に、いくつ」の表。これは、進めてよい。
 
+### 候補 142：局所の損 $\lambda_p$ の、$b\,v_p(M)$ の丸めを外す（2026-12-03。人が決めた。送った。レーンと時期は監視に任せる。フォルダを合わせる作業を妨げない範囲で）
+
+**何が丸めか。**素数ごとの局所の損は、いま $\lambda_p = 4f\cdot10^6\frac mk\bigl(b\,v_p(M) + \mathrm{crys}_p\bigr)$（`defectBound`、`LocalExponents.lean`）。このうち $b\,v_p(M)$ は、レベルの素数 $p = p_0, p_1$ での、馴分岐の型の損を受ける項。証明が本当に出す量は、$b$ によらない定数 $2\bigl(3r^2((r+t)r+1)^2+150(h^2+4t+2)\bigr)$（`hasCupExponent_of_isTameType` の指数の 2 倍）で、それを `two_mul_tame_exponent_le_defectBound` が、大きさの比べ（`D.le_of_hasLogBound`）で $10^6\frac mk b/t$ 以下と見積もっている。結晶的な側も、要るのは $3\cdot10^5$ で、$10^6$ は丸め（`crystalline_bound_le_defectBound` の注釈）。
+
+**頼むこと。**
+1. $\lambda_p$ を、出どころの量のままにする：レベルの素数の項は、馴分岐の型の定数 $\cdot\,v_p(M)$。結晶的な項は、証明が出す係数のまま。`defectBound` と、それを使う和（`lem:C-sums` の $\sum_p\pi_p$。`regularDenominatorLogSumBound` など）を、それに合わせる。
+2. 丸めは、主不等式で予算 $\mathcal{B}$ と比べる所（`regularDenominatorLogSumBound_le_projectionDenominatorLogBudget`）で、一度だけ行う。
+3. 馴分岐の型の定数に、名前を付ける（主張の数学で。$r$、$t$、$h$ の式として読める形）。
+4. 報告に：直した後の $\sum_p\pi_p$ の式、定数がさらに小さくできる所が下の補題に在るか（見るだけ）。
+
+**効き目。**和の主な項が $\log C_{\mathrm{crys}} \approx 2b\log b$（$p \le 2b$ の素数）だけになり、「費用は、重さより小さい素数から来る。レベルの素数は定数だけ」が、式から読める。五つの主定理の主張は、変わらない。
+
+**根拠。**調査 `study/notes/findings-hardprimes-A.md`、`findings-hardprimes-B.md`（どちらも、Lean では試していない）。同じ調査の、ほかの案（局所の欠損の評価を一つの主張として立てる、など）は、人が保留にした。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
