@@ -81,10 +81,10 @@
 <li><p><strong>データの大きさの条件の役目。</strong>データの条件 <span class="math inline">\((\log b)^{100} \le x\)</span>、<span class="math inline">\(x^{10^6} \le x_1\)</span>、<span class="math inline">\(x_1^{10^6} \le b\)</span> は、上の表の十二の不等式と、入力の中の不等式を、まとめて成り立たせるために置かれている。どの不等式が、どの条件を要るかは、いまの形（丸めた後）からは、分からない。</p></li>
 </ul>
 </div>
-<h3 id="zztok617zz-冪で読む"><span class="secno" data-lv="2">2.8.1</span> 冪で読む</h3>
+<h3 id="zztok618zz-冪で読む"><span class="secno" data-lv="2">2.8.1</span> 冪で読む</h3>
 <p><span class="anchor" id="sec:MI-exponents"></span></p>
 <p class="note"><strong>この章の確かさ。</strong>Lean では、<a class="ref" href="#sec:MI-scales">2.8</a> の不等式は、どれも、同じ仕組みで自動で確かめられている：それぞれの量に、上下の評価 <span class="math inline">\(e^{l&#39;} \le F \le e^{l}\)</span> が登録してあり（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/Magnitudes.lean#L50"><code>HasLogBound</code></a>）、<span class="math inline">\(l &lt; l&#39;\)</span> を、データの五つの条件（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/Magnitudes.lean#L80"><code>scale_inequalities</code></a>）から、自動の手続きで示す。だから、どの不等式がどの条件を使うかは、Lean の証明には書かれていない。この章は、登録してある評価を読んで、手で計算したものである（機械で確かめたものではない）。</p>
-<h3 id="zztok622zz-量の大きさ"><span class="secno" data-lv="2">2.8.2</span> 量の大きさ</h3>
+<h3 id="zztok623zz-量の大きさ"><span class="secno" data-lv="2">2.8.2</span> 量の大きさ</h3>
 <p><span class="anchor" id="sec:MI-sizes"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/Magnitudes.lean"><span class="src">New/Setting/Sizes/Magnitudes.lean</span></a>。</p>
 <div class="env def" data-num="2.8.2" id="def:MI-sizes"><p class="env-head"><span class="env-name">定義 2.8.2</span><span class="env-title">（データの大きさの条件と、量の評価）</span></p>
@@ -95,7 +95,7 @@
   x^5 &amp;\le t \le e^8x^5, &amp; x^{11} &amp;\le f \le e^{C}x^{11}(\log b)^{1/5}, &amp; a &amp;= x\,b .\end{aligned}\]</span></p>
 </div>
 <p>これから <span class="math display">\[u = fa(\log b)^3 \approx x^{12}\,b\,(\log b)^3,\qquad L = u\log b,\qquad \mathcal{B} = \frac{u}{mk} \approx x^{6.5}\,b\,(\log b)^3\]</span> （<span class="math inline">\(\approx\)</span> は、<span class="math inline">\(e^{C}(\log b)^{1/5}\)</span> と、絶対定数の倍を除いて）。</p>
-<h3 id="zztok633zz-不等式の三つの種類"><span class="secno" data-lv="2">2.8.3</span> 不等式の三つの種類</h3>
+<h3 id="zztok634zz-不等式の三つの種類"><span class="secno" data-lv="2">2.8.3</span> 不等式の三つの種類</h3>
 <p><span class="anchor" id="sec:MI-kinds"></span></p>
 <p><a class="ref" href="#sec:MI-scales">2.8</a> の不等式を、両辺の大きさで比べると、三つの種類に分かれる。</p>
 <div class="env ex" data-num="2.8.3" id="int:MI-kinds"><p class="env-head"><span class="env-name">解釈 2.8.3</span><span class="env-title">（種類ごとの一覧）</span></p>
@@ -170,7 +170,7 @@
 </table></div>
 </div>
 </div>
-<h3 id="zztok638zz-釣り合いの出どころ"><span class="secno" data-lv="2">2.8.4</span> 釣り合いの出どころ</h3>
+<h3 id="zztok639zz-釣り合いの出どころ"><span class="secno" data-lv="2">2.8.4</span> 釣り合いの出どころ</h3>
 <p><span class="anchor" id="sec:MI-origins"></span></p>
 <p>(i) の三つと、入力の側の指数の和について、丸める前の量を、Lean の証明の中の式で読んだ（読んだのは、丸めの一行と、その前後の式。そこに至る証明は読んでいない）。</p>
 <div class="env ex" data-num="2.8.4" id="int:MI-origins"><p class="env-head"><span class="env-name">解釈 2.8.4</span><span class="env-title">（<span class="math inline">\(f\,m^2\,b\)</span> の大きさの誤差は、どこから来るか）</span></p>
@@ -182,7 +182,7 @@
 <li><p><strong>射影の分母（下界。予算の割り振り）。</strong><span class="math inline">\(r\,\mathcal{B}\)</span> の <span class="math inline">\(\mathcal{B} = u/(mk)\)</span> は、良いひねりの、分母の和 <span class="math inline">\(\sum_pd_p\)</span> の上界として決めた数で、<span class="math inline">\(m\cdot r\cdot\mathcal{B} = u\,r/k \le L\)</span> となるように取ってある。印 <code>snap-20261202-8</code> で、和の丸める前の式が出た（定理 C の部の、補題 <a class="ref" href="sec-C-goodtwists.html#lem:C-sums">6.2.10</a> の <span class="math inline">\(\Pi\)</span>）：主な項は <span class="math inline">\(4\cdot10^6\,f\,\tfrac{m}{k}\,b\log M\)</span>（<span class="math inline">\(\log M \approx 21\log b\)</span> なので、<span class="math inline">\(f\,\tfrac{m}{k}\,b\log b\)</span> の定数倍。印 <code>snap-20261202-11</code> より前は、<span class="math inline">\(27\,b\log b\)</span> に丸めてあった）。<span class="math inline">\(r\)</span> 倍して、<span class="math inline">\(m\)</span> 本ぶんで、<span class="math inline">\(f\,m^2\,b\log b\cdot(r/k)\)</span> の定数倍になる。つまり、これも、<span class="math inline">\(f\,m^2\,b\)</span> の大きさの誤差である（局所の損 <span class="math inline">\(\lambda_p\)</span> の中の <span class="math inline">\(m/k\)</span> が、丸めでなければ）。</p></li>
 </ol>
 </div>
-<h3 id="zztok647zz-ここから読めること"><span class="secno" data-lv="2">2.8.5</span> ここから読めること</h3>
+<h3 id="zztok648zz-ここから読めること"><span class="secno" data-lv="2">2.8.5</span> ここから読めること</h3>
 <p><span class="anchor" id="sec:MI-reading"></span></p>
 <div class="env ex" data-num="2.8.5" id="int:MI-sqrt"><p class="env-head"><span class="env-name">解釈 2.8.5</span><span class="env-title">（<span class="math inline">\(m\)</span> が <span class="math inline">\(\sqrt{x}\)</span> である理由（いま分かっている範囲））</span></p>
 
