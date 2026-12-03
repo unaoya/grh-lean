@@ -268,6 +268,7 @@ def main():
         declared = set()        # このファイルで、ここまでに宣言した名前の、名前空間
         register = []           # 空の `namespace … end` で、在ることにする名前空間（`_root_` で書く宣言の持ち主など）
         opened = []
+        reg_pos = [None]
         pend = {'frame': None, 'lines': []}
 
         def flush():
@@ -308,6 +309,7 @@ def main():
                 if opened:
                     out += ['open ' + ' '.join(opened), '']
                     stats['opens'] += 1
+                reg_pos[0] = len(out)        # 空の名前空間の宣言を置く場所（頭の open の次。後の open より前）
                 out.append(line)
                 head_done = True
                 continue
@@ -503,11 +505,18 @@ def main():
         for n_ in own:
             if own[n_] == mod and '.' in target(n_):
                 mine_ns.setdefault(target(n_).rsplit('.', 1)[0], 0)
+        # このファイルが初めて作る名前空間のうち、`open` の行が（短い名前か、完全な名前で）指しているものだけ、頭で在ることにする
+        open_toks = set()
+        for l in out:
+            if re.match(r'^\s*open\b', l):
+                open_toks.update(re.findall(r'[' + ID + r'.«»]+', l))
+        open_last = {x.split('.')[-1].strip('«»') for x in open_toks}
         for q in sorted(mine_ns):
-            if q.count('.') >= 1 and q not in register and not (newns_mods.get(q, set()) & vis) and not q.startswith(frm + '.') and q != frm:
+            if q.count('.') >= 1 and q not in register and not (newns_mods.get(q, set()) & vis) and q != frm \
+                    and (q in open_toks or q.split('.')[-1] in open_last):
                 register.append(q)
         if register:
-            k = next((i for i, l in enumerate(out) if l.startswith('namespace ')), None)
+            k = reg_pos[0] if reg_pos[0] is not None else next((i for i, l in enumerate(out) if l.startswith('namespace ')), None)
             if k is not None:
                 reg = []
                 for q in register:

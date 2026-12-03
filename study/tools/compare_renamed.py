@@ -21,14 +21,17 @@ csv.field_size_limit(10 ** 9)
 def main():
     before, after, pre = sys.argv[1:4]
     pm = [l.rstrip('\n').split('\t') for l in open(pre, encoding='utf-8') if '\t' in l]
-    pm.sort(key=lambda x: -len(x[0]))
-    pats = [(re.compile(r'(^|\.\d+\.)' + re.escape(o) + r'(?=\.|$)'), n) for o, n in pm]
+    pmap = dict(pm)
 
     def ren(name):
-        for pat, n in pats:
-            name2, k = pat.subn(lambda g: g.group(1) + n, name, count=1)
-            if k:
-                return name2
+        # private・自動生成の名前は、利用者が書いた部分（`….<数字>.` の後ろ）に当てる。一番長く一致する接頭辞を使う
+        m = re.match(r'^(.*\.\d+\.)(.*)$', name) if name.startswith('_private.') else None
+        head, u = (m.group(1), m.group(2)) if m else ('', name)
+        parts = u.split('.')
+        for i in range(len(parts), 0, -1):
+            q = '.'.join(parts[:i])
+            if q in pmap:
+                return head + pmap[q] + u[len(q):]
         return name
     rd = lambda p: list(csv.DictReader(open(p, encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE))
     B, A = rd(before), rd(after)
