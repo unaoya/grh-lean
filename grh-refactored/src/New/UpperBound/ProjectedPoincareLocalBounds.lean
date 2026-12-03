@@ -17,6 +17,34 @@ open Finset
 
 variable {P : Parameters} (D : Data P)
 
+/-- The coordinate colength component of the former `localSourceModule_spec`:
+at each embedding there are integral source coordinates whose colength norm
+is bounded by the allowed loss times the dimension. -/
+theorem exists_localSourceModule_colengthNorm (ι : PrimePadicIso) :
+    ∃ cs : D.RamifiedSourceForm →ₗ[ℂ] D.SourceValueIndex → ℂ,
+      (∀ φ : D.RamifiedSourceForm, φ ∈ coordinateLattice ι cs →
+        letI := ι.place; φ.val ∈ D.localSourceModule ι.prime) ∧
+      colengthNorm ι cs (D.integralRamifiedAt ι) ≤
+        ENNReal.ofReal (((ι.prime : ℕ) : ℝ) ^
+          (D.allowedLoss ι.prime * Module.finrank ℂ D.SourceForm)) := by
+  classical
+  by_cases hN : (ι.prime : ℕ) = D.N
+  · exact D.exists_sourceCoordinates_at_levelPrime ι hN
+  by_cases hm : (ι.prime : ℕ) ∈ D.smallNonsplitPrimes ∧ D.IsExceptional ι.prime
+  · obtain ⟨cs, k, hc, hk, hk_bound⟩ := D.exists_exceptionalSourceCoordinates ι hm.1 hm.2
+    exact ⟨cs, hc, hk.trans hk_bound⟩
+  obtain ⟨cs, hc, hk⟩ := D.exists_ordinarySourceCoordinates ι hN hm
+  refine ⟨cs, hc, ?_⟩
+  rw [hk, ← ENNReal.ofReal_one]
+  apply ENNReal.ofReal_le_ofReal
+  apply Real.one_le_rpow (by exact_mod_cast ι.prime.prop.one_le)
+  apply mul_nonneg _ (Nat.cast_nonneg _)
+  by_cases h_small : (ι.prime : ℕ) ∈ D.smallNonsplitPrimes
+  · simp only [allowedLoss, h_small, ite_true]
+    have h_loss : 0 ≤ D.loss ι.prime := le_trans (by positivity) (D.le_loss ι.prime)
+    positivity
+  · simp [allowedLoss, h_small, hN]
+
 /-- Choose source coordinates and colength bounds simultaneously at all embeddings. The
 bound at a rational prime is the supremum over the embeddings at that prime. -/
 theorem exists_sourceColengthNorms :
@@ -28,32 +56,13 @@ theorem exists_sourceColengthNorms :
       (∀ p, primeSourceColengthNorm κ p ≠ ⊤) ∧
       ∀ p, primeSourceColength κ p ≤ D.allowedLoss p * Module.finrank ℂ D.SourceForm := by
   classical
-  have h_exists (ι : PrimePadicIso) :
-      ∃ (c : D.RamifiedSourceForm →ₗ[ℂ] D.SourceValueIndex → ℂ) (k : ℝ≥0∞),
-        (∀ φ : D.RamifiedSourceForm, φ ∈ coordinateLattice ι c →
-          letI := ι.place; φ.val ∈ D.localSourceModule ι.prime) ∧
-        colengthNorm ι c (D.integralRamifiedAt ι) ≤ k ∧
-        k ≤ ENNReal.ofReal (((ι.prime : ℕ) : ℝ) ^ (D.allowedLoss ι.prime * Module.finrank ℂ D.SourceForm)) := by
-    by_cases hN : (ι.prime : ℕ) = D.N
-    · obtain ⟨c, hc, hk⟩ := D.exists_sourceCoordinates_at_levelPrime ι hN
-      exact ⟨c, colengthNorm ι c (D.integralRamifiedAt ι), hc, le_rfl, hk⟩
-    by_cases hm : (ι.prime : ℕ) ∈ D.smallNonsplitPrimes ∧ D.IsExceptional ι.prime
-    · exact D.exists_exceptionalSourceCoordinates ι hm.1 hm.2
-    obtain ⟨c, hc, hk⟩ := D.exists_ordinarySourceCoordinates ι hN hm
-    refine ⟨c, 1, hc, hk.le, ?_⟩
-    let : PadicPlace ι.prime := ι.place
-    have h_loss : 0 ≤ D.allowedLoss ι.prime * Module.finrank ℂ D.SourceForm :=
-      (Nat.cast_nonneg (D.localSourceColengthExponent ι.prime)).trans
-        (localSourceModule_spec (D := D) (p := ι.prime)).1
-    rw [← ENNReal.ofReal_one]
-    exact ENNReal.ofReal_le_ofReal
-      (Real.one_le_rpow (by exact_mod_cast ι.prime.prop.one_le) h_loss)
-  choose cs κ h_cs hκ h_bound using h_exists
+  choose cs h_cs h_bound using D.exists_localSourceModule_colengthNorm
+  let κ (ι : PrimePadicIso) := colengthNorm ι (cs ι) (D.integralRamifiedAt ι)
   have h_sup (p : Nat.Primes) : primeSourceColengthNorm κ p ≤
       ENNReal.ofReal (((p : ℕ) : ℝ) ^ (D.allowedLoss p * Module.finrank ℂ D.SourceForm)) := by
     refine iSup_le fun ι ↦ iSup_le fun h ↦ ?_
     simpa only [h] using h_bound ι
-  refine ⟨κ, cs, h_cs, hκ,
+  refine ⟨κ, cs, h_cs, fun _ ↦ le_rfl,
     fun p ↦ ne_top_of_le_ne_top ENNReal.ofReal_ne_top (h_sup p), fun p ↦ ?_⟩
   apply D.primeSourceColength_le κ p (fun ι h ↦ by simpa only [h] using h_bound ι)
   let : Fact (p : ℕ).Prime := ⟨p.prop⟩
@@ -62,7 +71,7 @@ theorem exists_sourceColengthNorms :
     (Quotient.exact (mk_complex_eq_mk_padicAlgCl (p := (p : ℕ))))
   let ι : PrimePadicIso := ⟨p, iso⟩
   exact (one_le_colengthNorm ι (cs ι) (D.integralRamifiedAt ι)).trans
-    ((hκ ι).trans (le_iSup_of_le ι (le_iSup_of_le rfl le_rfl)))
+    (le_iSup_of_le ι (le_iSup_of_le rfl le_rfl))
 
 open LevelPlaces.LevelForm in
 /-- The value indices of the lifted forms at a single twist. -/

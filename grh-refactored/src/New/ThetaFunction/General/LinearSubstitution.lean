@@ -3,7 +3,7 @@ module
 public import Lib.General.Algebra.IntegralPowerSeries
 public import Lib.General.NumberTheory.PadicLimitsValuation
 
-/-! # Coefficients of a power series after linear substitution -/
+/-! # Linear substitutions and operations on integral power series -/
 
 @[expose] public section
 
@@ -41,6 +41,27 @@ open MvPolynomial
   ext D
   simp [coeff_subst_linearSeries, prod_pow_eq_pow_sum, degree_eq_sum, field,
     -subst_rescale_eq_subst_smul]
+
+/-- For a series `g` without constant term, `exp (n g) = exp(g) ^ n`. -/
+lemma expSubst_nsmul {σ : Type} {g : MvPowerSeries σ ℂ_[p]} (hg : constantCoeff g = 0) (n : ℕ) :
+    expSubst (n • g) = expSubst g ^ n := by
+  simpa using expSubst_sum (t := Finset.range n) (a := fun _ ↦ g) fun _ ↦ hg
+
+/-- For a linear form `L = ∑ ν_x z_x` with integral coefficients, `g(L)` at `ϖ z` is the series
+`g(ϖ t)` at `t = L`. -/
+lemma rescale_subst_linearSeries_coe {X : Type} [Fintype X] (ϖ : ℂ_[p]) (g : PowerSeries ℂ_[p])
+    (ν : X → valRingCp p) :
+    (g.subst (linearSeries fun x : X ↦ (ν x : ℂ_[p]))).rescale (fun _ : X ↦ ϖ) =
+      (g.rescale ϖ).subst (seriesToCp (linearSeries ν)) := by
+  rw [rescale_subst_linearSeries]
+  simp [linearSeries]
+
+/-- The inclusion `seriesToCp` of integral series commutes with substituting a series `L` without
+constant term into a series `G` in one variable. -/
+lemma seriesToCp_subst {X : Type} {L : MvPowerSeries X (valRingCp p)} (hL : constantCoeff L = 0)
+    (G : PowerSeries (valRingCp p)) :
+    seriesToCp (G.subst L) = PowerSeries.subst (seriesToCp L) (seriesToCp G) :=
+  PowerSeries.map_subst (.of_constantCoeff_zero hL) G
 
 end New
 

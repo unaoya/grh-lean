@@ -1,9 +1,9 @@
 module
 
-public import New.ThetaLift.Characters.LiftCharacters
+public import New.NumberTheory.Twists.LiftCharacters
 public import New.ThetaLift.Chains.Gluing
 public import Lib.GaloisRep.LocalGlobal.HeckeBaseChange
-public import Lib.Weil.ExchangeCharacters.TameModulus
+public import Lib.Weil.TameAndSplittingCharacters.TameModulus
 public import New.NumberTheory.Levels.LevelN.EmbeddedMatrices
 public import Lib.GLn.Branching.IntegralMap
 public import Lib.Weil.DualPair.LevelModulus
@@ -24,7 +24,7 @@ public import New.YoungDiagram.Indices.RowIndices
 public import Lib.General.FiniteGL.Shintani.LabelCharacters
 public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import New.ThetaLift.UpperRow.LiftLawsModuloN
-public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights.Weights
 public import New.NumberTheory.Levels.LevelN.SquarefreeIdeles
@@ -368,15 +368,6 @@ structure IsWeakChainDatum (Ψ : D.Translations →₀ ℂ) (bound : ℝ) : Prop
   /-- The tensor `∑ x, Ψ x • ⊗ⱼ translateDatum x j` is jointly invariant. -/
   isJointlyInvariant : IsJointlyInvariant (D.liftKernel ϑ) D.m Ψ.support
     (fun x : D.Translations ↦ Ψ x • .id) D.translateDatum
-
-variable {ϑ} in
-/-- A weak datum remains admissible if its coefficient bound is increased. -/
-lemma IsWeakChainDatum.mono_bound {Ψ : D.Translations →₀ ℂ} {B C : ℝ}
-    (hΨ : IsWeakChainDatum ϑ Ψ B) (h : B ≤ C) : IsWeakChainDatum ϑ Ψ C where
-  support_subset := hΨ.support_subset
-  integral := hΨ.integral
-  sum_norm_le hQ σ := (hΨ.sum_norm_le hQ σ).trans h
-  isJointlyInvariant := hΨ.isJointlyInvariant
 
 end GoodDatumDefs
 

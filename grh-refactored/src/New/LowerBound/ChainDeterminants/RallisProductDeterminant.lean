@@ -40,27 +40,8 @@ lemma _root_.New.normDet_sq_eq_pow_mul_det [Module.Finite ℂ U] (u : U →ₗ[�
   simpa [← normDet_sq] using congrArg LinearMap.det h_adjoint_comp
 
 /-- The volume `det(u* u) = u.normDet ^ 2` of the `j`-th lift `u` with character `χ`,
-restricted to the good forms on `U(W_j)`. The character is the one used by the lift itself.
-This is `liftDeterminant` with its character argument supplied directly. -/
+restricted to the good forms on `U(W_j)`. The character is the one used by the lift itself. -/
 def singleLiftDeterminant (χ : D.TameChar) (j : ℕ) : ℂ := ((D.goodLift χ j).normDet : ℂ) ^ 2
-
-/-- The volume of the `j`-th lift along the chain for `ϑ`, whose character is `ϑ.pow j`. -/
-def liftDeterminant (ϑ : D.MFoldTwist) (j : ℕ) : ℂ := D.singleLiftDeterminant (ϑ.pow j) j
-
-/-- For `1 ≤ j ≤ m` and every tame character `ϑ`, the volume `det(u* u) = u.normDet ^ 2` is
-positive, where `u` is the lift from `W_j` for `ϑ`, restricted to the good forms: the lift is
-injective. -/
-theorem normDet_goodLift_sq_pos (ϑ : D.TameChar) (j : D.LiftIndex) :
-    0 < (D.goodLift ϑ j).normDet ^ 2 := by
-  rw [sq_pos_iff, Ne, normDet_eq_zero_iff_ker_ne_bot, not_not, ker_eq_bot]
-  exact (D.singleLift_injective ϑ).comp (Submodule.injective_subtype _)
-
-open scoped ComplexOrder in
-/-- For `1 ≤ j ≤ m` the volume of the lift from `W_j` for the twist `ϑ ^ j`, restricted to the good
-forms, is a positive real number. -/
-theorem liftDeterminant_pos (ϑ : D.MFoldTwist) (j : D.LiftIndex) : 0 < D.liftDeterminant ϑ j := by
-  rw [liftDeterminant, singleLiftDeterminant]
-  exact_mod_cast D.normDet_goodLift_sq_pos (ϑ.pow j) j
 
 /-- The volume `chainDeterminant ϑ` = det(u*u) of u = ι_ϑ (`New.Data.lowerChainAtLevel`), the map
 from forms of principal level on Y₀ to forms on Y_m, restricted to the target forms (the good forms

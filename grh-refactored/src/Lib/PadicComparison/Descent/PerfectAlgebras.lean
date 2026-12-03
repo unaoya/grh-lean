@@ -122,12 +122,16 @@ lemma perfectRing_monoidAlgebra (G : Type) [AddCommMonoid G] [Module ℚ≥0 G] 
   let e : OFlat[G] ≃+* OFlat[G] :=
     mapDomainRingEquiv _ (DistribMulAction.toAddEquiv₀ G (p : ℚ≥0) (NeZero.ne _)) *
       mapRingEquiv G (frobeniusEquiv OFlat p)
-  have he : e.toRingHom = frobPow natCast_eq_zero_of_algebra_oFlat 1 := by
+  let : CharP OFlat[G] p :=
+    (CharP.charP_iff_prime_eq_zero Fact.out).2 natCast_eq_zero_of_algebra_oFlat
+  have he : e.toRingHom = iterateFrobenius OFlat[G] p 1 := by
     ext
     · simp [e, frobenius_def]
-    · simp [e, ← Nat.cast_smul_eq_nsmul ℚ≥0, DistribMulAction.toAddEquiv₀]
-  refine perfectRing_of_bijective_frobPow natCast_eq_zero_of_algebra_oFlat ?_
-  simpa [← he] using e.bijective
+    · simp [e, frobenius_def, ← Nat.cast_smul_eq_nsmul ℚ≥0, DistribMulAction.toAddEquiv₀]
+  have h_pow : (e : OFlat[G] → OFlat[G]) = fun x ↦ x ^ p := by
+    funext x
+    exact (RingHom.congr_fun he x).trans (iterateFrobenius_one_apply OFlat[G] p x)
+  exact ⟨h_pow ▸ e.bijective⟩
 
 lemma isReduced_of_perfectRing (h_perf : PerfectRing S p) : IsReduced S := by
   refine (isReduced_iff_pow_one_lt p out).2 fun x hx ↦ ?_

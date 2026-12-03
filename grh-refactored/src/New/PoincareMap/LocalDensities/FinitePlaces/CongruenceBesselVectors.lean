@@ -244,7 +244,6 @@ theorem PlaceData.IntermediateGroup.isOpen : Z.val.IsOpen :=
   isOpen_mono Z.prop.1 unitaryLevel_open_compact.1
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.sum in
 /-- Let K(g) ≤ Z ≤ K, with K(g) = `F.congruenceSubgroup`. For `y` in `Z` there is exactly one coset
 `c` of K(g) in `Z` whose chosen representative `c.out` satisfies `y * c.out⁻¹ ∈ K(g)`. -/
 noncomputable def PlaceData.IntermediateGroup.congruenceCoset

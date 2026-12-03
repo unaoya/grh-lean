@@ -25,7 +25,7 @@
   "span_isShort_ramifiedSourceForm_eq_top",
   "span_setOf_normSqAt_projectedPoincare_le_eq_top",
   "gaugeLe_chainCombination",
-  "localSourceModule_spec",
+  "localSourceModule_gauge",
   "targetIndexNorm_projectedPoincare_le",
   "mem_raises_of_standardData",
   "FrobeniusCycle.elementary_divisors",

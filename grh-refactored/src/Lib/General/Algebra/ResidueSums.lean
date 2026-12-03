@@ -14,8 +14,6 @@ are ordered.
 
 * `New.DiscreteSeries.sum_eval_div_eval_derivative_nodal` and
   `sum_eval_div_sub_mul_eval_derivative_nodal`: two sums of residues at simple poles.
-* `New.DiscreteSeries.eval_derivative_nodal`: the derivative of `nodal univ x`, the monic
-  polynomial with roots `x j`, at the root `x i` is the product of the `x i - x j` over `j ≠ i`.
 
 ## Relation to the literature
 
@@ -36,12 +34,6 @@ section Residues
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {x : ι → ℝ} {F : ℝ[X]}
 
-/-- The derivative of `nodal univ x`, the monic polynomial with roots `x j`, at the root `x i` is
-the product of the `x i - x j` over `j ≠ i`. -/
-lemma eval_derivative_nodal (x : ι → ℝ) (i : ι) :
-    (derivative (nodal univ x)).eval (x i) = ∏ j ∈ univ.erase i, (x i - x j) := by
-  rw [eval_nodal_derivative_eval_node_eq (mem_univ i), eval_nodal]
-
 /-- Let `p = nodal univ x` be the monic polynomial with the distinct roots `x i` and let `F` be
 monic of smaller degree. The residues `F (x i) / p' (x i)` of `F / p` add up to `1` if
 `deg F + 1 = deg p` and to `0` otherwise. -/
@@ -50,7 +42,7 @@ theorem sum_eval_div_eval_derivative_nodal (hx : Function.Injective x) (hF : F.M
     ∑ i : ι, F.eval (x i) / (derivative (nodal univ x)).eval (x i) =
       if F.natDegree + 1 = Fintype.card ι then 1 else 0 := by
   -- By Lagrange's formula the sum is the coefficient of `F` in degree `deg p - 1`.
-  simp_rw [eval_derivative_nodal]
+  simp_rw [Lagrange.eval_nodal_derivative_eval_node_eq (mem_univ _), Lagrange.eval_nodal]
   rw [← coeff_eq_sum hx.injOn (degree_le_natDegree.trans_lt (Nat.cast_lt.2 h_degree)), card_univ]
   split_ifs with h_top
   · rw [← h_top, Nat.add_sub_cancel, hF.coeff_natDegree]
@@ -91,7 +83,7 @@ lemma derivative_nodal_sign_of_strictAnti (hx : StrictAnti x) (i : Fin M) :
       (∏ j ∈ Ioi i, (x i - x j)) * ∏ j ∈ Iio i, (x j - x i) := by
     rw [prod_erase_eq_prod_Ioi_mul_prod_Iio, ← Fin.card_Iio, mul_left_comm, ← prod_neg]
     simp_rw [neg_sub]
-  rw [eval_derivative_nodal, h_split]
+  rw [Lagrange.eval_nodal_derivative_eval_node_eq (mem_univ i), Lagrange.eval_nodal, h_split]
   exact mul_pos (prod_pos fun j hj ↦ sub_pos.2 (hx (mem_Ioi.1 hj)))
     (prod_pos fun j hj ↦ sub_pos.2 (hx (mem_Iio.1 hj)))
 
@@ -104,7 +96,7 @@ lemma derivative_nodal_sign_of_strictMono (hx : StrictMono x) (i : Fin M) :
       (∏ j ∈ Ioi i, (x j - x i)) * ∏ j ∈ Iio i, (x i - x j) := by
     rw [prod_erase_eq_prod_Ioi_mul_prod_Iio, ← Fin.card_Ioi, ← mul_assoc, ← prod_neg]
     simp_rw [neg_sub]
-  rw [eval_derivative_nodal, h_split]
+  rw [Lagrange.eval_nodal_derivative_eval_node_eq (mem_univ i), Lagrange.eval_nodal, h_split]
   exact mul_pos (prod_pos fun j hj ↦ sub_pos.2 (hx (mem_Ioi.1 hj)))
     (prod_pos fun j hj ↦ sub_pos.2 (hx (mem_Iio.1 hj)))
 

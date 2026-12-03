@@ -1,5 +1,6 @@
 module
 
+public import New.NumberTheory.Field.PrimeScaleNorm
 public import New.NumberTheory.Field.PrimePartners
 public import New.ThetaFunction.CurveTheta.Exponent
 public import New.ThetaFunction.General.CouplingNormalForm
@@ -71,21 +72,8 @@ namespace Parameters
 `√-d` if `p = d` and `p` otherwise. -/
 lemma norm_pow_succ_div_mul_piPrimeInt (P : Parameters) {p : ℕ} [Fact p.Prime] [PadicPlace p]
     (hp : chiK P.d p ≠ 1) {ϖ : ℂ_[p]} (hϖ : ‖ϖ‖ = p ^ (-varpiValuation P.d p)) :
-    ‖ϖ ^ (p + 1) / p * (piPrimeInt P.d : valRingCp p)‖ = p ^ (-(1 / (p - 1)) : ℝ) := by
-  -- The valuations of `ϖ ^ (p + 1)`, `1 / p` and `π_p` add up to `1 / (p - 1)`.
-  have hp_gt : (1 : ℝ) < p := mod_cast (Fact.out : p.Prime).one_lt
-  have h_exponent :
-      -varpiValuation P.d p * (p + 1) + 1 + -piPrimeValuation P.d p = -(1 / (p - 1)) := by
-    have hp_sub : (p : ℝ) - 1 ≠ 0 := by linarith
-    obtain ⟨rfl, -⟩ | ⟨h_ne, h_split | h_inert⟩ := chiK_cases P.d p
-    · grind [varpiValuation_self, piPrimeValuation_self]
-    · exact absurd h_split hp
-    · have hp_sq : (p : ℝ) ^ 2 - 1 ≠ 0 := by nlinarith
-      rw [varpiValuation_of_inert h_inert, piPrimeValuation_of_ne h_ne]
-      field
-  rw [norm_mul, norm_div, norm_pow, hϖ, norm_p_eq_inv, norm_piPrimeInt, ← h_exponent,
-    Real.rpow_add (by positivity), Real.rpow_add (by positivity), Real.rpow_one, div_inv_eq_mul,
-    ← Real.rpow_mul_natCast (by positivity), Nat.cast_add, Nat.cast_one]
+    ‖ϖ ^ (p + 1) / p * (piPrimeInt P.d : valRingCp p)‖ = p ^ (-(1 / (p - 1)) : ℝ) :=
+  New.norm_pow_succ_div_mul_piPrimeInt P.d hp hϖ
 
 /-- Let `E = P.E s` be `K = ℚ(√-d)` (`d = P.d`) with a root of unity of order `q₁ = P.q₁ s`
 adjoined, `s` being the level in the tower of these fields. Let `e` be in
@@ -156,14 +144,10 @@ lemma norm_conj_pow_sub_partner_le {P : Parameters} {s p : ℕ} [Fact p.Prime] [
       (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).1 (by simp [ZMod.pow_card_pow])
     exact (piPrimeInt_dvd_natCast P.d).trans
       (mod_cast map_dvd (Int.castRingHom (valRingCp p)) h_mod)
-  have h_unit : IsUnit ((N : valRingCp p) ^ p ^ e) :=
-    (isUnit_integer_iff_norm_eq_one.2 (hN.norm_natCast_eq_one ℂ_[p])).pow _
-  have h_mul : piPrimeInt P.d ∣ (N : valRingCp p) ^ p ^ e * (a ^ p ^ e - b) := by
-    have h_split : (N : valRingCp p) ^ p ^ e * (a ^ p ^ e - b) =
-        (N * a) ^ p ^ e - N * b - (N ^ p ^ e - N) * b := by ring
-    rw [h_split]
-    exact h_int.sub (h_fermat.mul_right b)
-  exact (piPrimeInt_dvd_iff (x := a ^ p ^ e - b)).1 (h_unit.dvd_mul_left.1 h_mul)
+  have h_unit : IsUnit (N : valRingCp p) :=
+    isUnit_integer_iff_norm_eq_one.2 (hN.norm_natCast_eq_one ℂ_[p])
+  exact (piPrimeInt_dvd_iff (x := a ^ p ^ e - b)).1
+    (dvd_pow_sub_of_dvd_mul_pow_sub h_unit h_int h_fermat)
 
 /-- Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `e` in
 `I_p° = partnerExponents P.d p` and `y` a vector over `E` integral above `p`. Then the `p ^ e`-th
@@ -289,11 +273,10 @@ lemma dvd_sum_subst_sub_couplingSum {Φ n J : Type} [Fintype Φ] [Fintype n] [Fi
   have h_tsum_congr : C π ∣ ∑ i, m i * T.subst (L i) - couplingSum S partner l := by
     refine C_dvd_of_hasSum ((hasSum_sum fun i _ ↦ (h_sum i).mul_left _).sub hasSum_couplingSum) ?_
     rintro ⟨⟨e, he⟩, j⟩
-    -- A sum with multiplicities is a sum over the pairs `(i, k)` with `k < m i`.
     have h_add : C π ∣
-        (∑ i, m i * (L i ^ p ^ e * L i)) ^ p ^ j - ∑ i, m i * (L i ^ p ^ e * L i) ^ p ^ j := by
-      simpa [Fintype.sum_sigma] using dvd_sum_pow_sub_sum (mod_cast map_dvd C hπ) .univ
-        (fun x : Σ i, Fin (m i) ↦ L x.1 ^ p ^ e * L x.1) j
+        (∑ i, m i * (L i ^ p ^ e * L i)) ^ p ^ j - ∑ i, m i * (L i ^ p ^ e * L i) ^ p ^ j :=
+      dvd_sum_weighted_pow_sub_sum (p := p) (mod_cast map_dvd C hπ) m
+        (fun i ↦ L i ^ p ^ e * L i) j
     have h_diff : C π ∣ ∑ i, m i * (L i ^ p ^ e * L i) ^ p ^ j - coupling partner e ^ p ^ j := by
       simpa only [sub_sub_sub_cancel_left] using
         ((hΓ e he).trans (sub_dvd_pow_sub_pow _ _ (p ^ j))).sub h_add
@@ -305,27 +288,6 @@ lemma dvd_sum_subst_sub_couplingSum {Φ n J : Type} [Fintype Φ] [Fintype n] [Fi
     Finset.dvd_sum fun i _ ↦ (h_replace i).mul_left _
   simpa only [nsmul_eq_mul, mul_sub, Finset.sum_sub_distrib, sub_add_sub_cancel] using
     h_sum_replace.add h_tsum_congr
-
-/-- For a series `g` without constant term, `exp (n g) = exp(g) ^ n`. -/
-lemma expSubst_nsmul {σ : Type} {g : MvPowerSeries σ ℂ_[p]} (hg : constantCoeff g = 0) (n : ℕ) :
-    expSubst (n • g) = expSubst g ^ n := by
-  simpa using expSubst_sum (t := Finset.range n) (a := fun _ ↦ g) fun _ ↦ hg
-
-/-- For a linear form `L = ∑ ν_x z_x` with integral coefficients, `g(L)` at `ϖ z` is the series
-`g(ϖ t)` at `t = L`. -/
-lemma rescale_subst_linearSeries_coe {X : Type} [Fintype X] (ϖ : ℂ_[p]) (g : PowerSeries ℂ_[p])
-    (ν : X → valRingCp p) :
-    (g.subst (linearSeries fun x : X ↦ (ν x : ℂ_[p]))).rescale (fun _ : X ↦ ϖ) =
-      (g.rescale ϖ).subst (seriesToCp (linearSeries ν)) := by
-  rw [rescale_subst_linearSeries]
-  simp [linearSeries]
-
-/-- The inclusion `seriesToCp` of integral series commutes with substituting a series `L` without
-constant term into a series `G` in one variable. -/
-lemma seriesToCp_subst {X : Type} {L : MvPowerSeries X (valRingCp p)} (hL : constantCoeff L = 0)
-    (G : PowerSeries (valRingCp p)) :
-    seriesToCp (G.subst L) = PowerSeries.subst (seriesToCp L) (seriesToCp G) :=
-  PowerSeries.map_subst (.of_constantCoeff_zero hL) G
 
 namespace CMLattice
 variable {d : ℕ} (C : CMLattice d) [PadicPlace p] {I X : Type} [Fintype I]

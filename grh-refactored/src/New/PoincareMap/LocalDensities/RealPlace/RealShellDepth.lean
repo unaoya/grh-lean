@@ -35,18 +35,6 @@ The name `realDepthIndices` referred to the depth test at each index. -/
 noncomputable def dualNormLowerBoundIndices (j : ℕ) (T : ℝ) (y z : 𝔰.G₁) : Finset (Fin 𝔰.ϱ) :=
   univ.filter fun a ↦ j ≤ a.val ∧ T ^ 2 ≤ infDualInducedNormSqSum a y z
 
-/-- The least index at or above floor `j` whose infimum of squared dual lengths is at least `T²`.
-The name `realDepthIndex` referred to the first index passing the depth test. -/
-noncomputable def firstDualNormLowerBoundIndex {j : ℕ} {T : ℝ} {y z : 𝔰.G₁}
-    (h : (dualNormLowerBoundIndices j T y z).Nonempty) : Fin 𝔰.ϱ :=
-  (dualNormLowerBoundIndices j T y z).min' h
-
-/-- The index from the finite search satisfies both conditions of the search. -/
-lemma firstDualNormLowerBoundIndex_spec {j : ℕ} {T : ℝ} {y z : 𝔰.G₁}
-    (h : (dualNormLowerBoundIndices j T y z).Nonempty) :
-    j ≤ (firstDualNormLowerBoundIndex h).val ∧ T ^ 2 ≤ infDualInducedNormSqSum (firstDualNormLowerBoundIndex h) y z := by
-  simpa [dualNormLowerBoundIndices, firstDualNormLowerBoundIndex] using Finset.min'_mem (dualNormLowerBoundIndices j T y z) h
-
 /-- Let `F` be a cut Bessel function, `p`, `q` heads of length `j ≤ ϱ` for the gauge of size
 `L ≥ ρ`, and `x` not in the position ball at a scale `T ≥ L ^ (11 n)`. Suppose `⟪F y, F (y x)⟫ ≠ 0`
 and that `w_p⁻¹ y` and `w_q⁻¹ y x` are near at `j`, for the Weyl elements `weylElem j`. Then some

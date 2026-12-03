@@ -12,7 +12,7 @@ public import New.ThetaLift.DescentPair.AuxiliaryPair
 public import New.YoungDiagram.Indices.RowIndices
 public import New.YoungDiagram.Indices.LiftRanks
 public import Lib.GaloisRep.LocalGlobal.HeckeBaseChange
-public import Lib.Weil.ExchangeCharacters.TameModulus
+public import Lib.Weil.TameAndSplittingCharacters.TameModulus
 public import New.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import New.AutomorphicForm.Levels.ChosenLevel
 public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders

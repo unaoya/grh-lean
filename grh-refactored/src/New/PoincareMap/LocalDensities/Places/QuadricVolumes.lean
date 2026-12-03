@@ -257,7 +257,6 @@ lemma skewMeasure_le_of_sub_mem_ofSize {S : Set (skewAdjoint A)} (u : Aˣ)
           simp [mul_pow, ← rpow_mul_natCast, ← pow_mul]
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.sum in
 /-- The integral over the skew variable in the Heisenberg group of floor a, with points
 n = `heisenbergElem a (ω, β)`; a vector part such as ω is extended by zero to the floors at most a
 (`inclMatrix`). Suppose that at each n with Φ(n) ≠ 0, w / u has size j for some w congruent to

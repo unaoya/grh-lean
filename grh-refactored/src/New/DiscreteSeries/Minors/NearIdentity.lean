@@ -577,7 +577,6 @@ noncomputable def principalMinorRemainder (ε : n → ℤˣ) (o : n → ℤ) (p 
     (crossTraceSum Q A₁ Z A₃ - crossTraceSum P A₁ Z A₃) + logMinorRemainder Q A₁ Z A₃
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.sum in
 /-- Let `o` be injective, let `S` be the set of indices satisfying `p`, on which `o` is smaller than
 on the other indices, and let `P = coordProj p` be the coordinate projection onto `S`. Let `Z` lie
 in the Lie algebra of `U(J)`, where `J = signMatrix ε` is the diagonal matrix of the signs `ε`, with

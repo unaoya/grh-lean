@@ -86,17 +86,6 @@ lemma weylNormSq_restrictToY_le (σ : ℂ →+* ℂ) (φ : D.FormX D.m) (h : Gf 
     (by exact_mod_cast D.piN_mul_star) D.branchExponent D.branching D.branchingLogNormSqBound
     D.isBranchingMap_branching.weylNormSq_le (φ.val (D.borderU h))
 
-/-- The supremum after restriction is bounded by the branching factor times the input supremum. -/
-lemma iSup_weylNormSq_restrictToY_le (σ : ℂ →+* ℂ) (φ : D.FormX D.m) :
-    (⨆ h : Gf D.E (D.Y D.m), ENNReal.ofReal (weylNormSq (σ ∘ (D.restrictToY φ).val h))) ≤
-      ENNReal.ofReal (exp (D.branchingLogNormSqBound - (∑ τ : D.Φ, D.branchExponent τ : ℝ) * log D.N)) *
-        (⨆ g : Gf D.E (D.X D.m), ENNReal.ofReal (weylNormSq (σ ∘ φ.val g))) := by
-  refine iSup_le fun h ↦ ?_
-  have h_res := ENNReal.ofReal_le_ofReal (D.weylNormSq_restrictToY_le σ φ h)
-  rw [ENNReal.ofReal_mul (exp_nonneg _)] at h_res
-  exact h_res.trans (mul_le_mul_right
-    (le_iSup (fun g ↦ ENNReal.ofReal (weylNormSq (σ ∘ φ.val g))) (D.borderU h)) _)
-
 
 end
 
@@ -156,20 +145,6 @@ lemma weylNormSq_restrictedChain_le {P : Parameters} {D : Data P} {Ψ : D.Transl
       unfold restrictionLogError
       linarith only [D.sum_rowSizeSum_le, h_main]
 
-/-- The supremum bound for a restricted chain with coefficient norm sum at most `exp C`. -/
-lemma iSup_weylNormSq_restrictedChain_le {P : Parameters} {D : Data P} {Ψ : D.Translations →₀ ℂ}
-    {C : ℝ} (hΨ : D.IsWeakChainDatum .one Ψ (exp C)) (σ : ℂ ≃+* ℂ) (φ : D.SourceForm) :
-    (⨆ g : Gf D.E (D.Y D.m),
-      ENNReal.ofReal (weylNormSq (σ ∘ (restrictedChain TameChar.one Ψ φ).val g))) ≤
-      ENNReal.ofReal (exp ((D.mainAmount - D.m * D.totalRemainder +
-        2 * (∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p)) +
-        (D.rowSizeSlack + D.chainCombinationLogError C + D.restrictionLogError +
-          D.stirlingLevelExcess))) *
-      (⨆ g : Gf D.E (D.X 0), ENNReal.ofReal (weylNormSq (σ ∘ (φ : D.FormX 0).val g))) := by
-  apply (forall_le_exp_add_iff_iSup_ofReal_le _ _ _).mp
-  intro B hB g
-  simpa only [add_assoc] using weylNormSq_restrictedChain_le hΨ hB g
-
 /-- The squared norm of the composite lift at a finite adelic point is at most
 `exp (B + mainAmount - m * totalRemainder + 2 * ∑ p, gain p * log p + compositeLiftLogError)`. -/
 theorem weylNormSq_compositeLift_le {P : Parameters} {D : Data P}
@@ -190,19 +165,6 @@ theorem weylNormSq_compositeLift_le {P : Parameters} {D : Data P}
     positivity
   exact weylNormSq_restrictedChain_le (C := D.expandedTranslationLogBound)
     (by rwa [expandedTranslationLogBound, exp_log h_pos]) hB y
-
-/-- The supremum bound for the composite lift with its four explicit error terms. -/
-lemma iSup_weylNormSq_compositeLift_le {P : Parameters} {D : Data P}
-    {Ψ : D.Translations →₀ ℂ} (hΨ : D.IsChainDatum .one Ψ D.seesawChainCoeffBound)
-    (σ : ℂ ≃+* ℂ) (φ : D.SourceForm) :
-    (⨆ g : Gf D.E (D.Y D.m),
-      ENNReal.ofReal (weylNormSq (σ ∘ (compositeLift TameChar.one Ψ φ).val g))) ≤
-      ENNReal.ofReal (exp (D.mainAmount - D.m * D.totalRemainder +
-        2 * (∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p) + D.compositeLiftLogError)) *
-      (⨆ g : Gf D.E (D.X 0), ENNReal.ofReal (weylNormSq (σ ∘ (φ : D.FormX 0).val g))) := by
-  apply (forall_le_exp_add_iff_iSup_ofReal_le _ _ _).mp
-  intro B hB g
-  simpa only [add_assoc] using weylNormSq_compositeLift_le hΨ hB g
 
 /-- The expanded seesaw coefficients fit the archimedean budget for the chain. -/
 lemma expandedTranslationLogBound_le {P : Parameters} (D : Data P) :

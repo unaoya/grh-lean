@@ -1,25 +1,26 @@
 ## grh-snapshot：一変数 `New.CMLattice.exponentAtRoot_spec` から多変数 `New.Parameters.hasNormalForm_atRoot` へ
 
-この段の New の宣言 172（一変数の正規形は除く）。モジュールごと：
+この段の New の宣言 178（一変数の正規形は除く）。モジュールごと：
 
 | モジュール | 宣言 | 行数 |
 |---|---:|---:|
 | `ThetaFunction.CurveTheta.Exponent` | 44 | 505 |
-| `ThetaFunction.ThetaProducts.NormalForm` | 14 | 337 |
-| `ThetaFunction.CurveTheta.FrobeniusCongruence` | 8 | 140 |
+| `ThetaFunction.ThetaProducts.NormalForm` | 11 | 301 |
+| `ThetaFunction.CurveTheta.FrobeniusCongruence` | 10 | 146 |
 | `Setting.Parameters.FieldTower` | 28 | 128 |
 | `NumberTheory.Field.QuadraticPrimeValuations` | 15 | 122 |
 | `NumberTheory.Field.CyclotomicDifferent` | 15 | 105 |
 | `ThetaFunction.ThetaProducts.Resolution` | 11 | 98 |
+| `ThetaFunction.General.CouplingNormalForm` | 11 | 96 |
 | `Setting.Parameters.FieldsAndPlaces` | 15 | 84 |
-| `ThetaFunction.General.CouplingNormalForm` | 9 | 79 |
 | `NumberTheory.Field.PrimeDecomposition` | 7 | 66 |
-| `ThetaFunction.General.LinearSubstitution` | 2 | 23 |
+| `ThetaFunction.General.LinearSubstitution` | 5 | 41 |
+| `NumberTheory.Field.PrimeScaleNorm` | 2 | 30 |
 | `ThetaFunction.General.DaggerForms` | 2 | 8 |
 | `NumberTheory.Field.PrimePartners` | 1 | 7 |
 | `ThetaFunction.CMConstants.CMCurve` | 1 | 4 |
 
-この段の閉包の Lib の宣言 871、そのうち一変数の正規形の閉包に無いもの **129**。フォルダごと：`Lib.ClassField.Places`（34）、`Lib.Adelic.FiniteAdeles`（31）、`Lib.General.Algebra`（21）、`Lib.General.NumberTheory`（18）、`Lib.ClassField.GaloisActions`（16）、`Lib.CM.FormalGroup`（5）、`Lib.CM.Integrality`（3）、`Lib.General.Topology`（1）
+この段の閉包の Lib の宣言 870、そのうち一変数の正規形の閉包に無いもの **129**。フォルダごと：`Lib.ClassField.Places`（34）、`Lib.Adelic.FiniteAdeles`（31）、`Lib.General.Algebra`（21）、`Lib.General.NumberTheory`（18）、`Lib.ClassField.GaloisActions`（16）、`Lib.CM.FormalGroup`（5）、`Lib.CM.Integrality`（3）、`Lib.General.Topology`（1）
 
 この段の New の宣言が直接使う、新しい Lib の定理（届く新しい宣言の多い順）：
 

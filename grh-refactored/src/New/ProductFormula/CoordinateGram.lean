@@ -106,10 +106,10 @@ lemma nnnorm_padic_det_gram_le_coordinateMinorNorm_mul (ι : PrimePadicIso)
     h_indep.map_injOn c hc.injOn
   have h_matrix' : LinearIndependent ℂ (coordinateMatrix c' w).row :=
     h_indep.map_injOn c' hc'.injOn
-  obtain ⟨U, hU, hU_det⟩ := exists_rows_with_det_mul_maximalMinorNorm_eq_one ι
-    (maximalMinorNorm_ne_zero_of_linearIndependent_rows ι h_matrix)
-  obtain ⟨U', hU', hU'_det⟩ := exists_rows_with_det_mul_maximalMinorNorm_eq_one ι.conj
-    (maximalMinorNorm_ne_zero_of_linearIndependent_rows ι.conj h_matrix')
+  obtain ⟨U, hU, hU_det⟩ := exists_rows_with_det_mul_maximalMinorNorm_eq_one ι.iso.toRingHom
+    (maximalMinorNorm_ne_zero_of_linearIndependent_rows ι.iso.toRingHom h_matrix)
+  obtain ⟨U', hU', hU'_det⟩ := exists_rows_with_det_mul_maximalMinorNorm_eq_one ι.conj.iso.toRingHom
+    (maximalMinorNorm_ne_zero_of_linearIndependent_rows ι.conj.iso.toRingHom h_matrix')
   have h_gram := norm_det_mul_det_gram_mul_det_le_one (S := I) (φ := w)
     (u := U) (u' := U') ι.iso.toRingHom
     (fun i j ↦ h_inner _ (sum_smul_mem_coordinateLattice ι.conj c' w U' hU' i) _
@@ -119,10 +119,10 @@ lemma nnnorm_padic_det_gram_le_coordinateMinorNorm_mul (ι : PrimePadicIso)
     exact h_gram
   calc
     _ = ‖ι.iso (gram ℂ w).det‖₊ *
-        ((‖ι.iso U.det‖₊ * coordinateMinorNorm ι c w) *
-          (‖ι.conj.iso U'.det‖₊ * coordinateMinorNorm ι.conj c' w)) := by
+        ((‖ι.iso.toRingHom U.det‖₊ * coordinateMinorNorm ι c w) *
+          (‖ι.conj.iso.toRingHom U'.det‖₊ * coordinateMinorNorm ι.conj c' w)) := by
       rw [coordinateMinorNorm, coordinateMinorNorm, hU_det, hU'_det, one_mul, mul_one]
-    _ = (‖ι.conj.iso U'.det‖₊ * ‖ι.iso (gram ℂ w).det‖₊ * ‖ι.iso U.det‖₊) *
+    _ = (‖ι.conj.iso.toRingHom U'.det‖₊ * ‖ι.iso (gram ℂ w).det‖₊ * ‖ι.iso.toRingHom U.det‖₊) *
           (coordinateMinorNorm ι c w * coordinateMinorNorm ι.conj c' w) := by ac_rfl
     _ ≤ _ := mul_le_of_le_one_left zero_le h_norm
 

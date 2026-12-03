@@ -220,16 +220,6 @@ lemma padicValNat_factorial_lossFactorCount_le (D : Data P) {p : ℕ} [Fact p.Pr
     padicValNat p D.lossFactorCount ! ≤ padicValNat p (D.lossProduct l) :=
   padicValNat_mono_of_dvd (factorial_dvd_ascFactorial _ _) (D.lossProduct_ne_zero l)
 
-/-- `v(l!) ≤ v(l⁻!) + v(B)` with `v = padicValNat p`, for `l⁻ = (l - n♯)₊`, `n♯ = D.lossFactorCount`
-and the product `B = D.lossProduct l` of the `n♯` integers after `l⁻`, as `l!` divides
-`(l⁻ + n♯)! = l⁻! B`. -/
-lemma padicValNat_factorial_le_add_lossProduct (D : Data P) {p : ℕ} [Fact p.Prime] (l : ℕ) :
-    padicValNat p l ! ≤
-      padicValNat p (l - D.lossFactorCount)! + padicValNat p (D.lossProduct l) := by
-  rw [← padicValNat.mul (factorial_ne_zero _) (D.lossProduct_ne_zero l), lossProduct,
-    factorial_mul_ascFactorial]
-  exact padicValNat_mono_of_dvd (factorial_dvd_factorial le_tsub_add) (factorial_ne_zero _)
-
 /-- `x ^ 42 ≤ n♯ = ⌈6 b / k⌉` for the numbers `x`, `b` and `k` of the data `D`, as `b` is far larger
 than `x` and `k`. -/
 lemma x_pow_le_lossFactorCount (D : Data P) : D.x ^ 42 ≤ D.lossFactorCount :=

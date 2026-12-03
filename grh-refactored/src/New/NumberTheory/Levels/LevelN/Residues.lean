@@ -2,7 +2,7 @@ module
 
 public import Lib.Weil.DualPair.LevelModulus -- shake: keep
 public import New.NumberTheory.Twists.TameCharacters
-public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import New.NumberTheory.Levels.LevelN.SplitPrimeValuations
 public import New.NumberTheory.Levels.LevelN.Size
 public import New.NumberTheory.Levels.LevelN.MatrixReduction

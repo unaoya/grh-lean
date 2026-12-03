@@ -1,6 +1,6 @@
 ## grh-snapshot：② の証明（New の部分）
 
-根 `New.Data.CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq`（New.ThetaLift.PairLifts.PairLiftConjugateNorm:325）。閉包：New の宣言 489（定理 312、行数の合計 5255）、Lib の宣言 5479、New のモジュール：`AutomorphicForm.Levels.TwistLevels`、`NumberTheory.Field.CyclotomicDifferent`、`NumberTheory.Field.CyclotomicFrames`、`NumberTheory.Field.FiniteImageTrace`、`NumberTheory.Field.InfinitePlacePermutation`、`NumberTheory.Field.PrimeDecomposition`、`NumberTheory.Field.SplitPrimePlaces`、`NumberTheory.Field.WeilData`、`NumberTheory.General.AdelicRepresentatives`、`NumberTheory.Levels.LevelM.ArchimedeanGeneratorNorm`、`NumberTheory.Levels.LevelM.ChosenPlaceFamily`、`NumberTheory.Levels.LevelM.ChosenPlaces`、`NumberTheory.Levels.LevelM.ChosenResidueGroupOrders`、`NumberTheory.Twists.CriticalPairs`、`NumberTheory.Twists.TameCharacters`、`NumberTheory.Twists.TwistConductorPlaces`、`Setting.Data`、`Setting.Parameters.FieldTower`、`Setting.Parameters.FieldsAndPlaces`、`Setting.Sizes.Magnitudes`、`ThetaFunction.CMConstants.CMCurve`、`ThetaFunction.CMConstants.VacuumCMConstants`、`ThetaFunction.Galois.ConjugateTranslates`、`ThetaFunction.Galois.JetConjugationData`、`ThetaFunction.GaloisConjugation`、`ThetaFunction.General.LineRestriction`、`ThetaFunction.JetScale.Periods`、`ThetaFunction.JetScale.VacuumRoot`、`ThetaFunction.SpaceTheta.JetLines`、`ThetaFunction.SpaceTheta.ResolutionProducts`、`ThetaFunction.SpaceTheta.VacuumData`、`ThetaLift.DescentPair.Basic`、`ThetaLift.DescentPair.BlockMass`、`ThetaLift.DescentPair.FiniteDatum`、`ThetaLift.DescentPair.Harmonics`、`ThetaLift.DescentPair.LevelResidues`、`ThetaLift.DescentPair.NormalizedDescent`、`ThetaLift.DescentPair.ThetaLift`、`ThetaLift.DescentPair.VectorKernel`、`ThetaLift.PairLifts.CharacterLiftNorm`、`ThetaLift.PairLifts.CriticalCharacterPairLift`、`ThetaLift.PairLifts.PairLiftConjugateNorm`、`ThetaLift.PairLifts.PairLiftGaloisEquivariance`。
+根 `New.Data.CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq`（New.ThetaLift.PairLifts.PairLiftConjugateNorm:325）。閉包：New の宣言 489（定理 312、行数の合計 5255）、Lib の宣言 5488、New のモジュール：`AutomorphicForm.Levels.TwistLevels`、`NumberTheory.Field.CyclotomicDifferent`、`NumberTheory.Field.CyclotomicFrames`、`NumberTheory.Field.FiniteImageTrace`、`NumberTheory.Field.InfinitePlacePermutation`、`NumberTheory.Field.PrimeDecomposition`、`NumberTheory.Field.SplitPrimePlaces`、`NumberTheory.Field.WeilData`、`NumberTheory.General.AdelicRepresentatives`、`NumberTheory.Levels.LevelM.ArchimedeanGeneratorNorm`、`NumberTheory.Levels.LevelM.ChosenPlaceFamily`、`NumberTheory.Levels.LevelM.ChosenPlaces`、`NumberTheory.Levels.LevelM.ChosenResidueGroupOrders`、`NumberTheory.Twists.CriticalPairs`、`NumberTheory.Twists.TameCharacters`、`NumberTheory.Twists.TwistConductorPlaces`、`Setting.Data`、`Setting.Parameters.FieldTower`、`Setting.Parameters.FieldsAndPlaces`、`Setting.Sizes.Magnitudes`、`ThetaFunction.CMConstants.CMCurve`、`ThetaFunction.CMConstants.VacuumCMConstants`、`ThetaFunction.Galois.ConjugateTranslates`、`ThetaFunction.Galois.JetConjugationData`、`ThetaFunction.GaloisConjugation`、`ThetaFunction.General.LineRestriction`、`ThetaFunction.JetScale.Periods`、`ThetaFunction.JetScale.VacuumRoot`、`ThetaFunction.SpaceTheta.CyclotomicThetaProduct`、`ThetaFunction.SpaceTheta.JetLines`、`ThetaFunction.SpaceTheta.ResolutionProducts`、`ThetaFunction.SpaceTheta.VacuumData`、`ThetaLift.DescentPair.Basic`、`ThetaLift.DescentPair.BlockMass`、`ThetaLift.DescentPair.FiniteDatum`、`ThetaLift.DescentPair.Harmonics`、`ThetaLift.DescentPair.LevelResidues`、`ThetaLift.DescentPair.NormalizedDescent`、`ThetaLift.DescentPair.ThetaLift`、`ThetaLift.DescentPair.VectorKernel`、`ThetaLift.PairLifts.CharacterLiftNorm`、`ThetaLift.PairLifts.CharacterPairLift`、`ThetaLift.PairLifts.CriticalCharacterPairLift`、`ThetaLift.PairLifts.PairLiftConjugateNorm`、`ThetaLift.PairLifts.PairLiftGaloisEquivariance`、`ThetaLift.PairLifts.PairLiftLocalFactors`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -42,69 +42,73 @@ flowchart TD
   subgraph s9["VacuumRoot：準備"]
     d39["norm_gal_vacuumRoot"]
   end
-  subgraph s10["JetLines：準備"]
+  subgraph s10["CyclotomicThetaProduct：準備"]
+    d36["isThetaProduct_of_fourierRepresentatives"]
+    d44["weilFourierCoefficient_vacuumExpansion"]
+  end
+  subgraph s11["JetLines：準備"]
     d48["Space.iteratedDeriv_integral_exp_mul_realVac"]
     d49["Space.jetSeries_eq_prod_of_entireTheta_smul"]
     d51["Space.taylor_line_eq_subst_jetSeries"]
   end
-  subgraph s11["ResolutionProducts：Vectors built from sections along a tight frame"]
+  subgraph s12["ResolutionProducts：Vectors built from sections along a tight frame"]
     d27["IsResolutionProduct.jetSeries_translate"]
     d28["IsResolutionProduct.norm_iota_apply_le_one"]
     d40["resolutionProductReconstruction_spec"]
     d42["sum_pullForm_resolutionLinearForm_apply"]
   end
-  subgraph s12["VacuumData：The integral vacuum in rank one"]
-    d36["isThetaProduct_of_fourierRepresentatives"]
+  subgraph s13["VacuumData：The integral vacuum in rank one"]
     d43["vacuumBounds_of_fourierExpansion"]
-    d44["weilFourierCoefficient_vacuumExpansion"]
   end
-  subgraph s13["BlockMass：準備"]
+  subgraph s14["BlockMass：準備"]
     d4["DescentPair.blockFn_normSq"]
     d6["DescentPair.exists_reductionGL_eq_submatrix_of_blockFn_ne_zero"]
     d7["DescentPair.isSharpFn_blockFn"]
   end
-  subgraph s14["FiniteDatum：準備"]
+  subgraph s15["FiniteDatum：準備"]
     d9["DescentPair.omega_blockDatum_eq_smul"]
     d10["DescentPair.residueBlockDatum_inv_mul_mul"]
   end
-  subgraph s15["Harmonics：準備"]
+  subgraph s16["Harmonics：準備"]
     d2["DescentPair.FitsParams.isJointHighest_productOfMinors"]
     d3["DescentPair.FitsParams.lowestKType_eq_staircaseWeight"]
   end
-  subgraph s16["NormalizedDescent：準備"]
+  subgraph s17["NormalizedDescent：準備"]
     d5["DescentPair.conjKernel_equivariant"]
     d8["DescentPair.normalizedDescent_eq_smul_star_lift_swap"]
   end
-  subgraph s17["VectorKernel：準備"]
+  subgraph s18["VectorKernel：準備"]
     d11["DescentPair.vectorKernel_equivariant"]
   end
-  subgraph s18["CharacterLiftNorm：The lift of the constant function and the squared norm"]
-    d12["LValueData.blockMass_eq_blockMeanSquare_div"]
-    d13["LValueData.blockMeanSquare_mul_relIndex_mul_prod_eq_pow"]
+  subgraph s19["CharacterLiftNorm：The lift of the constant function and the squared norm"]
     d15["LValueData.eulerProd_indicator_placeSign"]
-    d16["LValueData.fockPairing_fockPoly_highestVector"]
     d18["LValueData.inner_pairLift_self_eq_L"]
     d19["LValueData.inner_thetaLift_constForm_self"]
-    d20["LValueData.integral_fockInner_realPairWeil"]
     d23["LValueData.pairLift_eq_smul_thetaLiftOfOne"]
   end
-  subgraph s19["CriticalCharacterPairLift：The lift and the descent"]
+  subgraph s20["CharacterPairLift：The lift and the descent"]
     d17["LValueData.fockPoly_eq_schurCoeffPoly"]
     d24["LValueData.pairLift_eq_stdClassSum_translate"]
     d25["LValueData.theta_pairThetaKernel_omega_fockDatum"]
   end
-  subgraph s20["CriticalCharacterPairLift：Galois conjugates of the lift"]
+  subgraph s21["CriticalCharacterPairLift：準備"]
     d22["LValueData.map_pairWeilFinite_blockDatum"]
   end
-  subgraph s21["PairLiftConjugateNorm：準備"]
+  subgraph s22["PairLiftConjugateNorm：準備"]
     d0["Data.CriticalPair.exists_map_inner_jetScaledPairLift_eq_mul"]
     d1[["Data.CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq"]]
     d14["LValueData.conj_starConjugateEmbedding"]
     d52["pairLiftLogConstant_spec"]
     d53["_private.New.ThetaLift.PairLifts.PairLiftConjugateNorm.0.New.Data.CriticalPair.exists_common_log_norm_term"]
   end
-  subgraph s22["PairLiftGaloisEquivariance：Galois conjugates of the lift"]
+  subgraph s23["PairLiftGaloisEquivariance：Galois conjugates of the lift"]
     d21["LValueData.map_pairLift"]
+  end
+  subgraph s24["PairLiftLocalFactors：準備"]
+    d12["LValueData.blockMass_eq_blockMeanSquare_div"]
+    d13["LValueData.blockMeanSquare_mul_relIndex_mul_prod_eq_pow"]
+    d16["LValueData.fockPairing_fockPoly_highestVector"]
+    d20["LValueData.integral_fockInner_realPairWeil"]
   end
   d0 --> d14
   d0 --> d21
@@ -207,6 +211,8 @@ flowchart TD
 | `IsJetConjugation.exists_map_schrodingerOp` | ThetaFunction.Galois.JetConjugationData:143 | thm | 26 | Let `V` be a standard hermitian space over `E P s`, a cyclotomic extension of `K P = ℚ(√-d)`. |
 | `exists_isJetConjugation` | ThetaFunction.GaloisConjugation:12 | thm | 71 | Galois conjugates of jets. |
 | `norm_gal_vacuumRoot` | ThetaFunction.JetScale.VacuumRoot:25 | thm | 37 | Let `E = K(ζ)` with `K = ℚ(√-d)`, and let `f` be the number of infinite places of `E`. |
+| `weilFourierCoefficient_vacuumExpansion` | ThetaFunction.SpaceTheta.CyclotomicThetaProduct:29 | thm | 27 | With a theta value of one, some Fourier coefficient is nonzero. |
+| `isThetaProduct_of_fourierRepresentatives` | ThetaFunction.SpaceTheta.CyclotomicThetaProduct:163 | thm | 35 | The repeated powers of `ζ` reconstruct the theta product from the given Fourier representatives and any point where the vacuum theta function is nonzero. |
 | `Space.iteratedDeriv_integral_exp_mul_realVac` | ThetaFunction.SpaceTheta.JetLines:23 | thm | 34 | Differentiation under the integral: for `f` in the Schwartz space `𝒮 V` of the hermitian space `V : Space E n 1` over the CM field `E` and a continuous conjugate-linear form `L`, the `k`-th derivative at `0` of `t ↦ ∫ exp (t * L w) * g w` i |
 | `Space.taylor_line_eq_subst_jetSeries` | ThetaFunction.SpaceTheta.JetLines:60 | thm | 37 | Let `V` be a hermitian space with all signs `1` and let `f` lie in `V.finitePart`, the span of the translates of the vacuum under the finite Heisenberg operators. |
 | `Space.jetSeries_eq_prod_of_entireTheta_smul` | ThetaFunction.SpaceTheta.JetLines:129 | thm | 36 | Let `V` have all signs `1`, so that `xᴴJx` is the identity at the infinite places. |
@@ -214,9 +220,7 @@ flowchart TD
 | `IsResolutionProduct.norm_iota_apply_le_one` | ThetaFunction.SpaceTheta.ResolutionProducts:131 | thm | 42 | Let `δ δ̄ = N ≠ 0` for an integer `δ` of `K`, and let `b δ̄` lie in the lattice `C.Λ`. |
 | `sum_pullForm_resolutionLinearForm_apply` | ThetaFunction.SpaceTheta.ResolutionProducts:177 | thm | 28 | Let `w` be a tight frame of length `M` with multiplicities `m`: each `α⁻¹ * w j` is integral, where `α = P.α s` is the finite idele of the Weil data, and `∑ j, m j * Φ σ (w j) * conj (Φ τ (w j)) = M δ_{σ τ}`, where `Φ` is the CM type. |
 | `resolutionProductReconstruction_spec` | ThetaFunction.SpaceTheta.ResolutionProducts:245 | thm | 81 | The Fourier reconstruction is the resolution product, has integral values and satisfies the theta translation law for the lattice scaled by the conjugate of `δ`. |
-| `weilFourierCoefficient_vacuumExpansion` | ThetaFunction.SpaceTheta.VacuumData:81 | thm | 27 | With a theta value of one, some Fourier coefficient is nonzero. |
-| `isThetaProduct_of_fourierRepresentatives` | ThetaFunction.SpaceTheta.VacuumData:215 | thm | 35 | The repeated powers of `ζ` reconstruct the theta product from the given Fourier representatives and any point where the vacuum theta function is nonzero. |
-| `vacuumBounds_of_fourierExpansion` | ThetaFunction.SpaceTheta.VacuumData:312 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
+| `vacuumBounds_of_fourierExpansion` | ThetaFunction.SpaceTheta.VacuumData:91 | thm | 56 | A supplied Fourier expansion proves integrality and the conjugate bound for its scale. |
 | `DescentPair.blockFn_normSq` | ThetaLift.DescentPair.BlockMass:100 | thm | 48 | The squared norm of the block datum `O.blockFn`: the sum of `｜O.blockFn x｜²` over the `n × r` matrices `x` modulo the product `π_M Q = O.levelModulus 1` of the chosen places `M` and the places `Q` of the twist, two finite families of places |
 | `DescentPair.exists_reductionGL_eq_submatrix_of_blockFn_ne_zero` | ThetaLift.DescentPair.BlockMass:149 | thm | 36 | Let `x` be an `n × r` matrix modulo the product `π_M Q = O.levelModulus 1` of the chosen places `M` and the places `Q` of the twist, and suppose that the block datum `O.blockFn` does not vanish at `x`: at each chosen place `x` is the inclus |
 | `DescentPair.isSharpFn_blockFn` | ThetaLift.DescentPair.BlockMass:186 | thm | 26 | Let `π_M Q = O.levelModulus 1` be the product of the chosen places and the places of the twist. |
@@ -227,26 +231,26 @@ flowchart TD
 | `DescentPair.conjKernel_equivariant` | ThetaLift.DescentPair.NormalizedDescent:75 | thm | 25 | For rational γ in U(I_n) and k in the level, the kernel `New.DescentPair.conjKernel` with vector c(k)ρ(γ)v at (g, γxk) equals that with vector v at (g, x). |
 | `DescentPair.normalizedDescent_eq_smul_star_lift_swap` | ThetaLift.DescentPair.NormalizedDescent:101 | thm | 45 | The normalized descent θΞ = `O.normalizedDescent Ξ`, for a form `Ξ : O.FormV` on V, equals d · [`stdLevel` : `O.levelGroup`] times the descent of Ξ♮ from V to W by the datum `O.fockDatum v⁺` = v_{P_{v⁺}} ⊗ `O.blockDatum`. |
 | `DescentPair.vectorKernel_equivariant` | ThetaLift.DescentPair.VectorKernel:96 | thm | 36 | Let `O` be a descent pair over a CM field `E` with Weil data, let `g` be an adelic point of the unitary group of `W`, whose signs are `O.signs`, and `x` a finite point of `U(V)`. |
-| `LValueData.pairLift_eq_smul_thetaLiftOfOne` | ThetaLift.PairLifts.CharacterLiftNorm:197 | thm | 28 | The lift `X.pairLift` is the theta lift `Θ_W 1` of the constant function `1` on `U(1)`, times the index of the principal level at the chosen places. |
-| `LValueData.fockPairing_fockPoly_highestVector` | ThetaLift.PairLifts.CharacterLiftNorm:286 | thm | 29 | Let `X` be lift data and `κ = X.descentPair.columnCount` the weight with one row of length `X.rowLength τ` at each infinite place `τ`. |
-| `LValueData.blockMass_eq_blockMeanSquare_div` | ThetaLift.PairLifts.CharacterLiftNorm:355 | thm | 26 | For lift data `X` the block datum `Ψ = X.descentPair.blockFn` is a function of the columns `x` of length `card n` modulo the places of `X`: it is zero unless `x` reduces at each `X.chosenPlace` to one fixed basis vector, and then it is the  |
-| `LValueData.blockMeanSquare_mul_relIndex_mul_prod_eq_pow` | ThetaLift.PairLifts.CharacterLiftNorm:396 | thm | 37 | A place of the lift data `X` of norm `q` enters the norm of the lift, besides the index of `X.chosenLevel` at a chosen place, through three factors: * its factor in `blockMeanSquare`, the mean square of the block datum: `q ^ (-N)` at a plac |
-| `LValueData.integral_fockInner_realPairWeil` | ThetaLift.PairLifts.CharacterLiftNorm:434 | thm | 33 | For lift data `X` let `v` be the Fock vector (`polyVector`) of the polynomial `fockPoly η` of the highest weight vector `η` of the weight `X.descentPair.columnCount`, which has one row of length `X.rowLength τ` at each infinite place `τ`; t |
-| `LValueData.inner_thetaLift_constForm_self` | ThetaLift.PairLifts.CharacterLiftNorm:470 | thm | 59 | The inner product formula for the constant function `1` on `U(1)`. |
-| `LValueData.eulerProd_indicator_placeSign` | ThetaLift.PairLifts.CharacterLiftNorm:538 | thm | 29 | For lift data `X` let the rank be `card n = 2 * k` with `1 < k`. |
-| `LValueData.inner_pairLift_self_eq_L` | ThetaLift.PairLifts.CharacterLiftNorm:583 | thm | 40 | The squared norm of the lift `X.pairLift`. |
-| `LValueData.pairLift_eq_stdClassSum_translate` | ThetaLift.PairLifts.CriticalCharacterPairLift:282 | thm | 25 | Let `X` be data for a lift from `U(1)`, and let `z` be a finite adelic point of `U(1)`. |
-| `LValueData.fockPoly_eq_schurCoeffPoly` | ThetaLift.PairLifts.CriticalCharacterPairLift:335 | thm | 29 | The Fock polynomial of a coordinate vector `η` for the weight `κ` of `X.descentPair` is the matrix coefficient `z ↦ (ηᵀ G) S_κ(z) 1` (`New.schurCoeffPoly`) of the Schur matrix `S_κ`, where `G = weylGramOver` is the Gram matrix of the weight |
-| `LValueData.theta_pairThetaKernel_omega_fockDatum` | ThetaLift.PairLifts.CriticalCharacterPairLift:367 | thm | 26 | Let `X` be data for a lift from `U(1)`. |
-| `LValueData.map_pairWeilFinite_blockDatum` | ThetaLift.PairLifts.CriticalCharacterPairLift:584 | thm | 112 | Let `L` be a `σ`-semilinear map on the Schwartz space of `stdLineHom`, the space `Hom(W, V)` of columns for the standard spaces `W`, `V` of ranks `1` and `card n = 2 * m`. |
+| `LValueData.pairLift_eq_smul_thetaLiftOfOne` | ThetaLift.PairLifts.CharacterLiftNorm:201 | thm | 28 | The lift `X.pairLift` is the theta lift `Θ_W 1` of the constant function `1` on `U(1)`, times the index of the principal level at the chosen places. |
+| `LValueData.inner_thetaLift_constForm_self` | ThetaLift.PairLifts.CharacterLiftNorm:257 | thm | 59 | The inner product formula for the constant function `1` on `U(1)`. |
+| `LValueData.eulerProd_indicator_placeSign` | ThetaLift.PairLifts.CharacterLiftNorm:325 | thm | 29 | For lift data `X` let the rank be `card n = 2 * k` with `1 < k`. |
+| `LValueData.inner_pairLift_self_eq_L` | ThetaLift.PairLifts.CharacterLiftNorm:370 | thm | 40 | The squared norm of the lift `X.pairLift`. |
+| `LValueData.pairLift_eq_stdClassSum_translate` | ThetaLift.PairLifts.CharacterPairLift:225 | thm | 25 | Let `X` be data for a lift from `U(1)`, and let `z` be a finite adelic point of `U(1)`. |
+| `LValueData.fockPoly_eq_schurCoeffPoly` | ThetaLift.PairLifts.CharacterPairLift:278 | thm | 29 | The Fock polynomial of a coordinate vector `η` for the weight `κ` of `X.descentPair` is the matrix coefficient `z ↦ (ηᵀ G) S_κ(z) 1` (`New.schurCoeffPoly`) of the Schur matrix `S_κ`, where `G = weylGramOver` is the Gram matrix of the weight |
+| `LValueData.theta_pairThetaKernel_omega_fockDatum` | ThetaLift.PairLifts.CharacterPairLift:310 | thm | 26 | Let `X` be data for a lift from `U(1)`. |
+| `LValueData.map_pairWeilFinite_blockDatum` | ThetaLift.PairLifts.CriticalCharacterPairLift:61 | thm | 112 | Let `L` be a `σ`-semilinear map on the Schwartz space of `stdLineHom`, the space `Hom(W, V)` of columns for the standard spaces `W`, `V` of ranks `1` and `card n = 2 * m`. |
 | `LValueData.conj_starConjugateEmbedding` | ThetaLift.PairLifts.PairLiftConjugateNorm:45 | thm | 49 | Conjugation by `σ` and by `star ∘ σ ∘ star` give the same lift data. |
 | `Data.CriticalPair.exists_map_inner_jetScaledPairLift_eq_mul` | ThetaLift.PairLifts.PairLiftConjugateNorm:120 | thm | 64 | The Galois conjugate of the self-pairing of the jet-scaled lift. |
 | `pairLiftLogConstant_spec` | ThetaLift.PairLifts.PairLiftConjugateNorm:247 | thm | 31 | The squared norm of a pair lift of rank `2 * k` with `2 ≤ k` and no twist places is nonzero. |
 | `_private.New.ThetaLift.PairLifts.PairLiftConjugateNorm.0.New.Data.CriticalPair.exists_common_log_norm_term` | ThetaLift.PairLifts.PairLiftConjugateNorm:279 | thm | 45 | The additive term common to the logarithms for one embedding, rank and level. |
 | `Data.CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq` | ThetaLift.PairLifts.PairLiftConjugateNorm:325 | thm | 16 | The logarithmic difference of normalized untwisted lifts of the same rank. |
 | `LValueData.map_pairLift` | ThetaLift.PairLifts.PairLiftGaloisEquivariance:35 | thm | 87 | Conjugates of the lift. |
+| `LValueData.fockPairing_fockPoly_highestVector` | ThetaLift.PairLifts.PairLiftLocalFactors:64 | thm | 29 | Let `X` be lift data and `κ = X.descentPair.columnCount` the weight with one row of length `X.rowLength τ` at each infinite place `τ`. |
+| `LValueData.blockMass_eq_blockMeanSquare_div` | ThetaLift.PairLifts.PairLiftLocalFactors:133 | thm | 26 | For lift data `X` the block datum `Ψ = X.descentPair.blockFn` is a function of the columns `x` of length `card n` modulo the places of `X`: it is zero unless `x` reduces at each `X.chosenPlace` to one fixed basis vector, and then it is the  |
+| `LValueData.blockMeanSquare_mul_relIndex_mul_prod_eq_pow` | ThetaLift.PairLifts.PairLiftLocalFactors:174 | thm | 37 | A place of the lift data `X` of norm `q` enters the norm of the lift, besides the index of `X.chosenLevel` at a chosen place, through three factors: * its factor in `blockMeanSquare`, the mean square of the block datum: `q ^ (-N)` at a plac |
+| `LValueData.integral_fockInner_realPairWeil` | ThetaLift.PairLifts.PairLiftLocalFactors:212 | thm | 33 | For lift data `X` let `v` be the Fock vector (`polyVector`) of the polynomial `fockPoly η` of the highest weight vector `η` of the weight `X.descentPair.columnCount`, which has one row of length `X.rowLength τ` at each infinite place `τ`; t |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 717。フォルダごと：`Lib.Adelic.AutomorphicForms`（70）、`Lib.Weil.Construction`（61）、`Lib.General.LinearAlgebra`（60）、`Lib.General.NumberTheory`（58）、`Lib.Weil.DualPair`（51）、`Lib.Adelic.FiniteAdeles`（48）、`Lib.Adelic.Unitary`（33）、`Lib.Weil.ThetaExpansions`（32）、`Lib.CM.Sigma`（21）、`Lib.DiscreteSeries.UnitaryLieActions`（18）
+Lib の入り口：New の宣言が直接使う Lib の宣言 718。フォルダごと：`Lib.Adelic.AutomorphicForms`（70）、`Lib.Weil.Construction`（63）、`Lib.General.LinearAlgebra`（60）、`Lib.General.NumberTheory`（58）、`Lib.Weil.DualPair`（51）、`Lib.Adelic.FiniteAdeles`（48）、`Lib.Adelic.Unitary`（33）、`Lib.Weil.ThetaExpansions`（32）、`Lib.CM.Sigma`（21）、`Lib.DiscreteSeries.UnitaryLieActions`（18）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
@@ -258,7 +262,7 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 717。フォルダ
 | `IsConjApart.star_ne` | Lib.Adelic.UnitaryArithmetic.CongruenceLevels:267 | 4 |
 | `PlaceEmbedding.mk_Φ` | Lib.General.NumberTheory.NumberFieldEmbeddings:67 | 4 |
 | `rootDiscr_pos` | Lib.General.NumberTheory.EmbeddingsAndDifferent:87 | 4 |
-| `Space.rho_finVec_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:797 | 3 |
+| `Space.rho_finVec_mem_finitePart` | Lib.Weil.Construction.VacuumProjections:850 | 3 |
 | `Modulus.mem_places_of_ideal_eq_prod` | Lib.Weil.DualPair.LevelModulus:123 | 3 |
 | `LevelPlaces.ideal_levelModulus_one` | Lib.Weil.DualPair.LevelModulus:92 | 3 |
 | `Modulus.matrix_eq_iff_map_modulusResidue_eq` | Lib.Weil.DualPair.LevelModulus:128 | 3 |

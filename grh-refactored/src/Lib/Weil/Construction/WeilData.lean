@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.Unitary.GramMatrix
-public import Lib.ClassField.SplittingCharacters.Defs
+public import Lib.Weil.Construction.WeilArithmeticData
 public import Lib.Weil.HeisenbergRepresentation.HeisenbergModel
 
 /-!
@@ -16,8 +16,9 @@ two ingredients of the adelic Weil representation.
 
 * `New.SplittingChar`: a splitting character `υ`, a unitary Hecke character with prescribed values
   on ideles whose finite part is a unit.
-* `New.WeilData`: `υ` together with a purely imaginary `ȷ ∈ E`, which turns the hermitian form into
-  a Heisenberg cocycle, and a finite idele `α`, which scales the vacuum lattice.
+* `New.WeilArithmeticData`: `υ`, the imaginary element `ȷ` specifying the Heisenberg cocycle, and
+  the finite idele `α` scaling the vacuum lattice.
+* `New.WeilData`: these arithmetic data together with the 5040th-root hypothesis.
 * `New.WeilData.scaleIdele`: the idele with finite part `α` that normalises the real coordinates.
 * `New.adelicHeisenberg`: the bicharacter β(x, y) = ψ(½ȷ y*Sx), where S is `New.stdForm`, the
   diagonal form with signs `s` at the infinite places and 1 at the finite ones.
@@ -56,55 +57,40 @@ open MulEquiv NumberField Valued
 
 variable (E : Type*) [Field E] [CMType E]
 
-/-- Weil data on E, which contains a primitive 5040th root of unity (`New.HasPrimitiveRoot5040`;
-then E/E⁺ is unramified at the finite places): ȷ = −ȷ̄ in E with Im τȷ > 0 and (1 − ȷ⁻¹)/2 integral,
-a finite idele α making Ô self-dual for the pairing (z, u) ↦ ψ_f(ȷαᾱzu) of finite adeles z, u, and a
-splitting character υ equal to −1 at uniformisers of places w = w̄. -/
-class WeilData extends HasPrimitiveRoot5040 E, SplittingChar E where
-  /-- The element ȷ of E. -/
-  j : E
-  /-- ȷ is purely imaginary: its conjugate is −ȷ. -/
-  star_j : star j = -j
-  /-- ȷ has positive imaginary part under each embedding of the CM type. -/
-  im_pos (w : InfinitePlace E) : 0 < (Φ w j).im
-  /-- The finite idele α of E. -/
-  α : (𝔸f E)ˣ
-  /-- At every finite place w, the order of ȷαᾱ is minus the order of the different of E. -/
-  self_dual (w : IsDedekindDomain.HeightOneSpectrum (𝓞 E)) :
-      v ((algebraMap E (𝔸f E) j * α.1 * star α.1) w) =
-        .exp (multiplicity w.asIdeal (differentIdeal ℤ (𝓞 E)))
-  /-- c₀ = (1 − ȷ⁻¹) / 2 is an algebraic integer. -/
-  isIntegral_traceOne : IsIntegral ℤ ((1 - j⁻¹) / 2)
-  /-- At a finite place w fixed by conjugation, υ is −1 on the chosen uniformiser. -/
-  υ_inert (w : FinPlace E) : star w = w → υ.atUniformizer w = -1
+/-- Arithmetic data for the Weil representation together with a primitive
+5040th root of unity in the CM field. -/
+class WeilData extends HasPrimitiveRoot5040 E, WeilArithmeticData E
 
 namespace WeilData
 
-attribute [simp] star_j
+export WeilArithmeticData (j star_j im_pos α self_dual isIntegral_traceOne υ_inert)
 
 export SplittingChar (υ υ_unit υ_star)
 
 /-- The idele whose component at each infinite place τ is (2π Im τȷ)^(-1/2) and whose finite
 part is α. -/
 @[simps! -isSimp val_fst val_snd]
-noncomputable def scaleIdele [WeilData E] : (𝔸 E)ˣ :=
+noncomputable def scaleIdele [WeilArithmeticData E] : (𝔸 E)ˣ :=
   prodUnits.symm
     (piUnits.symm fun w ↦
         Units.mk0 ↑(√(2 * Real.pi * (Φ w j).im))⁻¹ (mod_cast by positivity [im_pos w]),
       α)
 
-variable {E} [WeilData E]
+variable {E} [WeilArithmeticData E]
 
 /-- The element c₀ = (1 − ȷ⁻¹)/2 of E, ȷ from the Weil data; it is an algebraic integer with
 c₀ + c̄₀ = 1. -/
 def traceOne : E := (1 - j⁻¹) / 2
 
-/-- The element ȷ of the Weil data is nonzero, since Im τȷ > 0 at every infinite place τ. -/
+end WeilData
+
+namespace WeilData
+
+variable {E} [WeilData E]
+
+/-- The imaginary element of `WeilData E` is nonzero. -/
 @[grind .]
-lemma j_ne_zero : (j : E) ≠ 0 := by
-  intro hj
-  obtain ⟨w⟩ : Nonempty (InfinitePlace E) := inferInstance
-  simpa [hj] using im_pos w
+lemma j_ne_zero : (j : E) ≠ 0 := WeilArithmeticData.j_ne_zero
 
 end WeilData
 
@@ -114,7 +100,7 @@ end WeilData
 ## The adelic vacuum function and the Heisenberg cocycle
 
 The purely imaginary ȷ (written `j`), the finite idele α and c₀ = (1 − ȷ⁻¹)/2 (written `traceOne`)
-come from `New.WeilData`. ψ is `New.stdAddChar`, the standard additive character of the adeles. An
+come from `New.WeilArithmeticData`. ψ is `New.stdAddChar`, the standard additive character of the adeles. An
 adele `x` is a pair: `x.1` is the family of its infinite components, `x.2` its finite part.
 -/
 
@@ -122,7 +108,7 @@ section AdelicHeisenberg
 
 open Matrix NumberField Real WeilData
 
-variable {E : Type*} [Field E] [CMType E] [WeilData E]
+variable {E : Type*} [Field E] [CMType E] [WeilArithmeticData E]
   {n : Type*} [Fintype n] [DecidableEq n] (s : n → ℤˣ)
 
 open scoped Classical in

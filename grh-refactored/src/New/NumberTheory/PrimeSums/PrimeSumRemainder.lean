@@ -420,20 +420,6 @@ lemma mainAmount_sub_add_two_mul_sum_gain {P : Parameters} (D : Data P) :
     sum_const, nsmul_eq_mul]
   ring
 
-/-- The main term `chainSize = m (#Φ_a s_∞(a) + k ∑ τ, s_∞(κ(τ)))` of the size of the chain of `m`
-lifts, less the saving `#Φ_a a log N` from the restriction, is at most
-`h_main - m rem + 2 ∑ gain_p log p + 32 f a log b`. Here `s_∞ = D.jetSize`, `κ = D.weight`,
-`Φ_a = D.aPlaces` is a subset of the `f` infinite places, the level `N` is a prime, and `a = x b`
-for the scales `x`, `b`. With `s_fin = D.primeSum`, the main amount is
-`h_main = m k ∑_τ (s_∞(κ(τ)) - s_fin(κ(τ), τ))` and the total remainder is
-`rem = ∑_{τ ∈ Φ_a} (s_fin(a, τ) - D.mainPrimeSum)`. -/
-lemma chainSize_sub_le {P : Parameters} (D : Data P) :
-    D.chainSize - #D.aPlaces * D.a * log D.N ≤
-      D.mainAmount - D.m * D.totalRemainder + 2 * ∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p +
-        32 * (D.f * D.a * D.logB) := by
-  rw [mainAmount_sub_add_two_mul_sum_gain, chainSize]
-  linarith [D.card_aPlaces_mul_excess_le]
-
 end New.Data
 
 end LevelAndChainSize

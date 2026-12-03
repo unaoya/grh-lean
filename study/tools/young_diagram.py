@@ -33,7 +33,7 @@ KEYS = {
             ("② 大きさ＝L 値", "New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize"),
             ("③ 標準データの jet", "Parameters.norm_schurJet_jetSeries_le_of_charges"),
             ("③ の勘定", "Parameters.norm_jet_minorProd_le_of_charges"),
-            ("③′ 持ち上げ一本", "Parameters.mem_raises_predictedDivisibility"),
+            ("③′ 持ち上げ一本", "Parameters.mem_raises_predictedDivisibility_factorialLoss"),
             ("④ 鋭さ", "sharpnessVacuumScale_spec"),
             ("定理「衝突だけが失う」", "Data.le_divisibilityBound"),
             ("合成持ち上げの整除性", "New.Data.exists_err_gaugeLe_compositeLift"),

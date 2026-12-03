@@ -187,6 +187,26 @@ lemma gram_classCoordX₀ : (S.classCoordX₀ c)ᴴ * S.latticeMiddle (𝔸f E) 
   simpa [classCoord_eq_fromBlocks, splitGram, fromBlocks_conjTranspose, fromBlocks_multiply] using!
     congrArg (submatrix · 𝔰.indexX₀ 𝔰.indexX₀) (classCoord_conj_splitGram c)
 
+/-- Products of columns integral in the coordinates of a class lattice are algebraic
+integers. The change to class coordinates carries the standard form on `X₀` to the middle
+Gram form of the lattice. -/
+lemma isIntegral_conjTranspose_mul_of_classCoords {c : S.Classes} {ι : Type}
+    {q q' : Matrix 𝔰.κ ι E}
+    (hq : IsIntMatrix (Ô E) (S.classCoordX₀ c * finAdeleMatrix q))
+    (hq' : IsIntMatrix (Ô E) (S.classCoordX₀ c * finAdeleMatrix q')) (i i' : ι) :
+    IsIntegral ℤ ((qᴴ * q') i i') := by
+  have h_gram : (S.classCoordX₀ c * finAdeleMatrix q)ᴴ * S.latticeMiddle (𝔸f E) *
+      (S.classCoordX₀ c * finAdeleMatrix q') = finAdeleMatrix (qᴴ * q') := calc
+    _ = (finAdeleMatrix q)ᴴ * ((S.classCoordX₀ c)ᴴ * S.latticeMiddle (𝔸f E) * S.classCoordX₀ c) *
+        finAdeleMatrix q' := by simp only [conjTranspose_mul, Matrix.mul_assoc]
+    _ = finAdeleMatrix (qᴴ * q') := by
+      rw [gram_classCoordX₀, Matrix.mul_one, ← finAdeleMatrix_conjTranspose, ← Matrix.map_mul]
+  have h_int : ((S.classCoordX₀ c * finAdeleMatrix q)ᴴ * S.latticeMiddle (𝔸f E) *
+      (S.classCoordX₀ c * finAdeleMatrix q')) i i' ∈ Ô E :=
+    (hq.conjTranspose.mul S.isUnimodular_latticeMiddle.isIntMatrix).mul hq' i i'
+  rw [h_gram] at h_int
+  exact algebraMap_mem_Ô.1 h_int
+
 omit [Fintype τ] [DecidableEq τ] in
 /-- The products of rational vectors `t`, `t'` for the form `S.ratGram` can be computed in the
 lattice coordinates `S.classCoord c` of a class `c`, with the Gram matrix of `S.latticeMiddle`. -/

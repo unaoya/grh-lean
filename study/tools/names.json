@@ -35,7 +35,7 @@
  },
  "div": {
   "label": "合成持ち上げの整除性",
-  "name": "New.Data.localSourceModule_spec",
+  "name": "New.Data.localSourceModule_gauge",
   "group": "上界",
   "editions": {
    "grh": "New.Data.exists_err_gaugeLe_compositeLift"
@@ -102,7 +102,7 @@
  },
  "e3p": {
   "label": "③′ 持ち上げ一本の付値",
-  "name": "New.Parameters.mem_raises_predictedDivisibility",
+  "name": "New.Parameters.mem_raises_predictedDivisibility_factorialLoss",
   "group": "jet の評価"
  },
  "e3": {
@@ -181,10 +181,6 @@
  "card_aPlaces_mul_excess_le": {
   "label": "",
   "name": "New.Data.card_aPlaces_mul_excess_le"
- },
- "chainSize_sub_le": {
-  "label": "",
-  "name": "New.Data.chainSize_sub_le"
  },
  "columnCount": {
   "label": "",

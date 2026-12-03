@@ -35,12 +35,6 @@ abbrev blockInlGL (e : b ⊕ a ≃ n) : GL b R →* GL n R :=
   (reindexGL e).toMonoidHom.comp (blockGL (R := R).comp (MonoidHom.inl (GL b R) (GL a R)))
 
 omit [Fintype R] in
-/-- The matrix of the embedded element is the reindexed matrix `g ⊕ 1`. -/
-lemma blockInlGL_val (e : b ⊕ a ≃ n) (g : GL b R) :
-    (blockInlGL e g).val = (fromBlocks g.val 0 0 (1 : Matrix a a R)).submatrix e.symm e.symm :=
-  rfl
-
-omit [Fintype R] in
 lemma blockInlGL_sumEmpty (g : GL b R) : blockInlGL (sumEmpty b Empty) g = g := by
   simp [Units.ext_iff, ← ext_iff]
 

@@ -1,6 +1,6 @@
 module
 
-public import Lib.Weil.ExchangeCharacters.TameModulus
+public import Lib.Weil.TameAndSplittingCharacters.TameModulus
 public import Lib.Weil.Unramified.HeckeTransfer
 public import New.YoungDiagram.General.DeterminantProducts.TwoSidedSubstitution
 public import New.ThetaLift.Kernels.StandardKernelTranslation

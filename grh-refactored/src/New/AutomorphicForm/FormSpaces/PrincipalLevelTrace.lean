@@ -22,15 +22,6 @@ open Module Subgroup
 
 variable {P : Parameters} (D : Data P)
 
-/-- The dimension of the source is positive, by the dimension formula at its free level. -/
-theorem finrank_sourceForm_pos : 0 < finrank ℂ D.SourceForm := by
-  have h_dim : finrank ℂ D.SourceForm =
-      Nat.card (StdClasses (D.levelX 0)) * Nat.card (WeylIndex (D.X 0) D.columnCount) := by
-    simp [Space.finrank_levelSpace_formTranslation (stdSpace D.E (D.X 0))
-      (D.columnCount, D.lastEntry 0) 1 D.classAut_levelX_zero_eq_bot]
-  rw [h_dim]
-  exact Nat.mul_pos Nat.card_pos Nat.card_pos
-
 /-- A lift with nonidentity reduction and trivial reduction at the chosen places over one
 of the two level primes moves each class of the common principal level. -/
 private lemma principalClass_mul_ne_of_trivial_at_levelPrime (i : Fin 2)

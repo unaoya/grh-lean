@@ -1,6 +1,6 @@
 module
 
-public import New.ProductFormula.Colength
+public import New.LinearAlgebra.Colength
 public import New.HeckeColength.Factorization.EndDeterminants
 public import New.HeckeColength.Factorization.NearInverse
 

@@ -47,12 +47,6 @@ abbrev TriangleForm : Type :=
 abbrev triangleRep : Representation ℂ (Gf D.E (D.GridIndex z 0 n)) (D.TriangleForm z i n) :=
   formRep (D.gridSpace i z 0 n) (typeKernel (D.gridParam z i 0 n) (D.gridSigns z i 0 n))
 
-/-- Right translation at a triangle node is the action of its form representation. -/
-lemma triangleRep_apply (g : Gf D.E (D.GridIndex z 0 n)) (y : D.TriangleForm z i n) :
-    D.triangleRep z i n g y =
-      formRep (D.gridSpace i z 0 n) (typeKernel (D.gridParam z i 0 n) (D.gridSigns z i 0 n)) g y :=
-  rfl
-
 /-- Finite data for an edge from a node in column `n` to a node in column `n'`. -/
 abbrev EdgeDatum (n' : ℕ) : Type :=
   Matrix (D.GridIndex z 0 n') (D.GridIndex z 0 n) (triangleModulus z ϑ).ResidueRing → ℂ
@@ -95,13 +89,6 @@ abbrev triangleBaseLevel : ∀ z : Bool, Subgroup (Gf D.E (D.GridIndex z 0 0))
   | false => D.chosenLevel
   | true => principalLevel (D.GridIndex true 0 0) D.gridLevelGen
 
-/-- On the lower chain, the base level is the chosen level. -/
-lemma triangleBaseLevel_false : D.triangleBaseLevel false = D.chosenLevel := rfl
-
-/-- On the upper chain, the base level is the principal level of `gridLevelGen`. -/
-lemma triangleBaseLevel_true :
-    D.triangleBaseLevel true = principalLevel (D.GridIndex true 0 0) D.gridLevelGen := rfl
-
 /-- The space of forms at the base corner of the triangle that are fixed by the level
 `New.Data.triangleBaseLevel`. -/
 def triangleBase : Submodule ℂ (D.TriangleForm z 0 0) :=
@@ -116,10 +103,6 @@ lemma mem_triangleBase_iff (v : D.TriangleForm z 0 0) :
 `New.Data.triangleNegEquiv`. -/
 abbrev triangleEmbedding : D.triangleBase z →ₗᵢ[ℂ] D.TriangleForm z i 0 :=
   (D.triangleNegEquiv z i).toLinearIsometry.comp (D.triangleBase z).subtypeₗᵢ
-
-/-- The embedding sends a base form to its copy at `(i, 0)` by `triangleNegEquiv`. -/
-lemma triangleEmbedding_apply (y : D.triangleBase z) :
-    D.triangleEmbedding z i y = D.triangleNegEquiv z i y := rfl
 
 /-- The isometries `New.Data.triangleNegEquiv` commute with right translation by the finite adelic
 group. -/

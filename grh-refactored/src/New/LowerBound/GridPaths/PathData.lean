@@ -28,7 +28,7 @@ public import New.AutomorphicForm.Levels.SourceForms
 public import New.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import New.ThetaLift.UpperRow.ColumnLiftData
 public import Lib.GaloisRep.LocalGlobal.HeckeBaseChange
-public import Lib.Weil.ExchangeCharacters.TameModulus
+public import Lib.Weil.TameAndSplittingCharacters.TameModulus
 public import Lib.GLn.Branching.IntegralMap
 public import Lib.Weil.DualPair.LevelModulus
 public import New.AutomorphicForm.Levels.ChosenLevel
@@ -44,7 +44,7 @@ public import New.Setting.Sizes.ScaleAndTowerBounds
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import Lib.General.FiniteGL.Shintani.LabelCharacters
-public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights.Weights
@@ -144,12 +144,6 @@ twist in the grid `true`. -/
 abbrev triangleTwist (ϑ : D.MFoldTwist) : Bool → D.MFoldTwist
   | false => ϑ
   | true => 1
-
-/-- In grid `Y` the triangle modulus uses the same twist as the grid. -/
-@[simp] lemma triangleTwist_false : triangleTwist ϑ false = ϑ := rfl
-
-/-- In grid `Ỹ` the triangle modulus is untwisted. -/
-@[simp] lemma triangleTwist_true : triangleTwist ϑ true = 1 := rfl
 
 variable (D) in
 /-- The exponent of the chosen places in `New.Data.triangleModulus`: `1` in the grid `false`,
@@ -776,19 +770,9 @@ lemma card_tuplesOn_le
 or the horizontal edge `Ỹ^b_a → Ỹ^(b+1)_a`. -/
 abbrev columnEdge (z : Bool) (a b : ℕ) : GridNode × GridNode := ((z, a, b), z, a, b + 1)
 
-/-- The column edge carries the twist exactly in grid `Y`. -/
-lemma isVerticalEdge_columnEdge (z : Bool) (a b : ℕ) :
-    IsVerticalEdge (columnEdge z a b).1 (columnEdge z a b).2 ↔ z = false := by
-  cases z <;> simp [IsVerticalEdge]
-
 /-- The edge from `(a, b)` to `(a + 1, b)` in the grid `z`: the horizontal edge `Y^a_b → Y^(a+1)_b`
 or the vertical edge `Ỹ^b_a → Ỹ^b_(a+1)`. -/
 abbrev rowEdge (z : Bool) (a b : ℕ) : GridNode × GridNode := ((z, a, b), z, a + 1, b)
-
-/-- The row edge carries the twist exactly in grid `Ỹ`. -/
-lemma isVerticalEdge_rowEdge (z : Bool) (a b : ℕ) :
-    IsVerticalEdge (rowEdge z a b).1 (rowEdge z a b).2 ↔ z = true := by
-  cases z <;> simp [IsVerticalEdge]
 
 end Data
 

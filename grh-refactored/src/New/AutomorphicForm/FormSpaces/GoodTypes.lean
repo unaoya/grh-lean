@@ -76,6 +76,24 @@ the families in `D.goodTupleFamilies`, is a central idempotent (self-adjoint by
 lemma isCentralProj_e₀ : IsCentralProj D.e₀ := isCentralProj_sum_tupleIdem
 
 open scoped Classical in
+/-- Let `f` be a representation of the group algebra of `D.chosenGL`, the product of the finite
+general linear groups at the chosen places, on a complex inner product space `U`. Let `c` be a good
+tuple family: one of the finitely many admissible labellings of the chosen places by polynomials
+over their residue fields. Then the range of the idempotent `tupleIdem D.RowIndex c` under `f` lies
+in the range of `New.Data.e₀`, the sum of these idempotents over all good tuple families. -/
+lemma range_tupleIdem_le {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℂ U]
+    {P : Parameters} (D : Data P) {f : MonoidAlgebra ℂ D.chosenGL →ₐ[ℂ] Module.End ℂ U}
+    {c : (x : Σ i : Fin 2, D.ChosenPlace i) → Polynomial (ResField (D.chosenPlace x))}
+    (hc : c ∈ D.goodTupleFamilies) :
+    (f (tupleIdem D.RowIndex c)).range ≤ (f D.e₀).range := by
+  -- the idempotent of `c` is its product with the central idempotent `e₀`
+  have h_mul : D.e₀ * tupleIdem D.RowIndex c = tupleIdem D.RowIndex c := by
+    rw [← (D.isCentralProj_e₀.2 : IsClassFunction D.e₀.coeff).commute]
+    exact tupleIdem_orthogonal.mul_sum_of_mem hc
+  rw [← h_mul, map_mul]
+  exact LinearMap.range_comp_le_range _ _
+
+open scoped Classical in
 /-- The idempotent `e₀` kills a pure tensor that has a hyperplane sum as a factor. Let `x = (x_v)`
 be a family of elements of the group algebras ℂ[GL_r(𝔽_v)], where `v` runs over the chosen places
 (the finite places of E that divide `D.piM` and one of the two level primes p₀, p₁) and 𝔽_v is the

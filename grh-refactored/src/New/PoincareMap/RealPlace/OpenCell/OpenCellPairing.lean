@@ -102,7 +102,7 @@ lemma exists_isCompact_enorm_integral_piKernel_le (X : ι → BesselSystem 𝔰 
     (h_radius : ∀ v : ι, b ≤ ρ v) {φ : (ι → 𝔰.G₁) → ℂ} (hφ_meas : Measurable φ)
     (hφ_le : ∀ z : ι → 𝔰.G₁, ‖φ z‖ ≤ 1)
     (hφ_inv : ∀ s z : ι → 𝔰.G₁, (∀ v : ι, s v ∈ besselFixer) → φ (s * z) = φ z) :
-    let A := Set.univ.pi fun v : ι ↦ 𝔰.gramKernelDomain (openCellKernelScale (γ v) (ρ v))
+    let A := Set.univ.pi fun v : ι ↦ 𝔰.gramKernelTube (frameBoundPowerDivGramDiscriminant (γ v) (ρ v))
     ∃ t : ι → 𝔰.G₁,
       IsCompact A ∧
       (∀ v : ι, t v ∈ besselFixer) ∧
@@ -111,12 +111,12 @@ lemma exists_isCompact_enorm_integral_piKernel_le (X : ι → BesselSystem 𝔰 
       ‖∫ z in A, φ (t * z) • piKernel X .full γ (t * z)‖ₑ ≤
         .ofReal √(∏ v : ι, pairingBoundSq (γ v) (X v).deg (ρ v) (card (X v).Index)) := by
   -- The local operator bounds multiply. Some shift does as well as the mean over shifts.
-  let M (v : ι) := openCellKernelScale (γ v) (ρ v)
-  let A (v : ι) := 𝔰.gramKernelDomain (M v)
+  let M (v : ι) := frameBoundPowerDivGramDiscriminant (γ v) (ρ v)
+  let A (v : ι) := 𝔰.gramKernelTube (M v)
   let ν (v : ι) := (X v).gramKernelBoundMeasure (M v) (realFrameGram (γ v))
-  let m (v : ι) := 𝔰.gramKernelShiftMeasure (M v) (realFrameGram (γ v))
+  let m (v : ι) := 𝔰.tubeConditionedFixerHaar (M v) (realFrameGram (γ v))
   let t (v : ι) := gramSectionShift (mem_openCell_iff.2 (h_disc v))
-  have h_cell (v : ι) : (X v).IsOpenCellBound (γ v) (ρ v) (A v) (ν v) (m v) (t v) :=
+  have h_cell (v : ι) : (X v).IsFrameFixerAveragedKernelBound (γ v) (ρ v) (A v) (ν v) (m v) (t v) :=
     (X v).openCellBound_spec (h_disc v) (hy_box v) (hγy_box v) (h_radius v)
   have ht (v : ι) : Measurable (t v) := (h_cell v).measurable
   have h_prob (v : ι) : IsProbabilityMeasure (m v) := (h_cell v).isProbabilityMeasure
@@ -188,7 +188,7 @@ lemma hasCompactSupport_and_enorm_integral_piKernel_le (X : ι → BesselSystem 
   -- with the uncut one.
   have hb_radius (v : ι) : b ≤ ρ v :=
     (le_self_pow₀ (X v).one_le_b (Nat.succ_ne_zero _)).trans (h_radius v)
-  let A := Set.univ.pi fun v : ι ↦ 𝔰.gramKernelDomain (openCellKernelScale (γ v) (ρ v))
+  let A := Set.univ.pi fun v : ι ↦ 𝔰.gramKernelTube (frameBoundPowerDivGramDiscriminant (γ v) (ρ v))
   obtain ⟨t, hA, ht, h_mem, h_full⟩ := exists_isCompact_enorm_integral_piKernel_le X h_disc
     hy_box hγy_box hb_radius hφ_meas hφ_le hφ_inv
   change IsCompact A at hA

@@ -1,7 +1,7 @@
 module
 
-public import Lib.Weil.ExchangeCharacters.TameModulus
-public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import Lib.Weil.TameAndSplittingCharacters.TameModulus
+public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 
 /-!
 # Reduction of integral components at the ramified places

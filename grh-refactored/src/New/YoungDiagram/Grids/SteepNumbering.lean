@@ -79,7 +79,13 @@ number of hyperbolic planes of `Y₀`, the signs alternate and the weight decrea
 `Δ` of the data. -/
 noncomputable def New.Data.steepNumbering {P : Parameters} (D : Data P) (z : Bool) :
     D.InitIndex 0 ⊕ Fin (2 * D.ϱ + 2 + z.toNat) ≃ D.GridIndex z 0 0 :=
-  finSumFinEquiv.trans ((finCongr (by grind [n])).trans (D.gridNumber z).symm)
+  splitNumbering (D.gridNumber z) (by grind [n])
+
+/-- The standard steep numbering splits the consecutive grid numbering into its two blocks. -/
+lemma New.Data.steepNumbering_eq_splitNumbering {P : Parameters} (D : Data P) (z : Bool)
+    (h : (D.n 0 - 1) + (2 * D.ϱ + 2 + z.toNat) = D.r + z.toNat) :
+    D.steepNumbering z = splitNumbering (D.gridNumber z) h :=
+  rfl
 
 /-- The initial-index branch of the steep numbering retains the number of its index. -/
 lemma New.Data.gridNumber_steepNumbering_inl {P : Parameters} (D : Data P) (z : Bool)
@@ -118,7 +124,7 @@ lemma New.Data.steepNumbering_spec {P : Parameters} (D : Data P) (z : Bool) :
   have h_entry (x : D.GridIndex z 0 0) :
       D.gridSigns z 0 0 0 x = entrySign 0 0 (ν x + 1 - D.k) ∧
       D.gridParam z 0 0 0 τ x = 2 * D.targetParameter τ (ν x) + z.toNat := by
-    cases z <;> aesop (add simp [gridSigns, gridParam, gridNumber])
+    cases z <;> aesop (add simp [gridSigns, gridSignsOnBlocks, gridParam, gridNumber])
   -- The far entries of `D.targetParameter τ` are `Δ / 2 - κ_j` with `j ≤ Δ`, and `κ_j` lies between
   -- `B = D.liftWeight 0 τ` and `D.liftWeight D.gap τ ≤ 2 * B`.
   have h_sq_le : D.gap ^ 2 ≤ D.liftWeight 0 τ := D.nat_le_of_hasLogBound

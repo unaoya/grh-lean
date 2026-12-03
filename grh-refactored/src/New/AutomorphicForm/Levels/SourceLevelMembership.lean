@@ -33,7 +33,7 @@ lemma mem_levelX {P : Parameters} (D : Data P) {j : ℕ} {k : Gf D.E (D.X j)} :
       k ∈ D.chosenLevel ∧
       ∀ w ∈ D.piNPlaces, ∀ b : D.X j,
         v (((k.atPlace w).val - 1) (Sum.inr ()) b) ≤ WithZero.exp (-1) := by
-  rw [levelX, Subgroup.mem_inf]
+  rw [levelX, mem_lastRowCongruenceLevel]
   refine and_congr_right fun hk ↦ ?_
   have h_int : k ∈ stdLevel D.E (D.X j) := levelOf_le_stdLevel hk
   -- Besides integrality, membership says that each entry of the last row of `k - 1` lies in `(π)`.
@@ -45,7 +45,7 @@ lemma mem_levelX {P : Parameters} (D : Data P) {j : ℕ} {k : Gf D.E (D.X j)} :
         ∀ w ∈ D.piNPlaces, v (((k.atPlace w).val - 1) (Sum.inr ()) b) ≤ WithZero.exp (-1) := by
     rw [sub_one_mem_span_iff_atPlace h_int]
     simp +contextual only [D.mem_piNPlaces, D.intValuation_piN]
-  rw [Subgroup.mem_subgroupOf, h_cong, forall_congr' h_entry]
+  rw [h_cong, forall_congr' h_entry]
   tauto
 
 end Data

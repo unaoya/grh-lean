@@ -70,7 +70,7 @@ section AdelicSum
 
 open NumberField Matrix WeilData Fock Finset Fintype Prod Complex stdLattice Real
 
-variable (E : Type*) [Field E] [CMType E] [WeilData E]
+variable (E : Type*) [Field E] [CMType E] [WeilArithmeticData E]
   {n : Type*} [Fintype n] [DecidableEq n] (s : n → ℤˣ)
 
 /-- At an infinite place `w`, the component κ_w of the idele κ = `scaleIdele E` satisfies
@@ -144,7 +144,9 @@ section AdelicAction
 
 open Matrix MeasureTheory Measure U NumberField Fock Heisenberg G
 
-variable {E : Type*} [Field E] [CMType E] [WeilData E]
+section Arithmetic
+
+variable {E : Type*} [Field E] [CMType E] [WeilArithmeticData E]
   {n : Type*} [Fintype n] [DecidableEq n] {s : n → ℤˣ} (g : G E s)
 
 /-- The multiplier Δ(g) = Δ_f(g_f) ∏_w conj(det d_w) of an element g of the adelic unitary group
@@ -185,27 +187,39 @@ instance : ContinuousSMul (G E s) (n → 𝔸 E) := by
 
 end
 
+/-- The multiplier of `g⁻¹` is the complex conjugate of the multiplier of `g`. -/
+lemma weilMultiplier_inv : weilMultiplier g⁻¹ = starRingEnd ℂ (weilMultiplier g) := by
+  simp [New.weilMultiplier, realMultiplier, finMultiplier_inv, ← principalMinor_coe_inv]
+
 /-- The continuous, β- and measure-preserving action of the adelic unitary group on 𝔸^n by matrices.
-Its multiplier is `New.weilMultiplier`, which satisfies the identity of
-`New.Heisenberg.MultiplierAction` with trivial cocycle. -/
+Its multiplier is `New.weilMultiplier`. The finite action `A` with multiplier
+`finMultiplier` supplies the finite part of the cocycle identity. -/
 @[simps Δ]
-def adelicAction : (adelicHeisenberg E s).MultiplierAction vacuumMeasure vacuumFn (G E s) where
+def adelicActionOfFiniteAction
+    (A : (stdLattice.finHeisenberg E n).MultiplierAction (latticeMeasure E n)
+      stdLattice.finVac (Gf E n))
+    (hΔ : A.Δ = finMultiplier) :
+    (adelicHeisenberg E s).MultiplierAction vacuumMeasure vacuumFn (G E s) where
   Δ := New.weilMultiplier
   beta_smul := by simp [adelicHeisenberg, adeleMatrix, ↓form_mulVec_mulVec]
   measurePreserving g :=
     -- Along `adelicSum` the action is the product of the real and the finite action.
     MeasurePreserving.of_semiconj ⟨by fun_prop, rfl⟩
       (MeasurePreserving.prod ((realAction (realSigns E s)).measurePreserving (blockU g.1))
-        (finAction.measurePreserving g.2))
+        (A.measurePreserving g.2))
       (fun y ↦ (adeleMatrix_mulVec_adelicSum g y).symm) (by fun_prop)
-  continuous_delta := Continuous.mul (by fun_prop [realMultiplier]) finAction.continuous_delta.snd'
+  continuous_delta := by
+    have h_fin : Continuous (finMultiplier : Gf E n → ℂ) := hΔ ▸ A.continuous_delta
+    exact Continuous.mul (by fun_prop [realMultiplier]) h_fin.snd'
   Δ_one := by simp [New.weilMultiplier, realMultiplier, finMultiplier_eq_one_of_mem]
-  Δ_inv := by simp [New.weilMultiplier, realMultiplier, finMultiplier_inv, ← principalMinor_coe_inv]
+  Δ_inv := weilMultiplier_inv
   cocycle g h := by
     -- Multiply the cocycle identities of the real and of the finite action. Along `adelicSum` the
     -- double integral is the product of the real and the finite one.
+    have h_fin := A.cocycle g.2 h.2
+    rw [hΔ] at h_fin
     have h_mul := congr_arg₂ (· * ·)
-      ((realAction (realSigns E s)).cocycle (blockU g.1) (blockU h.1)) (finAction.cocycle g.2 h.2)
+      ((realAction (realSigns E s)).cocycle (blockU g.1) (blockU h.1)) h_fin
     simpa only [New.weilMultiplier, ← realMultiplier_blockU, ← map_mul, ← map_inv,
       smul_eq_adeleMatrix_mulVec, ← map_add, OrthogonalSum.beta_equiv, realAction,
       (adelicSum E s).integral_eq_integral_prod, adeleMatrix_mulVec_adelicSum,
@@ -213,9 +227,15 @@ def adelicAction : (adelicHeisenberg E s).MultiplierAction vacuumMeasure vacuumF
       ← integral_prod_mul, mul_mul_mul_comm _ _ (_ * _), mul_mul_mul_comm _ (realVac _),
       mul_mul_mul_comm _ (realMultiplier _)] using! h_mul.trans (one_mul 1)
 
-/-- The multiplier of `g⁻¹` is the complex conjugate of the multiplier of `g`. -/
-lemma weilMultiplier_inv : weilMultiplier g⁻¹ = starRingEnd ℂ (weilMultiplier g) :=
-  adelicAction.Δ_inv g
+end Arithmetic
+
+variable {E : Type*} [Field E] [CMType E] [WeilData E]
+  {n : Type*} [Fintype n] [DecidableEq n] {s : n → ℤˣ} (g : G E s)
+
+/-- The adelic action with the finite cocycle supplied by a primitive 5040th root. -/
+@[simps (rhsMd := .default) Δ]
+def adelicAction : (adelicHeisenberg E s).MultiplierAction vacuumMeasure vacuumFn (G E s) :=
+  adelicActionOfFiniteAction finActionOfPrimitiveRoot rfl
 
 /-- The multiplier `weilMultiplier g` = Δ_f(g_f) ∏_w conj(det d_w) of `g` in the adelic unitary
 group `G E s` does not vanish. Here w runs over the infinite places, d_w is the block of g_w on the
@@ -237,7 +257,9 @@ open NumberField Matrix WeilData Filter Finset Heisenberg Fock IsVacuum Space Eq
   Complex
 open scoped Classical
 
-variable {E : Type*} [Field E] [CMType E] [WeilData E]
+section ArithmeticModel
+
+variable {E : Type*} [Field E] [CMType E] [WeilArithmeticData E]
   {n : Type _} [Fintype n] [DecidableEq n]
   {s : n → ℤˣ} (V : Space E n s) (x y : n → 𝔸 E)
 
@@ -254,13 +276,21 @@ def heisenbergRep : (adelicHeisenberg E s).Rep (𝒮 V) := IsVacuum.heisenbergRe
 /-- The Heisenberg operator of an adelic vector `y` on `𝒮 V`. -/
 abbrev ϱ : 𝒮 V →L[ℂ] 𝒮 V := V.heisenbergRep.ρ y
 
-/-- The Weil representation: the homomorphism from the adelic unitary group to the bounded operators
-on 𝒮(V), ω(g)c = Δ(g) ∫ c(y) ϱ(gy) vac dy, where Δ is `New.weilMultiplier`. -/
-def ω : G E s →* 𝒮 V →L[ℂ] 𝒮 V := weilRep adelicAction
+/-- The representation `ω(g)c = Δ(g) ∫ c(y) ϱ(gy) vac dy` obtained from a
+finite action `A` with multiplier `finMultiplier`. -/
+def omegaWithFiniteAction
+    (A : (stdLattice.finHeisenberg E n).MultiplierAction (latticeMeasure E n)
+      stdLattice.finVac (Gf E n))
+    (hΔ : A.Δ = finMultiplier) : G E s →* 𝒮 V →L[ℂ] 𝒮 V :=
+  weilRep (adelicActionOfFiniteAction A hΔ)
 
 /-- The bounded sesquilinear form ⟨c, c′⟩ = ∫ c̄ c′ over 𝔸^n on 𝒮(V), on the underlying integrable
 functions, conjugate-linear in the first variable. -/
 def dataInner : 𝒮 V →L⋆[ℂ] 𝒮 V →L[ℂ] ℂ := modelInner
+
+/-- The Heisenberg operators `ϱ x` keep the inner product. -/
+lemma dataInner_rho (f f' : 𝒮 V) : V.dataInner (V.ϱ x f) (V.ϱ x f') = V.dataInner f f' :=
+  modelInner_heisenbergOp ..
 
 /-- The vacuum: the function e (Gaussian times twisted lattice indicator) as an element of 𝒮(V). -/
 def vacElem : 𝒮 V := IsVacuum.vacElem
@@ -344,6 +374,19 @@ lemma vacuumFn_eq_prod : vacuumFn x = ∏ i : n, vacuumFn fun _ : Unit ↦ x i :
   simp [vacuumFn, prod_ite_zero, ← Complex.exp_sum, mul_sum,
     prod_mul_distrib, AddChar.map_sum_eq_prod, Circle.coe_prod]
 
+end ArithmeticModel
+
+namespace Space
+
+variable {E : Type*} [Field E] [CMType E] [WeilData E]
+  {n : Type*} [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s)
+
+/-- The Weil representation: the homomorphism from the adelic unitary group to the bounded operators
+on 𝒮(V), ω(g)c = Δ(g) ∫ c(y) ϱ(gy) vac dy, where Δ is `New.weilMultiplier`. -/
+def ω : G E s →* 𝒮 V →L[ℂ] 𝒮 V := weilRep adelicAction
+
+end Space
+
 end New
 
 /-! ## Laws of the Weil representation -/
@@ -375,10 +418,6 @@ lemma continuous_omega : Continuous fun p : G E s × 𝒮 V ↦ V.ω p.1 p.2 := 
 /-- The Weil operators intertwine the Heisenberg operators: ω(g)ϱ(x)f = ϱ(gx)ω(g)f for g in G, x
 an adelic vector and f in 𝒮(V). -/
 lemma omega_rho : V.ω g (V.ϱ x f) = V.ϱ (g.adeleMatrix *ᵥ x) (V.ω g f) := weilRep_heisenbergOp ..
-
-/-- The Heisenberg operators `ϱ x` keep the inner product. -/
-lemma dataInner_rho : V.dataInner (V.ϱ x f) (V.ϱ x f') = V.dataInner f f' :=
-  modelInner_heisenbergOp ..
 
 /-- The Weil operators `ω g` keep the inner product. -/
 lemma dataInner_omega : V.dataInner (V.ω g f) (V.ω g f') = V.dataInner f f' := modelInner_weilRep ..
@@ -974,6 +1013,19 @@ instance : FunLike (𝒮 V) (n → 𝔸 E) ℂ where
   coe f x := V.rawTheta (V.ϱ x f)
   coe_injective := V.isThetaFunctional_rawTheta.injective_apply_heisenbergOp
 
+end Space
+
+end New
+
+namespace New.Space
+
+open NumberField Matrix WeilData Filter Finset Heisenberg Fock IsVacuum Space Equiv Circle
+  Complex
+open scoped Classical
+
+variable {E : Type*} [Field E] [CMType E] [WeilArithmeticData E]
+  {n : Type*} [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s)
+
 /-! ### Local operators -/
 
 /-- The bounded bilinear map (v, f) ↦ v ⊗ f = ∫ v(y) ϱ(y)f dy, for v in the Fock space, f in
@@ -996,9 +1048,7 @@ def projOn (S : Set (FinPlace E)) : 𝒮 V →L[ℂ] 𝒮 V :=
 real vectors in Fock coordinates with measure `New.Fock.normalizedVolume`. -/
 abbrev projReal : 𝒮 V →L[ℂ] 𝒮 V := V.integrated Fock.vacVector
 
-end Space
-
-end New
+end New.Space
 
 /-!
 ## Laws of theta functions

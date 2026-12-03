@@ -181,16 +181,6 @@ lemma turnCorner_spec (p : GridPath a₀ b₀ a b) :
         simp only [turnCorner, hd, ht, Option.map_none]
         exact .inr hb
 
-/-- A row path has no down step at the end. -/
-lemma downPrefix_row (m a : ℕ) : (row m a).downPrefix = none := by
-  cases a <;> rfl
-
-/-- Scanning a row path finds no down–right corner. -/
-lemma turnCorner_row (m a : ℕ) : (row m a).turnCorner = none := by
-  induction a with
-  | zero => rfl
-  | succ a ih => simp [row, turnCorner, downPrefix_row, ih]
-
 end GridPath
 
 /-- A path from `(m, 0)` to `(0, m)` by steps up or left, through the two grids. It meets the
@@ -383,10 +373,6 @@ def nextTurnSquare (Γ : TwoGridPath m) : ℕ × ℕ := Γ.nextTurn.1
 
 /-- The path returned by the same next-turn scan. -/
 def nextTurnPath (Γ : TwoGridPath m) : TwoGridPath m := Γ.nextTurn.2
-
-/-- With both halves confined to row `m`, the scan returns the diagonal square and the last path. -/
-lemma nextTurn_last (m : ℕ) : (last m).nextTurn = ((m, m), last m) := by
-  simp [nextTurn, last, GridPath.turnCorner_row, GridPath.downPrefix_row]
 
 /-- Scanning the two halves of any path short of the last produces a valid turn. -/
 lemma nextTurn_spec (hΓ : Γ ≠ last m) : Γ.Turn Γ.nextTurnSquare Γ.nextTurnPath := by

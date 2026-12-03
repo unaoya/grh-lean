@@ -243,17 +243,6 @@ private lemma mem_of_nested_cosets_indexed {X ι : Type*} [AddCommGroup X] {U : 
     rw [← sub_add_cancel Ψ (Ψ (center a) • C)]
     exact P.add_mem h_rest (P.smul_mem (Ψ (center a)) (h_mem a (mem_insert_self a F)))
 
-open scoped Classical in
-/-- Let `U 0 ≥ U 1 ≥ …` be subgroups, so that two cosets `x + U i` are nested or disjoint. A
-function that is constant on finitely many such cosets `x + U (i x)`, `x ∈ F`, and vanishes off
-their union lies in every subspace `P` that contains their indicators. -/
-lemma mem_of_nested_cosets {X : Type*} [AddCommGroup X] {U : ℕ → AddSubgroup X} (hU : Antitone U)
-    (i : X → ℕ) (P : Submodule ℂ (X → ℂ)) (F : Finset X)
-    (h_mem : ∀ x ∈ F, (fun y : X ↦ if y - x ∈ U (i x) then (1 : ℂ) else 0) ∈ P) {Ψ : X → ℂ}
-    (h_const : ∀ x ∈ F, ∀ y : X, y - x ∈ U (i x) → Ψ y = Ψ x)
-    (h_supp : ∀ y : X, Ψ y ≠ 0 → ∃ x ∈ F, y - x ∈ U (i x)) : Ψ ∈ P :=
-  mem_of_nested_cosets_indexed hU id i P F h_mem h_const h_supp
-
 /-- Sum the distinct vectors in the orbit of `f` and divide by the cardinality of that orbit. -/
 noncomputable def finiteOrbitMean {J V : Type*} [Group J] [AddCommGroup V] [Module ℂ V]
     (ρ : Representation ℂ J V) {f : V} (hf : (Set.range fun h : J ↦ ρ h f).Finite) : V :=

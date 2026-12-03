@@ -66,7 +66,7 @@ instance : SecondCountableTopology 𝔰.besselGraph :=
   TopologicalSpace.Subtype.secondCountableTopology (SetLike.coe 𝔰.besselGraph)
 
 /-- The coordinates `(u, h) ↦ (h u, h)` on `R`, with inverse `(g, h) ↦ (h⁻¹ g, h)`. -/
-@[simps!]
+@[simps! apply_coe]
 def Shape.besselGraphChart :
     (𝔰.middleGram (1 : ℂ)).besselU × U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) ≃ₜ 𝔰.besselGraph where
   toFun q := ⟨(embedH q.2 * q.1.1, q.2), by simp [Shape.mem_besselGraph]⟩
@@ -130,7 +130,6 @@ namespace DiscreteSeries
 variable {𝔰}
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.sum in
 /-- For `s = (g, h)` in `R = besselGraph`, the element `g` lies in the Bessel subgroup
 `besselS`. -/
 @[simp]

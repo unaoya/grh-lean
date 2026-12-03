@@ -1,7 +1,7 @@
 module
 
 public import New.AutomorphicForm.SourceForms.ScalingPrimitives
-public import New.ThetaLift.Characters.LevelPrimeCharacters
+public import New.NumberTheory.Twists.LevelPrimeCharacters
 public import New.AutomorphicForm.General.UpOperator
 
 /-!

@@ -48,7 +48,7 @@ lemma zpow_smul_projectedPoincare_lift_mem_lattice
         D.targetLattice.lattice ϑ ι := by
   let : PadicPlace ι.prime := ι.place
   exact D.zpow_smul_lowerChainAtLevel_projectedPoincare_mem_integralForm h_scale s ϑ.toTameChar hϑ
-    fun ϑ' Ψ hΨ hQ ↦ (localSourceModule_spec (D := D) (p := ι.prime)).2.2 ϑ' Ψ hΨ hQ
+    fun ϑ' Ψ hΨ hQ ↦ localSourceModule_gauge (D := D) (p := ι.prime) ϑ' Ψ hΨ hQ
       φ.val hφ φ.prop
 
 open scoped NNReal ENNReal
@@ -103,7 +103,7 @@ private lemma coordinateMinorNorm_le_pow_card_of_mem
     let left : { i : S // inSet i } → V := fun i ↦ y i
     let right : { i : S // ¬inSet i } → V := fun i ↦ y i
     have h_mem : coordinateMinorNorm ι c left ≤ b := by
-      have h_eq := Matrix.maximalMinorNorm_submatrix_equiv ι (coordinateMatrix c left) f
+      have h_eq := Matrix.maximalMinorNorm_submatrix_equiv ι.iso.toRingHom (coordinateMatrix c left) f
       have h_mat : (coordinateMatrix c left).submatrix f id = coordinateMatrix c (left ∘ f) := by
         ext i j
         simp [coordinateMatrix]
@@ -117,9 +117,9 @@ private lemma coordinateMinorNorm_le_pow_card_of_mem
         (coordinateMatrix c y).submatrix (Equiv.sumCompl inSet) id := by
       ext (i | i) j <;> rfl
     rw [coordinateMinorNorm,
-      ← Matrix.maximalMinorNorm_submatrix_equiv ι (coordinateMatrix c y) (Equiv.sumCompl inSet),
+      ← Matrix.maximalMinorNorm_submatrix_equiv ι.iso.toRingHom (coordinateMatrix c y) (Equiv.sumCompl inSet),
       ← h_stack, Finset.card_cons, pow_succ']
-    exact (Matrix.maximalMinorNorm_fromRows_le ι _ _).trans (mul_le_mul' h_mem h_rest)
+    exact (Matrix.maximalMinorNorm_fromRows_le ι.iso.toRingHom _ _).trans (mul_le_mul' h_mem h_rest)
 
 /-- The full-family minor bound for projected Poincaré forms at one twist. The loss is charged
 once for each translate, including when its block of the family is empty. -/
@@ -188,7 +188,8 @@ theorem targetIndexNorm_projectedPoincare_le
     unfold coordinateMinorNorm at h_norm
     rw [h_mat, Matrix.maximalMinorNorm_smul, Fintype.card_fin] at h_norm
     have h' := NNReal.coe_le_coe.mpr h_norm
-    simpa only [NNReal.coe_mul, NNReal.coe_pow, coe_nnnorm, h_scale_norm,
+    simpa only [NNReal.coe_mul, NNReal.coe_pow, coe_nnnorm,
+      RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, h_scale_norm,
       ENNReal.coe_toNNReal_eq_toReal, targetIndexNorm, coordinateMinorNorm] using h'
   have h_log_eq : (p : ℝ) ^ primeSourceColength κ ι.prime = B.toReal := by
     rw [primeSourceColength, Real.rpow_def_of_pos hp, mul_comm (Real.log (p : ℝ)),

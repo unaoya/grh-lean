@@ -1,7 +1,7 @@
 module
 
 public import Lib.ClassField.HeckeCharacter.AlgebraicValues
-public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import Lib.PadicHodge.Characters
 public import Lib.ClassField.GaloisCohomology.PadicRepresentations
 public import Lib.GaloisRep.Pseudocharacter.SemisimpleRepresentations

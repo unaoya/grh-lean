@@ -71,7 +71,9 @@ section Projections
 open MeasureTheory Matrix Set AddChar Prod Heisenberg Rep Gf Circle Fock stdLattice _root_.Sum
   OrthogonalSum Set.Sum IsVacuum
 
-variable {E : Type*} [Field E] [CMType E] [WeilData E] {n : Type*} [Fintype n] [DecidableEq n]
+section ArithmeticProjections
+
+variable {E : Type*} [Field E] [CMType E] [WeilArithmeticData E] {n : Type*} [Fintype n] [DecidableEq n]
   {s : n → ℤˣ} (V : Space E n s) {S : Set (FinPlace E)}
   {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℂ Y] [CompleteSpace Y]
   (v : Model (realHeisenberg (realSigns E s))) (w : Model (realHeisenberg (realSigns E s)))
@@ -196,25 +198,17 @@ lemma _root_.New.mulVec_finVec {n₁ : Type*} [Fintype n₁] (m : Matrix n n₁ 
     m *ᵥ finVec y = finVec ((m.map fun a : 𝔸 E ↦ a.snd) *ᵥ y) := by
   ext i <;> simp [mulVec_eq_sum, Finset.mul_sum, mul_assoc, fst_sum, snd_sum]
 
-omit [WeilData E] in
+omit [WeilArithmeticData E] in
 /-- The finite components of the matrix of `g : G E s` form the matrix of its finite part. -/
 private lemma adeleMatrix_map_snd (g : G E s) :
     (g.adeleMatrix.map fun a : 𝔸 E ↦ a.snd) = (g.snd : Matrix n n (𝔸f E)) :=
   rfl
 
-/-- The Weil representation intertwines the finite Heisenberg operators:
-`ω g ∘ finHeisenbergOp x = finHeisenbergOp (g_f x) ∘ ω g`, where `g_f = g.snd` is the finite
-component. -/
-@[simp]
-lemma omega_finHeisenbergOp (g : G E s) (x : n → 𝔸f E) (f : 𝒮 V) :
-    V.ω g (V.finHeisenbergOp x f) = V.finHeisenbergOp (g.snd *ᵥ x) (V.ω g f) := by
-  simp [semichar, mulVec_finVec, finHeisenbergOp, omega_rho, adeleMatrix_map_snd]
-
-omit [WeilData E] in
+omit [WeilArithmeticData E] in
 @[simp]
 lemma idem_univ : idem univ = (1 : 𝔸f E) := by aesop
 
-omit [WeilData E] in
+omit [WeilArithmeticData E] in
 /-- If the finite unitary `g` lies in `GL_n(O_w)` at every place `w` of `S`, then `g x` lies in
 `integralBox n S`, the vectors that are integral at the places of `S`, exactly when `x` does. -/
 lemma _root_.New.Gf.mulVec_mem_integralBox (g : Gf E n)
@@ -303,40 +297,126 @@ lemma integrated_integrated : V.integrated v (V.integrated w f) = w 0 • V.inte
   rw [h_product v, h_restrict, h_product v f]
   exact map_smul ((adelicSum E s).tmul v) (w 0) (r f)
 
+/-- The Weil operator from a finite action intertwines `finHeisenbergOp x` with
+the finite Heisenberg operator at `g.snd *ᵥ x`. -/
+lemma omegaWithFiniteAction_finHeisenbergOp
+    (A : (finHeisenberg E n).MultiplierAction (latticeMeasure E n) finVac (Gf E n))
+    (hΔ : A.Δ = finMultiplier) (g : G E s) (x : n → 𝔸f E) (f : 𝒮 V) :
+    V.omegaWithFiniteAction A hΔ g (V.finHeisenbergOp x f) =
+      V.finHeisenbergOp (g.snd *ᵥ x) (V.omegaWithFiniteAction A hΔ g f) := by
+  have h_intertwine (y : n → 𝔸 E) :
+      V.omegaWithFiniteAction A hΔ g (V.ϱ y f) =
+        V.ϱ (g.adeleMatrix *ᵥ y) (V.omegaWithFiniteAction A hΔ g f) :=
+    weilRep_heisenbergOp (adelicActionOfFiniteAction A hΔ) g y f
+  simp [semichar, mulVec_finVec, finHeisenbergOp, h_intertwine, adeleMatrix_map_snd]
+
 /-- For g = (g_∞, g_f), ω(g)(v ⊗ f) = `New.Fock.realWeil`(g_∞)v ⊗ ω(g_f)f, where ⊗ is
 `New.Space.integrated`, `New.Fock.realWeil` is the Weil representation on Fock space, and g_∞ is
 read as a unitary matrix on the real coordinates. -/
-lemma omega_integrated (g : G E s) (v : Model (realHeisenberg (realSigns E s))) (f : 𝒮 V) :
-    V.ω g (V.integrated v f) = V.integrated (realWeil (blockU g.fst) v) (V.ω g.snd f) := by
+lemma omegaWithFiniteAction_integrated
+    (A : (finHeisenberg E n).MultiplierAction (latticeMeasure E n) finVac (Gf E n))
+    (hΔ : A.Δ = finMultiplier)
+    (g : G E s) (v : Model (realHeisenberg (realSigns E s))) (f : 𝒮 V) :
+    V.omegaWithFiniteAction A hΔ g (V.integrated v f) =
+      V.integrated (realWeil (blockU g.fst) v) (V.omegaWithFiniteAction A hΔ g.snd f) := by
   let tm (a : Model (realHeisenberg (realSigns E s))) (b : Model (finHeisenberg E n)) : 𝒮 V :=
     (adelicSum E s).tmul a b
   -- On a pure tensor `ω k` acts factor by factor, as the multiplier of `k` is a product.
   have h_tmul (k : G E s) a b :
-      V.ω k (tm a b) = tm (realWeil (blockU k.fst) a) (weilRep finAction k.snd b) :=
-    weilRep_tmul _ adelicAction (realAction _) finAction
+      V.omegaWithFiniteAction A hΔ k (tm a b) = tm (realWeil (blockU k.fst) a) (weilRep A k.snd b) :=
+    weilRep_tmul _ (adelicActionOfFiniteAction A hΔ) (realAction _) A
       -- The multiplier of `k` is the multiplier of `blockU k.fst` times that of `k.snd`.
-      (show weilMultiplier k = realMultiplier (blockU k.fst) * finMultiplier k.snd by
-        rw [realMultiplier_blockU, weilMultiplier])
+      (show weilMultiplier k = realMultiplier (blockU k.fst) * A.Δ k.snd by
+        rw [hΔ, realMultiplier_blockU, weilMultiplier])
       (adeleMatrix_mulVec_adelicSum k) a b
   have h_pure a b :
-      V.ω g (V.integrated v (tm a b)) =
-        V.integrated (realWeil (blockU g.fst) v) (V.ω g.snd (tm a b)) := by
+      V.omegaWithFiniteAction A hΔ g (V.integrated v (tm a b)) =
+        V.integrated (realWeil (blockU g.fst) v) (V.omegaWithFiniteAction A hΔ g.snd (tm a b)) := by
     have h_integrated_tm u a b : V.integrated u (tm a b) = a 0 • tm u b :=
       V.integrated_integrated u a _
     simp [h_integrated_tm, h_tmul]
   -- Both sides are bounded in `f`, so test on translates of the vacuum, which are pure tensors.
-  suffices h_comp : V.ω g ∘L V.integrated v =
-      V.integrated (realWeil (blockU g.fst) v) ∘L V.ω g.snd from DFunLike.congr_fun h_comp f
-  refine V.ext_of_vacElem 1 fun y ↦ ?_
-  have h_tensor : V.ω 1 (V.ϱ y V.vacElem) =
+  suffices h_comp : V.omegaWithFiniteAction A hΔ g ∘L V.integrated v =
+      V.integrated (realWeil (blockU g.fst) v) ∘L V.omegaWithFiniteAction A hΔ g.snd from
+    DFunLike.congr_fun h_comp f
+  refine IsVacuum.hom_ext fun y ↦ ?_
+  have h_tensor : V.ϱ y V.vacElem =
       tm (heisenbergOp ((adelicSum E s).equiv.symm y).fst IsVacuum.vacElem)
         (heisenbergOp ((adelicSum E s).equiv.symm y).snd IsVacuum.vacElem) := by
-    rw [map_one, one_apply_eq_self, vacElem, ← (adelicSum E s).tmul_vacElem]
+    rw [vacElem, ← (adelicSum E s).tmul_vacElem]
     -- `erw`: after unfolding `vacElem` the vector lies in `Model (adelicHeisenberg E s)`, which is
     -- `𝒮 V` only up to definitions.
     erw [heisenbergOp_tmul]
-  rw [h_tensor]
-  exact h_pure _ _
+  have h_test :
+      (V.omegaWithFiniteAction A hΔ g ∘L V.integrated v) (V.ϱ y V.vacElem) =
+        (V.integrated (realWeil (blockU g.fst) v) ∘L V.omegaWithFiniteAction A hΔ g.snd)
+          (V.ϱ y V.vacElem) := by
+    rw [h_tensor]
+    exact h_pure _ _
+  exact h_test
+
+/-- For a set S of finite places, P^S = `projOn S` is the operator on 𝒮(V) that averages
+ϱ_f(y) = `finHeisenbergOp y` over y in the lattice Ô^n, keeping only the components of y above S ∪
+S̄. Let g be in `G E s`, and suppose that at every place w of S the component of its finite part
+lies in GL_n(O_w) = `New.localIntGL`. Then the Weil operator ω(g) commutes with P^S. -/
+lemma omegaWithFiniteAction_projOn
+    (A : (finHeisenberg E n).MultiplierAction (latticeMeasure E n) finVac (Gf E n))
+    (hΔ : A.Δ = finMultiplier)
+    {g : G E s} (hg : ∀ w ∈ S, g.snd.atPlace w ∈ localIntGL n w) (f : 𝒮 V) :
+    V.omegaWithFiniteAction A hΔ g (V.projOn S f) =
+      V.projOn S (V.omegaWithFiniteAction A hΔ g f) := by
+  -- `g` permutes the operators in the mean: on vectors above `S ∪ S̄` it acts as its component
+  -- `k` there, which keeps the lattice and its measure.
+  let k : Gf E n := componentOn n S g.snd
+  let F (y : n → 𝔸f E) : 𝒮 V :=
+    V.finHeisenbergOp (idem S.conjClosure • y) (V.omegaWithFiniteAction A hΔ g f)
+  have hk_int (w : FinPlace E) (_ : w ∈ (univ : Set (FinPlace E))) :
+      k.atPlace w ∈ localIntGL n w := by
+    rw [atPlace_componentOn]
+    split_ifs with hw
+    · -- A place of `S.conjClosure` lies in `S` or is conjugate to a place of `S`.
+      exact hw.elim (hg w) fun hw_star ↦ atPlace_star_mem_iff.mp (hg (star w) hw_star)
+    · exact one_mem _
+  have h_lattice : (k : Matrix n n (𝔸f E)).mulVec ⁻¹' stdLattice E n = stdLattice E n := by
+    ext y
+    simpa [mem_integralBox, mem_stdLattice] using k.mulVec_mem_integralBox hk_int (x := y)
+  have h_measure : MeasurePreserving (k : Matrix n n (𝔸f E)).mulVec (latticeMeasure E n)
+      (latticeMeasure E n) := A.measurePreserving k
+  have hk_val : (k : Matrix n n (𝔸f E)) =
+      idem S.conjClosure • (g.snd : Matrix n n (𝔸f E)) + (1 - idem S.conjClosure) • 1 := rfl
+  have h_move (y : n → 𝔸f E) : (g.snd : Matrix n n (𝔸f E)) *ᵥ idem S.conjClosure • y =
+      idem S.conjClosure • (k : Matrix n n (𝔸f E)) *ᵥ y := by
+    simp [hk_val, add_mulVec, smul_mulVec, smul_smul, mul_sub, mulVec_smul, idem_mul_self]
+  calc V.omegaWithFiniteAction A hΔ g (V.projOn S f)
+      = ∫ y in stdLattice E n, F ((k : Matrix n n (𝔸f E)) *ᵥ y) ∂latticeMeasure E n :=
+        V.map_projOn _ fun y _ ↦ by rw [omegaWithFiniteAction_finHeisenbergOp, h_move]
+    _ = ∫ y in stdLattice E n, F y ∂latticeMeasure E n := by
+        rw [← h_measure.setIntegral_preimage_emb (Homeomorph.smul k).measurableEmbedding F
+          (stdLattice E n), h_lattice]
+    _ = V.projOn S (V.omegaWithFiniteAction A hΔ g f) := (V.projOn_eq_integral _).symm
+
+end ArithmeticProjections
+
+variable {E : Type*} [Field E] [CMType E] [WeilData E] {n : Type*} [Fintype n] [DecidableEq n]
+  {s : n → ℤˣ} (V : Space E n s) {S : Set (FinPlace E)}
+  {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℂ Y] [CompleteSpace Y]
+  (v : Model (realHeisenberg (realSigns E s))) (w : Model (realHeisenberg (realSigns E s)))
+  (f f' : 𝒮 V) (L : 𝒮 V →L[ℂ] Y)
+
+/-- The Weil representation intertwines the finite Heisenberg operators:
+`ω g ∘ finHeisenbergOp x = finHeisenbergOp (g_f x) ∘ ω g`, where `g_f = g.snd` is the finite
+component. -/
+@[simp]
+lemma omega_finHeisenbergOp (g : G E s) (x : n → 𝔸f E) (f : 𝒮 V) :
+    V.ω g (V.finHeisenbergOp x f) = V.finHeisenbergOp (g.snd *ᵥ x) (V.ω g f) :=
+  V.omegaWithFiniteAction_finHeisenbergOp finActionOfPrimitiveRoot rfl g x f
+
+/-- For g = (g_∞, g_f), ω(g)(v ⊗ f) = `New.Fock.realWeil`(g_∞)v ⊗ ω(g_f)f, where ⊗ is
+`New.Space.integrated`, `New.Fock.realWeil` is the Weil representation on Fock space, and g_∞ is
+read as a unitary matrix on the real coordinates. -/
+lemma omega_integrated (g : G E s) (v : Model (realHeisenberg (realSigns E s))) (f : 𝒮 V) :
+    V.ω g (V.integrated v f) = V.integrated (realWeil (blockU g.fst) v) (V.ω g.snd f) :=
+  V.omegaWithFiniteAction_integrated finActionOfPrimitiveRoot rfl g v f
 
 /-- The projection ⟨vac, f⟩ vac on the vacuum is the projection above all finite places followed
 by the real vacuum projection. -/
@@ -558,35 +638,8 @@ lemma projOn_projOn (f : 𝒮 V) : V.projOn S (V.projOn S f) = V.projOn S f := b
 S̄. Let g be in `G E s`, and suppose that at every place w of S the component of its finite part
 lies in GL_n(O_w) = `New.localIntGL`. Then the Weil operator ω(g) commutes with P^S. -/
 lemma omega_projOn {g : G E s} (hg : ∀ w ∈ S, g.snd.atPlace w ∈ localIntGL n w) (f : 𝒮 V) :
-    V.ω g (V.projOn S f) = V.projOn S (V.ω g f) := by
-  -- `g` permutes the operators in the mean: on vectors above `S ∪ S̄` it acts as its component
-  -- `k` there, which keeps the lattice and its measure.
-  let k : Gf E n := componentOn n S g.snd
-  let F (y : n → 𝔸f E) : 𝒮 V := V.finHeisenbergOp (idem S.conjClosure • y) (V.ω g f)
-  have hk_int (w : FinPlace E) (_ : w ∈ (univ : Set (FinPlace E))) :
-      k.atPlace w ∈ localIntGL n w := by
-    rw [atPlace_componentOn]
-    split_ifs with hw
-    · -- A place of `S.conjClosure` lies in `S` or is conjugate to a place of `S`.
-      exact hw.elim (hg w) fun hw_star ↦ atPlace_star_mem_iff.mp (hg (star w) hw_star)
-    · exact one_mem _
-  have h_lattice : (k : Matrix n n (𝔸f E)).mulVec ⁻¹' stdLattice E n = stdLattice E n := by
-    ext y
-    simpa [mem_integralBox, mem_stdLattice] using k.mulVec_mem_integralBox hk_int (x := y)
-  have h_measure : MeasurePreserving (k : Matrix n n (𝔸f E)).mulVec (latticeMeasure E n)
-      (latticeMeasure E n) := finAction.measurePreserving k
-  have hk_val : (k : Matrix n n (𝔸f E)) =
-      idem S.conjClosure • (g.snd : Matrix n n (𝔸f E)) + (1 - idem S.conjClosure) • 1 := rfl
-  have h_move (y : n → 𝔸f E) : (g.snd : Matrix n n (𝔸f E)) *ᵥ idem S.conjClosure • y =
-      idem S.conjClosure • (k : Matrix n n (𝔸f E)) *ᵥ y := by
-    simp [hk_val, add_mulVec, smul_mulVec, smul_smul, mul_sub, mulVec_smul, idem_mul_self]
-  calc V.ω g (V.projOn S f)
-      = ∫ y in stdLattice E n, F ((k : Matrix n n (𝔸f E)) *ᵥ y) ∂latticeMeasure E n :=
-        V.map_projOn _ fun y _ ↦ by rw [omega_finHeisenbergOp, h_move]
-    _ = ∫ y in stdLattice E n, F y ∂latticeMeasure E n := by
-        rw [← h_measure.setIntegral_preimage_emb (Homeomorph.smul k).measurableEmbedding F
-          (stdLattice E n), h_lattice]
-    _ = V.projOn S (V.ω g f) := (V.projOn_eq_integral (V.ω g f)).symm
+    V.ω g (V.projOn S f) = V.projOn S (V.ω g f) :=
+  V.omegaWithFiniteAction_projOn finActionOfPrimitiveRoot rfl hg f
 
 /-- Let P^S = `projOn S` be the operator on 𝒮(V) that averages the finite Heisenberg operators
 ϱ_f(y) = `finHeisenbergOp y` over y in Ô^n, keeping only the components of y above S ∪

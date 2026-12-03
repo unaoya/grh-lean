@@ -1,6 +1,6 @@
 module
 
-public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 import Lib.Adelic.Unitary.NegativeSignCounts
 
 /-!

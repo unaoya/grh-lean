@@ -507,32 +507,6 @@ lemma IsFillingData.stepSumFiberPairing_spec (hF : S.IsFillingData T F)
   · simp only [pair_inv _ _ k hk]
   · simp only [pair_eq _ _ e he, ENNReal.ofReal]
 
-omit [S.HasLevelAndSizeBounds] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] [T.StarStable] P in
-lemma preimage_evalPlaces_mem_nhds_zero {U : Set (LocProd T)} (hU : U ∈ 𝓝 0) :
-    evalPlaces T ⁻¹' U ∈ 𝓝 (0 : 𝔸f E) :=
-  (continuous_evalPlaces T).tendsto' 0 0 (map_zero _) hU
-
-omit [S.HasLevelAndSizeBounds] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] [T.StarStable] P in
-/-- The least positive natural multiplier whose diagonal image belongs to `U`. -/
-noncomputable def localMultiplier {U : Set (LocProd T)} (hU : U ∈ 𝓝 0) : (LocProd T)ˣ :=
-  let h_near := preimage_evalPlaces_mem_nhds_zero hU
-  let hK := isCompact_singleton (x := (1 : 𝔸f E))
-  let N := minimumCompactMultiplier E hK h_near
-  let h_ne := (minimumCompactMultiplier_spec E hK h_near).1
-  (Units.mk0 (N : E) (Nat.cast_ne_zero.mpr h_ne)).map
-    ((evalPlaces T).comp (algebraMap E (𝔸f E))).toMonoidHom
-
-omit [S.HasLevelAndSizeBounds] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] [T.StarStable] P in
-lemma localMultiplier_mem {U : Set (LocProd T)} (hU : U ∈ 𝓝 0) :
-    (localMultiplier hU : LocProd T) ∈ U := by
-  let h_near := preimage_evalPlaces_mem_nhds_zero hU
-  let hK := isCompact_singleton (x := (1 : 𝔸f E))
-  let N := minimumCompactMultiplier E hK h_near
-  have h_mem := (minimumCompactMultiplier_spec E hK h_near).2 1 (mem_singleton 1)
-  change evalPlaces T ((N : 𝔸f E) • (1 : 𝔸f E)) ∈ U at h_mem
-  change evalPlaces T (algebraMap E (𝔸f E) (N : E)) ∈ U
-  simpa only [smul_eq_mul, mul_one, map_natCast] using h_mem
-
 omit [S.HasLevelAndSizeBounds] [Fact (↑S.ideleM⁻¹ ∈ integralOff T)] in
 /-- Let `Z` be a group between the congruence group `F.congruenceSubgroup` and the integral
 isometries, `R` a matrix and `ω p` finitely many heads. The fiber pairing

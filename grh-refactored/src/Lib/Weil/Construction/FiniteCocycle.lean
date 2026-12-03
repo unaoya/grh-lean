@@ -21,8 +21,8 @@ The double integral in the resulting cocycle is a finite Gauss sum, and the cocy
 * `New.finAction`: the same action with cocycle `1`, as used for the adelic Weil representation.
 
 Notions from other files:
-* `New.WeilData`: Weil data on a CM field E: ȷ in E with ȷ = −ȷ̄, a finite idele α for which Ô is
-  self-dual under (z, u) ↦ ψ_f(ȷαᾱzu), and a splitting character υ.
+* `New.WeilArithmeticData`: arithmetic data on a CM field E: ȷ in E with ȷ = −ȷ̄, a finite idele α
+  for which Ô is self-dual under (z, u) ↦ ψ_f(ȷαᾱzu), and a splitting character υ.
 * `New.Heisenberg.IsVacuum`: a vacuum for β and μ is a continuous, integrable, even, real function e
   with e(0) = 1 and ∫ e(z)e(x−y−z)β(z,y)β(z+y,x) dμ(z) = e(y)e(x).
 * `New.Heisenberg.MultiplierAction`: an action of G on W that preserves β and μ. It comes with a
@@ -58,7 +58,7 @@ open MeasureTheory Matrix NumberField Submodule Set Function
 universe u_1 u_2
 
 variable {E : Type u_1} {ι : Type u_2} [Field E] [CMType E]
-  [WeilData E] [Fintype ι] [DecidableEq ι]
+  [WeilArithmeticData E] [Fintype ι] [DecidableEq ι]
 
 /-- The matrix action of the finite unitary group on the finite Heisenberg datum (β x y = ψ₀(y*
 x / 2); vacuum `finVac` = ψ₀(c₀ x* x / 2) on Ô^ι and `0` off it; `latticeMeasure` the Haar measure
@@ -279,7 +279,7 @@ section FiniteCocycleTrivial
 
 open Complex NumberField Gf ComplexOrder WeilData AddChar Weil Heisenberg IsVacuum
 
-variable {E ι : Type*} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [WeilData E]
+variable {E ι : Type*} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [WeilArithmeticData E]
 
 /-- The finite cocycle is `1` at `(g, s)` when `s` lies in the stabiliser `New.stdLevel` of the
 standard lattice. -/
@@ -355,8 +355,12 @@ lemma exists_finMultiplier_eq_neg_pow {w : FinPlace E} (hw : star w = w) {r : �
 `4`. Let `Q` be a finite `Ô E`-module killed by `idem (star {w})ᶜ`, the idempotent that is `1` off
 `w = star w` and `0` at it. Let `γ` be hermitian-quadratic modulo the kernel of the character
 `selfDualAddChar E`. If `‖c‖ = 1` and `c * (-r) ^ k` is the Gauss sum of `γ` times `(-r) ^ m`,
-then `c = 1`. -/
-lemma eq_one_of_gauss_sum_of_inert {w : FinPlace E} (hw : star w = w) {Q : Type*}
+then `c = 1`. The unit `ε` of norm `-1` conjugates the sum, and
+multiplication by the skew fourth root `i` organizes it into orbits of length four. -/
+lemma eq_one_of_gauss_sum_of_inert
+    (ε : (Ô E)ˣ) (hε : star ε.val.val * ε.val.val = (-1 : 𝔸f E))
+    (i : 𝓞 E) (hi_sq : i * i = -1) (hi_star : star i = -i)
+    {w : FinPlace E} (hw : star w = w) {Q : Type*}
     [AddCommGroup Q] [Module (Ô E) Q] [Fintype Q] {γ : Q → 𝔸f E}
     (h_smul : ∀ (t : Ô E) (q : Q),
       selfDualAddChar E (γ (t • q)) = selfDualAddChar E (star (t : 𝔸f E) * t * γ q))
@@ -364,12 +368,12 @@ lemma eq_one_of_gauss_sum_of_inert {w : FinPlace E} (hw : star w = w) {Q : Type*
     {r : ℕ} (hr_sq : r ^ 2 = w.q) (hr_mod : r % 4 = 3) {k m : ℕ} {c : ℂ} (hc : ‖c‖ = 1)
     (h_eq : c * (-(r : ℂ)) ^ k = (∑ q : Q, selfDualAddChar E (γ q)) * (-(r : ℂ)) ^ m) :
     c = 1 := by
-  -- The sum is real: scaling by `normNegOne`, a unit of norm `-1`, permutes `Q` and conjugates the
+  -- The sum is real: scaling by `ε`, a unit of norm `-1`, permutes `Q` and conjugates the
   -- terms.
   have h_real : star (∑ q : Q, selfDualAddChar E (γ q)) = ∑ q : Q, selfDualAddChar E (γ q) := by
-    simpa [h_smul, map_neg_eq_inv, inv_eq_conj, norm_selfDualAddChar, star_normNegOne_mul_self]
+    simpa [h_smul, map_neg_eq_inv, inv_eq_conj, norm_selfDualAddChar, hε]
       using
-      (normNegOne (E := E)).isUnit.smul_bijective.sum_comp (selfDualAddChar E ∘ γ)
+      ε.isUnit.smul_bijective.sum_comp (selfDualAddChar E ∘ γ)
   -- `Q` has no `2`-torsion: `t - 2` is `-2` at `w`, `-1` elsewhere, and `w.q = r ^ 2` is odd.
   let t : Ô E := ⟨idem (star {w})ᶜ, idem_mem_Ô _⟩
   have h_unit : IsUnit (t - 1 - 1) := by
@@ -386,9 +390,6 @@ lemma eq_one_of_gauss_sum_of_inert {w : FinPlace E} (hw : star w = w) {Q : Type*
     h_unit.smul_eq_zero.1 (by simpa [t, h_kill, sub_smul, sub_eq_zero] using hq)
   -- Multiplication by `i` has square `-1` and norm `1`, so it preserves the terms of the sum. Its
   -- orbits off `0` have four points, so `eq_one_of_apply_apply_eq_neg` applies.
-  obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
-  let i := HasPrimitiveRoot5040.fourthRoot hζ.toInteger
-  obtain ⟨hi_sq, hi_star⟩ : i * i = -1 ∧ star i = -i := HasPrimitiveRoot5040.fourthRoot_spec hζ.toInteger_isPrimitiveRoot
   let rot (q : Q) : Q := algebraMap (𝓞 E) (Ô E) i • q
   have h_rot_term (q : Q) : selfDualAddChar E (γ (rot q)) = selfDualAddChar E (γ q) := by
     simp [rot, h_smul, ← map_mul, ← coe_star_ringOfIntegers, hi_sq, hi_star]
@@ -406,8 +407,13 @@ every `g`, so that the proof may argue on generators. Forming that subgroup need
 `New.stdLattice.finProjAction_cocycle_eq_one_of_mem`, since `1` lies in `New.stdLevel`.
 
 A special case of the splitting of the Weil representation over unitary groups (Kudla) at the finite
-places, for one explicit normalisation on the finite vacuum. -/
-lemma mem_cocycleRadical ⦃s : Gf E ι⦄ :
+places, for one explicit normalisation on the finite vacuum. At each place fixed by
+conjugation the residue size is the square of an integer congruent to `3` modulo `4`. -/
+lemma mem_cocycleRadical
+    (ε : (Ô E)ˣ) (hε : star ε.val.val * ε.val.val = (-1 : 𝔸f E))
+    (i : 𝓞 E) (hi_sq : i * i = -1) (hi_star : star i = -i)
+    (h_inert : ∀ w : FinPlace E, star w = w → ∃ r : ℕ, r ^ 2 = w.q ∧ r % 4 = 3)
+    ⦃s : Gf E ι⦄ :
     s ∈ cocycleRadical finProjAction.2 (finProjAction_cocycle_eq_one_of_mem (by simp)) := by
   -- A subgroup that contains `stdLevel E ι` and, for every `w`, the elements supported on `w` and
   -- `star w` is the whole group. For such `s` the cocycle has absolute value `1`, and its phase
@@ -459,19 +465,39 @@ lemma mem_cocycleRadical ⦃s : Gf E ι⦄ :
         h_quot.symm
     exact (eq_coe_norm_of_nonneg h_nonneg).trans (mod_cast norm_cocycle_eq_one (a * b) s)
   -- Inert place: `w.q = r ^ 2` with `-r ≡ 1` modulo `4`, and the multipliers are powers of `-r`.
-  obtain ⟨r, hr_sq, hr_mod⟩ := HasPrimitiveRoot5040.exists_sq_eq_q_of_inert (w := w) hw
+  obtain ⟨r, hr_sq, hr_mod⟩ := h_inert w hw
   obtain ⟨k₁, hk₁⟩ := exists_finMultiplier_eq_neg_pow hw hr_sq (inv_mem hs)
   obtain ⟨k₂, hk₂⟩ := exists_finMultiplier_eq_neg_pow hw hr_sq (mul_mem ha hs)
   obtain ⟨m, hm⟩ := exists_finMultiplier_eq_neg_pow hw hr_sq ha
   rw [hk₁, hk₂, hm, mul_assoc, ← pow_add] at h_sum
-  exact eq_one_of_gauss_sum_of_inert hw (fun t q ↦ (h_smul t q).1) h_kill hr_sq hr_mod
+  exact eq_one_of_gauss_sum_of_inert ε hε i hi_sq hi_star hw (fun t q ↦ (h_smul t q).1) h_kill hr_sq hr_mod
     (norm_cocycle_eq_one (a * b) s) h_sum
 
 /-- The matrix action of the finite adelic unitary group on the finite Heisenberg datum with
-multiplier `New.finMultiplier`, together with the fact that its cocycle is identically 1. -/
-def _root_.New.finAction : (finHeisenberg E ι).MultiplierAction (latticeMeasure E ι) finVac
-  (Gf E ι) :=
-  { finProjAction.2 with cocycle g _ := mem_cocycleRadical g }
+multiplier `New.finMultiplier`. The norm `-1` unit, the skew fourth root and the
+residue cardinalities at the conjugation-fixed places make the cocycle identically `1`. -/
+def _root_.New.finAction
+    (ε : (Ô E)ˣ) (hε : star ε.val.val * ε.val.val = (-1 : 𝔸f E))
+    (i : 𝓞 E) (hi_sq : i * i = -1) (hi_star : star i = -i)
+    (h_inert : ∀ w : FinPlace E, star w = w → ∃ r : ℕ, r ^ 2 = w.q ∧ r % 4 = 3) :
+    (finHeisenberg E ι).MultiplierAction (latticeMeasure E ι) finVac (Gf E ι) :=
+  { finProjAction.2 with cocycle g _ := mem_cocycleRadical ε hε i hi_sq hi_star h_inert g }
+
+/-- Over a CM field with a primitive 5040th root of unity, the standard arithmetic
+constructions supply the three inputs needed for the finite cocycle. -/
+lemma mem_cocycleRadical_of_primitiveRoot [HasPrimitiveRoot5040 E] ⦃s : Gf E ι⦄ :
+    s ∈ cocycleRadical finProjAction.2 (finProjAction_cocycle_eq_one_of_mem (by simp)) := by
+  obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
+  obtain ⟨hi_sq, hi_star⟩ := HasPrimitiveRoot5040.fourthRoot_spec hζ.toInteger_isPrimitiveRoot
+  exact mem_cocycleRadical normNegOne star_normNegOne_mul_self
+    (HasPrimitiveRoot5040.fourthRoot hζ.toInteger) hi_sq hi_star
+    (fun w hw ↦ HasPrimitiveRoot5040.exists_sq_eq_q_of_inert (w := w) hw) (s := s)
+
+/-- The finite action with its trivial cocycle supplied by the 5040th-root
+hypothesis. -/
+def _root_.New.finActionOfPrimitiveRoot [HasPrimitiveRoot5040 E] :
+    (finHeisenberg E ι).MultiplierAction (latticeMeasure E ι) finVac (Gf E ι) :=
+  { finProjAction.2 with cocycle g _ := mem_cocycleRadical_of_primitiveRoot g }
 
 end FiniteCocycleTrivial
 

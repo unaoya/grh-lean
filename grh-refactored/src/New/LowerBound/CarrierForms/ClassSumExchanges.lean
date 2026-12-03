@@ -348,7 +348,7 @@ namespace New.Data
 ## The third exchange
 
 The exchange identity for the spaces `W = E^{3m} ⊕ W'`, `V″` and `S`, summed over the classes of
-`E^{3m}`, equates a double class sum of kernels with the function `𝖥_i = choiceFn j i`, up to a
+`E^{3m}`, equates a double class sum of kernels with the function `𝖥_i = traceDatumCarrierPeriod j i`, up to a
 number whose modulus depends on the twist only through Hecke values and norms. Here `V″` is the
 standard definite space on `FirstFactorIndex j`. The characters are `χ' = twistedChiMPow ϑ j`,
 `ν″ = firstFactorChar ϑ j` and `ν♭ υ ^ m = carrierChar j`, where `ν♭ = ν″ / χ'` does not depend on
@@ -529,12 +529,9 @@ rows of `W_j` and the padding, times the determinants `pairedDetProd` in the row
 `renameRowsCols` place each factor in its block of rows. -/
 lemma matchedPoly_constantRows (bases : D.ShortRowBases) (i : D.RowChoice) :
     signedBlockDeterminantPoly (.refl (Fin (2 * D.m) ⊕ Fin D.m)) (signOrder j) (constantRows j i (D.shortRows (bases := bases) i)) =
-      renameRowsCols inr id (renameRowsCols inl id (paddedMinorProd j) * renameRowsCols inr id
-        (pairedDetProd
-          (fun (τ : InfinitePlace D.E) (r : D.FlatIndex) (c : Fin (2 * D.m)) ↦ .X ⟨τ, r, inl c⟩)
-          fun (τ : InfinitePlace D.E) (k : Fin D.reducedHalfGap) ↦
-            ((D.shortRows (bases := bases) i).map (Φ τ)).submatrix (i.rows τ k) id)) := by
-  simp [signOrder, signedBlockDeterminantPoly, pairedDetProd, variableMinor, ← mul_assoc, paddedMinorProd,
+      renameRowsCols inr id (carrierTracePolynomial j bases i) := by
+  simp [signOrder, signedBlockDeterminantPoly, carrierTracePolynomial, carrierClassMinorProduct,
+    pairedDetProd, variableMinor, ← mul_assoc, paddedMinorProd,
     prod_sigma,
     AlgHom.map_det, Matrix.map, ← Finset.prod_mul_distrib, negIndex, constantRows, regroupEquiv]
   -- What is left: the exponent of the negative minor, the positive minors of `paddedMinorProd`, and
@@ -560,20 +557,18 @@ and `carrierChar j`, which does not depend on `ϑ`. Its polynomial is the produc
 `paddedMinorProd j` on the first three summands times the determinants on `W♭` formed with the rows
 of `i`. Its finite datum, on matrices modulo `D.twistModulus ϑ 2 = ϖ² Q` (`Q` the product of the
 places of `ϑ`), is `ψ^inv_Λ = invariantTraceChar ϑ j Λ`, the sum of the translates of the additive
-character `ψ_Λ = traceChar Λ` under `GL_{3m}(𝒪/ϖ²)`. The function `choiceFn j i` is the same
+character `ψ_Λ = traceChar Λ` under `GL_{3m}(𝒪/ϖ²)`. The function `traceDatumCarrierPeriod j i` is the same
 integral with the datum `ψ_Λ` modulo `ϖ²`, and the left side is `#GL_{3m}(𝒪/ϖ²)` times it: the
-carrier has full level, so every translate gives the same integral. -/
-lemma integral_carrierForm_mul_eq_card_mul_choiceFn (bases : D.ShortRowBases) (i : ChoiceIndex j)
+carrier has full level, so every translate gives the same integral.
+Formerly `integral_carrierForm_mul_eq_card_mul_choiceFn`. -/
+lemma integral_carrierForm_mul_eq_card_mul_traceDatumCarrierPeriod (bases : D.ShortRowBases) (i : ChoiceIndex j)
     (g : New.G D.E (D.signsW j)) :
     ∫ x : New.G D.E (1 ⊕ᵥ -1), carrierForm D.E D.m x *
       modKernel (signedSpace D.E (1 ⊕ᵥ -1)) (enlargedSpace j) (upsilonU1 ^ D.m) (carrierChar j)
         (D.twistModulus ϑ 2) (invariantTraceChar ϑ j i.matrix)
-        (renameRowsCols inl id (paddedMinorProd j) * renameRowsCols inr id (pairedDetProd
-          (fun (τ : InfinitePlace D.E) (r : D.FlatIndex) (c : Fin (2 * D.m)) ↦ .X ⟨τ, r, inl c⟩)
-          fun (τ : InfinitePlace D.E) (k : Fin D.reducedHalfGap) ↦
-            ((D.shortRows (bases := bases) i.rowChoice).map (Φ τ)).submatrix (i.rowChoice.rows τ k) id))
+        (carrierTracePolynomial j bases i.rowChoice)
         x (enlargedPoint j i g) ∂(signedSpace D.E (1 ⊕ᵥ -1)).quotMeasure =
-      card (GL D.CarrierIndex (D.untwistedModulus 2).ResidueRing) * choiceFn (bases := bases) j i g := by
+      card (GL D.CarrierIndex (D.untwistedModulus 2).ResidueRing) * traceDatumCarrierPeriod (bases := bases) j i g := by
   obtain ⟨h_rapid, h_level⟩ :=
     (carrierForm_mem_rapidOfLevel_and_isAdelicHol D.m_even
       (isTameFor_twistedChiMPow (c := 2) j ϑ)).1 1
@@ -583,7 +578,7 @@ lemma integral_carrierForm_mul_eq_card_mul_choiceFn (bases : D.ShortRowBases) (i
     h_full (𝔪' := D.twistModulus ϑ 2) levelModulus_ideal_le (traceChar i.matrix) _ _
 
 /-- The third exchange coefficient from the two comparison steps. Its product was formerly
-written inside `exists_mul_thirdExchangeLeftSide_eq_choiceFn`. -/
+written inside `exists_mul_thirdExchangeLeftSide_eq_traceDatumCarrierPeriod`. -/
 private def thirdExchangeFactor (N : ℕ) (κ ζ c₁₂ : ℂ) : ℂ :=
   κ / ζ * (c₁₂ / N)
 
@@ -592,12 +587,13 @@ properties. First, `‖c ϑ‖ ^ 2` is `C` divided by `heckeValueProd j ϑ`, the
 pairs `(ν, z)` of `exchangePair j` of the squared `L`-values at `1, …, z` of `(ν ϑ ^ (± 1))⁻¹`,
 without the factors at the chosen places and `ϑ.Q`, and of powers of the norms of these places.
 Second, for every choice `i : ChoiceIndex j` and every point `g` of the adelic unitary group of
-`W_j = D.spaceW j`, the product of `c ϑ` and `thirdExchangeLeftSide ϑ j i g` is `choiceFn j i g`,
-the integral of the carrier `carrierForm` against a theta kernel. -/
-lemma exists_mul_thirdExchangeLeftSide_eq_choiceFn (bases : D.ShortRowBases) : ∃ (C : ℂ) (c : D.Twist → ℂ), ∀ ϑ : D.Twist,
+`W_j = D.spaceW j`, the product of `c ϑ` and `thirdExchangeLeftSide ϑ j i g` is `traceDatumCarrierPeriod j i g`,
+the integral of the carrier `carrierForm` against a theta kernel.
+Formerly `exists_mul_thirdExchangeLeftSide_eq_choiceFn`. -/
+lemma exists_mul_thirdExchangeLeftSide_eq_traceDatumCarrierPeriod (bases : D.ShortRowBases) : ∃ (C : ℂ) (c : D.Twist → ℂ), ∀ ϑ : D.Twist,
     ‖c ϑ‖ ^ 2 = C / heckeValueProd j ϑ ∧
     ∀ (i : ChoiceIndex j) (g : New.G D.E (D.signsW j)),
-      c ϑ * thirdExchangeLeftSide (bases := bases) ϑ j i g = choiceFn (bases := bases) j i g := by
+      c ϑ * thirdExchangeLeftSide (bases := bases) ϑ j i g = traceDatumCarrierPeriod (bases := bases) j i g := by
   -- Apply `exists_classSum_eq_thetaIntegral_up_to_scale` to `W = E^{3m} ⊕ W'`, `V″` and the space
   -- of signature `(2m, m)`, and sum it over the classes of `E^{3m}`;
   -- `exists_mul_stdClassSum_eq_carrierForm` turns the square kernel of the latter space into the
@@ -640,12 +636,12 @@ lemma exists_mul_thirdExchangeLeftSide_eq_choiceFn (bases : D.ShortRowBases) : �
           twistedChiMPow_inv_mul_upsilonU1_pow, twistedChiMPow_mul_upsilonU1_pow]
   · have hN : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.2 card_ne_zero
     suffices h_mul : c₃ ϑ * c₁₂ (h_tame ϑ) * thirdExchangeLeftSide (bases := bases) ϑ j i g =
-        N * choiceFn (bases := bases) j i g by
+        N * traceDatumCarrierPeriod (bases := bases) j i g by
       calc
         _ = c₃ ϑ * (c₁₂ (h_tame ϑ) / N) * thirdExchangeLeftSide (bases := bases) ϑ j i g := rfl
         _ = _ := by
           simp only [← mul_div_assoc, div_mul_eq_mul_div, h_mul, mul_div_cancel_left₀ _ hN]
-    rw [← integral_carrierForm_mul_eq_card_mul_choiceFn (bases := bases) ϑ]
+    rw [← integral_carrierForm_mul_eq_card_mul_traceDatumCarrierPeriod (bases := bases) ϑ]
     refine mul_stdClassSum_eq_integral_mul_modKernel _ (enlargedSpace j) (h_tame ϑ).1
       (h_carrier (h_tame ϑ))
       (invariantTraceChar_mul ϑ j i.matrix) (K := thirdExchangeKernel (bases := bases) ϑ j i g) fun Φ Ψ hΦΨ h' ↦ ?_
@@ -846,22 +842,24 @@ lemma polyVector_letterPoly_mem_holomorphicData (ξ : WeylIndexFamily
   erw [realPairWeil_fockLetters, star_mulVec]
   simp [letterPoly, weylRep, ← mulVec_transpose, comp_def, conjTranspose_transpose]
 
-/-- The function `𝖥_i = choiceFn j i` on `U(W_j)` is a multiple of the theta series
-`kernelClassSum` for the trivial twist, at the level cut out by the rows of `Λ = i.matrix`. -/
-lemma exists_choiceFn_eq_mul_kernelClassSum (bases : D.ShortRowBases) (i : ChoiceIndex j) :
-    ∃ c : ℂ, choiceFn (bases := bases) j i = fun g : New.G D.E (D.signsW j) ↦
+/-- The function `𝖥_i = traceDatumCarrierPeriod j i` on `U(W_j)` is a multiple of the theta series
+`kernelClassSum` for the trivial twist, at the level cut out by the rows of `Λ = i.matrix`.
+Formerly `exists_choiceFn_eq_mul_kernelClassSum`. -/
+lemma exists_traceDatumCarrierPeriod_eq_mul_kernelClassSum (bases : D.ShortRowBases) (i : ChoiceIndex j) :
+    ∃ c : ℂ, traceDatumCarrierPeriod (bases := bases) j i = fun g : New.G D.E (D.signsW j) ↦
       c * kernelClassSum (D.descentPair (1 : D.Twist) j) (firstFactorChar (1 : D.Twist) j) i.matrix
         (.trans .inl .inl) (leftSideSeries (bases := bases) (1 : D.Twist) j i) g := by
-  obtain ⟨C, c, h_third⟩ := exists_mul_thirdExchangeLeftSide_eq_choiceFn (bases := bases) j
+  obtain ⟨C, c, h_third⟩ := exists_mul_thirdExchangeLeftSide_eq_traceDatumCarrierPeriod (bases := bases) j
   refine ⟨c 1, funext fun g ↦ ?_⟩
   rw [← (h_third 1).2 i g, thirdExchangeLeftSide_eq_kernelClassSum (bases := bases) 1 j i.matrix.one_mul]
 
-/-- For a good form `F` on `W_j`, the product of `F` with the function `choiceFn j i` on `U(W_j)`
-is automorphic of level `D.piM ^ 2` and rapidly decreasing. -/
-lemma mul_choiceFn_mem_rapidOfLevel (bases : D.ShortRowBases) (F : D.GoodForm (D.spaceW j)) (i : ChoiceIndex j) :
-    (F : New.G D.E (D.signsW j) → ℂ) * choiceFn (bases := bases) j i ∈ rapidOfLevel (D.spaceW j) (D.piM ^ 2) := by
+/-- For a good form `F` on `W_j`, the product of `F` with the function `traceDatumCarrierPeriod j i` on `U(W_j)`
+is automorphic of level `D.piM ^ 2` and rapidly decreasing.
+Formerly `mul_choiceFn_mem_rapidOfLevel`. -/
+lemma mul_traceDatumCarrierPeriod_mem_rapidOfLevel (bases : D.ShortRowBases) (F : D.GoodForm (D.spaceW j)) (i : ChoiceIndex j) :
+    (F : New.G D.E (D.signsW j) → ℂ) * traceDatumCarrierPeriod (bases := bases) j i ∈ rapidOfLevel (D.spaceW j) (D.piM ^ 2) := by
   -- `𝖥_i` is a finite combination of kernels of `(W_j, V″)` with data modulo `ϖ²`.
-  obtain ⟨c, h_series⟩ := exists_choiceFn_eq_mul_kernelClassSum (bases := bases) i
+  obtain ⟨c, h_series⟩ := exists_traceDatumCarrierPeriod_eq_mul_kernelClassSum (bases := bases) i
   simp only [h_series, kernelClassSum, classSum, finsum_eq_sum_of_fintype,
     Rat.smul_def, Finset.mul_sum, ← mul_assoc]
   refine mul_sum_mem_rapidOfLevel fun _ ↦ mul_modKernel_mem_rapidOfLevel
@@ -870,13 +868,14 @@ lemma mul_choiceFn_mem_rapidOfLevel (bases : D.ShortRowBases) (F : D.GoodForm (D
   -- The tame part of the character of the kernels is trivial off the modulus.
   exact (D.descentPair (1 : D.Twist) j).tame_eq_one v (places_levelModulus.ge.mt hv)
 
-/-- The function `choiceFn j i` on `U(W_j)` is holomorphic for the order `orderW j`, of weight
-`u″ = u - u°`. Here `u = conjHolomorphicWeight j` and `u° = kernelWeight j`. -/
-lemma isAdelicHol_choiceFn (bases : D.ShortRowBases) (i : ChoiceIndex j) :
-    IsAdelicHol (orderW j) (conjHolomorphicWeight j - kernelWeight j) (choiceFn (bases := bases) j i) := by
+/-- The function `traceDatumCarrierPeriod j i` on `U(W_j)` is holomorphic for the order `orderW j`, of weight
+`u″ = u - u°`. Here `u = conjHolomorphicWeight j` and `u° = kernelWeight j`.
+Formerly `isAdelicHol_choiceFn`. -/
+lemma isAdelicHol_traceDatumCarrierPeriod (bases : D.ShortRowBases) (i : ChoiceIndex j) :
+    IsAdelicHol (orderW j) (conjHolomorphicWeight j - kernelWeight j) (traceDatumCarrierPeriod (bases := bases) j i) := by
   -- `𝖥_i` is a finite combination of kernels of `(W_j, V″)` with polynomials in the positive
   -- letters, and each of these kernels is holomorphic.
-  obtain ⟨c, h_series⟩ := exists_choiceFn_eq_mul_kernelClassSum (bases := bases) i
+  obtain ⟨c, h_series⟩ := exists_traceDatumCarrierPeriod_eq_mul_kernelClassSum (bases := bases) i
   simp only [h_series, kernelClassSum, classSum, finsum_eq_sum_of_fintype,
     Rat.smul_def, Finset.mul_sum, ← mul_assoc]
   exact fun g ↦ .sum _ fun _ ↦ isAdelicHol_pairTheta (polyVector_letterPoly_mem_holomorphicData _) g

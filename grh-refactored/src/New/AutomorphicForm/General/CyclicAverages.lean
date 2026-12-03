@@ -48,6 +48,47 @@ lemma cyclicAverage_isIdempotentElem {A : Type*} [Ring A] [Algebra ℂ A]
     _ = cyclicAverage T m := by
       rw [h_sq, smul_smul, mul_assoc, inv_mul_cancel₀ hm, mul_one, cyclicAverage]
 
+/-- In a representation of a commutative algebra, suppose each `y w` acts with period `r w`
+and each `r w` is nonzero in the field. The common kernel of the geometric sums is the range of
+the action of `∏ w, (1 - y w)`. -/
+lemma iInf_ker_sum_pow_eq_range_of_algHom {𝕜 A V ι : Type*} [Field 𝕜] [CommRing A] [Algebra 𝕜 A]
+    [AddCommGroup V] [Module 𝕜 V] [Fintype ι] (ρ : A →ₐ[𝕜] Module.End 𝕜 V)
+    (y : ι → A) (r : ι → ℕ) (hr : ∀ w, (r w : 𝕜) ≠ 0)
+    (hy : ∀ w, ρ (y w) ^ r w = 1) :
+    ⨅ w : ι, LinearMap.ker (∑ i ∈ range (r w), ρ (y w) ^ i) =
+      (ρ (∏ w : ι, (1 - y w))).range := by
+  classical
+  let σ (w : ι) : A := ∑ i ∈ range (r w), y w ^ i
+  have h_mem (φ : V) :
+      φ ∈ ⨅ w : ι, LinearMap.ker (∑ i ∈ range (r w), ρ (y w) ^ i) ↔ ∀ w, ρ (σ w) φ = 0 := by
+    simp only [Submodule.mem_iInf, LinearMap.mem_ker, σ, map_sum, map_pow]
+  refine le_antisymm (fun φ hφ ↦ ?_) ?_
+  · -- On the common kernel, `r w - σ w` acts as multiplication by `r w`.
+    have h_scalar (s : Finset ι) :
+        ρ (∏ w ∈ s, ((r w : A) - σ w)) φ = (∏ w ∈ s, (r w : 𝕜)) • φ := by
+      induction s using cons_induction with
+      | empty => simp
+      | cons w s hw ih =>
+        have h_factor : ρ ((r w : A) - σ w) φ = (r w : 𝕜) • φ := by
+          simp [(h_mem φ).1 hφ w, Nat.cast_smul_eq_nsmul]
+        simp only [prod_cons, map_mul, Module.End.mul_apply, ih, map_smul, h_factor, ← mul_smul]
+        rw [mul_comm]
+    have h_dvd (w : ι) : 1 - y w ∣ (r w : A) - σ w := by
+      have h_sum : (r w : A) - σ w = ∑ i ∈ range (r w), (1 - y w ^ i) := by simp [σ]
+      rw [h_sum]
+      exact dvd_sum fun i _ ↦ one_sub_dvd_one_sub_pow (y w) i
+    obtain ⟨q, hq⟩ : ∏ w, (1 - y w) ∣ ∏ w, ((r w : A) - σ w) :=
+      prod_dvd_prod_of_dvd _ _ fun w _ ↦ h_dvd w
+    have h_nonzero : (∏ w, (r w : 𝕜)) ≠ 0 := prod_ne_zero_iff.2 fun w _ ↦ hr w
+    rw [← smul_mem_iff _ h_nonzero, ← h_scalar univ, hq, map_mul]
+    exact ⟨ρ q φ, (Module.End.mul_apply _ _ φ).symm⟩
+  · rintro _ ⟨ψ, rfl⟩
+    refine (h_mem _).2 fun w ↦ ?_
+    have h_zero : ρ (σ w * (1 - y w)) = 0 := by
+      rw [geom_sum_mul_neg, map_sub, map_one, map_pow, hy, sub_self]
+    rw [← Module.End.mul_apply, ← map_mul, prod_eq_mul_prod_compl w, ← mul_assoc, map_mul, h_zero,
+      zero_mul, LinearMap.zero_apply]
+
 /-- Let `π` be a complex representation of a commutative group and `z w` a finite family of
 elements with `π (z w) ^ r = 1`, where `r ≠ 0`. The vectors whose translates by `z w ^ i`,
 `0 ≤ i < r`, have sum `0` for each `w` are the image of the product of the operators `1 - z w`. -/
@@ -56,45 +97,12 @@ lemma iInf_ker_sum_pow_eq_range {G V ι : Type*} [CommGroup G] [AddCommGroup V] 
     (hz : ∀ w : ι, π (z w) ^ r = 1) :
     ⨅ w : ι, LinearMap.ker (∑ i ∈ range r, π (z w) ^ i) =
       (π.asAlgebraHom (∏ w : ι, (1 - .of ℂ G (z w)))).range := by
-  classical
-  -- Compute in the commutative group algebra, with `σ w = ∑ i < r, z w ^ i`.
-  let ρ : MonoidAlgebra ℂ G →ₐ[ℂ] Module.End ℂ V := π.asAlgebraHom
-  let y (w : ι) : MonoidAlgebra ℂ G := .of ℂ G (z w)
-  let σ (w : ι) : MonoidAlgebra ℂ G := ∑ i ∈ range r, y w ^ i
-  have h_mem (φ : V) :
-      φ ∈ ⨅ w : ι, LinearMap.ker (∑ i ∈ range r, π (z w) ^ i) ↔ ∀ w, ρ (σ w) φ = 0 := by
-    simp only [Submodule.mem_iInf, LinearMap.mem_ker, ρ, σ, y, map_sum, map_pow,
-      Representation.asAlgebraHom_of]
-  change _ = (ρ (∏ w, (1 - y w))).range
-  refine le_antisymm (fun φ hφ ↦ ?_) ?_
-  · -- On a vector killed by `σ w` the element `r - σ w` is the scalar `r`; `1 - z w` divides it.
-    have h_scalar (s : Finset ι) : ρ (∏ w ∈ s, (↑r - σ w)) φ = (r : ℂ) ^ #s • φ := by
-      induction s using cons_induction with
-      | empty => simp
-      | cons w s hw ih =>
-        have h_factor : ρ (↑r - σ w) φ = (r : ℂ) • φ := by
-          simp [(h_mem φ).1 hφ w, Nat.cast_smul_eq_nsmul]
-        simp only [prod_cons, map_mul, Module.End.mul_apply, ih, map_smul, h_factor, card_cons,
-          pow_succ, mul_smul]
-    have h_dvd (w : ι) : 1 - y w ∣ ↑r - σ w := by
-      have h_sum : ↑r - σ w = ∑ i ∈ range r, (1 - y w ^ i) := by simp [σ]
-      rw [h_sum]
-      exact dvd_sum fun i _ ↦ one_sub_dvd_one_sub_pow (y w) i
-    obtain ⟨q, hq⟩ : ∏ w, (1 - y w) ∣ ∏ w, (↑r - σ w) :=
-      prod_dvd_prod_of_dvd _ _ fun w _ ↦ h_dvd w
-    rw [← smul_mem_iff _ (pow_ne_zero _ hr), ← h_scalar univ, hq, map_mul]
-    exact ⟨ρ q φ, (Module.End.mul_apply _ _ φ).symm⟩
-  · -- `σ w * (1 - z w) = 1 - z w ^ r` acts as `0`.
-    rintro _ ⟨ψ, rfl⟩
-    refine (h_mem _).2 fun w ↦ ?_
-    have h_zero : ρ (σ w * (1 - y w)) = 0 := by
-      rw [geom_sum_mul_neg, map_sub, map_one, map_pow, Representation.asAlgebraHom_of, hz,
-        sub_self]
-    rw [← Module.End.mul_apply, ← map_mul, prod_eq_mul_prod_compl w, ← mul_assoc, map_mul, h_zero,
-      zero_mul, LinearMap.zero_apply]
+  simpa only [Representation.asAlgebraHom_of] using
+    iInf_ker_sum_pow_eq_range_of_algHom π.asAlgebraHom (fun w ↦ MonoidAlgebra.of ℂ G (z w))
+      (fun _ ↦ r) (fun _ ↦ hr) (by simpa only [Representation.asAlgebraHom_of] using hz)
 
 /-- The kernel of a product of two endomorphisms of a finite-dimensional space has dimension at most
-the sum of the dimensions of the two kernels. -/
+the sum `finrank ℂ f.ker + finrank ℂ g.ker`. -/
 lemma finrank_ker_mul_le {V : Type} [AddCommGroup V] [Module ℂ V] [Module.Finite ℂ V]
     (f g : End ℂ V) : finrank ℂ (f * g).ker ≤ finrank ℂ f.ker + finrank ℂ g.ker := by
   have h_rank : Module.rank ℂ (f.ker.comap g) ≤ Module.rank ℂ f.ker + Module.rank ℂ g.ker := by

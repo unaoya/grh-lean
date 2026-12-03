@@ -190,10 +190,6 @@ lemma CriticalPair.lowerPoint_z_of_mem (p : D.CriticalPair) {z : ℕ}
     (hz : z ∈ Set.Icc 1 p.z) : (p.lowerPoint z).z = z := by
   rw [p.lowerPoint_z, min_eq_left hz.2, max_eq_right hz.1]
 
-/-- Lowering the evaluation point keeps the negative weight at each infinite place. -/
-lemma CriticalPair.lowerPoint_negWeight (p : D.CriticalPair) (z : ℕ) (v : D.Φ) :
-    (p.lowerPoint z).negWeight v = p.negWeight v := rfl
-
 variable (D) in
 /-- The pair of the character `ν = (υ ^ (-Δ) χ) ^ n` and the integer `t`. Here
 `υ = WeilData.upsilonU1` is the splitting character on the norm-one ideles, `Δ = D.gap`, and

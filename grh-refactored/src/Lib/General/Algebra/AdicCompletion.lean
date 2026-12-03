@@ -136,6 +136,17 @@ noncomputable def valRingCp (p : ℕ) [Fact p.Prime] : Subring ℂ_[p] :=
 @[simp]
 lemma mem_valRingCp {x : ℂ_[p]} : x ∈ valRingCp p ↔ ‖x‖ ≤ 1 := Iff.rfl
 
+/-- The norm condition defining `valRingCp` is the valuation condition of `PadicComplexInt`. -/
+theorem valRingCp_eq_padicComplexInt (p : ℕ) [Fact p.Prime] :
+    valRingCp p = (PadicComplexInt p).toSubring := by
+  ext x
+  let v := (PadicComplex.valued p).v
+  rw [mem_valRingCp, ValuationSubring.mem_toSubring, PadicComplexInt,
+    Valuation.mem_valuationSubring_iff, PadicComplex.norm_eq_norm, Valuation.norm_def,
+    ← NNReal.coe_one, NNReal.coe_le_coe, ← map_one (Valuation.RankLeOne.hom' (v := v)),
+    (Valuation.RankLeOne.strictMono' (v := v)).le_iff_le, Valuation.restrict_le_one_iff]
+  simp only [map_one]
+
 @[simp]
 lemma valRingCp.algebraMap_apply (x : valRingCp p) : algebraMap (valRingCp p) ℂ_[p] x = x := rfl
 

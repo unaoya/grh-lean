@@ -22,11 +22,7 @@ lemma card_rowIndex_sum_fin : Fintype.card (D.RowIndex ⊕ Fin D.t) = D.r + D.t 
 them (natural subtraction). -/
 lemma card_filter_basisNumber {q : D.RowIndex → Prop} [DecidablePred q] (a b : ℕ)
     (hq : ∀ x : D.RowIndex, q x ↔ ↑(D.basisNumber x) ∈ Ico a b) (hb : b ≤ D.r) :
-    #{x : D.RowIndex | q x} = b - a := by
-  -- The numbering `D.basisNumber` matches the set with the interval `Ico a b` inside `Fin D.r`.
-  have h_lt : ∀ p ∈ Ico a b, p < D.r := fun p hp ↦ (mem_Ico.1 hp).right.trans_le hb
-  calc #{x : D.RowIndex | q x}
-    _ = #((Ico a b).attachFin h_lt) := card_equiv D.basisNumber (by simp [hq])
-    _ = b - a := by rw [card_attachFin, card_Ico]
+    #{x : D.RowIndex | q x} = b - a :=
+  card_filter_of_equiv_fin_mem_Ico D.basisNumber a b hq hb
 
 end New.Data

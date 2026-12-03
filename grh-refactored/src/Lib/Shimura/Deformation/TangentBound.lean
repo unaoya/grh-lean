@@ -309,14 +309,18 @@ lemma isLinear_and_pairing_eq_of_reduction :
     -- So we compare the pairings times `ringChar k`. That multiple of a class is its pull-back
     -- along the absolute Frobenius `Fr` of `T`, which factors through `ε = 0`, where `h_red`
     -- applies.
+    let : CharP (TrivSqZeroExt k k) (ringChar k) :=
+      charP_of_injective_algebraMap (algebraMap k (TrivSqZeroExt k k)).injective _
     let X : Over (Spec (CommRingCat.of k)) := Over.mk (T.hom ≫ (specOver k _).hom)
     let Fr :
         (map (sqZeroReduction k k)).obj
-          (mk (X.hom ≫ specMap (frobPow (natCast_eq_zero_of_over_charP (𝟙 _)) 1))) ⟶ T :=
+          (mk (X.hom ≫ specMap (iterateFrobenius k (ringChar k) 1))) ⟶ T :=
       homMk (absFrobenius 1 X) <| by
-        rw [absFrobenius_comm 1 X (specOver ..), ← id_comp (absFrobenius ..), comp_absFrobenius]
+        rw [absFrobenius_comm 1 X (specOver ..), ← id_comp (absFrobenius ..),
+          comp_absFrobenius, frobPow_eq_iterateFrobenius, iterateFrobenius_one]
         -- On `k[ε]` the Frobenius kills `ε`, so it factors through `k`.
-        simpa [X] using _ ≫= homEquiv.injective (by aesop (add simp CharP.cast_eq_zero))
+        simpa [X] using _ ≫= homEquiv.injective
+          (by aesop (add simp [CharP.cast_eq_zero, frobenius_def]))
     have h_frob {x : ThetaObject Y _} (y : T ⟶ x.groupScheme) :
         ringChar k • x.lineBundle.picClass.atPoint y = x.lineBundle.picClass.atPoint (Fr ≫ y) := by
       have h_lin_sys : x.lineBundle.IsLinearSystem := x.isProjEmbedding.isLinearSystem

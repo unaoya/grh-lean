@@ -85,21 +85,6 @@ lemma normSqAt_projectedPoincare_le (s : D.chosenGL) (σ : ℂ ≃+* ℂ) {φ : 
       congr 1
       ring
 
-include h_scale in
-/-- The projected lift bound with the size assumption stated as an extended supremum. -/
-lemma normSqAt_projectedPoincare_le_of_iSup_le (s : D.chosenGL) (σ : ℂ ≃+* ℂ)
-    {φ : D.RamifiedSourceForm} (B : ℝ)
-    (h_size : (⨆ g : Gf D.E (D.X 0),
-      ENNReal.ofReal (weylNormSq (σ ∘ ((φ : D.SourceForm) : D.FormX 0).val g))) ≤
-        ENNReal.ofReal (exp B)) :
-    (D.Θ 1 (D.projectedPoincareAt g₀ t₀ scale s φ)).normSqAt σ ≤
-      exp (D.mainAmount - D.m * D.totalRemainder +
-        2 * (∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p) + B + D.compositeLiftLogError +
-        log D.projectedPoincareClassFactor) :=
-  D.normSqAt_projectedPoincare_le h_scale s σ B fun g ↦
-    (ENNReal.ofReal_le_ofReal_iff (exp_nonneg _)).1 ((le_iSup (fun g : Gf D.E (D.X 0) ↦
-      ENNReal.ofReal (weylNormSq (σ ∘ ((φ : D.SourceForm) : D.FormX 0).val g))) g).trans h_size)
-
 
 /-- The class factor is at most the exponential of the numerical projection budget. -/
 lemma projectedPoincareClassFactor_le_exp : D.projectedPoincareClassFactor ≤ exp (D.x ^ 99) := by

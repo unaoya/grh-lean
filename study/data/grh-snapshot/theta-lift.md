@@ -7,17 +7,18 @@
 - `Kernel.lift`：The theta lift with datum Φ.
 - `thetaKernel`：The theta kernel of the definite pair `stdSpace E n`, `stdSpace E n'`, for characters `a`, `b` of weights `ea`, `eb` and a subgroup `K` of the finite points.
 
-### 1. 中心を直接使う New の宣言：61（主張・型に出る 42、中身だけ 19）
+### 1. 中心を直接使う New の宣言：59（主張・型に出る 40、中身だけ 19）
 
 | フォルダ | 主張・型に出る | 中身だけ |
 |---|---:|---:|
 | `ThetaLift.UpperRow` | 9 | 7 |
 | `ThetaLift.Chains` | 14 | 0 |
 | `UpperBound.Divisibility` | 5 | 7 |
-| `ThetaLift.Kernels` | 11 | 0 |
+| `ThetaLift.Kernels` | 8 | 0 |
 | `UpperBound.Seesaw` | 1 | 3 |
 | `LowerBound.AuxiliaryForms` | 1 | 1 |
 | `ThetaLift.PairLifts` | 1 | 1 |
+| `UpperBound.SpanningSignatures` | 1 | 0 |
 
 中心を使う New の定義（13。New の中で持ち上げを作る所）：
 
@@ -32,49 +33,51 @@
 | `twoKernelAction` | ThetaLift.Chains.LiftChains:146 | For a_j in `Gf E (n j)`, the operator ω(a_{2i}, a_{2i+1}) ⊗ ω(a_{2i+1}, a_{2i+2}) on the space S_{2i} ⊗ S_{2i+1}. |
 | `Kernel.conjGrowth` | ThetaLift.Kernels.KernelConjugateGrowth:23 | Data whose jet maps after all Weil translates multiply the conjugated Gram norm by at most `c`. |
 | `Kernel.raises` | ThetaLift.Kernels.KernelGauge:30 | The data `Φ` whose kernel multiplies the `p`-adic gauge by at most `c`: for all `g`, `h` and `ξ`, the gauge at `h * d'` of `jetMap (ω (g, h) Φ) ξ` is at most `max c 0` times the gauge at `g * d` of `ξ`. |
-| `LValueData.liftKernel` | ThetaLift.PairLifts.CriticalCharacterPairLift:181 | The theta kernel `New.thetaKernel` between the standard spaces of ranks `1` and `card n`, for the weight and the characters of `X`, with derivatives scaled by `1`. |
+| `LValueData.liftKernel` | ThetaLift.PairLifts.CharacterPairLift:124 | The theta kernel `New.thetaKernel` between the standard spaces of ranks `1` and `card n`, for the weight and the characters of `X`, with derivatives scaled by `1`. |
 | `chainOfTensor` | ThetaLift.UpperRow.ColumnLiftData:350 | The chain of double lifts of a form on `X_0`, as a linear function of the tensor of data. |
 | `liftKernel` | ThetaLift.UpperRow.ColumnLiftData:204 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
 | `liftAtN` | ThetaLift.UpperRow.LiftsAtLevelPrime:67 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
 
-### 2. 中心に依存する New の宣言（推移的）：266（New 全体 12066 の 2%）
+### 2. 中心に依存する New の宣言（推移的）：260（New 全体 12125 の 2%）
 
 | フォルダ（New） | 中心に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
-| `ThetaLift.PairLifts` | 65 | 168 | 39% |
-| `ThetaLift.UpperRow` | 47 | 154 | 31% |
-| `UpperBound.Divisibility` | 26 | 90 | 29% |
-| `LowerBound.AuxiliaryForms` | 24 | 364 | 7% |
+| `ThetaLift.PairLifts` | 65 | 166 | 39% |
+| `ThetaLift.UpperRow` | 46 | 153 | 30% |
+| `UpperBound.Divisibility` | 25 | 92 | 27% |
+| `LowerBound.AuxiliaryForms` | 24 | 363 | 7% |
 | `LowerBound.HeckeValues` | 21 | 67 | 31% |
 | `LowerBound.RegularFamily` | 19 | 188 | 10% |
 | `ThetaLift.Chains` | 14 | 88 | 16% |
-| `ThetaLift.Kernels` | 11 | 38 | 29% |
 | `UpperBound.Seesaw` | 11 | 105 | 10% |
-| `UpperBound.Size` | 6 | 21 | 29% |
+| `ThetaLift.Kernels` | 8 | 34 | 24% |
 | `Main` | 5 | 5 | 100% |
+| `UpperBound.Size` | 4 | 18 | 22% |
 | `OneSidedBound` | 4 | 9 | 44% |
-| `UpperBound.ProjectedPoincareLocalBounds` | 2 | 3 | 67% |
-| `UpperBound.ProjectedPoincareIndex` | 2 | 4 | 50% |
-| `UpperBound.ProjectedPoincareNorm` | 2 | 6 | 33% |
+| `UpperBound.StandardSpanningComponents` | 3 | 8 | 38% |
 | `UpperBound.ProjectedPoincareMinors` | 2 | 7 | 29% |
+| `UpperBound.ProjectedPoincareIndex` | 1 | 3 | 33% |
 | `MainInequality.MainInequality` | 1 | 1 | 100% |
+| `UpperBound.SpanningSignatures` | 1 | 10 | 10% |
 | `LowerBound.AuxiliaryFormSpanning` | 1 | 7 | 14% |
 | `UpperBound.TheoremASpanning` | 1 | 1 | 100% |
 | `LowerBound.TheoremC` | 1 | 7 | 14% |
 | `UpperBound.ProjectedPoincare` | 1 | 5 | 20% |
+| `UpperBound.ProjectedPoincareLocalBounds` | 1 | 4 | 25% |
+| `UpperBound.ProjectedPoincareNorm` | 1 | 5 | 20% |
 
 ### 3. New の中の具体的な持ち上げ
 
 | 持ち上げ | 宣言 | 場所 | 直接使う New | 推移的に依存する New | 依存する主な部品 |
 |---|---:|---:|---:|---:|---:|
-| 上界の鎖の核 | `liftKernel` | ThetaLift.UpperRow.ColumnLiftData:204 | 57 | 106 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、主不等式 |
-| 鎖 | `chain` | ThetaLift.Chains.LiftChains:55 | 19 | 73 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
-| 核の積 | `kernelProduct` | ThetaLift.Chains.LiftChains:186 | 7 | 51 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
-| 合成持ち上げ | `compositeLift` | ThetaLift.UpperRow.ColumnLiftData:355 | 16 | 30 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、主不等式 |
-| 下の鎖 | `lowerChain` | ThetaLift.LowerRow.RowChain:160 | 23 | 59 | A(a)、A(b)、下界 C、主不等式 |
-| ② の階数 1 の核 | `LValueData.liftKernel` | ThetaLift.PairLifts.CriticalCharacterPairLift:181 | 2 | 111 | ② 大きさ＝L 値、下界 C、主不等式 |
-| ② の持ち上げ | `LValueData.pairLift` | ThetaLift.PairLifts.CriticalCharacterPairLift:237 | 38 | 97 | ② 大きさ＝L 値、下界 C、主不等式 |
-| 行列式の側の持ち上げ | `DescentPair.thetaLift` | ThetaLift.DescentPair.ThetaLift:110 | 20 | 131 | ② 大きさ＝L 値、下界 C、主不等式 |
+| 上界の鎖の核 | `liftKernel` | ThetaLift.UpperRow.ColumnLiftData:204 | 58 | 102 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、主不等式 |
+| 鎖 | `chain` | ThetaLift.Chains.LiftChains:55 | 20 | 69 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
+| 核の積 | `kernelProduct` | ThetaLift.Chains.LiftChains:186 | 8 | 47 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
+| 合成持ち上げ | `compositeLift` | ThetaLift.UpperRow.ColumnLiftData:355 | 11 | 27 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、主不等式 |
+| 下の鎖 | `lowerChain` | ThetaLift.LowerRow.RowChain:160 | 25 | 60 | A(a)、A(b)、下界 C、主不等式 |
+| ② の階数 1 の核 | `LValueData.liftKernel` | ThetaLift.PairLifts.CharacterPairLift:124 | 2 | 111 | ② 大きさ＝L 値、下界 C、主不等式 |
+| ② の持ち上げ | `LValueData.pairLift` | ThetaLift.PairLifts.CharacterPairLift:180 | 38 | 97 | ② 大きさ＝L 値、下界 C、主不等式 |
+| 行列式の側の持ち上げ | `DescentPair.thetaLift` | ThetaLift.DescentPair.ThetaLift:110 | 20 | 128 | ② 大きさ＝L 値、下界 C、主不等式 |
 
 ### 4. 証明の主な部品は中心と一般論に依存するか
 
@@ -85,10 +88,10 @@
 | ② 大きさ＝L 値 | `CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq` | ○ | 18 |
 | ③ 標準データの jet | `norm_schurJet_jetSeries_le_of_charges` | — | 0 |
 | ③ の勘定 | `norm_jet_minorProd_le_of_charges` | — | 0 |
-| ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility` | ○ | 15 |
+| ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility_factorialLoss` | ○ | 15 |
 | ④ 鋭さ | `sharpnessVacuumScale_spec` | — | 0 |
 | 定理「衝突だけが失う」 | `le_divisibilityBound` | — | 0 |
-| 合成持ち上げの整除性 | `localSourceModule_spec` | ○ | 24 |
+| 合成持ち上げの整除性 | `localSourceModule_gauge` | ○ | 24 |
 | 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | ○ | 21 |
 | A(a) | `span_setOf_normSqAt_projectedPoincare_le_eq_top` | ○ | 21 |
 | A(b) | `targetIndexNorm_projectedPoincare_le` | ○ | 24 |
@@ -100,7 +103,7 @@
 
 Let `(κ, e)` go up from rank `n > 0` to rank `n' > 0` along `eb`, let `a o n` and `a o n'` be characters at the ranks `n` and `n'` of weights `ea` and `eb` (with residue-field characters `ψ o`, `ψ' o` at the finite places), let `c ≠ 0` and 
 
-これに依存する New の宣言：18。フォルダ：`UpperBound.Seesaw`（8）、`Main`（5）、`OneSidedBound`（4）、`MainInequality.MainInequality`（1）
+これに依存する New の宣言：19。フォルダ：`UpperBound.Seesaw`（8）、`Main`（5）、`OneSidedBound`（4）、`UpperBound.StandardSpanningComponents`（1）、`MainInequality.MainInequality`（1）
 
 直接使う New の宣言：`exists_unfoldStage_eq_algFormCoeff_of_sourceFn`（UpperBound.Seesaw.UnfoldingStageEvaluation:303）
 

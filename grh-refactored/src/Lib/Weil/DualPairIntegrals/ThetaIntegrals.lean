@@ -1,7 +1,7 @@
 module
 
 public import Lib.Weil.DualPair.AutomorphicFunctions
-public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import Lib.Weil.DualPair.FiniteAction
 public import Lib.Weil.DualPair.KernelDecay
 public import Lib.Weil.DualPairIntegrals.MixedModel

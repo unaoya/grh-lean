@@ -1,7 +1,7 @@
 module
 
 public import New.ThetaFunction.Galois.ConjugateTranslates
-public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.DualPair.GaloisLaw
 public import New.Setting.Data
@@ -261,7 +261,7 @@ lemma New.exp_neg_pi_div_mul_sq_le {a : ℝ} (ha : 0 < a) (t D : ℝ) :
     _ = a * D ^ 2 + t * -D - -(π / a * t ^ 2) := by field
 
 /-- If `δ ≤ 2 M`, then `√d (δ + 1)² + 3 δ ≤ 2 (2 d + 6) (M + 1)²`: the comparison of exponents in
-`New.Parameters.norm_omega_vac_le`. -/
+`New.Parameters.omegaVacuumPackingExponent_le`. -/
 lemma New.sqrt_mul_sq_add_le_of_le {d M δ : ℕ} (hδ : δ ≤ 2 * M) :
     √d * (δ + 1) ^ 2 + (δ * 2 + δ) ≤ (2 : ℕ) * ((2 * d + 6) * (M + 1) ^ 2) := by
   have h_sqrt : √d ≤ (d : ℝ) :=
@@ -356,16 +356,6 @@ lemma New.Parameters.norm_omega_vac_le_packing {P : Parameters} {s : ℕ} {n : T
   simp only [D, h_dim, omegaVacuumPackingExponent]
   push_cast
   ring
-
-/-- In a definite space, given by a hermitian matrix and a point, the values of the vacuum moved
-by the Weil operator `ω g` are bounded by `exp ((2 d + 6) (q₁ n + 1)²)`, uniformly in `g` and
-in the argument. Here `n` is the rank, `g` is a point of the adelic unitary group for the signs
-`+1`, `K = ℚ(√-d)`, and `q₁ = P.q₁ s` is the order of the root of unity that generates `P.E s`
-over `K`. -/
-lemma New.Parameters.norm_omega_vac_le {P : Parameters} {s : ℕ} {n : Type} [Fintype n]
-    [DecidableEq n] (V : Space (E P s) n 1) (g : G (P.E s) (1 : n → ℤˣ)) (y : n → 𝔸 (P.E s)) :
-    ‖V.ω g V.vacElem y‖ ≤ exp ((2 * P.d + 6) * (P.q₁ s * card n + 1) ^ 2) := by
-  exact (norm_omega_vac_le_packing V g y).trans (exp_le_exp.2 (P.omegaVacuumPackingExponent_le s _))
 
 /-- The exponent in the uniform archimedean bound for conjugates of the integral vacuum. -/
 noncomputable def New.Parameters.vacuumConjugateExponent (P : Parameters) (s rank : ℕ) : ℝ :=

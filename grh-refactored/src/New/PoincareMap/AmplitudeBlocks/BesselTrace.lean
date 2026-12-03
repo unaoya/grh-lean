@@ -102,12 +102,6 @@ finite group `S.ResidueGL`. -/
 noncomputable def reducedCharMean (s : S.ResidueGL) : ℂ := 𝔼 g : S.ResidueGL,
   S.reducedChar (g * s * g⁻¹)
 
-omit ok [WeilData E] in
-/-- The mean `ψ_U^♮` of `ψ_U` over conjugates is a class function. -/
-lemma reducedCharMean_conj (g s : S.ResidueGL) :
-    S.reducedCharMean (g * s * g⁻¹) = S.reducedCharMean s :=
-  expect_equiv (.mulRight g) (by simp) fun t _ ↦ by simp [mul_assoc]
-
 /-- Let `S` be admissible filling data over a CM field `E` with Weil data, and let `s` in
 `S.ResidueGL` be `1` above the level prime `p_j`. The trace of `r_ψ(s) = S.besselTranslate s`, the
 translation of the source by `s` twisted by the Bessel character, is `D_X ψ_U(s)`. Here

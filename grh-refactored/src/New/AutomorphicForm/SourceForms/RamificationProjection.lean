@@ -73,7 +73,8 @@ def scalingGenerator {P : Parameters} (D : Data P) (w : D.piNPlaces) : unitary (
   divStar (locIdele w (localUnitOfNatResidueNeZero w.val (D.scalingResidue w)
     (D.scalingResidue_spec w).2.1))
 
-/-- The scaling is integral and supported at the indicated conjugate pair. -/
+/-- The scaling generator is integral and has component `1` at every place
+other than `w` and its conjugate. -/
 lemma isScalingAt_scalingGenerator {P : Parameters} (D : Data P) (w : D.piNPlaces) :
     D.IsScalingAt w (D.scalingGenerator w) :=
   divStar_locIdele_mem_Ô_and_eq_one w.val _
@@ -173,10 +174,13 @@ lemma algFormCentralRep_scalingGenerator_pow {P : Parameters} (D : Data P) {j : 
   rw [coe_algFormCentralRep_apply]
   simpa using mem_levelSpace.1 φ.property ⟨_, h_mem⟩
 
+/-- On `D.SourceForm` at stage zero, the central action of `scalingGenerator w` has
+`(N - 1)`-th power equal to the identity. -/
 lemma centralRep_scalingGenerator_pow_eq_one {P : Parameters} (D : Data P) (w : D.piNPlaces) :
     D.centralRep (D.scalingGenerator w) ^ (D.N - 1) = 1 :=
   D.algFormCentralRep_scalingGenerator_pow w
 
+/-- Since `D.N` is prime, `D.N - 1` is nonzero in the complex numbers. -/
 lemma cast_N_sub_one_ne_zero {P : Parameters} (D : Data P) : (↑(D.N - 1) : ℂ) ≠ 0 :=
   Nat.cast_ne_zero.2 (Nat.sub_ne_zero_of_lt D.N_prime.one_lt)
 
@@ -221,7 +225,7 @@ private lemma ramifiedSourceProjection_isProj {P : Parameters} (D : Data P) :
           LinearMap.sub_apply, Module.End.one_apply, h_zero, sub_zero]
     exact h_fixed univ
 
-/-- Reapplying the ramified source projection does not change its image vectors. -/
+/-- The projection `q = D.ramifiedSourceProjection` satisfies `q * q = q`. -/
 lemma ramifiedSourceProjection_isIdempotentElem {P : Parameters} (D : Data P) :
     IsIdempotentElem D.ramifiedSourceProjection :=
   (ramifiedSourceProjection_isProj D).isIdempotentElem
@@ -322,6 +326,7 @@ lemma finrank_ker_one_sub_scalingGenerator_eq {P : Parameters} (D : Data P) (w :
   rw [← div_eq_inv_mul, eq_div_iff (Nat.cast_ne_zero.mpr h_index.ne'), mul_comm]
   exact h_dim
 
+/-- The product of the operators `1 - z_w` over the empty set acts as the identity. -/
 lemma ramifyingOp_empty {P : Parameters} (D : Data P) : D.ramifyingOp ∅ = 1 := by
   simp [ramifyingOp]
 
@@ -352,17 +357,6 @@ lemma finrank_ker_ramifyingOp_le_sum {P : Parameters} (D : Data P) (s : Finset D
             (∑ u ∈ s, (D.scalingRelIndex u : ℝ)⁻¹) * finrank ℂ D.SourceForm :=
           add_le_add (D.finrank_ker_one_sub_scalingGenerator_eq w).le ih
       _ = _ := by rw [sum_cons, add_mul]
-
-/-- The kernel of the ramifying operator loses at most `#s / (N - 1)` of the source dimension. -/
-lemma finrank_ker_ramifyingOp_le {P : Parameters} (D : Data P) (s : Finset D.piNPlaces) :
-    finrank ℂ (D.ramifyingOp s).ker ≤ #s * ((D.N - 1 : ℝ)⁻¹ * finrank ℂ D.SourceForm) := by
-  calc
-    _ ≤ (∑ w ∈ s, (D.scalingRelIndex w : ℝ)⁻¹) * finrank ℂ D.SourceForm :=
-      D.finrank_ker_ramifyingOp_le_sum s
-    _ ≤ (∑ _w ∈ s, (D.N - 1 : ℝ)⁻¹) * finrank ℂ D.SourceForm :=
-      mul_le_mul_of_nonneg_right
-        (sum_le_sum fun w _ ↦ D.inv_scalingRelIndex_le_inv_N_sub_one w) (Nat.cast_nonneg _)
-    _ = _ := by simp [sum_const, nsmul_eq_mul, mul_assoc]
 
 end Data
 

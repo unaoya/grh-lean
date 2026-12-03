@@ -16,7 +16,7 @@ public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import New.YoungDiagram.Indices.RowIndices
 public import Lib.General.FiniteGL.Shintani.LabelCharacters
-public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
 public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
@@ -38,13 +38,14 @@ open Ideal Seesaw
 variable {P : Parameters} (D : Data P) (ϑ : D.TameChar) (j : ℕ) {s : D.RowIndex → ℤˣ}
   (V : Space D.E D.RowIndex s) {w : FinPlace D.E}
 
-/-- The forms on V of parameter ς (`New.Data.paramW` is 2ς) that are fixed by the principal level
-`D.chosenLevel` at the chosen places above p₀, p₁, with trivial character. -/
+/-- The forms on `V` fixed by `D.chosenLevel` with trivial character, using
+`FormKernel.ofHC D.paramW s` for the parameter `D.paramW / 2` and signs `s`. -/
 abbrev PrincipalForm : Submodule ℂ (V.Form (FormKernel.ofHC D.paramW s)) :=
   V.levelFormSubmodule (FormKernel.ofHC D.paramW s) D.chosenLevel 1
 
 /-- The complex representation of 𝖦 = ∏ GL_r(𝔽_w), over the chosen places w, on the forms on V of
-principal level: an element acts through an integral lift with the given reductions. -/
+principal level: an element acts through any integral lift with the given reductions, using
+`V.formRep (typeKernel D.paramW s)`. -/
 def principalRep : Representation ℂ D.chosenGL (D.PrincipalForm V) :=
   levelRep (V.formRep (typeKernel D.paramW s)) 1 (MonoidHom.id D.chosenGL) (by simp)
 
@@ -59,7 +60,7 @@ abbrev GoodForm : Submodule ℂ (D.PrincipalForm V) :=
 abbrev TargetForm : Submodule ℂ (D.PrincipalForm (D.spaceY 0)) := D.GoodForm (D.spaceY 0)
 
 /-- The complex dimension of the space of target forms (`New.Data.TargetForm`), the good forms on
-Y₀. -/
+Y₀. The abbreviation lets the dimension estimates apply directly to `Module.finrank`. -/
 abbrev targetDim : ℕ := Module.finrank ℂ D.TargetForm
 
 end New.Data

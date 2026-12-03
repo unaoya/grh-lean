@@ -24,7 +24,7 @@ CFG = {
     "grh": dict(
         size="Data.weylNormSq_compositeLift_le", div="New.Data.exists_err_gaugeLe_compositeLift",
         t1=["New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"],
-        t3=["Parameters.norm_schurJet_jetSeries_le_of_charges", "Parameters.mem_raises_predictedDivisibility"],
+        t3=["Parameters.norm_schurJet_jetSeries_le_of_charges", "Parameters.mem_raises_predictedDivisibility_factorialLoss"],
         roots=[("A(a)", "New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top"), ("A(b)", "New.Data.targetIndexNorm_projectedPoincare_le"),
                ("B", "New.exists_few_translates_finrank_map_ge")],
         data=("New.Reduction.Data", "New.Derivatives.Field"),
@@ -39,7 +39,7 @@ CFG = {
                ("持ち上げ一本の大きさ", "New.Data.translateDatum_mem_conjGrowth"),
                ("衝突の勘定", "New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum"),
                ("①", "New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"),
-               ("③′ 持ち上げ一本", "Parameters.mem_raises_predictedDivisibility"),
+               ("③′ 持ち上げ一本", "Parameters.mem_raises_predictedDivisibility_factorialLoss"),
                ("ヤング図形", "New.Data.columnCount")]),
     "grh-compact": dict(
         size="weylNormSq_Bmu_le", div="exists_indexDvd_Bmu_divisible",

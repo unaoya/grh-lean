@@ -1,7 +1,7 @@
 module
 
-public import Lib.Weil.ExchangeCharacters.TameModulus
-public import New.ThetaLift.Characters.LiftCharacters
+public import New.NumberTheory.Twists.LiftCharacters
+public import Lib.Weil.TameAndSplittingCharacters.TameModulus
 public import New.NumberTheory.Field.WeilData
 public import New.YoungDiagram.Indices.LiftRanks
 

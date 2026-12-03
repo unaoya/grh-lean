@@ -29,7 +29,7 @@ ANCHORS = {
     "grh": [
         ("定義", "New.Data.totalRemainder"), ("定義", "New.Data.mainPrimeSum"),
         ("アルキ", "New.Data.jetSize_sub_mainPrimeSum_le"), ("アルキ", "New.Data.card_aPlaces_mul_excess_le"),
-        ("アルキ", "New.Data.weylNormSq_restrictToY_le"), ("アルキ", "New.Data.chainSize_sub_le"),
+        ("アルキ", "New.Data.weylNormSq_restrictToY_le"),
         ("アルキ", "New.Data.weylNormSq_compositeLift_le"),
         ("p進", "New.Data.gain"), ("p進", "New.Data.IsCollision"), ("p進", "New.Data.IsExceptional"),
         ("p進", "New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum"),

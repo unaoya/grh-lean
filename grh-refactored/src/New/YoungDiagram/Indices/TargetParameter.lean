@@ -1,6 +1,7 @@
 module
 
 public import New.Setting.Sizes.Magnitudes
+public import New.YoungDiagram.General.TowerWeights
 
 /-! # The target parameter of the lift tower -/
 
@@ -23,6 +24,21 @@ shifted weight `κ + (s + 1/2) Δ`. The rank `k` is even (`New.Data.k_even`). -/
 def targetParameter (v : D.Φ) (i : ℕ) : ℤ :=
   if i + 1 < D.k then D.k / 2 - 1 - i else -D.shiftedWeight (2 * (i + 1 - D.k) + 1) v
 
+/-- The standard shifted weight is `shiftedWeightAt (D.weight v) D.halfGap i`. -/
+lemma shiftedWeight_eq_shiftedWeightAt (v : D.Φ) (i : ℕ) :
+    D.shiftedWeight i v = shiftedWeightAt (D.weight v) D.halfGap i :=
+  rfl
+
+/-- The standard weight of lift `j` at `v` is `liftWeightAt (D.weight v) D.halfGap j`. -/
+lemma liftWeight_eq_liftWeightAt (v : D.Φ) (j : ℕ) :
+    D.liftWeight j v = liftWeightAt (D.weight v) D.halfGap j :=
+  rfl
+
+/-- The standard target parameter at `v` has entry `targetParameterAt D.k (D.weight v) D.halfGap i`. -/
+lemma targetParameter_eq_targetParameterAt (v : D.Φ) (i : ℕ) :
+    D.targetParameter v i = targetParameterAt D.k (D.weight v) D.halfGap i :=
+  rfl
+
 /-- A formula for entry `i` of the row parameter `D.targetParameter v`, the integer sequence
 `(k/2 - 1, k/2 - 2, …, 1 - k/2; -κ_{1/2}, -κ_{3/2}, …)` at the infinite place `v` of `E = D.E` from
 which the Harish-Chandra parameters in the chain of lifts are read off. The entries with
@@ -33,12 +49,8 @@ weight, for the weight `κ` of `v`. -/
 lemma targetParameter_eq (v : D.Φ) (i : ℕ) :
     D.targetParameter v i =
       if i + 1 < D.k then (D.k / 2 - 1 - i : ℤ) else D.halfGap - D.liftWeight (i + 2 - D.k) v := by
-  rw [targetParameter]
-  split_ifs with hi
-  · rfl
-  · rw [liftWeight, shiftedWeight, shiftedWeight, show i + 2 - D.k = i + 1 - D.k + 1 by omega]
-    push_cast
-    ring
+  simpa only [← D.targetParameter_eq_targetParameterAt, ← D.liftWeight_eq_liftWeightAt] using
+    targetParameterAt_eq D.k (D.weight v) D.halfGap i
 
 /-- The entry `D.k - 1 + a` of `D.targetParameter τ` is `D.halfGap - D.liftWeight (a + 1) τ`. -/
 lemma targetParameter_sub_one_add (τ : D.Φ) (a : ℕ) :

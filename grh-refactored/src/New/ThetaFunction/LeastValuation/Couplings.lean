@@ -1,5 +1,6 @@
 module
 
+public import New.NumberTheory.Field.PrimeScaleNorm
 public import New.ThetaFunction.LeastValuation.CoefficientBounds
 
 /-!
@@ -449,15 +450,6 @@ end couplings
 namespace CMLattice
 
 variable {d : ℕ} [PrimeSevenModEight d] (C : CMLattice d) {p : ℕ} [Fact p.Prime]
-
-/-- Let `d` be a prime `≡ 7 mod 8` (the class `PrimeSevenModEight d`). At a prime `p` inert in
-`ℚ(√-d)` (that is, `(p / d) = -1`), `ρ_p (p + 1) = 1 / (p - 1)` for
-`ρ_p = varpiValuation d p = 1 / (p² - 1)`. -/
-lemma varpiValuation_mul_add_one_of_inert (h_inert : chiK d p = -1) :
-    varpiValuation d p * (p + 1) = 1 / (p - 1) := by
-  have hp : (1 : ℝ) < p := mod_cast Fact.out (p := p.Prime).one_lt
-  rw [varpiValuation_of_inert h_inert, show (p : ℝ) ^ 2 - 1 = (p - 1) * (p + 1) by ring]
-  field_simp [sub_ne_zero.2 hp.ne']
 
 /-- Let `d` be a prime `≡ 7 mod 8` and let the prime `p` be inert in `ℚ(√-d)`, that is, the Legendre
 symbol `chiK d p = (p / d)` is `-1`. If `v(ϖ) = ρ_p = varpiValuation d p = 1 / (p² - 1)`, then

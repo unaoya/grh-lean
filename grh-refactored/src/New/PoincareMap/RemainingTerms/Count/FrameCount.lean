@@ -214,7 +214,9 @@ lemma frameImage_sub_mul_adjugate_apply_eq_zero {γ γ' : S.G E}
   rw [Matrix.sub_mul, Matrix.sub_apply, sub_eq_zero]
   simpa only [sharedIsotropicCoords, of_apply, ite_eq_left hk, hZ] using congrFun₂ h_shared i k
 
-/-- Add the skew shear on the rows of the isotropic subspace of the frame. -/
+/-- The matrix `1 + M X σ Xᴴ J` adds a term to the isotropic rows, where `X` includes
+the isotropic subspace and `J = S.ratGram`. If `σ` is skew-Hermitian,
+`frameRowShearMatrix_isometry` shows that this matrix preserves `J`. -/
 noncomputable def frameRowShearMatrix (S : BesselSeriesData E 𝔰) (σ : Matrix (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) E) :
     Matrix 𝔰.BesselIndex 𝔰.BesselIndex E :=
   let x : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ) E := inclMatrix E Sum.inl

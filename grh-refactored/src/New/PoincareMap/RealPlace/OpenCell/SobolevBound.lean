@@ -193,7 +193,7 @@ in the direction `Z'`. -/
 noncomputable def New.RealPlace.gramSectionMulLogDeriv {𝔰 : Shape}
     (Z Z' : 𝔰.FrameMatrix) (k : 𝔰.G₁) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ :=
   ((gramSection Z * k : 𝔰.G₁)⁻¹ : 𝔰.G₁) *
-    (fderiv ℝ (fun Y : 𝔰.FrameMatrix ↦ sectionMatrix Y Yᴴ) Z Z' * k)
+    (fderiv ℝ (fun Y : 𝔰.FrameMatrix ↦ gramSectionMatrixOfPair Y Yᴴ) Z Z' * k)
 
 /-- Let `8 ≤ P` and let `p` be a curve of complex matrices of size `ϱ + 1` whose derivative at `t`
 has operator norm at most `P ^ 2 / 4`. Let `Y = p t` be invertible with |ξ| < 1, ξ the last diagonal
@@ -210,11 +210,11 @@ lemma New.RealPlace.gramSectionMulLogDeriv_spec {𝔰 : Shape} {P t : ℝ}
       ‖gramSectionMulLogDeriv (p t) p' k‖ ≤ P ^ 85 := by
   have hΩ : p t ∈ 𝔰.openCell := h_cell.mem_openCell
   let D : 𝔰.FrameMatrix →L[ℝ] Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ :=
-    fderiv ℝ (fun Z ↦ sectionMatrix Z Zᴴ) (p t)
-  obtain ⟨sec_le, D_le⟩ : ‖sectionMatrix (p t) (p t)ᴴ‖ ≤ P ^ 18 ∧ ‖D‖ ≤ P ^ 25 :=
-    h_cell.norm_sectionMatrix_le (by linarith)
+    fderiv ℝ (fun Z ↦ gramSectionMatrixOfPair Z Zᴴ) (p t)
+  obtain ⟨sec_le, D_le⟩ : ‖gramSectionMatrixOfPair (p t) (p t)ᴴ‖ ≤ P ^ 18 ∧ ‖D‖ ≤ P ^ 25 :=
+    h_cell.norm_gramSectionMatrixOfPair_le (by linarith)
   have fderiv_sec : HasFDerivAt (fun Z ↦ ↑(gramSection Z)) D (p t) :=
-    (differentiableAt_sectionMatrix hΩ).hasFDerivAt.congr_of_eventuallyEq
+    (differentiableAt_gramSectionMatrixOfPair hΩ).hasFDerivAt.congr_of_eventuallyEq
       (gramSection_eventuallyEq hΩ)
   let g : 𝔰.G₁ := gramSection (p t) * k
   let g' : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ := D p' * k
@@ -602,6 +602,11 @@ lemma New.RealPlace.hasDerivWords_integral {𝔰 : Shape} {I : Type} [Fintype I]
       simp (disch := fun_prop) only [F', integral_finsetSum, integral_smul]
     _ ≤ _ := by grw [norm_sum_le, norm_smul_le, coeff_le t₀ t₀_mem]
 
+/-- The exponent in the Sobolev bound for the averaged Gram section.
+The coordinate estimate costs `550 * n ^ 2` and Schur's bound for the
+derivatives costs `4 * n ^ 2`. Their sum is bounded here by `2000 * n ^ 2`. -/
+def New.RealPlace.gramSectionSobolevExponent (n : ℕ) : ℕ := 2000 * n ^ 2
+
 /-- Let `P ≥ 8 r`, where `r = 𝔰.r` is the size of the matrices in `G₁`, and let `n = ϱ + 1`. Let `F`
 and its iterated right derivatives `V w` be Bessel functions of type `rep`, that is, bounded
 functions that transform on the left by a fixed character under the unipotent group `𝖴` and by the
@@ -613,7 +618,7 @@ complex `n × n` matrix (`FrameMatrix`) such that every `Y` within `P⁻⁶` of 
 `ϱ × ϱ` block of `Y`. Let the measurable integrable function `φ` vanish where the operator norm
 exceeds `P ^ 20`. Then the integral of `‖∫ φ y • F (γ_Z (u h)⁻¹ y)‖ ^ 2` over the `ω = (h, u)` in
 `U(κ) × 𝖴⁰` with `‖u‖ ≤ P ^ 20` (`fixerBall`), for Haar measure times
-`openCellConst * c ^ (|κ| - 1)` (`fixerMeasure`), is at most `P ^ (2000 n ^ 2) D ∫ ‖φ‖ ^ 2`. -/
+`openCellConst * c ^ (|κ| - 1)` (`fixerMeasure`), is at most `P ^ gramSectionSobolevExponent n · D · ∫ ‖φ‖ ^ 2`. -/
 theorem New.RealPlace.lintegral_gramSection_integral_le {𝔰 : Shape} {I : Type} [Fintype I]
     [DecidableEq I] {P c : ℝ} {D : ENNReal} {rep : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) →* unitaryGroup I ℂ}
     {F : 𝔰.G₁ → EuclideanSpace ℂ I} {Z : 𝔰.FrameMatrix} (hP : 8 * 𝔰.r ≤ P)
@@ -625,7 +630,7 @@ theorem New.RealPlace.lintegral_gramSection_integral_le {𝔰 : Shape} {I : Type
     ∫⁻ ω : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × (𝔰.middleGram (1 : ℂ)).besselU0 in 𝔰.fixerBall (P ^ 20),
         ‖∫ y : 𝔰.G₁, φ y • F (gramSection Z * ((ω.2 : 𝔰.G₁) * embedH ω.1)⁻¹ * y)‖ₑ ^ 2
         ∂𝔰.fixerMeasure c ≤
-      ENNReal.ofReal (P ^ (2000 * 𝔰.n ^ 2)) * D * ∫⁻ y : 𝔰.G₁, ‖φ y‖ₑ ^ 2 := by
+      ENNReal.ofReal (P ^ New.RealPlace.gramSectionSobolevExponent 𝔰.n) * D * ∫⁻ y : 𝔰.G₁, ‖φ y‖ₑ ^ 2 := by
   -- The weighted integrals of the derivatives `V w` of `F` form a family of derivatives whose
   -- first member is `g ↦ ∫ φ y • F (g y)`; apply `lintegral_gramSection_le_of_hasDerivWords`.
   have one_le_rank : (1 : ℝ) ≤ 𝔰.r := Nat.one_le_cast.2 card_pos
@@ -674,7 +679,10 @@ theorem New.RealPlace.lintegral_gramSection_integral_le {𝔰 : Shape} {I : Type
         lintegral_gramSection_le_of_hasDerivWords hP hc h_disc h_cell W_deriv (by positivity)
           letters_le (by fun_prop) W_inv schur
     _ ≤ _ := by
-      grw [← mul_assoc, ← mul_assoc, ← ENNReal.ofReal_mul (by positivity), ← pow_add,
-        show 550 * 𝔰.n ^ 2 + 2 * (2 * 𝔰.n ^ 2) ≤ 2000 * 𝔰.n ^ 2 by lia]
+      have h_exponent : 550 * 𝔰.n ^ 2 + 2 * (2 * 𝔰.n ^ 2) ≤
+          New.RealPlace.gramSectionSobolevExponent 𝔰.n := by
+        unfold New.RealPlace.gramSectionSobolevExponent
+        lia
+      grw [← mul_assoc, ← mul_assoc, ← ENNReal.ofReal_mul (by positivity), ← pow_add, h_exponent]
 
 end SobolevCell

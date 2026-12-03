@@ -179,17 +179,6 @@ lemma IsNearIsometry.mono {A : S →ₗ[ℂ] T} {ε ε' : ℝ} (hA : IsNearIsome
     IsNearIsometry A ε' :=
   fun U ↦ le_trans (by gcongr) (hA U)
 
-/-- Let `pr₀` be any endomorphism. If `pr₀ B` is almost an isometry from below in mean square, with
-an error `ε` below `1`, and the source `S` is not zero, then the range of `pr₀` is not zero. -/
-lemma IsNearIsometry.finrank_range_pos [Nontrivial S] {pr₀ : T →ₗ[ℂ] T} {B : S →ₗ[ℂ] T} {ε : ℝ}
-    (h_isom : IsNearIsometry (pr₀ ∘ₗ B) ε) (hε : ε < 1) : 0 < finrank ℂ (range pr₀) := by
-  -- Otherwise `pr₀ = 0`, and the hypothesis for the whole of `S` reads `(1 - ε) dim S ≤ 0`.
-  refine Nat.pos_of_ne_zero fun h_zero ↦ ?_
-  obtain rfl : pr₀ = 0 := range_eq_bot.1 (Submodule.finrank_eq_zero.1 h_zero)
-  have h_top : finrank ℂ S - ε * finrank ℂ S ≤ 0 := by simpa [hilbertSchmidtNorm] using h_isom ⊤
-  have h_pos : (0 : ℝ) < finrank ℂ S := by exact_mod_cast finrank_pos
-  nlinarith
-
 omit [FiniteDimensional ℂ T] in
 /-- An orthogonal projection `pr` splits `y` orthogonally: `‖y‖² = ‖pr y‖² + ‖(1 - pr) y‖²`. -/
 lemma norm_sq_eq_add_of_isSymmetricProjection {pr : T →ₗ[ℂ] T} (hpr : pr.IsSymmetricProjection)

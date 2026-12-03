@@ -57,7 +57,7 @@ local grind_pattern liftWeight_add_gap_le => D.liftWeight a τ, D.liftWeight b �
 /-- For `m ≤ j` and offset `0`, all signs at the node `(i, j)` are `+1`. -/
 lemma gridSigns_eq_one (hj : D.m ≤ j) : D.gridSigns z 0 i j = 1 := by
   funext x
-  rw [gridSigns]
+  rw [gridSigns, gridSignsOnBlocks]
   rcases D.gridBlockEquiv x with (⟨n, hn⟩ | y) | y
   · -- here `n + 1 - k ≤ m ≤ j`, so the exponent of `-1` is `2 (n + 1 - k)`
     have h_le : n + 1 - D.k ≤ j := by grind [Bool]

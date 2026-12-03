@@ -261,13 +261,6 @@ noncomputable def sharpnessVacuumConjugateBound {P : Parameters} (D : Data P) (l
   ((D.M ^ (D.f * 12) * ∏ τ : D.Φ, D.lossProduct (l τ) ^ 2 : ℕ) : ℝ) *
     exp (P.vacuumBoundConst * P.q₁ D.towerExp ^ 2) ^ card (Fin 12 × Unit)
 
-/-- The norm of each conjugate is bounded by the integer factor times the vacuum bound. -/
-lemma norm_map_sharpnessVacuumScale_le {P : Parameters} (D : Data P) (l : D.Φ → ℕ)
-    (y : Fin 12 × Unit → 𝔸f D.E) (σ : ℂ ≃+* ℂ) :
-    ‖σ (D.sharpnessVacuumScale l y)‖ ≤ D.sharpnessVacuumConjugateBound l := by
-  rw [sharpnessVacuumScale, map_mul, norm_mul, map_natCast, Complex.norm_natCast]
-  exact mul_le_mul_of_nonneg_left (norm_ringEquiv_intVacuum_le σ) (by positivity)
-
 /-- Degrees at most `2 b` give the numerical exponential bound. -/
 lemma sharpnessVacuumConjugateBound_le {P : Parameters} (D : Data P) {l : D.Φ → ℕ}
     (hl : ∀ τ : D.Φ, (l τ : ℝ) ≤ 2 * D.b) :

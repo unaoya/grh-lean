@@ -128,14 +128,6 @@ lemma IsExceptional.m_dvd_orderOf (h : D.IsExceptional p) : D.m ∣ orderOf (D.p
   · rw [show ((-p : ℤ) + 1).natAbs = p - 1 by lia] at h_dvd
     exact two_pow_dvd_right_of_dvd_mul (by lia) h_dvd h_sub
 
-/-- For an exceptional prime `p`, every prime `w` of `E` above `p` has norm `p ^ o`, where `o` is
-the order of the place named by `-p`. -/
-lemma IsExceptional.q_eq_pow_orderOf (h : D.IsExceptional p) {w : FinPlace D.E}
-    (hw : ↑p ∈ w.asIdeal) :
-    w.q = p ^ orderOf (D.placeOfInt (-p)) := by
-  rw [q_eq_pow_lcm_of_inert hw h.chiK_eq_neg_one,
-    Nat.lcm_eq_left (D.m_even.two_dvd.trans h.m_dvd_orderOf)]
-
 /-- For an exceptional prime `p`, no prime `w` of `E` above `p` is equal to its complex
 conjugate. -/
 lemma IsExceptional.star_ne (h : D.IsExceptional p) {w : FinPlace D.E} (hw : ↑p ∈ w.asIdeal) :
@@ -265,13 +257,6 @@ places whose conjugate induced prime lies in `Λ` onto the places whose induced 
 lemma IsMarked.neg_pow_mul_mem_placesInducing_iff (h : D.IsMarked Λ) {e : ℕ} (he : Odd e)
     (σ : D.Φ) :
     D.placeOfInt (-p ^ e) * σ ∈ placesInducing Λ ↔ σ ∈ placesInducingConj Λ := by
-  simp [D.inducedPlace_neg_pow_mul_of_odd h.isExceptional.chiK_eq_neg_one he]
-
-/-- For a marked set `Λ` and odd `e`, multiplication by the place named by `-p ^ e` carries the
-places whose induced prime lies in `Λ` onto the places whose conjugate induced prime lies in `Λ`. -/
-lemma IsMarked.neg_pow_mul_mem_placesInducingConj_iff (h : D.IsMarked Λ) {e : ℕ} (he : Odd e)
-    (σ : D.Φ) :
-    D.placeOfInt (-p ^ e) * σ ∈ placesInducingConj Λ ↔ σ ∈ placesInducing Λ := by
   simp [D.inducedPlace_neg_pow_mul_of_odd h.isExceptional.chiK_eq_neg_one he]
 
 /-- Let `Λ` be a marked set of primes of `E`: in particular each prime of `Λ` is induced by an

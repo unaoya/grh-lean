@@ -93,11 +93,11 @@ lemma two_mul_gap_le_abs_gridParam_sub {x y : D.GridIndex z i j}
     exact h_main h_sign.symm (by grind)
   -- The added blocks have the sign `+1`, so `x`, of sign `-1`, is a base index.
   obtain ⟨n, hx⟩ : ∃ n : Fin (D.r + z.toNat), D.gridBlockEquiv x = .inl (.inl n) := by
-    rcases hx : D.gridBlockEquiv x with (n | p) | p <;> simp_all [gridSigns]
+    rcases hx : D.gridBlockEquiv x with (n | p) | p <;> simp_all [gridSigns, gridSignsOnBlocks]
   rw [← add_sub_add_right_eq_sub _ _ ((D.gridCentres τ z).lowering (gridBlocks o i j)),
     gridParam_add_lowering, gridParam_add_lowering]
   rcases hy : D.gridBlockEquiv y with (n' | ⟨⟨l, hl⟩, b, hb⟩) | ⟨⟨l, hl⟩, b, hb⟩ <;>
-    simp only [gridSigns, hx, hy, Sum.elim_inl, Sum.elim_inr, le_abs] at h_sign h_neg ⊢
+    simp only [gridSigns, gridSignsOnBlocks, hx, hy, Sum.elim_inl, Sum.elim_inr, le_abs] at h_sign h_neg ⊢
   · -- `y` lies in the base
     have h_far : D.gap ≤ |D.targetParameter τ n - D.targetParameter τ n'| :=
       D.gap_le_abs_targetParameter_sub τ fun h_eq ↦ h_sign (by rw [h_eq])
@@ -130,7 +130,7 @@ lemma gridSigns_eq_mul_sign (hj : o + j ≤ D.m) (h_zero : o = 0 ∨ i = 0) (x :
   have h_z : z.toNat ≤ 1 := z.toNat_le
   have h_sizes : D.k + D.t + 1 ≤ D.halfGap := D.k_add_t_add_one_le_halfGap
   have h_gap : D.gap = 2 * D.halfGap := rfl
-  rw [gridParam_add_lowering, gridSigns]
+  rw [gridParam_add_lowering, gridSigns, gridSignsOnBlocks]
   rcases D.gridBlockEquiv x with (⟨n, hn⟩ | ⟨⟨l, hl⟩, b, hb⟩) | ⟨⟨l, hl⟩, b, hb⟩
   all_goals simp only [Sum.elim_inl, Sum.elim_inr, Pi.one_apply]
   · -- A base entry with number `n` lies below the down centres `l' < n + 1 - k`.

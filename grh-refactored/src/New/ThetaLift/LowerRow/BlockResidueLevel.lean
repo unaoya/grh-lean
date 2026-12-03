@@ -2,7 +2,7 @@ module
 
 public import Lib.General.Groups.BesselGroups
 public import Lib.Adelic.Unitary.ResidueData
-public import Lib.Weil.ExchangeCharacters.TameModulus
+public import Lib.Weil.TameAndSplittingCharacters.TameModulus
 
 /-!
 # Block triangular levels and characters

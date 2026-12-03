@@ -1,6 +1,7 @@
 module
 
 public import New.NumberTheory.Twists.TameCharacters
+public import New.YoungDiagram.General.TowerWeights
 
 /-!
 # Columns of the definite weights
@@ -39,8 +40,8 @@ def columnCount (τ : D.Φ) (h : ℕ) : ℕ :=
 `h = D.k`) plus the gap `D.gap`. -/
 lemma columnCount_le (τ : D.Φ) (h a : ℕ) :
     (if h = 1 then a else D.columnCount τ h) ≤
-      (if h = 1 then a else 0) + (if h = D.k then D.liftWeight 1 τ else 0) + D.gap := by
-  grind [columnCount]
+      (if h = 1 then a else 0) + (if h = D.k then D.liftWeight 1 τ else 0) + D.gap :=
+  columnCountAt_le D.k D.t D.gap (D.liftWeight 1 τ) (if τ ∈ D.aPlaces then D.a else 0) h a
 
 /-- Let `m = D.m` be the number of lifts, and let `X_m`, `Y_m` be the definite spaces of ranks `n_m`
 and `n_m - 1`. For `h < n_m` this is the number of columns of height `h` of the weight on `X_m` that
@@ -48,11 +49,21 @@ keep their height under branching to `Y_m` (see `weightY_eq`). It is `Δ / 2 −
 `Δ / 2 = D.halfGap` half the gap, if `h ≥ k` and `h ≡ k` mod `t + 1`, and `0` otherwise. -/
 def keptColumns (h : ℕ) : ℕ := if D.k ≤ h ∧ D.t + 1 ∣ h - D.k then D.reducedHalfGap else 0
 
+/-- The standard kept column count of height `h` is `keptColumnsAt D.k D.t D.halfGap h`. -/
+lemma keptColumns_eq_keptColumnsAt (h : ℕ) :
+    D.keptColumns h = keptColumnsAt D.k D.t D.halfGap h :=
+  rfl
+
 /-- The number of columns of height `h` at `τ` of the weight on `Y_m`, for `h < n_m - 1` (see
 `weightY_eq`): the kept columns of height `h`, and the columns of height `h + 1` of the weight on
 `X_m` that are not kept. -/
 def columnsY (τ : D.Φ) (h : ℕ) : ℕ :=
-  D.keptColumns h + (D.columnCount τ (h + 1) - D.keptColumns (h + 1))
+  branchingColumnsAt (D.columnCount τ) D.keptColumns h
+
+/-- The standard column count on `Y_m` comes from branching the columns on `X_m`. -/
+lemma columnsY_eq_branchingColumnsAt (τ : D.Φ) (h : ℕ) :
+    D.columnsY τ h = branchingColumnsAt (D.columnCount τ) D.keptColumns h :=
+  rfl
 
 lemma n_succ (j : ℕ) : D.n (j + 1) = D.n j + (D.t + 1) := by grind [n]
 
@@ -68,6 +79,13 @@ lemma halfGap_le_liftWeight (j : ℕ) (τ : D.Φ) :
 
 /-- The number `a_τ`: it is `a` at the places in `D.aPlaces` (the `a`-places) and `0` elsewhere. -/
 def firstRowExcess (τ : D.Φ) : ℕ := if τ ∈ D.aPlaces then D.a else 0
+
+/-- The standard number of columns of height `h` has first lift weight `D.liftWeight 1 τ`
+and long-row excess `D.firstRowExcess τ` in the general formula. -/
+lemma columnCount_eq_columnCountAt (τ : D.Φ) (h : ℕ) :
+    D.columnCount τ h =
+      columnCountAt D.k D.t D.gap (D.liftWeight 1 τ) (D.firstRowExcess τ) h :=
+  rfl
 
 lemma columnCount_one (τ : D.Φ) : D.columnCount τ 1 = D.firstRowExcess τ := by
   simp [columnCount, firstRowExcess]

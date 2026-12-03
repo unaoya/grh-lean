@@ -1,6 +1,7 @@
 module
 
 public import New.LinearAlgebra.MinorNorm
+public import New.ProductFormula.PrimePadicIso
 
 /-! # Coordinate lattices and minor norms of families -/
 
@@ -43,12 +44,12 @@ variable [Fintype I] [DecidableEq I] [Fintype J]
 /-- The norm of the largest minor using the full family. -/
 noncomputable def coordinateMinorNorm (ι : PrimePadicIso) (c : V →ₗ[ℂ] J → ℂ)
     (x : I → V) : ℝ≥0 :=
-  Matrix.maximalMinorNorm ι (coordinateMatrix c x)
+  Matrix.maximalMinorNorm ι.iso.toRingHom (coordinateMatrix c x)
 
 /-- The largest minor norm among all subfamilies, including the empty family. -/
 noncomputable def coordinateAllMinorNorm (ι : PrimePadicIso) (c : V →ₗ[ℂ] J → ℂ)
     (x : I → V) : ℝ≥0 :=
-  Matrix.allMinorNorm ι (coordinateMatrix c x)
+  Matrix.allMinorNorm ι.iso.toRingHom (coordinateMatrix c x)
 
 /-- The supremum of the full-family minor norms of finite families in the module. -/
 noncomputable def colengthNorm (ι : PrimePadicIso) (c : V →ₗ[ℂ] J → ℂ)
@@ -74,7 +75,7 @@ lemma coordinateAllMinorNorm_map_le
     (x : I → V) (hx : ∀ i, x i ∈ U) :
     coordinateAllMinorNorm ι c' (f ∘ x) ≤ coordinateAllMinorNorm ι c x := by
   obtain ⟨B, hB, hBx, h_det⟩ := Matrix.exists_integral_rows_with_det_mul_allMinorNorm_eq_one
-    ι (coordinateMatrix c x)
+    ι.iso.toRingHom (coordinateMatrix c x)
   let y (i : I) := ∑ j, B i j • x j
   have hy (i : I) : y i ∈ U := U.sum_mem fun j _ ↦ U.smul_mem _ (hx j)
   have hy_int (i : I) : y i ∈ coordinateLattice ι c :=
@@ -87,11 +88,11 @@ lemma coordinateAllMinorNorm_map_le
   have h_image : coordinateMatrix c' (fun i ↦ f (y i)) =
       B * coordinateMatrix c' (f ∘ x) := by
     simpa only [y, map_sum, map_smul, Function.comp_apply] using coordinateMatrix_sum_smul c' B (f ∘ x)
-  have h_le : ‖ι.iso B.det‖₊ * coordinateAllMinorNorm ι c' (f ∘ x) ≤ 1 := by
-    apply Matrix.nnnorm_det_mul_allMinorNorm_le_one ι hB
+  have h_le : ‖ι.iso.toRingHom B.det‖₊ * coordinateAllMinorNorm ι c' (f ∘ x) ≤ 1 := by
+    apply Matrix.nnnorm_det_mul_allMinorNorm_le_one ι.iso.toRingHom hB
     rw [← h_image]
     exact fun i j ↦ (coordinateLattice_mem_iff ι c' _).1 (hf_int i) j
-  have h_pos : 0 < ‖ι.iso B.det‖₊ := by
+  have h_pos : 0 < ‖ι.iso.toRingHom B.det‖₊ := by
     by_contra! h
     rw [le_antisymm h zero_le, zero_mul] at h_det
     exact zero_ne_one h_det
@@ -110,10 +111,10 @@ the subfamily realizing its largest minor is one of the families in the supremum
 lemma coordinateAllMinorNorm_le_colengthNorm (ι : PrimePadicIso) (c : V →ₗ[ℂ] J → ℂ)
     (M : Submodule ι.integers V) (x : I → M) :
     (coordinateAllMinorNorm ι c (fun i ↦ (x i : V)) : ℝ≥0∞) ≤ colengthNorm ι c M := by
-  obtain ⟨n, r, f, h⟩ := Matrix.exists_submatrix_norm_eq_allMinorNorm ι
+  obtain ⟨n, r, f, h⟩ := Matrix.exists_submatrix_norm_eq_allMinorNorm ι.iso.toRingHom
     (coordinateMatrix c (fun i ↦ (x i : V)))
   let y : Fin n → M := x ∘ r
-  have h_bound := Matrix.nnnorm_det_submatrix_le_maximalMinorNorm ι
+  have h_bound := Matrix.nnnorm_det_submatrix_le_maximalMinorNorm ι.iso.toRingHom
     (coordinateMatrix c (fun i ↦ (y i : V))) f
   have h' : coordinateAllMinorNorm ι c (fun i ↦ (x i : V)) ≤
       coordinateMinorNorm ι c (fun i ↦ (y i : V)) :=
@@ -142,6 +143,6 @@ lemma colengthNorm_eq_coordinateAllMinorNorm_basis (ι : PrimePadicIso)
     exact congrArg (coordinateMatrix c) (funext h_row)
   unfold coordinateMinorNorm coordinateAllMinorNorm
   rw [h_mat]
-  exact Matrix.maximalMinorNorm_mul_left_le_allMinorNorm ι h_int _
+  exact Matrix.maximalMinorNorm_mul_left_le_allMinorNorm ι.iso.toRingHom h_int _
 
 end New

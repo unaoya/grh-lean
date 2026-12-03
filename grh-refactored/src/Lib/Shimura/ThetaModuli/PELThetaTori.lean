@@ -207,15 +207,6 @@ def HasClassLaws {S : AlgebraicGeometry.Scheme} {A : CategoryTheory.Over S} [Add
     -- (c) the pairing determines the class up to its value at `0`
     c.atPoint y = c.pairing (D.β • y) y + c.atPoint 0
 
-namespace HasClassLaws
-
-variable {D : PEL E} {S : AlgebraicGeometry.Scheme} {A : CategoryTheory.Over S} [AddObj (S := S) A]
-  [ModuleObj (𝓞 E) A] {c : Pic A.left}
-
-lemma parallelogramLaw (h_laws : D.HasClassLaws c) : c.ParallelogramLaw := h_laws.1
-
-end HasClassLaws
-
 end PEL
 
 end New

@@ -10,7 +10,7 @@ public import New.AutomorphicForm.SourceForms.RamificationProjection
 public import Lib.CM.FormalGroup.PrimeNotation
 public import Lib.GLn.Dual
 public import New.YoungDiagram.General.RegularParameters.CompatibleDiagramBoxes
-public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.DualPair.GaloisLaw
 public import New.NumberTheory.Field.CyclotomicFrames
@@ -32,7 +32,7 @@ public import New.AutomorphicForm.Levels.SourceForms
 public import New.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import New.ThetaLift.Chains.Gluing
 public import Lib.GaloisRep.LocalGlobal.HeckeBaseChange
-public import Lib.Weil.ExchangeCharacters.TameModulus
+public import Lib.Weil.TameAndSplittingCharacters.TameModulus
 public import Lib.GLn.Branching.IntegralMap
 public import Lib.Weil.DualPair.LevelModulus
 public import New.AutomorphicForm.Levels.ChosenLevel

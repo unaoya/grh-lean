@@ -4,8 +4,8 @@
 
 ## 1. 名前空間の宣言
 
-- 宣言 29（定義 16、定理 13）
-- ファイル：`New.ProductFormula.TwistedLattice.Basic` 15、`New.ProductFormula.TwistedLattice.Covolume` 8、`New.ProductFormula.ProductFormula` 6
+- 宣言 28（定義 16、定理 12）
+- ファイル：`New.ProductFormula.TwistedLattice.Basic` 15、`New.ProductFormula.TwistedLattice.Covolume` 8、`New.ProductFormula.ProductFormula` 5
 - 定義：`TwistedLattice`、`·Coord`、`·CovolumeLe`、`·IsAllowed`、`·Space`、`·conjCoord`、`·coord`、`·ctorIdx`、`·fintypeCoord`、`·gramMatrix`、`·innerProductSpace`、`·lattice`、`·lift`、`·normSqAt`、`·normedAddCommGroup`、`·volume`
 
 ## 2. 名前空間の定理（行の順）
@@ -20,13 +20,12 @@
 | 50 | `·posDef_gramMatrix` | ★ |  |  |
 | 52 | `·inner_eq` | ★ |  |  |
 | 57 | `·CovolumeLe.norm_map_det_gram_le` | ★ | `·map_inner_lift_one`、`·posDef_gramMatrix` | `Data.integral_forms_long_of_targetIndexNorm_le` |
-| 62 | `·volume_ne_zero` |  |  |  |
-| 69 | `·norm_det_mul_det_gram_le_one` |  | `·norm_inner_le_one` |  |
+| 66 | `·norm_det_mul_det_gram_le_one` |  | `·norm_inner_le_one` |  |
+| 80 | `·nnnorm_padic_det_gram_le_minorNorm_mul` | ★ | `·norm_inner_le_one` |  |
 | 80 | `·covolumeLe_of_normSqAt_le` | ★ | `·posDef_gramMatrix` | `star_inequality` |
-| 83 | `·nnnorm_padic_det_gram_le_minorNorm_mul` | ★ | `·norm_inner_le_one` |  |
 | 91 | `·CovolumeLe.sumElim` | ★ | `·covolumeLe_of_normSqAt_le`、`·posDef_gramMatrix` | `Data.integral_forms_long_of_targetIndexNorm_le` |
-| 98 | `·nnnorm_padic_scaled_det_gram_le_minorNorm_mul` | ★ | `·nnnorm_padic_det_gram_le_minorNorm_mul` |  |
-| 155 | `·norm_padic_mul_det_gram_one_le_of_volume_mul_eq` | ★ | `·nnnorm_padic_scaled_det_gram_le_minorNorm_mul` | `Data.integral_forms_long_of_targetIndexNorm_le` |
+| 95 | `·nnnorm_padic_scaled_det_gram_le_minorNorm_mul` | ★ | `·nnnorm_padic_det_gram_le_minorNorm_mul` |  |
+| 152 | `·norm_padic_mul_det_gram_one_le_of_volume_mul_eq` | ★ | `·nnnorm_padic_scaled_det_gram_le_minorNorm_mul` | `Data.integral_forms_long_of_targetIndexNorm_le` |
 
 ## 3. 名前空間の外で、主張に指定の定義が現れる宣言
 
@@ -43,7 +42,7 @@
 
 | 宣言 | 閉包 | うち New |
 |---|---:|---:|
-| `star_inequality` | 28049 | 11551 |
-| `Data.integral_forms_long_of_targetIndexNorm_le` | 21526 | 6383 |
-| `Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` | 6557 | 1092 |
+| `star_inequality` | 28131 | 11624 |
+| `Data.integral_forms_long_of_targetIndexNorm_le` | 21594 | 6442 |
+| `Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` | 6594 | 1119 |
 

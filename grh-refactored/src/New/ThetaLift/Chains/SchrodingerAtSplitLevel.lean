@@ -1,6 +1,6 @@
 module
 
-public import Lib.Weil.ExchangeCharacters.TameModulus -- shake: keep
+public import Lib.Weil.TameAndSplittingCharacters.TameModulus -- shake: keep
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.DualPair.WeilAction
 public import New.NumberTheory.Levels.LevelN.EmbeddedMatrices

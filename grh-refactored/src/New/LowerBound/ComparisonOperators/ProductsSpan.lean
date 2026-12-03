@@ -14,7 +14,7 @@ public import New.AutomorphicForm.General.ClassCount
 /-!
 # Products span
 
-For admissible data D (`New.Data`) and 1 ≤ j ≤ m, let 𝖥_i = `New.Data.choiceFn j i` be the functions
+For admissible data D (`New.Data`) and 1 ≤ j ≤ m, let 𝖥_i = `New.Data.traceDatumCarrierPeriod j i` be the functions
 on the unitary group of W_j = `New.Data.spaceW j`, one for each choice i, and let θ° be the theta
 kernel of (W_j, V°). A good form (`New.Data.GoodForm`) is a form of principal level at the chosen
 places in the image of the idempotent `New.Data.e₀`. We show that a good form y on W_j with
@@ -27,9 +27,9 @@ holomorphic function `New.holMinorsPi` of a weight u, a quotient of products of 
 Suppose y ≠ 0. The peaks of y are not deep in a cusp, and the proof has four steps.
 
 1. The integral 𝖥^g of the carrier times a kernel on (S, W̃) times m_u₁ over the real group of S is
-   a combination of the 𝖥_i (`New.Data.exists_sum_choiceFn_eq_integral`).
+   a combination of the 𝖥_i (`New.Data.exists_sum_traceDatumCarrierPeriod_eq_integral`).
 2. For every combination 𝖥 of the 𝖥_i, the integral of y 𝖥 m_u° over the real group at any point is
-   zero (`New.Data.integral_mul_sum_choiceFn_eq_zero`).
+   zero (`New.Data.integral_mul_sum_traceDatumCarrierPeriod_eq_zero`).
 3. At every peak g, 𝖥^g(g h) is close to 𝖥⁰(h), for one bounded function 𝖥⁰ with 𝖥⁰(1) ≠ 0
    (`New.Data.carrierCoefficientIntegral_spec`).
 4. The mean over a circle of peaks makes 𝖥⁰(1) too small
@@ -50,7 +50,7 @@ Steps 1 and 3 do not involve y and come first in this file.
   |h|^(6 n_*).
 * `New.Data.thetaKernelPairing`: the pairing of a form on V°, given by its values at the classes,
   with the kernel θ°.
-* `New.Data.eq_zero_of_integral_choiceFn_thetaKernelPairing`: products span.
+* `New.Data.eq_zero_of_integral_traceDatumCarrierPeriod_thetaKernelPairing`: products span.
 
 Notions from other files:
 * `New.Data.b`: The large scale b of the data, the weight at the b-places, as a real number.
@@ -437,23 +437,24 @@ chosen places above the level primes), and let `θ[Ψ, P]` be the theta kernel `
 `(S, W̃)` with datum `Ψ`, polynomial the product of minors `P = paddedMinorProd j`, and characters
 `υ ^ m` and `carrierChar j` of `U(1)`, where `υ = upsilonU1` has weight `1`. Then, as a function of
 the point `g` of the group of `W_j`, the integral of `φ°(g₁ h) θ[Ψ, P](g₁ h, (g, 1)) m_u₁(h)` over
-the real points `h` is a linear combination of the functions `choiceFn j i`. These are the integrals
+the real points `h` is a linear combination of the functions `traceDatumCarrierPeriod j i`. These are the integrals
 of `φ°` against theta kernels of `(S, W̃ ⊕ W♭)`, one for each choice `i` of an additive character
-of the matrices modulo `ϖ²`, a class of `U(W♭)` at level `ϖ²` and rows of determinants. -/
-lemma exists_sum_choiceFn_eq_integral (bases : D.ShortRowBases) {o : D.CarrierIndex → ℤ} (ho : IsPosFirstOrder (1 ⊕ᵥ -1) o)
+of the matrices modulo `ϖ²`, a class of `U(W♭)` at level `ϖ²` and rows of determinants.
+Formerly `exists_sum_choiceFn_eq_integral`. -/
+lemma exists_sum_traceDatumCarrierPeriod_eq_integral (bases : D.ShortRowBases) {o : D.CarrierIndex → ℤ} (ho : IsPosFirstOrder (1 ⊕ᵥ -1) o)
     (h_level : ∀ N : 𝓞 D.E, carrierForm D.E D.m ∈ rapidOfLevel (signedSpace D.E (1 ⊕ᵥ -1)) N)
     (h_int : MeasureTheory.Integrable (holMinorsPi (1 ⊕ᵥ -1) (flatKernelWeight D)))
     (g₁ : New.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ))
     (Ψ : Matrix (D.RowIndex ⊕ PadIndex j) D.CarrierIndex (D.untwistedModulus 2).ResidueRing → ℂ) :
     ∃ c : ChoiceIndex j → ℂ, ∀ g : New.G D.E (D.signsW j),
-      ∑ i : ChoiceIndex j, c i * choiceFn (bases := bases) j i g =
+      ∑ i : ChoiceIndex j, c i * traceDatumCarrierPeriod (bases := bases) j i g =
       ∫ h : GInf D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ), carrierForm D.E D.m (g₁ * (h, 1)) *
         modKernel (signedSpace D.E (1 ⊕ᵥ -1)) (paddedSpace j) (upsilonU1 ^ D.m) (carrierChar j)
           (D.untwistedModulus 2) Ψ (paddedMinorProd j) (g₁ * (h, 1)) (G.sum (g, 1)) *
         holMinorsPi (1 ⊕ᵥ -1) (flatKernelWeight D) h := by
   -- The reproducing formula on `(S, W♭)` turns the real integral into pairings with kernels `θ₂ r`.
   -- The product of `θ[Ψ, P]` with `θ₂ r` is a kernel on `W̃ ⊕ W♭`, and Fourier expansion of its
-  -- datum writes it as a combination of the kernels that define `choiceFn`.
+  -- datum writes it as a combination of the kernels that define `traceDatumCarrierPeriod`.
   let S : Space D.E D.CarrierIndex (1 ⊕ᵥ -1) := signedSpace D.E (1 ⊕ᵥ -1)
   let φ : New.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ) → ℂ := carrierForm D.E D.m
   let 𝔪 : Modulus D.E := D.untwistedModulus 2
@@ -464,9 +465,7 @@ lemma exists_sum_choiceFn_eq_integral (bases : D.ShortRowBases) {o : D.CarrierIn
     Function.Embedding.nonempty_of_card_le (by omega)
   let δ : Matrix D.FlatIndex D.CarrierIndex 𝔪.ResidueRing → ℂ :=
     Pi.single (inclMatrix 𝔪.ResidueRing e) 1
-  let Q (r : D.RowChoice) : MvPolynomial (D.Φ × D.FlatIndex × D.CarrierIndex) ℂ :=
-    pairedDetProd (fun τ a b ↦ .X (τ, a, inl b)) fun w k ↦
-      ((D.shortRows (bases := bases) r).map (Φ w)).submatrix (r.rows w k) id
+  let Q := carrierClassMinorProduct bases
   -- The kernels on `(S, W̃)`, on `(S, W♭)` and on `(S, W̃ ⊕ W♭)`.
   let θ₁ (g : New.G D.E (D.signsW j)) (x : New.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)) : ℂ :=
     modKernel S (paddedSpace j) (upsilonU1 ^ D.m) (carrierChar j) 𝔪 Ψ (paddedMinorProd j) x
@@ -477,10 +476,10 @@ lemma exists_sum_choiceFn_eq_integral (bases : D.ShortRowBases) {o : D.CarrierIn
       (x : New.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)) : ℂ :=
     modKernel S ((paddedSpace j).sum (stdSpace D.E D.FlatIndex)) (upsilonU1 ^ D.m) (carrierChar j)
       𝔪 (traceChar i.matrix)
-      (renameRowsCols inl id (paddedMinorProd j) * renameRowsCols inr id (Q i.rowChoice)) x
+      (carrierTracePolynomial j bases i.rowChoice) x
       (G.sum (G.sum (g, 1), (1, i.rowChoice.classRep)))
-  have h_choiceFn (i : ChoiceIndex j) (g : New.G D.E (D.signsW j)) :
-      choiceFn (bases := bases) j i g = ∫ x, φ x * θ i g x ∂S.quotMeasure := rfl
+  have h_period (i : ChoiceIndex j) (g : New.G D.E (D.signsW j)) :
+      traceDatumCarrierPeriod (bases := bases) j i g = ∫ x, φ x * θ i g x ∂S.quotMeasure := rfl
   -- Reproduction on `(S, W♭)`: the translates of the power of one minor lie in the span of the
   -- products of determinants formed with the short basis `shortRows` of each class.
   obtain ⟨c, h_repro⟩ : ∃ c : D.RowChoice → ℂ, ∀ ψ ∈ rapidOfLevel S (D.piM ^ 2),
@@ -510,7 +509,8 @@ lemma exists_sum_choiceFn_eq_integral (bases : D.ShortRowBases) {o : D.CarrierIn
     simp only [θ₁, θ₂, θ]
     rw [← modKernel_sum_right, ← h_fourier, mul_one]
     simp only [← modKernelBilin_apply, map_sum, map_smul, LinearMap.sum_apply,
-      LinearMap.smul_apply, smul_eq_mul]
+      LinearMap.smul_apply, smul_eq_mul, carrierTracePolynomial]
+    rfl
   -- The products of `φ` with the kernels are rapidly decreasing of level `ϖ²`.
   have θ₁_level (g : New.G D.E (D.signsW j)) : φ * θ₁ g ∈ rapidOfLevel S (D.piM ^ 2) :=
     mul_modKernel_mem_rapidOfLevel D.ideal_untwistedModulus_eq_span (hb := carrierChar_hasWeight j)
@@ -520,12 +520,12 @@ lemma exists_sum_choiceFn_eq_integral (bases : D.ShortRowBases) {o : D.CarrierIn
     mul_modKernel_mem_rapidOfLevel D.ideal_untwistedModulus_eq_span (hb := carrierChar_hasWeight j)
       (fun _ _ ↦ rfl) (h_level (D.piM ^ 2)) ..
   have h_pairing (r : D.RowChoice) (g : New.G D.E (D.signsW j)) :
-      ∫ x, (φ * θ₁ g) x * θ₂ r x ∂S.quotMeasure = ∑ Λ, f Λ * choiceFn (bases := bases) j (Λ, r) g := by
-    simp only [Pi.mul_apply, mul_assoc, h_seesaw, h_choiceFn]
+      ∫ x, (φ * θ₁ g) x * θ₂ r x ∂S.quotMeasure = ∑ Λ, f Λ * traceDatumCarrierPeriod (bases := bases) j (Λ, r) g := by
+    simp only [Pi.mul_apply, mul_assoc, h_seesaw, h_period]
     exact integral_mul_sum_const_mul fun Λ ↦ θ_level (Λ, r) g
   refine ⟨fun i ↦ c i.rowChoice * f i.matrix, fun g ↦ ?_⟩
-  calc ∑ i : ChoiceIndex j, c i.rowChoice * f i.matrix * choiceFn (bases := bases) j i g
-    _ = ∑ r, c r * ∑ Λ, f Λ * choiceFn (bases := bases) j (Λ, r) g := by
+  calc ∑ i : ChoiceIndex j, c i.rowChoice * f i.matrix * traceDatumCarrierPeriod (bases := bases) j i g
+    _ = ∑ r, c r * ∑ Λ, f Λ * traceDatumCarrierPeriod (bases := bases) j (Λ, r) g := by
       simp only [mul_sum, ← mul_assoc]
       exact sum_prod_type_right _
     _ = ∑ r, c r * ∫ x, (φ * θ₁ g) x * θ₂ r x ∂S.quotMeasure := by simp only [h_pairing]
@@ -652,13 +652,13 @@ theorem carrierCoefficientIntegral_spec (bases : D.ShortRowBases) {o : D.Carrier
     (∀ h : GInf D.E (D.signsW j), ‖carrierCoefficientIntegral j g₁ h‖ ≤ carrierCoefficientIntegralBound j g₁) ∧
     ∀ g : New.G D.E (D.signsW j), (√(5 * D.b * D.b ^ 23))⁻¹ ≤ ((D.spaceW j).move g).firstMinimum →
       ∃ c : ChoiceIndex j → ℂ, ∀ h : GInf D.E (D.signsW j),
-        ‖∑ i : ChoiceIndex j, c i * choiceFn (bases := bases) j i (g * (h, 1)) -
+        ‖∑ i : ChoiceIndex j, c i * traceDatumCarrierPeriod (bases := bases) j i (g * (h, 1)) -
           carrierCoefficientIntegral j g₁ h‖ ≤
           2 * (D.b ^ (19 * nStar D))⁻¹ * ‖carrierCoefficientIntegral j g₁ 1‖ * maxOpNorm h ^ (6 * nStar D) := by
   -- With a peak `g₁` of `φ°` put `F₀ h = ∫ φ°(g₁ h') c_P(h', h) m_u₁(h') dh'`. Its value at `1` is
   -- `c_P(1, 1) φ°(g₁) J` with `J = ∫ |m_u₃|²`. Away from the cusps a theta kernel is close to `c_P`
   -- (`averagedKernelDatum_error_le`), and the same integral with the kernel
-  -- in place of `c_P` is a combination of the `choiceFn j i`. The bound `h_bound` for the integral
+  -- in place of `c_P` is a combination of the `traceDatumCarrierPeriod j i`. The bound `h_bound` for the integral
   -- of the difference has the same factors `|φ°(g₁)|` and `J`, so it is small against `|F₀ 1|`.
   let φ := carrierForm D.E D.m
   let S := signedSpace D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)
@@ -709,9 +709,9 @@ theorem carrierCoefficientIntegral_spec (bases : D.ShortRowBases) {o : D.Carrier
     averagedKernelDatum_error_le S (paddedSpace j) h_rank h_rank'
       (hasWeight_upsilonU1_pow D.m) (carrierChar_hasWeight_sub_card j) h_homog hd
       (inv_pow_le_firstMinimum_mul j g₁_min hg)
-  obtain ⟨c, sum_eq⟩ : ∃ c : ChoiceIndex j → ℂ, ∀ x, ∑ i, c i * choiceFn (bases := bases) j i x =
+  obtain ⟨c, sum_eq⟩ : ∃ c : ChoiceIndex j → ℂ, ∀ x, ∑ i, c i * traceDatumCarrierPeriod (bases := bases) j i x =
       ∫ h', φ (g₁ * (h', 1)) * θ Ψ (g₁ * (h', 1)) (G.sum (x, 1)) * m₁ h' :=
-    exists_sum_choiceFn_eq_integral (bases := bases) j ho φ_level
+    exists_sum_traceDatumCarrierPeriod_eq_integral (bases := bases) j ho φ_level
       (integrable_holMinorsPi h_rank ho u₁_dom u₁_gap) g₁ Ψ
   refine ⟨c, fun h ↦ ?_⟩
   -- The difference is the integral of `φ° (θ Ψ - c_P) m_u₁`, to which `h_bound` applies.
@@ -722,7 +722,7 @@ theorem carrierCoefficientIntegral_spec (bases : D.ShortRowBases) {o : D.Carrier
     (θ_near h' (ι h)).trans_eq (by ring)
   obtain ⟨diff_int, diff_le⟩ :=
     h_bound (by fun_prop [carrierPolynomialCoefficient, polyMatrixCoeff, modKernel]) A_le
-  have h_diff : ∑ i, c i * choiceFn (bases := bases) j i (g * (h, 1)) - F₀ h =
+  have h_diff : ∑ i, c i * traceDatumCarrierPeriod (bases := bases) j i (g * (h, 1)) - F₀ h =
       ∫ h', φ (g₁ * (h', 1)) * A h' * m₁ h' := by
     have h_point : G.sum (g * (h, 1), 1) = G.sum (g, 1) * (ι h, 1) := by
       simp [ι, G.sum, Pi.mul_def, ← map_mul]
@@ -731,7 +731,7 @@ theorem carrierCoefficientIntegral_spec (bases : D.ShortRowBases) {o : D.Carrier
       ← MeasureTheory.integral_add diff_int (F₀_bound (ι h)).1]
     simp [A, ← add_mul, ← mul_add]
   have norm_one : ‖F₀ 1‖ = J * (‖φ g₁‖ * ‖cP 1 1‖) := by simp [F₀_one, abs_of_pos J_pos]
-  calc ‖∑ i, c i * choiceFn (bases := bases) j i (g * (h, 1)) - F₀ h‖
+  calc ‖∑ i, c i * traceDatumCarrierPeriod (bases := bases) j i (g * (h, 1)) - F₀ h‖
     _ ≤ 2 * ‖φ g₁‖ * ε * D.b ^ nStar D * J := by rwa [h_diff]
     _ ≤ 2 * ‖φ g₁‖ * ((D.b ^ (20 * nStar D))⁻¹ * maxOpNorm h ^ (6 * nStar D) * ‖cP 1 1‖) *
         D.b ^ nStar D * J := by
@@ -814,7 +814,7 @@ lemma isAdelicHol_star_goodForm (F : D.GoodForm (D.spaceW j)) :
     fun g ↦ .sum _ fun _ ↦ isAdelicHol_pairTheta (hol _) g
 
 -- Keeps definitional checks from unfolding the finite sums.
-/-- Let `1 ≤ j ≤ m`, let `F` be a good form on `W_j = D.spaceW j`, and write `F_i = choiceFn j i`
+/-- Let `1 ≤ j ≤ m`, let `F` be a good form on `W_j = D.spaceW j`, and write `F_i = traceDatumCarrierPeriod j i`
 for the functions on the adelic group of `W_j` attached to the choices `i`. Let `V°` be the definite
 space with index set `D.SecondFactorIndex`. A form `ζ` on `V°` assigns to each class at level `ϖ²` a
 vector of the Weyl module of the diagrams with column counts `colsMinus`, in the basis
@@ -823,22 +823,23 @@ vector of the Weyl module of the diagrams with column counts `colsMinus`, in the
 rational points (`quotMeasure`), vanish for all `i` and `ζ`, and that the quotient of minors
 `m_u° = holMinorsPi _ u°` is integrable, where `u° = kernelWeight j` is the weight of that kernel on
 `W_j`. Then the integral of `F(g h) (∑ c_i F_i(g h)) m_u°(h)` over the real points `h` is zero for
-every adelic `g`. -/
-lemma integral_mul_sum_choiceFn_eq_zero (bases : D.ShortRowBases) (F : D.GoodForm (D.spaceW j))
+every adelic `g`.
+Formerly `integral_mul_sum_choiceFn_eq_zero`. -/
+lemma integral_mul_sum_traceDatumCarrierPeriod_eq_zero (bases : D.ShortRowBases) (F : D.GoodForm (D.spaceW j))
     (h_orth : ∀ (i : ChoiceIndex j) (ζ : D.SecondFactorClasses →
         WeylIndexFamily (fun _ : D.Φ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus → ℂ),
-      ∫ g : New.G D.E (D.signsW j), (F : New.G D.E (D.signsW j) → ℂ) g * choiceFn (bases := bases) j i g *
+      ∫ g : New.G D.E (D.signsW j), (F : New.G D.E (D.signsW j) → ℂ) g * traceDatumCarrierPeriod (bases := bases) j i g *
         thetaKernelPairing j ζ g ∂(D.spaceW j).quotMeasure = 0)
     (h_int : MeasureTheory.Integrable (holMinorsPi (D.signsW j) (kernelWeight j)))
     (c : ChoiceIndex j → ℂ) (g : New.G D.E (D.signsW j)) :
     ∫ h : GInf D.E (D.signsW j), (F : New.G D.E (D.signsW j) → ℂ) (g * (h, 1)) *
-      (∑ i : ChoiceIndex j, c i * choiceFn (bases := bases) j i (g * (h, 1))) *
+      (∑ i : ChoiceIndex j, c i * traceDatumCarrierPeriod (bases := bases) j i (g * (h, 1))) *
       holMinorsPi (D.signsW j) (kernelWeight j) h = 0 := by
   classical
   have fit : (D.descentPair .one j).FitsParams D.paramW := D.fitsParams_descentPair .one j
   have prod_level (i : ChoiceIndex j) :
-      F.1.1.1 * choiceFn (bases := bases) j i ∈ rapidOfLevel (D.spaceW j) (D.piM ^ 2) :=
-    mul_choiceFn_mem_rapidOfLevel (bases := bases) F i
+      F.1.1.1 * traceDatumCarrierPeriod (bases := bases) j i ∈ rapidOfLevel (D.spaceW j) (D.piM ^ 2) :=
+    mul_traceDatumCarrierPeriod_mem_rapidOfLevel (bases := bases) F i
   have rank_lt : 2 * card D.RowIndex < card D.SecondFactorIndex := by
     rw [D.card_rowIndex, card_sum, D.card_rowIndex, Fintype.card_fin, D.t_eq_five_mul_r]
     grind [D.hundred_mul_m_add_nine_lt_k, D.r_add_one]
@@ -878,12 +879,12 @@ lemma integral_mul_sum_choiceFn_eq_zero (bases : D.ShortRowBases) (F : D.GoodFor
       Pi.single_apply]
     rfl
   have h_pair (i : ChoiceIndex j) :
-      ∫ x, F.1.1 x * (choiceFn (bases := bases) j i * K) x ∂(D.spaceW j).quotMeasure = 0 := by
+      ∫ x, F.1.1 x * (traceDatumCarrierPeriod (bases := bases) j i * K) x ∂(D.spaceW j).quotMeasure = 0 := by
     simpa [h_theta, mul_assoc] using! h_orth i (Pi.single p.1 (star v))
-  calc ∫ x, (F.1.1.1 * fun y ↦ ∑ i, c i * choiceFn (bases := bases) j i y) x * K x ∂(D.spaceW j).quotMeasure
-    _ = ∫ x, F.1.1 x * ∑ i, c i * (choiceFn (bases := bases) j i * K) x ∂(D.spaceW j).quotMeasure := by
+  calc ∫ x, (F.1.1.1 * fun y ↦ ∑ i, c i * traceDatumCarrierPeriod (bases := bases) j i y) x * K x ∂(D.spaceW j).quotMeasure
+    _ = ∫ x, F.1.1 x * ∑ i, c i * (traceDatumCarrierPeriod (bases := bases) j i * K) x ∂(D.spaceW j).quotMeasure := by
       simp [mul_assoc, sum_mul]
-    _ = ∑ i, c i * ∫ x, F.1.1 x * (choiceFn (bases := bases) j i * K) x ∂(D.spaceW j).quotMeasure := by
+    _ = ∑ i, c i * ∫ x, F.1.1 x * (traceDatumCarrierPeriod (bases := bases) j i * K) x ∂(D.spaceW j).quotMeasure := by
       refine integral_mul_sum_const_mul (a := D.piM ^ 2) fun i ↦ ?_
       rw [← mul_assoc]
       exact mul_modKernel_mem_rapidOfLevel D.ideal_untwistedModulus_eq_span (fun _ _ ↦ rfl)
@@ -894,17 +895,18 @@ lemma integral_mul_sum_choiceFn_eq_zero (bases : D.ShortRowBases) (F : D.GoodFor
 hermitian space with signs `D.signsW j` and let `V°` be the definite space with index set
 `D.SecondFactorIndex`. Let `F` be a good form on `W_j`: a form of principal level at the chosen
 places in the image of the idempotent `e₀` of the group algebra of the finite groups at these
-places. If `∫ F(g) F_i(g) θ°(g, ·) dg = 0` for all `i`, then `F = 0`. Here the `F_i = choiceFn j i`
+places. If `∫ F(g) F_i(g) θ°(g, ·) dg = 0` for all `i`, then `F = 0`. Here the `F_i = traceDatumCarrierPeriod j i`
 are integrals of the carrier `carrierForm` against theta kernels, one for each of the finitely many
 choices `i` of kernel data; the integral is over the adelic group modulo its rational points
 (`quotMeasure`); and `thetaKernelPairing j ζ g` is the pairing of the theta kernel `θ°(g, ·)` of
 `(W_j, V°)` with a form `ζ` on `V°`. Such a form assigns to each class at level `ϖ²` a vector of the
 Weyl module, in the basis `WeylIndexFamily` indexed by the infinite places `D.Φ`, of the diagrams
-whose column counts `colsMinus` belong to the data `untwistedDescentPair j` of the `j`-th lift. -/
-theorem eq_zero_of_integral_choiceFn_thetaKernelPairing (bases : D.ShortRowBases) (F : D.GoodForm (D.spaceW j))
+whose column counts `colsMinus` belong to the data `untwistedDescentPair j` of the `j`-th lift.
+Formerly `eq_zero_of_integral_choiceFn_thetaKernelPairing`. -/
+theorem eq_zero_of_integral_traceDatumCarrierPeriod_thetaKernelPairing (bases : D.ShortRowBases) (F : D.GoodForm (D.spaceW j))
     (h_orth : ∀ (i : ChoiceIndex j) (ζ : D.SecondFactorClasses →
         WeylIndexFamily (fun _ : D.Φ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus → ℂ),
-      ∫ g : New.G D.E (D.signsW j), (F : New.G D.E (D.signsW j) → ℂ) g * choiceFn (bases := bases) j i g *
+      ∫ g : New.G D.E (D.signsW j), (F : New.G D.E (D.signsW j) → ℂ) g * traceDatumCarrierPeriod (bases := bases) j i g *
         thetaKernelPairing j ζ g ∂(D.spaceW j).quotMeasure = 0) :
     F = 0 := by
   -- Suppose `F ≠ 0`. The peaks of `conj F` lie away from the cusp, where a combination of the
@@ -945,9 +947,9 @@ theorem eq_zero_of_integral_choiceFn_thetaKernelPairing (bases : D.ShortRowBases
         F₀_le
       fun x hx ↦ ?_
     obtain ⟨c, close⟩ := near x (peak_min hx)
-    refine ⟨fun h ↦ ∑ i, c i * choiceFn (bases := bases) j i (x * (h, 1)),
-      .sum _ fun i ↦ isAdelicHol_choiceFn (bases := bases) i x, close, ?_⟩
-    simpa only [star_star] using integral_mul_sum_choiceFn_eq_zero (bases := bases) F h_orth
+    refine ⟨fun h ↦ ∑ i, c i * traceDatumCarrierPeriod (bases := bases) j i (x * (h, 1)),
+      .sum _ fun i ↦ isAdelicHol_traceDatumCarrierPeriod (bases := bases) i x, close, ?_⟩
+    simpa only [star_star] using integral_mul_sum_traceDatumCarrierPeriod_eq_zero (bases := bases) F h_orth
       (integrable_holMinorsPi h_rank isPosFirstOrder_orderW (isKDominant_kernelWeight j)
         (hasHolGap_kernelWeight j)) c x
   -- This is absurd: with `B = b ^ n_* > 10` we have `(4 B + 1) 2 < B ^ 2 ≤ B ^ 19`.

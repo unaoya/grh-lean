@@ -47,6 +47,11 @@ def frobPow {p : ℕ} {B : Type*} [Fact (Nat.Prime p)] [CommRing B] (h : (p : B)
   -- The map is additive because the mixed terms of the binomial expansion are multiples of `p`.
   RingHom.mk' (powMonoidHom (p ^ f)) (by simp [add_pow_prime_pow_eq Fact.out, h])
 
+/-- In exponential characteristic `p`, the two constructions of the iterated Frobenius agree. -/
+theorem frobPow_eq_iterateFrobenius {p : ℕ} {B : Type*} [Fact p.Prime] [CommRing B] [ExpChar B p]
+    (h : (p : B) = 0) (f : ℕ) : frobPow h f = iterateFrobenius B p f := by
+  exact RingHom.ext fun _ ↦ rfl
+
 /-- `A` is absolutely integrally closed: every monic polynomial over `A` of positive degree has a
 root in `A`. -/
 class IsAbsIntegrallyClosed (A : Type*) [CommRing A] : Prop where

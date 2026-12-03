@@ -259,7 +259,6 @@ lemma deltaForm_mem_span_isIntegralAndWeylNormSqLe {K : Subgroup (Gf E n)} [IsLe
   rw [← LinearMap.zero_comp (A (.id _)).mulVecLin, LinearMap.cancel_right h_surj] at h_zero
   exact (Quotient.mk_eq_zero _).1 (LinearMap.congr_fun h_zero v)
 
-seal Finset.sum in
 /-- Delta forms at the double cosets of a free level `K` span the level space. Taking short
 bases in the corresponding lattices makes each delta form a linear combination of forms integral
 at every p-adic embedding with conjugate squared Weyl norm at most `B`, provided

@@ -729,10 +729,14 @@ lemma IsTwistedReduction.exists_comp_eq_smul [IsAlgClosed k] {V : ValuationSubri
     (Over.map (specMap π)).map (specOver.map res) ≫ a
   -- Vanishing along the Frobenius of `B` is vanishing after the twist.
   have hl : (l : B) = 0 := natCast_eq_zero_of_over_charP (B := .of B) (specOver k B).hom
+  let : Nontrivial B := res.toRingHom.domain_nontrivial
+  let : CharP B l := (CharP.charP_iff_prime_eq_zero Fact.out).2 hl
   have h_along (r : ℕ) {A : Over (Spec (CommRingCat.of V))} [AddObj A]
       (p : (Over.map (specMap π)).obj (specOver k B) ⟶ A) :
-      VanishesAlong p (frobPow hl r) ↔ (frobeniusTwist π l r).app (specOver k B) ≫ p = 0 :=
-    vanishesAlong_iff _ (comp_absFrobenius r (.mk _) (𝟙 _))
+      VanishesAlong p (iterateFrobenius B l r) ↔
+        (frobeniusTwist π l r).app (specOver k B) ≫ p = 0 := by
+    rw [← frobPow_eq_iterateFrobenius hl r]
+    exact vanishesAlong_iff _ (comp_absFrobenius r (.mk _) (𝟙 _))
   -- The equation for `c` vanishes after Frobenius, since `g` kills `u`; by `h_count` so does the
   -- equation for `c'`, and then `ψ'` kills `a` after Frobenius.
   have h_frob_zero :

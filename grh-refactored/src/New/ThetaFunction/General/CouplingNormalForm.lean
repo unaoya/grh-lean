@@ -34,6 +34,25 @@ open MvPowerSeries WithPiTopology IsLocalRing
 
 namespace New
 
+/-- A congruence between a scaled power and a scaled element descends after cancelling the
+unit if the scaling factor has the same first and `e`-th powers modulo `π`. -/
+lemma dvd_pow_sub_of_dvd_mul_pow_sub {R : Type*} [CommRing R] {π a b u : R} {e : ℕ}
+    (hu : IsUnit u) (h_scaled : π ∣ (u * a) ^ e - u * b) (h_power : π ∣ u ^ e - u) :
+    π ∣ a ^ e - b := by
+  apply (hu.pow e).dvd_mul_left.1
+  have h_split : u ^ e * (a ^ e - b) = (u * a) ^ e - u * b - (u ^ e - u) * b := by ring
+  rw [h_split]
+  exact h_scaled.sub (h_power.mul_right b)
+
+/-- Taking `p ^ e`-th powers distributes over a sum with natural-number multiplicities modulo
+any divisor of `p`. -/
+lemma dvd_sum_weighted_pow_sub_sum {R I : Type*} [CommRing R] [Fintype I]
+    {p : ℕ} [Fact p.Prime] {π : R} (hπ : π ∣ (p : R)) (m : I → ℕ) (a : I → R) (e : ℕ) :
+    π ∣ (∑ i, m i * a i) ^ p ^ e - ∑ i, m i * (a i) ^ p ^ e := by
+  classical
+  simpa [Fintype.sum_sigma] using dvd_sum_pow_sub_sum hπ .univ
+    (fun x : Σ i, Fin (m i) ↦ a x.1) e
+
 variable {p : ℕ} [Fact p.Prime] {Φ c : Type} [Fintype Φ] [Fintype c]
 
 /-- The coupling `Γ_e = ∑ z_(τ,i) ^ p ^ e * z_(τ',i)`, summed over all `(τ, i) : Φ × c`, where

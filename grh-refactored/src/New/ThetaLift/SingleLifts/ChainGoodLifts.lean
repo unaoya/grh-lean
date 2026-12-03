@@ -1,5 +1,6 @@
 module
 
+public import New.AutomorphicForm.FormSpaces.GoodTypes
 public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.ThetaLift.SingleLifts.LiftHeckePolynomials -- shake: keep
 public import New.ThetaLift.SingleLifts.TwistGoodLifts
@@ -23,30 +24,9 @@ attribute [local instance low] Fintype.ofFinite
 
 section
 
-variable {U V : Type*} [NormedAddCommGroup U] [InnerProductSpace ℂ U]
-  [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Module.Finite ℂ V]
-
 variable {P : Parameters} (D : Data P)
 
-open scoped Classical in
-/-- Let `f` be a representation of the group algebra of `D.chosenGL`, the product of the finite
-general linear groups at the chosen places, on a complex inner product space `U`. Let `c` be a good
-tuple family: one of the finitely many admissible labellings of the chosen places by polynomials
-over their residue fields. Then the range of the idempotent `tupleIdem D.RowIndex c` under `f` lies
-in the range of `New.Data.e₀`, the sum of these idempotents over all good tuple families. -/
-lemma range_tupleIdem_le {f : MonoidAlgebra ℂ D.chosenGL →ₐ[ℂ] End ℂ U}
-    {c : (x : Σ i : Fin 2, D.ChosenPlace i) → Polynomial (ResField (D.chosenPlace x))}
-    (hc : c ∈ D.goodTupleFamilies) :
-    (f (tupleIdem D.RowIndex c)).range ≤ (f D.e₀).range := by
-  -- the idempotent of `c` is its product with the central idempotent `e₀`
-  have h_mul : D.e₀ * tupleIdem D.RowIndex c = tupleIdem D.RowIndex c := by
-    rw [← (D.isCentralProj_e₀.2 : IsClassFunction D.e₀.coeff).commute]
-    exact tupleIdem_orthogonal.mul_sum_of_mem hc
-  rw [← h_mul, map_mul]
-  exact range_comp_le_range _ _
-
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.univ in
 /-- The theta lift `D.singleLift ϑ j`, for a tame character `ϑ` and `1 ≤ j ≤ m`, commutes with the
 group algebra of `D.chosenGL`, the product of the groups `GL_r` over the residue fields of the
 chosen places. An element `x` acts through `principalRep` on `PrincipalForm`, the forms on the

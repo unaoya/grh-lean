@@ -57,12 +57,6 @@ lemma det_completeColumns [DecidableEq r] [Fintype n] (u : Matrix n r R) :
   rw [completeColumns, det_one_add_mul_comm, Matrix.mul_sub, inclMatrix_transpose_mul_self,
     add_sub_cancel, inclMatrix_transpose_mul]
 
-/-- The entry in an inserted column is the corresponding entry of the supplied matrix. -/
-lemma completeColumns_apply_embedding [DecidableEq r]
-    (u : Matrix n r R) (a : n) (b : r) :
-    completeColumns ι u a (ι b) = u a b := by
-  simp [completeColumns, inclMatrix, mul_apply, one_apply, eq_comm]
-
 /-- Outside the inserted columns the completion has the entries of the identity matrix. -/
 lemma completeColumns_apply_outside
     (u : Matrix n r R) (a : n) {b : n} (hb : b ∉ Set.range ι) :

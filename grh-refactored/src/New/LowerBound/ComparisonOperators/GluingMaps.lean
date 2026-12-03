@@ -16,7 +16,7 @@ takes the image of `Θ°` to forms orthogonal to the false lifts. The comparison
 multiple of `glue_ϑ glue_ϑ*`, is built from it in
 `New.LowerBound.ComparisonOperators.OperatorHeight`.
 
-In the code `φ″` is `firstFactor`, `Ξ` is `firstFactorPairing`, `𝖥` is `choiceFn`, `glue_ϑ` is
+In the code `φ″` is `firstFactor`, `Ξ` is `firstFactorPairing`, `𝖥` is `traceDatumCarrierPeriod`, `glue_ϑ` is
 `glue j ϑ L` and `Θ°` is `periodLift`. The integer `M` is `D.M`, its factor `ϖ` is `D.piM`, and `Q` is
 the set of places of the twist `ϑ`.
 
@@ -73,19 +73,19 @@ lemma glueFactor_ne_zero (i : ChoiceIndex j) : glueFactor j L i ≠ 0 := by
 variable (bases : D.ShortRowBases)
 variable {c : D.Twist → ℂ}
   (h_series : ∀ (ϑ : D.Twist) (i : ChoiceIndex j) (g : G D.E (D.signsW j)),
-    c ϑ * thirdExchangeLeftSide (bases := bases) ϑ j i g = choiceFn (bases := bases) j i g)
+    c ϑ * thirdExchangeLeftSide (bases := bases) ϑ j i g = traceDatumCarrierPeriod (bases := bases) j i g)
 
 include hL h_series in
 /-- Let `y` be a good form on `W_j` and `ζ` a tuple of forms on `V°`. Take the inner product of `ζ`
 with the adjoint of the gluing map `glue j ϑ L` at the theta lift of `y`, and multiply it by
 `c ϑ`, the scalar that carries the dependence of the series `firstFactorPairing` on the
 twist `ϑ`. The result is the sum over the choices `i` of the number `glueFactor j L i` times the
-integral over `U(W_j)` modulo rational points of `y`, the function `choiceFn j i` and the pairing of
+integral over `U(W_j)` modulo rational points of `y`, the function `traceDatumCarrierPeriod j i` and the pairing of
 the copy `i` of `ζ` with the theta kernel of `W_j, V°`. -/
 lemma twistFactor_mul_inner_adjoint_glue (y : D.GoodForm (D.spaceW j)) (ζ : FormTuple j) :
     c ϑ * inner ℂ ζ ((glue (bases := bases) j ϑ L).adjoint (D.goodLift ϑ j y)) =
       ∑ i : ChoiceIndex j, glueFactor j L i *
-        ∫ g : G D.E (D.signsW j), (y : G D.E (D.signsW j) → ℂ) g * choiceFn (bases := bases) j i g *
+        ∫ g : G D.E (D.signsW j), (y : G D.E (D.signsW j) → ℂ) g * traceDatumCarrierPeriod (bases := bases) j i g *
           thetaKernelPairing j (fun c : D.SecondFactorClasses ↦ ζ (i, c)) g
             ∂(D.spaceW j).quotMeasure := by
   rw [inner_adjoint_glue_goodLift_eq_sum_integral (bases := bases) j ϑ L hL, mul_sum]
@@ -95,7 +95,7 @@ lemma twistFactor_mul_inner_adjoint_glue (y : D.GoodForm (D.spaceW j)) (ζ : For
     ← integral_const_mul (c ϑ)]
   refine congrArg _ (integral_congr_ae (.of_forall fun g ↦ ?_))
   have h_pairing : c ϑ * firstFactorPairing (bases := bases) j ϑ i g =
-      leftSideSeriesScale j * choiceFn (bases := bases) j i g := by
+      leftSideSeriesScale j * traceDatumCarrierPeriod (bases := bases) j i g := by
     rw [firstFactorPairing_eq_mul_thirdExchangeLeftSide, mul_left_comm, h_series]
   linear_combination
     (y : G D.E (D.signsW j) → ℂ) g * thetaKernelPairing j (fun k ↦ ζ (i, k)) g * h_pairing
@@ -112,7 +112,7 @@ include hL h_series in
 integral of `y 𝖥_i` against the pairing of `θ° (g, ·)` with the copy `i` of `ζ`. -/
 lemma inner_periodLift (y : D.GoodForm (D.spaceW j)) (ζ : FormTuple j) :
     inner ℂ ζ (periodLift (bases := bases) j L (c 1) y) = ∑ i : ChoiceIndex j, glueFactor j L i *
-      ∫ g : G D.E (D.signsW j), (y : G D.E (D.signsW j) → ℂ) g * choiceFn (bases := bases) j i g *
+      ∫ g : G D.E (D.signsW j), (y : G D.E (D.signsW j) → ℂ) g * traceDatumCarrierPeriod (bases := bases) j i g *
         thetaKernelPairing j (fun c : D.SecondFactorClasses ↦ ζ (i, c)) g
           ∂(D.spaceW j).quotMeasure := by
   simpa [periodLift] using twistFactor_mul_inner_adjoint_glue (bases := bases) j 1 L hL h_series y ζ
@@ -147,7 +147,7 @@ include hL h_series in
 theorem periodLift_injective : Function.Injective (periodLift (bases := bases) j L (c 1)) := by
   classical
   refine (injective_iff_map_eq_zero _).2 fun y hy ↦
-    eq_zero_of_integral_choiceFn_thetaKernelPairing (bases := bases) y fun i ζ ↦ ?_
+    eq_zero_of_integral_traceDatumCarrierPeriod_thetaKernelPairing (bases := bases) y fun i ζ ↦ ?_
   -- Test `Θ° y = 0` against the tuple that is `ζ` in the copy `i` and zero elsewhere.
   let η : FormTuple j := .toLp 2 fun b : ChoiceIndex j × D.SecondFactorClasses ↦
     if b.1 = i then ζ b.2 else 0

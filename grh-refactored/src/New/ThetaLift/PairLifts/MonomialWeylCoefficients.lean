@@ -4,7 +4,7 @@ public import New.ThetaLift.PairLifts.CriticalCharacterPairLift
 public import Lib.Weil.CompactLift.DefiniteThetaLift
 public import New.ThetaLift.DescentPair.VectorKernel
 public import New.YoungDiagram.General.RegularParameters.CompatibleDiagramBoxes
-public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.DualPair.GaloisLaw
 public import New.NumberTheory.Field.CyclotomicFrames
@@ -32,7 +32,7 @@ public import New.YoungDiagram.Indices.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.Levels.SourceForms
 public import Lib.GaloisRep.LocalGlobal.HeckeBaseChange
-public import Lib.Weil.ExchangeCharacters.TameModulus
+public import Lib.Weil.TameAndSplittingCharacters.TameModulus
 public import New.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import Lib.GLn.Branching.IntegralMap
 public import Lib.Weil.DualPair.LevelModulus

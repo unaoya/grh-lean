@@ -72,12 +72,6 @@ lemma integralRamified_subset_integralRamifiedAt (ι : PrimePadicIso) :
     D.integralRamified ⊆ (D.integralRamifiedAt ι : Set D.RamifiedSourceForm) :=
   fun _ hφ ↦ hφ ι
 
-/-- The local source exponent at `ι ∣ p` is at most the permitted loss times the source dimension. -/
-lemma localSourceColengthExponent_le_allowedLoss_mul_finrank (ι : PrimePadicIso) :
-    (D.localSourceColengthExponent ι.prime : ℝ) ≤ D.allowedLoss ι.prime * finrank ℂ D.SourceForm := by
-  let : PadicPlace ι.prime := ι.place
-  exact (localSourceModule_spec (D := D) (p := ι.prime)).1
-
 end New.Data
 
 end

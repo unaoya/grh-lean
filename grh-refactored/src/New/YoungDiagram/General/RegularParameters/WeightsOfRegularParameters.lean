@@ -181,13 +181,6 @@ noncomputable def regularParameterMinimum (l : Φ → n → ℤ) (w : Φ) : ℤ 
   (insert 0 (univ.image fun i : n ↦ l w i / 2 + Fintype.card n / 2)).min' (insert_nonempty ..)
 
 omit [Fintype Φ] in
-/-- The regular parameter cutoff is at most zero. -/
-lemma regularParameterMinimum_le_zero (l : Φ → n → ℤ) (w : Φ) :
-    regularParameterMinimum l w ≤ 0 := by
-  classical
-  exact min'_le _ _ (mem_insert_self _ _)
-
-omit [Fintype Φ] in
 /-- The regular parameter cutoff is at most each shifted half-entry. -/
 lemma regularParameterMinimum_le_half_entry (l : Φ → n → ℤ) (w : Φ) (i : n) :
     regularParameterMinimum l w ≤ l w i / 2 + Fintype.card n / 2 := by

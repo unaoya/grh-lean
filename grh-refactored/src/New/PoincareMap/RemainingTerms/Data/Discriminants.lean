@@ -190,25 +190,6 @@ lemma IsLatticeOfRank.of_le_and_discriminant_eq_mul_index {L M : Submodule (Ô E
   rw [h_det, ← hM, ← h_basis, discriminant_colLattice hx, discriminant_colLattice hx, h_basis,
     sqrt_genIndex_det_gram_mul]
 
-/-- Let `E` be a CM field with a primitive 5040th root of unity, `𝔸f E` its finite adeles and `Ô E`
-the integral ones. A lattice of rank `r` is the `Ô E`-span in `(𝔸f E) ^ κ` of the columns of `x a`,
-with `r` independent columns of `x` over `E` and `a` invertible over `𝔸f E`. An `Ô E`-submodule `M`
-of finite index (`submoduleIndex M L` is not `0`) in such a lattice `L` is again one. -/
-lemma IsLatticeOfRank.of_submoduleIndex_ne_zero {L M : Submodule (Ô E) (κ → 𝔸f E)}
-    (hL : IsLatticeOfRank r L) (h_le : M ≤ L) (h_index : submoduleIndex M L ≠ 0) :
-    IsLatticeOfRank r M :=
-  (hL.of_le_and_discriminant_eq_mul_index h_le h_index).1
-
-/-- Let `E` be a CM field with a primitive 5040th root of unity, `𝔸f E` its finite adeles and `Ô E`
-the integral ones. Let `L` be a lattice of rank `r` in `(𝔸f E) ^ κ`: the `Ô E`-span of the columns
-of `B = x a`, with `r` independent columns of `x` over `E` and `a` invertible over `𝔸f E`. If `M` is
-an `Ô E`-submodule of `L` of finite non-zero index `submoduleIndex M L`, then its discriminant is
-that of `L` times this index. -/
-lemma IsLatticeOfRank.discriminant_eq_mul_submoduleIndex {L M : Submodule (Ô E) (κ → 𝔸f E)}
-    (hL : IsLatticeOfRank r L) (h_le : M ≤ L) (h_index : submoduleIndex M L ≠ 0) :
-    discriminant r M = discriminant r L * submoduleIndex M L :=
-  (hL.of_le_and_discriminant_eq_mul_index h_le h_index).2
-
 omit [IsCMField E] [HasPrimitiveRoot5040 E] in
 /-- The `Ô`-span `colLattice` of the columns of `B` lies in `preimageLattice (Ô E) H`, the vectors
 that `H` maps to integral ones, if and only if `H * B` has all entries in `Ô`. -/

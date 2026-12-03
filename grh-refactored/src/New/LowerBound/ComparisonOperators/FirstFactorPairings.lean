@@ -40,7 +40,7 @@ def firstFactorPairing (bases : D.ShortRowBases) (i : ChoiceIndex j) (g : G D.E 
     (splittingV j ϑ).fixedEmb (fun h ↦ star (firstFactor (bases := bases) j ϑ i h)) g
 
 /-- The series `Ξ_{ϑ,i}` is `c″` times the left side `thirdExchangeLeftSide` of the third exchange,
-the class sum over `U(V″)` whose multiple by a number is the twist-free function `choiceFn`. -/
+the class sum over `U(V″)` whose multiple by a number is the twist-free function `traceDatumCarrierPeriod`. -/
 lemma firstFactorPairing_eq_mul_thirdExchangeLeftSide (bases : D.ShortRowBases) (i : ChoiceIndex j) (g : G D.E (D.signsW j)) :
     firstFactorPairing (bases := bases) j ϑ i g = leftSideSeriesScale j * thirdExchangeLeftSide (bases := bases) ϑ j i g := by
   have h_rows : Matrix.fromCols 1 0 * (splittingV j ϑ).stackOverGenScalar i.1 = i.1 := by

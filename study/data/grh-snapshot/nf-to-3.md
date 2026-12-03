@@ -1,6 +1,6 @@
 ## grh-snapshot：正規形から ③ jet の付値 ≥ s_fin
 
-評価の頂点 `New.Parameters.norm_schurJet_jetSeries_le_of_charges`（New.JetEstimates.Divisibility.VacuumJetBounds:185）。閉包（New の部分。正規形の存在定理と定義は箱）：419 宣言。そのうち**正規形の側** 12（箱を含む）、**ほかの入力** 407。正規形の側が直接使うほかの入力（入口）63。
+評価の頂点 `New.Parameters.norm_schurJet_jetSeries_le_of_charges`（New.JetEstimates.Divisibility.VacuumJetBounds:185）。閉包（New の部分。正規形の存在定理と定義は箱）：425 宣言。そのうち**正規形の側** 12（箱を含む）、**ほかの入力** 413。正規形の側が直接使うほかの入力（入口）63。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -38,33 +38,34 @@ flowchart TD
       o9[/"FieldsAndPlaces（1、23）"/]
     end
     subgraph f3["ThetaFunction"]
-      o14[/"JetNormalForm（2、270）"/]
+      o14[/"JetNormalForm（2、271）"/]
     end
     subgraph f4["ThetaFunction.CMConstants"]
       o10[/"CMCurve（2、8）"/]
     end
     subgraph f5["ThetaFunction.CurveTheta"]
-      o11[/"Exponent（1、25）"/]
+      o11[/"Exponent（1、27）"/]
     end
     subgraph f6["ThetaFunction.General"]
       o12[/"CouplingNormalForm（9、15）"/]
       o13[/"DaggerForms（1、2）"/]
     end
     subgraph f7["ThetaFunction.JetScale"]
-      o15[/"Periods（4、110）"/]
+      o15[/"Periods（4、111）"/]
     end
     subgraph f8["ThetaFunction.SpaceTheta"]
       o16[/"JetLines（1、1）"/]
-      o17[/"VacuumData（2、160）"/]
+      o17[/"VacuumData（1、160）"/]
+      o18[/"VacuumLattice（1、11）"/]
     end
     subgraph f9["ThetaFunction.ThetaProducts"]
-      o18[/"NormalForm（1、7）"/]
-      o19[/"Resolution（4、5）"/]
+      o19[/"NormalForm（1、9）"/]
+      o20[/"Resolution（4、5）"/]
     end
     subgraph f10["YoungDiagram.General"]
-      o20[/"ColumnCounts（1、1）"/]
-      o21[/"DiagramWeightBounds（1、5）"/]
-      o22[/"ProductsOfMinors（1、1）"/]
+      o21[/"ColumnCounts（1、1）"/]
+      o22[/"DiagramWeightBounds（1、5）"/]
+      o23[/"ProductsOfMinors（1、1）"/]
     end
   end
   a1 --> a6
@@ -103,6 +104,7 @@ flowchart TD
   NF -.-> o20
   NF -.-> o21
   NF -.-> o22
+  NF -.-> o23
 ```
 
 実線：正規形の側の中の依存（推移的な辺は省いた）。点線：正規形の側の宣言のどれかが、そのモジュールの入口を直接使う（どの宣言がどれを使うかは下の表）。二重枠が評価の頂点、丸が箱（正規形の存在定理と定義）、「性質：」は正規形の存在定理には届かず定義にだけ届く宣言（正規形を仮定にとる補題）。台形の括弧は（入口の数、入口から届く New の宣言の数。正規形の側は除く）。
@@ -114,15 +116,15 @@ flowchart TD
 | `norm_jet_minorProd_le_of_charges_factorialLoss` | JetEstimates.Divisibility.MinorJetDivisibility:227 | 性質（定義だけ） | 82 | **The count with charges.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of infinite places of the field of level `s`, the instance `PadicPlace p` is an embedding of `ℂ` into `ℂ_[p]`, and `κ τ h` is the number of columns |
 | `norm_schurJet_jetSeries_le_of_charges_factorialLoss` | JetEstimates.Divisibility.VacuumJetBounds:140 | 存在定理を使う | 44 | **Divisibility of Schur entries at a non-split prime `p`.** Let `f` be standard data of level one on the space `Hom(stdSpace n, stdSpace n')` of `n' × n` matrices, and `c` a `p`-integral number. |
 | `norm_schurJet_jetSeries_le_of_charges` | JetEstimates.Divisibility.VacuumJetBounds:185 | 評価の頂点 | 22 | The bound for Schur entries with the numerical upper bound on the factorial loss. |
-| `HasNormalForm` | ThetaFunction.General.CouplingNormalForm:50 | 箱 | 8 | `F` has the normal form with the given numbers `ϖ` and `λ_{e j} = l e j`: `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral and `c_ϖ = ϖ ^ (p + 1) / p`. |
-| `HasNormalForm.prefactor_integral` | ThetaFunction.General.CouplingNormalForm:188 | 性質（定義だけ） | 7 | In the normal form every coefficient of `F(ϖ z) * exp (-c_ϖ Ξ)` lies in the valuation ring. |
-| `HasNormalForm.substFactor` | ThetaFunction.General.CouplingNormalForm:196 | 性質（定義だけ） | 5 | The integral factor after substituting the series `Z`. |
-| `HasNormalForm.seriesToCp_substFactor` | ThetaFunction.General.CouplingNormalForm:202 | 性質（定義だけ） | 11 | Mapping the integral substituted factor into `ℂ_[p]` gives the substitution in the explicit prefactor `F(ϖ z) * exp (-c_ϖ Ξ)`. |
-| `HasNormalForm.substFactor_spec` | ThetaFunction.General.CouplingNormalForm:214 | 性質（定義だけ） | 20 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
-| `HasNormalForm.rescale` | ThetaFunction.General.CouplingNormalForm:235 | 性質（定義だけ） | 15 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
-| `HasNormalForm.norm_coeff_subst_le_one` | ThetaFunction.General.CouplingNormalForm:284 | 性質（定義だけ） | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)`. |
+| `HasNormalForm` | ThetaFunction.General.CouplingNormalForm:69 | 箱 | 8 | `F` has the normal form with the given numbers `ϖ` and `λ_{e j} = l e j`: `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral and `c_ϖ = ϖ ^ (p + 1) / p`. |
+| `HasNormalForm.prefactor_integral` | ThetaFunction.General.CouplingNormalForm:207 | 性質（定義だけ） | 7 | In the normal form every coefficient of `F(ϖ z) * exp (-c_ϖ Ξ)` lies in the valuation ring. |
+| `HasNormalForm.substFactor` | ThetaFunction.General.CouplingNormalForm:215 | 性質（定義だけ） | 5 | The integral factor after substituting the series `Z`. |
+| `HasNormalForm.seriesToCp_substFactor` | ThetaFunction.General.CouplingNormalForm:221 | 性質（定義だけ） | 11 | Mapping the integral substituted factor into `ℂ_[p]` gives the substitution in the explicit prefactor `F(ϖ z) * exp (-c_ϖ Ξ)`. |
+| `HasNormalForm.substFactor_spec` | ThetaFunction.General.CouplingNormalForm:233 | 性質（定義だけ） | 20 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
+| `HasNormalForm.rescale` | ThetaFunction.General.CouplingNormalForm:254 | 性質（定義だけ） | 15 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)` with `W` integral. |
+| `HasNormalForm.norm_coeff_subst_le_one` | ThetaFunction.General.CouplingNormalForm:303 | 性質（定義だけ） | 25 | Let `F` have the normal form `F(ϖ z) = W exp (c_ϖ ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j)`. |
 | `hasNormalForm_jetSeries_atRoot` | ThetaFunction.JetNormalForm:129 | 存在定理を使う | 40 | **Normal form at a non-split prime.** Let `V` be a standard hermitian space over the cyclotomic extension `E = P.E s` of `ℚ(√-d)` (`IsStd`: all signs are `+1` and the adelic point is the identity matrix), and let `p` be non-split: the chara |
-| `hasNormalForm_atRoot` | ThetaFunction.ThetaProducts.NormalForm:396 | 箱 | 44 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
+| `hasNormalForm_atRoot` | ThetaFunction.ThetaProducts.NormalForm:358 | 箱 | 44 | Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite place `τ` of `E` let its partner `τ' = -p ^ e τ` be  |
 
 ### ほかの入力の入口（モジュール順）
 
@@ -163,27 +165,27 @@ flowchart TD
 | `instCMTypeE` | Setting.Parameters.FieldsAndPlaces:105 | def | 23 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot、norm_schurJet_jetSeries_le_of_charges、norm_schurJet_jetSeries_le_of_charges_factorialLoss |
 | `cmCurve` | ThetaFunction.CMConstants.CMCurve:21 | def | 7 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot、norm_schurJet_jetSeries_le_of_charges_factorialLoss |
 | `cmPeriod` | ThetaFunction.CMConstants.CMCurve:26 | def | 7 | hasNormalForm_jetSeries_atRoot |
-| `exponentCouplingCoefficient` | ThetaFunction.CurveTheta.Exponent:804 | def | 25 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot |
-| `HasNormalForm.prefactor_eq` | ThetaFunction.General.CouplingNormalForm:175 | thm | 7 | HasNormalForm.prefactor_integral、HasNormalForm.substFactor_spec |
-| `constantCoeff_couplingSum` | ThetaFunction.General.CouplingNormalForm:98 | thm | 5 | HasNormalForm.norm_coeff_subst_le_one、HasNormalForm.substFactor_spec |
-| `coupling` | ThetaFunction.General.CouplingNormalForm:39 | def | 1 | HasNormalForm.norm_coeff_subst_le_one |
-| `couplingSum` | ThetaFunction.General.CouplingNormalForm:44 | def | 2 | HasNormalForm、HasNormalForm.norm_coeff_subst_le_one、HasNormalForm.prefactor_integral、HasNormalForm.rescale、HasNormalForm.substFactor_spec、hasNormalForm_atRoot |
-| `dvd_coeff_subst_couplingSum` | ThetaFunction.General.CouplingNormalForm:264 | thm | 7 | HasNormalForm.norm_coeff_subst_le_one |
-| `norm_coeff_expSubst_smul_le_one` | ThetaFunction.General.CouplingNormalForm:131 | thm | 1 | HasNormalForm.norm_coeff_subst_le_one |
-| `normalPrefactor` | ThetaFunction.General.CouplingNormalForm:169 | def | 3 | HasNormalForm.prefactor_integral、HasNormalForm.seriesToCp_substFactor、HasNormalForm.substFactor、HasNormalForm.substFactor_spec |
-| `rescale_couplingSum` | ThetaFunction.General.CouplingNormalForm:117 | thm | 8 | HasNormalForm.rescale |
-| `subst_expSubst` | ThetaFunction.General.CouplingNormalForm:62 | thm | 1 | HasNormalForm.substFactor_spec |
+| `exponentCouplingCoefficient` | ThetaFunction.CurveTheta.Exponent:802 | def | 27 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot |
+| `HasNormalForm.prefactor_eq` | ThetaFunction.General.CouplingNormalForm:194 | thm | 7 | HasNormalForm.prefactor_integral、HasNormalForm.substFactor_spec |
+| `constantCoeff_couplingSum` | ThetaFunction.General.CouplingNormalForm:117 | thm | 5 | HasNormalForm.norm_coeff_subst_le_one、HasNormalForm.substFactor_spec |
+| `coupling` | ThetaFunction.General.CouplingNormalForm:58 | def | 1 | HasNormalForm.norm_coeff_subst_le_one |
+| `couplingSum` | ThetaFunction.General.CouplingNormalForm:63 | def | 2 | HasNormalForm、HasNormalForm.norm_coeff_subst_le_one、HasNormalForm.prefactor_integral、HasNormalForm.rescale、HasNormalForm.substFactor_spec、hasNormalForm_atRoot |
+| `dvd_coeff_subst_couplingSum` | ThetaFunction.General.CouplingNormalForm:283 | thm | 7 | HasNormalForm.norm_coeff_subst_le_one |
+| `norm_coeff_expSubst_smul_le_one` | ThetaFunction.General.CouplingNormalForm:150 | thm | 1 | HasNormalForm.norm_coeff_subst_le_one |
+| `normalPrefactor` | ThetaFunction.General.CouplingNormalForm:188 | def | 3 | HasNormalForm.prefactor_integral、HasNormalForm.seriesToCp_substFactor、HasNormalForm.substFactor、HasNormalForm.substFactor_spec |
+| `rescale_couplingSum` | ThetaFunction.General.CouplingNormalForm:136 | thm | 8 | HasNormalForm.rescale |
+| `subst_expSubst` | ThetaFunction.General.CouplingNormalForm:81 | thm | 1 | HasNormalForm.substFactor_spec |
 | `daggerForms` | ThetaFunction.General.DaggerForms:27 | def | 2 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot |
-| `exists_jetSeries_map_eq_thetaProd_pow_mul` | ThetaFunction.JetNormalForm:23 | thm | 267 | hasNormalForm_jetSeries_atRoot |
+| `exists_jetSeries_map_eq_thetaProd_pow_mul` | ThetaFunction.JetNormalForm:23 | thm | 268 | hasNormalForm_jetSeries_atRoot |
 | `isIntegralAbove_of_finiteImage_mem` | ThetaFunction.JetNormalForm:108 | thm | 90 | hasNormalForm_jetSeries_atRoot |
 | `areaScale` | ThetaFunction.JetScale.Periods:46 | def | 7 | hasNormalForm_jetSeries_atRoot |
 | `jetScale` | ThetaFunction.JetScale.Periods:56 | def | 93 | hasNormalForm_jetSeries_atRoot、norm_schurJet_jetSeries_le_of_charges、norm_schurJet_jetSeries_le_of_charges_factorialLoss |
-| `norm_iota_periodFactor_eq_one` | ThetaFunction.JetScale.Periods:273 | thm | 107 | hasNormalForm_jetSeries_atRoot |
+| `norm_iota_periodFactor_eq_one` | ThetaFunction.JetScale.Periods:272 | thm | 108 | hasNormalForm_jetSeries_atRoot |
 | `periodFactor` | ThetaFunction.JetScale.Periods:49 | def | 90 | hasNormalForm_jetSeries_atRoot |
 | `Space.jetSeries_mul_eq_rescale` | ThetaFunction.SpaceTheta.JetLines:172 | thm | 1 | hasNormalForm_jetSeries_atRoot |
-| `integralAfter` | ThetaFunction.SpaceTheta.VacuumData:448 | def | 11 | hasNormalForm_jetSeries_atRoot |
-| `standardData` | ThetaFunction.SpaceTheta.VacuumData:466 | def | 160 | hasNormalForm_jetSeries_atRoot、norm_schurJet_jetSeries_le_of_charges、norm_schurJet_jetSeries_le_of_charges_factorialLoss |
-| `norm_pow_succ_div_mul_piPrimeInt` | ThetaFunction.ThetaProducts.NormalForm:68 | thm | 7 | hasNormalForm_atRoot、norm_jet_minorProd_le_of_charges_factorialLoss |
+| `standardData` | ThetaFunction.SpaceTheta.VacuumData:227 | def | 160 | hasNormalForm_jetSeries_atRoot、norm_schurJet_jetSeries_le_of_charges、norm_schurJet_jetSeries_le_of_charges_factorialLoss |
+| `integralAfter` | ThetaFunction.SpaceTheta.VacuumLattice:21 | def | 11 | hasNormalForm_jetSeries_atRoot |
+| `norm_pow_succ_div_mul_piPrimeInt` | ThetaFunction.ThetaProducts.NormalForm:69 | thm | 9 | hasNormalForm_atRoot、norm_jet_minorProd_le_of_charges_factorialLoss |
 | `thetaProd` | ThetaFunction.ThetaProducts.Resolution:167 | def | 1 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot |
 | `IsIntegralAbove` | ThetaFunction.ThetaProducts.Resolution:64 | def | 1 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot |
 | `IsResolution` | ThetaFunction.ThetaProducts.Resolution:55 | def | 2 | hasNormalForm_atRoot、hasNormalForm_jetSeries_atRoot |

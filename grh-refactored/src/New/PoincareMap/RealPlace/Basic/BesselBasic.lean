@@ -142,7 +142,6 @@ lemma RealPlace.besselNormUnipotent_spec (s : (𝔰.middleGram (1 : ℂ)).bessel
   rw [← h_inv, mul_assoc, norm_embedH_mul]
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.sum in
 /-- If `besselLength y ≤ T`, then some `u` in the unipotent group `besselU` gives `‖u * y‖ ≤ T` in
 operator norm. -/
 lemma RealPlace.exists_norm_le_of_besselLength_le {T : ℝ} (hT : besselLength y ≤ T) :
@@ -672,7 +671,7 @@ def RealPlace.gramDiscReal (Z : 𝔰.FrameMatrix) : ℝ := (frameDisc 1 Z).re
 /-- The number (ρ^(9n)/𝗀)^(10⁵n⁴)·d²/(deg·c_G·(𝗀/2)^(k−1)), with n = ϱ+1, k = |κ|,
 c_G = `New.Shape.openCellConst` and 𝗀 = `New.RealPlace.gramDiscReal (New.realFrameGram y)`, taken
 at the matrix of the products h(f_a, y f_b) of the frame with its image under y. It bounds a mass in
-`New.BesselSystem.IsOpenCellBound`, where deg is the degree of a Bessel system, d the dimension of
+`New.BesselSystem.IsFrameFixerAveragedKernelBound`, where deg is the degree of a Bessel system, d the dimension of
 its value space and ρ a bound on the lengths of frame vectors. -/
 def pairingBoundSq (y : 𝔰.G₁) (deg ρ d : ℝ) : ℝ :=
   (ρ ^ (9 * 𝔰.n) / gramDiscReal (realFrameGram y)) ^ (10 ^ 5 * 𝔰.n ^ 4) *

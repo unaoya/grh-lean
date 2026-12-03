@@ -3,6 +3,7 @@ module
 public import Lib.Weil.Lift
 public import Lib.Adelic.Unitary.NegativeSignCounts
 public import New.YoungDiagram.Indices.RowIndices
+public import New.YoungDiagram.General.GridMatching
 public import New.NumberTheory.Twists.TameCharacters
 
 /-!
@@ -31,10 +32,13 @@ variable {j : ℕ} {P : Parameters} (D : Data P) (z : Bool) (o i : ℕ) (τ : D.
 /-- The index set of the node `(i, j)`. For `z = false` (grid `Y`) it is `D.RowIndex` with `i`
 and then `j` blocks of length `t`. For `z = true` (grid `Ỹ`) it is `D.RowIndex ⊕ Unit` with `i`
 blocks of length `t + 1` and `j` blocks of length `t - 1`. -/
-protected def GridIndex (j : ℕ) : Type :=
-  BlockIndex (BlockIndex (BlockIndex D.RowIndex Unit z.toNat) (Fin (D.t + z.toNat)) i)
-    (Fin (D.t - z.toNat)) j
+protected def GridIndex (j : ℕ) : Type := GridNodeIndex D.RowIndex D.t z i j
   deriving Fintype, DecidableEq
+
+/-- The standard node has base `D.RowIndex` and block length `D.t`. -/
+lemma gridIndex_eq_gridNodeIndex (j : ℕ) :
+    D.GridIndex z i j = GridNodeIndex D.RowIndex D.t z i j :=
+  rfl
 
 /-- The numbering of the base index set: `D.basisNumber` on `D.RowIndex`, and `r` for the extra
 point of grid `Ỹ`. -/
@@ -42,20 +46,35 @@ def gridNumber : ∀ z : Bool, BlockIndex D.RowIndex Unit z.toNat ≃ Fin (D.r +
   | false => D.basisNumber
   | true => (D.basisNumber.sumCongr finOneEquiv.symm).trans finSumFinEquiv
 
+/-- The standard grid base is numbered from `D.basisNumber` and appends the extra point. -/
+lemma gridNumber_eq_gridBaseNumber (z : Bool) :
+    D.gridNumber z = gridBaseNumber D.basisNumber z := by
+  cases z <;> rfl
+
 /-- The recursive splitting of the index set of the node `(i, j)` into blocks. An index becomes either a
 base number or a pair `(l, b)` of a block of the first or second kind and a position in that block.
 At the node `(0, 0)` the base number is the one under `D.gridNumber z`; at higher nodes each added block is
 listed by its block index and its position within the block. -/
 def gridBlockEquiv {z : Bool} {i : ℕ} : D.GridIndex z i j ≃
     (Fin (D.r + z.toNat) ⊕ Fin i × Fin (D.t + z.toNat)) ⊕ Fin j × Fin (D.t - z.toNat) :=
-  equivSum (equivSum (D.gridNumber z) i) j
+  gridBlockEquivAt D.basisNumber D.t z i j
+
+/-- At a standard node, the block decomposition uses the numbering `D.basisNumber`. -/
+lemma gridBlockEquiv_eq_gridBlockEquivAt {z : Bool} {i : ℕ} :
+    D.gridBlockEquiv (z := z) (i := i) (j := j) =
+      gridBlockEquivAt D.basisNumber D.t z i j :=
+  rfl
 
 /-- The signs at the node `(i, j)` with offset `o`; the grids are the case `o = 0`, the triangles
 the case `i = 0`. The base index with number `n` has the sign `entrySign o j (n + 1 - k)`, and the
 added blocks have the sign `+1`. -/
 def gridSigns (j : ℕ) (x : D.GridIndex z i j) : ℤˣ :=
-  (D.gridBlockEquiv x).elim
-    (Sum.elim (fun n : Fin (D.r + z.toNat) ↦ entrySign o j (n.val + 1 - D.k)) 1) 1
+  gridSignsOnBlocks D.k o j (D.gridBlockEquiv x)
+
+/-- The signs at a standard node are those of its block positions. -/
+lemma gridSigns_eq_gridSignsOnBlocks (j : ℕ) (x : D.GridIndex z i j) :
+    D.gridSigns z o i j x = gridSignsOnBlocks D.k o j (D.gridBlockEquiv x) :=
+  rfl
 
 /-- The doubled parameter at the node `(i, j)` with offset `o` and the infinite place `τ`: an
 integer vector on the index set (`HCParam`). For `o = 0` it is twice the
@@ -69,6 +88,13 @@ def gridParam (j : ℕ) (τ : D.Φ) : HCParam (D.gridSigns z o i j) := fun x : D
     fun (l, b) ↦ D.t - 1 - 2 * (D.liftWeight (l + 1 + o) τ + z.toNat) - 2 * b
   bif z then y + 1 else if (j + i) % 2 = 1 then y - 1 else y
 
+/-- The standard doubled grid parameter takes the target parameter and lift weights at `τ`. -/
+lemma gridParam_eq_gridParameterOnBlocks (j : ℕ) (τ : D.Φ) (x : D.GridIndex z i j) :
+    D.gridParam z o i j τ x =
+      gridParameterOnBlocks D.t o z (D.targetParameter τ) (fun l ↦ D.liftWeight l τ)
+        (D.gridBlockEquiv x) :=
+  rfl
+
 /-- Grid `Y`: `D.gridParam false o i j τ` is twice `D.targetParameter τ` on the base, with blocks of
 length `t` centred at `w_l` (`1 ≤ l ≤ i`) and at `-w_(o+l)` (`1 ≤ l ≤ j`). All entries are lowered
 by `1` if `i + j` is odd. -/
@@ -79,8 +105,9 @@ lemma gridParam_false (x : D.GridIndex false i j) :
           fun (l, b) ↦ (2 * D.liftWeight (l + 1) τ + D.t - 1 - 2 * b : ℤ))
         (fun (l, b) ↦ (-2 * D.liftWeight (l + 1 + o) τ + D.t - 1 - 2 * b : ℤ)) -
       (if (j + i) % 2 = 1 then 1 else 0) := by
-  rw [gridParam, Bool.cond_false]
-  rcases D.gridBlockEquiv x with (n | ⟨l, b⟩) | ⟨l, b⟩ <;> grind
+  rw [D.gridParam_eq_gridParameterOnBlocks]
+  exact gridParameterOnBlocks_false D.t o (D.targetParameter τ) (fun l ↦ D.liftWeight l τ)
+    (D.gridBlockEquiv x)
 
 /-- Grid `Ỹ`: `D.gridParam true o i j τ` is twice `D.targetParameter τ`, plus `1`, on the base, with
 blocks of length `t + 1` centred at `w_l` (`1 ≤ l ≤ i`) and blocks of length `t - 1` centred at
@@ -91,8 +118,9 @@ lemma gridParam_true (x : D.GridIndex true i j) :
         (Sum.elim (fun n : Fin (D.r + true.toNat) ↦ 2 * D.targetParameter τ n.val + 1)
           fun (l, b) ↦ (2 * D.liftWeight (l + 1) τ + (D.t + 1) - 1 - 2 * b : ℤ))
         fun (l, b) ↦ (-2 * D.liftWeight (l + 1 + o) τ + (D.t - 1) - 1 - 2 * b : ℤ) := by
-  rw [gridParam, Bool.cond_true]
-  rcases D.gridBlockEquiv x with (n | ⟨l, b⟩) | ⟨l, b⟩ <;> grind
+  rw [D.gridParam_eq_gridParameterOnBlocks]
+  exact gridParameterOnBlocks_true D.t o (D.targetParameter τ) (fun l ↦ D.liftWeight l τ)
+    (D.gridBlockEquiv x)
 
 /-- The doubled parameter of `Ỹ^j_i` is minus `gridParam true 0 i j`, entry by entry: minus twice
 `D.targetParameter τ`, minus `1`, on the base, and rising blocks of length `t + 1` centred at `-w_l`
@@ -122,6 +150,11 @@ a weight: if its index type `n` has cardinality `N`, the weight at `τ` is `⌊N
 def gridWeight (c : Bool) (l : ℕ) (n : Type) [Fintype n] (τ : D.Φ) : ℤ :=
   (((Fintype.card n + (!c).toNat) / 2 : ℕ) - D.liftWeight (l + 1) τ : ℤ)
 
+/-- The standard step weight takes the node rank and the weight of lift `l + 1` at `τ`. -/
+lemma gridWeight_eq_gridWeightAt (c : Bool) (l : ℕ) (n : Type) [Fintype n] (τ : D.Φ) :
+    D.gridWeight c l n τ = gridWeightAt c (Fintype.card n) (D.liftWeight (l + 1) τ) :=
+  rfl
+
 /-- The product over the infinite places of the field `D.E` of the chosen joint harmonic
 polynomials (`New.jointHarmonic`) for the nodes `(a, b)` and `(i, j)` of grid `z` with offset `o`.
 The weights are `D.gridWeight c l`, where `l` gives the centre `±w_{l+1}` of the step and `c` the
@@ -139,7 +172,10 @@ def gridHarmonic (o : ℕ) (d c : Bool) (l : ℕ) (z : Bool) (a b i j : ℕ) :
 grid `Ỹ`, where it is the space `Ỹ^j_i`. -/
 lemma card_gridIndex : Fintype.card (D.GridIndex z i j) =
     D.r + z.toNat + i * (D.t + z.toNat) + j * (D.t - z.toNat) := by
-  simp [card_congr D.gridBlockEquiv]
+  calc
+    Fintype.card (D.GridIndex z i j) = Fintype.card (GridNodeIndex D.RowIndex D.t z i j) :=
+      Fintype.card_congr (Equiv.cast (D.gridIndex_eq_gridNodeIndex z i j))
+    _ = _ := by rw [card_gridNodeIndex, D.card_rowIndex]
 
 /-- The negative signs of the node `(i, j)` with offset `o` all lie on the base, so their number
 is that of the `n < r + z` with `entrySign o j (n + 1 - k) = -1`. -/
@@ -147,7 +183,7 @@ lemma negCount_gridSigns_eq_sum : negCount (D.gridSigns z o i j) =
     ∑ n ∈ range (D.r + z.toNat), (if (entrySign o j (n + 1 - D.k) = -1) then 1 else 0) := by
   rw [negCount, Fintype.card_subtype, card_filter, ← D.gridBlockEquiv.symm.sum_comp, sum_range]
   -- the added blocks have the sign `+1` and contribute nothing
-  simp [gridSigns, -sum_boole]
+  simp [gridSigns, gridSignsOnBlocks, -sum_boole]
   rfl
 
 /-- With offset `0`, the node `(i, j)` has `⌊(m - j)/2⌋` negative signs in grid `Y` and
@@ -176,9 +212,12 @@ lemma gridSigns_true_zero : D.gridSigns true 0 0 0 = Sum.elim (D.signsY 0) 1 := 
 Within each block, list its indices in increasing order of their positions. -/
 def gridIndexNumber (z : Bool) (i j : ℕ) : D.GridIndex z i j ≃
     Fin ((D.r + z.toNat + i * (D.t + z.toNat)) + j * (D.t - z.toNat)) :=
-  D.gridBlockEquiv.trans <|
-    ((((Equiv.refl _).sumCongr finProdFinEquiv).trans finSumFinEquiv).sumCongr
-      finProdFinEquiv).trans finSumFinEquiv
+  gridIndexNumberAt D.basisNumber D.t z i j
+
+/-- The consecutive numbering of the standard node uses the initial numbering `D.basisNumber`. -/
+lemma gridIndexNumber_eq_gridIndexNumberAt (z : Bool) (i j : ℕ) :
+    D.gridIndexNumber z i j = gridIndexNumberAt D.basisNumber D.t z i j :=
+  rfl
 
 /-- The two diagonal index types have the same cardinality after adjoining the extra point. -/
 lemma diagonalSigns_card (j : ℕ) :
@@ -203,27 +242,35 @@ lemma diagonalSigns_negCount (j : ℕ) :
 
 /-- Match the diagonal indices of each sign in their increasing grid order. -/
 def orderedDiagonalMatching (j : ℕ) : D.GridIndex true j j ≃ D.GridIndex false j j ⊕ Unit :=
-  let left := D.gridIndexNumber true j j
-  let right := (((D.gridIndexNumber false j j).sumCongr finOneEquiv.symm).trans finSumFinEquiv)
-  let := LinearOrder.lift' left left.injective
-  let := LinearOrder.lift' right right.injective
-  equivOfNegCountEq (D.diagonalSigns_card j) (D.diagonalSigns_negCount j)
+  orderedSignMatching (D.gridIndexNumber true j j)
+    (gridBaseNumber (D.gridIndexNumber false j j) true)
+    (D.diagonalSigns_card j) (D.diagonalSigns_negCount j)
+
+/-- The standard diagonal matching uses the consecutive grid numberings, with the extra
+point numbered last on the smaller grid. -/
+lemma orderedDiagonalMatching_eq_orderedSignMatching (j : ℕ) :
+    D.orderedDiagonalMatching j = orderedSignMatching (D.gridIndexNumber true j j)
+      (gridBaseNumber (D.gridIndexNumber false j j) true)
+      (D.diagonalSigns_card j) (D.diagonalSigns_negCount j) :=
+  rfl
 
 /-- The sign of the extra index in the diagonal matching is `(-1) ^ min j D.m`. -/
 lemma orderedDiagonalMatching_spec (j : ℕ) :
     Sum.elim (D.gridSigns false 0 j j) (fun _ : Unit ↦ (-1) ^ min j D.m) ∘
-      D.orderedDiagonalMatching j = D.gridSigns true 0 j j := by
-  let left := D.gridIndexNumber true j j
-  let right := (((D.gridIndexNumber false j j).sumCongr finOneEquiv.symm).trans finSumFinEquiv)
-  let := LinearOrder.lift' left left.injective
-  let := LinearOrder.lift' right right.injective
-  exact equivOfNegCountEq_spec (D.diagonalSigns_card j) (D.diagonalSigns_negCount j)
+      D.orderedDiagonalMatching j = D.gridSigns true 0 j j :=
+  orderedSignMatching_spec (D.gridIndexNumber true j j)
+    (gridBaseNumber (D.gridIndexNumber false j j) true)
+    (D.diagonalSigns_card j) (D.diagonalSigns_negCount j)
 
 /-- A bijection from the index set of `Y` at `(j, j)` plus one point to that of `Ỹ`. It is the
 identity for `j = 0`. For `j > 0` it matches each sign fiber in increasing order. -/
-def gridDiagEquiv : ∀ j : ℕ, D.GridIndex false j j ⊕ Unit ≃ D.GridIndex true j j
-  | 0 => Equiv.refl (D.GridIndex false 0 0 ⊕ Unit)
-  | j + 1 => (D.orderedDiagonalMatching (j + 1)).symm
+def gridDiagEquiv : ∀ j : ℕ, D.GridIndex false j j ⊕ Unit ≃ D.GridIndex true j j :=
+  gridDiagonalEquivAt D.t D.orderedDiagonalMatching
+
+/-- The standard diagonal equivalence uses the signs matched by `D.orderedDiagonalMatching`. -/
+lemma gridDiagEquiv_eq_gridDiagonalEquivAt (j : ℕ) :
+    D.gridDiagEquiv j = gridDiagonalEquivAt D.t D.orderedDiagonalMatching j :=
+  rfl
 
 /-- For `j ≤ m` and offset `0`, the signs of `Ỹ` at `(j, j)` are, through `D.gridDiagEquiv j`,
 those of `Y` together with the sign `(-1)^j` at the extra point. -/
@@ -233,7 +280,8 @@ lemma sumElim_gridSigns_comp_gridDiagEquiv_symm (hj : j ≤ D.m) :
   cases j with
   | zero => exact D.gridSigns_true_zero.symm
   | succ j =>
-    rw [gridDiagEquiv, Equiv.symm_symm]
+    have h_match : D.gridDiagEquiv (j + 1) = (D.orderedDiagonalMatching (j + 1)).symm := rfl
+    rw [h_match, Equiv.symm_symm]
     simpa only [min_eq_left hj] using (D.orderedDiagonalMatching_spec (j + 1))
 
 end Nodes

@@ -48,13 +48,11 @@ lemma trace_heckeOnGood_eq_sum [hs : ∀ v : D.Φ, (toHCParam s (D.paramW v)).Ha
         (T.val V * (D.principalRep V).asAlgebraHom (tupleIdem D.RowIndex c)) := by
   set e : End ℂ (D.PrincipalForm V) := (D.principalRep V).asAlgebraHom D.e₀ with he
   have he_idem : IsIdempotentElem e := D.isCentralProj_e₀.1.map (D.principalRep V).asAlgebraHom
-  -- The good forms are the range of `e`, so `T e` agrees with `T` on them.
-  have h_maps (y : D.PrincipalForm V) : (T.val V * e) y ∈ D.GoodForm V :=
-    (D.heckeOnGood V T ⟨e y, mem_range_self e y⟩).prop
-  have h_restrict : D.heckeOnGood V T = (T.val V * e).restrict fun y _ ↦ h_maps y := by
-    ext y : 2
-    simp [coe_heckeOnGood_apply, he_idem.mem_range_iff.mp y.prop]
-  rw [h_restrict, trace_restrict_eq_of_forall_mem _ _ h_maps]
+  have h_trace : trace ℂ (D.GoodForm V) (D.heckeOnGood V T) =
+      trace ℂ (D.PrincipalForm V) (T.val V * e) :=
+    trace_restrict_range_eq_trace_mul_of_isIdempotentElem he_idem (T.val V)
+      (fun y hy ↦ (D.heckeOnGood V T ⟨y, hy⟩).prop)
+  rw [h_trace]
   simp [he, e₀, Finset.mul_sum]
 
 open scoped Classical in

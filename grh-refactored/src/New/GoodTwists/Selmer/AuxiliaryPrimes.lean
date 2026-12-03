@@ -109,9 +109,40 @@ section AnticyclotomicChar
 open NeZero Nat Subgroup QuotientGroup MonoidHom Valued Multiplicative
 open scoped Pointwise
 
-/-- A discrete logarithm at `P`: let `P.q = 1 + q * k` be prime and let the residue of the local
-unit `u` generate the units of the residue field. Then some character of `E_Pˣ` to `ℤ/q` sends `u`
-to the generator `1` and is trivial on every `t` with `t ≡ 1` or `t ^ k ≡ 1` modulo `P`. -/
+/-- Remove the uniformizer power prescribed by the valuation of a nonzero local-field element. -/
+noncomputable def New.Selmer.localUnitPart {E : Type*} [Field E] [NumberField E] {P : FinPlace E} :
+    (LocField P)ˣ →* (LocInt P).unitGroup :=
+  have h_unit_mem (t : (LocField P)ˣ) :
+      t * uniformizer P ^ (v t.val).log ∈ (LocInt P).unitGroup := by
+    refine (v.mem_unitGroup_iff ..).mpr ?_
+    have h_cancel : v t.val * WithZero.exp (-(v t.val).log) = 1 := by
+      rw [WithZero.exp_neg, WithZero.exp_log (by simp), mul_inv_cancel₀ (by simp)]
+    simpa [v_uniformizer, ← WithZero.exp_zsmul] using h_cancel
+  .mk' (fun t ↦ ⟨t * uniformizer P ^ (v t.val).log, h_unit_mem t⟩) <| by
+    intro t t'
+    have h_log : (v (t * t').val).log = (v t.val).log + (v t'.val).log := by simp
+    ext1
+    simp only [Subgroup.coe_mul, h_log, zpow_add]
+    exact mul_mul_mul_comm ..
+
+/-- Reduce the unit part in the residue field. -/
+noncomputable def New.Selmer.localResidueOfUnitPart {E : Type*} [Field E] [NumberField E] {P : FinPlace E} :
+    (LocField P)ˣ →* (IsLocalRing.ResidueField (LocInt P))ˣ :=
+  (LocInt P).unitGroupToResidueFieldUnits.comp localUnitPart
+
+open New in
+private lemma orderOf_residue_generator {E : Type*} [Field E] [NumberField E] {P : FinPlace E}
+    {q k : ℕ} (hk : P.q = 1 + q * k) {u : (LocField P)ˣ} (hu : u ∈ (LocInt P).unitGroup)
+    (h_gen : ∀ z : (IsLocalRing.ResidueField (LocInt P))ˣ,
+      z ∈ zpowers ((LocInt P).unitGroupToResidueFieldUnits ⟨u, hu⟩)) :
+    orderOf ((LocInt P).unitGroupToResidueFieldUnits ⟨u, hu⟩) = q * k := by
+  rw [orderOf_eq_card_of_forall_mem_zpowers h_gen, card_units, ← tsub_eq_of_eq_add_rev hk,
+    ← card_ResField P]
+  rfl
+
+/-- Reduce the unit part of `t` in the residue field, then take the discrete logarithm
+with base the residue of `u`, modulo `q`. The residue of `u` generates the unit group
+of order `q * k`. -/
 noncomputable def New.Selmer.localDiscreteLog {E : Type*} [Field E] [NumberField E] {P : FinPlace E}
     {q k : ℕ} (hk : P.q = 1 + q * k) {u : (LocField P)ˣ}
     (hu : u ∈ (LocInt P).unitGroup)
@@ -119,30 +150,14 @@ noncomputable def New.Selmer.localDiscreteLog {E : Type*} [Field E] [NumberField
       z ∈ zpowers ((LocInt P).unitGroupToResidueFieldUnits ⟨u, hu⟩)) :
     (LocField P)ˣ →* Multiplicative (ZMod q) :=
   let g : (IsLocalRing.ResidueField (LocInt P))ˣ := (LocInt P).unitGroupToResidueFieldUnits ⟨u, hu⟩
-  have h_unit_mem (t : (LocField P)ˣ) :
-      t * uniformizer P ^ (v t.val).log ∈ (LocInt P).unitGroup := by
-    refine (v.mem_unitGroup_iff ..).mpr ?_
-    have h_cancel : v t.val * WithZero.exp (-(v t.val).log) = 1 := by
-      rw [WithZero.exp_neg, WithZero.exp_log (by simp), mul_inv_cancel₀ (by simp)]
-    simpa [v_uniformizer, ← WithZero.exp_zsmul] using h_cancel
-  -- `unitPart` divides out the power of the uniformizer; `residueUnit` is the residue of the result
-  let unitPart : (LocField P)ˣ →* (LocInt P).unitGroup :=
-    .mk' (fun t ↦ ⟨t * uniformizer P ^ (v t.val).log, h_unit_mem t⟩) <| by
-      intro t t'
-      have h_log : (v (t * t').val).log = (v t.val).log + (v t'.val).log := by simp
-      ext1
-      simp only [Subgroup.coe_mul, h_log, zpow_add]
-      exact mul_mul_mul_comm ..
-  let residueUnit : (LocField P)ˣ →* (IsLocalRing.ResidueField (LocInt P))ˣ :=
-    (LocInt P).unitGroupToResidueFieldUnits.comp unitPart
+  let residueUnit := localResidueOfUnitPart (P := P)
   have h_order : orderOf g = q * k := by
-    rw [orderOf_eq_card_of_forall_mem_zpowers h_gen, card_units, ← tsub_eq_of_eq_add_rev hk,
-      ← card_ResField P]
-    rfl
+    exact orderOf_residue_generator hk hu h_gen
   have h_order_dvd : orderOf (ofAdd (1 : ZMod q)) ∣ orderOf g := by simp [h_order]
   (monoidHomOfForallMemZpowers h_gen h_order_dvd).comp residueUnit
 
-/-- Specification of the expression from `exists_discreteLog`. -/
+/-- In additive notation the discrete logarithm sends `u` to `1` and sends `t` to `0`
+if `t ≡ 1` or `t ^ k ≡ 1` modulo `P`. -/
 lemma New.Selmer.localDiscreteLog_spec {E : Type*} [Field E] [NumberField E] {P : FinPlace E}
     {q k : ℕ} (hp : P.q.Prime) (hk : P.q = 1 + q * k) {u : (LocField P)ˣ}
     (hu : u ∈ (LocInt P).unitGroup)
@@ -154,47 +169,28 @@ lemma New.Selmer.localDiscreteLog_spec {E : Type*} [Field E] [NumberField E] {P 
       ∀ t : (LocField P)ˣ, v ((t ^ k).val - 1) < 1 → lg t = 1 := by
   set g : (IsLocalRing.ResidueField (LocInt P))ˣ := (LocInt P).unitGroupToResidueFieldUnits ⟨u, hu⟩
   have hu_unit : v u.val = 1 := (v.mem_unitGroup_iff _ u).mp hu
-  have h_unit_mem (t : (LocField P)ˣ) :
-      t * uniformizer P ^ (v t.val).log ∈ (LocInt P).unitGroup := by
-    refine (v.mem_unitGroup_iff ..).mpr ?_
-    have h_cancel : v t.val * WithZero.exp (-(v t.val).log) = 1 := by
-      rw [WithZero.exp_neg, WithZero.exp_log (by simp), mul_inv_cancel₀ (by simp)]
-    simpa [v_uniformizer, ← WithZero.exp_zsmul] using h_cancel
-  -- `unitPart` divides out the power of the uniformizer; `residueUnit` is the residue of the result
-  let unitPart : (LocField P)ˣ →* (LocInt P).unitGroup :=
-    .mk' (fun t ↦ ⟨t * uniformizer P ^ (v t.val).log, h_unit_mem t⟩) <| by
-      intro t t'
-      have h_log : (v (t * t').val).log = (v t.val).log + (v t'.val).log := by simp
-      ext1
-      simp only [Subgroup.coe_mul, h_log, zpow_add]
-      exact mul_mul_mul_comm ..
-  let residueUnit : (LocField P)ˣ →* (IsLocalRing.ResidueField (LocInt P))ˣ :=
-    (LocInt P).unitGroupToResidueFieldUnits.comp unitPart
-  have h_residue_one (t : (LocField P)ˣ) (ht : v (t.val - 1) < 1) : residueUnit t = 1 := by
+  have h_residue_one (t : (LocField P)ˣ) (ht : v (t.val - 1) < 1) : localResidueOfUnitPart t = 1 := by
     have ht_unit : v t.val = 1 := by simpa using v.map_one_add_of_lt ht
-    exact Units.ext (residue_eq_iff_valuation_sub_lt_one.mpr (by simpa [unitPart, ht_unit]))
+    exact Units.ext (residue_eq_iff_valuation_sub_lt_one.mpr (by
+      simpa [localResidueOfUnitPart, localUnitPart, ht_unit]))
   have h_order : orderOf g = q * k := by
-    rw [orderOf_eq_card_of_forall_mem_zpowers h_gen, card_units, ← tsub_eq_of_eq_add_rev hk,
-      ← card_ResField P]
-    rfl
-  have h_order_dvd : orderOf (ofAdd (1 : ZMod q)) ∣ orderOf g := by simp [h_order]
-  -- `lg` is `residueUnit` followed by the character of the residue units that sends `g` to `1`
-  let lg : (LocField P)ˣ →* Multiplicative (ZMod q) :=
-    (monoidHomOfForallMemZpowers h_gen h_order_dvd).comp residueUnit
-  have hlg_u : lg u = ofAdd 1 := by simp [lg, residueUnit, unitPart, hu_unit, g]
+    exact orderOf_residue_generator hk hu h_gen
+  let lg := localDiscreteLog hk hu h_gen
+  have hlg_u : lg u = ofAdd 1 := by
+    simp [lg, localDiscreteLog, localResidueOfUnitPart, localUnitPart, hu_unit]
   change lg u = ofAdd 1 ∧
       (∀ t : (LocField P)ˣ, v (t.val - 1) < 1 → lg t = 1) ∧
       ∀ t : (LocField P)ˣ, v ((t ^ k).val - 1) < 1 → lg t = 1
-  refine ⟨hlg_u, fun t ht ↦ by simp [lg, h_residue_one t ht], fun t ht ↦ ?_⟩
-  -- `residueUnit t = g ^ e` has `k`-th power `1`, so the order `q * k` of `g` divides `e * k`
-  obtain ⟨e, he⟩ : ∃ e : ℤ, g ^ e = residueUnit t := h_gen (residueUnit t)
-  have h_residue_pow : residueUnit t ^ k = 1 := by simpa using h_residue_one _ ht
+  refine ⟨hlg_u, fun t ht ↦ by simp [lg, localDiscreteLog, h_residue_one t ht], fun t ht ↦ ?_⟩
+  -- The residue of `t` is `g ^ e` and its `k`-th power is `1`, so `q * k` divides `e * k`.
+  obtain ⟨e, he⟩ : ∃ e : ℤ, g ^ e = localResidueOfUnitPart t := h_gen (localResidueOfUnitPart t)
+  have h_residue_pow : localResidueOfUnitPart t ^ k = 1 := by simpa using h_residue_one _ ht
   have h_dvd : (q * k : ℤ) ∣ e * k := by
     simpa [← he, ← zpow_natCast, ← zpow_mul, ← orderOf_dvd_iff_zpow_eq_one, h_order]
       using h_residue_pow
   have hk_ne : k ≠ 0 := fun h ↦ hp.one_lt.ne' (by simpa [h] using hk)
   have hq_dvd : (q : ℤ) ∣ e := Int.dvd_of_mul_dvd_mul_right (Int.natCast_ne_zero.2 hk_ne) h_dvd
-  simpa [lg, ← he, ← orderOf_dvd_iff_zpow_eq_one] using hq_dvd
+  simpa [lg, localDiscreteLog, ← he, ← orderOf_dvd_iff_zpow_eq_one, g] using hq_dvd
 
 /-- Let `σ` be a Frobenius at a place above `P`, with `P.q = 1 + n * k`. If `σ` fixes an `n`-th root
 of a `T`-unit `u`, where `P ∉ T`, then `u ^ k ≡ 1` modulo `P`. -/
@@ -331,8 +327,9 @@ lemma New.Selmer.anticyclotomicLift_spec {E : Type} [Field E]
   have hθ'_cont : Continuous θ' := hθ_cont.comp (continuous_id.div' continuous_star)
   exact artinMapLiftOfPrincipal_spec Gal(Ω/E) θ' hθ'_cont hθ'_rat
 
-/-- The two characters are formed from the supplied tame unit. Only the local tame unit must be
-obtained from local reciprocity. -/
+/-- The supplied tame unit gives the normalization `χ(τ) = 1` in additive notation, where
+`τ` is the tame generator. On an Artin symbol of `x`, the value of `χ` is `θ(x / star x)`
+in multiplicative notation. -/
 lemma New.Selmer.anticyclotomicChar_of_frob_fixes_roots_spec {E : Type} [Field E]
     [EmbeddedNumberField E] [NumberField.IsCMField E] {q k : ℕ} [NeZero q] {T : Set (FinPlace E)}
     (h_gen : principalIdele.range ⊔ idelesUnitOff T = ⊤) {s : Finset (Additive (T.unit E))}

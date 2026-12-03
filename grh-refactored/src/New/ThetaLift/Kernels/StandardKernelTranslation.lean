@@ -3,7 +3,7 @@ module
 public import Lib.General.Algebra.PolynomialOperators
 public import Lib.Weil.DualPair.KernelLaws
 public import Lib.GLn.SchurModule.SchurNorm
-public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import New.NumberTheory.Twists.TameCharacters -- shake: keep
 public import New.YoungDiagram.General.DeterminantProducts.Substitutions
 

@@ -172,7 +172,9 @@ lemma norm_sum_div_basisScale_smul_frameVector_le [S.HasLevelAndSizeBounds] {z :
 `boxedPoints`. Let `Y` be the first `j` rows of the matrix `S.frameProducts γ` of products
 `h(f_i, γ f_l)`, completed by rows of the identity matrix. At every infinite place `v`, with
 embedding `Φ v`, the entries of the adjugate of `Y` have norm at most
-`S.b ^ ((2 + 134 𝔰.n) 𝔰.ϱ)`. -/
+`S.b ^ ((2 + 134 𝔰.n) 𝔰.ϱ)`. The entries of `Y` are bounded by `S.b ^ (134 𝔰.n)`
+using the frame products. In each cofactor of order `ϱ`, the factor `ϱ² ≤ S.b²` accounts
+for the additional `2` in the exponent. -/
 lemma HasBoxOverlap.norm_adjugate_paddedLeadingRows_le [S.HasLevelAndSizeBounds] {γ : S.G E} (h_near : S.HasBoxOverlap γ)
     (j : Fin (𝔰.ϱ + 2)) (v : InfinitePlace E) (k l : Fin (𝔰.ϱ + 1)) :
     ‖Φ v ((paddedLeadingRows j (S.frameProducts γ)).adjugate k l)‖ ≤
@@ -200,7 +202,10 @@ noncomputable def sharedIsotropicCoords (S : BesselSeriesData E 𝔰) (j : Fin (
       (frameImage γ.val.val * (paddedLeadingRows j (S.frameProducts γ)).adjugate) (.inl a) k
     else 0
 
-/-- The standard-frame coordinates scaled by the determinant of the padded matrix. -/
+/-- The standard-frame coordinates `paddedInverseMovedFrameCoords j γ k` scaled by
+`det Y`, where `Y` is the padded matrix of frame products. At cell rank `j` and for `j ≤ k`,
+`sharedAdjugateFrameCoords_spec` identifies the resulting vector with column `k` of
+`frameImage γ · adj Y`. -/
 noncomputable def sharedAdjugateFrameCoords {S : BesselSeriesData E 𝔰} (j : Fin (𝔰.ϱ + 2))
     (γ : S.G E) (k : Fin (𝔰.ϱ + 1)) : Fin (𝔰.ϱ + 1) → E :=
   (paddedLeadingRows j (S.frameProducts γ)).det • paddedInverseMovedFrameCoords j γ k
@@ -261,7 +266,9 @@ have cell rank `j`. Let `γ` also be near. Let `Y` be the first `j` rows of `S.f
 completed by rows of `1`. If `j ≤ k`, column `k` of `S.sharedIsotropicCoords j γ` consists of the
 coordinates along `e₁, …, e_ϱ` of column `k` of `γ f · adj Y`, which lies in the spans of both the
 frame `f` and `γ f`. If `k < j`, the column is zero. All these entries have norm at most
-`S.b ^ (182 n²)` under the embedding `Φ v` of every infinite place `v`, where `n = ϱ + 1`. -/
+`S.b ^ (182 n²)` under the embedding `Φ v` of every infinite place `v`, where `n = ϱ + 1`.
+The exponent bounds the sum of the coefficient recovery exponent `46 n²`, the adjugate
+exponent `(2 + 134 n) ϱ`, and the frame sum exponent `1 + 23 ϱ + 37 n`. -/
 lemma HasCellRank.norm_sharedIsotropicCoords_le [S.HasLevelAndSizeBounds] [HasPrimitiveRoot5040 E]
     {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} (h : S.HasCellRank j γ) (h_near : S.HasBoxOverlap γ)
     (v : InfinitePlace E) (a : Fin 𝔰.ϱ) (k : Fin (𝔰.ϱ + 1)) :
@@ -298,8 +305,7 @@ lemma HasCellRank.norm_sharedIsotropicCoords_le [S.HasLevelAndSizeBounds] [HasPr
         rw [hw]
         exact (sum_smul_frameVector_eq γ y v (Y.adjugate.col k)).symm
   have h_size : besselLength (y v) ≤ S.b ^ (7 * 𝔰.n) :=
-    (inCut_of_mem_boxedPoints hy v).trans
-      (pow_le_pow_right₀ hb (by linarith [S.ten_pow_five_le_varrho]))
+    h_cut.trans (pow_le_pow_right₀ hb (by linarith [S.ten_pow_five_le_varrho]))
   have h_coeff : ‖Φ v (w a.castSucc)‖ / ‖s a.castSucc‖ ≤ S.b ^ (46 * 𝔰.n ^ 2) *
       (S.b ^ ((2 + 134 * 𝔰.n) * 𝔰.ϱ) * S.b ^ (1 + 23 * 𝔰.ϱ + 37 * 𝔰.n)) / ‖s a.castSucc‖ :=
     calc _ ≤ S.b ^ (46 * 𝔰.n ^ 2) * ‖∑ i, (Φ v (w i) / s i) • frameVector (y v) i‖ := by

@@ -10,7 +10,7 @@ public import Lib.Adelic.Adeles.IdeleModulus
 # Finite Heisenberg datum, its lattice vacuum and the finite multiplier
 
 This file treats the finite part of the standard Heisenberg model on vectors `ι → 𝔸f E` of finite
-adeles of a CM field `E`. The elements `j`, `α` and the character `υ` come from `New.WeilData`, and
+adeles of a CM field `E`. The elements `j`, `α` and the character `υ` come from `New.WeilArithmeticData`, and
 `New.ψf` is the standard character. We write `Ô` for `New.Ô E`, `ψ₀` for the complex character
 `New.stdLattice.selfDualAddChar E`, z ↦ `ψf (j α ᾱ z)`, `x* y` for `star x ⬝ᵥ y`, and `c₀` for the
 integral element `WeilData.traceOne` of `E`, which satisfies `c₀ + star c₀ = 1`. This file builds
@@ -30,8 +30,7 @@ proves a lemma that fixes a sign by a congruence modulo `4`.
   `New.finMultiplier_eq_of_supportedOn`.
 
 Notions from other files:
-* `New.WeilData`: Weil data on a CM field E with a primitive 5040th root of unity, so that E/E⁺ is
-  unramified at the finite places. They consist of ȷ in E with ȷ = −ȷ̄, Im τȷ > 0 for every τ in the
+* `New.WeilArithmeticData`: arithmetic data on a CM field E. They consist of ȷ in E with ȷ = −ȷ̄, Im τȷ > 0 for every τ in the
   CM type and (1 − ȷ⁻¹)/2 integral; a finite idele α for which the completed integers Ô are
   self-dual under (z, u) ↦ ψ_f(ȷαᾱzu); and a splitting character υ equal to −1 at uniformisers of
   the places w with w = w̄.
@@ -143,7 +142,7 @@ section FiniteHeisenberg
 
 open NumberField Matrix AddChar Circle WeilData
 
-variable (E ι : Type*) [Field E] [CMType E] [WeilData E] [Fintype ι]
+variable (E ι : Type*) [Field E] [CMType E] [WeilArithmeticData E] [Fintype ι]
 
 /-! ### The lattice and the character -/
 
@@ -206,10 +205,10 @@ lemma traceOneAdele_mem : traceOneAdele ∈ Ô E := algebraMap_mem_Ô.mpr isInte
 lemma traceOneAdele_add_star : traceOneAdele + star traceOneAdele = (1 : 𝔸f E) := by
   simp [traceOneAdele, WeilData.traceOne, ← map_add, ← add_div]
 
-omit [WeilData E] in
+omit [WeilArithmeticData E] in
 lemma two_mul_half : 2 * half = (1 : 𝔸f E) := by norm_num [half, two_mul, ← map_add]
 
-omit [WeilData E] in
+omit [WeilArithmeticData E] in
 lemma star_half : star (half : 𝔸f E) = half := by simp [half]
 
 attribute [grind .] traceOneAdele_add_star two_mul_half star_half
@@ -326,7 +325,7 @@ lemma star_dotProduct_mem {y z : ι → 𝔸f E} (hy : y ∈ stdLattice E ι) (h
 
 /-! ### The vacuum and self-duality -/
 
-variable [WeilData E]
+variable [WeilArithmeticData E]
 
 /-- Let ψ₀(z) = ψ_f(ȷαᾱz) be the self-dual character of the finite adeles
 (`New.stdLattice.selfDualAddChar`), and let `c₀` be the integer of the Weil data with c₀ + c̄₀ = 1
@@ -444,7 +443,7 @@ end New.stdLattice
 
 The finite part `Δ_f` of the multiplier that normalises the Weil representation. For `g` in
 `GL_ι(𝔸_f)` choose `u` with `u Ô^ι = Ô^ι ∩ g⁻¹ Ô^ι`; then `Δ_f g = χ_f (det u)`, where
-`χ_f = υ |·|^(-1/2)` and `υ` is the splitting character of the Weil data `New.WeilData`.
+`χ_f = υ |·|^(-1/2)` and `υ` is the splitting character of `New.WeilArithmeticData`.
 
 * `New.IsSaturating`, `New.IsSaturating.exists_isSaturating`: the relation between `g` and `u`, in a
   form that makes sense over any subring of a ring, and the existence of `u`.
@@ -664,7 +663,7 @@ open MeasureTheory Matrix ComplexConjugate NumberField GeneralLinearGroup WeilDa
 attribute [local simp] mem_subring_matrix_iff
 
 variable {E ι κ B : Type*} [Ring B] {S : Subring B} [Field E] [CMType E] [Fintype ι] [DecidableEq ι]
-  [Fintype κ] (g : GL ι (𝔸f E)) {u b b' k k' : GL ι (𝔸f E)} {w : FinPlace E} [WeilData E]
+  [Fintype κ] (g : GL ι (𝔸f E)) {u b b' k k' : GL ι (𝔸f E)} {w : FinPlace E} [WeilArithmeticData E]
 
 /-! ### The multiplier on `GL_ι(𝔸_f)` -/
 
@@ -824,7 +823,7 @@ lemma glMultiplier_mul_of_map_evalAt_eq_one
   · have h_comp : (b * b').map (evalAt w) = b.map (evalAt w) := by rw [map_mul, hb', mul_one]
     simp [h_local h_comp, v_det_saturatingElem_eq_one hb']
 
-omit [WeilData E] in
+omit [WeilArithmeticData E] in
 /-- For a bijection `e : n ≃ ι ⊕ κ` and `x`, `y` in `GL_ι(Ô)`, `GL_κ(Ô)`, the block diagonal
 matrix of `x` and `y`, relabelled along `e`, lies in `GL_n(Ô)`. -/
 lemma reindexGL_blockGL_mem_intGL [DecidableEq κ] {n : Type*} [Fintype n] [DecidableEq n]
@@ -893,7 +892,7 @@ lemma glMultiplier_eq_pow_of_local {y : (Matrix ι ι (LocField w))ˣ}
     rw [ideleAbs_locFullIdele, ← h_norm, Real.sqrt_inv, Complex.ofReal_inv]
   rw [glMultiplier, chiFin_congr h_val, map_pow, h_unif]
 
-omit [WeilData E] in
+omit [WeilArithmeticData E] in
 /-- Let `g`, `u` be invertible `ι × ι` matrices over the finite adeles `𝔸f E`, with `u` saturating
 `g` over integral matrices (`New.IsSaturating`): `u` and `g u` have entries in `Ô`, and
 `u⁻¹ = l + m g` for some matrices `l`, `m` over `Ô`. Then the vectors `x` of the lattice `Ô^ι`

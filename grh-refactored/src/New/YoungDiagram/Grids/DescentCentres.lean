@@ -26,17 +26,25 @@ doubled target parameter {2ς_p : p < r}, and its only centre is the down centre
 def descentCentres (τ : D.Φ) (j : D.LiftIndex) : CentreSystem (ℕ ⊕ ℕ) :=
   { D.gridCentres τ false with centres := {.inr (j - 1)} }
 
+/-- The standard descent at `j` takes the same target parameter and lift weights at `τ`. -/
+lemma descentCentres_eq_descentCentresAt (τ : D.Φ) (j : D.LiftIndex) :
+    D.descentCentres τ j =
+      descentCentresAt D.r D.t j (D.targetParameter τ) (fun l ↦ D.liftWeight l τ) :=
+  rfl
+
 /-- The value of the centre `.inr (j - 1)` of `D.descentCentres τ j` is `-D.liftWeight j τ`, minus
 the weight at `τ` of the character of the `j`-th lift. -/
 lemma descentCentres_centre (τ : D.Φ) (j : D.LiftIndex) :
     (D.descentCentres τ j).centre (.inr (j - 1)) = -D.liftWeight j τ := by
-  simp [descentCentres, gridCentres, Nat.sub_add_cancel j.prop.1]
+  rw [D.descentCentres_eq_descentCentresAt]
+  exact descentCentresAt_centre D.r D.t j (D.targetParameter τ) (fun l ↦ D.liftWeight l τ) j.prop.1
 
 /-- When the block of the only centre of `New.Data.descentCentres` is present, every entry has the
 sign +. -/
 lemma sign_descentCentres (τ : D.Φ) (j : D.LiftIndex) (y : ℤ) :
     (D.descentCentres τ j).sign (insert (.inr (j - 1)) ∅) y = 1 := by
-  simp [CentreSystem.sign, descentCentres]
+  rw [D.descentCentres_eq_descentCentresAt]
+  exact sign_descentCentresAt D.r D.t j (D.targetParameter τ) (fun l ↦ D.liftWeight l τ) y
 
 /-- The entries of `D.paramW v`, twice the Harish-Chandra parameter at the place `v` of the discrete
 series on G₁, have absolute value at most `3 a`, where `a = D.a` is a size parameter of D. -/

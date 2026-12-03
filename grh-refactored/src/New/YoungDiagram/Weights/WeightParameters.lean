@@ -67,15 +67,22 @@ variable {P : Parameters} (D : Data P)
 `κ_j(τ) = D.liftWeight j τ`. -/
 def lastEntry (j : ℕ) (τ : D.Φ) : ℤ := if j = 0 then 0 else (D.n (j - 1) / 2 - D.liftWeight j τ : ℤ)
 
+/-- At `τ`, the standard last weight entry uses `D.n (j - 1)` and `D.liftWeight j τ`. -/
+lemma lastEntry_eq_lastWeightEntryAt (j : ℕ) (τ : D.Φ) :
+    D.lastEntry j τ = lastWeightEntryAt j (D.n (j - 1)) (D.liftWeight j τ) :=
+  rfl
+
 /-- Twice the Harish-Chandra parameters of the `X_j` at the place `τ`, in decreasing order: first
 `λ^X = [k] + (a_τ, 0, …, 0)`, then the blocks `-κ_i + [t + 1]` for `i = 1, 2, …`. The parameter of
 `X_j` consists of the first `n_j` entries. That they decrease follows from `weightX_eq`. -/
 def paramX (τ : D.Φ) (p : ℕ) : ℤ :=
-  if p < D.k then
-    twiceBlockEntry D.k p + if p = 0 then 2 * (D.firstRowExcess τ : ℤ) else 0
-  else
-    twiceBlockEntry (D.t + 1) ((p - D.k) % (D.t + 1)) -
-      2 * D.liftWeight ((p - D.k) / (D.t + 1) + 1) τ
+  doubledColumnParameterAt D.k D.t (D.firstRowExcess τ) (fun j ↦ D.liftWeight j τ) p
+
+/-- The standard column parameter takes the long-row length and lift weights at `τ`. -/
+lemma paramX_eq_doubledColumnParameterAt (τ : D.Φ) (p : ℕ) :
+    D.paramX τ p =
+      doubledColumnParameterAt D.k D.t (D.firstRowExcess τ) (fun j ↦ D.liftWeight j τ) p :=
+  rfl
 
 /-- The sequence `D.paramX τ` lists twice the Harish-Chandra parameters of the definite spaces `X_i`
 at the place `τ`. For `b < t + 1`, with `t = D.t`, its entry at position `n_j + b` is twice entry
@@ -83,17 +90,19 @@ at the place `τ`. For `b < t + 1`, with `t = D.t`, its entry at position `n_j +
 `κ_{j+1} = D.liftWeight (j + 1) τ` and `[t + 1] = (t / 2, (t - 2) / 2, …, -t / 2)`. -/
 lemma paramX_block (j : ℕ) (τ : D.Φ) {b : ℕ} (hb : b < D.t + 1) :
     D.paramX τ (D.n j + b) = twiceBlockEntry (D.t + 1) b - 2 * D.liftWeight (j + 1) τ := by
-  have h_le : D.k ≤ D.n j + b := (D.k_le_n j).trans (Nat.le_add_right _ _)
-  have h_index : D.n j + b - D.k = b + (D.t + 1) * j := by grind [n]
-  have h_mod : (b + (D.t + 1) * j) % (D.t + 1) = b := by simp [Nat.mod_eq_of_lt hb]
-  have h_div : (b + (D.t + 1) * j) / (D.t + 1) = j := by
-    rw [Nat.add_mul_div_left _ _ D.t.succ_pos, Nat.div_eq_of_lt hb, zero_add]
-  rw [paramX, ite_eq_right h_le.not_gt, h_index, h_mod, h_div]
+  simpa only [← D.paramX_eq_doubledColumnParameterAt, ← D.n_apply j] using
+    doubledColumnParameterAt_block D.k D.t (D.firstRowExcess τ) (fun l ↦ D.liftWeight l τ) j hb
 
 /-- Entry `p` of the highest weight `μ(X_j)` at the place `τ`: the decreasing parameter less the
 block `[n_j]`, where `n_j = D.n j` is the rank of `X_j`. Both `D.paramX τ` and `twiceBlockEntry` are
 doubled, and the division by `2` is exact (`two_mul_weightX`). -/
-def weightX (j : ℕ) (τ : D.Φ) (p : ℕ) : ℤ := (D.paramX τ p - twiceBlockEntry (D.n j) p) / 2
+def weightX (j : ℕ) (τ : D.Φ) (p : ℕ) : ℤ :=
+  highestWeightEntry (D.n j) p (D.paramX τ p)
+
+/-- The standard column weight subtracts the centred block of length `D.n j`. -/
+lemma weightX_eq_highestWeightEntry (j : ℕ) (τ : D.Φ) (p : ℕ) :
+    D.weightX j τ p = highestWeightEntry (D.n j) p (D.paramX τ p) :=
+  rfl
 
 /-- The division by `2` in the definition of the weight `μ(X_j) = D.weightX j τ` is exact: twice the
 weight is the doubled parameter `D.paramX τ` less the doubled block `[n_j]`. -/
@@ -103,7 +112,7 @@ lemma two_mul_weightX (j : ℕ) (τ : D.Φ) {p : ℕ} :
   obtain ⟨v, hv⟩ : Even D.k := D.k_even
   obtain ⟨s, hs⟩ : Odd D.t := D.t_odd
   -- The ranks `k`, `t + 1` and `n_j` are even, so both terms on the right are odd.
-  simp only [weightX, paramX, twiceBlockEntry]
+  simp only [weightX, highestWeightEntry, paramX, doubledColumnParameterAt, twiceBlockEntry]
   split_ifs <;> omega
 
 /-- Row `p` at the place `τ` of the diagram `μ_{j+1}^+ = μ(X_j) + κ_{j+1} - n_{j+1} / 2` of lift
@@ -111,7 +120,13 @@ lemma two_mul_weightX (j : ℕ) (τ : D.Φ) {p : ℕ} :
 `D.weightX j τ`, `κ_{j+1} = D.liftWeight (j + 1) τ` and `n_j = D.n j` is the rank of `X_j`. The
 diagram has `n_j` rows and is continued by `0`. -/
 def liftDiagram (j : ℕ) (τ : D.Φ) (p : ℕ) : ℤ :=
-  if p < D.n j then D.weightX j τ p + D.liftWeight (j + 1) τ - D.n (j + 1) / 2 else 0
+  liftDiagramAt (D.n j) (D.n (j + 1)) (D.liftWeight (j + 1) τ) (D.weightX j τ) p
+
+/-- The standard lift diagram is formed from the column weight and the two consecutive ranks. -/
+lemma liftDiagram_eq_liftDiagramAt (j : ℕ) (τ : D.Φ) (p : ℕ) :
+    D.liftDiagram j τ p =
+      liftDiagramAt (D.n j) (D.n (j + 1)) (D.liftWeight (j + 1) τ) (D.weightX j τ) p :=
+  rfl
 
 /-- For each entry `p < n_{j+1}`, the weight `μ(X_{j+1})` is
 `(μ_{j+1}^+, 0, …, 0) + n_j / 2 - κ_{j+1}`, where `μ_{j+1}^+` is `D.liftDiagram j τ`, `n_j` is the
@@ -124,14 +139,16 @@ lemma weightX_succ (j : ℕ) (τ : D.Φ) {p : ℕ} (hp : p < D.n (j + 1)) :
   · -- The first `n_j` entries of `[n_{j+1}]` are `[n_j] + (t + 1) / 2`.
     have h_shift : twiceBlockEntry (D.n (j + 1)) p = twiceBlockEntry (D.n j) p + (D.t + 1) := by
       grind [twiceBlockEntry]
-    rw [liftDiagram, ite_eq_left h_old, weightX, weightX, h_shift]
+    rw [liftDiagram, liftDiagramAt, ite_eq_left h_old, weightX, weightX,
+      highestWeightEntry, highestWeightEntry, h_shift]
     omega
   · -- The last `t + 1` entries of `[n_{j+1}]` are `[t + 1] - n_j / 2`.
     obtain ⟨b, rfl⟩ : ∃ b, p = D.n j + b := Nat.exists_eq_add_of_le h_new
     have h_shift :
         twiceBlockEntry (D.n (j + 1)) (D.n j + b) = twiceBlockEntry (D.t + 1) b - D.n j := by
       grind [twiceBlockEntry]
-    rw [liftDiagram, ite_eq_right h_new.not_gt, weightX, h_shift, D.paramX_block j τ (by omega)]
+    rw [liftDiagram, liftDiagramAt, ite_eq_right h_new.not_gt, weightX, highestWeightEntry,
+      h_shift, D.paramX_block j τ (by omega)]
     omega
 
 /-- For `p < k` the rows of the first diagram are given by
@@ -140,14 +157,15 @@ lemma weightX_succ (j : ℕ) (τ : D.Φ) {p : ℕ} (hp : p < D.n (j + 1)) :
 lemma liftDiagram_zero (τ : D.Φ) {p : ℕ} (hp : p < D.k) :
     D.liftDiagram 0 τ p =
       (if p = 0 then (D.firstRowExcess τ : ℤ) else 0) + (D.liftWeight 1 τ - D.n 1 / 2) := by
-  grind [liftDiagram, weightX, n_apply_zero, paramX]
+  grind [liftDiagram, liftDiagramAt, weightX, highestWeightEntry, n_apply_zero,
+    paramX, doubledColumnParameterAt]
 
 /-- The recursion `μ_{j+2}^+ = (μ_{j+1}^+, 0, …, 0) + Δ - t - 1` of the lift diagrams, in the rows
 `p < n_{j+1}`: each further lift adds the gap `Δ = D.gap` less the step `t + 1` of the ranks. -/
 lemma liftDiagram_succ (j : ℕ) (τ : D.Φ) {p : ℕ} (hp : p < D.n (j + 1)) :
     D.liftDiagram (j + 1) τ p = D.liftDiagram j τ p + (D.gap - (D.t + 1)) := by
   have h_ranks : D.n (j + 1 + 1) = D.n j + 2 * (D.t + 1) := by grind [n_succ]
-  rw [liftDiagram, ite_eq_left hp, D.weightX_succ j τ hp, D.liftWeight_succ (j + 1), h_ranks]
+  rw [liftDiagram, liftDiagramAt, ite_eq_left hp, D.weightX_succ j τ hp, D.liftWeight_succ (j + 1), h_ranks]
   -- Halving `n_j + 2 (t + 1)` gives `n_j / 2 + (t + 1)`.
   omega
 
@@ -163,7 +181,7 @@ lemma liftDiagram_eq_sum_columnCount (j : ℕ) (τ : D.Φ) (p : ℕ) :
   -- `n_{j+1}`.
   have h_short (i : ℕ) (hp : D.n i ≤ p) :
       D.liftDiagram i τ p = (∑ u ∈ Ioo p (D.n (i + 1)), D.columnCount τ u : ℕ) := by
-    rw [liftDiagram, ite_eq_right hp.not_gt, sum_eq_zero, Nat.cast_zero]
+    rw [liftDiagram, liftDiagramAt, ite_eq_right hp.not_gt, sum_eq_zero, Nat.cast_zero]
     exact fun u hu ↦ D.columnCount_eq_zero_of_mem_Ioo i τ (Ioo_subset_Ioo_left hp hu)
   induction j with
   | zero =>
@@ -193,12 +211,12 @@ lemma liftDiagram_le {j : ℕ} (τ : D.Φ) (hj : j < D.m) (p : ℕ) :
       rcases lt_or_ge p D.k with hp | hp
       · rw [D.liftDiagram_zero τ hp, ite_eq_left hp]
         omega
-      · rw [liftDiagram, n_apply_zero, ite_eq_right hp.not_gt]
+      · rw [liftDiagram, liftDiagramAt, n_apply_zero, ite_eq_right hp.not_gt]
         positivity
     | succ i ih =>
       rcases lt_or_ge p (D.n (i + 1)) with hp | hp
       · grind [D.liftDiagram_succ i τ hp]
-      · rw [liftDiagram, ite_eq_right hp.not_gt]
+      · rw [liftDiagram, liftDiagramAt, ite_eq_right hp.not_gt]
         positivity
   have h_weight : D.liftWeight (j + 1) τ = D.liftWeight 1 τ + j * D.gap := by
     rw [add_comm j, liftWeight_add]
@@ -215,7 +233,7 @@ lemma weightX_eq (j : ℕ) (τ : D.Φ) {p : ℕ} (hp : p < D.n j) :
   | zero =>
     rw [n_apply_zero] at hp ⊢
     have h_double : 2 * D.weightX 0 τ p = 2 * if p = 0 then (D.firstRowExcess τ : ℤ) else 0 := by
-      simp [two_mul_weightX, paramX, hp]
+      simp [two_mul_weightX, paramX, doubledColumnParameterAt, hp]
     rw [cast_sum_columnCount_Ioo_k, lastEntry, ite_eq_left rfl, zero_add]
     omega
   | succ j =>
@@ -238,7 +256,7 @@ lemma lastEntry_eq (j : ℕ) (τ : D.Φ) :
     simp [D.weightX_eq j τ h_last, h_empty]
   have h_diagram : D.liftDiagram j τ (D.n j - 1) =
       D.lastEntry j τ + D.liftWeight (j + 1) τ - D.n (j + 1) / 2 := by
-    rw [liftDiagram, ite_eq_left h_last, h_entry]
+    rw [liftDiagram, liftDiagramAt, ite_eq_left h_last, h_entry]
   omega
 
 /-! ### The parameter and the weight of `Y_m` -/
@@ -258,13 +276,13 @@ lemma two_mul_targetParameter_of_lt (τ : D.Φ) {p : ℕ} (hp : p + 1 < D.k) :
 and `κ_{i - 1/2} = κ_i - D.halfGap`. The block `[k - 1]` and the `-κ_{i - 1/2}` are the entries of
 `D.targetParameter τ`. The parameter consists of the first `n_m - 1` entries. -/
 def sortedParamY (τ : D.Φ) (p : ℕ) : ℤ :=
-  if p + 1 < D.k then
-    2 * D.targetParameter τ p
-  else if D.t + 1 ∣ p + 1 - D.k then
-    2 * D.targetParameter τ (D.k - 1 + (p + 1 - D.k) / (D.t + 1))
-  else
-    twiceBlockEntry D.t ((p + 1 - D.k) % (D.t + 1) - 1) -
-      2 * D.liftWeight ((p + 1 - D.k) / (D.t + 1) + 1) τ
+  doubledRowParameterAt D.k D.t (D.targetParameter τ) (fun j ↦ D.liftWeight j τ) p
+
+/-- The standard row parameter takes the target parameter and lift weights at `τ`. -/
+lemma sortedParamY_eq_doubledRowParameterAt (τ : D.Φ) (p : ℕ) :
+    D.sortedParamY τ p =
+      doubledRowParameterAt D.k D.t (D.targetParameter τ) (fun j ↦ D.liftWeight j τ) p :=
+  rfl
 
 /-- In `D.sortedParamY τ`, twice the Harish-Chandra parameter of `Y_m` (the definite space of rank
 `n_m - 1`, `m = D.m`) at `τ` in decreasing order, entry `k - 1 + j` of `λ^Y = D.targetParameter τ`
@@ -277,7 +295,7 @@ lemma sortedParamY_n_sub_one (j : ℕ) (τ : D.Φ) :
     rw [Data.n_apply, mul_comm]
     omega
   have h_not_lt : ¬D.n j - 1 + 1 < D.k := by grind [D.k_le_n j]
-  rw [sortedParamY, ite_eq_right h_not_lt, h_index, ite_eq_left (dvd_mul_right _ _),
+  rw [sortedParamY, doubledRowParameterAt, ite_eq_right h_not_lt, h_index, ite_eq_left (dvd_mul_right _ _),
     Nat.mul_div_cancel_left _ D.t.succ_pos]
 
 /-- In `D.sortedParamY τ`, twice the Harish-Chandra parameter of `Y_m` at `τ` in decreasing order,
@@ -294,13 +312,19 @@ lemma sortedParamY_block (j : ℕ) (τ : D.Φ) {b : ℕ} (hb : b < D.t) :
     rw [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt h_lt]
   have h_div : (b + 1 + (D.t + 1) * j) / (D.t + 1) = j := by
     rw [Nat.add_mul_div_left _ _ D.t.succ_pos, Nat.div_eq_of_lt h_lt, zero_add]
-  simp [sortedParamY, h_not_lt, h_index, Nat.dvd_iff_mod_eq_zero, h_mod, h_div]
+  simp [sortedParamY, doubledRowParameterAt, h_not_lt, h_index, Nat.dvd_iff_mod_eq_zero, h_mod, h_div]
 
 /-- Entry `p` of the highest weight `μ(Y_m)` at the place `τ`: the decreasing parameter less the
 block `[n] = ((n - 1) / 2, …, (1 - n) / 2)` for the rank `n = n_m - 1` of `Y_m`. Both
 `D.sortedParamY τ` and `twiceBlockEntry` are doubled, and the division by `2` is exact
 (`two_mul_weightY`). -/
-def weightY (τ : D.Φ) (p : ℕ) : ℤ := (D.sortedParamY τ p - twiceBlockEntry (D.n D.m - 1) p) / 2
+def weightY (τ : D.Φ) (p : ℕ) : ℤ :=
+  highestWeightEntry (D.n D.m - 1) p (D.sortedParamY τ p)
+
+/-- The standard row weight subtracts the centred block of length `D.n D.m - 1`. -/
+lemma weightY_eq_highestWeightEntry (τ : D.Φ) (p : ℕ) :
+    D.weightY τ p = highestWeightEntry (D.n D.m - 1) p (D.sortedParamY τ p) :=
+  rfl
 
 /-- Let `λ`, `λ'` be the decreasing Harish-Chandra parameters of `X_m` and `Y_m` at the place `τ`,
 so that `D.paramX τ` and `D.sortedParamY τ` are `2 λ` and `2 λ'`, with entries numbered from `0`.
@@ -310,7 +334,7 @@ lemma sortedParamY_sub_paramX (τ : D.Φ) (p : ℕ) :
     D.sortedParamY τ p - D.paramX τ (p + 1) - 1 = 2 * D.keptColumns (p + 1) := by
   obtain ⟨s, hs⟩ : ∃ s : ℕ, D.t = 2 * s + 1 := D.t_odd
   have h_gap : D.k + D.t + 1 ≤ D.halfGap := D.k_add_t_add_one_le_halfGap
-  rw [sortedParamY, paramX, keptColumns]
+  rw [sortedParamY, doubledRowParameterAt, paramX, doubledColumnParameterAt, keptColumns]
   by_cases h_head : p + 1 < D.k
   · -- `λ'_p` is an entry of `[k - 1]`.
     simp only [ite_eq_left h_head, D.two_mul_targetParameter_of_lt τ h_head, h_head.not_ge,
@@ -340,7 +364,7 @@ lemma weightY_eq_weightX_add (τ : D.Φ) (p : ℕ) :
     D.weightY τ p = D.weightX D.m τ (p + 1) + D.keptColumns (p + 1) := by
   have h_param : D.sortedParamY τ p - D.paramX τ (p + 1) - 1 = 2 * D.keptColumns (p + 1) :=
     D.sortedParamY_sub_paramX τ p
-  rw [weightY, weightX, twiceBlockEntry_n_sub_one]
+  rw [weightY, weightX, highestWeightEntry, highestWeightEntry, twiceBlockEntry_n_sub_one]
   omega
 
 /-- The division by `2` in the definition of the weight `μ(Y_m) = D.weightY τ` is exact: twice the
@@ -387,7 +411,7 @@ lemma sum_columnsY_add_keptColumns (τ : D.Φ) {u N : ℕ} (hN : u ≤ N) :
   induction N, hN using Nat.le_induction with
   | base => simp
   | succ N hN ih =>
-    rw [sum_Ico_succ_top hN, sum_Ico_succ_top (Nat.add_le_add_right hN 1), columnsY]
+    rw [sum_Ico_succ_top hN, sum_Ico_succ_top (Nat.add_le_add_right hN 1), columnsY, branchingColumnsAt]
     grind [D.keptColumns_le_columnCount τ (N + 1)]
 
 /-- The weight `μ(Y_m) = D.weightY τ` at `τ` has `D.columnsY τ u` columns of each height
@@ -413,7 +437,7 @@ lemma columnCount_sub_keptColumns_le_halfGap (τ : D.Φ) {u : ℕ} (hu : D.k < u
 
 /-- The weight `μ(Y_m)` at `τ` has at most `Δ = D.gap` columns of each height `u ≥ k`. -/
 lemma columnsY_le (τ : D.Φ) {u : ℕ} (hu : D.k ≤ u) : D.columnsY τ u ≤ D.gap := by
-  rw [columnsY, Data.gap, two_mul]
+  rw [columnsY, branchingColumnsAt, Data.gap, two_mul]
   exact add_le_add (D.keptColumns_le_halfGap u)
     (D.columnCount_sub_keptColumns_le_halfGap τ (Nat.lt_succ_of_le hu))
 

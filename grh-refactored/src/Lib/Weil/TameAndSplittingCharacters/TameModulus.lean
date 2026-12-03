@@ -1,6 +1,6 @@
 module
 
-public import Lib.Weil.ExchangeCharacters.SplittingCharacters
+public import Lib.Weil.TameAndSplittingCharacters.SplittingCharacters
 public import Lib.ClassField.Local.AdelesAtPlaces
 public import Lib.Weil.DualPair.KernelDecay
 public import Lib.Weil.DualPair.KernelLaws

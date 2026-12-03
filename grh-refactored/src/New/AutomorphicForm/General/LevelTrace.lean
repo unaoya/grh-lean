@@ -35,11 +35,6 @@ def rieszEquiv : F ≃ₗ[ℂ] (F →ₗ⋆[ℂ] ℂ) := by
     left_inv := fun z ↦ ext_inner_left ℂ (h_inner ((innerₛₗ ℂ).flip z))
     right_inv := fun l ↦ LinearMap.ext (h_inner l) }
 
-/-- On a finite-dimensional complex inner product space, taking the inner product with a vector
-in the second slot gives a bijection to the space of conjugate-linear functionals. -/
-lemma bijective_flip_innerₛₗ : Function.Bijective (innerₛₗ ℂ (E := F)).flip :=
-  rieszEquiv.bijective
-
 /-- The linear map that sends `x` to the vector representing the conjugate linear form `B x`. -/
 def rieszMap (B : M →ₗ[ℂ] F →ₗ⋆[ℂ] ℂ) : M →ₗ[ℂ] F :=
   rieszEquiv.symm.toLinearMap ∘ₗ B

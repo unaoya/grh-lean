@@ -15,24 +15,70 @@ namespace New
 
 open Finset Matrix Submodule
 
+/-- The reciprocal of the maximal minor norm after adjoining precision columns is the
+rational prime raised to the truncated colength at that precision. -/
+theorem augmented_minor_inv_eq_rpow_truncatedColength
+    {I : Type} [Fintype I] [DecidableEq I]
+    (ι : PrimePadicIso) (A : Matrix I I ι.integers) (m : ℕ) :
+    let a : ι.integers := ((ι.prime : ℕ) : ι.integers) ^ m
+    let C := fromCols A (a • (1 : Matrix I I ι.integers))
+    (maximalMinorNorm ι.iso.toRingHom (C.map ι.integers.subtype))⁻¹ =
+      ((ι.prime : ℕ) : ℝ≥0) ^ truncatedColength ι.prime ι.integerValuation A a := by
+  let a : ι.integers := ((ι.prime : ℕ) : ι.integers) ^ m
+  let C := fromCols A (a • (1 : Matrix I I ι.integers))
+  have h_minor :
+      maximalMinorNorm ι.iso.toRingHom (C.map ι.integers.subtype) =
+        truncatedMinorNorm ι.integerValuation A a := by
+    classical
+    unfold maximalMinorNorm truncatedMinorNorm valuedMaximalMinorNorm
+    apply congrArg (Finset.univ : Finset (I → I ⊕ I)).sup
+    funext e
+    have h_sub : (C.map ι.integers.subtype).submatrix id e =
+        (C.submatrix id e).map ι.integers.subtype := rfl
+    have h_det : ((C.submatrix id e).map ι.integers.subtype).det =
+        ι.integers.subtype (C.submatrix id e).det :=
+      (RingHom.map_det ι.integers.subtype (C.submatrix id e)).symm
+    rw [h_sub, h_det]
+    exact NNReal.eq (ι.norm_place ((C.submatrix id e).det : ℂ)).symm
+  have hp : (1 : ℝ) < (ι.prime : ℕ) := by exact_mod_cast ι.prime.prop.one_lt
+  have ha : 0 < ι.integerValuation a := by
+    dsimp only [a]
+    rw [map_pow, ι.integerValuation_prime]
+    exact pow_pos (inv_pos.2 (by exact_mod_cast ι.prime.prop.pos)) _
+  have hpos : 0 < (truncatedMinorNorm ι.integerValuation A a : ℝ) := by
+    exact_mod_cast truncatedMinorNorm_pos ι.integerValuation A ha
+  dsimp only
+  rw [h_minor]
+  apply NNReal.eq
+  simp only [NNReal.coe_inv, NNReal.coe_rpow, NNReal.coe_natCast]
+  rw [truncatedColength, Real.rpow_def_of_pos (zero_lt_one.trans hp)]
+  have h_exp :
+      Real.log (ι.prime : ℕ) *
+        (-Real.log (truncatedMinorNorm ι.integerValuation A a : ℝ) /
+          Real.log (ι.prime : ℕ)) =
+        -Real.log (truncatedMinorNorm ι.integerValuation A a : ℝ) := by
+    field_simp [(Real.log_pos hp).ne']
+  rw [h_exp, ← Real.log_inv, Real.exp_log (inv_pos.2 hpos)]
+
 private lemma exists_maximal_augmented_minor
     {J : Type} [Fintype J] [DecidableEq J] (ι : PrimePadicIso)
     (A : Matrix J J ℂ) {a : ℂ} (ha : a ≠ 0) :
     let C := fromCols A (a • (1 : Matrix J J ℂ))
-    ∃ e : J → J ⊕ J, ‖ι.iso (C.submatrix id e).det‖₊ = maximalMinorNorm ι C ∧
+    ∃ e : J → J ⊕ J,
+      ‖ι.iso.toRingHom (C.submatrix id e).det‖₊ = maximalMinorNorm ι.iso.toRingHom C ∧
       IsUnit (C.submatrix id e).det ∧
       ∀ i j, ‖ι.iso (((C.submatrix id e)⁻¹ * C) i j)‖ ≤ 1 := by
   let C := fromCols A (a • (1 : Matrix J J ℂ))
-  have h_pos : 0 < maximalMinorNorm ι C := by
+  have h_pos : 0 < maximalMinorNorm ι.iso.toRingHom C := by
     have h_col : C.submatrix id Sum.inr = a • (1 : Matrix J J ℂ) := rfl
-    have h := nnnorm_det_submatrix_le_maximalMinorNorm ι C Sum.inr
+    have h := nnnorm_det_submatrix_le_maximalMinorNorm ι.iso.toRingHom C Sum.inr
     rw [h_col, det_smul, det_one, mul_one] at h
     have h_ne := (map_ne_zero ι.iso).2 (pow_ne_zero (Fintype.card J) ha)
     exact (pos_iff_ne_zero.2 (nnnorm_ne_zero_iff.2 h_ne)).trans_le h
   obtain ⟨e, -, he⟩ := Finset.exists_mem_eq_sup
     (Finset.univ : Finset (J → J ⊕ J)) ⟨Sum.inr, Finset.mem_univ _⟩
-    (fun e ↦ ‖ι.iso (C.submatrix id e).det‖₊)
-  have he : ‖ι.iso (C.submatrix id e).det‖₊ = maximalMinorNorm ι C := he.symm
+    (fun e ↦ ‖ι.iso.toRingHom (C.submatrix id e).det‖₊)
+  have he : ‖ι.iso.toRingHom (C.submatrix id e).det‖₊ = maximalMinorNorm ι.iso.toRingHom C := he.symm
   let B := C.submatrix id e
   have h_det : B.det ≠ 0 := fun h ↦ h_pos.ne' (by simpa [B, h] using he.symm)
   refine ⟨e, he, isUnit_iff_ne_zero.2 h_det, fun i j ↦ ?_⟩
@@ -47,28 +93,29 @@ private lemma exists_maximal_augmented_minor
         ← Matrix.cramer_eq_adjugate_mulVec]
       simp [Matrix.cramer_apply, div_eq_mul_inv, mul_comm]
   rw [h_entry, h_replace, map_div₀, norm_div]
-  have h_le := nnnorm_det_submatrix_le_maximalMinorNorm ι C (Function.update e i j)
+  have h_le := nnnorm_det_submatrix_le_maximalMinorNorm ι.iso.toRingHom C (Function.update e i j)
   rw [← he] at h_le
   exact (div_le_one (norm_pos_iff.mpr ((map_ne_zero ι.iso).2 h_det))).2 h_le
 
 private lemma integral_inverse_minor_allMinorNorm
     {J : Type} [Fintype J] [DecidableEq J] (ι : PrimePadicIso)
     {B : Matrix J J ℂ} (hB : IsUnit B.det) (h_int : ∀ i j, ‖ι.iso (B i j)‖ ≤ 1) :
-    allMinorNorm ι (B⁻¹)ᵀ = ‖ι.iso B.det‖₊⁻¹ := by
+    allMinorNorm ι.iso.toRingHom (B⁻¹)ᵀ = ‖ι.iso.toRingHom B.det‖₊⁻¹ := by
   have h_inv : Bᵀ * (B⁻¹)ᵀ = 1 := by
     rw [← transpose_mul, nonsing_inv_mul B hB, transpose_one]
-  have h_det : ‖ι.iso B.det‖₊ * allMinorNorm ι (B⁻¹)ᵀ = 1 := by
+  have h_det : ‖ι.iso.toRingHom B.det‖₊ * allMinorNorm ι.iso.toRingHom (B⁻¹)ᵀ = 1 := by
     rw [← det_transpose B, allMinorNorm, ← maximalMinorNorm_mul_left, mul_fromCols, Matrix.mul_one,
       h_inv]
     apply le_antisymm
-    · exact maximalMinorNorm_le_one ι fun i j ↦ Sum.recOn j
+    · exact maximalMinorNorm_le_one ι.iso.toRingHom fun i j ↦ Sum.recOn j
         (fun k ↦ h_int k i) (fun k ↦ by by_cases h : i = k <;> simp [h])
     · have h : (fromCols Bᵀ (1 : Matrix J J ℂ)).submatrix id Sum.inr = 1 := rfl
       simpa only [h, det_one, map_one, nnnorm_one] using
-        nnnorm_det_submatrix_le_maximalMinorNorm ι (fromCols Bᵀ (1 : Matrix J J ℂ)) Sum.inr
-  have h_pos : 0 < ‖ι.iso B.det‖₊ := by simpa using hB.ne_zero
-  calc allMinorNorm ι (B⁻¹)ᵀ =
-      ‖ι.iso B.det‖₊⁻¹ * (‖ι.iso B.det‖₊ * allMinorNorm ι (B⁻¹)ᵀ) := by
+        nnnorm_det_submatrix_le_maximalMinorNorm ι.iso.toRingHom (fromCols Bᵀ (1 : Matrix J J ℂ)) Sum.inr
+  have h_pos : 0 < ‖ι.iso.toRingHom B.det‖₊ := by simpa using hB.ne_zero
+  calc allMinorNorm ι.iso.toRingHom (B⁻¹)ᵀ =
+      ‖ι.iso.toRingHom B.det‖₊⁻¹ *
+        (‖ι.iso.toRingHom B.det‖₊ * allMinorNorm ι.iso.toRingHom (B⁻¹)ᵀ) := by
         rw [← mul_assoc, inv_mul_cancel₀ h_pos.ne', one_mul]
     _ = _ := by rw [h_det, mul_one]
 
@@ -83,7 +130,7 @@ private lemma exists_augmentedInverse
     ∃ U : Matrix J J ℂ,
       (∀ z : J → ℂ, (∀ j, ‖ι.iso ((U *ᵥ z) j)‖ ≤ 1) ↔
         ∃ w : J ⊕ J → ι.integers, z = fun i ↦ (C.mulVecLin w i : ℂ)) ∧
-      allMinorNorm ι Uᵀ = (maximalMinorNorm ι B)⁻¹ := by
+      allMinorNorm ι.iso.toRingHom Uᵀ = (maximalMinorNorm ι.iso.toRingHom B)⁻¹ := by
   let C := fromCols A (a • (1 : Matrix J J ι.integers))
   let B := C.map ι.integers.subtype
   have h_B : B = fromCols (A.map ι.integers.subtype) ((a : ℂ) • (1 : Matrix J J ℂ)) := by
@@ -235,7 +282,7 @@ lemma exists_exceptionalSourceCoordinates (ι : PrimePadicIso)
       by_cases h : k = i <;> simp [h]
     rw [h_single]
     simp
-  let κ : ℝ≥0∞ := ((maximalMinorNorm ι (C.map ι.integers.subtype))⁻¹ : ℝ≥0)
+  let κ : ℝ≥0∞ := ((maximalMinorNorm ι.iso.toRingHom (C.map ι.integers.subtype))⁻¹ : ℝ≥0)
   have h_κ : colengthNorm ι c M = κ := by
     rw [colengthNorm_eq_coordinateAllMinorNorm_basis ι c M b, coordinateAllMinorNorm, h_b, h_norm]
   have h_index : ColengthDvd M (coordinateLattice ι c) (p ^ l) :=

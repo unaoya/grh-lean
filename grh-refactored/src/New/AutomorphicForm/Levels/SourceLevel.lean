@@ -3,6 +3,7 @@ module
 public import New.NumberTheory.Sizes.LevelPrimes
 public import New.NumberTheory.Levels.LevelN.Idele
 public import New.AutomorphicForm.Levels.ChosenLevel
+public import New.AutomorphicForm.General.LastRowCongruence
 public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
 public import New.Setting.Sizes.ResidueCharacterOrder
 public import New.NumberTheory.Levels.LevelN.SplitPrimeValuations
@@ -15,7 +16,7 @@ public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import New.YoungDiagram.Indices.RowIndices
 public import Lib.General.FiniteGL.Shintani.LabelCharacters
-public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Indices.LiftRanks
@@ -44,17 +45,13 @@ variable {P : Parameters} (D : Data P) (j : ℕ) {w : FinPlace D.E}
 /-- The level of stage j: elements of the chosen level `New.Data.chosenLevel` on X_j whose last row
 is congruent to (0, …, 0, 1) modulo π. -/
 def levelX : Subgroup (Gf D.E (D.X j)) :=
-  D.chosenLevel (n := D.X j) ⊓
-    (congruenceGL (Ô D.E ∙ algebraMap (NumberField.RingOfIntegers D.E) (𝔸f D.E) D.piN)
-        Sum.inr).subgroupOf (U 1)
+  lastRowCongruenceLevel D.chosenLevel D.piN
 
 /-- The principal level of `D.piM * D.piN` on `D.X j` lies in the chosen level and has
 the prescribed last row modulo `D.piN`. -/
-lemma principalLevel_le_levelX : principalLevel (D.X j) (D.piM * D.piN) ≤ D.levelX j := by
-  -- Level `piM * π` lies in level `piM` and in level `π`; the latter constrains every row.
-  intro g hg
-  have hg_π : g ∈ principalLevel (D.X j) D.piN := principalLevel_le_of_dvd (dvd_mul_left ..) hg
-  exact ⟨D.principalLevel_le_chosenLevel (by simp) hg, hg_π.imp_right (by simp)⟩
+lemma principalLevel_le_levelX : principalLevel (D.X j) (D.piM * D.piN) ≤ D.levelX j :=
+  principalLevel_le_lastRowCongruenceLevel (D.principalLevel_le_chosenLevel (by simp))
+    (dvd_mul_left ..)
 
 /-- The level of stage j is a level: it lies in `New.stdLevel` and is open. -/
 instance isLevel_levelX {j : ℕ} : IsLevel (D.levelX j) where

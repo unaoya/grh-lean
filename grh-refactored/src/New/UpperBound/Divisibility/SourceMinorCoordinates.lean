@@ -25,9 +25,9 @@ lemma colengthNorm_le_of_colengthDvd {V J : Type} [AddCommGroup V] [Module ℂ V
   refine iSup_le fun n ↦ iSup_le fun x ↦ ?_
   obtain ⟨u, hu_det, hu⟩ := h n (fun i ↦ (x i : V)) fun i ↦ (x i).prop
   let U : Matrix (Fin n) (Fin n) ℂ := u.map ι.integers.subtype
-  have h_mat : maximalMinorNorm ι (U * coordinateMatrix c (fun i ↦ (x i : V))) ≤ 1 := by
+  have h_mat : maximalMinorNorm ι.iso.toRingHom (U * coordinateMatrix c (fun i ↦ (x i : V))) ≤ 1 := by
     rw [← coordinateMatrix_sum_smul]
-    exact maximalMinorNorm_le_one ι fun i j ↦
+    exact maximalMinorNorm_le_one ι.iso.toRingHom fun i j ↦
       (coordinateLattice_mem_iff ι c _).1 (hu i) j
   rw [maximalMinorNorm_mul_left] at h_mat
   have h_det_eq : U.det = (u.det : ℂ) := (ι.integers.subtype.map_det u).symm
@@ -145,7 +145,7 @@ lemma exists_sourceCoordinates_at_levelPrime (ι : PrimePadicIso) (hN : (ι.prim
       φ ∈ coordinateLattice ι cs ↔ φ.val ∈ D.localSourceModule D.N := by
     simpa only [localSourceModule, h_not, dite_false, dite_true, Submodule.mem_comap,
       LinearMap.restrictScalars_apply, Submodule.subtype_apply] using hcs φ
-  obtain ⟨hl, h_index, -⟩ := localSourceModule_spec (D := D) (p := D.N)
+  obtain ⟨hl, h_index⟩ := localSourceModule_colengthDvd_at_levelPrime (D := D)
   let l := D.localSourceColengthExponent D.N
   have h_colength : ColengthDvd (D.integralRamifiedAt ι) (coordinateLattice ι cs) (D.N ^ l) :=
     h_index.comap (D.RamifiedSourceForm.subtype.restrictScalars ι.integers)

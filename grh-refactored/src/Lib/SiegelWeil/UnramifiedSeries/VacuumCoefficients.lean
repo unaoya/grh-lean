@@ -2,7 +2,7 @@ module
 
 public import Mathlib.LinearAlgebra.Projectivization.Cardinality
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
-public import Lib.Weil.ExchangeCharacters.TameModulus
+public import Lib.Weil.TameAndSplittingCharacters.TameModulus
 public import Lib.SiegelWeil.LatticeNeighbours.NeighbourLattices
 
 /-!

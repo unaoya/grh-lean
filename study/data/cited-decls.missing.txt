@@ -51,6 +51,7 @@ IsChainDatum.exists_isWeakChainDatum_compositeLift_eq	mainproof.tex
 IsChainDatum.expandedChainDatum_spec	mainproof.tex
 IsDenominatorBound	mainproof.tex
 IsMainSummandLike	mainproof.tex
+IsNearIsometry.finrank_range_pos	mainproof.tex
 IsNegligible	mainproof.tex
 IsOpenElement	mainproof.tex
 IsRegularFamily	mainproof.tex
@@ -60,6 +61,8 @@ IsWittBump	mainproof.tex
 IsWittBump.integrable_and_invariant_periodWeight	mainproof.tex
 LFunction_changeLevel	endgame-grh.tex
 LFunction_ne_zero_of_one_le_re	endgame-grh.tex
+LValueData.aeval_smul_at_place_schur	mainproof.tex
+LValueData.isWeightedHomogeneous_schur_at_place	mainproof.tex
 LinearIndependent.fintype_card_le_finrank	mainproof.tex
 Matrix.gram	mainproof.tex
 New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize	names.json
@@ -75,6 +78,7 @@ New.Parameters.exists_mul_vacElem_integral_bounded	names.json
 NumberField.rootDiscr	mainproof.tex
 P.K	endgame-grh.tex
 Parameters.jetCouplingScale	mainproof.tex
+Parameters.norm_omega_vac_le	mainproof.tex
 PrimePadicIso.Carries	mainproof.tex
 Quot.sound	endgame-grh.tex
 Real.le_exp_log	mainproof.tex
@@ -92,11 +96,14 @@ TwistedLattice.indexLe_card_mul	mainproof.tex
 TwistedLattice.integralVectors	mainproof.tex
 _spec	mainproof.tex
 add_denominatorError_le_mul_clearingBound	mainproof.tex
+aeval_smul_at_place_schur	mainproof.tex
 algebraicPartMean	mainproof.tex
 algebraicPartMean_spec	mainproof.tex
 bad_types_rare	mainproof.tex
 bestGoodTranslateSubset	mainproof.tex
 c_P	data-roles.json
+chainSize_sub_le	mainproof.tex
+choiceFn	mainproof.tex
 clearingBound	mainproof.tex
 comap_scaledPoincare_eq_comap_goodPoincare	mainproof.tex
 commonCosetSum	mainproof.tex
@@ -166,6 +173,7 @@ invGainFactor_pos	mainproof.tex
 isProportional_lastPathPeriod	mainproof.tex
 isSpread_goodPoincare	mainproof.tex
 isSpread_of_second_moment	mainproof.tex
+isWeightedHomogeneous_schur_at_place	mainproof.tex
 jetConjugationToFinitePart	mainproof.tex
 jetCouplingScale	mainproof.tex
 jetSizeBound_eq	mainproof.tex
@@ -177,16 +185,20 @@ leastValLE_twelve_of_lt	mainproof.tex
 leastValLE_twelve_of_split	mainproof.tex
 leftInverse	mainproof.tex
 left_ne_zero_of_mul	endgame-grh.tex
+liftDeterminant	mainproof.tex
+liftDeterminant_pos	mainproof.tex
 linkSecondMoment_isOpenElement_le	mainproof.tex
 linkSecondMoment_le_of_le_meetNorm	mainproof.tex
 localPrimeSum_add_le_mul_tsum_partnerTerm_add	mainproof.tex
 localRamifiedSourceModule_spec	mainproof.tex
 localSourceExponent	mainproof.tex
+localSourceModule_spec	mainproof.tex
 log_invGainFactor_le	mainproof.tex、names.json
 longRow	mainproof.tex
 lowBoxes	mainproof.tex
 lowColumns	mainproof.tex
 mem_integralVectors_targetLattice	mainproof.tex
+mem_raises_predictedDivisibility	mainproof.tex
 mul_completion_cost_le	mainproof.tex
 mul_posPart_weight_le	mainproof.tex
 mul_sum_deductionTerm_le	mainproof.tex
@@ -197,6 +209,7 @@ norm_invGainFactor	mainproof.tex
 norm_jet_minorProd_jetSeries_le	mainproof.tex
 norm_jet_minorProd_le_of_hasNormalForm	mainproof.tex、names.json
 norm_jet_minorProd_le_of_isChargeExponent	mainproof.tex
+norm_omega_vac_le	mainproof.tex
 norm_pow_mul_det_gram_le	mainproof.tex
 norm_twistFactor_sq_eq	mainproof.tex
 normalisedJumps_eq_map_hcParameter	mainproof.tex

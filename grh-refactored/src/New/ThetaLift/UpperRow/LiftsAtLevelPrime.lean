@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaLift.Characters.LevelPrimeCharacters
+public import New.NumberTheory.Twists.LevelPrimeCharacters
 public import New.AutomorphicForm.SourceForms.LevelPrimeSourceForms
 public import New.ThetaLift.UpperRow.ChainValuation
 public import New.ThetaLift.UpperRow.ChainDatumExpansion

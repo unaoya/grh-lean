@@ -59,9 +59,6 @@ def volume (ξ : T) : ℂ := (L.lift ξ).normDet ^ 2
 
 variable {L}
 
-lemma volume_ne_zero {ξ : T} (h_inj : Function.Injective (L.lift ξ)) : L.volume ξ ≠ 0 := by
-  simp [volume, LinearMap.normDet_eq_zero_iff_ker_ne_bot, LinearMap.ker_eq_bot.2 h_inj]
-
 section
 
 omit [Module.Finite ℂ V]
@@ -118,19 +115,19 @@ lemma nnnorm_padic_scaled_det_gram_le_minorNorm_mul
         fromRows (coordinateMatrix f y) (coordinateMatrix f z) := by
       ext (i | i) j <;> rfl
     simpa only [coordinateMinorNorm, h, f] using
-      maximalMinorNorm_fromRows_le μ (coordinateMatrix f y) (coordinateMatrix f z)
+      maximalMinorNorm_fromRows_le μ.iso.toRingHom (coordinateMatrix f y) (coordinateMatrix f z)
   have h_short {K : Type} [Fintype K] (μ : PrimePadicIso) (d : L.Space ξ →ₗ[ℂ] K → ℂ)
       (hd : coordinateLattice μ d = L.lattice ξ μ)
       (h : ∀ i, γ • L.lift ξ (z i) ∈ L.lattice ξ μ) :
-      ‖μ.iso γ‖₊ ^ n' * coordinateMinorNorm μ (d.comp (L.lift ξ)) z ≤ 1 := by
+      ‖μ.iso.toRingHom γ‖₊ ^ n' * coordinateMinorNorm μ (d.comp (L.lift ξ)) z ≤ 1 := by
     unfold coordinateMinorNorm
-    have h_scaled := maximalMinorNorm_smul μ γ (coordinateMatrix (d.comp (L.lift ξ)) z)
+    have h_scaled := maximalMinorNorm_smul μ.iso.toRingHom γ (coordinateMatrix (d.comp (L.lift ξ)) z)
     rw [Fintype.card_fin] at h_scaled
     rw [← h_scaled]
-    refine maximalMinorNorm_le_one μ fun i j ↦ ?_
+    refine maximalMinorNorm_le_one μ.iso.toRingHom fun i j ↦ ?_
     have hi := (coordinateLattice_mem_iff μ d _).1 (hd.symm ▸ h i) j
     simpa only [LinearMap.map_smul, coordinateMatrix, Matrix.of_apply, Matrix.smul_apply,
-      LinearMap.comp_apply, Pi.smul_apply] using hi
+      LinearMap.comp_apply, Pi.smul_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom] using hi
   let v := Sum.elim y z
   have h_gram := (nnnorm_padic_det_gram_le_minorNorm_mul hξ c c' h_coord h_coord' v).trans
     (mul_le_mul_of_nonneg (h_block ι c) (h_block ι.conj c') zero_le zero_le)

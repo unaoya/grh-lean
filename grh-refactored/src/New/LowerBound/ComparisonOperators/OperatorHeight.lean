@@ -194,7 +194,7 @@ inverse of the supplied third-exchange coefficient. -/
 lemma adjoint_glue_goodLift (bases : D.ShortRowBases) (j : D.LiftIndex) (ϑ : D.Twist) (L : GluingLattices j)
     (hL : ∀ s, (splittingV j 1).IsGlued s (L s)) {c : D.Twist → ℂ}
     (h_series : ∀ (ϑ : D.Twist) (i : ChoiceIndex j) (g : G D.E (D.signsW j)),
-      c ϑ * thirdExchangeLeftSide (bases := bases) ϑ j i g = choiceFn (bases := bases) j i g)
+      c ϑ * thirdExchangeLeftSide (bases := bases) ϑ j i g = traceDatumCarrierPeriod (bases := bases) j i g)
     (y : D.GoodForm (D.spaceW j)) :
     (glue (bases := bases) j ϑ L).adjoint (D.goodLift ϑ j y) = (c ϑ)⁻¹ • periodLift (bases := bases) j L (c 1) y := by
   rw [eq_inv_smul_iff₀ (twistFactor_ne_zero (bases := bases) j ϑ L hL h_series)]
@@ -214,7 +214,7 @@ stabilisers, `hk = hookNumberMinus j` is the hook number of the weight of the fo
 lemma inner_goodLift_comparisonOp {P : Parameters} {D : Data P} (bases : D.ShortRowBases) (j : D.LiftIndex) (ϑ : D.Twist)
     (L : GluingLattices j) (hL : ∀ s, (splittingV j 1).IsGlued s (L s)) {c : D.Twist → ℂ}
     (h_series : ∀ (ϑ : D.Twist) (i : ChoiceIndex j) (g : G D.E (D.signsW j)),
-      c ϑ * thirdExchangeLeftSide (bases := bases) ϑ j i g = choiceFn (bases := bases) j i g)
+      c ϑ * thirdExchangeLeftSide (bases := bases) ϑ j i g = traceDatumCarrierPeriod (bases := bases) j i g)
     (y' y : D.GoodForm (D.spaceW j)) :
     inner ℂ (D.goodLift ϑ j y') (comparisonOp (bases := bases) j L ϑ (D.goodLift ϑ j y)) =
       D.chosenGroupOrder * hookNumberMinus j ^ 2 / ‖c ϑ‖ ^ 2 *
@@ -238,7 +238,7 @@ lifts. -/
 lemma isOrthogonalToFalseLifts_comparisonOp {P : Parameters} {D : Data P} (bases : D.ShortRowBases) {j : D.LiftIndex}
     {ϑ : D.Twist} (L : GluingLattices j) (hL : ∀ s, (splittingV j 1).IsGlued s (L s)) {c : D.Twist → ℂ}
     (h_series : ∀ (ϑ : D.Twist) (i : ChoiceIndex j) (g : G D.E (D.signsW j)),
-      c ϑ * thirdExchangeLeftSide (bases := bases) ϑ j i g = choiceFn (bases := bases) j i g)
+      c ϑ * thirdExchangeLeftSide (bases := bases) ϑ j i g = traceDatumCarrierPeriod (bases := bases) j i g)
     (z : (D.goodLift ϑ j).range) :
     IsOrthogonalToFalseLifts (D.descentPair ϑ j) D.e₀ (D.goodLift ϑ j).rangeᗮ
       (comparisonOp (bases := bases) j L ϑ z) := by
@@ -564,7 +564,7 @@ theorem isComparisonOperator_comparisonOp (bases : D.ShortRowBases)
     (h_bases : bases.IsShort) (j : D.LiftIndex) (L : GluingLattices j)
     (hL : ∀ s, (splittingV j 1).IsGlued s (L s)) :
     IsComparisonOperator j (comparisonOp (bases := bases) j L) := by
-  obtain ⟨C, c, hc⟩ := exists_mul_thirdExchangeLeftSide_eq_choiceFn (bases := bases) j
+  obtain ⟨C, c, hc⟩ := exists_mul_thirdExchangeLeftSide_eq_traceDatumCarrierPeriod (bases := bases) j
   have h_series ϑ := (hc ϑ).2
   have h_norm ϑ := (hc ϑ).1
   have h_ne ϑ := twistFactor_ne_zero (bases := bases) j ϑ L hL h_series

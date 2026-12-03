@@ -62,7 +62,8 @@ lemma sum_sortedParamY (j : ℕ) (τ : D.Φ) :
     have h_head (p : ℕ) (hp : p ∈ range (D.k - 1)) :
         D.sortedParamY τ p = twiceBlockEntry (D.k - 1) p := by
       have hp_lt : p + 1 < D.k := Nat.add_lt_of_lt_sub (mem_range.1 hp)
-      rw [sortedParamY, ite_eq_left hp_lt, D.two_mul_targetParameter_of_lt τ hp_lt]
+      rw [sortedParamY, doubledRowParameterAt, ite_eq_left hp_lt,
+        D.two_mul_targetParameter_of_lt τ hp_lt]
     simp [sum_congr rfl h_head, sum_twiceBlockEntry]
   | succ j ih =>
     have h_rank : D.n (j + 1) - 1 = D.n j + D.t := by rw [n_succ, ← add_assoc, Nat.add_sub_cancel]

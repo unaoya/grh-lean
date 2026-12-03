@@ -171,7 +171,7 @@ omit [DecidableEq N] in
 `Q` be the product of the twist places, and let `ι` be the inclusion matrix of `O.incl : r ↪ n`. The
 map `liftFn` extends a function on matrices modulo `ϖ² Q` to adelic vectors `x`, by `0` where `x` is
 not integral at the places of `ϖ² Q`. Consider two functions of `T`, supported on `ϖ T ≡ ϖ ι` and on
-`(ϖ γ⁻¹) T ≡ ϖ ι` modulo `ϖ²`, where `γ = L.point` and `L.reducedInverse` is `ϖ γ⁻¹` modulo `ϖ²`. On
+`(ϖ γ⁻¹) T ≡ ϖ ι` modulo `ϖ²`, where `γ = L.point` and `L.reducedScaledInverse` is `ϖ γ⁻¹` modulo `ϖ²`. On
 its support each is the product over the twist places of the residue characters `O.tamePart` at the
 determinant of the rows `O.incl` of `T`. Then the extension of the first at `γ⁻¹ x` equals that of
 the second at `x`. -/
@@ -186,14 +186,14 @@ lemma liftFn_datum_point_inv_mul (x : n × r → 𝔸f E) :
         (matrixToVec (L.point⁻¹.val.val * vecToMatrix x)) =
       (O.levelModulus 2).liftFn
         ((fun T : Matrix n r (O.levelModulus 2).ResidueRing ↦
-          if L.reducedInverse * T.map reduceToChosenModulusSq =
+          if L.reducedScaledInverse * T.map reduceToChosenModulusSq =
               V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl then
             ∏ i : O.TwistIndex, O.tamePart ((O.chosenPlace ⊕ᵥ O.twistPlace) (inr i))
               ((T.map (levelResidueAt (inr i))).submatrix O.incl id).det
           else 0) ∘ vecToMatrix) x := by
   classical
   -- Each side is `0` unless its vector, `γ⁻¹ x` or `x`, is integral on the level.
-  simp only [liftFn_apply, vecToMatrix, Function.comp_apply, DividedLattice.reducedInverse,
+  simp only [liftFn_apply, vecToMatrix, Function.comp_apply, DividedLattice.reducedScaledInverse,
     Matrix.map,
     smul_of, ← ext_iff, of_apply, Pi.smul_apply, smul_eq_mul, Matrix.smul_apply, Gf.coe_inv,
     Prod.forall, factor_reduction, modulusResidue_reduction, mul_apply, MulMemClass.mk_mul_mk,
@@ -232,7 +232,7 @@ lemma liftFn_datum_point_inv_mul (x : n × r → 𝔸f E) :
 -- Keeps definitional checks from unfolding the finite sums.
 omit [DecidableEq N] in
 /-- Let `v` be a vector of the weight whose columns are counted by `O.columnCount`, and let
-`γ = L.point`, so that `L.reducedInverse` is `ϖ γ⁻¹` modulo `ϖ²`, with `ϖ` generating the product of
+`γ = L.point`, so that `L.reducedScaledInverse` is `ϖ γ⁻¹` modulo `ϖ²`, with `ϖ` generating the product of
 the chosen places. The form `classForm O (h γ) v` on the standard definite space of rank `n` is
 supported on the class of `h γ`. Its descent `O.normalizedDescent` to the space `O.W` is, at `g`,
 the complex conjugate of a product of two factors. One is `L.weilScalar = χ(δ) / √|δ| ^ #r`, with
@@ -248,7 +248,7 @@ lemma normalizedDescent_classForm_mul [WeilData E]
     O.normalizedDescent (classForm O (h * L.point) v) g =
       conj (L.weilScalar * modKernelStdSpace O.W O.charW O.charV (O.levelModulus 2)
         (fun S : Matrix n r (O.levelModulus 2).ResidueRing ↦
-          if L.reducedInverse * S.map reduceToChosenModulusSq =
+          if L.reducedScaledInverse * S.map reduceToChosenModulusSq =
             V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl then
           ∏ i : O.TwistIndex, O.tamePart ((O.chosenPlace ⊕ᵥ O.twistPlace) (inr i))
             ((S.map (levelResidueAt (inr i))).submatrix O.incl id).det
@@ -361,10 +361,7 @@ lemma normalizedDescent_productForm [DecidableEq m] [Fintype a] [WeilData E]
   -- rule for sums `modKernelStdSpace_block` and move the lift of `Y` into the finite datum. Both
   -- sides are then values of the bilinear form `modKernelBilin`, and it remains to compare the
   -- finite data and the polynomials.
-  change O.normalizedDescent (classForm O (U.block V.ε (h, h') * L.point) (cartanProduct V.ε 1 y η))
-    g =
-    _
-  rw [V.normalizedDescent_classForm_mul]
+  rw [V.productForm_apply, V.normalizedDescent_classForm_mul]
   simp_rw [← modKernel_factor levelModulus_ideal_le, ← modKernelStdSpace_block V.ε, hb,
     modKernel_mul_stdLevel_left, ← modKernelBilin_apply, ← LinearMap.sum_apply, ← map_sum]
   refine congrArg conj (congrArg (L.weilScalar * ·)
@@ -490,7 +487,7 @@ omit [Fintype a] in
 `ιₚ : ℂ → ℂ_[p]`, and let `M ≠ 0` lie in the ideal `(ϖ) = O.levelModulus 1 false`, the product of
 the chosen places of `O`. Let `κ` have no column of height in `[card l, card n)`. Let `γ = L.point`
 be a point of the finite adelic unitary group `Gf E n` at the chosen places with `ϖ γ⁻¹` integral,
-and `L.reducedInverse` the matrix `ϖ γ⁻¹` modulo `ϖ²`. After an invertible change of its
+and `L.reducedScaledInverse` the matrix `ϖ γ⁻¹` modulo `ϖ²`. After an invertible change of its
 `f`-columns, let those with index `j ∉ S` be killed by `V.genResidue`, the class of `ϖ`. Let the
 `f`-columns of `g⁻¹` be those of `h⁻¹` placed along `f`. Read the `f`-columns of `(g γ)⁻¹` in
 `ℂ_[p]` at each `τ` by the extension (`adeleExtension`) of the embedding `weightEmbedding ιₚ τ` of
@@ -504,7 +501,7 @@ lemma norm_schur_inv_cols_le_weylGauge [DecidableEq l]
     {v : WeylIndex l κ → ℂ} {g : Gf E n} {S : Finset l} {f : l → n}
     (hκ_cols : HasColumnsBelow n l κ)
     (hS : ∃ K : GL l O.chosenModulusSq.ResidueRing, ∀ i : n, ∀ j : l, j ∉ S →
-      V.genResidue * (L.reducedInverse.submatrix id f * K.val) i j = 0)
+      V.genResidue * (L.reducedScaledInverse.submatrix id f * K.val) i j = 0)
     (h_cols : g⁻¹.val.val.submatrix id f = inclMatrix (𝔸f E) f * h⁻¹.val.val) :
     ‖schur κ (fun τ : NumberField.InfinitePlace E ↦
         ((g * L.point)⁻¹.val.val.submatrix id f).map
@@ -518,7 +515,7 @@ lemma norm_schur_inv_cols_le_weylGauge [DecidableEq l]
   -- increase norms; that of `Δ` is diagonal.
   obtain ⟨k, hk⟩ : ∃ k : stdLevel E l, ∀ i : n, ∀ j : l, j ∉ S →
       V.genResidue *
-        (L.reducedInverse.submatrix id f * (O.chosenModulusSq.reductionGL k).val) i j = 0 :=
+        (L.reducedScaledInverse.submatrix id f * (O.chosenModulusSq.reductionGL k).val) i j = 0 :=
     reductionGL_surjective.exists.1 hS
   obtain ⟨h, rfl⟩ := mul_right_surjective k⁻¹.val h
   rw [weylGauge_mul_of_mem_integralAbove h (stdLevel_le_localLevel k⁻¹.2)]
@@ -536,7 +533,7 @@ lemma norm_schur_inv_cols_le_weylGauge [DecidableEq l]
       · -- `M` lies in the ideal of the modulus.
         simp_all [← Quotient.eq_zero_iff_mem]
       · -- By `hk`, `ϖ` times the sum is `0` modulo `ϖ²`.
-        simp_all [mul_apply, DividedLattice.reducedInverse, reductionGL, ← map_mul, ← map_sum,
+        simp_all [mul_apply, DividedLattice.reducedScaledInverse, reductionGL, ← map_mul, ← map_sum,
           reduction_levelModulus_eq_zero_iff, sq, mul_assoc]
     convert reduction_levelModulus_eq_zero_iff.1 h_red
     by_cases hj : j ∈ S <;> simp [A, hj, mul_apply, mul_assoc, ← mul_sum]

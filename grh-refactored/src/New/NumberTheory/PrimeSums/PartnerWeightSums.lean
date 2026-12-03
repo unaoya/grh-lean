@@ -22,9 +22,6 @@ noncomputable def partnerMinAt (τ : Φ) : ℝ :=
   ∑' e : ℕ, if e ∈ positivePartnerExponents d p
     then min (W τ / p ^ e : ℝ) (W (pr e τ)) else 0
 
-lemma partnerMinAt_nonneg (τ : Φ) : 0 ≤ partnerMinAt d p pr W τ := by
-  exact tsum_nonneg fun e ↦ by positivity
-
 variable [Fact p.Prime]
 
 lemma summable_weightPrimeTerm (y : ℝ) (τ : Φ) :

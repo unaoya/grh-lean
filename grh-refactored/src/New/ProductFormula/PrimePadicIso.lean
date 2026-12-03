@@ -37,6 +37,23 @@ abbrev place : PadicPlace ι.prime := ⟨complexToCp ι.iso⟩
 /-- The valuation ring `𝒪_ι` of the valuation that `ι` induces on `ℂ`. -/
 abbrev integers : ValuationSubring ℂ := (NormedField.valuation.comap ι.place.ιₚ).valuationSubring
 
+open scoped NNReal
+
+/-- The multiplicative valuation of the embedding restricted to its ring of integers. -/
+def integerValuation : Valuation ι.integers ℝ≥0 :=
+  (NormedField.valuation.comap ι.place.ιₚ).comap ι.integers.subtype
+
+/-- An element of the ring of integers has valuation norm at most one. -/
+lemma integerValuation_le_one (z : ι.integers) : ι.integerValuation z ≤ 1 := z.prop
+
+/-- The valuation norm of the rational prime of the place is its reciprocal. -/
+lemma integerValuation_prime :
+    ι.integerValuation ((ι.prime : ℕ) : ι.integers) = ((ι.prime : ℕ) : ℝ≥0)⁻¹ := by
+  apply NNReal.eq
+  simpa only [integerValuation, Valuation.comap_apply, NormedField.valuation_apply,
+    coe_nnnorm, NNReal.coe_inv, NNReal.coe_natCast,
+    map_natCast] using (norm_p_eq_inv (F := ℂ_[ι.prime]))
+
 lemma conj_snd_apply (z : ℂ) : ι.conj.iso z = ι.iso (starRingEnd ℂ z) := rfl
 
 /-- Conjugating the p-adic embedding twice recovers the original embedding. -/

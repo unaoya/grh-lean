@@ -31,7 +31,7 @@ handled through the integral matrix `ϖ γ⁻¹`.
 
 ## Main definitions and results
 
-* `New.Rows.DividedLattice`, `New.Rows.DividedLattice.reducedInverse`: a point `γ` of G_f supported
+* `New.Rows.DividedLattice`, `New.Rows.DividedLattice.reducedScaledInverse`: a point `γ` of G_f supported
   at the chosen places such that `ϖ γ⁻¹` is integral, and the reduction of `ϖ γ⁻¹` modulo `ϖ²`.
 * `New.Rows.DividedSplitting.congruenceGroup`: the invertible `r × r` matrices modulo `ϖ²` that are
   `1` modulo `ϖ`.
@@ -265,6 +265,21 @@ abbrev rowFixingLevel {c : Type} (S : LevelPlaces E) (w : Matrix c m S.chosenMod
     (e : r ↪ m) : Subgroup (Gf E m) :=
   (S.levelModulus 2).levelOfSubgroup (Exchange.rowStabilizer reduceToChosenModulusSq w e)
 
+omit [DecidableEq r] [WeilData E] in
+/-- A point at the row-fixing level is an integral point whose reduction fixes the prescribed
+columns and the prescribed rows. -/
+lemma mem_rowFixingLevel_iff {c : Type} (S : LevelPlaces E)
+    (w : Matrix c m S.chosenModulusSq.ResidueRing) (e : r ↪ m) {g : Gf E m} :
+    g ∈ rowFixingLevel S w e ↔ ∃ k : stdLevel E m,
+      Exchange.FixesColsOff e ((S.levelModulus 2).reductionGL k).val ∧
+        w * ((S.levelModulus 2).reductionGL k).val.map reduceToChosenModulusSq = w ∧
+        (k : Gf E m) = g := by
+  constructor
+  · rintro ⟨k, ⟨h_cols, h_rows⟩, rfl⟩
+    exact ⟨k, h_cols, h_rows, rfl⟩
+  · rintro ⟨k, h_cols, h_rows, rfl⟩
+    exact ⟨k, ⟨h_cols, h_rows⟩, rfl⟩
+
 /-- The sum, over the classes h of level `New.Rows.rowFixingLevel` for `w` and `e`, of the theta
 kernel of (W, I_m) at (g, h), with the characters `O.charW` of W and `b` of I_m. The polynomial is
 that of y(h) in the columns of sign `1`. The datum `Exchange.columnDatum` at `σ` modulo `ϖ² Q` is
@@ -303,8 +318,8 @@ structure DividedLattice where
   /-- The entries of `ϖ γ⁻¹` are integral. -/
   mul_inv_mem (a b : n) : O.genIdele * point⁻¹.val.val a b ∈ Ô E
 
-/-- The reduction modulo `ϖ²` of the integral matrix `ϖ γ⁻¹`. -/
-def DividedLattice.reducedInverse (L : DividedLattice O) :
+/-- The reduction modulo `ϖ²` of the integral matrix `ϖ γ⁻¹`. Formerly `reducedInverse`. -/
+def DividedLattice.reducedScaledInverse (L : DividedLattice O) :
     Matrix n n O.chosenModulusSq.ResidueRing :=
   of fun a b : n ↦ O.chosenModulusSq.reduction
     ⟨O.genIdele * L.point⁻¹.val.val a b, L.mul_inv_mem a b⟩
@@ -382,80 +397,79 @@ lemma DividedLattice.reduceAt_conj (L : DividedLattice O) (j : stdLevel E n)
   rw [← modulusResidue_reduction (O.levelModulus 1 _) (places_levelModulus_false.ge ⟨i, rfl⟩),
     reduction_levelModulus_eq_zero_iff.2 (by simpa using L.conj_sub_one_integral j hj a b), map_zero]
 
-open scoped Classical in
-/-- If integral matrices C and G satisfy `C * G = ϖ • 1`, where `ϖ = O.genIntAdele` generates the
-product of the chosen places, then some divided lattice (a point γ of G_f at the chosen places with
-`ϖ γ⁻¹` integral) has `ϖ γ⁻¹ ≡ G` modulo `ϖ²`. -/
-noncomputable def DividedLattice.reducedInverseLattice (C G : Matrix n n (Ô E))
-    (hCG : C * G = O.genIntAdele • 1) : DividedLattice O :=
+/-- Restrict the matrix `C` and its inverse `ϖ⁻¹ G` to the chosen places, taking the identity
+elsewhere. -/
+noncomputable def cutDividedLatticeMatrix (C G : Matrix n n (Ô E))
+    (hCG : C * G = O.genIntAdele • 1) : GL n (𝔸f E) :=
   have hC : C.map (Ô E).subtype * O.genIdele⁻¹.1 • G.map (Ô E).subtype = 1 := by
     ext
     simp [← Matrix.map_mul, hCG, apply_ite, -Subring.coe_subtype, Matrix.one_apply]
-  let c : GL n (𝔸f E) :=
-    cutGL (idem_mul_self O.chosenModulusSq.places) ⟨_, _, hC, mul_eq_one_comm.1 hC⟩
+  cutGL (idem_mul_self O.chosenModulusSq.places) ⟨_, _, hC, mul_eq_one_comm.1 hC⟩
+
+/-- The adelic unitary point of the lattice is `(cᴴ)⁻¹ c`, where `c` is the matrix supported on the
+chosen places. -/
+noncomputable def dividedLatticeUnitaryPoint (C G : Matrix n n (Ô E))
+    (hCG : C * G = O.genIntAdele • 1) : Gf E n :=
+  let c := cutDividedLatticeMatrix (O := O) C G hCG
   let e := idem O.chosenModulusSq.places
   have he : e = idem O.chosenModulusSq.places := rfl
-  -- No chosen place is conjugate to a chosen place, so `c` and `cᴴ` commute and `γ` is unitary.
   have h_disj : e * star e = 0 := idem_mul_star O.chosenModulusSq.isConjDisjoint_places
   have h_comm : Commute (star c) c := Units.ext <| by
-    -- Since `e * star e = 0`, both products are the same combination of `C`, `Cᴴ` and `1`.
-    simp [c, cutGL, mul_add, add_mul, smul_smul, h_disj, mul_comm, ← he]
+    simp [c, cutDividedLatticeMatrix, cutGL, mul_add, add_mul, smul_smul, h_disj, mul_comm, ← he]
     ac_rfl
-  let γ : Gf E n := ⟨star c⁻¹ * c, val_inj.2 <|
-    show star (star c⁻¹ * c) * 1 * (star c⁻¹ * c) = 1 by simp [h_comm.inv_right.eq]⟩
-  -- `ϖ γ⁻¹` is `G` at the chosen places, `ϖ Cᴴ` at their conjugates and `ϖ` elsewhere.
-  have h_entry (a b : n) : O.genIdele * γ⁻¹.1.1 a b =
+  have h_unitary : star (star c⁻¹ * c) * 1 * (star c⁻¹ * c) = 1 := by
+    simp [h_comm.inv_right.eq]
+  ⟨star c⁻¹ * c, val_inj.2 h_unitary⟩
+
+/-- The entries of the scaled inverse are those of `G` on the chosen places, those of `ϖ Cᴴ`
+on their conjugates, and those of `ϖ • 1` elsewhere. -/
+private lemma dividedLatticeScaledInverse_apply (C G : Matrix n n (Ô E))
+    (hCG : C * G = O.genIntAdele • 1) (a b : n) :
+    let e := idem O.chosenModulusSq.places
+    O.genIdele * (dividedLatticeUnitaryPoint (O := O) C G hCG)⁻¹.1.1 a b =
       e * G a b + star e * (O.genIdele * star (C b a).1) +
         if a = b then (1 - e - star e) * O.genIdele else 0 := by
-    simp [γ, c, cutGL, mul_add, add_mul, h_disj, mul_left_comm O.genIdele.1, ← mul_assoc (star _),
-      mul_comm (star _), ← he, Matrix.one_apply]
-    -- The remaining identity follows from `e * star e = 0`.
-    grind
-  have h_support : γ ∈ supportedOn n (Set.range O.chosenPlace) := by
-    simp +contextual [atPlace, γ, c, map_evalAt_cutGL, Units.ext_iff, evalAt_star_GL (star_star _),
-      places_levelModulus_false]
-  ⟨γ, h_support, fun a b ↦ by
-    rw [h_entry]
-    simp (maxDischargeDepth := 5) [e, star_mem_Ô, O.genIntAdele.2, add_mem, mul_mem, sub_mem, ite_mem]⟩
+  classical
+  intro e
+  have he : e = idem O.chosenModulusSq.places := rfl
+  have h_disj : e * star e = 0 := idem_mul_star O.chosenModulusSq.isConjDisjoint_places
+  simp [dividedLatticeUnitaryPoint, cutDividedLatticeMatrix, cutGL, mul_add, add_mul,
+    h_disj, mul_left_comm O.genIdele.1, ← mul_assoc (star _), mul_comm (star _), ← he,
+    Matrix.one_apply]
+  grind
 
-/-- The reduced inverse of this lattice is the prescribed matrix reduced modulo the squared level. -/
+open scoped Classical in
+/-- Construct the divided lattice from integral matrices `C` and `G` with `C * G = ϖ • 1`.
+The lattice point has matrix `C` at the chosen places, inverse adjoint at their conjugates, and
+identity elsewhere. Its scaled inverse is `G` at the chosen places.
+See `reducedInverseLattice_spec` for the reduction modulo `ϖ²`. -/
+noncomputable def DividedLattice.reducedInverseLattice (C G : Matrix n n (Ô E))
+    (hCG : C * G = O.genIntAdele • 1) : DividedLattice O :=
+  let γ := dividedLatticeUnitaryPoint (O := O) C G hCG
+  have h_support : γ ∈ supportedOn n (Set.range O.chosenPlace) := by
+    simp +contextual [atPlace, γ, dividedLatticeUnitaryPoint, cutDividedLatticeMatrix,
+      map_evalAt_cutGL, Units.ext_iff, evalAt_star_GL (star_star _), places_levelModulus_false]
+  ⟨γ, h_support, fun a b ↦ by
+    rw [dividedLatticeScaledInverse_apply (O := O) C G hCG a b]
+    simp (maxDischargeDepth := 5) [star_mem_Ô, O.genIntAdele.2, add_mem, mul_mem, sub_mem, ite_mem]⟩
+
+/-- The scaled inverse of this lattice is the prescribed matrix reduced modulo the squared level. -/
 lemma DividedLattice.reducedInverseLattice_spec (C G : Matrix n n (Ô E))
     (hCG : C * G = O.genIntAdele • 1) :
     let L := DividedLattice.reducedInverseLattice C G hCG
-    L.reducedInverse = G.map O.chosenModulusSq.reduction := by
+    L.reducedScaledInverse = G.map O.chosenModulusSq.reduction := by
   classical
-  have hC : C.map (Ô E).subtype * O.genIdele⁻¹.1 • G.map (Ô E).subtype = 1 := by
-    ext
-    simp [← Matrix.map_mul, hCG, apply_ite, -Subring.coe_subtype, Matrix.one_apply]
-  let c : GL n (𝔸f E) :=
-    cutGL (idem_mul_self O.chosenModulusSq.places) ⟨_, _, hC, mul_eq_one_comm.1 hC⟩
-  set e := idem O.chosenModulusSq.places with he
-  -- No chosen place is conjugate to a chosen place, so `c` and `cᴴ` commute and `γ` is unitary.
+  let γ := dividedLatticeUnitaryPoint (O := O) C G hCG
+  let e := idem O.chosenModulusSq.places
   have h_disj : e * star e = 0 := idem_mul_star O.chosenModulusSq.isConjDisjoint_places
-  have h_comm : Commute (star c) c := Units.ext <| by
-    -- Since `e * star e = 0`, both products are the same combination of `C`, `Cᴴ` and `1`.
-    simp [c, cutGL, mul_add, add_mul, smul_smul, h_disj, mul_comm, ← he]
-    ac_rfl
-  let γ : Gf E n := ⟨star c⁻¹ * c, val_inj.2 <|
-    show star (star c⁻¹ * c) * 1 * (star c⁻¹ * c) = 1 by simp [h_comm.inv_right.eq]⟩
-  -- `ϖ γ⁻¹` is `G` at the chosen places, `ϖ Cᴴ` at their conjugates and `ϖ` elsewhere.
-  have h_entry (a b : n) : O.genIdele * γ⁻¹.1.1 a b =
-      e * G a b + star e * (O.genIdele * star (C b a).1) +
-        if a = b then (1 - e - star e) * O.genIdele else 0 := by
-    simp [γ, c, cutGL, mul_add, add_mul, h_disj, mul_left_comm O.genIdele.1, ← mul_assoc (star _),
-      mul_comm (star _), ← he, Matrix.one_apply]
-    -- The remaining identity follows from `e * star e = 0`.
-    grind
-  have h_support : γ ∈ supportedOn n (Set.range O.chosenPlace) := by
-    simp +contextual [atPlace, γ, c, map_evalAt_cutGL, Units.ext_iff, evalAt_star_GL (star_star _),
-      places_levelModulus_false]
   refine ext fun a b ↦ reduction_congr _ fun w hw ↦ ?_
-  -- At a chosen place `e` is `1` and its conjugate is `0`.
   have h_star : star e w = 0 := by
     simpa [e, idem_apply, hw] using congrArg (fun x : 𝔸f E ↦ x w) h_disj
-  change (O.genIdele * γ⁻¹.1.1 a b) w = (G a b).1 w
-  rw [h_entry]
-  split_ifs <;> simp [h_star, e, hw, -finAdele_star_apply]
+  calc
+    _ = (O.genIdele * γ⁻¹.1.1 a b) w := rfl
+    _ = (G a b).1 w := by
+      rw [dividedLatticeScaledInverse_apply (O := O) C G hCG a b]
+      split_ifs <;> simp [h_star, e, hw, -finAdele_star_apply]
 
 /-- The rows of `s`, indexed by `a`, stacked above the rows of `ϖ • 1`, indexed by `N`. With this
 matrix `w`, the one equation `w x = w x'` modulo `ϖ²` says that `s x ≡ s x'` modulo `ϖ²` and
@@ -475,7 +489,9 @@ lemma rowFixingLevel_le_levelOf (V : DividedSplitting N m a O z)
     (s : Matrix a N O.chosenModulusSq.ResidueRing) :
     rowFixingLevel O.toLevelPlaces (V.stackOverGenScalar s) V.fixedEmb ≤
       levelOf O.chosenPlace ⊥ := by
-  rintro _ ⟨k, ⟨-, h_rows⟩, rfl⟩
+  intro g hg
+  obtain ⟨k, -, h_rows, rfl⟩ :=
+    (mem_rowFixingLevel_iff O.toLevelPlaces (V.stackOverGenScalar s) V.fixedEmb).1 hg
   -- The lower rows of `V.stackOverGenScalar s` are `genResidue • 1`, and they are fixed by the
   -- reduction of `k`.
   have h_fix :
@@ -563,7 +579,20 @@ def congruenceTranslation (V : DividedSplitting N m a O z)
   ⟨u, (V.mem_congruenceGroup_iff _).2 (by simp [u, smul_add, hY])⟩
 
 omit [DecidableEq n] [DecidableEq N] [DecidableEq m] [Fintype a] in
-/-- The inverse of the congruence translation. -/
+/-- The value of the congruence translation is the identity plus its parameter. -/
+lemma congruenceTranslation_val (V : DividedSplitting N m a O z)
+    (Y : Matrix r r O.chosenModulusSq.ResidueRing) (hY : V.genResidue • Y = 0) :
+    (V.congruenceTranslation Y hY).val.val = 1 + Y := rfl
+
+omit [DecidableEq n] [DecidableEq N] [DecidableEq m] [Fintype a] in
+/-- Subtracting the identity from a congruence translation recovers its parameter. -/
+lemma congruenceTranslation_sub_one (V : DividedSplitting N m a O z)
+    (Y : Matrix r r O.chosenModulusSq.ResidueRing) (hY : V.genResidue • Y = 0) :
+    (V.congruenceTranslation Y hY).val.val - 1 = Y := by
+  simp [congruenceTranslation_val]
+
+omit [DecidableEq n] [DecidableEq N] [DecidableEq m] [Fintype a] in
+/-- The matrix of the inverse congruence translation is `1 - Y`. -/
 lemma congruenceTranslation_spec (V : DividedSplitting N m a O z)
     (Y : Matrix r r O.chosenModulusSq.ResidueRing) (hY : V.genResidue • Y = 0) :
     (V.congruenceTranslation Y hY)⁻¹.val.val = 1 - Y := rfl
@@ -573,6 +602,14 @@ def blockNormalizer (V : DividedSplitting N m a O z)
     (x : Matrix n r O.chosenModulusSq.ResidueRing)
     (hx : V.genResidue • (1 - x.submatrix (V.ε ∘ inr ∘ z) id) = 0) : V.congruenceGroup :=
   V.congruenceTranslation (1 - x.submatrix (V.ε ∘ inr ∘ z) id) hx
+
+omit [DecidableEq n] [DecidableEq N] [DecidableEq m] [Fintype a] in
+/-- The inverse of the normalizing translation is the block read off the rows `z` of `x`. -/
+lemma blockNormalizer_inv_val (V : DividedSplitting N m a O z)
+    (x : Matrix n r O.chosenModulusSq.ResidueRing)
+    (hx : V.genResidue • (1 - x.submatrix (V.ε ∘ inr ∘ z) id) = 0) :
+    (V.blockNormalizer x hx)⁻¹.val.val = x.submatrix (V.ε ∘ inr ∘ z) id := by
+  simp only [blockNormalizer, congruenceTranslation_spec, sub_sub_cancel]
 
 /-- `L` is glued for `s`. With `γ = L.point`, the congruence `γ⁻¹ x ≡ (1; 0)` modulo `ϖ`, written as
 `(ϖ γ⁻¹) x ≡ ϖ (1; 0)` modulo `ϖ²`, holds exactly when `x Y` satisfies the conditions on the two
@@ -586,18 +623,18 @@ structure IsGlued (V : DividedSplitting N m a O z)
   `x Y` satisfies the conditions on the two blocks. The former `blockNormalizer_spec`
   expressed these same conditions with the normalizer written out in the result. -/
   existsUnique_isBlockNormalised (x : Matrix n r O.chosenModulusSq.ResidueRing)
-    (hx : L.reducedInverse * x = V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl) :
+    (hx : L.reducedScaledInverse * x = V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl) :
     ∃! Y : V.congruenceGroup, V.IsBlockNormalised s (x * Y.val.val)
   /-- Conversely, a matrix with such a translate satisfies the congruence. -/
   mul_eq_of_isBlockNormalised (x : Matrix n r O.chosenModulusSq.ResidueRing) (Y : V.congruenceGroup)
     (hY : V.IsBlockNormalised s
       (x * ((Y : GL r O.chosenModulusSq.ResidueRing) : Matrix r r O.chosenModulusSq.ResidueRing))) :
-    L.reducedInverse * x = V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl
+    L.reducedScaledInverse * x = V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl
   /-- After a column operation, the columns of `ϖ γ⁻¹` in `V″` vanish modulo `ϖ` outside
   `V.dividedEmb`. -/
   exists_cols_eq_zero : ∃ K : GL N O.chosenModulusSq.ResidueRing, ∀ x : n,
     ∀ y : N, y ∉ univ.map V.dividedEmb →
-    V.genResidue * (L.reducedInverse.submatrix id (V.ε ∘ inl) * K.val) x y = 0
+    V.genResidue * (L.reducedScaledInverse.submatrix id (V.ε ∘ inl) * K.val) x y = 0
 
 open scoped Classical in
 /-- As `L` is glued for `s` (`IsGlued`), the congruence `(ϖ γ⁻¹) x ≡ ϖ • inclMatrix _ O.incl` modulo
@@ -607,7 +644,7 @@ block normalised. -/
 lemma IsGlued.indicator_eq_sum {V : DividedSplitting N m a O z}
     {s : Matrix a N O.chosenModulusSq.ResidueRing} {L : DividedLattice O} (hL : V.IsGlued s L)
     (x : Matrix n r O.chosenModulusSq.ResidueRing) (c : ℂ) :
-    (if L.reducedInverse * x = V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl then c
+    (if L.reducedScaledInverse * x = V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl then c
       else 0) =
       ∑ Y : V.congruenceGroup,
         if V.IsBlockNormalised s (x * ((Y : GL r O.chosenModulusSq.ResidueRing) :
@@ -631,6 +668,13 @@ def productForm (V : DividedSplitting N m a O z) (L : DividedLattice O) (h : Gf 
     (y : WeylIndex N O.colsPlus → ℂ) :
     (WeylIndex m O.colsMinus → ℂ) →ₗ[ℂ] O.FormV :=
   classForm O (U.block V.ε h * L.point) ∘ₗ cartanProduct V.ε 1 y
+
+omit [Fintype a] in
+/-- The product form is the class form of the Cartan product at the translated block point. -/
+lemma productForm_apply (V : DividedSplitting N m a O z) (L : DividedLattice O)
+    (h : Gf E N × Gf E m) (y : WeylIndex N O.colsPlus → ℂ) (η : WeylIndex m O.colsMinus → ℂ) :
+    V.productForm L h y η = classForm O (U.block V.ε h * L.point) (cartanProduct V.ε 1 y η) :=
+  rfl
 
 variable (O z) in
 /-- The matrix with the blocks `D`, `-D ι_e ι_zᵀ`, `0` and the diagonal matrix that is `ϖ` on the
@@ -692,7 +736,7 @@ lemma isBlockNormalised_iff (V : DividedSplitting N m a O z)
 
 omit [Fintype a] in
 /-- Let `ϖ` generate the product of the chosen places, with class `V.genResidue` modulo `ϖ²`, and
-let `L.reducedInverse` be `ϖ γ⁻¹` modulo `ϖ²` for the point `γ` of the lattice `L`. Suppose that it
+let `L.reducedScaledInverse` be `ϖ γ⁻¹` modulo `ϖ²` for the point `γ` of the lattice `L`. Suppose that it
 is the reduction of an integral matrix `G` whose rows are ordered by `ε'` and whose columns are
 ordered by the splitting `V.ε : N ⊕ m ≃ n`, where `ε'` takes the indices `z : r ↪ m` to the indices
 `O.incl : r ↪ n`. Then `(ϖ γ⁻¹) x` is `ϖ` times the inclusion matrix of `O.incl` if and only if `G`
@@ -700,9 +744,9 @@ takes `x`, with its rows ordered by `V.ε`, to `ϖ` times the inclusion matrix o
 lemma reducedInverse_mul_eq_iff (V : DividedSplitting N m a O z) {L : DividedLattice O}
     {G : Matrix (N ⊕ m) (N ⊕ m) (Ô E)} {ε' : N ⊕ m ≃ n}
     (hε' : ∀ i : r, ε' (inr (z i)) = O.incl i)
-    (hL : L.reducedInverse = (reindex ε' V.ε G).map O.chosenModulusSq.reduction)
+    (hL : L.reducedScaledInverse = (reindex ε' V.ε G).map O.chosenModulusSq.reduction)
     (x : Matrix n r O.chosenModulusSq.ResidueRing) :
-    L.reducedInverse * x = V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl ↔
+    L.reducedScaledInverse * x = V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl ↔
       G.map O.chosenModulusSq.reduction * x.submatrix V.ε id =
         V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing (inr ∘ z) := by
   rw [hL, ← (reindex ε'.symm (.refl r)).injective.eq_iff]
@@ -734,14 +778,14 @@ omit [Fintype a] in
 /-- Let `V.ε : N ⊕ m ≃ n` split the indices, let `ϖ` generate the product of the chosen places, and
 let the integral matrix `D` impose modulo `ϖ²` the same equations as `w = V.stackOverGenScalar s`,
 which is `s` stacked above `ϖ • 1`. Write `ι_e` for the inclusion matrix of `e`. Suppose that
-`L.reducedInverse`, the matrix `ϖ γ⁻¹` modulo `ϖ²` for the point `γ` of `L`, is `glueMatrix`, with
+`L.reducedScaledInverse`, the matrix `ϖ γ⁻¹` modulo `ϖ²` for the point `γ` of `L`, is `glueMatrix`, with
 rows ordered by an `ε'` taking `z` to `O.incl`. Let `Y` be invertible and `1` modulo `ϖ`. Then `x Y`
 is block normalised if and only if the rows `z` of `x` in `m` form `Y⁻¹` and
 `(ϖ γ⁻¹) x ≡ ϖ ι_{O.incl}` modulo `ϖ²`. -/
 lemma isBlockNormalised_mul_iff (V : DividedSplitting N m a O z)
     (s : Matrix a N O.chosenModulusSq.ResidueRing) {L : DividedLattice O} {D : Matrix N N (Ô E)}
     {ε' : N ⊕ m ≃ n} (hε' : ∀ i : r, ε' (inr (z i)) = O.incl i)
-    (hL : L.reducedInverse =
+    (hL : L.reducedScaledInverse =
       (reindex ε' V.ε (glueMatrix O z V.fixedEmb D)).map O.chosenModulusSq.reduction)
     (h_rows : ∀ X Y : Matrix N r O.chosenModulusSq.ResidueRing,
       V.stackOverGenScalar s * X = V.stackOverGenScalar s * Y ↔
@@ -749,7 +793,7 @@ lemma isBlockNormalised_mul_iff (V : DividedSplitting N m a O z)
     (x : Matrix n r O.chosenModulusSq.ResidueRing) (Y : V.congruenceGroup) :
     V.IsBlockNormalised s (x * Y.val.val) ↔
       x.submatrix (V.ε ∘ inr ∘ z) id = Y⁻¹.val.val ∧
-        L.reducedInverse * x = V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl := by
+        L.reducedScaledInverse * x = V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl := by
   -- The rows `z` of `x` form `Y⁻¹` exactly when those of `x Y` form `1`, and right multiplication
   -- by `Y` does not change the congruence.
   have h_top : x.submatrix (V.ε ∘ inr ∘ z) id = Y⁻¹.val.val ↔
@@ -859,10 +903,10 @@ lemma clearStackOverGenScalar_spec (V : DividedSplitting N m a O z)
 
 open scoped Classical in
 omit [DecidableEq n] [Fintype a] in
-/-- Let `ϖ = O.genIntAdele` be the integral finite adele that generates the product of the chosen
-places, and let `e = V.fixedEmb : r ↪ N` and `z : r ↪ m` be the
-embeddings. If `B D = ϖ • 1` for integral `B` and `D`, then some integral matrix `C` satisfies
-`C * glueMatrix O z e D = ϖ • 1`. -/
+/-- The gluing change matrix has blocks `B`, `ι_e ι_zᵀ`, `0` and a diagonal block that is
+`1` on the range of `z` and `ϖ` elsewhere. Here `e = V.fixedEmb`, `ι_e` and `ι_z` are the
+inclusion matrices, and `ϖ = O.genIntAdele` generates the product of the chosen places.
+If `B D = ϖ • 1`, then `gluingChangeMatrix_spec` gives its product with `glueMatrix O z e D`. -/
 noncomputable def gluingChangeMatrix (V : DividedSplitting N m a O z) (B : Matrix N N (Ô E)) :
     Matrix (N ⊕ m) (N ⊕ m) (Ô E) :=
   fromBlocks B (inclMatrix (Ô E) V.fixedEmb * (inclMatrix (Ô E) z)ᵀ) 0
@@ -930,14 +974,14 @@ lemma isGlued_gluedLatticeFromFactors (V : DividedSplitting N m a O z)
   let L := V.gluedLatticeFromFactors
     (V.stackOverGenScalarFactors_spec rows cols hr hc hn t).1 ε'
   have hL : (V.gluedLatticeFromFactors
-      (V.stackOverGenScalarFactors_spec rows cols hr hc hn t).1 ε').reducedInverse =
+      (V.stackOverGenScalarFactors_spec rows cols hr hc hn t).1 ε').reducedScaledInverse =
       (reindex ε' V.ε G).map O.chosenModulusSq.reduction :=
     DividedLattice.reducedInverseLattice_spec _ _ _
   have h_blockNormalised_iff (x : Matrix n r O.chosenModulusSq.ResidueRing)
       (Y : V.congruenceGroup) :
       V.IsBlockNormalised s (x * Y.val.val) ↔
         x.submatrix (V.ε ∘ inr ∘ z) id = Y⁻¹.val.val ∧
-          L.reducedInverse * x = V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl :=
+          L.reducedScaledInverse * x = V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl :=
     V.isBlockNormalised_mul_iff s hε' hL h_rows x Y
   refine
     { existsUnique_isBlockNormalised := fun x hx ↦ ?_
@@ -951,8 +995,8 @@ lemma isGlued_gluedLatticeFromFactors (V : DividedSplitting N m a O z)
         Matrix.one_apply, sub_eq_zero] using
         congrFun₂ ((V.reducedInverse_mul_eq_iff hε' hL x).1 hx).symm (inr (z i)) j
     let Y := V.blockNormalizer x h_one
-    have hY : Y⁻¹.val.val = x.submatrix (V.ε ∘ inr ∘ z) id := by
-      simp only [Y, blockNormalizer, congruenceTranslation_spec, sub_sub_cancel]
+    have hY : Y⁻¹.val.val = x.submatrix (V.ε ∘ inr ∘ z) id :=
+      V.blockNormalizer_inv_val x h_one
     refine ⟨Y, (h_blockNormalised_iff x Y).2 ⟨hY.symm, hx⟩,
       fun Y' hY' ↦ inv_injective (Subtype.ext (Units.ext ?_))⟩
     rw [hY, ((h_blockNormalised_iff x Y').1 hY').1]

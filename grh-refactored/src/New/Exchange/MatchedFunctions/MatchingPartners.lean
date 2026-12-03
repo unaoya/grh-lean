@@ -379,14 +379,6 @@ lemma detWeightedCosetSum_smul (χ : MulChar F ℂ) (y : Matrix n b F)
   rw [mul_finsum]
   exact congrArg finsum (funext fun q ↦ by simp [Pi.smul_apply, smul_eq_mul, mul_left_comm])
 
-/-- The coset section as a linear functional on Schwartz–Bruhat functions supported on
-matrices with a left inverse, evaluated at a matrix with a left inverse. -/
-def detWeightedCosetSumOnSchwartz (χ : MulChar F ℂ) (y : Matrix n b F) (hy : HasLeftInv y) :
-    schwartzBruhat (fun y : Matrix n b F ↦ HasLeftInv y) →ₗ[ℂ] ℂ where
-  toFun Ψ := detWeightedCosetSum χ y Ψ
-  map_add' Φ Ψ := detWeightedCosetSum_add χ y hy Φ.2 Ψ.2
-  map_smul' c Ψ := detWeightedCosetSum_smul χ y c Ψ
-
 /-- Same-section pairs (compare matched functions, `AreMatched`): pairs `(Φ, Ψ)` of
 Schwartz–Bruhat functions, on the matrices `x` such that `xᵀ` has a left inverse and on the matrices
 with a left inverse, such that for every `k` the section of `y ↦ Φ yᵀ` at `(invLastRows e k)ᵀ` is
@@ -518,19 +510,6 @@ open scoped Classical in
 def sectionOnPrimitiveRows (χ : MulChar F ℂ) (Φ : Matrix a n F → ℂ) (x : Matrix a n F) : ℂ :=
   if IsPrimitiveMatrix O xᵀ then detWeightedCosetSum χ xᵀ (fun y ↦ Φ yᵀ) else 0
 
-open scoped Classical in
-/-- At a primitive row matrix `x`, multiply the coset sum on the first columns of `k x` by
-`χ (det (k x))`. The value elsewhere is zero. The former name `sameSectionRecovery` referred
-to recovering the row values from the weighted column sums. -/
-def primitiveRowsFromColumnCosetSums (χ : MulChar F ℂ) (e : b ⊕ a ≃ n)
-    (k : Matrix a n F → GL n F) :
-    schwartzBruhat (fun y : Matrix n b F ↦ HasLeftInv y) →ₗ[ℂ] Matrix a n F → ℂ :=
-  LinearMap.pi fun x ↦
-    if IsPrimitiveMatrix O xᵀ then
-      χ (k x).val.det • detWeightedCosetSumOnSchwartz χ (firstCols e (k x))
-        ⟨invFirstRows e (k x), invFirstRows_mul_firstCols e (k x)⟩
-    else 0
-
 /-- An invariant linear map takes the same value on a Schwartz–Bruhat row function
 and on its section restricted to primitive rows. -/
 private lemma linearMap_sectionOnPrimitiveRows_eq (χ : MulChar F ℂ) {X : Type*}
@@ -582,32 +561,6 @@ private lemma linearMap_sectionOnPrimitiveRows_eq (χ : MulChar F ℂ) {X : Type
     _ = ∑ q ∈ t, χ (transposeGL (r q)).val.det • Λ (moved q) := by simp [h_recover]
     _ = ∑ q ∈ t, Λ (piece q) := Finset.sum_congr rfl fun q _ ↦ hΛ _ _ (piece_mem q)
     _ = Λ Φ := by rw [← map_sum, ← h_pieces]
-
-/-- On pairs giving the same sections, the recovery followed by the invariant functional reads
-the value on the first member. -/
-lemma sameSectionPairs.recovery_spec (χ : MulChar F ℂ) (e : b ⊕ a ≃ n) {X : Type*}
-    (k : Matrix a n F → GL n F)
-    (hk : ∀ x : Matrix a n F, IsPrimitiveMatrix O xᵀ → x = invLastRows e (k x))
-    (Λ : (Matrix a n F → ℂ) →ₗ[ℂ] X → ℂ)
-    (hΛ : ∀ g : GL a F, ∀ Φ ∈ schwartzBruhat fun x : Matrix a n F ↦ HasLeftInv xᵀ,
-      χ g.val.det • Λ (fun x : Matrix a n F ↦ Φ (g.val * x)) = Λ Φ) :
-    ∀ (Φ : Matrix a n F → ℂ) (Ψ : Matrix n b F → ℂ),
-      (h_pair : (Φ, Ψ) ∈ sameSectionPairs χ e) →
-        Λ (primitiveRowsFromColumnCosetSums χ e k ⟨Ψ, (mem_sameSectionPairs_iff.1 h_pair).2.1⟩) = Λ Φ := by
-  classical
-  intro Φ Ψ h_pair
-  obtain ⟨hΦ, hΨ, h_match⟩ := mem_sameSectionPairs_iff.1 h_pair
-  have h_recover : primitiveRowsFromColumnCosetSums χ e k ⟨Ψ, hΨ⟩ = sectionOnPrimitiveRows χ Φ := by
-    ext x
-    by_cases hx : IsPrimitiveMatrix O xᵀ
-    · calc primitiveRowsFromColumnCosetSums χ e k ⟨Ψ, hΨ⟩ x
-        _ = χ (k x).val.det * detWeightedCosetSum χ (firstCols e (k x)) Ψ := by
-          simp [primitiveRowsFromColumnCosetSums, detWeightedCosetSumOnSchwartz, hx]
-        _ = detWeightedCosetSum χ xᵀ (fun y ↦ Φ yᵀ) := by rw [← h_match, ← hk x hx]
-        _ = sectionOnPrimitiveRows χ Φ x := (ite_eq_left hx).symm
-    · simp [primitiveRowsFromColumnCosetSums, sectionOnPrimitiveRows, hx]
-  rw [h_recover]
-  exact linearMap_sectionOnPrimitiveRows_eq χ Λ hΛ Φ hΦ
 
 /-- Let `χ` be a character of `F`, and let `Λ` be a linear map on functions of `a × n` matrices with
 `χ (det g) • Λ (x ↦ Φ (g * x)) = Λ Φ` for all `g` in `GL a F` and all locally constant `Φ` with

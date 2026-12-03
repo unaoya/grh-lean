@@ -1,10 +1,12 @@
 module
 
-public import New.ThetaLift.Characters.LiftCharacters
+public import New.NumberTheory.Twists.LiftCharacters
 public import New.NumberTheory.Levels.LevelN.Residues
 public import Lib.Weil.DualPair.LevelModulus
 public import New.NumberTheory.Twists.TwistConductorPlaces
 public import New.AutomorphicForm.Levels.ChosenLevel
+public import New.AutomorphicForm.General.ModulusQuotientValuation
+public import New.AutomorphicForm.General.LocalCongruenceConjugation
 public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
 public import New.Setting.Sizes.ResidueCharacterOrder
 public import New.NumberTheory.Levels.LevelN.SplitPrimeValuations
@@ -17,7 +19,7 @@ public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import New.YoungDiagram.Indices.RowIndices
 public import Lib.General.FiniteGL.Shintani.LabelCharacters
-public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.NumberTheory.Levels.LevelM.ChosenIdeles
@@ -151,8 +153,7 @@ variable {P : Parameters} {D : Data P} (ϑ : D.TameChar)
 lemma exists_conj_localCongruence_le {j : ℕ} (x : Gf D.E (D.Y j)) :
     ∃ n : ℕ, ∀ w ∈ ϑ.Q, ∀ g ∈ localCongruence (D.Y j) w n,
       x.atPlace w * g * (x.atPlace w)⁻¹ ∈ localIntGL (D.Y j) w :=
-  (ϑ.Q.eventually_all.2 fun w _ ↦ eventually_localCongruence_subset
-    (((isOpen_localIntGL w).preimage (continuous_conj (x.atPlace w))).mem_nhds (by simp))).exists
+  (eventually_conj_localCongruence_le ϑ.Q x).exists
 
 open scoped Classical in
 /-- A local congruence level at all places of `Q` that stays integral after conjugation. -/
@@ -166,24 +167,14 @@ lemma conjPow_mem_stdLevel {j : ℕ} {x : Gf D.E (D.Y j)}
     (hx : ∀ w : FinPlace D.E, ¬(w ∈ ϑ.Q ∨ star w ∈ ϑ.Q) → x.atPlace w ∈ localIntGL (D.Y j) w) :
     ∀ u ∈ levelY ϑ j, (x * u * x⁻¹) ^ ϑ.normQ ^ conjCongruenceExponent ϑ x ∈
       stdLevel D.E (D.Y j) := by
-  let n := conjCongruenceExponent ϑ x
-  have hn : ∀ w ∈ ϑ.Q, ∀ g ∈ localCongruence (D.Y j) w n,
-      x.atPlace w * g * (x.atPlace w)⁻¹ ∈ localIntGL (D.Y j) w :=
+  intro u hu
+  have hu_int := levelOf_le_stdLevel hu
+  refine conjPow_mem_stdLevel_of_localCongruence hx hu_int
+    (fun w hw ↦ (D.normQ_mem_and_notMem_of_mem_Q ϑ (.inl hw)).1) ?_
     (exists_conj_localCongruence_le ϑ x).choose_spec
-  refine fun u hu ↦ mem_stdLevel_iff.2 fun w ↦ ?_
-  have hu_int := mem_stdLevel_iff.1 (levelOf_le_stdLevel hu)
-  have h_onQ (w : FinPlace D.E) (hw : w ∈ ϑ.Q) :
-      ((x * u * x⁻¹) ^ ϑ.normQ ^ n).atPlace w ∈ localIntGL (D.Y j) w := by
-    -- `u` reduces to `1` at every place of `D.levelPlaces ϑ`, and `w` is the place `.inr ⟨w, hw⟩`.
-    have hu_near : u.atPlace w ∈ localCongruence (D.Y j) w 0 :=
-      mem_localCongruence_zero.2 ⟨hu_int w, congrFun (mem_levelOf.1 hu).2 (.inr ⟨w, hw⟩)⟩
-    have hu_pow : u.atPlace w ^ ϑ.normQ ^ n ∈ localCongruence (D.Y j) w n := by
-      simpa using pow_pow_mem_localCongruence
-        (D.normQ_mem_and_notMem_of_mem_Q ϑ (.inl hw)).1 hu_near n
-    simpa using hn w hw _ hu_pow
-  by_cases hw : w ∈ ϑ.Q ∨ star w ∈ ϑ.Q
-  · exact hw.elim (h_onQ w) fun hw ↦ atPlace_star_mem_iff.1 (h_onQ (star w) hw)
-  · simp [hx w hw, mul_mem, pow_mem (hu_int w)]
+  intro w hw
+  exact mem_localCongruence_zero.2
+    ⟨mem_stdLevel_iff.1 hu_int w, congrFun (mem_levelOf.1 hu).2 (.inr ⟨w, hw⟩)⟩
 
 /-- An idele that generates the ideal `Q`: the generator of `π_M Q` divided by that of `π_M`. -/
 noncomputable def twistIdele : (𝔸f D.E)ˣ := (D.twistModulus ϑ 1).generator / D.chosenIdele
@@ -193,28 +184,14 @@ open scoped Classical in
 other places it is a unit. -/
 lemma valued_twistIdele (w : FinPlace D.E) :
     Valued.v ((twistIdele ϑ).val w) = if w ∈ ϑ.Q then WithZero.exp (-1) else 1 := by
-  -- The modulus is `D.piM` times the product of the distinct primes of `ϑ.Q`.
-  let 𝔪 : Modulus D.E := D.twistModulus ϑ 1
-  have h_mult : multiplicity w.asIdeal 𝔪.ideal =
-      multiplicity w.asIdeal (Ideal.span {D.piM}) + if w ∈ ϑ.Q then 1 else 0 := by
-    have h_Q : multiplicity w.asIdeal (∏ v ∈ ϑ.Q, v.asIdeal) = if w ∈ ϑ.Q then 1 else 0 := by
-      rw [← count_normalizedFactors_eq_multiplicity
-        (Finset.prod_ne_zero_iff.2 fun v _ ↦ v.prime.ne_zero), Finset.prod,
-        normalizedFactors_prod_of_prime (by simp [prime])]
-      -- the places of `ϑ.Q` are distinct, so `w` occurs in their product at most once
-      simp [count_map_eq_count', asIdeal_injective, count_eq_of_nodup ϑ.Q.nodup]
-    erw [multiplicity_mul w.prime (.of_prime_left w.prime 𝔪.ne_bot), ← span_piM,
-      ϑ.Q.prod_coe_sort]
-    simp [h_Q]
-  have h_mul : (twistIdele ϑ).val * D.chosenIdele.val = 𝔪.generator.val := by
-    rw [← Units.val_mul, twistIdele, div_mul_cancel]
-  have h_val : Valued.v ((twistIdele ϑ).val w) * Valued.v (D.chosenIdele.val w) =
-      Valued.v (𝔪.generator.val w) := by
-    rw [← h_mul, ← map_mul]
-    rfl
-  rw [valued_chosenIdele, valued_generator, h_mult, Nat.cast_add, neg_add, WithZero.exp_add,
-    mul_comm, mul_right_inj' WithZero.exp_ne_zero] at h_val
-  split_ifs at h_val ⊢ with hw <;> simp [h_val]
+  have h_ideal : (D.twistModulus ϑ 1).ideal =
+      Ideal.span {D.piM} * ∏ v ∈ ϑ.Q, v.asIdeal := by
+    have h_eq : (D.twistModulus ϑ 1).ideal =
+        (∏ i : (k : Fin 2) × D.ChosenPlace k, (D.chosenPlace i).asIdeal) ^ 1 *
+          ∏ v : ϑ.Q, (v : FinPlace D.E).asIdeal := rfl
+    rw [h_eq, pow_one, ← Rows.span_piM, ϑ.Q.prod_coe_sort]
+  exact (D.twistModulus ϑ 1).valued_generator_div_of_ideal_eq_mul_prod h_ideal w
+    (D.valued_chosenIdele w)
 
 end New.Data
 

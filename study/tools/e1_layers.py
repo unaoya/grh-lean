@@ -43,7 +43,7 @@ NODES = {
         (4, "代", "Space.ScalesTranslations.map_omega"),
         (4, "代", "Parameters.IsJetConjugation.norm_map_intVacuum_le"),
         (4, "代", "Parameters.norm_gal_intVacuum_le"),
-        (4, "解", "Parameters.norm_omega_vac_le"),
+        (4, "解", "Parameters.norm_omega_vac_le_packing"),
     ],
     "grh-compact": [
         (1, "組", "Parameters.norm_jet_le_of_isAdmissibleComb"),

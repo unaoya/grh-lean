@@ -9,7 +9,7 @@ public import New.AutomorphicForm.SourceForms.RamificationProjection
 public import Lib.CM.FormalGroup.PrimeNotation
 public import Lib.GLn.Dual
 public import New.YoungDiagram.General.RegularParameters.CompatibleDiagramBoxes
-public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.DualPair.GaloisLaw
 public import New.NumberTheory.Field.CyclotomicFrames
@@ -31,7 +31,7 @@ public import New.AutomorphicForm.Levels.SourceForms
 public import New.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import New.ThetaLift.Chains.SchrodingerAtSplitLevel
 public import Lib.GaloisRep.LocalGlobal.HeckeBaseChange
-public import Lib.Weil.ExchangeCharacters.TameModulus
+public import Lib.Weil.TameAndSplittingCharacters.TameModulus
 public import Lib.GLn.Branching.IntegralMap
 public import Lib.Weil.DualPair.LevelModulus
 public import New.AutomorphicForm.Levels.ChosenLevel
@@ -114,7 +114,6 @@ section KernelAction
 variable [WeilData E]
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.sum in
 /-- For lift data `Y` and `z`, `g` in `Gf E Unit` (the finite adelic `U(1)`), the normalized
 translation `normalizedCentralOp` at `z⁻¹` carries the theta kernel at `g`, as a form on `U(n)`
 (`kernelForm`), to the kernel at `g * z`. -/
@@ -182,7 +181,6 @@ lemma LValueData.centralRep_mem_range_groupAlgAction (z : Gf E Unit)
     algFormRep_scalarFin_apply_comm]
 
 -- Keeps definitional checks from unfolding the finite sums.
-seal Finset.univ in
 /-- Let `Y` be data for a theta lift from `U(1)` to the definite `U(n)` over the CM field `E`,
 with space of algebraic forms `Y.descentPair.FormV` on `U(n)`. Translation `Y.centralRep z` by a
 scalar `z ∈ U(1)(𝔸_f)` commutes with the operator

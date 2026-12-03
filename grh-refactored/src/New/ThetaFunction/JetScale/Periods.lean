@@ -67,6 +67,39 @@ open Finset ComplexConjugate NumberField
 
 namespace New.Parameters
 
+/-- If `N a` is integral, the rational representative `y` of `a⁻¹` modulo `p N`
+satisfies `a y ∈ Ô E` and `|φ(a y)| = 1` for any `p`-adic embedding `φ`, extended to finite adeles. -/
+lemma _root_.New.finAdeleRepresentativeModulo_inv_spec {E : Type} [Field E] [NumberField E]
+    {p N k : ℕ} [Fact p.Prime] (basis : Module.Basis (Fin k) ℤ (𝓞 E))
+    (a : (𝔸f E)ˣ) (hN : N ≠ 0) (ha : (N : 𝔸f E) * a.val ∈ Ô E) (φ : E →+* ℂ_[p]) :
+    let y := finAdeleRepresentativeModulo basis (p * N) a⁻¹.val
+    a.val * y ∈ Ô E ∧ ‖adeleExtension φ (a.val * y)‖ = 1 := by
+  intro y
+  let z := finAdeleRepresentativeError basis (p * N) a⁻¹.val
+  have h_rep := finAdeleRepresentativeModulo_spec basis
+    (mul_ne_zero (Fact.out : p.Prime).ne_zero hN) a⁻¹.val
+  have h_diff : (y : 𝔸f E) - a⁻¹.val = (p * N : ℕ) * z := h_rep.2
+  let b : 𝔸f E := ((N : 𝔸f E) * a.val) * z
+  have hb : b ∈ Ô E := mul_mem ha h_rep.1
+  have h_decomp : a.val * y = 1 + p * b := by
+    calc
+      a.val * y = 1 + a.val * ((y : 𝔸f E) - a⁻¹.val) := by
+        rw [mul_sub, a.mul_inv]
+        ring
+      _ = 1 + p * b := by
+        rw [h_diff, Nat.cast_mul]
+        dsimp only [b]
+        ring
+  have h_small : ‖adeleExtension φ (p * b)‖ < 1 := by
+    rw [map_mul, map_natCast, norm_mul]
+    exact (mul_le_of_le_one_right (norm_nonneg _) (norm_adeleExtension_le_one φ hb)).trans_lt
+      norm_p_lt_one
+  refine ⟨?_, ?_⟩
+  · rw [h_decomp]
+    exact add_mem (one_mem _) (mul_mem (natCast_mem _ p) hb)
+  · rw [h_decomp, map_add, map_one, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm
+      (norm_one.trans_ne h_small.ne'), norm_one, max_eq_left h_small.le]
+
 /-- The rational representative of `α⁻¹` at modulus `p N`, with `N α` integral. -/
 noncomputable def vacuumRootRepresentative (P : Parameters) (s p : ℕ) {k : ℕ}
     (basis : Module.Basis (Fin k) ℤ (𝓞 (P.E s))) : P.E s :=
@@ -78,42 +111,8 @@ lemma vacuumRootRepresentative_spec {P : Parameters} {s p k : ℕ} [Fact p.Prime
     (basis : Module.Basis (Fin k) ℤ (𝓞 (P.E s))) (φ : P.E s →+* ℂ_[p]) :
     let y := P.vacuumRootRepresentative s p basis
     (P.α s).val * y ∈ Ô (P.E s) ∧ ‖adeleExtension φ ((P.α s).val * y)‖ = 1 := by
-  intro y
-  let N := minimumCommonDenominator (fun _ : Unit ↦ (P.α s).val)
   have hN := minimumCommonDenominator_spec (fun _ : Unit ↦ (P.α s).val)
-  let pInv : 𝔸f (P.E s) := ((p : P.E s)⁻¹ : P.E s)
-  let z := finAdeleRepresentativeError basis (p * N) (P.α s)⁻¹.val
-  have h_rep := finAdeleRepresentativeModulo_spec basis (mul_ne_zero (Fact.out : p.Prime).ne_zero hN.1)
-    (P.α s)⁻¹.val
-  have h_diff : (y : 𝔸f (P.E s)) - (P.α s)⁻¹.val = (p * N : ℕ) * z := h_rep.2
-  have hy : pInv * ((P.α s).val * y - 1) ∈ Ô (P.E s) := by
-    have h_eq : pInv * ((P.α s).val * y - 1) = ((N : 𝔸f (P.E s)) * (P.α s).val) * z := by
-      have h_inverse : (P.α s).val * (P.α s)⁻¹.val = 1 := (P.α s).mul_inv
-      have hp : pInv * (p : 𝔸f (P.E s)) = 1 := by
-        rw [← map_natCast (algebraMap (P.E s) (𝔸f (P.E s))) p, ← map_mul,
-          inv_mul_cancel₀ (NeZero.ne _), map_one]
-      rw [← h_inverse, ← mul_sub, h_diff, Nat.cast_mul]
-      calc
-        _ = (pInv * (p : 𝔸f (P.E s))) * (((N : 𝔸f (P.E s)) * (P.α s).val) * z) := by ring
-        _ = _ := by rw [hp, one_mul]
-    exact h_eq ▸ mul_mem (hN.2 ()) h_rep.1
-  have h_decomp : (P.α s).val * y = 1 + p * (pInv * ((P.α s).val * y - 1)) := by
-    rw [← mul_assoc, ← map_natCast (algebraMap (P.E s) (𝔸f (P.E s))), ← map_mul,
-      mul_inv_cancel₀ (NeZero.ne _), map_one, one_mul, add_sub_cancel]
-  have h_small : ‖adeleExtension φ (p * (pInv * ((P.α s).val * y - 1)))‖ < 1 :=
-    calc ‖adeleExtension φ (p * (pInv * ((P.α s).val * y - 1)))‖
-      _ = ‖(p : ℂ_[p])‖ * ‖adeleExtension φ (pInv * ((P.α s).val * y - 1))‖ := by
-        rw [map_mul, map_natCast, norm_mul]
-      _ ≤ ‖(p : ℂ_[p])‖ :=
-        mul_le_of_le_one_right (norm_nonneg _) (norm_adeleExtension_le_one φ hy)
-      _ < 1 := norm_p_lt_one
-  have h_int : (P.α s).val * y ∈ Ô (P.E s) := by
-    rw [h_decomp]
-    exact add_mem (one_mem _) (mul_mem (natCast_mem _ p) hy)
-  refine ⟨h_int, ?_⟩
-  -- In an ultrametric field, `‖1 + x‖ = 1` for `‖x‖ < 1`.
-  rw [h_decomp, map_add, map_one, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm
-    (norm_one.trans_ne h_small.ne'), norm_one, max_eq_left h_small.le]
+  exact New.finAdeleRepresentativeModulo_inv_spec basis (P.α s) hN.1 (hN.2 ()) φ
 
 variable {P : Parameters} {s p : ℕ} [Fact p.Prime] [ι : PadicPlace p]
 

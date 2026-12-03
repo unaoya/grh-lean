@@ -3,6 +3,7 @@ module
 public import New.YoungDiagram.Grids.GridInterlacing
 public import New.YoungDiagram.Parameters.CentreSystem
 public import New.YoungDiagram.Parameters.GridBlocks
+public import New.YoungDiagram.Parameters.GridCentres
 
 /-!
 # Centres and parameter correspondence along grid steps
@@ -105,10 +106,16 @@ def gridCentres (z : Bool) : CentreSystem (ℕ ⊕ ℕ) where
   isUp := Sum.isLeft
   stem := (range (D.r + z.toNat)).image fun n : ℕ ↦ 2 * D.targetParameter τ n + z.toNat
 
+/-- The standard grid centre system uses the target parameter and lift weights at `τ`. -/
+lemma gridCentres_eq_gridCentresAt (z : Bool) :
+    D.gridCentres τ z =
+      gridCentresAt D.r D.t D.m z (D.targetParameter τ) (fun l ↦ D.liftWeight l τ) :=
+  rfl
+
 lemma card_stem_gridCentres (z : Bool) : #(D.gridCentres τ z).stem = D.r + z.toNat := by
-  have h_inj : Injective fun n : ℕ ↦ 2 * D.targetParameter τ n + z.toNat :=
-    fun a b hab ↦ (D.targetParameter_strictAnti τ).injective (by simpa using hab)
-  rw [gridCentres, card_image_of_injective _ h_inj, card_range]
+  rw [D.gridCentres_eq_gridCentresAt]
+  exact card_stem_gridCentresAt D.r D.t D.m z (D.targetParameter τ) (fun l ↦ D.liftWeight l τ)
+    (D.targetParameter_strictAnti τ).injective
 
 /-- For `i ≤ D.m` and `o + j ≤ D.m`, the centres `gridBlocks o i j` of the node `(i, j)` with offset
 `o` lie in the centres `(D.gridCentres τ z).centres` of the grid `z` at `τ`. -/

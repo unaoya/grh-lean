@@ -1,6 +1,6 @@
 module
 
-public import Lib.Weil.ExchangeCharacters.TameModulus
+public import Lib.Weil.TameAndSplittingCharacters.TameModulus
 
 /-!
 # Space characters in even total rank

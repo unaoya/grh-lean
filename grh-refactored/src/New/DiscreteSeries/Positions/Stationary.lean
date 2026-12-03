@@ -290,7 +290,7 @@ structure AreSeparatedNodes (μ : Fin L → ℝ) (μ' : Fin L' → ℝ) (D : ℝ
 `p' (μ i)` is the product of the differences `μ i - μ j` over `j ≠ i`. -/
 lemma one_le_abs_derivative_nodal (hμ : Pairwise fun i j : Fin L ↦ 1 ≤ |μ i - μ j|) (i : Fin L) :
     1 ≤ |(derivative (nodal univ μ)).eval (μ i)| := by
-  simpa [eval_derivative_nodal, abs_prod] using
+  simpa [Lagrange.eval_nodal_derivative_eval_node_eq (mem_univ i), Lagrange.eval_nodal, abs_prod] using
     one_le_prod₀ fun j (hj : j ∈ univ.erase i) ↦ hμ (ne_of_mem_erase hj).symm
 
 /-- If `a` is within `D ≥ 1` of each of the `L` nodes `μ i`, the value at `a` of

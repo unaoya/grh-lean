@@ -113,7 +113,7 @@ lemma map_embedH_mconv_dirac (u : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) :
 `|ω₁|² + |ω₂|² < 1` for the Euclidean length, the box `‖x‖ ≤ ρ` in operator norm, all positions
 allowed, `measureH` the Haar measure of the compact group `U(κ)` carried into `𝔰.G₁`, and
 `topFloorMeasure` the law `cellLaw ϱ` of floor `ϱ` convolved with `measureH`. -/
-@[simps toHyperbolicBasis topFloorMeasure measureH levelUnit closePairs boxSet positions]
+@[simps toHyperbolicBasis measureH levelUnit closePairs boxSet]
 def RealPlaceSizes.complexData : PlaceData {i // i ≠ 𝔰.k₀} (𝔰.middleGram (1 : ℂ)) 0 where
   toHyperbolicBasis := complexBasis 𝔰
   topFloorMeasure := cellLaw 𝔰.ϱ ∗ₘ volume.map embedH

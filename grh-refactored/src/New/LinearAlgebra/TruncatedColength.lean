@@ -1,6 +1,8 @@
 module
 
-public import New.ProductFormula.Colength
+public import New.LinearAlgebra.Colength
+import Lib.General.LinearAlgebra.IntegralLattices
+import Mathlib.Algebra.Divisibility.Prod
 
 /-!
 # Truncated colengths of matrices
@@ -164,20 +166,22 @@ private lemma valuedMaximalMinorNorm_eq_of_range_eq [Fintype K] (v : Valuation O
   · refine Finset.sup_le fun e _ ↦ valuation_le_valuedMaximalMinorNorm v h_integral A ?_
     exact maximalMinorIdeal_le_of_range_le B A h.ge (Ideal.subset_span (Set.mem_range_self e))
 
+private lemma valuation_det_GL (v : Valuation O ℝ≥0)
+    (h_integral : ∀ z : O, v z ≤ 1) (U : GL I O) : v U.val.det = 1 := by
+  have h_det_mul : v U.val.det * v (U⁻¹).val.det = 1 := by
+    rw [← map_mul, ← det_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one, det_one, map_one]
+  refine le_antisymm (h_integral _) ?_
+  calc 1 = v U.val.det * v (U⁻¹).val.det := h_det_mul.symm
+    _ ≤ v U.val.det := by simpa using mul_le_mul' (le_refl (v U.val.det)) (h_integral (U⁻¹).val.det)
+
 private lemma valuedMaximalMinorNorm_mul_GL (v : Valuation O ℝ≥0) (h_integral : ∀ z : O, v z ≤ 1)
     (U : GL I O) (A : Matrix I J O) :
     valuedMaximalMinorNorm v (U.val * A) = valuedMaximalMinorNorm v A := by
   classical
-  have h_det : v U.val.det = 1 := by
-    have h_det_mul : v U.val.det * v (U⁻¹).val.det = 1 := by
-      rw [← map_mul, ← det_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one, det_one, map_one]
-    refine le_antisymm (h_integral _) ?_
-    calc 1 = v U.val.det * v (U⁻¹).val.det := h_det_mul.symm
-      _ ≤ v U.val.det := by simpa using mul_le_mul' (le_refl (v U.val.det)) (h_integral (U⁻¹).val.det)
   unfold valuedMaximalMinorNorm
   congr 1
   ext e
-  rw [submatrix_mul _ _ id id e bijective_id, submatrix_id_id, det_mul, map_mul, h_det, one_mul]
+  rw [submatrix_mul _ _ id id e bijective_id, submatrix_id_id, det_mul, map_mul, valuation_det_GL v h_integral, one_mul]
 
 /-- A diagonal with entries `d` has truncated maximal minor norm
 `∏ i, max (v (d i)) (v a)`. Zero entries are included. -/
@@ -275,6 +279,122 @@ lemma truncatedColength_eq_sum_of_smith (p : ℕ) (hp : 1 < p) (v : Valuation O 
     calc -Real.log (v (d i) : ℝ) / Real.log p ≤ -Real.log a / Real.log p :=
           div_le_div_of_nonneg_right (neg_le_neg (Real.log_le_log ha (le_of_not_ge h_le))) h_log.le
       _ = (m : ℝ) := h_a_log
+
+/-- A nonzero valuation of the precision supplies a positive identity minor. -/
+lemma truncatedMinorNorm_pos (v : Valuation O ℝ≥0) (A : Matrix I I O) {a : O}
+    (ha : 0 < v a) : 0 < truncatedMinorNorm v A a := by
+  classical
+  have h := Finset.le_sup (f := fun e : I → I ⊕ I ↦
+    v ((fromCols A (a • (1 : Matrix I I O))).submatrix id e).det) (mem_univ Sum.inr)
+  have h_col : (fromCols A (a • (1 : Matrix I I O))).submatrix id Sum.inr =
+      a • (1 : Matrix I I O) := rfl
+  rw [h_col, det_smul, det_one, mul_one, map_pow] at h
+  exact (pow_pos ha _).trans_le h
+
+private lemma truncatedMinorNorm_mul_GL [IsDomain O] [ValuationRing O]
+    (v : Valuation O ℝ≥0) (h_integral : ∀ z : O, v z ≤ 1)
+    (U : GL I O) (A : Matrix I I O) (a : O) :
+    truncatedMinorNorm v (U.val * A) a = truncatedMinorNorm v A a := by
+  obtain ⟨g, -, g', -, d, rfl⟩ := New.isValuationPair_top.smith_normal_form A
+  have h : U.val * (g.val * diagonal d * g'.val) =
+      (U * g).val * diagonal d * g'.val := by
+    simp only [Units.val_mul, Matrix.mul_assoc]
+  simp only [h, truncatedMinorNorm_eq_of_smith v h_integral]
+
+/-- Replace each Smith entry divisible by `a` by `a`. The resulting matrix attains the
+truncated minor norm and agrees with an integral change of columns modulo `a`. -/
+private lemma exists_truncatedMinorNorm_det [IsDomain O] [ValuationRing O]
+    (v : Valuation O ℝ≥0) (h_integral : ∀ z : O, v z ≤ 1) (A : Matrix I I O) (a : O) :
+    ∃ (U : GL I O) (C R : Matrix I I O), C = A * U.val + a • R ∧
+      v C.det = truncatedMinorNorm v A a := by
+  classical
+  obtain ⟨g, -, g', -, d, rfl⟩ := New.isValuationPair_top.smith_normal_form A
+  let b (i : I) : O := if a ∣ d i then a else d i
+  have h_dvd {x y : O} (h : x ∣ y) : v y ≤ v x := by
+    obtain ⟨q, rfl⟩ := h
+    rw [map_mul]
+    simpa using mul_le_mul' (le_refl (v x)) (h_integral q)
+  have h_b (i : I) : v (b i) = max (v (d i)) (v a) := by
+    by_cases h : a ∣ d i
+    · simp [b, h, max_eq_right (h_dvd h)]
+    · have h' : d i ∣ a := (ValuationRing.dvd_total (d i) a).resolve_right h
+      simp [b, h, max_eq_left (h_dvd h')]
+  have h_cong : (fun _ : I ↦ a) ∣ b - d := pi_dvd_iff.2 fun i ↦ by
+    by_cases h : a ∣ d i
+    · simp [b, h]
+    · simp [b, h]
+  obtain ⟨r, hr⟩ := h_cong
+  have h_eq : b = d + a • r := by
+    funext i
+    exact (sub_eq_iff_eq_add.1 (congrFun hr i)).trans (add_comm _ _)
+  refine ⟨g'⁻¹, g.val * diagonal b, g.val * diagonal r, ?_, ?_⟩
+  · have h_diagonal : diagonal (d + a • r) = diagonal d + a • diagonal r := by
+      calc
+        diagonal (d + a • r) = diagonal d + diagonal (a • r) := (diagonal_add d (a • r)).symm
+        _ = _ := by rw [diagonal_smul]
+    rw [h_eq, h_diagonal, mul_add, mul_smul_comm]
+    simp [Matrix.mul_assoc]
+  · simp only [truncatedMinorNorm_eq_of_smith v h_integral, det_mul, map_mul,
+      valuation_det_GL v h_integral, one_mul, det_diagonal, map_prod, h_b]
+
+private lemma mul_truncatedMinorNorm_le [IsDomain O] [ValuationRing O]
+    (v : Valuation O ℝ≥0) (h_integral : ∀ z : O, v z ≤ 1) (A B : Matrix I I O) (a : O) :
+    truncatedMinorNorm v A a * truncatedMinorNorm v B a ≤
+      truncatedMinorNorm v (A * B) a := by
+  classical
+  obtain ⟨U, C, R, hC, hC_det⟩ := exists_truncatedMinorNorm_det v h_integral A a
+  obtain ⟨V, E, S, hE, hE_det⟩ :=
+    exists_truncatedMinorNorm_det v h_integral ((U⁻¹).val * B) a
+  rw [truncatedMinorNorm_mul_GL v h_integral] at hE_det
+  have h_cancel : (A * U.val) * ((U⁻¹).val * B * V.val) = (A * B) * V.val := by
+    rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, Matrix.mul_assoc A U.val, ← Units.val_mul,
+      mul_inv_cancel, Units.val_one, Matrix.mul_one]
+  have h_left : (A * U.val) * E = (A * B) * V.val + a • ((A * U.val) * S) := by
+    rw [hE, mul_add, mul_smul_comm, h_cancel]
+  have h_product :
+      C * E = (A * B) * V.val + a • ((A * U.val) * S + R * E) := by
+    rw [hC, add_mul, smul_mul_assoc, h_left, smul_add, add_assoc]
+  let F := fromCols (A * B) (a • (1 : Matrix I I O))
+  have h_range : (C * E).mulVecLin.range ≤ F.mulVecLin.range := by
+    rintro _ ⟨x, rfl⟩
+    rw [range_fromCols_smul_one]
+    refine Submodule.mem_sup.2 ⟨(A * B) *ᵥ (V.val *ᵥ x), ⟨_, rfl⟩,
+      a • (((A * U.val) * S + R * E) *ᵥ x),
+      (Submodule.mem_smul_pointwise_iff_exists _ _ _).2 ⟨_, mem_top, rfl⟩, ?_⟩
+    simp only [mulVecLin_apply, h_product, add_mulVec, smul_mulVec, mulVec_mulVec]
+  have h_mem : (C * E).det ∈ maximalMinorIdeal F := by
+    apply maximalMinorIdeal_le_of_range_le (C * E) F h_range
+    exact Ideal.subset_span ⟨id, by simp⟩
+  have h_le : v (C * E).det ≤ truncatedMinorNorm v (A * B) a := by
+    unfold truncatedMinorNorm
+    exact valuation_le_valuedMaximalMinorNorm v h_integral F h_mem
+  rw [det_mul, map_mul, hC_det, hE_det] at h_le
+  exact h_le
+
+/-- At the same precision, the truncated colength of a product is bounded by
+the sum of the truncated colengths of its factors. -/
+theorem truncatedColength_mul_le [IsDomain O] [ValuationRing O] {p : ℕ} (hp : 1 < p)
+    (v : Valuation O ℝ≥0) (h_integral : ∀ z : O, v z ≤ 1)
+    (hv : v (p : O) = (p : ℝ≥0)⁻¹) (m : ℕ) (A B : Matrix I I O) :
+    truncatedColength p v (A * B) ((p : O) ^ m) ≤
+      truncatedColength p v A ((p : O) ^ m) + truncatedColength p v B ((p : O) ^ m) := by
+  let a : O := (p : O) ^ m
+  have hp_real : (1 : ℝ) < p := by exact_mod_cast hp
+  have hp_nnreal : (0 : ℝ≥0) < p := by exact_mod_cast (zero_lt_one.trans hp)
+  have ha : 0 < v a := by
+    dsimp only [a]
+    rw [map_pow, hv]
+    exact pow_pos (inv_pos.2 hp_nnreal) _
+  have hpos (M : Matrix I I O) : 0 < (truncatedMinorNorm v M a : ℝ) := by
+    exact_mod_cast truncatedMinorNorm_pos v M ha
+  have h_le : (truncatedMinorNorm v A a : ℝ) * (truncatedMinorNorm v B a : ℝ) ≤
+      (truncatedMinorNorm v (A * B) a : ℝ) := by
+    exact_mod_cast mul_truncatedMinorNorm_le v h_integral A B a
+  have h_log := Real.log_le_log (mul_pos (hpos A) (hpos B)) h_le
+  rw [Real.log_mul (hpos A).ne' (hpos B).ne'] at h_log
+  unfold truncatedColength
+  rw [← add_div]
+  exact div_le_div_of_nonneg_right (by linarith) (Real.log_pos hp_real).le
 
 /-- Bijective row and column changes do not change the largest maximal minor. -/
 lemma valuedMaximalMinorNorm_submatrix_equiv {I' J' : Type*} [Fintype I'] [DecidableEq I'] [Fintype J']

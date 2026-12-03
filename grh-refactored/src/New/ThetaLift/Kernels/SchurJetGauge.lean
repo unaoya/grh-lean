@@ -187,38 +187,6 @@ lemma mem_raises_predictedDivisibility_factorialLoss {c : ℂ} {K : Subgroup (Gf
   simpa [N, diagonalWeight_one, eraseHeightOne_empty, fillingCharge_zero] using
     norm_schurJet_jetSeries_le_of_charges_factorialLoss hp hκ.1 hf hc ∅ 0 (by simp [IsChargeExponent]) i' i
 
-/-- One lift at a prime `p` that is not split in `P.K = ℚ(√(-P.d))`. Take the theta kernel
-(`New.thetaKernel`) of weight `(κ, e)` and scale `c * P.jetScale s`, with `c` integral at `p`, at
-any level `K`. A standard datum `Φ` for `δ = 1` multiplies the `p`-adic gauge by at most
-`p ^ (-(D - f * N ^ 3 * (1 + log_p (max L 1))))`, in the sense of `New.Kernel.raises`. Here
-`f = card (P.Φ s)` is the number of infinite places, `N = card n'` and `L` is the number of boxes of
-`κ` in columns of height below `N`.
-
-The term `D` is `New.predictedDivisibility`. -/
-lemma mem_raises_predictedDivisibility {c : ℂ} {K : Subgroup (Gf (P.E s) n)}
-    {a b : AutChar (E P s)} {ψ ψ' : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}
-    {ha : a.HasWeight ea ψ} {hb : b.HasWeight eb ψ'}
-    {p : ℕ} [Fact p.Prime] [PadicPlace p] {hκ : IsLiftWeight n n' κ eb e}
-    (hp : chiK P.d p ≠ 1) (hc : ‖ιₚ c‖ ≤ 1)
-    {Φ : ↥((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')).finitePart}
-    (hΦ : Φ.val ∈ standardData ((stdSpace (E P s) n).hom (stdSpace (E P s) n')) 1) :
-    let N : ℕ := card n'
-    Φ ∈ (thetaKernel hκ (c * P.jetScale s) ha hb K).raises 1 1
-      (p ^ (-(predictedDivisibility P.d p (P.partner s p) κ N -
-        card (P.Φ s) * N ^ 3 * (1 + Real.logb p (max (boxes κ N) 1 : ℕ))) : ℝ)) := by
-  intro N
-  have hExact := mem_raises_predictedDivisibility_factorialLoss
-    (K := K) (ha := ha) (hb := hb) (hκ := hκ) hp hc hΦ
-  have hBound : (p : ℝ) ^ (-(predictedDivisibility P.d p (P.partner s p) κ N -
-      directionJetFactorialLoss p (card (P.Φ s)) N (boxes κ N))) ≤
-      p ^ (-(predictedDivisibility P.d p (P.partner s p) κ N -
-        card (P.Φ s) * N ^ 3 * (1 + Real.logb p (max (boxes κ N) 1 : ℕ)))) := by
-    apply Real.rpow_le_rpow_of_exponent_le (mod_cast Nat.Prime.one_le Fact.out)
-    linarith [directionJetFactorialLoss_le p (card (P.Φ s)) N (boxes κ N)]
-  simpa only [one_smul] using
-    (thetaKernel hκ (c * P.jetScale s) ha hb K).smul_mem_raises (z := 1) hExact
-      (by simpa only [map_one, norm_one, one_mul] using hBound)
-
 /-- Take the theta kernel (`New.thetaKernel`) of weight `(κ, e)`, with `κ` giving the column numbers
 of the diagrams, and of scale `c * P.jetScale s`, where `P.jetScale s` is the scale of Taylor series
 of theta functions and `‖ιₚ c‖ ≤ 1` for the chosen embedding `ιₚ : ℂ →+* ℂ_[p]`. Let `f` be a datum

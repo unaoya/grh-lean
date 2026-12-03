@@ -341,10 +341,6 @@ noncomputable def levelTransposedChain : D.GridLevelForm D.m →ₗ[ℂ] D.GridL
   (D.transposedChain 1 true 0).restrict
     fun _ hφ ↦ D.gridLevelForm_eq_map_transposedChain.ge (mem_map_of_mem hφ)
 
-/-- Forgetting the level condition gives the transposed chain itself. -/
-lemma levelTransposedChain_val (φ : D.GridLevelForm D.m) :
-    (D.levelTransposedChain φ).val = D.transposedChain 1 true 0 φ.val := rfl
-
 /-- Let `g` be a real point (`GInf`) of the unitary group of `Ỹ^0_0`, the sum of `Y₀ = D.spaceY 0`
 and a line. The map
 `transposedChainPeterssonMap g` from the forms of level `𝔟 = π_M ^ D.natB`, where `π_M = D.piM`, on

@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaFunction.SpaceTheta.VacuumLattice
+public import New.ThetaFunction.SpaceTheta.VacuumData
 public import Lib.Weil.Construction.AlgebraicMultiplier
 public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import Lib.Weil.DualPair.WeilAction

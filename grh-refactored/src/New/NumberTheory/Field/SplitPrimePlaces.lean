@@ -159,13 +159,6 @@ noncomputable def infinitePlaceEquivFinPlaceOfBase (hp_mod : p ≡ 1 [MOD P.q₁
       exact ⟨v, Subtype.ext ((conjugatePlaceContaining_eq a w v).trans
         ((ite_eq_right ((star_iff v).1 h_mem)).trans h_v))⟩
 
-/-- The forward map sends `v` to the member of the conjugate pair containing `a`. -/
-lemma infinitePlaceEquivFinPlaceOfBase_apply_val (hp_mod : p ≡ 1 [MOD P.q₁ s * P.d])
-    {a : 𝓞 (P.E s)} {c : ℕ} (h_norm : a * star a = p * c) (h_coprime : p.Coprime c)
-    (w : FinPlace (P.E s)) (hw : (p : 𝓞 (P.E s)) ∈ w.asIdeal) (v : P.Φ s) :
-    (infinitePlaceEquivFinPlaceOfBase hp_mod h_norm h_coprime w hw v).val =
-      conjugatePlaceContaining a w v := rfl
-
 /-- Let `E = P.E s`, and let `p ≡ 1` modulo `P.q₁ s * P.d` be prime. Let `a` in `𝓞 E` satisfy
 `a * star a = p * c`, where `star` is complex conjugation and `c` is a natural number prime to `p`.
 Then the infinite places of `E` (the type `P.Φ s`) are in bijection with the finite places above `p`

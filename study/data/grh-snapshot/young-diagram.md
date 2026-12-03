@@ -1,34 +1,34 @@
 ## grh-snapshot：ヤング図形の位置
 
-図形そのもの：`columnCount`（New.YoungDiagram.Weights.WeightColumns:25）。The number of columns of height `h` at the place `τ` of the weight on the definite space `X_j` of rank `n_j = k + j (t + 1)`, for `h < n_j` (see `weightX_eq`); here `k = D.k` and `t = D.t`.
+図形そのもの：`columnCount`（New.YoungDiagram.Weights.WeightColumns:26）。The number of columns of height `h` at the place `τ` of the weight on the definite space `X_j` of rank `n_j = k + j (t + 1)`, for `h < n_j` (see `weightX_eq`); here `k = D.k` and `t = D.t`.
 
 一般論：Lib のフォルダ `Lib.GLn.SchurModule`（宣言 18、モジュール 2）。
 
-### 1. 図形を直接使う宣言：272（主張・型に出る 231、中身だけ 41）
+### 1. 図形を直接使う宣言：273（主張・型に出る 232、中身だけ 41）
 
 | フォルダ | 主張・型に出る | 中身だけ |
 |---|---:|---:|
 | `ThetaLift.UpperRow` | 50 | 6 |
-| `AutomorphicForm.SourceForms` | 48 | 3 |
-| `UpperBound.Divisibility` | 32 | 6 |
+| `AutomorphicForm.SourceForms` | 47 | 3 |
+| `UpperBound.Divisibility` | 33 | 6 |
 | `UpperBound.Seesaw` | 23 | 1 |
-| `YoungDiagram.Weights` | 16 | 3 |
-| `YoungDiagram.Sizes` | 14 | 4 |
+| `YoungDiagram.Weights` | 18 | 3 |
+| `YoungDiagram.Sizes` | 11 | 4 |
 | `BesselPoincare.LocalBesselSystems` | 6 | 4 |
-| `UpperBound.Size` | 8 | 2 |
 | `BesselPoincare.Map` | 4 | 3 |
 | `BesselPoincare.LevelAndVolume` | 2 | 5 |
+| `UpperBound.Size` | 5 | 2 |
+| `UpperBound.StandardSpanningComponents` | 7 | 0 |
 | `AutomorphicForm.PoincareMap` | 6 | 0 |
 | `UpperBound.ProjectedPoincare` | 5 | 0 |
-| `UpperBound.ProjectedPoincareIndex` | 4 | 0 |
+| `UpperBound.ProjectedPoincareLocalBounds` | 3 | 0 |
+| `UpperBound.ProjectedPoincareIndex` | 3 | 0 |
 | `UpperBound.ProjectedPoincareMinors` | 3 | 0 |
 | `AutomorphicForm.Levels` | 2 | 0 |
-| `UpperBound.ProjectedPoincareLocalBounds` | 2 | 0 |
 | `BesselPoincare.AmplitudeBlocks` | 0 | 2 |
 | `MainInequality.Application` | 1 | 1 |
-| `UpperBound.ProjectedPoincareNorm` | 2 | 0 |
 | `AutomorphicForm.Spaces` | 1 | 0 |
-| `AutomorphicForm.FormSpaces` | 1 | 0 |
+| `UpperBound.ProjectedPoincareNorm` | 1 | 0 |
 | `UpperBound.TheoremASpanning` | 1 | 0 |
 | `MainInequality.MainInequality` | 0 | 1 |
 
@@ -51,10 +51,10 @@
 | `formRepAtN` | AutomorphicForm.SourceForms.LevelPrimeSourceForms:27 | Forms on `X_j` as a representation of `GL` at `Σ_N`, in a basis of `L_j`. |
 | `IsMarked.scaledHeckeOperator` | AutomorphicForm.SourceForms.MarkedHeckeOperators:48 | The operator `p ^ A_𝔩 • T_{𝔩,𝔯}` on `D.SourceForm`, as an endomorphism over `embValRing`; here `T_{𝔩,𝔯}` is the Hecke operator at the marked prime `𝔩` of index `𝔯 = D.ceilLogLifts p`, which preserves `D.SourceForm`. |
 | `IsMarked.scaledHeckeOperatorProduct` | AutomorphicForm.SourceForms.MarkedHeckeOperators:63 | The ordered product of the scaled Hecke operators at the marked primes. |
-| `RamifiedSourceForm` | AutomorphicForm.SourceForms.RamificationProjection:229 | The ramified source forms, cut out in the level `D.levelX 0` by the projection `∏ w, (1 - q_w)` that kills the cyclic mean at each prime `w ∣ π`. |
-| `centralRep` | AutomorphicForm.SourceForms.RamificationProjection:146 | The representation of the norm-one finite adeles U(1)(𝔸_f) on source forms, by right translation by scalar matrices. |
-| `ramifiedSourceProjection` | AutomorphicForm.SourceForms.RamificationProjection:183 | The projection `∏ w, (1 - q_w)` on source forms, with `q_w` the average of the first `N - 1` powers of the central action of `D.scalingGenerator w`. |
-| `ramifyingOp` | AutomorphicForm.SourceForms.RamificationProjection:242 | The product over `w ∈ s` of the operators `1 - z_w` on source forms, where `z_w = D.scalingGenerator w` acts through `D.centralRep`. |
+| `RamifiedSourceForm` | AutomorphicForm.SourceForms.RamificationProjection:233 | The ramified source forms, cut out in the level `D.levelX 0` by the projection `∏ w, (1 - q_w)` that kills the cyclic mean at each prime `w ∣ π`. |
+| `centralRep` | AutomorphicForm.SourceForms.RamificationProjection:147 | The representation of the norm-one finite adeles U(1)(𝔸_f) on source forms, by right translation by scalar matrices. |
+| `ramifiedSourceProjection` | AutomorphicForm.SourceForms.RamificationProjection:187 | The projection `∏ w, (1 - q_w)` on source forms, with `q_w` the average of the first `N - 1` powers of the central action of `D.scalingGenerator w`. |
+| `ramifyingOp` | AutomorphicForm.SourceForms.RamificationProjection:246 | The product over `w ∈ s` of the operators `1 - z_w` on source forms, where `z_w = D.scalingGenerator w` acts through `D.centralRep`. |
 | `scalingPrimitive` | AutomorphicForm.SourceForms.ScalingPrimitives:59 | Cyclic primitive of a form at the chosen scaling generator. |
 | `FormX` | AutomorphicForm.Spaces.Forms:31 | Smooth algebraic forms on `X_j` of weight (`D.columnCount`, `D.lastEntry j`). |
 | `scaledPoincare` | BesselPoincare.AmplitudeBlocks:59 | The Poincaré map times `D.poincareScale`, in the coordinates `D.sourceFormCoords` of the source forms, whose standard inner product serves as the inner product of the source. |
@@ -81,8 +81,8 @@
 | `schrodingerOpAtN` | ThetaLift.UpperRow.LiftsAtLevelPrime:55 | Put a function `Ψ` of matrices at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, on a finite datum. |
 | `liftTargetRep` | UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes:68 | The action `b ↦ ω (1, b)` of the finite unitary group of `X_{j+1}` on the data of the lift from `X_j` to `X_{j+1}`. |
 | `divisibilityBound` | UpperBound.Divisibility.GainComparison:48 | The divisibility bound at `p` of stage `j`, for a set `ev` of places. |
-| `localSourceColengthExponent` | UpperBound.Divisibility.LocalDivisibility:86 | The exponent of `p` in the colength bound for `localSourceModule`. |
-| `localSourceModule` | UpperBound.Divisibility.LocalDivisibility:96 | The local source module, using the full mark at exceptional primes and the Up operator at the level. |
+| `localSourceColengthExponent` | UpperBound.Divisibility.LocalDivisibility:87 | The exponent of `p` in the colength bound for `localSourceModule`. |
+| `localSourceModule` | UpperBound.Divisibility.LocalDivisibility:97 | The local source module, using the full mark at exceptional primes and the Up operator at the level. |
 | `neighborLiftGaugeExponent` | UpperBound.Divisibility.NeighborLiftValuation:352 | The loss of the lift from `X_j` to `X_{j+1}` evaluated at a neighbor: `𝔯 = D.ceilLogLifts p` for each low column (height below `n_{j+1}` and different from one) at a place of `placesInducing Λ`, less the divisibility bound for the set `plac |
 | `SourceValueIndex` | UpperBound.Divisibility.SourceMinorCoordinates:59 | The coordinates of a source form are indexed by a level class and a Weyl basis vector. |
 | `sourceValueCoordAt` | UpperBound.Divisibility.SourceMinorCoordinates:62 | Evaluate a source form at a specified representative of each class, in the Weyl basis. |
@@ -96,37 +96,37 @@
 | `jetMapConjugateExponent` | UpperBound.Size.ChainSize:30 | The norm exponent for one translate, from the vacuum bound, the number of jet variables, and the Schur growth exponent of the rows. |
 | `longRowMainLength` | YoungDiagram.Sizes.RowSize:42 | The main length of the long row. |
 | `rowSizeSum` | YoungDiagram.Sizes.RowSize:91 | The sum of `s_∞ = D.jetSize` over the lengths of the first `n_j = D.n j` rows, at all infinite places `τ`, of the Young diagrams of the weight of the lift from `X_j` to `X_{j+1}`. |
-| `columnsY` | YoungDiagram.Weights.WeightColumns:51 | The number of columns of height `h` at `τ` of the weight on `Y_m`, for `h < n_m - 1` (see `weightY_eq`): the kept columns of height `h`, and the columns of height `h + 1` of the weight on `X_m` that are not kept. |
+| `columnsY` | YoungDiagram.Weights.WeightColumns:57 | The number of columns of height `h` at `τ` of the weight on `Y_m`, for `h < n_m - 1` (see `weightY_eq`): the kept columns of height `h`, and the columns of height `h + 1` of the weight on `X_m` that are not kept. |
 
-### 2. 図形に依存する宣言（推移的）：399（New 399、New 全体 12066 の 3%）
+### 2. 図形に依存する宣言（推移的）：399（New 399、New 全体 12125 の 3%）
 
 | フォルダ（New） | 図形に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
-| `ThetaLift.UpperRow` | 66 | 154 | 43% |
-| `AutomorphicForm.SourceForms` | 52 | 91 | 57% |
-| `UpperBound.Divisibility` | 44 | 90 | 49% |
+| `ThetaLift.UpperRow` | 65 | 153 | 42% |
+| `AutomorphicForm.SourceForms` | 51 | 90 | 57% |
+| `UpperBound.Divisibility` | 45 | 92 | 49% |
 | `UpperBound.Seesaw` | 25 | 105 | 24% |
 | `BesselPoincare.LevelAndVolume` | 22 | 28 | 79% |
-| `YoungDiagram.Sizes` | 20 | 26 | 77% |
-| `YoungDiagram.Weights` | 19 | 56 | 34% |
+| `YoungDiagram.Weights` | 21 | 65 | 32% |
 | `ThetaLift.LowerRow` | 18 | 72 | 25% |
-| `UpperBound.Size` | 14 | 21 | 67% |
+| `YoungDiagram.Sizes` | 17 | 23 | 74% |
 | `BesselPoincare.LocalBesselSystems` | 13 | 28 | 46% |
-| `LowerBound.ChainDeterminants` | 13 | 145 | 9% |
+| `LowerBound.ChainDeterminants` | 13 | 139 | 9% |
+| `UpperBound.Size` | 11 | 18 | 61% |
 | `BesselPoincare.FrameMass` | 10 | 21 | 48% |
 | `BesselPoincare.AmplitudeBlocks` | 9 | 9 | 100% |
-| `LowerBound.AuxiliaryForms` | 9 | 364 | 2% |
+| `LowerBound.AuxiliaryForms` | 9 | 363 | 2% |
 | `BesselPoincare.Map` | 8 | 8 | 100% |
+| `UpperBound.StandardSpanningComponents` | 7 | 8 | 88% |
 | `AutomorphicForm.PoincareMap` | 6 | 6 | 100% |
 | `MainInequality.Application` | 5 | 7 | 71% |
 | `UpperBound.ProjectedPoincare` | 5 | 5 | 100% |
 | `Main` | 5 | 5 | 100% |
 | `BesselPoincare.GoodTypes` | 4 | 4 | 100% |
 | `OneSidedBound` | 4 | 9 | 44% |
-| `UpperBound.ProjectedPoincareIndex` | 4 | 4 | 100% |
 | `UpperBound.ProjectedPoincareMinors` | 4 | 7 | 57% |
+| `UpperBound.ProjectedPoincareLocalBounds` | 4 | 4 | 100% |
 | `LowerBound.AuxiliaryFormSpanning` | 4 | 7 | 57% |
-| `UpperBound.ProjectedPoincareNorm` | 3 | 6 | 50% |
 
 ### 3. 証明の主な部品は図形と一般論に依存するか
 
@@ -137,10 +137,10 @@
 | ② 大きさ＝L 値 | `CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq` | — | ○ | 9 |
 | ③ 標準データの jet | `norm_schurJet_jetSeries_le_of_charges` | — | — | 0 |
 | ③ の勘定 | `norm_jet_minorProd_le_of_charges` | — | — | 0 |
-| ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility` | — | ○ | 6 |
+| ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility_factorialLoss` | — | ○ | 6 |
 | ④ 鋭さ | `sharpnessVacuumScale_spec` | — | — | 0 |
 | 定理「衝突だけが失う」 | `le_divisibilityBound` | ○ | — | 0 |
-| 合成持ち上げの整除性 | `localSourceModule_spec` | ○ | ○ | 6 |
+| 合成持ち上げの整除性 | `localSourceModule_gauge` | ○ | ○ | 6 |
 | 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | ○ | ○ | 10 |
 | A(a) | `span_setOf_normSqAt_projectedPoincare_le_eq_top` | ○ | ○ | 15 |
 | A(b) | `targetIndexNorm_projectedPoincare_le` | ○ | ○ | 9 |

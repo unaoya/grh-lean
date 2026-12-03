@@ -1,7 +1,7 @@
 module
 
 public import Lib.GaloisRep.LocalGlobal.HeckeBaseChange
-public import Lib.Weil.ExchangeCharacters.TameModulus
+public import Lib.Weil.TameAndSplittingCharacters.TameModulus
 public import Lib.SiegelWeil.Tower.RealConeIntegral
 
 /-!

@@ -67,16 +67,6 @@ omit [NeZero N] in
 @[simp]
 lemma map_embedding (x : W) : (T.map φ).embedding s x = φ (T.embedding s x) := rfl
 
-omit [NeZero N] in
-/-- Mapping the coefficient ring preserves the parity `T.isEven s`. -/
-@[simp]
-lemma map_isEven : (T.map φ).isEven s = T.isEven s := rfl
-
-omit [NeZero N] in
-/-- The square root in the mapped cycle is `φ T.sqrtPrime`. -/
-@[simp]
-lemma map_sqrtPrime : (T.map φ).sqrtPrime = φ T.sqrtPrime := rfl
-
 /-- Half of the letters are even. -/
 lemma card_isEven_add_self : #{s : ZMod N | T.isEven s} + #{s : ZMod N | T.isEven s} = N := by
   have h_shift : #({s | T.isEven s} : Finset (ZMod N))ᶜ = #{s | T.isEven s} :=

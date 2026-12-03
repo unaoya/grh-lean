@@ -813,20 +813,6 @@ private lemma exists_orbitTransport {G H Δ : Type*} [Group G] [Group H] [Group 
   choose x hx using h_out
   exact ⟨x, hx⟩
 
-/-- Let `Γ`, `K` be subgroups of `G`, let `π` map `K` and let `ψ` embed a finite group `Δ` into
-`H`, and let `c` be a multiple of the orders of all the groups `classAut Γ K g` = Γ ∩ gKg⁻¹. Then
-there are weights `u q d` in ℕ, for `q` in `G ⧸ Γ` and `d` in `Δ`, such that
-`u (y⁻¹ • q) 1 = u q d` whenever `y` in `K` has `π y = ψ d⁻¹`, and the weights `u q d` add up to
-`c` over `d` for each `q`. -/
-lemma exists_orbit_weight {G H Δ : Type*} [Group G] [Group H] [Group Δ] [Fintype Δ]
-    {Γ K : Subgroup G} (π : K →* H) {ψ : Δ →* H} (hψ : Function.Injective ψ) {c : ℕ}
-    (h_aut : ∀ g : G, Nat.card (classAut Γ K g) ∣ c) :
-    ∃ u : G ⧸ Γ → Δ → ℕ,
-      (∀ (q : G ⧸ Γ) (y : K) (d : Δ), π y = ψ d⁻¹ → u (y⁻¹ • q) 1 = u q d) ∧
-      ∀ q : G ⧸ Γ, ∑ d : Δ, u q d = c := by
-  obtain ⟨x, hx⟩ := exists_orbitTransport Γ π ψ
-  exact ⟨orbitWeightOfTransport π ψ c x, orbitWeightOfTransport_spec π hψ h_aut x hx⟩
-
 /-- Higman's criterion up to c, for auxiliary places `w j` off the base level: for a finite group Δ
 embedded by φ in ∏_j GL_N(k_{w_j}), N = |n|, some operator Ψ on forms of principal level that keeps
 the integral forms has ∑_{g∈Δ} g⁻¹Ψg = c, with g acting by `New.Patching.BaseLevel.residueRep` and c

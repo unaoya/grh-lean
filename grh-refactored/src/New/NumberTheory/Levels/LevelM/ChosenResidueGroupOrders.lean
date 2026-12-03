@@ -32,18 +32,6 @@ lemma nonempty_infinitePlace_equiv_chosenPlace (i : Fin 2) : Nonempty (D.Φ ≃ 
 /-- A chosen bijection from the infinite places of E to the chosen places above p_i. -/
 def chosenEquiv : D.Φ ≃ D.ChosenPlace i := (nonempty_infinitePlace_equiv_chosenPlace i).some
 
-/-- Starting at a specified place above `p_i`, the infinite places enumerate the chosen
-places above `p_i` by selecting the prime in each conjugate pair containing `π_M`. -/
-noncomputable def chosenEquivOfBase (w₀ : FinPlace D.E) (hw : ↑(D.levelPrime i) ∈ w₀.asIdeal) :
-    D.Φ ≃ D.ChosenPlace i :=
-  infinitePlaceEquivFinPlaceOfBase (D.levelPrime_modEq_one i)
-    (D.piM_mul_star_eq_levelPrime_mul_coprime i).1
-    (D.piM_mul_star_eq_levelPrime_mul_coprime i).2 w₀ hw
-
-/-- The forward map chooses the member of the conjugate pair containing `π_M`. -/
-lemma chosenEquivOfBase_apply_val (w₀ : FinPlace D.E) (hw : ↑(D.levelPrime i) ∈ w₀.asIdeal)
-    (v : D.Φ) : ((chosenEquivOfBase i w₀ hw) v).val = conjugatePlaceContaining D.piM w₀ v := rfl
-
 lemma card_chosenPlace : Fintype.card (D.ChosenPlace i) = D.f := by
   obtain ⟨e⟩ := nonempty_infinitePlace_equiv_chosenPlace (D := D) i
   exact (card_congr e).symm

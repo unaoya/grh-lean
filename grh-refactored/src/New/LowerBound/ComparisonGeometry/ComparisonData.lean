@@ -23,7 +23,7 @@ public import New.AutomorphicForm.Levels.SourceForms
 public import New.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import New.ThetaLift.UpperRow.ColumnLiftData
 public import Lib.GaloisRep.LocalGlobal.HeckeBaseChange
-public import Lib.Weil.ExchangeCharacters.TameModulus
+public import Lib.Weil.TameAndSplittingCharacters.TameModulus
 public import Lib.GLn.Branching.IntegralMap
 public import Lib.Weil.DualPair.LevelModulus
 public import New.AutomorphicForm.Levels.ChosenLevel
@@ -39,7 +39,7 @@ public import New.Setting.Sizes.ScaleAndTowerBounds
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import Lib.General.FiniteGL.Shintani.LabelCharacters
-public import Lib.Weil.ExchangeCharacters.SplitTameCharacters
+public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights.Weights
@@ -287,6 +287,20 @@ which is a class at level ϖ² of U(W♭) with selections of rows. -/
 abbrev ChoiceIndex : Type :=
   Matrix D.CarrierIndex (FirstFactorIndex j) (D.untwistedModulus 2).ResidueRing × D.RowChoice
 
+/-- The paired determinants of the short basis at the specified class and row lists, using the
+positive columns of the carrier space. -/
+def carrierClassMinorProduct (bases : D.ShortRowBases) (rows : D.RowChoice) :
+    MvPolynomial (D.Φ × D.FlatIndex × D.CarrierIndex) ℂ :=
+  pairedDetProd (fun τ r c ↦ MvPolynomial.X ⟨τ, r, inl c⟩) fun w k ↦
+    ((D.shortRows (bases := bases) rows).map (Φ w)).submatrix (rows.2 w k) id
+
+/-- The product of the minors on the padded space and the paired determinants at the class, each
+included in its own row block. -/
+def carrierTracePolynomial (bases : D.ShortRowBases) (rows : D.RowChoice) :
+    MvPolynomial (D.Φ × FirstFactorIndex j × D.CarrierIndex) ℂ :=
+  renameRowsCols inl id (paddedMinorProd j) *
+    renameRowsCols inr id (carrierClassMinorProduct bases rows)
+
 /-- The function `𝖥_i(g)` on `U(W_j)`, for a choice `i`: a matrix `Λ = i.1` modulo `ϖ²`, and a class
 and rows `i.2`. It is the integral, for the measure `New.Space.quotMeasure` on the unitary group
 of the space `S` of signature `(2m, m)` modulo its rational points, of the carrier
@@ -296,8 +310,9 @@ of the space `S` of signature `(2m, m)` modulo its rational points, of the carri
 The finite datum is the additive character `traceChar Λ` of the matrices modulo `ϖ²`. The
 polynomial is `P = New.Data.paddedMinorProd` on the padded `W_j` times the product of determinants
 `P♭ = New.pairedDetProd` on `W♭`, which pairs the chosen rows of `New.Data.shortRows` with the
-variables in the positive columns. -/
-def choiceFn (bases : D.ShortRowBases) (i : ChoiceIndex j) (g : New.G D.E (D.signsW j)) : ℂ :=
+variables in the positive columns.
+Formerly `choiceFn`. -/
+def traceDatumCarrierPeriod (bases : D.ShortRowBases) (i : ChoiceIndex j) (g : New.G D.E (D.signsW j)) : ℂ :=
   ∫ x : New.G D.E (1 ⊕ᵥ -1), carrierForm D.E D.m x *
     modKernel (signedSpace D.E (1 ⊕ᵥ -1))
       -- the second space, with index set `FirstFactorIndex j`
@@ -305,9 +320,7 @@ def choiceFn (bases : D.ShortRowBases) (i : ChoiceIndex j) (g : New.G D.E (D.sig
           ((stdSpace D.E (Fin j)).neg.sum (stdSpace D.E (Fin (2 * D.m + (D.m - j)))))).sum
         (stdSpace D.E D.FlatIndex))
       (upsilonU1 ^ D.m) (carrierChar j) (D.untwistedModulus 2) (traceChar i.1)
-      (renameRowsCols inl id (paddedMinorProd j) * renameRowsCols inr id
-        (pairedDetProd (fun τ r c ↦ MvPolynomial.X ⟨τ, r, inl c⟩) fun w k ↦
-          ((D.shortRows (bases := bases) i.2).map (Φ w)).submatrix (i.2.2 w k) id))
+      (carrierTracePolynomial j bases i.2)
       x (G.sum (G.sum (g, 1), i.2.1.out)) ∂(signedSpace D.E (1 ⊕ᵥ -1)).quotMeasure
 
 end New.Data

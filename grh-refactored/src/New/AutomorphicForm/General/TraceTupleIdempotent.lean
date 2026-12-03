@@ -2,6 +2,7 @@ module
 
 public import Lib.Adelic.TraceFormula.CuspidalComparison
 public import Lib.Adelic.TraceFormula.CuspidalType
+public import Mathlib.LinearAlgebra.PID
 
 /-!
 # Trace comparison for a lifted tuple idempotent
@@ -14,6 +15,18 @@ noncomputable section
 namespace New
 
 open NumberField LinearMap MonoidAlgebra Module
+
+/-- If `e` is idempotent and `T` preserves its range, the trace of `T` on that range is the
+trace of `T * e` on the whole space. -/
+theorem trace_restrict_range_eq_trace_mul_of_isIdempotentElem {𝕜 U : Type*} [Field 𝕜]
+    [AddCommGroup U] [Module 𝕜 U] [Module.Finite 𝕜 U] {e : End 𝕜 U}
+    (he : IsIdempotentElem e) (T : End 𝕜 U) (hT : ∀ y ∈ e.range, T y ∈ e.range) :
+    trace 𝕜 e.range (T.restrict hT) = trace 𝕜 U (T * e) := by
+  have h_maps (y : U) : (T * e) y ∈ e.range := hT (e y) (mem_range_self e y)
+  have h_restrict : T.restrict hT = (T * e).restrict fun y _ ↦ h_maps y := by
+    ext y : 2
+    simp [End.mul_apply, he.mem_range_iff.mp y.prop]
+  rw [h_restrict, trace_restrict_eq_of_forall_mem _ _ h_maps]
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
 

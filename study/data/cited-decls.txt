@@ -266,10 +266,8 @@ New.Data.chainDeterminantFactor
 New.Data.chainDeterminant_pos
 New.Data.chainGramIndexFactor
 New.Data.chainSize
-New.Data.chainSize_sub_le
 New.Data.chiM
 New.Data.chiMLocal
-New.Data.choiceFn
 New.Data.chosenGL
 New.Data.chosenGroupOrder
 New.Data.classAut_lastResidueLevel_eq_bot
@@ -421,8 +419,6 @@ New.Data.levelRepresentation
 New.Data.levelUnitIndex
 New.Data.levelX
 New.Data.liftCompression
-New.Data.liftDeterminant
-New.Data.liftDeterminant_pos
 New.Data.liftDiagram_eq_sum_columnCount
 New.Data.liftDiagram_le
 New.Data.liftDiagram_succ
@@ -433,7 +429,7 @@ New.Data.liftY
 New.Data.localPrimeSum
 New.Data.localPrimeSumTotal
 New.Data.localSourceModule
-New.Data.localSourceModule_spec
+New.Data.localSourceModule_gauge
 New.Data.logB
 New.Data.logLevelTarget
 New.Data.logX
@@ -805,7 +801,6 @@ New.IsLevel
 New.IsLiftWeight
 New.IsMatch.eq_smul_matchingScalar
 New.IsNearIsometry
-New.IsNearIsometry.finrank_range_pos
 New.IsNearIsometry.proj_comp
 New.IsPolar
 New.IsPolar.landau
@@ -823,7 +818,6 @@ New.Kernel.raises
 New.LFunction_ne_zero_of_primeRemainder_le
 New.LSeries_lambdaKResidueClass_eq_add_logDerivMean
 New.LValueData
-New.LValueData.aeval_smul_at_place_schur
 New.LValueData.centralRep
 New.LValueData.conj
 New.LValueData.conj_starConjugateEmbedding
@@ -833,7 +827,6 @@ New.LValueData.hookNumber_eq_prod_factorial
 New.LValueData.inner_pairLift_self_eq_L
 New.LValueData.inner_thetaLift_constForm_self
 New.LValueData.isLiftWeight
-New.LValueData.isWeightedHomogeneous_schur_at_place
 New.LValueData.jetScaledPairLift
 New.LValueData.kernelForm
 New.LValueData.kernelValue
@@ -908,7 +901,7 @@ New.Parameters.jetScale
 New.Parameters.jetSizeBound
 New.Parameters.jet_jetSeries_mul
 New.Parameters.map_jet_eq_integral
-New.Parameters.mem_raises_predictedDivisibility
+New.Parameters.mem_raises_predictedDivisibility_factorialLoss
 New.Parameters.mem_thetaMultiples_of_jetSeries_eq_prod
 New.Parameters.mul_neg_sum_mul_conj_mem_cmCurve_lattice
 New.Parameters.normPreservingAut
@@ -922,7 +915,6 @@ New.Parameters.norm_jet_le_of_isVacuumCombination
 New.Parameters.norm_jet_minorProd_le_of_charges
 New.Parameters.norm_jet_translate_le
 New.Parameters.norm_map_pairChar
-New.Parameters.norm_omega_vac_le
 New.Parameters.norm_pow_sub_conj_partner_le
 New.Parameters.norm_pow_succ_div_mul_piPrimeInt
 New.Parameters.norm_ringEquiv_intVacuum_le
