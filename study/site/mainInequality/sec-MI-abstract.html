@@ -7,22 +7,29 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="part-assembly.html">2 筋：不等式を組み立てる</a></div>
 <h2 id="sec:MI-abstract"><span class="secno" data-lv="1">2.2</span> 抽象的な形：不等式が出る仕組み（案）</h2>
 <p><span class="anchor"></span></p>
-<p class="note"><strong>この節について。</strong>主不等式の証明の骨組みを、保型形式もテータも出てこない、線形代数と積公式だけの主張として、取り出す案である。<strong>書き手の案で、Lean に、この形の一つの定理があるわけではない</strong>（部品は在る。<a class="ref" href="#sec:MI-abstract-lean">2.2.7</a>）。人（数学者）の意図とすり合わせるための、たたき台。定理環境は、Lean の主張に使う決まりなので、ここでは使わない。</p>
+<p class="note"><strong>この節について。</strong>主不等式の証明の骨組みを、保型形式もテータも出てこない、ひねり付きの格子と、計量の付いたベクトル空間だけの主張として、取り出す案である。この枠組みの対象を、仮定を満たすように、結論が主不等式になるように、実際に作ることが、証明の中身である。<strong>書き手の案で、Lean に、この形の一つの定理があるわけではない</strong>（部品は在る。<a class="ref" href="#sec:MI-abstract-lean">2.2.7</a>）。人（数学者）の意図とすり合わせるための、たたき台。どの仮定から出発するかは、これから決める。定理環境は、Lean の主張に使う決まりなので、ここでは使わない。</p>
 <h3 id="zztok361zz-設定"><span class="secno" data-lv="2">2.2.1</span> 設定</h3>
 <ul>
-<li><p><strong>空間と写像。</strong><span class="math inline">\(V\)</span> を複素ベクトル空間、<span class="math inline">\(\dim V = d\)</span> とする。<span class="math inline">\(\mathrm{Tw}\)</span> を集合（ひねり）、<span class="math inline">\(1 \in \mathrm{Tw}\)</span> とする。<span class="math inline">\(\psi \in \mathrm{Tw}\)</span> ごとに、内積の付いた複素ベクトル空間 <span class="math inline">\(W_\psi\)</span> と、線形写像 <span class="math inline">\(F_\psi : V \to W_\psi\)</span>。</p></li>
+<li><p><strong>空間と写像。</strong><span class="math inline">\(V\)</span> を複素ベクトル空間、<span class="math inline">\(\dim V = d\)</span> とする。<span class="math inline">\(\mathrm{Tw}\)</span> を集合（ひねり）、<span class="math inline">\(1 \in \mathrm{Tw}\)</span> とする。<span class="math inline">\(\psi \in \mathrm{Tw}\)</span> ごとに、内積の付いた複素ベクトル空間 <span class="math inline">\(W_\psi\)</span> と、線形写像 <span class="math inline">\(T_\psi : V \to W_\psi\)</span>。<span class="math inline">\(T_1\)</span> は単射とする。</p></li>
 <li><p><strong>整な構造。</strong>素数 <span class="math inline">\(p\)</span> と同型 <span class="math inline">\(\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p\)</span> ごとに、<span class="math inline">\(\mathcal{O}_\iota = \{x \in \mathbb{C} : |\iota(x)|_p \le 1\}\)</span> の上の部分加群 <span class="math inline">\(\Lambda_{\psi,\iota} \subset W_\psi\)</span>。<span class="math inline">\(\bar\iota = \iota\circ(\text{複素共役})\)</span> として、<span class="math inline">\(\langle\Lambda_{\psi,\bar\iota}, \Lambda_{\psi,\iota}\rangle \subset \mathcal{O}_\iota\)</span>。</p></li>
 <li><p><strong>許されるひねり。</strong>素数 <span class="math inline">\(p\)</span> と <span class="math inline">\(\psi \in \mathrm{Tw}\)</span> の間の関係「<span class="math inline">\(\psi\)</span> は <span class="math inline">\(p\)</span> で許される」。</p></li>
 <li><p><strong>無限素点。</strong><span class="math inline">\(\sigma \in \mathrm{Aut}\,\mathbb{C}\)</span> ごとに、<span class="math inline">\(W_1\)</span> の上の、共役のノルム <span class="math inline">\(\|\cdot\|_\sigma\)</span>（内積の値に <span class="math inline">\(\sigma\)</span> を当てて測る）。</p></li>
 </ul>
 <p>ここから決まる量：</p>
 <ul>
-<li><p><strong>体積</strong>：<span class="math inline">\(Z(\psi) = \det(F_\psi^{*}F_\psi)\)</span>。</p></li>
-<li><p><strong>指数</strong>：<span class="math inline">\(v = (v_1, \dots, v_d) \in V^d\)</span> について、<span class="math inline">\(N_{\iota,\psi}(v)\)</span>。<span class="math inline">\(F_\psi v_i\)</span> たちが、格子 <span class="math inline">\(\Lambda_{\psi,\iota}\)</span> に対して、どれだけ大きいかを測る数（座標の行列の、小行列式のノルムの最大。定義 <a class="ref" href="sec-statements.html#def:index">2.3.9</a> の形）。</p></li>
+<li><p><strong>体積</strong>：<span class="math inline">\(Z(\psi) = \det(T_\psi^{*}T_\psi)\)</span>。</p></li>
+<li><p><strong>指数</strong>：<span class="math inline">\(V\)</span> の元の族 <span class="math inline">\(y = (y_1, \dots, y_n)\)</span> について、<span class="math inline">\(N_{\iota,\psi}(y)\)</span>。<span class="math inline">\(T_\psi y_i\)</span> たちが、格子 <span class="math inline">\(\Lambda_{\psi,\iota}\)</span> に対して、どれだけ大きいかを測る数（座標の行列の、小行列式のノルムの最大。定義 <a class="ref" href="sec-statements.html#def:index">2.3.9</a> の形）。</p></li>
 </ul>
-<h3 id="zztok363zz-主張案理想の形"><span class="secno" data-lv="2">2.2.2</span> 主張（案）：理想の形</h3>
-<p><span class="anchor" id="sec:MI-abstract-ideal"></span></p>
-<p>実数 <span class="math inline">\(M\)</span>、<span class="math inline">\(E\)</span>、<span class="math inline">\(\ell\)</span> と、素数ごとの実数 <span class="math inline">\(a_p\)</span>、<span class="math inline">\(e_p\)</span>（有限個の <span class="math inline">\(p\)</span> を除いて <span class="math inline">\(0\)</span>）について、次の五つを仮定する。</p>
+<h3 id="zztok363zz-主張案理想と現実"><span class="secno" data-lv="2">2.2.2</span> 主張（案）：理想と、現実</h3>
+<p><span class="anchor" id="sec:MI-abstract-ideal"></span><span class="anchor" id="sec:MI-abstract-partial"></span></p>
+<p>出てくる数：</p>
+<ul>
+<li><p><span class="math inline">\(R\)</span>：知りたい量。</p></li>
+<li><p><span class="math inline">\(M\)</span>、<span class="math inline">\(G\)</span>、<span class="math inline">\(\hat{G}\)</span>：仮定に、逆の符号で二回ずつ現れて、結論から消える数。</p></li>
+<li><p><span class="math inline">\(\varepsilon\)</span>、<span class="math inline">\(E\)</span>、<span class="math inline">\(\delta\)</span>、<span class="math inline">\(a_p\)</span>、<span class="math inline">\(\beta\)</span>、<span class="math inline">\(c_p\)</span>：誤差。</p></li>
+<li><p><span class="math inline">\(e_p\)</span>：素数ごとの指数の上界（負になりうる）。<span class="math inline">\(a_p\)</span>、<span class="math inline">\(c_p\)</span>、<span class="math inline">\(e_p\)</span> は、有限個の <span class="math inline">\(p\)</span> を除いて <span class="math inline">\(0\)</span>。</p></li>
+</ul>
+<p><strong>二つの場合に、共通の仮定</strong>（体積の側）。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
 <colgroup>
@@ -40,100 +47,105 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">(H1)</td>
-<td style="text-align: left;">関数 <span class="math inline">\(G : \mathrm{Tw} \to \mathbb{C}^\times\)</span> があって、<span class="math inline">\(G(\psi)\,Z(\psi) = G(1)\,Z(1)\)</span>（<span class="math inline">\(\forall\,\psi\)</span>）</td>
+<td style="text-align: left;">関数 <span class="math inline">\(F : \mathrm{Tw} \to \mathbb{C}^\times\)</span> があって、<span class="math inline">\(F(\psi)\,Z(\psi) = F(1)\,Z(1)\)</span>（<span class="math inline">\(\forall\,\psi\)</span>）</td>
 <td style="text-align: left;">等式</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">(H2)</td>
-<td style="text-align: left;"><span class="math inline">\(|\sigma(G(1))| \le e^{-d\cdot M + E}\)</span>（<span class="math inline">\(\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(|\sigma(F(1))| \le e^{-d\cdot M + E}\)</span>（<span class="math inline">\(\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}\)</span>）</td>
 <td style="text-align: left;">無限素点。体積の下界</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">(H3)</td>
-<td style="text-align: left;">各 <span class="math inline">\(\iota\)</span>（<span class="math inline">\(p\)</span> の上）に、<span class="math inline">\(p\)</span> で許される <span class="math inline">\(\xi_\iota \in \mathrm{Tw}\)</span> があって、<span class="math inline">\(|\iota(G(\xi_\iota))|_p \le p^{a_p}\)</span></td>
+<td style="text-align: left;">各 <span class="math inline">\(\iota\)</span>（<span class="math inline">\(p\)</span> の上）に、<span class="math inline">\(p\)</span> で許される <span class="math inline">\(\xi_\iota \in \mathrm{Tw}\)</span> があって、<span class="math inline">\(|\iota(F(\xi_\iota))|_p \le p^{a_p}\)</span></td>
 <td style="text-align: left;">有限素点。良いひねり</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">(H4)</td>
-<td style="text-align: left;"><span class="math inline">\(V\)</span> の基底 <span class="math inline">\(v_1, \dots, v_d\)</span> があって、<span class="math inline">\(\|F_1v_i\|_\sigma^2 \le e^{\ell}\)</span>（<span class="math inline">\(\forall\,i\)</span>、<span class="math inline">\(\forall\,\sigma\)</span>）</td>
-<td style="text-align: left;">無限素点。短いベクトル</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">(H5)</td>
-<td style="text-align: left;">同じ基底について、<span class="math inline">\(N_{\iota,\psi}(v) \le p^{e_p}\)</span>（<span class="math inline">\(\forall\,\iota\)</span>、<span class="math inline">\(p\)</span> で許される <span class="math inline">\(\forall\,\psi\)</span>）</td>
-<td style="text-align: left;">有限素点。指数</td>
 </tr>
 </tbody>
 </table></div>
 </div>
-<p>このとき <span class="math display">\[d\cdot M \;\le\; d\cdot\ell + E + \sum_p(2e_p + a_p)\log p .\]</span></p>
-<p><strong>証明の筋。</strong>数 <span class="math inline">\(H = G(1)\cdot\det\bigl(\langle F_1v_i, F_1v_k\rangle\bigr)\)</span> を、二通りに測る。</p>
-<ul>
-<li><p><strong>無限素点。</strong>アダマールと (H4) で、行列式は <span class="math inline">\(e^{d\ell}\)</span> 以下。(H2) と合わせて <span class="math inline">\(|\sigma(H)| \le e^{d\ell - dM + E}\)</span>。</p></li>
-<li><p><strong>素点 <span class="math inline">\(\iota\)</span>。</strong>グラム行列式は、体積と、基底の行列式の積なので、(H1) から <span class="math inline">\(H = G(\xi_\iota)\cdot\det\bigl(\langle F_{\xi_\iota}v_i, F_{\xi_\iota}v_k\rangle\bigr)\)</span> と書き直せる。<span class="math inline">\(\bar\iota\)</span> で整なものと <span class="math inline">\(\iota\)</span> で整なものの内積は整なので、(H5)（<span class="math inline">\(\iota\)</span> と <span class="math inline">\(\bar\iota\)</span> で）から、行列式は <span class="math inline">\(p^{2e_p}\)</span> 以下。(H3) と合わせて <span class="math inline">\(|\iota(H)|_p \le p^{2e_p + a_p}\)</span>。</p></li>
-<li><p><strong>積公式。</strong><span class="math inline">\(F_1\)</span> が単射で、<span class="math inline">\(v\)</span> が基底なら、<span class="math inline">\(H \ne 0\)</span>。<span class="math inline">\(0\)</span> でない数は、すべての素点での大きさの対数の和が <span class="math inline">\(0\)</span> 以上（補題 <a class="ref" href="sec-C-lattice.html#lem:C-rational">2.6.3</a>）：<span class="math inline">\(0 \le (d\ell - dM + E) + \sum_p(2e_p + a_p)\log p\)</span>。</p></li>
-</ul>
-<h3 id="zztok366zz-主張案短いベクトルが基底に足りない場合"><span class="secno" data-lv="2">2.2.3</span> 主張（案）：短いベクトルが、基底に足りない場合</h3>
-<p><span class="anchor" id="sec:MI-abstract-partial"></span></p>
-<p>理想の形は、そのままでは実現できない：(H4) を満たす、<span class="math inline">\(V\)</span> の基底は、取れない。取れるのは、<span class="math inline">\(n &lt; d\)</span> 本の、一次独立な、短いベクトルだけである。残りの <span class="math inline">\(d - n\)</span> 本を、別の種類のベクトル（短くはないが、大きさと分母が分かっているもの）で補う。同じ設定で、次の形になる。</p>
-<p>(H1)、(H2)、(H3) は、そのまま仮定する。(H4)、(H5) を、次の三つに替える。</p>
+<p><strong>ベクトルの側の仮定</strong>を、二つの場合で並べる。</p>
 <div class="center">
-<div class="tablewrap"><table style="width:92%;">
+<div class="tabular">
+<p><span>@p<span>0.07</span>p<span>0.41</span>p<span>0.44</span>@</span> &amp; 理想：短い基底が取れる &amp; 現実：短いベクトルは <span class="math inline">\(n &lt; d\)</span> 本<br />
+(H4) &amp; <span class="math inline">\(V\)</span> の基底 <span class="math inline">\(y_1, \dots, y_d\)</span> があって、<span class="math inline">\(\|T_1y_i\|_\sigma^2 \le e^{\ell}\)</span>（<span class="math inline">\(\forall\,i\)</span>、<span class="math inline">\(\forall\,\sigma\)</span>） &amp; 一次独立な <span class="math inline">\(y_1, \dots, y_n \in V\)</span> があって、<span class="math inline">\(\|T_1y_i\|_\sigma^2 \le e^{\ell}\)</span>（<span class="math inline">\(\forall\,i\)</span>、<span class="math inline">\(\forall\,\sigma\)</span>）<br />
+&amp;<br />
+(H5) &amp; <span class="math inline">\(N_{\iota,\psi}(y) \le p^{e_p}\)</span>（<span class="math inline">\(\forall\,\iota\)</span>、<span class="math inline">\(p\)</span> で許される <span class="math inline">\(\forall\,\psi\)</span>）。<span class="math inline">\(\ \sum_pe_p\log p \le -d\,\hat{G} + \delta\)</span> &amp; 同じ。<span class="math inline">\(\ \sum_pe_p\log p \le -n\,\hat{G} + \delta\)</span><br />
+(H6) &amp; （要らない） &amp; <span class="math inline">\(z_1, \dots, z_{d-n} \in V\)</span> があって、<span class="math inline">\((y, z)\)</span> は <span class="math inline">\(V\)</span> の基底。<span class="math inline">\(\|T_1z_i\|_\sigma^2 \le e^{\beta}\)</span>。関数 <span class="math inline">\(\gamma : \mathrm{Tw} \to \mathbb{C}^\times\)</span> があって、各 <span class="math inline">\(\iota\)</span> で、<span class="math inline">\(\gamma(\xi_\iota)\,T_{\xi_\iota}z_i \in \Lambda_{\xi_\iota,\iota} \cap \Lambda_{\xi_\iota,\bar\iota}\)</span>、<span class="math inline">\(\bigl|\iota\bigl(|\gamma(\xi_\iota)|^{-2}\bigr)\bigr|_p \le p^{c_p}\)</span><br />
+(H7) &amp; （要らない） &amp; <span class="math inline">\(M \ge 0\)</span><br />
+</p>
+</div>
+</div>
+<p><strong>結論。</strong></p>
+<div class="center">
+<div class="tablewrap"><table style="width:93%;">
 <colgroup>
-<col style="width: 8%" />
-<col style="width: 61%" />
-<col style="width: 23%" />
+<col style="width: 7%" />
+<col style="width: 86%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">理想</td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle d\cdot R \;\le\; d\cdot\varepsilon \;+\; 2d\,(G - \hat{G}) \;+\; 2\delta \;+\; E \;+\; \sum_pa_p\log p\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">現実</td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle n\cdot R \;\le\; n\cdot\varepsilon \;+\; 2n\,(G - \hat{G}) \;+\; 2\delta \;+\; E \;+\; \sum_pa_p\log p \;+\; (d - n)\Bigl(\beta + \sum_pc_p\log p\Bigr)\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>右辺は、どちらも、誤差だけである。現実の場合は、<span class="math inline">\(n = d\)</span> で、理想の場合になる。</p>
+<p><strong>何が消えるか。</strong></p>
+<div class="center">
+<div class="tablewrap"><table style="width:88%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 36%" />
+<col style="width: 40%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: left;">仮定</th>
-<th style="text-align: left;">素点</th>
+<th style="text-align: left;">消える数</th>
+<th style="text-align: left;">正の側</th>
+<th style="text-align: left;">負の側</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">(H4<span class="math inline">\(&#39;\)</span>)</td>
-<td style="text-align: left;">一次独立な <span class="math inline">\(y_1, \dots, y_n \in V\)</span> があって、<span class="math inline">\(\|F_1y_i\|_\sigma^2 \le e^{\ell}\)</span>（<span class="math inline">\(\forall\,i\)</span>、<span class="math inline">\(\forall\,\sigma\)</span>）</td>
-<td style="text-align: left;">無限素点。短いベクトル</td>
+<td style="text-align: left;"><span class="math inline">\(M\)</span></td>
+<td style="text-align: left;">体積の下界 (H2)：<span class="math inline">\(d\cdot M\)</span></td>
+<td style="text-align: left;">長さの上界 (H4) の <span class="math inline">\(\ell\)</span> の中：<span class="math inline">\(n\cdot M\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">(H5<span class="math inline">\(&#39;\)</span>)</td>
-<td style="text-align: left;"><span class="math inline">\(y = (y_1, \dots, y_n)\)</span> について、<span class="math inline">\(N_{\iota,\psi}(y) \le p^{e_p}\)</span>（<span class="math inline">\(\forall\,\iota\)</span>、<span class="math inline">\(p\)</span> で許される <span class="math inline">\(\forall\,\psi\)</span>）</td>
-<td style="text-align: left;">有限素点。指数</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">(H6)</td>
-<td style="text-align: left;"><span class="math inline">\(z_1, \dots, z_{d-n} \in V\)</span> があって、<span class="math inline">\((y, z)\)</span> は <span class="math inline">\(V\)</span> の基底。<span class="math inline">\(\|F_1z_i\|_\sigma^2 \le e^{\beta}\)</span>（<span class="math inline">\(\forall\,i\)</span>、<span class="math inline">\(\forall\,\sigma\)</span>）。関数 <span class="math inline">\(\gamma : \mathrm{Tw} \to \mathbb{C}^\times\)</span> があって、各 <span class="math inline">\(\iota\)</span> で、<span class="math inline">\(\gamma(\xi_\iota)\,F_{\xi_\iota}z_i \in \Lambda_{\xi_\iota,\iota} \cap \Lambda_{\xi_\iota,\bar\iota}\)</span>、<span class="math inline">\(\bigl|\iota\bigl(|\gamma(\xi_\iota)|^{-2}\bigr)\bigr|_p \le p^{c_p}\)</span></td>
-<td style="text-align: left;">補うベクトル。大きさ <span class="math inline">\(\beta\)</span> と、分母 <span class="math inline">\(c_p\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(G\)</span>、<span class="math inline">\(\hat{G}\)</span></td>
+<td style="text-align: left;">長さの上界 (H4) の <span class="math inline">\(\ell\)</span> の中：<span class="math inline">\(2n\,G\)</span></td>
+<td style="text-align: left;">指数 (H5) の中：<span class="math inline">\(-2n\,\hat{G}\)</span></td>
 </tr>
 </tbody>
 </table></div>
 </div>
-<p>このとき <span class="math display">\[d\cdot M \;\le\; n\cdot\ell \;+\; (d - n)\Bigl(\beta + \sum_pc_p\log p\Bigr) \;+\; E \;+\; \sum_p(2e_p + a_p)\log p .\]</span> <span class="math inline">\(n = d\)</span> なら、理想の形である。</p>
-<p><strong>証明の筋。</strong><span class="math inline">\(v = (y, z)\)</span> として、同じ数 <span class="math inline">\(H = G(1)\cdot\det\bigl(\langle F_1v_i, F_1v_k\rangle\bigr)\)</span> を測る。</p>
+<p><span class="math inline">\(\ell\)</span> と <span class="math inline">\(e_p\)</span> は、どちらも、単独では大きな数である。<span class="math inline">\(M\)</span> は、ちょうど消える（理想）。<span class="math inline">\(G\)</span> と <span class="math inline">\(\hat{G}\)</span> は、差 <span class="math inline">\(G - \hat{G}\)</span> が、誤差として残る。</p>
+<h3 id="zztok366zz-証明の筋"><span class="secno" data-lv="2">2.2.3</span> 証明の筋</h3>
+<p><span class="math inline">\(v = (y, z)\)</span>（理想の場合は <span class="math inline">\(v = y\)</span>）として、数 <span class="math inline">\(H = F(1)\cdot\det\bigl(\langle T_1v_i, T_1v_k\rangle\bigr)\)</span> を、二通りに測る。</p>
 <ul>
-<li><p><strong>無限素点。</strong>アダマールで、行列式は <span class="math inline">\(e^{n\ell + (d-n)\beta}\)</span> 以下。</p></li>
-<li><p><strong>素点 <span class="math inline">\(\iota\)</span>。</strong><span class="math inline">\(H = \bigl(|\gamma(\xi_\iota)|^{2(d-n)}\det\langle F_{\xi_\iota}v_i, F_{\xi_\iota}v_k\rangle\bigr)\cdot\bigl(|\gamma(\xi_\iota)|^{-2(d-n)}G(\xi_\iota)\bigr)\)</span> と分ける。一つ目の因子は、<span class="math inline">\(z\)</span> の行を <span class="math inline">\(\gamma(\xi_\iota)\)</span> 倍したグラム行列式で、<span class="math inline">\(z\)</span> の行は整なので、残るのは <span class="math inline">\(y\)</span> の指数だけ：<span class="math inline">\(p^{2e_p}\)</span> 以下。二つ目の因子は、<span class="math inline">\(p^{(d-n)c_p + a_p}\)</span> 以下。</p></li>
-<li><p><strong>積公式。</strong>同じ。</p></li>
+<li><p><strong>無限素点。</strong>アダマールと (H4)、(H6) で、行列式は <span class="math inline">\(e^{n\ell + (d-n)\beta}\)</span> 以下。(H2) と合わせて <span class="math inline">\(|\sigma(H)| \le e^{n\ell + (d-n)\beta - dM + E}\)</span>。</p></li>
+<li><p><strong>素点 <span class="math inline">\(\iota\)</span>。</strong>グラム行列式は、体積と、基底の行列式の積なので、(H1) から <span class="math inline">\(H = F(\xi_\iota)\cdot\det\bigl(\langle T_{\xi_\iota}v_i, T_{\xi_\iota}v_k\rangle\bigr)\)</span> と書き直せる。これを <span class="math display">\[H \;=\; \Bigl(|\gamma(\xi_\iota)|^{2(d-n)}\det\bigl(\langle T_{\xi_\iota}v_i, T_{\xi_\iota}v_k\rangle\bigr)\Bigr)\cdot\Bigl(|\gamma(\xi_\iota)|^{-2(d-n)}F(\xi_\iota)\Bigr)\]</span> と分ける。一つ目の因子は、<span class="math inline">\(z\)</span> の行を <span class="math inline">\(\gamma(\xi_\iota)\)</span> 倍したグラム行列式である。<span class="math inline">\(\bar\iota\)</span> で整なものと、<span class="math inline">\(\iota\)</span> で整なものの内積は整で、<span class="math inline">\(z\)</span> の行は整なので、残るのは <span class="math inline">\(y\)</span> の指数だけ：(H5)（<span class="math inline">\(\iota\)</span> と <span class="math inline">\(\bar\iota\)</span> で）から、<span class="math inline">\(p^{2e_p}\)</span> 以下。二つ目の因子は、(H3)、(H6) から、<span class="math inline">\(p^{(d-n)c_p + a_p}\)</span> 以下。この段は、Lean の補題（補題 <a class="ref" href="sec-C-lattice.html#lem:C-product">2.6.2</a>）の主張そのものである。</p></li>
+<li><p><strong>積公式。</strong><span class="math inline">\(T_1\)</span> が単射で、<span class="math inline">\(v\)</span> が基底なので、<span class="math inline">\(H \ne 0\)</span>。<span class="math inline">\(0\)</span> でない数は、すべての素点での大きさの対数の和が <span class="math inline">\(0\)</span> 以上（補題 <a class="ref" href="sec-C-lattice.html#lem:C-rational">2.6.3</a>）： <span class="math display">\[d\cdot M \;\le\; n\cdot\ell + (d - n)\Bigl(\beta + \sum_pc_p\log p\Bigr) + E + \sum_p(2e_p + a_p)\log p .\]</span></p></li>
+<li><p><strong>打ち消し。</strong><span class="math inline">\(\ell = M - R + 2G + \varepsilon\)</span> と、<span class="math inline">\(\sum_pe_p\log p \le -n\hat{G} + \delta\)</span> を入れる。左辺の <span class="math inline">\(d\cdot M\)</span> と、右辺の <span class="math inline">\(n\cdot M\)</span> の差 <span class="math inline">\((d - n)M\)</span> は、(H7) で捨てる。</p></li>
 </ul>
-<p>素点 <span class="math inline">\(\iota\)</span> での段は、Lean の補題（補題 <a class="ref" href="sec-C-lattice.html#lem:C-product">2.6.2</a>）の主張そのものである。</p>
-<p><strong>知りたい量が出る形。</strong><span class="math inline">\(\ell = M - R + \varepsilon\)</span> を入れると <span class="math display">\[n\cdot R \;\le\; n\cdot\varepsilon \;-\; (d - n)\,M \;+\; (d - n)\Bigl(\beta + \sum_pc_p\log p\Bigr) \;+\; E \;+\; \sum_p(2e_p + a_p)\log p .\]</span> 理想の形との違いは、二つである。</p>
+<h3 id="zztok369zz-理想と現実の違い"><span class="secno" data-lv="2">2.2.4</span> 理想と現実の違い</h3>
 <ul>
-<li><p><strong><span class="math inline">\(M\)</span> が、全部は消えない。</strong>下界の <span class="math inline">\(d\cdot M\)</span> に対して、上界に出るのは <span class="math inline">\(n\cdot M\)</span> で、<span class="math inline">\(-(d - n)M\)</span> が残る。<span class="math inline">\(M \ge 0\)</span> なら、符号が有利なので、捨てられる（仮定が一つ増える：<span class="math inline">\(M \ge 0\)</span>）。</p></li>
-<li><p><strong>補う費用。</strong><span class="math inline">\((d - n)\bigl(\beta + \sum_pc_p\log p\bigr)\)</span> が足される。<span class="math inline">\(n\)</span> で割るので、一本あたり <span class="math inline">\(\tfrac{d-n}{n}(\beta + \cdots)\)</span>：不足の割合 <span class="math inline">\((d - n)/d\)</span> が小さければ、<span class="math inline">\(\beta\)</span> が大きくても、収まる。</p></li>
+<li><p><strong><span class="math inline">\(M\)</span> が、全部は消えない。</strong><span class="math inline">\(-(d - n)M\)</span> が残る。符号が有利なので、<span class="math inline">\(M \ge 0\)</span> を仮定して捨てる。</p></li>
+<li><p><strong>補う費用。</strong><span class="math inline">\((d - n)\bigl(\beta + \sum_pc_p\log p\bigr)\)</span> が足される。<span class="math inline">\(n\)</span> で割るので、不足の割合 <span class="math inline">\((d - n)/d\)</span> が小さければ、<span class="math inline">\(\beta\)</span> が大きくても、収まる。</p></li>
+<li><p><strong>なぜ、部分空間で済ませないか</strong>（書き手の考え）。<span class="math inline">\(y\)</span> が張る部分空間 <span class="math inline">\(V_0 \subset V\)</span> に制限して、理想の形を当てれば、補うベクトルは要らない。しかし、その時に要るのは、<span class="math inline">\(T_\psi|_{V_0}\)</span> の体積についての (H1)、(H2) で、これは手に入らない：体積の等式と下界は、<span class="math inline">\(V\)</span> の全体での行列式についてのものである。だから、<span class="math inline">\(V\)</span> の基底まで補って、全体の行列式に戻す。</p></li>
 </ul>
-<p>具体的には、<span class="math inline">\(d - n \le 4d/b^2\)</span>（定理 B）、<span class="math inline">\(\beta = b_{\mathrm{aux}}\)</span>、<span class="math inline">\(\sum_pc_p\log p = b_\gamma\)</span>（補助の形式。<a class="ref" href="sec-C-aux.html#sec:C-aux">6.4</a>）で、費用は <span class="math inline">\((d - n)(b_{\mathrm{aux}} + b_\gamma) \le d\,b\)</span>。組み立ての段 (3)、(4)、(6) が、この形である。</p>
-<p><strong>なぜ、部分空間で済ませないか</strong>（書き手の考え）。<span class="math inline">\(y\)</span> が張る部分空間 <span class="math inline">\(V_0 \subset V\)</span> に制限して、理想の形を当てれば、補うベクトルは要らない。しかし、その時に要るのは、<span class="math inline">\(F_\psi|_{V_0}\)</span> の体積についての (H1)、(H2) で、これは手に入らない：体積の等式と下界は、<span class="math inline">\(V\)</span> の全体での行列式についてのものである。だから、<span class="math inline">\(V\)</span> の基底まで補って、全体の行列式に戻す。</p>
-<h3 id="zztok370zz-知りたい量は主張の外で出る"><span class="secno" data-lv="2">2.2.4</span> 知りたい量は、主張の外で出る</h3>
-<p>主張は、<span class="math inline">\(M\)</span> が何であるかを知らない。具体的な状況で、(H4) の <span class="math inline">\(\ell\)</span> が <span class="math display">\[\ell \;=\; M - R + \varepsilon\]</span> の形（<span class="math inline">\(R\)</span> が知りたい量、<span class="math inline">\(\varepsilon\)</span> が誤差）になっていれば、結論の両辺から <span class="math inline">\(d\cdot M\)</span> が消えて <span class="math display">\[d\cdot R \;\le\; d\cdot\varepsilon + E + \sum_p(2e_p + a_p)\log p\]</span> が出る。「体積の下界 (H2) と、長さの上界 (H4) に、同じ数 <span class="math inline">\(M\)</span> が出る」ことは、仕組みの側ではなく、具体的な入力の性質である。<span class="math inline">\(M\)</span> と <span class="math inline">\(R\)</span> を主張に入れない形にしたのは、何が一般の仕組みで、何が入力の性質かを、分けるためである（入れる形にもできる。打ち消しは、一行の引き算）。</p>
-<h3 id="zztok371zz-具体的な入力との対応"><span class="secno" data-lv="2">2.2.5</span> 具体的な入力との対応</h3>
+<h3 id="zztok370zz-具体的な入力との対応"><span class="secno" data-lv="2">2.2.5</span> 具体的な入力との対応</h3>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
 <colgroup>
 <col style="width: 7%" />
-<col style="width: 45%" />
-<col style="width: 40%" />
+<col style="width: 47%" />
+<col style="width: 38%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -145,49 +157,74 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">設定</td>
-<td style="text-align: left;"><span class="math inline">\(V = \mathcal{T}\)</span>（目標の形式）、<span class="math inline">\(F_\psi = \Theta_\psi\)</span>（ひねった、下の反復持ち上げ）、<span class="math inline">\(W_\psi\)</span> は <span class="math inline">\(Y_m\)</span> の上の形式、<span class="math inline">\(\Lambda_{\psi,\iota}\)</span> は <span class="math inline">\(\iota\)</span> で整な形式</td>
+<td style="text-align: left;"><span class="math inline">\(V = \mathcal{T}\)</span>（目標の形式）、<span class="math inline">\(T_\psi = \Theta_\psi\)</span>（ひねった、下の反復持ち上げ）、<span class="math inline">\(W_\psi\)</span> は <span class="math inline">\(Y_m\)</span> の上の形式、<span class="math inline">\(\Lambda_{\psi,\iota}\)</span> は <span class="math inline">\(\iota\)</span> で整な形式</td>
 <td style="text-align: left;">定義 <a class="ref" href="sec-goal.html#def:target">1.2.9</a>、<a class="ref" href="sec-goal.html#def:lower">1.2.11</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">(H1)</td>
-<td style="text-align: left;">鎖の行列式の等式。<span class="math inline">\(G\)</span> は、<span class="math inline">\(L\)</span> 値の比などから、式で作る（<span class="math inline">\(F\)</span> と書いている関数）</td>
-<td style="text-align: left;">ラリスの内積公式（等式）。<a class="ref" href="sec-C-chain.html#sec:C-chain">6.3</a></td>
+<td style="text-align: left;"><span class="math inline">\(R\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(m\cdot\mathrm{rem}\)</span>（素数の分布のズレ）</td>
+<td style="text-align: left;">解釈 <a class="ref" href="sec-goal.html#int:MI-excess">1.2.3</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">(H2)</td>
-<td style="text-align: left;"><span class="math inline">\(G(1)\)</span> の、無限素点での大きさ。<span class="math inline">\(M = \mathrm{main}\)</span></td>
-<td style="text-align: left;">jet の鋭さ（下の側）</td>
+<td style="text-align: left;"><span class="math inline">\(M\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{main}\)</span>（短い行の、大きさ <span class="math inline">\(-\)</span> 割り切れ方）</td>
+<td style="text-align: left;">解釈 <a class="ref" href="sec-goal.html#int:MI-main-vs-smain">1.2.5</a></td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><span class="math inline">\(G\)</span>、<span class="math inline">\(\hat{G}\)</span></td>
+<td style="text-align: left;">利得の和 <span class="math inline">\(\sum_p\mathrm{gain}_p\log p\)</span> と、整数に丸めた <span class="math inline">\(\sum_pg_p\log p\)</span></td>
+<td style="text-align: left;">解釈 <a class="ref" href="sec-MI-statement.html#int:MI-ell">2.1.6</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(H1)</td>
+<td style="text-align: left;">鎖の行列式の等式。<span class="math inline">\(F\)</span> は、<span class="math inline">\(L\)</span> 値の比などから、式で作る</td>
+<td style="text-align: left;">ラリスの内積公式（等式）。<a class="ref" href="sec-C-chain.html#sec:C-chain">6.3</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(H2)</td>
+<td style="text-align: left;"><span class="math inline">\(F(1)\)</span> の、無限素点での大きさ</td>
+<td style="text-align: left;">jet の鋭さ（下の側）</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">(H3)</td>
 <td style="text-align: left;">良いひねりの存在</td>
 <td style="text-align: left;">ガロア表現の側の議論。<a class="ref" href="sec-C-goodtwists.html#sec:C-goodtwists">6.2</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">(H4)</td>
-<td style="text-align: left;">短い形式が張る。<span class="math inline">\(\ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G_{\mathrm{gain}} + \cdots\)</span></td>
+<td style="text-align: left;">短い形式が、<span class="math inline">\(n \ge (1 - 4/b^2)\,d\)</span> 本</td>
 <td style="text-align: left;">定理 A(a) と定理 B。<strong>上回り（シーソー）は、ここで使う</strong></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">(H5)</td>
-<td style="text-align: left;">指数の評価</td>
+<td style="text-align: left;">指数の評価。<span class="math inline">\(e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p\)</span></td>
 <td style="text-align: left;">定理 A(b)。上回りは、ここでも使う</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(H6)</td>
+<td style="text-align: left;">補助の形式。<span class="math inline">\(\beta = b_{\mathrm{aux}}\)</span>、<span class="math inline">\(\sum_pc_p\log p = b_\gamma\)</span></td>
+<td style="text-align: left;"><a class="ref" href="sec-C-aux.html#sec:C-aux">6.4</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(H7)</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{main} \ge 0\)</span></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L282"><code>mainAmount_nonneg</code></a></td>
 </tr>
 </tbody>
 </table></div>
 </div>
-<p><strong>上の列（補助の空間 <span class="math inline">\(V&#39;\)</span>、<span class="math inline">\(W&#39;\)</span> と、四角形 <span class="math inline">\(F\circ P = R\circ F&#39;\)</span>）は、主張には現れない。</strong>(H4)、(H5) を示すための道具である。主張は、下の列だけで述べられ、上の列は、仮定を満たす証明の中にだけ出る。</p>
-<h3 id="zztok376zz-調整が要る所"><span class="secno" data-lv="2">2.2.6</span> 調整が要る所</h3>
+<p><strong>上の列（補助の空間と、四角形）は、主張には現れない。</strong>(H4)、(H5) を示すための道具である。主張は、下の列だけで述べられ、上の列は、仮定を満たす証明の中にだけ出る。組み立ての節（<a class="ref" href="sec-MI-assembly.html#sec:MI-assembly">2.8</a>）の六つの段は、「現実」の場合の証明に、具体的な数を入れたものである。</p>
+<h3 id="zztok381zz-注"><span class="secno" data-lv="2">2.2.6</span> 注</h3>
 <ul>
-<li><p><strong>補うベクトルの取り方。</strong>(H6) は、<span class="math inline">\(y\)</span> を決めた後に、<span class="math inline">\(z\)</span> を取る形である。「大きさと分母の分かったベクトルが、<span class="math inline">\(V\)</span> を張る」と仮定しておけば、どの <span class="math inline">\(y\)</span> にも、その中から <span class="math inline">\(z\)</span> を選んで補える（基底の取り替え）。実際の定理（補助の形式が張る。定理 <a class="ref" href="sec-C-aux.html#thm:C-aux">6.4.2</a>）は、この形である。</p></li>
-<li><p><strong>利得の打ち消し。</strong><span class="math inline">\(\ell\)</span> の中の <span class="math inline">\(+2G_{\mathrm{gain}}\)</span> と、<span class="math inline">\(e_p\)</span> の中の <span class="math inline">\(-g_p\)</span> の打ち消しは、主張の外（入力の側）である。</p></li>
-<li><p><strong>(H5) は、すべての許されるひねりについての仮定。</strong>証明が使うのは、<span class="math inline">\(\iota\)</span> ごとに、(H3) の <span class="math inline">\(\xi_\iota\)</span> 一つでの値だけである。(H3) の <span class="math inline">\(\xi_\iota\)</span> を先に決めて、(H5) を、その <span class="math inline">\(\xi_\iota\)</span> についてだけ仮定する形にもできる。その場合、(H3) と (H5) が、同じひねりの族を共有する。</p></li>
+<li><p><strong>(H5) は、すべての許されるひねりについての仮定。</strong>証明が使うのは、<span class="math inline">\(\iota\)</span> ごとに、(H3) の <span class="math inline">\(\xi_\iota\)</span> 一つでの値だけである。それでも、「すべての」で仮定するのは、(H3) と (H5) を、互いに参照しない、独立な仮定にするためである。実際に、定理 A(b) は、すべての許されるひねりについて、示されている。</p></li>
+<li><p><strong>補うベクトルの取り方。</strong>(H6) は、<span class="math inline">\(y\)</span> を決めた後に、<span class="math inline">\(z\)</span> を取る形である。「大きさと分母の分かったベクトルが、<span class="math inline">\(V\)</span> を張る」と仮定しておけば、どの <span class="math inline">\(y\)</span> にも、その中から <span class="math inline">\(z\)</span> を選んで補える。実際の定理（補助の形式が張る。定理 <a class="ref" href="sec-C-aux.html#thm:C-aux">6.4.2</a>）は、この形である。</p></li>
+<li><p><strong>(H5) の関係式</strong><span class="math inline">\(\ \sum_pe_p\log p \le -n\hat{G} + \delta\)</span> は、組み立ての段 (2) の式 <span class="math inline">\(\sum_{p \in U}e_p\log p \le d\cdot I - n\,\hat{G}\)</span> に合わせた（<span class="math inline">\(\delta = d\cdot I\)</span>）。Lean の主不等式の証明と、一行ずつ照らしてはいない。</p></li>
 </ul>
-<h3 id="zztok378zz-lean-に在るもの無いもの"><span class="secno" data-lv="2">2.2.7</span> Lean に在るもの、無いもの</h3>
+<h3 id="zztok383zz-lean-に在るもの無いもの"><span class="secno" data-lv="2">2.2.7</span> Lean に在るもの、無いもの</h3>
 <p><span class="anchor" id="sec:MI-abstract-lean"></span></p>
 <ul>
-<li><p><strong>在る。</strong>ひねり付きの格子の構造（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/Basic.lean#L29"><code>TwistedLattice</code></a>。上の設定に、ほぼ当たる）。一つの <span class="math inline">\(\iota\)</span> での評価（補題 <a class="ref" href="sec-C-lattice.html#lem:C-product">2.6.2</a>。(H1)、(H3)、(H5) から <span class="math inline">\(|\iota(H)|_p\)</span> を抑える）。積公式の補題（補題 <a class="ref" href="sec-C-lattice.html#lem:C-rational">2.6.3</a>）。</p></li>
-<li><p><strong>無い。</strong>(H1)〜(H5) から結論を出す、一つの定理。今は、定理 C の証明と、主不等式の証明に、分かれて入っている。定理 C を、体積の下界（(H1)、(H2)、(H3) の出口）と、積公式での組み立てに分ける予定（解釈 <a class="ref" href="sec-MI-product.html#int:MI-product-plan">2.12.5</a>）は、この形に合わせることである。</p></li>
+<li><p><strong>在る。</strong>ひねり付きの格子の構造（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/Basic.lean#L29"><code>TwistedLattice</code></a>。上の設定に、ほぼ当たる）。一つの <span class="math inline">\(\iota\)</span> での評価（補題 <a class="ref" href="sec-C-lattice.html#lem:C-product">2.6.2</a>）。積公式の補題（補題 <a class="ref" href="sec-C-lattice.html#lem:C-rational">2.6.3</a>）。</p></li>
+<li><p><strong>無い。</strong>仮定から結論を出す、一つの定理。今は、定理 C の証明と、主不等式の証明に、分かれて入っている。定理 C を、体積の下界（(H1)、(H2)、(H3) の出口）と、積公式での組み立てに分ける予定（解釈 <a class="ref" href="sec-MI-product.html#int:MI-product-plan">2.12.5</a>）は、この形に合わせることである。</p></li>
 </ul>
 
 <div class="pager"><span><a href="sec-MI-statement.html">← 2.1 主張</a></span><span><a href="sec-statements.html">2.3 二つの定理 →</a></span></div></main></div></body></html>
