@@ -21,6 +21,11 @@
 - 出すもの：名前の対応表（`old<TAB>new`。自動生成でない宣言の全部）と、接頭辞の表（`<out-map>.prefix`。
   `snapshot_decls.lean` の三つ目の引数に渡すと、付け替えの前の版から、付け替えた後と同じ指紋の表が出る）。
 
+`--collapse`：主題の名前と同じ名前の名前空間（`<from>.<to>.…`。例：`New.Exchange.…` と、主題 `Exchange`）を畳む。
+主題のモジュールの `<from>.<to>.foo` は `<to>.foo` に。主題のファイルの中の `namespace <to>` … `end <to>` は、
+`section` … `end` に替える（変数と `open` の届く範囲を保つ）。畳んで名前がぶつかる組が在れば、何も変えずに止まる。
+主題の外のモジュールに在る `<from>.<to>.…` は、そのまま。
+
 字面の置き換えで済まない所（`open … in`、`export`、属性の中の名前、主題の外の `namespace X` の中から、主題の
 `X.…` を短い名前で引く所）は、ビルドのエラーを見て、手で直す。照合は、宣言の表で行う（`compare_renamed.py`）。
 """
@@ -48,6 +53,8 @@ def main():
                     help='この宣言の名前空間に在る、主題の外の宣言は、付いて行かせない（同じ名前の、無関係な名前空間）')
     ap.add_argument('--follow', action='append', default=[], metavar='名前',
                     help='--no-follow の例外：この宣言は、付いて行く（その名前空間の中で、本当に、その定義に付く補題）')
+    ap.add_argument('--collapse', action='store_true',
+                    help='主題の名前と同じ名前の名前空間 `<from>.<to>.…` を畳む（`<from>.<to>.foo` → `<to>.foo`）')
     ap.add_argument('--map-only', action='store_true', help='対応表だけを書いて、ソースは変えない')
     a = ap.parse_args()
     frm, to = a.frm, a.to
@@ -65,6 +72,12 @@ def main():
     own = {user(r['name']): r['module'] for r in rows if is_own(r)}
     in_subject = lambda m: m == a.subject or m.startswith(a.subject + '.')
 
+    def new_name(n):            # 付け替えた後の名前。--collapse の時は、`<from>.<to>.foo` → `<to>.foo`
+        rest = n[len(frm):]
+        if a.collapse and (rest == '.' + to or rest.startswith('.' + to + '.')):
+            rest = rest[len(to) + 1:]
+        return to + rest
+
     def prefixes(n):            # 長い順。自分自身は含めない。一番外の名前空間は除く
         p = n.split('.')
         return ['.'.join(p[:i]) for i in range(len(p) - 1, 1, -1)]
@@ -77,7 +90,7 @@ def main():
             if q is not None and not in_subject(own[q]):
                 kept.append((n, q))
             else:
-                ren[n] = to + n[len(frm):]
+                ren[n] = new_name(n)
     follow = []
     skipped = {}
     for n, m in own.items():
@@ -88,8 +101,16 @@ def main():
             if q in a.no_follow and n not in a.follow:
                 skipped[q] = skipped.get(q, 0) + 1
                 continue
-            ren[n] = to + n[len(frm):]
+            ren[n] = new_name(n)
             follow.append((n, m))
+    clash = {}
+    for n, v in ren.items():
+        clash.setdefault(v, []).append(n)
+    clash = {v: ns for v, ns in clash.items() if len(ns) > 1}
+    for v, ns in sorted(clash.items()):
+        print(f'  名前がぶつかる：{v} ← {ns}')
+    if clash:
+        sys.exit(f'畳むと、名前がぶつかる組が {len(clash)} 在る。何も変えていない。')
     print(f'付け替える宣言 {len(ren)}（うち、主題の外に在って、付いて行くもの {len(follow)}）、外の定義に付くので残すもの {len(kept)}')
     for q, k in skipped.items():
         print(f'  付いて行かせない（--no-follow）：{q} の名前空間に在る、主題の外の宣言 {k}')
@@ -107,6 +128,10 @@ def main():
             for n in sorted(ren):
                 f.write(f'{n}\t{ren[n]}\t{own[n]}\n')
         with open(a.out_map + '.prefix', 'w', encoding='utf-8') as f:
+            if a.collapse:
+                # 名前空間 `<from>.<to>` の中の、主題の宣言（一つずつの行）。主題の外に在る、同じ名前空間の宣言は、
+                # 行が無いので、付け替わらない
+                tops = sorted(n for n in ren if not any(x in ren for x in prefixes(n)))
             for n in tops:
                 f.write(f'{n}\t{ren[n]}\n')
             # 付いて行かせない宣言は、自分自身に写す行を入れる（上の接頭辞の行より長く一致するので、付け替わらない）
@@ -126,7 +151,7 @@ def main():
             if q in stay:       # 付け替わらない宣言（付いて行かないもの）を指している
                 return None
             if q in ren:
-                return to + full[len(frm):]
+                return new_name(full)
         return None
 
     tok = re.compile(r'(?:(?<=_root_\.)|(?<![' + IDCH + r'.]))' + re.escape(frm) + r'((?:\.[' + IDCH + r']+)+)')
@@ -165,17 +190,31 @@ def main():
         subject_file = in_subject(mod)
         uses_short = (not subject_file) and reaches(mod) and bool(short_pat.search(re.sub(r'^.*\bimport\b.*$', '', s, flags=re.M)))
         opened = False
+        depth_ns = 0                # 主題のファイルで、一番外の `namespace <from>…` の中に居るか
         # Mathlib だけを読むファイルには、まだ `<from>` の名前空間が無い（open すると、エラー）
         own_imports = any(x.split('.')[0] not in ('Mathlib', 'Lean', 'Std', 'Batteries', 'Init', 'Aesop', 'Qq') for x in imports[mod])
         for line in s.split('\n'):
             g = ns_line.match(line)
             if g and subject_file:
-                out.append(f'{g.group(1)} {to}{g.group(2)}')
+                depth_ns += 1 if g.group(1) == 'namespace' else -1
+                tail = g.group(2)
+                if a.collapse and (tail == '.' + to or tail.startswith('.' + to + '.')):
+                    tail = tail[len(to) + 1:]      # `namespace <from>.<to>` → `namespace <to>`
+                out.append(f'{g.group(1)} {to}{tail}')
                 continue
             if uses_short and not opened and re.match(r'^(@\[expose\] )?public section\s*$', line):
                 out += [line, '', f'open {to}']       # 主題の外の使い手：ファイルの頭に一行（名前空間の外の宣言にも効く）
                 opened = True
                 continue
+            if a.collapse and subject_file:
+                h2 = re.match(r'^(namespace|end) ' + re.escape(to) + r'((?:\.[' + IDCH + r']+)*)\s*$', line)
+                if h2 and depth_ns > 0:
+                    rest = h2.group(2).lstrip('.')
+                    if h2.group(1) == 'namespace':
+                        out.append(f'namespace {rest}' if rest else f'section  -- was `namespace {to}`')
+                    else:
+                        out.append(f'end {rest}' if rest else 'end')
+                    continue
             if subject_file and not opened and own_imports and re.match(r'^(@\[expose\] )?public section\s*$', line):
                 out += [line, '', f'open {frm}']      # 途中の間：まだ `<from>.` の下に在る宣言を、短い名前で引く
                 opened = True
@@ -199,6 +238,10 @@ def main():
             if h and uses_short and not g and any(n.startswith(f'{frm}.{h.group(1)}.') for n in ren):
                 out.append(f'open {to}.{h.group(1)}')
         t = '\n'.join(out)
+        if subject_file and a.collapse:
+            t = re.sub(r'^((?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec|unsafe)\s+)*'
+                       r'(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque)\s+)' + re.escape(to) + r'\.(?=[' + IDCH + r'])',
+                       r'\1', t, flags=re.M)
         if subject_file:
             for n, q in kept:
                 if own[n] != mod:
