@@ -352,6 +352,15 @@ $V_j$ & $r + t$ & $0$ & $W_j$ からの持ち上げの行き先 \\
 
 \begin{interpretation}[横（下）：下の列と、補助の空間]\label{int:MI-m-lower}
 下界（定理 C）が知りたいのは、下の列全体の体積 $\det(\Theta_\psi^*\Theta_\psi)$ である。$\Theta_\psi$ は、$\psi$ でひねった下の列（目標の形式 $\mathcal{T}$ から、$Y_m$ の上の形式へ）。$d = \dim\mathcal{T}$。公式は、一つの $\psi$ について述べる（素数ごとに $\psi$ を変えるのは、公式を使う段になってから）。主張は Lean の本文を読んだ。証明は読んでいない。
+
+\smallskip\noindent\fbox{\parbox{0.96\linewidth}{\textbf{仕組みの芯：同じ内積公式を、二回、逆の向きに使う。}
+\[
+  \underbrace{\text{大きい持ち上げ（下の列）の体積}}_{\text{定値でない空間から。直接は測れない}}
+  \;\xrightarrow{\ \text{内積公式}\ }\; \underbrace{L\text{ 値の積}}_{\text{仲立ち}}
+  \;\xleftarrow{\ \text{同じ内積公式}\ }\; \underbrace{\text{小さい持ち上げ（}U(1)\text{ から定値の }U(2z)\text{ へ）のノルム}}_{\text{テータ関数の jet。大きさも、割り切れも、測れる}}
+\]
+内積公式は、ラリスの内積公式（\lean{SiegelWeil.IsSharp.petersson_lift_eq_integral}。\texttt{Lib}、既知）：テータ持ち上げ $\Theta$ について、$\langle\Theta y', \Theta y\rangle$ は、もとの内積に、$L$ 関数のオイラー積になる級数を作用させたものに等しい。一回目は、下の列の一段に当てて、体積を $L$ 値に落とす（下の (3)、(4)）。二回目は、いちばん小さい場合（$U(1)$ の上の定数関数 $1$ の持ち上げ）に当てて、同じ $L$ 値を、具体的な形式のノルムとして書く（下の (5)）。$L$ 値は、両方の公式に出るので、消すと、「大きい持ち上げの体積」が「小さい持ち上げのノルムたちの積」になる。小さい持ち上げは、定値の群の上にあり、重さの図形が一行だけなので、上の列と同じ道具（jet の大きさ $s_\infty$ と、素数の和 $s_{\mathrm{fin}}$）で測れる（下の (6)）。}}\smallskip
+
 \begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
 \item \textbf{一本ずつに分ける}（三角形。\lean{exists_adjoint_chain_comp_eq_smul_rallisProduct}）：
 \[
@@ -359,7 +368,7 @@ $V_j$ & $r + t$ & $0$ & $W_j$ からの持ち上げの行き先 \\
 \]
 $R_j^{V}$ は、ラリスの公式の級数が定める作用素で、階数 $r$ の空間 $V$ ごとに、$V$ の上の良い形式の空間の\textbf{自己準同型}を与える（\lean{rallisOnGood}。一つの式が、どの空間の上の形式にも作用素を定める）。ここでは $V = Y_0$（$Y_0$ の上の良い形式が、$\mathcal{T}$）。定数は二つ：$c_Q = (\mathrm{N}Q)^{rt}\prod_{w \in Q}\prod_{t < i \le t + r}(1 - q_w^{-i})$（式。$Q$ は $\psi$ の導手の素点）と、$c(\psi)$（存在で与えられ、大きさだけ分かる：$|c(\psi)| = C\,(\mathrm{N}Q)^{e/2}\prod_{i < j}\rho_{ij}(\psi)$。$C > 0$、$e \in \mathbb{Z}$ は $\psi$ によらない。$\rho_{ij}$ は、$i$ 本目と $j$ 本目の持ち上げの指標の商の、$L$ 値の比）。\textbf{この定数は、誤差に効く}：体積の比では $C$ が消え、$\bigl((\mathrm{N}Q)^{e/2}\prod\rho_{ij}\bigr)^{d}$ が残る。その逆数の、$\iota$ での大きさの対数を、素数について足したものが、定理 C の $d\,E_{\mathrm{scal}}$ である。
 \item \textbf{$Y_0$ から $W_j$ へ移す}（\lean{finrank_goodForm_inf_eigenPart_eq}）：$R_j$ は、ヘッケ作用素として働くので、固有値の系 $q$（ほとんどすべての有限素点でのヘッケ作用素の固有値を、並べたもの）を持つ形式には、$q$ だけで決まる数 $\lambda_j(q)$ を掛ける。だから $\det R_j^{V} = \prod_q\lambda_j(q)^{\dim(V\text{ の上の良い形式で、固有値の系が } q \text{ のもの})}$。この次元は、符号の違う二つの空間 $Y_0$ と $W_j$ で、同じである。したがって $\det R_j^{Y_0} = \det R_j^{W_j}$。
-\item \textbf{$W_j$ の上では、$R_j$ が、持ち上げの体積になる}（ラリスの内積公式。\lean{adjoint_singleLift_comp_eq}、\lean{normDet_goodLift_sq_eq}）：$u_j$ を、$W_j$ の上の形式から、定値の空間 $V_j$ の上の形式への持ち上げとすると
+\item \textbf{$W_j$ の上では、$R_j$ が、持ち上げの体積になる}（ラリスの内積公式の、\textbf{一回目}。\lean{adjoint_singleLift_comp_eq}、\lean{normDet_goodLift_sq_eq}）：$u_j$ を、$W_j$ の上の形式から、定値の空間 $V_j$ の上の形式への持ち上げとすると
 \[
   u_j^*u_j = A_j\,c_Q\,R_j^{W_j},\qquad Z_j(\psi) := \det\bigl(u_j^*u_j|_{\text{良い形式}}\bigr) = (A_jc_Q)^{d}\det R_j^{Y_0}
 \]
@@ -372,7 +381,29 @@ $R_j^{V}$ は、ラリスの公式の級数が定める作用素で、階数 $r$
   Z_j(\psi)\cdot\det(\mathrm{pr}\,U_\psi) = C_j\Bigl(\frac{\Gamma_j(\psi)}{\Gamma_j(1)}\Bigr)^{d},\qquad\text{したがって}\qquad \frac{Z_j(1)}{Z_j(\psi)} = \frac{\det(\mathrm{pr}\,U_\psi)}{\det(\mathrm{pr}\,U_1)}\cdot\Bigl(\frac{\Gamma_j(\psi)}{\Gamma_j(1)}\Bigr)^{-d}
 \]
 （$C_j \ne 0$ は $\psi$ によらない。$\Gamma_j$ は、$L$ 値の積）。$Z_j$ の比が、比較作用素の行列式の比と、$L$ 値の積の比に分かれる。もとになる性質は、$\langle u_\psi y', U_\psi u_\psi y\rangle = \tfrac{\Gamma_j(\psi)}{\Gamma_j(1)}\langle y', U^\circ y\rangle$（$U^\circ$ は、$\psi$ によらない正定値の作用素）。
+\item \textbf{$L$ 値を、小さい持ち上げのノルムに戻す}（ラリスの内積公式の、\textbf{二回目}。\lean{heckeValueRatioFactors_spec}、\lean{LValueData.inner_thetaLift_constForm_self}、\lean{CriticalPair.normalizedPairLift}、\lean{CriticalPair.algPart}。注釈と主張による）。
+  \begin{itemize}[nosep]
+  \item \textbf{どの $L$ 関数か。}CM 体 $E$ のヘッケ $L$ 関数。指標 $\nu$ は $U(1)(\mathbb{A})$ の指標（重さ $-c$、$z \le c(v) \le 4b$）、点は整数 $z$（$1 \le z \le t$）。組 $(\nu, z)$ を、臨界の組と呼ぶ。レベルの素点（と、ひねりの導手 $Q$）でのオイラー因子は、除く。
+  \item \textbf{$\Gamma_j$ の中身。}$L$ 値の積の比は、臨界の組の比 $\varrho$（定義~\ref{def:C-lratio}）の積に分かれる：
+  \[
+    \frac{\Gamma_j(\psi)}{\Gamma_j(1)} \;=\; (\mathrm{N}Q)^{e_j}\Bigl(\prod_{a}\varrho(\text{主な組}_a;\ \psi)\cdot\prod_{b}\varrho(\text{分岐した組}_b;\ \psi, s_b)\Bigr)^{2},
+  \]
+  主な組は $k/2$ 個、分岐した組は $5m$ 個。
+  \item \textbf{戻し方。}臨界の組 $(\nu, z)$ ごとに、指標 $\nu\psi$ を、$U(1)$ から、定値の $U(2z)$ へ、テータで持ち上げる。その形式 $\varphi$ のノルムの二乗が、$L$ 値の、明示的な定数倍になる（内積公式を、定数関数 $1$ に当てたもの）：$\|\varphi\|^2 = (\text{定数})\cdot|L^{MQ}(z, (\nu\psi)^{-1})|$。$\varphi$ は、定値の群の上の形式で、有限個の点の上の値で決まる。$\|\varphi\|^2/(\mathrm{N}Q)^{2z - 1}$ を、代数的な部分と呼ぶ。
+  \end{itemize}
+\item \textbf{小さい持ち上げを、jet で測る}（\lean{Data.mainAmount}、\lean{Data.directionAmount}。注釈と、定義の形による）。$\varphi$ の重さの図形は、無限素点 $\tau$ ごとに、\textbf{一行だけ}で、行の長さは $c(\tau) - z$。$\varphi$ の値は、テータ核を、CM 点で、その階数だけ微分したもの（jet）で、上の列と同じ尺度（真空の尺度、jet の尺度）で正規化してある。だから
+  \begin{itemize}[nosep]
+  \item 無限素点での大きさは、jet の大きさ $s_\infty$（階乗と、周期 $\Omega$ の冪）で、
+  \item 素点 $\iota$ での大きさは、jet の割り切れ（素数の和の、$p$ での項）と、分母で、
+  \end{itemize}
+  抑えられる。主な組 $k/2$ 個の二乗で、$k$ 本ぶんの行になる。$m$ 本の持ち上げについて合わせたものが、主な量
+  \[
+    \mathrm{main} \;=\; m\,k\sum_{\sigma}\bigl(s_\infty(\kappa(\sigma)) - s_{\mathrm{fin}}(\kappa(\sigma), \sigma)\bigr)
+  \]
+  である（$\kappa(\sigma)$ は、素点 $\sigma$ での重さ）。\textbf{上の列では、同じ量が、持ち上げの図形の、$k$ 本の短い行（長さ $\kappa(\sigma)$）の jet として出る。}どちらも、同じテータ関数の、同じ長さの行を測っているので、$\mathrm{main}$ は、上界と下界で、ちょうど消える。上の列にだけある長い行（長さ $a$）の分が、消えずに残り、それが $\mathrm{rem}$ になる。
 \end{enumerate}
+
+\textbf{なぜ、二段にするか。}定値でない群の上の持ち上げ（下の列）は、直接は扱えない。内積公式で、階数 $1$ の対象（指標と、その $L$ 値）に落とす。$L$ 値のままでは、無限素点での大きさも、$p$ 進の大きさも、測れないので、もう一度、内積公式で、定値の群の上の形式のノルムに上げ直す。「定値でない世界 $\to$ $L$ 値 $\to$ 定値の世界」と回って、最後は、上の列と同じ道具で評価する。$L$ 値を「代数的な部分 $\times$ 周期の冪」に分け、代数的な部分を、持ち上げのノルムとして実現する、という型である（Lean の注釈が挙げる文献：Prasanna 2006、Coates–Liang–Sujatha 2010、Y.-S. Lee 2024。中身は確かめていない）。
 
 \textbf{(4) の補足：射影と、その分母。}持ち上げ $u_{j,\psi}$ の像を $\mathcal{Z}$（$V_j$ の上の形式の空間の中の、$d$ 次元の部分空間）、$\mathrm{pr}$ を、$\mathcal{Z}$ への直交射影（内積は、ペテルソン内積）とする。$\mathrm{pr}\,U_\psi$ は、$\mathcal{Z}$ の元に $U_\psi$ を当ててから、$\mathrm{pr}$ で $\mathcal{Z}$ に戻したもの（\lean{liftCompression}）。
 \begin{itemize}[leftmargin=*,nosep]
