@@ -8,7 +8,7 @@
 <h2 id="sec:MI-application"><span class="secno" data-lv="1">2.3</span> 当てはめ：具体的な数での計算</h2>
 <p><span class="anchor"></span></p>
 <p>抽象的な形（<a class="ref" href="sec-MI-abstract.html#sec:MI-abstract">2.2</a>）の「現実の形」に、具体的な対象と数を入れると、主不等式が、本当に出るかを、確かめる。使う定理（仮定 (H1)〜(H7) を実現するもの）は、後の節（<a class="ref" href="sec-MI-H-setting.html#sec:MI-H-setting">2.4</a>〜<a class="ref" href="sec-MI-H7.html#sec:MI-H7">2.11</a>）に、仮定ごとに置く。</p>
-<h3 id="zztok470zz-確かめ現実の形に数を入れる"><span class="secno" data-lv="2">2.3.1</span> 確かめ：現実の形に、数を入れる</h3>
+<h3 id="zztok473zz-確かめ現実の形に数を入れる"><span class="secno" data-lv="2">2.3.1</span> 確かめ：現実の形に、数を入れる</h3>
 <p><span class="anchor" id="sec:MI-check"></span></p>
 <p class="note"><strong>確かさ。</strong>Lean の主不等式の証明（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean"><span class="src">New/MainInequality/MainInequality.lean</span></a>。定理 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean#L106"><code>star_inequality</code></a>）の本文を、全部読んで、現実の形の仮定と結論に、一つずつ当てた。定理 C（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/VolumeProductFormula.lean#L42"><code>mul_totalRemainder_le_of_short_target_family</code></a>）は、主張と、証明の最初と最後を読んだ。結果：<strong>現実の形に、下の数を入れると、Lean の証明の式と、一致する。</strong>抽象的な形の側に、直す所が一つ見つかった（下の「見つかったずれ」）。</p>
 <p><strong>入れる数。</strong><span class="math inline">\(d = \dim\mathcal{T}\)</span>、<span class="math inline">\(u = fa(\log b)^3\)</span>、<span class="math inline">\(L = u\log b\)</span> とする。</p>
@@ -104,7 +104,7 @@
 <li><p><strong>定数の出どころが見える。</strong>最後の <span class="math inline">\(8L + 4I_0\)</span> の係数は、<span class="math inline">\(4L = L\)</span>（長さの誤差）<span class="math inline">\(+\,L\)</span>（持ち上げの費用）<span class="math inline">\(+\,2L\)</span>（<span class="math inline">\(E_{\mathrm{scal}} \le b\)</span> と、補う費用 <span class="math inline">\(\le b\)</span> を、それぞれ <span class="math inline">\(L\)</span> に上げた分）、<span class="math inline">\(2I_0\)</span> は指数が二回入る分、全体の <span class="math inline">\(2\)</span> 倍は <span class="math inline">\(n \ge d/2\)</span>。</p></li>
 </ul>
 <p><strong>見つかったずれ：素数についての和。</strong>抽象的な形では、「<span class="math inline">\(a_p\)</span>、<span class="math inline">\(c_p\)</span>、<span class="math inline">\(e_p\)</span> は、有限個の <span class="math inline">\(p\)</span> を除いて <span class="math inline">\(0\)</span>」と書いていた。実際には、<span class="math inline">\(e_p\)</span> は、有限個の素数（<span class="math inline">\(\mathcal{P}_{\mathrm{ns}} \cup \{p_N\}\)</span>）でだけ <span class="math inline">\(0\)</span> でないが、<strong>体積の側の <span class="math inline">\(a_p\)</span> は、すべての素数で <span class="math inline">\(0\)</span> でない</strong>（良いひねりの数に、<span class="math inline">\(2^{-p}\)</span> の項がある。定義 <a class="ref" href="sec-C-goodtwists.html#def:C-localexp">8.1.5</a>）。補うベクトルの <span class="math inline">\(c_p\)</span> が、どの素数で <span class="math inline">\(0\)</span> でないかは、確かめていない。Lean は、和の仮定を、「決まった有限集合 <span class="math inline">\(S\)</span> を含む、すべての有限集合 <span class="math inline">\(U\)</span> について、<span class="math inline">\(\sum_{p \in U} \le\)</span> 上界」の形で述べる（補題 <a class="ref" href="#lem:C-rational">2.3.3</a> の仮定 (3)）。抽象的な形も、この形に直した。</p>
-<h3 id="zztok491zz-lean-の部品指数一つの-iota-での評価積公式"><span class="secno" data-lv="2">2.3.2</span> Lean の部品：指数、一つの <span class="math inline">\(\iota\)</span> での評価、積公式</h3>
+<h3 id="zztok494zz-lean-の部品指数一つの-iota-での評価積公式"><span class="secno" data-lv="2">2.3.2</span> Lean の部品：指数、一つの <span class="math inline">\(\iota\)</span> での評価、積公式</h3>
 <p><span class="anchor" id="sec:C-lattice"></span></p>
 <p>指数（定義 <a class="ref" href="sec-stateC.html#def:C-index">7.13.2</a>）は、ひねり一つごとの、式で定めた数である。以前は、「ある行列 <span class="math inline">\(u\)</span> を掛けると、<span class="math inline">\(\iota\)</span> で整な側に入る。<span class="math inline">\(\det u\)</span> の大きさは、これだけ」という、存在を含む述語だった（<a class="ref" href="sec-C-defissue.html#sec:C-defissue">10.7</a>）。</p>
 <div class="env def" data-num="2.3.1" id="def:C-volume"><p class="env-head"><span class="env-name">定義 2.3.1</span><span class="env-title">（持ち上げの体積）</span></p>
@@ -154,7 +154,7 @@
 </ul>
 <p>指数が測っているのは、ひねった像 <span class="math inline">\(\Theta_{\xi}(y)\)</span> が、整な格子 <span class="math inline">\(\Lambda_{\xi,\iota}\)</span> に対して、どれだけ大きいか（負なら、どれだけ割り切れるか）である。指数は、定理 C の仮定として入ってきて（定理 A(b) が作る）、補題 <a class="ref" href="#lem:C-product">2.3.2</a> の証明の段 1 でだけ使われる。定理 C の仮定は、すべての許されるひねりについてのものだが、証明が使うのは、<span class="math inline">\(\iota\)</span> ごとに、良いひねり <span class="math inline">\(\xi_\iota\)</span> 一つでの値だけである。<span class="math inline">\(F\)</span> は、定理 C の外には出ない。</p>
 </div>
-<h3 id="zztok510zz-入力具体的な数"><span class="secno" data-lv="2">2.3.3</span> 入力：具体的な数</h3>
+<h3 id="zztok513zz-入力具体的な数"><span class="secno" data-lv="2">2.3.3</span> 入力：具体的な数</h3>
 <p><span class="anchor" id="sec:MI-inputs"></span></p>
 <h4 id="記号">記号。</h4>
 <p><span class="anchor" id="sec:MI-notation"></span>組み立てで使う記号：<span class="math inline">\(d = \dim\mathcal{T}\)</span>（目標の次元）、<span class="math inline">\(n\)</span>（作る族の個数）、 <span class="math display">\[u = f\,a\,(\log b)^3\ (\text{誤差の単位}),\qquad L = u\log b = f\,a\,(\log b)^4,\qquad \mathcal{B} = \frac{u}{mk} .\]</span></p>
@@ -206,7 +206,7 @@
 <p><strong>入力の側で、すでに丸めてある不等式</strong>（この文書の証明は、これらを、そのまま使う）： <span class="math display">\[\begin{aligned}
   \log B_0 &amp;\le u, &amp; E_{\mathrm{comp}} &amp;\le u, &amp; \log K_{\mathrm{cl}} &amp;\le x^{99}, \\
   G - \hat{G} &amp;\le u + b, &amp; \sum_{p \in U}\mathrm{err}_p\log p &amp;\le u, &amp; \dim\mathcal{A}_X &amp;\le 2\dim\mathcal{A}_X^{\mathrm{ram}} .\end{aligned}\]</span></p>
-<h3 id="zztok515zz-組み立て六つの段"><span class="secno" data-lv="2">2.3.4</span> 組み立て：六つの段</h3>
+<h3 id="zztok518zz-組み立て六つの段"><span class="secno" data-lv="2">2.3.4</span> 組み立て：六つの段</h3>
 <p><span class="anchor" id="sec:MI-assembly"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean"><span class="src">New/MainInequality/MainInequality.lean</span></a>。</p>
 <p>証明は、六つの段でできている。</p>

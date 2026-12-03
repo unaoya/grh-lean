@@ -230,7 +230,8 @@ $x$ から、式で決まる & $x_1$、$b$、$a$ & $x_1 = \lfloor\exp(x^{\vareps
 \item \textbf{自由なのは、$x$（と、はじめに固定する $P$、$\varepsilon$）だけである。}存在の定理は、$x_1$、$b$、$m$、$r$ を、$x$ から、名指しで作る。
 \item \textbf{選ぶもの（$\Phi_b$、三つの素数、二つの整数）は、どれを選んでも、よい。}主不等式は、条件を満たすどのデータについても成り立ち、結論（$R_{q_0}(x)$ の評価）には、選び方が残らない。
 \item \textbf{構造体としてのデータは、もっと緩い。}データの定義（定義~\ref{def:data}）は、$x_1$、$b$、$m$、$r$ を、範囲と条件で縛るだけで、上の式のとおりであることは、要求しない。主不等式は、その緩い条件だけを使う。
-\item $m$ が $2$ の冪であることは、$2^s = m^{22}$ を、ちょうど成り立たせるために使う（$m$ が偶数であることも、ここから出る）。$r$ が $3$ の冪である理由は、調べていない。
+\item $m$ が $2$ の冪であることは、三つの所で使う：(i) $2^s = m^{22}$ を、ちょうど成り立たせる（体 $E$ の塔の指数。\lean{m_pow_eq_two_pow_towerExp}）。(ii) 例外の素数の評価：分解しない素数 $p$ で $p \not\equiv \pm1 \bmod m$ のとき、$-p$ の類の、無限素点の群 $(\mathbb{Z}/q_1)^\times$ での位数を、$m$ が割る（\lean{IsExceptional.m_dvd_orderOf}。指数の持ち上げで $2^s \mid (-p \pm 1)\cdot\text{位数}$ を出す。注釈を読んだ）。損を、素数の種類で分けるときの根拠である。(iii) $m$ が偶数であること（$Y_0$ の双曲平面が $\varrho = m/2 - 1$ 個。$n_j$ の偶奇）。(iii) は、偶数であれば足りる。
+\item $r$ が $3$ の冪であることは、\textbf{良いひねりの証明の、一か所だけ}で使う（ほかは、$r$ が奇数であること）。有限体の補題（\lean{FiniteGL.injOn_Iio_pow_card_pow_of_isPrimitiveRoot}。証明を読んだ）：$q \equiv 1 \bmod 9$、$r = 3^{e+1}$、$\xi$ を位数 $q^r - 1$ の元、$l$ を素数とすると、$\xi^{l^a}$ は、どの $a$ でも、$\mathbb{F}_q$ の上に $r$ 個の相異なる共役を持つ。理由：$r$ が素数冪なので、真の部分体は、すべて $\mathbb{F}_Q$（$Q = q^{r/3}$）に入る。$\xi^{l^a}$ がそこに落ちるには、$1 + Q + Q^2 \mid l^a$ が要るが、$Q \equiv 1 \bmod 9$ なので、$1 + Q + Q^2$ は、$3$ で割れて $9$ で割れず、$3$ より大きい。だから、素数の冪でない。$9 \mid q - 1$ は、レベルの素数が $q_2^2$ を法として $1$ で、$3 \mid q_0$ であることから出る。使う所は、選んだ素点での型の多項式（次数 $r$ の原始多項式）の根について、「$p^u$ 乗しても、フロベニウスの共役が、$r$ 個とも相異なる」こと（\lean{IsLiftSetting.commonRootExponent_primitive_spec}）で、補助の素点を選ぶ条件（下の「短い冪で、自明にならない」）と、同じ場所である。$l$ は、係数の側の素数 $p$ で、どの $p$ でも成り立つ必要がある。
 \end{itemize}
 
 \textbf{$x$ は、対象に、二つの形で入る。}
@@ -302,7 +303,7 @@ $x_1$ の役目（長さ $x_1$ でのズレを、知られた定理で小さく�
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{補助の素点で切り分けた後}（リベの方法の作用素から、射影の分母の評価まで）：\src{KeyTheorems/GoodTwists/Denominators/}（\texttt{TaylorWilesPlaces.lean}、\texttt{RibetOperators.lean}、\texttt{HeckeStrings.lean}）。この文書では、良いひねりの部（\ref{part:twists}）の \ref{sec:C-twistproof}。
 \item \textbf{偽の持ち上げと、比較作用素の圧縮の評価}：\src{AutomorphicTheory/ThetaLift/DescentPair/FalseLifts/}、\src{New/LowerBound/ComparisonOperators/}。この文書では、体積の部（\ref{part:C}）の \ref{sec:C-false}、\ref{sec:C-comparison}（見出しだけ）。
-\item \textbf{$r$ が $3$ の冪である理由、$t = 5r$ の $5$}：調べていない。$r$ が $3$ の冪であることは、良いひねりの一般の定理の仮定に在る（\lean{IsRepOfType.isMainSummandLike} の仮定）ので、\src{KeyTheorems/GoodTwists/LiftRepresentations/} を読む。
+\item \textbf{$t = 5r$ の $5$}：調べていない。（$r$ が $3$ の冪である理由は、調べた。この解釈の、前の方の項目に書いた：有限体の補題 \lean{FiniteGL.injOn_Iio_pow_card_pow_of_isPrimitiveRoot}。）
 \end{itemize}
 
 \textbf{どこまでが、問題の側で、どこからが、証明の側か。}$x$ と、類（$q_0$）は、問題の側。$a = xb$ の $b$ は、問題には現れない、証明の側の尺度で、両辺で打ち消して、結論には $\log b$ の冪しか残らない（解釈~\ref{int:MI-four}）。$m$ は、証明の側の数だが、結論の強さ（$1/m$）を決める、ただ一つの数である。ほかの数（$r$、$f$、$\Delta$、$x_1$、三つの素数、$\Phi_b$）は、結論には、まったく現れない：$m$ 本の持ち上げが動き、誤差が $fa(\log b)^5$ に収まるための、舞台の作りである。
