@@ -3,8 +3,8 @@
 <title>3.2 上の列の反復持ち上げ（二つの証明に共通） — 主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</a><ol><li><a href="part-stage.html" class=""><span class="no">1</span>舞台</a></li><li><a href="part-assembly.html" class=""><span class="no">2</span>筋：不等式を組み立てる</a></li><li><a href="part-tools.html" class=""><span class="no">3</span>根拠の定理：道具</a><ol><li><a href="sec-lifts-overview.html" class=""><span class="no">3.1</span>テータ持ち上げの全体像：出てくる持ち上げと、その関係</a></li><li><a href="sec-chain.html" class="cur"><span class="no">3.2</span>上の列の反復持ち上げ（二つの証明に共通）</a></li><li><a href="sec-seesaw.html" class=""><span class="no">3.3</span>シーソー恒等式</a></li><li><a href="sec-jet.html" class=""><span class="no">3.4</span>jet の評価：持ち上げ一本の、大きさと割り切れ方</a></li></ol></li><li><a href="part-B.html" class=""><span class="no">4</span>短いベクトルを張る：定理 B と、ポアンカレ写像</a></li><li><a href="part-A.html" class=""><span class="no">5</span>長さ：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">6</span>指数：定理 A(b)</a></li><li><a href="part-C.html" class=""><span class="no">7</span>体積：等式と、下界</a></li><li><a href="part-twists.html" class=""><span class="no">8</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">9</span>補うベクトル：補助の形式</a></li><li><a href="part-notes.html" class=""><span class="no">10</span>補足：説明と、考えている途中のこと</a></li></ol></nav>
-<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-tools.html">3 根拠の定理：道具</a></div>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</a><ol><li><a href="part-stage.html" class=""><span class="no">1</span>舞台</a></li><li><a href="part-assembly.html" class=""><span class="no">2</span>筋：不等式を組み立てる</a></li><li><a href="part-tools.html" class=""><span class="no">3</span>テータ持ち上げ：性質と、相互の関係</a><ol><li><a href="sec-lifts-overview.html" class=""><span class="no">3.1</span>テータ持ち上げの全体像：出てくる持ち上げと、その関係</a></li><li><a href="sec-chain.html" class="cur"><span class="no">3.2</span>上の列の反復持ち上げ（二つの証明に共通）</a></li><li><a href="sec-seesaw.html" class=""><span class="no">3.3</span>シーソー恒等式</a></li><li><a href="sec-jet.html" class=""><span class="no">3.4</span>jet の評価：持ち上げ一本の、大きさと割り切れ方</a></li></ol></li><li><a href="part-B.html" class=""><span class="no">4</span>短いベクトルを張る：定理 B と、ポアンカレ写像</a></li><li><a href="part-A.html" class=""><span class="no">5</span>長さ：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">6</span>指数：定理 A(b)</a></li><li><a href="part-C.html" class=""><span class="no">7</span>体積：等式と、下界</a></li><li><a href="part-twists.html" class=""><span class="no">8</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">9</span>補うベクトル：補助の形式</a></li><li><a href="part-notes.html" class=""><span class="no">10</span>補足：説明と、考えている途中のこと</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-tools.html">3 テータ持ち上げ：性質と、相互の関係</a></div>
 <h2 id="sec:chain"><span class="secno" data-lv="1">3.2</span> 上の列の反復持ち上げ（二つの証明に共通）</h2>
 <p><span class="anchor"></span></p>
 <p>上の列 <span class="math inline">\(X_0 \to X_1 \to \cdots \to X_m\)</span> に沿った持ち上げの定義と、その値の表示を置く。二つの定理の証明は、どちらも、ここから始まる。この章の中身は、<strong>上の列だけ</strong>で述べられる：下の列も、ポアンカレ写像も、シーソー恒等式も出てこない。</p>
@@ -13,7 +13,7 @@
 <p class="caption">図 3：サブゴールの舞台。どの空間も定値である。</p>
 <p><span class="anchor" id="fig:upper"></span></p>
 </div>
-<h3 id="zztok601zz-指標"><span class="secno" data-lv="2">3.2.1</span> 指標</h3>
+<h3 id="zztok602zz-指標"><span class="secno" data-lv="2">3.2.1</span> 指標</h3>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/Twists/TameCharacters.lean"><span class="src">New/NumberTheory/Twists/TameCharacters.lean</span></a>。</p>
 <div class="env def" data-num="3.2.1" id="def:twists"><p class="env-head"><span class="env-name">定義 3.2.1</span><span class="env-title">（指標）</span></p>
 
@@ -26,7 +26,7 @@
 </ul>
 <p><span class="math inline">\(\psi\)</span> と書いて <span class="math inline">\((\psi, Q)\)</span> を表し、<span class="math inline">\(q_\psi = \prod_{w \in Q}\mathrm{N}w\)</span> と置く。<span class="math inline">\(1 = (1, \emptyset) \in \mathrm{Tm}\)</span>。<span class="math inline">\(\psi \in \mathrm{Tm}\)</span> ごとに、ひねった持ち上げ <span class="math inline">\(\theta_{\psi,j}(\phi) : \mathcal{A}(X_j) \to \mathcal{A}(X_{j+1})\)</span>（<span class="math inline">\(j &lt; m\)</span>）と、下の反復持ち上げ <span class="math inline">\(\Theta_\psi : \mathcal{A}^{\mathrm{pr}}(Y_0) \to \mathcal{A}(Y_m)\)</span> が決まる（構成は、この文書では書かない。<span class="math inline">\(\psi = 1\)</span> のとき、定義 <a class="ref" href="#sub:def:chain">3.2.2</a> の <span class="math inline">\(\theta_j\)</span> と、定義 <a class="ref" href="part-stage.html#def:lower">1.0.10</a> の <span class="math inline">\(\Theta_1\)</span>）。</p>
 </div>
-<h3 id="zztok608zz-反復持ち上げと係数"><span class="secno" data-lv="2">3.2.2</span> 反復持ち上げと、係数</h3>
+<h3 id="zztok609zz-反復持ち上げと係数"><span class="secno" data-lv="2">3.2.2</span> 反復持ち上げと、係数</h3>
 <p><span class="anchor" id="sec:chaindef"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/UpperRow/ColumnLiftData.lean"><span class="src">New/ThetaLift/UpperRow/ColumnLiftData.lean</span></a>。</p>
 <div class="env def" data-num="3.2.2" id="sub:def:chain"><p class="env-head"><span class="env-name">定義 3.2.2</span><span class="env-title">（一本の持ち上げ、平行移動、反復持ち上げ）</span></p>
@@ -55,7 +55,7 @@
 <li><p>大きさのサブゴール（定理 <a class="ref" href="sec-connect.html#sub:thm:goalA">5.2.7</a>）で使うのは、<span class="math inline">\(\psi = 1\)</span> の (c) と (d) だけ。(d) は、値が類についての有限和に書けるため（部品 1）、(c) は、その和に三角不等式を当てるため。割り切れ方のサブゴール（定理 <a class="ref" href="sec-proofAb.html#thm:gaugechain">6.3.5</a>）で使うのは (a)、(b)、(d)：(b) は、和に超距離の不等式を当てるため、(a) は、一段の割り切れ方の評価に使う。</p></li>
 <li><p>「弱い」：<span class="math inline">\(\mathrm{Ch}_1\)</span>（定義 <a class="ref" href="sec-seesaw.html#def:composite">3.3.1</a> (5)）の元を、糊付けを展開して書き直すと、<span class="math inline">\(\mathrm{Ch}^{\mathrm{w}}\)</span> の元になる（定理 <a class="ref" href="sec-connect.html#sub:thm:glued">5.2.20</a> の証明）。</p></li>
 </ul>
-<h3 id="zztok628zz-部品-1値は行列の積の有限和"><span class="secno" data-lv="2">3.2.3</span> 部品 1：値は、行列の積の有限和</h3>
+<h3 id="zztok629zz-部品-1値は行列の積の有限和"><span class="secno" data-lv="2">3.2.3</span> 部品 1：値は、行列の積の有限和</h3>
 <p><span class="anchor" id="sec:part1"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/LevelForms.lean</span>、<span class="src">AutomorphicTheory/ThetaLift/Chains/LiftChains.lean</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/UpperRow/ColumnLiftData.lean"><span class="src">New/ThetaLift/UpperRow/ColumnLiftData.lean</span></a>。</p>
 <div class="env def" data-num="3.2.4" id="sub:def:classes"><p class="env-head"><span class="env-name">定義 3.2.4</span><span class="env-title">（類と、核の行列）</span></p>
