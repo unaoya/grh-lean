@@ -1966,6 +1966,29 @@ New/MainInequality/
 
 **まとめた時の注意。**(a) 下の層でビルドが落ちると、上の層のエラーが見えない。段 1 は、落ちる原因が import の付け替え漏れに限られるので、まとめてよい。段 2 は、層より大きくは、まとめない。(b) 途中で合流できないので、段 1 は、準備（対応表、置き場所の合わない宣言）を済ませてから、一気に行う。
 
+### 候補 145：定理 C を、「持ち上げの体積の下界」（族を取らない）と、積公式の当てはめ（主不等式の組み立て）に分ける（2026-12-03。人が決めた。送った。時期：第 2 波の後、LiftTower・MainProof を合わせる前。レーンは監視に任せる）
+
+**いまの形。**`integral_forms_long_of_targetIndexNorm_le`（`New/LowerBound/TheoremC.lean`）は、族 `y` と、その共体積 `c`、指数 `e p`（許されるすべてのひねりについて）、和 `δ` を仮定に取る。これは、定理 A(a)・A(b) の結論の写しである。証明の本体（約 120 行）は、`W = F 1 * Gram` に積公式を当てることで、`star_inequality` は、A・B の結論を代入するだけになっている。A と C が出会う所（積公式）が、定理 C の証明の中に隠れている。
+
+**直した形。**
+
+1. **定理 C（下界のまとまりの出口）：族 `y` を取らない。**持ち上げの体積の逆数 `F`（`normalizedChainVolumeReciprocal`）と、良いひねりの族 `θ` について、次の四つを、別々の宣言で述べる。
+   - (i) `F ϑ * D.targetLattice.volume ϑ = F 1 * D.targetLattice.volume 1`（いまの `hF`。`normalizedChainVolumeReciprocal_mul_chainDeterminant` から）。`F 1 ≠ 0`。
+   - (ii) 無限素点：`‖σ (F 1)‖ ≤ exp (chainReciprocalArchExponent D)`（いまの `hF_arch`）。
+   - (iii) 素点：`‖ι.iso (F (θ ι))‖ ≤ exp (chainReciprocalLocalExponent D ι.prime)`、`ι.prime.Coprime (θ ι).normQ`（いまの `hF_loc`）。
+   - (iv) 和：`chainReciprocalArchExponent D + ∑ p ∈ T, chainReciprocalLocalExponent D p ≤ D.targetDim * (m * liftDeterminantRatioLogError + chainDeterminantRatioScalarLogBound - mainAmount)`（いまの非公開の `chainReciprocalExponent_add_sum_le`）。
+   - あわせて、補助の形式の主張（張ること、`γ ϑ • Θ ϑ z` の整性、大きさ、`γ` の逆数の、素点ごとの上界と、その和）を、同じく族 `y` を取らない形で。
+2. **積公式の当てはめは、主不等式の組み立て（`New/MainInequality/`）へ。**族 `y`（A・B から）を補助の形式で基底に補い、`W` を作り、無限素点では A(a) と (ii)、素点 `ι` では A(b) と (iii)（`TwistedLattice.norm_padic_mul_det_gram_one_le_of_volume_mul_eq`）、`nonneg_of_norm_le_of_sum_mul_log_le`、(iv)。いまの `TheoremC.lean` の証明の本体を、ここへ移す。
+
+**決めること（レーンの案を、報告に）。**
+- `F` を、どう外に出すか。`F` は、比較作用素 `U`、行の基底、貼り合わせの格子 `L`、真空 `y₀`、主な組の逆数 `G` の選び方に依り、いまは、証明の中で、存在定理から取り出している。(a) 選び方を定義にして、`F` を定義にする（`code-quality.md` 7.3 の、存在より定義）、(b) 「`F` が在って、(i)〜(iv)」の存在の形、のどちらか。(a) を勧める。
+- 非公開の定義（`chainReciprocalArchExponent`、`liftReciprocalLocalExponent`、`chainReciprocalLocalExponent`、`auxiliaryScalarLocalExponent`）を公開にし、名前を、主張の数学で付け直す。素数ごとの数は、`code-quality.md` 7.3.2（素数の種類で分ける）に合わせて、ひねりの数（`ρ_p`、`π_p`、`d_p`）と、素数の和の項（`localPrimeSumTotal`）が見える形のままにする。
+- 定理 C という呼び名を、どちらに残すか（文書では、(i)〜(iv) の側を定理 C と呼ぶ予定）。
+
+**効き目。**定理 C が、条件つきの主張でなくなる（テータ持ち上げの塔についての定理として読める）。「許されるすべてのひねりについて」の仮定が、定理 C から消える（A(b) の結論の側にだけ残る）。A と C が出会う所が、組み立ての中に見える。五つの主定理の主張は、変わらない。
+
+**根拠。**メインが、`TheoremC.lean` の主張と証明を読んだ。四つの性質は、ほぼ、別々の補題として、もう在る。Lean では試していない。解説は `mainInequality.tex` の \S「積公式：一つの数 W を、二通りに測る」。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。

@@ -81,5 +81,23 @@
 <li><p><strong>二つの側をつなぐのは</strong>、「<span class="math inline">\(p\)</span> で許される」という条件（ひねりの導手が、<span class="math inline">\(p\)</span> とも、<span class="math inline">\(MN\)</span> とも素）と、非分裂の小さい素数での、素数の和の項（上界の側の <span class="math inline">\(\mathrm{gain}_p\)</span> と、下界の側の <span class="math inline">\(2k\,F(p)\log p\)</span> が、対になる）の二つである。どちらも、ひねりへの要求ではない。</p></li>
 </ul>
 </div>
+<div class="env ex" data-num="1.7.5" id="int:MI-product-plan"><p class="env-head"><span class="env-name">解釈 1.7.5</span><span class="env-title">（定理 C の形を、直す予定：積公式は、組み立てへ）</span></p>
+
+<p class="note">これは、Lean の今の形ではなく、直す予定の形である（候補 145。利用者の方針）。定理 C の部（<a class="ref" href="part-C.html#part:C">4</a>）は、今の Lean の形のままで書いてある。</p>
+<p>今の定理 C（定理 <a class="ref" href="sec-stateC.html#thm:C">4.1.4</a>）は、族 <span class="math inline">\(y\)</span> と、その共体積 <span class="math inline">\(c\)</span>、指数 <span class="math inline">\(e_p\)</span>、和 <span class="math inline">\(\delta\)</span> を、仮定に取る。これは、定理 A(a)・A(b) の結論の写しで、積公式に乗せるためだけにある。証明の本体は、積公式の当てはめで、主不等式の証明は、代入するだけになっている。上界と下界が出会う所が、定理 C の証明の中に隠れている。</p>
+<p>直した形では、二つに分ける。</p>
+<ul>
+<li><p><strong>定理 C：持ち上げの体積の下界。</strong>族 <span class="math inline">\(y\)</span> は、出てこない。<span class="math inline">\(F\)</span> と、良いひねりの族 <span class="math inline">\(\xi\)</span> について：</p>
+<ol class="ol-romanparen">
+<li><p><span class="math inline">\(F(\psi)\,\mathrm{vol}(\psi) = F(1)\,\mathrm{vol}(1)\)</span>、<span class="math inline">\(F(1) \ne 0\)</span>。</p></li>
+<li><p><span class="math inline">\(|\sigma(F(1))| \le e^{A_\infty}\quad(\forall\,\sigma)\)</span>。</p></li>
+<li><p><span class="math inline">\(p \nmid q_{\xi_\iota}\)</span>、<span class="math inline">\(\ |\iota(F(\xi_\iota))|_p \le e^{\mathrm{chain}_p}\quad(\forall\,\iota)\)</span>。</p></li>
+<li><p><span class="math inline">\(A_\infty + \sum_{p \in U}\mathrm{chain}_p \le d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{ch}} - \mathrm{main})\)</span>。</p></li>
+</ol>
+<p>それに、補助の形式の主張（張ること、整性、大きさ）。四つの性質は、Lean に、ほぼ、別々の補題として、もう在る（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainVolumeReciprocal.lean#L60"><code>normalizedChainVolumeReciprocal_mul_chainDeterminant</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainVolumeReciprocal.lean#L53"><code>normalizedChainVolumeReciprocal_one_ne_zero</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainVolumeReciprocal.lean#L102"><code>norm_map_normalizedChainVolumeReciprocal_one_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainVolumeReciprocal.lean#L112"><code>norm_padic_normalizedChainVolumeReciprocal_le</code></a> と、定理 C の証明の中の、非公開の和の補題）。</p></li>
+<li><p><strong>主不等式の組み立て：積公式は、ここで一度だけ。</strong>定理 A・B から族 <span class="math inline">\(y\)</span> を取り、補助の形式で基底に補い、<span class="math inline">\(W\)</span> を作る。無限素点では A(a) と (ii)、素点 <span class="math inline">\(\iota\)</span> では A(b) と (iii)、積公式、(iv)。</p></li>
+</ul>
+<p>こうすると、定理 C は、条件つきの主張でなくなり、テータ持ち上げの塔についての定理として読める。「<span class="math inline">\(p\)</span> で許される、すべてのひねりについて」という仮定は、定理 C から消えて、定理 A(b) の結論の側にだけ残る。上界と下界が出会う所は、組み立ての中に見える。直す時に決めることは、<span class="math inline">\(F\)</span> を、どう外に出すか（<span class="math inline">\(F\)</span> は、比較作用素や、貼り合わせの格子の選び方に依る。選び方を定義にして、<span class="math inline">\(F\)</span> を定義にするのがよい）である。</p>
+</div>
 
 <div class="pager"><span><a href="sec-MI-primes.html">← 1.6 三つの特別な素数</a></span><span><a href="sec-MI-primekinds.html">1.8 素数の種類：三つの側を、並べる →</a></span></div></main></div></body></html>

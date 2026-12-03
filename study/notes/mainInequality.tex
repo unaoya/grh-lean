@@ -879,6 +879,26 @@ $F$ & $F(1)$ の大きさ（式から） & $F(\xi_\iota)$ の大きさ $\mathrm{
 \end{itemize}
 \end{interpretation}
 
+\begin{interpretation}[定理 C の形を、直す予定：積公式は、組み立てへ]\label{int:MI-product-plan}
+\noindent\fbox{\parbox{0.96\linewidth}{\small これは、Lean の今の形ではなく、直す予定の形である（候補 145。利用者の方針）。定理 C の部（\ref{part:C}）は、今の Lean の形のままで書いてある。}}
+
+今の定理 C（定理~\ref{thm:C}）は、族 $y$ と、その共体積 $c$、指数 $e_p$、和 $\delta$ を、仮定に取る。これは、定理 A(a)・A(b) の結論の写しで、積公式に乗せるためだけにある。証明の本体は、積公式の当てはめで、主不等式の証明は、代入するだけになっている。上界と下界が出会う所が、定理 C の証明の中に隠れている。
+
+直した形では、二つに分ける。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{定理 C：持ち上げの体積の下界。}族 $y$ は、出てこない。$F$ と、良いひねりの族 $\xi$ について：
+  \begin{enumerate}[label=(\roman*),nosep]
+  \item $F(\psi)\,\mathrm{vol}(\psi) = F(1)\,\mathrm{vol}(1)$、$F(1) \ne 0$。
+  \item $|\sigma(F(1))| \le e^{A_\infty}\quad(\forall\,\sigma)$。
+  \item $p \nmid q_{\xi_\iota}$、$\ |\iota(F(\xi_\iota))|_p \le e^{\mathrm{chain}_p}\quad(\forall\,\iota)$。
+  \item $A_\infty + \sum_{p \in U}\mathrm{chain}_p \le d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{ch}} - \mathrm{main})$。
+  \end{enumerate}
+  それに、補助の形式の主張（張ること、整性、大きさ）。四つの性質は、Lean に、ほぼ、別々の補題として、もう在る（\lean{normalizedChainVolumeReciprocal_mul_chainDeterminant}、\lean{normalizedChainVolumeReciprocal_one_ne_zero}、\lean{norm_map_normalizedChainVolumeReciprocal_one_le}、\lean{norm_padic_normalizedChainVolumeReciprocal_le} と、定理 C の証明の中の、非公開の和の補題）。
+\item \textbf{主不等式の組み立て：積公式は、ここで一度だけ。}定理 A・B から族 $y$ を取り、補助の形式で基底に補い、$W$ を作る。無限素点では A(a) と (ii)、素点 $\iota$ では A(b) と (iii)、積公式、(iv)。
+\end{itemize}
+こうすると、定理 C は、条件つきの主張でなくなり、テータ持ち上げの塔についての定理として読める。「$p$ で許される、すべてのひねりについて」という仮定は、定理 C から消えて、定理 A(b) の結論の側にだけ残る。上界と下界が出会う所は、組み立ての中に見える。直す時に決めることは、$F$ を、どう外に出すか（$F$ は、比較作用素や、貼り合わせの格子の選び方に依る。選び方を定義にして、$F$ を定義にするのがよい）である。
+\end{interpretation}
+
 \subsection{素数の種類：三つの側を、並べる}\label{sec:MI-primekinds}
 
 素数ごとの評価は、三か所にある：上界の側（定理 A(b) の利得と損。\ref{sec:Ab-kinds}）、下界の側（良いひねりの費用。\ref{sec:C-kinds}）、素数の和。素数を、大きさと、性質で分けて、三つの側で何が起きるかを、並べる。大きさの順は $x < kt < x_1 < 2b < p_0, p_1 < p_N$ である（$kt \approx x^{10}$、$x_1 \ge x^{10^6}$、$b \ge x_1^{10^6}$、$p_i \approx b^{10}$、$p_N \approx b^{22m}$）。
