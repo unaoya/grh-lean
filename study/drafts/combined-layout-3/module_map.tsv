@@ -760,24 +760,24 @@ New.GoodTwists.LiftRepresentations.MainSummandWeights	K4	良いひねり	KeyTheo
 New.GoodTwists.LiftRepresentations.RowsAndColumnsFromLabels	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
 New.GoodTwists.LiftRepresentations.RowsFromEigensystems	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
 New.GoodTwists.LiftRepresentations.SelmerHypotheses	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
-New.GoodTwists.Lifting.CupOrthogonalityBounds	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
-New.GoodTwists.Lifting.CupProductBound	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
-New.GoodTwists.Lifting.CutExponentBounds	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
-New.GoodTwists.Lifting.CutLatticeBounds	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
-New.GoodTwists.Lifting.DeepConstantBounds	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
-New.GoodTwists.Lifting.DeepPoints	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
-New.GoodTwists.Lifting.ExponentLattices	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
-New.GoodTwists.Lifting.FewLowJumps	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
-New.GoodTwists.Lifting.HodgeExpansion	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
-New.GoodTwists.Lifting.IntegerWindows	K4	良いひねり	KeyTheorems（鍵になる定理）	同じフォルダの多数	KeyTheorems/GoodTwists
-New.GoodTwists.Lifting.KisinOrders	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
-New.GoodTwists.Lifting.LongGap	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
-New.GoodTwists.Lifting.SafeMoves	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
-New.GoodTwists.Lifting.ScaledCupPairing	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
-New.GoodTwists.Lifting.SidePoints	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
-New.GoodTwists.Lifting.TameChartData	K4	良いひねり	KeyTheorems（鍵になる定理）	同じフォルダの多数	KeyTheorems/GoodTwists
-New.GoodTwists.Lifting.TameChartRestriction	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
-New.GoodTwists.Lifting.TameCharts	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
+New.GoodTwists.Lifting.CupOrthogonalityBounds	19	p 進ホッジとガロア表現の定義	GaloisRepresentations（ガロア表現の理論）	人が決めた（2026-12-03）：中身は整な p 進ホッジ。使うのは Lib だけ、使われるのは良いひねりだけ	GaloisRepresentations/PadicHodge（Lifting の下位フォルダのまま）
+New.GoodTwists.Lifting.CupProductBound	19	p 進ホッジとガロア表現の定義	GaloisRepresentations（ガロア表現の理論）	人が決めた（2026-12-03）：中身は整な p 進ホッジ。使うのは Lib だけ、使われるのは良いひねりだけ	GaloisRepresentations/PadicHodge（Lifting の下位フォルダのまま）
+New.GoodTwists.Lifting.CutExponentBounds	19	p 進ホッジとガロア表現の定義	GaloisRepresentations（ガロア表現の理論）	人が決めた（2026-12-03）：中身は整な p 進ホッジ。使うのは Lib だけ、使われるのは良いひねりだけ	GaloisRepresentations/PadicHodge（Lifting の下位フォルダのまま）
+New.GoodTwists.Lifting.CutLatticeBounds	19	p 進ホッジとガロア表現の定義	GaloisRepresentations（ガロア表現の理論）	人が決めた（2026-12-03）：中身は整な p 進ホッジ。使うのは Lib だけ、使われるのは良いひねりだけ	GaloisRepresentations/PadicHodge（Lifting の下位フォルダのまま）
+New.GoodTwists.Lifting.DeepConstantBounds	19	p 進ホッジとガロア表現の定義	GaloisRepresentations（ガロア表現の理論）	人が決めた（2026-12-03）：中身は整な p 進ホッジ。使うのは Lib だけ、使われるのは良いひねりだけ	GaloisRepresentations/PadicHodge（Lifting の下位フォルダのまま）
+New.GoodTwists.Lifting.DeepPoints	19	p 進ホッジとガロア表現の定義	GaloisRepresentations（ガロア表現の理論）	人が決めた（2026-12-03）：中身は整な p 進ホッジ。使うのは Lib だけ、使われるのは良いひねりだけ	GaloisRepresentations/PadicHodge（Lifting の下位フォルダのまま）
+New.GoodTwists.Lifting.ExponentLattices	19	p 進ホッジとガロア表現の定義	GaloisRepresentations（ガロア表現の理論）	人が決めた（2026-12-03）：中身は整な p 進ホッジ。使うのは Lib だけ、使われるのは良いひねりだけ	GaloisRepresentations/PadicHodge（Lifting の下位フォルダのまま）
+New.GoodTwists.Lifting.FewLowJumps	19	p 進ホッジとガロア表現の定義	GaloisRepresentations（ガロア表現の理論）	人が決めた（2026-12-03）：中身は整な p 進ホッジ。使うのは Lib だけ、使われるのは良いひねりだけ	GaloisRepresentations/PadicHodge（Lifting の下位フォルダのまま）
+New.GoodTwists.Lifting.HodgeExpansion	19	p 進ホッジとガロア表現の定義	GaloisRepresentations（ガロア表現の理論）	人が決めた（2026-12-03）：中身は整な p 進ホッジ。使うのは Lib だけ、使われるのは良いひねりだけ	GaloisRepresentations/PadicHodge（Lifting の下位フォルダのまま）
+New.GoodTwists.Lifting.IntegerWindows	19	p 進ホッジとガロア表現の定義	GaloisRepresentations（ガロア表現の理論）	人が決めた（2026-12-03）：中身は整な p 進ホッジ。使うのは Lib だけ、使われるのは良いひねりだけ	GaloisRepresentations/PadicHodge（Lifting の下位フォルダのまま）
+New.GoodTwists.Lifting.KisinOrders	19	p 進ホッジとガロア表現の定義	GaloisRepresentations（ガロア表現の理論）	人が決めた（2026-12-03）：中身は整な p 進ホッジ。使うのは Lib だけ、使われるのは良いひねりだけ	GaloisRepresentations/PadicHodge（Lifting の下位フォルダのまま）
+New.GoodTwists.Lifting.LongGap	19	p 進ホッジとガロア表現の定義	GaloisRepresentations（ガロア表現の理論）	人が決めた（2026-12-03）：中身は整な p 進ホッジ。使うのは Lib だけ、使われるのは良いひねりだけ	GaloisRepresentations/PadicHodge（Lifting の下位フォルダのまま）
+New.GoodTwists.Lifting.SafeMoves	19	p 進ホッジとガロア表現の定義	GaloisRepresentations（ガロア表現の理論）	人が決めた（2026-12-03）：中身は整な p 進ホッジ。使うのは Lib だけ、使われるのは良いひねりだけ	GaloisRepresentations/PadicHodge（Lifting の下位フォルダのまま）
+New.GoodTwists.Lifting.ScaledCupPairing	19	p 進ホッジとガロア表現の定義	GaloisRepresentations（ガロア表現の理論）	人が決めた（2026-12-03）：中身は整な p 進ホッジ。使うのは Lib だけ、使われるのは良いひねりだけ	GaloisRepresentations/PadicHodge（Lifting の下位フォルダのまま）
+New.GoodTwists.Lifting.SidePoints	19	p 進ホッジとガロア表現の定義	GaloisRepresentations（ガロア表現の理論）	人が決めた（2026-12-03）：中身は整な p 進ホッジ。使うのは Lib だけ、使われるのは良いひねりだけ	GaloisRepresentations/PadicHodge（Lifting の下位フォルダのまま）
+New.GoodTwists.Lifting.TameChartData	19	p 進ホッジとガロア表現の定義	GaloisRepresentations（ガロア表現の理論）	人が決めた（2026-12-03）：中身は整な p 進ホッジ。使うのは Lib だけ、使われるのは良いひねりだけ	GaloisRepresentations/PadicHodge（Lifting の下位フォルダのまま）
+New.GoodTwists.Lifting.TameChartRestriction	19	p 進ホッジとガロア表現の定義	GaloisRepresentations（ガロア表現の理論）	人が決めた（2026-12-03）：中身は整な p 進ホッジ。使うのは Lib だけ、使われるのは良いひねりだけ	GaloisRepresentations/PadicHodge（Lifting の下位フォルダのまま）
+New.GoodTwists.Lifting.TameCharts	19	p 進ホッジとガロア表現の定義	GaloisRepresentations（ガロア表現の理論）	人が決めた（2026-12-03）：中身は整な p 進ホッジ。使うのは Lib だけ、使われるのは良いひねりだけ	GaloisRepresentations/PadicHodge（Lifting の下位フォルダのまま）
 New.GoodTwists.LocalLoss.Basic	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
 New.GoodTwists.LocalLoss.CrystallineCocycles	K4	良いひねり	KeyTheorems（鍵になる定理）	前の表	KeyTheorems/GoodTwists
 New.GoodTwists.LocalLoss.CrystallineRanks	K4	良いひねり	KeyTheorems（鍵になる定理）	同じフォルダの多数	KeyTheorems/GoodTwists

@@ -1998,6 +1998,12 @@ New/MainInequality/
 2. 案イ（主成分と指標の成分で、別々の上界を取る）は、いまは行わない。良いひねりの側を、素数の種類ごとに整理する時（`code-quality.md` 7.3.2）に、一緒に検討する。記録だけ。
 3. **第 1 波の良いひねりのフォルダ合わせは、候補 142 を待たずに、先に行ってよい。**142 は、その後、新しいフォルダと名前空間の上で行う。
 
+### 良いひねりの `Lifting` フォルダは、p 進ホッジの主題へ（2026-12-03。人が決めた。送った）
+
+第 1 波の報告で、良いひねりに「外の定義に付く補題」が多い（580）と分かった。数えると、`GoodTwists/Lifting`（18 ファイル、約 9,400 行、宣言 481）に固まっていて、名前空間 `New.Lift` の宣言が、このフォルダに 475、`Lib/PadicHodge`（Kisin、KummerCharts）に 489、と二つの主題に半分ずつ分かれている。中身は、整な p 進ホッジ理論（クマーの図とキシン加群の上で、結晶的なコサイクルのカップ積の直交を評価する。局所の損 $\lambda_p$ の評価の本体）で、保型形式も、ひねりも、セルマー群も出てこない。依存：使う先は `Lib` だけ（PadicHodge、General、ClassField、Cohomology）。使われるのは、良いひねりの `LocalLoss`・`LiftRepresentations`・`Denominators` だけ。
+
+決定：**`Lifting` は、`GaloisRepresentations/PadicHodge` へ移す**（下位フォルダ `Lifting` のまま）。第 2 波の段 1 の移動に入れる。対応表（`study/drafts/combined-layout-3/module_map.tsv`）の 18 行を直した。`LocalLoss` は、良いひねりに残す（リベの側の定義を使う宣言が在る。当てはめの側）。前の決定「`New/GoodTwists` は全部、鍵の定理へ」の、この一か所の変更。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
