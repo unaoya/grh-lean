@@ -679,7 +679,7 @@ $p_N$ 自身の条件 & 設定：$p_N \equiv 1 \bmod q_2^2$、$\pi_N\bar\pi_N = 
 
 \noindent\textbf{この部について。}\textbf{主不等式}の証明を書く部である。主不等式は、定理 A（上界）、定理 B（張ること）、定理 C（下界）を組み合わせて出る。この部は、その組み合わせ方だけを書く：どの入力から、どの誤差が来るか。どこで打ち消し合うか。最後に、データのどの大きさの条件で、つじつまが合うか。定理 A、定理 C は、それぞれの文書にある。定理 B は、線形代数と当てはめを、この部の \ref{sec:MI-spanning} に、ポアンカレ級数の部分を、ポアンカレ写像の部に書く。
 
-\noindent\textbf{並び。}前半（\ref{sec:MI-statement}〜\ref{sec:MI-assembly}）は議論：主不等式の主張、定理 A・B・C の主張、積公式の補題、入力の表、組み立て。後半（\ref{sec:MI-scales}〜\ref{sec:C-defissue}）は、説明と、考えている途中のこと。最初の \ref{sec:MI-scales} は、組み立てが使う、大きさの条件の表と、その読み方。定理 C の中の段（良いひねり、鎖の行列式、補助の形式、持ち上げ一本の費用）は、下の側の評価の部（\ref{part:C}）の先頭に置いた。
+\noindent\textbf{並び。}前半（\ref{sec:MI-statement}〜\ref{sec:MI-assembly}）は議論：主不等式の主張、抽象的な形（\ref{sec:MI-abstract}。書き手の案）、定理 A・B・C の主張、積公式の補題、入力の表、組み立て。後半（\ref{sec:MI-scales}〜\ref{sec:C-defissue}）は、説明と、考えている途中のこと。最初の \ref{sec:MI-scales} は、組み立てが使う、大きさの条件の表と、その読み方。定理 C の中の段（良いひねり、鎖の行列式、補助の形式、持ち上げ一本の費用）は、下の側の評価の部（\ref{part:C}）の先頭に置いた。
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261203-6}）のもの。
@@ -926,6 +926,97 @@ $\Phi_a$、$\Phi_b$ を、$a$ の素点、$b$ の素点の集合とすると
 \item \textbf{まとめ。}$a$、$f$、$b$ は、両辺で打ち消し合う、舞台の大きさである（証明が動くために、大きく取る）。評価の強さを決めるのは、$m$ だけ。だから、問題は、「$m$ を、$x$ に対して、どこまで大きく取れるか」になる。答えが $m \approx \sqrt{x}$（\ref{sec:MI-reading}）。
 \end{itemize}
 \end{interpretation}
+
+\subsection{抽象的な形：不等式が出る仕組み（案）}\label{sec:MI-abstract}
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{この節について。}主不等式の証明の骨組みを、保型形式もテータも出てこない、線形代数と積公式だけの主張として、取り出す案である。\textbf{書き手の案で、Lean に、この形の一つの定理があるわけではない}（部品は在る。\ref{sec:MI-abstract-lean}）。人（数学者）の意図とすり合わせるための、たたき台。定理環境は、Lean の主張に使う決まりなので、ここでは使わない。}}
+
+\subsubsection{設定}
+
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{空間と写像。}$V$ を複素ベクトル空間、$\dim V = d$ とする。$\mathrm{Tw}$ を集合（ひねり）、$1 \in \mathrm{Tw}$ とする。$\psi \in \mathrm{Tw}$ ごとに、内積の付いた複素ベクトル空間 $W_\psi$ と、線形写像 $F_\psi : V \to W_\psi$。
+\item \textbf{整な構造。}素数 $p$ と同型 $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ ごとに、$\mathcal{O}_\iota = \{x \in \mathbb{C} : |\iota(x)|_p \le 1\}$ の上の部分加群 $\Lambda_{\psi,\iota} \subset W_\psi$。$\bar\iota = \iota\circ(\text{複素共役})$ として、$\langle\Lambda_{\psi,\bar\iota}, \Lambda_{\psi,\iota}\rangle \subset \mathcal{O}_\iota$。
+\item \textbf{許されるひねり。}素数 $p$ と $\psi \in \mathrm{Tw}$ の間の関係「$\psi$ は $p$ で許される」。
+\item \textbf{無限素点。}$\sigma \in \mathrm{Aut}\,\mathbb{C}$ ごとに、$W_1$ の上の、共役のノルム $\|\cdot\|_\sigma$（内積の値に $\sigma$ を当てて測る）。
+\end{itemize}
+ここから決まる量：
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{体積}：$Z(\psi) = \det(F_\psi^{*}F_\psi)$。
+\item \textbf{指数}：$v = (v_1, \dots, v_d) \in V^d$ について、$N_{\iota,\psi}(v)$。$F_\psi v_i$ たちが、格子 $\Lambda_{\psi,\iota}$ に対して、どれだけ大きいかを測る数（座標の行列の、小行列式のノルムの最大。定義~\ref{def:index} の形）。
+\end{itemize}
+
+\subsubsection{主張（案）}
+
+実数 $M$、$E$、$\ell$ と、素数ごとの実数 $a_p$、$e_p$（有限個の $p$ を除いて $0$）について、次の五つを仮定する。
+\begin{center}\small
+\begin{tabular}{@{}p{0.07\linewidth}p{0.62\linewidth}p{0.23\linewidth}@{}}
+\toprule
+ & 仮定 & 素点 \\
+\midrule
+(H1) & 関数 $G : \mathrm{Tw} \to \mathbb{C}^\times$ があって、$G(\psi)\,Z(\psi) = G(1)\,Z(1)$（$\forall\,\psi$） & 等式 \\
+(H2) & $|\sigma(G(1))| \le e^{-d\cdot M + E}$（$\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}$） & 無限素点。体積の下界 \\
+(H3) & 各 $\iota$（$p$ の上）に、$p$ で許される $\xi_\iota \in \mathrm{Tw}$ があって、$|\iota(G(\xi_\iota))|_p \le p^{a_p}$ & 有限素点。良いひねり \\
+(H4) & $V$ の基底 $v_1, \dots, v_d$ があって、$\|F_1v_i\|_\sigma^2 \le e^{\ell}$（$\forall\,i$、$\forall\,\sigma$） & 無限素点。短いベクトル \\
+(H5) & 同じ基底について、$N_{\iota,\psi}(v) \le p^{e_p}$（$\forall\,\iota$、$p$ で許される $\forall\,\psi$） & 有限素点。指数 \\
+\bottomrule
+\end{tabular}
+\end{center}
+このとき
+\[
+  d\cdot M \;\le\; d\cdot\ell + E + \sum_p(2e_p + a_p)\log p .
+\]
+
+\textbf{証明の筋。}数 $H = G(1)\cdot\det\bigl(\langle F_1v_i, F_1v_k\rangle\bigr)$ を、二通りに測る。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{無限素点。}アダマールと (H4) で、行列式は $e^{d\ell}$ 以下。(H2) と合わせて $|\sigma(H)| \le e^{d\ell - dM + E}$。
+\item \textbf{素点 $\iota$。}グラム行列式は、体積と、基底の行列式の積なので、(H1) から $H = G(\xi_\iota)\cdot\det\bigl(\langle F_{\xi_\iota}v_i, F_{\xi_\iota}v_k\rangle\bigr)$ と書き直せる。$\bar\iota$ で整なものと $\iota$ で整なものの内積は整なので、(H5)（$\iota$ と $\bar\iota$ で）から、行列式は $p^{2e_p}$ 以下。(H3) と合わせて $|\iota(H)|_p \le p^{2e_p + a_p}$。
+\item \textbf{積公式。}$F_1$ が単射で、$v$ が基底なら、$H \ne 0$。$0$ でない数は、すべての素点での大きさの対数の和が $0$ 以上（補題~\ref{lem:C-rational}）：$0 \le (d\ell - dM + E) + \sum_p(2e_p + a_p)\log p$。
+\end{itemize}
+
+\subsubsection{知りたい量は、主張の外で出る}
+
+主張は、$M$ が何であるかを知らない。具体的な状況で、(H4) の $\ell$ が
+\[
+  \ell \;=\; M - R + \varepsilon
+\]
+の形（$R$ が知りたい量、$\varepsilon$ が誤差）になっていれば、結論の両辺から $d\cdot M$ が消えて
+\[
+  d\cdot R \;\le\; d\cdot\varepsilon + E + \sum_p(2e_p + a_p)\log p
+\]
+が出る。「体積の下界 (H2) と、長さの上界 (H4) に、同じ数 $M$ が出る」ことは、仕組みの側ではなく、具体的な入力の性質である。$M$ と $R$ を主張に入れない形にしたのは、何が一般の仕組みで、何が入力の性質かを、分けるためである（入れる形にもできる。打ち消しは、一行の引き算）。
+
+\subsubsection{具体的な入力との対応}
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.07\linewidth}p{0.45\linewidth}p{0.4\linewidth}@{}}
+\toprule
+ & 具体的には & 根拠 \\
+\midrule
+設定 & $V = \mathcal{T}$（目標の形式）、$F_\psi = \Theta_\psi$（ひねった、下の反復持ち上げ）、$W_\psi$ は $Y_m$ の上の形式、$\Lambda_{\psi,\iota}$ は $\iota$ で整な形式 & 定義~\ref{def:target}、\ref{def:lower} \\
+(H1) & 鎖の行列式の等式。$G$ は、$L$ 値の比などから、式で作る（$F$ と書いている関数） & ラリスの内積公式（等式）。\ref{sec:C-chain} \\
+(H2) & $G(1)$ の、無限素点での大きさ。$M = \mathrm{main}$ & jet の鋭さ（下の側） \\
+(H3) & 良いひねりの存在 & ガロア表現の側の議論。\ref{sec:C-goodtwists} \\
+(H4) & 短い形式が張る。$\ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G_{\mathrm{gain}} + \cdots$ & 定理 A(a) と定理 B。\textbf{上回り（シーソー）は、ここで使う} \\
+(H5) & 指数の評価 & 定理 A(b)。上回りは、ここでも使う \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{上の列（補助の空間 $V'$、$W'$ と、四角形 $F\circ P = R\circ F'$）は、主張には現れない。}(H4)、(H5) を示すための道具である。主張は、下の列だけで述べられ、上の列は、仮定を満たす証明の中にだけ出る。
+
+\subsubsection{調整が要る所}
+
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{基底が $d$ 本に足りない。}実際に取れるのは $n \ge (1 - 4/b^2)\,d$ 本である。(H4)、(H5) を $n$ 本で仮定し、残り $d - n$ 本を、補助のベクトル $z_i$ と、スカラー $\gamma(\xi)$（$\gamma(\xi)F_\xi z_i$ が整）で補う形にする。費用が、結論に足される。今の Lean の補題（補題~\ref{lem:C-product}）が、この形である。
+\item \textbf{利得の打ち消し。}$\ell$ の中の $+2G_{\mathrm{gain}}$ と、$e_p$ の中の $-g_p$ の打ち消しは、主張の外（入力の側）である。
+\item \textbf{(H5) は、すべての許されるひねりについての仮定。}証明が使うのは、$\iota$ ごとに、(H3) の $\xi_\iota$ 一つでの値だけである。(H3) の $\xi_\iota$ を先に決めて、(H5) を、その $\xi_\iota$ についてだけ仮定する形にもできる。その場合、(H3) と (H5) が、同じひねりの族を共有する。
+\end{itemize}
+
+\subsubsection{Lean に在るもの、無いもの}\label{sec:MI-abstract-lean}
+
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{在る。}ひねり付きの格子の構造（\lean{TwistedLattice}。上の設定に、ほぼ当たる）。一つの $\iota$ での評価（補題~\ref{lem:C-product}。(H1)、(H3)、(H5) から $|\iota(H)|_p$ を抑える）。積公式の補題（補題~\ref{lem:C-rational}）。
+\item \textbf{無い。}(H1)〜(H5) から結論を出す、一つの定理。今は、定理 C の証明と、主不等式の証明に、分かれて入っている。定理 C を、体積の下界（(H1)、(H2)、(H3) の出口）と、積公式での組み立てに分ける予定（解釈~\ref{int:MI-product-plan}）は、この形に合わせることである。
+\end{itemize}
 
 \subsection{二つの定理}\label{sec:statements}
 
