@@ -4575,6 +4575,58 @@ Lean の主張は、添字の集合を $I \cong \mathrm{Exp} \times H$ と一般
 \item \textbf{確かさ。}定義と定理の主張は、Lean の定義と主張を読んで書いた。読んでいない所は、その場に書く。
 \end{itemize}
 
+\subsection{全体の流れ：同じ内積公式を、二回、逆の向きに使う}\label{sec:C-flow}\label{int:MI-m-lower}
+
+\noindent この節と、段 (1)〜(6) の節は、人（数学者）とのやり取りで整理した、下の側の全体の捉え方を、そのまま、この部の骨組みにしたものである（もとは、一つの解釈だった）。定理環境は使わず、Lean の宣言は、文の中に引く。Lean の形の主張は、それぞれの段の後の節にある。
+
+下界（定理 C）が知りたいのは、下の列全体の体積 $\det(\Theta_\psi^*\Theta_\psi)$ である。$\Theta_\psi$ は、$\psi$ でひねった下の列（目標の形式 $\mathcal{T}$ から、$Y_m$ の上の形式へ）。$d = \dim\mathcal{T}$。公式は、一つの $\psi$ について述べる（素数ごとに $\psi$ を変えるのは、公式を使う段になってから）。主張は Lean の本文を読んだ。証明は読んでいない。
+
+
+\smallskip\noindent\fbox{\parbox{0.96\linewidth}{\textbf{仕組みの芯：同じ内積公式を、二回、逆の向きに使う。}
+\[
+  \underbrace{\text{下の列の体積}}_{\text{定値でない空間。直接は測れない}}
+  \;\xrightarrow{\ \text{内積公式}\ }\; \underbrace{L\text{ 値の積}}_{\text{仲立ち}}
+  \;\xleftarrow{\ \text{同じ内積公式}\ }\; \underbrace{\text{小さい持ち上げのノルム}}_{U(1) \to \text{定値の } U(2z)\text{。jet で測れる}}
+\]
+内積公式は、ラリスの内積公式（\lean{SiegelWeil.IsSharp.petersson_lift_eq_integral}。\texttt{Lib}、既知）：テータ持ち上げ $\Theta$ について、$\langle\Theta y', \Theta y\rangle$ は、もとの内積に、$L$ 関数のオイラー積になる級数を作用させたものに等しい。一回目は、下の列の一段に当てて、体積を $L$ 値に落とす（下の (3)、(4)）。二回目は、いちばん小さい場合（$U(1)$ の上の定数関数 $1$ の持ち上げ）に当てて、同じ $L$ 値を、具体的な形式のノルムとして書く（下の (5)）。$L$ 値は、両方の公式に出るので、消すと、「大きい持ち上げの体積」が「小さい持ち上げのノルムたちの積」になる。小さい持ち上げは、定値の群の上にあり、重さの図形が一行だけなので、上の列と同じ道具（jet の大きさ $s_\infty$ と、素数の和 $s_{\mathrm{fin}}$）で測れる（下の (6)）。\textbf{ここまでは等式。}最後の、jet を数で抑える所だけが不等式で、上の列とは、向きが逆になる（下の「どこまでが等式で…」）。}}\smallskip
+
+
+\textbf{書き換えの鎖と、出てくるテータ持ち上げ。}上の (1)〜(6) を、一列に並べると：
+\[
+  \Theta^*\Theta \;\to\; \prod_jR_j^{Y_0} \;\to\; \prod_j\det R_j^{W_j} \;\to\; \prod_j\underbrace{\det(u_j^*u_j)}_{\text{別の体積}} \;\to\; L\text{ 値の積} \;\to\; \prod\|\varphi_{\nu, z}\|^2 \;\to\; \text{jet}.
+\]
+書き換えのたびに、別のテータ持ち上げ（別の空間の組）に移る。下界だけで、四種類ある。
+\begin{center}\small
+\begin{tabular}{@{}p{0.2\linewidth}p{0.36\linewidth}p{0.36\linewidth}@{}}
+\toprule
+持ち上げ & どこから、どこへ & 役目 \\
+\midrule
+下の列 & $Y_{j-1} \to Y_j$（定値でない空間を通る） & 体積を知りたい相手 \\
+一本の持ち上げ $u_j$ & $W_j \to V_j$（行き先が定値） & $R_j$ を、体積として実現する（(3)） \\
+運ぶ形式 & 負の定値の空間 $I_m^- \to S$ & 比較作用素の中で、ひねりを、数に押し込める（(4)） \\
+階数 $1$ の持ち上げ $\varphi_{\nu, z}$ & $U(1) \to$ 定値の $U(2z)$ & $L$ 値を、測れる形式のノルムにする（(5)） \\
+\bottomrule
+\end{tabular}
+\end{center}
+（上界の側には、上の列 $X_j \to X_{j+1}$ がある。定値の空間だけを通る。）
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{ノルムや $L$ 値を、等式で結ぶ道具は、内積公式しかない。}二つの量を結ぶたびに、公式が成り立つ空間の組に移る。だから、書き換えのたびに、持ち上げをし直すことになる。
+\item \textbf{測れるのは、定値の群の上だけである。}定値の群の上の形式は、有限個の点の上の値で決まり、整性も、大きさも、直接扱える。だから、毎回の移り先は、\textbf{行き先が定値になる組}である：$W_j \to V_j$ も、$U(1) \to U(2z)$ も、そうなっている。$W_j$ が、$Y_0$ と同じ階数で、符号だけ違う空間なのは、行き先 $V_j$ を定値にするためである。
+\item 全体としては、\textbf{知りたい量（定値でない空間を通る持ち上げの体積）を、定値の空間の上の、小さい持ち上げのノルムたちの積に、内積公式を何度も使って書き直す}構成である。
+\end{itemize}
+
+\textbf{どこまでが等式で、どこからが不等式か。}(1)〜(5) の書き換えは、どれも\textbf{等式}である（定数 $C$、$C_j$、$A_j$ などは、値の分からないものもあるが、ひねりによらないので、$F(\psi)\,\mathrm{vol}(\psi) = F(1)\,\mathrm{vol}(1)$ の形にすると消える）。体積と、小さい持ち上げのノルムの積の関係は、等式。\textbf{不等式になるのは、その先}：jet の大きさと割り切れを、数 $s_\infty$、$s_{\mathrm{fin}}$ で抑える所（(6)）、比較作用素の行列式の大きさ、ひねった量の $p$ 進の大きさ（良いひねり）。上界の側も、同じ作りである：シーソーの書き換えは等式で、jet の行列の成分を抑える所が不等式。
+
+\textbf{不等式の向きは、二つの側で、逆である。}
+\begin{itemize}[leftmargin=*,nosep]
+\item 上界の側が要るのは、jet が「大きすぎない」（$\exp(s_\infty)$ 以下）、「十分割り切れる」（$s_{\mathrm{fin}}$ 以上）。上からの評価。
+\item 下界の側が、積公式に乗せるのは、体積の\textbf{逆数} $F$ である。だから、$F$ の上界、つまり、ノルムの\textbf{下界}が要る。無限素点では、主な組の逆数が $\exp\bigl(\cdots - \sum_\tau s_\infty(\kappa(\tau)) + \cdots\bigr)$ 以下（\lean{norm_map_normalizedMainPairReciprocal_one_le}）：ノルムが、$\exp(\sum s_\infty)$ の程度まで、実際に大きい。素点 $\iota$ では、逆数の $p$ 進の大きさが、素数の和の項 $F(p)$ の分まで：$s_{\mathrm{fin}}$ より余計には、割り切れない。
+\item この逆向きの評価は、jet の評価の\textbf{鋭さ}（上界が、実際に達成されること）から来る。jet の評価のフォルダは、大きさ・割り切れ・鋭さの三つに分かれている（\src{New/JetEstimates/}）。下の側では、試験の形式を取り、小さい持ち上げとの内積で、ノルムを下から抑える。その係数の評価に、鋭さを使う（注釈による。既知の結果として、一つの曲線の場合の Bannai–Kobayashi などが挙がっている）。
+\item \textbf{$\mathrm{main}$ が消えるのは、上の側の上界と、下の側の下界が、同じ式 $s_\infty - s_{\mathrm{fin}}$ で与えられるからである。}同じ対象が出るから自動的に、ではない。等式で運べるのは、小さい持ち上げのノルムまでで、最後の一歩は、両側とも不等式。鋭さが、二つをつなぐ。ずれの分（下の側では $\tfrac{fm}{k}b + 3x^{34}$、$x^{33} + 8f$ など）が、誤差 $E_{\mathrm{lift}}$ に入る。
+\end{itemize}
+
+\textbf{なぜ、二段にするか。}定値でない群の上の持ち上げ（下の列）は、直接は扱えない。内積公式で、階数 $1$ の対象（指標と、その $L$ 値）に落とす。$L$ 値のままでは、無限素点での大きさも、$p$ 進の大きさも、測れないので、もう一度、内積公式で、定値の群の上の形式のノルムに上げ直す。「定値でない世界 $\to$ $L$ 値 $\to$ 定値の世界」と回って、最後は、上の列と同じ道具で評価する。$L$ 値を「代数的な部分 $\times$ 周期の冪」に分け、代数的な部分を、持ち上げのノルムとして実現する、という型である（Lean の注釈が挙げる文献：Prasanna 2006、Coates–Liang–Sujatha 2010、Y.-S. Lee 2024。中身は確かめていない）。
+
 \subsection{補助の空間}\label{sec:C-auxspaces}
 
 \begin{definition}[補助の空間 $W_j$、$V_j$]\label{def:C-auxspaces}
@@ -4596,6 +4648,25 @@ $V_j$ & $\dim V_j = r + t$ & $(r + t,\ 0)$。定値 \\
 \end{enumerate}
 \end{definition}
 $W_j$ は、$Y$ の列の空間ではない。$Y_0$ と同じ階数 $r$ で、符号の違う空間である。負の個数 $m - j$ は、$j$ が進むごとに、一つずつ減る。下界で、$j$ 本目の持ち上げの体積を計算するのに使う（解釈~\ref{int:MI-m-lower}）。
+
+\subsection{段 (1)〜(3)：体積を、一本ずつの持ち上げの体積に分ける}\label{sec:C-steps123}
+
+\noindent\textbf{(1)}\ \textbf{一本ずつに分ける}（三角形。\texttt{exists\_adjoint\_chain\_comp\_eq\_smul\_rallisProduct}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ClassField.HasAbsUpToNormPower.norm_div_eq}、\lean{New.Data.chainDeterminant_eq_pow_mul_prod_liftDeterminant_of_target_ne_zero}））：
+\[
+  \Theta_\psi^*\Theta_\psi \;=\; c(\psi)\cdot c_Q^{\,m}\cdot R_1^{Y_0}R_2^{Y_0}\cdots R_m^{Y_0} .
+\]
+$R_j^{V}$ は、ラリスの公式の級数が定める作用素で、階数 $r$ の空間 $V$ ごとに、$V$ の上の良い形式の空間の\textbf{自己準同型}を与える（\lean{rallisOnGood}。一つの式が、どの空間の上の形式にも作用素を定める）。ここでは $V = Y_0$（$Y_0$ の上の良い形式が、$\mathcal{T}$）。定数は二つ：$c_Q = (\mathrm{N}Q)^{rt}\prod_{w \in Q}\prod_{t < i \le t + r}(1 - q_w^{-i})$（式。$Q$ は $\psi$ の導手の素点）と、$c(\psi)$（存在で与えられ、大きさだけ分かる：$|c(\psi)| = C\,(\mathrm{N}Q)^{e/2}\prod_{i < j}\rho_{ij}(\psi)$。$C > 0$、$e \in \mathbb{Z}$ は $\psi$ によらない。$\rho_{ij}$ は、$i$ 本目と $j$ 本目の持ち上げの指標の商の、$L$ 値の比）。\textbf{この定数は、誤差に効く}：体積の比では $C$ が消え、$\bigl((\mathrm{N}Q)^{e/2}\prod\rho_{ij}\bigr)^{d}$ が残る。その逆数の、$\iota$ での大きさの対数を、素数について足したものが、定理 C の $d\,E_{\mathrm{scal}}$ である。
+
+\noindent\textbf{(2)}\ \textbf{$Y_0$ から $W_j$ へ移す}（\lean{finrank_goodForm_inf_eigenPart_eq}）：$R_j$ は、ヘッケ作用素として働くので、固有値の系 $q$（ほとんどすべての有限素点でのヘッケ作用素の固有値を、並べたもの）を持つ形式には、$q$ だけで決まる数 $\lambda_j(q)$ を掛ける。だから $\det R_j^{V} = \prod_q\lambda_j(q)^{\dim(V\text{ の上の良い形式で、固有値の系が } q \text{ のもの})}$。この次元は、符号の違う二つの空間 $Y_0$ と $W_j$ で、同じである。したがって $\det R_j^{Y_0} = \det R_j^{W_j}$。
+
+\noindent\textbf{(3)}\ \textbf{$W_j$ の上では、$R_j$ が、持ち上げの体積になる}（ラリスの内積公式の、\textbf{一回目}。\lean{adjoint_singleLift_comp_eq}、\texttt{normDet\_goodLift\_sq\_eq}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{MatrixAlgebra.normDet_sq_eq_pow_mul_det_of_inner_eq_smul}））：$u_j$ を、$W_j$ の上の形式から、定値の空間 $V_j$ の上の形式への持ち上げとすると
+\[
+  u_j^*u_j = A_j\,c_Q\,R_j^{W_j},\qquad Z_j(\psi) := \det\bigl(u_j^*u_j|_{\text{良い形式}}\bigr) = (A_jc_Q)^{d}\det R_j^{Y_0}
+\]
+（$A_j \ne 0$ は $\psi$ によらない）。$W_j$ を使う理由は、ここにある：$Y_0$ の上では、$R_j$ を、定値の空間への持ち上げの $u^*u$ として書く手段が無い。(1)〜(3) を合わせたものが、Lean の一つの補題である（\texttt{exists\_chainDeterminant\_eq\_pow\_mul\_prod\_liftDeterminant}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.normDet_sq_eq_mul_prod_of_rallis}、\lean{New.Data.chainDeterminant_eq_pow_mul_prod_liftDeterminant_of_target_ne_zero}）。印 \texttt{snap-20261203-1} から、比の形でなく、$Z(\psi)$ そのものの等式で述べてある：補題~\ref{lem:C-chaineq}）：
+\[
+  \det(\Theta_\psi^*\Theta_\psi) = \Bigl(C\,(\mathrm{N}Q)^{e/2}\prod_{i<j}\rho_{ij}(\psi)\Bigr)^{d}\prod_{j=1}^{m}Z_j(\psi^j) .
+\]
 
 \subsection{鎖の行列式}\label{sec:C-chain}
 
@@ -4647,6 +4718,123 @@ $e$、$(F_j)$ から定義~\ref{def:C-F} で作った $F$ について：
 すべての $\psi \in \mathrm{Tw}^{(m)}$ について、$\Theta_\psi : \mathcal{T} \to \mathcal{A}(Y_m)$ は単射である。
 \end{lemma}
 
+\subsection{段 (4)：比較作用素。$Z_j$ の比を、$L$ 値の比に直す}\label{sec:C-comparison}
+
+\noindent\textbf{(4)}\ \textbf{$Z_j$ の比を、$L$ 値の比に直す}（比較作用素。\texttt{IsComparisonOperator.comparisonDet\_spec}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{MatrixAlgebra.normDet_sq_mul_det_compression_of_inner_eq_smul}、\lean{New.Data.comparisonOp_isOrthogonalToFalseLifts}、\lean{New.Data.comparisonOp_pairing}））：比較作用素 $U_\psi$ は、$V_j$ の上の形式の空間の\textbf{自己準同型}である。持ち上げ $u_{j,\psi}$ の像（$V_j$ の上の形式の空間の中の、$d$ 次元の部分空間）への射影と制限を $\mathrm{pr}\,U_\psi$ とすると
+\[
+  Z_j(\psi)\cdot\det(\mathrm{pr}\,U_\psi) = C_j\Bigl(\frac{\Gamma_j(\psi)}{\Gamma_j(1)}\Bigr)^{d},\qquad\text{したがって}\qquad \frac{Z_j(1)}{Z_j(\psi)} = \frac{\det(\mathrm{pr}\,U_\psi)}{\det(\mathrm{pr}\,U_1)}\cdot\Bigl(\frac{\Gamma_j(\psi)}{\Gamma_j(1)}\Bigr)^{-d}
+\]
+（$C_j \ne 0$ は $\psi$ によらない。$\Gamma_j$ は、$L$ 値の積）。$Z_j$ の比が、比較作用素の行列式の比と、$L$ 値の積の比に分かれる。もとになる性質は、$\langle u_\psi y', U_\psi u_\psi y\rangle = \tfrac{\Gamma_j(\psi)}{\Gamma_j(1)}\langle y', U^\circ y\rangle$（$U^\circ$ は、$\psi$ によらない正定値の作用素）。
+
+\textbf{(4) の補足：射影と、その分母。}持ち上げ $u_{j,\psi}$ の像を $\mathcal{Z}$（$V_j$ の上の形式の空間の中の、$d$ 次元の部分空間）、$\mathrm{pr}$ を、$\mathcal{Z}$ への直交射影（内積は、ペテルソン内積）とする。$\mathrm{pr}\,U_\psi$ は、$\mathcal{Z}$ の元に $U_\psi$ を当ててから、$\mathrm{pr}$ で $\mathcal{Z}$ に戻したもの（\texttt{liftCompression}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{New.Data.comparisonOp_isOrthogonalToFalseLifts}、\lean{New.Data.comparisonOp_pairing}））。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{なぜ射影が出るか。}性質の式 $\langle u_\psi y', U_\psi u_\psi y\rangle = \cdots$ は、$U_\psi(u_\psi y)$ を、$\mathcal{Z}$ の元と内積している。$\mathcal{Z}$ の元との内積は、$\mathcal{Z}$ への射影にしかよらない。だから、行列式を取ると、$U_\psi$ そのものではなく、$\mathrm{pr}\,U_\psi$ の行列式が出る。
+\item \textbf{なぜ分母が問題か。}$U_\psi$ は、整な形式を、整な形式に移す。しかし、直交射影 $\mathrm{pr}$ は、複素数の上の内積で定めたもので、整な形式を移すと、$p$ の分母が出うる。だから、$\det(\mathrm{pr}\,U_\psi)$ が、$p$ 進で大きくなりうる。
+\item \textbf{良いひねりの条件 (ウ) の使われ方}（\texttt{IsComparisonOperator.norm\_padic\_det\_liftCompression\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.DescentPair.norm_padic_det_compressToRange_le}、\lean{New.Data.comparisonOp_isOrthogonalToFalseLifts}、\lean{New.Data.comparisonOp_pairing}）。注釈による）：$\mathcal{Z}$ の上の作用素 $\Lambda$ で、$|\iota(\det\Lambda)|_p \ge e^{-dr\beta}$、かつ、整で偽の持ち上げに直交する $y$ について $\Lambda(\mathrm{pr}\,y)$ が整、となるものがある。$U_\psi$ は、持ち上げを、偽の持ち上げに直交する整な形式に移すので、$\Lambda\,\mathrm{pr}\,U_\psi$ は、整な持ち上げを整な持ち上げに移し、$|\det(\Lambda\,\mathrm{pr}\,U_\psi)|_p \le 1$。したがって $|\det(\mathrm{pr}\,U_\psi)|_p \le e^{dr\beta}$。比較作用素の性質に、「偽の持ち上げに直交する形式に移す」が入っているのは、この仮定に合わせるためである。
+\item ガロア表現の側への言い換え（射影の分母は、セルマー群の長さで抑える。$L$ 値の比は、群環の元の値に等しい）は、定理 C の部の \ref{sec:C-bridge} に書く。
+\end{itemize}
+
+\textbf{比較作用素の作り。}$V_j$（定値、階数 $r + t$）を、$V'' \oplus V^{\circ}$ と分ける。$V''$ の添字は、$W_j$ の添字（$r$ 個）、詰め物（$3m$ 個）、定値の空間 $W^\flat$（$6m + 1$ 個）。$V^{\circ}$ は、残りの $t - 9m - 1$ 個。$U_\psi = n_{\mathrm{GL}}\cdot\mathrm{hk}^2\cdot\mathrm{glue}_\psi\circ\mathrm{glue}_\psi^*$（$\mathrm{glue}$ は、小さい空間の上の形式を、貼り合わせる写像）。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{詰め物}：$W_j$ に、負の空間 $I_j^-$（階数 $j$）と、正の空間 $I_{3m - j}$ を足す。負の個数は $(m - j) + j = m$ で、$j$ によらない。$W' = W_j \oplus(\text{詰め物})\oplus W^\flat$ と置く。
+\item \textbf{空間 $S$（符号 $(2m, m)$、階数 $3m$）の役目}：$S$ は、$W'$ と対になる空間である。$U(S)$ の上の、決まった形式（「運ぶ形式」。負の定値の空間 $I_m^-$ からの、テータ持ち上げ。\lean{carrierForm}）を、$S$ と $W'$ の対のテータ核で積分して、$U(W_j)$ の上の、\textbf{ひねりによらない}関数を作る（\lean{traceDatumCarrierPeriod}）。貼り合わせの相手として出てくる、ひねった量（一つ目の因子の級数）は、この関数の定数倍 $c'^{-1}_\psi$ である。こうして、ひねり $\psi$ が、数 $c'_\psi$ だけに押し込められる。$|c'_\psi|^{-2}$ が、$L$ 値の積 $\Gamma_j(\psi)$ の定数倍であること（性質の式の $\Gamma_j(\psi)/\Gamma_j(1)$）は、\textbf{交換の恒等式}を三回使って示す（注釈による）。
+\item \textbf{分母}：貼り合わせるとき、$V''$ の中の、$S$ の添字に当たる $3m$ 個の基底ベクトルを、レベル $M$ で割ったものを使う。形式の値は、ヤング図形の表現のベクトル（多項式）なので、基底を $M$ で割ると、値に $M$ の冪の分母が出る。その冪は
+\[
+  \sum_{\tau}\Bigl(3m\cdot\#\{\text{正の側のヤング図形の列}\} + \mathrm{rk}\,V^{\circ}\cdot\#\{\text{負の側の列}\}\Bigr)
+\]
+（\lean{DividedSplitting.denominatorExponent}）で、主な項は $3m\cdot f\cdot b$ の程度。分母を払うと、作用素は、すべての素数で整になり、その代わりに、無限素点でのノルムが、$M$ の冪だけ大きくなる。これが、「$U_1$ は、すべての $\sigma$ で、ノルムを高々 $\exp(3fmb(\log b)^2)$ 倍にする」の中身である（丸める前は、$f\,m\,b\log M$ の定数倍）。
+\end{itemize}
+
+\paragraph{偽の持ち上げ。}\label{sec:C-false}比較作用素は、持ち上げを、偽の持ち上げに直交する、整な形式に移す（上の、条件 (ウ) の使われ方）。良い型の形式が、偽の持ち上げに直交することは、良い型のラベルの条件から出る（解釈~\ref{int:MI-parameters} の、$\omega$ の位数の所）。出口の主張は、これから書く。
+
+\subsection{段 (5)：$L$ 値を、小さい持ち上げのノルムに戻す}\label{sec:C-step5}
+
+\noindent\textbf{(5)}\ \textbf{$L$ 値を、小さい持ち上げのノルムに戻す}（ラリスの内積公式の、\textbf{二回目}。\texttt{heckeValueRatioFactors\_spec}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{New.Data.heckeValueProd_eq_mul_prod_ratio_sq}、\lean{New.Data.two_mul_card_heckeMainIndices}、\lean{New.Data.card_lowerExchangeRatioIndices}）、\lean{LValueData.inner_thetaLift_constForm_self}、\lean{CriticalPair.normalizedPairLift}、\lean{CriticalPair.algPart}。注釈と主張による）。
+  \begin{itemize}[nosep]
+  \item \textbf{どの $L$ 関数か。}CM 体 $E$ のヘッケ $L$ 関数。指標 $\nu$ は $U(1)(\mathbb{A})$ の指標（重さ $-c$、$z \le c(v) \le 4b$）、点は整数 $z$（$1 \le z \le t$）。組 $(\nu, z)$ を、臨界の組と呼ぶ。レベルの素点（と、ひねりの導手 $Q$）でのオイラー因子は、除く。
+  \item \textbf{$\Gamma_j$ の中身。}$L$ 値の積の比は、臨界の組の比 $\varrho$（定義~\ref{def:C-lratio}）の積に分かれる：
+  \[
+    \frac{\Gamma_j(\psi)}{\Gamma_j(1)} \;=\; (\mathrm{N}Q)^{e_j}\Bigl(\prod_{a}\varrho(\text{主な組}_a;\ \psi)\cdot\prod_{b}\varrho(\text{分岐した組}_b;\ \psi, s_b)\Bigr)^{2},
+  \]
+  主な組は $k/2$ 個、分岐した組は $5m$ 個。
+  \item \textbf{戻し方。}臨界の組 $(\nu, z)$ ごとに、指標 $\nu\psi$ を、$U(1)$ から、定値の $U(2z)$ へ、テータで持ち上げる。その形式 $\varphi$ のノルムの二乗が、$L$ 値の、明示的な定数倍になる（内積公式を、定数関数 $1$ に当てたもの）：$\|\varphi\|^2 = (\text{定数})\cdot|L^{MQ}(z, (\nu\psi)^{-1})|$。$\varphi$ は、定値の群の上の形式で、有限個の点の上の値で決まる。$\|\varphi\|^2/(\mathrm{N}Q)^{2z - 1}$ を、代数的な部分と呼ぶ。
+  \end{itemize}
+
+\subsection{ヘッケ値の比}\label{sec:C-hecke}
+
+主な組の $L$ 値の比に掛ける数 $G$。jet の評価の、ちょうどの値（無限素点）と、割り切れ方の上界（有限素点）が入る所である。
+
+\begin{definition}[主な組の、正規化した逆数 $G$]\label{def:C-G}
+\leanhead{\lean{untwistedNormMultiplier}、\lean{mainPairTestCoefficient}、\lean{normalizedMainPairReciprocal}}{New/LowerBound/HeckeValues/UntwistedPairNorm.lean:117、New/LowerBound/HeckeValues/TestFormPairings.lean:768、New/LowerBound/HeckeValues/MainPairReciprocal.lean:68}
+$(\nu, z)$ を、$j$ についての主な組、$(\nu', z)$ を、同じ階数で、空の行を持つ組（\lean{mainPairEmptyRow}）、$c_0 \in \mathbb{C}$ とする。$\vartheta \in \mathrm{Tw}$ について、$\varphi_\vartheta$ を、主な組の、ひねり $\vartheta$ での、正規化した持ち上げ（\lean{CriticalPair.normalizedPairLift}）として
+\[
+  G(\vartheta) \;=\; q_\vartheta^{\,n_z - 1}\cdot\frac{A\cdot c_0\,\bar{c}_0}{\|\varphi_\vartheta\|^{2}},
+\]
+$A$ は、空の行を持つ組の、ひねらない値の、整な代数的部分（\lean{integralAlgebraicPart}）、$n_z$ は、組の階数の添字の集合（\lean{RankOneIndex}）の元の数。ひねらない値は
+\[
+  G(1) \;=\; \mu\cdot c_0\,\bar{c}_0,\qquad \mu = \frac{A}{\|\varphi_1\|^{2}}
+\]
+（$\mu$ が \lean{untwistedNormMultiplier}）。定理 C は、$c_0$ として、試験形式との対の係数（\lean{mainPairTestCoefficient}。存在定理から選んだ数）を取る。
+\end{definition}
+
+\begin{lemma}[$G$ の三つの性質]\label{lem:C-G}
+\leanhead{\lean{normalizedMainPairReciprocal_mul_ratio}、\lean{norm_map_normalizedMainPairReciprocal_one_le}、\lean{norm_padic_normalizedMainPairReciprocal_le}}{New/LowerBound/HeckeValues/MainPairReciprocal.lean:86、New/LowerBound/HeckeValues/MainPairReciprocal.lean:113、New/LowerBound/HeckeValues/MainPairReciprocal.lean:128}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{等式。}すべての $\vartheta \in \mathrm{Tw}$ で $G(\vartheta)\cdot\varrho(\nu, z; \vartheta) = G(1)$。
+\item \textbf{無限素点。}$|\sigma(c_0)| \le \exp\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr)$（$\forall\,\sigma$）なら、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で
+\[
+  |\sigma(G(1))| \;\le\; \exp\Bigl(x^{33} + 8f - \sum_{\tau \in \Phi}s_\infty(w(\tau)) + 2\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr)\Bigr) .
+\]
+\item \textbf{一つの $\iota$。}$c_0$ を試験形式との対の係数とする。$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\vartheta \in \mathrm{Tw}$、$p \nmid q_\vartheta$、実数 $\beta$、$\beta'$、$\rho$ について、$\iota$、$\vartheta$、$j$ で分母が $(\beta, \beta')$ 以下（定義~\ref{def:C-denominators}）で、階数 $4$ の、空の行を持つ組 $(\nu_2, z_2)$ について $\bigl|\iota\bigl(\varrho(\nu_2, z_2; \vartheta)^{-1}\bigr)\bigr|_p \le e^{\rho}$ なら
+\[
+  |\iota(G(\vartheta))|_p \;\le\; \exp\bigl(\beta' + 2\rho + 2\,\mathrm{fin}_p\log p\bigr),\qquad \mathrm{fin}_p = \sum_{\tau \in \Phi}s_p(w(\tau), \tau) .
+\]
+\end{enumerate}
+\end{lemma}
+(2) のうち、$x^{33} + 8f - \sum_\tau s_\infty(w(\tau))$ は、$\mu$ の大きさ（\lean{norm_map_untwistedNormMultiplier_le}）で、$s_\infty$ は jet の大きさ（\lean{jetSize}）。$\mu\cdot\|\varphi_1\|^2 = A$ は、すべての $\iota$ で整である（\lean{norm_padic_untwistedNormMultiplier_mul_norm_sq_le_one}）。(3) の $2\,\mathrm{fin}_p\log p$ は、試験形式との対が、$p$ で、$p^{\mathrm{fin}_p}$ までしか割れないこと（\lean{mainPairTestCoefficient_spec}）を、$\iota$ と $\bar\iota$ で使った分である。$\mathrm{dir} = \sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$ の二つの項は、(2) と (3) から、別々に出てくる。証明は、まだ読んでいない。
+
+\subsection{段 (6)：小さい持ち上げを、jet で測る}\label{sec:C-step6}
+
+\noindent\textbf{(6)}\ \textbf{小さい持ち上げを、jet で測る}（\lean{Data.mainAmount}、\lean{Data.directionAmount}。注釈と、定義の形による）。$\varphi$ の重さの図形は、無限素点 $\tau$ ごとに、\textbf{一行だけ}で、行の長さは $c(\tau) - z$。$\varphi$ の値は、テータ核を、CM 点で、その階数だけ微分したもの（jet）で、上の列と同じ尺度（真空の尺度、jet の尺度）で正規化してある。だから
+  \begin{itemize}[nosep]
+  \item 無限素点での大きさは、jet の大きさ $s_\infty$（階乗と、周期 $\Omega$ の冪）で、
+  \item 素点 $\iota$ での大きさは、jet の割り切れ（素数の和の、$p$ での項）と、分母で、
+  \end{itemize}
+  抑えられる。\textbf{$p$ 進の側も、jet まで行く。ただし、ひねりに関わる部分は、$L$ 値の段階（ガロア表現の側）で止める。}測る数は、主な組 $(\nu, z)$ の、正規化した逆数
+  \[
+    G(\psi) \;=\; (\mathrm{N}Q)^{\cdots}\cdot(\text{ひねらない別の組の、代数的な部分})\cdot\frac{|c_0|^2}{\|\varphi_\psi\|^2},\qquad G(\psi)\cdot\varrho(\nu, z; \psi) = G(1)
+  \]
+  （\lean{normalizedMainPairReciprocal}、\lean{normalizedMainPairReciprocal_mul_ratio}。$\varphi_\psi$ は $\nu\psi$ の小さい持ち上げ、$c_0$ は試験の係数）。要るのは、$G$ の上界、つまり、ノルム $\|\varphi\|$ の下界である。
+  \begin{itemize}[nosep]
+  \item \textbf{無限素点}：ひねらない $G(1)$ だけを測る。上界は $\exp\bigl(\cdots - \sum_\tau s_\infty(\kappa(\tau)) + \cdots\bigr)$。
+  \item \textbf{素点 $\iota$}：上界は、三つの項の和（\lean{norm_padic_normalizedMainPairReciprocal_le}）：
+  \[
+    |\iota(G(\psi))|_p \;\le\; \exp\bigl(d_p + 2\rho_p + 2\,F(p)\log p\bigr) .
+  \]
+  \begin{center}\small
+  \begin{tabular}{@{}p{0.16\linewidth}p{0.4\linewidth}p{0.34\linewidth}@{}}
+  \toprule
+  項 & 何か & どこで評価するか \\
+  \midrule
+  $d_p$ & 試験の形式の、$\varphi$ の直線への射影の内積 & ガロア表現の側（リベの方法）。良いひねりの条件 \\
+  $2\rho_p$ & ひねった $L$ 値と、ひねらない $L$ 値の比 & ガロア表現の側（ひねりの定理）。良いひねりの条件 \\
+  $2F(p)\log p$ & 素数の和の、$p$ での項 & \textbf{jet の割り切れの、鋭さ} \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  \item \textbf{仕組み}：ノルムを下から抑えるのに、試験の形式 $\Xi$ を使う。射影の内積は $\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle = \langle\Xi, \varphi\rangle\langle\varphi, \Xi'\rangle/\|\varphi\|^2$ なので
+  \[
+    \frac{1}{\|\varphi\|^2} \;=\; \frac{\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle}{\langle\Xi, \varphi\rangle\,\langle\varphi, \Xi'\rangle} .
+  \]
+  分子は、$p$ で大きくなりうる量で、これを $d_p$ で抑えるのが、良いひねりの条件（ガロア表現の側。jet は使わない）。分母は、$p$ で小さすぎないことが要り、ここが jet の話になる：試験の形式 $\Xi$ があって、$|\langle\Xi, \varphi\rangle|_p \ge |c_0\cdot\varrho|_p\cdot p^{-F(p)}$（\lean{mainPairTestCoefficient_spec}。注釈：局所の鋭さと、指標の和による）。$\varphi$ の値（テータ関数の jet）は、$p$ で、素数の和 $F(p)$ の分までしか割り切れない。
+  \item \textbf{まとめ}：ひねりによる変化（$\rho_p$、$d_p$。持ち上げ全体への射影の分母 $\pi_p$ も）は、$L$ 値とガロア表現の段階で抑え、jet までは行かない。主な量に当たる部分（$F(p)$）は、$p$ 進でも jet まで行き、上界の側の利得 $\mathrm{gain}_p$ の、短い行の分と対になる。無限素点の $s_\infty$ と、素点の $F(p)$ を合わせたものが、$\mathrm{main}$ である。
+  \end{itemize}
+  主な組 $k/2$ 個の二乗で、$k$ 本ぶんの行になる。$m$ 本の持ち上げについて合わせたものが、主な量
+  \[
+    \mathrm{main} \;=\; m\,k\sum_{\sigma}\bigl(s_\infty(\kappa(\sigma)) - s_{\mathrm{fin}}(\kappa(\sigma), \sigma)\bigr)
+  \]
+  である（$\kappa(\sigma)$ は、素点 $\sigma$ での重さ）。\textbf{上の列では、同じ量が、持ち上げの図形の、$k$ 本の短い行（長さ $\kappa(\sigma)$）の jet として出る。}上の列にだけある長い行（長さ $a$）の分が、消えずに残り、それが $\mathrm{rem}$ になる。
+
 \subsection{持ち上げ一本の費用}\label{sec:C-liftcost}
 
 $\mathrm{main}$ が出てくる所である。
@@ -4689,50 +4877,47 @@ $C_j \ne 0$ は、$\vartheta$ によらない数（\texttt{comparisonDet}（印 
 
 $\beta = \pi_p$、$a' = d_p + 2\rho_p + 2\,\mathrm{fin}_p\log p$、$\rho = \rho_p$ を入れて、素数について足し、(2) と合わせて丸めたものが、$d\bigl(E_{\mathrm{lift}} - k\cdot\mathrm{dir}\bigr)$ である：$E_{\mathrm{lift}} = (3fmb(\log b)^2 + r\,\mathcal{B}) + (10mx_1 + k\,E_{\mathrm{pair}})$ の四つの項は、比較作用素の行列式の大きさ、射影の分母、分岐した組の比、主な組の比、に当たる。$\mathrm{dir}$ は、主な組の $G_a$ の評価の中から出る（\ref{sec:C-hecke}）。
 
-\subsection{比較作用素}\label{sec:C-comparison}
+\subsection{良いひねりは、どこで効くか}\label{sec:C-wheretwists}
 
-持ち上げ一本の費用の証明の道具。出口の主張は、これから書く。
+\textbf{公式は一般のひねりについてのものだが、評価には、良いひねりが要る。}比 $\det(\Theta_1^*\Theta_1)/\det(\Theta_\psi^*\Theta_\psi)$ そのものは、どの素点でも測らない。$F(\psi)\det(\Theta_\psi^*\Theta_\psi)$ が $\psi$ によらないような関数 $F$ を式で作り（定理 C の部、\ref{sec:C-assembly}）、素点ごとに、別の値を測る。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{無限素点}：ひねらない値 $F(1)$ だけを測る。$U_1$ のノルムの上界と、$L$ 値の大きさ。
+\item \textbf{$p$ 進の素点 $\iota$}：$\psi = \xi_\iota$ を、$\iota$ ごとに選び、$F(\xi_\iota)$ を測る。要るのは、(a) 導手が $p$ と素（$U_\psi$ が整な形式を整な形式に移すため）、(b) 射影の分母が小さい（$\det(\mathrm{pr}\,U_\psi)$ が、$p$ で小さすぎないため）、(c) $L$ 値の比 $\rho_{ij}$ などが、$p$ で、あまり余計に割れない。この三つが、良いひねりの条件（正則な族）で、一般の $\psi$ では成り立たない。だから、良いひねりの存在の定理を、素数ごとに使う。
+\item 評価は、素点ごとの量の和として組み立てる。右辺の誤差 $E_{\mathrm{lift}}$ の四つの項が、それぞれ、$U_1$ のノルム（無限素点）、射影の分母（$p$ 進）、分岐した組の比（$p$ 進）、主な組の比（両方）に当たる。
+\end{itemize}
 
-\subsection{偽の持ち上げ}\label{sec:C-false}
+\textbf{良いひねりの条件が、どこで効くか}（宣言の依存を、機械で調べた。使う補題の主張は読んだ。証明は読んでいない）。上の (1)〜(4) の\textbf{等式}は、どれも、一般の $\psi$ で成り立ち、良いひねりの条件を使わない。条件を使うのは、等式の各因子の\textbf{$\iota$ での大きさを抑える}所だけである。正則な族の条件は四つ（定義~\ref{def:C-regular}、\ref{def:C-smallratios}、\ref{def:C-denominators}）で、使われ方は次のとおり。
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.22\linewidth}p{0.4\linewidth}p{0.3\linewidth}@{}}
+\toprule
+条件（$\iota$ ごと） & 使う所 & 誤差の項 \\
+\midrule
+(ア) 導手が $p$ と素 & ほぼ全部：スカラー $(\mathrm{N}Q)^{e/2}$ が $p$ 進の単数になること、$U_\psi$ が整を整に移すこと、主な組の比、定理 C の「$\iota$ で整な目標の形式」の定義 & （前提） \\
+(イ) 分岐した組の $L$ 値の比が、$p$ で $e^{\rho_p}$ 以下 & (1) のスカラー $\prod\rho_{ij}$ の、$\iota$ での大きさ（\lean{norm_padic_chainVolumeReciprocalAtVacuumPoint_le}）。補助の形式の分母 $\tau_{ij}$ の、$\iota$ での大きさ（定理 C の本体）。(4) の $L$ 値の積の比のうち、分岐した組の分（\lean{normalizedHeckeValueReciprocal}） & $E_{\mathrm{scal}}$、$b_\gamma$、$10mx_1$ \\
+(ウ) 持ち上げ全体への射影の分母が $\pi_p$ 以下 & (4) の第一因子：$\det(\mathrm{pr}\,U_\psi)$ の、$p$ 進の大きさ（\texttt{IsComparisonOperator.norm\_padic\_det\_liftCompression\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.DescentPair.norm_padic_det_compressToRange_le}、\lean{New.Data.comparisonOp_isOrthogonalToFalseLifts}、\lean{New.Data.comparisonOp_pairing}））。ここだけ & $r\,\mathcal{B}$ \\
+(エ) 主な組への射影の内積が $e^{d_p}$ 以下 & (4) の第二因子のうち、主な組の $L$ 値の比（\lean{normalizedMainPairReciprocal}）。ここだけ & $E_{\mathrm{pair}}$ の中の $\mathcal{B}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{良いひねりが要らない部分}：三角形（(1)）、$Y_0$ と $W_j$ の次元の一致（(2)）、ラリスの内積公式（(3)）、比較作用素の行列式の等式（(4)）、$U_1$ のノルムの上界（無限素点）、主な組の $L$ 値の、大きさと、割り切れ方の上界（ひねらない側。ヘッケ値の章）。
+\item \textbf{良いひねりが要る部分}は、すべて、「ひねった量の、$p$ 進の大きさ」である：ひねった $L$ 値が、ひねらない $L$ 値に比べて、$p$ で余計に割れないこと（イ、エ）と、ひねった持ち上げへの射影が、$p$ で分母を持ちすぎないこと（ウ）。良いひねりのまとまりの三つの段（ガロア表現、ひねりの定理、リベの方法）のうち、ひねりの定理が (イ) を、リベの方法が (ウ)（と (エ)）を与える。
+\end{itemize}
 
-出口の主張は、これから書く。
-
-\subsection{ヘッケ値の比}\label{sec:C-hecke}
-
-主な組の $L$ 値の比に掛ける数 $G$。jet の評価の、ちょうどの値（無限素点）と、割り切れ方の上界（有限素点）が入る所である。
-
-\begin{definition}[主な組の、正規化した逆数 $G$]\label{def:C-G}
-\leanhead{\lean{untwistedNormMultiplier}、\lean{mainPairTestCoefficient}、\lean{normalizedMainPairReciprocal}}{New/LowerBound/HeckeValues/UntwistedPairNorm.lean:117、New/LowerBound/HeckeValues/TestFormPairings.lean:768、New/LowerBound/HeckeValues/MainPairReciprocal.lean:68}
-$(\nu, z)$ を、$j$ についての主な組、$(\nu', z)$ を、同じ階数で、空の行を持つ組（\lean{mainPairEmptyRow}）、$c_0 \in \mathbb{C}$ とする。$\vartheta \in \mathrm{Tw}$ について、$\varphi_\vartheta$ を、主な組の、ひねり $\vartheta$ での、正規化した持ち上げ（\lean{CriticalPair.normalizedPairLift}）として
-\[
-  G(\vartheta) \;=\; q_\vartheta^{\,n_z - 1}\cdot\frac{A\cdot c_0\,\bar{c}_0}{\|\varphi_\vartheta\|^{2}},
-\]
-$A$ は、空の行を持つ組の、ひねらない値の、整な代数的部分（\lean{integralAlgebraicPart}）、$n_z$ は、組の階数の添字の集合（\lean{RankOneIndex}）の元の数。ひねらない値は
-\[
-  G(1) \;=\; \mu\cdot c_0\,\bar{c}_0,\qquad \mu = \frac{A}{\|\varphi_1\|^{2}}
-\]
-（$\mu$ が \lean{untwistedNormMultiplier}）。定理 C は、$c_0$ として、試験形式との対の係数（\lean{mainPairTestCoefficient}。存在定理から選んだ数）を取る。
-\end{definition}
-
-\begin{lemma}[$G$ の三つの性質]\label{lem:C-G}
-\leanhead{\lean{normalizedMainPairReciprocal_mul_ratio}、\lean{norm_map_normalizedMainPairReciprocal_one_le}、\lean{norm_padic_normalizedMainPairReciprocal_le}}{New/LowerBound/HeckeValues/MainPairReciprocal.lean:86、New/LowerBound/HeckeValues/MainPairReciprocal.lean:113、New/LowerBound/HeckeValues/MainPairReciprocal.lean:128}
-\begin{enumerate}[label=(\arabic*),nosep]
-\item \textbf{等式。}すべての $\vartheta \in \mathrm{Tw}$ で $G(\vartheta)\cdot\varrho(\nu, z; \vartheta) = G(1)$。
-\item \textbf{無限素点。}$|\sigma(c_0)| \le \exp\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr)$（$\forall\,\sigma$）なら、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で
-\[
-  |\sigma(G(1))| \;\le\; \exp\Bigl(x^{33} + 8f - \sum_{\tau \in \Phi}s_\infty(w(\tau)) + 2\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr)\Bigr) .
-\]
-\item \textbf{一つの $\iota$。}$c_0$ を試験形式との対の係数とする。$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\vartheta \in \mathrm{Tw}$、$p \nmid q_\vartheta$、実数 $\beta$、$\beta'$、$\rho$ について、$\iota$、$\vartheta$、$j$ で分母が $(\beta, \beta')$ 以下（定義~\ref{def:C-denominators}）で、階数 $4$ の、空の行を持つ組 $(\nu_2, z_2)$ について $\bigl|\iota\bigl(\varrho(\nu_2, z_2; \vartheta)^{-1}\bigr)\bigr|_p \le e^{\rho}$ なら
-\[
-  |\iota(G(\vartheta))|_p \;\le\; \exp\bigl(\beta' + 2\rho + 2\,\mathrm{fin}_p\log p\bigr),\qquad \mathrm{fin}_p = \sum_{\tau \in \Phi}s_p(w(\tau), \tau) .
-\]
-\end{enumerate}
-\end{lemma}
-(2) のうち、$x^{33} + 8f - \sum_\tau s_\infty(w(\tau))$ は、$\mu$ の大きさ（\lean{norm_map_untwistedNormMultiplier_le}）で、$s_\infty$ は jet の大きさ（\lean{jetSize}）。$\mu\cdot\|\varphi_1\|^2 = A$ は、すべての $\iota$ で整である（\lean{norm_padic_untwistedNormMultiplier_mul_norm_sq_le_one}）。(3) の $2\,\mathrm{fin}_p\log p$ は、試験形式との対が、$p$ で、$p^{\mathrm{fin}_p}$ までしか割れないこと（\lean{mainPairTestCoefficient_spec}）を、$\iota$ と $\bar\iota$ で使った分である。$\mathrm{dir} = \sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$ の二つの項は、(2) と (3) から、別々に出てくる。証明は、まだ読んでいない。
+\textbf{三つのまとまりの関係。}良いひねり（ひねり $\xi_\iota$ の存在）、交換の恒等式（類の和と $L$ 値を結ぶ等式）、比較作用素（体積を $L$ 値に直す）は、別のものである。交換の恒等式は、下界の比較作用素の中（上の、$c'_\psi$ と $L$ 値の積）と、良いひねりの中で使う。上界では使わない。
 
 \subsection{交換の正方形}\label{sec:C-squares}
 
 出口の主張は、これから書く。
+
+
+\subsection{分かっていないこと}\label{sec:C-open}
+
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{一本あたりの費用が $m$ に比例する理由}（いまの読み）：$j$ 本目の持ち上げ一本だけを計算するにも、対になる空間 $S$ の階数が $3m$ で、$M$ で割る基底ベクトルが $3m$ 個ある。$S$ の符号 $(2m, m)$ の $m$ は、詰め物をした $W_j$ の負の個数 $m$ と同じ数である。なぜ $2m$、$6m + 1$ なのかは、読んでいない。
+\item \textbf{ヤング図形が出てくる理由}：保型形式の重さが、ヤング図形で与えられ、値は、その表現（箱の数を次数とする多項式）に入る。基底を取り替える、割る、という操作の費用は、「動かす基底ベクトルの個数 $\times$ 列の数」で数えられる。
+\end{itemize}
 
 
 \subsection{今の Lean の形：定理 C}\label{sec:stateC}
@@ -5700,175 +5885,8 @@ $x^{99} + x^{202}b^2 \le 2x_1^2b^2$ & $x_1 \ge x^{101}$ \\
 \end{itemize}
 \end{interpretation}
 
-\begin{interpretation}[横（下）：下の列と、補助の空間]\label{int:MI-m-lower}
-下界（定理 C）が知りたいのは、下の列全体の体積 $\det(\Theta_\psi^*\Theta_\psi)$ である。$\Theta_\psi$ は、$\psi$ でひねった下の列（目標の形式 $\mathcal{T}$ から、$Y_m$ の上の形式へ）。$d = \dim\mathcal{T}$。公式は、一つの $\psi$ について述べる（素数ごとに $\psi$ を変えるのは、公式を使う段になってから）。主張は Lean の本文を読んだ。証明は読んでいない。
-
-\smallskip\noindent\fbox{\parbox{0.96\linewidth}{\textbf{仕組みの芯：同じ内積公式を、二回、逆の向きに使う。}
-\[
-  \underbrace{\text{大きい持ち上げ（下の列）の体積}}_{\text{定値でない空間から。直接は測れない}}
-  \;\xrightarrow{\ \text{内積公式}\ }\; \underbrace{L\text{ 値の積}}_{\text{仲立ち}}
-  \;\xleftarrow{\ \text{同じ内積公式}\ }\; \underbrace{\text{小さい持ち上げ（}U(1)\text{ から定値の }U(2z)\text{ へ）のノルム}}_{\text{テータ関数の jet。大きさも、割り切れも、測れる}}
-\]
-内積公式は、ラリスの内積公式（\lean{SiegelWeil.IsSharp.petersson_lift_eq_integral}。\texttt{Lib}、既知）：テータ持ち上げ $\Theta$ について、$\langle\Theta y', \Theta y\rangle$ は、もとの内積に、$L$ 関数のオイラー積になる級数を作用させたものに等しい。一回目は、下の列の一段に当てて、体積を $L$ 値に落とす（下の (3)、(4)）。二回目は、いちばん小さい場合（$U(1)$ の上の定数関数 $1$ の持ち上げ）に当てて、同じ $L$ 値を、具体的な形式のノルムとして書く（下の (5)）。$L$ 値は、両方の公式に出るので、消すと、「大きい持ち上げの体積」が「小さい持ち上げのノルムたちの積」になる。小さい持ち上げは、定値の群の上にあり、重さの図形が一行だけなので、上の列と同じ道具（jet の大きさ $s_\infty$ と、素数の和 $s_{\mathrm{fin}}$）で測れる（下の (6)）。\textbf{ここまでは等式。}最後の、jet を数で抑える所だけが不等式で、上の列とは、向きが逆になる（下の「どこまでが等式で…」）。}}\smallskip
-
-\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
-\item \textbf{一本ずつに分ける}（三角形。\texttt{exists\_adjoint\_chain\_comp\_eq\_smul\_rallisProduct}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ClassField.HasAbsUpToNormPower.norm_div_eq}、\lean{New.Data.chainDeterminant_eq_pow_mul_prod_liftDeterminant_of_target_ne_zero}））：
-\[
-  \Theta_\psi^*\Theta_\psi \;=\; c(\psi)\cdot c_Q^{\,m}\cdot R_1^{Y_0}R_2^{Y_0}\cdots R_m^{Y_0} .
-\]
-$R_j^{V}$ は、ラリスの公式の級数が定める作用素で、階数 $r$ の空間 $V$ ごとに、$V$ の上の良い形式の空間の\textbf{自己準同型}を与える（\lean{rallisOnGood}。一つの式が、どの空間の上の形式にも作用素を定める）。ここでは $V = Y_0$（$Y_0$ の上の良い形式が、$\mathcal{T}$）。定数は二つ：$c_Q = (\mathrm{N}Q)^{rt}\prod_{w \in Q}\prod_{t < i \le t + r}(1 - q_w^{-i})$（式。$Q$ は $\psi$ の導手の素点）と、$c(\psi)$（存在で与えられ、大きさだけ分かる：$|c(\psi)| = C\,(\mathrm{N}Q)^{e/2}\prod_{i < j}\rho_{ij}(\psi)$。$C > 0$、$e \in \mathbb{Z}$ は $\psi$ によらない。$\rho_{ij}$ は、$i$ 本目と $j$ 本目の持ち上げの指標の商の、$L$ 値の比）。\textbf{この定数は、誤差に効く}：体積の比では $C$ が消え、$\bigl((\mathrm{N}Q)^{e/2}\prod\rho_{ij}\bigr)^{d}$ が残る。その逆数の、$\iota$ での大きさの対数を、素数について足したものが、定理 C の $d\,E_{\mathrm{scal}}$ である。
-\item \textbf{$Y_0$ から $W_j$ へ移す}（\lean{finrank_goodForm_inf_eigenPart_eq}）：$R_j$ は、ヘッケ作用素として働くので、固有値の系 $q$（ほとんどすべての有限素点でのヘッケ作用素の固有値を、並べたもの）を持つ形式には、$q$ だけで決まる数 $\lambda_j(q)$ を掛ける。だから $\det R_j^{V} = \prod_q\lambda_j(q)^{\dim(V\text{ の上の良い形式で、固有値の系が } q \text{ のもの})}$。この次元は、符号の違う二つの空間 $Y_0$ と $W_j$ で、同じである。したがって $\det R_j^{Y_0} = \det R_j^{W_j}$。
-\item \textbf{$W_j$ の上では、$R_j$ が、持ち上げの体積になる}（ラリスの内積公式の、\textbf{一回目}。\lean{adjoint_singleLift_comp_eq}、\texttt{normDet\_goodLift\_sq\_eq}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{MatrixAlgebra.normDet_sq_eq_pow_mul_det_of_inner_eq_smul}））：$u_j$ を、$W_j$ の上の形式から、定値の空間 $V_j$ の上の形式への持ち上げとすると
-\[
-  u_j^*u_j = A_j\,c_Q\,R_j^{W_j},\qquad Z_j(\psi) := \det\bigl(u_j^*u_j|_{\text{良い形式}}\bigr) = (A_jc_Q)^{d}\det R_j^{Y_0}
-\]
-（$A_j \ne 0$ は $\psi$ によらない）。$W_j$ を使う理由は、ここにある：$Y_0$ の上では、$R_j$ を、定値の空間への持ち上げの $u^*u$ として書く手段が無い。(1)〜(3) を合わせたものが、Lean の一つの補題である（\texttt{exists\_chainDeterminant\_eq\_pow\_mul\_prod\_liftDeterminant}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.normDet_sq_eq_mul_prod_of_rallis}、\lean{New.Data.chainDeterminant_eq_pow_mul_prod_liftDeterminant_of_target_ne_zero}）。印 \texttt{snap-20261203-1} から、比の形でなく、$Z(\psi)$ そのものの等式で述べてある：補題~\ref{lem:C-chaineq}）：
-\[
-  \det(\Theta_\psi^*\Theta_\psi) = \Bigl(C\,(\mathrm{N}Q)^{e/2}\prod_{i<j}\rho_{ij}(\psi)\Bigr)^{d}\prod_{j=1}^{m}Z_j(\psi^j) .
-\]
-\item \textbf{$Z_j$ の比を、$L$ 値の比に直す}（比較作用素。\texttt{IsComparisonOperator.comparisonDet\_spec}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{MatrixAlgebra.normDet_sq_mul_det_compression_of_inner_eq_smul}、\lean{New.Data.comparisonOp_isOrthogonalToFalseLifts}、\lean{New.Data.comparisonOp_pairing}））：比較作用素 $U_\psi$ は、$V_j$ の上の形式の空間の\textbf{自己準同型}である。持ち上げ $u_{j,\psi}$ の像（$V_j$ の上の形式の空間の中の、$d$ 次元の部分空間）への射影と制限を $\mathrm{pr}\,U_\psi$ とすると
-\[
-  Z_j(\psi)\cdot\det(\mathrm{pr}\,U_\psi) = C_j\Bigl(\frac{\Gamma_j(\psi)}{\Gamma_j(1)}\Bigr)^{d},\qquad\text{したがって}\qquad \frac{Z_j(1)}{Z_j(\psi)} = \frac{\det(\mathrm{pr}\,U_\psi)}{\det(\mathrm{pr}\,U_1)}\cdot\Bigl(\frac{\Gamma_j(\psi)}{\Gamma_j(1)}\Bigr)^{-d}
-\]
-（$C_j \ne 0$ は $\psi$ によらない。$\Gamma_j$ は、$L$ 値の積）。$Z_j$ の比が、比較作用素の行列式の比と、$L$ 値の積の比に分かれる。もとになる性質は、$\langle u_\psi y', U_\psi u_\psi y\rangle = \tfrac{\Gamma_j(\psi)}{\Gamma_j(1)}\langle y', U^\circ y\rangle$（$U^\circ$ は、$\psi$ によらない正定値の作用素）。
-\item \textbf{$L$ 値を、小さい持ち上げのノルムに戻す}（ラリスの内積公式の、\textbf{二回目}。\texttt{heckeValueRatioFactors\_spec}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{New.Data.heckeValueProd_eq_mul_prod_ratio_sq}、\lean{New.Data.two_mul_card_heckeMainIndices}、\lean{New.Data.card_lowerExchangeRatioIndices}）、\lean{LValueData.inner_thetaLift_constForm_self}、\lean{CriticalPair.normalizedPairLift}、\lean{CriticalPair.algPart}。注釈と主張による）。
-  \begin{itemize}[nosep]
-  \item \textbf{どの $L$ 関数か。}CM 体 $E$ のヘッケ $L$ 関数。指標 $\nu$ は $U(1)(\mathbb{A})$ の指標（重さ $-c$、$z \le c(v) \le 4b$）、点は整数 $z$（$1 \le z \le t$）。組 $(\nu, z)$ を、臨界の組と呼ぶ。レベルの素点（と、ひねりの導手 $Q$）でのオイラー因子は、除く。
-  \item \textbf{$\Gamma_j$ の中身。}$L$ 値の積の比は、臨界の組の比 $\varrho$（定義~\ref{def:C-lratio}）の積に分かれる：
-  \[
-    \frac{\Gamma_j(\psi)}{\Gamma_j(1)} \;=\; (\mathrm{N}Q)^{e_j}\Bigl(\prod_{a}\varrho(\text{主な組}_a;\ \psi)\cdot\prod_{b}\varrho(\text{分岐した組}_b;\ \psi, s_b)\Bigr)^{2},
-  \]
-  主な組は $k/2$ 個、分岐した組は $5m$ 個。
-  \item \textbf{戻し方。}臨界の組 $(\nu, z)$ ごとに、指標 $\nu\psi$ を、$U(1)$ から、定値の $U(2z)$ へ、テータで持ち上げる。その形式 $\varphi$ のノルムの二乗が、$L$ 値の、明示的な定数倍になる（内積公式を、定数関数 $1$ に当てたもの）：$\|\varphi\|^2 = (\text{定数})\cdot|L^{MQ}(z, (\nu\psi)^{-1})|$。$\varphi$ は、定値の群の上の形式で、有限個の点の上の値で決まる。$\|\varphi\|^2/(\mathrm{N}Q)^{2z - 1}$ を、代数的な部分と呼ぶ。
-  \end{itemize}
-\item \textbf{小さい持ち上げを、jet で測る}（\lean{Data.mainAmount}、\lean{Data.directionAmount}。注釈と、定義の形による）。$\varphi$ の重さの図形は、無限素点 $\tau$ ごとに、\textbf{一行だけ}で、行の長さは $c(\tau) - z$。$\varphi$ の値は、テータ核を、CM 点で、その階数だけ微分したもの（jet）で、上の列と同じ尺度（真空の尺度、jet の尺度）で正規化してある。だから
-  \begin{itemize}[nosep]
-  \item 無限素点での大きさは、jet の大きさ $s_\infty$（階乗と、周期 $\Omega$ の冪）で、
-  \item 素点 $\iota$ での大きさは、jet の割り切れ（素数の和の、$p$ での項）と、分母で、
-  \end{itemize}
-  抑えられる。\textbf{$p$ 進の側も、jet まで行く。ただし、ひねりに関わる部分は、$L$ 値の段階（ガロア表現の側）で止める。}測る数は、主な組 $(\nu, z)$ の、正規化した逆数
-  \[
-    G(\psi) \;=\; (\mathrm{N}Q)^{\cdots}\cdot(\text{ひねらない別の組の、代数的な部分})\cdot\frac{|c_0|^2}{\|\varphi_\psi\|^2},\qquad G(\psi)\cdot\varrho(\nu, z; \psi) = G(1)
-  \]
-  （\lean{normalizedMainPairReciprocal}、\lean{normalizedMainPairReciprocal_mul_ratio}。$\varphi_\psi$ は $\nu\psi$ の小さい持ち上げ、$c_0$ は試験の係数）。要るのは、$G$ の上界、つまり、ノルム $\|\varphi\|$ の下界である。
-  \begin{itemize}[nosep]
-  \item \textbf{無限素点}：ひねらない $G(1)$ だけを測る。上界は $\exp\bigl(\cdots - \sum_\tau s_\infty(\kappa(\tau)) + \cdots\bigr)$。
-  \item \textbf{素点 $\iota$}：上界は、三つの項の和（\lean{norm_padic_normalizedMainPairReciprocal_le}）：
-  \[
-    |\iota(G(\psi))|_p \;\le\; \exp\bigl(d_p + 2\rho_p + 2\,F(p)\log p\bigr) .
-  \]
-  \begin{center}\small
-  \begin{tabular}{@{}p{0.16\linewidth}p{0.4\linewidth}p{0.34\linewidth}@{}}
-  \toprule
-  項 & 何か & どこで評価するか \\
-  \midrule
-  $d_p$ & 試験の形式の、$\varphi$ の直線への射影の内積 & ガロア表現の側（リベの方法）。良いひねりの条件 \\
-  $2\rho_p$ & ひねった $L$ 値と、ひねらない $L$ 値の比 & ガロア表現の側（ひねりの定理）。良いひねりの条件 \\
-  $2F(p)\log p$ & 素数の和の、$p$ での項 & \textbf{jet の割り切れの、鋭さ} \\
-  \bottomrule
-  \end{tabular}
-  \end{center}
-  \item \textbf{仕組み}：ノルムを下から抑えるのに、試験の形式 $\Xi$ を使う。射影の内積は $\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle = \langle\Xi, \varphi\rangle\langle\varphi, \Xi'\rangle/\|\varphi\|^2$ なので
-  \[
-    \frac{1}{\|\varphi\|^2} \;=\; \frac{\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle}{\langle\Xi, \varphi\rangle\,\langle\varphi, \Xi'\rangle} .
-  \]
-  分子は、$p$ で大きくなりうる量で、これを $d_p$ で抑えるのが、良いひねりの条件（ガロア表現の側。jet は使わない）。分母は、$p$ で小さすぎないことが要り、ここが jet の話になる：試験の形式 $\Xi$ があって、$|\langle\Xi, \varphi\rangle|_p \ge |c_0\cdot\varrho|_p\cdot p^{-F(p)}$（\lean{mainPairTestCoefficient_spec}。注釈：局所の鋭さと、指標の和による）。$\varphi$ の値（テータ関数の jet）は、$p$ で、素数の和 $F(p)$ の分までしか割り切れない。
-  \item \textbf{まとめ}：ひねりによる変化（$\rho_p$、$d_p$。持ち上げ全体への射影の分母 $\pi_p$ も）は、$L$ 値とガロア表現の段階で抑え、jet までは行かない。主な量に当たる部分（$F(p)$）は、$p$ 進でも jet まで行き、上界の側の利得 $\mathrm{gain}_p$ の、短い行の分と対になる。無限素点の $s_\infty$ と、素点の $F(p)$ を合わせたものが、$\mathrm{main}$ である。
-  \end{itemize}
-  主な組 $k/2$ 個の二乗で、$k$ 本ぶんの行になる。$m$ 本の持ち上げについて合わせたものが、主な量
-  \[
-    \mathrm{main} \;=\; m\,k\sum_{\sigma}\bigl(s_\infty(\kappa(\sigma)) - s_{\mathrm{fin}}(\kappa(\sigma), \sigma)\bigr)
-  \]
-  である（$\kappa(\sigma)$ は、素点 $\sigma$ での重さ）。\textbf{上の列では、同じ量が、持ち上げの図形の、$k$ 本の短い行（長さ $\kappa(\sigma)$）の jet として出る。}上の列にだけある長い行（長さ $a$）の分が、消えずに残り、それが $\mathrm{rem}$ になる。
-\end{enumerate}
-
-\textbf{どこまでが等式で、どこからが不等式か。}(1)〜(5) の書き換えは、どれも\textbf{等式}である（定数 $C$、$C_j$、$A_j$ などは、値の分からないものもあるが、ひねりによらないので、$F(\psi)\,\mathrm{vol}(\psi) = F(1)\,\mathrm{vol}(1)$ の形にすると消える）。体積と、小さい持ち上げのノルムの積の関係は、等式。\textbf{不等式になるのは、その先}：jet の大きさと割り切れを、数 $s_\infty$、$s_{\mathrm{fin}}$ で抑える所（(6)）、比較作用素の行列式の大きさ、ひねった量の $p$ 進の大きさ（良いひねり）。上界の側も、同じ作りである：シーソーの書き換えは等式で、jet の行列の成分を抑える所が不等式。
-
-\textbf{不等式の向きは、二つの側で、逆である。}
-\begin{itemize}[leftmargin=*,nosep]
-\item 上界の側が要るのは、jet が「大きすぎない」（$\exp(s_\infty)$ 以下）、「十分割り切れる」（$s_{\mathrm{fin}}$ 以上）。上からの評価。
-\item 下界の側が、積公式に乗せるのは、体積の\textbf{逆数} $F$ である。だから、$F$ の上界、つまり、ノルムの\textbf{下界}が要る。無限素点では、主な組の逆数が $\exp\bigl(\cdots - \sum_\tau s_\infty(\kappa(\tau)) + \cdots\bigr)$ 以下（\lean{norm_map_normalizedMainPairReciprocal_one_le}）：ノルムが、$\exp(\sum s_\infty)$ の程度まで、実際に大きい。素点 $\iota$ では、逆数の $p$ 進の大きさが、素数の和の項 $F(p)$ の分まで：$s_{\mathrm{fin}}$ より余計には、割り切れない。
-\item この逆向きの評価は、jet の評価の\textbf{鋭さ}（上界が、実際に達成されること）から来る。jet の評価のフォルダは、大きさ・割り切れ・鋭さの三つに分かれている（\src{New/JetEstimates/}）。下の側では、試験の形式を取り、小さい持ち上げとの内積で、ノルムを下から抑える。その係数の評価に、鋭さを使う（注釈による。既知の結果として、一つの曲線の場合の Bannai–Kobayashi などが挙がっている）。
-\item \textbf{$\mathrm{main}$ が消えるのは、上の側の上界と、下の側の下界が、同じ式 $s_\infty - s_{\mathrm{fin}}$ で与えられるからである。}同じ対象が出るから自動的に、ではない。等式で運べるのは、小さい持ち上げのノルムまでで、最後の一歩は、両側とも不等式。鋭さが、二つをつなぐ。ずれの分（下の側では $\tfrac{fm}{k}b + 3x^{34}$、$x^{33} + 8f$ など）が、誤差 $E_{\mathrm{lift}}$ に入る。
-\end{itemize}
-
-\textbf{なぜ、二段にするか。}定値でない群の上の持ち上げ（下の列）は、直接は扱えない。内積公式で、階数 $1$ の対象（指標と、その $L$ 値）に落とす。$L$ 値のままでは、無限素点での大きさも、$p$ 進の大きさも、測れないので、もう一度、内積公式で、定値の群の上の形式のノルムに上げ直す。「定値でない世界 $\to$ $L$ 値 $\to$ 定値の世界」と回って、最後は、上の列と同じ道具で評価する。$L$ 値を「代数的な部分 $\times$ 周期の冪」に分け、代数的な部分を、持ち上げのノルムとして実現する、という型である（Lean の注釈が挙げる文献：Prasanna 2006、Coates–Liang–Sujatha 2010、Y.-S. Lee 2024。中身は確かめていない）。
-
-\textbf{(4) の補足：射影と、その分母。}持ち上げ $u_{j,\psi}$ の像を $\mathcal{Z}$（$V_j$ の上の形式の空間の中の、$d$ 次元の部分空間）、$\mathrm{pr}$ を、$\mathcal{Z}$ への直交射影（内積は、ペテルソン内積）とする。$\mathrm{pr}\,U_\psi$ は、$\mathcal{Z}$ の元に $U_\psi$ を当ててから、$\mathrm{pr}$ で $\mathcal{Z}$ に戻したもの（\texttt{liftCompression}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{New.Data.comparisonOp_isOrthogonalToFalseLifts}、\lean{New.Data.comparisonOp_pairing}））。
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{なぜ射影が出るか。}性質の式 $\langle u_\psi y', U_\psi u_\psi y\rangle = \cdots$ は、$U_\psi(u_\psi y)$ を、$\mathcal{Z}$ の元と内積している。$\mathcal{Z}$ の元との内積は、$\mathcal{Z}$ への射影にしかよらない。だから、行列式を取ると、$U_\psi$ そのものではなく、$\mathrm{pr}\,U_\psi$ の行列式が出る。
-\item \textbf{なぜ分母が問題か。}$U_\psi$ は、整な形式を、整な形式に移す。しかし、直交射影 $\mathrm{pr}$ は、複素数の上の内積で定めたもので、整な形式を移すと、$p$ の分母が出うる。だから、$\det(\mathrm{pr}\,U_\psi)$ が、$p$ 進で大きくなりうる。
-\item \textbf{良いひねりの条件 (ウ) の使われ方}（\texttt{IsComparisonOperator.norm\_padic\_det\_liftCompression\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.DescentPair.norm_padic_det_compressToRange_le}、\lean{New.Data.comparisonOp_isOrthogonalToFalseLifts}、\lean{New.Data.comparisonOp_pairing}）。注釈による）：$\mathcal{Z}$ の上の作用素 $\Lambda$ で、$|\iota(\det\Lambda)|_p \ge e^{-dr\beta}$、かつ、整で偽の持ち上げに直交する $y$ について $\Lambda(\mathrm{pr}\,y)$ が整、となるものがある。$U_\psi$ は、持ち上げを、偽の持ち上げに直交する整な形式に移すので、$\Lambda\,\mathrm{pr}\,U_\psi$ は、整な持ち上げを整な持ち上げに移し、$|\det(\Lambda\,\mathrm{pr}\,U_\psi)|_p \le 1$。したがって $|\det(\mathrm{pr}\,U_\psi)|_p \le e^{dr\beta}$。比較作用素の性質に、「偽の持ち上げに直交する形式に移す」が入っているのは、この仮定に合わせるためである。
-\item ガロア表現の側への言い換え（射影の分母は、セルマー群の長さで抑える。$L$ 値の比は、群環の元の値に等しい）は、定理 C の部の \ref{sec:C-bridge} に書く。
-\end{itemize}
-
-\textbf{比較作用素の作り。}$V_j$（定値、階数 $r + t$）を、$V'' \oplus V^{\circ}$ と分ける。$V''$ の添字は、$W_j$ の添字（$r$ 個）、詰め物（$3m$ 個）、定値の空間 $W^\flat$（$6m + 1$ 個）。$V^{\circ}$ は、残りの $t - 9m - 1$ 個。$U_\psi = n_{\mathrm{GL}}\cdot\mathrm{hk}^2\cdot\mathrm{glue}_\psi\circ\mathrm{glue}_\psi^*$（$\mathrm{glue}$ は、小さい空間の上の形式を、貼り合わせる写像）。
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{詰め物}：$W_j$ に、負の空間 $I_j^-$（階数 $j$）と、正の空間 $I_{3m - j}$ を足す。負の個数は $(m - j) + j = m$ で、$j$ によらない。$W' = W_j \oplus(\text{詰め物})\oplus W^\flat$ と置く。
-\item \textbf{空間 $S$（符号 $(2m, m)$、階数 $3m$）の役目}：$S$ は、$W'$ と対になる空間である。$U(S)$ の上の、決まった形式（「運ぶ形式」。負の定値の空間 $I_m^-$ からの、テータ持ち上げ。\lean{carrierForm}）を、$S$ と $W'$ の対のテータ核で積分して、$U(W_j)$ の上の、\textbf{ひねりによらない}関数を作る（\lean{traceDatumCarrierPeriod}）。貼り合わせの相手として出てくる、ひねった量（一つ目の因子の級数）は、この関数の定数倍 $c'^{-1}_\psi$ である。こうして、ひねり $\psi$ が、数 $c'_\psi$ だけに押し込められる。$|c'_\psi|^{-2}$ が、$L$ 値の積 $\Gamma_j(\psi)$ の定数倍であること（性質の式の $\Gamma_j(\psi)/\Gamma_j(1)$）は、\textbf{交換の恒等式}を三回使って示す（注釈による）。
-\item \textbf{分母}：貼り合わせるとき、$V''$ の中の、$S$ の添字に当たる $3m$ 個の基底ベクトルを、レベル $M$ で割ったものを使う。形式の値は、ヤング図形の表現のベクトル（多項式）なので、基底を $M$ で割ると、値に $M$ の冪の分母が出る。その冪は
-\[
-  \sum_{\tau}\Bigl(3m\cdot\#\{\text{正の側のヤング図形の列}\} + \mathrm{rk}\,V^{\circ}\cdot\#\{\text{負の側の列}\}\Bigr)
-\]
-（\lean{DividedSplitting.denominatorExponent}）で、主な項は $3m\cdot f\cdot b$ の程度。分母を払うと、作用素は、すべての素数で整になり、その代わりに、無限素点でのノルムが、$M$ の冪だけ大きくなる。これが、「$U_1$ は、すべての $\sigma$ で、ノルムを高々 $\exp(3fmb(\log b)^2)$ 倍にする」の中身である（丸める前は、$f\,m\,b\log M$ の定数倍）。
-\end{itemize}
-
-\textbf{公式は一般のひねりについてのものだが、評価には、良いひねりが要る。}比 $\det(\Theta_1^*\Theta_1)/\det(\Theta_\psi^*\Theta_\psi)$ そのものは、どの素点でも測らない。$F(\psi)\det(\Theta_\psi^*\Theta_\psi)$ が $\psi$ によらないような関数 $F$ を式で作り（定理 C の部、\ref{sec:C-assembly}）、素点ごとに、別の値を測る。
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{無限素点}：ひねらない値 $F(1)$ だけを測る。$U_1$ のノルムの上界と、$L$ 値の大きさ。
-\item \textbf{$p$ 進の素点 $\iota$}：$\psi = \xi_\iota$ を、$\iota$ ごとに選び、$F(\xi_\iota)$ を測る。要るのは、(a) 導手が $p$ と素（$U_\psi$ が整な形式を整な形式に移すため）、(b) 射影の分母が小さい（$\det(\mathrm{pr}\,U_\psi)$ が、$p$ で小さすぎないため）、(c) $L$ 値の比 $\rho_{ij}$ などが、$p$ で、あまり余計に割れない。この三つが、良いひねりの条件（正則な族）で、一般の $\psi$ では成り立たない。だから、良いひねりの存在の定理を、素数ごとに使う。
-\item 評価は、素点ごとの量の和として組み立てる。右辺の誤差 $E_{\mathrm{lift}}$ の四つの項が、それぞれ、$U_1$ のノルム（無限素点）、射影の分母（$p$ 進）、分岐した組の比（$p$ 進）、主な組の比（両方）に当たる。
-\end{itemize}
-
-\textbf{良いひねりの条件が、どこで効くか}（宣言の依存を、機械で調べた。使う補題の主張は読んだ。証明は読んでいない）。上の (1)〜(4) の\textbf{等式}は、どれも、一般の $\psi$ で成り立ち、良いひねりの条件を使わない。条件を使うのは、等式の各因子の\textbf{$\iota$ での大きさを抑える}所だけである。正則な族の条件は四つ（定義~\ref{def:C-regular}、\ref{def:C-smallratios}、\ref{def:C-denominators}）で、使われ方は次のとおり。
-\begin{center}
-\small
-\begin{tabular}{@{}p{0.22\linewidth}p{0.4\linewidth}p{0.3\linewidth}@{}}
-\toprule
-条件（$\iota$ ごと） & 使う所 & 誤差の項 \\
-\midrule
-(ア) 導手が $p$ と素 & ほぼ全部：スカラー $(\mathrm{N}Q)^{e/2}$ が $p$ 進の単数になること、$U_\psi$ が整を整に移すこと、主な組の比、定理 C の「$\iota$ で整な目標の形式」の定義 & （前提） \\
-(イ) 分岐した組の $L$ 値の比が、$p$ で $e^{\rho_p}$ 以下 & (1) のスカラー $\prod\rho_{ij}$ の、$\iota$ での大きさ（\lean{norm_padic_chainVolumeReciprocalAtVacuumPoint_le}）。補助の形式の分母 $\tau_{ij}$ の、$\iota$ での大きさ（定理 C の本体）。(4) の $L$ 値の積の比のうち、分岐した組の分（\lean{normalizedHeckeValueReciprocal}） & $E_{\mathrm{scal}}$、$b_\gamma$、$10mx_1$ \\
-(ウ) 持ち上げ全体への射影の分母が $\pi_p$ 以下 & (4) の第一因子：$\det(\mathrm{pr}\,U_\psi)$ の、$p$ 進の大きさ（\texttt{IsComparisonOperator.norm\_padic\_det\_liftCompression\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaLift.DescentPair.norm_padic_det_compressToRange_le}、\lean{New.Data.comparisonOp_isOrthogonalToFalseLifts}、\lean{New.Data.comparisonOp_pairing}））。ここだけ & $r\,\mathcal{B}$ \\
-(エ) 主な組への射影の内積が $e^{d_p}$ 以下 & (4) の第二因子のうち、主な組の $L$ 値の比（\lean{normalizedMainPairReciprocal}）。ここだけ & $E_{\mathrm{pair}}$ の中の $\mathcal{B}$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{良いひねりが要らない部分}：三角形（(1)）、$Y_0$ と $W_j$ の次元の一致（(2)）、ラリスの内積公式（(3)）、比較作用素の行列式の等式（(4)）、$U_1$ のノルムの上界（無限素点）、主な組の $L$ 値の、大きさと、割り切れ方の上界（ひねらない側。ヘッケ値の章）。
-\item \textbf{良いひねりが要る部分}は、すべて、「ひねった量の、$p$ 進の大きさ」である：ひねった $L$ 値が、ひねらない $L$ 値に比べて、$p$ で余計に割れないこと（イ、エ）と、ひねった持ち上げへの射影が、$p$ で分母を持ちすぎないこと（ウ）。良いひねりのまとまりの三つの段（ガロア表現、ひねりの定理、リベの方法）のうち、ひねりの定理が (イ) を、リベの方法が (ウ)（と (エ)）を与える。
-\end{itemize}
-
-\textbf{三つのまとまりの関係。}良いひねり（ひねり $\xi_\iota$ の存在）、交換の恒等式（類の和と $L$ 値を結ぶ等式）、比較作用素（体積を $L$ 値に直す）は、別のものである。交換の恒等式は、下界の比較作用素の中（上の、$c'_\psi$ と $L$ 値の積）と、良いひねりの中で使う。上界では使わない。
-
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{一本あたりの費用が $m$ に比例する理由}（いまの読み）：$j$ 本目の持ち上げ一本だけを計算するにも、対になる空間 $S$ の階数が $3m$ で、$M$ で割る基底ベクトルが $3m$ 個ある。$S$ の符号 $(2m, m)$ の $m$ は、詰め物をした $W_j$ の負の個数 $m$ と同じ数である。なぜ $2m$、$6m + 1$ なのかは、読んでいない。
-\item \textbf{ヤング図形が出てくる理由}：保型形式の重さが、ヤング図形で与えられ、値は、その表現（箱の数を次数とする多項式）に入る。基底を取り替える、割る、という操作の費用は、「動かす基底ベクトルの個数 $\times$ 列の数」で数えられる。
-\end{itemize}
-
-\textbf{書き換えの鎖と、出てくるテータ持ち上げ。}上の (1)〜(6) を、一列に並べると：
-\[
-  \Theta^*\Theta \;\to\; \prod_jR_j^{Y_0} \;\to\; \prod_j\det R_j^{W_j} \;\to\; \prod_j\underbrace{\det(u_j^*u_j)}_{\text{別の体積}} \;\to\; L\text{ 値の積} \;\to\; \prod\|\varphi_{\nu, z}\|^2 \;\to\; \text{jet}.
-\]
-書き換えのたびに、別のテータ持ち上げ（別の空間の組）に移る。下界だけで、四種類ある。
-\begin{center}\small
-\begin{tabular}{@{}p{0.2\linewidth}p{0.36\linewidth}p{0.36\linewidth}@{}}
-\toprule
-持ち上げ & どこから、どこへ & 役目 \\
-\midrule
-下の列 & $Y_{j-1} \to Y_j$（定値でない空間を通る） & 体積を知りたい相手 \\
-一本の持ち上げ $u_j$ & $W_j \to V_j$（行き先が定値） & $R_j$ を、体積として実現する（(3)） \\
-運ぶ形式 & 負の定値の空間 $I_m^- \to S$ & 比較作用素の中で、ひねりを、数に押し込める（(4)） \\
-階数 $1$ の持ち上げ $\varphi_{\nu, z}$ & $U(1) \to$ 定値の $U(2z)$ & $L$ 値を、測れる形式のノルムにする（(5)） \\
-\bottomrule
-\end{tabular}
-\end{center}
-（上界の側には、上の列 $X_j \to X_{j+1}$ がある。定値の空間だけを通る。）
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{ノルムや $L$ 値を、等式で結ぶ道具は、内積公式しかない。}二つの量を結ぶたびに、公式が成り立つ空間の組に移る。だから、書き換えのたびに、持ち上げをし直すことになる。
-\item \textbf{測れるのは、定値の群の上だけである。}定値の群の上の形式は、有限個の点の上の値で決まり、整性も、大きさも、直接扱える。だから、毎回の移り先は、\textbf{行き先が定値になる組}である：$W_j \to V_j$ も、$U(1) \to U(2z)$ も、そうなっている。$W_j$ が、$Y_0$ と同じ階数で、符号だけ違う空間なのは、行き先 $V_j$ を定値にするためである。
-\item 全体としては、\textbf{知りたい量（定値でない空間を通る持ち上げの体積）を、定値の空間の上の、小さい持ち上げのノルムたちの積に、内積公式を何度も使って書き直す}構成である。
-\end{itemize}
+\begin{interpretation}[横（下）：下の列と、補助の空間]\label{int:MI-m-lower-short}
+下の列の体積を、どう測るか（同じ内積公式を、二回、逆の向きに使う。六つの段）は、体積の部（\ref{part:C}）の \ref{sec:C-flow} から先に、移した。$m$ に関わる点は、二つ：一本あたりの費用が $m$ に比例すること（\ref{sec:C-open}）と、主な量 $\mathrm{main}$ が、$m$ 本ぶんの和であること（\ref{sec:C-step6}）。
 \end{interpretation}
 
 \begin{interpretation}[まとめと、分かっていないこと]\label{int:MI-m-summary}
