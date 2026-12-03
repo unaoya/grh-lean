@@ -259,7 +259,7 @@ $\tau$ は、重さの配置を、$\tau$ だけずらす：$\tau$ を変える�
 \[
   \frac1f\sum_{\tau \in \Phi}s_{\mathrm{fin}}(a, \tau) \;\approx\; \frac1f\sum_{\sigma \in \Phi}a\bigl(\log a - \log w(\sigma) + C - 1\bigr) \;=\; a\Bigl(\log a - \frac1f\sum_{\sigma \in \Phi}\log w(\sigma) + c_1\Bigr) \;=\; s_{\mathrm{main}} .
 \]
-$\tfrac1f\sum_\sigma\log w(\sigma) = \log\bar{w}$ は、重さの幾何平均の対数である。つまり、$s_{\mathrm{main}}$ は、$s_{\mathrm{fin}}(a, \tau)$ の、出発点 $\tau$ についての平均で、「素数が、$q_1$ を法とする類に、均等に分布している」と仮定した時の値でもある。$\tau$ によらない。
+$\tfrac1f\sum_\sigma\log w(\sigma) = \log\bar{w}$ は、重さの幾何平均の対数である。つまり、$s_{\mathrm{main}}$ は、$s_{\mathrm{fin}}(a, \tau)$ の、出発点 $\tau$ についての平均の主項で、「素数が、$q_1$ を法とする類に、均等に分布している」と仮定した時の値でもある。$\tau$ によらない。Lean の注釈は、「$\Phi_a$ での平均の主項」と言う：$\#\Phi_a\cdot s_{\mathrm{main}} = a\bigl(\#\Phi_a(\log x_1 + c_1) + \#\Phi_b\log(x/x_1)/\varphi(q_0)\bigr)$ は等式で（\lean{card_aPlaces_mul_mainPrimeSum}）、右辺が、$\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)$ の主項である。$\Phi$ の全体での平均と、主項は同じになる（書き手の計算）。
 
 \textbf{(5) $\mathrm{rem}$ は、$\Phi_a$ から出発した時の、平均からのズレである。}$\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$。$\Phi$ の全体で足せば、(4) から、ズレは打ち消す。$\Phi_a$ だけで足すのは、長さ $a$ の行を持つのが $\tau \in \Phi_a$ だけで、構成が出す和が、はじめから $\Phi_a$ についての和だからである。足すと、$q_0$ を法とする類だけの話になる：$\tau \in \Phi_a$（$\equiv 1 \bmod q_0$）と、$\sigma \in \Phi_b$（$\equiv -1 \bmod q_0$）について、$u(-\nu)\tau = \sigma$ なら $\nu \equiv 1 \bmod q_0$。逆に、$\nu \equiv 1 \bmod q_0$ と $\sigma \in \Phi_b$ を決めると、$\tau = u(-\nu)^{-1}\sigma \in \Phi_a$ が一つ決まる。だから、$\tau \in \Phi_a$ と $\sigma \in \Phi_b$ についての二重の和は、$\nu \equiv 1 \bmod q_0$ についての一つの和の、$\#\Phi_b$ 倍になる。$q_1$ を法とする細かい類は、足すと消える。
 
@@ -291,7 +291,7 @@ $m$ & ズレを、どこまで強く抑えられるか。$\mathrm{rem}$ には�
 \end{interpretation}
 
 \begin{interpretation}[「超過」とは何か。$p_N$ で消す]\label{int:MI-excess2}
-\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}定義からの、書き手の手の計算である。定数 $c_1$ と $\Omega$ の中の定数が、どう合うかは、確かめていない。}}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}超過の不等式は、Lean の補題（\lean{jetSize_sub_mainPrimeSum_le}、\lean{mul_jetSize_sub_mainPrimeSum_sub_le}。主張と証明を読んだ）。ほかの説明は、書き手の読み。}}
 
 長さ $a$ の長い行一本について、二つの量を比べる。
 \begin{itemize}[leftmargin=*,nosep]
@@ -302,12 +302,58 @@ $m$ & ズレを、どこまで強く抑えられるか。$\mathrm{rem}$ には�
 \[
   s_\infty(a) - s_{\mathrm{main}} \;\approx\; a\bigl(\log\bar{w} + \log(M/\Omega) - 1 - c_1\bigr) \;\approx\; a\log\frac{\bar{w}\,M\,\mathrm{rd}_E}{2\pi}
 \]
-が残る（$\Omega$ の中に $2\pi/\mathrm{rd}_E$ がある）。これを\textbf{超過}と呼んでいる：素数が均等に分布していても、長い行では、大きさが、割り切れ方より、これだけ余る。持ち上げ $m$ 本で $m$ 倍になり、$a\,m\log b$ の定数倍の、大きな正の量である。これが残ると、知りたい量 $\mathrm{rem}$（ズレ）が埋もれる。
+が残る。正確には、$\log\Omega = -1 - c_1 + \log(2\pi/\mathrm{rd}_E)$（$c_1$ は $s_{\mathrm{main}}$ の中の定数と同じもの）なので、定数 $1 + c_1$ は、ちょうど消えて
+\[
+  s_\infty(a) - s_{\mathrm{main}} \;\le\; a\log\frac{\bar{w}\,M\,\mathrm{rd}_E}{2\pi} + 1 + \frac{\log a}{2}
+\]
+（スターリングの評価。\lean{jetSize_sub_mainPrimeSum_le}）。これを\textbf{超過}と呼んでいる：素数が均等に分布していても、長い行では、大きさが、割り切れ方より、これだけ余る。持ち上げ $m$ 本で $m$ 倍になり、$a\,m\log b$ の定数倍の、大きな正の量である。これが残ると、知りたい量 $\mathrm{rem}$（ズレ）が埋もれる。
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{短い行では、この問題は起きない。}短い行の「大きさ $-$ 割り切れ方」が $\mathrm{main}$ で、上の側と下の側に、同じ式で出て、打ち消す。
 \item \textbf{長い行は、上の側にしか出ない。}打ち消す相手が無いので、別の手段で消す。それが $p_N$ である：$p_N$ の大きさの窓（定義~\ref{def:MI-primes} (2) の $p_N^-$）は、$a\log p_N \approx m\cdot a\log(\bar{w}M\mathrm{rd}_E/2\pi)$ となるように決めてあり、制限の写像のスカラーが、長い行一本あたり、大きさを $p_N^{-a}$ 倍にする（解釈~\ref{int:MI-pNflow}）。
-\item \textbf{消えた後に残るもの}：ズレ $m\cdot\mathrm{rem}$ と、窓の幅・指数のずれ（$m - 1$ と $m$、$b^{-15/2}$）から来る端数。
+\item \textbf{消えた後に残るもの}：ズレ $m\cdot\mathrm{rem}$ と、窓の幅・指数のずれ（$m - 1$ と $m$、$b^{-15/2}$）から来る端数。端数は $m(s_\infty(a) - s_{\mathrm{main}}) - a\log p_N \le 32\,a\log b$（\lean{mul_jetSize_sub_mainPrimeSum_sub_le}）。
 \end{itemize}
+\end{interpretation}
+
+\begin{interpretation}[$\mathrm{main}$ と $s_{\mathrm{main}}$ は、別の量。$s_{\mathrm{main}}$ は、どこに出てくるか]\label{int:MI-main-vs-smain}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}$s_{\mathrm{main}}$ の出てくる場所は、Lean の全体を検索して確かめた（三つのファイル）。短い行の、下の側での出どころの数え方（$k/2$ 個の組、行の長さ）は、定義の形と、解釈~\ref{int:MI-m-lower} からの読みで、Lean の主張としては確かめていない。}}
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.16\linewidth}p{0.36\linewidth}p{0.4\linewidth}@{}}
+\toprule
+ & $s_{\mathrm{main}}$ & $\mathrm{main}$ \\
+\midrule
+どの行か & 長い行（長さ $a$） & 短い行（長さ $w(\tau)$） \\
+中身 & 割り切れ方 $s_{\mathrm{fin}}(a, \tau)$ の、平均の主項 & 大きさ $-$ 割り切れ方、そのもの \\
+近似か & 均等な分布での値（式で定めた数） & 仮定なしの、実際の値 \\
+役目 & $s_{\mathrm{fin}}(a, \tau)$ から引いて、ズレ $\mathrm{rem}$ を作る & 上の側と下の側で、打ち消す \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{$\mathrm{main}$ の意図。}持ち上げた形式の「大きさ $-$ 割り切れ方」は、行ごとの和で、短い行の分が $\mathrm{main}$、長い行の分が、超過と $m\cdot\mathrm{rem}$ である。$\mathrm{main}$ は、とても大きい（行が $mkf$ 本）が、値を知る必要がない：上の側（定理 A(a)）の上界にも、下の側（定理 C）の下界にも、同じ式で出て、組み立てで消える。だから、短い行については、素数の分布を、何も仮定しない。使う性質は、消えることと、$\mathrm{main} \ge 0$ だけである。
+\begin{center}\small
+\begin{tabular}{@{}p{0.12\linewidth}p{0.8\linewidth}@{}}
+\toprule
+ & 短い行の出どころ \\
+\midrule
+上の側 & ヤング図形 $\kappa_X$ の、高さ $k$ の列：各 $\tau$ に、長さ約 $w(\tau)$ の行が $k$ 本。持ち上げ $m$ 本 \\
+下の側 & 体積を $L$ 値に落とした後、$L$ 値を、小さい持ち上げ（$U(1)$ から定値の $U(2z)$ へ）のノルムに戻す所。主な組 $(\nu, z)$ 一つが、各 $\tau$ に、一行（長さ $c(\tau) - z$）を出す。持ち上げ一本あたり $k/2$ 個の組、ノルムの二乗で $2$ 倍、持ち上げ $m$ 本 \\
+\bottomrule
+\end{tabular}
+\end{center}
+下の側で形を合わせているのは、補助の空間 $V_j$ の図形ではなく、$L$ 値の組 $(\nu, z)$ の取り方である。長い行は、源 $X_0$ の形式の重さから来るもので、下の側の $L$ 値（指標の重さは $z \le c(\tau) \le 4b$）には、出ない。
+
+\textbf{$s_{\mathrm{main}}$ は、構成からは出てこない。勘定の中で、足して引く、基準の値である。}$s_\infty$ と $s_{\mathrm{fin}}$ は、jet の評価（ヤング図形の行ごとの、大きさと割り切れ方）から出る。$s_{\mathrm{main}}$ は、そこには出ない。Lean で $s_{\mathrm{main}}$ を使うのは、次の三か所だけである。
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{$\mathrm{rem}$ の定義}と、それを素数の和の剰余で書く補題（\lean{Data.totalRemainder_eq}、\lean{card_aPlaces_mul_mainPrimeSum}）。数論の側。
+\item \textbf{超過の評価}（\lean{jetSize_sub_mainPrimeSum_le}、\lean{mul_jetSize_sub_mainPrimeSum_sub_le}）。スターリングと、$p_N$ の窓。
+\item \textbf{定理 A(a) の、大きさの上界の書き直し}（\lean{stirlingLevelExcess}）。長い行の分を
+\[
+  m\sum_{\tau \in \Phi_a}\bigl(s_\infty(a) - s_{\mathrm{fin}}(a, \tau)\bigr) \;=\; \underbrace{\#\Phi_a\cdot m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr)}_{\text{超過。}a\log p_N\text{ と打ち消す}} \;-\; m\cdot\mathrm{rem}
+\]
+と分ける。$s_{\mathrm{main}}$ は、右辺で、足して引いているだけである。
+\end{enumerate}
+だから、$s_{\mathrm{main}}$ は、「長い行の分のうち、どこまでを $p_N$ で消し、どこからをズレとして残すか」の、切り分けの線である。線の引き方を変えても、(3) の左辺は変わらない。$s_{\mathrm{main}}$ を、平均の主項に取ってあるのは、残りの $\mathrm{rem}$ が、ちょうど、数論の量 $R_{q_0}(x)$ になるようにするためである。
 \end{interpretation}
 
 \begin{definition}[素数ごとの数：利得、損、割り切れる指数]\label{def:primenumbers}
