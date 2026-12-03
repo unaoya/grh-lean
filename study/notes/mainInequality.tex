@@ -686,6 +686,67 @@ $\mathrm{sm}(b) = (1 + 4b^{-4})/(1 - b^{-4})$。
 \end{itemize}
 \end{interpretation}
 
+\subsection{三つの特別な素数}\label{sec:MI-primes}
+
+設定のデータ $D$ は、特別な素数を三つ持つ：$p_0$、$p_1$（$M = p_0p_1$）と、$p_N$。三つとも、$D$ の中で固定され、証明の全体を通して同じものを使う。何のためにあるのかと、$M$ の側が二つである理由を、Lean の定義と証明から読める範囲でまとめる（調査の報告 \texttt{study/notes/findings-level-primes.md} による。書き手は、定義と、主な主張を読んだ）。
+
+\noindent\textbf{Lean のファイル}：\src{New/Setting/Data.lean}、\src{New/NumberTheory/Levels/LevelM/ChosenPlaces.lean}、\src{New/NumberTheory/DataExistence/PrimeWindowNorms.lean}、\src{New/AutomorphicForm/FormSpaces/GoodLevelDimension.lean}。
+
+\begin{definition}[三つの素数と、その条件]\label{def:MI-primes}
+\leanhead{\lean{Data}、\lean{Selmer.offPrimeLevelIndex}、\lean{exists_prime_pair_norm}}{New/Setting/Data.lean:78、New/LowerBound/RegularFamily/LevelGroupOrders.lean:64、New/NumberTheory/DataExistence/PrimeWindowNorms.lean:239}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $p_0 \ne p_1$ は素数で、$p_i \equiv 1 \bmod q_2^2$、$p_i \in [b^{10}, b^{11}]$。$\pi_M \in \mathcal{O}_K$ があって $\pi_M\bar\pi_M = p_0p_1 = M$。\textbf{選んだ素点}は、$E$ の素点で $\bar\pi_M$ を割るもの（各 $p_i$ の上に $f$ 個。共役の組の片方だけ）。
+\item $p_N$ は素数で、$p_N \equiv 1 \bmod q_2^2$、$\log p_N \in [\log N_-, \log N_- + \sqrt{\log b}]$、$N_- = \bar\kappa^{\,m}\bigl(M\,\mathrm{rd}_E/2\pi\bigr)^{m-1}b^{-15/2}$。$\pi_N \in \mathcal{O}_E$ があって $\pi_N\bar\pi_N = p_N$。
+\item 素数 $p$ について、$i(p) = 1$（$p = p_0$ のとき）、$i(p) = 0$（それ以外）。つまり $p_{i(p)} \ne p$。
+\end{enumerate}
+\end{definition}
+(1)、(2) は、構造体 \lean{Data} の欄（\texttt{levelPrime}、\texttt{levelPrime\_injective}、\texttt{piMBar}、\texttt{N}、\texttt{piN} など）。(3) が \lean{Selmer.offPrimeLevelIndex}。
+
+\begin{interpretation}[それぞれの役目]\label{int:MI-primes}
+\begin{center}\small
+\begin{tabular}{@{}p{0.1\linewidth}p{0.14\linewidth}p{0.68\linewidth}@{}}
+\toprule
+素数 & 大きさ & 役目 \\
+\midrule
+$p_0$、$p_1$ & $b^{10}$〜$b^{11}$ & テータ核の尺度 $\bar\pi_M$（$|\pi_M|^2 = M$。$s_\infty$ の中の $\log M$）。形式のレベル（選んだ素点で $1$ と合同）。有限群 $\bar{\mathsf G}$ と、良い冪等元 $e_0$。指標 $\chi_M$。良いひねりの上界（$r_p = 4v_p(p_{i(p)} - 1) + 2^{-p}$、局所の損の $b\,v_p(M)$） \\
+$p_N$ & $b^{22m}$ の程度 & $m$ 本の持ち上げの、無限素点での大きさの超過を、打ち消す（\ref{sec:MI-reading}）。上の列の形式のレベル（最後の行が $(0, \dots, 0, 1)$ と合同）と、源の形式が分岐していること \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{$p_N$ は、一つの目的のための素数である。}持ち上げ一本ごとに、長い行の大きさ $s_\infty(a)$ が、素数の和の主項 $s_{\mathrm{main}}$ より $a\log(\bar\kappa M\mathrm{rd}_E/2\pi)$ ほど大きい。$m$ 本ぶんの超過を、源の形式が $p_N$ で分岐していることから来る利得 $a\log p_N$ で打ち消す。(2) の $N_-$ は、そのための大きさである。代わりに、$p = p_N$ での割り切れ方の損 $\mathrm{err}_{p_N}$ と、源を分岐した形式に限る損 $f/(p_N - 1)$ を払う。
+\item \textbf{$p_0$、$p_1$ は、構成の全体に関わる。}持ち上げの核、形式のレベル、平行移動に使う群、良い形式の定義、良いひねりの上界に、出てくる。
+\item \textbf{ほかに、手前で決まっている素数}：虚二次体 $K = \mathbb{Q}(\sqrt{-d})$ の $d$、円分体の導手に入る $2, 3, 5, 7$。$D$ でなく、体の塔の側で決まる。\textbf{後から、その都度選ぶもの}：証明の中で動く素数 $p$、良いひねりの導手の素点 $Q$（$p$ と埋め込みごと）、例外の素数での印の素点。
+\end{itemize}
+\end{interpretation}
+
+\begin{interpretation}[$M$ の側が、二つである理由]\label{int:MI-twoprimes}
+Lean の証明の構造から読める理由は、次のとおり（「一つでは通らない」は、証明を読んでの判断で、Lean で試したものではない）。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{一番確かな理由：どの素数 $p$ についても、$p$ と違うレベルの素数が、一つ要る。}定理 C は、すべての素数 $p$ について、良いひねりを取る。その証明は、$p$ の上に無い、選んだ素点 $w_0$ を使う（$w_0$ は $p_{i(p)}$ の上。定義~\ref{def:MI-primes} (3)）。
+  \begin{itemize}[nosep]
+  \item ひねりの定理：$w_0$ での馴分岐の惰性の生成元から、セルマーのデータと、$L$ 値の系を作る。$r_p = 4v_p(\mathrm{N}w_0 - 1) + 2^{-p}$ は、ここから出る。
+  \item 主成分のガロア表現：$p$ と違う $p_l$ の上の、原始的なラベルの素点での惰性から、像が大きいことを出す。
+  \end{itemize}
+  レベルの素数が一つ（$M = p_0$）だと、$p = p_0$ のとき、そういう素点が無い。$i(p)$ の選び方は、$p_{i(p)} \ne p$ だけである（$p_i - 1$ が $p$ で割れにくい方を選ぶのではない）。
+\item \textbf{保型形式の側にも、同じ形の理由がある。}$\bar{\mathsf G} = \bar{\mathsf G}_0 \times \bar{\mathsf G}_1$（$p_i$ の側ごと）。$g \in \bar{\mathsf G}_i \setminus \{1\}$ の跡が $0$ になることを、\textbf{もう一方の素数} $p_j$ のレベルで、類の固定群が自明になることから出す。これを、目標の空間の次元が正であること（二つの冪等元が、それぞれ次元の $b^{-8}/2$ 以下しか捨てない）と、ポアンカレ写像のほぼ等長（ベッセル部分群の項の跡の計算）が使う。一つだと、$\bar{\mathsf G}$ の元が「別の素数で $1$」にならず、この計算の道が無い。
+\item \textbf{二つは、互いに補い合う。}片方の側の評価に、もう片方の側の固定群の自明さを使う。どちらが「$p$ から離れた方」になるかは、$p$ による。だから、良い冪等元は、両方の素数で要る。
+\item \textbf{$D$ の存在の証明でも、二つが要る（こちらは、作り方の都合）。}$K$ の整数 $\pi_M$ で $\pi_M\bar\pi_M = M$ となるものを、類数 $h_K$ についての鳩の巣論法で作る：窓から取った $h_K + 1$ 個の、分解する素数のうち、上の素イデアルの類が等しい二つ $p_i$、$p_j$ を選ぶと、積のイデアルが単項になる（\lean{exists_prime_pair_norm}）。素数一つで作るには、単項な素イデアルの上の素数が要り、ヒルベルト類体でのチェボタレフの定理が要る。Lean は、それを使わない。$\pi_N$ は、$E$ が $i$ を含むので、$p_N = a^2 + b^2$ から $a + bi$ として、一つの素数で作れる。
+\item \textbf{二つにしたための費用。}$p_0$ と $p_1$ の大きさが揃っていること（$M/b \le p_i^2$。ポアンカレ写像の残りの項の評価で使う）。ほぼ等長の誤差と、次元の損が、素数ごとの分の二倍になること。
+\item \textbf{二つを区別しない所。}$\chi_M$、$s_\infty$ の $\log M$、局所の損の $b\,v_p(M)$、テータの尺度、上界の側は、$M = p_0p_1$ を、まとめて、対称に使う。素数が一つでも、同じ議論が通りそうである（推測）。
+\end{itemize}
+\end{interpretation}
+
+\begin{interpretation}[保型形式に、条件が付く素点]\label{int:MI-badprimes}
+この証明の保型形式は、ほとんどの素点で、条件が「整であること」だけである（標準の格子を保つ。上半平面で言えば、レベル $1$）。条件が付くのは：
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{選んだ素点（$\pi_M$ の側）}：$1$ と合同（主合同部分群。$\Gamma(M)$ に当たる）。目標の空間は、さらに、$e_0$ の像（その素点での、有限体上の $GL$ の表現が、原始的なラベルを持つもの）。
+\item \textbf{$\pi_N$ を割る素点}：最後の行が $(0, \dots, 0, 1)$ と合同（$\Gamma_1(N)$ に当たる）。上の列の形式と、源の形式に付く。目標の空間には、付かない。
+\item \textbf{ひねりの導手の素点 $Q$}：定理 C の中で、ひねった持ち上げの行き先にだけ。
+\end{itemize}
+群の側の悪い素点は、無い：$E$ が $1$ の原始 $5040$ 乗根を含むことから、$E/E^+$ が有限素点で不分岐になり、標準の格子が、すべての有限素点で自己双対になる。素数ごとに議論が分かれる所（分解しない小さい素数、例外の素数、$p = d$）は、形式のレベルでなく、$K$ での分解と、CM 曲線の還元から来る。
+\end{interpretation}
+
 \subsection{組み立て}\label{sec:MI-assembly}
 
 \noindent\textbf{Lean のファイル}：\src{New/MainInequality/MainInequality.lean}。
