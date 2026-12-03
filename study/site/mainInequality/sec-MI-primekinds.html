@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.8 素数の種類：三つの側を、並べる — 主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</a><ol><li><a href="part-assembly.html" class=""><span class="no">1</span>主不等式の組み立て</a><ol><li><a href="sec-MI-statement.html" class=""><span class="no">1.1</span>主張</a></li><li><a href="sec-MI-m.html" class=""><span class="no">1.2</span><span class="math inline">\(m\)</span> の役目：<span class="math inline">\(\sqrt{x}\)</span> と、空間の符号</a></li><li><a href="sec-MI-inputs.html" class=""><span class="no">1.3</span>入力</a></li><li><a href="sec-MI-spanning.html" class=""><span class="no">1.4</span>張ること（定理 B）：線形代数と、当てはめ</a></li><li><a href="sec-MI-translates.html" class=""><span class="no">1.5</span>なぜ、平行移動した像を使うのか</a></li><li><a href="sec-MI-primes.html" class=""><span class="no">1.6</span>三つの特別な素数</a></li><li><a href="sec-MI-product.html" class=""><span class="no">1.7</span>積公式：一つの数 <span class="math inline">\(W\)</span> を、二通りに測る</a></li><li><a href="sec-MI-primekinds.html" class="cur"><span class="no">1.8</span>素数の種類：三つの側を、並べる</a></li><li><a href="sec-MI-estimates.html" class=""><span class="no">1.9</span>不等式の評価の全体図</a></li><li><a href="sec-MI-assembly.html" class=""><span class="no">1.10</span>組み立て</a></li><li><a href="sec-MI-scales.html" class=""><span class="no">1.11</span>大きさの条件</a></li><li><a href="sec-MI-exponents.html" class=""><span class="no">1.12</span>大きさの条件を、冪で読む</a></li></ol></li><li><a href="part-A.html" class=""><span class="no">2</span>定理 A：持ち上げた保型形式の、大きさと割り切れ方</a></li><li><a href="part-PM.html" class=""><span class="no">3</span>ポアンカレ写像：ほぼ等長と、二次モーメント</a></li><li><a href="part-C.html" class=""><span class="no">4</span>定理 C：共体積と指数の下界</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-assembly.html">1 主不等式の組み立て</a></div>
+<h2 id="sec:MI-primekinds"><span class="secno" data-lv="1">1.8</span> 素数の種類：三つの側を、並べる</h2>
+<p><span class="anchor"></span></p>
+<p>素数ごとの評価は、三か所にある：上界の側（定理 A(b) の利得と損。<a class="ref" href="sec-proofAb.html#sec:Ab-kinds">2.8.3</a>）、下界の側（良いひねりの費用。<a class="ref" href="sec-C-goodtwists.html#sec:C-kinds">4.3.3</a>）、素数の和。素数を、大きさと、性質で分けて、三つの側で何が起きるかを、並べる。大きさの順は <span class="math inline">\(x &lt; kt &lt; x_1 &lt; 2b &lt; p_0, p_1 &lt; p_N\)</span> である（<span class="math inline">\(kt \approx x^{10}\)</span>、<span class="math inline">\(x_1 \ge x^{10^6}\)</span>、<span class="math inline">\(b \ge x_1^{10^6}\)</span>、<span class="math inline">\(p_i \approx b^{10}\)</span>、<span class="math inline">\(p_N \approx b^{22m}\)</span>）。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">素数</th>
+<th style="text-align: left;">上界（定理 A(b)）</th>
+<th style="text-align: left;">下界（良いひねり）</th>
+<th style="text-align: left;">素数の和</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p &lt; x\)</span>、非分裂</td>
+<td style="text-align: left;">利得あり。損：衝突、図形の比べ（<span class="math inline">\(\pm1 \bmod m\)</span> なら <span class="math inline">\(m\)</span> 倍。例外なら余長）</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{crys}_p\)</span>（大きい）。<span class="math inline">\(p \le kt\)</span> の道（分岐した図）</td>
+<td style="text-align: left;"><span class="math inline">\(b\)</span> の素点と、ほかの素点の、両方の項</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x \le p &lt; x_1\)</span>、非分裂</td>
+<td style="text-align: left;">同上</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{crys}_p\)</span>。<span class="math inline">\(p \le kt\)</span> か否かで、道が分かれる</td>
+<td style="text-align: left;"><span class="math inline">\(b\)</span> の素点の項は <span class="math inline">\(0\)</span>。ほかの素点の項だけ</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p &lt; x_1\)</span>、分解</td>
+<td style="text-align: left;">何もない</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{crys}_p\)</span>（道は、上の二行と同じ分かれ方）</td>
+<td style="text-align: left;">何もない</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x_1 \le p \le 2b\)</span></td>
+<td style="text-align: left;">何もない</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{crys}_p\)</span>（<span class="math inline">\(\lfloor 2b/p\rfloor\)</span> 以上）</td>
+<td style="text-align: left;">何もない</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p &gt; 2b\)</span>、特別でない</td>
+<td style="text-align: left;">何もない</td>
+<td style="text-align: left;"><span class="math inline">\(2^{-p}\)</span> だけ</td>
+<td style="text-align: left;">何もない</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span></td>
+<td style="text-align: left;">何もない（分解、<span class="math inline">\(x_1\)</span> 以上）</td>
+<td style="text-align: left;">馴分岐の型の損。ひねりの材料</td>
+<td style="text-align: left;">何もない</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p_N\)</span></td>
+<td style="text-align: left;">利得 <span class="math inline">\(0\)</span>。損：重さの和＋フーリエ変換の分母</td>
+<td style="text-align: left;"><span class="math inline">\(2^{-p}\)</span> だけ（ひねりは <span class="math inline">\(p_N\)</span> で不分岐）</td>
+<td style="text-align: left;">何もない</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(p = d\)</span></td>
+<td style="text-align: left;">非分裂の扱いに、重なりの項が加わる</td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{crys}_d\)</span>（<span class="math inline">\(d \le kt\)</span> の道）</td>
+<td style="text-align: left;"><span class="math inline">\(I_p\)</span> が全部の <span class="math inline">\(e \ge 1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(N_{\mathrm{GL}}\)</span>、<span class="math inline">\(p_i - 1\)</span>、<span class="math inline">\(h_{\mathrm{odd}}\)</span>、<span class="math inline">\(h_1\)</span> を割る素数</td>
+<td style="text-align: left;">上の行による</td>
+<td style="text-align: left;">付値の分が加わる</td>
+<td style="text-align: left;">上の行による</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="env ex" data-num="1.8.1" id="int:MI-primekinds"><p class="env-head"><span class="env-name">解釈 1.8.1</span><span class="env-title">（表から読めること）</span></p>
+
+<ul>
+<li><p><strong>三つの側の境目は、別々の数である</strong>：上界と素数の和は、<span class="math inline">\(K\)</span> での分解と、<span class="math inline">\(x\)</span>、<span class="math inline">\(x_1\)</span>。下界は、<span class="math inline">\(2b\)</span> と、<span class="math inline">\(M\)</span> と、<span class="math inline">\(kt\)</span>（<span class="math inline">\(x\)</span> と <span class="math inline">\(x_1\)</span> の間）。同じ素数が、二つの側で特別になるのは、非分裂の小さい素数（上界で利得と損、下界で <span class="math inline">\(\mathrm{crys}_p\)</span>）だけで、そこでも、二つの費用は、足されるだけである（<a class="ref" href="sec-MI-product.html#sec:MI-product">1.7</a>）。</p></li>
+<li><p><strong>設定の素数は、片側でだけ特別</strong>：<span class="math inline">\(p_N\)</span> は上界、<span class="math inline">\(p_0\)</span>・<span class="math inline">\(p_1\)</span> は下界。</p></li>
+<li><p><strong>費用の主な出どころ</strong>：上界の側は <span class="math inline">\(p_N\)</span>（<span class="math inline">\(f\,a\log b\)</span> の定数倍）。下界の側は <span class="math inline">\(p \le 2b\)</span> の全部（<span class="math inline">\(\log C_{\mathrm{crys}} \approx 2b\log b\)</span> に、<span class="math inline">\(f\,m/k\)</span> などが掛かる）。素数の和は、費用ではなく、主な量 <span class="math inline">\(\mathrm{main}\)</span> の一部で、上界と下界で、ちょうど消える。</p></li>
+<li><p><strong><span class="math inline">\(x_1 \le p \le 2b\)</span> の素数は、数が多い</strong>（約 <span class="math inline">\(2b/\log b\)</span> 個）のに、上界でも、素数の和でも、何も起きない。費用は、下界の側の結晶的な損だけである。</p></li>
+<li><p>表の「<span class="math inline">\(kt \approx x^{10}\)</span>」などの大きさは、<a class="ref" href="sec-MI-exponents.html#sec:MI-sizes">1.12.1</a> による。<span class="math inline">\(p_N\)</span> が <span class="math inline">\(N_{\mathrm{GL}}\)</span> などを割ることは、大きさからは排除されない（<span class="math inline">\(N_{\mathrm{GL}}\)</span> は <span class="math inline">\(p_i^{\,a} - 1\)</span> の積）。その場合は、最後の行が加わる。</p></li>
+</ul>
+</div>
+
+<div class="pager"><span><a href="sec-MI-product.html">← 1.7 積公式：一つの数 \(W\) を、二通りに測る</a></span><span><a href="sec-MI-estimates.html">1.9 不等式の評価の全体図 →</a></span></div></main></div></body></html>

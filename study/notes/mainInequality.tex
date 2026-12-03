@@ -879,6 +879,38 @@ $F$ & $F(1)$ の大きさ（式から） & $F(\xi_\iota)$ の大きさ $\mathrm{
 \end{itemize}
 \end{interpretation}
 
+\subsection{素数の種類：三つの側を、並べる}\label{sec:MI-primekinds}
+
+素数ごとの評価は、三か所にある：上界の側（定理 A(b) の利得と損。\ref{sec:Ab-kinds}）、下界の側（良いひねりの費用。\ref{sec:C-kinds}）、素数の和。素数を、大きさと、性質で分けて、三つの側で何が起きるかを、並べる。大きさの順は $x < kt < x_1 < 2b < p_0, p_1 < p_N$ である（$kt \approx x^{10}$、$x_1 \ge x^{10^6}$、$b \ge x_1^{10^6}$、$p_i \approx b^{10}$、$p_N \approx b^{22m}$）。
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.2\linewidth}p{0.25\linewidth}p{0.25\linewidth}p{0.2\linewidth}@{}}
+\toprule
+素数 & 上界（定理 A(b)） & 下界（良いひねり） & 素数の和 \\
+\midrule
+$p < x$、非分裂 & 利得あり。損：衝突、図形の比べ（$\pm1 \bmod m$ なら $m$ 倍。例外なら余長） & $\mathrm{crys}_p$（大きい）。$p \le kt$ の道（分岐した図） & $b$ の素点と、ほかの素点の、両方の項 \\
+$x \le p < x_1$、非分裂 & 同上 & $\mathrm{crys}_p$。$p \le kt$ か否かで、道が分かれる & $b$ の素点の項は $0$。ほかの素点の項だけ \\
+$p < x_1$、分解 & 何もない & $\mathrm{crys}_p$（道は、上の二行と同じ分かれ方） & 何もない \\
+$x_1 \le p \le 2b$ & 何もない & $\mathrm{crys}_p$（$\lfloor 2b/p\rfloor$ 以上） & 何もない \\
+$p > 2b$、特別でない & 何もない & $2^{-p}$ だけ & 何もない \\
+$p_0$、$p_1$ & 何もない（分解、$x_1$ 以上） & 馴分岐の型の損。ひねりの材料 & 何もない \\
+$p_N$ & 利得 $0$。損：重さの和＋フーリエ変換の分母 & $2^{-p}$ だけ（ひねりは $p_N$ で不分岐） & 何もない \\
+$p = d$ & 非分裂の扱いに、重なりの項が加わる & $\mathrm{crys}_d$（$d \le kt$ の道） & $I_p$ が全部の $e \ge 1$ \\
+$N_{\mathrm{GL}}$、$p_i - 1$、$h_{\mathrm{odd}}$、$h_1$ を割る素数 & 上の行による & 付値の分が加わる & 上の行による \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{interpretation}[表から読めること]\label{int:MI-primekinds}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{三つの側の境目は、別々の数である}：上界と素数の和は、$K$ での分解と、$x$、$x_1$。下界は、$2b$ と、$M$ と、$kt$（$x$ と $x_1$ の間）。同じ素数が、二つの側で特別になるのは、非分裂の小さい素数（上界で利得と損、下界で $\mathrm{crys}_p$）だけで、そこでも、二つの費用は、足されるだけである（\ref{sec:MI-product}）。
+\item \textbf{設定の素数は、片側でだけ特別}：$p_N$ は上界、$p_0$・$p_1$ は下界。
+\item \textbf{費用の主な出どころ}：上界の側は $p_N$（$f\,a\log b$ の定数倍）。下界の側は $p \le 2b$ の全部（$\log C_{\mathrm{crys}} \approx 2b\log b$ に、$f\,m/k$ などが掛かる）。素数の和は、費用ではなく、主な量 $\mathrm{main}$ の一部で、上界と下界で、ちょうど消える。
+\item \textbf{$x_1 \le p \le 2b$ の素数は、数が多い}（約 $2b/\log b$ 個）のに、上界でも、素数の和でも、何も起きない。費用は、下界の側の結晶的な損だけである。
+\item 表の「$kt \approx x^{10}$」などの大きさは、\ref{sec:MI-sizes} による。$p_N$ が $N_{\mathrm{GL}}$ などを割ることは、大きさからは排除されない（$N_{\mathrm{GL}}$ は $p_i^{\,a} - 1$ の積）。その場合は、最後の行が加わる。
+\end{itemize}
+\end{interpretation}
+
 \subsection{不等式の評価の全体図}\label{sec:MI-estimates}
 
 主な主張を、不等式の評価だけに注目して、一枚にまとめる。「何を評価すると、何が評価できるか」の流れである。数の出どころと丸めは、各部の解釈（解釈~\ref{int:MI-pNflow}、\ref{int:Ab-loss}、\ref{int:PM-sizes}、\ref{int:C-primekinds}）と、記録 \texttt{study/notes/findings-inequalities-survey.md}、\texttt{findings-log-bounds.md} による。「本当の大きさ」は、書き手の概算である。
@@ -4501,6 +4533,53 @@ $N_{\mathrm{GL}}$ を、選んだ素点の剰余体の上の群 $GL_{rt}$ の位
 \noindent\textbf{印 \texttt{snap-20261202-11} での変化}（定義を読んだ）。三つの役目に、別々の数が付いた。以前は、分岐、セルマー群の長さ、$L$ 値の比の付値に、同じ一つの数 $e_p = (4f + 3)r\,v_p(N_{\mathrm{GL}}) + 2^{-p}$ を使っていた。いまは、$L$ 値の比の上界は $r_p = 4v_p(p_{i(p)} - 1) + 2^{-p}$ で、これは、$L$ 値の比と群環の元の値を結ぶ不等式（補題~\ref{lem:C-bridge-Lineq}）の右辺 $4v(\mathrm{N}w - 1)$ の形そのものである。$c_p$ も、定理~\ref{thm:C-ribet} の (2) の四つの項を、そのまま足した形になった（以前は $(1 + 2t)e_p$ にまとめていた）。
 
 $p \nmid N_{\mathrm{GL}}$ なら $\mathrm{sel}_p = 2^{-p}$、$p \nmid p_{i(p)} - 1$ なら $r_p = 2^{-p}$ で、ほぼ $0$ である。$2^{-p}$ は、和が収束するように選んだ、任意の小さい数。どの数も、$\iota$ にも、ひねりにも、$j$ にもよらない。$\rho_p$ は $L$ 値の比、$\pi_p$ は、持ち上げ全体への射影、$d_p$ は、主な組への射影の内積（階数 $1$ の類数の分が足される）の上界である。
+
+\subsubsection{素数の種類（下界の側）}\label{sec:C-kinds}
+
+\noindent\textbf{Lean のファイル}：\src{New/LowerBound/RegularFamily/LocalExponents.lean}、\src{New/GoodTwists/LocalLoss/Basic.lean}。
+
+定義~\ref{def:C-localexp} の数は、どれも、決まった整数の $p$ 進付値と、$2^{-p}$ の和である。だから、下界の側の素数の種類は、\textbf{どの整数を割るか}で決まる。Lean に、種類の述語は無い（数の定義の中の付値が、その役目をしている）。
+
+\begin{definition}[費用の出る素数の集合]\label{def:C-kinds}
+\leanhead{\lean{chosenGroupOrder}、\lean{Selmer.offPrimeLevelIndex}、\lean{oddClassLengthBoundingInteger}、\lean{crystallineLoss}、\lean{crystallineLossInteger}、\lean{inverseRatioValuationBound}、\lean{twistedSelmerLengthBound}、\lean{defectBound}、\lean{denominatorError}、\lean{projectionDenominatorValuationBound}}{New/NumberTheory/Levels/LevelM/ChosenResidueGroupOrders.lean:49、New/LowerBound/RegularFamily/LevelGroupOrders.lean:64、New/LowerBound/RegularFamily/LocalExponents.lean:53、New/GoodTwists/LocalLoss/Basic.lean:68、New/GoodTwists/LocalLoss/Basic.lean:63、New/LowerBound/RegularFamily/LocalExponents.lean:37、New/LowerBound/RegularFamily/LocalExponents.lean:30、New/LowerBound/RegularFamily/LocalExponents.lean:44、New/LowerBound/RegularFamily/LocalExponents.lean:67、New/LowerBound/RegularFamily/LocalExponents.lean:80}
+素数の、六つの有限集合を置く。
+\begin{center}\small
+\begin{tabular}{@{}p{0.2\linewidth}p{0.4\linewidth}p{0.32\linewidth}@{}}
+\toprule
+集合 & 定義 & $0$ でなくなる数 \\
+\midrule
+$S_M$ & $\{p : p \mid M\} = \{p_0, p_1\}$ & $\lambda_p$ の $b\,v_p(M)$ \\
+$S_{\mathrm{crys}}$ & $\{p : \mathrm{crys}_p \ne 0\}$、$\mathrm{crys}_p = v_p(C_{\mathrm{crys}})$ & $\lambda_p$ の $\mathrm{crys}_p$ \\
+$S_{\mathrm{GL}}$ & $\{p : p \mid N_{\mathrm{GL}}\}$ & $\mathrm{sel}_p$、$\eta_p$、$c_p$ の $v_p(N_{\mathrm{GL}})$ \\
+$S_\rho$ & $\{p : p \mid p_{i(p)} - 1\}$ & $r_p$ の $4v_p(p_{i(p)} - 1)$ \\
+$S_{\mathrm{odd}}$ & $\{p : p \mid h_{\mathrm{odd}}\}$ & $\eta_p$ の $t\,v_p(h_{\mathrm{odd}})$ \\
+$S_1$ & $\{p : p \mid h_1\}$ & $d_p$ の $v_p(h_1)\log p$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+$p$ が、六つのどれにも入らなければ、$r_p = \mathrm{sel}_p = 2^{-p}$、$\lambda_p = \eta_p = 0$、$c_p = (1 + 2t)\,2^{-p}$。
+\end{definition}
+
+\begin{interpretation}[種類ごとの、議論と数]\label{int:C-kinds}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{確かさ。}数の式は、定義~\ref{def:C-localexp}（Lean の定義を読んだ）。「議論」の列と、$S_{\mathrm{crys}} = \{p \le 2b\}$ は、調査の報告による（解釈~\ref{int:C-primekinds}）。}}
+\begin{center}\small
+\begin{tabular}{@{}p{0.2\linewidth}p{0.3\linewidth}p{0.42\linewidth}@{}}
+\toprule
+種類 & 費用 & 議論 \\
+\midrule
+どの集合にも入らない（$p > 2b$ の、ほとんど） & $2^{-p}$ だけ & ひねりは要る。局所の損は $0$（不分岐の道。フォンテーヌ・ラファイユの範囲に当たる） \\
+$S_{\mathrm{crys}}$（$p \le 2b$） & $\lambda_p \propto \mathrm{crys}_p \ge \lfloor 2b/p\rfloor$ & 局所の損の、三つの道：$p \le kt$（分岐した図）、$p > kt$ で $\mathrm{crys}_p \ge h^3$、$p > kt$ で $\mathrm{crys}_p < h^3$ \\
+$S_M$（$p_0$、$p_1$） & $\lambda_p \propto b$（丸め。本当は、$b$ によらない定数。候補 142） & 局所の損の、馴分岐の型の道。ひねりは、もう一方のレベルの素数から作る \\
+$S_{\mathrm{GL}}$、$S_\rho$、$S_{\mathrm{odd}}$、$S_1$ & それぞれの付値 & 議論は、ほかの素数と同じ。数だけが大きくなる \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{和への寄与}（補題~\ref{lem:C-sums}）：$S_{\mathrm{crys}}$ の分 $\log C_{\mathrm{crys}} \approx 2b\log b$ が主。$S_M$ の分 $b\log M$ は、丸めた形では同じ大きさだが、本当は定数 $\times\log M$。$S_{\mathrm{GL}}$ の分 $A\log N_{\mathrm{GL}}$、類数の分は、$x$ の冪で、無視できる。$2^{-p}$ の分は、収束する級数。
+\item \textbf{議論が変わるのは、$S_{\mathrm{crys}}$ と $S_M$ だけ}で、それも、局所の損の所だけである。残りの四つは、付値として、数に入るだけ。
+\item 上界の側の種類（定義~\ref{def:Ab-kinds}）は、$K$ での分解と、$x_1$ で決まる。こちらは、重さ $b$ と、レベル $M$ で決まる。二つを並べた表は、\ref{sec:MI-primekinds}。
+\end{itemize}
+\end{interpretation}
 
 \subsubsection{結論}\label{sec:C-twistthm}
 
