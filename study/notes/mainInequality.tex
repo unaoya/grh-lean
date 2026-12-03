@@ -1024,7 +1024,8 @@ $\Phi_a$、$\Phi_b$ を、$a$ の素点、$b$ の素点の集合とすると
 \item $R$：知りたい量。
 \item $M$、$G$、$\hat{G}$：仮定に、逆の符号で二回ずつ現れて、結論から消える数。
 \item $\varepsilon$、$E$、$\delta$、$a_p$：誤差。
-\item $e_p$：素数ごとの指数の上界（負になりうる）。$a_p$、$e_p$ は、有限個の $p$ を除いて $0$。
+\item $e_p$：素数ごとの指数の上界（負になりうる）。
+\item \textbf{素数についての和の読み方。}$a_p$ などは、すべての素数で $0$ でないことがある。下の $\sum_p$ を含む不等式は、「決まった有限集合 $S$ を含む、素数のすべての有限集合 $U$ について、$\sum_{p \in U}$ が、右辺以下」の意味である（積公式の補題~\ref{lem:C-rational} の形）。
 \end{itemize}
 
 \textbf{仮定。}
@@ -1086,7 +1087,7 @@ $\ell$ と $e_p$ は、どちらも、単独では大きな数である。$M$ �
 
 \textbf{理想の形は、そのままでは実現できない。}(H4) を満たす、$V$ の基底は、取れない。取れるのは、$n < d$ 本の、一次独立な、短いベクトルだけである。そこで、残りの $d - n$ 本を、別の種類のベクトル（短くはないが、大きさと分母が分かっているもの）で補う。少し複雑になるが、同じ仕組みで、不等式が出る。
 
-\textbf{仮定の変え方。}(H1)、(H2)、(H3) は、そのまま。(H4)、(H5) を、$n$ 本についての仮定に替え、二つ足す。新しい誤差の数：$\beta$、$c_p$（有限個の $p$ を除いて $0$）。
+\textbf{仮定の変え方。}(H1)、(H2)、(H3) は、そのまま。(H4)、(H5) を、$n$ 本についての仮定に替え、二つ足す。新しい誤差の数：$\beta$、$c_p$（和の読み方は、理想の形と同じ）。
 \begin{center}\small
 \begin{tabular}{@{}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.6\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
 \toprule
@@ -1170,20 +1171,74 @@ $G$、$\hat{G}$ & 利得の和 $\sum_p\mathrm{gain}_p\log p$ と、整数に丸�
 
 \subsection{当てはめ：具体的な数での計算}\label{sec:MI-application}
 
-抽象的な形（\ref{sec:MI-abstract}）の「現実の形」に、具体的な対象と数を入れると、主不等式の証明になる。この節は、その計算である。使う定理（仮定 (H1)〜(H7) を実現するもの）の主張は、後の節（\ref{sec:MI-H-setting}〜\ref{sec:MI-H7}）に、仮定ごとに置く。
+抽象的な形（\ref{sec:MI-abstract}）の「現実の形」に、具体的な対象と数を入れると、主不等式が、本当に出るかを、確かめる。使う定理（仮定 (H1)〜(H7) を実現するもの）は、後の節（\ref{sec:MI-H-setting}〜\ref{sec:MI-H7}）に、仮定ごとに置く。
 
+\subsubsection{確かめ：現実の形に、数を入れる}\label{sec:MI-check}
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}Lean の主不等式の証明（\src{New/MainInequality/MainInequality.lean}。定理 \lean{star_inequality}）の本文を、全部読んで、現実の形の仮定と結論に、一つずつ当てた。定理 C（\lean{Data.integral_forms_long_of_targetIndexNorm_le}）は、主張と、証明の最初と最後を読んだ。結果：\textbf{現実の形に、下の数を入れると、Lean の証明の式と、一致する。}抽象的な形の側に、直す所が一つ見つかった（下の「見つかったずれ」）。}}
+
+\textbf{入れる数。}$d = \dim\mathcal{T}$、$u = fa(\log b)^3$、$L = u\log b$ とする。
 \begin{center}\small
-\begin{tabular}{@{}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.62\linewidth}@{}}
+\begin{tabular}{@{}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}@{}}
 \toprule
-抽象的な形の証明の段 & この節の、どこか \\
+現実の形 & 入れるもの（Lean の名前） & 上界（Lean の証明の中） \\
 \midrule
-短いベクトルを選ぶ。アダマール & 組み立ての段 (1) \\
-指数を、素数について足す & 段 (2) \\
-一つの $\iota$ での評価。積公式 & Lean の部品（\ref{sec:C-lattice}）。いまは、定理 C の証明の中で使う。段 (3) \\
-打ち消し（$M$、$G$）と、誤差のまとめ & 段 (4)、(5)、(6) \\
+$R$ & $m\cdot\mathrm{rem}$（\lean{totalRemainder}） & --- \\
+$M$ & $\mathrm{main}$（\lean{mainAmount}） & --- \\
+$G$ & $\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p$ & --- \\
+$\hat{G}$ & $\sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}g_p\log p$（\lean{gainExponent}） & $G - \hat{G} \le u + b$ \\
+$n$ & 像の和 $\sum_{s \in t}\mathrm{im}(s\mathfrak{p})$ の次元 & $(1 - 4/b^2)\,d \le n \le d$ \\
+$\varepsilon$ & $\log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}$（\lean{shortSpanningThreshold}、\lean{compositeLiftLogError}、\lean{projectedPoincareClassFactor}） & $u$、$u$、$x^{99}$ \\
+$e_p$ & $\#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p$ & --- \\
+$\delta$ & $d\cdot I_0$、$I_0 = \tfrac52\bigl(1 + \log\tfrac{1}{16\epsilon_{\mathrm{B}}}\bigr)\cdot u$（$\epsilon_{\mathrm{B}}$ は定理 B の誤差） & $I_0 \le 5\log(1 + 2b^2)\cdot u$ \\
+$E + \sum_pa_p\log p$ & $d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}})$（\lean{liftDeterminantRatioLogError}、\lean{chainDeterminantRatioScalarLogBound}） & $m\,E_{\mathrm{lift}} \le L$、$E_{\mathrm{scal}} \le b$ \\
+$\beta$ & $b_{\mathrm{aux}}$（\lean{auxiliaryFormLogNormSqBound}） & $2x_1^2b^2$ \\
+$\sum_pc_p\log p$ & $b_\gamma$（\lean{auxiliaryScalarInverseNormSqLogBound}） & $b$ \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+\textbf{仮定が、どこで満たされるか}（Lean の証明の行の順）。
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{族 $y$ を作る}（(H4$'$) の「$n$ 本」）。シーソーのスケールを取り、定理 B で、平行移動の集合 $t$ を取る。定理 A(a) の短い形式の像 $s\mathfrak{p}\varphi$ の全体が張る空間から、基底 $y_1, \dots, y_n$ を選ぶ。$n \ge d - (\text{不足})$、不足 $\le 4d/b^2$。
+\item \textbf{長さ}（(H4$'$) の「短い」）。$y_i$ は、短い形式の像なので、$\|\Theta_1y_i\|_\sigma^2 \le e^{\ell}$、$\ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \varepsilon$。Lean では、アダマール（\lean{TwistedLattice.covolumeLe_of_normSqAt_le}）で、共体積 $\le n\,\ell$ の形にして渡す。
+\item \textbf{指数}（(H5$'$)）。定理 A(b) から、すべての $\iota$ と、導手が $p$ と素なすべてのひねりで、指数 $\le p^{e_p}$。素数について足す：損の和 $\sum_p\mathrm{err}_p\log p \le u$ と、個数 $\#t\cdot\dim\mathcal{A}_X \le \tfrac{I_0}{u}\,d$ から、$\sum_{p \in U}e_p\log p \le d\,I_0 - n\,\hat{G}$。
+\item \textbf{体積の側と、補うベクトル}（(H1)、(H2)、(H3)、(H6)）。Lean では、定理 C の中にある。定理 C の結論は
+\[
+  d\,\bigl(\mathrm{main} - (m\,E_{\mathrm{lift}} + E_{\mathrm{scal}})\bigr) \;\le\; n\,\ell + 2\bigl(d\,I_0 - n\,\hat{G}\bigr) + (d - n)(b_{\mathrm{aux}} + b_\gamma)
+\]
+で、現実の形の証明の、積公式の段の式
+\[
+  d\cdot M \;\le\; n\cdot\ell + (d - n)\Bigl(\beta + \sum_pc_p\log p\Bigr) + E + \sum_p(2e_p + a_p)\log p
+\]
+に、上の数を入れたものと、同じである。
+\item \textbf{$M \ge 0$}（(H7)）。\lean{mainAmount_nonneg}。
+\end{enumerate}
+
+\textbf{結論に、数を入れる。}現実の形の結論は
+\[
+  n\cdot R \;\le\; n\cdot\varepsilon + 2n\,(G - \hat{G}) + 2\delta + \Bigl(E + \sum_pa_p\log p\Bigr) + (d - n)\Bigl(\beta + \sum_pc_p\log p\Bigr) .
+\]
+数を入れて、上界を使うと
+\begin{align*}
+  n\cdot m\cdot\mathrm{rem} &\le n\,\bigl(\varepsilon + 2(G - \hat{G})\bigr) + 2\,d\,I_0 + d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}) + (d - n)(b_{\mathrm{aux}} + b_\gamma) \\
+  &\le n\,L + 2\,d\,I_0 + d\,(L + b) + d\,b \\
+  &\le d\,(4L + 2I_0) .
+\end{align*}
+二行目は、四つの上界：$\varepsilon + 2(G - \hat{G}) \le x^{99} + 4u + 2b \le L$、$m\,E_{\mathrm{lift}} \le L$、$E_{\mathrm{scal}} \le b$、$(d - n)(b_{\mathrm{aux}} + b_\gamma) \le \tfrac{4d}{b^2}(2x_1^2b^2 + b) \le d\,b$。三行目は、$n \le d$ と $b \le L$。最後に、$n \ge d/2$ で割ると
+\[
+  m\cdot\mathrm{rem} \;\le\; 2\,(4L + 2I_0) \;\le\; 8L + 40\log(1 + 2b^2)\cdot u \;\le\; fa(\log b)^5 .
+\]
+Lean の証明の式（\texttt{h\_signed}、\texttt{h\_round}、\texttt{h\_long}、\texttt{h\_main}、\texttt{h\_both}、\texttt{h\_err}）は、この順の計算である。Lean は、$M \ge 0$ を、$n(\mathrm{main} + L) \le d(\mathrm{main} + L)$ の形で使う（$nL \le dL$ も、一緒にまとめてある）。
+
+\textbf{確かめて分かったこと。}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{主不等式の証明に、現実の形に入らない議論は、無かった。}当てはめの側に残るのは、(a) 族 $y$ を選ぶ線形代数（張る空間の基底を取る）、(b) 定理 B の個数と不足を、数に直す計算、(c) 誤差を $L$ と $I_0$ にまとめる、大きさの比べ（\lean{le_of_hasLogBound} が十二か所）、だけである。
+\item \textbf{仮定の束ね方は、Lean と、少し違う。}Lean は、(H4$'$) を、長さでなく共体積で渡す（アダマールは、当てはめの側）。(H1)、(H2)、(H3)、(H6) と積公式は、定理 C の中にある。$T_1 = \Theta_1$ が単射であること（設定の条件）も、定理 C の中で使う（補題~\ref{lem:C-inj}）。
+\item \textbf{定数の出どころが見える。}最後の $8L + 4I_0$ の係数は、$4L = L$（長さの誤差）$+\,L$（持ち上げの費用）$+\,2L$（$E_{\mathrm{scal}} \le b$ と、補う費用 $\le b$ を、それぞれ $L$ に上げた分）、$2I_0$ は指数が二回入る分、全体の $2$ 倍は $n \ge d/2$。
+\end{itemize}
+
+\textbf{見つかったずれ：素数についての和。}抽象的な形では、「$a_p$、$c_p$、$e_p$ は、有限個の $p$ を除いて $0$」と書いていた。実際には、$e_p$ は、有限個の素数（$\mathcal{P}_{\mathrm{ns}} \cup \{p_N\}$）でだけ $0$ でないが、\textbf{体積の側の $a_p$ は、すべての素数で $0$ でない}（良いひねりの数に、$2^{-p}$ の項がある。定義~\ref{def:C-localexp}）。補うベクトルの $c_p$ が、どの素数で $0$ でないかは、確かめていない。Lean は、和の仮定を、「決まった有限集合 $S$ を含む、すべての有限集合 $U$ について、$\sum_{p \in U} \le$ 上界」の形で述べる（補題~\ref{lem:C-rational} の仮定 (3)）。抽象的な形も、この形に直した。
 
 \subsubsection{Lean の部品：指数、一つの $\iota$ での評価、積公式}\label{sec:C-lattice}
 
