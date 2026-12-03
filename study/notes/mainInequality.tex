@@ -930,6 +930,44 @@ $p_N$ 自身の条件 & 設定：$p_N \equiv 1 \bmod q_2^2$、$\pi_N\bar\pi_N = 
 二つの列があるのは、役目が分かれているからである：\textbf{上の列では、ベクトルを測れる}（定値。有限和、jet）が、体積は測れない。\textbf{下の列では、体積を測れる}（$L$ 値）が、ベクトルは直接には測れない。シーソー恒等式が、二つを、同じ格子の話にする。
 \end{interpretation}
 
+\begin{interpretation}[なぜ、無限素点と、すべての素数を、合わせて考えるか]\label{int:MI-allplaces}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}人（数学者）の問いに、書き手が答えた説明である。数学として新しいことは、言っていない（積公式と、格子の点の議論）。}}
+
+\textbf{無限素点だけでは、何も言えない。}示したいのは、「体積の下界 $\lesssim$ 長さの上界」である（解釈~\ref{int:MI-lattice}）。しかし、複素ベクトル空間と内積だけで考えると、ベクトルの長さも、体積も、スカラー倍で、いくらでも変えられる。ベクトル $y_i$ を、全部 $1/1000$ 倍すれば、長さは、いくらでも短くなる。「短いベクトルが、たくさんある」ことと、「体積が大きい」ことは、複素数の世界では、矛盾しない。
+
+\textbf{不等式になるのは、ベクトルが、格子の点だからである。}格子の点は、勝手に $1/1000$ 倍できない。そして、「格子に入っている（整である）」とは、「すべての素数 $p$ で、$p$ 進の大きさが $1$ 以下」ということである。ベクトルを $1/p$ 倍すると、無限素点での長さは $1/p$ 倍に小さくなるが、$p$ 進の大きさは $p$ 倍に大きくなる。\textbf{無限素点で得をすると、$p$ 進で、同じだけ損をする。}この取り引きを、正確に言うのが、積公式である：$0$ でない有理数（代数的数でも、同じ形）$H$ について
+\[
+  \log|H|_\infty + \sum_p\log|H|_p \;=\; 0 .
+\]
+
+\textbf{証明での使い方。}一つの数 $H$（グラム行列式に、体積の逆数を掛けたもの。\ref{sec:MI-abstract}）を、すべての素点で測る。
+\begin{center}\small
+\begin{tabular}{@{}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+\toprule
+素点 & 何を測るか & どこで \\
+\midrule
+無限素点 & ベクトルの長さ（短い） & 定理 A(a)。仮定 (H4$'$) \\
+無限素点 & 体積の大きさ（大きい） & 体積の下界。仮定 (H2) \\
+素数 $p$ & ベクトルが、どれだけ整か（指数） & 定理 A(b)。仮定 (H5$'$) \\
+素数 $p$ & 体積が、$p$ で、どれだけ割れるか & 良いひねり。仮定 (H3) \\
+\bottomrule
+\end{tabular}
+\end{center}
+$H \ne 0$ なので、全部の素点での対数の和は、$0$ 以上である。これが、不等式の源である。\textbf{どれか一つの素点を測り残すと、そこで、いくらでも小さくできてしまうので、何も言えない。}だから、全部を合わせる。
+
+\textbf{知りたい量は、$p$ 進の側に入っている。}テータ関数の $j$ 階の微分（jet）で考える。
+\begin{itemize}[leftmargin=*,nosep]
+\item 無限素点での大きさ：$j!$ の程度（$s_\infty$）。
+\item 素数 $p$ での割り切れ方：$j!$ の中の、$p$ の冪（ルジャンドル）。$p$ について足すと、$s_{\mathrm{fin}}$。
+\end{itemize}
+ふつうの階乗なら、$\log j! = \sum_p(j! \text{ の中の } p \text{ の指数})\log p$ で、二つは、ちょうど釣り合う（積公式そのもの）。ここでは、割り切れ方の側に、類の条件と重さが付くので、釣り合いが、少しずれる。そのずれが、素数の分布のズレ $\mathrm{rem}$ である（解釈~\ref{int:MI-why}、\ref{int:MI-excess}）。
+\begin{itemize}[leftmargin=*,nosep]
+\item 無限素点だけ見ると、$j!$ という、素数と関係のない数しか出ない。
+\item $p$ 進だけ見ると、$p$ ごとの割り切れ方しか出ず、足し合わせる理由が無い。
+\item \textbf{両方を、積公式で合わせて、初めて、素数についての和 $s_{\mathrm{fin}}$ が、大きさ $s_\infty$ と比べられる。}知りたい量（素数の分布）は、$p$ 進の側に入っていて、それを取り出す相手が、無限素点の側の大きさである。
+\end{itemize}
+\end{interpretation}
+
 \begin{interpretation}[見通し：短いベクトルと、共体積の大きい格子]\label{int:MI-lattice}
 \mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}組み立ての節（\ref{sec:MI-assembly}）と、積公式の節（\ref{sec:MI-product}、\ref{sec:C-lattice}）を、格子の言葉でまとめた、書き手の絵である。「格子 $\Lambda$」は、説明のためのもので、Lean には、この形の対象は無い（下の「絵からずれる所」の 1）。}}
 
